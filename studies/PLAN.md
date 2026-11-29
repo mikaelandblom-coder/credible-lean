@@ -361,6 +361,7 @@ Finished items are in `studies/PLAN-done.md`.
   worlds. Next: (a) switch the default to S89's form with κ̄ truncated (never worse than model Wⱼ by much: 92–101);
   (b) κ̄ from claim counts and sizes where the data have them (a study with claim-level data); (c) Lean, in the
   lean environment: Aⱼ, Cⱼ as a corollary of `VcW.variance_sigHat`, and ζⱼ as Bühlmann's z for the statistic σ̂ⱼ².
+  *(c) done 2026-11-29:* `VcKappa.variance_sigHat_kappa`, `coefA_const`, `coefC_const`, `zeta_eq` (via `Core.bestZ_of_diag`).
 - [ ] Clip or keep `ẑ`, chosen on held-out years (2026-11-28, owner: "in real life you don't know if the true z is in
   [0, 1]"; Finding 36, S83). Score corrBS with `ẑⱼ` kept against `ẑⱼ` clipped by the leave-one-year-out score
   (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study

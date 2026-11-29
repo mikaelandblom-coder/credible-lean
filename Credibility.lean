@@ -49,6 +49,7 @@ import Credibility.Shock
 import Credibility.ShockMoments
 import Credibility.Cumulants
 import Credibility.VcW
+import Credibility.VcKappa
 import Credibility.FitStatistics
 import Credibility.FitCrossTerm
 import Credibility.BlupPrice

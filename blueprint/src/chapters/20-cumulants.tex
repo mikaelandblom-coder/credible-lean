@@ -1275,6 +1275,58 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   $m_2(G, \sigma^2v_1, k\kappa_1) = \sigma^4m_2(G, v_1, 0) + k\,m_2(G, 0, \kappa_1)$, then the two equations.
 \end{proof}
 
+\begin{theorem}[$\operatorname{Var}\hat\sigma^2$ under a compound-Poisson cell (S89)]\label{thm:variance_sigHat_kappa}
+  \lean{Credibility.VcKappa.variance_sigHat_kappa, Credibility.VcKappa.coefA,
+        Credibility.VcKappa.coefC}
+  \leanok
+  If $\operatorname{Var}\xi_t = \sigma^2/w_t$ and $\xi_t$ has fourth cumulant $\kappa/w_t^3$ (a cell is an
+  average over $w_t$ independent units; $\kappa = \lambda\operatorname{E}Y^4$ for a compound Poisson unit), then
+  $\operatorname{Var}\hat\sigma^2 = A\sigma^4 + C\kappa$ with $A = 2\sum_{s,r}\bar A_{sr}^2/(w_sw_r)$ and
+  $C = \sum_t\bar A_{tt}^2/w_t^3$, from the volumes alone.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:variance_sigHat}
+  Theorem~\ref{thm:variance_sigHat} with $v_t = \sigma^2/w_t$, $\kappa_t = \kappa/w_t^3$.
+\end{proof}
+
+\begin{theorem}[Equal volumes: $A = 2/(n-1)$, $C = 1/(nw)$]\label{thm:coefA_const}
+  \lean{Credibility.VcKappa.coefA_const, Credibility.VcKappa.coefC_const,
+        Credibility.VcKappa.variance_sigHat_kappa_const}
+  \leanok
+  With equal volumes $w$ and $n \ge 2$ years, $A = 2/(n-1)$ and $C = 1/(nw)$, so
+  $\operatorname{Var}\hat\sigma^2 = 2\sigma^4/(n-1) + \kappa/(nw)$: the $\kappa$ term falls with the volume.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:variance_sigHat_kappa}
+  $\bar A = wH/(n-1)$, $\sum_{s,r}H_{sr}^2 = n - 1$, $H_{tt} = 1 - 1/n$.
+\end{proof}
+
+\begin{theorem}[The variance blend's $\zeta_j$ as Bühlmann's $z$ (S89)]\label{thm:VcKappa_zeta}
+  \lean{Credibility.VcKappa.noise, Credibility.VcKappa.noise_eq_mean, Credibility.VcKappa.zeta_eq}
+  \leanok
+  Averaged over a cohort's $(\sigma_j^2, \kappa_j)$ with $\operatorname{E}\sigma_j^4 = \bar\sigma^4 + \beta^2$ and
+  $\operatorname{E}\kappa_j = \bar\kappa$, the noise of $\hat\sigma_j^2$ is $W_j = A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa$.
+  For $J \ge 2$ uncorrelated statistics $\hat\sigma_j^2$ with $\beta^2 > 0$ and $W_j \ge 0$,
+  $K = \operatorname{diag}(\beta^2 + W_j)$ and the best $z$ for $\hat\sigma_j^2$ against the GLS collective is
+  $\zeta_j = \beta^2/(\beta^2 + W_j)$. A small cohort has a large $C_j$, so a small $\zeta_j$, whatever its own
+  $\hat\sigma_j^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_diag}
+  The mean of $A\sigma^4 + C\kappa$ is linear; then Theorem~\ref{thm:Core_diag} with $\tau^2 = \beta^2$,
+  $v_j = W_j$.
+\end{proof}
+
+\begin{remark}[$\bar\kappa$ from aggregate data (S89)]
+  With the true $\bar\kappa$ this $\zeta_j$ is at or below Bühlmann--Straub's error in the app's claim worlds
+  (oracle 93--106). Estimated from the cohorts' squared deviations, $\bar\kappa$ is truncated at $0$ in 36--86\%
+  of draws and on workers' comp: its moment equation has eighth-moment noise. An estimate from claim counts and
+  sizes is open.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok
