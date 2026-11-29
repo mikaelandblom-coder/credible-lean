@@ -6,3 +6,4 @@ blueprint/src/*.paux
 __pycache__/
 paper/web/
 .papers/
+studies/data/lgpif/

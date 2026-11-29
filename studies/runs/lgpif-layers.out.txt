@@ -1,0 +1,39 @@
+LGPIF: 1227 entities, years 2006–2010, 6257 claims matched (1 not), layers [0, 25k), [25k, 250k), [250k, ∞) (given)
+claims per layer: 6257 / 433 / 45; losses per layer ($M): 29.9 / 26.1 / 41.5; largest claim $12.9M
+coverage per entity, 5 years ($M) min/10%/median/90%/max: 0.0 / 1.8 / 46.3 / 417.1 / 10910.4
+
+all five years, pure premium in $ per $M coverage:
+collective mu (matrix, years) per layer: 142 / 124 / 197
+S  (years, per $M of volume):  4.91e+6 5.71e+6 8.55e+6 | 5.71e+6 3.16e+7 7.80e+7 | 8.55e+6 7.80e+7 7.67e+8
+S  (claims):                   2.15e+6 3.11e+6 4.93e+6 | 3.11e+6 1.80e+7 4.44e+7 | 4.93e+6 4.44e+7 1.10e+9
+Lam (years, PSD):              1.31e+4 -16.3 -247 | -16.3 0.0204 0.309 | -247 0.309 4.67   raw eigenvalues 1.31e+4 -1.22e+4 -8.77e+5
+Lam (claims, PSD):             2.90e+4 1.18e+4 123 | 1.18e+4 2.85e+4 195 | 123 195 1.41
+  entity at 10% of coverage ($2M): Z = 0.00619 -0.00127 0.0000594 | -0.00000773 0.00000158 -7.41e-8 | -0.000117 0.0000240 -0.00000112
+  entity at 50% of coverage ($46M): Z = 0.137 -0.0281 0.00131 | -0.000171 0.0000350 -0.00000164 | -0.00259 0.000530 -0.0000248
+  entity at 90% of coverage ($417M): Z = 0.588 -0.121 0.00564 | -0.000734 0.000150 -0.00000704 | -0.0111 0.00228 -0.000107
+  entity at 99% of coverage ($1536M): Z = 0.840 -0.172 0.00806 | -0.00105 0.000215 -0.0000101 | -0.0159 0.00325 -0.000152
+
+held out (leave one year out), coverage-weighted; MSE relative to pool = 100 per held-out year:
+year              pool            own  unsplit/years    split/years   matrix/years unsplit/claims   split/claims  matrix/claims       freq×sev
+2006             100.0          165.6           99.8          100.0          100.1           99.2          100.0          100.1          106.5
+2007             100.0          171.3          100.0           99.6           99.6           99.8           99.2           98.9           98.8
+2008             100.0          112.8          100.0          100.0          100.0          100.0          100.0          100.0          100.4
+2009             100.0          928.8           99.5           97.3           97.9           98.2           97.5           97.6          188.3
+2010             100.0          119.3          100.0          100.0          100.0          100.1          100.0          100.0          101.6
+all              100.0          128.2          100.0           99.9           99.9          100.0           99.9           99.9          101.9
+MAE              100.0          104.6           98.9           96.6           97.2           95.9           93.6           94.3           93.5
+pred/act         0.998          1.011          1.006          0.977          0.972          1.015          0.987          0.981          0.907
+
+MSE difference to unsplit (same S), % of pool, ± entity-clustered SE:
+  split/years       -0.03 ± 0.03
+  matrix/years      -0.01 ± 0.03
+  split/claims      -0.09 ± 0.07
+  matrix/claims     -0.06 ± 0.09
+  freq×sev           1.96 ± 1.06  (vs unsplit/years)
+
+MAE difference to unsplit (same S), % of pool, ± entity-clustered SE:
+  split/years       -2.30 ± 0.79
+  matrix/years      -1.65 ± 0.85
+  split/claims      -2.36 ± 1.17
+  matrix/claims     -1.69 ± 1.51
+  freq×sev          -5.39 ± 6.05  (vs unsplit/years)

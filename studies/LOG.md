@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S92, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S93, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9% |
 | S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
 | S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
 | S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
@@ -1324,3 +1325,25 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ones in comments. Workers' comp: the κ abs fit of S89–S91 up to the level (weighted there): held-out gain
     within chance either way (S90). **Consequence.** The loss-free and few-year cases no longer get ζⱼ = 1 by
     construction; what is left of the root issue is estimating κ̄, which needs claim-level data (PLAN (b)).
+- S93. *[numerical]* **Claim-size layers on real property data** (Finding 52, PLAN (b); owner, 2026-11-29: layers
+    taken as given). Wisconsin Local Government Property Insurance Fund (Frees, *Loss Data Analytics*): 1,227
+    entities (cohorts: experience rating of single risks), 2006–2010, coverage as volume (median $46M over five
+    years, 10–90% 1.8–417), 6,257 claims; layers [0, 25k), [25k, 250k), [250k, ∞) (given, not fitted): 6,257 /
+    433 / 45 claims, $29.9M / 26.1M / 41.5M. Multidimensional BS with one set of moments for every blend (Ŝ
+    within, from the years or from the claims as ΣY_ℓY_m/Σw; Λ̂ between, B&G's matrix (4.26), projected to PSD;
+    collective = coverage-weighted mean, since B&G's (ΣZ)⁻¹ΣZⱼX̄ⱼ was ill-conditioned and gave a top-layer
+    collective 30× too high). **Moments.** Λ̂'s raw eigenvalues 1.3e4, −1.2e4, −8.8e5: between-entity spread is
+    detectable only in the lowest layer; the upper layers' Λ̂ is ≈ 0 against noise. The years-based Ŝ₁₁ is 2.3×
+    the claims-based one (year-to-year variation beyond the compound-Poisson profile). Z at the 90% coverage
+    entity: 0.59 on layer 1, ≈ 0 elsewhere. **Held out** (leave one year out, coverage-weighted, pool = 100):
+    MSE all within 0.1 of 100 except own 128 and freq×sev 101.9; paired differences to unsplit (entity-clustered
+    SE): MSE split −0.03 ± 0.03, matrix −0.01 ± 0.03: squared error is dominated by the held-out year's large
+    claims and separates nothing. MAE: split −2.30 ± 0.79 (years) / −2.36 ± 1.17 (claims), matrix −1.65 ± 0.85 /
+    −1.69 ± 1.51. Freq×sev (BS on frequency, BS on mean severity by claim counts, product): MAE 93.5 but
+    pred/act 0.907, a 9% under-pricing (the product of two shrunk estimates; Finding 33's bias). **Consequence.**
+    Here split beats unsplit (Finding 52's case (ii): heterogeneity in the low layer, noise in the top one), and
+    the matrix blend adds nothing because the estimated cross-layer Λ is ≈ 0; its guarantee is for known
+    moments, and with estimated ones it pays plug-in noise. MAE is not the criterion the blends optimize; on MSE
+    nothing is detectable on one portfolio of this size. General targets: when does the plug-in matrix blend
+    beat the plug-in split (Λ̂ near diagonal)? and a bias-corrected freq×sev.
+
