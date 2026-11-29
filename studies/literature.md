@@ -924,7 +924,9 @@ Checked to exist; read from abstracts and listings only, not the full texts.
 - Wen & Liu (2026), *A new credibility estimation of process variance with applications*,
   ASTIN Bull. 56(3), 1036–1065, doi 10.1017/asb.2026.10094. Gives each risk a credibility
   estimate of its own process variance `σ²(θ)`, with and without a known hypothetical mean, by
-  constrained linear projection, for premium principles that use the variance. Not yet used.
+  constrained linear projection, for premium principles that use the variance. Abstract only (no open copy,
+  2026-11-29): affine-optimal estimators of σ²(θ), as S89's ζⱼ; their structural parameters need fourth
+  moments too, which S89 finds unstable from aggregate data.
   Our §2.8 `ŝ²` and the `Shock.lean` estimators estimate one variance for the whole portfolio;
   shrinking each region's `σ̂ⱼ²` (the Finding 35 remedy between own and pooled `σ̂²`) is their
   setting. It needs fourth moments (see the variance-function item below).

@@ -355,6 +355,12 @@ Finished items are in `studies/PLAN-done.md`.
   (the moment layer, `Cumulants`, `VcW`) would carry; check the literature on credibility for variances first
   (`studies/literature.md`). Also queued with it: Hachemeister with per-state trends (`CoreVector`), real data
   sets as app examples.
+  *2026-11-29 (S89, `runs/vc-kappa.js`):* the exact noise Var σ̂ⱼ² = Aⱼσⱼ⁴ + Cⱼκⱼ (compound-Poisson profile,
+  Cⱼ ∝ 1/volume) in a Bühlmann ζⱼ is safe with the true κ̄ (oracle 93–106 against BS 100), but κ̄ estimated from
+  aggregate data is 0 in most draws and on workers' comp. The own-data Wⱼ default is 1.3–3.3× BS's error in claim
+  worlds. Next: (a) switch the default to S89's form with κ̄ truncated (never worse than model Wⱼ by much: 92–101);
+  (b) κ̄ from claim counts and sizes where the data have them (a study with claim-level data); (c) Lean, in the
+  lean environment: Aⱼ, Cⱼ as a corollary of `VcW.variance_sigHat`, and ζⱼ as Bühlmann's z for the statistic σ̂ⱼ².
 - [ ] Clip or keep `ẑ`, chosen on held-out years (2026-11-28, owner: "in real life you don't know if the true z is in
   [0, 1]"; Finding 36, S83). Score corrBS with `ẑⱼ` kept against `ẑⱼ` clipped by the leave-one-year-out score
   (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study

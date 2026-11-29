@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S88, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S89, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
 | S88 | `runs/vc-few-years.js`, `runs/variance-credibility.js` | The variance blend's own-data Wⱼ is exactly 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is small by chance, so ζⱼ ≈ 1; a model Wⱼ = σ̂⁴·2/(T − 1), the same for all, is better in 27 of 45 worlds (mean 116 vs 121, worst +6, best −82), and slightly on workers' comp |
 | S87 | `runs/workerscomp-varW.js` | Why the variance blend (S17) does not pool the small workers' comp classes: their σⱼ² really differ (relative spread 64 vs noise 0.33, even around a variance function p̂ = 1.09), so ζⱼ ≈ 0.99 for any target; pooled-model Wⱼ or a φμᵖ target: all 43.6 vs 44.9, small classes 47.6 vs 46.3 (mixed) |
 | S86 | `runs/workerscomp.js` | Real data with z across [0, 1] (Klugman's workers' comp, 121 classes × 7 years): held out, corrBS beats BS by 9% on the small classes, all of it from per-class variances (ρ = 0 the same); ρ̂ = 0.17 is year effects (−0.01 detrended); all-zero classes get σ̃ⱼ² = 0, z = 1, rate 0 |
@@ -1240,3 +1241,32 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     own spread. Candidate default: model Wⱼ (PLAN Pending); it still leaves σ̂ⱼ² = 0 a valid value, so the
     loss-free guard (S87) is separate. Under skew the normal-theory 2/(T − 1) is too small; a pooled kurtosis
     (S87's κ̂ attempt truncated at 0 on workers' comp) is the next refinement.
+- S89. *[exact + numerical]* **The variance blend with a volume-aware noise** (PLAN "The variance blend's root
+    issue"; owner 2026-11-29: the intuitions (i)–(iii) are hypotheses, follow what the math proves). `runs/vc-kappa.js`.
+    *[exact]* Cells with Var Xⱼₜ = σⱼ²/wⱼₜ and fourth cumulant κⱼ/wⱼₜ³ (a compound-Poisson cell: a sum over
+    wⱼₜ independent units; κⱼ = λⱼE[Y⁴] per unit volume). `VcW.variance_sigHat` gives Var(σ̂ⱼ² | σⱼ², κⱼ) = Aⱼσⱼ⁴ +
+    Cⱼκⱼ, with Aⱼ = 2Σ Gₛᵣ²/(wₛwᵣ), Cⱼ = Σ Gₜₜ²/wₜ³ from the volumes alone (equal volumes: 2/(n − 1) and 1/(nw)). With
+    exchangeable classes, Bühlmann one level up gives ζⱼ = β²/(β² + Wⱼ), Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄. The volume
+    enters through Cⱼκ̄: a small class gets a small ζⱼ whatever its own σ̂ⱼ², and that comes from the moments, with
+    no floor or zero rule. With a common severity law (κⱼ ∝ σⱼ²) the relative noise of σ̂ⱼ² is 2/(T − 1) +
+    (E Y⁴/(E Y²)²)/nⱼ, and that of μ̂ⱼ is (E Y²/(E Y)²)/nⱼ, nⱼ the expected claim count. So both blends are driven
+    by the claim count (intuition (ii)), but a variance needs far more claims (fourth against second severity
+    moment). Estimation: E(σ̂ⱼ² − σ̄²)² = β²(1 + Aⱼ) + Aⱼσ̄⁴ + Cⱼκ̄ is linear in (β², κ̄): a weighted regression
+    across classes (weights 1/(β² + Wⱼ)², iterated, truncated at 0 as eq. (40)). Variant "rel": target
+    gⱼ = φ̂·(BS rate), the compound-Poisson variance function p = 1 (S87: p̂ = 1.09). *[numerical]* App claim
+    worlds, spread 2, volume 200, ρ = 0, 200 draws, rate MSE against the true levels relative to BS (BS = 100);
+    Lomax α = 5 or the shrink gamma (κ₄ ∝ 1/w); J = 20, 40; T = 3, 5; σⱼ equal or ×0.5–2. Own-data Wⱼ (corrBS
+    default) 131–329; pooled σ 100–101; model Wⱼ (S88) 93–111; κ abs 92–101; κ rel 93–124; **oracle** (true σ̄²,
+    β², κ̄ in the same form) 93–106 (above 100 only with equal σⱼ, where β² = 0). κ̄ estimated: median 0, truncated
+    at 0 in 36–86% of draws (true κ̄ 6e5 to 1e7). Workers' comp: κ̄ = 0 in both variants, ζⱼ ≈ 0.7 for every class
+    (own Wⱼ: 0.99–1.00); held out (k = 2..6, relative to BS; all | small): cBS 99.9 | 97.7, model W 96.5 | 97.9,
+    κ abs 96.3 | 98.2, κ rel 97.9 | 104.9; loss-free classes get σ̃² 19 (abs) or 36 (rel) in place of 0.
+    **Consequence.** The form is right: it has the volume term in theory, and with known κ̄ it is safe. The
+    obstacle is estimating κ̄. It is a fourth-cumulant mean, and its moment equation has an eighth-moment noise
+    driven by rare large claims, which a sample of 20–121 classes usually lacks; so the classes' σ̂ⱼ² look no
+    noisier for small volumes than for large ones. Aggregate loss data cannot fix this. Claim-level data can:
+    κ̄ = λE[Y⁴] per unit volume from claim counts and claim sizes, pooled over the portfolio, is a far more
+    stable estimate (open: a study with claim-level data). The second result is that the own-data Wⱼ default is
+    1.3–3.3× BS's error in every claim world: small classes with few or no claims get ζⱼ ≈ 1 and a near-zero
+    σ̃ⱼ² (S87–S88 in general). Engine fix in the same commit: `rng().gamma` for shape < 1 (it returned NaN, so
+    the shrink world failed for cells below 250 units).

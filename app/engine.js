@@ -41,7 +41,8 @@
       spare = y * f;
       return x * f;
     };
-    u.gamma = function (k) { // Marsaglia–Tsang, k ≥ 1
+    u.gamma = function (k) { // Marsaglia–Tsang, k ≥ 1; for k < 1, Γ(k + 1)·U^(1/k) (the shrink world's small cells)
+      if (k < 1) { const g = u.gamma(k + 1); return g * Math.pow(u(), 1 / k); }
       const d = k - 1 / 3, c = 1 / Math.sqrt(9 * d);
       for (;;) {
         let x, v;
