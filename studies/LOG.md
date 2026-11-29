@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S89, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S90, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
 | S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
 | S88 | `runs/vc-few-years.js`, `runs/variance-credibility.js` | The variance blend's own-data Wⱼ is exactly 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is small by chance, so ζⱼ ≈ 1; a model Wⱼ = σ̂⁴·2/(T − 1), the same for all, is better in 27 of 45 worlds (mean 116 vs 121, worst +6, best −82), and slightly on workers' comp |
 | S87 | `runs/workerscomp-varW.js` | Why the variance blend (S17) does not pool the small workers' comp classes: their σⱼ² really differ (relative spread 64 vs noise 0.33, even around a variance function p̂ = 1.09), so ζⱼ ≈ 0.99 for any target; pooled-model Wⱼ or a φμᵖ target: all 43.6 vs 44.9, small classes 47.6 vs 46.3 (mixed) |
@@ -1270,3 +1271,16 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     1.3–3.3× BS's error in every claim world: small classes with few or no claims get ζⱼ ≈ 1 and a near-zero
     σ̃ⱼ² (S87–S88 in general). Engine fix in the same commit: `rng().gamma` for shape < 1 (it returned NaN, so
     the shrink world failed for cells below 250 units).
+- S90. *[numerical]* **Is the workers' comp gain beyond chance?** (owner, 2026-11-29). `runs/workerscomp-signif.js`
+    (the S89 fits, now in `runs/vc-kappa-lib.js`). Held out as S89 (k = 2..6), paired bootstrap over the 121
+    classes with the rates held fixed, 4000 resamples. Score relative to BS, 90% interval, P(beats BS), per-fold
+    ratios. **All:** cBS 99.9 [97.3, 103.1] P 0.56; model W 96.5 [94.8, 103.6] 0.81; κ abs 96.3 [95.1, 101.3]
+    0.88; κ rel 97.9 [95.8, 106.5]; pooled σ 100.0. **Small classes:** cBS 97.7 [91.4, 103.7] 0.72; model W 97.9
+    [91.6, 103.3]; κ abs 98.2 [94.2, 101.3] 0.82; κ rel 104.9 [100.9, 108.4] (worse than BS, P 0.02). Per fold
+    (κ abs, all): 97 106 101 82 73. The gain is in predicting years 6 and 7, the year with the index 0.72 (S86:
+    possibly undeveloped), and in years 3–4 every variant is at or above BS. Five classes give 110–129% of the
+    total gain (37, 41, 81, 111, and 34 or 89). **Consequence.** On this data set no variant of class-specific
+    variances is distinguishable from Bühlmann–Straub; S86's "9% on the small classes" (k = 3..6) and S89's
+    4% are within noise. The case for the safe variance blend rests on the simulated claim worlds (S89: own-data
+    Wⱼ 1.3–3.3× BS), not on this data set. The relative target (σ² ∝ μ) is the one variant that is reliably
+    worse.

@@ -1,0 +1,18 @@
+
+all classes: score relative to BS, 90% paired class-bootstrap interval, P(beats BS), per-fold ratios k = 2..6
+  cBS         99.9  [97.3, 103.1]  P 0.56  | 112 101 101 96 90
+  pooled σ   100.0  [99.7, 100.2]  P 0.67  | 100 100 100 101 98
+  model W     96.5  [94.8, 103.6]  P 0.81  | 103 109 101 80 70
+  κ abs       96.3  [95.1, 101.3]  P 0.88  | 97 106 101 82 73
+  κ rel       97.9  [95.8, 106.5]  P 0.66  | 104 116 101 87 70
+
+small classes (below the median payroll of the fit years): score relative to BS, 90% paired class-bootstrap interval, P(beats BS), per-fold ratios k = 2..6
+  cBS         97.7  [91.4, 103.7]  P 0.72  | 112 97 98 88 83
+  pooled σ   100.2  [99.5, 100.8]  P 0.34  | 100 100 100 102 98
+  model W     97.9  [91.6, 103.3]  P 0.72  | 107 103 102 88 83
+  κ abs       98.2  [94.2, 101.3]  P 0.82  | 101 104 103 94 87
+  κ rel      104.9  [100.9, 108.4]  P 0.02  | 105 110 107 108 94
+
+model W: gain over BS from the 5 classes that give most: 129% (classes 37, 41, 111, 81, 89; payroll $M 1113, 691, 107, 210, 6)
+
+κ abs: gain over BS from the 5 classes that give most: 110% (classes 37, 41, 81, 111, 34; payroll $M 1113, 691, 210, 107, 436)
