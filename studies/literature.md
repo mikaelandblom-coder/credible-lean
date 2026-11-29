@@ -123,7 +123,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
 - Mack (1993), *Distribution-free calculation of the standard error of chain ladder reserve
   estimates*, ASTIN 23(2): MSEP = process variance + estimation error, distribution-free, with an
   approximation for the estimation-error term. Gisler & Wüthrich (2008), credibility chain ladder:
-  conditional MSEP of a credibility estimator (formula 4.10). Happ, Maier & Merz (2011),
+  conditional MSEP of a credibility estimator (formula 4.10). Happ, Maier & Merz (2014; *Variance* 8(1), 23–42, title checked 2026-11-29),
   multivariate Bühlmann–Straub for correlated triangles: conditional MSEP estimator.
 - Benchmarking in small-area estimation (forcing the estimates to add up to a direct total, our
   exposure balance): Pfeffermann & Barnard (1991), Wang, Fuller & Qu (2008, Survey Methodology 34):
@@ -1638,3 +1638,15 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
   Young and Luo (2001, NAAJ 5(4), "Case studies using panel data models") as the panel-data reference, and
   CASdatasets has them as `usworkcomp`. Klugman and Frees et al. fit years 1–6 and predict year 7. Not read
   in full: how they treat year 7, the zero-loss classes, and which variance structure they used.
+
+### 10ac. Reference titles checked for the paper's bibliography (2026-11-29, web search; abstracts and listings only)
+`paper/references.tex` marked eleven entries "title not checked"; nine are now confirmed from publisher,
+RePEc, CAS or IIASA listings: Cossette & Luong (2003, IME 32(2), 281–293: *GLS estimators for covariance
+parameters for credibility regression models with moving average errors*; secondary sources describe it as
+WLS), Datta, Ghosh, Steorts & Maples (2011, Test 20(3)), Fung & Xu (*Estimation and robustness of linear
+mixed models in credibility context*, Variance 4(1), dated 2009 by the journal, 2010 elsewhere), Happ, Maier &
+Merz (**2014**, not 2011 as cited before; Variance 8(1)), Jewell (1973, ORC Report 73-7, Berkeley), Jewell (1975,
+IIASA Research Memorandum; no Giornale version found), Lo, Fung & Zhu (2006, IME 39(1), 99–113; their ASTIN
+paper is 2007, 37(2)), Schnapp, Driscoll, Zacharias & Josephson (2000, CAS Forum Winter, *Ratemaking
+considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamper. Ser. A 153). Still
+unchecked: Ebrahimzadeh et al. (2013, CSTM 42(18)) and the title of Yang & Wang (2024, CSTM 53(8), 2945–2960).
