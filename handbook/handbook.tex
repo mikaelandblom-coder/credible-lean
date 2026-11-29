@@ -403,6 +403,9 @@ $\rho = \rho_{12}$.
 \use Worst case at $r = 0.5$: $33\%$ ($J = 2$), $56\%$ ($J = 3$), $104\%$ ($J = 5$); $8\%$ at $r = 0.2$, $J = 3$; damping by half brings $56\%$ to $12.5\%$.
 \begin{caveat}
   Worst cases over $\tau^2$ and $v_j$, for true parameters; typical losses are smaller.
+  The MSE this estimate states for itself is off by the factor $1 - \delta_-$ to $1 + \delta_+$,
+  first order (Finding 16 example: about $35\%$ too low).
+  \lean{Credibility.Core.linMse_ignoreCorr_stated_two_sided}
 \end{caveat}
 
 \begin{result}[Bühlmann--Straub fitted on correlated cohorts]\label{res:pseudoTrue}
@@ -1896,7 +1899,8 @@ which has the details. The paper explains each where it belongs.
   \item[{18. The blend against the best linear unbiased predictor.}] The blend loses exactly $(w - d^*)^\top K(w - d^*)$; zero iff the cohort covaries equally with all others. Three-cohort example: 2.8\%, 3.1\%, 0.1\%.
   \lean{Credibility.Core.errVar_eq_blupWeight_add}
   \lean{Credibility.Core.exists_blendWeight_eq_blupWeight_iff}
-  \item[{19. What ignoring correlation costs.}] At most $1/(1 - \delta^2)$ times the best MSE, whatever $\tau^2$ and $v_j$.
+  \item[{19. What ignoring correlation costs.}] At most $1/(1 - \delta^2)$ times the best MSE, whatever $\tau^2$ and $v_j$; but its stated MSE is off by up to $1 \pm \delta$.
+  \lean{Credibility.Core.linMse_ignoreCorr_stated}
   \lean{Credibility.Core.linMse_ignoreCorr_le}
   \lean{Credibility.Core.Estimates.ignoreCorr_mse_le}
   \item[{20. Equal correlations: the sharp price.}] $\delta = r$ is not enough: $J = 3$, $r = 0.5$, $\tau^2 = 0.001$, $v = (1, 1000, 30)$ gives 1.561 > 4/3. Sharp: $(A + a)^2/(4aA)$ with both eigenvalues.

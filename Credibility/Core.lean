@@ -1500,6 +1500,16 @@ theorem linMse_damped_le {τ2 θ δm δp : ℝ} {V : Matrix J J ℝ} (hτ : 0 < 
   rw [e1, e2, mul_right_comm, mul_right_comm _ (((1 - θ * δm) * (1 + θ * δp)) ^ 2)]
   exact mul_le_mul_of_nonneg_right key (sq_nonneg _)
 
+omit [Fintype J] [DecidableEq J] in
+/-- Damping all noise covariances to zero leaves the diagonal working covariance
+`τ²I + shrinkOffDiag 0 V = diag(τ² + vᵢ)`. -/
+lemma smul_one_add_shrinkOffDiag_zero [DecidableEq J] (τ2 : ℝ) (V : Matrix J J ℝ) :
+    τ2 • (1 : Matrix J J ℝ) + shrinkOffDiag 0 V = diagonal fun i => τ2 + V i i := by
+  ext i k
+  by_cases h : i = k
+  · subst h; simp [shrinkOffDiag]
+  · simp [shrinkOffDiag, h, Matrix.one_apply_ne h]
+
 /-- **The price of ignoring correlation, two-sided**: if the noise correlation lies between
 `-δ₋` and `δ₊` (`δ₋ < 1`), the estimate that ignores it (`K̃ = diag(τ² + vᵢ)`) has mean
 squared error at most `(2 + δ₊ - δ₋)²/(4(1 - δ₋)(1 + δ₊))` times the smallest: `δ₋` and
@@ -1513,13 +1523,8 @@ theorem linMse_ignoreCorr_le_two_sided {τ2 δm δp : ℝ} {V : Matrix J J ℝ} 
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
       ≤ (2 + δp - δm) ^ 2
         * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
-  have h0 : τ2 • (1 : Matrix J J ℝ) + shrinkOffDiag 0 V = diagonal fun i => τ2 + V i i := by
-    ext i k
-    by_cases h : i = k
-    · subst h; simp [shrinkOffDiag]
-    · simp [shrinkOffDiag, h, Matrix.one_apply_ne h]
   have := linMse_damped_le hτ hV hv le_rfl zero_le_one hm0 hm1 hp0 hδ j
-  rw [h0] at this
+  rw [smul_one_add_shrinkOffDiag_zero] at this
   convert this using 2 <;> ring
 
 
@@ -1539,6 +1544,61 @@ theorem linMse_ignoreCorr_le {τ2 δ : ℝ} {V : Matrix J J ℝ} (hτ : 0 < τ2)
   have := linMse_ignoreCorr_le_two_sided hτ hV hv hδ0 hδ1 hδ0
     (fun y => (abs_le.mp (hδ y)).imp (fun h => by linarith) id) j
   nlinarith
+
+/-- **The stated mean squared error under a working noise covariance** (Stein 1999, §3.2,
+eq. (4)): with `K = τ²I + V`, `K̃ = τ²I + Ṽ`, `L = τ²I` and `a·yᵀṼy ≤ yᵀVy ≤ A·yᵀṼy`
+(`a ≤ 1 ≤ A`), any weights `d` have true mean squared error between `a` and `A` times the
+one the working model states. -/
+theorem linMse_noiseWorking_stated {τ2 a A : ℝ} {V W : Matrix J J ℝ} (hτ : 0 ≤ τ2)
+    (ha1 : a ≤ 1) (hA1 : 1 ≤ A) (hW : ∀ y : J → ℝ, 0 ≤ y ⬝ᵥ (W *ᵥ y))
+    (hlo : ∀ y : J → ℝ, a * (y ⬝ᵥ (W *ᵥ y)) ≤ y ⬝ᵥ (V *ᵥ y))
+    (hhi : ∀ y : J → ℝ, y ⬝ᵥ (V *ᵥ y) ≤ A * (y ⬝ᵥ (W *ᵥ y))) (j : J) (d : J → ℝ) :
+    a * linMse (τ2 • 1 + W) (τ2 • 1) j d ≤ linMse (τ2 • 1 + V) (τ2 • 1) j d ∧
+      linMse (τ2 • 1 + V) (τ2 • 1) j d ≤ A * linMse (τ2 • 1 + W) (τ2 • 1) j d := by
+  simp only [← predForm_one, predForm_smul_one_add]
+  have hT := mul_nonneg hτ (dotProduct_sub_two_mul_add_sq_nonneg d j 1)
+  constructor
+  · nlinarith [hlo d, mul_le_mul_of_nonneg_right ha1 hT]
+  · nlinarith [hhi d, mul_le_mul_of_nonneg_right hA1 hT]
+
+/-- **Bühlmann–Straub misstates its own mean squared error to first order**: if the noise
+correlation lies between `-δ₋` and `δ₊`, the estimate that ignores it
+(`K̃ = diag(τ² + vᵢ)`) has true mean squared error between `1 - δ₋` and `1 + δ₊` times the
+one it states, while its efficiency loss is only second order
+(`linMse_ignoreCorr_le_two_sided`). -/
+theorem linMse_ignoreCorr_stated_two_sided {τ2 δm δp : ℝ} {V : Matrix J J ℝ} (hτ : 0 ≤ τ2)
+    (hv : ∀ i, 0 ≤ V i i) (hm0 : 0 ≤ δm) (hp0 : 0 ≤ δp)
+    (hδ : ∀ y : J → ℝ, -δm * ∑ i, V i i * y i ^ 2 ≤ y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ∧
+      y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ≤ δp * ∑ i, V i i * y i ^ 2) (j : J) :
+    (1 - δm) * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+        (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+      ≤ linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) ∧
+    linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+      ≤ (1 + δp) * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+        (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) := by
+  have hS := dotProduct_shrinkOffDiag_mulVec 0 V
+  simp only [zero_mul, add_zero] at hS
+  rw [← smul_one_add_shrinkOffDiag_zero]
+  exact linMse_noiseWorking_stated hτ (by linarith) (by linarith)
+    (fun y => by rw [hS]; exact sum_nonneg fun i _ => mul_nonneg (hv i) (sq_nonneg _))
+    (fun y => by rw [hS]; linarith [(hδ y).1]) (fun y => by rw [hS]; linarith [(hδ y).2]) j _
+
+/-- **Bühlmann–Straub misstates its own mean squared error by up to `1 ± δ`** (Stein 1999,
+§3.2, eq. (4)): under the hypotheses of `linMse_ignoreCorr_le`, the true mean squared error of
+the estimate that ignores correlation differs from the one it states by at most `δ` times the
+stated one: first order in `δ`, while the efficiency loss `1/(1 - δ²)` is second order. -/
+theorem linMse_ignoreCorr_stated {τ2 δ : ℝ} {V : Matrix J J ℝ} (hτ : 0 ≤ τ2)
+    (hv : ∀ i, 0 ≤ V i i) (hδ0 : 0 ≤ δ)
+    (hδ : ∀ y : J → ℝ, |y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2| ≤ δ * ∑ i, V i i * y i ^ 2)
+    (j : J) :
+    |linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+        - linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+          (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)|
+      ≤ δ * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+          (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) := by
+  have h := linMse_ignoreCorr_stated_two_sided hτ hv hδ0 hδ0
+    (fun y => (abs_le.mp (hδ y)).imp (fun h => by linarith) id) j
+  exact abs_le.mpr ⟨by linarith [h.1], by linarith [h.2]⟩
 
 omit [DecidableEq J] in
 /-- If every off-diagonal noise correlation is at most `r` (`Vᵢₖ² ≤ r² vᵢvₖ`), the bound of

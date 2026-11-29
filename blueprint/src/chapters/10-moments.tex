@@ -1826,6 +1826,16 @@ example ignoring the correlation between cohorts. How much can that cost?
   Theorem~\ref{thm:Core_noiseWorking}.
 \end{proof}
 
+\begin{lemma}[No damping left]\label{lem:Core_shrinkOffDiag_zero}
+  \lean{Credibility.Core.smul_one_add_shrinkOffDiag_zero}
+  \leanok
+  $\tau^2I + V^0 = \mathrm{diag}(\tau^2 + v_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entrywise.
+\end{proof}
+
 \begin{corollary}[Ignoring correlation, two-sided]\label{cor:Core_ignoreCorr_two_sided}
   \lean{Credibility.Core.linMse_ignoreCorr_le_two_sided}
   \leanok
@@ -1836,8 +1846,8 @@ example ignoring the correlation between cohorts. How much can that cost?
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:Core_damped}
-  Theorem~\ref{thm:Core_damped} with $\theta = 0$.
+  \uses{thm:Core_damped, lem:Core_shrinkOffDiag_zero}
+  Theorem~\ref{thm:Core_damped} with $\theta = 0$ (Lemma~\ref{lem:Core_shrinkOffDiag_zero}).
 \end{proof}
 
 \begin{theorem}[The price of ignoring correlation]\label{thm:Core_ignoreCorr}
@@ -1857,6 +1867,60 @@ example ignoring the correlation between cohorts. How much can that cost?
   Corollary~\ref{cor:Core_ignoreCorr_two_sided} with $\delta_- = \delta_+ = \delta$:
   $(2)^2/(4(1-\delta)(1+\delta)) = 1/(1-\delta^2)$.
 \end{proof}
+
+\begin{lemma}[Stated against true mean squared error]\label{lem:Core_noiseWorking_stated}
+  \lean{Credibility.Core.linMse_noiseWorking_stated}
+  \leanok
+  \uses{def:Core_blup}
+  Let $K = \tau^2I + V$, $\tilde K = \tau^2I + \tilde V$, $L = \tau^2I$ with $\tau^2 \ge 0$,
+  $\tilde V \succeq 0$ and $a\,y^T\tilde Vy \le y^TVy \le A\,y^T\tilde Vy$ for all $y$,
+  $a \le 1 \le A$. Then every weight vector $d$ has
+  $a\,\widetilde{\mathrm{mse}}_j(d) \le \mathrm{mse}_j(d) \le A\,\widetilde{\mathrm{mse}}_j(d)$,
+  where $\widetilde{\mathrm{mse}}$ is computed with $\tilde K$ (Stein 1999, §3.2, eq.~(4)).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_predForm_smul_one}
+  Both are $\tau^2\|d - e_j\|^2$ plus the noise term $d^TVd$, resp.\ $d^T\tilde Vd$
+  (Lemma~\ref{lem:Core_predForm_smul_one}); the first is unchanged and lies between $a$ and $A$ times itself.
+\end{proof}
+
+\begin{corollary}[Bühlmann--Straub misstates its MSE, two-sided]\label{cor:Core_ignoreCorr_stated_two_sided}
+  \lean{Credibility.Core.linMse_ignoreCorr_stated_two_sided}
+  \leanok
+  \uses{def:Core_blup}
+  Under the correlation bounds of Theorem~\ref{thm:Core_damped} ($\tau^2 \ge 0$), the estimate
+  $\tilde d^*$ that ignores correlation has
+  $(1-\delta_-)\,\widetilde{\mathrm{mse}}_j(\tilde d^*) \le \mathrm{mse}_j(\tilde d^*)
+  \le (1+\delta_+)\,\widetilde{\mathrm{mse}}_j(\tilde d^*)$: its stated MSE is off to first
+  order in the correlation, its efficiency (Corollary~\ref{cor:Core_ignoreCorr_two_sided}) only to second.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_noiseWorking_stated, lem:Core_shrinkOffDiag_zero, lem:Core_shrinkOffDiag_form}
+  Lemma~\ref{lem:Core_noiseWorking_stated} with $\tilde V = V^0$, $a = 1-\delta_-$, $A = 1+\delta_+$.
+\end{proof}
+
+\begin{corollary}[Bühlmann--Straub misstates its MSE by up to $1 \pm \delta$]\label{cor:Core_ignoreCorr_stated}
+  \lean{Credibility.Core.linMse_ignoreCorr_stated}
+  \leanok
+  \uses{def:Core_blup}
+  Under the hypotheses of Theorem~\ref{thm:Core_ignoreCorr} ($\tau^2 \ge 0$),
+  $|\mathrm{mse}_j(\tilde d^*) - \widetilde{\mathrm{mse}}_j(\tilde d^*)| \le \delta\,\widetilde{\mathrm{mse}}_j(\tilde d^*)$,
+  against an efficiency loss of at most $1/(1-\delta^2)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Core_ignoreCorr_stated_two_sided}
+  Corollary~\ref{cor:Core_ignoreCorr_stated_two_sided} with $\delta_- = \delta_+ = \delta$.
+\end{proof}
+
+\begin{remark}[Finding 19: stated MSE is first order]
+  Finding 16 example ($\tau^2 = 1$, $v = (0.5, 1, 3)$, $\rho = 0.5$, eigenvalues $0.5, 0.5, 2$):
+  Bühlmann--Straub states MSEs $34\%$, $36\%$, $35\%$ below the true ones, while it loses only
+  $14.3\%$, $9.2\%$, $0.4\%$ against the best predictor. This is Stein's (1999, §3.2) point
+  after Starks \& Sparks (1987).
+\end{remark}
 
 \begin{lemma}[Correlations at most $r$]\label{lem:Core_corrBound_offDiag}
   \lean{Credibility.Core.corrBound_of_offDiag}

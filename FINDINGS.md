@@ -284,7 +284,8 @@ Gaps, extra hypotheses and new results found while formalizing.
 
 19. **What ignoring correlation can cost (new; `Core.linMse_blupWeight_working_le`,
    `Core.linMse_ignoreCorr_le`, `Core.linMse_ignoreCorr_le_of_offDiag`,
-   `Core.Estimates.ignoreCorr_mse_le`).** Bühlmann–Straub on correlated cohorts
+   `Core.Estimates.ignoreCorr_mse_le`, `Core.linMse_ignoreCorr_stated`,
+   `Core.linMse_ignoreCorr_stated_two_sided`).** Bühlmann–Straub on correlated cohorts
    is the best linear unbiased predictor of a wrong model, `K̃ = diag(τ² + vᵢ)`
    (`Core.blupWeight_diag_eq_blendWeight`: the blend with `z = τ²/(τ² + vⱼ)` and
    inverse-variance weights). With `K = τ²I + V`, `L = τ²I` and `δ` the spectral
@@ -304,6 +305,13 @@ Gaps, extra hypotheses and new results found while formalizing.
    2.8%, 3.1%, 0.1% for the blend restriction (Finding 18). So with true
    parameters the correlation matters more than the blend form; whether
    estimating it pays is the fitted-model question of the studies (S6 in `studies/LOG.md`).
+   *Stated MSE (2026-11-29, Stein 1999 §3.2 eq. (4), after Starks & Sparks 1987):* the MSE that
+   Bühlmann–Straub states for itself is off by much more than its efficiency. For any weights the
+   true MSE lies between `1 − δ₋` and `1 + δ₊` times the stated one
+   (`Core.linMse_noiseWorking_stated`; `|true − stated| ≤ δ·stated`), first order, against the
+   second-order efficiency loss above. Finding 16 example: stated MSEs 34%, 36%, 35% too low,
+   efficiency loss 14.3%, 9.2%, 0.4%. For practice: on correlated cohorts the classical premiums
+   are nearly as good, but their quoted precision is not.
 
 20. **Equal correlations: the sharp price of ignoring or damping them (new;
    `Core.linMse_damped_le`, `Core.linMse_ignoreCorr_le_two_sided`,
