@@ -3282,15 +3282,10 @@ $i \ne j$. Of its independence assumptions exactly one is dropped: that two
 cohorts' observations in the same period are uncorrelated
 (Section~\ref{sec:model}). With it, $v_j = \sigma^2/w_{j*}$, $K$ is
 diagonal, $z_j = w_{j*}/(w_{j*} + \kappa)$ and $b_j = z_j/z_*$
-(\hb{res:bs}{8}). Two things to watch:
-\begin{itemize}
-  \item \emph{Two different $\kappa$.} The thesis's two-cohort $\kappa_j =
-    \sigma_j^2/\tau^2$ is the noise variance of the cohort \emph{estimate}
-    over $\tau^2$, so it already contains the volume and the number of
-    periods; Bühlmann--Straub's $\kappa = \sigma^2/\tau^2$ is per unit of
-    volume.
-  \item \emph{$\sigma_{jt}$ is a standard deviation,} not a variance:
-    $\sigma_{jt}^2 = \sigma^2/w_{jt}$.
-\end{itemize}
+(\hb{res:bs}{8}). Two things to watch. The thesis's two-cohort $\kappa_j =
+\sigma_j^2/\tau^2$ is the noise variance of the cohort \emph{estimate} over
+$\tau^2$, so it contains the volume and the number of periods;
+Bühlmann--Straub's $\kappa = \sigma^2/\tau^2$ is per unit of volume. And
+$\sigma_{jt}$ is a standard deviation, not a variance: $\sigma_{jt}^2 = \sigma^2/w_{jt}$.
 
 \end{document}
