@@ -925,15 +925,15 @@ Gaps, extra hypotheses and new results found while formalizing.
    correlations, 33% with any. So "BS under-weights own experience" is a statement for two segments or
    equal covariances only.
 51. **The volume-based variance credibility caps the trust in a cohort's own variance at `(Tⱼ − 1)/(Tⱼ + 1)`,
-   in every world and for any data (new; derivation, checked numerically; Lean open: `VcKappa`, PLAN).** Owner's
+   in every world and for any data (new; Lean: `VcKappa.coefA_eq`, `zeta_le`, `zeta_lt`, `coefC_smul`).** Owner's
    question after S92: what holds beyond the simulated worlds? For a cohort's weighted residual variance
    `σ̂ⱼ² = rᵀGr` (`G = MᵀDM/(Tⱼ − 1)`, `M = I − 1aᵀ`, `aₜ = wₜ/w*`, `D = diag w`):
-   (i) `Aⱼ = 2 Σₛᵣ Gₛᵣ²/(wₛwᵣ) = 2/(Tⱼ − 1)` for *any* positive volumes, not only equal ones (`coefA_const`):
+   (i) `Aⱼ = 2 Σₛᵣ Gₛᵣ²/(wₛwᵣ) = 2/(Tⱼ − 1)` for *any* positive volumes, not only equal ones (`coefA_eq`; `coefA_const` is now its corollary):
    `D^(−1/2) G D^(−1/2) = P/(Tⱼ − 1)` with `P = D^(1/2) M D^(−1/2)` the orthogonal projection off `D^(1/2)1`, so
    `Aⱼ = 2 tr P²/(Tⱼ − 1)² = 2/(Tⱼ − 1)` (checked to 1e-15 on 2000 random volume sets). So the volumes enter the
    noise of `σ̂ⱼ²` only through the fourth-cumulant term `Cⱼκ̄`. (ii) With `β² ≥ 0`, `κ̄ ≥ 0` (as estimated, truncated),
    `Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄ ≥ Aⱼβ²`, so `ζⱼ = β²/(β² + Wⱼ) ≤ 1/(1 + Aⱼ) = (Tⱼ − 1)/(Tⱼ + 1)`, strictly when
-   `σ̄² > 0` or `κ̄Cⱼ > 0`: below 1/3 at two years, 2/3 at five. Hence `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂² ≥ 2σ̂²/(Tⱼ + 1) > 0`
+   `σ̄² > 0` or `κ̄Cⱼ > 0` (Lean: `zeta_le`; `zeta_lt` for `σ̄² ≠ 0`; with `σ̄² = κ̄ = 0` the cap is attained): below 1/3 at two years, 2/3 at five. Hence `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂² ≥ 2σ̂²/(Tⱼ + 1) > 0`
    whenever `σ̂² > 0`: no cohort, loss-free included, gets a zero noise variance or, with `τ̂² > 0`, `z = 1` from it.
    (300 random data sets, app engine: max `ζⱼ(Tⱼ + 1)/(Tⱼ − 1)` = 0.958.) The own-data `Wⱼ` of the old default
    allows `ζⱼ = 1` at any `T` (always at `T = 2` with equal volumes, S88; any loss-free cohort, S86). (iii) Scaling

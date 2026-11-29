@@ -1000,15 +1000,19 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
     \Var\hat\sigma_j^2 = A_j\sigma_j^4 + C_j\kappa_j,\qquad
     A_j = 2\sum_{sr}\frac{G_{sr}^2}{w_{js}w_{jr}},\quad C_j = \sum_t\frac{G_{tt}^2}{w_{jt}^3},
   \]
-  equal volumes $w$: $A = 2/(T-1)$, $C = 1/(Tw)$; $A = 2/(T-1)$ holds for any volumes (Finding 51, Lean open). With $\sigma_j^2$ exchangeable ($\mathbb E\sigma_j^2 = \bar\sigma^2$,
+  equal volumes $w$: $A = 2/(T-1)$, $C = 1/(Tw)$; $A = 2/(T-1)$ holds for any volumes and $C$ scales as $1/w$ (Finding 51). With $\sigma_j^2$ exchangeable ($\mathbb E\sigma_j^2 = \bar\sigma^2$,
   $\Var\sigma_j^2 = \beta^2 > 0$, $\mathbb E\kappa_j = \bar\kappa$), the best blend of $\hat\sigma_j^2$ with the collective has
   \[
-    \zeta_j = \frac{\beta^2}{\beta^2 + W_j},\qquad W_j = A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa.
+    \zeta_j = \frac{\beta^2}{\beta^2 + W_j},\qquad W_j = A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa,
   \]
+  and with $\bar\kappa \ge 0$, $\zeta_j \le 1/(1 + A_j) = (T_j - 1)/(T_j + 1)$, strictly if $\bar\sigma^2 > 0$.
   \lean{Credibility.VcKappa.variance_sigHat_kappa}
   \lean{Credibility.VcKappa.coefA_const}
   \lean{Credibility.VcKappa.coefC_const}
+  \lean{Credibility.VcKappa.coefA_eq}
+  \lean{Credibility.VcKappa.coefC_smul}
   \lean{Credibility.VcKappa.zeta_eq}
+  \lean{Credibility.VcKappa.zeta_lt}
 \end{result}
 \use The app's corrBS default: $\bar\sigma^2 = \hat\sigma^2$, $(\beta^2, \bar\kappa) \ge 0$ by a weighted regression of $(\hat\sigma_j^2 - \hat\sigma^2)^2$ on $(1 + A_j, C_j)$ (S89, S92).
 \begin{caveat}
@@ -2010,8 +2014,10 @@ which has the details. The paper explains each where it belongs.
   \item[{50. With equal noise covariances the fit under-weights own data.}] At most $v_j/(v_j - c)$ times the best MSE, any $J$. Not with equal correlations: $v = (1, 1, 36)$, $r = \tfrac12$, $\tau^2 = 1$, cohort 3: fit $5/176$, best predictor $-1/43$.
   \lean{Credibility.Core.linMse_shift_diagonal_le}
   \lean{Credibility.Core.blupWeight_shift_self_le}
-  \item[{51. Volume-based variance credibility never fully trusts a short history.}] $A_j = 2/(T_j - 1)$ for any volumes, so $\zeta_j \le (T_j - 1)/(T_j + 1)$ for any data (Result~\ref{res:vcKappa}); $\zeta_j$ rises with volume. Derivation, Lean open.
-  \lean{Credibility.VcKappa.zeta_eq}
+  \item[{51. Volume-based variance credibility never fully trusts a short history.}] $A_j = 2/(T_j - 1)$ for any volumes, so $\zeta_j \le (T_j - 1)/(T_j + 1)$ for any data (Result~\ref{res:vcKappa}); $\zeta_j$ rises with volume.
+  \lean{Credibility.VcKappa.coefA_eq}
+  \lean{Credibility.VcKappa.zeta_lt}
+  \lean{Credibility.VcKappa.coefC_smul}
 \end{description}
 
 \end{document}

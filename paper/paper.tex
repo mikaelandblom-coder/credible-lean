@@ -1360,7 +1360,10 @@ gets there by giving the covariances fewer parameters
     variance (S88). The app therefore takes $W_j$ from the volumes: the exact
     noise of $\hat\sigma_j^2$ under a compound-Poisson cell, with the mean
     fourth cumulant by a moment regression, usually 0 on aggregate data
-    (\hb{res:vcKappa}{42}; S89, S92). In simulated claim worlds this
+    (\hb{res:vcKappa}{42}; S89, S92). In every world and for any data its
+    trust in a region's own variance is then at most $(T_j - 1)/(T_j + 1)$,
+    a third at two years, since the volumes cannot lower the $\sigma^4$ part of the noise
+    (\finding{51}): no region, loss-free or not, gets a zero variance. In simulated claim worlds this
     removes the old default's 1.3--3.3-fold excess error over Bühlmann--Straub,
     and in the skewed world of \finding{35} it cuts the under-pricing to a quarter. A
     common $\sigma^2$ fails when regions really differ (S16), and a separate

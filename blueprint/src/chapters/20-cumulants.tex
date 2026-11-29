@@ -1290,6 +1290,29 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   Theorem~\ref{thm:variance_sigHat} with $v_t = \sigma^2/w_t$, $\kappa_t = \kappa/w_t^3$.
 \end{proof}
 
+\begin{lemma}[The form of $\hat\sigma^2$]\label{lem:sigForm_mul}
+  \lean{Credibility.VcKappa.sigForm_mul}
+  \leanok
+  For volumes with $\sum w \ne 0$ and $n \ge 2$, $(n-1)\bar A_{ij} = w_i\delta_{ij} - w_iw_j/\sum w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $\sum_t w_t(\delta_{ti} - a_i)(\delta_{tj} - a_j)$, $a = w/\sum w$.
+\end{proof}
+
+\begin{theorem}[$A = 2/(n-1)$ for any volumes (Finding 51)]\label{thm:coefA_eq}
+  \lean{Credibility.VcKappa.coefA_eq}
+  \leanok
+  For volumes $w_i \ne 0$ with $\sum w \ne 0$ (positive volumes in particular) and $n \ge 2$, $A = 2/(n-1)$:
+  the volumes enter $\operatorname{Var}\hat\sigma^2$ only through $C\kappa$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:sigForm_mul}
+  $\bar A_{ij}^2/(w_iw_j) = (\delta_{ij} - 2\delta_{ij}w_i/W + w_iw_j/W^2)/(n-1)^2$ sums to $(n-1)/(n-1)^2$:
+  $D^{-1/2}\bar AD^{-1/2}$ is $1/(n-1)$ times the projection off $D^{1/2}\mathbf 1$.
+\end{proof}
+
 \begin{theorem}[Equal volumes: $A = 2/(n-1)$, $C = 1/(nw)$]\label{thm:coefA_const}
   \lean{Credibility.VcKappa.coefA_const, Credibility.VcKappa.coefC_const,
         Credibility.VcKappa.variance_sigHat_kappa_const}
@@ -1299,8 +1322,8 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:variance_sigHat_kappa}
-  $\bar A = wH/(n-1)$, $\sum_{s,r}H_{sr}^2 = n - 1$, $H_{tt} = 1 - 1/n$.
+  \uses{thm:variance_sigHat_kappa, thm:coefA_eq}
+  $A$ from Theorem~\ref{thm:coefA_eq}; for $C$, $\bar A = wH/(n-1)$ and $H_{tt} = 1 - 1/n$.
 \end{proof}
 
 \begin{theorem}[The variance blend's $\zeta_j$ as Bühlmann's $z$ (S89)]\label{thm:VcKappa_zeta}
@@ -1320,6 +1343,31 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   $v_j = W_j$.
 \end{proof}
 
+\begin{theorem}[$C$ scales as $1/w$ (Finding 51)]\label{thm:coefC_smul}
+  \lean{Credibility.VcKappa.coefC_smul, Credibility.VcKappa.coefC_nonneg,
+        Credibility.VcKappa.resCoef_smul, Credibility.VcKappa.sigForm_smul}
+  \leanok
+  Scaling the volumes by $c \ne 0$ (same year shares) gives $C(cw) = C(w)/c$; $C \ge 0$ for positive volumes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The residual coefficients do not change, so $\bar A$ scales by $c$ and $\bar A_{tt}^2/w_t^3$ by $1/c$.
+\end{proof}
+
+\begin{theorem}[A cap on $\zeta_j$ (Finding 51)]\label{thm:zeta_lt}
+  \lean{Credibility.VcKappa.zeta_le, Credibility.VcKappa.zeta_lt}
+  \leanok
+  With $\beta^2 > 0$, $A_j > 0$, $C_j \ge 0$ and $\bar\kappa \ge 0$,
+  $\beta^2/(\beta^2 + W_j) \le 1/(1 + A_j)$, strictly if $\bar\sigma^2 \ne 0$. With $A_j = 2/(T_j - 1)$
+  (Theorem~\ref{thm:coefA_eq}) the cap is $(T_j - 1)/(T_j + 1)$. Without $\bar\sigma^2 \ne 0$ it is attained:
+  $\bar\sigma^2 = \bar\kappa = 0$ give $\zeta_j = 1/(1 + A_j)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:VcKappa_zeta}
+  $W_j = A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa \ge A_j\beta^2$, with equality iff $A_j\bar\sigma^4 + C_j\bar\kappa = 0$.
+\end{proof}
+
 \begin{remark}[$\bar\kappa$ from aggregate data (S89)]
   With the true $\bar\kappa$ this $\zeta_j$ is at or below Bühlmann--Straub's error in the app's claim worlds
   (oracle 93--106). Estimated from the cohorts' squared deviations, $\bar\kappa$ is truncated at $0$ in 36--86\%
@@ -1332,7 +1380,7 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   orthogonal projection off $D^{1/2}\mathbf 1$. So the volumes act only through $C_j\bar\kappa$, and with
   $\beta^2, \bar\kappa \ge 0$, $\zeta_j \le 1/(1 + A_j) = (T_j - 1)/(T_j + 1)$ for any data: the fitted
   $\tilde\sigma_j^2 \ge 2\hat\sigma^2/(T_j + 1)$ is never 0. Scaling a cohort's volumes by $c$ scales $C_j$ by $1/c$,
-  so $\zeta_j$ rises with volume. Derivation and numerical check; Lean open.
+  so $\zeta_j$ rises with volume. Lean: Theorems~\ref{thm:coefA_eq}, \ref{thm:coefC_smul}, \ref{thm:zeta_lt}.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

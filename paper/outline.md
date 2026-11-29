@@ -124,7 +124,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- [ ] Finding 51 (2026-11-29): §5 variances by credibility, one sentence: the app's ζⱼ is at most (Tⱼ − 1)/(Tⱼ + 1) in every world, so no zero variance or z = 1 for a loss-free cohort; cite when the Lean chat has proved it.
+- (Cleared 2026-11-29: Finding 51.)
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)
 - (Cleared 2026-11-22 for v3.0.0: plug-in MSE and unbiasedness, Finding 35 and balance, tapering
   in §8; the general target, season, factor model, its estimation, valid tables and choosing

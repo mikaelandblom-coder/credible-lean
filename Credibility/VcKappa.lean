@@ -14,12 +14,16 @@ moments enter; no distribution is assumed.
 * `variance_sigHat_kappa`: `Var σ̂² = Aσ⁴ + Cκ`, with `A = 2 Σₛᵣ Gₛᵣ²/(wₛwᵣ)` and
   `C = Σₜ Gₜₜ²/wₜ³` (`G = VcW.sigForm w`) from the volumes alone, a corollary of
   `VcW.variance_sigHat`;
+* `coefA_eq`: `A = 2/(n − 1)` for any volumes (Finding 51), so volumes enter only through `C`;
 * `coefA_const`, `coefC_const`: equal volumes `w`, `n` years: `A = 2/(n − 1)`, `C = 1/(nw)`;
   so `C` falls with the volume, the volume term a credibility for `σⱼ²` should carry;
+* `coefC_smul`: `C(cw) = C(w)/c` (Finding 51); `coefC_nonneg`;
 * `zeta_eq`: one level up, cohorts whose `σ̂ⱼ²` are uncorrelated with `Var σⱼ² = β²` and
   noise `Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄` (the noise averaged over the cohorts' `σⱼ⁴` and `κⱼ`) have
   `K = diag(β² + Wⱼ)`, and Bühlmann's best `z` for the statistic `σ̂ⱼ²` is
-  `ζⱼ = β²/(β² + Wⱼ)` (`Core.bestZ_of_diag`).
+  `ζⱼ = β²/(β² + Wⱼ)` (`Core.bestZ_of_diag`);
+* `zeta_le`, `zeta_lt`: `ζⱼ ≤ 1/(1 + Aⱼ) = (Tⱼ − 1)/(Tⱼ + 1)` for any data, strictly if
+  `σ̄² ≠ 0` (Finding 51).
 
 Open (S89): `κ̄` is not estimable from aggregate data in the studied worlds; an estimate from
 claim counts and sizes is untested.
@@ -62,22 +66,54 @@ theorem variance_sigHat_kappa (ξ : ι → Ω → ℝ) (hind : iIndepFun ξ P)
     exact sum_congr rfl fun r _ => by ring
   · exact sum_congr rfl fun t _ => by ring
 
+/-- `(n − 1)Gᵢⱼ = wᵢδᵢⱼ − wᵢwⱼ/Σw` for any volumes with `Σw ≠ 0`. -/
+lemma sigForm_mul (w : ι → ℝ) (hW : ∑ r, w r ≠ 0) (hn : 2 ≤ Fintype.card ι) (i j : ι) :
+    ((Fintype.card ι : ℝ) - 1) * sigForm w i j
+      = (if i = j then w i else 0) - w i * w j / ∑ r, w r := by
+  rw [sigForm, mul_div_cancel₀ _ (card_sub_one_ne hn)]
+  have e : ∀ t, w t * resCoef w t i * resCoef w t j
+      = (if t = i then (if i = j then w i else 0) else 0)
+        - (if t = i then w i * w j / ∑ r, w r else 0)
+        - (if t = j then w j * w i / ∑ r, w r else 0)
+        + w t * (w i * w j / (∑ r, w r) ^ 2) := fun t => by
+    simp only [resCoef]
+    split_ifs <;> subst_vars <;> first | (exfalso; tauto) | (field_simp; ring)
+  rw [sum_congr rfl fun t _ => e t]
+  simp only [sum_add_distrib, sum_sub_distrib, sum_ite_eq', mem_univ, ite_true, ← sum_mul]
+  field_simp
+  ring
+
+/-- **`A = 2/(n − 1)` for any volumes** (Finding 51), not only equal ones: with
+`D = diag w`, `D^{-1/2}GD^{-1/2}` is `1/(n − 1)` times the orthogonal projection off `D^{1/2}1`,
+of trace `n − 1`. Positive volumes are a case of `wᵢ ≠ 0`, `Σw ≠ 0`. -/
+theorem coefA_eq (w : ι → ℝ) (hw : ∀ i, w i ≠ 0) (hW : ∑ r, w r ≠ 0)
+    (hn : 2 ≤ Fintype.card ι) :
+    coefA w = 2 / ((Fintype.card ι : ℝ) - 1) := by
+  set n : ℝ := (Fintype.card ι : ℝ) with hn_def
+  set W := ∑ r, w r with hW_def
+  have hn1 : n - 1 ≠ 0 := card_sub_one_ne hn
+  have hG : ∀ i j, sigForm w i j = ((if i = j then w i else 0) - w i * w j / W) / (n - 1) :=
+    fun i j => by rw [eq_div_iff hn1, ← sigForm_mul w hW hn i j, hn_def]; ring
+  have e : ∀ s r, sigForm w s r ^ 2 / (w s * w r)
+      = ((if s = r then 1 else 0) - 2 * (if s = r then w s / W else 0) + w s * w r / W ^ 2)
+        / (n - 1) ^ 2 := fun s r => by
+    rw [hG]
+    have := hw s; have := hw r
+    split_ifs with h
+    · subst h; field_simp; ring
+    · field_simp; ring
+  simp only [coefA, e, ← sum_div, sum_add_distrib, sum_sub_distrib, ← mul_sum, sum_ite_eq,
+    mem_univ, ite_true]
+  rw [← hW_def, sum_const, card_univ, nsmul_eq_mul, ← hn_def, mul_one]
+  field_simp
+  rw [← mul_sum, ← hW_def]
+  ring
+
 /-- Equal volumes `c`, `n ≥ 2` years: `A = 2/(n − 1)`. -/
 theorem coefA_const (c : ℝ) (hc : c ≠ 0) (hn : 2 ≤ Fintype.card ι) :
-    coefA (fun _ : ι => c) = 2 / ((Fintype.card ι : ℝ) - 1) := by
-  set n : ℝ := (Fintype.card ι : ℝ) with hn_def
-  have hn0 : n ≠ 0 := card_ne hn
-  have hn1 : n - 1 ≠ 0 := card_sub_one_ne hn
-  have hrow : ∀ s : ι, ∑ r, ((if s = r then (1 : ℝ) else 0) - 1 / n) ^ 2 = 1 - 1 / n := fun s =>
-    cent_sq_diag n hn_def hn0 s
-  simp only [coefA, sigForm_const c hc hn, ← hn_def]
-  have e : ∀ s : ι, ∑ r : ι, (c / (n - 1) * ((if s = r then 1 else 0) - 1 / n)) ^ 2 / (c * c)
-      = (1 - 1 / n) / (n - 1) ^ 2 := fun s => by
-    rw [← hrow s, sum_div]
-    refine sum_congr rfl fun r _ => ?_
-    field_simp
-  simp only [e, sum_const, card_univ, nsmul_eq_mul, ← hn_def]
-  field_simp
+    coefA (fun _ : ι => c) = 2 / ((Fintype.card ι : ℝ) - 1) :=
+  coefA_eq _ (fun _ => hc)
+    (by rw [sum_const, card_univ, nsmul_eq_mul]; exact mul_ne_zero (card_ne hn) hc) hn
 
 /-- Equal volumes `c`, `n ≥ 2` years: `C = 1/(nc)`. -/
 theorem coefC_const (c : ℝ) (hc : c ≠ 0) (hn : 2 ≤ Fintype.card ι) :
@@ -88,6 +124,30 @@ theorem coefC_const (c : ℝ) (hc : c ≠ 0) (hn : 2 ≤ Fintype.card ι) :
   simp only [coefC, sigForm_const c hc hn, ← hn_def, ↓reduceIte, sum_const, card_univ,
     nsmul_eq_mul]
   field_simp
+
+/-- Scaling the volumes leaves the residual coefficients. -/
+lemma resCoef_smul (w : ι → ℝ) (c : ℝ) (hc : c ≠ 0) (t s : ι) :
+    resCoef (fun r => c * w r) t s = resCoef w t s := by
+  simp only [resCoef, ← mul_sum, mul_div_mul_left _ _ hc]
+
+/-- Scaling the volumes by `c` scales `G` by `c`. -/
+lemma sigForm_smul (w : ι → ℝ) (c : ℝ) (hc : c ≠ 0) (i j : ι) :
+    sigForm (fun r => c * w r) i j = c * sigForm w i j := by
+  simp only [sigForm, resCoef_smul w c hc, mul_div_assoc', mul_sum, mul_assoc]
+
+/-- **`C(cw) = C(w)/c`** (Finding 51): scaling a cohort's volumes by `c ≠ 0` (same year shares)
+scales its `κ` coefficient by `1/c`, while `A` stays `2/(n − 1)`; so `ζⱼ` rises with volume. -/
+theorem coefC_smul (w : ι → ℝ) (c : ℝ) (hc : c ≠ 0) :
+    coefC (fun t => c * w t) = coefC w / c := by
+  simp only [coefC, sigForm_smul w c hc, sum_div]
+  refine sum_congr rfl fun t _ => ?_
+  by_cases ht : w t = 0
+  · simp [ht]
+  · field_simp
+
+/-- `C ≥ 0` for positive volumes. -/
+theorem coefC_nonneg (w : ι → ℝ) (hw : ∀ t, 0 < w t) : 0 ≤ coefC w :=
+  sum_nonneg fun t _ => div_nonneg (sq_nonneg _) (pow_pos (hw t) 3).le
 
 /-- **Equal volumes**: `Var σ̂² = 2σ⁴/(n − 1) + κ/(nw)` under the compound-Poisson profile. -/
 theorem variance_sigHat_kappa_const (ξ : ι → Ω → ℝ) (hind : iIndepFun ξ P)
@@ -134,5 +194,28 @@ theorem zeta_eq (A C : J → ℝ) (σbar2 β2 κbar : ℝ) (hβ : 0 < β2)
         (noise A C σbar2 β2 κbar) j).bestZ
       = β2 / (β2 + noise A C σbar2 β2 κbar j) :=
   Core.bestZ_of_diag rfl (fun i => add_pos_of_pos_of_nonneg hβ (hW i)) hJ j
+
+omit [Fintype J] [DecidableEq J] in
+/-- **`ζⱼ ≤ 1/(1 + Aⱼ)`** (Finding 51): with `β² > 0`, `Aⱼ > 0`, `Cⱼ ≥ 0`, `κ̄ ≥ 0`, since
+`Wⱼ ≥ Aⱼβ²`. With `Aⱼ = 2/(Tⱼ − 1)` (`coefA_eq`) the cap is `(Tⱼ − 1)/(Tⱼ + 1)`, for any data. -/
+theorem zeta_le (A C : J → ℝ) (σbar2 β2 κbar : ℝ) (j : J) (hβ : 0 < β2) (hA : 0 < A j)
+    (hC : 0 ≤ C j) (hκ : 0 ≤ κbar) :
+    β2 / (β2 + noise A C σbar2 β2 κbar j) ≤ 1 / (1 + A j) := by
+  have hCk := mul_nonneg hC hκ
+  have hs := mul_nonneg hA.le (sq_nonneg σbar2)
+  rw [div_le_div_iff₀ (by unfold noise; nlinarith) (by linarith), noise]
+  nlinarith
+
+omit [Fintype J] [DecidableEq J] in
+/-- **`ζⱼ < 1/(1 + Aⱼ)`** (Finding 51) when also `σ̄² ≠ 0`. Without it the cap can be attained:
+`σ̄² = 0`, `κ̄ = 0` give `ζⱼ = 1/(1 + Aⱼ)` exactly. -/
+theorem zeta_lt (A C : J → ℝ) (σbar2 β2 κbar : ℝ) (j : J) (hβ : 0 < β2) (hA : 0 < A j)
+    (hC : 0 ≤ C j) (hκ : 0 ≤ κbar) (hσ : σbar2 ≠ 0) :
+    β2 / (β2 + noise A C σbar2 β2 κbar j) < 1 / (1 + A j) := by
+  have hCk := mul_nonneg hC hκ
+  have hs := mul_pos hA (pow_pos (abs_pos.mpr hσ) 2)
+  rw [sq_abs] at hs
+  rw [div_lt_div_iff₀ (by unfold noise; nlinarith) (by linarith), noise]
+  nlinarith
 
 end Credibility.VcKappa

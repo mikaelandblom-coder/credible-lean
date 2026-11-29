@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-29
+- §5 (variances by credibility): the volume-based ζⱼ is at most (Tⱼ − 1)/(Tⱼ + 1) in every world, for any data (Finding 51, now proved), so no region gets a zero variance.
 - §3 "What ignoring correlation costs": Bühlmann--Straub's stated MSE on correlated cohorts is off by the factor 1 − δ₋ to 1 + δ₊, first order, against a second-order efficiency loss (Finding 19, Stein 1999 §3.2); example: about 35% too low.
 - §5 (variances by credibility): the app's noise of σ̂ⱼ² now comes from the volumes (Handbook Result 42, S92), not from each region's own years, which gave loss-free regions full trust; effects on the claim worlds and on Finding 35.
 - §9: the two-sided misspecification bound is credited to Stein (1999, §3.2) and Cleveland (1971); "new here" narrowed to the estimated-mean, credibility form and sharpness within credibility models; the novelty table updated.

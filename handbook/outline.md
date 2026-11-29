@@ -25,7 +25,6 @@ of `paper/paper.tex`). The paper also displays its ~10 key formulas, so it stand
 page target is dropped: it is a reference, not a read.
 
 ## Pending
-- [ ] Finding 51 (2026-11-29): link `VcKappa.coefA_eq`, `zeta_lt`, `coefC_smul` (names as the Lean chat picks them) from Result 42 and appendix item 51 once proved; then drop "Lean open".
 (Results proved since the last handbook update that may belong here.)
 - [ ] Balance to the cross-fitted level (2026-11-28, S79): in `res:balanceCost` a "watch out": the cross-fitted level
   is a linear function of the region means only when every region's volumes share one shape over the years
