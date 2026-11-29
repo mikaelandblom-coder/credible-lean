@@ -1327,6 +1327,14 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   sizes is open.
 \end{remark}
 
+\begin{remark}[Finding 51: a cap on the trust in a cohort's variance]
+  For any positive volumes $A_j = 2/(T_j - 1)$ (not only equal ones): $D^{-1/2}GD^{-1/2}$ is $1/(T_j - 1)$ times the
+  orthogonal projection off $D^{1/2}\mathbf 1$. So the volumes act only through $C_j\bar\kappa$, and with
+  $\beta^2, \bar\kappa \ge 0$, $\zeta_j \le 1/(1 + A_j) = (T_j - 1)/(T_j + 1)$ for any data: the fitted
+  $\tilde\sigma_j^2 \ge 2\hat\sigma^2/(T_j + 1)$ is never 0. Scaling a cohort's volumes by $c$ scales $C_j$ by $1/c$,
+  so $\zeta_j$ rises with volume. Derivation and numerical check; Lean open.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok
