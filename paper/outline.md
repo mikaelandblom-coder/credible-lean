@@ -124,9 +124,6 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- Finding 19, stated MSE (2026-11-29): Bühlmann–Straub on correlated cohorts states its MSE off by
-  up to `1 ± δ` (first order) while losing only second order in efficiency (Stein 1999 §3.2);
-  one sentence in the correlated-cohorts section.
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)
 - (Cleared 2026-11-22 for v3.0.0: plug-in MSE and unbiasedness, Finding 35 and balance, tapering
   in §8; the general target, season, factor model, its estimation, valid tables and choosing

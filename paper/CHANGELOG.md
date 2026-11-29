@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-29
+- §3 "What ignoring correlation costs": Bühlmann--Straub's stated MSE on correlated cohorts is off by the factor 1 − δ₋ to 1 + δ₊, first order, against a second-order efficiency loss (Finding 19, Stein 1999 §3.2); example: about 35% too low.
 - §9: the two-sided misspecification bound is credited to Stein (1999, §3.2) and Cleveland (1971); "new here" narrowed to the estimated-mean, credibility form and sharpness within credibility models; the novelty table updated.
 - §5 "On real data": the 9% gain on small workers' comp classes is now marked within chance (S90); Frees, Young and Luo (2001) on the same data (zero class-years dropped, Bühlmann–Straub preferred, no per-year effect tried).
 - §5 (variances by credibility): cites Bühlmann and Gisler's normal-theory noise of σ̂² (eq. 4.23) and says what skewed claims add, and their warning on per-group variances; open directions: evolutionary credibility is their ch. 9, not ch. 10.

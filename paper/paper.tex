@@ -847,6 +847,17 @@ the blend. Damping the correlations halfway instead of dropping them cuts
 the three-cohort worst case at $r = 0.5$ from $56\%$ to $12.5\%$, and the
 same bound covers every damping factor.
 
+The premium survives the miss better than its quoted precision does.
+Bühlmann--Straub also states an MSE for itself, computed in its wrong model,
+and the true one lies between $1 - \delta_-$ and $1 + \delta_+$ times it,
+with $1 - \delta_-$ and $1 + \delta_+$ the smallest and largest eigenvalues of
+the noise correlation table (\finding{19}; Stein 1999, §3.2). That error is
+first order in the correlation, while the efficiency loss above is second
+order. In the example the stated MSEs are about $35\%$ too low for all three
+cohorts, against efficiency losses of $14.3\%$, $9.2\%$ and $0.4\%$: on
+correlated cohorts, quote Bühlmann--Straub's premiums with care and its
+standard errors not at all.
+
 The second miss, the lowered $\tau^2$, adds little. For two cohorts the two
 misses combine neatly: the fitted model is the true one with the common
 covariance subtracted from every entry, and the fitted blend's error is
