@@ -1298,7 +1298,12 @@ ZCC17: 4), abstracts read for every credibility paper among them. Semantic Schol
 - *Hierarchical with correlated noise and pair estimators (Finding 13).* EIJK (2013, CSTM 42(18))
   "three-level common effects model ... across portfolios, across individuals and simultaneously
   across time within individuals", premiums by projection; again permanent effects, noise
-  independent across risks as far as the abstract says. Not read.
+  independent across risks as far as the abstract says. **Settled 2026-11-29** from EIJK12 §2.2 (owner's
+  upload), which restates the CSTM model ([11] there) as A1–A7: `Γ` common to all portfolios, `Λₖ` per
+  portfolio, `Θₖᵢ` per risk, none with a time index (permanent); A7: given `Γ, Λₖ, Θₖᵢ` a risk's claims are
+  i.i.d. over time and independent "of that of all other individuals at that point in time". Predictor
+  `Z₁X̄ₖᵢ. + Z₂X̄ₖ.. + Z₃X̄... + (1 − ΣZ)µ` (inhomogeneous, `µ` known). So no within-period noise across risks:
+  Finding 13 (groups with correlated noise, pair estimators) stays new against it.
 - *Spatial line, for later:* Poon & Lu (2015) is cited by few; no further spatial credibility found
   in these lists.
 
