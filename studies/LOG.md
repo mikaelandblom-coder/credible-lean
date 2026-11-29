@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S86, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S87, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S87 | `runs/workerscomp-varW.js` | Why the variance blend (S17) does not pool the small workers' comp classes: their σⱼ² really differ (relative spread 64 vs noise 0.33, even around a variance function p̂ = 1.09), so ζⱼ ≈ 0.99 for any target; pooled-model Wⱼ or a φμᵖ target: all 43.6 vs 44.9, small classes 47.6 vs 46.3 (mixed) |
 | S86 | `runs/workerscomp.js` | Real data with z across [0, 1] (Klugman's workers' comp, 121 classes × 7 years): held out, corrBS beats BS by 9% on the small classes, all of it from per-class variances (ρ = 0 the same); ρ̂ = 0.17 is year effects (−0.01 detrended); all-zero classes get σ̃ⱼ² = 0, z = 1, rate 0 |
 | S85 | `runs/hachemeister.js` | First real data (Hachemeister 1975, 5 states × 12 quarters): BS reproduces actuar exactly; raw ρ̂ = 0.50 is the common inflation trend (0.03 after removing it); what moves the rates is per-state σ̃ⱼ² (state 4: 1443 → 1372); held out, cBS ≈ own, BS a few $ worse |
 | S84 | `runs/volume-default.js`, `runs/balance-rule.js --vol` | Volumes that vary by year become the app default: the page's quoted noise checks stay within simulation noise (skew bias ≤ 0.06 points, power ≤ 0.08), S76's rule keeps its regret (auto 0.6 / max 7.9) |
@@ -1202,3 +1203,17 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     Two real data sets (S85, S86) agree: (i) the cross-cohort ρ̂ is a common time effect, ≈ 0 once it is
     removed; (ii) the gain over BS comes from cohort-specific noise variances, concentrated on small cohorts.
     Year 7's low index (0.72) may be undeveloped losses; Frees et al.'s treatment not checked.
+- S87. *[numerical]* **The variance blend on real data** (owner's question: corrBS already blends σ̂ⱼ² with a group
+    value, S17; why does it not pool the small classes in S86?). `runs/workerscomp-varW.js`. With its own-data
+    Wⱼ, ζⱼ ≥ 0.99 for most classes and = 1 for the loss-free ones (σ̂ⱼ² = Wⱼ = 0). Two alternatives, same ρ̂, τ̂²
+    steps: (a) Wⱼ from the pooled model, σ̂⁴·2/(T − 1)·(1 + κ̂/w̄ⱼ), κ̂ the pooled excess kurtosis per unit volume:
+    κ̂ = 0 (truncated; the own Wⱼ are low, Finding 47), β² = 2.8e5 against σ̂² = 75, ζⱼ = 0.99 for all; (b) a
+    variance-function target gⱼ = φ̂ rⱼᵖ̂ (log σ̂ⱼ² on log μ̂ⱼ, payroll-weighted: p̂ = 1.09, φ̂ = 22.7): the relative
+    spread of σ̂ⱼ²/gⱼ is 64 against a relative noise of 1/3, ζ = 0.99. So the moment equations say the classes'
+    noise variances truly differ, by far more than their estimation noise, even given their means: no blend
+    weight from moments pools them. The loss-free classes move only a little (rate 0 → 0.03–0.71). Held out
+    (k = 3..6 summed, pool = 100; all | small): cBS 44.9 | 46.3, (a) 43.6 | 47.6, (b) 43.6 | 47.6, ρ = 0 versions
+    within 0.4. **Consequence.** The variance blend works as designed; the loss-free case is not a weight problem
+    but an estimate of 0 that no claim model with a positive mean allows. A guard is a rule, not a moment: treat
+    σ̂ⱼ² = 0 (or a class with no claims) as missing and use the group value. Parked (PLAN Pending), since it moves
+    held-out error by little; ζ from moments is dominated by the few classes with extreme σ̂ⱼ² (one β² for all).
