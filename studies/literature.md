@@ -1344,6 +1344,38 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
 - *Price of the blend form, balance:* nothing. Premiums unbiased by construction; no portfolio
   total, no exposure balance.
 
+*Poon & Lu (2015), NAAJ 19(4), the article: pp. 289–290 and 304–305 read (owner's screenshots,
+2026-11-29); §3 (model, theorems, estimators) and §4 (data, model variants) not yet seen.*
+- *Two kinds of dependence (p. 289):* through the risk parameters (permanent: soil, elevation) and
+  among losses given the parameters (temporary: "weather conditions that affect the losses similarly
+  for farms within the affected areas in a given year"). The second is our correlated noise `C`.
+- *Their literature search (p. 290):* conditional cross-sectional dependence has "few publications":
+  Jewell (1973, multidimensional credibility) and Schnapp et al. (2000, no estimators). Temporal
+  conditional dependence (Frees et al. 1999, Frees & Wang 2006, Lo et al. 2006) is the other
+  direction. Agrees with our §8/§10q search; no new candidate.
+- *Contributions as they state them:* (1) conditional cross-sectional covariance added to the BS model
+  with the general level dependence of Wen & Wu (2011); (2) spatial structure and nonparametric
+  structural-parameter estimators adapted from spatial statistics. They note this model is the
+  general case of B&G's multidimensional BS (weights varying by region, cross-sectional dependence)
+  that "is not covered in Jewell (1973) or Bühlmann and Gisler (2005)", and that B&G's estimators
+  need several i.i.d. sets of regions, theirs do not. Settles reviewer question (3) above (B&G has no
+  within-period dependence across risks) as far as these authors read B&G; matches our (7.32) note.
+- *Unequal histories, open:* §2 (preliminaries, after Wen & Wu) writes `n_i` periods for entity `i`.
+  The thesis (Assumption 3.1/4.1) has one common `n`. Whether §3's model and its `v̂_ij` allow `n_i`
+  decides whether Finding 9's "New here" (per-pair count) stands against the article; the paper's
+  table currently says "Poon's risks share all periods" from the thesis only.
+- *Simulation (§5, multivariate normal, few samples; crop data shape).* MSE for the hypothetical mean,
+  true vs estimated structural parameters (Table 3): full model inhomogeneous 0.000110 → 0.000149
+  (+36%), homogeneous 0.000113 → 0.000146 (+30%); "reduced" +37%; "classical" (BS) +14%. Against the
+  own weighted average `μ̂_i` (MSE 0.000186, Table 4): full −41%/−40% with true parameters, −20%/−22%
+  estimated; reduced −5% true, **+30% estimated** (worse than no credibility; they trace it to the
+  negative bias of the modified semivariogram estimator); classical −16% true, −4% estimated.
+  Inhomogeneous and homogeneous agree closely. Conclusion: misspecification can make credibility
+  worse than the own average; limitations: few samples, normal rather than skewed losses.
+  - **For us.** Fitting costs about half the full model's gain here (−41% → −20%), the price that
+    `PlugIn`/`FitCrossTerm` make exact; the reduced model's loss is a simulation instance of
+    Findings 19/20 (ours exact, theirs one world). What "reduced" drops is in §4 (not seen).
+
 *Ebrahimzadeh, Ibrahim, Jemain & Kilicman (2013), WASJ 27(12).* Permanent common effect `Λ` for all
 risks and all periods, plus equicorrelation `ρ` of one risk's errors over time; given `Λ` risks are
 independent (A2). So **no** within-period noise across risks. Predictor `z₁X̄_i + z₂X̄ + (1 − z₁ − z₂)µ₁`
