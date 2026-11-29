@@ -362,6 +362,15 @@ Finished items are in `studies/PLAN-done.md`.
   (b) κ̄ from claim counts and sizes where the data have them (a study with claim-level data); (c) Lean, in the
   lean environment: Aⱼ, Cⱼ as a corollary of `VcW.variance_sigHat`, and ζⱼ as Bühlmann's z for the statistic σ̂ⱼ².
   *(a) done 2026-11-29 (S92):* the κ form (σ̄² = σ̂², κ̄ truncated) is corrBS's default; `opts.vcW = 'own'` keeps the old step.
+  *(b) data, 2026-11-29:* Wisconsin Local Government Property Insurance Fund (Frees, *Loss Data Analytics*,
+  open textbook; `raw.githubusercontent.com/OpenActTexts/Loss-Data-Analytics/master/Data/`): `PropertyFundInsample.csv`
+  (1,227 entities, 2006–2010, coverage `BCcov` as the volume, `Freq`, `y`) and `CLAIMLEVEL.csv` (6,258 building-and-
+  contents claims, entity type, county, year); the claim file reproduces `y` and `Freq` in 5,633 of 5,639 entity-years.
+  No license file in that repo, so a study downloads it at run time rather than committing it (ask the owner).
+  First look: κ̂ = ΣY⁴/Σcoverage per entity type spans five orders of magnitude, and one $12.9M school claim is
+  93% of all ΣY⁴: on property data a claim-based κ̂ is unbiased but a one-claim statistic. Candidate remedy from
+  the literature, unread: trimming large claims at an MSE-optimal threshold (Gisler 1980; robust credibility,
+  Künsch 1992, Gisler & Reinhard 1993), the excess priced separately.
   *Finding 51 done 2026-11-29:* `VcKappa.coefA_eq`, `zeta_le`/`zeta_lt` (strict needs σ̄² ≠ 0), `coefC_smul`.
   *(c) done 2026-11-29:* `VcKappa.variance_sigHat_kappa`, `coefA_const`, `coefC_const`, `zeta_eq` (via `Core.bestZ_of_diag`).
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
