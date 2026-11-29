@@ -1693,8 +1693,28 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
 - *Workers' compensation (S86).* Klugman (1992) gives 121 occupation classes × 7 years of payroll and
   permanent partial disability losses (NCCI); R's `insuranceData` ships them as `WorkersComp`, with Frees,
   Young and Luo (2001, NAAJ 5(4), "Case studies using panel data models") as the panel-data reference, and
-  CASdatasets has them as `usworkcomp`. Klugman and Frees et al. fit years 1–6 and predict year 7. Not read
-  in full: how they treat year 7, the zero-loss classes, and which variance structure they used.
+  CASdatasets has them as `usworkcomp`. (Earlier note "fit years 1–6, predict year 7": not so for Frees et
+  al., below; Klugman's own split unchecked.)
+- *Frees, Young & Luo (2001), NAAJ 5(4), 24–42, §4, pp. 33–35 read (owner's library copy, 2026-11-29; Table 4,
+  p. 36, not seen).* Pure premium PP = losses per dollar of payroll, `n = 121`, `T = 7`. **Zero cells dropped:**
+  Table 3 has 111, 111, 111, 113, 113, 110, 109 classes per year (778 cells), minimum PP > 0; our
+  `studies/data/workerscomp.csv` gives exactly these counts and unweighted means (0.0216 … 0.0151) for the
+  cells with losses, so the 69 zero-loss class-years (and the three loss-free classes of S86) are not in
+  their fit. Year 7's low mean (0.0151) is not commented on ("no clear time trends"). Larger-PP classes vary
+  more (Fig. 8); logs even this out (Fig. 9), but residuals against payroll still fan out (Fig. 10), so they
+  weight by payroll. Models (Table 4): random intercept, YEAR as random slope / fixed effect / both, on LnPP
+  and PP. Best fit: LnPP with a random YEAR slope, payroll-weighted, serially uncorrelated errors. On PP the
+  plain model `PPᵢₜ = α₁ᵢ + β₁ + εᵢₜ(PAYROLLᵢₜ)^(−1/2)` (4.2) is preferred: YEAR as a fixed effect
+  insignificant, larger information criterion than YEAR-random on LnPP, simpler, and "the classic actuarial
+  model proposed by Bühlmann and Straub (1970)". REML; credibility estimates `PP_{i,T+1} = 0.016 + α₁ᵢ,BLUP`,
+  fitted on all seven years (no held-out year).
+  - **For us.** (1) Their verdict (BS is enough) agrees with S90 (corrBS's held-out gain within bootstrap
+    noise). (2) YEAR enters only as a linear trend or a random per-class slope; a common effect per year
+    (our year index 0.99 … 0.72, which ρ̂ picks up, S86) is not tried. (3) "Larger PP varies more" is the
+    variance-function reading of S87 (`p̂ = 1.09`): variance ∝ mean·/payroll, so per-class variances
+    (corrBS's gain on small classes) have a mean-driven part a variance function could carry with two
+    parameters. (4) Zero cells: dropping them biases the rates up for loss-light classes; S86 keeps them,
+    and the loss-free classes need a floor (S86 edge case), not exclusion.
 
 ### 10ac. Reference titles checked for the paper's bibliography (2026-11-29, web search; abstracts and listings only)
 `paper/references.tex` marked eleven entries "title not checked"; nine are now confirmed from publisher,

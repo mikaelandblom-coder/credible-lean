@@ -1205,7 +1205,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     file: the variance credibility needs a floor on Wⱼ (or pooling of σ² for zero cells). **Consequence.**
     Two real data sets (S85, S86) agree: (i) the cross-cohort ρ̂ is a common time effect, ≈ 0 once it is
     removed; (ii) the gain over BS comes from cohort-specific noise variances, concentrated on small cohorts.
-    Year 7's low index (0.72) may be undeveloped losses; Frees et al.'s treatment not checked.
+    Year 7's low index (0.72) may be undeveloped losses. Frees et al. (2001, checked 2026-11-29, literature §10ab)
+    drop the 69 zero-loss class-years (778 cells; their Table 3 matches ours) and do not comment on year 7.
 - S87. *[numerical]* **The variance blend on real data** (owner's question: corrBS already blends σ̂ⱼ² with a group
     value, S17; why does it not pool the small classes in S86?). `runs/workerscomp-varW.js`. With its own-data
     Wⱼ, ζⱼ ≥ 0.99 for most classes and = 1 for the loss-free ones (σ̂ⱼ² = Wⱼ = 0). Two alternatives, same ρ̂, τ̂²
