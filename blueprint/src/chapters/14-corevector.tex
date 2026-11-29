@@ -1065,3 +1065,58 @@ severity) are such predictors, and so is the matrix blend.
   (Theorem~\ref{thm:CV_prod_bias}). What the second moments do not determine is the mean
   squared error of the product, which needs third and fourth moments.
 \end{remark}
+
+\begin{definition}[Layer moments, known collective]\label{def:layerMoments}
+  \lean{Credibility.Layers.layerMoments}
+  \leanok
+  \uses{def:VBM}
+  Claims cut into given layers make a cohort's level a vector $\mu_j$, one pure premium per layer.
+  With the collective known, $\operatorname{Var}\mu_j = \Lambda$ and $\hat\mu_j = \mu_j + \varepsilon$ with
+  $\operatorname{Var}\varepsilon = S$: $\operatorname{Var}\hat\mu_j = \Lambda + S$, $\operatorname{cov}(\hat\mu_j, \mu_j) = \Lambda$.
+\end{definition}
+
+\begin{theorem}[The matrix blend beats split and unsplit (Finding 52)]\label{thm:layers_matrix_le}
+  \lean{Credibility.Layers.matrix_le_split, Credibility.Layers.matrix_le_unsplit}
+  \leanok
+  For every premium $a^{\mathsf T}\mu_j$ (the total: $a = \mathbf 1$), the matrix blend $Z^*$ has MSE at most
+  that of any split blend $Z = \operatorname{diag}(z_\ell)$ and of any unsplit blend $Z = zI$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:VBM_optimal}
+  Both are particular $Z$ in Theorem~\ref{thm:VBM_optimal}.
+\end{proof}
+
+\begin{lemma}[A premium's MSE under a diagonal $Z$]\label{lem:layers_mse_diagonal}
+  \lean{Credibility.Layers.mse_diagonal}
+  \leanok
+  \uses{def:layerMoments}
+  $a^{\mathsf T}\operatorname{errVar}(\operatorname{diag} z)\,a
+    = \sum_{ij}a_ia_j\bigl(z_iz_j(\Lambda + S)_{ij} - z_i\Lambda_{ij} - \Lambda_{ji}z_j + \Lambda_{ij}\bigr)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $Z(\Lambda + S)Z^{\mathsf T} - Z\Lambda - \Lambda^{\mathsf T}Z^{\mathsf T} + \Lambda$.
+\end{proof}
+
+\begin{theorem}[Split and unsplit have no fixed order (Finding 52)]\label{thm:layers_examples}
+  \lean{Credibility.Layers.split_lt_unsplit_example, Credibility.Layers.unsplit_lt_split_example}
+  \leanok
+  Two layers, total premium. (i) $\Lambda = \mathbf 1\mathbf 1^{\mathsf T}$, $S = \bigl(\begin{smallmatrix}1 & 1/2\\ 1/2 & 1\end{smallmatrix}\bigr)$:
+  each layer's own best $z_\ell = 1/2$ gives MSE $7/4$, one $z = 4/7$ on the total $12/7$.
+  (ii) $\Lambda = I$, $S = \bigl(\begin{smallmatrix}1 & 1/2\\ 1/2 & 9\end{smallmatrix}\bigr)$: $z = (1/2, 1/10)$ gives
+  $29/20$, every unsplit $z$ at least $22/13$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:layers_mse_diagonal}
+  Lemma~\ref{lem:layers_mse_diagonal}; for (ii), $2 - 4z + 13z^2 \ge 22/13$.
+\end{proof}
+
+\begin{remark}[Finding 52: why split credibility?]
+  Robbin (2017) asks why a primary/excess split should beat unsplit credibility and finds that it need
+  not. Within linear credibility the answer is that both are restrictions of the matrix blend, which is
+  never worse (Theorem~\ref{thm:layers_matrix_le}); between them there is no order
+  (Theorem~\ref{thm:layers_examples}). Split loses when the layers' levels move together and their
+  noises are comparable (in random worlds with nonnegative covariances: 1.3\% of draws, at most 8.5\%).
+\end{remark}

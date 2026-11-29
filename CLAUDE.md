@@ -124,7 +124,7 @@ A map by topic; each file's module docstring has the details and Lean names.
 - Card data (`notes/card-data.md`): `Season`, `Factor`, `FactorMoments`,
   `FactorRelativity`, `FactorEstimation`, `FactorHenderson` (Henderson III / MINQUE), `Shock`, `ShockMoments`, `FreqSev`
   (frequency × severity), `Trend` (known common trend).
-- Vector levels: `CoreVector`, `CoreVectorMoments`.
+- Vector levels: `CoreVector`, `CoreVectorMoments`, `Layers` (claim-size layers: split, unsplit, matrix).
 - Fitting: `FitStatistics`, `FitCrossTerm` (first-order cross term of the plug-in), `LineResiduals`, `LineResidualsMoments` (per-cohort line fits, corrected `Λ̂`), `VarianceFunction`, `ConeProjection` (valid PSD
   estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a

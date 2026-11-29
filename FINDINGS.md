@@ -944,4 +944,24 @@ Gaps, extra hypotheses and new results found while formalizing.
    (S92: +5% in the S19 world); the new `ζⱼ` has the oracle's form (`VcKappa.zeta_eq`) with estimated inputs, the
    old one does not.
 
+52. **Claim-size layers: the matrix blend beats both split and unsplit credibility in every world;
+   split and unsplit have no fixed order (new; proved: `Layers.matrix_le_split`, `matrix_le_unsplit`,
+   `split_lt_unsplit_example`, `unsplit_lt_split_example`).** Owner's idea (2026-11-29): cut claims into given
+   layers and blend each. A cohort's level is then a vector (one pure premium per layer), and three blends of
+   the total are: *unsplit*, one `z` on the total (`Z = zI`); *split*, one `zℓ` per layer (`Z = diag z`, the
+   primary/excess plan, Robbin 2017); the *matrix blend* `Z* = Λ(Λ + S)⁻¹` (`CoreVector`; B&G ch. 7), where
+   each layer's blend also reads the other layers. Both restricted blends are particular `Z`, so `Z*` is
+   at least as good for the total (any premium `aᵀμⱼ`), whatever the moments. Between the two restricted ones
+   there is no order. Known collective, two layers: (i) levels sharing one cohort deviation (`Λ = 11ᵀ`) and
+   comparable noise `S = [[1, ½], [½, 1]]`: each layer's own best `z` is ½, MSE 7/4, against 12/7 for one
+   `z = 4/7` on the total (split loses 2%; 12.5% at `S = I`); (ii) independent levels (`Λ = I`) and a noisy top
+   layer `S = [[1, ½], [½, 9]]`: split `(½, 1/10)` gives 29/20, every unsplit `z` at least 22/13. In random 2×2
+   worlds with nonnegative covariances (as claim layers have), split with each layer's own `z` lost in 1.3%
+   of draws, by at most 8.5%: split loses when the layers' levels move together and their noises are
+   comparable, because the total then pools two noises on one signal. This answers Robbin's question (why
+   split?) within linear credibility: not because split is better than unsplit, but because both are
+   restrictions of the matrix blend, which is never worse; his negative or inverted split credibilities are
+   the optimal *diagonal* `Z` for the total, a further restriction. Layers are taken as given here; where to
+   cut them is a separate question (PLAN).
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

@@ -371,6 +371,7 @@ Finished items are in `studies/PLAN-done.md`.
   93% of all ΣY⁴: on property data a claim-based κ̂ is unbiased but a one-claim statistic. Candidate remedy from
   the literature, unread: trimming large claims at an MSE-optimal threshold (Gisler 1980; robust credibility,
   Künsch 1992, Gisler & Reinhard 1993), the excess priced separately.
+  *Finding 52 done 2026-11-29 (step 2, layers given):* `Layers.matrix_le_split`/`unsplit`, the two examples. App, later: a layered-claims world with split, unsplit and matrix fits.
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)

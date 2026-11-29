@@ -44,6 +44,7 @@ import Credibility.KMeansBridge
 import Credibility.Trend
 import Credibility.CoreVector
 import Credibility.CoreVectorMoments
+import Credibility.Layers
 import Credibility.FreqSev
 import Credibility.Shock
 import Credibility.ShockMoments

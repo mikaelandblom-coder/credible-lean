@@ -1760,6 +1760,21 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   Correlated residuals are necessary for a gain, not sufficient (Finding 32).
 \end{caveat}
 
+\begin{result}[Claim-size layers: split, unsplit, matrix]\label{res:layers}
+  Claims cut into given layers, $\mu_j$ the vector of layer pure premiums, total $\mathbf 1^{\mathsf T}\mu_j$.
+  With a known collective, $\operatorname{Var}\mu_j = \Lambda$, noise $S$, the matrix blend
+  $Z^* = \Lambda(\Lambda + S)^{-1}$ has MSE for the total at most that of one $z_\ell$ per layer (split) and of one
+  $z$ on the total (unsplit); a diagonal $Z$ has MSE
+  $\sum_{ij}(z_iz_j(\Lambda + S)_{ij} - z_i\Lambda_{ij} - \Lambda_{ji}z_j + \Lambda_{ij})$.
+  \lean{Credibility.Layers.matrix_le_split}
+  \lean{Credibility.Layers.matrix_le_unsplit}
+  \lean{Credibility.Layers.mse_diagonal}
+\end{result}
+\use Blend the layer vector with $Z^*$; it reads the low layer's data for the high layer.
+\begin{caveat}
+  Split need not beat unsplit: it loses when layer levels move together with comparable noise (Finding 52).
+\end{caveat}
+
 \begin{result}[The bias of the pure premium]\label{res:prodBias}
   For unbiased linear predictions $\hat\varphi$ of $\mu_{jF}$ and $\hat\psi$ of
   $\mu_{jY}$ (weights $A$ with $U^{\mathsf T}A = I$), for every distribution,
@@ -2018,6 +2033,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.VcKappa.coefA_eq}
   \lean{Credibility.VcKappa.zeta_lt}
   \lean{Credibility.VcKappa.coefC_smul}
+  \item[{52. Layered claims: the matrix blend beats split and unsplit; split and unsplit have no order.}] For any premium the matrix blend over layers is at least as good as one $z$ per layer or one $z$ on the total (Result~\ref{res:layers}); split loses with levels that move together, e.g.\ $\Lambda = \mathbf 1\mathbf 1^{\mathsf T}$, $S = (1, \tfrac12; \tfrac12, 1)$: $7/4$ against $12/7$.
+  \lean{Credibility.Layers.split_lt_unsplit_example}
+  \lean{Credibility.Layers.unsplit_lt_split_example}
 \end{description}
 
 \end{document}

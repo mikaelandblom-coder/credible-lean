@@ -7,6 +7,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- Finding 52 (2026-11-29): a possible topic, credibility by claim-size layers (matrix blend, layer moments from claims, where to cut), with the Wisconsin property data.
 - (Cleared 2026-11-28: Findings 47–50 in §2 and E8.)
 - S85 (Hachemeister, first real data): a common trend reads as cross-cohort correlation (ρ̂ 0.50 → 0.03
   after detrending). The proposal calls a known claim trend "not needed for the card data"; card data
