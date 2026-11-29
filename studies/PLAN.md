@@ -371,7 +371,7 @@ Finished items are in `studies/PLAN-done.md`.
   93% of all ΣY⁴: on property data a claim-based κ̂ is unbiased but a one-claim statistic. Candidate remedy from
   the literature, unread: trimming large claims at an MSE-optimal threshold (Gisler 1980; robust credibility,
   Künsch 1992, Gisler & Reinhard 1993), the excess priced separately.
-  *S93 (2026-11-29, step 3, `runs/lgpif-layers.js`):* on LGPIF split beats unsplit on MAE (−2.3% of pool ± 0.8), matrix no better than split (Λ̂ ≈ 0 above layer 1), MSE separates nothing; freq×sev under-prices 9%.
+  *S93 (2026-11-29, step 3, `runs/lgpif-layers.js`):* on LGPIF split beats unsplit on MAE (−2.3% of pool ± 0.8), matrix no better than split (Λ̂ ≈ 0 above layer 1), MSE separates nothing; freq×sev under-prices 9%, its moment bias correction fails, rescaled it is no better than unsplit.
   *Finding 52 done 2026-11-29 (step 2, layers given):* `Layers.matrix_le_split`/`unsplit`, the two examples. App, later: a layered-claims world with split, unsplit and matrix fits.
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,

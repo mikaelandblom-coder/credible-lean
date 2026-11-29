@@ -7,7 +7,8 @@
 // Fits of the total next-year pure premium, all from the same moment estimates (multidimensional
 // Bühlmann–Straub, B&G 2005 ch. 7; Ŝ within, Λ̂ between, projected to PSD; collective = coverage-weighted mean):
 //   pool, own, unsplit (one z on the total: P = 1 with 1ᵀŜ1, 1ᵀΛ̂1), split (one z per layer), matrix (Z*),
-//   freq×sev (BS on claim frequency, BS on mean severity weighted by claim counts, product).
+//   freq×sev (BS on claim frequency, BS on mean severity weighted by claim counts, product), fs+corr (plus the
+//   product's bias (1 − zF zY)L̂_FY), fs+bal (rescaled to the training years' losses).
 // Noise Ŝ two ways: 'years' (within-entity residuals, B&G) and 'claims' (ΣY_ℓY_m/Σw, compound-Poisson profile).
 // Held out: leave one year out (fit the other four, predict it), coverage-weighted. Run: node studies/runs/lgpif-layers.js
 'use strict';
@@ -98,7 +99,7 @@ function mbs(X, v, Snoise) {
   // here (Λ̂ near singular: no detectable heterogeneity in the upper layers) and gave a top-layer collective 30× too high.
   void Zs; const mu = xw;
   const pred = mean.map((m, j) => mu.map((x, k) => x + mv(Z[j], m.map((y, i) => y - mu[i]))[k]));
-  return { pred, Z, S, Lam, LamRaw, ev, mu, wt };
+  return { pred, Z, S, Lam, LamRaw, ev, mu, wt, mean };
 }
 const tot = (v) => sum(v);
 const ones = Array(L).fill(1);
@@ -138,6 +139,18 @@ function fits(train, Sclaims) {
   const F = mbs(ids.map((_, j) => train.map((t) => [w[j][t] > 0 ? cnt[j][t] / w[j][t] : 0])), ids.map((_, j) => train.map((t) => w[j][t])), null);
   const Sv = mbs(ids.map((_, j) => train.map((t) => [cnt[j][t] > 0 ? sevSum[j][t] / cnt[j][t] : 0])), ids.map((_, j) => train.map((t) => cnt[j][t])), null);
   out['freq×sev'] = ids.map((_, j) => F.pred[j][0] * (Sv.wt[j] > 0 ? Sv.pred[j][0] : Sv.mu[0]));
+  // Bias of the product (collective known; count and mean size uncorrelated within an entity, sizes independent of
+  // counts): E[φ̂ψ̂] − E[μFμY] = −(1 − zF·zY)·L_FY. Correction: add (1 − zF zY)·L̂_FY, with L̂_FY the coverage-weighted
+  // cross-product of entity means over entities with claims (no noise cross term to subtract, by the same assumption).
+  const zF = F.Z.map((Zj) => Zj[0][0]), zY = Sv.Z.map((Zj) => Zj[0][0]), fbar = F.mu[0], ybar = Sv.mu[0];
+  let lnum = 0, lden = 0;
+  ids.forEach((_, j) => { if (!(Sv.wt[j] > 0)) return; lnum += F.wt[j] * (F.mean[j][0] - fbar) * (Sv.mean[j][0] - ybar); lden += F.wt[j]; });
+  const LFY = lnum / lden;
+  out['fs+corr'] = out['freq×sev'].map((x, j) => x + (1 - zF[j] * zY[j]) * LFY);
+  // Off-balance: rescale to the training years' total losses (the actuary's usual fix).
+  const lossTrain = sum(ids.map((_, j) => sum(train.map((t) => tot(loss[j][t]))))), predTrain = sum(ids.map((_, j) => F.wt[j] * out['freq×sev'][j]));
+  out['fs+bal'] = out['freq×sev'].map((x) => x * lossTrain / predTrain);
+  out._fs = { LFY, fbar, ybar, scale: lossTrain / predTrain };
   return out;
 }
 const Sclaims = (train) => {
@@ -159,6 +172,7 @@ console.log(`coverage per entity, 5 years ($M) min/10%/median/90%/max: ${qs(covT
   const f = fits([0, 1, 2, 3, 4], Sclaims), d = f._diag, dc = f._diagC;
   const fm = (A, s = 1) => A.map((r) => r.map((x) => (x * s).toPrecision(3)).join(' ')).join(' | ');
   console.log('\nall five years, pure premium in $ per $M coverage:');
+  console.log(`freq×sev: f̄ = ${f._fs.fbar.toFixed(4)} claims per $M, ȳ = $${f._fs.ybar.toFixed(0)}, L̂_FY = ${f._fs.LFY.toFixed(1)} (${(f._fs.LFY / (f._fs.fbar * f._fs.ybar) * 100).toFixed(1)}% of f̄ȳ), balance factor ${f._fs.scale.toFixed(3)}`);
   console.log(`collective mu (matrix, years) per layer: ${d.mu.map((x) => x.toFixed(0)).join(' / ')}`);
   console.log(`S  (years, per $M of volume):  ${fm(d.S)}`);
   console.log(`S  (claims):                   ${fm(dc.S)}`);
@@ -172,7 +186,7 @@ console.log(`coverage per entity, 5 years ($M) min/10%/median/90%/max: ${qs(covT
 }
 
 // ---- held out: leave one year out
-const names = ['pool', 'own', 'unsplit/years', 'split/years', 'matrix/years', 'unsplit/claims', 'split/claims', 'matrix/claims', 'freq×sev'];
+const names = ['pool', 'own', 'unsplit/years', 'split/years', 'matrix/years', 'unsplit/claims', 'split/claims', 'matrix/claims', 'freq×sev', 'fs+corr', 'fs+bal'];
 const acc = Object.fromEntries(names.map((n) => [n, { se: 0, ae: 0, pred: 0 }]));
 const perEnt = ids.map(() => Object.fromEntries(names.map((n) => [n, { se: 0, ae: 0 }]))); // for clustered SEs
 let wsum = 0, actual = 0;
@@ -202,6 +216,6 @@ for (const key of ['se', 'ae']) {
   console.log(`\n${key === 'se' ? 'MSE' : 'MAE'} difference to unsplit (same S), % of pool, ± entity-clustered SE:`);
   for (const mode of ['years', 'claims']) for (const n of [`split/${mode}`, `matrix/${mode}`]) {
     const [d, e] = se1(n, `unsplit/${mode}`, key); console.log(`  ${n.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}`); }
-  const [d, e] = se1('freq×sev', 'unsplit/years', key); console.log(`  ${'freq×sev'.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}  (vs unsplit/years)`);
+  for (const n of ['freq×sev', 'fs+corr', 'fs+bal']) { const [d, e] = se1(n, 'unsplit/years', key); console.log(`  ${n.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}  (vs unsplit/years)`); }
 }
 
