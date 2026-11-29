@@ -67,7 +67,7 @@ Target changes from `μⱼ` to next year's value `aⱼ + bⱼ (T+1 − t̄ⱼ)`.
 
 ### Step 4: evolving levels (later).
 
-Random-walk or AR(1) levels (Gerber & Jones 1975; Bühlmann & Gisler, ch. 10,
+Random-walk or AR(1) levels (Gerber & Jones 1975; Bühlmann & Gisler, ch. 9,
 evolutionary credibility / Kalman filter). Ties in with the "serial
 correlation" item in the roadmap: recent years get more weight. Only after
 step 3.

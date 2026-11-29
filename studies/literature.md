@@ -1632,7 +1632,7 @@ For `CrossFit.lean`, `PreTestNormal.lean` (Finding 43), paper §Open directions 
   the number of clusters by information criteria fitted on the same data; no selection correction.
   Used: Diao & Weng's pruning is the precedent for the app's criterion (cross-fitted score).
 
-### 10y. Estimating the group variance in hierarchical credibility (2026-11-27; from memory, not fetched)
+### 10y. Estimating the group variance in hierarchical credibility (2026-11-27; from memory, not fetched; §6.6 pp. 162–163 checked 2026-11-29, see §10ad)
 For `GroupPoolWeights.lean` (PLAN G4). **Bühlmann & Gisler (2005), ch. 6**: hierarchical credibility
 estimates the variance components bottom-up, a Bühlmann–Straub `τ̂²` within each group, pooled, then the
 between-group variance from the spread of the group means minus their estimated noise; each step is a
@@ -1675,8 +1675,9 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
 - **Used here.** The idea (match the `σ⁴` and `κ` parts of the expectation exactly), generalized to unequal
   volumes when the variance and cumulant profiles are known up to scale (`VcW.integral_vcWCorr`).
 - **Not found:** the bias of the "variance of the yearly terms" estimate (the app's `Wⱼ`) in credibility
-  texts; Bühlmann–Gisler §4 estimate `σ²` but not the variance of its estimate. Credibility for variances
-  (`ζⱼ`) is the hierarchical variance-component idea one level up (literature §10y).
+  texts. Bühlmann–Gisler §4.8 give the variance of `Sᵢ` only under conditional normality (eq. 4.23, see
+  the B&G entry below); credibility for variances (`ζⱼ`) is the hierarchical variance-component idea one
+  level up (literature §10y).
 
 
 ### 10ab. The Hachemeister data as a benchmark (2026-11-28, for S85; from memory, not fetched)
@@ -1706,3 +1707,46 @@ IIASA Research Memorandum; no Giornale version found), Lo, Fung & Zhu (2006, IME
 paper is 2007, 37(2)), Schnapp, Driscoll, Zacharias & Josephson (2000, CAS Forum Winter, *Ratemaking
 considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamper. Ser. A 153). Still
 unchecked: Ebrahimzadeh et al. (2013, CSTM 42(18)) and the title of Yang & Wang (2024, CSTM 53(8), 2945–2960).
+
+### 10ad. Bühlmann & Gisler (2005): contents, §4.8–4.9, §6.6 (owner's photos, 2026-11-29)
+Read: table of contents (pp. XV–XVIII), pp. 94–96 and 162–163. Not seen: p. 93 (start of §4.8, eq. 4.22),
+p. 164 (the higher levels of §6.6).
+- *Chapters (contents).* 4 Bühlmann–Straub (§4.8 estimation of `σ²`, `τ²`, p. 93; §4.9 empirical
+  estimator, p. 95); 5 large claims (semi-linear credibility with truncation); 6 hierarchical (§6.6
+  estimation, p. 162); 7 multidimensional (§7.3 multidimensional BS, p. 177; §7.3.5 its estimation,
+  p. 185; §7.4 data compression); 8 regression (§8.3.2 Hachemeister, p. 205; §8.4 linear trend, p. 208);
+  **9 evolutionary models and recursive calculation (§9.5 Kalman filter, p. 230)**; 10 *multidimensional*
+  evolutionary models (§10.4 a collective with joint and individual movements, §10.6 decomposition
+  into an individual and a common component). So a random-walk/AR(1) level is ch. 9 (the paper said
+  ch. 10; corrected). Ch. 10.4/10.6 (common movements of a collective) is the evolutionary cousin of our
+  period shocks; not read.
+- *`σ²` (§4.8, eqs. 4.23–4.24).* `Sᵢ = (n−1)⁻¹ Σⱼ wᵢⱼ(Xᵢⱼ − Xᵢ)²`. Optimal pooling weights would be the
+  precisions `(E[(Sᵢ − σ²)²])⁻¹`, which "depend on moments up to the fourth order ... this line of
+  thinking is not helpful". Under conditional normality (4.23): `E[(Sᵢ − σ²)²] = 2/(n−1)·E σ⁴(Θ) +
+  E[(σ²(Θᵢ) − σ²)²]`, the same for every `i`, so equal weights: `σ̂² = I⁻¹ Σ Sᵢ` (4.24), unbiased and
+  consistent; "other weights which would be better in a multitude of situations are not known".
+  - **For us.** (4.23) is exactly `VcKappa.zeta_eq`'s `β² + Wⱼ` with `κ = 0`: `Wⱼ = A(σ̄⁴ + β²)`,
+    `A = 2/(n−1)` for equal volumes (`coefA_const`). `VcKappa` adds the fourth-cumulant term `Cκ`,
+    `C = 1/(nw)` for equal volumes, distribution-free: with skewed claims (compound Poisson) the noise of
+    `Sᵢ` *does* depend on `i` through the volume, which is what B&G call unknown. B&G's verdict (fourth
+    moments need new structural parameters) is S89's open point (`κ̄` not estimable from aggregate data).
+    Precedent to cite: the normal case is B&G's (4.23); the volume term and `ζⱼ` are ours.
+- *`τ²` (§4.8, eqs. 4.25–4.27).* Equal `w_i•`: `T − σ̂²/w_i•`. General: `T = I/(I−1)·Σ (w_i•/w••)(Xᵢ − X̄)²`,
+  `τ̂² = c·(T − Iσ̂²/w••)`, `c = (I−1)/I·{Σ (w_i•/w••)(1 − w_i•/w••)}⁻¹` (4.26): unbiased; consistent if no
+  risk dominates (`Σ (w_i•/w••)² → 0`, proof in De Vylder & Goovaerts [DG81]); may be negative, then
+  `max(·, 0)` (4.27), "no longer unbiased". This is the estimator our `fitBS` and `Model.tauHatBS_*`
+  (Finding 49) use; matches.
+- *§4.9.* Empirical estimator `α̂ᵢ = w_i•/(w_i• + κ̂)`, `κ̂ = σ̂²/τ̂²`, `μ̂₀ = Σ α̂ᵢXᵢ/Σ α̂ᵢ`; if `τ̂² = 0`,
+  `μ̂₀ = Σ (w_i•/w••)Xᵢ`. `κ̂ = c⁻¹(w••/I)(F − 1)⁻¹` (4.28) with the ANOVA `F = [SS_b/(I−1)]/[SS_w/(I(n−1))]`:
+  credibility is zero iff `F ≤ 1`. The truncation is a hard threshold on an F statistic, the pre-test
+  reading of `PreTestNormal` (Finding 43) one level down (shrink to the collective iff no detectable
+  difference).
+- *Hierarchical (§6.6, pp. 162–163).* `μ₀` by the homogeneous estimator; "for the two lowest levels"
+  (`σ²`, `τ₁²`) estimators analogous to BS, "for the higher levels ... another approach will be
+  recommended" (p. 164, not seen). `σ̂² = S = Σᵢ (nᵢ − 1)/(n• − |I|)·Sᵢ` (pooled by degrees of freedom;
+  unequal `nᵢ` allowed here, unlike 4.24). `τ₁²`: per node `h`, the BS estimator (4.26) on the risks
+  under `h`, `T̂ₕ⁽¹⁾ = cₕ{|Iₕ|/(|Iₕ|−1)·Σ (w_i•/zₕ)(Bᵢ − B̄ₕ)² − |Iₕ|σ̂²/zₕ}`, unbiased given `Φₕ`; then
+  combined over `h` (the choice is on p. 164). So §10y's "BS within each group, pooled" is confirmed for
+  `τ₁²`; how `τ₂²` and the pooling weights are chosen is still to check. Risks independent given the
+  tree throughout (no correlated noise): `GroupPoolWeights`' correlated-noise pair pools stay new.
+

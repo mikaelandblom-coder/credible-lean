@@ -63,7 +63,7 @@ Lean work (**lean** environment).
   `CoreVector.moments_bestZ_buhlmannGisler`). Compare with the homogeneous `z` of eq. (26).
 - [ ] **General target (evolutionary credibility).** Predict any random target `Y` with known
   `Cov(Y, μ̂)` instead of the fixed level `μⱼ`. Gives next period's claim under random-walk or
-  AR(1) levels (Gerber & Jones 1975; Bühlmann & Gisler ch. 10, Kalman filter), and joins the
+  AR(1) levels (Gerber & Jones 1975; Bühlmann & Gisler ch. 9, Kalman filter), and joins the
   serial-correlation item in §2. Check first whether `Core.Estimates` with its `L` already
   covers it.
 - [ ] **Balanced loss.** Loss `ω(δ - X̄)² + (1 - ω)(δ - target)²` (Zhang & Chen 2018,
