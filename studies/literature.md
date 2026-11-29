@@ -1725,7 +1725,9 @@ Merz (**2014**, not 2011 as cited before; Variance 8(1)), Jewell (1973, ORC Repo
 IIASA Research Memorandum; no Giornale version found), Lo, Fung & Zhu (2006, IME 39(1), 99–113; their ASTIN
 paper is 2007, 37(2)), Schnapp, Driscoll, Zacharias & Josephson (2000, CAS Forum Winter, *Ratemaking
 considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamper. Ser. A 153). Still
-unchecked: Ebrahimzadeh et al. (2013, CSTM 42(18)) and the title of Yang & Wang (2024, CSTM 53(8), 2945–2960).
+unchecked: the title of Yang & Wang (2024, CSTM 53(8), 2945–2960). Ebrahimzadeh, Ibrahim, Jemain & Kılıçman (2013),
+*Claim dependence induced by common effects in hierarchical credibility models*, CSTM 42(18), 3373–3400,
+doi 10.1080/03610926.2011.625487 (OpenAlex, 2026-11-29); not read.
 
 ### 10ad. Bühlmann & Gisler (2005): contents, §4.8–4.9, §6.6 (owner's photos, 2026-11-29)
 Read: table of contents (pp. XV–XVIII), pp. 94–96, 162–163 and the end of 164–165. Not seen: p. 93 (start
