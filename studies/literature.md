@@ -1822,3 +1822,22 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   the paper: Bühlmann–Straub's *stated* MSE on correlated cohorts is off by up to the factor `1 ∓ δ`, first
   order, while its efficiency loss is second order.
 
+
+### 10af. Credibility by claim-size layers (2026-11-29, owner's idea: blend each layer separately)
+- *Clark (2011), "Credibility for a Tower of Excess Layers", CAS E-Forum Winter 2011 vol. 2 (also Variance;
+  read in full, open copy).* One account, a tower of XL layers: experience rating per layer, exposure rating
+  from a Pareto curve, and the lower layer's experience times a curve relativity as a third estimator of the
+  next layer; minimum-variance weights `∝ Σ⁻¹1` (his 2.11), written recursively up the tower. Parametric
+  (single-parameter Pareto, delta method for the curve's uncertainty); "vertical" borrowing, no cohorts.
+- *Robbin (2017?), "The Theory of Split Credibility", Variance 7(1), 29–… (open copy; abstract, intro and
+  conclusion read).* Primary/excess split as in the NCCI experience-rating plan, collective risk model. Asks why
+  a split should beat unsplit credibility; finds that with optimal split credibilities it may or may not do
+  appreciably better, and that optimal split values can be negative, above 1, or inverted (excess above primary);
+  calls for a stronger justification. His split is one weight per layer, each layer's own data only.
+- **For us.** Layers make the level a vector (`CoreVector`, P = layers): `μ̂ + Z(μ̂ⱼ − μ̂)`. Unsplit = Z = z·11ᵀ-type
+  use of the total only; Robbin's split = diagonal Z; the full matrix Z (B&G ch. 7; Clark's vertical borrowing,
+  but distribution-free and across cohorts) is optimal for every premium `aᵀμⱼ` in the Loewner order
+  (`CoreVector.bestZ_optimal_dotProduct`), so it dominates both and cannot misbehave in Robbin's sense of losing
+  to unsplit. Layer moments from claims (`ΣY_ℓY_m/Σw`, capped fourth moments) are distribution-free. Not yet
+  checked: B&G ch. 5 (semi-linear credibility with truncation) and ch. 7 examples; Gillam (1989, 1992) on the
+  NCCI split; Mashitz & Patrik (1990), Cockroft (2004), Marcus (2010).
