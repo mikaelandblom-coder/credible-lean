@@ -2626,10 +2626,15 @@ exact price of the blend form and the condition under which it is zero
 the classical inefficiency of least squares: the Kantorovich bound via
 Wielandt's inequality (Bloomfield and Watson 1975; survey by Styan 1983).
 Misspecified covariances in prediction have been studied in animal breeding
-(Henderson 1975) and for kriging (Stein 1999). \emph{New here:} its
-credibility form, free of $\tau^2$ and the noise variances, and the sharp
-two-sided version for equal correlations and for damping (\finding{19},
-\finding{20}).
+(Henderson 1975) and for kriging: Stein (1999, §3.2, after Cleveland 1971)
+bounds the efficiency of a predictor built on a wrong covariance by
+$(a+b)^2/(4ab)$, with $a$ and $b$ the extreme ratios of presumed to true
+variances, for known means, and notes that the wrong covariance misstates the
+predictor's MSE by up to the factor $a$ or $b$, a first-order error against a
+second-order loss in efficiency. \emph{New here:} the version with an
+estimated collective mean, $a$ and $b$ read off the noise correlations alone,
+free of $\tau^2$ and the noise variances, and sharpness within credibility
+models for equal correlations and for damping (\finding{19}, \finding{20}).
 
 \paragraph{Small-area estimation.}
 
@@ -2713,9 +2718,9 @@ was read in full or only from an abstract or summary.
   Goldberger (1962); Huang and Wu (2015), Poon (2013) &
   They note the gap in words; the closed form is new & full \\
   Cost of ignoring correlation in credibility form (\finding{19}, \finding{20}) &
-  Bloomfield and Watson (1975), Styan (1983); Henderson (1975), Stein (1999) &
-  The classical bound is for GLS in general; here free of $\tau^2$, sharp
-  for equal correlations & summaries \\
+  Stein (1999, §3.2), Cleveland (1971); Bloomfield and Watson (1975), Styan (1983) &
+  Their bound, two-sided, for known means; here with an estimated mean, free
+  of $\tau^2$, sharp within credibility models for equal correlations & Stein §3.2 \\
   The shift is the best balance iff the blend is the BLUP; close otherwise
   (\finding{16}, \finding{18}) &
   Wang, Fuller and Qu (2008), Datta et al.\ (2011), via Pfeffermann (2013)

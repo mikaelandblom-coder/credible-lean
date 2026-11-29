@@ -1491,9 +1491,8 @@ web.archive.org (connection dropped), publisher sites.
 - *Price of the blend form (Finding 18).* Huang & Wu (2015) and Poon note the gap qualitatively;
   no citing abstract quantifies it. Stands.
 - *Credibility form of the misspecification price (Findings 19, 20).* Not rechecked in full text:
-  the kriging bounds (Stein 1999, ch. 4) are cited from memory; the paper claims only the
-  credibility form and the sharp two-sided versions for equal correlations and damping. A full
-  read of Stein ch. 4 (a book, no open copy) would settle whether his bound is already two-sided.
+  the kriging bounds were cited from memory as Stein (1999) ch. 4; the right place is §3.2 (read
+  2026-11-29, see §10ae). His Theorem 1 already has the two-sided form; the claim is narrowed there.
 - *Paper §1 item 2 (fit without hand-set parameters, price of fitting BS, bias from skewed data,
   sign of the cross term).* Covered by §§4, 10j, 10l, 10u (Kackar–Harville, Prasad–Rao, Das–Jiang–
   Rao); no new search.
@@ -1785,4 +1784,31 @@ of §4.8, eq. 4.22), the start of p. 164 (end of step ii, step iii for `τ₂²`
     between the two, and S10/S16 are the two ends' failures, matching their warning.
   - *Exercise 6.1 (p. 165):* a small real-looking table, 6 risk groups, own company vs industry
     (`Xᵢ`, `σᵢ²`, `w_i•`): a two-level hierarchical example; a possible app or test fixture.
+
+### 10ae. Stein (1999), *Interpolation of Spatial Data*, §3.2 and §3.5 (owner's photos, 2026-11-29)
+Read: contents (pp. xiii–xvii), pp. 59–61 (§3.2 Finite sample results), 66–67 (start of §3.5). Ch. 4 is
+asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was wrong.
+- *Setting.* Any second-order structure, true `(m₀, K₀)`, presumed `(m₁, K₁)`, no distribution. Condition
+  (3): `0 < a = inf E₁h²/E₀h² ≤ sup E₁h²/E₀h² = b < ∞` over all linear combinations `h` (for matrices:
+  the extreme generalized eigenvalues of `K₁` against `K₀`).
+- *(4), presumed MSE:* `a ≤ E₁e₁²/E₀e₁² ≤ b` for the pseudo-BLP's error `e₁`; "not possible to sharpen".
+- *Theorem 1 (after Cleveland 1971), efficiency:* if `m₀ = m₁ = 0` and (3), then
+  `E₀e₁²/E₀e₀² ≤ 1 + (b − a)²/(4ab) = (a + b)²/(4ab)` for every predictand. Proof: projections, reduction
+  to a two-dimensional space, Kantorovich (Rao 1973, p. 74); Cleveland shows it cannot be sharpened
+  without restricting the space of predictors. Since `b − a` enters squared, a slight misspecification
+  (`a = 1 − ε`, `b = 1 + ε`) costs `≈ ε²` in efficiency but `ε` in the stated MSE; (6): if `K₁ ≤ K₀`
+  everywhere, `E₀e₁²/E₁e₁² ≥ E₀e₁²/E₀e₀² ≥ 1`. "Misspecifying the covariance has a greater impact on
+  evaluating MSEs than on efficiency of point predictions" (Starks & Sparks 1987).
+- *§3.5 (first pages):* asymptotic, infill: what matters is the high-frequency (principal irregular)
+  behaviour of the covariance; examples where `K₁ = K₀/2` still gives efficiency ≈ 1. Not our setting.
+- **For us (Findings 19, 20).** The two-sided bound `(a + A)²/(4aA)` with `a`, `A` taken separately is
+  Stein's Theorem 1 / Cleveland (1971), not new. What remains new: (i) the version with an *estimated*
+  collective mean (BLUP with GLS `μ̂`, the blend; Stein's theorem has known zero means); (ii) the credibility
+  parameterization: for Bühlmann–Straub as the working model, `a = 1 − δ₋`, `A = 1 + δ₊` from the noise
+  correlation matrix alone, free of `τ²` and the noise variances (the common `τ²I` only pulls the ratios
+  toward 1); (iii) sharpness *within* credibility models for equal correlations (attained as `τ² → 0`) and
+  the damped working model, where Cleveland's sharpness is over all problems; (iv) the counterexample that
+  the one-sided `δ = r` does not suffice (Finding 20). Stein's (4) is a second practical point not yet in
+  the paper: Bühlmann–Straub's *stated* MSE on correlated cohorts is off by up to the factor `1 ∓ δ`, first
+  order, while its efficiency loss is second order.
 

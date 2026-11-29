@@ -308,7 +308,10 @@ Gaps, extra hypotheses and new results found while formalizing.
 20. **Equal correlations: the sharp price of ignoring or damping them (new;
    `Core.linMse_damped_le`, `Core.linMse_ignoreCorr_le_two_sided`,
    `Core.linMse_damped_equicorr_le`, `Core.linMse_ignoreCorr_equicorr_le`,
-   `Core.Estimates.damped_mse_le`).**
+   `Core.Estimates.damped_mse_le`).** *Prior art (2026-11-29):* the bound `(a + A)²/(4aA)` with the two
+   extreme variance ratios is Stein (1999, §3.2, Thm 1, after Cleveland 1971) for known means; new here are
+   the estimated-mean (BLUP/blend) version, `a`, `A` from the noise correlations alone, and sharpness within
+   credibility models (literature §10ae).
    Question (owner): the proof of Finding 19 only uses directions `(d̃* + uh, 1)`
    with `Σ hᵢ = 0`, so is the large eigenvalue `1 + (J − 1)r` of an equicorrelated
    noise correlation needed, or does `δ = r` (bound `1/(1 − r²)`) suffice? **No**:
