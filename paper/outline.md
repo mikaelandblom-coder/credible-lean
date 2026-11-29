@@ -83,6 +83,30 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 Old section numbers in dated notes ("Absorbed into paper §n") use the old
 numbering; the "Was" column translates them.
 
+## Lean audit of §5–6 (2026-11-29, second external review, last item)
+
+Every `\hb{}` cited in §5 (Estimating the parameters) and §6 (Why the moments are
+real) was opened in the handbook, and each `\lean{}` declaration's hypotheses and
+conclusion compared with the paper's sentence. Cited: Results 16, 18–23, 26–33, 39–42,
+48, 54. No Lean statement changed and no new finding (the handbook entries already
+state the hypotheses); the paper hid them. Nine mismatches, all fixed in the paper:
+
+| § | Paper said | Lean has | Kind | Declaration |
+|---|---|---|---|---|
+| 5 | classical BS `τ̂²` unbiased in the uncorrelated case | also one common `σ`; biased with `σⱼ` per cohort | hidden hypothesis | `Model.tauHatBS_unbiased` (`_general`) |
+| 5 | unequal lengths: `T − 2` becomes a count per pair | each overlapping pair needs a positive denominator (two shared periods suffice) | hidden hypothesis | `Model.tauHat_unbiased` (Unequal), `den_pos_of_two_le` |
+| 5 | damping has an "exact worst-case price" | an upper bound, for equal correlations or via the eigenvalue range; sharpness only in a docstring | says more | `Core.linMse_damped_equicorr_le`, `Core.Estimates.damped_mse_le` |
+| 5 | `Wⱼ` has an exact unbiased correction | independent (i.i.d.) years, four moments, `T ≥ 4`, equal volumes; any volumes with the noise shape known up to two scales | hidden hypothesis | `VcW.integral_vcWCorr_equal`, `VcW.integral_vcWCorr` |
+| 5 | BS cross term negative for heavy-tailed levels, any volumes | first-order cross term, noise without excess kurtosis, one `σ²` per unit volume | hidden hypothesis | `Cumulants.crossTerm_bs_level_nonpos` |
+| 5 | fitting BS "costs about" `(2/J)·T/(T−1)·(1−z)/z`; own variances at most `z(1−z)·2/(T−1)` | first order, no excess kurtosis, an upper bound | hidden hypothesis | `Cumulants.bsPrice_le_of_balanced`, `ownPrice_sub_pooled_le_of_balanced` |
+| 5 | estimated weights: bias = Σ cov(weight, estimate) | weights sum to one in every draw | hidden hypothesis | `Core.Estimates.integral_randomLin_sub` |
+| 5 | cross-fitted level: bias only through the levels, any volumes | year weights common to all regions; weights independent of the held-out year's noise; zero bias needs weights uncorrelated with the levels | hidden hypothesis | `Core.Estimates.integral_crossFit_sub(_eq_zero)` |
+| 6 | same `z` best for next year's outcome | next year's noise mean 0, uncorrelated with the data and the level | hidden hypothesis | `Core.Estimates.mse_forecast` |
+
+Checked and matching: Results 18, 20, 21, 22, 23, 26 (equal lengths), 27,
+29, 30, 32, 33, 40, 42, 48, 54 (the last two cited only as the method's name, not as
+optimality of the fitted weights).
+
 ## Version and changelog (owner, 2026-11-27)
 
 The title page says "version of <date>, commit <hash>" (`paper/version.tex`,

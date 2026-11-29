@@ -1235,12 +1235,14 @@ actual expectation, for any random variables with the model's moments
 At least two periods ($T \ge 2$) and two cohorts
 ($J \ge 2$); otherwise a denominator is zero (\finding{7}). The thesis does
 not say so, but Bühlmann--Straub needs the same, so this is a gap in the
-statement, not in the method. Its classical $\hat\tau^2$ is the uncorrelated
-special case, unbiased too, once a typo is fixed: the thesis averages the
+statement, not in the method. Its classical $\hat\tau^2$ is the special case
+of uncorrelated cohorts with one common noise variance $\sigma^2$ per unit of volume,
+unbiased there too (not with a $\sigma_j$ per cohort), once a typo is fixed: the thesis averages the
 cohorts' $\hat\sigma_j^2$ with $1/T$ where it should be $1/J$
 (\hb{res:bs_tau}{28}). With cohorts observed over different periods, the
-$T - 2$ in the denominator becomes a volume-weighted count per pair
-(Section~\ref{sec:unequal}).
+$T - 2$ in the denominator becomes a volume-weighted count per pair, and
+each pair that shares a period needs a positive denominator, which two shared
+periods guarantee (Section~\ref{sec:unequal}).
 
 \paragraph{The plug-in \texorpdfstring{$\hat K$}{K-hat}, and damping.}
 
@@ -1269,8 +1271,9 @@ the history, from 0 without correlation to nearly 1 at $\rho = 0.9$ or 20
 years, and no damping at all ($\theta = 1$) is risky with short
 histories: with five years and eight regions, $\hat K$ fails to be positive
 definite in nearly a quarter of the draws (study findings S1, S2). Damping is
-not free either: with the true correlations, damping by $\theta$ has an exact
-worst-case price, between none at $\theta = 1$ and the price of ignoring
+not free either: with the true correlations, damping by $\theta$ has a proved
+worst-case bound, for equal correlations and, through its extreme eigenvalues, for
+any table, between none at $\theta = 1$ and the bound for ignoring
 correlation at $\theta = 0$ (\hb{res:ignoreCorr}{16};
 Section~\ref{sec:special}).
 
@@ -1327,7 +1330,9 @@ gets there by giving the covariances fewer parameters
     come from moment equations: Bühlmann--Straub one level up (S17). The
     noise estimate $W_j$ from a region's own years is low by a relative
     $O(1/T)$ (25\% at five years under normal noise) and has an exact unbiased
-    correction (\hb{res:vcW}{41}), but the corrected $W_j$ makes the rates worse,
+    correction for independent years with finite fourth moments: $T \ge 4$ with equal
+    volumes, any volumes when the noise's shape is known up to two scales
+    (\hb{res:vcW}{41}), but the corrected $W_j$ makes the rates worse,
     by 4 points of the floor on average: unbiased inputs to the
     variances' credibility factor do not give the best factor for the rates
     (\finding{47}, S80). The app keeps the raw $W_j$. A
@@ -1456,8 +1461,9 @@ Harville 1984, Prasad and Rao 1990; \file{studies/literature.md} §4). Under
 normal noise the cross term vanishes; under heavy tails it is negative,
 because a large shock inflates both a cohort's deviation and the variance
 estimates, so the fitted factor shrinks hardest exactly when the raw mean
-is most off (S21). For the Bühlmann--Straub fit this holds for heavy-tailed levels with
-any volumes (\hb{res:bsPrice}{39}); heavy-tailed noise can flip
+is most off (S21). For the Bühlmann--Straub fit, with one noise variance per unit of
+volume, the first-order cross term is never positive when the levels are heavy-tailed and
+the noise has no excess kurtosis, for any volumes (\hb{res:bsPrice}{39}); heavy-tailed noise can flip
 the sign when a cohort's volume sits in one year (Finding 39). That is how a fitted model can beat the best blend with
 fixed weights (S9). The split itself is exact for every distribution: with $A$ the error
 of the best predictor $d^{*\top}x$ and $B = \hat d^\top x - d^{*\top}x$ the fitted predictor's
@@ -1482,7 +1488,8 @@ within-cohort variance, its noise part, and the spread of the cohort means. Thei
 variances and covariances are proved for any distribution
 (\hb{res:bsPrice}{39}), and the spread is uncorrelated with the other
 two only under conditions that the exposure table shows (\finding{37}). In the balanced case
-this gives two laws (\hb{res:bsPrice}{39}). Fitting Bühlmann--Straub costs about
+this gives two laws, to first order (\hb{res:bsPrice}{39}). Without excess kurtosis,
+fitting Bühlmann--Straub costs at most
 $\frac2J\frac{T}{T-1}\frac{1-z}{z}$ of the known-parameter error, and a variance per cohort
 instead of a pooled one costs at most a further $z(1-z)\cdot 2/(T-1)$. The app's ``gain against
 price'' step chooses the fit by comparing the two. It is never more than 3.3 points of error
@@ -1495,8 +1502,8 @@ would guess; Section~\ref{sec:beyond} explains how.
 \paragraph{Estimated weights and skewed claims.}
 
 That guarantee needs symmetry, and claims are skewed. Whatever the distribution, a
-rate built with weights estimated from the same data is biased by exactly the sum of
-the covariances between each weight and the estimate it weights
+rate built with weights estimated from the same data, summing to one in every draw, is
+biased by exactly the sum of the covariances between each weight and the estimate it weights
 (\hb{res:randomWeights}{31}). Fixed weights never are. With right-skewed claims a cohort
 with unlucky large claims gets a high mean and a high variance estimate together, so
 every rate gives it less weight exactly when it is high: fits with a separate
@@ -1516,9 +1523,10 @@ estimates are unbiased for the portfolio however they were built (Section~\ref{s
 A single cohort can still be priced too low. Under correlation that balance is expensive, and a
 cheaper target serves the same purpose: shift all rates to the \emph{cross-fitted} portfolio
 level, each year priced with weights fitted without it, so a year's noise cannot steer its own
-weight. Its bias runs only through the levels, and is
-zero when the weights come from residuals alone (\hb{res:randomWeights}{31}); this holds for any
-volumes, also when they vary by year, and its cost is then priced on the yearly cells
+weight. With independent years and year weights common to all regions, its bias runs only
+through the levels, and is zero when the weights come from residuals alone
+(\hb{res:randomWeights}{31}); the level chooses those common year weights itself, so this holds
+for any volumes, also when they vary by year, and its cost is then priced on the yearly cells
 (\hb{res:balanceCost}{32}). With volumes varying by year it removed the under-pricing
 (from up to $-166$ basis points to within simulation noise, S82). In the app's
 worlds it was unbiased, cost at most one point more than exposure balance without correlation
@@ -1597,7 +1605,8 @@ square-integrable random variables with the stated means and covariances
     $z_j$ of Section~\ref{sec:z} minimises $E(z\hmu_j + (1-z)\hmu - \mu_j)^2$,
     the actual expected squared error (\hb{res:mse}{18}). The same $z_j$ is
     best for next year's outcome, whose error is the level's plus next
-    year's noise variance (\hb{res:forecast}{19}).
+    year's noise variance, as long as next year's noise is uncorrelated with
+    this data and with the level (\hb{res:forecast}{19}).
   \item \emph{``Unbiased'' means the actual expectation.} The expectation of
     any quadratic form in the data is computed from the moments alone, so
     the thesis's estimators of Section~\ref{sec:estimation} (pair covariances, $\hat\tau^2$)

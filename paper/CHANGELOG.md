@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-29
+- §5, §6: claims checked against Lean one by one (second external review, last item): nine hidden hypotheses now stated (common σ for the classical τ̂², positive pair counts, the damping price as a bound, independent years for the corrected Wⱼ and the cross-fitted level, first order and no excess kurtosis for the price laws, weights summing to one, next year's noise uncorrelated with the data).
 - References: nine unchecked titles confirmed; Happ, Maier and Merz is 2014, not 2011.
 - §5 "On real data": the variance blend named as the weak step (S86–S88), in place of "a loss-free cohort needs a guard".
 - The See lines are set small and apart from the text.
