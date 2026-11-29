@@ -1632,7 +1632,7 @@ For `CrossFit.lean`, `PreTestNormal.lean` (Finding 43), paper §Open directions 
   the number of clusters by information criteria fitted on the same data; no selection correction.
   Used: Diao & Weng's pruning is the precedent for the app's criterion (cross-fitted score).
 
-### 10y. Estimating the group variance in hierarchical credibility (2026-11-27; from memory, not fetched; §6.6 pp. 162–163 checked 2026-11-29, see §10ad)
+### 10y. Estimating the group variance in hierarchical credibility (2026-11-27; from memory, not fetched; §6.6 checked 2026-11-29, see §10ad)
 For `GroupPoolWeights.lean` (PLAN G4). **Bühlmann & Gisler (2005), ch. 6**: hierarchical credibility
 estimates the variance components bottom-up, a Bühlmann–Straub `τ̂²` within each group, pooled, then the
 between-group variance from the spread of the group means minus their estimated noise; each step is a
@@ -1709,8 +1709,8 @@ considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamp
 unchecked: Ebrahimzadeh et al. (2013, CSTM 42(18)) and the title of Yang & Wang (2024, CSTM 53(8), 2945–2960).
 
 ### 10ad. Bühlmann & Gisler (2005): contents, §4.8–4.9, §6.6 (owner's photos, 2026-11-29)
-Read: table of contents (pp. XV–XVIII), pp. 94–96 and 162–163. Not seen: p. 93 (start of §4.8, eq. 4.22),
-p. 164 (the higher levels of §6.6).
+Read: table of contents (pp. XV–XVIII), pp. 94–96, 162–163 and the end of 164–165. Not seen: p. 93 (start
+of §4.8, eq. 4.22), the start of p. 164 (end of step ii, step iii for `τ₂²`).
 - *Chapters (contents).* 4 Bühlmann–Straub (§4.8 estimation of `σ²`, `τ²`, p. 93; §4.9 empirical
   estimator, p. 95); 5 large claims (semi-linear credibility with truncation); 6 hierarchical (§6.6
   estimation, p. 162); 7 multidimensional (§7.3 multidimensional BS, p. 177; §7.3.5 its estimation,
@@ -1746,7 +1746,23 @@ p. 164 (the higher levels of §6.6).
   recommended" (p. 164, not seen). `σ̂² = S = Σᵢ (nᵢ − 1)/(n• − |I|)·Sᵢ` (pooled by degrees of freedom;
   unequal `nᵢ` allowed here, unlike 4.24). `τ₁²`: per node `h`, the BS estimator (4.26) on the risks
   under `h`, `T̂ₕ⁽¹⁾ = cₕ{|Iₕ|/(|Iₕ|−1)·Σ (w_i•/zₕ)(Bᵢ − B̄ₕ)² − |Iₕ|σ̂²/zₕ}`, unbiased given `Φₕ`; then
-  combined over `h` (the choice is on p. 164). So §10y's "BS within each group, pooled" is confirmed for
-  `τ₁²`; how `τ₂²` and the pooling weights are chosen is still to check. Risks independent given the
-  tree throughout (no correlated noise): `GroupPoolWeights`' correlated-noise pair pools stay new.
+  combined over `h` (the choice is on p. 164). Step iv (p. 164, seen): `T⁽³⁾ = c{|G|/(|G|−1)·Σ_g
+  (w_g⁽³⁾/z⁽³⁾)(B_g⁽³⁾ − B̄⁽³⁾)² − |G|·(lower-level part)/z⁽³⁾}`, the BS form (4.26) applied to the level-3
+  statistics with the **credibility weights** `w_g⁽³⁾` of Thm 6.4 (not volumes) and the same `c`;
+  unbiased only with `σ²`, `τ₁²`, `τ₂²` known, so the estimates from steps i–iii are plugged in, then
+  `max(·, 0)`. Step iii (`τ₂²`) is evidently the same at level 2. So the "other approach" for higher
+  levels is: BS estimator on the next level's sufficient statistics, credibility-weighted, plug-in,
+  truncate; "bottom-up ... in parallel with the sufficient statistics".
+  - *General remarks (pp. 164–165).* Parameters grow with the number of levels: "be parsimonious".
+    Per-group constants (`σᵢ²`, `τ₁ₕ²`) instead of the averaged components would give stabler groups
+    more weight, but "the imposed estimation error would typically offset the 'theoretical'
+    improvement", as in the BS remarks on pp. 85–86 (not seen).
+  - **For us.** (1) `GroupPoolWeights`: B&G's between-group estimate is a plug-in, unbiased only at
+    known lower-level parameters and with weights fixed by Thm 6.4; ours is an exactly unbiased pool
+    of pair estimators with the least-variance weights (`pairPool_blue_optimal`), and allows noise
+    correlated across cohorts. Both stay new. (2) The per-group-constants remark is B&G's binary
+    choice (averaged vs separate); our variances by credibility (`ζⱼ`, S17, `VcKappa`) is the blend
+    between the two, and S10/S16 are the two ends' failures, matching their warning.
+  - *Exercise 6.1 (p. 165):* a small real-looking table, 6 risk groups, own company vs industry
+    (`Xᵢ`, `σᵢ²`, `w_i•`): a two-level hierarchical example; a possible app or test fixture.
 

@@ -12,7 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-29
-- §5 (variances by credibility): cites Bühlmann and Gisler's normal-theory noise of σ̂² (eq. 4.23) and says what skewed claims add; open directions: evolutionary credibility is their ch. 9, not ch. 10.
+- §5 (variances by credibility): cites Bühlmann and Gisler's normal-theory noise of σ̂² (eq. 4.23) and says what skewed claims add, and their warning on per-group variances; open directions: evolutionary credibility is their ch. 9, not ch. 10.
 - §9, novelty table: Poon and Lu (2015) now checked in the article itself (model, estimators, crop data, simulation), not only via Poon's thesis; it also assumes equal histories, so the per-pair count (Finding 9) stays new.
 - §5, §6: claims checked against Lean one by one (second external review, last item): nine hidden hypotheses now stated (common σ for the classical τ̂², positive pair counts, the damping price as a bound, independent years for the corrected Wⱼ and the cross-fitted level, first order and no excess kurtosis for the price laws, weights summing to one, next year's noise uncorrelated with the data).
 - References: nine unchecked titles confirmed; Happ, Maier and Merz is 2014, not 2011.
