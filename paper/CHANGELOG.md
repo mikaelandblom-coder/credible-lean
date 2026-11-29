@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-11-29
+- §9 new table "Novelty, claim by claim": each "new here" with its closest prior work, what differs, and whether that work was read in full; the "from abstracts" caveats in §9 and §11 now point to it.
+
 ## 2026-11-28
 - New: a reference list (before the appendices), so the PDF stands alone; unchecked titles are marked as such.
 - §1.1, §5, §6: what is proved is stated exactly: "every result the paper calls proved"; for the app's fit,

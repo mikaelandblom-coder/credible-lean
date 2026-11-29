@@ -2581,8 +2581,7 @@ over time and keeps risks independent. \emph{Used:} the blend, Bühlmann--Straub
 case, hierarchical credibility as the target, and from Poon and Lu (2015)
 correlated noise within a period in the Bühlmann--Straub form and the pair
 estimators of the noise covariances, and from Poon (2013, ch.~5) the same
-noise in regression credibility. \emph{New here} (Poon, Yeo and Valdez,
-and Ebrahimzadeh et al.\ 2012 and 2013 read in full; the rest from abstracts): the blend's
+noise in regression credibility. \emph{New here} (the table at the end of this section says what was read in full): the blend's
 factor for any positive definite $K$, when it leaves $[0,1]$ and what to
 report instead (\finding{3}, \finding{17}), and the group model with
 correlated noise (\finding{13}).
@@ -2662,11 +2661,51 @@ set aside exposure-weighted $k$-means on the raw rates. \emph{New here:} that ex
 credibility pooling is exactly weighted $k$-means, and the interval result
 for the blend with a common noise level (\finding{14}).
 
+\paragraph{Novelty, claim by claim.}
+
+Each ``new here'' against the closest prior work found
+(\file{studies/literature.md} §10q, §10q2). ``Read'' says whether that work
+was read in full or only from an abstract or summary.
+\begin{center}\small
+\begin{tabular}{p{0.25\textwidth}p{0.24\textwidth}p{0.31\textwidth}p{0.1\textwidth}}
+  \toprule
+  New here & Closest prior work & What differs & Read \\
+  \midrule
+  The factor for any positive definite $K$; when it leaves $[0,1]$, and
+  the own-data weight to report (\finding{3}, \finding{17}) &
+  Poon and Lu (2015), Poon (2013); Huang and Wu (2015) &
+  Same noise model; they give the predictor, not the blend's factor, and
+  nothing on $z_j \notin [0,1]$ & full (Poon's thesis, not the article) \\
+  Group levels with correlated noise and pair estimators (\finding{13}) &
+  Ebrahimzadeh et al.\ (2013, \emph{Comm.\ Stat.}; three-level common effects); Jewell (1975),
+  Taylor (1979) & Theirs: permanent common effects, or noise independent
+  across risks & abstract \\
+  Exact price of the blend form, and when it is zero (\finding{18}) &
+  Goldberger (1962); Huang and Wu (2015), Poon (2013) &
+  They note the gap in words; the closed form is new & full \\
+  Cost of ignoring correlation in credibility form (\finding{19}, \finding{20}) &
+  Bloomfield and Watson (1975), Styan (1983); Henderson (1975), Stein (1999) &
+  The classical bound is for GLS in general; here free of $\tau^2$, sharp
+  for equal correlations & summaries \\
+  The shift is the best balance iff the blend is the BLUP; close otherwise
+  (\finding{16}, \finding{18}) &
+  Wang, Fuller and Qu (2008), Datta et al.\ (2011), via Pfeffermann (2013)
+  and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP or
+  posterior mean; here the blend, which is not & full (the two surveys) \\
+  Per-pair count for unequal histories (\finding{9}) &
+  Poon (2013) & Poon's risks share all periods & full \\
+  Exposure-weighted pooling is weighted $k$-means; intervals (\finding{14}) &
+  van Rijn, Weber and Merz (2026); Fisher (1958) & They cluster credibility
+  estimates with plain $k$-means & full \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
 \watch
 \begin{itemize}
   \item \emph{Read from abstracts.} The credibility works behind a
-    ``new here'' were read in full (Poon 2013, Yeo and Valdez, Ebrahimzadeh
-    et al., Huang and Wu); most others were collected from abstracts,
+    ``new here'' were read in full, except where the table above says
+    otherwise; most others were collected from abstracts,
     summaries and reviews, and some references are from memory (\file{studies/literature.md}). A
     precedent found later moves a ``new here'' to ``used''.
   \item \emph{The full list,} with what was taken from each and for which
@@ -2837,8 +2876,9 @@ price, which can be computed from the data.
 
 \paragraph{What is not settled.}
 
-The claims of novelty rest on a literature search partly from abstracts
-(Section~\ref{sec:related}). The recommendations for fitted models rest on
+The claims of novelty rest on a literature search in which two of the
+seven closest prior works were read only in summary (the table in
+Section~\ref{sec:related}). The recommendations for fitted models rest on
 simulation in the worlds described in Section~\ref{sec:estimation}, not on
 theorems, and the monthly world is not anchored to real data; one small public
 data set has been fitted (S85). A tested fit for
