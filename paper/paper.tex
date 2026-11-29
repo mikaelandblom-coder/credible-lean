@@ -1641,7 +1641,7 @@ The floor is also an average over the cohorts' levels. Fix the
 level $\theta_j$ of one cohort instead, with estimate of variance $D_j$ and a fixed collective mean
 $m$: the blend's error is $z_j^2D_j + (1 - z_j)^2(m - \theta_j)^2$, noise plus the squared bias
 towards the collective. Its second term is what the average hides. It has an unbiased estimate
-from the cohort's own data (Stein's unbiased risk estimate), so it can be reported per cohort
+from the cohort's own data (Stein's unbiased risk estimate; Stein 1981), so it can be reported per cohort
 (\hb{res:givenLevel}{22}). Asked
 given the levels, the best collective mean also changes. Over cohorts with volumes $u_j$, the $m$
 with the smallest total error weights the levels by $u_j(1 - z_j)^2$, and the same weights on the

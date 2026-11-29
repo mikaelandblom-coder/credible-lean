@@ -7,6 +7,9 @@ renamed, unfinished or renumbered result.
   currently Result n; \\hbsec{label}{n}: a handbook section, currently n.
 - \\finding{n}: item n exists in FINDINGS.md.
 - \\file{path}: the file exists in the repository.
+- References (paper/references.tex): every entry is cited in the text (its
+  first author's surname near its year), and every author-year citation in
+  the text has an entry.
 
 The handbook number is written in the paper (so it reads in the source and
 needs no cross-document lookup in TeX or plasTeX) next to the label (so a
@@ -48,6 +51,34 @@ def handbook_numbers():
             nums[m.group(1)] = pending
             pending = None
     return nums
+
+
+REFS = ROOT / "paper" / "references.tex"
+SKIP = {"Section", "Finding", "Handbook", "Table", "Version", "November",
+        "The", "In", "Stockholm", "Appendix"}
+
+
+def references_check(body):
+    """Entries without a citation, and citations without an entry."""
+    refs = strip_comments(REFS.read_text())
+    flat = re.sub(r"\s+", " ", body)
+    entries = re.findall(r"\\bib\{(.*?)\((\d{4})\)", refs)
+    keys, bad = set(), []
+    for auth, yr in entries:
+        names = re.findall(r"[A-ZÄÖÜ][a-zäöüé\-]+", auth)
+        keys |= {(n, yr) for n in names}
+        first = names[0]
+        years = [m.start() for m in re.finditer(yr, flat)]
+        if not any(abs(m.start() - y) < 160 for m in re.finditer(re.escape(first), flat)
+                   for y in years):
+            bad.append(f"reference {auth.strip()} ({yr}) is not cited in the text")
+    pat = (r"([A-Z][a-zäöüé'\-]+)(?:'s)?(?:,? (?:and |et al\.\\? )?[A-Z][a-zäöüé\-]+)*"
+           r"(?: et al\.)?(?:\\ )?\s*\(?((?:19|20)\d\d)")
+    for m in re.finditer(pat, flat):
+        n, yr = m.group(1).replace("'s", ""), m.group(2)
+        if n not in SKIP and (n, yr) not in keys:
+            bad.append(f"citation {n} {yr} has no entry in references.tex")
+    return sorted(set(bad)), len(entries)
 
 
 def main():
@@ -104,9 +135,13 @@ def main():
         if not (ROOT / p).exists():
             bad.append(f"\\file{{{p}}}: no such file")
 
+    rb, nrefs = references_check(body)
+    bad += rb
+
     for b in bad:
         print("paper:", b)
-    print(f"paper: {len(names)} Lean names, {len(cites)} handbook citations; "
+    print(f"paper: {len(names)} Lean names, {len(cites)} handbook citations, "
+          f"{nrefs} references; "
           f"{len(bad)} problems")
     return 1 if bad else 0
 
