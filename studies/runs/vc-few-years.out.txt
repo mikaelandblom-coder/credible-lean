@@ -1,0 +1,17 @@
+T = 2, equal volumes: Wⱼ 2.4e-30 0.0e+0 1.8e-30 0.0e+0 2.2e-29 2.6e-32 2.0e-31 6.0e-30; ζⱼ 1.00 1.00 1.00 1.00 1.00 1.00 1.00 1.00
+T = 2, volumes ×2 apart: Wⱼ 9.3e-2 4.3e-4 7.3e-2 1.3e+0 7.9e-3 1.7e-4 1.4e-2 1.1e-3; ζⱼ 0.92 1.00 0.94 0.46 0.99 1.00 0.99 1.00
+
+simulated (app world, J = 8, noiseSpread 2, ρ = 0.3, 400 draws): rates MSE relative to the floor | ζⱼ 10/50/90%
+  T =  2  own 432  corrW 519  model 453  log 520   | ζ own 1.00 / 1.00 / 1.00, corrW 0.03 / 0.99 / 1.00
+  T =  3  own 326  corrW 361  model 298  log 322   | ζ own 0.29 / 1.00 / 1.00, corrW 0.10 / 0.99 / 1.00
+  T =  5  own 234  corrW 249  model 206  log 216   | ζ own 0.31 / 1.00 / 1.00, corrW 0.08 / 1.00 / 1.00
+  T = 10  own 180  corrW 182  model 159  log 174   | ζ own 0.46 / 1.00 / 1.00, corrW 0.42 / 1.00 / 1.00
+
+workers' comp, fit on 2 years: ζⱼ own-W 1.00 / 1.00 / 1.00 (Wⱼ = 0 for 6 of 121)
+workers' comp held out (fit years 1..k, predict k + 1, k = 2..6, summed), relative to pool: all | small classes
+  pool    100.0 |  100.0
+  BS       42.4 |   55.7
+  own      42.3 |   54.4
+  corrW    42.3 |   55.8
+  model    40.9 |   54.5
+  log      40.7 |   54.0

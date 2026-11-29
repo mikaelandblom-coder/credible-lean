@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S87, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S88, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S88 | `runs/vc-few-years.js`, `runs/variance-credibility.js` | The variance blend's own-data Wⱼ is exactly 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is small by chance, so ζⱼ ≈ 1; a model Wⱼ = σ̂⁴·2/(T − 1), the same for all, is better in 27 of 45 worlds (mean 116 vs 121, worst +6, best −82), and slightly on workers' comp |
 | S87 | `runs/workerscomp-varW.js` | Why the variance blend (S17) does not pool the small workers' comp classes: their σⱼ² really differ (relative spread 64 vs noise 0.33, even around a variance function p̂ = 1.09), so ζⱼ ≈ 0.99 for any target; pooled-model Wⱼ or a φμᵖ target: all 43.6 vs 44.9, small classes 47.6 vs 46.3 (mixed) |
 | S86 | `runs/workerscomp.js` | Real data with z across [0, 1] (Klugman's workers' comp, 121 classes × 7 years): held out, corrBS beats BS by 9% on the small classes, all of it from per-class variances (ρ = 0 the same); ρ̂ = 0.17 is year effects (−0.01 detrended); all-zero classes get σ̃ⱼ² = 0, z = 1, rate 0 |
 | S85 | `runs/hachemeister.js` | First real data (Hachemeister 1975, 5 states × 12 quarters): BS reproduces actuar exactly; raw ρ̂ = 0.50 is the common inflation trend (0.03 after removing it); what moves the rates is per-state σ̃ⱼ² (state 4: 1443 → 1372); held out, cBS ≈ own, BS a few $ worse |
@@ -1217,3 +1218,25 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     but an estimate of 0 that no claim model with a positive mean allows. A guard is a rule, not a moment: treat
     σ̂ⱼ² = 0 (or a class with no claims) as missing and use the group value. Parked (PLAN Pending), since it moves
     held-out error by little; ζ from moments is dominated by the few classes with extreme σ̂ⱼ² (one β² for all).
+- S88. *[exact + numerical]* **How much the variance blend trusts few years** (owner, 2026-11-29: "with only 2
+    observations the confidence in the cohort σ should be about 0, whatever the group σ"). corrBS's ζⱼ =
+    β²/(β² + Wⱼ) takes Wⱼ, the noise of σ̂ⱼ², from the cohort's own yearly terms uⱼₜ = wⱼₜ(Xⱼₜ − μ̂ⱼ)²T/(T − 1).
+    *[exact]* With T = 2 and equal volumes Xⱼ₁ − μ̂ⱼ = −(Xⱼ₂ − μ̂ⱼ), so uⱼ₁ = uⱼ₂, Wⱼ = 0 and ζⱼ = 1 for any data:
+    full trust in a variance from two years, the opposite of the intuition. With volumes ×2 apart Wⱼ is small, not 0
+    (ζⱼ 0.46–1.00). More generally Wⱼ scales like σ̂ⱼ⁴, so a cohort whose years happen to lie close together
+    looks precise; under two-point noise (|Xⱼₜ − μⱼ| fixed) this is the rule, not the exception. (The loss-free
+    classes of S86 are the extreme case: all seven years 0, so μ̂ⱼ = σ̂ⱼ² = Wⱼ = 0.) Finding 47's corrected Wⱼ adds
+    a term in σ̂ⱼ⁴ too, so it inherits this. *[numerical]* `runs/vc-few-years.js`: a **model Wⱼ** = σ̂⁴·2/(T − 1)
+    (normal-theory noise of a variance at the pooled level: the same relative noise for every cohort, falling with
+    T) against own-data Wⱼ, the corrected Wⱼ and a blend on the log scale. App world, J = 8, noiseSpread 2,
+    ρ = 0.3, 400 draws, MSE relative to the floor (own / corrW / model / log): T = 2 432 / 519 / 453 / 520, T = 3
+    326 / 361 / 298 / 322, T = 5 234 / 249 / 206 / 216, T = 10 180 / 182 / 159 / 174. `runs/variance-credibility.js`
+    (the 45 worlds the app's fit was chosen on, 600 draws, new column `model`): mean 116 against 121 for the
+    default; better in 27, worse in 13 (at most +6 points: σⱼ spread with ρ = 0.6), and it removes the default's
+    two large failures, both under two-point noise (253 → 171, 182 → 117). Workers' comp held out (k = 2..6,
+    pool = 100; all | small): own 42.3 | 54.4, model 40.9 | 54.5, log 40.7 | 54.0, BS 42.4 | 55.7. At k = 2, own Wⱼ
+    = 0 for 6 of 121 classes and ζⱼ = 1.00 at the 10% quantile. **Consequence.** The owner's intuition is right
+    and the default is wrong in kind: a variance's precision should come from T and the noise law, not from its
+    own spread. Candidate default: model Wⱼ (PLAN Pending); it still leaves σ̂ⱼ² = 0 a valid value, so the
+    loss-free guard (S87) is separate. Under skew the normal-theory 2/(T − 1) is too small; a pooled kurtosis
+    (S87's κ̂ attempt truncated at 0 on workers' comp) is the next refinement.

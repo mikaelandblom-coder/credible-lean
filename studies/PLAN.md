@@ -339,6 +339,10 @@ One chat per step; none needs Lean except step 5.
   - [ ] Handbook link and screenshots.
 
 ## Pending
+- **Model Wⱼ for the variance blend** (S88): own-data Wⱼ is 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is
+  small by chance; Wⱼ = σ̂⁴·2/(T − 1) is better in 27 of 45 worlds (mean 116 vs 121, worst +6). Before switching
+  the default: rerun the app's quoted checks (skew bias, balance rule) and Finding 35 with it, add a pooled kurtosis
+  for skewed noise, and update `vcEstimate`, the recipe text and the handbook's variance-credibility entry.
 - **Variance credibility for loss-free cohorts** (S86, S87): a cohort with no losses gets σ̂ⱼ² = Wⱼ = 0, so ζⱼ = 1,
   z = 1 and a rate of 0. S87: pooled-model Wⱼ or a variance-function target do not fix it (moments say the σⱼ²
   truly differ, ζ ≈ 0.99); the guard is a rule: σ̂ⱼ² = 0 counts as missing, use the group value. Check in

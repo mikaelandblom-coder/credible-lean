@@ -22,6 +22,13 @@ function fitVC(data, mode) { // mode: 'pooled' | 'own' | 'cred'
   let s2;
   if (mode === 'pooled') s2 = own.map(() => pooled);
   else if (mode === 'own') s2 = own;
+  else if (mode === 'model') {
+    // Wⱼ from normal theory at the pooled level, σ̂⁴·2/(T − 1), the same for every region (owner 2026-11-29, S88):
+    // the own-data Wⱼ is 0 at T = 2 with equal volumes and small whenever σ̂ⱼ² is small by chance.
+    const Wm = pooled * pooled * 2 / (T - 1), b2 = Math.max(0, sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - Wm);
+    const z = b2 > 0 ? b2 / (b2 + Wm) : 0;
+    s2 = own.map((x) => z * x + (1 - z) * pooled);
+  }
   else {
     // Wⱼ: variance of the mean of T yearly terms uⱼₜ = wⱼₜ(Xⱼₜ − μ̂ⱼ)²·T/(T−1).
     const W = own.map((sj, j) => {
@@ -52,21 +59,21 @@ function run(label, J, T, sigF, groups, rw, rb, law) {
     K[i].push(sig[i] * sig[j] * (i === j ? 1 : groups[i] === groups[j] ? rw : rb) * S / (wt[i] * wt[j]) + (i === j ? tau2 : 0));
   } }
   const fl = E.bestBlendWeights(K, tau2), r = E.rng(7), G = Math.max(...groups) + 1, L = LAWS[law];
-  const a = { fl: 0, bs: 0, full: 0, pooled: 0, own: 0, cred: 0 };
+  const a = { fl: 0, bs: 0, full: 0, pooled: 0, own: 0, cred: 0, model: 0 };
   for (let n = 0; n < N; n++) {
     const levels = Array.from({ length: J }, () => 1 + Math.sqrt(tau2) * (r.gamma(4) - 4) / 2);
     const eta = Array.from({ length: T }, () => L(r)), etaG = Array.from({ length: G }, () => Array.from({ length: T }, () => L(r)));
     const X = levels.map((lv, j) => Array.from({ length: T }, (_, t) => lv + sig[j] / Math.sqrt(w[j][t]) * (Math.sqrt(rb) * eta[t] + Math.sqrt(rw - rb) * etaG[groups[j]][t] + Math.sqrt(1 - rw) * L(r))));
     const data = { w, X }, m = E.cohortMeans(data).m, se = (x) => E.weightedSE(data, x, levels);
     a.fl += se(E.blend(m, fl.z, fl.b).rates); a.bs += se(E.fitBS(data).rates); a.full += se(E.fitCorr(data).rates);
-    for (const k of ['pooled', 'own', 'cred']) a[k] += se(fitVC(data, k));
+    for (const k of ['pooled', 'own', 'cred', 'model']) a[k] += se(fitVC(data, k));
   }
   const rel = (x) => (x / a.fl * 100).toFixed(0).padStart(4);
-  console.log(`${label.padEnd(40)} ${law.padEnd(9)} | ${rel(a.bs)} ${rel(a.full)} | ${rel(a.pooled)} ${rel(a.own)} ${rel(a.cred)}`);
+  console.log(`${label.padEnd(40)} ${law.padEnd(9)} | ${rel(a.bs)} ${rel(a.full)} | ${rel(a.pooled)} ${rel(a.own)} ${rel(a.cred)} ${rel(a.model)}`);
 }
 if (require.main === module) {
-  console.log(`draws ${N}; error relative to the floor (100 = floor). corrBS variants: pooled σ̂² / own σ̂ⱼ² / credibility σ̃ⱼ²`);
-  console.log('world                                    law       |   BS full | pool  own cred');
+  console.log(`draws ${N}; error relative to the floor (100 = floor). corrBS variants: pooled σ̂² / own σ̂ⱼ² / credibility σ̃ⱼ² (own-data Wⱼ) / credibility with model Wⱼ`);
+  console.log('world                                    law       |   BS full | pool  own cred model');
   for (const [J, T] of [[8, 5], [8, 10], [20, 10]]) {
     const one = Array(J).fill(1), spread = Array.from({ length: J }, (_, j) => Math.pow(4, (j % 4) / 3 - 0.5));
     const zero = one.map(() => 0), two = Array.from({ length: J }, (_, j) => j % 2);
