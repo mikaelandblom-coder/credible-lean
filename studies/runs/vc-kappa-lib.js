@@ -33,12 +33,13 @@ function classStats(x, w) {
   return { s2, A, C, n };
 }
 
-/** The moment fit: own σ̂ⱼ², target gⱼ (null: one σ̄²), returns σ̃ⱼ², ζⱼ, β², κ̄. */
+/** The moment fit: own σ̂ⱼ², target gⱼ (falsy: one σ̄²; true: φ̂·BS rate; a function data ↦ g: that target), returns σ̃ⱼ², ζⱼ, β², κ̄. */
 function kappaFit(data, rel) {
   const st = data.X.map((x, j) => classStats(x, data.w[j])), J = st.length;
   const ok = st.map((s, j) => j).filter((j) => st[j].n > 1);
   let g = st.map(() => 1), phi = 1;
-  if (rel) { const r = E.fitBS(data).rates, wt = data.w.map(sum); phi = sum(ok.map((j) => wt[j] * st[j].s2)) / sum(ok.map((j) => wt[j] * r[j])); g = r.map((x) => phi * x); }
+  if (typeof rel === 'function') { g = rel(data); phi = NaN; }
+  else if (rel) { const r = E.fitBS(data).rates, wt = data.w.map(sum); phi = sum(ok.map((j) => wt[j] * st[j].s2)) / sum(ok.map((j) => wt[j] * r[j])); g = r.map((x) => phi * x); }
   // relative statistics yⱼ = σ̂ⱼ²/gⱼ: E yⱼ = c (c = σ̄² absolute, 1 relative), Var = b(1 + Aⱼ) + Aⱼc² + Cⱼκ/gⱼ
   const y = st.map((s, j) => s.s2 / g[j]), Cg = st.map((s, j) => s.C / g[j]);
   let b = 0, kap = 0, c = rel ? 1 : sum(ok.map((j) => y[j])) / ok.length, Wv = st.map((s) => s.A * c * c);

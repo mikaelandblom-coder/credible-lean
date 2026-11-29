@@ -1719,6 +1719,9 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
     (corrBS's gain on small classes) have a mean-driven part a variance function could carry with two
     parameters. (4) Zero cells: dropping them biases the rates up for loss-light classes; S86 keeps them,
     and the loss-free classes need a floor (S86 edge case), not exclusion.
+  (5) S91 tests (3): σⱼ² = φ·(BS rate)ᵖ fitted by the gamma estimating equations of joint mean–dispersion
+    modelling (McCullagh & Nelder 1989, *Generalized Linear Models*, §10.5; from memory, not fetched) gives
+    p̂ = 1.75 and no held-out gain; the mean-driven part is real for large classes only.
 
 ### 10ac. Reference titles checked for the paper's bibliography (2026-11-29, web search; abstracts and listings only)
 `paper/references.tex` marked eleven entries "title not checked"; nine are now confirmed from publisher,

@@ -1,0 +1,37 @@
+all 7 years: p̂ 1.747, φ̂ 21.55; cross-fitted p̂ -1.21 (σ̂² even years) / 1.23 (odd)
+σ̂ⱼ²/gⱼ quantiles 0/10/50/90/100%: 0.00 / 0.08 / 0.33 / 1.34 / 48.62; payroll-weighted mean square of (σ̂ⱼ²/gⱼ − 1) 22.84 against noise 0.33
+VF κ blend: β² (relative) 14.505, κ̄ 0.00e+0, ζⱼ quantiles 0.65 / 0.74 / 0.74 / 0.74 / 0.74
+smallest classes: payroll, own mean | σ² cBS, VF | rate BS, cBS, VF
+  class  19 $  0.4M   0.00 |    0.0   50.0 | 1.62 0.00 1.19
+  class  68 $  1.3M   0.00 |    0.0   49.3 | 1.61 0.00 1.18
+  class  73 $  4.3M   1.13 |    1.2   49.3 | 1.61 1.13 1.20
+  class  20 $  5.5M   7.25 |   56.4   67.9 | 1.93 1.59 1.57
+  class  89 $  5.8M  11.03 |   80.0   83.0 | 2.16 1.69 1.72
+  class  61 $  7.3M   0.72 |    0.8   47.0 | 1.56 0.77 1.15
+  class  23 $  8.2M   0.00 |    0.0   43.7 | 1.50 0.00 1.04
+  class  88 $  8.3M   6.53 |  142.2   73.3 | 2.02 1.38 1.64
+fold p̂ (fit years 1..k): k=2 1.78, k=3 1.73, k=4 1.57, k=5 1.85, k=6 1.81
+
+all classes: relative to BS, 90% paired class-bootstrap interval, P(beats BS), per-fold ratios k = 2..6
+  cBS         99.9  [97.3, 103.1]  P 0.56  | 112 101 101 96 90
+  pooled σ   100.0  [99.7, 100.2]  P 0.67  | 100 100 100 101 98
+  model W     96.5  [94.8, 103.6]  P 0.81  | 103 109 101 80 70
+  κ abs       96.3  [95.1, 101.3]  P 0.88  | 97 106 101 82 73
+  κ rel       97.9  [95.8, 106.5]  P 0.66  | 104 116 101 87 70
+  VF         100.9  [99.6, 106.2]  P 0.17  | 104 116 101 99 91
+  VF p=1     100.2  [99.5, 101.7]  P 0.33  | 101 105 101 100 94
+  VF κ        97.2  [95.4, 104.5]  P 0.73  | 101 116 101 82 71
+  VF vs cBS  101.0  [99.6, 106.2]  P 0.15  | 93 116 101 103 101
+
+small classes (below the median payroll of the fit years): relative to BS, 90% paired class-bootstrap interval, P(beats BS), per-fold ratios k = 2..6
+  cBS         97.7  [91.4, 103.7]  P 0.72  | 112 97 98 88 83
+  pooled σ   100.2  [99.5, 100.8]  P 0.34  | 100 100 100 102 98
+  model W     97.9  [91.6, 103.3]  P 0.72  | 107 103 102 88 83
+  κ abs       98.2  [94.2, 101.3]  P 0.82  | 101 104 103 94 87
+  κ rel      104.9  [100.9, 108.4]  P 0.02  | 105 110 107 108 94
+  VF         104.7  [100.5, 109.2]  P 0.03  | 104 111 106 107 99
+  VF p=1     101.0  [98.7, 102.7]  P 0.22  | 101 102 102 102 96
+  VF κ       100.8  [97.4, 103.4]  P 0.34  | 104 110 106 96 89
+  VF vs cBS  107.2  [98.9, 117.7]  P 0.08  | 93 115 109 122 120
+
+VF − BS, all classes summed over folds (share of |total|): largest losses 79 ($274M, -70%), 81 ($210M, -35%), 75 ($266M, -25%), 111 ($107M, -21%), 29 ($216M, -13%); largest gains 37 ($1113M, 47%), 41 ($691M, 19%), 34 ($436M, 10%)

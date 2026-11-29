@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S90, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S91, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
 | S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
 | S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
 | S88 | `runs/vc-few-years.js`, `runs/variance-credibility.js` | The variance blend's own-data Wⱼ is exactly 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is small by chance, so ζⱼ ≈ 1; a model Wⱼ = σ̂⁴·2/(T − 1), the same for all, is better in 27 of 45 worlds (mean 116 vs 121, worst +6, best −82), and slightly on workers' comp |
@@ -1285,3 +1286,24 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     4% are within noise. The case for the safe variance blend rests on the simulated claim worlds (S89: own-data
     Wⱼ 1.3–3.3× BS), not on this data set. The relative target (σ² ∝ μ) is the one variant that is reliably
     worse.
+- S91. *[numerical]* **A variance function for the class variances** (owner, 2026-11-29; Frees et al. 2001, literature
+    §10ab; S87). `runs/workerscomp-varfn.js`. Two parameters in place of 121 variances: σⱼ² = φ·rⱼᵖ, rⱼ the BS rate
+    (never 0, so the loss-free classes get σⱼ² > 0 and no zero rate), Var Xⱼₜ = σⱼ²/payroll. (φ̂, p̂) from the
+    estimating equations of a log-link gamma GLM of σ̂ⱼ² on log rⱼ, weights nⱼ − 1 (McCullagh & Nelder §10.5; only
+    E σ̂ⱼ² = σⱼ² is used, and the 69 zero cells and the zero σ̂ⱼ² enter as they are). **Fit.** p̂ = 1.75, φ̂ = 21.6
+    (folds 1.57–1.85); S87's 1.09 came from log σ̂ⱼ² on log μ̂ⱼ without the zero classes (a median-type fit,
+    E log σ̂² < log E σ̂²). Cross-fitted (σ̂² from even years against the rate from odd ones) −1.21 / 1.23: too few
+    years to say. The law explains little: σ̂ⱼ²/gⱼ has median 0.33, 10–90% 0.08–1.34, max 49; payroll-weighted
+    mean square of σ̂ⱼ²/gⱼ − 1 is 22.8 against a noise of 0.33. Loss-free classes: σ² 44–50, rate 1.04–1.19 (BS
+    1.50–1.62, cBS 0). **Held out** (k = 2..6, relative to BS, 90% paired class bootstrap, P(beats BS); all |
+    small): VF 100.9 [99.6, 106.2] P 0.17 | 104.7 [100.5, 109.2] P 0.03; VF with p = 1, 100.2 | 101.0 [98.7,
+    102.7]; VF as the target of the S89 blend (ζⱼ ≈ 0.74, κ̄ = 0), 97.2 [95.4, 104.5] | 100.8 [97.4, 103.4]; VF
+    against cBS on small classes 107.2 [98.9, 117.7]. **Mechanism** (holds in every world, not only here): a
+    small class's credibility rate rⱼ is close to the collective mean, so gⱼ = φ̂rⱼᵖ is close to the pooled
+    σ̂², and the variance function treats small classes alike; it moves σⱼ² only where the rate is already
+    credible (large classes, z ≈ 1, where σⱼ² barely matters). On workers' comp the small low-loss classes
+    have truly low variances (the median ratio 0.33), so VF gives them too little credibility and pulls their
+    rates up. **Consequence.** The small-class gain does not survive: a mean-driven variance cannot carry
+    it, and on this data no variant beats BS beyond chance (S90). A variance function would need the class's
+    own mean as covariate, which brings back the zero rate for loss-free classes; that is the S89 problem (a
+    variance's credibility needs a volume term), not a variance-function one.
