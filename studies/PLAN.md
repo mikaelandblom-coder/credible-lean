@@ -361,6 +361,7 @@ Finished items are in `studies/PLAN-done.md`.
   worlds. Next: (a) switch the default to S89's form with κ̄ truncated (never worse than model Wⱼ by much: 92–101);
   (b) κ̄ from claim counts and sizes where the data have them (a study with claim-level data); (c) Lean, in the
   lean environment: Aⱼ, Cⱼ as a corollary of `VcW.variance_sigHat`, and ζⱼ as Bühlmann's z for the statistic σ̂ⱼ².
+  *(a) done 2026-11-29 (S92):* the κ form (σ̄² = σ̂², κ̄ truncated) is corrBS's default; `opts.vcW = 'own'` keeps the old step.
   *(c) done 2026-11-29:* `VcKappa.variance_sigHat_kappa`, `coefA_const`, `coefC_const`, `zeta_eq` (via `Core.bestZ_of_diag`).
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
   substitute: small classes' rates are near the collective, so their σⱼ² is near the pooled one; held out it is

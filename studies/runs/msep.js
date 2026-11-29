@@ -13,13 +13,14 @@ function design(w) {
   for (let i = 0; i < J; i++) { S.push([]); for (let j = 0; j < J; j++) { let s = 0; for (let t = 0; t < T; t++) s += Math.sqrt(w[i][t] * w[j][t]); S[i].push(s); } }
   return { J, T, wt, S };
 }
-function params(data) {
+function params(data, vcW) {   // vcW 'kappa': the app's default variance step (S92); else own-data Wⱼ (S19)
   const J = data.X.length, T = data.X[0].length, { wt, m } = E.cohortMeans(data), { S } = design(data.w), Q = [];
   for (let i = 0; i < J; i++) { Q.push([]); for (let j = 0; j < J; j++) { let q = 0; for (let t = 0; t < T; t++) q += Math.sqrt(data.w[i][t] * data.w[j][t]) * (data.X[i][t] - m[i]) * (data.X[j][t] - m[j]); Q[i].push(q); } }
   const own = Q.map((row, j) => row[j] / (T - 1)), pooled = sum(own) / J;
   const W = own.map((sj, j) => { const u = data.X[j].map((x, t) => data.w[j][t] * (x - m[j]) ** 2 * T / (T - 1)); return sum(u.map((x) => (x - sj) ** 2)) / (T * (T - 1)); });
   const between = Math.max(0, sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - sum(W) / J);
-  const s2 = own.map((x, j) => { const ze = between > 0 ? between / (between + W[j]) : 0; return ze * x + (1 - ze) * pooled; });
+  const s2 = vcW === 'kappa' ? require('./vc-kappa-lib.js').kappaFit(data, false, { meanLevel: true }).s2
+    : own.map((x, j) => { const ze = between > 0 ? between / (between + W[j]) : 0; return ze * x + (1 - ze) * pooled; });
   const sd = s2.map(Math.sqrt);
   let qn = 0, qa = 0;
   for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { qn += Q[i][j]; qa += sd[i] * sd[j] * ((T - 2) + S[i][j] ** 2 / (wt[i] * wt[j])); }
@@ -38,13 +39,13 @@ function blendWith(p, des, m) {
   const g = Array.from({ length: J }, (_, j) => E.blendMSE(K, p.t2, b, s2, j, zz[j]));
   return { rates, g };
 }
-function msep(data) {
+function msep(data, vcW) {
   const des = design(data.w), { T, J } = des, m = E.cohortMeans(data).m;
-  const full = blendWith(params(data), des, m);
+  const full = blendWith(params(data, vcW), des, m);
   const gDel = Array(J).fill(0), rDel = Array(J).fill(0);
   for (let t = 0; t < T; t++) {
     const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-    const o = blendWith(params(d), des, m);
+    const o = blendWith(params(d, vcW), des, m);
     for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
   }
   const c = (T - 1) / T;

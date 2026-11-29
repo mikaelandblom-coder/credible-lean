@@ -614,6 +614,11 @@ Gaps, extra hypotheses and new results found while formalizing.
    world studied, and under `ρ = 0.6` 2–46 MSE points cheaper than exposure balance; its bias is the level channel only
    (`Core.Estimates.integral_crossFit_sub`, 0 for weights blind to the levels: `integral_crossFit_sub_eq_zero`). Exposure
    balance stays the fallback when year shares differ by region.
+   *2026-11-29 (S92):* the size depends on how much the variance step trusts each σ̂ⱼ² (the factor `ζⱼ` in (c)).
+   With the app's new default `ζⱼ` (noise of σ̂ⱼ² from the volumes, `VcKappa`) the bias at `T = 4`, shape 1 is
+   a quarter of what it was: corrBS −0.0053 (was −0.0214), BLUP −0.0054 (was −0.0234); the BLUP is then more
+   accurate than the pooled BLUP there (MSE 5.63e-3 against 5.87e-3). The statement stands: still biased, still
+   removed by balance or a pooled σ̂².
 36. **Clipping `z` to `[0, 1]` is harmless exactly when the best `z` lies in `[0, 1]` (new; PLAN G3;
    Lean: `BlendMoments.errVar_clipZ_le_iff`, `errVar_clipZ_le`, `errVar_clipZ_bestZ`).** The thesis
    clips in eq. (34) without saying what it costs. The error variance is the parabola

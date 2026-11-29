@@ -989,6 +989,30 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
 \use $W$ is low by 25\% at $T = 5$ (normal noise), more under skew; it feeds $\zeta_j = \beta^2/(\beta^2 + W_j)$.
 \begin{caveat}
   Unbiased is not better here: with spread-out $\sigma_j$ the corrected $W$ worsens the rates (Finding 47).
+  Own-years $W$ is $0$ at $T = 2$ with equal volumes, small whenever $\hat\sigma_j^2$ is small by chance, and $0$ for a
+  loss-free region, so $\zeta_j = 1$ there (S88); use Result~\ref{res:vcKappa} for $\zeta_j$.
+\end{caveat}
+
+\begin{result}[The noise of a region's variance from its volumes, and its credibility]\label{res:vcKappa}
+  Independent years with $\Var X_{jt} = \sigma_j^2/w_{jt}$ and fourth cumulant $\kappa_j/w_{jt}^3$ (a compound-Poisson
+  cell), any level, $\hat\sigma_j^2 = r^{\mathsf T}Gr$ the weighted residual variance. Then
+  \[
+    \Var\hat\sigma_j^2 = A_j\sigma_j^4 + C_j\kappa_j,\qquad
+    A_j = 2\sum_{sr}\frac{G_{sr}^2}{w_{js}w_{jr}},\quad C_j = \sum_t\frac{G_{tt}^2}{w_{jt}^3},
+  \]
+  equal volumes $w$: $A = 2/(T-1)$, $C = 1/(Tw)$. With $\sigma_j^2$ exchangeable ($\mathbb E\sigma_j^2 = \bar\sigma^2$,
+  $\Var\sigma_j^2 = \beta^2 > 0$, $\mathbb E\kappa_j = \bar\kappa$), the best blend of $\hat\sigma_j^2$ with the collective has
+  \[
+    \zeta_j = \frac{\beta^2}{\beta^2 + W_j},\qquad W_j = A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa.
+  \]
+  \lean{Credibility.VcKappa.variance_sigHat_kappa}
+  \lean{Credibility.VcKappa.coefA_const}
+  \lean{Credibility.VcKappa.coefC_const}
+  \lean{Credibility.VcKappa.zeta_eq}
+\end{result}
+\use The app's corrBS default: $\bar\sigma^2 = \hat\sigma^2$, $(\beta^2, \bar\kappa) \ge 0$ by a weighted regression of $(\hat\sigma_j^2 - \hat\sigma^2)^2$ on $(1 + A_j, C_j)$ (S89, S92).
+\begin{caveat}
+  $\bar\kappa$ from aggregate data is usually truncated at $0$ (rare large claims); then $W_j = A_j(\hat\sigma^4 + \beta^2)$, which still falls with $T$ and not with the region's own spread.
 \end{caveat}
 
 % ===========================================================================
@@ -1943,7 +1967,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Factor.tableK_posDef_iff}
   \lean{Credibility.Factor.tableK_counter_phi}
   \lean{Credibility.Factor.tableK_counter_month}
-  \item[{35. Skewed claims and per-cohort variances under-price (simulated).}] $-0.4\%$ to $-2.4\%$ of the tariff; the bias is $\sum_i\cov(\hat d_i, \hmu_i)$ exactly, and balance removes it from the portfolio, cheapest by a shift to the cross-fitted level (S63).
+  \item[{35. Skewed claims and per-cohort variances under-price (simulated).}] $-0.4\%$ to $-2.4\%$ of the tariff; the bias is $\sum_i\cov(\hat d_i, \hmu_i)$ exactly, and balance removes it from the portfolio, cheapest by a shift to the cross-fitted level (S63); a quarter of that with the volume-based $\zeta_j$ of Result~\ref{res:vcKappa} (S92).
   \lean{Credibility.Core.Estimates.integral_randomLin_sub}
   \lean{Credibility.Core.Estimates.integral_portfolio_sub_of_balanced}
   \item[{36. Clipping $z$ is harmless iff the best $z$ is in $[0, 1]$.}] Otherwise clipping the best $z$ costs $g\cdot\operatorname{dist}(z^*, [0,1])^2$. Also for a held-out $\hat z$; not for an in-sample one (S83). $z^*$ is unknown: two cohorts with $z_1^* = 1.74$, clipping costs $+30\%$.

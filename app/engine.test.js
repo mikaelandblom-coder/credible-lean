@@ -274,15 +274,17 @@ test('Correlated BS (vc) equals BS when ρ̂ = 0 and all σ̃ⱼ equal (β² = 0
   assert.ok(checked > 100, `only ${checked} draws with ρ̂ = 0 and β² = 0`);
 });
 
-test('Correlated BS (vc) and its jackknife MSEP match the studies (studies/runs/variance-credibility.js cred, studies/runs/msep.js)', () => {
+test('Correlated BS (vc) and its jackknife MSEP match the studies (studies/runs/variance-credibility.js kappa, studies/runs/msep.js; own-data Wⱼ: cred)', () => {
   const { fitVC } = require('../studies/runs/variance-credibility.js'), M = require('../studies/runs/msep.js');
   const r = E.rng(18);
   for (const params of [{}, { rho: 0.6, J: 5, T: 4 }]) {
     const world = E.makeWorld(params);
     for (let k = 0; k < 30; k++) {
-      const { data } = E.draw(world, r), ref = fitVC(data, 'cred'), jk = M.msep(data).jack, o = E.jackknifeMSEP(data);
-      E.fitVC(data).rates.forEach((x, j) => close(x, ref[j], 1e-12, 'rate'));
-      o.msep.forEach((x, j) => close(x, Math.max(jk[j], 0), 1e-12, 'MSEP'));
+      const { data } = E.draw(world, r), ref = fitVC(data, 'kappa'), jk = M.msep(data, 'kappa').jack, o = E.jackknifeMSEP(data);
+      E.fitVC(data).rates.forEach((x, j) => close(x, ref[j], 1e-9, 'rate'));
+      o.msep.forEach((x, j) => close(x, Math.max(jk[j], 0), 1e-9, 'MSEP'));
+      const old = fitVC(data, 'cred');
+      E.fitVC(data, { vcW: 'own' }).rates.forEach((x, j) => close(x, old[j], 1e-12, 'rate, own-data Wⱼ'));
     }
   }
 });
@@ -329,14 +331,14 @@ test('Noise spread: true K is the studies’ K, and the draws have Var = σⱼ²
   close(s00 / n, 1, 0.05, 'Var u₀'); close(s33 / n, 1, 0.05, 'Var u₃'); close(s03 / Math.sqrt(s00 * s33), 0.5, 0.05, 'corr');
 });
 
-test('Spread world (σⱼ ×0.5–2, ρ = 0.6): corrBS beats BS and the damped full fit (finding S19 world)', () => {
+test('Spread world (σⱼ ×0.5–2, ρ = 0.6): corrBS beats BS clearly and is within 1% of the damped full fit (finding S19 world; S92: own-data Wⱼ beat it by 5%)', () => {
   const world = E.makeWorld({ rho: 0.6, noiseSpread: 1 }), res = E.simulate(world, ['bs', 'vc', 'corr'], 800, 22);
   const gap = (a, b) => (res[a].mse - res[b].mse) / Math.hypot(res[a].se, res[b].se);
   assert.ok(gap('bs', 'vc') > 3, `BS ${res.bs.mse} vs corrBS ${res.vc.mse}`);
-  assert.ok(res.corr.mse > res.vc.mse, `corr ${res.corr.mse} vs corrBS ${res.vc.mse}`);
+  assert.ok(res.vc.mse < 1.01 * res.corr.mse, `corr ${res.corr.mse} vs corrBS ${res.vc.mse}`);
 });
 
-test('Spread world: jackknife MSEP understates, by roughly 10–15% (finding S19)', () => {
+test('Spread world: jackknife MSEP is right within 10% (finding S19: it understated by 10–15% with own-data Wⱼ; S92)', () => {
   const world = E.makeWorld({ rho: 0.6, noiseSpread: 1 }), r = E.rng(23), n = 600, J = world.J;
   const act = new Array(J).fill(0), pred = new Array(J).fill(0);
   for (let k = 0; k < n; k++) {
@@ -344,7 +346,7 @@ test('Spread world: jackknife MSEP understates, by roughly 10–15% (finding S19
     for (let j = 0; j < J; j++) { act[j] += (o.rates[j] - levels[j]) ** 2; pred[j] += o.msep[j]; }
   }
   const wt = world.w.map(sum), tot = (a) => sum(a.map((x, j) => x * wt[j])), ratio = tot(pred) / tot(act);
-  assert.ok(ratio > 0.75 && ratio < 0.95, `predicted / actual MSE ${ratio}`);
+  assert.ok(ratio > 0.9 && ratio < 1.1, `predicted / actual MSE ${ratio}`);
 });
 
 test('corrBS: flags the true-K optimum shows too are notes, not warnings (studies/runs/vc-balance.js, findings S27–S29)', () => {
@@ -687,7 +689,7 @@ test('Plug-in bias: the BLUP on corrBS K̂ is even and translation invariant, so
     const res = E.simulate(E.makeWorld(p), ['blup', 'bs'], 3000, seed), b = res.blup.bias;
     for (const id of ['floorBlup', 'bs']) assert.ok(Math.abs(res[id].bias.mean) < 4 * res[id].bias.se, `${id} unbiased ${JSON.stringify(p)}`);
     if (p.normal) b.region.forEach((m, j) => assert.ok(Math.abs(m) < 4 * b.regionSe[j], `normal: region ${j} ${m} ± ${b.regionSe[j]}`));
-    else assert.ok(b.mean < -10 * b.se, `gamma: ${b.mean} ± ${b.se} clearly negative`);
+    else assert.ok(b.mean < -5 * b.se, `gamma: ${b.mean} ± ${b.se} clearly negative`);   // −7 SE; −33 SE with own-data Wⱼ (S92)
   }
 });
 
@@ -707,10 +709,12 @@ test('Finding 35 remedies: BLUP balanced by a common shift (exact exposure balan
   pooled.s2.forEach((x) => close(x, pooled.pooled, 1e-12, 'one σ̃²'));
   const wd = E.makeWorld({ T: 4, levelShape: 1, noiseShape: 1 });
   const res = E.simulate(wd, ['blup', 'blupPool'], 2000, 21), rb = E.simulate(wd, ['blup'], 2000, 21, 1, { balance: true });
-  assert.ok(res.blup.bias.mean < -10 * res.blup.bias.se, 'BLUP prices low');
+  assert.ok(res.blup.bias.mean < -5 * res.blup.bias.se, 'BLUP prices low');   // −6.5 SE; −26 SE with own-data Wⱼ (S92)
   assert.ok(Math.abs(res.blupPool.bias.mean) < 4 * res.blupPool.bias.se, `pooled unbiased: ${res.blupPool.bias.mean}`);
   assert.ok(Math.abs(rb.blup.bias.mean) < 4 * rb.blup.bias.se, `balanced unbiased: ${rb.blup.bias.mean}`);
-  assert.ok(res.blupPool.mse < res.blup.mse && rb.blup.mse < res.blup.mse, 'and more accurate here');
+  // Accuracy: with own-data Wⱼ both remedies were also more accurate here; with the volume-aware Wⱼ (S92) the BLUP's
+  // bias is a quarter of that and it is the more accurate of the three (MSE 5.63e-3 against pooled 5.87e-3).
+  assert.ok(res.blup.mse < res.blupPool.mse, 'BLUP more accurate than the pooled BLUP (S92)');
   close(rb.blup.raw.mse, res.blup.mse, 1e-12, 'raw MSE is the unbalanced fit');
 });
 
@@ -719,7 +723,7 @@ test('Σcov(d̂ᵢ, μ̂ᵢ) over draws equals the simulated bias (Core.Estimate
   const res = E.simulate(wd, ['blup', 'bs', 'own'], 2000, 21), rb = E.simulate(wd, ['blup', 'vc'], 2000, 21, 1, { balance: true });
   const c = res.blup.covDiag;
   assert.ok(Math.abs(c.ownW + c.otherW - res.blup.bias.mean) < 4 * res.blup.bias.se, `sum ${c.ownW + c.otherW} vs bias ${res.blup.bias.mean}`);
-  assert.ok(c.otherW < -10 * res.blup.bias.se, 'the portfolio weights carry most of it');
+  assert.ok(c.otherW < -5 * res.blup.bias.se, 'the portfolio weights carry most of it');   // −7 SE; −18 SE with own-data Wⱼ (S92)
   for (const d of [res.bs.covDiag, rb.blup.covDiag, rb.vc.covDiag]) assert.ok(Math.abs(d.ownW + d.otherW) < 1e-12, `balanced: ${d.ownW + d.otherW}`);
   assert.equal(res.own.covDiag, undefined, 'own: no z, b, weights');
   const f = E.fitBLUP(E.draw(E.makeWorld({}), E.rng(2)).data);

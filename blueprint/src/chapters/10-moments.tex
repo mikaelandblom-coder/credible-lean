@@ -1395,7 +1395,9 @@ This section assumes symmetric noise; nothing else depends on it.
   (Theorem~\ref{thm:Core_randomLin_bias}), and under right skew a region's mean and its variance
   estimate rise together, so it gets less weight (first order, not formalized).
   Exposure-balanced fits keep the portfolio level unbiased in every world
-  (Theorem~\ref{thm:Core_balanced_unbiased}).
+  (Theorem~\ref{thm:Core_balanced_unbiased}). The size scales with the trust in the variance
+  estimates: with the noise of $\hat\sigma_j^2$ taken from the volumes (S92) it is a quarter of that
+  with the noise from each region's own years.
 \end{remark}
 
 \begin{theorem}[The exact MSE of a plug-in predictor]\label{thm:Blup_plugIn_mse}

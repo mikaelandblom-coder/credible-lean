@@ -34,7 +34,7 @@ function classStats(x, w) {
 }
 
 /** The moment fit: own σ̂ⱼ², target gⱼ (falsy: one σ̄²; true: φ̂·BS rate; a function data ↦ g: that target), returns σ̃ⱼ², ζⱼ, β², κ̄. */
-function kappaFit(data, rel) {
+function kappaFit(data, rel, opts) {   // opts.meanLevel: σ̄² held at the plain mean of the σ̂ⱼ² (the app's default, as BS)
   const st = data.X.map((x, j) => classStats(x, data.w[j])), J = st.length;
   const ok = st.map((s, j) => j).filter((j) => st[j].n > 1);
   let g = st.map(() => 1), phi = 1;
@@ -45,7 +45,7 @@ function kappaFit(data, rel) {
   let b = 0, kap = 0, c = rel ? 1 : sum(ok.map((j) => y[j])) / ok.length, Wv = st.map((s) => s.A * c * c);
   for (let it = 0; it < 50; it++) {
     const pi = ok.map((j) => 1 / Math.max(b + Wv[j], 1e-300));
-    if (!rel) c = sum(ok.map((j, i) => pi[i] * y[j])) / sum(pi);
+    if (!rel && !(opts && opts.meanLevel)) c = sum(ok.map((j, i) => pi[i] * y[j])) / sum(pi);
     // weighted LS of dⱼ = (yⱼ − c)² − Aⱼc² on [1 + Aⱼ, Cgⱼ], weights πⱼ²
     let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
     ok.forEach((j, i) => {

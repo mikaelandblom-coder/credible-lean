@@ -1,47 +1,48 @@
-draws 600; error relative to the floor (100 = floor). corrBS variants: pooled σ̂² / own σ̂ⱼ² / credibility σ̃ⱼ² (own-data Wⱼ) / credibility with model Wⱼ
-world                                    law       |   BS full | pool  own cred model
-J=8 T=5 equal σ, ρ = 0                   two-point |  116  206 |  117  201  182  117
-J=8 T=5 equal σ, ρ = 0.6                 two-point |  145  136 |  120  128  119  120
-J=8 T=5 σⱼ ×0.5–2, ρ = 0                 two-point |  156  266 |  158  264  253  171
-J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               two-point |  167  148 |  163  143  134  140
-J=8 T=5 σⱼ spread, countries .8/.2       two-point |  173  161 |  166  162  156  154
-J=8 T=5 equal σ, ρ = 0                   gamma2    |  111  127 |  112  128  120  111
-J=8 T=5 equal σ, ρ = 0.6                 gamma2    |  141  124 |  111  122  114  113
-J=8 T=5 σⱼ ×0.5–2, ρ = 0                 gamma2    |  145  144 |  148  146  141  133
-J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               gamma2    |  160  133 |  153  132  128  132
-J=8 T=5 σⱼ spread, countries .8/.2       gamma2    |  166  138 |  165  139  138  136
-J=8 T=5 equal σ, ρ = 0                   gamma¼    |  104  119 |  105  119  101   92
-J=8 T=5 equal σ, ρ = 0.6                 gamma¼    |  138  100 |   91  100   95   95
-J=8 T=5 σⱼ ×0.5–2, ρ = 0                 gamma¼    |  130  140 |  132  141  117  105
-J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               gamma¼    |  162  108 |  135  107  109  106
-J=8 T=5 σⱼ spread, countries .8/.2       gamma¼    |  154  121 |  148  119  118  119
-J=8 T=10 equal σ, ρ = 0                  two-point |  113  123 |  113  123  115  113
-J=8 T=10 equal σ, ρ = 0.6                two-point |  131  116 |  109  113  110  109
-J=8 T=10 σⱼ ×0.5–2, ρ = 0                two-point |  143  141 |  144  141  144  133
-J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              two-point |  153  128 |  144  126  122  124
-J=8 T=10 σⱼ spread, countries .8/.2      two-point |  153  130 |  146  129  126  127
-J=8 T=10 equal σ, ρ = 0                  gamma2    |  112  115 |  112  115  113  111
-J=8 T=10 equal σ, ρ = 0.6                gamma2    |  130  111 |  105  108  106  106
-J=8 T=10 σⱼ ×0.5–2, ρ = 0                gamma2    |  144  131 |  144  132  126  128
-J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              gamma2    |  151  119 |  139  117  114  119
-J=8 T=10 σⱼ spread, countries .8/.2      gamma2    |  147  119 |  139  119  114  117
-J=8 T=10 equal σ, ρ = 0                  gamma¼    |  107  102 |  107  103  103   94
-J=8 T=10 equal σ, ρ = 0.6                gamma¼    |  131  101 |   98   97   98   98
-J=8 T=10 σⱼ ×0.5–2, ρ = 0                gamma¼    |  127  120 |  127  120  117  106
-J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              gamma¼    |  150  109 |  128  105  107  105
-J=8 T=10 σⱼ spread, countries .8/.2      gamma¼    |  147  111 |  143  111  115  111
-J=20 T=10 equal σ, ρ = 0                 two-point |  106  117 |  106  117  109  106
-J=20 T=10 equal σ, ρ = 0.6               two-point |  141  118 |  109  113  110  109
-J=20 T=10 σⱼ ×0.5–2, ρ = 0               two-point |  132  127 |  132  127  128  125
-J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             two-point |  182  124 |  147  120  119  121
-J=20 T=10 σⱼ spread, countries .8/.2     two-point |  182  129 |  152  127  124  128
-J=20 T=10 equal σ, ρ = 0                 gamma2    |  105  107 |  105  107  107  103
-J=20 T=10 equal σ, ρ = 0.6               gamma2    |  143  113 |  106  110  107  107
-J=20 T=10 σⱼ ×0.5–2, ρ = 0               gamma2    |  129  114 |  130  114  114  112
-J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             gamma2    |  183  122 |  146  119  117  118
-J=20 T=10 σⱼ spread, countries .8/.2     gamma2    |  178  121 |  147  119  115  120
-J=20 T=10 equal σ, ρ = 0                 gamma¼    |  103   96 |  103   96  103   92
-J=20 T=10 equal σ, ρ = 0.6               gamma¼    |  141  102 |   98   99  100  100
-J=20 T=10 σⱼ ×0.5–2, ρ = 0               gamma¼    |  127  114 |  127  115  118  107
-J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             gamma¼    |  173  111 |  133  109  112  110
-J=20 T=10 σⱼ spread, countries .8/.2     gamma¼    |  176  118 |  140  117  118  116
+draws 600; error relative to the floor (100 = floor). corrBS variants: pooled σ̂² / own σ̂ⱼ² / credibility σ̃ⱼ² (own-data Wⱼ) / credibility with model Wⱼ (S88) / credibility with S89's Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄ (κ̄ truncated at 0)
+world                                    law       |   BS full | pool  own cred model kappa
+J=8 T=5 equal σ, ρ = 0                   two-point |  116  206 |  117  201  182  117  117
+J=8 T=5 equal σ, ρ = 0.6                 two-point |  145  136 |  120  128  119  120  120
+J=8 T=5 σⱼ ×0.5–2, ρ = 0                 two-point |  156  266 |  158  264  253  171  163
+J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               two-point |  167  148 |  163  143  134  140  146
+J=8 T=5 σⱼ spread, countries .8/.2       two-point |  173  161 |  166  162  156  154  158
+J=8 T=5 equal σ, ρ = 0                   gamma2    |  111  127 |  112  128  120  111  111
+J=8 T=5 equal σ, ρ = 0.6                 gamma2    |  141  124 |  111  122  114  113  112
+J=8 T=5 σⱼ ×0.5–2, ρ = 0                 gamma2    |  145  144 |  148  146  141  133  134
+J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               gamma2    |  160  133 |  153  132  128  132  137
+J=8 T=5 σⱼ spread, countries .8/.2       gamma2    |  166  138 |  165  139  138  136  143
+J=8 T=5 equal σ, ρ = 0                   gamma¼    |  104  119 |  105  119  101   92   94
+J=8 T=5 equal σ, ρ = 0.6                 gamma¼    |  138  100 |   91  100   95   95   92
+J=8 T=5 σⱼ ×0.5–2, ρ = 0                 gamma¼    |  130  140 |  132  141  117  105  105
+J=8 T=5 σⱼ ×0.5–2, ρ = 0.6               gamma¼    |  162  108 |  135  107  109  106  114
+J=8 T=5 σⱼ spread, countries .8/.2       gamma¼    |  154  121 |  148  119  118  119  123
+J=8 T=10 equal σ, ρ = 0                  two-point |  113  123 |  113  123  115  113  113
+J=8 T=10 equal σ, ρ = 0.6                two-point |  131  116 |  109  113  110  109  109
+J=8 T=10 σⱼ ×0.5–2, ρ = 0                two-point |  143  141 |  144  141  144  133  134
+J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              two-point |  153  128 |  144  126  122  124  126
+J=8 T=10 σⱼ spread, countries .8/.2      two-point |  153  130 |  146  129  126  127  130
+J=8 T=10 equal σ, ρ = 0                  gamma2    |  112  115 |  112  115  113  111  111
+J=8 T=10 equal σ, ρ = 0.6                gamma2    |  130  111 |  105  108  106  106  106
+J=8 T=10 σⱼ ×0.5–2, ρ = 0                gamma2    |  144  131 |  144  132  126  128  130
+J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              gamma2    |  151  119 |  139  117  114  119  122
+J=8 T=10 σⱼ spread, countries .8/.2      gamma2    |  147  119 |  139  119  114  117  120
+J=8 T=10 equal σ, ρ = 0                  gamma¼    |  107  102 |  107  103  103   94   98
+J=8 T=10 equal σ, ρ = 0.6                gamma¼    |  131  101 |   98   97   98   98   97
+J=8 T=10 σⱼ ×0.5–2, ρ = 0                gamma¼    |  127  120 |  127  120  117  106  106
+J=8 T=10 σⱼ ×0.5–2, ρ = 0.6              gamma¼    |  150  109 |  128  105  107  105  107
+J=8 T=10 σⱼ spread, countries .8/.2      gamma¼    |  147  111 |  143  111  115  111  114
+J=20 T=10 equal σ, ρ = 0                 two-point |  106  117 |  106  117  109  106  106
+J=20 T=10 equal σ, ρ = 0.6               two-point |  141  118 |  109  113  110  109  109
+J=20 T=10 σⱼ ×0.5–2, ρ = 0               two-point |  132  127 |  132  127  128  125  125
+J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             two-point |  182  124 |  147  120  119  121  125
+J=20 T=10 σⱼ spread, countries .8/.2     two-point |  182  129 |  152  127  124  128  132
+J=20 T=10 equal σ, ρ = 0                 gamma2    |  105  107 |  105  107  107  103  103
+J=20 T=10 equal σ, ρ = 0.6               gamma2    |  143  113 |  106  110  107  107  106
+J=20 T=10 σⱼ ×0.5–2, ρ = 0               gamma2    |  129  114 |  130  114  114  112  114
+J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             gamma2    |  183  122 |  146  119  117  118  122
+J=20 T=10 σⱼ spread, countries .8/.2     gamma2    |  178  121 |  147  119  115  120  124
+J=20 T=10 equal σ, ρ = 0                 gamma¼    |  103   96 |  103   96  103   92   91
+J=20 T=10 equal σ, ρ = 0.6               gamma¼    |  141  102 |   98   99  100  100   98
+J=20 T=10 σⱼ ×0.5–2, ρ = 0               gamma¼    |  127  114 |  127  115  118  107  105
+J=20 T=10 σⱼ ×0.5–2, ρ = 0.6             gamma¼    |  173  111 |  133  109  112  110  110
+J=20 T=10 σⱼ spread, countries .8/.2     gamma¼    |  176  118 |  140  117  118  116  119
+mean over 45 worlds: cred 121.3, model 116.0, kappa 117.4; kappa vs cred: better in 25, worse in 17, worst +12, best -89; kappa vs model: better in 8, worse in 25, worst +7, best -7; model vs cred: better in 28, worse in 13, worst +6, best -82

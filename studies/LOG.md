@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S91, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S92, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
 | S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
 | S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
 | S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
@@ -1307,3 +1308,19 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     it, and on this data no variant beats BS beyond chance (S90). A variance function would need the class's
     own mean as covariate, which brings back the zero rate for loss-free classes; that is the S89 problem (a
     variance's credibility needs a volume term), not a variance-function one.
+- S92. *[numerical]* **The variance blend's default: from the volumes** (PLAN "The variance blend's root issue" (a);
+    owner, 2026-11-29). Candidates against the app's own-data Wⱼ (`cred`): S88's model Wⱼ = σ̂⁴·2/(T − 1) and S89's
+    Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄ with σ̄² held at the plain mean σ̂² (so with β² = 0 corrBS is BS exactly) and (β², κ̄) ≥ 0
+    by the weighted regression (`kappa`). **45 worlds** (`runs/variance-credibility.js`, 600 draws, relative to the
+    floor): mean cred 121.3, model 116.0, kappa 117.4; kappa against cred better in 25, worse in 17 (worst +12,
+    best −89); against model better in 8, worse in 25 (worst +7). **Claim worlds** (S89, 12 worlds, relative to BS):
+    κ abs 92–101 against model Wⱼ 93–111, κ better in all 12 (up to 10 points). Chosen: the κ form (worst regret
+    +7 over both sets, against +10 for model Wⱼ; it is the form with the volume term, `VcKappa`). **App effects**
+    (`app/engine.js`, `opts.vcW = 'own'` keeps the old step): Finding 35's world (T = 4, shape 1, 2000 draws)
+    corrBS bias −0.0214 → −0.0053 and MSE 6.67e-3 → 5.61e-3 (BS 5.81e-3: corrBS was worse, now better), BLUP
+    −0.0234 → −0.0054, now more accurate than the pooled BLUP; S19's world (σⱼ ×0.5–2, ρ = 0.6) corrBS MSE
+    5.96e-3 → 6.27e-3 (BS 7.72e-3, damped full fit 6.25e-3) and its jackknife MSEP ratio 0.85 → 0.99 (S19's
+    "understates by 10–15%" was a property of the old step). Tests restated with the new values and the old
+    ones in comments. Workers' comp: the κ abs fit of S89–S91 up to the level (weighted there): held-out gain
+    within chance either way (S90). **Consequence.** The loss-free and few-year cases no longer get ζⱼ = 1 by
+    construction; what is left of the root issue is estimating κ̄, which needs claim-level data (PLAN (b)).

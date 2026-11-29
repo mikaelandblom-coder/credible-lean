@@ -595,7 +595,7 @@
     gls: 'b = K̂⁻¹1 / 1ᵀK̂⁻¹1  (GLS, eq. (25))',
     z26: 'zⱼ = (1 − bⱼ)τ̂² / (K̂ⱼⱼ − s²),  s² = 1/1ᵀK̂⁻¹1  (eq. (26))',
     vcSigma: 'σ̂ⱼ² = Σₜ wⱼₜ(Xⱼₜ − μ̂ⱼ)²/(T−1),  σ̂² = (1/J) Σⱼ σ̂ⱼ²',
-    vcW: 'Wⱼ = Σₜ (uⱼₜ − σ̂ⱼ²)²/(T(T−1)), uⱼₜ = wⱼₜ(Xⱼₜ − μ̂ⱼ)²T/(T−1);  β² = Σⱼ(σ̂ⱼ² − σ̂²)²/(J−1) − (1/J)Σⱼ Wⱼ',
+    vcW: 'Wⱼ = Aⱼ(σ̂⁴ + β²) + Cⱼκ̄,  Aⱼ = 2Σₛᵣ Gₛᵣ²/(wⱼₛwⱼᵣ), Cⱼ = Σₜ Gₜₜ²/wⱼₜ³ (G the form of σ̂ⱼ²; equal volumes 2/(T−1), 1/(Tw));  (β², κ̄) ≥ 0 from (σ̂ⱼ² − σ̂²)² ≈ β²(1 + Aⱼ) + Aⱼσ̂⁴ + Cⱼκ̄, weights 1/(β² + Wⱼ)²',
     vcTilde: 'σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂²,  ζⱼ = β²/(β² + Wⱼ)',
     vcRho: 'ρ̂ = Σᵢ<ⱼ Qᵢⱼ / Σᵢ<ⱼ σ̃ᵢσ̃ⱼ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*))',
     vcTau: 'τ̂² = Σⱼ wⱼ*((μ̂ⱼ − μ̄)² − ĉⱼ) / (w** − Σᵢ wᵢ*²/w**),  ĉⱼ = Σᵢ (δᵢⱼ − wᵢ*/w**) Σ̂ᵢⱼ  (eq. (39))',
@@ -1403,9 +1403,10 @@
   /**
    * Correlated Bühlmann–Straub with credibility-weighted variances
    * (studies/LOG.md, findings S15–S17 and the Ansatz; studies/runs/variance-credibility.js,
-   * mode 'cred'). Every parameter by a moment equation, nothing to tune, no damping:
+   * mode 'kappa' since S92, 'cred' before). Every parameter by a moment equation, nothing to tune, no damping:
    *   σ̂ⱼ² = Qⱼⱼ/(T−1), σ̂² = mean of the σ̂ⱼ²,
-   *   Wⱼ = estimated Var(σ̂ⱼ²) from the yearly terms, β² = between-region variance of the σⱼ²,
+   *   Wⱼ = Aⱼ(σ̂⁴ + β²) + Cⱼκ̄, the noise of σ̂ⱼ² with a volume term (S89, VcKappa), β² = between-region
+   *   variance of the σⱼ², κ̄ the mean fourth cumulant per unit volume (opts.vcW = 'own': Wⱼ from the yearly terms),
    *   σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂², ζⱼ = β²/(β² + Wⱼ)   (Bühlmann–Straub one level up),
    *   ρ̂ = Σᵢ<ⱼ Qᵢⱼ / Σᵢ<ⱼ σ̃ᵢσ̃ⱼ((T − 2) + Sᵢⱼ²/(wᵢ*wⱼ*)), clipped to [0, 1),
    *   Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) (i ≠ j), σ̃ⱼ²/wⱼ* (i = j); τ̂² by eq. (39) on Σ̂, truncated at 0.
@@ -1423,6 +1424,9 @@
       }
     }
     const own = Q.map((row, j) => row[j] / (T - 1));
+    // opts.vcW: 'kappa' (default, the volume-aware Wⱼ below) or 'own' (Wⱼ from the region's own yearly terms,
+    // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds, S89; ζⱼ = 1 for a loss-free region).
+    const ownW = !!(opts && (opts.vcW === 'own' || opts.corrW || opts.pooled));   // pooled: ζⱼ = 0, the plain mean as before
     const W = own.map((sj, j) => {
       const u = data.X[j].map((x, t) => data.w[j][t] * (x - m[j]) ** 2 * T / (T - 1));
       const raw = sum(u.map((x) => (x - sj) ** 2)) / (T * (T - 1));
@@ -1436,8 +1440,35 @@
     // { tau: x } adds x to τ̂².
     const P = opts && opts.perturb;
     if (P && P.own) { own[P.own[0]] *= P.own[1]; W[P.own[0]] *= P.own[1] ** 2; }
-    const pooled = sum(own) / J;
-    const betweenRaw = sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - sum(W) / J;
+    let pooled = sum(own) / J, betweenRaw, kappa = null;
+    if (ownW) betweenRaw = sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - sum(W) / J;
+    else {
+      // Default (S89, S91 follow-up): Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄, the exact noise of σ̂ⱼ² for cells with
+      // Var = σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), Aⱼ, Cⱼ from the volumes alone;
+      // σ̄² = σ̂² (the plain mean, as BS: with β² = 0 corrBS is BS), then (β², κ̄) from E(σ̂ⱼ² − σ̄²)² =
+      // β²(1 + Aⱼ) + Aⱼσ̄⁴ + Cⱼκ̄, a weighted regression across regions (weights 1/(β² + Wⱼ)²), iterated,
+      // β², κ̄ truncated at 0 (as eq. (40)).
+      const AC = data.w.map(vcKappaCoef);
+      let b = 0, k = 0, c = pooled, Wv = AC.map((x) => x.A * c * c), nbRaw = 0;
+      for (let it = 0; it < 50; it++) {
+        const pi = Wv.map((x) => 1 / Math.max(b + x, 1e-300));
+        let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
+        for (let j = 0; j < J; j++) {
+          const w2 = pi[j] * pi[j], d = (own[j] - c) ** 2 - AC[j].A * c * c, x1 = 1 + AC[j].A, x2 = AC[j].C;
+          s11 += w2 * x1 * x1; s12 += w2 * x1 * x2; s22 += w2 * x2 * x2; t1 += w2 * x1 * d; t2 += w2 * x2 * d;
+        }
+        const det = s11 * s22 - s12 * s12;
+        let nb = Math.abs(det) > 1e-300 ? (s22 * t1 - s12 * t2) / det : t1 / s11, nk = Math.abs(det) > 1e-300 ? (s11 * t2 - s12 * t1) / det : 0;
+        nbRaw = nb;
+        if (nk < 0) { nk = 0; nb = t1 / s11; nbRaw = nb; }
+        if (nb < 0) { nb = 0; nk = Math.max(0, t2 / s22); }
+        const done = Math.abs(nb - b) <= 1e-10 * (1 + nb) && Math.abs(nk - k) <= 1e-10 * (1 + nk);
+        b = nb; k = nk; Wv = AC.map((x) => x.A * (c * c + b) + x.C * k);
+        if (done) break;
+      }
+      betweenRaw = nbRaw; kappa = k;
+      for (let j = 0; j < J; j++) W[j] = Wv[j];
+    }
     const between = Math.max(0, betweenRaw);
     // opts.pooled: one noise variance for all regions (ζⱼ = 0), the Finding 35 remedy.
     const zeta = W.map((Wj) => (between > 0 && !(opts && opts.pooled) ? between / (between + Wj) : 0));
@@ -1454,7 +1485,20 @@
     const rhoRaw = qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const tt = thesisTau(m, wt, Sig), tauRaw = tt.tau2 + (P && P.tau ? P.tau : 0);
-    return { m, wt, S, own, pooled, W, betweenRaw, between, zeta, s2, qa, rhoRaw, rho, Sig, c: tt.c, tauRaw, t2: Math.max(tauRaw, 0) };
+    return { m, wt, S, own, pooled, W, betweenRaw, between, kappa, zeta, s2, qa, rhoRaw, rho, Sig, c: tt.c, tauRaw, t2: Math.max(tauRaw, 0) };
+  }
+
+  /**
+   * The exact coefficients of Var(σ̂ⱼ²) = Aσⱼ⁴ + Cκⱼ for one region with volumes w (VcKappa.variance_sigHat_kappa):
+   * σ̂ⱼ² = rᵀGr with G = MᵀDM/(T − 1), M = I − 1aᵀ, aₜ = wₜ/w*, D = diag w; A = 2Σₛᵣ Gₛᵣ²/(wₛwᵣ), C = Σₜ Gₜₜ²/wₜ³
+   * (equal volumes: 2/(T − 1) and 1/(Tw), VcKappa.coefA_const, coefC_const).
+   */
+  function vcKappaCoef(wAll) {
+    const w = wAll.filter((v) => v > 0), n = w.length, W = sum(w), a = w.map((v) => v / W);   // years with no volume drop out
+    const G = (s, r) => (w[s] * (s === r ? 1 : 0) - w[s] * a[r] - w[r] * a[s] + W * a[s] * a[r]) / (n - 1);
+    let A = 0, C = 0;
+    for (let s = 0; s < n; s++) { C += G(s, s) ** 2 / w[s] ** 3; for (let r = 0; r < n; r++) A += 2 * G(s, r) ** 2 / (w[s] * w[r]); }
+    return { A, C };
   }
 
   /** K̂, the GLS blend and its known-parameter MSE g₁₂ⱼ for parameters p, on the design (wt, S) and means m. */
@@ -1498,8 +1542,8 @@
       ...(pooled ? [
         { name: 'σ̃ⱼ²', formula: F.vcPooled, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'one noise variance for all regions: a region with high draws does not get less weight for its high σ̂ⱼ² (Finding 35)' },
       ] : [
-      { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; Wⱼ is low by a relative O(1/T) (Finding 47: 25% at T = 5, normal noise); kept, as the unbiased Wⱼ worsens the rates (S80)` },
-      { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (the form of bs_z, with estimated fourth moments)' },
+      { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ² (S89, S92)`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
+      { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
       ]),
       { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
       { name: 'τ̂²', formula: F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}` },
@@ -1796,7 +1840,7 @@
       steps: [
         { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
         { name: 'σ̂ⱼ²', formula: F.vcSigma, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ estimates Var(σ̂ⱼ²) from the yearly terms, low by a relative O(1/T) (Finding 47; the unbiased one worsens the rates, S80); β² is the between-region variance of the σⱼ²' },
+        { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1 (S88, S89, S92)' },
         { name: 'σ̃ⱼ²', formula: F.vcTilde, badge: 'not proved yet', gap: 'G1', rule: 'ζⱼ = 0 when β² = 0' },
         { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ² (Finding 48); K̂’s off-diagonal does not see that level' },
         { name: 'τ̂²', formula: F.vcTau, badge: 'not proved yet', gap: 'G1', rule: `Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j; ${TAU_ZERO}` },
@@ -2425,7 +2469,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym,
-    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, jackknifeMSEP, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, claimNoise, claimRate, SHRINK_W0,
