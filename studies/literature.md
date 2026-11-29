@@ -1344,8 +1344,9 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
 - *Price of the blend form, balance:* nothing. Premiums unbiased by construction; no portfolio
   total, no exposure balance.
 
-*Poon & Lu (2015), NAAJ 19(4), the article: pp. 289–290 and 304–305 read (owner's screenshots,
-2026-11-29); §3 (model, theorems, estimators) and §4 (data, model variants) not yet seen.*
+*Poon & Lu (2015), NAAJ 19(4), the article: pp. 289–293, 296–300 and 304–305 read (owner's
+screenshots, 2026-11-29); not seen: Thm 3.2–3.4 (premiums; the thesis versions are read, above),
+the proofs (App. B), the rest of §4 and §5's setup.*
 - *Two kinds of dependence (p. 289):* through the risk parameters (permanent: soil, elevation) and
   among losses given the parameters (temporary: "weather conditions that affect the losses similarly
   for farms within the affected areas in a given year"). The second is our correlated noise `C`.
@@ -1360,10 +1361,28 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
   that "is not covered in Jewell (1973) or Bühlmann and Gisler (2005)", and that B&G's estimators
   need several i.i.d. sets of regions, theirs do not. Settles reviewer question (3) above (B&G has no
   within-period dependence across risks) as far as these authors read B&G; matches our (7.32) note.
-- *Unequal histories, open:* §2 (preliminaries, after Wen & Wu) writes `n_i` periods for entity `i`.
-  The thesis (Assumption 3.1/4.1) has one common `n`. Whether §3's model and its `v̂_ij` allow `n_i`
-  decides whether Finding 9's "New here" (per-pair count) stands against the article; the paper's
-  table currently says "Poon's risks share all periods" from the thesis only.
+- *Unequal histories: not in the article.* §2 writes `n_i`, but §3.1 sets "for simplicity, we assume
+  that `n_i = n`". Finding 9's "New here" (per-pair count `n_ij` for unequal histories) stands.
+- *Model (§3.1) = the thesis's:* Assumption 3.1, given `Θ` the cross-sections `X_(u)` independent over
+  periods with `Cov = W_(u)^{-1/2} Σ(Θ) W_(u)^{-1/2}`; 3.2, `E μ(Θ) = μ` (a vector), `E Σ(Θ) = V`,
+  `Cov μ(Θ) = A`. Lemma 3.1: `Σ_XX = UAU′ + V_XX`, inverse by Woodbury with
+  `S_ij = v⁽⁻¹⁾_ij Σ_u √(w_iu w_ju)`. Remark 3.1: weights varying by region are B&G's "more general
+  assumptions" for the multidimensional BS model, which B&G do not treat.
+- *Estimators (§3.2) = the thesis's:* Thm 3.5, `v̂_ij` with any weights `p_iu` and
+  `n*_ij = n − 2 + Σ_v p_iv p_jv / ϖ_ij,v` (3.13–3.14), pooled by distance class to `ĝ(d)`; the choice of
+  `p` "intentionally left as a choice and an open problem" (suggested `p = w`). Thm 3.6, semivariogram
+  of the levels `γ̂_f(d) = ½ Σ ϖ (X̄*_i − X̄*_j)² − γ̂*_g(d)`, unbiased **only under equal means**
+  (`μ_i = μ`); otherwise biased up by `½ Σ ϖ (μ_i − μ_j)²`. `f(0)` from `γ̂_f(d*)` beyond the range.
+  Remark 3.8: with `V` diagonal ("reduced") the correction (3.18) drops the cross terms `v̂_ij`, `i ≠ j`.
+- *Data (§4):* MPCI loss cost ratios, Iowa counties, 2000–2011 (12 years), strongly right-skewed
+  (histogram, Fig. 1b); Mantel tests reject "no spatial relation" (p < 0.001) in 10 of 12 years.
+  Three models: **classical** (`V`, `A` diagonal: BS), **reduced** (`V` diagonal, `A` full: Wen & Wu
+  2011, i.e. correlated levels, noise correlation ignored), **full** (both full). Equal means assumed
+  for all counties. 91 distance classes, only up to half the maximum distance and ≥ 30 pairs per class
+  (Cressie's rules of thumb); PSD by a weighted least-squares fit (weights = pair counts) of an
+  exponential covariogram for `g` and a Gaussian semivariogram for `γ_f`. Table 1: `μ̂ = 0.0291` in all
+  three; full `ĝ` exponential (sill 77 685, range 607.6), reduced and classical `ĝ` only at `d = 0`
+  (78 976); `γ̂_f` Gaussian with sill 0.00130 (full) vs 0.00125 (reduced); classical `τ̂² = 0.000421`.
 - *Simulation (§5, multivariate normal, few samples; crop data shape).* MSE for the hypothetical mean,
   true vs estimated structural parameters (Table 3): full model inhomogeneous 0.000110 → 0.000149
   (+36%), homogeneous 0.000113 → 0.000146 (+30%); "reduced" +37%; "classical" (BS) +14%. Against the
@@ -1374,7 +1393,10 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
   worse than the own average; limitations: few samples, normal rather than skewed losses.
   - **For us.** Fitting costs about half the full model's gain here (−41% → −20%), the price that
     `PlugIn`/`FitCrossTerm` make exact; the reduced model's loss is a simulation instance of
-    Findings 19/20 (ours exact, theirs one world). What "reduced" drops is in §4 (not seen).
+    Findings 19/20 (ours exact, theirs one world). "Reduced" ignores the noise correlation, and its
+    loss comes from the level estimate: subtracting the noise without the cross terms (Remark 3.8)
+    biases `γ̂_f` down. That is the mechanism of Finding 49 (`τ̂²` unbiased for `τ² − c̄`), which
+    we prove exactly for BS; theirs is the spatial analogue, seen in one simulation.
 
 *Ebrahimzadeh, Ibrahim, Jemain & Kilicman (2013), WASJ 27(12).* Permanent common effect `Λ` for all
 risks and all periods, plus equicorrelation `ρ` of one risk's errors over time; given `Λ` risks are
