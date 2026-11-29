@@ -1364,8 +1364,12 @@ more than their noise (S85). Klugman's (1992) workers' compensation data,
     $\hat\sigma^2$ is dominated by large, noisy cohorts and over-shrinks small,
     quiet ones. On the small occupation classes, predicting the next year,
     the fit above has about 9\% less error than Bühlmann--Straub, and the same with $\rho = 0$.
-  \item \emph{A loss-free cohort needs a guard.} A class with no losses gets
-    $\tilde\sigma_j^2 = 0$ and $z_j = 1$, so a rate of 0.
+  \item \emph{The variance blend is the weak step.} It takes the noise of
+    $\hat\sigma_j^2$ from the cohort's own spread, so it trusts a variance
+    from few or close-together years: fully at two years of equal volume,
+    and a class with no losses gets $\tilde\sigma_j^2 = 0$, $z_j = 1$ and a
+    rate of 0 (S86--S88). How the variance's credibility should follow the
+    exposures, as the mean's does, is open.
 \end{itemize}
 Two data sets are an illustration, not evidence.
 

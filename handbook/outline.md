@@ -25,7 +25,7 @@ of `paper/paper.tex`). The paper also displays its ~10 key formulas, so it stand
 page target is dropped: it is a reference, not a read.
 
 ## Pending
-- `res:vcW` / variance credibility "watch out": own-data Wⱼ is 0 at T = 2 with equal volumes and small when σ̂ⱼ² is small by chance (S88); add once the default is decided (PLAN Pending "Model Wⱼ").
+- `res:vcW` / variance credibility "watch out": own-data Wⱼ is 0 at T = 2 with equal volumes and small when σ̂ⱼ² is small by chance (S88); add when the parked item "The variance blend's root issue" (PLAN Pending) is resolved.
 (Results proved since the last handbook update that may belong here.)
 - [ ] Balance to the cross-fitted level (2026-11-28, S79): in `res:balanceCost` a "watch out": the cross-fitted level
   is a linear function of the region means only when every region's volumes share one shape over the years

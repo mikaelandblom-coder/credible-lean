@@ -339,17 +339,22 @@ One chat per step; none needs Lean except step 5.
   - [ ] Handbook link and screenshots.
 
 ## Pending
-- **Model Wⱼ for the variance blend** (S88): own-data Wⱼ is 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is
-  small by chance; Wⱼ = σ̂⁴·2/(T − 1) is better in 27 of 45 worlds (mean 116 vs 121, worst +6). Before switching
-  the default: rerun the app's quoted checks (skew bias, balance rule) and Finding 35 with it, add a pooled kurtosis
-  for skewed noise, and update `vcEstimate`, the recipe text and the handbook's variance-credibility entry.
-- **Variance credibility for loss-free cohorts** (S86, S87): a cohort with no losses gets σ̂ⱼ² = Wⱼ = 0, so ζⱼ = 1,
-  z = 1 and a rate of 0. S87: pooled-model Wⱼ or a variance-function target do not fix it (moments say the σⱼ²
-  truly differ, ζ ≈ 0.99); the guard is a rule: σ̂ⱼ² = 0 counts as missing, use the group value. Check in
-  simulation with zero-inflated claims. Also: real data sets as app examples
-  (Hachemeister, workers' comp).
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- [ ] *Parked (owner, 2026-11-29: "needs a lot of back and forth"; return to it as theory, not as rules).*
+  **The variance blend's root issue** (S85–S88, `runs/hachemeister.js`, `runs/workerscomp*.js`, `runs/vc-few-years.js`).
+  What the studies found: corrBS's σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂² trusts a cohort's own variance almost always, because
+  Wⱼ (the noise of σ̂ⱼ²) comes from the cohort's own spread: 0 at T = 2 with equal volumes, and 0 for a loss-free
+  cohort. A model Wⱼ = σ̂⁴·2/(T − 1) is better in 27 of 45 worlds (S88); pooled-model Wⱼ and a variance-function
+  target leave ζ ≈ 0.99 on workers' comp (S87). Owner's direction: (i) the σ blend should use the exposures, as
+  the mean blend does (the precision of σ̂ⱼ² grows with the cohort's volume and claim count, not only with T);
+  (ii) when the mean blend gives a cohort high credibility, so should the σ blend (one notion of how informative
+  a cohort's data are); (iii) no clipping or stacked rules (floors, "zero counts as missing"): understand the
+  root issue and put it into the theory. A starting point: under a compound-Poisson cell the fourth cumulant of
+  Xⱼₜ is ∝ 1/wⱼₜ², so Var σ̂ⱼ² has a volume term that a credibility for σⱼ² built from second and fourth moments
+  (the moment layer, `Cumulants`, `VcW`) would carry; check the literature on credibility for variances first
+  (`studies/literature.md`). Also queued with it: Hachemeister with per-state trends (`CoreVector`), real data
+  sets as app examples.
 - [ ] Clip or keep `ẑ`, chosen on held-out years (2026-11-28, owner: "in real life you don't know if the true z is in
   [0, 1]"; Finding 36, S83). Score corrBS with `ẑⱼ` kept against `ẑⱼ` clipped by the leave-one-year-out score
   (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study

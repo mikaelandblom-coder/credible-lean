@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-29
+- §5 "On real data": the variance blend named as the weak step (S86–S88), in place of "a loss-free cohort needs a guard".
 - The See lines are set small and apart from the text.
 - §9 new table "Novelty, claim by claim": each "new here" with its closest prior work, what differs, and whether that work was read in full; the "from abstracts" caveats in §9 and §11 now point to it.
 
