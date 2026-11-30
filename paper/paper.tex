@@ -2581,11 +2581,15 @@ first order, where the truth has no cross-layer terms the matrix blend pays
 for fitting those zeros, and split is never dearer for the premium of one
 layer; for the total a cross term between the errors of the diagonal and
 off-diagonal estimates can go either way (\finding{61},
-\hb{res:layerPrice}{75}). On the Wisconsin data it does not help the matrix
-blend, yet with layers the matrix blend still wins, because split's bias
-from the correlated layer noise is larger than the matrix blend's fitting
-price; with size bands, whose noise is uncorrelated, the two tie
-(\study{104}).
+\hb{res:layerPrice}{75}). It vanishes when the pieces are independent, as
+size bands of a Poisson-count cell are, so there split is never dearer in
+expectation. Layer slices never have that diagonal truth: their noise is
+correlated in every world, so split carries a fixed bias against a fitting
+price that shrinks with the data (\finding{62}). On the Wisconsin data the
+cross term does not help the matrix blend, yet with layers the matrix blend
+still wins, because split's bias from the correlated layer noise is larger
+than the matrix blend's fitting price; with size bands, whose noise is
+uncorrelated, the two tie (\study{104}).
 
 \watch
 \begin{itemize}

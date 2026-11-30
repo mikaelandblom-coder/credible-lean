@@ -1872,6 +1872,11 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   types driven by shared Poisson shocks (dependent counts), optionally dependent severities. **For us**
   (Finding 54): at the moment level only `cov(N_a, N_b)` between band counts correlates the bands' noise; their
   common shocks are the case `cov > 0`, band-specific overdispersion is harmless.
+- *Poisson thinning / marking theorem* (classical; e.g. Klugman, Panjer & Willmot, *Loss Models*, the
+  compound-Poisson splitting by claim size). A compound-Poisson cell split by disjoint size bands gives
+  *independent* band totals, not only uncorrelated ones. **For us** (Finding 62): independence of the bands is what
+  makes the fitted diagonal and off-diagonal moments uncoupled, so Finding 61's cross term is zero there; used as
+  an assumption (`Layers.integral_splitPrice_le_of_indep`), not proved in Lean.
 
 ### 10ag. How LGPIF is modelled and scored (2026-11-30, for S97, PLAN root issue (c))
 - *Frees, Loss Data Analytics* (open textbook, OpenActTexts repo read 2026-11-30): ch. "Premium Foundations",

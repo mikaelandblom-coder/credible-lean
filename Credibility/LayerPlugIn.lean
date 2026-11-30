@@ -29,9 +29,20 @@ the BLUP against the blend, at the level of given moments.
   `λ = s = 1`, `ΔΛ = [[1, −1], [−1, 1]]`, `ΔS = 0`: matrix `0`, split `1/4`.
 
 So in expectation the matrix blend pays more than split at a diagonal truth unless the diagonal and
-off-diagonal estimation errors are correlated (`E[DₖₖDᵢₖ] < 0` enough). For layer slices of the
-same claims they are dependent in every world (a large claim fills several layers, Finding 53), so
-the sign is a matter of fourth moments, not settled here.
+off-diagonal estimation errors are correlated (`E[DₖₖDᵢₖ] < 0` enough). Finding 62 settles when:
+
+* `integral_matrixPrice_sub_splitPrice`, `integral_splitPrice_le`: with uncoupled errors
+  (`E[ΔΛₖₖΔΛᵢₖ] = E[ΔΛₖₖΔSᵢₖ] = E[ΔSₖₖΔΛᵢₖ] = E[ΔSₖₖΔSᵢₖ] = 0`, `i ≠ k`) the expected excess is
+  `Σₖ gₖ E[oₖ²] ≥ 0`: split is never dearer, for every premium, the total included.
+* `integral_mul_bilinear_eq_zero`, `integral_splitPrice_le_of_indep`: independent pieces give
+  uncoupled errors, since a fitted off-diagonal moment `Σₜ φₜ(Xₖ)ψₜ(Xᵢ)` with centered `ψₜ` is
+  uncorrelated with any statistic of piece `k` alone. Size bands of a compound-Poisson cell with independent band levels are such
+  pieces (Poisson thinning), so there the cross term is exactly zero.
+* `diagonal_excess_pos`, `bestZ_two_apply`: layer slices never have a diagonal truth (their noise
+  covariance is `≥ E N · E[g₁g₂] > 0`, Finding 53), so `Z*₀₁ = −λ₀S₀₁/det(Λ + S) ≠ 0` and every
+  diagonal `Z`, the split's included, loses a fixed amount with known moments; the fitting price is
+  of the order of the estimation variance, so with enough data the matrix blend wins there, whatever
+  the cross term.
 -/
 
 open Matrix Filter Topology Finset
@@ -217,5 +228,212 @@ theorem matrixPrice_lt_splitPrice_example :
   · rw [plugInPrice_diagonal]
     simp only [dBestZ_diagonal _ _ hp, Fin.sum_univ_two]
     norm_num
+
+/-! ### In expectation: uncoupled errors, and a non-diagonal truth -/
+
+section Expectation
+
+open MeasureTheory ProbabilityTheory
+
+/-- **With uncoupled errors the matrix blend pays the fitted zeros.** At a diagonal truth
+(`gₖ = λₖ + sₖ ≠ 0`), random estimation errors `ΔΛ`, `ΔS` with square-integrable entries whose
+diagonal and off-diagonal parts are uncoupled (`E[ΔΛₖₖΔΛᵢₖ] = E[ΔΛₖₖΔSᵢₖ] = E[ΔSₖₖΔΛᵢₖ] =
+E[ΔSₖₖΔSᵢₖ] = 0` for `i ≠ k`): `E[matrix − split] = Σₖ gₖ E[oₖ²]`, `oₖ = Σ_{i≠k} aᵢDᵢₖ`. -/
+theorem integral_matrixPrice_sub_splitPrice {Ω : Type*} [MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} (lam s : P → ℝ) (hpos : ∀ k, lam k + s k ≠ 0)
+    (ΔΛ ΔS : Ω → Matrix P P ℝ) (a : P → ℝ)
+    (hΛ2 : ∀ i k, MeasureTheory.MemLp (fun ω => ΔΛ ω i k) 2 μ)
+    (hS2 : ∀ i k, MeasureTheory.MemLp (fun ω => ΔS ω i k) 2 μ)
+    (hLL : ∀ i k, i ≠ k → ∫ ω, ΔΛ ω k k * ΔΛ ω i k ∂μ = 0)
+    (hLS : ∀ i k, i ≠ k → ∫ ω, ΔΛ ω k k * ΔS ω i k ∂μ = 0)
+    (hSL : ∀ i k, i ≠ k → ∫ ω, ΔS ω k k * ΔΛ ω i k ∂μ = 0)
+    (hSS : ∀ i k, i ≠ k → ∫ ω, ΔS ω k k * ΔS ω i k ∂μ = 0) :
+    ∫ ω, (plugInPrice (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) a
+        - plugInPrice (diagonal lam) (diagonal s) (diagonal fun i => ΔΛ ω i i)
+            (diagonal fun i => ΔS ω i i) a) ∂μ
+      = ∑ k, (lam k + s k) *
+          ∫ ω, (∑ i ∈ univ.erase k, a i * dBestZ (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) i k)
+            ^ 2 ∂μ := by
+  set D := fun ω => dBestZ (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) with hDdef
+  set z := fun i => lam i / (lam i + s i)
+  have hDe : ∀ i k, (fun ω => D ω i k)
+      = fun ω => ((1 - z i) * ΔΛ ω i k - z i * ΔS ω i k) / (lam k + s k) := by
+    intro i k; funext ω; exact dBestZ_diagonal lam s hpos _ _ i k
+  have hD : ∀ i k, MemLp (fun ω => D ω i k) 2 μ := by
+    intro i k; rw [hDe]
+    simp only [div_eq_mul_inv]
+    exact (((hΛ2 i k).const_mul _).sub ((hS2 i k).const_mul _)).mul_const _
+  have hint : ∀ i k i' k', Integrable (fun ω => D ω i k * D ω i' k') μ :=
+    fun i k i' k' => (hD i k).integrable_mul (hD i' k')
+  have hO : ∀ k, MemLp (fun ω => ∑ i ∈ univ.erase k, a i * D ω i k) 2 μ :=
+    fun k => by
+      have h := memLp_finsetSum' (univ.erase k) fun i _ => (hD i k).const_mul (a i)
+      convert h using 1; funext ω; simp [Finset.sum_apply]
+  have hOint : ∀ k, Integrable (fun ω => (∑ i ∈ univ.erase k, a i * D ω i k) ^ 2) μ :=
+    fun k => (hO k).integrable_sq
+  have hcross : ∀ k, Integrable (fun ω => D ω k k * ∑ i ∈ univ.erase k, a i * D ω i k) μ :=
+    fun k => (hD k k).integrable_mul (hO k)
+  -- the coupling vanishes
+  have hzero : ∀ i k, i ≠ k → ∫ ω, D ω k k * D ω i k ∂μ = 0 := by
+    intro i k hik
+    have e : (fun ω => D ω k k * D ω i k) = fun ω =>
+        ((1 - z k) * (1 - z i) * (ΔΛ ω k k * ΔΛ ω i k) - (1 - z k) * z i * (ΔΛ ω k k * ΔS ω i k)
+          - z k * (1 - z i) * (ΔS ω k k * ΔΛ ω i k) + z k * z i * (ΔS ω k k * ΔS ω i k))
+          / ((lam k + s k) * (lam k + s k)) := by
+      funext ω
+      rw [show D ω k k = _ from congrFun (hDe k k) ω, show D ω i k = _ from congrFun (hDe i k) ω]
+      field_simp; ring
+    have iLL := (hΛ2 k k).integrable_mul (hΛ2 i k)
+    have iLS := (hΛ2 k k).integrable_mul (hS2 i k)
+    have iSL := (hS2 k k).integrable_mul (hΛ2 i k)
+    have iSS := (hS2 k k).integrable_mul (hS2 i k)
+    rw [e, integral_div, integral_add, integral_sub, integral_sub, integral_const_mul,
+      integral_const_mul, integral_const_mul, integral_const_mul]
+    · simp only [Pi.mul_def] at *
+      rw [hLL i k hik, hLS i k hik, hSL i k hik, hSS i k hik]; ring
+    all_goals first
+      | exact iLL.const_mul _ | exact iLS.const_mul _ | exact iSL.const_mul _
+      | exact iSS.const_mul _
+      | exact (iLL.const_mul _).sub (iLS.const_mul _)
+      | exact ((iLL.const_mul _).sub (iLS.const_mul _)).sub (iSL.const_mul _)
+  have hcross0 : ∀ k, ∫ ω, D ω k k * ∑ i ∈ univ.erase k, a i * D ω i k ∂μ = 0 := by
+    intro k
+    simp_rw [Finset.mul_sum]
+    rw [integral_finsetSum _ fun i _ => by
+      simpa [mul_left_comm] using (hint k k i k).const_mul (a i)]
+    refine sum_eq_zero fun i hi => ?_
+    simp_rw [mul_left_comm (D _ k k) (a i)]
+    rw [integral_const_mul, hzero i k (mem_erase.1 hi).1, mul_zero]
+  have hpath : ∀ ω, plugInPrice (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) a
+        - plugInPrice (diagonal lam) (diagonal s) (diagonal fun i => ΔΛ ω i i)
+            (diagonal fun i => ΔS ω i i) a
+      = ∑ k, ((lam k + s k) * (∑ i ∈ univ.erase k, a i * D ω i k) ^ 2
+          + (lam k + s k) * (2 * a k) * (D ω k k * ∑ i ∈ univ.erase k, a i * D ω i k)) := by
+    intro ω
+    rw [matrixPrice_sub_splitPrice lam s hpos]
+    refine sum_congr rfl fun k _ => ?_
+    ring
+  simp_rw [hpath]
+  rw [integral_finsetSum univ fun k _ => ?_]
+  swap
+  · exact ((hOint k).const_mul _).add ((hcross k).const_mul _)
+  refine sum_congr rfl fun k _ => ?_
+  rw [integral_add ((hOint k).const_mul _) ((hcross k).const_mul _), integral_const_mul,
+    integral_const_mul, hcross0 k, mul_zero, add_zero]
+
+/-- **Uncoupled errors: split is never dearer in expectation** (`gₖ > 0`), whatever the
+premium `aᵀμⱼ`. -/
+theorem integral_splitPrice_le {Ω : Type*} [MeasurableSpace Ω]
+    {μ : MeasureTheory.Measure Ω} (lam s : P → ℝ) (hpos : ∀ k, 0 < lam k + s k)
+    (ΔΛ ΔS : Ω → Matrix P P ℝ) (a : P → ℝ)
+    (hΛ2 : ∀ i k, MeasureTheory.MemLp (fun ω => ΔΛ ω i k) 2 μ)
+    (hS2 : ∀ i k, MeasureTheory.MemLp (fun ω => ΔS ω i k) 2 μ)
+    (hLL : ∀ i k, i ≠ k → ∫ ω, ΔΛ ω k k * ΔΛ ω i k ∂μ = 0)
+    (hLS : ∀ i k, i ≠ k → ∫ ω, ΔΛ ω k k * ΔS ω i k ∂μ = 0)
+    (hSL : ∀ i k, i ≠ k → ∫ ω, ΔS ω k k * ΔΛ ω i k ∂μ = 0)
+    (hSS : ∀ i k, i ≠ k → ∫ ω, ΔS ω k k * ΔS ω i k ∂μ = 0) :
+    0 ≤ ∫ ω, (plugInPrice (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) a
+        - plugInPrice (diagonal lam) (diagonal s) (diagonal fun i => ΔΛ ω i i)
+            (diagonal fun i => ΔS ω i i) a) ∂μ := by
+  rw [integral_matrixPrice_sub_splitPrice lam s (fun k => (hpos k).ne') ΔΛ ΔS a hΛ2 hS2
+    hLL hLS hSL hSS]
+  exact sum_nonneg fun k _ =>
+    mul_nonneg (hpos k).le (MeasureTheory.integral_nonneg fun _ => sq_nonneg _)
+
+/-- **Independent pieces give uncoupled errors.** If the data `X` of piece `k` and `Y` of piece
+`i` are independent, a fitted off-diagonal moment of the bilinear form `Σₜ φₜ(X)ψₜ(Y)` with
+centered `ψₜ(Y)` (`E ψₜ(Y) = 0`, e.g. `Y`'s deviations from its means) is uncorrelated with every
+statistic `F(X)` of piece `k` alone, in particular with the fitted diagonal moments of `k`. -/
+theorem integral_mul_bilinear_eq_zero {Ω α β T : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
+    [MeasurableSpace β] [Fintype T] {μ : MeasureTheory.Measure Ω} {X : Ω → α} {Y : Ω → β}
+    (hXY : ProbabilityTheory.IndepFun X Y μ)
+    {F : α → ℝ} {φ : T → α → ℝ} {ψ : T → β → ℝ} (hF : Measurable F) (hφ : ∀ t, Measurable (φ t))
+    (hψ : ∀ t, Measurable (ψ t))
+    (hFφ : ∀ t, MeasureTheory.Integrable (fun ω => F (X ω) * φ t (X ω)) μ)
+    (hψi : ∀ t, MeasureTheory.Integrable (fun ω => ψ t (Y ω)) μ)
+    (hψ0 : ∀ t, ∫ ω, ψ t (Y ω) ∂μ = 0) :
+    ∫ ω, F (X ω) * ∑ t, φ t (X ω) * ψ t (Y ω) ∂μ = 0 := by
+  have hind : ∀ t, IndepFun (fun ω => F (X ω) * φ t (X ω)) (fun ω => ψ t (Y ω)) μ := fun t =>
+    hXY.comp (φ := fun x => F x * φ t x) (ψ := ψ t) (hF.mul (hφ t)) (hψ t)
+  have e : (fun ω => F (X ω) * ∑ t, φ t (X ω) * ψ t (Y ω))
+      = fun ω => ∑ t, (F (X ω) * φ t (X ω)) * ψ t (Y ω) := by
+    funext ω; rw [Finset.mul_sum]; simp_rw [mul_assoc]
+  rw [e, integral_finsetSum univ fun t _ => ?_]
+  swap
+  · exact (hind t).integrable_mul (hFφ t) (hψi t)
+  refine sum_eq_zero fun t _ => ?_
+  rw [(hind t).integral_fun_mul_eq_mul_integral (hFφ t).aestronglyMeasurable
+    (hψi t).aestronglyMeasurable, hψ0 t, mul_zero]
+
+/-- **Independent pieces: split is never dearer in expectation.** At a diagonal truth
+(`gₖ > 0`), let piece `k` have data `Xₖ`, independent of every other piece's, the fitted diagonal
+moments of `k` be statistics of `Xₖ` alone (`ΔΛₖₖ = fΛₖ(Xₖ)`, `ΔSₖₖ = fSₖ(Xₖ)`), and the fitted
+off-diagonal ones bilinear, `ΔΛᵢₖ = Σₜ φₜ(Xₖ)ψₜ(Xᵢ)` with centered `ψₜ(Xᵢ)` (likewise `ΔSᵢₖ`).
+Then `E[matrix − split] ≥ 0` for every premium. Size bands of a compound-Poisson cell with
+independent band levels are such pieces. -/
+theorem integral_splitPrice_le_of_indep {Ω α T : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
+    [Fintype T] {μ : Measure Ω} (lam s : P → ℝ) (hpos : ∀ k, 0 < lam k + s k)
+    (ΔΛ ΔS : Ω → Matrix P P ℝ) (a : P → ℝ) (X : P → Ω → α)
+    (hind : ∀ i k, i ≠ k → IndepFun (X k) (X i) μ)
+    (hΛ2 : ∀ i k, MemLp (fun ω => ΔΛ ω i k) 2 μ) (hS2 : ∀ i k, MemLp (fun ω => ΔS ω i k) 2 μ)
+    (fΛ fS : P → α → ℝ) (hfΛ : ∀ k, Measurable (fΛ k)) (hfS : ∀ k, Measurable (fS k))
+    (hΛd : ∀ k ω, ΔΛ ω k k = fΛ k (X k ω)) (hSd : ∀ k ω, ΔS ω k k = fS k (X k ω))
+    (φΛ φS ψΛ ψS : P → P → T → α → ℝ)
+    (hφΛ : ∀ i k t, Measurable (φΛ i k t)) (hφS : ∀ i k t, Measurable (φS i k t))
+    (hψΛ : ∀ i k t, Measurable (ψΛ i k t)) (hψS : ∀ i k t, Measurable (ψS i k t))
+    (hΛo : ∀ i k, i ≠ k → ∀ ω, ΔΛ ω i k = ∑ t, φΛ i k t (X k ω) * ψΛ i k t (X i ω))
+    (hSo : ∀ i k, i ≠ k → ∀ ω, ΔS ω i k = ∑ t, φS i k t (X k ω) * ψS i k t (X i ω))
+    (hφΛ2 : ∀ i k t, MemLp (fun ω => φΛ i k t (X k ω)) 2 μ)
+    (hφS2 : ∀ i k t, MemLp (fun ω => φS i k t (X k ω)) 2 μ)
+    (hψΛi : ∀ i k t, Integrable (fun ω => ψΛ i k t (X i ω)) μ)
+    (hψSi : ∀ i k t, Integrable (fun ω => ψS i k t (X i ω)) μ)
+    (hψΛ0 : ∀ i k t, ∫ ω, ψΛ i k t (X i ω) ∂μ = 0)
+    (hψS0 : ∀ i k t, ∫ ω, ψS i k t (X i ω) ∂μ = 0) :
+    0 ≤ ∫ ω, (plugInPrice (diagonal lam) (diagonal s) (ΔΛ ω) (ΔS ω) a
+        - plugInPrice (diagonal lam) (diagonal s) (diagonal fun i => ΔΛ ω i i)
+            (diagonal fun i => ΔS ω i i) a) ∂μ := by
+  have hfΛ2 : ∀ k, MemLp (fun ω => fΛ k (X k ω)) 2 μ := fun k => by
+    simpa [hΛd] using hΛ2 k k
+  have hfS2 : ∀ k, MemLp (fun ω => fS k (X k ω)) 2 μ := fun k => by
+    simpa [hSd] using hS2 k k
+  refine integral_splitPrice_le lam s hpos ΔΛ ΔS a hΛ2 hS2 ?_ ?_ ?_ ?_ <;> intro i k hik <;>
+    simp only [hΛd, hSd, hΛo i k hik, hSo i k hik]
+  · exact integral_mul_bilinear_eq_zero (hind i k hik) (hfΛ k) (hφΛ i k) (hψΛ i k)
+      (fun t => (hfΛ2 k).integrable_mul (hφΛ2 i k t)) (hψΛi i k) (hψΛ0 i k)
+  · exact integral_mul_bilinear_eq_zero (hind i k hik) (hfΛ k) (hφS i k) (hψS i k)
+      (fun t => (hfΛ2 k).integrable_mul (hφS2 i k t)) (hψSi i k) (hψS0 i k)
+  · exact integral_mul_bilinear_eq_zero (hind i k hik) (hfS k) (hφΛ i k) (hψΛ i k)
+      (fun t => (hfS2 k).integrable_mul (hφΛ2 i k t)) (hψΛi i k) (hψΛ0 i k)
+  · exact integral_mul_bilinear_eq_zero (hind i k hik) (hfS k) (hφS i k) (hψS i k)
+      (fun t => (hfS2 k).integrable_mul (hφS2 i k t)) (hψSi i k) (hψS0 i k)
+
+/-- **A non-diagonal truth: every diagonal `Z` is strictly worse.** If `Z*` has an off-diagonal
+entry in row `m` (`Λ + S` positive definite), every `Z = diag z`, the split's in particular,
+loses a positive amount on the premium of layer `m`, with known moments. -/
+theorem diagonal_excess_pos {Λ S : Matrix P P ℝ} (hΛ : Λᵀ = Λ) (hS : Sᵀ = S)
+    (hG : (Λ + S).PosDef) (z : P → ℝ) {m k : P} (hmk : m ≠ k)
+    (hZ : (layerMoments Λ S).bestZ m k ≠ 0) :
+    0 < (Pi.single m 1 : P → ℝ) ⬝ᵥ ((layerMoments Λ S).errVar (diagonal z) *ᵥ Pi.single m 1)
+      - (Pi.single m 1 : P → ℝ) ⬝ᵥ ((layerMoments Λ S).errVar (layerMoments Λ S).bestZ
+          *ᵥ Pi.single m 1) := by
+  have hGu : IsUnit (Λ + S).det := (Matrix.isUnit_iff_isUnit_det _).mp hG.isUnit
+  rw [excess_eq hΛ hS hGu]
+  have hv : (diagonal z - (layerMoments Λ S).bestZ)ᵀ *ᵥ Pi.single m 1 ≠ 0 := by
+    intro hv
+    have := congrFun hv k
+    rw [mulVec_single_one] at this
+    exact hZ (by simpa [diagonal_apply_ne _ (Ne.symm hmk)] using this)
+  exact hG.dotProduct_mulVec_pos hv
+
+/-- **Two layers with correlated noise: `Z*` is not diagonal.** Diagonal `Λ` with `λ₀ ≠ 0`,
+`Λ + S` invertible, `S₀₁ ≠ 0` (layer slices of one cell, Finding 53): `Z*₀₁ = −λ₀S₀₁/det(Λ + S)`. -/
+theorem bestZ_two_apply (lam : Fin 2 → ℝ) (S : Matrix (Fin 2) (Fin 2) ℝ) :
+    (layerMoments (diagonal lam) S).bestZ 0 1
+      = -(lam 0 * S 0 1) / (diagonal lam + S).det := by
+  rw [bestZ_layer, diagonal_transpose, Matrix.inv_def, adjugate_fin_two]
+  simp [Matrix.mul_apply, diagonal_apply, Ring.inverse_eq_inv']
+  ring
+
+end Expectation
 
 end Credibility.Layers

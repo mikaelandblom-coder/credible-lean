@@ -429,7 +429,7 @@ by moving it back above as `- [ ]`.)
   cell-level year shocks need γ_Q = 1 − Q/((T − 1)χ²) (LGPIF: 0.36–0.75, deviance 100.2, × split 98.9). (A)–(D)
   proved 2026-11-30 (`TariffBlend.lean`).
   *(c) closed 2026-11-30 (owner):* the paper's LGPIF subsection is final ("What the fund shows"). Left open there:
-  layer bounds from a rule, the sign of Finding 61's cross term, trimming large claims.
+  layer bounds from a rule, the sign of Finding 61's cross term (answered by Finding 62), trimming large claims.
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2013). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)

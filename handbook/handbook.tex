@@ -1848,7 +1848,8 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \end{result}
 \use With $\hat\Lambda$ near diagonal, price one layer's premium with split: never dearer at first order.
 \begin{caveat}
-  For the total the cross term can make the matrix blend cheaper (Finding 61); first order only.
+  For the total the cross term can make the matrix blend cheaper (Finding 61); first order only. It is zero for
+  independent size bands; layer slices are never diagonal, so split is biased there (Finding 62).
 \end{caveat}
 
 \begin{result}[The noise of a cell's bands]\label{res:bandCov}
@@ -2155,6 +2156,11 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
   \item[{61. Fitting zero cross-layer moments costs, unless the errors cooperate.}] At a diagonal truth the matrix blend's first-order price exceeds the split's by $\sum_k g_k(o_k^2 + 2a_kD_{kk}o_k)$ (Result~\ref{res:layerPrice}): never less for one layer's premium; for the total it can be less, e.g.\ $0$ against $\tfrac14$ with $\lambda = s = 1$, $\Delta\Lambda = (1, -1; -1, 1)$.
   \lean{Credibility.Layers.matrixPrice_lt_splitPrice_example}
+  \item[{62. The cross term: zero for independent bands, beside the point for layers.}] With uncoupled diagonal and off-diagonal estimation errors (independent pieces, e.g.\ size bands of a Poisson-count cell with independent levels) $E[\text{matrix} - \text{split}] = \sum_k g_kE[o_k^2] \ge 0$. Layer slices have noise covariance $\ge E N\cdot E[g_1g_2] > 0$, so $Z^\ast_{01} = -\lambda_0S_{01}/\det(\Lambda + S) \ne 0$ and every diagonal $Z$ is biased: the matrix blend wins with enough data.
+  \lean{Credibility.Layers.integral_splitPrice_le}
+  \lean{Credibility.Layers.integral_splitPrice_le_of_indep}
+  \lean{Credibility.Layers.diagonal_excess_pos}
+  \lean{Credibility.Layers.bestZ_two_apply}
 \end{description}
 
 \end{document}

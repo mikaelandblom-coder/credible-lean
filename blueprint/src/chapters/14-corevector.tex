@@ -1406,7 +1406,76 @@ severity) are such predictors, and so is the matrix blend.
   $\sum_k g_k(\mathbb E o_k^2 + 2a_k\mathbb E[D_{kk}o_k])$. The first part is the price of the fitted
   zeros; the second needs the diagonal and off-diagonal estimation errors to be correlated, which is a
   matter of fourth moments. For one layer's premium split wins in every world. For layer slices of the
-  same claims the fourth-moment coupling exists (Finding 53), so for the total the sign is open:
+  same claims the fourth-moment coupling exists (Finding 53), so for the total the sign was open (answered in Finding 62):
   S93's ``matrix no better than split'' is consistent with this, not explained by it.
   On the Wisconsin data (S104, entity bootstrap) the cross term is positive, for layers and for size bands.
+\end{remark}
+
+\begin{theorem}[Uncoupled errors: split is never dearer in expectation]\label{thm:LP_uncoupled}
+  \lean{Credibility.Layers.integral_matrixPrice_sub_splitPrice, Credibility.Layers.integral_splitPrice_le}
+  \leanok
+  \uses{thm:LP_diagonal}
+  At a diagonal truth, let the estimation errors $\Delta\Lambda$, $\Delta S$ be random with square-integrable
+  entries and uncoupled: $\mathbb E[\Delta\Lambda_{kk}\Delta\Lambda_{ik}] = \mathbb E[\Delta\Lambda_{kk}\Delta S_{ik}]
+  = \mathbb E[\Delta S_{kk}\Delta\Lambda_{ik}] = \mathbb E[\Delta S_{kk}\Delta S_{ik}] = 0$ for $i \ne k$. Then
+  $\mathbb E[\text{matrix} - \text{split}] = \sum_k g_k\,\mathbb E[o_k^2]$, which is $\ge 0$ when every $g_k > 0$:
+  for every premium, the total included.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LP_diagonal}
+  $D_{kk}D_{ik}$ is a fixed combination of the four products, so $\mathbb E[D_{kk}o_k] = 0$; integrate the
+  pathwise identity of Theorem~\ref{thm:LP_diagonal}.
+\end{proof}
+
+\begin{lemma}[Independent pieces give uncoupled errors]\label{lem:LP_indep}
+  \lean{Credibility.Layers.integral_mul_bilinear_eq_zero}
+  \leanok
+  If the data $X$ of piece $k$ and $Y$ of piece $i$ are independent and $\mathbb E\psi_t(Y) = 0$, then
+  $\mathbb E\bigl[F(X)\sum_t\varphi_t(X)\psi_t(Y)\bigr] = 0$ for every statistic $F(X)$ of piece $k$ alone.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each term factors by independence, and its $Y$ factor has mean zero.
+\end{proof}
+
+\begin{theorem}[Independent pieces: split is never dearer in expectation]\label{thm:LP_indep}
+  \lean{Credibility.Layers.integral_splitPrice_le_of_indep}
+  \leanok
+  \uses{thm:LP_uncoupled, lem:LP_indep}
+  At a diagonal truth with $g_k > 0$, let piece $k$'s data $X_k$ be independent of every other piece's, its
+  fitted diagonal moments be statistics of $X_k$ alone, and the fitted off-diagonal moments be bilinear,
+  $\Delta\Lambda_{ik} = \sum_t\varphi_t(X_k)\psi_t(X_i)$ with $\mathbb E\psi_t(X_i) = 0$ (likewise $\Delta S_{ik}$),
+  all square-integrable. Then $\mathbb E[\text{matrix} - \text{split}] \ge 0$ for every premium.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LP_uncoupled, lem:LP_indep}
+  Lemma~\ref{lem:LP_indep} gives the four uncoupling conditions of Theorem~\ref{thm:LP_uncoupled}.
+\end{proof}
+
+\begin{theorem}[A non-diagonal truth: every diagonal $Z$ is biased]\label{thm:LP_nondiag}
+  \lean{Credibility.Layers.diagonal_excess_pos, Credibility.Layers.bestZ_two_apply}
+  \leanok
+  \uses{lem:LP_sub}
+  With $\Lambda + S$ positive definite and $Z^\ast_{mk} \ne 0$ for some $k \ne m$, every $Z = \operatorname{diag}z$
+  loses a positive amount on the premium of layer $m$, with known moments. For two layers and
+  $\Lambda = \operatorname{diag}\lambda$: $Z^\ast_{01} = -\lambda_0S_{01}/\det(\Lambda + S)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LP_sub}
+  The loss is $v^\top(\Lambda + S)v$ with $v = (Z - Z^\ast)^\top e_m$, and $v_k = -Z^\ast_{mk} \ne 0$; the
+  two-layer entry is the adjugate formula.
+\end{proof}
+
+\begin{remark}[Finding 62: the cross term is zero for independent bands, beside the point for layers]
+  Size bands of a cell with a Poisson count and independent band levels are independent pieces (Poisson
+  thinning); every fitted off-diagonal moment ($\hat S_{ik}$, $\hat\Lambda_{ik}$) is a sum of products as in
+  Lemma~\ref{lem:LP_indep}, so the errors are uncoupled and split is never dearer in expectation
+  (Theorem~\ref{thm:LP_indep}). Layer slices never have a diagonal truth: their noise covariance is at least
+  $\mathbb E N\cdot\mathbb E[g_1g_2] > 0$ (Finding 53), so split carries a fixed bias
+  (Theorem~\ref{thm:LP_nondiag}) against the matrix blend's price of order $1/n$, and with enough data the
+  matrix blend wins whatever the cross term. So: split where the band noise is uncorrelated, the matrix blend
+  for layer slices (S104).
 \end{remark}

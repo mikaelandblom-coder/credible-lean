@@ -1228,8 +1228,30 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    negative: `λ = s = 1`, `ΔΛ = [[1, −1], [−1, 1]]`, `ΔS = 0` gives `0` against `1/4`. In expectation the
    matrix blend pays more unless `E[Dₖₖoₖ]` is negative enough, a fourth-moment coupling between the fits of
    diagonal and off-diagonal moments; layer slices of the same claims have such a coupling (Finding 53), so
-   its sign for real layers is open. Not covered: a non-diagonal truth, where split also has a bias.
+   its sign for real layers was open (answered in Finding 62). Not covered: a non-diagonal truth, where split also has a bias.
    On the Wisconsin data (S104, entity bootstrap) the cross term is positive, about 1.0–1.4 times the
    fitted-zeros term, for layers and for size bands: there the errors do not cooperate.
+
+62. **Finding 61's cross term: zero for independent size bands, beside the point for layer slices (proved:
+   `Layers.integral_matrixPrice_sub_splitPrice`, `integral_splitPrice_le`, `integral_mul_bilinear_eq_zero`,
+   `integral_splitPrice_le_of_indep`,
+   `diagonal_excess_pos`, `bestZ_two_apply`).** Question (from Finding 61): for layer slices of one
+   compound-Poisson cell, is the coupling `E[Dₖₖoₖ]` negative enough for the fitted matrix blend to beat split?
+   (a) *Layer slices never have the diagonal truth Finding 61 assumes.* Their noise covariance is at least
+   `E N · E[g₁g₂] > 0` (Finding 53), and then `Z*₀₁ = −λ₀S₀₁/det(Λ + S) ≠ 0`, so every diagonal `Z`, the
+   split's included, loses a fixed positive amount on a layer's premium even with known moments. The fitting
+   price is of the order of the estimation variance (`1/n`), so with enough data the matrix blend beats split
+   whatever the cross term's sign: for layers the trade-off is split's bias against the matrix blend's price
+   (S104: the matrix blend wins on the Wisconsin layers). (b) *Where the truth is diagonal, the coupling is
+   zero.* Size bands of a cell with a Poisson count are independent (Poisson thinning); with independent band
+   levels too, every fitted off-diagonal moment (`Ŝᵢₖ`, `Λ̂ᵢₖ`) is a sum `Σₜ φₜ(Xₖ)ψₜ(Xᵢ)` with centered
+   `ψₜ`, uncorrelated with any statistic of band `k` alone, so `E[Dₖₖoₖ] = 0` and
+   `E[matrix − split] = Σₖ gₖ E[oₖ²] ≥ 0`: split is never dearer at first order, for the total too. The same
+   holds for a claim stream per band with independent counts (Finding 54). An overdispersed common count
+   correlates the bands (Finding 53) and puts them under (a). Counterexample to "the claims' coupling could
+   rescue the fitted matrix blend at a diagonal truth": where the truth is diagonal, there is no coupling. So
+   the rule is: split where the band noise is uncorrelated, the matrix blend for layer slices. Not covered: the
+   size of split's bias against the fitted price for a given number of cohorts (a study), and diagonal truths
+   whose pieces are uncorrelated but dependent (equidispersed, non-Poisson counts), an edge case.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.
