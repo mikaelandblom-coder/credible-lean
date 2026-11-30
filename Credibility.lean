@@ -45,6 +45,7 @@ import Credibility.Trend
 import Credibility.CoreVector
 import Credibility.CoreVectorMoments
 import Credibility.Layers
+import Credibility.LayerMoments
 import Credibility.FreqSev
 import Credibility.Shock
 import Credibility.ShockMoments

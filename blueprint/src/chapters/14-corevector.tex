@@ -1120,3 +1120,78 @@ severity) are such predictors, and so is the matrix blend.
   (Theorem~\ref{thm:layers_examples}). Split loses when the layers' levels move together and their
   noises are comparable (in random worlds with nonnegative covariances: 1.3\% of draws, at most 8.5\%).
 \end{remark}
+
+\begin{definition}[A cell's band total]\label{def:csum}
+  \lean{Credibility.LayerMoments.src, Credibility.LayerMoments.ind, Credibility.LayerMoments.csum}
+  \leanok
+  A cell has $N \le M$ claims with sizes $Y_0, Y_1, \ldots$, the count and the sizes independent. A band
+  function $g$ picks a part of each claim (its loss in a layer, or whether it falls in a size band); the
+  band total is $\sum_{i<N} g(Y_i) = \sum_{i<M}\mathbf 1\{i<N\}\,g(Y_i)$.
+\end{definition}
+
+\begin{lemma}[Factoring one term]\label{lem:csum_factor}
+  \lean{Credibility.LayerMoments.csum_eq, Credibility.LayerMoments.sum_ind,
+        Credibility.LayerMoments.ind_sq, Credibility.LayerMoments.ind_eq_comp,
+        Credibility.LayerMoments.norm_ind_le, Credibility.LayerMoments.measurable_step,
+        Credibility.LayerMoments.measurable_ind,
+        Credibility.LayerMoments.integral_ind_mul, Credibility.LayerMoments.integral_ind_mul_ne}
+  \leanok
+  \uses{def:csum}
+  $E[\mathbf 1\{i<N\}f(Y_i)] = P(N>i)\,E f(Y_i)$; for $i \ne k$,
+  $E[\mathbf 1\{i<N\}\mathbf 1\{k<N\}g(Y_i)h(Y_k)] = E[\mathbf 1\{i<N\}\mathbf 1\{k<N\}]\,E g(Y_i)\,E h(Y_k)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Independence of the count and the sizes.
+\end{proof}
+
+\begin{theorem}[Covariance of two band totals (Finding 53)]\label{thm:covariance_csum}
+  \lean{Credibility.LayerMoments.integral_csum, Credibility.LayerMoments.integral_csum_mul,
+        Credibility.LayerMoments.covariance_csum, Credibility.LayerMoments.integrable_ind}
+  \leanok
+  $E\sum_{i<N}g(Y_i) = E N\cdot E g$ and
+  $\operatorname{cov}\bigl(\sum_{i<N}g(Y_i), \sum_{k<N}h(Y_k)\bigr) = E N\cdot E[gh] + (\operatorname{Var}N - E N)\,E g\,E h$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:csum_factor}
+  Expand the product over pairs $(i, k)$; the diagonal gives $\sum_i P(N>i) = E N$, the rest
+  $\sum_{i\ne k}P(N>\max(i,k)) = E[N(N-1)]$.
+\end{proof}
+
+\begin{corollary}[Disjoint bands (Finding 53)]\label{cor:covariance_csum_disjoint}
+  \lean{Credibility.LayerMoments.covariance_csum_disjoint}
+  \leanok
+  \uses{thm:covariance_csum}
+  If $gh = 0$ (size bands), $\operatorname{cov} = (\operatorname{Var}N - E N)\,E g\,E h$: zero iff the count is
+  equidispersed.
+\end{corollary}
+\begin{proof}
+  \leanok
+  $E[gh] = 0$ in Theorem~\ref{thm:covariance_csum}.
+\end{proof}
+
+\begin{theorem}[Size bands: diagonal noise, separate blending is best (Finding 53)]\label{thm:bestZ_bands}
+  \lean{Credibility.LayerMoments.bandCov, Credibility.LayerMoments.bandCov_eq_diagonal,
+        Credibility.LayerMoments.bestZ_bands_of_equidispersed}
+  \leanok
+  \uses{def:layerMoments}
+  With $\operatorname{Var}N = E N$ and disjoint bands $G_a$, the covariance matrix of a cell's band totals is
+  $\operatorname{diag}(E N\cdot E[G_a(Y)^2])$. So with uncorrelated band levels, $\Lambda = \operatorname{diag}\lambda$, the best
+  credibility matrix is $Z^* = \operatorname{diag}\bigl(\lambda_a/(\lambda_a + E N\cdot E[G_a(Y)^2])\bigr)$: one Bühlmann $z$ per
+  band, each on its own band's data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_csum, cor:covariance_csum_disjoint}
+  Theorem~\ref{thm:covariance_csum} on the diagonal, Corollary~\ref{cor:covariance_csum_disjoint} off it; then
+  $Z^* = \Lambda(\Lambda + S)^{-1}$ of diagonal matrices.
+\end{proof}
+
+\begin{remark}[Finding 53: which pieces to blend apart]
+  Layer slices of the same claims overlap ($g_1g_2 > 0$ above the first cut), so they are positively
+  correlated in every world; size bands are uncorrelated exactly under equidispersion. So the pieces that
+  may be blended separately (Theorem~\ref{thm:FreqSev_separate}'s condition) are per size band, frequency and
+  mean size, not layers; an overdispersed count adds a rank-one cross-band term.
+\end{remark}
+

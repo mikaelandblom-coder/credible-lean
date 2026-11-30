@@ -964,4 +964,19 @@ Gaps, extra hypotheses and new results found while formalizing.
    the optimal *diagonal* `Z` for the total, a further restriction. Layers are taken as given here; where to
    cut them is a separate question (PLAN).
 
+53. **Claim-size bands of one cell are uncorrelated iff the claim count is equidispersed; layer slices
+   never are (new; proved: `LayerMoments.covariance_csum`, `covariance_csum_disjoint`, `bestZ_bands_of_equidispersed`).** Owner's question
+   (2026-11-30): layers and frequency × severity at once, and which pieces can be blended separately. For a
+   cell with `N` claims (count independent of the sizes, sizes independent; only moments, no count or size
+   law) and band functions `g`, `h` of a claim's size, `cov(Σ_{i<N} g(Yᵢ), Σ_{k<N} h(Yₖ)) = E N · E[gh] +
+   (Var N − E N) · E g · E h`. Disjoint size bands (`gh = 0`: counts or losses of claims below 25k, from 25k to
+   250k, above) give `(Var N − E N) · E g · E h`: zero exactly when `Var N = E N` (Poisson, say), positive
+   when the count is overdispersed. Layer slices of the same claims overlap (`g₁g₂ = 25k·(y − 25k) > 0` above
+   25k), so they are positively correlated in every world, by `E N · E[g₁g₂]` at least. Consequence for
+   blending: the coordinates in which separate blending can be optimal are size bands (per band, frequency
+   and mean size), not layers; with an equidispersed count, disjoint bands and uncorrelated band levels the
+   best credibility matrix is one Bühlmann `z` per band (`bestZ_bands_of_equidispersed`), and an overdispersed count (common in practice) brings
+   back a cross-band term, rank one in the band means. The identity is classical compound-sum algebra
+   (Loss Models); its use for when layered pieces may be blended apart is new here.
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

@@ -1775,6 +1775,22 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   Split need not beat unsplit: it loses when layer levels move together with comparable noise (Finding 52).
 \end{caveat}
 
+\begin{result}[The noise of a cell's bands]\label{res:bandCov}
+  $N$ claims, count and sizes independent, band functions $g, h$ of a claim's size:
+  \[
+    \operatorname{cov}\Bigl(\sum_{i<N} g(Y_i), \sum_{k<N} h(Y_k)\Bigr) = E N\,E[gh] + (\operatorname{Var}N - E N)\,E g\,E h.
+  \]
+  Disjoint size bands ($gh = 0$) are uncorrelated iff $\operatorname{Var}N = E N$; then, with uncorrelated band
+  levels $\lambda_a$, the best blend is one $z_a = \lambda_a/(\lambda_a + E N\,E[G_a^2])$ per band.
+  \lean{Credibility.LayerMoments.covariance_csum}
+  \lean{Credibility.LayerMoments.covariance_csum_disjoint}
+  \lean{Credibility.LayerMoments.bestZ_bands_of_equidispersed}
+\end{result}
+\use Blend per size band (frequency, mean size) when counts are near Poisson; layers always covary.
+\begin{caveat}
+  Overdispersed counts correlate the bands by $(\operatorname{Var}N - E N)E g E h$ (Finding 53).
+\end{caveat}
+
 \begin{result}[The bias of the pure premium]\label{res:prodBias}
   For unbiased linear predictions $\hat\varphi$ of $\mu_{jF}$ and $\hat\psi$ of
   $\mu_{jY}$ (weights $A$ with $U^{\mathsf T}A = I$), for every distribution,
@@ -2036,6 +2052,8 @@ which has the details. The paper explains each where it belongs.
   \item[{52. Layered claims: the matrix blend beats split and unsplit; split and unsplit have no order.}] For any premium the matrix blend over layers is at least as good as one $z$ per layer or one $z$ on the total (Result~\ref{res:layers}); split loses with levels that move together, e.g.\ $\Lambda = \mathbf 1\mathbf 1^{\mathsf T}$, $S = (1, \tfrac12; \tfrac12, 1)$: $7/4$ against $12/7$.
   \lean{Credibility.Layers.split_lt_unsplit_example}
   \lean{Credibility.Layers.unsplit_lt_split_example}
+  \item[{53. Size bands of a cell are uncorrelated iff the count is equidispersed; layer slices never are.}] $\operatorname{cov} = E N\,E[gh] + (\operatorname{Var}N - E N)E g\,E h$ (Result~\ref{res:bandCov}), so separate blending fits size bands, not layers.
+  \lean{Credibility.LayerMoments.covariance_csum_disjoint}
 \end{description}
 
 \end{document}
