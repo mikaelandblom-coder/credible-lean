@@ -193,7 +193,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <dt><span class="dot" style="background:var(--fit)"></span>Fit</dt><dd>A model fitted from the simulated data alone; it never sees the true parameters.</dd>
       <dt><span class="dot" style="background:var(--ref)"></span>Reference</dt><dd>A second fit to compare with (by default the recommended one).</dd>
       <dt><span class="dot" style="background:var(--floor)"></span>Floor</dt><dd>The best credibility blend if the true parameters were known (thesis eq. (26) on the true <i>K</i>): a benchmark, never a fit. The gap between fit and floor is the price of estimating the parameters.</dd>
-      <dt>Oracle</dt><dd>The best linear unbiased predictor (BLUP) with the true <i>K</i>: the lower floor that the blend form itself can miss (Finding 18).</dd>
+      <dt>Oracle</dt><dd>The best linear unbiased predictor (BLUP) with the true <i>K</i>: the lower floor that the blend form itself can miss.</dd>
       <dt>Typical error</dt><dd>Root of the exposure-weighted mean squared error, in % of the tariff.</dd>
       <dt><span class="badge proved">proved</span></dt><dd>The formula is a theorem in Lean (the link opens it). <span class="badge open">not proved yet</span>: a heuristic step.</dd>
     </dl>
@@ -225,7 +225,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div class="row" id="phi-row" hidden>
       <label for="s-phi">Shared share φ <span class="sub">(cov within a group = φτ²)</span></label><input type="range" id="s-phi" min="0" max="0.95" step="0.05" value="0.5"><output id="o-phi"></output>
     </div>
-    <p class="sub note" id="groups-note" hidden><b>Use it:</b> fit “BLUP groups”; it keeps the groups only when they win on held-out years. <b>Watch out:</b> with 2–4 groups φτ² is barely identified, so “groups or none” matters more than the weights (S69).</p>
+    <p class="sub note" id="groups-note" hidden><b>Use it:</b> fit “BLUP groups”; it keeps the groups only when they win on held-out years. <b>Watch out:</b> with 2–4 groups φτ² is barely identified, so “groups or none” matters more than the weights.</p>
     <div class="feature">
       <input type="checkbox" id="f-vol" checked><label for="f-vol">Volumes vary by year <span class="sub">(as in real portfolios)</span></label>
     </div>
@@ -241,15 +241,13 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div class="row" id="lomax-row" hidden>
       <label for="s-lomax">Tail index α <span class="sub">(3rd moment infinite for α ≤ 3)</span></label><input type="range" id="s-lomax" min="2.2" max="8" step="0.1" value="3"><output id="o-lomax"></output>
     </div>
-    <p class="sub note" id="lomax-note" hidden><b>Use it:</b> with many claims per region-year heavy tails barely matter. With few (try 50 vehicle-years), fits with region-specific variances under-price: prefer pooled variances or keep “Balance” on. <b>Watch out:</b> one draw’s typical error reads 15–25% low near α = 2. Seen in simulation (<code>studies/runs/lomax-tails.js</code>), not proved.</p>
+    <p class="sub note" id="lomax-note" hidden><b>Use it:</b> with many claims per region-year heavy tails barely matter. With few (try 50 vehicle-years), fits with region-specific variances under-price: prefer pooled variances or keep “Balance” on. <b>Watch out:</b> one draw’s typical error reads 15–25% low near α = 2. Seen in simulation, not proved.</p>
     <details class="more"><summary>More on these switches</summary>
-      <p><b>Decays with distance</b>: regions in an order, correlation ρ^|i−j|; try the fit “BLUP taper” or “corr taper”.</p>
-      <p><b>Group levels</b>: regions of one country share part φ of the level variance; region j is in group j mod G. “BLUP groups” splits τ² into the shared part φτ² and the regional part from pairs of regions within and across groups (one GLS pass, no tuning). With 2–4 groups the spread of φτ² is 2–9 times its value; with a small φ and short histories no groups can be better (S69).</p>
-      <p><b>Volumes vary by year</b>: each region its own growth (SD 5% a year) and ±20% noise from year to year; the page’s quoted checks hold under it (S84). Off: every region grows by the same 3%, so the volumes share one shape and Σ̂ is positive semidefinite by construction (S78).</p>
-      <p><b>Normal noise</b>: the model only fixes two moments, so this changes the shape, not the fit.</p>
-      <p><b>Noise shape shrinks with volume</b>: a cell is a sum of claims, gamma shape k·w/500, so its skewness falls like 1/√w and its excess kurtosis like 1/w; the year shock and the levels keep their shape.</p>
-      <p><b>Heavy-tailed claims</b>: each region-year is a sum of Pareto II claims with tail index α, frequency and claim size set so the mean and variance are as before; the year shock stays gamma. A big claim raises a region’s mean and its σ̂ⱼ² together, which is why region-specific variances under-price.</p>
-      <p><b>Not yet in the app</b>: unequal lengths (regions that entered recently); see <code>studies/PLAN.md</code>.</p>
+      <p><b>Decays with distance</b>: regions in an order (age bands, say), correlation ρ^|i−j|. Try the fits “BLUP taper” or “BLUP auto”.</p>
+      <p><b>Group levels</b>: regions of one country share part φ of the level variance (region j is in group j mod G). Try “BLUP groups”. Paper: “Groups and shared levels”.</p>
+      <p><b>Volumes vary by year</b>: each region grows at its own rate, with ±20% noise from year to year, as in real portfolios. Off: every region grows alike.</p>
+      <p><b>Normal noise, shrinking shape, heavy tails</b>: the fits use only two moments; these switches change the noise’s shape, which reaches the rates through the variance estimates. Paper: “Beyond second moments”.</p>
+      <p><b>Not yet in the app</b>: regions observed over different periods (paper: “Cohorts observed over different periods”).</p>
     </details>
   </section>
 
@@ -259,24 +257,25 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <div><label for="m-fit">Fitted model</label><select id="m-fit"></select></div>
       <div><label for="m-ref">Reference</label><select id="m-ref"></select></div>
     </div>
-    <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case (S72, S74). <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
+    <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case. <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
     <details class="more"><summary>More on the fits</summary>
-      <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one by a credibility that grows with each region’s years and volume; every parameter by a moment equation, no damping, nothing to tune, <i>K̂</i> ≻ 0 by a theorem.</p>
-      <p><b>BLUP</b> plugs corrBS’s <i>K̂</i> into the best linear unbiased predictor, which uses every other region individually instead of only through <i>μ̂</i>; its typical error is a jackknife over years, as corrBS’s.</p>
-      <p><b>BLUP pooled</b> uses one noise variance for all regions. With the balance switch it is one of two remedies for the under-pricing that region-specific variances cause under skewed claims (Finding 35; about a quarter of what it was before the volume-aware variance credibility, S92).</p>
-      <p><b>Baselines</b>: Bühlmann–Straub, own mean and one tariff are balanced already. Fitting <i>ρ̂</i> when there is no correlation is nearly free: the pooled <i>ρ̂</i> adds 1/(<i>JT</i> − 1) to Bühlmann–Straub’s first-order price (Finding 57), and at <i>ρ</i> = 0 corrBS is 0.5–2 points better than Bühlmann–Straub (S101).</p>
-      <p><b>For special worlds</b>: “BLUP groups” for group levels; “BLUP taper” and “corr taper” taper <i>K̂</i> by <i>ρ̂</i><sup>|i−j|</sup> for many ordered regions whose correlation fades with distance; “BLUP auto” tapers only when the data show the correlation falling with distance; “corrBS g/p” keeps region variances only when their exact gain beats their price (see Decide).</p>
-      <p><b>Thesis and not recommended</b>: “corr” uses the thesis estimators (37)–(41) with a damped <i>K̂</i>. “common” (one covariance for all pairs) is the right one-parameter model only with equal volumes: once the largest region’s volume exceeds 1/<i>ρ</i>² times every other (two regions: <i>ρ</i>²<i>w</i>₁ &gt; <i>w</i>₂) its <i>z</i> can explode, while a ratio up to 1/<i>ρ</i> is safe (Finding 56). One correlation, as in corrBS, has no such limit.</p>
+      <p><b>BLUP</b> (recommended): corrBS’s <i>K̂</i> in the best linear unbiased predictor, which uses every other region individually, not only through the portfolio mean.</p>
+      <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one; every parameter by a moment equation, nothing to tune, <i>K̂</i> positive definite by a theorem. Fitting <i>ρ̂</i> when there is no correlation costs almost nothing.</p>
+      <p><b>BLUP pooled</b>: one noise variance for all regions; with skewed claims it avoids the under-pricing that region-specific variances cause.</p>
+      <p><b>Baselines</b>: Bühlmann–Straub, own means, one tariff for all; all three balanced by construction.</p>
+      <p><b>For special worlds</b>: “BLUP groups” for group levels; the tapers for many ordered regions whose correlation fades with distance; “corrBS g/p” keeps region variances only when they are worth their price (see Decide).</p>
+      <p><b>Thesis and not recommended</b>: “corr” uses the thesis estimators with a damped <i>K̂</i>; “common”, one covariance for all pairs, can make <i>z</i> explode when one region is much larger than the rest.</p>
+      <p>Formulas: Handbook, “Estimating the parameters”. Why: paper, “Estimating the parameters”.</p>
     </details>
     <div class="feature">
-      <input type="checkbox" id="f-balance" checked><label for="f-balance">Balance the total premium when it pays <span class="sub">(shift every rate to the cross-fitted portfolio level when that level is the better estimate; Finding 46)</span></label>
+      <input type="checkbox" id="f-balance" checked><label for="f-balance">Balance the total premium when it pays <span class="sub">(shift every rate to the cross-fitted portfolio level when that level is the better estimate)</span></label>
     </div>
     <div class="feature" style="margin-left:30px">
       <input type="checkbox" id="f-balance-always"><label for="f-balance-always">Always <span class="sub">(never under-priced on average, at a cost in error)</span></label>
     </div>
     <div id="bal-readout" class="sub" style="margin:2px 0 10px 30px"></div>
     <details class="more"><summary>More on balancing</summary>
-      <p>Each year is priced with weights fitted without it. A common shift changes the error by exactly E(T − μ̄)² − E(r̄ − μ̄)², so it trades the fit’s own portfolio level for the target’s (Finding 46, S76). “Always” shifts in every draw: that level is unbiased for the portfolio whatever the fit, but with a spread of region variances it is the noisier estimate, so the rates’ error can rise by up to about twice the fit’s own (S74–S76).</p>
+      <p>Each year is priced with weights fitted without it, which gives a portfolio level that is unbiased whatever the fit. Shifting to it trades the fit’s own portfolio level for that one. “Always” never under-prices on average, but with unequal region variances it can raise the rates’ error. Paper: “Balance”.</p>
     </details>
     <div class="row">
       <label for="s-next">Next year's volume <span class="sub">(× this year's mean, for the premium)</span></label><input type="range" id="s-next" min="0.25" max="3" step="0.05" value="1"><output id="o-next"></output>
@@ -349,7 +348,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <p class="sub" style="margin:10px 0 0">External index: a public series that follows the same factor, with its own season and noise, over more years than the data.</p>
     <div id="m-index-sliders"></div>
     <details class="more"><summary>More on this world</summary>
-      <p>Each cohort has its own mean per calendar month (the season); on top, a common AR(1) factor with loadings λⱼ (covariance γλᵢλⱼφ<sup>|t−s|</sup>), a shock <i>C</i> within each month, process noise <i>s</i>ⱼ²/<i>w</i>ⱼₜ and a cohort level τ². The fit sees ratios and volumes only: first φ̂, then MINQUE for γλλᵀ, <i>C</i> and <i>s</i>² given φ̂. τ² is absorbed by the season and not estimated (Finding 27).</p>
+      <p>Each cohort has its own mean per calendar month (the season). On top: a common factor that persists from month to month (AR(1), loadings λⱼ), a shock within each month, process noise and a cohort level. The fit sees ratios and volumes only: first φ̂, then the covariance tables given φ̂. The cohort level is absorbed by the season. Paper: “Monthly data with a common factor”.</p>
     </details>
   </section>
 
@@ -392,7 +391,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <h2 id="h-roll">Decide <span class="sub">compare two fits on data (rolling origin)</span></h2>
     <p class="sub" style="margin:0 0 6px">How you would choose between two fits on real data, checked here where the truth is known: refit at every month before a forecast origin, score each fit on the next 12 months, and test the difference of the losses (Diebold–Mariano).</p>
     <details class="more"><summary>More on the test</summary>
-      <p>At every month <i>t</i>₀ after a burn-in, each fit is refitted on the months before <i>t</i>₀ only (φ̂, tables, season), predicts each cohort's mean over the next 12 months, and is scored by the squared error, volume-weighted over cohorts. The two fits are compared by the <i>difference</i> of their losses on the same targets (the target year's shock hits both alike). Consecutive origins share 11 of their 12 target months, so the differences are autocorrelated: Diebold–Mariano with a long-run variance up to lag 11 and the Harvey–Leybourne–Newbold correction against <i>t</i>(<i>n</i>−1); also the weighted-periodogram version (Coroneo &amp; Iacone). Same world as above, with a longer history. Not K-fold: the common factor ties held-out months to training months.</p>
+      <p>At every month after a burn-in, each fit is refitted on the months before it only and predicts each cohort’s mean over the next 12 months. Consecutive origins share 11 of their 12 target months, so the loss differences are autocorrelated: the test allows for that (Diebold–Mariano with the Harvey–Leybourne–Newbold correction; also a weighted-periodogram version). Not K-fold: the common factor ties held-out months to training months.</p>
     </details>
     <div id="r-sliders"></div>
     <div class="grid2">
@@ -424,7 +423,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         <option value="4400">4400 (the thesis's credibility level)</option></select></div>
     </div>
     <details class="more"><summary>More on this world</summary>
-      <p>A cell's level is the tariff plus a row effect (spread α), a column effect (β) and its own effect (γ), so two cells in the same row share α², in the same column β² (<i>L</i> = α²[same row] + β²[same column] + γ²<i>I</i>). On top, the thesis noise σ²/<i>w</i> with correlation ρ between cells in a year. A cell without data has no own mean to blend.</p>
+      <p>A cell’s level is the tariff plus a row effect (spread α), a column effect (β) and its own effect (γ): two cells in the same row share α², in the same column β². On top, the thesis noise with correlation ρ between cells in a year. Paper: “Groups and shared levels”.</p>
     </details>
   </section>
 
@@ -488,7 +487,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         <option value="3,8">3 and 8</option></select></div>
     </div>
     <details class="more"><summary>More on this world</summary>
-      <p>Cohorts (entities) with a frequency level and a severity level. Each claim is a Lomax draw (tail index α), cut at two given bounds into three layers or sorted into three size bands. The target is a cohort's total pure premium. The fits see each cohort's volumes and, per year and band, the claim counts and losses: they price the total with one z (unsplit), one z per layer (split), the joint blend Z = Λ̂(Λ̂ + Ŝ/w)⁻¹ of the layer vector (matrix), or one z per size band (band split). Reference on real data: <code>studies/runs/lgpif-layers.js</code> (S93).</p>
+      <p>Each cohort has a frequency level and a severity level; each claim is heavy-tailed (Lomax), cut at two bounds into three layers or sorted into three size bands. The fits see volumes and, per year and band, claim counts and losses. They price the total with one z, one z per layer (primary/excess), the joint blend of the layer vector, or one z per size band. Paper: “Several quantities per cohort”.</p>
     </details>
   </section>
 
@@ -520,7 +519,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <h2 id="h-lines">World <span class="sub">the truth</span></h2>
     <div id="tl-sliders"></div>
     <details class="more"><summary>More on this world</summary>
-      <p>A level and a slope per year that differ from cohort to cohort (spreads τ<sub>a</sub>, τ<sub>b</sub>, correlation r), plus noise with variance σ²/w; a year shock correlates one year’s noise across cohorts (ρ). The fits see volumes and loss rates only: each cohort’s weighted line, the noise variance and the shock from the residuals, the spread Λ̂ of the lines corrected for the noise, then credibility for level and slope together. Levels and noise are normal here; the fits use two moments. Reference: <code>studies/runs/vector-lambda-shocks.js</code> (S65–S67).</p>
+      <p>A level and a slope that differ from cohort to cohort, plus noise; a year shock can correlate one year’s noise across cohorts. The fits see volumes and loss rates only: each cohort’s weighted line, the noise and the shock from the residuals, the spread of the lines corrected for the noise, then credibility for level and slope together. Paper: “Several quantities per cohort”.</p>
     </details>
   </section>
 

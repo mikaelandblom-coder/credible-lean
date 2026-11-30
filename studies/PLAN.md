@@ -350,10 +350,10 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- [ ] (2026-11-30) App restructure, step 3: the text moved behind "More" (Regions: switches, fits, balance,
-  Decide; the other worlds' intros) is kept word for word for now. Move what the handbook or paper
-  already says out of the page and leave a one-line pointer; cut the S- and Finding-numbers from
-  visible text.
+- [ ] (2026-11-30) App restructure, step 3b: the text the page script and `engine.js` generate (Decide's gain
+  against price and noise shape, the readouts under Accuracy's "More", fit step notes, the Monthly and Table
+  readouts) still carries about 50 S- and Finding numbers and long explanations. Same treatment as the static
+  text (done in step 3): a "use it" / "watch out" line, the rest a pointer to the paper or handbook section by name.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)

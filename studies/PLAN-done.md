@@ -761,3 +761,5 @@ what was built, studied and proved. Order as they stood in the plan.
 - [x] (2026-11-30) App restructure, steps 1–2b: one world at a time with shared panels (World, Fit, Data,
   Accuracy, Decide); the held-out Decide tool in every yearly world (`app/holdout.js`); one floor-indexed bar
   chart (`floorBars`) for the Accuracy panels of Table, Layers and Trend lines.
+- [x] (2026-11-30) App restructure, step 3: the static "More" text cut to two or three plain lines with a pointer
+  to the paper or handbook section by name; no S- or Finding numbers in the page's own markup.
