@@ -134,9 +134,7 @@ may need a paragraph.)
 - [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
   52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
   bullets and its "state on <date>" line.
-- [ ] Finding 52 (2026-11-29): claim-size layers, a paragraph near frequency × severity: matrix blend over layers beats split and unsplit; no order between those (Robbin 2017); cite Result `res:layers`.
-- [ ] Finding 54 (2026-11-30): same paragraph: the check is the correlation of band counts within a cohort, not their dispersion (Lindskog & McNeil's common shocks are what breaks it).
-- [ ] Finding 53 (2026-11-30): with Finding 52's paragraph: blend per size band (frequency, mean size), not per layer; bands are uncorrelated iff counts are equidispersed (`res:bandCov`).
+- (Cleared 2026-11-30: Findings 52–54, a paragraph in §8.5 "Several quantities per cohort".)
 - (Cleared 2026-11-30: Finding 55, in §9 and the concordance.)
 - (Cleared 2026-11-29: Finding 51.)
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)

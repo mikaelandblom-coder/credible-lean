@@ -949,7 +949,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    `split_lt_unsplit_example`, `unsplit_lt_split_example`).** Owner's idea (2026-11-29): cut claims into given
    layers and blend each. A cohort's level is then a vector (one pure premium per layer), and three blends of
    the total are: *unsplit*, one `z` on the total (`Z = zI`); *split*, one `zℓ` per layer (`Z = diag z`, the
-   primary/excess plan, Robbin 2017); the *matrix blend* `Z* = Λ(Λ + S)⁻¹` (`CoreVector`; B&G ch. 7), where
+   primary/excess plan, Robbin 2013); the *matrix blend* `Z* = Λ(Λ + S)⁻¹` (`CoreVector`; B&G ch. 7), where
    each layer's blend also reads the other layers. Both restricted blends are particular `Z`, so `Z*` is
    at least as good for the total (any premium `aᵀμⱼ`), whatever the moments. Between the two restricted ones
    there is no order. Known collective, two layers: (i) levels sharing one cohort deviation (`Λ = 11ᵀ`) and

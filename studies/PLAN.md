@@ -417,7 +417,7 @@ Finished items are in `studies/PLAN-done.md`.
   proved 2026-11-30 (`TariffBlend.lean`).
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
-  Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)
+  Robbin 2013). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)
   as a vector `VcKappa`; (2) Finding candidate: the matrix blend beats split and unsplit for the total in every
   world (corollary of `bestZ_optimal_dotProduct`), while split vs unsplit has no fixed order (Robbin); (3) study on
   LGPIF, held-out year. Layer bounds must come from a rule (claim-size quantiles or a cross-fit), not by hand (§1).

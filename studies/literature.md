@@ -1829,7 +1829,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   from a Pareto curve, and the lower layer's experience times a curve relativity as a third estimator of the
   next layer; minimum-variance weights `∝ Σ⁻¹1` (his 2.11), written recursively up the tower. Parametric
   (single-parameter Pareto, delta method for the curve's uncertainty); "vertical" borrowing, no cohorts.
-- *Robbin (2017?), "The Theory of Split Credibility", Variance 7(1), 29–… (open copy; abstract, intro and
+- *Robbin (2013), "The Theory of Split Credibility", Variance 7(1), 29–… (open copy; abstract, intro and
   conclusion read).* Primary/excess split as in the NCCI experience-rating plan, collective risk model. Asks why
   a split should beat unsplit credibility; finds that with optimal split credibilities it may or may not do
   appreciably better, and that optimal split values can be negative, above 1, or inverted (excess above primary);

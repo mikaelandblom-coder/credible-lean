@@ -2500,6 +2500,43 @@ miss it, and a positive one makes the product underprice. The bias is
 exact; the error of the product needs third and fourth moments, which
 belong to the optional distribution layer.
 
+\paragraph{Claim-size layers and bands.} Cut the claims at given sizes,
+say \$25k and \$250k. There are two ways to split a cohort's losses at
+them: \emph{layers}, each claim's slice between the cuts (the primary and
+excess layers of experience-rating plans), and \emph{bands}, the claims
+whose size falls between the cuts, with their count and mean size. Either
+way the level is a vector, so the matrix blend applies. For layers, three
+blends of the total compete: \emph{unsplit}, one factor on the total;
+\emph{split}, one factor per layer, each from its own data, as in
+primary/excess plans (Robbin 2013); and the matrix blend, in which each
+layer also reads the others. The first two are particular matrices $Z$, so
+the matrix blend is never worse, for the total and for any premium that
+weights the layers (\hb{res:layers}{73}). Between split and unsplit there
+is no order (\finding{52}). Split loses when the layers' levels move
+together and their noises are comparable, since the total then pools two
+noises on one signal; unsplit loses when a noisy top layer drags the
+total's factor down. Robbin asked why split should be better, and found
+its best factors can be negative or inverted: they are the best
+\emph{diagonal} $Z$, a restriction, and the answer to his question is the
+matrix blend.
+
+Blending pieces one at a time is optimal only when their noises (and
+levels) are uncorrelated. Layer slices of one claim overlap, so their
+noises always covary: layers should not be blended apart. Disjoint bands
+can be. With one claim count $N$, independent of the sizes, the noise
+covariance of two bands with band functions $g$, $h$ of the claim size is
+$(\operatorname{Var}N - E N)\,Eg\,Eh$: zero exactly when the count is
+equidispersed (\finding{53}, \hb{res:bandCov}{74}). Real counts are
+overdispersed, but that is not what matters. If each band has its own
+claim stream, the covariance is $\operatorname{cov}(N_a, N_b)\,Eg\,Eh$
+(\finding{54}): overdispersion within a band, many small claims in one
+storm, leaves the bands uncorrelated, and only a shock shared by the bands
+correlates them (the common Poisson shocks of Lindskog and McNeil 2003).
+So the check is the within-cohort correlation of the bands' claim counts,
+not their dispersion; when it is near zero, blend each band on its own,
+frequency and mean size, with one Bühlmann factor each. The Wisconsin
+property fund (Section~\ref{sec:data}) is such a case.
+
 \watch
 \begin{itemize}
   \item \emph{Don't sell the matrix blend as ``never worse than separate''.}
@@ -2513,10 +2550,14 @@ belong to the optional distribution layer.
   \item \emph{Correct the pure premium}, or correlate the fits: a product of
     separate predictions ignores a level correlation between frequency and
     severity.
+  \item \emph{Split credibility is not guaranteed to beat unsplit}, nor
+    the reverse; only the matrix blend over layers is. Blend bands, not
+    layers, apart, and only after checking that band counts are
+    uncorrelated within a cohort.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:prodBias}{75} ·
-\finding{21}, \finding{22}, \finding{32}, \finding{33} ·
+\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{74}, \hb{res:prodBias}{75} ·
+\finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54} ·
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
 
@@ -3214,7 +3255,8 @@ New results, each explained in its own section.
   \item[Several quantities (§\ref{sec:vector}).] The matrix blend and
     Hachemeister's trend lines with correlated cohorts (\finding{22}); a known
     trend (\finding{21}); frequency against severity, joint or separate, with
-    the exact bias of the pure premium (\finding{32}, \finding{33}).
+    the exact bias of the pure premium (\finding{32}, \finding{33}); claim-size
+    layers and bands, which to blend apart (\finding{52}--\finding{54}).
   \item[Public data (§\ref{sec:data}).] Credibility on top of a tariff GLM:
     tariff in credibility weights, shrunk by one factor, then $z_j$; the
     factor from the coefficients' year-to-year spread (\finding{55}).
