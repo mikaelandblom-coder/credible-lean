@@ -1,0 +1,85 @@
+S97. LGPIF 1227 entities, 2006–2010; Tweedie GLM on pure premium ($ per $M coverage), weight = coverage
+profile log-likelihood over p (all five years): 1.1: -28715.8, 1.2: -22498.6, 1.3: -19980.6, 1.4: -18655.2, 1.5: -17891.1, 1.6: -17456.8, 1.62: -17400.2, 1.64: -17352.9, 1.66: -17314.6, 1.68: -17285.4, 1.7: -17265.5, 1.72: -17255.3, 1.74: -17255.1, 1.76: -17266.0, 1.78: -17288.9, 1.8: -17325.6, 1.9: -17840.6
+p̂ = 1.74, φ̂ = 1.46e+3; coefficients (log scale):
+  intercept 4.507, TypeCity 0.574, TypeCounty 1.158, TypeSchool 0.655, TypeTown 1.526, TypeVillage 0.857, LnCoverage -0.282, lnDeduct 0.191, Fire5 0.340, AC05 -0.375, AC10 -0.480, AC15 0.502, NoClaimCredit -0.579
+without no-claim credit: p̂ = 1.74; LnCoverage -0.256
+quasi-Poisson (p = 1): intercept 4.204, TypeCity 0.627, TypeCounty 1.064, TypeSchool 0.804, TypeTown 1.640, TypeVillage 0.866, LnCoverage -0.232, lnDeduct 0.202, Fire5 0.335, AC05 -0.507, AC10 -0.549, AC15 0.419, NoClaimCredit -0.626
+in-sample pred/act by quintile of μ̂: p̂ 0.89 / 1.13 / 1.40 / 0.94 / 0.91; p = 1 0.89 / 0.99 / 1.46 / 0.98 / 0.89
+GLM balance on all years: losses / Σ w·μ̂ = 0.993 (collective relativity per layer 0.305 / 0.266 / 0.422)
+relativities by layer, per unit of expected loss: S (years) 1.10e+4 1.05e+4 1.05e+4 | 1.05e+4 5.23e+4 9.58e+4 | 1.05e+4 9.58e+4 1.09e+6
+  Λ̂ (PSD) 0.0375 -0.00303 -0.000241 | -0.00303 0.000245 0.0000194 | -0.000241 0.0000194 0.00000154   raw eigenvalues 0.0378 -0.0875 -2.66
+  unsplit: λ̂ = 1ᵀΛ̂1 = 0.0313, ŝ = 1ᵀŜ1 = 1.39e+6, ṽ for z = ½: $44497k of expected loss over five years
+  entity at 50% of expected loss ($19k): z unsplit 0.000, z per layer 0.061 / 0.000 / 0.000
+  entity at 90% of expected loss ($193k): z unsplit 0.004, z per layer 0.397 / 0.001 / 0.000
+  entity at 99% of expected loss ($831k): z unsplit 0.018, z per layer 0.739 / 0.004 / 0.000
+  size bands: Λ̂ diag 0.0326 / 0.000202 / 6.29e-9; S diag 6.15e+3 / 4.01e+4 / 1.35e+6
+
+held out (leave one year out): 5591 entity-years; Tweedie p̂ per fold 2006: 1.72 (−ncc 1.72), 2007: 1.74 (−ncc 1.74), 2008: 1.74 (−ncc 1.74), 2009: 1.74 (−ncc 1.74), 2010: 1.7 (−ncc 1.7)
+
+errors, coverage-weighted, pool = 100; Δ: paired difference to GLM rebalanced in % of pool ± entity-clustered SE
+method                    MSE           ΔMSE    MAE           ΔMAE Pois dev      ΔPois dev pred/act
+pool                    100.0   -0.14 ± 0.08  100.0    0.00 ± 1.97    100.0   -1.95 ± 1.91    0.998
+fund premium            100.3    0.15 ± 0.20  104.3    4.34 ± 3.95    109.8    7.89 ± 6.74    1.002
+BS unsplit (no GLM)     100.0   -0.18 ± 0.06   98.9   -1.11 ± 1.58     99.0   -2.98 ± 1.61    1.006
+BS split (no GLM)        99.9   -0.21 ± 0.08   96.6   -3.41 ± 1.55     98.2   -3.75 ± 1.95    0.977
+GLM                     100.1   -0.00 ± 0.00  100.2    0.18 ± 0.02    101.9   -0.05 ± 0.06    1.003
+GLM rebalanced          100.1                 100.0                   101.9                   0.999
+GLM × unsplit           100.1   -0.03 ± 0.03   99.4   -0.59 ± 0.44    101.4   -0.55 ± 0.51    1.007
+GLM × split             100.1   -0.08 ± 0.03   97.5   -2.45 ± 0.65    100.6   -1.39 ± 0.65    0.980
+GLM × matrix            100.1   -0.05 ± 0.02   98.3   -1.71 ± 0.49    101.1   -0.81 ± 0.40    0.979
+GLM × unsplit/claims    100.1   -0.06 ± 0.06   98.6   -1.38 ± 0.93    100.9   -1.10 ± 1.00    1.019
+GLM × split/claims      100.0   -0.12 ± 0.07   96.2   -3.76 ± 1.08     99.9   -2.07 ± 1.33    0.985
+GLM × matrix/claims     100.0   -0.11 ± 0.07   96.5   -3.50 ± 1.12    100.0   -1.92 ± 1.32    0.977
+GLM × band split        100.1   -0.04 ± 0.02   98.2   -1.75 ± 0.49    101.6   -0.39 ± 0.55    0.981
+GLM × band matrix       100.1   -0.04 ± 0.02   98.2   -1.83 ± 0.52    101.5   -0.40 ± 0.57    0.980
+GLM p=1 rebalanced      100.2    0.02 ± 0.02  100.6    0.58 ± 0.50    102.5    0.55 ± 0.41    1.004
+GLM p=1 × unsplit       100.1   -0.01 ± 0.03  100.0    0.04 ± 0.65    102.0    0.03 ± 0.59    1.010
+GLM p=1 × split         100.1   -0.04 ± 0.03   98.5   -1.45 ± 0.65    101.4   -0.53 ± 0.60    0.988
+GLM−ncc rebalanced      100.2    0.02 ± 0.04   99.7   -0.29 ± 0.40    102.7    0.75 ± 1.19    0.994
+GLM−ncc × unsplit       100.1   -0.04 ± 0.07   98.5   -1.53 ± 0.90    101.7   -0.29 ± 1.53    1.010
+GLM−ncc × split         100.0   -0.09 ± 0.06   96.3   -3.69 ± 0.85    100.7   -1.23 ± 1.60    0.967
+MAE rewards predicting low: pool × c has MAE 1: 100.0, 0.75: 89.1, 0.5: 79.9, 0.25: 73.6, 0: 72.1; Poisson deviance 1: 100.0, 0.75: 101.6, 0.5: 108.0
+
+Gini ×100 within each held-out year, mean of the five (± entity bootstrap SE, 200 draws): base = coverage (segmentation),
+Δ to GLM rebalanced on that base, base = GLM rebalanced (lift over the GLM), base = fund premium (lift over the fund's rates)
+method                      Gini cov      Δ vs GLM      Gini|GLM     Gini|fund
+pool                       0.0 ± 0.0   -11.3 ± 4.2    19.4 ± 4.3    26.2 ± 9.3
+fund premium              -4.2 ± 9.6  -15.5 ± 12.5     9.4 ± 9.8              
+BS unsplit (no GLM)       24.0 ± 8.3    12.7 ± 8.0    22.9 ± 3.3    26.8 ± 9.5
+BS split (no GLM)         23.3 ± 7.9    12.0 ± 7.8    24.9 ± 4.4    29.3 ± 9.2
+GLM                       11.3 ± 4.2     0.0 ± 0.0     4.7 ± 4.7    28.8 ± 9.1
+GLM rebalanced            11.3 ± 4.2                                28.8 ± 9.1
+GLM × unsplit             13.7 ± 5.2     2.4 ± 1.6    20.2 ± 7.5    28.9 ± 9.2
+GLM × split               15.9 ± 5.1     4.6 ± 2.6    21.1 ± 6.7    29.8 ± 9.2
+GLM × matrix              14.4 ± 4.3     3.1 ± 1.5    18.9 ± 5.9    29.5 ± 9.2
+GLM × unsplit/claims      15.9 ± 6.2     4.6 ± 3.2    20.1 ± 7.5    29.1 ± 9.4
+GLM × split/claims        18.7 ± 6.2     7.5 ± 4.6    19.2 ± 7.0    31.0 ± 9.3
+GLM × matrix/claims       17.9 ± 5.2     6.6 ± 4.0    19.3 ± 6.2    31.9 ± 9.4
+GLM × band split          14.0 ± 4.4     2.7 ± 1.7    15.6 ± 6.4    29.3 ± 9.2
+GLM × band matrix         14.1 ± 4.4     2.8 ± 1.7    15.5 ± 6.3    29.3 ± 9.2
+GLM p=1 rebalanced         7.6 ± 4.4    -3.7 ± 1.3    -9.2 ± 4.1    27.6 ± 9.1
+GLM p=1 × unsplit          9.1 ± 4.9    -2.2 ± 1.4    -4.6 ± 4.4    27.9 ± 9.2
+GLM p=1 × split           11.6 ± 5.2     0.3 ± 2.1     2.8 ± 6.6    28.4 ± 9.4
+GLM−ncc rebalanced         8.3 ± 4.5    -3.0 ± 2.7     2.6 ± 7.4    28.8 ± 9.0
+GLM−ncc × unsplit         12.5 ± 6.5     1.2 ± 4.4     8.8 ± 7.9    29.0 ± 9.1
+GLM−ncc × split           14.5 ± 6.0     3.2 ± 4.9    18.1 ± 6.7    30.1 ± 8.8
+
+predicted / actual by quintile of the method's prediction (coverage-weighted; Q1 = lowest), and the bins' share of losses:
+  pool                0.46 / 0.78 / 1.09 / 1.87 / 2.20    loss share 35% / 24% / 19% / 11% / 10%
+  fund premium        0.17 / 1.06 / 2.33 / 1.85 / 1.67    loss share 44% / 13% / 8% / 13% / 21%
+  GLM                 0.58 / 0.48 / 1.35 / 0.76 / 2.85    loss share 13% / 29% / 14% / 32% / 13%
+  GLM rebalanced      0.58 / 0.48 / 1.38 / 0.75 / 2.82    loss share 13% / 29% / 13% / 32% / 13%
+  GLM × unsplit       0.57 / 0.48 / 1.36 / 0.95 / 1.92    loss share 13% / 28% / 14% / 26% / 19%
+  GLM × split         0.59 / 1.07 / 0.66 / 0.74 / 2.28    loss share 12% / 13% / 28% / 32% / 15%
+  GLM × band split    0.53 / 0.54 / 1.39 / 0.72 / 2.54    loss share 14% / 25% / 13% / 34% / 14%
+  GLM p=1 rebalanced  0.52 / 0.49 / 1.00 / 1.24 / 1.97    loss share 15% / 29% / 19% / 20% / 18%
+  GLM p=1 × split     0.54 / 1.06 / 0.64 / 0.78 / 2.54    loss share 14% / 13% / 29% / 31% / 14%
+  BS split (no GLM)   0.72 / 0.69 / 2.13 / 1.05 / 0.99    loss share 20% / 25% / 9% / 20% / 25%
+
+per held-out year, MSE / Poisson deviance relative to pool = 100:
+year          fund premium      GLM rebalanced       GLM × unsplit         GLM × split        GLM × matrix     GLM p=1 × split   BS split (no GLM)
+2006         102.5 / 122.1         99.8 / 96.7         99.7 / 96.2         99.7 / 96.2         99.8 / 97.0         99.6 / 95.8       100.0 / 100.3
+2007           99.5 / 95.9       101.1 / 105.2       101.1 / 105.0       100.6 / 102.0       100.7 / 102.2       101.5 / 108.2         99.6 / 96.1
+2008          100.0 / 99.6       100.1 / 100.6       100.1 / 100.6        100.0 / 99.1        100.1 / 99.6       100.1 / 101.3        100.0 / 97.2
+2009         102.1 / 100.2        100.4 / 94.3        100.1 / 93.9         98.1 / 91.5         98.8 / 92.2         98.9 / 93.5         97.3 / 95.3
+2010         100.3 / 113.8       100.1 / 105.2       100.1 / 104.3       100.1 / 104.3       100.1 / 104.9       100.0 / 103.3        100.0 / 98.9

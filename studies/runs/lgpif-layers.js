@@ -183,6 +183,10 @@ const Sclaims = (train) => {
   return scale(S, 1 / W);
 };
 
+// Reused by lgpif-glm.js (S97): data, layer/band arrays and the moment code; the report below runs only as a script.
+module.exports = { pol, clm, ids, J, w, loss, lossB, cnt, cntB, claims, YEARS, T, CUTS, L, sum, zeros, eye, add, scale, mul, mv, inv, psd, mbs, q1, fits, Sclaims };
+if (require.main !== module) return; // CommonJS: a top-level return ends the module when required
+
 // ---- describe
 const allY = claims.map((c) => tot(c[2]));
 console.log(`LGPIF: ${J} entities, years ${YEARS[0]}–${YEARS[T - 1]}, ${claims.length} claims matched (${unmatched} not), layers [0, 25k), [25k, 250k), [250k, ∞) (given)`);

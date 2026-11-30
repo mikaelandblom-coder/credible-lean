@@ -394,7 +394,11 @@ Finished items are in `studies/PLAN-done.md`.
      relativities as one more column.
   6. *General target:* turn whatever ranks into a statement (e.g. credibility on GLM relativities is the
      blend on a `K` scaled by μ̂, so Findings 52–54 carry over), Lean if it is new.
-  Output: `runs/lgpif-glm.js`, S94; answer for the owner: GLM vs GLM + credibility vs GLM + split credibility.
+  Output: `runs/lgpif-glm.js`, S97 (S94–S96 were taken by parallel chats); answer for the owner: GLM vs GLM + credibility vs GLM + split credibility.
+  *Steps 1–4 done 2026-11-30 (S97):* the Tweedie GLM is no better than the pool held out (deviance 101.9, Gini 11);
+  split credibility on its relativities gains most (deviance −1.4 ± 0.65, Gini +4.6 ± 2.6), BS without covariates is
+  best (98.2, Gini 23); MAE rewards under-pricing (scores now also by Poisson deviance); no 2011 file in the textbook
+  repo. Open: 5 (correlated cohorts); 6, and a regularized GLM (shrunk covariate effects) as the fair standard.
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)

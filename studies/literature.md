@@ -1847,3 +1847,31 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   (Finding 54): at the moment level only `cov(N_a, N_b)` between band counts correlates the bands' noise; their
   common shocks are the case `cov > 0`, band-specific overdispersion is harmless.
 
+### 10ag. How LGPIF is modelled and scored (2026-11-30, for S97, PLAN root issue (c))
+- *Frees, Loss Data Analytics* (open textbook, OpenActTexts repo read 2026-11-30): ch. "Premium Foundations",
+  §"Selecting a Premium": the ordered Lorenz (performance) curve and its Gini statistic for choosing between premium
+  bases on held-out data, with a standard error (Frees, Meyers & Cummings 2011, JASA 106; 2014, JRI 81, from
+  OpenAlex metadata). ch. "Model Selection": out-of-sample validation and cross-validation, absolute error
+  "preferred because of the skewed nature of the data". The repo's `Data/` has only `PropertyFundInsample.csv`
+  (2006–2010), `CLAIMLEVEL.csv`, `Insample.csv`: no 2011 file.
+- *Shi & Zhao, "Enhanced pricing and management of bundled insurance risks with dependence-aware prediction using
+  pair copula construction"* (arXiv 1805.07301 v2, 2023; J. Econometrics 2024; read §5–6). LGPIF claim counts by
+  peril (water, fire, other), 1,019 entities, 2006–2010 to fit, **2011 held out**; count GLMs (zero-one inflated NB)
+  with entity type, alarm credit, coverage; temporal dependence by D-vine copulas (the experience-rating part);
+  scored by ordered Lorenz curves and Gini indices with a constant base (segmentation) and with one score as base
+  for the other (ratemaking). Alarm credit not predictive, coverage strongly. The same group: Shi & Yang (2018,
+  JASA 113, pair copulas for experience rating), Lee & Shi (2019, IME 87, dependent frequency–severity, longitudinal),
+  Frees, Lee & Yang (2016, Risks 4(1):4, multivariate frequency–severity; MDPI copy blocked, not read).
+- *Wüthrich, "Model selection with Gini indices under auto-calibration"* (arXiv 2207.14372; Eur. Actuar. J. 2023;
+  read §1–2, abstract): the Gini index is rank-based, not a consistent score in general; it is strictly consistent
+  only within auto-calibrated models. So a Gini comparison needs a calibration check beside it.
+- *Zhao & Poudyal, "Credibility theory based on winsorizing"* (arXiv 2306.09507; Eur. Actuar. J. 2024; abstract
+  and §6 skimmed): Bühlmann credibility on winsorized losses, illustrated on 2010 LGPIF claims by entity type
+  (parametric scale-shape families). The robust route of §10l for the large claims that dominate MSE here.
+- *GLM + credibility:* Ohlsson (2008, §10r) and B&G ch. 8: a GLM for the tariff, credibility for the entity's
+  residual relativity with volume = expected loss; Ohlsson & Johansson (2010) ch. 4 (from memory, not fetched).
+- **For us (S97).** Used: Frees' ordered Lorenz/Gini (within held-out year; bases coverage, GLM, fund premium),
+  Shi & Zhao's covariate set and two Gini readings, Ohlsson's relativity blend, Wüthrich's caveat (quintile
+  pred/act beside Gini). Added: the Poisson deviance as a consistent score, since MAE's minimizer on zero-heavy
+  data is 0. Not seen in what was read: layer- or band-wise credibility on GLM relativities (S97's split and matrix).
+

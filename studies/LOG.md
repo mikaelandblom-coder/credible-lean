@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S96, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S97, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S97 | `runs/lgpif-glm.js` | Credibility against a Tweedie GLM with covariates on LGPIF (leave one year out): the GLM is no better than the pool held out (Poisson deviance 101.9, Gini 11), credibility on its relativities helps most per layer (split: deviance −1.4 ± 0.65, Gini +4.6 ± 2.6 against the GLM), experience credibility without covariates is best (deviance 98.2, Gini 23); MSE separates nothing; MAE rewards under-pricing on zero-heavy data (pool × 0 has MAE 72) |
 | S96 | `runs/group-crossfit.js` | Grouping by a cut of the sorted estimates, chosen on held-out years: loses to one group in 56 of 72 worlds (many candidate cuts: the minimum score is nearly always a split); one group against the whole procedure halves the loss but wins only with clusters ≥ 3τ apart; no app step |
 | S95 | `runs/clip-heldout.js` | Clip or keep ẑ chosen on held-out years: no difference anywhere (≤ 0.12 points of the floor), because corrBS's ẑ stays in [0, 1] even where z* = 3.7: with 2–4 regions it pools the variances and shrinks ρ̂, so its K̂ cannot show σ₁ < σ₂ρ; the floor's own clip cost is ≤ 4.8 points; no app step |
 | S94 | `runs/bs-tau-bias.js`, `app/engine.js` | Finding 49 sized in the app's worlds: BS's τ̂² estimates τ² − c̄ with c̄ = 13% of τ² at ρ = 0.3, 26% at ρ = 0.6, 52% at T = 5, ≈ 100% at τ = 0.05; group levels and σⱼ spread lower it further; knowing τ² would save BS 10–17 points of the floor, about 10 of them the price of estimating τ² at all |
@@ -1419,3 +1420,41 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     groups. **Consequence.** No app step "group the cohorts" (G5b): the gain is confined to two clusters ≥ 3τ apart,
     where the cohort means are visibly bimodal and a label usually exists; groups come from known labels (the app's
     "BLUP groups"). The 2-D spatial version (literature §10n) is parked with it.
+
+- S97. *[numerical]* **Credibility against a GLM with covariates on real property data** (PLAN "The variance blend's
+    root issue" (c); owner, 2026-11-30: does it beat the standard approach?). `runs/lgpif-glm.js`, reusing the data,
+    layers and moment code of `lgpif-layers.js` (S93). **Standard approach:** Tweedie GLM, log link, pure premium per
+    $M of coverage with coverage as prior weight (= offset log coverage), refitted in every fold; covariates entity type,
+    log coverage (not in the plan's list, added since Frees and Shi & Zhao use it: elasticity −0.28, pure premium falls
+    with size), log deductible, Fire5, alarm credit, no-claim credit; Tweedie power by profile likelihood per fold
+    (p̂ = 1.70–1.74; a fitting device only, the credibility step is distribution-free). **Credibility on top**
+    (Ohlsson 2008): relativity loss / (w·μ̂), volume w·μ̂ (expected loss), S93's moments and blends; the collective
+    relativity also rebalances the GLM ("GLM rebalanced", the base below). Scored leave one year out (5,591
+    entity-years, coverage-weighted); the 2011 hold-out used by Shi & Zhao is not in the textbook repo (searched
+    2026-11-30: `Data/` has only the in-sample and claim files). Literature §10ag.
+    **The GLM is weak out of sample.** Held out it is no better than the pool: MSE 100.1, Poisson deviance 101.9,
+    MAE 100.0 (pool = 100); Gini (within year, coverage as base) 11.3 ± 4.2. Its top quintile by prediction is
+    over-priced 2.8× held out (0.91 in sample): the covariate relativities are too spread for new years (heavy-tailed
+    claims drive the coefficients). The quasi-Poisson GLM (p = 1, balance property) is no better (deviance 102.5,
+    Gini 7.6). Against the fund's own premium (rescaled to the training losses) the GLM ranks better (Gini 28.8 ± 9.1
+    with the fund's rates as base, as in Frees et al.); the fund premium is the worst predictor here (deviance 109.8).
+    **Credibility on the GLM's relativities.** Λ̂ again only in layer 1: z at the 90% entity (by expected loss)
+    0.40 in layer 1, ≈ 0 above, 0.004 unsplit. Paired against the rebalanced GLM (% of pool, entity-clustered SE):
+    split: deviance −1.39 ± 0.65, MAE −2.45 ± 0.65, Gini +4.6 ± 2.6; unsplit −0.55 ± 0.51, −0.59 ± 0.44, +2.4 ± 1.6;
+    matrix in between (−0.81, −1.71, +3.1); claims-based Ŝ: split −2.07 ± 1.33, −3.76 ± 1.08, +7.5 ± 4.6; size bands
+    as layers. MSE separates nothing (|Δ| ≤ 0.12). Without the no-claim credit (itself an experience variable) the
+    GLM is worse and the credibility step gains more, ending at the same place (split: deviance 100.7 vs 100.6).
+    **Without covariates.** S93's BS split: deviance 98.2 (−3.75 ± 1.95 against the GLM), Gini 23.3 ± 7.9
+    (+12.0 ± 7.8), and 24.9 ± 4.4 as challenger with the GLM as base: here the entities' own experience ranks and
+    prices better than the covariates, and adding the GLM does not help.
+    **Scores.** MAE is not consistent for the mean on zero-heavy data (its minimizer is the median, here 0): pool × c
+    has MAE 100 / 89.1 / 79.9 / 72.1 at c = 1 / 0.75 / 0.5 / 0, while the Poisson deviance (consistent, Gneiting
+    2011) rises to 108 at c = 0.5. Blends with pred/act 0.98 gain on MAE partly by under-pricing; S93's ranking
+    (split over unsplit) survives on deviance, smaller (98.2 vs 99.0 without the GLM). Gini is rank-only and needs
+    auto-calibration to be consistent (Wüthrich 2023); held out no method is auto-calibrated (quintile pred/act
+    0.5–2.8), so Gini differences are read with the quintile table. **Consequence.** Credibility beats the standard
+    GLM on LGPIF, but mainly because the unregularized GLM over-fits new years; among the blends, per-layer (split)
+    credibility is best on every score but MSE, and only split's gains on MAE and deviance exceed 2 SE. One
+    portfolio of 1,227 entities. Targets: (1) the fair standard is a regularized GLM (covariate effects shrunk:
+    GLMM / credibility for the coefficients, Ohlsson 2008; or the GLM's relativities blended toward 1, which is a
+    credibility question in the `K` framework); (2) deviance rather than MAE in later real-data studies.
