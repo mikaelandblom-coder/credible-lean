@@ -1653,8 +1653,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ≈ 37 (Layers) to 2300 (BLUP vs BS) held-out years. The bound of Finding 60, √(M̄/(cσ²/W)), holds at every origin
     (measured δ at most 0.43 of it) but is loose: it allows 1–11 years. For practice: the history does not choose
     the fit; the recommended fit is the default, and the Decide tool says so.
-  *General:* partly: Finding 60 bounds one year's effect size for every distribution (derived, Lean open; the mean
-    is `CrossFit.integral_heldOutScore_sub`); the measured sizes are a ranking in the worlds visited.
+  *General:* partly: Finding 60 bounds one year's effect size for every distribution (proved:
+    `CrossFit.abs_integral_heldOutDiff_le`); the measured sizes are a ranking in the worlds visited.
 
 - S104. *[numerical]* **The price of fitted layer moments on real data** (Finding 61; 2026-11-30). Wisconsin LGPIF
     (S93's data and moment code). "Truth" = the full-data fit (years-based Ŝ, B&G's Λ̂ projected to PSD; the

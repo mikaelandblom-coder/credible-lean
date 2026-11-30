@@ -65,18 +65,90 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   Subtract the two instances of Theorem~\ref{thm:heldOutScore}.
 \end{proof}
 
+\begin{definition}[Score difference and distance of two fits]\label{def:heldOutDiff}
+  \lean{Credibility.CrossFit.heldOutDiff, Credibility.CrossFit.dist2}
+  \leanok
+  \uses{def:cv_score}
+  With $W = \sum_j w_j$: the score difference per unit volume
+  $d = (\mathrm{score}_A - \mathrm{score}_B)/W$ of two fits $\hat p_A$, $\hat p_B$ on
+  one held-out year, and their distance $D^2 = \sum_j w_j(\hat p_{Aj} - \hat p_{Bj})^2/W$.
+\end{definition}
+
+\begin{lemma}[Splitting the score difference]\label{lem:score_sub_score}
+  \lean{Credibility.CrossFit.score_sub_score}
+  \leanok
+  \uses{def:cv_score}
+  With $x_j = \mu_j + \varepsilon_j$,
+  $\mathrm{score}_A - \mathrm{score}_B = \mathrm{loss}_A - \mathrm{loss}_B
+  - 2\sum_j w_j(\hat p_{Aj} - \hat p_{Bj})\varepsilon_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand both squares cohort by cohort.
+\end{proof}
+
+\begin{theorem}[The noise moves the score at first order]\label{thm:le_variance_heldOutDiff}
+  \lean{Credibility.CrossFit.le_variance_heldOutDiff}
+  \leanok
+  \uses{def:heldOutDiff, lem:score_sub_score}
+  Let the held-out year's noise $\varepsilon$ be independent of the fits and the
+  levels $(\hat p_A, \hat p_B, \mu)$, with mean $0$ and
+  $\mathrm{Cov}\,\varepsilon \succeq c\,\mathrm{diag}(\sigma^2/w_j)$, $w_j > 0$, and the
+  fits and levels have fourth moments. Then
+  $\operatorname{Var} d \ge 4c(\sigma^2/W)\,\mathbb E D^2$, for every distribution.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:score_sub_score}
+  Write $Wd = G - 2H$ with $G = \mathrm{loss}_A - \mathrm{loss}_B$ and
+  $H = \sum_j w_j\Delta_j\varepsilon_j$, $\Delta = \hat p_A - \hat p_B$. Independence gives
+  $\mathbb E H = \mathbb E[GH] = 0$, so $\operatorname{Var}(G - 2H) = \operatorname{Var}G
+  + 4\,\mathbb E H^2$, and
+  $\mathbb E H^2 = \mathbb E[(w\Delta)^\top \mathrm{Cov}\,\varepsilon\,(w\Delta)]
+  \ge c\sigma^2\,\mathbb E\sum_j w_j\Delta_j^2$.
+\end{proof}
+
+\begin{theorem}[Two good fits differ at second order]\label{thm:abs_mse_sub_le}
+  \lean{Credibility.CrossFit.abs_mse_sub_le}
+  \leanok
+  \uses{def:heldOutDiff}
+  With $w_j \ge 0$, $W > 0$ and volume-weighted MSEs $M = \mathbb E\,\mathrm{loss}/W$,
+  $|M_A - M_B| \le \sqrt{\mathbb E D^2}\,\sqrt{2(M_A + M_B)}$, for every distribution
+  with second moments.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\mathrm{loss}_A - \mathrm{loss}_B = \sum_j w_j\Delta_j(e_{Aj} + e_{Bj})$ with
+  $e = \hat p - \mu$; Cauchy--Schwarz (as a discriminant) and
+  $(e_A + e_B)^2 \le 2e_A^2 + 2e_B^2$.
+\end{proof}
+
+\begin{corollary}[One year's effect size]\label{cor:abs_integral_heldOutDiff_le}
+  \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
+  \leanok
+  \uses{thm:le_variance_heldOutDiff, thm:abs_mse_sub_le, cor:heldOutScore_sub}
+  Under the hypotheses of Theorem~\ref{thm:le_variance_heldOutDiff} with $c, \sigma^2 > 0$,
+  $|\mathbb E d| \le \sqrt{\bar M/(c\sigma^2/W)}\,\sqrt{\operatorname{Var} d}$,
+  $\bar M = (M_A + M_B)/2$, for every distribution.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:le_variance_heldOutDiff, thm:abs_mse_sub_le, cor:heldOutScore_sub}
+  $\mathbb E d = M_A - M_B$ (Corollary~\ref{cor:heldOutScore_sub}); combine the two bounds.
+\end{proof}
+
 \begin{remark}[Finding 60]\label{rem:heldOut_power}
-  \uses{cor:heldOutScore_sub}
-  The comparison is fair but weak. With the held-out year's noise independent of
-  the past and of covariance at least $c\,\mathrm{diag}(\sigma^2/w_j)$, the score
-  difference $d$ has variance at least $4c(\sigma^2/W)\,\mathbb E D^2$,
-  $D^2 = \sum_j w_j(\hat p_j - \hat p'_j)^2/W$, while
-  $|\mathbb E d| \le \sqrt{\mathbb E D^2}\sqrt{2(M + M')}$ by Cauchy--Schwarz. So one
-  year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ for every
-  distribution, and 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$
-  held-out years. In the app's worlds the test finds a fit that is truly
-  14--48\% better in 1--15\% of draws (\texttt{studies/runs/holdout-power.js}).
-  Not yet in Lean.
+  \lean{Credibility.CrossFit.le_variance_heldOutDiff, Credibility.CrossFit.abs_mse_sub_le, Credibility.CrossFit.abs_integral_heldOutDiff_le}
+  \uses{cor:abs_integral_heldOutDiff_le}
+  The comparison is fair but weak. The noise moves the score difference at
+  first order in the distance of the two fits
+  (Theorem~\ref{thm:le_variance_heldOutDiff}), their MSEs differ only at second
+  order (Theorem~\ref{thm:abs_mse_sub_le}). So one year's effect size is at most
+  $\sqrt{\bar M W/(c\sigma^2)}$ for every distribution
+  (Corollary~\ref{cor:abs_integral_heldOutDiff_le}), and 80\% power needs at least
+  about $7.84\,c\sigma^2/(W\bar M)$ held-out years. In the app's worlds the test
+  finds a fit that is truly 14--48\% better in 1--15\% of draws
+  (\texttt{studies/runs/holdout-power.js}).
 \end{remark}
 
 \begin{corollary}[Cross-fitting]\label{cor:crossFitScore}

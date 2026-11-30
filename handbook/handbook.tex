@@ -1467,6 +1467,7 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
   With few years it rarely decides between two good fits: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Finding 60).
 \end{caveat}
 \lean{Credibility.CrossFit.integral_heldOutScore_sub}
+\lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
 
 % ===========================================================================
 \section{Monthly data}\label{sec:monthly}
@@ -2147,8 +2148,11 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Cumulants.corrPrice_of_balanced}
   \item[{59. Layer moments need one volume per cell.}] With one volume per cell, $\hat S$ and B\&G's $\hat\Lambda$ are unbiased (Result~\ref{res:layerEstimation}); with a volume per layer the cross-products have mean $(|T_j| - 2 + R^2/(v^{(p)}_jv^{(r)}_j))S_{pr}$, $R = \sum_t\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}$: two years with volumes $(1,1)$ and $(1,4)$ give $0.9\,S_{pr}$.
   \lean{Credibility.LayerEstimation.Cells.withinS_unbiased}
-  \item[{60. Held-out years rarely choose the fit.}] Scored on one held-out year, two fits' score difference has mean $M_A - M_B$ and variance at least $4c(\sigma^2/W)\,E D^2$, while $|M_A - M_B| \le \sqrt{E D^2}\sqrt{2(M_A + M_B)}$: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$, so 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$ held-out years; in the app's worlds 37 to over 2000 (S103). The mean is proved; the bound is not yet in Lean.
+  \item[{60. Held-out years rarely choose the fit.}] Scored on one held-out year, two fits' score difference has mean $M_A - M_B$ and variance at least $4c(\sigma^2/W)\,E D^2$, while $|M_A - M_B| \le \sqrt{E D^2}\sqrt{2(M_A + M_B)}$: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$, so 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$ held-out years; in the app's worlds 37 to over 2000 (S103).
   \lean{Credibility.CrossFit.integral_heldOutScore_sub}
+  \lean{Credibility.CrossFit.le_variance_heldOutDiff}
+  \lean{Credibility.CrossFit.abs_mse_sub_le}
+  \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
   \item[{61. Fitting zero cross-layer moments costs, unless the errors cooperate.}] At a diagonal truth the matrix blend's first-order price exceeds the split's by $\sum_k g_k(o_k^2 + 2a_kD_{kk}o_k)$ (Result~\ref{res:layerPrice}): never less for one layer's premium; for the total it can be less, e.g.\ $0$ against $\tfrac14$ with $\lambda = s = 1$, $\Delta\Lambda = (1, -1; -1, 1)$.
   \lean{Credibility.Layers.matrixPrice_lt_splitPrice_example}
 \end{description}
