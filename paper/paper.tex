@@ -2553,7 +2553,7 @@ Bühlmann--Straub rates to the dollar. Two things are learnt
   \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.50$, but a
     common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
     A common trend reads as correlated noise. Remove it first
-    (\hb{res:trend}{68}), or $\hat\rho$ measures inflation, not shocks.
+    (\hb{res:trend}{69}), or $\hat\rho$ measures inflation, not shocks.
   \item \emph{There is little to shrink.} The states differ far more than
     their noise, so every $z_j$ is close to 1 and any fit is close to the
     states' own means. What does move a rate is the per-state noise
@@ -2581,7 +2581,7 @@ $[0, 1]$, so credibility matters (\study{86}).
     of how far a short history's own variance can be trusted led to
     \finding{51}: with the noise of $\hat\sigma_j^2$ taken from the volumes, the
     trust is at most $(T_j - 1)/(T_j + 1)$, and no class gets a zero variance
-    (\hb{res:vcKappa}{42}; \study{87}--\study{89}).
+    (\hb{res:vcKappa}{43}; \study{87}--\study{89}).
 \end{itemize}
 Frees, Young and Luo (2001) fit the same data as a panel model on the 778
 class-years with losses, weight the noise by payroll, find no linear trend
@@ -2605,18 +2605,18 @@ its state on 2026-11-30.
   \item \emph{So blend per layer.} Blending each layer on its own beats
     blending the total, on absolute error and on deviance. The matrix blend
     over the layers, which is never worse with known moments
-    (\finding{52}, \hb{res:layers}{72}), adds nothing here: its
+    (\finding{52}, \hb{res:layers}{73}), adds nothing here: its
     estimated cross-layer terms are near zero and it pays their noise.
     Size bands (claim counts and sizes per band) do as well as the layers.
   \item \emph{Bands are uncorrelated although counts are overdispersed.}
     Band counts vary about two to three times more than a Poisson count, yet the
     bands' noise is uncorrelated. A common overdispersed count would
     correlate them; separate claim streams per band do not
-    (\finding{54}, \hb{res:bandCov}{73}). So the overdispersion here is
+    (\finding{54}, \hb{res:bandCov}{74}). So the overdispersion here is
     band by band.
   \item \emph{Frequency times severity under-prices.} Blending frequency and
     mean severity separately and multiplying under-prices by 9\%, the
-    product's bias (\hb{res:prodBias}{74}). Its estimated correction is
+    product's bias (\hb{res:prodBias}{75}). Its estimated correction is
     noise, and once the level is rescaled the product is no better than the
     unsplit blend. The layer blends are linear in the losses; the product is
     not.
@@ -2675,7 +2675,7 @@ its state on 2026-11-30.
     against actual by band of prediction.
 \end{itemize}
 
-\see{\hb{res:trend}{68}, \hb{res:vcKappa}{42}, \hb{res:layers}{72}, \hb{res:bandCov}{73}, \hb{res:prodBias}{74} ·
+\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{74}, \hb{res:prodBias}{75} ·
 \finding{51}, \finding{52}, \finding{54}, \finding{55} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
