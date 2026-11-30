@@ -101,3 +101,60 @@ test('Fits: equal to the floor\'s form; own and pool are the ends; the fitted ma
 test('Every Lean name the card links is a proved declaration', () => {
   for (const k in L.LEAN) assert.ok(provedSet().has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
 });
+
+test('Break-even, known moments: β is the floor gap between split and the matrix blend (Layers.diagonal_excess_pos)', () => {
+  for (const par of [{}, { shock: 'shared', disp: 2 }, { alpha: 4, cuts: [5, 15], spread: 0 }]) {
+    const w = L.makeWorld(Object.assign({ nLevels: 4000 }, par)), ex = L.exact(w), fl = L.floors(w, ex);
+    const be = L.breakEvenMoments(ex.layers.Lam, ex.layers.S, w.w.map(sum), w.J, w.T);
+    close(be.beta, fl.split.mean - fl.matrix.mean, 1e-8, `β ${JSON.stringify(par)}`);
+    close(be.floor, fl.matrix.mean, 1e-8, 'floor');
+    assert.ok(be.beta > 0 && be.q > 0, 'layer slices: split is biased');
+    close(be.Jstar, 1 + (be.P + 1) * be.q / be.beta, 1e-12, 'J*');
+    assert.equal(be.choice, w.J > be.Jstar ? 'matrix' : 'split');
+  }
+});
+
+test('Break-even: a diagonal truth leaves split nothing to lose; J* does not move with J', () => {
+  const Lam = [[2, 0, 0], [0, 1, 0], [0, 0, 0.5]], S = [[30, 0, 0], [0, 20, 0], [0, 0, 90]];
+  const be = L.breakEvenMoments(Lam, S, [10, 20, 40], 30, 5);
+  close(be.beta, 0, 1e-12, 'β'); assert.equal(be.choice, 'split'); assert.equal(be.Jstar, Infinity);
+  const Sc = [[30, 12, 6], [12, 20, 8], [6, 8, 90]];
+  const b1 = L.breakEvenMoments(Lam, Sc, [10, 20, 40], 10, 5), b2 = L.breakEvenMoments(Lam, Sc, [10, 20, 40], 1000, 5);
+  close(b1.Jstar, b2.Jstar, 1e-12, 'J* free of J'); close(b1.beta, b2.beta, 1e-12, 'β free of J');
+  assert.ok(b2.price < b1.price, 'the price falls with J');
+  assert.equal(b1.choice, b1.J > b1.Jstar ? 'matrix' : 'split');
+  assert.equal(b2.choice, 'matrix');
+});
+
+test('Break-even: the first-order price matches the fitted matrix blend\'s excess at large J (normal cells, Layers.integral_plugInPrice_closed)', () => {
+  // Balanced, normal levels and cells (κ = 0); the fit's own Λ̂ = B − Ŝ/T (projected) and Ŝ; Finding 63: within 2 % at J = 400.
+  const P = 3, J = 400, T = 5, R = 150, r = E.rng(63);
+  const Lam = [[4, 1, 0.5], [1, 2, 0.3], [0.5, 0.3, 1]], Sc = [[20, 8, 3], [8, 12, 4], [3, 4, 30]];
+  const chol = (A) => { const n = A.length, Lc = A.map(() => new Array(n).fill(0));
+    for (let i = 0; i < n; i++) for (let k = 0; k <= i; k++) { let x = A[i][k]; for (let m = 0; m < k; m++) x -= Lc[i][m] * Lc[k][m]; Lc[i][k] = i === k ? Math.sqrt(x) : x / Lc[k][k]; } return Lc; };
+  const cL = chol(Lam), cS = chol(Sc), nrm = () => Math.sqrt(-2 * Math.log(r())) * Math.cos(2 * Math.PI * r());
+  const draw = (C) => { const z = [nrm(), nrm(), nrm()]; return C.map((row) => sum(row.map((x, k) => x * z[k]))); };
+  const be = L.breakEvenMoments(Lam, Sc, new Array(J).fill(T), J, T);
+  // excess of Ẑ for the total: wᵀGw, w = (Ẑ − Z*)ᵀ1, G = Λ + S/T
+  const G = Lam.map((row, i) => row.map((x, k) => x + Sc[i][k] / T)), solve = (A, b) => E.solve(A, b);
+  const Gi = [0, 1, 2].map((k) => solve(G, [0, 1, 2].map((i) => (i === k ? 1 : 0)))); // columns of G⁻¹ (symmetric)
+  const Zs = Lam.map((row) => [0, 1, 2].map((k) => sum(row.map((x, i) => x * Gi[k][i]))));
+  let m = 0;
+  for (let rep = 0; rep < R; rep++) {
+    const X = [], v = [];
+    for (let j = 0; j < J; j++) { const mu = draw(cL); X.push(Array.from({ length: T }, () => draw(cS).map((e, k) => mu[k] + e))); v.push(new Array(T).fill(1)); }
+    const fit = L.mbs(X, v), Gh = fit.Lam.map((row, i) => row.map((x, k) => x + fit.S[i][k] / T));
+    const Ghi = [0, 1, 2].map((k) => solve(Gh, [0, 1, 2].map((i) => (i === k ? 1 : 0))));
+    const Zh = fit.Lam.map((row) => [0, 1, 2].map((k) => sum(row.map((x, i) => x * Ghi[k][i]))));
+    const w = [0, 1, 2].map((k) => sum([0, 1, 2].map((i) => Zh[i][k] - Zs[i][k])));
+    m += sum(w.map((x, i) => x * sum(G[i].map((y, k) => y * w[k])))) / R;
+  }
+  assert.ok(Math.abs(m / be.price - 1) < 0.15, `MC excess ${m} vs first-order price ${be.price}`);
+});
+
+test('Break-even from a data set alone: same as from its fitted moments', () => {
+  const w = L.makeWorld({}), f = L.fit(L.draw(w, E.rng(4)).data), be = L.breakEven(f);
+  const ref = L.breakEvenMoments(f.layers.Lam, f.layers.S, f.layers.wt, w.J, w.T);
+  assert.equal(be.T, w.T); close(be.Jstar, ref.Jstar, 1e-12, 'J*');
+  assert.ok(['matrix', 'split'].includes(be.choice));
+});

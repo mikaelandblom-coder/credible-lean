@@ -40,6 +40,7 @@
     splitEx: 'Layers.split_lt_unsplit_example', unsplitEx: 'Layers.unsplit_lt_split_example', diagonal: 'Layers.bestZ_diagonal',
     csum: 'LayerMoments.covariance_csum', disjoint: 'LayerMoments.covariance_csum_disjoint',
     equi: 'LayerMoments.bestZ_bands_of_equidispersed', streams: 'LayerMoments.covariance_csum_streams',
+    price: 'Layers.integral_plugInPrice_closed', excess: 'Layers.diagonal_excess_pos',
   };
 
   const DEFAULTS = {
@@ -230,7 +231,7 @@
     const c = (Jn - 1) / Jn / sum(wt.map((x) => x / W * (1 - x / W)));
     const LamRaw = scale(add(scale(Bm, Jn / (Jn - 1)), scale(S, Jn / W), -1), c);
     const pr = E.projectPSD(LamRaw);
-    return { mean, mu, wt, S, LamRaw, Lam: pr.P, clipped: pr.clipped };
+    return { mean, mu, wt, S, LamRaw, Lam: pr.P, clipped: pr.clipped, dfT: df / Jn + 1 };
   }
 
   /** Scalar BS z from a raw between-variance and a noise variance (truncated at 0, eq. (40)). */
@@ -314,6 +315,47 @@
     return out;
   }
 
+  // ---------------------------------------------------------------- matrix blend or split? (Finding 63)
+
+  /**
+   * The break-even of the fitted matrix blend against split for the premium aᵀμⱼ (a = 1: the total), from given
+   * moments: Λ (levels), S (cell noise per unit of volume, so a cohort mean of volume Wⱼ has noise S̄ⱼ = S/Wⱼ),
+   * volumes W, J cohorts, T years. Per cohort, G = Λ + S̄ⱼ, Z* = ΛG⁻¹:
+   *   β  = vᵀGv, v = (Z_split − Z*)ᵀa  — split's bias with known moments (Layers.diagonal_excess_pos), not falling with J;
+   *   q  = (S̄a)ᵀG⁻¹(S̄a);
+   *   price = (P + 1)q/(J − 1) + (q + tr(G⁻¹S̄)aᵀS̄a)/(J(T − 1)) — the matrix blend's first-order price under
+   *           sample-covariance moments, fourth-cumulant part left out (Layers.integral_plugInPrice_closed).
+   * floor = aᵀ(Λ − Z*Λ)a, the matrix blend's error with known moments (the scale the app reports in).
+   * Each is volume-weighted over the cohorts (the app's error measure; with equal volumes, the balanced formula).
+   * Rule: the matrix blend once J − 1 > (P + 1)q/β, i.e. J > J* = 1 + (P + 1)q/β. First order and conservative
+   * (split also pays to fit its diagonals; S105: Monte Carlo crossings at 25 and 15 where J* = 63 and 20). Unequal volumes are
+   * outside the proof (there n_B is an effective count, Finding 63); J − 1 is used as given.
+   */
+  function breakEvenMoments(Lam, S, W, J, T, a) {
+    const P = Lam.length, av = a || new Array(P).fill(1), Wall = sum(W);
+    const ridge = 1e-12 * Math.max(1e-300, ...S.map((r, k) => r[k]));
+    let beta = 0, q = 0, price = 0, floor = 0;
+    W.forEach((x) => {
+      const Sb = scale(S, 1 / x), G = add(add(Lam, Sb), eye(P), ridge), Gi = inv(G), Zs = mul(Lam, Gi);
+      const Zd = diag(Lam.map((r, k) => zBS(r[k], Sb[k][k], 1)));
+      const v = mv(tr(add(Zd, Zs, -1)), av), Sa = mv(Sb, av);
+      const bj = sum(v.map((y, i) => y * mv(G, v)[i])), qj = sum(Sa.map((y, i) => y * mv(Gi, Sa)[i]));
+      const trGS = sum(mul(Gi, Sb).map((r, i) => r[i])), aSa = sum(av.map((y, i) => y * Sa[i]));
+      const pj = (P + 1) * qj / (J - 1) + (qj + trGS * aSa) / (J * (T - 1));
+      const fj = sum(av.map((y, i) => y * mv(add(Lam, mul(Zs, Lam), -1), av)[i])); // aᵀ(Λ − Z*Λ)a, the floor
+      beta += x / Wall * bj; q += x / Wall * qj; price += x / Wall * pj; floor += x / Wall * fj;
+    });
+    const biased = beta > 1e-10 * q; // β = 0 (up to rounding): split is the best blend already (a diagonal Z*)
+    const ratio = biased ? (P + 1) * q / beta : Infinity, Jstar = 1 + ratio;
+    return { P, J, T, beta, q, price, floor, Jstar, margin: biased ? (J - 1) / ratio : 0, choice: J > Jstar ? 'matrix' : 'split' };
+  }
+
+  /** The same from a data set's fit alone: Λ̂ (moment estimator B − Ŝ, projected to PSD) and Ŝ of the layers. */
+  function breakEven(f, a) {
+    const ML = f.layers, J = ML.wt.length, T = ML.dfT;
+    return Object.assign(breakEvenMoments(ML.Lam, ML.S, ML.wt, J, T, a), { clipped: ML.clipped });
+  }
+
   // ---------------------------------------------------------------- many draws
 
   /** n draws: per fit the mean volume-weighted squared error of the total against the true level, and its SE. */
@@ -339,5 +381,5 @@
     return lines.join('\n') + '\n';
   }
 
-  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, simulate, toCSV };
+  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, simulate, toCSV };
 });

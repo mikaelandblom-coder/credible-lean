@@ -766,3 +766,7 @@ what was built, studied and proved. Order as they stood in the plan.
 - [x] (2026-11-30) App restructure, step 3b: no S- or Finding numbers or script paths left in any text the app shows
   (page script, step notes, recipes, warnings; code comments keep them). The long readouts (noise shape, the
   oracle split, bias) stay word for word behind "More".
+- [x] (2026-11-30) Layers Decide: split or the joint blend by the break-even `J − 1 > (P + 1)q/β` from the fitted
+  moments (Finding 63; `Layers.breakEven`, `breakEvenMoments` in `app/layers.js`, tests in `layers.test.js`), with
+  the truth's `J*` beside it. Default world: true `J* = 43`, fitted `J*` median 27 (IQR 18–40) over 200 draws, while
+  the fitted matrix blend already beats split by 6% at `J = 30` (the rule is conservative).

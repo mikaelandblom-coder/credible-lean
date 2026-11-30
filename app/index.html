@@ -507,6 +507,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   </section>
   <section class="card" aria-labelledby="h-l-dec">
     <h2 id="h-l-dec">Decide <span class="sub">which fit, from the data alone</span></h2>
+    <div id="l-be" style="margin-bottom:14px"></div>
     <div id="ho-layers"></div>
   </section>
   </div>
@@ -1781,7 +1782,9 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   function lRenderDraw() {
     const { level, data } = LY.draw(lWorld, E.rng(ls.seed));
     lData = data; hoReset('layers');
-    const f = LY.fit(data), c = f.counts, b = BANDS(), W = data.w.map((r) => r.reduce((s, x) => s + x, 0)), Wall = W.reduce((s, x) => s + x, 0);
+    const f = LY.fit(data), c = f.counts;
+    lRenderBreakEven(f);
+    const b = BANDS(), W = data.w.map((r) => r.reduce((s, x) => s + x, 0)), Wall = W.reduce((s, x) => s + x, 0);
     const nm = ['1–2', '1–3', '2–3'], r2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : '–');
     const verdict = c.uncorrelated
       ? `no band pair is correlated beyond 2 SE (≈ ${r2(2 * c.se)}): the bands' noise is uncorrelated, so one z per band is the best blend <i>if</i> the band levels are uncorrelated too (${lean(LY.LEAN.diagonal)})`
@@ -1803,6 +1806,22 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       ${[jm, jx].map((j) => `<tr><td>${j === jm ? 'median' : 'largest'}</td><td>${W[j].toFixed(0)}</td><td>${f.z.unsplit[j].toFixed(2)}</td><td>${f.z.split[j].map((z) => z.toFixed(2)).join(' / ')}</td><td>${zt(j)}</td></tr>`).join('')}
       </tbody></table></div>
       <p class="sub" style="margin:4px 0 0">Root mean square error of the total, this draw, volume-weighted (true mean pure premium ${(level.reduce((s, x, j) => s + W[j] * x, 0) / Wall).toFixed(3)}): ${LY.FITS.map((g) => `${g.id === 'matrix' ? '<b>' : ''}${g.name.replace(/ \(.*\)$/, '')} ${err(g.id).toFixed(3)}${g.id === 'matrix' ? '</b>' : ''}`).join('; ')}.</p>`;
+  }
+
+  /** Decide: split or the joint blend, by the break-even J − 1 > (P + 1)q/β from the fitted moments (Finding 63). */
+  function lRenderBreakEven(f) {
+    const be = LY.breakEven(f), t = LY.breakEvenMoments(lExact.layers.Lam, lExact.layers.S, lWorld.w.map((r) => r.reduce((s, x) => s + x, 0)), lWorld.J, lWorld.T);
+    const js = (x) => (Number.isFinite(x) ? Math.ceil(x).toString() : '∞'), fl = (b, x) => (b.floor > 0 ? `${(100 * x / b.floor).toFixed(0)}%` : '–');
+    const near = be.margin > 0.5 && be.margin < 2;
+    const verdict = !Number.isFinite(be.Jstar)
+      ? '<b>One z per layer (split)</b>: the fitted moments show no coupling between the layers, so split is already the best blend'
+      : `<b>${be.choice === 'matrix' ? 'Joint blend of the layers (matrix Z)' : 'One z per layer (split)'}</b>: ${be.J} cohorts ${be.choice === 'matrix' ? 'exceed' : 'fall short of'} the break-even of ${js(be.Jstar)}${near ? '. Close to it, though: there the two are about even on average (on the Wisconsin property fund's layers the joint blend was ahead in 92% of refits, but tied in the mean)' : ''}`;
+    $('l-be').innerHTML = `<p class="sub" style="margin:0 0 6px"><b>Split or the joint blend?</b> With the true moments the joint blend always wins, but it must estimate the layers' whole covariance, and that price falls only like (P + 1)/J. Split pays less for its fit but keeps a bias β that no number of cohorts removes, because layer slices of the same claims have correlated noise. So the joint blend wins once there are enough cohorts: J − 1 &gt; (P + 1)q/β, with q = (S̄a)ᵀG⁻¹(S̄a) and everything computed from this data set's fitted moments (Λ̂ = B − Ŝ, projected to a valid covariance).</p>
+      <div class="tablewrap"><table><thead><tr><th></th><th>From the data (fitted)</th><th>Truth <span class="sub">(for comparison)</span></th></tr></thead><tbody>
+      <tr><td>Split's bias β, % of the joint blend's floor</td><td>${fl(be, be.beta)}</td><td>${fl(t, t.beta)}</td></tr>
+      <tr><td>Joint blend's first-order price at J = ${be.J}</td><td>${fl(be, be.price)}</td><td>${fl(t, t.price)}</td></tr>
+      <tr><td>Break-even J* = 1 + (P + 1)q/β</td><td>${js(be.Jstar)}</td><td>${js(t.Jstar)}</td></tr></tbody></table></div>
+      <p class="sub" style="margin:6px 0 0">Recommendation: ${verdict}. <span class="badge proved">proved</span> The expected price (${lean(LY.LEAN.price)}: second moments of sample covariances, no distribution; the fourth-cumulant part is left out) and split's positive bias (${lean(LY.LEAN.excess)}). <span class="badge open">not proved yet</span> The rule itself is first order and conservative: split also pays to fit its diagonals, and in simulations the joint blend already wins at about half of J*. Fitted J* is noisy with few cohorts (press Draw to see it move), and unequal volumes are outside the proof (J − 1 stands in for an effective count). Accuracy above shows how the two actually compare in this world.</p>`;
   }
 
   function lRenderFloor() {
