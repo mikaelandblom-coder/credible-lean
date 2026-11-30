@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S98, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S99, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S99 | `runs/lgpif-glm-years.js`, `runs/two-level-exact.js` | Why CV shrinks the LGPIF GLM more than Copas: the effects move between years (Q = 137 on 44 df, all in the entity-type block: the base type's pure premium 14–687 per $M); the year-aware γ_Q = 1 − Q/((T − 1)χ²) (0.36–0.75) gives deviance 100.2 alone, 98.9 with split credibility (CV 99.8 / 98.4, sandwich 101.1); Finding 55: tariff-then-experience is the joint BLUP, Copas' γ its moment estimator, checked exactly |
 | S98 | `runs/lgpif-glm-shrink.js` | A fair GLM on LGPIF: the covariate part shrunk by γ = (χ² − k)/χ² (Copas; entity-clustered sandwich γ 0.86, model-based 0.47) or by inner cross-validation (γ 0.10–0.40); CV-shrunk GLM × split credibility reaches deviance 98.4, as good as experience credibility alone (98.2) but ranking worse (Gini 19 vs 23); per-coefficient z hurts; no detectable year shock shared within entity type or county (ρ ≤ 0.01), so no correlated-cohort column |
 | S97 | `runs/lgpif-glm.js` | Credibility against a Tweedie GLM with covariates on LGPIF (leave one year out): the GLM is no better than the pool held out (Poisson deviance 101.9, Gini 11), credibility on its relativities helps most per layer (split: deviance −1.4 ± 0.65, Gini +4.6 ± 2.6 against the GLM), experience credibility without covariates is best (deviance 98.2, Gini 23); MSE separates nothing; MAE rewards under-pricing on zero-heavy data (pool × 0 has MAE 72) |
 | S96 | `runs/group-crossfit.js` | Grouping by a cut of the sorted estimates, chosen on held-out years: loses to one group in 56 of 72 worlds (many candidate cuts: the minimum score is nearly always a split); one group against the whole procedure halves the loss but wins only with clusters ≥ 3τ apart; no app step |
@@ -1488,4 +1489,25 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     layer. General target: γ CV and the credibility z are both "trust in a fitted spread"; S98 does not show which
     order of shrinking (tariff first, experience second) is optimal, a question for the `K` framework (a two-level
     blend: covariate effects as one random level, the entity as the next).
+
+- S99. *[exact + numerical]* **Year-to-year spread of the tariff, and the two-level blend** (PLAN root issue (c) step 6;
+    owner, 2026-11-30). **Exact** (`runs/two-level-exact.js`, Finding 55): in 200 random worlds the joint BLUP of
+    entity mean = tariff + entity level equals ridge GLS in credibility weights followed by Bühlmann's `z_j` (max
+    difference 3e−15); under Zellner's prior the ridge is γ·GLS; `E χ² = k(1 + g)` (Copas' γ is the moment
+    estimator); a tariff fitted in volume weights costs 0.6% (median) to 4.8% (max) of MSE. **LGPIF**
+    (`runs/lgpif-glm-years.js`): per-year Tweedie fits (11 covariates; the no-claim credit is 0 for everyone in
+    2006–2007, so it is left out of the per-year fits) with per-year sandwich SEs. The entity-type slopes jump
+    together (≈ 3 in 2006 and 2008, ≈ 0 in 2010): the base type Misc's pure premium is 44 / 151 / 14 / 126 / 687 per
+    $M. Heterogeneity `Q` 136.7 on 44 df (types 71.9 on 20, the rest 33.2 on 24, p ≈ 0.1): the effects that a new
+    year sees are not the pooled ones, which is why S98's sandwich γ (0.86) shrank far too little. Year-aware factor
+    `γ_Q = (1 − Q/((T − 1)χ²))⁺`: 0.55 on all years, 0.36–0.75 per fold (CV 0.10–0.40); per block types 0.00, rest
+    0.37. A cross-year moment estimator (mean of `δ̂_tᵀMδ̂_s`, t ≠ s) gave γ > 1 with five years (the shared jumps of
+    2006 and 2008 look like signal), so it is not used. **Held out** (pool = 100, Δ to the unshrunk GLM): γ_Q
+    deviance 100.2 (−1.71 ± 0.72), × split 98.9 (−3.05 ± 1.17), Gini 18.7 ± 6.4; γ CV 99.8 / 98.4; per-block γ_Q
+    100.9 alone (Gini 1.2: with the types switched off, the rest ranks little) and 99.0 × split. **Consequence.**
+    A closed-form γ from per-year refits gets most of the way from Copas' sandwich γ to cross-validation, without
+    refitting on held-out years; the remaining gap to CV is within 1 SE. Caveat: Q over a block of type dummies
+    depends on which type is the base (the intercept is outside the block); a sum-to-zero coding would remove that.
+    For practice: before experience rating on top of a tariff, refit the tariff per year; if `Q` is well above
+    `(T − 1)k`, shrink its relativities by `γ_Q`.
 

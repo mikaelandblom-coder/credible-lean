@@ -1890,4 +1890,11 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   truncation as an F test). Used: Copas / van Houwelingen with a clustered sandwich χ² (distribution-free) and with
   the model χ², and γ by inner cross-validation. Not seen: a credibility treatment of the order "tariff shrink, then
   experience blend" as one two-level `K`.
+- *Added for S99 / Finding 55 (from memory, not fetched).* Zellner (1986), the g-prior `Γ = g(XᵀX)⁻¹`, in *Bayesian
+  Inference and Decision Techniques* (eds. Goel & Zellner): the posterior mean is `g/(1 + g)` times least squares.
+  George & Foster (2000), *Calibration and empirical Bayes variable selection*, Biometrika 87(4), 731–747: `g` by
+  empirical Bayes. DerSimonian & Laird (1986), Control. Clin. Trials 7, 177–188: the heterogeneity statistic `Q`
+  and the moment estimator `(Q − df)/…` of a between-study variance, here with years as the studies. Copas (1986,
+  above): shrinkage when the future differs from the past, the case `γ_Q` covers. B&G (2005) ch. 8: Hachemeister's
+  collective regression estimated with the credibility weights, the `Γ⁻¹ = 0` case of Finding 55 (A).
 

@@ -132,6 +132,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] Finding 52 (2026-11-29): claim-size layers, a paragraph near frequency × severity: matrix blend over layers beats split and unsplit; no order between those (Robbin 2017); cite Result `res:layers`.
 - [ ] Finding 54 (2026-11-30): same paragraph: the check is the correlation of band counts within a cohort, not their dispersion (Lindskog & McNeil's common shocks are what breaks it).
+- [ ] Finding 55 (2026-11-30): credibility on top of a tariff GLM: the joint BLUP is tariff (credibility weights, shrunk by γ) then experience; Copas' γ is the moment estimator; tariff cells sharing year shocks need γ_Q from per-year fits. With the LGPIF benchmark (S97–S99: an unshrunk GLM is worse than the pool held out) as the real-data example.
 - [ ] Finding 53 (2026-11-30): with Finding 52's paragraph: blend per size band (frequency, mean size), not per layer; bands are uncorrelated iff counts are equidispersed (`res:bandCov`).
 - (Cleared 2026-11-29: Finding 51.)
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)

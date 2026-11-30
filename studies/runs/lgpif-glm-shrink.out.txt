@@ -15,7 +15,7 @@ S98. LGPIF, Tweedie GLM (p̂ = 1.74) shrunk; all five years:
     NoClaimCredit   -0.579   0.288   0.381  0.568
 
 held out (leave one year out), 5591 entity-years; per fold: 2006: p̂ 1.72, γ sandwich 0.84, model 0.16, CV 0.10; 2007: p̂ 1.74, γ sandwich 0.83, model 0.43, CV 0.35; 2008: p̂ 1.74, γ sandwich 0.78, model 0.46, CV 0.30; 2009: p̂ 1.74, γ sandwich 0.82, model 0.35, CV 0.20; 2010: p̂ 1.7, γ sandwich 0.91, model 0.77, CV 0.40
-coverage-weighted, pool = 100; Δ = paired difference to the unshrunk GLM rebalanced (S97's base), % of pool ± entity-clustered SE;
+coverage-weighted, pool = 100; Δ = paired difference to GLM rebal, % of pool ± entity-clustered SE;
 Gini ×100 within year (coverage as base), mean of five ± entity bootstrap SE
 method                        MSE    MAE Pois dev      ΔPois dev pred/act          Gini         ΔGini
 pool                        100.0  100.0    100.0   -1.95 ± 1.91    0.998     0.0 ± 0.0   -11.3 ± 4.2

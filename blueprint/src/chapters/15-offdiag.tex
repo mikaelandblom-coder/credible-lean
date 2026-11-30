@@ -144,6 +144,19 @@ form of $V^{-1}$ when the number of random effects is small.
   $d^{*T}y = \ell^TV^{-1}y - \ell^TV^{-1}X(X^TV^{-1}X)^{-1}X^TV^{-1}y$, the same.
 \end{proof}
 
+\begin{remark}[Finding 55: tariff first, then experience]\label{rem:tariffThenExperience}
+  Take entity means $y_j = \mu + x_j^T\delta + U_j + \varepsilon_j$ with random covariate effects
+  $\delta \sim (0, \Gamma)$, entity levels $U_j \sim (0, \tau^2)$ and noise $\varepsilon_j \sim (0, \sigma^2/w_j)$.
+  Henderson's equations with the entity block absorbed give the joint BLUP of $\mu + x_j^T\delta + U_j$
+  in two steps: a ridge GLS tariff in the credibility weights $1/(\tau^2 + \sigma^2/w_j)$, then Bühlmann's
+  $z_j$ toward that tariff. Under Zellner's prior $\Gamma = g(X^TMX)^{-1}$ the ridge step is the GLS slope
+  times $\gamma = g/(1+g)$, and $E[\hat\delta^TX^TMX\hat\delta] = k(1+g)$ makes Copas'
+  $\hat\gamma = 1 - k/\chi^2$ the moment estimator. When a tariff cell shares year shocks, $\chi^2$ must be
+  read against the year-to-year spread $Q$ of per-year fits: $\hat\gamma_Q = 1 - Q/((T-1)\chi^2)$
+  (Wisconsin data: $Q = 137$ on 44 degrees of freedom). Checked exactly in \texttt{runs/two-level-exact.js};
+  not yet formalized.
+\end{remark}
+
 \section{Damping}
 
 \begin{definition}[Damped matrix]\label{def:shrinkOffDiag}

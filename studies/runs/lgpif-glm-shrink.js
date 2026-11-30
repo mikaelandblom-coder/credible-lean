@@ -62,6 +62,41 @@ function fold(train) {
   return { g, V, gs, gm, gcv, zc, out, S93: fits(train, Sclaims) };
 }
 
+// Scores of held-out records {j, h, v, y, pred}: MSE, MAE, Poisson deviance (pool = 100), paired Δ to `base`, pred/act,
+// Gini within year, pred/act by quintile for `qnames`. Reused by lgpif-glm-years.js.
+function report(recs, names, base, qnames) {
+  const LOSS = { se: (p, y) => (p - y) ** 2, ae: (p, y) => Math.abs(p - y), pd: pdev };
+  const errF = (n, k, rs = recs) => sum(rs.map((r) => r.v * LOSS[k](r.pred[n], r.y)));
+  const pool = Object.fromEntries(Object.keys(LOSS).map((k) => [k, errF('pool', k)])), actual = sum(recs.map((r) => r.v * r.y));
+  const ents = [...new Set(recs.map((r) => r.j))], BASE = base;
+  const sd = (a) => { const m = sum(a) / a.length; return Math.sqrt(sum(a.map((x) => (x - m) ** 2)) / (a.length - 1)); };
+  const paired = (n, k) => { const d = new Map(); recs.forEach((r) => d.set(r.j, (d.get(r.j) || 0) + r.v * (LOSS[k](r.pred[n], r.y) - LOSS[k](r.pred[BASE], r.y))));
+    const a = ents.map((j) => d.get(j)); return `${(sum(a) / pool[k] * 100).toFixed(2)} ± ${(Math.sqrt(a.length) * sd(a) / pool[k] * 100).toFixed(2)}`; };
+  let seed = 20261130; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const byEnt = new Map(); recs.forEach((r) => { if (!byEnt.has(r.j)) byEnt.set(r.j, []); byEnt.get(r.j).push(r); });
+  const boots = Array.from({ length: 200 }, () => ents.flatMap(() => byEnt.get(ents[Math.floor(rnd() * ents.length)])));
+  const gCov = (rs, n) => sum(YEARS.map((_, h) => gini(rs.filter((r) => r.h === h), (r) => r.pred[n], () => 1))) / T;
+  console.log(`coverage-weighted, pool = 100; Δ = paired difference to ${base}, % of pool ± entity-clustered SE;`);
+  console.log('Gini ×100 within year (coverage as base), mean of five ± entity bootstrap SE');
+  console.log('method'.padEnd(26) + 'MSE'.padStart(7) + 'MAE'.padStart(7) + 'Pois dev'.padStart(9) + 'ΔPois dev'.padStart(15) + 'pred/act'.padStart(9) + 'Gini'.padStart(14) + 'ΔGini'.padStart(14));
+  for (const n of names) {
+    const gc = gCov(recs, n);
+    console.log(n.padEnd(26) + ['se', 'ae', 'pd'].map((k) => (errF(n, k) / pool[k] * 100).toFixed(1).padStart(k === 'pd' ? 9 : 7)).join('') +
+      (n === BASE ? '' : paired(n, 'pd')).padStart(15) + (sum(recs.map((r) => r.v * r.pred[n])) / actual).toFixed(3).padStart(9) +
+      `${(gc * 100).toFixed(1)} ± ${(sd(boots.map((b) => gCov(b, n))) * 100).toFixed(1)}`.padStart(14) +
+      (n === BASE ? '' : `${((gc - gCov(recs, BASE)) * 100).toFixed(1)} ± ${(sd(boots.map((b) => gCov(b, n) - gCov(b, BASE))) * 100).toFixed(1)}`).padStart(14));
+  }
+  console.log('\npredicted / actual by quintile of the method\'s prediction (coverage-weighted; Q1 = lowest):');
+  for (const n of qnames) {
+    const a = [...recs].sort((x, y) => x.pred[n] - y.pred[n]), V = sum(a.map((r) => r.v)); let c = 0; const q = Array.from({ length: 5 }, () => ({ p: 0, y: 0 }));
+    for (const r of a) { const b = Math.min(4, Math.floor(5 * (c + r.v / 2) / V)); c += r.v; q[b].p += r.v * r.pred[n]; q[b].y += r.v * r.y; }
+    console.log('  ' + n.padEnd(24) + q.map((x) => (x.p / x.y).toFixed(2)).join(' / '));
+  }
+}
+
+module.exports = { rowsOf, covB, gammaOf, shrunk, pdev, gammaCV, report };
+if (require.main !== module) return; // CommonJS: a top-level return ends the module when required
+
 // ---- full data: shrinkage factors
 {
   const F = fold(ALLY), f3 = (x) => x.toFixed(3);
@@ -83,33 +118,7 @@ for (let h = 0; h < T; h++) {
     recs.push({ j, h, v: w[j][h], y: pp(j, h), pred }); });
 }
 console.log(`\nheld out (leave one year out), ${recs.length} entity-years; per fold: ${log.join('; ')}`);
-const LOSS = { se: (p, y) => (p - y) ** 2, ae: (p, y) => Math.abs(p - y), pd: pdev };
-const errF = (n, k, rs = recs) => sum(rs.map((r) => r.v * LOSS[k](r.pred[n], r.y)));
-const pool = Object.fromEntries(Object.keys(LOSS).map((k) => [k, errF('pool', k)])), actual = sum(recs.map((r) => r.v * r.y));
-const ents = [...new Set(recs.map((r) => r.j))], BASE = 'GLM rebal';
-const sd = (a) => { const m = sum(a) / a.length; return Math.sqrt(sum(a.map((x) => (x - m) ** 2)) / (a.length - 1)); };
-const paired = (n, k) => { const d = new Map(); recs.forEach((r) => d.set(r.j, (d.get(r.j) || 0) + r.v * (LOSS[k](r.pred[n], r.y) - LOSS[k](r.pred[BASE], r.y))));
-  const a = ents.map((j) => d.get(j)); return `${(sum(a) / pool[k] * 100).toFixed(2)} ± ${(Math.sqrt(a.length) * sd(a) / pool[k] * 100).toFixed(2)}`; };
-let seed = 20261130; const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-const byEnt = new Map(); recs.forEach((r) => { if (!byEnt.has(r.j)) byEnt.set(r.j, []); byEnt.get(r.j).push(r); });
-const boots = Array.from({ length: 200 }, () => ents.flatMap(() => byEnt.get(ents[Math.floor(rnd() * ents.length)])));
-const gCov = (rs, n) => sum(YEARS.map((_, h) => gini(rs.filter((r) => r.h === h), (r) => r.pred[n], () => 1))) / T;
-console.log('coverage-weighted, pool = 100; Δ = paired difference to the unshrunk GLM rebalanced (S97\'s base), % of pool ± entity-clustered SE;');
-console.log('Gini ×100 within year (coverage as base), mean of five ± entity bootstrap SE');
-console.log('method'.padEnd(26) + 'MSE'.padStart(7) + 'MAE'.padStart(7) + 'Pois dev'.padStart(9) + 'ΔPois dev'.padStart(15) + 'pred/act'.padStart(9) + 'Gini'.padStart(14) + 'ΔGini'.padStart(14));
-for (const n of names) {
-  const gc = gCov(recs, n);
-  console.log(n.padEnd(26) + ['se', 'ae', 'pd'].map((k) => (errF(n, k) / pool[k] * 100).toFixed(1).padStart(k === 'pd' ? 9 : 7)).join('') +
-    (n === BASE ? '' : paired(n, 'pd')).padStart(15) + (sum(recs.map((r) => r.v * r.pred[n])) / actual).toFixed(3).padStart(9) +
-    `${(gc * 100).toFixed(1)} ± ${(sd(boots.map((b) => gCov(b, n))) * 100).toFixed(1)}`.padStart(14) +
-    (n === BASE ? '' : `${((gc - gCov(recs, BASE)) * 100).toFixed(1)} ± ${(sd(boots.map((b) => gCov(b, n) - gCov(b, BASE))) * 100).toFixed(1)}`).padStart(14));
-}
-console.log('\npredicted / actual by quintile of the method\'s prediction (coverage-weighted; Q1 = lowest):');
-for (const n of ['pool', 'BS split (no GLM)', ...VARS.map((v) => `${v} rebal`), 'GLM γ CV × split']) {
-  const a = [...recs].sort((x, y) => x.pred[n] - y.pred[n]), V = sum(a.map((r) => r.v)); let c = 0; const q = Array.from({ length: 5 }, () => ({ p: 0, y: 0 }));
-  for (const r of a) { const b = Math.min(4, Math.floor(5 * (c + r.v / 2) / V)); c += r.v; q[b].p += r.v * r.pred[n]; q[b].y += r.v * r.y; }
-  console.log('  ' + n.padEnd(24) + q.map((x) => (x.p / x.y).toFixed(2)).join(' / '));
-}
+report(recs, names, 'GLM rebal', ['pool', 'BS split (no GLM)', ...VARS.map((v) => `${v} rebal`), 'GLM γ CV × split']);
 
 // ---- item 5: shared year shocks. GLM (all years) residual relativities e = loss/(w·μ̂·R̄) − 1, R̄ the collective. For a
 // grouping, C_same = Σ ω e_jt e_kt over pairs j ≠ k in one group and the same year, C_diff the same over different

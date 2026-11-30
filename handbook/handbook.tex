@@ -2059,6 +2059,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerMoments.covariance_csum_disjoint}
   \item[{54. Only shocks shared by the bands correlate them.}] With a claim stream per band, $\operatorname{cov} = \operatorname{cov}(N_a, N_b)E g_aE g_b$; overdispersion within a band does not matter (Wisconsin: counts 2--3$\times$ Poisson, band correlation $0.02$).
   \lean{Credibility.LayerMoments.covariance_csum_streams}
+  \item[{55. Tariff first, then experience, is the joint BLUP.}] Fit the tariff in credibility weights $1/(\tau^2 + \sigma^2/w_j)$, shrink its covariate part by $\gamma = 1 - k/\chi^2$ (Copas; exact moment estimator under Zellner's prior), then blend each entity toward its tariff with $z_j$; if a tariff cell shares year shocks use $\gamma_Q = 1 - Q/((T-1)\chi^2)$ from per-year fits (Wisconsin: $Q = 137$ on 44 df). Rests on Henderson's equations; not yet formalized.
+  \lean{Matrix.hendersonMME}
 \end{description}
 
 \end{document}

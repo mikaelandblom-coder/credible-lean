@@ -991,4 +991,31 @@ Gaps, extra hypotheses and new results found while formalizing.
    (S93: 0.019 / −0.004 / −0.005). With uncorrelated noise and levels, the best blend is one Bühlmann `z` per band
    (`bestZ_diagonal`).
 
+55. **Tariff first, then experience, is the joint BLUP; Copas' shrinkage is its moment estimator; a tariff cell
+   that shares year shocks needs the year-to-year spread (combination of known pieces, new here: the last part;
+   checked exactly in `runs/two-level-exact.js`, proof planned in the lean environment as a corollary of
+   `Matrix.hendersonMME`).** From S97–S99 (owner, 2026-11-30: is "shrink the tariff, then blend the experience"
+   what the joint BLUP does?). Entity means `y_j = μ + x_jᵀδ + U_j + ε_j` with covariate effects `δ ~ (0, Γ)`,
+   entity levels `U_j ~ (0, τ²)`, noise `ε_j ~ (0, σ²/w_j)`, uncorrelated, `μ` unknown; target `μ + x_jᵀδ + U_j`;
+   only moments. (A) The BLUP is: fit the tariff by ridge GLS in the *credibility* weights `1/(τ² + σ²/w_j) =
+   z_j/τ²` with penalty `δᵀΓ⁻¹δ`, then blend each entity toward its own tariff with Bühlmann's `z_j` (Henderson's
+   equations with the entity block absorbed; Hachemeister's collective in B&G ch. 8 is the `Γ⁻¹ = 0` case). So
+   the order is the BLUP's; what can go wrong is the weights: a tariff fitted in volume weights then blended the
+   same way costs 0.6% of MSE at the median and 4.8% at most in 200 random worlds (large `τ²w_j`). (B) Under
+   Zellner's g-prior `Γ = g·A⁻¹`, `A = XᵀMX` (the GLS information off the intercept), the ridge step is the plain
+   GLS slope times `γ = g/(1 + g)`: one factor for the whole tariff. (C) `E[δ̂ᵀAδ̂] = k(1 + g)` for the plain GLS
+   slope (`k` covariates), so the moment estimator is `ĝ = χ²/k − 1` and `γ̂ = (1 − k/χ²)⁺`: Copas' (1983) and
+   van Houwelingen & le Cessie's (1990) heuristic, here exact in expectation for `g` (George & Foster 2000 estimate
+   `g` by empirical Bayes in the same way). It needs `Cov δ̂` for the year to be priced. (D) If the entities of a
+   tariff cell share a year shock (`η_{c,t}` with covariance `Ω` per cell, independent across years), the pooled
+   slope over `T` years carries `Ω/T` that does not fall with the number of entities, and an entity-clustered
+   sandwich misses it (it sees no covariance between entities). Refitting per year: with equal per-year designs
+   `E[Q] = (T − 1)·tr(V_t⁻¹(V_t + Ω))` for `Q = Σ_t (δ̂_t − δ̄)ᵀV_t⁻¹(δ̂_t − δ̄)`, and `E χ²` (pooled metric) is the
+   signal plus `E[Q]/(T − 1)`, so `γ_Q = (1 − Q/((T − 1)χ²))⁺`: Bühlmann's `z = 1 − 1/F` with the coefficient vector
+   as the level and the years as observations. On LGPIF (S99) `Q = 137` on 44 df (types 72 on 20, the rest 33 on
+   24): the cell-level year shocks that S98 found negligible for single entities (`ρ ≤ 0.01`) dominate at the
+   level of a cell of a hundred entities. Counterexample to using the sandwich `γ`: S98's `γ = 0.86` against a
+   held-out optimum near 0.3. The year-to-year spread is the thesis' correlated noise one level up (Finding 49's
+   `c̄` for a cell mean).
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.
