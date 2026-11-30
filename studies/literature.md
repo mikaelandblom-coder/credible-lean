@@ -1917,4 +1917,10 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   and the moment estimator `(Q − df)/…` of a between-study variance, here with years as the studies. Copas (1986,
   above): shrinkage when the future differs from the past, the case `γ_Q` covers. B&G (2005) ch. 8: Hachemeister's
   collective regression estimated with the credibility weights, the `Γ⁻¹ = 0` case of Finding 55 (A).
-
+- *Added for S103 / Finding 60 (searched 2026-11-30).* Shao (1993), *Linear model selection by cross-validation*,
+  JASA 88, 486–494, and Shao (1997, Statistica Sinica 7): leave-one-out CV is inconsistent between nearly equal
+  models; the usual explanation is that the held-out noise in the loss difference is of the same order as the
+  true difference. Arlot & Celisse (2010, Statistics Surveys; arXiv 0907.4728) survey it. Forecast comparison:
+  small-sample size and power of Diebold–Mariano (Harvey, Leybourne & Newbold 1997; Coroneo & Iacone 2020,
+  J. Appl. Econometrics). Not seen: the bound of one year's effect size by √(M̄W/(cσ²)) for credibility fits, the
+  first-order-noise against second-order-signal argument made explicit (Finding 60).

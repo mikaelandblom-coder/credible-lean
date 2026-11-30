@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S100, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S103, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S103 | `runs/holdout-power.js`, `app/holdout.js` | Held-out years rarely choose the fit: with 3–17 held-out years the paired test picks a fit that is truly 14–48% better in 1–15% of draws (Regions, Table, Layers, Trend lines); one year's effect size is 0.06–0.43 of the bound √(M̄W/(cσ²)) (Finding 60); 80% power would take 37 to over 2000 years |
 | S102 | `runs/zero-corr-unequal.py`, `runs/zero-corr-unequal.js` | Finding 57's 1/(JT − 1) does not survive unequal volumes: the first-order price of the pooled ρ̂ at ρ = 0 grows to ≈ 3, 9, 15 × BS/(JT − 1) at volume ratios 10, 100, 1000 (MC: 1.6 ± 0.1 points, 0.09 of BS, at J = 20, T = 5, three cohorts ×100); it stays ≤ 0.2 of BS up to ratio 1000 and ≤ 0.55 in MC anywhere; the app's clipped ρ̂ costs 0.0 ± 0.1 there |
 | S101 | `runs/zero-corr-price.js` | At ρ = 0 corrBS no longer loses to BS: S50's 10 points (app, T = 5) were the old own-data Wⱼ, not ρ̂ (forcing ρ̂ = 0 moves them ≤ 1.3); with the current Wⱼ corrBS is 0.5–2 points better in all 8 worlds, the pooled ρ̂ alone costs ≤ 0.4 (Finding 57) |
 | S100 | `runs/fh-tau.js`, `app/engine.js` | The Fay–Herriot moment τ̂² (precision-weighted, correlations included) against eq. (39) in corrBS and the BLUP: better in the thesis regime (z ≥ 0.6: 19 of 24 worlds, −1 to −5.5 points of the floor) and with a σⱼ spread at equal-ish volumes (−8 to −16), worse at app volume with a wide volume spread (+2 to +8: τ̂² 1.2–1.6× too high); no uniform winner, eq. (39) stays the default, FH is `opts.tau = 'fh'` |
@@ -1641,4 +1642,15 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     small and whose exposure weight is large; BS's τ̂² barely moves a z near 1. The app's fit (ρ̂ clipped at 0) costs
     0.0 ± 0.1 in those worlds (`zero-corr-unequal.js`): the clip removes it.
   *General:* refuted in general: Finding 57's 1/(JT − 1) holds for equal volumes only (Finding 58); a closed form of the unequal-volume price is open.
-
+- S103. *[derived + numerical]* **Held-out years rarely choose between two credibility fits.** (App restructure,
+    2026-11-30: the Decide tool `app/holdout.js` compares two fits on held-out years; how often does it decide?)
+    Rolling origin, one year ahead, burn-in 3 years (2 for Layers), paired test (DM–HLN at horizon 1), 400 draws
+    per case, the app's worlds. The test picks the truly better fit in: Regions BLUP vs BS 1% (BLUP 1.6% better),
+    ρ = 0.5 3% (19.8% better), BLUP vs own means 10% (48% better), T = 20 15% (42%), thesis volume 4% (14%); Table
+    crossed vs thesis 4% (15%); Layers split vs unsplit 10% (18%, 3 held-out years); Trend lines joint vs shocks
+    ignored at T = 10, ρ = 0.5 6% (23%). Wrong calls ≤ 1%. Per-year effect size 0.06–0.46; 80% power would need
+    ≈ 37 (Layers) to 2300 (BLUP vs BS) held-out years. The bound of Finding 60, √(M̄/(cσ²/W)), holds at every origin
+    (measured δ at most 0.43 of it) but is loose: it allows 1–11 years. For practice: the history does not choose
+    the fit; the recommended fit is the default, and the Decide tool says so.
+  *General:* partly: Finding 60 bounds one year's effect size for every distribution (derived, Lean open; the mean
+    is `CrossFit.integral_heldOutScore_sub`); the measured sizes are a ranking in the worlds visited.

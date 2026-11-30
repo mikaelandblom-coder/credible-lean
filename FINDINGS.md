@@ -1078,4 +1078,20 @@ Gaps, extra hypotheses and new results found while formalizing.
    policy share its volume); logged, not chased. Not covered: the plug-in blends' MSE, and the PSD projection,
    which gives up unbiasedness (De Vylder 1981: no unbiased estimator is PSD in every sample).
 
+60. **Held-out years rarely choose between two credibility fits (derived; Lean open).** On one held-out year
+   with volumes `wⱼ`, `W = Σⱼ wⱼ`, two fits `A` and `B` fitted on the earlier years, true level MSEs `M_A`, `M_B`
+   (volume-weighted) and the year's noise independent of the past with covariance `⪰ c·diag(σ²/wⱼ)` (`σ²` the
+   smallest noise variance per unit volume, `c = 1 − ρ` with a year shock), the score difference `d` has
+   `E d = M_A − M_B` (`CrossFit.integral_heldOutScore_sub`), `Var d ≥ 4c(σ²/W)·E D²` with
+   `D² = Σⱼ wⱼ(p_A − p_B)²/W` (the year's noise, given the past), and `|M_A − M_B| ≤ √(E D²)·√(2(M_A + M_B))`
+   (Cauchy–Schwarz). So one year's effect size is at most `√(M̄ / (cσ²/W))`, `M̄ = (M_A + M_B)/2`, for every
+   distribution, and a paired test needs at least about `7.84·cσ²/(W M̄)` held-out years for 80% power at 5%.
+   Why: two good fits differ in MSE only at second order in their distance `D`, while the held-out year's
+   noise moves the score at first order (Shao's 1993 mechanism for cross-validation). The bound is loose
+   (equality needs one fit to be exact): in the app's worlds (S103) measured effect sizes are 0.06–0.43 of it,
+   the test picks a fit that is truly 14–48% better in 1–15% of draws with 3–17 held-out years, and 80% power
+   would take 37 to over 2000 years. For practice: a portfolio's own history does not choose the fit; take
+   the one the theory recommends and use held-out scores only for big, structural choices. Lean target:
+   `CrossFit`, the variance and Cauchy–Schwarz steps for a fixed held-out year.
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

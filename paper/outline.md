@@ -131,6 +131,9 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- [ ] (2026-11-30) Choosing a fit: Finding 60 and S103, held-out years rarely decide between two good fits
+  (effect size ≤ √(M̄W/(cσ²)) per year); the app's Decide tool shows it in every yearly world. A sentence where the
+  paper discusses choosing by held-out scores, citing \study{103}.
 - [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
   52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
   bullets and its "state on <date>" line.

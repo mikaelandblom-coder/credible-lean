@@ -1,0 +1,41 @@
+Held-out power, 400 draws per case. Burn-in 3 years (2 for Layers). Entries per case:
+  truth: mean over origins of the true MSE gap (M_A − M_B)/M_B; test: share of draws picking A / B / none;
+  δ: per-year effect size E d / sd d (median over origins); bound: √(M̄/(cσ²/W)) at the same origin;
+  max δ/bound over origins (must be ≤ 1 up to Monte Carlo error); years for 80% power ≈ 7.84/δ², and the bound's minimum.
+
+Regions, default (J 8, T 10): A = blup, B = bs, 7 held-out years
+  truth: A − B -1.6% of B's MSE (truly better: A); test picks A 1%, B 0%, none 99%
+  δ -0.059, bound 1.104, max δ/bound 0.12; years for 80% power ≈ 2286, at least 7
+
+Regions, default, BLUP vs own means: A = blup, B = own, 7 held-out years
+  truth: A − B -48.1% of B's MSE (truly better: A); test picks A 10%, B 0%, none 90%
+  δ -0.333, bound 1.067, max δ/bound 0.40; years for 80% power ≈ 71, at least 7
+
+Regions, ρ 0.5, BLUP vs BS: A = blup, B = bs, 7 held-out years
+  truth: A − B -19.8% of B's MSE (truly better: A); test picks A 3%, B 1%, none 96%
+  δ -0.131, bound 1.313, max δ/bound 0.17; years for 80% power ≈ 459, at least 5
+
+Regions, T 20, BLUP vs own means: A = blup, B = own, 17 held-out years
+  truth: A − B -41.8% of B's MSE (truly better: A); test picks A 15%, B 0%, none 85%
+  δ -0.210, bound 0.868, max δ/bound 0.43; years for 80% power ≈ 178, at least 11
+
+Regions, thesis volume 4400, BLUP vs own: A = blup, B = own, 7 held-out years
+  truth: A − B -14.2% of B's MSE (truly better: A); test picks A 4%, B 0%, none 96%
+  δ -0.142, bound 1.171, max δ/bound 0.19; years for 80% power ≈ 388, at least 6
+
+Table 4×3, crossed vs thesis fit: A = crossed, B = thesis, 7 held-out years
+  truth: A − B -14.7% of B's MSE (truly better: A); test picks A 4%, B 0%, none 96%
+  δ -0.138, bound 0.985, max δ/bound 0.18; years for 80% power ≈ 414, at least 9
+
+Layers, split vs unsplit (T 5): A = split, B = unsplit, 3 held-out years
+  truth: A − B -17.8% of B's MSE (truly better: A); test picks A 10%, B 1%, none 89%
+  δ -0.458 (no bound: compound-Poisson noise); years for 80% power ≈ 37
+
+Trend lines, joint vs portfolio trend (T 6): A = joint, B = common, 3 held-out years
+  truth: A − B 3.8% of B's MSE (truly better: B); test picks A 1%, B 1%, none 99%
+  δ -0.301, bound 3.598, max δ/bound 0.13; years for 80% power ≈ 87, at least 1
+
+Trend lines, T 10, ρ 0.5, joint vs shocks ignored: A = joint, B = indep, 7 held-out years
+  truth: A − B -23.0% of B's MSE (truly better: A); test picks A 6%, B 0%, none 94%
+  δ -0.257, bound 6.132, max δ/bound 0.06; years for 80% power ≈ 119, at least 1
+

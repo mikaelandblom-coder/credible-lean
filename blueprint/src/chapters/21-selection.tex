@@ -65,6 +65,20 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   Subtract the two instances of Theorem~\ref{thm:heldOutScore}.
 \end{proof}
 
+\begin{remark}[Finding 60]\label{rem:heldOut_power}
+  \uses{cor:heldOutScore_sub}
+  The comparison is fair but weak. With the held-out year's noise independent of
+  the past and of covariance at least $c\,\mathrm{diag}(\sigma^2/w_j)$, the score
+  difference $d$ has variance at least $4c(\sigma^2/W)\,\mathbb E D^2$,
+  $D^2 = \sum_j w_j(\hat p_j - \hat p'_j)^2/W$, while
+  $|\mathbb E d| \le \sqrt{\mathbb E D^2}\sqrt{2(M + M')}$ by Cauchy--Schwarz. So one
+  year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ for every
+  distribution, and 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$
+  held-out years. In the app's worlds the test finds a fit that is truly
+  14--48\% better in 1--15\% of draws (\texttt{studies/runs/holdout-power.js}).
+  Not yet in Lean.
+\end{remark}
+
 \begin{corollary}[Cross-fitting]\label{cor:crossFitScore}
   \lean{Credibility.CrossFit.integral_crossFitScore}
   \leanok

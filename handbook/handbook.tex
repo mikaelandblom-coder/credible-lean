@@ -1464,6 +1464,7 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
 \use Compare two groupings by the difference of their held-out scores: the price cancels. Average over the years left out.
 \begin{caveat}
   It scores the rule fitted on the other years. The winner's score is optimistic again: $E\min \le \min E$; report it from a further fold.
+  With few years it rarely decides between two good fits: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Finding 60).
 \end{caveat}
 \lean{Credibility.CrossFit.integral_heldOutScore_sub}
 
@@ -2132,6 +2133,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Cumulants.corrPrice_of_balanced}
   \item[{59. Layer moments need one volume per cell.}] With one volume per cell, $\hat S$ and B\&G's $\hat\Lambda$ are unbiased (Result~\ref{res:layerEstimation}); with a volume per layer the cross-products have mean $(|T_j| - 2 + R^2/(v^{(p)}_jv^{(r)}_j))S_{pr}$, $R = \sum_t\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}$: two years with volumes $(1,1)$ and $(1,4)$ give $0.9\,S_{pr}$.
   \lean{Credibility.LayerEstimation.Cells.withinS_unbiased}
+  \item[{60. Held-out years rarely choose the fit.}] Scored on one held-out year, two fits' score difference has mean $M_A - M_B$ and variance at least $4c(\sigma^2/W)\,E D^2$, while $|M_A - M_B| \le \sqrt{E D^2}\sqrt{2(M_A + M_B)}$: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$, so 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$ held-out years; in the app's worlds 37 to over 2000 (S103). The mean is proved; the bound is not yet in Lean.
+  \lean{Credibility.CrossFit.integral_heldOutScore_sub}
 \end{description}
 
 \end{document}
