@@ -1369,3 +1369,20 @@ test('BS τ̂² under correlation: E τ̂² = τ² − c̄ exactly, and the engi
   assert.ok(Math.abs(m - t.Et) < 4 * se, `MC ${m} vs exact ${t.Et} (SE ${se})`);
   assert.ok(t.cbar > 0 && t.groups < 0 && t.spread < 0, 'all three channels lower τ̂² here');
 });
+
+test('BLUP against the blend (Finding 45, PlugInMix): no "none extra"; spread S from the fitted rates, safe range (1 − θ)S', () => {
+  assert.ok(!E.F.gainPrice.includes('none extra') && !E.F.blupPrice.includes('none extra'));
+  assert.ok(E.F.blupPrice.includes('rᵀQr') && /cross term .*unknown/.test(E.F.blupPrice), 'names the weight price and the unknown cross term');
+  const r = E.rng(83), { data } = E.draw(E.makeWorld({ rho: 0.6, noiseSpread: 2 }), r), sp = E.blupBlendSpread(data);
+  assert.ok(sp && sp.S > 0, 'blend and BLUP differ under correlation and a σⱼ spread');
+  const f = E.fitVC(data), wt = data.w.map((x) => x.reduce((a, b) => a + b, 0)), W = wt.reduce((a, b) => a + b, 0);
+  sp.blendRates.forEach((x, j) => close(x, f.rates[j], 1e-12, `blend rate ${j}`));
+  const fb = E.fitBLUP(data);
+  sp.blupRates.forEach((x, j) => close(x, fb.rates[j], 1e-10, `BLUP rate ${j} = fit BLUP on the same K̂`));
+  close(sp.S, wt.reduce((a, w, j) => a + w * (sp.blupRates[j] - sp.blendRates[j]) ** 2, 0) / W, 1e-12 * sp.S, 'S as the weighted mean square');
+  close(sp.safe(0), sp.S, 1e-15, 'θ = 0: the whole spread'); close(sp.safe(1), 0, 1e-15, 'θ = 1: no loss tolerated'); close(sp.safe(0.5), sp.S / 2, 1e-15);
+  assert.ok(sp.gainOnK >= -1e-12, 'on K̂ the BLUP is optimal (blupWeight_optimal)');
+  // With no correlation and equal σⱼ the BLUP is the blend (Finding 18): S smaller than with them.
+  const sp0 = E.blupBlendSpread(E.draw(E.makeWorld({}), E.rng(5)).data);
+  assert.ok(!sp0 || sp0.S < sp.S, `S without correlation ${sp0 && sp0.S} below ${sp.S}`);
+});

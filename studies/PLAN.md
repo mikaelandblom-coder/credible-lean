@@ -489,6 +489,8 @@ Finished items are in `studies/PLAN-done.md`.
   bootstrapped verdict adds nothing (regret 1.5 against held-out 1.6), and the BLUP wins unbalanced (worse in
   6 of 56, ≤ +6); so no BLUP column. Fix the formula line only: "none extra" → the weight price, cross term
   unknown.
+  *Formula line done 2026-11-30:* the BLUP row's price reads "not computed: the weight price rᵀQr of Finding 45,
+  no sign; the cross term unknown" (`F.blupPrice`, `gainPrice` docstring; Node test "BLUP against the blend").
 - [ ] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
   costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
   +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted
@@ -512,24 +514,3 @@ Finished items are in `studies/PLAN-done.md`.
   correction weight `a*` there is `bestZ` on the learner's residuals, estimable from their spread
   (Bühlmann–Straub on residuals). A possible later fit "learner + credibility". It needs cross-fitting or a
   bias term for fitting the learner on the same data (Finding 35). Not now: the app has no covariates.
-- [ ] BLUP in credibility form (2026-11-26, `notes/blup-credibility-form.md` §1–2): `μ̂ᴮᴸᵁᴾ = 1μ̂_GLS + Z r`,
-  `Z = LK⁻¹` (`τ²(τ²I + V)⁻¹` in the thesis model), residuals `r = μ̂ − 1μ̂_GLS`; the blend is row `j`
-  restricted to `z eⱼ`; path `w + θ(d* − w)` with `MSE(θ) = MSE(d*) + (1 − θ)²·price`. Lean first (targets
-  1–3 in the note, `Core.lean`: done 2026-11-26, `Core.blupWeight_dotProduct`,
-  `Core.linMse_add_smul_blupWeight_sub`). App then: show `Ẑ` (diagonal next to the blend's `ẑ`, off-diagonal as
-  "borrowed") in the card "Is correlation worth modelling?"; later a fit with `θ̂` from gain against price
-  (S57), once the best `θ` for a plug-in is stated (stated 2026-11-26, `PlugInMix.lean`:
-  `θ* = ½ + (M₀ − M₁)/(2S)`, `S` the spread of the fitted blend and BLUP; the app can show `S` and
-  the safe range `M₁ − M₀ ≤ (1 − θ)S`). Fitted `θ̂` (2026-11-26, `Target.integral_sq_plugIn_mix_proxy`,
-  `proxy_neg_div_eq`): fit on years `1..T−1`, regress year `T`'s blend error on `Δ` across cohorts,
-  clip to `[0, 1]` (`mixLoss_clip_le`); exact in mean when year-`T` noise is independent of the fit
-  (an iid year shock included), biased by `E[Δε]/EΔ²` when the shock persists across years.
-  *Ẑ shown 2026-11-27:* the card "Is correlation worth modelling?" has a table per region: blend `ẑⱼ`, BLUP own
-  `Ẑⱼⱼ` and borrowed `Σᵢ≠ⱼ Ẑⱼᵢ` on corrBS's `K̂` (badge proved, `Core.blupWeight_dotProduct`). Open: the fit with
-  `θ̂` and the readout of `S` with the safe range.
-  *Studied 2026-11-27* (S64, `studies/runs/held-out-theta.js`): no. `θ̂` costs 1–15 points against `θ = 1` under a
-  common shock (the plug-in BLUP is within 0.7 of the best fixed `θ`), pooled over years too; the price of
-  one held-out year is exactly `ΔᵀWΣWΔ/ΔᵀWΔ ≥ σ²(1 − ρ)`, 7–14× the gain available. So no `θ̂` step: keep
-  `θ = 1`, show `S` only. Lean target 1 of S64 done 2026-11-27 (`integral_wLoss_heldOutTheta`,
-  `le_heldOutPrice`); target 2 done 2026-11-27 (`Factor.HeldOut.integral_wsum_noise`). Gauge of `Z`'s rows settled 2026-11-27 (handbook `res:blup_gauge`): show the zero-sum row `d̂* − b̂` next to
-  the blend's `ẑ(eⱼ − b̂)` in the card.

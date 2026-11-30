@@ -576,6 +576,12 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       $('price-data').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:10px 0 4px"><b>The BLUP as credibility</b> (corrBS's K̂, this draw): rate = μ̂_GLS + Σᵢ Ẑⱼᵢ(μ̂ᵢ − μ̂_GLS), Ẑ = τ̂²K̂⁻¹. Own: Ẑⱼⱼ on the region's own residual, next to the blend's ẑⱼ; borrowed: Σᵢ≠ⱼ Ẑⱼᵢ, the weight on other regions' residuals (negative under positive noise correlation: a shared bad year is subtracted). <span class="badge proved">proved</span> ${lean('Core.blupWeight_dotProduct')}.</p>
         <div class="tablewrap"><table><thead><tr><th>Region</th><th>Blend ẑⱼ</th><th>BLUP own Ẑⱼⱼ</th><th>Borrowed Σᵢ≠ⱼẐⱼᵢ</th></tr></thead><tbody>` +
         ord.map((j) => `<tr><td>R${j + 1}</td><td>${vc.z[j].toFixed(3)}</td><td>${Zr[j][j].toFixed(3)}</td><td>${(sum(Zr[j]) - Zr[j][j]).toFixed(3)}</td></tr>`).join('') + '</tbody></table></div>');
+      // The spread S between the fitted blend and the BLUP, and the safe range M₁ − M₀ ≤ (1 − θ)S (PlugInMix.lean); no θ̂ (S64).
+      const sp = E.blupBlendSpread(data);
+      if (sp) {
+        const sf = (x) => pct(x / sp.floor, 1);
+        $('price-data').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:10px 0 0"><b>How far apart are blend and BLUP?</b> Their spread S, the volume-weighted mean square of the difference in rate (needs no truth): typical difference ${pct(Math.sqrt(sp.S), 2)}, S = ${sf(sp.S)} of the blend’s MSE on K̂. A step θ from the blend towards the BLUP is no worse than the blend as long as the BLUP loses at most (1 − θ)S to it: ${[0.25, 0.5, 0.75].map((t) => `θ = ${t}: ${sf(sp.safe(t))}`).join(', ')}; the full step θ = 1 tolerates no loss. On K̂ taken as the truth the BLUP gains ${sf(sp.gainOnK)}, so any step looks safe; the true M₁ − M₀ also carries the BLUP’s price, not computed (Gain against price, below). One draw gives one value of a mean square, so S is rough with few regions. The app keeps θ = 1: a θ̂ fitted on a held-out year costs more than it can gain (studies S64). <span class="badge proved">proved</span> ${lean('mixLoss_le_zero_iff')}, ${lean('integral_sq_mix')} (any distribution).</p>`);
+      }
     }
     const bsTauLine = () => {
       const t = E.bsTauBias(world), parts = [];
@@ -605,7 +611,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     const ok = g.valid >= 0.5, pr = (x) => (ok ? '≈ ' + pct(x, 1) : 'outside the law’s range');
     const rows = [
       ['corrBS over BS (model the correlation)', g.gain.corrBSoverBS, '≈ 0: one ρ̂ pooled over all pairs (S54)', 'corrBS'],
-      ['BLUP over the blend (use each region individually)', g.gain.blupOverBlend, 'none extra: the same K̂', 'BLUP'],
+      ['BLUP over the blend (use each region individually)', g.gain.blupOverBlend, `not computed: the weight price rᵀQr of Finding 45 (${lean('Core.tendsto_blupPrice', 'BlupPrice')}), no sign against the blend’s; the cross term unknown`, 'BLUP'],
       ['Region variances over one pooled σ̂²', g.gain.regionVariances, pr(g.price.regionVariances), g.verdict === 'region' ? 'region variances' : 'pooled σ̂²'],
     ];
     $('gp-data').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Gain against price</b> (this draw, data only): what each richer choice gains, exactly, if the fitted K̂ and τ̂² were the truth, against what estimating its extra parameters costs to first order. In % of the best blend’s MSE. Gains <span class="badge proved">proved</span> for a given table (${lean('Core.Estimates.mse_blend_eq_blup_add')}); the price of the variances, law (b) z(1 − z)·2/(T − 1), <span class="badge proved">proved</span> in the balanced world (equal volumes, one σ², no correlation) as an upper bound (${lean('Cumulants.ownPrice_sub_pooled_le_of_balanced')}); the exact price there is (1 − 1/J)² times it (${lean('Cumulants.ownPrice_sub_pooled_of_balanced')}), but the verdict keeps the bound: its slack offsets the law’s understatement at low z (studies S57).</p>

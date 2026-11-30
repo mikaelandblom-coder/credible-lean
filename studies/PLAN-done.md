@@ -609,3 +609,27 @@ what was built, studied and proved. Order as they stood in the plan.
   loses without structure (+9% mean, up to +20%) and wins only with clusters ≥ 3τ apart. Even the cut of the true
   order gains only in clusters (−7% mean). Grouping from the data's own estimates is parked; groups come from known
   labels (the app's "BLUP groups"). The 2-D (spatial) form inherits the same problem.
+- [x] BLUP in credibility form (2026-11-26, `notes/blup-credibility-form.md` §1–2): `μ̂ᴮᴸᵁᴾ = 1μ̂_GLS + Z r`,
+  `Z = LK⁻¹` (`τ²(τ²I + V)⁻¹` in the thesis model), residuals `r = μ̂ − 1μ̂_GLS`; the blend is row `j`
+  restricted to `z eⱼ`; path `w + θ(d* − w)` with `MSE(θ) = MSE(d*) + (1 − θ)²·price`. Lean first (targets
+  1–3 in the note, `Core.lean`: done 2026-11-26, `Core.blupWeight_dotProduct`,
+  `Core.linMse_add_smul_blupWeight_sub`). App then: show `Ẑ` (diagonal next to the blend's `ẑ`, off-diagonal as
+  "borrowed") in the card "Is correlation worth modelling?"; later a fit with `θ̂` from gain against price
+  (S57), once the best `θ` for a plug-in is stated (stated 2026-11-26, `PlugInMix.lean`:
+  `θ* = ½ + (M₀ − M₁)/(2S)`, `S` the spread of the fitted blend and BLUP; the app can show `S` and
+  the safe range `M₁ − M₀ ≤ (1 − θ)S`). Fitted `θ̂` (2026-11-26, `Target.integral_sq_plugIn_mix_proxy`,
+  `proxy_neg_div_eq`): fit on years `1..T−1`, regress year `T`'s blend error on `Δ` across cohorts,
+  clip to `[0, 1]` (`mixLoss_clip_le`); exact in mean when year-`T` noise is independent of the fit
+  (an iid year shock included), biased by `E[Δε]/EΔ²` when the shock persists across years.
+  *Ẑ shown 2026-11-27:* the card "Is correlation worth modelling?" has a table per region: blend `ẑⱼ`, BLUP own
+  `Ẑⱼⱼ` and borrowed `Σᵢ≠ⱼ Ẑⱼᵢ` on corrBS's `K̂` (badge proved, `Core.blupWeight_dotProduct`). Open: the fit with
+  `θ̂` and the readout of `S` with the safe range.
+  *Studied 2026-11-27* (S64, `studies/runs/held-out-theta.js`): no. `θ̂` costs 1–15 points against `θ = 1` under a
+  common shock (the plug-in BLUP is within 0.7 of the best fixed `θ`), pooled over years too; the price of
+  one held-out year is exactly `ΔᵀWΣWΔ/ΔᵀWΔ ≥ σ²(1 − ρ)`, 7–14× the gain available. So no `θ̂` step: keep
+  `θ = 1`, show `S` only. Lean target 1 of S64 done 2026-11-27 (`integral_wLoss_heldOutTheta`,
+  `le_heldOutPrice`); target 2 done 2026-11-27 (`Factor.HeldOut.integral_wsum_noise`). Gauge of `Z`'s rows settled 2026-11-27 (handbook `res:blup_gauge`): show the zero-sum row `d̂* − b̂` next to
+  the blend's `ẑ(eⱼ − b̂)` in the card.
+  *S readout done 2026-11-30:* below the Ẑ table, the spread `S` of the fitted blend and BLUP on corrBS's `K̂`
+  (`Engine.blupBlendSpread`, `F.blupSpread`) in % of the blend's MSE, and the safe range `(1 − θ)S` at θ = ¼, ½, ¾
+  (`mixLoss_le_zero_iff`); no θ̂ step (S64). Node test "BLUP against the blend".

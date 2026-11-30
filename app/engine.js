@@ -625,6 +625,8 @@
     blupRates: 'rateⱼ = Σᵢ d̂ᵢ μ̂ᵢ',
     vcPooled: 'σ̃ⱼ² = σ̂² for every region (pooled)',
     taperSignal: 'taper when Σ_d n_d [R²(r̄_d² + V_d) − 2R r̄_d² + r̄_d²] < Σ_d n_d [(r̄ − r̄_d)² − V_d/n_d]⁺, R = ρ̂^d, V_d = (1 − r̄_d²)²/(T − 1)',
+    blupPrice: 'weight price ≈ rᵀQr per region, r = ΔL̂ⱼ − ΔK̂ d̂*, Qr = K̂⁻¹r − (1ᵀK̂⁻¹r) b̂, against the blend\'s Δz²·gap − 2Δz(1 − z)(eⱼ − b)ᵀΔK b + (1 − z)²(ΔK b)ᵀQ(ΔK b): no sign in general (Finding 45); the cross term 2E[AB] unknown, so not computed',
+    blupSpread: 'S = Σⱼ wⱼ*(rateⱼᴮᴸᵁᴾ − rateⱼᵇ)² / w**  (same K̂);  the mix (1 − θ)·blend + θ·BLUP is no worse than the blend iff M₁ − M₀ ≤ (1 − θ)S',
     gainPrice: 'region variances when (MSE on K̂ with one pooled σ̂² − MSE on K̂) / MSE on K̂ > Σⱼ wⱼ* ẑⱼ(1 − ẑⱼ)·2/(T − 1)·MSEⱼ / Σⱼ wⱼ* MSEⱼ',
     balance: 'rateⱼ + D,  D = Σᵢ wᵢ*(μ̂ᵢ − rateᵢ)/w**, the same D for every region',
     balanceAuto: 'balance iff cost̂ = m(g_cf) − m(g_r̄) < 0 on the yearly cells:  m(g) = (G − u)ᵀL̂(G − u) + Σₛ gₛᵀD̂ₛgₛ,  Gᵢ = Σₛ gₛᵢ,  g_cf,ₛ = πₛc̄⁽ˢ⁾ (the cross-fit\'s weights),  g_r̄,ₛᵢ = cᵢwᵢₛ/wᵢ*,  c = Σⱼ uⱼ d̂⁽ʲ⁾,  D̂ₛᵢₖ = (K̂ − L̂)ᵢₖwᵢ*wₖ*/(Sᵢₖ√(wᵢₛwₖₛ)),  uⱼ = wⱼ*/w** (on one volume shape: mse(c̄) − mse(c) on K̂);  bias readout D = L̂cf − Σⱼ uⱼ rateⱼ ± 2·SD on the cells',
@@ -892,8 +894,10 @@
    *   Cumulants.ownPrice_sub_pooled_le_of_balanced; the exact balanced form is (1 − 1/J)² times it,
    *   Cumulants.ownPrice_sub_pooled_of_balanced, `opts.lawB = 'exact'`; S57 kept the bound: same mean
    *   regret, worst case 3.3 against 4.9, the slack offsetting the law's understatement at low z).
-   * Estimating one ρ is nearly free (S54), and the BLUP uses the same K̂ as the blend, so the only real
-   * trade-off is the variances: verdict 'region' when their gain exceeds their price, else 'pooled'.
+   * Estimating one ρ is nearly free (S54). The BLUP uses the same K̂ as the blend but reads its errors
+   * differently: its extra weight price has no sign (Finding 45, BlupPrice.lean, F.blupPrice) and the cross
+   * term is unknown, so it gets no verdict here (S74: the BLUP wins unbalanced). The trade-off decided is the
+   * variances: verdict 'region' when their gain exceeds their price, else 'pooled'.
    * `valid`: share of the volume in regions with ẑⱼ ≥ 0.5, where the price laws hold (S56).
    * Returns null when τ̂² = 0 (no credibility to trade).
    */
@@ -944,6 +948,25 @@
       valid: sum(f.z.map((zj, j) => (zj >= 0.5 ? wt[j] : 0))) / wall,
       verdict: gainVar > priceVar ? 'region' : 'pooled',
     };
+  }
+
+  /**
+   * The spread between the fitted blend and the plug-in BLUP on corrBS's K̂ (PlugInMix.lean): per region
+   * Δⱼ = rateⱼᴮᴸᵁᴾ − rateⱼᵇ, d̂* = blupWeight(K̂, τ̂², j); S = Σⱼ wⱼ*Δⱼ²/w**, the draw's (volume-weighted) value
+   * of the spread E(e₁ − e₀)², which needs no truth. By mixLoss_le_zero_iff the mix (1 − θ)·blend + θ·BLUP
+   * is no worse than the blend iff M₁ − M₀ ≤ (1 − θ)S: `safe(θ)` is that tolerated loss of the BLUP. No θ̂
+   * is fitted (S64: θ̂ costs 1–15 points against θ = 1). `floor` is the blend's MSE on K̂ (as in gainPrice),
+   * `gainOnK` the BLUP's gain M₀ − M₁ if K̂ were the truth. Null when τ̂² = 0.
+   */
+  function blupBlendSpread(data) {
+    const f = fitVC(data), K = f.K, t2 = f.tau2, wt = data.w.map(sum), wall = sum(wt);
+    if (!(t2 > 0)) return null;
+    const blupRates = K.map((_, j) => { const d = blupWeight(K, t2, j); return sum(d.map((di, i) => di * f.means[i])); });
+    const diff = blupRates.map((x, j) => x - f.rates[j]);
+    const S = sum(diff.map((x, j) => wt[j] * x * x)) / wall;
+    const avg = (D) => sum(D.map((d, j) => wt[j] * linMse(K, t2, j, d))) / wall;
+    const floor = avg(f.z.map((zj, j) => blendWeight(zj, f.b, j))), blup = avg(K.map((_, j) => blupWeight(K, t2, j)));
+    return { blendRates: f.rates, blupRates, diff, S, floor, gainOnK: floor - blup, safe: (theta) => (1 - theta) * S };
   }
 
   /**
@@ -2484,7 +2507,7 @@
   }
 
   return {
-    taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, bsPriceLaw, crossTermBS, noiseShape,
+    taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape,
     DEFAULTS, MODELS, FEATURES, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
