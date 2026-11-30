@@ -536,6 +536,27 @@
   }
 
   /**
+   * What a fitted Bühlmann–Straub τ̂² (eq. (13)) estimates in this world (Finding 49, S94). Exact:
+   *   E τ̂² = (Σⱼ wⱼKⱼⱼ − Σᵢⱼ wᵢwⱼKᵢⱼ/w − (J − 1)/J·Σⱼ σⱼ²)/D,  D = w − Σⱼ wⱼ²/w,
+   * with K = trueK and E σ̂ⱼ² = σⱼ² (independent years). Split: −c̄, c̄ = Σᵢ≠ⱼ wᵢwⱼCᵢⱼ / Σᵢ≠ⱼ wᵢwⱼ the
+   * volume-weighted noise covariance of the cohort means (Model.tauHatBS_unbiased_corr); the same channel
+   * for shared group levels (`groups`, Lᵢⱼ in place of Cᵢⱼ); the rest from unequal σⱼ (`spread`,
+   * Model.tauHatBS_unbiased_general). Reads the truth.
+   */
+  function bsTauBias(world) {
+    const K = trueK(world), wt = world.w.map(sum), W = sum(wt), J = wt.length, { tau2, sigmaj2, L } = world.truth;
+    const D = W - sum(wt.map((x) => x * x)) / W;
+    let quad = 0, c = 0, g = 0;
+    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) {
+      quad += wt[i] * wt[j] * K[i][j];
+      if (i !== j) { c += wt[i] * wt[j] * (K[i][j] - L[i][j]); g += wt[i] * wt[j] * L[i][j]; }
+    }
+    const Et = (sum(wt.map((x, j) => x * K[j][j])) - quad / W - (J - 1) / J * sum(sigmaj2)) / D;
+    const cbar = c / (W * D), groups = -g / (W * D); // Σᵢ≠ⱼ wᵢwⱼ = wD
+    return { tau2, Et, cbar, groups, spread: Et - tau2 + cbar - groups };
+  }
+
+  /**
    * "Is correlation worth modelling?" from data only (Findings 19–20): δ̂₋, δ̂₊ of corrBS's noise
    * table Σ̂ (one ρ̂, credibility-weighted σ̃ⱼ), and the bounds for ignoring it (θ = 0) and for a
    * fit that keeps a share θ of it (θ = 1: none).
@@ -665,7 +686,7 @@
       steps: [
         { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
         { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0)' },
+        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Finding 49, Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5 (S94), so z comes out too low' },
         { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
         { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.bs_b' },
         { name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.bs_balance' },
@@ -2468,7 +2489,7 @@
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
-    projectPSD, eigenSym,
+    projectPSD, eigenSym, bsTauBias,
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,

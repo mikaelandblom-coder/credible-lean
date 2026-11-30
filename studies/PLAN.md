@@ -389,8 +389,6 @@ Finished items are in `studies/PLAN-done.md`.
   (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study
   in worlds that can put z* well above 1 (a quiet region beside noisier correlated ones; the app's worlds reach only
   1.01): does the held-out choice keep clipping's small gain where z* ∈ [0, 1] and avoid its large loss where z* > 1?
-- [ ] Finding 49 (2026-11-28): the app's Bühlmann–Straub fit on correlated worlds has `E τ̂² = τ² − c̄`; a line in
-  its message ("BS also lowers τ²") once a study checks the size of `c̄` against `τ²` in the app's worlds.
 - [ ] Cohort trend lines step (2026-11-27, `LineResidualsMoments.integral_correctedLambda_pooled`): level + slope
   per cohort, `ŝ²` and `ρ̂ŝ²` with SUR divisors `T − 2p + tr(PᵢPⱼ)` (handbook `res:lineResid`), corrected `Λ̂`,
   joint damped BLUP (S67); show the 2 × 2 `Z`. Engine helpers exist in `studies/runs/vector-lambda-shocks.js`.

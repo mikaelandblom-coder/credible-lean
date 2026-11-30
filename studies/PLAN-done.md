@@ -569,3 +569,9 @@ what was built, studied and proved. Order as they stood in the plan.
   135 / 139, 120 / 107, 119 / 100, 130 / 118, count correlation 0.21 for bands 1–2. Unsplit beats split only in light-tail
   worlds with a shared shock (α = 8, bounds 3 and 8, d = 5: floors 102.4 against 102.7). The fitted matrix blend keeps
   little of its floor advantage over split (1–7 points), as on LGPIF. Layer bounds stay given (open, PLAN).
+- [x] Finding 49 (2026-11-28): the app's Bühlmann–Straub fit on correlated worlds has `E τ̂² = τ² − c̄`; a line in
+  its message ("BS also lowers τ²") once a study checks the size of `c̄` against `τ²` in the app's worlds.
+  *Done 2026-11-30 (S94, `runs/bs-tau-bias.js`):* c̄ is 13–52% of τ² in the app's correlated worlds, about all of it
+  at τ = 0.05; knowing τ² saves BS 10–17 points of the floor, about 10 of them the price of estimating it at all. `Engine.bsTauBias` (exact E τ̂² and its
+  three channels, Node test against Monte Carlo); the τ̂² step's note; the line "BS also lowers τ²" in the card
+  "Is correlation worth modelling?" with this world's numbers.

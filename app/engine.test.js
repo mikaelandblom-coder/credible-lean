@@ -1349,3 +1349,23 @@ test('Balance priced on the yearly cells (BalanceCost.integral_sq_cellLin_sub, b
   assert.ok(raw.blup.bias.mean < -3 * raw.blup.bias.se, `unbalanced prices low with varying volumes: ${raw.blup.bias.mean} ± ${raw.blup.bias.se}`);
   assert.ok(Math.abs(cf.blup.bias.mean) < 4 * cf.blup.bias.se, `cross-fitted unbiased with varying volumes: ${cf.blup.bias.mean} ± ${cf.blup.bias.se}`);
 });
+
+test('BS τ̂² under correlation: E τ̂² = τ² − c̄ exactly, and the engine\'s τ̂² agrees on average (Finding 49, S94)', () => {
+  const tauOf = (f) => f.steps.find((s) => s.name === 'τ̂²').values[0];
+  // equal σ, no groups: the split is −c̄ alone (Model.tauHatBS_unbiased_corr); c̄ by its definition from trueK
+  for (const par of [{ rho: 0.3 }, { rho: 0.6, T: 5 }, { rho: 0.6, ordered: true, J: 12 }]) {
+    const w = E.makeWorld(par), t = E.bsTauBias(w), K = E.trueK(w), wt = w.w.map((r) => r.reduce((s, x) => s + x, 0));
+    let num = 0, den = 0;
+    K.forEach((row, i) => row.forEach((k, j) => { if (i !== j) { num += wt[i] * wt[j] * k; den += wt[i] * wt[j]; } }));
+    assert.ok(Math.abs(t.cbar - num / den) < 1e-12 && Math.abs(t.Et - (t.tau2 - t.cbar)) < 1e-12 && Math.abs(t.spread) < 1e-12, JSON.stringify(par));
+  }
+  const w0 = E.bsTauBias(E.makeWorld({}));
+  assert.ok(Math.abs(w0.Et - w0.tau2) < 1e-12, 'uncorrelated, common σ: unbiased (Model.tauHatBS_unbiased)');
+  // Monte Carlo against the exact mean, with σⱼ spread and groups (all three channels)
+  const w = E.makeWorld({ rho: 0.6, noiseSpread: 1, groups: 2, phi: 0.5 }), t = E.bsTauBias(w), r = E.rng(9), n = 4000;
+  let s = 0, ss = 0;
+  for (let k = 0; k < n; k++) { const x = tauOf(E.fitBS(E.draw(w, r).data)); s += x; ss += x * x; }
+  const m = s / n, se = Math.sqrt((ss / n - m * m) / n);
+  assert.ok(Math.abs(m - t.Et) < 4 * se, `MC ${m} vs exact ${t.Et} (SE ${se})`);
+  assert.ok(t.cbar > 0 && t.groups < 0 && t.spread < 0, 'all three channels lower τ̂² here');
+});

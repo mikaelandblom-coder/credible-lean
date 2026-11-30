@@ -577,6 +577,13 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
         <div class="tablewrap"><table><thead><tr><th>Region</th><th>Blend ẑⱼ</th><th>BLUP own Ẑⱼⱼ</th><th>Borrowed Σᵢ≠ⱼẐⱼᵢ</th></tr></thead><tbody>` +
         ord.map((j) => `<tr><td>R${j + 1}</td><td>${vc.z[j].toFixed(3)}</td><td>${Zr[j][j].toFixed(3)}</td><td>${(sum(Zr[j]) - Zr[j][j]).toFixed(3)}</td></tr>`).join('') + '</tbody></table></div>');
     }
+    const bsTauLine = () => {
+      const t = E.bsTauBias(world), parts = [];
+      if (Math.abs(t.cbar) > 1e-12) parts.push(`the noise covariance c̄ = ${pct(t.cbar / t.tau2, 0)} of τ²`);
+      if (Math.abs(t.groups) > 1e-12) parts.push(`the shared group levels ${pct(-t.groups / t.tau2, 0)}`);
+      if (Math.abs(t.spread) > 1e-6 * t.tau2) parts.push(`unequal σⱼ ${pct(-t.spread / t.tau2, 0)}`);
+      return parts.length ? `<p class="sub" style="margin:6px 0 0"><b>BS also lowers τ².</b> A fitted BS does worse than the row above: its τ̂² estimates ${pct(t.Et / t.tau2, 0)} of the true τ² in this world (exact mean), not τ² itself: it loses ${parts.join(', ')}. So its z is too low on top of ignoring the correlation. <span class="badge proved">proved</span> ${lean('Model.tauHatBS_unbiased_corr')}, ${lean('Model.tauHatBS_unbiased_general')} (Finding 49; sizes in the app's worlds: S94).</p>` : '';
+    };
     const p = E.worldPrice(world), w = p.weighted;
     const rows = [
       [lean('Core.Estimates.blup_mse_optimal', 'Best linear predictor (BLUP)'), w.best, '—'],
@@ -586,7 +593,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     $('price-world').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>In this world</b> (true parameters, exact; links go to the Lean theorems):</p>
       <div class="tablewrap"><table><thead><tr><th>Known parameters</th><th>Typ. error</th><th>MSE vs BLUP</th></tr></thead><tbody>` +
       rows.map((r) => `<tr><td>${r[0]}</td><td>${pct(Math.sqrt(r[1]), 2)}</td><td>${r[2]}</td></tr>`).join('') +
-      `</tbody></table></div><p class="sub" style="margin:6px 0 0">Bound for ignoring it, from the true eigenvalues (δ₋ = ${p.dm.toFixed(2)}, δ₊ = ${p.dp.toFixed(2)}): ${ratio(p.bound)} per region. The blend row is what restricting to zμ̂ⱼ + (1 − z)μ̂ costs; it is zero for two regions or equal covariances (Finding 18). Whether the BLUP survives estimation: pick it as the fit and compare.</p>`;
+      `</tbody></table></div><p class="sub" style="margin:6px 0 0">Bound for ignoring it, from the true eigenvalues (δ₋ = ${p.dm.toFixed(2)}, δ₊ = ${p.dp.toFixed(2)}): ${ratio(p.bound)} per region. The blend row is what restricting to zμ̂ⱼ + (1 − z)μ̂ costs; it is zero for two regions or equal covariances (Finding 18). Whether the BLUP survives estimation: pick it as the fit and compare.</p>` + bsTauLine();
     $('t-price').innerHTML = '<table><thead><tr><th>Region</th><th>BLUP error</th><th>Blend +MSE</th><th>Ignore +MSE</th></tr></thead><tbody>' +
       p.best.map((b, j) => `<tr><td>R${j + 1}</td><td>${pct(Math.sqrt(b), 2)}</td><td>${pct(p.blend[j] / b - 1, 1)}</td><td>${pct(p.ignore[j] / b - 1, 1)}</td></tr>`).join('') + '</tbody></table>';
   }

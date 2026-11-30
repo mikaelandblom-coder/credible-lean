@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S93, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S94, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S94 | `runs/bs-tau-bias.js`, `app/engine.js` | Finding 49 sized in the app's worlds: BS's τ̂² estimates τ² − c̄ with c̄ = 13% of τ² at ρ = 0.3, 26% at ρ = 0.6, 52% at T = 5, ≈ 100% at τ = 0.05; group levels and σⱼ spread lower it further; knowing τ² would save BS 10–17 points of the floor, about 10 of them the price of estimating τ² at all |
 | S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error; size bands: noise uncorrelated across bands despite overdispersed counts, band split = layer split |
 | S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
 | S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
@@ -1368,3 +1369,18 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     uncorrelated band noise; *done* as Finding 54 (`covariance_csum_streams`): with a stream per band it is
     exactly uncorrelated band counts, which the 0.019 / −0.004 / −0.005 above confirm.
 
+- S94. *[exact + numerical]* **How much a fitted Bühlmann–Straub lowers τ² in the app's worlds** (Finding 49, PLAN
+    Pending). τ̂² of eq. (13) is quadratic in the data, so its mean is exact: `E τ̂² = (Σⱼ wⱼKⱼⱼ − Σᵢⱼ wᵢwⱼKᵢⱼ/w −
+    (J − 1)/J·Σⱼ σⱼ²)/D` (`Engine.bsTauBias`), split into −c̄ (noise covariance of the means,
+    `Model.tauHatBS_unbiased_corr`), the same channel for shared group levels, and the σⱼ-spread term
+    (`tauHatBS_unbiased_general`). Monte Carlo means of the engine's τ̂² agree (2000 draws per world, within 2 SE;
+    a Node test pins one world with all three channels). **Sizes** (E τ̂² in % of τ²): ρ = 0.3: 87; ρ = 0.6: 74;
+    ρ = 0.6, T = 5: 48; J = 20: 77; ordered regions: 86; σⱼ spread 1: 54 (of which 6 from the spread); groups
+    φ = 0.5: 54 (20 from the groups); 4400 vehicle-years: 99; τ = 0.05: −1 (c̄ ≈ τ², τ̂² ≤ 0 in 55% of draws).
+    Without correlation the σⱼ spread alone gives 94. **Cost** (MSE in % of the floor, BS fitted / BS given the true
+    τ² with its own σ̂²): ρ = 0: 110 / 100; ρ = 0.6: 130 / 116; T = 5: 142 / 125; J = 20: 144 / 127; τ = 0.05: 155 /
+    142. Knowing τ² saves 10–17 points; about 10 of them are the price of estimating τ² at all (ρ = 0), the rest (up to 7)
+    is the bias plus the extra noise of correlated data (not separated here). Smaller than ignoring the correlation
+    itself, the gap to the floor that remains.
+    **App:** the τ̂² step's note and a line "BS also lowers τ²" with this world's exact numbers in the card "Is
+    correlation worth modelling?".
