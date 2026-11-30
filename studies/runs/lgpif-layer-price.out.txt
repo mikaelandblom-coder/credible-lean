@@ -1,0 +1,17 @@
+S104: LGPIF, 1227 entities, layers/bands cut at 25k, 250k; truth = full-data fit
+
+== layers (400 entity-bootstrap refits; % of the truth's floor, coverage-weighted)
+truth: diag Λ 1.31e+4 / 0.0204 / 4.67, diag S 4.91e+6 / 3.16e+7 / 7.67e+8; noise corr 12 0.459, 13 0.139, 23 0.501
+truth Λ corr 12 -1.000, 13 -1.000, 23 1.000
+known moments, loss of the restricted blends: split 11.81, unsplit 160.43
+fitted, extra MSE over Z*: matrix 36.70 ± 6.56, split 50.57 ± 6.98, unsplit 292.81 ± 24.94
+paired: matrix − split -13.87 ± 0.70, matrix − unsplit -256.11 ± 18.55
+Finding 61 at the truth's diagonal (first order): fitted zeros E Σ g o² 24.58 ± 4.43, cross E Σ 2gDo 24.61 ± 4.72, cross/zeros 1.001
+
+== size bands (400 entity-bootstrap refits; % of the truth's floor, coverage-weighted)
+truth: diag Λ 1.04e+4 / 634 / 0.104, diag S 2.36e+6 / 1.72e+7 / 9.69e+8; noise corr 12 0.019, 13 0.005, 23 -0.006
+truth Λ corr 12 0.932, 13 0.973, 23 0.990
+known moments, loss of the restricted blends: split 6.37, unsplit 190.38
+fitted, extra MSE over Z*: matrix 26.10 ± 6.79, split 23.76 ± 5.21, unsplit 289.71 ± 21.59
+paired: matrix − split 2.35 ± 1.64, matrix − unsplit -263.60 ± 15.35
+Finding 61 at the truth's diagonal (first order): fitted zeros E Σ g o² 17.29 ± 4.45, cross E Σ 2gDo 23.90 ± 4.75, cross/zeros 1.382

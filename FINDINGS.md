@@ -1106,5 +1106,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    matrix blend pays more unless `E[Dₖₖoₖ]` is negative enough, a fourth-moment coupling between the fits of
    diagonal and off-diagonal moments; layer slices of the same claims have such a coupling (Finding 53), so
    its sign for real layers is open. Not covered: a non-diagonal truth, where split also has a bias.
+   On the Wisconsin data (S104, entity bootstrap) the cross term is positive, about 1.0–1.4 times the
+   fitted-zeros term, for layers and for size bands: there the errors do not cooperate.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

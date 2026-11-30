@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S103, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S104, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S104 | `runs/lgpif-layer-price.js` | Price of fitted layer moments on the Wisconsin data (entity bootstrap around the full fit, exact extra MSE for the total): layers, matrix beats split by 13.9 ± 0.7 % of the floor (split's known-moment bias alone 11.8); size bands, matrix − split +2.4 ± 1.6 (no gain); unsplit loses 256–264; Finding 61's cross term is positive in both (≈ 1.0–1.4 × the fitted-zeros term): here the errors do not cooperate |
 | S103 | `runs/holdout-power.js`, `app/holdout.js` | Held-out years rarely choose the fit: with 3–17 held-out years the paired test picks a fit that is truly 14–48% better in 1–15% of draws (Regions, Table, Layers, Trend lines); one year's effect size is 0.06–0.43 of the bound √(M̄W/(cσ²)) (Finding 60); 80% power would take 37 to over 2000 years |
 | S102 | `runs/zero-corr-unequal.py`, `runs/zero-corr-unequal.js` | Finding 57's 1/(JT − 1) does not survive unequal volumes: the first-order price of the pooled ρ̂ at ρ = 0 grows to ≈ 3, 9, 15 × BS/(JT − 1) at volume ratios 10, 100, 1000 (MC: 1.6 ± 0.1 points, 0.09 of BS, at J = 20, T = 5, three cohorts ×100); it stays ≤ 0.2 of BS up to ratio 1000 and ≤ 0.55 in MC anywhere; the app's clipped ρ̂ costs 0.0 ± 0.1 there |
 | S101 | `runs/zero-corr-price.js` | At ρ = 0 corrBS no longer loses to BS: S50's 10 points (app, T = 5) were the old own-data Wⱼ, not ρ̂ (forcing ρ̂ = 0 moves them ≤ 1.3); with the current Wⱼ corrBS is 0.5–2 points better in all 8 worlds, the pooled ρ̂ alone costs ≤ 0.4 (Finding 57) |
@@ -1654,3 +1655,24 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     the fit; the recommended fit is the default, and the Decide tool says so.
   *General:* partly: Finding 60 bounds one year's effect size for every distribution (derived, Lean open; the mean
     is `CrossFit.integral_heldOutScore_sub`); the measured sizes are a ranking in the worlds visited.
+
+- S104. *[numerical]* **The price of fitted layer moments on real data** (Finding 61; 2026-11-30). Wisconsin LGPIF
+    (S93's data and moment code). "Truth" = the full-data fit (years-based Ŝ, B&G's Λ̂ projected to PSD; the
+    projection leaves Λ̂ of rank 1, so its correlations are ±1 while its upper-layer entries are tiny). Entity
+    bootstrap (400 refits, 1,227 entities resampled with their five years) as the sampling law of (Λ̂, Ŝ). Per
+    entity, the exact extra MSE of a fitted `Z` for the total over the truth's `Zⱼ*` (`Layers.excess_eq`),
+    coverage-weighted, in % of the truth's floor. **Layers:** with known moments split loses 11.8 (the layers'
+    noise is correlated, 0.46 / 0.14 / 0.50) and unsplit 160; fitted: matrix 36.7, split 50.6, unsplit 293;
+    paired matrix − split −13.9 ± 0.7, so the matrix blend's extra fitting price is smaller than split's bias.
+    **Size bands** (noise uncorrelated, 0.02 / 0.01 / −0.01): split's bias 6.4; fitted matrix 26.1, split 23.8,
+    matrix − split +2.4 ± 1.6: the bias saved is spent on fitting. **Finding 61's terms**, first order at the
+    truth's diagonal: fitted zeros 24.6 (layers) / 17.3 (bands), cross term +24.6 / +23.9: positive, so the
+    diagonal and off-diagonal errors raise the matrix blend's price rather than lower it. The first-order terms
+    overstate the exact differences (Λ's small diagonal entries sit near the PSD boundary, where the projection
+    clips), so they give the sign, not the size. S93's held-out MSE could not separate the blends (Finding 60);
+    the bootstrap says matrix for layers, split or matrix alike for bands. **For practice:** with correlated
+    layer noise use the matrix blend (it removes split's bias for a smaller fitting price); with uncorrelated size
+    bands split is as good and simpler. Never unsplit here.
+  *General:* none: one portfolio, and a plug-in bootstrap around a fitted truth. The general target is the sign
+    of Finding 61's cross term from fourth moments of the moment estimators (open).
+
