@@ -1419,3 +1419,17 @@ test('Fay–Herriot moment τ̂² (literature §10o, S100): solves rᵀ(Σ̂ + �
   close(f.tau2, Math.max(E.fhTau(f.means, E.vcEstimate(data).Sig), 0), 1e-12, 'fitVC tau: fh');
   assert.ok(E.fitBLUP(data, { tau: 'fh' }).rates.every(Number.isFinite));
 });
+
+test('Balance "always" (the bias-aware variant): every draw sits at the cross-fitted level, whatever the rule would choose; simulate takes it', () => {
+  const world = E.makeWorld({ noiseSpread: 2, T: 5 }), r = E.rng(11);
+  let left = 0;
+  for (let k = 0; k < 20; k++) {
+    const { data } = E.draw(world, r), wt = data.w.map(sum), wall = sum(wt);
+    const f = E.fitWith('blup', data, { balance: 'crossFit' }), lvl = sum(f.rates.map((x, j) => wt[j] * x)) / wall;
+    close(lvl, E.crossFitLevel(data).level, 1e-10, 'portfolio level = cross-fitted level');
+    if (!E.balanceAuto(E.fitBLUP(data), data).balanceAuto.on) left++;
+  }
+  assert.ok(left > 0, 'some draws the rule would leave unbalanced');
+  const s = E.simulate(world, ['blup'], 50, 3, 1, { balance: 'crossFit' });
+  assert.ok(s && Object.keys(s).length > 0);
+});

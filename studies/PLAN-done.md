@@ -723,3 +723,19 @@ what was built, studied and proved. Order as they stood in the plan.
   *FH moment `τ̂²` done 2026-11-30 (S100, app catch-up):* `fitVC(data, { tau: 'fh' })` (`Engine.fhTau`, Node test);
   better with few large cohorts (thesis regime, 19 of 24 worlds), worse with many small ones and spread volumes
   (+2 to +8); eq. (39) stays the default. Item closed.
+- [x] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
+  costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
+  +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted
+  level against the portfolio bias it removes (`Core.Estimates.integral_crossFit_sub` gives the bias side).
+  *Proved 2026-11-27 (Finding 46, S75, `BalanceCost.lean`):* cost = `E(T − μ̄)² − E(r̄ − μ̄)²` exactly; the cross-fitted
+  level is the worse estimate of `μ̄` with σⱼ spread (1.2–2.2×). Open: a data-side check of that difference,
+  then the owner decides the default; the page's balance note should state the trade (handbook `res:balanceCost`).
+  *S76:* the plug-in rule (balance iff `mse(c̄) − mse(c)` < 0 on `K̂`) has regret ≤ 6.9 against 205.6 for "on";
+  candidate `Engine.balanceAuto` with the cost and the portfolio bias it leaves shown. *Done 2026-11-27 (owner: plug-in rule,
+  show the bias):* the switch is `balance: 'auto'` (`Engine.balanceAuto`, Node test "Balance when it pays"); the page
+  shows per draw the two portfolio-level errors and the estimated under-pricing (gap to the cross-fitted level ± 2 SE),
+  and under Many draws the share balanced and the bias as priced against unbalanced. Open: a bias-aware variant if a
+  portfolio must not be under-priced.
+  *Bias-aware variant done 2026-11-30 (app catch-up):* the sub-switch "Always, so the portfolio is never under-priced
+  on average" balances to the cross-fitted level in every draw (`balance: 'crossFit'`, unbiased by
+  `Core.Estimates.integral_crossFit_sub`); the readout shows the rule's two errors as its price. Node test. Item closed.
