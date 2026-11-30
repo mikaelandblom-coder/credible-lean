@@ -317,8 +317,12 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {Results \hb{res:phi}--\hb{res:est_groups}}{medium}
 
 \medskip
-\textit{Other directions in the handbook, not needed for the card data:} a known claim trend
-(Result \hb{res:trend}), when to merge cohorts and how to choose them (Results \hb{res:merge},
+\textit{A trend before correlation:} card data have demand trends, and a trend common to the
+cohorts reads as correlation between them. On Hachemeister's public data the estimated correlation
+fell from 0.50 to 0.03 once the common trend was removed (study S85). Detrend (Result
+\hb{res:trend}) before estimating $\rho$ in E2 or E5.
+
+\textit{Other directions in the handbook, not needed for the card data:} when to merge cohorts and how to choose them (Results \hb{res:merge},
 \hb{res:pool_intervals}, \hb{res:blend_intervals}), and balance (Results \hb{res:balance}--\hb{res:commonShift}).
 
 \section{Other approaches worth considering}\label{sec:other}
@@ -360,12 +364,16 @@ the sorted estimates where an estimated risk is smallest was 2--74\% worse than 
 simulations, and with a separate $\tau^2$ per group the optimal groups are not intervals.
 What is known: scoring the chosen rule on held-out years is unbiased for any distribution, and
 choosing groups or none that way had small regret in simulation; merging two cohorts when their gap
-looks small loses to both fixed rules for every threshold (Finding 43, under normal noise).}
+looks small loses to both fixed rules for every threshold (Finding 43, under normal noise).
+Held-out years do not rescue data-chosen cuts: choosing the cut on held-out years lost to one group
+in 56 of 72 simulated worlds, and won only with clusters at least $3\tau$ apart, because with many
+candidate cuts the lowest held-out score is nearly always a split (study S96). Nor can a few
+held-out years tell two good fits apart (Finding 60, Section~\ref{sec:method}).}
 {How large is the curse for many cohorts and data-chosen cuts, and is there a correction, as the
-price of estimation corrects a fitted model's error? Is the number of groups better chosen by gain
-against price, by held-out years or by a likelihood criterion? It is open.}
+price of estimation corrects a fitted model's error? That correction is the open question; held-out
+choice is not the answer.}
 {Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals},
-\hb{res:bsPrice}, \hb{res:heldout}; Findings 14, 41, 43.}
+\hb{res:bsPrice}, \hb{res:heldout}; Findings 14, 41, 43, 60.}
 
 \other{A4. Baselines for the persistent factor}
 {A practitioner weights a card's own years by $\lambda^{\text{age}}$ (exponential smoothing; Morris
@@ -394,6 +402,21 @@ The error given the card's level, and its unbiased estimate, are known.}
 {Back-test interval coverage per card, not only squared error: does the average-error interval
 under-cover the outlying cards, and does the given-level one repair it?}
 {Handbook Result \hb{res:givenLevel}; Result \hb{res:plugIn} (quote a fitted error as typical).}
+
+\other{A7. Claim-size layers}
+{Cut each card's claims at given amounts and blend each layer: a card's level becomes a vector, one
+risk premium per layer. The matrix blend, in which each layer's blend also reads the other layers,
+is at least as good for the total as one factor on the total (unsplit) or one factor per layer
+(split), in every world; between split and unsplit there is no fixed order (Finding 52). The layer
+moments are estimated without bias when the layers of a cell share one volume (Finding 59). But
+fitting the cross-layer moments has a price that split does not pay (Finding 61), and on the
+public Wisconsin property data the fitted matrix blend beat split for layers and tied for size
+bands (study S104). Relevant to the cards if a few large claims (medical evacuation) dominate.}
+{Does the fitted matrix blend beat split on the card data? Where should the layers be cut? It is
+open, and so is the sign of the coupling between the fits of diagonal and cross-layer moments for
+real layers.}
+{Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice}; Findings 52,
+59, 61; Bühlmann--Gisler ch.~7.}
 
 \section{Results to review}\label{sec:review}
 
@@ -455,6 +478,11 @@ the mix (Result \hb{res:plugIn_mix}); one held-out year adds a price that does n
 the data (Result \hb{res:heldOut_price}), and a common factor linking the held-out month to the
 fitted ones biases the choice (Result \hb{res:heldOut_bias}). Hold out several periods, or keep
 the theory's full weight on the best predictor.
+How many periods is proved, for every distribution (Finding 60): two good fits differ in error
+only at second order in their distance, while a held-out period's noise moves the score at first
+order, so one period's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Result
+\hb{res:heldout}). In the app's worlds 80\% power would take 37 to over 2000 years. So take the
+fit the theory recommends, and use held-out scores only for big, structural choices.
 
 \section{The application: travel insurance on payment cards}\label{sec:cards}
 
@@ -474,6 +502,7 @@ several countries, each with its own tiers. The pricing questions map to the ext
   \item How much does a card borrow from the other cards of its country? (E9)
   \item Do country and tier work better as covariates than as nested levels? Which cards can be
     pooled? (A1, A3)
+  \item Do a few large claims call for blending by claim-size layer? (A7)
 \end{itemize}
 \textit{Left to the student:} the number of factors, the treatment of the pandemic, reporting delay
 (simplest: use developed months only), and whether new cardholders behave differently.
@@ -506,7 +535,7 @@ reproduced without the company data.
 \begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{11.2cm}}
   \toprule
   \href{\site handbook.pdf}{Handbook} & Every formula, with how to use it and what to watch out for, linked to its Lean proof;
-    the appendix \emph{Findings} lists all 50 findings with counterexamples. Result numbers in this
+    the appendix \emph{Findings} lists all findings with counterexamples. Result numbers in this
     proposal refer to it. \\ \rowsep
   \href{\site paper/}{Paper} & The main document, grown out of the 2023 thesis: concepts, key formulas, intuition and the reasons behind the
     formulas, organized for lookup, with a literature map. \\ \rowsep
@@ -528,6 +557,9 @@ reproduced without the company data.
   \item \textbf{Background.} Read the 2023 thesis (or the paper) and Bühlmann--Gisler ch.~4;
     rederive Section~2 above. Review this proposal.
   \item \textbf{Choose} extensions and derive their results, checking against the handbook.
+  \item \textbf{Warm-up on public data.} Fit the methods on public data sets first: Hachemeister's
+    (a common trend, study S85), workers' compensation (factors across $[0, 1]$; cohorts with
+    no losses need a guard, study S86) and the Wisconsin property fund (layers, A7).
   \item \textbf{Data.} Descriptive analysis: volumes, season, correlations between cards by lag,
     differences between countries, the pandemic.
   \item \textbf{Simulation check.} Does the comparison of Section~\ref{sec:method} have the power to
