@@ -551,3 +551,21 @@ what was built, studied and proved. Order as they stood in the plan.
   (−166 → +25 ± 53 bp); `auto` keeps it where the cross-fitted level is the noisier estimate (σⱼ spread: +16–39% MSE),
   the Finding 46 trade-off. *(3) done 2026-11-28 (S84):* the switch is **on by default**; the page's quoted checks (skew link, skew bias,
   γ̂N) stay within simulation noise and are quoted under it; S76's rule keeps its regret (auto 0.6, max 7.9).
+- [x] Claim-size layers in the app (2026-11-30; Findings 52–54, S93, `studies/runs/lgpif-layers.js`): a layered-claims
+  world with fits for one z on the total, one z per layer and the joint blend, a "band split" fit and the band-count
+  correlation check. *Built 2026-11-30* (`app/layers.js`, tests `app/layers.test.js`, card "Claim-size layers"): cohorts
+  with a frequency level A and a severity level B (gamma, mean 1); per cell and size band a mixed-Poisson count of Lomax
+  claims drawn in the band; count shock none / shared by the bands (Var N = (1 + d)E N, Finding 53) / one per band
+  (Finding 54). The fit sees volumes, band counts and band losses (layers derived from them) and runs the
+  multidimensional BS of the study script (Ŝ within, Λ̂ between, PSD, volume-weighted collective): unsplit (BS on the
+  total), split (BS per layer), matrix `Ẑ = Λ̂(Λ̂ + Ŝ/w)⁻¹`, band split (BS per band). Floors: the same four blends and the
+  bands' joint blend with the true Λ, S̄ (closed-form within-cohort moments; expectations over the levels by 8000 cohorts,
+  fixed seed), collective known. Check: within-cohort dispersion and correlation of band counts, of band losses and of
+  the band levels (Λ̂), verdict at 2 SE. Tests: band moments, layer/band identities, cell covariances against
+  simulation under each shock (`covariance_csum`, `covariance_csum_streams`), layer slices always correlated, the matrix
+  floor ≤ split and unsplit in 12 random worlds, no fixed order between split and unsplit, the check flags only the
+  shared shock, linked Lean names proved. **Seen (100–200 draws, % of the matrix floor; fit / floor):** default world
+  (α = 2.5, Poisson): unsplit 163 / 170, split 123 / 114, matrix 116 / 100, band split 141 / 131; shared shock d = 1.5:
+  135 / 139, 120 / 107, 119 / 100, 130 / 118, count correlation 0.21 for bands 1–2. Unsplit beats split only in light-tail
+  worlds with a shared shock (α = 8, bounds 3 and 8, d = 5: floors 102.4 against 102.7). The fitted matrix blend keeps
+  little of its floor advantage over split (1–7 points), as on LGPIF. Layer bounds stay given (open, PLAN).

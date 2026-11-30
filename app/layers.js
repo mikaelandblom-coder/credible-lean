@@ -1,0 +1,343 @@
+/*
+ * Claim-size layers and bands (Findings 52–54; studies/runs/lgpif-layers.js is the real-data reference, S93).
+ *
+ * One file, run by the page and by the tests under Node (app/layers.test.js). Uses engine.js for the
+ * random generator and small linear algebra. Kept apart as in engine.js (PLAN.md §1, principle 1):
+ *   world — makeWorld(params), exact(world), draw(world, r): the truth and one data set;
+ *   fit   — fit(data): gets { cuts, w, N, L } (volumes, claim counts and losses per size band) and nothing else;
+ *   floor — floors(world): the four blends with the true moments (known collective), exact.
+ *
+ * A cohort j (an entity, a risk) has a frequency level Aⱼ and a severity level Bⱼ (gamma, mean 1, CVs cvF and
+ * cvS). In a cell of volume w its claims of size band b = [c_b, c_{b+1}) number N_b ~ Poisson(λAⱼ w p_b G_b),
+ * p_b = P(Y ∈ band b) for a Lomax claim with scale θBⱼ and tail index α, sizes drawn in the band. The count
+ * shock G (mean 1) is: none (Poisson counts, equidispersed); shared by the bands (one G per cell, Var G =
+ * d/(λAw): one claim stream with dispersion 1 + d, Finding 53); or one per band (Var G_b = d/(λAw p_b): each
+ * band's count has dispersion 1 + d, independent across bands, Finding 54). Layers are cut at the same bounds:
+ * layer a of a claim y is min((y − c_a)⁺, c_{a+1} − c_a). The target is a cohort's total pure premium λAⱼE[Y].
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
+  else root.Layers = factory(root.Engine);
+})(typeof self !== 'undefined' ? self : this, function (E) {
+  'use strict';
+
+  const sum = (a) => a.reduce((s, x) => s + x, 0);
+  const zeros = (n, m = n) => Array.from({ length: n }, () => new Array(m).fill(0));
+  const eye = (n) => zeros(n).map((r, i) => r.map((_, k) => (i === k ? 1 : 0)));
+  const add = (A, B, s = 1) => A.map((r, i) => r.map((x, k) => x + s * B[i][k]));
+  const scale = (A, s) => A.map((r) => r.map((x) => x * s));
+  const mul = (A, B) => A.map((r) => B[0].map((_, k) => sum(r.map((x, i) => x * B[i][k]))));
+  const mv = (A, v) => A.map((r) => sum(r.map((x, i) => x * v[i])));
+  const tr = (A) => A[0].map((_, k) => A.map((r) => r[k]));
+  const outer = (a, b) => a.map((x) => b.map((y) => x * y));
+  const q1 = (A) => sum(A.map(sum)); // 1ᵀA1
+  /** A⁻¹ column by column (E.solve; the matrices here are 3 × 3). */
+  const inv = (A) => tr(A.map((_, k) => E.solve(A, A.map((__, i) => (i === k ? 1 : 0)))));
+
+  /** Lean declarations the page links to (a Node test checks that each is proved). */
+  const LEAN = {
+    matrixSplit: 'Layers.matrix_le_split', matrixUnsplit: 'Layers.matrix_le_unsplit',
+    splitEx: 'Layers.split_lt_unsplit_example', unsplitEx: 'Layers.unsplit_lt_split_example', diagonal: 'Layers.bestZ_diagonal',
+    csum: 'LayerMoments.covariance_csum', disjoint: 'LayerMoments.covariance_csum_disjoint',
+    equi: 'LayerMoments.bestZ_bands_of_equidispersed', streams: 'LayerMoments.covariance_csum_streams',
+  };
+
+  const DEFAULTS = {
+    J: 30,           // cohorts (entities)
+    T: 5,            // years
+    volume: 100,     // volume per year, middle cohort (e.g. $M of coverage)
+    spread: 1.0,     // how unequal the volumes are (log scale)
+    lambda: 0.2,     // claims per unit of volume, at A = 1
+    alpha: 2.5,      // Lomax tail index (> 2: finite variance)
+    theta: 10,       // Lomax scale at B = 1 (mean claim θ/(α − 1))
+    cuts: [20, 100], // band and layer bounds, given (choosing them from the data is open: PLAN)
+    cvF: 0.3,        // spread of the cohorts' frequency levels A
+    cvS: 0.3,        // spread of the cohorts' severity levels B
+    shock: 'none',   // count shock: 'none' (Poisson), 'shared' (one per cell), 'band' (one per band and cell)
+    disp: 1.5,       // d: the shock's overdispersion, Var N = (1 + d) E N for the stream it acts on
+    nLevels: 20000,  // cohorts drawn (fixed seed) to compute the true moments Λ, S̄
+  };
+
+  /** Inverse normal CDF by bisection on erf (the volumes only). */
+  function qnorm(p) {
+    const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x); return x >= 0 ? y : -y; };
+    let lo = -8, hi = 8;
+    for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (0.5 * (1 + erf(m / Math.SQRT2)) < p) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+
+  /** Gamma multiplier with mean 1 and coefficient of variation cv (1 when cv = 0). */
+  const gammaMean1 = (r, cv) => (cv > 0 ? r.gamma(1 / (cv * cv)) * cv * cv : 1);
+
+  /**
+   * Per band b of a Lomax claim with scale s and tail α: p_b = P(Y ∈ b), m1_b = E[Y; b], m2_b = E[Y²; b]
+   * (closed forms: E[Yᵏ; Y ≤ u] by E.lomaxTruncated, the top band as the full moment minus the rest).
+   */
+  function bandStats(alpha, s, cuts) {
+    const b = [0, ...cuts], full = E.lomaxMoments(alpha);
+    const cdf = (u) => 1 - Math.pow(1 + u / s, -alpha);
+    const T = (u) => { const t = E.lomaxTruncated(alpha, u / s); return [s * t.a1, s * s * t.a2]; };
+    const out = [];
+    for (let k = 0; k < b.length; k++) {
+      const lo = b[k], hi = k + 1 < b.length ? b[k + 1] : Infinity, tl = lo > 0 ? T(lo) : [0, 0];
+      const th = hi < Infinity ? T(hi) : [s * full.m1, s * s * full.m2];
+      out.push({ lo, hi, p: (hi < Infinity ? cdf(hi) : 1) - cdf(lo), m1: th[0] - tl[0], m2: th[1] - tl[1] });
+    }
+    return out;
+  }
+
+  /**
+   * The coordinates as affine maps on each band: a claim y in band b gives the vector α_b + β_b·y.
+   * Bands: α = 0, β = e_b (the claim's size in its own band). Layers: full width hₐ in every layer below b,
+   * y − c_b in layer b, 0 above.
+   */
+  function affine(cuts, coords) {
+    const P = cuts.length + 1, b = [0, ...cuts];
+    return Array.from({ length: P }, (_, k) => {
+      const al = new Array(P).fill(0), be = new Array(P).fill(0);
+      be[k] = 1;
+      if (coords === 'layers') { for (let a = 0; a < k; a++) al[a] = b[a + 1] - b[a]; al[k] = -b[k]; }
+      return { al, be };
+    });
+  }
+
+  /**
+   * A cohort's moments per unit of volume, given its levels (A, B), in coordinates 'layers' or 'bands':
+   * m = λA Σ_b E[g; b] (the level vector) and the within-cell noise S with Var(X̄) = S/w:
+   *   S = λA (E[ggᵀ] + d·C),  C = 0 (no shock), E g E gᵀ (shared: LayerMoments.covariance_csum),
+   *   Σ_b E[g; b]E[g; b]ᵀ/p_b (one per band: LayerMoments.covariance_csum_streams, a sum of independent streams).
+   */
+  function cohortMoments(p, A, B, coords, stats) {
+    const st = stats || bandStats(p.alpha, p.theta * B, p.cuts), af = affine(p.cuts, coords), P = st.length;
+    const Eg = new Array(P).fill(0), Egg = zeros(P), C = zeros(P), parts = [];
+    st.forEach((s, k) => {
+      const { al, be } = af[k];
+      const e = al.map((x, i) => x * s.p + be[i] * s.m1);
+      const m = add(add(scale(outer(al, al), s.p), scale(add(outer(al, be), outer(be, al)), s.m1)), scale(outer(be, be), s.m2));
+      e.forEach((x, i) => { Eg[i] += x; });
+      for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) Egg[i][j] += m[i][j];
+      parts.push({ e, p: s.p });
+    });
+    if (p.shock === 'shared') { const o = outer(Eg, Eg); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] = o[i][j]; }
+    if (p.shock === 'band') parts.forEach(({ e, p: pb }) => { if (pb > 0) { const o = outer(e, e); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] += o[i][j] / pb; } });
+    const la = p.lambda * A, d = p.shock === 'none' ? 0 : p.disp;
+    return { m: Eg.map((x) => la * x), S: add(Egg, C, d).map((r) => r.map((x) => la * x)), st };
+  }
+
+  /** Band claim counts per unit of volume: mean λA p_b and within covariance (dispersion and cross terms). */
+  function countMoments(p, A, B, stats) {
+    const st = stats || bandStats(p.alpha, p.theta * B, p.cuts), la = p.lambda * A, d = p.shock === 'none' ? 0 : p.disp;
+    const f = st.map((s) => la * s.p);
+    const S = f.map((fa, a) => f.map((fb, b) => (a === b ? fa : 0) + (p.shock === 'shared' ? d * la * st[a].p * st[b].p : 0) + (p.shock === 'band' && a === b ? d * fa : 0)));
+    return { f, S };
+  }
+
+  function makeWorld(params) {
+    const p = Object.assign({}, DEFAULTS, params || {});
+    p.cuts = p.cuts.slice();
+    const size = Array.from({ length: p.J }, (_, j) => p.volume * Math.exp(p.spread * qnorm((j + 0.5) / p.J)));
+    const w = size.map((x) => new Array(p.T).fill(x));
+    return { params: p, J: p.J, T: p.T, w, P: p.cuts.length + 1 };
+  }
+
+  /**
+   * The true moments, per coordinates: collective μ, level covariance Λ = Cov(m(A, B)), mean noise S̄ = E S(A, B),
+   * and the same for the band counts. Expectations over the levels by nLevels draws with a fixed seed (the only
+   * numerical step; the within-cohort moments are closed forms). Reads the truth: the floor's input, never a fit's.
+   */
+  function exact(world) {
+    const p = world.params, r = E.rng(987654), P = world.P, n = p.nLevels;
+    const acc = {};
+    for (const c of ['layers', 'bands', 'counts']) acc[c] = { m: new Array(P).fill(0), mm: zeros(P), S: zeros(P) };
+    for (let i = 0; i < n; i++) {
+      const A = gammaMean1(r, p.cvF), B = gammaMean1(r, p.cvS), st = bandStats(p.alpha, p.theta * B, p.cuts);
+      for (const c of ['layers', 'bands']) {
+        const cm = cohortMoments(p, A, B, c, st), a = acc[c];
+        cm.m.forEach((x, k) => { a.m[k] += x / n; cm.m.forEach((y, l) => { a.mm[k][l] += x * y / n; a.S[k][l] += cm.S[k][l] / n; }); });
+      }
+      const ct = countMoments(p, A, B, st), a = acc.counts;
+      ct.f.forEach((x, k) => { a.m[k] += x / n; ct.f.forEach((y, l) => { a.mm[k][l] += x * y / n; a.S[k][l] += ct.S[k][l] / n; }); });
+    }
+    const out = {};
+    for (const c in acc) { const a = acc[c]; out[c] = { mu: a.m, Lam: add(a.mm, outer(a.m, a.m), -1), S: a.S }; }
+    return out;
+  }
+
+  /** Lomax claim with scale s drawn in [lo, hi) by its inverse distribution function. */
+  function drawInBand(r, alpha, s, lo, hi) {
+    const F = (u) => 1 - Math.pow(1 + u / s, -alpha);
+    const a = F(lo), b = hi < Infinity ? F(hi) : 1, u = a + (b - a) * r();
+    return s * (Math.pow(1 - u, -1 / alpha) - 1);
+  }
+
+  /** One cell: claim counts and losses per band. */
+  function drawCell(p, A, B, w, r) {
+    const st = bandStats(p.alpha, p.theta * B, p.cuts), la = p.lambda * A * w, d = p.disp;
+    const shared = p.shock === 'shared' ? r.gamma(la / d) * d / la : 1;
+    const N = [], L = [];
+    st.forEach((s) => {
+      const mean = la * s.p, G = p.shock === 'band' ? (mean > 0 ? r.gamma(mean / d) * d / mean : 1) : shared;
+      const n = mean > 0 ? r.poisson(mean * G) : 0;
+      let x = 0;
+      for (let i = 0; i < n; i++) x += drawInBand(r, p.alpha, p.theta * B, s.lo, s.hi);
+      N.push(n); L.push(x);
+    });
+    return { N, L };
+  }
+
+  /** One data set: levels (A, B), the true total pure premium per cohort, and the table { cuts, w, N, L }. */
+  function draw(world, r) {
+    const p = world.params, A = [], B = [], level = [], N = [], L = [];
+    for (let j = 0; j < world.J; j++) {
+      A.push(gammaMean1(r, p.cvF)); B.push(gammaMean1(r, p.cvS));
+      level.push(p.lambda * A[j] * p.theta * B[j] * E.lomaxMoments(p.alpha).m1);
+      const nj = [], lj = [];
+      for (let t = 0; t < world.T; t++) { const c = drawCell(p, A[j], B[j], world.w[j][t], r); nj.push(c.N); lj.push(c.L); }
+      N.push(nj); L.push(lj);
+    }
+    return { A, B, level, data: Object.freeze({ cuts: p.cuts.slice(), w: world.w.map((x) => x.slice()), N, L }) };
+  }
+
+  /** A cell's layer losses from its band counts and losses: layer a = Σ_{b>a} N_b hₐ + (L_a − N_a c_a). */
+  function layerLosses(cuts, N, L) {
+    const b = [0, ...cuts], P = N.length;
+    return Array.from({ length: P }, (_, a) => {
+      let x = L[a] - N[a] * b[a];
+      for (let k = a + 1; k < P; k++) x += N[k] * (b[a + 1] - b[a]);
+      return x;
+    });
+  }
+
+  // ---------------------------------------------------------------- the fit (data only)
+
+  /**
+   * Multidimensional Bühlmann–Straub (B&G 2005 ch. 7), as in studies/runs/lgpif-layers.js: Ŝ the within-cohort
+   * covariance pooled by degrees of freedom, Λ̂ the between-cohort moment estimator (raw, and projected to PSD),
+   * collective = the volume-weighted mean. X[j][t] are vectors per unit of volume, v[j][t] the volumes.
+   */
+  function mbs(X, v) {
+    const P = X[0][0].length, Jn = X.length, wt = v.map(sum), W = sum(wt);
+    const mean = X.map((r, j) => r[0].map((_, k) => sum(r.map((x, t) => v[j][t] * x[k])) / wt[j]));
+    let S = zeros(P), df = 0;
+    X.forEach((r, j) => { df += r.length - 1; r.forEach((x, t) => { const d = x.map((y, k) => y - mean[j][k]);
+      for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) S[a][b] += v[j][t] * d[a] * d[b]; }); });
+    S = scale(S, 1 / df);
+    const mu = new Array(P).fill(0);
+    mean.forEach((m, j) => m.forEach((x, k) => { mu[k] += wt[j] * x / W; }));
+    let Bm = zeros(P);
+    mean.forEach((m, j) => { const d = m.map((x, k) => x - mu[k]);
+      for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) Bm[a][b] += wt[j] / W * d[a] * d[b]; });
+    const c = (Jn - 1) / Jn / sum(wt.map((x) => x / W * (1 - x / W)));
+    const LamRaw = scale(add(scale(Bm, Jn / (Jn - 1)), scale(S, Jn / W), -1), c);
+    const pr = E.projectPSD(LamRaw);
+    return { mean, mu, wt, S, LamRaw, Lam: pr.P, clipped: pr.clipped };
+  }
+
+  /** Scalar BS z from a raw between-variance and a noise variance (truncated at 0, eq. (40)). */
+  const zBS = (lam, s, w) => (lam > 0 ? lam / (lam + s / w) : 0);
+
+  /**
+   * The fits of the total pure premium from the data alone:
+   *   pool (z = 0), own (z = 1);
+   *   unsplit — one z on the total (BS on the totals);
+   *   split — one z per layer (BS on each layer, the primary/excess plan);
+   *   matrix — the joint blend Z = Λ̂(Λ̂ + Ŝ/wⱼ)⁻¹ on the layer vector (Λ̂ projected to PSD);
+   *   bandSplit — one z per size band (BS on each band's pure premium).
+   * Also the band-count check: within-cohort covariance of the band claim counts per unit of volume,
+   * dispersion Ŝ_bb/f̂_b and correlations (Finding 54: band noise is uncorrelated iff the band counts are).
+   */
+  function fit(data) {
+    const J = data.w.length, T = data.w[0].length;
+    const v = data.w;
+    const XL = data.N.map((r, j) => r.map((N, t) => layerLosses(data.cuts, N, data.L[j][t]).map((x) => x / v[j][t])));
+    const XB = data.L.map((r, j) => r.map((L, t) => L.map((x) => x / v[j][t])));
+    const XC = data.N.map((r, j) => r.map((N, t) => N.map((x) => x / v[j][t])));
+    const ML = mbs(XL, v), MB = mbs(XB, v), MC = mbs(XC, v);
+    const P = ML.mu.length, tot = (m) => sum(m), wt = ML.wt;
+    const own = ML.mean.map(tot), pool = tot(ML.mu);
+    const lamT = q1(ML.LamRaw), sT = q1(ML.S);
+    const zU = wt.map((x) => zBS(lamT, sT, x));
+    const unsplit = own.map((x, j) => pool + zU[j] * (x - pool));
+    const zS = wt.map((x) => ML.LamRaw.map((r, k) => zBS(r[k], ML.S[k][k], x)));
+    const split = ML.mean.map((m, j) => sum(m.map((x, k) => ML.mu[k] + zS[j][k] * (x - ML.mu[k]))));
+    const ridge = 1e-12 * Math.max(1e-300, ...ML.S.map((r, k) => r[k])); // keeps Λ̂ + Ŝ/w invertible when a band saw no claim
+    const Z = wt.map((x) => mul(ML.Lam, inv(add(add(ML.Lam, ML.S, 1 / x), eye(P), ridge))));
+    const matrix = ML.mean.map((m, j) => tot(ML.mu) + sum(mv(Z[j], m.map((x, k) => x - ML.mu[k]))));
+    const zB = wt.map((x) => MB.LamRaw.map((r, k) => zBS(r[k], MB.S[k][k], x)));
+    const bandSplit = MB.mean.map((m, j) => sum(m.map((x, k) => MB.mu[k] + zB[j][k] * (x - MB.mu[k]))));
+    const corr = (A, a, b) => (A[a][a] > 0 && A[b][b] > 0 ? A[a][b] / Math.sqrt(A[a][a] * A[b][b]) : NaN);
+    const pairs = [];
+    for (let a = 0; a < P; a++) for (let b = a + 1; b < P; b++) pairs.push({ a, b, r: corr(MC.S, a, b), lossR: corr(MB.S, a, b), levelR: corr(MB.LamRaw, a, b) });
+    const df = J * (T - 1), se = 1 / Math.sqrt(df);
+    const counts = { f: MC.mu, S: MC.S, disp: MC.mu.map((f, k) => MC.S[k][k] / f), pairs, se,
+      uncorrelated: pairs.every((q) => !(Math.abs(q.r) > 2 * se)) };
+    return { rates: { pool: own.map(() => pool), own, unsplit, split, matrix, bandSplit },
+      layers: ML, bands: MB, counts, z: { unsplit: zU, split: zS, matrix: Z, bandSplit: zB } };
+  }
+
+  const FITS = [
+    { id: 'unsplit', name: 'One z on the total (unsplit)' },
+    { id: 'split', name: 'One z per layer (split)' },
+    { id: 'matrix', name: 'Joint blend of the layers (matrix Z)' },
+    { id: 'bandSplit', name: 'One z per size band (band split)' },
+    { id: 'pool', name: 'Collective only (z = 0)' },
+    { id: 'own', name: 'Own experience only (z = 1)' },
+  ];
+
+  // ---------------------------------------------------------------- the floor (true moments)
+
+  /** MSE of the total for one cohort of volume W under the matrix Z, collective known: 1ᵀ[(I − Z)Λ(I − Z)ᵀ + Z(S/W)Zᵀ]1. */
+  function mseTotal(Lam, S, W, Z) {
+    const P = Lam.length, IZ = add(eye(P), Z, -1);
+    return q1(add(mul(mul(IZ, Lam), tr(IZ)), scale(mul(mul(Z, S), tr(Z)), 1 / W)));
+  }
+  const diag = (v) => v.map((x, i) => v.map((_, k) => (i === k ? x : 0)));
+
+  /**
+   * The four blends with the true moments and the known collective, per cohort and volume-weighted: exact given
+   * Λ, S̄ (Layers.matrix_le_split, matrix_le_unsplit: the matrix blend is never worse, in every world).
+   */
+  function floors(world, ex) {
+    const W = world.w.map(sum), Wall = sum(W), P = world.P, out = {};
+    const { Lam, S } = ex.layers, B = ex.bands;
+    const Zs = {
+      unsplit: (x) => scale(eye(P), zBS(q1(Lam), q1(S), x)),
+      split: (x) => diag(Lam.map((r, k) => zBS(r[k], S[k][k], x))),
+      matrix: (x) => mul(Lam, inv(add(Lam, S, 1 / x))),
+      pool: () => zeros(P), own: () => eye(P),
+    };
+    for (const id in Zs) { const per = W.map((x) => mseTotal(Lam, S, x, Zs[id](x))); out[id] = { per, mean: sum(per.map((m, j) => W[j] * m)) / Wall }; }
+    const perB = W.map((x) => mseTotal(B.Lam, B.S, x, diag(B.Lam.map((r, k) => zBS(r[k], B.S[k][k], x)))));
+    out.bandSplit = { per: perB, mean: sum(perB.map((m, j) => W[j] * m)) / Wall };
+    const perBM = W.map((x) => mseTotal(B.Lam, B.S, x, mul(B.Lam, inv(add(B.Lam, B.S, 1 / x)))));
+    out.bandMatrix = { per: perBM, mean: sum(perBM.map((m, j) => W[j] * m)) / Wall };
+    return out;
+  }
+
+  // ---------------------------------------------------------------- many draws
+
+  /** n draws: per fit the mean volume-weighted squared error of the total against the true level, and its SE. */
+  function simulate(world, n, seed) {
+    const r = E.rng(seed), W = world.w.map(sum), Wall = sum(W), acc = {}, cnt = { r: [], disp: [] };
+    for (const f of FITS) acc[f.id] = { s: 0, ss: 0 };
+    for (let k = 0; k < n; k++) {
+      const { level, data } = draw(world, r), f = fit(data);
+      for (const g of FITS) { const e = sum(f.rates[g.id].map((x, j) => W[j] * (x - level[j]) ** 2)) / Wall; acc[g.id].s += e; acc[g.id].ss += e * e; }
+      cnt.r.push(f.counts.pairs.map((q) => q.r)); cnt.disp.push(f.counts.disp);
+    }
+    const out = {};
+    for (const id in acc) { const m = acc[id].s / n; out[id] = { mse: m, se: Math.sqrt(Math.max(acc[id].ss / n - m * m, 0) / n) }; }
+    const avg = (rows) => rows[0].map((_, i) => sum(rows.map((x) => x[i])) / rows.length);
+    out.counts = { r: avg(cnt.r), disp: avg(cnt.disp) };
+    return out;
+  }
+
+  /** The data the fit sees, one row per cohort, year and band. */
+  function toCSV(data) {
+    const lines = ['cohort,year,volume,band_lower,claims,losses'], b = [0, ...data.cuts];
+    data.N.forEach((r, j) => r.forEach((N, t) => N.forEach((n, k) => lines.push(`${j + 1},${t + 1},${+data.w[j][t].toPrecision(10)},${b[k]},${n},${+data.L[j][t][k].toPrecision(10)}`))));
+    return lines.join('\n') + '\n';
+  }
+
+  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, simulate, toCSV };
+});
