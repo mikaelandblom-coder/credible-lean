@@ -633,3 +633,12 @@ what was built, studied and proved. Order as they stood in the plan.
   *S readout done 2026-11-30:* below the Ẑ table, the spread `S` of the fitted blend and BLUP on corrBS's `K̂`
   (`Engine.blupBlendSpread`, `F.blupSpread`) in % of the blend's MSE, and the safe range `(1 − θ)S` at θ = ¼, ½, ¾
   (`mixLoss_le_zero_iff`); no θ̂ step (S64). Node test "BLUP against the blend".
+- [x] Cohort trend lines step (2026-11-27, `LineResidualsMoments.integral_correctedLambda_pooled`): level + slope
+  per cohort, `ŝ²` and `ρ̂ŝ²` with SUR divisors `T − 2p + tr(PᵢPⱼ)` (handbook `res:lineResid`), corrected `Λ̂`,
+  joint damped BLUP (S67); show the 2 × 2 `Z`. Engine helpers exist in `studies/runs/vector-lambda-shocks.js`.
+  *Forecast (2026-11-27, `CoreVector.VecEstimates.forecast_mse_optimal`, handbook `res:vecForecast`):*
+  show next period's level `a + b(T+1)` per cohort as `cᵀ·BLUP`, with the error bar `cᵀ linMse c` (world vs fit).
+  *Built 2026-11-30:* card "Cohort trend lines" (`app/lines.js`, Node tests `app/lines.test.js`): world with level +
+  slope per cohort, year shocks and unequal volume shapes; fits own / portfolio trend / shocks ignored (S66) / joint
+  (S67, recommended); estimates against truth, the own 2 × 2 `Ẑ`, next year's level with its plug-in error bar
+  (runs 10–15% low: estimation noise left out), many draws against the joint floor.

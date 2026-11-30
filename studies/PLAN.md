@@ -417,11 +417,6 @@ Finished items are in `studies/PLAN-done.md`.
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
   substitute: small classes' rates are near the collective, so their σⱼ² is near the pooled one; held out it is
   ≥ BS (small classes 104.7 [100.5, 109.2]). No app change.
-- [ ] Cohort trend lines step (2026-11-27, `LineResidualsMoments.integral_correctedLambda_pooled`): level + slope
-  per cohort, `ŝ²` and `ρ̂ŝ²` with SUR divisors `T − 2p + tr(PᵢPⱼ)` (handbook `res:lineResid`), corrected `Λ̂`,
-  joint damped BLUP (S67); show the 2 × 2 `Z`. Engine helpers exist in `studies/runs/vector-lambda-shocks.js`.
-  *Forecast (2026-11-27, `CoreVector.VecEstimates.forecast_mse_optimal`, handbook `res:vecForecast`):*
-  show next period's level `a + b(T+1)` per cohort as `cᵀ·BLUP`, with the error bar `cᵀ linMse c` (world vs fit).
 - [ ] Gain against price (2026-11-24, S53–S55, `studies/runs/price-formula.js`): a data-side choice between
   fits from formulas, not simulation. Oracle gap from the fitted `K̂` (exact for given parameters,
   `CoreMoments.mse_blend_eq_blup_add`) against the first-order price from the plug-in moments of the
