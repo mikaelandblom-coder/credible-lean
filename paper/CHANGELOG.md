@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Appendix "Changes from the thesis", *Beyond the thesis*: now lists every finding (43–51 and 56–58 were missing).
 - Abstract: names the formalized base (classical results proved in one notation) and the long-run project; drops the stale count of 42 findings.
 - Introduction: a fourth contribution, the formalized base (classical credibility results proved in Lean in one notation, as special cases of a few theorems about $K$); new paragraph "A long-run project" in How to read this paper; Conclusion: new paragraph "What comes next".
 - The Wisconsin property fund: the review is closed; new paragraph "What the fund shows" (blend per layer, matrix blend when layer noise is correlated; the three tariff steps with γ_Q; five held-out years cannot choose the fit) and what is left open.

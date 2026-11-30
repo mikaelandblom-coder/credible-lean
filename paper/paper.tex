@@ -3318,16 +3318,24 @@ New results, each explained in its own section.
   \item[Beyond the blend (§\ref{sec:blup}).] The best linear unbiased
     predictor of any target with a design for the means, the exact price of
     the blend form and of any restricted rule, recency weighting included
-    (\finding{18}).
+    (\finding{18}); on a fitted $\hat K$ its extra price against the blend's has
+    no sign (\finding{45}).
   \item[Special cases (§\ref{sec:special}).] What ignoring or damping
-    correlation costs at worst (\finding{19}, \finding{20}).
+    correlation costs at worst (\finding{19}, \finding{20}), and what
+    Bühlmann--Straub fitted on correlated cohorts costs (\finding{49},
+    \finding{50}).
   \item[Balance (§\ref{sec:balance}).] The best balanced blend and the
-    common shift (\finding{15}, \finding{16}); clipping $z$ (\finding{36}).
+    common shift (\finding{15}, \finding{16}); balancing as a choice of
+    portfolio level (\finding{46}); clipping $z$ (\finding{36}).
   \item[Fitting (§\ref{sec:estimation}).] A fit with no hand-set
     parameters; the exact error split of a fitted model; the price of
     fitting Bühlmann--Straub and of a variance per cohort, and choosing the
     fit by gain against price (\finding{37}); the bias of estimated weights
-    under skewed claims (\finding{35}).
+    under skewed claims (\finding{35}); the plug-in variances and $\hat\rho$,
+    whose biases the rates do not follow (\finding{47}, \finding{48}), and the
+    cap on trusting a cohort's own variance (\finding{51}); one common
+    covariance needs nearly equal volumes (\finding{56}), while one pooled
+    correlation is cheap when there is none (\finding{57}, \finding{58}).
   \item[Beyond second moments (§\ref{sec:beyond}).] Variances of any
     quadratic estimator from cumulants, a variance function, what normal
     theory assumes, and the sign of the cross term under heavy tails
@@ -3338,10 +3346,13 @@ New results, each explained in its own section.
     group effects by Henderson's equations (\finding{13}); crossed levels
     (row and column effects), their three credibility factors, a cell without
     data, unbiased pair estimators, and the bias of the classical
-    analysis-of-variance estimators under correlated noise (\finding{42}).
+    analysis-of-variance estimators under correlated noise (\finding{42}); a
+    $2\times 2$ table cannot estimate its variances (\finding{44},
+    Section~\ref{sec:open}).
   \item[Choosing the cohorts (§\ref{sec:cohorts}).] When merging pays, when
     optimal cohorts are intervals, and when a variance per group breaks that
-    (\finding{6}, \finding{14}, \finding{41}); held-out years rarely decide
+    (\finding{6}, \finding{14}, \finding{41}); why merging when the gap
+    looks small loses to both fixed rules (\finding{43}); held-out years rarely decide
     between two good fits (\finding{60}).
   \item[Monthly data (§\ref{sec:factor}).] Shocks that do not shrink with
     volume (\finding{23}); the season (\finding{24}); a persistent common

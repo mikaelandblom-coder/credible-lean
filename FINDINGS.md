@@ -2,6 +2,125 @@
 
 Gaps, extra hypotheses and new results found while formalizing.
 
+The entries below are in the order they were found; their numbers are cited by the paper, the
+handbook, the blueprint and the app, so they never change. This index groups them by topic (as the
+paper's sections). Status: **proved** (Lean, the whole claim), **partly** (Lean for the main
+statement, the rest numerical or argued, as the entry says), **numerical** (exact computation or
+simulation, not in Lean), **remark** (modelling or discussion). "→ n": read together with Finding n.
+
+**Thesis gaps and the model**
+
+| # | Claim | Status |
+|---|---|---|
+| 1 | `K ≻ 0` needs `τ² > 0` and `ρ ⪰ 0`, not "covariance matrix" | proved |
+| 2 | The thesis needs `J ≥ 2` (eq. (26) is `0/0` at `J = 1`) | proved |
+| 3 | Below the singularity, `z₁ > 1` iff `σ₁ < σ₂ρ` | proved |
+| 7 | Estimators need `T ≥ 2`, `J ≥ 2`; eq. (13) has `1/T` for `1/J` | proved |
+| 11 | Results are distribution-free; `ρ ⪰ 0` holds whenever the model is consistent | proved |
+| 12 | The same for unequal lengths, with the per-period condition of Finding 8 | proved |
+
+**Weights, the factor and the blend**
+
+| # | Claim | Status |
+|---|---|---|
+| 4 | `b₁ = z₁/(z₁ + z₂)` for two cohorts; fails from three | proved |
+| 5 | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly |
+| 17 | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved |
+| 36 | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved |
+| 18 | Exact price of the blend against the BLUP; when they coincide | proved |
+| 45 | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved |
+
+**Ignoring or fitting correlation**
+
+| # | Claim | Status |
+|---|---|---|
+| 19 | Ignoring correlation costs at most `1/(1 − δ²)`; the stated MSE is off at first order | proved |
+| 20 | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved |
+| 49 | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly |
+| 50 | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved |
+| 56 | One common covariance needs nearly equal volumes | proved |
+| 57 | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved |
+| 58 | With a volume spread that share can be 9–15 times larger | numerical |
+
+**Balance and portfolio level**
+
+| # | Claim | Status |
+|---|---|---|
+| 15 | Best balanced blend: closed form, poor way to balance | proved |
+| 16 | The common shift is the best balanced correction only without correlation | proved |
+| 35 | Under skewed claims, estimated variances under-price; balance removes it | partly |
+| 46 | Balancing swaps the fit's portfolio level for the target's | proved |
+
+**Fitting the second moments**
+
+| # | Claim | Status |
+|---|---|---|
+| 37 | `B` is uncorrelated with `P`, `Qn` only under three conditions | proved |
+| 38 | Estimating the noise variance flips the sign of its kurtosis term → 39 | proved |
+| 39 | Heavy-tailed noise can raise BS's plug-in MSE (volume in one year) | proved |
+| 40 | The level part of the cross term has no sign for the BLUP | numerical |
+| 47 | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
+| 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
+| 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
+| 60 | Held-out years rarely choose between two good fits | proved |
+
+**Cohorts observed over different periods**
+
+| # | Claim | Status |
+|---|---|---|
+| 8 | `K ≻ 0` for any overlap pattern under a per-period condition | proved |
+| 9 | Eq. (39)'s `T − 2` becomes a volume-weighted per-pair count | proved |
+| 10 | Balance survives unequal lengths | proved |
+
+**Groups, crossed levels and choosing the cohorts**
+
+| # | Claim | Status |
+|---|---|---|
+| 13 | With group levels, `τ̂²` is biased by the within-group pairs | proved |
+| 42 | Crossed ANOVA estimators are biased under correlated noise | proved |
+| 44 | A 2×2 crossed table cannot estimate its variances | proved |
+| 6 | Equal credibility is not grouping; when merging pays → 43 | partly |
+| 14 | Optimal cohorts are intervals for pooling and a common variance, not in general | partly |
+| 41 | With its own `τ²` per group, optimal groups need not be intervals | partly |
+| 43 | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
+
+**Monthly data: shocks, season, common factor**
+
+| # | Claim | Status |
+|---|---|---|
+| 23 | A common shock does not shrink with volume; fixed `ρᵢⱼ` makes it | remark |
+| 24 | The season does not drop out of the 12-month predictor | proved |
+| 25 | Positive autocorrelation does not keep the weights positive | proved |
+| 26 | The shock fit absorbs only part of a persistent factor | proved |
+| 27 | Cohort-specific means hide the cohort level from invariant estimators | proved |
+| 28 | Under a cohort season the covariance is seen only through repeated months | proved |
+| 29 | With two years, `s²` needs volumes that vary over the calendar | proved |
+| 30 | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
+| 31 | The factor drops out of relativities only with matching month weights | proved |
+| 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
+
+**Several quantities: trend, frequency × severity, layers, tariff**
+
+| # | Claim | Status |
+|---|---|---|
+| 21 | A known trend moves no weight; an estimated one moves relativities | proved |
+| 22 | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved |
+| 32 | Separate equals joint frequency × severity without block diagonality | proved |
+| 33 | The bias of the pure premium `φ̂ψ̂` is exact | proved |
+| 52 | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
+| 53 | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
+| 54 | With a claim stream per band, only shared shocks correlate bands | proved |
+| 59 | Layer moments are unbiased only with one volume per cell | partly |
+| 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
+| 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
+
+**Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
+cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the best blend with known parameters;
+"points of the floor" are percent of it. *Law (a)*: the first-order price of Bühlmann–Straub's fitted
+`ẑ = 1 − v̂/S²` in the balanced world (`Cumulants.bsPrice_of_balanced`, S56). *S1, S2, …*: studies in
+`studies/LOG.md`. *G1, G3, G7*: items of the app plan, `studies/PLAN.md`. *Bridge 3*: a section of
+`Credibility/Hierarchical.lean` (the §2.8 estimators with a shared level).
+
 1. **Positive-definiteness of `K`.** After eq. (20) the thesis says "since
    `K` is a covariance matrix it is positive definite". A covariance matrix
    is only positive *semi*definite; `K` is positive definite here because
@@ -28,8 +147,8 @@ Gaps, extra hypotheses and new results found while formalizing.
    `σⱼ = 1`, `ρ₁₂ = 1/4`, `ρ₁₃ = ρ₂₃ = 0` (`Model.exists_b_ne_z`, *proved*).
    It also fails for equal correlations `ρᵢⱼ = ρ` when the `σⱼ` differ:
    `ρᵢⱼ = 1/2`, `σ = (1, 1, 2)` (`Model.exists_b_ne_z_equalCorr`, *proved*).
-   Both via the converse of item 5. For `J ≥ 3` the right condition is
-   item 5.
+   Both via the converse of Finding 5. For `J ≥ 3` the right condition is
+   Finding 5.
 5. **Equal covariances (new, any `J`).** If all cohort pairs have the same
    covariance `σ²ᵢⱼρᵢⱼ = c`, then `bⱼ = zⱼ/z_*` and the proposed factor is
    `zⱼ = τ²/(τ² + σ²ⱼⱼ - c)`, i.e. eq. (32) with `σ₁σ₂ρ` replaced by `c`
@@ -48,7 +167,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    any correlation matrix with equal row sums gives `b = z/z_* = u/J`
    (e.g. `J = 4`, off-diagonal covariances `0.5, -0.1, 0.2, 0.2, -0.1, 0.5`).
 6. **Equal credibility is not grouping (discussion, no Lean).** Under
-   equal covariances (item 5), `bⱼ = zⱼ/z_*`, so cohorts with the same `z`
+   equal covariances (Finding 5), `bⱼ = zⱼ/z_*`, so cohorts with the same `z`
    get the same weight. The collective estimate `μ̂ = Σ bⱼ μ̂ⱼ` then sees them
    only through the sum of their `μ̂ⱼ`: pooling them is lossless for `μ̂`.
    But this is not the grouping that clustering (e.g. arXiv:2611.07110) is
@@ -69,8 +188,8 @@ Gaps, extra hypotheses and new results found while formalizing.
    the thesis model (`d = 2τ²`) merging never pays. Inside a large
    portfolio (`μ` known) the threshold is lower (equal `σ`, `ρ = 0`:
    merge iff the shared share of level variance `φ > (1+z²)/2`, against
-   `1/(2-z)` for the pair alone); it has no simple general form. Open: the
-   winner's curse when the merge is decided from the same data.
+   `1/(2-z)` for the pair alone); it has no simple general form. Deciding the
+   merge from the same data (the winner's curse): Finding 43.
 7. **Estimation needs `T ≥ 2` and `J ≥ 2`; a typo in eq. (13).** The
    §2.8 estimators (eq. (39)) are unbiased (`Estimation.sigRhoHat_unbiased`,
    `tauHat_unbiased`, `KHat_unbiased`, *proved*), but the thesis never states
@@ -99,7 +218,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    `Tᵢ = Tⱼ`. Checked exactly against the data covariance for a random
    3-cohort pattern. One shared period `t` suffices if both cohorts are also
    observed elsewhere: the denominator is then
-   `(wᵢ*wⱼ*/Sᵢⱼ)(1 − ωᵢ)(1 − ωⱼ) > 0`, which sharpens the `T ≥ 2` of item 7
+   `(wᵢ*wⱼ*/Sᵢⱼ)(1 − ωᵢ)(1 − ωⱼ) > 0`, which sharpens the `T ≥ 2` of Finding 7
    (`Unequal.den_of_overlap_singleton`, `sigRhoHat_unbiased`,
    `tauHat_unbiased`, `KHat_unbiased`, *proved*).
 
@@ -270,8 +389,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    cohort `j` has the same covariance `c ≠ Kⱼⱼ` with every other cohort
    estimate, and then `z = τ²/(Kⱼⱼ − c)`. That holds always for two cohorts
    (so §2.7 loses nothing), for equal covariances (Finding 5) and for
-   independent cohorts; it corrects the "only for independent cohorts" of
-   Finding 16. Otherwise the blend is strictly worse. Example (as in
+   independent cohorts (Finding 16 uses this condition). Otherwise the blend is strictly worse. Example (as in
    Finding 16: `τ² = 1`, `v = (0.5, 1, 3)`, `ρ = 0.5`, optimal `z`): MSE of
    the blend `0.4961, 0.8668, 1.5492` against `0.4827, 0.8404, 1.5470` for
    the BLUP, i.e. 2.8%, 3.1%, 0.1% above. The BLUP weights for cohort 1 are
@@ -376,6 +494,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    the predictor, as in Finding 18), so the gap needs correlated cohorts and three or more
    of them; with `L = I ⊗ Λ` it is small. As Bühlmann (1974) found for one risk, restricted
    predictors are not ordered: don't claim an order between the vector and separate blends.
+   With one collective shared by the components the order holds (Finding 52).
 
 23. **A common period shock does not shrink with volume; the thesis's fixed `ρᵢⱼ` makes it
    shrink (new; modelling remark, no Lean statement affected).** Eq. (16) gives
@@ -774,7 +893,7 @@ Gaps, extra hypotheses and new results found while formalizing.
 
 43. **Merging when the gap looks small loses to both fixed rules, for every threshold (new; under
    normal noise; proved: `PreTest.integral_sq_pretest`, `PreTest.lt_gapRisk_of_tie`,
-   `PreTest.pretest_mse_gt`).** Item 6 and `Merging.merge_iff` rank
+   `PreTest.pretest_mse_gt`).** Finding 6 and `Merging.merge_iff` rank
    merging against keeping two cohorts separate for a choice made in advance. The plug-in version,
    merge iff `(X₁ − X₂)² < c` (`notes/merging-cohorts.md` §4), decides with the same data. For fixed
    levels with gap `δ`, `D = X₁ − X₂ ~ N(δ, V)` and `a = (v₁ − c₁₂)/V`, every such rule's error is
@@ -821,7 +940,8 @@ Gaps, extra hypotheses and new results found while formalizing.
    price is the lower one in 11.7% of directions (S73), so the sign of the difference depends on `Var θ̂`.
    Size (S73, J = 8, T = 5, weights on corrBS's `K̂`): at app volume with σⱼ spread 2 and ρ = 0.3–0.6 the
    BLUP's extra price is +32 to +38 points of the floor against a gain of 3–12; with equal σⱼ it is at most
-   +4. So `Engine.gainPrice`'s "none extra" understates the BLUP's price exactly where S72 saw it lose.
+   +4. So the app's former "none extra" for the BLUP's price (since removed from `Engine.gainPrice`) understated it
+   exactly where S72 saw it lose.
    Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under
    gamma noise the raw BLUP loses only +6 there (S74), so the cross term is about −25 points, and a
    bootstrapped gain-against-price verdict picks no better than always-BLUP (S74). S72's loss of the
@@ -865,7 +985,8 @@ Gaps, extra hypotheses and new results found while formalizing.
    corrBS's rate error by 4 points of the floor on average (up to 44 at `T = 3`, σⱼ spread 2); it gains
    only with equal σⱼ and short histories (−5 to −9 at app volume). Unbiased inputs to `ζⱼ = β²/(β² + Wⱼ)`
    do not give the better `ζⱼ` for the rates: the downward bias of `Wⱼ` shrinks the σⱼ² less, which pays
-   when they differ. The app keeps the raw `Wⱼ` (corrected one: `opts.corrW`). Open (hypothesis): the
+   when they differ. The app kept the raw `Wⱼ` (corrected one: `opts.corrW`); since S92 its default is the volume-based `Wⱼ` of
+   Finding 51. Open (hypothesis): the
    rates' loss is asymmetric in `ζ`, so the target for `ζ` is not `β²/(β² + Var σ̂²)`.
 
 48. **corrBS's `ρ̂` is biased up by the low level of the `σ̃ⱼ²`, and fixing either changes nothing for the rates
@@ -907,7 +1028,7 @@ Gaps, extra hypotheses and new results found while formalizing.
    route here: the true and working forms are not within constant factors (ratio of the two-cohort
    eigenvalue bound up to 40 at `r = 0.5`), so the proof uses the rank-one structure instead. Open: a
    sharp general-`J` bound for the fitted model; for equal covariances `c` (Finding 5) the shift lemma
-   applies at any `J` and gives `hᵀKh = c²/(kⱼ + (Σᵢ≠ⱼ 1/kᵢ)⁻¹)`, `kᵢ = τ² + vᵢ − c` (derivation).
+   applies at any `J` and gives `hᵀKh = c²/(kⱼ + (Σᵢ≠ⱼ 1/kᵢ)⁻¹)`, `kᵢ = τ² + vᵢ − c` (derivation; the bound is proved in Finding 50).
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:
@@ -950,8 +1071,9 @@ Gaps, extra hypotheses and new results found while formalizing.
    layers and blend each. A cohort's level is then a vector (one pure premium per layer), and three blends of
    the total are: *unsplit*, one `z` on the total (`Z = zI`); *split*, one `zℓ` per layer (`Z = diag z`, the
    primary/excess plan, Robbin 2013); the *matrix blend* `Z* = Λ(Λ + S)⁻¹` (`CoreVector`; B&G ch. 7), where
-   each layer's blend also reads the other layers. Both restricted blends are particular `Z`, so `Z*` is
-   at least as good for the total (any premium `aᵀμⱼ`), whatever the moments. Between the two restricted ones
+   each layer's blend also reads the other layers. Both restricted blends are particular `Z` with the same
+   collective, so `Z*` is at least as good for the total (any premium `aᵀμⱼ`), whatever the moments. (If each
+   layer instead shrinks to its own GLS collective, as the separate blends of Finding 22 do, the order can fail.) Between the two restricted ones
    there is no order. Known collective, two layers: (i) levels sharing one cohort deviation (`Λ = 11ᵀ`) and
    comparable noise `S = [[1, ½], [½, 1]]`: each layer's own best `z` is ½, MSE 7/4, against 12/7 for one
    `z = 4/7` on the total (split loses 2%; 12.5% at `S = I`); (ii) independent levels (`Λ = I`) and a noisy top
