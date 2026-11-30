@@ -3039,10 +3039,16 @@ distribution (\hb{res:heldout}{60}): in sample the same score carries an optimis
 term, Efron's covariance penalty, which the sort inflates. And for one pair under
 normal noise the curse is exact: merging iff the gap looks small is hard
 thresholding of the gap, worse than both fixed rules near their tie for every
-threshold (\finding{43}). The held-out score is also weak: one year's
-expected score difference between two fits is small against its noise, so a
-few held-out years rarely pick the better of two good fits, even one 14--48\%
-better (\finding{60}, \study{103}). In simulation the held-out score does not rescue
+threshold (\finding{43}). The held-out score is also weak, for a reason that
+holds in every world: two good fits differ in true error only at second order in
+how far apart their predictions are, while the held-out year's noise moves their
+score difference at first order. So one year's expected score difference is at
+most $\sqrt{\bar M W/(c\sigma^2)}$ standard deviations of its noise, with $\bar M$
+the two fits' mean error, $W$ the volume and $c\sigma^2$ the smallest noise
+variance per unit volume left after a year shock, for every distribution
+(\finding{60}). In the app's worlds a few held-out years pick a fit that is truly
+14--48\% better in only 1--15\% of draws (\study{103}). Take the fit the theory
+recommends; keep held-out scores for structural choices such as groups or none. In simulation the held-out score does not rescue
 cuts of the sorted estimates (\study{96}): choosing among all cuts and one group on
 held-out years still loses to one group almost everywhere, since the smallest of
 many noisy scores is nearly always a split; comparing one group with the whole

@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Choosing the cohorts: the held-out paragraph now gives the reason (first-order noise against a second-order gap) and the effect-size bound $\sqrt{\bar M W/(c\sigma^2)}$, proved for every distribution (Finding 60), with the practical rule.
 - Several quantities per cohort: new paragraph "Fitted layer moments": the layer moments are estimated without bias with one volume per cell (Finding 59); fitting them costs the matrix blend a price split does not pay for one layer's premium (Finding 61); on the Wisconsin data the matrix blend still wins for layers and ties with split for size bands (S104). New watch-out: with fitted moments the matrix blend's guarantee is gone.
 - The Wisconsin property fund: the layer bullet now says the matrix blend beats split by 14% of the floor in an entity bootstrap (S104), replacing "adds nothing here".
 - Choosing the cohorts: held-out years rarely decide between two good fits (Finding 60, S103).
