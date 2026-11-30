@@ -372,6 +372,28 @@ Finished items are in `studies/PLAN-done.md`.
   the literature, unread: trimming large claims at an MSE-optimal threshold (Gisler 1980; robust credibility,
   Künsch 1992, Gisler & Reinhard 1993), the excess priced separately.
   *S93 (2026-11-29, step 3, `runs/lgpif-layers.js`):* on LGPIF split beats unsplit on MAE (−2.3% of pool ± 0.8), matrix no better than split (Λ̂ ≈ 0 above layer 1), MSE separates nothing; freq×sev under-prices 9%, its moment bias correction fails, rescaled it is no better than unsplit.
+  *(c) plan, owner 2026-11-30: does it beat the standard approach on LGPIF?* S93 compared credibility variants
+  without covariates; on MSE nothing separates from the pool, on MAE the layer/band split beats unsplit BS by
+  ~2% of pool (3 SE). The fair benchmark is a GLM with covariates, as in Frees' textbook on these data.
+  1. *Literature first:* how LGPIF is modelled and scored (Frees, *Loss Data Analytics*; Frees, Lee & Yang
+     2016, multivariate frequency–severity on LGPIF, to check; Gini index for ranking, Frees, Meyers & Cummings
+     2011); GLM + credibility on residuals (Ohlsson & Johansson 2010; B&G ch. 8). Note in `literature.md`.
+  2. *Benchmark GLM, fitted per held-out fold:* Tweedie (or Poisson frequency × gamma severity) on entity-year
+     pure premium, offset log coverage, covariates entity type, log deductible, Fire5, alarm credit, no-claim
+     credit; the covariates are in `PropertyFundInsample.csv`. No hand-set hyperparameters: the Tweedie power by
+     profile likelihood or fixed at a documented default with a sensitivity line.
+  3. *Credibility on top:* each entity's experience relative to its GLM prediction (multiplicative,
+     `X_jt / μ̂_jt`, volume `μ̂_jt · w_jt`), blended unsplit, per layer, per size band and matrix, with the same
+     moment estimates as S93; the prediction is GLM × blended relativity.
+  4. *Scoring:* leave one year out (2006–2010) as in S93, plus 2011 out of sample if the file is found (not at the
+     guessed paths in the textbook repo; ask the owner). Metrics: Gini index of the held-out losses ordered by
+     prediction/premium (ranking), MAE and MSE, pred/act (level); entity-clustered SEs for paired differences.
+  5. *Correlated cohorts (the thesis's core):* test whether entities in the same county or of the same type
+     share year shocks (cross-entity residual correlation); if so, the correlated blend (`fitVC`) on the
+     relativities as one more column.
+  6. *General target:* turn whatever ranks into a statement (e.g. credibility on GLM relativities is the
+     blend on a `K` scaled by μ̂, so Findings 52–54 carry over), Lean if it is new.
+  Output: `runs/lgpif-glm.js`, S94; answer for the owner: GLM vs GLM + credibility vs GLM + split credibility.
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)
