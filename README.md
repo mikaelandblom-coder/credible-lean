@@ -1,46 +1,63 @@
-# correlated-credibility
+# credible-lean
 
 [![Blueprint](https://github.com/mikaelandblom-coder/credible-lean/actions/workflows/blueprint.yml/badge.svg?branch=main)](https://github.com/mikaelandblom-coder/credible-lean/actions/workflows/blueprint.yml?query=branch%3Amain)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24054631.svg)](https://doi.org/10.5281/zenodo.24054631)
 
-Credibility theory for data that are correlated across cohorts, with every
-result machine-checked in Lean 4 + Mathlib. It starts from the master thesis
-*Generalized Bühlmann–Straub credibility theory for correlated data*
-(M. Andblom, actuarial mathematics, Stockholm University, 2023:2;
-[published version](https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-219872))
-and extends it.
+Credibility theory for data that are correlated across cohorts, from first
+and second moments only, with every result machine-checked in Lean 4 +
+Mathlib. The main document is the paper
+**[*Credibility from second moments: a guide*](https://mikaelandblom-coder.github.io/credible-lean/paper/)**.
+The project grew out of the master thesis *Generalized Bühlmann–Straub
+credibility theory for correlated data* (M. Andblom, actuarial mathematics,
+Stockholm University, 2023:2;
+[published version](https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-219872)),
+formalizes it, and extends it.
 
-Cohorts observed in the same period are often correlated (a common market,
-a common claims climate). The thesis shows how to keep the credibility blend
-`zⱼ μ̂ⱼ + (1 − zⱼ) μ̂` optimal anyway: the portfolio mean `μ̂` uses GLS weights
-`b = K⁻¹1 / 1ᵀK⁻¹1`, and
+Cohorts observed in the same period are often correlated (a storm, an
+inflation shock, a surge in demand). The credibility blend
+`zⱼ μ̂ⱼ + (1 − zⱼ) μ̂` stays optimal anyway: the portfolio mean `μ̂` uses GLS
+weights `b = K⁻¹1 / 1ᵀK⁻¹1`, and
 
     zⱼ = (1 − bⱼ) τ² / (τ² + σⱼⱼ² − s²),
 
-which reduces to Bühlmann–Straub when the correlations vanish.
+which reduces to Bühlmann–Straub when the correlations vanish. Everything is
+read off one matrix, the covariance `K` of the cohort estimates; each new
+situation is a new `K` for the same machinery.
 
 ## Main results
 
-- **Correlation can push `z` above one.** For two cohorts, `z₁ > 1` exactly
-  when `σ₁ < σ₂ρ`, whatever `τ²`. The blend itself stays continuous through
-  the point where `z₁` changes sign (findings 3, 17).
+- **Correlation can push `z` above one, or below zero.** For two cohorts,
+  `z₁ > 1` exactly when `σ₁ < σ₂ρ`, whatever `τ²`, and nothing has gone
+  wrong (findings 3, 17).
 - **Distribution-free, for real.** Any random variables with the assumed
   first and second moments give these covariances, and `zⱼ` minimises the
-  actual mean squared error. Such variables exist exactly when the
-  correlation matrix is positive semidefinite (finding 11).
-- **The cost of ignoring correlation is bounded.** Using Bühlmann–Straub on
+  actual mean squared error (finding 11).
+- **The cost of ignoring correlation is bounded.** Bühlmann–Straub on
   correlated cohorts costs at most a factor `1/(1 − δ²)` in mean squared
-  error, where `δ` measures how far the correlations are from zero
-  (findings 19, 20).
-- **Choosing cohorts.** For exposure-weighted pooling, the optimal cohorts
-  are intervals of the sorted levels, so dynamic programming finds them
-  exactly (finding 14).
-- **Beyond the thesis:** cohorts observed over different periods, shared
-  levels within groups (towards hierarchical credibility), balance, and
-  forecasting.
+  error (findings 19, 20).
+- **Fitting without hand-set parameters, and its price.** The models are
+  fitted from the data alone; what fitting from the same data costs is
+  proved exactly and to first order, also for skewed and heavy-tailed
+  claims (findings 35, 38, 39, 45, 57, 58).
+- **Any target, any `K`.** The best linear unbiased predictor of any target
+  with fixed effects; a tariff first, then experience, is the joint BLUP
+  (finding 55).
+- **More situations, same machinery.** Unequal histories, shared group
+  levels, crossed levels (country × car type), monthly card data with a
+  season and a persistent demand factor, frequency × severity, a known
+  trend.
+- **Claim-size layers.** The matrix blend over a cohort's layer vector beats
+  split and unsplit credibility when the moments are known; with fitted
+  moments its price and its break-even against split are in closed form
+  (findings 52–54, 59, 61–63).
+- **Choosing cohorts.** Optimal pooled cohorts are intervals of the sorted
+  levels (finding 14), and held-out years rarely choose between two good
+  fits (finding 60).
+- **A real portfolio.** The Wisconsin local government property fund as a
+  worked case study in the paper.
 
-The full list, including where the thesis needed an extra hypothesis, is in
-**[FINDINGS.md](FINDINGS.md)**.
+All 63 findings, including where the thesis needed an extra hypothesis, are
+in **[FINDINGS.md](FINDINGS.md)**.
 
 ## Where to read
 
@@ -56,8 +73,8 @@ The handbook and paper link each result to its Lean proof.
 
 ## Status
 
-Every result is proved; there is no `sorry`. **[PROGRESS.md](PROGRESS.md)**
-lists each theorem (regenerate it with `python3 scripts/progress.py`). CI
+Every result is proved: 1568 theorems, no `sorry`.
+**[PROGRESS.md](PROGRESS.md)** lists each theorem (regenerate it with `python3 scripts/progress.py`). CI
 checks that no proved result depends on `sorry` or on axioms beyond Lean's
 standard three.
 
@@ -107,17 +124,20 @@ Blueprint and checks (needs graphviz and a TeX install with xelatex):
 App tests: `node --test app/*.test.js`.
 
 CI (`.github/workflows/blueprint.yml`) builds the blueprint, handbook and
-paper, tests the app, and deploys all four to GitHub Pages on every push to
-`main`. Cloud sessions run `setup-script.sh`, which installs elan and
-fetches the Mathlib cache; `scripts/fetch_mathlib.sh` is the fallback. [`CLAUDE.md`](CLAUDE.md)
+paper, tests the app, and deploys all five documents above to GitHub Pages on every push to
+`main`. The **lean** cloud environment runs `scripts/fetch_mathlib.sh --build`
+(installs elan, fetches the Mathlib cache, builds the project);
+`setup-script.sh` is a reference copy of that setup script. [`CLAUDE.md`](CLAUDE.md)
 has the working rules.
 
 ## Citing
 
-Use GitHub's "Cite this repository" ([`CITATION.cff`](CITATION.cff)), or the
-Zenodo concept DOI
+Please cite the paper, *Credibility from second moments: a guide*
+(GitHub's "Cite this repository" gives it, from
+[`CITATION.cff`](CITATION.cff)). To cite the code, use the Zenodo concept DOI
 [10.5281/zenodo.24054631](https://doi.org/10.5281/zenodo.24054631), which
-always resolves to the latest release. Please cite the thesis as well.
+always resolves to the latest release. The 2023 thesis is the original
+source of the correlated model.
 
 ## How it was made
 

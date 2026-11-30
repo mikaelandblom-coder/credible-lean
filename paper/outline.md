@@ -177,12 +177,12 @@ may need a paragraph.)
    after the handbook is reordered.
 5. A coverage report: proved results cited by none of handbook, paper, app,
    with an explicit "not needed" list.
-6. When sections 1–9 are done: point README and `CITATION.cff` at the paper
-   as the primary reference, and use it as the arXiv preprint ("Publication plan" below).
+6. Use the paper as the arXiv preprint ("Publication plan" below). (README and
+   `CITATION.cff` cite the paper as the primary reference since v3.0.0, 2026-11-30.)
 
 ## Publication plan (moved from the README, 2026-11-17)
 
-1. **Citable repo** (done, v2.0.0): `CITATION.cff`; Zenodo archives each
+1. **Citable repo** (done, v2.0.0; v3.0.0 2026-11-30 cites the paper first): `CITATION.cff`; Zenodo archives each
    tagged release (concept DOI 10.5281/zenodo.24054631); GitHub topics
    `credibility-theory`, `actuarial-science`, `lean4`, `formalization`.
 2. **Preprint on arXiv**: this paper (q-fin.RM, cross-list stat.AP or

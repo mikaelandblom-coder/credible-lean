@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: >-
-  If you use this formalization, please cite it as below, together with the
-  thesis it formalizes.
+  If you use this work, please cite the paper (the preferred citation below).
+  To cite the code itself, use this software entry or the Zenodo DOI.
 title: "credible-lean: a Lean 4 formalization of correlated credibility theory"
 type: software
 version: 3.0.0
-date-released: "2026-11-22"
+date-released: "2026-11-30"
 authors:
   - given-names: Mikael
     family-names: Andblom
@@ -14,15 +14,19 @@ doi: 10.5281/zenodo.24054631
 repository-code: "https://github.com/mikaelandblom-coder/credible-lean"
 url: "https://mikaelandblom-coder.github.io/credible-lean/"
 abstract: >-
-  A Lean 4 + Mathlib formalization of generalized Bühlmann–Straub
-  credibility theory for data correlated across cohorts, with a
-  leanblueprint summary and a list of gaps and new results found while
-  formalizing. Version 3 adds a toolbox for monthly data with a common
-  demand factor (best linear unbiased prediction of any target with fixed
-  effects, season, factor model, its estimation, frequency × severity),
-  the plug-in error, and a practitioner's handbook, paper and app. The Lean proofs, blueprint text and scripts were written
-  by Claude Code (Anthropic) in conversation with the author, who chose
-  the statements and directed the work; Lean checks every proof.
+  Credibility theory for data correlated across cohorts, from first and
+  second moments only, machine-checked in Lean 4 + Mathlib: the formalized
+  2023 master thesis, its extensions, a leanblueprint proof ledger, and a
+  dated list of gaps and new results found while formalizing. Version 3 adds
+  best linear unbiased prediction of any target with fixed effects (a tariff
+  first, then experience), monthly card data (season, factor model, its
+  estimation, frequency × severity), the exact and first-order price of
+  fitting from the same data, claim-size layers and the matrix blend with
+  fitted moments, choosing between fits on held-out years, a case study on
+  the Wisconsin local government property fund, and a practitioner's paper,
+  handbook and app. The Lean proofs, blueprint text and scripts were written
+  by Claude Code (Anthropic) in conversation with the author, who chose the
+  statements and directed the work; Lean checks every proof.
 keywords:
   - credibility theory
   - Bühlmann–Straub
@@ -31,6 +35,16 @@ keywords:
   - Lean 4
   - Mathlib
   - formal verification
+preferred-citation:
+  type: report
+  title: "Credibility from second moments: a guide"
+  authors:
+    - given-names: Mikael
+      family-names: Andblom
+  year: 2026
+  url: "https://mikaelandblom-coder.github.io/credible-lean/paper.pdf"
+  repository-code: "https://github.com/mikaelandblom-coder/credible-lean"
+  notes: "Living document; the title page gives the version (date and commit)."
 references:
   - type: thesis
     thesis-type: "Master's thesis"
