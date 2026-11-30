@@ -433,7 +433,7 @@ fitted matrix blend beat split held out? Is the cards in force really the volume
 
 The continuation found results that seem to be new, often gaps in the 2023 thesis itself. For any
 of them, check: is it correct, is it already known (a reference is as good an outcome as a
-confirmation), and does it matter in practice? Each is in the \Handbook{}, whose appendix \emph{Findings} lists all 50 findings with their
+confirmation), and does it matter in practice? Each is in the \Handbook{}, whose appendix \emph{Findings} lists all findings with their
 counterexamples and Lean proofs, and in \href{\repo/blob/main/FINDINGS.md}{FINDINGS.md} with the
 details.
 \begin{enumerate}\setlength{\itemsep}{1pt}
@@ -456,11 +456,25 @@ details.
   \item \textbf{The own-data weight stays bounded} where $z_j$ explodes (Finding 17, Result
     \hb{res:z}): near the two-cohort singularity $z_j$ is large or negative, but
     $c_j = b_j + z_j(1 - b_j)$ is not.
+  \item \textbf{Bühlmann--Straub fitted on correlated cohorts misses twice} (Finding 49, Result
+    \hb{res:pseudoTrue}): its $\hat\tau^2$ estimates $\tau^2$ minus the average noise covariance,
+    and its weights ignore the covariance; for two cohorts its error is still at most $1/(1 - \rho^2)$
+    times the best, but not for three.
+  \item \textbf{A short history's own variance is never fully trusted} (Finding 51, Result
+    \hb{res:vcKappa}): with its noise taken from the volumes, the trust is at most
+    $(T_j - 1)/(T_j + 1)$ for any data, so a loss-free cohort no longer gets a rate of zero.
+  \item \textbf{Layers: split need not beat the total} (Finding 52, Result \hb{res:layers}): the
+    matrix blend beats both in every world, but one factor per layer can lose to one factor on the
+    total when the layers move together with comparable noise.
+  \item \textbf{Held-out years rarely choose the fit} (Finding 60, Result \hb{res:heldout}): two
+    good fits differ at second order, a held-out year's noise at first order. Compare with Shao (1993)
+    on cross-validation between nearly equal models.
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
     Lu 2015). Checked against it and the common-effect papers (repository,
     \texttt{studies/literature.md} §10q), the blend's factor and its range, the price of the blend
-    form, balance, unequal histories and items 1--6 have no precedent found. A reader with the
+    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 were checked
+    less thoroughly. Finding 55 (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
 
