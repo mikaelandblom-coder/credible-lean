@@ -1451,6 +1451,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     severity split adds nothing beyond a level correction. Target: the condition actually needed is
     uncorrelated band noise; *done* as Finding 54 (`covariance_csum_streams`): with a stream per band it is
     exactly uncorrelated band counts, which the 0.019 / −0.004 / −0.005 above confirm.
+  *General:* none: one data set; the guarantees it tests are Finding 52 (known moments) and Finding 54.
 
 - S94. *[exact + numerical]* **How much a fitted Bühlmann–Straub lowers τ² in the app's worlds** (Finding 49, PLAN
     Pending). τ̂² of eq. (13) is quadratic in the data, so its mean is exact: `E τ̂² = (Σⱼ wⱼKⱼⱼ − Σᵢⱼ wᵢwⱼKᵢⱼ/w −
@@ -1539,6 +1540,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     portfolio of 1,227 entities. Targets: (1) the fair standard is a regularized GLM (covariate effects shrunk:
     GLMM / credibility for the coefficients, Ohlsson 2008; or the GLM's relativities blended toward 1, which is a
     credibility question in the `K` framework); (2) deviance rather than MAE in later real-data studies.
+  *General:* none: one data set.
 
 - S98. *[numerical]* **A fair standard approach: the GLM shrunk** (PLAN root issue (c), after S97; owner, 2026-11-30).
     `runs/lgpif-glm-shrink.js`, reusing S97's GLM, relativity blends and scores. S97's Tweedie GLM over-spread its
@@ -1568,6 +1570,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     layer. General target: γ CV and the credibility z are both "trust in a fitted spread"; S98 does not show which
     order of shrinking (tariff first, experience second) is optimal, a question for the `K` framework (a two-level
     blend: covariate effects as one random level, the entity as the next).
+  *General:* none: one data set; why the tariff is shrunk first is Finding 55.
 
 - S99. *[exact + numerical]* **Year-to-year spread of the tariff, and the two-level blend** (PLAN root issue (c) step 6;
     owner, 2026-11-30). **Exact** (`runs/two-level-exact.js`, Finding 55): in 200 random worlds the joint BLUP of
@@ -1589,4 +1592,5 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     depends on which type is the base (the intercept is outside the block); a sum-to-zero coding would remove that.
     For practice: before experience rating on top of a tariff, refit the tariff per year; if `Q` is well above
     `(T − 1)k`, shrink its relativities by `γ_Q`.
+  *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; checked exactly, proof planned); the sizes are one data set.
 

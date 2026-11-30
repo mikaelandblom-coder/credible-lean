@@ -78,9 +78,10 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 | 6 | Why the moments are real | true covariances and MSE; consistent iff `ρ ⪰ 0`; what "best" means, given the levels (SURE, OBP mean) | §9 | draft |
 | 7 | Beyond second moments | cumulants, independent sources, variance function (Tweedie), what "normal" means, when linear is enough, heavy tails and the cross term (Findings 38–40), symmetric and normal noise | new (from §5, §6) | draft |
 | 8 | Extensions (Cohorts observed over different periods; Groups and shared levels; Choosing the cohorts; Monthly data with a common factor; Several quantities per cohort) | unequal lengths; shared levels and groups; merging and intervals; shocks that do not shrink (Finding 23), season, factor, relativities under a factor (Finding 31); the matrix blend, Hachemeister, a known trend (Finding 21), Finding 22, frequency × severity and the pure-premium bias (Findings 32–33) | §10, §11, §12, new | draft |
-| 9 | Related work | what is used from where | §14 | draft |
-| 10 | Open directions | where to look first; fitting crossed levels, winner's curse, fits, time, short classical extensions, XoL, distribution layer, multiplicative tariffs | §13 | draft |
-| 11 | Conclusion | what the framework establishes, what changes against BS, what to do differently, what is not settled | new (2026-11-25, external review) | draft |
+| 9 | Three public data sets (Hachemeister's states; Workers' compensation; The Wisconsin property fund) | how they were scored; what each taught (trend as correlation, per-cohort variances, Finding 51; layers, bands, frequency × severity, GLM against credibility, tariff then experience, Findings 52–55); what the three agree on | new (2026-11-30; absorbs §5 "On real data") | draft |
+| 10 | Related work | what is used from where | §14 | draft |
+| 11 | Open directions | where to look first; fitting crossed levels, winner's curse, fits, time, short classical extensions, XoL, distribution layer, multiplicative tariffs | §13 | draft |
+| 12 | Conclusion | what the framework establishes, what changes against BS, what to do differently, what is not settled | new (2026-11-25, external review) | draft |
 | A | Changes from the thesis | corrections, beyond the thesis, concordance | A | draft |
 | B | Concept index | term → meaning → section | B | draft |
 | C | Notation | symbols, Bühlmann–Straub translation | C | draft |
@@ -130,6 +131,9 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
+  52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
+  bullets and its "state on <date>" line; when Finding 55 is proved, drop "awaiting its proof" in §9's opening.
 - [ ] Finding 52 (2026-11-29): claim-size layers, a paragraph near frequency × severity: matrix blend over layers beats split and unsplit; no order between those (Robbin 2017); cite Result `res:layers`.
 - [ ] Finding 54 (2026-11-30): same paragraph: the check is the correlation of band counts within a cohort, not their dispersion (Lindskog & McNeil's common shocks are what breaks it).
 - [ ] Finding 55 (2026-11-30): credibility on top of a tariff GLM: the joint BLUP is tariff (credibility weights, shrunk by γ) then experience; Copas' γ is the moment estimator; tariff cells sharing year shocks need γ_Q from per-year fits. With the LGPIF benchmark (S97–S99: an unshrunk GLM is worse than the pool held out) as the real-data example.

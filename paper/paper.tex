@@ -186,6 +186,7 @@ the version with volumes that most insurers use. The paper adds three things.
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
 within a period in the Bühlmann--Straub model (Poon and Lu 2015), the error split
 of a fitted predictor (Kackar and Harville 1984), and hierarchical credibility.
+Section~\ref{sec:data} fits three public data sets,
 Section~\ref{sec:related} maps the results to the literature one by one, and
 Section~\ref{sec:conclusion} sums up what changes in practice.
 
@@ -1391,35 +1392,10 @@ are proved unbiased; Appendix~\ref{app:changes} names them.)
 
 \paragraph{On real data.}
 
-Two classical public data sets have been fitted. Hachemeister's (1975) five
-US states over twelve quarters (bodily-injury claims) reproduce the textbook
-Bühlmann--Straub rates, but every $z_j$ is close to 1: the states differ far
-more than their noise (\study{85}). Klugman's (1992) workers' compensation data,
-121 occupation classes over seven years with payrolls from \$0.4M to
-\$34\,000M, put $z_j$ anywhere in $[0,1]$ (\study{86}). The two agree on three points.
-\begin{itemize}
-  \item \emph{The fitted correlation is a common time effect.} $\hat\rho$ is
-    $0.50$ and $0.17$, but $0.03$ and $-0.01$ once a common trend or year
-    index is divided out. A common trend reads as correlated noise: remove
-    it, or model it, before estimating $\rho$.
-  \item \emph{The gain comes from per-cohort noise variances.} One pooled
-    $\hat\sigma^2$ is dominated by large, noisy cohorts and over-shrinks small,
-    quiet ones. On the small occupation classes, predicting the next year,
-    the fit above has about 9\% less error than Bühlmann--Straub, and the same with $\rho = 0$;
-    a bootstrap over the classes puts this gain within chance (\study{90}).
-  \item \emph{The variance blend is the weak step.} It takes the noise of
-    $\hat\sigma_j^2$ from the cohort's own spread, so it trusts a variance
-    from few or close-together years: fully at two years of equal volume,
-    and a class with no losses gets $\tilde\sigma_j^2 = 0$, $z_j = 1$ and a
-    rate of 0 (\study{86}--\study{88}). How the variance's credibility should follow the
-    exposures, as the mean's does, is open.
-\end{itemize}
-Two data sets are an illustration, not evidence. Frees, Young and Luo (2001)
-fit the workers' compensation data as a panel model on the 778 class-years
-with losses (the 69 without are dropped), weight the noise by payroll, find
-no linear trend over the years and prefer plain Bühlmann--Straub. They do
-not try a common effect per year, the effect that the fitted correlation
-picks up here.
+Section~\ref{sec:data} fits three public data sets. For estimation they say
+two things: a fitted correlation has so far been a common time effect, and
+the gain over Bühlmann--Straub comes from per-cohort noise variances, small
+and within chance on one portfolio (\study{86}, \study{90}).
 
 \paragraph{Which fit to use.}
 
@@ -2545,6 +2521,167 @@ belong to the optional distribution layer.
 \file{notes/card-data.md} Step~6.}
 
 % ===========================================================================
+\section{Three public data sets}\label{sec:data}
+
+\oneline Three public data sets have been fitted: Hachemeister's US states,
+Klugman's workers' compensation classes and the Wisconsin Local Government
+Property Insurance Fund. Real data are a third kind of evidence, next to
+the theorems and the simulations (Appendix~\ref{app:studies}): they show
+what a fit does on one portfolio, not what it does in general. Their value
+here has been the questions they raised: three of them led to Findings
+(\finding{51}, \finding{54}, \finding{55}), the first two proved in Lean, the
+third checked exactly and awaiting its proof.
+
+\paragraph{How they were scored.}
+Every fit is scored on years it has not seen: fit on the first years and
+predict the next, or leave one year out. Errors are volume-weighted and
+quoted against the pooled rate (100). The scores need care. Squared error
+is the right score for a mean, but on property data one held-out year's
+large claims dominate it, and it separates nothing. Absolute error is
+easier to move but rewards under-pricing on data with many zero years (its
+best constant is the median, here 0). The Poisson deviance is a consistent
+score for the mean (Gneiting 2011) and less driven by single claims; the
+property-fund results below use it (\study{97}).
+
+\subsection{Hachemeister's states}
+
+Five US states over twelve quarters of bodily-injury claims, the textbook
+example of Hachemeister (1975). The fit reproduces the textbook
+Bühlmann--Straub rates to the dollar. Two things are learnt
+(\study{85}).
+\begin{itemize}
+  \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.50$, but a
+    common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
+    A common trend reads as correlated noise. Remove it first
+    (\hb{res:trend}{68}), or $\hat\rho$ measures inflation, not shocks.
+  \item \emph{There is little to shrink.} The states differ far more than
+    their noise, so every $z_j$ is close to 1 and any fit is close to the
+    states' own means. What does move a rate is the per-state noise
+    variance: one pooled $\hat\sigma^2$ is dominated by the noisy state and
+    over-shrinks the quiet one.
+\end{itemize}
+
+\subsection{Workers' compensation}
+
+Klugman's (1992) data: 121 occupation classes over seven years, losses per
+payroll, with payrolls from \$0.4M to \$34\,000M. Here $z_j$ ranges over all of
+$[0, 1]$, so credibility matters (\study{86}).
+\begin{itemize}
+  \item \emph{The fitted correlation is a year effect.} $\hat\rho = 0.17$, and
+    $-0.01$ once the year index is divided out, as with Hachemeister.
+  \item \emph{The gain is in the small classes, and within chance.}
+    Predicting the next year, per-class noise variances give the small
+    classes about 9\% less error than Bühlmann--Straub; the correlation adds
+    nothing. A bootstrap over the classes puts every variant within chance
+    of Bühlmann--Straub, and the gain comes from two of the five years
+    (\study{90}).
+  \item \emph{A loss-free class got a rate of zero.} Three small classes
+    have no losses in seven years. The variance blend then trusted their
+    own variance, zero, completely, and gave them a rate of 0. The question
+    of how far a short history's own variance can be trusted led to
+    \finding{51}: with the noise of $\hat\sigma_j^2$ taken from the volumes, the
+    trust is at most $(T_j - 1)/(T_j + 1)$, and no class gets a zero variance
+    (\hb{res:vcKappa}{42}; \study{87}--\study{89}).
+\end{itemize}
+Frees, Young and Luo (2001) fit the same data as a panel model on the 778
+class-years with losses, weight the noise by payroll, find no linear trend
+and prefer plain Bühlmann--Straub. They do not try a common effect per year,
+the effect that the fitted correlation picks up here.
+
+\subsection{The Wisconsin property fund}
+
+The fund insures local government entities (Frees's open textbook
+\emph{Loss Data Analytics}, which supplies the data): 1,227 entities over
+2006--2010, coverage as the volume, and 6,257 claims, of which 45 above
+\$250k carry 42\% of the losses. Each entity is a cohort, so this is
+experience rating of single risks. The review is ongoing; what follows is
+its state on 2026-11-30.
+\begin{itemize}
+  \item \emph{Entities differ only in their small claims.} With claims cut
+    into layers at \$25k and \$250k (given, not fitted), the spread between
+    entities is detectable only in the lowest layer; above it the noise
+    swamps it. An entity at the 90th percentile of coverage gets $z = 0.59$
+    in the lowest layer and $z \approx 0$ above (\study{93}).
+  \item \emph{So blend per layer.} Blending each layer on its own beats
+    blending the total, on absolute error and on deviance. The matrix blend
+    over the layers, which is never worse with known moments
+    (\finding{52}, \hb{res:layers}{72}), adds nothing here: its
+    estimated cross-layer terms are near zero and it pays their noise.
+    Size bands (claim counts and sizes per band) do as well as the layers.
+  \item \emph{Bands are uncorrelated although counts are overdispersed.}
+    Band counts vary about two to three times more than a Poisson count, yet the
+    bands' noise is uncorrelated. A common overdispersed count would
+    correlate them; separate claim streams per band do not
+    (\finding{54}, \hb{res:bandCov}{73}). So the overdispersion here is
+    band by band.
+  \item \emph{Frequency times severity under-prices.} Blending frequency and
+    mean severity separately and multiplying under-prices by 9\%, the
+    product's bias (\hb{res:prodBias}{74}). Its estimated correction is
+    noise, and once the level is rescaled the product is no better than the
+    unsplit blend. The layer blends are linear in the losses; the product is
+    not.
+  \item \emph{A GLM with covariates does no better than the pool.} The
+    standard approach, a Tweedie GLM on entity type, size, deductible and
+    the fund's own rating variables, is no better than the pooled rate
+    held out (deviance 101.9), and its top fifth by prediction is
+    over-priced 2.8 times: its relativities are too spread for a new
+    year. Experience credibility per layer, with no covariates, scores 98.2
+    (\study{97}).
+  \item \emph{Shrink the tariff, then blend the experience.} Shrinking the
+    GLM's relativities by one factor fitted on held-out years (about 0.35)
+    and blending each entity's experience on top ties experience credibility
+    alone (98.4). The classical shrinkage factor of Copas (1983), from the
+    coefficients' sandwich covariance, shrinks far too little (0.86): the
+    tariff's effects move from year to year, a year shock shared by all
+    entities of a type, which that covariance does not see (\study{98},
+    \study{99}). \finding{55} explains the order and the factor: fitting the
+    tariff, shrunk, then blending each entity toward it is the best linear
+    predictor of the joint model; Copas' factor is its moment estimator;
+    and with shared year shocks the factor must come from the
+    coefficients' year-to-year spread.
+  \item \emph{No correlation between entities.} Within a type or a county,
+    distinct entities' residuals show no correlation (every estimate
+    within 1.3 standard errors of zero), so the correlated blend has nothing to use. Correlation does matter one
+    level up: the shocks shared by a tariff cell are the year-to-year
+    spread above.
+\end{itemize}
+
+\paragraph{What the three agree on.}
+\begin{itemize}
+  \item \emph{A fitted correlation between cohorts has so far been a common
+    time effect}: a trend, a year index, a shock shared by a tariff cell.
+    Model it as such (a trend, a year effect, a tariff refitted per year)
+    before reading $\hat\rho$ as correlated noise.
+  \item \emph{The gains come from where cohorts really differ}: per-cohort
+    noise variances on workers' compensation, the low layer on the property
+    fund. Pooling what does not differ (the upper layers, one $\hat\sigma^2$
+    on Hachemeister) is cheap; pooling what does is not.
+  \item \emph{On one portfolio the gains are small and often within chance.}
+    The case for a fit rests on the theorems and the simulated worlds; the
+    data sets show that it survives contact with a real portfolio, or where
+    it does not.
+\end{itemize}
+
+\watch
+\begin{itemize}
+  \item \emph{Three data sets, all small or short:} five states, seven
+    years, five years. Leave-one-year-out is the only hold-out; the fund's
+    2011 year, used in the literature, is not in the public files.
+  \item \emph{Losses may not be developed.} Workers' compensation's last year
+    is 28\% below the others, possibly immature; a hold-out on it rewards
+    fits that under-price.
+  \item \emph{Score with the deviance or squared error, not absolute error,}
+    and read rank statistics (Gini) only next to a table of predicted
+    against actual by band of prediction.
+\end{itemize}
+
+\see{\hb{res:trend}{68}, \hb{res:vcKappa}{42}, \hb{res:layers}{72}, \hb{res:bandCov}{73}, \hb{res:prodBias}{74} ·
+\finding{51}, \finding{52}, \finding{54}, \finding{55} ·
+\file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
+\file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
+\file{studies/runs/lgpif-glm-shrink.js} ·
+\file{studies/literature.md} §10.}
+
 \section{Related work}\label{sec:related}
 
 \oneline The framework takes its pieces from three literatures that rarely
@@ -2923,9 +3060,9 @@ price, which can be computed from the data.
 The claims of novelty rest on a literature search in which two of the
 seven closest prior works were read only in summary (the table in
 Section~\ref{sec:related}). The recommendations for fitted models rest on
-simulation in the worlds described in Section~\ref{sec:estimation}, not on
-theorems, and the monthly world is not anchored to real data; one small public
-data set has been fitted (\study{85}). A tested fit for
+simulation in the worlds described in Appendix~\ref{app:studies}, not on
+theorems, and the monthly world is not anchored to real data; three small
+public data sets have been fitted (Section~\ref{sec:data}). A tested fit for
 crossed levels and for the group model, and the cost of choosing cohorts from the same
 data are open (Section~\ref{sec:open}). So is whether choosing to clip $\hat z_j$ on held-out
 years keeps clipping's small gain without its large loss (\study{83}).
