@@ -131,9 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
-  52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
-  bullets and its "state on <date>" line.
+- (Cleared 2026-11-30: §9 The Wisconsin property fund, review closed: a summary paragraph "What the fund shows" and what is left open.)
 - (Cleared 2026-11-30: Findings 59–61 and S103–S104, in §8.5 "Fitted layer moments", §9 and the held-out paragraph.)
 - (Cleared 2026-11-30: Findings 52–54, a paragraph in §8.5 "Several quantities per cohort".)
 - (Cleared 2026-11-30: Finding 55, in §9 and the concordance.)

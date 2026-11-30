@@ -2665,8 +2665,8 @@ The fund insures local government entities (Frees's open textbook
 \emph{Loss Data Analytics}, which supplies the data): 1,227 entities over
 2006--2010, coverage as the volume, and 6,257 claims, of which 45 above
 \$250k carry 42\% of the losses. Each entity is a cohort, so this is
-experience rating of single risks. The review is ongoing; what follows is
-its state on 2026-11-30.
+experience rating of single risks. The review closed on 2026-11-30; its
+findings, then what the fund shows and what it leaves open.
 \begin{itemize}
   \item \emph{Entities differ only in their small claims.} With claims cut
     into layers at \$25k and \$250k (given, not fitted), the spread between
@@ -2675,7 +2675,8 @@ its state on 2026-11-30.
     in the lowest layer and $z \approx 0$ above (\study{93}).
   \item \emph{Never blend the total alone.} Blending each layer on its own
     beats blending the total, on absolute error and on deviance; held-out
-    squared error cannot separate the per-layer blends (\study{93}). An
+    squared error cannot separate the per-layer blends (\study{93}), as
+    expected for two good fits on five years (\finding{60}). An
     entity bootstrap around the fitted moments can: split, with one factor
     per layer, is biased because the layers' noise is correlated (about
     0.5), and the matrix blend over the layers removes that bias for a
@@ -2760,6 +2761,24 @@ the held-out factor and 98.2 for experience credibility with no
 covariates (\study{98}, \study{99}). On this portfolio the tariff adds
 little that a new year confirms; the three steps are what keep it from
 costing.
+
+\paragraph{What the fund shows.}
+For experience rating of single risks with heavy-tailed claims:
+\begin{itemize}
+  \item \emph{Blend per layer, not the total}; where the layers' noise is
+    correlated (layers of the same claims), blend the layer vector with the
+    matrix blend; where it is not (size bands), split is as good and simpler.
+  \item \emph{With a tariff, use the three steps} and the year-aware factor
+    $\gamma_Q$; expect the tariff to add little when its effects move from
+    year to year, and the steps to stop it from costing.
+  \item \emph{Do not let five held-out years choose the fit}; they cannot
+    (\finding{60}). The choices above rest on the theorems and on a bootstrap
+    around the fitted moments, not on the held-out ranking.
+\end{itemize}
+Left open: layer bounds chosen by a rule rather than given; the sign of
+\finding{61}'s cross term from the fourth moments of the moment estimators;
+trimming large claims at an optimal threshold with the excess priced
+separately (Gisler; robust credibility), not tried here.
 
 \paragraph{What the three agree on.}
 \begin{itemize}
