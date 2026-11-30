@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Introduction: a fourth contribution, the formalized base (classical credibility results proved in Lean in one notation, as special cases of a few theorems about $K$); new paragraph "A long-run project" in How to read this paper; Conclusion: new paragraph "What comes next".
 - The Wisconsin property fund: the review is closed; new paragraph "What the fund shows" (blend per layer, matrix blend when layer noise is correlated; the three tariff steps with γ_Q; five held-out years cannot choose the fit) and what is left open.
 - Choosing the cohorts: the held-out paragraph now gives the reason (first-order noise against a second-order gap) and the effect-size bound $\sqrt{\bar M W/(c\sigma^2)}$, proved for every distribution (Finding 60), with the practical rule.
 - Several quantities per cohort: new paragraph "Fitted layer moments": the layer moments are estimated without bias with one volume per cell (Finding 59); fitting them costs the matrix blend a price split does not pay for one layer's premium (Finding 61); on the Wisconsin data the matrix blend still wins for layers and ties with split for size bands (S104). New watch-out: with fitted moments the matrix blend's guarantee is gone.

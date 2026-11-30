@@ -156,7 +156,7 @@ two cohorts or without correlation, a little otherwise.
 
 This is the oldest idea in actuarial science that still has a name of its
 own. Bühlmann (1967) gave it its modern form and Bühlmann and Straub (1970)
-the version with volumes that most insurers use. The paper adds three things.
+the version with volumes that most insurers use. The paper adds four things.
 \begin{enumerate}
   \item \emph{Credibility for correlated cohorts, from second moments only}
     (Sections~\ref{sec:modelpart}--\ref{sec:balance} and~\ref{sec:moments}). Cohorts may be
@@ -181,6 +181,15 @@ the version with volumes that most insurers use. The paper adds three things.
     season, and several quantities per cohort, each a new $K$. Every result is
     proved in Lean, and the formalization found the gaps and counterexamples
     collected in Appendix~\ref{app:changes}.
+  \item \emph{A formalized base for credibility.} The classical results the
+    paper builds on (Bühlmann--Straub, the GLS weights, the best linear
+    unbiased predictor, Henderson's mixed-model equations, hierarchical
+    credibility, the error split of a fitted predictor) are themselves proved
+    in Lean, in one notation and as special cases of a few theorems about $K$.
+    Results scattered over fifty years of papers, each with its own notation
+    and assumptions, become one checked library that later work can build on
+    without deriving them again; formalizing them is how the gaps above were
+    found.
 \end{enumerate}
 \emph{Classical, and used as such:} the blend and the best factor, the GLS
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
@@ -284,6 +293,16 @@ of the Lean code with the author, to believe it.
     hand but not in Lean, the paper says so (for example the four-cohort
     example in Section~\ref{sec:special}).
 \end{itemize}
+
+\paragraph{A long-run project.}
+
+This paper is a version, not a final report. The work is a long-run project:
+the formal library, the handbook and the app grow together, a new situation
+enters as a new covariance matrix, and every change is checked by the same
+proofs. The title page gives the date and commit of this version, and
+\file{paper/CHANGELOG.md} lists what changed between versions. Results
+called open here (Section~\ref{sec:open}) are the project's queue, and later
+versions may settle them or correct what this one says.
 
 \paragraph{Words used.}
 
@@ -3209,6 +3228,14 @@ public data sets have been fitted (Section~\ref{sec:data}). A tested fit for
 crossed levels and for the group model, and the cost of choosing cohorts from the same
 data are open (Section~\ref{sec:open}). So is whether choosing to clip $\hat z_j$ on held-out
 years keeps clipping's small gain without its large loss (\study{83}).
+
+\paragraph{What comes next.}
+
+The project continues. Each new situation is a new $K$ added to the same
+formal library, each new result is checked against everything proved before,
+and each version of this paper says what changed. The aim over the long run is
+a complete, machine-checked account of credibility from second moments that a
+pricing actuary can use on real portfolio data.
 
 \input{references}
 
