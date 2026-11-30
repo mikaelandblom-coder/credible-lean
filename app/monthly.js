@@ -287,15 +287,24 @@
     const pdp = diag.map((d) => P.map((row) => row.reduce((s, x, v) => s + x * x * d[v], 0)));
     const trDD = diag.map((_, a) => diag.map((d) => d.reduce((s, x, t) => s + pdp[a][t] * x, 0)));
     const qd = (d, a, b) => { let s = 0; for (let t = 0; t < T; t++) s += r[a][t] * d[t] * r[b][t]; return s; };
-    return { J, Y, T, w, P, r, diag, trDD, qd };
+    // P v (P symmetric): subtract each calendar month's mean, O(T).
+    const centre = (v) => {
+      const s = new Array(12).fill(0);
+      for (let t = 0; t < T; t++) s[t % 12] += v[t];
+      return v.map((x, t) => x - s[t % 12] / cnt[t % 12]);
+    };
+    return { J, Y, T, w, P, r, diag, trDD, qd, centre };
   }
 
   function minque(data, phi, prep) {
     const pr = prep || prepare(data), { J, Y, T, w, r, diag, trDD, qd } = pr, { list } = basis(J, Y, w, phi);
-    const F = Array.from({ length: T }, (_, t) => Array.from({ length: T }, (_, s) => Math.pow(phi, Math.abs(t - s))));
-    // PFP and the traces with F.
-    const PF = pr.P.map((row) => F[0].map((_, u) => { let s = 0; for (let v = 0; v < T; v++) s += row[v] * F[v][u]; return s; }));
-    const PFP = PF.map((row) => pr.P[0].map((_, u) => { let s = 0; for (let v = 0; v < T; v++) s += row[v] * pr.P[v][u]; return s; }));
+    const pw = new Array(T);
+    pw[0] = 1;
+    for (let k = 1; k < T; k++) pw[k] = pw[k - 1] * phi;
+    const F = Array.from({ length: T }, (_, t) => Array.from({ length: T }, (_, s) => pw[Math.abs(t - s)]));
+    // PFP and the traces with F. P and F are symmetric: column u of PF is P F[u], row t of PFP is P (PF)[t].
+    const cols = F.map((row) => pr.centre(row));
+    const PFP = F.map((_, t) => pr.centre(cols.map((c) => c[t])));
     let trFF = 0;
     for (let t = 0; t < T; t++) for (let u = 0; u < T; u++) trFF += PFP[t][u] * F[u][t];
     const trFD = diag.map((d) => { let s = 0; for (let t = 0; t < T; t++) s += PFP[t][t] * d[t]; return s; });
@@ -304,9 +313,10 @@
     const tr2 = (a, b) => (a < 0 ? (b < 0 ? trFF : trFD[b]) : b < 0 ? trFD[a] : trDD[a][b]);
     const pair = (b, c) => (b.i === b.j ? (c.i === c.j && b.i === c.i ? 1 : 0) : (c.i !== c.j && b.i === c.i && b.j === c.j ? 2 : 0));
     const H = list.map((b) => list.map((c) => { const f = pair(b, c); return f ? f * tr2(fac(b), fac(c)) : 0; }));
+    const Fr = r.map((rj) => F.map((row) => { let s = 0; for (let u = 0; u < T; u++) s += row[u] * rj[u]; return s; }));
     const qv = list.map((b) => {
       let s;
-      if (b.kind === 'A') { s = 0; for (let t = 0; t < T; t++) for (let u = 0; u < T; u++) s += r[b.i][t] * F[t][u] * r[b.j][u]; }
+      if (b.kind === 'A') { s = 0; for (let t = 0; t < T; t++) s += r[b.i][t] * Fr[b.j][t]; }
       else s = qd(diag[fac(b)], b.i, b.j);
       return b.i === b.j ? s : 2 * s;
     });

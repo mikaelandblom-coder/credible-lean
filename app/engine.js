@@ -2260,19 +2260,32 @@
    * uₐ(t, s) = δₜₛ − aₐₛ (k-statistic style, as κ̂ⱼ). Pooled as Σ M / Σ σ̂ₐσ̂ᵦσ̂꜀·coef over the triples
    * a < b < c and the pairs (a, a, b), a ≠ b. Data only.
    */
+  /**
+   * eₜ = Σₛ uₐ(t, s)uᵦ(t, s)u꜀(t, s)/√(wₐₛwᵦₛw꜀ₛ), uₐ(t, s) = δₜₛ − pₐₛ, pₐₛ = wₐₛ/wₐ, for every year t.
+   * With gₛ = 1/√(wₐₛwᵦₛw꜀ₛ): eₜ = gₜ[(1 − pₐₜ)(1 − pᵦₜ)(1 − p꜀ₜ) + pₐₜpᵦₜp꜀ₜ] − Σₛ pₐₛpᵦₛp꜀ₛgₛ, O(T) not O(T²).
+   */
+  function thirdCoef(w, wt, a, b, c) {
+    const T = w[a].length, e = new Array(T);
+    let S = 0;
+    for (let s = 0; s < T; s++) {
+      const pa = w[a][s] / wt[a], pb = w[b][s] / wt[b], pc = w[c][s] / wt[c], g = 1 / Math.sqrt(w[a][s] * w[b][s] * w[c][s]);
+      S += pa * pb * pc * g;
+      e[s] = g * ((1 - pa) * (1 - pb) * (1 - pc) + pa * pb * pc);
+    }
+    for (let t = 0; t < T; t++) e[t] -= S;
+    return e;
+  }
+
   function crossSkew(data) {
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
-    const sd0 = r.map((row, j) => Math.sqrt(sum(row.map((x, t) => w[j][t] * x * x)) / (T - 1)));
-    const sd = sd0.map((x) => new Array(T).fill(x));
-    const u = (a, t, s) => (t === s ? 1 : 0) - w[a][s] / wt[a];
+    const sd = r.map((row, j) => Math.sqrt(sum(row.map((x, t) => w[j][t] * x * x)) / (T - 1)));
     let num = 0, den = 0;
     const add = (a, b, c) => {
+      const e = thirdCoef(w, wt, a, b, c), sabc = sd[a] * sd[b] * sd[c];
       for (let t = 0; t < T; t++) {
         const ct = Math.sqrt(w[a][t] * w[b][t] * w[c][t]);
-        let e = 0;
-        for (let s2 = 0; s2 < T; s2++) e += u(a, t, s2) * u(b, t, s2) * u(c, t, s2) / Math.sqrt(w[a][s2] * w[b][s2] * w[c][s2]);
-        num += ct * r[a][t] * r[b][t] * r[c][t]; den += sd[a][t] * sd[b][t] * sd[c][t] * ct * e;
+        num += ct * r[a][t] * r[b][t] * r[c][t]; den += sabc * ct * e[t];
       }
     };
     for (let a = 0; a < J; a++) for (let b = 0; b < J; b++) if (a !== b) {
@@ -2291,15 +2304,13 @@
   function crossThird(data) {
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
-    const u = (a, t, s) => (t === s ? 1 : 0) - w[a][s] / wt[a];
     const tab = new Map(), key = (a, b, c) => [a, b, c].sort((x, y) => x - y).join(',');
     const est = (a, b, c) => {
+      const e = thirdCoef(w, wt, a, b, c);
       let M = 0, coef = 0;
       for (let t = 0; t < T; t++) {
         const ct = Math.sqrt(w[a][t] * w[b][t] * w[c][t]);
-        let e = 0;
-        for (let s2 = 0; s2 < T; s2++) e += u(a, t, s2) * u(b, t, s2) * u(c, t, s2) / Math.sqrt(w[a][s2] * w[b][s2] * w[c][s2]);
-        M += ct * r[a][t] * r[b][t] * r[c][t]; coef += ct * e;
+        M += ct * r[a][t] * r[b][t] * r[c][t]; coef += ct * e[t];
       }
       return M / coef;
     };
