@@ -152,16 +152,60 @@ ol.recipe li::marker { color: var(--muted); font-size: 13px; }
 h3 { font-size: 14px; margin: 14px 0 6px; }
 .mtab td { vertical-align: top; }
 .mtab td .sub { display: block; font-size: 11px; }
+nav.worlds {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -16px 12px; padding: 8px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+}
+nav.worlds::-webkit-scrollbar { display: none; }
+nav.worlds button { flex: none; border-radius: 999px; padding: 6px 14px; min-height: 36px; }
+nav.worlds button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+.world-lede { color: var(--text-2); margin: 0 0 12px; }
+.card > h2 .sub, .flexhead h2 .sub { font-weight: 400; margin-left: 4px; }
+.note { margin: 6px 0 0; }
+details.more { margin-top: 8px; }
+details.more > p { color: var(--text-2); font-size: 13px; margin: 6px 0; }
+details.glossary { padding: 10px 14px; }
+details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font-size: 14px; }
+.glossary dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 13px; margin: 10px 0 6px; }
+.glossary dt { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.glossary dd { margin: 0; color: var(--text-2); }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+#recipe-box .sub button { margin-left: 6px; min-height: 32px; padding: 4px 10px; font-size: 13px; }
 .btnrow { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 </style>
 </head>
 <body>
 <main>
   <h1>Credibility lab</h1>
-  <p class="lede">Motor insurance: claim cost per vehicle-year by region, relative to the tariff (1.00). Choose the world, fit a model from the data alone, and compare it with a reference and with the best possible.</p>
+  <p class="lede">Pick a world, let a model fit it from the data alone, and see how close it gets to the best possible. Every world has the same panels: <b>World</b>, <b>Data</b> (one draw), <b>Accuracy</b> (many draws) and, where there is a choice to make, <b>Decide</b>.</p>
+
+  <nav class="worlds" aria-label="Worlds">
+    <button type="button" data-world="regions" aria-pressed="true">Regions</button>
+    <button type="button" data-world="monthly" aria-pressed="false">Monthly</button>
+    <button type="button" data-world="crossed" aria-pressed="false">Table</button>
+    <button type="button" data-world="layers" aria-pressed="false">Layers</button>
+    <button type="button" data-world="lines" aria-pressed="false">Trend lines</button>
+  </nav>
+
+  <details class="card glossary">
+    <summary>How to read every world</summary>
+    <dl>
+      <dt><span class="dot" style="background:var(--fit)"></span>Fit</dt><dd>A model fitted from the simulated data alone; it never sees the true parameters.</dd>
+      <dt><span class="dot" style="background:var(--ref)"></span>Reference</dt><dd>A second fit to compare with (by default the recommended one).</dd>
+      <dt><span class="dot" style="background:var(--floor)"></span>Floor</dt><dd>The best credibility blend if the true parameters were known (thesis eq. (26) on the true <i>K</i>): a benchmark, never a fit. The gap between fit and floor is the price of estimating the parameters.</dd>
+      <dt>Oracle</dt><dd>The best linear unbiased predictor (BLUP) with the true <i>K</i>: the lower floor that the blend form itself can miss (Finding 18).</dd>
+      <dt>Typical error</dt><dd>Root of the exposure-weighted mean squared error, in % of the tariff.</dd>
+      <dt><span class="badge proved">proved</span></dt><dd>The formula is a theorem in Lean (the link opens it). <span class="badge open">not proved yet</span>: a heuristic step.</dd>
+    </dl>
+    <p class="sub">Levels and noise are skewed (gamma) unless a world says otherwise: the theory assumes only two moments. Long explanations sit behind “More”; the formulas live in the <a href="../handbook.pdf">Handbook</a>, the proofs in the <a href="../">Blueprint</a>.</p>
+  </details>
+
+  <!-- ===================== Regions ===================== -->
+  <div class="world" data-world="regions">
+  <p class="world-lede">Motor insurance: claim cost per vehicle-year by region, relative to the tariff (1.00). The thesis world.</p>
 
   <section class="card" aria-labelledby="h-world">
-    <h2 id="h-world">World <span class="sub">(the truth)</span></h2>
+    <h2 id="h-world">World <span class="sub">the truth</span></h2>
     <div id="world-sliders"></div>
     <div class="feature" id="f-rho-row">
       <input type="checkbox" id="f-rho"><label for="f-rho">Correlation within a year <span class="sub">(hard winters hit all regions)</span></label>
@@ -170,27 +214,10 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       <label for="s-rho">ρ between regions</label><input type="range" id="s-rho" min="0" max="0.9" step="0.05" value="0.5"><output id="o-rho"></output>
     </div>
     <div class="feature" id="ordered-row" hidden>
-      <input type="checkbox" id="f-ordered"><label for="f-ordered">Decays with distance <span class="sub">(regions in an order, e.g. age bands: correlation ρ^|i−j|; try the fit “corr taper”)</span></label>
+      <input type="checkbox" id="f-ordered"><label for="f-ordered">Decays with distance <span class="sub">(ρ^|i−j|, e.g. age bands)</span></label>
     </div>
     <div class="feature">
-      <input type="checkbox" id="f-vol" checked><label for="f-vol">Volumes vary by year <span class="sub">(each region its own growth, SD 5% a year, and ±20% noise from year to year, as in real portfolios, so on by default: the page's quoted checks hold under it, studies S84; off: every region grows by the same 3%, so the volumes share one shape and Σ̂ is positive semidefinite by construction, S78)</span></label>
-    </div>
-    <div class="feature">
-      <input type="checkbox" id="f-normal"><label for="f-normal">Normal noise <span class="sub">(instead of skewed gamma levels and noise; the model only fixes two moments)</span></label>
-    </div>
-    <div class="feature">
-      <input type="checkbox" id="f-shrink"><label for="f-shrink">Noise shape shrinks with volume <span class="sub">(a cell is a sum of claims: gamma shape k·w/500, so its skewness falls like 1/√w and its excess kurtosis like 1/w, and big regions look normal; the year shock and the levels keep their shape)</span></label>
-    </div>
-    <div class="feature">
-      <input type="checkbox" id="f-lomax"><label for="f-lomax">Lomax claims <span class="sub">(heavy tails: each region-year is a sum of Pareto II claims with tail index α, frequency and claim size set so the mean and variance are as before; the year shock stays gamma)</span></label>
-    </div>
-    <div class="row" id="lomax-row" hidden>
-      <label for="s-lomax">Tail index α <span class="sub">(third moment infinite for α ≤ 3, fourth for α ≤ 4)</span></label><input type="range" id="s-lomax" min="2.2" max="8" step="0.1" value="3"><output id="o-lomax"></output>
-    </div>
-    <p class="sub" id="lomax-note" hidden style="margin:4px 0 0"><b>Use it:</b> with many claims per region and year (the default ~55) heavy tails barely matter: the sum smooths them. With few claims (try 50 vehicle-years) fits with region-specific variances (corrBS, BLUP) lose most and under-price the portfolio, since a big claim raises a region's mean and its σ̂ⱼ² together. Then prefer pooled variances (BS, BLUP pooled) or keep “Balance the total premium” on. <b>Watch out:</b> the typical error of one draw reads 15–25% low at α near 2 (right on average). Seen in simulation (<code>studies/runs/lomax-tails.js</code>), not proved.</p>
-    <div class="feature off"><input type="checkbox" disabled><label>Unequal lengths <span class="sub">(regions entered recently)</span></label><span class="tag">soon</span></div>
-    <div class="feature">
-      <input type="checkbox" id="f-groups"><label for="f-groups">Group levels <span class="sub">(regions in countries: regions of one country share part φ of the level variance; region j is in group j mod G; try the fit “BLUP groups”)</span></label>
+      <input type="checkbox" id="f-groups"><label for="f-groups">Group levels <span class="sub">(regions in countries)</span></label>
     </div>
     <div class="row" id="groups-row" hidden>
       <label for="s-groups">Number of groups G</label><input type="range" id="s-groups" min="2" max="4" step="1" value="2"><output id="o-groups"></output>
@@ -198,33 +225,69 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     <div class="row" id="phi-row" hidden>
       <label for="s-phi">Shared share φ <span class="sub">(cov within a group = φτ²)</span></label><input type="range" id="s-phi" min="0" max="0.95" step="0.05" value="0.5"><output id="o-phi"></output>
     </div>
-    <p class="sub" id="groups-note" hidden style="margin:4px 0 0"><b>Use it:</b> “BLUP groups” splits τ² into the shared part φτ² and the regional part from pairs of regions within and across groups (one GLS pass, no tuning), and keeps the groups only when they win on held-out years. <b>Watch out:</b> with 2–4 groups φτ² is barely identified (its spread is 2–9 times its value), so the choice “groups or none” matters more than the weights; with a small φ and short histories no groups can be better (studies S69).</p>
+    <p class="sub note" id="groups-note" hidden><b>Use it:</b> fit “BLUP groups”; it keeps the groups only when they win on held-out years. <b>Watch out:</b> with 2–4 groups φτ² is barely identified, so “groups or none” matters more than the weights (S69).</p>
+    <div class="feature">
+      <input type="checkbox" id="f-vol" checked><label for="f-vol">Volumes vary by year <span class="sub">(as in real portfolios)</span></label>
+    </div>
+    <div class="feature">
+      <input type="checkbox" id="f-normal"><label for="f-normal">Normal noise <span class="sub">(instead of skewed gamma)</span></label>
+    </div>
+    <div class="feature">
+      <input type="checkbox" id="f-shrink"><label for="f-shrink">Noise shape shrinks with volume <span class="sub">(big regions look normal)</span></label>
+    </div>
+    <div class="feature">
+      <input type="checkbox" id="f-lomax"><label for="f-lomax">Heavy-tailed claims <span class="sub">(Lomax)</span></label>
+    </div>
+    <div class="row" id="lomax-row" hidden>
+      <label for="s-lomax">Tail index α <span class="sub">(3rd moment infinite for α ≤ 3)</span></label><input type="range" id="s-lomax" min="2.2" max="8" step="0.1" value="3"><output id="o-lomax"></output>
+    </div>
+    <p class="sub note" id="lomax-note" hidden><b>Use it:</b> with many claims per region-year heavy tails barely matter. With few (try 50 vehicle-years), fits with region-specific variances under-price: prefer pooled variances or keep “Balance” on. <b>Watch out:</b> one draw’s typical error reads 15–25% low near α = 2. Seen in simulation (<code>studies/runs/lomax-tails.js</code>), not proved.</p>
+    <details class="more"><summary>More on these switches</summary>
+      <p><b>Decays with distance</b>: regions in an order, correlation ρ^|i−j|; try the fit “BLUP taper” or “corr taper”.</p>
+      <p><b>Group levels</b>: regions of one country share part φ of the level variance; region j is in group j mod G. “BLUP groups” splits τ² into the shared part φτ² and the regional part from pairs of regions within and across groups (one GLS pass, no tuning). With 2–4 groups the spread of φτ² is 2–9 times its value; with a small φ and short histories no groups can be better (S69).</p>
+      <p><b>Volumes vary by year</b>: each region its own growth (SD 5% a year) and ±20% noise from year to year; the page’s quoted checks hold under it (S84). Off: every region grows by the same 3%, so the volumes share one shape and Σ̂ is positive semidefinite by construction (S78).</p>
+      <p><b>Normal noise</b>: the model only fixes two moments, so this changes the shape, not the fit.</p>
+      <p><b>Noise shape shrinks with volume</b>: a cell is a sum of claims, gamma shape k·w/500, so its skewness falls like 1/√w and its excess kurtosis like 1/w; the year shock and the levels keep their shape.</p>
+      <p><b>Heavy-tailed claims</b>: each region-year is a sum of Pareto II claims with tail index α, frequency and claim size set so the mean and variance are as before; the year shock stays gamma. A big claim raises a region’s mean and its σ̂ⱼ² together, which is why region-specific variances under-price.</p>
+      <p><b>Not yet in the app</b>: unequal lengths (regions that entered recently); see <code>studies/PLAN.md</code>.</p>
+    </details>
   </section>
 
   <section class="card" aria-labelledby="h-models">
-    <h2 id="h-models">Models <span class="sub">(see only the data)</span></h2>
+    <h2 id="h-models">Fits <span class="sub">see only the data</span></h2>
     <div class="grid2">
       <div><label for="m-fit">Fitted model</label><select id="m-fit"></select></div>
       <div><label for="m-ref">Reference</label><select id="m-ref"></select></div>
     </div>
+    <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case (S72, S74). <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
+    <details class="more"><summary>More on the fits</summary>
+      <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one by a credibility that grows with each region’s years and volume; every parameter by a moment equation, no damping, nothing to tune, <i>K̂</i> ≻ 0 by a theorem.</p>
+      <p><b>BLUP</b> plugs corrBS’s <i>K̂</i> into the best linear unbiased predictor, which uses every other region individually instead of only through <i>μ̂</i>; its typical error is a jackknife over years, as corrBS’s.</p>
+      <p><b>BLUP pooled</b> uses one noise variance for all regions. With the balance switch it is one of two remedies for the under-pricing that region-specific variances cause under skewed claims (Finding 35; about a quarter of what it was before the volume-aware variance credibility, S92).</p>
+      <p><b>Baselines</b>: Bühlmann–Straub, own mean and one tariff are balanced already. Fitting <i>ρ̂</i> when there is no correlation is nearly free: the pooled <i>ρ̂</i> adds 1/(<i>JT</i> − 1) to Bühlmann–Straub’s first-order price (Finding 57), and at <i>ρ</i> = 0 corrBS is 0.5–2 points better than Bühlmann–Straub (S101).</p>
+      <p><b>For special worlds</b>: “BLUP groups” for group levels; “BLUP taper” and “corr taper” taper <i>K̂</i> by <i>ρ̂</i><sup>|i−j|</sup> for many ordered regions whose correlation fades with distance; “BLUP auto” tapers only when the data show the correlation falling with distance; “corrBS g/p” keeps region variances only when their exact gain beats their price (see Decide).</p>
+      <p><b>Thesis and not recommended</b>: “corr” uses the thesis estimators (37)–(41) with a damped <i>K̂</i>. “common” (one covariance for all pairs) is the right one-parameter model only with equal volumes: once the largest region’s volume exceeds 1/<i>ρ</i>² times every other (two regions: <i>ρ</i>²<i>w</i>₁ &gt; <i>w</i>₂) its <i>z</i> can explode, while a ratio up to 1/<i>ρ</i> is safe (Finding 56). One correlation, as in corrBS, has no such limit.</p>
+    </details>
     <div class="feature">
-      <input type="checkbox" id="f-balance" checked><label for="f-balance">Balance the total premium when it pays <span class="sub">(shift every rate by the same amount to the cross-fitted portfolio level, each year priced with weights fitted without it, but only when that level is the better estimate of the portfolio level on the fitted K̂: a common shift changes the error by exactly E(T − μ̄)² − E(r̄ − μ̄)², so it trades the fit's own portfolio level for the target's; Finding 46, studies S76. The readout shows the estimated under-pricing either way)</span></label>
+      <input type="checkbox" id="f-balance" checked><label for="f-balance">Balance the total premium when it pays <span class="sub">(shift every rate to the cross-fitted portfolio level when that level is the better estimate; Finding 46)</span></label>
     </div>
     <div class="feature" style="margin-left:30px">
-      <input type="checkbox" id="f-balance-always"><label for="f-balance-always">Always, so the portfolio is never under-priced on average <span class="sub">(shift to the cross-fitted level in every draw: that level is unbiased for the portfolio whatever the fit, but with a spread of region variances it is the noisier estimate, so the rates’ error can rise by up to about twice the fit’s own; Finding 46, studies S74–S76)</span></label>
+      <input type="checkbox" id="f-balance-always"><label for="f-balance-always">Always <span class="sub">(never under-priced on average, at a cost in error)</span></label>
     </div>
     <div id="bal-readout" class="sub" style="margin:2px 0 10px 30px"></div>
+    <details class="more"><summary>More on balancing</summary>
+      <p>Each year is priced with weights fitted without it. A common shift changes the error by exactly E(T − μ̄)² − E(r̄ − μ̄)², so it trades the fit’s own portfolio level for the target’s (Finding 46, S76). “Always” shifts in every draw: that level is unbiased for the portfolio whatever the fit, but with a spread of region variances it is the noisier estimate, so the rates’ error can rise by up to about twice the fit’s own (S74–S76).</p>
+    </details>
     <div class="row">
-      <label for="s-next">Next year's volume <span class="sub">(× this year's mean wⱼ*/T, for the premium)</span></label><input type="range" id="s-next" min="0.25" max="3" step="0.05" value="1"><output id="o-next"></output>
+      <label for="s-next">Next year's volume <span class="sub">(× this year's mean, for the premium)</span></label><input type="range" id="s-next" min="0.25" max="3" step="0.05" value="1"><output id="o-next"></output>
     </div>
-    <p class="sub" style="margin:10px 0 0"><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one by a credibility that grows with each region’s years and volume; every parameter by a moment equation, no damping, nothing to tune, <i>K̂</i> ≻ 0 by a theorem. <b>“BLUP”</b> (the recommended fit and default reference) plugs corrBS’s <i>K̂</i> into the best linear unbiased predictor, which uses every other region individually instead of only through <i>μ̂</i>. Why recommended: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case (studies S72, S74), and loses mainly with equal volumes and a wide spread of region variances; its typical error is a jackknife over years, as corrBS’s. “BLUP pooled” uses one noise variance for all regions: with the balance switch, two remedies for the under-pricing that region-specific variances cause under skewed claims (Finding 35; about a quarter of what it was before the volume-aware variance credibility, S92; see Bias under Many draws). Bühlmann–Straub, own and pool are balanced already. “corr” uses the thesis estimators (37)–(41) with a damped <i>K̂</i>; “corr taper” tapers it by <i>ρ̂</i><sup>|i−j|</sup> for regions in an order, <i>ρ̂</i> from the data, and “BLUP taper” plugs that <i>K̂</i> into the BLUP: worth it with many regions whose correlation fades with distance. “BLUP auto” tapers only when the data show the correlation falling with distance. “corrBS g/p” keeps region variances only when their exact gain beats their price (see Gain against price below); otherwise one pooled variance. “common” (one covariance for all pairs) is not recommended: it is the right one-parameter model only with equal volumes; once the largest region’s volume exceeds 1/<i>ρ</i>² times every other (two regions: <i>ρ</i>²<i>w</i>₁ &gt; <i>w</i>₂) the average covariance exceeds that region’s noise variance and its <i>z</i> can explode, while a volume ratio up to 1/<i>ρ</i> is safe (Finding 56). One correlation, as in corrBS, has no such limit. Fitting <i>ρ̂</i> when there is no correlation is nearly free: the pooled <i>ρ̂</i> adds 1/(<i>JT</i> − 1) to Bühlmann–Straub’s first-order price (Finding 57), and at <i>ρ</i> = 0 corrBS is 0.5–2 points better than Bühlmann–Straub in the studies (S101). Unequal lengths and group levels come next.</p>
   </section>
 
   <section class="card" aria-labelledby="h-draw">
-    <div class="flexhead"><h2 id="h-draw" style="margin:0">One draw</h2>
-      <span class="btnrow"><label class="seed" for="i-seed">Seed <input type="number" id="i-seed" inputmode="numeric" min="0" step="1" value="12345"></label><button id="b-draw" class="primary">New draw</button><button type="button" id="b-csv" title="The data the fit sees: region, year, volume, ratio">Download CSV</button></span></div>
+    <div class="flexhead"><h2 id="h-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
+      <span class="btnrow"><label class="seed" for="i-seed">Seed <input type="number" id="i-seed" inputmode="numeric" min="0" step="1" value="12345"></label><button id="b-draw" class="primary">New draw</button><button type="button" id="b-csv" title="The data the fit sees: region, year, volume, ratio">CSV</button></span></div>
     <div class="legend" id="legend-draw"></div>
-    <svg class="chart" id="c-draw" role="img" aria-label="Rates per region for one draw"></svg>
+    <svg class="chart" id="chart-draw" role="img" aria-label="Rates per region for one draw"></svg>
     <div id="w-draw"></div>
     <div id="grp-eff"></div>
     <details><summary>Table</summary><div class="tablewrap" id="t-draw"></div></details>
@@ -232,51 +295,66 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
   </section>
 
   <section class="card" aria-labelledby="h-many">
-    <h2 id="h-many">Many draws</h2>
-    <p class="sub" style="margin:0">Typical error of the rates (root of the exposure-weighted mean squared error), in % of the tariff, over <span id="n-draws">2000</span> draws of this world. Bars show ±2 standard errors.</p>
+    <h2 id="h-many">Accuracy <span class="sub">many draws</span></h2>
+    <p class="sub" style="margin:0">Typical error of the rates over <span id="n-draws">2000</span> draws of this world. Bars show ±2 standard errors.</p>
     <div class="headline" id="headline">…</div>
     <div class="sub" id="headline-sub"></div>
-    <svg class="chart" id="c-many" role="img" aria-label="Error of fit, reference and floor"></svg>
-    <p class="sub" id="forecast-many" style="margin:8px 0 0"></p>
-    <p class="sub" id="split-many" style="margin:8px 0 0"></p>
-    <p class="sub" id="bias-many" style="margin:8px 0 0"></p>
+    <svg class="chart" id="chart-many" role="img" aria-label="Error of fit, reference and floor"></svg>
+    <div class="tablewrap" id="t-many"></div>
     <div id="w-many"></div>
-    <details><summary>Table</summary><div class="tablewrap" id="t-many"></div></details>
+    <details class="more"><summary>More: next-year premium, fit against the oracle, bias</summary>
+      <p class="sub" id="forecast-many" style="margin:8px 0 0"></p>
+      <p class="sub" id="split-many" style="margin:8px 0 0"></p>
+      <p class="sub" id="bias-many" style="margin:8px 0 0"></p>
+    </details>
   </section>
 
   <section class="card" aria-labelledby="h-price">
-    <h2 id="h-price">Is correlation worth modelling?</h2>
-    <div id="price-data"></div>
+    <h2 id="h-price">Decide <span class="sub">what is worth fitting, from this draw</span></h2>
     <div id="gp-data"></div>
-    <div id="price-world"></div>
-    <details><summary>Per region (true parameters)</summary><div class="tablewrap" id="t-price"></div></details>
+    <details class="more"><summary>Is correlation worth modelling? The BLUP as credibility</summary><div id="price-data"></div></details>
+    <details class="more"><summary>In this world (true parameters, exact)</summary><div id="price-world"></div>
+      <details><summary>Per region</summary><div class="tablewrap" id="t-price"></div></details></details>
   </section>
 
   <section class="card" aria-labelledby="h-steps">
-    <h2 id="h-steps">Fitting steps <span class="sub">(this draw)</span></h2>
-    <div class="tabs" id="steps-tabs"></div>
+    <h2 id="h-steps">How it’s computed</h2>
+    <div class="recipe-head"><div class="tabs" id="steps-tabs"></div>
+      <div class="tabs" id="steps-mode">
+        <button type="button" data-mode="draw" aria-pressed="true">This draw</button>
+        <button type="button" data-mode="recipe" aria-pressed="false">Recipe</button>
+      </div></div>
     <div id="steps"></div>
-    <p class="sub" style="margin:8px 0 0"><span class="badge proved">proved</span> the formula is a theorem in Lean (link). <span class="badge open">not proved yet</span> a heuristic step: one of the gaps G0–G7 of the plan.</p>
+    <div id="recipe-box" hidden>
+      <p class="sub" style="margin:0 0 6px">Every formula and rule, in order, from your own data table: a ratio <i>X</i>ⱼₜ and a volume <i>w</i>ⱼₜ per region and year. <button type="button" id="b-copy">Copy as text</button></p>
+      <div id="recipe"></div>
+    </div>
   </section>
+  </div>
 
-  <section class="card" aria-labelledby="h-recipe">
-    <h2 id="h-recipe">Recipe <span class="sub">(apply the model to your own data)</span></h2>
-    <p class="sub" style="margin:0 0 10px">Every formula and rule the model uses, in order, from your data table alone: a ratio <i>X</i>ⱼₜ and a volume <i>w</i>ⱼₜ per region and year. The same formulas as under Fitting steps, without this draw's numbers.</p>
-    <div class="recipe-head"><div class="tabs" id="recipe-tabs"></div><button type="button" id="b-copy">Copy as text</button></div>
-    <div id="recipe"></div>
-  </section>
+  <!-- ===================== Monthly ===================== -->
+  <div class="world" data-world="monthly" hidden>
+  <p class="world-lede">Cohorts observed monthly, with a season per cohort and a common factor that persists from month to month (travel demand, say).</p>
 
   <section class="card" aria-labelledby="h-monthly">
-    <h2 id="h-monthly">Monthly cohorts <span class="sub">(a common factor and its fit)</span></h2>
-    <p class="sub" style="margin:0 0 6px">A second world: cohorts observed monthly. Each cohort has its own mean per calendar month (the season); on top, a common AR(1) factor with loadings λⱼ (covariance γλᵢλⱼφ<sup>|t−s|</sup>), a shock <i>C</i> within each month, process noise <i>s</i>ⱼ²/<i>w</i>ⱼₜ and a cohort level τ². The fit sees ratios and volumes only: first φ̂, then MINQUE for γλλᵀ, <i>C</i> and <i>s</i>² given φ̂. τ² is absorbed by the season and not estimated (Finding 27).</p>
+    <h2 id="h-monthly">World <span class="sub">the truth</span></h2>
     <div id="m-sliders"></div>
-    <p class="sub" style="margin:4px 0 0">External index: a public series that follows the same factor (e.g. travel demand), with its own season and noise, over more years than the data. The fit can take φ from it.</p>
-    <div id="m-index-sliders"></div>
     <div class="grid2">
       <div><label for="m-volume">Volumes over the calendar</label><select id="m-volume">
         <option value="seasonal">Seasonal (vary by month)</option>
         <option value="yearOnly">Grow by year only</option>
         <option value="flat">Flat</option></select></div>
+    </div>
+    <p class="sub" style="margin:10px 0 0">External index: a public series that follows the same factor, with its own season and noise, over more years than the data.</p>
+    <div id="m-index-sliders"></div>
+    <details class="more"><summary>More on this world</summary>
+      <p>Each cohort has its own mean per calendar month (the season); on top, a common AR(1) factor with loadings λⱼ (covariance γλᵢλⱼφ<sup>|t−s|</sup>), a shock <i>C</i> within each month, process noise <i>s</i>ⱼ²/<i>w</i>ⱼₜ and a cohort level τ². The fit sees ratios and volumes only: first φ̂, then MINQUE for γλλᵀ, <i>C</i> and <i>s</i>² given φ̂. τ² is absorbed by the season and not estimated (Finding 27).</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-m-fit">
+    <h2 id="h-m-fit">Fit <span class="sub">see only the data</span></h2>
+    <div class="grid2">
       <div><label for="m-method">How the fit gets φ</label><select id="m-method">
         <option value="profile">Profile the MINQUE fit (default)</option>
         <option value="moment">Year-on-year cross-products</option>
@@ -286,23 +364,35 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
         <option value="psd">Valid covariances (constrained, default)</option>
         <option value="unbiased">Unbiased MINQUE (can be negative)</option></select></div>
     </div>
-    <div class="flexhead" style="margin-top:12px"><h3 style="margin:0">One draw</h3>
-      <span class="btnrow"><label class="seed" for="m-seed">Seed <input type="number" id="m-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="m-draw" class="primary">New draw</button><button type="button" id="m-csv" title="The data the fit sees: cohort, year, month, volume, ratio">Download CSV</button></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-m-draw">
+    <div class="flexhead"><h2 id="h-m-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
+      <span class="btnrow"><label class="seed" for="m-seed">Seed <input type="number" id="m-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="m-draw" class="primary">New draw</button><button type="button" id="m-csv" title="The data the fit sees: cohort, year, month, volume, ratio">CSV</button></span></div>
     <div id="m-phi"></div>
     <div class="legend" id="m-legend-curve"></div>
     <svg class="chart" id="m-curve" role="img" aria-label="Share of the centred cross-products explained by the MINQUE fit, against φ"></svg>
     <div id="m-warn"></div>
     <div id="m-tables"></div>
-    <div id="m-steps"></div>
     <div id="m-prem"></div>
-    <h3>Many draws: φ̂ against the true φ</h3>
+    <details class="more"><summary>How it’s computed (this draw)</summary><div id="m-steps"></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-m-many">
+    <h2 id="h-m-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="m-many-sub"></p>
     <div class="legend" id="m-legend-hist"></div>
     <svg class="chart" id="m-hist" role="img" aria-label="Distribution of φ̂ over many draws, by method"></svg>
     <div class="tablewrap" id="m-many"></div>
     <div class="tablewrap" id="m-prem-many"></div>
-    <h3 id="h-roll">Comparing fits on data <span class="sub">(rolling origin)</span></h3>
-    <p class="sub" style="margin:0 0 6px">How a student would choose between two fits on the real data, checked here where the truth is known. At every month <i>t</i>₀ after a burn-in, each fit is refitted on the months before <i>t</i>₀ only (φ̂, tables, season), predicts each cohort's mean over the next 12 months, and is scored by the squared error, volume-weighted over cohorts. The two fits are compared by the <i>difference</i> of their losses on the same targets (the target year's shock hits both alike). Consecutive origins share 11 of their 12 target months, so the differences are autocorrelated: Diebold–Mariano with a long-run variance up to lag 11 and the Harvey–Leybourne–Newbold correction against <i>t</i>(<i>n</i>−1); also the weighted-periodogram version (Coroneo &amp; Iacone). Same world as above (cohorts, φ, volumes, index), with a longer history. Not K-fold: the common factor ties held-out months to training months.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-roll">
+    <h2 id="h-roll">Decide <span class="sub">compare two fits on data (rolling origin)</span></h2>
+    <p class="sub" style="margin:0 0 6px">How you would choose between two fits on real data, checked here where the truth is known: refit at every month before a forecast origin, score each fit on the next 12 months, and test the difference of the losses (Diebold–Mariano).</p>
+    <details class="more"><summary>More on the test</summary>
+      <p>At every month <i>t</i>₀ after a burn-in, each fit is refitted on the months before <i>t</i>₀ only (φ̂, tables, season), predicts each cohort's mean over the next 12 months, and is scored by the squared error, volume-weighted over cohorts. The two fits are compared by the <i>difference</i> of their losses on the same targets (the target year's shock hits both alike). Consecutive origins share 11 of their 12 target months, so the differences are autocorrelated: Diebold–Mariano with a long-run variance up to lag 11 and the Harvey–Leybourne–Newbold correction against <i>t</i>(<i>n</i>−1); also the weighted-periodogram version (Coroneo &amp; Iacone). Same world as above, with a longer history. Not K-fold: the common factor ties held-out months to training months.</p>
+    </details>
     <div id="r-sliders"></div>
     <div class="grid2">
       <div><label for="r-a">Fit A</label><select id="r-a"></select></div>
@@ -317,16 +407,30 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     <svg class="chart" id="r-chart" role="img" aria-label="Loss of fit A and fit B at each rolling origin, one data set"></svg>
     <div class="tablewrap" id="r-many-out"></div>
   </section>
+  </div>
+
+  <!-- ===================== Crossed ===================== -->
+  <div class="world" data-world="crossed" hidden>
+  <p class="world-lede">A table of cells: each cell has a row (country) and a column (car type), and shares part of its level with its row and its column.</p>
 
   <section class="card" aria-labelledby="h-crossed">
-    <h2 id="h-crossed">Crossed levels <span class="sub">(rows × columns: country × car type)</span></h2>
-    <p class="sub" style="margin:0 0 6px">A third world: a table of cells, each with a row (country) and a column (car type). A cell's level is the tariff plus a row effect (spread α), a column effect (β) and its own effect (γ), so two cells in the same row share α², in the same column β² (<i>L</i> = α²[same row] + β²[same column] + γ²<i>I</i>). On top, the thesis noise σ²/<i>w</i> with correlation ρ between cells in a year. The fit sees each cell's row, column, volumes and ratios: it estimates α², β², γ² from pairs of cells, and predicts every cell from its row and column too. Against it, the thesis fit, which sees the cells but not the table.</p>
+    <h2 id="h-crossed">World <span class="sub">the truth</span></h2>
     <div id="c-sliders"></div>
-    <div class="feature"><input type="checkbox" id="c-missing"><label for="c-missing">A cell without data <span class="sub">(row 1, column 1: a new car type in one country; the blend has no own mean to blend)</span></label></div>
+    <div class="feature"><input type="checkbox" id="c-missing"><label for="c-missing">A cell without data <span class="sub">(row 1, column 1: a new car type in one country)</span></label></div>
     <div class="grid2">
       <div><label for="c-volume">Volume per cell and year</label><select id="c-volume">
         <option value="500">500 vehicle-years (the app's default)</option>
         <option value="4400">4400 (the thesis's credibility level)</option></select></div>
+    </div>
+    <details class="more"><summary>More on this world</summary>
+      <p>A cell's level is the tariff plus a row effect (spread α), a column effect (β) and its own effect (γ), so two cells in the same row share α², in the same column β² (<i>L</i> = α²[same row] + β²[same column] + γ²<i>I</i>). On top, the thesis noise σ²/<i>w</i> with correlation ρ between cells in a year. A cell without data has no own mean to blend.</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-c-fit">
+    <h2 id="h-c-fit">Fit <span class="sub">see only the data</span></h2>
+    <p class="sub" style="margin:0 0 8px">The crossed fit estimates α², β², γ² from pairs of cells and predicts every cell from its row and column too. The reference is the thesis fit, which sees the cells but not the table.</p>
+    <div class="grid2">
       <div><label for="c-weights">Pairs pooled with weights</label><select id="c-weights">
         <option value="iv">Inverse variance (default)</option>
         <option value="equal">Equal within each class</option>
@@ -339,62 +443,92 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
         <option value="clip">Set to 0 (default)</option>
         <option value="nnls">Refit the other two by least squares, all ≥ 0</option></select></div>
     </div>
-    <div class="flexhead" style="margin-top:12px"><h3 style="margin:0">One draw</h3>
-      <span class="btnrow"><label class="seed" for="c-seed">Seed <input type="number" id="c-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="c-draw" class="primary">New draw</button><button type="button" id="c-csv" title="The data the fit sees: row, column, year, volume, ratio">Download CSV</button></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-c-draw">
+    <div class="flexhead"><h2 id="h-c-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
+      <span class="btnrow"><label class="seed" for="c-seed">Seed <input type="number" id="c-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="c-draw" class="primary">New draw</button><button type="button" id="c-csv" title="The data the fit sees: row, column, year, volume, ratio">CSV</button></span></div>
     <div id="c-warn"></div>
     <div id="c-grid"></div>
     <div id="c-var"></div>
     <div id="c-weightsTab"></div>
-    <div id="c-steps"></div>
-    <h3>The world: what the blend form costs <span class="sub">(exact, true parameters)</span></h3>
-    <div id="c-layers"></div>
-    <h3>Many draws</h3>
-    <p class="sub" style="margin:0" id="c-many-sub"></p>
-    <div class="tablewrap" id="c-many"></div>
-    <div class="tablewrap" id="c-bias"></div>
+    <details class="more"><summary>How it’s computed (this draw)</summary><div id="c-steps"></div></details>
   </section>
 
+  <section class="card" aria-labelledby="h-c-many">
+    <h2 id="h-c-many">Accuracy <span class="sub">many draws</span></h2>
+    <p class="sub" style="margin:0" id="c-many-sub"></p>
+    <div class="tablewrap" id="c-many"></div>
+    <details class="more"><summary>The variances: bias and error of each pooling</summary><div class="tablewrap" id="c-bias"></div></details>
+    <details class="more"><summary>In this world: what the blend form costs (exact, true parameters)</summary><div id="c-layers"></div></details>
+  </section>
+  </div>
+
+  <!-- ===================== Layers ===================== -->
+  <div class="world" data-world="layers" hidden>
+  <p class="world-lede">Claim-size layers: price a cohort’s pure premium with one z, one z per layer (primary/excess), or the joint blend of the layer vector.</p>
+
   <section class="card" aria-labelledby="h-layers">
-    <h2 id="h-layers">Claim-size layers <span class="sub">(one z, one z per layer, or the joint blend)</span></h2>
-    <p class="sub" style="margin:0 0 6px">A fourth world: cohorts (entities) with a frequency level and a severity level. Each claim is a Lomax draw (tail index α), cut at two given bounds into three layers (up to the first bound, between the bounds, above) or sorted into three size bands. The target is a cohort's total pure premium. The fits see each cohort's volumes and, per year and band, the claim counts and losses: they price the total with one z (unsplit), one z per layer (split, the primary/excess plan), the joint blend Z = Λ̂(Λ̂ + Ŝ/w)⁻¹ of the layer vector (matrix), or one z per size band (band split). Layer bounds are given, not fitted (open). Reference on real data: <code>studies/runs/lgpif-layers.js</code> (S93).</p>
+    <h2 id="h-layers">World <span class="sub">the truth</span></h2>
     <div id="l-sliders"></div>
     <div class="grid2">
       <div><label for="l-shock">Claim-count shock</label><select id="l-shock">
         <option value="none">None: Poisson counts</option>
         <option value="shared">Shared by the bands (one per cell: a storm)</option>
         <option value="band">One per band (overdispersed, bands independent)</option></select></div>
-      <div><label for="l-cuts">Bounds</label><select id="l-cuts">
+      <div><label for="l-cuts">Layer bounds <span class="sub">(given, not fitted)</span></label><select id="l-cuts">
         <option value="20,100">20 and 100 (mean claim ≈ 6.7 at α = 2.5)</option>
         <option value="5,15">5 and 15</option>
         <option value="3,8">3 and 8</option></select></div>
     </div>
-    <div class="flexhead" style="margin-top:12px"><h3 style="margin:0">One draw</h3>
-      <span class="btnrow"><label class="seed" for="l-seed">Seed <input type="number" id="l-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="l-draw" class="primary">New draw</button><button type="button" id="l-csv" title="The data the fit sees: cohort, year, volume, band, claims, losses">Download CSV</button></span></div>
+    <details class="more"><summary>More on this world</summary>
+      <p>Cohorts (entities) with a frequency level and a severity level. Each claim is a Lomax draw (tail index α), cut at two given bounds into three layers or sorted into three size bands. The target is a cohort's total pure premium. The fits see each cohort's volumes and, per year and band, the claim counts and losses: they price the total with one z (unsplit), one z per layer (split), the joint blend Z = Λ̂(Λ̂ + Ŝ/w)⁻¹ of the layer vector (matrix), or one z per size band (band split). Reference on real data: <code>studies/runs/lgpif-layers.js</code> (S93).</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-l-draw">
+    <div class="flexhead"><h2 id="h-l-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
+      <span class="btnrow"><label class="seed" for="l-seed">Seed <input type="number" id="l-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="l-draw" class="primary">New draw</button><button type="button" id="l-csv" title="The data the fit sees: cohort, year, volume, band, claims, losses">CSV</button></span></div>
     <div id="l-check"></div>
     <div id="l-z"></div>
-    <h3>The world: the four blends with the true moments <span class="sub">(exact, collective known)</span></h3>
-    <div class="tablewrap" id="l-floor"></div>
-    <h3>Many draws</h3>
+  </section>
+
+  <section class="card" aria-labelledby="h-l-many">
+    <h2 id="h-l-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="l-many-sub"></p>
     <div class="tablewrap" id="l-many"></div>
+    <details class="more"><summary>In this world: the four blends with the true moments (exact, collective known)</summary><div class="tablewrap" id="l-floor"></div></details>
   </section>
+  </div>
+
+  <!-- ===================== Trend lines ===================== -->
+  <div class="world" data-world="lines" hidden>
+  <p class="world-lede">Each cohort’s loss rate follows its own line; the target is next year’s level, the rate a premium needs.</p>
 
   <section class="card" aria-labelledby="h-lines">
-    <h2 id="h-lines">Cohort trend lines <span class="sub">(a level and a slope per cohort, next year’s rate)</span></h2>
-    <p class="sub" style="margin:0 0 6px">A fifth world: each cohort’s loss rate follows its own line, a level and a slope per year that differ from cohort to cohort (spreads τ<sub>a</sub>, τ<sub>b</sub>, correlation r), plus noise with variance σ²/w; a year shock correlates one year’s noise across cohorts (ρ). The target is next year’s level of each line, the rate a premium needs. The fits see volumes and loss rates only: each cohort’s weighted line, the noise variance and the shock from the residuals, the spread Λ̂ of the lines corrected for the noise, then credibility for level and slope together. Levels and noise are normal here; the fits use two moments. Reference: <code>studies/runs/vector-lambda-shocks.js</code> (S65–S67).</p>
-    <div id="t-sliders"></div>
-    <div class="flexhead" style="margin-top:12px"><h3 style="margin:0">One draw</h3>
-      <span class="btnrow"><label class="seed" for="t-seed">Seed <input type="number" id="t-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="t-draw" class="primary">New draw</button><button type="button" id="t-csv" title="The data the fit sees: cohort, year, volume, loss rate">Download CSV</button></span></div>
-    <div id="t-est"></div>
-    <div id="t-z"></div>
-    <h3>Many draws</h3>
-    <p class="sub" style="margin:0" id="t-many-sub"></p>
-    <div class="tablewrap" id="t-many"></div>
+    <h2 id="h-lines">World <span class="sub">the truth</span></h2>
+    <div id="tl-sliders"></div>
+    <details class="more"><summary>More on this world</summary>
+      <p>A level and a slope per year that differ from cohort to cohort (spreads τ<sub>a</sub>, τ<sub>b</sub>, correlation r), plus noise with variance σ²/w; a year shock correlates one year’s noise across cohorts (ρ). The fits see volumes and loss rates only: each cohort’s weighted line, the noise variance and the shock from the residuals, the spread Λ̂ of the lines corrected for the noise, then credibility for level and slope together. Levels and noise are normal here; the fits use two moments. Reference: <code>studies/runs/vector-lambda-shocks.js</code> (S65–S67).</p>
+    </details>
   </section>
 
+  <section class="card" aria-labelledby="h-t-draw">
+    <div class="flexhead"><h2 id="h-t-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
+      <span class="btnrow"><label class="seed" for="tl-seed">Seed <input type="number" id="tl-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="tl-draw" class="primary">New draw</button><button type="button" id="tl-csv" title="The data the fit sees: cohort, year, volume, loss rate">CSV</button></span></div>
+    <div id="tl-est"></div>
+    <div id="tl-z"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-t-many">
+    <h2 id="h-t-many">Accuracy <span class="sub">many draws</span></h2>
+    <p class="sub" style="margin:0" id="tl-many-sub"></p>
+    <div class="tablewrap" id="tl-many"></div>
+  </section>
+  </div>
+
   <footer>
-    <p>The floor is the best credibility blend if the true parameters were known (thesis eq. (26) on the true <i>K</i>): a benchmark, never a fit. The gap between fit and floor is the price of estimating the parameters. The table under Many draws also shows the best linear unbiased predictor with the true <i>K</i>, the lower floor that the blend form itself can miss (Finding 18).</p>
-    <p>Every fitted number comes from the simulated data alone. Levels and noise are skewed (gamma): the theory assumes only two moments. <a href="../">Blueprint</a> · <a href="../handbook.pdf">Handbook</a></p>
+    <p>Every fitted number comes from the simulated data alone. <a href="../">Blueprint</a> · <a href="../handbook.pdf">Handbook</a> · <a href="../paper/">Paper</a></p>
   </footer>
 </main>
 <div class="tip" id="tip" role="tooltip"></div>
@@ -423,7 +557,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     { key: 'volume', label: 'Vehicle-years per region and year', min: 50, max: 5000, step: 50, fmt: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v },
     { key: 'spread', label: 'How unequal the volumes are', min: 0, max: 2, step: 0.1, fmt: (v) => v.toFixed(1) },
   ];
-  const state = Object.assign({}, E.DEFAULTS, { rhoOn: false, rhoVal: 0.5, lomaxOn: false, lomaxVal: 3, groupsOn: false, groupsN: 2, phiVal: 0.5, volNoise: 0.2, volTrend: 0.05, fit: 'bs', ref: 'blup', balance: true, balanceAlways: false, seed: 12345, stepsOf: 'fit', recipeOf: 'fit', next: 1 });
+  const state = Object.assign({}, E.DEFAULTS, { rhoOn: false, rhoVal: 0.5, lomaxOn: false, lomaxVal: 3, groupsOn: false, groupsN: 2, phiVal: 0.5, volNoise: 0.2, volTrend: 0.05, fit: 'bs', ref: 'blup', balance: true, balanceAlways: false, seed: 12345, stepsOf: 'fit', next: 1 });
 
   const ws = $('world-sliders');
   for (const s of SLIDERS) {
@@ -493,13 +627,29 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
   lomaxIn.addEventListener('input', () => { state.lomaxVal = +lomaxIn.value; showLomax(); update(); });
   $('f-ordered').addEventListener('change', (e) => { state.ordered = e.target.checked; update(); });
 
+  // The fit menu in groups (owner, 2026-11-30): recommended first, research variants apart. A model the
+  // engine adds later and this list misses lands in "Other", so nothing disappears from the menu.
+  const FIT_GROUPS = [
+    ['Recommended', ['blup', 'blupPool', 'vc']],
+    ['Baselines', ['bs', 'own', 'pool']],
+    ['For special worlds', ['grp', 'blupT', 'blupA', 'vcGP', 'corrT']],
+    ['Thesis and not recommended', ['corr', 'corrC']],
+  ];
+  const listed = new Set(FIT_GROUPS.flatMap((g) => g[1]));
+  const fitGroups = FIT_GROUPS.concat([['Other', Object.keys(E.MODELS).filter((id) => !listed.has(id))]]);
   for (const [sel, key] of [[$('m-fit'), 'fit'], [$('m-ref'), 'ref']]) {
-    for (const [id, m] of Object.entries(E.MODELS)) {
-      const o = document.createElement('option');
-      o.value = id; o.textContent = m.ready ? m.name : `${m.name} (${m.note})`; o.disabled = !m.ready;
-      if (m.notRecommended) o.title = m.notRecommended;
-      if (id === state[key]) o.selected = true;
-      sel.appendChild(o);
+    for (const [gName, gIds] of fitGroups) {
+      const ids = gIds.filter((id) => E.MODELS[id]);
+      if (!ids.length) continue;
+      const og = document.createElement('optgroup'); og.label = gName;
+      for (const id of ids) {
+        const m = E.MODELS[id], o = document.createElement('option');
+        o.value = id; o.textContent = m.ready ? m.name : `${m.name} (${m.note})`; o.disabled = !m.ready;
+        if (m.notRecommended) o.title = m.notRecommended;
+        if (id === state[key]) o.selected = true;
+        og.appendChild(o);
+      }
+      sel.appendChild(og);
     }
     sel.addEventListener('change', () => { state[key] = sel.value; update(); });
   }
@@ -635,10 +785,11 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       ['BLUP over the blend (use each region individually)', g.gain.blupOverBlend, `not computed: the weight price rᵀQr of Finding 45 (${lean('Core.tendsto_blupPrice', 'BlupPrice')}), no sign against the blend’s; the cross term unknown`, 'BLUP'],
       ['Region variances over one pooled σ̂²', g.gain.regionVariances, pr(g.price.regionVariances), g.verdict === 'region' ? 'region variances' : 'pooled σ̂²'],
     ];
-    $('gp-data').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Gain against price</b> (this draw, data only): what each richer choice gains, exactly, if the fitted K̂ and τ̂² were the truth, against what estimating its extra parameters costs to first order. In % of the best blend’s MSE. Gains <span class="badge proved">proved</span> for a given table (${lean('Core.Estimates.mse_blend_eq_blup_add')}); the price of the variances, law (b) z(1 − z)·2/(T − 1), <span class="badge proved">proved</span> in the balanced world (equal volumes, one σ², no correlation) as an upper bound (${lean('Cumulants.ownPrice_sub_pooled_le_of_balanced')}); the exact price there is (1 − 1/J)² times it (${lean('Cumulants.ownPrice_sub_pooled_of_balanced')}), but the verdict keeps the bound: its slack offsets the law’s understatement at low z (studies S57).</p>
+    $('gp-data').innerHTML = `<p class="sub" style="margin:0 0 4px"><b>Gain against price</b>: what each richer choice gains if the fitted K̂ and τ̂² were the truth, against what estimating its extra parameters costs. In % of the best blend’s MSE.</p>
       <div class="tablewrap"><table><thead><tr><th>Choice</th><th>Gain</th><th>Price</th><th>Verdict</th></tr></thead><tbody>` +
       rows.map((r) => `<tr><td>${r[0]}</td><td>${pct(r[1], 1)}</td><td>${r[2]}</td><td>${r[1] < 5e-4 ? 'no difference' : r[3]}</td></tr>`).join('') +
-      `</tbody></table></div><p class="sub" style="margin:6px 0 0">The price laws hold where ẑ ≥ 0.6: ${pct(g.valid, 0)} of the volume in this draw. ${ok ? `Fitting credibility at all costs about ${pct(g.price.fitBS, 1)} of the floor here (law (a), below).` : 'Below half, the variance verdict still uses the law, which there understates the price (S56).'} The fit “corrBS g/p” applies the last row’s verdict. Gains on an estimated K̂ are themselves estimates: with no real correlation or spread they come out a little above 0.</p>` + renderNoiseShape(g);
+      `</tbody></table></div><details class="more"><summary>More on gain and price</summary><p class="sub" style="margin:6px 0 4px">Gains are exact on the fitted K̂ and τ̂², prices first order. Gains <span class="badge proved">proved</span> for a given table (${lean('Core.Estimates.mse_blend_eq_blup_add')}); the price of the variances, law (b) z(1 − z)·2/(T − 1), <span class="badge proved">proved</span> in the balanced world (equal volumes, one σ², no correlation) as an upper bound (${lean('Cumulants.ownPrice_sub_pooled_le_of_balanced')}); the exact price there is (1 − 1/J)² times it (${lean('Cumulants.ownPrice_sub_pooled_of_balanced')}), but the verdict keeps the bound: its slack offsets the law’s understatement at low z (studies S57).</p>
+      <p class="sub" style="margin:6px 0 0">The price laws hold where ẑ ≥ 0.6: ${pct(g.valid, 0)} of the volume in this draw. ${ok ? `Fitting credibility at all costs about ${pct(g.price.fitBS, 1)} of the floor here (law (a), below).` : 'Below half, the variance verdict still uses the law, which there understates the price (S56).'} The fit “corrBS g/p” applies the last row’s verdict. Gains on an estimated K̂ are themselves estimates: with no real correlation or spread they come out a little above 0.</p></details><details class="more"><summary>Noise shape and the price of fitting BS</summary>` + renderNoiseShape(g) + '</details>';
   }
 
   // ---------- noise shape and law (a) with its kurtosis terms (Cumulants.bsPrice_of_balanced_cumulants)
@@ -736,7 +887,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     const vals = [].concat(levels, fit.means, fit.rates, ref.rates);
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = 0.06 * (hi - lo || 0.1); lo -= pad; hi += pad;
 
-    const svg = $('c-draw'); svg.innerHTML = '';
+    const svg = $('chart-draw'); svg.innerHTML = '';
     const W = svg.clientWidth || 360, rowH = J > 12 ? 22 : 28, left = 64, right = typ ? 52 : 12, top = 18, H = top + J * rowH + 8;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
     const x = (v) => left + (v - lo) / (hi - lo) * (W - left - right);
@@ -844,7 +995,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     const tabs = $('steps-tabs');
     const ids = [['fit', `Fit: ${E.MODELS[state.fit].short}`], ['ref', `Reference: ${E.MODELS[state.ref].short}`]];
     tabs.innerHTML = ids.map(([k, lab]) => `<button type="button" data-k="${k}" aria-pressed="${state.stepsOf === k}">${esc(lab)}</button>`).join('');
-    tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { state.stepsOf = b.dataset.k; renderSteps(lastFits); }));
+    tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { state.stepsOf = b.dataset.k; renderSteps(lastFits); renderRecipe(); }));
     const steps = fits[state.stepsOf].steps, rb = (E.RECIPES[state[state.stepsOf]] || {}).branches;
     if (!steps.length) { $('steps').innerHTML = '<p class="sub">No estimation: this model uses no parameters.</p>'; return; }
     $('steps').innerHTML = steps.map((s) => {
@@ -865,12 +1016,10 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
   }
 
   // ---------- recipe (the selected model's formulas and rules, no numbers)
+  // Steps and recipe share one card and one fit/reference tab (state.stepsOf); the mode buttons pick
+  // this draw's numbers or the formulas alone.
   function renderRecipe() {
-    const ids = [['fit', `Fit: ${E.MODELS[state.fit].short}`], ['ref', `Reference: ${E.MODELS[state.ref].short}`]];
-    const tabs = $('recipe-tabs');
-    tabs.innerHTML = ids.map(([k, lab]) => `<button type="button" data-k="${k}" aria-pressed="${state.recipeOf === k}">${esc(lab)}</button>`).join('');
-    tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { state.recipeOf = b.dataset.k; renderRecipe(); }));
-    const id = state[state.recipeOf], r = E.RECIPES[id];
+    const id = state[state.stepsOf], r = E.RECIPES[id];
     const notation = E.recipeNotation(id).map((n) => `<div><span class="sym">${esc(n.sym)}</span>${esc(n.text)}</div>`).join('');
     const steps = E.recipeSteps(id, { balance: balTarget() }).map((s) => {
       const badge = s.badge === 'proved'
@@ -888,7 +1037,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       <ol class="recipe">${steps}</ol>`;
   }
   $('b-copy').addEventListener('click', () => {
-    const text = E.recipeText(state[state.recipeOf], { balance: balTarget() }), btn = $('b-copy');
+    const text = E.recipeText(state[state.stepsOf], { balance: balTarget() }), btn = $('b-copy');
     const done = (ok) => { btn.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { btn.textContent = 'Copy as text'; }, 1500); };
     const fallback = () => {
       const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -899,6 +1048,12 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true), fallback);
     else fallback();
   });
+
+  $('steps-mode').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const recipe = b.dataset.mode === 'recipe';
+    $('steps-mode').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('steps').hidden = recipe; $('recipe-box').hidden = !recipe;
+  }));
 
   // ---------- many draws (computed in chunks so the sliders stay responsive)
   const N = 2000, CHUNK = 250;
@@ -956,7 +1111,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     $('headline').style.opacity = 1;
     $('headline').textContent = pct(rows[0].r, 2);
     $('headline-sub').textContent = `typical error of the fit; ${pct(Math.max(gap, 0), 2)} above the floor (the price of estimation), reference ${pct(rows[1].r, 2)}`;
-    const svg = $('c-many'); svg.innerHTML = '';
+    const svg = $('chart-many'); svg.innerHTML = '';
     const W = svg.clientWidth || 360, left = 78, right = 56, rowH = 34, top = 10, H = top + rows.length * rowH + 22;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
     const hi = Math.max(...rows.map((r) => r.r + 2 * r.e)) * 1.08;
@@ -998,8 +1153,15 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       if (eparts.length) notes.push(`${who}: ${eparts.join('; ')} of draws, expected under correlation or region-specific σⱼ: the best blend for the true K shows them too (negative b, z close to 1, balance in the weights bⱼ/(1 − zⱼ) instead of the exposures). Forcing exposure balance costs up to about 30% more error (studies/runs/vc-balance.js, finding S28).`);
     }
     warnBlock($('w-many'), msgs, notes);
-    $('t-many').innerHTML = '<table><thead><tr><th>Model</th><th>Typical error</th><th>±2 SE</th></tr></thead><tbody>' +
-      rows.concat([{ label: 'Floor, best linear predictor (BLUP, known K)', ...toR(res.floorBlup) }]).map((r) => `<tr><td>${r.label}</td><td>${pct(r.r, 3)}</td><td>${pct(2 * r.e, 3)}</td></tr>`).join('') + '</tbody></table>';
+    // One table for the readouts that a pricing actuary compares: rate error, next year's premium error, bias.
+    const cell = (x, f) => (Number.isFinite(x) ? f(x) : '–');
+    const sumRows = [[`Fit: ${E.MODELS[state.fit].short}`, state.fit], [`Ref: ${E.MODELS[state.ref].short}`, state.ref], ['Floor', 'floor'], ['Oracle (BLUP, true K)', 'floorBlup']]
+      .filter(([, id], k) => k !== 1 || state.ref !== state.fit);
+    $('t-many').innerHTML = '<table><thead><tr><th></th><th>Rate error</th><th>Premium error, next year</th><th>Bias</th></tr></thead><tbody>' +
+      sumRows.map(([lab, id]) => {
+        const m = res[id], r = toR(m), b = m.bias;
+        return `<tr><td>${lab}</td><td>${pct(r.r, 2)} <span class="sub">± ${pct(2 * r.e, 2)}</span></td><td>${cell(m.fmse, (x) => pct(Math.sqrt(x), 2))}</td><td>${b ? `${b.mean >= 0 ? '+' : '−'}${pct(Math.abs(b.mean), 2)} <span class="sub">± ${pct(2 * b.se, 2)}</span>` : '–'}</td></tr>`;
+      }).join('') + '</tbody></table><p class="sub" style="margin:4px 0 0">Premium error: against the world’s actual next-year outcome, so it includes next year’s noise, which no premium removes. Bias: mean error of the rates, exposure-weighted (negative: under-priced). ± 2 SE.</p>';
     const fr = (id) => pct(Math.sqrt(res[id].fmse), 2);
     $('forecast-many').innerHTML = `<b>Premium for next year</b> (volume ×${state.next.toFixed(2)} this year's mean): typical error against the world's next-year outcome, fit ${fr(state.fit)}, reference ${fr(state.ref)}, floor ${fr('floor')}; the floor's theory √(level MSE + σⱼ²/wⱼ,next) is ${pct(Math.sqrt(res.floor.ftheory), 2)} <span class="badge proved">proved</span> <a href="../find/#doc/Credibility.Core.Estimates.mse_forecast" target="_blank" rel="noopener" style="color:var(--accent)">mse_forecast</a>. Most of it is next year's noise, which no premium can remove.`;
     const sp = res[state.fit].split, o = res.floorBlup.mse, rel = (x) => (x >= 0 ? '+' : '−') + pct(Math.abs(x) / o, 1);
@@ -1647,20 +1809,20 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     const row = document.createElement('div'); row.className = 'row';
     const id = 'ts-' + s.key;
     row.innerHTML = `<label for="${id}">${s.label}</label><input type="range" id="${id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${ts[s.key]}"><output></output>`;
-    $('t-sliders').appendChild(row);
+    $('tl-sliders').appendChild(row);
     const inp = row.querySelector('input'), out = row.querySelector('output');
     const show = () => { out.innerHTML = s.fmt(+inp.value); };
     show();
     inp.addEventListener('input', () => { ts[s.key] = +inp.value; show(); tSchedule(); });
   }
-  const tSeed = $('t-seed');
-  $('t-draw').addEventListener('click', () => { ts.seed++; tSeed.value = ts.seed; tRenderDraw(); });
+  const tSeed = $('tl-seed');
+  $('tl-draw').addEventListener('click', () => { ts.seed++; tSeed.value = ts.seed; tRenderDraw(); });
   tSeed.addEventListener('change', () => {
     const v = Math.floor(+tSeed.value);
     ts.seed = Number.isFinite(v) && v >= 0 ? v : 1; tSeed.value = ts.seed; tRenderDraw();
   });
   let tWorld = null, tData = null, tJob = 0;
-  $('t-csv').addEventListener('click', () => { if (tData) download(`credibility-lines-seed${ts.seed}.csv`, TL.toCSV(tData)); });
+  $('tl-csv').addEventListener('click', () => { if (tData) download(`credibility-lines-seed${ts.seed}.csv`, TL.toCSV(tData)); });
   const T_NAMES = { joint: 'Joint lines, shocks modelled (recommended)', indep: 'Lines by credibility, shocks ignored', common: 'Portfolio trend for every cohort', own: 'Own line only (Z = I)' };
 
   function tRenderDraw() {
@@ -1677,7 +1839,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       ['Noise σ²', p.sigma2.toFixed(2), j0.noise.s2.toFixed(2), F.indep.noise.s2.toFixed(2)],
       ['Year shock ρ', p.rho.toFixed(2), j0.noise.rho.toFixed(2), 'set to 0'],
     ];
-    $('t-est').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>What the fit estimates</b> (this draw, data only). ŝ² pools the cohorts’ line residuals over T − 2 degrees of freedom; ρ̂ŝ² pools same-year residual products of different cohorts, each divided by tr((I − Pᵢ)(I − Pⱼ)) (the cohorts’ hat matrices), so both are unbiased for any volumes. Λ̂ is the exposure-weighted spread of the fitted lines minus their noise, the noise shared through the shocks added back; ignoring the shocks reads them as cohorts that move alike, mostly in the slopes.</p>
+    $('tl-est').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>What the fit estimates</b> (this draw, data only). ŝ² pools the cohorts’ line residuals over T − 2 degrees of freedom; ρ̂ŝ² pools same-year residual products of different cohorts, each divided by tr((I − Pᵢ)(I − Pⱼ)) (the cohorts’ hat matrices), so both are unbiased for any volumes. Λ̂ is the exposure-weighted spread of the fitted lines minus their noise, the noise shared through the shocks added back; ignoring the shocks reads them as cohorts that move alike, mostly in the slopes.</p>
       <div class="tablewrap"><table><thead><tr><th>Parameter</th><th>True</th><th>Joint fit</th><th>Shocks ignored</th></tr></thead><tbody>` +
       rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('') +
       `</tbody></table></div><p class="sub" style="margin:4px 0 0"><span class="badge proved">proved</span> ${lean(TL.LEAN.s2Pool)}, ${lean(TL.LEAN.rhoPool)}; Λ̂ unbiased for any noise covariance between cohorts and any volumes: ${lean(TL.LEAN.spread)}, ${lean(TL.LEAN.lambda)}. The damping θ̂ = max(0, 1 − V̂/r̂²) is the plug-in of ${lean(TL.LEAN.damping)} (θ̂ = 0: level and slope credibilities separate). Standard deviations are of the PSD-projected Λ̂.</p>`;
@@ -1685,7 +1847,7 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     const pick = [[order[0], 'smallest'], [order[Math.floor(J / 2)], 'median'], [order[J - 1], 'largest']];
     const zt = (j) => { const A = j0.pred[j].A; return `<table class="mtab"><tbody>${[0, 1].map((k) => `<tr>${[0, 1].map((l) => `<td>${A[k][2 * j + l].toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
     const fc = (f, j) => pct(F[f].pred[j].forecast, 1);
-    $('t-z').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Credibility for level and slope</b> (joint fit): the 2 × 2 weight Ẑ of each cohort on its own fitted line (rows: level, slope predicted; columns: own level, own slope read). The rest of the weight goes to the portfolio line and, with shocks, to the other cohorts’ lines (a shared bad year is subtracted). Next year’s rate is the predicted line at year T + 1, with its plug-in error bar.</p>
+    $('tl-z').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Credibility for level and slope</b> (joint fit): the 2 × 2 weight Ẑ of each cohort on its own fitted line (rows: level, slope predicted; columns: own level, own slope read). The rest of the weight goes to the portfolio line and, with shocks, to the other cohorts’ lines (a shared bad year is subtracted). Next year’s rate is the predicted line at year T + 1, with its plug-in error bar.</p>
       <div class="tablewrap"><table><thead><tr><th>Cohort</th><th>Volume</th><th>Ẑ (own)</th><th>True next level</th><th>Joint ± error</th><th>Shocks ignored</th><th>Portfolio trend</th><th>Own line</th></tr></thead><tbody>` +
       pick.map(([j, nm]) => `<tr><td>${nm}</td><td>${W[j].toFixed(0)}</td><td>${zt(j)}</td><td>${pct(target[j], 1)}</td><td><b>${fc('joint', j)}</b> ± ${pct(Math.sqrt(j0.pred[j].mse), 1)}</td><td>${fc('indep', j)}</td><td>${fc('common', j)}</td><td>${fc('own', j)}</td></tr>`).join('') +
       `</tbody></table></div><p class="sub" style="margin:4px 0 0"><span class="badge proved">proved</span> With the true moments the joint line gives every forecast cᵀβ (here c = (1, T + 1 − t̄)) the smallest mean squared error among unbiased linear predictors, for every distribution (${lean(TL.LEAN.forecast)}), with error cᵀ M c from the same matrix (${lean(TL.LEAN.forecastMse)}). With the true moments the error for these cohorts would be ${pick.map(([j]) => pct(Math.sqrt(o.pred[j].mse), 1)).join(', ')}. The fit’s error bar plugs in the estimates and leaves out their own noise: under Many draws it runs about 10–15% low.</p>`;
@@ -1700,10 +1862,10 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
       const part = TL.collect(tWorld, TCHUNK, 5000 + done);
       for (const k in part) acc[k] = (acc[k] || []).concat(part[k]);
       done += TCHUNK;
-      if (done < TN) { $('t-many-sub').textContent = `Computing… ${done} of ${TN} draws`; setTimeout(step, 0); return; }
+      if (done < TN) { $('tl-many-sub').textContent = `Computing… ${done} of ${TN} draws`; setTimeout(step, 0); return; }
       const s = TL.summarize(acc);
-      $('t-many-sub').innerHTML = `${TN} draws from this world. Squared error of next year’s level per cohort, weighted by next year’s volume, in % above the floor: the joint best predictor with the true Λ, σ² and ρ (typical error ${pct(Math.sqrt(s.floor), 2)}). ± 2 SE of the paired difference.`;
-      $('t-many').innerHTML = `<table><thead><tr><th>Fit (data only)</th><th>Above the floor</th><th>± 2 SE</th></tr></thead><tbody>` +
+      $('tl-many-sub').innerHTML = `${TN} draws from this world. Squared error of next year’s level per cohort, weighted by next year’s volume, in % above the floor: the joint best predictor with the true Λ, σ² and ρ (typical error ${pct(Math.sqrt(s.floor), 2)}). ± 2 SE of the paired difference.`;
+      $('tl-many').innerHTML = `<table><thead><tr><th>Fit (data only)</th><th>Above the floor</th><th>± 2 SE</th></tr></thead><tbody>` +
         ['joint', 'indep', 'common', 'own'].map((f) => `<tr${f === 'joint' ? ' style="font-weight:600"' : ''}><td>${T_NAMES[f]}</td><td>+${pct(s[f].excess, 1)}</td><td>${pct(s[f].se2, 1)}</td></tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Mean ρ̂ ${s.rho.toFixed(3)} (true ${tWorld.rho.toFixed(2)}), mean θ̂ ${s.theta.toFixed(2)}; the joint fit’s error bar is ${pct(s.barRatio, 0)} of its actual error. In the studies (S67): without shocks the joint fit costs at most 2–3 points against “shocks ignored”; with shocks it is the only fit near the floor. A common portfolio trend is the usual tariff practice; it loses whenever the cohorts’ slopes differ by more than their noise. A ranking in the worlds visited, not a theorem.</p>`;
     };
@@ -1725,14 +1887,35 @@ h3 { font-size: 14px; margin: 14px 0 6px; }
     job++; // cancel a running many-draws job now: it would finish with the new state's fits missing
     clearTimeout(pending); pending = setTimeout(renderMany, 120);
   }
-  window.addEventListener('resize', () => { clearTimeout(pending); pending = setTimeout(() => { renderDraw(); renderMany(); mUpdate(); }, 150); });
+
+  // ---------- worlds: one shown at a time, each computed the first time it is shown
+  // (charts need a visible width, and a phone should not run five simulations on load).
+  const WORLDS = {
+    regions: { start: update, redraw: () => { renderDraw(); renderMany(); } },
+    monthly: { start: mUpdate, redraw: mUpdate },
+    crossed: { start: cUpdate, redraw: () => {} },
+    layers: { start: lUpdate, redraw: () => {} },
+    lines: { start: tUpdate, redraw: () => {} },
+  };
+  let active = null;
+  function showWorld(name) {
+    if (!WORLDS[name]) name = 'regions';
+    active = name;
+    document.querySelectorAll('.world').forEach((d) => { d.hidden = d.dataset.world !== name; });
+    document.querySelectorAll('nav.worlds button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.world === name)));
+    const w = WORLDS[name];
+    if (!w.started) { w.started = true; w.start(); }
+  }
+  document.querySelectorAll('nav.worlds button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.world === active) return;
+    history.replaceState(null, '', '#' + b.dataset.world);
+    showWorld(b.dataset.world);
+  }));
+  window.addEventListener('hashchange', () => showWorld(location.hash.slice(1)));
+  window.addEventListener('resize', () => { clearTimeout(pending); pending = setTimeout(() => WORLDS[active].redraw(), 150); });
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  if (mq.addEventListener) mq.addEventListener('change', () => { renderDraw(); renderMany(); mUpdate(); });
-  update();
-  mUpdate();
-  cUpdate();
-  lUpdate();
-  tUpdate();
+  if (mq.addEventListener) mq.addEventListener('change', () => WORLDS[active].redraw());
+  showWorld(location.hash.slice(1));
 })();
 </script>
 </body>

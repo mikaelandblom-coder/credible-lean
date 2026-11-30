@@ -24,8 +24,16 @@ complex the *fitted model* is, and see what happens when they differ.
 5. **No tuning.** A fit is determined by its data alone: no hyperparameters
    (owner, 2026-11-14). A choice such as a damping θ must itself be
    estimated from the data, or the model changed so it is not needed.
-6. **Every new extension of the framework gets a switch.** The app is
-   built so that adding one is a small, local change (section 6).
+6. **Every new extension gets a place in the shared frame, not a new card**
+   (owner, 2026-11-30). The page is one world at a time, picked at the top
+   (Regions, Monthly, Table, Layers, Trend lines), each with the same panels:
+   **World** (the truth), **Fit** (options, if any), **Data** (one draw),
+   **Accuracy** (many draws: fit, reference, floor), **Decide** (where there
+   is a choice) and **How it's computed**. An extension is a switch or fit in
+   an existing world, or a new world with these panels. Text on the page is
+   one "use it" and one "watch out" line per control; the rest goes behind
+   "More" and, in time, into the handbook or paper. Adding one stays a small,
+   local change (section 6).
 
 ### Study conventions (2026-11-24, after `studies/runs/taper-signal.js`)
 
@@ -342,6 +350,13 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- (2026-11-30) App restructure, step 2: make the rolling-origin comparison (now Monthly: Decide) a
+  shared Decide tool for every world; give Table, Layers and Trend lines a Decide panel and an Accuracy
+  chart like Regions'.
+- (2026-11-30) App restructure, step 3: the text moved behind "More" (Regions: switches, fits, balance,
+  Decide; the other worlds' intros) is kept word for word for now. Move what the handbook or paper
+  already says out of the page and leave a one-line pointer; cut the S- and Finding-numbers from
+  visible text.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)

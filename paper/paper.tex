@@ -212,7 +212,7 @@ Section~\ref{sec:conclusion} sums up what changes in practice.
 \end{itemize}
 
 \see{\hb{res:bestZ}{1}, \hb{res:z}{5}, \hb{res:mse}{18} ·
-\app{One draw} ·
+\app{Regions: Data} ·
 thesis §1, §2.1.}
 
 \subsection{How to read this paper}\label{sec:read}
@@ -317,7 +317,7 @@ section.
 \end{itemize}
 
 \see{\hbsec{sec:setting}{1}, \hb{res:z}{5} ·
-\app{World} ·
+\app{Regions: World} ·
 \file{FINDINGS.md}, \file{paper/outline.md} ·
 thesis §1.}
 
@@ -439,7 +439,7 @@ there and read off.
 \end{itemize}
 
 \see{\hbsec{sec:setting}{1}, \hb{res:bs}{8}, \hb{res:exists}{21} ·
-\app{World} ·
+\app{Regions: World} ·
 thesis §2.3.}
 
 \subsection{From data to \texorpdfstring{$K$}{K}}\label{sec:K}
@@ -533,7 +533,7 @@ shrinkage.
 \end{itemize}
 
 \see{\hbsec{sec:setting}{1}, \hb{res:gls}{3}, \hb{res:z}{5}, \hb{res:posdef}{7}, \hb{res:damped}{30}, \hb{res:unequal}{44} ·
-\app{Fitting steps} ·
+\app{Regions: How it's computed} ·
 \finding{1}, \finding{2} ·
 thesis §2.3--2.5.}
 
@@ -629,7 +629,7 @@ care about (Section~\ref{sec:estimation}; \file{studies/literature.md}, §1).
 \end{itemize}
 
 \see{\hb{res:invVar}{2}, \hb{res:gls}{3}, \hb{res:upsilon}{4}, \hb{res:mse}{18} ·
-\app{Models} ·
+\app{Regions: Fits} ·
 \file{studies/literature.md} §1 ·
 thesis §2.5,
 eqs.~(23)--(25).}
@@ -755,7 +755,7 @@ $z_j$ can still be large near it.
 \end{itemize}
 
 \see{\hb{res:z}{5}, \hb{res:diag}{6}, \hb{res:two}{12}, \hb{res:z1_range}{13}, \hb{res:forecast}{19} ·
-\app{One draw} (the $z > 1$ warning) ·
+\app{Regions: Data} (the $z > 1$ warning) ·
 \finding{3}, \finding{17} ·
 \file{studies/literature.md} §3 ·
 thesis §2.5, eq.~(26); §2.7, eqs.~(32)--(34).}
@@ -892,7 +892,7 @@ negative weight on its own data.
   \item \emph{Forcing one covariance on unequal cohorts backfires.} As a
     fitted model, a single covariance for all pairs gives exploding factors
     when volumes differ; the app offers it only with that warning
-    (\app{Models}, ``common'').
+    (\app{Regions: Fits}, ``common'').
   \item \emph{The price of ignoring correlation is for true parameters.}
     With fitted ones the comparison can turn: where there is no
     correlation, estimating it costs a little against plain
@@ -901,7 +901,7 @@ negative weight on its own data.
 \end{itemize}
 
 \see{\hb{res:diag}{6}, \hb{res:ignoreCorr}{16}, \hb{res:bs}{8}, \hb{res:two}{12}, \hb{res:equalcov}{15}, \hb{res:blup}{23} ·
-\app{Models} ·
+\app{Regions: Fits} ·
 \finding{2}, \finding{4}, \finding{5}, \finding{19},
 \finding{20} ·
 \file{studies/literature.md} §3 ·
@@ -946,7 +946,7 @@ part of the plug-in error; the cross term (\hb{res:plugIn}{34}) offsets most
 of it, about $-25$ points there. Where the BLUP did lose clearly, by up to
 22 points, the rates had been shifted to balance afterwards, and that loss
 is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
-fully estimated $\hat K$ the BLUP is noisy (\app{Models}, ``BLUP'';
+fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
 \file{studies/PLAN.md} 3c, \file{studies/LOG.md} \study{30}--\study{32}).
 
 \begin{figure}[t]
@@ -1050,7 +1050,7 @@ stays ahead of the fitted $\lambda$ (\study{45}).
 \end{itemize}
 
 \see{\hb{res:blup}{23} ·
-\app{Models} (``BLUP''), \app{Comparing fits on data} (``EWMA of own years'') ·
+\app{Regions: Fits} (``BLUP''), \app{Monthly: Decide} (``EWMA of own years'') ·
 \finding{18}, \finding{45} ·
 \file{studies/LOG.md} (\study{30}--\study{32}, \study{43}--\study{45}, \study{72}--\study{74}),
 \file{notes/card-data.md} Step~1 ·
@@ -1217,11 +1217,11 @@ $D$. So the shift is the one to use.
   \item \emph{The app's balance switch balances only when it pays}: it
     shifts to the cross-fitted level when the estimated cost on $\hat K$ is
     negative, and shows the estimated under-pricing either way
-    (\app{Models}, \app{Many draws}).
+    (\app{Regions: Fits}, \app{Regions: Accuracy}).
 \end{itemize}
 
 \see{\hb{res:bs}{8}, \hb{res:balance}{9}, \hb{res:bestBalanced}{10}, \hb{res:commonShift}{11}, \hb{res:balanceCost}{33} ·
-\app{Models}, \app{Many draws} ·
+\app{Regions: Fits}, \app{Regions: Accuracy} ·
 \finding{10}, \finding{15}, \finding{16}, \finding{46} ·
 \file{studies/LOG.md} (\study{27}--\study{29}, \study{75}, \study{76}), \file{studies/runs/vc-balance.js},
 \file{studies/runs/exact-balance.js} ·
@@ -1560,14 +1560,14 @@ sets like it (\study{26}).
     clipping $\hat\rho$ at $0$ removes it, and the recommended
     fit is no worse than Bühlmann--Straub at $\rho = 0$ (\study{101}).
   \item \emph{Report the fitted error as a typical error}, not as an
-    interval around this data set's rates (\app{One draw}, ``Typ.\ err.'').
+    interval around this data set's rates (\app{Regions: Data}, ``Typ.\ err.'').
   \item \emph{Study numbers are numerical.} The \textsf{S} numbers in this
     section come from simulated worlds (Appendix~\ref{app:studies}); each is
     labelled there by how far it can be trusted if the world changes.
 \end{itemize}
 
 \see{\hb{res:damped}{30}, \hb{res:estimation}{27}, \hb{res:bs_tau}{29}, \hb{res:integral_quad}{20}, \hb{res:plugIn}{34}, \hb{res:randomWeights}{32}, \hb{res:unequal}{44} ·
-\app{Models}, \app{Fitting steps} ·
+\app{Regions: Fits}, \app{Regions: How it's computed} ·
 \finding{7}, \finding{35} ·
 Appendix~\ref{app:studies} ·
 \file{studies/literature.md} §2, §4 ·
@@ -1689,7 +1689,7 @@ not (\file{studies/LOG.md}, \study{59}--\study{62}).
 \end{itemize}
 
 \see{\hb{res:mse}{18}, \hb{res:forecast}{19}, \hb{res:integral_quad}{20}, \hb{res:exists}{21}, \hb{res:unequal}{44}, \hb{res:givenLevel}{22}, \hb{res:blup}{23} ·
-\app{Many draws} (fit against the floor) ·
+\app{Regions: Accuracy} (fit against the floor) ·
 \finding{1}, \finding{11},
 \finding{12} ·
 \file{studies/LOG.md} (\study{9}).}
@@ -1941,12 +1941,12 @@ is observed in, because the thesis argument works cohort by cohort
   \item \emph{Only observed cells are used.} Lean checks that $\hat K$ reads
     no cell outside a cohort's own periods, so nothing silently assumes the
     missing years exist.
-  \item \emph{The app has no switch for this yet} (\app{World}, ``Unequal
+  \item \emph{The app has no switch for this yet} (\app{Regions: World}, ``Unequal
     lengths'', marked ``soon'').
 \end{itemize}
 
 \see{\hb{res:unequal}{44}, \hb{res:unequal_est}{45} ·
-\app{World} (soon) ·
+\app{Regions: World} (soon) ·
 \finding{8}, \finding{9}, \finding{10},
 \finding{12} ·
 \file{notes/unequal-lengths.md} ·
@@ -2144,7 +2144,7 @@ squared error (\hb{res:crossed}{52}).
 \end{itemize}
 
 \see{\hbsec{sec:groups}{9}, \hb{res:phi}{46}, \hb{res:groups}{47}, \hb{res:twostage}{48}, \hb{res:est_groups}{49}, \hb{res:groups_pool}{50} ·
-\app{World} ``Group levels'', fit ``BLUP groups'' (\study{69}, \study{77}) ·
+\app{Regions: World} ``Group levels'', fit ``BLUP groups'' (\study{69}, \study{77}) ·
 \finding{13} ·
 \file{studies/literature.md} §3 ·
 not in the thesis.}
@@ -2365,7 +2365,7 @@ $\hat K$ when every process-noise estimate is positive, not with nonnegative one
 \paragraph{Choosing between fits on data.} The theory says what each model implies,
 not which one holds. The app compares fits the way data allow: a rolling origin that
 refits on the past only, predicts each cohort's next twelve months, and compares fits by
-paired loss differences with a Diebold--Mariano test (\app{Comparing fits on data}).
+paired loss differences with a Diebold--Mariano test (\app{Monthly: Decide}).
 In the simulated world, where the truth is known, the test is weak with a few years of
 monthly data: it finds a 30\% gap in a fifth of the draws, and rejects too often when
 two fits are equally good. A ``no evidence of a difference'' is the typical result.
@@ -3106,7 +3106,7 @@ thesis nor this paper treats.
 \end{itemize}
 
 \see{\hb{res:blup}{23} ·
-\app{Models} (``BLUP'') ·
+\app{Regions: Fits} (``BLUP'') ·
 \file{notes/crossed-2x2.md}, \file{notes/roadmap.md}, \file{notes/xol-blend.md},
 \file{studies/PLAN.md} ·
 \file{studies/literature.md} §5.}
