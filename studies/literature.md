@@ -136,6 +136,14 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   needs the base predictor's error uncorrelated with the discrepancy (true for a BLUP).
   Within "blend + `cⱼD`" this is `Core.bestCorrection_optimal` (G7b). The shift is optimal
   for independent cohorts, and under correlation only within about 2% (Finding 16).
+- Bhowmick, Roy, Datta, Irimata & Maples (2026), *Fully Bayesian benchmarking for small area
+  models with count data*, arXiv 2611.26122 (read 2026-11-30: abstract and first part of the HTML).
+  The model is on the log scale (Fay–Herriot, normal, independent area effects, known sampling
+  variances), and the benchmark is on the original scale, so balance becomes a *nonlinear*
+  constraint `W exp(θ) = t`. Their fix is a prior on that constraint manifold, so the posterior
+  balances exactly with no shift afterwards. **For us:** not moment-only and no correlation, so
+  nothing for the core. Relevant only if balance is ever wanted for a multiplicative (log-scale)
+  tariff, where our additive common shift no longer applies. Not used.
 - Jiang, Lahiri & Wan (2002), *A unified jackknife theory for empirical best prediction with
   M-estimation*, Ann. Stat. 30: jackknife MSEP of an EBLUP, no normality needed, deletes
   independent units (we delete years). Used in `studies/runs/msep.js`.
