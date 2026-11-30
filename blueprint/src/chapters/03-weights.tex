@@ -347,6 +347,7 @@ $i \ne k$.
 \begin{definition}\label{def:CommonCov.avgCov}
   \lean{Credibility.CommonCov.avgCov, Credibility.CommonCov.spread}
   \leanok
+  \uses{thm:Core_bestZ_of_equalCov}
   $\bar c = \frac{1}{J(J-1)}\sum_{i \ne k} \rho\sigma^2/\sqrt{w_i w_k}$, and the spread seen from
   cohort $j$, $S_j = \frac{1}{J(J-1)}\sum_{i \ne k} w_j/\sqrt{w_i w_k}$.
 \end{definition}
@@ -414,6 +415,7 @@ $i \ne k$.
 \begin{theorem}[Then the fitted factor is unbounded]\label{thm:CommonCov_exists_bigZ}
   \lean{Credibility.CommonCov.exists_bigZ}
   \leanok
+  \uses{thm:Core_bestZ_of_equalCov, thm:CommonCov_avgCov_gt_iff}
   If $v < c$, then for every $B$ some $\tau^2 > 0$ has $\tau^2/(\tau^2 + v - c) > B$.
 \end{theorem}
 \begin{proof}
