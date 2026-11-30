@@ -2529,8 +2529,7 @@ Property Insurance Fund. Real data are a third kind of evidence, next to
 the theorems and the simulations (Appendix~\ref{app:studies}): they show
 what a fit does on one portfolio, not what it does in general. Their value
 here has been the questions they raised: three of them led to Findings
-(\finding{51}, \finding{54}, \finding{55}), the first two proved in Lean, the
-third checked exactly and awaiting its proof.
+(\finding{51}, \finding{54}, \finding{55}), all three now proved in Lean.
 
 \paragraph{How they were scored.}
 Every fit is scored on years it has not seen: fit on the first years and
@@ -2628,23 +2627,62 @@ its state on 2026-11-30.
     year. Experience credibility per layer, with no covariates, scores 98.2
     (\study{97}).
   \item \emph{Shrink the tariff, then blend the experience.} Shrinking the
-    GLM's relativities by one factor fitted on held-out years (about 0.35)
-    and blending each entity's experience on top ties experience credibility
-    alone (98.4). The classical shrinkage factor of Copas (1983), from the
-    coefficients' sandwich covariance, shrinks far too little (0.86): the
-    tariff's effects move from year to year, a year shock shared by all
-    entities of a type, which that covariance does not see (\study{98},
-    \study{99}). \finding{55} explains the order and the factor: fitting the
-    tariff, shrunk, then blending each entity toward it is the best linear
-    predictor of the joint model; Copas' factor is its moment estimator;
-    and with shared year shocks the factor must come from the
-    coefficients' year-to-year spread.
+    GLM's relativities by one factor fitted on held-out years (keeping about
+    a third of their spread) and blending each entity's experience on top
+    ties experience credibility alone (98.4). The classical shrinkage factor
+    of Copas (1983) shrinks far too little (0.86): the tariff's effects move
+    from year to year (\study{98}, \study{99}). The paragraph after this
+    list explains the order and the factor.
   \item \emph{No correlation between entities.} Within a type or a county,
     distinct entities' residuals show no correlation (every estimate
     within 1.3 standard errors of zero), so the correlated blend has nothing to use. Correlation does matter one
     level up: the shocks shared by a tariff cell are the year-to-year
     spread above.
 \end{itemize}
+
+\paragraph{Credibility on top of a tariff GLM.}
+Most portfolios already have a tariff, a GLM on rating variables, and
+experience rating blends each entity toward its tariff price rather than
+toward the pool. Two questions follow: how far to trust the tariff's
+relativities, and whether to shrink the tariff first or the experience.
+Take the joint model: an entity's mean is a fixed part, plus covariate
+effects that are themselves random (spread $\Gamma$), plus its own level
+(spread $\tau^2$), observed with noise $\sigma^2/w_j$. Its best linear
+predictor takes three steps (\finding{55}, \hb{res:tariffThenExperience}{26}):
+\begin{enumerate}
+  \item \emph{Fit the tariff in credibility weights}, $1/(\tau^2 +
+    \sigma^2/w_j)$, not in the volumes: a large entity informs the tariff
+    only through what its own level does not explain.
+  \item \emph{Shrink its covariate part by one factor $\gamma$.} Under
+    Zellner's prior (covariate effects spread like their own estimates) the
+    ridge penalty is a single factor for the whole tariff, and its moment
+    estimator is Copas' $\hat\gamma = (1 - k/\chi^2)^+$, with $\chi^2$ the
+    Wald statistic of the $k$ covariates.
+  \item \emph{Blend each entity toward its shrunk tariff} with
+    Bühlmann's $z_j = \tau^2/(\tau^2 + \sigma^2/w_j)$.
+\end{enumerate}
+So ``tariff first, then experience'' is not a convention but the optimum;
+what can go wrong is the weights and the factor. The factor must measure
+the instability a new year sees. If the entities of a tariff cell share a
+year shock, the pooled coefficients carry it whatever the number of
+entities, and a covariance clustered by entity does not see it. Refit the
+tariff in each of the $T$ years and measure the coefficients' year-to-year
+spread $Q$ in their own metric; then
+$\gamma_Q = (1 - Q/((T-1)\chi^2))^+$, which is Bühlmann's $z = 1 - 1/F$
+with the coefficient vector as the level and the years as the observations.
+
+On the property fund the per-year fits give $Q = 137$ on 44 degrees of
+freedom, where about 44 is expected without year shocks, almost all of it
+in the entity-type block (the base type's pure premium ranges from 14 to
+687 per \$M over the five years). Copas' factor from the sandwich
+covariance is $\hat\gamma = 0.86$, against a held-out optimum near 0.3
+(0.10--0.40 across folds). The year-aware $\gamma_Q$ (0.36--0.75 across
+folds) gets most of the way without refitting on held-out years: deviance
+100.2 alone and 98.9 with per-layer credibility on top, against 98.4 for
+the held-out factor and 98.2 for experience credibility with no
+covariates (\study{98}, \study{99}). On this portfolio the tariff adds
+little that a new year confirms; the three steps are what keep it from
+costing.
 
 \paragraph{What the three agree on.}
 \begin{itemize}
@@ -2675,11 +2713,11 @@ its state on 2026-11-30.
     against actual by band of prediction.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{74}, \hb{res:prodBias}{75} ·
+\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{74}, \hb{res:prodBias}{75}, \hb{res:tariffThenExperience}{26} ·
 \finding{51}, \finding{52}, \finding{54}, \finding{55} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
-\file{studies/runs/lgpif-glm-shrink.js} ·
+\file{studies/runs/lgpif-glm-shrink.js}, \file{studies/runs/lgpif-glm-years.js} ·
 \file{studies/literature.md} §10.}
 
 \section{Related work}\label{sec:related}
@@ -3177,6 +3215,9 @@ New results, each explained in its own section.
     Hachemeister's trend lines with correlated cohorts (\finding{22}); a known
     trend (\finding{21}); frequency against severity, joint or separate, with
     the exact bias of the pure premium (\finding{32}, \finding{33}).
+  \item[Public data (§\ref{sec:data}).] Credibility on top of a tariff GLM:
+    tariff in credibility weights, shrunk by one factor, then $z_j$; the
+    factor from the coefficients' year-to-year spread (\finding{55}).
 \end{description}
 
 \subsection*{Concordance}
@@ -3235,7 +3276,15 @@ definitions or steps of a derivation.
     \hb{res:bs}{8} ·
     \lean{Credibility.bs_a},
     \lean{Credibility.bs_z},
-    \lean{Credibility.Core.bestZ_of_diag}.
+    \lean{Credibility.Core.bestZ_of_diag}. Beyond the thesis, $z_j$ toward a
+    fitted tariff instead of the pool (\finding{55}):
+    \hb{res:tariffThenExperience}{26} ·
+    \lean{Credibility.Core.blup_eq_tariff_add},
+    \lean{Credibility.Core.blup_eq_tariff_add_z},
+    \lean{Credibility.Core.ridgeTariff_zellner},
+    \lean{Credibility.Core.integral_glsSlope_quad},
+    \lean{Credibility.Core.integral_yearSpread},
+    \lean{Credibility.Core.integral_yearChi2_eq_signal_add}.
   \item[(31)--(32)] Two cohorts: the weights and the factor.
     \hb{res:two}{12} ·
     \lean{Credibility.TwoCohorts.gls_two},

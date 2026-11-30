@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- §9, the Wisconsin property fund: new paragraph "Credibility on top of a tariff GLM": the best linear predictor fits the tariff in credibility weights, shrinks its covariate part by one factor (Copas' γ is its moment estimator), then blends each entity with zⱼ; with year shocks shared by a tariff cell the factor comes from per-year refits (γ_Q; on the fund Q = 137 on 44 df, sandwich γ 0.86 against a held-out optimum near 0.3). Finding 55 is now proved (concordance, Appendix A).
 - New §9, "Three public data sets": Hachemeister's states, workers' compensation and the Wisconsin property fund, scored on held-out years: what each taught (a fitted correlation is a time effect; gains come from per-cohort variances and the low claim layer; a GLM with covariates is no better than the pool held out; shrink the tariff, then blend the experience) and the Findings they led to (51, 54, 55). Absorbs §5's "On real data".
 - Appendix D: each study now says what is general about it (proved, partly, refuted in general, open, none), with the handbook result or Finding; ten headlines reworded to stand alone.
 - New Appendix D, "The simulation studies": the simulated worlds (moved from §5) and a ledger of every study the paper cites, grouped by trust label (exact, exact in part, explained by theory, numerical, hypothesis, real data). Study numbers are now set in sans serif (S18), so a simulated result reads apart from a proved one (Handbook (n)).

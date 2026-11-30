@@ -133,11 +133,11 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
   52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
-  bullets and its "state on <date>" line; when Finding 55 is proved, drop "awaiting its proof" in §9's opening.
+  bullets and its "state on <date>" line.
 - [ ] Finding 52 (2026-11-29): claim-size layers, a paragraph near frequency × severity: matrix blend over layers beats split and unsplit; no order between those (Robbin 2017); cite Result `res:layers`.
 - [ ] Finding 54 (2026-11-30): same paragraph: the check is the correlation of band counts within a cohort, not their dispersion (Lindskog & McNeil's common shocks are what breaks it).
-- [ ] Finding 55 (2026-11-30): credibility on top of a tariff GLM: the joint BLUP is tariff (credibility weights, shrunk by γ) then experience; Copas' γ is the moment estimator; tariff cells sharing year shocks need γ_Q from per-year fits. With the LGPIF benchmark (S97–S99: an unshrunk GLM is worse than the pool held out) as the real-data example. *(A)–(D) proved 2026-11-30 (`TariffBlend.lean`): cite `\hb{res:tariffThenExperience}`, add the Lean names to the concordance.*
 - [ ] Finding 53 (2026-11-30): with Finding 52's paragraph: blend per size band (frequency, mean size), not per layer; bands are uncorrelated iff counts are equidispersed (`res:bandCov`).
+- (Cleared 2026-11-30: Finding 55, in §9 and the concordance.)
 - (Cleared 2026-11-29: Finding 51.)
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)
 - (Cleared 2026-11-22 for v3.0.0: plug-in MSE and unbiasedness, Finding 35 and balance, tapering

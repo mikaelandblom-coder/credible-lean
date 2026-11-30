@@ -105,8 +105,9 @@ et al.\ (2000) is the original, with equal volumes. The common-effect line (Yeo 
 Wen, Wu and Zhou 2009; Ebrahimzadeh et al.\ 2012, 2013) instead shares one \emph{permanent} effect
 over all periods. A literature check (\href{\repo/blob/main/studies/literature.md}{literature
 notes}, \S10q) found these \emph{not} in the earlier work: the credibility factor for any positive
-definite $K$ and when it leaves $[0, 1]$, the exact price of the blend form and of ignoring the
-correlation, exposure balance, cohorts observed over different periods, and the group model with
+definite $K$ and when it leaves $[0, 1]$, the exact price of the blend form, the cost of ignoring
+the correlation in credibility form (the general bound, for known means, is Stein 1999, \S3.2),
+exposure balance, cohorts observed over different periods, and the group model with
 correlated noise. A first task is to check that claim against the papers. The price of ignoring
 the correlation has a fitted version too: Bühlmann--Straub fitted on correlated cohorts estimates
 $\tau^2$ minus the volume-weighted average noise covariance, yet for two cohorts still costs at most
@@ -320,15 +321,19 @@ checks that would strengthen a thesis on the card data. Each is optional.
 \other{A1. Covariates first: a model for the means, credibility on the residuals}
 {Cards differ in country, tier and channel. Instead of nesting cards in countries (E9), fit a GLM
 or another learner on those covariates and use it as the collective mean; credibility then blends
-each card's own residual with zero. The weight is the usual factor, from the spread of the
-residuals across cards, with no tuning. This is a case of E3, with the learner in the place of
+each card's own residual with zero. This is a case of E3, with the learner in the place of
 $X\beta$ (``small area learning''). On the log scale it is a credibility correction to a
-multiplicative tariff.}
+multiplicative tariff. For a linear tariff the best order is known (Finding 55): fit it in the
+credibility weights, shrink its covariate part by one factor $\gamma$ (Copas 1983, here its moment
+estimator), then blend each card toward it with the usual $z_j$, with no tuning. If cards of one
+tariff cell share month shocks, $\gamma$ must come from the spread of per-period refits; on the
+public Wisconsin property data Copas' factor kept 0.86 of the tariff's spread where about 0.3 was
+best held out, and the GLM alone was no better than the pool.}
 {Does it beat nested levels, and how much does fitting the learner on the same data bias the
-premium (cross-fitting is the remedy)? Do tiers behave alike across countries once covariates are
-in?}
-{Handbook Results \hb{res:blup}, \hb{res:randomWeights}. Reluga et al.\ (2026); Ohlsson (2008);
-Nelder and Verrall (1997).}
+premium (cross-fitting is the remedy)? Does the per-period $\gamma$ carry over to a nonlinear
+learner? Do tiers behave alike across countries once covariates are in?}
+{Handbook Results \hb{res:blup}, \hb{res:tariffThenExperience}, \hb{res:randomWeights}. Reluga et
+al.\ (2026); Ohlsson (2008); Nelder and Verrall (1997); Copas (1983).}
 
 \other{A2. A likelihood benchmark}
 {All alternatives in Section~\ref{sec:method} are moment fits. Add a Poisson or Tweedie mixed
@@ -431,7 +436,10 @@ First check the power in simulation: in a world the size of the data, how often 
 a real difference? (The app's first answer: with 6--8 years a 30\% gap is found in only 15--23\% of
 draws.) ``No evidence of a difference'' is then a result in itself, and so is finding that a
 statement in the handbook is wrong or of little practical use. Score squared error and also interval
-coverage per card (A6). With so little power, \emph{combining} fits may beat choosing one
+coverage per card (A6). If a few large claims dominate a period, add the Poisson deviance, which is
+also consistent for the mean but less driven by single claims; not absolute error, whose best
+constant is the median (on the public Wisconsin property data squared error separated nothing and
+absolute error rewarded pricing at zero). With so little power, \emph{combining} fits may beat choosing one
 (forecast combination): two predictors' best blend is the credibility factor itself, with
 correlated errors. Choosing that blend on held-out data has the same power problem, and it is
 exact here: the error of a mix of the fitted blend and the fitted best predictor is a parabola in
@@ -547,7 +555,10 @@ series basics, simulation, R or Python.
   \item Reluga, K., Salvati, N., Ranjbar, S., Tzavidis, N. and van der Laan, M. (2026). Small area
     learning. arXiv:2610.15953. Ohlsson, E. (2008). Combining generalized linear models and
     credibility models in practice. \emph{Scand.\ Actuar.\ J.} 2008(4). Nelder, J. A. and Verrall, R. J.
-    (1997). Credibility theory and generalized linear models. \emph{ASTIN Bull.} 27(1).
+    (1997). Credibility theory and generalized linear models. \emph{ASTIN Bull.} 27(1). Copas, J. B.
+    (1983). Regression, prediction and shrinkage. \emph{J. R. Stat.\ Soc.\ B} 45(3), 311--354.
+  \item Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.}
+    Springer.
   \item Jewell, W. S. (1974). Credible means are exact Bayesian for exponential families.
     \emph{ASTIN Bull.} 8(1), 77--90.
   \item Gerber, H. U. and Jones, D. A. (1975). Credibility formulas of the updating type.
