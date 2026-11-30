@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- /latest/: always the newest PDF. GitHub Pages lets browsers and its CDN cache a
+     file for 10 minutes, and phone PDF viewers keep old copies longer. This page reads
+     the deployed commit (version.txt, written by CI) without cache and opens the PDF
+     under a URL that changes with every deploy: ../handbook.pdf?v=<commit>.
+     /latest/?handbook opens the handbook (also paper, thesis-proposal, blueprint);
+     a #fragment (e.g. #nameddest=result.12) is passed on. Without a name: a list. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>Latest documents</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #1a1a1a; --muted: #666; --link: #1e3c6e; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161616; --fg: #e8e8e8; --muted: #999; --link: #8fb3e8; } }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 34rem; padding: 1.5rem 16px; }
+  a { color: var(--link); }
+  li { margin: .5rem 0; }
+  .muted { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>Latest documents</h1>
+<ul id="docs">
+  <li><a data-doc="paper" href="../paper.pdf">Paper</a> (<a href="../paper/">web</a>)</li>
+  <li><a data-doc="handbook" href="../handbook.pdf">Handbook</a></li>
+  <li><a data-doc="thesis-proposal" href="../thesis-proposal.pdf">Thesis proposal</a></li>
+  <li><a data-doc="blueprint" href="../blueprint.pdf">Blueprint</a> (<a href="../">web</a>)</li>
+</ul>
+<p class="muted" id="ver">Bookmark this page, not the PDFs: its links change with every update, so no
+browser or viewer can show an old copy.</p>
+<script>
+(function () {
+  var docs = ['paper', 'handbook', 'thesis-proposal', 'blueprint'];
+  var want = location.search.slice(1).split('&')[0];
+  function go(v) {
+    var q = '?v=' + encodeURIComponent(v);
+    if (docs.indexOf(want) >= 0) { location.replace('../' + want + '.pdf' + q + location.hash); return; }
+    var as = document.querySelectorAll('a[data-doc]');
+    for (var i = 0; i < as.length; i++) as[i].href = '../' + as[i].dataset.doc + '.pdf' + q;
+  }
+  fetch('../version.txt?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw r; return r.text(); })
+    .then(function (t) {
+      var v = t.trim();
+      go(v);
+      document.getElementById('ver').insertAdjacentText('beforeend', ' Version: commit ' + v.slice(0, 7) + '.');
+    })
+    .catch(function () { go(String(Date.now())); });
+})();
+</script>
+</body>
+</html>

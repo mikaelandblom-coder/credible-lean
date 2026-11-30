@@ -24,7 +24,7 @@
 \newcommand{\repo}{https://github.com/mikaelandblom-coder/credible-lean}
 % \hb{label}: the number of a handbook result (no link: the handbook is a separate PDF).
 \newcommand{\hb}[1]{\ref*{H-#1}}
-\newcommand{\Handbook}{\href{\site handbook.pdf}{Handbook}}
+\newcommand{\Handbook}{\href{\site latest/?handbook}{Handbook}}
 \newcommand{\hmu}{\hat\mu}
 \newcommand{\cov}{\operatorname{cov}}
 \newcommand{\Var}{\operatorname{Var}}
@@ -53,7 +53,9 @@
 \title{Correlated credibility: extensions, tested on card data\\[2pt]
   {\large Master thesis proposal in actuarial mathematics}}
 \author{\vspace{-2em}}
-\date{Draft for discussion, \today}
+\input{version}
+\date{Draft for discussion, version of \docversion\\[0.5ex]
+  {\small Latest version: \href{\site latest/?thesis-proposal}{thesis-proposal.pdf}}}
 
 \begin{document}
 \maketitle
@@ -566,7 +568,7 @@ reproduced without the company data.
 \begin{center}\small
 \begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{11.2cm}}
   \toprule
-  \href{\site handbook.pdf}{Handbook} & Every formula, with how to use it and what to watch out for, linked to its Lean proof;
+  \href{\site latest/?handbook}{Handbook} & Every formula, with how to use it and what to watch out for, linked to its Lean proof;
     the appendix \emph{Findings} lists all findings with counterexamples. Result numbers in this
     proposal refer to it. \\ \rowsep
   \href{\site paper/}{Paper} & The main document, grown out of the 2023 thesis: concepts, key formulas, intuition and the reasons behind the

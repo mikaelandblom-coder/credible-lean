@@ -3,7 +3,7 @@
 What changed in the paper (*Credibility from second moments: a guide*), newest
 first. The title page of every PDF says "version of <date>, commit <hash>": if
 your copy is older than the top entry here, the
-[latest PDF](https://mikaelandblom-coder.github.io/credible-lean/paper.pdf)
+[latest PDF](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)
 has the changes listed above your date. Exact differences:
 `git log -p -- paper/paper.tex`.
 

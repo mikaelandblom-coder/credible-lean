@@ -30,12 +30,14 @@
 % \paper{Title}: the paper's section or paragraph with that title (checked by
 % scripts/handbook_check.py), where the context and the explanation live.
 \newcommand{\paper}[1]{%
-  \href{https://mikaelandblom-coder.github.io/credible-lean/paper.pdf}{\emph{#1}}}
+  \href{https://mikaelandblom-coder.github.io/credible-lean/latest/?paper}{\emph{#1}}}
 
 \title{Credibility from second moments: a handbook\\
   {\large The formulas, each proved in Lean}}
 \author{M.~Andblom}
-\date{Draft}
+\input{version}
+\date{Draft, version of \docversion\\[0.5ex]
+  {\small Latest version: \href{https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook}{handbook.pdf}}}
 
 \begin{document}
 \maketitle
@@ -51,7 +53,7 @@
   machine-checked proof in Lean, and the
   \href{https://mikaelandblom-coder.github.io/credible-lean/}{blueprint}
   has the details. The comments say when to use a result and what can go
-  wrong; the \href{https://mikaelandblom-coder.github.io/credible-lean/paper.pdf}{paper}
+  wrong; the \href{https://mikaelandblom-coder.github.io/credible-lean/latest/?paper}{paper}
   explains the ideas behind them.
 \end{abstract}
 
@@ -87,7 +89,7 @@ storm or an inflation shock hits them all, with correlation $\rho_{ij}$.
 
 Only first and second moments are assumed. Results that need more say so: they use third and
 fourth cumulants (Section~\ref{sec:higher}) or say ``under normal noise''. Why error terms, and
-the context of every result: the paper, \href{https://mikaelandblom-coder.github.io/credible-lean/paper.pdf}{\emph{Credibility from second moments}}.
+the context of every result: the paper, \href{https://mikaelandblom-coder.github.io/credible-lean/latest/?paper}{\emph{Credibility from second moments}}.
 
 \paragraph{Translation.} For readers used to Bühlmann--Straub
 (Bühlmann \& Gisler, \emph{A Course in Credibility Theory}):

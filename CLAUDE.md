@@ -197,6 +197,9 @@ and the blueprint; the others point to it. Don't restate across them.
   files; CI fails if they drift (`--check`). Study results are cited as
   `\study{n}`; `scripts/paper_studies.py` writes the ledger of Appendix D
   (`paper/studies.tex`) from `studies/LOG.md` (CI: `--check`). Built to `/paper/`.
+- PDF links (README, app, between documents) go through `/latest/?<name>`
+  (`blueprint/latest/index.html`), which adds the deployed commit to the URL so
+  no cache serves an old copy; handbook, paper and proposal carry a version line.
 - **Blueprint** (`leanblueprint`): the proof ledger (statements, proofs,
   dependency graph, findings as remarks), a condensed §2 of the thesis. One
   file per chapter in `blueprint/src/chapters/` (`NN-topic.tex`, in reading

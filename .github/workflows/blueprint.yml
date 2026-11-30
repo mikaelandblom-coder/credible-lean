@@ -172,6 +172,9 @@ jobs:
       - name: Build handbook
         working-directory: handbook
         run: |
+          # Version line on the title page, as for the paper.
+          v=$(git log -1 --format='%cs, commit %h' -- handbook.tex)
+          printf '\\newcommand{\\docversion}{%s}\n' "$v" > version.tex
           latexmk -xelatex -interaction=nonstopmode -halt-on-error handbook.tex
           cp handbook.pdf ../blueprint/web/handbook.pdf
 
@@ -210,9 +213,20 @@ jobs:
       - name: Build the thesis proposal
         working-directory: studies/thesis-topics
         run: |
+          v=$(git log -1 --format='%cs, commit %h' -- proposal.tex)
+          printf '\\newcommand{\\docversion}{%s}\n' "$v" > version.tex
           latexmk -xelatex -interaction=nonstopmode -halt-on-error proposal.tex
           if grep -q "Reference .* undefined" proposal.log; then echo "undefined handbook reference"; exit 1; fi
           cp proposal.pdf ../../blueprint/web/thesis-proposal.pdf
+
+      # /latest/ (blueprint/latest/index.html): opens each PDF under a URL that
+      # changes with every deploy (?v=<commit>, read from version.txt), so no
+      # browser, CDN or phone viewer shows an old copy.
+      - name: Add /latest/
+        run: |
+          mkdir -p blueprint/web/latest
+          cp blueprint/latest/index.html blueprint/web/latest/
+          git rev-parse HEAD > blueprint/web/version.txt
 
       - uses: actions/upload-pages-artifact@v3
         with:

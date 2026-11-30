@@ -35,9 +35,9 @@
 % \lean{Name}: a proved Lean declaration, linked to its source line.
 \newcommand{\lean}[1]{\href{\site/find/\#doc/#1}{\texttt{\detokenize{#1}}}}
 % \hb{label}{n}: handbook Result n (label = its \label in handbook.tex).
-\newcommand{\hb}[2]{\href{\site/handbook.pdf\#nameddest=result.#2}{Handbook~(#2)}}
+\newcommand{\hb}[2]{\href{\site/latest/?handbook\#nameddest=result.#2}{Handbook~(#2)}}
 % \hbsec{label}{n}: handbook Section n.
-\newcommand{\hbsec}[2]{\href{\site/handbook.pdf\#nameddest=section.#2}{Handbook~\S#2}}
+\newcommand{\hbsec}[2]{\href{\site/latest/?handbook\#nameddest=section.#2}{Handbook~\S#2}}
 % \finding{n}: item n of FINDINGS.md.
 \newcommand{\finding}[1]{\href{\repo/FINDINGS.md}{Finding~#1}}
 % A study observation (studies/LOG.md), in sans serif so a simulated number
@@ -64,7 +64,7 @@
 % last change to this file). Changes are listed in paper/CHANGELOG.md.
 \input{version}
 \date{Draft, version of \paperversion\\[0.5ex]
-  {\small Latest version: \href{\site/paper.pdf}{paper.pdf};
+  {\small Latest version: \href{\site/latest/?paper}{paper.pdf};
   what changed since: \href{\repo/paper/CHANGELOG.md}{changelog}}}
 
 \begin{document}
@@ -243,7 +243,7 @@ The work comes in four documents, one for each kind of content.
     it is, the idea in plain words, and what to watch out for. It displays
     the formulas the story needs (the model, $K$, the weights, the factor,
     the best linear predictor) and no proofs.
-  \item \emph{The \href{\site/handbook.pdf}{handbook}} holds all the formulas:
+  \item \emph{The \href{\site/latest/?handbook}{handbook}} holds all the formulas:
     every result, numbered, with a line on how to use it and what to watch out
     for, and no explanation. The
     paper cites them as ``Handbook~(5)''.
