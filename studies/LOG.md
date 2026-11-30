@@ -159,14 +159,14 @@ continue the numbering here; the full text and its trust label are below.
    exceeds the noise variance `vⱼ` of the large regions. Then `τ̂² + vⱼ − c` in
    `zⱼ = τ̂²/(τ̂² + vⱼ − c)` is near zero: |z| > 3 in 18% of draws at ρ = 0.6 (max |z| ≈ 1600).
    Equal covariances is the wrong one-parameter model unless the volumes are equal.
-  *General:* partly: res:equalcov, z_j = τ²/(τ² + v_j − c) is unbounded as c nears τ² + v_j, which one common c forces on large cohorts when volumes differ.
+  *General:* proved (Finding 56, `CommonCov.lean`): the mean covariance exceeds the largest cohort's v_j once its volume is 1/ρ² times every other (exact for two cohorts), never while w_max/w_min ≤ 1/ρ; then z_j is unbounded.
 - S5. *[numerical]* **A common *correlation* works best overall.** `Σ̂ᵢⱼ = ρ̄ √(Σ̂ᵢᵢ Σ̂ⱼⱼ)`, damped by θ̂: best or
    tied best in almost every world, often better than the best fixed θ of the full `K̂` (fewer
    parameters to estimate). Its Σ̂ is positive semidefinite for ρ̄ ≥ 0, so `dampedK_posDef`
    applies.
 - S6. *[numerical]* **At ρ = 0, BS is still slightly better** (111 against 114 for the full fit). That is the
    cost of estimating correlations that are not there. Under correlation, BS loses 10–80 points.
-  *General:* open: a first-order price of fitting a correlation that is zero, as res:bsPrice does for Bühlmann–Straub.
+  *General:* partly: Finding 57, with equal volumes the pooled ρ̂ costs Bühlmann–Straub's first-order price divided by JT − 1; the gap seen here comes from per-region variances and unequal volumes (open).
 
 ## Hypotheses (candidate theorems, replace G1/G2 in PLAN.md)
 

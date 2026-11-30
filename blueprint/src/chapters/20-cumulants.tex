@@ -571,6 +571,43 @@ price needs their covariances.
   Lemma~\ref{lem:zHatVar}; $(1 - 1/J)\cdot 2/(J - 1) = 2/J$ and $(J - 1)/J \le 1$.
 \end{proof}
 
+\begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}
+  \lean{Credibility.Cumulants.zHatVarCorr}
+  \leanok
+  \uses{lem:zHatVar}
+  With equal volumes, corrBS (one pooled variance, one pooled correlation) fits
+  $\hat z = 1 - (\hat v - \hat c)/S^2$ (Theorem~\ref{thm:Core_bestZ_of_equalCov}). At $(v, 0, s)$
+  with $\hat v$, $\hat c$, $S^2$ uncorrelated its first-order variance is that of
+  Lemma~\ref{lem:zHatVar} plus $\Var\hat c/s^2$.
+\end{definition}
+
+\begin{theorem}[The price of fitting a correlation that is zero]\label{thm:corrPrice_balanced}
+  \lean{Credibility.Cumulants.corrPrice_of_balanced, Credibility.Cumulants.corrPrice_sub_bsPrice,
+        Credibility.Cumulants.corrPrice_sub_bsPrice_pos}
+  \leanok
+  \uses{def:zHatVarCorr, thm:bsPrice_balanced}
+  In the world of Theorem~\ref{thm:bsPrice_balanced} with true $\rho = 0$, let
+  $\Var\hat c = 2v^2/(J(J-1)(T-1))$ (the average of $J(J-1)/2$ uncorrelated pair covariances,
+  each of variance $v^2/(T-1)$ by Theorem~\ref{thm:variance_sampleCov}). Then corrBS's
+  first-order price is law (a) times $JT/(JT-1)$; the extra price over Bühlmann--Straub is
+  \[ \frac{2}{J^2(T-1)}\,\frac{1-z}{z} > 0, \]
+  law (a) divided by $JT - 1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:zHatVarCorr, thm:bsPrice_balanced, lem:zHatVar}
+  Lemma~\ref{lem:zHatVar} and $(1 - 1/J)\,s\,\Var\hat c/s^2/((1-z)\tau^2) = (1-1/J)\Var\hat c/(v\tau^2)$.
+\end{proof}
+
+\begin{remark}[Finding 57: fitting a zero correlation costs one part in $JT - 1$]\label{rem:corrPrice}
+  \uses{thm:corrPrice_balanced}
+  So, to first order, corrBS at $\rho = 0$ costs only $1/(JT-1)$ more than Bühlmann--Straub
+  (simulated, normal cells: $0.0219$ against $0.0204$ at $J = 10$, $T = 5$, $z = 0.8$). With
+  $\hat\rho$ clipped at $0$, as the app does, corrBS is even slightly better than BS in this
+  world (a second-order effect: the clip offsets the downward bias of $\hat z$). The 2--10 points
+  of studies S6 and S50 come from elsewhere (per-region variances, unequal volumes).
+\end{remark}
+
 \begin{lemma}[First-order price of an own factor]\label{lem:ownPrice}
   \lean{Credibility.Cumulants.zOwnVar, Credibility.Cumulants.zOwnVar_eq,
         Credibility.Cumulants.ownPrice_eq}

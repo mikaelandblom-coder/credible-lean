@@ -378,6 +378,13 @@ $\rho = \rho_{12}$.
 \end{caveat}
 \lean{Credibility.Model.exists_b_ne_z_equalCorr}
 \lean{Credibility.Model.equalCov_of_b_eq_z}
+\begin{caveat}
+  One common $c$ fitted to unequal volumes ($v_j = \sigma^2/w_j$, one correlation $\rho$) exceeds the largest cohort's $v_j$ once its volume is more than $1/\rho^2$ times every other's (exact for two cohorts; impossible if $w_{\max}/w_{\min} \le 1/\rho$); then $\tau^2 + v_j - c$ can vanish and $z_j$ is unbounded. Use one correlation (Result~\ref{res:pooled}), Finding 56.
+\end{caveat}
+\lean{Credibility.CommonCov.avgCov_gt_iff}
+\lean{Credibility.CommonCov.avgCov_gt_of_dominant}
+\lean{Credibility.CommonCov.avgCov_le_of_ratio_le}
+\lean{Credibility.CommonCov.avgCov_gt_iff_two}
 
 \subsection*{Ignoring or damping correlation}
 
@@ -950,7 +957,8 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   so heavy tails lower the total, by $(1 - \frac1J)z(1-z)(\gamma_L + \gamma_N/T)/J$. Own variances
   per region instead of a pooled one cost at most $z(1-z)\cdot 2/(T-1)$ more (law (b)). The cross
   term has a closed form for any volumes too (sums over regions), and its level part is never
-  positive. All of this holds for every distribution with these moments.
+  positive. Fitting one pooled correlation as well (corrBS, pooled variance) when the true
+  $\rho = 0$ multiplies law (a) by $JT/(JT-1)$. All of this holds for every distribution with these moments.
   \lean{Credibility.Cumulants.bsPrice_le_of_balanced}
   \lean{Credibility.Cumulants.bsPrice_of_balanced_cumulants}
   \lean{Credibility.Cumulants.crossTerm_of_balanced_cumulants}
@@ -959,6 +967,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \lean{Credibility.Cumulants.crossTerm_bs_level_nonpos}
   \lean{Credibility.Cumulants.covariance_stat}
   \lean{Credibility.Cumulants.covariance_statB_eq_zero}
+  \lean{Credibility.Cumulants.corrPrice_of_balanced}
 \end{result}
 \use Fit more than Bühlmann--Straub only if the gain on $\hat K$ (Result~\ref{res:blup}) exceeds this price; at $J = 8$, $T = 10$, $z = 0.6$ it is about $18\%$.
 \begin{caveat}
@@ -2094,6 +2103,11 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.blup_eq_tariff_add_z}
   \lean{Credibility.Core.integral_glsSlope_quad}
   \lean{Credibility.Core.integral_yearChi2_eq_signal_add}
+  \item[{56. One common covariance needs nearly equal volumes.}] With $v_j = \sigma^2/w_j$ and one correlation $\rho$, the average covariance exceeds the largest cohort's $v_j$ iff $\rho\cdot\operatorname{avg}_{i\ne k} w_j/\sqrt{w_i w_k} > 1$: never if $w_{\max}/w_{\min} \le 1/\rho$, always if $w_j > w_k/\rho^2$ for all $k \ne j$ (exact for two cohorts). Then $z_j = \tau^2/(\tau^2 + v_j - c)$ is unbounded near $\tau^2 = c - v_j$.
+  \lean{Credibility.CommonCov.avgCov_gt_iff}
+  \lean{Credibility.CommonCov.exists_bigZ}
+  \item[{57. Fitting a zero correlation is cheap.}] With equal volumes and true $\rho = 0$, corrBS's pooled $\hat\rho$ adds $\tfrac{2}{J^2(T-1)}\tfrac{1-z}{z}$ to the first-order price, law (a) divided by $JT - 1$; with $\hat\rho$ clipped at 0 it is even slightly better than Bühlmann--Straub in simulation.
+  \lean{Credibility.Cumulants.corrPrice_sub_bsPrice}
 \end{description}
 
 \end{document}

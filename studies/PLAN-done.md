@@ -739,3 +739,15 @@ what was built, studied and proved. Order as they stood in the plan.
   *Bias-aware variant done 2026-11-30 (app catch-up):* the sub-switch "Always, so the portfolio is never under-priced
   on average" balances to the cross-fitted level in every draw (`balance: 'crossFit'`, unbiased by
   `Core.Estimates.integral_crossFit_sub`); the readout shows the rule's two errors as its price. Node test. Item closed.
+- [x] *Lean target from the studies ledger (2026-11-30, paper App. D):* **one common covariance fails with unequal
+  volumes** (S4: |ẑ| > 3 in 18% of draws). With σⱼ² = σ²/wⱼ and one correlation ρ > 0, the true covariances are
+  ρσ²/√(wᵢwⱼ); state when their average c exceeds the largest cohort's noise variance vⱼ = σ²/wⱼ (then
+  `res:equalcov`'s denominator τ² + vⱼ − c can vanish), as a condition on the volume spread. Typical data
+  (unequal volumes); supports "use one correlation, not one covariance" (`res:pooled`).
+  *Done 2026-11-30:* Finding 56, `Credibility/CommonCov.lean`; handbook caveat at res:equalcov, paper §"One correlation".
+- [x] *Lean target from the studies ledger (2026-11-30, paper App. D):* **the price of fitting a correlation
+  that is zero** (S6, S50: at ρ = 0 Bühlmann–Straub beats corrBS by 2–10 points of the floor). Extend
+  `Cumulants.bsPrice_of_balanced` (balanced world, first order) to corrBS's one pooled ρ̂: the extra first-order
+  price over BS at ρ = 0, its sign and size in J, T, z. Answers "is it safe to fit a correlation when there is
+  none?"; balanced world first (a corner), then unequal volumes. App: the gain-against-price card could quote it.
+  *Done 2026-11-30 (balanced world):* Finding 57, `Credibility/CorrPrice.lean`; unequal volumes kept above as a new item.

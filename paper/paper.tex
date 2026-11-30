@@ -1332,6 +1332,9 @@ gets there by giving the covariances fewer parameters
   \item \emph{One correlation} $\rho$ for all pairs, not one covariance:
     with unequal volumes one common covariance exceeds the noise variance of
     the large cohorts and their factors explode (\study{4}; Section~\ref{sec:special}).
+    It happens as soon as the largest cohort is $1/\rho^2$ times every other
+    (exact for two cohorts), and never while $w_{\max}/w_{\min} \le 1/\rho$
+    (\finding{56}).
     With one $\rho \in [0, 1)$ the fitted $\hat K$ is positive definite by
     the theorem of Section~\ref{sec:K}, so damping disappears (\study{15}).
     The pooled moment estimator of $\rho$ (pair cross-products over their
@@ -1550,7 +1553,10 @@ sets like it (\study{26}).
   \item \emph{Don't fit more covariances than the data carry.} Without
     correlation, plain Bühlmann--Straub is slightly better than any
     correlated fit (\study{6}): that is the cost of estimating correlations that
-    are not there. Feasible GLS has the same weakness.
+    are not there. Feasible GLS has the same weakness. The pooled correlation
+    itself is cheap: with equal volumes its first-order price is that of
+    Bühlmann--Straub divided by $JT - 1$ (\finding{57}); the loss comes from
+    the per-cohort variances and unequal volumes.
   \item \emph{Report the fitted error as a typical error}, not as an
     interval around this data set's rates (\app{One draw}, ``Typ.\ err.'').
   \item \emph{Study numbers are numerical.} The \textsf{S} numbers in this

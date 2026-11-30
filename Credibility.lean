@@ -35,6 +35,8 @@ import Credibility.OffDiagonal
 import Credibility.Henderson
 import Credibility.TariffBlend
 import Credibility.Damping
+import Credibility.CommonCov
+import Credibility.CorrPrice
 import Credibility.ConeProjection
 import Credibility.GroupWeights
 import Credibility.Hierarchical

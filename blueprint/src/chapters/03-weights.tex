@@ -338,6 +338,102 @@ the rank-one part lies along $u$.
   determinant $2 b_1 b_2 b_3 \ne 0$. So $p = q = r = 0$ and $c = -\lambda$.
 \end{proof}
 
+\paragraph{One common covariance against unequal volumes.}
+Fitting the equal-covariance formula with one $c$, the average of the pairwise covariances, fails
+when volumes differ. Take $v_j = \sigma^2/w_j$ and one correlation $\rho$, so
+$c_{ik} = \rho\sigma^2/\sqrt{w_i w_k}$, and let $\bar c$ be their average over the ordered pairs
+$i \ne k$.
+
+\begin{definition}\label{def:CommonCov.avgCov}
+  \lean{Credibility.CommonCov.avgCov, Credibility.CommonCov.spread}
+  \leanok
+  $\bar c = \frac{1}{J(J-1)}\sum_{i \ne k} \rho\sigma^2/\sqrt{w_i w_k}$, and the spread seen from
+  cohort $j$, $S_j = \frac{1}{J(J-1)}\sum_{i \ne k} w_j/\sqrt{w_i w_k}$.
+\end{definition}
+
+\begin{lemma}\label{lem:CommonCov_avgCov_eq}
+  \lean{Credibility.CommonCov.avgCov_eq}
+  \leanok
+  \uses{def:CommonCov.avgCov}
+  For $w_j > 0$: $\bar c = \rho\,(\sigma^2/w_j)\,S_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Termwise, $\rho\sigma^2/\sqrt{w_i w_k} = \rho(\sigma^2/w_j)\, w_j/\sqrt{w_i w_k}$.
+\end{proof}
+
+\begin{theorem}\label{thm:CommonCov_avgCov_gt_iff}
+  \lean{Credibility.CommonCov.avgCov_gt_iff}
+  \leanok
+  \uses{def:CommonCov.avgCov}
+  For $\sigma^2, w_j > 0$: $\sigma^2/w_j < \bar c$ iff $1 < \rho S_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:CommonCov_avgCov_eq}
+  Lemma~\ref{lem:CommonCov_avgCov_eq}, and divide by $\sigma^2/w_j > 0$.
+\end{proof}
+
+\begin{theorem}[Small spread: no failure]\label{thm:CommonCov_avgCov_le_of_ratio_le}
+  \lean{Credibility.CommonCov.avgCov_le_of_ratio_le}
+  \leanok
+  \uses{def:CommonCov.avgCov}
+  Let $J \ge 2$, $\rho \ge 0$ and $0 < m \le w_j \le M$ for all $j$. If $\rho M \le m$
+  (volume ratio at most $1/\rho$), then $\bar c \le \sigma^2/w_j$ for every $j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each term: $\rho\sigma^2/\sqrt{w_i w_k} \le \rho\sigma^2/m \le \sigma^2/M \le \sigma^2/w_j$.
+\end{proof}
+
+\begin{theorem}[A dominant cohort fails]\label{thm:CommonCov_avgCov_gt_of_dominant}
+  \lean{Credibility.CommonCov.avgCov_gt_of_dominant}
+  \leanok
+  \uses{thm:CommonCov_avgCov_gt_iff}
+  Let $J \ge 2$, $0 < \rho \le 1$, all $w > 0$. If $w_k < \rho^2 w_j$ for every $k \ne j$, then
+  $\sigma^2/w_j < \bar c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:CommonCov_avgCov_gt_iff}
+  Every pair has $w_i w_k < (\rho w_j)^2$, so each term of $S_j$ exceeds $1/\rho$.
+\end{proof}
+
+\begin{theorem}[Two cohorts: the exact threshold]\label{thm:CommonCov_avgCov_gt_iff_two}
+  \lean{Credibility.CommonCov.avgCov_gt_iff_two, Credibility.CommonCov.avgCov_two}
+  \leanok
+  \uses{def:CommonCov.avgCov}
+  For $J = 2$, $\bar c = \rho\sigma^2/\sqrt{w_1 w_2}$, and for $\rho > 0$:
+  $\sigma^2/w_1 < \bar c$ iff $w_2 < \rho^2 w_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\sqrt{w_1 w_2} < \rho w_1$, squared.
+\end{proof}
+
+\begin{theorem}[Then the fitted factor is unbounded]\label{thm:CommonCov_exists_bigZ}
+  \lean{Credibility.CommonCov.exists_bigZ}
+  \leanok
+  If $v < c$, then for every $B$ some $\tau^2 > 0$ has $\tau^2/(\tau^2 + v - c) > B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\tau^2 = (c - v)(1 + 1/(|B| + 1))$.
+\end{proof}
+
+\begin{remark}[Finding 56: one common covariance needs nearly equal volumes]\label{rem:commonCovSpread}
+  \uses{thm:CommonCov_avgCov_gt_iff, thm:CommonCov_avgCov_le_of_ratio_le,
+        thm:CommonCov_avgCov_gt_of_dominant, thm:CommonCov_avgCov_gt_iff_two,
+        thm:CommonCov_exists_bigZ, thm:Core_bestZ_of_equalCov}
+  With one correlation $\rho$ and volumes $w_j$, the common $\bar c$ of
+  Theorem~\ref{thm:Core_bestZ_of_equalCov} exceeds the largest cohort's $v_j$ exactly when
+  $\rho S_j > 1$. A volume ratio $w_{\max}/w_{\min} \le 1/\rho$ rules it out; a largest cohort
+  $1/\rho^2$ times every other forces it (exact for two cohorts). Then the denominator
+  $\tau^2 + v_j - \bar c$ vanishes at $\tau^2 = \bar c - v_j$ and $z_j$ is unbounded near it
+  (study S4: $|\hat z| > 3$ in 18\% of draws at $\rho = 0.6$, where $1/\rho^2 = 2.8$). Use one
+  correlation, not one covariance.
+\end{remark}
+
 \begin{lemma}[Weights from a solve]\label{lem:Core_glsWeight_of_mulVec}
   \lean{Credibility.Core.glsWeight_of_mulVec}
   \leanok

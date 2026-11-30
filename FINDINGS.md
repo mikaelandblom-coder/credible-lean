@@ -1020,4 +1020,30 @@ Gaps, extra hypotheses and new results found while formalizing.
    held-out optimum near 0.3. The year-to-year spread is the thesis' correlated noise one level up (Finding 49's
    `c̄` for a cell mean).
 
+56. **One common covariance needs nearly equal volumes (proved in `Credibility/CommonCov.lean`:
+   `CommonCov.avgCov_gt_iff`, `avgCov_le_of_ratio_le`, `avgCov_gt_of_dominant`, `avgCov_gt_iff_two`,
+   `exists_bigZ`).** From S4 (2026-11-30). Noise `vⱼ = σ²/wⱼ`, one correlation `ρ`, so the true covariances are
+   `ρσ²/√(wᵢwₖ)`; the equal-covariance fit (`res:equalcov`, `zⱼ = τ²/(τ² + vⱼ − c)`) uses their average `c̄`
+   over the pairs `i ≠ k`. Then `c̄ > vⱼ` iff `ρ · avg_{i≠k} wⱼ/√(wᵢwₖ) > 1`; the largest cohort has the
+   smallest `vⱼ` and fails first. A volume ratio `w_max/w_min ≤ 1/ρ` rules it out for every cohort; a largest
+   cohort more than `1/ρ²` times every other forces it, and for two cohorts `ρ²w₁ > w₂` is exact. Once
+   `c̄ > vⱼ`, the denominator vanishes at `τ² = c̄ − vⱼ` and `zⱼ` is unbounded near it. Counterexample to "one
+   common covariance is a harmless one-parameter model": `ρ = 0.6`, volumes 3 and 1 (`3 > 1/ρ² = 2.78`), so
+   `c̄ = 0.6σ²/√3 = 0.35σ² > v₁ = 0.33σ²`; `τ² = 0.02σ²` makes the large cohort's `z` infinite. Equal covariances
+   are the right one-parameter model only with equal volumes; one correlation is (`res:pooled`, S5).
+
+57. **Fitting a correlation that is zero costs one part in `JT − 1` of Bühlmann–Straub's price (first order,
+   balanced world; proved in `Credibility/CorrPrice.lean`: `Cumulants.corrPrice_of_balanced`,
+   `corrPrice_sub_bsPrice`, `corrPrice_sub_bsPrice_pos`).** From S6, S50 (2026-11-30: "is it safe to fit a
+   correlation when there is none?"). Equal volumes, `J` regions, `T` years, true `ρ = 0`, normal-theory
+   moments. corrBS with one pooled variance and one pooled `ρ̂` fits `ẑ = 1 − (v̂ − ĉ)/S²` (equal covariances,
+   `res:equalcov`); `ĉ` averages `J(J − 1)/2` uncorrelated pair covariances of variance `v²/(T − 1)` each
+   (`variance_sampleCov`), uncorrelated with `v̂` and `S²`. Its first-order price relative to `(1 − z)τ²` is law
+   (a) times `JT/(JT − 1)`, so the extra is `2/(J²(T − 1))·(1 − z)/z > 0`. Simulated (normal cells, 400 000
+   draws): the extra over BS is 2.2% of BS's price at `J = 10, T = 5, z = 0.8` (law: 2.0%), 1.0% at `J = 20`
+   (1.0%), 4.0% at `J = T = 5` (4.2%). With `ρ̂` clipped at 0, as `Engine` does, corrBS is 2–10% of BS's price
+   *better* than BS in these worlds (second order: the clip's upward shift offsets the downward bias of `ẑ`). So
+   the 2–10 points of S6/S50 are not the price of `ρ̂`; they come from per-region variances `σ̃ⱼ²` and unequal
+   volumes (open: the same price with unequal volumes).
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.
