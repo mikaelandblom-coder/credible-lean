@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S99, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S100, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S100 | `runs/fh-tau.js`, `app/engine.js` | The Fay–Herriot moment τ̂² (precision-weighted, correlations included) against eq. (39) in corrBS and the BLUP: better in the thesis regime (z ≥ 0.6: 19 of 24 worlds, −1 to −5.5 points of the floor) and with a σⱼ spread at equal-ish volumes (−8 to −16), worse at app volume with a wide volume spread (+2 to +8: τ̂² 1.2–1.6× too high); no uniform winner, eq. (39) stays the default, FH is `opts.tau = 'fh'` |
 | S99 | `runs/lgpif-glm-years.js`, `runs/two-level-exact.js` | Why CV shrinks the LGPIF GLM more than Copas: the effects move between years (Q = 137 on 44 df, all in the entity-type block: the base type's pure premium 14–687 per $M); the year-aware γ_Q = 1 − Q/((T − 1)χ²) (0.36–0.75) gives deviance 100.2 alone, 98.9 with split credibility (CV 99.8 / 98.4, sandwich 101.1); Finding 55: tariff-then-experience is the joint BLUP, Copas' γ its moment estimator, checked exactly |
 | S98 | `runs/lgpif-glm-shrink.js` | A fair GLM on LGPIF: the covariate part shrunk by γ = (χ² − k)/χ² (Copas; entity-clustered sandwich γ 0.86, model-based 0.47) or by inner cross-validation (γ 0.10–0.40); CV-shrunk GLM × split credibility reaches deviance 98.4, as good as experience credibility alone (98.2) but ranking worse (Gini 19 vs 23); per-coefficient z hurts; no detectable year shock shared within entity type or county (ρ ≤ 0.01), so no correlated-cohort column |
 | S97 | `runs/lgpif-glm.js` | Credibility against a Tweedie GLM with covariates on LGPIF (leave one year out): the GLM is no better than the pool held out (Poisson deviance 101.9, Gini 11), credibility on its relativities helps most per layer (split: deviance −1.4 ± 0.65, Gini +4.6 ± 2.6 against the GLM), experience credibility without covariates is best (deviance 98.2, Gini 23); MSE separates nothing; MAE rewards under-pricing on zero-heavy data (pool × 0 has MAE 72) |
@@ -1594,3 +1595,21 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     `(T − 1)k`, shrink its relativities by `γ_Q`.
   *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; proved in `TariffBlend.lean`, handbook `res:tariffThenExperience`); the sizes are one data set.
 
+- S100. *[theory + numerical]* **The Fay–Herriot moment τ̂² in corrBS** (PLAN Pending "Gain against price", the last
+    open part; literature §10o, Datta–Lahiri 2000). Candidate: τ̂² solving `rᵀ(Σ̂ + τ²I)⁻¹r = J − 1`, `r` the GLS
+    residuals of the region means, on corrBS's common-ρ table Σ̂ (`Engine.fhTau`, `fitVC(data, { tau: 'fh' })`, Node
+    test). With the true Σ its expectation is exact for any distribution; it weights regions by precision, where
+    eq. (39) weights by exposure. 48 worlds (`runs/fh-tau.js`, 2000 draws, app / thesis regime, ρ 0–0.6, σⱼ spread
+    0 or 2, volume spread 1 or 2, T = 5, 10), no balancing, paired against eq. (39). **Thesis regime** (z ≈ 0.2–1):
+    FH better in 19 of 24 worlds (BLUP −1.0 to −5.5 points of the floor), worse in 2 (σⱼ spread with volume spread
+    2, T = 5: +2.1 and +2.4). **App regime**
+    (z down to 0.03): better with a σⱼ spread at volume spread 1 (−7.5 to −16, where eq. (39)'s τ̂² is 1.5–2.1× too
+    high), worse with equal σⱼ or a wide volume spread (+0.8 to +8.2), where FH's τ̂² runs 1.2–1.6× too high. The
+    mechanism: FH plugs the estimated vⱼ into the weights 1/(τ² + v̂ⱼ); for a small region v̂ⱼ is noisy and
+    `E 1/(τ² + v̂ⱼ) > 1/(τ² + vⱼ)` (Jensen), so the equation's left side is too large at the true τ² and the root
+    too high; it bites when small regions carry much of the precision sum. Over all 48: BLUP mean −1.7, range −16.2
+    to +8.2. **Consequence.** No uniform winner: eq. (39) stays the default (no fit gets hand-picked worlds), FH stays
+    an engine option for studies. For practice: with few, large cohorts (z ≥ 0.6, the thesis regime), the
+    precision-weighted τ̂² is the better choice; with many small cohorts keep the exposure-weighted one.
+  *General:* a candidate: the sign of FH's bias with estimated vⱼ (Jensen on the moment equation) — a statement
+    "E Q(τ²) ≥ J − 1 when v̂ⱼ is unbiased and independent of the means", for the moment layer.

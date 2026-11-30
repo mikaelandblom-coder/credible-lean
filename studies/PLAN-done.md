@@ -642,3 +642,84 @@ what was built, studied and proved. Order as they stood in the plan.
   slope per cohort, year shocks and unequal volume shapes; fits own / portfolio trend / shocks ignored (S66) / joint
   (S67, recommended); estimates against truth, the own 2 × 2 `Ẑ`, next year's level with its plug-in error bar
   (runs 10–15% low: estimation noise left out), many draws against the joint floor.
+- [x] Gain against price (2026-11-24, S53–S55, `studies/runs/price-formula.js`): a data-side choice between
+  fits from formulas, not simulation. Oracle gap from the fitted `K̂` (exact for given parameters,
+  `CoreMoments.mse_blend_eq_blup_add`) against the first-order price from the plug-in moments of the
+  statistics (Prasad–Rao g₃). It decides the sign in all clear cases of S53. *2026-11-24:* closed-form
+  laws (S56): fitting BS costs ≈ (2/J)·T/(T − 1)·(1 − z)/z, own variances ≈ z(1 − z)·2/(T − 1), valid for
+  z ≥ 0.6. `Engine.gainPrice` (Node test) chooses region against pooled variances by exact gain against
+  law (b). Regret ≤ 3.3, 1.2 points better than corrBS on average (S57). *Built 2026-11-24:* the panel
+  "Gain against price" in the card "Is correlation worth modelling?" (`renderGainPrice`), and the fit
+  "corrBS g/p" (`fitVCGP`). Conditional recipes: a step may carry `branch` (labels in `RECIPES[id].branches`),
+  the fit reports the `branch` it took, and `recipeSteps(id, { branch })`, the recipe test, the page
+  ("Only if …", "Taken because …") and the copied text filter or mark by it; a Node test reaches every
+  branch of both fits. Open: which fit the app recommends (owner: corrBS today; candidates BLUP, S52, and
+  corrBS g/p, S57). Spec as built: for the
+  fitted data, three rows "corrBS over BS", "BLUP over the blend", "region variances over pooled", each with
+  its gain (exact on K̂, badge "proved" via `CoreMoments.mse_blend_eq_blup_add`) and its price (S56 law,
+  badge "not proved yet", shown only where `valid` ≥ ½), and the verdict. Then a fit "corrBS, variances
+  by gain against price" once recipes can hold a conditional step (as "BLUP auto"). Lean: Var/Cov of P, Qn,
+  B from `Cumulants` *(done 2026-11-24, `FitStatistics.lean`: `covariance_stat`; cov(B, P) = 0 needs also
+  κ₄ = 0 and means uncorrelated with residuals, Finding 37; the app's exact moments of s may assume
+  normal cells, but should not assume cov(B, ·) = 0 with non-proportional volumes)*; the balanced identity ẑ = 1 − v̂/S² and law (a)'s
+  first-order variance *(done 2026-11-24: `Cumulants.bsZ_bsTau2Hat_of_balanced`, `bsPrice_of_balanced`:
+  exact first-order price (2/J)(1 + (J − 1)/(J(T − 1)))(1 − z)/z; `engine.js` `priceFit` uses the upper
+  bound (2/J)·T/(T − 1)·(1 − z)/z (`bsPrice_le_of_balanced`), within a factor T/(T − 1) of it; switch to
+  the exact form at the next app chat, and relabel law (a) in the formula panel as proved in the
+  balanced world)*. *Corrected for kurtosis (2026-11-24, `bsPrice_of_balanced_cumulants`):* add
+  κL/(Js²) + γN z²/(JT) inside the bracket, γN the pooled residual excess kurtosis (estimable), κL/s²
+  the levels' (not estimable with few regions: a sensitivity). Candidate for the "noise shape"
+  readout: price with and without the kurtosis terms. *Built 2026-11-24:* `priceFit` is the exact law
+  (a) with γ̂N (`Engine.bsPriceLaw`, `gainPrice(data, { gammaL })`), `Engine.noiseShape` (unbiased
+  per-region moment equations for σ⁴, κ₄ of the √w-scaled residuals, pooled as ratios); the "Noise
+  shape" readout under Gain against price (skew, γ̂N with normal-case SEs √(6/N), √(24/N); price
+  without, with γ̂N, and per unit γL; γL = 3, 6), law (a) badged proved in the balanced world. **Seen:**
+  the normal-case SE is far too small for skewed noise (gamma, kurtosis 3, J = 8, T = 10: one draw's
+  γ̂N mean 2.8, median 1.5, SD ≈ 4.5 against 0.55; T = 5: mean 5.3); skewness reads ~20% low. The
+  noise term γN z²/(JT) moves the price by < 1 point in the default world; γL adds ≈ 2 points per unit.
+  Open: an SE for γ̂N from the data (eighth moments, or a jackknife over regions). *World switch
+  2026-11-24:* "Noise shape shrinks with volume" (`params.shrink`, literature §10m): the gamma region
+  part has shape k·w/500, so the noise turns normal with volume; the year shock and levels keep
+  theirs. Off by default: on, the default world's small regions get shape ≈ 0.4 and the simulation
+  checks quoted on the page (skew link, skew bias, gamma tests) would need rerunning. Open: make it
+  the default after that recheck (owner asked for it, 2026-11-24); the fits' skew machinery
+  (`skewLink`, `skewBias`: third moments ∝ w^−3/2) then needs the power w^−2 or a fitted power.
+  *Law (b) proved (2026-11-24, `Cumulants.ownPrice_sub_pooled_of_balanced`):* the exact first-order
+  extra price of own variances over a pooled one is (1 − 1/J)²·z(1 − z)·2/(T − 1); `engine.js` `priceVar`
+  uses the study's z(1 − z)·2/(T − 1), its upper bound (`ownPrice_sub_pooled_le_of_balanced`), 1.31× at
+  J = 8. Switching to the exact form makes the 'region' verdict more likely; S56 saw (b) overstate
+  1.1–2× for z ≥ 0.6 but understate up to 5× below z ≈ 0.3 (bias of 1/σ̂ⱼ², not first order), so
+  recheck the regret table of S57 before switching; relabel (b) "proved in the balanced world".
+  *Done 2026-11-24 (S58):* the exact form keeps the mean regret (−0.5) but worsens the worst world (equal
+  σⱼ, ρ = 0, T = 5: 2.8 → 4.9), so `priceVar` keeps the bound, now cited as proved
+  (`ownPrice_sub_pooled_le_of_balanced`); `opts.lawB = 'exact'` for comparison, Node test exact = (1 − 1/J)²·bound;
+  page and recipe relabelled "proved in the balanced world". Next, if any: a price for the low-z bias of 1/σ̂ⱼ².
+  *Caveat (2026-11-24, literature §10m, Chen–Lahiri–Rao):* law (a) prices `E B²` only. Under
+  non-normality the cross term `2E[AB]` is first order too. For the levels it is `−2z(1 − z)γL/J`
+  (with D known), so the γL sensitivity row overstates; the net effect of level kurtosis is
+  `−z(1 − z)γL/J`. Once the cross term is proved (Lean target in §10m), show the net price, or add a
+  watch-out to the γL row. *Also (literature §10o, Datta–Lahiri 2000):* with spread volumes the price
+  of `τ̂²` depends on its estimator (ANOVA: arithmetic mean of `(τ² + vⱼ)²`; REML or a
+  precision-weighted Fay–Herriot moment equation: harmonic mean, far smaller). Candidate: a FH
+  moment `τ̂²` as a corrBS option, checked against the app's simulations. Law (a) applied region by
+  region is exact only balanced. *Cross-term caveat done 2026-11-27:* the Noise shape readout shows the net
+  price, law (a) + `2E[AB]` (`crossTerm_bs_of_cumulants`, any volumes; PLAN-done: cross term with kurtosis).
+  Still open here: which fit the app recommends (owner), the FH moment `τ̂²` candidate. *S72 (2026-11-27,
+  `runs/recommended-fit.js`):* balanced, no candidate wins everywhere (BLUP −15.5 to +21.6 points against corrBS,
+  losing with a wide σⱼ spread; g/p ±4; held-out choice at most +10, regret +1.7). Next: the price of the BLUP
+  over the blend on the same `K̂` ("none extra" in `gainPrice` is wrong under a σⱼ spread), then a
+  gain-against-price verdict for the BLUP as for the variances. *Price stated 2026-11-27 (Finding 45, S73,
+  `BlupPrice.lean`):* first order `rᵀQr` against the blend's law, no sign in general, +32 to +38 points at app
+  volume with σⱼ spread 2. Still open: `Var θ̂` of corrBS's (ρ̂, σ̃ⱼ², τ̂²) (delta method), then the BLUP column
+  in `gainPrice` and its formula line (`F.gainPrice` "none extra" is wrong). *S74 (2026-11-27):* the
+  bootstrapped verdict adds nothing (regret 1.5 against held-out 1.6), and the BLUP wins unbalanced (worse in
+  6 of 56, ≤ +6); so no BLUP column. Fix the formula line only: "none extra" → the weight price, cross term
+  unknown.
+  *Formula line done 2026-11-30:* the BLUP row's price reads "not computed: the weight price rᵀQr of Finding 45,
+  no sign; the cross term unknown" (`F.blupPrice`, `gainPrice` docstring; Node test "BLUP against the blend").
+  *Recommended fit decided 2026-11-30 (owner): the BLUP.* Labelled "recommended" and the default reference; it
+  gets its own jackknife MSEP (`Engine.jackknifeMSEPBlup`, predicted/actual 0.98–1.02 in three worlds, Node test).
+  Still open: the FH moment `τ̂²` candidate only.
+  *FH moment `τ̂²` done 2026-11-30 (S100, app catch-up):* `fitVC(data, { tau: 'fh' })` (`Engine.fhTau`, Node test);
+  better with few large cohorts (thesis regime, 19 of 24 worlds), worse with many small ones and spread volumes
+  (+2 to +8); eq. (39) stays the default. Item closed.

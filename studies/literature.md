@@ -1127,6 +1127,9 @@ AI4SLT (arXiv 2602.02285), FormalSLT.
     distribution-free, no likelihood) should get most of REML's gain with spread volumes. That is a
     candidate for the `τ̂²` step (PLAN G1), to test in the app. Chen–Lahiri–Rao (§10m) warn that the
     FH estimator's MSPE needs the level kurtosis `κ_v`, while the ANOVA form does not.
+    *Tested 2026-11-30 (S100, `runs/fh-tau.js`):* better with few large cohorts (z ≥ 0.6), worse with many small
+    ones and spread volumes (estimated vⱼ inside 1/(τ² + v̂ⱼ) push τ̂² up); eq. (39) stays the default, FH is
+    `fitVC(data, { tau: 'fh' })`.
 - Jiang, Nguyen & Rao (2011), "Best predictive small area estimation", *JASA* 106(494), 732–745,
   doi 10.1198/jasa.2011.tm10221. *Not read*: paywalled. The NSF PAR copy found
   (par.nsf.gov/servlets/purl/10095079) is a different paper (Sun, Jiang, Nguyen & Luan 2018, BLAP).

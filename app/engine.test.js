@@ -1402,3 +1402,20 @@ test('BLUP against the blend (Finding 45, PlugInMix): no "none extra"; spread S 
   const sp0 = E.blupBlendSpread(E.draw(E.makeWorld({}), E.rng(5)).data);
   assert.ok(!sp0 || sp0.S < sp.S, `S without correlation ${sp0 && sp0.S} below ${sp.S}`);
 });
+
+test('Fay–Herriot moment τ̂² (literature §10o, S100): solves rᵀ(Σ̂ + τ²I)⁻¹r = J − 1; diagonal equal v gives s² − v; 0 without a root', () => {
+  const m = [1.1, 0.95, 1.02, 0.88, 1.2], J = m.length, v = 0.004, mbar = sum(m) / J;
+  const diag = m.map((_, i) => m.map((__, j) => (i === j ? v : 0)));
+  close(E.fhTau(m, diag), sum(m.map((x) => (x - mbar) ** 2)) / (J - 1) - v, 1e-10, 'balanced: s² − v');
+  assert.equal(E.fhTau(m, diag.map((row) => row.map((x) => x * 1e3))), 0, 'no root: 0');
+  // unequal, correlated table: the root satisfies the equation
+  const Sig = m.map((_, i) => m.map((__, j) => (i === j ? 0.002 * (i + 1) : 0.0008)));
+  const t2 = E.fhTau(m, Sig), K = Sig.map((row, i) => row.map((x, j) => (i === j ? x + t2 : x)));
+  const Ki1 = E.solve(K, m.map(() => 1)), Kim = E.solve(K, m), mu = sum(Kim) / sum(Ki1);
+  close(sum(m.map((x, j) => (x - mu) * (Kim[j] - mu * Ki1[j]))), J - 1, 1e-9, 'Q(τ̂²) = J − 1');
+  // the option reaches fitVC and the BLUP
+  const { data } = E.draw(E.makeWorld({ rho: 0.3 }), E.rng(5));
+  const f = E.fitVC(data, { tau: 'fh' });
+  close(f.tau2, Math.max(E.fhTau(f.means, E.vcEstimate(data).Sig), 0), 1e-12, 'fitVC tau: fh');
+  assert.ok(E.fitBLUP(data, { tau: 'fh' }).rates.every(Number.isFinite));
+});

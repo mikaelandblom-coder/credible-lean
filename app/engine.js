@@ -747,6 +747,29 @@
     return { c, tau2: num / (wall - sum(wt.map((x) => x * x)) / wall) };
   }
 
+  /**
+   * The precision-weighted moment equation for τ² (Fay–Herriot / Paule–Mandel, literature §10o), with the
+   * noise table Σ̂ (correlations included): Q(τ²) = rᵀK(τ²)⁻¹r = J − 1, K(τ²) = Σ̂ + τ²I, r = m − 1μ̂_GLS(τ²).
+   * With the true Σ, E Q(τ²) = J − 1 exactly for any distribution (first and second moments only). Q falls in
+   * τ² (dQ/dτ² = −rᵀK⁻²r, the μ̂ term vanishing at the GLS optimum), so the root is found by bisection;
+   * 0 when Q(0) ≤ J − 1 (no root: truncated as eq. (40)).
+   */
+  function fhTau(m, Sig) {
+    const J = m.length;
+    const Q = (t2) => {
+      const K = addDiag(Sig, t2), one = m.map(() => 1), Ki1 = solve(K, one), Kim = solve(K, m);
+      const mu = sum(Kim) / sum(Ki1);
+      return sum(m.map((x, j) => (x - mu) * (Kim[j] - mu * Ki1[j])));
+    };
+    const target = J - 1, q0 = Q(0);
+    if (!(q0 > target)) return 0;
+    const mbar = sum(m) / J;
+    let lo = 0, hi = sum(m.map((x) => (x - mbar) ** 2)) / target + Math.max(...Sig.map((row, j) => row[j]));
+    while (Q(hi) > target) hi *= 2;
+    for (let it = 0; it < 100 && hi - lo > 1e-14 * hi; it++) { const mid = (lo + hi) / 2; if (Q(mid) > target) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
   /** A with its off-diagonal entries multiplied by θ (Lean: shrinkOffDiag). */
   function shrinkOffDiag(theta, A) {
     return A.map((row, i) => row.map((x, j) => (i === j ? x : theta * x)));
@@ -1528,7 +1551,10 @@
     if (P && P.q) qn += P.q * qa;
     const rhoRaw = qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
-    const tt = thesisTau(m, wt, Sig), tauRaw = tt.tau2 + (P && P.tau ? P.tau : 0);
+    const tt = thesisTau(m, wt, Sig);
+    // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): τ̂² from the precision-weighted moment equation instead.
+    const tauBase = opts && opts.tau === 'fh' ? fhTau(m, Sig) : tt.tau2;
+    const tauRaw = tauBase + (P && P.tau ? P.tau : 0);
     return { m, wt, S, own, pooled, W, betweenRaw, between, kappa, zeta, s2, qa, rhoRaw, rho, Sig, c: tt.c, tauRaw, t2: Math.max(tauRaw, 0) };
   }
 
@@ -2534,7 +2560,7 @@
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
-    projectPSD, eigenSym, bsTauBias,
+    projectPSD, eigenSym, bsTauBias, fhTau,
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
