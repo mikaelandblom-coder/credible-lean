@@ -1815,13 +1815,35 @@
   }
 
   /**
+   * The same jackknife for the plug-in BLUP on corrBS's K̂ (fitBLUP): the naive part is the BLUP's MSE on K̂,
+   * linMse(K̂, τ̂², j, d̂*) (Core.Estimates.blup_mse_optimal), each deleted year re-estimates the parameters
+   * (K̂, τ̂²) and keeps the means, exactly as jackknifeMSEP does for the blend.
+   */
+  function jackknifeMSEPBlup(data) {
+    const T = data.X[0].length, p = vcEstimate(data), { m, wt, S } = p, J = m.length;
+    const on = (q) => {
+      const K = vcBlend(q, wt, S, m).K, D = m.map((_, j) => blupWeight(K, q.t2, j));
+      return { rates: D.map((d) => sum(d.map((x, i) => x * m[i]))), g: D.map((d, j) => linMse(K, q.t2, j, d)) };
+    };
+    const full = on(p), gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
+    for (let t = 0; t < T; t++) {
+      const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
+      const o = on(vcEstimate(d));
+      for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
+    }
+    const c = (T - 1) / T;
+    const msep = full.g.map((g, j) => Math.max(g - c * gDel[j] + c * rDel[j], 0));
+    return { rates: full.rates, naive: full.g, msep, g3: rDel.map((x) => c * x), typical: msep.map(Math.sqrt) };
+  }
+
+  /**
    * The registry the page is drawn from (PLAN.md §6). Every fit takes the data
    * table and nothing else. `ready: false` entries are listed but disabled.
    */
   const MODELS = {
     bs: { name: 'Bühlmann–Straub', short: 'BS', fit: fitBS, ready: true, balanced: true },
-    vc: { name: 'Correlated BS, credibility-weighted variances (recommended)', short: 'corrBS', fit: (data) => fitVC(data), ready: true, msep: jackknifeMSEP },
-    blup: { name: 'Best linear predictor on corrBS’s K̂ (plug-in BLUP)', short: 'BLUP', fit: (data) => fitBLUP(data), ready: true },
+    vc: { name: 'Correlated BS, credibility-weighted variances', short: 'corrBS', fit: (data) => fitVC(data), ready: true, msep: jackknifeMSEP },
+    blup: { name: 'Best linear predictor on corrBS’s K̂ (plug-in BLUP, recommended)', short: 'BLUP', fit: (data) => fitBLUP(data), ready: true, msep: jackknifeMSEPBlup },
     blupPool: { name: 'BLUP, one pooled noise variance (no under-pricing by skew)', short: 'BLUP pooled', fit: (data) => fitBLUP(data, { pooled: true }), ready: true },
     blupT: { name: 'BLUP on the full K̂ tapered by ρ̂^|i−j| (ordered regions, many of them)', short: 'BLUP taper', fit: (data) => fitBLUPTaper(data), ready: true },
     blupA: { name: 'BLUP, tapered only when the data show the correlation falling with distance (ordered regions)', short: 'BLUP auto', fit: (data) => fitBLUPAuto(data), ready: true },
@@ -2513,7 +2535,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias,
-    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,

@@ -494,6 +494,9 @@ Finished items are in `studies/PLAN-done.md`.
   unknown.
   *Formula line done 2026-11-30:* the BLUP row's price reads "not computed: the weight price rᵀQr of Finding 45,
   no sign; the cross term unknown" (`F.blupPrice`, `gainPrice` docstring; Node test "BLUP against the blend").
+  *Recommended fit decided 2026-11-30 (owner): the BLUP.* Labelled "recommended" and the default reference; it
+  gets its own jackknife MSEP (`Engine.jackknifeMSEPBlup`, predicted/actual 0.98–1.02 in three worlds, Node test).
+  Still open: the FH moment `τ̂²` candidate only.
 - [ ] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
   costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
   +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted

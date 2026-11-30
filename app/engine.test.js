@@ -301,6 +301,22 @@ test('Jackknife MSEP is right on average within 25% (one fixed-seed world, findi
   assert.ok(ratio > 0.75 && ratio < 1.25, `predicted / actual MSE ${ratio}`);
 });
 
+test('Jackknife MSEP of the plug-in BLUP (the recommended fit): its rates are fitBLUP’s, right on average within 25%', () => {
+  const r = E.rng(29), n = 600;
+  for (const world of [E.makeWorld({ rho: 0.5 }), E.makeWorld({ rho: 0.5, noiseSpread: 2 })]) {
+    const J = world.J, act = new Array(J).fill(0), pred = new Array(J).fill(0);
+    for (let k = 0; k < n; k++) {
+      const { levels, data } = E.draw(world, r), o = E.jackknifeMSEPBlup(data);
+      if (k < 3) { const f = E.fitBLUP(data); o.rates.forEach((x, j) => close(x, f.rates[j], 1e-10, `rate ${j}`)); o.naive.forEach((x, j) => close(x, f.levelMSE[j], 1e-10, `naive ${j}`)); }
+      for (let j = 0; j < J; j++) { act[j] += (o.rates[j] - levels[j]) ** 2; pred[j] += o.msep[j]; }
+    }
+    const wt = world.w.map(sum), tot = (a) => sum(a.map((x, j) => x * wt[j]));
+    const ratio = tot(pred) / tot(act);
+    assert.ok(ratio > 0.75 && ratio < 1.25, `predicted / actual MSE ${ratio}`);
+  }
+  assert.ok(/recommended/.test(E.MODELS.blup.name) && !/recommended/.test(E.MODELS.vc.name), 'the BLUP is the recommended fit (owner, 2026-11-30)');
+});
+
 // ---------------------------------------------------------------- region-specific σⱼ (spread worlds of the studies)
 
 test('Noise spread: σⱼ factors are the studies’ ×0.5–2 at s = 1; s = 0 is the old world, draw for draw', () => {
