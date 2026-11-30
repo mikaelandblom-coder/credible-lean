@@ -112,7 +112,10 @@ correlated noise. A first task is to check that claim against the papers. The pr
 the correlation has a fitted version too: Bühlmann--Straub fitted on correlated cohorts estimates
 $\tau^2$ minus the volume-weighted average noise covariance, yet for two cohorts still costs at most
 $1/(1 - \rho^2)$ (Finding 49), and with equal noise covariances $c$ at most $v_j/(v_j - c)$, $v_j$ the noise variance of $\hmu_j$, for any number
-of cohorts (Finding 50). A sharp bound for three or more cohorts with unequal covariances is open.
+of cohorts (Finding 50). Equal covariances are the natural one-parameter model only with equal
+volumes: with one correlation $\rho$ and noise $\sigma^2/w_j$, the average covariance exceeds the largest
+cohort's noise variance once its volume is more than $1/\rho^2$ times every other, and its credibility
+factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding 56). A sharp bound for three or more cohorts with unequal covariances is open.
 
 \textbf{The recipe.} Every result follows from one matrix.
 \begin{enumerate}\setlength{\itemsep}{1pt}
@@ -279,6 +282,11 @@ true moments.}
    years it is low by a relative $O(1/T)$, and the exact correction is known, but it makes the rates
    worse (Finding 47); the plugged-in variances also bias $\hat\rho$ up, without touching $\hat K$'s
    covariances (Finding 48). Unbiased inputs are not the best inputs here: why?
+ \item Is it safe to fit a correlation when there is none? To first order, in a balanced world,
+   one pooled $\hat\rho$ adds $1/(JT - 1)$ of Bühlmann--Straub's own price (Finding 57); in the
+   studies the fit with $\hat\rho$ is even slightly better than Bühlmann--Straub at $\rho = 0$, and
+   an earlier loss there came from the variance blend, not from $\hat\rho$. Second order and unequal
+   volumes are open.
  \item Balancing the total premium costs exactly $E(T - \bar\mu)^2 - E(\bar r - \bar\mu)^2$: it pays
    iff the total you balance to estimates the portfolio level better than the fit does (Finding 46).}
 {How skewed and how heavy-tailed are the residuals? Is the booked total a better estimate of the
