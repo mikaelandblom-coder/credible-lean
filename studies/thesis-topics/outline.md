@@ -7,7 +7,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- S97 (2026-11-30): on LGPIF an unregularized Tweedie GLM with covariates is no better than the pool held out; per-layer credibility on its relativities helps, experience credibility alone is best; MAE is unfit on zero-heavy data (use a deviance). Bears on §"Comparing models on data" and the A1 "covariates first" item.
+- S97 (2026-11-30): on LGPIF an unregularized Tweedie GLM with covariates is no better than the pool held out; per-layer credibility on its relativities helps, experience credibility alone is best; MAE is unfit on zero-heavy data (use a deviance). Bears on §"Comparing models on data" and the A1 "covariates first" item. S98: shrinking the GLM by a held-out γ (Copas) makes it a fair baseline; then GLM + split credibility ties experience credibility alone.
 - Finding 52 (2026-11-29): a possible topic, credibility by claim-size layers (matrix blend, layer moments from claims, where to cut), with the Wisconsin property data.
 - S96 (2026-11-30): topic A3 (which cards to pool): cross-fitting does not rescue cuts of the sorted estimates (loses to one group unless clusters ≥ 3τ apart); the open question narrows to a correction for the winner's curse.
 - (Cleared 2026-11-28: Findings 47–50 in §2 and E8.)

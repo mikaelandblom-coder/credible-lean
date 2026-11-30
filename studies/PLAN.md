@@ -399,6 +399,9 @@ Finished items are in `studies/PLAN-done.md`.
   split credibility on its relativities gains most (deviance −1.4 ± 0.65, Gini +4.6 ± 2.6), BS without covariates is
   best (98.2, Gini 23); MAE rewards under-pricing (scores now also by Poisson deviance); no 2011 file in the textbook
   repo. Open: 5 (correlated cohorts); 6, and a regularized GLM (shrunk covariate effects) as the fair standard.
+  *2026-11-30 (S98):* GLM shrunk by γ CV (0.10–0.40) is the only GLM better than the pool (deviance 99.8); with
+  split credibility 98.4, a tie with BS split alone (98.2), Gini lower (19 vs 23). Item 5 parked: no shared year
+  shock within entity type or county (ρ ≤ 0.01). Open: 6 (two-level blend: tariff shrink, then experience).
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)

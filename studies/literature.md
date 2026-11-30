@@ -1875,3 +1875,19 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   pred/act beside Gini). Added: the Poisson deviance as a consistent score, since MAE's minimizer on zero-heavy
   data is 0. Not seen in what was read: layer- or band-wise credibility on GLM relativities (S97's split and matrix).
 
+### 10ah. Shrinking a fitted regression predictor (2026-11-30, for S98; from memory, not fetched)
+- Copas (1983), *Regression, prediction and shrinkage*, JRSS B 45(3), 311–354: a least-squares predictor
+  over-fits new data; shrink it toward the mean by `K ≈ 1 − (p − 2)/(p F)`, F the regression F statistic (a
+  James–Stein factor for prediction). Copas (1986, JRSS B 48, "On the robustness of shrinkage predictors ... to
+  differences between past and future data", OpenAlex metadata only): the factor when the future differs.
+- van Houwelingen & le Cessie (1990), *Predictive value of statistical models*, Stat. Med. 9, 1303–1325: the same for
+  GLMs, heuristic `γ = (χ²_model − df)/χ²_model`; in clinical prediction the "calibration slope", also by cross-
+  validation (Steyerberg, *Clinical Prediction Models*).
+- Ridge / lasso GLMs in ratemaking (e.g. Semenovich 2010, CAS, convex optimization in premium rating, metadata only)
+  need a penalty chosen by cross-validation; GLMMs (Ohlsson 2008) treat a rating factor's levels as random, with
+  the variance component estimated.
+- **For us (S98).** `γ = (χ² − k)/χ²` is the `1 − 1/F̄` form of a credibility factor (literature §10ad: B&G's
+  truncation as an F test). Used: Copas / van Houwelingen with a clustered sandwich χ² (distribution-free) and with
+  the model χ², and γ by inner cross-validation. Not seen: a credibility treatment of the order "tariff shrink, then
+  experience blend" as one two-level `K`.
+

@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S97, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S98, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S98 | `runs/lgpif-glm-shrink.js` | A fair GLM on LGPIF: the covariate part shrunk by γ = (χ² − k)/χ² (Copas; entity-clustered sandwich γ 0.86, model-based 0.47) or by inner cross-validation (γ 0.10–0.40); CV-shrunk GLM × split credibility reaches deviance 98.4, as good as experience credibility alone (98.2) but ranking worse (Gini 19 vs 23); per-coefficient z hurts; no detectable year shock shared within entity type or county (ρ ≤ 0.01), so no correlated-cohort column |
 | S97 | `runs/lgpif-glm.js` | Credibility against a Tweedie GLM with covariates on LGPIF (leave one year out): the GLM is no better than the pool held out (Poisson deviance 101.9, Gini 11), credibility on its relativities helps most per layer (split: deviance −1.4 ± 0.65, Gini +4.6 ± 2.6 against the GLM), experience credibility without covariates is best (deviance 98.2, Gini 23); MSE separates nothing; MAE rewards under-pricing on zero-heavy data (pool × 0 has MAE 72) |
 | S96 | `runs/group-crossfit.js` | Grouping by a cut of the sorted estimates, chosen on held-out years: loses to one group in 56 of 72 worlds (many candidate cuts: the minimum score is nearly always a split); one group against the whole procedure halves the loss but wins only with clusters ≥ 3τ apart; no app step |
 | S95 | `runs/clip-heldout.js` | Clip or keep ẑ chosen on held-out years: no difference anywhere (≤ 0.12 points of the floor), because corrBS's ẑ stays in [0, 1] even where z* = 3.7: with 2–4 regions it pools the variances and shrinks ρ̂, so its K̂ cannot show σ₁ < σ₂ρ; the floor's own clip cost is ≤ 4.8 points; no app step |
@@ -1458,3 +1459,33 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     portfolio of 1,227 entities. Targets: (1) the fair standard is a regularized GLM (covariate effects shrunk:
     GLMM / credibility for the coefficients, Ohlsson 2008; or the GLM's relativities blended toward 1, which is a
     credibility question in the `K` framework); (2) deviance rather than MAE in later real-data studies.
+
+- S98. *[numerical]* **A fair standard approach: the GLM shrunk** (PLAN root issue (c), after S97; owner, 2026-11-30).
+    `runs/lgpif-glm-shrink.js`, reusing S97's GLM, relativity blends and scores. S97's Tweedie GLM over-spread its
+    relativities for new years; here its covariate part (centred) is multiplied by a factor fitted from data, the
+    intercept reset for balance, then credibility on top as in S97. Factors (literature §10ah): **γ sandwich** =
+    (χ² − k)/χ², χ² = β̂ᵀV̂⁻¹β̂ with the entity-clustered sandwich V̂ (Copas 1983, van Houwelingen & le Cessie 1990;
+    the 1 − 1/F̄ form of a Bühlmann factor); **γ model**, the same with φ̂_Pearson·A⁻¹; **γ CV**, minimizing the Poisson
+    deviance in an inner leave-one-year-out; **z per coef**, (β̂_k² − V̂_kk)⁺/β̂_k² per coefficient. All years: χ²
+    sandwich 84.0 on 12 df (γ 0.86), model 22.8 (γ 0.47), CV γ 0.35; per fold CV γ 0.10–0.40. The sandwich SEs are
+    *smaller* than the model ones for 9 of 12 coefficients (Pearson φ̂ is blown up by the large claims), so the
+    sandwich γ shrinks least, yet held out it is the one that shrinks too little: the sandwich measures noise within
+    the training years, not the instability for a new year. **Held out** (pool = 100, Δ to S97's unshrunk GLM,
+    entity-clustered SE): Poisson deviance γ sandwich 101.1 (−0.85 ± 0.24), γ model 100.7, γ CV 99.8 (−2.19 ± 1.35,
+    the only GLM better than the pool); with split credibility on top 99.7 / 99.3 / **98.4** (−3.53 ± 1.66), as good
+    as experience credibility without covariates (BS split 98.2); Gini 16.5 / 17.4 / 18.9 against 23.3 for BS split
+    (all ± 5–8); top-quintile pred/act falls from 2.82 (unshrunk) to 1.84 (CV), 1.32 with split on top. Per-coefficient
+    z is worse than no shrinking (103.3): shrinking dummies separately toward the average distorts the tariff. MSE
+    separates nothing (99.9–100.1). **Item 5, shared year shocks.** Covariance of the GLM residual relativities of
+    distinct entities in the same group and year, minus the same in different years (cancels a group's permanent
+    misfit), jackknife over years; county from the claim file (759 entities with a claim, so selected). Total losses:
+    portfolio c = 0.11 ± 0.13, entity type 0.21 ± 0.29, county 5.0 ± 4.6 against a noise variance 36.5 at the 90%
+    entity (ρ 0.003 / 0.006 / 0.14); losses capped at 25k per claim: ρ 0.004 / 0.007 / 0.010, all within 1.3 SE of 0.
+    No detectable cross-entity correlation, so the correlated blend has nothing to use here: item 5 parked.
+    **Consequence.** On LGPIF the covariates carry little that a new year confirms: the best GLM keeps a third of its
+    fitted spread, and then GLM + split credibility only ties experience credibility alone on deviance and ranks
+    worse. For practice: shrink the tariff's relativities by a held-out γ before experience rating, and price per
+    layer. General target: γ CV and the credibility z are both "trust in a fitted spread"; S98 does not show which
+    order of shrinking (tariff first, experience second) is optimal, a question for the `K` framework (a two-level
+    blend: covariate effects as one random level, the entity as the next).
+

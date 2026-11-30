@@ -1,0 +1,55 @@
+S98. LGPIF, Tweedie GLM (p̂ = 1.74) shrunk; all five years:
+  χ² sandwich 84.0 on 12 df → γ = 0.857; χ² model 22.8 → γ = 0.474; γ CV 0.35
+  coefficient, SE model, SE sandwich, z per coef:
+    TypeCity         0.574   0.494   0.263  0.790
+    TypeCounty       1.158   0.496   0.416  0.871
+    TypeSchool       0.655   0.468   0.347  0.719
+    TypeTown         1.526   1.227   0.837  0.699
+    TypeVillage      0.857   0.667   0.438  0.739
+    LnCoverage      -0.282   0.116   0.169  0.639
+    lnDeduct         0.191   0.087   0.104  0.706
+    Fire5            0.340   0.302   0.250  0.459
+    AC05            -0.375   0.819   0.247  0.565
+    AC10            -0.480   0.677   0.200  0.826
+    AC15             0.502   0.341   0.237  0.777
+    NoClaimCredit   -0.579   0.288   0.381  0.568
+
+held out (leave one year out), 5591 entity-years; per fold: 2006: p̂ 1.72, γ sandwich 0.84, model 0.16, CV 0.10; 2007: p̂ 1.74, γ sandwich 0.83, model 0.43, CV 0.35; 2008: p̂ 1.74, γ sandwich 0.78, model 0.46, CV 0.30; 2009: p̂ 1.74, γ sandwich 0.82, model 0.35, CV 0.20; 2010: p̂ 1.7, γ sandwich 0.91, model 0.77, CV 0.40
+coverage-weighted, pool = 100; Δ = paired difference to the unshrunk GLM rebalanced (S97's base), % of pool ± entity-clustered SE;
+Gini ×100 within year (coverage as base), mean of five ± entity bootstrap SE
+method                        MSE    MAE Pois dev      ΔPois dev pred/act          Gini         ΔGini
+pool                        100.0  100.0    100.0   -1.95 ± 1.91    0.998     0.0 ± 0.0   -11.3 ± 4.2
+BS split (no GLM)            99.9   96.6     98.2   -3.75 ± 1.95    0.977    23.3 ± 7.9    12.0 ± 7.8
+GLM rebal                   100.1  100.0    101.9                   0.999    11.3 ± 4.2              
+GLM × unsplit               100.1   99.4    101.4   -0.55 ± 0.51    1.007    13.7 ± 5.2     2.4 ± 1.6
+GLM × split                 100.1   97.5    100.6   -1.39 ± 0.65    0.980    15.9 ± 5.1     4.6 ± 2.6
+GLM γ sandwich rebal        100.1   99.7    101.1   -0.85 ± 0.24    0.999    11.3 ± 4.2     0.0 ± 0.0
+GLM γ sandwich × unsplit    100.0   99.1    100.5   -1.42 ± 0.54    1.007    14.4 ± 5.5     3.2 ± 2.0
+GLM γ sandwich × split      100.0   97.0     99.7   -2.22 ± 0.78    0.979    16.5 ± 5.5     5.3 ± 3.4
+GLM γ model rebal           100.0   99.3    100.7   -1.30 ± 0.92    0.992    11.3 ± 4.2     0.0 ± 0.0
+GLM γ model × unsplit       100.0   98.4    100.0   -1.99 ± 0.97    1.001    17.4 ± 7.1     6.1 ± 4.4
+GLM γ model × split         100.0   96.3     99.3   -2.63 ± 1.45    0.972    17.4 ± 7.9     6.1 ± 7.1
+GLM γ CV rebal              100.0   99.5     99.8   -2.19 ± 1.35    0.995    11.3 ± 4.2     0.0 ± 0.0
+GLM γ CV × unsplit          100.0   98.6     99.0   -2.95 ± 1.25    1.004    18.3 ± 7.4     7.0 ± 4.8
+GLM γ CV × split             99.9   96.3     98.4   -3.53 ± 1.66    0.975    18.9 ± 8.0     7.6 ± 7.4
+GLM z per coef rebal        100.1   98.8    103.3    1.38 ± 1.38    0.995     6.7 ± 7.1    -4.6 ± 5.4
+GLM z per coef × unsplit    100.1   98.2    102.8    0.81 ± 1.56    1.005     8.1 ± 7.7    -3.2 ± 5.9
+GLM z per coef × split      100.0   95.9    101.7   -0.29 ± 1.71    0.969    12.3 ± 7.4     1.0 ± 6.1
+
+predicted / actual by quintile of the method's prediction (coverage-weighted; Q1 = lowest):
+  pool                    0.46 / 0.78 / 1.09 / 1.87 / 2.20
+  BS split (no GLM)       0.72 / 0.69 / 2.13 / 1.05 / 0.99
+  GLM rebal               0.58 / 0.48 / 1.38 / 0.75 / 2.82
+  GLM γ sandwich rebal    0.67 / 0.52 / 1.05 / 0.94 / 2.29
+  GLM γ model rebal       0.72 / 0.66 / 0.91 / 1.08 / 1.96
+  GLM γ CV rebal          0.47 / 1.31 / 0.75 / 1.37 / 1.84
+  GLM z per coef rebal    0.64 / 0.49 / 0.88 / 1.24 / 2.24
+  GLM γ CV × split        0.92 / 0.59 / 1.26 / 0.99 / 1.32
+
+item 5, shared year shocks in the GLM residuals (relativity units; 759 entities with a county, from their claims):
+  total       all             1 groups: c = 0.112 ± 0.13 (jackknife over years); noise s/ṽ at the 90% entity 36.5, so ρ ≈ 0.0031 there
+  total       entity type     6 groups: c = 0.205 ± 0.29 (jackknife over years); noise s/ṽ at the 90% entity 36.5, so ρ ≈ 0.0056 there
+  total       county        113 groups: c = 4.96 ± 4.6 (jackknife over years); noise s/ṽ at the 90% entity 36.5, so ρ ≈ 0.14 there
+  capped 25k  all             1 groups: c = 0.0127 ± 0.011 (jackknife over years); noise s/ṽ at the 90% entity 3.07, so ρ ≈ 0.0041 there
+  capped 25k  entity type     6 groups: c = 0.0217 ± 0.016 (jackknife over years); noise s/ṽ at the 90% entity 3.07, so ρ ≈ 0.0071 there
+  capped 25k  county        113 groups: c = 0.0300 ± 0.024 (jackknife over years); noise s/ṽ at the 90% entity 3.07, so ρ ≈ 0.0098 there

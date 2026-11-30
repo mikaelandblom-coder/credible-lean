@@ -140,6 +140,10 @@ function foldPreds(train, h, report = false) {
   return { P, g, g0, g1, C, lossTr, premTr };
 }
 
+// Reused by lgpif-glm-shrink.js (S98): GLM fitting, relativity blends, Gini; the report below runs only as a script.
+module.exports = { D, X, prem, pp, FEAT, ALL, NONCC, irls, fitGLM, glmRows, muOf, credOnGLM, gini, solve };
+if (require.main !== module) return; // CommonJS: a top-level return ends the module when required
+
 // ---- full-data fit: GLM and the relativities' moments
 const ALLY = [0, 1, 2, 3, 4];
 {
