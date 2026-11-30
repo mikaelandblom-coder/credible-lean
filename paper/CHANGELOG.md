@@ -12,6 +12,9 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Several quantities per cohort: new paragraph "Fitted layer moments": the layer moments are estimated without bias with one volume per cell (Finding 59); fitting them costs the matrix blend a price split does not pay for one layer's premium (Finding 61); on the Wisconsin data the matrix blend still wins for layers and ties with split for size bands (S104). New watch-out: with fitted moments the matrix blend's guarantee is gone.
+- The Wisconsin property fund: the layer bullet now says the matrix blend beats split by 14% of the floor in an entity bootstrap (S104), replacing "adds nothing here".
+- Choosing the cohorts: held-out years rarely decide between two good fits (Finding 60, S103).
 - App pointers: the app now shows one world at a time with the panels World, Fits, Data, Accuracy, Decide and How it's computed; the paper's app links use these names.
 - Recipe, "Don't fit more covariances than the data carry": the 1/(JT − 1) price of a pooled correlation holds for equal volumes; a volume spread raises it (Finding 58), the clip at 0 removes it.
 - Recipe and decision table, "No sign of correlation": the recommended fit (one correlation, variances by credibility) no longer loses to Bühlmann–Straub at ρ = 0; the earlier gap was the old variance blend (S101).
