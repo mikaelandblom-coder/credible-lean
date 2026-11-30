@@ -178,7 +178,8 @@ and the blueprint; the others point to it. Don't restate across them.
 - **App** (`app/`, plan in `studies/PLAN.md`): an interactive app for
   practitioners showing the ideas at work, world model against fitted model
   (the fit never sees the true parameters). `engine.js`, Node tests
-  `engine.test.js`, page `index.html`, published at `/app/`.
+  `*.test.js` (one file per topic, run in parallel; shared helpers in
+  `test-util.js`), page `index.html`, published at `/app/`.
 - **Handbook** (`handbook/handbook.tex`, outline `handbook/outline.md`): every
   formula useful for credibility, own numbering, at most two lines of "use it" /
   "watch out" (some "why"), no proofs, each linked with `\lean{}`, each section

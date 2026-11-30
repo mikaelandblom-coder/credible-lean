@@ -104,7 +104,7 @@ Blueprint and checks (needs graphviz and a TeX install with xelatex):
     python3 scripts/blueprint_check.py
     lake env lean --run scripts/CheckDecls.lean blueprint/lean_decls
 
-App tests: `node --test app/engine.test.js`.
+App tests: `node --test app/*.test.js`.
 
 CI (`.github/workflows/blueprint.yml`) builds the blueprint, handbook and
 paper, tests the app, and deploys all four to GitHub Pages on every push to

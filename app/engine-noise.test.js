@@ -1,0 +1,194 @@
+// app/engine.js: the noise shape (third and fourth cumulants), skew bias, Lomax claims (Findings 35, 47).
+// Part of the engine's tests (see engine.test.js). Run: node --test app/engine-noise.test.js
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+const { close, sum } = require('./test-util.js');
+
+test('Noise shape: κ̂ⱼ unbiased for the third cumulant (any distribution, q = 3/2), 0 under normal noise; cross-fitted variance power ≈ 0 where the same-years slope is biased up', () => {
+  for (const [params, n] of [[{}, 2000], [{ T: 4, noiseShape: 1 }, 2000], [{ rho: 0.6 }, 1500], [{ normal: true }, 1500]]) {
+    const world = E.makeWorld(params), r = E.rng(7), p = world.params;
+    const a = Math.sqrt(p.rho), b = Math.sqrt(1 - p.rho), g = p.normal ? 0 : (a ** 3 + b ** 3) * 2 / Math.sqrt(p.noiseShape);
+    const k = [], pw = [], ps = [];
+    for (let i = 0; i < n; i++) {
+      const D = E.noiseDiagnostics(E.draw(world, r).data);
+      k.push(D.regions[0].kappa / world.truth.sigmaj2[0] ** 1.5);
+      if (D.power) pw.push(D.power.b);
+      if (D.powerSame) ps.push(D.powerSame.b);
+    }
+    const m = sum(k) / n, se = Math.sqrt(sum(k.map((v) => (v - m) ** 2)) / (n - 1) / n);
+    assert.ok(Math.abs(m - g) < 4 * se, `${JSON.stringify(params)}: κ̂/σ³ ${m} ± ${se} vs ${g}`);
+    assert.ok(pw.length > 0.95 * n, `power defined in ${pw.length} of ${n} draws (needs every μ̂ > 0)`);
+    const np = pw.length, mp = sum(pw) / np, sp = Math.sqrt(sum(pw.map((v) => (v - mp) ** 2)) / (np - 1) / np);
+    assert.ok(Math.abs(mp) < 0.15 && Math.abs(mp) < 6 * sp + 0.05, `power ${mp} ± ${sp}`);
+    if (!p.normal && p.rho === 0) assert.ok(sum(ps) / ps.length > 1, `same-years slope biased up: ${sum(ps) / ps.length}`);
+  }
+});
+test('Lomax claims world: moments of the claim (recursion E Yⁿ⁺¹/E Yⁿ = (n+1)/(α−n−1)), the claim rate keeps mean μ and variance σⱼ²', () => {
+  for (const a of [2.5, 3.5, 6]) {
+    const M = E.lomaxMoments(a);
+    close(M.m2 / M.m1, 2 / (a - 2), 1e-12, 'm2/m1');
+    if (a > 3) close(M.m3 / M.m2, 3 / (a - 3), 1e-12, 'm3/m2'); else assert.equal(M.m3, Infinity);
+    if (a > 4) close(M.m4 / M.m3, 4 / (a - 4), 1e-12, 'm4/m3'); else assert.equal(M.m4, Infinity);
+    const world = E.makeWorld({ lomax: a, noiseSpread: 1 });
+    for (let j = 0; j < world.J; j++) {
+      const lam = E.claimRate(world, j), sc = world.truth.sigmaj2[j] * M.m1 / (world.truth.mu * M.m2);
+      close(lam * sc * M.m1, world.truth.mu, 1e-12, 'mean per vehicle-year');
+      close(lam * sc * sc * M.m2, world.truth.sigmaj2[j], 1e-12, 'variance per vehicle-year');
+    }
+  }
+  const w = E.makeWorld({ lomax: 3 });
+  assert.ok(Math.abs(E.claimRate(w, 0) - 0.111) < 0.001, 'σ = 6, α = 3: about 0.11 claims per vehicle-year');
+});
+test('Lomax claim noise has mean 0, variance 1 and the compound Poisson skewness, exactly drawn (n ≤ 200) and split (n > 200)', () => {
+  const a = 8, M = E.lomaxMoments(a), r = E.rng(21);
+  for (const [n, N] of [[20, 60000], [150, 30000], [2000, 30000]]) {
+    let s = 0, ss = 0, s3 = 0;
+    for (let k = 0; k < N; k++) { const x = E.claimNoise(r, n, a); s += x; ss += x * x; s3 += x * x * x; }
+    const m = s / N, v = ss / N - m * m, g = (s3 / N - 3 * m * v - m ** 3) / v ** 1.5;
+    const skew = M.m3 / (Math.sqrt(n) * M.m2 ** 1.5);
+    assert.ok(Math.abs(m) < 4 / Math.sqrt(N), `n = ${n}: mean ${m}`);
+    assert.ok(Math.abs(v - 1) < 0.04, `n = ${n}: variance ${v}`);
+    assert.ok(Math.abs(g - skew) < 0.25 * skew + 0.05, `n = ${n}: skewness ${g} vs ${skew}`);
+  }
+});
+test('Lomax claims world: the floor MSE is unchanged (only two moments enter), and heavy tails (α = 3) run through every fit', () => {
+  const world = E.makeWorld({ lomax: 6, rho: 0.5 }), fl = E.floorBlend(world), tau2 = world.truth.tau2;
+  const wt = world.w.map(sum), wall = sum(wt);
+  const exact = sum(wt.map((x, j) => x * E.blendMSE(fl.K, tau2, fl.b, fl.s2, j, fl.z[j]))) / wall;
+  const sim = E.simulate(world, [], 8000, 4).floor;
+  assert.ok(Math.abs(sim.mse - exact) < 4 * sim.se, `${sim.mse} ± ${sim.se} vs ${exact}`);
+  for (const p of [{ lomax: 3 }, { lomax: 2.2, rho: 0.5, ordered: true, spread: 2, volume: 5000 }]) {
+    const res = E.simulate(E.makeWorld(p), ['bs', 'vc', 'blup'], 30, 9);
+    for (const [id, x] of Object.entries(res)) if (x && typeof x.mse === 'number') assert.ok(Number.isFinite(x.mse), `${JSON.stringify(p)} ${id}: ${x.mse}`);
+  }
+});
+test('Noise shape: the skew channel cov(σ̂ⱼ², μ̂ⱼ) = Σₛ aₛkₛ Σₜ cₜ(δₜₛ − aₛ)² (Cumulants.covariance_resVar_mean) against Monte Carlo; 0 for normal noise', () => {
+  const world = E.makeWorld({}), j = 2, s2 = world.truth.sigmaj2[j], k = Math.pow(s2, 1.5) * 2 / Math.sqrt(world.params.noiseShape);
+  const pred = E.skewLink(world.w[j], k, 1.5, s2, 1).cov, r = E.rng(17), N = 20000;
+  let sx = 0, sy = 0, sxy = 0;
+  for (let n = 0; n < N; n++) {
+    const d = E.draw(world, r).data, w = d.w[j], x = d.X[j], ws = sum(w), mu = sum(x.map((v, t) => w[t] * v)) / ws;
+    const v = sum(x.map((y, t) => w[t] * (y - mu) ** 2)) / (x.length - 1);
+    sx += v; sy += mu; sxy += v * mu;
+  }
+  const mc = sxy / N - sx * sy / N / N;
+  assert.ok(Math.abs(mc / pred - 1) < 0.1, `MC ${mc} vs ${pred}`);
+  const D = E.noiseDiagnostics(E.draw(E.makeWorld({ normal: true }), r).data);
+  assert.ok(Number.isFinite(D.link) && Number.isFinite(D.powerSkewBias));
+});
+test('Finding 35: the first-order skew bias (skewBias) predicts the plug-in under-pricing of corrBS; 0 for the pooled BLUP', () => {
+  const world = E.makeWorld({ T: 6 }), r = E.rng(23), wt = world.w.map(sum), wall = sum(wt);
+  let sim = 0, pred = 0, pool = 0;
+  const N = 300;
+  for (let n = 0; n < N; n++) {
+    const { data } = E.draw(world, r), f = E.fitVC(data), g = E.fitBS(data);
+    sim += sum(f.rates.map((x, j) => wt[j] * (x - g.rates[j]))) / wall;   // BS is balanced: portfolio bias 0
+    pred += E.skewBias('vc', data).portfolio;
+    pool += E.skewBias('blupPool', data).portfolio;
+  }
+  sim /= N; pred /= N;
+  assert.ok(sim < 0 && pred < 0 && Math.abs(pred / sim - 1) < 0.5, `predicted ${pred} vs simulated ${sim}`);
+  assert.ok(Math.abs(pool / N) < 0.2 * Math.abs(sim), `pooled σ̂²: small on average, ${pool / N}`);
+});
+test('Finding 35, ρ̂ channel: the pooled cross-region third moment γ̂ (crossSkew) is ≈ 0 without a shared shock and tends to ρ^(3/2)·skew(η) with many years; vcEstimate’s perturb hook moves one statistic', () => {
+  const r = E.rng(29);
+  let g0 = 0;
+  const w0 = E.makeWorld({ rho: 0 });
+  for (let n = 0; n < 200; n++) g0 += E.crossSkew(E.draw(w0, r).data);
+  assert.ok(Math.abs(g0 / 200) < 0.03, `γ̂ at ρ = 0: ${g0 / 200}`);
+  const w6 = E.makeWorld({ rho: 0.6, T: 100, growth: 0 });
+  let g6 = 0;
+  for (let n = 0; n < 100; n++) g6 += E.crossSkew(E.draw(w6, r).data);
+  close(g6 / 100, Math.pow(0.6, 1.5) * Math.SQRT2, 0.1, 'γ̂ at ρ = 0.6, T = 100');
+  const d = E.draw(E.makeWorld({ rho: 0.6 }), r).data, a = E.vcEstimate(d), b = E.vcEstimate(d, { perturb: { own: [2, 1.1] } }), c = E.vcEstimate(d, { perturb: { q: 0.01 } });
+  close(b.own[2], 1.1 * a.own[2], 1e-12, 'own scaled'); close(b.own[3], a.own[3], 1e-12, 'others kept');
+  close(c.rhoRaw, a.rhoRaw + 0.01, 1e-9, 'ρ̂ shifted'); close(c.own[0], a.own[0], 1e-12, 'variances kept');
+});
+test('law (a) exact form (Cumulants.bsPrice_of_balanced_cumulants): κ = 0 gives bsPrice_of_balanced, below the old bound; kurtosis terms as in Lean', () => {
+  for (const [J, T] of [[2, 2], [8, 10], [30, 4]]) for (const z of [0.3, 0.6, 0.9]) {
+    const exact0 = (2 / J) * (1 + (J - 1) / (J * (T - 1))) * (1 - z) / z;
+    assert.ok(Math.abs(E.bsPriceLaw(z, J, T, 0, 0) - exact0) < 1e-12, 'bsPrice_of_balanced');
+    assert.ok(E.bsPriceLaw(z, J, T, 0, 0) <= (2 / J) * T / (T - 1) * (1 - z) / z + 1e-12, 'bsPrice_le_of_balanced');
+    // Lean's bracket: κL/(J s²) + κN/σ⁴ · z²/(JT), s = τ² + σ²/(wT); here τ² = 1, σ²/(wT) = 1/z − 1.
+    const tau2 = 1, s = tau2 / z, gL = 1.7, gN = 2.3, kL = gL * tau2 * tau2;
+    const lean = (1 - 1 / J) * (1 - z) / z * (2 / (J * (T - 1)) + 2 / (J - 1) + kL / (J * s * s) + gN * z * z / (J * T));
+    assert.ok(Math.abs(E.bsPriceLaw(z, J, T, gL, gN) - lean) < 1e-12, 'kurtosis terms');
+  }
+});
+test('noise shape: pooled √w-scaled residuals recover the noise excess kurtosis (gamma shape k: 6/k), ≈ 0 when normal; skewness reads low', () => {
+  const avg = (params, n) => {
+    const w = E.makeWorld(params), r = E.rng(17); let sk = 0, ku = 0, m = 0;
+    for (let k = 0; k < n; k++) { const s = E.noiseShape(E.draw(w, r).data); if (s) { sk += s.skew; ku += s.kurt; m++; } }
+    return { skew: sk / m, kurt: ku / m };
+  };
+  const nrm = avg({ normal: true }, 300), gam = avg({ noiseShape: 2 }, 1000);
+  assert.ok(Math.abs(nrm.kurt) < 0.25 && Math.abs(nrm.skew) < 0.1, `normal: ${JSON.stringify(nrm)}`);
+  assert.ok(Math.abs(gam.kurt - 3) < 0.5, `gamma(2) kurtosis 3 (one draw's SD ≈ 4.5, mean ≈ 2.8): ${gam.kurt}`);
+  assert.ok(gam.skew > 0.9 && gam.skew < Math.SQRT2, `gamma(2) skewness √2, read low: ${gam.skew}`);
+  const s = E.noiseShape(E.draw(E.makeWorld({}), E.rng(1)).data);
+  assert.ok(Math.abs(s.skewSE - Math.sqrt(6 / s.N)) < 1e-12 && Math.abs(s.kurtSE - Math.sqrt(24 / s.N)) < 1e-12 && s.N === 80);
+});
+test('shrinking noise shape (params.shrink): skewness ∝ 1/√w, excess kurtosis ∝ 1/w; the noise turns normal with volume', () => {
+  const avg = (volume) => {
+    const w = E.makeWorld({ shrink: true, volume }), r = E.rng(7); let sk = 0, ku = 0;
+    for (let k = 0; k < 600; k++) { const s = E.noiseShape(E.draw(w, r).data); sk += s.skew; ku += s.kurt; }
+    return { skew: sk / 600, kurt: ku / 600 };
+  };
+  const a = avg(5000), b = avg(50000);
+  assert.ok(b.kurt < a.kurt / 3 && b.kurt < 0.25, `kurtosis falls ~1/w: ${a.kurt} → ${b.kurt}`);
+  assert.ok(b.skew < a.skew / 2 && b.skew < 0.25, `skewness falls ~1/√w: ${a.skew} → ${b.skew}`);
+  const world = E.makeWorld({ volume: 50000 }), r = E.rng(7);
+  let ku = 0; for (let k = 0; k < 300; k++) ku += E.noiseShape(E.draw(world, r).data).kurt;
+  assert.ok(ku / 300 > 2, `without shrink the shape stays (kurtosis 3): ${ku / 300}`);
+});
+test('Cumulant-layer check (noiseDiagnostics.tweedieSkew): with gamma cells of variance φμ²/w (V = μ², p = 2) the implied skewness p·σ/(μ√w) matches ĝ', () => {
+  const r = E.rng(41), J = 20, T = 10, w = 50, phi = 1;
+  let g = 0, gt = 0, n = 0;
+  for (let s = 0; s < 40; s++) {
+    const mu = Array.from({ length: J }, (_, j) => 0.4 * Math.exp(1.6 * j / (J - 1)));
+    const data = { w: mu.map(() => Array(T).fill(w)), X: mu.map((m) => Array.from({ length: T }, () => m + m * Math.sqrt(phi / w) * r.unit(w / phi))) };
+    const D = E.noiseDiagnostics(data);
+    if (D.tweedieSkew == null) continue;
+    g += D.skew; gt += D.tweedieSkew; n++;
+  }
+  g /= n; gt /= n;
+  // pooled as ĝ (mean κ over (mean σ²)^(3/2)), with κⱼ = 2σⱼ⁴/(μⱼ√w) = 2μⱼ³φ²/√w and σⱼ² = φμⱼ²
+  const mu = Array.from({ length: J }, (_, j) => 0.4 * Math.exp(1.6 * j / (J - 1)));
+  const want = 2 * phi ** 2 * sum(mu.map((m) => m ** 3)) / J / Math.sqrt(w) / Math.pow(phi * sum(mu.map((m) => m * m)) / J, 1.5);
+  assert.ok(n > 30, `power defined in ${n} draws`);
+  assert.ok(Math.abs(gt / want - 1) < 0.25, `implied ${gt} vs ${want}`);
+  assert.ok(Math.abs(gt / g - 1) < 0.35, `implied ${gt} vs ĝ ${g}`);
+});
+test('Cross term of the BS plug-in (Cumulants.crossTerm_bs_of_cumulants): equal volumes give the balanced closed form −2(1 − 1/J)z(1 − z)(γL + γN/T)/J·(1 − z)τ²', () => {
+  for (const [J, T, wv, s2, t2] of [[8, 10, 50, 36, 0.01], [4, 3, 7, 2, 0.3], [20, 5, 500, 36, 0.002]]) {
+    const w = Array.from({ length: J }, () => Array(T).fill(wv)), z = t2 / (t2 + s2 / (wv * T));
+    for (let j = 0; j < J; j += 3) {
+      const c = E.crossTermBS(w, s2, t2, j), base = -2 * (1 - 1 / J) * z * (1 - z) / J * (1 - z) * t2;
+      close(c.level * t2 * t2, base, 1e-9, 'level part, γL = 1');
+      close(c.noise * s2 * s2, base / T, 1e-9, 'noise part, γN = 1');
+    }
+  }
+  // Finding 39: unequal volumes where the noise part is positive (one region's volume in one year)
+  const w = [[1000, 1, 1, 1], [50, 50, 50, 50], [50, 50, 50, 50], [50, 50, 50, 50]];
+  assert.ok(E.crossTermBS(w, 36, 0.01, 0).noise > 0, 'noise part > 0 for the concentrated region');
+});
+test('Finding 47 (VcW.integral_vcWCorr_equal, integral_vcWCorr): the corrected Wⱼ coefficients; equal volumes give (T−1)³/(T(T−2)(T−3)) and −2/(T(T−3)); Monte Carlo E[λW + μσ̂⁴] ≈ Var σ̂² with unequal volumes and gamma noise', () => {
+  for (const T of [4, 5, 10]) {
+    const c = E.vcWCoef(Array(T).fill(300));
+    assert.ok(Math.abs(c.lam - (T - 1) ** 3 / (T * (T - 2) * (T - 3))) < 1e-9 && Math.abs(c.mu + 2 / (T * (T - 3))) < 1e-9, `T = ${T}: ${c.lam}, ${c.mu}`);
+  }
+  const c3 = E.vcWCoef([300, 300, 300]);
+  assert.ok(Math.abs(c3.lam - 2) < 1e-9 && c3.mu === 0, 'T = 3: normal part only, λ = (T−1)/(T−2)');
+  const w = [200, 800, 400, 1500, 300, 600], T = w.length, ws = w.reduce((a, b) => a + b), { lam, mu } = E.vcWCoef(w), r = E.rng(5);
+  let sW = 0, s1 = 0, s2 = 0;
+  const N = 40000;
+  for (let n = 0; n < N; n++) {
+    const X = w.map((x) => Math.sqrt(36 / x) * r.skewed(2)), m = X.reduce((z, x, t) => z + w[t] * x, 0) / ws;
+    const u = X.map((x, t) => w[t] * (x - m) ** 2 * T / (T - 1)), s = u.reduce((a, b) => a + b) / T;
+    sW += lam * u.reduce((z, x) => z + (x - s) ** 2, 0) / (T * (T - 1)) + mu * s * s; s1 += s; s2 += s * s;
+  }
+  const v = s2 / N - (s1 / N) ** 2;
+  assert.ok(Math.abs(sW / N / v - 1) < 0.06, `E W̃ / Var σ̂² = ${sW / N / v}`);
+});
