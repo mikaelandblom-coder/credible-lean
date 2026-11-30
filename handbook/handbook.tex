@@ -1785,8 +1785,11 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   \lean{Credibility.LayerMoments.covariance_csum}
   \lean{Credibility.LayerMoments.covariance_csum_disjoint}
   \lean{Credibility.LayerMoments.bestZ_bands_of_equidispersed}
+  With a claim stream per band (counts dependent in any way, sizes independent): $\operatorname{cov} = \operatorname{cov}(N_a, N_b)\,E g_a\,E g_b$.
+  \lean{Credibility.LayerMoments.covariance_csum_streams}
+  \lean{Credibility.Layers.bestZ_diagonal}
 \end{result}
-\use Blend per size band (frequency, mean size) when counts are near Poisson; layers always covary.
+\use Blend per size band when band counts are uncorrelated within a cohort (check it); layers always covary.
 \begin{caveat}
   Overdispersed counts correlate the bands by $(\operatorname{Var}N - E N)E g E h$ (Finding 53).
 \end{caveat}
@@ -2054,6 +2057,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Layers.unsplit_lt_split_example}
   \item[{53. Size bands of a cell are uncorrelated iff the count is equidispersed; layer slices never are.}] $\operatorname{cov} = E N\,E[gh] + (\operatorname{Var}N - E N)E g\,E h$ (Result~\ref{res:bandCov}), so separate blending fits size bands, not layers.
   \lean{Credibility.LayerMoments.covariance_csum_disjoint}
+  \item[{54. Only shocks shared by the bands correlate them.}] With a claim stream per band, $\operatorname{cov} = \operatorname{cov}(N_a, N_b)E g_aE g_b$; overdispersion within a band does not matter (Wisconsin: counts 2--3$\times$ Poisson, band correlation $0.02$).
+  \lean{Credibility.LayerMoments.covariance_csum_streams}
 \end{description}
 
 \end{document}

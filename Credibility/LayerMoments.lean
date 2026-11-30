@@ -24,7 +24,11 @@ total is the random sum `Σ_{i < N} g(Yᵢ)` (`csum`). Only moments enter: `E g(
 * `bandCov_eq_diagonal`, `bestZ_bands_of_equidispersed`: for size bands with an equidispersed
   count the noise matrix of a cell's band totals is diagonal, `E N · E[g_a²]`, so with
   uncorrelated band levels the best matrix blend of the bands (`Layers.layerMoments`) is the
-  separate one, `Z* = diag(λ_a/(λ_a + E N · E[g_a²]))`.
+  separate one, `Z* = diag(λ_a/(λ_a + E N · E[g_a²]))` (`Layers.bestZ_diagonal`);
+* `covariance_csum_streams` (Finding 54): with a claim stream per band (counts dependent in any
+  way, independent of the sizes), `cov = cov(N₁, N₂) · E g · E h`. So band noise is uncorrelated
+  iff the band *counts* are, whatever each band's own dispersion: only shocks shared by the bands
+  correlate them (Lindskog & McNeil 2003's common shocks are the case `cov(N₁, N₂) > 0`).
 
 The identity is classical compound-sum algebra (e.g. Klugman, Panjer & Willmot, *Loss Models*,
 for `g = h`); its use to decide when layered pieces can be blended separately is new here.
@@ -290,16 +294,115 @@ theorem bestZ_bands_of_equidispersed {M : ℕ} (hNM : ∀ ω, N ω ≤ M) (G : B
     (Layers.layerMoments (Matrix.diagonal lam) (bandCov N Y (P := P) G)).bestZ
       = Matrix.diagonal fun a => lam a / (lam a + (∫ ω, (N ω : ℝ) ∂P) * m2 a) := by
   rw [bandCov_eq_diagonal N Y hind hmeas hNM G hG hdisj hGi hG2 hm hm2 hequi]
-  set c := ∫ ω, (N ω : ℝ) ∂P
-  have hinv : (Matrix.diagonal fun a => lam a + c * m2 a)⁻¹
-      = Matrix.diagonal fun a => (lam a + c * m2 a)⁻¹ := by
-    refine Matrix.inv_eq_left_inv ?_
-    rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
-    congr 1; funext a; exact inv_mul_cancel₀ (hpos a)
-  simp only [VecBlendMoments.bestZ, VecBlendMoments.cross, VecBlendMoments.gap,
-    Layers.layerMoments, sub_zero, zero_add, add_zero, Matrix.transpose_zero, Matrix.diagonal_transpose,
-    Matrix.diagonal_add]
-  rw [hinv, Matrix.diagonal_mul_diagonal]
-  rfl
+  exact Layers.bestZ_diagonal lam _ hpos
+
+/-! ### Separate claim streams per band: only shared shocks correlate the bands -/
+
+omit [IsProbabilityMeasure P] in
+/-- For two claim streams with counts `(N₁, N₂)` (dependent in any way) independent of the sizes
+`(Y₁ᵢ, Y₂ₖ)`, and the sizes of each other: `E[1{i<N₁}1{k<N₂} g(Y₁ᵢ)h(Y₂ₖ)] = E[1{i<N₁}1{k<N₂}] · E g(Y₁ᵢ) · E h(Y₂ₖ)`. -/
+lemma integral_ind_mul_streams (N₁ N₂ : Ω → ℕ) (Y₁ Y₂ : ℕ → Ω → ℝ) (i k : ℕ)
+    (hN₁ : Measurable fun ω => (N₁ ω : ℝ)) (hN₂ : Measurable fun ω => (N₂ ω : ℝ))
+    (hY₁ : Measurable (Y₁ i)) (hY₂ : Measurable (Y₂ k))
+    (hc : IndepFun (fun ω => ((N₁ ω : ℝ), (N₂ ω : ℝ))) (fun ω => (Y₁ i ω, Y₂ k ω)) P)
+    (hy : IndepFun (Y₁ i) (Y₂ k) P) (hg : Measurable g) (hh : Measurable h) :
+    ∫ ω, ind N₁ i ω * ind N₂ k ω * (g (Y₁ i ω) * h (Y₂ k ω)) ∂P
+      = (∫ ω, ind N₁ i ω * ind N₂ k ω ∂P) * ((∫ ω, g (Y₁ i ω) ∂P) * ∫ ω, h (Y₂ k ω) ∂P) := by
+  have hφ : Measurable fun x : ℝ × ℝ =>
+      (if (i : ℝ) < x.1 then (1 : ℝ) else 0) * (if (k : ℝ) < x.2 then (1 : ℝ) else 0) :=
+    ((measurable_step i).comp measurable_fst).mul ((measurable_step k).comp measurable_snd)
+  have hψ : Measurable fun y : ℝ × ℝ => g y.1 * h y.2 :=
+    (hg.comp measurable_fst).mul (hh.comp measurable_snd)
+  have H := (hc.comp hφ hψ).integral_fun_mul_eq_mul_integral
+    (hφ.comp (hN₁.prodMk hN₂)).aestronglyMeasurable (hψ.comp (hY₁.prodMk hY₂)).aestronglyMeasurable
+  have H2 := (hy.comp hg hh).integral_fun_mul_eq_mul_integral (hg.comp hY₁).aestronglyMeasurable
+    (hh.comp hY₂).aestronglyMeasurable
+  simp only [Function.comp] at H H2
+  have e : ∀ (M : Ω → ℕ) (j : ℕ) ω, ind M j ω = if (j : ℝ) < (M ω : ℝ) then 1 else 0 := fun M j ω => by
+    simp [ind, Nat.cast_lt]
+  simp only [e]
+  rw [H, H2]
+
+omit [IsProbabilityMeasure P] in
+lemma measurable_ind' (M : Ω → ℕ) (hM : Measurable fun ω => (M ω : ℝ)) (i : ℕ) :
+    Measurable (ind M i) := by
+  have : ind M i = (fun x : ℝ => if (i : ℝ) < x then (1 : ℝ) else 0) ∘ fun ω => (M ω : ℝ) := by
+    funext ω; simp [ind, Nat.cast_lt]
+  rw [this]; exact (measurable_step i).comp hM
+
+/-- **Two claim streams: the bands' covariance is the counts' covariance** (Finding 54). Counts
+`N₁, N₂ ≤ M` dependent in any way, independent of the sizes, sizes independent across streams:
+`cov(Σ_{i<N₁} g(Y₁ᵢ), Σ_{k<N₂} h(Y₂ₖ)) = cov(N₁, N₂) · E g · E h`. Each stream may be overdispersed;
+only a shock shared by the two counts correlates them. -/
+theorem covariance_csum_streams {M : ℕ} (N₁ N₂ : Ω → ℕ) (Y₁ Y₂ : ℕ → Ω → ℝ)
+    (hNM₁ : ∀ ω, N₁ ω ≤ M) (hNM₂ : ∀ ω, N₂ ω ≤ M)
+    (hN₁ : Measurable fun ω => (N₁ ω : ℝ)) (hN₂ : Measurable fun ω => (N₂ ω : ℝ))
+    (hY₁ : ∀ i, Measurable (Y₁ i)) (hY₂ : ∀ k, Measurable (Y₂ k))
+    (hc : ∀ i k, IndepFun (fun ω => ((N₁ ω : ℝ), (N₂ ω : ℝ))) (fun ω => (Y₁ i ω, Y₂ k ω)) P)
+    (hy : ∀ i k, IndepFun (Y₁ i) (Y₂ k) P) (hg : Measurable g) (hh : Measurable h)
+    (hgi : ∀ i, Integrable (fun ω => g (Y₁ i ω)) P) (hhi : ∀ k, Integrable (fun ω => h (Y₂ k ω)) P)
+    {mg mh : ℝ} (hmg : ∀ i, ∫ ω, g (Y₁ i ω) ∂P = mg) (hmh : ∀ k, ∫ ω, h (Y₂ k ω) ∂P = mh) :
+    ∫ ω, csum N₁ Y₁ g ω * csum N₂ Y₂ h ω ∂P - (∫ ω, csum N₁ Y₁ g ω ∂P) * ∫ ω, csum N₂ Y₂ h ω ∂P
+      = ((∫ ω, (N₁ ω : ℝ) * (N₂ ω : ℝ) ∂P) - (∫ ω, (N₁ ω : ℝ) ∂P) * ∫ ω, (N₂ ω : ℝ) ∂P)
+        * (mg * mh) := by
+  have hm₁ := measurable_ind' N₁ hN₁
+  have hm₂ := measurable_ind' N₂ hN₂
+  have hI : ∀ (Mc : Ω → ℕ) (hMc : Measurable fun ω => (Mc ω : ℝ)) j, Integrable (ind Mc j) P :=
+    fun Mc hMc j => Integrable.of_bound (measurable_ind' Mc hMc j).aestronglyMeasurable 1
+      (Filter.Eventually.of_forall (norm_ind_le Mc j))
+  -- Wald for each stream, from the pairwise hypotheses
+  have wald : ∀ (Mc : Ω → ℕ) (Yc : ℕ → Ω → ℝ) (f : ℝ → ℝ) (m : ℝ), (∀ ω, Mc ω ≤ M) →
+      (hMc : Measurable fun ω => (Mc ω : ℝ)) → (∀ i, Measurable (Yc i)) → Measurable f →
+      (∀ i, IndepFun (fun ω => (Mc ω : ℝ)) (Yc i) P) → (∀ i, Integrable (fun ω => f (Yc i ω)) P) →
+      (∀ i, ∫ ω, f (Yc i ω) ∂P = m) → ∫ ω, csum Mc Yc f ω ∂P = (∫ ω, (Mc ω : ℝ) ∂P) * m := by
+    intro Mc Yc f m hMb hMc hYc hf hind hfi hm
+    simp only [csum_eq Mc Yc f hMb]
+    rw [integral_finsetSum _ fun i _ => (hfi i).bdd_mul (measurable_ind' Mc hMc i).aestronglyMeasurable
+      (Filter.Eventually.of_forall (norm_ind_le Mc i))]
+    have hterm : ∀ i, ∫ ω, ind Mc i ω * f (Yc i ω) ∂P = (∫ ω, ind Mc i ω ∂P) * m := fun i => by
+      have e : ind Mc i = (fun x : ℝ => if (i : ℝ) < x then (1 : ℝ) else 0) ∘ fun ω => (Mc ω : ℝ) := by
+        funext ω; simp [ind, Nat.cast_lt]
+      have H := ((hind i).comp (measurable_step i) hf).integral_fun_mul_eq_mul_integral
+        ((measurable_step i).comp hMc).aestronglyMeasurable (hf.comp (hYc i)).aestronglyMeasurable
+      rw [e]; simp only [Function.comp] at H ⊢; rw [H, hm]
+    simp only [hterm, ← sum_mul]
+    rw [← integral_finsetSum _ fun i _ => hI Mc hMc i]
+    simp only [sum_ind Mc hMb]
+  have hind₁ : ∀ i, IndepFun (fun ω => (N₁ ω : ℝ)) (Y₁ i) P := fun i =>
+    (hc i 0).comp measurable_fst measurable_fst
+  have hind₂ : ∀ k, IndepFun (fun ω => (N₂ ω : ℝ)) (Y₂ k) P := fun k =>
+    (hc 0 k).comp measurable_snd measurable_snd
+  rw [wald N₁ Y₁ g mg hNM₁ hN₁ hY₁ hg hind₁ hgi hmg, wald N₂ Y₂ h mh hNM₂ hN₂ hY₂ hh hind₂ hhi hmh]
+  -- the cross moment
+  have hti : ∀ i k, Integrable (fun ω => ind N₁ i ω * ind N₂ k ω * (g (Y₁ i ω) * h (Y₂ k ω))) P := by
+    intro i k
+    have hm : AEStronglyMeasurable (fun ω => ind N₁ i ω * ind N₂ k ω) P :=
+      ((hm₁ i).mul (hm₂ k)).aestronglyMeasurable
+    have hbound : ∀ᵐ ω ∂P, ‖ind N₁ i ω * ind N₂ k ω‖ ≤ 1 := Filter.Eventually.of_forall fun ω => by
+      rw [norm_mul]; nlinarith [norm_ind_le N₁ i ω, norm_ind_le N₂ k ω, norm_nonneg (ind N₁ i ω),
+        norm_nonneg (ind N₂ k ω)]
+    exact (((hy i k).comp hg hh).integrable_mul (hgi i) (hhi k)).bdd_mul hm hbound
+  have hprod : ∀ ω, csum N₁ Y₁ g ω * csum N₂ Y₂ h ω
+      = ∑ i ∈ range M, ∑ k ∈ range M, ind N₁ i ω * ind N₂ k ω * (g (Y₁ i ω) * h (Y₂ k ω)) := by
+    intro ω; rw [csum_eq N₁ Y₁ g hNM₁, csum_eq N₂ Y₂ h hNM₂, sum_mul_sum]
+    exact sum_congr rfl fun i _ => sum_congr rfl fun k _ => by ring
+  have hik : ∀ i k, Integrable (fun ω => ind N₁ i ω * ind N₂ k ω) P := fun i k =>
+    (hI N₂ hN₂ k).bdd_mul (hm₁ i).aestronglyMeasurable (Filter.Eventually.of_forall (norm_ind_le N₁ i))
+  have hcross : ∫ ω, csum N₁ Y₁ g ω * csum N₂ Y₂ h ω ∂P
+      = (∫ ω, (N₁ ω : ℝ) * (N₂ ω : ℝ) ∂P) * (mg * mh) := by
+    simp only [hprod]
+    rw [integral_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hti i k]
+    simp only [fun i => integral_finsetSum (range M) fun k _ => hti i k]
+    simp only [fun i k => integral_ind_mul_streams N₁ N₂ Y₁ Y₂ i k hN₁ hN₂ (hY₁ i) (hY₂ k) (hc i k)
+      (hy i k) hg hh, hmg, hmh, ← sum_mul]
+    congr 1
+    rw [show (∑ i ∈ range M, ∑ k ∈ range M, ∫ ω, ind N₁ i ω * ind N₂ k ω ∂P)
+        = ∑ i ∈ range M, ∫ ω, ∑ k ∈ range M, ind N₁ i ω * ind N₂ k ω ∂P from
+        sum_congr rfl fun i _ => (integral_finsetSum _ fun k _ => hik i k).symm,
+      ← integral_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hik i k]
+    congr 1; funext ω
+    rw [← sum_ind N₁ hNM₁ ω, ← sum_ind N₂ hNM₂ ω, sum_mul_sum]
+  rw [hcross]
+  ring
 
 end Credibility.LayerMoments

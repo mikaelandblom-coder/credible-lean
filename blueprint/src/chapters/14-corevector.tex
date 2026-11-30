@@ -1099,6 +1099,17 @@ severity) are such predictors, and so is the matrix blend.
   Expand $Z(\Lambda + S)Z^{\mathsf T} - Z\Lambda - \Lambda^{\mathsf T}Z^{\mathsf T} + \Lambda$.
 \end{proof}
 
+\begin{theorem}[Uncorrelated components: split is best]\label{thm:layers_bestZ_diagonal}
+  \lean{Credibility.Layers.bestZ_diagonal}
+  \leanok
+  \uses{def:layerMoments}
+  With $\Lambda = \operatorname{diag}\lambda$ and $S = \operatorname{diag}s$, $Z^* = \operatorname{diag}(\lambda_\ell/(\lambda_\ell + s_\ell))$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $Z^* = \Lambda(\Lambda + S)^{-1}$ of diagonal matrices (Definition~\ref{def:layerMoments}).
+\end{proof}
+
 \begin{theorem}[Split and unsplit have no fixed order (Finding 52)]\label{thm:layers_examples}
   \lean{Credibility.Layers.split_lt_unsplit_example, Credibility.Layers.unsplit_lt_split_example}
   \leanok
@@ -1183,9 +1194,9 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:covariance_csum, cor:covariance_csum_disjoint}
+  \uses{thm:covariance_csum, cor:covariance_csum_disjoint, thm:layers_bestZ_diagonal}
   Theorem~\ref{thm:covariance_csum} on the diagonal, Corollary~\ref{cor:covariance_csum_disjoint} off it; then
-  $Z^* = \Lambda(\Lambda + S)^{-1}$ of diagonal matrices.
+  Theorem~\ref{thm:layers_bestZ_diagonal}.
 \end{proof}
 
 \begin{remark}[Finding 53: which pieces to blend apart]
@@ -1193,5 +1204,27 @@ severity) are such predictors, and so is the matrix blend.
   correlated in every world; size bands are uncorrelated exactly under equidispersion. So the pieces that
   may be blended separately (Theorem~\ref{thm:FreqSev_separate}'s condition) are per size band, frequency and
   mean size, not layers; an overdispersed count adds a rank-one cross-band term.
+\end{remark}
+
+\begin{theorem}[A claim stream per band (Finding 54)]\label{thm:covariance_csum_streams}
+  \lean{Credibility.LayerMoments.covariance_csum_streams, Credibility.LayerMoments.integral_ind_mul_streams,
+        Credibility.LayerMoments.measurable_ind'}
+  \leanok
+  \uses{def:csum}
+  Counts $N_1, N_2$ dependent in any way, independent of the sizes, sizes independent across the streams:
+  $\operatorname{cov}\bigl(\sum_{i<N_1}g(Y_{1i}), \sum_{k<N_2}h(Y_{2k})\bigr) = \operatorname{cov}(N_1, N_2)\,E g\,E h$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:csum_factor}
+  Wald for each stream; for the cross moment each pair $(i, k)$ factors into $E[\mathbf 1\{i<N_1\}\mathbf 1\{k<N_2\}]\,E g\,E h$,
+  and the indicators sum to $N_1N_2$.
+\end{proof}
+
+\begin{remark}[Finding 54: only shared shocks correlate bands]
+  Overdispersion within a band does not correlate bands; a shock shared by the bands' counts does. On the
+  Wisconsin data band counts are overdispersed 2--3$\times$ but their within-entity correlation is $0.02$
+  (S93), so the bands may be blended apart (Theorem~\ref{thm:layers_bestZ_diagonal}). Finding 53's single
+  stream is the shared case, $\operatorname{cov}(N_a, N_b) = (\operatorname{Var}N - E N)p_ap_b$.
 \end{remark}
 

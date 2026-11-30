@@ -125,6 +125,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
 - [ ] Finding 52 (2026-11-29): claim-size layers, a paragraph near frequency × severity: matrix blend over layers beats split and unsplit; no order between those (Robbin 2017); cite Result `res:layers`.
+- [ ] Finding 54 (2026-11-30): same paragraph: the check is the correlation of band counts within a cohort, not their dispersion (Lindskog & McNeil's common shocks are what breaks it).
 - [ ] Finding 53 (2026-11-30): with Finding 52's paragraph: blend per size band (frequency, mean size), not per layer; bands are uncorrelated iff counts are equidispersed (`res:bandCov`).
 - (Cleared 2026-11-29: Finding 51.)
 - (Cleared 2026-11-28: Findings 47, 48, balance with volumes varying by year, the app's default world, clipping a held-out ẑ.)

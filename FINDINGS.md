@@ -979,4 +979,16 @@ Gaps, extra hypotheses and new results found while formalizing.
    back a cross-band term, rank one in the band means. The identity is classical compound-sum algebra
    (Loss Models); its use for when layered pieces may be blended apart is new here.
 
+54. **With a claim stream per band, band noise is uncorrelated iff the band counts are: only shared shocks
+   correlate bands (new; proved: `LayerMoments.covariance_csum_streams`, `Layers.bestZ_diagonal`).** From S93:
+   on LGPIF the band counts are overdispersed 2–3× yet the bands' noise is uncorrelated (0.02), so Finding 53's
+   sufficient condition `Var N = E N` fails while its conclusion holds. Weaker condition: each band has its own
+   count `N_a` and sizes, the counts dependent in any way but independent of the sizes, sizes independent across
+   bands. Then `cov(Σ_{i<N₁} g(Y₁ᵢ), Σ_{k<N₂} h(Y₂ₖ)) = cov(N₁, N₂) · E g · E h`: overdispersion *within* a band
+   (storms, many small claims at once) does not correlate bands; a shock shared by the bands does (Lindskog &
+   McNeil 2003's common Poisson shocks). Finding 53's one stream with sizes split by band is the shared case,
+   `cov(N_a, N_b) = (Var N − E N)p_a p_b`. Practical check: the within-cohort correlation of band claim counts
+   (S93: 0.019 / −0.004 / −0.005). With uncorrelated noise and levels, the best blend is one Bühlmann `z` per band
+   (`bestZ_diagonal`).
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

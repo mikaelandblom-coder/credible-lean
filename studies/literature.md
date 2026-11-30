@@ -1841,3 +1841,9 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   to unsplit. Layer moments from claims (`ΣY_ℓY_m/Σw`, capped fourth moments) are distribution-free. Not yet
   checked: B&G ch. 5 (semi-linear credibility with truncation) and ch. 7 examples; Gillam (1989, 1992) on the
   NCCI split; Mashitz & Patrik (1990), Cockroft (2004), Marcus (2010).
+- *Lindskog & McNeil (2003), "Common Poisson shock models: applications to insurance and credit risk
+  modelling", ASTIN Bulletin 33(2), 209–238 (open copy at casact.org; abstract only).* Counts of several loss
+  types driven by shared Poisson shocks (dependent counts), optionally dependent severities. **For us**
+  (Finding 54): at the moment level only `cov(N_a, N_b)` between band counts correlates the bands' noise; their
+  common shocks are the case `cov > 0`, band-specific overdispersion is harmless.
+

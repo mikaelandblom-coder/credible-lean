@@ -1365,6 +1365,6 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (−2.30 ± 0.79); band f×s (frequency × mean size per band, rescaled, factor in the out file) MAE −1.18 ± 1.28,
     no gain. So the band coordinates of Finding 53 are as good as the layers here, and the extra frequency ×
     severity split adds nothing beyond a level correction. Target: the condition actually needed is
-    uncorrelated band noise; a weaker sufficient condition than `Var N = E N` (e.g. band-specific mixing) is
-    a candidate general statement.
+    uncorrelated band noise; *done* as Finding 54 (`covariance_csum_streams`): with a stream per band it is
+    exactly uncorrelated band counts, which the 0.019 / −0.004 / −0.005 above confirm.
 
