@@ -3,14 +3,10 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const { execFileSync } = require('node:child_process');
 const L = require('./layers.js');
 const E = require('./engine.js');
+const { close, sum, proved: provedSet } = require('./test-util.js');
 
-const close = (a, b, tol, msg) =>
-  assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${msg}: ${a} vs ${b}`);
-const sum = (a) => a.reduce((s, x) => s + x, 0);
 
 test('Band moments add up to the Lomax moments', () => {
   for (const [alpha, s, cuts] of [[2.5, 10, [20, 100]], [4, 3, [1, 5]], [3.2, 1, [0.5, 2, 9]]]) {
@@ -103,6 +99,5 @@ test('Fits: equal to the floor\'s form; own and pool are the ends; the fitted ma
 });
 
 test('Every Lean name the card links is a proved declaration', () => {
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'], { encoding: 'utf8' }).split(/\s+/).filter(Boolean));
-  for (const k in L.LEAN) assert.ok(proved.has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
+  for (const k in L.LEAN) assert.ok(provedSet().has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
 });

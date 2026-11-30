@@ -4,14 +4,10 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const { execFileSync } = require('node:child_process');
 const L = require('./lines.js');
 const E = require('./engine.js');
+const { close, sum, proved: provedSet } = require('./test-util.js');
 
-const close = (a, b, tol, msg) =>
-  assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${msg}: ${a} vs ${b}`);
-const sum = (a) => a.reduce((s, x) => s + x, 0);
 
 test('Each cohort’s line is its weighted least-squares fit; the hat matrix has trace 2 and kills the design', () => {
   const w = L.makeWorld({ volNoise: 0.4 }), { data } = L.draw(w, E.rng(3)), ls = L.lines(data), { u } = L.timeAxis(data.w);
@@ -94,6 +90,5 @@ test('Many draws: the joint fit is near the floor with year shocks, where ignori
 });
 
 test('Every Lean name the card links is a proved declaration', () => {
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'], { encoding: 'utf8' }).split(/\s+/).filter(Boolean));
-  for (const k in L.LEAN) assert.ok(proved.has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
+  for (const k in L.LEAN) assert.ok(provedSet().has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
 });

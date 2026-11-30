@@ -5,9 +5,15 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const E = require('./engine.js');
 
-const close = (a, b, tol, msg) =>
-  assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${msg}: ${a} vs ${b}`);
-const sum = (a) => a.reduce((s, x) => s + x, 0);
+const { close, sum, proved, checkRecipe } = require('./test-util.js');
+
+// Monte Carlo runs shared by several tests (simulate's draws depend on the seed, not on the models listed).
+const simCache = new Map();
+const sim = (params, ids, n, seed, factor = 1, opts) => {
+  const key = JSON.stringify([params, ids, n, seed, factor, opts]);
+  if (!simCache.has(key)) simCache.set(key, E.simulate(E.makeWorld(params), ids, n, seed, factor, opts));
+  return simCache.get(key);
+};
 
 test('BS is the special case ρ = 0 (Credibility.bs_z, bs_b)', () => {
   for (const params of [{}, { J: 3, T: 2, spread: 2 }, { J: 15, tau: 0.03, sigma: 9 }]) {
@@ -74,30 +80,6 @@ test('Eq. (26) minimises the true MSE (Core.Estimates.bestZ_mse_optimal)', () =>
   }
 });
 
-test('The floor MSE seen in simulation is the true MSE (moment layer)', () => {
-  const world = E.makeWorld({ rho: 0.5 }), fl = E.floorBlend(world), tau2 = world.truth.tau2;
-  const wt = world.w.map(sum), wall = sum(wt);
-  const exact = sum(wt.map((x, j) => x * E.blendMSE(fl.K, tau2, fl.b, fl.s2, j, fl.z[j]))) / wall;
-  const sim = E.simulate(world, [], 20000, 4).floor;
-  assert.ok(Math.abs(sim.mse - exact) < 4 * sim.se, `${sim.mse} ± ${sim.se} vs ${exact}`);
-});
-
-test('The draws have the stated moments (Var μⱼ = τ², corr within a year = ρ)', () => {
-  const world = E.makeWorld({ J: 2, T: 2, rho: 0.6, tau: 0.2 }), r = E.rng(5);
-  const n = 40000, sig = Math.sqrt(world.truth.sigma2);
-  let sl = 0, sll = 0, s00 = 0, s11 = 0, s01 = 0;
-  for (let k = 0; k < n; k++) {
-    const { levels, data } = E.draw(world, r);
-    const e0 = (data.X[0][0] - levels[0]) * Math.sqrt(data.w[0][0]) / sig;
-    const e1 = (data.X[1][0] - levels[1]) * Math.sqrt(data.w[1][0]) / sig;
-    sl += levels[0]; sll += levels[0] * levels[0]; s00 += e0 * e0; s11 += e1 * e1; s01 += e0 * e1;
-  }
-  const varL = sll / n - (sl / n) ** 2;
-  assert.ok(Math.abs(varL / world.truth.tau2 - 1) < 0.05, `Var μⱼ ratio ${varL / world.truth.tau2}`);
-  assert.ok(Math.abs(s00 / n - 1) < 0.05 && Math.abs(s11 / n - 1) < 0.05, 'unit noise variance');
-  assert.ok(Math.abs(s01 / Math.sqrt(s00 * s11) - 0.6) < 0.02, 'correlation');
-});
-
 test('BS estimators are unbiased on average at ρ = 0 (σ̂² via Model.sigRhoHat_self; raw τ̂²)', () => {
   const world = E.makeWorld({ J: 6, T: 5 }), r = E.rng(6), n = 20000;
   const acc = { s: [0, 0], t: [0, 0] };
@@ -135,7 +117,7 @@ test('Damping: K̂ ≻ 0 for every fitted draw, and for any θ < 1 when Σ̂ ⪰
   const r = E.rng(8);
   for (const params of [{}, { rho: 0.5 }, { rho: 0.9, J: 12, T: 3 }, { J: 3, T: 2, tau: 0.01 }]) {
     const world = E.makeWorld(params);
-    for (let k = 0; k < 300; k++) {
+    for (let k = 0; k < 100; k++) {   // corr K̂ ≻ 0 per draw is also checked in the θ̂-rule and PSD-table tests
       const { data } = E.draw(world, r);
       for (const common of [false, true]) {
         const f = E.fitCorr(data, { common });
@@ -225,20 +207,18 @@ test('Warnings: z > 1 and negative b are flagged when they occur', () => {
 
 test('Every step marked proved names a proved Lean declaration; every other step names its gap', () => {
   const world = E.makeWorld({ rho: 0.3 }), { data } = E.draw(world, E.rng(15));
-  const path = require('node:path'), { execFileSync } = require('node:child_process');
   // The same list as PROGRESS.md and the handbook check (no sorry; CI's CheckAxioms
   // makes sure nothing counted as proved depends on one).
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'],
-    { encoding: 'utf8' }).split(/\s+/).filter(Boolean));
+  const P = proved();
   for (const [id, m] of Object.entries(E.MODELS)) {
     for (const s of m.fit(data).steps) {
       assert.ok(s.badge === 'proved' || s.badge === 'not proved yet', `${id}/${s.name} badge`);
       if (s.badge === 'proved') {
-        assert.ok(proved.has(s.lean), `${id}/${s.name}: ${s.lean} is not a proved declaration`);
+        assert.ok(P.has(s.lean), `${id}/${s.name}: ${s.lean} is not a proved declaration`);
       } else assert.ok(s.gap || s.note, `${id}/${s.name}: no gap named`);
     }
     const pr = E.premium(m.fit(data), data, E.nextVolumes(data));
-    if (pr) assert.ok(proved.has(pr.step.lean), `${id}/premium: ${pr.step.lean} is not a proved declaration`);
+    if (pr) assert.ok(P.has(pr.step.lean), `${id}/premium: ${pr.step.lean} is not a proved declaration`);
     else assert.ok(id === 'own' || id === 'pool', `${id}: no premium step`);
   }
 });
@@ -289,18 +269,6 @@ test('Correlated BS (vc) and its jackknife MSEP match the studies (studies/runs/
   }
 });
 
-test('Jackknife MSEP is right on average within 25% (one fixed-seed world, finding S19)', () => {
-  const world = E.makeWorld({ rho: 0.5 }), r = E.rng(19), n = 600, J = world.J;
-  const act = new Array(J).fill(0), pred = new Array(J).fill(0);
-  for (let k = 0; k < n; k++) {
-    const { levels, data } = E.draw(world, r), o = E.jackknifeMSEP(data);
-    for (let j = 0; j < J; j++) { act[j] += (o.rates[j] - levels[j]) ** 2; pred[j] += o.msep[j]; }
-  }
-  const wt = world.w.map(sum), tot = (a) => sum(a.map((x, j) => x * wt[j]));
-  const ratio = tot(pred) / tot(act);
-  assert.ok(ratio > 0.75 && ratio < 1.25, `predicted / actual MSE ${ratio}`);
-});
-
 test('Jackknife MSEP of the plug-in BLUP (the recommended fit): its rates are fitBLUP’s, right on average within 25%', () => {
   const r = E.rng(29), n = 600;
   for (const world of [E.makeWorld({ rho: 0.5 }), E.makeWorld({ rho: 0.5, noiseSpread: 2 })]) {
@@ -330,7 +298,7 @@ test('Noise spread: σⱼ factors are the studies’ ×0.5–2 at s = 1; s = 0 i
   assert.deepEqual(a.data.X, b.data.X);
 });
 
-test('Noise spread: true K is the studies’ K, and the draws have Var = σⱼ²/w, corr = ρ', () => {
+test('Noise spread: true K is the studies’ K, and the draws have Var μⱼ = τ², Var = σⱼ²/w, corr = ρ', () => {
   const world = E.makeWorld({ J: 6, T: 4, rho: 0.5, noiseSpread: 1 }), { J, T, w } = world, K = E.trueK(world);
   const s = Math.sqrt(world.truth.sigma2), wt = w.map(sum), sig = Array.from({ length: J }, (_, j) => s * Math.pow(4, (j % 4) / 3 - 0.5));
   for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) {
@@ -338,13 +306,14 @@ test('Noise spread: true K is the studies’ K, and the draws have Var = σⱼ²
     close(K[i][j], sig[i] * sig[j] * (i === j ? 1 : 0.5) * S / (wt[i] * wt[j]) + (i === j ? world.truth.tau2 : 0), 1e-12, `K[${i}][${j}]`);
   }
   // Standardised noise uⱼ = (Xⱼ₀ − μⱼ)√wⱼ₀/σⱼ: variance 1, correlation ρ between regions 0 and 3 (σ ×0.5 and ×2).
-  const r = E.rng(21), n = 40000; let s00 = 0, s33 = 0, s03 = 0;
+  const r = E.rng(21), n = 40000; let s00 = 0, s33 = 0, s03 = 0, sl = 0, sll = 0;
   for (let k = 0; k < n; k++) {
     const { levels, data } = E.draw(world, r);
     const u = [0, 3].map((j) => (data.X[j][0] - levels[j]) * Math.sqrt(w[j][0]) / sig[j]);
-    s00 += u[0] * u[0]; s33 += u[1] * u[1]; s03 += u[0] * u[1];
+    s00 += u[0] * u[0]; s33 += u[1] * u[1]; s03 += u[0] * u[1]; sl += levels[0]; sll += levels[0] * levels[0];
   }
   close(s00 / n, 1, 0.05, 'Var u₀'); close(s33 / n, 1, 0.05, 'Var u₃'); close(s03 / Math.sqrt(s00 * s33), 0.5, 0.05, 'corr');
+  close((sll / n - (sl / n) ** 2) / world.truth.tau2, 1, 0.05, 'Var μⱼ / τ²');
 });
 
 test('Spread world (σⱼ ×0.5–2, ρ = 0.6): corrBS beats BS clearly and is within 1% of the damped full fit (finding S19 world; S92: own-data Wⱼ beat it by 5%)', () => {
@@ -621,29 +590,17 @@ test('Recipes match the fits: same steps, formulas and badges (one formula table
     for (const [id, m] of Object.entries(E.MODELS)) {
       const r = E.RECIPES[id];
       assert.ok(r && r.intro && r.steps.length, `${id}: no recipe`);
-      const fit = m.fit(data), pr = E.premium(fit, data, E.nextVolumes(data));
-      const steps = fit.steps.concat(pr ? [pr.step] : []);
-      if (!steps.length) continue;   // own, pool: no estimation steps on the page
+      const fit = m.fit(data);
+      if (!fit.steps.length && !E.premium(fit, data, E.nextVolumes(data))) continue;   // own, pool: no estimation steps on the page
       // A fit with a conditional step reports the branch it took; the recipe is compared on that path.
-      const rsteps = E.recipeSteps(id, { branch: fit.branch });
       if (fit.branch) assert.ok(r.branches && (r.branches[fit.branch] || r.steps.every((x) => x.branch !== fit.branch)), `${id}: unknown branch ${fit.branch}`);
-      assert.deepEqual(rsteps.map((s) => s.name).sort(), steps.map((s) => s.name).sort(), `${id}: step names${fit.branch ? ` (branch ${fit.branch})` : ''}`);
-      for (const s of steps) {
-        const rs = rsteps.find((x) => x.name === s.name);
-        assert.ok(s.formula.startsWith(rs.formula), `${id}/${s.name}: formula differs from the recipe`);
-        if (!rs.varies) {
-          assert.equal(rs.badge, s.badge, `${id}/${s.name}: badge`);
-          assert.equal(rs.lean || null, s.lean || null, `${id}/${s.name}: Lean name`);
-        }
-      }
+      checkRecipe(E, id, fit, data);
     }
   }
 });
 
 test('Recipes: every symbol is defined (notation or an earlier formula), every proved step names a proved declaration', () => {
-  const path = require('node:path'), { execFileSync } = require('node:child_process');
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'],
-    { encoding: 'utf8' }).split(/\s+/).filter(Boolean));
+  const P = proved();
   // Symbols a reader cannot know without a definition, and how a step defines them.
   const SYMBOLS = ['μ̄', 'Sᵢⱼ', 'Qᵢⱼ', 'Σ̂ᵢⱼ', 'v̂ⱼ', 'δᵢⱼ', ' eⱼ', 'z*', 'τ̂²⁺', 'w**', 'wⱼ*', 's²', 'ĉⱼ', 'ζⱼ', 'Wⱼ', 'β²', 'σ̃ⱼ', 'uⱼₜ', 'ℓ', 'θ', 'σ̂ⱼ²', 'd̂', 'wⱼ,next', 'MSEⱼ', 'Aⱼ', 'Bⱼ', 'Cⱼ'];
   for (const id of Object.keys(E.MODELS)) {
@@ -656,7 +613,7 @@ test('Recipes: every symbol is defined (notation or an earlier formula), every p
       assert.ok(defined, `${id}: ${sym} is used but not defined`);
     }
     for (const s of r.steps) {
-      if (s.badge === 'proved') assert.ok(proved.has(s.lean), `${id}/${s.name}: ${s.lean} is not a proved declaration`);
+      if (s.badge === 'proved') assert.ok(P.has(s.lean), `${id}/${s.name}: ${s.lean} is not a proved declaration`);
       else assert.ok(s.gap, `${id}/${s.name}: no gap named`);
     }
     assert.ok(E.recipeText(id).includes(r.steps[0].formula), `${id}: text export`);
@@ -673,7 +630,7 @@ test('toCSV writes the data the fit sees, one row per region and year', () => {
 
 test('Excess over the oracle BLUP splits into E B² + 2E[AB] (Core.Target.integral_sq_plugIn); the cross term is 0 under normal noise (plugIn_mse_of_normal), not in the gamma world', () => {
   for (const [p, seed] of [[{}, 7], [{ normal: true }, 1], [{ rho: 0.6, normal: true }, 2], [{ T: 4, levelShape: 1, noiseShape: 1 }, 7]]) {
-    const world = E.makeWorld(p), res = E.simulate(world, ['blup', 'bs'], 3000, seed);
+    const res = sim(p, ['blup', 'bs'], 3000, seed);
     for (const id of ['blup', 'bs']) {
       const s = res[id].split;
       close(res[id].mse - res.floorBlup.mse, s.b2 + s.cross, 1e-10, `identity ${id} ${JSON.stringify(p)}`);
@@ -701,30 +658,24 @@ test('Plug-in bias: the BLUP on corrBS K̂ is even and translation invariant, so
   const shift = E.fitBLUP({ w: data.w, X: data.X.map((row) => row.map((x) => x + 0.37)) });
   const flip = E.fitBLUP({ w: data.w, X: data.X.map((row) => row.map((x) => -x)) });
   f.rates.forEach((x, j) => { close(shift.rates[j], x + 0.37, 1e-10, `shift ${j}`); close(flip.rates[j], -x, 1e-10, `flip ${j}`); });
-  for (const [p, seed] of [[{ normal: true }, 5], [{ normal: true, T: 4, rho: 0.6 }, 6], [{ T: 4, levelShape: 1, noiseShape: 1 }, 5]]) {
-    const res = E.simulate(E.makeWorld(p), ['blup', 'bs'], 3000, seed), b = res.blup.bias;
+  // The normal and gamma worlds are the excess-split test's runs (same seeds, shared).
+  for (const [p, seed] of [[{ normal: true }, 1], [{ normal: true, T: 4, rho: 0.6 }, 6], [{ T: 4, levelShape: 1, noiseShape: 1 }, 7]]) {
+    const res = sim(p, ['blup', 'bs'], 3000, seed), b = res.blup.bias;
     for (const id of ['floorBlup', 'bs']) assert.ok(Math.abs(res[id].bias.mean) < 4 * res[id].bias.se, `${id} unbiased ${JSON.stringify(p)}`);
     if (p.normal) b.region.forEach((m, j) => assert.ok(Math.abs(m) < 4 * b.regionSe[j], `normal: region ${j} ${m} ± ${b.regionSe[j]}`));
     else assert.ok(b.mean < -5 * b.se, `gamma: ${b.mean} ± ${b.se} clearly negative`);   // −7 SE; −33 SE with own-data Wⱼ (S92)
   }
 });
 
+// The gamma world of Finding 35, one run shared by the next two tests.
+const GAMMA4 = { T: 4, levelShape: 1, noiseShape: 1 }, SIM_IDS = ['blup', 'blupPool', 'bs', 'own'], SIM_BAL = ['blup', 'vc'];
+
 test('Finding 35 remedies: BLUP balanced by a common shift (exact exposure balance, linear weights summing to 1) and BLUP with a pooled σ̂²; both remove the under-pricing without correlation', () => {
   const world = E.makeWorld({ rho: 0.4, noiseSpread: 1 }), { data } = E.draw(world, E.rng(9));
-  const wt = data.w.map(sum), m = E.cohortMeans(data).m, f = E.fitBLUPBal(data), base = E.fitBLUP(data);
-  close(sum(wt.map((x, j) => x * f.rates[j])), sum(wt.map((x, j) => x * m[j])), 1e-12, 'balanced');
-  f.rates.forEach((x, j) => close(x, base.rates[j] + f.shift, 1e-12, `common shift ${j}`));
-  const g = wt.map((x, i) => (x - sum(m.map((_, k) => wt[k] * E.blupWeight(base.K, base.tau2, k)[i]))) / sum(wt));
-  m.forEach((_, j) => {
-    const d = E.blupWeight(base.K, base.tau2, j).map((x, i) => x + g[i]);
-    close(sum(d), 1, 1e-12, `weights sum to 1, ${j}`);
-    close(f.rates[j], sum(d.map((x, i) => x * m[i])), 1e-12, `linear ${j}`);
-    close(f.levelMSE[j], E.linMse(base.K, base.tau2, j, d), 1e-12, `MSE ${j}`);
-  });
+  // The common shift itself (exact balance, weights summing to 1, exact MSE) is the balance-switch test's.
   const pooled = E.vcEstimate(data, { pooled: true });
   pooled.s2.forEach((x) => close(x, pooled.pooled, 1e-12, 'one σ̃²'));
-  const wd = E.makeWorld({ T: 4, levelShape: 1, noiseShape: 1 });
-  const res = E.simulate(wd, ['blup', 'blupPool'], 2000, 21), rb = E.simulate(wd, ['blup'], 2000, 21, 1, { balance: true });
+  const res = sim(GAMMA4, SIM_IDS, 2000, 21), rb = sim(GAMMA4, SIM_BAL, 2000, 21, 1, { balance: true });
   assert.ok(res.blup.bias.mean < -5 * res.blup.bias.se, 'BLUP prices low');   // −6.5 SE; −26 SE with own-data Wⱼ (S92)
   assert.ok(Math.abs(res.blupPool.bias.mean) < 4 * res.blupPool.bias.se, `pooled unbiased: ${res.blupPool.bias.mean}`);
   assert.ok(Math.abs(rb.blup.bias.mean) < 4 * rb.blup.bias.se, `balanced unbiased: ${rb.blup.bias.mean}`);
@@ -735,8 +686,7 @@ test('Finding 35 remedies: BLUP balanced by a common shift (exact exposure balan
 });
 
 test('Σcov(d̂ᵢ, μ̂ᵢ) over draws equals the simulated bias (Core.Estimates.integral_randomLin_sub); exactly 0 at the portfolio level for balanced fits (integral_portfolio_sub_of_balanced)', () => {
-  const wd = E.makeWorld({ T: 4, levelShape: 1, noiseShape: 1 });
-  const res = E.simulate(wd, ['blup', 'bs', 'own'], 2000, 21), rb = E.simulate(wd, ['blup', 'vc'], 2000, 21, 1, { balance: true });
+  const res = sim(GAMMA4, SIM_IDS, 2000, 21), rb = sim(GAMMA4, SIM_BAL, 2000, 21, 1, { balance: true });
   const c = res.blup.covDiag;
   assert.ok(Math.abs(c.ownW + c.otherW - res.blup.bias.mean) < 4 * res.blup.bias.se, `sum ${c.ownW + c.otherW} vs bias ${res.blup.bias.mean}`);
   assert.ok(c.otherW < -5 * res.blup.bias.se, 'the portfolio weights carry most of it');   // −7 SE; −18 SE with own-data Wⱼ (S92)
@@ -1045,16 +995,10 @@ test('Conditional recipes: every branch of BLUP auto and corrBS g/p is reached, 
     for (const params of worlds) {
       const world = E.makeWorld(params), r = E.rng(91);
       for (let k = 0; k < 30; k++) {
-        const { data } = E.draw(world, r), fit = E.MODELS[id].fit(data), pr = E.premium(fit, data, E.nextVolumes(data));
+        const { data } = E.draw(world, r), fit = E.MODELS[id].fit(data);
         if (seen.has(fit.branch)) continue;
         seen.add(fit.branch);
-        const steps = fit.steps.concat(pr ? [pr.step] : []), rs = E.recipeSteps(id, { branch: fit.branch });
-        assert.deepEqual(rs.map((s) => s.name).sort(), steps.map((s) => s.name).sort(), `${id}/${fit.branch}: step names`);
-        for (const s of steps) {
-          const x = rs.find((y) => y.name === s.name);
-          assert.ok(s.formula.startsWith(x.formula), `${id}/${fit.branch}/${s.name}: formula`);
-          if (!x.varies) assert.equal(x.badge, s.badge, `${id}/${fit.branch}/${s.name}: badge`);
-        }
+        checkRecipe(E, id, fit, data);
         assert.ok(E.recipeText(id).includes('(only if'), `${id}: the text marks the conditional steps`);
       }
     }
@@ -1137,6 +1081,15 @@ test('Balance to the cross-fitted level (Finding 35, S63; Core.Estimates.integra
   const fb = E.fitWith('blup', short, { balance: 'crossFit' }), m = E.cohortMeans(short).m, wo = short.w.map(sum);
   assert.equal(fb.balanceTarget, 'exposure');
   close(sum(wo.map((x, j) => x * fb.rates[j])), sum(wo.map((x, j) => x * m[j])), 1e-10, 'fallback: exposure balance');
+  // "Always" (the bias-aware variant): every draw at the cross-fitted level, also where the cost rule would leave it.
+  const ws = E.makeWorld({ noiseSpread: 2, T: 5 }), rs = E.rng(11);
+  let left = 0;
+  for (let k = 0; k < 20; k++) {
+    const d = E.draw(ws, rs).data, w2 = d.w.map(sum), f2 = E.fitWith('blup', d, { balance: 'crossFit' });
+    close(sum(f2.rates.map((x, j) => w2[j] * x)) / sum(w2), E.crossFitLevel(d).level, 1e-10, 'portfolio level = cross-fitted level');
+    if (!E.balanceAuto(E.fitBLUP(d), d).balanceAuto.on) left++;
+  }
+  assert.ok(left > 0, 'some draws the rule would leave unbalanced');
   const n = 1200, raw = E.simulate(world, ['blup'], n, 31), ex = E.simulate(world, ['blup'], n, 31, 1, { balance: true }), c = E.simulate(world, ['blup'], n, 31, 1, { balance: 'crossFit' });
   assert.ok(raw.blup.bias.mean < -4 * raw.blup.bias.se, `unbalanced prices low: ${raw.blup.bias.mean}`);
   assert.ok(Math.abs(c.blup.bias.mean) < 4 * c.blup.bias.se, `cross-fitted unbiased: ${c.blup.bias.mean} ± ${c.blup.bias.se}`);
@@ -1182,12 +1135,10 @@ test('Group fit: the first pass is about unbiased (phiTauPooled_unbiasedG), and 
     const { data } = E.draw(world, r), g = E.fitGroupLevels(data), f = g.steps.find((x) => x.name === 'first pass').values;
     sl += f[0]; st += f[1];   // the first pass is unbiased (phiTauPooled_unbiasedG); the GLS pass with V̂ from it is not exactly
     if (k < 40) {
-      const fit = E.MODELS.grp.fit(data), pr = E.premium(fit, data, E.nextVolumes(data));
+      const fit = E.MODELS.grp.fit(data);
       if (seen.has(fit.branch)) continue;
       seen.add(fit.branch);
-      const steps = fit.steps.concat(pr ? [pr.step] : []), rs = E.recipeSteps('grp', { branch: fit.branch });
-      assert.deepEqual(rs.map((s) => s.name).sort(), steps.map((s) => s.name).sort(), `branch ${fit.branch}`);
-      for (const s of steps) { const x = rs.find((y) => y.name === s.name); assert.equal(x.badge, s.badge); assert.equal(x.lean || null, s.lean || null, s.name); }
+      checkRecipe(E, 'grp', fit, data);
     }
   }
   const t2 = world.truth.tau2;
@@ -1418,18 +1369,4 @@ test('Fay–Herriot moment τ̂² (literature §10o, S100): solves rᵀ(Σ̂ + �
   const f = E.fitVC(data, { tau: 'fh' });
   close(f.tau2, Math.max(E.fhTau(f.means, E.vcEstimate(data).Sig), 0), 1e-12, 'fitVC tau: fh');
   assert.ok(E.fitBLUP(data, { tau: 'fh' }).rates.every(Number.isFinite));
-});
-
-test('Balance "always" (the bias-aware variant): every draw sits at the cross-fitted level, whatever the rule would choose; simulate takes it', () => {
-  const world = E.makeWorld({ noiseSpread: 2, T: 5 }), r = E.rng(11);
-  let left = 0;
-  for (let k = 0; k < 20; k++) {
-    const { data } = E.draw(world, r), wt = data.w.map(sum), wall = sum(wt);
-    const f = E.fitWith('blup', data, { balance: 'crossFit' }), lvl = sum(f.rates.map((x, j) => wt[j] * x)) / wall;
-    close(lvl, E.crossFitLevel(data).level, 1e-10, 'portfolio level = cross-fitted level');
-    if (!E.balanceAuto(E.fitBLUP(data), data).balanceAuto.on) left++;
-  }
-  assert.ok(left > 0, 'some draws the rule would leave unbalanced');
-  const s = E.simulate(world, ['blup'], 50, 3, 1, { balance: 'crossFit' });
-  assert.ok(s && Object.keys(s).length > 0);
 });

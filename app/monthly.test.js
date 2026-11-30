@@ -5,8 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const M = require('./monthly.js');
 
-const close = (a, b, tol, msg) =>
-  assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${msg}: ${a} vs ${b}`);
+const { close, proved } = require('./test-util.js');
 
 test('the table is symmetric and positive definite (Factor.K_posDef)', () => {
   for (const par of [{}, { J: 2, phi: 0.9 }, { volume: 'flat', Y: 3 }]) {
@@ -86,16 +85,14 @@ test('the fit gets the data table and nothing else', () => {
 });
 
 test('every proved step and every warning names a proved Lean declaration', () => {
-  const { execFileSync } = require('node:child_process'), path = require('node:path');
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'],
-    { encoding: 'utf8' }).split('\n').filter(Boolean));
+  const P = proved();
   const r = M.rng(7), names = [];
   for (const par of [{}, { volume: 'flat' }, { Y: 1 }]) {
     const f = M.fit(M.draw(M.makeWorld(par), r), { phi: par.Y === 1 ? 0.99 : undefined });
     f.steps.filter((s) => s.badge === 'proved').forEach((s) => names.push(s.lean));
     f.warnings.forEach((x) => names.push(x.lean));
   }
-  names.forEach((n) => assert.ok(proved.has('Credibility.' + n), `${n} is proved`));
+  names.forEach((n) => assert.ok(P.has('Credibility.' + n), `${n} is proved`));
 });
 
 test('the Kronecker MINQUE equals the dense one', () => {

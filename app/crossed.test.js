@@ -3,14 +3,10 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const path = require('node:path');
-const { execFileSync } = require('node:child_process');
 const C = require('./crossed.js');
 const E = require('./engine.js');
+const { close, sum, proved: provedSet } = require('./test-util.js');
 
-const close = (a, b, tol, msg) =>
-  assert.ok(Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)), `${msg}: ${a} vs ${b}`);
-const sum = (a) => a.reduce((s, x) => s + x, 0);
 const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
 
 test('K = L + Σ is positive definite for any table and noise correlation (Crossed.K_posDef)', () => {
@@ -135,10 +131,9 @@ test('Fit: the weights sum to 1 for every cell, observed or not; rates and the m
 });
 
 test('Every step marked proved names a proved Lean declaration; the others say why', () => {
-  const proved = new Set(execFileSync('python3', [path.join(__dirname, '..', 'scripts', 'progress.py'), '--proved'], { encoding: 'utf8' }).split(/\s+/).filter(Boolean));
   const { data } = C.draw(C.makeWorld({ missing: true }), E.rng(1));
   for (const v of C.VARIANTS) for (const s of C.fit(data, v).steps) {
-    if (s.badge === 'proved') assert.ok(proved.has('Credibility.' + s.lean), `${v.id}/${s.name}: ${s.lean}`);
+    if (s.badge === 'proved') assert.ok(provedSet().has('Credibility.' + s.lean), `${v.id}/${s.name}: ${s.lean}`);
     else assert.ok(s.note, `${v.id}/${s.name}: no note`);
   }
 });
