@@ -50,6 +50,7 @@ import Credibility.CoreVectorMoments
 import Credibility.Layers
 import Credibility.LayerMoments
 import Credibility.LayerEstimation
+import Credibility.LayerPlugIn
 import Credibility.FreqSev
 import Credibility.Shock
 import Credibility.ShockMoments

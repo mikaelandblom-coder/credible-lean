@@ -1093,5 +1093,18 @@ Gaps, extra hypotheses and new results found while formalizing.
    would take 37 to over 2000 years. For practice: a portfolio's own history does not choose the fit; take
    the one the theory recommends and use held-out scores only for big, structural choices. Lean target:
    `CrossFit`, the variance and Cauchy–Schwarz steps for a fixed held-out year.
+61. **At a diagonal truth, fitting the cross-layer moments costs the matrix blend a first-order price the
+   split does not pay, unless the diagonal and off-diagonal estimation errors are correlated (proved:
+   `Layers.tendsto_plugInPrice`, `matrixPrice_sub_splitPrice`, `splitPrice_le_single`,
+   `matrixPrice_lt_splitPrice_example`).** S93: with fitted moments the matrix blend was no better than split,
+   and `Λ̂` was near diagonal. Exact: fitted `Λ'`, `S'` move `Z* = Λ(Λ + S)⁻¹` by
+   `((I − Z*)(Λ' − Λ) − Z*(S' − S))(Λ' + S')⁻¹`; at first order the premium `aᵀμⱼ` pays `vᵀ(Λ + S)v`,
+   `v = Dᵀa`, `D = ((I − Z*)ΔΛ − Z*ΔS)(Λ + S)⁻¹`. At a diagonal truth `Z*` is the split and the split's
+   direction is the diagonal of `D`, so matrix − split `= Σₖ gₖ(oₖ² + 2aₖDₖₖoₖ)`, `oₖ = Σ_{i≠k} aᵢDᵢₖ`. For
+   one layer's premium this is `≥ 0` for every estimation error (split never dearer). For the total it can be
+   negative: `λ = s = 1`, `ΔΛ = [[1, −1], [−1, 1]]`, `ΔS = 0` gives `0` against `1/4`. In expectation the
+   matrix blend pays more unless `E[Dₖₖoₖ]` is negative enough, a fourth-moment coupling between the fits of
+   diagonal and off-diagonal moments; layer slices of the same claims have such a coupling (Finding 53), so
+   its sign for real layers is open. Not covered: a non-diagonal truth, where split also has a bias.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

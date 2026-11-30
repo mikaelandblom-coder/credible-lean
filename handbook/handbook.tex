@@ -1833,7 +1833,21 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \use The moments behind Result~\ref{res:layers} from the portfolio's own data; volumes and history lengths may differ.
 \begin{caveat}
   Needs one volume per cell (e.g.\ the coverage); per-layer volumes bias $\hat S$ (Finding 59). Unbiased $\hat\Lambda$ is
-  not PSD in every sample, and the plug-in blend's MSE is not covered.
+  not PSD in every sample, the plug-in's price is Result~\ref{res:layerPrice}.
+\end{caveat}
+
+\begin{result}[The price of fitted layer moments]\label{res:layerPrice}
+  Fitted $\Lambda + \Delta\Lambda$, $S + \Delta S$ move $Z^\ast = \Lambda(\Lambda + S)^{-1}$ by
+  $D = ((I - Z^\ast)\Delta\Lambda - Z^\ast\Delta S)(\Lambda + S)^{-1}$ at first order; the premium $a^{\mathsf T}\mu_j$ pays
+  $(D^{\mathsf T}a)^{\mathsf T}(\Lambda + S)(D^{\mathsf T}a)$. At a diagonal truth, $g_k = \lambda_k + s_k$, $o_k = \sum_{i\ne k}a_iD_{ik}$:
+  \[ \text{matrix} - \text{split} = \textstyle\sum_k g_k(o_k^2 + 2a_kD_{kk}o_k). \]
+  \lean{Credibility.Layers.tendsto_plugInPrice}
+  \lean{Credibility.Layers.matrixPrice_sub_splitPrice}
+  \lean{Credibility.Layers.splitPrice_le_single}
+\end{result}
+\use With $\hat\Lambda$ near diagonal, price one layer's premium with split: never dearer at first order.
+\begin{caveat}
+  For the total the cross term can make the matrix blend cheaper (Finding 61); first order only.
 \end{caveat}
 
 \begin{result}[The noise of a cell's bands]\label{res:bandCov}
@@ -2135,6 +2149,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerEstimation.Cells.withinS_unbiased}
   \item[{60. Held-out years rarely choose the fit.}] Scored on one held-out year, two fits' score difference has mean $M_A - M_B$ and variance at least $4c(\sigma^2/W)\,E D^2$, while $|M_A - M_B| \le \sqrt{E D^2}\sqrt{2(M_A + M_B)}$: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$, so 80\% power needs at least about $7.84\,c\sigma^2/(W\bar M)$ held-out years; in the app's worlds 37 to over 2000 (S103). The mean is proved; the bound is not yet in Lean.
   \lean{Credibility.CrossFit.integral_heldOutScore_sub}
+  \item[{61. Fitting zero cross-layer moments costs, unless the errors cooperate.}] At a diagonal truth the matrix blend's first-order price exceeds the split's by $\sum_k g_k(o_k^2 + 2a_kD_{kk}o_k)$ (Result~\ref{res:layerPrice}): never less for one layer's premium; for the total it can be less, e.g.\ $0$ against $\tfrac14$ with $\lambda = s = 1$, $\Delta\Lambda = (1, -1; -1, 1)$.
+  \lean{Credibility.Layers.matrixPrice_lt_splitPrice_example}
 \end{description}
 
 \end{document}

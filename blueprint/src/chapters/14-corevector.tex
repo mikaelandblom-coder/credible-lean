@@ -1325,3 +1325,87 @@ severity) are such predictors, and so is the matrix blend.
   $(|T_j| - 1)S_{pr}$ by Cauchy--Schwarz unless the two layers' volumes are proportional. Two years, volumes
   $(1, 1)$ and $(1, 4)$: $0.9\,S_{pr}$ instead of $S_{pr}$. The per-pair count of eq.~(39) corrects it.
 \end{remark}
+
+\section*{The price of fitted layer moments: matrix blend against split}
+% Lean: Credibility/LayerPlugIn.lean
+
+\begin{lemma}[The fitted matrix blend's weight error]\label{lem:LP_sub}
+  \lean{Credibility.Layers.bestZ_layer, Credibility.Layers.gap_layer,
+        Credibility.Layers.bestZ_sub_eq, Credibility.Layers.excess_eq}
+  \leanok
+  \uses{def:layerMoments, thm:VBM_optimal}
+  $Z^\ast = \Lambda(\Lambda + S)^{-1}$. With fitted $\Lambda'$, $S'$ (exactly):
+  $Z^{\ast\prime} - Z^\ast = \bigl((I - Z^\ast)(\Lambda' - \Lambda) - Z^\ast(S' - S)\bigr)(\Lambda' + S')^{-1}$,
+  and a fixed $Z$ loses $v^\top(\Lambda + S)v$, $v = (Z - Z^\ast)^\top a$, on the premium $a^\top\mu_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:VBM_optimal}
+  $Z^\ast(\Lambda + S) = \Lambda$, so $Z^\ast$ times the change of $\Lambda + S$ cancels the change of $\Lambda$
+  except for $(I - Z^\ast)\Delta\Lambda - Z^\ast\Delta S$; the loss is the vertex form of $\mathrm{errVar}$.
+\end{proof}
+
+\begin{definition}[First-order price]\label{def:LP_price}
+  \lean{Credibility.Layers.dBestZ, Credibility.Layers.plugInPrice}
+  \leanok
+  \uses{def:layerMoments}
+  $D = \bigl((I - Z^\ast)\Delta\Lambda - Z^\ast\Delta S\bigr)(\Lambda + S)^{-1}$ and
+  $\mathrm{price}(a) = (D^\top a)^\top(\Lambda + S)(D^\top a)$.
+\end{definition}
+
+\begin{theorem}[The price at first order]\label{thm:LP_tendsto}
+  \lean{Credibility.Layers.tendsto_plugInPrice}
+  \leanok
+  \uses{lem:LP_sub, def:LP_price, lem:Core_price_continuity}
+  Along $\Lambda + t\Delta\Lambda$, $S + t\Delta S$ ($\Lambda + S$ positive definite), the extra MSE of the
+  fitted $Z^\ast$ for $a^\top\mu_j$, divided by $t^2$, tends to $\mathrm{price}(a)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LP_sub, lem:Core_price_continuity}
+  By Lemma~\ref{lem:LP_sub} the weight error is $tR(\Lambda + S + t(\Delta\Lambda + \Delta S))^{-1}$ with
+  $R = (I - Z^\ast)\Delta\Lambda - Z^\ast\Delta S$; the inverse is continuous at $t = 0$.
+\end{proof}
+
+\begin{theorem}[Diagonal truth: matrix blend against split]\label{thm:LP_diagonal}
+  \lean{Credibility.Layers.dBestZ_diagonal, Credibility.Layers.dBestZ_split,
+        Credibility.Layers.plugInPrice_diagonal, Credibility.Layers.matrixPrice_sub_splitPrice,
+        Credibility.Layers.splitPrice_le_single}
+  \leanok
+  \uses{def:LP_price, thm:layers_bestZ_diagonal}
+  With $\Lambda = \operatorname{diag}\lambda$, $S = \operatorname{diag}s$, $g_k = \lambda_k + s_k$,
+  $z_i = \lambda_i/g_i$: $D_{ik} = ((1 - z_i)\Delta\Lambda_{ik} - z_i\Delta S_{ik})/g_k$. The split fits only the
+  diagonals, and its direction is the diagonal of $D$. So
+  $\mathrm{price} = \sum_k g_k(\sum_i a_iD_{ik})^2$, the split pays $\sum_k g_k(a_kD_{kk})^2$, and
+  \[ \text{matrix} - \text{split} = \sum_k g_k\bigl(o_k^2 + 2a_kD_{kk}o_k\bigr),\qquad o_k = \sum_{i\ne k}a_iD_{ik}. \]
+  For one layer's premium ($a = e_m$) the split's price is at most the matrix blend's, for every
+  estimation error.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:layers_bestZ_diagonal}
+  $Z^\ast = \operatorname{diag}z$ (Theorem~\ref{thm:layers_bestZ_diagonal}) and $(\Lambda + S)^{-1} = \operatorname{diag}(1/g)$;
+  split off the $i = k$ term. For $a = e_m$, $o_m = 0$ and $a_k = 0$ for $k \ne m$.
+\end{proof}
+
+\begin{theorem}[For the total the matrix blend can be cheaper]\label{thm:LP_example}
+  \lean{Credibility.Layers.matrixPrice_lt_splitPrice_example}
+  \leanok
+  \uses{thm:LP_diagonal}
+  Two layers, $\lambda = s = 1$, $\Delta\Lambda = \begin{pmatrix}1 & -1\\ -1 & 1\end{pmatrix}$, $\Delta S = 0$:
+  price $0$ for the matrix blend, $1/4$ for split.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LP_diagonal}
+  $D = \Delta\Lambda/4$; the total's columns of $D$ sum to $0$.
+\end{proof}
+
+\begin{remark}[Finding 61: fitting zeros costs, unless the errors cooperate]
+  At a diagonal truth the matrix blend's expected first-order price exceeds the split's by
+  $\sum_k g_k(\mathbb E o_k^2 + 2a_k\mathbb E[D_{kk}o_k])$. The first part is the price of the fitted
+  zeros; the second needs the diagonal and off-diagonal estimation errors to be correlated, which is a
+  matter of fourth moments. For one layer's premium split wins in every world. For layer slices of the
+  same claims the fourth-moment coupling exists (Finding 53), so for the total the sign is open:
+  S93's ``matrix no better than split'' is consistent with this, not explained by it.
+\end{remark}

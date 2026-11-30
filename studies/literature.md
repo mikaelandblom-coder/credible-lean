@@ -308,6 +308,12 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   covariances; its moment (Prasad–Rao type) version is the same spread-minus-noise correction. Nothing new is
   claimed for the estimators; what is new is the proof that they are unbiased with unequal volumes and
   lengths from moments alone, and Finding 59 (per-layer volumes need eq. (39)'s per-pair count).
+- *Price of fitted layer moments, `LayerPlugIn.lean` (2026-11-30).* The first-order price is Prasad–Rao's `g₃` /
+  Kackar–Harville's term in Das, Jiang & Rao's (2004) form `tr{(∂d)ᵀK(∂d)Var θ̂}`, as in `BlupPrice`, here for
+  the matrix credibility factor. Shrinking a covariance estimate towards its diagonal (Ledoit & Wolf 2004,
+  *J. Multivariate Anal.* 88) and multivariate against univariate Fay–Herriot (Benavent & Morales 2016,
+  reported gains with real cross-correlation) are the comparisons; neither gives the matrix − split price
+  difference of Finding 60 (from memory and abstracts, not re-read).
 
 ## 8. Correlated noise across cohorts: prior art and foundation (2026-11-19)
 Owner's question: the thesis (§2.2.3) found no reference for correlated *observation noise*
