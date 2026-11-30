@@ -1,0 +1,22 @@
+1. Balanced check (J = 8, T = 5, tau2 = 0.01): ratio rho/BS against 1/(JT - 1)
+   log-spread 0: rho 0.95, BS 37.18 points, ratio 0.026 (1/(JT-1) = 0.026)
+   log-spread 1: rho 0.95, BS 28.00 points, ratio 0.034 (1/(JT-1) = 0.026)
+   log-spread 2: rho 0.72, BS 18.92 points, ratio 0.038 (1/(JT-1) = 0.026)
+2. Worst multiple m = ratio*(JT - 1) over {k cohorts R times the rest}, J in 3,5,8,20, tau2 1e-4..10, rho price >= 0.1 point
+   ratio <= 10, T =  2: m =   3.5 (rho 2.97, BS 33.44; J = 20, 5 x 10, tau2 = 0.0056)
+   ratio <= 10, T =  5: m =   3.3 (rho 0.97, BS 28.94; J = 20, 5 x 10, tau2 = 0.0018)
+   ratio <= 10, T = 10: m =   3.3 (rho 0.38, BS 22.79; J = 20, 5 x 10, tau2 = 0.0010)
+   ratio <= 100, T =  2: m =  11.6 (rho 3.46, BS 11.60; J = 20, 3 x 100, tau2 = 0.0032)
+   ratio <= 100, T =  5: m =   8.9 (rho 0.95, BS 10.59; J = 20, 3 x 100, tau2 = 0.0010)
+   ratio <= 100, T = 10: m =   8.6 (rho 0.40, BS 9.40; J = 20, 3 x 100, tau2 = 0.0006)
+   ratio <= 1000, T =  2: m =  22.9 (rho 2.03, BS 3.46; J = 20, 3 x 1000, tau2 = 0.0018)
+   ratio <= 1000, T =  5: m =  15.6 (rho 0.46, BS 2.94; J = 20, 3 x 1000, tau2 = 0.0006)
+   ratio <= 1000, T = 10: m =  14.5 (rho 0.22, BS 2.95; J = 20, 3 x 1000, tau2 = 0.0003)
+   ratio <= 1e+06, T =  2: m =  94.0 (rho 0.15, BS 0.06; J = 20, 3 x 1000000, tau2 = 0.0002)
+   ratio <= 1e+06, T =  5: m =  40.6 (rho 0.10, BS 0.25; J = 20, 3 x 1000000, tau2 = 0.0002)
+   ratio <= 1e+06, T = 10: m =  24.1 (rho 0.10, BS 0.83; J = 20, 3 x 31623, tau2 = 0.0002)
+3. Monte Carlo (normal cells, 40000 draws, unclipped rho-hat): first order | MC, points of the floor
+   J =  8, 0 x 1, T = 5, tau2 = 0.01: first order rho 0.95 BS 37.18 | MC rho 0.29 ± 0.08, BS 19.61
+   J = 20, 3 x 100, T = 5, tau2 = 0.001: first order rho 0.95 BS 10.59 | MC rho 1.61 ± 0.13, BS 18.29
+   J = 20, 3 x 1000, T = 5, tau2 = 0.0006: first order rho 0.47 BS 2.97 | MC rho 0.95 ± 0.09, BS 8.11
+   J =  5, 2 x 215443, T = 2, tau2 = 0.001: first order rho 1.08 BS 0.63 | MC rho 1.29 ± 0.15, BS 2.36

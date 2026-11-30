@@ -960,7 +960,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   per region instead of a pooled one cost at most $z(1-z)\cdot 2/(T-1)$ more (law (b)). The cross
   term has a closed form for any volumes too (sums over regions), and its level part is never
   positive. Fitting one pooled correlation as well (corrBS, pooled variance) when the true
-  $\rho = 0$ multiplies law (a) by $JT/(JT-1)$. All of this holds for every distribution with these moments.
+  $\rho = 0$ multiplies law (a) by $JT/(JT-1)$ with equal volumes; a volume spread raises the extra share (about $9/(JT-1)$ at a ratio of $100$, Finding 58). All of this holds for every distribution with these moments.
   \lean{Credibility.Cumulants.bsPrice_le_of_balanced}
   \lean{Credibility.Cumulants.bsPrice_of_balanced_cumulants}
   \lean{Credibility.Cumulants.crossTerm_of_balanced_cumulants}
@@ -2110,6 +2110,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.CommonCov.exists_bigZ}
   \item[{57. Fitting a zero correlation is cheap.}] With equal volumes and true $\rho = 0$, corrBS's pooled $\hat\rho$ adds $\tfrac{2}{J^2(T-1)}\tfrac{1-z}{z}$ to the first-order price, law (a) divided by $JT - 1$; with $\hat\rho$ clipped at 0 it is even slightly better than Bühlmann--Straub in simulation.
   \lean{Credibility.Cumulants.corrPrice_sub_bsPrice}
+  \item[{58. The factor $1/(JT-1)$ needs equal volumes.}] With three cohorts $100$ times the rest ($J = 20$, $T = 5$) a zero correlation's first-order price is $0.09$ of Bühlmann--Straub's, nine times $1/(JT-1)$: a big--small covariance outweighs the big cohort's own noise. Still at most $0.2$ of it up to a volume ratio of $1000$; nothing with $\hat\rho$ clipped at 0.
+  \lean{Credibility.Cumulants.corrPrice_of_balanced}
 \end{description}
 
 \end{document}

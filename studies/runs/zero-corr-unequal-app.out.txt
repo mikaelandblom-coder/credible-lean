@@ -1,0 +1,3 @@
+J=8 big 0x1 T=5 tau2=0.010000000000000002: BS 19.7 | clipped rho-hat vs rho=0: 0.4 ± 0.1
+J=20 big 3x100 T=5 tau2=0.0009999999999999998: BS 17.3 | clipped rho-hat vs rho=0: 0.0 ± 0.1
+J=20 big 3x1000 T=5 tau2=0.0005999999999999998: BS 7.5 | clipped rho-hat vs rho=0: -0.0 ± 0.1

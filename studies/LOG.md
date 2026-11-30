@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S102 | `runs/zero-corr-unequal.py`, `runs/zero-corr-unequal.js` | Finding 57's 1/(JT − 1) does not survive unequal volumes: the first-order price of the pooled ρ̂ at ρ = 0 grows to ≈ 3, 9, 15 × BS/(JT − 1) at volume ratios 10, 100, 1000 (MC: 1.6 ± 0.1 points, 0.09 of BS, at J = 20, T = 5, three cohorts ×100); it stays ≤ 0.2 of BS up to ratio 1000 and ≤ 0.55 in MC anywhere; the app's clipped ρ̂ costs 0.0 ± 0.1 there |
 | S101 | `runs/zero-corr-price.js` | At ρ = 0 corrBS no longer loses to BS: S50's 10 points (app, T = 5) were the old own-data Wⱼ, not ρ̂ (forcing ρ̂ = 0 moves them ≤ 1.3); with the current Wⱼ corrBS is 0.5–2 points better in all 8 worlds, the pooled ρ̂ alone costs ≤ 0.4 (Finding 57) |
 | S100 | `runs/fh-tau.js`, `app/engine.js` | The Fay–Herriot moment τ̂² (precision-weighted, correlations included) against eq. (39) in corrBS and the BLUP: better in the thesis regime (z ≥ 0.6: 19 of 24 worlds, −1 to −5.5 points of the floor) and with a σⱼ spread at equal-ish volumes (−8 to −16), worse at app volume with a wide volume spread (+2 to +8: τ̂² 1.2–1.6× too high); no uniform winner, eq. (39) stays the default, FH is `opts.tau = 'fh'` |
 | S99 | `runs/lgpif-glm-years.js`, `runs/two-level-exact.js` | Why CV shrinks the LGPIF GLM more than Copas: the effects move between years (Q = 137 on 44 df, all in the entity-type block: the base type's pure premium 14–687 per $M); the year-aware γ_Q = 1 − Q/((T − 1)χ²) (0.36–0.75) gives deviance 100.2 alone, 98.9 with split credibility (CV 99.8 / 98.4, sandwich 101.1); Finding 55: tariff-then-experience is the joint BLUP, Copas' γ its moment estimator, checked exactly |
@@ -1625,4 +1626,19 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     +1 to +2 at T = 10, −0.5 to −2 at thesis volume, and forcing ρ̂ = 0 there changes it by ≤ 1.3. So S6/S50's
     "BS is better at ρ = 0" was the variance blend of the time: today corrBS is safe without correlation.
   *General:* partly: Finding 57 prices ρ̂ to first order (equal volumes, pooled variance); why σ̃ⱼ² beats the pooled σ̂² at equal σⱼ is open (second order).
+- S102. *[derived + numerical]* **The price of a zero correlation with unequal volumes is no longer 1/(JT − 1) of
+    Bühlmann–Straub's.** (Owner, 2026-11-30: does Finding 57 survive a volume spread?) Normal cells, ρ = 0, one
+    pooled variance, volumes of a common shape over the years. Derived: Var ρ̂ = 2/(J(J − 1)(T − 1)) whatever the
+    volumes (the √(wᵢwⱼ) weights cancel), so only the rates' sensitivity d rateⱼ/dρ changes; first-order prices
+    computed exactly (`zero-corr-unequal.py`, part 1 reproduces CorrPrice's 1/(JT − 1) at equal volumes). Worst
+    multiple of BS/(JT − 1) over "k cohorts R times the rest", J ≤ 20, τ² from 10⁻⁴ to 10: ≈ 3.3 at R ≤ 10, 9 at
+    R ≤ 100, 15 at R ≤ 1000 (T = 5 to 10; T = 2: 3.5, 12, 23), up to 94 at R = 10⁶ where both prices are below
+    0.3 points. As a share of BS's price: ≤ 0.2 up to R = 1000; first order puts ρ̂ above BS only at T = 2 and
+    R ≈ 10⁵ (1.08 against 0.63 points), Monte Carlo does not (1.29 ± 0.15 against 2.36). Monte Carlo (unclipped ρ̂,
+    τ̂² truncated at 0, 40 000 draws) at J = 20, T = 5, three cohorts ×100, τ² = 0.001 (z 0.07 small, 0.87 big):
+    ρ̂ costs 1.61 ± 0.13 points against BS's 18.3, 9× the balanced share. Why: a big–small covariance
+    ρ√(v_big v_small) is far above v_big (Finding 56's mechanism), so ρ̂ moves the big cohorts' z, whose floor is
+    small and whose exposure weight is large; BS's τ̂² barely moves a z near 1. The app's fit (ρ̂ clipped at 0) costs
+    0.0 ± 0.1 in those worlds (`zero-corr-unequal.js`): the clip removes it.
+  *General:* refuted in general: Finding 57's 1/(JT − 1) holds for equal volumes only (Finding 58); a closed form of the unequal-volume price is open.
 

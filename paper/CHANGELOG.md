@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Recipe, "Don't fit more covariances than the data carry": the 1/(JT − 1) price of a pooled correlation holds for equal volumes; a volume spread raises it (Finding 58), the clip at 0 removes it.
 - Recipe and decision table, "No sign of correlation": the recommended fit (one correlation, variances by credibility) no longer loses to Bühlmann–Straub at ρ = 0; the earlier gap was the old variance blend (S101).
 - Recipe, "Don't fit more covariances than the data carry": the pooled correlation costs, to first order with equal volumes, Bühlmann–Straub's price divided by JT − 1 (Finding 57).
 - Correlation fits, "One correlation": when one common covariance fails, as a volume condition: the largest cohort $1/\rho^2$ times every other forces it, a volume ratio at most $1/\rho$ rules it out (Finding 56).

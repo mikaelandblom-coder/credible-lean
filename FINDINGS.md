@@ -1047,4 +1047,20 @@ Gaps, extra hypotheses and new results found while formalizing.
    at the time (+11 points at app volume, `T = 5`); with the current `Wⱼ` (S89) corrBS is 0.5–2 points better
    than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4.
 
+58. **Finding 57's `1/(JT − 1)` needs equal volumes: with a volume spread the price of a zero correlation can be
+   9–15 times that share (counterexample, numerical with an exact first-order computation; S102,
+   `studies/runs/zero-corr-unequal.py`).** Owner (2026-11-30): does the pooled `ρ̂`'s first-order price at `ρ = 0`
+   stay a small multiple of Bühlmann–Straub's when volumes differ? Same setting as Finding 57 (normal cells, one
+   pooled variance, unclipped `ρ̂`), volumes of a common shape over the years. `Var ρ̂ = 2/(J(J − 1)(T − 1))` still,
+   whatever the volumes; what changes is how strongly the rates react to `ρ̂`. Counterexample: `J = 20`, `T = 5`,
+   three cohorts with 100 times the volume of the other 17, `τ² = 0.001`, `σ² = 36`, base volume 500 per year (`z`
+   0.07 for the small cohorts, 0.87 for the big): first order, `ρ̂` costs 0.95 points of the floor against BS's
+   10.6, a share 0.090 against `1/(JT − 1) = 0.010`; Monte Carlo 1.61 ± 0.13 against 18.3. Over "k cohorts R times
+   the rest" the worst multiple of `BS/(JT − 1)` is about 3, 9, 15 at `R` = 10, 100, 1000. Mechanism: the
+   big–small covariance `ρ√(v_big v_small)` is far above `v_big` (as in Finding 56), so `ρ̂` moves the big cohorts'
+   `z` near 1, where the floor is small and the exposure weight large. What still holds: the share stays ≤ 0.2 of
+   BS's price up to `R = 1000`, and Monte Carlo never puts it above BS (worst: 0.55 at `T = 2`, `R ≈ 10⁵`). And the
+   app's `ρ̂`, clipped at 0, costs 0.0 ± 0.1 points in these worlds: fitting a zero correlation stays safe in
+   practice; only the clean law is lost.
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

@@ -609,6 +609,16 @@ price needs their covariances.
   one corrBS beats Bühlmann--Straub at $\rho = 0$ too (study S101).
 \end{remark}
 
+\begin{remark}[Finding 58: the factor $1/(JT-1)$ needs equal volumes]\label{rem:corrPriceUnequal}
+  \uses{thm:corrPrice_balanced}
+  With unequal volumes $\Var\hat\rho$ is unchanged, but the rates react more to $\hat\rho$: a
+  big--small covariance $\rho\sqrt{v_{\mathrm{big}}v_{\mathrm{small}}}$ is far above $v_{\mathrm{big}}$
+  (as in Theorem~\ref{thm:CommonCov_avgCov_gt_iff}). Counterexample: $J = 20$, $T = 5$, three cohorts
+  with $100$ times the others' volume, $\tau^2 = 0.001$, $\sigma^2 = 36$: the first-order price of
+  $\hat\rho$ is $0.090$ of Bühlmann--Straub's, against $1/(JT-1) = 0.010$ (study S102). It stays at
+  most $0.2$ of it up to a volume ratio of $1000$, and the clipped $\hat\rho$ of the app costs nothing there.
+\end{remark}
+
 \begin{lemma}[First-order price of an own factor]\label{lem:ownPrice}
   \lean{Credibility.Cumulants.zOwnVar, Credibility.Cumulants.zOwnVar_eq,
         Credibility.Cumulants.ownPrice_eq}
