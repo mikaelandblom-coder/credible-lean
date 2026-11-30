@@ -350,10 +350,14 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- (2026-11-30) App restructure, step 2: make the rolling-origin comparison (now Monthly: Decide) a
-  shared Decide tool for every world; give Table, Layers and Trend lines a Decide panel and an Accuracy
-  chart like Regions'.
-- (2026-11-30) App restructure, step 3: the text moved behind "More" (Regions: switches, fits, balance,
+- [ ] (2026-11-30) App restructure, step 2b: an Accuracy chart for Table, Layers and Trend lines like Regions'
+  (their many-draws tables are all "% of the floor": one shared bar chart). The shared Decide tool is done
+  (`app/holdout.js`, held-out years, every yearly world); Monthly keeps its own 12-month rolling origin.
+- [ ] (2026-11-30) Held-out power as a study: in the app's default worlds the paired test on 7 held-out years
+  picks the truly better fit in only 3–10% of draws, even where it is 15–21% better (Table, Layers). Script it
+  (`studies/runs/holdout-power.js`, an S-number), then look for the general statement: power against the
+  ratio of the true MSE gap to the spread of one year's loss difference, and how many years a decision needs.
+- [ ] (2026-11-30) App restructure, step 3: the text moved behind "More" (Regions: switches, fits, balance,
   Decide; the other worlds' intros) is kept word for word for now. Move what the handbook or paper
   already says out of the page and leave a one-line pointer; cut the S- and Finding-numbers from
   visible text.

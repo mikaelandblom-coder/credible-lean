@@ -177,7 +177,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 <body>
 <main>
   <h1>Credibility lab</h1>
-  <p class="lede">Pick a world, let a model fit it from the data alone, and see how close it gets to the best possible. Every world has the same panels: <b>World</b>, <b>Data</b> (one draw), <b>Accuracy</b> (many draws) and, where there is a choice to make, <b>Decide</b>.</p>
+  <p class="lede">Pick a world, let a model fit it from the data alone, and see how close it gets to the best possible. Every world has the same panels: <b>World</b>, <b>Data</b> (one draw), <b>Accuracy</b> (many draws) and <b>Decide</b> (which fit, judged on the data alone).</p>
 
   <nav class="worlds" aria-label="Worlds">
     <button type="button" data-world="regions" aria-pressed="true">Regions</button>
@@ -310,8 +310,9 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   </section>
 
   <section class="card" aria-labelledby="h-price">
-    <h2 id="h-price">Decide <span class="sub">what is worth fitting, from this draw</span></h2>
-    <div id="gp-data"></div>
+    <h2 id="h-price">Decide <span class="sub">which fit, from the data alone</span></h2>
+    <div id="ho-regions"></div>
+    <details class="more"><summary>Gain against price: what each richer choice is worth</summary><div id="gp-data"></div></details>
     <details class="more"><summary>Is correlation worth modelling? The BLUP as credibility</summary><div id="price-data"></div></details>
     <details class="more"><summary>In this world (true parameters, exact)</summary><div id="price-world"></div>
       <details><summary>Per region</summary><div class="tablewrap" id="t-price"></div></details></details>
@@ -462,6 +463,10 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <details class="more"><summary>The variances: bias and error of each pooling</summary><div class="tablewrap" id="c-bias"></div></details>
     <details class="more"><summary>In this world: what the blend form costs (exact, true parameters)</summary><div id="c-layers"></div></details>
   </section>
+  <section class="card" aria-labelledby="h-c-dec">
+    <h2 id="h-c-dec">Decide <span class="sub">which fit, from the data alone</span></h2>
+    <div id="ho-crossed"></div>
+  </section>
   </div>
 
   <!-- ===================== Layers ===================== -->
@@ -499,6 +504,10 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div class="tablewrap" id="l-many"></div>
     <details class="more"><summary>In this world: the four blends with the true moments (exact, collective known)</summary><div class="tablewrap" id="l-floor"></div></details>
   </section>
+  <section class="card" aria-labelledby="h-l-dec">
+    <h2 id="h-l-dec">Decide <span class="sub">which fit, from the data alone</span></h2>
+    <div id="ho-layers"></div>
+  </section>
   </div>
 
   <!-- ===================== Trend lines ===================== -->
@@ -525,6 +534,10 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <p class="sub" style="margin:0" id="tl-many-sub"></p>
     <div class="tablewrap" id="tl-many"></div>
   </section>
+  <section class="card" aria-labelledby="h-t-dec">
+    <h2 id="h-t-dec">Decide <span class="sub">which fit, from the data alone</span></h2>
+    <div id="ho-lines"></div>
+  </section>
   </div>
 
   <footer>
@@ -538,6 +551,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 <script src="crossed.js"></script>
 <script src="layers.js"></script>
 <script src="lines.js"></script>
+<script src="holdout.js"></script>
 <script>
 'use strict';
 (function () {
@@ -862,7 +876,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   function renderDraw() {
     const r = E.rng(state.seed);
     const { levels, data, groupEffects: trueGE } = E.draw(world, r);
-    lastData = data;
+    lastData = data; hoReset('regions');
     const bo = { balance: balTarget() }, fit = E.fitWith(state.fit, data, bo), ref = E.fitWith(state.ref, data, bo);
     renderGroupEffects(data, trueGE, (state.fit === 'grp' ? fit : ref).loyoGroups);
     renderBalance(fit, ref);
@@ -1599,7 +1613,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   function cRenderDraw() {
     const w = cWorld, { levels, data } = CR.draw(w, E.rng(cs.seed));
-    cData = data;
+    cData = data; hoReset('crossed');
     const f = CR.fit(data, { weights: cs.weights, trunc: cs.trunc, method: cs.method }), th = CR.thesisFit(data);
     warnBlock($('c-warn'), f.warnings.map(esc), cs.weights === 'anova' && cs.rho > 0 ? [`ANOVA under correlated noise: its noise correction leaves out the cross term 2σ̂ᵢⱼ, so the pools come out too low by the noise covariances, and in a balanced table all of it lands on γ̂² (Finding 42, ${lean('Model.anovaStat_unbiasedX')}). The pair estimators keep the term and are unbiased for any noise correlation.`] : []);
     // the table: per cell the truth, the own mean, the crossed rate, the thesis rate
@@ -1730,7 +1744,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   function lRenderDraw() {
     const { level, data } = LY.draw(lWorld, E.rng(ls.seed));
-    lData = data;
+    lData = data; hoReset('layers');
     const f = LY.fit(data), c = f.counts, b = BANDS(), W = data.w.map((r) => r.reduce((s, x) => s + x, 0)), Wall = W.reduce((s, x) => s + x, 0);
     const nm = ['1–2', '1–3', '2–3'], r2 = (x) => (Number.isFinite(x) ? x.toFixed(2) : '–');
     const verdict = c.uncorrelated
@@ -1827,7 +1841,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   function tRenderDraw() {
     const { target, data } = TL.draw(tWorld, E.rng(ts.seed));
-    tData = data;
+    tData = data; hoReset('lines');
     const F = Object.fromEntries(TL.FITS.map((f) => [f, TL.fit(data, f)])), o = TL.oracle(tWorld, data), j0 = F.joint, p = tWorld.params;
     const sd = (L, k) => Math.sqrt(Math.max(L[k][k], 0)), cr = (L) => (L[0][0] > 0 && L[1][1] > 0 ? (L[0][1] / Math.sqrt(L[0][0] * L[1][1])).toFixed(2) : '–');
     const rows = [
@@ -1888,14 +1902,71 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     clearTimeout(pending); pending = setTimeout(renderMany, 120);
   }
 
+  // ---------- Decide: two fits compared on held-out years (app/holdout.js), one panel per yearly world.
+  // The practitioner's question "which fit on my data?"; the score's fairness is CrossFit.integral_heldOutScore_sub.
+  const HO = window.Holdout, hoPanels = {};
+  function holdoutPanel(key, ctx) {
+    const ad = HO.ADAPTERS[key], box = $('ho-' + key), fits = ad.fits(), ids = Object.keys(fits);
+    const opt = (sel) => ids.map((id) => `<option value="${id}"${id === sel ? ' selected' : ''}>${esc(fits[id])}</option>`).join('');
+    box.innerHTML = `<p class="sub" style="margin:0 0 6px"><b>Compare two fits on the data</b>, as you would on your own: refit both on the years before each origin, predict the next year, and compare their volume-weighted squared errors year by year (a paired test). The year’s noise adds the same to both, so on average the difference is the difference of their true errors, for any distribution <span class="badge proved">proved</span> ${lean('CrossFit.integral_heldOutScore_sub')}.</p>
+      <div class="grid2">
+        <div><label for="ho-${key}-a">Fit A</label><select id="ho-${key}-a">${opt(ctx.a)}</select></div>
+        <div><label for="ho-${key}-b">Fit B</label><select id="ho-${key}-b">${opt(ctx.b)}</select></div>
+        <div><label for="ho-${key}-burn">Training years before the first origin</label><select id="ho-${key}-burn"></select></div>
+      </div>
+      <div class="btnrow" style="margin-top:10px"><button type="button" id="ho-${key}-one">This draw</button><button type="button" class="primary" id="ho-${key}-many">How often it finds the better fit (100 draws)</button></div>
+      <div id="ho-${key}-out"></div>`;
+    const P = { key, ctx, ad, job: 0 }, sel = (s) => $(`ho-${key}-${s}`);
+    const opts = () => ({ burn: +sel('burn').value, fit: ctx.fitOpts ? ctx.fitOpts() : undefined });
+    P.reset = () => {
+      P.job++;
+      const T = ad.years(ctx.data()), lo = ad.minTrain, hi = Math.max(lo, T - 3), cur = +sel('burn').value || Math.max(lo, Math.min(3, T - 3));
+      sel('burn').innerHTML = Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((v) => `<option value="${v}"${v === Math.min(Math.max(cur, lo), hi) ? ' selected' : ''}>${v} (${T - v} held-out years)</option>`).join('');
+      sel('out').innerHTML = '';
+    };
+    const nm = (s) => esc(fits[sel(s).value]);
+    sel('one').addEventListener('click', () => {
+      const c = HO.compare(ad, ctx.data(), sel('a').value, sel('b').value, opts());
+      const f = (x) => pct(Math.sqrt(Math.max(x, 0)), 2);
+      const verdict = !c.test ? 'too few held-out years for a test (needs 3)' : c.verdict === 'none'
+        ? `<b>no evidence of a difference</b> (p = ${c.test.p.toFixed(2)}): the usual answer with a few years, not a tie`
+        : `<b>${c.verdict === 'A' ? nm('a') : nm('b')} is better</b> (p = ${c.test.p.toFixed(3)})`;
+      sel('out').innerHTML = `<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Held-out year</th><th>A: typical error</th><th>B: typical error</th></tr></thead><tbody>` +
+        c.origins.map((t0, k) => `<tr><td>${t0 + 1}</td><td>${f(c.la[k])}</td><td>${f(c.lb[k])}</td></tr>`).join('') +
+        `<tr><td><b>Mean</b></td><td><b>${f(c.meanA)}</b></td><td><b>${f(c.meanB)}</b></td></tr></tbody></table></div><p class="sub" style="margin:6px 0 0">This draw: ${verdict}. The errors include the held-out year’s own noise, which no fit can remove, so they are much larger than the rate errors under Accuracy; only their difference counts.</p>`;
+    });
+    sel('many').addEventListener('click', () => {
+      const my = ++P.job, a = sel('a').value, b = sel('b').value, o = opts(), N = 100, CH = 5, parts = [];
+      let done = 0;
+      const step = () => {
+        if (my !== P.job) return;
+        parts.push(HO.power(ad, ctx.world(), a, b, CH, (ctx.seed() * 104729 + 17 + done) >>> 0, o));
+        done += CH;
+        if (done < N) { sel('out').innerHTML = `<p class="sub">Computing… ${done} of ${N} draws</p>`; setTimeout(step, 0); return; }
+        const m = HO.mergePower(parts), better = m.trueDiff < 0 ? 'A' : 'B';
+        const sig = Math.abs(m.trueDiff) > 2 * m.trueDiffSe;
+        sel('out').innerHTML = `<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Test says (5% level)</th><th>Share of draws</th></tr></thead><tbody>
+          <tr><td>A (${nm('a')}) is better</td><td>${pct(m.A, 0)}</td></tr><tr><td>B (${nm('b')}) is better</td><td>${pct(m.B, 0)}</td></tr><tr><td>No evidence of a difference</td><td>${pct(m.none, 0)}</td></tr></tbody></table></div>
+          <p class="sub" style="margin:6px 0 0">The truth, on the same origins (true levels in place of the observations): ${sig ? `<b>${better === 'A' ? nm('a') : nm('b')}</b> is better on average` : 'no clear difference'} (A’s mean squared error ${pct(Math.abs(m.trueDiff) / m.trueB, 0)} ${m.trueDiff < 0 ? 'below' : 'above'} B’s, ± ${pct(2 * m.trueDiffSe / m.trueB, 0)}). A test that rarely finds the truly better fit says: with this much history, don’t expect your data to decide; take the recommended fit. Wrong calls above 5% mean the test is over-confident here.</p>`;
+      };
+      sel('out').innerHTML = `<p class="sub">Computing… 0 of ${N} draws</p>`;
+      setTimeout(step, 0);
+    });
+    for (const s of ['a', 'b', 'burn']) sel(s).addEventListener('change', () => { P.job++; sel('out').innerHTML = ''; });
+    hoPanels[key] = P;
+    P.reset();
+    return P;
+  }
+  const hoReset = (key) => { if (hoPanels[key]) hoPanels[key].reset(); };
+
   // ---------- worlds: one shown at a time, each computed the first time it is shown
   // (charts need a visible width, and a phone should not run five simulations on load).
   const WORLDS = {
-    regions: { start: update, redraw: () => { renderDraw(); renderMany(); } },
+    regions: { start: () => { update(); holdoutPanel('regions', { a: 'blup', b: 'bs', data: () => lastData, world: () => world, seed: () => state.seed, fitOpts: () => ({ balance: balTarget() }) }); }, redraw: () => { renderDraw(); renderMany(); } },
     monthly: { start: mUpdate, redraw: mUpdate },
-    crossed: { start: cUpdate, redraw: () => {} },
-    layers: { start: lUpdate, redraw: () => {} },
-    lines: { start: tUpdate, redraw: () => {} },
+    crossed: { start: () => { cUpdate(); holdoutPanel('crossed', { a: 'crossed', b: 'thesis', data: () => cData, world: () => cWorld, seed: () => cs.seed, fitOpts: () => ({ weights: cs.weights, trunc: cs.trunc, method: cs.method }) }); }, redraw: () => {} },
+    layers: { start: () => { lUpdate(); holdoutPanel('layers', { a: 'split', b: 'unsplit', data: () => lData, world: () => lWorld, seed: () => ls.seed }); }, redraw: () => {} },
+    lines: { start: () => { tUpdate(); holdoutPanel('lines', { a: 'joint', b: 'common', data: () => tData, world: () => tWorld, seed: () => ts.seed }); }, redraw: () => {} },
   };
   let active = null;
   function showWorld(name) {
