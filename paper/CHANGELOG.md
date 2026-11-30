@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-11-30
+- Choosing cohorts: cuts of the sorted estimates chosen on held-out years still lose to one group unless the cohorts form clusters about 3τ apart (S96); groups should come from known labels. The "open" item on cross-fitted grouping is answered.
+
 ## 2026-11-29
 - §5 (variances by credibility): the volume-based ζⱼ is at most (Tⱼ − 1)/(Tⱼ + 1) in every world, for any data (Finding 51, now proved), so no region gets a zero variance.
 - §3 "What ignoring correlation costs": Bühlmann--Straub's stated MSE on correlated cohorts is off by the factor 1 − δ₋ to 1 + δ₊, first order, against a second-order efficiency loss (Finding 19, Stein 1999 §3.2); example: about 35% too low.

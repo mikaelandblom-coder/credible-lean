@@ -582,3 +582,30 @@ what was built, studied and proved. Order as they stood in the plan.
   1.01): does the held-out choice keep clipping's small gain where z* ∈ [0, 1] and avoid its large loss where z* > 1?
   *Studied 2026-11-30 (S95, `runs/clip-heldout.js`): no step.* corrBS's ẑ stays in [0, 1] even where z* = 3.7 (few regions:
   pooled variances, shrunk ρ̂), so clip, keep and the held-out choice differ by ≤ 0.12 points of the floor; the app keeps ẑ and warns.
+- [x] Grouping cohorts in two dimensions (2026-11-24, literature §10n): spatially clustered Fay–Herriot
+  (Maranzano, Mattera & Sugasawa) finds contiguous regions, each with its own collective mean and `τ²`.
+  This is the 2-D form of `KMeansBridge.lean` (in 1-D the optimal groups are intervals, Finding 14). A
+  possible app step: "group the cohorts" before the blend, with group sizes and `τ²` per group fitted
+  (no hand-set number of groups, §1). *Read 2026-11-25 (literature §10p):* their `K` by BIC and the
+  contiguity weight `φ` by a stability plateau are hand-set choices. BIC over-clusters with no regimes. In 1-D,
+  cohorts ordered by volume or time are grouped into intervals, so there is no `φ`, and `K` should come
+  from gain against price with `K = 1` as reference. *Checked 2026-11-25 (Finding 41, `notes/group-variances.md`):*
+  with its own `τ²` per group, no: a group that does not shrink collects the outliers of both tails, even with equal volumes.
+  With own means and one common `τ²`, yes, for any volumes (weighted k-means with weights `u(1 − z)²`). So the
+  app step fits own means and a common `τ²` by cuts of the sorted estimates (DP). Proved 2026-11-25:
+  `group_optimal_contiguous` (corollary of `kmeans_contiguous`). *Warning 2026-11-25 (S61):* do not choose the
+  cut of the sorted estimates by SURE: 2–74% worse than one group; the step needs a selection-aware
+  criterion (cross-fitting, or a price that includes the choice of the cut) before it is built.
+  *Criterion settled 2026-11-27 (`CrossFit.integral_heldOutScore`, handbook `res:heldout`):* leave one year
+  out, choose the cut and fit on the other years, score on the left-out year; compare cuts (and one group)
+  by the difference of the averaged scores (the noise price cancels, `integral_heldOutScore_sub`). Next: a
+  study (next free S number) of the cross-fitted cut against one group in S61's worlds, short histories (`T = 3–5`)
+  included, before the app step; the winning score is optimistic (`integral_min_score_le`), so report the
+  chosen cut's error from an outer fold. Never merge a pair by its observed gap (Finding 43).
+  *Studied 2026-11-30 (S96, `runs/group-crossfit.js`): no app step.* In S61's worlds (T = 3–10) and in two-cluster
+  worlds, the cut of the sorted estimates chosen by leave-one-year-out loses to one group in 56 of 72 worlds (mean
+  +16%): with J − 3 candidate cuts the smallest held-out score is nearly always a split. Scoring two whole
+  procedures (one group against a cut re-chosen in each fold) is selection-aware and halves the loss, but still
+  loses without structure (+9% mean, up to +20%) and wins only with clusters ≥ 3τ apart. Even the cut of the true
+  order gains only in clusters (−7% mean). Grouping from the data's own estimates is parked; groups come from known
+  labels (the app's "BLUP groups"). The 2-D (spatial) form inherits the same problem.

@@ -221,14 +221,15 @@ close them (agreed with the owner 2026-11-28), in the order of work below.
 5. **G3b. Clipping an estimated `ẑ`** — *Done 2026-11-28* (`ClipHeldOut.lean`, S83): a held-out `ẑ` can be clipped
    safely iff `z* ∈ [0, 1]` (`integral_sq_blend_clip_le_iff`), but `z*` is unknown and a true `z* > 1` makes clipping
    costly (+30% in Finding 36's two-cohort example); in sample clipping can hurt slightly even with `z* ∈ [0, 1]` (S83).
-   The app keeps `ẑ` and warns; a held-out "clip or keep" choice is in Pending.
+   The app keeps `ẑ` and warns; a held-out "clip or keep" choice changes nothing (S95).
 6. **G2b. Damping for the rates' MSE** (*exploration*; study first). S12: the rates want less damping
    than S3. Does any first-order `θ*` for the rates' loss beat S3 by more than 2 points? If not, park
    it with that result.
-7. **G5a. Study: cross-fitted cut against one group** (Default env; next free S number): S61's worlds,
-   `T = 3–5` included, the chosen cut's error from an outer fold (the Pending item "Grouping cohorts").
-8. **G5b. App step "group the cohorts"** if step 7 wins: cuts of the sorted estimates by DP, the cut
-   by held-out score, one group as reference. No new Lean.
+7. **G5a. Study: cross-fitted cut against one group** — *Done 2026-11-30 (S96):* no. Cuts chosen on held-out years
+   lose to one group in every world without strong structure (+10 to +64%); comparing two whole procedures
+   (one group against a cut re-chosen in each fold) halves the loss (+3 to +20%) and wins only with two
+   clusters ≥ 3τ apart (up to −12%).
+8. **G5b. App step "group the cohorts"** — not built (S96). Groups come from known labels (the "BLUP groups" fit).
 
 Not planned: the jackknife MSEP of corrBS stays numerical (labelled so in the app).
 After each step: update its gap above, the app badge (`gap:` in `engine.js`) and the documents as in
@@ -497,26 +498,6 @@ Finished items are in `studies/PLAN-done.md`.
   shows per draw the two portfolio-level errors and the estimated under-pricing (gap to the cross-fitted level ± 2 SE),
   and under Many draws the share balanced and the bias as priced against unbalanced. Open: a bias-aware variant if a
   portfolio must not be under-priced.
-- [ ] Grouping cohorts in two dimensions (2026-11-24, literature §10n): spatially clustered Fay–Herriot
-  (Maranzano, Mattera & Sugasawa) finds contiguous regions, each with its own collective mean and `τ²`.
-  This is the 2-D form of `KMeansBridge.lean` (in 1-D the optimal groups are intervals, Finding 14). A
-  possible app step: "group the cohorts" before the blend, with group sizes and `τ²` per group fitted
-  (no hand-set number of groups, §1). *Read 2026-11-25 (literature §10p):* their `K` by BIC and the
-  contiguity weight `φ` by a stability plateau are hand-set choices. BIC over-clusters with no regimes. In 1-D,
-  cohorts ordered by volume or time are grouped into intervals, so there is no `φ`, and `K` should come
-  from gain against price with `K = 1` as reference. *Checked 2026-11-25 (Finding 41, `notes/group-variances.md`):*
-  with its own `τ²` per group, no: a group that does not shrink collects the outliers of both tails, even with equal volumes.
-  With own means and one common `τ²`, yes, for any volumes (weighted k-means with weights `u(1 − z)²`). So the
-  app step fits own means and a common `τ²` by cuts of the sorted estimates (DP). Proved 2026-11-25:
-  `group_optimal_contiguous` (corollary of `kmeans_contiguous`). *Warning 2026-11-25 (S61):* do not choose the
-  cut of the sorted estimates by SURE: 2–74% worse than one group; the step needs a selection-aware
-  criterion (cross-fitting, or a price that includes the choice of the cut) before it is built.
-  *Criterion settled 2026-11-27 (`CrossFit.integral_heldOutScore`, handbook `res:heldout`):* leave one year
-  out, choose the cut and fit on the other years, score on the left-out year; compare cuts (and one group)
-  by the difference of the averaged scores (the noise price cancels, `integral_heldOutScore_sub`). Next: a
-  study (next free S number) of the cross-fitted cut against one group in S61's worlds, short histories (`T = 3–5`)
-  included, before the app step; the winning score is optimistic (`integral_min_score_le`), so report the
-  chosen cut's error from an outer fold. Never merge a pair by its observed gap (Finding 43).
 - [ ] *Parked (owner, 2026-11-25: a size trend is niche; tariffs usually carry size already).* Volume trend as a
   design column (S62): the offset `E μⱼ = α + γ log wⱼ`, a fit "BLUP with log volume" (`res:blup`,
   X = `[1, log w]`). Build only if real data show a slope: regress `μ̂ⱼ` on `log wⱼ` with weights `1/(τ̂² + D̂ⱼ)`

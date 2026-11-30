@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S95, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S96, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S96 | `runs/group-crossfit.js` | Grouping by a cut of the sorted estimates, chosen on held-out years: loses to one group in 56 of 72 worlds (many candidate cuts: the minimum score is nearly always a split); one group against the whole procedure halves the loss but wins only with clusters ≥ 3τ apart; no app step |
 | S95 | `runs/clip-heldout.js` | Clip or keep ẑ chosen on held-out years: no difference anywhere (≤ 0.12 points of the floor), because corrBS's ẑ stays in [0, 1] even where z* = 3.7: with 2–4 regions it pools the variances and shrinks ρ̂, so its K̂ cannot show σ₁ < σ₂ρ; the floor's own clip cost is ≤ 4.8 points; no app step |
 | S94 | `runs/bs-tau-bias.js`, `app/engine.js` | Finding 49 sized in the app's worlds: BS's τ̂² estimates τ² − c̄ with c̄ = 13% of τ² at ρ = 0.3, 26% at ρ = 0.6, 52% at T = 5, ≈ 100% at τ = 0.05; group levels and σⱼ spread lower it further; knowing τ² would save BS 10–17 points of the floor, about 10 of them the price of estimating τ² at all |
 | S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error; size bands: noise uncorrelated across bands despite overdispersed counts, band split = layer split |
@@ -1403,3 +1404,18 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     5–13× the floor (J = 4, ρ = 0.6: corrBS 1032, BS 1279, pool 1027, BLUP 1016; J = 8, ρ = 0: 752 / 982 / 482 / 751):
     the floor knows σⱼ and leans on the quiet regions' means; no fit can estimate that from five years. A corner of the
     parameter space (tiny τ against a 16-fold variance spread).
+- S96. *[numerical]* **Grouping cohorts by a cut chosen on held-out years** (PLAN G5a; S61; `CrossFit.integral_heldOutScore`).
+    `runs/group-crossfit.js`, 400 paired draws per world, against one group (BS), own group means and one common τ̂²
+    (`group_optimal_contiguous`). Worlds: S61's (app / thesis regime, J 8 / 20, T 3 / 5 / 10, a level trend in volume
+    β ∈ {0, 1, 2}·τ) and two-cluster worlds (random halves at ±κτ, κ ∈ {1, 2, 3}): 72. **G-CV** (one group or each cut
+    of the sorted estimates, the lowest leave-one-year-out score, refit on all years): worse than one group in 56, better
+    in 7 (only clusters, κ ≥ 2–3); without structure +10 to +64%, and it splits in 59–100% of draws. The score is
+    unbiased for every candidate, but the minimum over J − 2 noisy scores is not (`integral_min_score_le`): with
+    one-year noise in each score, a split nearly always wins somewhere. **G-CVp** (one group against the whole
+    procedure "two groups, SURE cut", re-run inside each fold: two candidates, the selection inside the procedure is
+    scored too): mean +9.2% without structure (range +2.8 to +20.0), +5.6% under a trend, +1.4% in clusters (−11.7 to
+    +15.8), splitting in 12–69% of draws. S61's SURE cut: +44 / +30 / +12. **Reference:** the SURE cut of the *true*
+    level order is −1.0 / +2.8 / −7.0: even a perfect sort gains little unless the cohorts really form separated
+    groups. **Consequence.** No app step "group the cohorts" (G5b): the gain is confined to two clusters ≥ 3τ apart,
+    where the cohort means are visibly bimodal and a label usually exists; groups come from known labels (the app's
+    "BLUP groups"). The 2-D spatial version (literature §10n) is parked with it.
