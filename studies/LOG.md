@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S94, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S95, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -105,6 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S95 | `runs/clip-heldout.js` | Clip or keep ẑ chosen on held-out years: no difference anywhere (≤ 0.12 points of the floor), because corrBS's ẑ stays in [0, 1] even where z* = 3.7: with 2–4 regions it pools the variances and shrinks ρ̂, so its K̂ cannot show σ₁ < σ₂ρ; the floor's own clip cost is ≤ 4.8 points; no app step |
 | S94 | `runs/bs-tau-bias.js`, `app/engine.js` | Finding 49 sized in the app's worlds: BS's τ̂² estimates τ² − c̄ with c̄ = 13% of τ² at ρ = 0.3, 26% at ρ = 0.6, 52% at T = 5, ≈ 100% at τ = 0.05; group levels and σⱼ spread lower it further; knowing τ² would save BS 10–17 points of the floor, about 10 of them the price of estimating τ² at all |
 | S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error; size bands: noise uncorrelated across bands despite overdispersed counts, band split = layer split |
 | S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
@@ -1384,3 +1385,21 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     itself, the gap to the floor that remains.
     **App:** the τ̂² step's note and a line "BS also lowers τ²" with this world's exact numbers in the card "Is
     correlation worth modelling?".
+- S95. *[numerical]* **Clip or keep ẑ, chosen on held-out years** (PLAN Pending; Finding 36, S83; owner 2026-11-28).
+    `runs/clip-heldout.js`: corrBS with ẑⱼ kept (the app), clipped to [0, 1] (b, μ̂ unchanged), and chosen per data set by
+    the lower leave-one-year-out score (`Engine.loyoLoss`; `CrossFit.integral_heldOutScore`), 300 paired draws. Worlds:
+    the only ones where the app's model puts z* well above 1 (J = 2–4, equal volumes, τ ∈ {0.05, 0.1}, ρ 0.6–0.95, σⱼ
+    spread 1–2, T 5 / 10: z* up to 3.72; with J = 8 the largest z* in a broad scan is 1.03) and 8 app worlds. **Result.**
+    Clipping and the held-out choice change nothing: clip − keep ≤ 0.12 points of the floor (worse beyond 2 SE in 5 of
+    80 worlds), choose − keep ≤ 0.04, regret of the choice ≤ 0.04. Even the floor (true K) loses only up to 4.8 points
+    by clipping (z* = 3.72 for the quiet region, J = 2, ρ = 0.95, τ = 0.05, T = 5): g(z* − 1)² is small because g, the
+    variance of the quiet region's contrast with the collective, is. **Why ẑ never follows z*.** corrBS's ẑ leaves [0, 1]
+    in no draw at all in about two thirds of the 30 worlds with z* > 1.05 (at most 22% of draws, and by little): with two regions its credibility-weighted
+    variances are fully pooled (σ̃₁ = σ̃₂ against true 3.0 and 4.8) and ρ̂ is shrunk (0.62 against 0.95), so its K̂ never
+    shows σ₁ < σ₂ρ (Finding 3's condition for z* > 1); with own-data variances (`vcW: 'own'`) ẑ₁ > 1 in 27% of draws.
+    **Consequence.** No held-out "clip or keep" step: the app keeps ẑ and its "z > 1" warning. The large clip cost of
+    Finding 36 (+30%) needs a fit that can see a quiet region's variance, which corrBS's pooling deliberately gives up.
+    *Side note (logged, not chased):* with σⱼ² spread ×1/16–16, τ = 0.05 and T = 5, every fit, the pool included, is at
+    5–13× the floor (J = 4, ρ = 0.6: corrBS 1032, BS 1279, pool 1027, BLUP 1016; J = 8, ρ = 0: 752 / 982 / 482 / 751):
+    the floor knows σⱼ and leans on the quiet regions' means; no fit can estimate that from five years. A corner of the
+    parameter space (tiny τ against a 16-fold variance spread).

@@ -575,3 +575,10 @@ what was built, studied and proved. Order as they stood in the plan.
   at τ = 0.05; knowing τ² saves BS 10–17 points of the floor, about 10 of them the price of estimating it at all. `Engine.bsTauBias` (exact E τ̂² and its
   three channels, Node test against Monte Carlo); the τ̂² step's note; the line "BS also lowers τ²" in the card
   "Is correlation worth modelling?" with this world's numbers.
+- [x] Clip or keep `ẑ`, chosen on held-out years (2026-11-28, owner: "in real life you don't know if the true z is in
+  [0, 1]"; Finding 36, S83). Score corrBS with `ẑⱼ` kept against `ẑⱼ` clipped by the leave-one-year-out score
+  (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study
+  in worlds that can put z* well above 1 (a quiet region beside noisier correlated ones; the app's worlds reach only
+  1.01): does the held-out choice keep clipping's small gain where z* ∈ [0, 1] and avoid its large loss where z* > 1?
+  *Studied 2026-11-30 (S95, `runs/clip-heldout.js`): no step.* corrBS's ẑ stays in [0, 1] even where z* = 3.7 (few regions:
+  pooled variances, shrunk ρ̂), so clip, keep and the held-out choice differ by ≤ 0.12 points of the floor; the app keeps ẑ and warns.

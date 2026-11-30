@@ -406,11 +406,6 @@ Finished items are in `studies/PLAN-done.md`.
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
   substitute: small classes' rates are near the collective, so their σⱼ² is near the pooled one; held out it is
   ≥ BS (small classes 104.7 [100.5, 109.2]). No app change.
-- [ ] Clip or keep `ẑ`, chosen on held-out years (2026-11-28, owner: "in real life you don't know if the true z is in
-  [0, 1]"; Finding 36, S83). Score corrBS with `ẑⱼ` kept against `ẑⱼ` clipped by the leave-one-year-out score
-  (`CrossFit.integral_heldOutScore`, unbiased for any rule) and show it beside the "z > 1" warning. First a study
-  in worlds that can put z* well above 1 (a quiet region beside noisier correlated ones; the app's worlds reach only
-  1.01): does the held-out choice keep clipping's small gain where z* ∈ [0, 1] and avoid its large loss where z* > 1?
 - [ ] Cohort trend lines step (2026-11-27, `LineResidualsMoments.integral_correctedLambda_pooled`): level + slope
   per cohort, `ŝ²` and `ρ̂ŝ²` with SUR divisors `T − 2p + tr(PᵢPⱼ)` (handbook `res:lineResid`), corrected `Λ̂`,
   joint damped BLUP (S67); show the 2 × 2 `Z`. Engine helpers exist in `studies/runs/vector-lambda-shocks.js`.
