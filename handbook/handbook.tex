@@ -586,6 +586,28 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   $(LK^{-1})_{j\cdot}$ is another row of the same predictor; its entries change with the gauge, so don't compare them across models.
 \end{caveat}
 
+\begin{result}[Tariff first, then experience]\label{res:tariffThenExperience}
+  Entity means $y_j = (F\beta)_j + x_j^\top\delta + U_j + \varepsilon_j$ with $\cov\delta = \Gamma$,
+  $\cov U = \tau^2 I$, $\cov\varepsilon = \operatorname{diag}(r_j)$ ($r_j = \sigma^2/w_j$). The best linear
+  unbiased predictor of $(F\beta)_j + x_j^\top\delta + U_j$ is
+  \[
+    t_j + z_j(y_j - t_j), \qquad z_j = \frac{\tau^2}{\tau^2 + r_j},
+  \]
+  with the tariff $t = F\hat\beta + X\hat\delta$ the ridge GLS fit in the weights $1/(\tau^2 + r_j)$, penalty
+  $\delta^\top\Gamma^{-1}\delta$. Under Zellner's prior $\Gamma = g(X^\top MX)^{-1}$ ($M$ the GLS metric with $F$
+  projected out) the ridge slope is $\gamma\hat\delta_{\mathrm{GLS}}$, $\gamma = g/(1 + g)$, and
+  $E[\hat\delta_{\mathrm{GLS}}^\top X^\top MX\,\hat\delta_{\mathrm{GLS}}] = k(1 + g)$, $k$ covariates; so
+  $\hat\gamma = (1 - k/\chi^2)^+$ (Copas).
+  \lean{Credibility.Core.blup_eq_tariff_add_z}
+  \lean{Credibility.Core.blup_eq_tariff_add}
+  \lean{Credibility.Core.ridgeTariff_zellner}
+  \lean{Credibility.Core.integral_glsSlope_quad}
+\end{result}
+\use Credibility on top of a GLM: fit the tariff in credibility weights, not volume weights, shrink its covariate part by $\hat\gamma$, then blend each entity toward its own tariff.
+\begin{caveat}
+  $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55.
+\end{caveat}
+
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
 
@@ -2059,8 +2081,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerMoments.covariance_csum_disjoint}
   \item[{54. Only shocks shared by the bands correlate them.}] With a claim stream per band, $\operatorname{cov} = \operatorname{cov}(N_a, N_b)E g_aE g_b$; overdispersion within a band does not matter (Wisconsin: counts 2--3$\times$ Poisson, band correlation $0.02$).
   \lean{Credibility.LayerMoments.covariance_csum_streams}
-  \item[{55. Tariff first, then experience, is the joint BLUP.}] Fit the tariff in credibility weights $1/(\tau^2 + \sigma^2/w_j)$, shrink its covariate part by $\gamma = 1 - k/\chi^2$ (Copas; exact moment estimator under Zellner's prior), then blend each entity toward its tariff with $z_j$; if a tariff cell shares year shocks use $\gamma_Q = 1 - Q/((T-1)\chi^2)$ from per-year fits (Wisconsin: $Q = 137$ on 44 df). Rests on Henderson's equations; not yet formalized.
-  \lean{Matrix.hendersonMME}
+  \item[{55. Tariff first, then experience, is the joint BLUP.}] Fit the tariff in credibility weights $1/(\tau^2 + \sigma^2/w_j)$, shrink its covariate part by $\gamma = 1 - k/\chi^2$ (Copas; exact moment estimator under Zellner's prior), then blend each entity toward its tariff with $z_j$ (Result~\ref{res:tariffThenExperience}); if a tariff cell shares year shocks use $\gamma_Q = 1 - Q/((T-1)\chi^2)$ from per-year fits (Wisconsin: $Q = 137$ on 44 df; not yet formalized).
+  \lean{Credibility.Core.blup_eq_tariff_add_z}
+  \lean{Credibility.Core.integral_glsSlope_quad}
 \end{description}
 
 \end{document}

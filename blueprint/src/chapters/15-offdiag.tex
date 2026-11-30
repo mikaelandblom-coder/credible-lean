@@ -144,17 +144,158 @@ form of $V^{-1}$ when the number of random effects is small.
   $d^{*T}y = \ell^TV^{-1}y - \ell^TV^{-1}X(X^TV^{-1}X)^{-1}X^TV^{-1}y$, the same.
 \end{proof}
 
+\subsection{Tariff first, then experience}
+
+Entity means $y_j = (F\beta)_j + x_j^T\delta + U_j + \varepsilon_j$: fixed effects $\beta$ (the
+intercept $\mu$ is $F = \mathbf 1$), random covariate effects $\delta \sim (0, \Gamma)$, entity levels
+$U \sim (0, \tau^2 I)$, noise $\varepsilon \sim (0, R)$ (the thesis' $R = \operatorname{diag}(\sigma^2/w_j)$),
+uncorrelated. With $D = \tau^2 I + R$: $\cov(y) = X\Gamma X^T + D$, and the target
+$\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^T + \tau^2 I)e_j$.
+
+\begin{definition}[Ridge GLS tariff]\label{def:RidgeTariff}
+  \lean{Credibility.Core.RidgeTariff, Credibility.Core.tariff}
+  \leanok
+  $(\hat\beta, \hat\delta)$ is the ridge GLS tariff in the metric $D$ with penalty $\delta^T\Gamma^{-1}\delta$
+  if the residual $r = y - F\hat\beta - X\hat\delta$ has $F^TD^{-1}r = 0$ and $X^TD^{-1}r = \Gamma^{-1}\hat\delta$.
+  The tariff is $t = F\hat\beta + X\hat\delta$.
+\end{definition}
+
+\begin{lemma}[It is Henderson's system in $D$]\label{lem:ridgeTariff_iff_mme}
+  \lean{Credibility.Core.ridgeTariff_iff_mmeSolution}
+  \leanok
+  \uses{def:RidgeTariff, lem:mme_dot}
+  $(\hat\beta, \hat\delta)$ is the ridge GLS tariff in $D$ iff it solves the mixed-model equations
+  with fixed design $F$, random design $X$, $G = \Gamma$ and noise $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $F^TD^{-1}r$ and $X^TD^{-1}r$.
+\end{proof}
+
+\begin{lemma}[Value of the BLUP]\label{lem:blup_dot_gls}
+  \lean{Credibility.Core.blup_dotProduct_of_gls}
+  \leanok
+  \uses{def:Blup, lem:mme_dot}
+  If $K \succ 0$, $F$ has full column rank and $\hat\beta$ is the GLS estimate in $K$, then
+  $d^{*T}y = x_0^T\hat\beta + \ell^TK^{-1}(y - F\hat\beta)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $d^*$ and use the symmetry of $K^{-1}$ and $(F^TK^{-1}F)^{-1}$.
+\end{proof}
+
+\begin{theorem}[Tariff first, then experience, is the joint BLUP]\label{thm:tariffThenExperience}
+  \lean{Credibility.Core.blup_eq_tariff_add}
+  \leanok
+  \uses{def:RidgeTariff, def:Blup}
+  Let $\Gamma \succ 0$, $\tau^2 \ge 0$, $R \succ 0$, $F$ of full column rank, and $(\hat\beta, \hat\delta)$
+  the ridge GLS tariff in $D = \tau^2 I + R$ with tariff $t$. The BLUP of $\theta_j$
+  ($K = X\Gamma X^T + D$, $\ell = (X\Gamma X^T + \tau^2 I)e_j$, $x_0 = F^Te_j$) is
+  $t_j + \tau^2\,(D^{-1}(y - t))_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:ridgeTariff_iff_mme, thm:hendersonMME, lem:blup_dot_gls, lem:mme_posDef}
+  The entity level is absorbed into the noise $D$. By Henderson's theorem $\hat\delta = \Gamma X^TV^{-1}(y - F\hat\beta)$
+  and $\hat\beta$ is GLS in $V$, so the BLUP is $(F\hat\beta)_j + ((X\Gamma X^T + \tau^2I)V^{-1}(y - F\hat\beta))_j$.
+  Here $X\Gamma X^TV^{-1}(y - F\hat\beta) = X\hat\delta$ and, since $DV^{-1} = I - X\Gamma X^TV^{-1}$,
+  $V^{-1}(y - F\hat\beta) = D^{-1}(y - t)$.
+\end{proof}
+
+\begin{corollary}[Bühlmann's $z_j$ toward the tariff]\label{cor:tariffThenExperience_z}
+  \lean{Credibility.Core.blup_eq_tariff_add_z}
+  \leanok
+  \uses{thm:tariffThenExperience}
+  With $R = \operatorname{diag}(r_j)$, $r_j > 0$, the BLUP of $\theta_j$ is $t_j + z_j(y_j - t_j)$,
+  $z_j = \tau^2/(\tau^2 + r_j)$: the tariff is fitted in the credibility weights $1/(\tau^2 + r_j) = z_j/\tau^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:tariffThenExperience}
+  $D^{-1}$ is diagonal with entries $1/(\tau^2 + r_j)$.
+\end{proof}
+
+\begin{definition}[Metric off the fixed effects; GLS slope]\label{def:offFixed}
+  \lean{Credibility.Core.offFixed, Credibility.Core.glsSlope}
+  \leanok
+  $M = D^{-1} - D^{-1}F(F^TD^{-1}F)^{-1}F^TD^{-1}$ and the plain GLS slope
+  $\hat\delta_{\mathrm{GLS}} = (X^TMX)^{-1}X^TMy$.
+\end{definition}
+
+\begin{theorem}[The ridge slope]\label{thm:ridgeTariff_slope}
+  \lean{Credibility.Core.ridgeTariff_slope}
+  \leanok
+  \uses{def:RidgeTariff, def:offFixed}
+  If $D \succ 0$ and $F$ has full column rank, a ridge GLS tariff has $(X^TMX + \Gamma^{-1})\hat\delta = X^TMy$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc}
+  The first condition gives $\hat\beta = (F^TD^{-1}F)^{-1}F^TD^{-1}(y - X\hat\delta)$, so
+  $D^{-1}r = M(y - X\hat\delta)$; insert it in the second.
+\end{proof}
+
+\begin{theorem}[Zellner's prior: one factor]\label{thm:ridgeTariff_zellner}
+  \lean{Credibility.Core.ridgeTariff_zellner}
+  \leanok
+  \uses{def:RidgeTariff, def:offFixed}
+  If moreover $X^TMX \succ 0$ and $\Gamma = g(X^TMX)^{-1}$ with $g > 0$, then
+  $\hat\delta = \frac{g}{1 + g}\,\hat\delta_{\mathrm{GLS}}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ridgeTariff_slope}
+  $\Gamma^{-1} = g^{-1}X^TMX$, so the slope equation reads $(1 + g^{-1})X^TMX\,\hat\delta = X^TMy$.
+\end{proof}
+
+\begin{lemma}[Properties of $M$]\label{lem:offFixed}
+  \lean{Credibility.Core.transpose_mul_offFixed, Credibility.Core.offFixed_transpose,
+        Credibility.Core.offFixed_mul, Credibility.Core.offFixed_mul_mul_offFixed}
+  \leanok
+  \uses{def:offFixed}
+  For $D \succ 0$ and $F$ of full column rank: $F^TM = 0$, $M^T = M$, $MF = 0$, $MDM = M$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, lem:mme_dot}
+  Direct computation with $(F^TD^{-1}F)(F^TD^{-1}F)^{-1} = I$ and $D^{-1}D = I$.
+\end{proof}
+
+\begin{lemma}[Expectation of a quadratic form in linear statistics]\label{lem:integral_quad_mulVec}
+  \lean{Credibility.Core.integral_quad_mulVec}
+  \leanok
+  For any square-integrable data with means $m$ and covariances $V$:
+  $E[(Ly)^TB(Ly)] = \sum_{a,b}B_{ab}(LVL^T)_{ab} + (Lm)^TB(Lm)$. No distribution is assumed.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bilinearity of the covariance and $E[XY] = \cov(X, Y) + EX\,EY$.
+\end{proof}
+
+\begin{theorem}[Copas' shrinkage is the moment estimator]\label{thm:integral_glsSlope_quad}
+  \lean{Credibility.Core.integral_glsSlope_quad}
+  \leanok
+  \uses{def:offFixed, lem:integral_quad_mulVec}
+  For any square-integrable data with means $F\beta$ and covariance $X\Gamma X^T + D$,
+  $\Gamma = g(X^TMX)^{-1}$, the plain GLS slope has $E[\hat\delta^TX^TMX\hat\delta] = k(1 + g)$, $k$ the
+  number of covariates. So $\hat g = \chi^2/k - 1$ is unbiased for $g$, and Copas'
+  $\hat\gamma = 1 - k/\chi^2$ estimates $\gamma = g/(1 + g)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_quad_mulVec, lem:offFixed, lem:mme_dot}
+  With $L = (X^TMX)^{-1}X^TM$: $LF = 0$, and $MDM = M$ gives $LVL^T = \Gamma + (X^TMX)^{-1} = (g + 1)(X^TMX)^{-1}$;
+  the trace against $X^TMX$ is $(g + 1)k$.
+\end{proof}
+
 \begin{remark}[Finding 55: tariff first, then experience]\label{rem:tariffThenExperience}
-  Take entity means $y_j = \mu + x_j^T\delta + U_j + \varepsilon_j$ with random covariate effects
-  $\delta \sim (0, \Gamma)$, entity levels $U_j \sim (0, \tau^2)$ and noise $\varepsilon_j \sim (0, \sigma^2/w_j)$.
-  Henderson's equations with the entity block absorbed give the joint BLUP of $\mu + x_j^T\delta + U_j$
-  in two steps: a ridge GLS tariff in the credibility weights $1/(\tau^2 + \sigma^2/w_j)$, then Bühlmann's
-  $z_j$ toward that tariff. Under Zellner's prior $\Gamma = g(X^TMX)^{-1}$ the ridge step is the GLS slope
-  times $\gamma = g/(1+g)$, and $E[\hat\delta^TX^TMX\hat\delta] = k(1+g)$ makes Copas'
-  $\hat\gamma = 1 - k/\chi^2$ the moment estimator. When a tariff cell shares year shocks, $\chi^2$ must be
-  read against the year-to-year spread $Q$ of per-year fits: $\hat\gamma_Q = 1 - Q/((T-1)\chi^2)$
-  (Wisconsin data: $Q = 137$ on 44 degrees of freedom). Checked exactly in \texttt{runs/two-level-exact.js};
-  not yet formalized.
+  \uses{thm:tariffThenExperience, thm:ridgeTariff_zellner, thm:integral_glsSlope_quad}
+  So the order ``shrink the tariff, then blend the experience'' is the BLUP's; what can go wrong is the weights
+  (a tariff fitted in volume weights, then the same blend, costs 0.6\% of MSE at the median in 200 random
+  worlds, \texttt{runs/two-level-exact.js}). Hachemeister's collective is the case $\Gamma^{-1} = 0$.
+  Not yet formalized: when a tariff cell shares year shocks, $\chi^2$ must be read against the year-to-year
+  spread $Q$ of per-year fits, $\hat\gamma_Q = 1 - Q/((T-1)\chi^2)$ (Wisconsin data: $Q = 137$ on 44 degrees
+  of freedom).
 \end{remark}
 
 \section{Damping}

@@ -413,8 +413,8 @@ Finished items are in `studies/PLAN-done.md`.
   split credibility 98.4, a tie with BS split alone (98.2), Gini lower (19 vs 23). Item 5 parked: no shared year
   shock within entity type or county (ρ ≤ 0.01). Open: 6 (two-level blend: tariff shrink, then experience).
   *Step 6, 2026-11-30 (S99, Finding 55):* tariff-then-experience is the joint BLUP; Copas' γ = its moment estimator;
-  cell-level year shocks need γ_Q = 1 − Q/((T − 1)χ²) (LGPIF: 0.36–0.75, deviance 100.2, × split 98.9). Open: Lean
-  proof of Finding 55 (A)–(C) as a corollary of `Matrix.hendersonMME` (lean environment); (D) as a moment lemma.
+  cell-level year shocks need γ_Q = 1 − Q/((T − 1)χ²) (LGPIF: 0.36–0.75, deviance 100.2, × split 98.9). (A)–(C)
+  proved 2026-11-30 (`TariffBlend.lean`). Open: (D) as a moment lemma (lean environment).
   *(b) direction, owner 2026-11-29: claim-size layers, each blended.* Split each claim into layers, a pure
   premium per cohort, year and layer, and blend the layer vector (`CoreVector`, literature §10af: Clark 2011,
   Robbin 2017). Steps: (1) layer moments from claims (within-cell covariance `λE[Y_ℓY_m]`, capped fourth moments)
