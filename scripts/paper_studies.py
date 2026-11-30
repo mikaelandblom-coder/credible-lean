@@ -31,7 +31,7 @@ REAL = ("hachemeister", "workerscomp", "lgpif")
 UNI = {
     "θ": r"\theta", "ρ": r"\rho", "σ": r"\sigma", "τ": r"\tau",
     "λ": r"\lambda", "Λ": r"\Lambda", "Σ": r"\Sigma", "φ": r"\varphi",
-    "κ": r"\kappa", "ζ": r"\zeta", "≥": r"\ge", "≤": r"\le", "≻": r"\succ",
+    "κ": r"\kappa", "ζ": r"\zeta", "β": r"\beta", "≥": r"\ge", "≤": r"\le", "≻": r"\succ",
     "±": r"\pm", "×": r"\times", "−": "-", "²": "^2", "₃": "_3",
     "ⱼ": "_j", "⁺": "^+", ">": ">", "<": "<", "∝": r"\propto", "∈": r"\in", "*": "^*",
 }

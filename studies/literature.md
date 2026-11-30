@@ -1877,6 +1877,13 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   *independent* band totals, not only uncorrelated ones. **For us** (Finding 62): independence of the bands is what
   makes the fitted diagonal and off-diagonal moments uncoupled, so Finding 61's cross term is zero there; used as
   an assumption (`Layers.integral_splitPrice_le_of_indep`), not proved in Lean.
+- *Second moments of a sample covariance matrix* (Anderson, *An Introduction to Multivariate Statistical
+  Analysis*, the Wishart covariance `Cov(Wᵢⱼ, Wₖₗ) = (ΣᵢₖΣⱼₗ + ΣᵢₗΣⱼₖ)/n`; with non-normal data plus a
+  fourth-cumulant term, as `Cumulants.variance_sampleCov` proves for one entry). **For us** (Finding 63): plugged
+  into the Kackar–Harville / Prasad–Rao first-order price (`g₃`) of the matrix blend, it gives the closed form
+  `(P + 1)q/(J − 1) + …` (`Layers.integral_plugInPrice_closed`); the multivariate Fay–Herriot MSE approximations
+  (Datta et al. 1991; Benavent & Morales 2016) are the same mechanism for REML/ML fits, not for the matrix blend
+  against split.
 
 ### 10ag. How LGPIF is modelled and scored (2026-11-30, for S97, PLAN root issue (c))
 - *Frees, Loss Data Analytics* (open textbook, OpenActTexts repo read 2026-11-30): ch. "Premium Foundations",

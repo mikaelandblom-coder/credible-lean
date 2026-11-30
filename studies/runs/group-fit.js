@@ -24,7 +24,9 @@
 
 const draws = +(process.argv[2] || 2000);
 let seed = 12345;
-function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed + 0.5) / 2147483648; }
+// mulberry32 (the earlier LCG overflowed double precision; fixed 2026-11-30, S105)
+function rand() { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296; }
 function rnorm() { return Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()); }
 function rexpc() { return -Math.log(rand()) - 1; } // mean 0, sd 1, skew 2
 

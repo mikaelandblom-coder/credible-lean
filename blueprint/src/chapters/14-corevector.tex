@@ -1479,3 +1479,57 @@ severity) are such predictors, and so is the matrix blend.
   matrix blend wins whatever the cross term. So: split where the band noise is uncorrelated, the matrix blend
   for layer slices (S104).
 \end{remark}
+
+\begin{lemma}[The price of the moment estimators]\label{lem:LP_moment}
+  \lean{Credibility.Layers.plugInPrice_moment}
+  \leanok
+  \uses{def:LP_price}
+  With $\hat\Lambda = B - \hat S$ ($B$ the fitted covariance of the cohort means, $\hat S$ the fitted noise of a
+  cohort mean; errors $\Delta B$, $\Delta S$), symmetric $\Lambda$, $S$, $\Delta B$, $\Delta S$ and $G = \Lambda + S$
+  invertible: $\mathrm{price}(a) = w^\top G^{-1}w$ with $w = \Delta B\,u - \Delta S\,a$, $u = G^{-1}Sa$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:LP_sub}
+  $I - Z^\ast = SG^{-1}$, so $D = (SG^{-1}\Delta B - \Delta S)G^{-1}$ and $D^\top a = G^{-1}w$.
+\end{proof}
+
+\begin{theorem}[Expected price from the fits' second moments]\label{thm:LP_moment}
+  \lean{Credibility.Layers.integral_plugInPrice_moment, Credibility.Layers.mulVec_sub_mul_apply,
+        Credibility.Layers.dotProduct_mulVec_eq_sum}
+  \leanok
+  \uses{lem:LP_moment}
+  With $\mathbb E[\Delta B_{ij}\Delta B_{kl}] = C^B_{ijkl}$, $\mathbb E[\Delta S_{ij}\Delta S_{kl}] = C^S_{ijkl}$,
+  $\mathbb E[\Delta B_{ij}\Delta S_{kl}] = C^X_{ijkl}$ and $H = G^{-1}$:
+  $\mathbb E\,\mathrm{price}(a) = \sum_{jl}H_{jl}\sum_{ik}\bigl(u_iu_kC^B_{jilk} - u_ia_kC^X_{jilk} - a_iu_kC^X_{lkji}
+  + a_ia_kC^S_{jilk}\bigr)$. No distribution is assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LP_moment}
+  Expand $w_jw_l$ and integrate term by term.
+\end{proof}
+
+\begin{theorem}[The price in closed form]\label{thm:LP_closed}
+  \lean{Credibility.Layers.integral_plugInPrice_closed, Credibility.Layers.sum_wishart}
+  \leanok
+  \uses{thm:LP_moment}
+  If $C^B_{ijkl} = (G_{ik}G_{jl} + G_{il}G_{jk})/n_B + \kappa^B_{ijkl}$, $C^S_{ijkl} = (S_{ik}S_{jl} + S_{il}S_{jk})/n_S +
+  \kappa^S_{ijkl}$ and $C^X = \kappa^X$ (sample covariances with $n_B$, $n_S$ degrees of freedom; balanced cohorts
+  $n_B = J - 1$, $n_S = J(T - 1)$; $\kappa$ the fourth-cumulant parts, zero under normal noise), then with
+  $q = (Sa)^\top G^{-1}(Sa)$
+  \[ \mathbb E\,\mathrm{price}(a) = \frac{(P + 1)\,q}{n_B} + \frac{q + \operatorname{tr}(G^{-1}S)\,a^\top Sa}{n_S} + K(\kappa). \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LP_moment}
+  $\sum_{jl}H_{jl}\sum_{ik}x_ix_k(M_{jl}M_{ik} + M_{jk}M_{il}) = \operatorname{tr}(HM)\,x^\top Mx + (Mx)^\top H(Mx)$ for
+  symmetric $M$; with $M = G$, $x = u$: $\operatorname{tr}(G^{-1}G) = P$ and $Gu = Sa$.
+\end{proof}
+
+\begin{remark}[Finding 63: when the fitted matrix blend beats split]
+  Split's bias $\beta$ (Theorem~\ref{thm:LP_nondiag}) does not fall with the number of cohorts; the matrix blend's
+  price falls like $(P + 1)q/(J - 1)$. To first order the matrix blend wins once $J - 1 > (P + 1)q/\beta$; the rule
+  is conservative, since split also pays for its fitted diagonals. In S105 (layer slices, lognormal claims) the
+  rule gives 63 and 20 cohorts; the simulated crossing is near 25 and 15.
+\end{remark}

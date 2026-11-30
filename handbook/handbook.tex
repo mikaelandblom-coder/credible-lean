@@ -1852,6 +1852,20 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   independent size bands; layer slices are never diagonal, so split is biased there (Finding 62).
 \end{caveat}
 
+\begin{result}[Matrix blend against split: the break-even]\label{res:layerBreakEven}
+  Moment fits $\hat\Lambda = B - \hat S$ ($B$ the covariance of the cohort means, $\hat S$ the noise of a cohort mean),
+  $G = \Lambda + S$, $q = (Sa)^{\mathsf T}G^{-1}(Sa)$; sample-covariance second moments with $n_B = J - 1$, $n_S = J(T - 1)$
+  degrees of freedom (balanced), $K$ the fourth-cumulant part:
+  \[ E\,\mathrm{price}(a) = \frac{(P + 1)\,q}{n_B} + \frac{q + \operatorname{tr}(G^{-1}S)\,a^{\mathsf T}Sa}{n_S} + K. \]
+  Split's bias $\beta = v^{\mathsf T}Gv$, $v = (Z_{\text{split}} - Z^\ast)^{\mathsf T}a$, does not fall with $J$.
+  \lean{Credibility.Layers.integral_plugInPrice_closed}
+  \lean{Credibility.Layers.diagonal_excess_pos}
+\end{result}
+\use Layer slices: compute $q$, $\beta$ from the fitted moments; use the matrix blend once $J - 1 > (P + 1)q/\beta$ (Finding 63).
+\begin{caveat}
+  First order and conservative (split also pays for its diagonals); far below the threshold, split.
+\end{caveat}
+
 \begin{result}[The noise of a cell's bands]\label{res:bandCov}
   $N$ claims, count and sizes independent, band functions $g, h$ of a claim's size:
   \[
@@ -2161,6 +2175,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Layers.integral_splitPrice_le_of_indep}
   \lean{Credibility.Layers.diagonal_excess_pos}
   \lean{Credibility.Layers.bestZ_two_apply}
+  \item[{63. When the fitted matrix blend beats split.}] With moment fits the matrix blend's expected first-order price is $(P + 1)q/(J - 1) + (q + \operatorname{tr}(G^{-1}S)\,a^{\mathsf T}Sa)/(J(T - 1))$ plus fourth-cumulant terms, $q = (Sa)^{\mathsf T}G^{-1}(Sa)$; split's bias stays, so the matrix blend wins once $J - 1 > (P + 1)q/\beta$ (conservative; S105: rule 63 and 20 cohorts, simulated crossing near 25 and 15).
+  \lean{Credibility.Layers.plugInPrice_moment}
+  \lean{Credibility.Layers.integral_plugInPrice_closed}
 \end{description}
 
 \end{document}

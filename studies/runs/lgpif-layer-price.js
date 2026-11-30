@@ -13,7 +13,9 @@ const D = require('./lgpif-layers.js');
 const { ids, J, w, loss, lossB, T, L, sum, zeros, add, scale, mul, mv, inv, psd, mbs } = D;
 const B = +(process.argv[2] || 400);
 let seed = 104;
-const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+// mulberry32 (the earlier LCG overflowed double precision and gave a poorly mixed bootstrap; fixed for S105)
+const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 const ones = Array(L).fill(1);
 const tr = (A) => A[0].map((_, i) => A.map((r) => r[i]));
 const sub = (A, B2) => add(A, B2, -1);
@@ -68,6 +70,8 @@ function run(name, lossArr) {
   console.log(`known moments, loss of the restricted blends: split ${pc(biasS)}, unsplit ${pc(biasU)}`);
   console.log(`fitted, extra MSE over Z*: matrix ${f2(ms(acc.m))}, split ${f2(ms(acc.s))}, unsplit ${f2(ms(acc.u))}`);
   console.log(`paired: matrix − split ${f2(diff(acc.m, acc.s))}, matrix − unsplit ${f2(diff(acc.m, acc.u))}`);
+  const dms = acc.m.map((x, i) => x - acc.s[i]).sort((x, y) => x - y);
+  console.log(`paired matrix − split, robust: median ${pc(dms[dms.length >> 1])}, quartiles ${pc(dms[dms.length >> 2])} / ${pc(dms[(3 * dms.length) >> 2])}, matrix better in ${(100 * dms.filter((x) => x < 0).length / dms.length).toFixed(0)}% of refits`);
   console.log(`Finding 61 at the truth's diagonal (first order): fitted zeros E Σ g o² ${f2(ms(acc.zeros))}, cross E Σ 2gDo ${f2(ms(acc.cross))}, cross/zeros ${(sum(acc.cross) / sum(acc.zeros)).toFixed(3)}`);
 }
 console.log(`S104: LGPIF, ${J} entities, layers/bands cut at 25k, 250k; truth = full-data fit`);

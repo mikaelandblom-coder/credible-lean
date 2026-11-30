@@ -409,14 +409,15 @@ risk premium per layer. The matrix blend, in which each layer's blend also reads
 is at least as good for the total as one factor on the total (unsplit) or one factor per layer
 (split), in every world; between split and unsplit there is no fixed order (Finding 52). The layer
 moments are estimated without bias when the layers of a cell share one volume (Finding 59). But
-fitting the cross-layer moments has a price that split does not pay (Finding 61), and on the
-public Wisconsin property data the fitted matrix blend beat split for layers and tied for size
-bands (study S104). Relevant to the cards if a few large claims (medical evacuation) dominate.}
-{Does the fitted matrix blend beat split on the card data? Where should the layers be cut? It is
-open, and so is the sign of the coupling between the fits of diagonal and cross-layer moments for
-real layers.}
-{Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice}; Findings 52,
-59, 61; Bühlmann--Gisler ch.~7.}
+fitting the cross-layer moments has a price that split does not pay (Finding 61). Layer slices
+are never uncorrelated, so split is biased (Finding 62); the matrix blend's price falls like
+$(P + 1)q/(J - 1)$ and wins once $J - 1 > (P + 1)q/\beta$ (Finding 63). On the public Wisconsin
+property data the fitted matrix blend beat split for layers in 92\% of bootstrap refits, a tie
+on average (study S104). Relevant to the cards if a few large claims (medical evacuation) dominate.}
+{Does the fitted matrix blend beat split on the card data (how many cohorts against the
+break-even)? Where should the layers be cut?}
+{Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
+\hb{res:layerBreakEven}; Findings 52, 59, 61--63; Bühlmann--Gisler ch.~7.}
 
 \section{Results to review}\label{sec:review}
 

@@ -2472,10 +2472,10 @@ with its error from the same matrix (\hb{res:vecForecast}{71}).
 Fitting it needs the spread $\Lambda$ of the true lines. The spread of the
 fitted lines, corrected for the noise covariance within and between cohorts,
 is unbiased for it under any distribution, given any unbiased estimate of
-that noise covariance (\hb{res:vecSpread}{78}); the thesis's correction of
+that noise covariance (\hb{res:vecSpread}{79}); the thesis's correction of
 $\hat\tau^2$ is its one-dimensional case, and leaving out the part shared
 between cohorts biases $\hat\Lambda$ down (\study{67}). The noise covariance comes
-from the lines' residuals (\hb{res:lineResid}{79}), as in seemingly unrelated
+from the lines' residuals (\hb{res:lineResid}{80}), as in seemingly unrelated
 regressions: dividing by $T - p$ is right only when the cohorts' exposures
 have the same shape over the years; otherwise each pair has its own divisor,
 and the plain one biases $\hat\rho$ towards zero.
@@ -2524,7 +2524,7 @@ predictions, and a product of unbiased predictions is biased. The bias needs
 no delta method: it is exactly the covariance of the two predictions minus
 the covariance of the two levels, for every distribution, since the mean of
 a product is the product of the means plus the covariance
-(\hb{res:prodBias}{77}, \finding{33}). Separate predictions of uncorrelated
+(\hb{res:prodBias}{78}, \finding{33}). Separate predictions of uncorrelated
 components give no bias. With a level correlation, separate predictions
 miss it, and a positive one makes the product underprice. The bias is
 exact; the error of the product needs third and fourth moments, which
@@ -2556,7 +2556,7 @@ noises always covary: layers should not be blended apart. Disjoint bands
 can be. With one claim count $N$, independent of the sizes, the noise
 covariance of two bands with band functions $g$, $h$ of the claim size is
 $(\operatorname{Var}N - E N)\,Eg\,Eh$: zero exactly when the count is
-equidispersed (\finding{53}, \hb{res:bandCov}{76}). Real counts are
+equidispersed (\finding{53}, \hb{res:bandCov}{77}). Real counts are
 overdispersed, but that is not what matters. If each band has its own
 claim stream, the covariance is $\operatorname{cov}(N_a, N_b)\,Eg\,Eh$
 (\finding{54}): overdispersion within a band, many small claims in one
@@ -2585,11 +2585,16 @@ off-diagonal estimates can go either way (\finding{61},
 size bands of a Poisson-count cell are, so there split is never dearer in
 expectation. Layer slices never have that diagonal truth: their noise is
 correlated in every world, so split carries a fixed bias against a fitting
-price that shrinks with the data (\finding{62}). On the Wisconsin data the
-cross term does not help the matrix blend, yet with layers the matrix blend
-still wins, because split's bias from the correlated layer noise is larger
-than the matrix blend's fitting price; with size bands, whose noise is
-uncorrelated, the two tie (\study{104}).
+price that shrinks with the data (\finding{62}). That price has a closed
+form: about $(P + 1)q/(J - 1)$ for $P$ layers and $J$ cohorts, with
+$q = (Sa)^\top(\Lambda + S)^{-1}(Sa)$, so the matrix blend wins once
+$J - 1 > (P + 1)q/\beta$, $\beta$ split's bias; the rule is conservative
+(\finding{63}, \hb{res:layerBreakEven}{76}; in a simulated layer world the
+crossing comes at 15--25 cohorts, \study{105}). On the Wisconsin data the
+cross term does not help the matrix blend; with layers it beats split in
+nine bootstrap refits out of ten, by about the size of split's bias, but a
+tail of refits where its cross-layer fits go wrong makes the average a tie;
+with size bands the two are close (\study{104}).
 
 \watch
 \begin{itemize}
@@ -2613,7 +2618,7 @@ uncorrelated, the two tie (\study{104}).
     $\hat S$ look diagonal, price a single layer with split.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{76}, \hb{res:prodBias}{77} ·
+\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{78} ·
 \finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}, \finding{62} ·
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
@@ -2705,21 +2710,23 @@ findings, then what the fund shows and what it leaves open.
     expected for two good fits on five years (\finding{60}). An
     entity bootstrap around the fitted moments can: split, with one factor
     per layer, is biased because the layers' noise is correlated (about
-    0.5), and the matrix blend over the layers removes that bias for a
-    smaller fitting price, 14\% of the floor better than split; blending
-    the total alone costs about 2.6 floors more (\finding{61}, \study{104}). With size bands
+    0.5), and the matrix blend over the layers usually removes that bias
+    for a smaller fitting price (better than split in 92\% of refits, by
+    about 11\% of the floor), though its average is a tie because of a
+    tail of bad refits; blending the total alone costs about 1.8 floors
+    more (\finding{61}, \finding{63}, \study{104}). With size bands
     (claim counts and sizes per band), whose noise is uncorrelated, split
-    and the matrix blend tie. The moments are the unbiased layer estimates
+    and the matrix blend are close. The moments are the unbiased layer estimates
     of \hb{res:layerEstimation}{74} (\finding{59}).
   \item \emph{Bands are uncorrelated although counts are overdispersed.}
     Band counts vary about two to three times more than a Poisson count, yet the
     bands' noise is uncorrelated. A common overdispersed count would
     correlate them; separate claim streams per band do not
-    (\finding{54}, \hb{res:bandCov}{76}). So the overdispersion here is
+    (\finding{54}, \hb{res:bandCov}{77}). So the overdispersion here is
     band by band.
   \item \emph{Frequency times severity under-prices.} Blending frequency and
     mean severity separately and multiplying under-prices by 9\%, the
-    product's bias (\hb{res:prodBias}{77}). Its estimated correction is
+    product's bias (\hb{res:prodBias}{78}). Its estimated correction is
     noise, and once the level is rescaled the product is no better than the
     unsplit blend. The layer blends are linear in the losses; the product is
     not.
@@ -2792,8 +2799,10 @@ costing.
 For experience rating of single risks with heavy-tailed claims:
 \begin{itemize}
   \item \emph{Blend per layer, not the total}; where the layers' noise is
-    correlated (layers of the same claims), blend the layer vector with the
-    matrix blend; where it is not (size bands), split is as good and simpler.
+    correlated (layers of the same claims), the matrix blend over the layer
+    vector usually beats split, and with enough cohorts surely
+    (\finding{63}); where it is not (size bands), split is as good and
+    simpler.
   \item \emph{With a tariff, use the three steps} and the year-aware factor
     $\gamma_Q$; expect the tariff to add little when its effects move from
     year to year, and the steps to stop it from costing.
@@ -2834,7 +2843,7 @@ separately (Gisler; robust credibility), not tried here.
     against actual by band of prediction.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{76}, \hb{res:prodBias}{77}, \hb{res:tariffThenExperience}{26} ·
+\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{78}, \hb{res:tariffThenExperience}{26} ·
 \finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},

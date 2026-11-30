@@ -113,6 +113,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 59 | Layer moments are unbiased only with one volume per cell | partly |
 | 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
 | 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
+| 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
@@ -1230,8 +1231,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    matrix blend pays more unless `E[Dₖₖoₖ]` is negative enough, a fourth-moment coupling between the fits of
    diagonal and off-diagonal moments; layer slices of the same claims have such a coupling (Finding 53), so
    its sign for real layers was open (answered in Finding 62). Not covered: a non-diagonal truth, where split also has a bias.
-   On the Wisconsin data (S104, entity bootstrap) the cross term is positive, about 1.0–1.4 times the
-   fitted-zeros term, for layers and for size bands: there the errors do not cooperate.
+   On the Wisconsin data (S104, entity bootstrap; corrected rerun) the cross term is positive, about 0.6–0.8
+   times the fitted-zeros term, for layers and for size bands: there the errors do not cooperate.
 
 62. **Finding 61's cross term: zero for independent size bands, beside the point for layer slices (proved:
    `Layers.integral_matrixPrice_sub_splitPrice`, `integral_splitPrice_le`, `integral_mul_bilinear_eq_zero`,
@@ -1243,7 +1244,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    split's included, loses a fixed positive amount on a layer's premium even with known moments. The fitting
    price is of the order of the estimation variance (`1/n`), so with enough data the matrix blend beats split
    whatever the cross term's sign: for layers the trade-off is split's bias against the matrix blend's price
-   (S104: the matrix blend wins on the Wisconsin layers). (b) *Where the truth is diagonal, the coupling is
+   (Finding 63; S104: on the Wisconsin layers the matrix blend wins in 92% of bootstrap refits, a tie in the
+   mean). (b) *Where the truth is diagonal, the coupling is
    zero.* Size bands of a cell with a Poisson count are independent (Poisson thinning); with independent band
    levels too, every fitted off-diagonal moment (`Ŝᵢₖ`, `Λ̂ᵢₖ`) is a sum `Σₜ φₜ(Xₖ)ψₜ(Xᵢ)` with centered
    `ψₜ`, uncorrelated with any statistic of band `k` alone, so `E[Dₖₖoₖ] = 0` and
@@ -1254,5 +1256,28 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    the rule is: split where the band noise is uncorrelated, the matrix blend for layer slices. Not covered: the
    size of split's bias against the fitted price for a given number of cohorts (a study), and diagonal truths
    whose pieces are uncorrelated but dependent (equidispersed, non-Poisson counts), an edge case.
+
+63. **The fitted matrix blend's price in closed form, and when it beats split (proved:
+   `Layers.plugInPrice_moment`, `integral_plugInPrice_moment`, `integral_plugInPrice_closed`; numerical: S105).**
+   Owner's question (from Finding 62): for layer slices split is biased and the matrix blend pays for fitting;
+   where is the break-even? Moment estimators `Λ̂ = B − Ŝ` (`B` the fitted covariance of the cohort means, `Ŝ`
+   the fitted noise of a cohort mean, `G = Λ + S`): the first-order price for `aᵀμⱼ` is exactly `wᵀG⁻¹w`,
+   `w = ΔB·u − ΔS·a`, `u = G⁻¹Sa` (`I − Z* = SG⁻¹`). Its expectation is a fixed combination of the fits' second
+   moments, no distribution assumed. With the second moments of sample covariances (`n_B` and `n_S` degrees of
+   freedom; balanced cohorts `n_B = J − 1`, `n_S = J(T − 1)`) plus fourth-cumulant parts `κ`:
+   `E price = (P + 1)q/n_B + (q + tr(G⁻¹S)·aᵀSa)/n_S + K(κ)`, `q = (Sa)ᵀG⁻¹(Sa)`; `K = 0` under normal noise.
+   So the matrix blend's price falls like `(P + 1)/J`, while split's bias `β = vᵀGv`, `v = (Z_split − Z*)ᵀa`
+   (`diagonal_excess_pos`), does not fall at all. Rule (first order, `T` not tiny, `K` small): the matrix blend
+   beats split once `J − 1 > (P + 1)q/β`. It is conservative, since split also pays to fit its diagonals. S105
+   (layer slices, lognormal claims, `T = 5`): the rule says `J* = 63` and `20` at the two volumes; the Monte Carlo
+   crossing is at about 25 and 15 (`Λ̂` projected to PSD). The closed form is within 10–25% of the Monte Carlo
+   from `J ≈ 20` at the larger volume and about twice it at the smaller, where the PSD projection removes much
+   of the error. Monte Carlo against the formula (normal cells, `P = 3`): agreement within 2% at `J = 400`, but
+   50% above it at `J = 40` without projection (higher-order terms). For practice: compute `q` and `β` from the
+   fitted moments; with well over `1 + (P + 1)q/β` cohorts use the matrix blend, with far fewer use split. The
+   same check on the Wisconsin layers (S104) is a tie in the mean with the matrix blend usually ahead: the rule's
+   region of doubt. Literature: the first-order price is Kackar–Harville / Prasad–Rao's `g₃` for the matrix
+   blend; the `(P + 1)/n` is the Wishart second moment (Anderson). Not covered: unequal volumes (then `B` is
+   weighted and `n_B` an effective count), and the PSD projection.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S104, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S105, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,7 +110,8 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
-| S104 | `runs/lgpif-layer-price.js` | Price of fitted layer moments on the Wisconsin data (entity bootstrap around the full fit, exact extra MSE for the total): layers, matrix beats split by 13.9 ± 0.7 % of the floor (split's known-moment bias alone 11.8); size bands, matrix − split +2.4 ± 1.6 (no gain); unsplit loses 256–264; Finding 61's cross term is positive in both (≈ 1.0–1.4 × the fitted-zeros term): here the errors do not cooperate |
+| S105 | `runs/layer-breakeven.js` | Layer slices of a compound-Poisson cell (lognormal sizes, layers 0–25k–100k–∞, noise correlations 0.13–0.52): split's bias 23–30 % of the floor; the fitted matrix blend (PSD Λ̂) beats split from J ≈ 15–25 cohorts (T = 5), the rule J* = 1 + (P + 1)q/β (20, 63) is conservative; the closed-form first-order price tracks the Monte Carlo from J ≈ 20 at the larger volume and overstates it at the smaller (the PSD projection helps); also: the LCG of three scripts overflowed, S69 and S104 rerun |
+| S104 | `runs/lgpif-layer-price.js` | Price of fitted layer moments on the Wisconsin data (entity bootstrap around the full fit, exact extra MSE for the total; corrected rerun, S105): layers, matrix better than split in 92% of refits (median −10.6 % of the floor; split's known-moment bias 11.8) but a tie in the mean (+5.4 ± 6.1, heavy tail); size bands, matrix better in 86% (median −3.7, mean +4.0 ± 2.6); unsplit loses 180–230; Finding 61's cross term positive in both (0.6–0.8 × the fitted-zeros term) |
 | S103 | `runs/holdout-power.js`, `app/holdout.js` | Held-out years rarely choose the fit: with 3–17 held-out years the paired test picks a fit that is truly 14–48% better in 1–15% of draws (Regions, Table, Layers, Trend lines); one year's effect size is 0.06–0.43 of the bound √(M̄W/(cσ²)) (Finding 60); 80% power would take 37 to over 2000 years |
 | S102 | `runs/zero-corr-unequal.py`, `runs/zero-corr-unequal.js` | Finding 57's 1/(JT − 1) does not survive unequal volumes: the first-order price of the pooled ρ̂ at ρ = 0 grows to ≈ 3, 9, 15 × BS/(JT − 1) at volume ratios 10, 100, 1000 (MC: 1.6 ± 0.1 points, 0.09 of BS, at J = 20, T = 5, three cohorts ×100); it stays ≤ 0.2 of BS up to ratio 1000 and ≤ 0.55 in MC anywhere; the app's clipped ρ̂ costs 0.0 ± 0.1 there |
 | S101 | `runs/zero-corr-price.js` | At ρ = 0 corrBS no longer loses to BS: S50's 10 points (app, T = 5) were the old own-data Wⱼ, not ρ̂ (forcing ρ̂ = 0 moves them ≤ 1.3); with the current Wⱼ corrBS is 0.5–2 points better in all 8 worlds, the pooled ρ̂ alone costs ≤ 0.4 (Finding 57) |
@@ -1015,13 +1016,15 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     lognormal, 2000 draws per world. Fits of `θ = φτ²` and `λ = (1 − φ)τ²` from the pair estimators: volume
     weights (`phiTauPooled_unbiasedG`), Bühlmann–Gisler bottom-up, and Gauss–Markov on the pair table
     (`phiTauPool_blue_optimal`) with `V` from the volume-weighted pass under normal formulas (GLS1), once more
-    (GLS2), or from the true parameters (GLS*). SD of `θ̂` in units of `θ`, mean over the 16 worlds: vol 4.18,
-    BG 3.43, GLS1 3.43, GLS2 3.42, GLS* 3.34 (range 1.8–9): with 2–4 groups `φτ²` is barely identified.
+    (GLS2), or from the true parameters (GLS*). SD of `θ̂` in units of `θ`, mean over the 16 worlds: vol 4.25,
+    BG 3.56, GLS1 3.58, GLS2 3.57, GLS* 3.45 (range 1.6–8.4): with 2–4 groups `φτ²` is barely identified.
     `λ̂`: GLS1 10–15% below vol and BG. Bias: BG's `θ̂` −0.1 to −0.85 (it clips `λ̂` in its noise term);
     the others within ±0.4 (Monte Carlo SE ≈ 0.1–0.2); GLS1's `λ̂` up to +0.8 in the hardest world
-    (2 groups, T = 3, φ = 0.7, skewed). Blend MSE in % of the BLUP with true parameters: vol 125.6, BG 125.7,
-    GLS1 124.6, GLS2 125.3, GLS* 123.1 (means; all within 1–4 points in each world). Ignoring the groups
-    (one `τ̂²`): +4 to +15 at φ = 0.7, but −1 to −6 at φ = 0.3, T = 3. **Consequence.** The app's group fit is
+    (2 groups, T = 3, φ = 0.7, skewed). Blend MSE in % of the BLUP with true parameters: vol 128.5, BG 128.2,
+    GLS1 127.3, GLS2 127.8, GLS* 125.2 (means; all within 1–4 points in each world). Ignoring the groups
+    (one `τ̂²`): +6 to +19 at φ = 0.7 (but −3 with four small groups and T = 3), −3 to −11 at φ = 0.3, T = 3.
+    (Rerun 2026-11-30 with a corrected random-number generator, S105: the first run's LCG overflowed double
+    precision; the SDs and MSEs moved by up to 3 points, the ranking and the consequence did not.) **Consequence.** The app's group fit is
     GLS1 (one pass, no hand-set choices); a second pass does not pay. The weights move the blend little; the
     decision that matters is whether to fit groups at all, which belongs to a held-out score
     (`CrossFit.integral_heldOutScore_sub`), not to the in-sample fit.
@@ -1656,23 +1659,46 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* partly: Finding 60 bounds one year's effect size for every distribution (proved:
     `CrossFit.abs_integral_heldOutDiff_le`); the measured sizes are a ranking in the worlds visited.
 
-- S104. *[numerical]* **The price of fitted layer moments on real data** (Finding 61; 2026-11-30). Wisconsin LGPIF
-    (S93's data and moment code). "Truth" = the full-data fit (years-based Ŝ, B&G's Λ̂ projected to PSD; the
-    projection leaves Λ̂ of rank 1, so its correlations are ±1 while its upper-layer entries are tiny). Entity
-    bootstrap (400 refits, 1,227 entities resampled with their five years) as the sampling law of (Λ̂, Ŝ). Per
-    entity, the exact extra MSE of a fitted `Z` for the total over the truth's `Zⱼ*` (`Layers.excess_eq`),
+- S104. *[numerical]* **The price of fitted layer moments on real data** (Finding 61; 2026-11-30; *corrected
+    2026-11-30 (S105)*: the first run's random-number generator overflowed double precision, so its bootstrap
+    was poorly mixed and its standard errors far too small; numbers below are the rerun, 2000 refits). Wisconsin
+    LGPIF (S93's data and moment code). "Truth" = the full-data fit (years-based Ŝ, B&G's Λ̂ projected to PSD;
+    the projection leaves Λ̂ of rank 1, so its correlations are ±1 while its upper-layer entries are tiny).
+    Entity bootstrap (1,227 entities resampled with their five years) as the sampling law of (Λ̂, Ŝ). Per entity,
+    the exact extra MSE of a fitted `Z` for the total over the truth's `Zⱼ*` (`Layers.excess_eq`),
     coverage-weighted, in % of the truth's floor. **Layers:** with known moments split loses 11.8 (the layers'
-    noise is correlated, 0.46 / 0.14 / 0.50) and unsplit 160; fitted: matrix 36.7, split 50.6, unsplit 293;
-    paired matrix − split −13.9 ± 0.7, so the matrix blend's extra fitting price is smaller than split's bias.
-    **Size bands** (noise uncorrelated, 0.02 / 0.01 / −0.01): split's bias 6.4; fitted matrix 26.1, split 23.8,
-    matrix − split +2.4 ± 1.6: the bias saved is spent on fitting. **Finding 61's terms**, first order at the
-    truth's diagonal: fitted zeros 24.6 (layers) / 17.3 (bands), cross term +24.6 / +23.9: positive, so the
-    diagonal and off-diagonal errors raise the matrix blend's price rather than lower it. The first-order terms
-    overstate the exact differences (Λ's small diagonal entries sit near the PSD boundary, where the projection
-    clips), so they give the sign, not the size. S93's held-out MSE could not separate the blends (Finding 60);
-    the bootstrap says matrix for layers, split or matrix alike for bands. **For practice:** with correlated
-    layer noise use the matrix blend (it removes split's bias for a smaller fitting price); with uncorrelated size
-    bands split is as good and simpler. Never unsplit here.
-  *General:* none: one portfolio, and a plug-in bootstrap around a fitted truth. The general target is the sign
-    of Finding 61's cross term from fourth moments of the moment estimators (open).
+    noise is correlated, 0.46 / 0.14 / 0.50) and unsplit 160; fitted: matrix 49 ± 12, split 44 ± 6, unsplit
+    234 ± 9. Paired matrix − split: mean +5.4 ± 6.1 (a tie), but median −10.6 (quartiles −11.7 / −7.2) and the
+    matrix blend better in 92% of refits: it usually removes split's bias for less, and a heavy tail of refits
+    where its fitted cross-layer entries go wrong eats the gain in the mean. **Size bands** (noise uncorrelated,
+    0.02 / 0.01 / −0.01, but levels correlated 0.93–0.99, so the truth is not diagonal either): split's bias 6.4;
+    matrix − split mean +4.0 ± 2.6, median −3.7, matrix better in 86%. **Finding 61's terms**, first order at
+    the truth's diagonal: fitted zeros 10.2 (layers) / 6.2 (bands), cross term +6.2 / +4.9: positive, 0.6–0.8
+    times the fitted-zeros term, so the diagonal and off-diagonal errors raise the matrix blend's price rather
+    than lower it. S93's held-out MSE could not separate the blends (Finding 60). **For practice:** with
+    correlated layer noise the matrix blend is the usual winner but carries a tail risk on 1,227 entities with
+    heavy-tailed top layers; split is the safe choice when the top layers carry little signal. Never unsplit.
+  *General:* partly: Finding 62 (split biased for layer slices), Finding 63 (price and break-even rule).
+
+### When the fitted matrix blend beats split for layer slices (2026-11-30, `studies/runs/layer-breakeven.js`)
+- S105. *[numerical]* **For layer slices the fitted matrix blend beats split once there are about 15–25 cohorts
+    (five years), and the first-order rule `J* = 1 + (P + 1)q/β` is a conservative threshold** (Finding 63).
+    World: per cohort a frequency level (Gamma, CV 0.3) shared by the layers and a severity level per layer (CV
+    0.15); per cell a Poisson count (0.1 claims per policy, `v` = 200 or 2000 policies per year), lognormal sizes
+    (mean 10k, σ = 1.5) cut into layer slices 0–25k, 25k–100k, 100k+ (cell noise correlations 0.52 / 0.13 / 0.35,
+    Finding 53); `T = 5`, `J` = 5–80, 2000 draws. Fits: `Ŝ` pooled within, `Λ̂ = B − Ŝ/T` projected to PSD; exact
+    extra MSE for the total over the true `Z*`, % of the floor. Split's bias with known moments 23 (`v` = 200) and
+    30 (`v` = 2000). Fitted, matrix against split: `v` = 200: 89 vs 57 at `J` = 10, 47 vs 42 at 20, 24 vs 34 at 40,
+    14 vs 30 at 80; `v` = 2000: 62 vs 48 at 10, 28 vs 39 at 20, 15 vs 35 at 40, 8 vs 33 at 80. The first-order
+    price of `integral_plugInPrice_closed` (normal-theory part) is 93 / 45 / 22 at `v` = 200 and 35 / 17 / 8 at
+    `v` = 2000 for `J` = 20 / 40 / 80: close to the Monte Carlo at the larger volume, about twice it at the smaller,
+    where the PSD projection removes much of the unprojected Λ̂'s error (unprojected: median 100 / 41 / 20 there).
+    Split pays more than its bias (it fits its own diagonals too), so the rule
+    `J* = 1 + (P + 1)q/β` (63 and 20 here) is conservative: the matrix blend wins from it on, and in practice
+    earlier. The fourth-cumulant terms (lognormal claims) did not visibly raise the price at these volumes.
+    **Also fixed here:** `layer-breakeven.js` first used the linear congruential generator of `group-fit.js` and
+    `lgpif-layer-price.js`, whose product overflows double precision in JavaScript; its draws were badly
+    dependent (a gamma's variance came out seven times too small). All three now use mulberry32; S69 and S104
+    are rerun (S69 unchanged in substance; S104 corrected).
+  *General:* partly: the price formula and the rule are Finding 63; the crossing at 15–25 cohorts is this world's.
 

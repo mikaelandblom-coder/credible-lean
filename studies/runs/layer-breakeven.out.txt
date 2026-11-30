@@ -1,0 +1,12 @@
+layer noise correlations (cell): 1-2 0.52, 1-3 0.13, 2-3 0.35
+excess over the best blend, % of its floor, total premium:
+J=  5 T=5 v=200: split bias 23.3, matrix first-order price 426.2; MC: matrix 1381.4 ± 1076.5, split 82.7 ± 1.5 (PSD Λ̂); unprojected: matrix median 4621.3, 98%-trimmed mean 225986.1, split 84.8; J* ≈ 63 (11 singular fits dropped)
+J= 10 T=5 v=200: split bias 23.3, matrix first-order price 192.9; MC: matrix 88.8 ± 2.4, split 56.5 ± 1.0 (PSD Λ̂); unprojected: matrix median 330.6, 98%-trimmed mean 930.6, split 55.2; J* ≈ 63
+J= 20 T=5 v=200: split bias 23.3, matrix first-order price 92.2; MC: matrix 46.5 ± 1.2, split 41.9 ± 0.5 (PSD Λ̂); unprojected: matrix median 100.0, 98%-trimmed mean 179.2, split 40.6; J* ≈ 63
+J= 40 T=5 v=200: split bias 23.3, matrix first-order price 45.1; MC: matrix 23.5 ± 0.5, split 33.9 ± 0.3 (PSD Λ̂); unprojected: matrix median 41.4, 98%-trimmed mean 57.6, split 33.3; J* ≈ 63
+J= 80 T=5 v=200: split bias 23.3, matrix first-order price 22.3; MC: matrix 13.8 ± 0.3, split 29.8 ± 0.2 (PSD Λ̂); unprojected: matrix median 19.9, 98%-trimmed mean 26.8, split 29.4; J* ≈ 63
+J=  5 T=5 v=2000: split bias 29.7, matrix first-order price 160.9; MC: matrix 163.2 ± 5.7, split 70.5 ± 1.7 (PSD Λ̂); unprojected: matrix median 1775.6, 98%-trimmed mean 60028.9, split 79.4; J* ≈ 20
+J= 10 T=5 v=2000: split bias 29.7, matrix first-order price 72.7; MC: matrix 61.5 ± 1.8, split 47.6 ± 0.5 (PSD Λ̂); unprojected: matrix median 114.2, 98%-trimmed mean 417.9, split 48.8; J* ≈ 20
+J= 20 T=5 v=2000: split bias 29.7, matrix first-order price 34.7; MC: matrix 28.1 ± 0.7, split 39.3 ± 0.3 (PSD Λ̂); unprojected: matrix median 34.8, 98%-trimmed mean 67.6, split 39.6; J* ≈ 20
+J= 40 T=5 v=2000: split bias 29.7, matrix first-order price 17.0; MC: matrix 14.7 ± 0.4, split 35.3 ± 0.2 (PSD Λ̂); unprojected: matrix median 15.8, 98%-trimmed mean 25.3, split 35.5; J* ≈ 20
+J= 80 T=5 v=2000: split bias 29.7, matrix first-order price 8.4; MC: matrix 7.7 ± 0.1, split 32.9 ± 0.1 (PSD Λ̂); unprojected: matrix median 7.8, 98%-trimmed mean 10.8, split 33.1; J* ≈ 20

@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Corrected: the Wisconsin layer comparison (S104) was rerun with a fixed random-number generator. The matrix blend beats split in 92% of bootstrap refits but ties on average (not "14% better"); unsplit costs about 1.8 floors (not 2.6).
+- §8.5 "Fitted layer moments" and the fund bullets: the matrix blend's fitting price in closed form and the break-even number of cohorts against split (Finding 63, S105).
 - §8.5 "Fitted layer moments": the sign of the cross term settled (Finding 62): zero for independent size bands, so split is never dearer there; layer slices are never diagonal, so split is biased. "What the fund shows" no longer lists it as open.
 - Appendix "Changes from the thesis", *Beyond the thesis*: now lists every finding (43–51 and 56–58 were missing).
 - Abstract: names the formalized base (classical results proved in one notation) and the long-run project; drops the stale count of 42 findings.

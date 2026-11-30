@@ -43,6 +43,15 @@ off-diagonal estimation errors are correlated (`E[DₖₖDᵢₖ] < 0` enough). 
   diagonal `Z`, the split's included, loses a fixed amount with known moments; the fitting price is
   of the order of the estimation variance, so with enough data the matrix blend wins there, whatever
   the cross term.
+
+Finding 63, the break-even (moment estimators `Λ̂ = B − Ŝ`, `B` the fitted covariance of the cohort
+means):
+* `plugInPrice_moment`: the price is `wᵀG⁻¹w`, `w = ΔB·u − ΔS·a`, `u = G⁻¹Sa` (since `I − Z* = SG⁻¹`).
+* `integral_plugInPrice_moment`: its expectation from the fits' second moments, no distribution.
+* `integral_plugInPrice_closed`: with the second moments of sample covariances (`n_B`, `n_S` degrees
+  of freedom) plus fourth-cumulant parts, `E price = (P + 1)q/n_B + (q + tr(G⁻¹S)·aᵀSa)/n_S + K`,
+  `q = (Sa)ᵀG⁻¹(Sa)`. Against split's fixed bias `β` (`diagonal_excess_pos`) the matrix blend wins
+  once `J − 1 > (P + 1)q/β` (first order, `K` small).
 -/
 
 open Matrix Filter Topology Finset
@@ -432,6 +441,221 @@ theorem bestZ_two_apply (lam : Fin 2 → ℝ) (S : Matrix (Fin 2) (Fin 2) ℝ) :
       = -(lam 0 * S 0 1) / (diagonal lam + S).det := by
   rw [bestZ_layer, diagonal_transpose, Matrix.inv_def, adjugate_fin_two]
   simp [Matrix.mul_apply, diagonal_apply, Ring.inverse_eq_inv']
+  ring
+
+/-! ### The moment estimators: price in closed form -/
+
+/-- **The price of the moment estimators, pathwise.** With `Λ̂ = B − Ŝ` (`B` the fitted covariance
+of the cohort means, `Ŝ` the fitted noise of a cohort mean; errors `ΔB`, `ΔS`, so `ΔΛ = ΔB − ΔS`),
+symmetric `Λ`, `S`, `ΔB`, `ΔS` and invertible `G = Λ + S`:
+`price = wᵀG⁻¹w`, `w = ΔB·u − ΔS·a`, `u = G⁻¹Sa`. (`I − Z* = SG⁻¹`, so the error of `Z*` is
+`(SG⁻¹ΔB − ΔS)G⁻¹`.) -/
+theorem plugInPrice_moment {Λ S ΔB ΔS : Matrix P P ℝ} (hΛ : Λᵀ = Λ) (hS : Sᵀ = S)
+    (hB : ΔBᵀ = ΔB) (hΔS : ΔSᵀ = ΔS) (hG : IsUnit (Λ + S).det) (a : P → ℝ) :
+    plugInPrice Λ S (ΔB - ΔS) ΔS a
+      = (ΔB *ᵥ ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) - ΔS *ᵥ a) ⬝ᵥ
+          ((Λ + S)⁻¹ *ᵥ (ΔB *ᵥ ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) - ΔS *ᵥ a)) := by
+  set G := Λ + S
+  have hGs : Gᵀ = G := by simp [G, transpose_add, hΛ, hS]
+  have hGi : (G⁻¹)ᵀ = G⁻¹ := by rw [transpose_nonsing_inv, hGs]
+  have h1 : (1 : Matrix P P ℝ) - (layerMoments Λ S).bestZ = S * G⁻¹ := by
+    rw [bestZ_layer, hΛ]
+    have : Λ = G - S := by simp [G]
+    conv_lhs => rw [show (1 : Matrix P P ℝ) = G * G⁻¹ from (mul_nonsing_inv G hG).symm]
+    rw [this, Matrix.sub_mul]; abel
+  have hD : dBestZ Λ S (ΔB - ΔS) ΔS = (S * G⁻¹ * ΔB - ΔS) * G⁻¹ := by
+    unfold dBestZ
+    rw [h1]
+    congr 1
+    have : S * G⁻¹ * (ΔB - ΔS) - (layerMoments Λ S).bestZ * ΔS
+        = S * G⁻¹ * ΔB - ((S * G⁻¹ + (layerMoments Λ S).bestZ) * ΔS) := by
+      rw [Matrix.mul_sub, Matrix.add_mul]; abel
+    rw [this, ← h1, sub_add_cancel, Matrix.one_mul]
+  have hv : (dBestZ Λ S (ΔB - ΔS) ΔS)ᵀ *ᵥ a = G⁻¹ *ᵥ (ΔB *ᵥ (G⁻¹ *ᵥ (S *ᵥ a)) - ΔS *ᵥ a) := by
+    rw [hD, transpose_mul, transpose_sub, transpose_mul, transpose_mul, hGi, hB, hΔS, hS,
+      ← mulVec_mulVec, Matrix.sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
+  unfold plugInPrice
+  rw [hv]
+  set w := ΔB *ᵥ (G⁻¹ *ᵥ (S *ᵥ a)) - ΔS *ᵥ a
+  change G⁻¹ *ᵥ w ⬝ᵥ (G *ᵥ (G⁻¹ *ᵥ w)) = w ⬝ᵥ (G⁻¹ *ᵥ w)
+  rw [mulVec_mulVec, mul_nonsing_inv G hG, one_mulVec, dotProduct_comm]
+
+/-- The expansion of `wⱼwₗ` for `w = X·u − Y·a`. -/
+lemma mulVec_sub_mul_apply (X Y : Matrix P P ℝ) (u a : P → ℝ) (j l : P) :
+    (X *ᵥ u - Y *ᵥ a) j * (X *ᵥ u - Y *ᵥ a) l
+      = ∑ i, ∑ k, (u i * u k * (X j i * X l k) - u i * a k * (X j i * Y l k)
+          - a i * u k * (Y j i * X l k) + a i * a k * (Y j i * Y l k)) := by
+  simp only [Pi.sub_apply, mulVec, dotProduct]
+  rw [sub_mul, mul_sub, mul_sub, Finset.sum_mul_sum, Finset.sum_mul_sum, Finset.sum_mul_sum,
+    Finset.sum_mul_sum]
+  rw [show ∀ A B C D : ℝ, A - B - (C - D) = A - B - C + D by intros; ring]
+  simp only [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  exact sum_congr rfl fun i _ => sum_congr rfl fun k _ => by ring
+
+/-- `w ⬝ (H w)` as a double sum of `Hⱼₗ wⱼwₗ`. -/
+lemma dotProduct_mulVec_eq_sum (H : Matrix P P ℝ) (w : P → ℝ) :
+    w ⬝ᵥ (H *ᵥ w) = ∑ j, ∑ l, H j l * (w j * w l) := by
+  simp only [dotProduct, mulVec, Finset.mul_sum]
+  exact sum_congr rfl fun j _ => sum_congr rfl fun l _ => by ring
+
+/-- **Expected price of the moment estimators, from the second moments of the fits.** With
+`E[ΔBᵢⱼΔBₖₗ] = C^B_{ijkl}`, `E[ΔSᵢⱼΔSₖₗ] = C^S_{ijkl}`, `E[ΔBᵢⱼΔSₖₗ] = C^X_{ijkl}` (given numbers),
+`H = G⁻¹`, `u = G⁻¹Sa`: `E price = Σⱼₗ Hⱼₗ Σᵢₖ (uᵢuₖC^B_{jilk} − uᵢaₖC^X_{jilk} − aᵢuₖC^X_{lkji}
++ aᵢaₖC^S_{jilk})`. No distribution is assumed. -/
+theorem integral_plugInPrice_moment {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {Λ S : Matrix P P ℝ} (hΛ : Λᵀ = Λ) (hS : Sᵀ = S) (hG : IsUnit (Λ + S).det)
+    (ΔB ΔS : Ω → Matrix P P ℝ) (hBs : ∀ ω, (ΔB ω)ᵀ = ΔB ω) (hSs : ∀ ω, (ΔS ω)ᵀ = ΔS ω)
+    (hB2 : ∀ i j, MemLp (fun ω => ΔB ω i j) 2 μ) (hS2 : ∀ i j, MemLp (fun ω => ΔS ω i j) 2 μ)
+    (CB CS CX : P → P → P → P → ℝ)
+    (hCB : ∀ i j k l, ∫ ω, ΔB ω i j * ΔB ω k l ∂μ = CB i j k l)
+    (hCS : ∀ i j k l, ∫ ω, ΔS ω i j * ΔS ω k l ∂μ = CS i j k l)
+    (hCX : ∀ i j k l, ∫ ω, ΔB ω i j * ΔS ω k l ∂μ = CX i j k l) (a : P → ℝ) :
+    ∫ ω, plugInPrice Λ S (ΔB ω - ΔS ω) (ΔS ω) a ∂μ
+      = ∑ j, ∑ l, (Λ + S)⁻¹ j l * ∑ i, ∑ k,
+          ((((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) i * ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) k * CB j i l k
+            - ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) i * a k * CX j i l k
+            - a i * ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) k * CX l k j i) + a i * a k * CS j i l k) := by
+  set H := (Λ + S)⁻¹
+  set u := H *ᵥ (S *ᵥ a)
+  have iBB : ∀ i j k l, Integrable (fun ω => ΔB ω i j * ΔB ω k l) μ := fun i j k l =>
+    (hB2 i j).integrable_mul (hB2 k l)
+  have iSS : ∀ i j k l, Integrable (fun ω => ΔS ω i j * ΔS ω k l) μ := fun i j k l =>
+    (hS2 i j).integrable_mul (hS2 k l)
+  have iBS : ∀ i j k l, Integrable (fun ω => ΔB ω i j * ΔS ω k l) μ := fun i j k l =>
+    (hB2 i j).integrable_mul (hS2 k l)
+  have iSB : ∀ i j k l, Integrable (fun ω => ΔS ω i j * ΔB ω k l) μ := fun i j k l =>
+    (hS2 i j).integrable_mul (hB2 k l)
+  have hpath : ∀ ω, plugInPrice Λ S (ΔB ω - ΔS ω) (ΔS ω) a
+      = ∑ j, ∑ l, H j l * ∑ i, ∑ k, (u i * u k * (ΔB ω j i * ΔB ω l k)
+          - u i * a k * (ΔB ω j i * ΔS ω l k) - a i * u k * (ΔS ω j i * ΔB ω l k)
+          + a i * a k * (ΔS ω j i * ΔS ω l k)) := by
+    intro ω
+    rw [plugInPrice_moment hΛ hS (hBs ω) (hSs ω) hG, dotProduct_mulVec_eq_sum]
+    simp only [mulVec_sub_mul_apply]
+    rfl
+  have hterm : ∀ j l i k, Integrable (fun ω => u i * u k * (ΔB ω j i * ΔB ω l k)
+      - u i * a k * (ΔB ω j i * ΔS ω l k) - a i * u k * (ΔS ω j i * ΔB ω l k)
+      + a i * a k * (ΔS ω j i * ΔS ω l k)) μ := fun j l i k =>
+    ((((iBB j i l k).const_mul _).sub ((iBS j i l k).const_mul _)).sub
+      ((iSB j i l k).const_mul _)).add ((iSS j i l k).const_mul _)
+  have hinner : ∀ j l, Integrable (fun ω => ∑ i, ∑ k, (u i * u k * (ΔB ω j i * ΔB ω l k)
+      - u i * a k * (ΔB ω j i * ΔS ω l k) - a i * u k * (ΔS ω j i * ΔB ω l k)
+      + a i * a k * (ΔS ω j i * ΔS ω l k))) μ := fun j l =>
+    integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun k _ => hterm j l i k
+  simp_rw [hpath]
+  rw [integral_finsetSum univ fun j _ => ?_]
+  swap
+  · exact integrable_finsetSum _ fun l _ => (hinner j l).const_mul _
+  refine sum_congr rfl fun j _ => ?_
+  rw [integral_finsetSum univ fun l _ => ?_]
+  swap
+  · exact (hinner j l).const_mul _
+  refine sum_congr rfl fun l _ => ?_
+  rw [integral_const_mul, integral_finsetSum univ fun i _ => ?_]
+  swap
+  · exact integrable_finsetSum _ fun k _ => hterm j l i k
+  congr 1
+  refine sum_congr rfl fun i _ => ?_
+  rw [integral_finsetSum univ fun k _ => ?_]
+  swap
+  · exact hterm j l i k
+  refine sum_congr rfl fun k _ => ?_
+  have hX' : ∫ ω, ΔS ω j i * ΔB ω l k ∂μ = CX l k j i := by
+    rw [← hCX]; exact integral_congr_ae (Filter.Eventually.of_forall fun ω => mul_comm _ _)
+  have i1 := (iBB j i l k).const_mul (u i * u k)
+  have i2 := (iBS j i l k).const_mul (u i * a k)
+  have i3 := (iSB j i l k).const_mul (a i * u k)
+  have i4 := (iSS j i l k).const_mul (a i * a k)
+  have i12 : Integrable (fun ω => u i * u k * (ΔB ω j i * ΔB ω l k)
+      - u i * a k * (ΔB ω j i * ΔS ω l k)) μ := i1.sub i2
+  have i123 : Integrable (fun ω => u i * u k * (ΔB ω j i * ΔB ω l k)
+      - u i * a k * (ΔB ω j i * ΔS ω l k) - a i * u k * (ΔS ω j i * ΔB ω l k)) μ := i12.sub i3
+  rw [integral_add i123 i4, integral_sub i12 i3, integral_sub i1 i2,
+    integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul,
+    hCB, hCX, hCS, hX']
+
+omit [DecidableEq P] in
+/-- The normal-theory sum: for symmetric `M`,
+`Σⱼₗ Hⱼₗ Σᵢₖ xᵢxₖ(MⱼₗMᵢₖ + MⱼₖMᵢₗ) = tr(HM)·xᵀMx + (Mx)ᵀH(Mx)`. -/
+lemma sum_wishart (H M : Matrix P P ℝ) (hM : Mᵀ = M) (x : P → ℝ) :
+    ∑ j, ∑ l, H j l * ∑ i, ∑ k, x i * x k * (M j l * M i k + M j k * M i l)
+      = trace (H * M) * (x ⬝ᵥ (M *ᵥ x)) + (M *ᵥ x) ⬝ᵥ (H *ᵥ (M *ᵥ x)) := by
+  have hMs : ∀ i l, M l i = M i l := fun i l => by
+    rw [← transpose_apply M i l, hM]
+  have hjl : ∀ j l, ∑ i, ∑ k, x i * x k * (M j l * M i k + M j k * M i l)
+      = M j l * (x ⬝ᵥ (M *ᵥ x)) + (M *ᵥ x) l * (M *ᵥ x) j := by
+    intro j l
+    simp only [dotProduct, mulVec]
+    rw [Finset.sum_mul_sum]
+    simp_rw [Finset.mul_sum]
+    rw [← Finset.sum_add_distrib]
+    refine sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib]
+    refine sum_congr rfl fun k _ => ?_
+    rw [hMs i l]; ring
+  simp only [hjl]
+  simp only [mul_add, Finset.sum_add_distrib]
+  congr 1
+  · simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Finset.sum_mul]
+    refine sum_congr rfl fun j _ => sum_congr rfl fun l _ => ?_
+    rw [hMs j l]; ring
+  · change _ = ∑ j, (M *ᵥ x) j * ∑ l, H j l * (M *ᵥ x) l
+    simp only [Finset.mul_sum]
+    refine sum_congr rfl fun j _ => sum_congr rfl fun l _ => ?_
+    ring
+
+/-- **The expected price in closed form.** If the fitted covariance `B` of the cohort means has
+the second moments of a sample covariance with `n_B` degrees of freedom, `E[ΔBᵢⱼΔBₖₗ] =
+(GᵢₖGⱼₗ + GᵢₗGⱼₖ)/n_B + κ^B_{ijkl}`, and the fitted noise `Ŝ` likewise with `S`, `n_S`, `κ^S`, and
+`E[ΔBᵢⱼΔSₖₗ] = κ^X_{ijkl}` (`κ`: the fourth-cumulant parts, zero under normal noise; balanced
+cohorts: `n_B = J − 1`, `n_S = J(T − 1)`), then with `q = (Sa)ᵀG⁻¹(Sa)`:
+`E price = (P + 1)q/n_B + (q + tr(G⁻¹S)·aᵀSa)/n_S + K`, `K` the `κ` terms. -/
+theorem integral_plugInPrice_closed {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {Λ S : Matrix P P ℝ} (hΛ : Λᵀ = Λ) (hS : Sᵀ = S) (hG : IsUnit (Λ + S).det)
+    (ΔB ΔS : Ω → Matrix P P ℝ) (hBs : ∀ ω, (ΔB ω)ᵀ = ΔB ω) (hSs : ∀ ω, (ΔS ω)ᵀ = ΔS ω)
+    (hB2 : ∀ i j, MemLp (fun ω => ΔB ω i j) 2 μ) (hS2 : ∀ i j, MemLp (fun ω => ΔS ω i j) 2 μ)
+    (nB nS : ℝ) (κB κS κX : P → P → P → P → ℝ)
+    (hCB : ∀ i j k l, ∫ ω, ΔB ω i j * ΔB ω k l ∂μ
+      = ((Λ + S) i k * (Λ + S) j l + (Λ + S) i l * (Λ + S) j k) / nB + κB i j k l)
+    (hCS : ∀ i j k l, ∫ ω, ΔS ω i j * ΔS ω k l ∂μ = (S i k * S j l + S i l * S j k) / nS + κS i j k l)
+    (hCX : ∀ i j k l, ∫ ω, ΔB ω i j * ΔS ω k l ∂μ = κX i j k l) (a : P → ℝ) :
+    ∫ ω, plugInPrice Λ S (ΔB ω - ΔS ω) (ΔS ω) a ∂μ
+      = (Fintype.card P + 1) * ((S *ᵥ a) ⬝ᵥ ((Λ + S)⁻¹ *ᵥ (S *ᵥ a))) / nB
+        + ((S *ᵥ a) ⬝ᵥ ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) + trace ((Λ + S)⁻¹ * S) * (a ⬝ᵥ (S *ᵥ a))) / nS
+        + ∑ j, ∑ l, (Λ + S)⁻¹ j l * ∑ i, ∑ k,
+          ((((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) i * ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) k * κB j i l k
+            - ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) i * a k * κX j i l k
+            - a i * ((Λ + S)⁻¹ *ᵥ (S *ᵥ a)) k * κX l k j i) + a i * a k * κS j i l k) := by
+  set G := Λ + S
+  set H := G⁻¹
+  set u := H *ᵥ (S *ᵥ a)
+  have hGs : Gᵀ = G := by simp [G, transpose_add, hΛ, hS]
+  have hHs : Hᵀ = H := by simp only [H]; rw [transpose_nonsing_inv, hGs]
+  rw [integral_plugInPrice_moment hΛ hS hG ΔB ΔS hBs hSs hB2 hS2 _ _ _ (fun i j k l => hCB i j k l)
+    (fun i j k l => hCS i j k l) hCX a]
+  have hB := sum_wishart H G hGs u
+  have hSw := sum_wishart H S hS a
+  have hGu : G *ᵥ u = S *ᵥ a := by
+    simp only [u, H, mulVec_mulVec, ← Matrix.mul_assoc, mul_nonsing_inv G hG, Matrix.one_mul]
+  have htr : trace (H * G) = Fintype.card P := by
+    rw [nonsing_inv_mul G hG, trace_one]
+  have huq : u ⬝ᵥ (S *ᵥ a) = (S *ᵥ a) ⬝ᵥ (H *ᵥ (S *ᵥ a)) := by
+    simp only [u]; rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, hHs]
+  rw [hGu, htr, huq] at hB
+  -- split the sum into its normal-theory parts and the cumulant part
+  have split : ∑ j, ∑ l, H j l * ∑ i, ∑ k,
+      (u i * u k * ((G j l * G i k + G j k * G i l) / nB + κB j i l k)
+        - u i * a k * κX j i l k - a i * u k * κX l k j i
+        + a i * a k * ((S j l * S i k + S j k * S i l) / nS + κS j i l k))
+      = (∑ j, ∑ l, H j l * ∑ i, ∑ k, u i * u k * (G j l * G i k + G j k * G i l)) / nB
+        + (∑ j, ∑ l, H j l * ∑ i, ∑ k, a i * a k * (S j l * S i k + S j k * S i l)) / nS
+        + ∑ j, ∑ l, H j l * ∑ i, ∑ k, (u i * u k * κB j i l k - u i * a k * κX j i l k
+            - a i * u k * κX l k j i + a i * a k * κS j i l k) := by
+    simp only [Finset.sum_div, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine sum_congr rfl fun j _ => sum_congr rfl fun l _ => sum_congr rfl fun i _ =>
+      sum_congr rfl fun k _ => ?_
+    ring
+  rw [split, hB, hSw]
   ring
 
 end Expectation
