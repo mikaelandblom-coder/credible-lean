@@ -1410,7 +1410,7 @@ for each data situation. ``S'' numbers are study findings
   \toprule
   Situation & Start with & Evidence \\
   \midrule
-  No sign of correlation & Bühlmann--Straub & \study{6}, \study{50} \\
+  No sign of correlation & Bühlmann--Straub, or the fit above at no cost & \study{6}, \study{101} \\
   Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
   Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$ & \study{52}, \study{72}, \study{74} \\
   Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
@@ -1551,12 +1551,12 @@ sets like it (\study{26}).
     repair, or use a fit whose $\hat K$ is positive definite by
     construction.
   \item \emph{Don't fit more covariances than the data carry.} Without
-    correlation, plain Bühlmann--Straub is slightly better than any
-    correlated fit (\study{6}): that is the cost of estimating correlations that
-    are not there. Feasible GLS has the same weakness. The pooled correlation
-    itself is cheap: with equal volumes its first-order price is that of
-    Bühlmann--Straub divided by $JT - 1$ (\finding{57}); the loss comes from
-    the per-cohort variances and unequal volumes.
+    correlation, the full correlation table loses to Bühlmann--Straub
+    (\study{6}): that is the cost of estimating correlations that
+    are not there. Feasible GLS has the same weakness. One pooled correlation
+    is cheap: with equal volumes its first-order price is that of
+    Bühlmann--Straub divided by $JT - 1$ (\finding{57}), and the recommended
+    fit is no worse than Bühlmann--Straub at $\rho = 0$ (\study{101}).
   \item \emph{Report the fitted error as a typical error}, not as an
     interval around this data set's rates (\app{One draw}, ``Typ.\ err.'').
   \item \emph{Study numbers are numerical.} The \textsf{S} numbers in this

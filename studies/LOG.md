@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S101 | `runs/zero-corr-price.js` | At ρ = 0 corrBS no longer loses to BS: S50's 10 points (app, T = 5) were the old own-data Wⱼ, not ρ̂ (forcing ρ̂ = 0 moves them ≤ 1.3); with the current Wⱼ corrBS is 0.5–2 points better in all 8 worlds, the pooled ρ̂ alone costs ≤ 0.4 (Finding 57) |
 | S100 | `runs/fh-tau.js`, `app/engine.js` | The Fay–Herriot moment τ̂² (precision-weighted, correlations included) against eq. (39) in corrBS and the BLUP: better in the thesis regime (z ≥ 0.6: 19 of 24 worlds, −1 to −5.5 points of the floor) and with a σⱼ spread at equal-ish volumes (−8 to −16), worse at app volume with a wide volume spread (+2 to +8: τ̂² 1.2–1.6× too high); no uniform winner, eq. (39) stays the default, FH is `opts.tau = 'fh'` |
 | S99 | `runs/lgpif-glm-years.js`, `runs/two-level-exact.js` | Why CV shrinks the LGPIF GLM more than Copas: the effects move between years (Q = 137 on 44 df, all in the entity-type block: the base type's pure premium 14–687 per $M); the year-aware γ_Q = 1 − Q/((T − 1)χ²) (0.36–0.75) gives deviance 100.2 alone, 98.9 with split credibility (CV 99.8 / 98.4, sandwich 101.1); Finding 55: tariff-then-experience is the joint BLUP, Copas' γ its moment estimator, checked exactly |
 | S98 | `runs/lgpif-glm-shrink.js` | A fair GLM on LGPIF: the covariate part shrunk by γ = (χ² − k)/χ² (Copas; entity-clustered sandwich γ 0.86, model-based 0.47) or by inner cross-validation (γ 0.10–0.40); CV-shrunk GLM × split credibility reaches deviance 98.4, as good as experience credibility alone (98.2) but ranking worse (Gini 19 vs 23); per-coefficient z hurts; no detectable year shock shared within entity type or county (ρ ≤ 0.01), so no correlated-cohort column |
@@ -166,7 +167,7 @@ continue the numbering here; the full text and its trust label are below.
    applies.
 - S6. *[numerical]* **At ρ = 0, BS is still slightly better** (111 against 114 for the full fit). That is the
    cost of estimating correlations that are not there. Under correlation, BS loses 10–80 points.
-  *General:* partly: Finding 57, with equal volumes the pooled ρ̂ costs Bühlmann–Straub's first-order price divided by JT − 1; the gap seen here comes from per-region variances and unequal volumes (open).
+  *General:* partly: Finding 57, with equal volumes the pooled ρ̂ costs Bühlmann–Straub's first-order price divided by JT − 1; S101: the gap here was the old variance blend, gone with the current Wⱼ.
 
 ## Hypotheses (candidate theorems, replace G1/G2 in PLAN.md)
 
@@ -647,6 +648,8 @@ damped by S3's θ̂ ("corr"), the BLUP on corrBS's `K̂` and own means, on the s
     (by 4–86 points of the floor). It is better only at ρ = 0 with equal σⱼ: 10 ± 5 (T = 5) and 2 ± 1
     (T = 10) in the app regime, 2 ± 2 and 0 ± 1 in the thesis regime (S6, smaller). The full `K̂` damped
     by S3 is never better than corrBS beyond 2 SE, and worse in 28 of 40 worlds (S5, S16 hold).
+    *Refined by S101:* the ρ = 0 exception was the own-data Wⱼ of the time; with the current Wⱼ (S89) corrBS is
+    0.5–2 points better than BS at ρ = 0 too.
   *General:* partly: res:pseudoTrue and Finding 49 (Bühlmann–Straub fitted on correlated cohorts misses); the ranking is numerical.
 - S51. *[numerical]* **The thesis's own shape keeps the gaps large.** Volume alone shrinks them (thesis
     regime: BS − corrBS 0–36 against 2–69 in the app regime), but the thesis's spread in σⱼ² brings z
@@ -1613,3 +1616,13 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     precision-weighted τ̂² is the better choice; with many small cohorts keep the exposure-weighted one.
   *General:* a candidate: the sign of FH's bias with estimated vⱼ (Jensen on the moment equation) — a statement
     "E Q(τ²) ≥ J − 1 when v̂ⱼ is unbiased and independent of the means", for the moment layer.
+- S101. *[numerical]* **At ρ = 0 corrBS no longer loses to Bühlmann–Straub; S50's gap was the old Wⱼ.** (Lean
+    target follow-up of Finding 57: which part of corrBS costs at ρ = 0?) J = 8, ρ = 0, equal σⱼ, app and thesis
+    volume, equal or spread volumes, T = 5, 10, 4000 draws; corrBS split into variances pooled or σ̃ⱼ², ρ̂ fitted
+    (clipped at 0) or forced to 0 (`perturb.q`). Against BS, in points of the floor: pooled with ρ̂ −0.4 to +0.4
+    (the ρ̂ alone; Finding 57 says one part in JT − 1 to first order); σ̃ⱼ² with the current Wⱼ (S89) −0.7 to −1.7,
+    ρ̂ or not; σ̃ⱼ² with the old own-data Wⱼ +11.3 ± 1.3 (app, equal volumes, T = 5), +8.2 with spread volumes,
+    +1 to +2 at T = 10, −0.5 to −2 at thesis volume, and forcing ρ̂ = 0 there changes it by ≤ 1.3. So S6/S50's
+    "BS is better at ρ = 0" was the variance blend of the time: today corrBS is safe without correlation.
+  *General:* partly: Finding 57 prices ρ̂ to first order (equal volumes, pooled variance); why σ̃ⱼ² beats the pooled σ̂² at equal σⱼ is open (second order).
+

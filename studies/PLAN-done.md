@@ -751,3 +751,8 @@ what was built, studied and proved. Order as they stood in the plan.
   price over BS at ρ = 0, its sign and size in J, T, z. Answers "is it safe to fit a correlation when there is
   none?"; balanced world first (a corner), then unequal volumes. App: the gain-against-price card could quote it.
   *Done 2026-11-30 (balanced world):* Finding 57, `Credibility/CorrPrice.lean`; unequal volumes kept above as a new item.
+- [x] *Lean target (2026-11-30, follow-up of Finding 57):* the price of a zero correlation **with unequal volumes
+  and per-region variances σ̃ⱼ²**. Finding 57 shows the pooled ρ̂ costs only law (a)/(JT − 1) with equal volumes
+  (and the clipped ρ̂ even helps), so S6/S50's 2–10 points come from σ̃ⱼ² or the volume spread: find which, then
+  price it. App: the gain-against-price card could quote `JT/(JT − 1)` for the balanced case now.
+  *Done 2026-11-30 (S101, numerical):* no price left to formalize: the loss was the old own-data Wⱼ; with the current Wⱼ corrBS beats BS at ρ = 0.

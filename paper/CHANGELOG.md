@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Recipe and decision table, "No sign of correlation": the recommended fit (one correlation, variances by credibility) no longer loses to Bühlmann–Straub at ρ = 0; the earlier gap was the old variance blend (S101).
 - Recipe, "Don't fit more covariances than the data carry": the pooled correlation costs, to first order with equal volumes, Bühlmann–Straub's price divided by JT − 1 (Finding 57).
 - Correlation fits, "One correlation": when one common covariance fails, as a volume condition: the largest cohort $1/\rho^2$ times every other forces it, a volume ratio at most $1/\rho$ rules it out (Finding 56).
 - Several quantities per cohort: new paragraph "Claim-size layers and bands": the matrix blend over layers beats split and unsplit credibility, which have no order between them (answers Robbin 2013); layers always covary, size bands are uncorrelated when the bands' claim counts are, so blend bands, not layers, apart and check the within-cohort correlation of band counts, not their dispersion (Findings 52–54).

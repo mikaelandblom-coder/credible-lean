@@ -342,10 +342,6 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- [ ] *Lean target (2026-11-30, follow-up of Finding 57):* the price of a zero correlation **with unequal volumes
-  and per-region variances σ̃ⱼ²**. Finding 57 shows the pooled ρ̂ costs only law (a)/(JT − 1) with equal volumes
-  (and the clipped ρ̂ even helps), so S6/S50's 2–10 points come from σ̃ⱼ² or the volume spread: find which, then
-  price it. App: the gain-against-price card could quote `JT/(JT − 1)` for the balanced case now.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)

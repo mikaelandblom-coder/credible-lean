@@ -1043,7 +1043,8 @@ Gaps, extra hypotheses and new results found while formalizing.
    draws): the extra over BS is 2.2% of BS's price at `J = 10, T = 5, z = 0.8` (law: 2.0%), 1.0% at `J = 20`
    (1.0%), 4.0% at `J = T = 5` (4.2%). With `ρ̂` clipped at 0, as `Engine` does, corrBS is 2–10% of BS's price
    *better* than BS in these worlds (second order: the clip's upward shift offsets the downward bias of `ẑ`). So
-   the 2–10 points of S6/S50 are not the price of `ρ̂`; they come from per-region variances `σ̃ⱼ²` and unequal
-   volumes (open: the same price with unequal volumes).
+   the 2–10 points of S6/S50 are not the price of `ρ̂`. S101: they were the own-data `Wⱼ` of the variance blend
+   at the time (+11 points at app volume, `T = 5`); with the current `Wⱼ` (S89) corrBS is 0.5–2 points better
+   than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.
