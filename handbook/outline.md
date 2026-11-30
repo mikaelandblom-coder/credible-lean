@@ -26,7 +26,6 @@ page target is dropped: it is a reference, not a read.
 
 ## Pending
 (Results proved since the last handbook update that may belong here.)
-- [ ] Finding 55 (D) (2026-11-30): add `γ_Q = 1 − Q/((T − 1)χ²)` to `res:tariffThenExperience` once its moment lemma is proved in lean ((A)–(C) and the sandwich watch-out are in).
 - [ ] Balance to the cross-fitted level (2026-11-28, S79): in `res:balanceCost` a "watch out": the cross-fitted level
   is a linear function of the region means only when every region's volumes share one shape over the years
   (`wⱼₜ = aⱼgₜ`); otherwise price the exposure-weighted level (`a = u`), or wait for the cell-level form (PLAN Pending).

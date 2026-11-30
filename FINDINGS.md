@@ -993,9 +993,10 @@ Gaps, extra hypotheses and new results found while formalizing.
 
 55. **Tariff first, then experience, is the joint BLUP; Copas' shrinkage is its moment estimator; a tariff cell
    that shares year shocks needs the year-to-year spread (combination of known pieces, new here: the last part;
-   checked exactly in `runs/two-level-exact.js`; (A)–(C) proved in `Credibility/TariffBlend.lean` as corollaries of
+   checked exactly in `runs/two-level-exact.js`; proved in `Credibility/TariffBlend.lean`, (A)–(C) as corollaries of
    `Matrix.hendersonMME`: `Core.blup_eq_tariff_add(_z)`, `Core.ridgeTariff_zellner`, `Core.integral_glsSlope_quad`
-   (any fixed design `F`, not only the intercept); (D) not yet formalized).** From S97–S99 (owner, 2026-11-30: is "shrink the tariff, then blend the experience"
+   (any fixed design `F`, not only the intercept); (D): `Core.integral_yearSpread`,
+   `Core.integral_yearChi2_eq_signal_add`, for any linear per-year statistic and metric).** From S97–S99 (owner, 2026-11-30: is "shrink the tariff, then blend the experience"
    what the joint BLUP does?). Entity means `y_j = μ + x_jᵀδ + U_j + ε_j` with covariate effects `δ ~ (0, Γ)`,
    entity levels `U_j ~ (0, τ²)`, noise `ε_j ~ (0, σ²/w_j)`, uncorrelated, `μ` unknown; target `μ + x_jᵀδ + U_j`;
    only moments. (A) The BLUP is: fit the tariff by ridge GLS in the *credibility* weights `1/(τ² + σ²/w_j) =

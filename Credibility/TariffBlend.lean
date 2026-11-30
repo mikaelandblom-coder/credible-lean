@@ -22,8 +22,13 @@ The target is `θⱼ = (Fβ)ⱼ + xⱼᵀδ + Uⱼ`. With `D = τ²I + R` the da
   `E[δ̂ᵀ(XᵀMX)δ̂] = k(1 + g)` for the plain GLS slope, `k` the number of covariates: Copas'
   `γ̂ = 1 − k/χ²` is the moment estimator of `γ = g/(1 + g)`.
 
-Exact check: `studies/runs/two-level-exact.js`. Part (D) of the finding (year shocks, `γ_Q`)
-is not formalized here.
+* `integral_yearSpread`, `integral_yearChi2`, `integral_yearChi2_eq_signal_add` (D): refit a
+  linear statistic `δ̂ₜ = Lyₜ` in each of `T` years, with covariance `G` shared by all years and
+  `W` within a year (noise plus year shocks shared by a tariff cell). The spread
+  `Q = Σₜ(δ̂ₜ − δ̄)ᵀB(δ̂ₜ − δ̄)` has `E[Q] = (T − 1)·tr(B·LWLᵀ)` and
+  `E[Tδ̄ᵀBδ̄] = T·tr(B·LGLᵀ) + E[Q]/(T − 1)`: the year-aware `γ_Q = 1 − Q/((T − 1)χ²)`.
+
+Exact check: `studies/runs/two-level-exact.js`.
 -/
 
 open Matrix MeasureTheory ProbabilityTheory
@@ -359,6 +364,216 @@ theorem integral_glsSlope_quad {D : Matrix m m ℝ} (hD : D.PosDef) {F : Matrix 
         rw [Finset.mul_sum]
         exact Finset.sum_congr rfl fun b _ => by rw [Matrix.smul_apply, smul_eq_mul]; ring
     _ = Fintype.card p * (1 + g) := by rw [htr]; ring
+
+/-! ### (D) Year shocks: per-year fits -/
+
+variable {τ : Type*} [Fintype τ] [DecidableEq τ]
+
+omit [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+/-- **A weighted sum of per-year statistics.** Data `y t` for years `t`, with fixed effects
+`E y t = Fβₜ`, a covariance `G` shared by all years and `W` within a year:
+`cov(yₜᵢ, yₛₖ) = Gᵢₖ + [t = s]Wᵢₖ`. For a linear statistic `L` with `LF = 0` and weights `c`,
+`E[(Σₜ cₜLyₜ)ᵀB(Σₜ cₜLyₜ)] = (Σc)²·Σ B∘(LGLᵀ) + (Σc²)·Σ B∘(LWLᵀ)`. -/
+lemma integral_yearSum_quad (L : Matrix p m ℝ) (B : Matrix p p ℝ) {F : Matrix m f ℝ}
+    (hLF : L * F = 0) {G W : Matrix m m ℝ} (β : τ → f → ℝ) (y : τ → m → Ω → ℝ)
+    (hy : ∀ t i, MemLp (y t i) 2 P) (hm : ∀ t i, P[y t i] = (F *ᵥ β t) i)
+    (hc : ∀ t s i k, cov[y t i, y s k; P] = G i k + if t = s then W i k else 0) (c : τ → ℝ) :
+    P[fun ω => (∑ t, c t • L *ᵥ fun i => y t i ω) ⬝ᵥ (B *ᵥ ∑ t, c t • L *ᵥ fun i => y t i ω)]
+      = (∑ t, c t) ^ 2 * ∑ a, ∑ b, B a b * (L * G * Lᵀ) a b
+        + (∑ t, c t ^ 2) * ∑ a, ∑ b, B a b * (L * W * Lᵀ) a b := by
+  set L' : Matrix p (τ × m) ℝ := Matrix.of fun a ti => c ti.1 * L a ti.2 with hL'
+  have hvec : ∀ ω, (∑ t, c t • L *ᵥ fun i => y t i ω) = L' *ᵥ fun ti => y ti.1 ti.2 ω := by
+    intro ω; funext a
+    simp only [hL', Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mulVec, dotProduct,
+      Matrix.of_apply, Fintype.sum_prod_type, Finset.mul_sum, mul_assoc]
+  set V' : Matrix (τ × m) (τ × m) ℝ :=
+    Matrix.of fun ti sk => G ti.2 sk.2 + if ti.1 = sk.1 then W ti.2 sk.2 else 0 with hV'
+  simp only [hvec]
+  rw [integral_quad_mulVec L' B (fun ti => y ti.1 ti.2) (μv := fun ti => (F *ᵥ β ti.1) ti.2)
+    (V := V') (fun ti => hy _ _) (fun ti => hm _ _) (fun ti sk => by rw [hc]; rfl)]
+  have hmean : L' *ᵥ (fun ti => (F *ᵥ β ti.1) ti.2) = 0 := by
+    funext a
+    have : ∀ t, (L *ᵥ (F *ᵥ β t)) a = 0 := fun t => by
+      rw [mulVec_mulVec, hLF, zero_mulVec]; rfl
+    simp only [hL', mulVec, dotProduct, Matrix.of_apply, Fintype.sum_prod_type, mul_assoc,
+      ← Finset.mul_sum, Pi.zero_apply]
+    exact Finset.sum_eq_zero fun t _ => by
+      have h := this t
+      simp only [mulVec, dotProduct] at h
+      rw [h, mul_zero]
+  have hcov : ∀ a b, (L' * V' * L'ᵀ) a b
+      = (∑ t, c t) ^ 2 * (L * G * Lᵀ) a b + (∑ t, c t ^ 2) * (L * W * Lᵀ) a b := by
+    intro a b
+    have hpart : ∀ (C : Matrix m m ℝ) (e : τ → τ → ℝ),
+        ∑ s, ∑ k, (∑ t, ∑ i, c t * L a i * (e t s * C i k)) * (c s * L b k)
+          = (∑ t, ∑ s, c t * e t s * c s) * (L * C * Lᵀ) a b := by
+      intro C e
+      have h : (L * C * Lᵀ) a b = ∑ k, ∑ i, L a i * C i k * L b k := by
+        simp only [Matrix.mul_apply, transpose_apply, Finset.sum_mul]
+      rw [h]
+      simp only [Finset.sum_mul, Finset.mul_sum]
+      refine Finset.sum_comm.trans ?_
+      refine Finset.sum_congr rfl fun k _ => ?_
+      refine Finset.sum_comm.trans ?_
+      refine (Finset.sum_congr rfl fun t _ => Finset.sum_comm).trans ?_
+      refine Finset.sum_comm.trans ?_
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun t _ =>
+        Finset.sum_congr rfl fun s _ => by ring
+    have hexp : (L' * V' * L'ᵀ) a b = ∑ s, ∑ k, (∑ t, ∑ i, c t * L a i
+        * ((1 : ℝ) * G i k + (if t = s then (1 : ℝ) else 0) * W i k)) * (c s * L b k) := by
+      simp only [Matrix.mul_apply, hL', hV', Matrix.of_apply, transpose_apply,
+        Fintype.sum_prod_type]
+      refine Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun k _ => ?_
+      congr 1
+      refine Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun i _ => ?_
+      split_ifs <;> ring
+    have h1 := hpart G (fun _ _ => 1)
+    have h2 := hpart W (fun t s => if t = s then 1 else 0)
+    rw [hexp]
+    simp only [mul_add, add_mul, Finset.sum_add_distrib]
+    rw [h1, h2]
+    have e1 : ∑ t, ∑ s, c t * (1 : ℝ) * c s = (∑ t, c t) ^ 2 := by
+      rw [sq, Finset.sum_mul_sum]; simp
+    have e2 : ∑ t, ∑ s, c t * (if t = s then (1 : ℝ) else 0) * c s = ∑ t, c t ^ 2 := by
+      simp [sq]
+    rw [e1, e2]
+  rw [hmean, mulVec_zero, dotProduct_zero, add_zero]
+  simp only [hcov, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+  congr 1 <;> exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+
+omit [Fintype p] [DecidableEq m] [DecidableEq p] [DecidableEq τ] [IsProbabilityMeasure P] in
+lemma memLp_yearSum (L : Matrix p m ℝ) (y : τ → m → Ω → ℝ) (hy : ∀ t i, MemLp (y t i) 2 P)
+    (c : τ → ℝ) (a : p) : MemLp (fun ω => (∑ t, c t • L *ᵥ fun i => y t i ω) a) 2 P := by
+  have : (fun ω => (∑ t, c t • L *ᵥ fun i => y t i ω) a)
+      = fun ω => ∑ t, ∑ i, c t * L a i * y t i ω := by
+    funext ω
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mulVec, dotProduct, Finset.mul_sum,
+      mul_assoc]
+  rw [this]
+  exact memLp_finsetSum _ fun t _ => memLp_finsetSum _ fun i _ => (hy t i).const_mul _
+
+omit [DecidableEq p] [IsProbabilityMeasure P] in
+/-- A quadratic form in square-integrable variables is integrable. -/
+lemma integrable_dotProduct_mulVec (Z : p → Ω → ℝ) (hZ : ∀ a, MemLp (Z a) 2 P)
+    (B : Matrix p p ℝ) : Integrable (fun ω => (fun a => Z a ω) ⬝ᵥ (B *ᵥ fun a => Z a ω)) P := by
+  have : (fun ω => (fun a => Z a ω) ⬝ᵥ (B *ᵥ fun a => Z a ω))
+      = fun ω => ∑ a, ∑ b, B a b * (Z a ω * Z b ω) := by
+    funext ω
+    simp only [dotProduct, mulVec, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+  rw [this]
+  exact integrable_finsetSum _ fun a _ => integrable_finsetSum _ fun b _ =>
+    ((hZ a).integrable_mul (hZ b)).const_mul _
+
+/-- The mean over the years `v̄ = T⁻¹Σₜ vₜ`. -/
+noncomputable def yearMean (v : τ → p → ℝ) : p → ℝ := (Fintype.card τ : ℝ)⁻¹ • ∑ t, v t
+
+/-- The year-to-year spread `Q = Σₜ (vₜ − v̄)ᵀB(vₜ − v̄)` in the metric `B`. -/
+noncomputable def yearSpread (B : Matrix p p ℝ) (v : τ → p → ℝ) : ℝ :=
+  ∑ t, (v t - yearMean v) ⬝ᵥ (B *ᵥ (v t - yearMean v))
+
+omit [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+/-- `Σₐ,b Bₐb Cₐb = tr(BC)` for symmetric `C`. -/
+lemma sum_mul_apply_eq_trace (B C : Matrix p p ℝ) (hC : Cᵀ = C) :
+    ∑ a, ∑ b, B a b * C a b = trace (B * C) := by
+  simp only [trace, diag_apply, Matrix.mul_apply]
+  refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+  rw [← hC, transpose_apply, hC]
+
+omit [Fintype p] [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+lemma transpose_mul_mul_transpose (L : Matrix p m ℝ) {W : Matrix m m ℝ} (hW : Wᵀ = W) :
+    (L * W * Lᵀ)ᵀ = L * W * Lᵀ := by
+  rw [transpose_mul, transpose_mul, transpose_transpose, hW, Matrix.mul_assoc]
+
+section YearShocks
+
+variable [Nonempty τ] (L : Matrix p m ℝ) (B : Matrix p p ℝ) {F : Matrix m f ℝ} (hLF : L * F = 0)
+  {G W : Matrix m m ℝ} (hG : Gᵀ = G) (hW : Wᵀ = W) (β : τ → f → ℝ) (y : τ → m → Ω → ℝ)
+  (hy : ∀ t i, MemLp (y t i) 2 P) (hm : ∀ t i, P[y t i] = (F *ᵥ β t) i)
+  (hc : ∀ t s i k, cov[y t i, y s k; P] = G i k + if t = s then W i k else 0)
+include hLF hy hm hc
+
+omit [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+include hW in
+/-- **The year-to-year spread sees only the within-year covariance** (Finding 55 (D)). Refit a
+linear statistic `δ̂ₜ = Lyₜ` (`LF = 0`, e.g. the GLS slope) in each of `T` years; the shared
+covariance `G` (the effects `δ`, entity levels) cancels, and
+`E[Q] = (T − 1)·tr(B·LWLᵀ)`. With `B = Vₜ⁻¹` and `LWLᵀ = Vₜ + Ω` (sampling covariance plus the
+cell-level year shock carried into the slope) this is `(T − 1)·tr(Vₜ⁻¹(Vₜ + Ω))`. -/
+theorem integral_yearSpread :
+    P[fun ω => yearSpread B fun t => L *ᵥ fun i => y t i ω]
+      = (Fintype.card τ - 1) * trace (B * (L * W * Lᵀ)) := by
+  have hT : (0 : ℝ) < Fintype.card τ := Nat.cast_pos.mpr Fintype.card_pos
+  set T : ℝ := (Fintype.card τ : ℝ) with hTdef
+  set ct : τ → τ → ℝ := fun t s => (if s = t then 1 else 0) - T⁻¹ with hct
+  have hvec : ∀ ω t, (L *ᵥ fun i => y t i ω) - yearMean (fun t => L *ᵥ fun i => y t i ω)
+      = ∑ s, ct t s • L *ᵥ fun i => y s i ω := by
+    intro ω t
+    simp only [hct, yearMean, sub_smul, Finset.sum_sub_distrib, ite_smul, one_smul, zero_smul,
+      Finset.sum_ite_eq', Finset.mem_univ, ite_true, Finset.smul_sum, ← hTdef]
+  have hint : (fun ω => yearSpread B fun t => L *ᵥ fun i => y t i ω)
+      = fun ω => ∑ t, (∑ s, ct t s • L *ᵥ fun i => y s i ω)
+          ⬝ᵥ (B *ᵥ ∑ s, ct t s • L *ᵥ fun i => y s i ω) := by
+    funext ω; simp only [yearSpread, hvec]
+  rw [hint, integral_finsetSum _ fun t _ =>
+    integrable_dotProduct_mulVec _ (memLp_yearSum L y hy (ct t)) B]
+  simp only [integral_yearSum_quad L B hLF β y hy hm hc]
+  have hs1 : ∀ t, ∑ s, ct t s = 0 := fun t => by
+    simp only [hct, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hTdef]
+    field_simp; ring
+  have hs2 : ∀ t, ∑ s, ct t s ^ 2 = 1 - T⁻¹ := fun t => by
+    have : ∀ s, ct t s ^ 2 = T⁻¹ ^ 2 + (if s = t then (1 - T⁻¹) ^ 2 - T⁻¹ ^ 2 else 0) := by
+      intro s; simp only [hct]; split_ifs <;> ring
+    simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+      Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hTdef]
+    field_simp; ring
+  simp only [hs1, hs2, sum_mul_apply_eq_trace B _ (transpose_mul_mul_transpose L hW)]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hTdef]
+  field_simp
+  ring
+
+omit [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+include hG hW in
+/-- **The pooled `χ²` sees the signal `T` times and the within-year covariance once.** With
+`δ̄` the mean of the per-year statistics (the pooled fit for equal per-year designs),
+`E[T·δ̄ᵀBδ̄] = T·tr(B·LGLᵀ) + tr(B·LWLᵀ)`. -/
+theorem integral_yearChi2 :
+    P[fun ω => (Fintype.card τ : ℝ) * (yearMean (fun t => L *ᵥ fun i => y t i ω)
+        ⬝ᵥ (B *ᵥ yearMean (fun t => L *ᵥ fun i => y t i ω)))]
+      = Fintype.card τ * trace (B * (L * G * Lᵀ)) + trace (B * (L * W * Lᵀ)) := by
+  have hT : (0 : ℝ) < Fintype.card τ := Nat.cast_pos.mpr Fintype.card_pos
+  set T : ℝ := (Fintype.card τ : ℝ) with hTdef
+  have hmean : ∀ ω, yearMean (fun t => L *ᵥ fun i => y t i ω)
+      = ∑ t, (fun _ => T⁻¹) t • L *ᵥ fun i => y t i ω := fun ω => by
+    simp only [yearMean, Finset.smul_sum, ← hTdef]
+  simp only [hmean]
+  rw [integral_const_mul, integral_yearSum_quad L B hLF β y hy hm hc,
+    sum_mul_apply_eq_trace B _ (transpose_mul_mul_transpose L hG),
+    sum_mul_apply_eq_trace B _ (transpose_mul_mul_transpose L hW)]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← hTdef]
+  field_simp
+
+omit [DecidableEq m] [DecidableEq f] [DecidableEq p] in
+include hG hW in
+/-- **The year-aware credibility of a tariff** (Finding 55 (D)). With `T ≥ 2` years,
+`E χ² = T·tr(B·LGLᵀ) + E[Q]/(T − 1)`: the pooled `χ²` is the signal plus the year-to-year
+spread per degree of freedom, so `χ² − Q/(T − 1)` is unbiased for the signal and
+`γ_Q = (1 − Q/((T − 1)χ²))⁺` is Bühlmann's `z = 1 − 1/F` with the coefficient vector as the
+level and the years as observations. An entity-clustered sandwich, which sees no covariance
+between entities, misses the cell-level part of `W`. -/
+theorem integral_yearChi2_eq_signal_add (hT2 : 2 ≤ Fintype.card τ) :
+    P[fun ω => (Fintype.card τ : ℝ) * (yearMean (fun t => L *ᵥ fun i => y t i ω)
+        ⬝ᵥ (B *ᵥ yearMean (fun t => L *ᵥ fun i => y t i ω)))]
+      = Fintype.card τ * trace (B * (L * G * Lᵀ))
+        + P[fun ω => yearSpread B fun t => L *ᵥ fun i => y t i ω] / (Fintype.card τ - 1) := by
+  have h1 : (Fintype.card τ : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ Fintype.card τ := by exact_mod_cast hT2
+    linarith
+  rw [integral_yearChi2 L B hLF hG hW β y hy hm hc, integral_yearSpread L B hLF hW β y hy hm hc,
+    mul_div_cancel_left₀ _ h1]
+
+end YearShocks
 
 end Moments
 

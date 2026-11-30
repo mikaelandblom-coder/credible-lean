@@ -1592,5 +1592,5 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     depends on which type is the base (the intercept is outside the block); a sum-to-zero coding would remove that.
     For practice: before experience rating on top of a tariff, refit the tariff per year; if `Q` is well above
     `(T − 1)k`, shrink its relativities by `γ_Q`.
-  *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; checked exactly, proof planned); the sizes are one data set.
+  *General:* partly: Finding 55 (the order, Copas' factor as a moment estimator, the year-aware factor; proved in `TariffBlend.lean`, handbook `res:tariffThenExperience`); the sizes are one data set.
 

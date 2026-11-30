@@ -288,14 +288,79 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   the trace against $X^TMX$ is $(g + 1)k$.
 \end{proof}
 
+\begin{lemma}[A weighted sum of per-year statistics]\label{lem:integral_yearSum_quad}
+  \lean{Credibility.Core.integral_yearSum_quad, Credibility.Core.memLp_yearSum,
+        Credibility.Core.integrable_dotProduct_mulVec}
+  \leanok
+  \uses{lem:integral_quad_mulVec}
+  Data $y_t$ for years $t$ with $E y_t = F\beta_t$ and $\cov(y_{ti}, y_{sk}) = G_{ik} + [t = s]W_{ik}$:
+  a covariance $G$ shared by all years and $W$ within a year. For $L$ with $LF = 0$ and weights $c$,
+  $E[(\sum_t c_tLy_t)^TB(\sum_t c_tLy_t)] = (\sum c)^2\sum_{a,b}B_{ab}(LGL^T)_{ab}
+  + (\sum c^2)\sum_{a,b}B_{ab}(LWL^T)_{ab}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_quad_mulVec}
+  Stack the years: $\sum_t c_tLy_t = L'y$ with $L'_{a,(t,i)} = c_tL_{ai}$, and
+  $L'VL'^T = (\sum c)^2LGL^T + (\sum c^2)LWL^T$; the mean term is $\sum_t c_tLF\beta_t = 0$.
+\end{proof}
+
+\begin{definition}[Year mean and year-to-year spread]\label{def:yearSpread}
+  \lean{Credibility.Core.yearMean, Credibility.Core.yearSpread}
+  \leanok
+  $\bar v = T^{-1}\sum_t v_t$ and $Q = \sum_t (v_t - \bar v)^TB(v_t - \bar v)$.
+\end{definition}
+
+\begin{lemma}[Trace form]\label{lem:sum_mul_apply_eq_trace}
+  \lean{Credibility.Core.sum_mul_apply_eq_trace, Credibility.Core.transpose_mul_mul_transpose}
+  \leanok
+  $\sum_{a,b}B_{ab}C_{ab} = \operatorname{tr}(BC)$ for $C^T = C$; $LWL^T$ is symmetric when $W$ is.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Entrywise.
+\end{proof}
+
+\begin{theorem}[The spread sees only the within-year covariance]\label{thm:integral_yearSpread}
+  \lean{Credibility.Core.integral_yearSpread}
+  \leanok
+  \uses{def:yearSpread, lem:integral_yearSum_quad}
+  Under the moments of Lemma~\ref{lem:integral_yearSum_quad}, $T \ge 1$ years and $W^T = W$, the
+  per-year statistics $\hat\delta_t = Ly_t$ have $E[Q] = (T - 1)\operatorname{tr}(B\,LWL^T)$. With
+  $B = V_t^{-1}$ and $LWL^T = V_t + \Omega$ (sampling covariance plus the cell-level year shock):
+  $(T - 1)\operatorname{tr}(V_t^{-1}(V_t + \Omega))$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_yearSum_quad, lem:sum_mul_apply_eq_trace}
+  $\hat\delta_t - \bar\delta = \sum_s c^t_s\hat\delta_s$ with $c^t = e_t - T^{-1}\mathbf 1$: $\sum c^t = 0$ and
+  $\sum (c^t)^2 = 1 - T^{-1}$; sum over $t$.
+\end{proof}
+
+\begin{theorem}[The pooled $\chi^2$]\label{thm:integral_yearChi2}
+  \lean{Credibility.Core.integral_yearChi2, Credibility.Core.integral_yearChi2_eq_signal_add}
+  \leanok
+  \uses{def:yearSpread, lem:integral_yearSum_quad, thm:integral_yearSpread}
+  $E[T\bar\delta^TB\bar\delta] = T\operatorname{tr}(B\,LGL^T) + \operatorname{tr}(B\,LWL^T)$; for $T \ge 2$ this is
+  $T\operatorname{tr}(B\,LGL^T) + E[Q]/(T - 1)$: $\chi^2 - Q/(T-1)$ is unbiased for the signal, so
+  $\hat\gamma_Q = (1 - Q/((T-1)\chi^2))^+$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_yearSum_quad, thm:integral_yearSpread, lem:sum_mul_apply_eq_trace}
+  Weights $c = T^{-1}\mathbf 1$: $\sum c = 1$, $\sum c^2 = T^{-1}$.
+\end{proof}
+
 \begin{remark}[Finding 55: tariff first, then experience]\label{rem:tariffThenExperience}
-  \uses{thm:tariffThenExperience, thm:ridgeTariff_zellner, thm:integral_glsSlope_quad}
+  \uses{thm:tariffThenExperience, thm:ridgeTariff_zellner, thm:integral_glsSlope_quad,
+        thm:integral_yearChi2}
   So the order ``shrink the tariff, then blend the experience'' is the BLUP's; what can go wrong is the weights
   (a tariff fitted in volume weights, then the same blend, costs 0.6\% of MSE at the median in 200 random
   worlds, \texttt{runs/two-level-exact.js}). Hachemeister's collective is the case $\Gamma^{-1} = 0$.
-  Not yet formalized: when a tariff cell shares year shocks, $\chi^2$ must be read against the year-to-year
-  spread $Q$ of per-year fits, $\hat\gamma_Q = 1 - Q/((T-1)\chi^2)$ (Wisconsin data: $Q = 137$ on 44 degrees
-  of freedom).
+  When a tariff cell shares year shocks, $\chi^2$ must be read against the year-to-year spread $Q$ of per-year
+  fits (Theorem~\ref{thm:integral_yearChi2}); an entity-clustered sandwich sees no covariance between entities
+  and misses it (Wisconsin data: $Q = 137$ on 44 degrees of freedom, sandwich $\hat\gamma = 0.86$ against a
+  held-out optimum near $0.3$).
 \end{remark}
 
 \section{Damping}
