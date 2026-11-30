@@ -350,9 +350,6 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- [ ] (2026-11-30) App restructure, step 2b: an Accuracy chart for Table, Layers and Trend lines like Regions'
-  (their many-draws tables are all "% of the floor": one shared bar chart). The shared Decide tool is done
-  (`app/holdout.js`, held-out years, every yearly world); Monthly keeps its own 12-month rolling origin.
 - [ ] (2026-11-30) App restructure, step 3: the text moved behind "More" (Regions: switches, fits, balance,
   Decide; the other worlds' intros) is kept word for word for now. Move what the handbook or paper
   already says out of the page and leave a one-line pointer; cut the S- and Finding-numbers from

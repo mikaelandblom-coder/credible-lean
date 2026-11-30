@@ -459,7 +459,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   <section class="card" aria-labelledby="h-c-many">
     <h2 id="h-c-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="c-many-sub"></p>
-    <div class="tablewrap" id="c-many"></div>
+    <svg class="chart" id="c-chart" role="img" aria-label="Error of the crossed fit, the thesis fit and the floors, floor = 100"></svg>
+    <details class="more"><summary>Every pooling and truncation</summary><div class="tablewrap" id="c-many"></div></details>
     <details class="more"><summary>The variances: bias and error of each pooling</summary><div class="tablewrap" id="c-bias"></div></details>
     <details class="more"><summary>In this world: what the blend form costs (exact, true parameters)</summary><div id="c-layers"></div></details>
   </section>
@@ -501,7 +502,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   <section class="card" aria-labelledby="h-l-many">
     <h2 id="h-l-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="l-many-sub"></p>
-    <div class="tablewrap" id="l-many"></div>
+    <svg class="chart" id="l-chart" role="img" aria-label="Error of each layer fit, floor = 100"></svg>
+    <details class="more"><summary>Table, with each fit's own floor</summary><div class="tablewrap" id="l-many"></div></details>
     <details class="more"><summary>In this world: the four blends with the true moments (exact, collective known)</summary><div class="tablewrap" id="l-floor"></div></details>
   </section>
   <section class="card" aria-labelledby="h-l-dec">
@@ -532,7 +534,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   <section class="card" aria-labelledby="h-t-many">
     <h2 id="h-t-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="tl-many-sub"></p>
-    <div class="tablewrap" id="tl-many"></div>
+    <svg class="chart" id="tl-chart" role="img" aria-label="Error of each trend-line fit, floor = 100"></svg>
+    <details class="more"><summary>Table</summary><div class="tablewrap" id="tl-many"></div></details>
   </section>
   <section class="card" aria-labelledby="h-t-dec">
     <h2 id="h-t-dec">Decide <span class="sub">which fit, from the data alone</span></h2>
@@ -1202,6 +1205,38 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   }
 
 
+  // ---------- one bar chart for every world's Accuracy panel: error on a scale where the floor is 100
+  // rows: { label, v (index, floor = 100), e (one SE, same units, optional), kind: 'fit' | 'ref' | 'floor' | 'other' }
+  function floorBars(svg, rows) {
+    svg.innerHTML = '';
+    const C = { fit: cssVar('--fit'), ref: cssVar('--ref'), floor: cssVar('--floor'), other: cssVar('--own'), text: cssVar('--text') };
+    const W = svg.clientWidth || 360, rowH = 34, top = 4, H = top + rows.length * rowH + 20, right = 64;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    // Capped at 300 so one poor baseline (e.g. the collective alone) does not squash the rest; longer bars run off the end, marked ▸.
+    const hi = Math.min(Math.max(110, ...rows.map((r) => r.v + 2 * (r.e || 0))), 300) * 1.04;
+    const x = (v) => Math.min(v, hi) / hi * (W - right);
+    for (const tk of niceTicks(0, hi, Math.max(3, Math.floor(W / 80)))) {
+      el('line', { x1: x(tk), x2: x(tk), y1: top, y2: H - 18, class: 'gridline' }, svg);
+      const tx = el('text', { x: x(tk), y: H - 4, 'text-anchor': 'middle' }, svg); tx.textContent = tk;
+    }
+    rows.forEach((r, k) => {
+      const y = top + k * rowH, by = y + 15, bh = 11;
+      const lab = el('text', { x: 0, y: y + 11 }, svg); lab.textContent = r.label;
+      if (r.kind === 'fit') lab.setAttribute('font-weight', '600');
+      el('rect', { x: 0, y: by, width: Math.max(x(r.v), 1), height: bh, rx: 3, fill: C[r.kind] || C.other }, svg);
+      let end = x(r.v);
+      if (r.e) {
+        const a = x(r.v - 2 * r.e), b = x(r.v + 2 * r.e), cy = by + bh / 2;
+        el('line', { x1: a, x2: b, y1: cy, y2: cy, stroke: C.text, 'stroke-width': 1.5 }, svg);
+        el('line', { x1: a, x2: a, y1: cy - 4, y2: cy + 4, stroke: C.text, 'stroke-width': 1.5 }, svg);
+        el('line', { x1: b, x2: b, y1: cy - 4, y2: cy + 4, stroke: C.text, 'stroke-width': 1.5 }, svg);
+        end = b;
+      }
+      const v = el('text', { x: end + 6, y: by + bh - 1 }, svg); v.textContent = (r.v > hi ? '▸ ' : '') + Math.round(r.v);
+    });
+    el('line', { x1: x(100), x2: x(100), y1: top, y2: H - 18, stroke: C.floor, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+  }
+
   // ---------- monthly cohorts (app/monthly.js: world, then the fit from the data alone)
   const MO = window.Monthly;
   const ms = { J: 4, Y: 2, phi: 0.6, volume: 'seasonal', method: 'profile', seed: 1, indexYears: 0, indexNoise: 1, psd: true };
@@ -1687,6 +1722,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       const label = { 'equal-clip': 'Crossed: equal weights, set to 0', 'equal-nnls': 'Crossed: equal weights, least squares ≥ 0', 'vol-clip': 'Crossed: ∝ wᵢ*wⱼ*, set to 0', 'vol-nnls': 'Crossed: ∝ wᵢ*wⱼ*, least squares ≥ 0', 'iv-clip': 'Crossed: inverse-variance weights, set to 0', 'iv-nnls': 'Crossed: inverse-variance weights, least squares ≥ 0', 'anova-clip': 'Crossed: ANOVA (Dannenburg), set to 0', reml: 'Crossed: REML from inverse variance, set to 0', thesis: 'Thesis fit (corrBS: no rows or columns)', floorBlend: 'Best blend, true parameters', floor: 'Floor: best predictor, true parameters' };
       const ids = CR.VARIANTS.map((v) => v.id).concat(['thesis', 'floorBlend', 'floor']);
       $('c-many-sub').innerHTML = `${CN} draws from this world. Summed squared error of the rates in % of the floor (100 = the best linear unbiased predictor with the true parameters); the cell without data on its own. Highlighted: the settings chosen above.`;
+      floorBars($('c-chart'), [[sel, 'fit', 'Crossed fit, settings above'], ['thesis', 'ref', 'Thesis fit (cells only)'], ['floorBlend', 'other', 'Best blend, true parameters'], ['floor', 'floor', 'Floor: best predictor, true parameters']]
+        .map(([id, kind, lab]) => ({ label: lab, v: 100 * mean(acc.obs[id]) / fl, kind })));
       $('c-many').innerHTML = `<table><thead><tr><th>Fit</th><th>Observed cells</th>${w.miss.length ? '<th>Cell without data</th>' : ''}</tr></thead><tbody>` +
         ids.map((id) => `<tr${id === sel ? ' style="font-weight:600"' : ''}><td>${label[id]}</td><td>${(100 * mean(acc.obs[id]) / fl).toFixed(0)}</td>${w.miss.length ? `<td>${(100 * mean(acc.miss[id]) / flm).toFixed(0)}</td>` : ''}</tr>`).join('') + '</tbody></table>';
       const t = w.truth, tv = [t.alpha2, t.beta2, t.gamma2], tau2 = tv[0] + tv[1] + tv[2];
@@ -1791,6 +1828,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       const se = (a) => Math.sqrt(a.reduce((s, x) => s + x.se * x.se, 0)) / a.length;
       $('l-many-sub').innerHTML = `${LN} draws from this world. Volume-weighted squared error of the total pure premium in % of the joint blend with the true moments (100). The fits estimate Λ, S and the collective from the data.`;
       const cr = acc.counts[0].r.map((_, i) => mean(acc.counts.map((x) => x.r[i]))), dp = acc.counts[0].disp.map((_, i) => mean(acc.counts.map((x) => x.disp[i])));
+      floorBars($('l-chart'), ids.map((id) => ({ label: L_NAMES[id], v: 100 * mean(acc[id].map((x) => x.mse)) / fm, e: 100 * se(acc[id]) / fm, kind: id === 'matrix' ? 'fit' : id === 'split' ? 'ref' : 'other' }))
+        .concat([{ label: 'Floor: joint blend, true moments', v: 100, kind: 'floor' }]));
       $('l-many').innerHTML = `<table><thead><tr><th>Fit (data only)</th><th>Error</th><th>± SE</th><th>Floor (true moments)</th></tr></thead><tbody>` +
         ids.map((id) => `<tr${id === 'matrix' ? ' style="font-weight:600"' : ''}><td>${L_NAMES[id]}</td><td>${(100 * mean(acc[id].map((x) => x.mse)) / fm).toFixed(0)}</td><td>${(100 * se(acc[id]) / fm).toFixed(0)}</td><td>${(100 * lFloor[id].mean / fm).toFixed(0)}</td></tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Mean over the draws of the band-count check: correlations ${cr.map((x) => x.toFixed(3)).join(' / ')} (pairs 1–2, 1–3, 2–3), dispersions ${dp.map((x) => x.toFixed(2)).join(' / ')}. On LGPIF (S93): split beat unsplit on mean absolute error, the joint blend was no better than split (Λ̂ ≈ 0 above the first layer), and the band counts were overdispersed 2–3× yet uncorrelated: the "one per band" shock.</p>`;
@@ -1879,6 +1918,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       if (done < TN) { $('tl-many-sub').textContent = `Computing… ${done} of ${TN} draws`; setTimeout(step, 0); return; }
       const s = TL.summarize(acc);
       $('tl-many-sub').innerHTML = `${TN} draws from this world. Squared error of next year’s level per cohort, weighted by next year’s volume, in % above the floor: the joint best predictor with the true Λ, σ² and ρ (typical error ${pct(Math.sqrt(s.floor), 2)}). ± 2 SE of the paired difference.`;
+      floorBars($('tl-chart'), ['joint', 'indep', 'common', 'own'].map((f) => ({ label: T_NAMES[f], v: 100 * (1 + s[f].excess), e: 50 * s[f].se2, kind: f === 'joint' ? 'fit' : f === 'indep' ? 'ref' : 'other' }))
+        .concat([{ label: 'Floor: joint best predictor, true moments', v: 100, kind: 'floor' }]));
       $('tl-many').innerHTML = `<table><thead><tr><th>Fit (data only)</th><th>Above the floor</th><th>± 2 SE</th></tr></thead><tbody>` +
         ['joint', 'indep', 'common', 'own'].map((f) => `<tr${f === 'joint' ? ' style="font-weight:600"' : ''}><td>${T_NAMES[f]}</td><td>+${pct(s[f].excess, 1)}</td><td>${pct(s[f].se2, 1)}</td></tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Mean ρ̂ ${s.rho.toFixed(3)} (true ${tWorld.rho.toFixed(2)}), mean θ̂ ${s.theta.toFixed(2)}; the joint fit’s error bar is ${pct(s.barRatio, 0)} of its actual error. In the studies (S67): without shocks the joint fit costs at most 2–3 points against “shocks ignored”; with shocks it is the only fit near the floor. A common portfolio trend is the usual tariff practice; it loses whenever the cohorts’ slopes differ by more than their noise. A ranking in the worlds visited, not a theorem.</p>`;

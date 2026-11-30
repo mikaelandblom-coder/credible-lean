@@ -758,3 +758,6 @@ what was built, studied and proved. Order as they stood in the plan.
   *Done 2026-11-30 (S101, numerical):* no price left to formalize: the loss was the old own-data Wⱼ; with the current Wⱼ corrBS beats BS at ρ = 0.
 - [x] (2026-11-30) Held-out power as a study: `studies/runs/holdout-power.js` (S103) and Finding 60 (one held-out
   year's effect size ≤ √(M̄W/(cσ²)); derived, Lean open). The app's Decide panel cites it.
+- [x] (2026-11-30) App restructure, steps 1–2b: one world at a time with shared panels (World, Fit, Data,
+  Accuracy, Decide); the held-out Decide tool in every yearly world (`app/holdout.js`); one floor-indexed bar
+  chart (`floorBars`) for the Accuracy panels of Table, Layers and Trend lines.
