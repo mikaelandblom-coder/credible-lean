@@ -1802,9 +1802,6 @@
     return Object.assign(base, { steps, balanceAuto: info });
   }
 
-  /** The BLUP on corrBS's K̂, balanced (kept for the tests; on the page it is BLUP with the switch on). */
-  function fitBLUPBal(data) { return balanceFit(fitBLUP(data), data); }
-
   /** opts.balance: true (exposures), 'crossFit' or 'auto' (balanceAuto). */
   const applyBal = (f, data, opts) => (opts && opts.balance === 'auto' ? balanceAuto(f, data) : balanceFit(f, data, balOpts(opts)));
   /** opts.balance: true (exposures) or 'crossFit' → balanceFit's target. */
@@ -2113,16 +2110,6 @@
     });
     return out.join('\n');
   }
-
-  /**
-   * World and fit features (PLAN.md §2, §6). `world` / `fit` say whether that
-   * side is built yet; the page greys out the rest.
-   */
-  const FEATURES = [
-    { id: 'rho', name: 'Correlation between regions within a year', world: true, fit: true },
-    { id: 'unequal', name: 'Unequal lengths (regions entered recently)', world: false, fit: false, fitNote: 'step 4' },
-    { id: 'groups', name: 'Group levels (regions of one country)', world: true, fit: true },
-  ];
 
   // ---------------------------------------------------------------- the floor (known parameters)
 
@@ -2567,12 +2554,12 @@
 
   return {
     taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape,
-    DEFAULTS, MODELS, FEATURES, F, NOTATION, RECIPES, recipeNotation, recipeText,
+    DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau,
-    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, fitBLUPBal, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
