@@ -403,19 +403,27 @@ The error given the card's level, and its unbiased estimate, are known.}
 under-cover the outlying cards, and does the given-level one repair it?}
 {Handbook Result \hb{res:givenLevel}; Result \hb{res:plugIn} (quote a fitted error as typical).}
 
-\other{A7. Claim-size layers}
-{Cut each card's claims at given amounts and blend each layer: a card's level becomes a vector, one
-risk premium per layer. The matrix blend, in which each layer's blend also reads the other layers,
-is at least as good for the total as one factor on the total (unsplit) or one factor per layer
-(split), in every world; between split and unsplit there is no fixed order (Finding 52). The layer
-moments are estimated without bias when the layers of a cell share one volume (Finding 59). But
-fitting the cross-layer moments has a price that split does not pay (Finding 61). Layer slices
-are never uncorrelated, so split is biased (Finding 62); the matrix blend's price falls like
-$(P + 1)q/(J - 1)$ and wins once $J - 1 > (P + 1)q/\beta$ (Finding 63). On the public Wisconsin
-property data the fitted matrix blend beat split for layers in 92\% of bootstrap refits, a tie
-on average (study S104). Relevant to the cards if a few large claims (medical evacuation) dominate.}
-{Does the fitted matrix blend beat split on the card data (how many cohorts against the
-break-even)? Where should the layers be cut?}
+\other{A7. Claim-size layers, given with one volume}
+{Often the data come already cut: per card and month, the paid amounts in a few fixed layers
+(say up to 10k, 10k--100k and above), with one volume for all layers, the cards in force. A card's
+level is then a vector, one risk premium per layer. Three ways to price the total: one factor on
+the total (unsplit), one factor per layer (split), or the matrix blend
+$Z^* = \Lambda(\Lambda + S)^{-1}$, in which each layer's blend also reads the other layers. With
+known moments the matrix blend is at least as good for the total as both, in every world; between
+split and unsplit there is no fixed order (Finding 52). Because the layers of a cell share one
+volume, the level covariance $\Lambda$ and the noise $S$ are estimated without bias from the
+portfolio itself, with unequal volumes and history lengths (Finding 59); a volume per layer (say
+its claim count) would bias $\hat S$. Fitting the cross-layer moments has a price that split does
+not pay (Finding 61), but split is biased: slices of the same claims are never uncorrelated
+(Finding 62). The matrix blend's price falls like $(P + 1)q/(J - 1)$ with $P$ layers and $J$ cards,
+so it wins once $J - 1 > (P + 1)q/\beta$, with $q$ and split's bias $\beta$ computed from the
+fitted moments (Finding 63; from about 15--25 cohorts in simulation, study S105). On the public
+Wisconsin property data, layers given at \$25k and \$250k, the fitted matrix blend beat split in
+92\% of bootstrap refits, a tie on average (study S104). Relevant to the cards if a few large
+claims (medical evacuation) dominate.}
+{With the card data's layers as given: how many cards against the break-even, and does the
+fitted matrix blend beat split held out? Is the cards in force really the volume of every layer?
+(If the cuts can be chosen: where?)}
 {Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
 \hb{res:layerBreakEven}; Findings 52, 59, 61--63; Bühlmann--Gisler ch.~7.}
 
@@ -484,6 +492,29 @@ only at second order in their distance, while a held-out period's noise moves th
 order, so one period's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Result
 \hb{res:heldout}). In the app's worlds 80\% power would take 37 to over 2000 years. So take the
 fit the theory recommends, and use held-out scores only for big, structural choices.
+
+\section{Warm-up: three public data sets}\label{sec:warmup}
+
+Before the card data, fit the methods on three public data sets that the repository has already
+fitted, and check your code against its results. Each teaches one thing the card data will need.
+The paper's section \emph{Three public data sets} says what was found and why; the scripts are in
+the repository (\texttt{studies/runs/}).
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \textbf{Hachemeister (1975)}, 5 US states over 12 quarters (R package \texttt{actuar}).
+    Reproduce the textbook Bühlmann--Straub rates to the dollar. Then estimate $\rho$: 0.50 raw,
+    0.03 once the common trend is removed (study S85). Lesson: detrend before estimating a
+    correlation (E2, E5).
+  \item \textbf{Workers' compensation} (Klugman 1992), 121 classes over 7 years, payrolls over five
+    orders of magnitude (R package \texttt{insuranceData}). Here $z_j$ covers $[0, 1]$. The gain is
+    in per-class variances, and classes with no losses get a rate of zero unless the own variance is
+    guarded (Finding 51, Result \hb{res:vcKappa}; studies S86--S90). Lesson: short histories and
+    small volumes, as for new cards (E1).
+  \item \textbf{The Wisconsin property fund} (Frees, \emph{Loss Data Analytics}), 1,227 entities
+    over 5 years, claims cut into given layers with coverage as the one volume. Fit split and the
+    matrix blend (A7), and a tariff GLM with credibility on top (A1); score by Poisson deviance,
+    since squared error separates nothing (studies S93, S97, S104). Lesson: large claims, and
+    how to score when they dominate.
+\end{itemize}
 
 \section{The application: travel insurance on payment cards}\label{sec:cards}
 
@@ -558,9 +589,8 @@ reproduced without the company data.
   \item \textbf{Background.} Read the 2023 thesis (or the paper) and Bühlmann--Gisler ch.~4;
     rederive Section~2 above. Review this proposal.
   \item \textbf{Choose} extensions and derive their results, checking against the handbook.
-  \item \textbf{Warm-up on public data.} Fit the methods on public data sets first: Hachemeister's
-    (a common trend, study S85), workers' compensation (factors across $[0, 1]$; cohorts with
-    no losses need a guard, study S86) and the Wisconsin property fund (layers, A7).
+  \item \textbf{Warm-up on public data} (Section~\ref{sec:warmup}): reproduce the repository's
+    results on Hachemeister's states, workers' compensation and the Wisconsin property fund.
   \item \textbf{Data.} Descriptive analysis: volumes, season, correlations between cards by lag,
     differences between countries, the pandemic.
   \item \textbf{Simulation check.} Does the comparison of Section~\ref{sec:method} have the power to
