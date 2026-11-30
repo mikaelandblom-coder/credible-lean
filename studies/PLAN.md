@@ -352,7 +352,36 @@ Finished items are in `studies/PLAN-done.md`.
   ρσ²/√(wᵢwⱼ); state when their average c exceeds the largest cohort's noise variance vⱼ = σ²/wⱼ (then
   `res:equalcov`'s denominator τ² + vⱼ − c can vanish), as a condition on the volume spread. Typical data
   (unequal volumes); supports "use one correlation, not one covariance" (`res:pooled`).
-- [ ] *Parked (owner, 2026-11-29: "needs a lot of back and forth"; return to it as theory, not as rules).*
+- [ ] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
+  costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
+  +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted
+  level against the portfolio bias it removes (`Core.Estimates.integral_crossFit_sub` gives the bias side).
+  *Proved 2026-11-27 (Finding 46, S75, `BalanceCost.lean`):* cost = `E(T − μ̄)² − E(r̄ − μ̄)²` exactly; the cross-fitted
+  level is the worse estimate of `μ̄` with σⱼ spread (1.2–2.2×). Open: a data-side check of that difference,
+  then the owner decides the default; the page's balance note should state the trade (handbook `res:balanceCost`).
+  *S76:* the plug-in rule (balance iff `mse(c̄) − mse(c)` < 0 on `K̂`) has regret ≤ 6.9 against 205.6 for "on";
+  candidate `Engine.balanceAuto` with the cost and the portfolio bias it leaves shown. *Done 2026-11-27 (owner: plug-in rule,
+  show the bias):* the switch is `balance: 'auto'` (`Engine.balanceAuto`, Node test "Balance when it pays"); the page
+  shows per draw the two portfolio-level errors and the estimated under-pricing (gap to the cross-fitted level ± 2 SE),
+  and under Many draws the share balanced and the bias as priced against unbalanced. Open: a bias-aware variant if a
+  portfolio must not be under-priced.
+
+## Parked
+(Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
+by moving it back above as `- [ ]`.)
+- *Parked (owner, 2026-11-25: a size trend is niche; tariffs usually carry size already).* Volume trend as a
+  design column (S62): the offset `E μⱼ = α + γ log wⱼ`, a fit "BLUP with log volume" (`res:blup`,
+  X = `[1, log w]`). Build only if real data show a slope: regress `μ̂ⱼ` on `log wⱼ` with weights `1/(τ̂² + D̂ⱼ)`
+  and compare `γ̂` with `τ̂`. Then switch it on by gain against price (S57), which needs the price of an extra
+  column in `Engine.gainPrice`. A known `γ` (from a tariff factor) is a plain offset: subtract it, BS, no price.
+  `runs/obp-mean.js` has `fitTrendX` and the trend world.
+- *Parked (app catch-up, 2026-11-30: the app has no covariates; the GLM case is answered by S97–S99 and
+  Finding 55, `TariffBlend.lean`: tariff shrunk by γ, then Bühlmann's z on the relativities, is the joint BLUP).*
+  Any learner as the collective mean (2026-11-25, literature §10p, "Small area learning"): the
+  correction weight `a*` there is `bestZ` on the learner's residuals, estimable from their spread
+  (Bühlmann–Straub on residuals). A possible later fit "learner + credibility". It needs cross-fitting or a
+  bias term for fitting the learner on the same data (Finding 35). Not now: the app has no covariates.
+- *Parked (owner, 2026-11-29: "needs a lot of back and forth"; return to it as theory, not as rules).*
   **The variance blend's root issue** (S85–S88, `runs/hachemeister.js`, `runs/workerscomp*.js`, `runs/vc-few-years.js`).
   What the studies found: corrBS's σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂² trusts a cohort's own variance almost always, because
   Wⱼ (the noise of σ̂ⱼ²) comes from the cohort's own spread: 0 at T = 2 with equal volumes, and 0 for a loss-free
@@ -427,26 +456,3 @@ Finished items are in `studies/PLAN-done.md`.
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
   substitute: small classes' rates are near the collective, so their σⱼ² is near the pooled one; held out it is
   ≥ BS (small classes 104.7 [100.5, 109.2]). No app change.
-- [ ] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
-  costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
-  +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted
-  level against the portfolio bias it removes (`Core.Estimates.integral_crossFit_sub` gives the bias side).
-  *Proved 2026-11-27 (Finding 46, S75, `BalanceCost.lean`):* cost = `E(T − μ̄)² − E(r̄ − μ̄)²` exactly; the cross-fitted
-  level is the worse estimate of `μ̄` with σⱼ spread (1.2–2.2×). Open: a data-side check of that difference,
-  then the owner decides the default; the page's balance note should state the trade (handbook `res:balanceCost`).
-  *S76:* the plug-in rule (balance iff `mse(c̄) − mse(c)` < 0 on `K̂`) has regret ≤ 6.9 against 205.6 for "on";
-  candidate `Engine.balanceAuto` with the cost and the portfolio bias it leaves shown. *Done 2026-11-27 (owner: plug-in rule,
-  show the bias):* the switch is `balance: 'auto'` (`Engine.balanceAuto`, Node test "Balance when it pays"); the page
-  shows per draw the two portfolio-level errors and the estimated under-pricing (gap to the cross-fitted level ± 2 SE),
-  and under Many draws the share balanced and the bias as priced against unbalanced. Open: a bias-aware variant if a
-  portfolio must not be under-priced.
-- [ ] *Parked (owner, 2026-11-25: a size trend is niche; tariffs usually carry size already).* Volume trend as a
-  design column (S62): the offset `E μⱼ = α + γ log wⱼ`, a fit "BLUP with log volume" (`res:blup`,
-  X = `[1, log w]`). Build only if real data show a slope: regress `μ̂ⱼ` on `log wⱼ` with weights `1/(τ̂² + D̂ⱼ)`
-  and compare `γ̂` with `τ̂`. Then switch it on by gain against price (S57), which needs the price of an extra
-  column in `Engine.gainPrice`. A known `γ` (from a tariff factor) is a plain offset: subtract it, BS, no price.
-  `runs/obp-mean.js` has `fitTrendX` and the trend world.
-- [ ] Any learner as the collective mean (2026-11-25, literature §10p, "Small area learning"): the
-  correction weight `a*` there is `bestZ` on the learner's residuals, estimable from their spread
-  (Bühlmann–Straub on residuals). A possible later fit "learner + credibility". It needs cross-fitting or a
-  bias term for fitting the learner on the same data (Finding 35). Not now: the app has no covariates.
