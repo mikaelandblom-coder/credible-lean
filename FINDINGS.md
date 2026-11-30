@@ -1063,4 +1063,19 @@ Gaps, extra hypotheses and new results found while formalizing.
    app's `ρ̂`, clipped at 0, costs 0.0 ± 0.1 points in these worlds: fitting a zero correlation stays safe in
    practice; only the clean law is lost.
 
+59. **The layer moments are estimated without bias only with one volume per cell (proved for one volume:
+   `LayerEstimation.Cells.withinS_unbiased`, `lambdaHat_unbiased`; counterexample by direct computation for
+   per-layer volumes).** S93 fitted `S` (within) and `Λ` (between) from the Wisconsin data with B&G's matrix
+   (4.26) and a coverage-weighted collective. With one volume `vⱼₜ` per cell shared by the layers (B&G (7.31);
+   the coverage), `cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λ + δₜₛS/vⱼₜ)`, the pooled
+   `Ŝ = Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ / Σⱼ(Tⱼ − 1)` and `Λ̂ = c(J/(J − 1)·B − J·Ŝ/v)` are unbiased in every
+   world with those moments, unequal volumes and lengths included (`Λ̂` is `CoreVector.correctedLambda` with
+   weights `vⱼ/v`, nothing new). With a volume per layer and noise `Sₚᵣ/√(vⱼₜ⁽ᵖ⁾vⱼₜ⁽ʳ⁾)` (the thesis's eq. (39)
+   convention) the weighted cross-products have mean `(Tⱼ − 2 + R²/(vⱼ⁽ᵖ⁾vⱼ⁽ʳ⁾))Sₚᵣ`,
+   `R = Σₜ √(vⱼₜ⁽ᵖ⁾vⱼₜ⁽ʳ⁾)`, which is `(Tⱼ − 1)Sₚᵣ` iff the two layers' volumes are proportional in the cohort
+   (Cauchy–Schwarz) and below it otherwise. Counterexample: two years, volumes `(1, 1)` and `(1, 4)`:
+   `0.9·Sₚᵣ` instead of `Sₚᵣ`. Fix: divide by the per-pair count, as eq. (39) does. Edge case (layers of one
+   policy share its volume); logged, not chased. Not covered: the plug-in blends' MSE, and the PSD projection,
+   which gives up unbiasedness (De Vylder 1981: no unbiased estimator is PSD in every sample).
+
 Equation numbers refer to `thesis/original/main.tex` as compiled.

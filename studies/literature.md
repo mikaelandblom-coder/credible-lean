@@ -299,6 +299,15 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   Morales 2016; parametric bootstrap intervals arXiv:2006.14820): borrowing across components is
   reported as a gain over univariate models; no diagonal-versus-full comparison found. S65 is
   that comparison for our setting.
+- *Layer moments, `LayerEstimation.lean` (2026-11-30).* Reused: B&G (2005) ch. 7's model (7.31), one weight
+  per cell (pp. 177–179, read 2026-11-19), and the matrix form of their (4.26) `T̂ = c(I/(I − 1)·Σ(wᵢ/w)(Bᵢ −
+  B̄)(Bᵢ − B̄)ᵀ − I·Ŝ/w)` as S93 used it; the book's §7 estimator pages themselves are not read (book), so the
+  match is to the scalar (4.26) entry by entry, which `lambdaHat_eq_bg` checks. Within `Ŝ`: the pooled
+  within-risk cross-products, the matrix version of the scalar `σ̂²`. Multivariate Fay–Herriot (Datta et al.
+  1991; Benavent & Morales 2016) fits the same unstructured `Λ` by REML/Fisher scoring with known sampling
+  covariances; its moment (Prasad–Rao type) version is the same spread-minus-noise correction. Nothing new is
+  claimed for the estimators; what is new is the proof that they are unbiased with unequal volumes and
+  lengths from moments alone, and Finding 59 (per-layer volumes need eq. (39)'s per-pair count).
 
 ## 8. Correlated noise across cohorts: prior art and foundation (2026-11-19)
 Owner's question: the thesis (§2.2.3) found no reference for correlated *observation noise*

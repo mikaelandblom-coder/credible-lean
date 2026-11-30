@@ -1228,3 +1228,100 @@ severity) are such predictors, and so is the matrix blend.
   stream is the shared case, $\operatorname{cov}(N_a, N_b) = (\operatorname{Var}N - E N)p_ap_b$.
 \end{remark}
 
+
+\section*{Estimating the layer moments $S$ and $\Lambda$}
+% Lean: Credibility/LayerEstimation.lean
+
+\begin{definition}[Layer cells, moments only]\label{def:LE_cells}
+  \lean{Credibility.LayerEstimation.Cells, Credibility.LayerEstimation.vtot,
+        Credibility.LayerEstimation.vall, Credibility.LayerEstimation.cohortMean}
+  \leanok
+  Cohort $j$ is observed in the years $T_j$; cell $(j, t)$ has a layer vector $X_{jt} \in \mathbb R^P$ and one
+  volume $v_{jt} > 0$ shared by its layers (Bühlmann \& Gisler 2005, (7.31)). Assumed: $\mathbb E X_{jt} = m$ and
+  $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda + \delta_{ts}S/v_{jt})$. With $v_j = \sum_{t\in T_j}v_{jt}$,
+  $v = \sum_j v_j$, the cohort mean is $\bar X_j = \sum_{t\in T_j}(v_{jt}/v_j)X_{jt}$.
+\end{definition}
+
+\begin{lemma}[Linear combinations of cells]\label{lem:LE_lin}
+  \lean{Credibility.LayerEstimation.Cells.memLp_lin, Credibility.LayerEstimation.Cells.integral_lin,
+        Credibility.LayerEstimation.Cells.cov_lin, Credibility.LayerEstimation.Cells.dev_eq,
+        Credibility.LayerEstimation.Cells.memLp_cohortMean,
+        Credibility.LayerEstimation.Cells.integrable_within_cohort,
+        Credibility.LayerEstimation.Cells.vtot_pos, Credibility.LayerEstimation.Cells.sum_weight}
+  \leanok
+  \uses{def:LE_cells}
+  $\cov(\sum_t c_tX_{jtp}, \sum_s d_sX_{isr}) = \delta_{ji}\bigl((\sum c)(\sum d)\Lambda_{pr} + S_{pr}\sum_t c_td_t/v_{jt}\bigr)$,
+  and $X_{jt} - \bar X_j = \sum_s(\delta_{st} - v_{js}/v_j)X_{js}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Bilinearity of the covariance.
+\end{proof}
+
+\begin{theorem}[Contrasts and cohort means]\label{thm:LE_contrast}
+  \lean{Credibility.LayerEstimation.Cells.integral_contrast_mul,
+        Credibility.LayerEstimation.Cells.cov_cohortMean,
+        Credibility.LayerEstimation.Cells.integral_cohortMean}
+  \leanok
+  \uses{lem:LE_lin}
+  For contrasts within a cohort ($\sum c = \sum d = 0$),
+  $\mathbb E[(\sum_t c_tX_{jtp})(\sum_t d_tX_{jtr})] = S_{pr}\sum_t c_td_t/v_{jt}$: the level cancels.
+  The cohort means have mean $m$ and $\cov(\bar X_j, \bar X_i) = \delta_{ji}(\Lambda + S/v_j)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LE_lin}
+  Lemma~\ref{lem:LE_lin}; for the means $\sum_t v_{jt}/v_j = 1$ and $\sum_t (v_{jt}/v_j)^2/v_{jt} = 1/v_j$.
+\end{proof}
+
+\begin{definition}[The within and between estimators]\label{def:LE_estimators}
+  \lean{Credibility.LayerEstimation.withinSum, Credibility.LayerEstimation.withinS,
+        Credibility.LayerEstimation.lambdaHat}
+  \leanok
+  \uses{def:LE_cells, def:CV_correctedLambda}
+  $\hat S = \sum_j\sum_{t\in T_j} v_{jt}(X_{jt} - \bar X_j)(X_{jt} - \bar X_j)^\top / \sum_j(|T_j| - 1)$, and
+  $\hat\Lambda$ the corrected moment of Definition~\ref{def:CV_correctedLambda} on the cohort means with
+  $\omega_j = v_j/v$, $\hat N_{jj} = \hat S/v_j$, $\hat N_{ik} = 0$ for $i \ne k$.
+\end{definition}
+
+\begin{lemma}[It is Bühlmann--Gisler's (4.26) in matrix form]\label{lem:LE_bg}
+  \lean{Credibility.LayerEstimation.lambdaHat_eq_bg}
+  \leanok
+  \uses{def:LE_estimators}
+  With $J \ge 2$ cohorts of positive volume, $B = \sum_j(v_j/v)(\bar X_j - \bar X)(\bar X_j - \bar X)^\top$,
+  $\bar X = \sum_j(v_j/v)\bar X_j$ and $c = \frac{J-1}{J}\bigl(\sum_j\frac{v_j}{v}(1 - \frac{v_j}{v})\bigr)^{-1}$:
+  $\hat\Lambda = c\bigl(\frac{J}{J-1}B - J\hat S/v\bigr)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\sum_j\omega_j\hat S/v_j = J\hat S/v$, $\sum_j\omega_j^2\hat S/v_j = \hat S/v$ and
+  $\sum_j\omega_j(1 - \omega_j) = 1 - \sum_j\omega_j^2$.
+\end{proof}
+
+\begin{theorem}[The layer moments are estimated without bias]\label{thm:LE_unbiased}
+  \lean{Credibility.LayerEstimation.Cells.integral_within_cohort,
+        Credibility.LayerEstimation.Cells.withinS_unbiased,
+        Credibility.LayerEstimation.Cells.lambdaHat_unbiased}
+  \leanok
+  \uses{def:LE_estimators}
+  Under Definition~\ref{def:LE_cells}, if some cohort has two years, $\mathbb E\hat S = S$; with $J \ge 2$
+  cohorts also $\mathbb E\hat\Lambda = \Lambda$. Every world with these first and second moments: no
+  distribution, unequal volumes and unequal lengths $|T_j|$ allowed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LE_contrast, thm:CV_correctedLambda}
+  One cohort's cross-products: each $X_{jt} - \bar X_j$ is a contrast with coefficients
+  $\delta_{st} - v_{js}/v_j$, so $\mathbb E\,v_{jt}(X_{jtp} - \bar X_{jp})(X_{jtr} - \bar X_{jr})
+  = S_{pr}(1 - v_{jt}/v_j)$ (Theorem~\ref{thm:LE_contrast}), and the sum over $t$ is $(|T_j| - 1)S_{pr}$.
+  For $\hat\Lambda$, the cohort means have noise $N_{ji} = \delta_{ji}S/v_j$, estimated without bias by
+  $\hat S/v_j$; Theorem~\ref{thm:CV_correctedLambda} with $\sum_j\omega_j^2 < 1$.
+\end{proof}
+
+\begin{remark}[Finding 59: one volume per cell is needed]
+  With a volume per layer and noise $S_{pr}/\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}$, the weighted cross-products
+  $\sum_t\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}(X_{jtp} - \bar X_{jp})(X_{jtr} - \bar X_{jr})$ have mean
+  $\bigl(|T_j| - 2 + R^2/(v^{(p)}_jv^{(r)}_j)\bigr)S_{pr}$ with $R = \sum_t\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}$, below
+  $(|T_j| - 1)S_{pr}$ by Cauchy--Schwarz unless the two layers' volumes are proportional. Two years, volumes
+  $(1, 1)$ and $(1, 4)$: $0.9\,S_{pr}$ instead of $S_{pr}$. The per-pair count of eq.~(39) corrects it.
+\end{remark}

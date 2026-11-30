@@ -1817,6 +1817,24 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   Split need not beat unsplit: it loses when layer levels move together with comparable noise (Finding 52).
 \end{caveat}
 
+\begin{result}[Estimating the layer moments]\label{res:layerEstimation}
+  Cells $X_{jt} \in \mathbb R^P$ with one volume $v_{jt}$ for all layers, $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda + \delta_{ts}S/v_{jt})$,
+  $\bar X_j = \sum_t (v_{jt}/v_j)X_{jt}$, $\bar X = \sum_j (v_j/v)\bar X_j$:
+  \[
+    \hat S = \frac{\sum_j\sum_{t\in T_j} v_{jt}(X_{jt} - \bar X_j)(X_{jt} - \bar X_j)^{\mathsf T}}{\sum_j(|T_j| - 1)},\quad
+    \hat\Lambda = c\Bigl(\tfrac{J}{J-1}\sum_j\tfrac{v_j}{v}(\bar X_j - \bar X)(\bar X_j - \bar X)^{\mathsf T} - \tfrac{J}{v}\hat S\Bigr),
+  \]
+  $c = \frac{J-1}{J}\bigl(\sum_j\frac{v_j}{v}(1 - \frac{v_j}{v})\bigr)^{-1}$; $\mathbb E\hat S = S$, $\mathbb E\hat\Lambda = \Lambda$ in every world.
+  \lean{Credibility.LayerEstimation.Cells.withinS_unbiased}
+  \lean{Credibility.LayerEstimation.Cells.lambdaHat_unbiased}
+  \lean{Credibility.LayerEstimation.lambdaHat_eq_bg}
+\end{result}
+\use The moments behind Result~\ref{res:layers} from the portfolio's own data; volumes and history lengths may differ.
+\begin{caveat}
+  Needs one volume per cell (e.g.\ the coverage); per-layer volumes bias $\hat S$ (Finding 59). Unbiased $\hat\Lambda$ is
+  not PSD in every sample, and the plug-in blend's MSE is not covered.
+\end{caveat}
+
 \begin{result}[The noise of a cell's bands]\label{res:bandCov}
   $N$ claims, count and sizes independent, band functions $g, h$ of a claim's size:
   \[
@@ -2112,6 +2130,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Cumulants.corrPrice_sub_bsPrice}
   \item[{58. The factor $1/(JT-1)$ needs equal volumes.}] With three cohorts $100$ times the rest ($J = 20$, $T = 5$) a zero correlation's first-order price is $0.09$ of Bühlmann--Straub's, nine times $1/(JT-1)$: a big--small covariance outweighs the big cohort's own noise. Still at most $0.2$ of it up to a volume ratio of $1000$; nothing with $\hat\rho$ clipped at 0.
   \lean{Credibility.Cumulants.corrPrice_of_balanced}
+  \item[{59. Layer moments need one volume per cell.}] With one volume per cell, $\hat S$ and B\&G's $\hat\Lambda$ are unbiased (Result~\ref{res:layerEstimation}); with a volume per layer the cross-products have mean $(|T_j| - 2 + R^2/(v^{(p)}_jv^{(r)}_j))S_{pr}$, $R = \sum_t\sqrt{v^{(p)}_{jt}v^{(r)}_{jt}}$: two years with volumes $(1,1)$ and $(1,4)$ give $0.9\,S_{pr}$.
+  \lean{Credibility.LayerEstimation.Cells.withinS_unbiased}
 \end{description}
 
 \end{document}

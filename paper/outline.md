@@ -134,6 +134,9 @@ may need a paragraph.)
 - [ ] §9 The Wisconsin property fund (owner, 2026-11-30): the LGPIF review is ongoing (S93, S97–S99, Findings
   52–55; `studies/PLAN.md` root issue (c)). After each new LGPIF study or finding, update the subsection's
   bullets and its "state on <date>" line.
+- [ ] §8.5 Several quantities per cohort (2026-11-30): one sentence that the layer moments `S`, `Λ` are
+  estimated without bias from the portfolio's own data (handbook "Estimating the layer moments",
+  `LayerEstimation.lean`), needing one volume per cell (Finding 59); cite it where §9 reports S93's `Λ̂`.
 - (Cleared 2026-11-30: Findings 52–54, a paragraph in §8.5 "Several quantities per cohort".)
 - (Cleared 2026-11-30: Finding 55, in §9 and the concordance.)
 - (Cleared 2026-11-29: Finding 51.)
