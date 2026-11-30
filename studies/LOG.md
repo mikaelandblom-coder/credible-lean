@@ -22,6 +22,11 @@ can be trusted if the simulated world changes:
   draws). It may change with the world model, the noise law or the fits.
 - *[hypothesis]*: a proposed explanation, not checked separately.
 
+Each observation the paper cites ends with a *General:* line: whether a statement for every world
+covers it (*proved*, with the handbook result or Finding), covers part of it (*partly*), contradicts it
+(*refuted in general*), is still to be found (*open*: a candidate target), or is not expected (*none*:
+about one data set or the study design). The paper's Appendix D shows it (`scripts/paper_studies.py`).
+
 A finding with two labels has parts of both kinds; the text says which part is which. Statements
 about the floor (true `K` and `τ²`, fixed weights) are linear rules, so they can always be computed
 exactly (`runs/exact-balance.js`) and should be, rather than simulated.
@@ -44,12 +49,12 @@ continue the numbering here; the full text and its trust label are below.
 | S9 | `runs/damping-dist.js` | The fit can beat the floor under heavy tails |
 | S10 | `runs/damping-dist.js` | Per-region variances are fragile with short histories |
 | S11 | `runs/damping-vhat.js` | It is worse than the normal-theory rule |
-| S12 | `runs/damping-vhat.js` | The fault is the target, not V̂ |
+| S12 | `runs/damping-vhat.js` | Damping's fault is its target, not V̂ |
 | S13 | `runs/damping-vhat.js` | Why: Σ̂ from the same years as the means, so GLS cancels the shock (hypothesis H4) |
 | S14 | `runs/damping-vhat.js` | Cross-validation (leave one year out) is no help |
 | S15 | `runs/damping-vhat.js` | A common correlation needs no damping |
-| S16 | `runs/damping-vhat.js` | Correlated BS |
-| S17 | `runs/damping-vhat.js` | Credibility for the variances fixes that |
+| S16 | `runs/damping-vhat.js` | Correlated BS (one σ², one ρ) is best wherever its assumptions hold |
+| S17 | `runs/damping-vhat.js` | Credibility for the variances fixes correlated BS's pooled σ̂² |
 | S18 | `runs/msep.js` | Plugging the estimates into the known-parameter MSE understates the error |
 | S19 | `runs/msep.js` | The jackknife MSEP is right on average within about ±15% |
 | S20 | `runs/msep.js` | The estimation part g₃ is 6–50% of the MSEP |
@@ -58,7 +63,7 @@ continue the numbering here; the full text and its trust label are below.
 | S23 | `runs/msep-terms.js` | The jackknife MSEP has no C at all |
 | S24 | `runs/sure.js` | SURE-chosen τ² (Xie–Kou–Brown style) is worse than the moment fit everywhere |
 | S25 | `runs/sure.js` | SURE as an error estimate for the moment fit is right on average within −30% / +15% |
-| S26 | `runs/sure.js` | Neither predicts the error of one particular data set |
+| S26 | `runs/sure.js` | Neither SURE nor the jackknife predicts the error of one particular data set |
 | S27 | `runs/vc-balance.js` | Negative b and off-balance are properties of the optimum, not of the fit |
 | S28 | `runs/vc-balance.js` | Forcing exposure balance is not cheap |
 | S29 | `runs/vc-balance.js` | z > 1 is harmless |
@@ -67,9 +72,9 @@ continue the numbering here; the full text and its trust label are below.
 | S32 | `runs/blup-pairs.js` | BLUP on the full `K̂` is high-variance |
 | S33 | `runs/taper.js` | The taper does not beat damping for the blend |
 | S34 | `runs/taper.js` | Not the rule's fault: the shape does not help even at its best fixed ρ |
-| S35 | `runs/taper.js` | corrBS stays best |
+| S35 | `runs/taper.js` | corrBS's one common ρ̂ still beats the taper in ordered worlds |
 | S36 | `runs/taper-blup.js` | With many ordered regions the taper pays, through the BLUP |
-| S37 | `runs/taper-blup.js` | With few regions or one common ρ it does not |
+| S37 | `runs/taper-blup.js` | With few regions or one common ρ the taper does not pay |
 | S38 | `runs/damping-cumulant.js` | The formula is right and the kurtosis term is large |
 | S39 | `runs/damping-cumulant.js` | The covariance-form θ̂ damps more than S3, and that hurts at high ρ |
 | S40 | `runs/damping-cumulant.js` | Why S3 works: its V is the correlation's, not the covariance's |
@@ -77,9 +82,9 @@ continue the numbering here; the full text and its trust label are below.
 | S42 | `runs/damping-corr-exact.js` | With infinite kurtosis the exact rule fails |
 | S43 | `runs/ewma-decay.js` | EWMA loses because it sees only its own cohort |
 | S44 | `runs/ewma-decay.js` | A size-dependent λ comes out of the model for free |
-| S45 | `runs/ewma-decay.js` | Fitted, the plug-in BLUP stays best |
-| S46 | `runs/taper-signal.js` | The signal is safe |
-| S47 | `runs/taper-signal.js` | …but timid where the taper matters |
+| S45 | `runs/ewma-decay.js` | Fitted, the plug-in BLUP beats EWMA |
+| S46 | `runs/taper-signal.js` | The taper signal is safe: it seldom tapers when ρ is common |
+| S47 | `runs/taper-signal.js` | The taper signal is timid where the taper matters |
 | S48 | `runs/taper-signal.js` | The regime matters as much as the method |
 | S49 | `runs/taper-signal.js` | Leave-one-year-out is bolder but noisier, and not better overall |
 | S50 | `runs/regime-check.js` | corrBS's lead holds in every regime |
@@ -89,7 +94,7 @@ continue the numbering here; the full text and its trust label are below.
 | S54 | `runs/price-formula.js` | Estimating one correlation is free; estimating J variances is not |
 | S55 | `runs/price-formula.js` | Why gaps shrink at high z |
 | S56 | `runs/price-laws.js` | The laws hold for z ≥ 0.6, and reverse below |
-| S57 | `runs/gain-price.js` | The verdict picks the better variances |
+| S57 | `runs/gain-price.js` | The gain-against-price verdict picks the better variances |
 | S58 | `runs/gain-price.js` | The bound decides better than the exact form |
 | S59 | `runs/obp-mean.js` | With known parameters the OBP mean pays only under a trend, and fails with a σⱼ spread |
 | S60 | `runs/obp-mean.js` | Fitted, the OBP mean is a wash |
@@ -139,8 +144,10 @@ continue the numbering here; the full text and its trust label are below.
    to 1 at ρ = 0.9 or with T = 20 years. The curve is flat near its minimum: θ = 0.95 is within a
    few points of the best, *except* with a short history (T = 5) or a small τ (τ = 0.03 at ρ = 0:
    182 against 156 at θ = 0).
+  *General:* partly: res:bestTheta gives the best damping of the table (it grows with the signal and falls with the noise of the pairs); the rates want a different θ (S12), so for the rates it is open.
 - S2. *[numerical]* **θ = 1 (no damping) is risky.** With T = 5 years and 8 regions, `K̂` is not positive definite
    in up to 23% of draws. With a small τ, θ = 1 costs +60–100 points.
+  *General:* partly: res:damped, any θ < 1 keeps K̂ positive definite; the size of the cost is numerical.
 - S3. *[numerical]* **A shrinkage rule from data is near the best fixed θ.**
    `θ̂ = ρ̄² / (ρ̄² + (1 − ρ̄²)²/(T − 1))`, with ρ̄ the average estimated correlation over the pairs:
    signal ρ̄² against the sampling variance of a correlation from T years. It lands within 0–2
@@ -151,12 +158,14 @@ continue the numbering here; the full text and its trust label are below.
    exceeds the noise variance `vⱼ` of the large regions. Then `τ̂² + vⱼ − c` in
    `zⱼ = τ̂²/(τ̂² + vⱼ − c)` is near zero: |z| > 3 in 18% of draws at ρ = 0.6 (max |z| ≈ 1600).
    Equal covariances is the wrong one-parameter model unless the volumes are equal.
+  *General:* partly: res:equalcov, z_j = τ²/(τ² + v_j − c) is unbounded as c nears τ² + v_j, which one common c forces on large cohorts when volumes differ.
 - S5. *[numerical]* **A common *correlation* works best overall.** `Σ̂ᵢⱼ = ρ̄ √(Σ̂ᵢᵢ Σ̂ⱼⱼ)`, damped by θ̂: best or
    tied best in almost every world, often better than the best fixed θ of the full `K̂` (fewer
    parameters to estimate). Its Σ̂ is positive semidefinite for ρ̄ ≥ 0, so `dampedK_posDef`
    applies.
 - S6. *[numerical]* **At ρ = 0, BS is still slightly better** (111 against 114 for the full fit). That is the
    cost of estimating correlations that are not there. Under correlation, BS loses 10–80 points.
+  *General:* open: a first-order price of fitting a correlation that is zero, as res:bsPrice does for Bühlmann–Straub.
 
 ## Hypotheses (candidate theorems, replace G1/G2 in PLAN.md)
 
@@ -178,6 +187,7 @@ Same study, J = 8, T ∈ {5, 10}, noise laws with mean 0, variance 1 and excess 
 - S7. *[numerical]* **The best fixed θ depends on the distribution**, not only on two moments. At T = 5, ρ = 0.3
    it is 0 for normal or two-point noise and 0.75 for κ = 24. So no theorem with only first and
    second moments can give the optimal θ: fourth moments must enter, as given numbers.
+  *General:* partly: res:bestTheta with the variances of res:varQuad, so the best θ for the table depends on fourth cumulants; for the rates open.
 - S8. *[numerical]* **The θ̂ rule tracks the best θ under every law** (within 0–3 points in all 40 cases), although
    its variance term `(1 − ρ̄²)²/(T − 1)` is the normal-theory one. It adapts per draw, and the
    error curve is flat near its minimum.
@@ -185,9 +195,11 @@ Same study, J = 8, T ∈ {5, 10}, noise laws with mean 0, variance 1 and excess 
    best blend with *fixed* weights `z, b`; the fitted weights depend on the data, so the fit is a
    non-linear estimator and is not bound by it. The app should call the floor "the best fixed
    blend", not "the best possible".
+  *General:* partly: res:plugIn, the cross term 2E[AB] can be negative; its sign for Bühlmann–Straub is Finding 38 and Finding 39.
 - S10. *[numerical]* **Per-region variances are fragile with short histories.** Two-point noise, T = 5, ρ = 0: the
     full fit scores 184 even at θ = 0, BS 118. With T = 5 a region's σ̂ⱼ² is often near 0
     (all years on one side), so its vⱼ ≈ 0 and it grabs the weight. BS pools σ̂² over regions.
+  *General:* partly: res:vcKappa and Finding 51 bound the trust in a short history's own variance.
 
 ## What a distribution-free theorem can say
 
@@ -211,16 +223,18 @@ products `pₜ` (independent years, no normal-theory formula); raw and correlati
 
 - S11. *[numerical]* **It is worse than the normal-theory rule**, by up to 10 points, at high ρ and with heavy
     tails: it damps too much (θ̂ ≈ 0.5 where the best θ is 0.95–1).
-- S12. *[numerical]* **The fault is the target, not V̂.** The oracle optimum of the stand-in loss
+- S12. *[numerical]* **Damping's fault is its target, not V̂.** The oracle optimum of the stand-in loss
     `E Σ (θŝᵢⱼ − sᵢⱼ)²`, from the true variances: normal, ρ = 0.9: 0.80 (V̂ rule: 0.81, so V̂ is
     accurate there); κ = 24, ρ = 0.9: 0.29 (V̂ rule: 0.52; V̂ underestimates heavy tails from 10
     years). But the best θ *for the rates* is 0.99 there. Heavy tails make Σ̂ a worse estimate of
     the population K, yet the rates want *less* damping.
+  *General:* open.
 - S13. *[hypothesis]* **Why (hypothesis H4):** Σ̂ is computed from the same years as the region means. A hard
     winter in this data set inflates Σ̂ in the same draw, and GLS then cancels that very shock.
     So Σ̂ is useful as a measurement of *this* history's common noise, not only as an estimate of
     K. Damping towards the population K throws that away. The same effect lets the fit beat the
     fixed-weight floor (finding S9).
+  *General:* open: a statement that the in-sample Σ̂ covaries with this draw's shock (the cross term of res:plugIn).
 
 **Consequence for G2.** The shrinkage lemma (θ* = S/(S + V)) is true and distribution-free but
 optimises the wrong loss: it is not the θ the rates need. Use damping for safety (`K̂ ≻ 0`) with θ
@@ -236,14 +250,17 @@ Scripts: `runs/damping-cv.js`, `runs/common-rho.js`, `runs/common-rho-mom.js`, `
     ranking methods, but noisy, and too cautious: a held-out year's common shock cannot be
     cancelled, so it undervalues correlation modelling (finding S13). At ρ = 0.9 it scores
     120–129 where the fixed rules score 110.
+  *General:* partly: res:heldout and res:heldOut_price; that it undervalues correlation is open.
 - S15. *[exact]* **A common correlation needs no damping.** With one ρ ∈ [0, 1) the estimated table is
     `Σ = Λ((1 − ρ)D + ρG)Λ` (G the Gram matrix `Sᵢⱼ/(wᵢ*wⱼ*)`, D its diagonal, Λ = diag σⱼ), positive
     definite by `K_posDef` for a PSD ρ-table. θ̂ and its normal-theory formula disappear.
-- S16. *[theory + numerical]* **Correlated BS** (one σ², one ρ, `ρσ²` by one moment equation over all pairs, unbiased, no
+  *General:* proved: res:posdef and res:pooled.
+- S16. *[theory + numerical]* **Correlated BS (one σ², one ρ) is best wherever its assumptions hold** (one σ², one ρ, `ρσ²` by one moment equation over all pairs, unbiased, no
     ratio): best or within 1 point of best in all 64 worlds where its assumptions hold, and equal
     to BS at ρ = 0. Robust to a country structure in ρ. **But it fails with region-specific σⱼ**
     (139–146 against 121 for the full fit): the pooled σ̂² is its weak point.
-- S17. *[numerical]* **Credibility for the variances fixes that.** `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂²` with
+  *General:* partly: res:pooled gives the unbiased moment equation for ρσ²; the ranking is numerical.
+- S17. *[numerical]* **Credibility for the variances fixes correlated BS's pooled σ̂².** `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂²` with
     `ζⱼ = β²/(β² + Wⱼ)`: `Wⱼ` the variance of σ̂ⱼ² estimated from the yearly terms (independent
     years), `β²` the between-region variance of the σⱼ² by a moment equation. This is
     Bühlmann–Straub one level up. Then ρ by one moment equation on the standardised pairs. Over 45
@@ -251,6 +268,7 @@ Scripts: `runs/damping-cv.js`, `runs/common-rho.js`, `runs/common-rho-mom.js`, `
     it is the most robust fit: best or near best almost everywhere, typically 5–30 points better
     than the full fit when σⱼ differ and ρ > 0. Weak spot: two-point noise with T = 5 at ρ = 0
     (182 against BS 116), the lattice case where a region's σ̂ⱼ² is often ≈ 0.
+  *General:* partly: res:vcKappa and Finding 51; the ranking is numerical.
 
 ## Ansatz
 
@@ -279,11 +297,13 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
     (ratio 0.50–0.87): it misses the price of estimation. The direction is theory under normal
     noise (Kackar–Harville: MSE = g₁ + g₂ + E[d²] with E[d²] ≥ 0); without normality the cross
     term C of S21 can be negative, so the direction is only numerical there.
+  *General:* partly: res:plugIn splits the error exactly; the direction needs E B² + 2E[AB] ≥ 0, which holds when the cross term vanishes (normal noise).
 - S19. *[numerical]* **The jackknife MSEP is right on average within about ±15%.** With equal σ and T = 10 it is
     0.97–1.02 for normal and gamma noise; heavy tails (κ = 24) overstate by 11–17% (cautious);
     region-specific σⱼ understate by 10–15% (0.85–0.90), probably because the variance credibility
     shrinks the noisiest regions' σ̃ⱼ² towards the pool, a bias the jackknife does not see. T = 5
     is rougher (0.87–1.21). Per region the ratio spreads more (0.66–1.98 in the worst world).
+  *General:* open: nothing on the jackknife in Lean.
 - S20. *[numerical]* The estimation part g₃ is 6–50% of the MSEP: large with few years or heavy tails, small with
     many regions. That is the "price of estimation" the app shows as fit − floor, now estimated
     from one data set.
@@ -304,6 +324,7 @@ MSE(fit) = MSE(floor) + C + g₃ with C = 2E[e*d], g₃ = E[d²]. In % of the fl
     a large shock inflates the deviation μ̂ⱼ − μ̂ *and* the variance estimates, so ẑ shrinks harder
     exactly when the raw mean is most off. The fit corrects itself; that is why it can beat the
     floor.
+  *General:* partly: res:varQuad and Finding 38 (the cross term's sign follows the noise kurtosis).
 - S22. *[theory + numerical]* **The jackknife g₃ is good with T = 10 (0.87–1.15 of the true E[d²]) and too large with T = 5
     (up to 2.7×)**, also at ρ = 0 (1.5–2.2×), where ρ̂ sits on its truncation at 0. Upward bias is
     expected (Efron–Stein inequality: the jackknife variance estimate is biased upwards for any
@@ -312,6 +333,7 @@ MSE(fit) = MSE(floor) + C + g₃ with C = 2E[e*d], g₃ = E[d²]. In % of the fl
     error is orthogonal to every function of the data; a linear credibility blend's error is only
     orthogonal to linear functions, so C ≠ 0 without normality. The earlier 11–17% overstatement
     under heavy tails is this missing negative C.
+  *General:* open: theory (Jiang, Lahiri and Wan), not in Lean.
 
 ## SURE: choosing the shrinkage, and estimating the error (`runs/sure.js`, output `runs/sure.out.txt`)
 
@@ -327,10 +349,12 @@ SURE (Stein 1981) with Σ̂ from the moment fit plugged in for Σ; 27 worlds, 10
     (κ = 24: 0.81–1.15 against 1.12–1.28), the jackknife under normal and gamma(2) noise. SURE is
     only exact with Σ *known*; plugging in Σ̂ (from T − 1 degrees of freedom) makes it too small,
     most with T = 5 and with region-specific σⱼ (0.70).
-- S26. *[numerical]* **Neither predicts the error of one particular data set**: the per-draw correlation of SURE
+  *General:* partly: res:givenLevel, SURE is unbiased with the noise variances known; with Σ̂ plugged in open.
+- S26. *[numerical]* **Neither SURE nor the jackknife predicts the error of one particular data set**: the per-draw correlation of SURE
     with the actual loss is −0.13 to 0.28. The loss of one data set depends on where the unknown
     levels happen to lie; an MSEP estimate is about the average over such data sets. For the app:
     show the MSEP as "typical error", not as an interval that covers the truth in this data set.
+  *General:* none: an error estimate is an average over data sets by definition.
 
 **Verdict on the distribution layer (so far).** For choosing the fit it does not pay: the
 moment fit wins. For the error estimate, SURE and the jackknife are comparable, with opposite
@@ -356,6 +380,7 @@ and with three ways to force exposure balance Σⱼ wⱼ*μ̂ⱼᵇ = Σⱼ wⱼ
     in BS that is vⱼ ∝ wⱼ*, with a diagonal K it is the precision wⱼ*/σⱼ² (checked to 10⁻⁶), and
     with ρ > 0 some vⱼ are negative, so no positive volume measure is balanced. Exposure balance
     is the right target only for BS.
+  *General:* proved: res:balance and res:z1_range.
 - S28. *[exact + numerical]* **Forcing exposure balance is not cheap.** Best of the three (shift ≈ scale < BS-style): with σⱼ
     spread, +6 to +15 points of the floor at ρ = 0.3 and +14 to +32 at ρ = 0.6 (corrBS 112 → 126 at
     J = 8, T = 10; 116 → 148 at J = 20; numerical), i.e. up to about 30% more error, eating half or
@@ -367,10 +392,12 @@ and with three ways to force exposure balance Σⱼ wⱼ*μ̂ⱼᵇ = Σⱼ wⱼ
     weights, balance puts it back into every rate. At ρ = 0, equal σ, it costs 0–1 point. The
     BS-style collective is the worst and unstable when Σ wⱼ*(1 − zⱼ) is small (vc 109 → 208 with
     volume spread 2). So no balance switch in the app.
+  *General:* partly: res:bestBalanced and res:balanceCost give the cost exactly; its size is numerical.
 - S29. *[exact + numerical]* **z > 1 is harmless.** The floor never has z > 1 in these worlds (exact), but its largest z is 0.87–0.99
     at ρ > 0 (the biggest region, partly hedged by the others); ẑ lands above 1 by estimation noise.
     Capping ẑ at 1 (thesis eq. (34)) changes the error by less than 0.5 point in every world
     (numerical).
+  *General:* partly: res:clipZ and Finding 36 (clipping is harmless iff z* ∈ [0, 1], and for a held-out ẑ); an in-sample ẑ is open (S83).
 
 App: corrBS moves these three flags from warnings to notes ("expected under correlation", or
 "with region-specific σⱼ" when ρ̂ = 0 but β² > 0); τ̂² ≤ 0 stays a warning. Lean candidate (Core,
@@ -392,16 +419,19 @@ blend floor. Two plug-in BLUPs: on corrBS's `K̂` (app fit "BLUP"), and on the t
     106 → 83; J = 20, 2 countries with σⱼ spread: 119 → 101). Under misspecification its gain
     is −1 to 18 points: it does not turn into a real loss. It costs nothing at ρ = 0 (PLAN 3c). So
     it is a safe upgrade of the blend on the same `K̂`.
+  *General:* refuted in general: the price has no sign (Finding 45), and the BLUP loses with a spread of noise levels (S72).
 - S31. *[exact]* **The blend form is expensive with country structure.** With true parameters the
     best blend is 6–18% above the BLUP in MSE with heterogeneous loadings or two factors, but 22–36% (J = 8) and
     61–73% (J = 20) with countries. The blend reaches the other regions only through one μ̂, so it
     cannot tell a same-country neighbour from a foreign one. This is the Finding 18 gap at its
     largest, and it grows with J.
+  *General:* proved: res:blup (the blend is one linear predictor, so never better); the size is exact for the worlds chosen.
 - S32. *[numerical]* **BLUP on the full `K̂` is high-variance.** With strong structure and enough
     data it is the best fit (J = 20, countries: 78, 92, 84, below the blend floor). With T = 5 or
     unstructured loadings it is often the worst correlated fit (up to 141–144, against corrBS 116–126):
     J(J − 1)/2 noisy pairs. The gap of S31 calls for a `K̂` with few parameters that knows the
     groups (ρ within and between: the group-levels step of the PLAN, step 4), and the BLUP on it.
+  *General:* partly: res:plugIn (the price E B²); a bound growing with the number of fitted pairs is open.
 
 ## Distance taper against damping (`runs/taper.js`, output `runs/taper.out.txt`, 2026-11-22)
 
@@ -419,6 +449,7 @@ unless K̂ fails) and by S3's θ̂.
     much of the noisy far pairs). Against the app's grid rule (θ = 0.95) it gains 1–9 points at
     ρ ≤ 0.6 in the ordered worlds and at ρ = 0 (the grid rule hardly damps), and loses 1–7 at
     ρ = 0.9 and up to 8 with a common ρ = 0.6.
+  *General:* open.
 - S34. *[numerical]* **Not the rule's fault: the shape does not help even at its best fixed ρ.**
     Sweeping fixed ρ and θ (600 draws, ordered worlds): the best taper and the best damping are within
     1 point (J = 8, T = 10, ρ = 0.6: 110 / 110; J = 20: 110 / 110; T = 5: 123 / 123), and at ρ = 0.9
@@ -426,9 +457,11 @@ unless K̂ fails) and by S3's θ̂.
     through the GLS weights b and z, and reaches the other regions only through μ̂ (S31), so getting
     the far pairs right buys little; a predictor that uses each pair (the BLUP) might, and is the
     place to try the taper next.
-- S35. *[numerical]* **corrBS stays best**: one common ρ̂, misspecified in the ordered worlds, still
+  *General:* open.
+- S35. *[numerical]* **corrBS's one common ρ̂ still beats the taper in ordered worlds**: one common ρ̂, misspecified in the ordered worlds, still
     scores 108–122 in the ordered worlds against 109–138 for the taper, the gap largest with T = 5. Few parameters win
     over a better-shaped table of J(J − 1)/2 noisy pairs (as S5, S16).
+  *General:* open: few parameters beat a better-shaped table of noisy pairs.
 
 For the app: keep "corr taper" as an option for ordered cohorts (its K̂ ≻ 0 is proved, ρ̂ comes
 from the data), not as a recommendation. "corr" now damps by S3's θ̂ instead of the grid rule
@@ -447,11 +480,13 @@ of the blend floor; "best fixed ρ" sweeps the taper as an oracle.
     common ρ̂ fails here because the far pairs are nearly uncorrelated (0.9^19 ≈ 0.14) while the
     near ones are strong: one ρ̂ fits neither. The fitted ρ̂ is within 1–4 points of the best fixed
     ρ in these worlds.
-- S37. *[numerical]* **With few regions or one common ρ it does not.** J = 8 ordered, T = 10: about
+  *General:* open.
+- S37. *[numerical]* **With few regions or one common ρ the taper does not pay.** J = 8 ordered, T = 10: about
     even (BLUP taper 112 / 110 / 123 against 114 / 106 / 125 at ρ = 0.6 / 0.9 / σⱼ spread); T = 5:
     worse (131 / 136 against 128 / 118): 28 noisy pairs are too many for 5 years. Common ρ (taper misspecified): 104–133 against 83–103.
     So the shape matters only once the BLUP can use each pair (S31) and there are enough pairs at
     each distance to average over (n_d grows with J).
+  *General:* open.
 
 App: fit "BLUP taper" (`fitBLUPTaper`), for ordered regions with many of them; not a default.
 
@@ -470,17 +505,20 @@ only). Oracle: `θ*` from the true table. 32 worlds, 1000 draws, MSE in % of the
     (κ = 0) is 30–45% too small in the gamma worlds. Exact: for `i ≠ j` only the *shared* shock's
     kurtosis enters (region parts independent across regions), so the Lomax claims (α = 3, infinite
     kurtosis of the region part) leave `Var Σ̂ᵢⱼ` unchanged (MC: same within 2%).
+  *General:* proved: res:varQuad.
 - S39. *[numerical]* **The covariance-form θ̂ damps more than S3, and that hurts at high ρ.** Mean θ̂ at
     ρ = 0.9, T = 10: S3 0.99, cov κ = 0 0.79, cov κ true 0.64, oracle θ* 0.65. Rates: S3 106–110,
     cov κ = 0 107–114, cov κ true 110–117 (T = 5: 122 / 127 / 132). At ρ ≤ 0.6 all within ±2 points
     (cov sometimes 1–2 better with σⱼ spread). κ true lands on the oracle θ* everywhere, so the
     plug-ins are fine: the *target* is what is wrong, as in S12. Gamma and Lomax worlds behave the same.
+  *General:* open.
 - S40. *[exact + hypothesis]* **Why S3 works: its V is the correlation's, not the covariance's.**
     Balanced, normal: `Var ŝᵢⱼ/(σᵢσⱼ)² = (1 + ρ²)/(T−1)` (`variance_sampleCov`), `Var r̂ᵢⱼ ≈ (1 − ρ²)²/(T−1)`.
     At ρ = 0.9 that is 1.81 against 0.036: dividing by σ̂ᵢσ̂ⱼ removes the noise the pair shares with
     the variances. *[hypothesis]* GLS uses `K̂` through ratios (`b`, `z` are scale-free in `K̂`), so the
     correlation-scale error is the one that matters, and the extra damping the covariance V asks for
     throws away the in-sample shock (S13).
+  *General:* partly: res:varQuad gives the variances; the GLS explanation is open.
 
 **Consequence.** Keep S3 as the app's rule; `thetaRule: 'cov'` stays a studies option. An estimate
 `κ̂₄` from the residuals is *not* worth planning for G2: the true κ already makes the rule worse.
@@ -501,10 +539,12 @@ Oracle: true r, σⱼ and cumulants. 36 worlds, 1000 draws, MSE in % of the floo
     Monte Carlo agrees within 1–3%, 20% high with exponential noise), but θ̂ drops only 0.01–0.05 and
     the MSE changes by 0–1 point (gamma, Lomax α = 5). The oracle is 0–2 points better than S3. S3 is
     already within 0–3 points of the best fixed θ, so there is little left to gain.
+  *General:* partly: res:varQuad.
 - S42. *[exact + numerical]* **With infinite kurtosis the exact rule fails.** Lomax α = 3: the region
     part has no fourth moment, so the delta-method `Var r̂` is ∞ and θ̂ = 0, costing up to 40 points
     (161 against 121 at T = 5, ρ = 0.9). But `r̂ ∈ [−1, 1]` has a finite variance: the delta method,
     not the correlation, breaks down. S3's normal-theory V is the robust choice.
+  *General:* partly: res:varQuad needs finite fourth cumulants; a rule for the correlation that needs none is open.
 
 **Consequence for G2 (closes the κ̂₄ question).** No `κ̂₄` for the damping rule: with finite
 cumulants it buys ≤ 1 point, and under heavy tails, where it would differ most, the estimate
@@ -528,6 +568,7 @@ inside it. Engine: `targetMoments`, `predMse`, `ewmaYears`, `ownYearsBest`; roll
     while the best own-years weights put up to 0.93 there (and negative weights on older years). The
     BLUP gets its recency from the other cohorts: the factor is common, and their month-by-month
     contrasts (weights summing to 0 per calendar month) estimate it.
+  *General:* proved: res:blup (EWMA is a linear predictor); the sizes are exact in the factor model, res:factor.
 - S44. *[exact]* **A size-dependent λ comes out of the model for free.** λ* falls with the cohort's
     noise s²ⱼ/wⱼ relative to the factor variance γ: at φ = 0.97, λ* = 0.50–0.69 at w0 = 100,
     0.16–0.29 at 1000 and 0.06–0.08 at 10 000; at φ = 0.9 it goes from 0.68–0.79 to 0.48. Within a
@@ -535,11 +576,13 @@ inside it. Engine: `targetMoments`, `predMse`, `ewmaYears`, `ownYearsBest`; roll
     φ = 0.6 λ* ≈ 0.92 for every size: no decay to fit when the factor forgets within the year. So
     Morris's λ by account size is the trade of noise (more years) against drift (recent years), set
     by s²/w, γ and φ; it needs no extra parameter.
-- S45. *[numerical]* **Fitted, the plug-in BLUP stays best** (2000 draws, MSE in % of the oracle
+  *General:* proved: res:blup in the factor model, res:factor.
+- S45. *[numerical]* **Fitted, the plug-in BLUP beats EWMA** (2000 draws, MSE in % of the oracle
     BLUP): BLUP 110–123, EWMA λ̂ 110–136, own years 110–131, last year 127–166; EWMA ties the BLUP
     only at φ = 0.6 and nearly at w0 = 100 (117 against 115). λ̂ keeps the order of λ* by size but is
     pulled towards 0.5–0.6 where λ* is small (φ = 0.97, w0 = 1000: 0.49–0.56 against 0.16–0.29, from
     the noisy φ̂), and there the last-year mean (131) does as well as own years and better than EWMA (135).
+  *General:* partly: res:plugIn; the ranking is numerical.
 
 **Consequence for the app.** EWMA years is a rolling-origin fit for comparison ("EWMA of own years,
 λ fitted"), not a recommendation: it never beats the plug-in BLUP, and its exact loss at a fixed λ is
@@ -555,22 +598,25 @@ smaller loss, with no tuning constant. `fitBLUPAuto` is the BLUP on the preferre
 the conventions of `PLAN.md` §1 (factorial grid, paired SEs, two regimes): structure (ordered or
 common) × ρ ∈ {0.3, 0.6, 0.9} × J ∈ {8, 20} × T ∈ {5, 10} × regime, 48 worlds, 600 draws.
 
-- S46. *[numerical]* **The signal is safe.** With one common ρ it tapers in 0–2% of draws, so auto
+- S46. *[numerical]* **The taper signal is safe: it seldom tapers when ρ is common.** With one common ρ it tapers in 0–2% of draws, so auto
     equals BLUP on corrBS's `K̂` (whose lead there is 5–38 points). Over all 48 worlds auto is never
     more than 4 points worse than BLUP on corrBS (J = 8, T = 5: 134 against 130, ±3).
-- S47. *[numerical]* **…but timid where the taper matters.** In the ordered worlds with ρ = 0.9 it
+  *General:* open.
+- S47. *[numerical]* **The taper signal is timid where the taper matters.** In the ordered worlds with ρ = 0.9 it
     tapers in only 13–61% of draws. The taper gains 7–29 points there with J = 20, and auto keeps 0–70% of
     that (J = 20, T = 10, app: 114 against taper 103 and corrBS 132). Regret against the better of the
     two: mean 1.4, at most 13 (± 12) points; within 2 SE of 0 in 36 of 48 worlds. *[hypothesis]* The
     common table's loss ignores how strongly the pairs' errors are correlated (they share the T years),
     so it is too optimistic. A sharper signal would score the two BLUPs directly, e.g. by
     leaving out one year.
+  *General:* open.
 - S48. *[numerical]* **The regime matters as much as the method.** In the thesis regime (z ≈ 0.7–1.0)
     the gap between BLUP taper and BLUP on corrBS averages 4.5 points (max 12), against 13.7 (max 42)
     at the app default. One ranking flips: J = 8, T = 10, ordered ρ = 0.9 gives corrBS 107 against taper
     109 (app), and 101 against 97 (thesis). Studies run only at the app default overstate every gap
     between fits about threefold for a portfolio with high volumes and equal σⱼ (corrected by S51:
     with the thesis's spread in σⱼ the gaps stay large).
+  *General:* none: about the study grid, not a statement about credibility.
 
 **Consequence.** Keep "BLUP taper" as an option, and use `fitBLUPAuto` in studies. It goes on the page
 once the recipe can show a conditional step. Earlier studies in this file ran at the app default only,
@@ -600,17 +646,20 @@ damped by S3's θ̂ ("corr"), the BLUP on corrBS's `K̂` and own means, on the s
     (by 4–86 points of the floor). It is better only at ρ = 0 with equal σⱼ: 10 ± 5 (T = 5) and 2 ± 1
     (T = 10) in the app regime, 2 ± 2 and 0 ± 1 in the thesis regime (S6, smaller). The full `K̂` damped
     by S3 is never better than corrBS beyond 2 SE, and worse in 28 of 40 worlds (S5, S16 hold).
+  *General:* partly: res:pseudoTrue and Finding 49 (Bühlmann–Straub fitted on correlated cohorts misses); the ranking is numerical.
 - S51. *[numerical]* **The thesis's own shape keeps the gaps large.** Volume alone shrinks them (thesis
     regime: BS − corrBS 0–36 against 2–69 in the app regime), but the thesis's spread in σⱼ² brings z
     down to 0.27 for the noisiest cohorts, and the gaps return (BS − corrBS 43–86). S48's "about
     threefold smaller" holds for volume only. With the thesis's own σⱼ spread, the gaps are as large as
     at the app default, so S36–S47 are not overstated for that portfolio.
+  *General:* none: about the study grid.
 - S52. *[numerical]* **The BLUP on corrBS's `K̂` beats corrBS wherever ρ ≥ 0.6, in every regime**
     (by 3–37 points; e.g. ρ = 0.9, T = 5: 80 against 118 in the app regime, 110 against 138 with the
     thesis's shape). Elsewhere it is within 2 SE, or at most 1.1 ± 0.5 worse (ρ = 0). Better in 16,
     worse in 7 (all by ≤ 1.1), tied in 17 of 40 worlds. *For the owner:* on these numbers the BLUP is the
     better default for the rates. corrBS keeps the blend form `zμ̂ⱼ + (1 − z)μ̂` and its recipe. The
     balance and skew-bias trade-offs (Finding 35, "BLUP pooled") are not scored here.
+  *General:* partly: res:blupPrice gives the price to first order; it has no sign in general (Finding 45).
 
 ## Predicting the gaps from moments: oracle part + price (`runs/price-formula.js`, output `runs/price-formula.out.txt`, 2026-11-24)
 
@@ -713,13 +762,14 @@ over the blend. Those carry no verdict: estimating ρ is nearly free (S54), and 
 "auto" = corrBS pooled unless the verdict is 'region'. 24 worlds (σⱼ spread × ρ × T × regime, J = 8,
 gamma noise), 600 draws, paired.
 
-- S57. *[numerical]* **The verdict picks the better variances.** Regret against the better of corrBS and
+- S57. *[numerical]* **The gain-against-price verdict picks the better variances.** Regret against the better of corrBS and
     corrBS pooled: mean −0.5, at most 3.3 ± 4.9 points, within 2 SE of 0 in 16 of 24 worlds. It beats
     both fixed choices on average because it chooses per data set: with σⱼ spread 1, T = 5, it is 136
     against 144 and 145. With equal σⱼ it picks region variances in 1–23% of draws, with a spread in
     67–100%. Against today's default corrBS: 1.2 points better on average, from 7.5 better to 3.3 worse
     (within noise). Compared with S54: it recovers most of corrBS's cost at ρ = 0 (116 against 123 and
     113), without giving up region variances where they pay.
+  *General:* open.
 
 **Consequence.** The first decision rule built from formulas instead of a simulated threshold. Candidate
 for the app's recommended fit: corrBS with the variance step chosen by `gainPrice`. It needs its own
@@ -758,21 +808,25 @@ true `σⱼ²`, `τ²`; Part B fitted, as paired differences to BS in % of its l
     volumes, `σⱼ²` × 1/16–16) it is 14–58% *worse* at β = 0 and still 5–15% worse at β = 1. Why: the
     theorem (`condRisk_obpMean_le`) holds the collective mean fixed; as an estimate its variance
     `Σ bⱼ²Dⱼ` is largest where `(1 − zⱼ)²` puts the weight, on the noisiest cohorts.
+  *General:* open: a condition for the OBP mean to beat b ∝ z with known parameters.
 - S60. *[numerical]* **Fitted, the OBP mean is a wash.** BS's `ẑ` with the OBP mean: +0.3 to +1.4 at
     β = 0, −0.5 to −5.2 at β = 2 (app, J = 20 best). In thesisShape ±0.2: BS pools `σ̂²`, so the `ẑⱼ`
     are nearly equal and so are the weights (S59's failure needs per-cohort variances). The full OBP
     (`τ²` too by the observed criterion, Jiang–Nguyen–Rao) is worse than that: up to +5.3 (app, J = 8),
     like the SURE-chosen `τ²` in `runs/sure.js` (B). Neither is balanced (`res:balance` needs `b ∝ u(1 − z)`).
+  *General:* open.
 - S61. *[numerical]* **Never cut the sorted estimates by SURE.** Two groups, own means, one common `τ̂²`,
     the cut of the sorted estimates with the smallest SURE: +2.5 to +74 against BS in every world, worst
     at low credibility. SURE picks it over one group almost always (G-auto ≈ G2-est). Sorting puts the noise
     into the groups: the within-group spread and so `τ̂²` shrink, and SURE for fixed groups does not see
     that the groups were chosen on the same data. The same cut of the *true* level order (a reference)
     is −13 to +13; the cut of the volume order +27 to −3, small gains (≤ 3.3) only at β ≥ 1.
+  *General:* open: sorting puts the noise into the groups; compare res:pool_intervals and Finding 41.
 - S62. *[numerical]* **A trend is a fixed effect.** The BLUP with design columns `[1, log volume]`
     (`res:blup`, moment `τ̂²` from the weighted-LS residuals as eq. (13)): −3 to −35 at β ≥ 1, −4 to +5
     at β = 0.5, and +0.5 to +12 at β = 0 (the price of the column: largest at J = 8, T = 5, low z).
     It beats every other fit wherever a trend of τ or more is present.
+  *General:* partly: res:blup with a design column.
 
 **Consequence.** No OBP mean in the app, and no handbook recommendation for it: a "watch out" says why
 (`res:bs`). Grouping cohorts by cuts of their sorted estimates must not choose the cut by SURE; the app's
@@ -797,6 +851,7 @@ visible at β = 0. Parked by the owner (2026-11-25): a size trend is niche, tari
     volumes and `σⱼ`, the pooled BLUP has bias 0 exactly (symmetry), the region-specific one −0.18
     (its `σ̂ⱼ²` channel). The region-specific cross-fit alone over-corrects (+0.10 default, +0.33 `T = 4`),
     likely the level channel (`τ̂²` from the other years' means, skewed levels); not checked.
+  *General:* partly: res:randomWeights (the cross-fitted level is unbiased) and Finding 35.
 
 **Consequence (decided 2026-11-27: in the app, `balanceFit` with `target: 'crossFit'`, test "Balance to the cross-fitted level").** The balance switch could balance to the cross-fitted portfolio
 level instead of the exposures. General target before building it (CLAUDE.md, general results first): with
@@ -831,6 +886,7 @@ region-specific year weights `aᵢₛ` the cross-fit is not exactly translation 
     `S(1 − θ̃)²`, is 4–20 against a price of 36–241: 7–14 times smaller. The common shock also inflates the
     price beyond `λmin` (104 against 14.4): `Δ` lies largely along the shock's direction (the two fits differ
     mostly in their level). Same mechanism as the forecast combination puzzle (literature §10u).
+  *General:* partly: res:plugIn_proxy and res:heldOut_price.
 
 **Consequence.** No θ̂ step in the app: the fitted BLUP stands (θ = 1), the path stays a display of `S`.
 General targets (Lean, **lean** chat, `PlugInMix.lean`, moment layer):
@@ -916,6 +972,7 @@ independent-cohort predictor), `jointDiag` / `jointDamp` (corrected `Λ̂` diago
     (Y), at `ρ = 0.3` it gains up to 27 (F) and 38 (Y) (means −11, −13; worst +1.5 / +6.9, within 2 SE but for
     one Y world), at `ρ = 0.6` 20–112 (F) and 22–147 (Y), cutting `dampW`'s excess over the oracle there (means 67, 93) by three quarters.
     The damped and diagonal joint fits are within a few points of each other.
+  *General:* partly: res:lineResid and res:vecSpread.
 
 **Consequence (hypothesis).** The "cohort trend lines" step fits the joint damped BLUP: `ρ̂` per component from
 same-year residual pairs, `Λ̂` exposure-weighted and corrected for `N̂`, off-diagonals damped by `θ̂`, PSD by
@@ -961,6 +1018,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     GLS1 (one pass, no hand-set choices); a second pass does not pay. The weights move the blend little; the
     decision that matters is whether to fit groups at all, which belongs to a held-out score
     (`CrossFit.integral_heldOutScore_sub`), not to the in-sample fit.
+  *General:* partly: res:groups_pool and res:est_groups.
 
 ### Small crossed tables (2026-11-27, `studies/runs/crossed-small.js`; paper, open directions)
 - S70. *[numerical]* **Small crossed tables: REML on the cell means is never much worse than the default and
@@ -983,6 +1041,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     only where the effects are near zero and costs where they are real, so it is not a default. Whether to fit
     rows and columns at all when effects may be absent belongs to a held-out score
     (`CrossFit.integral_heldOutScore_sub`), as for groups (S69).
+  *General:* partly: Finding 44 and res:crossed_est; REML's ranking is open.
 - S71. *[numerical]* **REML holds on larger crossed tables: the app's crossed default.** `crossed-fit.js`'s
     grid (tables 3×2, 4×3, 6×4; mixes both / row only / no cell effect / weak; ρ ∈ {0, 0.5}; spread 0 or 1;
     regimes app and thesis; 96 worlds, 1000 draws, common random numbers), with REML as in S70 (now
@@ -996,6 +1055,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     worlds, worse by at most 5.3 points), REML is the app's crossed default from 2026-11-27, badge "not
     proved yet". A general target: a statement for REML's plug-in rates, or a bound on its loss against the
     pools, neither in hand.
+  *General:* partly: res:crossed_est; REML's ranking is open.
 - S72. *[numerical]* **Balanced, no recommended fit wins everywhere: the BLUP gains with equal σⱼ and high ρ,
     loses with a wide σⱼ spread, and g/p's variance verdict adds nothing.** S52's and S57's grids merged (regime
     app / thesis with σⱼ spread 0, 1, 2, thesisShape; ρ ∈ {0, 0.3, 0.6, 0.9}; T ∈ {5, 10}; J = 8; gamma noise;
@@ -1017,6 +1077,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     price of the BLUP over the blend on the same `K̂`. `gainPrice` treats it as "none extra", but S72 shows
     it grows with the σⱼ spread at low volume (plug-in error of the off-diagonal `K̂` entries, which the
     BLUP uses and the blend does not).
+  *General:* partly: Finding 45 (no sign in general).
 - S73. *[numerical]* **The price of the BLUP over the blend on the same `K̂` (Finding 45).** Squared weight
     errors `(d̂ − d)ᵀK(d̂ − d)` of each family on corrBS's `K̂` against its own true-`K` weights (each fit's
     extra MSE over its oracle with the weights held fixed, `Core.linMse_eq_blupWeight_add`; no cross term),
@@ -1027,6 +1088,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (J = 2–5, 20000 directions): the BLUP's first-order price is the lower one in 11.7%. **Consequence.** The
     first-order law (`Core.tendsto_blupPrice`, `tendsto_blendPrice`) is the general target S72 asked for;
     with a `Var θ̂` for corrBS it gives `gainPrice` a BLUP column (gain against price, as for the variances).
+  *General:* proved: res:blupPrice and Finding 45.
 - S74. *[numerical]* **A data-side verdict for the BLUP by gain against bootstrapped price adds nothing, and
     S72's BLUP loss is the balance switch's.** S72's grid (56 worlds, 400 draws, gamma noise). Rule "price": the
     BLUP iff its exact gain on `K̂` exceeds its extra squared weight error over the blend, by a parametric
@@ -1043,6 +1105,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     better fit across the grid; balanced the comparison is dominated by the balance step's own cost, largest with
     unequal noise variances at low volume. Next general target: the MSE cost of balancing to the cross-fitted
     level (a common shift: its variance plus its bias, against the portfolio bias it removes).
+  *General:* partly: res:blupPrice, Finding 45 and Finding 46.
 - S75. *[numerical + exact]* **The cost of the balance switch is the target's portfolio error minus the fit's
     (Finding 46).** corrBS on S74's grid (56 worlds, 400 draws), balanced to the cross-fitted level. The identity
     `integral_sum_sq_shift` holds in every draw (gap ≤ 3.1e-14). `E(T − μ̄)²/E(r̄ − μ̄)²`: σⱼ×0 0.82–1.10,
@@ -1051,6 +1114,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     switch replaces a good estimate of the portfolio level by a worse one when noise variances differ; it pays
     (slightly) only with equal σⱼ and high ρ. Next: a data-side estimate of `E(T − μ̄)² − E(r̄ − μ̄)²`, e.g. on
     held-out years, to decide the switch per portfolio.
+  *General:* proved: res:balanceCost and Finding 46.
 - S76. *[numerical]* **A per-portfolio rule for the balance switch.** corrBS on S75's grid (56 worlds, 400 draws),
     against the better of always-on (cross-fitted level) and always-off in each world, points of the floor:
     always on regret 22.2 mean / 205.6 max (worse in 35); always off 0.4 / 12.2 (2); held-out (balance iff the
@@ -1062,6 +1126,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     on −15 to +80, off down to −190 (app σⱼ×2). **Consequence.** In MSE the plug-in rule is never-balance with
     the upside kept; a pricing actuary who must not under-price cannot get that from MSE alone (the bias is
     small in MSE but not in premium). Owner decision: app default, and whether to show the bias next to it.
+  *General:* partly: res:balanceCost; the rule's regret is numerical.
 
 ### Groups or none (2026-11-27, `studies/runs/group-choice.js`; paper, open directions)
 - S77. *[numerical]* **Groups or none on held-out years: low regret because little is at stake, not because the
@@ -1080,6 +1145,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     tuning. The stakes of the choice are small at J = 8 (at most 10 points of the floor either way), so a
     sharper rule is not worth chasing; parked. The general statement is the held-out score's unbiasedness
     (`CrossFit.integral_heldOutScore_sub`); its regret here holds only in these worlds.
+  *General:* partly: res:heldout.
 
 - S78. *[numerical]* **The nearest PSD `Σ̂⁺` costs nothing and makes `K̂ ≻ 0` a theorem** (G2a, `studies/PLAN.md` §5
     step 1; 2026-11-28). The corr fits build `K̂` on `Σ̂⁺ = Σₖ max(λₖ, 0)uₖuₖᵀ`, the Frobenius projection of `Σ̂`
@@ -1130,6 +1196,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     T = 3). **Consequence.** The app keeps the raw `Wⱼ` (`opts.corrW` gives the corrected one). The bias in
     `Wⱼ` shrinks the σ̂ⱼ² less towards the pool, which pays when the σⱼ² differ. Hypothesis, not chased: the
     rates' loss in `ζ` is asymmetric, so the best plug-in `ζ` is not `β²/(β² + Var σ̂²)`.
+  *General:* partly: res:vcW and Finding 47 (the bias); that the correction worsens the rates is open.
 - S81. *[numerical; the mechanism is exact]* **ρ̂'s bias comes from σ̃'s level, and the rates ignore it** (G1c,
     Finding 48). `runs/rho-level.js`: app's world, gamma noise, J = 8; part A at ρ = 0.6, σⱼ spread {0, 1, 2},
     T {5, 10}; part B the 24 worlds regime × spread × ρ {0, 0.6} × T; 600 paired draws. E ρ̂ − ρ by the σ in ρ̂'s
@@ -1139,6 +1206,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     own σ̂ⱼ +0.4 mean (−1.1 to +5.1), σ̃ rescaled to σ̂'s level +0.3 (−39.4 to +13.7: large gain at app volume, σⱼ
     spread 2, ρ = 0, losses with equal σⱼ). **Consequence.** No change to the app. Like S80: the plug-in variances'
     biases are exact and large, but correcting them does not help the rates.
+  *General:* partly: Finding 48.
 - S82. *[numerical; the pricing is exact for fixed weights]* **Balancing with volumes that vary by year** (owner,
     2026-11-28: on uneven volumes nothing removed the skew under-pricing of Finding 35). `BalanceCost.balance_cost_cellLin`
     prices any target linear in the yearly cells, so `crossFitLevel` (common year shares πₛ, unbiased by
@@ -1152,6 +1220,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     slightly (corrBS balanced 161.5 → 161.1, corr 155.9 → 155.5 % of the floor); varying volumes, balance on in
     18% of draws (was 0), MSE +0.1 to +0.4. S76's regret is unchanged (its rule is the script's own). **Consequence.**
     Varying volumes now behave as one shape: unbiased balance is available, at the Finding 46 price.
+  *General:* partly: res:balanceCost and res:randomWeights.
 - S83. *[numerical]* **Clipping an in-sample ẑ** (G3b, conjecture). `ClipHeldOut.integral_sq_blend_clip_le_iff`: a
     held-out `ẑ` can always be clipped when every `z* ∈ [0, 1]`. `runs/clip-insample.js`: corrBS's own `ẑⱼ` against
     the same fit with `ẑⱼ` clipped (b, μ̂ unchanged), regimes app / thesis × σⱼ spread {0, 1, 2} × ρ {0, 0.3, 0.6} ×
@@ -1162,6 +1231,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ρ = 0.95, so they cannot show what clipping costs when z* > 1 (Finding 36's two-cohort example: +30%).
     **Consequence.** Not "clipping is irrelevant" but: the costs are lopsided, so the app keeps `ẑ` and warns; a
     held-out "clip or keep" choice is queued (PLAN Pending).
+  *General:* partly: res:clipZ and Finding 36 for a held-out ẑ; in sample open.
 - S84. *[numerical]* **Volumes that vary by year as the app's default** (PLAN Pending "Realistic volumes", step 3).
     `runs/volume-default.js`: one shape against varying volumes (volNoise 0.2, volTrend 0.05, patterns volSeed 1, 2;
     largest year share moved 0.09–0.16). **Noise readouts** (4000 draws; default, T = 5 shape 1, normal, ρ = 0.6):
@@ -1176,6 +1246,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     portLin plug-in 0.9 / 7.0 / 7; always on 20.8 / 112.9. **Consequence.** The switch is on by default in the app;
     the page quotes the varying-volume numbers. Under the new default `auto` keeps the skew under-pricing where
     removing it costs error (σⱼ spread: −60 to −202 bp kept), as S82; the balance readout shows it, D ± 2 SE.
+  *General:* none: a check of the app's default.
 - S85. *[numerical]* **First real data: Hachemeister (1975)** (external review 2026-11-28, "one real-data
     illustration"). `runs/hachemeister.js`: bodily-injury average claim per state, 5 US states × 12 quarters
     (1970 Q3–1973 Q2), weights = numbers of claims, from R's `actuar` (`data(hachemeister)`). **Check.** `fitBS`
@@ -1197,6 +1268,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (iii) Credibility does little on this data set (τ̂ ≈ $300 against within-state noise per state-mean of
     $26–79): any fit is close to the states' own means. Hachemeister's own point, state-specific trends
     (regression credibility, `CoreVector`), is not tested here.
+  *General:* none: one data set; the fitted correlation as a common trend is res:trend.
 - S86. *[numerical]* **Real data where credibility matters: workers' compensation** (Klugman 1992, from NCCI;
     `data/workerscomp.csv` from R's `insuranceData`; studied by Frees, Young and Luo 2001). `runs/workerscomp.js`:
     121 occupation classes × 7 years, ratio = losses per 100 of payroll, volume = payroll (0.4 to 34 000 $M per
@@ -1216,6 +1288,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     removed; (ii) the gain over BS comes from cohort-specific noise variances, concentrated on small cohorts.
     Year 7's low index (0.72) may be undeveloped losses. Frees et al. (2001, checked 2026-11-29, literature §10ab)
     drop the 69 zero-loss class-years (778 cells; their Table 3 matches ours) and do not comment on year 7.
+  *General:* none: one data set.
 - S87. *[numerical]* **The variance blend on real data** (owner's question: corrBS already blends σ̂ⱼ² with a group
     value, S17; why does it not pool the small classes in S86?). `runs/workerscomp-varW.js`. With its own-data
     Wⱼ, ζⱼ ≥ 0.99 for most classes and = 1 for the loss-free ones (σ̂ⱼ² = Wⱼ = 0). Two alternatives, same ρ̂, τ̂²
@@ -1230,6 +1303,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     but an estimate of 0 that no claim model with a positive mean allows. A guard is a rule, not a moment: treat
     σ̂ⱼ² = 0 (or a class with no claims) as missing and use the group value. Parked (PLAN Pending), since it moves
     held-out error by little; ζ from moments is dominated by the few classes with extreme σ̂ⱼ² (one β² for all).
+  *General:* none: one data set; see Finding 51.
 - S88. *[exact + numerical]* **How much the variance blend trusts few years** (owner, 2026-11-29: "with only 2
     observations the confidence in the cohort σ should be about 0, whatever the group σ"). corrBS's ζⱼ =
     β²/(β² + Wⱼ) takes Wⱼ, the noise of σ̂ⱼ², from the cohort's own yearly terms uⱼₜ = wⱼₜ(Xⱼₜ − μ̂ⱼ)²T/(T − 1).
@@ -1252,6 +1326,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     own spread. Candidate default: model Wⱼ (PLAN Pending); it still leaves σ̂ⱼ² = 0 a valid value, so the
     loss-free guard (S87) is separate. Under skew the normal-theory 2/(T − 1) is too small; a pooled kurtosis
     (S87's κ̂ attempt truncated at 0 on workers' comp) is the next refinement.
+  *General:* proved: Finding 51 and res:vcW.
 - S89. *[exact + numerical]* **The variance blend with a volume-aware noise** (PLAN "The variance blend's root
     issue"; owner 2026-11-29: the intuitions (i)–(iii) are hypotheses, follow what the math proves). `runs/vc-kappa.js`.
     *[exact]* Cells with Var Xⱼₜ = σⱼ²/wⱼₜ and fourth cumulant κⱼ/wⱼₜ³ (a compound-Poisson cell: a sum over
@@ -1281,6 +1356,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     1.3–3.3× BS's error in every claim world: small classes with few or no claims get ζⱼ ≈ 1 and a near-zero
     σ̃ⱼ² (S87–S88 in general). Engine fix in the same commit: `rng().gamma` for shape < 1 (it returned NaN, so
     the shrink world failed for cells below 250 units).
+  *General:* proved: res:vcKappa.
 - S90. *[numerical]* **Is the workers' comp gain beyond chance?** (owner, 2026-11-29). `runs/workerscomp-signif.js`
     (the S89 fits, now in `runs/vc-kappa-lib.js`). Held out as S89 (k = 2..6), paired bootstrap over the 121
     classes with the rates held fixed, 4000 resamples. Score relative to BS, 90% interval, P(beats BS), per-fold
@@ -1294,6 +1370,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     4% are within noise. The case for the safe variance blend rests on the simulated claim worlds (S89: own-data
     Wⱼ 1.3–3.3× BS), not on this data set. The relative target (σ² ∝ μ) is the one variant that is reliably
     worse.
+  *General:* none: one data set.
 - S91. *[numerical]* **A variance function for the class variances** (owner, 2026-11-29; Frees et al. 2001, literature
     §10ab; S87). `runs/workerscomp-varfn.js`. Two parameters in place of 121 variances: σⱼ² = φ·rⱼᵖ, rⱼ the BS rate
     (never 0, so the loss-free classes get σⱼ² > 0 and no zero rate), Var Xⱼₜ = σⱼ²/payroll. (φ̂, p̂) from the
@@ -1331,6 +1408,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ones in comments. Workers' comp: the κ abs fit of S89–S91 up to the level (weighted there): held-out gain
     within chance either way (S90). **Consequence.** The loss-free and few-year cases no longer get ζⱼ = 1 by
     construction; what is left of the root issue is estimating κ̄, which needs claim-level data (PLAN (b)).
+  *General:* partly: res:vcKappa; the default is numerical.
 - S93. *[numerical]* **Claim-size layers on real property data** (Finding 52, PLAN (b); owner, 2026-11-29: layers
     taken as given). Wisconsin Local Government Property Insurance Fund (Frees, *Loss Data Analytics*): 1,227
     entities (cohorts: experience rating of single risks), 2006–2010, coverage as volume (median $46M over five
@@ -1422,6 +1500,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     groups. **Consequence.** No app step "group the cohorts" (G5b): the gain is confined to two clusters ≥ 3τ apart,
     where the cohort means are visibly bimodal and a label usually exists; groups come from known labels (the app's
     "BLUP groups"). The 2-D spatial version (literature §10n) is parked with it.
+  *General:* partly: res:heldout and res:pool_intervals; that held-out cuts lose to one group is open.
 
 - S97. *[numerical]* **Credibility against a GLM with covariates on real property data** (PLAN "The variance blend's
     root issue" (c); owner, 2026-11-30: does it beat the standard approach?). `runs/lgpif-glm.js`, reusing the data,

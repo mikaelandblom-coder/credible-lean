@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
+- Appendix D: each study now says what is general about it (proved, partly, refuted in general, open, none), with the handbook result or Finding; ten headlines reworded to stand alone.
 - New Appendix D, "The simulation studies": the simulated worlds (moved from §5) and a ledger of every study the paper cites, grouped by trust label (exact, exact in part, explained by theory, numerical, hypothesis, real data). Study numbers are now set in sans serif (S18), so a simulated result reads apart from a proved one (Handbook (n)).
 - Choosing cohorts: cuts of the sorted estimates chosen on held-out years still lose to one group unless the cohorts form clusters about 3τ apart (S96); groups should come from known labels. The "open" item on cross-fitted grouping is answered.
 
