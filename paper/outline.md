@@ -31,8 +31,13 @@ Rules that keep this cheap to maintain:
   explanation.
 - Every topic ends with a **See** line: handbook numbers (not Lean names), app
   step, and the working note it came from.
-- Numbers from simulations cite the study script in `studies/` that
-  produced them.
+- Numbers from simulations cite the study as `\study{n}` (printed in sans
+  serif, linked to `studies/LOG.md`), never a bare "S12". Appendix D holds the
+  simulated worlds and a ledger of every cited study by trust label, written
+  by `scripts/paper_studies.py` into `paper/studies.tex` (CI: `--check`; rerun
+  it after citing a new study or editing a cited headline in the log). The
+  results themselves stay in the section of the concept they test (owner,
+  2026-11-30).
 
 ## Structure (owner, 2026-11-20)
 
@@ -79,6 +84,7 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 | A | Changes from the thesis | corrections, beyond the thesis, concordance | A | draft |
 | B | Concept index | term → meaning → section | B | draft |
 | C | Notation | symbols, Bühlmann–Straub translation | C | draft |
+| D | The simulation studies | the simulated worlds (from §5), ledger of cited studies by trust label (generated) | new (2026-11-30) | draft |
 
 Old section numbers in dated notes ("Absorbed into paper §n") use the old
 numbering; the "Was" column translates them.

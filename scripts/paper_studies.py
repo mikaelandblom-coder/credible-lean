@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+r"""Write the paper's ledger of study results (paper/studies.tex) from
+studies/LOG.md and the paper's own study citations.
+
+The paper cites a study observation as \study{n} (printed "Sn", linked to
+studies/LOG.md). This script lists every cited observation in Appendix D,
+grouped by its trust label in the log (exact, theory, numerical,
+hypothesis) and with the sections that cite it, so what is proved and what
+is numerical stay apart:
+
+    python3 scripts/paper_studies.py           # rewrite paper/studies.tex
+    python3 scripts/paper_studies.py --check   # CI: fail if it drifted
+
+It also fails if paper.tex writes a study number by hand (a bare "S12"
+instead of \study{12}), or cites one that LOG.md does not have.
+"""
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAPER = ROOT / "paper" / "paper.tex"
+LOG = ROOT / "studies" / "LOG.md"
+OUT = ROOT / "paper" / "studies.tex"
+
+# Real data rather than a simulated world (by the study script's name).
+REAL = ("hachemeister", "workerscomp", "lgpif")
+
+# Plain text from LOG.md to LaTeX (the paper has no Unicode fonts).
+UNI = {
+    "θ": r"\theta", "ρ": r"\rho", "σ": r"\sigma", "τ": r"\tau",
+    "λ": r"\lambda", "Λ": r"\Lambda", "Σ": r"\Sigma", "φ": r"\varphi",
+    "κ": r"\kappa", "ζ": r"\zeta", "≥": r"\ge", "≤": r"\le", "≻": r"\succ",
+    "±": r"\pm", "×": r"\times", "−": "-", "²": "^2", "₃": "_3",
+    "ⱼ": "_j", "⁺": "^+", ">": ">", "<": "<",
+}
+TEXT = {"–": "--", "—": "---", "…": r"\ldots{}", "’": "'"}
+
+
+def latex(s):
+    """LaTeX for a LOG.md headline: Greek and symbols in math, a combining
+    hat or tilde on the letter before it."""
+    s = unicodedata.normalize("NFD", s).replace("`", "")
+    s = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", s)
+    s = s.replace("%", r"\%").replace("&", r"\&").replace("_", r"\_")
+    out, i = [], 0
+    while i < len(s):
+        c = s[i]
+        nxt = s[i + 1] if i + 1 < len(s) else ""
+        if nxt == "\u0308" and c.isascii():  # umlaut, as in Bühlmann
+            out.append(f'\\"{c}')
+            i += 2
+            continue
+        if nxt in ("\u0302", "\u0303"):
+            base = UNI.get(c, c)
+            acc = r"\hat" if nxt == "\u0302" else r"\tilde"
+            out.append(f"${acc}{{{base}}}$")
+            i += 2
+            continue
+        if c in UNI:
+            out.append(f"${UNI[c]}$")
+        elif c in TEXT:
+            out.append(TEXT[c])
+        elif ord(c) > 127:
+            sys.exit(f"paper_studies.py: no LaTeX for {c!r} in {s!r}; add it to UNI or TEXT")
+        else:
+            out.append(c)
+        i += 1
+    # merge adjacent math: "$\sigma$$_j$" -> "$\sigma_j$"
+    return re.sub(r"\$\$", "", "".join(out))
+
+
+def log_entries():
+    """n -> (label, headline, script) from LOG.md's entries and index."""
+    text = LOG.read_text()
+    index = {}
+    for m in re.finditer(r"^\| S(\d+) \| ([^|]*)\| ([^|]*)\|", text, re.M):
+        index[int(m.group(1))] = (m.group(2).strip(), m.group(3).strip())
+    entries = {}
+    for m in re.finditer(r"^- S(\d+)\. \*\[([^\]]+)\]\*\s*(.*?)(?=\n\s*\n|\n- S\d+\.|\n#)",
+                         text, re.M | re.S):
+        n = int(m.group(1))
+        body = " ".join(m.group(3).split())
+        h = re.match(r"\*\*(.+?)\*\*", body)
+        head = h.group(1) if h else re.split(r"(?<=[a-z0-9)])[.:] ", body)[0]
+        head = head.rstrip(".:")
+        script, ihead = index.get(n, ("", ""))
+        if head.endswith(")") and "hypothesis" in head or len(head.split()) < 3 or head.startswith("Why ("):
+            head = ihead or head
+        entries[n] = (m.group(2), head, script)
+    for n, (script, ihead) in index.items():
+        entries.setdefault(n, ("numerical", ihead, script))
+    return entries
+
+
+def group(label, script):
+    if any(r in script for r in REAL):
+        return "real"
+    kinds = set(re.findall(r"exact|theory|derived|numerical|hypothesis", label))
+    if kinds == {"exact"}:
+        return "exact"
+    if "exact" in kinds:
+        return "exact+"
+    if kinds & {"theory", "derived"}:
+        return "theory"
+    if kinds == {"hypothesis"}:
+        return "hypothesis"
+    return "numerical"
+
+
+GROUPS = [
+    ("exact", "Exact",
+     "Computed from the second moments with the true parameters, or from a proved formula; "
+     "no simulation error, and true for any noise with those moments. The numbers still "
+     "depend on the worlds chosen."),
+    ("exact+", "Exact in part",
+     "One part is a formula (as above), the other a simulation; the log says which is which."),
+    ("theory", "Explained by theory",
+     "The direction or mechanism follows from a known result; its size is numerical."),
+    ("numerical", "Numerical",
+     "Seen in the simulated worlds only, within Monte Carlo error. May change with the world, "
+     "the noise law or the fits. These are the candidates for a general statement."),
+    ("hypothesis", "Hypothesis",
+     "A proposed explanation, not checked on its own."),
+    ("real", "On real data",
+     "Held-out comparisons on public data sets: evidence about one portfolio, not a theorem "
+     "and not a simulation."),
+]
+
+
+def strip_comments(tex):
+    return re.sub(r"(?<!\\)%.*", "", tex)
+
+
+def citations(tex):
+    """n -> list of section numbers citing \\study{n} (appendix sections as letters)."""
+    tex = tex.split(r"\begin{document}", 1)[1]
+    cites, sec, app = {}, 0, False
+    pat = r"\\appendix|\\section\{|\\study\{(\d+)\}(?:--\\study\{(\d+)\})?"
+    for m in re.finditer(pat, tex):
+        if m.group(0) == r"\appendix":
+            app, sec = True, 0
+        elif m.group(0) == r"\section{":
+            sec += 1
+        else:
+            name = chr(64 + sec) if app else str(sec)
+            lo = int(m.group(1))
+            hi = int(m.group(2)) if m.group(2) else lo
+            for n in range(lo, hi + 1):  # a range S30--S32 cites S31 too
+                lst = cites.setdefault(n, [])
+                if name not in lst:
+                    lst.append(name)
+    return cites
+
+
+def bare_numbers(tex):
+    """Lines of paper.tex that write a study number by hand."""
+    bad = []
+    for i, line in enumerate(strip_comments(tex).splitlines(), 1):
+        line = re.sub(r"\\study\{\d+\}", "", line)
+        if re.search(r"(?<![\\\w])S\d{1,3}\b", line):
+            bad.append(f"paper.tex:{i}: {line.strip()[:90]}")
+    return bad
+
+
+def render(entries, cites):
+    lines = [
+        "% Generated by scripts/paper_studies.py from studies/LOG.md and the",
+        "% \\study{} citations in paper.tex; do not edit.",
+    ]
+    for key, title, blurb in GROUPS:
+        rows = [n for n in sorted(cites) if group(entries[n][0], entries[n][2]) == key]
+        if not rows:
+            continue
+        lines += ["", f"\\paragraph{{{title} ({len(rows)}).}}", blurb,
+                  "\\begin{itemize}\\setlength{\\itemsep}{0pt}"]
+        for n in rows:
+            label, head, script = entries[n]
+            where = ", ".join(("\\S" if s.isdigit() else "App.~") + s for s in cites[n])
+            run = re.search(r"runs/([\w.-]+\.js)", script)
+            if run and not (ROOT / "studies" / "runs" / run.group(1)).exists():
+                sys.exit(f"paper_studies.py: S{n}'s script runs/{run.group(1)} is missing")
+            if run:
+                where += f"; \\href{{\\repo/studies/runs/{run.group(1)}}}{{\\texttt{{{run.group(1)}}}}}"
+            head = latex(head)
+            end = "" if head.endswith(("?", ".")) else "."
+            lines.append(f"  \\item \\study{{{n}}} ({where}). {head}{end}")
+        lines.append("\\end{itemize}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    tex = PAPER.read_text()
+    entries = log_entries()
+    errors = bare_numbers(tex)
+    cites = citations(strip_comments(tex))
+    errors += [f"\\study{{{n}}}: S{n} is not in studies/LOG.md" for n in cites if n not in entries]
+    if errors:
+        print("\n".join(errors))
+        sys.exit("paper_studies.py: write study numbers as \\study{n}, for numbers LOG.md has")
+    out = render(entries, cites)
+    if "--check" in sys.argv:
+        if not OUT.exists() or OUT.read_text() != out:
+            sys.exit("paper_studies.py: paper/studies.tex is stale; run python3 scripts/paper_studies.py")
+        print(f"paper_studies.py: ledger current ({len(cites)} studies cited)")
+    else:
+        OUT.write_text(out)
+        print(f"paper_studies.py: wrote {OUT.relative_to(ROOT)} ({len(cites)} studies cited)")
+
+
+if __name__ == "__main__":
+    main()

@@ -192,7 +192,9 @@ and the blueprint; the others point to it. Don't restate across them.
   concordance (Appendix A). `scripts/paper_check.py` (CI) checks citations; run
   it with `--fix` after renumbering the handbook. Study figures (pgfplots) live in
   `paper/figures/`, written by `scripts/paper_figures.py` from the `.out.txt`
-  files; CI fails if they drift (`--check`). Built to `/paper/`.
+  files; CI fails if they drift (`--check`). Study results are cited as
+  `\study{n}`; `scripts/paper_studies.py` writes the ledger of Appendix D
+  (`paper/studies.tex`) from `studies/LOG.md` (CI: `--check`). Built to `/paper/`.
 - **Blueprint** (`leanblueprint`): the proof ledger (statements, proofs,
   dependency graph, findings as remarks), a condensed §2 of the thesis. One
   file per chapter in `blueprint/src/chapters/` (`NN-topic.tex`, in reading
