@@ -105,7 +105,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
-| S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error |
+| S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error; size bands: noise uncorrelated across bands despite overdispersed counts, band split = layer split |
 | S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
 | S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
 | S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
@@ -1353,4 +1353,18 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     training years' losses (factor 1.253) fixes the level (pred/act 1.004) but then freq×sev is no better than
     unsplit (MSE +2.2 ± 1.1, MAE +0.2 ± 6.4) and behind the layer split. So on this data the layers beat freq×sev:
     the layer blends are linear in the losses, the product is not and needs a level correction.
+    **Size bands (Finding 53, 2026-11-30).** Claims by size band ([0, 25k), [25k, 250k), [250k, ∞)). Equidispersion
+    check: within-entity year-to-year variance of band counts per $M is 3.09 / 1.86 / 2.10 times the Poisson
+    value f̄_b, so counts are overdispersed; yet the bands' noise correlations are 0.019 / −0.004 / −0.005 (band
+    pure premiums 0.019 / 0.005 / −0.006). A common overdispersed count (sizes independent of it) would give
+    `(φ − 1)√(p_a p_b)/φ` ≈ 0.16 between bands 1 and 2 (Finding 53's term); so the overdispersion here is band-
+    specific (e.g. events with many small claims), and the noise condition of `bestZ_bands_of_equidispersed`
+    (uncorrelated bands) holds empirically although its sufficient condition (`Var N = E N`) does not. Λ̂ per
+    band 1.0e4 / 634 / 0.1: heterogeneity in the two lower bands only. Held out: band split (each band's pure
+    premium on its own, linear) MSE −0.04 ± 0.03, MAE −2.15 ± 0.77 against unsplit, the same as the layer split
+    (−2.30 ± 0.79); band f×s (frequency × mean size per band, rescaled, factor in the out file) MAE −1.18 ± 1.28,
+    no gain. So the band coordinates of Finding 53 are as good as the layers here, and the extra frequency ×
+    severity split adds nothing beyond a level correction. Target: the condition actually needed is
+    uncorrelated band noise; a weaker sufficient condition than `Var N = E N` (e.g. band-specific mixing) is
+    a candidate general statement.
 

@@ -8,7 +8,8 @@
 // Bühlmann–Straub, B&G 2005 ch. 7; Ŝ within, Λ̂ between, projected to PSD; collective = coverage-weighted mean):
 //   pool, own, unsplit (one z on the total: P = 1 with 1ᵀŜ1, 1ᵀΛ̂1), split (one z per layer), matrix (Z*),
 //   freq×sev (BS on claim frequency, BS on mean severity weighted by claim counts, product), fs+corr (plus the
-//   product's bias (1 − zF zY)L̂_FY), fs+bal (rescaled to the training years' losses).
+//   product's bias (1 − zF zY)L̂_FY), fs+bal (rescaled to the training years' losses); size bands (Finding 53):
+//   band split (each band's pure premium on its own), band f×s (per band frequency × mean size, rescaled).
 // Noise Ŝ two ways: 'years' (within-entity residuals, B&G) and 'claims' (ΣY_ℓY_m/Σw, compound-Poisson profile).
 // Held out: leave one year out (fit the other four, predict it), coverage-weighted. Run: node studies/runs/lgpif-layers.js
 'use strict';
@@ -31,6 +32,9 @@ const sum = (a) => a.reduce((s, x) => s + x, 0);
 const ids = [...new Set(pol.map((r) => r.PolicyNum))], J = ids.length, idx = new Map(ids.map((p, j) => [p, j]));
 const w = ids.map(() => Array(T).fill(0)), loss = ids.map(() => YEARS.map(() => Array(L).fill(0)));
 const cnt = ids.map(() => Array(T).fill(0)), sevSum = ids.map(() => Array(T).fill(0));
+// size bands (Finding 53): claims by size, [0, 25k), [25k, 250k), [250k, ∞); count and loss per band
+const bandOf = (y) => CUTS.filter((c) => y >= c).length;
+const cntB = ids.map(() => YEARS.map(() => Array(L).fill(0))), lossB = ids.map(() => YEARS.map(() => Array(L).fill(0)));
 for (const r of pol) { const j = idx.get(r.PolicyNum), t = YEARS.indexOf(+r.Year); if (t >= 0) w[j][t] = +r.BCcov / 1e6; }
 const claims = []; // for the claims-based S: [j, t, layer vector]
 let unmatched = 0;
@@ -40,6 +44,7 @@ for (const c of clm) {
   const v = layerSplit(y);
   v.forEach((x, k) => { loss[j][t][k] += x; });
   cnt[j][t]++; sevSum[j][t] += y; claims.push([j, t, v]);
+  { const b = bandOf(y); cntB[j][t][b]++; lossB[j][t][b] += y; }
 }
 
 // ---- small linear algebra
@@ -150,6 +155,25 @@ function fits(train, Sclaims) {
   // Off-balance: rescale to the training years' total losses (the actuary's usual fix).
   const lossTrain = sum(ids.map((_, j) => sum(train.map((t) => tot(loss[j][t]))))), predTrain = sum(ids.map((_, j) => F.wt[j] * out['freq×sev'][j]));
   out['fs+bal'] = out['freq×sev'].map((x) => x * lossTrain / predTrain);
+  // Size bands. 'band split': each band's pure premium (loss of claims in the band per $M) blended on its own
+  // (linear; optimal under equidispersion and uncorrelated band levels, bestZ_bands_of_equidispersed).
+  // 'band f×s': per band, BS frequency × BS mean size (volume: the band's claim count), summed, rescaled to balance.
+  const vT = ids.map((_, j) => train.map((t) => w[j][t]));
+  const XB = ids.map((_, j) => train.map((t) => (w[j][t] > 0 ? lossB[j][t].map((x) => x / w[j][t]) : Array(L).fill(0))));
+  const MB = mbs(XB, vT, null);
+  const bs = Array(J).fill(0), bfs = Array(J).fill(0);
+  for (let k = 0; k < L; k++) {
+    const lam = MB.Lam[k][k], sk = MB.S[k][k], muk = MB.mu[k];
+    MB.mean.forEach((m, j) => { const z = MB.wt[j] > 0 && lam > 0 ? lam / (lam + sk / MB.wt[j]) : 0; bs[j] += muk + z * (m[k] - muk); });
+    const Fk = mbs(ids.map((_, j) => train.map((t) => [w[j][t] > 0 ? cntB[j][t][k] / w[j][t] : 0])), vT, null);
+    const Sk = mbs(ids.map((_, j) => train.map((t) => [cntB[j][t][k] > 0 ? lossB[j][t][k] / cntB[j][t][k] : 0])),
+      ids.map((_, j) => train.map((t) => cntB[j][t][k])), null);
+    ids.forEach((_, j) => { bfs[j] += Fk.pred[j][0] * (Sk.wt[j] > 0 ? Sk.pred[j][0] : Sk.mu[0]); });
+  }
+  out['band split'] = bs;
+  const pB = sum(ids.map((_, j) => F.wt[j] * bfs[j]));
+  out['band f×s'] = bfs.map((x) => x * lossTrain / pB);
+  out._band = { S: MB.S, Lam: MB.Lam, scale: lossTrain / pB };
   out._fs = { LFY, fbar, ybar, scale: lossTrain / predTrain };
   return out;
 }
@@ -172,6 +196,17 @@ console.log(`coverage per entity, 5 years ($M) min/10%/median/90%/max: ${qs(covT
   const f = fits([0, 1, 2, 3, 4], Sclaims), d = f._diag, dc = f._diagC;
   const fm = (A, s = 1) => A.map((r) => r.map((x) => (x * s).toPrecision(3)).join(' ')).join(' | ');
   console.log('\nall five years, pure premium in $ per $M coverage:');
+  {
+    // Equidispersion check (Finding 53): within-entity year-to-year covariance of band claim counts per $M
+    // (B&G within estimator, volume = coverage) against the Poisson value diag(f̄_b).
+    const all = [0, 1, 2, 3, 4], vA = ids.map((_, j) => all.map((t) => w[j][t]));
+    const C = mbs(ids.map((_, j) => all.map((t) => (w[j][t] > 0 ? cntB[j][t].map((x) => x / w[j][t]) : Array(L).fill(0)))), vA, null);
+    const corr = (A, a, b) => A[a][b] / Math.sqrt(A[a][a] * A[b][b]);
+    console.log(`band counts: within S (per $M) diag ${C.S.map((r, i) => r[i].toPrecision(3)).join(' / ')} against Poisson f̄_b ${C.mu.map((x) => x.toPrecision(3)).join(' / ')}` +
+      ` (dispersion ${C.S.map((r, i) => (r[i] / C.mu[i]).toFixed(2)).join(' / ')}); noise corr 12 ${corr(C.S, 0, 1).toFixed(3)}, 13 ${corr(C.S, 0, 2).toFixed(3)}, 23 ${corr(C.S, 1, 2).toFixed(3)}`);
+    const B = f._band;
+    console.log(`band pure premiums: noise corr 12 ${corr(B.S, 0, 1).toFixed(3)}, 13 ${corr(B.S, 0, 2).toFixed(3)}, 23 ${corr(B.S, 1, 2).toFixed(3)}; Λ̂ diag ${B.Lam.map((r, i) => r[i].toPrecision(3)).join(' / ')}`);
+  }
   console.log(`freq×sev: f̄ = ${f._fs.fbar.toFixed(4)} claims per $M, ȳ = $${f._fs.ybar.toFixed(0)}, L̂_FY = ${f._fs.LFY.toFixed(1)} (${(f._fs.LFY / (f._fs.fbar * f._fs.ybar) * 100).toFixed(1)}% of f̄ȳ), balance factor ${f._fs.scale.toFixed(3)}`);
   console.log(`collective mu (matrix, years) per layer: ${d.mu.map((x) => x.toFixed(0)).join(' / ')}`);
   console.log(`S  (years, per $M of volume):  ${fm(d.S)}`);
@@ -186,7 +221,7 @@ console.log(`coverage per entity, 5 years ($M) min/10%/median/90%/max: ${qs(covT
 }
 
 // ---- held out: leave one year out
-const names = ['pool', 'own', 'unsplit/years', 'split/years', 'matrix/years', 'unsplit/claims', 'split/claims', 'matrix/claims', 'freq×sev', 'fs+corr', 'fs+bal'];
+const names = ['pool', 'own', 'unsplit/years', 'split/years', 'matrix/years', 'unsplit/claims', 'split/claims', 'matrix/claims', 'freq×sev', 'fs+corr', 'fs+bal', 'band split', 'band f×s'];
 const acc = Object.fromEntries(names.map((n) => [n, { se: 0, ae: 0, pred: 0 }]));
 const perEnt = ids.map(() => Object.fromEntries(names.map((n) => [n, { se: 0, ae: 0 }]))); // for clustered SEs
 let wsum = 0, actual = 0;
@@ -216,6 +251,6 @@ for (const key of ['se', 'ae']) {
   console.log(`\n${key === 'se' ? 'MSE' : 'MAE'} difference to unsplit (same S), % of pool, ± entity-clustered SE:`);
   for (const mode of ['years', 'claims']) for (const n of [`split/${mode}`, `matrix/${mode}`]) {
     const [d, e] = se1(n, `unsplit/${mode}`, key); console.log(`  ${n.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}`); }
-  for (const n of ['freq×sev', 'fs+corr', 'fs+bal']) { const [d, e] = se1(n, 'unsplit/years', key); console.log(`  ${n.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}  (vs unsplit/years)`); }
+  for (const n of ['freq×sev', 'fs+corr', 'fs+bal', 'band split', 'band f×s']) { const [d, e] = se1(n, 'unsplit/years', key); console.log(`  ${n.padEnd(15)} ${d.toFixed(2).padStart(7)} ± ${e.toFixed(2)}  (vs unsplit/years)`); }
 }
 

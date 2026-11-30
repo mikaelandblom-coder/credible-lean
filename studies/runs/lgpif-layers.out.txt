@@ -3,6 +3,8 @@ claims per layer: 6257 / 433 / 45; losses per layer ($M): 29.9 / 26.1 / 41.5; la
 coverage per entity, 5 years ($M) min/10%/median/90%/max: 0.0 / 1.8 / 46.3 / 417.1 / 10910.4
 
 all five years, pure premium in $ per $M coverage:
+band counts: within S (per $M) diag 0.0857 / 0.00345 / 0.000450 against Poisson f̄_b 0.0277 / 0.00185 / 0.000214 (dispersion 3.09 / 1.86 / 2.10); noise corr 12 0.019, 13 -0.004, 23 -0.005
+band pure premiums: noise corr 12 0.019, 13 0.005, 23 -0.006; Λ̂ diag 1.04e+4 / 634 / 0.104
 freq×sev: f̄ = 0.0298 claims per $M, ȳ = $15588, L̂_FY = -2280.9 (-491.6% of f̄ȳ), balance factor 1.253
 collective mu (matrix, years) per layer: 142 / 124 / 197
 S  (years, per $M of volume):  4.91e+6 5.71e+6 8.55e+6 | 5.71e+6 3.16e+7 7.80e+7 | 8.55e+6 7.80e+7 7.67e+8
@@ -15,15 +17,15 @@ Lam (claims, PSD):             2.90e+4 1.18e+4 123 | 1.18e+4 2.85e+4 195 | 123 1
   entity at 99% of coverage ($1536M): Z = 0.840 -0.172 0.00806 | -0.00105 0.000215 -0.0000101 | -0.0159 0.00325 -0.000152
 
 held out (leave one year out), coverage-weighted; MSE relative to pool = 100 per held-out year:
-year              pool            own  unsplit/years    split/years   matrix/years unsplit/claims   split/claims  matrix/claims       freq×sev        fs+corr         fs+bal
-2006             100.0          165.6           99.8          100.0          100.1           99.2          100.0          100.1          106.5          146.6          106.9
-2007             100.0          171.3          100.0           99.6           99.6           99.8           99.2           98.9           98.8          147.9           99.5
-2008             100.0          112.8          100.0          100.0          100.0          100.0          100.0          100.0          100.4          108.2          100.9
-2009             100.0          928.8           99.5           97.3           97.9           98.2           97.5           97.6          188.3          899.6          196.8
-2010             100.0          119.3          100.0          100.0          100.0          100.1          100.0          100.0          101.6          103.3          101.6
-all              100.0          128.2          100.0           99.9           99.9          100.0           99.9           99.9          101.9          115.3          102.2
-MAE              100.0          104.6           98.9           96.6           97.2           95.9           93.6           94.3           93.5          288.3           99.0
-pred/act         0.998          1.011          1.006          0.977          0.972          1.015          0.987          0.981          0.907         -2.685          1.004
+year              pool            own  unsplit/years    split/years   matrix/years unsplit/claims   split/claims  matrix/claims       freq×sev        fs+corr         fs+bal     band split       band f×s
+2006             100.0          165.6           99.8          100.0          100.1           99.2          100.0          100.1          106.5          146.6          106.9           99.8           99.9
+2007             100.0          171.3          100.0           99.6           99.6           99.8           99.2           98.9           98.8          147.9           99.5           99.5           98.9
+2008             100.0          112.8          100.0          100.0          100.0          100.0          100.0          100.0          100.4          108.2          100.9          100.0          100.0
+2009             100.0          928.8           99.5           97.3           97.9           98.2           97.5           97.6          188.3          899.6          196.8           97.8          100.4
+2010             100.0          119.3          100.0          100.0          100.0          100.1          100.0          100.0          101.6          103.3          101.6          100.0          100.0
+all              100.0          128.2          100.0           99.9           99.9          100.0           99.9           99.9          101.9          115.3          102.2           99.9          100.0
+MAE              100.0          104.6           98.9           96.6           97.2           95.9           93.6           94.3           93.5          288.3           99.0           96.7           97.7
+pred/act         0.998          1.011          1.006          0.977          0.972          1.015          0.987          0.981          0.907         -2.685          1.004          0.979          0.998
 
 MSE difference to unsplit (same S), % of pool, ± entity-clustered SE:
   split/years       -0.03 ± 0.03
@@ -33,6 +35,8 @@ MSE difference to unsplit (same S), % of pool, ± entity-clustered SE:
   freq×sev           1.96 ± 1.06  (vs unsplit/years)
   fs+corr           15.35 ± 1.55  (vs unsplit/years)
   fs+bal             2.21 ± 1.11  (vs unsplit/years)
+  band split        -0.04 ± 0.03  (vs unsplit/years)
+  band f×s          -0.01 ± 0.09  (vs unsplit/years)
 
 MAE difference to unsplit (same S), % of pool, ± entity-clustered SE:
   split/years       -2.30 ± 0.79
@@ -42,3 +46,5 @@ MAE difference to unsplit (same S), % of pool, ± entity-clustered SE:
   freq×sev          -5.39 ± 6.05  (vs unsplit/years)
   fs+corr          189.42 ± 14.81  (vs unsplit/years)
   fs+bal             0.16 ± 6.36  (vs unsplit/years)
+  band split        -2.15 ± 0.77  (vs unsplit/years)
+  band f×s          -1.18 ± 1.28  (vs unsplit/years)
