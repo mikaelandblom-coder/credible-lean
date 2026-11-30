@@ -7,7 +7,7 @@ Claims are cut into given layers (e.g. `0–25k`, `25k–250k`, `250k+`), so a c
 vector `μⱼ`, one pure premium per layer, and the premium is the total `1ᵀμⱼ`. Three blends:
 
 * *unsplit*: one `z` on the total, `Z = z·I` (`diagonal fun _ => z`);
-* *split* (as in a primary/excess experience-rating plan; Robbin 2017): one `z_ℓ` per layer,
+* *split* (as in a primary/excess experience-rating plan; Robbin 2013): one `z_ℓ` per layer,
   `Z = diag z`, usually each layer's own best `z`;
 * the *matrix blend* `Z*` (`VecBlendMoments.bestZ`; Bühlmann & Gisler 2005, ch. 7): each layer's
   blend also reads the other layers' data.
