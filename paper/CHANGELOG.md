@@ -12,7 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-11-30
-- §8.5 "Fitted layer moments": the sign of the cross term settled (Finding 62): zero for independent size bands, so split is never dearer there; layer slices are never diagonal, so split is biased.
+- §8.5 "Fitted layer moments": the sign of the cross term settled (Finding 62): zero for independent size bands, so split is never dearer there; layer slices are never diagonal, so split is biased. "What the fund shows" no longer lists it as open.
 - Appendix "Changes from the thesis", *Beyond the thesis*: now lists every finding (43–51 and 56–58 were missing).
 - Abstract: names the formalized base (classical results proved in one notation) and the long-run project; drops the stale count of 42 findings.
 - Introduction: a fourth contribution, the formalized base (classical credibility results proved in Lean in one notation, as special cases of a few theorems about $K$); new paragraph "A long-run project" in How to read this paper; Conclusion: new paragraph "What comes next".

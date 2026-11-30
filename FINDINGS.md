@@ -112,6 +112,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 54 | With a claim stream per band, only shared shocks correlate bands | proved |
 | 59 | Layer moments are unbiased only with one volume per cell | partly |
 | 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
+| 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
