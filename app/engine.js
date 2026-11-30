@@ -179,8 +179,8 @@
     volume: 500,     // vehicle-years per region and year, middle region
     spread: 1.0,     // how unequal the volumes are (log scale)
     growth: 0.03,    // yearly growth of every region's volume
-    volNoise: 0,     // 0: off; > 0: log-SD of each region-year's volume around its region's trend (volumes of different shapes, S79)
-    volTrend: 0,     // 0: off; > 0: SD of each region's own yearly growth around `growth` (S79)
+    volNoise: 0,     // 0: off; > 0: log-SD of each region-year's volume around its region's trend (volumes of different shapes)
+    volTrend: 0,     // 0: off; > 0: SD of each region's own yearly growth around `growth`
     volSeed: 1,      // seed of the volume pattern: fixed per world, so every draw of a world sees the same volumes
     levelShape: 4,   // gamma shape of the level draws (skewness 2/√k)
     noiseShape: 2,   // gamma shape of the noise draws
@@ -625,7 +625,7 @@
     blupRates: 'rateⱼ = Σᵢ d̂ᵢ μ̂ᵢ',
     vcPooled: 'σ̃ⱼ² = σ̂² for every region (pooled)',
     taperSignal: 'taper when Σ_d n_d [R²(r̄_d² + V_d) − 2R r̄_d² + r̄_d²] < Σ_d n_d [(r̄ − r̄_d)² − V_d/n_d]⁺, R = ρ̂^d, V_d = (1 − r̄_d²)²/(T − 1)',
-    blupPrice: 'weight price ≈ rᵀQr per region, r = ΔL̂ⱼ − ΔK̂ d̂*, Qr = K̂⁻¹r − (1ᵀK̂⁻¹r) b̂, against the blend\'s Δz²·gap − 2Δz(1 − z)(eⱼ − b)ᵀΔK b + (1 − z)²(ΔK b)ᵀQ(ΔK b): no sign in general (Finding 45); the cross term 2E[AB] unknown, so not computed',
+    blupPrice: 'weight price ≈ rᵀQr per region, r = ΔL̂ⱼ − ΔK̂ d̂*, Qr = K̂⁻¹r − (1ᵀK̂⁻¹r) b̂, against the blend\'s Δz²·gap − 2Δz(1 − z)(eⱼ − b)ᵀΔK b + (1 − z)²(ΔK b)ᵀQ(ΔK b): no sign in general; the cross term 2E[AB] unknown, so not computed',
     blupSpread: 'S = Σⱼ wⱼ*(rateⱼᴮᴸᵁᴾ − rateⱼᵇ)² / w**  (same K̂);  the mix (1 − θ)·blend + θ·BLUP is no worse than the blend iff M₁ − M₀ ≤ (1 − θ)S',
     gainPrice: 'region variances when (MSE on K̂ with one pooled σ̂² − MSE on K̂) / MSE on K̂ > Σⱼ wⱼ* ẑⱼ(1 − ẑⱼ)·2/(T − 1)·MSEⱼ / Σⱼ wⱼ* MSEⱼ',
     balance: 'rateⱼ + D,  D = Σᵢ wᵢ*(μ̂ᵢ − rateᵢ)/w**, the same D for every region',
@@ -688,7 +688,7 @@
       steps: [
         { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
         { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Finding 49, Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5 (S94), so z comes out too low' },
+        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
         { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
         { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.bs_b' },
         { name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.bs_balance' },
@@ -1002,7 +1002,7 @@
     const f = branch === 'pooled' ? fitVC(data, { pooled: true }) : full;
     const upto = full.steps.findIndex((x) => x.name === 'K̂') + 1;
     const choice = { name: 'variances: gain against price', formula: F.gainPrice, values: g ? [g.gain.regionVariances, g.price.regionVariances] : [0, 0], badge: 'not proved yet', gap: 'G1',
-      note: `the gain is exact on K̂ (mse_blend_eq_blup_add form), the price a first-order law, proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced; studies S56, holds for ẑ ≥ 0.6)${g ? `; ${branch === 'pooled' ? 'gain below price: one pooled σ̂²' : 'gain above price: region variances'}` : '; τ̂² = 0: nothing to trade, region variances kept'}` };
+      note: `the gain is exact on K̂ (mse_blend_eq_blup_add form), the price a first-order law, proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced; holds for ẑ ≥ 0.6)${g ? `; ${branch === 'pooled' ? 'gain below price: one pooled σ̂²' : 'gain above price: region variances'}` : '; τ̂² = 0: nothing to trade, region variances kept'}` };
     const redo = branch === 'pooled'
       ? f.steps.filter((x) => ['σ̃ⱼ²', 'ρ̂', 'τ̂²', 'K̂'].includes(x.name)).map((x) => Object.assign({}, x, { name: `${x.name} (pooled)`, branch }))
       : [];
@@ -1086,7 +1086,7 @@
     const steps = vcSteps.concat([
       { name: 'pairs P̂ᵢⱼ', formula: F.grpPairs, values: [P.length], badge: 'proved', lean: 'Credibility.Model.pairHat_unbiasedG', note: `${pairs.filter((x) => !x[2]).length} pairs within groups, ${pairs.filter((x) => x[2]).length} across; the noise estimates of eq. (39), unbiased for any correlation` },
       { name: 'first pass', formula: F.grpFirst, values: [lam0, th0], badge: 'proved', lean: 'Credibility.Model.phiTauPooled_unbiasedG', note: 'unbiased for any weights summing to one on each side' },
-      { name: 'λ̂, φτ²^', formula: F.grpGLS, values: [lamRaw, thRaw], badge: 'proved', lean: 'Credibility.Model.phiTauPool_blue_optimal', note: 'least variance among unbiased pools for the true V; V̂ from the first pass under normal formulas, Dₚ = μ̂ᵢ − μ̂ⱼ, N̂ₚ the pair’s noise on Σ̂. With V̂ from the same data it is not exactly unbiased: λ̂ runs 20–40% high in 12-region worlds, the first pass does not (S69: still the slightly better blend)' },
+      { name: 'λ̂, φτ²^', formula: F.grpGLS, values: [lamRaw, thRaw], badge: 'proved', lean: 'Credibility.Model.phiTauPool_blue_optimal', note: 'least variance among unbiased pools for the true V; V̂ from the first pass under normal formulas, Dₚ = μ̂ᵢ − μ̂ⱼ, N̂ₚ the pair’s noise on Σ̂. With V̂ from the same data it is not exactly unbiased: λ̂ runs 20–40% high in 12-region worlds, the first pass does not (still the slightly better blend in simulation)' },
       { name: 'K̂ (groups)', formula: F.grpK, values: [lam, th], badge: 'proved', lean: 'Credibility.Unequal.KG_posDef' },
       { name: 'b (groups)', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
       { name: 'BLUP weights (groups)', formula: F.grpBlupD, values: c, badge: 'proved', lean: 'Credibility.Core.blup_optimal', note: 'for each region j a weight vector over all regions, summing to 1; regions of j’s group get more weight' },
@@ -1134,7 +1134,7 @@
   function fitBLUPAuto(data) {
     const sig = taperSignal(data), branch = sig.preferTaper ? 'taper' : 'corrBS', f = sig.preferTaper ? fitBLUPTaper(data) : fitBLUP(data);
     const choice = { name: 'taper signal', formula: F.taperSignal, values: [sig.lossTaper, sig.lossCommon], badge: 'not proved yet', gap: 'G2',
-      note: `r̄_d: the average estimated correlation (thesis Σ̂) of the pairs at distance d, n_d of them, r̄ over all pairs; ${sig.preferTaper ? 'falls with distance: BLUP taper' : 'no clear fall: BLUP on corrBS’s K̂'} (studies S46)` };
+      note: `r̄_d: the average estimated correlation (thesis Σ̂) of the pairs at distance d, n_d of them, r̄ over all pairs; ${sig.preferTaper ? 'falls with distance: BLUP taper' : 'no clear fall: BLUP on corrBS’s K̂'}` };
     const tail = new Set(['b', 'BLUP weights', 'rates']);
     f.steps = [f.steps[0], choice].concat(f.steps.slice(1).map((x) => (tail.has(x.name) ? x : Object.assign({}, x, { branch }))));
     f.branch = branch;
@@ -1376,8 +1376,8 @@
     };
     const warnings = [];
     if (flags.tauNeg) warnings.push('τ̂² ≤ 0, set to 0 (eq. (40)): no credibility, every region gets the portfolio level μ̂');
-    if (flags.zOver1) warnings.push(`z > 1 for ${z.filter((x) => x > 1).length} region(s): the rate moves past the region's own mean, away from μ̂ (thesis eq. (34) would clip it, but the true z is unknown and the costs are lopsided: keeping a noisy ẑ > 1 costs little (S83: ≤ 0.2 points of the floor), while clipping a true z > 1 can cost a lot (+30% in Finding 36's two-cohort example), so it is kept; a true z > 1 needs correlation and a quiet region beside noisier correlated ones)`);
-    if (flags.zNeg) warnings.push(`z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (Finding 17: past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`);
+    if (flags.zOver1) warnings.push(`z > 1 for ${z.filter((x) => x > 1).length} region(s): the rate moves past the region's own mean, away from μ̂ (thesis eq. (34) would clip it, but the true z is unknown and the costs are lopsided: keeping a noisy ẑ > 1 costs little (≤ 0.2 points of the floor in simulation), while clipping a true z > 1 can cost a lot (+30% in a two-cohort example), so it is kept; a true z > 1 needs correlation and a quiet region beside noisier correlated ones)`);
+    if (flags.zNeg) warnings.push(`z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`);
     if (flags.bNeg) warnings.push(`negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise`);
     if (flags.thetaLow) warnings.push(dist ? `K̂ was not positive definite at the fitted ρ̂ = ${rhoFit}; taper lowered to ρ = ${rhoT}` : `K̂ was not positive definite at θ̂ = ${thetaFit}; damping lowered to θ = ${theta}`);
     if (flags.offBalance) warnings.push(`off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume`);
@@ -1596,7 +1596,7 @@
       tauNeg: 'τ̂² ≤ 0, set to 0 (eq. (40)): no credibility, every region gets the portfolio level μ̂',
       zOver1: `z > 1 for ${z.filter((x) => x > 1).length} region(s): the rate moves past the region's own mean, away from μ̂` +
         (expected.zOver1 ? '; the best z of a large region is close to 1 here, so the estimate can land above 1 (capping it at 1 changes nothing measurable)' : ''),
-      zNeg: `z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (Finding 17: past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`,
+      zNeg: `z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`,
       bNeg: `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
         (expected.bNeg ? '; the best weights for the true K have negative entries too' : ''),
       offBalance: `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
@@ -1610,9 +1610,9 @@
       { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'σ̂ⱼ²', formula: F.vcSigma, values: p.own, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self', note: `pooled σ̂² = ${p.pooled.toPrecision(4)}` },
       ...(pooled ? [
-        { name: 'σ̃ⱼ²', formula: F.vcPooled, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'one noise variance for all regions: a region with high draws does not get less weight for its high σ̂ⱼ² (Finding 35)' },
+        { name: 'σ̃ⱼ²', formula: F.vcPooled, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'one noise variance for all regions: a region with high draws does not get less weight for its high σ̂ⱼ²' },
       ] : [
-      { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ², and ζⱼ ≤ (T − 1)/(T + 1) for any data (S89, S92, Finding 51)`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
+      { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ², and ζⱼ ≤ (T − 1)/(T + 1) for any data`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
       { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
       ]),
       { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
@@ -1795,7 +1795,7 @@
     const note = `typical error for the portfolio level on K̂: ${tgt.name} ${rt(mc + cost)}, the fit's own ${rt(mc)} of the tariff, so ${on ? `balanced (the ${tgt.name} is the better estimate)` : 'left unbalanced (its own level is the better estimate)'}; `
       + (cf ? '' : 'no cross-fitted level (fewer than 3 years); ')
       + `bias readout: the unbalanced rates sit ${(100 * Math.abs(D)).toFixed(2)}% ${D > 0 ? 'below' : 'above'} the ${tgt.name}, ± ${(200 * seD).toFixed(2)}% (2 SE), `
-      + `an estimate of the raw portfolio's ${D > 0 ? 'under' : 'over'}-pricing${on ? ' (removed by the shift)' : ' (kept: removing it would add more error than it saves)'}. Studies S76, S84: regret at most 6.9 points of the floor against 205.6 for always balancing (7.9 against 112.9 with volumes varying by year)`;
+      + `an estimate of the raw portfolio's ${D > 0 ? 'under' : 'over'}-pricing${on ? ' (removed by the shift)' : ' (kept: removing it would add more error than it saves)'}. In simulation: regret at most 6.9 points of the floor against 205.6 for always balancing (7.9 against 112.9 with volumes varying by year)`;
     const base = on ? balanceFit(f, data, tgt.opts) : Object.assign({}, f);
     const step = Object.assign({}, BALANCE_AUTO_STEP, { values: [rel, D], note: note + '. ' + BALANCE_AUTO_STEP.note });
     const steps = (on ? base.steps.slice(0, -1) : (f.steps || [])).concat([step]);
@@ -1876,7 +1876,7 @@
     vcGP: { name: 'Correlated BS, variances chosen by gain against price', short: 'corrBS g/p', fit: (data) => fitVCGP(data), ready: true },
     corr: { name: 'Thesis model with correlation (full K̂, damped)', short: 'corr', fit: (data) => fitCorr(data), ready: true },
     corrT: { name: 'Thesis model with correlation, distance taper ρ̂^|i−j| (ordered regions)', short: 'corr taper', fit: (data) => fitCorr(data, { taper: 'distance' }), ready: true },
-    corrC: { name: 'One common covariance — not recommended (unequal volumes)', short: 'common', fit: (data) => fitCorr(data, { common: true }), ready: true, notRecommended: 'Finding 56 (S4): with a volume ratio above 1/ρ² the common covariance exceeds the largest region’s noise variance and its z can explode; a ratio up to 1/ρ is safe' },
+    corrC: { name: 'One common covariance — not recommended (unequal volumes)', short: 'common', fit: (data) => fitCorr(data, { common: true }), ready: true, notRecommended: 'with a volume ratio above 1/ρ² the common covariance exceeds the largest region’s noise variance and its z can explode; a ratio up to 1/ρ is safe' },
     own: { name: 'Own mean only (z = 1)', short: 'own', fit: fitOwn, ready: true, balanced: true },
     pool: { name: 'One tariff for all (z = 0)', short: 'pool', fit: fitPool, ready: true, balanced: true },
     grp: { name: 'BLUP with group levels, groups or none chosen on held-out years', short: 'BLUP groups', fit: (data) => fitGroups(data), ready: true },
@@ -1932,9 +1932,9 @@
       steps: [
         { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
         { name: 'σ̂ⱼ²', formula: F.vcSigma, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1 (S88, S89, S92)' },
+        { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1' },
         { name: 'σ̃ⱼ²', formula: F.vcTilde, badge: 'not proved yet', gap: 'G1', rule: 'ζⱼ = 0 when β² = 0' },
-        { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ² (Finding 48); K̂’s off-diagonal does not see that level' },
+        { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ²; K̂’s off-diagonal does not see that level' },
         { name: 'τ̂²', formula: F.vcTau, badge: 'not proved yet', gap: 'G1', rule: `Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j; ${TAU_ZERO}` },
         { name: 'K̂', formula: F.vcK, badge: 'proved', lean: 'Credibility.Model.K_posDef', note: 'positive definite for any ρ̂ in [0, 1): no damping needed' },
         { name: 'b', formula: F.gls, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
@@ -1979,24 +1979,24 @@
   const BLUP_TAIL = RECIPES.blup.tail;
   delete RECIPES.blup.tail;
   RECIPES.blupPool = {
-    intro: 'The plug-in BLUP with one pooled noise variance σ̂² for all regions instead of corrBS’s credibility-weighted σ̃ⱼ². Under skewed claims the region-specific variances make the premium too low on average (Finding 35); the pooled one does not.',
+    intro: 'The plug-in BLUP with one pooled noise variance σ̂² for all regions instead of corrBS’s credibility-weighted σ̃ⱼ². Under skewed claims the region-specific variances make the premium too low on average; the pooled one does not.',
     steps: RECIPES.blup.steps.filter((s) => s.name !== 'Wⱼ, β²').map((s) => (s.name === 'σ̃ⱼ²'
       ? { name: 'σ̃ⱼ²', formula: F.vcPooled, badge: 'not proved yet', gap: 'G1', note: 'one noise variance: no region gets less weight for its own high σ̂ⱼ²' } : s)),
   };
   /** The balance step the switch appends (any model not already balanced). */
-  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world (Finding 35); with skewed claims the unbalanced rates are too low on average. The best balanced correction by a common term when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal); under strong correlation it costs accuracy' };
+  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world; with skewed claims the unbalanced rates are too low on average. The best balanced correction by a common term when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal); under strong correlation it costs accuracy' };
 
-  const BALANCE_AUTO_STEP = { name: 'balance (auto)', formula: F.balanceAuto, badge: 'proved', lean: 'Credibility.balance_cost_cellLin', note: 'a common shift trades the fit\'s portfolio level for the target\'s: it changes the exposure-weighted MSE by exactly E(T − μ̄)² − E(r̄ − μ̄)², any distribution (BalanceCost.integral_sum_sq_shift); for fixed weights in closed form on the yearly cells, any volumes (balance_cost_cellLin), applied on the fitted K̂ (plug-in, first order, the bias of the raw fit not counted). With unequal noise variances the cross-fitted level is usually the worse estimate (Finding 46)' };
+  const BALANCE_AUTO_STEP = { name: 'balance (auto)', formula: F.balanceAuto, badge: 'proved', lean: 'Credibility.balance_cost_cellLin', note: 'a common shift trades the fit\'s portfolio level for the target\'s: it changes the exposure-weighted MSE by exactly E(T − μ̄)² − E(r̄ − μ̄)², any distribution (BalanceCost.integral_sum_sq_shift); for fixed weights in closed form on the yearly cells, any volumes (balance_cost_cellLin), applied on the fitted K̂ (plug-in, first order, the bias of the raw fit not counted). With unequal noise variances the cross-fitted level is usually the worse estimate' };
 
   /** The cross-fitted balance step (the switch's target since 2026-11-27). */
-  const BALANCE_CF_STEP = { name: 'balance', formula: F.balanceCf, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_crossFit_sub_eq_zero', note: 'one common shift to the cross-fitted portfolio level: each year priced with weights fitted without it, so its noise cannot steer its own weight (Finding 35). With year shares common to the regions the level\'s bias is only the levels\' channel, any distribution (Core.Estimates.integral_crossFit_sub), 0 when the weights are uncorrelated with the levels (ρ̂, σ̂² from residuals); τ̂² from the means keeps a small part. Studies S63: unbiased in ten worlds, at most 1 MSE point dearer than exposure balance without correlation and 2–46 points cheaper under ρ = 0.6. Not balanced on exposures; plug-in MSE first order (year weights averaged)' };
+  const BALANCE_CF_STEP = { name: 'balance', formula: F.balanceCf, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_crossFit_sub_eq_zero', note: 'one common shift to the cross-fitted portfolio level: each year priced with weights fitted without it, so its noise cannot steer its own weight. With year shares common to the regions the level\'s bias is only the levels\' channel, any distribution (Core.Estimates.integral_crossFit_sub), 0 when the weights are uncorrelated with the levels (ρ̂, σ̂² from residuals); τ̂² from the means keeps a small part. In simulation: unbiased in ten worlds, at most 1 MSE point dearer than exposure balance without correlation and 2–46 points cheaper under ρ = 0.6. Not balanced on exposures; plug-in MSE first order (year weights averaged)' };
 
   {
     const shared = RECIPES.vc.steps.filter((x) => ['cohort means', 'σ̂ⱼ²', 'Wⱼ, β²', 'σ̃ⱼ²', 'ρ̂'].includes(x.name));
     const none = RECIPES.blup.steps.filter((x) => ['τ̂²', 'K̂'].includes(x.name)).concat(BLUP_TAIL.filter((x) => x.name !== 'premium')).map((x) => Object.assign({}, x, { branch: 'none' }));
     const g = (name, formula, lean, note) => Object.assign({ name, formula, badge: 'proved', lean, branch: 'groups' }, note ? { note } : {});
     RECIPES.grp = {
-      intro: 'Regions in groups (countries) share a level. The variance is split into the shared part φτ² and the regional part λ = (1 − φ)τ², from pairs of regions within and across groups, and every region is priced by the BLUP with that level table; whether groups pay is decided on held-out years (lowest regret of the rules tried, at most 4 points of the floor, though one portfolio’s score is noisy). Nothing to tune (studies S69, S77).',
+      intro: 'Regions in groups (countries) share a level. The variance is split into the shared part φτ² and the regional part λ = (1 − φ)τ², from pairs of regions within and across groups, and every region is priced by the BLUP with that level table; whether groups pay is decided on held-out years (lowest regret of the rules tried, at most 4 points of the floor, though one portfolio’s score is noisy). Nothing to tune.',
       branches: { groups: 'the held-out score is smaller with groups', none: 'the held-out score is not smaller with groups' },
       steps: shared.concat([
         g('pairs P̂ᵢⱼ', F.grpPairs, 'Credibility.Model.pairHat_unbiasedG', 'the noise estimates of eq. (39), unbiased for any correlation; Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j (corrBS’s noise table) builds V̂ and K̂'),
@@ -2072,7 +2072,7 @@
   };
 
   RECIPES.blupA = {
-    intro: 'The plug-in BLUP on a table chosen by the data: tapered by ρ̂^|i−j| when the estimated correlation falls with distance (BLUP taper), else corrBS’s one-ρ̂ K̂ (BLUP). The choice compares the two tables’ plug-in losses, no tuning (studies S46–S47: never more than 4 points worse than BLUP, keeps part of the taper’s gain).',
+    intro: 'The plug-in BLUP on a table chosen by the data: tapered by ρ̂^|i−j| when the estimated correlation falls with distance (BLUP taper), else corrBS’s one-ρ̂ K̂ (BLUP). The choice compares the two tables’ plug-in losses, no tuning (in simulation: never more than 4 points worse than BLUP, keeps part of the taper’s gain).',
     branches: { taper: 'the correlation falls with distance', corrBS: 'no clear fall with distance' },
     steps: [RECIPES.blupT.steps[0],
       { name: 'taper signal', formula: F.taperSignal, badge: 'not proved yet', gap: 'G2', note: 'r̄_d: the average estimated correlation (thesis Σ̂) of the pairs at distance d, n_d of them, r̄ over all pairs' }]
@@ -2084,10 +2084,10 @@
     const upto = RECIPES.vc.steps.findIndex((x) => x.name === 'K̂') + 1;
     const pooledRedo = RECIPES.blupPool.steps.filter((x) => ['σ̃ⱼ²', 'ρ̂', 'τ̂²', 'K̂'].includes(x.name)).map((x) => Object.assign({}, x, { name: `${x.name} (pooled)`, branch: 'pooled' }));
     RECIPES.vcGP = {
-      intro: 'Correlated Bühlmann–Straub, with the variance step decided by the data: region variances σ̃ⱼ² when their exact gain on K̂ exceeds their first-order price, else one pooled σ̂² (studies S56–S57: regret at most 3 points against the better of the two, 1.2 points better than corrBS on average). Nothing to tune.',
+      intro: 'Correlated Bühlmann–Straub, with the variance step decided by the data: region variances σ̃ⱼ² when their exact gain on K̂ exceeds their first-order price, else one pooled σ̂² (in simulation: regret at most 3 points against the better of the two, 1.2 points better than corrBS on average). Nothing to tune.',
       branches: { pooled: 'the gain of region variances is below their price' },
       steps: RECIPES.vc.steps.slice(0, upto).concat(
-        [{ name: 'variances: gain against price', formula: F.gainPrice, badge: 'not proved yet', gap: 'G1', note: 'the gain is exact for the fitted K̂ (CoreMoments.mse_blend_eq_blup_add); the price is a first-order law, studies S56 (holds for ẑ ≥ 0.6), proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced)' }],
+        [{ name: 'variances: gain against price', formula: F.gainPrice, badge: 'not proved yet', gap: 'G1', note: 'the gain is exact for the fitted K̂ (CoreMoments.mse_blend_eq_blup_add); the price is a first-order law (holds for ẑ ≥ 0.6), proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced)' }],
         pooledRedo,
         RECIPES.vc.steps.filter((x) => ['b', 'z', 'rates'].includes(x.name)),
         [premiumStep(`K̂ from the chosen branch; ${BLEND_MSE}`)]),

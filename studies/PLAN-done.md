@@ -763,3 +763,6 @@ what was built, studied and proved. Order as they stood in the plan.
   chart (`floorBars`) for the Accuracy panels of Table, Layers and Trend lines.
 - [x] (2026-11-30) App restructure, step 3: the static "More" text cut to two or three plain lines with a pointer
   to the paper or handbook section by name; no S- or Finding numbers in the page's own markup.
+- [x] (2026-11-30) App restructure, step 3b: no S- or Finding numbers or script paths left in any text the app shows
+  (page script, step notes, recipes, warnings; code comments keep them). The long readouts (noise shape, the
+  oracle split, bias) stay word for word behind "More".

@@ -721,13 +721,13 @@
   /** Data-side checks named after the Lean results (warnings before solving). */
   function diagnose(data, phi) {
     const { J, Y, w } = data, out = [];
-    if (Y < 2) out.push({ code: 'oneYear', text: 'One year of data: under a cohort season no second moment is estimable (Finding 28).', lean: 'Factor.unbiasedMean_cohortSeason_eq_zero' });
+    if (Y < 2) out.push({ code: 'oneYear', text: 'One year of data: under a cohort season no second moment is estimable.', lean: 'Factor.unbiasedMean_cohortSeason_eq_zero' });
     if (Y === 2) for (let j = 0; j < J; j++) {
       const h = Array.from({ length: 12 }, (_, m) => 1 / w[j][m] + 1 / w[j][m + 12]);
       const spread = Math.max(...h) - Math.min(...h);
-      if (spread <= 1e-9 * Math.max(...h)) out.push({ code: 'flatVolume', cohort: j, text: `Cohort ${j + 1}: 1/w in year 1 + 1/w in year 2 is the same in every month, so s² trades against C (Finding 29). Report C + s²h/2 for this cohort.`, lean: 'Factor.minque_cohortSeason_det_eq_zero_of_volume' });
+      if (spread <= 1e-9 * Math.max(...h)) out.push({ code: 'flatVolume', cohort: j, text: `Cohort ${j + 1}: 1/w in year 1 + 1/w in year 2 is the same in every month, so s² trades against C. Report C + s²h/2 for this cohort.`, lean: 'Factor.minque_cohortSeason_det_eq_zero_of_volume' });
     }
-    if (phi < 0.05 || phi > 0.95) out.push({ code: 'phiEdge', text: `φ̂ = ${phi.toFixed(2)} is near 0 or 1: the factor repeats with the calendar or is white noise, and is not separated from the season or the shock (Finding 28).`, lean: 'Factor.hendersonMat_cohortSeason_det_eq_zero_of_shape' });
+    if (phi < 0.05 || phi > 0.95) out.push({ code: 'phiEdge', text: `φ̂ = ${phi.toFixed(2)} is near 0 or 1: the factor repeats with the calendar or is white noise, and is not separated from the season or the shock.`, lean: 'Factor.hendersonMat_cohortSeason_det_eq_zero_of_shape' });
     return out;
   }
 
