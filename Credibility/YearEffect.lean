@@ -66,7 +66,7 @@ theorem removed_offDiag_weighted (a : J → ℝ) (ha : ∑ j, a j = 1) (S : Matr
         a p.1 * a p.2 * (removeMap a * S * (removeMap a)ᵀ) p.1 p.2
       = -∑ j, a j ^ 2 * (removeMap a * S * (removeMap a)ᵀ) j j := by
   set M := removeMap a * S * (removeMap a)ᵀ
-  refine (sum_offDiag_eq (univ : Finset J) (fun i j => a i * a j * M i j)).trans ?_
+  refine (Finset.sum_offDiag_eq (univ : Finset J) (fun i j => a i * a j * M i j)).trans ?_
   rw [sum_sum_eq_dotProduct, removed_cov_weighted a ha]
   simp [sq]
 
@@ -101,7 +101,7 @@ theorem removed_offDiag_mean (hJ : 2 ≤ Fintype.card J) (S : Matrix J J ℝ) :
   have hsum : ∑ p ∈ (univ : Finset J).offDiag, (centering J * S * centering J) p.1 p.2
       = -∑ j, (centering J * S * centering J) j j := by
     set M := centering J * S * centering J
-    refine (sum_offDiag_eq (univ : Finset J) (fun i j => M i j)).trans ?_
+    refine (Finset.sum_offDiag_eq (univ : Finset J) (fun i j => M i j)).trans ?_
     have := sum_sum_eq_dotProduct (fun _ => (1 : ℝ)) M
     simp only [one_mul] at this
     rw [this, h]; ring
@@ -171,7 +171,7 @@ theorem pair_offDiag_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : 
     (hX : ∀ t, ∑ j, v j * X (j, t) = c) :
     ∑ p ∈ (univ : Finset J).offDiag, √(v p.1 * v p.2) * Model.qHat w X p.1 p.2
       = -∑ j, v j * Model.qHat w X j j := by
-  refine (sum_offDiag_eq univ (fun i j => √(v i * v j) * Model.qHat w X i j)).trans ?_
+  refine (Finset.sum_offDiag_eq univ (fun i j => √(v i * v j) * Model.qHat w X i j)).trans ?_
   rw [pair_sum_removed w hv hu hw X hX, zero_sub]
   congr 1
   exact Finset.sum_congr rfl fun j _ => by rw [Real.sqrt_mul_self (hv j).le]
@@ -236,7 +236,7 @@ theorem rhoPooled_removed_le (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.car
     linarith
   have hB : ∑ p ∈ (univ : Finset J).offDiag, s p.1 * s p.2
       = (∑ j, s j) ^ 2 - ∑ j, s j ^ 2 := by
-    refine (sum_offDiag_eq univ (fun i j => s i * s j)).trans ?_
+    refine (Finset.sum_offDiag_eq univ (fun i j => s i * s j)).trans ?_
     rw [sq, Finset.sum_mul_sum]; simp [sq]
   have hBpos : 0 < ∑ p ∈ (univ : Finset J).offDiag, s p.1 * s p.2 := by
     have hne : (univ : Finset J).offDiag.Nonempty := by

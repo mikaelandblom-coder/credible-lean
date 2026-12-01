@@ -367,7 +367,7 @@ theorem tauHatBS_unbiased_corr (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.c
   -- `Σᵢ≠ₖ wᵢwₖ = w**² - Σ wᵢ² = w** D`.
   have hden : ∑ p ∈ (univ : Finset J).offDiag, wtot w p.1 * wtot w p.2
       = wall w * (wall w - ∑ i, wtot w i ^ 2 / wall w) := by
-    rw [sum_offDiag_eq univ fun a b => wtot w a * wtot w b, ← sum_mul_sum, ← sum_div, mul_sub,
+    rw [Finset.sum_offDiag_eq univ fun a b => wtot w a * wtot w b, ← sum_mul_sum, ← sum_div, mul_sub,
       mul_div_cancel₀ _ hWall.ne']
     simp [wall, sq]
   -- `Σⱼ wⱼ cⱼ = Σⱼ wⱼCⱼⱼ - (N + Σⱼ wⱼ²Cⱼⱼ)/w**`.
@@ -381,7 +381,7 @@ theorem tauHatBS_unbiased_corr (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.c
     exact sum_congr rfl fun j _ => sum_congr rfl fun i _ => by ring
   have h2 : ∑ j, ∑ i, wtot w i * wtot w j * (M.σ2 i j * M.ρ i j)
       = N + ∑ j, wtot w j * wtot w j * (M.σ2 j j * M.ρ j j) := by
-    rw [sum_comm, hN, sum_offDiag_eq univ fun a b => wtot w a * wtot w b * (M.σ2 a b * M.ρ a b)]
+    rw [sum_comm, hN, Finset.sum_offDiag_eq univ fun a b => wtot w a * wtot w b * (M.σ2 a b * M.ρ a b)]
     ring
   have h3 : ∑ j, wtot w j * (M.σ2 j j * M.ρ j j) = (Fintype.card J : ℝ) * s ^ 2 := by
     simp only [hdiag]

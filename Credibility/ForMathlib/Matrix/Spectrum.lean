@@ -10,6 +10,8 @@ Mathlib: nothing here mentions credibility.
   lower bound `m‖x‖² ≤ xᵀAx` when every eigenvalue is at least `m`.
 * `Matrix.PosSemidef.exists_eq_transpose_mul_self`: a positive semidefinite real
   matrix is `BᵀB`.
+* `Matrix.PosDef.exists_posSemidef_sub_smul_one`: a positive definite matrix
+  dominates a positive multiple of the identity.
 -/
 
 open Finset Matrix
@@ -53,3 +55,19 @@ theorem Matrix.PosSemidef.exists_eq_transpose_mul_self {n : Type*} [Fintype n] [
   rw [he, ← Matrix.mul_assoc]
   convert h using 2
   rw [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial]
+
+/-- A positive definite matrix dominates a positive multiple of the identity:
+`A - c • 1 ⪰ 0` for some `c > 0` (the least eigenvalue). -/
+theorem Matrix.PosDef.exists_posSemidef_sub_smul_one {n : Type*} [Fintype n] [DecidableEq n]
+    {A : Matrix n n ℝ} (hA : A.PosDef) : ∃ c : ℝ, 0 < c ∧ (A - c • (1 : Matrix n n ℝ)).PosSemidef := by
+  cases isEmpty_or_nonempty n
+  · exact ⟨1, one_pos, by rw [Subsingleton.elim (A - (1 : ℝ) • (1 : Matrix n n ℝ)) 0]; exact PosSemidef.zero⟩
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image Finset.univ hA.1.eigenvalues Finset.univ_nonempty
+  refine ⟨hA.1.eigenvalues i₀, hA.eigenvalues_pos i₀, ?_⟩
+  rw [posSemidef_iff_isHermitian_and_spectrum_nonneg]
+  refine ⟨hA.1.sub (isHermitian_one.smul (IsSelfAdjoint.all _)), fun x hx => ?_⟩
+  rw [← Algebra.algebraMap_eq_smul_one, ← spectrum.sub_singleton_eq] at hx
+  obtain ⟨y, hy, z, rfl, rfl⟩ := hx
+  rw [hA.1.spectrum_real_eq_range_eigenvalues] at hy
+  obtain ⟨i, rfl⟩ := hy
+  exact sub_nonneg.mpr (hi₀ i (Finset.mem_univ i))

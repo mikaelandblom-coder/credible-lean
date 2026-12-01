@@ -1,4 +1,6 @@
 import Mathlib
+import Credibility.ForMathlib.Matrix.Spectrum
+import Credibility.ForMathlib.BigOperators.Pairs
 
 /-!
 # Tapering a positive semidefinite matrix
@@ -26,35 +28,7 @@ Not in the thesis.
 
 open Matrix
 
-/-- A positive definite matrix dominates a positive multiple of the identity:
-`A - c • 1 ⪰ 0` for some `c > 0` (the least eigenvalue). -/
-theorem Matrix.PosDef.exists_posSemidef_sub_smul_one {n : Type*} [Fintype n] [DecidableEq n]
-    {A : Matrix n n ℝ} (hA : A.PosDef) : ∃ c : ℝ, 0 < c ∧ (A - c • (1 : Matrix n n ℝ)).PosSemidef := by
-  cases isEmpty_or_nonempty n
-  · exact ⟨1, one_pos, by rw [Subsingleton.elim (A - (1 : ℝ) • (1 : Matrix n n ℝ)) 0]; exact PosSemidef.zero⟩
-  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image Finset.univ hA.1.eigenvalues Finset.univ_nonempty
-  refine ⟨hA.1.eigenvalues i₀, hA.eigenvalues_pos i₀, ?_⟩
-  rw [posSemidef_iff_isHermitian_and_spectrum_nonneg]
-  refine ⟨hA.1.sub (isHermitian_one.smul (IsSelfAdjoint.all _)), fun x hx => ?_⟩
-  rw [← Algebra.algebraMap_eq_smul_one, ← spectrum.sub_singleton_eq] at hx
-  obtain ⟨y, hy, z, rfl, rfl⟩ := hx
-  rw [hA.1.spectrum_real_eq_range_eigenvalues] at hy
-  obtain ⟨i, rfl⟩ := hy
-  exact sub_nonneg.mpr (hi₀ i (Finset.mem_univ i))
-
 namespace Credibility
-
-/-- A sum over the ordered pairs of distinct elements: all pairs minus the diagonal. -/
-lemma sum_offDiag_eq {ι : Type*} [DecidableEq ι] (s : Finset ι) (f : ι → ι → ℝ) :
-    ∑ p ∈ s.offDiag, f p.1 p.2 = ∑ a ∈ s, ∑ b ∈ s, f a b - ∑ a ∈ s, f a a := by
-  have h : ∀ a b, (if a ≠ b then f a b else 0) = f a b - if a = b then f a b else 0 := by
-    intro a b; split_ifs <;> simp_all
-  have hs : s.offDiag = (s ×ˢ s).filter fun p => p.1 ≠ p.2 := by
-    ext p; simp [Finset.mem_offDiag, and_assoc]
-  rw [hs, Finset.sum_filter, Finset.sum_product]
-  simp only [h, Finset.sum_sub_distrib, Finset.sum_ite_eq]
-  congr 1
-  exact Finset.sum_congr rfl fun a ha => by simp [ha]
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 

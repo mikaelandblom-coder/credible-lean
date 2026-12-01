@@ -44,7 +44,7 @@ theorem sum_mul_sq_sub_noise_eq_pairs {ι : Type*} [DecidableEq ι] (s : Finset 
         - ∑ k ∈ s, u k / (∑ l ∈ s, u l) * (1 - u k / ∑ l ∈ s, u l) * v k
       = ∑ p ∈ s.offDiag, u p.1 * u p.2 / (2 * (∑ l ∈ s, u l) ^ 2)
           * ((x p.1 - x p.2) ^ 2 - v p.1 - v p.2) := by
-  rw [sum_offDiag_eq s fun a b => u a * u b / (2 * (∑ l ∈ s, u l) ^ 2)
+  rw [Finset.sum_offDiag_eq s fun a b => u a * u b / (2 * (∑ l ∈ s, u l) ^ 2)
     * ((x a - x b) ^ 2 - v a - v b)]
   set U := ∑ l ∈ s, u l
   have e1 : ∀ k, u k / U * (x k - ∑ l ∈ s, u l / U * x l) ^ 2
@@ -272,7 +272,7 @@ omit [Fintype J] [DecidableEq T] hw hσ in
 lemma sum_offDiag_wtot (S : Finset J) (hU : ∑ l ∈ S, wtot w l ≠ 0) :
     ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
       = 1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2 := by
-  rw [sum_offDiag_eq S fun a b => wtot w a * wtot w b / (∑ l ∈ S, wtot w l) ^ 2]
+  rw [Finset.sum_offDiag_eq S fun a b => wtot w a * wtot w b / (∑ l ∈ S, wtot w l) ^ 2]
   simp only [← Finset.sum_div, ← Finset.mul_sum, ← Finset.sum_mul, div_pow]
   field_simp
 
@@ -353,7 +353,7 @@ lemma sum_offDiag_wtot_ne {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J)
     ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
         * (if grp p.1 = grp p.2 then 0 else 1)
       = 1 - ∑ g, (grpVolume w S grp g / ∑ l ∈ S, wtot w l) ^ 2 := by
-  rw [sum_offDiag_eq S fun a b => wtot w a * wtot w b / (∑ l ∈ S, wtot w l) ^ 2
+  rw [Finset.sum_offDiag_eq S fun a b => wtot w a * wtot w b / (∑ l ∈ S, wtot w l) ^ 2
     * (if grp a = grp b then 0 else 1)]
   simp only [div_pow, ← Finset.sum_div, sum_grpVolume_sq, ite_true, mul_zero,
     Finset.sum_const_zero, sub_zero]
