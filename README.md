@@ -132,6 +132,38 @@ paper, tests the app, and deploys all five documents above to GitHub Pages on ev
 `setup-script.sh` is a reference copy of that setup script. [`CLAUDE.md`](CLAUDE.md)
 has the working rules.
 
+## Using it as a library
+
+Add the package to your `lakefile.toml`, pinned to a release:
+
+    [[require]]
+    name = "credibility"
+    git = "https://github.com/mikaelandblom-coder/credible-lean"
+    rev = "v3.0.0"
+
+A Lake project has one Mathlib. Ours is pinned in `lake-manifest.json`
+(Lean `lean-toolchain`); use the same Mathlib commit and toolchain, or expect
+to fix breakage after a Mathlib bump. Then `lake exe cache get && lake build`.
+
+The general results need only a positive definite covariance matrix and are
+not specific to insurance (they hold for any finite set of correlated
+estimates, e.g. small-area estimation):
+
+    import Credibility
+
+    open Credibility
+    #check @glsWeight_optimal          -- GLS weights minimise bᵀKb subject to Σ b = 1
+    #check @BlendMoments.bestZ_optimal -- the best credibility factor of a blend
+    #check @Core.bestZ_eq              -- that factor from K, τ² and v (thesis eq. 26)
+    #check @Core.blup_optimal          -- BLUP of a general target with fixed effects
+
+Each file's module docstring says what it proves; the
+[blueprint](https://mikaelandblom-coder.github.io/credible-lean/) links each
+statement to its source line. Second moments are given numbers in the core;
+the moment files (`*Moments.lean`) prove they are the covariances of any
+random variables with those moments. Files ending in `Normal` assume normal
+noise; nothing else depends on them.
+
 ## Citing
 
 Please cite the paper, *Credibility from second moments: a guide*
