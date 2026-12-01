@@ -34,7 +34,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from progress import SRC, scan  # noqa: E402
+from progress import lean_files, scan  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "blueprint" / "src" / "content.tex"
@@ -75,7 +75,7 @@ def blueprint():
 def uses_edges():
     """(proved \\lean names, [(used label, its \\lean names)]) per proved statement."""
     text = read_content()
-    done = {r["name"] for f in SRC.glob("*.lean") for r in scan(f)[1] if r["done"]}
+    done = {r["name"] for f in lean_files() for r in scan(f)[1] if r["done"]}
     labels, entries = {}, []
     for m in ENV.finditer(text):
         body = m.group(2)
@@ -153,7 +153,7 @@ def main() -> int:
             print(f"island ({len(c)}): " + ", ".join(f"{v} (line {line[v]})" for v in c))
         return 1 if len(comps) > 1 else 0
     bp, errors = blueprint()
-    for f in sorted(SRC.glob("*.lean")):
+    for f in lean_files():
         for r in scan(f)[1]:
             if r["name"] not in bp:
                 errors.append(f"{r['name']}: not in the blueprint")

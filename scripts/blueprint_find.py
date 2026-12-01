@@ -24,7 +24,7 @@ DECL = re.compile(
 def declarations():
     """Fully qualified name -> 'path#Lline', tracking `namespace`/`end`."""
     out = {}
-    for f in sorted((ROOT / "Credibility").glob("*.lean")):
+    for f in sorted((ROOT / "Credibility").rglob("*.lean")):
         ns = []
         for i, line in enumerate(f.read_text().splitlines(), 1):
             if m := re.match(r"namespace\s+(\S+)", line):

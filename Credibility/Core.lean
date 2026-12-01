@@ -3,6 +3,7 @@ import Credibility.Blend
 import Credibility.Weights
 import Credibility.OffDiagonal
 import Credibility.Blup
+import Credibility.ForMathlib.Matrix.Spectrum
 
 /-!
 # The credibility factor at the level of `K` (thesis §2.5, eqs. (24)–(26))
@@ -14,30 +15,6 @@ its case `Tⱼ = T`) build their own `K` and take these results as corollaries.
 -/
 
 open Finset Matrix
-
-/-- Rayleigh-quotient bound for a real symmetric matrix: if every eigenvalue is at
-least `m`, then `m‖x‖² ≤ xᵀAx`. With `A = U diag(λ) Uᵀ` and `y = Uᵀx`,
-`xᵀAx = Σ λᵢ yᵢ²` and `‖y‖ = ‖x‖`. -/
-theorem Matrix.IsHermitian.mul_dotProduct_le_dotProduct_mulVec {n : Type*} [Fintype n]
-    [DecidableEq n] {A : Matrix n n ℝ} (hA : A.IsHermitian) {m : ℝ}
-    (hm : ∀ i, m ≤ hA.eigenvalues i) (x : n → ℝ) : m * (x ⬝ᵥ x) ≤ x ⬝ᵥ (A *ᵥ x) := by
-  set U : Matrix n n ℝ := (hA.eigenvectorUnitary : Matrix n n ℝ)
-  have hA' : A = U * diagonal hA.eigenvalues * Uᵀ := by
-    conv_lhs => rw [hA.spectral_theorem]
-    simp [U, star_eq_conjTranspose]
-  have hUU : U * Uᵀ = 1 := by
-    have := Unitary.coe_mul_star_self hA.eigenvectorUnitary
-    simpa [U, star_eq_conjTranspose] using this
-  set y := Uᵀ *ᵥ x
-  have hq : x ⬝ᵥ (A *ᵥ x) = y ⬝ᵥ (diagonal hA.eigenvalues *ᵥ y) := by
-    conv_lhs => rw [hA']
-    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, ← mulVec_transpose]
-  have hn : x ⬝ᵥ x = y ⬝ᵥ y := by
-    rw [dotProduct_mulVec, ← mulVec_transpose, transpose_transpose, mulVec_mulVec, hUU,
-      one_mulVec]
-  rw [hq, hn]
-  simp only [dotProduct, mulVec_diagonal, mul_sum]
-  exact sum_le_sum fun i _ => by nlinarith [hm i, mul_self_nonneg (y i)]
 
 namespace Credibility
 namespace Core

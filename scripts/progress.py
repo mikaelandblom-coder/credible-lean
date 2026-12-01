@@ -23,6 +23,16 @@ SRC = ROOT / "Credibility"
 OUT = ROOT / "PROGRESS.md"
 
 # Suggested order from CLAUDE.md.
+def lean_files():
+    """All `.lean` files of the library, subfolders (`ForMathlib/`) included."""
+    return sorted(SRC.rglob("*.lean"))
+
+
+def mod(path):
+    """Module path below `Credibility/`, e.g. `Core` or `ForMathlib/Matrix/Spectrum`."""
+    return path.relative_to(SRC).with_suffix("").as_posix()
+
+
 ORDER = ["Blend", "Weights", "TwoCohorts", "Model", "BuhlmannStraub"]
 
 DECL = re.compile(
@@ -145,7 +155,7 @@ def duplicates(files):
     groups = {}
     for f in files:
         for r in scan(f)[1]:
-            groups.setdefault(r["name"].rsplit(".", 1)[-1], []).append(dict(r, file=f.stem))
+            groups.setdefault(r["name"].rsplit(".", 1)[-1], []).append(dict(r, file=mod(f)))
     out = []
     for leaf in sorted(groups):
         rows = groups[leaf]
@@ -277,7 +287,7 @@ def weight_section(w) -> list:
 
 
 def render() -> str:
-    files = sorted(SRC.glob("*.lean"), key=lambda p: (ORDER.index(p.stem) if p.stem in ORDER else 99, p.stem))
+    files = sorted(lean_files(), key=lambda p: (ORDER.index(mod(p)) if mod(p) in ORDER else 99, mod(p)))
     sections, total, done = [], 0, 0
     summary = ["| File | Proved | Total |", "|---|---|---|"]
     for f in files:
@@ -285,8 +295,8 @@ def render() -> str:
         n, k = len(rows), sum(r["done"] for r in rows)
         total, done = total + n, done + k
         mark = " ✅" if n and k == n else ""
-        summary.append(f"| `{f.stem}` | {k} | {n}{mark} |")
-        lines = [f"## `{f.stem}` — {title}", "", "| | Lean name | Eq. | Note |", "|---|---|---|---|"]
+        summary.append(f"| `{mod(f)}` | {k} | {n}{mark} |")
+        lines = [f"## `{mod(f)}` — {title}", "", "| | Lean name | Eq. | Note |", "|---|---|---|---|"]
         for r in rows:
             lines.append(f"| {'✅' if r['done'] else '⬜'} | `{r['name']}` | {r['eqs']} | {r['note']} |")
         sections.append("\n".join(lines))
@@ -308,12 +318,12 @@ def render() -> str:
 
 def proved():
     """Fully qualified names of the theorems counted as proved."""
-    return [r["name"] for f in sorted(SRC.glob("*.lean")) for r in scan(f)[1] if r["done"]]
+    return [r["name"] for f in lean_files() for r in scan(f)[1] if r["done"]]
 
 
 if __name__ == "__main__":
     if "--dupes" in sys.argv:
-        for leaf, rows, is_open in duplicates(sorted(SRC.glob("*.lean"))):
+        for leaf, rows, is_open in duplicates(lean_files()):
             if is_open:
                 print(leaf + ": " + ", ".join(r["name"] for r in rows))
         sys.exit(0)
