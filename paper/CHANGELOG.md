@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-01
+- §9 US crop insurance, rewritten like the other data sets: data and RMA's own rule, the thin set (small counties, five-year fits, S108), the level-share check that predicted every outcome, per-county variances again the gain, RMA's neighbour rule worst on small counties, and a "What the crop data show" summary. Corrected: short histories and small cohorts do not make the correlation pay (they were named as where it would).
 - §9 is now "Four public data sets": new subsection US crop insurance (RMA corn counties): correlated noise between neighbouring counties is real and local; the pooled ρ̂ after a year index is forced to about −1/(J − 1) (Finding 64); modelling the correlation does not pay held out, because the level error is a small share of a year's error (Finding 65).
 - "What the four agree on": a fitted correlation is mostly a time effect; the cross-cohort case is real (crop) but pays only with short histories or for totals.
 - "Which fit to use": a held-out score rewards a better level estimate only in proportion to the level error's share (Finding 65).

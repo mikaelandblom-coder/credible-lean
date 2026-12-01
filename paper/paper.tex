@@ -2826,38 +2826,71 @@ separately (Gisler; robust credibility), not tried here.
 
 \subsection{US crop insurance}
 
-The US Department of Agriculture's Risk Management Agency publishes its
-insurance results by county, crop and year. Corn, 2001--2024: 977 counties
-with liability every year, loss cost (indemnity per liability) as the rate,
-liability as the volume, each state's counties as one portfolio. These are the
-first data here whose cohorts share local shocks: weather hits neighbouring
-counties together (\study{106}, \study{107}).
+The US Department of Agriculture's Risk Management Agency (RMA) publishes its
+insurance results by county, crop and year (the \emph{Summary of Business},
+USDA Risk Management Agency 2026).
+Corn, 2001--2024, summed over plans and coverage levels: loss cost (indemnity
+per liability) as the rate, liability as the volume, each state's counties as
+one portfolio, distances between county centres. The main set is the 977
+counties with at least \$1M of liability every year (94\% of corn
+liability); a thin set adds 680 smaller ones. These are the first data here
+whose cohorts share local shocks: weather hits neighbouring counties
+together. RMA itself rates a county by Bühlmann's factor against the counties
+that border it (Coble et al.\ 2010), and Schnapp et al.\ (2000) proposed a
+spatial credibility with the same two kinds of dependence as below
+(\study{106}, \study{107}, \study{108}).
 \begin{itemize}
   \item \emph{Correlated noise between cohorts is real, and local.} After each
     state's year index is divided out, the noise of counties less than 50~km
     apart correlates $0.48$, falling to $0.09$ at 100--150~km and to 0 beyond
-    150~km, the same across a state border as within one.
+    150~km, the same across a state border as within one; no single year
+    carries it. The counties' levels correlate by distance too ($0.42$ below
+    50~km), which is what RMA's neighbour rule smooths.
   \item \emph{The pooled $\hat\rho$ cannot see it.} Over all pairs in a state
     the mean $\hat\rho$ is $-0.000$, held there by far pairs. Removing a year
     index estimated from the same cohorts forces the pooled $\hat\rho$ to about
     $-1/(J-1)$, whatever the true correlation (\finding{64}). Read correlation by
     distance or region, against a baseline with each cohort's years shuffled,
     never from one pooled number; the ``$\hat\rho \approx 0$ detrended'' of the
-    two previous data sets says only that there is no common correlation.
-  \item \emph{Modelling it does not pay next year.} A noise correlation that
-    decays with distance, fitted per pair (range about 50~km), ties
-    Bühlmann--Straub held out, and so does its best linear predictor; RMA's own
-    rule, blending a county with its bordering counties, is no better (and
-    worse when fitted on ten years). The reason holds in every world: a held-out
-    year's error is that year's noise plus the error in the estimated level, and
-    only the second depends on the fit. With 23 years the level error is about
-    3\% of a year's noise, so even the best use of the correlation can gain at
-    most about $0.5\%$ (\finding{65}).
+    earlier data sets says only that there is no common correlation.
+  \item \emph{A year effect is not a common correlation to fit.} On the raw
+    data, a fit with one common $\rho$ reads the year effect as correlated
+    noise ($\hat\rho$ up to $0.78$) and breaks down on short histories: with
+    five years its deviance is almost three times the pool's. Divide the year
+    index out first (\hb{res:trend}{69}).
+  \item \emph{Modelling the correlation does not pay next year.} A noise
+    correlation that decays with distance, fitted per pair (range about
+    50~km), ties Bühlmann--Straub held out, and so does its best linear
+    predictor, whether fitted on 23 years, the ten or the five before, on
+    large or on small counties. The reason holds in every world: a held-out
+    year's error is that year's noise plus the error in the estimated level,
+    and only the second depends on the fit (\finding{65}). Here the level
+    error is 0.3--14\% of the held-out error even for small counties on five
+    years (their noise grows as fast as their level error), so the best use of
+    the correlation can gain at most 1.7\%; this bound, computed before
+    fitting, called the outcome in every state.
+  \item \emph{What gains is again per-county variances, and RMA's rule loses.}
+    On small counties a per-county noise variance beats one pooled
+    $\hat\sigma^2$ by 1--5 points of the pool, as on workers' compensation.
+    RMA's neighbour rule does worst there (deviance 114 against 93): its
+    factor rests on the spread of about six neighbours' means, and its
+    complement shares the county's own weather (without RMA's loss cap,
+    which we did not apply).
 \end{itemize}
-Where it would pay: short histories or small cohorts, where the level error is
-a large share, and totals over neighbouring cohorts, where correlated noise
-adds up instead of averaging out. Poon and Lu (2015) fit the same model to Iowa
-counties; we have seen no held-out test of it.
+
+\paragraph{What the crop data show.}
+\begin{itemize}
+  \item \emph{Before fitting a richer noise covariance, compute the level
+    share} $M/(M+N)$ from a first fit: the level error against a year's
+    noise. If it is small, no model of the noise structure can pay on next
+    year's rates (\finding{65}).
+  \item \emph{Look for local correlation by distance, not in the pooled
+    $\hat\rho$} (\finding{64}).
+  \item \emph{Where it could still pay:} totals over neighbouring cohorts
+    (a reinsurance treaty, a fund's allocation), where correlated noise adds
+    up instead of averaging out; not tried here. Poon and Lu (2015) fit the
+    same model to Iowa counties; we have seen no held-out test of it.
+\end{itemize}
 
 \paragraph{What the four agree on.}
 \begin{itemize}
@@ -2869,10 +2902,10 @@ counties; we have seen no held-out test of it.
   \item \emph{The correlation that paid is within a cohort}: between the
     layers of the same claims on the property fund. Between cohorts, only the
     crop counties show correlated noise beyond a common time effect, and there
-    it does not move next year's rates enough to matter: with long histories
-    the level error is too small a share of a year's error (\finding{65}).
-    The thesis's cross-cohort case is real, but it pays where histories are
-    short or totals are priced.
+    it does not move next year's rates enough to matter: even with five years
+    and small counties the level error is too small a share of a year's error
+    (\finding{65}). The thesis's cross-cohort case is real; for rates it is
+    a correlation to check, not one to fit, and it may matter for totals.
   \item \emph{The gains come from where cohorts really differ}: per-cohort
     noise variances on workers' compensation, the low layer on the property
     fund. Pooling what does not differ (the upper layers, one $\hat\sigma^2$
@@ -2886,7 +2919,8 @@ counties; we have seen no held-out test of it.
 \watch
 \begin{itemize}
   \item \emph{Four data sets, three of them small or short:} five states, seven
-    years, five years; the crop data are long (24 years) but one crop. Leave-one-year-out is the only hold-out; the fund's
+    years, five years; the crop data are long (24 years) but one crop, and
+    without RMA's loss cap. The hold-outs are later years or one year left out; the fund's
     2011 year, used in the literature, is not in the public files. The
     bootstraps resample entities or classes, not years: their intervals are
     conditional on the years observed and say nothing about a different
@@ -2904,7 +2938,8 @@ counties; we have seen no held-out test of it.
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
 \file{studies/runs/lgpif-glm-shrink.js}, \file{studies/runs/lgpif-glm-years.js},
-\file{studies/runs/rma-corn.js}, \file{studies/runs/rma-corn-dist.js} ·
+\file{studies/runs/rma-prep.js}, \file{studies/runs/rma-corn.js},
+\file{studies/runs/rma-corn-dist.js}, \file{studies/runs/rma-corn-thin.js} ·
 \file{studies/literature.md} §10.}
 
 \section{Related work}\label{sec:related}
