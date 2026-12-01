@@ -176,7 +176,7 @@ theorem le_variance_heldOutDiff [IsProbabilityMeasure P] {w : J → ℝ} (hw : �
       ≤ ∑ j, ∑ k, v j * v k * P[fun ω => ε j ω * ε k ω]) :
     4 * c * (σ2 / ∑ j, w j) * P[dist2 w pA pB]
       ≤ Var[heldOutDiff w pA pB (fun j ω => lev j ω + ε j ω); P] := by
-  have h442 := Cumulants.holder442
+  have h442 := ENNReal.holderTriple_four_four_two
   set W := ∑ j, w j with hW
   -- independence of any function of the past from any function of the noise
   have key : ∀ (φ : (J → ℝ × ℝ × ℝ) → ℝ) (ψ : (J → ℝ) → ℝ), Measurable φ → Measurable ψ →

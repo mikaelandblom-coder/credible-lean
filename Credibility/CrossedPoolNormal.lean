@@ -75,7 +75,7 @@ theorem variance_sq_of_hasGaussianLaw {D : Ω → ℝ} (hD : HasGaussianLaw D P)
   have hm : AEMeasurable D P := hD.aemeasurable
   have h4 : MemLp D 4 P := hD.memLp (by simp)
   have hsq : MemLp (fun ω => D ω ^ 2) 2 P := by
-    have := Cumulants.holder442
+    have := ENNReal.holderTriple_four_four_two
     exact (h4.mul h4 (p := 4) (q := 4) (r := 2)).congr_norm (by fun_prop)
       (.of_forall fun ω => by simp [sq])
   have hV : P[fun ω => D ω ^ 2] = Var[D; P] := by

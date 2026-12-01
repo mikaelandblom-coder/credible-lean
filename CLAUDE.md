@@ -129,7 +129,7 @@ A map by topic; each file's module docstring has the details and Lean names.
 - Fitting: `FitStatistics`, `FitCrossTerm` (first-order cross term of the plug-in), `LineResiduals`, `LineResidualsMoments` (per-cohort line fits, corrected `Λ̂`), `YearEffect` (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction`, `ConeProjection` (valid PSD
   estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`
-  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
+  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/Integrable`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
   chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
 

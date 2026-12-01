@@ -1,4 +1,5 @@
 import Mathlib
+import Credibility.ForMathlib.Probability.Integrable
 
 /-!
 # Cumulant layer: variance of a quadratic estimator
@@ -35,87 +36,12 @@ noncomputable def varQuad (A C : Matrix ι ι ℝ) (m : ι → ℝ) (κ₃ : ι 
     + 4 * ∑ i, ∑ j, ∑ k, A i j * (A *ᵥ m) k * κ₃ i j k
     + ∑ i, ∑ j, ∑ k, ∑ l, A i j * A k l * κ₄ i j k l
 
-/-- `4|abcd| ≤ a⁴ + b⁴ + c⁴ + d⁴` (AM–GM). -/
-lemma abs_mul4_le (a b c d : ℝ) : |a * b * c * d| ≤ (a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4) / 4 := by
-  rw [abs_mul, abs_mul, abs_mul]
-  have h1 : |a| * |b| ≤ (a ^ 2 + b ^ 2) / 2 := by
-    nlinarith [sq_nonneg (|a| - |b|), sq_abs a, sq_abs b]
-  have h2 : |c| * |d| ≤ (c ^ 2 + d ^ 2) / 2 := by
-    nlinarith [sq_nonneg (|c| - |d|), sq_abs c, sq_abs d]
-  have h3 : (a ^ 2 + b ^ 2) / 2 * ((c ^ 2 + d ^ 2) / 2) ≤ (a ^ 4 + b ^ 4 + c ^ 4 + d ^ 4) / 4 := by
-    nlinarith [sq_nonneg (a ^ 2 + b ^ 2 - c ^ 2 - d ^ 2), sq_nonneg (a ^ 2 - b ^ 2),
-      sq_nonneg (c ^ 2 - d ^ 2)]
-  calc |a| * |b| * |c| * |d| = (|a| * |b|) * (|c| * |d|) := by ring
-    _ ≤ (a ^ 2 + b ^ 2) / 2 * ((c ^ 2 + d ^ 2) / 2) :=
-        mul_le_mul h1 h2 (by positivity) (by positivity)
-    _ ≤ _ := h3
-
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-
-omit [Fintype ι] in
-lemma integrable_pow4 {u : Ω → ℝ} (hu : MemLp u 4 P) : Integrable (fun ω => u ω ^ 4) P := by
-  have hu' : MemLp u ((4 : ℕ) : ENNReal) P := by exact_mod_cast hu
-  simpa [Real.norm_eq_abs, Even.pow_abs ⟨2, rfl⟩] using hu'.integrable_norm_pow (by norm_num)
-
-omit [Fintype ι] in
-/-- A product of four `L⁴` functions is integrable. -/
-lemma integrable_mul4 {f g h k : Ω → ℝ} (hf : MemLp f 4 P) (hg : MemLp g 4 P) (hh : MemLp h 4 P)
-    (hk : MemLp k 4 P) : Integrable (fun ω => f ω * g ω * h ω * k ω) P := by
-  refine Integrable.mono' ((((integrable_pow4 hf).add (integrable_pow4 hg)).add
-    ((integrable_pow4 hh).add (integrable_pow4 hk))).div_const 4) ?_ ?_
-  · exact ((hf.aestronglyMeasurable.mul hg.aestronglyMeasurable).mul
-      hh.aestronglyMeasurable).mul hk.aestronglyMeasurable
-  · refine Filter.Eventually.of_forall fun ω => ?_
-    simp only [Pi.add_apply, Real.norm_eq_abs]
-    linarith [abs_mul4_le (f ω) (g ω) (h ω) (k ω)]
-
-omit [Fintype ι] in
-lemma integrable_mul3 [IsFiniteMeasure P] {f g h : Ω → ℝ} (hf : MemLp f 4 P) (hg : MemLp g 4 P)
-    (hh : MemLp h 4 P) : Integrable (fun ω => f ω * g ω * h ω) P := by
-  simpa using integrable_mul4 hf hg hh (memLp_const 1)
-
-omit [Fintype ι] in
-lemma integrable_mul2 [IsFiniteMeasure P] {f g : Ω → ℝ} (hf : MemLp f 4 P) (hg : MemLp g 4 P) :
-    Integrable (fun ω => f ω * g ω) P := by
-  simpa using integrable_mul3 hf hg (memLp_const 1)
-
-/-- Hölder for two `L⁴` factors: `1/4 + 1/4 = 1/2`. -/
-lemma holder442 : ENNReal.HolderTriple 4 4 2 := ⟨by
-  rw [show (4 : ENNReal) = 2 * 2 by norm_num, ENNReal.mul_inv (by simp) (by simp),
-    ← two_mul, ← mul_assoc, ENNReal.mul_inv_cancel (by simp) (by simp), one_mul]⟩
-
-omit [Fintype ι] [MeasurableSpace Ω] in
-lemma sum_mul_sum_eq {α β : Type*} (s : Finset α) (t : Finset β) (a : α → ℝ) (b : β → ℝ)
-    (g : α → Ω → ℝ) (h : β → Ω → ℝ) (ω : Ω) :
-    (∑ p ∈ s, a p * g p ω) * (∑ q ∈ t, b q * h q ω)
-      = ∑ p ∈ s, ∑ q ∈ t, a p * b q * (g p ω * h q ω) := by
-  rw [sum_mul_sum]; exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
-
-omit [Fintype ι] in
-/-- A product of two finite linear combinations is integrable. -/
-lemma integrable_sum_mul_sum {α β : Type*} (s : Finset α) (t : Finset β) (a : α → ℝ)
-    (b : β → ℝ) (g : α → Ω → ℝ) (h : β → Ω → ℝ)
-    (hgh : ∀ p q, Integrable (fun ω => g p ω * h q ω) P) :
-    Integrable (fun ω => (∑ p ∈ s, a p * g p ω) * (∑ q ∈ t, b q * h q ω)) P := by
-  simp_rw [sum_mul_sum_eq]
-  exact integrable_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ => (hgh p q).const_mul _
-
-omit [Fintype ι] in
-/-- The integral of a product of two finite linear combinations. -/
-lemma integral_sum_mul_sum {α β : Type*} (s : Finset α) (t : Finset β) (a : α → ℝ) (b : β → ℝ)
-    (g : α → Ω → ℝ) (h : β → Ω → ℝ) (hgh : ∀ p q, Integrable (fun ω => g p ω * h q ω) P) :
-    ∫ ω, (∑ p ∈ s, a p * g p ω) * (∑ q ∈ t, b q * h q ω) ∂P
-      = ∑ p ∈ s, ∑ q ∈ t, a p * b q * ∫ ω, g p ω * h q ω ∂P := by
-  simp_rw [sum_mul_sum_eq]
-  rw [integral_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ => (hgh p q).const_mul _]
-  refine sum_congr rfl fun p _ => ?_
-  rw [integral_finsetSum _ fun q _ => (hgh p q).const_mul _]
-  exact sum_congr rfl fun q _ => integral_const_mul _ _
 
 /-- A quadratic form in cells in `L⁴` is in `L²`. -/
 lemma memLp_quadForm {Z : ι → Ω → ℝ} (hZ : ∀ i, MemLp (Z i) 4 P) (A : Matrix ι ι ℝ) :
     MemLp (fun ω => ∑ i, ∑ j, A i j * Z i ω * Z j ω) 2 P := by
-  have := holder442
+  have := ENNReal.holderTriple_four_four_two
   refine memLp_finsetSum _ fun i _ => memLp_finsetSum _ fun j _ => ?_
   have h : MemLp (fun ω => Z i ω * Z j ω) 2 P := (hZ i).mul (hZ j) (p := 4) (q := 4) (r := 2)
   simpa [mul_assoc] using h.const_mul (A i j)
@@ -281,37 +207,6 @@ section ThirdMoments
 The expectation of a cubic form needs the third cumulant (for `κ̂ⱼ` in the app's noise
 diagnostics), and so does the covariance of a quadratic and a linear estimator (the bias
 `Σᵢ cov(d̂ᵢ, μ̂ᵢ)` of Finding 35 when the weights are quadratic). Both need only `L³` cells. -/
-
-omit [Fintype ι] in
-/-- `3|abc| ≤ |a|³ + |b|³ + |c|³` (AM–GM). -/
-lemma abs_mul3_le (a b c : ℝ) : |a * b * c| ≤ (|a| ^ 3 + |b| ^ 3 + |c| ^ 3) / 3 := by
-  rw [abs_mul, abs_mul]
-  have ha := abs_nonneg a; have hb := abs_nonneg b; have hc := abs_nonneg c
-  nlinarith [mul_nonneg (add_nonneg (add_nonneg ha hb) hc)
-    (add_nonneg (add_nonneg (sq_nonneg (|a| - |b|)) (sq_nonneg (|b| - |c|)))
-      (sq_nonneg (|c| - |a|)))]
-
-omit [Fintype ι] [IsProbabilityMeasure P] in
-lemma integrable_abs_pow3 {u : Ω → ℝ} (hu : MemLp u 3 P) :
-    Integrable (fun ω => |u ω| ^ 3) P := by
-  have hu' : MemLp u ((3 : ℕ) : ENNReal) P := by exact_mod_cast hu
-  simpa [Real.norm_eq_abs] using hu'.integrable_norm_pow (by norm_num)
-
-omit [Fintype ι] [IsProbabilityMeasure P] in
-/-- A product of three `L³` functions is integrable. -/
-lemma integrable_mul3_of_L3 {f g h : Ω → ℝ} (hf : MemLp f 3 P) (hg : MemLp g 3 P)
-    (hh : MemLp h 3 P) : Integrable (fun ω => f ω * g ω * h ω) P := by
-  refine Integrable.mono' ((((integrable_abs_pow3 hf).add (integrable_abs_pow3 hg)).add
-    (integrable_abs_pow3 hh)).div_const 3) ?_ ?_
-  · exact (hf.aestronglyMeasurable.mul hg.aestronglyMeasurable).mul hh.aestronglyMeasurable
-  · refine Filter.Eventually.of_forall fun ω => ?_
-    simp only [Pi.add_apply, Real.norm_eq_abs]
-    linarith [abs_mul3_le (f ω) (g ω) (h ω)]
-
-omit [Fintype ι] in
-lemma integrable_mul2_of_L3 {f g : Ω → ℝ} (hf : MemLp f 3 P)
-    (hg : MemLp g 3 P) : Integrable (fun ω => f ω * g ω) P := by
-  simpa using integrable_mul3_of_L3 hf hg (memLp_const 1)
 
 /-- The expectation of the cubic form `Σ Tᵢⱼₖ ZᵢZⱼZₖ` from the mean `m`, covariance `C` and third
 cumulants `κ₃`: `Σ Tᵢⱼₖ (κ₃ᵢⱼₖ + mᵢCⱼₖ + mⱼCᵢₖ + mₖCᵢⱼ + mᵢmⱼmₖ)`. -/
@@ -1074,7 +969,7 @@ theorem variance_sum_mul_lin (e : ι → Ω → ℝ) (hL : ∀ p, MemLp (e p) 4 
   have hU : ∀ t, MemLp (U t) 4 P := fun t => memLp_finsetSum _ fun p _ => (hL p).const_mul _
   have hW : ∀ t, MemLp (W t) 4 P := fun t => memLp_finsetSum _ fun p _ => (hL p).const_mul _
   have hQ : MemLp (fun ω => ∑ t, U t ω * W t ω) 2 P := by
-    have := holder442
+    have := ENNReal.holderTriple_four_four_two
     exact memLp_finsetSum _ fun t _ => (hU t).mul (hW t) (p := 4) (q := 4) (r := 2)
   have i2 : ∀ p q, Integrable (fun ω => e p ω * e q ω) P := fun p q =>
     integrable_mul2 (hL p) (hL q)
