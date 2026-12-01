@@ -1337,12 +1337,12 @@ centred, of unit variance. So $\cov(\mu_i, \mu_j) = \alpha^2[\text{same row}] +
   \lean{Credibility.Model.crossed_unbiasedX}
   \lean{Credibility.Model.sigRhoHat_unbiasedX}
   \lean{Credibility.Model.unbiasedX_of}
-  \lean{Credibility.sum_mul_sq_sub_eq_pairs}
+  \lean{Finset.sum_mul_sq_sub_eq_pairs}
   \lean{Credibility.Model.NoiseX.crossed_integral}
   The classical ANOVA statistic $\sum_S \tfrac{u_k}{U}(\hmu_k - \bar\mu)^2 - \sum_S \tfrac{u_k}{U}(1 - \tfrac{u_k}{U})\hat v_k$
   is the pool with weights $u_ku_l/(2U^2)$ without the cross term: for cells in one row,
   $E = (\beta^2 + \gamma^2)(1 - \sum_S (u_k/U)^2) - \sum_{k \ne l}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$.
-  \lean{Credibility.sum_mul_sq_sub_noise_eq_pairs}
+  \lean{Finset.sum_mul_sq_sub_noise_eq_pairs}
   \lean{Credibility.Model.anovaStat_unbiasedX}
   \lean{Credibility.Model.anovaStat_row_unbiasedX}
   \lean{Credibility.Model.anovaStat_row_unbiasedX_of_uncorr}

@@ -1,4 +1,5 @@
 import Credibility.Crossed
+import Credibility.ForMathlib.BigOperators.Pairs
 
 /-!
 # Crossed levels: estimating `α²`, `β²`, `γ²` from pairs
@@ -23,49 +24,13 @@ values on the noise-free row, column and cell patterns (`unbiasedX_of`). Hence:
 
 This is the pair form of the analysis-of-variance estimators of Dannenburg (1995) (Goulet 1998,
 §8.3, eqs. (67)–(69)): a weighted sum of squares about a mean is a weighted average of squared
-pair differences (`sum_mul_sq_sub_eq_pairs`). Here the noise may be correlated across cells in
+pair differences (`Finset.sum_mul_sq_sub_eq_pairs`). Here the noise may be correlated across cells in
 the same period. Only first and second moments are assumed.
 -/
 
 open Finset
 
 namespace Credibility
-
-/-- **A noise-corrected weighted sum of squares is a pool of noise-corrected pair differences.**
-With weights `uₖ`, `U = Σₖ uₖ`, `x̄ = Σₖ uₖxₖ/U` and noise variances `vₖ`:
-
-  `Σₖ (uₖ/U)(xₖ - x̄)² - Σₖ (uₖ/U)(1 - uₖ/U)vₖ = Σ_{k ≠ l} uₖuₗ/(2U²) · ((xₖ - xₗ)² - vₖ - vₗ)`.
-
-With `vₖ = s²/uₖ` the correction is `(n - 1)s²/U`, that of the analysis-of-variance estimators of
-crossed-classification credibility (Goulet 1998, eqs. (67)–(69)). -/
-theorem sum_mul_sq_sub_noise_eq_pairs {ι : Type*} [DecidableEq ι] (s : Finset ι)
-    (u x v : ι → ℝ) (hU : ∑ k ∈ s, u k ≠ 0) :
-    ∑ k ∈ s, u k / (∑ l ∈ s, u l) * (x k - ∑ l ∈ s, u l / (∑ l ∈ s, u l) * x l) ^ 2
-        - ∑ k ∈ s, u k / (∑ l ∈ s, u l) * (1 - u k / ∑ l ∈ s, u l) * v k
-      = ∑ p ∈ s.offDiag, u p.1 * u p.2 / (2 * (∑ l ∈ s, u l) ^ 2)
-          * ((x p.1 - x p.2) ^ 2 - v p.1 - v p.2) := by
-  rw [Finset.sum_offDiag_eq s fun a b => u a * u b / (2 * (∑ l ∈ s, u l) ^ 2)
-    * ((x a - x b) ^ 2 - v a - v b)]
-  set U := ∑ l ∈ s, u l
-  have e1 : ∀ k, u k / U * (x k - ∑ l ∈ s, u l / U * x l) ^ 2
-      = u k * x k ^ 2 / U - 2 * (∑ l ∈ s, u l * x l) / U ^ 2 * (u k * x k)
-        + (∑ l ∈ s, u l * x l) ^ 2 / U ^ 3 * u k := fun k => by
-    rw [show ∑ l ∈ s, u l / U * x l = (∑ l ∈ s, u l * x l) / U by
-      rw [Finset.sum_div]; exact Finset.sum_congr rfl fun l _ => by ring]
-    field_simp; ring
-  have e2 : ∀ a b, u a * u b / (2 * U ^ 2) * ((x a - x b) ^ 2 - v a - v b)
-      = (u b * (u a * x a ^ 2) + u a * (u b * x b ^ 2) - 2 * (u a * x a) * (u b * x b)
-        - u b * (u a * v a) - u a * (u b * v b)) / (2 * U ^ 2) := fun a b => by ring
-  have hUd : ∑ i ∈ s, u i = U := rfl
-  simp only [e1, e2, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_div,
-    ← Finset.sum_mul, ← Finset.mul_sum, hUd]
-  rw [show ∑ k ∈ s, u k / U * (1 - u k / U) * v k
-      = (∑ k ∈ s, u k * v k) / U - (∑ k ∈ s, u k ^ 2 * v k) / U ^ 2 by
-    rw [Finset.sum_div, Finset.sum_div, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun k _ => by field_simp]
-  field_simp
-  simp only [mul_assoc, ← Finset.mul_sum]
-  ring
 
 namespace Model
 
@@ -226,7 +191,7 @@ correction. For a set `S` of cells with volumes `uₖ = Σₜ wₖₜ`, `U = Σ_
   `G = Σ_S (uₖ/U)(μ̂ₖ - μ̄)² - Σ_S (uₖ/U)(1 - uₖ/U)v̂ₖ`
 
 (with `v̂ₖ = ŝ²/uₖ` the correction is Goulet's `(|S| - 1)ŝ²/U`). It is the pool of the pairs
-`(μ̂ₖ - μ̂ₗ)² - v̂ₖ - v̂ₗ` with weights `uₖuₗ/(2U²)` (`sum_mul_sq_sub_noise_eq_pairs`), whose noise
+`(μ̂ₖ - μ̂ₗ)² - v̂ₖ - v̂ₗ` with weights `uₖuₗ/(2U²)` (`Finset.sum_mul_sq_sub_noise_eq_pairs`), whose noise
 correction omits the cross term `+2σ²ₖₗρₖₗ` of the pair estimator `P̂ₖₗ`. -/
 
 /-- The analysis-of-variance statistic of crossed-classification credibility for a set `S` of
@@ -260,7 +225,7 @@ theorem anovaStat_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (S :
       ((hs p.2 p.2).add ((hv p.2).const_mul (-1)))).add
       ((hs p.1 p.2).const_mul (-2))).const_mul
       (wtot w p.1 * wtot w p.2 / (2 * (∑ l ∈ S, wtot w l) ^ 2))).congr (fun X => ?_) ?_
-  · rw [anovaStat, sum_mul_sq_sub_noise_eq_pairs S (wtot w) (fun k => muHat w X k)
+  · rw [anovaStat, Finset.sum_mul_sq_sub_noise_eq_pairs S (wtot w) (fun k => muHat w X k)
       (fun k => v k X) hU]
     refine Finset.sum_congr rfl fun p _ => ?_
     simp only [pairHat]
@@ -407,30 +372,5 @@ theorem anovaStat_grand_unbiasedX_of_uncorr (hT : 2 ≤ Fintype.card T) (α2 β2
     rw [hρ p.1 h1 p.2 h2 h3, mul_zero, mul_zero], sub_zero]
 
 end Model
-
-/-- **A weighted sum of squares is a weighted average of squared pair differences.** With
-`W = Σₖ wₖ` and `x̄ = Σₖ wₖxₖ/W`: `Σₖ wₖ(xₖ - x̄)² = Σₖ Σₗ wₖwₗ(xₖ - xₗ)²/(2W)`. So the
-analysis-of-variance statistics of crossed-classification credibility (Goulet 1998,
-eqs. (67)–(69)) are pools of squared pair differences with weights `∝ wₖwₗ`. -/
-theorem sum_mul_sq_sub_eq_pairs {ι : Type*} [Fintype ι] (w x : ι → ℝ) (hW : ∑ k, w k ≠ 0) :
-    ∑ k, w k * (x k - (∑ l, w l * x l) / ∑ l, w l) ^ 2
-      = (∑ k, ∑ l, w k * w l * (x k - x l) ^ 2) / (2 * ∑ l, w l) := by
-  set W := ∑ l, w l
-  set S := ∑ l, w l * x l
-  have h1 : ∑ k, w k * (x k - S / W) ^ 2 = ∑ k, w k * x k ^ 2 - S ^ 2 / W := by
-    have : ∀ k, w k * (x k - S / W) ^ 2
-        = w k * x k ^ 2 - 2 * (S / W) * (w k * x k) + (S / W) ^ 2 * w k := fun k => by ring
-    simp only [this, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
-    field_simp
-    ring
-  have h2 : ∑ k, ∑ l, w k * w l * (x k - x l) ^ 2 = 2 * W * ∑ k, w k * x k ^ 2 - 2 * S ^ 2 := by
-    have : ∀ k l, w k * w l * (x k - x l) ^ 2
-        = w l * (w k * x k ^ 2) + w k * (w l * x l ^ 2) - 2 * (w k * x k) * (w l * x l) :=
-      fun k l => by ring
-    simp only [this, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul,
-      ← Finset.mul_sum]
-    ring
-  rw [h1, h2]
-  field_simp
 
 end Credibility

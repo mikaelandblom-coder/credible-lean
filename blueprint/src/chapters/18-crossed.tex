@@ -314,7 +314,7 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{proof}
 
 \begin{lemma}[Sums of squares are pair averages]\label{lem:sum_sq_pairs}
-  \lean{Credibility.sum_mul_sq_sub_eq_pairs}
+  \lean{Finset.sum_mul_sq_sub_eq_pairs}
   \leanok
   \uses{thm:crossed_identified}
   With $W = \sum_k w_k \ne 0$ and $\bar x = \sum_k w_kx_k/W$:
@@ -328,7 +328,7 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{proof}
 
 \begin{lemma}[With the noise correction]\label{lem:sum_sq_noise_pairs}
-  \lean{Credibility.sum_mul_sq_sub_noise_eq_pairs}
+  \lean{Finset.sum_mul_sq_sub_noise_eq_pairs}
   \leanok
   \uses{lem:sum_sq_pairs}
   With weights $u_k$ on a set $S$, $U = \sum_S u_k \ne 0$, $\bar x = \sum_S u_kx_k/U$ and any $v_k$:
