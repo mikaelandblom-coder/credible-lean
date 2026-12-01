@@ -1244,10 +1244,10 @@ severity) are such predictors, and so is the matrix blend.
 
 \begin{lemma}[Linear combinations of cells]\label{lem:LE_lin}
   \lean{Credibility.LayerEstimation.Cells.memLp_lin, Credibility.LayerEstimation.Cells.integral_lin,
-        Credibility.LayerEstimation.Cells.cov_lin, Credibility.LayerEstimation.Cells.dev_eq,
+        Credibility.LayerEstimation.Cells.cov_lin, Credibility.LayerEstimation.Cells.sub_cohortMean_eq,
         Credibility.LayerEstimation.Cells.memLp_cohortMean,
         Credibility.LayerEstimation.Cells.integrable_within_cohort,
-        Credibility.LayerEstimation.Cells.vtot_pos, Credibility.LayerEstimation.Cells.sum_weight}
+        Credibility.LayerEstimation.Cells.vtot_pos, Credibility.LayerEstimation.Cells.sum_div_vtot}
   \leanok
   \uses{def:LE_cells}
   $\cov(\sum_t c_tX_{jtp}, \sum_s d_sX_{isr}) = \delta_{ji}\bigl((\sum c)(\sum d)\Lambda_{pr} + S_{pr}\sum_t c_td_t/v_{jt}\bigr)$,

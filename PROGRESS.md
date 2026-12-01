@@ -1519,11 +1519,11 @@ main results: mostly thesis-facing statements proved from a general result
 | ✅ | `Credibility.LayerEstimation.Cells.integral_lin` |  |  |
 | ✅ | `Credibility.LayerEstimation.Cells.cov_lin` |  | The covariance of two linear combinations of cells: within one cohort `Σₜ Σₛ cₜdₛ Λₚᵣ + Sₚᵣ Σₜ cₜdₜ/vⱼₜ`, across cohorts `0` |
 | ✅ | `Credibility.LayerEstimation.Cells.integral_contrast_mul` |  | **Contrasts within a cohort see only the noise**: for `Σ cₜ = Σ dₜ = 0`, `E[(Σ cₜXⱼₜₚ)(Σ dₜXⱼₜᵣ)] = Sₚᵣ Σₜ cₜdₜ/vⱼₜ` |
-| ✅ | `Credibility.LayerEstimation.Cells.dev_eq` |  | `Xⱼₜₚ − X̄ⱼₚ` as a contrast of the cohort's cells, with coefficients `δₛₜ − vⱼₛ/vⱼ` |
+| ✅ | `Credibility.LayerEstimation.Cells.sub_cohortMean_eq` |  | `Xⱼₜₚ − X̄ⱼₚ` as a contrast of the cohort's cells, with coefficients `δₛₜ − vⱼₛ/vⱼ` |
 | ✅ | `Credibility.LayerEstimation.Cells.memLp_cohortMean` |  |  |
 | ✅ | `Credibility.LayerEstimation.Cells.integrable_within_cohort` |  |  |
 | ✅ | `Credibility.LayerEstimation.Cells.vtot_pos` |  |  |
-| ✅ | `Credibility.LayerEstimation.Cells.sum_weight` |  |  |
+| ✅ | `Credibility.LayerEstimation.Cells.sum_div_vtot` |  |  |
 | ✅ | `Credibility.LayerEstimation.Cells.cov_cohortMean` |  | **The cohort means**: `E X̄ⱼ = m`, `cov(X̄ⱼ, X̄ᵢ) = δⱼᵢ(Λ + S/vⱼ)` |
 | ✅ | `Credibility.LayerEstimation.Cells.integral_cohortMean` |  |  |
 | ✅ | `Credibility.LayerEstimation.Cells.integral_within_cohort` |  | One cohort's weighted cross-products: `E Σₜ vⱼₜ(Xⱼₜₚ − X̄ⱼₚ)(Xⱼₜᵣ − X̄ⱼᵣ) = (Tⱼ − 1)Sₚᵣ` |
@@ -1767,7 +1767,7 @@ main results: mostly thesis-facing statements proved from a general result
 | ✅ | `Credibility.PreTest.weight_eq_merging` |  | The pre-test weight switches between the two rules of `Merging.lean`: with `a = (v - c₁₂)/V` and `k = V/(V + x)` it is `Merging.weight` at gap `0` (merge) when the gap looks small and at the working gap `x` (separate, `x = 2τ²` for the thesis rule) otherwise |
 | ✅ | `Credibility.PreTest.measurable_gapErr` |  |  |
 | ✅ | `Credibility.PreTest.memLp_gapErr` |  |  |
-| ✅ | `Credibility.PreTest.err_eq` |  | The pre-test rule's error is `u + a·G(D)` |
+| ✅ | `Credibility.PreTest.err_eq_add_gapErr` |  | The pre-test rule's error is `u + a·G(D)` |
 | ✅ | `Credibility.PreTest.integral_sq_pretest` |  | **The reduction**: if `D = X₁ - X₂` has law `N(δ, V)` and the residual `u = e₁ - a(D - δ)` (mean `0`) is independent of `D` (as under normal noise), the pre-test rule's MSE is `E(u + a(D - δ) - β̂(D)·D)² = E u² + a²·R(1 - k, δ, c, V)` |
 | ✅ | `Credibility.PreTest.gapRisk_merge` |  | **Always merging** (`m = 0`, i.e. `k = 1`): `R = δ²` |
 | ✅ | `Credibility.PreTest.gapRisk_never` |  | **Never merging** (`c ≤ 0`): `R = m²V + (1 - m)²δ²` |
@@ -2133,7 +2133,7 @@ Theorem names that occur in several namespaces (CLAUDE.md, Architecture).
 done); a group with no ↳ is open. `scripts/CheckUses.lean` checks the
 blueprint `\uses` edges exactly; this list is a textual hint.
 
-**3 open / 90 groups.**
+**0 open / 87 groups.**
 
 | | Name | Copies |
 |---|---|---|
@@ -2177,11 +2177,9 @@ blueprint `\uses` edges exactly; this list is a textual hint.
 | ✅ | `cov_portLin` | `Credibility.Core.Estimates.cov_portLin` (CoreMoments), ↳ `Credibility.Unequal.Noise.cov_portLin` (UnequalMoments) |
 | ➖ | `cov_symm` | `Credibility.Model.cov_symm` (Expectation), `Credibility.Shock.cov_symm` (Shock) |
 | ✅ | `cov_trueMean` | `Credibility.Unequal.NoiseG.cov_trueMean` (HierarchicalMoments), ↳ `Credibility.Model.NoiseG.cov_trueMean` (HierarchicalMoments), `Credibility.Unequal.Noise.cov_trueMean` (UnequalMoments) |
-| ⬜ | `dev_eq` | `Credibility.LayerEstimation.Cells.dev_eq` (LayerEstimation), `Credibility.VcW.dev_eq` (VcW) |
 | ✅ | `equalCov_of_b_eq_z` | ↳ `Credibility.Model.equalCov_of_b_eq_z` (Model), `Credibility.Core.equalCov_of_b_eq_z` (Core) |
 | ✅ | `errCov_posSemidef` | ↳ `Credibility.Model.errCov_posSemidef` (Hierarchical), `Credibility.Shock.errCov_posSemidef` (Shock), `Credibility.Unequal.errCov_posSemidef` (Unequal) |
 | ➖ | `errVar_eq` | `Credibility.BlendMoments.errVar_eq` (Blend), `Credibility.VecBlendMoments.errVar_eq` (CoreVector) |
-| ⬜ | `err_eq` | `Credibility.CoreVector.VecEstimates.err_eq` (CoreVectorMoments), `Credibility.PreTest.err_eq` (PreTestNormal) |
 | ✅ | `exists_noiseG_iff` | `Credibility.Unequal.exists_noiseG_iff` (HierarchicalMoments), ↳ `Credibility.Model.exists_noiseG_iff` (HierarchicalMoments) |
 | ✅ | `exists_noise_iff` | ↳ `Credibility.Model.exists_noise_iff` (Moments), `Credibility.Unequal.exists_noise_iff` (UnequalMoments) |
 | ✅ | `gap_eq` | ↳ `Credibility.Model.gap_eq` (Model), `Credibility.Core.gap_eq` (Core) |
@@ -2213,7 +2211,6 @@ blueprint `\uses` edges exactly; this list is a textual hint.
 | ✅ | `sigRhoHat_unbiased` | ↳ `Credibility.Model.sigRhoHat_unbiased` (Estimation), `Credibility.Unequal.sigRhoHat_unbiased` (UnequalEstimation) |
 | ➖ | `sub` | `Credibility.Model.IsLinForm.sub` (CrossedPoolWeights), `Credibility.Model.IsQuadForm.sub` (CrossedPoolWeights) |
 | ✅ | `sum` | `Credibility.Model.UnbiasedMean.sum` (Expectation), ↳ `Credibility.Model.UnbiasedCov.sum` (Expectation) |
-| ⬜ | `sum_weight` | `Credibility.CoreVector.sum_weight` (CoreVector), `Credibility.LayerEstimation.Cells.sum_weight` (LayerEstimation) |
 | ✅ | `tauHatCommon_unbiased` | ↳ `Credibility.Model.tauHatCommon_unbiased` (Estimation), `Credibility.Unequal.tauHatCommon_unbiased` (UnequalEstimation) |
 | ✅ | `tauHat_unbiased` | ↳ `Credibility.Model.tauHat_unbiased` (Estimation), `Credibility.Shock.tauHat_unbiased` (Shock), `Credibility.Unequal.tauHat_unbiased` (UnequalEstimation) |
 | ➖ | `toUnequal_blend` | `Credibility.Model.NoiseG.toUnequal_blend` (HierarchicalMoments), `Credibility.Model.Noise.toUnequal_blend` (Moments) |

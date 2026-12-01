@@ -86,7 +86,7 @@ lemma memLp_gapErr (m δ c : ℝ) (V : ℝ≥0) : MemLp (gapErr m δ c) 2 (gauss
   · linarith [abs_nonneg δ]
 
 /-- The pre-test rule's error is `u + a·G(D)`. -/
-lemma err_eq (u a k c δ D : ℝ) :
+lemma err_eq_add_gapErr (u a k c δ D : ℝ) :
     u + a * (D - δ) - weight a k c D * D = u + a * gapErr (1 - k) δ c D := by
   simp only [weight, gapErr]
   split_ifs <;> ring
@@ -104,7 +104,7 @@ theorem integral_sq_pretest {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   have hG : MemLp (fun ω => G (D ω)) 2 P := hD.memLp_comp (memLp_gapErr (1 - k) δ c V)
   have hpt : ∀ ω, (u ω + a * (D ω - δ) - weight a k c (D ω) * D ω) ^ 2
       = u ω ^ 2 + 2 * a * (u ω * G (D ω)) + a ^ 2 * G (D ω) ^ 2 := fun ω => by
-    rw [err_eq]; ring
+    rw [err_eq_add_gapErr]; ring
   simp_rw [hpt]
   have i1 := hu.integrable_sq
   have i2 := (hu.integrable_mul hG).const_mul (2 * a)

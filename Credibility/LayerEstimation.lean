@@ -182,7 +182,7 @@ theorem integral_contrast_mul (j : J) (c d : T → ℝ) (hc : ∑ t ∈ obs j, c
 
 omit [IsProbabilityMeasure Pr] in
 /-- `Xⱼₜₚ − X̄ⱼₚ` as a contrast of the cohort's cells, with coefficients `δₛₜ − vⱼₛ/vⱼ`. -/
-lemma dev_eq (j : J) {t : T} (ht : t ∈ obs j) (p : P) (ω : Ω) :
+lemma sub_cohortMean_eq (j : J) {t : T} (ht : t ∈ obs j) (p : P) (ω : Ω) :
     C.X j t p ω - cohortMean obs v C.X j p ω
       = ∑ s ∈ obs j, ((if s = t then 1 else 0) - v j s / vtot obs v j) * C.X j s p ω := by
   simp [cohortMean, sub_mul, sum_sub_distrib, ite_mul, ht]
@@ -206,7 +206,7 @@ lemma vtot_pos (j : J) : 0 < vtot obs v j := sum_pos (fun t ht => hv j t ht) (ho
 
 include hv hobs in
 omit [DecidableEq J] [DecidableEq T] [IsProbabilityMeasure Pr] in
-lemma sum_weight (j : J) : ∑ t ∈ obs j, v j t / vtot obs v j = 1 := by
+lemma sum_div_vtot (j : J) : ∑ t ∈ obs j, v j t / vtot obs v j = 1 := by
   rw [← sum_div]; exact div_self (vtot_pos hv hobs j).ne'
 
 include hv hobs in
@@ -220,7 +220,7 @@ theorem cov_cohortMean (j i : J) (p r : P) :
   split_ifs with h
   · subst h
     have hV := (vtot_pos hv hobs j).ne'
-    have h1 := sum_weight hv hobs j
+    have h1 := sum_div_vtot hv hobs j
     have h2 : ∑ t ∈ obs j, v j t / vtot obs v j * (v j t / vtot obs v j) / v j t
         = 1 / vtot obs v j := by
       rw [sum_congr rfl fun t ht => show v j t / vtot obs v j * (v j t / vtot obs v j) / v j t
@@ -232,7 +232,7 @@ theorem cov_cohortMean (j i : J) (p r : P) :
 include hv hobs in
 theorem integral_cohortMean (j : J) (p : P) : Pr[cohortMean obs v C.X j p] = m p := by
   show Pr[fun ω => ∑ t ∈ obs j, v j t / vtot obs v j * C.X j t p ω] = _
-  rw [C.integral_lin, sum_weight hv hobs j, one_mul]
+  rw [C.integral_lin, sum_div_vtot hv hobs j, one_mul]
 
 include hv hobs in
 /-- One cohort's weighted cross-products: `E Σₜ vⱼₜ(Xⱼₜₚ − X̄ⱼₚ)(Xⱼₜᵣ − X̄ⱼᵣ) = (Tⱼ − 1)Sₚᵣ`. -/
@@ -242,7 +242,7 @@ theorem integral_within_cohort (j : J) (p r : P) :
       = ((#(obs j) : ℝ) - 1) * S p r := by
   set V := vtot obs v j with hVdef
   have hV : 0 < V := vtot_pos hv hobs j
-  have h1 : ∑ s ∈ obs j, v j s / V = 1 := sum_weight hv hobs j
+  have h1 : ∑ s ∈ obs j, v j s / V = 1 := sum_div_vtot hv hobs j
   let c : T → T → ℝ := fun t s => (if s = t then 1 else 0) - v j s / V
   have hc : ∀ t ∈ obs j, ∑ s ∈ obs j, c t s = 0 := fun t ht => by
     simp only [c, sum_sub_distrib, sum_ite_eq', ht, ite_true, h1, sub_self]
@@ -262,7 +262,7 @@ theorem integral_within_cohort (j : J) (p r : P) :
       * (C.X j t r ω - cohortMean obs v C.X j r ω)))
       = fun ω => ∑ t ∈ obs j, v j t * ((∑ s ∈ obs j, c t s * C.X j s p ω)
         * ∑ s ∈ obs j, c t s * C.X j s r ω) := by
-    funext ω; exact sum_congr rfl fun t ht => by rw [C.dev_eq j ht p, C.dev_eq j ht r]
+    funext ω; exact sum_congr rfl fun t ht => by rw [C.sub_cohortMean_eq j ht p, C.sub_cohortMean_eq j ht r]
   rw [hfun, integral_finsetSum (obs j) (f := fun t ω => v j t * ((∑ s ∈ obs j, c t s * C.X j s p ω)
       * ∑ s ∈ obs j, c t s * C.X j s r ω)) fun t _ =>
     ((C.memLp_lin j (c t) p).integrable_mul (C.memLp_lin j (c t) r)).const_mul _]
