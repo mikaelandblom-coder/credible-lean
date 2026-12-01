@@ -1,0 +1,40 @@
+fit window: the 10 years before each held-out year (held out 2011–2024)
+states with ≥ 30 counties: IA 99, IL 93, IN 84, KS 75, MI 37, MN 66, MO 60, NE 86, OH 61, SD 48, TX 30, WI 55
+IA raw: BS z 0.27–0.83, cBS ρ̂ 0.382
+IA adj: BS z 0.27–0.82, cBS ρ̂ -0.001
+IL raw: BS z 0.07–0.79, cBS ρ̂ 0.241
+IL adj: BS z 0.19–0.92, cBS ρ̂ 0.009
+IN raw: BS z 0.19–0.86, cBS ρ̂ 0.445
+IN adj: BS z 0.33–0.93, cBS ρ̂ -0.011
+KS raw: BS z 0.11–0.78, cBS ρ̂ 0.404
+KS adj: BS z 0.22–0.89, cBS ρ̂ -0.004
+MI raw: BS z 0.12–0.63, cBS ρ̂ 0.341
+MI adj: BS z 0.22–0.78, cBS ρ̂ -0.025
+MN raw: BS z 0.16–0.88, cBS ρ̂ 0.357
+MN adj: BS z 0.22–0.92, cBS ρ̂ -0.004
+MO raw: BS z 0.20–0.83, cBS ρ̂ 0.329
+MO adj: BS z 0.31–0.90, cBS ρ̂ -0.012
+NE raw: BS z 0.04–0.63, cBS ρ̂ 0.501
+NE adj: BS z 0.18–0.90, cBS ρ̂ -0.012
+OH raw: BS z 0.00–0.00, cBS ρ̂ 0.607
+OH adj: BS z 0.24–0.81, cBS ρ̂ -0.007
+SD raw: BS z 0.13–0.83, cBS ρ̂ 0.437
+SD adj: BS z 0.33–0.94, cBS ρ̂ 0.001
+TX raw: BS z 0.49–0.96, cBS ρ̂ 0.184
+TX adj: BS z 0.48–0.95, cBS ρ̂ 0.011
+WI raw: BS z 0.26–0.88, cBS ρ̂ 0.331
+WI adj: BS z 0.41–0.93, cBS ρ̂ -0.013
+
+squared error, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                         pool             own              BS         cBS r=0             cBS            BLUP          full S
+  raw abs          100.0 ±0.7      102.0 ±1.9       98.7 ±0.0       97.4 ±1.3      100.9 ±5.8     118.6 ±11.6       97.0 ±4.3
+  raw rel          100.0 ±4.7     111.5 ±10.3       95.3 ±0.0       95.3 ±0.6      100.8 ±3.8     342.5 ±93.5       96.4 ±1.3
+  adj abs          100.0 ±1.5      102.4 ±0.9       98.7 ±0.0       99.0 ±0.9       98.9 ±1.0       98.8 ±1.2       98.6 ±1.4
+  adj rel          100.0 ±5.9     128.4 ±12.4      102.3 ±0.0       99.8 ±2.4       99.8 ±2.4      100.3 ±2.1      100.5 ±2.2
+
+Poisson deviance, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                         pool             own              BS         cBS r=0             cBS            BLUP          full S
+  raw abs          100.0 ±0.7      103.3 ±2.4       99.0 ±0.0       98.6 ±2.1     126.9 ±17.4    723.4 ±197.8      102.6 ±9.1
+  raw rel          100.0 ±1.8      109.8 ±7.2       97.7 ±0.0       98.6 ±0.5      109.5 ±4.6    722.8 ±188.8       99.1 ±1.7
+  adj abs          100.0 ±1.8      104.5 ±1.9       99.4 ±0.0      101.2 ±1.9      101.1 ±2.0      101.4 ±2.6      102.2 ±3.1
+  adj rel          100.0 ±5.3      113.5 ±5.5       99.1 ±0.0       99.7 ±0.4       99.8 ±0.4      100.0 ±0.4      101.8 ±0.7

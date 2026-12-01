@@ -1945,3 +1945,40 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   small-sample size and power of Diebold–Mariano (Harvey, Leybourne & Newbold 1997; Coroneo & Iacone 2020,
   J. Appl. Econometrics). Not seen: the bound of one year's effect size by √(M̄W/(cσ²)) for credibility fits, the
   first-order-noise against second-order-signal argument made explicit (Finding 60).
+
+### 10ai. How US crop insurance rates counties: credibility and spatial correlation (2026-12-01, for S106)
+- **RMA's own method:** Coble, Knight, Goodwin, Miller & Rejesus (2010), *A Comprehensive Review of the RMA APH and
+  COMBO Rating Methodology*, final report to RMA (rma.usda.gov, fetched; §3.4.3 read). County unloaded rate = a
+  credibility blend of the county's capped loss cost ratio (LCR, indemnity/liability, losses censored at the 80th
+  percentile of the county's history, CAT indemnity removed) with the LCR of its **county group** ("circle": the
+  counties that border or corner it). Fixed 60/40 weights until 2006, then (Milliman's recommendation) Bühlmann
+  `Z = P/(P + K)`, `P` = net acres, `K = v/a`, `v` the county's own year-to-year variance, `a` the variance of the
+  county means within the group. A decision tree: Bühlmann if the county has ≥ 6 consecutive recent years, ≥ 5
+  exposure units and a non-zero indemnity; else 0% credibility (group rate) if the group qualifies; else
+  "subjective". So: BS with a per-county `v` (our per-cohort σⱼ², S86), the complement a local group mean, not a
+  GLS mean; no correlation between counties in `K`, though §2 of the review names the spatial correlation of
+  weather. Losses can reach a county in a neighbouring state through the circle.
+- **Schnapp, Driscoll, Zacharias & Josephson (2000)**, *Ratemaking considerations for multiple peril crop
+  insurance*, CAS Forum Winter, 159–192 (casact.org, fetched; "spatial credibility", pp. 185–191 read). Exactly
+  the two kinds of dependence of S106: a variogram of county pure premiums by distance (levels, `f`) and the
+  "intertemporal correlation" of a county's experience with its neighbours by distance (noise, `g`; their Chart 26,
+  average over counties, Iowa corn). `X_iu = m + R_i + Q_iu`, normal equations for the full linear predictor;
+  `f` and `g` binned by distance (0–50, 50–100, … miles), constant coefficients on a grid as a refinement of the
+  circle. No estimators beyond the binned averages, no year effect (their `g` includes the common year shock, as
+  our "no year effect" row of S106), no hold-out. **Used:** the binned-by-distance correlation as the description
+  (S106 part 1) and the framing of levels against noise; their predictor is our BLUP with a distance-structured `K`.
+- Poon (2013) and **Poon & Lu (2015)** (§10q): the same model with estimators (pair estimators pooled by distance
+  class = S106's binned ρ̂) and a parametric covariogram fitted by WLS; motivated by crop insurance but no
+  held-out score on real data that we have seen.
+- **Spatial smoothing in agricultural economics** (search results, not read): Ker & Goodwin (2000, AJAE),
+  empirical Bayes weights for borrowing yield data from neighbouring counties; Park, Brorsen & Harri (2019, AJAE
+  101(1), 330–351), Bayesian kriging of county yield densities; Woodard, Sherrick & Schnitkey (around 2011),
+  *A spatial econometric analysis of loss experience in the U.S. crop insurance program* (J. Risk Insur.):
+  positive spatial correlation of county loss ratios in 12 corn states, cross-subsidies up to 26% of premium;
+  Liu & Ker (2023, AJAE), historical weather in rating (county LCRs, Illinois/Iowa). These smooth **levels**
+  (densities, loss ratios); the noise correlation enters only as a nuisance. None removes a state year effect
+  before measuring it, none notes that removing it forces the mean residual correlation to `−1/(J − 1)` (S106).
+- **For us.** What is used: RMA's practice as the benchmark (BS per county, complement = neighbours) and Schnapp's
+  binned distance functions. What is not seen: a credibility treatment where the complement's error is
+  correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the
+  thesis's `cov(μ̂ⱼ, μ̂)` term; a held-out test of whether a distance-structured noise covariance gains.

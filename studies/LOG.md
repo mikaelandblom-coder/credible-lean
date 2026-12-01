@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S105, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S106, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S106 | `runs/rma-corn.js`, `runs/rma-corn-loyo.js` | First real data with cross-cohort noise correlation beyond a year effect (US crop insurance, corn, 977 counties × 24 years, RMA): after a per-state year index, neighbouring counties' noise correlates 0.48 ± 0.04 (< 50 km), 0.23 (50–100), 0.09 (100–150), 0 beyond 150 km; within a state the mean ρ̂ is −0.000 (forced near −1/(J − 1) by removing a year effect estimated from the same counties, so S86's −0.01 says nothing about local correlation); held out (leave one year out, or 5 / 10 years before), no existing fit beats BS beyond chance (common ρ sees nothing after the year index; the unstructured Σ̂ ties, ±1–2 points; on raw data with 5 years the common-ρ fit and its BLUP break down) |
 | S105 | `runs/layer-breakeven.js` | Layer slices of a compound-Poisson cell (lognormal sizes, layers 0–25k–100k–∞, noise correlations 0.13–0.52): split's bias 23–30 % of the floor; the fitted matrix blend (PSD Λ̂) beats split from J ≈ 15–25 cohorts (T = 5), the rule J* = 1 + (P + 1)q/β (20, 63) is conservative; the closed-form first-order price tracks the Monte Carlo from J ≈ 20 at the larger volume and overstates it at the smaller (the PSD projection helps); also: the LCG of three scripts overflowed, S69 and S104 rerun |
 | S104 | `runs/lgpif-layer-price.js` | Price of fitted layer moments on the Wisconsin data (entity bootstrap around the full fit, exact extra MSE for the total; corrected rerun, S105): layers, matrix better than split in 92% of refits (median −10.6 % of the floor; split's known-moment bias 11.8) but a tie in the mean (+5.4 ± 6.1, heavy tail); size bands, matrix better in 86% (median −3.7, mean +4.0 ± 2.6); unsplit loses 180–230; Finding 61's cross term positive in both (0.6–0.8 × the fitted-zeros term) |
 | S103 | `runs/holdout-power.js`, `app/holdout.js` | Held-out years rarely choose the fit: with 3–17 held-out years the paired test picks a fit that is truly 14–48% better in 1–15% of draws (Regions, Table, Layers, Trend lines); one year's effect size is 0.06–0.43 of the bound √(M̄W/(cσ²)) (Finding 60); 80% power would take 37 to over 2000 years |
@@ -1704,4 +1705,44 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     dependent (a gamma's variance came out seven times too small). All three now use mulberry32; S69 and S104
     are rerun (S69 unchanged in substance; S104 corrected).
   *General:* partly: the price formula and the rule are Finding 63; the crossing at 15–25 cohorts is this world's.
+
+- S106. *[numerical]* **Crop insurance: correlated noise between counties that a year effect does not remove,
+    and no existing fit that gains from it** (owner, 2026-12-01: does public crop data show the thesis's
+    cross-cohort case?). Data: USDA RMA Summary of Business, state/county/crop files 2001–2024, corn, summed over
+    plans and coverage levels (`runs/rma-prep.js`; sources, fields and centroids there; raw files gitignored in
+    `data/rma/`). Ratio = loss cost, 100 · indemnity / liability; volume = liability ($M). 977 counties with
+    ≥ $1M liability in every year (94% of corn liability), 36 states; national loss cost 2.0 (2016) to 22.4 (2012).
+    **Part 1** (`runs/rma-corn.js`): the thesis's pair estimator `ρ̂ᵢⱼ` (as `Model.qHat_unbiased`), averaged over
+    pairs by distance between county centroids, against a baseline with each county's years permuted (keeps the
+    mechanical effect of removing a year index), SE with years as replicates. No year effect: 0.83 (< 50 km),
+    0.34 (300–500), 0.01 (> 1200), the 2012 drought 40% of the near bin. National index divided out: 0.73, 0.55
+    (50–100), 0.29 (150–200), 0.06 (300–500), −0.02 to −0.06 beyond. **Per-state index divided out: 0.48 ± 0.04
+    (< 50 km), 0.23 ± 0.02 (50–100), 0.09 ± 0.01 (100–150), 0.01 (150–200), ≈ 0 beyond**; no single year dominates
+    (largest 0.04 of 0.48). The decay is by distance, not by state: at 50–100 km, same-state 0.24 and across a
+    state border 0.21. Within a state the mean over all pairs is −0.000 (baseline −0.008): far pairs in the same
+    state are negative (−0.13 to −0.26), because a year index estimated from the same counties forces the mean
+    residual covariance to about `−1/(J − 1)` of the variance whatever the structure (with equal volumes,
+    additive index: `1ᵀ(PΣP)1 = 0`, `P = I − 11ᵀ/J`, exact). So a pooled ρ̂ near 0 after removing a year effect
+    does not show the absence of local correlation: S85's and S86's "ρ̂ ≈ 0 detrended" (S86: −0.01, J = 121) is
+    this forced value. Additive year effects give the same picture (0.56 / 0.29 / 0.10). Levels (24-year loss
+    cost minus the state's) also correlate by distance: 0.42 (< 50 km), 0.28, 0.14, 0.02 (150–200); this is what
+    RMA's spatial smoothing targets (literature §10ai).
+    **Part 2** (`runs/rma-corn-loyo.js`): existing fits per state (12 states with ≥ 30 counties), liability-
+    weighted error of the held-out year's loss cost, pool = 100, paired SE against BS with years as replicates.
+    Leave one year out, data with the state index divided out (fit years only), relativities: squared error BS
+    96.9, corrBS 95.3 (±1.2), its BLUP 95.4, full damped Σ̂ 95.0 (±1.2), corrBS with ρ = 0 95.3; deviance BS
+    93.4, all others 93.6–93.9 (±0.3). The common ρ̂ is 0.00 ± 0.03 in every state, so corrBS is its ρ = 0
+    version: its gain over BS is per-county variances (as S86). Fit on the 5 years before each held-out year
+    (2006–2024): BS ≈ pool (99–106); correlated fits within ±2 of BS, the full Σ̂ worse on deviance (107.7).
+    On raw data (the year effect read as a common correlation, ρ̂ 0.23–0.78 with 23 years) corrBS and its BLUP
+    break down with 5–10 years (deviance 278 / 814 with 5): a year effect is not a common correlation to fit
+    by one ρ when T is short. **Consequence.** The thesis's cross-cohort case exists in real data (weather is a
+    local shock, ~100 km), but none of the fits we have uses it: the common ρ is the wrong shape (after the year
+    index it is 0 by construction), and the unstructured Σ̂ (J = 30–99 counties, T ≤ 23) is too noisy. What
+    would: a structured shock covariance, `C` in `Shock.lean` (Finding 23) as a function of distance (as Poon &
+    Lu 2015 do for the thesis's `Σ`, by distance classes), and correlated levels for RMA's smoothing. Whether that
+    gains over BS is the open question: with z = 0.3–0.95 at 23 years, the noise covariance moves the blend little.
+  *General:* open: (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts (exact with equal
+  volumes; the weighted version for the pair estimator a candidate Lean lemma); (b) the gain of a distance-
+  structured `C` over BS, by the price of ignoring correlation (Findings 19, 20) at `K̂`.
 
