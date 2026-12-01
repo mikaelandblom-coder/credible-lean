@@ -1,0 +1,88 @@
+fit window: the 5 years before each held-out year (held out 2006–2024)
+1657 counties with corn liability ≥ $0.001M every year; 680 small (< $1M in some year)
+states with ≥ 30 counties (small/all): GA 65/66, IA 0/99, IL 7/100, IN 4/88, KS 28/103, KY 43/67, MI 15/52, MN 14/80, MO 20/80, MS 31/37, NC 48/64, ND 35/51, NE 1/87, OH 9/70, PA 19/44, SD 15/63, TN 27/37, TX 59/89, VA 23/36, WI 6/61
+liability share of the small counties in these states: 4.0%
+
+Finding 65's gate on dist's K̂ (median over windows): level share M/(M + N) and the bound on any held-out gain from the correlation, % of the held-out error
+  state  raw: share small/large, bound small/large | adj: share small/large, bound small/large
+  GA    raw 10.2/9.9  1.4/1.3        | adj 11.1/14.0  0.0/0.0
+  IA    raw –/3.3  –/5.5             | adj –/6.3  –/1.3
+  IL    raw 0.6/4.3  0.5/4.7         | adj 1.8/8.3  0.2/1.4
+  IN    raw 1.4/4.8  1.1/4.5         | adj 3.8/10.2  0.1/0.9
+  KS    raw 2.5/5.5  1.4/2.8         | adj 3.8/7.8  0.6/1.2
+  KY    raw 1.4/3.8  1.0/2.2         | adj 5.1/11.1  0.2/0.4
+  MI    raw 1.6/6.9  0.8/2.4         | adj 3.0/11.0  0.1/0.5
+  MN    raw 1.1/5.3  0.4/3.1         | adj 1.0/7.7  0.0/0.6
+  MO    raw 2.1/4.1  2.1/4.4         | adj 3.6/7.8  0.3/1.2
+  MS    raw 9.6/11.0  0.9/1.2        | adj 11.2/14.0  0.4/0.3
+  NC    raw 6.3/8.6  1.7/2.3         | adj 7.8/13.0  0.4/0.5
+  ND    raw 2.8/6.3  1.8/4.1         | adj 5.0/11.9  0.5/1.1
+  NE    raw 0.7/6.8  0.1/2.6         | adj 0.9/9.3  0.0/0.4
+  OH    raw 0.4/1.2  1.0/3.2         | adj 2.5/7.4  0.1/0.8
+  PA    raw 6.6/6.5  1.3/2.0         | adj 9.6/10.7  0.5/0.4
+  SD    raw 0.3/2.2  0.2/3.0         | adj 1.9/8.8  0.1/1.0
+  TN    raw 6.8/9.2  1.2/1.5         | adj 7.0/11.8  0.2/0.3
+  TX    raw 4.1/7.5  1.6/2.9         | adj 4.7/9.6  0.7/1.7
+  VA    raw 3.8/6.8  3.2/5.6         | adj 7.6/12.0  0.2/0.7
+  WI    raw 2.5/5.1  1.3/4.8         | adj 4.9/10.1  0.2/1.0
+state-windows with share (all counties) ≥ 10%: 136 of 760: GA raw 10, IA raw 1, KS raw 1, MI raw 1, MS raw 10, NC raw 1, NE raw 3, PA raw 2, TN raw 6, VA raw 1, GA adj 15, IA adj 4, IL adj 1, IN adj 11, KS adj 3, KY adj 4, MI adj 2, MN adj 1, MS adj 15, NC adj 7, NE adj 5, PA adj 10, SD adj 4, TN adj 7, VA adj 4, WI adj 7
+
+all state-windows: squared error, liability-weighted, pool = 100 (± SE of the difference to BS, years as replicates)
+                               pool            BS       cBS r=0           RMA          dist
+  small raw abs        100.0 ±1.4     97.0 ±0.0     99.0 ±1.3    100.0 ±2.6    106.2 ±5.5
+  small raw rel        100.0 ±1.4     97.8 ±0.0     97.1 ±0.4   153.3 ±22.9     99.2 ±1.0
+  small adj abs        100.0 ±2.2     97.0 ±0.0     97.5 ±1.4    105.1 ±3.0     98.0 ±2.3
+  small adj rel        100.0 ±6.6    106.5 ±0.0    101.5 ±2.7   191.0 ±25.9    101.9 ±3.2
+  large raw abs        100.0 ±0.5     99.0 ±0.0     97.4 ±1.3    102.6 ±1.4     97.9 ±5.1
+  large raw rel        100.0 ±2.4    100.3 ±0.0     98.0 ±2.4    121.1 ±9.7    103.3 ±2.0
+  large adj abs        100.0 ±1.1     99.6 ±0.0     99.1 ±1.0    102.1 ±0.8     98.6 ±1.9
+  large adj rel        100.0 ±5.5    105.8 ±0.0    104.8 ±1.3   129.8 ±10.2    106.4 ±0.6
+  all   raw abs        100.0 ±0.5     98.8 ±0.0     97.6 ±1.3    102.4 ±1.4     98.7 ±4.8
+  all   raw rel        100.0 ±2.2    100.0 ±0.0     97.9 ±2.2   124.9 ±11.1    102.8 ±1.9
+  all   adj abs        100.0 ±1.1     99.4 ±0.0     99.0 ±1.0    102.4 ±0.9     98.5 ±1.8
+  all   adj rel        100.0 ±5.0    105.9 ±0.0    104.4 ±1.3   136.9 ±11.8    105.9 ±0.7
+
+all state-windows: Poisson deviance, liability-weighted, pool = 100 (± SE of the difference to BS, years as replicates)
+                               pool            BS       cBS r=0           RMA          dist
+  small raw abs        100.0 ±1.7     94.8 ±0.0    100.6 ±2.0     98.2 ±2.2   140.3 ±13.3
+  small raw rel        100.0 ±1.0     94.8 ±0.0     94.0 ±0.2    109.9 ±5.1    100.1 ±2.2
+  small adj abs        100.0 ±2.5     92.4 ±0.0     95.8 ±1.8     98.2 ±2.4     99.4 ±3.1
+  small adj rel        100.0 ±2.8     93.2 ±0.0     92.2 ±1.2    114.2 ±6.5     93.4 ±1.5
+  large raw abs        100.0 ±0.6     99.5 ±0.0    100.7 ±2.2    107.3 ±3.3   142.7 ±21.9
+  large raw rel        100.0 ±2.0     98.7 ±0.0     99.0 ±0.4    118.2 ±7.3    110.4 ±7.8
+  large adj abs        100.0 ±1.4    100.3 ±0.0    103.0 ±2.0    107.4 ±3.2    104.9 ±3.6
+  large adj rel        100.0 ±4.2    100.6 ±0.0    102.0 ±0.5    117.7 ±5.9    103.1 ±0.8
+  all   raw abs        100.0 ±0.6     99.2 ±0.0    100.7 ±2.1    106.7 ±3.1   142.6 ±21.0
+  all   raw rel        100.0 ±1.8     98.3 ±0.0     98.5 ±0.4    117.4 ±7.0    109.4 ±7.1
+  all   adj abs        100.0 ±1.4     99.8 ±0.0    102.6 ±1.9    106.8 ±3.0    104.5 ±3.5
+  all   adj rel        100.0 ±3.9     99.9 ±0.0    101.1 ±0.5    117.3 ±5.9    102.2 ±0.7
+
+only state-windows passing the gate (share ≥ 10%): squared error, liability-weighted, pool = 100 (± SE of the difference to BS, years as replicates)
+                               pool            BS       cBS r=0           RMA          dist
+  small raw abs        100.0 ±7.3     92.4 ±0.0     88.9 ±3.0     94.9 ±2.6     89.3 ±3.7
+  small raw rel       100.0 ±10.1     93.1 ±0.0     92.3 ±0.7   119.0 ±18.9     96.9 ±3.0
+  small adj abs        100.0 ±4.2     90.9 ±0.0     90.2 ±1.3     93.8 ±2.1     90.6 ±1.5
+  small adj rel       100.0 ±11.3     93.7 ±0.0     89.3 ±4.2   138.3 ±22.8     89.4 ±4.6
+  large raw abs        100.0 ±4.9    102.4 ±0.0    102.4 ±3.0    103.8 ±1.3    102.7 ±4.1
+  large raw rel       100.0 ±15.9    101.4 ±0.0    108.7 ±7.6   124.2 ±15.8    112.9 ±8.9
+  large adj abs        100.0 ±3.1    104.4 ±0.0    104.3 ±0.4    109.3 ±2.4    105.3 ±0.9
+  large adj rel       100.0 ±23.2    136.2 ±0.0    132.8 ±2.5   181.8 ±21.6    136.2 ±1.9
+  all   raw abs        100.0 ±4.5    101.2 ±0.0    100.8 ±2.7    102.8 ±1.1    101.2 ±3.8
+  all   raw rel       100.0 ±13.2    100.5 ±0.0    106.9 ±6.7   123.7 ±15.0    111.1 ±8.3
+  all   adj abs        100.0 ±3.1    103.7 ±0.0    103.5 ±0.4    108.5 ±2.3    104.5 ±0.9
+  all   adj rel       100.0 ±22.3    133.8 ±0.0    130.3 ±2.6   179.3 ±21.1    133.6 ±2.0
+
+only state-windows passing the gate (share ≥ 10%): Poisson deviance, liability-weighted, pool = 100 (± SE of the difference to BS, years as replicates)
+                               pool            BS       cBS r=0           RMA          dist
+  small raw abs        100.0 ±5.3     88.9 ±0.0     88.7 ±2.1     97.5 ±4.2     94.5 ±5.4
+  small raw rel        100.0 ±7.6     86.7 ±0.0     87.5 ±1.2   106.2 ±10.1     92.1 ±2.9
+  small adj abs        100.0 ±3.3     86.8 ±0.0     87.6 ±1.6     92.8 ±3.6     88.3 ±2.0
+  small adj rel        100.0 ±5.8     82.8 ±0.0     82.1 ±1.3     99.7 ±6.3     82.4 ±1.4
+  large raw abs        100.0 ±8.0    108.1 ±0.0    114.1 ±6.2   125.5 ±12.1   121.7 ±10.1
+  large raw rel       100.0 ±19.6    117.6 ±0.0    123.9 ±5.7   154.0 ±25.7    131.8 ±9.2
+  large adj abs        100.0 ±5.7    110.8 ±0.0    112.5 ±1.2    125.6 ±6.0    116.3 ±2.9
+  large adj rel       100.0 ±14.3    126.2 ±0.0    125.9 ±0.6   155.9 ±10.8    128.7 ±1.0
+  all   raw abs        100.0 ±7.1    106.5 ±0.0    112.0 ±5.7   123.2 ±11.3    119.5 ±9.6
+  all   raw rel       100.0 ±17.2    114.5 ±0.0    120.2 ±5.1   149.1 ±23.5    127.7 ±8.4
+  all   adj abs        100.0 ±5.4    109.6 ±0.0    111.3 ±1.1    124.0 ±5.7    114.9 ±2.7
+  all   adj rel       100.0 ±13.5    123.3 ±0.0    123.0 ±0.6   152.2 ±10.3    125.6 ±0.9

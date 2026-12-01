@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S107, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S108, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S108 | `runs/rma-corn-thin.js` | Exploration, thin crop data (1,657 counties down to $1000 liability a year, 680 small; fit on 5 years): Finding 65's gate on the fitted distance K̂ gives a level share of 1–14% and a bound of ≤ 1.7% (year index removed; ≤ 5.6% raw) on what modelling the correlation can gain held out; observed: dist within its SE of corrBS ρ = 0 everywhere, also in the 136 of 760 state-windows with share ≥ 10%; the gain over BS on small counties is per-county variances; RMA's circle rule loses on small counties (deviance 110–114 vs BS 93–95) |
 | S107 | `runs/rma-corn-dist.js` | A distance-structured noise correlation on the corn counties (ρ = r∞ + r₀e^(−d/R), fitted per pair; after the year index r₀ ≈ 1, R ≈ 30–120 km): held out it ties BS (±1), its BLUP is worse on raw data; RMA's own circle rule is no better than BS (worse with 10 years); why: if K̂ were true, ignoring correlation costs 3–17 % of the level MSE, but the level MSE is only ≈ 3 % of a year's noise, so ≤ 0.5 % of held-out error |
 | S106 | `runs/rma-corn.js`, `runs/rma-corn-loyo.js` | First real data with cross-cohort noise correlation beyond a year effect (US crop insurance, corn, 977 counties × 24 years, RMA): after a per-state year index, neighbouring counties' noise correlates 0.48 ± 0.04 (< 50 km), 0.23 (50–100), 0.09 (100–150), 0 beyond 150 km; within a state the mean ρ̂ is −0.000 (forced near −1/(J − 1) by removing a year effect estimated from the same counties, so S86's −0.01 says nothing about local correlation); held out (leave one year out, or 5 / 10 years before), no existing fit beats BS beyond chance (common ρ sees nothing after the year index; the unstructured Σ̂ ties, ±1–2 points; on raw data with 5 years the common-ρ fit and its BLUP break down) |
 | S105 | `runs/layer-breakeven.js` | Layer slices of a compound-Poisson cell (lognormal sizes, layers 0–25k–100k–∞, noise correlations 0.13–0.52): split's bias 23–30 % of the floor; the fitted matrix blend (PSD Λ̂) beats split from J ≈ 15–25 cohorts (T = 5), the rule J* = 1 + (P + 1)q/β (20, 63) is conservative; the closed-form first-order price tracks the Monte Carlo from J ≈ 20 at the larger volume and overstates it at the smaller (the PSD projection helps); also: the LCG of three scripts overflowed, S69 and S104 rerun |
@@ -1777,4 +1778,31 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`): any fit's held-out gain is at most its level-MSE
   gain times the level share; for modelling correlation (Finding 19) at most `δ²` times the share. Thread S106 →
   Finding 64 → S107 → Finding 65.
+
+- S108. *[numerical]* **Thin crop data: Finding 65's gate says nothing to gain from the correlation, and held out
+    nothing is gained** (exploration, owner 2026-12-01: S107 on the counties it dropped and on short histories).
+    `runs/rma-corn-thin.js` (reuses S107's fits from `rma-corn-dist.js`), output `rma-corn-thin-w5.out.txt`.
+    Counties with positive corn liability in every year down to $1000 (`RMA_MIN`): 1,657, of which 680 "small"
+    (< $1M in some year, the ones S106/S107 dropped; 4% of the liability in the 20 states with ≥ 30 counties).
+    Per state, fit on the 5 years before each held-out year (2006–2024), as S107. **Gate first** (Finding 65 on
+    dist's `K̂` as if true, one inverse of `K̂`): level share `M/(M + N)` (median over windows) 0.3–11% for small
+    counties and 1–14% for large; the bound on the held-out gain of modelling the correlation, `(M_ign − M)/(M_ign
+    + N)`, ≤ 1.7% with the state index divided out and ≤ 5.6% raw (where `r∞` carries the year effect). Small
+    counties do not have larger shares than large ones: their `σ̃ⱼ²/wⱼ` grows with their thinness as fast as the
+    level error. 136 of 760 state-windows have share ≥ 10% (GA, MS, PA, IN, TN mostly). **Held out** (liability-
+    weighted, pool = 100, SE against BS with years as replicates): small counties, year index removed,
+    relativities: squared error BS 106.5, corrBS ρ = 0 101.5 (±2.7), dist 101.9 (±3.2), RMA 191 (±26); deviance BS
+    93.2, ρ = 0 92.2 (±1.2), dist 93.4 (±1.5), RMA 114.2 (±6.5). Large counties: dist within ±2 of BS. In the
+    gated state-windows only: small, adj rel, deviance BS 82.8, ρ = 0 82.1, dist 82.4, RMA 99.7; dist never
+    better than ρ = 0 by more than its SE. So the gain over BS on small counties is per-county variances (as S86,
+    S106), not the correlation. On raw data dist breaks down on deviance (140, ±13): with 5 years `r∞` absorbs the
+    year effect, as corrBS did in S106. **RMA's circle rule** (literature §10ai; no loss cap, liability for acres)
+    loses most on small counties: its `a` is a variance of about 6 circle means, so `Z` is noisy, and the
+    complement is the neighbours, whose noise is the county's own (S106). **Consequence.** The thread S106 →
+    Finding 64 → S107 → Finding 65 → S108 ends here: crop data have the thesis's cross-cohort noise correlation,
+    but neither long nor short histories, large nor small counties, leave a level share large enough for it to pay
+    on next year's county rates; the gate computed it in advance in every state. Not tried: totals over
+    neighbouring counties (reinsurance or fund allocation), where the correlation adds up rather than averages out.
+  *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`) is the gate; that its bound is small here is this
+  data set's (level share ≤ 14%).
 

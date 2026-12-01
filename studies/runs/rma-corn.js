@@ -14,7 +14,7 @@
 const fs = require('fs'), path = require('path');
 const E = require('../../app/engine.js');
 const sum = (a) => a.reduce((s, x) => s + x, 0);
-const MIN = require.main === module ? +(process.argv[2] || 1) : 1;
+const MIN = require.main === module ? +(process.argv[2] || 1) : +(process.env.RMA_MIN || 1);   // RMA_MIN: liability floor when required (rma-corn-thin.js)
 const dir = path.join(__dirname, '../data/rma');
 const Y0 = 2001, T = 24;
 

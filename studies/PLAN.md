@@ -358,6 +358,10 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
+- *Parked (2026-12-01, after S108: the crop thread S106–S108 and Findings 64–65 is complete).* A noise correlation
+  between counties is real in crop data but cannot pay on next year's county rates (level share ≤ 14% even with 5
+  years and small counties; Finding 65's bound ≤ 1.7%). Return only for totals over neighbouring cohorts (a
+  reinsurance or fund-allocation question), where the correlation adds up: `Var(Σ)` with and without `C`.
 - *Parked (owner, 2026-11-25: a size trend is niche; tariffs usually carry size already).* Volume trend as a
   design column (S62): the offset `E μⱼ = α + γ log wⱼ`, a fit "BLUP with log volume" (`res:blup`,
   X = `[1, log w]`). Build only if real data show a slope: regress `μ̂ⱼ` on `log wⱼ` with weights `1/(τ̂² + D̂ⱼ)`

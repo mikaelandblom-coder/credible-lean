@@ -15,7 +15,7 @@
 //     counties that border or corner it, any state), complement the circle's liability-weighted loss cost.
 //     Not modelled: RMA's 80th-percentile loss cap, net acres for P (liability here), the decision tree.
 // Fit data: raw, or with each state's multiplicative year index divided out (fit years only), as S106.
-// Run: node studies/runs/rma-corn-dist.js [MINJ=30] [WIN=0]
+// Run: node studies/runs/rma-corn-dist.js [MINJ=30] [WIN=0]   (its fits are reused by rma-corn-thin.js)
 'use strict';
 const fs = require('fs'), path = require('path');
 const E = require('../../app/engine.js');
@@ -113,6 +113,8 @@ function rmaRule(js, Xall, Wall) {   // per county of the state: circle = itself
   });
 }
 
+module.exports = { distFit, rhoZero, rmaRule, adjustAll, nbr };
+if (require.main === module) {
 const names = ['pool', 'BS', 'cBS r=0', 'RMA', 'dist', 'dist BLUP'];
 const LOSS = { se: (p, y) => (p - y) ** 2, pd: (p, y) => 2 * ((y > 0 ? y * Math.log(y / Math.max(p, 1e-9)) : 0) - (y - p)) };
 const big = D.states.map((s, i) => ({ s, js: D.sid.map((x, j) => (x === i ? j : -1)).filter((j) => j >= 0) })).filter((g) => g.js.length >= MINJ);
@@ -187,4 +189,5 @@ if (!WIN) {
     }
     console.log(`  ${adj ? 'adj' : 'raw'}: ` + rows.join(' | '));
   }
+}
 }
