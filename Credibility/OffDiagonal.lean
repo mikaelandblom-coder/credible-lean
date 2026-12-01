@@ -1,6 +1,7 @@
 import Mathlib
 import Credibility.ForMathlib.Matrix.Spectrum
 import Credibility.ForMathlib.BigOperators.Pairs
+import Credibility.ForMathlib.Matrix.Hadamard
 
 /-!
 # Tapering a positive semidefinite matrix
@@ -10,7 +11,7 @@ Multiplying a covariance matrix `K` entrywise by a *correlation matrix* `R`
 positive semidefinite, and positive definite if `K` is: this is the Schur
 product theorem (Mathlib's `Matrix.PosSemidef.hadamard`), plus an
 Oppenheim-type strengthening for the definite case (`R` need not be
-definite). Covariance tapering (Furrer–Genton–Nychka 2006) is this operation.
+definite; `Matrix.PosDef.hadamard_of_diag_pos` in `ForMathlib/Matrix/Hadamard`). Covariance tapering (Furrer–Genton–Nychka 2006) is this operation.
 
 Two tapers are corollaries:
 * **damping**: multiplying the off-diagonal entries by `ρ ∈ [0,1]`
@@ -34,21 +35,6 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-! ### The general result: a correlation matrix as taper -/
 
-/-- **Oppenheim-type Schur product theorem**: if `A ≻ 0` and `B ⪰ 0` has a
-positive diagonal, then `A ⊙ B ≻ 0`. Write `A = (A - c·1) + c·1` with
-`A - c·1 ⪰ 0`; then `A ⊙ B = (A - c·1) ⊙ B + c·diag(B)`, a positive
-semidefinite plus a positive definite diagonal matrix. -/
-theorem posDef_hadamard_of_diag_pos {A B : Matrix n n ℝ} (hA : A.PosDef) (hB : B.PosSemidef)
-    (hd : ∀ i, 0 < B i i) : (A ⊙ B).PosDef := by
-  obtain ⟨c, hc, hAc⟩ := hA.exists_posSemidef_sub_smul_one
-  have h : A ⊙ B = (A - c • 1) ⊙ B + c • diagonal B.diag := by
-    ext i j
-    by_cases h : i = j
-    · subst h; simp [hadamard]; ring
-    · simp [hadamard, h, Matrix.one_apply_ne h]
-  rw [h]
-  exact PosDef.posSemidef_add (hAc.hadamard hB) ((PosDef.diagonal hd).smul hc)
-
 omit [Fintype n] [DecidableEq n] in
 /-- Tapering by a correlation matrix keeps the variances. -/
 theorem hadamard_diag_of_corr {R K : Matrix n n ℝ} (hR1 : ∀ i, R i i = 1) (i : n) :
@@ -67,7 +53,7 @@ then `R ⊙ K ≻ 0`. `R` itself need not be definite (e.g. `R = 11ᵀ`). -/
 theorem posDef_hadamard_of_corr {R K : Matrix n n ℝ} (hR : R.PosSemidef) (hR1 : ∀ i, R i i = 1)
     (hK : K.PosDef) : (R ⊙ K).PosDef := by
   rw [hadamard_comm]
-  exact posDef_hadamard_of_diag_pos hK hR fun i => by rw [hR1]; exact one_pos
+  exact hK.hadamard_of_diag_pos hR fun i => by rw [hR1]; exact one_pos
 
 /-! ### Damping: multiplying the off-diagonal entries by `ρ` -/
 
@@ -118,7 +104,7 @@ theorem posSemidef_shrinkOffDiag {A : Matrix n n ℝ} (hA : A.PosSemidef) {ρ : 
 theorem posDef_shrinkOffDiag {A : Matrix n n ℝ} (hA : A.PosSemidef) {ρ : ℝ}
     (h0 : 0 ≤ ρ) (h1 : ρ < 1) (hd : ∀ i, 0 < A i i) : (shrinkOffDiag ρ A).PosDef := by
   rw [shrinkOffDiag_eq_hadamard, shrinkOffDiag_one_eq]
-  exact posDef_hadamard_of_diag_pos
+  exact PosDef.hadamard_of_diag_pos
     (PosDef.posSemidef_add (posSemidef_ones.smul h0) (PosDef.one.smul (sub_pos.mpr h1))) hA hd
 
 /-! ### The distance taper `ρ^|tᵢ - tⱼ|` -/
