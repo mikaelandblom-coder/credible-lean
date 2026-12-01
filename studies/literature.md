@@ -1985,3 +1985,13 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   binned distance functions. What is not seen: a credibility treatment where the complement's error is
   correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the
   thesis's `cov(μ̂ⱼ, μ̂)` term; a held-out test of whether a distance-structured noise covariance gains.
+
+## Bibliography pass (third review, 2026-12-01)
+Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
+venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),
+*Credibility: Theory and Applications*, 129–163 (two citing ASTIN papers agree); Wang, Fuller & Qu (2008),
+Survey Methodology 34(1), 29–36 (Statistics Canada catalogue 12-001-X200800110619); Gerber & Jones (1975), TSA 27,
+from p. 31: the end page differs between records (46 or 52, perhaps with discussion), so only the start is given;
+also reprinted in Kahn (ed.), 89–105. Not found in an open record, left as they were: the pages of Bühlmann &
+Straub (1970) and of Henderson (1963); the pages of Robbin (2013) and Parodi & Bonche (2010) (Variance).
+

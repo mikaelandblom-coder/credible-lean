@@ -179,27 +179,27 @@ the version with volumes that most insurers use. The paper adds four things.
     no hand-set parameters, the price of fitting Bühlmann--Straub in closed form
     and a rule for when a richer fit pays, the exact bias of weights estimated
     from skewed data, and the sign of the cross term under heavy tails.
-  \item \emph{One machinery for further situations, machine-checked}
+  \item \emph{One machinery for further situations}
     (Section~\ref{sec:extensions}): unequal histories, levels shared within
     groups, choosing the cohorts, monthly data with a common factor and a
-    season, and several quantities per cohort, each a new $K$. Every result is
-    proved in Lean, and the formalization found the gaps and counterexamples
-    collected in Appendix~\ref{app:changes}.
-  \item \emph{A formalized base for credibility.} The classical results the
+    season, and several quantities per cohort, each a new $K$, so the results
+    above apply to each without new derivations.
+  \item \emph{A formalized base for credibility.} Every result the paper
+    calls proved, new or classical, is proved in Lean. The classical results the
     paper builds on (Bühlmann--Straub, the GLS weights, the best linear
     unbiased predictor, Henderson's mixed-model equations, hierarchical
     credibility, the error split of a fitted predictor) are themselves proved
     in Lean, in one notation and as special cases of a few theorems about $K$.
     Results scattered over fifty years of papers, each with its own notation
     and assumptions, become one checked library that later work can build on
-    without deriving them again; formalizing them is how the gaps above were
-    found.
+    without deriving them again. Formalizing them, and the thesis, found the
+    gaps and counterexamples collected in Appendix~\ref{app:changes}.
 \end{enumerate}
 \emph{Classical, and used as such:} the blend and the best factor, the GLS
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
 within a period in the Bühlmann--Straub model (Poon and Lu 2015), the error split
 of a fitted predictor (Kackar and Harville 1984), and hierarchical credibility.
-Section~\ref{sec:data} fits four public data sets,
+Section~\ref{sec:data} fits three public data sets,
 Section~\ref{sec:related} maps the results to the literature one by one, and
 Section~\ref{sec:conclusion} sums up what changes in practice.
 

@@ -21,6 +21,8 @@ are not listed.
 - Three public data sets, watch-outs: the entity and class bootstraps are conditional on the years observed.
 - The Wisconsin property fund: the held-out shrinkage factor is now fitted with the GLM and its Tweedie power refitted in each inner fold (results unchanged, S98, S99).
 - References: Yang and Wang (2024) title and authors checked; *Loss Data Analytics* added with the data files' location.
+- References: a finishing pass adds volume, issue, pages and author initials to about 45 entries, checked against open records.
+- Introduction: contribution 3 (further situations) no longer repeats the Lean claim; contribution 4 carries the formalization and the gaps it found. Section 9 is announced as three public data sets, not four.
 
 ## 2026-11-30
 - Corrected: the Wisconsin layer comparison (S104) was rerun with a fixed random-number generator. The matrix blend beats split in 92% of bootstrap refits but ties on average (not "14% better"); unsplit costs about 1.8 floors (not 2.6).
