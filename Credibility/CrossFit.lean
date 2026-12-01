@@ -446,5 +446,56 @@ theorem abs_integral_heldOutDiff_le [IsProbabilityMeasure P] [Nonempty J] {w : J
   field_simp
   ring
 
+/-! ### How much a better level estimate can gain held out (Finding 65, S107)
+
+A held-out year's mean score is the level MSE plus the year's own noise price
+(`integral_heldOutScore`). A rule `A` whose level MSE is at least `1/κ` of rule `B`'s
+(`M_B ≤ κ M_A`, e.g. Finding 19 with `B` ignoring the correlation and `A` the BLUP) can then gain at
+most the fraction `1 − 1/κ` of `B`'s level MSE, i.e. `(1 − 1/κ)·M_B/(M_B + N)` of `B`'s held-out
+score: the level share `M_B/(M_B + N)` caps any held-out gain, whatever the noise distribution. -/
+
+/-- **The held-out gain is capped by the level MSE.** If `M_B ≤ κ M_A` (`κ > 0`), then
+`E score_B − E score_A ≤ (1 − 1/κ)·M_B`, for every distribution. -/
+theorem heldOut_gain_le (w : J → ℝ) {pA pB lev ε : J → Ω → ℝ}
+    (hA : ∀ j, MemLp (pA j) 2 P) (hB : ∀ j, MemLp (pB j) 2 P)
+    (hlev : ∀ j, MemLp (lev j) 2 P) (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0)
+    (hindA : ∀ j, IndepFun (fun ω => pA j ω - lev j ω) (ε j) P)
+    (hindB : ∀ j, IndepFun (fun ω => pB j ω - lev j ω) (ε j) P) {κ : ℝ} (hκ : 0 < κ)
+    (hM : P[loss w pB lev] ≤ κ * P[loss w pA lev]) :
+    P[score w pB (fun j ω => lev j ω + ε j ω)] - P[score w pA (fun j ω => lev j ω + ε j ω)]
+      ≤ (1 - κ⁻¹) * P[loss w pB lev] := by
+  rw [integral_heldOutScore_sub w hB hA hlev hε hm hindB hindA]
+  have : κ⁻¹ * P[loss w pB lev] ≤ P[loss w pA lev] := by
+    rw [inv_mul_le_iff₀ hκ]; exact hM
+  linarith
+
+/-- **As a share of the held-out score.** With nonnegative weights, the relative held-out gain of `A`
+over `B` is at most `(1 − 1/κ)` times `B`'s level share `M_B/(M_B + Σⱼ wⱼ Var εⱼ)`. -/
+theorem heldOut_gain_div_le (w : J → ℝ) (hw : ∀ j, 0 ≤ w j) {pA pB lev ε : J → Ω → ℝ}
+    (hA : ∀ j, MemLp (pA j) 2 P) (hB : ∀ j, MemLp (pB j) 2 P)
+    (hlev : ∀ j, MemLp (lev j) 2 P) (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0)
+    (hindA : ∀ j, IndepFun (fun ω => pA j ω - lev j ω) (ε j) P)
+    (hindB : ∀ j, IndepFun (fun ω => pB j ω - lev j ω) (ε j) P) {κ : ℝ} (hκ : 0 < κ)
+    (hM : P[loss w pB lev] ≤ κ * P[loss w pA lev]) :
+    (P[score w pB (fun j ω => lev j ω + ε j ω)] - P[score w pA (fun j ω => lev j ω + ε j ω)])
+        / P[score w pB (fun j ω => lev j ω + ε j ω)]
+      ≤ (1 - κ⁻¹) * (P[loss w pB lev] / (P[loss w pB lev] + ∑ j, w j * Var[ε j; P])) := by
+  have hS := integral_heldOutScore w hB hlev hε hm hindB
+  have hN : 0 ≤ ∑ j, w j * Var[ε j; P] :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (variance_nonneg _ _)
+  have hL : 0 ≤ P[loss w pB lev] :=
+    integral_nonneg fun ω => Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (sq_nonneg _)
+  rw [hS, mul_div_assoc']
+  exact div_le_div_of_nonneg_right
+    (by rw [← hS]; exact heldOut_gain_le w hA hB hlev hε hm hindA hindB hκ hM) (by linarith)
+
+/-- **Finding 19's ratio as a gain.** For the two-sided bound
+`κ = (2 + δ₊ − δ₋)²/(4(1 − δ₋)(1 + δ₊))` of `Core.linMse_ignoreCorr_le_two_sided`,
+`1 − 1/κ = ((δ₋ + δ₊)/(2 + δ₊ − δ₋))²`; with `δ₋ = δ₊ = δ` it is `δ²`. -/
+theorem one_sub_inv_kantorovich {δm δp : ℝ} (h : 2 + δp - δm ≠ 0) :
+    1 - (4 * ((1 - δm) * (1 + δp)) / (2 + δp - δm) ^ 2) = ((δm + δp) / (2 + δp - δm)) ^ 2 := by
+  field_simp
+  ring
+
 end CrossFit
 end Credibility

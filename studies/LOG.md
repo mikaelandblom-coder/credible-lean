@@ -1774,6 +1774,6 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     whose noise is correlated with the county's own, which a circle rule does not discount). Where it could matter:
     short histories or small cohorts (level MSE a large share of the noise), and portfolio aggregates over
     neighbours (the correlation adds up in a sum, not in one county's rate).
-  *General:* the split "held-out error = new noise + level error" bounds any fit's held-out gain by its level-MSE gain
-  times the level share; with Finding 19's `1/(1 − δ²)` this caps the gain of modelling correlation at
-  `(1 − (1 − δ²)) · share`. A candidate Lean corollary of Findings 19 and 60 (open). Thread S106 → Finding 64 → S107.
+  *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`): any fit's held-out gain is at most its level-MSE
+  gain times the level share; for modelling correlation (Finding 19) at most `δ²` times the share. Thread S106 →
+  Finding 64 → S107 → Finding 65.

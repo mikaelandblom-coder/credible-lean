@@ -151,6 +151,45 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   (\texttt{studies/runs/holdout-power.js}).
 \end{remark}
 
+\begin{theorem}[The held-out gain is capped by the level MSE]\label{thm:heldOut_gain_le}
+  \lean{Credibility.CrossFit.heldOut_gain_le, Credibility.CrossFit.heldOut_gain_div_le}
+  \leanok
+  \uses{cor:heldOutScore_sub, thm:heldOutScore}
+  Under the hypotheses of Corollary~\ref{cor:heldOutScore_sub}, if the true losses satisfy
+  $M_B \le \kappa M_A$ with $\kappa > 0$, then
+  $\mathbb E\,\mathrm{score}_B - \mathbb E\,\mathrm{score}_A \le (1 - 1/\kappa)M_B$. With $w \ge 0$, as a share
+  of $B$'s held-out score: at most $(1 - 1/\kappa)\,M_B/(M_B + \sum_j w_j\operatorname{Var}\varepsilon_j)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:heldOutScore_sub, thm:heldOutScore}
+  The difference of the scores is $M_B - M_A \le M_B - M_B/\kappa$
+  (Corollary~\ref{cor:heldOutScore_sub}); $B$'s score is $M_B$ plus the price
+  (Theorem~\ref{thm:heldOutScore}).
+\end{proof}
+
+\begin{lemma}[Finding 19's ratio as a gain]\label{lem:one_sub_inv_kantorovich}
+  \lean{Credibility.CrossFit.one_sub_inv_kantorovich}
+  \leanok
+  For $\kappa = (2 + \delta_+ - \delta_-)^2/(4(1-\delta_-)(1+\delta_+))$ of
+  Corollary~\ref{cor:Core_ignoreCorr_two_sided},
+  $1 - 1/\kappa = \bigl((\delta_- + \delta_+)/(2 + \delta_+ - \delta_-)\bigr)^2$; with
+  $\delta_- = \delta_+ = \delta$ it is $\delta^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Clear the denominators.
+\end{proof}
+
+\begin{remark}[Finding 65: modelling correlation gains at most $\delta^2$ of the level share]\label{rem:heldOut_gain}
+  \uses{thm:heldOut_gain_le, lem:one_sub_inv_kantorovich, cor:Core_ignoreCorr_two_sided}
+  A held-out year's error is its own noise plus the level error, and only the level error depends on the
+  fit. So no fit gains more than its level-MSE gain times the level share of the held-out error; for the
+  BLUP against Bühlmann--Straub with the true variances (Finding 19) that is at most $\delta^2$ times the
+  share. In S107 (corn counties, 23 years) the share is about 3\%, so modelling even a strong local noise
+  correlation can gain at most about $0.5\%$ held out, below what 23 held-out years can see.
+\end{remark}
+
 \begin{corollary}[Cross-fitting]\label{cor:crossFitScore}
   \lean{Credibility.CrossFit.integral_crossFitScore}
   \leanok

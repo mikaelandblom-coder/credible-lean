@@ -134,7 +134,7 @@ may need a paragraph.)
 - [ ] S106 (2026-12-01): §9 "What the three agree on" is stale: crop insurance (RMA, corn, 977 counties × 24 years)
   shows noise correlation between neighbouring counties beyond a state year effect (0.48 < 50 km, ≈ 0 beyond
   150 km), but no existing fit gains from it held out. Also: a pooled ρ̂ ≈ 0 after removing a year effect from
-  the same cohorts is forced (≈ −1/(J − 1)): Finding 64; §9's workers' comp bullet now says so. S107 (2026-12-01): a distance-structured correlation fits (R ≈ 50 km) but gains nothing held out (≤ 0.5 % at K̂; RMA's circle rule no better than BS). A fourth data set subsection, or a paragraph, once the spatial
+  the same cohorts is forced (≈ −1/(J − 1)): Finding 64; §9's workers' comp bullet now says so. S107 (2026-12-01): a distance-structured correlation fits (R ≈ 50 km) but gains nothing held out (≤ 0.5 % at K̂; RMA's circle rule no better than BS); why, for every distribution: Finding 65 (a held-out gain is capped by the level share), a sentence for the held-out section too. A fourth data set subsection, or a paragraph, once the spatial
   thread settles.
 - (Cleared 2026-11-30: §9 The Wisconsin property fund, review closed: a summary paragraph "What the fund shows" and what is left open.)
 - (Cleared 2026-11-30: Findings 59–61 and S103–S104, in §8.5 "Fitted layer moments", §9 and the held-out paragraph.)

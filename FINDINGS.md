@@ -64,6 +64,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
 | 60 | Held-out years rarely choose between two good fits | proved |
 | 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
+| 65 | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
 
 **Cohorts observed over different periods**
 
@@ -1304,5 +1305,23 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    unequal volumes, which weights pairs by `σ̂ᵢσ̂ⱼ` rather than `√(vᵢvⱼ)`. Literature: the same `−1/(n − 1)` is
    the mean correlation of deviations from a sample mean (the exchangeable correlation's lower bound), and in
    spatial statistics Moran's `I` has expectation `−1/(n − 1)` under no autocorrelation.
+
+65. **A better level estimate gains little held out when the level error is a small share (proved:
+   `CrossFit.heldOut_gain_le`, `heldOut_gain_div_le`, `one_sub_inv_kantorovich`; numerical: S107).** Owner's
+   question after S107 (a strong local noise correlation between counties, modelled, gains nothing held out): is
+   that a property of the data or of held-out scoring? Of scoring, for every distribution. A held-out year's mean
+   score is the rule's level MSE `M` plus the year's noise price `N = Σⱼ wⱼ Var εⱼ` (`integral_heldOutScore`), and
+   `N` is the same for every rule. So if rule `B`'s level MSE is at most `κ` times rule `A`'s, `A` beats `B` held out
+   by at most `(1 − 1/κ)·M_B`, i.e. by at most the fraction `(1 − 1/κ)·M_B/(M_B + N)` of `B`'s score. For the BLUP
+   against Bühlmann–Straub with the true variances (Finding 19's two-sided `κ`), `1 − 1/κ =
+   ((δ₋ + δ₊)/(2 + δ₊ − δ₋))²`, `δ²` when the bounds agree. Counterexample to "a correlation strong enough to see
+   should pay held out": S107's corn counties, neighbour correlation ≈ 1 at short distance and range ≈ 50 km, yet at
+   the fitted `K̂` ignoring it costs only 3–17 % of the level MSE and the level MSE is about 3 % of one year's noise:
+   at most ≈ 0.5 % of the held-out error, below the ±1 point that 23 held-out years resolve (Finding 60). For
+   practice: before fitting a richer covariance, estimate the level share `M/(M + N)` (from the fitted `K̂`: the
+   blend's level MSE against `σ̂ⱼ²/wⱼ`); with long histories it is small and no fit of the noise structure can pay
+   on next year's rates. It pays where the share is large: short histories, small cohorts, and totals over
+   correlated cohorts (where the noise does not average out). Not covered: `κ` estimated rather than known (the
+   plug-in price, Findings 18, 39), and a held-out year whose noise depends on the fitted years (trends).
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

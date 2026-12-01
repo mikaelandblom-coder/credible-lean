@@ -1467,7 +1467,7 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
 \use Compare two groupings by the difference of their held-out scores: the price cancels. Average over the years left out.
 \begin{caveat}
   It scores the rule fitted on the other years. The winner's score is optimistic again: $E\min \le \min E$; report it from a further fold.
-  With few years it rarely decides between two good fits: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Finding 60).
+  With few years it rarely decides between two good fits: one year's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Finding 60), and a fit with $M_B \le \kappa M_A$ gains at most $(1 - 1/\kappa)\,M_B/(M_B + \sum_j w_j\Var\varepsilon_j)$ of the score (Finding 65).
 \end{caveat}
 \lean{Credibility.CrossFit.integral_heldOutScore_sub}
 \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
@@ -2185,6 +2185,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.YearEffect.removed_cov_weighted}
   \lean{Credibility.YearEffect.pair_sum_removed}
   \lean{Credibility.YearEffect.rhoPooled_removed_le}
+  \item[{65. A held-out gain is capped by the level share.}] If $M_B \le \kappa M_A$, rule $A$ beats $B$ held out by at most $(1 - 1/\kappa)\,M_B/(M_B + \sum_j w_j\Var\varepsilon_j)$ of $B$'s score; modelling correlation (Finding 19): $1 - 1/\kappa = ((\delta_- + \delta_+)/(2 + \delta_+ - \delta_-))^2$. S107: level share $\approx 3\%$, gain $\le 0.5\%$.
+  \lean{Credibility.CrossFit.heldOut_gain_div_le}
+  \lean{Credibility.CrossFit.one_sub_inv_kantorovich}
 \end{description}
 
 \end{document}
