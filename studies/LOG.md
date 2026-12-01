@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S106, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S107, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S107 | `runs/rma-corn-dist.js` | A distance-structured noise correlation on the corn counties (ρ = r∞ + r₀e^(−d/R), fitted per pair; after the year index r₀ ≈ 1, R ≈ 30–120 km): held out it ties BS (±1), its BLUP is worse on raw data; RMA's own circle rule is no better than BS (worse with 10 years); why: if K̂ were true, ignoring correlation costs 3–17 % of the level MSE, but the level MSE is only ≈ 3 % of a year's noise, so ≤ 0.5 % of held-out error |
 | S106 | `runs/rma-corn.js`, `runs/rma-corn-loyo.js` | First real data with cross-cohort noise correlation beyond a year effect (US crop insurance, corn, 977 counties × 24 years, RMA): after a per-state year index, neighbouring counties' noise correlates 0.48 ± 0.04 (< 50 km), 0.23 (50–100), 0.09 (100–150), 0 beyond 150 km; within a state the mean ρ̂ is −0.000 (forced near −1/(J − 1) by removing a year effect estimated from the same counties, so S86's −0.01 says nothing about local correlation); held out (leave one year out, or 5 / 10 years before), no existing fit beats BS beyond chance (common ρ sees nothing after the year index; the unstructured Σ̂ ties, ±1–2 points; on raw data with 5 years the common-ρ fit and its BLUP break down) |
 | S105 | `runs/layer-breakeven.js` | Layer slices of a compound-Poisson cell (lognormal sizes, layers 0–25k–100k–∞, noise correlations 0.13–0.52): split's bias 23–30 % of the floor; the fitted matrix blend (PSD Λ̂) beats split from J ≈ 15–25 cohorts (T = 5), the rule J* = 1 + (P + 1)q/β (20, 63) is conservative; the closed-form first-order price tracks the Monte Carlo from J ≈ 20 at the larger volume and overstates it at the smaller (the PSD projection helps); also: the LCG of three scripts overflowed, S69 and S104 rerun |
 | S104 | `runs/lgpif-layer-price.js` | Price of fitted layer moments on the Wisconsin data (entity bootstrap around the full fit, exact extra MSE for the total; corrected rerun, S105): layers, matrix better than split in 92% of refits (median −10.6 % of the floor; split's known-moment bias 11.8) but a tie in the mean (+5.4 ± 6.1, heavy tail); size bands, matrix better in 86% (median −3.7, mean +4.0 ± 2.6); unsplit loses 180–230; Finding 61's cross term positive in both (0.6–0.8 × the fitted-zeros term) |
@@ -1743,6 +1744,36 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     Lu 2015 do for the thesis's `Σ`, by distance classes), and correlated levels for RMA's smoothing. Whether that
     gains over BS is the open question: with z = 0.3–0.95 at 23 years, the noise covariance moves the blend little.
   *General:* (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts: proved, Finding 64
-  (`YearEffect.lean`; weighted version for the pair estimator with volumes `wⱼₜ = vⱼuₜ`); open: (b) the gain of a distance-
-  structured `C` over BS, by the price of ignoring correlation (Findings 19, 20) at `K̂`.
+  (`YearEffect.lean`; weighted version for the pair estimator with volumes `wⱼₜ = vⱼuₜ`); (b) the gain of a distance-
+  structured `C` over BS: S107 (none held out; at `K̂` the price of ignoring it is ≤ 0.5 % of the held-out error).
 
+- S107. *[numerical]* **A distance-structured noise correlation on the crop data: real, fitted, and worth nothing
+    held out** (S106's open (b); `runs/rma-corn-dist.js`, outputs `rma-corn-dist.out.txt` (leave one year out) and
+    `rma-corn-dist-w10.out.txt` (10 years before)). Same data and held-out frame as S106 part 2 (12 states with ≥ 30
+    counties, liability-weighted, pool = 100, SE against BS with years as replicates). New fits: **dist**, the thesis
+    model with per-county `σ̃ⱼ²` (corrBS's) and `ρᵢⱼ = r∞ + r₀·exp(−dᵢⱼ/R)`, fitted by least squares on the pair
+    estimates `ρ̂ᵢⱼ` (Poon & Lu 2015 fit an exponential covariogram to binned `ρ̂` by WLS; here per pair, no bins,
+    no hand-set parameter: `R` on a 10–2000 km grid), `r∞, r₀ ≥ 0`, `r∞ + r₀ ≤ 1`, so `ρ ⪰ 0` (the exponential is a
+    valid correlation on the sphere, Gneiting 2013) and `K̂ ≻ 0` without projection; scored as the blend (eq. (26))
+    and the plug-in BLUP. **RMA**: RMA's county rule (literature §10ai), `Z = w/(w + v/a)` with the county's own `v`,
+    `a` the variance of the means in its circle (county plus counties bordering or cornering it, any state; median
+    6 neighbours), complement the circle's loss cost (no loss cap, liability for acres). **Fitted correlation:**
+    raw, `r∞` 0–0.5 (the year effect) plus `r₀` 0.3–1 with `R` 80–400 km; after the per-state index, `r∞ = 0` and
+    `r₀ ≈ 1`, `R` 30–120 km (median 49) in every state: S106's binned decay as a function. **Held out, leave one
+    year out** (squared error; deviance alike): adj rel BS 96.9, cBS ρ = 0 95.3, dist 95.5 (±1.1), dist BLUP 96.1
+    (±2.1), RMA 102.0 (±2.4); raw rel BS 91.8, dist 91.8, RMA 92.9, dist BLUP 99.5 (±5.0). **10 years before:** dist
+    within ±2 of BS; RMA 119 (adj rel, ±7) and 105.5 (raw rel); the dist BLUP breaks down on raw data (deviance
+    388). **Why nothing gains:** if the fitted `K̂` (dist, all 24 years) were the truth, the best blend's level MSE is
+    1.03–1.16 times the BLUP's and BS with the true variances ("ignore") 1.03–1.17 times (adj; raw 1.3–3.0, the year
+    effect), but the BLUP's level MSE is only 2.5–3.3 % (adj) of one year's noise variance `σ̃ⱼ²/wⱼ`. A held-out
+    year's error is that year's noise plus the level error (the new noise is independent of the fitted years), so
+    the best possible gain of modelling the correlation is about 0.17 × 3 % ≈ 0.5 % of the held-out error: below
+    the ±1 SE of 23 held-out years (Finding 60). **Consequence for practice:** with long histories (z high), a
+    noise correlation between cohorts, even a strong local one, does not move next year's rates enough to show or
+    to matter; RMA's local complement does not beat the state complement here either (it borrows from neighbours
+    whose noise is correlated with the county's own, which a circle rule does not discount). Where it could matter:
+    short histories or small cohorts (level MSE a large share of the noise), and portfolio aggregates over
+    neighbours (the correlation adds up in a sum, not in one county's rate).
+  *General:* the split "held-out error = new noise + level error" bounds any fit's held-out gain by its level-MSE gain
+  times the level share; with Finding 19's `1/(1 − δ²)` this caps the gain of modelling correlation at
+  `(1 − (1 − δ²)) · share`. A candidate Lean corollary of Findings 19 and 60 (open). Thread S106 → Finding 64 → S107.

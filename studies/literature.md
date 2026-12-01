@@ -1978,6 +1978,9 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   Liu & Ker (2023, AJAE), historical weather in rating (county LCRs, Illinois/Iowa). These smooth **levels**
   (densities, loss ratios); the noise correlation enters only as a nuisance. None removes a state year effect
   before measuring it, none notes that removing it forces the mean residual correlation to `−1/(J − 1)` (S106).
+- **Gneiting (2013)**, *Strictly and non-strictly positive definite functions on spheres*, Bernoulli 19(4)
+  (not fetched; known result): the exponential `exp(−d/R)` of great-circle distance is a valid correlation on the
+  sphere for every `R`. **Used** in S107 so that the fitted distance correlation needs no PSD projection.
 - **For us.** What is used: RMA's practice as the benchmark (BS per county, complement = neighbours) and Schnapp's
   binned distance functions. What is not seen: a credibility treatment where the complement's error is
   correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the

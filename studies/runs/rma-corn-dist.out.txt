@@ -1,0 +1,35 @@
+leave one year out (fit on the other 23)
+states with ≥ 30 counties: IA 99, IL 93, IN 84, KS 75, MI 37, MN 66, MO 60, NE 86, OH 61, SD 48, TX 30, WI 55
+circle: neighbours per county (border or corner, among the 977 counties) median 6, none for 3
+
+fitted correlation by distance, ρ = r∞ + r₀·exp(−d/R), median over fits:  state: raw r∞ r₀ R | adj r∞ r₀ R
+  IA  raw 0.32 0.62  119  | adj 0.00 1.00   49
+  IL  raw 0.39 0.48  342  | adj 0.00 1.00   58
+  IN  raw 0.52 0.27  141  | adj 0.00 1.00   34
+  KS  raw 0.25 0.75  119  | adj 0.00 1.00   70
+  MI  raw 0.25 0.65   83  | adj 0.00 1.00   29
+  MN  raw 0.16 0.74  240  | adj 0.00 0.90   49
+  MO  raw 0.00 0.92  408  | adj 0.00 1.00   49
+  NE  raw 0.23 0.51  141  | adj 0.00 0.95   41
+  OH  raw 0.07 0.76  169  | adj 0.00 1.00   34
+  SD  raw 0.00 1.00  141  | adj 0.00 1.00   49
+  TX  raw 0.00 1.00  201  | adj 0.00 0.86  119
+  WI  raw 0.08 0.86  169  | adj 0.00 1.00   49
+
+squared error, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                       pool            BS       cBS r=0           RMA          dist     dist BLUP
+  raw abs        100.0 ±1.1     97.8 ±0.0     97.3 ±0.8     97.5 ±0.5     98.7 ±2.8    106.0 ±6.0
+  raw rel        100.0 ±4.5     91.8 ±0.0     92.1 ±0.4     92.9 ±1.9     91.8 ±0.6     99.5 ±5.0
+  adj abs        100.0 ±1.4     97.4 ±0.0     97.4 ±0.5     97.8 ±0.3     97.5 ±0.6     97.9 ±1.6
+  adj rel        100.0 ±5.3     96.9 ±0.0     95.3 ±1.2    102.0 ±2.4     95.5 ±1.1     96.1 ±2.1
+
+Poisson deviance, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                       pool            BS       cBS r=0           RMA          dist     dist BLUP
+  raw abs        100.0 ±0.9     97.5 ±0.0     97.2 ±1.4     97.2 ±1.1    102.8 ±7.4   134.3 ±19.9
+  raw rel        100.0 ±2.2     94.0 ±0.0     94.4 ±0.3     93.3 ±2.1     93.9 ±0.6    105.1 ±4.0
+  adj abs        100.0 ±1.7     97.2 ±0.0     97.7 ±0.7     98.3 ±0.9     98.0 ±1.2     98.9 ±2.5
+  adj rel        100.0 ±4.1     93.4 ±0.0     93.6 ±0.3     95.7 ±1.3     93.7 ±0.3     93.6 ±1.6
+
+if K̂ (dist, all 24 years) were true: level MSE of blend / BLUP and ignore / BLUP, Finding 19's bound, BLUP level MSE as % of a year's noise
+  raw: IA 1.397 2.114 80.6 1.3% | IL 1.760 2.956 110.6 1.0% | IN 1.414 2.239 56.4 1.4% | KS 1.387 1.496 65.7 2.3% | MI 1.224 1.398 18.2 2.1% | MN 1.423 1.926 63.2 1.8% | MO 1.621 2.168 69.5 1.6% | NE 1.311 1.483 24.1 1.9% | OH 1.208 2.065 29.6 1.0% | SD 1.332 1.486 38.8 2.0% | TX 1.275 1.323 15.4 2.3% | WI 1.291 1.709 40.5 1.5%
+  adj: IA 1.122 1.128 6.6 2.5% | IL 1.161 1.167 11.5 3.0% | IN 1.082 1.084 4.6 3.3% | KS 1.133 1.138 8.2 3.0% | MI 1.025 1.026 1.8 3.3% | MN 1.085 1.091 4.2 2.8% | MO 1.093 1.097 5.2 2.6% | NE 1.054 1.055 4.6 2.9% | OH 1.086 1.090 3.9 2.7% | SD 1.081 1.087 4.9 3.0% | TX 1.112 1.121 4.1 2.6% | WI 1.077 1.080 5.4 3.2%

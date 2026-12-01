@@ -1,0 +1,31 @@
+fit window: the 10 years before each held-out year (held out 2011–2024)
+states with ≥ 30 counties: IA 99, IL 93, IN 84, KS 75, MI 37, MN 66, MO 60, NE 86, OH 61, SD 48, TX 30, WI 55
+circle: neighbours per county (border or corner, among the 977 counties) median 6, none for 3
+
+fitted correlation by distance, ρ = r∞ + r₀·exp(−d/R), median over fits:  state: raw r∞ r₀ R | adj r∞ r₀ R
+  IA  raw 0.23 0.64  201  | adj 0.00 1.00   49
+  IL  raw 0.28 0.59  408  | adj 0.00 1.00   58
+  IN  raw 0.35 0.38  287  | adj 0.00 1.00   41
+  KS  raw 0.38 0.61   83  | adj 0.00 0.96   70
+  MI  raw 0.02 0.78   70  | adj 0.00 1.00   34
+  MN  raw 0.00 0.87  408  | adj 0.00 0.99   41
+  MO  raw 0.00 0.94  408  | adj 0.00 1.00   41
+  NE  raw 0.24 0.41  169  | adj 0.00 0.73   49
+  OH  raw 0.01 0.71  201  | adj 0.00 1.00   34
+  SD  raw 0.00 1.00  141  | adj 0.00 1.00   49
+  TX  raw 0.12 0.88  240  | adj 0.00 0.92   99
+  WI  raw 0.03 0.77  169  | adj 0.00 1.00   49
+
+squared error, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                       pool            BS       cBS r=0           RMA          dist     dist BLUP
+  raw abs        100.0 ±0.7     98.7 ±0.0     97.4 ±1.3    100.4 ±1.4     98.2 ±4.8    107.2 ±8.0
+  raw rel        100.0 ±4.7     95.3 ±0.0     95.3 ±0.6    105.5 ±7.4     97.2 ±2.0   185.5 ±49.6
+  adj abs        100.0 ±1.5     98.7 ±0.0     99.0 ±0.9    100.4 ±0.5     98.9 ±1.4     99.6 ±2.8
+  adj rel        100.0 ±5.9    102.3 ±0.0     99.8 ±2.4    119.0 ±7.3    100.4 ±2.1    100.6 ±2.9
+
+Poisson deviance, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                       pool            BS       cBS r=0           RMA          dist     dist BLUP
+  raw abs        100.0 ±0.7     99.0 ±0.0     98.6 ±2.1    102.0 ±2.5   107.8 ±11.1   284.7 ±95.0
+  raw rel        100.0 ±1.8     97.7 ±0.0     98.6 ±0.5    105.8 ±5.9     99.6 ±1.6  388.1 ±120.9
+  adj abs        100.0 ±1.8     99.4 ±0.0    101.2 ±1.9    103.1 ±2.1    101.7 ±2.9    103.3 ±5.2
+  adj rel        100.0 ±5.3     99.1 ±0.0     99.7 ±0.4    108.7 ±3.8    100.2 ±0.5     98.4 ±2.2
