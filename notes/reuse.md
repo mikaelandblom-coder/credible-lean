@@ -41,5 +41,6 @@ Open (Lean chats, one step each, `lake build` after each)
    `lakefile` change, so test in **lean**.
 5. Next release (owner, 2026-12-01): first bump to the latest Lean and
    Mathlib (a lean chat), then state both versions in the release notes and
-   update the README's `rev`. Same for every release after. Module system (`allowNonModules`):
+   update the README's `rev`. Same for every release after.
+   Waits until the next release is due (owner, 2026-12-01: v3.0.0 just out). Module system (`allowNonModules`):
    revisit when Mathlib requires it.
