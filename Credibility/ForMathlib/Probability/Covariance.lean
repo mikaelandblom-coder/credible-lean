@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Probability.Moments.Covariance
 
 /-!
 # Covariance of sums

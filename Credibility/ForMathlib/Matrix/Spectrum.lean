@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.Order
 
 /-!
 # Spectral bounds for real symmetric matrices

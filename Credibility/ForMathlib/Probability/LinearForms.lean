@@ -1,4 +1,3 @@
-import Mathlib
 import Credibility.ForMathlib.Probability.Integrable
 
 /-!
