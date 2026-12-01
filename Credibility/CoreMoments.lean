@@ -1,5 +1,6 @@
 import Credibility.Core
 import Credibility.BlupMoments
+import Credibility.ForMathlib.Probability.Covariance
 
 /-!
 # The moment layer at the level of `K` and `L` (extension, distribution-free)
@@ -24,16 +25,6 @@ open Finset Matrix MeasureTheory ProbabilityTheory
 namespace Credibility
 
 variable {Ω : Type*} [MeasurableSpace Ω]
-
-/-- `cov(X + Y, Z + W)` expanded bilinearly. -/
-lemma cov_add_add {P : Measure Ω} [IsProbabilityMeasure P] {X Y Z W : Ω → ℝ}
-    (hX : MemLp X 2 P) (hY : MemLp Y 2 P) (hZ : MemLp Z 2 P) (hW : MemLp W 2 P) :
-    cov[fun ω => X ω + Y ω, fun ω => Z ω + W ω; P]
-      = cov[X, Z; P] + cov[X, W; P] + cov[Y, Z; P] + cov[Y, W; P] := by
-  rw [show (fun ω => X ω + Y ω) = X + Y from rfl, show (fun ω => Z ω + W ω) = Z + W from rfl,
-    covariance_add_left hX hY (hZ.add hW), covariance_add_right hX hZ hW,
-    covariance_add_right hY hZ hW]
-  ring
 
 /-- Eq. (6) in true mean squared error: if `X`, `Y`, `Z` (cohort estimate,
 portfolio estimate, target) have a common mean and the six second moments `m`,
@@ -252,7 +243,7 @@ theorem mse_forecast (hK : K.PosDef) (j : J) {ε : Ω → ℝ} (hε : MemLp ε 2
     rw [covariance_fun_sum_left (fun i => (E.est_memLp i).const_mul _) hε]
     simp [covariance_const_mul_left, hεest]
   have hY3 : Var[fun ω => E.level j ω + ε ω; P] = m'.varTarget := by
-    rw [hvar _ hY, cov_add_add hl hε hl hε, covariance_comm ε, hεlev, ← hvar _ hl,
+    rw [hvar _ hY, covariance_add_add hl hε hl hε, covariance_comm ε, hεlev, ← hvar _ hl,
       ← hvar _ hε, h3]
     simp [m']
   have hY5 : cov[E.est j, fun ω => E.level j ω + ε ω; P] = m'.covCohortTarget := by
@@ -558,15 +549,15 @@ def addCommon (C : J → Ω → ℝ) (R : Matrix J J ℝ) (hC : ∀ j, MemLp (C 
     rw [integral_add ((E.level_memLp j).integrable (by norm_num))
       ((hC j).integrable (by norm_num)), E.level_mean, hC0, add_zero]
   cov_est i j := by
-    rw [cov_add_add (E.est_memLp i) (hC i) (E.est_memLp j) (hC j), E.cov_est,
+    rw [covariance_add_add (E.est_memLp i) (hC i) (E.est_memLp j) (hC j), E.cov_est,
       covariance_comm (E.est i), hCe, hCe, hCC]
     simp
   cov_level_est i j := by
-    rw [cov_add_add (E.level_memLp i) (hC i) (E.est_memLp j) (hC j), E.cov_level_est,
+    rw [covariance_add_add (E.level_memLp i) (hC i) (E.est_memLp j) (hC j), E.cov_level_est,
       covariance_comm (E.level i), hCl, hCe, hCC]
     simp
   cov_level i j := by
-    rw [cov_add_add (E.level_memLp i) (hC i) (E.level_memLp j) (hC j), E.cov_level,
+    rw [covariance_add_add (E.level_memLp i) (hC i) (E.level_memLp j) (hC j), E.cov_level,
       covariance_comm (E.level i), hCl, hCl, hCC]
     simp
 

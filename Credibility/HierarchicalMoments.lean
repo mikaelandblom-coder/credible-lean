@@ -177,7 +177,7 @@ theorem cov_obsVal (h0 : 0 ≤ φ) (i j : J) {t s : T} (ht : t ∈ M.obs i) (hs 
     cov[N.obsVal μ i t, N.obsVal μ j s; P] = M.toModel.obsCovG grp φ i j t s := by
   rw [show N.obsVal μ i t = fun ω => N.toNoise.obsVal μ i t ω + N.common i ω from rfl,
     show N.obsVal μ j s = fun ω => N.toNoise.obsVal μ j s ω + N.common j ω from rfl,
-    cov_add_add (N.toNoise.memLp_obsVal μ i ht) (N.memLp_common i)
+    covariance_add_add (N.toNoise.memLp_obsVal μ i ht) (N.memLp_common i)
       (N.toNoise.memLp_obsVal μ j hs) (N.memLp_common j),
     N.toNoise.cov_obsVal μ i j ht hs, covariance_comm (N.toNoise.obsVal μ i t),
     N.cov_common_obsVal μ j i ht, N.cov_common_obsVal μ i j hs,

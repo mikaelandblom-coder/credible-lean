@@ -186,7 +186,7 @@ theorem cov_obs {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2) (i j : J) (t
       (fun b => N.cov_eff_obs μ (N.colEff_memLp b) (N.cov_col_η b) (N.cov_col_ε b) l u) k
   rw [show N.obs α2 β2 μ i t = fun ω => N.toNoise.obs μ i t ω + N.common α2 β2 i ω from rfl,
     show N.obs α2 β2 μ j s = fun ω => N.toNoise.obs μ j s ω + N.common α2 β2 j ω from rfl,
-    cov_add_add (N.toNoise.memLp_obs μ i t) (N.memLp_common α2 β2 i)
+    covariance_add_add (N.toNoise.memLp_obs μ i t) (N.memLp_common α2 β2 i)
       (N.toNoise.memLp_obs μ j s) (N.memLp_common α2 β2 j),
     N.toNoise.cov_obs μ i j t s, covariance_comm (N.toNoise.obs μ i t), hc, hc,
     N.cov_common hα hβ, obsCovX, obsCov, Crossed.levelCov_apply]

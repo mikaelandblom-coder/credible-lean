@@ -1,4 +1,5 @@
 import Credibility.ForMathlib.Matrix.Spectrum
+import Credibility.ForMathlib.Probability.Covariance
 import Credibility.Data
 import Credibility.Blend
 import Credibility.Weights

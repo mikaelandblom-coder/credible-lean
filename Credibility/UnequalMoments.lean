@@ -138,7 +138,7 @@ omit [Fintype J] [Fintype T] in
 for `t ∈ Tᵢ`, `s ∈ Tⱼ`. -/
 theorem cov_obsVal (i j : J) {t s : T} (ht : t ∈ M.obs i) (hs : s ∈ M.obs j) :
     cov[N.obsVal μ i t, N.obsVal μ j s; P] = M.toModel.obsCov i j t s := by
-  rw [N.obsVal_def μ i t, N.obsVal_def μ j s, cov_add_add (N.memLp_trueMean μ i) ((N.ε_memLp i t ht).const_mul _)
+  rw [N.obsVal_def μ i t, N.obsVal_def μ j s, covariance_add_add (N.memLp_trueMean μ i) ((N.ε_memLp i t ht).const_mul _)
     (N.memLp_trueMean μ j) ((N.ε_memLp j s hs).const_mul _)]
   rw [covariance_const_mul_right, covariance_comm (N.trueMean μ i) (N.ε j s), N.cov_ε_trueMean μ j i hs,
     covariance_const_mul_left, N.cov_ε_trueMean μ i j ht, covariance_const_mul_left,
