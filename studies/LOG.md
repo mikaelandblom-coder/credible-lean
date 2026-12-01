@@ -1743,7 +1743,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     would: a structured shock covariance, `C` in `Shock.lean` (Finding 23) as a function of distance (as Poon &
     Lu 2015 do for the thesis's `Σ`, by distance classes), and correlated levels for RMA's smoothing. Whether that
     gains over BS is the open question: with z = 0.3–0.95 at 23 years, the noise covariance moves the blend little.
-  *General:* (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts: proved, Finding 64
+  *General:* proved: (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts: proved, Finding 64
   (`YearEffect.lean`; weighted version for the pair estimator with volumes `wⱼₜ = vⱼuₜ`); (b) the gain of a distance-
   structured `C` over BS: S107 (none held out; at `K̂` the price of ignoring it is ≤ 0.5 % of the held-out error).
 
@@ -1777,3 +1777,4 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`): any fit's held-out gain is at most its level-MSE
   gain times the level share; for modelling correlation (Finding 19) at most `δ²` times the share. Thread S106 →
   Finding 64 → S107 → Finding 65.
+

@@ -12,6 +12,9 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-01
+- §9 is now "Four public data sets": new subsection US crop insurance (RMA corn counties): correlated noise between neighbouring counties is real and local; the pooled ρ̂ after a year index is forced to about −1/(J − 1) (Finding 64); modelling the correlation does not pay held out, because the level error is a small share of a year's error (Finding 65).
+- "What the four agree on": a fitted correlation is mostly a time effect; the cross-cohort case is real (crop) but pays only with short histories or for totals.
+- "Which fit to use": a held-out score rewards a better level estimate only in proportion to the level error's share (Finding 65).
 - Workers' compensation: the "−0.01 detrended" is the value removing a year index forces (about −1/(J − 1), Finding 64); it rules out a common correlation, not a local one.
 - Abstract: "every result is machine-checked" narrowed to every result the paper calls proved; simulation and data results are reported as such.
 - Three public data sets, "What the three agree on": new bullet: the correlation that paid is within a cohort (layers), none of the three data sets shows cross-cohort correlated noise beyond a common time effect.

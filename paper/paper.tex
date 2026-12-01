@@ -199,7 +199,7 @@ the version with volumes that most insurers use. The paper adds four things.
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
 within a period in the Bühlmann--Straub model (Poon and Lu 2015), the error split
 of a fitted predictor (Kackar and Harville 1984), and hierarchical credibility.
-Section~\ref{sec:data} fits three public data sets,
+Section~\ref{sec:data} fits four public data sets,
 Section~\ref{sec:related} maps the results to the literature one by one, and
 Section~\ref{sec:conclusion} sums up what changes in practice.
 
@@ -1418,8 +1418,10 @@ are proved unbiased; Appendix~\ref{app:changes} names them.)
 
 \paragraph{On real data.}
 
-Section~\ref{sec:data} fits three public data sets. For estimation they say
-two things: a fitted correlation has so far been a common time effect, and
+Section~\ref{sec:data} fits four public data sets. For estimation they say
+two things: a fitted correlation is mostly a common time effect (the one
+local correlation found, between neighbouring crop counties, does not pay held
+out), and
 the gain over Bühlmann--Straub comes from per-cohort noise variances, small
 and within chance on one portfolio (\study{86}, \study{90}).
 
@@ -2625,15 +2627,16 @@ with size bands the two are close (\study{104}).
 \file{notes/card-data.md} Step~6.}
 
 % ===========================================================================
-\section{Three public data sets}\label{sec:data}
+\section{Four public data sets}\label{sec:data}
 
-\oneline Three public data sets have been fitted: Hachemeister's US states,
-Klugman's workers' compensation classes and the Wisconsin Local Government
-Property Insurance Fund. Real data are a third kind of evidence, next to
+\oneline Four public data sets have been fitted: Hachemeister's US states,
+Klugman's workers' compensation classes, the Wisconsin Local Government
+Property Insurance Fund and US federal crop insurance by county. Real data are a third kind of evidence, next to
 the theorems and the simulations (Appendix~\ref{app:studies}): they show
 what a fit does on one portfolio, not what it does in general. Their value
-here has been the questions they raised: three of them led to Findings
-(\finding{51}, \finding{54}, \finding{55}), all three now proved in Lean.
+here has been the questions they raised: they led to Findings
+\finding{51}, \finding{54}, \finding{55}, \finding{64} and \finding{65}, all
+now proved in Lean.
 
 \paragraph{How they were scored.}
 Every fit is scored on years it has not seen: fit on the first years and
@@ -2821,18 +2824,55 @@ Left open: layer bounds chosen by a rule rather than given;
 trimming large claims at an optimal threshold with the excess priced
 separately (Gisler; robust credibility), not tried here.
 
-\paragraph{What the three agree on.}
+\subsection{US crop insurance}
+
+The US Department of Agriculture's Risk Management Agency publishes its
+insurance results by county, crop and year. Corn, 2001--2024: 977 counties
+with liability every year, loss cost (indemnity per liability) as the rate,
+liability as the volume, each state's counties as one portfolio. These are the
+first data here whose cohorts share local shocks: weather hits neighbouring
+counties together (\study{106}, \study{107}).
 \begin{itemize}
-  \item \emph{A fitted correlation between cohorts has so far been a common
+  \item \emph{Correlated noise between cohorts is real, and local.} After each
+    state's year index is divided out, the noise of counties less than 50~km
+    apart correlates $0.48$, falling to $0.09$ at 100--150~km and to 0 beyond
+    150~km, the same across a state border as within one.
+  \item \emph{The pooled $\hat\rho$ cannot see it.} Over all pairs in a state
+    the mean $\hat\rho$ is $-0.000$, held there by far pairs. Removing a year
+    index estimated from the same cohorts forces the pooled $\hat\rho$ to about
+    $-1/(J-1)$, whatever the true correlation (\finding{64}). Read correlation by
+    distance or region, against a baseline with each cohort's years shuffled,
+    never from one pooled number; the ``$\hat\rho \approx 0$ detrended'' of the
+    two previous data sets says only that there is no common correlation.
+  \item \emph{Modelling it does not pay next year.} A noise correlation that
+    decays with distance, fitted per pair (range about 50~km), ties
+    Bühlmann--Straub held out, and so does its best linear predictor; RMA's own
+    rule, blending a county with its bordering counties, is no better (and
+    worse when fitted on ten years). The reason holds in every world: a held-out
+    year's error is that year's noise plus the error in the estimated level, and
+    only the second depends on the fit. With 23 years the level error is about
+    3\% of a year's noise, so even the best use of the correlation can gain at
+    most about $0.5\%$ (\finding{65}).
+\end{itemize}
+Where it would pay: short histories or small cohorts, where the level error is
+a large share, and totals over neighbouring cohorts, where correlated noise
+adds up instead of averaging out. Poon and Lu (2015) fit the same model to Iowa
+counties; we have seen no held-out test of it.
+
+\paragraph{What the four agree on.}
+\begin{itemize}
+  \item \emph{A fitted correlation between cohorts is mostly a common
     time effect}: a trend, a year index, a shock shared by a tariff cell.
     Model it as such (a trend, a year effect, a tariff refitted per year)
-    before reading $\hat\rho$ as correlated noise.
+    before reading $\hat\rho$ as correlated noise, and then do not read the
+    pooled $\hat\rho$ at all (\finding{64}).
   \item \emph{The correlation that paid is within a cohort}: between the
-    layers of the same claims on the property fund, not between cohorts.
-    None of the three shows correlated noise between cohorts beyond a
-    common time effect, so they test the covariance machinery, not yet the
-    thesis's cross-cohort case; that needs cohorts that share local shocks
-    (regions hit by the same weather, lines of one insurer).
+    layers of the same claims on the property fund. Between cohorts, only the
+    crop counties show correlated noise beyond a common time effect, and there
+    it does not move next year's rates enough to matter: with long histories
+    the level error is too small a share of a year's error (\finding{65}).
+    The thesis's cross-cohort case is real, but it pays where histories are
+    short or totals are priced.
   \item \emph{The gains come from where cohorts really differ}: per-cohort
     noise variances on workers' compensation, the low layer on the property
     fund. Pooling what does not differ (the upper layers, one $\hat\sigma^2$
@@ -2845,8 +2885,8 @@ separately (Gisler; robust credibility), not tried here.
 
 \watch
 \begin{itemize}
-  \item \emph{Three data sets, all small or short:} five states, seven
-    years, five years. Leave-one-year-out is the only hold-out; the fund's
+  \item \emph{Four data sets, three of them small or short:} five states, seven
+    years, five years; the crop data are long (24 years) but one crop. Leave-one-year-out is the only hold-out; the fund's
     2011 year, used in the literature, is not in the public files. The
     bootstraps resample entities or classes, not years: their intervals are
     conditional on the years observed and say nothing about a different
@@ -2860,10 +2900,11 @@ separately (Gisler; robust credibility), not tried here.
 \end{itemize}
 
 \see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{78}, \hb{res:tariffThenExperience}{26} ·
-\finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61} ·
+\finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61}, \finding{64}, \finding{65} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
-\file{studies/runs/lgpif-glm-shrink.js}, \file{studies/runs/lgpif-glm-years.js} ·
+\file{studies/runs/lgpif-glm-shrink.js}, \file{studies/runs/lgpif-glm-years.js},
+\file{studies/runs/rma-corn.js}, \file{studies/runs/rma-corn-dist.js} ·
 \file{studies/literature.md} §10.}
 
 \section{Related work}\label{sec:related}
@@ -3116,7 +3157,12 @@ most $\sqrt{\bar M W/(c\sigma^2)}$ standard deviations of its noise, with $\bar 
 the two fits' mean error, $W$ the volume and $c\sigma^2$ the smallest noise
 variance per unit volume left after a year shock, for every distribution
 (\finding{60}). In the app's worlds a few held-out years pick a fit that is truly
-14--48\% better in only 1--15\% of draws (\study{103}). Take the fit the theory
+14--48\% better in only 1--15\% of draws (\study{103}). And a held-out score
+can only reward a better level estimate in proportion to the level error's share
+of a year's error: if one fit's level error is at most $\kappa$ times another's,
+it gains at most $(1 - 1/\kappa)$ times that share, for every distribution
+(\finding{65}); with long histories the share is small (about 3\% on the crop
+data, \study{107}). Take the fit the theory
 recommends; keep held-out scores for structural choices such as groups or none. In simulation the held-out score does not rescue
 cuts of the sorted estimates (\study{96}): choosing among all cuts and one group on
 held-out years still loses to one group almost everywhere, since the smallest of

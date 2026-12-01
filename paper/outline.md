@@ -78,7 +78,7 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 | 6 | Why the moments are real | true covariances and MSE; consistent iff `ρ ⪰ 0`; what "best" means, given the levels (SURE, OBP mean) | §9 | draft |
 | 7 | Beyond second moments | cumulants, independent sources, variance function (Tweedie), what "normal" means, when linear is enough, heavy tails and the cross term (Findings 38–40), symmetric and normal noise | new (from §5, §6) | draft |
 | 8 | Extensions (Cohorts observed over different periods; Groups and shared levels; Choosing the cohorts; Monthly data with a common factor; Several quantities per cohort) | unequal lengths; shared levels and groups; merging and intervals; shocks that do not shrink (Finding 23), season, factor, relativities under a factor (Finding 31); the matrix blend, Hachemeister, a known trend (Finding 21), Finding 22, frequency × severity and the pure-premium bias (Findings 32–33) | §10, §11, §12, new | draft |
-| 9 | Three public data sets (Hachemeister's states; Workers' compensation; The Wisconsin property fund) | how they were scored; what each taught (trend as correlation, per-cohort variances, Finding 51; layers, bands, frequency × severity, GLM against credibility, tariff then experience, Findings 52–55); what the three agree on | new (2026-11-30; absorbs §5 "On real data") | draft |
+| 9 | Four public data sets (Hachemeister's states; Workers' compensation; The Wisconsin property fund; US crop insurance) | how they were scored; what each taught (trend as correlation, per-cohort variances, Finding 51; layers, bands, frequency × severity, GLM against credibility, tariff then experience, Findings 52–55); local noise correlation by distance, the forced pooled ρ̂, the level share, Findings 64–65; what the four agree on | new (2026-11-30; absorbs §5 "On real data") | draft |
 | 10 | Related work | what is used from where | §14 | draft |
 | 11 | Open directions | where to look first; fitting crossed levels, winner's curse, fits, time, short classical extensions, XoL, distribution layer, multiplicative tariffs | §13 | draft |
 | 12 | Conclusion | what the framework establishes, what changes against BS, what to do differently, what is not settled | new (2026-11-25, external review) | draft |
@@ -131,11 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- [ ] S106 (2026-12-01): §9 "What the three agree on" is stale: crop insurance (RMA, corn, 977 counties × 24 years)
-  shows noise correlation between neighbouring counties beyond a state year effect (0.48 < 50 km, ≈ 0 beyond
-  150 km), but no existing fit gains from it held out. Also: a pooled ρ̂ ≈ 0 after removing a year effect from
-  the same cohorts is forced (≈ −1/(J − 1)): Finding 64; §9's workers' comp bullet now says so. S107 (2026-12-01): a distance-structured correlation fits (R ≈ 50 km) but gains nothing held out (≤ 0.5 % at K̂; RMA's circle rule no better than BS); why, for every distribution: Finding 65 (a held-out gain is capped by the level share), a sentence for the held-out section too. A fourth data set subsection, or a paragraph, once the spatial
-  thread settles.
+- (Cleared 2026-12-01: §9 crop insurance subsection (S106, S107, Findings 64, 65); "What the four agree on"; Finding 65 in "Which fit to use".)
 - (Cleared 2026-11-30: §9 The Wisconsin property fund, review closed: a summary paragraph "What the fund shows" and what is left open.)
 - (Cleared 2026-11-30: Findings 59–61 and S103–S104, in §8.5 "Fitted layer moments", §9 and the held-out paragraph.)
 - (Cleared 2026-11-30: Findings 52–54, a paragraph in §8.5 "Several quantities per cohort".)
