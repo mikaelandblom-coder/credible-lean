@@ -1,4 +1,5 @@
 import Credibility.FitStatistics
+import Credibility.ForMathlib.BigOperators.Chebyshev
 
 /-!
 # The cross term of the plug-in at first order
@@ -527,31 +528,6 @@ lemma bsAlpha_errW_cov [Nonempty T] (τ2 σsq : ℝ) (hτ : 0 < τ2) (hσ : 0 < 
   rw [e]
   simp only [α, bsAlpha_mul_var W hWp τ2 σsq hτ hσ j, ← sum_mul, hγ, zero_mul]
 
-omit [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T] in
-/-- **Chebyshev's sum inequality, weighted**: if `a` and `z` are similarly ordered on `s` and
-`z ≥ 0`, then `(Σ z)(Σ a z²) ≥ (Σ a z)(Σ z²)`. -/
-lemma sum_mul_sum_sq_le_of_monovary {ι : Type*} (s : Finset ι) (a z : ι → ℝ)
-    (hz : ∀ i ∈ s, 0 ≤ z i) (ha : ∀ i ∈ s, ∀ l ∈ s, 0 ≤ (a i - a l) * (z i - z l)) :
-    (∑ i ∈ s, a i * z i) * (∑ i ∈ s, z i ^ 2)
-      ≤ (∑ i ∈ s, z i) * (∑ i ∈ s, a i * z i ^ 2) := by
-  have key : ∑ i ∈ s, ∑ l ∈ s, z i * z l * ((a i - a l) * (z i - z l))
-      = 2 * ((∑ i ∈ s, z i) * (∑ i ∈ s, a i * z i ^ 2)
-        - (∑ i ∈ s, a i * z i) * (∑ i ∈ s, z i ^ 2)) := by
-    have e : ∑ i ∈ s, ∑ l ∈ s, z i * z l * ((a i - a l) * (z i - z l))
-        = ∑ i ∈ s, ∑ l ∈ s, (z l * (a i * z i ^ 2) - a i * z i * z l ^ 2)
-          + ∑ i ∈ s, ∑ l ∈ s, (z i * (a l * z l ^ 2) - a l * z l * z i ^ 2) := by
-      rw [← sum_add_distrib]
-      refine sum_congr rfl fun i _ => ?_
-      rw [← sum_add_distrib]
-      exact sum_congr rfl fun l _ => by ring
-    rw [e, sum_comm (s := s) (t := s) (f := fun i l => z i * (a l * z l ^ 2) - a l * z l * z i ^ 2)]
-    simp only [sum_sub_distrib, ← sum_mul, ← mul_sum]
-    ring
-  have : 0 ≤ ∑ i ∈ s, ∑ l ∈ s, z i * z l * ((a i - a l) * (z i - z l)) :=
-    sum_nonneg fun i hi => sum_nonneg fun l hl =>
-      mul_nonneg (mul_nonneg (hz i hi) (hz l hl)) (ha i hi l hl)
-  linarith
-
 omit [Fintype T] [DecidableEq T] in
 /-- The exposure-spread weights `mᵢ = Wᵢ(1 - Wᵢ/W)` times the factors `zᵢ` are ordered as the
 factors: `(mᵢzᵢ - mₗzₗ)(zᵢ - zₗ) ≥ 0`. -/
@@ -648,7 +624,7 @@ theorem bsLevel_sum_nonneg (W : J → ℝ) (hW : ∀ i, 0 < W i) (k : ℝ) (hk :
   refine add_nonneg (sum_nonneg fun i _ => ?_) (sub_nonneg.mpr ?_)
   · exact mul_nonneg (mul_nonneg (hm i) (sq_nonneg _))
       (mul_nonneg (hzp j).le (by linarith [hzp i]))
-  · exact sum_mul_sum_sq_le_of_monovary _ (fun i => W i * (1 - W i / S) * z i) z
+  · exact Finset.sum_mul_sum_sq_le_of_monovary _ (fun i => W i * (1 - W i / S) * z i) z
       (fun i _ => (hzp i).le) fun i _ l _ => bsZk_spread_monovary W hW k hk i l
 
 

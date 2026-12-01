@@ -1,6 +1,7 @@
 import Credibility.ForMathlib.Matrix.Spectrum
 import Credibility.ForMathlib.Probability.Covariance
 import Credibility.ForMathlib.BigOperators.Pairs
+import Credibility.ForMathlib.BigOperators.Chebyshev
 import Credibility.Data
 import Credibility.Blend
 import Credibility.Weights
