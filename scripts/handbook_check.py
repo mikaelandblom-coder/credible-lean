@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check that every \\lean{Name} in handbook/handbook.tex is a proved
+"""Check that every \\lean{Name} in handbook/handbook.tex (and each `#check` in
+the README's library example) is a proved
 declaration (no sorry), so the handbook never links to a renamed, deleted or
 unfinished result.
 
@@ -20,6 +21,16 @@ bad = [n for n in names if n not in proved]
 for n in bad:
     print(f"handbook links to {n}, which is not a proved declaration")
 print(f"handbook: {len(names) - len(bad)}/{len(names)} links ok")
+
+# README "Using it as a library": each `#check @Name` (after `open Credibility`)
+# must be a proved declaration too.
+readme = (ROOT / "README.md").read_text()
+rnames = ["Credibility." + n for n in re.findall(r"#check @(\S+)", readme)]
+rbad = [n for n in rnames if n not in proved]
+for n in rbad:
+    print(f"README's library example names {n}, which is not a proved declaration")
+print(f"README: {len(rnames) - len(rbad)}/{len(rnames)} names ok")
+bad += rbad
 
 
 def norm(t):

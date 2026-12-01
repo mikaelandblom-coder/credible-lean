@@ -7,6 +7,8 @@ actuarial files.
 Done
 - README section "Using it as a library": `require` snippet pinned to a
   release, one-Mathlib caveat, entry points.
+- CI (`scripts/handbook_check.py`) checks the README's `#check` names are
+  proved declarations.
 - Releases v1.0.0–v3.0.0 exist (GitHub + Zenodo) and serve as pinnable tags.
 
 Open (Lean chats, one step each, `lake build` after each)
@@ -19,6 +21,7 @@ Open (Lean chats, one step each, `lake build` after each)
 3. Narrower imports than `import Mathlib` where cheap (build time downstream).
 4. API docs with doc-gen4 in CI, published next to the blueprint. Needs a
    `lakefile` change, so test in **lean**.
-5. Mathlib bumps on a regular schedule, each followed by a release whose notes
-   state the Lean and Mathlib versions. Module system (`allowNonModules`):
+5. Next release (owner, 2026-12-01): first bump to the latest Lean and
+   Mathlib (a lean chat), then state both versions in the release notes and
+   update the README's `rev`. Same for every release after. Module system (`allowNonModules`):
    revisit when Mathlib requires it.
