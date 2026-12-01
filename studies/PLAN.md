@@ -175,7 +175,7 @@ a recipe from data.
 | Unequal lengths | yes | `Unequal.KHat_unbiased`, count `nᵢⱼ` | |
 | Group levels | `φτ²` from pairs, one GLS pass; groups or none on held-out years (fit "BLUP groups", 2026-11-27) | `phiTauPooled_unbiasedG`, best weights `phiTauPool_blue_optimal`, choice `CrossFit.integral_heldOutScore_sub` | the GLS pass with plug-in `V̂` (λ̂ 20–40% high) |
 | `z > 1`, negative `b` | clip (thesis eq. (34)) | diagnosis only; clipping harmless iff true `z ∈ [0, 1]` (`errVar_clipZ_le_iff`) | estimated `ẑ` (G3) |
-| Choosing cohorts | not yet: needs a held-out study first | `merge_iff`, `pool_optimal_contiguous`, `CrossFit.integral_heldOutScore` | G5 (steps 7–8 below) |
+| Choosing cohorts | groups from known labels only (fit "BLUP groups"); a cut chosen from the data loses to one group (S96) | `merge_iff`, `pool_optimal_contiguous`, `CrossFit.integral_heldOutScore` | — (G5b not built, S96) |
 
 Known-parameter results (optimal `z`, GLS weights, true MSE) appear only as
 the floor line and in the tests.
@@ -207,7 +207,7 @@ close them (agreed with the owner 2026-11-28), in the order of work below.
 - **G5.** The math of the choice is in place: `Merging.merge_iff`, intervals are optimal
   (`KMeansBridge.lean`: `pool_optimal_contiguous`, `group_optimal_contiguous`, Finding 41), held-out scoring
   (`CrossFit.integral_heldOutScore(_sub)`, winner's curse `integral_min_score_le`), never merge by the
-  observed gap (`PreTestNormal`, Finding 43). Open: a study and the app step.
+  observed gap (`PreTestNormal`, Finding 43). Study done (S96: a data-chosen cut loses); the app step is not built.
 
 *Plan, in order of work* (each step about one chat; env = cloud environment):
 
@@ -350,6 +350,11 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- **Finding 65 in Decide** (2026-12-01, `CrossFit.heldOut_gain_div_le`): the held-out panels say "no evidence
+  of a difference" is the usual answer; show why, from the draw: the level share `M/(M + N)` (blend's level MSE
+  on the fitted `K̂`; noise price `N = Σⱼ σ̂ⱼ²/W` under the loss weights `wⱼ/W`) and the cap `(1 − 1/κ)·M/(M + N)`
+  on what a richer fit can gain held out. (Finding 64 needs nothing: no app fit removes a shared year index.)
+
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
