@@ -260,4 +260,77 @@ proved once for any symmetric $C$.
   Theorem~\ref{thm:bs_tauHat_corr} with $\bar c = 0$.
 \end{proof}
 
+
+\subsection*{Removing a year effect}
+
+\begin{definition}[Removing a weighted year index]\label{def:yearEffect}
+  \lean{Credibility.YearEffect.removeMap, Credibility.YearEffect.centering,
+        Credibility.YearEffect.sigHat}
+  \leanok
+  With index weights $a$, $\sum_k a_k = 1$, each year's vector of cohort observations is mapped by
+  $P = I - \mathbf 1a^\top$: $(PX)_j = X_j - \sum_k a_k X_k$. Equal weights give the centering
+  $P = I - \mathbf 1\mathbf 1^\top/J$. The cohorts' own $\hat\sigma_j = \sqrt{Q_{jj}/(T-1)}$.
+\end{definition}
+
+\begin{theorem}[The residual covariance is forced]\label{thm:yearEffect_cov}
+  \lean{Credibility.YearEffect.vecMul_removeMap, Credibility.YearEffect.removed_cov_weighted,
+        Credibility.YearEffect.sum_sum_eq_dotProduct, Credibility.YearEffect.removed_offDiag_weighted,
+        Credibility.YearEffect.centering_transpose, Credibility.YearEffect.removed_cov_equal,
+        Credibility.YearEffect.removed_offDiag_mean}
+  \leanok
+  \uses{def:yearEffect}
+  For every $\Sigma$, $a^\top(P\Sigma P^\top)a = 0$, so
+  $\sum_{i\ne j} a_ia_j(P\Sigma P^\top)_{ij} = -\sum_j a_j^2(P\Sigma P^\top)_{jj}$. With equal weights
+  $\mathbf 1^\top(P\Sigma P)\mathbf 1 = 0$, and for $J \ge 2$ the mean off-diagonal entry of $P\Sigma P$ is
+  $-1/(J-1)$ times the mean diagonal entry.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:sum_offDiag}
+  $a^\top P = a^\top - (\sum_k a_k)a^\top = 0$. Split the double sum into the diagonal and the pairs
+  (Lemma~\ref{lem:sum_offDiag}); there are $J(J-1)$ pairs.
+\end{proof}
+
+\begin{theorem}[The pair estimator after removing a year index]\label{thm:yearEffect_pair}
+  \lean{Credibility.YearEffect.pair_sum_removed, Credibility.YearEffect.pair_offDiag_removed}
+  \leanok
+  \uses{def:estimators}
+  Let $w_{jt} = v_ju_t$ with $v_j, u_t > 0$, and let the data satisfy $\sum_j v_jX_{jt} = c$ in every year
+  (as after subtracting the $v$-weighted year index). Then for every outcome
+  $\sum_{i,j}\sqrt{v_iv_j}\,Q_{ij} = 0$, so $\sum_{i\ne j}\sqrt{v_iv_j}\,Q_{ij} = -\sum_j v_jQ_{jj}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:sum_offDiag}
+  $\sqrt{v_iv_j}\sqrt{w_{it}w_{jt}} = v_iv_ju_t$, so the sum is
+  $\sum_t u_t\bigl(\sum_j v_j(X_{jt} - \hmu_j)\bigr)^2$. Here $\hmu_j = \sum_t (u_t/u_*)X_{jt}$, so
+  $\sum_j v_j\hmu_j = c$ and every bracket is $c - c = 0$.
+\end{proof}
+
+\begin{corollary}[The pooled $\hat\rho$ is at most $-1/(J-1)$]\label{thm:yearEffect_rho}
+  \lean{Credibility.YearEffect.rhoPooled_removed, Credibility.YearEffect.rhoPooled_removed_le}
+  \leanok
+  \uses{thm:yearEffect_pair, def:yearEffect, def:estimators}
+  With equal volumes ($w_{jt} = u_t$), $T \ge 2$ and a common cohort sum in every year, the pooled
+  $\hat\rho$ of Corollary~\ref{cor:pooled} with the cohorts' own $\hat\sigma_j$ is
+  $-\sum_j\hat\sigma_j^2/\sum_{i\ne j}\hat\sigma_i\hat\sigma_j$. If also $J \ge 2$ and every $Q_{jj} > 0$, it
+  is at most $-1/(J-1)$, with equality when the $\hat\sigma_j$ agree.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:yearEffect_pair, lem:sum_offDiag}
+  With equal volumes $S_{ij}^2/(w_{i*}w_{j*}) = 1$, so every denominator term is $T - 1$, and
+  $Q_{jj} = (T-1)\hat\sigma_j^2$. Then
+  $\sum_{i\ne j}\hat\sigma_i\hat\sigma_j = (\sum_j\hat\sigma_j)^2 - \sum_j\hat\sigma_j^2 \le (J-1)\sum_j\hat\sigma_j^2$
+  by Cauchy--Schwarz.
+\end{proof}
+
+\begin{remark}[Finding 64: a pooled $\hat\rho$ near 0 after detrending is forced]\label{rem:yearEffect}
+  \uses{thm:yearEffect_cov, thm:yearEffect_rho}
+  Removing a year effect estimated from the same cohorts holds the mean residual correlation at about
+  $-1/(J-1)$ whatever the true structure. S86's ``$\hat\rho = -0.01$ detrended'' ($J = 121$) is this forced value;
+  S106's corn counties correlate $0.48$ within 50 km yet average $-0.000$ over all same-state pairs. Read
+  correlation by structure (distance, region) against a permutation baseline, not from the pooled $\hat\rho$.
+\end{remark}
+
 % ---------------------------------------------------------------------------

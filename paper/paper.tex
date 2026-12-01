@@ -2671,7 +2671,11 @@ payroll, with payrolls from \$0.4M to \$34\,000M. Here $z_j$ ranges over all of
 $[0, 1]$, so credibility matters (\study{86}).
 \begin{itemize}
   \item \emph{The fitted correlation is a year effect.} $\hat\rho = 0.17$, and
-    $-0.01$ once the year index is divided out, as with Hachemeister.
+    $-0.01$ once the year index is divided out, as with Hachemeister. That
+    value is forced: removing a year index estimated from the same classes
+    holds the pooled $\hat\rho$ at about $-1/(J-1)$ whatever the true
+    correlation (\finding{64}), so it rules out a common correlation, not a
+    local one.
   \item \emph{The gain is in the small classes, and within chance.}
     Predicting the next year, per-class noise variances give the small
     classes about 9\% less error than Bühlmann--Straub; the correlation adds

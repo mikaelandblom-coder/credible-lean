@@ -715,6 +715,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
 \use Prefer one correlation to one covariance: with unequal volumes a common $c$ overshoots for large cohorts.
 \begin{caveat}
   Unbiased for the true $\sigma_j$; with estimates $\tilde\sigma_j$ plugged in only approximately.
+  After removing a year index estimated from the same cohorts, $\hat\rho \le -1/(J-1)$ by construction (Finding 64).
 \end{caveat}
 
 \begin{result}[The classical Bühlmann--Straub $\widehat{\tau^2}$]\label{res:bs_tau}
@@ -2180,6 +2181,10 @@ which has the details. The paper explains each where it belongs.
   \item[{63. When the fitted matrix blend beats split.}] With moment fits the matrix blend's expected first-order price is $(P + 1)q/(J - 1) + (q + \operatorname{tr}(G^{-1}S)\,a^{\mathsf T}Sa)/(J(T - 1))$ plus fourth-cumulant terms, $q = (Sa)^{\mathsf T}G^{-1}(Sa)$; split's bias stays, so the matrix blend wins once $J - 1 > (P + 1)q/\beta$ (conservative; S105: rule 63 and 20 cohorts, simulated crossing near 25 and 15).
   \lean{Credibility.Layers.plugInPrice_moment}
   \lean{Credibility.Layers.integral_plugInPrice_closed}
+  \item[{64. Removing a year effect forces $\hat\rho$.}] With index weights $a$ ($\sum a_k = 1$), $P = I - \mathbf 1a^{\mathsf T}$ gives $a^{\mathsf T}(P\Sigma P^{\mathsf T})a = 0$ for every $\Sigma$; equal volumes: the mean residual covariance is $-1/(J-1)$ of the mean variance, and the pooled $\hat\rho$ with the cohorts' $\hat\sigma_j$ is $-\sum\hat\sigma_j^2/\sum_{i\ne j}\hat\sigma_i\hat\sigma_j \le -1/(J-1)$ (S86's $-0.01$; S106's corn counties correlate $0.48$ within 50 km).
+  \lean{Credibility.YearEffect.removed_cov_weighted}
+  \lean{Credibility.YearEffect.pair_sum_removed}
+  \lean{Credibility.YearEffect.rhoPooled_removed_le}
 \end{description}
 
 \end{document}

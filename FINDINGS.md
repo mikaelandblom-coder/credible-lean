@@ -63,6 +63,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
 | 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
 | 60 | Held-out years rarely choose between two good fits | proved |
+| 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 
 **Cohorts observed over different periods**
 
@@ -1279,5 +1280,29 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    region of doubt. Literature: the first-order price is Kackar–Harville / Prasad–Rao's `g₃` for the matrix
    blend; the `(P + 1)/n` is the Wishart second moment (Anderson). Not covered: unequal volumes (then `B` is
    weighted and `n_B` an effective count), and the PSD projection.
+
+64. **Removing a year effect forces the mean residual covariance (proved: `YearEffect.removed_cov_weighted`,
+   `removed_offDiag_mean`, `pair_sum_removed`, `rhoPooled_removed`, `rhoPooled_removed_le`; S106 (a)).** A common
+   year effect is often removed before reading off the cross-cohort correlation: each year's observations minus
+   that year's index, estimated from the same cohorts. With index weights `aₖ` (`Σaₖ = 1`) this is
+   `P = I − 1aᵀ`, and `aᵀP = 0`, so `aᵀ(PΣPᵀ)a = 0` for every noise covariance `Σ`: the weighted residual
+   covariances between cohorts add up to minus the weighted residual variances. Equal weights:
+   `1ᵀ(PΣP)1 = 0`, `P = I − 11ᵀ/J`, so the mean off-diagonal residual covariance is exactly `−1/(J − 1)` times
+   the mean residual variance, whatever `Σ`. The same holds for the data, not only the moments: for the thesis's
+   pair estimator `Qᵢⱼ` (`Model.qHat`), with volumes proportional across years (`wⱼₜ = vⱼuₜ`) and the index
+   weighted by `v`, `Σᵢⱼ √(vᵢvⱼ)Qᵢⱼ = 0` for every outcome, so `Σ_{i≠j} √(vᵢvⱼ)Qᵢⱼ = −Σⱼ vⱼQⱼⱼ`. With
+   equal volumes the pooled `ρ̂` (`Model.rhoPooled`, with the cohorts' own `σ̂ⱼ`) is exactly
+   `−Σσ̂ⱼ²/Σ_{i≠j}σ̂ᵢσ̂ⱼ ≤ −1/(J − 1)` (Cauchy–Schwarz; equal when the `σ̂ⱼ` agree). Counterexample to "a pooled
+   `ρ̂ ≈ 0` after detrending shows no correlation": S106's corn counties (per-state index removed) have
+   neighbour correlation 0.48 within 50 km, yet the mean over all same-state pairs is −0.000, held there by
+   far pairs at −0.13 to −0.26; S85's and S86's "`ρ̂ ≈ 0` detrended" (S86: −0.01 with `J = 121`, where
+   `−1/(J − 1) = −0.008`) is this forced value and says nothing about local correlation. For practice: after
+   removing a year index, read correlation by structure (distance, region) against a permutation baseline,
+   never from the pooled `ρ̂`; compare it with `−1/(J − 1)`, not with 0. Not covered: unequal volume shares
+   across years (`wⱼₜ ≠ vⱼuₜ`, as in RMA's liability) and a multiplicative index (dividing by it), where the
+   identity holds only approximately (S106: baseline −0.008 with `J` per state 30–99); and the pooled `ρ̂` with
+   unequal volumes, which weights pairs by `σ̂ᵢσ̂ⱼ` rather than `√(vᵢvⱼ)`. Literature: the same `−1/(n − 1)` is
+   the mean correlation of deviations from a sample mean (the exchangeable correlation's lower bound), and in
+   spatial statistics Moran's `I` has expectation `−1/(n − 1)` under no autocorrelation.
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

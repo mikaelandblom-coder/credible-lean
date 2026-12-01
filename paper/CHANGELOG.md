@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-01
+- Workers' compensation: the "−0.01 detrended" is the value removing a year index forces (about −1/(J − 1), Finding 64); it rules out a common correlation, not a local one.
 - Abstract: "every result is machine-checked" narrowed to every result the paper calls proved; simulation and data results are reported as such.
 - Three public data sets, "What the three agree on": new bullet: the correlation that paid is within a cohort (layers), none of the three data sets shows cross-cohort correlated noise beyond a common time effect.
 - Three public data sets, watch-outs: the entity and class bootstraps are conditional on the years observed.

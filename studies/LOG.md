@@ -1742,7 +1742,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     would: a structured shock covariance, `C` in `Shock.lean` (Finding 23) as a function of distance (as Poon &
     Lu 2015 do for the thesis's `Σ`, by distance classes), and correlated levels for RMA's smoothing. Whether that
     gains over BS is the open question: with z = 0.3–0.95 at 23 years, the noise covariance moves the blend little.
-  *General:* open: (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts (exact with equal
-  volumes; the weighted version for the pair estimator a candidate Lean lemma); (b) the gain of a distance-
+  *General:* (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts: proved, Finding 64
+  (`YearEffect.lean`; weighted version for the pair estimator with volumes `wⱼₜ = vⱼuₜ`); open: (b) the gain of a distance-
   structured `C` over BS, by the price of ignoring correlation (Findings 19, 20) at `K̂`.
 
