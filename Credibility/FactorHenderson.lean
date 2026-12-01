@@ -1,4 +1,5 @@
 import Credibility.FactorEstimation
+import Credibility.ForMathlib.Matrix.Spectrum
 
 /-!
 # Estimating the common factor model, part 2: Henderson III and MINQUE
@@ -296,23 +297,6 @@ theorem minque_unbiased (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) 
 
 /-! #### When is the MINQUE system nonsingular? -/
 
-omit [Fintype L] [DecidableEq L] [DecidableEq J] [DecidableEq T] in
-/-- A positive semidefinite real matrix is `BᵀB` (from the spectral theorem). -/
-lemma PosSemidef.exists_eq_transpose_mul_self {n : Type*} [Fintype n] [DecidableEq n]
-    {W : Matrix n n ℝ} (hW : W.PosSemidef) : ∃ B : Matrix n n ℝ, W = Bᵀ * B := by
-  set U : Matrix n n ℝ := (hW.1.eigenvectorUnitary : Matrix n n ℝ)
-  refine ⟨diagonal (fun i => Real.sqrt (hW.1.eigenvalues i)) * Uᵀ, ?_⟩
-  have h := hW.1.spectral_theorem
-  rw [Unitary.conjStarAlgAut_apply] at h
-  rw [transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc,
-    ← Matrix.mul_assoc (diagonal _), diagonal_mul_diagonal]
-  have he : (fun i => Real.sqrt (hW.1.eigenvalues i) * Real.sqrt (hW.1.eigenvalues i))
-      = RCLike.ofReal ∘ hW.1.eigenvalues := by
-    funext i; simp [Real.mul_self_sqrt (hW.eigenvalues_nonneg i)]
-  rw [he, ← Matrix.mul_assoc]
-  convert h using 2
-  rw [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial]
-
 omit [Fintype L] [DecidableEq L] in
 /-- `DᵀR = 0` when `DᵀW⁻¹D` is nonsingular. -/
 lemma transpose_mul_minqueR (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) B ℝ}
@@ -407,7 +391,7 @@ theorem minque_det_ne_zero_iff {W : Matrix (J × T) (J × T) ℝ} (hW : W.PosDef
       have e2 : R * (W * R * S * R * W * R * S) = (R * W * R) * S * (R * W * R) * S := by
         simp only [Matrix.mul_assoc]
       rw [e1, trace_mul_comm, e2, hRWR, hN]
-    obtain ⟨B', hB'⟩ := PosSemidef.exists_eq_transpose_mul_self hW.posSemidef
+    obtain ⟨B', hB'⟩ := Matrix.PosSemidef.exists_eq_transpose_mul_self hW.posSemidef
     set Y := B' * N * B'ᵀ with hY
     have hYt : Yᵀ = Y := by
       rw [hY, transpose_mul, transpose_mul, transpose_transpose, hNt]

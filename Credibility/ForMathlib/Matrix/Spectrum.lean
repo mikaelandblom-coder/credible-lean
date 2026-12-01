@@ -8,6 +8,8 @@ Mathlib: nothing here mentions credibility.
 
 * `Matrix.IsHermitian.mul_dotProduct_le_dotProduct_mulVec`: the Rayleigh-quotient
   lower bound `m‖x‖² ≤ xᵀAx` when every eigenvalue is at least `m`.
+* `Matrix.PosSemidef.exists_eq_transpose_mul_self`: a positive semidefinite real
+  matrix is `BᵀB`.
 -/
 
 open Finset Matrix
@@ -35,3 +37,19 @@ theorem Matrix.IsHermitian.mul_dotProduct_le_dotProduct_mulVec {n : Type*} [Fint
   rw [hq, hn]
   simp only [dotProduct, mulVec_diagonal, mul_sum]
   exact sum_le_sum fun i _ => by nlinarith [hm i, mul_self_nonneg (y i)]
+
+/-- A positive semidefinite real matrix is `BᵀB` (from the spectral theorem). -/
+theorem Matrix.PosSemidef.exists_eq_transpose_mul_self {n : Type*} [Fintype n] [DecidableEq n]
+    {W : Matrix n n ℝ} (hW : W.PosSemidef) : ∃ B : Matrix n n ℝ, W = Bᵀ * B := by
+  set U : Matrix n n ℝ := (hW.1.eigenvectorUnitary : Matrix n n ℝ)
+  refine ⟨diagonal (fun i => Real.sqrt (hW.1.eigenvalues i)) * Uᵀ, ?_⟩
+  have h := hW.1.spectral_theorem
+  rw [Unitary.conjStarAlgAut_apply] at h
+  rw [transpose_mul, transpose_transpose, diagonal_transpose, Matrix.mul_assoc,
+    ← Matrix.mul_assoc (diagonal _), diagonal_mul_diagonal]
+  have he : (fun i => Real.sqrt (hW.1.eigenvalues i) * Real.sqrt (hW.1.eigenvalues i))
+      = RCLike.ofReal ∘ hW.1.eigenvalues := by
+    funext i; simp [Real.mul_self_sqrt (hW.eigenvalues_nonneg i)]
+  rw [he, ← Matrix.mul_assoc]
+  convert h using 2
+  rw [star_eq_conjTranspose, conjTranspose_eq_transpose_of_trivial]

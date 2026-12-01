@@ -35,7 +35,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- `tr(XY) ≥ 0` for positive semidefinite `X`, `Y`. -/
 lemma trace_mul_nonneg {X Y : Matrix n n ℝ} (hX : X.PosSemidef) (hY : Y.PosSemidef) :
     0 ≤ trace (X * Y) := by
-  obtain ⟨B, rfl⟩ := Model.PosSemidef.exists_eq_transpose_mul_self hY
+  obtain ⟨B, rfl⟩ := Matrix.PosSemidef.exists_eq_transpose_mul_self hY
   rw [← Matrix.mul_assoc, trace_mul_comm]
   have := (hX.mul_mul_conjTranspose_same B).trace_nonneg
   simpa [conjTranspose_eq_transpose_of_trivial, Matrix.mul_assoc] using this
