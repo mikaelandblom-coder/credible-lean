@@ -162,7 +162,9 @@ Each file's module docstring says what it proves; the
 statement to its source line. Second moments are given numbers in the core;
 the moment files (`*Moments.lean`) prove they are the covariances of any
 random variables with those moments. Files ending in `Normal` assume normal
-noise; nothing else depends on them.
+noise; nothing else depends on them. Field-neutral lemmas (matrix spectra,
+covariance of sums, sums over pairs) live in `Credibility/ForMathlib/` under
+Mathlib-style names (`Matrix.…`, `Finset.…`, `ProbabilityTheory.…`).
 
 ## Citing
 
