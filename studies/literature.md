@@ -46,8 +46,11 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   in credibility models with dependence induced by common effects*, Bull. Malays. Math. Sci. Soc.
   35(4): unbiased estimators incl. Bühlmann–Straub weights. Compare with item 2 of the
   CommonCorrelation plan (unbiased `ρσ²`); likely the closest prior art.
-- Yang & Wang (2024), Comm. Stat. 53(8): REML and linear-Bayes estimators of structural
-  parameters in the Bühlmann model with correlated risks.
+- Yang, Y. & Wang, L. (2024), *Estimation of structural parameters in balanced Bühlmann credibility
+  model with correlation risk*, Comm. Stat. Theory Methods 53(8), 2945–2960, doi 10.1080/03610926.2022.2150057
+  (title and authors checked by web search via EconPapers, 2026-12-01; not read). REML and linear-Bayes
+  estimators of the structural parameters (as summarized earlier; the abstract confirms a longitudinal-data
+  reading and a homogeneous credibility estimator).
 - Factors outside `[0, 1]` (searched 2026-11-16 for Finding 17): Pinquet (2020), as cited by
   Ahn, Jeong & Lu (arXiv 2109.07956), notes that credibility coefficients of dynamic (serially
   correlated) models need not be non-negative; nothing found on reparametrizing them. Small-area
@@ -1758,8 +1761,8 @@ mixed models in credibility context*, Variance 4(1), dated 2009 by the journal, 
 Merz (**2014**, not 2011 as cited before; Variance 8(1)), Jewell (1973, ORC Report 73-7, Berkeley), Jewell (1975,
 IIASA Research Memorandum; no Giornale version found), Lo, Fung & Zhu (2006, IME 39(1), 99–113; their ASTIN
 paper is 2007, 37(2)), Schnapp, Driscoll, Zacharias & Josephson (2000, CAS Forum Winter, *Ratemaking
-considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamper. Ser. A 153). Still
-unchecked: the title of Yang & Wang (2024, CSTM 53(8), 2945–2960). Ebrahimzadeh, Ibrahim, Jemain & Kılıçman (2013),
+considerations for multiple peril crop insurance*), Styan (1983, Acta Univ. Tamper. Ser. A 153). Yang & Wang
+(2024): title and authors checked 2026-12-01 (entry above). Ebrahimzadeh, Ibrahim, Jemain & Kılıçman (2013),
 *Claim dependence induced by common effects in hierarchical credibility models*, CSTM 42(18), 3373–3400,
 doi 10.1080/03610926.2011.625487 (OpenAlex, 2026-11-29); not read.
 

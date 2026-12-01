@@ -11,6 +11,13 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-01
+- Abstract: "every result is machine-checked" narrowed to every result the paper calls proved; simulation and data results are reported as such.
+- Three public data sets, "What the three agree on": new bullet: the correlation that paid is within a cohort (layers), none of the three data sets shows cross-cohort correlated noise beyond a common time effect.
+- Three public data sets, watch-outs: the entity and class bootstraps are conditional on the years observed.
+- The Wisconsin property fund: the held-out shrinkage factor is now fitted with the GLM and its Tweedie power refitted in each inner fold (results unchanged, S98, S99).
+- References: Yang and Wang (2024) title and authors checked; *Loss Data Analytics* added with the data files' location.
+
 ## 2026-11-30
 - Corrected: the Wisconsin layer comparison (S104) was rerun with a fixed random-number generator. The matrix blend beats split in 92% of bootstrap refits but ties on average (not "14% better"); unsplit costs about 1.8 floors (not 2.6).
 - §8.5 "Fitted layer moments" and the fund bullets: the matrix blend's fitting price in closed form and the break-even number of cohorts against split (Finding 63, S105).

@@ -1581,6 +1581,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     order of shrinking (tariff first, experience second) is optimal, a question for the `K` framework (a two-level
     blend: covariate effects as one random level, the entity as the next).
   *General:* none: one data set; why the tariff is shrunk first is Finding 55.
+  *Nesting (third review, 2026-12-01):* γ CV first held the Tweedie power at the outer fit's p̂; it now refits the GLM
+    with its own p̂ in each inner fold. The output (S98 and S99) is unchanged to the digit: every inner fold picks the
+    same p̂ = 1.74.
 
 - S99. *[exact + numerical]* **Year-to-year spread of the tariff, and the two-level blend** (PLAN root issue (c) step 6;
     owner, 2026-11-30). **Exact** (`runs/two-level-exact.js`, Finding 55): in 200 random worlds the joint BLUP of

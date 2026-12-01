@@ -43,9 +43,11 @@ function shrunk(rows, b, s) {
   return (x) => Math.exp(c + lin(x));
 }
 const pdev = (p, y) => 2 * ((y > 0 ? y * Math.log(y / p) : 0) - (y - p));
-function gammaCV(train, p) { // inner leave-one-year-out over the training years, γ on a grid, Poisson deviance
+// Each inner fold refits the Tweedie power p on its own training years (fitGLM's profile likelihood), so the inner
+// validation year influences neither p nor the coefficients (third review, 2026-12-01; before, p came from the outer fit).
+function gammaCV(train) { // inner leave-one-year-out over the training years, γ on a grid, Poisson deviance
   const grid = Array.from({ length: 31 }, (_, i) => i * 0.05), dev = grid.map(() => 0);
-  for (const i of train) { const tr = train.filter((t) => t !== i), rows = rowsOf(tr), b = irls(rows, p, ALL), test = rowsOf([i]);
+  for (const i of train) { const tr = train.filter((t) => t !== i), rows = rowsOf(tr), b = fitGLM(rows, ALL).b, test = rowsOf([i]);
     grid.forEach((g, k) => { const f = shrunk(rows, b, ALL.map(() => g)); dev[k] += sum(test.map((r) => r.w * pdev(f(r.x), r.y))); }); }
   return grid[dev.indexOf(Math.min(...dev))];
 }
@@ -53,7 +55,7 @@ function gammaCV(train, p) { // inner leave-one-year-out over the training years
 const VARS = ['GLM', 'GLM γ sandwich', 'GLM γ model', 'GLM γ CV', 'GLM z per coef'];
 function fold(train) {
   const rows = rowsOf(train), g = fitGLM(rows, ALL), V = covB(rows, g.b, g.p);
-  const gs = gammaOf(g.b, V.sand), gm = gammaOf(g.b, V.model), gcv = gammaCV(train, g.p);
+  const gs = gammaOf(g.b, V.sand), gm = gammaOf(g.b, V.model), gcv = gammaCV(train);
   const zc = ALL.map((a) => (a === 0 ? 1 : Math.max(0, g.b[a] ** 2 - V.sand[a][a]) / g.b[a] ** 2));
   const S = { GLM: ALL.map(() => 1), 'GLM γ sandwich': ALL.map(() => gs.g), 'GLM γ model': ALL.map(() => gm.g), 'GLM γ CV': ALL.map(() => gcv), 'GLM z per coef': zc };
   const out = {};

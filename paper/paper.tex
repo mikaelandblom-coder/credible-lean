@@ -86,7 +86,8 @@
   situations (unequal histories, shared group levels, crossed levels such as
   country and car type, monthly data with a persistent factor, several quantities
   per cohort) are new covariance matrices for
-  the same machinery. Every result is machine-checked in the proof assistant Lean,
+  the same machinery. Every result the paper calls proved is machine-checked in the
+  proof assistant Lean (simulation and data results are reported as such),
   including the classical results it builds on, restated in one notation as special
   cases of a few theorems about $K$: a formalized base for credibility that later
   work can build on. Formalizing the master thesis this grew out of turned up gaps
@@ -2738,7 +2739,9 @@ findings, then what the fund shows and what it leaves open.
     year. Experience credibility per layer, with no covariates, scores 98.2
     (\study{97}).
   \item \emph{Shrink the tariff, then blend the experience.} Shrinking the
-    GLM's relativities by one factor fitted on held-out years (keeping about
+    GLM's relativities by one factor fitted on held-out years (an inner
+    leave-one-year-out within the training years, the GLM and its Tweedie
+    power refitted in each inner fold; keeping about
     a third of their spread) and blending each entity's experience on top
     ties experience credibility alone (98.4). The classical shrinkage factor
     of Copas (1983) shrinks far too little (0.86): the tariff's effects move
@@ -2820,6 +2823,12 @@ separately (Gisler; robust credibility), not tried here.
     time effect}: a trend, a year index, a shock shared by a tariff cell.
     Model it as such (a trend, a year effect, a tariff refitted per year)
     before reading $\hat\rho$ as correlated noise.
+  \item \emph{The correlation that paid is within a cohort}: between the
+    layers of the same claims on the property fund, not between cohorts.
+    None of the three shows correlated noise between cohorts beyond a
+    common time effect, so they test the covariance machinery, not yet the
+    thesis's cross-cohort case; that needs cohorts that share local shocks
+    (regions hit by the same weather, lines of one insurer).
   \item \emph{The gains come from where cohorts really differ}: per-cohort
     noise variances on workers' compensation, the low layer on the property
     fund. Pooling what does not differ (the upper layers, one $\hat\sigma^2$
@@ -2834,7 +2843,10 @@ separately (Gisler; robust credibility), not tried here.
 \begin{itemize}
   \item \emph{Three data sets, all small or short:} five states, seven
     years, five years. Leave-one-year-out is the only hold-out; the fund's
-    2011 year, used in the literature, is not in the public files.
+    2011 year, used in the literature, is not in the public files. The
+    bootstraps resample entities or classes, not years: their intervals are
+    conditional on the years observed and say nothing about a different
+    future year.
   \item \emph{Losses may not be developed.} Workers' compensation's last year
     is 28\% below the others, possibly immature; a hold-out on it rewards
     fits that under-price.

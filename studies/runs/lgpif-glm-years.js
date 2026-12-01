@@ -51,7 +51,7 @@ function covSand(rows, b, p) { const k = b.length, A = zeros(k), U = new Map();
 
 const VARS = ['GLM', 'GLM γ CV', 'GLM γ Q', 'GLM γ Q blocks'];
 function fold(train) {
-  const rows = rowsOf(train), g = fitGLM(rows, ALL), Y = yearSpread(train, g.p), gcv = gammaCV(train, g.p);
+  const rows = rowsOf(train), g = fitGLM(rows, ALL), Y = yearSpread(train, g.p), gcv = gammaCV(train);
   const blocks = ALL.map((a) => (a === 0 ? 1 : TYP.includes(a) ? Y.types.g : Y.others.g)); // no-claim credit with the rest
   const Sx = { GLM: ALL.map(() => 1), 'GLM γ CV': ALL.map(() => gcv), 'GLM γ Q': ALL.map(() => Y.all.g), 'GLM γ Q blocks': blocks };
   const out = {};
