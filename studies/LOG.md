@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S110, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S111, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S111 | `runs/lgpif-volume.js` | Practice, LGPIF by coverage held out: per-coverage BS with amounts, v^α (fitted), a portfolio cap (Gisler, chosen by inner CV) or both; package total: all within ±0.4 of amounts (Finding 65's level share 0%, λ̂_BC = 0 from yearly totals); small covers: cap better in 81–96% of bootstrap draws (median −1.5 to −4.2 points), v^α not (PN +5.9); BC needs claim-level layers (S93, S97) |
 | S110 | `runs/lgpif-coverage.js` | Exploration, follow-up to S109: noise per $M shrinks like v^−α with fitted α 0.73 (BC), 0.00 (IM), 0.33/0.62 (PN/PO), 0.96/0.23 (CN/CO), not 1/amount; levels still unidentified at any α (raw Λ̂_kk/μ² from −850 to +60: tail-driven); S109's gate holds for every α (bound on the total ≤ 0.011%, 95% ≤ 0.12% at the fitted α); amount insured is a poor credibility volume for large accounts |
 | S109 | `runs/lgpif-coverage.js` | Exploration, the property fund by coverage (`assessor`'s LGPIF: 1,234 entities, six coverages with amounts, BC 83% of losses, unbought coverages missing): cross-coverage noise correlation ≤ 0.15; levels barely identified (moment Λ̂ mostly negative; pair-specific weights give a spurious rank-1 Λ̂); Finding 65's gate bounds the matrix blend's held-out gain over split on the package total at 0.01–0.07% (bootstrap ≤ 0.21%), ≤ 0.5% per coverage except the artefact; F63's J* 2,400–12,700 vs 1,115 entities; held-out fits not run |
 | S108 | `runs/rma-corn-thin.js` | Exploration, thin crop data (1,657 counties down to $1000 liability a year, 680 small; fit on 5 years): Finding 65's gate on the fitted distance K̂ gives a level share of 1–14% and a bound of ≤ 1.7% (year index removed; ≤ 5.6% raw) on what modelling the correlation can gain held out; observed: dist within its SE of corrBS ρ = 0 everywhere, also in the 136 of 760 state-windows with share ≥ 10%; the gain over BS on small counties is per-county variances; RMA's circle rule loses on small counties (deviance 110–114 vs BS 93–95) |
@@ -1863,4 +1864,26 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     again, the gain S86 and S106 found.
   *General:* proved, Finding 65 is the gate, and per-entity noise (any `D_j`) is Core (`CoreVector` with cohort
   blocks); the fitted `α` and the unidentified levels are this portfolio's.
+
+- S111. *[numerical]* **The property fund by coverage, held out: a portfolio cap helps the small covers, `v^α` does
+    not, and the package total cannot gain** (practice, owner 2026-12-02: does a better credibility volume pay?).
+    `runs/lgpif-volume.js` (reuses `lgpif-coverage.js`), output `lgpif-volume.out.txt`. Per-coverage (split)
+    Bühlmann–Straub, four volume rules, every value fitted inside each training fold: amounts; `v^α` (α per coverage,
+    S110's fit); a cap on each cell's yearly loss with the excess spread per $M (Gisler 1980's portfolio truncation),
+    the cap a quantile {50…99, 100}% of positive cell losses chosen by inner leave-one-year-out; cap + `v^α`. Leave one
+    year out, Poisson deviance on dollars, pool = 100; entity bootstrap of the whole procedure (200 draws, every fit
+    redone). **Gate first** (Finding 65, scalar fits as truth): level share on the package total 0.0% under either
+    volume; per coverage ≤ 2.8%. Bühlmann–Gisler's between estimator gives `λ̂ = 0` for BC (83% of losses) in every
+    fold, so nothing can move the total. **Held out:** total: amounts 100.0, `v^α` 99.9, cap 100.2, cap + `v^α` 100.2
+    (all within ± 0.4 of amounts). Small coverages, cap against amounts (points of pool, bootstrap median, share of
+    draws better): IM −1.5 (81%), PN −4.2 (92%), PO −4.2 (86%), CO −1.9 (96%), CN −0.1 (62%); `v^α` against amounts:
+    IM −1.2 (56%), PN +5.9 (7%), PO −1.8 (79%), CN/CO 0. The caps chosen are low ($5k–$50k on a cell's year for
+    the vehicle and equipment covers). **Consequence.** S110's `α < 1` is real but does not pay: changing the
+    volume moves the weights in Bühlmann–Gisler's `λ̂` too, and on these coverages it as often removes the little
+    heterogeneity seen (PN: `λ̂` 0 under `v^α`). Capping the tail pays where the tail is the noise: a small cover
+    with a few large claims. BC's experience cannot be seen in yearly totals; it pays only with claim sizes (S93's
+    low layer, S97). So for practice on multi-cover accounts: per-coverage credibility, a portfolio cap per coverage
+    fitted by cross-validation (Gisler), amounts as volume; claim-level layers where claim sizes exist.
+  *General:* this portfolio's ranking; Finding 65 (the gate) predicted the total's null in advance. Gisler's
+    cap is classical (literature §10ag); `v^α` is per-entity noise (Core, any `σⱼ²/wⱼ`) with nothing new to prove.
 
