@@ -1309,6 +1309,33 @@ Wolf (2004), and the one-factor covariance of single-index portfolios.
   $S > 0$.
 \end{proof}
 
+\begin{lemma}[A stable noise shape gives the thesis model this $K$]\label{lem:Model_sigma2_stable}
+  \lean{Credibility.Model.σ2_of_stable}
+  \leanok
+  \uses{def:sigma2}
+  If $\sigma_{jt} = c_je_t$ with $c_j, e_t \ne 0$, the inverse-variance weights $a_{jt}$ are the same for
+  every cohort and $\sigma^2_{ij} = c_ic_j/\sum_te_t^{-2}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $a_{jt} = e_t^{-2}/\sum_se_s^{-2}$, so $\sigma^2_{ij} = c_ic_j\sum_te_t^{-2}/(\sum_se_s^{-2})^2$.
+\end{proof}
+
+\begin{corollary}[The thesis model with one correlation: three means]\label{cor:Model_blup_stable}
+  \lean{Credibility.Model.blupWeight_of_stable}
+  \leanok
+  \uses{cor:Core_blup_equicorr, lem:Model_sigma2_stable}
+  In the thesis model with $\rho_{ij} = r \le 1$ ($i \ne j$), $K \succ 0$ and a stable noise shape
+  $\sigma_{jt} = c_je_t$ ($c_j > 0$; for $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$: stable volume shares), the best
+  predictor is the three-term blend of Corollary~\ref{cor:Core_blup_equicorr} with
+  $s_j = c_j/\sqrt{\sum_te_t^{-2}}$, the noise standard deviation of $\hmu_j$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Core_blup_equicorr, lem:Model_sigma2_stable}
+  $K_{ik} = \sigma^2_{ik}\rho_{ik} + \tau^2\delta_{ik} = \tau^2\delta_{ik} + (\delta_{ik} + (1-\delta_{ik})r)s_is_k$.
+\end{proof}
+
 \begin{remark}[Reading the three terms]\label{rem:Core_blup_equicorr}
   \uses{cor:Core_blup_equicorr}
   For $\rho > 0$ and $\sigma_j > 0$, $y_j < 0$: the predictor subtracts part of

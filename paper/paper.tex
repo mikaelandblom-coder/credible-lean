@@ -956,9 +956,10 @@ three-cohort example of \finding{16} ($\tau^2 = 1$, noise variances
 $0.5, 1, 3$, all correlations $0.5$) only by $2.8\%$, $3.1\%$ and $0.1\%$.
 The BLUP gets there by using the other cohorts one by one, some with
 negative weight: for cohort~1 it puts $(0.974, 0.079, -0.052)$ on the three
-estimates where the blend puts $(0.960, 0.032, 0.008)$. That needs every
-entry of $K$ to be right, where the blend needs only the weights and the
-factor. In simulation the gain survives estimation when $\hat K$ has few
+estimates where the blend puts $(0.960, 0.032, 0.008)$. In general that
+needs every entry of $K$ to be right, where the blend needs only the weights
+and the factor; under one fitted correlation it needs only $\hat\rho$ (next
+paragraph). In simulation the gain survives estimation when $\hat K$ has few
 parameters: plugged into the one-correlation fit of
 Section~\ref{sec:estimation}, the BLUP beats the fitted blend broadly, and
 ties at $\rho = 0$. In 56 worlds with skewed claims, unequal volumes and
@@ -973,6 +974,41 @@ of it, about $-25$ points there. Where the BLUP did lose clearly, by up to
 is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
 fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
 \study{30}--\study{32}).
+
+\paragraph{How the fitted predictor reads.}
+
+The fit recommended in Section~\ref{sec:estimation} has one noise correlation
+$\rho$. When each cohort's share of the volume is stable over the years, its
+$K$ is diagonal plus one term shared by all pairs,
+$K = \mathrm{diag}(\tau^2 + (1-\rho)s_j^2) + \rho\,ss^\top$, with $s_j$ the noise
+standard deviation of the cohort estimate $\hmu_j$. Then the BLUP is a blend of
+three means (\hb{res:blup_equicorr}{27}):
+\[
+  z_j\hmu_j + y_j\hmu^s + (1 - z_j - y_j)\,\hmu, \qquad
+  z_j = \frac{\tau^2}{\tau^2 + (1-\rho)s_j^2},
+\]
+with $\hmu$ the GLS mean, $\hmu^s$ a mean with weights $\propto s_i/(\tau^2 + (1-\rho)s_i^2)$, and
+$y_j < 0$ when $\rho > 0$. Against Bühlmann--Straub's factor $\tau^2/(\tau^2 + s_j^2)$,
+the predictor trusts the cohort's own data more, because the shared part $\rho s_j^2$ of its noise is not held against it,
+and it removes that shared part by subtracting a share of the noise-weighted mean,
+which carries it. In the example above, cohort~1's weights
+$(0.974, 0.079, -0.052)$ are exactly $0.80$ on its own estimate, $-0.25$ on the
+noise-weighted mean and $0.45$ on the GLS mean. With equal $s_j$ the noise-weighted
+mean is the GLS mean and the predictor is the blend. So:
+\begin{itemize}
+  \item \emph{It is cheap.} Three weighted means from $\hat\tau^2$, $\hat\rho$ and the
+    $\hat s_j$; no matrix inverse, a spreadsheet will do.
+  \item \emph{Its gain comes from unequal noise in the cohort estimates.} Unequal
+    volumes alone are enough, so typical data qualify; with equal noise there is
+    nothing to gain. This is why the fitted predictor ties the blend at $\rho = 0$
+    and gains as $\rho$ grows (\study{72}, \study{74}), and why its weights cost most
+    where the noise levels differ most (\finding{45}).
+  \item \emph{It shows what a wrong shape does.} A shared shock that does not load
+    in proportion to $s_j$, such as a year effect, is removed by the wrong mean, and
+    the own data are trusted too much (Section~\ref{sec:data}).
+\end{itemize}
+If the volume shares drift over the years, $K$ is only close to this form and
+the reading is approximate.
 
 \begin{figure}[t]
   \centering
@@ -1001,12 +1037,6 @@ its off-diagonal entries are what cohort $j$ borrows beyond its GLS share
 moving a fraction $\theta$ of the way from any unbiased rule to the best
 predictor leaves $(1-\theta)^2$ of its excess, so halfway removes three
 quarters.
-With one common noise correlation the best predictor is cheap: $K$ is then
-diagonal plus rank one, and the BLUP blends just three means, the cohort's own
-estimate, the GLS mean and a mean weighted by the noise levels $\sigma_i$, part
-of which it subtracts to remove the shared noise. With equal $\sigma_i$ that
-third mean is the GLS mean, and the blend is best again (\hb{res:blup_equicorr}{27}).
-
 With fitted moments the trade is two-sided. For every distribution, the
 error of the mix is the straight line between the errors of the fitted blend
 and the fitted predictor, minus $\theta(1-\theta)S$, with $S$ the mean
@@ -1450,7 +1480,7 @@ for each data situation. ``S'' numbers are study findings
   \midrule
   No sign of correlation & Bühlmann--Straub, or the fit above at no cost & \study{6}, \study{101} \\
   Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
-  Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$ & \study{52}, \study{72}, \study{74} \\
+  Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{27}) & \study{52}, \study{72}, \study{74} \\
   Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
   Exposure balance required & the fit, then a common shift of all rates; its cost is exact (\hb{res:balanceCost}{36}) & \finding{16}, \finding{46} \\
   Skewed claims & a pooled noise variance, or balance & \finding{35} \\
@@ -3505,8 +3535,9 @@ one example by hand.
   \item \emph{Fit and report.} Fit with credibility-weighted variances. With
     strong correlation, use the best linear predictor on the same
     $\hat K$ (\hb{res:blup}{24}); with one fitted correlation it is three
-    weighted means and differs from the blend only through unequal noise
-    levels (\hb{res:blup_equicorr}{27}). Report the own-data weight $c_j$ next to
+    weighted means and differs from the blend only through unequal noise in
+    the cohort estimates, which unequal volumes alone create
+    (\hb{res:blup_equicorr}{27}). Report the own-data weight $c_j$ next to
     $z_j$, and don't clip (\hb{res:clipZ}{14}).
   \item \emph{Balance.} If balance is required, shift all rates
     (\hb{res:commonShift}{11}): against any other balanced correction it loses

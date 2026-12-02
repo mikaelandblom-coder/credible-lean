@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-02
+- §3.4 new paragraph "How the fitted predictor reads": the recommended one-correlation fit's BLUP is three weighted means (exact with stable volume shares), with the worked example, what it explains (S72/S74, Finding 45, the crop breakdown) and that unequal volumes alone make it differ from the blend; §5 table and §12 step 6 point to it.
 - §9 and §12: the four review leads applied to the data and the conclusion: why a one-correlation fit breaks down on raw crop data (one correlation counts only (1 − ρ̂) of a county's noise), the multiplicative step for the property fund's GLM (not run), and in §12 two new rows in "The costs at a glance" (balancing by a shift; a total's risk) and four steps of "From data to a model" extended.
 - §9 US crop insurance: "Where it matters: the risk of a total" replaces "not tried here": the variance of a total over neighbours is about three times what independence gives (S113, Finding 67, new Handbook result `res:totalVar`); the BLUP's point prediction of the total does not improve.
 - §10 and §11 "Multiplicative tariffs": with a known tariff, ratios of actual to expected are cells of the additive model with volumes w·m^(2−p) (Ohlsson & Johansson 2006, new Handbook result `res:ratioUnits`); a tariff fitted on the same data stays open.

@@ -24,6 +24,7 @@ import Credibility.FactorEstimation
 import Credibility.FactorHenderson
 import Credibility.Core
 import Credibility.Equicorr
+import Credibility.EquicorrModel
 import Credibility.CoreMoments
 import Credibility.RandomWeights
 import Credibility.ObservedBest
