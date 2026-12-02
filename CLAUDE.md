@@ -125,7 +125,7 @@ A map by topic; each file's module docstring has the details and Lean names.
 - Card data (`notes/card-data.md`): `Season`, `Factor`, `FactorMoments`,
   `FactorRelativity`, `FactorEstimation`, `FactorHenderson` (Henderson III / MINQUE), `Shock`, `ShockMoments`, `FreqSev`
   (frequency × severity), `Trend` (known common trend).
-- Vector levels: `CoreVector`, `CoreVectorMoments`, `Layers` (claim-size layers: split, unsplit, matrix), `LayerMoments` (covariance of a cell's band totals), `LayerEstimation` (unbiased `Ŝ`, `Λ̂`, B&G 4.26), `LayerPlugIn` (first-order price of fitted layer moments, matrix vs split).
+- Vector levels: `CoreVector`, `CoreVectorMoments`, `Layers` (claim-size layers: split, unsplit, matrix), `LayerMoments` (covariance of a cell's band totals), `LayerEstimation` (unbiased `Ŝ`, `Λ̂`, B&G 4.26), `LayerPlugIn` (first-order price of fitted layer moments, matrix vs split), `LayerCut` (where to put a large-loss cap: the cut-derivative of Gisler's MSE, Finding 66).
 - Fitting: `FitStatistics`, `FitCrossTerm` (first-order cross term of the plug-in), `LineResiduals`, `LineResidualsMoments` (per-cohort line fits, corrected `Λ̂`), `YearEffect` (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction`, `ConeProjection` (valid PSD
   estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`

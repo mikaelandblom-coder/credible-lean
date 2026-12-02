@@ -116,7 +116,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
 | 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
 | 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
-| 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | numerical |
+| 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
@@ -1325,8 +1325,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    correlated cohorts (where the noise does not average out). Not covered: `κ` estimated rather than known (the
    plug-in price, Findings 18, 39), and a held-out year whose noise depends on the fitted years (trends).
 
-66. **Where to put a large-loss cap: the count above the cut decides (derived; derivative identity checked
-   exactly on data, S112; Lean pending).** A cap at `c` is the layer split at `c` with the top layer at `z = 0`
+66. **Where to put a large-loss cap: the count above the cut decides (Lean: the pathwise slope, the derivative
+   and its moment form, the two-cut break-even, in `LayerCut.lean`; checked exactly on data, S112).** A cap at `c` is the layer split at `c` with the top layer at `z = 0`
    (Finding 52): experience on the capped losses `L(c) = Σᵢ min(Yᵢ, c)`, the excess at the collective. Question:
    how does its MSE move with `c`, for every world? Key fact, pathwise and distribution-free: `L(c)` is
    continuous and piecewise linear with slope `N(c) = #{Yᵢ > c}`, the count above the cut. So every second moment
@@ -1353,7 +1353,13 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    split cap gains 1–2 points (cross-validated 97.9, given 25k 98.3, the rule 99.4–99.6). For practice: the cut
    question is whether the count above `c` says something about a risk's level beyond its capped losses; with a
    few years of a heavy tail it cannot be estimated, so cap where `λ̂_L` is still clearly positive and do not
-   expect held-out data to choose. Not covered: the moments' estimation error as a function of `c` (Finding 63's
-   price, by cut), and the Lean proof (one-variable calculus on the quotient, given the pathwise slope).
+   expect held-out data to choose. Lean (`LayerCut.lean`): `hasDerivWithinAt_cappedSum` (slope `N(c)`, pathwise),
+   `hasDerivWithinAt_const_sub_sq_div` (the quotient), `hasDerivWithinAt_cov_capped`/`_var_capped` (`C'`, `V'` for
+   any square-integrable claims, a fixed number of them; a random count up to a fixed maximum is covered by
+   zero-size claims at `c ≥ 0`, an unbounded one is not),
+   `hasDerivWithinAt_gislerMse` (right derivative, from right of `c` since `N` jumps at claim sizes),
+   `gislerMse_lt_iff` (break-even). Not covered: the moments' estimation error as a function of `c` (Finding
+   63's price, by cut), the split cap's derivative (extra `λ_LE` terms), and the overdispersed noise part of
+   `Cov(X̄_L, N̄_c)` (argued, not in Lean).
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

@@ -1542,6 +1542,130 @@ severity) are such predictors, and so is the matrix blend.
   $C = \cov(\mu_j, \bar X_L)$, $V = \Var\bar X_L$, $z_G = C/V$:
   $\frac{d}{dc}(\lambda - C^2/V) = -2z_G\cov(\mu_j - z_G\bar X_L, \bar N_c)$. At the best cut the prediction
   error is uncorrelated with the count above the cut; raise the cut while
-  $\cov(\mu_j, \bar N_c) > z_G\cov(\bar X_L, \bar N_c)$. Moments only, every world (not yet in Lean). On the
+  $\cov(\mu_j, \bar N_c) > z_G\cov(\bar X_L, \bar N_c)$. Moments only, every world
+  (Theorems~\ref{thm:LC_gisler} and~\ref{thm:LC_breakeven}). On the
   Wisconsin claims (S112) the identity is exact, but the moments it needs are not identified in five years.
+  \lean{Credibility.LayerCut.hasDerivWithinAt_cappedSum, Credibility.LayerCut.hasDerivWithinAt_gislerMse,
+        Credibility.LayerCut.gislerMse_lt_iff}
 \end{remark}
+
+\subsection*{The cut of a large-loss cap}
+% Lean: Credibility/LayerCut.lean
+
+\begin{definition}[Capped loss, count above the cut, Gisler's MSE]\label{def:LC_capped}
+  \lean{Credibility.LayerCut.cappedSum, Credibility.LayerCut.countAbove,
+        Credibility.LayerCut.cappedMean, Credibility.LayerCut.countMean,
+        Credibility.LayerCut.gislerMse}
+  \leanok
+  For claims $Y_i$: $L(c) = \sum_i\min(Y_i, c)$, $N(c) = \#\{i : Y_i > c\}$; per unit $\bar X_L = aL(c)$,
+  $\bar N_c = aN(c)$ ($a = 1/W$). For a target $M$ with $\Var M = \lambda$ and a statistic $X$:
+  $\mathrm{MSE}_G = \lambda - \cov(M, X)^2/\Var X$.
+\end{definition}
+
+\begin{lemma}[The capped loss has slope the count above the cut]\label{lem:LC_slope}
+  \lean{Credibility.LayerCut.hasDerivWithinAt_min_const, Credibility.LayerCut.hasDerivWithinAt_cappedSum,
+        Credibility.LayerCut.abs_min_sub_min_le}
+  \leanok
+  \uses{def:LC_capped}
+  Pathwise, $c \mapsto L(c)$ has right derivative $N(c)$, and $|\min(y, c') - \min(y, c)| \le |c' - c|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Per claim: $\min(y, c') = c'$ near $c$ if $y > c$, and $= y$ for $c' \ge c$ if $y \le c$; sum.
+\end{proof}
+
+\begin{lemma}[Derivative of $\lambda - C^2/V$]\label{lem:LC_quotient}
+  \lean{Credibility.LayerCut.hasDerivWithinAt_const_sub_sq_div}
+  \leanok
+  If $C$, $V$ have derivatives $C'$, $V'$ at $c$ and $V(c) \ne 0$, then
+  $\frac{d}{dc}(\lambda - C^2/V) = -2\frac CV\bigl(C' - \frac CV\frac{V'}2\bigr)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quotient rule.
+\end{proof}
+
+\begin{lemma}[Dominated convergence for covariances]\label{lem:LC_domcov}
+  \lean{Credibility.LayerCut.tendsto_covariance_of_dominated}
+  \leanok
+  If $F_n \to f$, $G_n \to g$ pointwise with $|F_n| \le b_F$, $|G_n| \le b_G$ and $b_F$, $b_G$, $b_Fb_G$
+  integrable, then $\cov(F_n, G_n) \to \cov(f, g)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\cov = \mathbb E[FG] - \mathbb EF\,\mathbb EG$, and dominated convergence for each term.
+\end{proof}
+
+\begin{definition}[Right slope]\label{def:LC_rightSlope}
+  \lean{Credibility.LayerCut.RightSlope, Credibility.LayerCut.quot}
+  \leanok
+  Square-integrable $X(c')$ whose paths have right derivative $D$ at $c$, with
+  $|X(c') - X(c)| \le B(c' - c)$ for $c' > c$.
+\end{definition}
+
+\begin{lemma}[The difference quotients]\label{lem:LC_quot}
+  \lean{Credibility.LayerCut.RightSlope.memLp_quot, Credibility.LayerCut.RightSlope.tendsto_quot,
+        Credibility.LayerCut.RightSlope.abs_quot_le, Credibility.LayerCut.RightSlope.abs_deriv_le,
+        Credibility.LayerCut.RightSlope.memLp_deriv}
+  \leanok
+  \uses{def:LC_rightSlope}
+  $Q_{c'} = (X(c') - X(c))/(c' - c)$ is square-integrable, $|Q_{c'}| \le B$, $Q_{c'} \to D$ as $c' \downarrow c$;
+  so $|D| \le B$ and $D$ is square-integrable.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The slope form of the derivative; $D$ is a limit of measurable functions.
+\end{proof}
+
+\begin{theorem}[Moment form]\label{thm:LC_moment}
+  \lean{Credibility.LayerCut.hasDerivWithinAt_covariance, Credibility.LayerCut.hasDerivWithinAt_variance}
+  \leanok
+  \uses{def:LC_rightSlope}
+  For a right slope and any square-integrable $M$:
+  $\frac{d^+}{dc}\cov(M, X(c)) = \cov(M, D)$ and $\frac{d^+}{dc}\Var X(c) = 2\cov(X(c), D)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LC_domcov, lem:LC_quot}
+  By bilinearity the slopes are $\cov(M, Q_{c'})$ and $\cov(Q_{c'}, X(c') + X(c))$; dominated convergence.
+\end{proof}
+
+\begin{lemma}[The capped mean]\label{lem:LC_capped}
+  \lean{Credibility.LayerCut.rightSlope_cappedMean, Credibility.LayerCut.hasDerivWithinAt_cov_capped,
+        Credibility.LayerCut.hasDerivWithinAt_var_capped}
+  \leanok
+  \uses{def:LC_capped, def:LC_rightSlope}
+  For square-integrable claims, $\bar X_L$ is a right slope with $D = \bar N_c$, $B = |a|\cdot\#\text{claims}$:
+  $C' = \cov(\mu_j, \bar N_c)$, $V' = 2\cov(\bar X_L, \bar N_c)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:LC_slope, thm:LC_moment}
+  Lemma~\ref{lem:LC_slope} per path, then Theorem~\ref{thm:LC_moment}.
+\end{proof}
+
+\begin{theorem}[The cut of a cap moves Gisler's MSE]\label{thm:LC_gisler}
+  \lean{Credibility.LayerCut.hasDerivWithinAt_gislerMse}
+  \leanok
+  \uses{def:LC_capped}
+  With $C = \cov(\mu_j, \bar X_L)$, $V = \Var\bar X_L \ne 0$, $z_G = C/V$:
+  $\frac{d^+}{dc}\mathrm{MSE}_G = -2z_G\bigl(\cov(\mu_j, \bar N_c) - z_G\cov(\bar X_L, \bar N_c)\bigr)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:LC_quotient, lem:LC_capped}
+  Lemma~\ref{lem:LC_quotient} with $C'$, $V'$ from Lemma~\ref{lem:LC_capped}.
+\end{proof}
+
+\begin{theorem}[Two-cut break-even]\label{thm:LC_breakeven}
+  \lean{Credibility.LayerCut.gislerMse_lt_iff}
+  \leanok
+  \uses{def:LC_capped}
+  If the higher cut adds the band $\Delta$ ($X_2 = X_1 + \Delta$), its MSE is smaller iff
+  $(C + \cov(\mu_j, \Delta))^2/(V + 2\cov(X_1, \Delta) + \Var\Delta) > C^2/V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_moments_lin}
+  Expand $\cov(\mu_j, X_1 + \Delta)$ and $\Var(X_1 + \Delta)$ bilinearly.
+\end{proof}

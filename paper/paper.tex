@@ -2475,10 +2475,10 @@ with its error from the same matrix (\hb{res:vecForecast}{71}).
 Fitting it needs the spread $\Lambda$ of the true lines. The spread of the
 fitted lines, corrected for the noise covariance within and between cohorts,
 is unbiased for it under any distribution, given any unbiased estimate of
-that noise covariance (\hb{res:vecSpread}{79}); the thesis's correction of
+that noise covariance (\hb{res:vecSpread}{80}); the thesis's correction of
 $\hat\tau^2$ is its one-dimensional case, and leaving out the part shared
 between cohorts biases $\hat\Lambda$ down (\study{67}). The noise covariance comes
-from the lines' residuals (\hb{res:lineResid}{80}), as in seemingly unrelated
+from the lines' residuals (\hb{res:lineResid}{81}), as in seemingly unrelated
 regressions: dividing by $T - p$ is right only when the cohorts' exposures
 have the same shape over the years; otherwise each pair has its own divisor,
 and the plain one biases $\hat\rho$ towards zero.
@@ -2527,7 +2527,7 @@ predictions, and a product of unbiased predictions is biased. The bias needs
 no delta method: it is exactly the covariance of the two predictions minus
 the covariance of the two levels, for every distribution, since the mean of
 a product is the product of the means plus the covariance
-(\hb{res:prodBias}{78}, \finding{33}). Separate predictions of uncorrelated
+(\hb{res:prodBias}{79}, \finding{33}). Separate predictions of uncorrelated
 components give no bias. With a level correlation, separate predictions
 miss it, and a positive one makes the product underprice. The bias is
 exact; the error of the product needs third and fourth moments, which
@@ -2621,7 +2621,7 @@ with size bands the two are close (\study{104}).
     $\hat S$ look diagonal, price a single layer with split.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{78} ·
+\see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{79} ·
 \finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}, \finding{62} ·
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
@@ -2734,7 +2734,7 @@ findings, then what the fund shows and what it leaves open.
     band by band.
   \item \emph{Frequency times severity under-prices.} Blending frequency and
     mean severity separately and multiplying under-prices by 9\%, the
-    product's bias (\hb{res:prodBias}{78}). Its estimated correction is
+    product's bias (\hb{res:prodBias}{79}). Its estimated correction is
     noise, and once the level is rescaled the product is no better than the
     unsplit blend. The layer blends are linear in the losses; the product is
     not.
@@ -2964,7 +2964,7 @@ spatial credibility with the same two kinds of dependence as below
     against actual by band of prediction.
 \end{itemize}
 
-\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{78}, \hb{res:tariffThenExperience}{26} ·
+\see{\hb{res:trend}{69}, \hb{res:vcKappa}{43}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{79}, \hb{res:tariffThenExperience}{26} ·
 \finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61}, \finding{64}, \finding{65} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},

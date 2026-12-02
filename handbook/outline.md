@@ -26,8 +26,6 @@ page target is dropped: it is a reference, not a read.
 
 ## Pending
 (Results proved since the last handbook update that may belong here.)
-- Finding 66 (2026-12-02): the cap's cut condition and break-even as a formula in the layers section, once
-  proved in Lean (a lean chat: the pathwise slope `dL/dc = N(c)` and the derivative of `λ − C²/V`); the appendix line is in.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
