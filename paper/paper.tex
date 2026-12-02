@@ -2805,6 +2805,30 @@ covariates (\study{98}, \study{99}). On this portfolio the tariff adds
 little that a new year confirms; the three steps are what keep it from
 costing.
 
+\paragraph{By coverage.}
+The same fund also writes equipment (inland marine) and comprehensive and
+collision cover for new and old vehicles, each with its own amount insured
+(the full data are in the R package \texttt{assessor}; buildings and
+contents carry 83\% of the losses, and a cover an entity does not buy is a
+missing component, not a zero). Three questions a package rating raises,
+all decided by the level-share check before any held-out fit
+(\finding{65}). \emph{Does correlation across an entity's covers pay?}
+No: the noise barely correlates across covers (at most 0.15, between
+comprehensive and collision on the same new vehicles), and the most the
+matrix blend could gain over per-cover credibility on the package is under
+0.1\% of a year's error (\study{109}). \emph{Is the amount insured the
+right volume?} Not quite: an entity's noise per \$M shrinks like the
+amount to a power below one (about 0.7 for buildings, 0 for equipment),
+but replacing the volume does not pay held out, because it also shifts
+the fitted spread between entities (\study{110}, \study{111}).
+\emph{Does capping large losses pay?} On the small covers, yes: a cap on
+each cover's yearly loss per entity, the excess spread over the portfolio
+(Gisler's truncation) and the cap chosen by cross-validation, beats plain
+credibility in 81--96\% of bootstrap refits, by 1.5--4 points of the pool
+error. On the package total nothing moves, since buildings' yearly totals
+show no spread between entities at all; their experience shows only
+through claim sizes, in the low layer above.
+
 \paragraph{What the fund shows.}
 For experience rating of single risks with heavy-tailed claims:
 \begin{itemize}
@@ -2816,13 +2840,16 @@ For experience rating of single risks with heavy-tailed claims:
   \item \emph{With a tariff, use the three steps} and the year-aware factor
     $\gamma_Q$; expect the tariff to add little when its effects move from
     year to year, and the steps to stop it from costing.
+  \item \emph{On a package of covers, rate each cover on its own}, with a
+    cap per cover where claims are few and large; check the level share
+    before fitting a correlation across covers.
   \item \emph{Do not let five held-out years choose the fit}; they cannot
     (\finding{60}). The choices above rest on the theorems and on a bootstrap
     around the fitted moments, not on the held-out ranking.
 \end{itemize}
-Left open: layer bounds chosen by a rule rather than given;
-trimming large claims at an optimal threshold with the excess priced
-separately (Gisler; robust credibility), not tried here.
+Left open: layer bounds chosen by a rule rather than given; Gisler's
+truncation applied to single claims rather than yearly totals, which the
+per-cover data do not allow.
 
 \subsection{US crop insurance}
 

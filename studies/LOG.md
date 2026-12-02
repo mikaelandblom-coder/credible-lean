@@ -1838,13 +1838,10 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     priced from a large one (PN, PO), and there the levels are not identified on five years. Not covered: the
     noise scaling (a per-coverage variance function would identify the levels, cf. `VarianceFunction`), and a peril
     split of BC (same volume, Shi & Zhao's case).
-  *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`) is the gate and Finding 63 the break-even; per-
-  coverage volumes and missing coverages are `Blup`'s general target over the observed cells with per-entity blocks
-  (`CoreVector.moments_bestZ_of_blockDiag`), no new Lean result needed; the small bound is this portfolio's (one
-  coverage carries 83% of losses).
+  *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`) is the gate and Finding 63 the break-even; per-coverage volumes and missing coverages are `Blup`'s general target over the observed cells with per-entity blocks (`CoreVector.moments_bestZ_of_blockDiag`), no new Lean result needed; the small bound is this portfolio's (one coverage carries 83% of losses).
 
-- S110. *[numerical]* **The property fund by coverage: noise per $M shrinks more slowly than 1/amount, and S109's
-    gate holds for every scaling** (exploration, follow-up to S109 in the same chat, 2026-12-02). Part 1b of
+- S110. *[numerical]* **The property fund by coverage: noise per dollar insured shrinks more slowly than
+    1/amount, and S109's gate holds for every scaling** (exploration, follow-up to S109 in the same chat, 2026-12-02). Part 1b of
     `runs/lgpif-coverage.js`, output `lgpif-coverage.out.txt`. S109's level variances came out negative; was it the
     Bühlmann–Straub scaling (cell noise ∝ 1/amount)? **Scaling.** Credibility volume `v^α` per coverage (noise per $M
     `∝ v^−α`; distribution-free, it only changes each entity's `D_j`). `α_k` fitted from the slope of the log mean
@@ -1862,11 +1859,10 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     Bühlmann–Straub on amounts gives large accounts too much credibility. Whether `v^α` (or capping large claims, the
     other way to tame the tail) pays held out for per-coverage credibility is open; it is per-entity noise variances
     again, the gain S86 and S106 found.
-  *General:* proved, Finding 65 is the gate, and per-entity noise (any `D_j`) is Core (`CoreVector` with cohort
-  blocks); the fitted `α` and the unidentified levels are this portfolio's.
+  *General:* proved, Finding 65 is the gate, and per-entity noise (any `D_j`) is Core (`CoreVector` with cohort blocks); the fitted power and the unidentified levels are this portfolio's.
 
-- S111. *[numerical]* **The property fund by coverage, held out: a portfolio cap helps the small covers, `v^α` does
-    not, and the package total cannot gain** (practice, owner 2026-12-02: does a better credibility volume pay?).
+- S111. *[numerical]* **The property fund by coverage, held out: a portfolio cap helps the small covers, a volume
+    power does not, and the package total cannot gain** (practice, owner 2026-12-02: does a better credibility volume pay?).
     `runs/lgpif-volume.js` (reuses `lgpif-coverage.js`), output `lgpif-volume.out.txt`. Per-coverage (split)
     Bühlmann–Straub, four volume rules, every value fitted inside each training fold: amounts; `v^α` (α per coverage,
     S110's fit); a cap on each cell's yearly loss with the excess spread per $M (Gisler 1980's portfolio truncation),
@@ -1884,6 +1880,5 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     with a few large claims. BC's experience cannot be seen in yearly totals; it pays only with claim sizes (S93's
     low layer, S97). So for practice on multi-cover accounts: per-coverage credibility, a portfolio cap per coverage
     fitted by cross-validation (Gisler), amounts as volume; claim-level layers where claim sizes exist.
-  *General:* this portfolio's ranking; Finding 65 (the gate) predicted the total's null in advance. Gisler's
-    cap is classical (literature §10ag); `v^α` is per-entity noise (Core, any `σⱼ²/wⱼ`) with nothing new to prove.
+  *General:* partly: Finding 65 (the gate) predicted the total's null in advance; the cap's gain is this portfolio's ranking. Gisler's cap is classical (studies/literature.md); a volume power is per-entity noise, Core, with nothing new to prove.
 
