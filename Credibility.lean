@@ -75,6 +75,7 @@ import Credibility.ClipHeldOut
 import Credibility.LineResiduals
 import Credibility.LineResidualsMoments
 import Credibility.VarianceFunction
+import Credibility.RatioUnits
 import Credibility.Crossed
 import Credibility.CrossedEstimation
 import Credibility.CrossedMoments

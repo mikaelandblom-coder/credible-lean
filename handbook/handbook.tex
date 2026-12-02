@@ -656,6 +656,22 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55.
 \end{caveat}
 
+\begin{result}[A multiplicative tariff: ratios with effective volumes]\label{res:ratioUnits}
+  Tariff $m > 0$, multiplicative level $U \ge 0$: $\mathbb E(X\mid U) = mU$,
+  $\Var(X\mid U) = \phi(mU)^p/w$ (Tweedie). The ratio $R = X/m$ has
+  \[
+    \mathbb E R = \mathbb E U, \qquad \cov(R, U) = \Var U, \qquad
+    \Var R = \Var U + \frac{\sigma^2}{\tilde w}, \quad \sigma^2 = \phi\,\mathbb E U^p,\ \tilde w = w\,m^{2-p}.
+  \]
+  \lean{Credibility.RatioUnits.integral_ratio}
+  \lean{Credibility.RatioUnits.covariance_ratio_level}
+  \lean{Credibility.RatioUnits.variance_ratio}
+\end{result}
+\use Run the whole core on actual-to-expected ratios with volumes $w m^{2-p}$ ($p = 1$: expected claims; $p = 2$: exposure); the rate is $m$ times the credibility ratio (Ohlsson and Johansson 2006).
+\begin{caveat}
+  $m$ is taken as known; fitted on the same data it absorbs part of each entity's level (iterate, Ohlsson 2008). Needs the variance function: a wrong $p$ misweights the cells.
+\end{caveat}
+
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
 

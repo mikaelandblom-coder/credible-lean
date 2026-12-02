@@ -2034,6 +2034,19 @@ benchmarked correction when the base predictor is *not* the BLUP. **Used:** WFQ'
 **New here:** `κⱼ = cov(base − BLUP, D)`, so Cauchy–Schwarz bounds the excess by the base's own price
 against the BLUP.
 
+### 10al. A multiplicative tariff as a change of units (2026-12-02, for `RatioUnits.lean`)
+Lead 1 of the external review. **Ohlsson & Johansson (2006)**, *Exact credibility and Tweedie models*, ASTIN
+Bull. 36(1), 121–133 (casact.org copy, read §2–3): `E(Y|U) = mU`, `Var(Y|U) = φ(mU)ᵖ/w`; with weights
+`w̃ = w m^(2−p)` (their 3.5) the ratios `Y/m` have `E Var = σ²/w̃`, `σ² = φE Uᵖ`, and the credibility estimator
+of `U` is `z û + (1 − z)`, `û` the `w̃`-weighted mean ratio, `z = Σw̃/(Σw̃ + σ²/τ²)` (3.6–3.8); exact under a
+conjugate prior, and from Bühlmann–Straub distribution-free (Ohlsson 2004). For `p = 1` it is B&G Cor. 4.15;
+for `p ≠ 1` B&G's weight `m` differs from `m^(2−p)`. `m` estimated by a GLM with `U` as offset, iterated.
+Ohlsson & Johansson (2004), CAS discussion paper (casact.org, fetched, not used beyond the setting). Ohlsson
+(2006, SU report 2006:3, *Credibility estimators in multiplicative models*) and Ohlsson (2008, SAJ): blocked
+host (su.se) or paywalled, not read. **Used:** the whole change of units. **New here:** none in the formula;
+that the ratios carry the thesis's correlated noise and every core result (GLS weights, BLUP, balance) with
+volumes `w̃`, and the Lean proof of the moments under any conditional law.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

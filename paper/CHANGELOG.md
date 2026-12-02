@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-02
+- §10 and §11 "Multiplicative tariffs": with a known tariff, ratios of actual to expected are cells of the additive model with volumes w·m^(2−p) (Ohlsson & Johansson 2006, new Handbook result `res:ratioUnits`); a tariff fitted on the same data stays open.
 - §4 "Is the shift the best balanced correction?" and §10: the common shift now provably loses at most the blends' price against the BLUP (Finding 16 bound; Handbook result on the common shift extended).
 - §3.4 "What the blend leaves out": with one common correlation the BLUP is a three-term blend (own estimate, GLS mean, σ-weighted mean) and the blend again when the σᵢ agree (new Handbook result `res:blup_equicorr`).
 - Corrections after an external review: §3.2 z₁ > 1 only below the singularity; §4 a balancing volume also turns negative when some z_j > 1 with every b_j > 0; §5/§7 the zero cross term (Handbook (34)) and "linearity costs nothing" need joint normality of data and target, levels included, not just vanishing cumulants; §12 step 3 now starts from the level share (Finding 65) and warns about the pooled ρ̂ after a year index (Finding 64); four public data sets (not three) in §1, §12 and Appendix D; §10 cites Nelder–Verrall, Ohlsson, Künsch and Gisler–Reinhard; references completed.

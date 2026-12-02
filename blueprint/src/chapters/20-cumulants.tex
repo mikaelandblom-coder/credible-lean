@@ -1644,3 +1644,27 @@ This section assumes a noise family (\texttt{VarianceFunction.lean}); nothing in
   \uses{thm:variance_quad_of_conditional_sources, lem:trace_mul_diagonal}
   Theorem~\ref{thm:variance_quad_of_conditional_sources} with the cells as sources ($B = 1$).
 \end{proof}
+
+\subsection*{A multiplicative tariff as a change of units}
+
+A tariff gives a cell its expected value $m > 0$; the entity's level is a multiplicative random
+effect $U \ge 0$, $\operatorname{E}(X\mid U) = mU$, and under the variance function $\mu^p$ with
+dispersion $\phi/w$, $\operatorname{Var}(X\mid U) = \phi(mU)^p/w$ (Ohlsson and Johansson 2006).
+
+\begin{theorem}[Ratios to the tariff are additive cells]\label{thm:ratio_units}
+  \lean{Credibility.RatioUnits.integral_ratio, Credibility.RatioUnits.covariance_ratio_level,
+        Credibility.RatioUnits.variance_ratio}
+  \leanok
+  \uses{thm:variance_compProd}
+  The ratio $R = X/m$ has $\operatorname{E}R = \operatorname{E}U$, $\cov(R, U) = \Var U$ and
+  \[ \Var R = \Var U + \frac{\sigma^2}{\tilde w}, \qquad \sigma^2 = \phi\operatorname{E}U^p,
+     \quad \tilde w = w\,m^{2-p}. \]
+  So $R = U + \text{noise}$ with the noise uncorrelated with the level and of variance
+  $\sigma^2/\tilde w$: a cell of the core with volume $\tilde w$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:variance_compProd}
+  Integrate in two steps; for the variance, Theorem~\ref{thm:variance_compProd} with
+  $\operatorname{E}_a\phi(mU)^p/w = \phi m^p\operatorname{E}U^p/w$ and $\Var(mU) = m^2\Var U$, then divide by $m^2$.
+\end{proof}
