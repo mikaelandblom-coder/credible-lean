@@ -1241,6 +1241,84 @@ lost by not using the best of them all?
   diagonal and $\tau^2 = z(K_{jj} - c)$; $z = 0$ would need $\tau^2 = 0$.
 \end{proof}
 
+\subsection*{One common correlation: the BLUP as a three-term blend}
+
+With one noise correlation $\rho$, $K_{ii} = \tau^2 + \sigma_i^2$ and
+$K_{ik} = \rho\sigma_i\sigma_k$, so $K = \mathrm{diag}(d) + \rho\,\sigma\sigma^T$
+with $d_i = \tau^2 + (1-\rho)\sigma_i^2$: diagonal plus rank one. By
+Sherman--Morrison, $K^{-1}e_j$ lies in the span of $e_j$ and $D^{-1}\sigma$, so
+the best predictor needs only three estimates. The same structure is the
+constant-correlation covariance of Elton and Gruber (1973), used by Ledoit and
+Wolf (2004), and the one-factor covariance of single-index portfolios.
+
+\begin{theorem}[Diagonal plus rank one: the BLUP is a three-term blend]\label{thm:Core_blup_rankOne}
+  \lean{Credibility.Core.blupWeight_diag_add_rankOne, Credibility.Core.loadWeight,
+        Credibility.Core.loadShare, Credibility.Core.mulVec_diag_add_rankOne,
+        Credibility.Core.one_add_mul_pos_of_posDef}
+  \leanok
+  \uses{def:Core_blup}
+  Let $K = \mathrm{diag}(d) + c\,uu^T \succ 0$ with $d > 0$, $L = \tau^2 I$,
+  $S = \sum_k u_k/d_k \ne 0$ and $Q = \sum_k u_k^2/d_k$. Then $1 + cQ > 0$ and
+  \[
+    d^* = z_j e_j + y_j g + (1 - z_j - y_j)\,b,\qquad
+    z_j = \frac{\tau^2}{d_j},\quad g_i = \frac{u_i/d_i}{S},\quad
+    y_j = -\frac{z_j\,c\,u_jS}{1 + cQ}:
+  \]
+  own estimate, the $u$-weighted mean $g^T\hmu$ and the GLS mean.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:eq_blupWeight_of_mulVec, lem:mulVec_glsWeight, lem:sum_glsWeight}
+  $Ke_j = d_je_j + cu_ju$, $Kg = u(1+cQ)/S$ and $Kb = s^2 1$, so
+  $Kd^* - \tau^2e_j = (z_jd_j - \tau^2)e_j + (z_jcu_j + y_j(1+cQ)/S)\,u + \text{const}$,
+  and both brackets vanish. $1 + cQ > 0$: the quadratic form at $a = D^{-1}u \ne 0$
+  is $Q(1 + cQ)$.
+\end{proof}
+
+\begin{corollary}[Equal loadings collapse to the blend]\label{cor:Core_blup_rankOne_const}
+  \lean{Credibility.Core.blupWeight_diag_add_rankOne_const,
+        Credibility.Core.loadWeight_eq_glsWeight_of_const}
+  \leanok
+  \uses{thm:Core_blup_rankOne}
+  If $u_i = s \ne 0$ for all $i$, then $g = b$ and $d^* = w(\tau^2/d_j)$, the blend.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_blup_rankOne, thm:glsWeight_add_rankOne}
+  $K = \mathrm{diag}(d) + cs^2\,11^T$ has the GLS weights of $\mathrm{diag}(d)$
+  (Theorem~\ref{thm:glsWeight_add_rankOne}), $\propto 1/d_i$, which are $g$.
+  The terms in $g$ and $b$ merge. Consistent with
+  Corollary~\ref{cor:Core_blend_blup_equalCol}: $K_{jj} - K_{ij} = d_j$.
+\end{proof}
+
+\begin{corollary}[One common correlation]\label{cor:Core_blup_equicorr}
+  \lean{Credibility.Core.blupWeight_equicorr, Credibility.Core.blupWeight_equicorr_const}
+  \leanok
+  \uses{thm:Core_blup_rankOne, cor:Core_blup_rankOne_const}
+  Let $K \succ 0$ with $K_{ii} = \tau^2 + \sigma_i^2$, $K_{ik} = \rho\sigma_i\sigma_k$,
+  $\tau^2 > 0$, $\rho \le 1$, $\sigma \ge 0$ and some $\sigma_i > 0$. The best linear
+  unbiased predictor of $\mu_j$ is $z_j\hmu_j + y_j\hmu^\sigma + (1 - z_j - y_j)\hmu$
+  with $z_j = \tau^2/(\tau^2 + (1-\rho)\sigma_j^2)$ and $\hmu^\sigma$ the mean with
+  weights $\propto \sigma_i/(\tau^2 + (1-\rho)\sigma_i^2)$. With equal $\sigma_i = s > 0$
+  it is the blend with $z = \tau^2/(\tau^2 + (1-\rho)s^2)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_blup_rankOne, cor:Core_blup_rankOne_const}
+  $d = \tau^2 + (1-\rho)\sigma^2 > 0$, $u = \sigma$, $c = \rho$, and
+  $S > 0$.
+\end{proof}
+
+\begin{remark}[Reading the three terms]\label{rem:Core_blup_equicorr}
+  \uses{cor:Core_blup_equicorr}
+  For $\rho > 0$ and $\sigma_j > 0$, $y_j < 0$: the predictor subtracts part of
+  the $\sigma$-weighted mean, in proportion to $z_j\sigma_j$, cohort $j$'s
+  exposure to the shared noise. When all $\sigma_i$ agree the shared noise
+  moves every cohort alike and the GLS mean already removes it, so the blend
+  is best. This is why one fitted correlation makes the BLUP cheap: three
+  means, no matrix inverse.
+\end{remark}
+
 \begin{definition}[GLS mean plus predicted residuals]\label{def:Core_residualWeight}
   \lean{Credibility.Core.residualWeight}
   \leanok

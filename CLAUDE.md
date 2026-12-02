@@ -113,7 +113,8 @@ A map by topic; each file's module docstring has the details and Lean names.
   (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z).
 - BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
-  (mixed-model equations), `ObservedBest` (collective mean given the levels), `TariffBlend` (ridge GLS tariff
+  (mixed-model equations), `ObservedBest` (collective mean given the levels), `Equicorr` (one common correlation: the BLUP is a
+  three-term blend, Sherman–Morrison), `TariffBlend` (ridge GLS tariff
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric`, `PlugIn` (exact MSE),
   `PlugInNormal`, `PlugInMix` (part way from blend to BLUP), `BlupPrice` (first-order

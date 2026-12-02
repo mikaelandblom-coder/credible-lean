@@ -595,6 +595,27 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   $(LK^{-1})_{j\cdot}$ is another row of the same predictor; its entries change with the gauge, so don't compare them across models.
 \end{caveat}
 
+\begin{result}[One common correlation: three means]\label{res:blup_equicorr}
+  With $K_{ii} = \tau^2 + \sigma_i^2$, $K_{ik} = \rho\sigma_i\sigma_k$ and $L = \tau^2 I$ (so
+  $K = \operatorname{diag}(d) + \rho\sigma\sigma^\top$, $d_i = \tau^2 + (1-\rho)\sigma_i^2$),
+  \[
+    d^{*\top}\hmu_\cdot = z_j\hmu_j + y_j\hmu^\sigma + (1 - z_j - y_j)\hmu, \qquad
+    z_j = \frac{\tau^2}{d_j}, \quad
+    y_j = -\frac{z_j\rho\sigma_j S}{1 + \rho Q},
+  \]
+  $\hmu^\sigma = \sum_i (\sigma_i/d_i)\hmu_i/S$, $S = \sum_i \sigma_i/d_i$, $Q = \sum_i\sigma_i^2/d_i$. Equal
+  $\sigma_i$: $\hmu^\sigma = \hmu$, the blend with $z = \tau^2/(\tau^2 + (1-\rho)\sigma^2)$. Any
+  $\operatorname{diag}(d) + c\,uu^\top$ works the same way.
+  \lean{Credibility.Core.blupWeight_equicorr}
+  \lean{Credibility.Core.blupWeight_equicorr_const}
+  \lean{Credibility.Core.blupWeight_diag_add_rankOne}
+  \lean{Credibility.Core.blupWeight_diag_add_rankOne_const}
+\end{result}
+\use A one-correlation fit gets its BLUP from three weighted means, no matrix inverse; for $\rho > 0$ it subtracts part of the $\sigma$-weighted mean ($y_j < 0$).
+\begin{caveat}
+  The own weight $z_j = \tau^2/d_j$ uses $(1-\rho)\sigma_j^2$, not $\sigma_j^2$: correlated noise is partly removed by the other two means, so own data count for more.
+\end{caveat}
+
 \begin{result}[Tariff first, then experience]\label{res:tariffThenExperience}
   Entity means $y_j = (F\beta)_j + x_j^\top\delta + U_j + \varepsilon_j$ with $\cov\delta = \Gamma$,
   $\cov U = \tau^2 I$, $\cov\varepsilon = \operatorname{diag}(r_j)$ ($r_j = \sigma^2/w_j$). The best linear

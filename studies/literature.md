@@ -2005,6 +2005,26 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the
   thesis's `cov(μ̂ⱼ, μ̂)` term; a held-out test of whether a distance-structured noise covariance gains.
 
+### 10aj. One common correlation: diagonal plus rank one (2026-12-02, for `Equicorr.lean`; web search, abstracts only)
+Lead 3 of the external review (PLAN "Parked"): with `Kᵢᵢ = τ² + σᵢ²`, `Kᵢₖ = ρσᵢσₖ`, `K = diag(τ² + (1 − ρ)σ²) + ρσσᵀ`.
+- **Elton & Gruber (1973)**, constant-correlation model; **Ledoit & Wolf (2004)**, *Honey, I shrunk the sample
+  covariance matrix* (J. Portfolio Mgmt), use it as a shrinkage target: sample variances, one average
+  correlation. Same `diag + rank one` as our noise table without `τ²`. **Ledoit & Wolf (2003)**, J. Empirical
+  Finance: Sharpe's single-index target `σ²_m ββᵀ + Δ`, the general `diag(d) + c·uuᵀ`.
+- Minimum-variance portfolios under a single-index covariance have closed forms by Sherman–Morrison (standard;
+  e.g. the long-only treatment of Kercheval et al., arXiv 2604.09986). Our GLS weights are the minimum-variance
+  portfolio of `K`; the BLUP adds the target term.
+- **Wen & Deng (2011)** (thesis ref `wen`): equal correlation between risks, credibility estimators by
+  projection; from the abstract it is the levels that correlate, not the noise with unequal `σᵢ`.
+- Yeo & Valdez (2006), Wen, Wu & Zhou (2009): a common effect is rank one *along 1*; it leaves the GLS weights
+  and the BLUP unchanged (`glsWeight_add_rankOne`, `Crossed`'s `blupWeight_add_rankOne`). The loading `σ` is
+  what makes the rank-one term matter.
+- Searched "BLUP equicorrelated / compound symmetry / diagonal plus rank one / credibility": no source writes
+  the credibility BLUP under heteroscedastic equicorrelated noise as a three-term blend.
+- **Used:** Sherman–Morrison through the first-order condition (no inverse formula needed); the reading
+  of `D⁻¹σ` as a single-index "market" mean. **New here:** the three-term form with weight
+  `yⱼ = −zⱼρσⱼS/(1 + ρQ)` on the σ-weighted mean, and its collapse to the blend when the `σᵢ` agree.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

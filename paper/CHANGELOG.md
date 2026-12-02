@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-02
+- §3.4 "What the blend leaves out": with one common correlation the BLUP is a three-term blend (own estimate, GLS mean, σ-weighted mean) and the blend again when the σᵢ agree (new Handbook result `res:blup_equicorr`).
 - Corrections after an external review: §3.2 z₁ > 1 only below the singularity; §4 a balancing volume also turns negative when some z_j > 1 with every b_j > 0; §5/§7 the zero cross term (Handbook (34)) and "linearity costs nothing" need joint normality of data and target, levels included, not just vanishing cumulants; §12 step 3 now starts from the level share (Finding 65) and warns about the pooled ρ̂ after a year index (Finding 64); four public data sets (not three) in §1, §12 and Appendix D; §10 cites Nelder–Verrall, Ohlsson, Künsch and Gisler–Reinhard; references completed.
 - §12 Conclusion: "What to do differently" becomes a seven-step path "From data to a model" (each step to its section and handbook result, and the handbook's worked example), with a new table "The costs at a glance" (ignoring correlation, blend form, balance, estimation, choosing cohorts); repository file paths moved out of the running text into the *See* lines (external review).
 - §8.5 new paragraph "Where to put a large-loss cap" (Finding 66: the count above the cut decides; exact two-cut break-even) and §9 property fund: the rule on the Wisconsin claims (S112: the moments it needs are not identified in five years); "Left open" updated.

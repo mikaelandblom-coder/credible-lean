@@ -362,8 +362,7 @@ by moving it back above as `- [ ]`.)
   search first).* (1) Multiplicative tariffs as a change of units: actual-to-expected ratios `μⱼₜ/mⱼₜ` with
   effective volumes `wⱼₜ mⱼₜ^(2−p)` put a Tweedie GLM tariff into the additive core; compare with Ohlsson (2008).
   (2) The uniform balance shift loses at most the blend's distance from the BLUP (would turn S-level "≤ 2.2%"
-  into a theorem). (3) With one common correlation `K` is diagonal plus rank one, so the BLUP is a three-term
-  blend: own data, GLS mean, σ-weighted mean (Sherman–Morrison); explains the cheap one-correlation BLUP.
+  into a theorem). (3) *Done 2026-12-02* (`Equicorr.lean`, Handbook `res:blup_equicorr`).
   (4) Totals over neighbouring cohorts (see the crop entry below). Wrong in the review: the J = 2 Kantorovich
   ratio is 4/3, matching 1/(1 − ρ²); the normal-theory split does need "unbiased", not "even".
 - *Parked (2026-12-01, after S108: the crop thread S106–S108 and Findings 64–65 is complete).* A noise correlation

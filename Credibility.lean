@@ -23,6 +23,7 @@ import Credibility.FactorRelativity
 import Credibility.FactorEstimation
 import Credibility.FactorHenderson
 import Credibility.Core
+import Credibility.Equicorr
 import Credibility.CoreMoments
 import Credibility.RandomWeights
 import Credibility.ObservedBest
