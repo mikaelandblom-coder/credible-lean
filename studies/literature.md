@@ -1544,7 +1544,7 @@ doi 10.1080/03461230701878612 (GLM as the mean model, credibility on the residua
 Nelder & Verrall (1997), *Credibility theory and generalized linear models*, ASTIN Bull. 27(1),
 doi 10.2143/ast.27.1.563206; Künsch (1992), *Robust methods for credibility*, ASTIN Bull. 22(1),
 33–49; Jewell (1974), *Credible means are exact Bayesian for exponential families*, ASTIN Bull.
-8(1), 77–90. Gisler & Reinhard (1993) was not found by title search: cited only in the notes.
+8(1), 77–90. Gisler & Reinhard (1993), *Robust credibility*, ASTIN Bull. 23(1), 117–143 (IDEAS/RePEc, 2026-12-02); Gisler (1980), *Optimum trimming of data in the credibility model*, Mitt. VSVM 80(3), 313–326 (from Gisler & Reinhard's reference list; not read). Both now cited in paper §10.
 Used in `studies/thesis-topics/proposal.tex`, Section "Other approaches worth considering" (A1
 covariates first, with Reluga et al. 2026, §10p; A2 likelihood benchmark, Jewell; A5 robust
 credibility, Künsch, Zhao & Poudyal §10l).

@@ -273,7 +273,7 @@ formalization, counterexamples included, with its Lean proof.
 \end{result}
 \use Every blend balances $u_j \propto b_j/(1 - z_j)$: exposures in Bühlmann--Straub, $w_{j*}/\sigma_j^2$ with region-specific noise.
 \begin{caveat}
-  With correlation some $b_j < 0$: no positive volume balances the best blend, and forcing exposure balance cost up to 40\% more error at $\rho = 0.6$.
+  With correlation some $b_j < 0$, or some $z_j > 1$ with every $b_j > 0$: either way no positive volume balances the best blend, and forcing exposure balance cost up to 40\% more error at $\rho = 0.6$.
 \end{caveat}
 
 \begin{result}[The best blend that is balanced]\label{res:bestBalanced}
@@ -836,16 +836,17 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \[
     E(\hat d^\top x - Y)^2 = \operatorname{mse}(d^*) + E B^2 + 2E[AB],
   \]
-  for every distribution. Under normal noise, with a fit that is unbiased and translation
-  invariant, $E[AB] = 0$: estimating can only cost, by $E B^2$. With symmetric noise and a fit
-  on residuals (even, translation invariant), the plug-in predictor is unbiased.
+  for every distribution. If data and target are jointly normal (levels and noise), with a fit
+  that is unbiased and translation invariant, $E[AB] = 0$: estimating can only cost, by $E B^2$.
+  If data and target are symmetric about their mean and the fit is on residuals (even,
+  translation invariant), the plug-in predictor is unbiased.
   \lean{Credibility.Core.Target.integral_sq_plugIn}
   \lean{Credibility.Core.Target.plugIn_mse_of_normal}
   \lean{Credibility.Core.Target.blup_plugIn_unbiased_of_symmetric}
 \end{result}
 \use Judge a fit by $E B^2$. Quote a fitted error as typical for data sets like yours, not as an interval for this one.
 \begin{caveat}
-  Normal or symmetric noise only; with skewed claims the cross term has either sign.
+  Joint normality, not just zero third and fourth cumulants; with skewed claims the cross term has either sign.
 \end{caveat}
 
 \begin{result}[The best predictor's price over the blend on the same fit]\label{res:blupPrice}

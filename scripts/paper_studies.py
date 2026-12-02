@@ -43,7 +43,9 @@ def latex(s):
     hat or tilde on the letter before it."""
     s = unicodedata.normalize("NFD", s).replace("`", "")
     s = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", s)
-    s = s.replace("%", r"\%").replace("&", r"\&").replace("_", r"\_")
+    # a one-letter symbol with a short subscript (v_j, w_max) goes into math
+    s = re.sub(r"\b([A-Za-z])_([A-Za-z0-9]{1,3})\b", "$\\1\0{\\2}$", s)
+    s = s.replace("%", r"\%").replace("&", r"\&").replace("_", r"\_").replace("\0", "_")
     out, i = [], 0
     while i < len(s):
         c = s[i]
@@ -88,8 +90,10 @@ def log_entries():
         script, ihead = index.get(n, ("", ""))
         if head.endswith(")") and "hypothesis" in head or len(head.split()) < 3 or head.startswith("Why ("):
             head = ihead or head
-        g = re.search(r"\*General:\*\s*(.*?)(?:\n|$)", m.group(3))
-        entries[n] = (m.group(2), head, script, g.group(1).strip().rstrip(".") if g else None)
+        # the General line and its indented continuation lines, up to the next field
+        g = re.search(r"\*General:\*\s*(.*?)(?=\n {0,2}\S|\Z)", m.group(3), re.S)
+        gen = " ".join(g.group(1).split()).rstrip(".") if g else None
+        entries[n] = (m.group(2), head, script, gen)
     for n, (script, ihead) in index.items():
         entries.setdefault(n, ("numerical", ihead, script, None))
     return entries
@@ -136,6 +140,7 @@ STATUS = ("proved", "partly", "refuted in general", "open", "none")
 def general(text, hb):
     """LaTeX for a General: line, with handbook labels, Findings and studies as links."""
     out = []
+    text = re.sub(r"\bhandbook `?(?=res:)", "", text)  # \\hb already prints "Handbook"
     for part in re.split(r"(res:[A-Za-z0-9_]+|Finding \d+|\bS\d+\b)", text):
         if part.startswith("res:"):
             if part not in hb:

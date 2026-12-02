@@ -358,6 +358,14 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
+- *Parked (2026-12-02, leads from an external review of the paper; none checked yet, each needs a literature
+  search first).* (1) Multiplicative tariffs as a change of units: actual-to-expected ratios `μⱼₜ/mⱼₜ` with
+  effective volumes `wⱼₜ mⱼₜ^(2−p)` put a Tweedie GLM tariff into the additive core; compare with Ohlsson (2008).
+  (2) The uniform balance shift loses at most the blend's distance from the BLUP (would turn S-level "≤ 2.2%"
+  into a theorem). (3) With one common correlation `K` is diagonal plus rank one, so the BLUP is a three-term
+  blend: own data, GLS mean, σ-weighted mean (Sherman–Morrison); explains the cheap one-correlation BLUP.
+  (4) Totals over neighbouring cohorts (see the crop entry below). Wrong in the review: the J = 2 Kantorovich
+  ratio is 4/3, matching 1/(1 − ρ²); the normal-theory split does need "unbiased", not "even".
 - *Parked (2026-12-01, after S108: the crop thread S106–S108 and Findings 64–65 is complete).* A noise correlation
   between counties is real in crop data but cannot pay on next year's county rates (level share ≤ 14% even with 5
   years and small counties; Finding 65's bound ≤ 1.7%). Return only for totals over neighbouring cohorts (a

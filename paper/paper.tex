@@ -199,7 +199,7 @@ the version with volumes that most insurers use. The paper adds four things.
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
 within a period in the Bühlmann--Straub model (Poon and Lu 2015), the error split
 of a fitted predictor (Kackar and Harville 1984), and hierarchical credibility.
-Section~\ref{sec:data} fits three public data sets,
+Section~\ref{sec:data} fits four public data sets,
 Section~\ref{sec:related} maps the results to the literature one by one, and
 Section~\ref{sec:conclusion} sums up what changes in practice.
 
@@ -372,7 +372,7 @@ Read it from left to right.
     the target.
   \item $\varepsilon_{jt}$ is the \emph{noise}: what one period of data gets
     wrong. Its size $\sigma_{jt}$ is small for a big cohort and large for a
-    small one, typically $\sigma^2/w_{jt}$ for volume $w_{jt}$.
+    small one, typically $\sigma_{jt}^2 = \sigma^2/w_{jt}$ for volume $w_{jt}$.
   \item $\rho_{ij}$ is the correlation of two cohorts' noise in the same
     period. A surge in travel raises claims on every card in that year, not
     equally. Noise in different periods is uncorrelated
@@ -702,9 +702,11 @@ cohort's size too.
 
 The thesis noticed that $z_j > 1$ can happen and proposed
 clipping it to $[0, 1]$, without saying when it happens. For two cohorts the
-answer is short: $z_1 > 1$ exactly when $\sigma_1 < \sigma_2\rho$, that is,
+answer is short: below the singularity described next, $z_1 > 1$ exactly when
+$\sigma_1 < \sigma_2\rho$, that is,
 when cohort~1 is the precise one and the noise is correlated enough
-(\finding{3}, \hb{res:z1_range}{13}). The condition does not involve $\tau^2$.
+(\finding{3}, \hb{res:z1_range}{13}). The condition does not involve $\tau^2$
+(where the singularity sits does).
 What happens is noise cancellation. The gap $\hmu_1 - \hmu$ is then mostly
 cohort~2's noise with its sign flipped, and the best blend corrects for it
 by moving \emph{past} $\hmu_1$, away from $\hmu$. Clipping throws that
@@ -1111,9 +1113,12 @@ $1 - z_j = \kappa z_j/w_{j*}$, so the measure is the exposure $w_{j*}$: that
 is the whole reason for the classical balance property (Bühlmann and
 Gisler 2005, Thm.~4.5). Change anything and
 the measure moves. With region-specific noise and no correlation, it is the
-precision $w_{j*}/\sigma_j^2$, not the exposure. With correlation some
-$b_j$ are negative (Section~\ref{sec:weights}), so some balancing volumes
-are negative: no positive volume measure balances the best blend.
+precision $w_{j*}/\sigma_j^2$, not the exposure. With correlation a
+balancing volume can turn negative in two ways, since $u_j$ has the sign of
+$b_j/(1 - z_j)$: some $b_j$ are negative (Section~\ref{sec:weights}), or some
+$z_j$ exceed one while every $b_j$ is still positive (two cohorts at moderate
+correlation, Section~\ref{sec:z}). Either way no positive volume measure
+balances the best blend.
 The same holds for vector levels with matrices for numbers
 (Section~\ref{sec:vector}).
 
@@ -1494,10 +1499,10 @@ distance from it,
 \[
   E(\hat d^\top x - Y)^2 = E A^2 + E B^2 + 2E[AB].
 \]
-Under normal noise and a fit that is
-unbiased and translation invariant the cross term is zero, so estimating can only cost
-(\hb{res:plugIn}{34}). With symmetric noise and a fit on residuals the plug-in predictor
-is also unbiased.
+When data and target are jointly normal (levels as well as noise) and the fit is
+unbiased and translation invariant, the cross term is zero, so estimating can only cost
+(\hb{res:plugIn}{34}). When data and target are symmetric about their mean and the fit is
+on residuals, the plug-in predictor is also unbiased.
 
 \paragraph{Is a richer fit worth its price?}
 
@@ -1765,12 +1770,15 @@ variance function only sharpens how precise the fit is.
 
 \paragraph{What ``normal'' means here.}
 
-Where a result says ``under normal noise'' or ``normal theory'', it assumes no
-distribution. It assumes that the third and fourth cumulants vanish: no skewness and no
-excess kurtosis. Every theorem holds for any distribution with those moments, and the
-general versions carry the extra terms when they do not vanish
-(\hb{res:varQuad}{41},
-\hb{res:bsPrice}{40}). The condition enters in two places. The
+Where a formula for the variance of an estimator or for the price of fitting says
+``under normal noise'' or ``normal theory'', it assumes no distribution. It assumes that
+the third and fourth cumulants vanish: no skewness and no excess kurtosis. Such a formula
+holds for any distribution with those moments, and the general versions carry the extra
+terms when they do not vanish (\hb{res:varQuad}{41},
+\hb{res:bsPrice}{40}). Two results need more, joint normality of data and target,
+levels included: the zero cross term of a fitted predictor (\hb{res:plugIn}{34}) and
+linearity costing nothing (below); vanishing cumulants up to order four do not give
+the independence they use. The condition enters in two places. The
 \emph{noise} within a cohort decides how precise the variance estimate is. The
 \emph{cohort means}, level plus averaged noise, decide how precise their spread, and so
 $\hat\tau^2$, is. For example, a sample variance over $T$ years has its normal-theory
@@ -1820,7 +1828,7 @@ large: with the noise variance estimated from the same cells, it adds
 $-2(1 - \frac1J)z(1-z)(\gamma_L + \gamma_N/T)/J$, so in total heavy tails \emph{lower} the
 first-order error of the Bühlmann--Straub fit (\finding{38},
 \hb{res:bsPrice}{40}). The noise part has the opposite
-sign to the small-area result with known sampling variances (Chen, Lahiri and Rao), because the
+sign to the small-area result with known sampling variances (Chen, Lahiri and Rao 2025), because the
 noise variance is estimated from the same cells. With any volumes the term is a closed form over
 the cohorts (\hb{res:bsPrice}{40}). Its level part is never
 positive, but its noise part turns positive when a cohort's volume sits in one year
@@ -2653,7 +2661,7 @@ Klugman's workers' compensation classes, the Wisconsin Local Government
 Property Insurance Fund and US federal crop insurance by county. Real data are a third kind of evidence, next to
 the theorems and the simulations (Appendix~\ref{app:studies}): they show
 what a fit does on one portfolio, not what it does in general. Their value
-here has been the questions they raised: they led to Findings
+here has been the questions they raised: they led to
 \finding{51}, \finding{54}, \finding{55}, \finding{64} and \finding{65}, all
 now proved in Lean.
 
@@ -3028,7 +3036,15 @@ Goovaerts 1996) of the crossed levels in Section~\ref{sec:groups}. Multidimensio
 credibility (Jewell 1973; Bühlmann and Gisler 2005, ch.~7) and regression
 credibility (Hachemeister 1975) are the independent-cohort cases of
 Section~\ref{sec:vector}, and Bühlmann (1974) compares restricted
-credibility formulas for several quantities as \finding{22} does. The thesis
+credibility formulas for several quantities as \finding{22} does. A GLM
+tariff is usually combined with credibility multiplicatively: as a
+hierarchical GLM (Nelder and Verrall 1997), or with the GLM as the mean and
+credibility on the residual relativities (Ohlsson 2008). The three steps of
+Section~\ref{sec:data} on the property fund are the additive BLUP; the
+multiplicative version is open (Section~\ref{sec:open}). Gisler's (1980) one
+portfolio cap became contract-dependent trimming in robust credibility
+(Künsch 1992; Gisler and Reinhard 1993); \finding{66} prices only the single
+cap. The thesis
 also discusses the credibility factor of Parodi and Bonche, which is not
 formalized here. Wen and Wu (2011) allow any covariance matrix between
 the risk levels, with noise still independent across risks: in this
@@ -3418,9 +3434,15 @@ one example by hand.
   \item \emph{Which cohorts?} Merge or group only if a held-out check
     confirms it. Cohorts chosen from the same data look better in sample
     than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{60}).
-  \item \emph{Does the correlation matter?} Estimate one pooled $\hat\rho$
+  \item \emph{Does the correlation matter?} First compute the level share
+    $M/(M+N)$ from a first fit: if a held-out year's error is mostly that
+    year's noise, no model of the correlation can pay on next year's rates
+    (\finding{65}). Otherwise estimate one pooled $\hat\rho$
     (\hb{res:pooled}{28}) and read off what ignoring it would cost
-    (\hb{res:ignoreCorr}{16}, Section~\ref{sec:special}). If the cost is small,
+    (\hb{res:ignoreCorr}{16}, Section~\ref{sec:special}). After removing a
+    year index estimated from the same cohorts, the pooled $\hat\rho$ sits
+    near $-1/(J-1)$ whatever the truth (\finding{64}): look for correlation by
+    distance or group instead (Section~\ref{sec:data}). If the cost is small,
     use Bühlmann--Straub.
   \item \emph{What shape has the data?} Unequal histories, shared group or
     crossed levels, monthly cells with a common factor, and several
@@ -3446,7 +3468,7 @@ The claims of novelty rest on a literature search in which two of the
 seven closest prior works were read only in summary (the table in
 Section~\ref{sec:related}). The recommendations for fitted models rest on
 simulation in the worlds described in Appendix~\ref{app:studies}, not on
-theorems, and the monthly world is not anchored to real data; three small
+theorems, and the monthly world is not anchored to real data; four
 public data sets have been fitted (Section~\ref{sec:data}). A tested fit for
 crossed levels and for the group model, and the cost of choosing cohorts from the same
 data are open (Section~\ref{sec:open}). So is whether choosing to clip $\hat z_j$ on held-out
@@ -3914,7 +3936,7 @@ conventions:
   Metric & exposure-weighted mean squared error of the rates against the true levels, in \% of the best fixed blend with true parameters (100) \\
   Draws & 600--4000 per world, the same draws for every fit; differences reported with paired standard errors \\
   Exact parts & oracle errors, floors and restricted predictors from the formulas, not simulated \\
-  Real data & Hachemeister's five states, Klugman's workers' compensation classes and the Wisconsin property fund, scored on held-out years \\
+  Real data & Hachemeister's five states, Klugman's workers' compensation classes, the Wisconsin property fund and US crop insurance by county, scored on held-out years \\
   \bottomrule
 \end{tabular}
 \end{center}
