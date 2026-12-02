@@ -2188,6 +2188,7 @@ which has the details. The paper explains each where it belongs.
   \item[{65. A held-out gain is capped by the level share.}] If $M_B \le \kappa M_A$, rule $A$ beats $B$ held out by at most $(1 - 1/\kappa)\,M_B/(M_B + \sum_j w_j\Var\varepsilon_j)$ of $B$'s score; modelling correlation (Finding 19): $1 - 1/\kappa = ((\delta_- + \delta_+)/(2 + \delta_+ - \delta_-))^2$. S107: level share $\approx 3\%$, gain $\le 0.5\%$.
   \lean{Credibility.CrossFit.heldOut_gain_div_le}
   \lean{Credibility.CrossFit.one_sub_inv_kantorovich}
+  \item[{66. Where to put a large-loss cap (derived; Lean pending).}] The capped loss $\sum_i\min(Y_i, c)$ has slope $N(c) = \#\{Y_i > c\}$ in $c$, so Gisler's capped premium ($z_G = C/V$, $C = \cov(\mu_j, \bar X_L)$, $V = \Var\bar X_L$) has $\frac{d}{dc}\mathrm{MSE} = -2z_G(\cov(\mu_j, \bar N_c) - z_G\cov(\bar X_L, \bar N_c))$: raise the cut while the count above it predicts the level better than $z_G$. Between two cuts, raise iff $(C + \cov(\mu_j, \bar\Delta))^2/(V + 2\cov(\bar X_L, \bar\Delta) + \Var\bar\Delta) > C^2/V$. S112: exact on the Wisconsin claims, but the moments it needs are not identified in five years.
 \end{description}
 
 \end{document}

@@ -1533,3 +1533,15 @@ severity) are such predictors, and so is the matrix blend.
   is conservative, since split also pays for its fitted diagonals. In S105 (layer slices, lognormal claims) the
   rule gives 63 and 20 cohorts; the simulated crossing is near 25 and 15.
 \end{remark}
+
+\begin{remark}[Finding 66: where to put a large-loss cap]
+  A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
+  Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean
+  $\bar X_L$ for the total) is the predictor from aggregated data of Theorem~\ref{thm:Blup_aggregate}. Only the
+  cut is new. The capped loss $\sum_i\min(Y_i, c)$ has slope $N(c) = \#\{Y_i > c\}$ in $c$, pathwise, so with
+  $C = \cov(\mu_j, \bar X_L)$, $V = \Var\bar X_L$, $z_G = C/V$:
+  $\frac{d}{dc}(\lambda - C^2/V) = -2z_G\cov(\mu_j - z_G\bar X_L, \bar N_c)$. At the best cut the prediction
+  error is uncorrelated with the count above the cut; raise the cut while
+  $\cov(\mu_j, \bar N_c) > z_G\cov(\bar X_L, \bar N_c)$. Moments only, every world (not yet in Lean). On the
+  Wisconsin claims (S112) the identity is exact, but the moments it needs are not identified in five years.
+\end{remark}

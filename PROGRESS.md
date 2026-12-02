@@ -98,7 +98,7 @@ grows with corollaries. Three numbers that do not:
 |---|---|---|
 | Main results | 302 | proved blueprint statements labelled *theorem*, one per statement (special cases are corollaries or lemmas there), with a Lean proof of at least 4 lines; 353 counting thesis-facing restatements of a general result (listed below) |
 | Substantial proofs | 402 | Lean proofs of at least 10 lines (of 1582 proved) |
-| Findings backed by Lean | 34 / 65 | entries of `FINDINGS.md` whose blueprint remark `\uses` a proved statement: what is new against the thesis (missing: 23, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 46, 47, 48, 50, 51, 52, 53, 54, 59, 61, 62, 63) |
+| Findings backed by Lean | 34 / 66 | entries of `FINDINGS.md` whose blueprint remark `\uses` a proved statement: what is new against the thesis (missing: 23, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 42, 44, 45, 46, 47, 48, 50, 51, 52, 53, 54, 59, 61, 62, 63, 66) |
 
 Blueprint theorems whose Lean proofs are all under 4 lines, not counted as
 main results: mostly thesis-facing statements proved from a general result

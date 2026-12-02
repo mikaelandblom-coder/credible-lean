@@ -1929,6 +1929,11 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   contract-dependent trimming, Künsch (1992) and Gisler & Reinhard (1993, robust credibility); excess claims treated
   apart, Dornheim & Brazauskas (2011). Used: `v^α` with α fitted per coverage, and Gisler's portfolio cap chosen by
   inner cross-validation rather than his MSE formula (cell totals only, no claim sizes outside BC).
+  *Added for S112 / Finding 66 (search abstract only, not fetched):* the EJOR paper is Cheung, Yam & Zhang (2022),
+  *Satisficing credibility for heterogeneous risks*, EJOR 298(2), 752–768: an explicit optimal truncation point, up
+  to a slowly varying function of the sample size, under regular variation (extreme value theory), Bühlmann setting;
+  Gisler (1980) had left the point to be found ad hoc. Used: neither formula; Finding 66 gives the exact first-order
+  condition from the pathwise slope `dL/dc = N(c)`, moments only, and compares.
 
 ### 10ah. Shrinking a fitted regression predictor (2026-11-30, for S98; from memory, not fetched)
 - Copas (1983), *Regression, prediction and shrinkage*, JRSS B 45(3), 311–354: a least-squares predictor

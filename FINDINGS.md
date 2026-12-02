@@ -116,6 +116,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
 | 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
 | 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
+| 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | numerical |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
@@ -1323,5 +1324,36 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    on next year's rates. It pays where the share is large: short histories, small cohorts, and totals over
    correlated cohorts (where the noise does not average out). Not covered: `κ` estimated rather than known (the
    plug-in price, Findings 18, 39), and a held-out year whose noise depends on the fitted years (trends).
+
+66. **Where to put a large-loss cap: the count above the cut decides (derived; derivative identity checked
+   exactly on data, S112; Lean pending).** A cap at `c` is the layer split at `c` with the top layer at `z = 0`
+   (Finding 52): experience on the capped losses `L(c) = Σᵢ min(Yᵢ, c)`, the excess at the collective. Question:
+   how does its MSE move with `c`, for every world? Key fact, pathwise and distribution-free: `L(c)` is
+   continuous and piecewise linear with slope `N(c) = #{Yᵢ > c}`, the count above the cut. So every second moment
+   of the capped mean moves through it: `d/dc Var X̄_L = 2 Cov(X̄_L, N̄_c)`, `d/dc Cov(μⱼ, X̄_L) = Cov(μⱼ, N̄_c)`
+   (`μⱼ` the cohort's total level, fixed in `c`). At a fixed cut nothing is new: the split cap
+   (`z = λ_L/(λ_L + s_L/W)`) is `Layers.mse_diagonal` with `z = (z_L, 0)`; Gisler's (1980) semi-linear premium
+   (`z_G = C/V`, `C = Cov(μⱼ, X̄_L) = λ_L + λ_LE`, `V = λ_L + s_L/W`, best linear in `X̄_L` for the total) is the
+   BLUP from aggregated data (`Core.predMse_mulVec`, `Core.predMse_aggregate_eq_blup_add` in `Blup.lean`), and split cap − Gisler
+   `= λ_LE²/V ≥ 0`. **New: the cut.** `MSE_G(c) = λ − C²/V`; the envelope argument gives
+   `d MSE_G/dc = −2 z_G·Cov(μⱼ − Pⱼ, N̄_c) = −2 z_G(Cov(μⱼ, N̄_c) − z_G Cov(X̄_L, N̄_c))`.
+   First-order condition: at the best cut the prediction error is uncorrelated with the count above the cut.
+   Raise the cut while the count above it "predicts the level better than the current z": `Cov(μⱼ, N̄_c) >
+   z_G Cov(X̄_L, N̄_c)`. The noise part of `Cov(X̄_L, N̄_c)` is `E N(c)·c/W` for a compound-Poisson cell (each claim
+   above the cut adds `c` of noise), more with overdispersed counts. Between two given cuts `c₁ < c₂` (band
+   loss `Δ`), exactly: raise iff `(C + Cov(μⱼ, Δ̄))²/(V + 2Cov(X̄_L, Δ̄) + Var Δ̄) > C²/V`, the break-even. For the
+   split cap the derivative has extra `λ_LE` terms (its `z` ignores the excess level) and equals Gisler's where
+   `λ_LE = 0` along `c`. Literature: Gisler (1980) minimises `MSE_G(c)` numerically ("ad hoc"); Cheung, Yam & Zhang
+   (2022, EJOR 298, 752–768) give an explicit asymptotic optimum under regular variation (a distributional
+   assumption); here the condition is exact, finite-sample and moment-only. **On the Wisconsin claims (S112):** the
+   identity matches finite differences of the fitted curve to 3–4 digits (at 25k: −0.5024 vs −0.5025), but the
+   moments the rule needs are not identified in five years: `λ̂_L(c) < 0` above 150k, `λ̂_LE < 0` at every cut
+   ≥ 10k, `λ̂` of the total < 0. The raw rule jumps between 100k and ∞ across folds; with `λ_L⁺` it picks the
+   lowest cut (5k). Held out every rule is within 0.1 points of pool on MSE (Finding 60); on Poisson deviance the
+   split cap gains 1–2 points (cross-validated 97.9, given 25k 98.3, the rule 99.4–99.6). For practice: the cut
+   question is whether the count above `c` says something about a risk's level beyond its capped losses; with a
+   few years of a heavy tail it cannot be estimated, so cap where `λ̂_L` is still clearly positive and do not
+   expect held-out data to choose. Not covered: the moments' estimation error as a function of `c` (Finding 63's
+   price, by cut), and the Lean proof (one-variable calculus on the quotient, given the pathwise slope).
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.

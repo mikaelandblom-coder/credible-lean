@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S111, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S112, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S112 | `runs/lgpif-cap.js` | Exploration → general target: the large-loss cap's cut by Finding 66's first-order condition on LGPIF claims; derivative identity exact (finite differences agree to 3–4 digits); the moments it needs (λ̂_L above 150k, λ̂_LE, λ̂ of the total) are negative, the rule jumps (raw) or picks 5k (λ_L⁺); held out all rules within 0.1 of pool on MSE, split cap 1–2 points better on deviance |
 | S111 | `runs/lgpif-volume.js` | Practice, LGPIF by coverage held out: per-coverage BS with amounts, v^α (fitted), a portfolio cap (Gisler, chosen by inner CV) or both; package total: all within ±0.4 of amounts (Finding 65's level share 0%, λ̂_BC = 0 from yearly totals); small covers: cap better in 81–96% of bootstrap draws (median −1.5 to −4.2 points), v^α not (PN +5.9); BC needs claim-level layers (S93, S97) |
 | S110 | `runs/lgpif-coverage.js` | Exploration, follow-up to S109: noise per $M shrinks like v^−α with fitted α 0.73 (BC), 0.00 (IM), 0.33/0.62 (PN/PO), 0.96/0.23 (CN/CO), not 1/amount; levels still unidentified at any α (raw Λ̂_kk/μ² from −850 to +60: tail-driven); S109's gate holds for every α (bound on the total ≤ 0.011%, 95% ≤ 0.12% at the fitted α); amount insured is a poor credibility volume for large accounts |
 | S109 | `runs/lgpif-coverage.js` | Exploration, the property fund by coverage (`assessor`'s LGPIF: 1,234 entities, six coverages with amounts, BC 83% of losses, unbought coverages missing): cross-coverage noise correlation ≤ 0.15; levels barely identified (moment Λ̂ mostly negative; pair-specific weights give a spurious rank-1 Λ̂); Finding 65's gate bounds the matrix blend's held-out gain over split on the package total at 0.01–0.07% (bootstrap ≤ 0.21%), ≤ 0.5% per coverage except the artefact; F63's J* 2,400–12,700 vs 1,115 entities; held-out fits not run |
@@ -1882,3 +1883,20 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     fitted by cross-validation (Gisler), amounts as volume; claim-level layers where claim sizes exist.
   *General:* partly: Finding 65 (the gate) predicted the total's null in advance; the cap's gain is this portfolio's ranking. Gisler's cap is classical (studies/literature.md); a volume power is per-entity noise, Core, with nothing new to prove.
 
+- S112. *[numerical]* **Choosing the large-loss cap by the first-order condition on real claims** (exploration →
+    general target, owner 2026-12-02; Finding 66). `runs/lgpif-cap.js` (S93's data and claims), output
+    `lgpif-cap.out.txt`. Each claim capped at `c` on a grid 5k…5M, ∞; per cell the capped loss, the total and the
+    count above `c` per $M; raw multidimensional Bühlmann–Straub moments (B&G ch. 7, no PSD projection, so the fitted
+    curve is a bilinear form whose slope in `c` is Finding 66's identity). Premium `μ_X + z(x̄_L − μ_L)`, `z` Gisler's
+    or the split cap's (clipped to [0, 1], `λ_L⁺`). Cut rules on the training years: the rule (argmin of the fitted
+    MSE, raw or with `λ_L⁺`), given 25k / 250k (S93's bounds), inner leave-one-year-out (S111's rule, here a claim
+    cap), none. Leave one year out, coverage-weighted MSE and Poisson deviance, pool = 100. **Identity:** fitted
+    `dMSE_G/dc` against finite differences, e.g. 25k −0.5024/−0.5025, 100k −6.642/−6.643. **Moments:** `λ̂_L`
+    positive up to 100k (peak 1.3e4 at 40k), negative above 150k; `λ̂_LE` negative from 10k; `λ̂` of the total
+    −1.3e6 (unidentified, as in S93). The raw rule picks 100k…∞ across folds; with `λ_L⁺` it picks 5k (the only
+    cuts with `C > 0`). **Held out:** MSE: every rule 99.9–100.0 (none = pool, since `λ̂ < 0`); deviance, split cap:
+    CV 97.9, given 25k 98.3, given 250k 98.8, rule 99.4–99.6; Gisler's `z` gains less (99.2–100), pulled down by the
+    negative `λ̂_LE`. **Consequence.** The condition is exact but needs `Cov(μⱼ, N̄_c)`, which five years of a heavy
+    tail do not identify; the data say only that heterogeneity lives below ~100k (S93's lowest layer). Cap where
+    `λ̂_L` is still clearly positive; held-out scores do not choose between reasonable cuts (Finding 60).
+  *General:* partly: Finding 66 (the first-order condition and break-even) holds in every world; the cut it picks here is this portfolio's, and its moments are not identified in five years.
