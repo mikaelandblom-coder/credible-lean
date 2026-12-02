@@ -1920,6 +1920,15 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   cran/assessor; its docs call the amounts logs, they are $M). Shi & Zhao split BC by peril instead (one volume).
   Used: the multivariate Bühlmann–Straub of B&G ch. 7 with per-coverage volumes and missing coverages as missing
   components; not seen in what was read: a held-out test of cross-coverage credibility on these data.
+- **Volume and large claims (S110–S111, 2026-12-02; abstracts and search excerpts only, not fetched).**
+  Bühlmann–Straub takes the noise as `σ²/v` for a given volume `v` (Loss Models §18.6; B&G ch. 4); a power of the
+  exposure appears in a credibility curve `Z = n^α/(n^α + k^α)` (arXiv 2609.03106) and as a test of the exposure
+  exponent (arXiv 2606.08692); Tweedie variance functions (Ohlsson & Johansson) scale with the mean, not the volume.
+  Large claims: Gisler (1980) truncates all claims at one portfolio level chosen to minimise MSE (semi-linear
+  credibility, after De Vylder 1976); an explicit asymptotic optimal truncation point, EJOR 298 (2022) 752–768;
+  contract-dependent trimming, Künsch (1992) and Gisler & Reinhard (1993, robust credibility); excess claims treated
+  apart, Dornheim & Brazauskas (2011). Used: `v^α` with α fitted per coverage, and Gisler's portfolio cap chosen by
+  inner cross-validation rather than his MSE formula (cell totals only, no claim sizes outside BC).
 
 ### 10ah. Shrinking a fitted regression predictor (2026-11-30, for S98; from memory, not fetched)
 - Copas (1983), *Regression, prediction and shrinkage*, JRSS B 45(3), 311–354: a least-squares predictor

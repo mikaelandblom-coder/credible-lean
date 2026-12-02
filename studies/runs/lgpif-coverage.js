@@ -102,6 +102,10 @@ function Cmat(m, j, kind) {
 const predTheta = (m, j, kind) => { const { o, C } = Cmat(m, j, kind);
   return m.mu.map((x, k) => x + sum(o.map((q, i) => C[k][i] * (m.xb[j][q] - m.mu[q])))); };
 
+// Reused by lgpif-volume.js (S111); the report below runs only as a script (function declarations are hoisted).
+module.exports = { moments, Cmat, predTheta, gate, fitAlpha, V0, L0, ids, COV, P, YEARS, T, J0 };
+if (require.main !== module) return;
+
 // ---- describe
 console.log(`LGPIF by coverage: ${J0} entities, ${YEARS[0]}–${YEARS[T - 1]}; ${droppedN} cell-years with claims but no amount dropped ($${(dropped / 1e3).toFixed(0)}k)`);
 for (let k = 0; k < P; k++) {
@@ -175,10 +179,10 @@ for (const lw of ['prem', 'vol']) {
 // ≥ 2 years of k, sorted by mean amount into 10 equal-count bins; slope of log(mean within-variance of X) on
 // log(mean amount) = −α_k (clipped to [0, 1.5]). Then a scan over a common α and the gate at the fitted α_k,
 // with α refitted in every bootstrap draw.
-function fitAlpha(V, L) {
+function fitAlpha(V, L, tr = [...Array(T).keys()]) {
   return COV.map((_, k) => {
     const pts = [];
-    for (let j = 0; j < V.length; j++) { const ts = [...Array(T).keys()].filter((t) => V[j][t][k] > 0); if (ts.length < 2) continue;
+    for (let j = 0; j < V.length; j++) { const ts = tr.filter((t) => V[j][t][k] > 0); if (ts.length < 2) continue;
       const x = ts.map((t) => L[j][t][k] / V[j][t][k]), m = sum(x) / x.length;
       pts.push([sum(ts.map((t) => V[j][t][k])) / ts.length, sum(x.map((y) => (y - m) ** 2)) / (x.length - 1)]); }
     pts.sort((a, b) => a[0] - b[0]);
@@ -213,4 +217,3 @@ function fitAlpha(V, L) {
 }
 const worst = Math.max(...Object.values(GATES).map((g) => g.total.bound));
 console.log(`\nGate on the package total: bound ≤ ${pct(worst, 2)}% < 1 point, so Part 2 (held-out fits) is not run (brief: stop below ~1 point).`);
-module.exports = { moments, Cmat, predTheta, gate, fitAlpha, V0, L0, ids, COV, P, YEARS, T };
