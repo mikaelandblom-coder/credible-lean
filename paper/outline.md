@@ -81,7 +81,7 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 | 9 | Four public data sets (Hachemeister's states; Workers' compensation; The Wisconsin property fund; US crop insurance) | how they were scored; what each taught (trend as correlation, per-cohort variances, Finding 51; layers, bands, frequency × severity, GLM against credibility, tariff then experience, Findings 52–55); local noise correlation by distance, the forced pooled ρ̂, the level share, Findings 64–65; what the four agree on | new (2026-11-30; absorbs §5 "On real data") | draft |
 | 10 | Related work | what is used from where | §14 | draft |
 | 11 | Open directions | where to look first; fitting crossed levels, winner's curse, fits, time, short classical extensions, XoL, distribution layer, multiplicative tariffs | §13 | draft |
-| 12 | Conclusion | what the framework establishes, what changes against BS, what to do differently, what is not settled | new (2026-11-25, external review) | draft |
+| 12 | Conclusion | what the framework establishes, what changes against BS, the costs at a glance, from data to a model, what is not settled | new (2026-11-25, external review; path and table 2026-12-02) | draft |
 | A | Changes from the thesis | corrections, beyond the thesis, concordance | A | draft |
 | B | Concept index | term → meaning → section | B | draft |
 | C | Notation | symbols, Bühlmann–Straub translation | C | draft |
