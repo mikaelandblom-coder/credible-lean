@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-02
+- §8.5 new paragraph "Where to put a large-loss cap" (Finding 66: the count above the cut decides; exact two-cut break-even) and §9 property fund: the rule on the Wisconsin claims (S112: the moments it needs are not identified in five years); "Left open" updated.
 - §9 Wisconsin property fund: new paragraph "By coverage" (S109–S111: no gain from correlation across covers, the amount insured is not the right volume but changing it does not pay, a cap per cover helps the small covers) and a matching line in "What the fund shows"; "Left open" updated.
 - §9 "What the four agree on": the property fund's within-cohort correlation that paid is between layers of the same claims; across an entity's coverages the level-share check leaves under 0.1% to gain on the package (S109).
 

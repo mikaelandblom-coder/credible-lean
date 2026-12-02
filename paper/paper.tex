@@ -2599,6 +2599,24 @@ nine bootstrap refits out of ten, by about the size of split's bias, but a
 tail of refits where its cross-layer fits go wrong makes the average a tie;
 with size bands the two are close (\study{104}).
 
+\paragraph{Where to put a large-loss cap.} A cap at $c$ is the layer split
+at $c$ with the top layer at the collective ($z = 0$): experience on the
+capped losses, the excess pooled. At a fixed cut nothing is new; Gisler's
+(1980) capped premium is the best predictor linear in the capped mean. The
+cut itself has a clean rule. Raising it by a little adds to each claim
+above it exactly that little, so the capped losses move at the rate of
+the count above the cut, claim by claim and in every world. Every moment
+the premium needs moves through that count, and the premium's error
+falls as the cut rises exactly while the count above the cut predicts
+the level better than the current factor says; at the best cut the
+prediction error is uncorrelated with that count. Between two given
+cuts the comparison is an exact break-even in the moments of the band
+between them (\finding{66}, \hb{res:capCut}{78}). Gisler chose the cut
+by minimising numerically, and Cheung, Yam and Zhang (2022) give an
+asymptotic optimum under regular variation; this rule needs neither, but
+it needs the covariance of the level with the count above the cut, and a
+few years of a heavy tail do not identify it (Section~\ref{sec:data}).
+
 \watch
 \begin{itemize}
   \item \emph{Don't sell the matrix blend as ``never worse than separate''.}
@@ -2622,7 +2640,7 @@ with size bands the two are close (\study{104}).
 \end{itemize}
 
 \see{\hb{res:trend}{69}, \hb{res:vector}{70}, \hb{res:freqsev_joint}{72}, \hb{res:layers}{73}, \hb{res:bandCov}{77}, \hb{res:prodBias}{79} ·
-\finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}, \finding{62} ·
+\finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}, \finding{62}, \finding{66} ·
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
 
@@ -2847,7 +2865,14 @@ For experience rating of single risks with heavy-tailed claims:
     (\finding{60}). The choices above rest on the theorems and on a bootstrap
     around the fitted moments, not on the held-out ranking.
 \end{itemize}
-Left open: layer bounds chosen by a rule rather than given; Gisler's
+\emph{Where to cap} has a rule (\finding{66}), but not on these data: the
+moments it needs, the spread of the capped levels above about \$150k and
+the covariance between capped and excess levels, come out negative in
+five years, so the rule jumps between \$100k and no cap across folds; held
+out, every cut is within 0.1 points of the pool on squared error, and the
+split cap gains 1--2 points of deviance (\study{112}). Cap where the
+fitted spread of the capped levels is still clearly positive.
+Left open: layer bounds other than a cap chosen by a rule; Gisler's
 truncation applied to single claims rather than yearly totals, which the
 per-cover data do not allow.
 

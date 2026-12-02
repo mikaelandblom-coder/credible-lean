@@ -1900,3 +1900,4 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     tail do not identify; the data say only that heterogeneity lives below ~100k (S93's lowest layer). Cap where
     `λ̂_L` is still clearly positive; held-out scores do not choose between reasonable cuts (Finding 60).
   *General:* partly: Finding 66 (the first-order condition and break-even) holds in every world; the cut it picks here is this portfolio's, and its moments are not identified in five years.
+
