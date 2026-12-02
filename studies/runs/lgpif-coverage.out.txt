@@ -98,4 +98,30 @@ Finding 65's gate (K̂ as truth, next year's amounts = 2010's, entities weighted
     CN       bound 0.10% [0.00, 0.96]   share 0.2% [0.0, 3.1]
     CO       bound 0.60% [0.03, 1.35]   share 1.4% [0.1, 4.4]
 
+===== S110: credibility volume v^α (noise per $M ∝ v^−α), 'prem' weights
+common α scan: Λ̂ raw diag / μ² per coverage | gate on the total: level share (split), bound | bound per coverage
+  α 0.00:  -442.26    0.70   -5.68  -27.07   58.77   -1.90 |   0.0%, 0.000% | 0.00 0.00 0.02 0.01 0.05 0.02
+  α 0.25:   -82.82    1.48   -4.18   -1.71   37.23    0.15 |   0.0%, 0.001% | 0.00 0.02 0.04 0.04 0.08 0.06
+  α 0.50:     5.89   -0.86   -4.64    9.68   21.20   -0.13 |   2.0%, 0.004% | 0.00 0.01 0.14 0.01 0.15 0.03
+  α 0.75:    20.43  -27.66   -7.03   13.55    9.53   -3.04 |   6.5%, 0.004% | 0.00 0.02 0.53 0.00 0.36 0.01
+  α 1.00:     7.27 -853.46  -12.94    8.47    0.20  -10.79 |   3.5%, 0.011% | 0.01 0.00 0.51 0.02 0.52 0.00
+fitted α per coverage (BC IM PN PO CN CO): 0.73 / 0.00 / 0.33 / 0.62 / 0.96 / 0.23
+  Λ̂ raw diag / μ²: 20.50 / 0.70 / -4.14 / 12.36 / 1.76 / 0.07
+  target   level share (split / matrix)  bound  (matrix-Λ)   F63 J*
+  total         6.5% / 6.5%     0.01%     0.01%     11600
+  BC            6.3% / 6.3%     0.01%     0.01%     11926
+  IM            2.7% / 2.6%     0.05%     0.05%      2806
+  PN            0.7% / 0.4%     0.29%     0.29%       581
+  PO           11.5% / 11.5%     0.02%    -0.01%      4811
+  CN            6.8% / 6.6%     0.23%     0.20%       619
+  CO            0.4% / 0.3%     0.08%     0.08%      2134
+  entity bootstrap (200 draws, α refitted; 0 draws with a singular fit left out): α median [5%, 95%] BC 0.65 [0.19, 1.04], IM 0.00 [0.00, 0.18], PN 0.34 [0.00, 0.58], PO 0.58 [0.13, 0.98], CN 0.81 [0.33, 1.24], CO 0.22 [0.00, 0.50]
+    total    bound 0.01% [0.00, 0.12]   share 4.9% [0.4, 9.1]
+    BC       bound 0.01% [0.00, 0.13]   share 4.8% [0.4, 8.9]
+    IM       bound 0.04% [0.00, 0.34]   share 3.6% [0.1, 8.4]
+    PN       bound 0.11% [0.00, 0.82]   share 0.2% [0.0, 1.8]
+    PO       bound 0.08% [0.01, 0.63]   share 9.1% [0.1, 13.6]
+    CN       bound 0.10% [0.00, 0.54]   share 2.5% [0.0, 18.0]
+    CO       bound 0.08% [0.00, 0.67]   share 0.6% [0.0, 11.5]
+
 Gate on the package total: bound ≤ 0.07% < 1 point, so Part 2 (held-out fits) is not run (brief: stop below ~1 point).

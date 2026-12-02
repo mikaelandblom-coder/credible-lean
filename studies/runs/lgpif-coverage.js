@@ -14,7 +14,7 @@
 //   it never held; matrix-Λ (noise diagonal, levels correlated); unsplit = one experience ratio on the package
 //   (L_jt / E_jt, E = Σ_k v_k μ_k, scalar Bühlmann–Straub with volume E).
 // Part 1: Finding 65's gate on the full-data K̂ as truth (next year's amounts = 2010's), with an entity bootstrap of
-// K̂. Part 2 (held-out fits; predTheta/Cmat give split, matrix, matrix-Λ) was to run only if the gate's bound on the
+// K̂; Part 1b (S110) the same with a fitted credibility volume v^α per coverage. Part 2 (held-out fits; predTheta/Cmat give split, matrix, matrix-Λ) was to run only if the gate's bound on the
 // package total reached about 1 point; it does not (S109). Run: node studies/runs/lgpif-coverage.js (NB = refits)
 'use strict';
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -36,24 +36,29 @@ for (const r of rows) {
 const pct = (x, d = 1) => (100 * x).toFixed(d);
 
 // ---- moments from training years `tr` on data (V, L)
-function moments(V, L, tr, wmode = process.env.LW || 'prem') {
+// alpha (per coverage, default 1): a cell's noise is Cov(ε_k, ε_l) = S_kl/√(U_k U_l) with credibility volume U = v^α,
+// so α = 1 is Bühlmann–Straub's 1/amount and α < 1 a noise per $M that shrinks more slowly with the amount (S110).
+// Entity means x̄ and the within estimator Ŝ weight by U; the collective μ_k = ΣL/Σv stays the balanced rate.
+function moments(V, L, tr, wmode = process.env.LW || 'prem', alpha = Array(P).fill(1)) {
   const J = V.length, mu = Array(P).fill(0), wk = Array(P).fill(0);
   for (let j = 0; j < J; j++) for (const t of tr) for (let k = 0; k < P; k++) { mu[k] += L[j][t][k]; wk[k] += V[j][t][k]; }
   for (let k = 0; k < P; k++) mu[k] /= wk[k];
-  // per entity: W_jk, x̄_jk
-  const W = V.map((r) => Array.from({ length: P }, (_, k) => sum(tr.map((t) => r[t][k]))));
-  const xb = L.map((r, j) => Array.from({ length: P }, (_, k) => (W[j][k] > 0 ? sum(tr.map((t) => r[t][k])) / W[j][k] : 0)));
+  const U = V.map((r) => r.map((c) => c.map((v, k) => (v > 0 ? v ** alpha[k] : 0))));
+  const X = (j, t, k) => L[j][t][k] / V[j][t][k];
+  // per entity: W_jk = Σ_t U, x̄_jk = Σ_t U X / W
+  const W = U.map((r) => Array.from({ length: P }, (_, k) => sum(tr.map((t) => r[t][k]))));
+  const amt = V.map((r) => Array.from({ length: P }, (_, k) => sum(tr.map((t) => r[t][k]))));
+  const xb = W.map((r, j) => r.map((w, k) => (w > 0 ? sum(tr.map((t) => (U[j][t][k] > 0 ? U[j][t][k] * X(j, t, k) : 0))) / w : 0)));
   // Ŝ_kl: within-entity, over the years an entity holds both; unbiased factor n − 2 + (Σa)²/(W_k W_l) (n − 1 if k = l)
   const S = Array.from({ length: P }, () => Array(P).fill(0));
   for (let k = 0; k < P; k++) for (let l = k; l < P; l++) {
     let num = 0, den = 0;
     for (let j = 0; j < J; j++) {
       const ts = tr.filter((t) => V[j][t][k] > 0 && V[j][t][l] > 0); if (ts.length < 2) continue;
-      const Wk = sum(ts.map((t) => V[j][t][k])), Wl = sum(ts.map((t) => V[j][t][l]));
-      const mk = sum(ts.map((t) => L[j][t][k])) / Wk, ml = sum(ts.map((t) => L[j][t][l])) / Wl;
+      const Wk = sum(ts.map((t) => U[j][t][k])), Wl = sum(ts.map((t) => U[j][t][l]));
+      const mk = sum(ts.map((t) => U[j][t][k] * X(j, t, k))) / Wk, ml = sum(ts.map((t) => U[j][t][l] * X(j, t, l))) / Wl;
       let sa = 0;
-      for (const t of ts) { const a = Math.sqrt(V[j][t][k] * V[j][t][l]); sa += a;
-        num += a * (L[j][t][k] / V[j][t][k] - mk) * (L[j][t][l] / V[j][t][l] - ml); }
+      for (const t of ts) { const a = Math.sqrt(U[j][t][k] * U[j][t][l]); sa += a; num += a * (X(j, t, k) - mk) * (X(j, t, l) - ml); }
       den += ts.length - 2 + sa * sa / (Wk * Wl);
     }
     S[k][l] = S[l][k] = num / den;
@@ -63,17 +68,17 @@ function moments(V, L, tr, wmode = process.env.LW || 'prem') {
     const D = Array.from({ length: P }, () => Array(P).fill(0));
     for (let k = 0; k < P; k++) for (let l = 0; l < P; l++) {
       if (!(W[j][k] > 0 && W[j][l] > 0)) continue;
-      const s = sum(tr.map((t) => Math.sqrt(V[j][t][k] * V[j][t][l])));
+      const s = sum(tr.map((t) => Math.sqrt(U[j][t][k] * U[j][t][l])));
       D[k][l] = SS[k][l] * s / (W[j][k] * W[j][l]);
     }
     return D;
   };
   // Λ̂_kl = Σ u_j[(x̄_jk − μ_k)(x̄_jl − μ_l) − D_j,kl] / Σ u_j over the entities holding both. Weights: 'prem' (default)
-  // one weight per entity for every pair, its pool premium Σ_k W_jk μ_k; 'vol' √(W_jk W_jl) (pair-specific: gives
+  // one weight per entity for every pair, its pool premium Σ_k amount_jk μ_k; 'vol' √(W_jk W_jl) (pair-specific: gives
   // cross-moments larger than the diagonals here, i.e. different entities for different pairs); 'one' unweighted.
-  const prem = W.map((r) => sum(r.map((x, k) => x * mu[k])));
+  const prem = amt.map((r) => sum(r.map((x, k) => x * mu[k])));
   const uw = (j, k, l) => (wmode === 'vol' ? Math.sqrt(W[j][k] * W[j][l]) : wmode === 'one' ? 1 : prem[j]);
-  const D = ids.slice(0, J).map((_, j) => Dj(j, Sp));
+  const D = W.map((_, j) => Dj(j, Sp));
   const Lr = Array.from({ length: P }, () => Array(P).fill(0));
   for (let k = 0; k < P; k++) for (let l = k; l < P; l++) {
     let num = 0, den = 0;
@@ -82,7 +87,7 @@ function moments(V, L, tr, wmode = process.env.LW || 'prem') {
     Lr[k][l] = Lr[l][k] = num / den;
   }
   const { P: Lam, ev } = psd(Lr);
-  return { mu, W, xb, S: Sp, Sraw: S, D, Dj, Lam, Lraw: Lr, ev, J };
+  return { mu, W, xb, S: Sp, Sraw: S, D, Dj, Lam, Lraw: Lr, ev, J, alpha };
 }
 const sub = (A, r, c) => r.map((i) => c.map((k) => A[i][k]));
 // credibility matrices for entity j: rows = all P coverages, cols = observed ones
@@ -130,7 +135,7 @@ function gate(m, Vnext) {
       if (!sp.o.length) continue;
       const G = sub(m.Lam, sp.o, sp.o).map((r, x) => r.map((y, z) => y + m.D[j][sp.o[x]][sp.o[z]]));
       const ms = mse(a, sp.o, sp.C, G), mm = mse(a, mx.o, mx.C, G), mlv = mse(a, ml.o, ml.C, G);
-      const nj = sum(a.map((x, k) => sum(a.map((y, l) => Math.sqrt(x * y) * m.S[k][l]))));
+      const nj = sum(a.map((x, k) => sum(a.map((y, l) => (x > 0 && y > 0 ? x * y / Math.sqrt(x ** m.alpha[k] * y ** m.alpha[l]) * m.S[k][l] : 0)))));
       Ms += ms / prem; Mm += mm / prem; Ml += mlv / prem; N += nj / prem; n++;
       // Finding 63 (first order): q = (D a_o)ᵀ G⁻¹ (D a_o), β = vᵀ G v, v = (C_split − C*)ᵀ a
       const Gi = inv(G), Da = sp.o.map((r) => sum(sp.o.map((l) => m.D[j][r][l] * a[l])));
@@ -145,7 +150,7 @@ function gate(m, Vnext) {
 const rng = ((s) => () => { s |= 0; s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; })(20261202);
 const draw = () => { const pick = ids.map(() => Math.floor(rng() * J0)); return { V: pick.map((j) => V0[j]), L: pick.map((j) => L0[j]) }; };
 const NB = +(process.env.NB || 200), Vnext = V0.map((r) => r[T - 1]);
-const q = (a, p) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
+const q = (a, p) => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const GATES = {};
 for (const lw of ['prem', 'vol']) {
   const full = moments(V0, L0, [0, 1, 2, 3, 4], lw);
@@ -166,6 +171,46 @@ for (const lw of ['prem', 'vol']) {
   for (const n of Object.keys(G1)) { const a = bs.map((r) => r[n].bound), s2 = bs.map((r) => r[n].shareSplit);
     console.log(`    ${n.padEnd(8)} bound ${pct(q(a, 0.5), 2)}% [${pct(q(a, 0.05), 2)}, ${pct(q(a, 0.95), 2)}]   share ${pct(q(s2, 0.5))}% [${pct(q(s2, 0.05))}, ${pct(q(s2, 0.95))}]`); }
 }
+// ---- Part 1b (S110): noise per $M that shrinks more slowly than 1/amount. α_k fitted per coverage: entities with
+// ≥ 2 years of k, sorted by mean amount into 10 equal-count bins; slope of log(mean within-variance of X) on
+// log(mean amount) = −α_k (clipped to [0, 1.5]). Then a scan over a common α and the gate at the fitted α_k,
+// with α refitted in every bootstrap draw.
+function fitAlpha(V, L) {
+  return COV.map((_, k) => {
+    const pts = [];
+    for (let j = 0; j < V.length; j++) { const ts = [...Array(T).keys()].filter((t) => V[j][t][k] > 0); if (ts.length < 2) continue;
+      const x = ts.map((t) => L[j][t][k] / V[j][t][k]), m = sum(x) / x.length;
+      pts.push([sum(ts.map((t) => V[j][t][k])) / ts.length, sum(x.map((y) => (y - m) ** 2)) / (x.length - 1)]); }
+    pts.sort((a, b) => a[0] - b[0]);
+    const nb = 10, g = [...Array(nb).keys()].map((b) => pts.slice(Math.floor(b * pts.length / nb), Math.floor((b + 1) * pts.length / nb)))
+      .map((G) => [Math.log(sum(G.map((p) => p[0])) / G.length), Math.log(sum(G.map((p) => p[1])) / G.length)])
+      .filter((p) => Number.isFinite(p[1])); // a bin without claims has variance 0: left out
+    const n = g.length, mx = sum(g.map((p) => p[0])) / n, my = sum(g.map((p) => p[1])) / n;
+    const sl = sum(g.map((p) => (p[0] - mx) * (p[1] - my))) / sum(g.map((p) => (p[0] - mx) ** 2));
+    return Number.isFinite(sl) ? Math.min(1.5, Math.max(0, -sl)) : 1;
+  });
+}
+{
+  console.log("\n===== S110: credibility volume v^α (noise per $M ∝ v^−α), 'prem' weights");
+  console.log('common α scan: Λ̂ raw diag / μ² per coverage | gate on the total: level share (split), bound | bound per coverage');
+  for (const a of [0, 0.25, 0.5, 0.75, 1]) {
+    const m = moments(V0, L0, [0, 1, 2, 3, 4], 'prem', Array(P).fill(a)), g = gate(m, Vnext);
+    console.log(`  α ${a.toFixed(2)}: ${m.Lraw.map((r, i) => (r[i] / m.mu[i] ** 2).toFixed(2).padStart(8)).join('')} | ${pct(g.total.shareSplit).padStart(5)}%, ${pct(g.total.bound, 3)}% | ${COV.map((c) => pct(g[c].bound, 2)).join(' ')}`);
+  }
+  const al = fitAlpha(V0, L0), m = moments(V0, L0, [0, 1, 2, 3, 4], 'prem', al), g = gate(m, Vnext);
+  console.log(`fitted α per coverage (${COV.join(' ')}): ${al.map((x) => x.toFixed(2)).join(' / ')}`);
+  console.log(`  Λ̂ raw diag / μ²: ${m.Lraw.map((r, i) => (r[i] / m.mu[i] ** 2).toFixed(2)).join(' / ')}`);
+  console.log('  target   level share (split / matrix)  bound  (matrix-Λ)   F63 J*');
+  for (const [n, r] of Object.entries(g))
+    console.log(`  ${n.padEnd(8)} ${pct(r.shareSplit).padStart(8)}% / ${pct(r.shareMat)}%  ${pct(r.bound, 2).padStart(7)}%  ${pct(r.boundL, 2).padStart(7)}%  ${r.Jstar.toFixed(0).padStart(8)}`);
+  const bs = [], ab = [];
+  for (let b = 0; b < NB; b++) { const d = draw(), a2 = fitAlpha(d.V, d.L); ab.push(a2); bs.push(gate(moments(d.V, d.L, [0, 1, 2, 3, 4], 'prem', a2), d.V.map((r) => r[T - 1]))); }
+  const bad = bs.filter((r) => !Number.isFinite(r.total.bound)).length;
+  console.log(`  entity bootstrap (${NB} draws, α refitted; ${bad} draws with a singular fit left out): α median [5%, 95%] ${COV.map((c, k) => `${c} ${q(ab.map((x) => x[k]), 0.5).toFixed(2)} [${q(ab.map((x) => x[k]), 0.05).toFixed(2)}, ${q(ab.map((x) => x[k]), 0.95).toFixed(2)}]`).join(', ')}`);
+  for (const n of Object.keys(g)) { const a = bs.map((r) => r[n].bound), s2 = bs.map((r) => r[n].shareSplit);
+    console.log(`    ${n.padEnd(8)} bound ${pct(q(a, 0.5), 2)}% [${pct(q(a, 0.05), 2)}, ${pct(q(a, 0.95), 2)}]   share ${pct(q(s2, 0.5))}% [${pct(q(s2, 0.05))}, ${pct(q(s2, 0.95))}]`); }
+  GATES.alpha = g;
+}
 const worst = Math.max(...Object.values(GATES).map((g) => g.total.bound));
 console.log(`\nGate on the package total: bound ≤ ${pct(worst, 2)}% < 1 point, so Part 2 (held-out fits) is not run (brief: stop below ~1 point).`);
-module.exports = { moments, Cmat, predTheta, gate, V0, L0, ids, COV, P, YEARS, T };
+module.exports = { moments, Cmat, predTheta, gate, fitAlpha, V0, L0, ids, COV, P, YEARS, T };

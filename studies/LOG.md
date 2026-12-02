@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S109, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S110, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S110 | `runs/lgpif-coverage.js` | Exploration, follow-up to S109: noise per $M shrinks like v^−α with fitted α 0.73 (BC), 0.00 (IM), 0.33/0.62 (PN/PO), 0.96/0.23 (CN/CO), not 1/amount; levels still unidentified at any α (raw Λ̂_kk/μ² from −850 to +60: tail-driven); S109's gate holds for every α (bound on the total ≤ 0.011%, 95% ≤ 0.12% at the fitted α); amount insured is a poor credibility volume for large accounts |
 | S109 | `runs/lgpif-coverage.js` | Exploration, the property fund by coverage (`assessor`'s LGPIF: 1,234 entities, six coverages with amounts, BC 83% of losses, unbought coverages missing): cross-coverage noise correlation ≤ 0.15; levels barely identified (moment Λ̂ mostly negative; pair-specific weights give a spurious rank-1 Λ̂); Finding 65's gate bounds the matrix blend's held-out gain over split on the package total at 0.01–0.07% (bootstrap ≤ 0.21%), ≤ 0.5% per coverage except the artefact; F63's J* 2,400–12,700 vs 1,115 entities; held-out fits not run |
 | S108 | `runs/rma-corn-thin.js` | Exploration, thin crop data (1,657 counties down to $1000 liability a year, 680 small; fit on 5 years): Finding 65's gate on the fitted distance K̂ gives a level share of 1–14% and a bound of ≤ 1.7% (year index removed; ≤ 5.6% raw) on what modelling the correlation can gain held out; observed: dist within its SE of corrBS ρ = 0 everywhere, also in the 136 of 760 state-windows with share ≥ 10%; the gain over BS on small counties is per-county variances; RMA's circle rule loses on small counties (deviance 110–114 vs BS 93–95) |
 | S107 | `runs/rma-corn-dist.js` | A distance-structured noise correlation on the corn counties (ρ = r∞ + r₀e^(−d/R), fitted per pair; after the year index r₀ ≈ 1, R ≈ 30–120 km): held out it ties BS (±1), its BLUP is worse on raw data; RMA's own circle rule is no better than BS (worse with 10 years); why: if K̂ were true, ignoring correlation costs 3–17 % of the level MSE, but the level MSE is only ≈ 3 % of a year's noise, so ≤ 0.5 % of held-out error |
@@ -1840,4 +1841,26 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   coverage volumes and missing coverages are `Blup`'s general target over the observed cells with per-entity blocks
   (`CoreVector.moments_bestZ_of_blockDiag`), no new Lean result needed; the small bound is this portfolio's (one
   coverage carries 83% of losses).
+
+- S110. *[numerical]* **The property fund by coverage: noise per $M shrinks more slowly than 1/amount, and S109's
+    gate holds for every scaling** (exploration, follow-up to S109 in the same chat, 2026-12-02). Part 1b of
+    `runs/lgpif-coverage.js`, output `lgpif-coverage.out.txt`. S109's level variances came out negative; was it the
+    Bühlmann–Straub scaling (cell noise ∝ 1/amount)? **Scaling.** Credibility volume `v^α` per coverage (noise per $M
+    `∝ v^−α`; distribution-free, it only changes each entity's `D_j`). `α_k` fitted from the slope of the log mean
+    within-entity variance on log amount (10 equal-count bins), refitted in each of 200 entity-bootstrap draws:
+    BC 0.73 [0.19, 1.04], IM 0.00 [0.00, 0.18], PN 0.33 [0.00, 0.58], PO 0.62 [0.13, 0.98], CN 0.96 [0.33, 1.24],
+    CO 0.23 [0.00, 0.50]. Only new-vehicle collision looks like 1/amount; equipment (IM) noise per $M does not shrink
+    with the amount at all. **Levels.** Not identified at any scaling: over a common `α ∈ {0, ¼, ½, ¾, 1}` and at the
+    fitted `α_k`, the raw `Λ̂_kk/μ_k²` swings from −850 to +60 (BC 20 at the fitted `α`, i.e. a level sd 4.5× the
+    mean): a few large claims in small entities drive the moment estimator, not the volume scaling. **Gate**
+    (Finding 65, as S109): on the package total the bound on matrix over split is 0.000–0.011% for every common
+    `α`, and 0.01% (bootstrap 95% ≤ 0.12%) at the fitted `α_k`, with a level share of 6.5%; per coverage ≤ 0.3%
+    (95% ≤ 0.8%). Finding 63's `J*` 11,600 on the total. **Consequence.** S109's verdict does not depend on the noise
+    scaling. For practice the scaling itself is the finding: on commercial property the amount insured is a poor
+    credibility volume (noise per $M shrinks like `v^−0.7` for buildings, not at all for equipment), so
+    Bühlmann–Straub on amounts gives large accounts too much credibility. Whether `v^α` (or capping large claims, the
+    other way to tame the tail) pays held out for per-coverage credibility is open; it is per-entity noise variances
+    again, the gain S86 and S106 found.
+  *General:* proved, Finding 65 is the gate, and per-entity noise (any `D_j`) is Core (`CoreVector` with cohort
+  blocks); the fitted `α` and the unidentified levels are this portfolio's.
 
