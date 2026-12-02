@@ -2839,7 +2839,12 @@ folds) gets most of the way without refitting on held-out years: deviance
 the held-out factor and 98.2 for experience credibility with no
 covariates (\study{98}, \study{99}). On this portfolio the tariff adds
 little that a new year confirms; the three steps are what keep it from
-costing.
+costing. The steps are additive, while the fund's GLM multiplies. With its
+prices $m$ taken as known, the multiplicative step~3 is the same blend on the
+ratios of actual to expected losses, with volumes $w\,m^{2-p}$ for the
+GLM's Tweedie power $p$ (\hb{res:ratioUnits}{29}; Ohlsson and Johansson
+2006): a large expected loss counts for more than its exposure when $p < 2$.
+We have not run it on the fund.
 
 \paragraph{By coverage.}
 The same fund also writes equipment (inland marine) and comprehensive and
@@ -2927,7 +2932,13 @@ spatial credibility with the same two kinds of dependence as below
     data, a fit with one common $\rho$ reads the year effect as correlated
     noise ($\hat\rho$ up to $0.78$) and breaks down on short histories: with
     five years its deviance is almost three times the pool's. Divide the year
-    index out first (\hb{res:trend}{72}).
+    index out first (\hb{res:trend}{72}). One common correlation says why: its
+    $K$ is $\mathrm{diag}(\tau^2 + (1-\rho)\sigma_j^2) + \rho\sigma\sigma^\top$, so the
+    fit counts only $(1 - \hat\rho)\hat\sigma_j^2$ of a county's noise against its own
+    data and expects the rest to cancel in a mean weighted by $\hat\sigma_j$
+    (\hb{res:blup_equicorr}{27}). A year effect loads by the year's index, not by
+    $\hat\sigma_j$, and over five years it does not average out, so the own data
+    are trusted far too much (our reading; not tested separately).
   \item \emph{Modelling the correlation does not pay next year.} A noise
     correlation that decays with distance, fitted per pair (range about
     50~km), ties Bühlmann--Straub held out, and so does its best linear
@@ -3422,8 +3433,9 @@ linear predictor.
 \paragraph{The costs at a glance.}
 
 The paper measures every departure from the best predictor as an excess
-mean squared error. Five such costs recur; each is exact or a sharp bound
-with the true moments, except where the table says otherwise.
+mean squared error. Six such costs recur; each is exact or a sharp bound
+with the true moments, except where the table says otherwise. A seventh row
+is not a cost of the rates but of ignoring correlation in a total's risk.
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.27\linewidth}p{0.43\linewidth}p{0.22\linewidth}@{}}
@@ -3436,10 +3448,16 @@ with the true moments, except where the table says otherwise.
     zero for two cohorts & \S\ref{sec:blup}, \hb{res:blup}{24} \\
   Balance & A common shift to the required level against no shift
     & \S\ref{sec:balance}, \hb{res:balanceCost}{36} \\
+  Balancing by a shift & The common shift against the best balanced
+    correction; at most the blend form's cost & \S\ref{sec:balance}, \hb{res:commonShift}{11} \\
   Estimation & A fitted model against the same model with true moments;
     first order, proved for Bühlmann--Straub & \S\ref{sec:estimation}, \hb{res:plugIn}{37}, \hb{res:bsPrice}{43} \\
   Choosing cohorts & In-sample score against held-out score; the optimism
     that sorting adds & \S\ref{sec:cohorts}, \hb{res:heldout}{63} \\
+  \midrule
+  A total's risk & The variance of a total over cohorts against the sum of
+    their variances; the factor $1 + r(n_{\mathrm{eff}} - 1)$, about 3 for six
+    neighbouring counties & \S\ref{sec:data}, \hb{res:totalVar}{23} \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -3457,7 +3475,9 @@ one example by hand.
   \item \emph{What is known before the data?} Remove a known trend
     (\hb{res:trend}{72}) and known differences between cohorts. If a tariff
     already prices the cohorts, blend towards the tariff, not towards one
-    mean (\hb{res:tariffThenExperience}{28}, Section~\ref{sec:data}).
+    mean (\hb{res:tariffThenExperience}{28}, Section~\ref{sec:data}); a
+    multiplicative tariff turns the data into ratios of actual to expected
+    with volumes $w\,m^{2-p}$ (\hb{res:ratioUnits}{29}).
   \item \emph{Which cohorts?} Merge or group only if a held-out check
     confirms it. Cohorts chosen from the same data look better in sample
     than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{63}).
@@ -3470,7 +3490,9 @@ one example by hand.
     year index estimated from the same cohorts, the pooled $\hat\rho$ sits
     near $-1/(J-1)$ whatever the truth (\finding{64}): look for correlation by
     distance or group instead (Section~\ref{sec:data}). If the cost is small,
-    use Bühlmann--Straub.
+    use Bühlmann--Straub. This is about rates: for the risk of a total over
+    the cohorts (a treaty, a fund, a region) the correlation is the main term
+    and must be modelled (\hb{res:totalVar}{23}, \finding{67}).
   \item \emph{What shape has the data?} Unequal histories, shared group or
     crossed levels, monthly cells with a common factor, and several
     quantities per cohort each change only $K$
@@ -3482,11 +3504,14 @@ one example by hand.
     (Section~\ref{sec:beyond}).
   \item \emph{Fit and report.} Fit with credibility-weighted variances. With
     strong correlation, use the best linear predictor on the same
-    $\hat K$ (\hb{res:blup}{24}). Report the own-data weight $c_j$ next to
+    $\hat K$ (\hb{res:blup}{24}); with one fitted correlation it is three
+    weighted means and differs from the blend only through unequal noise
+    levels (\hb{res:blup_equicorr}{27}). Report the own-data weight $c_j$ next to
     $z_j$, and don't clip (\hb{res:clipZ}{14}).
   \item \emph{Balance.} If balance is required, shift all rates
-    (\hb{res:commonShift}{11}). The shift trades the fit's portfolio level
-    for the target's (Section~\ref{sec:balance}).
+    (\hb{res:commonShift}{11}): against any other balanced correction it loses
+    at most what the blend loses against the best linear predictor. The shift
+    trades the fit's portfolio level for the target's (Section~\ref{sec:balance}).
 \end{enumerate}
 
 \paragraph{What is not settled.}
@@ -3742,6 +3767,9 @@ definitions or steps of a derivation.
 Each term with a one-line meaning and the section that explains it.
 
 \begin{description}
+  \item[Actual-to-expected ratio.] Losses over a multiplicative tariff's
+    price; with volumes $w\,m^{2-p}$ an additive cell, so the whole method
+    applies to it. \S\ref{sec:open}, \S\ref{sec:data}.
   \item[Balance.] Blended rates on past volumes reproduce past claims
     exactly; every blend is balanced for some volume measure.
     \S\ref{sec:balance}.
@@ -3787,8 +3815,13 @@ Each term with a one-line meaning and the section that explains it.
     family. \S\ref{sec:model}, \S\ref{sec:moments}.
   \item[Distribution layer.] Optional results that assume a noise family,
     kept apart from the core. \S\ref{sec:beyond}.
+  \item[Effective number $n_{\mathrm{eff}}$.] $(\sum\mathrm{sd})^2/\sum\Var$; with
+    pairwise correlation $r$ a total's variance is $1 + r(n_{\mathrm{eff}} - 1)$
+    times the sum of the variances. \S\ref{sec:data}.
   \item[Equal covariances.] Every pair of cohorts has the same noise
     covariance; classical formulas with reduced noise. \S\ref{sec:special}.
+  \item[Equicorrelation.] One noise correlation between all cohorts;
+    the best linear predictor is then three weighted means. \S\ref{sec:blup}.
   \item[Factor model.] A demand factor over months, felt by every cohort
     through its loading, on top of the period shock. \S\ref{sec:factor}.
   \item[Gain against price.] Choosing a richer fit only if its exact gain
