@@ -337,6 +337,13 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    worlds (3–7 cohorts, `ρ ≤ 0.95`) the shift was never more than 2.2% worse
    than `c*`, and `c*` needs `κ`, i.e. fitted `K` and `L`. The shift stays the
    app's balance step.
+   *Bound (2026-12-02, `Core.commonShift_le_add_blendPrice`,
+   `Estimates.commonShift_mse_le_add`, `BalanceShift.lean`).* For any `K`, `L`, factors `z`
+   and exposures `u ≥ 0`, the shift loses against every balanced correction at most
+   `Σⱼ uⱼ(wⱼ − d*ⱼ)ᵀK(wⱼ − d*ⱼ)`, the blends' price against the BLUP (Finding 18): the BLUP's
+   error is uncorrelated with every zero-sum imbalance, so `κⱼ = (wⱼ − d*ⱼ)ᵀKw` and
+   `κⱼ² ≤ V·priceⱼ` (Cauchy–Schwarz). The exact excess over `c*` is `Σⱼ uⱼ(κⱼ − κ̄)²/V`
+   (`commonShift_le_add` with `k = κ̄`). In the example above: excess `0.012`, bound `0.095`.
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,

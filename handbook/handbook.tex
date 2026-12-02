@@ -302,11 +302,20 @@ formalization, counterexamples included, with its Lean proof.
   has the smallest volume-weighted true error $\sum_j u_j\,\mathbb
   E(\theta_j - \mu_j)^2$ among them, for every distribution with these
   moments.
+  Under any correlation and for any factors $z$ it loses at most the blends' price
+  against the best linear unbiased predictor $d^*_j$:
+  \[
+    \textstyle\sum_j u_j\,\mathbb E(\theta_j - \mu_j)^2 \le \sum_j u_j\,\mathbb E(\theta^c_j - \mu_j)^2
+      + \sum_j u_j\big(\mathrm{MSE}(\hmu^b_j) - \mathrm{MSE}(d_j^{*\top}\hmu)\big)
+  \]
+  for every balanced correction $\theta^c$.
   \lean{Credibility.Core.Estimates.commonShift_mse_optimal_of_diag}
   \lean{Credibility.Core.bestCorrection_optimal}
   \lean{Credibility.Core.imbalanceCov_of_diag}
+  \lean{Credibility.Core.Estimates.commonShift_mse_le_add}
+  \lean{Credibility.Core.commonShift_le_add}
 \end{result}
-\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction.
+\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction; the bound says why.
 
 \subsection*{Two cohorts}
 
@@ -2083,8 +2092,9 @@ which has the details. The paper explains each where it belongs.
   \item[{15. The best balanced blend: closed form, but poor.}] Balanced blends are $z_j = 1 - c\,b_j/u_j$; even the best has up to twice the optimal error.
   \lean{Credibility.Core.bestBalanced_optimal}
   \lean{Credibility.Core.Estimates.bestBalanced_mse_optimal}
-  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts.
+  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts. Otherwise the shift loses at most $\sum_j u_j(w_j - d^*_j)^\top K(w_j - d^*_j)$, the blends' price against the BLUP.
   \lean{Credibility.Core.bestCorrection_optimal}
+  \lean{Credibility.Core.commonShift_le_add_blendPrice}
   \lean{Credibility.Core.Estimates.commonShift_mse_optimal_of_diag}
   \item[{17. The blend is continuous through the singularity.}] $z_1(\hmu_1 - \hmu) = (\tau^2/D)(\hmu_1 - \hmu_2)$; the own-data weight $c_j$ is bounded by $\tau^2/\lambda_{\min}(K)$ from $b_j$.
   \lean{Credibility.TwoCohorts.bestZ_mul_one_sub_b1}

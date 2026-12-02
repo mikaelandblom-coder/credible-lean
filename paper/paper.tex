@@ -1230,8 +1230,12 @@ correlation their premise fails, because our blend is then in general not
 the best linear unbiased predictor (it still is for two cohorts and for
 equal covariances; Section~\ref{sec:z}, \finding{18}), and the claim as
 stated is false (\finding{16}). In a three-cohort counterexample the best shares are
-$(0.177, 0.121, 0.227)$ instead of $1/6$ each. But the difference is small:
-in 2000 random worlds the common shift was never more than 2.2\% worse than
+$(0.177, 0.121, 0.227)$ instead of $1/6$ each. But the difference is small,
+and provably so: the shift loses at most what the blends themselves lose
+against the BLUP, volume-weighted, for any blend and any correlation
+(\hb{res:commonShift}{11}). The BLUP's error is uncorrelated with every
+imbalance, so only the blend's distance from the BLUP can tilt the best shares.
+In 2000 random worlds the shift was never more than 2.2\% worse than
 the best shares, which would need the fitted covariances of the errors with
 $D$. So the shift is the one to use.
 
@@ -3138,7 +3142,8 @@ base error is uncorrelated with the discrepancy. \emph{Used:} the
 decomposition of the fitted error, the jackknife, and the common shift as
 the way to balance. \emph{New here:} that for the blend the shift is best
 when the blend is the BLUP (independent cohorts, two cohorts, equal
-covariances; \finding{18}) and close to best otherwise (\finding{16}); the
+covariances; \finding{18}) and otherwise loses at most the blend's own price
+against the BLUP (\finding{16}); the
 per-pair count for cohorts with different histories (\finding{9}).
 
 \paragraph{Minimum-variance portfolios.}

@@ -2025,6 +2025,15 @@ Lead 3 of the external review (PLAN "Parked"): with `Kᵢᵢ = τ² + σᵢ²`, 
   of `D⁻¹σ` as a single-index "market" mean. **New here:** the three-term form with weight
   `yⱼ = −zⱼρσⱼS/(1 + ρQ)` on the σ-weighted mean, and its collapse to the blend when the `σᵢ` agree.
 
+### 10ak. The cost of the common shift under correlation (2026-12-02, for `BalanceShift.lean`; web search, abstracts only)
+Lead 2 of the external review. Wang, Fuller & Qu (2008): the shift is the best benchmarked correction when the
+base predictor is the BLUP (its error is uncorrelated with the discrepancy); Datta et al. (2011) the same for
+posterior means. Bell, Datta & Ghosh (2013, arXiv 1304.1600) and Berg & Fuller (2018): the excess MSE of
+benchmarking itself is `O(1/m)` in the Fay–Herriot model. Not seen: a bound on the shift's excess over the best
+benchmarked correction when the base predictor is *not* the BLUP. **Used:** WFQ's zero-covariance argument.
+**New here:** `κⱼ = cov(base − BLUP, D)`, so Cauchy–Schwarz bounds the excess by the base's own price
+against the BLUP.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

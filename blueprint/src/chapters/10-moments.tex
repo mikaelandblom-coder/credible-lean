@@ -1752,6 +1752,73 @@ This section assumes symmetric noise; nothing else depends on it.
   error is $2.8\%$, $3.1\%$ and $0.1\%$ above the minimum.
 \end{remark}
 
+\subsection*{The common balance shift costs at most the blend's price}
+
+Corollary~\ref{cor:Core_commonShift} needs all $\kappa_j$ equal, which fails under
+correlation (Remark~\ref{rem:commonShift}). How much can the shift lose then?
+
+\begin{lemma}[The shift against any balanced correction]\label{lem:Core_commonShift_le}
+  \lean{Credibility.Core.commonShift_le_add}
+  \leanok
+  \uses{def:Core_imbalance}
+  For $u \ge 0$, $V > 0$, any constant $k$ and any balanced $c$ ($\sum_ju_jc_j = 1$),
+  the loss of the common shift $c_j = 1/\sum_iu_i$ is at most the loss of $c$
+  plus $\sum_ju_j(\kappa_j - k)^2/V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With $\delta = c - 1/\sum_iu_i$, $\sum_ju_j\delta_j = 0$, the difference of the
+  losses is $\sum_ju_j(2\delta_j(\kappa_j - k) + \delta_j^2V)$, and each term is
+  at least $-u_j(\kappa_j - k)^2/V$: $V(2\delta e + \delta^2V) + e^2 = (V\delta + e)^2$.
+\end{proof}
+
+\begin{lemma}[The imbalance sees only the distance from the BLUP]\label{lem:Core_imbalanceCov_price}
+  \lean{Credibility.Core.imbalanceCov_eq_blendPrice_cov,
+        Credibility.Core.sq_dotProduct_mulVec_le}
+  \leanok
+  \uses{def:Core_imbalance, def:Core_blup}
+  If $K \succ 0$ and $\sum_iw_i = 0$, then
+  $\kappa_j = z_j(Kw)_j - (Lw)_j = (w(z_j) - d^*)^\top Kw$, so by Cauchy--Schwarz
+  in $K$, $\kappa_j^2 \le (w(z_j) - d^*)^\top K(w(z_j) - d^*)\cdot w^\top Kw$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blendWeight, lem:Core_blup_foc}
+  $Kw(z) - zK_{\cdot j}$ and $Kd^* - \ell$ are constant vectors, and $\sum_iw_i = 0$.
+\end{proof}
+
+\begin{theorem}[The common shift costs at most the blend's price]\label{thm:Core_commonShift_price}
+  \lean{Credibility.Core.commonShift_le_add_blendPrice,
+        Credibility.Core.Estimates.commonShift_mse_le_add}
+  \leanok
+  \uses{def:Core_imbalance, def:Core_blup}
+  Let $K \succ 0$, $u \ge 0$, any factors $z$, $V = \Var D > 0$ and any balanced
+  correction $c$. The common shift's loss $\sum_ju_j\,\mathbb E(\theta_j - \mu_j)^2$
+  exceeds that of $c$ by at most
+  \[
+    \sum_j u_j\,(w(z_j) - d^*_j)^\top K\,(w(z_j) - d^*_j)
+      = \sum_j u_j\big(\mathrm{MSE}(\hmu^b_j) - \mathrm{MSE}(d_j^{*\top}\hmu)\big),
+  \]
+  the exposure-weighted price of the blend form; for every distribution with these moments.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_commonShift_le, lem:Core_imbalanceCov_price, thm:Core_mse_correct,
+    thm:Core_blup_mse, lem:Core_imbalance}
+  Lemma~\ref{lem:Core_commonShift_le} with $k = 0$, then
+  Lemma~\ref{lem:Core_imbalanceCov_price} term by term; in true MSE by
+  Theorem~\ref{thm:Core_mse_correct} and Theorem~\ref{thm:Core_blup_mse}.
+\end{proof}
+
+\begin{remark}[Finding 16 as a bound]\label{rem:Core_commonShift_price}
+  \uses{thm:Core_commonShift_price, rem:commonShift}
+  Where the blend is the BLUP the shift is optimal (Wang--Fuller--Qu); where it is
+  close, the shift is close. In the example of Remark~\ref{rem:commonShift} the
+  shift loses $0.012$ against $c^*$; the bound is $0.095$ (the blends' price), and
+  Lemma~\ref{lem:Core_commonShift_le} with $k = \sum u\kappa/\sum u$ gives $0.012$,
+  the exact excess.
+\end{remark}
+
 \subsection*{A wrong covariance model}
 
 A fitted model computes its weights from a working $\tilde K$, $\tilde L$, for

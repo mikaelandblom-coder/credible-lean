@@ -105,7 +105,8 @@ reads like the thesis; special cases are corollaries.
 A map by topic; each file's module docstring has the details and Lean names.
 - Thesis §2: `Blend` (§2.1.1, eq. 7), `Data` (§2.3, eq. 16), `Model` (§2.3–2.5,
   `K`, eqs. 21, 22, 26), `Weights` (§2.5, eqs. 23–25), `Core` (§2.5 at the `K`
-  level, eq. 26; balance §2.9), `BuhlmannStraub` (§2.6, eqs. 28–30),
+  level, eq. 26; balance §2.9), `BalanceShift` (the common balance shift loses at most the
+  blend's price against the BLUP), `BuhlmannStraub` (§2.6, eqs. 28–30),
   `TwoCohorts` (§2.7, eq. 32), `Expectation` (§2.8, expectation of quadratic
   estimators), `Estimation` (§2.8, eqs. 37–41), `Balance` (§2.9).
 - Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
