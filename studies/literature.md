@@ -1915,6 +1915,11 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   Shi & Zhao's covariate set and two Gini readings, Ohlsson's relativity blend, Wüthrich's caveat (quintile
   pred/act beside Gini). Added: the Poisson deviance as a consistent score, since MAE's minimizer on zero-heavy
   data is 0. Not seen in what was read: layer- or band-wise credibility on GLM relativities (S97's split and matrix).
+- **By coverage (S109, 2026-12-02).** The six coverages (BC, IM, PN, PO, CN, CO) with amounts and yearly claims, as in
+  Frees, Lee & Yang (2016), are in the CRAN package `assessor` (`LGPIF`, GPL ≥ 3; read via its GitHub mirror
+  cran/assessor; its docs call the amounts logs, they are $M). Shi & Zhao split BC by peril instead (one volume).
+  Used: the multivariate Bühlmann–Straub of B&G ch. 7 with per-coverage volumes and missing coverages as missing
+  components; not seen in what was read: a held-out test of cross-coverage credibility on these data.
 
 ### 10ah. Shrinking a fitted regression predictor (2026-11-30, for S98; from memory, not fetched)
 - Copas (1983), *Regression, prediction and shrinkage*, JRSS B 45(3), 311–354: a least-squares predictor

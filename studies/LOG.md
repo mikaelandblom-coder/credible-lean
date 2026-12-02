@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S108, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S109, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S109 | `runs/lgpif-coverage.js` | Exploration, the property fund by coverage (`assessor`'s LGPIF: 1,234 entities, six coverages with amounts, BC 83% of losses, unbought coverages missing): cross-coverage noise correlation ≤ 0.15; levels barely identified (moment Λ̂ mostly negative; pair-specific weights give a spurious rank-1 Λ̂); Finding 65's gate bounds the matrix blend's held-out gain over split on the package total at 0.01–0.07% (bootstrap ≤ 0.21%), ≤ 0.5% per coverage except the artefact; F63's J* 2,400–12,700 vs 1,115 entities; held-out fits not run |
 | S108 | `runs/rma-corn-thin.js` | Exploration, thin crop data (1,657 counties down to $1000 liability a year, 680 small; fit on 5 years): Finding 65's gate on the fitted distance K̂ gives a level share of 1–14% and a bound of ≤ 1.7% (year index removed; ≤ 5.6% raw) on what modelling the correlation can gain held out; observed: dist within its SE of corrBS ρ = 0 everywhere, also in the 136 of 760 state-windows with share ≥ 10%; the gain over BS on small counties is per-county variances; RMA's circle rule loses on small counties (deviance 110–114 vs BS 93–95) |
 | S107 | `runs/rma-corn-dist.js` | A distance-structured noise correlation on the corn counties (ρ = r∞ + r₀e^(−d/R), fitted per pair; after the year index r₀ ≈ 1, R ≈ 30–120 km): held out it ties BS (±1), its BLUP is worse on raw data; RMA's own circle rule is no better than BS (worse with 10 years); why: if K̂ were true, ignoring correlation costs 3–17 % of the level MSE, but the level MSE is only ≈ 3 % of a year's noise, so ≤ 0.5 % of held-out error |
 | S106 | `runs/rma-corn.js`, `runs/rma-corn-loyo.js` | First real data with cross-cohort noise correlation beyond a year effect (US crop insurance, corn, 977 counties × 24 years, RMA): after a per-state year index, neighbouring counties' noise correlates 0.48 ± 0.04 (< 50 km), 0.23 (50–100), 0.09 (100–150), 0 beyond 150 km; within a state the mean ρ̂ is −0.000 (forced near −1/(J − 1) by removing a year effect estimated from the same counties, so S86's −0.01 says nothing about local correlation); held out (leave one year out, or 5 / 10 years before), no existing fit beats BS beyond chance (common ρ sees nothing after the year index; the unstructured Σ̂ ties, ±1–2 points; on raw data with 5 years the common-ρ fit and its BLUP break down) |
@@ -1805,4 +1806,38 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     neighbouring counties (reinsurance or fund allocation), where the correlation adds up rather than averages out.
   *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`) is the gate; that its bound is small here is this
   data set's (level share ≤ 14%).
+
+
+- S109. *[numerical]* **The property fund by coverage: Finding 65's gate leaves nothing for cross-coverage
+    correlation on an entity's package** (exploration, owner 2026-12-02: does correlation within an entity, across
+    its coverages, pay held out? The matrix blend with real component volumes). `runs/lgpif-coverage.js` (data:
+    `runs/lgpif-coverage-data.py`), output `lgpif-coverage.out.txt`. **Data.** S93's files carry building and
+    contents (BC) only (`CLAIMLEVEL.csv`: every claim `CoverageGroup = BC`; its peril flags, which Shi & Zhao 2018
+    §5 group as water/fire/other, share one volume). The CRAN package `assessor` ships the full fund: 1,234
+    entities, 2006–2010, six coverages with amounts ($M) and yearly claims: BC (held by 1,231 entities, $97.3M of
+    losses), inland marine IM (1,016, $4.4M), comprehensive new/old vehicles PN/PO (448/515, $2.6M/$2.9M),
+    collision new/old CN/CO (423/490, $4.2M/$5.4M). BC is 83% of losses; a coverage not bought is a missing
+    component (2,611 entity-years hold BC and IM only). **Model.** Per $M of the coverage's own amount, levels
+    `Λ` (6 × 6) and cell noise `Cov = S_kl/√(v_k v_l)`, so an entity's mean has noise `D_j` from its own amounts;
+    split = per-coverage `z`, matrix = the BLUP over the coverages it holds (which also prices one it never held).
+    **Fitted moments.** Noise correlations across coverages are small: 0.15 (PN–CN, same new vehicles), 0.14
+    (IM–CO), ≤ 0.03 between BC and anything. Level variances are mostly negative after subtracting `D_j` (IM, PN,
+    CO under a common premium weight; BC, CN, CO under volume weights): an entity's own year-to-year noise does not
+    shrink like 1/amount, so the moment estimator cannot see the levels. With pair-specific weights `√(W_jk W_jl)`
+    the cross-moments exceed the diagonals (implied correlations 2.3–2.5), and the PSD projection leaves a rank-1
+    `Λ̂` with spurious ±1 correlations; a common weight per entity (its pool premium) is the default. **Gate**
+    (Finding 65 on `K̂` as truth, 2010's amounts, premium-weighted like a deviance): bound on what the matrix blend
+    can gain over split on the package total 0.01% (common weight; bootstrap 95% ≤ 0.08%) or 0.07% (volume weights;
+    ≤ 0.21%); level share 3.5% or 0.3%. Per coverage the bound is ≤ 0.5% except PN and PO under the rank-1 `Λ̂`
+    (1.4%, 1.2%), the artefact above. Finding 63's break-even `J* = 1 + (P + 1)q/β` on the total is 2,400–12,700
+    against 1,115 entities. Below 1 point, so the held-out fits were not run. **Consequence.** On a package dominated
+    by one coverage, with cross-coverage noise correlation ≤ 0.15, the matrix blend has nothing to gain over
+    per-coverage credibility for the entity's total, whatever the fit; it could matter only for a small coverage
+    priced from a large one (PN, PO), and there the levels are not identified on five years. Not covered: the
+    noise scaling (a per-coverage variance function would identify the levels, cf. `VarianceFunction`), and a peril
+    split of BC (same volume, Shi & Zhao's case).
+  *General:* proved, Finding 65 (`CrossFit.heldOut_gain_div_le`) is the gate and Finding 63 the break-even; per-
+  coverage volumes and missing coverages are `Blup`'s general target over the observed cells with per-entity blocks
+  (`CoreVector.moments_bestZ_of_blockDiag`), no new Lean result needed; the small bound is this portfolio's (one
+  coverage carries 83% of losses).
 

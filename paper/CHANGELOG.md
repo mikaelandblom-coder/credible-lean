@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-02
+- §9 "What the four agree on": the property fund's within-cohort correlation that paid is between layers of the same claims; across an entity's coverages the level-share check leaves under 0.1% to gain on the package (S109).
+
 ## 2026-12-01
 - §9 US crop insurance, rewritten like the other data sets: data and RMA's own rule, the thin set (small counties, five-year fits, S108), the level-share check that predicted every outcome, per-county variances again the gain, RMA's neighbour rule worst on small counties, and a "What the crop data show" summary. Corrected: short histories and small cohorts do not make the correlation pay (they were named as where it would).
 - §9 is now "Four public data sets": new subsection US crop insurance (RMA corn counties): correlated noise between neighbouring counties is real and local; the pooled ρ̂ after a year index is forced to about −1/(J − 1) (Finding 64); modelling the correlation does not pay held out, because the level error is a small share of a year's error (Finding 65).
