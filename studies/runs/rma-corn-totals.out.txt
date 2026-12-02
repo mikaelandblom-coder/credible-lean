@@ -1,0 +1,11 @@
+leave one year out (fit on the other 23)
+states with ≥ 30 counties: 12; clusters (county + same-state neighbours): 789, size median 6, range 2–10
+
+inflation of a cluster total, A = Σ_c (Σ eⱼ)² / Σ_c Σ eⱼ² (1 = uncorrelated errors), held out; ± SE by jackknife over years
+  raw         BS 4.79 ±0.30   dist BLUP 4.81 ±0.31
+  state year  BS 3.11 ±0.10   dist BLUP 3.08 ±0.14
+model (dist fit, next year's noise only): A = 2.48; per cluster r̄ median 0.32, n_eff median 5.40 (1 + r̄(n_eff − 1) = 2.39)
+
+dist BLUP against BS, squared dollar error (BS = 100); ± SE of the difference, years as replicates
+  raw         county rates 100.2 ±1.1   cluster totals 100.6 ±1.3
+  state year  county rates 97.6 ±2.2   cluster totals 96.8 ±4.0

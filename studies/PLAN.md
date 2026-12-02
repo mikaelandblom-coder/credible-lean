@@ -362,9 +362,10 @@ by moving it back above as `- [ ]`.)
   search first).* (1) *Done 2026-12-02* (`RatioUnits.lean`; it is Ohlsson & Johansson 2006, §3; open: a tariff
   fitted on the same data).
   (2) *Done 2026-12-02* (`BalanceShift.lean`, Finding 16 bound). (3) *Done 2026-12-02* (`Equicorr.lean`, Handbook `res:blup_equicorr`).
-  (4) Totals over neighbouring cohorts (see the crop entry below). Wrong in the review: the J = 2 Kantorovich
+  (4) *Done 2026-12-02* (S113, Finding 67). Wrong in the review: the J = 2 Kantorovich
   ratio is 4/3, matching 1/(1 − ρ²); the normal-theory split does need "unbiased", not "even".
-- *Parked (2026-12-01, after S108: the crop thread S106–S108 and Findings 64–65 is complete).* A noise correlation
+- *Parked (2026-12-01, after S108: the crop thread S106–S108 and Findings 64–65 is complete; totals done 2026-12-02,
+  S113, Finding 67).* A noise correlation
   between counties is real in crop data but cannot pay on next year's county rates (level share ≤ 14% even with 5
   years and small counties; Finding 65's bound ≤ 1.7%). Return only for totals over neighbouring cohorts (a
   reinsurance or fund-allocation question), where the correlation adds up: `Var(Σ)` with and without `C`.

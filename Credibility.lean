@@ -38,6 +38,7 @@ import Credibility.Estimation
 import Credibility.Unequal
 import Credibility.UnequalEstimation
 import Credibility.Moments
+import Credibility.TotalRisk
 import Credibility.UnequalMoments
 import Credibility.OffDiagonal
 import Credibility.Henderson

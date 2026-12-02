@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S113 | `runs/rma-corn-totals.js` | Practice, crop totals over neighbours: next year's dollar error on a county and its same-state neighbours (median 6) has 3.0–3.1× the squared error of uncorrelated errors (4.8 with the state's year effect); the fitted distance correlation predicts 2.5; the BLUP's point prediction of the total gains nothing significant (96.8 ± 4.0); Finding 67 |
 | S112 | `runs/lgpif-cap.js` | Exploration → general target: the large-loss cap's cut by Finding 66's first-order condition on LGPIF claims; derivative identity exact (finite differences agree to 3–4 digits); the moments it needs (λ̂_L above 150k, λ̂_LE, λ̂ of the total) are negative, the rule jumps (raw) or picks 5k (λ_L⁺); held out all rules within 0.1 of pool on MSE, split cap 1–2 points better on deviance |
 | S111 | `runs/lgpif-volume.js` | Practice, LGPIF by coverage held out: per-coverage BS with amounts, v^α (fitted), a portfolio cap (Gisler, chosen by inner CV) or both; package total: all within ±0.4 of amounts (Finding 65's level share 0%, λ̂_BC = 0 from yearly totals); small covers: cap better in 81–96% of bootstrap draws (median −1.5 to −4.2 points), v^α not (PN +5.9); BC needs claim-level layers (S93, S97) |
 | S110 | `runs/lgpif-coverage.js` | Exploration, follow-up to S109: noise per $M shrinks like v^−α with fitted α 0.73 (BC), 0.00 (IM), 0.33/0.62 (PN/PO), 0.96/0.23 (CN/CO), not 1/amount; levels still unidentified at any α (raw Λ̂_kk/μ² from −850 to +60: tail-driven); S109's gate holds for every α (bound on the total ≤ 0.011%, 95% ≤ 0.12% at the fitted α); amount insured is a poor credibility volume for large accounts |
@@ -1900,4 +1901,22 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     tail do not identify; the data say only that heterogeneity lives below ~100k (S93's lowest layer). Cap where
     `λ̂_L` is still clearly positive; held-out scores do not choose between reasonable cuts (Finding 60).
   *General:* partly: Finding 66 (the first-order condition and break-even) holds in every world; the cut it picks here is this portfolio's, and its moments are not identified in five years.
+
+- S113. *[numerical]* **Totals over neighbouring counties: the correlation is the main term of their risk, not of
+    their rates** (external review, lead 4; the crop entry parked after S108). `runs/rma-corn-totals.js` (S107's
+    data, fits and held-out frame: 12 states with ≥ 30 counties, fits on the data with each state's year index
+    divided out), outputs `rma-corn-totals.out.txt` (leave one year out) and `rma-corn-totals-w10.out.txt` (10
+    years before). Clusters: each county with its same-state neighbours (border or corner; RMA's circle): 789,
+    median 6 counties (2–10). Dollar errors `eⱼ = wⱼ(p̂ⱼ − yⱼ)/100` with that year's liability `w`. **Inflation**
+    `A = Σ_c(Σ_{j∈c} eⱼ)²/Σ_cΣ_{j∈c} eⱼ²` (1 for uncorrelated errors), jackknife SE over years: raw 4.79 ± 0.30
+    (BS), 4.81 (dist BLUP); given the state's year level (predictions rescaled to the state's actual total) 3.11 ±
+    0.10 and 3.08; 10-year window 4.85 and 3.00. **Model:** the fitted distance correlation predicts 2.48 for next
+    year's noise (cluster `r̄` 0.32, `n_eff` 5.4; `1 + r̄(n_eff − 1)` = 2.39): it understates the realized 3.1.
+    **Point prediction:** dist BLUP against BS, squared dollar error, BS = 100: county rates 97.6 ± 2.2, cluster
+    totals 96.8 ± 4.0 (state year); raw 100.2 and 100.6; 10-year window 95.6 ± 2.9 and 93.4 ± 4.8.
+    **Consequence.** A correlation that Finding 65 shows cannot pay on rates triples the variance of a six-county
+    total; independence understates the risk of a treaty or fund over neighbours about threefold, fivefold with
+    the state's year effect. Model the correlation for the risk of totals, not for the rates.
+  *General:* partly: the identity `Var(Σ) = (1 + r(n_eff − 1)) Σ Var` is proved for any variables (Finding 67); the 3× is
+    this portfolio's number.
 

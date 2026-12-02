@@ -1819,6 +1819,43 @@ correlation (Remark~\ref{rem:commonShift}). How much can the shift lose then?
   the exact excess.
 \end{remark}
 
+\subsection*{Totals over correlated cohorts}
+
+\begin{lemma}[The variance of a total]\label{lem:variance_sum_corr}
+  \lean{ProbabilityTheory.variance_sum_ge_of_correlation_ge,
+        ProbabilityTheory.variance_sum_eq_of_correlation_eq, ProbabilityTheory.sum_sum_ite_sq}
+  \leanok
+  If every pair of square-integrable $X_1, \dots, X_n$ has $\cov(X_i, X_j) \ge r\,\mathrm{sd}X_i\,\mathrm{sd}X_j$,
+  then $\Var\sum_iX_i \ge (1 - r)\sum_i\Var X_i + r(\sum_i\mathrm{sd}X_i)^2$, with equality when every
+  correlation is $r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\Var\sum_iX_i = \sum_{ij}\cov(X_i, X_j)$; bound the terms off the diagonal.
+\end{proof}
+
+\begin{corollary}[The noise of a period total]\label{cor:noiseTotal}
+  \lean{Credibility.Model.Noise.variance_noiseTotal}
+  \leanok
+  \uses{def:Noise}
+  In the thesis model with $\rho_{ij} = r$ ($i \ne j$),
+  $\Var\sum_j\sigma_{jt}\varepsilon_{jt} = (1 - r)\sum_j\sigma_{jt}^2 + r(\sum_j\sigma_{jt})^2
+  = \sum_j\sigma_{jt}^2\,(1 + r(n_{\mathrm{eff}} - 1))$, $n_{\mathrm{eff}} = (\sum\sigma)^2/\sum\sigma^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:variance_sum_corr}
+  Lemma~\ref{lem:variance_sum_corr} with $X_j = \sigma_{jt}\varepsilon_{jt}$.
+\end{proof}
+
+\begin{remark}[Finding 67: correlation that rates can ignore, totals cannot]\label{rem:totalRisk}
+  \uses{cor:noiseTotal}
+  A noise correlation too weak to move next year's rates (Finding 65) multiplies the variance of a
+  total. Crop counties (S113): next year's dollar error on a county and its neighbours (median six) has
+  3.0--3.1 times the squared error uncorrelated errors would give, 4.8 with the state's year effect;
+  the BLUP's point prediction of the total does not improve significantly.
+\end{remark}
+
 \subsection*{A wrong covariance model}
 
 A fitted model computes its weights from a working $\tilde K$, $\tilde L$, for

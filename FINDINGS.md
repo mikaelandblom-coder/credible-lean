@@ -1370,3 +1370,20 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `Cov(X̄_L, N̄_c)` (argued, not in Lean).
 
 Equation numbers refer to `thesis/original/main.tex` as compiled.
+
+67. **Correlation that rates can ignore, totals cannot (Lean: `ProbabilityTheory.variance_sum_ge_of_correlation_ge`,
+   `variance_sum_eq_of_correlation_eq`; numerical: S113).** External review, lead 4, and the crop entry parked
+   after S108: Finding 65 shows a noise correlation between counties cannot pay on next year's county rates. For a
+   *total* over neighbouring cohorts (a reinsurance treaty, a fund's allocation, an insurer's book in one region)
+   it does not average out: if every pair has correlation at least `r`, `Var(Σᵢ Xᵢ) ≥ (1 − r)Σ Var Xᵢ + r(Σ sd Xᵢ)²
+   = Σ Var Xᵢ·(1 + r(n_eff − 1))`, `n_eff = (Σ sd)²/Σ Var ∈ [1, n]`, with equality at equal correlations; it holds
+   for any variables (noise, prediction errors, losses). On the crop data (S113, 12 states, 789 clusters of a
+   county and its same-state neighbours, median 6): next year's dollar prediction error of a cluster total has
+   3.1 ± 0.1 (leave one year out; 3.0 with a 10-year window) times the squared error that uncorrelated errors
+   would give once the state's year level is known, 4.8 including the state's year effect; the fitted distance
+   correlation predicts 2.5 (cluster `r̄` 0.32, `n_eff` 5.4), so it understates the total's risk too. The point
+   prediction of the total does not improve: dist BLUP against BS 96.8 ± 4.0 (93.4 ± 4.8 with 10 years). For
+   practice: fit the noise correlation for the variance of totals (capital, reinsurance, a fund's reserve), not
+   for the rates; independence understates a 6-county total's variance about threefold. Literature: Miranda &
+   Glauber (1997) on crop insurers' systemic risk. Not covered: the variance of a fitted correlation and the
+   predictive distribution (quantiles) of a total.

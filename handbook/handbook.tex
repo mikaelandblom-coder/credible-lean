@@ -529,6 +529,24 @@ and mean squared errors, for any random variables with those moments.
   Don't use the observed best collective mean as a fit: it gained at most 5\%, broke balance, and was up to 58\% worse with per-cohort variances. A volume trend goes in the design (Result~\ref{res:blup}).
 \end{caveat}
 
+\subsection*{Totals over correlated cohorts}
+
+\begin{result}[The variance of a total]\label{res:totalVar}
+  If every pair of $X_1, \dots, X_n$ (errors, losses, noise) has correlation at least $r$, then
+  \[
+    \Var\Bigl(\sum_i X_i\Bigr) \ge (1 - r)\sum_i \Var X_i + r\Bigl(\sum_i \mathrm{sd}\,X_i\Bigr)^2
+      = \sum_i\Var X_i\,\bigl(1 + r(n_{\mathrm{eff}} - 1)\bigr), \qquad
+    n_{\mathrm{eff}} = \frac{(\sum_i \mathrm{sd}\,X_i)^2}{\sum_i\Var X_i} \in [1, n],
+  \]
+  with equality when every correlation is $r$.
+  \lean{ProbabilityTheory.variance_sum_ge_of_correlation_ge}
+  \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq}
+\end{result}
+\use The risk of a treaty or fund over neighbouring cohorts: a correlation too weak to move any rate (Finding 65) multiplies the total's variance; crop counties, six neighbours: about 3 (S113).
+\begin{caveat}
+  Unequal sizes shrink $n_{\mathrm{eff}}$: one dominant cohort leaves little to add up.
+\end{caveat}
+
 % ===========================================================================
 \section{Beyond the blend: the best linear predictor}\label{sec:blup}
 
@@ -2255,6 +2273,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerCut.hasDerivWithinAt_cappedSum}
   \lean{Credibility.LayerCut.hasDerivWithinAt_gislerMse}
   \lean{Credibility.LayerCut.gislerMse_lt_iff}
+  \item[{67. Correlation that rates can ignore, totals cannot.}] With pairwise correlation $r$, $\Var(\sum) = \sum\Var\,(1 + r(n_{\mathrm{eff}} - 1))$. Crop counties (S113): next year's dollar error on a county and its neighbours has 3.0--3.1 times the squared error independence predicts (4.8 with the state's year), while the BLUP's point prediction of the total gains nothing significant.
+  \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq}
 \end{description}
 
 \end{document}

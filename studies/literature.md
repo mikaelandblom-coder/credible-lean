@@ -2047,6 +2047,15 @@ host (su.se) or paywalled, not read. **Used:** the whole change of units. **New 
 that the ratios carry the thesis's correlated noise and every core result (GLS weights, BLUP, balance) with
 volumes `w̃`, and the Lean proof of the moments under any conditional law.
 
+### 10am. Totals over correlated cohorts: systemic risk (2026-12-02, for S113, Finding 67; web search, abstracts only)
+- **Miranda & Glauber (1997)**, *Systemic risk, reinsurance, and the failure of crop insurance markets*, AJAE
+  79(1), 206–215 (paywalled; abstract and citing papers): yields correlated by weather make crop insurers'
+  portfolios many times riskier than with independent farms (citing papers quote 10–50×, by comparison base);
+  area-yield reinsurance as the fix. The variance identity `Var(Σ) = Σ Var·(1 + r(n_eff − 1))` is textbook (the
+  design effect of cluster sampling, `1 + (m − 1)ρ`, Kish 1965; equicorrelated portfolio variance). **Used:** the
+  framing (risk of totals, not rates). **New here:** the contrast with Finding 65 on the same data (the correlation
+  cannot pay on rates but triples a six-county total's variance, S113) and its held-out measurement.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

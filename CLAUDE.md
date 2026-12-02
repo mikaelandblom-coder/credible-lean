@@ -132,7 +132,8 @@ A map by topic; each file's module docstring has the details and Lean names.
   ratios to it are cells with volume `w·m^(2−p)`, under a power variance function), `ConeProjection` (valid PSD
   estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`
-  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/Integrable`, `Probability/LinearForms`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
+  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
+- Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
   chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
 
