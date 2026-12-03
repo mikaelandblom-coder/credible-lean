@@ -132,7 +132,8 @@ paper §n on <date>; kept as the working record" and is not updated again.
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
 - Finding 68: why a cohort's variance needs its mean (years cap `σ̂ⱼ²`; volume enters through `X̄ⱼ`), the joint
-  blend, in the variance-credibility section; after the Yong–Zeng–Zhang priority check.
+  blend, in the variance-credibility section; after the Yong–Zeng–Zhang priority check. Now proved
+  (`VarianceBlend`, 2026-12-03): concordance entries.
 - (Cleared 2026-12-01: §9 crop insurance subsection (S106, S107, Findings 64, 65); "What the four agree on"; Finding 65 in "Which fit to use".)
 - (Cleared 2026-11-30: §9 The Wisconsin property fund, review closed: a summary paragraph "What the fund shows" and what is left open.)
 - (Cleared 2026-11-30: Findings 59–61 and S103–S104, in §8.5 "Fitted layer moments", §9 and the held-out paragraph.)

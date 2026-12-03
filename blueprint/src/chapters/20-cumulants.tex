@@ -1432,16 +1432,102 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   so $\zeta_j$ rises with volume. Lean: Theorems~\ref{thm:coefA_eq}, \ref{thm:coefC_smul}, \ref{thm:zeta_lt}.
 \end{remark}
 
-\begin{remark}[Finding 68: blend the variance with the mean (on paper, Lean next)]
-  Given the cohort, $\operatorname{Cov}(\bar X_j, \hat\sigma_j^2) = \kappa_3/W_j$ for any volumes (from
-  Theorem~\ref{thm:covariance_resVar_mean}), and
-  $C_j \ge 1/W_j$, with equality iff the volumes are equal. Because $A_j = 2/(T_j - 1)$ at any volume, the
-  volume reaches $\sigma_j^2$ only through $\bar X_j$. If cohorts differ only in claim rate, then
-  $\zeta_j < Z_j$, since $m_4m_1^2 \ge m_2^3$. The joint blend of $(\mu_j, \sigma_j^2)$ from
-  $(\bar X_j, \hat\sigma_j^2)$ (multidimensional credibility) is never worse than $\zeta_j$. With a rank-one
-  structure matrix its variance moves with the mean's credibility. As $W_j \to \infty$ it resolves the share
-  $\rho^2$ of the variances' spread, $\rho = \operatorname{corr}(\mu_j, \sigma_j^2)$.
-  See \texttt{notes/variance-blend.md}.
+\subsection*{Blending the variance with the mean (Finding 68)}
+
+\begin{theorem}[$\operatorname{Cov}(\hat\sigma^2, \bar X) = \kappa_3/W$ for any volumes]\label{thm:covariance_sigHat_mean}
+  \lean{Credibility.VarianceBlend.covariance_sigHat_mean, Credibility.VarianceBlend.sum_mul_sq_resCoef}
+  \leanok
+  Cells $X_t = L + e_t$ with centred noise in $L^3$, third moments $\kappa_3/w_t^2$ on the diagonal and $0$ off
+  it, squares uncorrelated with the level, positive volumes and $T \ge 2$ years. Then
+  $\operatorname{Cov}(\hat\sigma^2, \bar X) = \kappa_3/W$, $W = \sum_t w_t$, whatever the year shares.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_resVar_mean}
+  Theorem~\ref{thm:covariance_resVar_mean} with $c_t = w_t/(T-1)$: $\sum_t w_t(\delta_{ts} - a_s)^2 = w_s(1 - a_s)$, so
+  the sum is $\sum_s \kappa_3(1 - a_s)/(W(T-1)) = \kappa_3/W$.
+\end{proof}
+
+\begin{theorem}[$C \ge 1/W$]\label{thm:coefC_ge}
+  \lean{Credibility.VarianceBlend.coefC_ge}
+  \leanok
+  For positive volumes and $T \ge 2$, the $\kappa_4$ coefficient of $\operatorname{Var}\hat\sigma^2$ is
+  $C \ge 1/W$. Equality for equal volumes (Theorem~\ref{thm:coefC_smul}'s companion \texttt{coefC\_const}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:sigForm_mul}
+  $C = \sum_t (1 - a_t)^2/w_t\,/(T-1)^2$ and, by Cauchy--Schwarz,
+  $\sum_t (1 - a_t)^2/w_t \ge (\sum_t(1 - a_t))^2/\sum_t w_t = (T-1)^2/W$.
+\end{proof}
+
+\begin{lemma}[Lyapunov's inequality]\label{lem:lyapunov}
+  \lean{MeasureTheory.integral_sq_pow_three_le_of_nonneg, MeasureTheory.sq_integral_sq_le_of_nonneg,
+        MeasureTheory.sq_integral_cube_le_of_nonneg, MeasureTheory.sq_integral_mul_le,
+        MeasureTheory.sq_le_mul_of_forall_quadratic_nonneg}
+  \leanok
+  For $Y \ge 0$ in $L^4$: $(\operatorname{E}Y^2)^3 \le (\operatorname{E}Y)^2\operatorname{E}Y^4$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Two Cauchy--Schwarz steps (the discriminant of $t \mapsto \operatorname{E}[Y^k(Y - t)^2] \ge 0$):
+  $(\operatorname{E}Y^2)^2 \le \operatorname{E}Y\operatorname{E}Y^3$ and $(\operatorname{E}Y^3)^2 \le \operatorname{E}Y^2\operatorname{E}Y^4$; multiply.
+\end{proof}
+
+\begin{theorem}[Claim A: $\zeta_j < Z_j$ under a common severity]\label{thm:zeta_lt_bestZ}
+  \lean{Credibility.VarianceBlend.zeta_lt_bestZ, Credibility.VarianceBlend.zeta_lt_bestZ_of_severity}
+  \leanok
+  Cohorts differ only in claim rate ($\operatorname{E}\lambda > 0$, $\operatorname{Var}\lambda > 0$), with a common
+  severity of moments $m_1, m_2 > 0, m_4$: $\tau^2 = m_1^2\operatorname{Var}\lambda$, $\bar\sigma^2 = m_2\operatorname{E}\lambda$,
+  $\beta^2 = m_2^2\operatorname{Var}\lambda$, $\bar\kappa_4 = m_4\operatorname{E}\lambda$. If $A_j > 0$, $C_j \ge 1/W_j$ and
+  $m_2^3 \le m_1^2m_4$ (Lyapunov, for a severity $Y \ge 0$), then
+  $\zeta_j = \beta^2/(\beta^2 + A_j(\bar\sigma^4 + \beta^2) + C_j\bar\kappa_4) < \tau^2/(\tau^2 + \bar\sigma^2/W_j) = Z_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:VcKappa_zeta, lem:lyapunov}
+  Cross-multiplied: $\beta^2\bar\sigma^2/W_j = m_2^3\operatorname{Var}\lambda\operatorname{E}\lambda/W_j \le
+  \tau^2 C_j\bar\kappa_4$, and $\tau^2A_j(\bar\sigma^4 + \beta^2) > 0$.
+\end{proof}
+
+\begin{theorem}[B2: a rank-one structure matrix moves the variance with the mean]\label{thm:bestZ_rankOne}
+  \lean{Credibility.VarianceBlend.bestZ_mulVec_rankOne}
+  \leanok
+  In multidimensional Bühlmann--Straub with $\Lambda = v\,\ell\ell^\top$, every move $Z_jx$ of the blend is a
+  multiple of $\ell$. With $\ell = (m_1, m_2)$: $\tilde\sigma_j^2 - \hat\sigma^2 = (m_2/m_1)(\tilde\mu_j - \hat\mu)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:CV_buhlmannGisler}
+  $Z_j = \Lambda(\Lambda + S_j)^{-1}$, and $\ell\ell^\top M x = (\ell^\top M x)\,\ell$.
+\end{proof}
+
+\begin{theorem}[B3: large volume]\label{thm:tendsto_mse_var}
+  \lean{Credibility.VarianceBlend.tendsto_mse_var, Credibility.VarianceBlend.errVar_bestZ_fin_two,
+        Credibility.VarianceBlend.tendsto_mse_var_volume}
+  \leanok
+  Known collective, $\Lambda = \begin{psmallmatrix}\tau^2 & \gamma\\ \gamma & \beta^2\end{psmallmatrix}$ positive definite,
+  noise $\begin{psmallmatrix}s & k\\ k & v\end{psmallmatrix}$ with $s, k \to 0$ and $v \to V > 0$. The MSE of the joint
+  blend's $\sigma_j^2$ tends to $\delta V/(\delta + V)$, $\delta = \beta^2 - \gamma^2/\tau^2 = \beta^2(1 - \rho^2)$. Scaling a
+  cohort's volumes by $c \to \infty$ gives this with $V = A(\bar\sigma^4 + \beta^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:layerMoments}
+  The MSE is $\beta^2 - \ell^\top(\Lambda + N)^{-1}\ell$, $\ell = (\gamma, \beta^2)$, written out for $2 \times 2$, a
+  continuous function of $(s, k, v)$ where the determinant is positive.
+\end{proof}
+
+\begin{remark}[Finding 68: blend the variance with the mean (proved)]
+  Given the cohort, $\operatorname{Cov}(\bar X_j, \hat\sigma_j^2) = \kappa_3/W_j$ for any volumes
+  (Theorem~\ref{thm:covariance_sigHat_mean}), and
+  $C_j \ge 1/W_j$ (Theorem~\ref{thm:coefC_ge}), with equality for equal volumes. Because $A_j = 2/(T_j - 1)$ at any
+  volume, the volume reaches $\sigma_j^2$ only through $\bar X_j$. If cohorts differ only in claim rate, then
+  $\zeta_j < Z_j$, since $m_4m_1^2 \ge m_2^3$ (Theorem~\ref{thm:zeta_lt_bestZ}). The joint blend of $(\mu_j, \sigma_j^2)$
+  from $(\bar X_j, \hat\sigma_j^2)$ (multidimensional credibility) is never worse than $\zeta_j$. With a rank-one
+  structure matrix its variance moves with the mean's credibility (Theorem~\ref{thm:bestZ_rankOne}). As $W_j \to \infty$
+  it resolves the share $\rho^2$ of the variances' spread, $\rho = \operatorname{corr}(\mu_j, \sigma_j^2)$
+  (Theorem~\ref{thm:tendsto_mse_var}). See \texttt{notes/variance-blend.md}.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

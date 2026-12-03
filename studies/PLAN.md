@@ -363,6 +363,8 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
+  once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

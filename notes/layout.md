@@ -12,7 +12,7 @@ to find which file holds a topic; each file's module docstring has the details a
 - Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
 - Moment layer: `CoreMoments`, `Moments`, `RandomWeights`, `Cumulants`
   (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
-  compound-Poisson cell, `ζⱼ` as Bühlmann's z).
+  compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68).
 - BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
   (mixed-model equations), `ObservedBest` (collective mean given the levels), `Equicorr` (one common correlation: the BLUP is a
   three-term blend, Sherman–Morrison), `EquicorrModel` (the thesis model with stable volume shares has that `K`), `TariffBlend` (ridge GLS tariff
@@ -32,7 +32,7 @@ to find which file holds a topic; each file's module docstring has the details a
   ratios to it are cells with volume `w·m^(2−p)`, under a power variance function), `ConeProjection` (valid PSD
   estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`
-  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
+  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `Probability/Lyapunov`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
 - Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
   chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).

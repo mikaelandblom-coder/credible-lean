@@ -30,7 +30,8 @@ page target is dropped: it is a reference, not a read.
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
 - Finding 68 (appendix "Findings"): `Cov(X̄ⱼ, σ̂ⱼ²) = κ₃/W`, `C ≥ 1/W`, `ζⱼ < Zⱼ` under a common severity; the joint
-  `(μⱼ, σⱼ²)` blend. Formulas once Lean has them (`notes/variance-blend.md` §7).
+  `(μⱼ, σⱼ²)` blend. Proved 2026-12-03 in `Credibility/VarianceBlend.lean`: `covariance_sigHat_mean`, `coefC_ge`,
+  `zeta_lt_bestZ(_of_severity)`, `bestZ_mulVec_rankOne` (B2), `tendsto_mse_var(_volume)` (B3, known collective).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 

@@ -62,7 +62,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 47 | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
 | 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
 | 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
-| 68 | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | numerical |
+| 68 | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved |
 | 60 | Held-out years rarely choose between two good fits | proved |
 | 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 | 65 | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
@@ -1389,22 +1389,27 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Glauber (1997) on crop insurers' systemic risk. Not covered: the variance of a fitted correlation and the
    predictive distribution (quantiles) of a total.
 
-68. **A cohort's variance gains precision from volume only through its mean (on paper and Monte Carlo; Lean
-   next; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
+68. **A cohort's variance gains precision from volume only through its mean (proved; Lean
+   `Credibility/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
    exposures, should agree with the mean blend, and should need no floors. Compound-Poisson moment profile
    (cell cumulants `σ²/w`, `κ₃/w²`, `κ₄/w³`), any volumes `wₜ`, `W = Σwₜ`. (i) The noise of
    `(X̄ⱼ, σ̂ⱼ²)` given the cohort is `Var X̄ = σ²/W`, `Cov = κ₃/W` (exact for any volumes, from
-   `Cumulants.covariance_resVar_mean`), and `Var σ̂² = 2σ⁴/(T − 1) + Cκ₄` with `C ≥ 1/W` (Cauchy–Schwarz;
-   equality iff equal volumes). The relative noise of `σ̂ⱼ²` is at least `2/(T − 1)` at any volume, so a blend
+   `Cumulants.covariance_resVar_mean`; `VarianceBlend.covariance_sigHat_mean`), and
+   `Var σ̂² = 2σ⁴/(T − 1) + Cκ₄` with `C ≥ 1/W` (Cauchy–Schwarz, `VarianceBlend.coefC_ge`; equality for
+   equal volumes, `VcKappa.coefC_const`; the converse is not formalized). The relative noise of `σ̂ⱼ²` is at least `2/(T − 1)` at any volume, so a blend
    of `σ̂ⱼ²` alone is capped by the years (Finding 51), whatever the exposure. That is the root issue.
    (ii) If cohorts differ only in claim rate (common severity), `ζⱼ < Zⱼ` for every cohort, any volumes and
    `T`. Both rise with the expected claim count, so they rank the cohorts the same way. The variance needs
-   `r₄/r₂ = m₄m₁²/m₂³ ≥ 1` times as many claims (Lyapunov). (iii) The remedy is to blend the parameter pair
+   `r₄/r₂ = m₄m₁²/m₂³ ≥ 1` times as many claims (Lyapunov). Lean: `VarianceBlend.zeta_lt_bestZ`, with Lyapunov
+   `m₂³ ≤ m₁²m₄` proved for any severity `Y ≥ 0` in `L⁴` (`zeta_lt_bestZ_of_severity`,
+   `MeasureTheory.integral_sq_pow_three_le_of_nonneg`, two Cauchy–Schwarz steps rather than Hölder). (iii) The remedy is to blend the parameter pair
    `(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)` by multidimensional credibility (`CoreVector`), with noise from (i). This is
-   never worse than the scalar `ζⱼ` blend. If `Λ` is rank one (the world of (ii)), `σ̃ⱼ² − σ̄²` is
-   `(m₂/m₁)(μ̃ⱼ − μ̄)`: the variance follows the mean's credibility, and loss-free cohorts get `σ̃ⱼ² > 0` by
-   the same formula. As `Wⱼ → ∞`, the variance's MSE tends to `β²(1 − ρ²)W∞/(β²(1 − ρ²) + W∞)`
-   (`ρ = corr(μⱼ, σⱼ²)`, `W∞ = A(σ̄⁴ + β²)`). Exponential severity, CV of rates 0.3, `T = 3`, MSE/β²
+   never worse than the scalar `ζⱼ` blend (an instance of `VecBlendMoments.bestZ_optimal_dotProduct`; not
+   stated separately). If `Λ` is rank one (the world of (ii)), the blend's move `σ̃ⱼ² − σ̂²` is
+   `(m₂/m₁)(μ̃ⱼ − μ̂)` (`VarianceBlend.bestZ_mulVec_rankOne`): the variance follows the mean's credibility.
+   (That loss-free cohorts then get `σ̃ⱼ² > 0` also needs the collective in proportion; not formalized.) With
+   a known collective, as `Wⱼ → ∞` the variance's MSE tends to `β²(1 − ρ²)W∞/(β²(1 − ρ²) + W∞)`
+   (`ρ = corr(μⱼ, σⱼ²)`, `W∞ = A(σ̄⁴ + β²)`; `VarianceBlend.tendsto_mse_var`, `tendsto_mse_var_volume`). Exponential severity, CV of rates 0.3, `T = 3`, MSE/β²
    scalar vs joint: 0.93 vs 0.18 at 100 expected claims; the scalar `ζ` never exceeds 0.076 there.
    Checked by Monte Carlo (1.5M draws, unequal volumes): `Cov` 6.01 vs 6.00, `Var σ̂²` 152–153 vs 152.6.
    The new structural parameter `γ = Cov(μⱼ, σⱼ²)` comes from a third-moment equation, linear in `(γ, κ̄₃)`.

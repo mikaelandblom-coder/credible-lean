@@ -2,7 +2,7 @@
 
 Derivation notes (2026-12-03, docs chat, Default environment: on paper, not yet in Lean). PLAN "Parked",
 the 2026-11-29 entry; S85–S92; `VcW`, `VcKappa`, `Cumulants.covariance_resVar_mean`; literature §10an.
-Finding 68 states the results; the Lean targets are in §7.
+Finding 68 states the results; the Lean targets of §7 are proved in `Credibility/VarianceBlend.lean`.
 
 ## 0. The root issue in one paragraph
 
@@ -110,8 +110,10 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
 
 ## 7. Next targets
 
-* **Lean** (lean environment): (a) `Cov(X̄, σ̂²) = κ₃/W`, a corollary of `covariance_resVar_mean`; (b)
-  `coefC w ≥ 1/Σw` (Cauchy–Schwarz); (c) Claim A as algebra, given `m₂³ ≤ m₁²m₄`, plus Lyapunov from
-  Mathlib's Hölder; (d) B2 (rank-one `Λ` gives proportional coordinates) and B3 as `CoreVector` corollaries.
+* **Lean: done** (2026-12-03, `Credibility/VarianceBlend.lean`): (a) `covariance_sigHat_mean`; (b) `coefC_ge`;
+  (c) `zeta_lt_bestZ`, `zeta_lt_bestZ_of_severity` with Lyapunov
+  (`MeasureTheory.integral_sq_pow_three_le_of_nonneg`, two Cauchy–Schwarz steps, no real powers); (d) B2
+  `bestZ_mulVec_rankOne`, B3 `tendsto_mse_var`, `tendsto_mse_var_volume` (known collective). Not formalized:
+  the converse of `C = 1/W` (equality only for equal volumes), B1 as its own statement, B3 with a GLS collective.
 * **Study** (Sonnet): the joint blend in `vc-kappa-lib.js` (estimate `γ, κ̄₃`), on S89's worlds and workers'
   comp, against the κ form.

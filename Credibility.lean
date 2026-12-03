@@ -3,6 +3,7 @@ import Credibility.ForMathlib.Matrix.Hadamard
 import Credibility.ForMathlib.Probability.Covariance
 import Credibility.ForMathlib.Probability.Integrable
 import Credibility.ForMathlib.Probability.LinearForms
+import Credibility.ForMathlib.Probability.Lyapunov
 import Credibility.ForMathlib.BigOperators.Pairs
 import Credibility.ForMathlib.BigOperators.Chebyshev
 import Credibility.Data
@@ -68,6 +69,7 @@ import Credibility.ShockMoments
 import Credibility.Cumulants
 import Credibility.VcW
 import Credibility.VcKappa
+import Credibility.VarianceBlend
 import Credibility.FitStatistics
 import Credibility.FitCrossTerm
 import Credibility.BlupPrice
