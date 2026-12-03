@@ -169,20 +169,20 @@ may be missing, and the data may call for something not listed. A check that pas
 too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
 
 \begin{center}\small
-\begin{tabular}{>{\raggedright}p{4.3cm} >{\raggedright}p{7.6cm} >{\raggedright\arraybackslash}p{2.8cm}}
+\begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright}p{8.6cm} >{\raggedright\arraybackslash}p{2.5cm}}
   \toprule
-  \textbf{The 2023 assumption} & \textbf{Check on the card data} & \textbf{If it fails} \\
+  \textbf{The 2023 assumption} & \textbf{Check on the card data (a statistic)} & \textbf{If it fails} \\
   \midrule
-  All cohorts observed in all periods & Are cards launched or closed within the window? & E1 \\ \rowsep
-  Correlation between cohorts falls with volume & Does the covariance of two cards' monthly ratios shrink as their volumes grow? & E2 \\ \rowsep
+  All cohorts observed in all periods & Cards observed for fewer than all months, and their share of the volume & E1 \\ \rowsep
+  Correlation between cohorts falls with volume & Pair covariances of monthly ratios ($\hat C_{ij}$, Result \hb{res:shock_est}) against $1/\sqrt{\bar w_i\bar w_j}$: proportional is the 2023 model, flat is a shock & E2 \\ \rowsep
   The target is a cohort's level & The price is for next year's claims, so the target changes anyway & E3, the base of E4--E9 \\ \rowsep
-  One level per cohort and period & Is there a season, and are the volumes seasonal? & E4 \\ \rowsep
-  Periods are independent & Do cards' residuals correlate across months? How did the pandemic act? & E5; A4, A5 \\ \rowsep
-  One ratio per cohort & Do frequency and severity residuals covary or differ in spread? & E6 \\ \rowsep
-  The common movement is unobserved & Does a public index (passenger numbers) track it? & E7 \\ \rowsep
-  Parameters are known & How skewed are the claims, how many cards and months? Do a few large claims dominate? & E8; A7 \\ \rowsep
-  Cohort levels are unrelated & Are cards of one country alike beyond their own experience? & E9; A1 \\ \rowsep
-  A richer model can pay & The level share $M/(M + N)$ of a first fit: its level error against a year's noise (Result \hb{res:heldout}) & if small: per-card variances and stop (Finding 65) \\
+  One level per cohort and period & Volume-weighted mean ratio by calendar month; each card's share of its volume by month (if the shares differ, whole years do not remove the season) & E4 \\ \rowsep
+  Periods are independent & Cross-products of two cards' year-on-year differences at lags $h \ge 1$ (Result \hb{res:factor_est}), against a baseline with the months permuted; the pandemic months apart & E5; A4, A5 \\ \rowsep
+  One ratio per cohort & Correlation of a card's monthly frequency and severity residuals (claim-count weighted); the two components' $\hat z_j$ & E6 \\ \rowsep
+  The common movement is unobserved & Correlation of the portfolio's monthly residual with the index; the pair covariances again after removing the index & E7 \\ \rowsep
+  Parameters are known & Skewness of the residuals; share of paid amounts from the largest 1\% of claims; the number of cards and months & E8; A7 \\ \rowsep
+  Cohort levels are unrelated & $\hat\sigma_a^2$, the variance of a country level (Result \hb{res:est_groups}), against its standard error & E9; A1 \\ \rowsep
+  A richer model can pay & The level share $M/(M + N)$ of a first fit (Bühlmann--Straub with per-card variances): its level error against a year's noise (Result \hb{res:heldout}) & if small: stop there (Finding 65) \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -249,10 +249,10 @@ effects in E3; the target is the next 12 months.}
 {\item The unbiasedness conditions: one per calendar month.
  \item When the predictor that ignores the season equals the seasonal one, and its bias otherwise.
    Try one cohort, two years of two months, twice the volume in the first month.
- \item With known covariances, aggregating to annual totals never helps. What can change once the
-   season must be estimated?}
+ \item With known covariances, aggregating to annual totals never helps, and what it loses is
+   exact.}
 {Does a monthly fit with an estimated season beat annual totals once everything is estimated?}
-{Results \hb{res:blup}, \hb{res:season}}{medium}
+{Results \hb{res:blup}, \hb{res:season}, \hb{res:forecast}}{medium}
 
 \ext{E5. A persistent common factor}
 {A period shock is gone the next month. Travel demand persists over months and years, and in the
@@ -282,9 +282,9 @@ frequency weighted by volume and severity by claim counts.}
    $E[\hat f\hat s] - E[fs]$.
  \item Fitting the joint $K$: the spread of the cohort estimates, corrected for their noise within
    and between cohorts, is unbiased for the level covariance under any distribution (Results
-   \hb{res:vecSpread}, \hb{res:lineResid}). In simulation a joint fit pays when the years carry
-   common shocks and is nearly free otherwise. Is that so on the cards?}
-{Do frequency and severity residuals covary, and does a joint fit predict better?}
+   \hb{res:vecSpread}, \hb{res:lineResid}).}
+{Do frequency and severity residuals covary, and does a joint fit predict better? In simulation a
+joint fit pays when the years carry common shocks and is nearly free otherwise.}
 {Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread}}{medium}
 
 \ext{E7. A known demand index}
@@ -296,9 +296,10 @@ common mean and cohorts correlated as in E2.}
 {\item Hachemeister's credibility matrix as an instance of E6's $Z_j$, with correlated cohorts.
    Poon (2013, ch.~5) gives the best predictor when the collective line is known; here it is
    estimated.
- \item Equal sensitivities: when does the index act as a plain exposure adjustment?}
+ \item A known index with a common, multiplicative effect acts like a known season: divide by it
+   and weight the cells by index $\times$ volume (Result \hb{res:season}).}
 {Given the index, how much correlation between cards remains?}
-{Result \hb{res:vector}}{medium}
+{Results \hb{res:vector}, \hb{res:season}}{medium}
 
 \ext{E8. The price of estimation}
 {Formulas with known $K$ are the oracle. In practice $K$ is estimated from the same data, and claims
