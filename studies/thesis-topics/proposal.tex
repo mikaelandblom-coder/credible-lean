@@ -1,6 +1,7 @@
-% Master thesis proposal: extensions of the 2023 thesis, tested on card data (notes/card-data.md, Step 8).
-% Written for a student who knows neither the 2023 thesis nor the repository. Each extension says
-% what to derive and points to the handbook (formula and proof idea) to check against.
+% Master thesis proposal: model card data (notes/card-data.md, Step 8) with the extensions of the 2023 thesis.
+% Written for a student who knows neither the 2023 thesis nor the repository. Data first: the card data
+% decide which extensions apply; the student re-derives and verifies those results, then applies them.
+% Owner, 2026-12-03: most of the time on the data and on verifying existing results, not on new formulas.
 % Built by CI (xelatex) after the handbook, to /thesis-proposal.pdf. Handbook result numbers come
 % from handbook/handbook.aux (package xr), so build the handbook first:
 %   (cd handbook && latexmk -xelatex handbook.tex) && (cd studies/thesis-topics && latexmk -xelatex proposal.tex)
@@ -30,12 +31,12 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\bu}{\mathbf 1}
 
-% One extension: \ext{title}{idea}{model}{derive items}{data question}{check against}{size}
+% One extension: \ext{title}{idea}{model}{re-derive items}{data question}{check against}{size}
 \newcommand{\ext}[7]{%
   \subsection*{#1}
   \textit{Idea.} #2\par\smallskip
   \textit{A suggested model.} #3\par\smallskip
-  \textit{Derive.}
+  \textit{Re-derive} (if your model uses it).
   \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}#4\end{enumerate}
   \textit{Data question.} #5\par\smallskip
   {\small\textit{Check against:} Handbook #6 \quad\textperiodcentered\quad \textit{Size:} #7}\par}
@@ -50,7 +51,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt}
 
-\title{Correlated credibility: extensions, tested on card data\\[2pt]
+\title{Correlated credibility on card data: choosing, verifying and applying the extensions\\[2pt]
   {\large Master thesis proposal in actuarial mathematics}}
 \author{\vspace{-2em}}
 \input{version}
@@ -69,17 +70,24 @@ Bühlmann--Straub model assumes that cohorts are independent. A master thesis (A
 that assumption: cohorts may be correlated, as when one storm or one drop in demand hits them all.
 Since then the model has been extended in several directions.
 
-This thesis takes some of those extensions, derives their formulas, and tests them on real data.
-You derive the formulas yourself, then check them against the handbook (Section~\ref{sec:where}),
-which states each formula with a note on its use and what to watch out for. The paper explains the
-ideas behind the formulas, and each handbook result links to its machine-checked proof. Deriving is the best way to learn the subject,
-and it makes the thesis less dependent on mathematics generated with AI tools. The theory is
-general; the data are monthly claims of a travel insurance sold through payment cards
-(Section~\ref{sec:cards}), where each extension answers a concrete pricing question.
+The data are monthly claims of a travel insurance sold through payment cards
+(Section~\ref{sec:cards}). The thesis starts from them: inspect the data, find which of the 2023
+assumptions they break, and from that choose the extensions and modifications the card data need
+(Section~\ref{sec:assumptions}). Then re-derive the results those choices rest on, verify them, and
+apply them to price the cards. The repository behind this proposal already holds many results
+(the handbook, Section~\ref{sec:where}, states each with a note on its use and what to watch out
+for); the two steps it needs most are \emph{verification} and \emph{application}, and that is where
+most of the time should go. New formulas are not expected: a few open problems are listed in
+Section~\ref{sec:open} in case the data call for one.
 
-\textbf{Status.} This is a draft, shared early to discuss the ideas. The formulation itself is
-part of the work: review it, and propose changes where the models, the questions or the scope can
-be better. The repository behind it is still developing. When the thesis starts, its state will be
+Re-deriving matters because the repository's results were developed with extensive AI assistance
+and their proofs are written in the proof assistant Lean, which you are not expected to read. A
+thesis that derives, in its own notation, every result it uses is self-contained, and deriving is
+the best way to learn the subject.
+
+\textbf{Status.} This is a proposal, not a plan to follow: you may deviate from it and adjust it as
+the data and your interests suggest. The formulation itself is part of the work: review it, and
+propose changes where the models, the questions or the scope can be better. The repository behind it is still developing. When the thesis starts, its state will be
 frozen as a release, and the thesis will cite that release.
 
 \section{The starting point: credibility for correlated cohorts (2023)}
@@ -138,34 +146,59 @@ positive definite, and find estimators for the new parameters. \Handbook: the mo
 in Section~1, steps 1--5 in Results \hb{res:invVar}, \hb{res:gls}, \hb{res:z},
 \hb{res:estimation}.
 
-\section{Which assumptions the extensions relax}
+\section{The application: travel insurance on payment cards}\label{sec:cards}
+
+A travel insurance is sold through several card products. For each card product (a cohort) and
+month there are cards in force, claim counts and paid amounts. The task is to price each card for
+the next underwriting year. Classical credibility treats the cards as independent, but travel
+demand moves them all at once, with the pandemic as the extreme case. The business is seasonal,
+volumes differ widely between cards, cards start and stop within the window, and they come from
+several countries, each with its own tiers.
+
+\textit{Left to the student:} the number of factors, the treatment of the pandemic, reporting delay
+(simplest: use developed months only), and whether new cardholders behave differently.
+\textit{Data and publication:} aggregated or anonymized company data by agreement; the thesis text
+is public. The analysis must also run on simulated data (the app can produce it), so it can be
+reproduced without the company data.
+
+\section{What to check in the data}\label{sec:assumptions}
+
+Each 2023 assumption has a check on the card data and, if it fails, an extension or alternative
+(Sections~\ref{sec:extensions} and~\ref{sec:other}). The table is written without the data: rows
+may be missing, and the data may call for something not listed. A check that passes is a result
+too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
 
 \begin{center}\small
-\begin{tabular}{>{\raggedright}p{4.9cm} >{\raggedright}p{5.4cm} >{\raggedright\arraybackslash}p{4.4cm}}
+\begin{tabular}{>{\raggedright}p{4.3cm} >{\raggedright}p{7.6cm} >{\raggedright\arraybackslash}p{2.8cm}}
   \toprule
-  \textbf{The 2023 assumption} & \textbf{Why it can fail} & \textbf{Extension} \\
+  \textbf{The 2023 assumption} & \textbf{Check on the card data} & \textbf{If it fails} \\
   \midrule
-  All cohorts observed in all periods & Products start and stop & \textbf{E1 Entry and exit} \\ \rowsep
-  Correlation between cohorts falls with volume & A demand shock hits large and small cohorts alike & \textbf{E2 A shock that does not shrink} \\ \rowsep
-  The target is a cohort's level, the predictor a blend & One wants next year's total; better linear predictors exist & \textbf{E3 The best linear predictor} \\ \rowsep
-  One level per cohort and period & Monthly data have a season & \textbf{E4 Season} \\ \rowsep
-  Periods are independent & Demand persists over months and years & \textbf{E5 A persistent common factor} \\ \rowsep
-  One ratio per cohort & Frequency and severity behave differently & \textbf{E6 Frequency and severity} \\ \rowsep
-  The common movement is unobserved & A public index (e.g.\ passenger numbers) tracks it & \textbf{E7 A known demand index} \\ \rowsep
-  Parameters are known & They are estimated from the same, skewed data & \textbf{E8 The price of estimation} \\ \rowsep
-  Cohort levels are unrelated & Cards of one country are alike & \textbf{E9 Cards grouped by country} \\
+  All cohorts observed in all periods & Are cards launched or closed within the window? & E1 \\ \rowsep
+  Correlation between cohorts falls with volume & Does the covariance of two cards' monthly ratios shrink as their volumes grow? & E2 \\ \rowsep
+  The target is a cohort's level & The price is for next year's claims, so the target changes anyway & E3, the base of E4--E9 \\ \rowsep
+  One level per cohort and period & Is there a season, and are the volumes seasonal? & E4 \\ \rowsep
+  Periods are independent & Do cards' residuals correlate across months? How did the pandemic act? & E5; A4, A5 \\ \rowsep
+  One ratio per cohort & Do frequency and severity residuals covary or differ in spread? & E6 \\ \rowsep
+  The common movement is unobserved & Does a public index (passenger numbers) track it? & E7 \\ \rowsep
+  Parameters are known & How skewed are the claims, how many cards and months? Do a few large claims dominate? & E8; A7 \\ \rowsep
+  Cohort levels are unrelated & Are cards of one country alike beyond their own experience? & E9; A1 \\ \rowsep
+  A richer model can pay & The level share $M/(M + N)$ of a first fit: its level error against a year's noise (Result \hb{res:heldout}) & if small: per-card variances and stop (Finding 65) \\
   \bottomrule
 \end{tabular}
 \end{center}
 
-Each model below is a \emph{suggestion}: change it if the data or the literature call for
-something else. The scope is flexible and follows the ambition of the thesis. E3 is a natural
-first chapter for E4--E7 and E9; from there one can go deep on one or two extensions or cover more,
-and the review of Section~\ref{sec:review} can be a part of its own. Whatever the choice, it needs
-the method of Section~\ref{sec:method}. Section~\ref{sec:other} lists further approaches that do not
-fit the nine, to consider or to use as comparators.
+\textit{A trend before correlation:} card data have demand trends, and a trend common to the
+cohorts reads as correlation between them. On Hachemeister's public data the estimated correlation
+fell from 0.50 to 0.03 once the common trend was removed (study S85). Detrend (Result
+\hb{res:trend}) before estimating $\rho$ in E2 or E5. After removing a year effect estimated from
+the same cards, the pooled $\hat\rho$ is forced near $-1/(J - 1)$ whatever the structure
+(Finding 64): look for correlation by country or by lag, not in the pooled value.
 
-\section{The extensions}
+Each model below is a \emph{suggestion}: change it if the data or the literature call for
+something else. E3 is the common base of E4--E9. Whatever the choice, it needs the method of
+Section~\ref{sec:method}.
+
+\section{The extensions}\label{sec:extensions}
 
 \ext{E1. Cohorts that enter and leave}
 {In 2023 every cohort was observed in every period. In practice products are launched and closed,
@@ -287,8 +320,7 @@ true moments.}
  \item Is it safe to fit a correlation when there is none? To first order, in a balanced world,
    one pooled $\hat\rho$ adds $1/(JT - 1)$ of Bühlmann--Straub's own price (Finding 57); in the
    studies the fit with $\hat\rho$ is even slightly better than Bühlmann--Straub at $\rho = 0$, and
-   an earlier loss there came from the variance blend, not from $\hat\rho$. Second order and unequal
-   volumes are open.
+   an earlier loss there came from the variance blend, not from $\hat\rho$.
  \item Balancing the total premium costs exactly $E(T - \bar\mu)^2 - E(\bar r - \bar\mu)^2$: it pays
    iff the total you balance to estimates the portfolio level better than the fit does (Finding 46).}
 {How skewed and how heavy-tailed are the residuals? Is the booked total a better estimate of the
@@ -319,11 +351,6 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {Results \hb{res:phi}--\hb{res:est_groups}}{medium}
 
 \medskip
-\textit{A trend before correlation:} card data have demand trends, and a trend common to the
-cohorts reads as correlation between them. On Hachemeister's public data the estimated correlation
-fell from 0.50 to 0.03 once the common trend was removed (study S85). Detrend (Result
-\hb{res:trend}) before estimating $\rho$ in E2 or E5.
-
 \textit{Other directions in the handbook, not needed for the card data:} when to merge cohorts and how to choose them (Results \hb{res:merge},
 \hb{res:pool_intervals}, \hb{res:blend_intervals}), and balance (Results \hb{res:balance}--\hb{res:commonShift}).
 
@@ -372,8 +399,8 @@ in 56 of 72 simulated worlds, and won only with clusters at least $3\tau$ apart,
 candidate cuts the lowest held-out score is nearly always a split (study S96). Nor can a few
 held-out years tell two good fits apart (Finding 60, Section~\ref{sec:method}).}
 {How large is the curse for many cohorts and data-chosen cuts, and is there a correction, as the
-price of estimation corrects a fitted model's error? That correction is the open question; held-out
-choice is not the answer.}
+price of estimation corrects a fitted model's error? Held-out choice is not the answer, and a
+correction is open (Section~\ref{sec:open}).}
 {Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals},
 \hb{res:bsPrice}, \hb{res:heldout}; Findings 14, 41, 43, 60.}
 
@@ -447,13 +474,23 @@ state's year effect, and the fitted correlation predicts only 2.5 (study S113). 
 total of one country's cards, which share its demand shocks (E2, E5).}
 {Model the correlation for the variance of totals, not the rates: does a fitted structure (by
 distance for the crop data, a common factor for the cards) give totals' prediction intervals that
-cover held out, where independence under-covers? Why does the fitted correlation understate the
-realized 3? What does the estimation error of the correlation add to the total's variance (not yet
-derived)? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
+cover held out, where independence under-covers? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
 whatever the local structure (Finding 64): look by distance or by group.}
 {Handbook Results \hb{res:totalVar}, \hb{res:heldout}, \hb{res:shock}; Findings 64, 65, 67;
 Schnapp et al.\ (2000); Poon and Lu (2015); Miranda and Glauber (1997); Coble et al.\ (2010) for
 RMA's rule (repository, \texttt{studies/literature.md} §10ai).}
+
+\section{Open problems}\label{sec:open}
+
+Not expected, and not part of the core: take one only if the card data make it matter.
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
+    unequal covariances (Section~2; Findings 49, 50).
+  \item A correction for the winner's curse when cohorts are grouped from their own estimates (A3).
+  \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding 57).
+  \item The estimation error of a fitted correlation in the variance of a total, and why the
+    fitted correlation understated the crop totals' realized variance (A8, Finding 67).
+\end{itemize}
 
 \section{Results to review}\label{sec:review}
 
@@ -538,10 +575,10 @@ Before fitting a richer model at all, compute the level share $M/(M + N)$ from a
 level error against a year's noise): no fit can gain more than that share on held-out rates
 (Finding 65, Result \hb{res:heldout}).
 
-\section{Warm-up: four public data sets}\label{sec:warmup}
+\section{Warm-up: public data sets}\label{sec:warmup}
 
-Before the card data, fit the methods on four public data sets that the repository has already
-fitted, and check your code against its results. Each teaches one thing the card data will need.
+The repository has fitted four public data sets. Reproduce Hachemeister's first, to check your code
+against known numbers; the others are optional: take one if its lesson matters for the cards.
 The paper's section \emph{Four public data sets} says what was found and why; the scripts are in
 the repository (\texttt{studies/runs/}).
 \begin{itemize}\setlength{\itemsep}{1pt}
@@ -566,42 +603,18 @@ the repository (\texttt{studies/runs/}).
     useless for rates and the main term for totals.
 \end{itemize}
 
-\section{The application: travel insurance on payment cards}\label{sec:cards}
-
-A travel insurance is sold through several card products. For each card product (a cohort) and
-month there are cards in force, claim counts and paid amounts. The task is to price each card for
-the next underwriting year. Classical credibility treats the cards as independent, but travel
-demand moves them all at once, with the pandemic as the extreme case. The business is seasonal,
-volumes differ widely between cards, cards start and stop within the window, and they come from
-several countries, each with its own tiers. The pricing questions map to the extensions:
-\begin{itemize}\setlength{\itemsep}{1pt}
-  \item Does the correlation between cards shrink with volume, or is it a common shock? (E2, E5)
-  \item Does the common movement persist, do cards load on it equally, and does a public index
-    capture it? (E5, E7)
-  \item Monthly data with an estimated season, or annual totals? (E3, E4)
-  \item Frequency and severity combined, separate or joint? (E6)
-  \item How should new and closed cards enter the fit? (E1)
-  \item How much does a card borrow from the other cards of its country? (E9)
-  \item Do country and tier work better as covariates than as nested levels? Which cards can be
-    pooled? (A1, A3)
-  \item Do a few large claims call for blending by claim-size layer? (A7)
-\end{itemize}
-\textit{Left to the student:} the number of factors, the treatment of the pandemic, reporting delay
-(simplest: use developed months only), and whether new cardholders behave differently.
-\textit{Data and publication:} aggregated or anonymized company data by agreement; the thesis text
-is public. The analysis must also run on simulated data (the app can produce it), so it can be
-reproduced without the company data.
-
 \section{How to work}
 
 \begin{itemize}\setlength{\itemsep}{1pt}
-  \item \textbf{Derive first, then check.} Derive the listed results by hand, then compare with the
-    handbook, which gives the formula and a practical note; the paper explains why it holds, and
-    the proof is behind the handbook's Lean link. Where you disagree, find out who is right.
+  \item \textbf{Re-derive what you use, and only that.} Derive by hand every result your model and
+    conclusions rest on, in your own notation, so the thesis is self-contained; then compare with
+    the handbook, which gives the formula and a practical note (the paper explains why it holds).
+    Where you disagree, find out who is right. Results you do not use need no derivation.
   \item \textbf{Guidance, not authority.} The continuation was developed with extensive AI
     assistance. Its proofs are machine-checked, so a stated result follows from its definitions. A
     machine cannot check whether the definitions say what is intended, whether a model fits real
-    data, or whether a result is already known.
+    data, or whether a result is already known: that is what verifying means here (Sections
+    \ref{sec:review} and \ref{sec:method}).
   \item \textbf{No Lean needed.} Every handbook result links to its machine-checked proof in the
     proof assistant Lean. Reading it is optional.
   \item \textbf{Your own code} (R or Python) for estimation and back-testing. The app is for
@@ -635,18 +648,19 @@ reproduced without the company data.
 
 \section{Suggested phases}
 
+A suggestion, to adjust as the work goes. Most of the time should go to phases 3--5.
 \begin{enumerate}\setlength{\itemsep}{1pt}
   \item \textbf{Background.} Read the 2023 thesis (or the paper) and Bühlmann--Gisler ch.~4;
     rederive Section~2 above. Review this proposal.
-  \item \textbf{Choose} extensions and derive their results, checking against the handbook.
-  \item \textbf{Warm-up on public data} (Section~\ref{sec:warmup}): reproduce the repository's
-    results on Hachemeister's states, workers' compensation and the Wisconsin property fund.
-  \item \textbf{Data.} Descriptive analysis: volumes, season, correlations between cards by lag,
-    differences between countries, the pandemic.
-  \item \textbf{Simulation check.} Does the comparison of Section~\ref{sec:method} have the power to
-    separate your alternatives?
-  \item \textbf{Comparison on data} and recommendations for pricing card products, with a list of
-    statements checked, corrected or found already known.
+  \item \textbf{Code check} on Hachemeister's states (Section~\ref{sec:warmup}).
+  \item \textbf{The card data.} Descriptive analysis (volumes, season, correlations between cards
+    by lag, countries, the pandemic) and the checks of Section~\ref{sec:assumptions}; choose the
+    extensions and modifications the data need.
+  \item \textbf{Re-derive and verify} the results the choice rests on: by hand, against the
+    handbook, in simulation, and against the literature (Section~\ref{sec:review}).
+  \item \textbf{Application.} Check the power of the comparison in simulation, then compare the
+    chosen fits on the data (Section~\ref{sec:method}); recommendations for pricing card products,
+    with a list of statements checked, corrected or found already known.
 \end{enumerate}
 
 \textbf{Prerequisites.} Linear and mixed models (variance components), credibility theory, time
