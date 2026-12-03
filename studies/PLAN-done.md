@@ -779,3 +779,9 @@ what was built, studied and proved. Order as they stood in the plan.
   0 for the BLUP; `Core.commonShift_le_add_blendPrice`), Finding 67 (`Engine.totalNoise`: the total's noise on K̂
   against independence, `1 + ρ̂(n_eff − 1)`, exact for stable shares, an upper value otherwise). Fixed: the page's
   script had not parsed since 2026-11-30 (a `'` in a string); `app/page.test.js` now compiles the inline scripts.
+- [x] (2026-12-03) Finding 65 in Decide (`CrossFit.heldOut_gain_div_le`): the Regions held-out panel says why
+  "no evidence of a difference" is the usual answer, from the draw: `Engine.levelShare` (blend's level MSE `M` on
+  corrBS's `K̂`, noise price `N = Σⱼ σ̃ⱼ²/W` with the held-out year's volumes), averaged over the origins
+  (`Holdout.levelShareOf`), and the cap `(1 − 1/κ̂)·M/(M + N)` with Finding 19's `κ̂`. Default world with ρ = 0.5:
+  plug-in share 6.1% against the true 7.1%; 12.4% with 3 years, 5.6% with 12 (`holdout.test.js`). The other
+  yearly worlds (crossed, layers, lines) have no `levelShare` adapter yet.

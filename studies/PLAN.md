@@ -350,10 +350,6 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- **Finding 65 in Decide** (2026-12-01, `CrossFit.heldOut_gain_div_le`): the held-out panels say "no evidence
-  of a difference" is the usual answer; show why, from the draw: the level share `M/(M + N)` (blend's level MSE
-  on the fitted `K̂`; noise price `N = Σⱼ σ̂ⱼ²/W` under the loss weights `wⱼ/W`) and the cap `(1 − 1/κ)·M/(M + N)`
-  on what a richer fit can gain held out. (Finding 64 needs nothing: no app fit removes a shared year index.)
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

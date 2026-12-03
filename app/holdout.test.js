@@ -72,4 +72,28 @@ test('scores minus truth: the mean held-out difference matches the true differen
   assert.ok(Math.abs(obs - tru) < 4 * se, `held-out ${obs} against true ${tru} (SE ${se})`);
 });
 
+test('Finding 65: the level share M/(M + N) of a held-out score, its cap, and what it does with history', () => {
+  const world = E.makeWorld({ rho: 0.5 }), r = E.rng(65), { data } = E.draw(world, r);
+  const ls = E.levelShare(data), wn = E.nextVolumes(data), W = wn.reduce((a, x) => a + x, 0);
+  assert.ok(Math.abs(ls.N - E.fitVC(data).sigma2.reduce((a, x) => a + x, 0) / W) < 1e-12, 'N = Σ σ̃ⱼ²/W');
+  assert.ok(Math.abs(ls.share - ls.M / (ls.M + ls.N)) < 1e-12 && ls.share > 0 && ls.share < 1);
+  assert.ok(ls.cap >= 0 && ls.cap <= ls.share + 1e-15, 'cap = (1 − 1/κ)·share ≤ share');
+  // Plug-in against the truth (true K, τ², σⱼ²), mean over draws.
+  const K = E.trueK(world), t2 = world.truth.tau2, bw = E.bestBlendWeights(K, t2), wt = world.w.map((row) => row.reduce((a, x) => a + x, 0) / world.T), Wt = wt.reduce((a, x) => a + x, 0);
+  const Mt = bw.z.reduce((a, z, j) => a + wt[j] / Wt * E.blendMSE(K, t2, bw.b, bw.s2, j, z), 0), Nt = world.truth.sigmaj2.reduce((a, x) => a + x, 0) / Wt;
+  let m = 0; const R = 60;
+  for (let k = 0; k < R; k++) m += E.levelShare(E.draw(world, r).data).share / R;
+  const tru = Mt / (Mt + Nt);
+  assert.ok(m > 0.5 * tru && m < 2 * tru, `plug-in share ${m} against true ${tru}`);
+  // Shorter history: a larger share (the only place a richer fit can pay held out).
+  const sh = (T) => { const w = E.makeWorld({ rho: 0.5, T }), rr = E.rng(7); let x = 0; for (let k = 0; k < 30; k++) x += E.levelShare(E.draw(w, rr).data).share / 30; return x; };
+  const s3 = sh(3), s12 = sh(12);
+  assert.ok(s3 > 1.5 * s12, `share with T = 3 (${s3}) well above T = 12 (${s12})`);
+  // compare() carries it for regions only.
+  const c = H.compare(H.ADAPTERS.regions, data, 'blup', 'bs', { burn: 3 });
+  assert.ok(c.share && c.share.share > 0 && c.share.cap <= c.share.share + 1e-15);
+  assert.equal(H.levelShareOf(H.ADAPTERS.crossed, CR.draw(worlds.crossed, E.rng(1)).data, {}), null);
+  console.log(`  level share: plug-in ${(100 * m).toFixed(1)}% vs true ${(100 * tru).toFixed(1)}%; T = 3: ${(100 * s3).toFixed(1)}%, T = 12: ${(100 * s12).toFixed(1)}%; this draw's cap ${(100 * ls.cap).toFixed(2)}% (κ̂ ${ls.kappa.toFixed(2)})`);
+});
+
 console.log(`${n} tests passed`);

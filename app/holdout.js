@@ -19,7 +19,8 @@
  * A world plugs in through an adapter: years(data), truncate(data, t₀) (the years before t₀), observed(data,
  * t₀) → { x, w } (year t₀'s ratios and volumes; w = 0 where a cell has no data), fits (id → name),
  * predict(id, data, opts) → the fit's rates for the next year, and for the power study draw(world, r) →
- * { data, level(t₀) } (the true level per cell in year t₀).
+ * { data, level(t₀) } (the true level per cell in year t₀). Optional levelShare(data, t₀) → { share, cap, kappa }:
+ * the plug-in level share of year t₀'s score and the cap on any fit's held-out gain (Finding 65).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -47,6 +48,8 @@
     fits: () => Object.fromEntries(Object.entries(E.MODELS).filter(([, m]) => m.ready).map(([id, m]) => [id, m.short || m.name])),
     predict: (id, d, o) => E.fitWith(id, d, { balance: (o && o.balance) || false }).rates,
     draw: (world, r) => { const s = E.draw(world, r); return { data: s.data, level: () => s.levels }; },
+    // Finding 65: the level share M/(M + N) of the held-out score and the cap on any fit's gain (Engine.levelShare).
+    levelShare: (d, t0) => E.levelShare(regions.truncate(d, t0), regions.observed(d, t0).w),
   };
 
   const crossed = {
@@ -95,6 +98,17 @@
   }
 
   /**
+   * Finding 65: per origin the plug-in level share of the held-out score and the cap on any fit's gain, averaged
+   * over the origins (null for adapters without levelShare). κ̂ is the last origin's.
+   */
+  function levelShareOf(ad, data, opts) {
+    const o = Object.assign({ burn: 3 }, opts || {}), ts = origins(ad, ad.years(data), o.burn);
+    if (!ad.levelShare || !ts.length) return null;
+    const ls = ts.map((t0) => ad.levelShare(data, t0)), avg = (k) => sum(ls.map((x) => x[k])) / ls.length;
+    return { share: avg('share'), cap: avg('cap'), first: ls[0].share, last: ls[ls.length - 1].share, kappa: ls[ls.length - 1].kappa };
+  }
+
+  /**
    * One data set: per origin the two losses and their difference, the test on the differences, and the
    * verdict at level alpha: 'A' (A's loss lower), 'B', or 'none' ("no evidence of a difference", not a tie).
    */
@@ -108,7 +122,8 @@
     }
     const d = la.map((x, k) => x - lb[k]), test = d.length > 2 ? MO.dmTest(d, 1) : null;
     const verdict = !test || !(test.p < o.alpha) ? 'none' : test.mean < 0 ? 'A' : 'B';
-    return { origins: ts, la, lb, d, test, verdict, meanA: sum(la) / la.length, meanB: sum(lb) / lb.length };
+    const share = levelShareOf(ad, data, o);
+    return { origins: ts, la, lb, d, test, verdict, meanA: sum(la) / la.length, meanB: sum(lb) / lb.length, share };
   }
 
   /**
@@ -141,5 +156,5 @@
     return { n: m.n, A: m.A / m.n, B: m.B / m.n, none: m.none / m.n, trueDiff: mean, trueDiffSe: Math.sqrt(v / m.n), trueB: m.trueB / m.n };
   }
 
-  return { ADAPTERS, loss, origins, compare, power, mergePower };
+  return { ADAPTERS, loss, origins, compare, power, mergePower, levelShareOf };
 }));

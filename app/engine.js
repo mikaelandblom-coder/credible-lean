@@ -566,6 +566,21 @@
     return { rho: p.rho, dm, dp, ignore: dampedBound(dm, dp, 0), damped: theta == null ? null : dampedBound(dm, dp, theta) };
   }
 
+  /**
+   * Why held-out comparisons rarely decide (Finding 65; CrossFit.heldOut_gain_div_le, any distribution): a held-out
+   * year's mean score is the fit's level MSE M plus the year's noise price N = Σⱼ (wⱼ/W) σⱼ²/wⱼ = Σⱼ σⱼ²/W, the same
+   * for every fit. So a fit whose level MSE is at most κ times better gains held out at most (1 − 1/κ)·M/(M + N) of
+   * the other's score, and no fit gains more than the level share M/(M + N). Plug-in on corrBS's K̂: M = the blend's
+   * level MSE Σⱼ (wⱼ/W) MSEⱼ (eq. (26) on K̂), σ̃ⱼ² for σⱼ², κ̂ = Finding 19's bound for ignoring the correlation
+   * (correlationIndicator). `wNext`: the held-out year's volumes (default nextVolumes).
+   */
+  function levelShare(data, wNext) {
+    const f = fitVC(data), wn = wNext || nextVolumes(data), W = sum(wn), { s2 } = bestBlendWeights(f.K, f.tau2);
+    const M = sum(f.z.map((z, j) => wn[j] / W * blendMSE(f.K, f.tau2, f.b, s2, j, z)));
+    const N = sum(f.sigma2) / W, share = M / (M + N), kappa = correlationIndicator(data, null).ignore;
+    return { M, N, share, kappa, cap: Number.isFinite(kappa) ? (1 - 1 / kappa) * share : share };
+  }
+
   // ---------------------------------------------------------------- next year (G6)
 
   /** Next year's volumes: this year's mean wⱼ* / T, times a factor (default 1). */
@@ -2615,7 +2630,7 @@
     DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
-    eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
+    eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau,
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,

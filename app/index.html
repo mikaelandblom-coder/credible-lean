@@ -1974,6 +1974,12 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   // ---------- Decide: two fits compared on held-out years (app/holdout.js), one panel per yearly world.
   // The practitioner's question "which fit on my data?"; the score's fairness is CrossFit.integral_heldOutScore_sub.
   const HO = window.Holdout, hoPanels = {};
+  /** Finding 65: why "no evidence of a difference" is the usual answer, from the draw (CrossFit.heldOut_gain_div_le). */
+  function shareLine(sh) {
+    if (!sh) return '';
+    const k = sh.kappa < 1 + 1e-9 ? 'the data show no noise correlation that a richer fit could model (κ̂ = 1)' : Number.isFinite(sh.kappa) ? `modelling the noise correlation seen here (κ̂ = ${sh.kappa.toFixed(2)}, Finding 19’s bound for ignoring it) by at most ${pct(sh.cap, 1)}` : 'the correlation bound κ̂ is unbounded here, so only the share caps it';
+    return `<p class="sub" style="margin:6px 0 0"><b>Why so close?</b> On corrBS’s fitted K̂ the level error is ${pct(sh.share, 1)} of a held-out year’s score on average over the origins (${pct(sh.first, 1)} at the first, ${pct(sh.last, 1)} at the last); the rest is the year’s own noise, the same for every fit. So no fit can beat another held out by more than that share of its score, and ${k}. A share of a few percent is below what a handful of held-out years can resolve. It is large with short histories and small regions. <span class="badge proved">proved</span> ${lean('CrossFit.heldOut_gain_div_le')} (any distribution; here with fitted K̂ and κ̂).</p>`;
+  }
   function holdoutPanel(key, ctx) {
     const ad = HO.ADAPTERS[key], box = $('ho-' + key), fits = ad.fits(), ids = Object.keys(fits);
     const opt = (sel) => ids.map((id) => `<option value="${id}"${id === sel ? ' selected' : ''}>${esc(fits[id])}</option>`).join('');
@@ -2002,7 +2008,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         : `<b>${c.verdict === 'A' ? nm('a') : nm('b')} is better</b> (p = ${c.test.p.toFixed(3)})`;
       sel('out').innerHTML = `<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Held-out year</th><th>A: typical error</th><th>B: typical error</th></tr></thead><tbody>` +
         c.origins.map((t0, k) => `<tr><td>${t0 + 1}</td><td>${f(c.la[k])}</td><td>${f(c.lb[k])}</td></tr>`).join('') +
-        `<tr><td><b>Mean</b></td><td><b>${f(c.meanA)}</b></td><td><b>${f(c.meanB)}</b></td></tr></tbody></table></div><p class="sub" style="margin:6px 0 0">This draw: ${verdict}. The errors include the held-out year’s own noise, which no fit can remove, so they are much larger than the rate errors under Accuracy; only their difference counts.</p>`;
+        `<tr><td><b>Mean</b></td><td><b>${f(c.meanA)}</b></td><td><b>${f(c.meanB)}</b></td></tr></tbody></table></div><p class="sub" style="margin:6px 0 0">This draw: ${verdict}. The errors include the held-out year’s own noise, which no fit can remove, so they are much larger than the rate errors under Accuracy; only their difference counts.</p>${shareLine(c.share)}`;
     });
     sel('many').addEventListener('click', () => {
       const my = ++P.job, a = sel('a').value, b = sel('b').value, o = opts(), N = 100, CH = 5, parts = [];
@@ -2016,7 +2022,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         const sig = Math.abs(m.trueDiff) > 2 * m.trueDiffSe;
         sel('out').innerHTML = `<div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Test says (5% level)</th><th>Share of draws</th></tr></thead><tbody>
           <tr><td>A (${nm('a')}) is better</td><td>${pct(m.A, 0)}</td></tr><tr><td>B (${nm('b')}) is better</td><td>${pct(m.B, 0)}</td></tr><tr><td>No evidence of a difference</td><td>${pct(m.none, 0)}</td></tr></tbody></table></div>
-          <p class="sub" style="margin:6px 0 0">The truth, on the same origins (true levels in place of the observations): ${sig ? `<b>${better === 'A' ? nm('a') : nm('b')}</b> is better on average` : 'no clear difference'} (A’s mean squared error ${pct(Math.abs(m.trueDiff) / m.trueB, 0)} ${m.trueDiff < 0 ? 'below' : 'above'} B’s, ± ${pct(2 * m.trueDiffSe / m.trueB, 0)}). A test that rarely finds the truly better fit says: with this much history, don’t expect your data to decide; take the recommended fit. That is the rule, not bad luck: one held-out year can only tell two good fits apart when their errors are large next to the noise of the year’s portfolio mean. Wrong calls above 5% mean the test is over-confident here.</p>`;
+          <p class="sub" style="margin:6px 0 0">The truth, on the same origins (true levels in place of the observations): ${sig ? `<b>${better === 'A' ? nm('a') : nm('b')}</b> is better on average` : 'no clear difference'} (A’s mean squared error ${pct(Math.abs(m.trueDiff) / m.trueB, 0)} ${m.trueDiff < 0 ? 'below' : 'above'} B’s, ± ${pct(2 * m.trueDiffSe / m.trueB, 0)}). A test that rarely finds the truly better fit says: with this much history, don’t expect your data to decide; take the recommended fit. That is the rule, not bad luck: one held-out year can only tell two good fits apart when their errors are large next to the noise of the year’s portfolio mean. Wrong calls above 5% mean the test is over-confident here.</p>${shareLine(HO.levelShareOf(ad, ctx.data(), o))}`;
       };
       sel('out').innerHTML = `<p class="sub">Computing… 0 of ${N} draws</p>`;
       setTimeout(step, 0);
