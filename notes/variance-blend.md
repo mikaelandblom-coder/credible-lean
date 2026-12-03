@@ -83,8 +83,7 @@ collective). Consequences:
 `τ², σ̄²` as BS. `β², κ̄₄` as S89. New: `γ` from `E[(X̄ⱼ − μ̄)(σ̂ⱼ² − σ̄²)] = γ + κ̄₃/Wⱼ`, which is linear in
 `(γ, κ̄₃)` across cohorts, like S89's regression. It is a third-moment equation, so its noise is of sixth
 order, not eighth. `κ̄₃ ≥ 0` for positive claims. The joint blend leans on `σ̂ⱼ²` only through the share
-`1 − ρ²`, so S89's unstable `κ̄₄` matters less as `ρ` grows. Open: whether `γ̂` is stable on the app's
-worlds and on workers' comp (S91 suggests `ρ` is small there: the variance function explained little).
+`1 − ρ²`, so S89's unstable `κ̄₄` matters less as `ρ` grows. `γ̂` is not stable (S114): median 0.4–0.8 of `γ` in frequency worlds, spurious in S89's worlds (`τ²` small against the volume noise), and 12–246 across fit windows on workers' comp.
 
 **Trimming bounds (Gisler 1980).** Cap the claims at `M` (a policy limit or a chosen cut, Finding 66).
 Then, per unit of volume, `κ₃ ≤ Mσ²` and `κ₄ ≤ M²σ²` for the capped cell: `λE(Y∧M)⁴ ≤ M²λE(Y∧M)²`.
@@ -115,5 +114,7 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
   (`MeasureTheory.integral_sq_pow_three_le_of_nonneg`, two Cauchy–Schwarz steps, no real powers); (d) B2
   `bestZ_mulVec_rankOne`, B3 `tendsto_mse_var`, `tendsto_mse_var_volume` (known collective). Not formalized:
   the converse of `C = 1/W` (equality only for equal volumes), B1 as its own statement, B3 with a GLS collective.
-* **Study** (Sonnet): the joint blend in `vc-kappa-lib.js` (estimate `γ, κ̄₃`), on S89's worlds and workers'
-  comp, against the κ form.
+* **Study: done** (S114, `runs/vc-joint.js`): `jointFit` estimates `γ, κ̄₃` by the linear moment equation. Result: better
+  `σⱼ²` where variances follow means (MSE 63–98% of the κ form), no gain in rates, no gain on workers' comp
+  (`γ̂` unstable across fit windows), and the linear predictor leaves the positive cone (scalar fallback needed). Open:
+  a log or power-`p` form of the joint blend, and a consumer of `σ̃ⱼ²` other than corrBS (Finding 35's channel).

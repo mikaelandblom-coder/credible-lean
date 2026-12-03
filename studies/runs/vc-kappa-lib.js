@@ -65,6 +65,74 @@ function kappaFit(data, rel, opts) {   // opts.meanLevel: σ̄² held at the pla
   return { s2, zeta, beta2: b, kappa: kap, level: c, phi, st };
 }
 
+/**
+ * The joint blend of (μⱼ, σⱼ²) from (X̄ⱼ, σ̂ⱼ²) (notes/variance-blend.md §3–4; S114). Λ = [[τ², γ], [γ, β²]],
+ * noise Nⱼ = [[σ̄²/Wⱼ, κ̄₃/Wⱼ], [κ̄₃/Wⱼ, Aⱼ(σ̄⁴ + β²) + Cⱼκ̄₄]], θ̃ⱼ = θ̄ + Λ(Λ + Nⱼ)⁻¹(Sⱼ − θ̄).
+ * Estimation: σ̄², β², κ̄₄ as S89's κ abs; μ̄, τ² by the moment equation E(X̄ⱼ − μ̂)² = τ² + σ̄²/Wⱼ − 1/Σπ
+ * (π = 1/(τ² + σ̄²/Wⱼ), μ̂ = Σπ X̄/Σπ); (γ, κ̄₃) by the linear moment equation E[(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)] = γ + κ̄₃/Wⱼ,
+ * weighted by 1/Var of the product, iterated; κ̄₃ ≥ 0, |γ| ≤ τβ; the off-diagonal of Nⱼ is capped to keep it positive
+ * semidefinite (κ̄₄ truncated at 0 would otherwise break it). The linear predictor can leave the parameter space (σ̃ⱼ² ≤ 0, a
+ * low-mean class with γ̂ > 0): that class then gets the scalar κ-abs value (B1: the scalar blend is the joint blend with
+ * the X̄ coefficient 0); their count is `cut`.
+ * opts.oracle = { mu, tau2, sb, beta2, gamma, k3, k4 } replaces the estimates by known population values.
+ */
+function jointFit(data, opts) {
+  const o = (opts && opts.oracle) || null;
+  const kf = kappaFit(data, false), st = kf.st, J = st.length, { m, wt } = E.cohortMeans(data);
+  const sb = o ? o.sb : kf.level, b2 = o ? o.beta2 : kf.beta2, k4 = o ? o.k4 : kf.kappa;
+  const ok = st.map((s, j) => j).filter((j) => st[j].n > 1 && wt[j] > 0 && Number.isFinite(st[j].s2));
+  const nz = st.map((s) => s.A * (sb * sb + b2) + s.C * k4);            // Var σ̂ⱼ², averaged over the collective
+  let mu = o ? o.mu : sum(ok.map((j) => m[j])) / ok.length, tau2 = o ? o.tau2 : 0;
+  if (!o) {
+    for (let it = 0; it < 100; it++) {
+      const pi = ok.map((j) => 1 / (tau2 + sb / wt[j])), sp = sum(pi);
+      mu = sum(ok.map((j, i) => pi[i] * m[j])) / sp;
+      let a = 0, d = 0;
+      ok.forEach((j, i) => { a += pi[i] ** 2 * ((m[j] - mu) ** 2 - sb / wt[j] + 1 / sp); d += pi[i] ** 2; });
+      const nt = Math.max(0, a / d), done = Math.abs(nt - tau2) <= 1e-10 * (1 + nt);
+      tau2 = nt; if (done) break;
+    }
+  }
+  let gam = o ? o.gamma : 0, k3 = o ? o.k3 : 0;
+  const lim = Math.sqrt(tau2 * b2);
+  if (!o) {
+    const pr = ok.map((j) => (m[j] - mu) * (st[j].s2 - sb)), iw = ok.map((j) => 1 / wt[j]);
+    for (let it = 0; it < 50; it++) {
+      const w = ok.map((j, i) => 1 / Math.max((tau2 + sb / wt[j]) * (b2 + nz[j]) + (gam + k3 * iw[i]) ** 2, 1e-300));
+      let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
+      ok.forEach((j, i) => { s11 += w[i]; s12 += w[i] * iw[i]; s22 += w[i] * iw[i] ** 2; t1 += w[i] * pr[i]; t2 += w[i] * iw[i] * pr[i]; });
+      const det = s11 * s22 - s12 * s12;
+      let ng = (s22 * t1 - s12 * t2) / det, nk = (s11 * t2 - s12 * t1) / det;
+      if (!(det > 0)) { ng = t1 / s11; nk = 0; }
+      if (nk < 0) { nk = 0; ng = t1 / s11; }
+      if (Math.abs(ng) > lim) { ng = Math.sign(ng) * lim; nk = Math.max(0, (t2 - ng * s12) / s22); }
+      const done = Math.abs(ng - gam) <= 1e-10 * (1 + Math.abs(ng)) && Math.abs(nk - k3) <= 1e-10 * (1 + nk);
+      gam = ng; k3 = nk; if (done) break;
+    }
+  }
+  let cut = 0;
+  const s2 = [], muT = [];
+  for (let j = 0; j < J; j++) {
+    const W = wt[j], n11 = sb / W, n22 = nz[j];
+    const n12 = Math.sign(k3) * Math.min(Math.abs(k3) / W, 0.99 * Math.sqrt(n11 * n22));
+    let dm = m[j] - mu, ds = Number.isFinite(st[j].s2) && st[j].n > 1 ? st[j].s2 - sb : NaN, v = NaN, mt = NaN;
+    if (!(W > 0)) { s2.push(sb); muT.push(mu); continue; }
+    if (Number.isFinite(ds)) {              // 2×2: Λ(Λ + N)⁻¹ d
+      const a = tau2 + n11, b = gam + n12, c = b2 + n22, det = a * c - b * b;
+      if (det > 0) {
+        const i1 = (c * dm - b * ds) / det, i2 = (-b * dm + a * ds) / det;      // (Λ + N)⁻¹ d
+        mt = mu + tau2 * i1 + gam * i2; v = sb + gam * i1 + b2 * i2;
+      }
+    }
+    if (!Number.isFinite(v)) {              // no σ̂ⱼ² (one year) or a singular matrix: the mean alone
+      const a = tau2 + n11; mt = mu + (a > 0 ? tau2 / a : 0) * dm; v = sb + (a > 0 ? gam / a : 0) * dm;
+    }
+    if (!(v > 0)) { v = kf.s2[j]; cut++; }
+    s2.push(v); muT.push(mt);
+  }
+  return { s2, mu: muT, level: mu, tau2, gamma: gam, kappa3: k3, rho: lim > 0 ? gam / lim : 0, beta2: b2, kappa4: k4, sbar: sb, cut, kf };
+}
+
 // corrBS on given σ̃ⱼ² (ρ̂ by the pooled moment equation, τ̂² by the thesis estimator on Σ̂), as workerscomp-varW.js.
 function blendOn(data, s2, rho0) {
   const { m, wt } = E.cohortMeans(data), J = m.length, T = data.X[0].length, sd = s2.map(Math.sqrt);
@@ -93,4 +161,4 @@ const FITS = {
 };
 const names = Object.keys(FITS);
 
-module.exports = { classStats, kappaFit, blendOn, modelW, FITS };
+module.exports = { classStats, kappaFit, jointFit, blendOn, modelW, FITS };

@@ -1,0 +1,43 @@
+Workers' comp, all 7 years
+  μ̄ 1.63, τ² 0.771, σ̄² 75.4, β² 2.05e+5, κ̄₄ 0.00; γ 98.9, κ̄₃ 0.00, ρ̂ 0.25, σ̃² fallback to scalar in 17 classes
+  class payroll   mean |  σ̂ⱼ²  | σ̃² κ abs  joint
+    19     0.4M   0.00 |    0.0 |   19.2   19.0
+    68     1.3M   0.00 |    0.0 |   19.2   18.6
+    73     4.3M   1.13 |    1.2 |   20.2   19.5
+    20     5.5M   7.25 |   56.1 |   61.0   70.8
+    89     5.8M  11.03 |   80.2 |   79.0   96.3
+    26    57.2M   2.89 |   10.3 |   27.0   42.7
+    85    65.0M   1.55 |    8.1 |   25.3   24.7
+   104    65.1M   2.69 |   14.4 |   30.0   44.5
+   119 12895.0M   0.18 |    4.7 |   22.8   22.8
+   114 14378.5M   0.10 |    1.2 |   20.2   20.2
+   112 33998.5M   0.09 |    1.9 |   20.6   20.6
+  γ̂/κ̄₃ by fit years k = 2..6: 28.8/496  12.1/1003  15.0/807  245.8/0  149.7/0
+  held out (k = 2..6), payroll-weighted MSE relative to BS: all | small
+    BS         100.0 |  100.0
+    κ abs       96.3 |   98.2
+    joint       97.6 |  106.2
+    joint μ̃   101.6 |  100.4
+
+(a) S89's worlds (γ = 0), 300 draws: rate MSE against the true levels relative to BS; columns BS, κ abs, joint, joint μ̃, oracle joint, oracle μ̃, oracle BS (true μ̄, τ², σ̄²: the fair reference for oracle μ̃)
+  J=20 T=3 lomax σⱼ ×1                100.0 100.0 103.4 105.2  99.6  75.6  76.9 | vs κ abs per draw: joint median 100 P90 118, μ̃ median 101 | σ̃² MSE vs κ abs: joint 112, oracle 0 | ρ̂ med 0.00 [0.00, 1.00], κ̄₃=0 in 1%, τ̂²=0 in 13%, fallback 0.1 classes/draw
+  J=20 T=3 shrink σⱼ ×1               100.0 100.5 107.6 118.6 106.4  72.6  80.0 | vs κ abs per draw: joint median 101 P90 135, μ̃ median 107 | σ̃² MSE vs κ abs: joint 107, oracle 0 | ρ̂ med 0.61 [-0.02, 1.00], κ̄₃=0 in 1%, τ̂²=0 in 9%, fallback 0.2 classes/draw
+  J=20 T=3 lomax σⱼ ×0.5–2            100.0  96.0 103.3 113.6  97.9  73.2  75.0 | vs κ abs per draw: joint median 100 P90 146, μ̃ median 107 | σ̃² MSE vs κ abs: joint 101, oracle 58 | ρ̂ med 0.00 [-0.73, 1.00], κ̄₃=0 in 4%, τ̂²=0 in 23%, fallback 0.3 classes/draw
+  J=20 T=3 shrink σⱼ ×0.5–2           100.0  96.8 106.7 120.2  97.7  68.1  69.7 | vs κ abs per draw: joint median 101 P90 152, μ̃ median 112 | σ̃² MSE vs κ abs: joint 105, oracle 60 | ρ̂ med 0.66 [-0.61, 1.00], κ̄₃=0 in 3%, τ̂²=0 in 15%, fallback 0.4 classes/draw
+  J=20 T=5 lomax σⱼ ×1                100.0  98.2  99.7 103.0  99.7  81.1  83.6 | vs κ abs per draw: joint median 100 P90 109, μ̃ median 101 | σ̃² MSE vs κ abs: joint 111, oracle 0 | ρ̂ med 0.00 [-0.15, 1.00], κ̄₃=0 in 1%, τ̂²=0 in 8%, fallback 0.0 classes/draw
+  J=20 T=5 shrink σⱼ ×1               100.0 100.0 105.2 116.8 104.9  73.1  83.9 | vs κ abs per draw: joint median 100 P90 128, μ̃ median 110 | σ̃² MSE vs κ abs: joint 80, oracle 0 | ρ̂ med 0.52 [0.00, 1.00], κ̄₃=0 in 1%, τ̂²=0 in 5%, fallback 0.2 classes/draw
+  J=20 T=5 lomax σⱼ ×0.5–2            100.0  96.8 103.6 117.0  98.0  73.8  75.9 | vs κ abs per draw: joint median 101 P90 136, μ̃ median 108 | σ̃² MSE vs κ abs: joint 101, oracle 56 | ρ̂ med 0.26 [-0.54, 1.00], κ̄₃=0 in 8%, τ̂²=0 in 13%, fallback 0.2 classes/draw
+  J=20 T=5 shrink σⱼ ×0.5–2           100.0  94.7 102.1 119.4  97.4  76.1  80.3 | vs κ abs per draw: joint median 102 P90 143, μ̃ median 114 | σ̃² MSE vs κ abs: joint 92, oracle 41 | ρ̂ med 0.25 [-0.57, 1.00], κ̄₃=0 in 4%, τ̂²=0 in 12%, fallback 0.4 classes/draw
+  J=40 T=5 lomax σⱼ ×1                100.0 100.0 102.5 104.3  99.4  88.5  91.1 | vs κ abs per draw: joint median 100 P90 112, μ̃ median 100 | σ̃² MSE vs κ abs: joint 114, oracle 0 | ρ̂ med 0.00 [-0.14, 1.00], κ̄₃=0 in 0%, τ̂²=0 in 1%, fallback 0.1 classes/draw
+  J=40 T=5 shrink σⱼ ×1               100.0 101.1 107.9 113.9 104.0  79.0  90.2 | vs κ abs per draw: joint median 103 P90 131, μ̃ median 105 | σ̃² MSE vs κ abs: joint 107, oracle 0 | ρ̂ med 0.55 [-0.11, 1.00], κ̄₃=0 in 0%, τ̂²=0 in 1%, fallback 0.5 classes/draw
+  J=40 T=5 lomax σⱼ ×0.5–2            100.0  93.0 100.7 128.9  95.6  81.5  84.3 | vs κ abs per draw: joint median 102 P90 136, μ̃ median 120 | σ̃² MSE vs κ abs: joint 98, oracle 59 | ρ̂ med 0.20 [-0.53, 1.00], κ̄₃=0 in 0%, τ̂²=0 in 3%, fallback 1.0 classes/draw
+  J=40 T=5 shrink σⱼ ×0.5–2           100.0  96.6 108.8 141.1  99.2  78.8  84.1 | vs κ abs per draw: joint median 105 P90 151, μ̃ median 122 | σ̃² MSE vs κ abs: joint 94, oracle 44 | ρ̂ med 0.38 [-0.41, 1.00], κ̄₃=0 in 0%, τ̂²=0 in 3%, fallback 1.3 classes/draw
+
+(b) frequency worlds (σⱼ² ∝ μⱼ, ρ = 1; exploration), 300 draws, volume 200 middle, spread 2, λ̄ = 0.05 per unit volume
+  J=20 T=3 α=5 CV(λ)=0.5              100.0 100.4 105.5 104.3 106.1  90.7  92.9 | vs κ abs per draw: joint median 100 P90 117, μ̃ median 103 | σ̃² MSE vs κ abs: joint 98, oracle 22 | γ̂/γ 0.0 / 0.4 / 1.9, κ̄̂₃/κ̄₃ 0.0 / 0.2 / 1.2 | ρ̂ med 0.84 [0.00, 1.00], κ̄₃=0 in 6%, τ̂²=0 in 0%, fallback 0.2 classes/draw
+  J=20 T=5 α=5 CV(λ)=0.5              100.0  99.8 103.6 105.9 107.0  88.5  92.7 | vs κ abs per draw: joint median 101 P90 116, μ̃ median 102 | σ̃² MSE vs κ abs: joint 86, oracle 20 | γ̂/γ 0.0 / 0.7 / 1.9, κ̄̂₃/κ̄₃ 0.0 / 0.2 / 1.7 | ρ̂ med 0.99 [0.00, 1.00], κ̄₃=0 in 12%, τ̂²=0 in 0%, fallback 0.2 classes/draw
+  J=40 T=5 α=5 CV(λ)=0.5              100.0 101.5 108.5 108.2 109.5  92.1  96.4 | vs κ abs per draw: joint median 103 P90 118, μ̃ median 104 | σ̃² MSE vs κ abs: joint 76, oracle 20 | γ̂/γ 0.0 / 0.8 / 2.0, κ̄̂₃/κ̄₃ 0.0 / 0.3 / 2.4 | ρ̂ med 0.98 [0.00, 1.00], κ̄₃=0 in 6%, τ̂²=0 in 0%, fallback 0.4 classes/draw
+  J=40 T=5 α=8 CV(λ)=0.5              100.0 102.0 107.9 107.2 109.5  93.6  96.3 | vs κ abs per draw: joint median 102 P90 118, μ̃ median 103 | σ̃² MSE vs κ abs: joint 74, oracle 22 | γ̂/γ 0.0 / 0.7 / 1.8, κ̄̂₃/κ̄₃ 0.0 / 0.4 / 2.8 | ρ̂ med 0.99 [0.00, 1.00], κ̄₃=0 in 5%, τ̂²=0 in 0%, fallback 0.3 classes/draw
+  J=40 T=5 α=5 CV(λ)=1                100.0 115.0 130.0 110.0 140.5  89.2  94.6 | vs κ abs per draw: joint median 109 P90 136, μ̃ median 103 | σ̃² MSE vs κ abs: joint 68, oracle 17 | γ̂/γ 0.2 / 0.7 / 1.6, κ̄̂₃/κ̄₃ 0.0 / 0.1 / 3.6 | ρ̂ med 1.00 [0.57, 1.00], κ̄₃=0 in 31%, τ̂²=0 in 0%, fallback 1.6 classes/draw
+  J=40 T=5 α=8 CV(λ)=1                100.0 115.5 129.1 109.1 140.1  91.7  94.6 | vs κ abs per draw: joint median 107 P90 133, μ̃ median 101 | σ̃² MSE vs κ abs: joint 63, oracle 18 | γ̂/γ 0.2 / 0.7 / 1.6, κ̄̂₃/κ̄₃ 0.0 / 0.1 / 4.5 | ρ̂ med 1.00 [0.61, 1.00], κ̄₃=0 in 31%, τ̂²=0 in 0%, fallback 1.3 classes/draw
+  J=40 T=8 α=5 CV(λ)=0.5              100.0 102.3 108.1 110.6 110.1  90.7  95.5 | vs κ abs per draw: joint median 104 P90 115, μ̃ median 106 | σ̃² MSE vs κ abs: joint 71, oracle 18 | γ̂/γ 0.1 / 0.8 / 1.7, κ̄̂₃/κ̄₃ 0.0 / 0.3 / 2.1 | ρ̂ med 0.97 [0.36, 1.00], κ̄₃=0 in 10%, τ̂²=0 in 0%, fallback 0.3 classes/draw

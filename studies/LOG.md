@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S112, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S114, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S114 | `runs/vc-joint.js`, `runs/vc-kappa-lib.js` (`jointFit`) | Exploration → general target: the joint (μⱼ, σⱼ²) blend of notes/variance-blend.md §3–4, γ and κ̄₃ from the linear moment equation; on S89's worlds (γ = 0) and workers' comp it is no better than κ abs (rates 100–109 against 93–101; held out 97.6 against 96.3, small classes 106 against 98); in frequency worlds (σⱼ² ∝ μⱼ) it predicts σⱼ² better (MSE 63–98% of κ abs) but the rates are no better (104–130 against BS 100); γ̂ is 0.4–0.8 of γ, κ̄̂₃ 0.1–0.4; the form with known parameters helps the mean by 1–11 points |
 | S113 | `runs/rma-corn-totals.js` | Practice, crop totals over neighbours: next year's dollar error on a county and its same-state neighbours (median 6) has 3.0–3.1× the squared error of uncorrelated errors (4.8 with the state's year effect); the fitted distance correlation predicts 2.5; the BLUP's point prediction of the total gains nothing significant (96.8 ± 4.0); Finding 67 |
 | S112 | `runs/lgpif-cap.js` | Exploration → general target: the large-loss cap's cut by Finding 66's first-order condition on LGPIF claims; derivative identity exact (finite differences agree to 3–4 digits); the moments it needs (λ̂_L above 150k, λ̂_LE, λ̂ of the total) are negative, the rule jumps (raw) or picks 5k (λ_L⁺); held out all rules within 0.1 of pool on MSE, split cap 1–2 points better on deviance |
 | S111 | `runs/lgpif-volume.js` | Practice, LGPIF by coverage held out: per-coverage BS with amounts, v^α (fitted), a portfolio cap (Gisler, chosen by inner CV) or both; package total: all within ±0.4 of amounts (Finding 65's level share 0%, λ̂_BC = 0 from yearly totals); small covers: cap better in 81–96% of bootstrap draws (median −1.5 to −4.2 points), v^α not (PN +5.9); BC needs claim-level layers (S93, S97) |
@@ -1920,3 +1921,36 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* partly: the identity `Var(Σ) = (1 + r(n_eff − 1)) Σ Var` is proved for any variables (Finding 67); the 3× is
     this portfolio's number.
 
+- S114. *[numerical]* **The joint (μⱼ, σⱼ²) blend, estimated** (exploration → general target; owner 2026-12-03; notes/variance-blend.md
+    §3–4). `runs/vc-joint.js`, `jointFit` in `runs/vc-kappa-lib.js`, output `vc-joint.out.txt` (300 draws). The blend
+    θ̃ⱼ = θ̄ + Λ(Λ + Nⱼ)⁻¹(Sⱼ − θ̄) with Λ = [[τ², γ], [γ, β²]], Nⱼ = [[σ̄²/Wⱼ, κ̄₃/Wⱼ], [κ̄₃/Wⱼ, Aⱼ(σ̄⁴ + β²) + Cⱼκ̄₄]].
+    σ̄², β², κ̄₄ as S89's κ abs; μ̄, τ² by E(X̄ⱼ − μ̂)² = τ² + σ̄²/Wⱼ − 1/Σπ; (γ, κ̄₃) by the linear moment equation
+    E[(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)] = γ + κ̄₃/Wⱼ, weighted by the inverse variance of the product, iterated, κ̄₃ ≥ 0, |γ| ≤ τ̂β̂. σ̃ⱼ²
+    goes into corrBS as in S89. **Needed repair:** the linear predictor can be ≤ 0 (a low-mean class when γ̂ > 0, or
+    through the κ̄₃ cross term); with σ̃ⱼ² cut at ≈ 0 corrBS blows up (one draw 24× κ abs; the mean over 100 draws 28× BS in one world).
+    Such a class now gets the scalar κ-abs value (B1: the scalar blend is the joint blend with the X̄ coefficient 0):
+    0.0–1.6 classes per draw. *Rate MSE against the true levels, BS = 100* (columns: κ abs, joint σ̃², joint μ̃):
+    **(a) S89's worlds** (γ = 0), 12 worlds: κ abs 93–101, joint 100–109 (per-draw median 100–105 against κ abs, P90
+    109–152), joint μ̃ 103–141. **(b) frequency worlds** (λⱼ gamma, common Lomax severity, σⱼ² ∝ μⱼ, ρ = 1; built in
+    the script, not in the engine), 7 worlds: κ abs 100–115, joint 104–130, joint μ̃ 104–110. The σⱼ² themselves
+    improve: MSE of σ̃ⱼ² against σⱼ² is 98–63% of κ abs (more with larger CV(λ), more years: 98% at J = 20, T = 3,
+    71% at J = 40, T = 8); with the true parameters 17–24%. γ̂/γ (10/50/90%) ≈ 0.0/0.7/1.9, κ̄̂₃/κ̄₃ ≈ 0.0/0.2/2.4:
+    biased low and noisy; κ̄̂₃ = 0 in 5–31%. In (a) γ̂ is spurious (ρ̂ median 0.2–0.66, clipped at ±1 in many
+    draws) because τ² is small against the volume noise (τ̂² = 0 in up to 23%). **Oracle for the mean** (true μ̄, τ²,
+    σ̄², β², γ, κ̄₃, κ̄₄) against BS with the same true μ̄, τ², σ̄²: μ̃ gains 1–11 points in (a) (68–89 against 70–91) and
+    2–5 in (b) (89–94 against 93–96), which is the κ̄₃ link (a low X̄ makes a low σ̂²
+    expected) acting as a control variate; estimated, μ̃ loses it (104–141). The oracle σ̃² is not an oracle for the
+    rates: with it corrBS is 98–141 (b), because σⱼ² ∝ μⱼ makes the weights depend on the level they predict
+    (Finding 35's channel). **Workers' comp** (all 7 years): μ̄ 1.63, τ̂² 0.77, β̂² 2.0e5, κ̄̂₄ 0, γ̂ 99, κ̄̂₃ 0,
+    ρ̂ 0.25; 17 of 121 classes (the large low-mean ones) fall back to the scalar value. γ̂ and κ̄̂₃ by fit window (k = 2..6):
+    γ̂ 29, 12, 15, 246, 150, κ̄̂₃ 496, 1003, 807, 0, 0: not stable. Held out (k = 2..6, BS = 100; all | small): κ abs
+    96.3 | 98.2, joint 97.6 | 106.2, joint μ̃ 101.6 | 100.4.
+    **Consequence.** The joint blend's variance predictions are better where variances follow means, as B2/B3 say,
+    but the rates gain nothing from them, and with estimated γ, κ̄₃ it is no safer than the scalar κ form. Three
+    obstacles: (1) γ is a covariance of two small things (τ² against volume noise) and its moment estimate is
+    noisier than τ̂β̂ allows; (2) the linear form leaves the positive cone where σⱼ² is convex in μⱼ (workers' comp,
+    S91: p̂ = 1.75), so a repair is needed, and a form on the log scale or with the power p is the natural next one
+    (parked: it imposes ρ = 1 in another guise); (3) corrBS is the wrong consumer of a σ̃ⱼ² that depends on the level
+    (the plug-in bias of Finding 35). What holds: B1 is untested in its own right (the fallback is the scalar value);
+    the oracle gain for the mean (1–11 points) is a statement about known parameters only.
+  *General:* proved: none new (B1–B3 are in `VarianceBlend.lean`); the simulations check the form, not the estimate.
