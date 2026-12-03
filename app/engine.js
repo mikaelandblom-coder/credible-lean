@@ -1662,12 +1662,57 @@
   }
 
   /**
+   * The plug-in BLUP on corrBS's K̂ as three means (Handbook res:blup_equicorr; Core.blupWeight_equicorr,
+   * Model.blupWeight_of_stable): with sⱼ = σ̃ⱼ/√wⱼ* (the noise sd of μ̂ⱼ), dⱼ = τ̂² + (1 − ρ̂)sⱼ²,
+   * S = Σ sᵢ/dᵢ, Q = Σ sᵢ²/dᵢ, region j's rate is zⱼμ̂ⱼ + yⱼμ̂ˢ + (1 − zⱼ − yⱼ)μ̂_GLS with zⱼ = τ̂²/dⱼ,
+   * yⱼ = −zⱼρ̂sⱼS/(1 + ρ̂Q), μ̂ˢ = Σ (sᵢ/dᵢ)μ̂ᵢ/S and the GLS weights of diag(d) + ρ̂ssᵀ by Sherman–Morrison:
+   * no matrix inverse. corrBS's K̂ is exactly that matrix when every region's volume share is stable over
+   * the years (wⱼₜ = vⱼuₜ, then Sᵢⱼ = √(wᵢ*wⱼ*)); otherwise it is the stable-share approximation with
+   * K̂'s diagonal, and `gap` / `rateGap` are its distance from the exact blupWeight(K̂, τ̂², j).
+   * `drift` = maxⱼₜ |wⱼₜ/wⱼ* − w·ₜ/w**|, 0 iff the shares are stable. `bsZ`: Bühlmann–Straub's z (fitBS).
+   */
+  function blupThreeMeans(data, opts) {
+    const f = fitVC(data, opts), m = f.means, J = m.length, wt = data.w.map(sum), wall = sum(wt), T = data.w[0].length;
+    const r = f.rho, t2 = f.tau2, s = f.sigma2.map((x, i) => Math.sqrt(x / wt[i])), d = s.map((x) => t2 + (1 - r) * x * x);
+    const S = sum(s.map((x, i) => x / d[i])), Q = sum(s.map((x, i) => x * x / d[i])), g = r * S / (1 + r * Q);
+    const ws = s.map((x, i) => x / d[i] / S);
+    const u = d.map((di, i) => 1 / di - g * s[i] / di), b = u.map((x) => x / sum(u));
+    const z = d.map((di) => t2 / di), y = z.map((zj, j) => -zj * s[j] * g);
+    const rest = z.map((zj, j) => 1 - zj - y[j]);
+    const weights = z.map((zj, j) => ws.map((x, i) => (i === j ? zj : 0) + y[j] * x + rest[j] * b[i]));
+    const exact = m.map((_, j) => blupWeight(f.K, t2, j));
+    const gap = weights.map((w, j) => Math.max(...w.map((x, i) => Math.abs(x - exact[j][i]))));
+    const dot = (w) => sum(w.map((x, i) => x * m[i]));
+    const rates = weights.map(dot), rateGap = rates.map((x, j) => x - dot(exact[j]));
+    const ut = Array.from({ length: T }, (_, t) => sum(data.w.map((row) => row[t])) / wall);
+    const drift = Math.max(...data.w.map((row, j) => Math.max(...row.map((x, t) => Math.abs(x / wt[j] - ut[t])))));
+    return { z, y, rest, s, d, ws, b, weights, exact, gap, rateGap, rates, drift, rho: r, tau2: t2, means: m, mus: dot(ws), muGls: dot(b), bsZ: fitBS(data).z, vcZ: f.z };
+  }
+
+  /**
+   * The noise of the portfolio's total over regions on corrBS's K̂ (Finding 67; Handbook res:totalVar,
+   * ProbabilityTheory.variance_sum_ge_of_correlation_ge, Model.Noise.variance_noiseTotal): Xⱼ = wⱼ*(μ̂ⱼ − μⱼ),
+   * `full` = Σᵢₖ wᵢ*wₖ*Σ̂ᵢₖ with Σ̂ = K̂ − τ̂²I, `indep` = Σⱼ wⱼ*²Σ̂ⱼⱼ, `ratio` = full/indep and the equal-correlation
+   * value `equi` = 1 + ρ̂(n_eff − 1), n_eff = (Σ sd)²/Σ Var. The pair correlations of K̂ are ρ̂Sᵢₖ/√(wᵢ*wₖ*) ≤ ρ̂
+   * (Cauchy–Schwarz), so ratio ≤ equi, with equality for stable volume shares.
+   */
+  function totalNoise(data, opts) {
+    const f = fitVC(data, opts), wt = data.w.map(sum), J = wt.length;
+    const N = f.K.map((row, i) => row.map((x, k) => (i === k ? x - f.tau2 : x)));
+    let full = 0;
+    for (let i = 0; i < J; i++) for (let k = 0; k < J; k++) full += wt[i] * wt[k] * N[i][k];
+    const v = wt.map((x, j) => x * x * N[j][j]), indep = sum(v), nEff = sum(v.map(Math.sqrt)) ** 2 / indep;
+    return { full, indep, ratio: full / indep, nEff, rho: f.rho, equi: 1 + f.rho * (nEff - 1) };
+  }
+
+  /**
    * Balance a fit on exposures (the page's "Balance the total premium" switch, Finding 35): every
    * rate + D with D = Σᵢ wᵢ*(μ̂ᵢ − rateᵢ)/w**, so Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw and the
    * portfolio level is unbiased in every world (Core.Estimates.integral_portfolio_sub_of_balanced).
    * For rates linear in μ̂ (weightsOf) the shifted weights d̂ⱼ' = d̂ⱼ + (w − Σₖ wₖ* d̂⁽ᵏ⁾)/w** still sum
    * to 1, so the plug-in MSE stays exact on K̂. The common shift is the best balanced correction when
-   * cov(rateⱼ − μⱼ, D) is the same for every region (Core.commonShift_optimal).
+   * cov(rateⱼ − μⱼ, D) is the same for every region (Core.commonShift_optimal); otherwise it loses at most
+   * the fit's price against the BLUP (Core.commonShift_le_add_blendPrice, Finding 16): `shiftBound`, on K̂.
    */
   /**
    * The cross-fitted portfolio level (Finding 35, S63): for each year s, the pooled BLUP's weights from
@@ -1728,7 +1773,20 @@
     out.notes = (f.notes || []).filter(off);
     if (cf) out.weightsApprox = true;
     const st = cf ? BALANCE_CF_STEP : BALANCE_STEP, fb = opts && opts.target === 'crossFit' && !cf ? 'cross-fitted level not available (T < 3): exposure balance instead; ' : '';
-    out.steps = (f.steps || []).concat([Object.assign({}, st, { values: [D], note: `D = ${D >= 0 ? '+' : '−'}${(100 * Math.abs(D)).toFixed(2)}% of the tariff; ` + fb + st.note })]);
+    // Finding 16 bound (Core.commonShift_le_add_blendPrice): on K̂ (L = τ̂²I) the exposure shift loses against the
+    // best balanced correction at most Σⱼ wⱼ*(dⱼ − d*ⱼ)ᵀK̂(dⱼ − d*ⱼ), the fit's price against the BLUP; 0 for the BLUP.
+    let fb16 = '';
+    if (!cf && W && f.K && !f.L && f.tau2 > 0) {
+      let price = 0, mse = 0;
+      W.forEach((dj, j) => {
+        const e = blupWeight(f.K, f.tau2, j).map((x, i) => dj[i] - x);
+        price += wt[j] * sum(e.map((x, i) => x * sum(f.K[i].map((k, l) => k * e[l]))));
+        mse += wt[j] * linMse(f.K, f.tau2, j, dj);
+      });
+      out.shiftBound = price / mse;
+      fb16 = `on K̂ this shift is at most ${(100 * out.shiftBound).toFixed(1)}% of the fit's MSE behind the best balanced correction (the fit's price against the BLUP; Core.commonShift_le_add_blendPrice, Finding 16); `;
+    }
+    out.steps = (f.steps || []).concat([Object.assign({}, st, { values: [D], note: `D = ${D >= 0 ? '+' : '−'}${(100 * Math.abs(D)).toFixed(2)}% of the tariff; ` + fb + fb16 + st.note })]);
     return out;
   }
 
@@ -1981,7 +2039,7 @@
       ? { name: 'σ̃ⱼ²', formula: F.vcPooled, badge: 'not proved yet', gap: 'G1', note: 'one noise variance: no region gets less weight for its own high σ̂ⱼ²' } : s)),
   };
   /** The balance step the switch appends (any model not already balanced). */
-  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world; with skewed claims the unbalanced rates are too low on average. The best balanced correction by a common term when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal); under strong correlation it costs accuracy' };
+  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world; with skewed claims the unbalanced rates are too low on average. The best balanced correction when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal), as for the BLUP or independent regions; otherwise it loses at most the fit’s price against the BLUP (Core.commonShift_le_add_blendPrice, Finding 16): in 2000 random worlds never more than 2.2%' };
 
   const BALANCE_AUTO_STEP = { name: 'balance (auto)', formula: F.balanceAuto, badge: 'proved', lean: 'Credibility.balance_cost_cellLin', note: 'a common shift trades the fit\'s portfolio level for the target\'s: it changes the exposure-weighted MSE by exactly E(T − μ̄)² − E(r̄ − μ̄)², any distribution (BalanceCost.integral_sum_sq_shift); for fixed weights in closed form on the yearly cells, any volumes (balance_cost_cellLin), applied on the fitted K̂ (plug-in, first order, the bias of the raw fit not counted). With unequal noise variances the cross-fitted level is usually the worse estimate' };
 
@@ -2557,7 +2615,7 @@
     DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
-    eigSym, blendWeight, blupWeight, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
+    eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau,
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,

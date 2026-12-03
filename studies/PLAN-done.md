@@ -770,3 +770,12 @@ what was built, studied and proved. Order as they stood in the plan.
   moments (Finding 63; `Layers.breakEven`, `breakEvenMoments` in `app/layers.js`, tests in `layers.test.js`), with
   the truth's `J*` beside it. Default world: true `J* = 43`, fitted `J*` median 27 (IQR 18–40) over 200 draws, while
   the fitted matrix blend already beats split by 6% at `J = 30` (the rule is conservative).
+- [x] (2026-12-03) The fitted BLUP as three means (Handbook `res:blup_equicorr`, `Core.blupWeight_equicorr`,
+  `Model.blupWeight_of_stable`): `Engine.blupThreeMeans` from corrBS's ρ̂, σ̃ⱼ, wⱼ* (Sherman–Morrison, no inverse);
+  under "Is correlation worth modelling?" a table per region of BS's z, own `zⱼ`, `yⱼ` on the noise-weighted mean,
+  the rest on the GLS mean, and the gap to `blupWeight(K̂)`. Tests (`app/equicorr.test.js`): equal to `blupWeight`
+  to 1e-9 for stable shares; with drifting shares (volNoise 0.05 / 0.2 / 0.5) the max rate gap is 4e-4 / 5e-3 /
+  2.6e-2. Catch-up: Finding 16 (the balance step shows the shift's bound on K̂, the fit's price against the BLUP,
+  0 for the BLUP; `Core.commonShift_le_add_blendPrice`), Finding 67 (`Engine.totalNoise`: the total's noise on K̂
+  against independence, `1 + ρ̂(n_eff − 1)`, exact for stable shares, an upper value otherwise). Fixed: the page's
+  script had not parsed since 2026-11-30 (a `'` in a string); `app/page.test.js` now compiles the inline scripts.
