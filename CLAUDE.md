@@ -36,8 +36,9 @@ tactics.
 - At a natural break (a file done, a finding logged, context getting long), say
   so and end with a short, ready-to-paste prompt for the next chat: the file or
   `sorry`s to tackle and any state the next chat can't get from the repo (open
-  questions, dead ends tried). After the prompt, ask "Do you want to continue
-  here?" so the owner can reply "Yes" to go on in the same chat.
+  questions, dead ends tried). After a commit, recommend a new chat (cheaper:
+  every turn re-sends the whole chat); ask "Do you want to continue here?" only
+  when the next step needs this chat's context.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results
   useful to a pricing actuary with real portfolio data, under assumptions such
   data typically meet. Exploring is welcome when it is labelled as such. So
@@ -48,12 +49,31 @@ tactics.
     histories, skewed claims) or a corner of parameter space?
   - **Does it generalize?** A statement for every world, or a ranking in the
     worlds a study visits?
+  - **Model:** Opus or Sonnet, with a few words why (see "Usage").
 - Edge cases get logged, not chased: a result that matters only under an
   obscure assumption gets its line in `FINDINGS.md` (or "Parked" in
   `studies/PLAN.md`) with its counterexample, and the thread moves on.
 - Depth check: after about three chats on one thread (e.g. S65 → S66 → S67),
   the prompt says what the thread has gained for practice and asks:
   "Continue, or park it and return to <the main thread>?"
+
+## Usage (owner, 2026-12-03)
+The weekly limit is the constraint; spend Opus where it pays.
+- **Opus**: new non-trivial Lean proofs, a `sorry` that resisted, new math or
+  derivations, hunting counterexamples, designing a refactor.
+- **Sonnet**: everything else: docs and catch-ups, app/JS, studies, literature
+  notes, routine Lean (corollaries, `simpa using`, statement plumbing,
+  blueprint bookkeeping), refactors following an agreed plan.
+- On Sonnet, when the task turns out to need Opus (a proof stuck after about
+  three real attempts, a statement whose truth is unclear, a new derivation),
+  stop and say so: commit what works, then give a next-chat prompt with
+  **Model: Opus** and the dead ends tried. Don't grind.
+- Big files (`PROGRESS.md`, `studies/LOG.md`, `studies/literature.md`,
+  `FINDINGS.md`, `paper/paper.tex`, `handbook/handbook.tex`, large `.lean`
+  files): grep and read line ranges; never read one whole.
+- Lean chats stay on Lean and its ledger (blueprint, `FINDINGS.md`,
+  `PROGRESS.md`); updates to handbook, paper, app and proposal go to their
+  "Pending" lists and are done in catch-up chats (Sonnet).
 
 ## Rules
 - Theorem statements are the spec. Never weaken or change one to make it
@@ -101,41 +121,9 @@ reads like the thesis; special cases are corollaries.
   non-duplicates go in its `EXEMPT` with a reason). Refactors are done in a
   dedicated chat, one file at a time, with `lake build` passing after each.
 
-## Layout (`Credibility/`)
-A map by topic; each file's module docstring has the details and Lean names.
-- Thesis §2: `Blend` (§2.1.1, eq. 7), `Data` (§2.3, eq. 16), `Model` (§2.3–2.5,
-  `K`, eqs. 21, 22, 26), `Weights` (§2.5, eqs. 23–25), `Core` (§2.5 at the `K`
-  level, eq. 26; balance §2.9), `BalanceShift` (the common balance shift loses at most the
-  blend's price against the BLUP), `BuhlmannStraub` (§2.6, eqs. 28–30),
-  `TwoCohorts` (§2.7, eq. 32), `Expectation` (§2.8, expectation of quadratic
-  estimators), `Estimation` (§2.8, eqs. 37–41), `Balance` (§2.9).
-- Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
-- Moment layer: `CoreMoments`, `Moments`, `RandomWeights`, `Cumulants`
-  (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
-  compound-Poisson cell, `ζⱼ` as Bühlmann's z).
-- BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
-  (mixed-model equations), `ObservedBest` (collective mean given the levels), `Equicorr` (one common correlation: the BLUP is a
-  three-term blend, Sherman–Morrison), `EquicorrModel` (the thesis model with stable volume shares has that `K`), `TariffBlend` (ridge GLS tariff
-  in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
-- Plug-in BLUP (estimated moments): `PlugInSymmetric`, `PlugIn` (exact MSE),
-  `PlugInNormal`, `PlugInMix` (part way from blend to BLUP), `BlupPrice` (first-order
-  price of the BLUP's weights against the blend's on the same `K̂`).
-- Hierarchical (groups): `Hierarchical`, `GroupWeights`, `HierarchicalMoments`, `GroupPoolWeights`
-  (best pool of pair estimators for `φτ²`).
-- Crossed levels: `Crossed`, `CrossedEstimation`, `CrossedMoments`,
-  `CrossedPoolWeights`, `CrossedPoolNormal`.
-- Card data (`notes/card-data.md`): `Season`, `Factor`, `FactorMoments`,
-  `FactorRelativity`, `FactorEstimation`, `FactorHenderson` (Henderson III / MINQUE), `Shock`, `ShockMoments`, `FreqSev`
-  (frequency × severity), `Trend` (known common trend).
-- Vector levels: `CoreVector`, `CoreVectorMoments`, `Layers` (claim-size layers: split, unsplit, matrix), `LayerMoments` (covariance of a cell's band totals), `LayerEstimation` (unbiased `Ŝ`, `Λ̂`, B&G 4.26), `LayerPlugIn` (first-order price of fitted layer moments, matrix vs split), `LayerCut` (where to put a large-loss cap: the cut-derivative of Gisler's MSE, Finding 66).
-- Fitting: `FitStatistics`, `FitCrossTerm` (first-order cross term of the plug-in), `LineResiduals`, `LineResidualsMoments` (per-cohort line fits, corrected `Λ̂`), `YearEffect` (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction`, `RatioUnits` (multiplicative tariff:
-  ratios to it are cells with volume `w·m^(2−p)`, under a power variance function), `ConeProjection` (valid PSD
-  estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
-- Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`
-  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
-- Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
-- Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
-  chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
+## Layout
+`notes/layout.md` maps topics to files in `Credibility/`; each file's module
+docstring has the details and Lean names.
 
 ## Lean workflow
 - One chat per file or batch of `sorry`s; one `sorry` at a time, `lake build`
@@ -156,14 +144,15 @@ Commit each closed `sorry` separately, with a short message, after:
    entry; update `\uses{}` when a proof changes (`scripts/CheckUses.lean`
    checks each edge is a direct reference). `scripts/blueprint_check.py` must
    pass.
-3. A finding: entry in `FINDINGS.md`, a `remark` in the blueprint next to the
-   result it concerns, and a line in the handbook's appendix "Findings"
-   (statement or counterexample, Lean links), all in the same commit.
+3. A finding: entry in `FINDINGS.md` and a `remark` in the blueprint next to
+   the result it concerns, in the same commit; its line in the handbook's
+   appendix "Findings" (statement or counterexample, Lean links) goes under
+   "Pending" in `handbook/outline.md`.
 4. Ask for each of app, handbook, paper and thesis proposal: does it need
-   this? Update it in the same commit, or add a line under "Pending" in
-   `studies/PLAN.md`, `handbook/outline.md`, `paper/outline.md` or
-   `studies/thesis-topics/outline.md`. A paper change a reader would notice
-   also gets a line in `paper/CHANGELOG.md` (newest first); the title page's
+   this? In a Lean chat, add a line under "Pending" in `studies/PLAN.md`,
+   `handbook/outline.md`, `paper/outline.md` or
+   `studies/thesis-topics/outline.md`; a docs chat updates the document
+   directly. A paper change a reader would notice also gets a line in `paper/CHANGELOG.md` (newest first); the title page's
    version line (date, commit) is written by CI.
 5. After pushing a `.tex` change, check the Blueprint run on `main` (GitHub MCP
    `actions_list`; TeX isn't installed in sessions) and fix it if it fails. Its

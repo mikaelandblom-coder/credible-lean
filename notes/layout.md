@@ -1,0 +1,39 @@
+# Layout of `Credibility/`
+
+Moved out of `CLAUDE.md` (2026-12-03) to keep the per-turn prompt short. Read this when you need
+to find which file holds a topic; each file's module docstring has the details and Lean names.
+
+- Thesis §2: `Blend` (§2.1.1, eq. 7), `Data` (§2.3, eq. 16), `Model` (§2.3–2.5,
+  `K`, eqs. 21, 22, 26), `Weights` (§2.5, eqs. 23–25), `Core` (§2.5 at the `K`
+  level, eq. 26; balance §2.9), `BalanceShift` (the common balance shift loses at most the
+  blend's price against the BLUP), `BuhlmannStraub` (§2.6, eqs. 28–30),
+  `TwoCohorts` (§2.7, eq. 32), `Expectation` (§2.8, expectation of quadratic
+  estimators), `Estimation` (§2.8, eqs. 37–41), `Balance` (§2.9).
+- Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
+- Moment layer: `CoreMoments`, `Moments`, `RandomWeights`, `Cumulants`
+  (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
+  compound-Poisson cell, `ζⱼ` as Bühlmann's z).
+- BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
+  (mixed-model equations), `ObservedBest` (collective mean given the levels), `Equicorr` (one common correlation: the BLUP is a
+  three-term blend, Sherman–Morrison), `EquicorrModel` (the thesis model with stable volume shares has that `K`), `TariffBlend` (ridge GLS tariff
+  in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
+- Plug-in BLUP (estimated moments): `PlugInSymmetric`, `PlugIn` (exact MSE),
+  `PlugInNormal`, `PlugInMix` (part way from blend to BLUP), `BlupPrice` (first-order
+  price of the BLUP's weights against the blend's on the same `K̂`).
+- Hierarchical (groups): `Hierarchical`, `GroupWeights`, `HierarchicalMoments`, `GroupPoolWeights`
+  (best pool of pair estimators for `φτ²`).
+- Crossed levels: `Crossed`, `CrossedEstimation`, `CrossedMoments`,
+  `CrossedPoolWeights`, `CrossedPoolNormal`.
+- Card data (`notes/card-data.md`): `Season`, `Factor`, `FactorMoments`,
+  `FactorRelativity`, `FactorEstimation`, `FactorHenderson` (Henderson III / MINQUE), `Shock`, `ShockMoments`, `FreqSev`
+  (frequency × severity), `Trend` (known common trend).
+- Vector levels: `CoreVector`, `CoreVectorMoments`, `Layers` (claim-size layers: split, unsplit, matrix), `LayerMoments` (covariance of a cell's band totals), `LayerEstimation` (unbiased `Ŝ`, `Λ̂`, B&G 4.26), `LayerPlugIn` (first-order price of fitted layer moments, matrix vs split), `LayerCut` (where to put a large-loss cap: the cut-derivative of Gisler's MSE, Finding 66).
+- Fitting: `FitStatistics`, `FitCrossTerm` (first-order cross term of the plug-in), `LineResiduals`, `LineResidualsMoments` (per-cohort line fits, corrected `Λ̂`), `YearEffect` (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction`, `RatioUnits` (multiplicative tariff:
+  ratios to it are cells with volume `w·m^(2−p)`, under a power variance function), `ConeProjection` (valid PSD
+  estimates), `OffDiagonal`, `Damping`, `ClipHeldOut` (clipping a held-out `ẑ`).
+- Field-neutral lemmas (Mathlib-style names, no credibility): `ForMathlib/`
+  (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
+- Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
+- Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
+  chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
+
