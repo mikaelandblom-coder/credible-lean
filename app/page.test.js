@@ -39,8 +39,8 @@ test('page: groupSizesFor gives G positive blocks summing to J, falling in size,
 });
 
 test('page: the default fit with unequal histories runs without the full-table estimators', () => {
-  // balance is off with ragged data (balTarget), the fits on the menu except those that need the full table work
-  assert.match(html, /state\.balance && !state\.raggedOn/);
+  // balance works with ragged data, the fits on the menu except those that need the full table work
+  assert.ok(!/state\.balance && !state\.raggedOn/.test(html), 'balance stays available with ragged data');
   const { data } = E.draw(E.makeWorld({ J: 8, T: 8, minT: 4, rho: 0.5, groups: 3, groupSizes: [5, 2, 1] }), E.rng(5));
   for (const id of Object.keys(E.MODELS)) {
     if (!E.MODELS[id].ready || /^vcGP$/.test(id)) continue;
@@ -75,7 +75,7 @@ test('page in a browser: the new switches run without errors (skipped without Pl
     await pg.check('#f-rho'); await pg.check('#f-groups'); await pg.check('#f-gsizes'); await pg.check('#f-ragged');
     await pg.fill('#s-minT', '5'); await pg.waitForTimeout(1500);
     assert.equal(await pg.$eval('#o-minT', (e) => e.textContent), '5');
-    assert.equal(await pg.$eval('#f-balance', (e) => e.disabled), true);
+    assert.equal(await pg.$eval('#f-balance', (e) => e.disabled), false);
     assert.equal(await pg.$eval('#fit-ragged-note', (e) => e.hidden), false);
     await pg.click('#ho-regions-one'); await pg.waitForTimeout(500);
     await pg.uncheck('#f-ragged'); await pg.waitForTimeout(800);

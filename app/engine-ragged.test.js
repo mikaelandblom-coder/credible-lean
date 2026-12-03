@@ -127,11 +127,9 @@ test('Ragged fits: next year’s volume is a region’s own yearly mean wⱼ*/T�
   V.forEach((x, j) => close(x, sum(data.w[j]) / n[j], 1e-12, 'wⱼ,next'));
 });
 
-test('Estimators that need the full table refuse unequal histories instead of returning wrong numbers', () => {
+test('Estimators that still need the full table (noise diagnostics) refuse unequal histories instead of returning wrong numbers', () => {
   const { data } = E.draw(E.makeWorld(RAGGED), E.rng(4));
-  assert.throws(() => E.crossFitLevel(data), /unequal history/);
   assert.throws(() => E.noiseDiagnostics(data), /unequal history/);
-  assert.throws(() => E.fitBS(data) && E.balanceAuto(E.fitBS(data), data), /unequal history/);
   const full = E.draw(E.makeWorld({}), E.rng(4)).data;
   assert.doesNotThrow(() => E.noiseDiagnostics(full));
 });
@@ -167,4 +165,34 @@ test('Groups with unequal histories: BLUP groups still runs, and the group-aware
   }
   const mean = s / n, se = Math.sqrt((ss / n - mean * mean) / n);
   assert.ok(Math.abs(mean - exact) < 4 * se, `floor ${mean} vs exact ${exact} (se ${se})`);
+});
+
+// Balance and the cross-fitted level on unequal histories: only weights enter, but the year-s weights must sit on the regions
+// observed in year s (renormalised), or the unobserved cells (X = 0) pull the level down (by 13% of the tariff in this world before the fix).
+test('Cross-fitted level on ragged data: no downward drift against the exposure level, finite, weights sum to 1', () => {
+  const world = E.makeWorld(RAGGED), r = E.rng(21), d = [];
+  for (let k = 0; k < 400; k++) {
+    const { data } = E.draw(world, r), cf = E.crossFitLevel(data);
+    assert.ok(cf && Number.isFinite(cf.level), 'level');
+    close(sum(cf.cbar), 1, 1e-9, 'Σ c̄ = 1');
+    cf.cs.forEach((c, s) => { close(sum(c), 1, 1e-9, 'Σ c⁽ˢ⁾'); c.forEach((x, i) => { if (!(data.w[i][s] > 0)) assert.equal(x, 0, 'no weight on an unobserved cell'); }); });
+    const wt = data.w.map(sum), W = sum(wt);
+    d.push(cf.level - sum(data.X.map((row, j) => wt[j] / W * sum(row.map((x, t) => data.w[j][t] * x)) / wt[j])));
+  }
+  const mean = sum(d) / d.length, se = Math.sqrt(sum(d.map((x) => (x - mean) ** 2)) / (d.length - 1) / d.length);
+  assert.ok(Math.abs(mean) < 4 * se + 0.003, `mean gap ${mean} (se ${se})`);
+});
+
+test('Balance on ragged data: exposure balance is exact, cross-fit and auto run and give finite rates', () => {
+  const world = E.makeWorld(Object.assign({}, RAGGED, { groups: 2 })), { data } = E.draw(world, E.rng(4));
+  const wt = data.w.map(sum), W = sum(wt), m = data.X.map((row, j) => sum(row.map((x, t) => data.w[j][t] * x)) / wt[j]);
+  for (const id of ['blup', 'vc', 'blupPool', 'corr']) {
+    const f = E.fitWith(id, data, { balance: true });
+    close(sum(f.rates.map((x, j) => wt[j] * x)) / W, sum(m.map((x, j) => wt[j] * x)) / W, 1e-9, id + ' balanced on exposures');
+    for (const bal of ['crossFit', 'auto']) {
+      const g = E.fitWith(id, data, { balance: bal });
+      assert.ok(g.rates.every(Number.isFinite), `${id} ${bal}`);
+      if (g.balanceAuto && g.balanceAuto.available) assert.ok(Number.isFinite(g.balanceAuto.cost) && Number.isFinite(g.balanceAuto.seD), `${id} auto readout`);
+    }
+  }
 });

@@ -235,7 +235,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div class="row" id="ragged-row" hidden>
       <label for="s-minT">Shortest history <span class="sub">(years; the others run up to Years)</span></label><input type="range" id="s-minT" min="3" max="20" step="1" value="4"><output id="o-minT"></output>
     </div>
-    <p class="sub note" id="ragged-note" hidden><b>Use it:</b> regions that joined late have fewer years; the earliest years of each are missing. <b>Watch out:</b> the θ and taper rules take the <i>average</i> history as T, which is approximate here; balance, the cross-fit and the noise diagnostics are not defined for unequal histories yet and are switched off.</p>
+    <p class="sub note" id="ragged-note" hidden><b>Use it:</b> regions that joined late have fewer years; the earliest years of each are missing. <b>Watch out:</b> the θ and taper rules take the <i>average</i> history as T, which is approximate here; balance and the cross-fit put each year’s weights on the regions observed that year; the noise diagnostics are not defined for unequal histories yet.</p>
     <div class="feature">
       <input type="checkbox" id="f-vol" checked><label for="f-vol">Volumes vary by year <span class="sub">(as in real portfolios)</span></label>
     </div>
@@ -269,7 +269,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <div><label for="m-ref">Reference</label><select id="m-ref"></select></div>
     </div>
     <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case. <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
-    <p class="sub note" id="fit-ragged-note" hidden><b>Unequal histories:</b> the θ and taper rules use the average history in place of T (approximate), and the balance switch is off.</p>
+    <p class="sub note" id="fit-ragged-note" hidden><b>Unequal histories:</b> the θ and taper rules use the average history in place of T (approximate).</p>
     <details class="more"><summary>More on the fits</summary>
       <p><b>BLUP</b> (recommended): corrBS’s <i>K̂</i> in the best linear unbiased predictor, which uses every other region individually, not only through the portfolio mean.</p>
       <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one; every parameter by a moment equation, nothing to tune, <i>K̂</i> positive definite by a theorem. Fitting <i>ρ̂</i> when there is no correlation costs almost nothing.</p>
@@ -622,8 +622,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     $('gsizes-feature').hidden = !grpBox.checked;
     $('o-minT').textContent = Math.min(+minTIn.value, state.T);
     for (const id of ['ragged-row', 'ragged-note', 'fit-ragged-note']) $(id).hidden = !rgBox.checked;
-    $('f-balance').disabled = rgBox.checked;
-    $('f-balance-always').disabled = rgBox.checked || !state.balance;
   };
   grpBox.addEventListener('change', showRagged);
   gsBox.addEventListener('change', () => { state.gsizesOn = gsBox.checked; update(); });
@@ -634,7 +632,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   // the engine falls back to the cross-fitted (or exposure) balance when the rule has no linear weights.
   // "Always" (the bias-aware variant): the cross-fitted level in every draw, unbiased for the portfolio
   // (Core.Estimates.integral_crossFit_sub), at the price that the rule above avoids (BalanceCost, Finding 46).
-  const balTarget = () => (state.balance && !state.raggedOn ? (state.balanceAlways ? 'crossFit' : 'auto') : false);
+  const balTarget = () => (state.balance ? (state.balanceAlways ? 'crossFit' : 'auto') : false);
   $('f-balance').addEventListener('change', (e) => { state.balance = e.target.checked; $('f-balance-always').disabled = !state.balance; update(); });
   $('f-balance-always').addEventListener('change', (e) => { state.balanceAlways = e.target.checked; update(); });
   // Normal noise and Lomax claims exclude each other: ticking one unticks the other.

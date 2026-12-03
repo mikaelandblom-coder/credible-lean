@@ -1795,7 +1795,6 @@
    */
   const cfCache = new WeakMap();
   function crossFitLevel(data) {
-    requireFull(data, 'crossFitLevel');
     if (cfCache.has(data)) return cfCache.get(data);
     const J = data.X.length, T = data.X[0].length, wt = data.w.map(sum), wall = sum(wt);
     const pi = Array.from({ length: T }, (_, t) => sum(data.w.map((row) => row[t])) / wall);
@@ -1809,6 +1808,13 @@
         const K = S.map((row, i) => row.map((x, j) => (i === j ? p.s2[i] / wt[i] + p.t2 : p.rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
         const c = new Array(J).fill(0);
         for (let j = 0; j < J; j++) blupWeight(K, p.t2, j).forEach((x, i) => { c[i] += wt[j] / wall * x; });
+        // Unequal histories: a region with no cell in year s (w = 0, X = 0) cannot carry weight, or the level reads low;
+        // the weights go to the regions observed that year, renormalised to sum to 1 (they still depend only on the other years).
+        if (data.w.some((row) => !(row[s] > 0))) {
+          const tot = sum(c.map((x, i) => (data.w[i][s] > 0 ? x : 0)));
+          if (!(tot > 1e-6)) { res = null; cfCache.set(data, null); return null; }
+          for (let i = 0; i < J; i++) c[i] = data.w[i][s] > 0 ? c[i] / tot : 0;
+        }
         level += pi[s] * sum(c.map((x, i) => x * data.X[i][s]));
         c.forEach((x, i) => { cbar[i] += pi[s] * x; });
         cs.push(c);
@@ -1826,7 +1832,6 @@
    * whatever the fit. The weights shown are first order (c̄ in place of the year-specific c̄⁽ˢ⁾).
    */
   function balanceFit(f, data, opts) {
-    requireFull(data, 'balanceFit');
     const { wt, m } = cohortMeans(data), wall = sum(wt);
     const cf = opts && opts.target === 'crossFit' ? crossFitLevel(data) : null;
     const D = cf ? cf.level - sum(wt.map((x, j) => x * f.rates[j])) / wall : sum(wt.map((x, j) => x * (m[j] - f.rates[j]))) / wall;
@@ -1876,7 +1881,6 @@
    * cross-fitted level is not available (then exposure balance, as balanceFit).
    */
   function balanceAuto(f, data) {
-    requireFull(data, 'balanceAuto');
     const cf = crossFitLevel(data), W = weightsOf(f);
     if (!W || !f.K || !(f.tau2 >= 0)) {
       const b = balanceFit(f, data, { target: 'crossFit' });
@@ -1903,7 +1907,7 @@
       const cellQuad = (G, g) => {   // GᵀL̂G + Σₛ gₛᵀD̂ₛgₛ
         let q = 0;
         for (let i = 0; i < J; i++) for (let k = 0; k < J; k++) q += G[i] * L[i][k] * G[k];
-        for (let t = 0; t < T; t++) for (let i = 0; i < J; i++) for (let k = 0; k < J; k++) q += g[t][i] * g[t][k] * C[i][k] / Math.sqrt(data.w[i][t] * data.w[k][t]);
+        for (let t = 0; t < T; t++) for (let i = 0; i < J; i++) for (let k = 0; k < J; k++) if (g[t][i] !== 0 && g[t][k] !== 0) q += g[t][i] * g[t][k] * C[i][k] / Math.sqrt(data.w[i][t] * data.w[k][t]);
         return q;
       };
       const tot = (g) => u.map((_, i) => sum(g.map((gs) => gs[i])));

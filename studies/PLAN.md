@@ -346,13 +346,15 @@ One chat per step; none needs Lean except step 5.
   `sigmaHat`, corrBS (`vcEstimate`), `ρ̂` use the per-pair count `nᵢⱼ` of `Unequal.count` instead of `T − 2` (`pairCounts`);
   corr, taper and groups use the average history in their `(T − 1)` variance rules (approximate). Next year's volume is
   `wⱼ*/Tⱼ`. Supported: bs, vc, blup, blupPool, corr, corrC, taper, grp, own, pool, jackknife MSEP, floors (exact, with
-  groups too). Refused with an error (full table needed): cross-fitting, balance, noise diagnostics, skew bias, corrBS g/p.
+  groups too). Refused with an error (full table needed): noise diagnostics, skew bias, corrBS g/p (cross-fitting and balance since the same day, see below).
   Tests: `engine-ragged.test.js` (fit equals BS at `ρ̂ = 0`, `β² = 0`; `σ̂ᵢⱼρᵢⱼ^` unbiased; true-`K` floor exact by simulation).
   Page: switches "Unequal histories" (shortest history `minT`) and, with groups, "Unequal group sizes" (blocks falling like
-  1/g, `groupSizesFor`); with ragged data the balance switch is off, the corrBS g/p fit leaves the menu, and the three-means,
+  1/g, `groupSizesFor`); the corrBS g/p fit leaves the menu, and the three-means,
   total, spread, gain-against-price and noise panels say "not defined yet"; the fit panel notes the average history in the θ/taper
   rules. Offline: `app/sw.js` (network first, cache fallback; the shell precached), copied by CI. Tests: `page.test.js`.
-  Open: the full-table estimators for unequal histories (cross-fit, balance, noise diagnostics).
+  Balance and the cross-fitted level work on ragged data (2026-12-03): year s's weights `c̄⁽ˢ⁾` go to the regions observed
+  that year, renormalised (unrenormalised, the `X = 0` cells pulled the level 13% of the tariff low; test in `engine-ragged.test.js`).
+  Open: noise diagnostics (`noiseShape`, `noiseDiagnostics`: restrict to observed cells, `Tⱼ − 1` degrees of freedom), `blupThreeMeans`, `totalNoise`, `gainPrice`.
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few
