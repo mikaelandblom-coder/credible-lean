@@ -16,7 +16,9 @@ In the Lean files and the docs a card product is a **cohort** `j` (renamed 2026-
 nothing in the results is specific to cards, e.g. `Factor.cohortSeason`, per-cohort dynamics.
 
 Monthly aggregates per card product `j` and month `t`: cards in force `wⱼₜ`,
-claim counts `Nⱼₜ`, paid amounts `Sⱼₜ`, claim type, reporting dates. Cards
+claim counts `Nⱼₜ`, paid amounts `Sⱼₜ`, claim type, reporting dates; counts and amounts also by
+cover and by claim-size layer (owner, 2026-12-03), with cards in force the one volume. Cardholders
+are known only as the total in force per card and month, not who is new. Cards
 start and stop within the window. Travel demand varies strongly from year to
 year, with the pandemic as the extreme case.
 
@@ -387,7 +389,8 @@ line, as usual. Then rewrite `studies/thesis-topics/` as one topic,
 - **Loadings.** Whether they are equal.
 - **The pandemic.** As a break, an exclusion, or a large draw.
 - **Reporting delay.** For recent months, the easiest scope is developed months only.
-- **New cardholders.** Whether they behave differently.
+- **Grain.** The total, by cover, by layer, or both (A7 in the proposal).
+- **New cardholders.** Not observable (only totals in force); the net change in force is at most a rough proxy.
 - **Data access.** Public text, with aggregated or anonymized company data by
   agreement.
 

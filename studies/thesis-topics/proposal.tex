@@ -149,14 +149,18 @@ in Section~1, steps 1--5 in Results \hb{res:invVar}, \hb{res:gls}, \hb{res:z},
 \section{The application: travel insurance on payment cards}\label{sec:cards}
 
 A travel insurance is sold through several card products. For each card product (a cohort) and
-month there are cards in force, claim counts and paid amounts. The task is to price each card for
+month there are cards in force, claim counts and paid amounts, also split by cover (the insured
+benefits) and by claim-size layer, so a card can be reviewed at a finer grain than its total. The
+number of cardholders is known only as the total in force per card and month, not who is new. The task is to price each card for
 the next underwriting year. Classical credibility treats the cards as independent, but travel
 demand moves them all at once, with the pandemic as the extreme case. The business is seasonal,
 volumes differ widely between cards, cards start and stop within the window, and they come from
 several countries, each with its own tiers.
 
 \textit{Left to the student:} the number of factors, the treatment of the pandemic, reporting delay
-(simplest: use developed months only), and whether new cardholders behave differently.
+(simplest: use developed months only), and the grain of the model: the total, by cover, by layer,
+or both. Whether new cardholders behave differently cannot be seen directly, since only the total
+in force is known; the net change in cards in force is at most a rough proxy.
 \textit{Data and publication:} aggregated or anonymized company data by agreement; the thesis text
 is public. The analysis must also run on simulated data (the app can produce it), so it can be
 reproduced without the company data.
@@ -179,6 +183,7 @@ too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
   One level per cohort and period & Volume-weighted mean ratio by calendar month; each card's share of its volume by month (if the shares differ, whole years do not remove the season) & E4 \\ \rowsep
   Periods are independent & Cross-products of two cards' year-on-year differences at lags $h \ge 1$ (Result \hb{res:factor_est}), against a baseline with the months permuted; the pandemic months apart & E5; A4, A5 \\ \rowsep
   One ratio per cohort & Correlation of a card's monthly frequency and severity residuals (claim-count weighted); the two components' $\hat z_j$ & E6 \\ \rowsep
+  One quantity per cohort & By cover and by layer: the fitted level covariance $\hat\Lambda$ and noise $\hat S$ (Result \hb{res:layerEstimation}); do the $\hat z$ differ, do the residuals correlate, and does one cover carry most of the claims? & A7 \\ \rowsep
   The common movement is unobserved & Correlation of the portfolio's monthly residual with the index; the pair covariances again after removing the index & E7 \\ \rowsep
   Parameters are known & Skewness of the residuals; share of paid amounts from the largest 1\% of claims; the number of cards and months & E8; A7 \\ \rowsep
   Cohort levels are unrelated & $\hat\sigma_a^2$, the variance of a country level (Result \hb{res:est_groups}), against its standard error & E9; A1 \\ \rowsep
@@ -433,9 +438,10 @@ The error given the card's level, and its unbiased estimate, are known.}
 under-cover the outlying cards, and does the given-level one repair it?}
 {Handbook Result \hb{res:givenLevel}; Result \hb{res:plugIn} (quote a fitted error as typical).}
 
-\other{A7. Claim-size layers, given with one volume}
-{Often the data come already cut: per card and month, the paid amounts in a few fixed layers
-(say up to 10k, 10k--100k and above), with one volume for all layers, the cards in force. A card's
+\other{A7. Claim-size layers and covers, given with one volume}
+{The card data come already cut: per card and month, the paid amounts by cover and in a few fixed
+layers (say up to 10k, 10k--100k and above), with one volume for all of them, the cards in force.
+Below, ``layer'' stands for either cut, or for cover $\times$ layer. A card's
 level is then a vector, one risk premium per layer. Three ways to price the total: one factor on
 the total (unsplit), one factor per layer (split), or the matrix blend
 $Z^* = \Lambda(\Lambda + S)^{-1}$, in which each layer's blend also reads the other layers. With
@@ -449,11 +455,15 @@ not pay (Finding 61), but split is biased: slices of the same claims are never u
 so it wins once $J - 1 > (P + 1)q/\beta$, with $q$ and split's bias $\beta$ computed from the
 fitted moments (Finding 63; from about 15--25 cohorts in simulation, study S105). On the public
 Wisconsin property data, layers given at \$25k and \$250k, the fitted matrix blend beat split in
-92\% of bootstrap refits, a tie on average (study S104). Relevant to the cards if a few large
-claims (medical evacuation) dominate.}
-{With the card data's layers as given: how many cards against the break-even, and does the
-fitted matrix blend beat split held out? Is the cards in force really the volume of every layer?
-(If the cuts can be chosen: where?)}
+92\% of bootstrap refits, a tie on average (study S104). By coverage on the same fund, the matrix
+blend had nothing to gain for an entity's total, because one coverage carried 83\% of the losses and
+the coverages' noise barely correlated; what paid was per-coverage credibility with a large-loss cap
+per coverage, chosen by cross-validation (studies S109--S111). Check the level share first
+(Finding 65): if one cover dominates the cards' claims, the total gains little from the split, but
+a small cover priced on its own may.}
+{With the card data's covers and layers as given: how many cards against the break-even, and
+does the fitted matrix blend beat split held out? Is the cards in force really the volume of every
+cover and layer? (If the cuts can be chosen: where?)}
 {Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
 \hb{res:layerBreakEven}; Findings 52, 59, 61--63; Bühlmann--Gisler ch.~7.}
 
