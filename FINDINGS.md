@@ -62,6 +62,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 47 | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
 | 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
 | 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
+| 68 | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | numerical |
 | 60 | Held-out years rarely choose between two good fits | proved |
 | 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 | 65 | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
@@ -1387,3 +1388,27 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    for the rates; independence understates a 6-county total's variance about threefold. Literature: Miranda &
    Glauber (1997) on crop insurers' systemic risk. Not covered: the variance of a fitted correlation and the
    predictive distribution (quantiles) of a total.
+
+68. **A cohort's variance gains precision from volume only through its mean (on paper and Monte Carlo; Lean
+   next; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
+   exposures, should agree with the mean blend, and should need no floors. Compound-Poisson moment profile
+   (cell cumulants `σ²/w`, `κ₃/w²`, `κ₄/w³`), any volumes `wₜ`, `W = Σwₜ`. (i) The noise of
+   `(X̄ⱼ, σ̂ⱼ²)` given the cohort is `Var X̄ = σ²/W`, `Cov = κ₃/W` (exact for any volumes, from
+   `Cumulants.covariance_resVar_mean`), and `Var σ̂² = 2σ⁴/(T − 1) + Cκ₄` with `C ≥ 1/W` (Cauchy–Schwarz;
+   equality iff equal volumes). The relative noise of `σ̂ⱼ²` is at least `2/(T − 1)` at any volume, so a blend
+   of `σ̂ⱼ²` alone is capped by the years (Finding 51), whatever the exposure. That is the root issue.
+   (ii) If cohorts differ only in claim rate (common severity), `ζⱼ < Zⱼ` for every cohort, any volumes and
+   `T`. Both rise with the expected claim count, so they rank the cohorts the same way. The variance needs
+   `r₄/r₂ = m₄m₁²/m₂³ ≥ 1` times as many claims (Lyapunov). (iii) The remedy is to blend the parameter pair
+   `(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)` by multidimensional credibility (`CoreVector`), with noise from (i). This is
+   never worse than the scalar `ζⱼ` blend. If `Λ` is rank one (the world of (ii)), `σ̃ⱼ² − σ̄²` is
+   `(m₂/m₁)(μ̃ⱼ − μ̄)`: the variance follows the mean's credibility, and loss-free cohorts get `σ̃ⱼ² > 0` by
+   the same formula. As `Wⱼ → ∞`, the variance's MSE tends to `β²(1 − ρ²)W∞/(β²(1 − ρ²) + W∞)`
+   (`ρ = corr(μⱼ, σⱼ²)`, `W∞ = A(σ̄⁴ + β²)`). Exponential severity, CV of rates 0.3, `T = 3`, MSE/β²
+   scalar vs joint: 0.93 vs 0.18 at 100 expected claims; the scalar `ζ` never exceeds 0.076 there.
+   Checked by Monte Carlo (1.5M draws, unequal volumes): `Cov` 6.01 vs 6.00, `Var σ̂²` 152–153 vs 152.6.
+   The new structural parameter `γ = Cov(μⱼ, σⱼ²)` comes from a third-moment equation, linear in `(γ, κ̄₃)`.
+   **Edge cases:** with equal means and different severities, `ζⱼ > Zⱼ` is possible ((ii) needs the common
+   severity; the joint blend has `ρ ≈ 0` there). With tail index `α ≤ 4`, `κ₄ = ∞` and the joint blend
+   predicts `σⱼ²` from `X̄ⱼ` alone. **Prior art to check:** Yong, Zeng & Zhang (2025, NAAJ) blend the mean
+   and the process variance jointly (abstract only). Not yet tested: whether `γ̂` is stable on data.

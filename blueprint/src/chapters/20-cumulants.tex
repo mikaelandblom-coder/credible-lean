@@ -1432,6 +1432,18 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   so $\zeta_j$ rises with volume. Lean: Theorems~\ref{thm:coefA_eq}, \ref{thm:coefC_smul}, \ref{thm:zeta_lt}.
 \end{remark}
 
+\begin{remark}[Finding 68: blend the variance with the mean (on paper, Lean next)]
+  Given the cohort, $\operatorname{Cov}(\bar X_j, \hat\sigma_j^2) = \kappa_3/W_j$ for any volumes (from
+  Theorem~\ref{thm:covariance_resVar_mean}), and
+  $C_j \ge 1/W_j$, with equality iff the volumes are equal. Because $A_j = 2/(T_j - 1)$ at any volume, the
+  volume reaches $\sigma_j^2$ only through $\bar X_j$. If cohorts differ only in claim rate, then
+  $\zeta_j < Z_j$, since $m_4m_1^2 \ge m_2^3$. The joint blend of $(\mu_j, \sigma_j^2)$ from
+  $(\bar X_j, \hat\sigma_j^2)$ (multidimensional credibility) is never worse than $\zeta_j$. With a rank-one
+  structure matrix its variance moves with the mean's credibility. As $W_j \to \infty$ it resolves the share
+  $\rho^2$ of the variances' spread, $\rho = \operatorname{corr}(\mu_j, \sigma_j^2)$.
+  See \texttt{notes/variance-blend.md}.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok

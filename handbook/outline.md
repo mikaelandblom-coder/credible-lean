@@ -29,6 +29,8 @@ page target is dropped: it is a reference, not a read.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
+- Finding 68 (appendix "Findings"): `Cov(X̄ⱼ, σ̂ⱼ²) = κ₃/W`, `C ≥ 1/W`, `ζⱼ < Zⱼ` under a common severity; the joint
+  `(μⱼ, σⱼ²)` blend. Formulas once Lean has them (`notes/variance-blend.md` §7).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 

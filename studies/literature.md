@@ -2056,6 +2056,47 @@ volumes `w̃`, and the Lean proof of the moments under any conditional law.
   framing (risk of totals, not rates). **New here:** the contrast with Finding 65 on the same data (the correlation
   cannot pay on rates but triples a six-county total's variance, S113) and its held-out measurement.
 
+### 10an. Credibility for variances (2026-12-03, for `notes/variance-blend.md`, Finding 68)
+Read in full: Künsch (1992) and Gisler & Reinhard (1993) (open copies on casact.org). The rest is from
+abstracts and search listings only.
+- **Gisler (1980)**, *Optimum trimming of data in the credibility model*, Mitt. SAV 80(3), 313–326 (ETH thesis
+  6556). Not found open; known through Künsch's summary: all claims are truncated at one portfolio-wide
+  level chosen to minimise MSE. Already used as the semi-linear premium in Finding 66. **Used:** a cap `M`
+  bounds the capped cell's `κ₃ ≤ Mσ²` and `κ₄ ≤ M²σ²` (the note's §4).
+- **Künsch (1992)**, *Robust methods for credibility*, ASTIN Bull. 22, 33–49. Credibility on an M-estimator
+  of scale `T` (Huber-type `χ`, cuts `c₁, c₂`) in place of `X̄`, i.e. truncation at a data-dependent point per
+  contract. The credibility factor uses the influence-function variance `n⁻¹E[IF²]` averaged over the
+  portfolio. Robustifies the *mean*. It says nothing on credibility for the variance itself, except that excess
+  claims inflate the within-contract variance and so shrink `z` for everyone.
+- **Gisler & Reinhard (1993)**, *Robust credibility*, ASTIN Bull. 23, 117–143. With volumes, the trimming point
+  scales as `(1 + c·Vᵢⱼ^(−1/2))Tᵢ` (eq. 32), and the credibility weight is `αᵢ = VᵢvT/(VᵢvT + uT)` with
+  `uT = N⁻¹Σᵢ uᵢ`, the per-risk noise **averaged over risks** (eqs. 37, 41.1). They say a strict treatment
+  with unequal volumes is "unfeasible". **Used:** the precedent that the noise in `z` is the collective
+  average, not the risk's own (the root of the own-data `Wⱼ` failure).
+- **Bühlmann & Gisler (2005)** §4.8 (eq. 4.23, see §10ad): the normal-case noise of `Sᵢ`. The fourth-moment
+  route is called "not helpful". Ch. 7 (multidimensional credibility): the tool the note uses, with
+  `(X̄ⱼ, σ̂ⱼ²)` as the two-dimensional statistic.
+- **Yong, Zeng & Zhang (2025)**, *Credibility theory for variance premium principle*, NAAJ 29(1), 11–43.
+  A credibility estimator of a linear combination of the hypothetical mean and the process variance. Abstract
+  only; probably uses the sample mean and sample variance jointly. **Closest prior art** for the joint blend;
+  check before calling it new. Our additions, if theirs lacks them: volumes and the compound-Poisson cumulant
+  profile (`C ≥ 1/W`, `Cov = κ₃/W`), the ordering `ζ < Z`, the large-volume limit (the share `ρ²`).
+  Wen & Liu (2026, §10l): the process variance alone.
+- **Small-area estimation shrinking means and variances**: Dass, Maiti, Ren & Sinha (2012, Survey Methodology
+  38); Maiti, Ren & Sinha (2014, Scand. J. Stat. 41, 775–790); Sugasawa, Tamae & Kubokawa (2017, arXiv
+  1507.05179); You & Chapman (2006, Survey Methodology 32), sampling variances with `n − 1` degrees of freedom.
+  Joint hierarchical models (EM or Bayes) for normal data. The variance is shrunk as a separate parameter, not
+  through a mean–variance covariance. Not used beyond the framing.
+- **Generalized variance functions** (Wolter 2007, *Introduction to Variance Estimation*, ch. 7; SAIPE; You &
+  Hidiroglou 2023, JOS): survey variances smoothed by a fixed law in the mean and size, e.g. relvariance
+  `a + b/X`. This has our noise's form (`2/(T − 1) + r₄/n`). As a smoother it imposes `ρ = 1` (S89 "κ rel",
+  S91); the joint blend estimates how far the law holds.
+- **limma** (Smyth 2004, SAGMB 3): empirical-Bayes moderated variances,
+  `s̃² = (d₀s₀² + d s²)/(d₀ + d)`, weights by degrees of freedom. This is the `A`-term-only (normal) case of
+  `ζⱼ`, with no volume term and no mean link.
+- Not found: a credibility for the variance that uses the cohort's mean, with volumes. On this evidence the
+  joint blend with the moment-layer noise is new, pending the Yong–Zeng–Zhang check.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

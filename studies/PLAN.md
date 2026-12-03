@@ -417,6 +417,11 @@ by moving it back above as `- [ ]`.)
   the literature, unread: trimming large claims at an MSE-optimal threshold (Gisler 1980; robust credibility,
   Künsch 1992, Gisler & Reinhard 1993), the excess priced separately.
   *S93 (2026-11-29, step 3, `runs/lgpif-layers.js`):* on LGPIF split beats unsplit on MAE (−2.3% of pool ± 0.8), matrix no better than split (Λ̂ ≈ 0 above layer 1), MSE separates nothing; freq×sev under-prices 9%, its moment bias correction fails, rescaled it is no better than unsplit.
+  *Root issue, theory (2026-12-03, Finding 68, `notes/variance-blend.md`, literature §10an):* `σ̂ⱼ²` alone has
+  relative noise ≥ 2/(T − 1) at any volume, so the volume reaches `σⱼ²` only through the mean. Remedy: blend
+  `(μⱼ, σⱼ²)` jointly from `(X̄ⱼ, σ̂ⱼ²)` (`CoreVector`), noise `[[σ̄²/W, κ̄₃/W], [κ̄₃/W, A(σ̄⁴+β²)+Cκ̄₄]]`; new
+  parameter `γ = Cov(μⱼ, σⱼ²)` from a third-moment equation. Next: Lean (a)–(d) of the note's §7 (lean env,
+  Opus); study of the joint blend against the κ form (Sonnet); check Yong, Zeng & Zhang (2025) for priority.
   *(c) plan, owner 2026-11-30: does it beat the standard approach on LGPIF?* S93 compared credibility variants
   without covariates; on MSE nothing separates from the pool, on MAE the layer/band split beats unsplit BS by
   ~2% of pool (3 SE). The fair benchmark is a GLM with covariates, as in Frees' textbook on these data.
