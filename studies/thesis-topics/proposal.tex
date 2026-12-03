@@ -429,6 +429,32 @@ fitted matrix blend beat split held out? Is the cards in force really the volume
 {Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
 \hb{res:layerBreakEven}; Findings 52, 59, 61--63; Bühlmann--Gisler ch.~7.}
 
+\other{A8. The risk of a total over correlated cohorts}
+{The extensions price each cohort's rate. A reinsurer, a fund or a country manager also needs the
+risk of a \emph{total}: next year's error on the sum over cohorts that share shocks. There the noise
+correlation does not average out: with every pairwise correlation at least $r$ the total's variance
+is at least $\sum_i\Var X_i\,(1 + r(n_{\mathrm{eff}} - 1))$, $n_{\mathrm{eff}} = (\sum_i
+\mathrm{sd}\,X_i)^2/\sum_i\Var X_i$ (Finding 67). The same correlation can be worthless for the
+rates: a held-out gain is at most the gain in level error times the level share $M/(M + N)$, the
+level error against a year's noise (Finding 65), and with long histories that share is small. On
+public US crop insurance (RMA, corn, 977 counties over 24 years) the noise of neighbouring counties
+correlates about 0.5 below 50~km and vanishes beyond 150~km after a per-state year effect; a
+distance-structured correlation fitted to it gains nothing on next year's county rates, and RMA's
+own rule (Bühlmann--Straub with the neighbouring counties as complement) loses to the state
+complement (studies S106--S108). For a county and its six or so neighbours, though, next year's
+dollar error has three times the squared error that independence predicts, five times with the
+state's year effect, and the fitted correlation predicts only 2.5 (study S113). On the cards: the
+total of one country's cards, which share its demand shocks (E2, E5).}
+{Model the correlation for the variance of totals, not the rates: does a fitted structure (by
+distance for the crop data, a common factor for the cards) give totals' prediction intervals that
+cover held out, where independence under-covers? Why does the fitted correlation understate the
+realized 3? What does the estimation error of the correlation add to the total's variance (not yet
+derived)? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
+whatever the local structure (Finding 64): look by distance or by group.}
+{Handbook Results \hb{res:totalVar}, \hb{res:heldout}, \hb{res:shock}; Findings 64, 65, 67;
+Schnapp et al.\ (2000); Poon and Lu (2015); Miranda and Glauber (1997); Coble et al.\ (2010) for
+RMA's rule (repository, \texttt{studies/literature.md} §10ai).}
+
 \section{Results to review}\label{sec:review}
 
 The continuation found results that seem to be new, often gaps in the 2023 thesis itself. For any
@@ -508,10 +534,13 @@ only at second order in their distance, while a held-out period's noise moves th
 order, so one period's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Result
 \hb{res:heldout}). In the app's worlds 80\% power would take 37 to over 2000 years. So take the
 fit the theory recommends, and use held-out scores only for big, structural choices.
+Before fitting a richer model at all, compute the level share $M/(M + N)$ from a first fit (its
+level error against a year's noise): no fit can gain more than that share on held-out rates
+(Finding 65, Result \hb{res:heldout}).
 
-\section{Warm-up: three public data sets}\label{sec:warmup}
+\section{Warm-up: four public data sets}\label{sec:warmup}
 
-Before the card data, fit the methods on three public data sets that the repository has already
+Before the card data, fit the methods on four public data sets that the repository has already
 fitted, and check your code against its results. Each teaches one thing the card data will need.
 The paper's section \emph{Four public data sets} says what was found and why; the scripts are in
 the repository (\texttt{studies/runs/}).
@@ -530,6 +559,11 @@ the repository (\texttt{studies/runs/}).
     matrix blend (A7), and a tariff GLM with credibility on top (A1); score by Poisson deviance,
     since squared error separates nothing (studies S93, S97, S104). Lesson: large claims, and
     how to score when they dominate.
+  \item \textbf{US crop insurance} (USDA RMA, \emph{Summary of Business}), corn by county,
+    2001--2024, loss cost on liability. Find the local noise correlation by distance after a state
+    year effect, compute the level share before fitting it (Finding 65), and the variance of totals
+    over neighbouring counties (A8; studies S106--S108, S113). Lesson: a correlation can be real,
+    useless for rates and the main term for totals.
 \end{itemize}
 
 \section{The application: travel insurance on payment cards}\label{sec:cards}
