@@ -190,6 +190,8 @@
     noiseSpread: 0,  // region-specific σⱼ = σ·4^(s((j mod 4)/3 − ½)): 0 equal, 1 = ×0.5–2 (studies' spread worlds)
     groups: 0,       // 0: off; G ≥ 2: regions in G groups (countries), region j in group j mod G, which share a level
     phi: 0.5,        // with groups: the shared share φ of the level variance, cov(μᵢ, μⱼ) = φτ² within a group (Hierarchical.lean)
+    groupSizes: null, // with groups: null = region j in group j mod G; or sizes like [5, 2, 1] (sum J): consecutive blocks of those sizes (G = their number)
+    minT: 0,         // 0: every region has all T years; 3…T−1: histories of unequal length, from minT to T years, the earliest years missing (w = 0)
   };
 
   /**
@@ -285,11 +287,17 @@
     // region gets its own trend and year-to-year noise (fixed by volSeed), so the regions' volumes no longer
     // share one shape over the years (wⱼₜ ≠ aⱼgₜ): the case of real portfolios (S79).
     const vr = p.volNoise > 0 || p.volTrend > 0 ? rng(p.volSeed) : null;
+    // Unequal histories (Unequal.lean: obs j ⊆ T): region j starts late by start[j] years, its first cells have volume 0
+    // (unobserved; every estimator reads "observed" as w > 0). Lags cycle over 4 regions, 0, d, 2d/3, d/3 with d = T − minT,
+    // so the history length is not tied to the volume (regions j and j + 4 have equal lengths).
+    const minT = p.minT > 0 ? Math.min(Math.max(Math.round(p.minT), 3), T) : T;
+    const start = Array.from({ length: J }, (_, j) => Math.round((T - minT) * ((3 * j) % 4) / 3));
     for (let j = 0; j < J; j++) {
       const size = p.volume * Math.exp(p.spread * qnorm((j + 0.5) / J));
       const g = p.growth + (vr ? p.volTrend * vr.normal() : 0);
       const row = [];
       for (let t = 0; t < T; t++) row.push(size * Math.pow(Math.max(1 + g, 0.5), t - (T - 1) / 2) * (vr ? Math.exp(p.volNoise * vr.normal() - p.volNoise * p.volNoise / 2) : 1));
+      for (let t = 0; t < start[j]; t++) row[t] = 0;
       w.push(row);
     }
     // ρᵢⱼ: one common coefficient, or ρ^|i−j| for ordered regions (a country structure comes with group levels).
@@ -298,11 +306,14 @@
     // σⱼ²: region-specific noise; σ² stays the base (σⱼ = σ when noiseSpread = 0).
     const sigmaj2 = Array.from({ length: J }, (_, j) => (p.sigma * noiseFactor(j, p.noiseSpread)) ** 2);
     // Group levels (Hierarchical.lean, Bridge 4): L = τ²[(1 − φ)I + φ·same group], else τ²I.
-    const G = p.groups >= 2 ? Math.min(p.groups, J) : 0, phi = G ? Math.min(Math.max(p.phi, 0), 0.999) : 0;
-    const grp = G ? Array.from({ length: J }, (_, j) => j % G) : null, tau2 = p.tau * p.tau;
+    // Group sizes (countries of unequal size): `groupSizes` [n₁, …, n_G] with Σ n_g = J gives consecutive blocks, else region j in group j mod G.
+    const sizes = p.groups >= 2 && Array.isArray(p.groupSizes) ? p.groupSizes : null;
+    if (sizes && (sizes.length < 2 || sizes.some((x) => !(x >= 1) || x !== Math.round(x)) || sum(sizes) !== J)) throw new Error(`groupSizes must be at least two positive integers summing to J = ${J}`);
+    const G = sizes ? sizes.length : p.groups >= 2 ? Math.min(p.groups, J) : 0, phi = G ? Math.min(Math.max(p.phi, 0), 0.999) : 0;
+    const grp = sizes ? sizes.flatMap((n, g) => new Array(n).fill(g)) : G ? Array.from({ length: J }, (_, j) => j % G) : null, tau2 = p.tau * p.tau;
     const L = Array.from({ length: J }, (_, i) => Array.from({ length: J }, (_, j) =>
       i === j ? tau2 : grp && grp[i] === grp[j] ? phi * tau2 : 0));
-    const truth = { mu: 1, tau2, sigma2: p.sigma * p.sigma, sigmaj2, rho, L, grp, phi };
+    const truth = { mu: 1, tau2, sigma2: p.sigma * p.sigma, sigmaj2, rho, L, grp, phi, start };
     return { params: p, J, T, w, truth };
   }
 
@@ -370,8 +381,8 @@
     const withGrp = (d) => (truth.grp ? Object.assign(d, { grp: Object.freeze(truth.grp.slice()) }) : d);
     if (params.ordered) {
       const E = [];
-      for (let t = 0; t < T; t++) E.push(orderedNoise(J, Math.max(rho, 0), r, ns, nz, (j) => regionDraw(world, r, j, w[j][t])));
-      for (let j = 0; j < J; j++) X.push(E.map((e, t) => levels[j] + sig[j] / Math.sqrt(w[j][t]) * e[j]));
+      for (let t = 0; t < T; t++) E.push(orderedNoise(J, Math.max(rho, 0), r, ns, nz, (j) => regionDraw(world, r, j, w[j][t] > 0 ? w[j][t] : 1)));
+      for (let j = 0; j < J; j++) X.push(E.map((e, t) => (w[j][t] > 0 ? levels[j] + sig[j] / Math.sqrt(w[j][t]) * e[j] : 0)));
       return { levels, groupEffects: groupEff, data: Object.freeze(withGrp({ w: w.map((row) => Object.freeze(row.slice())), X })) };
     }
     const eta = [];
@@ -379,8 +390,9 @@
     for (let j = 0; j < J; j++) {
       const row = [];
       for (let t = 0; t < T; t++) {
-        const eps = a * eta[t] + b * regionDraw(world, r, j, w[j][t]);
-        row.push(levels[j] + sig[j] / Math.sqrt(w[j][t]) * eps);
+        // an unobserved cell (w = 0, before the region's start) still consumes its draw, so the other cells keep their stream
+        const eps = a * eta[t] + b * regionDraw(world, r, j, w[j][t] > 0 ? w[j][t] : 1);
+        row.push(w[j][t] > 0 ? levels[j] + sig[j] / Math.sqrt(w[j][t]) * eps : 0);
       }
       X.push(row);
     }
@@ -389,6 +401,38 @@
   }
 
   // ---------------------------------------------------------------- shared building blocks
+
+  /**
+   * The observed history of each region: Tⱼ = #{t: wⱼₜ > 0} (unobserved cells have volume 0, unequal histories:
+   * Unequal.lean's obs j), their average Teff (= T for equal histories; the T in the variance rules of the plug-in
+   * thresholds θ̂, ρ̂-taper, which are approximate for ragged data), and whether the histories differ.
+   */
+  function histLen(data) {
+    const n = data.w.map((row) => row.filter((x) => x > 0).length), T = data.w[0].length;
+    return { n, Teff: sum(n) / n.length, ragged: n.some((x) => x !== T) };
+  }
+
+  /** Estimators that read the full table (cross-fitting, balance, fourth-moment diagnostics) are not yet defined for unequal histories. */
+  function requireFull(data, what) {
+    if (histLen(data).ragged) throw new Error(`${what} is not defined for unequal history lengths yet`);
+  }
+
+  /**
+   * Per-pair count nᵢⱼ = |Tᵢⱼ| − Σ_{Tᵢⱼ} wᵢₜ/wᵢ* − Σ_{Tᵢⱼ} wⱼₜ/wⱼ* of eq. (39) for unequal histories (Unequal.count),
+   * which replaces T − 2 (equal histories: exactly T − 2; i = j: Tⱼ − 2).
+   */
+  function pairCounts(data, wt) {
+    const J = data.w.length, T = data.w[0].length, N = [];
+    for (let i = 0; i < J; i++) {
+      N.push([]);
+      for (let j = 0; j < J; j++) {
+        let n = 0, ai = 0, aj = 0;
+        for (let t = 0; t < T; t++) if (data.w[i][t] > 0 && data.w[j][t] > 0) { n++; ai += data.w[i][t]; aj += data.w[j][t]; }
+        N[i].push(n - ai / wt[i] - aj / wt[j]);
+      }
+    }
+    return N;
+  }
 
   /** Cohort means μ̂ⱼ = Σₜ wⱼₜXⱼₜ / wⱼ* (eq. (29): a = w/w*). */
   function cohortMeans(data) {
@@ -583,10 +627,10 @@
 
   // ---------------------------------------------------------------- next year (G6)
 
-  /** Next year's volumes: this year's mean wⱼ* / T, times a factor (default 1). */
+  /** Next year's volumes: the region's mean observed yearly volume wⱼ* / Tⱼ, times a factor (default 1). */
   function nextVolumes(data, factor) {
-    const T = data.w[0].length, f = factor == null ? 1 : factor;
-    return data.w.map((row) => f * sum(row) / T);
+    const n = histLen(data).n, f = factor == null ? 1 : factor;
+    return data.w.map((row, j) => f * sum(row) / n[j]);
   }
 
   /**
@@ -683,10 +727,11 @@
    * FINDINGS.md: σ̂² averages the J cohort estimates).
    */
   function fitBS(data) {
-    const J = data.X.length, T = data.X[0].length;
+    const J = data.X.length, n = histLen(data).n;
     const { wt, m } = cohortMeans(data);
-    const sj2 = m.map((mj, j) => sum(data.X[j].map((x, t) => data.w[j][t] * (x - mj) * (x - mj))) / (T - 1));
-    const sigma2 = sum(sj2) / J;
+    // unobserved cells have w = 0, so they add nothing; σ̂² pools the regions by degrees of freedom Tⱼ − 1 (= the plain mean of σ̂ⱼ² for equal histories)
+    const df = sum(n) - J;
+    const sigma2 = sum(m.map((mj, j) => sum(data.X[j].map((x, t) => data.w[j][t] * (x - mj) * (x - mj))))) / df;
     const wall = sum(wt), mw = sum(m.map((x, j) => wt[j] * x)) / wall;
     const tauRaw = (sum(m.map((x, j) => wt[j] * (x - mw) * (x - mw))) - (J - 1) * sigma2) /
       (wall - sum(wt.map((x) => x * x)) / wall);
@@ -730,7 +775,7 @@
    * Sᵢⱼ = Σₜ √(wᵢₜwⱼₜ). On the diagonal this is σ̂ⱼ²/wⱼ* (eq. (41)).
    */
   function sigmaHat(data) {
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data);
+    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), N = pairCounts(data, wt);
     const S = [], Sig = [];
     for (let i = 0; i < J; i++) {
       S.push([]); Sig.push([]);
@@ -740,7 +785,8 @@
           const r = Math.sqrt(data.w[i][t] * data.w[j][t]);
           s += r; q += r * (data.X[i][t] - m[i]) * (data.X[j][t] - m[j]);
         }
-        S[i].push(s); Sig[i].push(q / (s + (T - 2) * wt[i] * wt[j] / s));
+        // no common year (s = 0): nothing is known about the pair's covariance, the entry is 0 (as in the Lean estimator, den = 0)
+        S[i].push(s); Sig[i].push(s > 0 ? q / (s + N[i][j] * wt[i] * wt[j] / s) : 0);
       }
     }
     return { wt, m, S, Sig };
@@ -839,7 +885,7 @@
    * independent). Prefers the taper when its loss is smaller. No tuning constant.
    */
   function taperSignal(data) {
-    const est = sigmaHat(data), Sig = est.Sig, T = data.X[0].length;
+    const est = sigmaHat(data), Sig = est.Sig, T = histLen(data).Teff;
     const tr = taperRho(Sig, T, (i, j) => Math.abs(i - j)), lags = tr.lags;
     const np = sum(lags.map((g) => g.n)), rbar = sum(lags.map((g) => g.n * g.r)) / np;
     const V = (r) => (1 - r * r) ** 2 / (T - 1);
@@ -899,6 +945,7 @@
    * dependent, so the SEs are then too small). Null when T < 3 or the pooled σ⁴ is not positive.
    */
   function noiseShape(data) {
+    requireFull(data, 'noiseShape');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data);
     if (T < 3) return null;
     let k3 = 0, s3 = 0, k4 = 0, s4 = 0;
@@ -940,6 +987,7 @@
    * Returns null when τ̂² = 0 (no credibility to trade).
    */
   function gainPrice(data, opts) {
+    requireFull(data, 'gainPrice (corrBS g/p)');
     const gammaL = (opts && opts.gammaL) || 0;
     const f = fitVC(data), J = f.means.length, T = data.X[0].length, wt = data.w.map(sum), wall = sum(wt);
     const K = f.K, t2 = f.tau2;
@@ -1063,7 +1111,7 @@
    * Null when the groups are missing or a class of pairs is empty (φτ² not identified).
    */
   function fitGroupLevels(data) {
-    const grp = data.grp, J = data.X.length, T = data.X[0].length;
+    const grp = data.grp, J = data.X.length, T = histLen(data).Teff;
     if (!grp) return null;
     const p = vcEstimate(data), { m, wt, Sig } = p;
     const pairs = [];
@@ -1214,6 +1262,7 @@
    * the oracle). Returns { theta, rbar }.
    */
   function covTheta(data, kappa, opts) {
+    requireFull(data, 'covTheta');
     const o = opts || {}, { wt, S, Sig } = sigmaHat(data), J = Sig.length;
     let s = 0, n = 0;
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { s += Sig[i][j] / Math.sqrt(Sig[i][i] * Sig[j][j]); n++; }
@@ -1297,6 +1346,7 @@
    * fourth cumulants (default 0: normal theory). Returns { theta, rbar, V }.
    */
   function corrTheta(data, opts) {
+    requireFull(data, 'corrTheta');
     const o = opts || {}, { wt, Sig } = sigmaHat(data), J = Sig.length;
     let s = 0, n = 0;
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { s += Sig[i][j] / Math.sqrt(Sig[i][i] * Sig[j][j]); n++; }
@@ -1349,7 +1399,7 @@
     const project = !o.common && o.project !== false;
     const proj = project ? projectPSD(Sig) : null, SigK = proj ? proj.P : Sig;
     const psd = isPSD(SigK), diagPos = SigK.every((row, j) => row[j] > 0);
-    const T = data.X[0].length, dist = o.taper === 'distance';
+    const T = histLen(data).Teff, dist = o.taper === 'distance';   // Teff: the variance rules of θ̂, ρ̂-taper use the average history (approximate if ragged)
     let theta = null, thetaFit = null, K = null, rhoT = null, rhoFit = null, lags = null;
     if (dist) {
       const tr = o.rho != null ? { rho: o.rho, lags: null } : taperRho(Sig, T, (i, j) => Math.abs(i - j));
@@ -1460,8 +1510,8 @@
    * Equal volumes: λ = (T−1)³/(T(T−2)(T−3)), μ = −2/(T(T−3)) (VcW.integral_vcWCorr_equal). T ≤ 3
    * (no solution): λ matches the σ⁴ part only, μ = 0 (unbiased under normal noise, low under skew).
    */
-  function vcWCoef(w) {
-    const T = w.length, ws = sum(w), a = w.map((x) => x / ws), c = T / (T - 1);
+  function vcWCoef(wAll) {
+    const w = wAll.filter((v) => v > 0), T = w.length, ws = sum(w), a = w.map((x) => x / ws), c = T / (T - 1);
     const D = (t, s) => (t === s ? 1 : 0) - a[s];
     const v1 = w.map((x) => 1 / x), k1 = w.map((x) => 1 / (x * x));
     const Ab = [];
@@ -1495,7 +1545,7 @@
    * K̂ = Σ̂ + τ̂²I ≻ 0 by Model.K_posDef (the ρ-table 1 / ρ̂ is PSD for ρ̂ ∈ [0, 1)).
    */
   function vcEstimate(data, opts) {
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data);
+    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), nj = histLen(data).n, N = pairCounts(data, wt);
     const S = [], Q = [];
     for (let i = 0; i < J; i++) {
       S.push([]); Q.push([]);
@@ -1505,13 +1555,14 @@
         S[i].push(s); Q[i].push(q);
       }
     }
-    const own = Q.map((row, j) => row[j] / (T - 1));
+    const own = Q.map((row, j) => row[j] / (nj[j] - 1));   // Tⱼ − 1: each region's own history
     // opts.vcW: 'kappa' (default, the volume-aware Wⱼ below) or 'own' (Wⱼ from the region's own yearly terms,
     // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds, S89; ζⱼ = 1 for a loss-free region).
     const ownW = !!(opts && (opts.vcW === 'own' || opts.corrW || opts.pooled));   // pooled: ζⱼ = 0, the plain mean as before
     const W = own.map((sj, j) => {
-      const u = data.X[j].map((x, t) => data.w[j][t] * (x - m[j]) ** 2 * T / (T - 1));
-      const raw = sum(u.map((x) => (x - sj) ** 2)) / (T * (T - 1));
+      const k = nj[j], u = [];
+      for (let t = 0; t < T; t++) if (data.w[j][t] > 0) u.push(data.w[j][t] * (data.X[j][t] - m[j]) ** 2 * k / (k - 1));
+      const raw = sum(u.map((x) => (x - sj) ** 2)) / (k * (k - 1));
       // opts.corrW: the corrected Wⱼ, unbiased (Finding 47); off by default: it worsens the rates (S80).
       if (!(opts && opts.corrW)) return raw;
       const { lam, mu } = vcWCoef(data.w[j]);
@@ -1522,7 +1573,8 @@
     // { tau: x } adds x to τ̂².
     const P = opts && opts.perturb;
     if (P && P.own) { own[P.own[0]] *= P.own[1]; W[P.own[0]] *= P.own[1] ** 2; }
-    let pooled = sum(own) / J, betweenRaw, kappa = null;
+    // the pooled σ̂²: regions weighted by their degrees of freedom Tⱼ − 1, as BS (the plain mean for equal histories)
+    let pooled = sum(own.map((x, j) => (nj[j] - 1) * x)) / (sum(nj) - J), betweenRaw, kappa = null;
     if (ownW) betweenRaw = sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - sum(W) / J;
     else {
       // Default (S89, S91 follow-up): Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄, the exact noise of σ̂ⱼ² for cells with
@@ -1562,7 +1614,7 @@
     // opts.rhoOwn (G1c, Finding 48, S81: not a default): ρ̂'s denominator from the own σ̂ⱼ instead of the σ̃ⱼ.
     const sdr = opts && opts.rhoOwn ? own.map(Math.sqrt) : sd;
     let qn = 0, qa = 0;
-    for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { qn += Q[i][j]; qa += sdr[i] * sdr[j] * ((T - 2) + S[i][j] ** 2 / (wt[i] * wt[j])); }
+    for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { qn += Q[i][j]; qa += sdr[i] * sdr[j] * (N[i][j] + S[i][j] ** 2 / (wt[i] * wt[j])); }
     if (P && P.q) qn += P.q * qa;
     const rhoRaw = qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
@@ -1687,6 +1739,7 @@
    * `drift` = maxⱼₜ |wⱼₜ/wⱼ* − w·ₜ/w**|, 0 iff the shares are stable. `bsZ`: Bühlmann–Straub's z (fitBS).
    */
   function blupThreeMeans(data, opts) {
+    requireFull(data, 'blupThreeMeans');
     const f = fitVC(data, opts), m = f.means, J = m.length, wt = data.w.map(sum), wall = sum(wt), T = data.w[0].length;
     const r = f.rho, t2 = f.tau2, s = f.sigma2.map((x, i) => Math.sqrt(x / wt[i])), d = s.map((x) => t2 + (1 - r) * x * x);
     const S = sum(s.map((x, i) => x / d[i])), Q = sum(s.map((x, i) => x * x / d[i])), g = r * S / (1 + r * Q);
@@ -1712,6 +1765,7 @@
    * (Cauchy–Schwarz), so ratio ≤ equi, with equality for stable volume shares.
    */
   function totalNoise(data, opts) {
+    requireFull(data, 'totalNoise');
     const f = fitVC(data, opts), wt = data.w.map(sum), J = wt.length;
     const N = f.K.map((row, i) => row.map((x, k) => (i === k ? x - f.tau2 : x)));
     let full = 0;
@@ -1741,6 +1795,7 @@
    */
   const cfCache = new WeakMap();
   function crossFitLevel(data) {
+    requireFull(data, 'crossFitLevel');
     if (cfCache.has(data)) return cfCache.get(data);
     const J = data.X.length, T = data.X[0].length, wt = data.w.map(sum), wall = sum(wt);
     const pi = Array.from({ length: T }, (_, t) => sum(data.w.map((row) => row[t])) / wall);
@@ -1771,6 +1826,7 @@
    * whatever the fit. The weights shown are first order (c̄ in place of the year-specific c̄⁽ˢ⁾).
    */
   function balanceFit(f, data, opts) {
+    requireFull(data, 'balanceFit');
     const { wt, m } = cohortMeans(data), wall = sum(wt);
     const cf = opts && opts.target === 'crossFit' ? crossFitLevel(data) : null;
     const D = cf ? cf.level - sum(wt.map((x, j) => x * f.rates[j])) / wall : sum(wt.map((x, j) => x * (m[j] - f.rates[j]))) / wall;
@@ -1820,6 +1876,7 @@
    * cross-fitted level is not available (then exposure balance, as balanceFit).
    */
   function balanceAuto(f, data) {
+    requireFull(data, 'balanceAuto');
     const cf = crossFitLevel(data), W = weightsOf(f);
     if (!W || !f.K || !(f.tau2 >= 0)) {
       const b = balanceFit(f, data, { target: 'crossFit' });
@@ -2236,7 +2293,7 @@
     const r = rng(seed), rn = rng((seed ^ 0x5bd1e995) >>> 0), fl = floorBlend(world);
     const Dstar = fl.K.map((_, j) => (hasGroups(world) ? blupWeightL(fl.K, world.truth.L, j) : blupWeight(fl.K, world.truth.tau2, j)));
     const wt = world.w.map(sum), wall = sum(wt);
-    const wNext = wt.map((x) => (nextFactor == null ? 1 : nextFactor) * x / world.T);
+    const nObs = histLen(world).n, wNext = wt.map((x, j) => (nextFactor == null ? 1 : nextFactor) * x / nObs[j]);
     const ftheory = sum(floorForecast(world, wNext).mse.map((m, j) => wt[j] * m)) / wall;
     const acc = {};
     for (const id of ids.concat(['floor', 'floorBlup'])) acc[id] = { s: 0, ss: 0, f: 0, ff: 0, b: 0, bb: 0, c: 0, cc: 0, rs: 0, rss: 0, m: 0, mm: 0, rm: wt.map(() => 0), rmm: wt.map(() => 0), warn: 0, flags: {}, expected: {} };
@@ -2337,6 +2394,7 @@
   }
 
   function crossSkew(data) {
+    requireFull(data, 'crossSkew');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
     const sd = r.map((row, j) => Math.sqrt(sum(row.map((x, t) => w[j][t] * x * x)) / (T - 1)));
@@ -2362,6 +2420,7 @@
    * Noisy one by one; skewBias sums many of them. Returns K(a, b, c), symmetric.
    */
   function crossThird(data) {
+    requireFull(data, 'crossThird');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
     const tab = new Map(), key = (a, b, c) => [a, b, c].sort((x, y) => x - y).join(',');
@@ -2471,6 +2530,7 @@
    * Returns { kappa, g, kmean(i, k, l) } with kmean the third cumulants of the means (levels + noise).
    */
   function levelThird(data, K) {
+    requireFull(data, 'levelThird');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w, wall = sum(wt);
     const v = wt.map((x) => x / wall), g = v.map((_, j) => v.map((vi, i) => (i === j ? 1 : 0) - vi));
     const memo = new Map();
@@ -2535,6 +2595,7 @@
   }
 
   function noiseDiagnostics(data, opts) {
+    requireFull(data, 'noiseDiagnostics');
     const q = (opts && opts.q) || 1.5;
     const J = data.X.length, T = data.X[0].length;
     const part = (j, ts) => {
@@ -2635,6 +2696,6 @@
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
-    nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
+    histLen, pairCounts, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
   };
 });

@@ -335,11 +335,20 @@ One chat per step; none needs Lean except step 5.
   BLUP with true parameters in country worlds; the BLUP on the full damped `K̂` wins only with
   J = 20 and strong structure, and is worst at T = 5. For step 4: a group-structured `K̂` (ρ within
   and between) with a BLUP on it, and a world switch for countries.
-- [ ] 4. Unequal lengths and group levels (world and fit). Offline support.
+- [ ] 4. Unequal lengths and group levels (world and fit). Offline support. *(Engine done; page switches and offline open.)*
   *Group levels done 2026-11-27:* world switch (G groups, region j in group j mod G, slider `φ`), group-aware
   floors (`bestBlendWeightsL`, BLUP with `L`), fit "BLUP groups" (`fitGroupLevels`: pairs with the eq. (39)
   noise estimates, volume-weighted first pass, one GLS pass, BLUP with `L̂`; `fitGroups`: groups or none by
-  leave-one-year-out score), tests. Open: unequal lengths; group sizes other than `j mod G`.
+  leave-one-year-out score), tests.
+  *Unequal lengths and group sizes done 2026-12-03 (engine; the page has no switch yet):* world params `minT` (histories
+  from `minT` ≥ 3 to `T` years, the earliest years missing: `w = 0`, lags cycling over 4 regions so length is not tied to
+  volume) and `groupSizes` (blocks like `[5, 2, 1]`). Fits read "observed" as `w > 0`: BS pools `σ̂²` by `Tⱼ − 1`;
+  `sigmaHat`, corrBS (`vcEstimate`), `ρ̂` use the per-pair count `nᵢⱼ` of `Unequal.count` instead of `T − 2` (`pairCounts`);
+  corr, taper and groups use the average history in their `(T − 1)` variance rules (approximate). Next year's volume is
+  `wⱼ*/Tⱼ`. Supported: bs, vc, blup, blupPool, corr, corrC, taper, grp, own, pool, jackknife MSEP, floors (exact, with
+  groups too). Refused with an error (full table needed): cross-fitting, balance, noise diagnostics, skew bias, corrBS g/p.
+  Tests: `engine-ragged.test.js` (fit equals BS at `ρ̂ = 0`, `β² = 0`; `σ̂ᵢⱼρᵢⱼ^` unbiased; true-`K` floor exact by simulation).
+  Open: page switches for `minT` and group sizes; offline support.
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few

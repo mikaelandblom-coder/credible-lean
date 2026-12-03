@@ -1,0 +1,170 @@
+// Unequal history lengths and group sizes in the app's world and fits (studies/PLAN.md §7, step 4).
+// Unobserved cells have volume 0 (Unequal.lean: obs j ⊆ T); every estimator reads "observed" as w > 0.
+// Run: node --test app/engine-ragged.test.js
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const E = require('./engine.js');
+const { close, sum } = require('./test-util.js');
+
+const RAGGED = { J: 6, T: 8, minT: 4, rho: 0.5, noiseSpread: 1 };
+
+test('World: histories from minT to T, early cells unobserved (w = 0, X = 0), lengths not tied to volume', () => {
+  const world = E.makeWorld(RAGGED), { T } = world, n = E.histLen(world).n;
+  assert.deepEqual(world.truth.start, [0, 4, 3, 1, 0, 4]);
+  assert.deepEqual(n, [8, 4, 5, 7, 8, 4]);
+  assert.ok(E.histLen(world).ragged && Math.min(...n) === RAGGED.minT && Math.max(...n) === T);
+  world.w.forEach((row, j) => row.forEach((x, t) => assert.equal(x > 0, t >= world.truth.start[j], `w[${j}][${t}]`)));
+  const r = E.rng(3);
+  for (let k = 0; k < 20; k++) for (const ordered of [false, true]) {
+    const { data } = E.draw(E.makeWorld(Object.assign({}, RAGGED, { ordered })), r);
+    data.X.forEach((row, j) => row.forEach((x, t) => {
+      assert.ok(Number.isFinite(x), 'X finite');
+      if (!(data.w[j][t] > 0)) assert.equal(x, 0, 'unobserved cell');
+    }));
+  }
+  // off by default, and the equal-history world is untouched
+  assert.ok(!E.histLen(E.makeWorld({})).ragged);
+  assert.equal(E.makeWorld({ minT: 8, T: 8 }).w[1].every((x) => x > 0), true);
+  assert.equal(E.makeWorld({ minT: 1, T: 8 }).truth.start.every((s) => s <= 5), true, 'minT clamped to 3');
+});
+
+test('Pair counts nᵢⱼ (Unequal.count): T − 2 for equal histories, Tⱼ − 2 on the diagonal, 0 where nothing is shared', () => {
+  const full = E.makeWorld({ J: 4, T: 6 }), wt = full.w.map(sum), N = E.pairCounts({ w: full.w }, wt);
+  N.forEach((row) => row.forEach((x) => close(x, 4, 1e-12, 'T − 2')));
+  const world = E.makeWorld(RAGGED), W = world.w.map(sum), M = E.pairCounts({ w: world.w }, W), n = E.histLen(world).n;
+  n.forEach((x, j) => close(M[j][j], x - 2, 1e-12, `n_${j}${j}`));
+  M.forEach((row, i) => row.forEach((x, j) => close(x, M[j][i], 1e-12, 'symmetric')));
+  const disjoint = { w: [[1, 1, 0, 0], [0, 0, 1, 1]] };
+  close(E.pairCounts(disjoint, [2, 2])[0][1], 0 - 0 - 0, 1e-12, 'no common year');
+});
+
+test('Floor: true K is exact in a ragged world (covariance of the means, floor MSE within 4 SE of simulation)', () => {
+  const world = E.makeWorld(Object.assign({}, RAGGED, { rho: 0.5 })), K = E.trueK(world), { J, truth } = world;
+  const r = E.rng(5), n = 40000, cov = Array.from({ length: J }, () => new Array(J).fill(0));
+  const fl = E.floorBlend(world), wt = world.w.map(sum), wall = sum(wt);
+  let s = 0, ss = 0;
+  for (let k = 0; k < n; k++) {
+    const { levels, data } = E.draw(world, r), m = E.cohortMeans(data).m, e = m.map((x, j) => x - levels[j]);
+    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) cov[i][j] += e[i] * e[j] / n;
+    const q = E.weightedSE(data, fl.apply(data).rates, levels);
+    s += q; ss += q * q;
+  }
+  for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) {
+    const exact = K[i][j] - (i === j ? truth.tau2 : 0);
+    const scale = Math.sqrt((K[i][i] - truth.tau2) * (K[j][j] - truth.tau2));
+    assert.ok(Math.abs(cov[i][j] - exact) < 0.06 * scale, `cov(${i},${j}) ${cov[i][j]} vs ${exact}`);
+  }
+  const exact = sum(wt.map((w, j) => w * E.blendMSE(K, truth.tau2, fl.b, fl.s2, j, fl.z[j]))) / wall;
+  const mean = s / n, se = Math.sqrt((ss / n - mean * mean) / n);
+  assert.ok(Math.abs(mean - exact) < 4 * se, `floor: simulated ${mean} vs exact ${exact} (se ${se})`);
+});
+
+test('σ̂ᵢⱼρᵢⱼ^ (eq. (39) with nᵢⱼ) is unbiased for the noise covariance in a ragged world (Unequal.sigRhoHat_unbiased)', () => {
+  const world = E.makeWorld(RAGGED), K = E.trueK(world), r = E.rng(7), n = 20000, J = world.J;
+  const mean = Array.from({ length: J }, () => new Array(J).fill(0)), m2 = Array.from({ length: J }, () => new Array(J).fill(0));
+  for (let k = 0; k < n; k++) {
+    const Sig = E.sigmaHat(E.draw(world, r).data).Sig;
+    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) { mean[i][j] += Sig[i][j] / n; m2[i][j] += Sig[i][j] ** 2 / n; }
+  }
+  for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) {
+    const exact = K[i][j] - (i === j ? world.truth.tau2 : 0), se = Math.sqrt(Math.max(m2[i][j] - mean[i][j] ** 2, 0) / n);
+    assert.ok(Math.abs(mean[i][j] - exact) < 4.5 * se + 1e-12, `Σ̂(${i},${j}): ${mean[i][j]} vs ${exact} (se ${se})`);
+  }
+});
+
+test('BS on ragged data: σ̂² pooled by degrees of freedom Tⱼ − 1, τ̂² as in eq. (13), from the observed cells only', () => {
+  const world = E.makeWorld(RAGGED), { data } = E.draw(world, E.rng(9)), f = E.fitBS(data), n = E.histLen(data).n;
+  let ss = 0;
+  const wt = [], m = [];
+  data.X.forEach((row, j) => {
+    const obs = row.map((x, t) => [x, data.w[j][t]]).filter((p) => p[1] > 0), W = sum(obs.map((p) => p[1]));
+    wt.push(W); m.push(sum(obs.map((p) => p[0] * p[1])) / W);
+    ss += sum(obs.map((p) => p[1] * (p[0] - m[j]) ** 2));
+  });
+  const sigma2 = ss / (sum(n) - n.length), wall = sum(wt), mw = sum(m.map((x, j) => wt[j] * x)) / wall;
+  close(f.sigma2, sigma2, 1e-12, 'σ̂²');
+  const tau = (sum(m.map((x, j) => wt[j] * (x - mw) ** 2)) - (m.length - 1) * sigma2) / (wall - sum(wt.map((x) => x * x)) / wall);
+  close(f.tau2, Math.max(tau, 0), 1e-12, 'τ̂²');
+  f.means.forEach((x, j) => close(x, m[j], 1e-12, 'μ̂ⱼ'));
+});
+
+test('Correlated BS (vc) equals BS on ragged data when ρ̂ = 0 and all σ̃ⱼ equal (β² = 0)', () => {
+  const r = E.rng(17);
+  let checked = 0;
+  for (const params of [{ rho: 0, J: 6, T: 8, minT: 4 }, { rho: 0, J: 4, T: 5, minT: 3, spread: 2 }, { rho: 0, J: 12, T: 10, minT: 5, tau: 0.03 }]) {
+    const world = E.makeWorld(params);
+    for (let k = 0; k < 400; k++) {
+      const { data } = E.draw(world, r), f = E.fitVC(data);
+      if (f.rhoRaw > 0 || f.between > 0) continue;
+      const bs = E.fitBS(data);
+      f.rates.forEach((x, j) => { close(x, bs.rates[j], 1e-9, 'rate'); close(f.z[j], bs.z[j], 1e-9, 'z'); close(f.b[j], bs.b[j], 1e-9, 'b'); });
+      checked++;
+    }
+  }
+  assert.ok(checked > 100, `only ${checked} draws with ρ̂ = 0 and β² = 0`);
+});
+
+test('Ragged fits: K̂ ≻ 0, finite rates, jackknife MSEP and simulate run for the supported models', () => {
+  const world = E.makeWorld(RAGGED), r = E.rng(11);
+  for (let k = 0; k < 30; k++) {
+    const { data } = E.draw(world, r);
+    for (const id of ['bs', 'vc', 'blup', 'blupPool', 'corr', 'corrC', 'own', 'pool']) {
+      const f = E.MODELS[id].fit(data);
+      assert.ok(f.rates.every(Number.isFinite), `${id}: rates finite`);
+      if (f.K) assert.ok(E.cholesky(f.K), `${id}: K̂ ≻ 0`);
+    }
+    const ms = E.jackknifeMSEP(data);
+    assert.ok(ms.typical.every((x) => Number.isFinite(x) && x >= 0), 'jackknife MSEP finite');
+  }
+  const res = E.simulate(world, ['bs', 'vc', 'blup'], 200, 13);
+  for (const id of ['bs', 'vc', 'blup', 'floor']) assert.ok(Number.isFinite(res[id].mse) && Number.isFinite(res[id].fmse), `${id} mse`);
+  assert.ok(res.floor.mse < res.bs.mse, 'the true-K floor beats BS');
+});
+
+test('Ragged fits: next year’s volume is a region’s own yearly mean wⱼ*/Tⱼ', () => {
+  const world = E.makeWorld(RAGGED), { data } = E.draw(world, E.rng(2)), n = E.histLen(data).n, V = E.nextVolumes(data);
+  V.forEach((x, j) => close(x, sum(data.w[j]) / n[j], 1e-12, 'wⱼ,next'));
+});
+
+test('Estimators that need the full table refuse unequal histories instead of returning wrong numbers', () => {
+  const { data } = E.draw(E.makeWorld(RAGGED), E.rng(4));
+  assert.throws(() => E.crossFitLevel(data), /unequal history/);
+  assert.throws(() => E.noiseDiagnostics(data), /unequal history/);
+  assert.throws(() => E.fitBS(data) && E.balanceAuto(E.fitBS(data), data), /unequal history/);
+  const full = E.draw(E.makeWorld({}), E.rng(4)).data;
+  assert.doesNotThrow(() => E.noiseDiagnostics(full));
+});
+
+test('Group sizes: consecutive blocks of the given sizes, level covariance L, group-aware floor, BLUP groups fit', () => {
+  const world = E.makeWorld({ J: 8, T: 6, groups: 3, groupSizes: [5, 2, 1], phi: 0.6, rho: 0.3 }), { grp, L, tau2 } = world.truth;
+  assert.deepEqual(grp, [0, 0, 0, 0, 0, 1, 1, 2]);
+  grp.forEach((gi, i) => grp.forEach((gj, j) => close(L[i][j], i === j ? tau2 : gi === gj ? 0.6 * tau2 : 0, 1e-12, `L[${i}][${j}]`)));
+  assert.deepEqual(E.makeWorld({ J: 8, groups: 3 }).truth.grp, [0, 1, 2, 0, 1, 2, 0, 1], 'default: j mod G');
+  assert.throws(() => E.makeWorld({ J: 8, groups: 3, groupSizes: [5, 2, 2] }), /groupSizes/);
+  assert.throws(() => E.makeWorld({ J: 8, groups: 2, groupSizes: [8] }), /groupSizes/);
+  const fl = E.floorBlend(world);
+  assert.ok(fl.z.every(Number.isFinite));
+  const r = E.rng(15);
+  for (let k = 0; k < 20; k++) {
+    const { data } = E.draw(world, r);
+    assert.deepEqual(Array.from(data.grp), grp);
+    const g = E.fitGroupLevels(data);
+    assert.ok(g && g.rates.every(Number.isFinite), 'BLUP groups: rates finite');
+    assert.ok(E.cholesky(g.K), 'K̂ (groups) ≻ 0');
+  }
+});
+
+test('Groups with unequal histories: BLUP groups still runs, and the group-aware floor is exact in the combined world', () => {
+  const world = E.makeWorld({ J: 8, T: 8, minT: 4, groups: 2, groupSizes: [6, 2], phi: 0.5, rho: 0.4 }), r = E.rng(19);
+  const fl = E.floorBlend(world), wt = world.w.map(sum), wall = sum(wt);
+  const exact = sum(wt.map((w, j) => w * E.blendMSEL(fl.K, world.truth.L, fl.b, j, fl.z[j]))) / wall;
+  let s = 0, ss = 0; const n = 20000;
+  for (let k = 0; k < n; k++) {
+    const { levels, data } = E.draw(world, r), q = E.weightedSE(data, fl.apply(data).rates, levels);
+    s += q; ss += q * q;
+    if (k < 15) assert.ok(E.fitGroupLevels(data).rates.every(Number.isFinite));
+  }
+  const mean = s / n, se = Math.sqrt((ss / n - mean * mean) / n);
+  assert.ok(Math.abs(mean - exact) < 4 * se, `floor ${mean} vs exact ${exact} (se ${se})`);
+});

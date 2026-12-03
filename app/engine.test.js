@@ -2,7 +2,7 @@
 // plus statistical checks with a fixed seed. The engine's tests are split by topic so CI runs them in parallel:
 // this file (thesis core, correlation fits, corrBS, premium, BLUP and the price of correlation, recipes),
 // engine-balance (plug-in bias and balance), engine-noise (noise shape, skew, heavy tails),
-// engine-fits (fitted K̂: taper, Σ̂ variance, groups, gain against price). Run: node --test app/*.test.js
+// engine-fits (fitted K̂: taper, Σ̂ variance, groups, gain against price), engine-ragged (unequal histories, group sizes). Run: node --test app/*.test.js
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
