@@ -340,7 +340,7 @@ One chat per step; none needs Lean except step 5.
   floors (`bestBlendWeightsL`, BLUP with `L`), fit "BLUP groups" (`fitGroupLevels`: pairs with the eq. (39)
   noise estimates, volume-weighted first pass, one GLS pass, BLUP with `L̂`; `fitGroups`: groups or none by
   leave-one-year-out score), tests.
-  *Unequal lengths and group sizes done 2026-12-03 (engine; the page has no switch yet):* world params `minT` (histories
+  *Unequal lengths and group sizes done 2026-12-03 (engine; page switches and offline support added the same day):* world params `minT` (histories
   from `minT` ≥ 3 to `T` years, the earliest years missing: `w = 0`, lags cycling over 4 regions so length is not tied to
   volume) and `groupSizes` (blocks like `[5, 2, 1]`). Fits read "observed" as `w > 0`: BS pools `σ̂²` by `Tⱼ − 1`;
   `sigmaHat`, corrBS (`vcEstimate`), `ρ̂` use the per-pair count `nᵢⱼ` of `Unequal.count` instead of `T − 2` (`pairCounts`);
@@ -348,7 +348,11 @@ One chat per step; none needs Lean except step 5.
   `wⱼ*/Tⱼ`. Supported: bs, vc, blup, blupPool, corr, corrC, taper, grp, own, pool, jackknife MSEP, floors (exact, with
   groups too). Refused with an error (full table needed): cross-fitting, balance, noise diagnostics, skew bias, corrBS g/p.
   Tests: `engine-ragged.test.js` (fit equals BS at `ρ̂ = 0`, `β² = 0`; `σ̂ᵢⱼρᵢⱼ^` unbiased; true-`K` floor exact by simulation).
-  Open: page switches for `minT` and group sizes; offline support.
+  Page: switches "Unequal histories" (shortest history `minT`) and, with groups, "Unequal group sizes" (blocks falling like
+  1/g, `groupSizesFor`); with ragged data the balance switch is off, the corrBS g/p fit leaves the menu, and the three-means,
+  total, spread, gain-against-price and noise panels say "not defined yet"; the fit panel notes the average history in the θ/taper
+  rules. Offline: `app/sw.js` (network first, cache fallback; the shell precached), copied by CI. Tests: `page.test.js`.
+  Open: the full-table estimators for unequal histories (cross-fit, balance, noise diagnostics).
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few

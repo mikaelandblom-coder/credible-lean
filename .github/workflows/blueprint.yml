@@ -207,7 +207,7 @@ jobs:
         run: |
           node --test app/*.test.js
           mkdir -p blueprint/web/app
-          cp -r app/index.html app/engine.js app/monthly.js app/crossed.js app/layers.js app/lines.js app/holdout.js app/manifest.webmanifest app/icons blueprint/web/app/
+          cp -r app/index.html app/engine.js app/monthly.js app/crossed.js app/layers.js app/lines.js app/holdout.js app/sw.js app/manifest.webmanifest app/icons blueprint/web/app/
 
       # The master thesis proposal: after the handbook, whose handbook.aux gives its result numbers (xr).
       - name: Build the thesis proposal

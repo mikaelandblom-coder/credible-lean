@@ -226,6 +226,16 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <label for="s-phi">Shared share φ <span class="sub">(cov within a group = φτ²)</span></label><input type="range" id="s-phi" min="0" max="0.95" step="0.05" value="0.5"><output id="o-phi"></output>
     </div>
     <p class="sub note" id="groups-note" hidden><b>Use it:</b> fit “BLUP groups”; it keeps the groups only when they win on held-out years. <b>Watch out:</b> with 2–4 groups φτ² is barely identified, so “groups or none” matters more than the weights.</p>
+    <div class="feature" id="gsizes-feature" hidden>
+      <input type="checkbox" id="f-gsizes"><label for="f-gsizes">Unequal group sizes <span class="sub">(one big country, small ones)</span></label>
+    </div>
+    <div class="feature">
+      <input type="checkbox" id="f-ragged"><label for="f-ragged">Unequal histories <span class="sub">(regions join at different times)</span></label>
+    </div>
+    <div class="row" id="ragged-row" hidden>
+      <label for="s-minT">Shortest history <span class="sub">(years; the others run up to Years)</span></label><input type="range" id="s-minT" min="3" max="20" step="1" value="4"><output id="o-minT"></output>
+    </div>
+    <p class="sub note" id="ragged-note" hidden><b>Use it:</b> regions that joined late have fewer years; the earliest years of each are missing. <b>Watch out:</b> the θ and taper rules take the <i>average</i> history as T, which is approximate here; balance, the cross-fit and the noise diagnostics are not defined for unequal histories yet and are switched off.</p>
     <div class="feature">
       <input type="checkbox" id="f-vol" checked><label for="f-vol">Volumes vary by year <span class="sub">(as in real portfolios)</span></label>
     </div>
@@ -247,7 +257,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <p><b>Group levels</b>: regions of one country share part φ of the level variance (region j is in group j mod G). Try “BLUP groups”. Paper: “Groups and shared levels”.</p>
       <p><b>Volumes vary by year</b>: each region grows at its own rate, with ±20% noise from year to year, as in real portfolios. Off: every region grows alike.</p>
       <p><b>Normal noise, shrinking shape, heavy tails</b>: the fits use only two moments; these switches change the noise’s shape, which reaches the rates through the variance estimates. Paper: “Beyond second moments”.</p>
-      <p><b>Not yet in the app</b>: regions observed over different periods (paper: “Cohorts observed over different periods”).</p>
+      <p><b>Unequal group sizes</b>: with groups, the regions form blocks of decreasing size (for J = 8, G = 3: 4, 3, 1) instead of region j in group j mod G.</p>
+      <p><b>Unequal histories</b>: regions observed over different periods; region j’s first years are missing (volume 0), lengths run from the shortest history to Years and are not tied to volume. Paper: “Cohorts observed over different periods”.</p>
     </details>
   </section>
 
@@ -258,6 +269,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
       <div><label for="m-ref">Reference</label><select id="m-ref"></select></div>
     </div>
     <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case. <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
+    <p class="sub note" id="fit-ragged-note" hidden><b>Unequal histories:</b> the θ and taper rules use the average history in place of T (approximate), and the balance switch is off.</p>
     <details class="more"><summary>More on the fits</summary>
       <p><b>BLUP</b> (recommended): corrBS’s <i>K̂</i> in the best linear unbiased predictor, which uses every other region individually, not only through the portfolio mean.</p>
       <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one; every parameter by a moment equation, nothing to tune, <i>K̂</i> positive definite by a theorem. Fitting <i>ρ̂</i> when there is no correlation costs almost nothing.</p>
@@ -556,6 +568,10 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 <script src="lines.js"></script>
 <script src="holdout.js"></script>
 <script>
+// Offline: cache the app shell (sw.js, network first). Only over http(s); a failure leaves the page as it was.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+</script>
+<script>
 'use strict';
 (function () {
   const E = window.Engine;
@@ -574,7 +590,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     { key: 'volume', label: 'Vehicle-years per region and year', min: 50, max: 5000, step: 50, fmt: (v) => v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v },
     { key: 'spread', label: 'How unequal the volumes are', min: 0, max: 2, step: 0.1, fmt: (v) => v.toFixed(1) },
   ];
-  const state = Object.assign({}, E.DEFAULTS, { rhoOn: false, rhoVal: 0.5, lomaxOn: false, lomaxVal: 3, groupsOn: false, groupsN: 2, phiVal: 0.5, volNoise: 0.2, volTrend: 0.05, fit: 'bs', ref: 'blup', balance: true, balanceAlways: false, seed: 12345, stepsOf: 'fit', next: 1 });
+  const state = Object.assign({}, E.DEFAULTS, { rhoOn: false, rhoVal: 0.5, lomaxOn: false, lomaxVal: 3, groupsOn: false, groupsN: 2, phiVal: 0.5, gsizesOn: false, raggedOn: false, minTVal: 4, volNoise: 0.2, volTrend: 0.05, fit: 'bs', ref: 'blup', balance: true, balanceAlways: false, seed: 12345, stepsOf: 'fit', next: 1 });
 
   const ws = $('world-sliders');
   for (const s of SLIDERS) {
@@ -601,11 +617,24 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
   grpBox.addEventListener('change', () => { state.groupsOn = grpBox.checked; showGroups(); update(); });
   grpIn.addEventListener('input', () => { state.groupsN = +grpIn.value; showGroups(); update(); });
   phiIn.addEventListener('input', () => { state.phiVal = +phiIn.value; showGroups(); update(); });
+  const gsBox = $('f-gsizes'), rgBox = $('f-ragged'), minTIn = $('s-minT');
+  const showRagged = () => {
+    $('gsizes-feature').hidden = !grpBox.checked;
+    $('o-minT').textContent = Math.min(+minTIn.value, state.T);
+    for (const id of ['ragged-row', 'ragged-note', 'fit-ragged-note']) $(id).hidden = !rgBox.checked;
+    $('f-balance').disabled = rgBox.checked;
+    $('f-balance-always').disabled = rgBox.checked || !state.balance;
+  };
+  grpBox.addEventListener('change', showRagged);
+  gsBox.addEventListener('change', () => { state.gsizesOn = gsBox.checked; update(); });
+  rgBox.addEventListener('change', () => { state.raggedOn = rgBox.checked; showRagged(); syncFitMenu(); update(); });
+  minTIn.addEventListener('input', () => { state.minTVal = +minTIn.value; showRagged(); update(); });
+  $('s-T').addEventListener('input', showRagged);
   // The switch balances to the cross-fitted level when its plug-in cost is negative (owner, 2026-11-27; Finding 46, S76);
   // the engine falls back to the cross-fitted (or exposure) balance when the rule has no linear weights.
   // "Always" (the bias-aware variant): the cross-fitted level in every draw, unbiased for the portfolio
   // (Core.Estimates.integral_crossFit_sub), at the price that the rule above avoids (BalanceCost, Finding 46).
-  const balTarget = () => (state.balance ? (state.balanceAlways ? 'crossFit' : 'auto') : false);
+  const balTarget = () => (state.balance && !state.raggedOn ? (state.balanceAlways ? 'crossFit' : 'auto') : false);
   $('f-balance').addEventListener('change', (e) => { state.balance = e.target.checked; $('f-balance-always').disabled = !state.balance; update(); });
   $('f-balance-always').addEventListener('change', (e) => { state.balanceAlways = e.target.checked; update(); });
   // Normal noise and Lomax claims exclude each other: ticking one unticks the other.
@@ -670,6 +699,14 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     }
     sel.addEventListener('change', () => { state[key] = sel.value; update(); });
   }
+  // Fits that read the full table (gain against price) are off with unequal histories; a selected one falls back to corrBS.
+  const NEEDS_FULL = ['vcGP'];
+  function syncFitMenu() {
+    for (const sel of [$('m-fit'), $('m-ref')]) {
+      for (const o of sel.options) if (NEEDS_FULL.includes(o.value)) o.disabled = state.raggedOn || !E.MODELS[o.value].ready;
+    }
+    for (const [sel, key] of [[$('m-fit'), 'fit'], [$('m-ref'), 'ref']]) if (state.raggedOn && NEEDS_FULL.includes(state[key])) { state[key] = 'vc'; sel.value = 'vc'; }
+  }
   const nextIn = $('s-next'), nextOut = $('o-next');
   const showNext = () => { nextOut.textContent = '×' + (+nextIn.value).toFixed(2); };
   showNext();
@@ -724,6 +761,14 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   // ---------- model
   let world = null;
+  /** G blocks of J regions, sizes falling like 1/g (J = 8, G = 3: 4, 3, 1); null when J < G (then region j in group j mod G). */
+  function groupSizesFor(J, G) {
+    if (J < G) return null;
+    const w = Array.from({ length: G }, (_, g) => 1 / (g + 1)), sw = sum(w), rem = J - G;
+    const sz = w.map((x) => 1 + Math.floor(rem * x / sw));
+    for (let g = 0, left = J - sum(sz); left > 0; g = (g + 1) % G, left--) sz[g]++;
+    return sz;
+  }
   function worldParams() {
     const p = {}; for (const k in E.DEFAULTS) p[k] = state[k];
     p.rho = state.rhoOn ? state.rhoVal : 0;
@@ -731,6 +776,8 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     p.lomax = state.lomaxOn ? state.lomaxVal : 0;
     p.groups = state.groupsOn ? state.groupsN : 0;
     p.phi = state.phiVal;
+    p.groupSizes = state.groupsOn && state.gsizesOn ? groupSizesFor(state.J, state.groupsN) : null;
+    p.minT = state.raggedOn ? state.minTVal : 0;
     return p;
   }
 
@@ -758,7 +805,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     // The BLUP in credibility form (Core.blupWeight_dotProduct): μ̂ᴮᴸᵁᴾ = μ̂_GLS + Ẑ(μ̂ − μ̂_GLS 1), Ẑ = L̂K̂⁻¹ = τ̂²K̂⁻¹ here;
     // the blend keeps only the diagonal, as one ẑⱼ on its own residual.
     const vc = E.fitVC(data);
-    if (vc.tau2 > 0 && vc.z) {
+    if (vc.tau2 > 0 && vc.z) try {
       const J = vc.K.length, Zr = Array.from({ length: J }, (_, j) => E.solve(vc.K, vc.K.map((_, i) => (i === j ? vc.tau2 : 0)))); // row j of τ̂²K̂⁻¹ (K̂ symmetric)
       const wtp = data.w.map(sum), ord = wtp.map((_, j) => j).sort((a, b) => wtp[a] - wtp[b]);
       $('price-data').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:10px 0 4px"><b>The BLUP as credibility</b> (corrBS's K̂, this draw): rate = μ̂_GLS + Σᵢ Ẑⱼᵢ(μ̂ᵢ − μ̂_GLS), Ẑ = τ̂²K̂⁻¹. Own: Ẑⱼⱼ on the region's own residual, next to the blend's ẑⱼ; borrowed: Σᵢ≠ⱼ Ẑⱼᵢ, the weight on other regions' residuals (negative under positive noise correlation: a shared bad year is subtracted). <span class="badge proved">proved</span> ${lean('Core.blupWeight_dotProduct')}.</p>
@@ -780,6 +827,9 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         const sf = (x) => pct(x / sp.floor, 1);
         $('price-data').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:10px 0 0"><b>How far apart are blend and BLUP?</b> Their spread S, the volume-weighted mean square of the difference in rate (needs no truth): typical difference ${pct(Math.sqrt(sp.S), 2)}, S = ${sf(sp.S)} of the blend’s MSE on K̂. A step θ from the blend towards the BLUP is no worse than the blend as long as the BLUP loses at most (1 − θ)S to it: ${[0.25, 0.5, 0.75].map((t) => `θ = ${t}: ${sf(sp.safe(t))}`).join(', ')}; the full step θ = 1 tolerates no loss. On K̂ taken as the truth the BLUP gains ${sf(sp.gainOnK)}, so any step looks safe; the true M₁ − M₀ also carries the BLUP’s price, not computed (Gain against price, below). One draw gives one value of a mean square, so S is rough with few regions. The app keeps θ = 1: a θ̂ fitted on a held-out year costs more than it can gain. <span class="badge proved">proved</span> ${lean('mixLoss_le_zero_iff')}, ${lean('integral_sq_mix')} (any distribution).</p>`);
       }
+    } catch (e) {
+      if (!E.histLen(data).ragged) throw e;
+      $('price-data').insertAdjacentHTML('beforeend', '<p class="sub" style="margin:10px 0 0"><b>BLUP as three means, total over regions, blend–BLUP spread:</b> not defined for unequal histories yet.</p>');
     }
     const bsTauLine = () => {
       const t = E.bsTauBias(world), parts = [];
@@ -804,6 +854,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   // ---------- gain against price (this draw, data only; studies S53–S57)
   function renderGainPrice(data) {
+    if (E.histLen(data).ragged) { $('gp-data').innerHTML = '<p class="sub" style="margin:10px 0 0"><b>Gain against price</b>: not defined for unequal histories yet.</p>'; return; }
     const g = E.gainPrice(data);
     if (!g) { $('gp-data').innerHTML = '<p class="sub" style="margin:10px 0 0"><b>Gain against price</b> (this draw): τ̂² = 0, so there is no credibility to trade and no choice to make.</p>'; return; }
     const ok = g.valid >= 0.5, pr = (x) => (ok ? '≈ ' + pct(x, 1) : 'outside the law’s range');
@@ -975,6 +1026,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   // ---------- noise shape (PLAN "Noise shape" step 1): skewness and variance against mean, from the data alone
   function renderNoise(data) {
+    if (E.histLen(data).ragged) { $('t-noise').innerHTML = '<p class="sub" style="margin:0">Noise diagnostics: not defined for unequal histories yet.</p>'; return; }
     const D = E.noiseDiagnostics(data), pr = world.params, wt = data.w.map(sum);
     const a = Math.sqrt(Math.max(pr.rho, 0)), b = Math.sqrt(1 - Math.max(pr.rho, 0));
     // Lomax claims: the region part's skewness E Y³/(√n (E Y²)^(3/2)) falls with the expected claims n,
