@@ -1582,8 +1582,9 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
 \begin{theorem}[Bühlmann--Straub is the best linear predictor when $\sigma_j^2 = f(\mu_j)$]\label{thm:bsZ_mse_optimal_of_levelNoise}
   \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}
   \leanok
-  In the setting of Theorem~\ref{thm:mse_affine_of_levelNoise}, with $\tau^2 = \operatorname{Var}L$,
-  $\bar\sigma^2 = \operatorname{E}S > 0$ and $Z = \tau^2W/(\tau^2W + \bar\sigma^2)$, the predictor
+  \uses{def:bsZ}
+  In the setting of Theorem~\ref{thm:mse_affine_of_levelNoise}, with $\tau^2 = \operatorname{Var}L > 0$,
+  $\bar\sigma^2 = \operatorname{E}S > 0$ and the classical $Z = W/(W + \bar\sigma^2/\tau^2)$ (Definition~\ref{def:bsZ}), the predictor
   $(1 - Z)\operatorname{E}L + Z\sum_t (w_t/W)X_t$ has MSE $\tau^2\bar\sigma^2/(\tau^2W + \bar\sigma^2)$, and no affine
   predictor from the class's own cells does better.
 \end{theorem}

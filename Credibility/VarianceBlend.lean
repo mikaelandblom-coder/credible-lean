@@ -1,6 +1,7 @@
 import Credibility.VcKappa
 import Credibility.Layers
 import Credibility.ForMathlib.Probability.Lyapunov
+import Credibility.BuhlmannStraub
 
 /-!
 # Blending the variance with the mean (Finding 68, distribution-free)
@@ -478,18 +479,18 @@ lemma bs_le_affineMse [Nonempty ι] {τ2 v0 : ℝ} (hτ : 0 ≤ τ2) (hv : 0 < v
   linarith
 
 /-- **Bühlmann–Straub's weights are the best linear ones even when `σⱼ² = f(μⱼ)`** (Finding 69).
-In the setting of `mse_affine_of_levelNoise`, with `τ² = Var L`, `σ̄² = E S > 0`, `W = Σwₜ` and
-`Z = τ²W/(τ²W + σ̄²)`, the BS predictor `(1 − Z)E L + Z Σₜ (wₜ/W)Xₜ` has MSE `τ²σ̄²/(τ²W + σ̄²)`, and
+In the setting of `mse_affine_of_levelNoise`, with `τ² = Var L > 0`, `σ̄² = E S > 0`, `W = Σwₜ` and
+the classical `Z = W/(W + σ̄²/τ²)` (`bsZ`), the BS predictor `(1 − Z)E L + Z Σₜ (wₜ/W)Xₜ` has MSE `τ²σ̄²/(τ²W + σ̄²)`, and
 no affine predictor `a + Σₜ cₜXₜ` of the class's own cells does better, however the variance
 depends on the level. A linear weight built on the class's own `σⱼ²` (a better estimate of it, or
 its true value) is not in this class; where `S` depends on `L` it loses to BS (S115). -/
 theorem bsZ_mse_optimal_of_levelNoise [Nonempty ι] (hm : m ≤ mΩ) {L S : Ω → ℝ} {e : ι → Ω → ℝ}
-    (w : ι → ℝ) (hw : ∀ t, 0 < w t) (hS : 0 < ∫ ω, S ω ∂P)
+    (w : ι → ℝ) (hw : ∀ t, 0 < w t) (hτ : 0 < Var[L; P]) (hS : 0 < ∫ ω, S ω ∂P)
     (hL : StronglyMeasurable[m] L) (hL2 : MemLp L 2 P) (he2 : ∀ t, MemLp (e t) 2 P)
     (h1 : ∀ t, P[e t | m] =ᵐ[P] 0)
     (h2 : ∀ t s, P[fun ω => e t ω * e s ω | m] =ᵐ[P] fun ω => if t = s then S ω / w t else 0)
     (a : ℝ) (c : ι → ℝ) :
-    let Z := Var[L; P] * (∑ t, w t) / (Var[L; P] * (∑ t, w t) + ∫ ω, S ω ∂P)
+    let Z := bsZ (Var[L; P]) (∫ ω, S ω ∂P) (fun (_ : Unit) => w) ()
     ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / (∑ r, w r) * (L ω + e t ω) - L ω) ^ 2 ∂P
         = Var[L; P] * (∫ ω, S ω ∂P) / (Var[L; P] * (∑ t, w t) + ∫ ω, S ω ∂P) ∧
       ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / (∑ r, w r) * (L ω + e t ω) - L ω) ^ 2 ∂P
@@ -499,7 +500,6 @@ theorem bsZ_mse_optimal_of_levelNoise [Nonempty ι] (hm : m ≤ mΩ) {L S : Ω �
   set v0 := ∫ ω, S ω ∂P
   set W := ∑ t, w t
   have hW : 0 < W := sum_pos (fun t _ => hw t) univ_nonempty
-  have hτ : 0 ≤ τ2 := variance_nonneg _ _
   have hD : 0 < τ2 * W + v0 := by positivity
   have hs : ∑ t, Z * w t / W = Z := by
     rw [← sum_div, ← mul_sum, mul_div_assoc, div_self hW.ne', mul_one]
@@ -509,13 +509,16 @@ theorem bsZ_mse_optimal_of_levelNoise [Nonempty ι] (hm : m ≤ mΩ) {L S : Ω �
     rw [sum_congr rfl fun t _ => this t, ← mul_sum, show ∑ i, w i = W from rfl]; field_simp
   have hval : ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / W * (L ω + e t ω) - L ω) ^ 2 ∂P
       = τ2 * v0 / (τ2 * W + v0) := by
-    have hZ : Z = τ2 * W / (τ2 * W + v0) := rfl
+    have hZ : Z = τ2 * W / (τ2 * W + v0) := by
+      show W / (W + v0 / τ2) = _
+      have := hτ.ne'
+      field_simp
     rw [mse_affine_of_levelNoise hm w hL hL2 he2 h1 h2, hs, hq, hZ]
     field_simp
     ring
   refine ⟨hval, ?_⟩
   rw [hval, mse_affine_of_levelNoise hm w hL hL2 he2 h1 h2]
-  have := bs_le_affineMse hτ hS hw (a + (∑ t, c t - 1) * ∫ ω, L ω ∂P) c
+  have := bs_le_affineMse hτ.le hS hw (a + (∑ t, c t - 1) * ∫ ω, L ω ∂P) c
   linarith
 
 end LevelNoise
