@@ -127,11 +127,41 @@ test('Ragged fits: next year’s volume is a region’s own yearly mean wⱼ*/T�
   V.forEach((x, j) => close(x, sum(data.w[j]) / n[j], 1e-12, 'wⱼ,next'));
 });
 
-test('Estimators that still need the full table (noise diagnostics) refuse unequal histories instead of returning wrong numbers', () => {
-  const { data } = E.draw(E.makeWorld(RAGGED), E.rng(4));
-  assert.throws(() => E.noiseDiagnostics(data), /unequal history/);
-  const full = E.draw(E.makeWorld({}), E.rng(4)).data;
-  assert.doesNotThrow(() => E.noiseDiagnostics(full));
+test('Noise diagnostics on unequal histories: per region over its Tⱼ observed years, σ̂ⱼ², κ̂₃ⱼ (Tⱼ ≥ 3), σ̂⁴ⱼ, κ̂₄ⱼ (Tⱼ ≥ 4) unbiased by simulation', () => {
+  // ρ = 0.5: a gamma year shock (shared) and gamma region noise, shape k; per standardized cell
+  // κ₃ = (a³ + b³)·2/√k·σⱼ³, κ₄ = (a⁴ + b⁴)·6/k·σⱼ⁴, a = √ρ, b = √(1 − ρ); independent over years within a region.
+  const P = { J: 6, T: 8, minT: 3, rho: 0.5, noiseSpread: 1, noiseShape: 2 }, world = E.makeWorld(P), r = E.rng(5), N = 4000;
+  const a = Math.sqrt(P.rho), b = Math.sqrt(1 - P.rho), g3 = (a ** 3 + b ** 3) * 2 / Math.sqrt(P.noiseShape), g4 = (a ** 4 + b ** 4) * 6 / P.noiseShape;
+  const F = ['s2', 's4', 'k4', 'k3', 'kd', 's2d'], acc = world.truth.sigmaj2.map(() => Object.fromEntries(F.map((f) => [f, []])));
+  let n;
+  for (let i = 0; i < N; i++) {
+    const { data } = E.draw(world, r), C = E.noiseCumulants(data), D = E.noiseDiagnostics(data);
+    n = E.histLen(data).n;
+    C.forEach((c, j) => {
+      assert.equal(c.n, n[j]);
+      for (const f of ['s2', 's4', 'k4', 'k3']) acc[j][f].push(c[f]);
+      acc[j].kd.push(D.regions[j].kappa); acc[j].s2d.push(D.regions[j].s2);
+    });
+  }
+  assert.ok(n.includes(3) && n.includes(8), `histories 3 to 8: ${n}`);
+  const zOf = (xs, t) => { const m = sum(xs) / xs.length, v = sum(xs.map((x) => (x - m) ** 2)) / (xs.length - 1); return (m - t) / Math.sqrt(v / xs.length); };
+  world.truth.sigmaj2.forEach((s2, j) => {
+    const want = { s2, s2d: s2, k3: g3 * s2 ** 1.5, kd: g3 * s2 ** 1.5, s4: s2 * s2, k4: g4 * s2 * s2 };
+    for (const f of F) {
+      if (n[j] === 3 && (f === 's4' || f === 'k4')) { assert.ok(acc[j][f].every(Number.isNaN), `R${j + 1} ${f}: not defined at Tⱼ = 3`); continue; }
+      const z = zOf(acc[j][f], want[f]);
+      assert.ok(Math.abs(z) < 4, `R${j + 1} (Tⱼ = ${n[j]}) ${f}: z = ${z.toFixed(2)}`);
+    }
+  });
+  // The pooled summaries and the cross-fitted power are defined on ragged data.
+  const { data } = E.draw(world, E.rng(4)), D = E.noiseDiagnostics(data), S = E.noiseShape(data);
+  assert.ok([D.skew, D.skewSE, D.link, D.power.b, D.tweedieSkew].every(Number.isFinite), 'noiseDiagnostics finite');
+  assert.ok(S && Number.isFinite(S.kurt) && S.N === sum(n) && S.N4 === sum(n.filter((x) => x > 3)), 'noiseShape pools Tⱼ ≥ 4 for κ₄');
+});
+
+test('Fourth moments at Tⱼ = 3 are not identified: three residuals summing to 0 have Σr⁴ = (Σr²)²/2 (equal volumes)', () => {
+  const data = { X: [[1, 2, 4.5]], w: [[1, 1, 1]] }, c = E.noiseCumulants(data)[0];
+  assert.ok(Number.isFinite(c.k3) && Number.isNaN(c.k4) && E.noiseShape(data) === null);
 });
 
 test('Group sizes: consecutive blocks of the given sizes, level covariance L, group-aware floor, BLUP groups fit', () => {

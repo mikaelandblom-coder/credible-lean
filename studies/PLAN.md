@@ -346,15 +346,22 @@ One chat per step; none needs Lean except step 5.
   `sigmaHat`, corrBS (`vcEstimate`), `ρ̂` use the per-pair count `nᵢⱼ` of `Unequal.count` instead of `T − 2` (`pairCounts`);
   corr, taper and groups use the average history in their `(T − 1)` variance rules (approximate). Next year's volume is
   `wⱼ*/Tⱼ`. Supported: bs, vc, blup, blupPool, corr, corrC, taper, grp, own, pool, jackknife MSEP, floors (exact, with
-  groups too). Refused with an error (full table needed): noise diagnostics, skew bias, corrBS g/p (cross-fitting and balance since the same day, see below).
+  groups too). Refused with an error (full table needed): skew bias, corrBS g/p (cross-fitting and balance since the same day, see below).
   Tests: `engine-ragged.test.js` (fit equals BS at `ρ̂ = 0`, `β² = 0`; `σ̂ᵢⱼρᵢⱼ^` unbiased; true-`K` floor exact by simulation).
   Page: switches "Unequal histories" (shortest history `minT`) and, with groups, "Unequal group sizes" (blocks falling like
   1/g, `groupSizesFor`); the corrBS g/p fit leaves the menu, and the three-means,
-  total, spread, gain-against-price and noise panels say "not defined yet"; the fit panel notes the average history in the θ/taper
+  total, spread and gain-against-price panels say "not defined yet"; the fit panel notes the average history in the θ/taper
   rules. Offline: `app/sw.js` (network first, cache fallback; the shell precached), copied by CI. Tests: `page.test.js`.
   Balance and the cross-fitted level work on ragged data (2026-12-03): year s's weights `c̄⁽ˢ⁾` go to the regions observed
   that year, renormalised (unrenormalised, the `X = 0` cells pulled the level 13% of the tariff low; test in `engine-ragged.test.js`).
-  Open: noise diagnostics (`noiseShape`, `noiseDiagnostics`: restrict to observed cells, `Tⱼ − 1` degrees of freedom), `blupThreeMeans`, `totalNoise`, `gainPrice`.
+  Noise diagnostics work on ragged data (2026-12-04): `noiseShape` (via `noiseCumulants`, per region) and `noiseDiagnostics`
+  sum over each region's `Tⱼ` observed cells (`M` is `Tⱼ × Tⱼ`, trace `Tⱼ − 1`, so the same moment identities hold with
+  `T → Tⱼ`); `σ̂ⱼ²`, `κ̂₃ⱼ`, `σ̂⁴ⱼ`, `κ̂₄ⱼ` unbiased by simulation (4000 draws, histories 3–8, ρ = 0.5, gamma shape 2; test in
+  `engine-ragged.test.js`). Third moments need `Tⱼ ≥ 3`, fourth `Tⱼ ≥ 4`: at `Tⱼ = 3` the σ⁴/κ₄ system is singular for
+  equal volumes (three residuals summing to 0 have `Σr⁴ = (Σr²)²/2`), near-singular otherwise, so those regions are left
+  out of γ̂N (also for equal histories with `T = 3`, where `noiseShape` now returns null). Cross-fitted power over the
+  regions with ≥ 2 observed years in each half. The page's noise panel is on for ragged data.
+  Open: `blupThreeMeans`, `totalNoise`, `gainPrice`, `skewBias` (needs `crossThird`).
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few

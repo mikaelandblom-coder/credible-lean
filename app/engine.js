@@ -412,7 +412,7 @@
     return { n, Teff: sum(n) / n.length, ragged: n.some((x) => x !== T) };
   }
 
-  /** Estimators that read the full table (cross-fitting, balance, fourth-moment diagnostics) are not yet defined for unequal histories. */
+  /** Estimators that read the full table (gain against price, cross-region third moments, θ covariance) are not yet defined for unequal histories. */
   function requireFull(data, what) {
     if (histLen(data).ragged) throw new Error(`${what} is not defined for unequal history lengths yet`);
   }
@@ -934,36 +934,55 @@
    * Noise shape from the pooled within-region residuals scaled by √w: rⱼₜ = √wⱼₜ(Xⱼₜ − μ̂ⱼ) = (Mε)ₜ with
    * εₜ = √wⱼₜ·noise (variance σⱼ², third and fourth cumulants κ₃ⱼ, κ₄ⱼ) and M = I − vvᵀ, vₜ = √aₜ,
    * aₜ = wⱼₜ/wⱼ*. For independent years (Cumulants: moments of quadratic forms)
-   *   E Σₜ rₜ⁴ = 3σ⁴ Σₜ Mₜₜ² + κ₄ Σₜₛ Mₜₛ⁴,  E (Σₜ rₜ²)² = σ⁴((T − 1)² + 2(T − 1)) + κ₄ Σₜ Mₜₜ²,
+   *   E Σₜ rₜ⁴ = 3σ⁴ Σₜ Mₜₜ² + κ₄ Σₜₛ Mₜₛ⁴,  E (Σₜ rₜ²)² = σ⁴((Tⱼ − 1)² + 2(Tⱼ − 1)) + κ₄ Σₜ Mₜₜ²,
    *   E Σₜ rₜ³ = κ₃ Σₜₛ Mₜₛ³,
-   * solved per region for unbiased σ⁴ⱼ, κ₄ⱼ (and κ₃ⱼ, σ̂ⱼ² = Σrₜ²/(T − 1)); pooled as ratios of sums:
-   *   skew = Σⱼ κ̂₃ⱼ / Σⱼ σ̂ⱼ³,  kurt (excess, γ̂N) = Σⱼ κ̂₄ⱼ / Σⱼ σ̂⁴ⱼ.
-   * Standard errors of the normal case √(6/N), √(24/N), N = JT residuals: under skewed noise one draw's
+   * all sums over region j's Tⱼ observed years (wⱼₜ > 0; unequal histories: M is Tⱼ × Tⱼ, idempotent with
+   * trace Tⱼ − 1, so the same identities hold with T → Tⱼ), solved per region for unbiased σ⁴ⱼ, κ₄ⱼ (and κ₃ⱼ,
+   * σ̂ⱼ² = Σrₜ²/(Tⱼ − 1)); the third moments use regions with Tⱼ ≥ 3, the fourth Tⱼ ≥ 4 (at Tⱼ = 3 σ⁴ and κ₄
+   * cannot be told apart: noiseCumulants); pooled as ratios of sums:
+   *   skew = Σⱼ κ̂₃ⱼ / Σⱼ σ̂ⱼ³,  kurt (excess, γ̂N) = Σⱼ κ̂₄ⱼ / Σⱼ σ̂⁴ⱼ
+   * (`regions`: noiseCumulants, per region).
+   * Standard errors of the normal case √(6/N), √(24/N₄), N (N₄) = Σⱼ Tⱼ residuals of the regions used: under skewed noise one draw's
    * γ̂N spreads far wider (gamma noise with kurtosis 3, J = 8, T = 10: mean 2.8, median 1.5, SD ≈ 4.5;
    * T = 5: mean 5.3), and the skewness reads about 20% low (σ̂ⱼ rises with a skewed draw). Year shocks shared across
    * regions are part of each region's noise here (they make the residuals of different regions
-   * dependent, so the SEs are then too small). Null when T < 3 or the pooled σ⁴ is not positive.
+   * dependent, so the SEs are then too small). Null when no region has Tⱼ ≥ 4 or the pooled σ⁴ is not positive.
    */
   function noiseShape(data) {
-    requireFull(data, 'noiseShape');
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data);
-    if (T < 3) return null;
-    let k3 = 0, s3 = 0, k4 = 0, s4 = 0;
+    const regions = noiseCumulants(data), U = regions.filter(Boolean), U4 = U.filter((x) => x.n > 3);
+    const k3 = sum(U.map((x) => x.k3)), s3 = sum(U.map((x) => Math.pow(x.s2, 1.5))), N = sum(U.map((x) => x.n));
+    const k4 = sum(U4.map((x) => x.k4)), s4 = sum(U4.map((x) => x.s4)), N4 = sum(U4.map((x) => x.n));
+    if (!(s4 > 0) || !(s3 > 0)) return null;
+    return { N, N4, skew: k3 / s3, skewSE: Math.sqrt(6 / N), kurt: k4 / s4, kurtSE: Math.sqrt(24 / N4), regions };
+  }
+
+  /**
+   * noiseShape's per-region estimates { n = Tⱼ, s2, s4, k4, k3 }, each unbiased; always defined (null where Tⱼ < 3).
+   * s4, k4 are NaN where Tⱼ = 3: the 2 × 2 system is singular (det = 3(Σ Mₜₜ²)² − (Tⱼ² − 1)Σ Mₜₛ⁴ = 0 for equal
+   * volumes, since three residuals with Σ rₜ = 0 have Σ rₜ⁴ = (Σ rₜ²)²/2) and near-singular otherwise.
+   */
+  function noiseCumulants(data) {
+    const J = data.X.length, regions = [];
     for (let j = 0; j < J; j++) {
-      const a = data.w[j].map((x) => x / wt[j]), r = data.X[j].map((x, t) => Math.sqrt(data.w[j][t]) * (x - m[j]));
+      // Observed cells only (wⱼₜ > 0): M is Tⱼ × Tⱼ with trace Tⱼ − 1 (an unobserved cell would add Mₜₜ = 1).
+      const ts = obsYears(data, j), n = ts.length;
+      if (n < 3) { regions.push(null); continue; }
+      const wj = ts.map((t) => data.w[j][t]), ws = sum(wj), a = wj.map((x) => x / ws);
+      const mu = sum(ts.map((t, k) => a[k] * data.X[j][t])), r = ts.map((t, k) => Math.sqrt(wj[k]) * (data.X[j][t] - mu));
       const M = (t, s) => (t === s ? 1 : 0) - Math.sqrt(a[t] * a[s]);
       let mm = 0, c4 = 0, c3 = 0;
-      for (let t = 0; t < T; t++) { mm += M(t, t) ** 2; for (let s = 0; s < T; s++) { c4 += M(t, s) ** 4; c3 += M(t, s) ** 3; } }
-      const A = sum(r.map((x) => x ** 4)), R2 = sum(r.map((x) => x * x)), B = R2 * R2, n2 = (T - 1) * (T - 1) + 2 * (T - 1);
+      for (let t = 0; t < n; t++) { mm += M(t, t) ** 2; for (let s = 0; s < n; s++) { c4 += M(t, s) ** 4; c3 += M(t, s) ** 3; } }
+      const A = sum(r.map((x) => x ** 4)), R2 = sum(r.map((x) => x * x)), B = R2 * R2, n2 = (n - 1) * (n - 1) + 2 * (n - 1);
       const det = 3 * mm * mm - c4 * n2;
-      s4 += (A * mm - c4 * B) / det;
-      k4 += (3 * mm * B - n2 * A) / det;
-      k3 += sum(r.map((x) => x ** 3)) / c3;
-      s3 += Math.pow(R2 / (T - 1), 1.5);
+      const f4 = n > 3;
+      regions.push({ n, s2: R2 / (n - 1), s4: f4 ? (A * mm - c4 * B) / det : NaN, k4: f4 ? (3 * mm * B - n2 * A) / det : NaN, k3: sum(r.map((x) => x ** 3)) / c3 });
     }
-    if (!(s4 > 0) || !(s3 > 0)) return null;
-    const N = J * T;
-    return { N, skew: k3 / s3, skewSE: Math.sqrt(6 / N), kurt: k4 / s4, kurtSE: Math.sqrt(24 / N) };
+    return regions;
+  }
+
+  /** Region j's observed years {t: wⱼₜ > 0} (Unequal.lean's obs j), in order. */
+  function obsYears(data, j) {
+    return data.w[j].reduce((acc, x, t) => (x > 0 && acc.push(t), acc), []);
   }
 
   /**
@@ -2568,8 +2587,9 @@
    * μ̂ⱼ = Σ aₜXⱼₜ, aₜ = wⱼₜ/wⱼ*. Assumed: noise independent over years with variance σⱼ²/wⱼₜ and
    * third cumulant κⱼ/wⱼₜ^q (q = 3/2: a standardized cell √w(X − μ)/σ has a fixed skewness, as in
    * the app's world; q = 2: the ratio is a mean over wⱼₜ independent units, as in real portfolios).
+   * Sums run over the region's Tⱼ observed years (wⱼₜ > 0; Unequal.lean's obs j; T for equal histories).
    * Then, exactly (k-statistic style):
-   *   E Σₜ wₜ rₜ² = (T − 1)σⱼ²,   E Σₜ cₜ rₜ³ = κⱼ Σₜ cₜ Σₛ (δₜₛ − aₛ)³ wₛ^(−q),   cₜ = wₜ^q,
+   *   E Σₜ wₜ rₜ² = (Tⱼ − 1)σⱼ²,   E Σₜ cₜ rₜ³ = κⱼ Σₜ cₜ Σₛ (δₜₛ − aₛ)³ wₛ^(−q),   cₜ = wₜ^q,
    * so σ̂ⱼ² and κ̂ⱼ are unbiased (κ̂ⱼ proved: Cumulants.kappaHat_unbiased); the skewness gⱼ = κⱼ/σⱼ³ (of one unit of volume) is estimated by
    * the ratio κ̂ⱼ/σ̂ⱼ³ (not unbiased), and pooled as Σκ̂ⱼ / Σσ̂ⱼ³ with SE from the spread over regions.
    * Common year shocks (ρ > 0) stay in rₜ and count as noise.
@@ -2586,8 +2606,8 @@
    * moments kₛ = κ wₛ^(−q): cov(σ̂², μ̂) = Σₛ aₛkₛ Σₜ cₜ(δₜₛ − aₛ)². link: % rise of σ̂² per +1% of μ̂ from
    * the noise alone, cov·μ / (σ²·Var(μ̂ | level)), Var(μ̂ | level) = σ² Σₛ aₛ²/wₛ.
    */
-  function skewLink(w, kappa, q, s2, mu) {
-    const n = w.length, ws = sum(w), a = w.map((v) => v / ws);
+  function skewLink(w0, kappa, q, s2, mu) {
+    const w = w0.filter((v) => v > 0), n = w.length, ws = sum(w), a = w.map((v) => v / ws);
     let cov = 0;
     for (let s = 0; s < n; s++) {
       let e = 0;
@@ -2599,10 +2619,12 @@
   }
 
   function noiseDiagnostics(data, opts) {
-    requireFull(data, 'noiseDiagnostics');
     const q = (opts && opts.q) || 1.5;
     const J = data.X.length, T = data.X[0].length;
-    const part = (j, ts) => {
+    // Region j on the years ts, restricted to its observed cells (wⱼₜ > 0): n = #observed, n − 1 degrees of freedom.
+    const part = (j, ts0) => {
+      const ts = ts0.filter((t) => data.w[j][t] > 0);
+      if (!ts.length) return { mu: NaN, s2: NaN, kappa: NaN, n: 0 };
       const w = ts.map((t) => data.w[j][t]), x = ts.map((t) => data.X[j][t]), ws = sum(w);
       const a = w.map((v) => v / ws), mu = sum(x.map((v, k) => a[k] * v)), r = x.map((v) => v - mu);
       const n = ts.length, s2 = sum(r.map((v, k) => w[k] * v * v)) / (n - 1);
@@ -2616,22 +2638,24 @@
       }
       // The skew channel of Finding 35 (c), Cumulants.covariance_resVar_mean with cₜ = wₜ/(n − 1) and the
       // fitted third moments kₛ = κ̂ wₛ^(−q): cov(σ̂², μ̂) = Σₛ aₛkₛ Σₜ cₜ(δₜₛ − aₛ)².
-      return { mu, s2, kappa: m3 / c3 };
+      // κ̂ needs n ≥ 3 (n = 2 with equal volumes: c3 = 0); σ̂² needs n ≥ 2.
+      return { mu, s2: n > 1 ? s2 : NaN, kappa: n > 2 ? m3 / c3 : NaN, n };
     };
     const all = Array.from({ length: T }, (_, t) => t);
     const regions = Array.from({ length: J }, (_, j) => {
       const p = part(j, all);
-      return { mu: p.mu, s2: p.s2, kappa: p.kappa, skew: p.kappa / Math.pow(p.s2, 1.5) };
+      return { mu: p.mu, s2: p.s2, kappa: p.kappa, skew: p.kappa / Math.pow(p.s2, 1.5), n: p.n };
     });
-    const sk = regions.map((r) => r.skew), mSk = sum(sk) / J;
-    // Pooled skewness g (one value for all regions): mean κ̂ⱼ over (mean σ̂ⱼ²)^(3/2). A ratio of
-    // averages, so its bias from the κ̂–σ̂ dependence and from the 3/2 power is O(1/J); with equal σⱼ
+    // Pooled skewness g (one value for all regions): mean κ̂ⱼ over (mean σ̂ⱼ²)^(3/2), over the regions with
+    // Tⱼ ≥ 3 observed years (U, |U| = K; each κ̂ⱼ, σ̂ⱼ² unbiased on its own years). A ratio of
+    // averages, so its bias from the κ̂–σ̂ dependence and from the 3/2 power is O(1/K); with equal σⱼ
     // it targets g, with unequal σⱼ the skewness of a region with the average variance (below g).
-    const kBar = sum(regions.map((r) => r.kappa)) / J, sBar = sum(regions.map((r) => r.s2)) / J;
-    const skew = kBar / Math.pow(sBar, 1.5);
+    const U = regions.filter((r) => r.n > 2), K = U.length;
+    const kBar = sum(U.map((r) => r.kappa)) / K, sBar = sum(U.map((r) => r.s2)) / K;
+    const skew = K ? kBar / Math.pow(sBar, 1.5) : NaN;
     // SE: jackknife over regions (leave one region out).
-    const jk = regions.map((r) => (kBar * J - r.kappa) / (J - 1) / Math.pow((sBar * J - r.s2) / (J - 1), 1.5));
-    const jkBar = sum(jk) / J, skewSE = J > 1 ? Math.sqrt((J - 1) / J * sum(jk.map((v) => (v - jkBar) ** 2))) : NaN;
+    const jk = U.map((r) => (kBar * K - r.kappa) / (K - 1) / Math.pow((sBar * K - r.s2) / (K - 1), 1.5));
+    const jkBar = sum(jk) / K, skewSE = K > 1 ? Math.sqrt((K - 1) / K * sum(jk.map((v) => (v - jkBar) ** 2))) : NaN;
     const evenT = all.filter((t) => t % 2 === 0), oddT = all.filter((t) => t % 2 === 1);
     const slope = (xs, ys) => {
       const n = xs.length, mx = sum(xs) / n, my = sum(ys) / n;
@@ -2641,44 +2665,48 @@
     };
     const ok = (v) => Number.isFinite(v) && v > 0;
     let power = null, powerSame = null;
-    if (regions.every((r) => ok(r.mu) && ok(r.s2)) && J > 2) powerSame = slope(regions.map((r) => Math.log(r.mu)), regions.map((r) => Math.log(r.s2)));
-    if (T >= 4 && J > 2) {
+    // Regions with σ̂ⱼ² (Tⱼ ≥ 2); all J for equal histories.
+    const V = regions.filter((r) => r.n > 1);
+    if (V.every((r) => ok(r.mu) && ok(r.s2)) && V.length > 2) powerSame = slope(V.map((r) => Math.log(r.mu)), V.map((r) => Math.log(r.s2)));
+    // Cross-fit over the regions with at least two observed years in each half (all J for equal histories, T ≥ 4).
+    const P = Array.from({ length: J }, (_, j) => j).filter((j) => [0, 1].every((h) => data.w[j].filter((x, t) => x > 0 && t % 2 === h).length > 1));
+    if (T >= 4 && P.length > 2) {
       // Two directions (σ̂² even / μ̂ odd, and the reverse), each centred on its own means: points of
       // different directions share years (same region, or a common year shock), so a joint centring
       // would correlate them. Pooled slope Σ Sxy / Σ Sxx; SE from the J region-level contributions.
       const even = evenT, odd = oddT;
-      const pe = Array.from({ length: J }, (_, j) => part(j, even)), po = Array.from({ length: J }, (_, j) => part(j, odd));
+      const JP = P.length, pe = P.map((j) => part(j, even)), po = P.map((j) => part(j, odd));
       const dirs = [[po, pe], [pe, po]].map(([X, Y]) => ({ x: X.map((r) => Math.log(r.mu)), y: Y.map((r) => Math.log(r.s2)) }));
       if (dirs.every((d) => d.x.concat(d.y).every(Number.isFinite))) {
-        const c = dirs.map((d) => { const mx = sum(d.x) / J, my = sum(d.y) / J; return { dx: d.x.map((v) => v - mx), dy: d.y.map((v) => v - my) }; });
+        const c = dirs.map((d) => { const mx = sum(d.x) / JP, my = sum(d.y) / JP; return { dx: d.x.map((v) => v - mx), dy: d.y.map((v) => v - my) }; });
         const sxx = sum(c.map((d) => sum(d.dx.map((v) => v * v))));
         const b = sum(c.map((d) => sum(d.dx.map((v, j) => v * d.dy[j])))) / sxx;
         // Influence of region j: Σ_dir dx(dy − b dx); its spread over regions gives the SE.
-        const inf = Array.from({ length: J }, (_, j) => sum(c.map((d) => d.dx[j] * (d.dy[j] - b * d.dx[j]))));
-        power = { b, se: Math.sqrt(J / (J - 2) * sum(inf.map((v) => v * v))) / sxx };
+        const inf = Array.from({ length: JP }, (_, j) => sum(c.map((d) => d.dx[j] * (d.dy[j] - b * d.dx[j]))));
+        power = { b, se: Math.sqrt(JP / (JP - 2) * sum(inf.map((v) => v * v))) / sxx };
       }
     }
     // The skew channel per region with the pooled ĝ (κ̂ⱼ alone is too noisy, and κ̂ⱼ/σ̂ⱼ⁴ reads low because
     // σ̂ⱼ² rises with κ̂ⱼ under skew): third moment of a cell ĝσ̂ⱼ³ wₛ^(−3/2), as the standardized cell √w(X − μ)/σ.
-    regions.forEach((r, j) => { const sl = skewLink(data.w[j], skew * Math.pow(r.s2, 1.5), 1.5, r.s2, r.mu); r.covMu = sl.cov; r.link = sl.link; });
+    regions.forEach((r, j) => { if (!(r.n > 1)) { r.covMu = NaN; r.link = NaN; return; } const sl = skewLink(data.w[j], skew * Math.pow(r.s2, 1.5), 1.5, r.s2, r.mu); r.covMu = sl.cov; r.link = sl.link; });
     // Predicted skew bias of the same-years power: log σ̂ⱼ² and log μ̂ⱼ covary by ≈ cov(σ̂ⱼ², μ̂ⱼ)/(σ̂ⱼ²μ̂ⱼ)
     // within a region (first order), against the spread of log μ̂ⱼ over the regions; the centring
     // over regions keeps (1 − 1/J) of it. Data only; 0 under symmetric noise.
     let powerSkewBias = null;
     if (powerSame) {
-      const lx = regions.map((r) => Math.log(r.mu)), mx = sum(lx) / J, sxx = sum(lx.map((v) => (v - mx) ** 2));
-      powerSkewBias = (1 - 1 / J) * sum(regions.map((r) => r.covMu / (r.s2 * r.mu))) / sxx;
+      const lx = V.map((r) => Math.log(r.mu)), nV = V.length, mx = sum(lx) / nV, sxx = sum(lx.map((v) => (v - mx) ** 2));
+      powerSkewBias = (1 - 1 / nV) * sum(V.map((r) => r.covMu / (r.s2 * r.mu))) / sxx;
     }
     // Pooled skew link: the mean over regions; proportional to ĝ, so its SE is ĝ's scaled.
-    const link = sum(regions.map((r) => r.link)) / J, linkSE = Math.abs(link * skewSE / skew);
+    const link = sum(U.map((r) => r.link)) / K, linkSE = Math.abs(link * skewSE / skew);
     // The skewness a variance function V(μ) = μᵖ would imply (cumulant layer, PLAN Pending; VarianceFunction.lean):
     // κ₃ = (φ/w)²VV' = pφ²μ^(2p−1)/w², so a standardized cell √w(X − μ)/σⱼ has skewness p·σⱼ/(μⱼ√w) = p × its CV.
-    // With the cross-fitted p̂, σ̂ⱼ, μ̂ⱼ and the region's mean volume w̄ⱼ per year, pooled as ĝ is (mean κ over
+    // With the cross-fitted p̂, σ̂ⱼ, μ̂ⱼ and the region's mean volume w̄ⱼ per observed year (wⱼ*/Tⱼ), pooled as ĝ is (mean κ over
     // (mean σ̂ⱼ²)^(3/2)). A check before relying on the layer: far from ĝ means the noise is not such a family.
     let tweedieSkew = null;
     if (power) {
-      const kT = regions.map((r, j) => power.b * r.s2 * r.s2 / (r.mu * Math.sqrt(sum(data.w[j]) / T)));
-      tweedieSkew = sum(kT) / J / Math.pow(sBar, 1.5);
+      const kT = U.map((r) => power.b * r.s2 * r.s2 / (r.mu * Math.sqrt(sum(data.w[regions.indexOf(r)]) / r.n)));
+      tweedieSkew = sum(kT) / K / Math.pow(sBar, 1.5);
     }
     return { q, regions, skew, skewSE, power, powerSame, powerSkewBias, link, linkSE, tweedieSkew };
   }
@@ -2691,7 +2719,7 @@
   }
 
   return {
-    taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape,
+    taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape, noiseCumulants,
     DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
