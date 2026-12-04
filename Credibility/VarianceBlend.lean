@@ -37,6 +37,13 @@ The joint blend of `(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)` (Bühlmann & Gi
   `tendsto_mse_var_volume`: this happens as a cohort's volumes grow with fixed year shares,
   with `V = A(σ̄⁴ + β²)`. Volume resolves the share `ρ²` of the variances' spread fully, the
   rest only as the years allow.
+
+A variance that depends on the level (`σⱼ² = f(μⱼ)`, S115), noise given by conditional moments:
+
+* `mse_affine_of_levelNoise`: the MSE of every affine predictor of `μⱼ` from the class's own cells
+  depends on the noise only through `E σⱼ²`;
+* `bsZ_mse_optimal_of_levelNoise`: so Bühlmann–Straub's `Z` with `σ̄² = E σⱼ²` is the best linear
+  predictor, whatever the dependence. A weight built on the class's own `σⱼ²` is not linear.
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix Filter Topology
@@ -335,5 +342,182 @@ theorem tendsto_mse_var_volume (τ2 γ β2 σbar2 κ3 κ4 A C W : ℝ) (hτ : 0 
     (tendsto_const_nhds.div_atTop hcW) hv
 
 end LargeVolume
+
+/-! ### A level-dependent variance (Finding 69, S115) -/
+
+section LevelNoise
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
+
+/-- A variable measurable for `m` is orthogonal to noise whose conditional mean given `m` is 0:
+`E[L e] = E[L·E[e | m]] = 0`. -/
+lemma integral_mul_eq_zero_of_condExp (hm : m ≤ mΩ) {L e : Ω → ℝ} (hL : StronglyMeasurable[m] L)
+    (hL2 : MemLp L 2 P) (he2 : MemLp e 2 P) (h0 : P[e | m] =ᵐ[P] 0) :
+    ∫ ω, L ω * e ω ∂P = 0 := by
+  have hint : Integrable (L * e) P := hL2.integrable_mul he2
+  rw [show (fun ω => L ω * e ω) = L * e from rfl, ← integral_condExp hm]
+  rw [integral_congr_ae ((condExp_mul_of_stronglyMeasurable_left hL hint
+    (he2.integrable one_le_two)).trans (h0.mono fun ω h =>
+      (show (L * P[e | m]) ω = (0 : Ω → ℝ) ω by simp [h])))]
+  simp
+
+omit [Fintype ι] in
+/-- Conditional second moments `E[eₜeₛ | m] = δₜₛ S/wₜ` integrate to `δₜₛ E[S]/wₜ`. -/
+lemma integral_mul_noise (hm : m ≤ mΩ) {e : ι → Ω → ℝ} {S : Ω → ℝ} (w : ι → ℝ)
+    (h2 : ∀ t s, P[fun ω => e t ω * e s ω | m] =ᵐ[P] fun ω => if t = s then S ω / w t else 0)
+    (t s : ι) : ∫ ω, e t ω * e s ω ∂P = if t = s then (∫ ω, S ω ∂P) / w t else 0 := by
+  rw [← integral_condExp hm, integral_congr_ae (h2 t s)]
+  split_ifs <;> simp [integral_div]
+
+/-- **A level-dependent noise enters every linear predictor only through its mean** (Finding 69).
+One class, years `t` with volumes `wₜ`, cells `Xₜ = L + eₜ`: level `L`, noise `eₜ` with
+conditional moments given a σ-algebra `m` that knows the level: `E[eₜ | m] = 0`,
+`E[eₜeₛ | m] = δₜₛ S/wₜ`. The class's variance `S` (`σⱼ²`) is **any** random variable: it may be a
+function of the level (`σⱼ² = φμⱼᵖ`) or depend on it in any other way. Then every affine predictor
+`a + Σₜ cₜXₜ` of `L` has MSE
+
+  `(a + (Σc − 1)E L)² + (Σc − 1)² Var L + Σₜ cₜ² E[S]/wₜ`,
+
+the formula of the Bühlmann–Straub world with the constant variance `σ̄² = E S`. The dependence of
+`S` on `L` does not enter: the noise is conditionally centred, so it is uncorrelated with the level
+(`integral_mul_eq_zero_of_condExp`), and conditionally uncorrelated across years. -/
+theorem mse_affine_of_levelNoise (hm : m ≤ mΩ) {L S : Ω → ℝ} {e : ι → Ω → ℝ} (w : ι → ℝ)
+    (hL : StronglyMeasurable[m] L) (hL2 : MemLp L 2 P) (he2 : ∀ t, MemLp (e t) 2 P)
+    (h1 : ∀ t, P[e t | m] =ᵐ[P] 0)
+    (h2 : ∀ t s, P[fun ω => e t ω * e s ω | m] =ᵐ[P] fun ω => if t = s then S ω / w t else 0)
+    (a : ℝ) (c : ι → ℝ) :
+    ∫ ω, (a + ∑ t, c t * (L ω + e t ω) - L ω) ^ 2 ∂P
+      = (a + (∑ t, c t - 1) * ∫ ω, L ω ∂P) ^ 2 + (∑ t, c t - 1) ^ 2 * Var[L; P]
+        + ∑ t, c t ^ 2 * ((∫ ω, S ω ∂P) / w t) := by
+  set s := ∑ t, c t
+  have hLi : Integrable L P := hL2.integrable one_le_two
+  have hei : ∀ t, Integrable (e t) P := fun t => (he2 t).integrable one_le_two
+  have he0 : ∀ t, ∫ ω, e t ω ∂P = 0 := fun t => by
+    rw [← integral_condExp hm, integral_congr_ae (h1 t)]; simp
+  have hLe : ∀ t, ∫ ω, L ω * e t ω ∂P = 0 := fun t =>
+    integral_mul_eq_zero_of_condExp hm hL hL2 (he2 t) (h1 t)
+  have hee := integral_mul_noise hm w h2
+  have hLL : Integrable (fun ω => L ω ^ 2) P := hL2.integrable_sq
+  have key : ∀ ω, (a + ∑ t, c t * (L ω + e t ω) - L ω) ^ 2
+      = (a ^ 2 + 2 * a * (s - 1) * L ω + (s - 1) ^ 2 * L ω ^ 2)
+        + ∑ t, (2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω))
+        + ∑ t, ∑ u, c t * c u * (e t ω * e u ω) := fun ω => by
+    have hsum : ∑ t, c t * (L ω + e t ω) = s * L ω + ∑ t, c t * e t ω := by
+      simp only [mul_add, sum_add_distrib, s, sum_mul]
+    rw [hsum]
+    have hB : (∑ t, c t * e t ω) ^ 2 = ∑ t, ∑ u, c t * c u * (e t ω * e u ω) := by
+      rw [sq, sum_mul_sum]; refine sum_congr rfl fun t _ => sum_congr rfl fun u _ => by ring
+    have hAB : ∑ t, (2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω))
+        = 2 * (a + (s - 1) * L ω) * ∑ t, c t * e t ω := by
+      rw [mul_sum]; refine sum_congr rfl fun t _ => by ring
+    rw [hAB, ← hB]; ring
+  simp_rw [key]
+  have iA : Integrable (fun ω => a ^ 2 + 2 * a * (s - 1) * L ω + (s - 1) ^ 2 * L ω ^ 2) P :=
+    ((integrable_const _).add (hLi.const_mul _)).add (hLL.const_mul _)
+  have iB : ∀ t, Integrable (fun ω => 2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω)) P :=
+    fun t => ((hei t).const_mul _).add ((hL2.integrable_mul (he2 t)).const_mul _)
+  have iC : ∀ t u, Integrable (fun ω => c t * c u * (e t ω * e u ω)) P :=
+    fun t u => ((he2 t).integrable_mul (he2 u)).const_mul _
+  have iBs : Integrable (fun ω => ∑ t, (2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω))) P :=
+    integrable_finsetSum _ fun t _ => iB t
+  have iCs : Integrable (fun ω => ∑ t, ∑ u, c t * c u * (e t ω * e u ω)) P :=
+    integrable_finsetSum _ fun t _ => integrable_finsetSum _ fun u _ => iC t u
+  have iAB : Integrable (fun ω => (a ^ 2 + 2 * a * (s - 1) * L ω + (s - 1) ^ 2 * L ω ^ 2)
+      + ∑ t, (2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω))) P := iA.add iBs
+  rw [integral_add iAB iCs, integral_add iA iBs, integral_finsetSum _ fun t _ => iB t,
+    integral_finsetSum _ fun t _ => integrable_finsetSum _ fun u _ => iC t u]
+  simp_rw [integral_finsetSum _ fun u _ => iC _ u]
+  have eA : ∫ ω, (a ^ 2 + 2 * a * (s - 1) * L ω + (s - 1) ^ 2 * L ω ^ 2) ∂P
+      = a ^ 2 + 2 * a * (s - 1) * (∫ ω, L ω ∂P)
+        + (s - 1) ^ 2 * (Var[L; P] + (∫ ω, L ω ∂P) ^ 2) := by
+    have i1 : Integrable (fun ω => a ^ 2 + 2 * a * (s - 1) * L ω) P :=
+      (integrable_const _).add (hLi.const_mul _)
+    have i2 : Integrable (fun ω => (s - 1) ^ 2 * L ω ^ 2) P := hLL.const_mul _
+    have i3 : Integrable (fun ω => 2 * a * (s - 1) * L ω) P := hLi.const_mul _
+    rw [integral_add i1 i2, integral_add (integrable_const _) i3, integral_const, integral_const_mul,
+      integral_const_mul, variance_eq_sub hL2]
+    simp
+  have eB : ∀ t, ∫ ω, (2 * a * c t * e t ω + 2 * (s - 1) * c t * (L ω * e t ω)) ∂P = 0 :=
+    fun t => by
+      have i1 : Integrable (fun ω => 2 * a * c t * e t ω) P := (hei t).const_mul _
+      have i2 : Integrable (fun ω => 2 * (s - 1) * c t * (L ω * e t ω)) P :=
+        (hL2.integrable_mul (he2 t)).const_mul _
+      rw [integral_add i1 i2,
+        integral_const_mul, integral_const_mul, he0, hLe]; ring
+  have eC : ∀ t u, ∫ ω, c t * c u * (e t ω * e u ω) ∂P
+      = if t = u then c t ^ 2 * ((∫ ω, S ω ∂P) / w t) else 0 := fun t u => by
+    rw [integral_const_mul, hee]; split_ifs with h <;> [subst h; skip] <;> ring
+  rw [eA]; simp_rw [eB, eC]
+  simp only [sum_const_zero, add_zero, sum_ite_eq, mem_univ, ite_true]
+  ring
+
+omit [DecidableEq ι] in
+/-- The algebra of `bsZ_mse_optimal_of_levelNoise`: with `W = Σwₜ`, every affine MSE
+`b² + (Σc − 1)²τ² + Σₜ cₜ² v/wₜ` is at least `τ²v/(τ²W + v)` (Cauchy–Schwarz in the form
+`(Σc)²/W ≤ Σ cₜ²/wₜ`, then a square). -/
+lemma bs_le_affineMse [Nonempty ι] {τ2 v0 : ℝ} (hτ : 0 ≤ τ2) (hv : 0 < v0) {w : ι → ℝ}
+    (hw : ∀ t, 0 < w t) (b : ℝ) (c : ι → ℝ) :
+    τ2 * v0 / (τ2 * ∑ t, w t + v0)
+      ≤ b ^ 2 + (∑ t, c t - 1) ^ 2 * τ2 + ∑ t, c t ^ 2 * (v0 / w t) := by
+  set W := ∑ t, w t
+  set s := ∑ t, c t
+  have hW : 0 < W := sum_pos (fun t _ => hw t) univ_nonempty
+  have hCS : s ^ 2 / W ≤ ∑ t, c t ^ 2 / w t := sq_sum_div_le_sum_sq_div _ _ fun t _ => hw t
+  have hsum : ∑ t, c t ^ 2 * (v0 / w t) = v0 * ∑ t, c t ^ 2 / w t := by
+    rw [mul_sum]; exact sum_congr rfl fun t _ => by ring
+  have h1 : s ^ 2 * v0 / W ≤ ∑ t, c t ^ 2 * (v0 / w t) := by
+    rw [hsum, mul_comm (s ^ 2), mul_div_assoc]; exact mul_le_mul_of_nonneg_left hCS hv.le
+  have hD : 0 < τ2 * W + v0 := by positivity
+  suffices τ2 * v0 / (τ2 * W + v0) ≤ (s - 1) ^ 2 * τ2 + s ^ 2 * v0 / W by
+    nlinarith [sq_nonneg b]
+  have key : (s - 1) ^ 2 * τ2 + s ^ 2 * v0 / W - τ2 * v0 / (τ2 * W + v0)
+      = (s * (τ2 * W + v0) - τ2 * W) ^ 2 / (W * (τ2 * W + v0)) := by
+    field_simp; ring
+  have : 0 ≤ (s * (τ2 * W + v0) - τ2 * W) ^ 2 / (W * (τ2 * W + v0)) := by positivity
+  linarith
+
+/-- **Bühlmann–Straub's weights are the best linear ones even when `σⱼ² = f(μⱼ)`** (Finding 69).
+In the setting of `mse_affine_of_levelNoise`, with `τ² = Var L`, `σ̄² = E S > 0`, `W = Σwₜ` and
+`Z = τ²W/(τ²W + σ̄²)`, the BS predictor `(1 − Z)E L + Z Σₜ (wₜ/W)Xₜ` has MSE `τ²σ̄²/(τ²W + σ̄²)`, and
+no affine predictor `a + Σₜ cₜXₜ` of the class's own cells does better, however the variance
+depends on the level. A linear weight built on the class's own `σⱼ²` (a better estimate of it, or
+its true value) is not in this class; where `S` depends on `L` it loses to BS (S115). -/
+theorem bsZ_mse_optimal_of_levelNoise [Nonempty ι] (hm : m ≤ mΩ) {L S : Ω → ℝ} {e : ι → Ω → ℝ}
+    (w : ι → ℝ) (hw : ∀ t, 0 < w t) (hS : 0 < ∫ ω, S ω ∂P)
+    (hL : StronglyMeasurable[m] L) (hL2 : MemLp L 2 P) (he2 : ∀ t, MemLp (e t) 2 P)
+    (h1 : ∀ t, P[e t | m] =ᵐ[P] 0)
+    (h2 : ∀ t s, P[fun ω => e t ω * e s ω | m] =ᵐ[P] fun ω => if t = s then S ω / w t else 0)
+    (a : ℝ) (c : ι → ℝ) :
+    let Z := Var[L; P] * (∑ t, w t) / (Var[L; P] * (∑ t, w t) + ∫ ω, S ω ∂P)
+    ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / (∑ r, w r) * (L ω + e t ω) - L ω) ^ 2 ∂P
+        = Var[L; P] * (∫ ω, S ω ∂P) / (Var[L; P] * (∑ t, w t) + ∫ ω, S ω ∂P) ∧
+      ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / (∑ r, w r) * (L ω + e t ω) - L ω) ^ 2 ∂P
+        ≤ ∫ ω, (a + ∑ t, c t * (L ω + e t ω) - L ω) ^ 2 ∂P := by
+  intro Z
+  set τ2 := Var[L; P]
+  set v0 := ∫ ω, S ω ∂P
+  set W := ∑ t, w t
+  have hW : 0 < W := sum_pos (fun t _ => hw t) univ_nonempty
+  have hτ : 0 ≤ τ2 := variance_nonneg _ _
+  have hD : 0 < τ2 * W + v0 := by positivity
+  have hs : ∑ t, Z * w t / W = Z := by
+    rw [← sum_div, ← mul_sum, mul_div_assoc, div_self hW.ne', mul_one]
+  have hq : ∑ t, (Z * w t / W) ^ 2 * (v0 / w t) = Z ^ 2 * v0 / W := by
+    have : ∀ t, (Z * w t / W) ^ 2 * (v0 / w t) = Z ^ 2 * v0 / W ^ 2 * w t := fun t => by
+      field_simp [(hw t).ne']
+    rw [sum_congr rfl fun t _ => this t, ← mul_sum, show ∑ i, w i = W from rfl]; field_simp
+  have hval : ∫ ω, ((1 - Z) * (∫ ω, L ω ∂P) + ∑ t, Z * w t / W * (L ω + e t ω) - L ω) ^ 2 ∂P
+      = τ2 * v0 / (τ2 * W + v0) := by
+    have hZ : Z = τ2 * W / (τ2 * W + v0) := rfl
+    rw [mse_affine_of_levelNoise hm w hL hL2 he2 h1 h2, hs, hq, hZ]
+    field_simp
+    ring
+  refine ⟨hval, ?_⟩
+  rw [hval, mse_affine_of_levelNoise hm w hL hL2 he2 h1 h2]
+  have := bs_le_affineMse hτ hS hw (a + (∑ t, c t - 1) * ∫ ω, L ω ∂P) c
+  linarith
+
+end LevelNoise
 
 end Credibility.VarianceBlend

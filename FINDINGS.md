@@ -63,6 +63,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
 | 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
 | 68 | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved |
+| 69 | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved |
 | 60 | Held-out years rarely choose between two good fits | proved |
 | 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 | 65 | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
@@ -1417,3 +1418,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    severity; the joint blend has `ρ ≈ 0` there). With tail index `α ≤ 4`, `κ₄ = ∞` and the joint blend
    predicts `σⱼ²` from `X̄ⱼ` alone. **Prior art to check:** Yong, Zeng & Zhang (2025, NAAJ) blend the mean
    and the process variance jointly (abstract only). Not yet tested: whether `γ̂` is stable on data.
+69. **A variance that depends on the level does not change the best linear weights (proved; Lean
+   `VarianceBlend.mse_affine_of_levelNoise`, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`; S115, `notes/variance-blend.md` §7).**
+   Exploration, owner 2026-12-04. One class, cells `Xₜ = μⱼ + eₜ` with `E[eₜ | μⱼ, σⱼ²] = 0` and
+   `E[eₜeₛ | μⱼ, σⱼ²] = δₜₛσⱼ²/wₜ` (in Lean: conditional expectations given any σ-algebra for which `μⱼ` is measurable),
+   with `σⱼ²` **any** random variable, e.g. `φμⱼᵖ`. Then every affine predictor `a + Σcₜ Xₜ` of `μⱼ` has the MSE of
+   the BS world with the constant variance `σ̄² = E σⱼ²`, so BS's `Z = τ²W/(τ²W + σ̄²)` with the weighted mean is the best
+   linear predictor, with MSE `τ²σ̄²/(τ²W + σ̄²)`, whatever the dependence between `σⱼ²` and `μⱼ`. Why: conditionally
+   centred noise is uncorrelated with every function of the level, so `Cov(Xₜ, Xₛ) = τ² + δₜₛσ̄²/wₜ`,
+   `Cov(μⱼ, Xₜ) = τ²`. This is B&G's own BS assumption (`σ² = E σ²(Θ)`), now with a proof that it allows `σⱼ²` to depend on
+   `μⱼ`. **Consequence (S115):** a weight built on the class's own `σⱼ²` (estimated, or even the true one) is
+   not linear in the data and is not covered; where `σⱼ² = f(μⱼ)` it loses to BS (7–48 points), because the variance is
+   information about the level and a noise weight uses it the wrong way (Finding 35's channel). The gain must come
+   from a nonlinear use of `σ̂ⱼ²` as a signal (joint blend, Finding 68; Bayes in an exponential family).
+   **Not formalized:** the portfolio version (a GLS collective estimated across classes).

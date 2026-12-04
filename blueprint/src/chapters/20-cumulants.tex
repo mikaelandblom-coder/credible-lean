@@ -1530,6 +1530,77 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   (Theorem~\ref{thm:tendsto_mse_var}). See \texttt{notes/variance-blend.md}.
 \end{remark}
 
+\begin{lemma}[Noise centred given the level is orthogonal to it]\label{lem:integral_mul_eq_zero_of_condExp}
+  \lean{Credibility.VarianceBlend.integral_mul_eq_zero_of_condExp}
+  \leanok
+  If $L$ is $m$-measurable, $L, e \in L^2$ and $\operatorname{E}[e \mid m] = 0$, then $\operatorname{E}[Le] = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\operatorname{E}[Le] = \operatorname{E}\,\operatorname{E}[Le \mid m] = \operatorname{E}[L\,\operatorname{E}[e \mid m]] = 0$.
+\end{proof}
+
+\begin{lemma}[Conditional second moments of the noise]\label{lem:integral_mul_noise}
+  \lean{Credibility.VarianceBlend.integral_mul_noise}
+  \leanok
+  If $\operatorname{E}[e_te_s \mid m] = \delta_{ts}S/w_t$, then $\operatorname{E}[e_te_s] = \delta_{ts}\operatorname{E}[S]/w_t$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Integrate the conditional expectation.
+\end{proof}
+
+\begin{theorem}[A level-dependent variance enters linear predictors only through its mean]\label{thm:mse_affine_of_levelNoise}
+  \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise}
+  \leanok
+  One class, cells $X_t = L + e_t$ with $\operatorname{E}[e_t \mid m] = 0$ and
+  $\operatorname{E}[e_te_s \mid m] = \delta_{ts}S/w_t$, where $L$ is $m$-measurable and $S$ (the class's $\sigma_j^2$) is any
+  random variable, e.g.\ a function of $L$. Every affine predictor has
+  \[ \operatorname{E}\Bigl(a + \sum_t c_tX_t - L\Bigr)^2 = \bigl(a + (\textstyle\sum c - 1)\operatorname{E}L\bigr)^2
+     + (\textstyle\sum c - 1)^2\operatorname{Var}L + \sum_t c_t^2\,\operatorname{E}[S]/w_t, \]
+  the Bühlmann--Straub formula with the constant variance $\bar\sigma^2 = \operatorname{E}S$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_mul_eq_zero_of_condExp, lem:integral_mul_noise}
+  Expand the square: the cross terms vanish by Lemma~\ref{lem:integral_mul_eq_zero_of_condExp}, the noise terms are
+  Lemma~\ref{lem:integral_mul_noise}.
+\end{proof}
+
+\begin{lemma}[The affine MSE is at least Bühlmann--Straub's]\label{lem:bs_le_affineMse}
+  \lean{Credibility.VarianceBlend.bs_le_affineMse}
+  \leanok
+  With $w_t > 0$, $W = \sum w_t$, $\tau^2 \ge 0$, $v > 0$:
+  $b^2 + (\sum c - 1)^2\tau^2 + \sum_t c_t^2 v/w_t \ge \tau^2v/(\tau^2W + v)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $(\sum c)^2/W \le \sum c_t^2/w_t$ (Cauchy--Schwarz), then
+  $(s-1)^2\tau^2 + s^2v/W - \tau^2v/(\tau^2W+v) = (s(\tau^2W+v) - \tau^2W)^2/(W(\tau^2W+v))$.
+\end{proof}
+
+\begin{theorem}[Bühlmann--Straub is the best linear predictor when $\sigma_j^2 = f(\mu_j)$]\label{thm:bsZ_mse_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}
+  \leanok
+  In the setting of Theorem~\ref{thm:mse_affine_of_levelNoise}, with $\tau^2 = \operatorname{Var}L$,
+  $\bar\sigma^2 = \operatorname{E}S > 0$ and $Z = \tau^2W/(\tau^2W + \bar\sigma^2)$, the predictor
+  $(1 - Z)\operatorname{E}L + Z\sum_t (w_t/W)X_t$ has MSE $\tau^2\bar\sigma^2/(\tau^2W + \bar\sigma^2)$, and no affine
+  predictor from the class's own cells does better.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:mse_affine_of_levelNoise, lem:bs_le_affineMse}
+  Theorem~\ref{thm:mse_affine_of_levelNoise} for both, then Lemma~\ref{lem:bs_le_affineMse}.
+\end{proof}
+
+\begin{remark}[Finding 69: a variance that depends on the level does not change the best linear weights (proved)]
+  If $\sigma_j^2 = f(\mu_j)$ (e.g.\ a power variance function), the best linear predictor of $\mu_j$ from the class's own
+  data still uses only $\operatorname{E}\sigma_j^2$ (Theorem~\ref{thm:bsZ_mse_optimal_of_levelNoise}): this is
+  Bühlmann--Straub's own assumption ($\sigma^2 = \operatorname{E}\sigma^2(\Theta)$). Weights built on the class's own
+  $\sigma_j^2$, estimated or true, are not linear in the data, and where $\sigma_j^2$ depends on $\mu_j$ they lose to
+  Bühlmann--Straub (S115): the variance carries information about the level, to be used as a signal, not as a noise weight.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok

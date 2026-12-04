@@ -1984,4 +1984,4 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     noise 2/(T − 1) and slope p/μⱼ) against W/σⱼ² in X̄ⱼ, a ratio p²(T − 1)σⱼ²/(2μⱼ²W) = ½p²(T − 1)·CV²(X̄ⱼ): material only where the
     class's own mean is noisy (CV ≳ 0.3), which is where credibility matters, and cut by the fourth-cumulant term of S89 (Cⱼκ̄₄ against
     2σ⁴/(T − 1)). On workers' comp (S91, S114) γ̂ is unstable, so it would not be seen there. Parked: a log-scale joint blend with p̂.
-  *General:* argued: the linear weights depend on E σⱼ² only; not proved here (it is `bestZ` with the collective noise, unchanged).
+  *General:* proved (Finding 69, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`): the linear weights depend on E σⱼ² only.

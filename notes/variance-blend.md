@@ -121,4 +121,4 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
 * **Study 2: done** (S115, `runs/vc-varfn.js`): a fitted variance function σⱼ² = φ̂rⱼᵖ̂ as the target of the κ form loses to BS by
   7–48 points where σⱼ² depends on the level (p ≥ 1), even with the true p or the true σⱼ² as input to corrBS; σ̃ⱼ² itself improves.
   The consumer is the dead end (a noise weight cannot use information that is about the level; the best linear weights need only
-  E σⱼ²). Open: the information bound ½p²(T − 1)·CV²(X̄ⱼ) (hypothesis) and a log-scale joint blend as the consumer.
+  E σⱼ²; proved: Finding 69, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`). Open: the information bound ½p²(T − 1)·CV²(X̄ⱼ) (hypothesis) and a log-scale joint blend as the consumer.
