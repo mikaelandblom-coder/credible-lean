@@ -1442,3 +1442,24 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Σᵢ dᵢ μ̂ᵢ` (`dᵢ = Σₜ cᵢₜ`) plus within-class noise contrasts `R = Σ (cᵢₜ − dᵢwᵢₜ/Wᵢ) eᵢₜ`, uncorrelated with
    every level and weighted mean, so its MSE is the cohort one plus `E R²`. For a linear pricer, the weighted
    means are sufficient however `σⱼ²` depends on `μⱼ`.
+70. **The variance helps the mean only where the total is not sufficient (proved for the joint blend; Lean
+   `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_fin_two_zero_lt_bs_iff`,
+   `errVar_bestZ_lt_bs_frequency`; `notes/variance-blend.md` §8, literature §10ap).** Exploration, owner 2026-12-04.
+   Single class, known collective, the joint blend of Finding 68 (`(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)`). Its MSE for `μⱼ` is
+   BS's `τ²s/(τ² + s)` minus `(γs − τ²k)²/((τ² + s)D)`, with `s = σ̄²/W`, `k = κ̄₃/W`, `D = det Var(X̄ⱼ, σ̂ⱼ²)`: a strict
+   gain iff `γ/τ² ≠ κ̄₃/σ̄²` (slope of the variance on the level across classes against the slope of the noise covariance
+   within a class). **Counterexample to "σⱼ² = φμⱼᵖ makes σ̂ⱼ² a signal":** in a Tweedie world (exponential dispersion
+   family with known φ, incl. compound Poisson–gamma) the weighted mean is sufficient for μⱼ, so σ̂ⱼ² carries no
+   information beyond X̄ⱼ for any prior; with the conjugate prior BS *is* the Bayes premium (Jewell 1974; Kaas et al.
+   1997; Ohlsson & Johansson 2006), so no predictor beats it; with `p = 1` (`σ² = φμ`, `κ₃ = φ²μ`) the gain is zero for
+   every prior. With a non-conjugate prior the joint blend can gain, but a function of X̄ⱼ alone gains at least as much
+   (Rao–Blackwell). Monte Carlo (2M classes, `p = 2`, `φ = 1`, `w = 2`, `T = 5`, CV(μ) 0.6): conjugate (inverse-gamma)
+   prior, joint = BS to 10⁻⁶ (coefficient on σ̂² ≈ 0); gamma prior, joint 98.7% of BS, `(X̄, X̄²)` 93.8%. So S115's
+   hypothesis (information `½p²(T − 1)CV²` in σ̂ⱼ²) is false in Tweedie worlds: that information is already in X̄ⱼ.
+   **Where the gain is real:** the total is not sufficient, e.g. claim-rate heterogeneity with a common severity (§2 of
+   the note): `γs − τ²k ∝ m₂² − m₁m₃ < 0` for every non-degenerate severity, a strict gain; but small (exponential
+   severity, CV(λ) 0.3–0.6, T = 3–5, 3–100 expected claims: joint 95–99.7% of BS's MSE, formula and Monte Carlo agree),
+   while BS on the claim counts (frequency credibility) gives 51–89%. For practice: σ̂ⱼ² as a signal about the level is
+   a weak proxy for the claim count; with counts in the data, split frequency and severity. Not formalized: the
+   sufficiency / Rao–Blackwell step (measure-theoretic), the Tweedie identity `Cov(μ, μᵖ)Eμᵖ = p Var μ Eμ^(2p−1)`
+   under the conjugate prior (checked for `p = 1, 2`), and `m₂² < m₁m₃` from Cauchy–Schwarz (taken as a hypothesis).

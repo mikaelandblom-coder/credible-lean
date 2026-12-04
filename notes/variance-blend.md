@@ -122,3 +122,20 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
   7–48 points where σⱼ² depends on the level (p ≥ 1), even with the true p or the true σⱼ² as input to corrBS; σ̃ⱼ² itself improves.
   The consumer is the dead end (a noise weight cannot use information that is about the level; the best linear weights need only
   E σⱼ²; proved: Finding 69, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`). Open: the information bound ½p²(T − 1)·CV²(X̄ⱼ) (hypothesis) and a log-scale joint blend as the consumer.
+
+## 8. The variance as a signal about the mean (Finding 70, 2026-12-04)
+
+Target of §7's "nonlinear use": does the joint blend beat BS for `μⱼ` when `σⱼ² = φμⱼᵖ`?
+* **Gain formula (Lean, `errVar_bestZ_fin_two_zero_eq_bs_sub`).** MSE(joint, μ) = BS − `(γs − τ²k)²/((τ² + s)D)`. Zero iff
+  `γ/τ² = κ̄₃/σ̄²`. Across classes `σ²` rises with `μ` at slope `γ/τ²`; within a class `σ̂²` co-moves with `X̄` at slope
+  `κ₃/σ²`. Equal slopes: `σ̂²` cannot tell level from noise.
+* **Tweedie (EDF, φ known): counterexample.** `ΣwₜXₜ` is sufficient for μ, so `σ̂²` adds nothing for any prior; the
+  conjugate prior makes BS exact Bayes (Ohlsson & Johansson 2006). Moments check: `γ = φCov(μ, μᵖ)`, `σ̄² = φEμᵖ`,
+  `κ̄₃ = φ²pEμ^(2p−1)`; zero gain iff `Cov(μ, μᵖ)Eμᵖ = p Var μ Eμ^(2p−1)`: identity for `p = 1` (any prior) and for
+  `p = 2` with an inverse-gamma prior; for `p = 2` with a gamma prior shape `a` the gap is `−2s⁵a²(a + 1)`, relative order
+  CV², so the gain is small. Even then `(X̄, X̄²)` beats `(X̄, σ̂²)` (Rao–Blackwell). The hypothesis of S115 (`½p²(T − 1)CV²`)
+  double-counts: in an EDF that information is in X̄.
+* **Frequency-only world: the real but small case.** The count, not the total, is sufficient; `γs − τ²k ∝ m₂² − m₁m₃`.
+  Gain 0.3–5% of BS's MSE (exp. severity, CV(λ) 0.3–0.6, T 3–5, n 3–100), frequency credibility on counts 11–49%.
+* Scripts: scratch only (gain formula + 2M-class Monte Carlo); numbers in Finding 70. Parked: the log-scale joint blend
+  (the EDF argument covers any function of `σ̂²`, so it cannot help there either).

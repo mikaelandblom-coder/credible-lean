@@ -1530,6 +1530,46 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   (Theorem~\ref{thm:tendsto_mse_var}). See \texttt{notes/variance-blend.md}.
 \end{remark}
 
+\begin{theorem}[The gain of the joint blend for the mean]\label{thm:errVar_bestZ_mean_gain}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_fin_two_zero, Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub,
+        Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_iff, Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_lt_bs_iff}
+  \leanok
+  Known collective, levels $\begin{psmallmatrix}\tau^2 & \gamma\\ \gamma & \beta^2\end{psmallmatrix}$, noise
+  $\begin{psmallmatrix}s & k\\ k & v\end{psmallmatrix}$ ($s = \bar\sigma^2/W_j$, $k = \bar\kappa_3/W_j$), $\tau^2 + s > 0$ and
+  determinant $D > 0$. The MSE of the joint blend's $\mu_j$ is
+  \[ \frac{\tau^2 s}{\tau^2 + s} - \frac{(\gamma s - \tau^2 k)^2}{(\tau^2 + s)D}, \]
+  Bühlmann--Straub's MSE minus a gain that is zero iff $\gamma/\tau^2 = \bar\kappa_3/\bar\sigma^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:layerMoments}
+  The MSE is $\tau^2 - \ell^\top(\Lambda + N)^{-1}\ell$, $\ell = (\tau^2, \gamma)$, written out for $2 \times 2$.
+\end{proof}
+
+\begin{corollary}[Frequency-only heterogeneity: a strict but small gain]\label{thm:errVar_bestZ_lt_bs_frequency}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency}
+  \leanok
+  With $\tau^2 = m_1^2V_\lambda$, $\gamma = m_1m_2V_\lambda$, $s = m_2E_\lambda/W$, $k = m_3E_\lambda/W$, the joint blend beats
+  Bühlmann--Straub for $\mu_j$ strictly whenever $m_2^2 \ne m_1m_3$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:errVar_bestZ_mean_gain}
+  $\gamma s - \tau^2 k = m_1V_\lambda E_\lambda(m_2^2 - m_1m_3)/W$.
+\end{proof}
+
+\begin{remark}[Finding 70: the variance helps the mean only where the total is not sufficient]
+  The joint blend uses $\hat\sigma_j^2$ as a signal about $\mu_j$; its gain over Bühlmann--Straub is the squared partial
+  covariance of $\mu_j$ and $\hat\sigma_j^2$ given $\bar X_j$ (Theorem~\ref{thm:errVar_bestZ_mean_gain}). \emph{Counterexample}
+  to a gain from $\sigma_j^2 = \varphi\mu_j^p$ alone: in a Tweedie world (exponential dispersion family, $\varphi$ known) the
+  weighted mean is sufficient for $\mu_j$, so $\hat\sigma_j^2$ carries no information beyond $\bar X_j$; with the conjugate prior
+  Bühlmann--Straub is the exact Bayes premium (Jewell 1974, Ohlsson \& Johansson 2006) and no predictor beats it; with $p = 1$
+  the gain is zero for any prior. With a non-conjugate prior the joint blend can gain, but a nonlinear function of $\bar X_j$
+  gains at least as much (Rao--Blackwell). A real signal needs a world where the total is not sufficient, e.g.\ claim-rate
+  heterogeneity with a common severity (Corollary~\ref{thm:errVar_bestZ_lt_bs_frequency}); there the gain is small and
+  frequency credibility on the claim counts does far better. See \texttt{notes/variance-blend.md} §8.
+\end{remark}
+
 \begin{lemma}[Noise centred given the level is orthogonal to it]\label{lem:integral_mul_eq_zero_of_condExp}
   \lean{Credibility.VarianceBlend.integral_mul_eq_zero_of_condExp}
   \leanok

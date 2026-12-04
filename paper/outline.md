@@ -131,6 +131,8 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
+  exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.
 - Finding 68: why a cohort's variance needs its mean (years cap `σ̂ⱼ²`; volume enters through `X̄ⱼ`), the joint
   blend, in the variance-credibility section; after the Yong–Zeng–Zhang priority check. Now proved
   (`VarianceBlend`, 2026-12-03): concordance entries.

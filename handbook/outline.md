@@ -32,6 +32,9 @@ page target is dropped: it is a reference, not a read.
 - Finding 68 (appendix "Findings"): `Cov(X̄ⱼ, σ̂ⱼ²) = κ₃/W`, `C ≥ 1/W`, `ζⱼ < Zⱼ` under a common severity; the joint
   `(μⱼ, σⱼ²)` blend. Proved 2026-12-03 in `Credibility/VarianceBlend.lean`: `covariance_sigHat_mean`, `coefC_ge`,
   `zeta_lt_bestZ(_of_severity)`, `bestZ_mulVec_rankOne` (B2), `tendsto_mse_var(_volume)` (B3, known collective).
+- Finding 70 (appendix "Findings" and a watch-out next to the joint blend): gain for the mean
+  `(γs − τ²k)²/((τ² + s)D)`, zero iff `γ/τ² = κ̄₃/σ̄²`; Tweedie + conjugate prior: BS exact, no gain. Lean
+  `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_lt_bs_frequency` (2026-12-04).
 - Finding 69 (appendix "Findings"; watch-out at the BS weights): with `σⱼ² = f(μⱼ)` the best linear weights still use
   only `E σⱼ²`; weights on the class's own `σⱼ²` lose (S115). Proved 2026-12-04: `VarianceBlend.mse_affine_of_levelNoise`,
   `bsZ_mse_optimal_of_levelNoise`; portfolio (GLS collective, BS blend across classes): `LevelNoisePortfolio.portEst_optimal_of_levelNoise`,

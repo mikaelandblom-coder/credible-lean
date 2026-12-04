@@ -2097,6 +2097,20 @@ abstracts and search listings only.
 - Not found: a credibility for the variance that uses the cohort's mean, with volumes. On this evidence the
   joint blend with the moment-layer noise is new, pending the Yong–Zeng–Zhang check.
 
+### 10ap. Exact credibility and quadratic credibility (2026-12-04, for Finding 70; SciSpace abstracts only)
+- **Jewell (1974)**, ASTIN Bull. 8; **Kaas, Dannenburg & Goovaerts (1997)**, ASTIN Bull. 27 (weighted, BS);
+  **Ohlsson & Johansson (2006)**, *Exact credibility and Tweedie models*, ASTIN Bull. 36: with the natural conjugate
+  prior, BS is the exact Bayes premium for Tweedie models (Poisson, gamma, compound Poisson–gamma), volumes included.
+  **Used:** the counterexample of Finding 70 (no predictor beats BS there, so neither does the joint blend).
+  Diaconis & Ylvisaker (1979) characterize conjugacy by posterior linearity; Landsman & Makov (1998, 1999) for the EDF.
+- **Le Courtois (2016, 2021 "q-credibility", NAAJ)**, Metiri et al., Zhao & Poudyal (2025, robust quadratic credibility,
+  Ann. Actuar. Sci.): the best predictor linear in `Xₜ` and `Xₜ²`. The joint blend's `μ` coordinate is a constrained
+  q-credibility (squares enter only through `σ̂²`). Their Poisson-gamma example is conjugate, so its gain must be zero in
+  the weighted-mean form; Hong & Martin's discussion (2021) makes the conjugacy point. **Used:** framing; our addition is
+  the closed gain `(γs − τ²k)²/((τ² + s)D)` with the moment-layer noise and the sufficiency criterion.
+- **Jewell & Schnieper (1985)**, ASTIN Bull. 15; Jewell (1989), IME: joint credibility of first and second moments
+  from the mean and two second-moment statistics (3×3 system). Closest classical prior art for the joint blend.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

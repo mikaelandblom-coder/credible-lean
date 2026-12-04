@@ -41,6 +41,13 @@ The joint blend of `(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)` (Bühlmann & Gi
   with `V = A(σ̄⁴ + β²)`. Volume resolves the share `ρ²` of the variances' spread fully, the
   rest only as the years allow.
 
+The joint blend's gain for the mean (Finding 70):
+
+* `errVar_bestZ_fin_two_zero_eq_bs_sub`: its MSE for `μⱼ` is Bühlmann–Straub's minus
+  `(γs − τ²k)²/((τ² + s)D)`; `errVar_bestZ_fin_two_zero_eq_bs_iff`, `_lt_bs_iff`: no gain iff
+  `γ/τ² = κ̄₃/σ̄²` (e.g. Tweedie `p = 1`, any prior);
+* `errVar_bestZ_lt_bs_frequency`: a strict gain in the frequency-only world when `m₂² ≠ m₁m₃`.
+
 A variance that depends on the level (`σⱼ² = f(μⱼ)`, S115), noise given by conditional moments:
 
 * `mse_affine_of_levelNoise`: the MSE of every affine predictor of `μⱼ` from the class's own cells
@@ -356,6 +363,104 @@ theorem tendsto_mse_var_volume (τ2 γ β2 σbar2 κ3 κ4 A C W : ℝ) (hτ : 0 
     (tendsto_const_nhds.div_atTop hcW) hv
 
 end LargeVolume
+
+section MeanGain
+
+open Credibility.Layers
+
+/-- The MSE of the joint blend's first coordinate (`μⱼ`) with a known collective
+(`Layers.layerMoments`): levels `Λ = [[τ², γ], [γ, β²]]`, noise `N = [[s, k], [k, v]]`. It is
+`τ² − ℓᵀ(Λ + N)⁻¹ℓ` with `ℓ = (τ², γ)`, written out. -/
+theorem errVar_bestZ_fin_two_zero (τ2 γ β2 s k v : ℝ)
+    (hD : (τ2 + s) * (β2 + v) - (γ + k) ^ 2 ≠ 0) :
+    (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).errVar
+        (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).bestZ 0 0
+      = τ2 - ((β2 + v) * τ2 ^ 2 - 2 * (γ + k) * τ2 * γ + (τ2 + s) * γ ^ 2)
+          / ((τ2 + s) * (β2 + v) - (γ + k) ^ 2) := by
+  set D := (τ2 + s) * (β2 + v) - (γ + k) ^ 2
+  have hG : !![τ2, γ; γ, β2] + !![s, k; k, v] = !![τ2 + s, γ + k; γ + k, β2 + v] := by
+    ext i j; fin_cases i <;> fin_cases j <;> rfl
+  have hinv : (!![τ2 + s, γ + k; γ + k, β2 + v])⁻¹
+      = !![(β2 + v) / D, -(γ + k) / D; -(γ + k) / D, (τ2 + s) / D] := by
+    refine Matrix.inv_eq_left_inv ?_
+    ext i j
+    fin_cases i <;> fin_cases j <;>
+    · simp [Matrix.mul_apply, Fin.sum_univ_two]
+      field_simp
+      ring
+  simp only [layerMoments, VecBlendMoments.errVar, VecBlendMoments.bestZ, VecBlendMoments.gap,
+    VecBlendMoments.cross, VecBlendMoments.varRest, sub_zero, add_zero, transpose_zero]
+  rw [hG, hinv]
+  simp [Matrix.mul_apply, Fin.sum_univ_two]
+  field_simp
+  ring
+
+/-- **The gain of the joint blend for the mean** (Finding 70). With a known collective, the MSE
+of the joint blend's `μⱼ` is Bühlmann–Straub's `τ²s/(τ² + s)` (`s = σ̄²/Wⱼ`, the noise of `X̄ⱼ`)
+minus `(γs − τ²k)²/((τ² + s)D)`, where `k = κ̄₃/Wⱼ` is `Cov(X̄ⱼ, σ̂ⱼ²)` and `D` the determinant of
+`Var(X̄ⱼ, σ̂ⱼ²)`. The gain is the squared partial covariance of `μⱼ` and `σ̂ⱼ²` given `X̄ⱼ`. -/
+theorem errVar_bestZ_fin_two_zero_eq_bs_sub (τ2 γ β2 s k v : ℝ) (hs : τ2 + s ≠ 0)
+    (hD : (τ2 + s) * (β2 + v) - (γ + k) ^ 2 ≠ 0) :
+    (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).errVar
+        (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).bestZ 0 0
+      = τ2 * s / (τ2 + s)
+          - (γ * s - τ2 * k) ^ 2 / ((τ2 + s) * ((τ2 + s) * (β2 + v) - (γ + k) ^ 2)) := by
+  rw [errVar_bestZ_fin_two_zero τ2 γ β2 s k v hD]
+  generalize hDv : (τ2 + s) * (β2 + v) - (γ + k) ^ 2 = D at hD ⊢
+  field_simp
+  rw [← hDv]
+  ring
+
+/-- **When the variance helps the mean** (Finding 70). With `τ² + s > 0` and `Var(X̄ⱼ, σ̂ⱼ²)`
+positive definite (`D > 0`), the joint blend's MSE for `μⱼ` equals Bühlmann–Straub's iff
+`γs = τ²k`, i.e. `γ/τ² = κ̄₃/σ̄²`: the slope of the variance on the level across classes equals
+the slope of the noise covariance within a class. Otherwise it is strictly smaller
+(`errVar_bestZ_fin_two_zero_lt_bs_iff`). In a Tweedie world with `p = 1` (over-dispersed Poisson:
+`σ² = φμ`, `κ₃ = φ²μ`) the slopes agree for **every** distribution of the levels. -/
+theorem errVar_bestZ_fin_two_zero_eq_bs_iff (τ2 γ β2 s k v : ℝ) (hs : 0 < τ2 + s)
+    (hD : 0 < (τ2 + s) * (β2 + v) - (γ + k) ^ 2) :
+    (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).errVar
+        (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).bestZ 0 0 = τ2 * s / (τ2 + s)
+      ↔ γ * s = τ2 * k := by
+  rw [errVar_bestZ_fin_two_zero_eq_bs_sub τ2 γ β2 s k v hs.ne' hD.ne', sub_eq_self,
+    div_eq_zero_iff, or_iff_left (mul_pos hs hD).ne', pow_eq_zero_iff two_ne_zero, sub_eq_zero]
+
+/-- The strict form of `errVar_bestZ_fin_two_zero_eq_bs_iff` (Finding 70). -/
+theorem errVar_bestZ_fin_two_zero_lt_bs_iff (τ2 γ β2 s k v : ℝ) (hs : 0 < τ2 + s)
+    (hD : 0 < (τ2 + s) * (β2 + v) - (γ + k) ^ 2) :
+    (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).errVar
+        (layerMoments !![τ2, γ; γ, β2] !![s, k; k, v]).bestZ 0 0 < τ2 * s / (τ2 + s)
+      ↔ γ * s ≠ τ2 * k := by
+  rw [errVar_bestZ_fin_two_zero_eq_bs_sub τ2 γ β2 s k v hs.ne' hD.ne', sub_lt_self_iff,
+    ← sub_ne_zero]
+  constructor
+  · intro h h0; rw [h0] at h; simp at h
+  · intro h; exact div_pos (sq_pos_iff.mpr h) (mul_pos hs hD)
+
+/-- **Frequency-only heterogeneity** (Finding 70, the world of Claim A): cohorts differ only in
+claim rate (`τ² = m₁²Vλ`, `γ = m₁m₂Vλ`, `s = m₂Eλ/W`, `k = m₃Eλ/W`). Then the joint blend beats
+Bühlmann–Straub for the mean strictly iff `m₂² ≠ m₁m₃`, which holds for every non-degenerate
+severity (`m₂² ≤ m₁m₃` by Cauchy–Schwarz). The gain is small (0.3–5% of the MSE in
+`notes/variance-blend.md` §8): the signal is the claim count, which `σ̂ⱼ²` only proxies. -/
+theorem errVar_bestZ_lt_bs_frequency (m₁ m₂ m₃ Elam Vlam W β2 v : ℝ) (hm₁ : 0 < m₁)
+    (hE : 0 < Elam) (hV : 0 < Vlam) (hW : 0 < W) (hm : m₂ ^ 2 ≠ m₁ * m₃)
+    (hs : 0 < m₁ ^ 2 * Vlam + m₂ * Elam / W)
+    (hD : 0 < (m₁ ^ 2 * Vlam + m₂ * Elam / W) * (β2 + v)
+      - (m₁ * m₂ * Vlam + m₃ * Elam / W) ^ 2) :
+    (layerMoments !![m₁ ^ 2 * Vlam, m₁ * m₂ * Vlam; m₁ * m₂ * Vlam, β2]
+        !![m₂ * Elam / W, m₃ * Elam / W; m₃ * Elam / W, v]).errVar
+      (layerMoments !![m₁ ^ 2 * Vlam, m₁ * m₂ * Vlam; m₁ * m₂ * Vlam, β2]
+        !![m₂ * Elam / W, m₃ * Elam / W; m₃ * Elam / W, v]).bestZ 0 0
+      < m₁ ^ 2 * Vlam * (m₂ * Elam / W) / (m₁ ^ 2 * Vlam + m₂ * Elam / W) := by
+  rw [errVar_bestZ_fin_two_zero_lt_bs_iff _ _ _ _ _ _ hs hD]
+  intro h
+  apply hm
+  have h' : m₁ * Vlam * Elam / W * (m₂ ^ 2 - m₁ * m₃) = 0 := by
+    rw [← sub_eq_zero] at h; rw [← h]; ring
+  have hc : m₁ * Vlam * Elam / W ≠ 0 := by positivity
+  linarith [(mul_eq_zero.mp h').resolve_left hc]
+
+end MeanGain
 
 /-! ### A level-dependent variance (Finding 69, S115) -/
 
