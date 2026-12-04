@@ -55,7 +55,9 @@ across classes; `LevelNoisePortfolio`):
   `K = diag(τ² + E σⱼ²/Wⱼ)`, `L = τ²I`, so Core's results apply;
 * `portEst_optimal_of_levelNoise`: the GLS collective is the best unbiased linear portfolio estimate;
 * `bs_blend_optimal_of_levelNoise`: Bühlmann–Straub's blend (`zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)`,
-  `credFactor_eq`) is the best linear unbiased predictor of `μⱼ` from all classes' estimates.
+  `credFactor_eq`) is the best linear unbiased predictor of `μⱼ` from all classes' estimates;
+* `mse_cellLin`, `bs_blend_optimal_cells_of_levelNoise`: and from all classes' individual cells: a
+  cell predictor is the cohort predictor plus uncorrelated within-class noise contrasts.
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix Filter Topology
@@ -764,6 +766,149 @@ theorem bs_blend_optimal_of_levelNoise (hτ : 0 < τ2) (j : J) (d : J → ℝ) (
   rw [hjj, sub_zero] at hw
   rw [N.toEstimates.blend_eq_portLin, hw]
   exact N.toEstimates.blup_mse_optimal hK j d hd
+
+/-! #### From all cells of all classes -/
+
+/-- A linear predictor from every cell of every class: `Σᵢ Σₜ cᵢₜ Xᵢₜ`. -/
+noncomputable def cellLin (c : ∀ j, ι j → ℝ) : Ω → ℝ :=
+  fun ω => ∑ i, ∑ t, c i t * (N.L i ω + N.e i t ω)
+
+/-- The class sums `dᵢ = Σₜ cᵢₜ` of a cell predictor. -/
+noncomputable def classSum (c : ∀ j, ι j → ℝ) (i : J) : ℝ := ∑ t, c i t
+
+/-- The within-class contrast coefficients `aᵢₜ = cᵢₜ − dᵢ wᵢₜ/Wᵢ` (they sum to 0 in each class). -/
+noncomputable def contrast (w : ∀ j, ι j → ℝ) (c : ∀ j, ι j → ℝ) (i : J) (t : ι i) : ℝ :=
+  c i t - classSum c i * (w i t / vol w i)
+
+/-- What a cell predictor adds to the cohort predictor `Σᵢ dᵢ μ̂ᵢ`: `R = Σᵢ Σₜ aᵢₜ eᵢₜ`. -/
+noncomputable def cellResid (c : ∀ j, ι j → ℝ) : Ω → ℝ :=
+  fun ω => ∑ i, ∑ t, contrast w c i t * N.e i t ω
+
+include N in
+lemma sum_contrast (c : ∀ j, ι j → ℝ) (i : J) : ∑ t, contrast w c i t = 0 := by
+  simp only [contrast, sum_sub_distrib, ← mul_sum, N.sum_coef i, mul_one, classSum, sub_self]
+
+lemma cellLin_eq (c : ∀ j, ι j → ℝ) :
+    N.cellLin c = fun ω => N.toEstimates.portLin (classSum c) ω + N.cellResid c ω := by
+  funext ω
+  show _ = ∑ i, classSum c i * N.est i ω + _
+  simp only [cellLin, cellResid, N.est_eq, noise, ← sum_add_distrib]
+  refine sum_congr rfl fun i _ => ?_
+  simp only [contrast, classSum, mul_add, sum_add_distrib, sub_mul, sum_sub_distrib, sum_mul, mul_sum]
+  have : ∀ t, ∑ x, c i x * (w i t / vol w i) * N.e i t ω = ∑ x, c i x * (w i t / vol w i * N.e i t ω) :=
+    fun t => sum_congr rfl fun x _ => by ring
+  simp only [this]; ring
+
+lemma memLp_cellResid (c : ∀ j, ι j → ℝ) : MemLp (N.cellResid c) 2 P :=
+  memLp_finsetSum _ fun i _ => memLp_finsetSum _ fun t _ => (N.e_memLp i t).const_mul _
+
+/-- `E[Nₖ eᵢₜ] = δₖᵢ σ̄ᵢ²/Wᵢ`. -/
+lemma integral_noise_e (k i : J) (t : ι i) :
+    ∫ ω, N.noise k ω * N.e i t ω ∂P = if k = i then N.estVar i else 0 := by
+  have hint : ∀ s, Integrable (fun ω => w k s / vol w k * (N.e k s ω * N.e i t ω)) P :=
+    fun s => ((N.e_memLp k s).integrable_mul (N.e_memLp i t)).const_mul _
+  have hf : (fun ω => N.noise k ω * N.e i t ω)
+      = fun ω => ∑ s, w k s / vol w k * (N.e k s ω * N.e i t ω) := by
+    funext ω; simp only [noise, sum_mul]; exact sum_congr rfl fun s _ => by ring
+  rw [hf, integral_finsetSum _ fun s _ => hint s]
+  simp_rw [integral_const_mul]
+  by_cases hki : k = i
+  · subst hki
+    simp_rw [integral_mul_noise N.hm (w k) (N.cond2 k)]
+    simp only [mul_ite, mul_zero, sum_ite_eq', mem_univ, if_true, estVar]
+    have := (N.w_pos k t).ne'
+    field_simp
+  · rw [if_neg hki]
+    refine sum_eq_zero fun s _ => ?_
+    rw [← integral_condExp N.hm, integral_congr_ae (N.cond_cross k i hki s t)]; simp
+
+/-- `E[(Σₖ dₖμ̂ₖ − μⱼ) eᵢₜ] = dᵢ σ̄ᵢ²/Wᵢ`: the cohort error sees a cell only through its class. -/
+lemma integral_portErr_e (d : J → ℝ) (j i : J) (t : ι i) :
+    ∫ ω, (N.toEstimates.portLin d ω - N.L j ω) * N.e i t ω ∂P = d i * N.estVar i := by
+  have hLe : ∀ k, ∫ ω, N.L k ω * N.e i t ω ∂P = 0 := fun k =>
+    integral_mul_eq_zero_of_condExp N.hm (N.L_meas k) (N.L_memLp k) (N.e_memLp i t) (N.cond1 i t)
+  have iL : ∀ k, Integrable (fun ω => N.L k ω * N.e i t ω) P :=
+    fun k => (N.L_memLp k).integrable_mul (N.e_memLp i t)
+  have iN : ∀ k, Integrable (fun ω => N.noise k ω * N.e i t ω) P :=
+    fun k => (N.memLp_noise k).integrable_mul (N.e_memLp i t)
+  have hf : (fun ω => (N.toEstimates.portLin d ω - N.L j ω) * N.e i t ω)
+      = fun ω => ∑ k, d k * (N.L k ω * N.e i t ω + N.noise k ω * N.e i t ω)
+          - N.L j ω * N.e i t ω := by
+    funext ω
+    show (∑ k, d k * N.est k ω - N.L j ω) * N.e i t ω = _
+    simp only [N.est_eq, sub_mul, sum_mul]
+    congr 1; exact sum_congr rfl fun k _ => by ring
+  have iK : ∀ k, Integrable (fun ω => d k * (N.L k ω * N.e i t ω + N.noise k ω * N.e i t ω)) P :=
+    fun k => ((iL k).add (iN k)).const_mul _
+  have iS : Integrable (fun ω => ∑ k, d k * (N.L k ω * N.e i t ω + N.noise k ω * N.e i t ω)) P :=
+    integrable_finsetSum _ fun k _ => iK k
+  have hK : ∀ k, ∫ ω, d k * (N.L k ω * N.e i t ω + N.noise k ω * N.e i t ω) ∂P
+      = if k = i then d i * N.estVar i else 0 := fun k => by
+    rw [integral_const_mul, integral_add (iL k) (iN k), hLe, N.integral_noise_e, zero_add]
+    split_ifs with h <;> simp [h]
+  rw [hf, integral_sub iS (iL j), integral_finsetSum _ fun k _ => iK k, hLe j]
+  simp_rw [hK]
+  simp
+
+/-- The cohort error is uncorrelated with the within-class contrasts. -/
+lemma integral_portErr_cellResid (c : ∀ j, ι j → ℝ) (j : J) :
+    ∫ ω, (N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.cellResid c ω ∂P = 0 := by
+  have hi : ∀ i t, Integrable (fun ω => contrast w c i t *
+      ((N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.e i t ω)) P := fun i t =>
+    ((((N.toEstimates.memLp_portLin _).sub (N.L_memLp j))).integrable_mul (N.e_memLp i t)).const_mul _
+  have hf : (fun ω => (N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.cellResid c ω)
+      = fun ω => ∑ i, ∑ t, contrast w c i t *
+          ((N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.e i t ω) := by
+    funext ω; simp only [cellResid, mul_sum]
+    exact sum_congr rfl fun i _ => sum_congr rfl fun t _ => by ring
+  rw [hf, integral_finsetSum _ fun i _ => integrable_finsetSum _ fun t _ => hi i t]
+  refine sum_eq_zero fun i _ => ?_
+  rw [integral_finsetSum _ fun t _ => hi i t]
+  simp_rw [integral_const_mul, N.integral_portErr_e]
+  rw [← sum_mul, N.sum_contrast c i, zero_mul]
+
+/-- **A cell predictor is the cohort predictor plus uncorrelated noise** (Finding 69, all cells). For every
+linear predictor `Σᵢ Σₜ cᵢₜ Xᵢₜ` of `μⱼ` from all cells of all classes, with class sums
+`dᵢ = Σₜ cᵢₜ`, its mean squared error is that of the cohort predictor `Σᵢ dᵢ μ̂ᵢ` plus
+`E R²`, `R = Σᵢ Σₜ (cᵢₜ − dᵢwᵢₜ/Wᵢ) eᵢₜ`: within-class contrasts of the noise are uncorrelated
+with every level and with every weighted mean, however `σᵢ²` depends on the levels. -/
+theorem mse_cellLin (c : ∀ j, ι j → ℝ) (j : J) :
+    P[fun ω => (N.cellLin c ω - N.L j ω) ^ 2]
+      = P[fun ω => (N.toEstimates.portLin (classSum c) ω - N.L j ω) ^ 2]
+        + P[fun ω => N.cellResid c ω ^ 2] := by
+  have hA : MemLp (fun ω => N.toEstimates.portLin (classSum c) ω - N.L j ω) 2 P :=
+    (N.toEstimates.memLp_portLin _).sub (N.L_memLp j)
+  have hR := N.memLp_cellResid c
+  have h0 := N.integral_portErr_cellResid c j
+  rw [N.cellLin_eq]
+  have hf : (fun ω => (N.toEstimates.portLin (classSum c) ω + N.cellResid c ω - N.L j ω) ^ 2)
+      = fun ω => ((N.toEstimates.portLin (classSum c) ω - N.L j ω) ^ 2
+          + 2 * ((N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.cellResid c ω))
+          + N.cellResid c ω ^ 2 := by
+    funext ω; ring
+  have i1 : Integrable (fun ω => (N.toEstimates.portLin (classSum c) ω - N.L j ω) ^ 2) P :=
+    hA.integrable_sq
+  have i2 : Integrable (fun ω => 2 * ((N.toEstimates.portLin (classSum c) ω - N.L j ω)
+      * N.cellResid c ω)) P := (hA.integrable_mul hR).const_mul _
+  have i3 : Integrable (fun ω => N.cellResid c ω ^ 2) P := hR.integrable_sq
+  rw [hf, integral_add (f := fun ω => (N.toEstimates.portLin (classSum c) ω - N.L j ω) ^ 2
+      + 2 * ((N.toEstimates.portLin (classSum c) ω - N.L j ω) * N.cellResid c ω)) (i1.add i2) i3,
+    integral_add i1 i2, integral_const_mul, h0]
+  ring
+
+/-- **Other classes' cells do not beat Bühlmann–Straub's blend when `σⱼ² = f(μⱼ)`** (Finding 69, all cells).
+The blend of `bs_blend_optimal_of_levelNoise` has the smallest true mean squared error among all
+unbiased linear predictors `Σᵢ Σₜ cᵢₜ Xᵢₜ` (`Σᵢ Σₜ cᵢₜ = 1`) of the level `μⱼ` from every cell of
+every class, not only among those built from the weighted means `μ̂ᵢ`: by `mse_cellLin`, a
+predictor that departs from the weighted means within a class only adds noise. -/
+theorem bs_blend_optimal_cells_of_levelNoise (hτ : 0 < τ2) (j : J) (c : ∀ j, ι j → ℝ)
+    (hc : ∑ i, ∑ t, c i t = 1) :
+    P[fun ω => (N.toEstimates.blend j (τ2 / (τ2 + N.estVar j)) ω - N.L j ω) ^ 2]
+      ≤ P[fun ω => (N.cellLin c ω - N.L j ω) ^ 2] := by
+  rw [N.mse_cellLin]
+  have h := N.bs_blend_optimal_of_levelNoise hτ j (classSum c) hc
+  have : 0 ≤ P[fun ω => N.cellResid c ω ^ 2] := integral_nonneg fun ω => sq_nonneg _
+  linarith
 
 end LevelNoisePortfolio
 

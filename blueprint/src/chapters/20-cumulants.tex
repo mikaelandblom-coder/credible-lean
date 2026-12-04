@@ -1695,6 +1695,43 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   and that one minimises the true MSE of the instance.
 \end{proof}
 
+\begin{lemma}[A cell predictor splits into a cohort predictor and within-class contrasts]\label{lem:levelNoise_cell_moments}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.sum_contrast,
+        Credibility.VarianceBlend.LevelNoisePortfolio.cellLin_eq,
+        Credibility.VarianceBlend.LevelNoisePortfolio.memLp_cellResid,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_noise_e,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_portErr_e,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_portErr_cellResid}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_noise_moments, lem:integral_mul_eq_zero_of_condExp, lem:integral_mul_noise}
+  For cell weights $c_{it}$ with class sums $d_i = \sum_t c_{it}$, $\sum_{i,t} c_{it}X_{it} = \sum_i d_i\hat\mu_i + R$ with
+  $R = \sum_{i,t} a_{it}e_{it}$, $a_{it} = c_{it} - d_iw_{it}/W_i$ ($\sum_t a_{it} = 0$). Moreover
+  $\operatorname{E}N_ke_{it} = \delta_{ki}\bar\sigma_i^2/W_i$, so
+  $\operatorname{E}[(\sum_k d_k\hat\mu_k - L_j)e_{it}] = d_i\bar\sigma_i^2/W_i$ and
+  $\operatorname{E}[(\sum_k d_k\hat\mu_k - L_j)R] = \sum_i d_i(\bar\sigma_i^2/W_i)\sum_t a_{it} = 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_noise_moments, lem:integral_mul_eq_zero_of_condExp, lem:integral_mul_noise}
+  Linearity of the integral; the level terms vanish by conditional centring, the noise terms by the conditional moments.
+\end{proof}
+
+\begin{theorem}[Other classes' cells do not beat Bühlmann--Straub's blend when $\sigma_j^2 = f(\mu_j)$]\label{thm:bs_blend_optimal_cells_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_cellLin,
+        Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_cells_of_levelNoise}
+  \leanok
+  \uses{lem:levelNoise_cell_moments, thm:bs_blend_optimal_of_levelNoise}
+  $\operatorname{E}(\sum_{i,t}c_{it}X_{it} - \mu_j)^2 = \operatorname{E}(\sum_i d_i\hat\mu_i - \mu_j)^2 + \operatorname{E}R^2$.
+  Hence the blend of Theorem~\ref{thm:bs_blend_optimal_of_levelNoise} has the smallest true MSE for $\mu_j$ among all
+  unbiased linear predictors $\sum_{i,t}c_{it}X_{it}$ ($\sum_{i,t}c_{it} = 1$) from every cell of every class.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:levelNoise_cell_moments, thm:bs_blend_optimal_of_levelNoise}
+  Expand the square; the cross term is $0$ by Lemma~\ref{lem:levelNoise_cell_moments}. Then
+  Theorem~\ref{thm:bs_blend_optimal_of_levelNoise} with $d$, and $\operatorname{E}R^2 \ge 0$.
+\end{proof}
+
 \begin{remark}[Finding 69: a variance that depends on the level does not change the best linear weights (proved)]
   If $\sigma_j^2 = f(\mu_j)$ (e.g.\ a power variance function), the best linear predictor of $\mu_j$ from the class's own
   data still uses only $\operatorname{E}\sigma_j^2$ (Theorem~\ref{thm:bsZ_mse_optimal_of_levelNoise}): this is
@@ -1703,7 +1740,8 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   Bühlmann--Straub (S115): the variance carries information about the level, to be used as a signal, not as a noise weight.
   The portfolio version (Theorems~\ref{thm:portEst_optimal_of_levelNoise}, \ref{thm:bs_blend_optimal_of_levelNoise}) holds with
   $\bar\sigma_j^2 = \operatorname{E}\sigma_j^2$ per class: levels uncorrelated, noise conditionally uncorrelated across classes,
-  and nothing else about how $\sigma_j^2$ depends on the levels.
+  and nothing else about how $\sigma_j^2$ depends on the levels. Using other classes' individual cells does not help
+  either (Theorem~\ref{thm:bs_blend_optimal_cells_of_levelNoise}): departing from the weighted means within a class only adds noise.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

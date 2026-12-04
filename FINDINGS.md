@@ -1436,5 +1436,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Core.Estimates` with `K = diag(τ² + E σⱼ²/Wⱼ)`, `L = τ²I` (`VarianceBlend.LevelNoisePortfolio.toEstimates`), so the
    GLS collective is the best unbiased linear portfolio estimate (`portEst_optimal_of_levelNoise`) and BS's blend
    with `zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)` the best linear unbiased predictor of `μⱼ` across classes
-   (`bs_blend_optimal_of_levelNoise`), whatever `σⱼ²` does as a function of the levels. "Linear" here is in the cohort
-   estimates; a predictor using other classes' individual cells was not separately treated.
+   (`bs_blend_optimal_of_levelNoise`), whatever `σⱼ²` does as a function of the levels. **All cells (proved, same day):**
+   the blend also beats every unbiased linear predictor `Σᵢ Σₜ cᵢₜ Xᵢₜ` from the individual cells of all classes
+   (`bs_blend_optimal_cells_of_levelNoise`). Why (`mse_cellLin`): such a predictor is the cohort predictor
+   `Σᵢ dᵢ μ̂ᵢ` (`dᵢ = Σₜ cᵢₜ`) plus within-class noise contrasts `R = Σ (cᵢₜ − dᵢwᵢₜ/Wᵢ) eᵢₜ`, uncorrelated with
+   every level and weighted mean, so its MSE is the cohort one plus `E R²`. For a linear pricer, the weighted
+   means are sufficient however `σⱼ²` depends on `μⱼ`.

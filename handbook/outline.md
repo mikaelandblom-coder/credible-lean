@@ -35,7 +35,7 @@ page target is dropped: it is a reference, not a read.
 - Finding 69 (appendix "Findings"; watch-out at the BS weights): with `σⱼ² = f(μⱼ)` the best linear weights still use
   only `E σⱼ²`; weights on the class's own `σⱼ²` lose (S115). Proved 2026-12-04: `VarianceBlend.mse_affine_of_levelNoise`,
   `bsZ_mse_optimal_of_levelNoise`; portfolio (GLS collective, BS blend across classes): `LevelNoisePortfolio.portEst_optimal_of_levelNoise`,
-  `bs_blend_optimal_of_levelNoise`.
+  `bs_blend_optimal_of_levelNoise`; from all classes' cells: `bs_blend_optimal_cells_of_levelNoise`, `mse_cellLin`.
 
 The numbered list below is the drafting record (old numbering), kept for history.
 
