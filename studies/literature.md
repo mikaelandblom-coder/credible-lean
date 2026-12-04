@@ -2111,6 +2111,28 @@ abstracts and search listings only.
 - **Jewell & Schnieper (1985)**, ASTIN Bull. 15; Jewell (1989), IME: joint credibility of first and second moments
   from the mean and two second-moment statistics (3×3 system). Closest classical prior art for the joint blend.
 
+### 10aq. Conjugate counts beyond Poisson; zero-modified counts (2026-12-04, for Finding 72 and S-study zero-modified; SciSpace abstracts only)
+- **Diaconis & Ylvisaker (1979)**, Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate
+  prior on the natural parameter is characterized by `E[E(X|θ) | X] = aX + b`. **Chou (2001)**, discrete NEFs
+  (power series with bounded parameter space, e.g. negative binomial): the same characterization under weaker
+  regularity. **Consonni & Veronese (1992)**, JASA 87: a conjugate prior on the *mean* is linear only for quadratic
+  variance functions. **Used:** Finding 72's extension: the posterior mean of the mean parameter is affine in the
+  sufficient statistic `N` for Poisson–gamma, binomial–beta, negative binomial (size ∝ exposure) with beta on `p`,
+  and any one-statistic family with its DY prior; then BS frequency is that posterior mean.
+- **Kadane, Shmueli, Minka, Borle & Boatwright (2006)**, *Conjugate analysis of the Conway–Maxwell–Poisson
+  distribution*, Bayesian Analysis 1: COM-Poisson is a two-parameter exponential family with sufficient statistics
+  `(Σx, Σ log x!)` and a conjugate family on `(λ, ν)`, with a propriety condition. **Used:** with `ν` fixed it is a
+  one-statistic family (DY applies, statistic `N`); with `ν` uncertain the posterior mean depends on two
+  statistics, the same shape as the zero-modified study.
+- **Boucher & Denuit (2008)**, *Credibility premiums for the zero-inflated Poisson model and new hunger for bonus
+  interpretation*, IME 42: the ZIP predictive premium depends on the number of claims **and on the number of periods
+  with at least one claim**. **Boucher & Denuit**, *Crédibilité linéaire bivariée utilisant le nombre de périodes
+  avec réclamations* (Assurances et gestion des risques): bivariate linear credibility on those two statistics
+  approximates the ZIP Bayes premium well, hurdle models less so. **Used:** the study's two-statistic credibility on
+  `(N, claim-free policies)` is their bivariate credibility; what is new here is the split-versus-totals comparison.
+  Also Kim, Jeong & Dey (2022, Risks; variational Bayes for the ZIP premium), Yip & Yau (2005, IME; ZIP/ZINB fits to
+  claim counts), Lee, Kim & So (2026; zero-excess counts with stochastic monotonicity of the premium).
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

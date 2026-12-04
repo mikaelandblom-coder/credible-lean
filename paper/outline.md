@@ -135,6 +135,8 @@ may need a paragraph.)
   product vs BS on totals as a comparison of two formulas (sweep: product never lost). Frequency × severity section; concordance.
 - Finding 72: why split beats totals under Poisson–gamma (best pricer among `f(N) + g(N)T`; BS frequency = posterior mean);
   equality surface `CV(ψ) = CV(φ)·σ/m_Y`; non-conjugate counterexamples. Same section; concordance.
+  Extended 2026-12-04: any conjugate one-statistic count family (Diaconis–Ylvisaker), so binomial and NB–beta too;
+  concordance `FreqSev.split_le_affine_of_condExp_affine`. Zero-inflated counts (two statistics, S117): one sentence, `\study{117}`.
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
 - Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
   exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.

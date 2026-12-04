@@ -1484,8 +1484,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    never above 1. Equal to rounding exactly where CV(φ) = 1 and per-claim CV = CV(ψ) (edge case, logged, not
    chased). Not proved in general: a general ranking needs the law of `N` (the severity's `1 − z_Y(N)` is
    convex in `N`), so it is a distributional statement. Where `τ_Y = 0` it is `bs_counts_lt_totals` (Finding 70).
-72. **Split frequency × severity never loses to BS on the totals under Poisson–gamma frequency (proved up to
-   the conjugacy; Lean `FreqSev.integral_sq_sub_eq_add_of_condMean`, `integral_sq_mul_sub_mul_le_affine`;
+72. **Split frequency × severity never loses to BS on the totals under conjugate frequency, Poisson–gamma and any
+   one-statistic exponential family (proved up to the conjugacy; Lean `FreqSev.integral_sq_sub_eq_add_of_condMean`, `integral_sq_mul_sub_mul_le_affine`;
    `notes/card-data.md` "MSE of the pure premium").** Exploration, 2026-12-04; explains Finding 71's sweep.
    Both pricers are `f(N) + g(N)·T` (`T` total claims). Given the count `N`, if the frequency predictor is
    `E[φ | N]` and `φ` is independent of the severity side, the best such pricer is `φ̂ψ̂` with ψ̂ the BS
@@ -1498,3 +1498,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    CV(ψ) 4); negative binomial counts given φ (size 2), gamma prior: up to 1.003 (9 of 864 worlds above 1).
    For practice: with roughly gamma-shaped heterogeneity, split; a heavy "few bad risks" mix can make the
    totals slightly better, by a few percent.
+   **Extension to conjugate counts (2026-12-04; Lean `FreqSev.split_le_affine_of_condExp_affine`,
+   `integral_sq_sub_le_affine_of_condExp`; file renamed `FreqSevConjugate.lean`).** If the frequency posterior mean
+   is affine in `N`, it is the BS frequency (frequency-only case `S = 1`, `T = N`) and the split price beats every
+   price affine in the totals; needed beside it: rate and severity uncorrelated given the counts. Diaconis &
+   Ylvisaker (1979): in a one-statistic exponential family that linearity holds exactly under the conjugate prior,
+   so the ranking covers Poisson–gamma, binomial–beta, negative binomial with size ∝ exposure and a beta prior on `p`,
+   and COM-Poisson with `ν` known (Kadane et al. 2006). Sweeps: worst ratio 0.99994 (NB–beta) and 0.9994
+   (binomial–beta) in the first sweep; S116 (exact sums, 630 conjugate worlds) never above 1, reaching 1.00000 at
+   equality-type points. The 1.003 counterexample used a **non-conjugate** gamma prior on the NB mean (S116: 1.0024,
+   2 of 162 worlds). Not formalized: the conjugacy (hypothesis `hpost`). Two-statistic families (zero-modified
+   counts, COM-Poisson with uncertain `ν`) fall outside. S117 (exploration, zero-inflated Poisson, π known, gamma λ):
+   split with two-statistic credibility on (N, claim-free policies) never lost (432 worlds); BS on N alone lost once
+   by 0.0001; the two-statistic credibility is within 1% of E[φ | N, Z] at λ̄ ≤ 0.2 but up to 118% worse at λ̄ = 2
+   (the Bayes premium uses N/(W − Z)). Logged, not chased.

@@ -33,6 +33,10 @@ page target is dropped: it is a reference, not a read.
   `MSE(totals) = MSE(φ̂ψ̂) + E(φ̂ψ̂ − totals)²`; equal iff `CV(ψ) = CV(φ)·σ/m_Y`. Watch-out: non-conjugate prior
   (two-point) or NB counts given φ can reverse it (1.027, 1.003). Lean `FreqSev.integral_sq_mul_sub_mul_le_affine`.
   Updates Finding 71's watch-out. Appendix "Findings" line.
+- Finding 72 extended (2026-12-04): the same for any conjugate one-statistic count family (binomial–beta, NB–beta with
+  size ∝ exposure, COM-Poisson with ν known): posterior mean affine ⇒ it is BS frequency and split beats totals.
+  Lean `FreqSev.split_le_affine_of_condExp_affine`, `integral_sq_sub_le_affine_of_condExp`. Watch-out: the 1.003
+  counterexample is NB counts with a *non-conjugate* gamma prior.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

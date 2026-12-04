@@ -1,0 +1,270 @@
+import Credibility.FreqSevMse
+
+/-!
+# Split frequency × severity beats Bühlmann–Straub on the totals, under conjugate frequency
+
+Distribution layer (Finding 72). One cohort with exposure `W`, claim rate `φ`, mean severity `ψ`,
+claim count `N` and total claims `T = Σₖ≤N Yₖ`. Two pricers of the pure premium `φψ`:
+
+* **split**: `φ̂ψ̂`, Bühlmann–Straub frequency `φ̂ = λ̄ + z_F(N/W - λ̄)` times Bühlmann–Straub severity
+  `ψ̂ = m_Y + z_Y(N)(T/N - m_Y)`, with `z_Y(N) = Nτ_Y²/(Nτ_Y² + σ²)`;
+* **totals**: Bühlmann–Straub on `T/W`, an affine function `c₀ + c₁T`.
+
+Both are of the form `f(N) + g(N)·T` (weights known to the counts). The split pricer is the best
+predictor in that whole class (`integral_sq_sub_eq_add_of_condMean`), hence never worse than the
+totals pricer (`integral_sq_mul_sub_mul_le_affine`), and the gap is exactly `E(φ̂ψ̂ - c₀ - c₁T)²`.
+
+**What is assumed, and where the distribution enters.** Given the counts `σ(N)` (the σ-algebra `n`):
+* the severity predictor's normal equations, `E[ψ̂ - ψ | n] = 0`, `E[T(ψ̂ - ψ) | n] = 0`: the
+  Bühlmann–Straub severity with `N` claims is the best affine predictor in `T` given `N`, true
+  for any severity with these second moments (claims independent of the frequency side);
+* `E[ψ(φ - φ̂) | n] = 0`, `E[Tψ(φ - φ̂) | n] = 0`: these hold when `φ̂ = E[φ | N]` and `φ` is
+  conditionally independent of the severity side `(ψ, Y)` given `N`. The second is the
+  compound model's; the first, **`φ̂ = E[φ | N]`, is where the distribution enters**.
+
+**Conjugate frequency** (`split_le_affine_of_condExp_affine`). If the posterior mean is affine,
+`E[φ | N] = α₀ + α₁N`, it is the Bühlmann–Straub frequency (`integral_sq_sub_le_affine_of_condExp`,
+the case `S = 1`, `T = N`), and the split price beats every price affine in the totals. Diaconis &
+Ylvisaker (1979): in a one-statistic exponential family the posterior mean of the mean parameter is
+affine in the sufficient statistic exactly under the conjugate prior. Examples, `φ` the mean count
+per unit exposure: Poisson–gamma (`(α + N)/(β + W)`, Jewell 1974), binomial–beta, negative binomial
+with size proportional to exposure and a beta prior on `p`, COM-Poisson with `ν` known (Kadane et
+al. 2006). The conjugacy itself is not formalized; it is the hypothesis `hpost`, and the
+uncorrelatedness of rate and severity given the counts is `hI₁`, `hI₂`.
+
+Outside conjugacy the frequency credibility is not the posterior mean and the split pricer can lose:
+a two-point prior, or negative binomial counts given `φ` with a non-conjugate gamma prior on `φ`
+(Finding 72).
+
+**Equality.** `φ̂ψ̂ = (α + N)/(β + W) · (k m_Y + T)/(N + k)` with `k = σ²/τ_Y²`, which is
+`(α m_Y + T)/(β + W)`, affine in `T`, when `k = α`, i.e. `CV(ψ) = CV(φ) · (σ/m_Y)`. Then it is
+the totals pricer (Finding 72; not formalized).
+-/
+
+open MeasureTheory ProbabilityTheory
+
+namespace Credibility
+namespace FreqSev
+
+variable {Ω : Type*} {n mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
+
+/-- `E[f g] = 0` for `f` known to `n` and `E[g | n] = 0`. -/
+lemma integral_mul_eq_zero_of_condExp (hn : n ≤ mΩ) {f g : Ω → ℝ} (hf : StronglyMeasurable[n] f)
+    (hfg : Integrable (fun ω => f ω * g ω) P) (hg : Integrable g P) (h : P[g | n] =ᵐ[P] 0) :
+    ∫ ω, f ω * g ω ∂P = 0 := by
+  rw [integral_mul_eq_of_condExp hn hf hfg hg h]
+  simp
+
+/-- **The split pricer is the best predictor of the form `f(N) + g(N)·T`.**
+`n` is what the counts tell. The severity predictor `Ŝ = a + bT` and the competitor `u + vT` have
+weights `a, b, u, v` known to `n`; so does the frequency predictor `F̂`. Given `n`, the severity
+error is orthogonal to `1` and `T`, and `S(F - F̂)` (the frequency error times the severity level)
+has conditional mean zero, also after multiplying by `T`. Then
+`E(u + vT - FS)² = E(F̂Ŝ - FS)² + E(u + vT - F̂Ŝ)²`. -/
+theorem integral_sq_sub_eq_add_of_condMean (hn : n ≤ mΩ) {Fh F S T a b u v : Ω → ℝ}
+    (hFh : StronglyMeasurable[n] Fh) (ha : StronglyMeasurable[n] a)
+    (hb : StronglyMeasurable[n] b) (hu : StronglyMeasurable[n] u)
+    (hv : StronglyMeasurable[n] v)
+    (hS₁ : P[fun ω => a ω + b ω * T ω - S ω | n] =ᵐ[P] 0)
+    (hS₂ : P[fun ω => T ω * (a ω + b ω * T ω - S ω) | n] =ᵐ[P] 0)
+    (hF₁ : P[fun ω => S ω * (F ω - Fh ω) | n] =ᵐ[P] 0)
+    (hF₂ : P[fun ω => T ω * (S ω * (F ω - Fh ω)) | n] =ᵐ[P] 0)
+    (hE : MemLp (fun ω => Fh ω * (a ω + b ω * T ω) - F ω * S ω) 2 P)
+    (hD : MemLp (fun ω => u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω)) 2 P)
+    (g₁ : Integrable (fun ω => a ω + b ω * T ω - S ω) P)
+    (g₂ : Integrable (fun ω => T ω * (a ω + b ω * T ω - S ω)) P)
+    (g₃ : Integrable (fun ω => S ω * (F ω - Fh ω)) P)
+    (g₄ : Integrable (fun ω => T ω * (S ω * (F ω - Fh ω))) P)
+    (j₁ : Integrable (fun ω => ((u ω - Fh ω * a ω) * Fh ω) * (a ω + b ω * T ω - S ω)) P)
+    (j₂ : Integrable (fun ω => ((v ω - Fh ω * b ω) * Fh ω) * (T ω * (a ω + b ω * T ω - S ω))) P)
+    (j₃ : Integrable (fun ω => (u ω - Fh ω * a ω) * (S ω * (F ω - Fh ω))) P)
+    (j₄ : Integrable (fun ω => (v ω - Fh ω * b ω) * (T ω * (S ω * (F ω - Fh ω)))) P) :
+    ∫ ω, (u ω + v ω * T ω - F ω * S ω) ^ 2 ∂P
+      = ∫ ω, (Fh ω * (a ω + b ω * T ω) - F ω * S ω) ^ 2 ∂P
+        + ∫ ω, (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω)) ^ 2 ∂P := by
+  have hp : StronglyMeasurable[n] (fun ω => u ω - Fh ω * a ω) := hu.sub (hFh.mul ha)
+  have hq : StronglyMeasurable[n] (fun ω => v ω - Fh ω * b ω) := hv.sub (hFh.mul hb)
+  have e₁ := integral_mul_eq_zero_of_condExp hn (hp.mul hFh) j₁ g₁ hS₁
+  have e₂ := integral_mul_eq_zero_of_condExp hn (hq.mul hFh) j₂ g₂ hS₂
+  have e₃ := integral_mul_eq_zero_of_condExp hn hp j₃ g₃ hF₁
+  have e₄ := integral_mul_eq_zero_of_condExp hn hq j₄ g₄ hF₂
+  -- the cross term `E[D·E] = 0`, `D = p + qT`, `E = F̂(Ŝ - S) - S(F - F̂)`
+  have cross : ∫ ω, (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω))
+      * (Fh ω * (a ω + b ω * T ω) - F ω * S ω) ∂P = 0 := by
+    have key : ∀ ω, (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω))
+        * (Fh ω * (a ω + b ω * T ω) - F ω * S ω)
+        = (((u ω - Fh ω * a ω) * Fh ω) * (a ω + b ω * T ω - S ω)
+            + ((v ω - Fh ω * b ω) * Fh ω) * (T ω * (a ω + b ω * T ω - S ω)))
+          - ((u ω - Fh ω * a ω) * (S ω * (F ω - Fh ω))
+            + (v ω - Fh ω * b ω) * (T ω * (S ω * (F ω - Fh ω)))) := fun ω => by
+      ring
+    simp only [key]
+    have i12 : Integrable (fun ω => ((u ω - Fh ω * a ω) * Fh ω) * (a ω + b ω * T ω - S ω)
+        + ((v ω - Fh ω * b ω) * Fh ω) * (T ω * (a ω + b ω * T ω - S ω))) P := j₁.add j₂
+    have i34 : Integrable (fun ω => (u ω - Fh ω * a ω) * (S ω * (F ω - Fh ω))
+        + (v ω - Fh ω * b ω) * (T ω * (S ω * (F ω - Fh ω)))) P := j₃.add j₄
+    simp only [Pi.mul_apply] at e₁ e₂
+    rw [integral_sub i12 i34, integral_add j₁ j₂, integral_add j₃ j₄, e₁, e₂, e₃, e₄]
+    simp
+  have hsq : ∀ ω, (u ω + v ω * T ω - F ω * S ω) ^ 2
+      = (Fh ω * (a ω + b ω * T ω) - F ω * S ω) ^ 2
+        + (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω)) ^ 2
+        + 2 * ((u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω))
+          * (Fh ω * (a ω + b ω * T ω) - F ω * S ω)) := fun ω => by ring
+  simp only [hsq]
+  have iDE : Integrable (fun ω => (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω))
+      * (Fh ω * (a ω + b ω * T ω) - F ω * S ω)) P := hD.integrable_mul hE
+  have iED : Integrable (fun ω => (Fh ω * (a ω + b ω * T ω) - F ω * S ω) ^ 2
+      + (u ω + v ω * T ω - Fh ω * (a ω + b ω * T ω)) ^ 2) P :=
+    hE.integrable_sq.add hD.integrable_sq
+  rw [integral_add iED (iDE.const_mul 2),
+    integral_add hE.integrable_sq hD.integrable_sq, integral_const_mul, cross]
+  ring
+
+/-- **Split frequency × severity beats any pricer affine in the total claims** (in particular
+Bühlmann–Straub on the totals `c₀ + c₁T`), under the hypotheses of
+`integral_sq_sub_eq_add_of_condMean`: `E(F̂Ŝ - FS)² ≤ E(c₀ + c₁T - FS)²`. Under conjugate frequency
+`F̂ = E[F | N]` gives `hF₁`, `hF₂` (`split_le_affine_of_condExp_affine`). -/
+theorem integral_sq_mul_sub_mul_le_affine (hn : n ≤ mΩ) {Fh F S T a b : Ω → ℝ} {c₀ c₁ : ℝ}
+    (hFh : StronglyMeasurable[n] Fh) (ha : StronglyMeasurable[n] a)
+    (hb : StronglyMeasurable[n] b)
+    (hS₁ : P[fun ω => a ω + b ω * T ω - S ω | n] =ᵐ[P] 0)
+    (hS₂ : P[fun ω => T ω * (a ω + b ω * T ω - S ω) | n] =ᵐ[P] 0)
+    (hF₁ : P[fun ω => S ω * (F ω - Fh ω) | n] =ᵐ[P] 0)
+    (hF₂ : P[fun ω => T ω * (S ω * (F ω - Fh ω)) | n] =ᵐ[P] 0)
+    (hE : MemLp (fun ω => Fh ω * (a ω + b ω * T ω) - F ω * S ω) 2 P)
+    (hD : MemLp (fun ω => c₀ + c₁ * T ω - Fh ω * (a ω + b ω * T ω)) 2 P)
+    (g₁ : Integrable (fun ω => a ω + b ω * T ω - S ω) P)
+    (g₂ : Integrable (fun ω => T ω * (a ω + b ω * T ω - S ω)) P)
+    (g₃ : Integrable (fun ω => S ω * (F ω - Fh ω)) P)
+    (g₄ : Integrable (fun ω => T ω * (S ω * (F ω - Fh ω))) P)
+    (j₁ : Integrable (fun ω => ((c₀ - Fh ω * a ω) * Fh ω) * (a ω + b ω * T ω - S ω)) P)
+    (j₂ : Integrable (fun ω => ((c₁ - Fh ω * b ω) * Fh ω) * (T ω * (a ω + b ω * T ω - S ω))) P)
+    (j₃ : Integrable (fun ω => (c₀ - Fh ω * a ω) * (S ω * (F ω - Fh ω))) P)
+    (j₄ : Integrable (fun ω => (c₁ - Fh ω * b ω) * (T ω * (S ω * (F ω - Fh ω)))) P) :
+    ∫ ω, (Fh ω * (a ω + b ω * T ω) - F ω * S ω) ^ 2 ∂P
+      ≤ ∫ ω, (c₀ + c₁ * T ω - F ω * S ω) ^ 2 ∂P := by
+  rw [integral_sq_sub_eq_add_of_condMean (u := fun _ => c₀) (v := fun _ => c₁) hn hFh ha hb
+    stronglyMeasurable_const stronglyMeasurable_const hS₁ hS₂ hF₁ hF₂ hE hD g₁ g₂ g₃ g₄
+    j₁ j₂ j₃ j₄]
+  exact le_add_of_nonneg_right (integral_nonneg fun ω => sq_nonneg _)
+
+omit [IsProbabilityMeasure P] in
+/-- `E[G(F - F̂) | n] = 0` when `F̂ = E[F | n]` and, given `n`, `G` and `F` are uncorrelated:
+`E[GF | n] = E[G | n] E[F | n]` (e.g. `F` conditionally independent of `G` given `n`). -/
+lemma condExp_mul_sub_eq_zero {G F Fh : Ω → ℝ} (hFh : StronglyMeasurable[n] Fh)
+    (hpost : P[F | n] =ᵐ[P] Fh) (hI : P[fun ω => G ω * F ω | n] =ᵐ[P] P[G | n] * P[F | n])
+    (iGF : Integrable (fun ω => G ω * F ω) P) (iFhG : Integrable (Fh * G) P)
+    (iG : Integrable G P) :
+    P[fun ω => G ω * (F ω - Fh ω) | n] =ᵐ[P] 0 := by
+  have e : (fun ω => G ω * (F ω - Fh ω)) = (fun ω => G ω * F ω) - Fh * G := by
+    funext ω; simp only [Pi.sub_apply, Pi.mul_apply]; ring
+  rw [e]
+  filter_upwards [condExp_sub iGF iFhG n, condExp_mul_of_stronglyMeasurable_left hFh iFhG iG,
+    hI, hpost] with ω e₁ e₂ e₃ e₄
+  simp only [Pi.sub_apply, Pi.mul_apply, Pi.zero_apply] at e₁ e₂ e₃ e₄ ⊢
+  rw [e₁, e₂, e₃, e₄]
+  ring
+
+/-- **Bühlmann–Straub frequency is the posterior mean when the posterior mean is affine.**
+If `E[F | n] = α₀ + α₁N` with `N` known to `n`, then `α₀ + α₁N` beats every predictor `c₀ + c₁N`
+affine in the counts: it is the best affine (Bühlmann–Straub) frequency. The frequency-only case
+(`S = 1`, `T = N`) of `integral_sq_mul_sub_mul_le_affine`. -/
+theorem integral_sq_sub_le_affine_of_condExp (hn : n ≤ mΩ) {F N : Ω → ℝ} {α₀ α₁ c₀ c₁ : ℝ}
+    (hN : StronglyMeasurable[n] N) (hpost : P[F | n] =ᵐ[P] fun ω => α₀ + α₁ * N ω)
+    (hF : MemLp F 2 P) (hN2 : MemLp N 2 P) :
+    ∫ ω, (α₀ + α₁ * N ω - F ω) ^ 2 ∂P ≤ ∫ ω, (c₀ + c₁ * N ω - F ω) ^ 2 ∂P := by
+  set Fh : Ω → ℝ := fun ω => α₀ + α₁ * N ω with hFh_def
+  have hFhm : StronglyMeasurable[n] Fh := stronglyMeasurable_const.add (stronglyMeasurable_const.mul hN)
+  have hFh2 : MemLp Fh 2 P := (memLp_const α₀).add (hN2.const_mul α₁)
+  have hd : MemLp (fun ω => F ω - Fh ω) 2 P := hF.sub hFh2
+  have iF : Integrable F P := hF.integrable one_le_two
+  have iFh : Integrable Fh P := hFh2.integrable one_le_two
+  have hF0 : P[fun ω => F ω - Fh ω | n] =ᵐ[P] 0 := by
+    have e : (fun ω => F ω - Fh ω) = F - Fh := rfl
+    rw [e]
+    filter_upwards [condExp_sub iF iFh n, hpost] with ω e₁ e₂
+    rw [e₁, Pi.sub_apply, e₂, condExp_of_stronglyMeasurable hn hFhm iFh]
+    simp [hFh_def]
+  have iNd : Integrable (fun ω => N ω * (F ω - Fh ω)) P := hN2.integrable_mul hd
+  have hF₂ : P[fun ω => N ω * (1 * (F ω - Fh ω)) | n] =ᵐ[P] 0 := by
+    simp only [one_mul]
+    filter_upwards [condExp_mul_of_stronglyMeasurable_left (g := fun ω => F ω - Fh ω) hN iNd
+      (hd.integrable one_le_two), hF0] with ω e₁ e₂
+    rw [show (fun ω => N ω * (F ω - Fh ω)) = N * fun ω => F ω - Fh ω from rfl, e₁, Pi.mul_apply,
+      e₂]
+    simp
+  have z0 : P[fun _ : Ω => (0 : ℝ) | n] =ᵐ[P] 0 := by
+    rw [show (fun _ : Ω => (0 : ℝ)) = 0 from rfl, condExp_zero]
+  have key := integral_sq_mul_sub_mul_le_affine (S := fun _ => 1) (T := N) (a := fun _ => 1)
+    (b := fun _ => 0) (c₀ := c₀) (c₁ := c₁) hn hFhm stronglyMeasurable_const
+    stronglyMeasurable_const (by simp only [zero_mul, add_zero, sub_self]; exact z0)
+    (by simp only [zero_mul, add_zero, sub_self, mul_zero]; exact z0)
+    (by simpa only [one_mul] using hF0) hF₂
+    (by simp only [zero_mul, add_zero, mul_one]; exact hFh2.sub hF)
+    (by simp only [zero_mul, add_zero, mul_one]; exact ((memLp_const c₀).add (hN2.const_mul c₁)).sub hFh2)
+    (by simp) (by simp) (by simpa only [one_mul] using hd.integrable one_le_two)
+    (by simpa only [one_mul] using iNd) (by simp) (by simp)
+    (by simp only [mul_one, one_mul]; exact ((memLp_const c₀).sub hFh2).integrable_mul hd)
+    (by simpa only [mul_zero, sub_zero, one_mul] using iNd.const_mul c₁)
+  simpa only [mul_one, zero_mul, add_zero] using key
+
+/-- **Conjugate frequency: split pricing beats every price affine in the totals** (Finding 72).
+Suppose the posterior mean of the claim rate is affine in the count, `E[F | n] = α₀ + α₁N`
+(Diaconis–Ylvisaker: a conjugate prior in any one-statistic exponential family, e.g. Poisson–gamma,
+binomial–beta, negative binomial with a beta prior on `p`, COM-Poisson with known `ν`), and, given
+the counts, the rate is uncorrelated with the severity side (`E[SF | n] = E[S | n]E[F | n]`, also
+after multiplying by `T`). Then (i) `α₀ + α₁N` is the Bühlmann–Straub frequency (it beats every
+`d₀ + d₁N`), and (ii) with the severity predictor `a + bT` satisfying its normal equations given
+`n`, the split price `(α₀ + α₁N)(a + bT)` beats every price `c₀ + c₁T`, Bühlmann–Straub on the
+totals included. A corollary of `integral_sq_mul_sub_mul_le_affine`. -/
+theorem split_le_affine_of_condExp_affine (hn : n ≤ mΩ) {F N S T a b : Ω → ℝ}
+    {α₀ α₁ c₀ c₁ : ℝ} (hN : StronglyMeasurable[n] N) (ha : StronglyMeasurable[n] a)
+    (hb : StronglyMeasurable[n] b)
+    (hpost : P[F | n] =ᵐ[P] fun ω => α₀ + α₁ * N ω)
+    (hI₁ : P[fun ω => S ω * F ω | n] =ᵐ[P] P[S | n] * P[F | n])
+    (hI₂ : P[fun ω => T ω * S ω * F ω | n] =ᵐ[P] P[fun ω => T ω * S ω | n] * P[F | n])
+    (hS₁ : P[fun ω => a ω + b ω * T ω - S ω | n] =ᵐ[P] 0)
+    (hS₂ : P[fun ω => T ω * (a ω + b ω * T ω - S ω) | n] =ᵐ[P] 0)
+    (hF : MemLp F 2 P) (hN2 : MemLp N 2 P)
+    (hE : MemLp (fun ω => (α₀ + α₁ * N ω) * (a ω + b ω * T ω) - F ω * S ω) 2 P)
+    (hD : MemLp (fun ω => c₀ + c₁ * T ω - (α₀ + α₁ * N ω) * (a ω + b ω * T ω)) 2 P)
+    (iS : Integrable S P) (iSF : Integrable (fun ω => S ω * F ω) P)
+    (iNS : Integrable (fun ω => (α₀ + α₁ * N ω) * S ω) P)
+    (iTS : Integrable (fun ω => T ω * S ω) P) (iTSF : Integrable (fun ω => T ω * S ω * F ω) P)
+    (iNTS : Integrable (fun ω => (α₀ + α₁ * N ω) * (T ω * S ω)) P)
+    (g₁ : Integrable (fun ω => a ω + b ω * T ω - S ω) P)
+    (g₂ : Integrable (fun ω => T ω * (a ω + b ω * T ω - S ω)) P)
+    (j₁ : Integrable (fun ω => ((c₀ - (α₀ + α₁ * N ω) * a ω) * (α₀ + α₁ * N ω))
+      * (a ω + b ω * T ω - S ω)) P)
+    (j₂ : Integrable (fun ω => ((c₁ - (α₀ + α₁ * N ω) * b ω) * (α₀ + α₁ * N ω))
+      * (T ω * (a ω + b ω * T ω - S ω))) P)
+    (j₃ : Integrable (fun ω => (c₀ - (α₀ + α₁ * N ω) * a ω)
+      * (S ω * (F ω - (α₀ + α₁ * N ω)))) P)
+    (j₄ : Integrable (fun ω => (c₁ - (α₀ + α₁ * N ω) * b ω)
+      * (T ω * (S ω * (F ω - (α₀ + α₁ * N ω))))) P) :
+    (∀ d₀ d₁ : ℝ, ∫ ω, (α₀ + α₁ * N ω - F ω) ^ 2 ∂P ≤ ∫ ω, (d₀ + d₁ * N ω - F ω) ^ 2 ∂P) ∧
+      ∫ ω, ((α₀ + α₁ * N ω) * (a ω + b ω * T ω) - F ω * S ω) ^ 2 ∂P
+        ≤ ∫ ω, (c₀ + c₁ * T ω - F ω * S ω) ^ 2 ∂P := by
+  refine ⟨fun d₀ d₁ => integral_sq_sub_le_affine_of_condExp hn hN hpost hF hN2, ?_⟩
+  have hFhm : StronglyMeasurable[n] (fun ω => α₀ + α₁ * N ω) :=
+    stronglyMeasurable_const.add (stronglyMeasurable_const.mul hN)
+  have hF₁ := condExp_mul_sub_eq_zero hFhm hpost hI₁ iSF iNS iS
+  have hF₂' := condExp_mul_sub_eq_zero (G := fun ω => T ω * S ω) hFhm hpost
+    (by simpa only [mul_assoc] using hI₂) (by simpa only [mul_assoc] using iTSF) iNTS iTS
+  have eT : (fun ω => T ω * (S ω * (F ω - (α₀ + α₁ * N ω))))
+      = fun ω => T ω * S ω * (F ω - (α₀ + α₁ * N ω)) := by
+    funext ω; ring
+  have g₃ : Integrable (fun ω => S ω * (F ω - (α₀ + α₁ * N ω))) P := by
+    have := iSF.sub (iNS)
+    refine this.congr (Filter.Eventually.of_forall fun ω => ?_)
+    simp only [Pi.sub_apply]; ring
+  have g₄ : Integrable (fun ω => T ω * (S ω * (F ω - (α₀ + α₁ * N ω)))) P := by
+    have := iTSF.sub iNTS
+    refine this.congr (Filter.Eventually.of_forall fun ω => ?_)
+    simp only [Pi.sub_apply]; ring
+  exact integral_sq_mul_sub_mul_le_affine hn hFhm ha hb hS₁ hS₂ hF₁ (by rw [eT]; exact hF₂')
+    hE hD g₁ g₂ g₃ g₄ j₁ j₂ j₃ j₄
+
+end FreqSev
+end Credibility

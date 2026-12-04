@@ -65,7 +65,7 @@ import Credibility.LayerPlugIn
 import Credibility.LayerCut
 import Credibility.FreqSev
 import Credibility.FreqSevMse
-import Credibility.FreqSevPoissonGamma
+import Credibility.FreqSevConjugate
 import Credibility.Shock
 import Credibility.ShockMoments
 import Credibility.Cumulants

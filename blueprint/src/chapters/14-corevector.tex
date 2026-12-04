@@ -1133,7 +1133,7 @@ severity) are such predictors, and so is the matrix blend.
   With $\tau_Y = 0$ it is Finding 70's counts against totals.
 \end{remark}
 
-\begin{theorem}[Split pricing beats the totals under Poisson--gamma frequency]\label{thm:FreqSev_splitBeatsTotals}
+\begin{theorem}[Split pricing beats the totals given the frequency's posterior mean]\label{thm:FreqSev_splitBeatsTotals}
   \lean{Credibility.FreqSev.integral_mul_eq_zero_of_condExp,
         Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean,
         Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
@@ -1154,18 +1154,42 @@ severity) are such predictors, and so is the matrix blend.
   pulling out what $n$ knows.
 \end{proof}
 
+\begin{theorem}[Conjugate frequency: split pricing beats the totals]\label{thm:FreqSev_conjugate}
+  \lean{Credibility.FreqSev.condExp_mul_sub_eq_zero,
+        Credibility.FreqSev.integral_sq_sub_le_affine_of_condExp,
+        Credibility.FreqSev.split_le_affine_of_condExp_affine}
+  \leanok
+  \uses{thm:FreqSev_splitBeatsTotals}
+  Suppose the posterior mean of the claim rate is affine in the count,
+  $\mathbb E[F\mid n] = \alpha_0 + \alpha_1 N$, and given $n$ the rate is uncorrelated with the
+  severity side: $\mathbb E[SF\mid n] = \mathbb E[S\mid n]\,\mathbb E[F\mid n]$, and the same with
+  $TS$ in place of $S$. Then $\alpha_0 + \alpha_1 N$ is the Bühlmann--Straub frequency (it beats every
+  $d_0 + d_1 N$), and if the severity predictor $a + bT$ satisfies its normal equations given $n$,
+  $(\alpha_0 + \alpha_1 N)(a + bT)$ beats every price $c_0 + c_1 T$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The uncorrelatedness and $\mathbb E[F\mid n] = \hat F$ give
+  $\mathbb E[S(F - \hat F)\mid n] = \mathbb E[TS(F - \hat F)\mid n] = 0$, the frequency conditions of
+  Theorem~\ref{thm:FreqSev_splitBeatsTotals}. The first claim is the case $S = 1$, $T = N$.
+\end{proof}
+
 \begin{remark}[Finding 72]
   The severity conditions are the normal equations of Bühlmann--Straub severity given $N$ claims.
   The frequency conditions hold when $\hat\varphi = \mathbb E[\varphi\mid N]$ and $\varphi$ is
-  conditionally independent of the severity side: for Poisson counts with a gamma prior the
-  frequency credibility is the posterior mean $(\alpha + N)/(\beta + W)$, so the product never
-  loses to the totals (conjugacy not formalized). With severity credibility constant
-  $k = \sigma^2/\tau_Y^2$ the product is $(\alpha + N)(k m_Y + T)/((\beta + W)(N + k))$, the
+  conditionally independent of the severity side. By Diaconis and Ylvisaker (1979), in a
+  one-parameter exponential family the posterior mean of the mean parameter is affine in the
+  sufficient statistic exactly under the conjugate prior: Poisson--gamma ($(\alpha + N)/(\beta + W)$),
+  binomial--beta, negative binomial with size proportional to exposure and a beta prior on $p$,
+  COM-Poisson with $\nu$ known. In all of them the product never loses to the totals (conjugacy
+  not formalized; in sweeps the worst ratios are $0.99994$, negative binomial--beta, and $0.9994$,
+  binomial--beta). With severity credibility constant
+  $k = \sigma^2/\tau_Y^2$ the Poisson--gamma product is $(\alpha + N)(k m_Y + T)/((\beta + W)(N + k))$, the
   totals' pricer exactly when $k = \alpha$, i.e.\ $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
   Counterexamples outside the conjugate case: Poisson counts with a two-point prior
   ($5\%$ of cohorts at rate $5.4\times$ the mean, $\mathrm{CV}(\varphi) = 1$, $\mathrm{CV}(\psi) = 1$,
   $\sigma/m_Y = 0.3$, $\lambda W = 1$): ratio $1.027$; negative binomial counts given $\varphi$
-  (size $2$) with a gamma prior: up to $1.003$.
+  (size $2$) with a gamma prior on $\varphi$, which is not conjugate: up to $1.003$.
 \end{remark}
 
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}

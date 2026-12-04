@@ -324,7 +324,7 @@ levels independent of frequency). Write `F̂ = φ̂`, `F = φⱼ`, `Ŝ = ψ̂ = 
   (Poisson counts, per-claim variance `σ²`), MSE `τ_P²(1 − z_P)`.
 - Comparison (scratch script, Poisson–gamma, exact sums over `N`; 324 worlds): ratio 0.09–1.00, never > 1;
   exactly 1 when CV(φ) = 1 and per-claim CV = CV(ψ). A general ranking needs the law of `N` (open).
-- **Why it never lost (2026-12-04, `FreqSevPoissonGamma.lean`, Finding 72).** Both pricers are
+- **Why it never lost (2026-12-04, `FreqSevConjugate.lean`, Finding 72).** Both pricers are
   `f(N) + g(N)·T`. Given `N`, `φ` is independent of the severity side, so the best such pricer is
   `E[φ | N] · ψ̂(N)` (ψ̂: BS severity, the best affine-in-`T` predictor of `ψ` given `N` claims).
   Under Poisson–gamma, BS frequency is `E[φ | N] = (α + N)/(β + W)`, so `φ̂ψ̂` is that best pricer:
