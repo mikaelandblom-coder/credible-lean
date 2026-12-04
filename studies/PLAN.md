@@ -382,6 +382,8 @@ One chat per step; none needs Lean except step 5.
 Finished items are in `studies/PLAN-done.md`.
 - Finding 71 (2026-12-04): show product `φ̂ψ̂` against BS on totals with the exact MSE formula (known collectives) where the app
   splits frequency and severity; a study over count laws (Poisson, negative binomial) for the ranking.
+- Finding 72 (2026-12-04): the ranking holds under Poisson–gamma and fails mildly for two-point priors / NB given φ;
+  the study above should show the gap `E(φ̂ψ̂ − totals)²` and the equality surface `CV(ψ) = CV(φ)·σ/m_Y`.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 

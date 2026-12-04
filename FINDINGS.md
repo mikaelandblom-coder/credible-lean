@@ -1484,3 +1484,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    never above 1. Equal to rounding exactly where CV(φ) = 1 and per-claim CV = CV(ψ) (edge case, logged, not
    chased). Not proved in general: a general ranking needs the law of `N` (the severity's `1 − z_Y(N)` is
    convex in `N`), so it is a distributional statement. Where `τ_Y = 0` it is `bs_counts_lt_totals` (Finding 70).
+72. **Split frequency × severity never loses to BS on the totals under Poisson–gamma frequency (proved up to
+   the conjugacy; Lean `FreqSev.integral_sq_sub_eq_add_of_condMean`, `integral_sq_mul_sub_mul_le_affine`;
+   `notes/card-data.md` "MSE of the pure premium").** Exploration, 2026-12-04; explains Finding 71's sweep.
+   Both pricers are `f(N) + g(N)·T` (`T` total claims). Given the count `N`, if the frequency predictor is
+   `E[φ | N]` and `φ` is independent of the severity side, the best such pricer is `φ̂ψ̂` with ψ̂ the BS
+   severity: `MSE(c₀ + c₁T) = MSE(φ̂ψ̂) + E(φ̂ψ̂ − c₀ − c₁T)²`. Poisson–gamma enters only through
+   `φ̂_BS = E[φ | N] = (α + N)/(β + W)` (conjugacy; a hypothesis in Lean). **Equality:** with `k = σ²/τ_Y²`,
+   `φ̂ψ̂ = (α + N)(k m_Y + T)/((β + W)(N + k))`, the totals pricer `(α m_Y + T)/(β + W)` iff `k = α`, i.e.
+   `CV(ψ) = CV(φ)·σ/m_Y` (the sweep's CV(φ) = 1, σ/m_Y = CV(ψ) is one point of this surface; checked
+   numerically at others). **Counterexamples (non-conjugate):** Poisson counts, two-point prior (5% of cohorts
+   at 5.4× the mean rate, CV(φ) 1, CV(ψ) 1, σ/m_Y 0.3, `λ̄W = 1`): ratio product/totals 1.027 (1.086 at
+   CV(ψ) 4); negative binomial counts given φ (size 2), gamma prior: up to 1.003 (9 of 864 worlds above 1).
+   For practice: with roughly gamma-shaped heterogeneity, split; a heavy "few bad risks" mix can make the
+   totals slightly better, by a few percent.

@@ -324,6 +324,18 @@ levels independent of frequency). Write `F̂ = φ̂`, `F = φⱼ`, `Ŝ = ψ̂ = 
   (Poisson counts, per-claim variance `σ²`), MSE `τ_P²(1 − z_P)`.
 - Comparison (scratch script, Poisson–gamma, exact sums over `N`; 324 worlds): ratio 0.09–1.00, never > 1;
   exactly 1 when CV(φ) = 1 and per-claim CV = CV(ψ). A general ranking needs the law of `N` (open).
+- **Why it never lost (2026-12-04, `FreqSevPoissonGamma.lean`, Finding 72).** Both pricers are
+  `f(N) + g(N)·T`. Given `N`, `φ` is independent of the severity side, so the best such pricer is
+  `E[φ | N] · ψ̂(N)` (ψ̂: BS severity, the best affine-in-`T` predictor of `ψ` given `N` claims).
+  Under Poisson–gamma, BS frequency is `E[φ | N] = (α + N)/(β + W)`, so `φ̂ψ̂` is that best pricer:
+  `MSE(totals) = MSE(φ̂ψ̂) + E(φ̂ψ̂ − totals)²`. With `k = σ²/τ_Y²`,
+  `φ̂ψ̂ = (α + N)(k m_Y + T)/((β + W)(N + k))`, affine in `T` iff `k = α`
+  (`CV(ψ) = CV(φ)·σ/m_Y`; checked numerically off the sweep's grid too): then it *is* the totals
+  pricer. The identity needs only `Var(N | φ) = Wφ` and any prior; the ranking needs conjugacy.
+  Counterexamples (scratch script, exact sums over `N`): two-point prior, Poisson counts (5% at
+  5.4× the mean rate, CV(φ) 1, CV(ψ) 1, σ/m_Y 0.3, `λ̄W = 1`): 1.027 (1.086 at CV(ψ) 4); NB counts
+  given φ (size 2), gamma prior: up to 1.003 (864 worlds, 9 above 1). Not formalized: the
+  conjugacy `E[φ | N] = (α + N)/(β + W)` (a hypothesis in Lean).
 
 ### Step 7. App: a world like the card data (Default, app)
 The world uses the optional distribution layer: Poisson counts, gamma

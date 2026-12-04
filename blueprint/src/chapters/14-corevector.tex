@@ -1133,6 +1133,41 @@ severity) are such predictors, and so is the matrix blend.
   With $\tau_Y = 0$ it is Finding 70's counts against totals.
 \end{remark}
 
+\begin{theorem}[Split pricing beats the totals under Poisson--gamma frequency]\label{thm:FreqSev_splitBeatsTotals}
+  \lean{Credibility.FreqSev.integral_mul_eq_zero_of_condExp,
+        Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean,
+        Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
+  \leanok
+  \uses{lem:FreqSev_prodMse}
+  Let $n$ be what the claim count $N$ tells, $T$ the total claims, and let
+  $\hat F$, $a$, $b$, $u$, $v$ be known to $n$. Suppose, given $n$, the severity predictor
+  $\hat S = a + bT$ has $\mathbb E[\hat S - S\mid n] = \mathbb E[T(\hat S - S)\mid n] = 0$, and
+  $\mathbb E[S(F - \hat F)\mid n] = \mathbb E[TS(F - \hat F)\mid n] = 0$. Then
+  $\mathbb E(u + vT - FS)^2 = \mathbb E(\hat F\hat S - FS)^2 + \mathbb E(u + vT - \hat F\hat S)^2$;
+  in particular $\hat F\hat S$ beats every pricer $c_0 + c_1T$ affine in the totals, Bühlmann--Straub
+  on $T/w$ included.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $u + vT - \hat F\hat S = p + qT$ with $p, q$ known to $n$, and
+  $\hat F\hat S - FS = \hat F(\hat S - S) - S(F - \hat F)$; the four cross terms vanish by
+  pulling out what $n$ knows.
+\end{proof}
+
+\begin{remark}[Finding 72]
+  The severity conditions are the normal equations of Bühlmann--Straub severity given $N$ claims.
+  The frequency conditions hold when $\hat\varphi = \mathbb E[\varphi\mid N]$ and $\varphi$ is
+  conditionally independent of the severity side: for Poisson counts with a gamma prior the
+  frequency credibility is the posterior mean $(\alpha + N)/(\beta + W)$, so the product never
+  loses to the totals (conjugacy not formalized). With severity credibility constant
+  $k = \sigma^2/\tau_Y^2$ the product is $(\alpha + N)(k m_Y + T)/((\beta + W)(N + k))$, the
+  totals' pricer exactly when $k = \alpha$, i.e.\ $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
+  Counterexamples outside the conjugate case: Poisson counts with a two-point prior
+  ($5\%$ of cohorts at rate $5.4\times$ the mean, $\mathrm{CV}(\varphi) = 1$, $\mathrm{CV}(\psi) = 1$,
+  $\sigma/m_Y = 0.3$, $\lambda W = 1$): ratio $1.027$; negative binomial counts given $\varphi$
+  (size $2$) with a gamma prior: up to $1.003$.
+\end{remark}
+
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}
   \lean{Credibility.Layers.layerMoments}
   \leanok
