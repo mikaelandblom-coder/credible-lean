@@ -154,6 +154,26 @@ function modelW(data) { // S88: Wⱼ = σ̂⁴·2/(T − 1), the same for all
   const b2 = Math.max(0, sum(p.own.map((x) => (x - p.pooled) ** 2)) / (J - 1) - Wm), z = b2 > 0 ? b2 / (b2 + Wm) : 0;
   return p.own.map((x) => z * x + (1 - z) * p.pooled);
 }
+
+/** (φ̂, p̂) of σⱼ² = φ rⱼᵖ from the log-link gamma estimating equations (S91; workerscomp-varfn.js has the same code); s2 the σ̂ⱼ², r > 0, a weights. */
+function powerFit(s2, r, a) {
+  const ok = s2.map((v, j) => j).filter((j) => Number.isFinite(s2[j]) && r[j] > 0 && a[j] > 0), lr = r.map(Math.log);
+  const phiOf = (p) => sum(ok.map((j) => a[j] * s2[j] * Math.exp(-p * lr[j]))) / sum(ok.map((j) => a[j]));
+  const h = (p) => { const f = phiOf(p); return sum(ok.map((j) => a[j] * (s2[j] / (f * Math.exp(p * lr[j])) - 1) * lr[j])); };
+  let lo = -2, hi = 4;
+  if (h(lo) < 0 || h(hi) > 0) { const p = h(lo) < 0 ? lo : hi; return { p, phi: phiOf(p), clipped: true }; }
+  for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (h(m) > 0) lo = m; else hi = m; }
+  const p = (lo + hi) / 2;
+  return { p, phi: phiOf(p), clipped: false };
+}
+/** The variance-function target gⱼ = φ̂ rⱼᵖ̂ at the BS rate (pFix: p held fixed, φ̂ only). info receives p, phi, clipped. */
+function vfTarget(data, info, pFix) {
+  const st = data.X.map((x, j) => classStats(x, data.w[j])), r = E.fitBS(data).rates.map((x) => Math.max(x, 1e-9));
+  const f = pFix === undefined ? powerFit(st.map((s) => (s.n > 1 ? s.s2 : NaN)), r, st.map((s) => s.n - 1))
+    : { p: pFix, phi: sum(st.map((s, j) => (s.n > 1 ? (s.n - 1) * s.s2 / Math.pow(r[j], pFix) : 0))) / sum(st.map((s) => (s.n > 1 ? s.n - 1 : 0))) };
+  if (info) Object.assign(info, f);
+  return r.map((x) => f.phi * Math.pow(x, f.p));
+}
 const FITS = {
   BS: (d) => E.fitBS(d).rates, cBS: (d) => E.fitVC(d).rates, 'pooled σ': (d) => E.fitVC(d, { pooled: true }).rates,
   'model W': (d) => blendOn(d, modelW(d)).rates, 'κ abs': (d) => blendOn(d, kappaFit(d, false).s2).rates,
@@ -161,4 +181,4 @@ const FITS = {
 };
 const names = Object.keys(FITS);
 
-module.exports = { classStats, kappaFit, jointFit, blendOn, modelW, FITS };
+module.exports = { classStats, kappaFit, jointFit, blendOn, modelW, powerFit, vfTarget, FITS };

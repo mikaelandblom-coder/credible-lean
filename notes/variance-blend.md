@@ -118,3 +118,7 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
   `σⱼ²` where variances follow means (MSE 63–98% of the κ form), no gain in rates, no gain on workers' comp
   (`γ̂` unstable across fit windows), and the linear predictor leaves the positive cone (scalar fallback needed). Open:
   a log or power-`p` form of the joint blend, and a consumer of `σ̃ⱼ²` other than corrBS (Finding 35's channel).
+* **Study 2: done** (S115, `runs/vc-varfn.js`): a fitted variance function σⱼ² = φ̂rⱼᵖ̂ as the target of the κ form loses to BS by
+  7–48 points where σⱼ² depends on the level (p ≥ 1), even with the true p or the true σⱼ² as input to corrBS; σ̃ⱼ² itself improves.
+  The consumer is the dead end (a noise weight cannot use information that is about the level; the best linear weights need only
+  E σⱼ²). Open: the information bound ½p²(T − 1)·CV²(X̄ⱼ) (hypothesis) and a log-scale joint blend as the consumer.

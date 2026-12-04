@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S114, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S115, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S115 | `runs/vc-varfn.js`, `runs/vc-kappa-lib.js` (`powerFit`, `vfTarget`) | Exploration: a fitted variance function σⱼ² = φ̂·rⱼᵖ̂ as the target of the κ form, in 16 simulated claim worlds where σⱼ² = 20·μⱼᵖ (p = 0, 1, 1.75, 2): it loses to BS by 7–48 points where p ≥ 1 (even with the true p, 1–26; even with the true σⱼ² as input to corrBS, 1–46) while σ̃ⱼ² itself improves (MSE 31–90% of the κ form's); the loss is the consumer's (σⱼ² is a function of the level it weights), not the estimate's. Cross-fitting the consumer is worse (16–104 over BS) |
 | S114 | `runs/vc-joint.js`, `runs/vc-kappa-lib.js` (`jointFit`) | Exploration → general target: the joint (μⱼ, σⱼ²) blend of notes/variance-blend.md §3–4, γ and κ̄₃ from the linear moment equation; on S89's worlds (γ = 0) and workers' comp it is no better than κ abs (rates 100–109 against 93–101; held out 97.6 against 96.3, small classes 106 against 98); in frequency worlds (σⱼ² ∝ μⱼ) it predicts σⱼ² better (MSE 63–98% of κ abs) but the rates are no better (104–130 against BS 100); γ̂ is 0.4–0.8 of γ, κ̄̂₃ 0.1–0.4; the form with known parameters helps the mean by 1–11 points |
 | S113 | `runs/rma-corn-totals.js` | Practice, crop totals over neighbours: next year's dollar error on a county and its same-state neighbours (median 6) has 3.0–3.1× the squared error of uncorrelated errors (4.8 with the state's year effect); the fitted distance correlation predicts 2.5; the BLUP's point prediction of the total gains nothing significant (96.8 ± 4.0); Finding 67 |
 | S112 | `runs/lgpif-cap.js` | Exploration → general target: the large-loss cap's cut by Finding 66's first-order condition on LGPIF claims; derivative identity exact (finite differences agree to 3–4 digits); the moments it needs (λ̂_L above 150k, λ̂_LE, λ̂ of the total) are negative, the rule jumps (raw) or picks 5k (λ_L⁺); held out all rules within 0.1 of pool on MSE, split cap 1–2 points better on deviance |
@@ -1954,3 +1955,33 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (the plug-in bias of Finding 35). What holds: B1 is untested in its own right (the fallback is the scalar value);
     the oracle gain for the mean (1–11 points) is a statement about known parameters only.
   *General:* proved: none new (B1–B3 are in `VarianceBlend.lean`); the simulations check the form, not the estimate.
+- S115. *[numerical]* **A fitted variance function as the target of the κ form, where σⱼ² depends on the level** (exploration; owner
+    2026-12-04; third chat of the variance-blend thread S89 → S114 → S115; notes/variance-blend.md §7). `runs/vc-varfn.js`
+    (`powerFit`, `vfTarget` moved to `runs/vc-kappa-lib.js`), output `vc-varfn.out.txt` (300 draws). Worlds built in the script, not
+    the engine: μⱼ gamma (mean 1, CV c), σⱼ² = 20 μⱼᵖ, Lomax α = 5 claims at rate λⱼ = μⱼ²(m₂/m₁²)/σⱼ² per unit volume, the app's
+    unequal volumes (middle 200, spread 2); (J, T, c) = (20, 3, 0.3), (40, 5, 0.3), (40, 5, 0.6), (40, 8, 0.3) × p ∈ {0, 1, 1.75, 2}.
+    The target gⱼ = φ̂·rⱼᵖ̂ (BS rate, S91's gamma estimating equations) goes into `kappaFit` (S89) as in S91's "VF κ". *Rate MSE
+    against the true levels, BS = 100* (columns: κ abs, VF, VF κ, VF κ with the true p, true σⱼ² into corrBS, VF κ cross-fitted).
+    p = 0: 99.2–100, 102.8–107.7, 102.6–107.1, 99.3–100.1, 99.7–100.5. p = 1: 99.0–103.3, 107.5–118.3, 107.2–117.9, 100.7–108.6,
+    101.4–115.5. p = 1.75: 99.6–110.7, 112.0–139.9, 112.0–139.6, 103.3–120.9, 109.9–136.4. p = 2: 99.3–116.5, 111.6–148.9,
+    111.7–147.9, 103.8–126.4, 113.6–146.1. Losses grow with p and with CV(μ) (the level spread). Cross-fitted consumer (each half of
+    the years blended with the other half's target, averaged, T ≥ 4): 115.6–203.7, worse everywhere (half the data per estimate).
+    **The variances themselves improve:** MSE of σ̃ⱼ² against σⱼ², relative to κ abs: VF 31–260%, VF κ 63–454% (the large values
+    are p = 0, where there is no law to find), VF κ with the true p 46–166%; for p ≥ 1.75 VF κ is 63–108%, the true p 46–67%.
+    p̂ (10/50/90%) for p = 2 at T = 5: 2.1 / 2.8 / 3.9, p = 1: 1.0 / 1.7 / 2.8, p = 0: 0.0 / 0.7 / 1.7: biased up, wide (T = 3 spans −0.4–4).
+    **Why the rates lose (argued, matches the table).** (1) The best *linear* predictor of μⱼ from the class's own data
+    depends on the noise only through its collective expectation E σⱼ² (B&G (4.23), notes §0): Var Xⱼₜ = τ² + σ̄²/wₜ unconditionally,
+    Cov(Xⱼₜ, Xⱼₛ) = τ². So with σⱼ² = f(μⱼ) a linear credibility weight built on σ̃ⱼ² is not the best linear one, and the optimum
+    is BS's. (2) Even the true σⱼ² as input to corrBS loses (1–46): it treats σⱼ² as a design variable (a known property of the
+    class that does not carry information about μⱼ), but σⱼ² = φμⱼᵖ *is* information about μⱼ, and the weight uses it the wrong way
+    (a high-level class has a high σⱼ², hence a low weight, hence is pulled to the collective: under-pricing the high classes,
+    over-pricing the low ones: Finding 35's channel, now in the oracle). Where p = 0 the variance function has nothing to find,
+    and the loss is the estimation of p̂ (2.6–7.1). (3) κ abs, which ignores the level, also loses where p ≥ 1.75 (up to 116.5):
+    S89's gain (93–101) belongs to worlds with σⱼ ⟂ μⱼ.
+    **Consequence.** The dead end is not a better p̂ but the consumer: a variance function is information about the *level*, to be
+    used as a signal (the joint blend of S114, whose oracle gain was 1–11 points, or the Bayes posterior in an exponential family),
+    not as a noise weight. Hypothesis, not simulated: the information about μⱼ in σ̂ⱼ² is (p/μⱼ)²(T − 1)/2 per class (log σ̂² has
+    noise 2/(T − 1) and slope p/μⱼ) against W/σⱼ² in X̄ⱼ, a ratio p²(T − 1)σⱼ²/(2μⱼ²W) = ½p²(T − 1)·CV²(X̄ⱼ): material only where the
+    class's own mean is noisy (CV ≳ 0.3), which is where credibility matters, and cut by the fourth-cumulant term of S89 (Cⱼκ̄₄ against
+    2σ⁴/(T − 1)). On workers' comp (S91, S114) γ̂ is unstable, so it would not be seen there. Parked: a log-scale joint blend with p̂.
+  *General:* argued: the linear weights depend on E σⱼ² only; not proved here (it is `bestZ` with the collective noise, unchanged).

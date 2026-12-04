@@ -1,0 +1,17 @@
+σⱼ² = 20 μⱼᵖ, Lomax α, 300 draws, volume 200 middle, spread 2; columns BS, κ abs, VF, VF κ, VF κ p (true p), oracle σ² (true σⱼ² into corrBS), VF κ cf (cross-fitted consumer, T ≥ 4)
+  J=20 T=3 α=5 CV(μ)=0.3 p=0      100.0  99.2 107.7 107.1  99.7  99.8 100.0 | VF κ vs κ abs per draw: median 103 P90 130 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 260 / 446 / 166 | p̂ -0.42 / 1.15 / 3.17
+  J=20 T=3 α=5 CV(μ)=0.3 p=1      100.0  99.0 108.2 108.0 100.7 101.4 100.0 | VF κ vs κ abs per draw: median 103 P90 140 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 139 / 144 / 81 | p̂ 0.49 / 1.92 / 4.00
+  J=20 T=3 α=5 CV(μ)=0.3 p=1.75   100.0  99.6 112.1 112.0 103.3 111.3 100.0 | VF κ vs κ abs per draw: median 106 P90 148 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 100 / 108 / 67 | p̂ 1.18 / 2.66 / 4.00
+  J=20 T=3 α=5 CV(μ)=0.3 p=2      100.0  99.3 111.6 111.7 103.8 113.6 100.0 | VF κ vs κ abs per draw: median 106 P90 137 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 69 / 82 / 64 | p̂ 1.32 / 2.91 / 4.00
+  J=40 T=5 α=5 CV(μ)=0.3 p=0      100.0  99.8 104.3 104.2 100.1  99.7 121.1 | VF κ vs κ abs per draw: median 102 P90 112 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 137 / 454 / 131 | p̂ 0.01 / 0.73 / 1.71
+  J=40 T=5 α=5 CV(μ)=0.3 p=1      100.0  99.9 110.3 109.9 102.3 104.4 130.9 | VF κ vs κ abs per draw: median 105 P90 130 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 31 / 108 / 93 | p̂ 1.02 / 1.73 / 2.77
+  J=40 T=5 α=5 CV(μ)=0.3 p=1.75   100.0 101.5 112.0 112.2 104.6 109.9 135.8 | VF κ vs κ abs per draw: median 107 P90 131 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 66 / 78 / 56 | p̂ 1.79 / 2.42 / 3.35
+  J=40 T=5 α=5 CV(μ)=0.3 p=2      100.0 103.1 120.8 120.2 107.2 114.7 147.0 | VF κ vs κ abs per draw: median 109 P90 148 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 90 / 104 / 63 | p̂ 2.11 / 2.80 / 3.86
+  J=40 T=5 α=5 CV(μ)=0.6 p=0      100.0  99.6 104.6 102.6  99.3 100.5 125.5 | VF κ vs κ abs per draw: median 102 P90 110 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 56 / 209 / 108 | p̂ 0.07 / 0.42 / 0.89
+  J=40 T=5 α=5 CV(μ)=0.6 p=1      100.0 103.3 118.3 117.9 108.6 115.5 153.1 | VF κ vs κ abs per draw: median 108 P90 139 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 50 / 67 / 46 | p̂ 1.01 / 1.33 / 1.66
+  J=40 T=5 α=5 CV(μ)=0.6 p=1.75   100.0 110.7 139.9 139.6 120.9 136.4 191.6 | VF κ vs κ abs per draw: median 111 P90 168 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 56 / 63 / 46 | p̂ 1.76 / 2.05 / 2.49
+  J=40 T=5 α=5 CV(μ)=0.6 p=2      100.0 116.5 148.9 147.9 126.4 146.1 203.7 | VF κ vs κ abs per draw: median 114 P90 182 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 65 / 72 / 52 | p̂ 1.94 / 2.34 / 2.75
+  J=40 T=8 α=5 CV(μ)=0.3 p=0      100.0 100.0 102.8 102.6 100.1 100.1 115.6 | VF κ vs κ abs per draw: median 101 P90 109 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 160 / 247 / 123 | p̂ 0.07 / 0.56 / 1.23
+  J=40 T=8 α=5 CV(μ)=0.3 p=1      100.0 100.3 107.5 107.2 102.5 104.5 125.2 | VF κ vs κ abs per draw: median 104 P90 120 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 62 / 84 / 57 | p̂ 1.04 / 1.54 / 2.10
+  J=40 T=8 α=5 CV(μ)=0.3 p=1.75   100.0 102.5 112.7 112.6 105.0 110.4 135.5 | VF κ vs κ abs per draw: median 106 P90 130 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 65 / 76 / 50 | p̂ 1.80 / 2.30 / 3.03
+  J=40 T=8 α=5 CV(μ)=0.3 p=2      100.0 102.8 113.5 113.5 106.6 113.0 137.5 | VF κ vs κ abs per draw: median 107 P90 130 | σ̃² MSE vs κ abs (VF, VF κ, VF κ p): 61 / 66 / 48 | p̂ 2.02 / 2.55 / 3.21
