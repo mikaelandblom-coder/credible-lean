@@ -131,6 +131,8 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 71: the pure premium's MSE needs only the severity's second moments given the counts (refines Finding 33);
+  product vs BS on totals as a comparison of two formulas (sweep: product never lost). Frequency × severity section; concordance.
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
 - Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
   exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.

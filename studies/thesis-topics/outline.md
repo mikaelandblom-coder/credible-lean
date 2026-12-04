@@ -10,4 +10,4 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- (none)
+- Finding 71 (2026-12-04): is `φ̂ψ̂` never worse than BS on totals? A ranking for a class of count laws (mixed Poisson) is a candidate topic.

@@ -111,6 +111,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 22 | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved |
 | 32 | Separate equals joint frequency × severity without block diagonality | proved |
 | 33 | The bias of the pure premium `φ̂ψ̂` is exact | proved |
+| 71 | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly |
 | 52 | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
 | 53 | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
 | 54 | With a claim stream per band, only shared shocks correlate bands | proved |
@@ -1465,3 +1466,21 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    under the conjugate prior (checked for `p = 1, 2`), and `m₂² < m₁m₃` from Cauchy–Schwarz (taken as a hypothesis).
    Proved afterwards (`bs_counts_lt_totals`, any volumes, `J ≥ 2`, `m₁² < m₂`): BS on counts × m₁ has the totals' noise divided by
    `r₂ = m₂/m₁²`, so every cohort's `z` is strictly higher and the known-collective MSE is smaller by a factor in `(1, r₂]`.
+71. **The MSE of the pure premium `φ̂ψ̂` needs the severity's moments only given the counts (proved
+   formula; Lean `FreqSev.mse_purePremium`, `integral_sq_mul_sub_mul`, `condExp_sq_portLin_sub`;
+   `notes/card-data.md` "MSE of the pure premium").** Refines Finding 33, which expected third and fourth moments
+   of both blocks. Severity cells have the claim counts as volumes, so frequency and severity blocks are not
+   independent; but given the frequency side `m` (counts, frequency levels), severity cells and level have
+   second moments `K_Y(N) + m_Y²`, `L_Y + m_Y²` (severity levels independent of the frequency side). Then, for
+   separate unbiased linear predictors `φ̂ = a_Fᵀφ̂ᵢ`, `ψ̂ = a(N)ᵀȲ` (weights from the counts, e.g. the BLUP of
+   `K_Y(N)`), exactly
+   `E(φ̂ψ̂ − φψ)² = E[φ̂² linMse(K_Y(N))(a(N))] + 2E[φ̂(φ̂ − φ)(a(N)ᵀL_Yⱼ − τ_Y²)] + (τ_Y² + m_Y²) linMse(K_F)(a_F)`.
+   Only the frequency side's joint law with the counts enters beyond second moments (through `φ̂²` and the
+   count-dependent severity MSE); the severity needs nothing beyond conditional second moments. With known
+   collectives (`c = −M`): `τ_Y² E[(1 − z_Y(N))(φ² − (φ̂ − φ)²)] + (τ_Y² + m_Y²)τ_F²(1 − z_F)`.
+   **Against BS on the totals** `S/w` (level `φψ`, `τ_P² = (τ_F² + λ̄²)(τ_Y² + m_Y²) − λ̄²m_Y²`, noise
+   `λ̄(σ² + τ_Y² + m_Y²)/W`; numerical, known collectives, Poisson counts with a gamma prior on `φ`, 324 worlds:
+   `λ̄` 0.05–1, CV(φ) 0.05–1, `W` 1–2000, CV(ψ) 0.05–1, per-claim CV 0.3–3): MSE ratio product/totals 0.09–1.00,
+   never above 1. Equal to rounding exactly where CV(φ) = 1 and per-claim CV = CV(ψ) (edge case, logged, not
+   chased). Not proved in general: a general ranking needs the law of `N` (the severity's `1 − z_Y(N)` is
+   convex in `N`), so it is a distributional statement. Where `τ_Y = 0` it is `bs_counts_lt_totals` (Finding 70).

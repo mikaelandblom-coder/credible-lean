@@ -64,6 +64,7 @@ import Credibility.LayerEstimation
 import Credibility.LayerPlugIn
 import Credibility.LayerCut
 import Credibility.FreqSev
+import Credibility.FreqSevMse
 import Credibility.Shock
 import Credibility.ShockMoments
 import Credibility.Cumulants

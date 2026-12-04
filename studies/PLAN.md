@@ -380,6 +380,8 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 71 (2026-12-04): show product `φ̂ψ̂` against BS on totals with the exact MSE formula (known collectives) where the app
+  splits frequency and severity; a study over count laws (Poisson, negative binomial) for the ranking.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 

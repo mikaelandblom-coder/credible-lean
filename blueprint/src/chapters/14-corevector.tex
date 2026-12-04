@@ -1066,6 +1066,73 @@ severity) are such predictors, and so is the matrix blend.
   squared error of the product, which needs third and fourth moments.
 \end{remark}
 
+\begin{lemma}[The MSE of a product, given the first factor's side]\label{lem:FreqSev_prodMse}
+  \lean{Credibility.FreqSev.integral_mul_eq_of_condExp,
+        Credibility.FreqSev.integral_sq_mul_sub_mul,
+        Credibility.FreqSev.integral_sq_mul_sub_mul_of_c_eq_neg}
+  \leanok
+  Let $\hat F$, $F$ be known to a $\sigma$-algebra $m$, and let the second factor's error have
+  conditional moments $\mathbb E[(\hat S - S)^2\mid m] = M$, $\mathbb E[S(\hat S - S)\mid m] = c$,
+  $\mathbb E[S^2\mid m] = s$. Then
+  $\mathbb E(\hat F\hat S - FS)^2 = \mathbb E[\hat F^2M] + 2\,\mathbb E[\hat F(\hat F - F)c]
+  + s\,\mathbb E(\hat F - F)^2$. If $c = -M$ the first two terms are
+  $\mathbb E[M(F^2 - (\hat F - F)^2)]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\hat F\hat S - FS = \hat F(\hat S - S) + S(\hat F - F)$; square, and pull out of each
+  conditional expectation what $m$ knows.
+\end{proof}
+
+\begin{lemma}[Given the counts, the severity predictor has the MSE of Core]\label{lem:FreqSev_condLinMse}
+  \lean{Credibility.FreqSev.condExp_sum_mul, Credibility.FreqSev.memLp_sum_mul,
+        Credibility.FreqSev.condExp_sq_portLin_sub,
+        Credibility.FreqSev.condExp_mul_portLin_sub}
+  \leanok
+  \uses{def:Core_blup}
+  Severity cells $\bar x_i$ and level $S = \psi_j$ with conditional raw moments given $m$:
+  $K(\omega)_{ik} + m_Y^2$, $L_{ji} + m_Y^2$, $L_{jj} + m_Y^2$. Bounded weights $a_i$ known to
+  $m$ with $\sum_i a_i = 1$ (for instance the best linear unbiased predictor of $K(\omega)$). Then
+  $\mathbb E[(\sum_i a_i\bar x_i - S)^2\mid m] = \mathrm{mse}_j(a)$ at $K(\omega)$ and
+  $\mathbb E[S(\sum_i a_i\bar x_i - S)\mid m] = a^TL_{j\cdot} - L_{jj}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the square; the conditional expectation of a finite sum is the sum, and bounded
+  weights known to $m$ come out; $m_Y^2$ cancels because $\sum_i a_i = 1$.
+\end{proof}
+
+\begin{theorem}[The MSE of the pure premium, severity volumes given by the counts]\label{thm:FreqSev_ppMse}
+  \lean{Credibility.FreqSev.mse_purePremium}
+  \leanok
+  \uses{def:Core_Estimates, def:Core_blup}
+  Frequency estimates and levels as in Definition~\ref{def:Core_Estimates}, the predictor
+  $\hat\varphi = \sum_i a_{Fi}\hat\varphi_i$ ($\sum_i a_{Fi} = 1$) and $\varphi_j$ known to $m$
+  (the frequency side and the claim counts $N$). Severity as in
+  Lemma~\ref{lem:FreqSev_condLinMse}, with $K_Y(N)$ and weights $a(N)$. Then
+  \[
+    \mathbb E(\hat\varphi\hat\psi - \varphi_j\psi_j)^2
+    = \mathbb E\bigl[\hat\varphi^2\,\mathrm{mse}^{K_Y(N)}_j(a(N))
+      + 2\hat\varphi(\hat\varphi - \varphi_j)(a(N)^TL_{Y,j\cdot} - \tau_Y^2)\bigr]
+    + (\tau_Y^2 + m_Y^2)\,\mathrm{mse}^{K_F}_j(a_F).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_prodMse, lem:FreqSev_condLinMse, thm:Core_blup_mse}
+  Lemma~\ref{lem:FreqSev_prodMse} with the conditional moments of
+  Lemma~\ref{lem:FreqSev_condLinMse}, and Theorem~\ref{thm:Core_blup_mse} for the frequency.
+\end{proof}
+
+\begin{remark}[Finding 71]
+  Finding 33 expected third and fourth moments of both components. Conditioning on the counts,
+  the severity needs only its conditional second moments; the frequency side's law enters
+  through $\hat\varphi^2$ and the counts. Against Bühlmann--Straub on the totals $S/w$ the
+  comparison is one of two formulas: in a sweep of Poisson--gamma worlds (known collectives) the
+  product never lost (ratio $0.09$--$1.00$), but a general ranking needs the law of $N$.
+  With $\tau_Y = 0$ it is Finding 70's counts against totals.
+\end{remark}
+
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}
   \lean{Credibility.Layers.layerMoments}
   \leanok

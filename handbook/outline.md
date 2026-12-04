@@ -26,6 +26,9 @@ page target is dropped: it is a reference, not a read.
 
 ## Pending
 (Results proved since the last handbook update that may belong here.)
+- Finding 71 (2026-12-04): MSE of the pure premium `φ̂ψ̂`, severity volumes = counts:
+  `E[φ̂² M_Y(N)] + 2E[φ̂(φ̂ − φ)c_Y(N)] + E[ψ²] M_F`; known collectives `τ_Y² E[(1 − z_Y(N))(φ² − (φ̂ − φ)²)] + E[ψ²]τ_F²(1 − z_F)`.
+  Lean `FreqSev.mse_purePremium`, `integral_sq_mul_sub_mul_of_c_eq_neg`. Watch-out: never lost to BS on totals in a sweep, not proved.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

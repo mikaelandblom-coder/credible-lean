@@ -309,6 +309,22 @@ separate (`FreqSev.blupW_eq_separate`). The "iff" is false (Finding 32,
 `CoreVector.VecEstimates.integral_mul_pred_sub`, `FreqSev.prodBias_sepW_eq_zero`); its MSE needs
 higher moments (distribution layer).
 
+### MSE of the pure premium (2026-12-04, `FreqSevMse.lean`, Finding 71)
+
+Severity volumes are the counts `N`, so condition on the frequency side `m` (counts, `φ`). Assume
+given `m`: severity cells and level have second moments `K_Y(N) + m_Y²`, `L_Y + m_Y²` (severity
+levels independent of frequency). Write `F̂ = φ̂`, `F = φⱼ`, `Ŝ = ψ̂ = a(N)ᵀȲ`, `S = ψⱼ`.
+- Algebra: `F̂Ŝ − FS = F̂(Ŝ − S) + S(F̂ − F)`. Square; `F̂`, `F` come out of `E[· | m]`.
+- `M(N) = E[(Ŝ − S)² | m] = linMse(K_Y(N), L_Y)(a(N))`, `c(N) = E[S(Ŝ − S) | m] = a(N)ᵀL_Yⱼ − τ_Y²`,
+  `E[S² | m] = τ_Y² + m_Y²` (the prodBias identity `E[XY] = cov + means`, conditionally).
+- Result: `E(φ̂ψ̂ − φψ)² = E[φ̂²M(N)] + 2E[φ̂(φ̂ − φ)c(N)] + (τ_Y² + m_Y²)·linMse(K_F)(a_F)`.
+- Known collectives (`ψ̂ = m_Y + z_Y(N)(Ȳ − m_Y)`, `c = −M = −τ_Y²(1 − z_Y(N))`):
+  `τ_Y² E[(1 − z_Y(N))(φ² − (φ̂ − φ)²)] + (τ_Y² + m_Y²)τ_F²(1 − z_F)`, with `1 − z_Y(N) = σ²/(Nτ_Y² + σ²)`.
+- BS on totals `S/w`: level `φψ`, `τ_P² = (τ_F² + λ̄²)(τ_Y² + m_Y²) − λ̄²m_Y²`, noise `λ̄(σ² + τ_Y² + m_Y²)/W`
+  (Poisson counts, per-claim variance `σ²`), MSE `τ_P²(1 − z_P)`.
+- Comparison (scratch script, Poisson–gamma, exact sums over `N`; 324 worlds): ratio 0.09–1.00, never > 1;
+  exactly 1 when CV(φ) = 1 and per-claim CV = CV(ψ). A general ranking needs the law of `N` (open).
+
 ### Step 7. App: a world like the card data (Default, app)
 The world uses the optional distribution layer: Poisson counts, gamma
 amounts. It has:
