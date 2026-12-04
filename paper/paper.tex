@@ -173,7 +173,11 @@ the version with volumes that most insurers use. The paper adds four things.
     \emph{New:} the credibility factor for any positive definite $K$, when it
     leaves $[0, 1]$ and what to report instead, the exact price of ignoring the
     correlation, which volumes balance a blend, and the exact price of the
-    blend form against the best linear predictor.
+    blend form against the best linear predictor. A shock common to all cohorts
+    in a period, with unbiased variance estimators, has a precedent in
+    reserving (Bühlmann and Moriconi 2015, Section~\ref{sec:factor}); the
+    shock for general loadings, correlated levels, any volumes and unequal
+    histories, and the limit at constant volume, are new.
   \item \emph{Fitting it, and what fitting costs}
     (Sections~\ref{sec:estimation} and~\ref{sec:beyond}). \emph{New:} a fit with
     no hand-set parameters, the price of fitting Bühlmann--Straub in closed form
@@ -197,7 +201,8 @@ the version with volumes that most insurers use. The paper adds four things.
 \end{enumerate}
 \emph{Classical, and used as such:} the blend and the best factor, the GLS
 weights, the best linear unbiased predictor (Goldberger 1962), correlated noise
-within a period in the Bühlmann--Straub model (Poon and Lu 2015), the error split
+within a period in the Bühlmann--Straub model (Poon and Lu 2015), a common
+calendar-year shock in claims reserving (Bühlmann and Moriconi 2015), the error split
 of a fitted predictor (Kackar and Harville 1984), and hierarchical credibility.
 Section~\ref{sec:data} fits four public data sets,
 Section~\ref{sec:related} maps the results to the literature one by one, and
@@ -2401,7 +2406,13 @@ rather than exposure.
 noise as $\sigma_j^2/w_{jt}$ with a fixed correlation, so the shared part shrinks
 as volumes grow, while a storm or a demand swing hits a cohort's rate whatever
 its size (\finding{23}). The fix is a shock $C$ that does not shrink plus
-process noise $s_j^2/w_{jt}$ that does. It is a new $K$, positive definite for
+process noise $s_j^2/w_{jt}$ that does. In claims reserving, Bühlmann and Moriconi
+(2015) have the special case: a calendar-year effect common to all accident years,
+equal loading and variance $\chi^2$ whatever the volume, on a run-off triangle with
+independent accident-year levels, distribution-free, with unbiased variance estimators;
+leaving it out biases the Bühlmann--Straub estimators upward and overstates the
+credibility. Here $C$ is any positive semidefinite matrix, the levels may be
+correlated, volumes and histories are arbitrary. It is a new $K$, positive definite for
 any cell weights, so the core applies, and the correlation between cohorts now
 rises with volume (\hb{res:shock}{64}). Its parameters have unbiased estimators
 (\hb{res:shock_est}{65}), with one limit that is the point of the model: a
@@ -3252,8 +3263,11 @@ was read in full or only from an abstract or summary.
   nothing on $z_j \notin [0,1]$ & full (Poon's thesis); article §1, §3--§5 \\
   Group levels with correlated noise and pair estimators (\finding{13}) &
   Ebrahimzadeh et al.\ (2013, \emph{Comm.\ Stat.}; three-level common effects); Jewell (1975),
-  Taylor (1979) & Theirs: permanent common effects, or noise independent
-  across risks & model (restated in their 2012 paper) \\
+  Taylor (1979); Bühlmann and Moriconi (2015, reserving) & Theirs: permanent
+  common effects, or noise independent across risks; Bühlmann and Moriconi have
+  one equal shock per period on a run-off triangle with independent levels &
+  model (restated in their 2012 paper); Bühlmann and Moriconi, article except
+  the appendices \\
   Exact price of the blend form, and when it is zero (\finding{18}) &
   Goldberger (1962); Huang and Wu (2015), Poon (2013) &
   They note the gap in words; the closed form is new & full \\

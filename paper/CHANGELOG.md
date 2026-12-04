@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-04
+- §1, §8.4 and the novelty table (§10): Bühlmann and Moriconi (2015) are the reserving precedent for a period shock common to all cohorts (one equal loading, independent levels, run-off triangle, unbiased variance estimators); "new" now covers general loadings, correlated levels, any volumes and unequal histories, and the constant-volume limit.
+
 ## 2026-12-02
 - §3.4 new paragraph "How the fitted predictor reads": the recommended one-correlation fit's BLUP is three weighted means (exact with stable volume shares), with the worked example, what it explains (S72/S74, Finding 45, the crop breakdown) and that unequal volumes alone make it differ from the blend; §5 table and §12 step 6 point to it.
 - §9 and §12: the four review leads applied to the data and the conclusion: why a one-correlation fit breaks down on raw crop data (one correlation counts only (1 − ρ̂) of a county's noise), the multiplicative step for the property fund's GLM (not run), and in §12 two new rows in "The costs at a glance" (balancing by a shift; a total's risk) and four steps of "From data to a model" extended.
