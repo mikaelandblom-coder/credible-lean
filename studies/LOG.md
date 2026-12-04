@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S115, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S117, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,8 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S117 | `runs/freqsev-zm.js` | Exploration, zero-inflated Poisson (π known) with gamma λ: split pricing with two-statistic frequency credibility on (N, claim-free policies) never lost to BS on the totals (432 worlds, max 1.0000), with BS frequency on N alone once (1.0001); the two-statistic credibility is close to E[φ \| N, Z] at small rates (excess ≤ 1% for λ̄ ≤ 0.2) but up to 118% above it at λ̄ = 2, W = 20 (the Bayes premium uses the ratio N/(W − Z)) |
+| S116 | `runs/freqsev-conjugate.js` | Finding 72 beyond Poisson–gamma: split vs BS on totals in binomial–beta, NB–beta (size ∝ exposure) and Poisson–gamma never above 1 (630 worlds, exact sums); NB given φ with a non-conjugate gamma prior up to 1.0024 |
 | S115 | `runs/vc-varfn.js`, `runs/vc-kappa-lib.js` (`powerFit`, `vfTarget`) | Exploration: a fitted variance function σⱼ² = φ̂·rⱼᵖ̂ as the target of the κ form, in 16 simulated claim worlds where σⱼ² = 20·μⱼᵖ (p = 0, 1, 1.75, 2): it loses to BS by 7–48 points where p ≥ 1 (even with the true p, 1–26; even with the true σⱼ² as input to corrBS, 1–46) while σ̃ⱼ² itself improves (MSE 31–90% of the κ form's); the loss is the consumer's (σⱼ² is a function of the level it weights), not the estimate's. Cross-fitting the consumer is worse (16–104 over BS) |
 | S114 | `runs/vc-joint.js`, `runs/vc-kappa-lib.js` (`jointFit`) | Exploration → general target: the joint (μⱼ, σⱼ²) blend of notes/variance-blend.md §3–4, γ and κ̄₃ from the linear moment equation; on S89's worlds (γ = 0) and workers' comp it is no better than κ abs (rates 100–109 against 93–101; held out 97.6 against 96.3, small classes 106 against 98); in frequency worlds (σⱼ² ∝ μⱼ) it predicts σⱼ² better (MSE 63–98% of κ abs) but the rates are no better (104–130 against BS 100); γ̂ is 0.4–0.8 of γ, κ̄̂₃ 0.1–0.4; the form with known parameters helps the mean by 1–11 points |
 | S113 | `runs/rma-corn-totals.js` | Practice, crop totals over neighbours: next year's dollar error on a county and its same-state neighbours (median 6) has 3.0–3.1× the squared error of uncorrelated errors (4.8 with the state's year effect); the fitted distance correlation predicts 2.5; the BLUP's point prediction of the total gains nothing significant (96.8 ± 4.0); Finding 67 |
@@ -1985,3 +1987,31 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     class's own mean is noisy (CV ≳ 0.3), which is where credibility matters, and cut by the fourth-cumulant term of S89 (Cⱼκ̄₄ against
     2σ⁴/(T − 1)). On workers' comp (S91, S114) γ̂ is unstable, so it would not be seen there. Parked: a log-scale joint blend with p̂.
   *General:* proved (Finding 69, `VarianceBlend.bsZ_mse_optimal_of_levelNoise`): the linear weights depend on E σⱼ² only.
+
+- S116. *[exact]* **Split pricing against BS on the totals in conjugate count families** (2026-12-04; Finding 72).
+    `runs/freqsev-conjugate.js`, output `freqsev-conjugate.out.txt`. Exact sums over `N`, quadrature over the prior (3000-point
+    log grid). Severity: ψ mean 1, CV(ψ) ∈ {0.25, 1}, claims sd σ ∈ {0.3, 1, 3} given ψ, BS severity given `N` claims; frequency
+    λ̄ ∈ {0.05, 0.2, 0.5}, CV(φ) ∈ {0.25, 0.5, 1}, `W` ∈ {1, 10, 100}. MSE ratio split/totals: Poisson–gamma 0.389–1.00000,
+    binomial–beta (W trials) 0.363–1.00000, NB–beta (size r₀W, r₀ ∈ {0.5, 2}, beta prior on p) 0.334–1.00000; none above 1,
+    and BS frequency equals E[φ | N] to quadrature error (≤ 5·10⁻⁸ of Var φ). Non-conjugate NB(size 2) given φ with a gamma prior
+    on φ: 0.210–1.0024, 2 of 162 above 1 (the 1.003 of Finding 72). The owner's first sweep reported worst ratios 0.99994
+    (NB–beta) and 0.9994 (binomial–beta) on another grid; this grid reaches 1 at equality-type points.
+  *General:* proved (Finding 72, `FreqSev.split_le_affine_of_condExp_affine`), up to the conjugacy (Diaconis–Ylvisaker).
+- S117. *[numerical]* **Zero-inflated counts: two-statistic frequency credibility in split pricing** (exploration; owner
+    2026-12-04; Finding 72). `runs/freqsev-zm.js`, output `freqsev-zm.out.txt`; exact sums over (N, Z), quadrature over λ.
+    A cohort of W ∈ {1, 5, 20} policies, each claim-free with probability π + (1 − π)e^{−λ}, else zero-truncated Poisson(λ);
+    π ∈ {0, 0.3, 0.6, 0.9} known, λ gamma (mean 0.2, 0.5, 2; CV 0.5, 1), rate φ = (1 − π)λ; severity as S116. The posterior
+    mean E[φ | N, Z] (Z = claim-free policies) is not affine, so the hypothesis of Finding 72 fails for every credibility.
+    **Split against BS on the totals** (432 worlds): with the two-statistic credibility on (N, Z) (best affine, Boucher &
+    Denuit 2008) 0.369–1.0000, never above 1; with BS on N alone 0.369–1.0001, above 1 once (π 0.6, λ̄ 2, CV 0.5, W 1);
+    with the Bayes frequency always ≤ 1 (the theorem with n = σ(N, Z)). Gains of Z over N alone are small except at λ̄ = 2
+    (split ratio down by up to 0.08). **Distance to Bayes** (frequency MSE, excess of two-statistic over E[φ | N, Z]):
+    0 at π = 0 and at W = 1 (then Z = 1{N = 0} is a function of N and two values pin it); ≤ 1.1% for λ̄ = 0.2; ≤ 10.5% for
+    λ̄ = 0.5; up to 118% for λ̄ = 2, CV 1, W = 20 (MSE 16.5% against 7.6% of Var φ). There the claiming policies' mean
+    N/(W − Z) estimates λ almost exactly and the Bayes premium uses that ratio, which no affine rule can. The Z coefficient is
+    positive given N (fewer claiming policies for the same N means a higher λ). For typical motor frequencies (λ̄ ≤ 0.5)
+    the two-statistic credibility is near Bayes and the split pricer does not lose.
+    **Same form elsewhere (not simulated):** COM-Poisson with ν uncertain has sufficient statistics (Σx, Σ log x!) (Kadane et
+    al. 2006), so its posterior mean also needs two statistics and the same comparison applies.
+  *General:* open: whether split pricing with the best affine frequency in (N, Z) can lose to the totals at all (a bound on
+  the cross term `2E[φ̂ M_Y(N)(E[φ | N, Z] − φ̂)]`); the ratio statistic N/(W − Z) as a third credibility statistic.
