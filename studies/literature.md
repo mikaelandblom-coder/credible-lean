@@ -2106,3 +2106,93 @@ from p. 31: the end page differs between records (46 or 52, perhaps with discuss
 also reprinted in Kahn (ed.), 89–105. Not found in an open record, left as they were: the pages of Bühlmann &
 Straub (1970) and of Henderson (1963); the pages of Robbin (2013) and Parodi & Bonche (2010) (Variance).
 
+
+### 10ao. Connector test: SciSpace and alphaXiv (2026-12-04; abstracts and metadata only, nothing read in full)
+Five searches (3 SciSpace `search`, 2 alphaXiv `discover_papers`, plus one more of each) on: Bühlmann–Straub with
+dependence over risks or years; multivariate and hierarchical credibility; EBLUP, shrinkage and small areas.
+Only items not already in this file are listed. "OA" = open-access flag or arXiv. Not used in the paper yet.
+**Credibility with dependence (closest relatives of the thesis model):**
+- Angelica, Nurrohmah & Fithriani (2021), *Bühlmann credibility model with correlated risk parameters*, J. Phys.
+  Conf. Ser. 1725, 012099, doi:10.1088/1742-6596/1725/1/012099 (SciSpace; OA). Orthogonal projection with
+  correlated risk parameters θᵢ, parameters estimated, life-insurance data: RMSE falls as the correlation rises.
+  Same idea as our correlated levels; small applied paper, to check against `Core` if cited.
+- Ong & Wang (2010), *The Bühlmann credibility models with dependent risk structure*, Acta Math. Appl. Sin. 26
+  (SciSpace; flag unknown). General risk dependence over risks; inhomogeneous and homogeneous estimators. Same
+  line as Wen & Wu (2011), §8.
+- Wen, Wang & Yu (2009), *Credibility models with error uniform dependence*, J. East China Normal Univ. (SciSpace).
+  Uniform (equal) correlation of the errors, normal–normal exact credibility, then BS with natural weights; "only the
+  generalized form of credibility". Companion of Ebrahimzadeh et al. (2013) and of §10aj (equicorrelation).
+- Wang, Wen & Yang (2020), *Quantile credibility models with common effects* (SciSpace). Common stochastic shock
+  across risks, quantile instead of mean. Off our core (distribution-free, second moments) but the same common-effect
+  structure.
+- Bühlmann & Moriconi (2015), *Credibility claims reserving with stochastic diagonal effects*, ASTIN Bull. 45(2),
+  doi:10.1017/ASB.2015.3 (SciSpace `fetch`; OA, doc.rero.ch). Risk parameter = accident-year part + calendar-year
+  (diagonal) part: a *common shock to all risks in one period*, closed-form credibility, MSEP, unbiased variance
+  estimators extending BS. This is a correlated-across-risks-within-period model with a cohort-by-year effect, the
+  nearest published match to our common-shock layer; relevant to the Wen–Wu comparison. **To read first.**
+- Purcaru & Denuit (2002/2003), *On the dependence induced by frequency credibility models* and *Dependence in
+  dynamic claim frequency credibility models*, ASTIN Bull. 33 (SciSpace). Mixed-Poisson random effects give positive
+  dependence; dynamic effects give a stochastic ordering of posteriors. Distributional, so only background.
+- Denuit, Guillén & Purcaru (2004), *Linear credibility models based on time series for claim counts* (SciSpace):
+  time-series dependence over years on Spanish panel data; "consequences of increasing dependence are visible".
+- Kudryavtsev (2010), *Credibility and other shrinkage estimators* (SciSpace). Stein-type estimators compared with
+  Bühlmann and Hachemeister, "more general dependence structures than the traditional models". Bridge to §1 (GMV,
+  shrinkage); not yet read.
+**Multivariate and hierarchical credibility:**
+- Bühlmann (1974), *A comparison of three credibility formulae using multidimensional techniques*, ASTIN Bull. 8
+  (SciSpace). Level-2 multidimensional credibility (losses and claim numbers); historical.
+- Jewell (1975) *The use of collateral data in credibility theory: a hierarchical model* (SciSpace listing; the
+  record is already cited elsewhere in this file, so only its OA status is new).
+- Panjer & Li (1995), *Credibility models: an estimating function approach* (SciSpace). BS, Jewell and Hachemeister
+  as estimating-function solutions; new models with higher moments. Near §10l (higher moments).
+- Zhang & Wen (2010), *Multidimensional credibility models with random common effects*, J. East China Normal
+  Univ. (SciSpace). Vector credibility with a common random effect, credibility factor *matrices*; our `CoreVector`
+  with a common effect.
+- Pechon, Denuit & Trufin (2021), *Home and Motor insurance joined at a household level using multivariate
+  credibility*, Ann. Actuar. Sci. (SciSpace). Multivariate Poisson mixture with hierarchically correlated random
+  effects (line × household). A practitioner case for correlated multivariate levels.
+- Wu (2018), *A hierarchical credibility approach to modelling mortality rates for multiple populations* (SciSpace).
+  Jewell tree with 3 to 5 levels against Lee–Carter variants; a use of §10y/hierarchical, not new theory.
+- Atanasiu (2007–2012), several CRAC 2.0 papers (SciSpace). Jewell two- and three-level examples with software;
+  teaching material only.
+- Schnieper (1995), *On the estimation of the credibility factor: a Bayesian approach*, ASTIN Bull. 25 (SciSpace).
+  Treats structure parameters as random: the posterior mean absorbs their uncertainty. Relevant to §4 (plug-in
+  error) and §10j (bias of weights estimated from the same data).
+**EBLUP, shrinkage, small areas:**
+- Ito & Kubokawa (2018), *On measuring the variability of small area estimators in a multivariate Fay–Herriot
+  model*, arXiv (SciSpace; OA). Unknown covariance of the random effects (Prasad–Rao type), second-order MSEM and its
+  unbiased estimator; same authors: multivariate nested-error EBLUP (arXiv 2018). The vector analogue of §4's
+  MSEP for plug-in `Λ`.
+- Hirose (2016), *Second-order unbiased naive estimator of MSE for EBLUP* and Hirose & Lahiri (2017), *A new model
+  variance estimator for an area-level small area model* (both arXiv, SciSpace). Adjusted-ML variance estimate that
+  stays positive and avoids over-shrinkage; near §10z (negative and noisy variance estimates).
+- Hindmarsh & Steel (2021), *Estimating the RMSE of small area estimates without the tears* (SciSpace). When the
+  software's plug-in RMSE is good enough, against parametric bootstrap. A practitioner's yardstick for §4.
+- Moretti, Shlomo & Sakshaug (2020), *Parametric bootstrap MSE of a small area multivariate EBLUP*, Commun. Stat.
+  Simul. Comput. (SciSpace). Bootstrap MSE for the multivariate EBLUP.
+- Lyu, Berg & Hofmann (2020), *EB small area prediction under a zero-inflated lognormal model with correlated random
+  area effects*, Biom. J. (SciSpace). Skewed, zero-inflated claims-like data with correlated area effects; fits §10ag
+  (LGPIF) in spirit.
+- Barnhard (2026), *Assumption-lean shrinkage and model averaging for spatial parameters*, arXiv 2606.12324
+  (alphaXiv; abstract and text seen, OA). SURE-weighted average over a library of shrinkage estimators (spatial,
+  adjacency, covariates) with no covariance structure assumed correct; ~27% lower MSE than the best non-spatial EB
+  baseline on 20 commuting zones. The same "choose the form of relatedness from data" question as our `K` choice
+  (§10i comparing fits); distribution-free, so it fits our core rule.
+- arXiv 2601.14752 (2026), *Global-local shrinkage priors for random effects in multivariate spatial small area
+  estimation*; 2403.11276 (2024), *Effects of model misspecification on small area estimators*; 2610.11266 (2026),
+  *Regularized SAE with graph-Laplacian benchmarking priors* (alphaXiv, abstracts only). Background for a spatial
+  `K` and for benchmarking; not read.
+**Not new (already above, found again):** Huang & Wu, Ebrahimzadeh et al., Ahn–Jeong–Lu (2109.07956), Englund et
+al. (2008), Taylor (2007), Campo & Antonio, Henderson et al. (2020), Goulet (1998), logistic credibility 2606.08692.
+**Which connector found what (and how they behaved).**
+- SciSpace `search`: all the credibility-dependence items (Chinese and Indonesian journals, Astin, IME) and the
+  1974–1995 classics. It lists OA status only through `fetch` (`open_access_url`). Its small-area hits are mostly
+  Indonesian applications; only the arXiv ones (Hirose, Ito–Kubokawa, Henderson) are useful. `fetch` returns the
+  abstract and metadata, no full text.
+- alphaXiv `discover_papers`: only arXiv, so almost no classical credibility; its credibility hits are 2026
+  applications (Dirichlet credibility 2610.05741, credibility clustering 2611.07110). Strong on recent small-area
+  and shrinkage work (Barnhard, SAE history 2611.04281, small area learning 2610.15953). `get_paper_content` returns the
+  full paper (226k characters, too long for the reply: it spills to a file, grep it).
+- Neither found anything new on BS with *within-period correlation across risks* beyond the Wen–Wu / Huang–Wu /
+  Ebrahimzadeh line already in §8 and §10q, and Bühlmann–Moriconi (2015) is the one new near-match. Consistent with
+  the novelty claim in §10q, with the caveat that both indexes are weak on journals in Chinese.
