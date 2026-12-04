@@ -1558,6 +1558,31 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   $\gamma s - \tau^2 k = m_1V_\lambda E_\lambda(m_2^2 - m_1m_3)/W$.
 \end{proof}
 
+\begin{lemma}[Less noise, same level variance]\label{lem:shrinkMse_div_lt_le}
+  \lean{Credibility.VarianceBlend.shrinkMse_div_lt_le}
+  \leanok
+  For $\tau^2, v > 0$ and $r > 1$: $\dfrac{\tau^2 v/r}{\tau^2 + v/r} < \dfrac{\tau^2 v}{\tau^2 + v} \le r\,\dfrac{\tau^2 v/r}{\tau^2 + v/r}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Clear denominators: $\tau^2 v/(r\tau^2 + v)$ against $\tau^2 v/(\tau^2 + v)$.
+\end{proof}
+
+\begin{corollary}[Frequency-only world: Bühlmann--Straub on counts beats totals by $r_2$ in the noise]\label{thm:bs_counts_lt_totals}
+  \lean{Credibility.VarianceBlend.bs_counts_lt_totals}
+  \leanok
+  Cohorts differing only in claim rate, common severity with $m_1^2 < m_2$, any volumes $W_j$, $J \ge 2$. On the totals the
+  noise per cohort is $m_2E_\lambda/W_j$, on the counts times $m_1$ it is $m_1^2E_\lambda/W_j$ (the totals' divided by
+  $r_2 = m_2/m_1^2$), the level variance is $\tau^2 = m_1^2V_\lambda$ in both. Then every cohort's credibility factor is
+  strictly higher on the counts, and the known-collective MSE is strictly smaller on the counts and at most $r_2$ times smaller.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_diag, lem:shrinkMse_div_lt_le}
+  $z_j = \tau^2/(\tau^2 + v_j)$ with $K$ diagonal, and $v_j$ is smaller on the counts; the MSE is the lemma with $v = m_2E_\lambda/W_j$,
+  $r = r_2$.
+\end{proof}
+
 \begin{remark}[Finding 70: the variance helps the mean only where the total is not sufficient]
   The joint blend uses $\hat\sigma_j^2$ as a signal about $\mu_j$; its gain over Bühlmann--Straub is the squared partial
   covariance of $\mu_j$ and $\hat\sigma_j^2$ given $\bar X_j$ (Theorem~\ref{thm:errVar_bestZ_mean_gain}). \emph{Counterexample}
@@ -1567,7 +1592,7 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   the gain is zero for any prior. With a non-conjugate prior the joint blend can gain, but a nonlinear function of $\bar X_j$
   gains at least as much (Rao--Blackwell). A real signal needs a world where the total is not sufficient, e.g.\ claim-rate
   heterogeneity with a common severity (Corollary~\ref{thm:errVar_bestZ_lt_bs_frequency}); there the gain is small and
-  frequency credibility on the claim counts does far better. See \texttt{notes/variance-blend.md} §8.
+  frequency credibility on the claim counts does far better (Corollary~\ref{thm:bs_counts_lt_totals}: noise divided by $r_2$). See \texttt{notes/variance-blend.md} §8.
 \end{remark}
 
 \begin{lemma}[Noise centred given the level is orthogonal to it]\label{lem:integral_mul_eq_zero_of_condExp}

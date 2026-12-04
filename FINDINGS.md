@@ -1444,7 +1444,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    means are sufficient however `σⱼ²` depends on `μⱼ`.
 70. **The variance helps the mean only where the total is not sufficient (proved for the joint blend; Lean
    `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_fin_two_zero_lt_bs_iff`,
-   `errVar_bestZ_lt_bs_frequency`; `notes/variance-blend.md` §8, literature §10ap).** Exploration, owner 2026-12-04.
+   `errVar_bestZ_lt_bs_frequency`, `bs_counts_lt_totals`; `notes/variance-blend.md` §8, literature §10ap).** Exploration, owner 2026-12-04.
    Single class, known collective, the joint blend of Finding 68 (`(μⱼ, σⱼ²)` from `(X̄ⱼ, σ̂ⱼ²)`). Its MSE for `μⱼ` is
    BS's `τ²s/(τ² + s)` minus `(γs − τ²k)²/((τ² + s)D)`, with `s = σ̄²/W`, `k = κ̄₃/W`, `D = det Var(X̄ⱼ, σ̂ⱼ²)`: a strict
    gain iff `γ/τ² ≠ κ̄₃/σ̄²` (slope of the variance on the level across classes against the slope of the noise covariance
@@ -1463,3 +1463,5 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    a weak proxy for the claim count; with counts in the data, split frequency and severity. Not formalized: the
    sufficiency / Rao–Blackwell step (measure-theoretic), the Tweedie identity `Cov(μ, μᵖ)Eμᵖ = p Var μ Eμ^(2p−1)`
    under the conjugate prior (checked for `p = 1, 2`), and `m₂² < m₁m₃` from Cauchy–Schwarz (taken as a hypothesis).
+   Proved afterwards (`bs_counts_lt_totals`, any volumes, `J ≥ 2`, `m₁² < m₂`): BS on counts × m₁ has the totals' noise divided by
+   `r₂ = m₂/m₁²`, so every cohort's `z` is strictly higher and the known-collective MSE is smaller by a factor in `(1, r₂]`.

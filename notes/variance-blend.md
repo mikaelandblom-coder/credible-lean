@@ -137,5 +137,7 @@ Target of §7's "nonlinear use": does the joint blend beat BS for `μⱼ` when `
   double-counts: in an EDF that information is in X̄.
 * **Frequency-only world: the real but small case.** The count, not the total, is sufficient; `γs − τ²k ∝ m₂² − m₁m₃`.
   Gain 0.3–5% of BS's MSE (exp. severity, CV(λ) 0.3–0.6, T 3–5, n 3–100), frequency credibility on counts 11–49%.
+* **Counts against totals (Lean, `VarianceBlend.bs_counts_lt_totals`, any volumes).** BS on counts × m₁ has noise `m₁²Eλ/Wⱼ` against
+  `m₂Eλ/Wⱼ` for totals: the noise divided by `r₂`; `Z` strictly higher, MSE smaller by a factor in `(1, r₂]` (`shrinkMse_div_lt_le`).
 * Scripts: scratch only (gain formula + 2M-class Monte Carlo); numbers in Finding 70. Parked: the log-scale joint blend
   (the EDF argument covers any function of `σ̂²`, so it cannot help there either).

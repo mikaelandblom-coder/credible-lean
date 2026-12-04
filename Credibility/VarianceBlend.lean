@@ -462,6 +462,76 @@ theorem errVar_bestZ_lt_bs_frequency (m₁ m₂ m₃ Elam Vlam W β2 v : ℝ) (h
 
 end MeanGain
 
+/-! ### Counts against totals (Finding 70's practical conclusion) -/
+
+section CountsVsTotals
+
+/-- **Less noise, same level variance: a smaller shrinkage MSE, by at most the noise ratio.** With
+`τ² > 0`, noise `v > 0` and a noise ratio `r > 1`, the known-collective Bühlmann–Straub MSE
+`τ²v/(τ² + v)` with noise `v/r` is strictly below the one with noise `v`, and the latter is at most
+`r` times the former. Both are `Core`'s `z = τ²/(τ² + v)` at the two noises. -/
+theorem shrinkMse_div_lt_le (τ2 v r : ℝ) (hτ : 0 < τ2) (hv : 0 < v) (hr : 1 < r) :
+    τ2 * (v / r) / (τ2 + v / r) < τ2 * v / (τ2 + v) ∧
+      τ2 * v / (τ2 + v) ≤ r * (τ2 * (v / r) / (τ2 + v / r)) := by
+  have hr0 : 0 < r := by linarith
+  have h1 : 0 < τ2 + v := by positivity
+  have h2 : 0 < τ2 + v / r := by positivity
+  have e : τ2 * (v / r) / (τ2 + v / r) = τ2 * v / (r * τ2 + v) := by
+    field_simp
+  rw [e]
+  have h3 : 0 < r * τ2 + v := by positivity
+  constructor
+  · rw [div_lt_div_iff₀ h3 h1]
+    nlinarith [mul_pos hτ hv, mul_pos (mul_pos hτ hτ) hv, sub_pos.2 hr]
+  · rw [div_le_iff₀ h1, ← mul_div_assoc, div_mul_eq_mul_div, le_div_iff₀ h3]
+    nlinarith [mul_pos (mul_pos (mul_pos hτ hv) hv) (sub_pos.2 hr)]
+
+/-- **Frequency-only world: Bühlmann–Straub on the counts times `m₁` beats Bühlmann–Straub on the
+totals by the factor `r₂ = m₂/m₁²` in the noise** (Finding 70, practical conclusion;
+`notes/variance-blend.md` §2, §8). Cohorts differ only in claim rate (`Var λ = Vλ > 0`), with a
+common severity (`E Y = m₁`, `E Y² = m₂`, `m₁² < m₂`: not constant). Per unit of volume the totals
+`X̄ⱼ` have noise `m₂ Eλ/Wⱼ` and the counts times `m₁` have noise `m₁² Eλ/Wⱼ` (Poisson), the same level
+variance `τ² = m₁²Vλ`. Any volumes `Wⱼ`, any portfolio (`J ≥ 2`): every cohort's credibility factor
+is strictly higher on the counts (`Core.bestZ_of_diag`), the counts' noise is the totals' noise
+divided by `r₂`, and the known-collective MSE is strictly smaller on the counts and at most `r₂`
+times smaller. The weights are `Core`'s, so the statement holds for the GLS collective's `z`. -/
+theorem bs_counts_lt_totals {J : Type*} [Fintype J] [DecidableEq J] (hJ : 1 < Fintype.card J)
+    (m₁ m₂ Elam Vlam : ℝ) (W : J → ℝ) (hm₁ : 0 < m₁) (hm : m₁ ^ 2 < m₂) (hE : 0 < Elam)
+    (hV : 0 < Vlam) (hW : ∀ j, 0 < W j) (j : J) :
+    m₁ ^ 2 * Elam / W j = (m₂ * Elam / W j) / (m₂ / m₁ ^ 2) ∧
+    (Core.moments (diagonal fun j => m₁ ^ 2 * Vlam + m₂ * Elam / W j) (m₁ ^ 2 * Vlam)
+        (fun j => m₂ * Elam / W j) j).bestZ
+      < (Core.moments (diagonal fun j => m₁ ^ 2 * Vlam + m₁ ^ 2 * Elam / W j) (m₁ ^ 2 * Vlam)
+        (fun j => m₁ ^ 2 * Elam / W j) j).bestZ ∧
+    (m₁ ^ 2 * Vlam * (m₁ ^ 2 * Elam / W j) / (m₁ ^ 2 * Vlam + m₁ ^ 2 * Elam / W j)
+        < m₁ ^ 2 * Vlam * (m₂ * Elam / W j) / (m₁ ^ 2 * Vlam + m₂ * Elam / W j) ∧
+      m₁ ^ 2 * Vlam * (m₂ * Elam / W j) / (m₁ ^ 2 * Vlam + m₂ * Elam / W j)
+        ≤ m₂ / m₁ ^ 2 * (m₁ ^ 2 * Vlam * (m₁ ^ 2 * Elam / W j)
+          / (m₁ ^ 2 * Vlam + m₁ ^ 2 * Elam / W j))) := by
+  have hm1 : 0 < m₁ ^ 2 := by positivity
+  have hm2 : 0 < m₂ := by linarith
+  have hW' := hW j
+  have hr : 1 < m₂ / m₁ ^ 2 := by rw [lt_div_iff₀ hm1]; linarith
+  have hτ : 0 < m₁ ^ 2 * Vlam := by positivity
+  have hvN : ∀ i, 0 < m₁ ^ 2 * Elam / W i := fun i => by have := hW i; positivity
+  have hvT : ∀ i, 0 < m₂ * Elam / W i := fun i => by have := hW i; positivity
+  have hnoise : m₁ ^ 2 * Elam / W j = (m₂ * Elam / W j) / (m₂ / m₁ ^ 2) := by
+    field_simp
+  refine ⟨hnoise, ?_, ?_⟩
+  · rw [Core.bestZ_of_diag rfl (fun i => by have := hvT i; positivity) hJ,
+      Core.bestZ_of_diag rfl (fun i => by have := hvN i; positivity) hJ]
+    have hT := hvT j
+    have hN := hvN j
+    have hlt : m₁ ^ 2 * Elam / W j < m₂ * Elam / W j := by
+      rw [div_lt_div_iff_of_pos_right hW']; nlinarith
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+  · have := shrinkMse_div_lt_le (m₁ ^ 2 * Vlam) (m₂ * Elam / W j) (m₂ / m₁ ^ 2) hτ (hvT j) hr
+    rw [← hnoise] at this
+    exact this
+
+end CountsVsTotals
+
 /-! ### A level-dependent variance (Finding 69, S115) -/
 
 section LevelNoise

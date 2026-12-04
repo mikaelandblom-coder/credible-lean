@@ -32,6 +32,7 @@ page target is dropped: it is a reference, not a read.
 - Finding 68 (appendix "Findings"): `Cov(X̄ⱼ, σ̂ⱼ²) = κ₃/W`, `C ≥ 1/W`, `ζⱼ < Zⱼ` under a common severity; the joint
   `(μⱼ, σⱼ²)` blend. Proved 2026-12-03 in `Credibility/VarianceBlend.lean`: `covariance_sigHat_mean`, `coefC_ge`,
   `zeta_lt_bestZ(_of_severity)`, `bestZ_mulVec_rankOne` (B2), `tendsto_mse_var(_volume)` (B3, known collective).
+- Counts against totals (Finding 70, 2026-12-04): `bs_counts_lt_totals`, noise divided by `r₂ = m₂/m₁²` (entry next to the frequency-only watch-out).
 - Finding 70 (appendix "Findings" and a watch-out next to the joint blend): gain for the mean
   `(γs − τ²k)²/((τ² + s)D)`, zero iff `γ/τ² = κ̄₃/σ̄²`; Tweedie + conjugate prior: BS exact, no gain. Lean
   `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_lt_bs_frequency` (2026-12-04).
