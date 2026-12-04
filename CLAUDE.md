@@ -226,6 +226,11 @@ finished items move to `studies/PLAN-done.md`.
   library or publisher PDFs): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
   propose adding it to the environment.
+- Connectors: for the literature rule, search with SciSpace (`search`, `fetch`:
+  credibility and actuarial journals, older papers) and alphaXiv
+  (`discover_papers`, `get_paper_content`: arXiv only, recent shrinkage and
+  small-area work). Open access only (check `open_access_url`). Log what each
+  found in `studies/literature.md`; §10ao shows how they behave.
 - No upstream contributions or posts: don't draft Zulip posts, GitHub
   comments or Mathlib PRs (Mathlib bans LLM-written contributions, and the
   owner's account was suspended over one). Reading public Mathlib to reuse its
