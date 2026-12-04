@@ -349,8 +349,8 @@ One chat per step; none needs Lean except step 5.
   groups too). Refused with an error (full table needed): skew bias, corrBS g/p (cross-fitting and balance since the same day, see below).
   Tests: `engine-ragged.test.js` (fit equals BS at `ρ̂ = 0`, `β² = 0`; `σ̂ᵢⱼρᵢⱼ^` unbiased; true-`K` floor exact by simulation).
   Page: switches "Unequal histories" (shortest history `minT`) and, with groups, "Unequal group sizes" (blocks falling like
-  1/g, `groupSizesFor`); the corrBS g/p fit leaves the menu, and the three-means,
-  total, spread and gain-against-price panels say "not defined yet"; the fit panel notes the average history in the θ/taper
+  1/g, `groupSizesFor`); the corrBS g/p fit leaves the menu, and the
+  gain-against-price panel says "not defined yet" (three means, total and spread work since 2026-12-04); the fit panel notes the average history in the θ/taper
   rules. Offline: `app/sw.js` (network first, cache fallback; the shell precached), copied by CI. Tests: `page.test.js`.
   Balance and the cross-fitted level work on ragged data (2026-12-03): year s's weights `c̄⁽ˢ⁾` go to the regions observed
   that year, renormalised (unrenormalised, the `X = 0` cells pulled the level 13% of the tariff low; test in `engine-ragged.test.js`).
@@ -364,7 +364,12 @@ One chat per step; none needs Lean except step 5.
   `crossSkew`, `crossThird`, `levelThird` and so `skewBias` use the years all regions of a term were observed (`thirdCoef`;
   a triple with no common year: K̂ = NaN, replaced by γ̂σ̂σ̂σ̂); K̂ unbiased by simulation, the predicted bias tracks the
   simulated one as for equal histories (`engine-ragged.test.js`).
-  Open: `blupThreeMeans`, `totalNoise`, `gainPrice`.
+  `blupThreeMeans` and `totalNoise` work on ragged data (2026-12-04): K̂'s `Sᵢⱼ` already counts only the years both regions
+  were observed, so `totalNoise` is exact on K̂ (mean K̂ total noise within 10% of the simulated variance of Σⱼ wⱼ*(μ̂ⱼ − μⱼ),
+  ratio < 1 + ρ̂(n_eff − 1) strictly); the three means are the stable-share approximation (`drift > 0`, `ragged`; exact when
+  all regions share one observed window), 5% of the exact BLUP's simulated MSE (`engine-ragged.test.js`). The page panels
+  now show for ragged draws.
+  Open: `gainPrice`, `covTheta`, `corrTheta` (`requireFull`).
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few

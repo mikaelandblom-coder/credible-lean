@@ -812,6 +812,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       // The same BLUP as three means (Handbook res:blup_equicorr): exact on corrBS's K̂ when volume shares are stable.
       const tm = E.blupThreeMeans(data), maxGap = Math.max(...tm.rateGap.map(Math.abs));
       const exactNote = tm.drift < 1e-9 ? 'The volume shares are stable over the years, so this is exactly the BLUP above'
+        : tm.ragged ? `The histories differ in length, so K̂'s overlap between two regions is smaller than their volumes suggest (it counts only the years both were observed); this is the stable-share approximation: its rates differ from the exact BLUP by at most ${maxGap.toFixed(4)} (column Gap)`
         : `The volume shares drift (by up to ${pct(tm.drift, 1)} of a region’s volume per year), so this is the stable-share approximation: its rates differ from the exact BLUP by at most ${maxGap.toFixed(4)} (column Gap)`;
       $('price-data').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:10px 0 4px"><b>The BLUP as three means</b> (one correlation ρ̂ = ${tm.rho.toFixed(2)}, no matrix inverse): rate = zⱼ μ̂ⱼ + yⱼ μ̂ˢ + (1 − zⱼ − yⱼ) μ̂_GLS. Own: zⱼ = τ̂²/(τ̂² + (1 − ρ̂)sⱼ²), sⱼ² = σ̃ⱼ²/wⱼ* the noise of μ̂ⱼ: larger than Bühlmann–Straub’s z, since the shared noise ρ̂sⱼ² is not held against the region. Noise-weighted: yⱼ on μ̂ˢ = ${tm.mus.toFixed(3)} (weights ∝ sᵢ/(τ̂² + (1 − ρ̂)sᵢ²)), negative under ρ̂ > 0: it subtracts the shared bad year, most from noisy regions. Rest: on the GLS mean μ̂_GLS = ${tm.muGls.toFixed(3)}. Equal volumes: μ̂ˢ = μ̂_GLS and it is the blend.${tm.bsZ.every((x) => x === 0) ? ' Bühlmann–Straub’s own τ̂² is ≤ 0 in this draw (the shared noise lowers it), so its z are all 0.' : ''} ${exactNote}. <span class="badge proved">proved</span> ${lean('Core.blupWeight_equicorr')}, ${lean('Model.blupWeight_of_stable')}.</p>
         <div class="tablewrap"><table><thead><tr><th>Region</th><th>BS z</th><th>Own zⱼ</th><th>yⱼ</th><th>Rest</th><th>Gap</th></tr></thead><tbody>` +
@@ -827,7 +828,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       }
     } catch (e) {
       if (!E.histLen(data).ragged) throw e;
-      $('price-data').insertAdjacentHTML('beforeend', '<p class="sub" style="margin:10px 0 0"><b>BLUP as three means, total over regions, blend–BLUP spread:</b> not defined for unequal histories yet.</p>');
+      $('price-data').insertAdjacentHTML('beforeend', '<p class="sub" style="margin:10px 0 0"><b>BLUP as three means, total over regions, blend–BLUP spread:</b> not available for this draw.</p>');
     }
     const bsTauLine = () => {
       const t = E.bsTauBias(world), parts = [];

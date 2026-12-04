@@ -263,3 +263,46 @@ test('Skew bias on unequal histories (Finding 35): finite, predicts corrBS’s p
   assert.ok(sim < 0 && pred < 0 && Math.abs(pred / sim - 1) < 0.5, `predicted ${pred} vs simulated ${sim}`);
   assert.ok(Math.abs(pool / N) < 0.2 * Math.abs(sim), `pooled σ̂²: small on average, ${pool / N}`);
 });
+
+test('Total over regions on unequal histories (Finding 67): K̂’s full noise variance matches the simulated variance of Σⱼ wⱼ*(μ̂ⱼ − μⱼ); ratio below 1 + ρ̂(n_eff − 1)', () => {
+  const world = E.makeWorld(RAGGED), r = E.rng(31), N = 6000, wt = world.w.map(sum);
+  assert.ok(E.histLen(world).ragged);
+  let v = 0, full = 0, below = 0;
+  for (let k = 0; k < N; k++) {
+    const { levels, data } = E.draw(world, r), m = E.cohortMeans(data).m, tn = E.totalNoise(data);
+    const x = sum(m.map((mj, j) => wt[j] * (mj - levels[j])));
+    v += x * x / N; full += tn.full / N;
+    assert.ok(tn.nEff >= 1 - 1e-12 && tn.nEff <= world.J + 1e-9, 'n_eff ∈ [1, J]');
+    assert.ok(tn.ratio <= tn.equi + 1e-12, `${tn.ratio} ≤ ${tn.equi}`);   // Cauchy–Schwarz on the common years (equality at ρ̂ = 0)
+    if (tn.rho > 0) { assert.ok(tn.ratio > 1, 'positive correlation adds up'); if (tn.ratio < tn.equi - 1e-9) below++; }
+  }
+  assert.ok(Math.abs(full / v - 1) < 0.1, `mean K̂ total noise ${full} vs simulated ${v}`);
+  assert.ok(below > 0, 'unequal histories: pair correlations strictly below ρ̂, so ratio < equi');
+});
+
+test('BLUP as three means on unequal histories: weights sum to 1, close to the exact BLUP on K̂ and as accurate in simulation (stable-share approximation)', () => {
+  const world = E.makeWorld(RAGGED), r = E.rng(33), N = 1500;
+  let t = 0, b = 0, gap = 0;
+  for (let k = 0; k < N; k++) {
+    const { levels, data } = E.draw(world, r), tm = E.blupThreeMeans(data);
+    assert.ok(tm.ragged && tm.drift > 0, 'histories differ: not stable shares');
+    tm.weights.forEach((w) => close(sum(w), 1, 1e-12, 'weights sum to 1'));
+    assert.ok(tm.rates.every(Number.isFinite), 'rates finite');
+    gap = Math.max(gap, ...tm.gap);
+    t += E.weightedSE(data, tm.rates, levels) / N; b += E.weightedSE(data, E.fitBLUP(data).rates, levels) / N;
+  }
+  assert.ok(gap > 1e-6, 'an approximation, not the exact weights');
+  assert.ok(Math.abs(t / b - 1) < 0.05, `three means ${t} vs exact BLUP on K̂ ${b}`);
+});
+
+test('BLUP as three means: regions that share one observed window (late start for all) keep stable shares, so it is exact', () => {
+  const world = E.makeWorld({ J: 6, T: 8, rho: 0.5, noiseSpread: 1 }), r = E.rng(35);
+  for (let k = 0; k < 10; k++) {
+    const full = E.draw(world, r).data;
+    const data = { w: full.w.map((row) => row.map((x, t) => (t < 2 ? 0 : x))), X: full.X.map((row) => row.map((x, t) => (t < 2 ? 0 : x))) };
+    const tm = E.blupThreeMeans(data), tn = E.totalNoise(data);
+    assert.ok(tm.ragged && tm.drift < 1e-12, 'same window, proportional volumes');
+    tm.weights.forEach((w, j) => w.forEach((x, i) => close(x, tm.exact[j][i], 1e-9, `weight ${j},${i}`)));
+    close(tn.ratio, tn.equi, 1e-9, 'total noise: equality');
+  }
+});

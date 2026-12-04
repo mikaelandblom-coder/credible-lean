@@ -1756,9 +1756,11 @@
    * the years (wⱼₜ = vⱼuₜ, then Sᵢⱼ = √(wᵢ*wⱼ*)); otherwise it is the stable-share approximation with
    * K̂'s diagonal, and `gap` / `rateGap` are its distance from the exact blupWeight(K̂, τ̂², j).
    * `drift` = maxⱼₜ |wⱼₜ/wⱼ* − w·ₜ/w**|, 0 iff the shares are stable. `bsZ`: Bühlmann–Straub's z (fitBS).
+   * Unequal histories (unobserved cells have w = 0): K̂'s Sᵢⱼ = Σₜ √(wᵢₜwⱼₜ) runs over the years both regions were
+   * observed and is < √(wᵢ*wⱼ*) unless the two histories coincide with proportional volumes, so the three means are
+   * the stable-share approximation (drift > 0, `ragged`); sⱼ² = σ̃ⱼ²/wⱼ* is still μ̂ⱼ's noise variance.
    */
   function blupThreeMeans(data, opts) {
-    requireFull(data, 'blupThreeMeans');
     const f = fitVC(data, opts), m = f.means, J = m.length, wt = data.w.map(sum), wall = sum(wt), T = data.w[0].length;
     const r = f.rho, t2 = f.tau2, s = f.sigma2.map((x, i) => Math.sqrt(x / wt[i])), d = s.map((x) => t2 + (1 - r) * x * x);
     const S = sum(s.map((x, i) => x / d[i])), Q = sum(s.map((x, i) => x * x / d[i])), g = r * S / (1 + r * Q);
@@ -1773,7 +1775,7 @@
     const rates = weights.map(dot), rateGap = rates.map((x, j) => x - dot(exact[j]));
     const ut = Array.from({ length: T }, (_, t) => sum(data.w.map((row) => row[t])) / wall);
     const drift = Math.max(...data.w.map((row, j) => Math.max(...row.map((x, t) => Math.abs(x / wt[j] - ut[t])))));
-    return { z, y, rest, s, d, ws, b, weights, exact, gap, rateGap, rates, drift, rho: r, tau2: t2, means: m, mus: dot(ws), muGls: dot(b), bsZ: fitBS(data).z, vcZ: f.z };
+    return { z, y, rest, s, d, ws, b, weights, exact, gap, rateGap, rates, drift, ragged: histLen(data).ragged, rho: r, tau2: t2, means: m, mus: dot(ws), muGls: dot(b), bsZ: fitBS(data).z, vcZ: f.z };
   }
 
   /**
@@ -1781,10 +1783,10 @@
    * ProbabilityTheory.variance_sum_ge_of_correlation_ge, Model.Noise.variance_noiseTotal): Xⱼ = wⱼ*(μ̂ⱼ − μⱼ),
    * `full` = Σᵢₖ wᵢ*wₖ*Σ̂ᵢₖ with Σ̂ = K̂ − τ̂²I, `indep` = Σⱼ wⱼ*²Σ̂ⱼⱼ, `ratio` = full/indep and the equal-correlation
    * value `equi` = 1 + ρ̂(n_eff − 1), n_eff = (Σ sd)²/Σ Var. The pair correlations of K̂ are ρ̂Sᵢₖ/√(wᵢ*wₖ*) ≤ ρ̂
-   * (Cauchy–Schwarz), so ratio ≤ equi, with equality for stable volume shares.
+   * (Cauchy–Schwarz), so ratio ≤ equi, with equality for stable volume shares. Unequal histories: Sᵢₖ sums over the
+   * years both regions were observed (0 when none), so the pair correlations are lower still and ratio < equi.
    */
   function totalNoise(data, opts) {
-    requireFull(data, 'totalNoise');
     const f = fitVC(data, opts), wt = data.w.map(sum), J = wt.length;
     const N = f.K.map((row, i) => row.map((x, k) => (i === k ? x - f.tau2 : x)));
     let full = 0;
