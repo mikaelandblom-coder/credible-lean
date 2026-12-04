@@ -361,7 +361,10 @@ One chat per step; none needs Lean except step 5.
   equal volumes (three residuals summing to 0 have `Σr⁴ = (Σr²)²/2`), near-singular otherwise, so those regions are left
   out of γ̂N (also for equal histories with `T = 3`, where `noiseShape` now returns null). Cross-fitted power over the
   regions with ≥ 2 observed years in each half. The page's noise panel is on for ragged data.
-  Open: `blupThreeMeans`, `totalNoise`, `gainPrice`, `skewBias` (needs `crossThird`).
+  `crossSkew`, `crossThird`, `levelThird` and so `skewBias` use the years all regions of a term were observed (`thirdCoef`;
+  a triple with no common year: K̂ = NaN, replaced by γ̂σ̂σ̂σ̂); K̂ unbiased by simulation, the predicted bias tracks the
+  simulated one as for equal histories (`engine-ragged.test.js`).
+  Open: `blupThreeMeans`, `totalNoise`, `gainPrice`.
 - [ ] 5. Prove the gaps the app shows to matter (Lean chats); badges turn
   to "proved".
 - [ ] 6. Link the app from the README and handbook; screenshots of a few

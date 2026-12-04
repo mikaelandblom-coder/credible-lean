@@ -226,3 +226,40 @@ test('Balance on ragged data: exposure balance is exact, cross-fit and auto run 
     }
   }
 });
+
+test('Cross-region third moments on unequal histories (crossThird, crossSkew): K̂ₐᵦ꜀ unbiased by simulation, ≈ 0 without a shared shock', () => {
+  // Shared gamma year shock (shape k) with weight ρ: a standardized cell triple has K = ρ^(3/2)·(2/√k)·σₐσᵦσ꜀ (not all equal),
+  // years independent; each term uses the years its regions were all observed (thirdCoef).
+  const world = E.makeWorld(RAGGED), r = E.rng(1), N = 8000, p = world.params, s2 = world.truth.sigmaj2;
+  const g = Math.pow(p.rho, 1.5) * 2 / Math.sqrt(p.noiseShape);
+  const triples = [[0, 1, 2], [1, 2, 5], [0, 0, 1], [1, 5, 5], [2, 3, 4], [1, 1, 5]], acc = triples.map(() => []);
+  for (let i = 0; i < N; i++) {
+    const K = E.crossThird(E.draw(world, r).data);
+    triples.forEach((t, q) => acc[q].push(K(...t)));
+  }
+  triples.forEach((t, q) => {
+    const x = acc[q], m = sum(x) / N, se = Math.sqrt(sum(x.map((v) => (v - m) ** 2)) / (N - 1) / N), want = g * Math.sqrt(s2[t[0]] * s2[t[1]] * s2[t[2]]);
+    assert.ok(Math.abs(m - want) < 4 * se, `K̂(${t}): ${m} ± ${se} vs ${want}`);
+  });
+  let g0 = 0;
+  const w0 = E.makeWorld(Object.assign({}, RAGGED, { rho: 0 }));
+  for (let n = 0; n < 200; n++) g0 += E.crossSkew(E.draw(w0, r).data);
+  assert.ok(Math.abs(g0 / 200) < 0.03, `γ̂ at ρ = 0: ${g0 / 200}`);
+  // no common year: nothing identifies K (NaN); crossSkew skips the triple
+  const d = { X: [[1, 2, 3, 0, 0, 0], [0, 0, 0, 2, 1, 4], [1, 3, 2, 1, 5, 2]], w: [[1, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 1], [1, 1, 1, 1, 1, 1]] };
+  assert.ok(Number.isNaN(E.crossThird(d)(0, 1, 2)) && Number.isFinite(E.crossSkew(d)));
+});
+
+test('Skew bias on unequal histories (Finding 35): finite, predicts corrBS’s plug-in under-pricing as on full histories, ≈ 0 for the pooled BLUP', () => {
+  const world = E.makeWorld({ J: 8, T: 8, minT: 4, rho: 0.5, noiseSpread: 1 }), r = E.rng(23), wt = world.w.map(sum), wall = sum(wt), N = 300;
+  let sim = 0, pred = 0, pool = 0;
+  for (let n = 0; n < N; n++) {
+    const { data } = E.draw(world, r), f = E.fitVC(data), g = E.fitBS(data), b = E.skewBias('vc', data);
+    assert.ok([b.portfolio, b.own, b.cross, b.tau].every(Number.isFinite), 'skewBias finite');
+    sim += sum(f.rates.map((x, j) => wt[j] * (x - g.rates[j]))) / wall;
+    pred += b.portfolio; pool += E.skewBias('blupPool', data).portfolio;
+  }
+  sim /= N; pred /= N;
+  assert.ok(sim < 0 && pred < 0 && Math.abs(pred / sim - 1) < 0.5, `predicted ${pred} vs simulated ${sim}`);
+  assert.ok(Math.abs(pool / N) < 0.2 * Math.abs(sim), `pooled σ̂²: small on average, ${pool / N}`);
+});

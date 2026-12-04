@@ -412,7 +412,7 @@
     return { n, Teff: sum(n) / n.length, ragged: n.some((x) => x !== T) };
   }
 
-  /** Estimators that read the full table (gain against price, cross-region third moments, θ covariance) are not yet defined for unequal histories. */
+  /** Estimators that read the full table (gain against price, θ covariance) are not yet defined for unequal histories. */
   function requireFull(data, what) {
     if (histLen(data).ragged) throw new Error(`${what} is not defined for unequal history lengths yet`);
   }
@@ -2398,29 +2398,33 @@
    * not all equal, Mₐᵦ꜀ = Σₜ cₜ rₐₜrᵦₜr꜀ₜ with cₜ = √(wₐₜwᵦₜw꜀ₜ) has, for noise independent over years
    * with third moments Kₐᵦ꜀/√(wₐₛwᵦₛw꜀ₛ), E M = Kₐᵦ꜀ Σₜ cₜ Σₛ uₐ(t, s)uᵦ(t, s)u꜀(t, s)/√(wₐₛwᵦₛw꜀ₛ),
    * uₐ(t, s) = δₜₛ − aₐₛ (k-statistic style, as κ̂ⱼ). Pooled as Σ M / Σ σ̂ₐσ̂ᵦσ̂꜀·coef over the triples
-   * a < b < c and the pairs (a, a, b), a ≠ b. Data only.
+   * a < b < c and the pairs (a, a, b), a ≠ b. Data only. Unequal histories: each term uses the years its regions
+   * were all observed (thirdCoef), σ̂ₐ² its Tₐ − 1 degrees of freedom; a triple with no common year adds nothing.
    */
   /**
    * eₜ = Σₛ uₐ(t, s)uᵦ(t, s)u꜀(t, s)/√(wₐₛwᵦₛw꜀ₛ), uₐ(t, s) = δₜₛ − pₐₛ, pₐₛ = wₐₛ/wₐ, for every year t.
    * With gₛ = 1/√(wₐₛwᵦₛw꜀ₛ): eₜ = gₜ[(1 − pₐₜ)(1 − pᵦₜ)(1 − p꜀ₜ) + pₐₜpᵦₜp꜀ₜ] − Σₛ pₐₛpᵦₛp꜀ₛgₛ, O(T) not O(T²).
+   * Unequal histories (w = 0 for an unobserved cell): the noise of different years is independent, so a third moment
+   * exists only in the years all three regions were observed (C = Tₐ ∩ Tᵦ ∩ T꜀, as pairCounts uses Tᵢⱼ): the sums over
+   * s run over C, and eₜ = 0 outside C (cₜ = 0 there too).
    */
   function thirdCoef(w, wt, a, b, c) {
-    const T = w[a].length, e = new Array(T);
+    const T = w[a].length, e = new Array(T).fill(0), inC = (s) => w[a][s] > 0 && w[b][s] > 0 && w[c][s] > 0;
     let S = 0;
     for (let s = 0; s < T; s++) {
+      if (!inC(s)) continue;
       const pa = w[a][s] / wt[a], pb = w[b][s] / wt[b], pc = w[c][s] / wt[c], g = 1 / Math.sqrt(w[a][s] * w[b][s] * w[c][s]);
       S += pa * pb * pc * g;
       e[s] = g * ((1 - pa) * (1 - pb) * (1 - pc) + pa * pb * pc);
     }
-    for (let t = 0; t < T; t++) e[t] -= S;
+    for (let t = 0; t < T; t++) if (inC(t)) e[t] -= S;
     return e;
   }
 
   function crossSkew(data) {
-    requireFull(data, 'crossSkew');
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
+    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w, nj = histLen(data).n;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
-    const sd = r.map((row, j) => Math.sqrt(sum(row.map((x, t) => w[j][t] * x * x)) / (T - 1)));
+    const sd = r.map((row, j) => Math.sqrt(sum(row.map((x, t) => w[j][t] * x * x)) / (nj[j] - 1)));
     let num = 0, den = 0;
     const add = (a, b, c) => {
       const e = thirdCoef(w, wt, a, b, c), sabc = sd[a] * sd[b] * sd[c];
@@ -2440,10 +2444,10 @@
    * Unbiased third moments Kₐᵦ꜀ of the standardized cells across regions, one per triple not all equal:
    * K̂ₐᵦ꜀ = Mₐᵦ꜀ / Σₜ cₜ Σₛ uₐ(t, s)uᵦ(t, s)u꜀(t, s)/√(wₐₛwᵦₛw꜀ₛ) (the k-statistic of crossSkew, without the
    * σ̂ that make the pooled γ̂ read low: E σ̂ₐσ̂ᵦσ̂꜀ > σₐσᵦσ꜀ when a shared shock inflates them together).
-   * Noisy one by one; skewBias sums many of them. Returns K(a, b, c), symmetric.
+   * Noisy one by one; skewBias sums many of them. Returns K(a, b, c), symmetric; NaN for a triple with no common
+   * observed year (unequal histories: nothing identifies it), which skewBias replaces by the pooled γ̂σ̂ₐσ̂ᵦσ̂꜀.
    */
   function crossThird(data) {
-    requireFull(data, 'crossThird');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w;
     const r = data.X.map((row, j) => row.map((x) => x - m[j]));
     const tab = new Map(), key = (a, b, c) => [a, b, c].sort((x, y) => x - y).join(',');
@@ -2454,7 +2458,7 @@
         const ct = Math.sqrt(w[a][t] * w[b][t] * w[c][t]);
         M += ct * r[a][t] * r[b][t] * r[c][t]; coef += ct * e[t];
       }
-      return M / coef;
+      return coef > 1e-12 ? M / coef : NaN;
     };
     return (a, b, c) => { const k = key(a, b, c); if (!tab.has(k)) tab.set(k, est(a, b, c)); return tab.get(k); };
   }
@@ -2476,7 +2480,7 @@
    */
   function skewBias(id, data, opts) {
     const o = opts || {}, h = o.h || 0.05;
-    const D = o.diag || noiseDiagnostics(data), J = data.X.length, T = data.X[0].length, wt = data.w.map(sum), w = data.w;
+    const D = o.diag || noiseDiagnostics(data), J = data.X.length, T = data.X[0].length, wt = data.w.map(sum), w = data.w, nj = histLen(data).n;
     const VC = { vc: (d, p) => fitVC(d, p), blup: (d, p) => fitBLUP(d, p), blupPool: (d, p) => fitBLUP(d, Object.assign({ pooled: true }, p)) }[id];
     const fit = o.fit || ((d, p) => (VC ? VC(d, p) : MODELS[id].fit(d)));
     if (!weightsOf(fit(data))) return null;
@@ -2484,16 +2488,20 @@
     const sd = D.regions.map((r) => Math.sqrt(r.s2));
     // Cross-region third moments: o.third === 'pooled' uses γ̂σ̂ₐσ̂ᵦσ̂꜀ (reads low); default: the unbiased K̂ₐᵦ꜀ per triple.
     const KX = o.third === 'pooled' ? null : crossThird(data);
-    const K3 = (a, b, c) => (a === b && b === c ? D.skew * sd[a] ** 3 : KX ? KX(a, b, c) : gamma * sd[a] * sd[b] * sd[c]);
+    const K3 = (a, b, c) => {
+      if (a === b && b === c) return D.skew * sd[a] ** 3;
+      const k = KX ? KX(a, b, c) : NaN;   // NaN: no common year (unequal histories), or the pooled option
+      return Number.isFinite(k) ? k : gamma * sd[a] * sd[b] * sd[c];
+    };
     const u = (a, t, s) => (t === s ? 1 : 0) - w[a][s] / wt[a];
-    // cov(Σₜ cₜ rₐₜrᵦₜ, μ̂ₗ) = Σₜ cₜ Σₛ uₐ(t, s)uᵦ(t, s) aₗₛ Kₐᵦₗ/√(wₐₛwᵦₛwₗₛ)
+    // cov(Σₜ cₜ rₐₜrᵦₜ, μ̂ₗ) = Σₜ cₜ Σₛ uₐ(t, s)uᵦ(t, s) aₗₛ Kₐᵦₗ/√(wₐₛwᵦₛwₗₛ); s over the years all of a, b, l were observed
     const covQ = (a, b, c, l) => {
       let x = 0;
-      for (let t = 0; t < T; t++) for (let s = 0; s < T; s++) x += c(t) * u(a, t, s) * u(b, t, s) * (w[l][s] / wt[l]) / Math.sqrt(w[a][s] * w[b][s] * w[l][s]);
+      for (let t = 0; t < T; t++) for (let s = 0; s < T; s++) if (w[a][s] > 0 && w[b][s] > 0 && w[l][s] > 0) x += c(t) * u(a, t, s) * u(b, t, s) * (w[l][s] / wt[l]) / Math.sqrt(w[a][s] * w[b][s] * w[l][s]);
       return x * K3(a, b, l);
     };
     const region = new Array(J).fill(0), part = { own: new Array(J).fill(0), cross: new Array(J).fill(0) };
-    const ownCov = (k, l) => (VC || l === k ? covQ(k, k, (t) => w[k][t] / (T - 1), l) : 0);
+    const ownCov = (k, l) => (VC || l === k ? covQ(k, k, (t) => w[k][t] / (nj[k] - 1), l) : 0);
     for (let k = 0; k < J; k++) {
       let Wp, Wm;
       if (VC) {
@@ -2553,7 +2561,6 @@
    * Returns { kappa, g, kmean(i, k, l) } with kmean the third cumulants of the means (levels + noise).
    */
   function levelThird(data, K) {
-    requireFull(data, 'levelThird');
     const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), w = data.w, wall = sum(wt);
     const v = wt.map((x) => x / wall), g = v.map((_, j) => v.map((vi, i) => (i === j ? 1 : 0) - vi));
     const memo = new Map();
@@ -2561,7 +2568,7 @@
       const key = [i, k, l].sort((x, y) => x - y).join(',');
       if (!memo.has(key)) {
         let x = 0;
-        for (let s2 = 0; s2 < T; s2++) x += (w[i][s2] / wt[i]) * (w[k][s2] / wt[k]) * (w[l][s2] / wt[l]) / Math.sqrt(w[i][s2] * w[k][s2] * w[l][s2]);
+        for (let s2 = 0; s2 < T; s2++) if (w[i][s2] > 0 && w[k][s2] > 0 && w[l][s2] > 0) x += (w[i][s2] / wt[i]) * (w[k][s2] / wt[k]) * (w[l][s2] / wt[l]) / Math.sqrt(w[i][s2] * w[k][s2] * w[l][s2]);
         memo.set(key, x * K(i, k, l));
       }
       return memo.get(key);
