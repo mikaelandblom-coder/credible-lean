@@ -1431,4 +1431,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    not linear in the data and is not covered; where `σⱼ² = f(μⱼ)` it loses to BS (7–48 points), because the variance is
    information about the level and a noise weight uses it the wrong way (Finding 35's channel). The gain must come
    from a nonlinear use of `σ̂ⱼ²` as a signal (joint blend, Finding 68; Bayes in an exponential family).
-   **Not formalized:** the portfolio version (a GLS collective estimated across classes).
+   **Portfolio version (proved, same day):** classes `j` with `σⱼ²` any random variables, levels uncorrelated, noise
+   conditionally uncorrelated across classes (independent classes give both). The weighted means `μ̂ⱼ` and levels are a
+   `Core.Estimates` with `K = diag(τ² + E σⱼ²/Wⱼ)`, `L = τ²I` (`VarianceBlend.LevelNoisePortfolio.toEstimates`), so the
+   GLS collective is the best unbiased linear portfolio estimate (`portEst_optimal_of_levelNoise`) and BS's blend
+   with `zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)` the best linear unbiased predictor of `μⱼ` across classes
+   (`bs_blend_optimal_of_levelNoise`), whatever `σⱼ²` does as a function of the levels. "Linear" here is in the cohort
+   estimates; a predictor using other classes' individual cells was not separately treated.

@@ -1594,12 +1594,116 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   Theorem~\ref{thm:mse_affine_of_levelNoise} for both, then Lemma~\ref{lem:bs_le_affineMse}.
 \end{proof}
 
+\begin{lemma}[Portfolio with level-dependent variances: the weighted mean is level plus noise]\label{lem:levelNoise_basic}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.vol_pos,
+        Credibility.VarianceBlend.LevelNoisePortfolio.sum_coef,
+        Credibility.VarianceBlend.LevelNoisePortfolio.est_eq}
+  \leanok
+  $W_j = \sum_t w_{jt} > 0$, $\sum_t w_{jt}/W_j = 1$, and $\hat\mu_j = L_j + N_j$ with
+  $N_j = \sum_t (w_{jt}/W_j)e_{jt}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weights sum to one.
+\end{proof}
+
+\begin{lemma}[Moments of the class noise]\label{lem:levelNoise_noise_moments}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.memLp_noise,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_e,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_noise,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_L_noise,
+        Credibility.VarianceBlend.LevelNoisePortfolio.integral_noise_noise}
+  \leanok
+  \uses{lem:integral_mul_eq_zero_of_condExp, lem:integral_mul_noise}
+  $N_j$ is square integrable with mean $0$, $\operatorname{E}L_iN_j = 0$ for all $i, j$, and
+  $\operatorname{E}N_iN_j = \delta_{ij}\operatorname{E}S_j/W_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_mul_eq_zero_of_condExp, lem:integral_mul_noise}
+  Conditional centring gives the means and the level terms (Lemma~\ref{lem:integral_mul_eq_zero_of_condExp}); the
+  second moments are Lemma~\ref{lem:integral_mul_noise} within a class, and the cross-class conditional moment is $0$.
+\end{proof}
+
+\begin{lemma}[Positivity and the credibility factor]\label{lem:levelNoise_pos}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mean_S_nonneg,
+        Credibility.VarianceBlend.LevelNoisePortfolio.posDef_K,
+        Credibility.VarianceBlend.LevelNoisePortfolio.credFactor_eq}
+  \leanok
+  \uses{lem:integral_mul_noise}
+  $\operatorname{E}S_j \ge 0$ (it is $w_{jt}\operatorname{E}e_{jt}^2$), so $K = \operatorname{diag}(\tau^2 + \bar\sigma_j^2/W_j)$ is positive
+  definite for $\tau^2 > 0$, and $\tau^2/(\tau^2 + \bar\sigma_j^2/W_j) = W_j/(W_j + \bar\sigma_j^2/\tau^2)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_mul_noise}
+  Lemma~\ref{lem:integral_mul_noise} with $t = s$, then algebra.
+\end{proof}
+
+\begin{lemma}[Portfolio with level-dependent variances: covariance of the cohort estimates]\label{lem:levelNoise_cov_est}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.cov_est}
+  \leanok
+  \uses{lem:levelNoise_basic, lem:levelNoise_noise_moments}
+  Classes $j$ with levels $L_j$ (common mean $\mu$, variance $\tau^2$, uncorrelated), cells $X_{jt} = L_j + e_{jt}$,
+  $\operatorname{E}[e_{jt}\mid m] = 0$, $\operatorname{E}[e_{jt}e_{js}\mid m] = \delta_{ts}S_j/w_{jt}$,
+  $\operatorname{E}[e_{it}e_{js}\mid m] = 0$ for $i \ne j$, $S_j$ any random variable. For the weighted means
+  $\hat\mu_j = \sum_t (w_{jt}/W_j)X_{jt}$:
+  $\operatorname{Cov}(\hat\mu_i, \hat\mu_j) = \delta_{ij}(\tau^2 + \operatorname{E}S_j/W_j)$ and
+  $\operatorname{Cov}(L_i, \hat\mu_j) = \delta_{ij}\tau^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:levelNoise_basic, lem:levelNoise_noise_moments}
+  $\hat\mu_j = L_j + N_j$ with $N_j = \sum_t (w_{jt}/W_j)e_{jt}$; the noise is uncorrelated with every level
+  (conditional centring) and $\operatorname{E}N_iN_j$ is the integral of the conditional moments.
+\end{proof}
+
+\begin{definition}[The portfolio as estimates and levels]\label{def:levelNoise_toEstimates}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.toEstimates}
+  \leanok
+  \uses{def:Core_Estimates, lem:levelNoise_cov_est, lem:levelNoise_basic, lem:levelNoise_noise_moments}
+  The weighted means and levels of the portfolio of Lemma~\ref{lem:levelNoise_cov_est} are an instance of
+  Definition~\ref{def:Core_Estimates} with $K = \operatorname{diag}(\tau^2 + \bar\sigma_j^2/W_j)$,
+  $\bar\sigma_j^2 = \operatorname{E}S_j$, and $L = \tau^2 I$: the $K$ of the world with constant variances $\bar\sigma_j^2$.
+\end{definition}
+
+\begin{theorem}[The GLS collective stays optimal when $\sigma_j^2 = f(\mu_j)$]\label{thm:portEst_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.portEst_optimal_of_levelNoise}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_pos, thm:Core_weights_true}
+  With $\tau^2 > 0$, the GLS collective of $K = \operatorname{diag}(\tau^2 + \bar\sigma_j^2/W_j)$ has the smallest
+  variance among the unbiased linear portfolio estimates $\sum_j d_j\hat\mu_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_pos, thm:Core_weights_true}
+  Theorem~\ref{thm:Core_weights_true} for the instance of Definition~\ref{def:levelNoise_toEstimates}.
+\end{proof}
+
+\begin{theorem}[Bühlmann--Straub's blend is the best linear predictor across classes when $\sigma_j^2 = f(\mu_j)$]\label{thm:bs_blend_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_of_levelNoise}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_pos, cor:Core_blend_blup_equalCol}
+  With $\tau^2 > 0$, the blend of class $j$'s weighted mean with the GLS collective and the classical factor
+  $z_j = \tau^2/(\tau^2 + \bar\sigma_j^2/W_j) = W_j/(W_j + \bar\sigma_j^2/\tau^2)$ has the smallest true MSE for $\mu_j$
+  among all unbiased linear predictors $\sum_i d_i\hat\mu_i$ ($\sum d_i = 1$), however the $\sigma_i^2$ depend on the levels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:levelNoise_toEstimates, lem:levelNoise_pos, cor:Core_blend_blup_equalCol}
+  $K$ is diagonal, so the blend is the best linear unbiased predictor (Corollary~\ref{cor:Core_blend_blup_equalCol}),
+  and that one minimises the true MSE of the instance.
+\end{proof}
+
 \begin{remark}[Finding 69: a variance that depends on the level does not change the best linear weights (proved)]
   If $\sigma_j^2 = f(\mu_j)$ (e.g.\ a power variance function), the best linear predictor of $\mu_j$ from the class's own
   data still uses only $\operatorname{E}\sigma_j^2$ (Theorem~\ref{thm:bsZ_mse_optimal_of_levelNoise}): this is
   Bühlmann--Straub's own assumption ($\sigma^2 = \operatorname{E}\sigma^2(\Theta)$). Weights built on the class's own
   $\sigma_j^2$, estimated or true, are not linear in the data, and where $\sigma_j^2$ depends on $\mu_j$ they lose to
   Bühlmann--Straub (S115): the variance carries information about the level, to be used as a signal, not as a noise weight.
+  The portfolio version (Theorems~\ref{thm:portEst_optimal_of_levelNoise}, \ref{thm:bs_blend_optimal_of_levelNoise}) holds with
+  $\bar\sigma_j^2 = \operatorname{E}\sigma_j^2$ per class: levels uncorrelated, noise conditionally uncorrelated across classes,
+  and nothing else about how $\sigma_j^2$ depends on the levels.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

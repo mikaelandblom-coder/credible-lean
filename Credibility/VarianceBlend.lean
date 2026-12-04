@@ -2,6 +2,8 @@ import Credibility.VcKappa
 import Credibility.Layers
 import Credibility.ForMathlib.Probability.Lyapunov
 import Credibility.BuhlmannStraub
+import Credibility.CoreMoments
+import Credibility.ForMathlib.Probability.Covariance
 
 /-!
 # Blending the variance with the mean (Finding 68, distribution-free)
@@ -45,6 +47,15 @@ A variance that depends on the level (`σⱼ² = f(μⱼ)`, S115), noise given b
   depends on the noise only through `E σⱼ²`;
 * `bsZ_mse_optimal_of_levelNoise`: so Bühlmann–Straub's `Z` with `σ̄² = E σⱼ²` is the best linear
   predictor, whatever the dependence. A weight built on the class's own `σⱼ²` is not linear.
+
+The portfolio version (classes with levels `μⱼ`, uncorrelated; noise conditionally uncorrelated
+across classes; `LevelNoisePortfolio`):
+
+* `LevelNoisePortfolio.toEstimates`: the weighted means and levels are a `Core.Estimates` with
+  `K = diag(τ² + E σⱼ²/Wⱼ)`, `L = τ²I`, so Core's results apply;
+* `portEst_optimal_of_levelNoise`: the GLS collective is the best unbiased linear portfolio estimate;
+* `bs_blend_optimal_of_levelNoise`: Bühlmann–Straub's blend (`zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)`,
+  `credFactor_eq`) is the best linear unbiased predictor of `μⱼ` from all classes' estimates.
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix Filter Topology
@@ -522,5 +533,240 @@ theorem bsZ_mse_optimal_of_levelNoise [Nonempty ι] (hm : m ≤ mΩ) {L S : Ω �
   linarith
 
 end LevelNoise
+
+/-! ### The portfolio version (Finding 69, S115)
+
+Classes `j ∈ J`, each with its own years `ι j` and volumes `wⱼₜ`. The level `μⱼ` of class `j`, its
+variance `σⱼ²` (any random variable, e.g. `f(μⱼ)`) and its noise are as in `mse_affine_of_levelNoise`;
+across classes only second moments are used: levels uncorrelated, noise conditionally uncorrelated
+(independent classes give both). The cohort estimates are the weighted means `μ̂ⱼ = Σₜ (wⱼₜ/Wⱼ)Xⱼₜ`. -/
+
+section Portfolio
+
+variable {J : Type*} [Fintype J] [DecidableEq J] {ι : J → Type*} [∀ j, Fintype (ι j)] [∀ j, DecidableEq (ι j)]
+variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
+
+/-- A portfolio of classes with level-dependent noise: levels `L j` (`m`-measurable, common mean `μ`,
+variance `τ²`, uncorrelated), variances `S j` (any), cells `L j + e j t`, with conditional moments
+given `m`: `E[eⱼₜ | m] = 0`, `E[eⱼₜeⱼₛ | m] = δₜₛ Sⱼ/wⱼₜ`, `E[eᵢₜeⱼₛ | m] = 0` for `i ≠ j`. -/
+structure LevelNoisePortfolio (m : MeasurableSpace Ω) (P : @Measure Ω mΩ) (μ τ2 : ℝ)
+    (w : ∀ j, ι j → ℝ) where
+  /-- The class level `μⱼ`. -/
+  L : J → Ω → ℝ
+  /-- The class variance `σⱼ²`. -/
+  S : J → Ω → ℝ
+  /-- The cell noise. -/
+  e : ∀ j, ι j → Ω → ℝ
+  hm : m ≤ mΩ
+  nonempty : ∀ j, Nonempty (ι j)
+  w_pos : ∀ j t, 0 < w j t
+  L_meas : ∀ j, StronglyMeasurable[m] (L j)
+  L_memLp : ∀ j, MemLp (L j) 2 P
+  e_memLp : ∀ j t, MemLp (e j t) 2 P
+  L_mean : ∀ j, ∫ ω, L j ω ∂P = μ
+  cov_L : ∀ i j, cov[L i, L j; P] = if i = j then τ2 else 0
+  cond1 : ∀ j t, P[e j t | m] =ᵐ[P] 0
+  cond2 : ∀ j t s, P[fun ω => e j t ω * e j s ω | m] =ᵐ[P]
+    fun ω => if t = s then S j ω / w j t else 0
+  cond_cross : ∀ i j, i ≠ j → ∀ t s, P[fun ω => e i t ω * e j s ω | m] =ᵐ[P] 0
+
+namespace LevelNoisePortfolio
+
+variable {μ τ2 : ℝ} {w : ∀ j, ι j → ℝ} (N : LevelNoisePortfolio m P μ τ2 w)
+
+/-- The class volume `Wⱼ = Σₜ wⱼₜ`. -/
+noncomputable def vol (w : ∀ j, ι j → ℝ) (j : J) : ℝ := ∑ t, w j t
+
+/-- The class noise `Nⱼ = Σₜ (wⱼₜ/Wⱼ) eⱼₜ`. -/
+noncomputable def noise (j : J) : Ω → ℝ := fun ω => ∑ t, w j t / vol w j * N.e j t ω
+
+/-- The cohort estimate `μ̂ⱼ = Σₜ (wⱼₜ/Wⱼ) Xⱼₜ`. -/
+noncomputable def est (j : J) : Ω → ℝ :=
+  fun ω => ∑ t, w j t / vol w j * (N.L j ω + N.e j t ω)
+
+include N in
+lemma vol_pos (j : J) : 0 < vol w j := by
+  have := N.nonempty j
+  exact sum_pos (fun t _ => N.w_pos j t) univ_nonempty
+
+include N in
+lemma sum_coef (j : J) : ∑ t, w j t / vol w j = 1 := by
+  rw [← sum_div]; exact div_self (N.vol_pos j).ne'
+
+lemma est_eq (j : J) : N.est j = fun ω => N.L j ω + N.noise j ω := by
+  funext ω
+  simp only [est, noise, mul_add, sum_add_distrib, ← sum_mul, N.sum_coef j, one_mul]
+
+lemma memLp_noise (j : J) : MemLp (N.noise j) 2 P :=
+  memLp_finsetSum _ fun t _ => (N.e_memLp j t).const_mul _
+
+lemma integral_e (j : J) (t : ι j) : ∫ ω, N.e j t ω ∂P = 0 := by
+  rw [← integral_condExp N.hm, integral_congr_ae (N.cond1 j t)]; simp
+
+lemma integral_noise (j : J) : ∫ ω, N.noise j ω ∂P = 0 := by
+  unfold noise
+  rw [integral_finsetSum _ fun t _ => ((N.e_memLp j t).const_mul _).integrable (by norm_num)]
+  simp [integral_const_mul, N.integral_e]
+
+lemma integral_L_noise (i j : J) : ∫ ω, N.L i ω * N.noise j ω ∂P = 0 := by
+  have hf : (fun ω => N.L i ω * N.noise j ω)
+      = fun ω => ∑ t, w j t / vol w j * (N.L i ω * N.e j t ω) := by
+    funext ω; simp only [noise, mul_sum]; exact sum_congr rfl fun t _ => by ring
+  rw [hf, integral_finsetSum univ fun t _ =>
+    (show Integrable (fun ω => w j t / vol w j * (N.L i ω * N.e j t ω)) P from
+      ((N.L_memLp i).integrable_mul (N.e_memLp j t)).const_mul _)]
+  refine sum_eq_zero fun t _ => ?_
+  rw [integral_const_mul, integral_mul_eq_zero_of_condExp N.hm (N.L_meas i) (N.L_memLp i)
+    (N.e_memLp j t) (N.cond1 j t), mul_zero]
+
+lemma integral_noise_noise (i j : J) :
+    ∫ ω, N.noise i ω * N.noise j ω ∂P = if i = j then (∫ ω, N.S j ω ∂P) / vol w j else 0 := by
+  have hint : ∀ t s, Integrable (fun ω => w i t / vol w i * N.e i t ω * (w j s / vol w j * N.e j s ω)) P :=
+    fun t s => (((N.e_memLp i t).const_mul _).integrable_mul ((N.e_memLp j s).const_mul _))
+  unfold noise
+  simp_rw [sum_mul_sum]
+  rw [integral_finsetSum _ fun t _ => integrable_finsetSum _ fun s _ => hint t s]
+  simp_rw [integral_finsetSum _ fun s _ => hint _ s]
+  by_cases hij : i = j
+  · subst hij
+    have : ∀ t s, ∫ ω, w i t / vol w i * N.e i t ω * (w i s / vol w i * N.e i s ω) ∂P
+        = if t = s then (w i t / vol w i) ^ 2 * ((∫ ω, N.S i ω ∂P) / w i t) else 0 := fun t s => by
+      rw [show (fun ω => w i t / vol w i * N.e i t ω * (w i s / vol w i * N.e i s ω))
+        = fun ω => w i t / vol w i * (w i s / vol w i) * (N.e i t ω * N.e i s ω) from
+          funext fun ω => by ring, integral_const_mul,
+        integral_mul_noise N.hm (w i) (N.cond2 i) t s]
+      split_ifs with h
+      · subst h; ring
+      · simp
+    simp_rw [this]
+    simp only [sum_ite_eq, mem_univ, ite_true, if_true]
+    have hv := (N.vol_pos i).ne'
+    have : ∀ t, (w i t / vol w i) ^ 2 * ((∫ ω, N.S i ω ∂P) / w i t)
+        = (∫ ω, N.S i ω ∂P) / vol w i ^ 2 * w i t := fun t => by
+      have := (N.w_pos i t).ne'
+      field_simp
+    simp_rw [this]
+    rw [← mul_sum]
+    have : ∑ t, w i t = vol w i := rfl
+    rw [this]; field_simp
+  · simp only [hij, if_false]
+    refine sum_eq_zero fun t _ => sum_eq_zero fun s _ => ?_
+    rw [show (fun ω => w i t / vol w i * N.e i t ω * (w j s / vol w j * N.e j s ω))
+        = fun ω => w i t / vol w i * (w j s / vol w j) * (N.e i t ω * N.e j s ω) from
+          funext fun ω => by ring, integral_const_mul, ← integral_condExp N.hm,
+      integral_congr_ae (N.cond_cross i j hij t s)]
+    simp
+
+lemma cov_est (i j : J) :
+    cov[N.est i, N.est j; P]
+      = (if i = j then τ2 else 0) + if i = j then (∫ ω, N.S j ω ∂P) / vol w j else 0 := by
+  rw [N.est_eq i, N.est_eq j, covariance_add_add (N.L_memLp i) (N.memLp_noise i) (N.L_memLp j)
+    (N.memLp_noise j), N.cov_L, covariance_eq_sub (N.L_memLp i) (N.memLp_noise j),
+    covariance_eq_sub (N.memLp_noise i) (N.L_memLp j), covariance_eq_sub (N.memLp_noise i)
+    (N.memLp_noise j)]
+  have h1 : (N.L i * N.noise j) = fun ω => N.L i ω * N.noise j ω := rfl
+  have h2 : (N.noise i * N.L j) = fun ω => N.noise i ω * N.L j ω := rfl
+  have h3 : (N.noise i * N.noise j) = fun ω => N.noise i ω * N.noise j ω := rfl
+  rw [h1, h2, h3, N.integral_L_noise, N.integral_noise_noise, N.integral_noise]
+  have h4 : ∫ ω, N.noise i ω * N.L j ω ∂P = 0 := by
+    simp_rw [mul_comm (N.noise i _)]; exact N.integral_L_noise j i
+  rw [h4]; simp [N.integral_noise]
+
+include N in
+lemma mean_S_nonneg (j : J) : 0 ≤ ∫ ω, N.S j ω ∂P := by
+  have := N.nonempty j
+  obtain ⟨t⟩ := this
+  have h := integral_mul_noise N.hm (w j) (N.cond2 j) t t
+  simp only [if_true] at h
+  have h0 : 0 ≤ ∫ ω, N.e j t ω * N.e j t ω ∂P := integral_nonneg fun ω => mul_self_nonneg _
+  rw [h] at h0
+  have := N.w_pos j t
+  exact (div_nonneg_iff.mp h0).elim (fun h => h.1) fun h => by linarith [h.2]
+
+/-- The class variance `σ̄ⱼ²/Wⱼ` of the cohort estimate: `Var μ̂ⱼ = τ² + σ̄ⱼ²/Wⱼ`. -/
+noncomputable def estVar (j : J) : ℝ := (∫ ω, N.S j ω ∂P) / vol w j
+
+/-- **The moment layer for the portfolio** (Finding 69): the cohort estimates `μ̂ⱼ` and levels `μⱼ`
+are an instance of `Core.Estimates` with `K = diag(τ² + σ̄ⱼ²/Wⱼ)` and `L = τ²I`, `σ̄ⱼ² = E σⱼ²`:
+the same `K` as in the world with constant variances `σ̄ⱼ²`, however `σⱼ²` depends on the levels. -/
+noncomputable def toEstimates :
+    Core.Estimates (diagonal fun j => τ2 + N.estVar j) (τ2 • (1 : Matrix J J ℝ)) μ P where
+  est := N.est
+  level := N.L
+  est_memLp j := by rw [N.est_eq j]; exact (N.L_memLp j).add (N.memLp_noise j)
+  level_memLp := N.L_memLp
+  est_mean j := by
+    rw [N.est_eq j]
+    show ∫ ω, (N.L j + N.noise j) ω ∂P = μ
+    rw [integral_add' ((N.L_memLp j).integrable (by norm_num))
+      ((N.memLp_noise j).integrable (by norm_num))]
+    rw [N.L_mean j, N.integral_noise j]; ring
+  level_mean := N.L_mean
+  cov_est i j := by
+    rw [N.cov_est, diagonal_apply]
+    by_cases h : i = j
+    · subst h; simp [estVar]
+    · simp [h]
+  cov_level_est i j := by
+    rw [N.est_eq j, show (fun ω => N.L j ω + N.noise j ω) = N.L j + N.noise j from rfl,
+      covariance_add_right (N.L_memLp i) (N.L_memLp j) (N.memLp_noise j), N.cov_L,
+      covariance_eq_sub (N.L_memLp i) (N.memLp_noise j), N.integral_noise]
+    rw [show (N.L i * N.noise j) = fun ω => N.L i ω * N.noise j ω from rfl, N.integral_L_noise]
+    by_cases h : i = j <;> simp [h]
+  cov_level i j := by
+    rw [N.cov_L]
+    by_cases h : i = j <;> simp [h]
+
+include N in
+lemma posDef_K (hτ : 0 < τ2) :
+    (diagonal fun j => τ2 + N.estVar j : Matrix J J ℝ).PosDef := by
+  rw [posDef_diagonal_iff]
+  intro j
+  have := N.mean_S_nonneg j
+  have := N.vol_pos j
+  have : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  linarith
+
+/-- The credibility factor `τ²/(τ² + σ̄ⱼ²/Wⱼ)` is Bühlmann–Straub's `Wⱼ/(Wⱼ + σ̄ⱼ²/τ²)`. -/
+lemma credFactor_eq (hτ : 0 < τ2) (j : J) :
+    τ2 / (τ2 + N.estVar j) = vol w j / (vol w j + (∫ ω, N.S j ω ∂P) / τ2) := by
+  have hW := N.vol_pos j
+  have := N.mean_S_nonneg j
+  unfold estVar
+  have h1 : 0 < vol w j + (∫ ω, N.S j ω ∂P) / τ2 := by positivity
+  have h2 : 0 < τ2 + (∫ ω, N.S j ω ∂P) / vol w j := by positivity
+  rw [div_eq_div_iff h2.ne' h1.ne']
+  field_simp
+
+/-- **The GLS collective stays optimal when `σⱼ² = f(μⱼ)` across classes** (Finding 69, portfolio).
+Among the unbiased linear portfolio estimates `Σⱼ dⱼ μ̂ⱼ` (`Σ dⱼ = 1`), the GLS collective of
+`K = diag(τ² + σ̄ⱼ²/Wⱼ)` has the smallest variance, `(Σⱼ 1/(τ² + σ̄ⱼ²/Wⱼ))⁻¹`: the Bühlmann–Straub
+collective with the class variances `σ̄ⱼ² = E σⱼ²`. -/
+theorem portEst_optimal_of_levelNoise (hτ : 0 < τ2) (d : J → ℝ) (hd : ∑ j, d j = 1) :
+    Var[N.toEstimates.portEst; P] = (invTotal (diagonal fun j => τ2 + N.estVar j))⁻¹ ∧
+      (invTotal (diagonal fun j => τ2 + N.estVar j))⁻¹ ≤ Var[N.toEstimates.portLin d; P] :=
+  N.toEstimates.portEst_optimal (N.posDef_K hτ) d hd
+
+/-- **Bühlmann–Straub's blend is the best linear predictor across classes when `σⱼ² = f(μⱼ)`**
+(Finding 69, portfolio). With `K = diag(τ² + σ̄ⱼ²/Wⱼ)`, `σ̄ⱼ² = E σⱼ²`, the blend of class `j`'s
+weighted mean with the GLS collective, with the classical factor `zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)`
+(`credFactor_eq`), has the smallest true mean squared error among all unbiased linear predictors
+`Σᵢ dᵢ μ̂ᵢ` (`Σ dᵢ = 1`) of the level `μⱼ`, however `σᵢ²` depends on the levels. A corollary of
+`Core.Estimates.blup_mse_optimal` for the `toEstimates` instance. -/
+theorem bs_blend_optimal_of_levelNoise (hτ : 0 < τ2) (j : J) (d : J → ℝ) (hd : ∑ i, d i = 1) :
+    P[fun ω => (N.toEstimates.blend j (τ2 / (τ2 + N.estVar j)) ω - N.L j ω) ^ 2]
+      ≤ P[fun ω => (N.toEstimates.portLin d ω - N.L j ω) ^ 2] := by
+  have hK := N.posDef_K hτ
+  have hv : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  have hjj : (diagonal fun j => τ2 + N.estVar j : Matrix J J ℝ) j j = τ2 + N.estVar j := by simp
+  have hw := Core.blendWeight_eq_blupWeight_of_equalCol (τ2 := τ2) hK j (c := 0)
+    (fun i hij => by simp [diagonal_apply_ne _ hij]) (by rw [hjj]; positivity)
+  rw [hjj, sub_zero] at hw
+  rw [N.toEstimates.blend_eq_portLin, hw]
+  exact N.toEstimates.blup_mse_optimal hK j d hd
+
+end LevelNoisePortfolio
+
+end Portfolio
 
 end Credibility.VarianceBlend
