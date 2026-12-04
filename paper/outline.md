@@ -131,6 +131,13 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Precedent for the shock layer: Bühlmann & Moriconi (2015), ASTIN Bull. 45(2) (read 2026-12-04, `studies/literature.md`
+  §10ao). Their additive diagonal risk model is `obsCov` with one equal-loading shock `C = χ²𝟙𝟙ᵀ`, `K = τ²I`, on a
+  run-off triangle, with unbiased variance estimators. In §14's table, row 2 ("Group levels with correlated noise and
+  pair estimators"): "Theirs: permanent common effects, or noise independent across risks" is no longer complete; add
+  them as a period-specific precedent (read: full, not the appendices). In §1 item 1 and §9, keep "new" only for
+  general `C` (loadings, per-pair estimates), correlated levels `K`, arbitrary volumes and unequal histories, and the
+  constant-volume identification limit. Cite them in the shock paragraph of §8.4 as the reserving version.
 - Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
   exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.
 - Finding 68: why a cohort's variance needs its mean (years cap `σ̂ⱼ²`; volume enters through `X̄ⱼ`), the joint

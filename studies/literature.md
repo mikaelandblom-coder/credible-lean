@@ -2143,7 +2143,8 @@ Only items not already in this file are listed. "OA" = open-access flag or arXiv
   doi:10.1017/ASB.2015.3 (SciSpace `fetch`; OA, doc.rero.ch). Risk parameter = accident-year part + calendar-year
   (diagonal) part: a *common shock to all risks in one period*, closed-form credibility, MSEP, unbiased variance
   estimators extending BS. This is a correlated-across-risks-within-period model with a cohort-by-year effect, the
-  nearest published match to our common-shock layer; relevant to the Wen–Wu comparison. **To read first.**
+  nearest published match to our common-shock layer; relevant to the Wen–Wu comparison. **Read, see "Bühlmann &
+  Moriconi (2015), read" below.**
 - Purcaru & Denuit (2002/2003), *On the dependence induced by frequency credibility models* and *Dependence in
   dynamic claim frequency credibility models*, ASTIN Bull. 33 (SciSpace). Mixed-Poisson random effects give positive
   dependence; dynamic effects give a stochastic ordering of posteriors. Distributional, so only background.
@@ -2198,6 +2199,46 @@ Only items not already in this file are listed. "OA" = open-access flag or arXiv
   `K` and for benchmarking; not read.
 **Not new (already above, found again):** Huang & Wu, Ebrahimzadeh et al., Ahn–Jeong–Lu (2109.07956), Englund et
 al. (2008), Taylor (2007), Campo & Antonio, Henderson et al. (2020), Goulet (1998), logistic credibility 2606.08692.
+**Bühlmann & Moriconi (2015), read (2026-12-04; ASTIN Bull. 45(2), 309–353, doi:10.1017/asb.2015.3).** Read in full
+from the owner's copy (ETH Research Collection, doi:10.3929/ethz-b-000101025), except Appendices A and B (derivation of
+the estimators). `doc.rero.ch/record/293110` now answers 410 Gone (host added to Default, useless); don't retry.
+*Who uses it:* reserving actuaries (run-off triangles) and anyone rating with calendar-year shocks. *Assumption:*
+a calendar-year shock common to all accident years is typical. *Generality:* model-to-model, no simulation of ours.
+- **Their model (ADR, "additive diagonal risk").** `X_ij = a_iγ_j(η_i + ζ_{i+j}) + √(a_iγ_j) σ ε_ij`, with `a_i` a
+  priori ultimate, `γ_j` known development quota, `η_i` accident-year level (mean `μ₀`, var `τ²`), `ζ_t` calendar-year
+  effect (mean 0, var `χ²`), all independent. Only first and second moments (A1, A2), so distribution-free like our
+  core. For `Z_ij = X_ij/(a_iγ_j)`: `Cov(Z_ij, Z_kl) = τ²·1[i=k] + χ²·1[i+j=k+l] + σ²/(a_iγ_j)·1[same cell]` (their (7), p. 316).
+- **It is a special case of our `obsCov`** (`cov(μᵢₜ,μⱼₛ) = δₜₛ(Cᵢⱼ + δᵢⱼsᵢ²/wᵢₜ) + τ²δᵢⱼ`): cohort = accident
+  year, period = calendar year, `C = χ²·𝟙𝟙ᵀ` (one shock, every loading 1), `sᵢ² = σ²`, `wᵢₜ = a_iγ_j`, level
+  variance `τ²`, levels uncorrelated (`K = τ²I`, Bühlmann–Straub). Their `χ²` does not shrink with `a_iγ_j`: the same
+  modelling choice as Finding 23. With `χ² = 0` it is Bühlmann–Straub reserving (their BSCR).
+- **What they do that we have in other form.** (a) Predictor: the best linear estimator of `η_i` from *all* cells,
+  `η̂_i = μ₀ + τ²δ_i'Ω⁻¹(Z − μ₀1)` (Thm 4.1), a credibility factor `α_i` times a generalized average `Z̿_i`; ours is
+  two-step (cohort means with weights `a`, then GLS with `K`, `K_apply`, `bestZ_eq`). Whether the two coincide for the
+  best `a` is not checked here. (b) Variance estimators: three sums of squares (accident-year/development-year or
+  accident-year/calendar-year arrangement) give a *linear system* for `τ², χ², σ²`, unbiased, negatives set to zero; the
+  calendar-year arrangement is more efficient in their simulation. Ours: `crossHat_unbiased` (one number per pair),
+  `CdiagHat_unbiased`, `s2Hat_unbiased`, `tauHat_unbiased`. (c) Prediction: a future `ζ` cannot be estimated (mean 0), so
+  MSEP gets `χ²a_i²Σγ_j²` plus a cross-year term `2χ²Σ a_ia_kΣγ_jγ_{j−|k−i|}` (Thm 6.1–6.2); our "a held-out year's
+  shock cannot be cancelled" (Study 14). (d) Same direction as Finding 23: leaving the shock out is not harmless. Their
+  100,000 normal triangles: Bühlmann–Straub estimators biased up (`τ̂` 0.0595 vs true 0.0496, `σ̂` 104 vs 83); ADR
+  estimators unbiased; with `χ = 0` the ADR estimators lose little (their Tables 8–9). Their data (Wüthrich–Merz
+  Ex. 4.63, 9 years): `χ̂ = 0.0575 > τ̂ = 0.0496`, credibility weights `α_i` 0.30–0.44 against 0.69–0.79 without the
+  shock, MSEP +25% (inhomogeneous) and +30% (homogeneous).
+- **What we have that they do not.** (1) Any `C ⪰ 0`: cohort-specific loadings and one estimator per pair; theirs is
+  one scalar `χ²`, equal for all cohorts. (2) Correlated levels, any positive definite `K`; theirs `τ²I`. (3) Any
+  volumes `wⱼₜ` and unequal histories; theirs a known product `a_iγ_j` on a triangle (each cell seen once). Whether
+  the triangle is covered by `Shock.lean` with zero weights `aⱼₜ` is not checked. (4) The identification limit:
+  with constant volume no unbiased estimator separates shock from process noise (`not_unbiased_s2_of_const`); the
+  paper says nothing on this (their system's coefficients are Herfindahl indices of the weights; here the weights vary
+  through `γ_j`, my reading, not checked). (5) The blend and the factor results (Findings 3, 17, 18), the moment layer.
+  (6) They need no trend: `E ζ = 0`, "remove inflation first", and the development pattern is taken as given.
+- **Verdict.** ADR is a published precedent (2015) for noise correlated across risks *within a period* with a shock
+  that does not shrink with volume, and for unbiased variance estimators extending Bühlmann–Straub to it. Our
+  statement in §10q ("all of the common-effect line is shared over all periods") is true of that line but not of
+  the literature as a whole. The shock layer is not "new here" as a model; what stays new is the generality above
+  (1)–(5). → `paper/outline.md` Pending: row 2 of the §14 table and the §1 item "correlated noise across risks within a period".
+
 **Which connector found what (and how they behaved).**
 - SciSpace `search`: all the credibility-dependence items (Chinese and Indonesian journals, Astin, IME) and the
   1974–1995 classics. It lists OA status only through `fetch` (`open_access_url`). Its small-area hits are mostly
