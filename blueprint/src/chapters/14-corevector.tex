@@ -1190,6 +1190,13 @@ severity) are such predictors, and so is the matrix blend.
   ($5\%$ of cohorts at rate $5.4\times$ the mean, $\mathrm{CV}(\varphi) = 1$, $\mathrm{CV}(\psi) = 1$,
   $\sigma/m_Y = 0.3$, $\lambda W = 1$): ratio $1.027$; negative binomial counts given $\varphi$
   (size $2$) with a gamma prior on $\varphi$, which is not conjugate: up to $1.003$.
+  For any frequency $\hat\varphi$ known to $n$, Theorem~\ref{thm:FreqSev_splitBeatsTotals}'s identity with
+  $\hat F = \mathbb E[\varphi\mid n]$, $u = \hat\varphi a$, $v = \hat\varphi b$ gives
+  $\mathrm{MSE}(\hat\varphi\hat\psi) = \mathrm{MSE}(\mathbb E[\varphi\mid n]\hat\psi)
+  + \mathbb E[\hat\psi^2(\mathbb E[\varphi\mid n] - \hat\varphi)^2]$, and the second term can exceed the margin:
+  zero-inflated Poisson counts ($\pi = 0.9$ known, gamma $\lambda$ with $\mathrm{CV} = 3$, $40$ policies,
+  $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y = 10$) with the best affine frequency in the count and the number of claim-free
+  policies: ratio $1.016$ (study S118).
 \end{remark}
 
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}

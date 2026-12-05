@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S117, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S118, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S118 | `runs/freqsev-zm-bound.js` | S117's open question settled: split with the best affine frequency in (N, Z) can lose to BS on the totals (ZIP, CV(λ) 3, CV(ψ) 4: 1.016; 26 of 486 worlds; 86 of 6400 in a wider sweep), also when fitted with weight E[ψ̂² \| N] (up to 1.004); none at CV(λ) ≤ 1; with N/(W − Z) as third statistic never (≤ 0.9973, within 1% of Bayes) |
 | S117 | `runs/freqsev-zm.js` | Exploration, zero-inflated Poisson (π known) with gamma λ: split pricing with two-statistic frequency credibility on (N, claim-free policies) never lost to BS on the totals (432 worlds, max 1.0000), with BS frequency on N alone once (1.0001); the two-statistic credibility is close to E[φ \| N, Z] at small rates (excess ≤ 1% for λ̄ ≤ 0.2) but up to 118% above it at λ̄ = 2, W = 20 (the Bayes premium uses the ratio N/(W − Z)) |
 | S116 | `runs/freqsev-conjugate.js` | Finding 72 beyond Poisson–gamma: split vs BS on totals in binomial–beta, NB–beta (size ∝ exposure) and Poisson–gamma never above 1 (630 worlds, exact sums); NB given φ with a non-conjugate gamma prior up to 1.0024 |
 | S115 | `runs/vc-varfn.js`, `runs/vc-kappa-lib.js` (`powerFit`, `vfTarget`) | Exploration: a fitted variance function σⱼ² = φ̂·rⱼᵖ̂ as the target of the κ form, in 16 simulated claim worlds where σⱼ² = 20·μⱼᵖ (p = 0, 1, 1.75, 2): it loses to BS by 7–48 points where p ≥ 1 (even with the true p, 1–26; even with the true σⱼ² as input to corrBS, 1–46) while σ̃ⱼ² itself improves (MSE 31–90% of the κ form's); the loss is the consumer's (σⱼ² is a function of the level it weights), not the estimate's. Cross-fitting the consumer is worse (16–104 over BS) |
@@ -2013,5 +2014,18 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     the two-statistic credibility is near Bayes and the split pricer does not lose.
     **Same form elsewhere (not simulated):** COM-Poisson with ν uncertain has sufficient statistics (Σx, Σ log x!) (Kadane et
     al. 2006), so its posterior mean also needs two statistics and the same comparison applies.
-  *General:* open: whether split pricing with the best affine frequency in (N, Z) can lose to the totals at all (a bound on
-  the cross term `2E[φ̂ M_Y(N)(E[φ | N, Z] − φ̂)]`); the ratio statistic N/(W − Z) as a third credibility statistic.
+  *General:* settled in S118 (it can lose; the ratio statistic N/(W − Z) as third statistic did not).
+- S118. *[numerical]* **Can split pricing with affine frequency in (N, Z) lose to the totals?** (owner 2026-12-04;
+    Finding 72). `runs/freqsev-zm-bound.js`, output `freqsev-zm-bound.out.txt`; S117's model and exact sums. Identity
+    (instance of `FreqSev.integral_sq_sub_eq_add_of_condMean`): `MSE(φ̂ψ̂) = MSE(E[φ | N, Z]ψ̂) + E[ψ̂²(E[φ | N, Z] − φ̂)²]`,
+    `E[ψ̂² | N] = m_Y² + τ_Y² z_Y(N)`: the frequency's miss counts most in cohorts with many claims. Grid π {0.6, 0.9},
+    λ̄ {0.5, 1, 2}, CV(λ) {1, 2, 3}, W {5, 20, 40}, CV(ψ) {1, 2, 4}, σ/m_Y {1, 3, 10} (486 worlds). Max ratio and
+    worlds above 1: BS on N 1.0221 (73); BS on N fitted with weight E[ψ̂² | N] 1.0097 (47); two-statistic (N, Z)
+    1.0160 (26); two-statistic weighted 1.0001 (1); three-statistic (N, Z, N/(W − Z)) 0.9973 (0); Bayes 0.9973 (0).
+    Worst two-statistic world: π 0.9, λ̄ 1, CV(λ) 3, W 40, CV(ψ) 4, σ/m_Y 10 (two 1.0160, three 0.6036, Bayes 0.5975).
+    A wider scratch sweep (π 0–0.95, λ̄ 0.2–5, CV(λ) 0.5–3, W 1–40, CV(ψ) 0.25–4, σ/m_Y 0.3–10; 6400 worlds): two-statistic
+    above 1 in 86, all at CV(λ) ≥ 2; weighted up to 1.0040 (11); three-statistic never; BS on N up to 1.035 (W 1,
+    λ̄ 5, CV(ψ) 4). The three-statistic credibility is within 1% of Bayes throughout the grid.
+  *General:* no ≤ 1 theorem for affine frequency outside affine posterior means; the identity says the loss is at most
+  `(m_Y² + τ_Y²)·(frequency MSE excess over Bayes)` minus the Bayes margin. Whether the ratio statistic's success has a
+  reason (it is the claiming policies' MLE of λ) is open, exploration.

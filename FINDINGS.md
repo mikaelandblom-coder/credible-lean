@@ -1512,3 +1512,14 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    split with two-statistic credibility on (N, claim-free policies) never lost (432 worlds); BS on N alone lost once
    by 0.0001; the two-statistic credibility is within 1% of E[φ | N, Z] at λ̄ ≤ 0.2 but up to 118% worse at λ̄ = 2
    (the Bayes premium uses N/(W − Z)). Logged, not chased.
+   **Cross term settled (S118, 2026-12-04): split with the best affine frequency in (N, Z) can lose.** Exact identity,
+   an instance of Lean `FreqSev.integral_sq_sub_eq_add_of_condMean` (`F̂ := E[φ | N, Z]`, `u = φ̂a`, `v = φ̂b`): for any
+   frequency `φ̂(N, Z)`, `MSE(φ̂ψ̂) = MSE(E[φ | N, Z]·ψ̂) + E[ψ̂²(E[φ | N, Z] − φ̂)²]`, with `E[ψ̂² | N] = m_Y² + τ_Y² z_Y(N)`.
+   The first term is ≤ totals (the theorem with n = σ(N, Z)); the second is the frequency's miss, weighted towards
+   cohorts with many claims, and can exceed the margin. **Counterexample:** zero-inflated Poisson, π 0.9, gamma λ with
+   mean 1 and CV 3, W = 40, CV(ψ) 4, σ/m_Y 10: ratio 1.016 (BS on N 1.022; Bayes 0.598). Not cured by fitting the
+   affine frequency with weight `E[ψ̂² | N]` (up to 1.004, π 0.9, λ̄ 0.2, CV(λ) 3, W 40). Losses need heavy-tailed
+   heterogeneity: none at CV(λ) ≤ 1 (6400-world sweep, CV(ψ) up to 4). Adding the claiming policies' mean
+   `N/(W − Z)` as a third statistic brings the split within 1% of Bayes and it never lost (6400 worlds), but its
+   posterior mean is not affine in (N, Z, N/(W − Z)) either, so no guarantee. For practice: split with (N, Z) is safe
+   at ordinary heterogeneity; with very skewed rates add the ratio statistic.

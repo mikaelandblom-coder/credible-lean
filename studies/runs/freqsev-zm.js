@@ -86,6 +86,9 @@ function compare(F, tauY, sig) {
   return { r: { bs: split.bs / totals, two: split.two / totals, bayes: split.bayes / totals }, fmse };
 }
 
+module.exports = { freqWorld, compare };
+if (require.main !== module) return;
+
 const pis = [0, 0.3, 0.6, 0.9], lams = [0.2, 0.5, 2], cvs = [0.5, 1], Ws = [1, 5, 20], tauYs = [0.25, 1], sigs = [0.3, 1, 3];
 console.log('Zero-inflated Poisson (π known) with gamma λ: split pricing against BS on the totals, exact sums.');
 console.log(`Grid: π ${pis}, λ̄ ${lams}, CV(λ) ${cvs}, W ${Ws} policies, CV(ψ) ${tauYs}, σ/m_Y ${sigs}.`);
