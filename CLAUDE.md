@@ -154,8 +154,9 @@ Commit each closed `sorry` separately, with a short message, after:
    `studies/thesis-topics/outline.md`; a docs chat updates the document
    directly. A paper change a reader would notice also gets a line in `paper/CHANGELOG.md` (newest first); the title page's
    version line (date, commit) is written by CI.
-5. After pushing a `.tex` change, check the Blueprint run on `main` (GitHub MCP
-   `actions_list`; TeX isn't installed in sessions) and fix it if it fails. Its
+5. After pushing a `.tex` change, check the Blueprint run on `main` (`gh api
+   "repos/mikaelandblom-coder/credible-lean/actions/runs?head_sha=<sha>"`, then `.../runs/<id>/jobs`;
+   TeX isn't installed in sessions) and fix it if it fails. Its
    jobs `lean` and `docs` take about 2 minutes; don't wait for `deploy`.
 
 CI also runs `scripts/CheckAxioms.lean`: open `sorry`s are fine, but a theorem
