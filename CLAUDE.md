@@ -39,10 +39,23 @@ tactics.
   questions, dead ends tried). After a commit, recommend a new chat (cheaper:
   every turn re-sends the whole chat); ask "Do you want to continue here?" only
   when the next step needs this chat's context.
+- A next-chat prompt must be self-contained (owner, 2026-12-05): the new chat
+  sees nothing of this one. No "above", "as discussed" or "the formulas": name each
+  object by repo location (file, finding, S-number, line range) or state it in
+  the prompt. A result that exists only in this chat goes into the repo
+  (`FINDINGS.md`, a note, the log) before the prompt is written, and the prompt
+  points to it.
+- Prompt and questions are separate (owner, 2026-12-05): the ready-to-paste
+  prompt is one block containing only the task (what to do, where, state the
+  next chat can't get from the repo). The direction questions below
+  (who uses it, how common, does it generalize) and the **Model** line go
+  *outside* the block, after it, for the owner to decide whether to continue; they are never part of the
+  text pasted into the next chat.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results
   useful to a pricing actuary with real portfolio data, under assumptions such
   data typically meet. Exploring is welcome when it is labelled as such. So
-  every next-chat prompt answers in one line each:
+  every next-chat suggestion answers in one line each (below the prompt block,
+  not inside it):
   - **Who uses it?** The practitioner question it answers; if none yet,
     label the prompt *exploration*.
   - **How common is the assumption?** Typical data (unequal volumes, short
