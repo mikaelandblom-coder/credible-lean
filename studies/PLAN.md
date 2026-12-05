@@ -380,10 +380,6 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- Finding 72 fix (S119, 2026-12-05), left over: the span pricer (regression of the pure premium on 1, T, ψ̂, Zψ̂). The
-  layers card has no claim-free count Z, so on its data the span is `{1, T, ψ̂}` (Nψ̂ is redundant); fitting it needs a
-  design choice (cross-fit regression on other years' rates, or the closed form of Finding 72 with `E[φ g(N)]` from next
-  period's counts) and a world with a second frequency statistic where it matters (zero-inflated). Opus for the design.
 - Finding 71–72, left over: the exact known-collective MSE of `φ̂ψ̂` and the equality surface `CV(ψ) = CV(φ)·σ/m_Y` need
   a world with constant per-claim σ² (the layers world has σⱼ² ∝ Bⱼ²); a small card with the closed form, not a fit.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
@@ -392,6 +388,11 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
+- *Parked (owner, 2026-12-05: extra zeros add little to accuracy, and claim-free counts are often not in the data).* The
+  span pricer of Finding 72's fix (S119; regression of the pure premium on 1, T, ψ̂, Zψ̂) and a per-policy world with
+  zero-inflated counts. Evidence: S118 losses of split with (N, Z) only at CV(λ) 3, π 0.9 (none at CV(λ) ≤ 1); the span's
+  gain over the better of split and totals peaks at 11% there. For (a, b, 0) counts N is sufficient (Finding 72), which the app's
+  product fit already covers. Return only if real data carry policy-level counts with excess zeros.
 - *Parked (2026-12-02, leads from an external review of the paper; none checked yet, each needs a literature
   search first).* (1) *Done 2026-12-02* (`RatioUnits.lean`; it is Ohlsson & Johansson 2006, §3; open: a tariff
   fitted on the same data).
