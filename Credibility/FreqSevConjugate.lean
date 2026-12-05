@@ -1,4 +1,5 @@
 import Credibility.FreqSevMse
+import Credibility.BlupMoments
 
 /-!
 # Split frequency × severity beats Bühlmann–Straub on the totals, under conjugate frequency
@@ -39,9 +40,16 @@ a two-point prior, or negative binomial counts given `φ` with a non-conjugate g
 **Equality.** `φ̂ψ̂ = (α + N)/(β + W) · (k m_Y + T)/(N + k)` with `k = σ²/τ_Y²`, which is
 `(α m_Y + T)/(β + W)`, affine in `T`, when `k = α`, i.e. `CV(ψ) = CV(φ) · (σ/m_Y)`. Then it is
 the totals pricer (Finding 72; not formalized).
+
+**A span containing both pricers** (`span_le_split_and_totals`, S119). When the frequency needs two
+statistics `(N, Z)` (zero-inflated counts) the split price with affine frequency can lose to the
+totals (S118). The best linear predictor in `{1, T, Ŝ, NŜ, ZŜ}` never does: it is a projection
+(`Core.integral_sq_portLin_sub_le_of_normal`), so it beats the split price, the totals price and
+every blend of the two, under second moments alone. With Bühlmann–Straub severity
+`(N + k)Ŝ = k m_Y + T`, so `NŜ` is redundant (singular Gram matrix, allowed).
 -/
 
-open MeasureTheory ProbabilityTheory
+open MeasureTheory ProbabilityTheory Matrix
 
 namespace Credibility
 namespace FreqSev
@@ -265,6 +273,55 @@ theorem split_le_affine_of_condExp_affine (hn : n ≤ mΩ) {F N S T a b : Ω →
     simp only [Pi.sub_apply]; ring
   exact integral_sq_mul_sub_mul_le_affine hn hFhm ha hb hS₁ hS₂ hF₁ (by rw [eT]; exact hF₂')
     hE hD g₁ g₂ g₃ g₄ j₁ j₂ j₃ j₄
+
+/-- The regressors of the pricing span `{1, T, Ŝ, NŜ, ZŜ}`: an intercept, the total claims, and
+the severity predictor times `1`, the count `N` and a second count statistic `Z` (e.g. the
+claim-free policies). -/
+def spanReg (T Sh N Z : Ω → ℝ) : Fin 5 → Ω → ℝ :=
+  ![fun _ => 1, T, Sh, fun ω => N ω * Sh ω, fun ω => Z ω * Sh ω]
+
+/-- **Credibility on a span that contains both pricers never loses to either** (Finding 72, S119).
+The best linear predictor of `FS` in `{1, T, Ŝ, NŜ, ZŜ}` (weights `e` solving the normal
+equations of the raw second moments) beats every blend `α·split + (1 - α)·totals` of the split
+price `(a + b₁N + b₂Z)Ŝ`, frequency affine in `(N, Z)`, and the totals price `c₀ + c₁T`. No
+conjugacy, no independence: only second moments (`Core.integral_sq_portLin_sub_le_of_normal`). -/
+theorem span_le_blend {F S T Sh N Z : Ω → ℝ} {e : Fin 5 → ℝ} (hT : MemLp T 2 P)
+    (hSh : MemLp Sh 2 P) (hNS : MemLp (fun ω => N ω * Sh ω) 2 P)
+    (hZS : MemLp (fun ω => Z ω * Sh ω) 2 P) (hY : MemLp (fun ω => F ω * S ω) 2 P)
+    (he : Core.gram (spanReg T Sh N Z) P *ᵥ e
+      = Core.crossMom (spanReg T Sh N Z) (fun ω => F ω * S ω) P) (a b₁ b₂ c₀ c₁ α : ℝ) :
+    ∫ ω, (Core.portLin (spanReg T Sh N Z) e ω - F ω * S ω) ^ 2 ∂P
+      ≤ ∫ ω, (α * ((a + b₁ * N ω + b₂ * Z ω) * Sh ω) + (1 - α) * (c₀ + c₁ * T ω)
+          - F ω * S ω) ^ 2 ∂P := by
+  have hr : ∀ i, MemLp (spanReg T Sh N Z i) 2 P := by
+    intro i
+    fin_cases i
+    exacts [memLp_const 1, hT, hSh, hNS, hZS]
+  have key := Core.integral_sq_portLin_sub_le_of_normal hr hY he
+    ![(1 - α) * c₀, (1 - α) * c₁, α * a, α * b₁, α * b₂]
+  have hd : ∀ ω, Core.portLin (spanReg T Sh N Z)
+      ![(1 - α) * c₀, (1 - α) * c₁, α * a, α * b₁, α * b₂] ω
+      = α * ((a + b₁ * N ω + b₂ * Z ω) * Sh ω) + (1 - α) * (c₀ + c₁ * T ω) := fun ω => by
+    simp only [Core.portLin, spanReg, Fin.sum_univ_five]
+    simp
+    ring
+  simpa only [hd] using key
+
+/-- **…in particular it beats the split price and the totals price** (the blend with `α = 1`
+and `α = 0`). With a frequency affine in `(N, Z)` the split price can lose to the totals (S118,
+zero-inflated Poisson); the span never loses to either. -/
+theorem span_le_split_and_totals {F S T Sh N Z : Ω → ℝ} {e : Fin 5 → ℝ} (hT : MemLp T 2 P)
+    (hSh : MemLp Sh 2 P) (hNS : MemLp (fun ω => N ω * Sh ω) 2 P)
+    (hZS : MemLp (fun ω => Z ω * Sh ω) 2 P) (hY : MemLp (fun ω => F ω * S ω) 2 P)
+    (he : Core.gram (spanReg T Sh N Z) P *ᵥ e
+      = Core.crossMom (spanReg T Sh N Z) (fun ω => F ω * S ω) P) (a b₁ b₂ c₀ c₁ : ℝ) :
+    ∫ ω, (Core.portLin (spanReg T Sh N Z) e ω - F ω * S ω) ^ 2 ∂P
+        ≤ ∫ ω, ((a + b₁ * N ω + b₂ * Z ω) * Sh ω - F ω * S ω) ^ 2 ∂P ∧
+      ∫ ω, (Core.portLin (spanReg T Sh N Z) e ω - F ω * S ω) ^ 2 ∂P
+        ≤ ∫ ω, (c₀ + c₁ * T ω - F ω * S ω) ^ 2 ∂P := by
+  constructor
+  · simpa using span_le_blend hT hSh hNS hZS hY he a b₁ b₂ c₀ c₁ 1
+  · simpa using span_le_blend hT hSh hNS hZS hY he a b₁ b₂ c₀ c₁ 0
 
 end FreqSev
 end Credibility

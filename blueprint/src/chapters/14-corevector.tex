@@ -1196,7 +1196,33 @@ severity) are such predictors, and so is the matrix blend.
   + \mathbb E[\hat\psi^2(\mathbb E[\varphi\mid n] - \hat\varphi)^2]$, and the second term can exceed the margin:
   zero-inflated Poisson counts ($\pi = 0.9$ known, gamma $\lambda$ with $\mathrm{CV} = 3$, $40$ policies,
   $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y = 10$) with the best affine frequency in the count and the number of claim-free
-  policies: ratio $1.016$ (study S118).
+  policies: ratio $1.016$ (study S118). The fix is Theorem~\ref{thm:FreqSev_span}: in that world the best
+  predictor in $\{1, T, \hat\psi, N\hat\psi, Z\hat\psi\}$ has ratio $0.927$, the best blend of split and totals
+  $0.997$ (study S119).
+\end{remark}
+
+\begin{theorem}[Credibility on a span containing both pricers]\label{thm:FreqSev_span}
+  \lean{Credibility.FreqSev.spanReg, Credibility.FreqSev.span_le_blend,
+        Credibility.FreqSev.span_le_split_and_totals}
+  \leanok
+  \uses{thm:Blup_span}
+  Let $e$ solve the normal equations of the raw second moments of $r = (1, T, \hat S, N\hat S, Z\hat S)$
+  and the pure premium $FS$. Then $e^Tr$ beats every blend
+  $\alpha(a + b_1N + b_2Z)\hat S + (1 - \alpha)(c_0 + c_1T)$; in particular the split price with any
+  frequency affine in $(N, Z)$ and every price affine in the totals. Only second moments are assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each blend is $d^Tr$ with $d = ((1-\alpha)c_0, (1-\alpha)c_1, \alpha a, \alpha b_1, \alpha b_2)$;
+  Theorem~\ref{thm:Blup_span}.
+\end{proof}
+
+\begin{remark}[Finding 72: the span]
+  With Bühlmann--Straub severity $(N + k)\hat\psi = k m_Y + T$, so $N\hat\psi$ is already in
+  $\{1, T, \hat\psi\}$ and the span is $\{1, T, \hat\psi, Z\hat\psi\}$ (its Gram matrix is singular, which the
+  theorem allows). In study S119 (zero-inflated Poisson, $486$ worlds) the span never lost to either pricer and
+  gained up to $11\%$ over the better of the two; the best $\alpha$-blend also never lost (at most $0.9996$), with
+  $\alpha$ from $0.15$ to $7$. The Bayes frequency stays far ahead in skewed worlds ($0.60$ against $0.93$).
 \end{remark}
 
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}

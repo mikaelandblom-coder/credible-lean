@@ -1467,6 +1467,24 @@ Wolf (2004), and the one-factor covariance of single-index portfolios.
   $d^TKd - 2d^T\ell + v$.
 \end{proof}
 
+\begin{theorem}[The best predictor in a span, from raw moments]\label{thm:Blup_span}
+  \lean{Credibility.Core.gram, Credibility.Core.crossMom, Credibility.Core.integral_sq_portLin_sub,
+        Credibility.Core.gram_isHermitian, Credibility.Core.gram_quad_nonneg,
+        Credibility.Core.integral_sq_portLin_sub_le_of_normal, Credibility.Core.gram_mulVec_inv}
+  \leanok
+  \uses{lem:Blup_pythagoras}
+  For square-integrable regressors $r_i$ (a constant among them gives an intercept) and target $Y$,
+  with the Gram matrix $G_{ij} = \mathbb E[r_ir_j]$ and $h_i = \mathbb E[r_iY]$,
+  $\mathbb E(d^Tr - Y)^2 = d^TGd - 2d^Th + \mathbb E Y^2$ for every $d$. Weights $e$ solving the normal
+  equations $Ge = h$ (e.g.\ $G^{-1}h$ when $G$ is invertible) give the best predictor in the span:
+  $\mathbb E(e^Tr - Y)^2 \le \mathbb E(d^Tr - Y)^2$ for every $d$. $G$ may be singular.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the square and integrate term by term. $G$ is symmetric and $d^TGd = \mathbb E(d^Tr)^2 \ge 0$;
+  Lemma~\ref{lem:Blup_pythagoras} with an empty design.
+\end{proof}
+
 \section*{Under symmetric noise: the plug-in predictor (distribution layer)}
 
 This section assumes symmetric noise; nothing else depends on it.

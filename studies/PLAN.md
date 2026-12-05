@@ -384,6 +384,8 @@ Finished items are in `studies/PLAN-done.md`.
   splits frequency and severity; a study over count laws (Poisson, negative binomial) for the ranking.
 - Finding 72 (2026-12-04): the ranking holds under Poisson–gamma and fails mildly for two-point priors / NB given φ;
   the study above should show the gap `E(φ̂ψ̂ − totals)²` and the equality surface `CV(ψ) = CV(φ)·σ/m_Y`.
+- Finding 72 fix (S119, 2026-12-05): where the app splits frequency and severity, offer the span pricer (regression of
+  the pure premium on 1, T, ψ̂, Zψ̂) as a fallback that never loses to split or totals.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 

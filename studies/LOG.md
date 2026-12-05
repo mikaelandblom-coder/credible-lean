@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S118, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S119, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S119 | `runs/freqsev-zm-span.js` | Fix for S118: the best linear predictor in {1, T, ψ̂, Nψ̂, Zψ̂} never loses to split or totals (486 ZIP worlds, max 0.9984; S118 counterexample 1.016 → 0.927) and gains up to 11% over the better of the two; the best α-blend of split and totals also never loses (max 0.9996, counterexample 0.997); Bayes still far ahead in skewed worlds (0.598) |
 | S118 | `runs/freqsev-zm-bound.js` | S117's open question settled: split with the best affine frequency in (N, Z) can lose to BS on the totals (ZIP, CV(λ) 3, CV(ψ) 4: 1.016; 26 of 486 worlds; 86 of 6400 in a wider sweep), also when fitted with weight E[ψ̂² \| N] (up to 1.004); none at CV(λ) ≤ 1; with N/(W − Z) as third statistic never (≤ 0.9973, within 1% of Bayes) |
 | S117 | `runs/freqsev-zm.js` | Exploration, zero-inflated Poisson (π known) with gamma λ: split pricing with two-statistic frequency credibility on (N, claim-free policies) never lost to BS on the totals (432 worlds, max 1.0000), with BS frequency on N alone once (1.0001); the two-statistic credibility is close to E[φ \| N, Z] at small rates (excess ≤ 1% for λ̄ ≤ 0.2) but up to 118% above it at λ̄ = 2, W = 20 (the Bayes premium uses the ratio N/(W − Z)) |
 | S116 | `runs/freqsev-conjugate.js` | Finding 72 beyond Poisson–gamma: split vs BS on totals in binomial–beta, NB–beta (size ∝ exposure) and Poisson–gamma never above 1 (630 worlds, exact sums); NB given φ with a non-conjugate gamma prior up to 1.0024 |
@@ -2029,3 +2030,18 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* no ≤ 1 theorem for affine frequency outside affine posterior means; the identity says the loss is at most
   `(m_Y² + τ_Y²)·(frequency MSE excess over Bayes)` minus the Bayes margin. Whether the ratio statistic's success has a
   reason (it is the claiming policies' MLE of λ) is open, exploration.
+- S119. *[numerical]* **Credibility on a span containing both pricers** (owner 2026-12-05; Finding 72, fix for S118).
+    `runs/freqsev-zm-span.js`, output `freqsev-zm-span.out.txt`; S117's model, S118's grid (486 worlds), exact sums.
+    Best linear predictor of φψ in span{1, T, ψ̂, Nψ̂, Zψ̂} from the raw Gram matrix (given N = n, ψ̂ = (k + T)/(n + k)
+    and all moments of (1, T, ψ̂) with ψ are closed-form). **The Gram matrix is singular:** BS severity has
+    (N + k)ψ̂ = k m_Y + T, so Nψ̂ = k + T − kψ̂ lies in the span already; it is solved on {1, T, ψ̂, Zψ̂}. Checks: split
+    and totals MSE reproduce S118 to 2e-12; normal equations of all five regressors hold to 1e-11. Max ratio to the
+    totals and worlds above 1: split (N, Z) 1.0160 (26); best α-blend α·split + (1 − α)·totals 0.9996 (0); span 0.9984 (0);
+    Bayes 0.9973 (0). Span ≤ min(split, blend, totals) in all 486 worlds (the projection, Lean
+    `FreqSev.span_le_split_and_totals`); its gain over the better of split and totals up to 11.05% (π 0.9, λ̄ 2, CV(λ) 3,
+    W 40), under 1% at CV(λ) 1 with W ≤ 5. Optimal α ranges 0.15–7 (not a convex weight in general). S118 counterexample
+    (π 0.9, λ̄ 1, CV(λ) 3, W 40, CV(ψ) 4, σ/m_Y 10): split 1.0160, blend 0.9972 (α 0.28), span 0.9269, Bayes 0.5975.
+    S118's weighted-fit world at λ̄ 0.2: split 0.9722, blend 0.9622, span 0.9504, Bayes 0.8735.
+  *General:* proved (`Core.integral_sq_portLin_sub_le_of_normal`): any predictor solving the normal equations of a span
+  beats everything in it, for every law with these second moments. The gap to Bayes in skewed worlds (0.93 vs 0.60)
+  is the nonlinearity in N/(W − Z) (S118), which no fixed span of this kind closes.

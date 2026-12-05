@@ -1523,3 +1523,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `N/(W − Z)` as a third statistic brings the split within 1% of Bayes and it never lost (6400 worlds), but its
    posterior mean is not affine in (N, Z, N/(W − Z)) either, so no guarantee. For practice: split with (N, Z) is safe
    at ordinary heterogeneity; with very skewed rates add the ratio statistic.
+   **Fix: credibility on a span containing both pricers (S119, 2026-12-05; Lean `FreqSev.span_le_split_and_totals`,
+   `span_le_blend`, general `Core.integral_sq_portLin_sub_le_of_normal`).** The best linear predictor of φψ in
+   `{1, T, ψ̂, Nψ̂, Zψ̂}` (normal equations of the raw second moments) beats the split price with every frequency affine in
+   `(N, Z)`, every price affine in the totals and every blend `α·split + (1 − α)·totals`: a projection, no conjugacy or
+   independence, only second moments. BS severity gives `(N + k)ψ̂ = k m_Y + T`, so `Nψ̂` is redundant and the span is
+   `{1, T, ψ̂, Zψ̂}` (singular Gram matrix; the theorem allows it). S119 (S118's 486 worlds): span never above 1 (max 0.9984),
+   up to 11% below the better of split and totals; the counterexample 1.016 → 0.927 (best blend 0.997, Bayes 0.598). For
+   practice: price on the span (one regression of the pure premium on four columns) when the frequency side needs two
+   statistics; it can't lose to either pricer. The remaining gap to Bayes needs a nonlinear statistic or a distribution.

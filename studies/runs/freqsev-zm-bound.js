@@ -58,6 +58,9 @@ function ratios(F, tY, sig) {
   return r;
 }
 
+module.exports = { fit, ratios, solve };
+if (require.main !== module) return;
+
 const pis = [0.6, 0.9], lams = [0.5, 1, 2], cvs = [1, 2, 3], Ws = [5, 20, 40], tauYs = [1, 2, 4], sigs = [1, 3, 10];
 const keys = ['bsN', 'bsNw', 'two', 'twoW', 'three', 'bayes'];
 console.log('Zero-inflated Poisson (π known), gamma λ: split/totals MSE ratio by frequency predictor, exact sums.');

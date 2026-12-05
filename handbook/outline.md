@@ -40,6 +40,10 @@ page target is dropped: it is a reference, not a read.
 - Finding 72, S118 (2026-12-04): `MSE(φ̂ψ̂) = MSE(E[φ | N,Z]ψ̂) + E[ψ̂²(E[φ | N,Z] − φ̂)²]`. Watch-out: with zero-inflated
   counts and very skewed rates (CV(λ) ≥ 2) the best affine frequency in (N, claim-free policies) can lose to the totals
   (1.016); adding N/(W − Z) did not lose. Lean `FreqSev.integral_sq_sub_eq_add_of_condMean`.
+- Finding 72 fix, S119 (2026-12-05): the best linear predictor of the pure premium in `{1, T, ψ̂, Zψ̂}` (normal equations
+  `Ge = h`, raw moments) beats split, totals and every blend of them; `Nψ̂ = k m_Y + T − kψ̂` is redundant. Watch-out: the
+  Gram matrix of `{1, T, ψ̂, Nψ̂, Zψ̂}` is singular. Lean `FreqSev.span_le_split_and_totals`,
+  `Core.integral_sq_portLin_sub_le_of_normal`. Appendix "Findings" line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

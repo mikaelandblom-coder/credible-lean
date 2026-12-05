@@ -114,5 +114,87 @@ theorem mse_blup (hK : K.PosDef) (hX : Function.Injective X.mulVec) :
 
 end Target
 
+/-! ### Raw second moments: the best predictor in a span
+
+Without a constraint (no fixed effects) and with raw second moments in place of covariances, the
+same quadratic form is the mean squared error of **any** linear combination `dᵀr` of regressors
+`rᵢ` (a constant among them gives an intercept): `E(dᵀr - Y)² = dᵀGd - 2dᵀh + E Y²` with the Gram
+matrix `Gᵢⱼ = E[rᵢrⱼ]` and `hᵢ = E[rᵢY]`. Weights solving the normal equations `Ge = h` give the
+best predictor in the span (`Core.predMse_eq_add_of_normal` with an empty design), so it beats
+every pricer the span contains. -/
+
+/-- The Gram matrix of raw second moments `E[rᵢrⱼ]`. -/
+noncomputable def gram (r : n → Ω → ℝ) (P : Measure Ω) : Matrix n n ℝ :=
+  fun i j => ∫ ω, r i ω * r j ω ∂P
+
+/-- The raw cross moments `E[rᵢY]`. -/
+noncomputable def crossMom (r : n → Ω → ℝ) (Y : Ω → ℝ) (P : Measure Ω) : n → ℝ :=
+  fun i => ∫ ω, r i ω * Y ω ∂P
+
+variable {P : Measure Ω} {r : n → Ω → ℝ} {Y : Ω → ℝ}
+
+/-- **The mean squared error of a linear combination from raw moments**:
+`E(dᵀr - Y)² = dᵀGd - 2dᵀh + E Y²`, for any square-integrable regressors and target. -/
+theorem integral_sq_portLin_sub (hr : ∀ i, MemLp (r i) 2 P) (hY : MemLp Y 2 P) (d : n → ℝ) :
+    ∫ ω, (portLin r d ω - Y ω) ^ 2 ∂P = predMse (gram r P) (crossMom r Y P) (∫ ω, Y ω ^ 2 ∂P) d := by
+  have irr : ∀ i j, Integrable (fun ω => r i ω * r j ω) P := fun i j => (hr i).integrable_mul (hr j)
+  have irY : ∀ i, Integrable (fun ω => r i ω * Y ω) P := fun i => (hr i).integrable_mul hY
+  have hsq : ∀ ω, (portLin r d ω - Y ω) ^ 2
+      = (∑ i, ∑ j, d i * d j * (r i ω * r j ω)) - 2 * ∑ i, d i * (r i ω * Y ω) + Y ω ^ 2 := by
+    intro ω
+    have h1 : (∑ i, d i * r i ω) ^ 2 = ∑ i, ∑ j, d i * d j * (r i ω * r j ω) := by
+      rw [sq, Finset.sum_mul_sum]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    have h2 : (∑ i, d i * r i ω) * Y ω = ∑ i, d i * (r i ω * Y ω) := by
+      rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring
+    simp only [portLin]; rw [sub_sq, h1, mul_assoc, h2]
+  simp only [hsq]
+  have i1 : Integrable (fun ω => ∑ i, ∑ j, d i * d j * (r i ω * r j ω)) P :=
+    integrable_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (irr i j).const_mul _
+  have i2 : Integrable (fun ω => 2 * ∑ i, d i * (r i ω * Y ω)) P :=
+    (integrable_finsetSum _ fun i _ => (irY i).const_mul _).const_mul 2
+  have hadd := integral_add (i1.sub i2) hY.integrable_sq
+  simp only [Pi.sub_apply] at hadd
+  rw [hadd, integral_sub i1 i2, integral_const_mul,
+    integral_finsetSum _ fun i _ => integrable_finsetSum _ fun j _ => (irr i j).const_mul _,
+    integral_finsetSum _ fun i _ => (irY i).const_mul _]
+  simp only [integral_finsetSum _ fun j _ => (irr _ j).const_mul _, integral_const_mul, predMse,
+    gram, crossMom, dotProduct, mulVec, Finset.mul_sum]
+  congr 2
+  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+
+omit [Fintype n] in
+/-- The Gram matrix is symmetric. -/
+lemma gram_isHermitian (r : n → Ω → ℝ) (P : Measure Ω) : (gram r P).IsHermitian := by
+  ext i j
+  simp only [conjTranspose_apply, star_trivial, gram]
+  exact integral_congr_ae (Filter.Eventually.of_forall fun ω => mul_comm _ _)
+
+/-- `dᵀGd = E(dᵀr)² ≥ 0`. -/
+lemma gram_quad_nonneg (hr : ∀ i, MemLp (r i) 2 P) (d : n → ℝ) :
+    0 ≤ d ⬝ᵥ (gram r P *ᵥ d) := by
+  have h := integral_sq_portLin_sub (Y := 0) hr (MemLp.zero) d
+  have h0 : crossMom r 0 P = 0 := funext fun i => by simp [crossMom]
+  simp only [h0, predMse, dotProduct_zero, Pi.zero_apply, sub_zero, mul_zero, ne_eq,
+    OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, integral_zero, add_zero] at h
+  rw [← h]
+  exact integral_nonneg fun ω => sq_nonneg _
+
+/-- **The best predictor in a span**: weights `e` solving the normal equations `Ge = h` beat every
+linear combination of the regressors, and the excess is `E((d - e)ᵀr)²`. -/
+theorem integral_sq_portLin_sub_le_of_normal (hr : ∀ i, MemLp (r i) 2 P) (hY : MemLp Y 2 P)
+    {e : n → ℝ} (he : gram r P *ᵥ e = crossMom r Y P) (d : n → ℝ) :
+    ∫ ω, (portLin r e ω - Y ω) ^ 2 ∂P ≤ ∫ ω, (portLin r d ω - Y ω) ^ 2 ∂P := by
+  rw [integral_sq_portLin_sub hr hY, integral_sq_portLin_sub hr hY,
+    predMse_eq_add_of_normal (gram_isHermitian r P) _ _ (0 : Matrix n (Fin 0) ℝ) (c := 0)
+      (by rw [he, sub_self, zero_mulVec]) (d := d) (Subsingleton.elim _ _)]
+  linarith [gram_quad_nonneg hr (d - e)]
+
+omit [Fintype q] in
+/-- With an invertible Gram matrix the normal equations are solved by `G⁻¹h`. -/
+lemma gram_mulVec_inv [DecidableEq n] (hG : IsUnit (gram r P).det) :
+    gram r P *ᵥ ((gram r P)⁻¹ *ᵥ crossMom r Y P) = crossMom r Y P := by
+  rw [mulVec_mulVec, mul_nonsing_inv _ hG, one_mulVec]
+
 end Core
 end Credibility

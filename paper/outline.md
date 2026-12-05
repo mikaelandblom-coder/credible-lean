@@ -137,6 +137,8 @@ may need a paragraph.)
   equality surface `CV(ψ) = CV(φ)·σ/m_Y`; non-conjugate counterexamples. Same section; concordance.
   Extended 2026-12-04: any conjugate one-statistic count family (Diaconis–Ylvisaker), so binomial and NB–beta too;
   concordance `FreqSev.split_le_affine_of_condExp_affine`. Zero-inflated counts (two statistics, S117): one sentence, `\study{117}`.
+  S118/S119 (2026-12-05): split can lose with two-statistic counts; the span `{1, T, ψ̂, Zψ̂}` never does (projection).
+  One sentence, `\study{118}`, `\study{119}`; concordance `FreqSev.span_le_split_and_totals`.
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
 - Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
   exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.
