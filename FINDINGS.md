@@ -1543,7 +1543,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `g ∈ {1, N, a(N), N a(N), Z a(N)}` (h: estimable from next period's counts, `E[N′ g(N, Z)]/W′`; a Robbins-type
    identity for these is in `studies/literature.md` §10ar). Proved in Lean: `E[Tψ̂ | N] = N μ₂` from the first two
    conditional moments of `T`; the rest of `M(N)` is the same algebra, not formalized.
-   **(N, Z) is sufficient for the whole zero-modified (a, b, 1) class (2026-12-05; derivation, not formalized).** A cohort of
+   **Under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption), (N, Z) is sufficient (2026-12-05; derivation, not formalized).** The span theorem itself is distribution-free; this only says why its statistics lose no information for that family. A cohort of
    `W` policies with iid counts from a zero-modified (a, b, 1) law: `P(0) = p₀ᴹ`, `P(k) = (1 − p₀ᴹ)p_k/(1 − p₀)` for
    `k ≥ 1`, with `p_k/p_{k−1} = a + b/k`. With the shape `b/a` fixed (NB and ETNB size `r = 1 + b/a`, binomial `m`) or
    `a = 0` (Poisson), `p_k ∝ c(k)θᵏ` on `k ≥ 1` (θ = a, resp. b), so the likelihood is

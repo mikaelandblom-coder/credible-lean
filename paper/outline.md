@@ -134,7 +134,7 @@ may need a paragraph.)
 - Finding 71: the pure premium's MSE needs only the severity's second moments given the counts (refines Finding 33);
   product vs BS on totals as a comparison of two formulas (sweep: product never lost). Frequency × severity section; concordance.
 - Finding 72 (2026-12-05): the span pricer needs only `(m_Y, τ_Y², σ²)`, moments of `(N, Z)` and `E[φ g(N, Z)]`;
-  `(N, Z)` sufficient for zero-modified (a, b, 1) counts of fixed shape, so the span loses no data, only nonlinearity.
+  under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption; the span theorem is distribution-free) `(N, Z)` is sufficient, so the span loses no data, only nonlinearity.
 - Finding 72: why split beats totals under Poisson–gamma (best pricer among `f(N) + g(N)T`; BS frequency = posterior mean);
   equality surface `CV(ψ) = CV(φ)·σ/m_Y`; non-conjugate counterexamples. Same section; concordance.
   Extended 2026-12-04: any conjugate one-statistic count family (Diaconis–Ylvisaker), so binomial and NB–beta too;

@@ -1239,7 +1239,7 @@ severity) are such predictors, and so is the matrix blend.
   and $k m_Y^2 + \sigma^2 = k(m_Y^2 + \tau_Y^2)$.
 \end{proof}
 
-\begin{remark}[Finding 72: closed form of the span and sufficiency]
+\begin{remark}[Finding 72: closed form of the span; sufficiency under (a, b, 1) counts]
   \uses{lem:FreqSev_bsSev}
   With $\mu_2 = m_Y^2 + \tau_Y^2$ and $a(N) = m_Y^2 + \tau_Y^2 N/(N + k)$, given the counts
   $\mathbb E[T\hat\psi\mid N] = \mathbb E[T\psi\mid N] = N\mu_2$ (Lemma~\ref{lem:FreqSev_bsSev}) and
@@ -1248,7 +1248,7 @@ severity) are such predictors, and so is the matrix blend.
   $M(N) = \begin{psmallmatrix} 1 & N m_Y & m_Y\\ N m_Y & N\sigma^2 + N^2\mu_2 & N\mu_2\\ m_Y & N\mu_2 & a(N)\end{psmallmatrix}$
   and $h = (m_Y\mathbb E\varphi,\ \mu_2\mathbb E[N\varphi],\ \mathbb E[a(N)\varphi],\ \mathbb E[Na(N)\varphi],\ \mathbb E[Za(N)\varphi])$:
   the rate enters only through moments $\mathbb E[\varphi\, g(N, Z)]$.
-  For a cohort with counts from a zero-modified $(a, b, 1)$ law of fixed shape (Poisson, or fixed size for binomial,
+  The closed form uses only second moments. \emph{Under a distributional assumption}, a cohort with counts from a zero-modified $(a, b, 1)$ law of fixed shape (Poisson, or fixed size for binomial,
   negative binomial, ETNB; logarithmic), the positive part is $c(k)\theta^k$ and the likelihood is
   $(p_0^M)^Z((1 - p_0^M)/B(\theta))^{W - Z}\theta^N\prod c(N_i)$: $(N, Z)$ is sufficient, so the span's statistics lose no
   information; what it misses is the nonlinearity of $\mathbb E[\varphi\mid N, Z]$.
