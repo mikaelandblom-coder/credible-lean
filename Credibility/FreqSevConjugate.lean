@@ -47,6 +47,8 @@ totals (S118). The best linear predictor in `{1, T, Ŝ, NŜ, ZŜ}` never does: i
 (`Core.integral_sq_portLin_sub_le_of_normal`), so it beats the split price, the totals price and
 every blend of the two, under second moments alone. With Bühlmann–Straub severity
 `(N + k)Ŝ = k m_Y + T`, so `NŜ` is redundant (singular Gram matrix, allowed).
+Its Gram matrix needs `E[TŜ | N] = N(m_Y² + τ_Y²)` (`condExp_mul_bsSev`): the severity predictor reproduces
+`E[Tψ | N]`, from the first two conditional moments of `T` alone.
 -/
 
 open MeasureTheory ProbabilityTheory Matrix
@@ -273,6 +275,48 @@ theorem split_le_affine_of_condExp_affine (hn : n ≤ mΩ) {F N S T a b : Ω →
     simp only [Pi.sub_apply]; ring
   exact integral_sq_mul_sub_mul_le_affine hn hFhm ha hb hS₁ hS₂ hF₁ (by rw [eT]; exact hF₂')
     hE hD g₁ g₂ g₃ g₄ j₁ j₂ j₃ j₄
+
+/-- **The Bühlmann–Straub severity reproduces `E[Tψ | N]`**: given the counts,
+`E[T·Ŝ | n] = N(m_Y² + τ_Y²)`, with `Ŝ = (k m_Y + T)/(N + k)`, `k = σ²/τ_Y²`. Only the first two
+conditional moments of the total claims enter: `E[T | n] = N m_Y`,
+`E[T² | n] = Nσ² + N²(m_Y² + τ_Y²)` (`N` claims, given ψ independent with mean ψ and expected process
+variance σ², ψ with mean `m_Y` and variance `τ_Y²`). It is the entry `E[T Ŝ]` of the span pricer's Gram
+matrix, equal to its cross moment `E[T ψ]` (Finding 72). -/
+theorem condExp_mul_bsSev (hn : n ≤ mΩ) {T N : Ω → ℝ} {m σ2 τ2 : ℝ} (hσ : 0 < σ2) (hτ : 0 < τ2)
+    (hN : StronglyMeasurable[n] N) (hN0 : ∀ ω, 0 ≤ N ω) (hT : MemLp T 2 P)
+    (h₁ : P[T | n] =ᵐ[P] fun ω => N ω * m)
+    (h₂ : P[fun ω => T ω ^ 2 | n] =ᵐ[P] fun ω => N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)) :
+    P[fun ω => T ω * ((σ2 / τ2 * m + T ω) / (N ω + σ2 / τ2)) | n]
+      =ᵐ[P] fun ω => N ω * (m ^ 2 + τ2) := by
+  set k := σ2 / τ2 with hk
+  have hk0 : 0 < k := div_pos hσ hτ
+  have hq : ∀ ω, 0 < N ω + k := fun ω => by linarith [hN0 ω]
+  -- the weight `1/(N + k)` is known to the counts and bounded by `1/k`
+  have hc : StronglyMeasurable[n] (fun ω => (N ω + k)⁻¹) :=
+    ((hN.measurable.add_const k).inv).stronglyMeasurable
+  have hcb : ∀ᵐ ω ∂P, ‖(N ω + k)⁻¹‖ ≤ k⁻¹ := ae_of_all _ fun ω => by
+    rw [Real.norm_eq_abs, abs_of_pos (inv_pos.2 (hq ω))]
+    exact inv_anti₀ hk0 (by linarith [hN0 ω])
+  have iT : Integrable T P := hT.integrable one_le_two
+  have iT2 : Integrable (fun ω => T ω ^ 2) P := hT.integrable_sq
+  have ig : Integrable (fun ω => k * m * T ω + T ω ^ 2) P := (iT.const_mul (k * m)).add iT2
+  have hfun : (fun ω => T ω * ((k * m + T ω) / (N ω + k)))
+      = (fun ω => (N ω + k)⁻¹) * fun ω => k * m * T ω + T ω ^ 2 := by
+    funext ω; simp only [Pi.mul_apply]; field_simp [(hq ω).ne']
+  rw [hfun]
+  have hg : P[fun ω => k * m * T ω + T ω ^ 2 | n]
+      =ᵐ[P] fun ω => k * m * (N ω * m) + (N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)) := by
+    refine (condExp_add (iT.const_mul (k * m)) iT2 n).trans ?_
+    have e1 : P[fun ω => k * m * T ω | n] =ᵐ[P] fun ω => k * m * (N ω * m) :=
+      (condExp_smul (k * m) T n).trans (by
+        filter_upwards [h₁] with ω hω; simp [hω])
+    filter_upwards [e1, h₂] with ω hω1 hω2
+    simp only [Pi.add_apply, hω1, hω2]
+  refine (condExp_stronglyMeasurable_mul_of_bound hn hc ig k⁻¹ hcb).trans ?_
+  filter_upwards [hg] with ω hω
+  simp only [Pi.mul_apply, hω]
+  have hσk : σ2 = k * τ2 := by rw [hk]; field_simp
+  rw [hσk]; field_simp [(hq ω).ne']; ring
 
 /-- The regressors of the pricing span `{1, T, Ŝ, NŜ, ZŜ}`: an intercept, the total claims, and
 the severity predictor times `1`, the count `N` and a second count statistic `Z` (e.g. the

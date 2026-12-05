@@ -2143,6 +2143,33 @@ also reprinted in Kahn (ed.), 89–105. Not found in an open record, left as the
 Straub (1970) and of Henderson (1963); the pages of Robbin (2013) and Parodi & Bonche (2010) (Variance).
 
 
+### 10ar. Robbins' identity and a zero-modified analogue (2026-12-05, for Finding 72's span pricer; SciSpace and web search, abstracts only)
+Question: the span pricer's cross moments are `h = E[r φψ]`, i.e. moments `E[φ g(N, Z)]` of the rate against
+functions of the counts. Can they be written as moments of observables alone (no prior), as Robbins does for Poisson?
+- **Robbins (1956)**, *An empirical Bayes approach to statistics*, Berkeley Symp.: `N | λ ~ Poisson(λ)` gives
+  `λ p(n | λ) = (n + 1) p(n + 1 | λ)`, so `E[λ g(N)] = E[N g(N − 1)]` for every prior, and the Bayes rule
+  `E[λ | N = n] = (n + 1) p(n + 1)/p(n)`. With exposure `W` and `φ = λ/W`: `E[φ g(N)] = E[N g(N − 1)]/W`.
+- **Hudson (1978)**, *A natural identity for exponential families…*, Ann. Stat. 6 (§5 above): the discrete version for
+  a power series family `p(n | θ) = c(n)θⁿ/B(θ)`: `E[θ g(N)] = E[(c(N − 1)/c(N)) g(N − 1)]` (term 0 at `N = 0`). Covers
+  binomial and negative binomial with known size (`θ = p/(1 − p)`, resp. `p`), logarithmic. The identity is for the
+  natural parameter θ; the mean `θB'(θ)/B(θ)` is linear in θ only for Poisson.
+- **Banerjee, Liu & Mukherjee (2019, arXiv)**, *A general framework for empirical Bayes estimation in discrete linear
+  exponential family*: the "generalized Robbins' formula" for that family, the shrinkage factor fitted by a convex
+  program (Stein discrepancy). Also Jana, Polyanskiy & Wu (2022–25), Shen & Wu (2026, Ann. Stat.): Robbins is
+  minimax but unstable at rare counts; NPMLE ("g-modeling") behaves better. **Used:** none of these is linear
+  credibility; they matter only for estimating `h` without a prior.
+- **(a, b, 1) analogue: nothing found** (searches on zero-inflated / zero-modified empirical Bayes found only
+  parametric EB, e.g. Raweesawat & Jampachaisri 2020 (ZIP odds ratios), Bertoli et al. 2019; and Boucher & Denuit's
+  ZIP credibility, §10aq). **Derived here (checked numerically, not proved):** a cohort of `W` policies, counts
+  zero-modified with positive part `c(k)θᵏ` (k ≥ 1), `Z` the claim-free policies, `N` the total. Given `Z = z < W`, `N`
+  is a power series family in θ with coefficients `c_{W−z}(s)`, the `(W − z)`-fold convolution of `c` on `{1, 2, …}`;
+  Hudson given `Z` gives `E[θ g(N, Z); Z < W] = E[(c_{W−Z}(N − 1)/c_{W−Z}(N)) g(N − 1, Z)]` (term 0 when
+  `N − 1 < W − Z`), for every prior on (zero mass, θ). ZIP: `c_m(s) = m! S(s, m)/s!` (Stirling numbers of the second
+  kind), ratio `N S(N − 1, W − Z)/S(N, W − Z)`; checked to 1e-10 (`W = 3`, three-point prior on (π, λ)). Limits:
+  it gives moments against θ (λ), not against the mean rate `φ = (1 − π)λ/W`, and nothing on the all-claim-free
+  cohorts (`Z = W`), whose λ is not identified. So `h` stays a prior moment; in practice it is estimated from a
+  later period, `E[φ g(N, Z)] = E[N′ g(N, Z)]/W′` (next year's counts), which needs no identity.
+
 ### 10ao. Connector test: SciSpace and alphaXiv (2026-12-04; abstracts and metadata only, nothing read in full)
 Five searches (3 SciSpace `search`, 2 alphaXiv `discover_papers`, plus one more of each) on: Bühlmann–Straub with
 dependence over risks or years; multivariate and hierarchical credibility; EBLUP, shrinkage and small areas.

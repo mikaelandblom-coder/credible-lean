@@ -1532,3 +1532,22 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    up to 11% below the better of split and totals; the counterexample 1.016 → 0.927 (best blend 0.997, Bayes 0.598). For
    practice: price on the span (one regression of the pure premium on four columns) when the frequency side needs two
    statistics; it can't lose to either pricer. The remaining gap to Bayes needs a nonlinear statistic or a distribution.
+   **Closed form of the span pricer (2026-12-05; Lean `FreqSev.condExp_mul_bsSev`).** Write `μ₂ = m_Y² + τ_Y²`,
+   `k = σ²/τ_Y²`, `z_Y(N) = N/(N + k)`, `a(N) = m_Y² + τ_Y² z_Y(N)`. Given the counts (severity independent of the
+   frequency side) every moment of `u = (1, T, ψ̂)` and `ψ` is closed form: `E[T | N] = N m_Y`, `E[T² | N] = Nσ² + N²μ₂`,
+   `E[ψ̂ | N] = m_Y`, and the BS normal equations `E[Tψ̂ | N] = E[Tψ | N] = Nμ₂`, `E[ψ̂² | N] = E[ψ̂ψ | N] = a(N)`. The
+   regressors are `r = L(N, Z)u` with rows `L = (1,0,0), (0,1,0), (0,0,1), (0,0,N), (0,0,Z)`, so
+   `G = E[L M(N) Lᵀ]`, `M(N) = [[1, N m_Y, m_Y], [N m_Y, Nσ² + N²μ₂, Nμ₂], [m_Y, Nμ₂, a(N)]]`, and
+   `h = E[r φψ] = (m_Y E φ, μ₂ E[Nφ], E[a(N)φ], E[N a(N)φ], E[Z a(N)φ])`, `E(φψ)² = μ₂ E φ²`. So the span pricer needs
+   the severity's three numbers `(m_Y, τ_Y², σ²)`, moments of `(N, Z)`, and the rate only through `E[φ g(N, Z)]` for
+   `g ∈ {1, N, a(N), N a(N), Z a(N)}` (h: estimable from next period's counts, `E[N′ g(N, Z)]/W′`; a Robbins-type
+   identity for these is in `studies/literature.md` §10ar). Proved in Lean: `E[Tψ̂ | N] = N μ₂` from the first two
+   conditional moments of `T`; the rest of `M(N)` is the same algebra, not formalized.
+   **(N, Z) is sufficient for the whole zero-modified (a, b, 1) class (2026-12-05; derivation, not formalized).** A cohort of
+   `W` policies with iid counts from a zero-modified (a, b, 1) law: `P(0) = p₀ᴹ`, `P(k) = (1 − p₀ᴹ)p_k/(1 − p₀)` for
+   `k ≥ 1`, with `p_k/p_{k−1} = a + b/k`. With the shape `b/a` fixed (NB and ETNB size `r = 1 + b/a`, binomial `m`) or
+   `a = 0` (Poisson), `p_k ∝ c(k)θᵏ` on `k ≥ 1` (θ = a, resp. b), so the likelihood is
+   `(p₀ᴹ)^Z · ((1 − p₀ᴹ)/B(θ))^(W − Z) · θ^N · Π c(N_i)`: by factorization `(N, Z)` is sufficient for `(p₀ᴹ, θ)`, so
+   `E[φ | all counts] = E[φ | N, Z]` for every prior, and the span's frequency statistics lose no information (zero-
+   inflated, zero-truncated, logarithmic, ETNB included). Not sufficient if the shape is uncertain (a third statistic,
+   e.g. `Σ log Γ(N_i + r)`). The span is linear in `(N, Z)`, so what remains is S118's nonlinearity, not lost data.

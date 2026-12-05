@@ -29,6 +29,9 @@ page target is dropped: it is a reference, not a read.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
+- Finding 72 (2026-12-05): closed form of the span pricer, `G = E[L M(N) Lᵀ]`, `h` via `E[φ g(N, Z)]`, and
+  `E[Tψ̂ | N] = N(m_Y² + τ_Y²)` (`\lean{Credibility.FreqSev.condExp_mul_bsSev}`); watch-out: (N, Z) sufficient for
+  zero-modified (a, b, 1) counts only with the shape fixed.
 
 The numbered list below is the drafting record (old numbering), kept for history.
 
