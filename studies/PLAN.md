@@ -380,12 +380,12 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- Finding 71 (2026-12-04): show product `φ̂ψ̂` against BS on totals with the exact MSE formula (known collectives) where the app
-  splits frequency and severity; a study over count laws (Poisson, negative binomial) for the ranking.
-- Finding 72 (2026-12-04): the ranking holds under Poisson–gamma and fails mildly for two-point priors / NB given φ;
-  the study above should show the gap `E(φ̂ψ̂ − totals)²` and the equality surface `CV(ψ) = CV(φ)·σ/m_Y`.
-- Finding 72 fix (S119, 2026-12-05): where the app splits frequency and severity, offer the span pricer (regression of
-  the pure premium on 1, T, ψ̂, Zψ̂) as a fallback that never loses to split or totals.
+- Finding 72 fix (S119, 2026-12-05), left over: the span pricer (regression of the pure premium on 1, T, ψ̂, Zψ̂). The
+  layers card has no claim-free count Z, so on its data the span is `{1, T, ψ̂}` (Nψ̂ is redundant); fitting it needs a
+  design choice (cross-fit regression on other years' rates, or the closed form of Finding 72 with `E[φ g(N)]` from next
+  period's counts) and a world with a second frequency statistic where it matters (zero-inflated). Opus for the design.
+- Finding 71–72, left over: the exact known-collective MSE of `φ̂ψ̂` and the equality surface `CV(ψ) = CV(φ)·σ/m_Y` need
+  a world with constant per-claim σ² (the layers world has σⱼ² ∝ Bⱼ²); a small card with the closed form, not a fit.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 

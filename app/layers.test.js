@@ -98,6 +98,17 @@ test('Fits: equal to the floor\'s form; own and pool are the ends; the fitted ma
   assert.ok(s.split.mse < s.unsplit.mse, 'heavy tail: split beats unsplit (S93 on LGPIF, MAE)');
 });
 
+test('Frequency × severity (Findings 71–72): factors in range, and the product beats BS on the totals under Poisson–gamma counts', () => {
+  const w = L.makeWorld({}), { data } = L.draw(w, E.rng(3)), f = L.fit(data);
+  f.freqSev.zF.forEach((z) => assert.ok(z >= 0 && z <= 1));
+  f.freqSev.zY.forEach((z) => assert.ok(z >= 0 && z <= 1));
+  f.freqSev.rates.forEach((x, j) => assert.ok(Math.abs(x - f.freqSev.phi[j] * f.freqSev.psi[j]) < 1e-12));
+  // Poisson counts with a gamma frequency level (shock 'none') are conjugate: the ranking is a theorem for the known-moment
+  // pricers; the fitted ones keep it by a margin of several standard errors (S119 world: 127 against 136 % of the joint blend).
+  const wn = L.makeWorld({ shock: 'none' }), s = L.simulate(wn, 300, 7); // same draws for both fits, so a paired comparison
+  assert.ok(s.freqSev.mse < 0.95 * s.unsplit.mse, `${s.freqSev.mse} vs ${s.unsplit.mse}`);
+});
+
 test('Every Lean name the card links is a proved declaration', () => {
   for (const k in L.LEAN) assert.ok(provedSet().has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
 });

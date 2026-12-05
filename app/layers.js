@@ -238,12 +238,41 @@
   const zBS = (lam, s, w) => (lam > 0 ? lam / (lam + s / w) : 0);
 
   /**
+   * Frequency × severity (Findings 71–72). Frequency: BS on Nⱼₜ/wⱼₜ, volumes wⱼₜ. Severity: BS on the cell's mean claim
+   * Ȳⱼₜ = Lⱼₜ/Nⱼₜ with the claim counts as volumes (cells without claims carry no weight), per-claim noise σ̂² from
+   * Σ Nⱼₜ(Ȳⱼₜ − Ȳⱼ)² over Σⱼ(cells with claims − 1) degrees of freedom, between-cohort variance from the claim-weighted
+   * spread of the cohort means (the same moment estimator as mbs, truncated at 0). A cohort without claims gets the
+   * collective severity. Returns the rates φ̂ⱼψ̂ⱼ and the two factors.
+   */
+  function freqSevFit(data) {
+    const v = data.w;
+    const MN = mbs(data.N.map((r, j) => r.map((N, t) => [sum(N) / v[j][t]])), v);
+    const zF = MN.wt.map((x) => zBS(MN.LamRaw[0][0], MN.S[0][0], x));
+    const phi = MN.mean.map((m, j) => MN.mu[0] + zF[j] * (m[0] - MN.mu[0]));
+    const n = data.N.map((r) => r.map(sum)), l = data.L.map((r) => r.map(sum));
+    const nj = n.map(sum), Nall = sum(nj), m = Nall > 0 ? sum(l.map(sum)) / Nall : 0;
+    const Yj = nj.map((x, j) => (x > 0 ? sum(l[j]) / x : m));
+    let ss = 0, cells = 0;
+    n.forEach((r, j) => r.forEach((x, t) => { if (x > 0) { ss += x * (l[j][t] / x - Yj[j]) ** 2; cells++; } }));
+    const K = nj.filter((x) => x > 0).length, df = cells - K;
+    const s2 = df > 0 ? ss / df : 0;
+    const Bm = sum(nj.map((x, j) => x / Nall * (Yj[j] - m) ** 2));
+    const c = K > 1 ? (K - 1) / K / sum(nj.map((x) => x / Nall * (1 - x / Nall))) : 0;
+    const tau2 = K > 1 ? Math.max(c * (Bm * K / (K - 1) - s2 * K / Nall), 0) : 0;
+    const zY = nj.map((x) => (tau2 > 0 && x > 0 ? tau2 / (tau2 + s2 / x) : 0));
+    const psi = Yj.map((y, j) => m + zY[j] * (y - m));
+    return { rates: phi.map((f, j) => f * psi[j]), phi, psi, zF, zY, tauY2: tau2, sigma2: s2 };
+  }
+
+  /**
    * The fits of the total pure premium from the data alone:
    *   pool (z = 0), own (z = 1);
    *   unsplit — one z on the total (BS on the totals);
    *   split — one z per layer (BS on each layer, the primary/excess plan);
    *   matrix — the joint blend Z = Λ̂(Λ̂ + Ŝ/wⱼ)⁻¹ on the layer vector (Λ̂ projected to PSD);
-   *   bandSplit — one z per size band (BS on each band's pure premium).
+   *   bandSplit — one z per size band (BS on each band's pure premium);
+   *   freqSev — the product φ̂ψ̂ (Findings 71–72): BS on the claim count per unit of volume times BS on the claim
+   *             size, whose volumes are the claim counts (freqSevFit).
    * Also the band-count check: within-cohort covariance of the band claim counts per unit of volume,
    * dispersion Ŝ_bb/f̂_b and correlations (Finding 54: band noise is uncorrelated iff the band counts are).
    */
@@ -272,7 +301,8 @@
     const df = J * (T - 1), se = 1 / Math.sqrt(df);
     const counts = { f: MC.mu, S: MC.S, disp: MC.mu.map((f, k) => MC.S[k][k] / f), pairs, se,
       uncorrelated: pairs.every((q) => !(Math.abs(q.r) > 2 * se)) };
-    return { rates: { pool: own.map(() => pool), own, unsplit, split, matrix, bandSplit },
+    const fs = freqSevFit(data);
+    return { rates: { pool: own.map(() => pool), own, unsplit, split, matrix, bandSplit, freqSev: fs.rates }, freqSev: fs,
       layers: ML, bands: MB, counts, z: { unsplit: zU, split: zS, matrix: Z, bandSplit: zB } };
   }
 
@@ -281,6 +311,7 @@
     { id: 'split', name: 'One z per layer (split)' },
     { id: 'matrix', name: 'Joint blend of the layers (matrix Z)' },
     { id: 'bandSplit', name: 'One z per size band (band split)' },
+    { id: 'freqSev', name: 'Frequency × severity (product)' },
     { id: 'pool', name: 'Collective only (z = 0)' },
     { id: 'own', name: 'Own experience only (z = 1)' },
   ];

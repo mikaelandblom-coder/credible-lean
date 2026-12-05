@@ -785,3 +785,6 @@ what was built, studied and proved. Order as they stood in the plan.
   (`Holdout.levelShareOf`), and the cap `(1 − 1/κ̂)·M/(M + N)` with Finding 19's `κ̂`. Default world with ρ = 0.5:
   plug-in share 6.1% against the true 7.1%; 12.4% with 3 years, 5.6% with 12 (`holdout.test.js`). The other
   yearly worlds (crossed, layers, lines) have no `levelShare` adapter yet.
+- Finding 71–72 (2026-12-05): the product φ̂ψ̂ (BS on the claim rate × BS on the mean claim, claim counts as volumes) is a fit
+  of the layers card (`Layers.freqSevFit`, row "Frequency × severity"); beats the single z on the totals in the
+  Poisson–gamma world (127 against 136 % of the joint blend, S119-style ranking), no floor column. Test in `layers.test.js`.

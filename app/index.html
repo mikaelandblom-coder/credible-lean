@@ -499,7 +499,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
         <option value="3,8">3 and 8</option></select></div>
     </div>
     <details class="more"><summary>More on this world</summary>
-      <p>Each cohort has a frequency level and a severity level; each claim is heavy-tailed (Lomax), cut at two bounds into three layers or sorted into three size bands. The fits see volumes and, per year and band, claim counts and losses. They price the total with one z, one z per layer (primary/excess), the joint blend of the layer vector, or one z per size band. Paper: “Several quantities per cohort”.</p>
+      <p>Each cohort has a frequency level and a severity level; each claim is heavy-tailed (Lomax), cut at two bounds into three layers or sorted into three size bands. The fits see volumes and, per year and band, claim counts and losses. They price the total with one z, one z per layer (primary/excess), the joint blend of the layer vector, or one z per size band, or as frequency × severity: one z on the claim rate times one z on the mean claim, whose volumes are the claim counts. With Poisson counts and a gamma frequency level the product never loses to the single z on the totals (Finding 72); a heavy “few bad risks” mix of frequencies can reverse it by a few percent, and no floor is shown for it. Paper: “Several quantities per cohort”.</p>
     </details>
   </section>
 
@@ -1837,7 +1837,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   });
   let lWorld = null, lExact = null, lFloor = null, lData = null, lJob = 0;
   $('l-csv').addEventListener('click', () => { if (lData) download(`credibility-layers-seed${ls.seed}.csv`, LY.toCSV(lData)); });
-  const L_NAMES = { unsplit: 'One z on the total (unsplit)', split: 'One z per layer (split)', matrix: 'Joint blend of the layers (matrix Z)', bandSplit: 'One z per size band (band split)', bandMatrix: 'Joint blend of the bands', pool: 'Collective only (z = 0)', own: 'Own experience only (z = 1)' };
+  const L_NAMES = { unsplit: 'One z on the total (unsplit)', split: 'One z per layer (split)', matrix: 'Joint blend of the layers (matrix Z)', bandSplit: 'One z per size band (band split)', bandMatrix: 'Joint blend of the bands', freqSev: 'Frequency × severity (product)', pool: 'Collective only (z = 0)', own: 'Own experience only (z = 1)' };
   const BANDS = () => { const c = lWorld.params.cuts; return [`< ${c[0]}`, `${c[0]}–${c[1]}`, `≥ ${c[1]}`]; };
 
   function lRenderDraw() {
@@ -1910,7 +1910,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       floorBars($('l-chart'), ids.map((id) => ({ label: L_NAMES[id], v: 100 * mean(acc[id].map((x) => x.mse)) / fm, e: 100 * se(acc[id]) / fm, kind: id === 'matrix' ? 'fit' : id === 'split' ? 'ref' : 'other' }))
         .concat([{ label: 'Floor: joint blend, true moments', v: 100, kind: 'floor' }]));
       $('l-many').innerHTML = `<table><thead><tr><th>Fit (data only)</th><th>Error</th><th>± SE</th><th>Floor (true moments)</th></tr></thead><tbody>` +
-        ids.map((id) => `<tr${id === 'matrix' ? ' style="font-weight:600"' : ''}><td>${L_NAMES[id]}</td><td>${(100 * mean(acc[id].map((x) => x.mse)) / fm).toFixed(0)}</td><td>${(100 * se(acc[id]) / fm).toFixed(0)}</td><td>${(100 * lFloor[id].mean / fm).toFixed(0)}</td></tr>`).join('') +
+        ids.map((id) => `<tr${id === 'matrix' ? ' style="font-weight:600"' : ''}><td>${L_NAMES[id]}</td><td>${(100 * mean(acc[id].map((x) => x.mse)) / fm).toFixed(0)}</td><td>${(100 * se(acc[id]) / fm).toFixed(0)}</td><td>${lFloor[id] ? (100 * lFloor[id].mean / fm).toFixed(0) : '–'}</td></tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Mean over the draws of the band-count check: correlations ${cr.map((x) => x.toFixed(3)).join(' / ')} (pairs 1–2, 1–3, 2–3), dispersions ${dp.map((x) => x.toFixed(2)).join(' / ')}. On the Wisconsin property fund: split beat unsplit on mean absolute error, the joint blend was no better than split (Λ̂ ≈ 0 above the first layer), and the band counts were overdispersed 2–3× yet uncorrelated: the "one per band" shock.</p>`;
     };
     setTimeout(step, 0);
