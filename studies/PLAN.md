@@ -386,6 +386,12 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
+- *Parked (owner, 2026-12-05; exploration, no study yet).* Nil claims (reported with 0 incurred) in the frequency × severity
+  product (`freqSevFit`, Findings 71–72). Setup 1: count them in N, zeros in the severity mean (point mass at 0 raises the
+  per-claim variance σ², so lowers severity credibility). Setup 2: drop them from N and the severity. Both are consistent;
+  mixing them (nils in N, severity over positive claims only) biases the premium. Question: does 1 or 2 give the lower
+  MSE when the nil share varies by cohort (reporting practice), or is the nil share a second frequency statistic (as Z
+  in the zero-inflated case)? The app currently follows whatever N the data hold (setup 1 if nils are in N).
 - *Parked (owner, 2026-12-05: extra zeros add little to accuracy, and claim-free counts are often not in the data).* The
   span pricer of Finding 72's fix (S119; regression of the pure premium on 1, T, ψ̂, Zψ̂) and a per-policy world with
   zero-inflated counts. Evidence: S118 losses of split with (N, Z) only at CV(λ) 3, π 0.9 (none at CV(λ) ≤ 1); the span's
