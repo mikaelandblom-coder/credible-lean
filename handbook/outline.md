@@ -37,6 +37,7 @@ page target is dropped: it is a reference, not a read.
   *under* zero-modified (a, b, 1) counts of fixed shape (distributional; the span theorem is not).
   Sufficiency now proved (2026-12-05): link `\lean{Credibility.FreqSev.postMean_eq_postMeanNZ}` (and the factorization
   `prod_zmPmf_eq`); watch-out: not sufficient if the shape (NB size) is uncertain (`postMean_ne_of_uncertain_shape`).
+  Possible entry: split with the Bayes frequency of (N, Z) beats the totals under zero-modified counts (`\lean{Credibility.FreqSev.split_le_affine_of_zeroModified}`).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 

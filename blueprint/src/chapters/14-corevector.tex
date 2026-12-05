@@ -1261,43 +1261,73 @@ severity) are such predictors, and so is the matrix blend.
 \end{remark}
 
 \begin{theorem}[$(N, Z)$ is sufficient under zero-modified counts of fixed shape]\label{thm:FreqSev_sufficiency}
-  \lean{Credibility.FreqSev.zmPmf_eq, Credibility.FreqSev.prod_zmPmf_eq,
+  \lean{Credibility.FreqSev.zmPmf, Credibility.FreqSev.postMean, Credibility.FreqSev.postMeanNZ,
+        Credibility.FreqSev.zmPmf_eq, Credibility.FreqSev.prod_zmPmf_eq,
         Credibility.FreqSev.shapeFactor_ne_zero, Credibility.FreqSev.postMean_eq_postMeanNZ,
-        Credibility.FreqSev.postMean_eq_of_stats_eq}
+        Credibility.FreqSev.postMean_eq_of_stats_eq, Credibility.FreqSev.zmPmf_powerSeries,
+        Credibility.FreqSev.zmPmf_poisson, Credibility.FreqSev.zmPmf_negBinomial,
+        Credibility.FreqSev.zmPmf_binomial, Credibility.FreqSev.postMean_ne_of_uncertain_shape}
   \leanok
   \emph{Distribution layer.} Let $W$ policies have iid counts with $P(0) = p_0^M$ and
   $P(k) = (1 - p_0^M)c(k)\theta^k/B(\theta)$ for $k \ge 1$, $c(k) \ne 0$, and let $N = \sum_i N_i$,
   $Z = \#\{i : N_i = 0\}$. The likelihood is $(p_0^M)^Z((1 - p_0^M)/B(\theta))^{W - Z}\theta^N\prod_{N_i \ne 0} c(N_i)$.
   For a prior with finitely many weighted points $(p_0^M, \theta)$ and any $\varphi$, the posterior mean of $\varphi$
   given all counts is a function of $(N, Z)$; two count vectors with equal $(N, Z)$ have equal posterior means.
+  Instances: the unmodified law is $p_0^M = 1/(1 + B(\theta))$: Poisson ($c(k) = 1/k!$, $B = e^\lambda - 1$), negative
+  binomial of size $r$ ($c(k) = \binom{k + r - 1}{k}$, $1 + B = (1 - \theta)^{-r}$), binomial of size $m$
+  ($c(k) = \binom mk$, $\theta = p/(1 - p)$). With the shape uncertain, $(N, Z)$ is not sufficient: negative binomial
+  with $\theta = 1/2$ and $r \in \{1, 2\}$ equally likely, the counts $(1, 3)$ and $(2, 2)$ share $N = 4$, $Z = 0$ but
+  give posterior means of $r$ of $5/3$ and $22/13$.
 \end{theorem}
 \begin{proof}
   \leanok
   Factor each count's probability as $(p_0^M\text{ or }(1 - p_0^M)/B(\theta))\cdot\theta^{N_i}\cdot(1\text{ or }c(N_i))$;
-  the last product is free of the parameters and cancels from the posterior mean.
+  the last product is free of the parameters and cancels from the posterior mean. Instances by field algebra, the
+  counterexample by direct computation.
 \end{proof}
 
-\begin{lemma}[Instances, and the limit of sufficiency]\label{lem:FreqSev_sufficiencyInstances}
-  \lean{Credibility.FreqSev.zmPmf_powerSeries, Credibility.FreqSev.zmPmf_poisson,
-        Credibility.FreqSev.zmPmf_negBinomial, Credibility.FreqSev.zmPmf_binomial,
-        Credibility.FreqSev.postMean_ne_of_uncertain_shape}
+\begin{theorem}[The posterior mean is the conditional expectation given the counts]\label{thm:FreqSev_bayesFreq}
+  \lean{Credibility.FreqSev.countsSigma, Credibility.FreqSev.countsSigma_le,
+        Credibility.FreqSev.measurableSet_countsSigma, Credibility.FreqSev.stronglyMeasurable_countsSigma,
+        Credibility.FreqSev.eq_of_countsSigma, Credibility.FreqSev.setIntegral_comp_of_fintype,
+        Credibility.FreqSev.condExp_eq_postMean}
   \leanok
-  The unmodified law is $p_0^M = 1/(1 + B(\theta))$: Poisson ($c(k) = 1/k!$, $B = e^\lambda - 1$), negative binomial of
-  size $r$ ($c(k) = \binom{k + r - 1}{k}$, $1 + B = (1 - \theta)^{-r}$), binomial of size $m$ ($c(k) = \binom mk$,
-  $\theta = p/(1 - p)$). With the shape uncertain, $(N, Z)$ is not sufficient: negative binomial with $\theta = 1/2$ and
-  $r \in \{1, 2\}$ equally likely, the counts $(1, 3)$ and $(2, 2)$ share $N = 4$, $Z = 0$ but give posterior means
-  of $r$ of $5/3$ and $22/13$.
-\end{lemma}
+  \uses{thm:FreqSev_sufficiency}
+  Let a parameter $q$ take finitely many values and the count vector $X$ have joint law
+  $P(X = x, q = a) = w(a)\prod_i P_a(x_i)$, $P_a$ the zero-modified law of Theorem~\ref{thm:FreqSev_sufficiency}.
+  Then $\mathbb E[\varphi(q)\mid X]$ is the posterior mean at $X$, almost surely.
+\end{theorem}
 \begin{proof}
   \leanok
-  Field algebra, and a direct computation for the counterexample.
+  A function known to $X$ is constant on each event $\{X = x\}$; integrate over it: the constant times $P(X = x)$
+  is $\sum_a\varphi(a)P(X = x, q = a)$. The events with $P(X = x) = 0$ are countably many null sets.
+\end{proof}
+
+\begin{theorem}[Bayes frequency of $(N, Z)$: split pricing beats the totals, without conjugacy]\label{thm:FreqSev_bayesSplit}
+  \lean{Credibility.FreqSev.split_le_affine_of_zeroModified}
+  \leanok
+  \uses{thm:FreqSev_sufficiency}
+  \emph{Distribution layer.} Under zero-modified counts of fixed shape with a finite prior, let the frequency be the
+  posterior mean of the claim rate as a function of $(N, Z)$. If, given the counts, the rate is uncorrelated with the
+  severity side and the severity predictor $a + bT$ satisfies its normal equations, the split price beats every
+  price $c_0 + c_1T$ affine in the totals.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:FreqSev_bayesFreq, thm:FreqSev_splitBeatsTotals, thm:FreqSev_conjugate}
+  Theorem~\ref{thm:FreqSev_bayesFreq} and Theorem~\ref{thm:FreqSev_sufficiency} give
+  $\mathbb E[\varphi\mid n] = \hat\varphi(N, Z)$; the frequency conditions follow as in
+  Theorem~\ref{thm:FreqSev_conjugate}, then Theorem~\ref{thm:FreqSev_splitBeatsTotals}.
 \end{proof}
 
 \begin{remark}[Finding 72: sufficiency]
-  \uses{thm:FreqSev_sufficiency, lem:FreqSev_sufficiencyInstances}
+  \uses{thm:FreqSev_sufficiency, thm:FreqSev_bayesSplit}
   The span theorem does not use sufficiency; it explains why the span's count statistics suit zero-modified counts of
   fixed shape, and why an uncertain shape (a third statistic such as $\sum_i\log\Gamma(N_i + r)$) breaks it.
   Numerically the span does not pay on fitted data (S120, S121), so this motivates the span; it is not a new pricer.
+  Theorem~\ref{thm:FreqSev_bayesSplit} removes the conjugacy of Theorem~\ref{thm:FreqSev_conjugate} for this family:
+  with the \emph{Bayes} frequency of $(N, Z)$ the product never loses to the totals; the counterexamples above
+  (S118) use the best \emph{affine} frequency.
 \end{remark}
 
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}
