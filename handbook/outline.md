@@ -29,21 +29,6 @@ page target is dropped: it is a reference, not a read.
 - Finding 71 (2026-12-04): MSE of the pure premium `φ̂ψ̂`, severity volumes = counts:
   `E[φ̂² M_Y(N)] + 2E[φ̂(φ̂ − φ)c_Y(N)] + E[ψ²] M_F`; known collectives `τ_Y² E[(1 − z_Y(N))(φ² − (φ̂ − φ)²)] + E[ψ²]τ_F²(1 − z_F)`.
   Lean `FreqSev.mse_purePremium`, `integral_sq_mul_sub_mul_of_c_eq_neg`. Watch-out: never lost to BS on totals in a sweep, not proved.
-- Finding 72 (2026-12-04): under Poisson–gamma frequency `φ̂ψ̂` beats every pricer affine in the totals:
-  `MSE(totals) = MSE(φ̂ψ̂) + E(φ̂ψ̂ − totals)²`; equal iff `CV(ψ) = CV(φ)·σ/m_Y`. Watch-out: non-conjugate prior
-  (two-point) or NB counts given φ can reverse it (1.027, 1.003). Lean `FreqSev.integral_sq_mul_sub_mul_le_affine`.
-  Updates Finding 71's watch-out. Appendix "Findings" line.
-- Finding 72 extended (2026-12-04): the same for any conjugate one-statistic count family (binomial–beta, NB–beta with
-  size ∝ exposure, COM-Poisson with ν known): posterior mean affine ⇒ it is BS frequency and split beats totals.
-  Lean `FreqSev.split_le_affine_of_condExp_affine`, `integral_sq_sub_le_affine_of_condExp`. Watch-out: the 1.003
-  counterexample is NB counts with a *non-conjugate* gamma prior.
-- Finding 72, S118 (2026-12-04): `MSE(φ̂ψ̂) = MSE(E[φ | N,Z]ψ̂) + E[ψ̂²(E[φ | N,Z] − φ̂)²]`. Watch-out: with zero-inflated
-  counts and very skewed rates (CV(λ) ≥ 2) the best affine frequency in (N, claim-free policies) can lose to the totals
-  (1.016); adding N/(W − Z) did not lose. Lean `FreqSev.integral_sq_sub_eq_add_of_condMean`.
-- Finding 72 fix, S119 (2026-12-05): the best linear predictor of the pure premium in `{1, T, ψ̂, Zψ̂}` (normal equations
-  `Ge = h`, raw moments) beats split, totals and every blend of them; `Nψ̂ = k m_Y + T − kψ̂` is redundant. Watch-out: the
-  Gram matrix of `{1, T, ψ̂, Nψ̂, Zψ̂}` is singular. Lean `FreqSev.span_le_split_and_totals`,
-  `Core.integral_sq_portLin_sub_le_of_normal`. Appendix "Findings" line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

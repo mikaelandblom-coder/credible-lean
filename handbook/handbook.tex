@@ -1988,6 +1988,57 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   Ignoring a positive level correlation underprices (Finding 33).
 \end{caveat}
 
+\begin{result}[Split pricing beats the totals]\label{res:splitTotals}
+  $N$ claims, $T$ their total, $\hat\psi$ the Bühlmann--Straub severity given $N$, $\hat\varphi$ a frequency
+  predictor known from the counts, rate and severity uncorrelated given the counts. For any price
+  $c_0 + c_1T$ affine in the totals (Bühlmann--Straub on $T/w$ included),
+  \[
+    \mathrm{MSE}(c_0 + c_1T) = \mathrm{MSE}(\hat\varphi\hat\psi) + \mathbb E\bigl(\hat\varphi\hat\psi - c_0 - c_1T\bigr)^2
+  \]
+  when $\hat\varphi = \mathbb E[\varphi \mid N]$, so the product never loses. That holds when this
+  posterior mean is affine in $N$, i.e.\ with a conjugate prior: Poisson--gamma $(\alpha + N)/(\beta + W)$,
+  binomial--beta, negative binomial (size $\propto$ exposure)--beta, COM-Poisson with $\nu$ known.
+  Poisson--gamma: equal to the totals price iff $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
+  \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
+  \lean{Credibility.FreqSev.integral_sq_sub_le_affine_of_condExp}
+  \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}
+\end{result}
+\use With roughly gamma-shaped heterogeneity, price frequency and severity separately and multiply.
+\begin{caveat}
+  Not for a non-conjugate prior: Poisson counts with a two-point prior (5\% of cohorts at $5.4\times$ the rate) give totals
+  $3\%$ better, negative binomial counts with a gamma prior $0.3\%$ (Finding 72). Conjugacy itself is not formalized.
+\end{caveat}
+
+\begin{result}[The price of a frequency that misses]\label{res:splitMiss}
+  For any frequency $\hat\varphi$ known from the counts $N$ and the claim-free policies $Z$,
+  \[
+    \mathrm{MSE}(\hat\varphi\hat\psi) = \mathrm{MSE}\bigl(\mathbb E[\varphi \mid N, Z]\,\hat\psi\bigr)
+      + \mathbb E\bigl[\hat\psi^2\,(\mathbb E[\varphi \mid N, Z] - \hat\varphi)^2\bigr],
+  \]
+  the first term at most the totals', the second the frequency's miss weighted by $\hat\psi^2$.
+  \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}
+\end{result}
+\use A frequency fitted on two statistics can still be checked against the totals through the second term.
+\begin{caveat}
+  Zero-inflated counts with very skewed rates ($\mathrm{CV}(\lambda) \ge 2$): the best affine frequency in
+  $(N, Z)$ lost to the totals by $1.6\%$ (study S118); adding $N/(W - Z)$ did not lose in the sweep, with no guarantee.
+\end{caveat}
+
+\begin{result}[Credibility on a span of both pricers]\label{res:priceSpan}
+  Regress the pure premium on $r = (1, T, \hat\psi, Z\hat\psi)$ with the raw second moments:
+  $e$ solves $\mathbb E[rr^{\mathsf T}]\,e = \mathbb E[r\,\varphi\psi]$. Then $e^{\mathsf T}r$ has MSE at most that of the split
+  price with any frequency affine in $(N, Z)$, of every price affine in the totals and of every blend of the two,
+  for every distribution with finite second moments.
+  \lean{Credibility.FreqSev.span_le_split_and_totals}
+  \lean{Credibility.FreqSev.span_le_blend}
+  \lean{Credibility.Core.integral_sq_portLin_sub_le_of_normal}
+\end{result}
+\use One regression of the pure premium on four columns when frequency needs two statistics; it cannot lose to either pricer.
+\begin{caveat}
+  $N\hat\psi = k\,m_Y + T - k\hat\psi$ is redundant, so the Gram matrix of $\{1, T, \hat\psi, N\hat\psi, Z\hat\psi\}$ is
+  singular (use any solution). Study S119: up to $11\%$ below the better pricer, still far from Bayes ($0.93$ against $0.60$).
+\end{caveat}
+
 \begin{result}[The spread of vector estimates]\label{res:vecSpread}
   Cohort estimates $\hat\beta_j \in \mathbb{R}^P$ (e.g.\ level and slope of a trend line) with
   a common mean and $\cov(\hat\beta_j, \hat\beta_i) = \delta_{ij}\Lambda + N_{ji}$, any noise
@@ -2278,6 +2329,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerCut.gislerMse_lt_iff}
   \item[{67. Correlation that rates can ignore, totals cannot.}] With pairwise correlation $r$, $\Var(\sum) = \sum\Var\,(1 + r(n_{\mathrm{eff}} - 1))$. Crop counties (S113): next year's dollar error on a county and its neighbours has 3.0--3.1 times the squared error independence predicts (4.8 with the state's year), while the BLUP's point prediction of the total gains nothing significant.
   \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq}
+  \item[{72. Split frequency $\times$ severity beats the totals under conjugate counts; the span cannot lose.}] With a frequency posterior mean affine in $N$ (Poisson--gamma, binomial--beta, \dots), $\mathrm{MSE}(c_0 + c_1T) = \mathrm{MSE}(\hat\varphi\hat\psi) + \mathbb E(\hat\varphi\hat\psi - c_0 - c_1T)^2$ (Result~\ref{res:splitTotals}); a non-conjugate prior can reverse it (1.027), and so can the best affine frequency in $(N, Z)$ with zero-inflated counts and $\mathrm{CV}(\lambda) \ge 2$ (1.016, Result~\ref{res:splitMiss}). The best linear predictor in $\{1, T, \hat\psi, Z\hat\psi\}$ beats split, totals and every blend (0.927 in that world; Result~\ref{res:priceSpan}).
+  \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
+  \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}
+  \lean{Credibility.FreqSev.span_le_split_and_totals}
 \end{description}
 
 \end{document}
