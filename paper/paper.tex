@@ -560,7 +560,7 @@ shrinkage.
     Section~\ref{sec:weights}.
 \end{itemize}
 
-\see{\hbsec{sec:setting}{1}, \hb{res:gls}{3}, \hb{res:z}{5}, \hb{res:posdef}{7}, \hb{res:damped}{33}, \hb{res:unequal}{47} ·
+\see{\hbsec{sec:setting}{1}, \hb{res:gls}{3}, \hb{res:z}{5}, \hb{res:posdef}{7}, \hb{res:damped}{33}, \hb{res:unequal}{50} ·
 \app{Regions: How it's computed} ·
 \finding{1}, \finding{2} ·
 thesis §2.3--2.5.}
@@ -1491,8 +1491,8 @@ for each data situation. ``S'' numbers are study findings
   Skewed claims & a pooled noise variance, or balance & \finding{35} \\
   Several correlated quantities & the matrix best predictor, not the matrix blend & \finding{22} \\
   Monthly data, persistent demand & the predictor on a constrained factor table, $\phi$ from a long index & Section~\ref{sec:factor} \\
-  Crossed groupings (row $\times$ column) & REML on the cell means, started from the inverse-variance pools of pair estimators clipped at $0$ & \study{70}, \study{71}, \hb{res:crossed_pool}{59} \\
-  Groups sharing a level & $\phi\tau^2$ by one GLS pass on the pairs; groups or none on held-out years & \study{69}, \hb{res:groups_pool}{53} \\
+  Crossed groupings (row $\times$ column) & REML on the cell means, started from the inverse-variance pools of pair estimators clipped at $0$ & \study{70}, \study{71}, \hb{res:crossed_pool}{62} \\
+  Groups sharing a level & $\phi\tau^2$ by one GLS pass on the pairs; groups or none on held-out years & \study{69}, \hb{res:groups_pool}{56} \\
   Any richer fit & only if its gain exceeds its price & \hb{res:bsPrice}{43} \\
   \bottomrule
 \end{tabular}
@@ -1507,7 +1507,7 @@ worlds it was better in 48 and worse in 9, by at most 3 points of the floor
 app's crossed default, not yet proved (Section~\ref{sec:open};
 Figure~\ref{fig:crossed}). For groups
 that share a level the fit is one GLS pass on the pair table
-(\hb{res:groups_pool}{53}); its weights move the blend little, and whether to
+(\hb{res:groups_pool}{56}); its weights move the blend little, and whether to
 fit groups at all is decided on held-out years (Section~\ref{sec:groups}).
 
 \begin{figure}[t]
@@ -1639,7 +1639,7 @@ sets like it (\study{26}).
     labelled there by how far it can be trusted if the world changes.
 \end{itemize}
 
-\see{\hb{res:damped}{33}, \hb{res:estimation}{30}, \hb{res:bs_tau}{32}, \hb{res:integral_quad}{20}, \hb{res:plugIn}{37}, \hb{res:randomWeights}{35}, \hb{res:unequal}{47} ·
+\see{\hb{res:damped}{33}, \hb{res:estimation}{30}, \hb{res:bs_tau}{32}, \hb{res:integral_quad}{20}, \hb{res:plugIn}{37}, \hb{res:randomWeights}{35}, \hb{res:unequal}{50} ·
 \app{Regions: Fits}, \app{Regions: How it's computed} ·
 \finding{7}, \finding{35} ·
 Appendix~\ref{app:studies} ·
@@ -1762,7 +1762,7 @@ not (\study{59}--\study{62}).
     study (Reluga et al.\ 2026).
 \end{itemize}
 
-\see{\hb{res:mse}{18}, \hb{res:forecast}{19}, \hb{res:integral_quad}{20}, \hb{res:exists}{21}, \hb{res:unequal}{47}, \hb{res:givenLevel}{22}, \hb{res:blup}{24} ·
+\see{\hb{res:mse}{18}, \hb{res:forecast}{19}, \hb{res:integral_quad}{20}, \hb{res:exists}{21}, \hb{res:unequal}{50}, \hb{res:givenLevel}{22}, \hb{res:blup}{24} ·
 \app{Regions: Accuracy} (fit against the floor) ·
 \finding{1}, \finding{11},
 \finding{12} ·
@@ -1940,7 +1940,7 @@ still inverse-variance weights, now over $T_j$ only.
 
 The covariance of two cohort estimates is
 still a noise part plus $\tau^2$ on the diagonal, and the noise part is
-summed over the shared periods only (\hb{res:unequal}{47}). Two cohorts that
+summed over the shared periods only (\hb{res:unequal}{50}). Two cohorts that
 never share a period have no noise covariance at all. The GLS weights and
 the credibility factor only see $K$, so Sections~\ref{sec:weights}
 and~\ref{sec:z} apply word for word: this is the recipe of
@@ -1977,7 +1977,7 @@ periods. In the thesis each of the two means removes one period's worth of
 information, hence the $-2$. Here a cohort's mean removes only the part of
 its volume that lies in the overlap. So the count is the number of shared
 periods minus the two cohorts' volume shares in the overlap
-(\hb{res:unequal_est}{48}). With identical periods both shares are one, and
+(\hb{res:unequal_est}{51}). With identical periods both shares are one, and
 the thesis count returns; on the diagonal it is Bühlmann--Straub with the
 cohort's own length.
 
@@ -2023,7 +2023,7 @@ is observed in, because the thesis argument works cohort by cohort
     lengths'', marked ``soon'').
 \end{itemize}
 
-\see{\hb{res:unequal}{47}, \hb{res:unequal_est}{48} ·
+\see{\hb{res:unequal}{50}, \hb{res:unequal_est}{51} ·
 \app{Regions: World} (soon) ·
 \finding{8}, \finding{9}, \finding{10},
 \finding{12} ·
@@ -2060,7 +2060,7 @@ shared part of the level is common to every cohort, to the portfolio
 estimate and to the target alike, and cancels in every blend's error. The
 best factor is the thesis one with $\tau^2$ replaced by the non-shared part
 $(1-\phi)\tau^2$, and the thesis estimators estimate exactly that part
-(\hb{res:phi}{49}). So the thesis procedure is right as it stands. The
+(\hb{res:phi}{52}). So the thesis procedure is right as it stands. The
 other side of the coin: like the overall mean $\mu$, a level shared by all
 is invisible to the data, and $\phi$ cannot be estimated from one
 portfolio. In Lean this is a fact about $K$: adding the same amount to
@@ -2073,7 +2073,7 @@ With several groups the
 shared part no longer cancels. The best factor has one more term: the
 shared part $\phi\tau^2$ is discounted by $1 - B_g$, where $B_g$ is the
 total weight the portfolio estimate puts on cohort $j$'s whole group
-(\hb{res:groups}{50}). The intuition: the portfolio estimate already
+(\hb{res:groups}{53}). The intuition: the portfolio estimate already
 contains the group's shared level to the extent $B_g$, so a cohort in a
 heavy group needs less of its own data to get it, and one in a small group
 more. With one group $B_g = 1$, and the term vanishes. The assumptions are
@@ -2086,7 +2086,7 @@ lengths too.
 
 If the noise is also uncorrelated across groups,
 $K$ is block diagonal by group, and the GLS weights split in two
-(\hb{res:twostage}{51}): GLS within each group, which is the thesis with the
+(\hb{res:twostage}{54}): GLS within each group, which is the thesis with the
 non-shared $(1-\phi)\tau^2$; then inverse-variance weights across the group
 estimates, each group's variance including the shared $\phi\tau^2$. The
 shared level flattens the group weights: no group can dominate the
@@ -2099,7 +2099,7 @@ The thesis $\hat\tau^2$ compares cohort
 means with the portfolio mean. With several groups it measures something
 between the non-shared part and the full $\tau^2$: $\tau^2$ minus
 $\phi\tau^2$ times the volume-weighted share of same-group pairs
-(\hb{res:est_groups}{52}; \finding{13}). So with one group it is exactly
+(\hb{res:est_groups}{55}; \finding{13}). So with one group it is exactly
 what the blend needs (above); with singleton groups it is $\tau^2$, also
 right; in between it fits neither the within-group nor the across-group
 part of $K$. Pairs separate them. The squared difference of two cohort
@@ -2116,13 +2116,13 @@ group effects are random effects with variance $\phi\tau^2$, and the rest of the
 the non-shared part. Henderson's mixed-model equations, which packages such as \texttt{lme4} and
 \texttt{PROC MIXED} solve, give the collective mean as the GLS portfolio mean of $K_G$, and each
 group's effect as its best linear unbiased predictor
-(\hb{res:groupEffect}{54}).
+(\hb{res:groupEffect}{57}).
 That predictor is best in true mean squared error for any distribution with these moments, and
 its error is known, so ``how far is this group from the portfolio'' can be reported with an error
-bar (\hb{res:groupEffect}{54}). The
+bar (\hb{res:groupEffect}{57}). The
 same algebra (Henderson 1963) inverts $K_G$ through a matrix of size the number of groups
-(\hb{res:groupEffect}{54}). The general lemmas are ported from Stat-Lean
-(\hb{res:groupEffect}{54}, \hb{res:blup}{24}).
+(\hb{res:groupEffect}{57}). The general lemmas are ported from Stat-Lean
+(\hb{res:groupEffect}{57}, \hb{res:blup}{24}).
 
 \paragraph{Towards hierarchical credibility.}
 
@@ -2143,13 +2143,13 @@ sports cars share ``sports car'', Swedish sports and family cars share
 ``Sweden''. Then a cell's level is a row effect plus a column effect plus its
 own, and the level covariance has one term per grouping: $\alpha^2$ for the
 same row, $\beta^2$ for the same column, $\gamma^2$ for the cell itself
-(\hb{res:crossed}{55}). For any set of cells, $K$ is positive definite as soon
+(\hb{res:crossed}{58}). For any set of cells, $K$ is positive definite as soon
 as the noise is, or as soon as cells have an effect of their own. It is the
 covariance of a mixed model with crossed random effects, so Henderson's
 equations give the row and column effects as their best predictors; and with
 no column effect it is the group model above, with the rows as groups. In a
 balanced table with equal, uncorrelated noise the best predictor splits into
-three credibility factors, one per layer (\hb{res:crossed_balanced}{56}):
+three credibility factors, one per layer (\hb{res:crossed_balanced}{59}):
 \[
   \tilde\mu_{at} = \bar X + z_r(\bar X_{a\cdot} - \bar X) + z_c(\bar X_{\cdot t} - \bar X)
     + z_i(X_{at} - \bar X_{a\cdot} - \bar X_{\cdot t} + \bar X),
@@ -2163,7 +2163,7 @@ one common factor, and summed over the table it loses, per layer, the layer's
 dimension times $(\lambda_k + \sigma^2)(z - z_k)^2$: nothing only when the
 three layers agree, that is in the thesis model. Its best single factor uses the
 average of the layer variances, weighted by their dimensions
-(\hb{res:crossed_balanced}{56}). Noise correlated equally across all cells, as in
+(\hb{res:crossed_balanced}{59}). Noise correlated equally across all cells, as in
 the thesis's simulation study, changes nothing but the noise variance: the
 common part cancels in every contrast, and each factor uses $\sigma^2(1 - \rho)$. In a two-by-two example worked by hand (not in Lean)
 the best blend reaches a total error of $5.94$ and
@@ -2171,7 +2171,7 @@ the full predictor $5.13$, while getting the single factor exactly right
 instead of approximately only moves $6.04$ to $5.94$. The full predictor also
 rates a cell with no data of its own, from its row and column: in a two-by-two
 table, same row plus same column minus the opposite cell, each shrunk
-(\hb{res:crossed_missing}{57}); in the example its error is $3.58$, against
+(\hb{res:crossed_missing}{60}); in the example its error is $3.58$, against
 $4.81$ for the collective mean, which is all a blend can offer. The actuarial
 precedent is crossed-classification credibility (Dannenburg, Kaas and
 Goovaerts 1996); here it comes with correlated noise and any set of cells.
@@ -2180,7 +2180,7 @@ difference of two cells' estimates, minus its estimated noise, sees the cell
 effects always, the row effects only across rows and the column effects only
 across columns. So pools of the pairs in the same row, in the same column and
 in neither give unbiased estimates of all three, for any weights summing to one
-in each class and any noise correlations (\hb{res:crossed_est}{58}). The
+in each class and any noise correlations (\hb{res:crossed_est}{61}). The
 analysis-of-variance estimators of crossed-classification credibility are such
 pools, with weights proportional to the product of the volumes: a weighted sum of
 squares about a mean is a weighted average of squared pair differences. Their noise
@@ -2189,11 +2189,11 @@ estimators also remove the noise the two cells share in a period. So with noise
 correlated across cells, the thesis's case, the classical estimators are biased
 down by the shared part (\finding{42}). With uncorrelated noise they are
 Dannenburg's two-way equations exactly, within rows, within columns and about the
-grand mean (\hb{res:crossed_est}{58}). As
+grand mean (\hb{res:crossed_est}{61}). As
 everywhere in this paper, these are statements about any random variables
 with the model's moments; they exist exactly when the noise correlations are
 consistent, as in the thesis, and the predictor is then best in true mean
-squared error (\hb{res:crossed}{55}).
+squared error (\hb{res:crossed}{58}).
 
 \watch
 \begin{itemize}
@@ -2210,17 +2210,17 @@ squared error (\hb{res:crossed}{55}).
     across-group pair identify $\phi\tau^2$ in principle; in practice you
     want many of each. The best combination is generalized least squares on
     the pairs' covariance table, and one pass with that table estimated from a
-    first, volume-weighted pass is as good as knowing it (\hb{res:groups_pool}{53}).
+    first, volume-weighted pass is as good as knowing it (\hb{res:groups_pool}{56}).
     With two to four groups $\phi\tau^2$ stays noisy whatever the weights, so
     whether to use groups at all matters more: the app decides it on held-out
-    years (\hb{res:heldout}{63}). That score is unbiased in every world, but one
+    years (\hb{res:heldout}{66}). That score is unbiased in every world, but one
     portfolio's score is noisy: in simulation it picked groups in 38--54\% of
     draws whatever the shared share. It still had the least regret against the
     better fixed rule (at most 4 points of the floor, against 7 for always and 10
     for never), because with eight regions little is at stake either way (\study{77}).
 \end{itemize}
 
-\see{\hbsec{sec:groups}{9}, \hb{res:phi}{49}, \hb{res:groups}{50}, \hb{res:twostage}{51}, \hb{res:est_groups}{52}, \hb{res:groups_pool}{53} ·
+\see{\hbsec{sec:groups}{9}, \hb{res:phi}{52}, \hb{res:groups}{53}, \hb{res:twostage}{54}, \hb{res:est_groups}{55}, \hb{res:groups_pool}{56} ·
 \app{Regions: World} ``Group levels'', fit ``BLUP groups'' (\study{69}, \study{77}) ·
 \finding{13} ·
 \file{notes/crossed-2x2.md} ·
@@ -2257,7 +2257,7 @@ portfolio estimate too.
 
 Compare two rules for a pair: keep
 them separate, with their own credibility rates, or merge them into one
-level. Two numbers decide (\hb{res:merge}{60}): how far apart the true
+level. Two numbers decide (\hb{res:merge}{63}): how far apart the true
 levels typically are, $d$, the expected squared gap; and how precisely the
 data measure that gap, $V$, the variance of the difference of the two
 estimates. For a pair on its own, merge exactly when the reciprocal of $d$
@@ -2306,7 +2306,7 @@ with a true level and an unbiased, uncorrelated estimate, into at most $k$
 cohorts, and charge each unit its cohort's pooled estimate. Measured by the
 exposure-weighted mean squared error, the loss is \emph{exactly} the
 weighted $k$-means cost of the levels plus the number of cohorts
-(\hb{res:pool_intervals}{61}, \finding{14}): the noise part contributes one
+(\hb{res:pool_intervals}{64}, \finding{14}): the noise part contributes one
 unit per cohort whoever its members are. On a line the best $k$-means
 clusters are intervals, so the best cohorts are intervals of the sorted
 levels: a unit whose level lies between two members of a cohort belongs to
@@ -2320,7 +2320,7 @@ Predict each unit by
 its cohort's credibility blend towards a known overall level. If all units
 are equally noisy, a cohort's loss depends on it only through its size and
 the sum of its levels, and a swap argument shows the best cohorts are again
-intervals (\hb{res:blend_intervals}{62}).
+intervals (\hb{res:blend_intervals}{65}).
 
 \paragraph{But not in general.}
 
@@ -2344,7 +2344,7 @@ small-area models. Give the groups their own means but one common $\tau^2$. Then
 $z_j$ is fixed, and the loss given the levels is a constant plus a weighted $k$-means cost with
 weights $u_j(1 - z_j)^2$: the noisy cohorts, which lean most on the group mean, count most. So the
 best groups are intervals of the sorted levels again, for any noise levels
-(\hb{res:blend_intervals}{62}, \finding{41}). With a $\tau^2$ per group they are not. A group can
+(\hb{res:blend_intervals}{65}, \finding{41}). With a $\tau^2$ per group they are not. A group can
 then stop shrinking, which caps its cost at the noise of its members however spread they are,
 and its best use is to collect the outliers of \emph{both} tails: seven cohorts of equal volume at
 $-5$, $-0.2$, $-0.1$, $0$, $0.1$, $0.2$, $5$ split best into $\{-5, 5\}$ and the middle five. That is
@@ -2361,7 +2361,7 @@ of fitting them (Section~\ref{sec:estimation}).
     that look close by chance get merged. Under normal noise its size is exact:
     the rule becomes hard thresholding of the observed gap, and where always and
     never merging tie it is worse than both, whatever the threshold
-    (\finding{43}). Choose on a held-out year instead (\hb{res:heldout}{63}).
+    (\finding{43}). Choose on a held-out year instead (\hb{res:heldout}{66}).
   \item \emph{The levels are unknown.} The interval results sort the true
     levels; in practice you sort their estimates, which is a plug-in. It is not a harmless one:
     sorting puts the noise into the groups, and two groups cut from the sorted estimates, with the cut
@@ -2376,7 +2376,7 @@ of fitting them (Section~\ref{sec:estimation}).
   \item \emph{The app has no step for choosing cohorts yet.}
 \end{itemize}
 
-\see{\hb{res:merge}{60}, \hb{res:pool_intervals}{61}, \hb{res:blend_intervals}{62} ·
+\see{\hb{res:merge}{63}, \hb{res:pool_intervals}{64}, \hb{res:blend_intervals}{65} ·
 \finding{6}, \finding{14}, \finding{41} ·
 \file{notes/merging-cohorts.md},
 \file{notes/kmeans-bridge.md}, \file{notes/group-variances.md} ·
@@ -2398,7 +2398,7 @@ design is a season. With known covariances, annual totals never beat the
 monthly cells, and a season
 that is not there has an exact price. Whole years do not make an estimated season
 drop out: with seasonal volume a one-mean predictor leans on the busy months and
-is biased by the season it ignores (\hb{res:season}{66}, \finding{24}). A known
+is biased by the season it ignores (\hb{res:season}{69}, \finding{24}). A known
 seasonal index is a change of units, with cells weighted by expected claims
 rather than exposure.
 
@@ -2414,20 +2414,20 @@ leaving it out biases the Bühlmann--Straub estimators upward and overstates the
 credibility. Here $C$ is any positive semidefinite matrix, the levels may be
 correlated, volumes and histories are arbitrary. It is a new $K$, positive definite for
 any cell weights, so the core applies, and the correlation between cohorts now
-rises with volume (\hb{res:shock}{64}). Its parameters have unbiased estimators
-(\hb{res:shock_est}{65}), with one limit that is the point of the model: a
+rises with volume (\hb{res:shock}{67}). Its parameters have unbiased estimators
+(\hb{res:shock_est}{68}), with one limit that is the point of the model: a
 squared residual mixes shock and process noise, and only volume that changes
 over time tells them apart. At a constant volume no estimator of $s_j^2$ is
-unbiased (\hb{res:shock_est}{65}); with three periods
+unbiased (\hb{res:shock_est}{68}); with three periods
 or more any variation in volume is enough
-(\hb{res:shock_est}{65}). The moment layer holds as before
-(\hb{res:shock_est}{65}).
+(\hb{res:shock_est}{68}). The moment layer holds as before
+(\hb{res:shock_est}{68}).
 
 \paragraph{The factor model.} One covariance table covers the alternatives: the
 factor's covariance over all months, past and future, times the loadings, on top
 of the shock and process noise. No factor is the shock model; AR(1), a break at
 known dates and per-cohort dynamics are other choices. Its $K$ is positive definite
-for any observed cells, so the predictor applies (\hb{res:factor}{67}). One surprise
+for any observed cells, so the predictor applies (\hb{res:factor}{70}). One surprise
 (\finding{25}): even with positive autocorrelation the best weights can be negative,
 because another cohort's change between two months tracks the factor, which persists.
 
@@ -2435,7 +2435,7 @@ because another cohort's change between two months tracks the factor, which pers
 see only the factor, whatever the means and seasons, so they separate it from the
 shock; at lag 0 only the sum is seen, which the predictor does not need to split.
 Given the factor's shape, Henderson's method III and MINQUE are unbiased for the rest.
-The traps are systematic (\hb{res:factor_est}{68}): constant volume confounds shock and
+The traps are systematic (\hb{res:factor_est}{71}): constant volume confounds shock and
 process noise, independent months confound factor and shock, cohort-specific means
 hide the level variance (\finding{27}), a cohort season leaves only repeated calendar
 months to learn from (\finding{28}), and with two years each cohort's volume must vary
@@ -2444,7 +2444,7 @@ on data with a persistent factor absorbs only part of it (\finding{26}). Unbiase
 tables are almost never valid; projecting them onto the valid tables in the fit's own
 metric brings them closer to the truth in every draw, and gives a positive definite
 $\hat K$ when every process-noise estimate is positive, not with nonnegative ones alone
-(\hb{res:valid_tables}{69}, \finding{30}, \finding{34}).
+(\hb{res:valid_tables}{72}, \finding{30}, \finding{34}).
 
 \paragraph{Choosing between fits on data.} The theory says what each model implies,
 not which one holds. The app compares fits the way data allow: a rolling origin that
@@ -2459,7 +2459,7 @@ error of any linear predictor, is a weighted sum over cohorts and months. The
 factor adds exactly one term to its variance: weight each month by how much
 of that month's factor the statistic picks up (the loadings times its
 weights in that month, summed over cohorts), and take the factor's variance
-of that month profile (\hb{res:factor_extra}{70}). The term is never
+of that month profile (\hb{res:factor_extra}{73}). The term is never
 negative, so a fit that leaves the factor out understates the error of
 whatever it reports.
 
@@ -2469,7 +2469,7 @@ its loading. With equal loadings and the same month weights for every
 cohort, the two cancel month by month: the factor hits every card alike in a
 month, every card weights that month alike, and the difference subtracts it
 out. The relativity then has the variance it has without the factor,
-whatever the factor's dynamics (\hb{res:relativity_factor}{71}). Exposure
+whatever the factor's dynamics (\hb{res:relativity_factor}{74}). Exposure
 weights have this property when the cards' volumes are proportional over
 the window.
 
@@ -2484,7 +2484,7 @@ the window.
     factor in the fit.
 \end{itemize}
 
-\see{\hb{res:shock}{64}, \hb{res:shock_est}{65}, \hb{res:blup}{24}, \hb{res:season}{66}, \hb{res:factor}{67}, \hb{res:factor_est}{68}, \hb{res:valid_tables}{69}, \hb{res:factor_extra}{70}, \hb{res:relativity_factor}{71} ·
+\see{\hb{res:shock}{67}, \hb{res:shock_est}{68}, \hb{res:blup}{24}, \hb{res:season}{69}, \hb{res:factor}{70}, \hb{res:factor_est}{71}, \hb{res:valid_tables}{72}, \hb{res:factor_extra}{73}, \hb{res:relativity_factor}{74} ·
 \finding{23}--\finding{31}, \finding{34} ·
 \file{notes/card-data.md} Steps~1--5, 7b,
 \file{notes/time-trends.md}.}
@@ -2504,7 +2504,7 @@ a cohort's frequency and severity do. The portfolio estimate is the
 matrix version of GLS, and the blend is $\hmu + Z_j(\hmu_j - \hmu)$ with a
 matrix $Z_j$ that lets the frequency gap inform the severity estimate. The
 best $Z_j$ is the same formula as the scalar one, with matrices for numbers
-(\hb{res:vector}{73}):
+(\hb{res:vector}{76}):
 \[
   Z_j = \bigl(L_{jj} - (LW)_j\bigr)\bigl(K_{jj} - S\bigr)^{-1},
 \]
@@ -2529,15 +2529,15 @@ predictor when the collective line is known; here it is estimated (the
 matrix GLS line), and the matrix blend is kept as the simpler form. Any forecast from the line, its level
 next year or three years out, is a fixed combination of level and slope, so
 the joint best predictor gives the best unbiased forecast at every horizon,
-with its error from the same matrix (\hb{res:vecForecast}{74}).
+with its error from the same matrix (\hb{res:vecForecast}{77}).
 
 Fitting it needs the spread $\Lambda$ of the true lines. The spread of the
 fitted lines, corrected for the noise covariance within and between cohorts,
 is unbiased for it under any distribution, given any unbiased estimate of
-that noise covariance (\hb{res:vecSpread}{86}); the thesis's correction of
+that noise covariance (\hb{res:vecSpread}{90}); the thesis's correction of
 $\hat\tau^2$ is its one-dimensional case, and leaving out the part shared
 between cohorts biases $\hat\Lambda$ down (\study{67}). The noise covariance comes
-from the lines' residuals (\hb{res:lineResid}{87}), as in seemingly unrelated
+from the lines' residuals (\hb{res:lineResid}{91}), as in seemingly unrelated
 regressions: dividing by $T - p$ is right only when the cohorts' exposures
 have the same shape over the years; otherwise each pair has its own divisor,
 and the plain one biases $\hat\rho$ towards zero.
@@ -2545,7 +2545,7 @@ and the plain one biases $\hat\rho$ towards zero.
 \paragraph{A known common trend.} When every cohort shares one known trend,
 there is no line to fit: restate every year to the target year and blend.
 Restating multiplies $K$ by a constant, so the weights and $z$ do not move, and
-relativities are free of the trend (\hb{res:trend}{72}). But only for the true
+relativities are free of the trend (\hb{res:trend}{75}). But only for the true
 trend: an estimated one leaves a factor that varies by year, reweights old
 against recent data within each cohort, and so moves relativities
 (\finding{21}).
@@ -2571,7 +2571,7 @@ predictor, not to each other.
 table (Section~\ref{sec:factor}): frequency weighted by cards, severity by
 claim counts, each with its own loadings, factor and noise, and let the two
 covary in any way. Without any covariance between them, the joint best
-predictor is the two separate ones (\hb{res:freqsev_joint}{75}). The
+predictor is the two separate ones (\hb{res:freqsev_joint}{78}). The
 converse fails (\finding{32}): when both components have the same cohort
 structure, a Kronecker product of one cohort table and one component table,
 joint is still separate, however strongly the components correlate. This is
@@ -2586,7 +2586,7 @@ predictions, and a product of unbiased predictions is biased. The bias needs
 no delta method: it is exactly the covariance of the two predictions minus
 the covariance of the two levels, for every distribution, since the mean of
 a product is the product of the means plus the covariance
-(\hb{res:prodBias}{82}, \finding{33}). Separate predictions of uncorrelated
+(\hb{res:prodBias}{85}, \finding{33}). Separate predictions of uncorrelated
 components give no bias. With a level correlation, separate predictions
 miss it, and a positive one makes the product underprice. The bias is
 exact; the error of the product needs third and fourth moments, which
@@ -2603,7 +2603,7 @@ blends of the total compete: \emph{unsplit}, one factor on the total;
 primary/excess plans (Robbin 2013); and the matrix blend, in which each
 layer also reads the others. The first two are particular matrices $Z$, so
 the matrix blend is never worse, for the total and for any premium that
-weights the layers (\hb{res:layers}{76}). Between split and unsplit there
+weights the layers (\hb{res:layers}{79}). Between split and unsplit there
 is no order (\finding{52}). Split loses when the layers' levels move
 together and their noises are comparable, since the total then pools two
 noises on one signal; unsplit loses when a noisy top layer drags the
@@ -2618,7 +2618,7 @@ noises always covary: layers should not be blended apart. Disjoint bands
 can be. With one claim count $N$, independent of the sizes, the noise
 covariance of two bands with band functions $g$, $h$ of the claim size is
 $(\operatorname{Var}N - E N)\,Eg\,Eh$: zero exactly when the count is
-equidispersed (\finding{53}, \hb{res:bandCov}{80}). Real counts are
+equidispersed (\finding{53}, \hb{res:bandCov}{83}). Real counts are
 overdispersed, but that is not what matters. If each band has its own
 claim stream, the covariance is $\operatorname{cov}(N_a, N_b)\,Eg\,Eh$
 (\finding{54}): overdispersion within a band, many small claims in one
@@ -2635,7 +2635,7 @@ without bias from the portfolio's own data, for every distribution with
 those moments, unequal volumes and history lengths included: $\hat S$ from
 the cohorts' year-to-year cross-products, $\hat\Lambda$ by Bühlmann and
 Gisler's between-cohort formula in matrix form, with a volume-weighted
-collective (\hb{res:layerEstimation}{77}). This needs one volume per cell
+collective (\hb{res:layerEstimation}{80}). This needs one volume per cell
 shared by the layers, such as the coverage; with a volume per layer the
 pooled $\hat S$ is biased low (\finding{59}). Plugging the estimates in
 has a price, and the matrix blend fits more: every cross-layer entry. To
@@ -2643,7 +2643,7 @@ first order, where the truth has no cross-layer terms the matrix blend pays
 for fitting those zeros, and split is never dearer for the premium of one
 layer; for the total a cross term between the errors of the diagonal and
 off-diagonal estimates can go either way (\finding{61},
-\hb{res:layerPrice}{78}). It vanishes when the pieces are independent, as
+\hb{res:layerPrice}{81}). It vanishes when the pieces are independent, as
 size bands of a Poisson-count cell are, so there split is never dearer in
 expectation. Layer slices never have that diagonal truth: their noise is
 correlated in every world, so split carries a fixed bias against a fitting
@@ -2651,7 +2651,7 @@ price that shrinks with the data (\finding{62}). That price has a closed
 form: about $(P + 1)q/(J - 1)$ for $P$ layers and $J$ cohorts, with
 $q = (Sa)^\top(\Lambda + S)^{-1}(Sa)$, so the matrix blend wins once
 $J - 1 > (P + 1)q/\beta$, $\beta$ split's bias; the rule is conservative
-(\finding{63}, \hb{res:layerBreakEven}{79}; in a simulated layer world the
+(\finding{63}, \hb{res:layerBreakEven}{82}; in a simulated layer world the
 crossing comes at 15--25 cohorts, \study{105}). On the Wisconsin data the
 cross term does not help the matrix blend; with layers it beats split in
 nine bootstrap refits out of ten, by about the size of split's bias, but a
@@ -2670,7 +2670,7 @@ falls as the cut rises exactly while the count above the cut predicts
 the level better than the current factor says; at the best cut the
 prediction error is uncorrelated with that count. Between two given
 cuts the comparison is an exact break-even in the moments of the band
-between them (\finding{66}, \hb{res:capCut}{81}). Gisler chose the cut
+between them (\finding{66}, \hb{res:capCut}{84}). Gisler chose the cut
 by minimising numerically, and Cheung, Yam and Zhang (2022) give an
 asymptotic optimum under regular variation; this rule needs neither, but
 it needs the covariance of the level with the count above the cut, and a
@@ -2698,7 +2698,7 @@ few years of a heavy tail do not identify it (Section~\ref{sec:data}).
     $\hat S$ look diagonal, price a single layer with split.
 \end{itemize}
 
-\see{\hb{res:trend}{72}, \hb{res:vector}{73}, \hb{res:freqsev_joint}{75}, \hb{res:layers}{76}, \hb{res:bandCov}{80}, \hb{res:prodBias}{82} ·
+\see{\hb{res:trend}{75}, \hb{res:vector}{76}, \hb{res:freqsev_joint}{78}, \hb{res:layers}{79}, \hb{res:bandCov}{83}, \hb{res:prodBias}{85} ·
 \finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}, \finding{62}, \finding{66} ·
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
@@ -2736,7 +2736,7 @@ Bühlmann--Straub rates to the dollar. Two things are learnt
   \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.50$, but a
     common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
     A common trend reads as correlated noise. Remove it first
-    (\hb{res:trend}{72}), or $\hat\rho$ measures inflation, not shocks.
+    (\hb{res:trend}{75}), or $\hat\rho$ measures inflation, not shocks.
   \item \emph{There is little to shrink.} The states differ far more than
     their noise, so every $z_j$ is close to 1 and any fit is close to the
     states' own means. What does move a rate is the per-state noise
@@ -2802,16 +2802,16 @@ findings, then what the fund shows and what it leaves open.
     more (\finding{61}, \finding{63}, \study{104}). With size bands
     (claim counts and sizes per band), whose noise is uncorrelated, split
     and the matrix blend are close. The moments are the unbiased layer estimates
-    of \hb{res:layerEstimation}{77} (\finding{59}).
+    of \hb{res:layerEstimation}{80} (\finding{59}).
   \item \emph{Bands are uncorrelated although counts are overdispersed.}
     Band counts vary about two to three times more than a Poisson count, yet the
     bands' noise is uncorrelated. A common overdispersed count would
     correlate them; separate claim streams per band do not
-    (\finding{54}, \hb{res:bandCov}{80}). So the overdispersion here is
+    (\finding{54}, \hb{res:bandCov}{83}). So the overdispersion here is
     band by band.
   \item \emph{Frequency times severity under-prices.} Blending frequency and
     mean severity separately and multiplying under-prices by 9\%, the
-    product's bias (\hb{res:prodBias}{82}). Its estimated correction is
+    product's bias (\hb{res:prodBias}{85}). Its estimated correction is
     noise, and once the level is rescaled the product is no better than the
     unsplit blend. The layer blends are linear in the losses; the product is
     not.
@@ -2973,7 +2973,7 @@ spatial credibility with the same two kinds of dependence as below
     data, a fit with one common $\rho$ reads the year effect as correlated
     noise ($\hat\rho$ up to $0.78$) and breaks down on short histories: with
     five years its deviance is almost three times the pool's. Divide the year
-    index out first (\hb{res:trend}{72}). One common correlation says why: its
+    index out first (\hb{res:trend}{75}). One common correlation says why: its
     $K$ is $\mathrm{diag}(\tau^2 + (1-\rho)\sigma_j^2) + \rho\sigma\sigma^\top$, so the
     fit counts only $(1 - \hat\rho)\hat\sigma_j^2$ of a county's noise against its own
     data and expects the rest to cancel in a mean weighted by $\hat\sigma_j$
@@ -3070,7 +3070,7 @@ spatial credibility with the same two kinds of dependence as below
     against actual by band of prediction.
 \end{itemize}
 
-\see{\hb{res:trend}{72}, \hb{res:vcKappa}{46}, \hb{res:layers}{76}, \hb{res:bandCov}{80}, \hb{res:prodBias}{82}, \hb{res:tariffThenExperience}{28} ·
+\see{\hb{res:trend}{75}, \hb{res:vcKappa}{46}, \hb{res:layers}{79}, \hb{res:bandCov}{83}, \hb{res:prodBias}{85}, \hb{res:tariffThenExperience}{28} ·
 \finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61}, \finding{64}, \finding{65} ·
 \file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
 \file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
@@ -3331,7 +3331,7 @@ not see that they were chosen; cutting the sorted estimates where that estimate
 is smallest was 2--74\% worse than one group in every simulated world (\study{61}).
 Two pieces are now in place. A score on a held-out year is unbiased for the
 true error of the rule as chosen, up to the year's known noise, for every
-distribution (\hb{res:heldout}{63}): in sample the same score carries an optimism
+distribution (\hb{res:heldout}{66}): in sample the same score carries an optimism
 term, Efron's covariance penalty, which the sort inflates. And for one pair under
 normal noise the curse is exact: merging iff the gap looks small is hard
 thresholding of the gap, worse than both fixed rules near their tie for every
@@ -3369,7 +3369,7 @@ Open: a correction for the winner's curse of a data-chosen cut.
     standard deviation at least $\sqrt2$ times its value at any volume
     (\finding{44}); the app warns about such tables. Open too is when to fit
     rows and columns at all, which, as for groups, belongs to a held-out score
-    (\hb{res:heldout}{63}).
+    (\hb{res:heldout}{66}).
   \item \emph{A covariance table that knows the group structure.} The
     one-correlation $\hat K$ is wrong when correlation differs between pairs
     (regions in countries), and there the blend form costs most.
@@ -3387,7 +3387,7 @@ Open: a correction for the winner's curse of a data-chosen cut.
 \paragraph{Time.}
 
 Period shocks, a persistent factor with any dynamics, a season, a known
-trend and trend lines per cohort (forecast and fit, \hb{res:vecForecast}{74}) are in (Sections~\ref{sec:factor} and~\ref{sec:vector}). Open:
+trend and trend lines per cohort (forecast and fit, \hb{res:vecForecast}{77}) are in (Sections~\ref{sec:factor} and~\ref{sec:vector}). Open:
 \begin{itemize}
   \item \emph{Evolutionary credibility.} Levels that drift as a random walk or
     an AR(1) (Gerber and Jones 1975; Bühlmann and Gisler 2005, ch.~9). With
@@ -3497,7 +3497,7 @@ is not a cost of the rates but of ignoring correlation in a total's risk.
   Estimation & A fitted model against the same model with true moments;
     first order, proved for Bühlmann--Straub & \S\ref{sec:estimation}, \hb{res:plugIn}{37}, \hb{res:bsPrice}{43} \\
   Choosing cohorts & In-sample score against held-out score; the optimism
-    that sorting adds & \S\ref{sec:cohorts}, \hb{res:heldout}{63} \\
+    that sorting adds & \S\ref{sec:cohorts}, \hb{res:heldout}{66} \\
   \midrule
   A total's risk & The variance of a total over cohorts against the sum of
     their variances; the factor $1 + r(n_{\mathrm{eff}} - 1)$, about 3 for six
@@ -3517,14 +3517,14 @@ and its \href{\site/latest/?handbook\#nameddest=appendix.A}{Appendix~A} works
 one example by hand.
 \begin{enumerate}
   \item \emph{What is known before the data?} Remove a known trend
-    (\hb{res:trend}{72}) and known differences between cohorts. If a tariff
+    (\hb{res:trend}{75}) and known differences between cohorts. If a tariff
     already prices the cohorts, blend towards the tariff, not towards one
     mean (\hb{res:tariffThenExperience}{28}, Section~\ref{sec:data}); a
     multiplicative tariff turns the data into ratios of actual to expected
     with volumes $w\,m^{2-p}$ (\hb{res:ratioUnits}{29}).
   \item \emph{Which cohorts?} Merge or group only if a held-out check
     confirms it. Cohorts chosen from the same data look better in sample
-    than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{63}).
+    than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{66}).
   \item \emph{Does the correlation matter?} First compute the level share
     $M/(M+N)$ from a first fit: if a held-out year's error is mostly that
     year's noise, no model of the correlation can pay on next year's rates
@@ -3543,7 +3543,7 @@ one example by hand.
     (Sections~\ref{sec:unequal}--\ref{sec:vector}). Fit the richer $K$ only
     if its gain exceeds its price (\hb{res:bsPrice}{43}).
   \item \emph{Are the claims skewed?} Large losses make the fitted variances
-    noisy. Cap or split the claims into layers (\hb{res:capCut}{81}) and
+    noisy. Cap or split the claims into layers (\hb{res:capCut}{84}) and
     estimate the fourth cumulants rather than testing for normality
     (Section~\ref{sec:beyond}).
   \item \emph{Fit and report.} Fit with credibility-weighted variances. With

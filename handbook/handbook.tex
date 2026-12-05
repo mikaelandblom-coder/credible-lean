@@ -1132,6 +1132,64 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   $\bar\kappa$ from aggregate data is usually truncated at $0$ (rare large claims); then $W_j = A_j(\hat\sigma^4 + \beta^2)$, which still falls with $T$ and not with the region's own spread.
 \end{caveat}
 
+\begin{result}[Mean and variance blended jointly]\label{res:jointBlend}
+  Compound-Poisson cells, any volumes, $W = \sum_tw_t$, $\bar X_j$ the weighted mean. Given the cohort,
+  $\Var\bar X_j = \sigma_j^2/W$ and $\Cov(\bar X_j, \hat\sigma_j^2) = \kappa_{3}/W$; $\Var\hat\sigma_j^2 = A\sigma_j^4 + C\kappa_4$ with
+  $C \ge 1/W$. With a common severity, so that cohorts differ only in claim rate, the variance's credibility is below the mean's,
+  $\zeta_j < Z_j$. Blending $(\mu_j, \sigma_j^2)$ from $(\bar X_j, \hat\sigma_j^2)$ by multidimensional credibility (known
+  collective, $s = \bar\sigma^2/W$, $k = \bar\kappa_3/W$, $D = \det\Var(\bar X_j, \hat\sigma_j^2)$, $\gamma = \Cov(\mu_j, \sigma_j^2)$)
+  gives for the mean
+  \[
+    \mathrm{MSE} = \frac{\tau^2 s}{\tau^2 + s} - \frac{(\gamma s - \tau^2k)^2}{(\tau^2 + s)\,D},
+  \]
+  a strict gain over Bühlmann--Straub iff $\gamma/\tau^2 \ne \bar\kappa_3/\bar\sigma^2$.
+  \lean{Credibility.VarianceBlend.covariance_sigHat_mean}
+  \lean{Credibility.VarianceBlend.coefC_ge}
+  \lean{Credibility.VarianceBlend.zeta_lt_bestZ}
+  \lean{Credibility.VarianceBlend.zeta_lt_bestZ_of_severity}
+  \lean{Credibility.VarianceBlend.bestZ_mulVec_rankOne}
+  \lean{Credibility.VarianceBlend.tendsto_mse_var}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency}
+\end{result}
+\use Blend $\sigma_j^2$ with the mean's credibility, never alone: alone it is capped by the years (Result~\ref{res:vcKappa}).
+\begin{caveat}
+  A gain for the mean only where the total is not sufficient (Finding 70): with Tweedie noise and a conjugate prior
+  Bühlmann--Straub is exact and the gain is $0$. With claim-rate heterogeneity it is small (joint $95$--$99.7\%$ of
+  Bühlmann--Straub's MSE) beside Bühlmann--Straub on the claim counts ($51$--$89\%$): with counts in the data, split
+  frequency and severity. Counts against totals: the noise is divided by $r_2 = m_2/m_1^2$ (Result~\ref{res:countsTotals}).
+\end{caveat}
+
+\begin{result}[Counts against totals]\label{res:countsTotals}
+  Claim counts $N$ with severity moments $m_1 = EY$, $m_2 = EY^2$, $m_1^2 < m_2$. Bühlmann--Straub on $m_1N$ has the noise of
+  the totals divided by $r_2 = m_2/m_1^2 > 1$, same level variance: every cohort's $z$ is strictly higher, and with a known
+  collective the MSE is smaller by a factor in $(1, r_2]$.
+  \lean{Credibility.VarianceBlend.bs_counts_lt_totals}
+\end{result}
+\use If severity is uniform enough that $m_2 \approx m_1^2$, counts and totals tie; the less so, the more counts win.
+\begin{caveat}
+  Counts carry no severity information: the level of $\mu_j$ must be frequency times a severity common to the cohorts.
+\end{caveat}
+
+\begin{result}[A noise variance that depends on the level]\label{res:levelNoise}
+  Cells $X_t = \mu_j + e_t$ with $E[e_t \mid \mu_j, \sigma_j^2] = 0$ and $E[e_te_s \mid \mu_j, \sigma_j^2] = \delta_{ts}\sigma_j^2/w_t$,
+  $\sigma_j^2$ any random variable (for example $\varphi\mu_j^p$). Every affine predictor of $\mu_j$ has the MSE of the
+  Bühlmann--Straub world with constant variance $\bar\sigma^2 = E\sigma_j^2$, so $Z = \tau^2W/(\tau^2W + \bar\sigma^2)$ with the weighted
+  mean is the best linear predictor, with MSE $\tau^2\bar\sigma^2/(\tau^2W + \bar\sigma^2)$. Across classes (levels uncorrelated, noise
+  conditionally uncorrelated across classes) the GLS collective and the blend $z_j = \tau^2/(\tau^2 + \bar\sigma_j^2/W_j)$ are best
+  linear unbiased, also among predictors built from all classes' individual cells.
+  \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise}
+  \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.portEst_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_cells_of_levelNoise}
+\end{result}
+\use Weights use only $E\sigma_j^2$, however the variance depends on the level; this is Bühlmann--Straub's own assumption.
+\begin{caveat}
+  Weights built on the class's own $\sigma_j^2$ (estimated, even true) are not linear in the data and are not covered: where
+  $\sigma_j^2 = f(\mu_j)$ they lost to Bühlmann--Straub by $7$--$48$ points (S115, Finding 69).
+\end{caveat}
+
 % ===========================================================================
 \section{Cohorts observed over different periods}\label{sec:unequal}
 
@@ -1988,6 +2046,24 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   Ignoring a positive level correlation underprices (Finding 33).
 \end{caveat}
 
+\begin{result}[The MSE of the pure premium]\label{res:purePremiumMse}
+  Severity volumes are the claim counts $N$. For unbiased linear $\hat\varphi$ (frequency) and $\hat\psi = a(N)^{\mathsf T}\bar Y$
+  (weights from the counts), with $M_Y(N)$ the severity's linear MSE given $N$, $c_Y(N) = a(N)^{\mathsf T}L_{Y,j} - \tau_Y^2$ and $M_F$ the
+  frequency's:
+  \[
+    E(\hat\varphi\hat\psi - \varphi\psi)^2 = E\bigl[\hat\varphi^2M_Y(N)\bigr] + 2E\bigl[\hat\varphi(\hat\varphi - \varphi)c_Y(N)\bigr] + E[\psi^2]\,M_F.
+  \]
+  Known collectives ($c_Y = -M_Y$): $\tau_Y^2E\bigl[(1 - z_Y(N))(\varphi^2 - (\hat\varphi - \varphi)^2)\bigr] + E[\psi^2]\,\tau_F^2(1 - z_F)$.
+  \lean{Credibility.FreqSev.mse_purePremium}
+  \lean{Credibility.FreqSev.integral_sq_mul_sub_mul}
+  \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_of_c_eq_neg}
+\end{result}
+\use Needs the severity's moments only given the counts, not third and fourth moments of both blocks (Finding 33).
+\begin{caveat}
+  Against Bühlmann--Straub on the totals the product was never worse in 324 Poisson--gamma worlds (ratio $0.09$--$1.00$), but this is not
+  proved: a general ranking needs the law of $N$ (Findings 71, 72).
+\end{caveat}
+
 \begin{result}[Split pricing beats the totals]\label{res:splitTotals}
   $N$ claims, $T$ their total, $\hat\psi$ the Bühlmann--Straub severity given $N$, $\hat\varphi$ a frequency
   predictor known from the counts, rate and severity uncorrelated given the counts. For any price
@@ -2329,6 +2405,23 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerCut.gislerMse_lt_iff}
   \item[{67. Correlation that rates can ignore, totals cannot.}] With pairwise correlation $r$, $\Var(\sum) = \sum\Var\,(1 + r(n_{\mathrm{eff}} - 1))$. Crop counties (S113): next year's dollar error on a county and its neighbours has 3.0--3.1 times the squared error independence predicts (4.8 with the state's year), while the BLUP's point prediction of the total gains nothing significant.
   \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq}
+  \item[{68. A cohort's variance gains precision from volume only through its mean.}] $\Cov(\bar X_j, \hat\sigma_j^2) = \kappa_3/W$ and $\Var\hat\sigma_j^2 = A\sigma^4 + C\kappa_4$, $C \ge 1/W$, so a blend of $\hat\sigma_j^2$ alone is capped by the years; with a common severity $\zeta_j < Z_j$. Blend the pair $(\mu_j, \sigma_j^2)$ jointly (Result~\ref{res:jointBlend}).
+  \lean{Credibility.VarianceBlend.covariance_sigHat_mean}
+  \lean{Credibility.VarianceBlend.coefC_ge}
+  \lean{Credibility.VarianceBlend.zeta_lt_bestZ_of_severity}
+  \lean{Credibility.VarianceBlend.bestZ_mulVec_rankOne}
+  \lean{Credibility.VarianceBlend.tendsto_mse_var}
+  \item[{69. A variance that depends on the level does not change the best linear weights.}] With $\sigma_j^2$ any random variable and conditionally centred noise, Bühlmann--Straub with $\bar\sigma^2 = E\sigma_j^2$ is the best linear predictor, across classes and from all cells (Result~\ref{res:levelNoise}); weights on the class's own $\sigma_j^2$ lose (S115).
+  \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise}
+  \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.bs_blend_optimal_cells_of_levelNoise}
+  \item[{70. The variance helps the mean only where the total is not sufficient.}] The joint blend's gain is $(\gamma s - \tau^2k)^2/((\tau^2 + s)D)$, zero iff $\gamma/\tau^2 = \bar\kappa_3/\bar\sigma^2$: zero for Tweedie noise with a conjugate prior (Bühlmann--Straub is the Bayes premium). With claim-rate heterogeneity it is small ($95$--$99.7\%$) beside Bühlmann--Straub on the counts ($51$--$89\%$, Result~\ref{res:countsTotals}).
+  \lean{Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency}
+  \lean{Credibility.VarianceBlend.bs_counts_lt_totals}
+  \item[{71. The MSE of the pure premium needs the severity's moments only given the counts.}] Exact formula for separate linear predictors, no third or fourth moments of both blocks (Result~\ref{res:purePremiumMse}); against the totals the product never lost in 324 worlds, not proved in general.
+  \lean{Credibility.FreqSev.mse_purePremium}
+  \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_of_c_eq_neg}
   \item[{72. Split frequency $\times$ severity beats the totals under conjugate counts; the span cannot lose.}] With a frequency posterior mean affine in $N$ (Poisson--gamma, binomial--beta, \dots), $\mathrm{MSE}(c_0 + c_1T) = \mathrm{MSE}(\hat\varphi\hat\psi) + \mathbb E(\hat\varphi\hat\psi - c_0 - c_1T)^2$ (Result~\ref{res:splitTotals}); a non-conjugate prior can reverse it (1.027), and so can the best affine frequency in $(N, Z)$ with zero-inflated counts and $\mathrm{CV}(\lambda) \ge 2$ (1.016, Result~\ref{res:splitMiss}). The best linear predictor in $\{1, T, \hat\psi, Z\hat\psi\}$ beats split, totals and every blend (0.927 in that world; Result~\ref{res:priceSpan}).
   \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
   \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}

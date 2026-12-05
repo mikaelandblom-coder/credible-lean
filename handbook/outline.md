@@ -26,23 +26,9 @@ page target is dropped: it is a reference, not a read.
 
 ## Pending
 (Results proved since the last handbook update that may belong here.)
-- Finding 71 (2026-12-04): MSE of the pure premium `φ̂ψ̂`, severity volumes = counts:
-  `E[φ̂² M_Y(N)] + 2E[φ̂(φ̂ − φ)c_Y(N)] + E[ψ²] M_F`; known collectives `τ_Y² E[(1 − z_Y(N))(φ² − (φ̂ − φ)²)] + E[ψ²]τ_F²(1 − z_F)`.
-  Lean `FreqSev.mse_purePremium`, `integral_sq_mul_sub_mul_of_c_eq_neg`. Watch-out: never lost to BS on totals in a sweep, not proved.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
-- Finding 68 (appendix "Findings"): `Cov(X̄ⱼ, σ̂ⱼ²) = κ₃/W`, `C ≥ 1/W`, `ζⱼ < Zⱼ` under a common severity; the joint
-  `(μⱼ, σⱼ²)` blend. Proved 2026-12-03 in `Credibility/VarianceBlend.lean`: `covariance_sigHat_mean`, `coefC_ge`,
-  `zeta_lt_bestZ(_of_severity)`, `bestZ_mulVec_rankOne` (B2), `tendsto_mse_var(_volume)` (B3, known collective).
-- Counts against totals (Finding 70, 2026-12-04): `bs_counts_lt_totals`, noise divided by `r₂ = m₂/m₁²` (entry next to the frequency-only watch-out).
-- Finding 70 (appendix "Findings" and a watch-out next to the joint blend): gain for the mean
-  `(γs − τ²k)²/((τ² + s)D)`, zero iff `γ/τ² = κ̄₃/σ̄²`; Tweedie + conjugate prior: BS exact, no gain. Lean
-  `VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`, `errVar_bestZ_lt_bs_frequency` (2026-12-04).
-- Finding 69 (appendix "Findings"; watch-out at the BS weights): with `σⱼ² = f(μⱼ)` the best linear weights still use
-  only `E σⱼ²`; weights on the class's own `σⱼ²` lose (S115). Proved 2026-12-04: `VarianceBlend.mse_affine_of_levelNoise`,
-  `bsZ_mse_optimal_of_levelNoise`; portfolio (GLS collective, BS blend across classes): `LevelNoisePortfolio.portEst_optimal_of_levelNoise`,
-  `bs_blend_optimal_of_levelNoise`; from all classes' cells: `bs_blend_optimal_cells_of_levelNoise`, `mse_cellLin`.
 
 The numbered list below is the drafting record (old numbering), kept for history.
 
