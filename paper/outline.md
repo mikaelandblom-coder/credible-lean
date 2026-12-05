@@ -135,6 +135,7 @@ may need a paragraph.)
   product vs BS on totals as a comparison of two formulas (sweep: product never lost). Frequency × severity section; concordance.
 - Finding 72 (2026-12-05): the span pricer needs only `(m_Y, τ_Y², σ²)`, moments of `(N, Z)` and `E[φ g(N, Z)]`;
   under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption; the span theorem is distribution-free) `(N, Z)` is sufficient, so the span loses no data, only nonlinearity.
+  Sufficiency now proved in Lean (2026-12-05, `Credibility/FreqSevSufficiency.lean`, `postMean_eq_postMeanNZ`; finite priors; fails with uncertain shape, `postMean_ne_of_uncertain_shape`): the paper can say "proved" in the motivation, not "derived".
 - Finding 72: why split beats totals under Poisson–gamma (best pricer among `f(N) + g(N)T`; BS frequency = posterior mean);
   equality surface `CV(ψ) = CV(φ)·σ/m_Y`; non-conjugate counterexamples. Same section; concordance.
   Extended 2026-12-04: any conjugate one-statistic count family (Diaconis–Ylvisaker), so binomial and NB–beta too;

@@ -1257,7 +1257,47 @@ severity) are such predictors, and so is the matrix blend.
   The closed form uses only second moments. \emph{Under a distributional assumption}, a cohort with counts from a zero-modified $(a, b, 1)$ law of fixed shape (Poisson, or fixed size for binomial,
   negative binomial, ETNB; logarithmic), the positive part is $c(k)\theta^k$ and the likelihood is
   $(p_0^M)^Z((1 - p_0^M)/B(\theta))^{W - Z}\theta^N\prod c(N_i)$: $(N, Z)$ is sufficient, so the span's statistics lose no
-  information; what it misses is the nonlinearity of $\mathbb E[\varphi\mid N, Z]$.
+  information (Theorem~\ref{thm:FreqSev_sufficiency}); what it misses is the nonlinearity of $\mathbb E[\varphi\mid N, Z]$.
+\end{remark}
+
+\begin{theorem}[$(N, Z)$ is sufficient under zero-modified counts of fixed shape]\label{thm:FreqSev_sufficiency}
+  \lean{Credibility.FreqSev.zmPmf_eq, Credibility.FreqSev.prod_zmPmf_eq,
+        Credibility.FreqSev.shapeFactor_ne_zero, Credibility.FreqSev.postMean_eq_postMeanNZ,
+        Credibility.FreqSev.postMean_eq_of_stats_eq}
+  \leanok
+  \emph{Distribution layer.} Let $W$ policies have iid counts with $P(0) = p_0^M$ and
+  $P(k) = (1 - p_0^M)c(k)\theta^k/B(\theta)$ for $k \ge 1$, $c(k) \ne 0$, and let $N = \sum_i N_i$,
+  $Z = \#\{i : N_i = 0\}$. The likelihood is $(p_0^M)^Z((1 - p_0^M)/B(\theta))^{W - Z}\theta^N\prod_{N_i \ne 0} c(N_i)$.
+  For a prior with finitely many weighted points $(p_0^M, \theta)$ and any $\varphi$, the posterior mean of $\varphi$
+  given all counts is a function of $(N, Z)$; two count vectors with equal $(N, Z)$ have equal posterior means.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Factor each count's probability as $(p_0^M\text{ or }(1 - p_0^M)/B(\theta))\cdot\theta^{N_i}\cdot(1\text{ or }c(N_i))$;
+  the last product is free of the parameters and cancels from the posterior mean.
+\end{proof}
+
+\begin{lemma}[Instances, and the limit of sufficiency]\label{lem:FreqSev_sufficiencyInstances}
+  \lean{Credibility.FreqSev.zmPmf_powerSeries, Credibility.FreqSev.zmPmf_poisson,
+        Credibility.FreqSev.zmPmf_negBinomial, Credibility.FreqSev.zmPmf_binomial,
+        Credibility.FreqSev.postMean_ne_of_uncertain_shape}
+  \leanok
+  The unmodified law is $p_0^M = 1/(1 + B(\theta))$: Poisson ($c(k) = 1/k!$, $B = e^\lambda - 1$), negative binomial of
+  size $r$ ($c(k) = \binom{k + r - 1}{k}$, $1 + B = (1 - \theta)^{-r}$), binomial of size $m$ ($c(k) = \binom mk$,
+  $\theta = p/(1 - p)$). With the shape uncertain, $(N, Z)$ is not sufficient: negative binomial with $\theta = 1/2$ and
+  $r \in \{1, 2\}$ equally likely, the counts $(1, 3)$ and $(2, 2)$ share $N = 4$, $Z = 0$ but give posterior means
+  of $r$ of $5/3$ and $22/13$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Field algebra, and a direct computation for the counterexample.
+\end{proof}
+
+\begin{remark}[Finding 72: sufficiency]
+  \uses{thm:FreqSev_sufficiency, lem:FreqSev_sufficiencyInstances}
+  The span theorem does not use sufficiency; it explains why the span's count statistics suit zero-modified counts of
+  fixed shape, and why an uncertain shape (a third statistic such as $\sum_i\log\Gamma(N_i + r)$) breaks it.
+  Numerically the span does not pay on fitted data (S120, S121), so this motivates the span; it is not a new pricer.
 \end{remark}
 
 \begin{definition}[Layer moments, known collective]\label{def:layerMoments}

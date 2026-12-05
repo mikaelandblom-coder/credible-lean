@@ -50,9 +50,10 @@ every blend of the two, under second moments alone. With Bühlmann–Straub seve
 Its Gram matrix needs `E[TŜ | N] = N(m_Y² + τ_Y²)` (`condExp_mul_bsSev`): the severity predictor reproduces
 `E[Tψ | N]`, from the first two conditional moments of `T` alone.
 
-**Sufficiency (a distributional assumption, not formalized).** Under zero-modified `(a, b, 1)` counts of
-fixed shape, `(N, Z)` is sufficient for the rate, so the span's count statistics lose no information.
-The span result does not assume this; it only explains why those statistics suit that family.
+**Sufficiency (a distributional assumption, in `FreqSevSufficiency`).** Under zero-modified `(a, b, 1)`
+counts of fixed shape, `(N, Z)` is sufficient for the rate (`postMean_eq_postMeanNZ`, finite priors),
+so the span's count statistics lose no information. The span result does not assume this; it only
+explains why those statistics suit that family.
 -/
 
 open MeasureTheory ProbabilityTheory Matrix

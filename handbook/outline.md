@@ -35,6 +35,8 @@ page target is dropped: it is a reference, not a read.
 - Finding 72 (2026-12-05): closed form of the span pricer, `G = E[L M(N) Lᵀ]`, `h` via `E[φ g(N, Z)]`, and
   `E[Tψ̂ | N] = N(m_Y² + τ_Y²)` (`\lean{Credibility.FreqSev.condExp_mul_bsSev}`); watch-out: (N, Z) is sufficient only
   *under* zero-modified (a, b, 1) counts of fixed shape (distributional; the span theorem is not).
+  Sufficiency now proved (2026-12-05): link `\lean{Credibility.FreqSev.postMean_eq_postMeanNZ}` (and the factorization
+  `prod_zmPmf_eq`); watch-out: not sufficient if the shape (NB size) is uncertain (`postMean_ne_of_uncertain_shape`).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 
