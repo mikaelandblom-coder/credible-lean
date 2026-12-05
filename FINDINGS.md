@@ -1551,3 +1551,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `E[φ | all counts] = E[φ | N, Z]` for every prior, and the span's frequency statistics lose no information (zero-
    inflated, zero-truncated, logarithmic, ETNB included). Not sufficient if the shape is uncertain (a third statistic,
    e.g. `Σ log Γ(N_i + r)`). The span is linear in `(N, Z)`, so what remains is S118's nonlinearity, not lost data.
+   **Fitted from data, the span does not pay (S120, 2026-12-05; the app's layers world, `app/layers.js` `spanFit`).**
+   Coefficients by held-out-year regression on the fitted pricers (stacking) tie the product in an ordinary world
+   (Δ −0.010 ± 0.014 of the totals' MSE) but lose to it by 10–50% (2.3–3.2 SE) in zero-inflated worlds with CV(λ) 3
+   (π 0.9, J 200 cohorts of 40 policy-years), the region where S119's known-coefficient span gains most. Even
+   coefficients regressed on the true levels over 40 000 cohorts lose out of sample in 3 of 4 such worlds: a few extreme
+   cohorts drive the projection (the forecast-combination puzzle). With fitted pricers S118's loss also disappears:
+   the product beats the totals in all of them (0.72–0.93). For practice: price with the product; the span is
+   a known-moment result. Open: the closed form with `E[φ g(N, Z)]` from held-out counts (no severity noise in the target).

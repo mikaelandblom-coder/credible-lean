@@ -14,6 +14,11 @@
  * d/(λAw): one claim stream with dispersion 1 + d, Finding 53); or one per band (Var G_b = d/(λAw p_b): each
  * band's count has dispersion 1 + d, independent across bands, Finding 54). Layers are cut at the same bounds:
  * layer a of a claim y is min((y − c_a)⁺, c_{a+1} − c_a). The target is a cohort's total pure premium λAⱼE[Y].
+ *
+ * Zero-inflated policies (pi > 0; Finding 72's fix, S119): the volume is a number of policies (rounded), each claim-free
+ * for good with probability π, else with Poisson(λAⱼ/(1 − π)) claims of independent Lomax sizes (the count shock is
+ * ignored). The rate per policy stays λAⱼ, its variance per policy is λAⱼ + (λAⱼ)²π/(1 − π) (a shared shock with
+ * d = λAⱼπ/(1 − π)), and the table gains Z, the claim-free policies per cell: the second frequency statistic.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./engine.js'));
@@ -58,7 +63,14 @@
     shock: 'none',   // count shock: 'none' (Poisson), 'shared' (one per cell), 'band' (one per band and cell)
     disp: 1.5,       // d: the shock's overdispersion, Var N = (1 + d) E N for the stream it acts on
     nLevels: 20000,  // cohorts drawn (fixed seed) to compute the true moments Λ, S̄
+    pi: 0,           // zero inflation: > 0 draws per policy (volume = policies) with this share claim-free for good
   };
+
+  /** A preset world where the second frequency statistic pays (S119's region: π 0.9, rate 2 per claiming policy, CV 3). */
+  const ZI_WORLD = { pi: 0.9, lambda: 0.2, cvF: 3, cvS: 1, volume: 8, spread: 0, J: 200 };
+
+  /** Effective shared-shock overdispersion d of a cohort with frequency level A (zero inflation, or the shock). */
+  const dShared = (p, A) => (p.pi > 0 ? p.lambda * A * p.pi / (1 - p.pi) : p.shock === 'shared' ? p.disp : 0);
 
   /** Inverse normal CDF by bisection on erf (the volumes only). */
   function qnorm(p) {
@@ -120,24 +132,28 @@
       for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) Egg[i][j] += m[i][j];
       parts.push({ e, p: s.p });
     });
-    if (p.shock === 'shared') { const o = outer(Eg, Eg); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] = o[i][j]; }
-    if (p.shock === 'band') parts.forEach(({ e, p: pb }) => { if (pb > 0) { const o = outer(e, e); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] += o[i][j] / pb; } });
-    const la = p.lambda * A, d = p.shock === 'none' ? 0 : p.disp;
+    const zi = p.pi > 0, la = p.lambda * A, d = zi || p.shock === 'shared' ? dShared(p, A) : p.shock === 'band' ? p.disp : 0;
+    if (zi || p.shock === 'shared') { const o = outer(Eg, Eg); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] = o[i][j]; }
+    else if (p.shock === 'band') parts.forEach(({ e, p: pb }) => { if (pb > 0) { const o = outer(e, e); for (let i = 0; i < P; i++) for (let j = 0; j < P; j++) C[i][j] += o[i][j] / pb; } });
     return { m: Eg.map((x) => la * x), S: add(Egg, C, d).map((r) => r.map((x) => la * x)), st };
   }
 
   /** Band claim counts per unit of volume: mean λA p_b and within covariance (dispersion and cross terms). */
   function countMoments(p, A, B, stats) {
-    const st = stats || bandStats(p.alpha, p.theta * B, p.cuts), la = p.lambda * A, d = p.shock === 'none' ? 0 : p.disp;
+    const st = stats || bandStats(p.alpha, p.theta * B, p.cuts), la = p.lambda * A, zi = p.pi > 0;
+    const sh = zi || p.shock === 'shared' ? dShared(p, A) : 0, bd = !zi && p.shock === 'band' ? p.disp : 0;
     const f = st.map((s) => la * s.p);
-    const S = f.map((fa, a) => f.map((fb, b) => (a === b ? fa : 0) + (p.shock === 'shared' ? d * la * st[a].p * st[b].p : 0) + (p.shock === 'band' && a === b ? d * fa : 0)));
+    const S = f.map((fa, a) => f.map((fb, b) => (a === b ? fa : 0) + sh * la * st[a].p * st[b].p + (a === b ? bd * fa : 0)));
     return { f, S };
   }
 
   function makeWorld(params) {
     const p = Object.assign({}, DEFAULTS, params || {});
     p.cuts = p.cuts.slice();
-    const size = Array.from({ length: p.J }, (_, j) => p.volume * Math.exp(p.spread * qnorm((j + 0.5) / p.J)));
+    const size = Array.from({ length: p.J }, (_, j) => {
+      const x = p.volume * Math.exp(p.spread * qnorm((j + 0.5) / p.J));
+      return p.pi > 0 ? Math.max(1, Math.round(x)) : x; // zero inflation: the volume counts policies
+    });
     const w = size.map((x) => new Array(p.T).fill(x));
     return { params: p, J: p.J, T: p.T, w, P: p.cuts.length + 1 };
   }
@@ -172,8 +188,9 @@
     return s * (Math.pow(1 - u, -1 / alpha) - 1);
   }
 
-  /** One cell: claim counts and losses per band. */
+  /** One cell: claim counts and losses per band (and Z, the claim-free policies, under zero inflation). */
   function drawCell(p, A, B, w, r) {
+    if (p.pi > 0) return drawPolicies(p, A, B, w, r);
     const st = bandStats(p.alpha, p.theta * B, p.cuts), la = p.lambda * A * w, d = p.disp;
     const shared = p.shock === 'shared' ? r.gamma(la / d) * d / la : 1;
     const N = [], L = [];
@@ -187,17 +204,35 @@
     return { N, L };
   }
 
+  /** One cell of w zero-inflated policies: claims sorted into bands by size; Z counts the claim-free policies. */
+  function drawPolicies(p, A, B, w, r) {
+    const P = p.cuts.length + 1, N = new Array(P).fill(0), L = new Array(P).fill(0), rate = p.lambda * A / (1 - p.pi);
+    let Z = 0;
+    for (let i = 0; i < w; i++) {
+      const n = r() < p.pi ? 0 : r.poisson(rate);
+      if (n === 0) { Z++; continue; }
+      for (let c = 0; c < n; c++) {
+        const y = drawInBand(r, p.alpha, p.theta * B, 0, Infinity);
+        let b = 0; while (b < p.cuts.length && y >= p.cuts[b]) b++;
+        N[b]++; L[b] += y;
+      }
+    }
+    return { N, L, Z };
+  }
+
   /** One data set: levels (A, B), the true total pure premium per cohort, and the table { cuts, w, N, L }. */
   function draw(world, r) {
-    const p = world.params, A = [], B = [], level = [], N = [], L = [];
+    const p = world.params, A = [], B = [], level = [], N = [], L = [], Z = [];
     for (let j = 0; j < world.J; j++) {
       A.push(gammaMean1(r, p.cvF)); B.push(gammaMean1(r, p.cvS));
       level.push(p.lambda * A[j] * p.theta * B[j] * E.lomaxMoments(p.alpha).m1);
-      const nj = [], lj = [];
-      for (let t = 0; t < world.T; t++) { const c = drawCell(p, A[j], B[j], world.w[j][t], r); nj.push(c.N); lj.push(c.L); }
-      N.push(nj); L.push(lj);
+      const nj = [], lj = [], zj = [];
+      for (let t = 0; t < world.T; t++) { const c = drawCell(p, A[j], B[j], world.w[j][t], r); nj.push(c.N); lj.push(c.L); zj.push(c.Z); }
+      N.push(nj); L.push(lj); Z.push(zj);
     }
-    return { A, B, level, data: Object.freeze({ cuts: p.cuts.slice(), w: world.w.map((x) => x.slice()), N, L }) };
+    const data = { cuts: p.cuts.slice(), w: world.w.map((x) => x.slice()), N, L };
+    if (p.pi > 0) data.Z = Z;
+    return { A, B, level, data: Object.freeze(data) };
   }
 
   /** A cell's layer losses from its band counts and losses: layer a = Σ_{b>a} N_b hₐ + (L_a − N_a c_a). */
@@ -265,6 +300,58 @@
     return { rates: phi.map((f, j) => f * psi[j]), phi, psi, zF, zY, tauY2: tau2, sigma2: s2 };
   }
 
+  /** BS on the totals (one z, the same as `unsplit`: 1ᵀ of the layer moment estimator is the scalar one). */
+  function totalsFit(data) {
+    const v = data.w, M = mbs(data.L.map((r, j) => r.map((L, t) => [sum(L) / v[j][t]])), v);
+    return M.mean.map((m, j) => M.mu[0] + zBS(M.LamRaw[0][0], M.S[0][0], M.wt[j]) * (m[0] - M.mu[0]));
+  }
+
+  /**
+   * Regressors of the span pricer for each cohort: 1, BS on the totals, the product φ̂ψ̂ and, when the table has the
+   * claim-free policies Z, z_F,j(ζ̂ⱼ − ζ̄)ψ̂ⱼ (ζ̂ⱼ = Zⱼ/Wⱼ the cohort's claim-free share, ζ̄ the portfolio's). With equal
+   * volumes span{1, totals, product} = span{1, T, ψ̂} (BS severity: (N + k)ψ̂ = k m + T, so Nψ̂ is in it) and the Z column
+   * adds Zψ̂: S119's span {1, T, ψ̂, Zψ̂}. With unequal volumes the pricers carry their own credibility factors.
+   */
+  function spanRegressors(data) {
+    const tot = totalsFit(data), fs = freqSevFit(data);
+    if (!data.Z) return { names: ['1', 'totals', 'product'], X: tot.map((x, j) => [1, x, fs.rates[j]]) };
+    const zj = data.Z.map(sum), wj = data.w.map(sum), zbar = sum(zj) / sum(wj);
+    return { names: ['1', 'totals', 'product', 'Zψ̂'], X: tot.map((x, j) => [1, x, fs.rates[j], fs.zF[j] * (zj[j] / wj[j] - zbar) * fs.psi[j]]) };
+  }
+
+  /**
+   * The span pricer from the data alone (Finding 72's fix, S119; Lean FreqSev.span_le_split_and_totals): totals +
+   * α(product − totals) [+ β·Z column]. With the best coefficients it never loses to the product or the totals (both are
+   * in the span: a projection, no distribution). Coefficients by cross-fit regression (stacking: Wolpert 1992, Breiman
+   * 1996; Granger & Ramanathan 1984; literature §10u): for each year t the pricers are fitted on the other years and the
+   * target is year t's pure premium Lⱼₜ/wⱼₜ, weight wⱼₜ; given the cohort, year t is independent of the other years, so
+   * the target's noise is uncorrelated with the regressors (CrossFit, PlugInMix proxy). The rows of all T held-out years
+   * are stacked; the coefficients are applied to the pricers from all years. The intercept and the free coefficient on
+   * the totals are left out (S120: with five free coefficients the fit is worse).
+   * **Not in FITS (S120, Finding 72):** fitted this way it ties the product in ordinary worlds but loses to it by 10–40%
+   * in the skewed zero-inflated worlds where the span pays with known coefficients: there the coefficients cannot be
+   * estimated (a few extreme cohorts drive them; even 30 000 cohorts do not settle them out of sample).
+   */
+  function spanFit(data) {
+    const T = data.w[0].length, sub = (A, t) => A.map((r) => r.filter((_, u) => u !== t));
+    const lean = (R) => ({ names: R.names, X: R.X.map((x) => [x[2] - x[1], ...x.slice(3)]), off: R.X.map((x) => x[1]) });
+    const full = lean(spanRegressors(data)), K = full.X[0].length;
+    const G = zeros(K), h = new Array(K).fill(0);
+    for (let t = 0; t < T; t++) {
+      const d = { cuts: data.cuts, w: sub(data.w, t), N: sub(data.N, t), L: sub(data.L, t) };
+      if (data.Z) d.Z = sub(data.Z, t);
+      const { X, off } = lean(spanRegressors(d));
+      X.forEach((x, j) => {
+        const v = data.w[j][t], y = sum(data.L[j][t]) / v - off[j];
+        for (let a = 0; a < K; a++) { h[a] += v * x[a] * y; for (let b = 0; b < K; b++) G[a][b] += v * x[a] * x[b]; }
+      });
+    }
+    // equilibrated, with a tiny ridge: a column can vanish (z_F = 0) or two can coincide (product = totals at k = α)
+    const D = G.map((r, a) => Math.sqrt(r[a]) || 1), Gs = G.map((r, a) => r.map((x, b) => x / (D[a] * D[b]) + (a === b ? 1e-9 : 0)));
+    const cs = E.solve(Gs, h.map((x, a) => x / D[a])), coef = cs.map((x, a) => x / D[a]);
+    return { names: full.names, coef, rates: full.X.map((x, j) => full.off[j] + sum(x.map((y, a) => y * coef[a]))) };
+  }
+
   /**
    * The fits of the total pure premium from the data alone:
    *   pool (z = 0), own (z = 1);
@@ -273,7 +360,8 @@
    *   matrix — the joint blend Z = Λ̂(Λ̂ + Ŝ/wⱼ)⁻¹ on the layer vector (Λ̂ projected to PSD);
    *   bandSplit — one z per size band (BS on each band's pure premium);
    *   freqSev — the product φ̂ψ̂ (Findings 71–72): BS on the claim count per unit of volume times BS on the claim
-   *             size, whose volumes are the claim counts (freqSevFit).
+   *             size, whose volumes are the claim counts (freqSevFit);
+   *   (spanFit, the span of product and totals with coefficients from held-out years, is computed but not listed: S120).
    * Also the band-count check: within-cohort covariance of the band claim counts per unit of volume,
    * dispersion Ŝ_bb/f̂_b and correlations (Finding 54: band noise is uncorrelated iff the band counts are).
    */
@@ -444,5 +532,5 @@
     return lines.join('\n') + '\n';
   }
 
-  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, productMse, simulate, toCSV };
+  return { DEFAULTS, ZI_WORLD, LEAN, FITS, totalsFit, spanRegressors, spanFit, drawPolicies, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, productMse, simulate, toCSV };
 });

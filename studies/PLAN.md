@@ -397,6 +397,9 @@ by moving it back above as `- [ ]`.)
   zero-inflated counts. Evidence: S118 losses of split with (N, Z) only at CV(λ) 3, π 0.9 (none at CV(λ) ≤ 1); the span's
   gain over the better of split and totals peaks at 11% there. For (a, b, 0) counts N is sufficient (Finding 72), which the app's
   product fit already covers. Return only if real data carry policy-level counts with excess zeros.
+  *Tried 2026-12-05 (S120):* the zero-inflated world is in the app (`ZI_WORLD`, table with Z) and `spanFit` (held-out-year
+  stacking) is in `app/layers.js` but not in the fit list: it ties the product in ordinary worlds and loses to it by
+  10–50% in the skewed zero-inflated ones; the product beats the totals there. Left: the closed form with counts only.
 - *Parked (2026-12-02, leads from an external review of the paper; none checked yet, each needs a literature
   search first).* (1) *Done 2026-12-02* (`RatioUnits.lean`; it is Ohlsson & Johansson 2006, §3; open: a tariff
   fitted on the same data).

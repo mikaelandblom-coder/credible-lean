@@ -194,3 +194,60 @@ test('Break-even from a data set alone: same as from its fitted moments', () => 
   assert.equal(be.T, w.T); close(be.Jstar, ref.Jstar, 1e-12, 'J*');
   assert.ok(['matrix', 'split'].includes(be.choice));
 });
+
+test('Zero-inflated policies: cell covariance matches the closed form (shared shock d = λAπ/(1 − π)), and E Z = w(π + (1 − π)e^{−λA/(1 − π)})', () => {
+  const r = E.rng(17), n = 30000, w = 40, A = 1.3, B = 0.9;
+  const p = Object.assign({}, L.DEFAULTS, { pi: 0.6, lambda: 0.3, alpha: 4.5, theta: 6, cuts: [3, 8] });
+  const th = L.cohortMoments(p, A, B, 'bands'), tc = L.countMoments(p, A, B), P = 3;
+  const mx = new Array(P).fill(0), mxx = Array.from({ length: P }, () => new Array(P).fill(0)), mn = new Array(P).fill(0), mnn = Array.from({ length: P }, () => new Array(P).fill(0));
+  let mz = 0;
+  for (let i = 0; i < n; i++) {
+    const c = L.drawCell(p, A, B, w, r);
+    mz += c.Z / n;
+    for (let a = 0; a < P; a++) { mx[a] += c.L[a] / n; mn[a] += c.N[a] / n;
+      for (let b = 0; b < P; b++) { mxx[a][b] += c.L[a] * c.L[b] / n; mnn[a][b] += c.N[a] * c.N[b] / n; } }
+  }
+  const rate = p.lambda * A / (1 - p.pi);
+  close(mz, w * (p.pi + (1 - p.pi) * Math.exp(-rate)), 0.01, 'E Z');
+  for (let a = 0; a < P; a++) {
+    close(mx[a], th.m[a] * w, 0.03, `mean loss band ${a}`);
+    for (let b = a; b < P; b++) {
+      const cov = mxx[a][b] - mx[a] * mx[b], ref = th.S[a][b] * w, sc = Math.sqrt(th.S[a][a] * th.S[b][b]) * w;
+      assert.ok(Math.abs(cov - ref) <= 0.06 * sc, `loss cov ${a}${b} ${cov} vs ${ref}`);
+      const cn = mnn[a][b] - mn[a] * mn[b], rn = tc.S[a][b] * w, sn = Math.sqrt(tc.S[a][a] * tc.S[b][b]) * w;
+      assert.ok(Math.abs(cn - rn) <= 0.05 * sn, `count cov ${a}${b} ${cn} vs ${rn}`);
+    }
+  }
+  assert.ok(tc.S[0][1] > 0, 'zero inflation correlates the bands like a shared shock');
+  const wz = L.makeWorld(L.ZI_WORLD), { data } = L.draw(wz, E.rng(4));
+  assert.ok(data.Z && data.Z.every((row, j) => row.every((z, t) => Number.isInteger(z) && z >= 0 && z <= data.w[j][t])), 'Z in [0, policies]');
+  assert.ok(!L.draw(L.makeWorld({}), E.rng(4)).data.Z, 'no Z without zero inflation');
+});
+
+// S120 (Finding 72): the span pricer with coefficients from held-out years. Paired errors over the same draws.
+function spanVsProduct(params, n, seed) {
+  const w = L.makeWorld(params), r = E.rng(seed), W = w.w.map(sum), Wall = sum(W), d = [], tot = [];
+  for (let k = 0; k < n; k++) {
+    const { level, data } = L.draw(w, r), f = L.fit(data), sp = L.spanFit(data);
+    const err = (p) => sum(p.map((x, j) => W[j] * (x - level[j]) ** 2)) / Wall;
+    d.push(err(sp.rates) - err(f.rates.freqSev)); tot.push(err(f.rates.unsplit));
+  }
+  const m = sum(d) / n, se = Math.sqrt(Math.max(sum(d.map((x) => x * x)) / n - m * m, 0) / n);
+  return { m, se, tot: sum(tot) / n };
+}
+
+test('Span pricer (S120): coefficients in the span by construction; ties the product within 2 SE in the default world', () => {
+  const w = L.makeWorld({}), { data } = L.draw(w, E.rng(9)), sp = L.spanFit(data), f = L.fit(data);
+  const R = L.spanRegressors(data);
+  assert.deepEqual(R.names, ['1', 'totals', 'product']);
+  sp.rates.forEach((x, j) => close(x, f.rates.unsplit[j] + sp.coef[0] * (f.rates.freqSev[j] - f.rates.unsplit[j]), 1e-9, 'totals + α(product − totals)'));
+  const s = spanVsProduct({}, 150, 31);
+  assert.ok(Math.abs(s.m) <= 2 * s.se + 1e-3 * s.tot, `span − product ${s.m} ± ${s.se}`);
+});
+
+test('Span pricer (S120, Finding 72): in the zero-inflated world its fitted coefficients make it lose to the product', () => {
+  // With the best coefficients the span can't lose (FreqSev.span_le_split_and_totals); fitted from a portfolio it does,
+  // by several standard errors: a few extreme cohorts drive the coefficients (the forecast-combination puzzle, §10u).
+  const s = spanVsProduct(L.ZI_WORLD, 100, 101);
+  assert.ok(s.m > 2 * s.se, `span − product ${s.m} ± ${s.se}`);
+});

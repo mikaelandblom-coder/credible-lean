@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S119, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S120, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S120 | `runs/span-fitted.js` | Finding 72's span pricer with coefficients from the data (held-out-year stacking on the app's layers world): ties the product in the default world (Δ −0.010 ± 0.014); in zero-inflated worlds (π 0.9, CV(λ) 3, J 200) loses to it by 10–50% (2.3–3.2 SE); even oracle coefficients from 40 000 cohorts lose out of sample in 3 of 4; the fitted product beats the totals there (0.72–0.93) |
 | S119 | `runs/freqsev-zm-span.js` | Fix for S118: the best linear predictor in {1, T, ψ̂, Nψ̂, Zψ̂} never loses to split or totals (486 ZIP worlds, max 0.9984; S118 counterexample 1.016 → 0.927) and gains up to 11% over the better of the two; the best α-blend of split and totals also never loses (max 0.9996, counterexample 0.997); Bayes still far ahead in skewed worlds (0.598) |
 | S118 | `runs/freqsev-zm-bound.js` | S117's open question settled: split with the best affine frequency in (N, Z) can lose to BS on the totals (ZIP, CV(λ) 3, CV(ψ) 4: 1.016; 26 of 486 worlds; 86 of 6400 in a wider sweep), also when fitted with weight E[ψ̂² \| N] (up to 1.004); none at CV(λ) ≤ 1; with N/(W − Z) as third statistic never (≤ 0.9973, within 1% of Bayes) |
 | S117 | `runs/freqsev-zm.js` | Exploration, zero-inflated Poisson (π known) with gamma λ: split pricing with two-statistic frequency credibility on (N, claim-free policies) never lost to BS on the totals (432 worlds, max 1.0000), with BS frequency on N alone once (1.0001); the two-statistic credibility is close to E[φ \| N, Z] at small rates (excess ≤ 1% for λ̄ ≤ 0.2) but up to 118% above it at λ̄ = 2, W = 20 (the Bayes premium uses the ratio N/(W − Z)) |
@@ -2045,3 +2046,20 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* proved (`Core.integral_sq_portLin_sub_le_of_normal`): any predictor solving the normal equations of a span
   beats everything in it, for every law with these second moments. The gap to Bayes in skewed worlds (0.93 vs 0.60)
   is the nonlinearity in N/(W − Z) (S118), which no fixed span of this kind closes.
+- S120. *[numerical]* **Can the span pricer's coefficients be estimated from a portfolio?** (owner 2026-12-05; Finding 72's
+    fix, S119.) `runs/span-fitted.js`, output `span-fitted.out.txt`; the app's layers world (`app/layers.js`), 200 draws
+    per world, paired errors. New in the app: zero-inflated policies (`pi`, preset `ZI_WORLD`: π 0.9, rate 0.2 per
+    policy, CV(λ) 3, 8 policies a year, equal volumes, J 200, T 5), so the table carries Z; and `spanFit`: totals +
+    α(product − totals) + β·z_F(Z/W − Z̄/W̄)ψ̂, α, β by weighted regression of year t's loss rate on the pricers fitted
+    on the other years (stacking). With equal volumes span{1, totals, product} = span{1, T, ψ̂}, so with the Z column
+    this is S119's span. MSE / totals: default world (Poisson, CV 0.3, J 30) product 0.938, span 0.928 (Δ −0.010 ±
+    0.014). Zero-inflated, severity CV 1 / 2 / 4 / 4 with α 2.05: product 0.93 / 0.80 / 0.72 / 0.74, fitted span
+    1.03 / 1.01 / 1.22 / 1.23 (Δ +0.10 ± 0.03 … +0.49 ± 0.20); all five coefficients free is worse (1.13–1.27). Mean α
+    2.2–3.2 with sd 2.7–3.5: the fit extrapolates past the product. Oracle (coefficients regressed on the true levels
+    over 40 000 cohorts): in sample 2–27% below the product, out of sample above it in 3 of 4 worlds (1.02, 0.86, 0.90,
+    0.99 against 0.97, 0.88, 0.84, 0.86). A few extreme cohorts (gamma shapes 1/9 and 1/16) drive the projection: the
+    forecast-combination puzzle (literature §10u). And S118's loss of the split pricer does not appear with fitted
+    pricers: the product beats the totals in every zero-inflated world here.
+  *General:* the span's guarantee is for known coefficients; where it pays (heavy-tailed heterogeneity) they are not
+  estimable at portfolio sizes, so for practice the product stands. Not tried: the closed form (Finding 72) with
+  `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target.
