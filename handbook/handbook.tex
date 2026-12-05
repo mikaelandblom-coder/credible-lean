@@ -1134,10 +1134,10 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
 
 \begin{result}[Mean and variance blended jointly]\label{res:jointBlend}
   Compound-Poisson cells, any volumes, $W = \sum_tw_t$, $\bar X_j$ the weighted mean. Given the cohort,
-  $\Var\bar X_j = \sigma_j^2/W$ and $\Cov(\bar X_j, \hat\sigma_j^2) = \kappa_{3}/W$; $\Var\hat\sigma_j^2 = A\sigma_j^4 + C\kappa_4$ with
+  $\Var\bar X_j = \sigma_j^2/W$ and $\cov(\bar X_j, \hat\sigma_j^2) = \kappa_{3}/W$; $\Var\hat\sigma_j^2 = A\sigma_j^4 + C\kappa_4$ with
   $C \ge 1/W$. With a common severity, so that cohorts differ only in claim rate, the variance's credibility is below the mean's,
   $\zeta_j < Z_j$. Blending $(\mu_j, \sigma_j^2)$ from $(\bar X_j, \hat\sigma_j^2)$ by multidimensional credibility (known
-  collective, $s = \bar\sigma^2/W$, $k = \bar\kappa_3/W$, $D = \det\Var(\bar X_j, \hat\sigma_j^2)$, $\gamma = \Cov(\mu_j, \sigma_j^2)$)
+  collective, $s = \bar\sigma^2/W$, $k = \bar\kappa_3/W$, $D = \det\Var(\bar X_j, \hat\sigma_j^2)$, $\gamma = \cov(\mu_j, \sigma_j^2)$)
   gives for the mean
   \[
     \mathrm{MSE} = \frac{\tau^2 s}{\tau^2 + s} - \frac{(\gamma s - \tau^2k)^2}{(\tau^2 + s)\,D},
@@ -2405,7 +2405,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LayerCut.gislerMse_lt_iff}
   \item[{67. Correlation that rates can ignore, totals cannot.}] With pairwise correlation $r$, $\Var(\sum) = \sum\Var\,(1 + r(n_{\mathrm{eff}} - 1))$. Crop counties (S113): next year's dollar error on a county and its neighbours has 3.0--3.1 times the squared error independence predicts (4.8 with the state's year), while the BLUP's point prediction of the total gains nothing significant.
   \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq}
-  \item[{68. A cohort's variance gains precision from volume only through its mean.}] $\Cov(\bar X_j, \hat\sigma_j^2) = \kappa_3/W$ and $\Var\hat\sigma_j^2 = A\sigma^4 + C\kappa_4$, $C \ge 1/W$, so a blend of $\hat\sigma_j^2$ alone is capped by the years; with a common severity $\zeta_j < Z_j$. Blend the pair $(\mu_j, \sigma_j^2)$ jointly (Result~\ref{res:jointBlend}).
+  \item[{68. A cohort's variance gains precision from volume only through its mean.}] $\cov(\bar X_j, \hat\sigma_j^2) = \kappa_3/W$ and $\Var\hat\sigma_j^2 = A\sigma^4 + C\kappa_4$, $C \ge 1/W$, so a blend of $\hat\sigma_j^2$ alone is capped by the years; with a common severity $\zeta_j < Z_j$. Blend the pair $(\mu_j, \sigma_j^2)$ jointly (Result~\ref{res:jointBlend}).
   \lean{Credibility.VarianceBlend.covariance_sigHat_mean}
   \lean{Credibility.VarianceBlend.coefC_ge}
   \lean{Credibility.VarianceBlend.zeta_lt_bestZ_of_severity}
