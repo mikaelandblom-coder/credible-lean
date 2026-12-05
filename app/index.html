@@ -522,6 +522,12 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div id="l-be" style="margin-bottom:14px"></div>
     <div id="ho-layers"></div>
   </section>
+  <section class="card" aria-labelledby="h-l-prod">
+    <h2 id="h-l-prod">Frequency × severity, exact <span class="sub">known collective, no simulation</span></h2>
+    <p class="sub" style="margin:0 0 8px">One cohort, mean claim 1. Poisson claim counts with a gamma frequency level, claim sizes with a level of their own and a constant per-claim spread σ. The product (one z on the claim rate times one z on the mean claim) against one z on the totals: both errors in closed form, summed over the claim-count law.</p>
+    <div id="p-sliders"></div>
+    <div id="p-out"></div>
+  </section>
   </div>
 
   <!-- ===================== Trend lines ===================== -->
@@ -1923,6 +1929,36 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     lExact = LY.exact(lWorld); lFloor = LY.floors(lWorld, lExact);
     lRenderDraw(); lRenderFloor(); lRenderMany();
   }
+
+  // ---------- the product's exact error (Layers.productMse; Findings 71–72)
+  const ps = { lambda: 0.2, cvF: 0.6, W: 40, cvY: 0.5, sigma: 1.5 };
+  const P_SLIDERS = [
+    { key: 'lambda', label: 'Claims per unit of volume λ', min: 0.05, max: 1, step: 0.05, fmt: (v) => v.toFixed(2) },
+    { key: 'cvF', label: 'Spread of the frequency levels <span class="sub">(CV φ)</span>', min: 0.05, max: 1.5, step: 0.05, fmt: (v) => v.toFixed(2) },
+    { key: 'W', label: 'Volume of the cohort W', min: 1, max: 2000, step: 1, fmt: (v) => v },
+    { key: 'cvY', label: 'Spread of the severity levels <span class="sub">(CV ψ)</span>', min: 0.05, max: 2, step: 0.05, fmt: (v) => v.toFixed(2) },
+    { key: 'sigma', label: 'Per-claim spread <span class="sub">(σ / mean claim)</span>', min: 0.1, max: 4, step: 0.1, fmt: (v) => v.toFixed(1) },
+  ];
+  function pRender() {
+    const r = LY.productMse(ps), rm = (m) => Math.sqrt(m) / ps.lambda;
+    const rows = [0.1, 0.25, 0.5, 1, 2].map((c) => { const x = LY.productMse(Object.assign({}, ps, { cvY: c })); return `<tr><td>${c}</td><td>${x.ratio.toFixed(3)}</td></tr>`; }).join('');
+    $('p-out').innerHTML = `<table><thead><tr><th></th><th>Root error, % of the mean pure premium</th></tr></thead><tbody>
+      <tr><td>Product φ̂ψ̂</td><td>${pct(rm(r.product), 1)}</td></tr><tr><td>One z on the totals</td><td>${pct(rm(r.totals), 1)}</td></tr></tbody></table>
+      <p class="sub" style="margin:6px 0 0">Mean squared error: product ÷ totals = <b>${r.ratio.toFixed(3)}</b>; the product saves ${pct(r.gap / r.totals, 1)} of the totals’ squared error. The two coincide where CV ψ = CV φ · σ (here ${r.cvEqual.toFixed(2)}): k = σ²/τ<sub>Y</sub>² = ${r.k.toFixed(2)} against α = 1/CV φ² = ${r.alpha.toFixed(2)}. Ratio at other severity spreads (others as set):</p>
+      <table><thead><tr><th>CV ψ</th><th>product ÷ totals</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="sub" style="margin:6px 0 0"><span class="badge proved">proved</span> The error given the claim count (${lean(LY.LEAN.purePremium)}) and the ranking, never above 1 when the frequency posterior mean is affine in the count, as under Poisson–gamma (${lean(LY.LEAN.splitTotals)}). Not shown: a heavy “few bad risks” frequency mix can put the totals a few percent ahead (Finding 72), and this card does not draw it.</p>`;
+  }
+  for (const s of P_SLIDERS) {
+    const row = document.createElement('div'); row.className = 'row';
+    const id = 'ps-' + s.key;
+    row.innerHTML = `<label for="${id}">${s.label}</label><input type="range" id="${id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${ps[s.key]}"><output></output>`;
+    $('p-sliders').appendChild(row);
+    const inp = row.querySelector('input'), out = row.querySelector('output');
+    const show = () => { out.textContent = s.fmt(+inp.value); };
+    show();
+    inp.addEventListener('input', () => { ps[s.key] = +inp.value; show(); pRender(); });
+  }
+  pRender();
 
   // ---------- cohort trend lines (app/lines.js: world, the fits from the data alone, the joint floor)
   const TL = window.Lines;

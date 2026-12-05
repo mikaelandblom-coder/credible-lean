@@ -788,3 +788,6 @@ what was built, studied and proved. Order as they stood in the plan.
 - Finding 71–72 (2026-12-05): the product φ̂ψ̂ (BS on the claim rate × BS on the mean claim, claim counts as volumes) is a fit
   of the layers card (`Layers.freqSevFit`, row "Frequency × severity"); beats the single z on the totals in the
   Poisson–gamma world (127 against 136 % of the joint blend, S119-style ranking), no floor column. Test in `layers.test.js`.
+- Finding 71–72 exact card (2026-12-05): `Layers.productMse` (closed form of the product's and BS-totals' known-collective error
+  summed over the negative binomial count law) and the card "Frequency × severity, exact" in the Layers tab, with the
+  equality point CV ψ = CV φ·σ; Monte Carlo, grid ratio ≤ 1 and equality checked in `layers.test.js`.

@@ -41,6 +41,7 @@
     csum: 'LayerMoments.covariance_csum', disjoint: 'LayerMoments.covariance_csum_disjoint',
     equi: 'LayerMoments.bestZ_bands_of_equidispersed', streams: 'LayerMoments.covariance_csum_streams',
     price: 'Layers.integral_plugInPrice_closed', excess: 'Layers.diagonal_excess_pos',
+    purePremium: 'FreqSev.mse_purePremium', splitTotals: 'FreqSev.split_le_affine_of_condExp_affine',
   };
 
   const DEFAULTS = {
@@ -346,6 +347,37 @@
     return out;
   }
 
+  // ---------------------------------------------------------------- the product's exact error (Findings 71–72)
+
+  /**
+   * Known-collective error of one cohort of volume W, in units where the mean claim is 1, for two pricers of the pure
+   * premium φψ. World: claims N ~ Poisson(φW) with φ ~ Gamma (mean lambda, CV cvF), claim sizes with mean ψ (mean 1,
+   * CV cvY across cohorts) and per-claim standard deviation sigma (a constant), independent of φ. The product φ̂ψ̂ is
+   * BS on the rate times BS on the size (z_Y(n) = n/(n + k), k = σ²/τ_Y²); given N = n,
+   *   E[(φ̂ψ̂ − φψ)² | n] = φ̂ₙ² τ_Y²(1 − z_Y(n)) + μ₂ Var(φ | n),  φ̂ₙ = (α + n)/(β + W) = E[φ | n],  μ₂ = 1 + τ_Y²
+   * (Finding 71's formula; Poisson–gamma conjugacy is Finding 72's hypothesis), summed over the negative binomial law of n.
+   * Totals: BS on T/W with level φψ, τ_P² = (τ_F² + λ²)μ₂ − λ², noise s = λ(σ² + μ₂)/W; error τ_P²s/(τ_P² + s).
+   * Returns both errors, their ratio (≤ 1: FreqSev.split_le_affine_of_condExp_affine), the gap, and the equality point:
+   * the product equals the totals iff k = α, i.e. cvY = cvF·σ.
+   */
+  function productMse(q) {
+    const { lambda, cvF, W, cvY, sigma } = q;
+    const al = 1 / (cvF * cvF), be = al / lambda, tau2 = cvY * cvY, s2 = sigma * sigma, mu2 = 1 + tau2;
+    const k = s2 / tau2, mean = W * lambda, sd = Math.sqrt(mean + mean * mean * cvF * cvF);
+    const nmax = Math.min(Math.ceil(mean + 14 * sd + 50), 400000);
+    let lp = al * Math.log(be / (be + W)), prod = 0, mass = 0;
+    const lr = Math.log(W / (be + W));
+    for (let n = 0; n <= nmax; n++) {
+      const pn = Math.exp(lp), ph = (al + n) / (be + W), zY = n / (n + k);
+      prod += pn * (ph * ph * tau2 * (1 - zY) + mu2 * (al + n) / ((be + W) * (be + W)));
+      mass += pn;
+      lp += Math.log((al + n) / (n + 1)) + lr;
+    }
+    const tauF2 = al / (be * be), tauP2 = (tauF2 + lambda * lambda) * mu2 - lambda * lambda, sN = lambda * (s2 + mu2) / W;
+    const totals = tauP2 * sN / (tauP2 + sN);
+    return { product: prod / mass, totals, ratio: prod / mass / totals, gap: totals - prod / mass, k, alpha: al, cvEqual: cvF * sigma };
+  }
+
   // ---------------------------------------------------------------- matrix blend or split? (Finding 63)
 
   /**
@@ -412,5 +444,5 @@
     return lines.join('\n') + '\n';
   }
 
-  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, simulate, toCSV };
+  return { DEFAULTS, LEAN, FITS, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, productMse, simulate, toCSV };
 });

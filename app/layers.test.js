@@ -109,6 +109,31 @@ test('Frequency × severity (Findings 71–72): factors in range, and the produc
   assert.ok(s.freqSev.mse < 0.95 * s.unsplit.mse, `${s.freqSev.mse} vs ${s.unsplit.mse}`);
 });
 
+test('Exact error of the product against BS on the totals (Finding 71): Monte Carlo, never above 1, equality at cvY = cvF·σ', () => {
+  const r = E.rng(11);
+  for (const q of [{ lambda: 0.5, cvF: 0.8, W: 6, cvY: 0.6, sigma: 1.5 }, { lambda: 0.2, cvF: 1, W: 40, cvY: 0.4, sigma: 0.8 }]) {
+    const ex = L.productMse(q), al = 1 / (q.cvF * q.cvF), be = al / q.lambda, k = q.sigma ** 2 / q.cvY ** 2, n0 = 200000;
+    let sp = 0, st = 0;
+    const tauF2 = al / be ** 2, lam = q.lambda, mu2 = 1 + q.cvY ** 2, tauP2 = (tauF2 + lam * lam) * mu2 - lam * lam, sN = lam * (q.sigma ** 2 + mu2) / q.W, zT = tauP2 / (tauP2 + sN);
+    for (let i = 0; i < n0; i++) {
+      const phi = r.gamma(al) / be, psi = 1 + q.cvY * r.normal(), n = r.poisson(phi * q.W);
+      const T = n * psi + Math.sqrt(n) * q.sigma * r.normal();
+      const ph = (al + n) / (be + q.W), zy = n / (n + k), ps = n > 0 ? 1 + zy * (T / n - 1) : 1;
+      sp += (ph * ps - phi * psi) ** 2;
+      st += (lam + zT * (T / q.W - lam) - phi * psi) ** 2; // the totals' BS with the known collective (mean λ)
+    }
+    assert.ok(Math.abs(sp / n0 / ex.product - 1) < 0.03, `product ${sp / n0} vs ${ex.product}`);
+    assert.ok(Math.abs(st / n0 / ex.totals - 1) < 0.03, `totals ${st / n0} vs ${ex.totals}`);
+    assert.ok(ex.ratio < 1 && ex.gap > 0);
+  }
+  let worst = 0;
+  for (const lambda of [0.05, 0.2, 1]) for (const cvF of [0.05, 0.3, 1]) for (const W of [1, 20, 500]) for (const cvY of [0.05, 0.3, 1]) for (const sigma of [0.3, 1, 3])
+    worst = Math.max(worst, L.productMse({ lambda, cvF, W, cvY, sigma }).ratio);
+  assert.ok(worst <= 1 + 1e-9, `worst ratio ${worst}`);
+  const eq = L.productMse({ lambda: 0.3, cvF: 0.7, W: 25, cvY: 0.7 * 1.2, sigma: 1.2 });
+  assert.ok(Math.abs(eq.ratio - 1) < 1e-9 && Math.abs(eq.k - eq.alpha) < 1e-9, `${eq.ratio}`);
+});
+
 test('Every Lean name the card links is a proved declaration', () => {
   for (const k in L.LEAN) assert.ok(provedSet().has('Credibility.' + L.LEAN[k]), L.LEAN[k]);
 });
