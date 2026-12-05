@@ -1225,7 +1225,10 @@ severity) are such predictors, and so is the matrix blend.
   $\alpha$ from $0.15$ to $7$. The Bayes frequency stays far ahead in skewed worlds ($0.60$ against $0.93$).
   The guarantee needs the best coefficients. Fitted from a portfolio by held-out years (S120), the span ties the
   product in an ordinary world and loses to it by $10$--$50\%$ in the skewed zero-inflated worlds where it pays with
-  known coefficients: there a few extreme cohorts drive the coefficients.
+  known coefficients: there a few extreme cohorts drive the coefficients. By the closed form instead (S121: Gram
+  matrix from the fitted severity moments and the cohorts' $(N, Z)$, the cross moments $\mathbb E[\varphi\, g(N, Z)]$
+  from a held-out year's claim counts) it beats the product only on large portfolios ($10$ years, $1000$ cohorts:
+  $0.82$ against $0.90$ of the totals' MSE); at $200$ cohorts and $5$ years it does not.
 \end{remark}
 
 \begin{lemma}[Bühlmann--Straub severity reproduces $\mathbb E{[T\psi\mid N]}$]\label{lem:FreqSev_bsSev}

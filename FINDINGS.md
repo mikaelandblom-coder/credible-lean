@@ -1558,4 +1558,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    coefficients regressed on the true levels over 40 000 cohorts lose out of sample in 3 of 4 such worlds: a few extreme
    cohorts drive the projection (the forecast-combination puzzle). With fitted pricers S118's loss also disappears:
    the product beats the totals in all of them (0.72–0.93). For practice: price with the product; the span is
-   a known-moment result. Open: the closed form with `E[φ g(N, Z)]` from held-out counts (no severity noise in the target).
+   a known-moment result.
+   **By the closed form, it pays only on large portfolios (S121, 2026-12-05; `studies/runs/span-fitted.js`, column
+   `closed`).** G from the fitted `(m_Y, τ_Y², σ²)` and each cohort's `(N, Z)`, h = `E[φ g(N, Z)]` from a held-out
+   year's claim rate against g on the other years, fold prices averaged: better than stacking in 3 of S120's 4 skewed
+   worlds (0.78–0.95 against 1.03–1.23 / totals; at severity CV 2, 1.29 against 1.01: a few draws blow up), but at J 200,
+   T 5 never better than the product (Δ +0.02 to +0.49, all within 1.5 SE).
+   With 10 years it is ahead: 0.72 against 0.86 (J 200), 0.82 against 0.90 at J 1000 (Δ −0.084 ± 0.022). With the true
+   rates in h it beats the product at every size, so the gap is the noise of the counts target. For practice: the
+   product on typical portfolios; the closed-form span only with thousands of cohort-years of policy-level counts.

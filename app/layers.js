@@ -297,7 +297,7 @@
     const tau2 = K > 1 ? Math.max(c * (Bm * K / (K - 1) - s2 * K / Nall), 0) : 0;
     const zY = nj.map((x) => (tau2 > 0 && x > 0 ? tau2 / (tau2 + s2 / x) : 0));
     const psi = Yj.map((y, j) => m + zY[j] * (y - m));
-    return { rates: phi.map((f, j) => f * psi[j]), phi, psi, zF, zY, tauY2: tau2, sigma2: s2 };
+    return { rates: phi.map((f, j) => f * psi[j]), phi, psi, zF, zY, mY: m, tauY2: tau2, sigma2: s2 };
   }
 
   /** BS on the totals (one z, the same as `unsplit`: 1ᵀ of the layer moment estimator is the scalar one). */
@@ -532,5 +532,5 @@
     return lines.join('\n') + '\n';
   }
 
-  return { DEFAULTS, ZI_WORLD, LEAN, FITS, totalsFit, spanRegressors, spanFit, drawPolicies, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, productMse, simulate, toCSV };
+  return { DEFAULTS, ZI_WORLD, LEAN, FITS, totalsFit, freqSevFit, spanRegressors, spanFit, drawPolicies, bandStats, affine, cohortMoments, countMoments, makeWorld, exact, drawCell, draw, layerLosses, mbs, fit, mseTotal, floors, breakEvenMoments, breakEven, productMse, simulate, toCSV };
 });

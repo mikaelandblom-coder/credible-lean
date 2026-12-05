@@ -399,7 +399,9 @@ by moving it back above as `- [ ]`.)
   product fit already covers. Return only if real data carry policy-level counts with excess zeros.
   *Tried 2026-12-05 (S120):* the zero-inflated world is in the app (`ZI_WORLD`, table with Z) and `spanFit` (held-out-year
   stacking) is in `app/layers.js` but not in the fit list: it ties the product in ordinary worlds and loses to it by
-  10–50% in the skewed zero-inflated ones; the product beats the totals there. Left: the closed form with counts only.
+  10–50% in the skewed zero-inflated ones; the product beats the totals there. *Tried (S121):* the closed form with
+  counts-only targets (`studies/runs/span-fitted.js`, not in the app) ties or trails the product at J 200, T 5 and beats it
+  only at 10 years (J 1000: 0.82 vs 0.90). Stays parked.
 - *Parked (2026-12-02, leads from an external review of the paper; none checked yet, each needs a literature
   search first).* (1) *Done 2026-12-02* (`RatioUnits.lean`; it is Ohlsson & Johansson 2006, §3; open: a tariff
   fitted on the same data).

@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S120, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S121, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S121 | `runs/span-fitted.js` | S120 with Finding 72's closed form (G from the fitted severity numbers and (N, Z); h = E[φ g(N, Z)] from held-out counts, fold prices averaged): better than stacking in 3 of 4 worlds, but at J 200, T 5 still behind the product (Δ +0.02 to +0.49, all within 1.5 SE); ahead at T 10 (0.72 vs 0.86, Δ −0.14 ± 0.12) and at J 1000, T 10 (0.82 vs 0.90, Δ −0.084 ± 0.022) |
 | S120 | `runs/span-fitted.js` | Finding 72's span pricer with coefficients from the data (held-out-year stacking on the app's layers world): ties the product in the default world (Δ −0.010 ± 0.014); in zero-inflated worlds (π 0.9, CV(λ) 3, J 200) loses to it by 10–50% (2.3–3.2 SE); even oracle coefficients from 40 000 cohorts lose out of sample in 3 of 4; the fitted product beats the totals there (0.72–0.93) |
 | S119 | `runs/freqsev-zm-span.js` | Fix for S118: the best linear predictor in {1, T, ψ̂, Nψ̂, Zψ̂} never loses to split or totals (486 ZIP worlds, max 0.9984; S118 counterexample 1.016 → 0.927) and gains up to 11% over the better of the two; the best α-blend of split and totals also never loses (max 0.9996, counterexample 0.997); Bayes still far ahead in skewed worlds (0.598) |
 | S118 | `runs/freqsev-zm-bound.js` | S117's open question settled: split with the best affine frequency in (N, Z) can lose to BS on the totals (ZIP, CV(λ) 3, CV(ψ) 4: 1.016; 26 of 486 worlds; 86 of 6400 in a wider sweep), also when fitted with weight E[ψ̂² \| N] (up to 1.004); none at CV(λ) ≤ 1; with N/(W − Z) as third statistic never (≤ 0.9973, within 1% of Bayes) |
@@ -2062,4 +2063,31 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     pricers: the product beats the totals in every zero-inflated world here.
   *General:* the span's guarantee is for known coefficients; where it pays (heavy-tailed heterogeneity) they are not
   estimable at portfolio sizes, so for practice the product stands. Not tried: the closed form (Finding 72) with
-  `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target.
+  `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target. *Tried in S121.*
+- S121. *[numerical]* **The span pricer by its closed form: counts-only targets** (owner 2026-12-05; Finding 72 "Closed
+    form of the span pricer", S120's open item.) `runs/span-fitted.js` (column `closed`), output `span-fitted.out.txt`;
+    the same worlds and draws as S120, plus ZI severity CV 4 at T 10 and at J 1000, T 10. Equal volumes only. Per held-out
+    year t: the severity numbers (m_Y, τ_Y², σ²) from `freqSevFit` on the other years (now returns `mY`), the regressors
+    r = (1, T/W, ψ̂, (N/W)ψ̂, (Z/W)ψ̂) per unit of volume on those years, G = Σⱼ L M(Nⱼ) Lᵀ in closed form (no
+    squared losses), h = Σⱼ (N_jt/w_jt)·g(Nⱼ, Zⱼ), g = (m_Y, μ₂N/W, a(N), (N/W)a(N), (Z/W)a(N)); the fold's
+    coefficients price the fold's regressors, and the T fold prices are averaged. (Stacking G, h over folds and
+    applying them to the all-year regressors mixes T − 1 and T years: 5–8 points worse in a 100-draw check.) Diagnostic
+    `h true`: the same with the cohorts' true rates in h (regression on the truth, not a fit). MSE / totals, Δ to the
+    product ± SE:
+    | world | product | stacking (S120) | closed | Δ closed | h true |
+    |---|---|---|---|---|---|
+    | ZI, severity CV 1 | 0.931 | 1.027 | 0.951 | +0.021 ± 0.021 | 0.779 |
+    | ZI, CV 2 | 0.802 | 1.010 | 1.293 | +0.490 ± 0.334 | 0.782 |
+    | ZI, CV 4 | 0.717 | 1.222 | 0.778 | +0.061 ± 0.098 | 0.716 |
+    | ZI, CV 4, α 2.05 | 0.738 | 1.226 | 0.876 | +0.139 ± 0.135 | 0.807 |
+    | ZI, CV 4, T 10 | 0.863 | 1.042 | 0.724 | −0.139 ± 0.120 | 0.692 |
+    | ZI, CV 4, J 1000, T 10 | 0.902 | 1.118 | 0.819 | −0.084 ± 0.022 | 0.833 |
+    The closed form removes most of stacking's loss in 3 of 4 S120 worlds (the squared losses no longer enter; at CV 2 a
+    few draws blow up), and with the true rates in
+    h it beats the product by up to 22%, so what remains is the noise of the counts target: about 1.6 claims per
+    cohort-year. At J 200, T 5 it does not beat the product (no Δ beyond 1.5 SE, CV 2 with a few draws that blow up);
+    with 10 years it is ahead, at J 1000 by 3.7 SE, where even S120's oracle coefficients lose out of sample (0.999
+    vs 0.968).
+  *General:* the span's coefficients are estimable, but only through the closed form (moments from the severity fit,
+  counts-only targets), and only on large portfolios (here 1000 cohorts × 10 years × 8 policies). At typical sizes
+  the product stands. Not tried: shrinking h towards its value under the product (a blend of the two pricers).

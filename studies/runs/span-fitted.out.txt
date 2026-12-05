@@ -1,29 +1,40 @@
 Span pricer with fitted coefficients (Finding 72's fix) against the product and the totals. 200 draws per world.
-Zero-inflated preset (app ZI_WORLD): {"pi":0.9,"lambda":0.2,"cvF":3,"cvS":1,"volume":8,"spread":0,"J":200}; T 5 years, cuts [20, 100], θ 10.
+Zero-inflated preset (app ZI_WORLD): {"pi":0.9,"lambda":0.2,"cvF":3,"cvS":1,"volume":8,"spread":0,"J":200}; T 5 years unless stated, cuts [20, 100], θ 10.
 MSE / MSE of the totals; Δ = paired difference to the product (/ totals) ± SE; coef = mean fitted (α, β).
+closed = Finding 72's closed form, h from held-out counts (S121); [h true] = the same with the true rates in h.
 
 default (Poisson, gamma levels CV 0.3, unequal volumes, J 30; no Z)
-  product 0.9379  lean 0.9278 (Δ -0.0100 ± 0.0135)  full 0.9353 (Δ -0.0026 ± 0.0157)
+  product 0.9379  lean 0.9278 (Δ -0.0100 ± 0.0135)  full 0.9353 (Δ -0.0026 ± 0.0157)  closed —
   lean coef 0.87 (sd 0.70)
   oracle (6000 cohorts): in sample product 0.9379, span 0.9269; out of sample product 0.9515, span 0.9469; coef 0.02, 0.25, 0.74
 
 zero-inflated, S119 region, severity CV 1 (α 2.5)
-  product 0.9305  lean 1.0270 (Δ 0.0965 ± 0.0304)  full 1.1332 (Δ 0.2027 ± 0.0477)
+  product 0.9305  lean 1.0270 (Δ 0.0965 ± 0.0304)  full 1.1332 (Δ 0.2027 ± 0.0477)  closed 0.9511 (Δ 0.0206 ± 0.0211)  [h true 0.7786]
   lean coef 2.18, 1.47 (sd 2.71, 3.57)
   oracle (40000 cohorts): in sample product 0.9305, span 0.9128; out of sample product 0.9694, span 1.0238; coef -0.12, 0.10, 1.01, 1.55
 
 zero-inflated, severity CV 2 (α 2.5)
-  product 0.8022  lean 1.0103 (Δ 0.2081 ± 0.0657)  full 1.2114 (Δ 0.4091 ± 0.0887)
+  product 0.8022  lean 1.0103 (Δ 0.2081 ± 0.0657)  full 1.2114 (Δ 0.4091 ± 0.0887)  closed 1.2926 (Δ 0.4903 ± 0.3344)  [h true 0.7820]
   lean coef 2.85, 2.11 (sd 3.20, 5.15)
   oracle (40000 cohorts): in sample product 0.8022, span 0.7330; out of sample product 0.8812, span 0.8615; coef -0.07, -0.74, 1.87, 1.22
 
 zero-inflated, severity CV 4 (α 2.5)
-  product 0.7165  lean 1.2215 (Δ 0.5051 ± 0.2181)  full 1.2559 (Δ 0.5394 ± 0.2761)
+  product 0.7165  lean 1.2215 (Δ 0.5051 ± 0.2181)  full 1.2559 (Δ 0.5394 ± 0.2761)  closed 0.7775 (Δ 0.0610 ± 0.0980)  [h true 0.7157]
   lean coef 3.24, 2.11 (sd 3.54, 9.29)
   oracle (40000 cohorts): in sample product 0.7165, span 0.5203; out of sample product 0.8409, span 0.9014; coef -0.18, -0.95, 2.22, 2.41
 
 zero-inflated, severity CV 4, α 2.05 (claim CV ≈ 6; S119: CV(ψ) 4, σ/m 10)
-  product 0.7377  lean 1.2263 (Δ 0.4886 ± 0.2032)  full 1.2673 (Δ 0.5297 ± 0.2598)
+  product 0.7377  lean 1.2263 (Δ 0.4886 ± 0.2032)  full 1.2673 (Δ 0.5297 ± 0.2598)  closed 0.8764 (Δ 0.1387 ± 0.1351)  [h true 0.8067]
   lean coef 3.03, 1.82 (sd 3.51, 9.58)
   oracle (40000 cohorts): in sample product 0.7377, span 0.5683; out of sample product 0.8649, span 0.9930; coef -0.25, -0.70, 1.98, 2.03
+
+zero-inflated, severity CV 4, T 10 (S121: more years)
+  product 0.8625  lean 1.0422 (Δ 0.1797 ± 0.1725)  full 1.3467 (Δ 0.4842 ± 0.1866)  closed 0.7236 (Δ -0.1389 ± 0.1197)  [h true 0.6919]
+  lean coef 7.89, 2.24 (sd 9.30, 10.00)
+  oracle (40000 cohorts): in sample product 0.8625, span 0.6221; out of sample product 0.8563, span 0.8366; coef -0.21, -2.16, 3.35, 2.76
+
+zero-inflated, severity CV 4, J 1000, T 10 (S121: more cohorts and years)
+  product 0.9024  lean 1.1176 (Δ 0.2152 ± 0.1157)  full 1.5156 (Δ 0.6132 ± 0.1339)  closed 0.8186 (Δ -0.0838 ± 0.0224)  [h true 0.8326]
+  lean coef 5.77, 1.01 (sd 8.11, 5.27)
+  oracle (200000 cohorts): in sample product 0.9024, span 0.8323; out of sample product 0.9680, span 0.9991; coef -0.09, -1.25, 2.31, 1.38
 
