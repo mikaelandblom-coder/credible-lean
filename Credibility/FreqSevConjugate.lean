@@ -291,30 +291,45 @@ theorem condExp_mul_bsSev (hn : n ≤ mΩ) {T N : Ω → ℝ} {m σ2 τ2 : ℝ} 
   set k := σ2 / τ2 with hk
   have hk0 : 0 < k := div_pos hσ hτ
   have hq : ∀ ω, 0 < N ω + k := fun ω => by linarith [hN0 ω]
-  -- the weight `1/(N + k)` is known to the counts and bounded by `1/k`
+  have hcb : ∀ ω, |(N ω + k)⁻¹| ≤ k⁻¹ := fun ω => by
+    rw [abs_of_pos (inv_pos.2 (hq ω))]
+    exact inv_anti₀ hk0 (by linarith [hN0 ω])
+  -- `TŜ = Σₜ fₜ gₜ`: weights `f = (k m/(N + k), 1/(N + k))`, known to the counts and bounded,
+  -- times `g = (T, T²)`, whose conditional means are given
   have hc : StronglyMeasurable[n] (fun ω => (N ω + k)⁻¹) :=
     ((hN.measurable.add_const k).inv).stronglyMeasurable
-  have hcb : ∀ᵐ ω ∂P, ‖(N ω + k)⁻¹‖ ≤ k⁻¹ := ae_of_all _ fun ω => by
-    rw [Real.norm_eq_abs, abs_of_pos (inv_pos.2 (hq ω))]
-    exact inv_anti₀ hk0 (by linarith [hN0 ω])
-  have iT : Integrable T P := hT.integrable one_le_two
-  have iT2 : Integrable (fun ω => T ω ^ 2) P := hT.integrable_sq
-  have ig : Integrable (fun ω => k * m * T ω + T ω ^ 2) P := (iT.const_mul (k * m)).add iT2
+  let f : Fin 2 → Ω → ℝ := ![fun ω => k * m * (N ω + k)⁻¹, fun ω => (N ω + k)⁻¹]
+  let g : Fin 2 → Ω → ℝ := ![T, fun ω => T ω ^ 2]
+  let G : Fin 2 → Ω → ℝ := ![fun ω => N ω * m, fun ω => N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)]
+  have hf : ∀ t, StronglyMeasurable[n] (f t) := by
+    intro t; fin_cases t
+    exacts [stronglyMeasurable_const.mul hc, hc]
+  have hfC : ∀ t ω, |f t ω| ≤ (|k * m| + 1) * k⁻¹ := by
+    intro t ω; fin_cases t
+    · simp only [f, Fin.zero_eta, Matrix.cons_val_zero]
+      rw [abs_mul]
+      calc |k * m| * |(N ω + k)⁻¹| ≤ |k * m| * k⁻¹ :=
+            mul_le_mul_of_nonneg_left (hcb ω) (abs_nonneg _)
+        _ ≤ (|k * m| + 1) * k⁻¹ :=
+            mul_le_mul_of_nonneg_right (by linarith) (inv_nonneg.2 hk0.le)
+    · simp only [f, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+      exact (hcb ω).trans (le_mul_of_one_le_left (inv_nonneg.2 hk0.le)
+        (by linarith [abs_nonneg (k * m)]))
+  have hg : ∀ t, Integrable (g t) P := by
+    intro t; fin_cases t
+    exacts [hT.integrable one_le_two, hT.integrable_sq]
+  have hG : ∀ t, P[g t | n] =ᵐ[P] G t := by
+    intro t; fin_cases t
+    exacts [h₁, h₂]
+  have key := condExp_sum_mul hn hf hfC hg hG
   have hfun : (fun ω => T ω * ((k * m + T ω) / (N ω + k)))
-      = (fun ω => (N ω + k)⁻¹) * fun ω => k * m * T ω + T ω ^ 2 := by
-    funext ω; simp only [Pi.mul_apply]; field_simp [(hq ω).ne']
+      = fun ω => ∑ t, f t ω * g t ω := by
+    funext ω
+    simp only [Fin.sum_univ_two, f, g, Matrix.cons_val_zero, Matrix.cons_val_one]
+    field_simp [(hq ω).ne']
   rw [hfun]
-  have hg : P[fun ω => k * m * T ω + T ω ^ 2 | n]
-      =ᵐ[P] fun ω => k * m * (N ω * m) + (N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)) := by
-    refine (condExp_add (iT.const_mul (k * m)) iT2 n).trans ?_
-    have e1 : P[fun ω => k * m * T ω | n] =ᵐ[P] fun ω => k * m * (N ω * m) :=
-      (condExp_smul (k * m) T n).trans (by
-        filter_upwards [h₁] with ω hω; simp [hω])
-    filter_upwards [e1, h₂] with ω hω1 hω2
-    simp only [Pi.add_apply, hω1, hω2]
-  refine (condExp_stronglyMeasurable_mul_of_bound hn hc ig k⁻¹ hcb).trans ?_
-  filter_upwards [hg] with ω hω
-  simp only [Pi.mul_apply, hω]
+  refine key.trans (ae_of_all _ fun ω => ?_)
+  simp only [Fin.sum_univ_two, f, G, Matrix.cons_val_zero, Matrix.cons_val_one]
   have hσk : σ2 = k * τ2 := by rw [hk]; field_simp
   rw [hσk]; field_simp [(hq ω).ne']; ring
 

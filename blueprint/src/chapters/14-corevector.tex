@@ -1234,6 +1234,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{lemma}
 \begin{proof}
   \leanok
+  \uses{lem:FreqSev_condLinMse}
   Pull the bounded weight $1/(N + k)$ out: $\mathbb E[T\hat S\mid n] = (k m_Y\cdot N m_Y + N\sigma^2 + N^2(m_Y^2 + \tau_Y^2))/(N + k)$,
   and $k m_Y^2 + \sigma^2 = k(m_Y^2 + \tau_Y^2)$.
 \end{proof}
