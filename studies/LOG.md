@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S128, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S129, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -111,6 +111,7 @@ continue the numbering here; the full text and its trust label are below.
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
 | S128 | `runs/cas-schedulep.js wkcomp` (section 4) | Practice, S127's year effect as an AR(1) common shock cov = c·φ^|s−t| on workers' comp: pair products by year lag give φ̂ = 0.98 ± 0.01 (grid edge; the shock is a trend, variogram rising to lag 7, R² 6.1% against 0.9-1.7% for independent years), the cell-level BLUP with the AR forecast of the target-year shock beats BS by 36 ± 7% (large third 42 ± 8%) held out, but so does the one-line BS + last year's portfolio residual (41 ± 7%), AY 1997 loses +9 to +15% with either, and the AR(1) gain is a trend carry-forward available only if lag-10 values of the last year are known; other liability and commercial auto: c ≈ 0, no AR gain |
+| S129 | `runs/cas-realtime.js` (`cas-schedulep-data.py … lags`) | Practice, S128's BS + η in real time on workers' comp (η from the immature lag-1 diagonal instead of lag 10): the lag-1 portfolio residual tracks the lag-10 one (correlation 0.93 over ten AYs) but at 1/2.3 of its size; held out, raw η₁ gains -20 ± 3% over BS (S128's lag-10 η: -41 ± 7%), η₁ scaled by the fitted slope -29 ± 7% (large third -34 ± 9%), the pooled level ratio (0.94-1.0) does nothing; η from an older, more mature column is worse (lag 2: -13, lag 3: +4); AY 1997 loses +3 raw, +20 scaled; the slope is fitted on lag-10 values not yet known in real time |
 | S127 | `runs/cas-schedulep.js wkcomp|comauto` (`cas-schedulep-data.py`) | Practice, S126 repeated on CAS Schedule P workers' compensation (80 companies) and commercial auto (103): the year effect repeats in workers' comp and is far stronger (shock c = 10.8e-3 ± 2.4e-3, ρ̂ by pair volume 0.06 → 0.89, year-effect test p < 1e-4 in the middle and large thirds; it is a trend, 0.80 → 0.55) and is absent in commercial auto (c = 0, ρ̂ ≈ 0); held out, the shock form still does not beat BS, corrBS gains 3-5% in every third in workers' comp (small half −2.7 ± 0.8, ρ = 0 the same) and −2.8 ± 1.4 in the small half of commercial auto, so the gain is per-company noise variances, not ρ, in all three lines |
 | S126 | `runs/cas-schedulep.js` (`cas-schedulep-data.py`) | Practice, CAS Schedule P other liability (131 companies × AY 1988-96, lag-10 loss ratio, volume = net premium, z 0.07–1.00): between-company correlation is small and shows only among the biggest (pair-volume ρ̂ 0 below $3M, 0.05 at 3–30M, 0.25 ± 0.24 above; year-effect test p 0.013 only in the top premium third), shock-shaped not eq. (16)-shaped but not significant (c = 3.0e-3 ± 3.4e-3); held out the shock form ties BS (+0.0 ± 0.8), corrBS gains 7% on the small half (−6.8 ± 1.8) with ρ = 0 the same, the fitted thesis table is independent (θ̂ = 0) |
 | S125 | `runs/eumtpl-span.js` (`pg15-data.py`) | Practice, pg15training (100,021 policies, 2 years, 471 SubGroup2 cohorts of ~90 policies, N = PPD+BI claims, Z claim-free), each year held out in turn: product and α-blend beat BS on the totals by 14–16% (level-matched −15.3 ± 4.1 / −15.5 ± 3.8; both directions agree, −10.7 / −18.8) while the Z column adds nothing (span − blend2 +0.7 ± 1.3 pts; in-sample ceiling +0.2 ± 0.4; Z coefficient −0.28 or +0.60 in sample); the gain is the frequency×severity split (severity credibility 0, frequency 0.76 against 0.26 on the totals). Z thread closed |
@@ -2298,3 +2299,33 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* a common year effect that is a trend is not learned by independent-years K (S127, confirmed here by the variogram), and the gain from
   forecasting it is carried by the *most recent common shock*, not by the covariance form; the Lean target stays the Goldberger form with
   Cov(x, e_k) = c φ^(k-s) (Step 3 of `notes/card-data.md`), where a negative per-period weight is the expected finding. Not added to PLAN.md Pending.
+- S129. *[numerical]* **BS plus η in real time: workers' compensation, η from immature diagonals** (owner 2026-12-06).
+    `runs/cas-realtime.js` (output `.out.txt`); `cas-schedulep-data.py … wkcomp lags` now also writes `data/cas-wkcomp-lags.csv` (every development
+    lag 1-10, 132 companies x 10 AYs x 10 lags; the lag-10 file is unchanged). No literature search (none needed: same design as S128).
+    **Design.** Pricing AY k at the end of calendar year k-1, AY s ≤ k-1 is known only at lag (k-1-s)+1. A diagonal-only η cannot be formed without
+    development factors (the ten AYs give no estimate of the late ones), so η_a is the S128 residual on the lag-a *column* of the triangle:
+    premium-weighted mean over companies of (loss ratio of AY k-a at lag a) − (company's premium-weighted mean of its lag-a ratios over AYs ≤ k-a);
+    a = 1 is AY k-1 at its first lag (the newest information), a = 2, 3 are staler and more mature. Baseline BS unchanged from S128 (company means from
+    lag-10 ratios of AYs 0..k-1; so BS keeps mature history it would not have for k-9..k-1, only η is made real-time). Scalings to lag-10 units:
+    raw, ×f (pooled ratio of lag-10 to lag-a level), ×b (through-origin slope of the lag-10 residual on the lag-a residual over AYs 1..k-a). Held out
+    as S128 (k = 5..9, stacked, Δ vs BS in % of BS MSE, SE optimistic).
+    **Does the immature residual carry the year effect?** Yes. On the 59 companies valid in all ten AYs, the portfolio residual by AY at lag 10 is
+    .111 .117 .148 .106 .043 -.085 -.104 -.120 -.085 -.009 (1988-97) and at lag 1 .017 .038 .064 .062 .027 -.024 -.029 -.048 -.045 -.025: correlation
+    0.93, but the lag-1 swings are 1/2.3 of the lag-10 swings (slope through origin 2.29; lag 2: 1.33, lag 3: 1.25, lag 4: 1.11, lag 5: 1.17; correlation
+    0.95 to 1.00). The level ratio lag 10 / lag a is 0.92-0.98 (incurred includes IBNR), so a *level* development factor does nothing; what is missing is
+    the *amplitude* of the year effect, which incurred reserves understate early (the trend develops after the first year-end).
+    **Held out, all companies / large third / small half.** S128's BS + η10: -41.4 ± 6.7 / -48.5 ± 8.6 / -3.0 ± 4.0. Real time: η₁ raw
+    **-20.3 ± 2.8** / -23.5 ± 3.6 / -2.3 ± 1.7; η₁ ×f -20.1 (no change); η₁ ×b **-29.4 ± 6.8** / -34.4 ± 8.6 / +0.1 ± 4.1; η₂ raw -13.1 ± 5.3 / -15.4 / +2.8;
+    η₃ raw +3.8 ± 5.3 / +4.5 / +6.7. So real-time BS + η still beats BS clearly (half of S128's gain unscaled, about 70% scaled), but only through the
+    newest column. **Staleness vs immaturity** (η10 of AY k-a, infeasible, lag-10 values of older AYs): a = 2: -15.4 ± 6.4, a = 3: +19.2 ± 5.1; so most of the
+    loss from η₂, η₃ is age of the information, not its immaturity (η₂ raw -13.1 vs infeasible -15.4); η₁'s loss against S128 (-20 vs -41) is the
+    immaturity. By AY (all, Δ in %; S128 η10 / η₁ raw / η₁ ×b): 1993 -44.6 / -9.6 / -10.5; 1994 -85.4 / -43.7 / -78.1; 1995 -62.8 / -31.7 / -60.1;
+    1996 -27.2 / -24.9 / -25.5; **1997 +12.4 / +3.2 / +19.9**. The scaled version tracks S128 in 1994-95 and amplifies the one out-of-trend year.
+    **Caveats.** (1) b is estimated on lag-10 residuals of AYs up to k-1, not available in real time (fold b for a = 1: 1.09 (4 points), 2.3, 2.6, 2.5, 2.3);
+    a real-time b would need the late development factors the ten AYs cannot give, so the scaled row is an upper bound for a recipe with factors
+    from outside. (2) The BS baseline is the same optimistic one for all rows. (3) One line, one trend (1988-97), one out-of-trend year; SE optimistic
+    (companies recur across folds). (4) The gain is still a trend carry-forward (S128), now of the first-year signal, i.e. an assumption that the year
+    effect persists and that early incurred under-reports its size by a stable factor.
+  *General:* in the AR(1) / trend reading of S128 the usable real-time statistic is the most recent *immature* year effect scaled by an amplitude
+  factor (here about 2.3 at lag 1), not the mature one; the Goldberger forecast Cov(x, e_k) = c φ^(k-s) then needs the covariance of the lag-a
+  cell with the lag-10 shock (a loading λ_a on e_s, λ_1 ≈ 1/2.3), a development-dependent factor model. Parked as a direction; not added to PLAN.md Pending.

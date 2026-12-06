@@ -12,15 +12,23 @@ bulk/IBNR), PAID = CumPaidLoss at lag 10.
 import sys, csv
 src, dst = sys.argv[1], sys.argv[2]
 lob = sys.argv[3] if len(sys.argv) > 3 else 'othliab'   # othliab | wkcomp | comauto (S127: same file layout)
+LAGS = len(sys.argv) > 4 and sys.argv[4] == 'lags'     # S129: keep every development lag 1-10 (columns GRCODE,AY,LAG,PREM,INCUR,PAID)
 NAME = {'othliab': 'other liability', 'wkcomp': "workers' compensation", 'comauto': 'commercial auto'}[lob]
 rows = list(csv.DictReader(open(src)))
 sfx = [k for k in rows[0] if k.startswith('EarnedPremNet_')][0].split('_', 1)[1]
 out = []
 for r in rows:
-    if r['DevelopmentLag'] == '10':
-        out.append((int(r['GRCODE']), int(r['AccidentYear']), float(r['EarnedPremNet_' + sfx]),
-                    float(r['IncurLoss_' + sfx]), float(r['CumPaidLoss_' + sfx])))
+    if LAGS or r['DevelopmentLag'] == '10':
+        out.append((int(r['GRCODE']), int(r['AccidentYear'])) + ((int(r['DevelopmentLag']),) if LAGS else ()) +
+                   (float(r['EarnedPremNet_' + sfx]), float(r['IncurLoss_' + sfx]), float(r['CumPaidLoss_' + sfx])))
 out.sort()
+if LAGS:
+    with open(dst, 'w') as f:
+        f.write('# CAS Loss Reserving Data (NAIC Schedule P), %s, all development lags 1-10; $000, net of reinsurance.\n' % NAME)
+        f.write('# Source: casact.org/sites/default/files/2021-04/%s_pos.csv (Meyers and Shi 2011); built by runs/cas-schedulep-data.py ... lags\n' % lob)
+        f.write('GRCODE,AY,LAG,PREM,INCUR,PAID\n')
+        for o in out: f.write('%d,%d,%d,%g,%g,%g\n' % o)
+    print(len(out), 'rows', len(set(o[0] for o in out)), 'companies'); sys.exit()
 with open(dst, 'w') as f:
     f.write('# CAS Loss Reserving Data (NAIC Schedule P), %s, development lag 10; $000, net of reinsurance.\n' % NAME)
     f.write('# Source: casact.org/sites/default/files/2021-04/%s_pos.csv (Meyers and Shi 2011); built by runs/cas-schedulep-data.py\n' % lob)
