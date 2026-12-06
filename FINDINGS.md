@@ -108,7 +108,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
 | 78 | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
 | 79 | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
-| 80 | Study S132: Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean targets (level freedom, level growth) | numerical |
+| 80 | Study S132 (T1 proved, `Factor.benktanderZHatPool_add_mulVec`): Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean target T2 (level growth) | numerical |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1767,7 +1767,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    estimate is the same function of `ε` whatever `β` is. **(ii) The plug-in `Ẑ`:** `P(V̂ar R ≤ 0)` for the newest year is 49-52% with the rank-one forms, 38% (`N = 5`) to 0.7% (`N = 10`)
    with MINQUE(`I`), 33% to 0.3% with the true prior; `P(Ĉov ≤ 0)` is 40-55% with MINQUE(`I`). The blend at the (clipped) `Ẑ` is 7-35% above the best blend in MSE, and **never better than the
    fixed Benktander weight `Z = p`** (0.8-1.8%) in the worlds visited, where `Z* ≈ p`; with `φ = 0.9`, `Z* = 0.73 / 1.10` and CL is best (0.7-9%), the plug-in still not (23-36%).
-   **Lean targets** (neither proved; labelled as targets): (T1) for `QD = 0` and `DᵀQ = 0`, `quad Q (X + Dβ) = quad Q X`, hence `Model.henderson (minqueForms W D V) V` and
+   **Lean targets** (T1 proved 2026-12-06: `Model.quad_add_mulVec_of_invariant`, `Model.henderson_add_mulVec`, `Model.henderson_minque_add_mulVec`, `Factor.benktanderZHatPool_add_mulVec`; T2 open): (T1) for `QD = 0` and `DᵀQ = 0`, `quad Q (X + Dβ) = quad Q X`, hence `Model.henderson (minqueForms W D V) V` and
    `benktanderZHatPool` with these forms are level-free, pointwise, for every noise law (a few lines from `minqueR_mul` and its transpose; check `FactorHenderson.lean`);
    (T2) for a rank-one form `e_x(u e_y - v e_{y'})ᵀ` the level term is `m_x·(uε_y - vε_{y'})` with `m_x = μ_j p_t` the mean of the first cell: under symmetric noise
    its variance `m_x²Var(uε_y - vε_{y'})` adds to the level-free part, so the variance is at least that and grows like `μ_j²`. **Not proved and not claimed:** that MINQUE beats every both-sided-invariant set (only MIVQUE with the true `W` is optimal in that class,

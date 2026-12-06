@@ -298,6 +298,17 @@ theorem benktanderZHatPool_eq_of_support
     Model.henderson_eq_of_support hQ fun x ⟨i, hi⟩ => hi ▸ hX i
   simp only [benktanderZHatPool, seenCovHatPool, seenVarHatPool, poolTableHat, h]
 
+/-- **The pooled plug-in reads no level** (Finding 80, T1): with forms invariant on both sides
+(`QₖD = 0`, `DᵀQₖ = 0`, e.g. MINQUE's), `Ẑ` is the same at `X + Dβ` as at `X`, for every noise law.
+Finding 78's rank-one forms have `QD = 0` only, and their `Ẑ` does depend on the level. -/
+theorem benktanderZHatPool_add_mulVec {B : Type*} [Fintype B] {D : Matrix (J × T) B ℝ}
+    (h1 : ∀ k, Q k * D = 0) (h2 : ∀ k, Dᵀ * Q k = 0) (j₀ : J) (b : T → ℝ) (p : ℝ)
+    (X : J × T → ℝ) (β : B → ℝ) :
+    M.benktanderZHatPool c Γ₀ Q j₀ b p (X + D *ᵥ β) = M.benktanderZHatPool c Γ₀ Q j₀ b p X := by
+  simp only [benktanderZHatPool, seenCovHatPool, seenVarHatPool, poolTableHat,
+    Model.henderson_add_mulVec h1 h2]
+
+
 end PlugIn
 
 /-- **A plug-in `Z*` on a paid triangle** (Finding 78): years and lags `0, …, N`, `N ≥ 2`, the

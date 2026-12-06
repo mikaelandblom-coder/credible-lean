@@ -417,6 +417,22 @@ estimate.
   that differ between years the conditions hold.
 \end{remark}
 
+\begin{theorem}[MINQUE and its plug-in $\hat Z$ do not depend on the level]\label{thm:bf_level_free}
+  \lean{Credibility.Model.quad_add_mulVec_of_invariant, Credibility.Model.minqueForms_invariant,
+        Credibility.Model.henderson_add_mulVec, Credibility.Model.henderson_minque_add_mulVec,
+        Credibility.Factor.benktanderZHatPool_add_mulVec}
+  \leanok
+  If $QD = 0$ and $D^\top Q = 0$ then $\operatorname{quad} Q(X + D\beta) = \operatorname{quad} Q X$.
+  The MINQUE forms $RV_kR$ satisfy both, so Henderson III with them, and the pooled plug-in
+  $\hat Z$ built on any such forms, return the same value at $X + D\beta$ as at $X$: pointwise,
+  for every noise law. A rank-one form has $QD = 0$ only; its estimate keeps the term
+  $\beta^\top D^\top QX$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand $(X + D\beta)^\top Q(X + D\beta)$: the terms with $QD$ and $D^\top Q$ vanish.
+\end{proof}
+
 \begin{remark}[Finding 80: the rank-one forms depend on the level, MINQUE does not (simulation S132)]
   On simulated triangles ($N = 5$ to $10$, pooled model of Finding~78, normal noise) the rank-one
   forms of Finding~78 give estimates of $\gamma, c, s^2, \tau^2$ with standard deviation 20 to
@@ -427,5 +443,6 @@ estimate.
   every $\beta$. The plug-in $\hat Z$ has $\widehat{\operatorname{Var}}\,R \le 0$ in 49 to 52\% of the draws
   for the newest year with the rank-one forms, and 38\% ($N = 5$) to 0.7\% ($N = 10$) with MINQUE;
   in the worlds simulated it never beats the fixed weight $Z = p$. A ranking in the worlds
-  visited, not a theorem; both statements about the level are Lean targets.
+  visited, not a theorem. The level freedom of MINQUE is Theorem~\ref{thm:bf_level_free}; the
+  growth of the rank-one variance with the level is still a Lean target.
 \end{remark}

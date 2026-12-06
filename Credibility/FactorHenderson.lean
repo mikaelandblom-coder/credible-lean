@@ -554,6 +554,51 @@ theorem unbiasedMean_eq_zero_of_cells {C : J × T → J × T → ℝ} (hC : ∀ 
       exact sum_congr rfl fun q _ => by rw [hanti, hC]; ring
   linarith
 
+omit [Fintype L] [DecidableEq L] [DecidableEq J] [DecidableEq T] [DecidableEq B] in
+/-- **A form invariant on both sides is blind to the fixed effects** (Finding 80, T1): if
+`QD = 0` and `DᵀQ = 0`, then `quad Q (X + Dβ) = quad Q X` for every `X` and `β`. A one-sided
+form (`QD = 0` only, e.g. a rank-one cell times a contrast) keeps the cross term `βᵀDᵀQX`. -/
+lemma quad_add_mulVec_of_invariant {Q : Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
+    (h1 : Q * D = 0) (h2 : Dᵀ * Q = 0) (X : J × T → ℝ) (β : B → ℝ) :
+    quad Q (X + D *ᵥ β) = quad Q X := by
+  have h : ∀ X : J × T → ℝ, quad Q X = X ⬝ᵥ (Q *ᵥ X) := fun X => by
+    simp only [quad, dotProduct, Matrix.mulVec, Finset.mul_sum]
+    exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+  have hr : Q *ᵥ (D *ᵥ β) = 0 := by rw [mulVec_mulVec, h1, zero_mulVec]
+  have hl : (D *ᵥ β) ⬝ᵥ (Q *ᵥ X) = 0 := by
+    rw [dotProduct_mulVec, ← vecMul_transpose, vecMul_vecMul, h2, vecMul_zero, zero_dotProduct]
+  rw [h, h, Matrix.mulVec_add, hr, add_zero, add_dotProduct, hl, add_zero]
+
+
+/-- **The MINQUE forms are invariant on both sides**: `QₖD = 0` and `DᵀQₖ = 0`. -/
+lemma minqueForms_invariant {W : Matrix (J × T) (J × T) ℝ} (hWt : Wᵀ = W)
+    {D : Matrix (J × T) B ℝ} (hD : IsUnit (Dᵀ * W⁻¹ * D).det)
+    (V : L → Matrix (J × T) (J × T) ℝ) (k : L) :
+    minqueForms W D V k * D = 0 ∧ Dᵀ * minqueForms W D V k = 0 := by
+  have hR := minqueR_mul W hD
+  refine ⟨by rw [minqueForms, Matrix.mul_assoc, hR, Matrix.mul_zero], ?_⟩
+  have hDR : Dᵀ * minqueR W D = 0 := by
+    have := congrArg Matrix.transpose hR
+    rwa [transpose_mul, minqueR_transpose hWt, transpose_zero] at this
+  rw [minqueForms, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hDR, Matrix.zero_mul, Matrix.zero_mul]
+
+omit [DecidableEq J] [DecidableEq T] [DecidableEq B] in
+/-- **Henderson III with two-sided invariant forms does not depend on the fixed effects**
+(Finding 80, T1): `QₖD = 0` and `DᵀQₖ = 0` give the same estimate at `X + Dβ` as at `X`,
+pointwise, so for every noise law. -/
+theorem henderson_add_mulVec {Q V : L → Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
+    (h1 : ∀ k, Q k * D = 0) (h2 : ∀ k, Dᵀ * Q k = 0) (X : J × T → ℝ) (β : B → ℝ) :
+    henderson Q V (X + D *ᵥ β) = henderson Q V X := by
+  simp only [henderson, quad_add_mulVec_of_invariant (h1 _) (h2 _)]
+
+/-- **MINQUE estimates do not depend on the fixed effects** (Finding 80, T1). -/
+theorem henderson_minque_add_mulVec {W : Matrix (J × T) (J × T) ℝ} (hWt : Wᵀ = W)
+    {D : Matrix (J × T) B ℝ} (hD : IsUnit (Dᵀ * W⁻¹ * D).det)
+    (V : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) (β : B → ℝ) :
+    henderson (minqueForms W D V) V (X + D *ᵥ β) = henderson (minqueForms W D V) V X :=
+  henderson_add_mulVec (fun k => (minqueForms_invariant hWt hD V k).1)
+    (fun k => (minqueForms_invariant hWt hD V k).2) X β
+
 end Henderson
 
 end Model
