@@ -236,6 +236,9 @@ for each new one). `studies/PLAN.md` is the app plan and its open Pending list;
 finished items move to `studies/PLAN-done.md`.
 
 ## Literature and upstream
+- Weekly scan (owner, 2026-12-06): a scheduled task follows `studies/weekly/SCAN.md`
+  and commits a digest `studies/weekly/<date>.md` to `main`. A paper you use moves from the
+  digest into `studies/literature.md`; tune the scan by editing `SCAN.md`.
 - Fetch open-access copies only (preprints, theses, repositories; never
   library or publisher PDFs): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
