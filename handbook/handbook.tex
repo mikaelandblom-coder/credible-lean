@@ -2113,6 +2113,50 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \begin{caveat}
   $N\hat\psi = k\,m_Y + T - k\hat\psi$ is redundant, so the Gram matrix of $\{1, T, \hat\psi, N\hat\psi, Z\hat\psi\}$ is
   singular (use any solution). Study S119: up to $11\%$ below the better pricer, still far from Bayes ($0.93$ against $0.60$).
+  Only with \emph{known} coefficients: fitted by held-out years it lost to the product by $10$--$50\%$ in skewed zero-inflated
+  worlds (S120), and the closed form below beats the product only on large portfolios ($10$ years, $J = 1000$: $0.82$ against $0.90$, S121).
+\end{caveat}
+
+\begin{result}[Closed form of the span pricer]\label{res:spanClosed}
+  Let $\mu_2 = m_Y^2 + \tau_Y^2$, $k = \sigma^2/\tau_Y^2$, $a(N) = m_Y^2 + \tau_Y^2\,N/(N + k)$, and
+  $u = (1, T, \hat\psi)$. Given the counts, $\mathbb E[T \mid N] = N m_Y$, $\mathbb E[T^2 \mid N] = N\sigma^2 + N^2\mu_2$,
+  $\mathbb E[\hat\psi \mid N] = m_Y$, $\mathbb E[T\hat\psi \mid N] = N\mu_2$, $\mathbb E[\hat\psi^2 \mid N] = a(N)$. With
+  $r = L(N, Z)\,u$, rows of $L$ equal to $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, $(0,0,N)$, $(0,0,Z)$:
+  \[
+    G = \mathbb E\bigl[L\,M(N)\,L^{\mathsf T}\bigr],\quad
+    M(N) = \begin{pmatrix} 1 & N m_Y & m_Y\\ N m_Y & N\sigma^2 + N^2\mu_2 & N\mu_2\\ m_Y & N\mu_2 & a(N)\end{pmatrix},
+  \]
+  and $h = \mathbb E[r\varphi\psi]$ needs the rate only through $\mathbb E[\varphi\,g(N, Z)]$, $g \in \{1, N, a(N), N a(N), Z a(N)\}$.
+  \lean{Credibility.FreqSev.condExp_mul_bsSev}
+\end{result}
+\use Fill $G$ from the fitted $(m_Y, \tau_Y^2, \sigma^2)$ and the moments of $(N, Z)$; estimate $h$ from next period's counts.
+\begin{caveat}
+  Only the entry $\mathbb E[T\hat\psi \mid N] = N\mu_2$ is proved in Lean (from the first two conditional moments of $T$); the rest of $M(N)$ is the same algebra, not formalized.
+\end{caveat}
+
+\begin{result}[$(N, Z)$ is sufficient under zero-modified counts]\label{res:suffNZ}
+  Cohort of $W$ policies with iid counts from a zero-modified $(a, b, 1)$ law of fixed shape, $P(0) = p_0^M$,
+  $P(k) = (1 - p_0^M)\,c(k)\theta^k/B(\theta)$ for $k \ge 1$ (Poisson, negative binomial of fixed size, binomial of fixed $m$, logarithmic).
+  The likelihood is $(p_0^M)^Z\bigl((1 - p_0^M)/B(\theta)\bigr)^{W - Z}\theta^N\prod_{x_i \ne 0}c(x_i)$, so for any finite prior the posterior
+  mean of any $\varphi$ given all counts is a function of $(N, Z)$ alone.
+  \lean{Credibility.FreqSev.prod_zmPmf_eq}
+  \lean{Credibility.FreqSev.postMean_eq_postMeanNZ}
+\end{result}
+\use The two statistics $N$ and $Z$ of the span lose no information for this family (zero-inflated, zero-truncated, ETNB included).
+\begin{caveat}
+  Distributional, unlike the span theorem. Not sufficient if the shape is uncertain (negative binomial, $\theta = 1/2$,
+  size $r \in \{1, 2\}$: counts $(1, 3)$ and $(2, 2)$ share $N = 4$, $Z = 0$, posterior means of $r$ $5/3$ against $22/13$).
+  \lean{Credibility.FreqSev.postMean_ne_of_uncertain_shape}
+\end{caveat}
+
+\begin{result}[Split beats the totals under zero-modified counts]\label{res:splitZM}
+  Under zero-modified counts of fixed shape and a finite prior, the split price with the Bayes frequency of $(N, Z)$
+  has MSE at most that of every price affine in the totals, with no conjugacy (Result~\ref{res:splitTotals} with $\hat\varphi = \mathbb E[\varphi \mid N, Z]$).
+  \lean{Credibility.FreqSev.split_le_affine_of_zeroModified}
+\end{result}
+\use If the count shape is known, price frequency from $(N, Z)$ by its posterior mean and multiply by the severity.
+\begin{caveat}
+  The losses of Result~\ref{res:splitMiss} are those of the best \emph{affine} frequency, not of the Bayes one.
 \end{caveat}
 
 \begin{result}[The spread of vector estimates]\label{res:vecSpread}
