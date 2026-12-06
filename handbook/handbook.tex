@@ -2100,6 +2100,25 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   $(N, Z)$ lost to the totals by $1.6\%$ (study S118); adding $N/(W - Z)$ did not lose in the sweep, with no guarantee.
 \end{caveat}
 
+\begin{result}[How much the split can lose to the totals]\label{res:splitLoss}
+  Let $\bar\varphi = \mathbb E[\varphi \mid N]$, $\hat\varphi$ the best affine frequency in $N$, $\hat\psi = a + bT$ a severity
+  predictor with $\mathbb E[\hat\psi \mid N] = m_Y$ and $\mathbb E[T \mid N] = m_YN$ (conditions of Result~\ref{res:splitTotals}
+  with $\bar\varphi$). For every law of the counts and every price $c_0 + c_1T$,
+  \[
+    \mathrm{MSE}(\hat\varphi\hat\psi) \le \mathrm{MSE}(c_0 + c_1T) + \mathbb E\bigl[(\hat\varphi - \bar\varphi)^2(\hat\psi - m_Y)^2\bigr].
+  \]
+  With Bühlmann--Straub severity the excess is $\tau_Y^2\,\mathbb E\bigl[z_Y(N)(\hat\varphi - \bar\varphi)^2\bigr] \le \tau_Y^2\,\mathbb E(\hat\varphi - \bar\varphi)^2$,
+  $z_Y(N) = N/(N + k)$: zero for conjugate frequency ($\hat\varphi = \bar\varphi$) and for $\hat\psi = m_Y$.
+  \lean{Credibility.FreqSev.split_le_totals_add}
+  \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}
+\end{result}
+\use Bounds what a non-conjugate frequency can cost against the totals; estimate $\mathbb E(\hat\varphi - \bar\varphi)^2$ from a fitted mixing law.
+\begin{caveat}
+  The split can lose when $\mathrm{CV}(\psi)$ is large and claims within a cohort are alike ($k = \sigma^2/\tau_Y^2$ small): Poisson--lognormal,
+  $\mathrm{CV}(\varphi) = 2$, $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y = 0.1$ gave $1.045$; with $\mathrm{CV}(\psi) \le 1$ and per-claim $\mathrm{CV} \ge 1$ never above
+  $1.000$ (study S122, Finding 73).
+\end{caveat}
+
 \begin{result}[Credibility on a span of both pricers]\label{res:priceSpan}
   Regress the pure premium on $r = (1, T, \hat\psi, Z\hat\psi)$ with the raw second moments:
   $e$ solves $\mathbb E[rr^{\mathsf T}]\,e = \mathbb E[r\,\varphi\psi]$. Then $e^{\mathsf T}r$ has MSE at most that of the split
@@ -2473,6 +2492,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
   \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}
   \lean{Credibility.FreqSev.span_le_split_and_totals}
+  \item[{73. The split loses to the totals by at most the severity's heterogeneity times the frequency's miss of Bayes.}] For every count law, $\mathrm{MSE}(\text{split}) \le \mathrm{MSE}(\text{totals}) + \tau_Y^2\,\mathbb E[z_Y(\hat\varphi - \bar\varphi)^2]$ (Result~\ref{res:splitLoss}). For mixed Poisson counts the ranking of Result~\ref{res:splitTotals} holds only for the gamma mixing law; Poisson--lognormal with $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y \le 0.3$ loses by up to $4.5\%$, with $\mathrm{CV}(\psi) \le 1$ never (S122).
+  \lean{Credibility.FreqSev.split_le_totals_add}
+  \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}
 \end{description}
 
 \end{document}

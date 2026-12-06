@@ -2099,5 +2099,5 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     5.4×): 1.0278 (bound 0.160 against excess 0.034), 1.0863 at CV(ψ) 4. Poisson–lognormal, worst over `λ̄W` 0.2–20:
     with CV(ψ) ≤ 1 and per-claim CV ≥ 1 at most 1.0000 (equality near Poisson–gamma's `k = 1/CV(φ)²`); in the corner
     CV(ψ) 1–4, σ/m_Y 0.1–0.3: 0.98 (CV(φ) 0.5), 1.003 (1), 1.027 (1.25), 1.040 (1.5), 1.045 (2; also 1.034 at CV(φ) 3 in a scratch run).
-  *General:* the bound is proved for every count law; the lognormal numbers place its losses in a corner (heavy rate
-  heterogeneity and cohorts' mean severities far more spread than claims within a cohort).
+  *General:* proved: the loss bound holds for every count law (`FreqSev.split_le_totals_add`, res:splitLoss); the lognormal numbers only place the losses in a corner (heavy rate heterogeneity, cohorts' mean severities far more spread than claims within a cohort).
+
