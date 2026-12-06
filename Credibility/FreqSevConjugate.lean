@@ -437,5 +437,72 @@ theorem condExp_bsSev (hn : n ≤ mΩ) {T N : Ω → ℝ} {m σ2 τ2 : ℝ} (hσ
   simp only [Fin.sum_univ_two, f, G, Matrix.cons_val_zero, Matrix.cons_val_one]
   field_simp [(hq ω).ne']; ring
 
+/-- **The Bühlmann–Straub severity's second moment**: given the counts,
+`E[Ŝ² | n] = m_Y² + τ_Y² N/(N + k) = a(N)`, with `Ŝ = (k m_Y + T)/(N + k)`, `k = σ²/τ_Y²`. Same two
+conditional moments of `T` as `condExp_mul_bsSev`; the entry `E[Ŝ²]` of the span pricer's moment
+matrix `M(N)`, equal to `E[Ŝψ]` (Finding 72). -/
+theorem condExp_sq_bsSev (hn : n ≤ mΩ) {T N : Ω → ℝ} {m σ2 τ2 : ℝ} (hσ : 0 < σ2) (hτ : 0 < τ2)
+    (hN : StronglyMeasurable[n] N) (hN0 : ∀ ω, 0 ≤ N ω) (hT : MemLp T 2 P)
+    (h₁ : P[T | n] =ᵐ[P] fun ω => N ω * m)
+    (h₂ : P[fun ω => T ω ^ 2 | n] =ᵐ[P] fun ω => N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)) :
+    P[fun ω => ((σ2 / τ2 * m + T ω) / (N ω + σ2 / τ2)) ^ 2 | n]
+      =ᵐ[P] fun ω => m ^ 2 + τ2 * (N ω / (N ω + σ2 / τ2)) := by
+  set k := σ2 / τ2 with hk
+  have hk0 : 0 < k := div_pos hσ hτ
+  have hq : ∀ ω, 0 < N ω + k := fun ω => by linarith [hN0 ω]
+  have hcb : ∀ ω, |((N ω + k) ^ 2)⁻¹| ≤ (k ^ 2)⁻¹ := fun ω => by
+    rw [abs_of_pos (inv_pos.2 (pow_pos (hq ω) 2))]
+    exact inv_anti₀ (pow_pos hk0 2) (pow_le_pow_left₀ hk0.le (by linarith [hN0 ω]) 2)
+  have hc : StronglyMeasurable[n] (fun ω => ((N ω + k) ^ 2)⁻¹) :=
+    (((hN.measurable.add_const k).pow_const 2).inv).stronglyMeasurable
+  let f : Fin 3 → Ω → ℝ := ![fun ω => (k * m) ^ 2 * ((N ω + k) ^ 2)⁻¹,
+    fun ω => 2 * (k * m) * ((N ω + k) ^ 2)⁻¹, fun ω => ((N ω + k) ^ 2)⁻¹]
+  let g : Fin 3 → Ω → ℝ := ![fun _ => 1, T, fun ω => T ω ^ 2]
+  let G : Fin 3 → Ω → ℝ := ![fun _ => 1, fun ω => N ω * m,
+    fun ω => N ω * σ2 + N ω ^ 2 * (m ^ 2 + τ2)]
+  have hf : ∀ t, StronglyMeasurable[n] (f t) := by
+    intro t; fin_cases t
+    exacts [stronglyMeasurable_const.mul hc, stronglyMeasurable_const.mul hc, hc]
+  have hfC : ∀ t ω, |f t ω| ≤ ((k * m) ^ 2 + 2 * |k * m| + 1) * (k ^ 2)⁻¹ := by
+    intro t ω
+    have h0 : 0 ≤ (k ^ 2)⁻¹ := inv_nonneg.2 (sq_nonneg k)
+    have hb := hcb ω
+    have ha := abs_nonneg (k * m)
+    fin_cases t
+    · simp only [f, Fin.zero_eta, Matrix.cons_val_zero]
+      rw [abs_mul, abs_of_nonneg (sq_nonneg (k * m))]
+      calc (k * m) ^ 2 * |((N ω + k) ^ 2)⁻¹| ≤ (k * m) ^ 2 * (k ^ 2)⁻¹ :=
+            mul_le_mul_of_nonneg_left hb (sq_nonneg _)
+        _ ≤ _ := mul_le_mul_of_nonneg_right (by linarith) h0
+    · simp only [f, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+      rw [abs_mul, abs_mul, abs_two]
+      calc 2 * |k * m| * |((N ω + k) ^ 2)⁻¹| ≤ 2 * |k * m| * (k ^ 2)⁻¹ :=
+            mul_le_mul_of_nonneg_left hb (by positivity)
+        _ ≤ _ := mul_le_mul_of_nonneg_right (by nlinarith [sq_nonneg (k * m)]) h0
+    · simp only [f, Fin.reduceFinMk, Matrix.cons_val_two, Matrix.cons_val_one,
+        Matrix.cons_val_zero, Matrix.tail_cons, Matrix.head_cons]
+      exact hb.trans (le_mul_of_one_le_left h0 (by nlinarith [sq_nonneg (k * m)]))
+  have hg : ∀ t, Integrable (g t) P := by
+    intro t; fin_cases t
+    exacts [integrable_const _, hT.integrable one_le_two, hT.integrable_sq]
+  have hG : ∀ t, P[g t | n] =ᵐ[P] G t := by
+    intro t; fin_cases t
+    · exact condExp_const hn 1 |>.eventuallyEq
+    · exact h₁
+    · exact h₂
+  have key := condExp_sum_mul hn hf hfC hg hG
+  have hfun : (fun ω => ((k * m + T ω) / (N ω + k)) ^ 2) = fun ω => ∑ t, f t ω * g t ω := by
+    funext ω
+    simp only [Fin.sum_univ_three, f, g, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+    field_simp [(hq ω).ne']
+    ring
+  rw [hfun]
+  refine key.trans (ae_of_all _ fun ω => ?_)
+  simp only [Fin.sum_univ_three, f, G, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+  have hσk : σ2 = k * τ2 := by rw [hk]; field_simp
+  rw [hσk]; field_simp [(hq ω).ne']; ring
+
 end FreqSev
 end Credibility
