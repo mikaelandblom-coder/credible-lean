@@ -1201,6 +1201,57 @@ severity) are such predictors, and so is the matrix blend.
   $0.997$ (study S119).
 \end{remark}
 
+\begin{theorem}[How much split pricing can lose to the totals]\label{thm:FreqSev_lossBound}
+  \lean{Credibility.FreqSev.condExp_sub_condExp_eq_zero,
+        Credibility.FreqSev.integral_sq_sub_eq_add_condExp,
+        Credibility.FreqSev.integral_sq_sub_condExp_le_affine,
+        Credibility.FreqSev.split_le_totals_add}
+  \leanok
+  \uses{thm:FreqSev_splitBeatsTotals}
+  Let $\bar F = \mathbb E[F\mid n]$ and let $\hat F$ be the best affine frequency in $N$ (it beats every
+  $e_0 + e_1N$). Suppose the conditions of Theorem~\ref{thm:FreqSev_splitBeatsTotals} hold with $\bar F$ in
+  place of $\hat F$, and given $n$: $\mathbb E[T\mid n] = mN$ and $\mathbb E[\hat S\mid n] = m$ for
+  $\hat S = a + bT$. Then for every price $c_0 + c_1T$, whatever the law of the counts,
+  \[\mathbb E(\hat F\hat S - FS)^2 \le \mathbb E(c_0 + c_1T - FS)^2
+    + \mathbb E\bigl[(\hat F - \bar F)^2(\hat S - m)^2\bigr].\]
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:FreqSev_splitBeatsTotals} (with $\bar F$) both prices pay their distance to $\bar F\hat S$.
+  The split's is $\mathbb E[(\hat F - \bar F)^2\hat S^2] = m^2\mathbb E(\hat F - \bar F)^2 + \mathbb E[(\hat F - \bar F)^2(\hat S - m)^2]$,
+  as $\mathbb E[\hat S - m\mid n] = 0$. The totals' is at least that of its conditional mean
+  $Y = c_0 + c_1mN - m\bar F$, since $\mathbb E[c_0 + c_1T - \bar F\hat S - Y\mid n] = 0$. And
+  $\mathbb E Y^2 \ge m^2\mathbb E(\hat F - \bar F)^2$: for $n$-measurable $g$,
+  $\mathbb E(g - F)^2 = \mathbb E(g - \bar F)^2 + \mathbb E(\bar F - F)^2$, so the best affine predictor of $F$ is also
+  the best affine predictor of $\bar F$.
+\end{proof}
+
+\begin{lemma}[The excess under Bühlmann--Straub severity]\label{lem:FreqSev_lossBoundBS}
+  \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:FreqSev_bsSevSq}, for $D$ known to $n$,
+  $\mathbb E[D^2(\hat S - m_Y)^2] = \tau_Y^2\,\mathbb E[D^2 N/(N + k)] \le \tau_Y^2\,\mathbb E D^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_bsSevMean, lem:FreqSev_bsSevSq, lem:FreqSev_prodMse}
+  $\mathbb E[(\hat S - m_Y)^2\mid n] = a(N) - 2m_Y^2 + m_Y^2 = \tau_Y^2 N/(N + k)$; pull out $D^2$.
+\end{proof}
+
+\begin{remark}[Finding 73]
+  With $D = \hat\varphi - \mathbb E[\varphi\mid N]$: split pricing loses to the totals by at most
+  $\tau_Y^2\,\mathbb E[z_Y(N)(\hat\varphi - \mathbb E[\varphi\mid N])^2]$, the frequency credibility's miss of the
+  Bayes frequency weighted by the severity's heterogeneity. It vanishes under conjugate frequency
+  (Theorem~\ref{thm:FreqSev_conjugate}) and for homogeneous severity levels (Finding 70). For mixed Poisson counts
+  $\mathbb E[\varphi\mid N]$ is affine only for a gamma mixing law (Johnson 1957, 1967), so no class beyond it gets the
+  ranking from Theorem~\ref{thm:FreqSev_conjugate}; and at fixed mean and variance of the rate the totals' MSE is fixed
+  while the split's is linear in the mixing law. Counterexample with a smooth unimodal mixing law (study S122):
+  Poisson--lognormal, $\mathrm{CV}(\varphi) = 2$, $\lambda W = 0.5$, $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y = 0.1$: ratio $1.045$;
+  with $\mathrm{CV}(\psi) \le 1$ and per-claim $\mathrm{CV} \ge 1$ it never exceeded $1.000$. Dividing by
+  $\mathrm{MSE}(\text{totals}) \ge \mu_2\,\mathbb E\,\mathrm{Var}(\varphi\mid N)$ (derived, not formalized), the ratio is at
+  most $1 + \mathrm{CV}(\psi)^2/(1 + \mathrm{CV}(\psi)^2)$ times the frequency credibility's relative excess MSE over Bayes.
+\end{remark}
+
 \begin{theorem}[Credibility on a span containing both pricers]\label{thm:FreqSev_span}
   \lean{Credibility.FreqSev.spanReg, Credibility.FreqSev.span_le_blend,
         Credibility.FreqSev.span_le_split_and_totals}

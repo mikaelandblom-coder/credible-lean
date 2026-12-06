@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 73 (2026-12-06, `FreqSevLoss`): §8.5 "Split pricing against the totals": the split loses at most `τ_Y² E[z_Y(φ̂ − E[φ|N])²]` for any count law; mixed Poisson ranking only for gamma (Johnson 1957); Poisson–lognormal counterexample in the corner (S122). Concordance entry.
 - (Cleared 2026-12-06: Finding 71, in §8.5 "The pure premium" and the concordance entry "Beyond the thesis: split pricing against the totals": the product's MSE needs only the severity's second moments given the counts; product vs BS on totals as two formulas, sweep never lost, ranking needs the law of `N`.)
 - (Cleared 2026-12-06: Finding 72, in §8.5 "Split pricing against the totals" and the concordance: split vs totals (best among `f(N) + g(N)T`; conjugate families; non-conjugate counterexamples), the span pricer and its closed form, S116–S121 (the span does not pay when fitted), sufficiency of `(N, Z)` and the Bayes-frequency split (`postMean_eq_postMeanNZ`, `split_le_affine_of_zeroModified`).)
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)

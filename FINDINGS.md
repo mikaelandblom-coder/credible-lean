@@ -112,6 +112,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 32 | Separate equals joint frequency × severity without block diagonality | proved |
 | 33 | The bias of the pure premium `φ̂ψ̂` is exact | proved |
 | 71 | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly |
+| 73 | Split loses to BS on totals by at most τ_Y² E[z_Y(φ̂ − E[φ|N])²], any count law; mixed Poisson: ranking only for gamma, Poisson–lognormal counterexample → 72 | partly |
 | 52 | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
 | 53 | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
 | 54 | With a claim stream per band, only shared shocks correlate bands | proved |
@@ -1568,3 +1569,33 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    With 10 years it is ahead: 0.72 against 0.86 (J 200), 0.82 against 0.90 at J 1000 (Δ −0.084 ± 0.022). With the true
    rates in h it beats the product at every size, so the gap is the noise of the counts target. For practice: the
    product on typical portfolios; the closed-form span only with thousands of cohort-years of policy-level counts.
+73. **Split frequency × severity loses to BS on the totals by at most the severity's heterogeneity times the
+   frequency credibility's miss of the Bayes frequency, for every count law (proved; Lean
+   `FreqSev.split_le_totals_add`, `integral_sq_mul_bsSev_sub_le`, `integral_sq_sub_condExp_le_affine`, file
+   `FreqSevLoss.lean`). For mixed Poisson counts no ranking beyond the gamma mixing law (numerical counterexample,
+   S122).** 2026-12-06; settles Finding 72's open question for mixed Poisson counts.
+   **Statement.** `φ̂` the BS (best affine) frequency in `N`, `φ̄ = E[φ | N]`, `ψ̂ = a + bT` a severity predictor with
+   weights known to the counts, normal equations given `N` and `E[ψ̂ | N] = m_Y`, `E[T | N] = m_Y N`, rate and severity
+   uncorrelated given the counts (Finding 72's conditions, with `φ̄`). Then for every price `c₀ + c₁T`:
+   `E(φ̂ψ̂ − φψ)² ≤ E(c₀ + c₁T − φψ)² + E[(φ̂ − φ̄)²(ψ̂ − m_Y)²]`, and with BS severity the excess is
+   `τ_Y² E[z_Y(N)(φ̂ − φ̄)²] ≤ τ_Y² E(φ̂ − φ̄)²`. **Why:** both prices pay their distance to `φ̄ψ̂` (Finding 72's
+   identity); the split's is `m_Y² E(φ̂ − φ̄)²` plus the excess; the totals' is at least that of its mean given the
+   counts, `c₀ + c₁m_Y N − m_Y φ̄`, an affine function of `N` against `m_Y φ̄`, hence at least `m_Y² E(φ̂ − φ̄)²` (the
+   best affine predictor of `φ` is the best affine predictor of `φ̄`, Pythagoras). Special cases: conjugate
+   frequency (`φ̂ = φ̄`, Finding 72) and homogeneous severity levels (`ψ̂ = m_Y`, `bs_counts_lt_totals`, Finding 70).
+   **Ratio cap (derived, not formalized):** `MSE(totals) ≥ MSE(φ̄ψ̂) ≥ μ₂ E Var(φ | N)` (given `N`,
+   `E[(φ̄ψ̂ − φψ)² | N] = μ₂ Var(φ | N) + φ̄²(μ₂ − a(N))`), so
+   `ratio ≤ 1 + CV(ψ)²/(1 + CV(ψ)²) · E(φ̂ − φ̄)²/E Var(φ | N)`: the frequency credibility's relative excess over Bayes,
+   damped. Poisson–lognormal with CV(φ) 0.5: excess 0.03–1.6%, cap ≤ 1.0033 at the worst point found.
+   **Mixed Poisson.** `E[φ | N]` affine in `N` characterizes the gamma mixing law (Johnson 1957, 1967; literature
+   §10as), so Finding 72's route covers Poisson–gamma only. With known collectives,
+   `MSE(split) = μ₂τ_F²(1 − z_F) + τ_Y² ∫ h dG`, `h(φ) = E[k/(N + k)(2φφ̂(N) − φ̂(N)²) | φ]`, while `MSE(totals)` depends on
+   the mixing law `G` only through its mean and variance: at fixed two moments the comparison is linear in `G`
+   (losses come from its shape, not its spread). **Counterexamples (S122, exact sums):** two-point (Finding 72) 1.0278
+   and 1.0863 (bounds hold: excess 0.034 against 0.160; cap 1.32); **Poisson–lognormal**, the standard smooth
+   non-conjugate mix: CV(φ) 2, `λ̄W` 0.5, CV(ψ) 4, `σ/m_Y` 0.1: 1.045; CV(φ) 1.25: 1.027 (same corner). With
+   CV(ψ) ≤ 1 and per-claim CV ≥ 1 it never exceeded 1.0000 (CV(φ) up to 2, `λ̄W` 0.2–20); ratio 1 exactly near
+   Poisson–gamma's equality surface `k = 1/CV(φ)²`. Losses need heavy rate heterogeneity **and** `k = σ²/τ_Y²` small
+   (claims within a cohort far more alike than cohorts' mean severities). For practice: with ordinary severity
+   (per-claim CV ≥ 1, CV(ψ) ≤ 1) split; in the corner the loss is capped by the frequency's excess over Bayes, which a
+   fitted mixing law (or Finding 72's span) can estimate.

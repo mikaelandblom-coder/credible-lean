@@ -2170,6 +2170,16 @@ functions of the counts. Can they be written as moments of observables alone (no
   cohorts (`Z = W`), whose λ is not identified. So `h` stays a prior moment; in practice it is estimated from a
   later period, `E[φ g(N, Z)] = E[N′ g(N, Z)]/W′` (next year's counts), which needs no identity.
 
+### 10as. Linear posterior mean of a Poisson rate characterizes the gamma prior (2026-12-06, for Finding 73; SciSpace, abstracts only)
+
+- Johnson, N. L. (1957), "Uniqueness of a result in the theory of accident proneness", *Biometrika* 44: for a
+  mixed Poisson count, `E[λ | N]` linear in `N` holds only for a gamma mixing law. Johnson (1967), "Note on a
+  uniqueness relation in certain accident proneness models", *JASA* 62 (https://scispace.com/papers/note-on-a-uniqueness-relation-in-certain-accident-proneness-13jk3ppz4a):
+  the regression function determines the prior in general. Ong (1995, *Biometrical Journal*) characterizes the
+  negative binomial and gamma by a linear regression.
+- Used: Finding 72's ranking (affine posterior mean) covers exactly Poisson–gamma among mixed Poisson laws, so
+  Finding 73 bounds the loss elsewhere instead of extending the class.
+
 ### 10ao. Connector test: SciSpace and alphaXiv (2026-12-04; abstracts and metadata only, nothing read in full)
 Five searches (3 SciSpace `search`, 2 alphaXiv `discover_papers`, plus one more of each) on: Bühlmann–Straub with
 dependence over risks or years; multivariate and hierarchical credibility; EBLUP, shrinkage and small areas.

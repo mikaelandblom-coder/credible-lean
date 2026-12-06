@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S121, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S122, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S122 | `runs/freqsev-mixed-poisson.py` | Finding 73: split vs BS on totals under mixed Poisson counts, exact sums: two-point 1.028/1.086 (Finding 72) with the loss bound holding; Poisson–lognormal loses only in the corner CV(ψ) 4, σ/m_Y ≤ 0.3 (CV(φ) 1: 1.003, 1.25: 1.027, 2: 1.045), never above 1.0000 with CV(ψ) ≤ 1, per-claim CV ≥ 1 |
 | S121 | `runs/span-fitted.js` | S120 with Finding 72's closed form (G from the fitted severity numbers and (N, Z); h = E[φ g(N, Z)] from held-out counts, fold prices averaged): better than stacking in 3 of 4 worlds, but at J 200, T 5 still behind the product (Δ +0.02 to +0.49, all within 1.5 SE); ahead at T 10 (0.72 vs 0.86, Δ −0.14 ± 0.12) and at J 1000, T 10 (0.82 vs 0.90, Δ −0.084 ± 0.022) |
 | S120 | `runs/span-fitted.js` | Finding 72's span pricer with coefficients from the data (held-out-year stacking on the app's layers world): ties the product in the default world (Δ −0.010 ± 0.014); in zero-inflated worlds (π 0.9, CV(λ) 3, J 200) loses to it by 10–50% (2.3–3.2 SE); even oracle coefficients from 40 000 cohorts lose out of sample in 3 of 4; the fitted product beats the totals there (0.72–0.93) |
 | S119 | `runs/freqsev-zm-span.js` | Fix for S118: the best linear predictor in {1, T, ψ̂, Nψ̂, Zψ̂} never loses to split or totals (486 ZIP worlds, max 0.9984; S118 counterexample 1.016 → 0.927) and gains up to 11% over the better of the two; the best α-blend of split and totals also never loses (max 0.9996, counterexample 0.997); Bayes still far ahead in skewed worlds (0.598) |
@@ -2091,4 +2092,12 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* partly: the span's coefficients are estimable, but only through the closed form (moments from the severity fit,
   counts-only targets), and only on large portfolios (here 1000 cohorts × 10 years × 8 policies). At typical sizes
   the product stands. Not tried: shrinking h towards its value under the product (a blend of the two pricers).
-
+- S122. *[numerical]* **Split vs totals under mixed Poisson counts** (2026-12-06; Finding 73.) `runs/freqsev-mixed-poisson.py`,
+    output `freqsev-mixed-poisson.out.txt`. One cohort, known collectives, rate mean 1, exact sums over `N` (Finding 71's
+    formula), lognormal mixing by Gauss–Hermite nodes. Columns: ratio split/totals, excess, Finding 73's bound
+    `τ_Y² E[z_Y(φ̂ − φ̄)²]`, the frequency credibility's relative excess over Bayes, and the ratio cap. Two-point (5% at
+    5.4×): 1.0278 (bound 0.160 against excess 0.034), 1.0863 at CV(ψ) 4. Poisson–lognormal, worst over `λ̄W` 0.2–20:
+    with CV(ψ) ≤ 1 and per-claim CV ≥ 1 at most 1.0000 (equality near Poisson–gamma's `k = 1/CV(φ)²`); in the corner
+    CV(ψ) 1–4, σ/m_Y 0.1–0.3: 0.98 (CV(φ) 0.5), 1.003 (1), 1.027 (1.25), 1.040 (1.5), 1.045 (2; also 1.034 at CV(φ) 3 in a scratch run).
+  *General:* the bound is proved for every count law; the lognormal numbers place its losses in a corner (heavy rate
+  heterogeneity and cohorts' mean severities far more spread than claims within a cohort).

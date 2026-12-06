@@ -1,0 +1,14 @@
+Two-point prior (5% at 5.4x the mean), W 1, sigma/m 0.3 (Finding 72):
+  CV(psi) 1: ratio 1.0278  excess 0.0344  bound 0.1600  freq excess over Bayes 0.6497  cap 1.3248
+  CV(psi) 4: ratio 1.0863  excess 0.9747  bound 2.6394  freq excess over Bayes 0.6497  cap 1.6114
+Poisson-lognormal, worst ratio over W in {0.2,0.5,1,2,5,20}:
+  CV(phi) 0.5, realistic CV(psi)<=1, sigma/m>=1 (W 5, CV(psi) 0.5, sigma/m 1): ratio 1.0000  excess -0.0000  bound 0.0003  freq excess over Bayes 0.0163  cap 1.0033
+  CV(phi) 0.5, corner CV(psi) 1-4, sigma/m 0.1-0.3 (W 0.2, CV(psi) 4, sigma/m 0.3): ratio 0.9798  excess -0.3303  bound 0.0012  freq excess over Bayes 0.0003  cap 1.0003
+  CV(phi) 1.0, realistic CV(psi)<=1, sigma/m>=1 (W 0.2, CV(psi) 1, sigma/m 1): ratio 1.0000  excess 0.0000  bound 0.0098  freq excess over Bayes 0.0164  cap 1.0082
+  CV(phi) 1.0, corner CV(psi) 1-4, sigma/m 0.1-0.3 (W 0.5, CV(psi) 4, sigma/m 0.3): ratio 1.0028  excess 0.0465  bound 0.3698  freq excess over Bayes 0.0392  cap 1.0369
+  CV(phi) 1.25, realistic CV(psi)<=1, sigma/m>=1 (W 20, CV(psi) 1, sigma/m 1): ratio 0.9970  excess -0.0004  bound 0.0024  freq excess over Bayes 0.0576  cap 1.0288
+  CV(phi) 1.25, corner CV(psi) 1-4, sigma/m 0.1-0.3 (W 0.5, CV(psi) 4, sigma/m 0.1): ratio 1.0269  excess 0.5077  bound 0.8742  freq excess over Bayes 0.0736  cap 1.0692
+  CV(phi) 1.5, realistic CV(psi)<=1, sigma/m>=1 (W 20, CV(psi) 1, sigma/m 1): ratio 0.9922  excess -0.0011  bound 0.0047  freq excess over Bayes 0.1142  cap 1.0571
+  CV(phi) 1.5, corner CV(psi) 1-4, sigma/m 0.1-0.3 (W 0.5, CV(psi) 4, sigma/m 0.1): ratio 1.0397  excess 0.8308  bound 1.4671  freq excess over Bayes 0.1069  cap 1.1006
+  CV(phi) 2.0, realistic CV(psi)<=1, sigma/m>=1 (W 20, CV(psi) 1, sigma/m 1): ratio 0.9818  excess -0.0027  bound 0.0083  freq excess over Bayes 0.2199  cap 1.1100
+  CV(phi) 2.0, corner CV(psi) 1-4, sigma/m 0.1-0.3 (W 0.5, CV(psi) 4, sigma/m 0.1): ratio 1.0447  excess 1.0818  bound 2.5353  freq excess over Bayes 0.1569  cap 1.1476
