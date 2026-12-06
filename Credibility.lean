@@ -34,6 +34,7 @@ import Credibility.BuhlmannStraub
 import Credibility.Balance
 import Credibility.Benktander
 import Credibility.BenktanderCells
+import Credibility.BenktanderEstimation
 import Credibility.BenktanderMoments
 import Credibility.TwoCohorts
 import Credibility.Merging

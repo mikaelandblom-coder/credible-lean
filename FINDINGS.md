@@ -1673,4 +1673,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    row `j₀`'s observed cells (indicator `s = Factor.seen`), `V = Σₜ bₜX_{j₀t}`: `Z* = p·sᵀℓ/((1 − p)·sᵀKs)` with
    `K = KL`, `ℓ = ellL` (`Factor.benktander_bestZ`), `sᵀKs > 0` from `KL_posDef` (`seen_var_pos`), and for random
    cells with those covariances the blend at `Z*` minimises the true MSE (`Factor.Cells.benktander_mse_optimal`).
-   Still open: `p` is a given number here; estimating `λ`, `τ²`, `σ²` (hence `Z*`) from a triangle is not built.
+   **Plug-in (proved, `BenktanderEstimation.lean`, 2026-12-06):** `sᵀKs` and `sᵀℓ` are fixed linear combinations of
+   table entries (`seen_KL_seen_eq`, `seen_ellL_eq`; `ℓ` on future cells `(j₀, t)`). Given the factor's shape
+   `Γ = γΓ₀` and loadings per cohort, the table is linear in `(γλλᵀ, C, s², τ²)`, so Henderson III / MINQUE
+   (`henderson_factor_unbiased`) plugged in gives unbiased `seenVarHat`, `seenCovHat` for every fixed effect (the
+   development pattern goes in the design `D`, forms with `QD = 0`), via the general `Model.henderson_plugIn_unbiased`;
+   `benktanderZHat = p·seenCovHat/((1 − p)·seenVarHat)` is `Z*` with each moment replaced by an unbiased estimate
+   (`Factor.benktander_bestZ_plugIn`), and with forms supported on the observed cells it reads only the triangle
+   (`benktanderZHat_eq_of_support`). Not covered: the ratio is not unbiased and its denominator can be `≤ 0`; loadings
+   per development lag (`L j t`, as in `benktander_bestZ`) make the factor part quadratic in the loadings, so the
+   plug-in is stated for loadings per cohort only; `p` is still given (from the pattern); Henderson's nonsingularity
+   on a triangle is not checked (cf. Findings 27-29: a cohort season hides `τ²`, which `Z*` needs through `ℓ`).
+   Literature (§10ax): Mack (2000) and Hürlimann (2009) give `Z` in closed form under their scaling; Saluz, Bühlmann &
+   Gisler (2014) estimate still-to-come shares and a credibility CL/BF weight jointly; none checked for a
+   distribution-free unbiased moment plug-in of this kind (abstracts only).

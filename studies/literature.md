@@ -2381,3 +2381,11 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   credibility-weighted CL and BF reserves under conjugate priors (distribution layer).
 - Nothing found on the prior-bias pull `(rZ* + p²δ²)/(r + p²δ²)` stated as such; it is the usual bias-variance
   argument (a biased collective is a noisier portfolio estimate). Open access not checked; nothing fetched.
+- *Estimation of the weight* (2026-12-06, for `BenktanderEstimation.lean`; SciSpace, abstracts only): Saluz,
+  Bühlmann & Gisler (2014), *Bornhuetter-Ferguson reserving method with repricing* (SSRN): credibility for the
+  a-priori ultimate, estimating still-to-come percentages simultaneously; a special case is a CL/BF weighted
+  average. Zhang & Wen (2020), *The Bühlmann–Straub estimation of claim means in random B-F reserve model* (Math.
+  Probl. Eng.): BS structural parameters for the BF prior by empirical Bayes. Gigante, Picech & Sigalotti (2013, EAJ):
+  h-likelihood ODP-gamma, a credible CL/BF mix (distribution layer). Venter (1989, IME): three-way credibility.
+  **Used**: none directly; our plug-in estimates the two moments of `Z*` unbiasedly by Henderson III on the cell
+  table (`Factor.benktander_bestZ_plugIn`), the step Mack (2000) does with his own estimators of `t` (not read).

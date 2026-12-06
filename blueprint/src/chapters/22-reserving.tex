@@ -220,3 +220,59 @@ estimate.
   $s^Tx$ and $V$ have the moments of Lemma~\ref{lem:Blup_moments_lin} for the cells' target;
   apply Theorem~\ref{thm:bf_mse_true}.
 \end{proof}
+
+\section*{A plug-in weight for a paid triangle}
+
+\begin{lemma}[Plugging fitted parameters into a linear combination of table entries]\label{lem:henderson_plugIn}
+  \lean{Credibility.Model.henderson_plugIn_unbiased, Credibility.Model.henderson_eq_of_support}
+  \leanok
+  \uses{thm:henderson_unbiased}
+  For a table $\sum_l\theta_lV_l$, invariant forms and a nonsingular Henderson system,
+  $\sum_i a_i\,\widehat{\mathrm{table}}(x_i, y_i)$ at Henderson III's $\hat\theta$ is unbiased for
+  $\sum_i a_i\,\mathrm{table}(x_i, y_i)$, for every $\theta$ and every fixed effect. If every form
+  vanishes outside a set of observed cells, $\hat\theta$ depends only on the data in those cells.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:henderson_unbiased}
+  The plug-in is $\sum_l\hat\theta_l\sum_i a_iV_l(x_i, y_i)$, linear in $\hat\theta$; each
+  $\hat\theta_l$ is unbiased by Theorem~\ref{thm:henderson_unbiased}. The second claim: each
+  $\mathrm{quad}\,Q_k$ reads only the observed cells.
+\end{proof}
+
+\begin{corollary}[A plug-in best chain-ladder weight]\label{cor:bf_plugIn}
+  \lean{Credibility.Factor.seen_KL_seen_eq, Credibility.Factor.seen_ellL_eq,
+        Credibility.Factor.covG_zero_apply, Credibility.Factor.tableHat,
+        Credibility.Factor.seenVarHat, Credibility.Factor.seenCovHat,
+        Credibility.Factor.benktanderZHat, Credibility.Factor.benktander_bestZ_plugIn,
+        Credibility.Factor.benktanderZHat_eq_of_support}
+  \leanok
+  \uses{lem:henderson_plugIn, thm:Factor_henderson, cor:bf_cells}
+  In the factor model given its shape $\Gamma = \gamma\Gamma_0$, with loadings per cohort,
+  $s^TKs = \sum_{p,q}s_ps_q\cov(X_{c(p)}, X_{c(q)})$ and
+  $s^T\ell = \sum_{p,t}s_pb_t\cov(X_{c(p)}, X_{j_0t})$ are linear combinations of table entries,
+  the second on future cells. Their plug-ins $\widehat{s^TKs}$, $\widehat{s^T\ell}$ at
+  Henderson III's estimates are unbiased for every fixed effect (the development pattern in
+  the design), and
+  \[
+    \hat Z = \frac{p\,\widehat{s^T\ell}}{(1-p)\,\widehat{s^TKs}}
+  \]
+  is $Z^*$ of Corollary~\ref{cor:bf_cells} with each moment replaced by an unbiased estimate. With
+  forms supported on the observed cells, $\hat Z$ is a function of the triangle alone. The ratio
+  is not unbiased, and its denominator can be $\le 0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:henderson_plugIn, thm:Factor_henderson, cor:bf_cells}
+  The table is $\sum_l\theta_lV_l$ (Theorem~\ref{thm:Factor_henderson}); apply
+  Lemma~\ref{lem:henderson_plugIn} with the weights above, and Corollary~\ref{cor:bf_cells}
+  for $Z^*$.
+\end{proof}
+
+\begin{remark}[Finding 76: what the plug-in does not yet cover]
+  Loadings per development lag (the cell model of Corollary~\ref{cor:bf_cells} in general) make
+  the factor part $L_{it}L_{js}\Gamma_{ts}$, not linear in finitely many parameters unless the
+  products of lag loadings are taken as parameters; the corollary is stated for loadings per
+  cohort. The share $p$ is a given number (from the development pattern), and the error of
+  $\hat Z$ is not bounded.
+\end{remark}

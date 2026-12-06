@@ -132,6 +132,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
 - Finding 76 (2026-12-06, `Benktander.lean`): BF, chain ladder and Benktander are the thesis's two-estimator blend (CL as cohort, BF as portfolio estimate); the BF/CL weight is a covariance ratio, BF iff unseen ⟂ seen, CL iff `R = pU`; a doubtful prior moves the weight to CL. A short reserving paragraph (link to S131), concordance entries.
+- Finding 76 plug-in (2026-12-06, `Factor.benktander_bestZ_plugIn`): the BF/CL weight can be estimated from the triangle, each of its two moments unbiasedly (a ratio estimator); one sentence in the reserving paragraph, concordance entry.
 - Factor model with loadings per cell (2026-12-06, `Factor.KL_posDef`, `blupL_optimal`): a sentence in the factor-model section that loadings may depend on the cell (development lag), so the predictor rescales an immature residual by `L_target/L_lag` itself (S129-S130); concordance entry.
 - Finding 74 (2026-12-06, `Factor.blupL_ne_smul_add`, `predMseL_rescale`): the `L_target/L_lag` rescaling holds for one past lag only; with several, rescale each cell by its own loading (same predictor, same error).
 - Finding 75 (2026-12-06, `Factor.predMseL_naive_sub_le`): the cost of ignoring lag loadings is the covariance misfit on the naive weights, not `max|aₚ − 1|` alone (counterexample: 5% loading error, loss 25×Var Y when the naive weights extrapolate across lags); one sentence after Finding 74's, concordance entry.
