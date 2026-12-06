@@ -32,6 +32,7 @@ page target is dropped: it is a reference, not a read.
 - (2026-12-06) Finding 74: same error after rescaling, `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')`
   (`Factor.predMseL_rescale`); watch-out: with several lags don't scale a single-lag factor forecast by
   `L_target/L_past` (`Factor.blupL_ne_smul_add`); appendix "Findings" line.
+- (2026-12-06) Finding 75: misspecified weights lose at most `Σ gₚ²/Nₚ`, `g = (K − K')d' − (ℓ − ℓ')`, `0 < N ⪯ K` diagonal (`Core.predMse_sub_blup_le_of_misspec`); ignoring lag loadings: `N = s²/w`, `g` the factor misfit on the naive weights (`Factor.predMseL_naive_sub_le`); watch-out: large offsetting naive weights across lags amplify small loading errors; appendix "Findings" line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

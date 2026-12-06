@@ -880,6 +880,43 @@ theorem predMseL_rescale (L : J → T → ℝ) {q : Type*} [Fintype q] [Decidabl
   rw [diagonal_transpose] at h
   exact h.symm
 
+/-- **The cost of ignoring the loadings** (Finding 75): the naive predictor `d₁` that takes
+every loading to be `1` (in `K` and `ℓ`), used where cell `p` loads with `aₚ = L_{jₚtₚ}` and
+the target with `L_{j₀t}`, loses against the predictor with loadings at most
+`Σₚ (wₚ/sₚ²) gₚ²`, with the misfit
+`g = (diag(a)Γ_cells diag(a) - Γ_cells)d₁ - (ℓ_factor(L) - ℓ_factor(1))`: the error in the factor
+covariances applied to the naive weights. Shock, level and process noise are the same in both
+and cancel (`Core.predMse_sub_blup_le_of_misspec` with `N` the process noise). The bound grows
+with the size of `d₁`, not only with `max |aₚ - 1|`. -/
+theorem predMseL_naive_sub_le (L : J → T → ℝ) (hc : Function.Injective c) {q : Type*}
+    [Fintype q] [DecidableEq q] {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec) (j₀ : J)
+    {b : T → ℝ} (x₀ : q → ℝ) (hb : ∀ p, b (c p).2 = 0) :
+    Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c fun _ _ => 1) X (M.ellL c (fun _ _ => 1) j₀ b) x₀)
+      - Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀)
+      ≤ ∑ p, ((M.factorPartL c (fun p => L (c p).1 (c p).2) - M.factorPartL c 1)
+            *ᵥ Core.blup (M.KL c fun _ _ => 1) X (M.ellL c (fun _ _ => 1) j₀ b) x₀
+          - (M.ellFactorL c L j₀ b - M.ellFactorL c (fun _ _ => 1) j₀ b)) p ^ 2
+          / M.cellNoise c p := by
+  have hKN : (M.KL c L - diagonal (M.cellNoise c)).PosSemidef := by
+    rw [M.KL_eq_parts hc L, add_sub_cancel_left]
+    exact ((M.factorPartL_posSemidef c _).add (M.shockPart_posSemidef c)).add
+      (M.levelPart_posSemidef c)
+  have h := Core.predMse_sub_blup_le_of_misspec (M.KL_posDef hc L) (M.KL_posDef hc fun _ _ => 1)
+    hX (M.ellL c L j₀ b) (M.ellL c (fun _ _ => 1) j₀ b) (M.varL L j₀ b) x₀
+    (fun p => div_pos (M.s2_pos _) (M.w_pos _ _)) hKN
+  have hK : M.KL c L - M.KL c (fun _ _ => 1)
+      = M.factorPartL c (fun p => L (c p).1 (c p).2) - M.factorPartL c 1 := by
+    rw [M.KL_eq_parts hc L, M.KL_eq_parts hc]
+    have : M.factorPartL c (fun p => (fun (_ : J) (_ : T) => (1 : ℝ)) (c p).1 (c p).2)
+        = M.factorPartL c 1 := rfl
+    rw [this]; abel
+  have hℓ : M.ellL c L j₀ b - M.ellL c (fun _ _ => 1) j₀ b
+      = M.ellFactorL c L j₀ b - M.ellFactorL c (fun _ _ => 1) j₀ b := by
+    rw [M.ellL_eq_factor_add_level c L j₀ hb, M.ellL_eq_factor_add_level c _ j₀ hb]; abel
+  rwa [hK, hℓ] at h
+
 /-- **With two loadings the split of `blupL_eq_smul_add` fails** (Finding 74): one unknown
 mean (`X = 1`), every observed cell in month `t₀`, two of them with different loadings, and the
 factor linked to the target, `(Γβ)_{t₀} ≠ 0`. With one loading `a` everywhere, the factor moves

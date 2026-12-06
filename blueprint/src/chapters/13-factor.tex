@@ -377,6 +377,32 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
   the factor part, the noise and level parts become $E(\cdot)E$.
 \end{remark}
 
+\begin{corollary}[The cost of ignoring the loadings]\label{cor:Factor_naiveLoss}
+  \lean{Credibility.Factor.predMseL_naive_sub_le}
+  \leanok
+  \uses{cor:Factor_cellBlup, cor:Blup_misspec}
+  Let no observed cell lie in the target's months and $d_1$ be the predictor with every
+  loading $1$ in $K$ and $\ell$. Used under loadings $L$ (past cells $a_p = L_{j_pt_p}$), it
+  loses against $d^*$ at most $\sum_p (w_p/s_p^2)\,g_p^2$, with
+  $g = (\mathrm{diag}(a)\Gamma_c\mathrm{diag}(a) - \Gamma_c)d_1 - (\ell^{\mathrm{f}}(L) - \ell^{\mathrm{f}}(1))$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Factor_cellK, cor:Factor_cellScale, cor:Blup_misspec}
+  Corollary~\ref{cor:Blup_misspec} with $N = s^2/w$: $K - \mathrm{diag}(N)$ is the factor, shock
+  and level parts (Theorem~\ref{thm:Factor_cellK}); shock, level and noise cancel in
+  $K - K_1$, the level part in $\ell - \ell_1$ (Corollary~\ref{cor:Factor_cellScale}).
+\end{proof}
+
+\begin{remark}[Finding 75: the cost is not controlled by the loadings alone]\label{rem:factor_naiveLoss}
+  \uses{cor:Factor_naiveLoss}
+  The bound grows with the naive weights $d_1$, and so does the loss: one cohort at months
+  $1, 2$, target month $3$, $f_3 = f_2 + M(f_2 - f_1)$, $\mathrm{Var}(f_2 - f_1)$ small,
+  little noise. Past loadings $(1.05, 1)$, target loading $1$: the naive weights are about
+  $(-M, 1+M)$ and its loss about $(0.05M)^2\mathrm{Var}f_1$, $25\times\mathrm{Var}\,Y$ at
+  $M = 100$, while $d^*$ is nearly exact. No bound $C\max_p|a_p-1|^2\mathrm{Var}\,Y$ holds.
+\end{remark}
+
 \begin{remark}[S129--S130: the scale is automatic]\label{rem:factor_cellScale}
   \uses{cor:Factor_cellScale}
   With the past at lag $a$ and the target at lag $b$, the predictor rescales the immature

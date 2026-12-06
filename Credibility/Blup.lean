@@ -253,6 +253,73 @@ theorem predMse_blup {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
   simp only [r, sub_dotProduct, dotProduct_comm g] at hr ⊢
   linarith
 
+/-! ### Misspecified weights: the loss is bounded by the misfit of the first-order condition
+
+The best weights satisfy `Kd* - ℓ ∈ col(X)`. Any unbiased `d` misses this by
+`g = Kd - ℓ - Xc` (any `c`), and loses at most `Σₚ gₚ²/Nₚ` for any positive diagonal `N ⪯ K`
+(e.g. the process noise). For weights fitted under a wrong `(K', ℓ')`, `g` is the error in
+`(K, ℓ)` applied to them: `g = (K - K')d' - (ℓ - ℓ')`. -/
+
+/-- **The loss of any unbiased weights is at most the misfit of the first-order condition**:
+if `Xᵀd = x₀`, then for any `c` and any positive diagonal `N` with `K - diag(N) ⪰ 0`,
+`MSE(d) - MSE(d*) ≤ Σₚ gₚ²/Nₚ` with `g = Kd - ℓ - Xc`. With `N` the process noise
+`s²/w`, each cell's misfit counts with its volume over its within variance. -/
+theorem predMse_sub_blup_le {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) {d : n → ℝ}
+    (hd : Xᵀ *ᵥ d = x₀) (c : q → ℝ) {N : n → ℝ} (hN : ∀ p, 0 < N p)
+    (hKN : (K - diagonal N).PosSemidef) :
+    predMse K ℓ v d - predMse K ℓ v (blup K X ℓ x₀)
+      ≤ ∑ p, (K *ᵥ d - ℓ - X *ᵥ c) p ^ 2 / N p := by
+  set e := blup K X ℓ x₀
+  set g := K *ᵥ d - ℓ - X *ᵥ c
+  set u := d - e
+  rw [predMse_eq_blup_add hK hX ℓ v x₀ hd, add_sub_cancel_left]
+  -- `uᵀKu = uᵀg`: `Ku = g + X(c - c*)` and `Xᵀu = 0`.
+  have hXu : Xᵀ *ᵥ u = 0 := by
+    rw [mulVec_sub, hd, transpose_mulVec_blup hK hX, sub_self]
+  have hKu : K *ᵥ u = g + X *ᵥ (c - (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) := by
+    have h := mulVec_blup hK X ℓ x₀
+    rw [mulVec_sub, mulVec_sub]
+    simp only [g, e] at h ⊢
+    rw [mulVec_sub] at h ⊢
+    rw [← h]; abel
+  have h1 : u ⬝ᵥ (K *ᵥ u) = u ⬝ᵥ g := by
+    rw [hKu, dotProduct_add, dotProduct_mulVec, ← mulVec_transpose, hXu, zero_dotProduct,
+      add_zero]
+  -- `uᵀKu ≥ Σ Nₚuₚ²`.
+  have h2 : ∑ p, N p * u p ^ 2 ≤ u ⬝ᵥ (K *ᵥ u) := by
+    have := hKN.dotProduct_mulVec_nonneg u
+    simp only [star_trivial, sub_mulVec, dotProduct_sub] at this
+    have e2 : u ⬝ᵥ (diagonal N *ᵥ u) = ∑ p, N p * u p ^ 2 := by
+      simp only [dotProduct, mulVec_diagonal]
+      exact Finset.sum_congr rfl fun p _ => by ring
+    linarith
+  -- `2uᵀg ≤ Σ Nₚuₚ² + Σ gₚ²/Nₚ`.
+  have h3 : 2 * (u ⬝ᵥ g) ≤ ∑ p, N p * u p ^ 2 + ∑ p, g p ^ 2 / N p := by
+    rw [dotProduct, Finset.mul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_le_sum fun p _ => ?_
+    have h : 0 ≤ (N p * u p - g p) ^ 2 / N p := div_nonneg (sq_nonneg _) (hN p).le
+    have e : (N p * u p - g p) ^ 2 / N p = N p * u p ^ 2 + g p ^ 2 / N p - 2 * (u p * g p) := by
+      field_simp [(hN p).ne']; ring
+    linarith
+  linarith
+
+/-- **Weights fitted under a wrong model**: the best weights `d'` for `(K', ℓ')`, used where the
+truth is `(K, ℓ)`, lose at most `Σₚ gₚ²/Nₚ` with `g = (K - K')d' - (ℓ - ℓ')`: the error in
+the second moments applied to the weights used (`predMse_sub_blup_le` with the first-order
+condition of `d'`). -/
+theorem predMse_sub_blup_le_of_misspec {K K' : Matrix n n ℝ} (hK : K.PosDef) (hK' : K'.PosDef)
+    {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec) (ℓ ℓ' : n → ℝ) (v : ℝ)
+    (x₀ : q → ℝ) {N : n → ℝ} (hN : ∀ p, 0 < N p) (hKN : (K - diagonal N).PosSemidef) :
+    predMse K ℓ v (blup K' X ℓ' x₀) - predMse K ℓ v (blup K X ℓ x₀)
+      ≤ ∑ p, ((K - K') *ᵥ blup K' X ℓ' x₀ - (ℓ - ℓ')) p ^ 2 / N p := by
+  have h := predMse_sub_blup_le hK hX ℓ v x₀ (transpose_mulVec_blup hK' hX ℓ' x₀)
+    ((Xᵀ * K'⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K'⁻¹ *ᵥ ℓ'))) hN hKN
+  have hg : K *ᵥ blup K' X ℓ' x₀ - ℓ - X *ᵥ ((Xᵀ * K'⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K'⁻¹ *ᵥ ℓ')))
+      = (K - K') *ᵥ blup K' X ℓ' x₀ - (ℓ - ℓ') := by
+    rw [← mulVec_blup hK' X ℓ' x₀, sub_mulVec]; abel
+  rwa [hg] at h
+
 /-! ### Restricted predictors: nested designs and aggregated data
 
 A finer design (`X₂`, e.g. one mean per calendar month) has more unbiasedness constraints

@@ -102,6 +102,8 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 30 | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
+| 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
+| 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1615,4 +1617,25 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')` (`predMseL_rescale`); noise, shock and level parts become `E(·)E`.
    **For practice:** with several development lags in the data, don't scale a single-lag factor forecast by
    `L_target/L_past`; rescale each cell by its own loading and run the ordinary predictor on that.
+
+75. **Ignoring the lag loadings costs at most the covariance misfit on the naive weights, and no bound in
+   `max |aₚ − 1|` alone holds (bound proved, counterexample numeric; Lean `Factor.predMseL_naive_sub_le`,
+   `Core.predMse_sub_blup_le`, `Core.predMse_sub_blup_le_of_misspec`, files `Factor.lean`, `Blup.lean`).**
+   2026-12-06; S129-S130 thread, after 74.
+   **Bound (any design `X`, no observed cell in the target's months):** the naive predictor `d₁` (every loading `1` in
+   `K` and `ℓ`), used where past cell `p` loads with `aₚ` and the target with `L_{j₀t}`, loses against `d*` at most
+   `Σₚ (wₚ/sₚ²) gₚ²`, `g = (diag(a)Γ_c diag(a) − Γ_c)d₁ − (ℓᶠ(L) − ℓᶠ(1))`. In words: `gₚ` is how wrong the naive
+   model is about the covariance of cell `p` with the naive prediction error, counted with the cell's volume over
+   its within variance. Core form: any unbiased `d` loses at most `Σ gₚ²/Nₚ`, `g = Kd − ℓ − Xc`, any diagonal
+   `0 < N ⪯ K`; for weights `d'` fitted under `(K', ℓ')`, `g = (K − K')d' − (ℓ − ℓ')`.
+   **Counterexample to a bound in the loadings alone:** one cohort at months 1, 2, target month 3, `X` empty,
+   factor `f₁ = z₁`, `f₂ = z₁ + εz₂`, `f₃ = f₂ + M(f₂ − f₁)` (`z` iid unit), `ε = 0.1/M`, process noise
+   `10⁻³ε²` per cell, past loadings `(1.05, 1)`, target loading `1`. The naive weights are `≈ (−M, 1 + M)`: they
+   extrapolate the month-to-month change. With `M = 100`: `d₁ ≈ (−99.8, 100.8)`, loss `≈ 24.6·Var Y`
+   (`(0.05M)²·Var f₁`), while `mse(d*) ≈ 2·10⁻⁵·Var Y`. So the loss is `δ²` times the squared naive weights, not
+   `δ²` times `Var Y`: no `C` gives loss `≤ C max|aₚ − 1|² Var Y`. Corner of parameter space (nearly singular
+   `Γ` across the observed months, little noise), but it names the mechanism.
+   **For practice:** if the naive weights are moderate (no big offsetting weights between lags), ignoring
+   loadings within `±δ` costs `O(δ²)` times the factor variance on those weights; if the naive predictor uses
+   large opposite-signed weights across lags, fit the loadings (or rescale, Finding 74) before trusting it.
 

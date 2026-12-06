@@ -384,6 +384,7 @@ Finished items are in `studies/PLAN-done.md`.
 - Finding 73 (2026-12-06): no app change needed unless the app shows split vs totals; then a note that the loss is capped by the frequency's excess over Bayes (corner: CV(ψ) large, σ/m_Y small).
 - Loadings per cell (2026-12-06, `Factor.blupL_optimal`): if the app ever shows development lags, a per-lag loading `Lₐ` in the factor step is now covered by the proofs (`KL_posDef`); fitting `Lₐ/L₁₀` needs lag-a and lag-10 cells of the same AY (not in a ten-AY triangle).
 - Finding 74 (2026-12-06): if the app shows several development lags, rescale each cell by its loading (`Factor.blupL_eq_rescale`) rather than scaling a single-lag forecast.
+- Finding 75 (2026-12-06): if the app shows lags, a diagnostic "cost of ignoring loadings ≤ Σ (w/s²) g²" (`Factor.predMseL_naive_sub_le`), flagging large offsetting naive weights across lags.
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 

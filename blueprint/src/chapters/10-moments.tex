@@ -936,6 +936,35 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Expand $d'^TA^TKAd' - 2d'^TA^T\ell + v$.
 \end{proof}
 
+\begin{theorem}[The loss is bounded by the misfit of the first-order condition]\label{thm:Blup_misfit}
+  \lean{Credibility.Core.predMse_sub_blup_le}
+  \leanok
+  \uses{def:Blup}
+  Let $K \succ 0$, $X$ of full column rank, $X^Td = x_0$, any $c$, and $N > 0$ a diagonal with
+  $K - \mathrm{diag}(N) \succeq 0$. With the misfit $g = Kd - \ell - Xc$,
+  $\mathrm{mse}(d) - \mathrm{mse}(d^*) \le \sum_p g_p^2/N_p$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_optimal, lem:Blup_foc}
+  With $u = d - d^*$: $X^Tu = 0$ and $Ku = g + X(c - c^*)$, so the loss is $u^TKu = u^Tg$
+  (Theorem~\ref{thm:Blup_optimal}, Lemma~\ref{lem:Blup_foc}). Then
+  $2u^Tg \le \sum_p N_pu_p^2 + \sum_p g_p^2/N_p \le u^TKu + \sum_p g_p^2/N_p$.
+\end{proof}
+
+\begin{corollary}[Weights fitted under a wrong model]\label{cor:Blup_misspec}
+  \lean{Credibility.Core.predMse_sub_blup_le_of_misspec}
+  \leanok
+  \uses{thm:Blup_misfit}
+  The best weights $d'$ for $(K' \succ 0, \ell')$, used where the truth is $(K, \ell)$, lose at
+  most $\sum_p g_p^2/N_p$ with $g = (K - K')d' - (\ell - \ell')$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_misfit, lem:Blup_foc}
+  Theorem~\ref{thm:Blup_misfit} with $c$ from $K'd' - \ell' = Xc$ (Lemma~\ref{lem:Blup_foc}).
+\end{proof}
+
 \begin{corollary}[The first-order condition characterises $d^*$]\label{cor:Blup_eq_of_normal}
   \lean{Credibility.Core.eq_blup_of_normal}
   \leanok
