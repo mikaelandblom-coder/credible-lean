@@ -1872,3 +1872,40 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    cover × layer, estimate the noise covariance of a cover's layers (per-pair count) before blending them jointly;
    and check that increments within an accident month are not driven by one set of reported claims (case reserves
    set once), or the within-month noise estimate, and every credibility weight built on it, is far too optimistic.
+
+85. **A noise estimate that sees claim noise persisting across development months (numerical: `app/slices.js`
+   `persistence`, `acrossNoise`, `fit(…, { noise })`, `app/slices.test.js`; no Lean).** 2026-12-06, follow-up of Finding 84's
+   "not covered". **The coupled draw's noise, exactly.** The increment of month `b` is `(ΔF_b/G_b)·(sizes reported by b)`,
+   so `Xₙ = Σ_d T_d c_dn`, `T_d` the sizes reported at `d` (compound Poisson), `c_dn = Σ_{b=d..n} ΔF_b/G_b`; given the shocks
+   `E Xₙ = w·rate·Fₙ` and `Var(yⱼₖ − θⱼₖ) = E[λψ²]·freq·E[Y²]·Σ_d ΔG_d c_dn² / (wⱼ pⱼₖ²)` (checked by Monte Carlo, 0.94–1.11).
+   Times `wⱼpⱼₖ` it varies only 2–3× over the maturities (complete months highest), so the shape `1/(wⱼpⱼₖ)` of the default
+   model is right to a factor 2–3 and only its scale is wrong (the within-month `σ̂²` sees 1/6 to 1/200 of it).
+   **Across-month noise** (candidate (b) of Finding 84): keep `S̄ⱼ = Σ ∘ sfacⱼ` and fit `Σ` from the spread across accident
+   months. With `eⱼ = yⱼ − ȳ`, `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (`cⱼ = 1 − 2πⱼ + Σπ²`, `gⱼ = (1 − 2πⱼ)sfacⱼ + Σπₗ²sfacₗ`), so a weighted
+   regression of the cross-products on `(c, g)` is unbiased for `(Λ, Σ)` for fixed weights: Fay–Herriot with sampling
+   variances known up to a scale (a generalized variance function). **Does the mix of maturities separate the scale from
+   `Λ`?** Only when the noise is not small next to `Λ`: on the coupled draw (noise 4–2000× `Λ`) fitted/actual `S̄` has
+   median 0.96 (p10–p90 0.60–1.70, true pattern; 1.11, 0.67–2.55 with the fitted pattern; within: actual/fitted 6–200 and
+   18–2200). On the default draw (noise 8% of `Λ` for Property primary, almost all months complete) the slope's SE is up to
+   30σ²: unbiased, but the floor at the within estimate and the per-cover PSD projection turn its spread into a 2–12×
+   upward bias, and the fits lose (% of the chain ladder's error, 200 draws, split/cover/joint: within 107/92/95, across
+   484/368/354). **So switch on evidence of persistence:** the lag-one correlation of the within-month residuals
+   `zₜ = √vₜ(uₜ − ūⱼ)`, centred at its null mean `−Σ√(vₜvₜ₊₁)/V / (n − 1)` with SE `1/√#pairs`, pooled over slices as
+   `Σzₖ/√(Σₖₗρ̂ₖₗ²)` (Corr of two slices' statistics ≈ `ρ²` when their noise correlates), is N(0, 1) on the default draw
+   (fitted pattern included; without the `ρ²` term ρ = 0.8 gave 7.5% false alarms) and 2.4–20 (median 8.4) on the coupled
+   draw. `noise: 'auto'` uses the across noise when that z > 2 (false alarms 1–2% at ρ = 0, 0.5, 0.8, noise 1).
+   **Result** (% of the chain ladder's error, 200 draws; Cape Cod in brackets): coupled, default world: within 98/99/98,
+   auto 3.4/4.0/4.1 (1.6); levelSd 0.3: 100 → 0.3/0.5/3.1 (0.0); levelSd 0.05: 99 → 2.3/5.0/4.2 (0.4). Default draw: auto
+   113/96/99 vs within 107/92/95, ρ = 0.8: 81/57/64 vs 81/57/64, noise 1: 69/63/65 vs 68/63/65. Cape Cod stays best on
+   the coupled draw (there `Λ` is tiny next to the noise; `Λ̂ ≤ 0` in 30% of the slice fits, which then get `Z = 0`).
+   **Tried, worse:** per slice the within estimate plus the excess shrunk by its MSE share `δ³/(δ² + SE²)` (the small-area
+   composite estimator): default 217/208/198, coupled 4.4/4.8/7.1; one inflation factor for all slices (pooled by inverse
+   variance): harmless on the default draw, but on the coupled draw the heavy-tailed claims make the SEs useless (94.5).
+   Candidate (a), the noise from the counts (`Var ∝ N·E[Y²]`), is not built: in this world the sizes can be read back
+   from the increments only through its reveal rule, and real case reserves follow none. **Not covered:** the price of the
+   across fit (Finding 84's `risk` assumes the within estimate), a shape that also fits the 2–3× trend over maturity, and
+   the pretest's threshold (2) is a convention. **For practice:** before trusting a within-month noise estimate on an
+   incurred triangle, test whether a month's residuals are serially correlated; if they are, fit the noise scale from
+   the spread across accident months (it needs a real mix of maturities and noise not much below the level variance),
+   and expect the credibility weights to fall toward Cape Cod.
+

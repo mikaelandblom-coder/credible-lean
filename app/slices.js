@@ -19,6 +19,9 @@
  * shock, θⱼₖ = levelⱼ,c · E[ultimate per volume]: the credibility target, not the unconditional mean the
  * Development tab's other panels score against.
  *
+ * Noise that persists across a month's development months (incurred built from reported claims): `persistence` tests for it,
+ * `acrossNoise` fits the noise scale from the spread across accident months; fit(data, { noise: 'auto' }) (Finding 85).
+ *
  * One file, run by the page and by the tests under Node (app/slices.test.js). Uses engine.js, development.js, layers.js.
  */
 (function (root, factory) {
@@ -166,6 +169,73 @@
   }
 
   /**
+   * Does the noise persist across a month's development months? Per slice, the lag-one correlation of the within-month
+   * residuals zₜ = √vₜ(uₜ − ūⱼ) (vₜ = wⱼΔpₜ, ūⱼ the month's volume-weighted mean), pooled over months:
+   *   r̂ = ΣⱼΣₜ zₜzₜ₊₁ / ΣⱼΣₜ zₜ²,  and its null mean r₀ and SE from independent increments (eq. (39)'s convention):
+   * Cov(zₜ, zₜ') = σ²(δₜₜ' − √(vₜvₜ')/V), so E[Σzₜzₜ₊₁] = −σ²Σ√(vₜvₜ₊₁)/V and E[Σzₜ²] = σ²(n − 1); SE ≈ √(1/#pairs).
+   * Returns per slice { r, r0, se, zscore }.
+   */
+  function persistence(u, dp, w) {
+    return Array.from({ length: P }, (_, k) => {
+      let num = 0, den = 0, e0 = 0, df = 0, np = 0;
+      u.forEach((U, j) => {
+        const v = dp[j].map((r) => w[j] * Math.max(r[k], 0)), V = sum(v);
+        if (!(V > 0)) return;
+        const ub = sum(v.map((x, t) => x * U[t][k])) / V, z = v.map((x, t) => (x > 0 ? Math.sqrt(x) * (U[t][k] - ub) : 0));
+        df += v.filter((x) => x > 0).length - 1;
+        for (let t = 0; t < z.length; t++) {
+          den += z[t] * z[t];
+          if (t + 1 < z.length && v[t] > 0 && v[t + 1] > 0) { num += z[t] * z[t + 1]; e0 -= Math.sqrt(v[t] * v[t + 1]) / V; np++; }
+        }
+      });
+      const r = den > 0 ? num / den : 0, r0 = df > 0 ? e0 / df : 0, se = np > 0 ? 1 / Math.sqrt(np) : Infinity;
+      return { r, r0, se, zscore: (r - r0) / se };
+    });
+  }
+
+  /**
+   * Noise from the spread across accident months (Finding 85): S̄ⱼ = Σ ∘ sfacⱼ with Σ unknown, the shape sfacⱼ (1/(wⱼpⱼₖ) on the
+   * diagonal) kept, the scale fitted with Λ. This is Fay–Herriot with sampling variances known up to a scale (a generalized
+   * variance function ψⱼ = s/(wⱼpⱼ)). With eⱼ = yⱼ − ȳ, ȳ = Σπⱼyⱼ, independent cohorts and Gⱼ = Λ + S̄ⱼ:
+   *   E[eⱼₐeⱼᵦ] = Λₐᵦ·cⱼ + Σₐᵦ·gⱼ,  cⱼ = 1 − 2πⱼ + Σπₗ²,  gⱼ = (1 − 2πⱼ)sfacⱼₐᵦ + Σπₗ²sfacₗₐᵦ,
+   * so per entry a weighted least-squares regression of the cross-products on (cⱼ, gⱼ) is unbiased for (Λₐᵦ, Σₐᵦ) for any fixed
+   * weights; the mix of maturities (sfacⱼ from 1/wⱼ to 1/(wⱼpⱼ) with pⱼ small) separates the two. Weights 1/(VⱼₐVⱼᵦ), Vⱼₖ = Λ̃ₖₖcⱼ + Σ̃ₖₖgⱼ
+   * (normal fourth moments), refitted twice from Σ̃ = the within estimate, Λ̃ = 0. A variance below the within estimate is
+   * raised to it (the within-month noise is a part of the total). Overwrites Sig's entries in `pairs`; Λ̂ follows from `lamHat`.
+   * Weakly identified when the noise is small next to Λ and most months are nearly complete (sfacⱼ nearly constant): there the
+   * slope's SE reaches 30σ², so use it where the noise persists (`persistence`), not by default. Returns { raw, se, within }.
+   */
+  function acrossNoise(Sig, y, sfac, pi, pairs) {
+    const J = y.length, p2 = sum(pi.map((x) => x * x)), cj = pi.map((x) => 1 - 2 * x + p2);
+    const gj = (a, b) => { const m = sum(pi.map((x, l) => x * x * sfac[l][a][b])); return pi.map((x, j) => (1 - 2 * x) * sfac[j][a][b] + m); };
+    const ybar = y[0].map((_, k) => sum(y.map((r, j) => pi[j] * r[k]))), e = y.map((r) => r.map((x, k) => x - ybar[k]));
+    const within = Sig.map((r) => r.slice()), lam = new Array(P).fill(0), sig = Sig.map((r, k) => r[k]), raw = sig.slice(), se = new Array(P).fill(Infinity);
+    // WLS of the cross-products on (c, g); with weights 1/Var(d) (Var(eₐ²) ≈ 2V², Var(eₐeᵦ) ≈ VₐVᵦ) the slope's SE is √(k·s₁₁/det).
+    const reg = (a, b, wt, k) => {
+      const g = gj(a, b);
+      let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
+      for (let j = 0; j < J; j++) { const d = e[j][a] * e[j][b], o = wt[j]; s11 += o * cj[j] ** 2; s12 += o * cj[j] * g[j]; s22 += o * g[j] ** 2; t1 += o * cj[j] * d; t2 += o * g[j] * d; }
+      const det = s11 * s22 - s12 * s12;
+      return det > 1e-12 * s11 * s22 ? { L: (s22 * t1 - s12 * t2) / det, S: (s11 * t2 - s12 * t1) / det, se: Math.sqrt(k * s11 / det) } : { L: 0, S: within[a][b], se: Infinity };
+    };
+    const V = (k) => { const g = gj(k, k); return cj.map((c, j) => Math.max(lam[k], 0) * c + sig[k] * g[j]); };
+    for (let it = 0; it < 3; it++) for (let k = 0; k < P; k++) {
+      if (!(within[k][k] > 0)) continue;
+      const r = reg(k, k, V(k).map((x) => 1 / (x * x)), 2);
+      lam[k] = r.L; raw[k] = r.S; se[k] = r.se; sig[k] = Math.max(r.S, within[k][k]);  // weights need a positive variance
+    }
+    const final = raw.map((x, k) => (within[k][k] > 0 ? Math.max(x, within[k][k]) : x));
+    const Vk = Array.from({ length: P }, (_, k) => V(k));
+    for (const [a, b] of pairs) {
+      if (a === b) { Sig[a][a] = final[a]; continue; }
+      if (!(within[a][a] > 0 && within[b][b] > 0)) continue;
+      const r = reg(a, b, Vk[a].map((x, j) => 1 / (x * Vk[b][j])), 1);
+      Sig[a][b] = Sig[b][a] = r.S;
+    }
+    return { raw, se, within: within.map((r, k) => r[k]) };
+  }
+
+  /**
    * The fit, from the data alone: per slice the chain-ladder pattern (DV.fitPattern; opts.p gives a pattern instead,
    * for tests), yⱼₖ = xⱼₖ/(wⱼpⱼₖ), the Cape-Cod collective m̂ₖ = Σⱼxⱼₖ/Σⱼwⱼpⱼₖ, the noise σ̂ from the increments
    * (cells with Δp > 0, volume vₜₖ = wⱼΔpₜₖ, per-volume increment uₜₖ, own mean ūₖ over the slice's cells):
@@ -173,6 +243,9 @@
    * over the cells C both slices use (Finding 59's per-pair count; nⱼ − 1 on the diagonal, nⱼ − 2 + R²/(VₖVₗ) when all
    * cells are used): unbiased given the pattern. With opts.cross = 'none' only the variances; by default also the
    * covariances of a cover's layers (claims hit several layers at once), each cover's 3 × 3 σ̂ projected to PSD.
+   * opts.noise: 'within' (default, the above); 'across', the noise fitted from the spread across accident months (`acrossNoise`),
+   * which also sees noise that persists across a month's development months (the coupled draw); 'auto', 'across' when the pooled
+   * lag-one persistence of the within-month residuals (`persistence`) has z > 2, else 'within' (Finding 85).
    * Then S̄ⱼ = σ̂ ∘ sfacⱼ, π, Λ̂ (raw), and each fit's blended ultimates per volume `est[id][j]`.
    */
   function fit(data, opts) {
@@ -192,6 +265,7 @@
       }
       m.push(num / den);
     });
+    const persist = persistence(u, dp, w);
     const pairs = pairList(cross), Sig = zeros(P);
     for (const [a, b] of pairs) {
       let q = 0, nn = 0;
@@ -210,17 +284,30 @@
       }
       Sig[a][b] = Sig[b][a] = nn > 1e-9 ? q / nn : 0;
     }
+    const sigWithin = Sig.map((r) => r.slice()), noise = o.noise || 'within', sfac = w.map((x, j) => sfacOf(dp[j], x, p[j])), pi = cohortWeights(w, p);
+    // Pooled persistence: z = Σₖzₖ/√(Σₖₗ ρ̂ₖₗ²) over the slices (ρ̂ the within noise correlations; under independent increments
+    // Corr(r̂ₖ, r̂ₗ) ≈ ρₖₗ², products of normals), ≈ N(0, 1) when the noise does not persist.
+    const ok = persist.map((x) => Number.isFinite(x.zscore));
+    let zsum = 0, zvar = 0;
+    for (let a = 0; a < P; a++) {
+      if (!ok[a]) continue;
+      zsum += persist[a].zscore;
+      for (let b = 0; b < P; b++) if (ok[b]) zvar += a === b ? 1 : Sig[a][a] > 0 && Sig[b][b] > 0 ? Sig[a][b] ** 2 / (Sig[a][a] * Sig[b][b]) : 0;
+    }
+    const persistZ = zvar > 0 ? zsum / Math.sqrt(zvar) : 0;
+    const useAcross = noise === 'across' || (noise === 'auto' && persistZ > 2);
+    const across = useAcross ? acrossNoise(Sig, y, sfac, pi, pairs) : null;
     let sigClipped = 0;
     if (cross !== 'none') for (let c = 0; c < NC; c++) {
       const ix = Array.from({ length: NL }, (_, l) => c * NL + l), pr = E.projectPSD(sub(Sig, ix));
       if (pr.clipped) { sigClipped += pr.clipped; ix.forEach((i, a) => ix.forEach((k, b) => { Sig[i][k] = pr.P[a][b]; })); }
     }
-    const sigma2 = Sig.map((r, k) => r[k]), sfac = w.map((x, j) => sfacOf(dp[j], x, p[j]));
-    const Sbar = sfac.map((F) => F.map((r, i) => r.map((f, k) => f * Sig[i][k]))), pi = cohortWeights(w, p);
+    const sigma2 = Sig.map((r, k) => r[k]);
+    const Sbar = sfac.map((F) => F.map((r, i) => r.map((f, k) => f * Sig[i][k])));
     const LamRaw = lamHat(y, Sbar, pi), est = {};
     for (const f of FITS) est[f.id] = y.map((yj, j) => { const Z = blockZ(LamRaw, Sbar[j], BLOCKS[f.id], true); return m.map((x, k) => x + dot(Z[k], yj.map((v, i) => v - m[i]))); });
     est.own = y.map((r) => r.slice()); est.pool = y.map(() => m.slice());
-    return { y, p, dp, m, sigma2, Sig, sfac, Sbar, pi, LamRaw, est, cross, nS: S * (S - 1) / 2, clipped: E.projectPSD(LamRaw).clipped, sigClipped };
+    return { y, p, dp, m, sigma2, Sig, sigWithin, noise, across, persist, persistZ, useAcross, sfac, Sbar, pi, LamRaw, est, cross, nS: S * (S - 1) / 2, clipped: E.projectPSD(LamRaw).clipped, sigClipped };
   }
 
   /** The fitted moments as `risk` and `verdict` take them (Λ̂ projected to PSD; σ̂'s covariance from the fitted σ̂ and pattern). */
@@ -351,5 +438,5 @@
     });
   }
 
-  return { P, FITS, BLOCKS, pairList, sfacOf, sigmaCov, trueMoments, cohortWeights, lamHat, blockZ, fit, fittedMoments, risk, verdict, quickRule, theta, simulate, sweep };
+  return { P, FITS, BLOCKS, pairList, sfacOf, sigmaCov, persistence, acrossNoise, trueMoments, cohortWeights, lamHat, blockZ, fit, fittedMoments, risk, verdict, quickRule, theta, simulate, sweep };
 });

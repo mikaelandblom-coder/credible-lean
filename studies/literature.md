@@ -2397,3 +2397,23 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   h-likelihood ODP-gamma, a credible CL/BF mix (distribution layer). Venter (1989, IME): three-way credibility.
   **Used**: none directly; our plug-in estimates the two moments of `Z*` unbiasedly by Henderson III on the cell
   table (`Factor.benktander_bestZ_plugIn`), the step Mack (2000) does with his own estimators of `t` (not read).
+
+### 10ay. Noise that persists across development months: Mack-type variance, Fay–Herriot with a variance scale (2026-12-06, for Finding 85; SciSpace and alphaXiv, abstracts only)
+- Mack (1993, ASTIN Bulletin 23(2)), as revisited by Gisler (2019, ASTIN Bulletin, *The reserve uncertainties in the
+  chain ladder model of Mack revisited*) and Röhr (2016, *Chain ladder and error propagation*): `σₖ²` is estimated per
+  development age from the spread of link ratios **across accident years**, and the process variance is conditional on
+  the current cumulative, so claim noise that persists inside a year never enters a within-year residual. Our
+  across-month fit is the same move for the BS view: estimate the noise from the spread across accident months.
+  **Used**: the idea; not the link-ratio form (our model is additive per volume, eq. (39)).
+- Dal Moro (2024), *Unification of stochastic reserving models using individual claims information*: CL/BF/Cape Cod
+  on incremental triangles with moments from individual claims (the route of candidate (a)). Not used: the app's fit
+  sees only the triangle and the counts.
+- Fay–Herriot with sampling variances known only up to a model: the generalized variance function (sampling variance
+  `ψⱼ = s/nⱼ`, unknown `s`; Fay & Herriot 1979 smoothed their variances so), *Diagnostics-guided variance-inflated
+  Fay–Herriot estimation* (arXiv 2606.13025, 2026: an inflation factor on the sampling variances) and *Global-local
+  priors for sampling variances* (arXiv 2607.08720, 2026, Bayesian). **Used**: the GVF form `S̄ⱼ = s·sfacⱼ` with the
+  scale fitted jointly with `Λ` by moments (no distribution). The composite estimator (direct and synthetic weighted
+  by estimated MSE; Schaible, Purcell & Kish) was tried for the excess over the within estimate and lost (Finding 85).
+- Nothing found on testing within-accident-year serial correlation of incremental residuals as a switch for the noise
+  estimate; Venter-style residual diagnostics plot it but do not act on it. Open access not checked; nothing fetched.
+

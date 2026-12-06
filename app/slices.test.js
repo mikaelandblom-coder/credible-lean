@@ -191,3 +191,39 @@ test('Coupled draw (incurred from claim counts): the fit runs; its within-month 
   const w = D.makeWorld({}), s = SL.simulate(w, 40, 3, null, { draw: { coupled: true } });
   for (const id of ['split', 'cover', 'joint']) { assert.ok(Number.isFinite(s[id].mse)); assert.ok(s[id].mse > 0.5 * s.own.mse && s.pool.mse < 0.2 * s[id].mse, id); }
 });
+
+// ---------- noise that persists across a month's development months (coupled draw; Finding 85)
+
+test('Persistence statistic: ≈ N(0, 1) pooled over slices when increments are independent (ρ = 0 and 0.8), large on the coupled draw', () => {
+  const r = E.rng(21), n = 150;
+  for (const wp of [{}, { noiseRho: 0.8 }]) {
+    const w = D.makeWorld(wp), z = Array.from({ length: n }, () => SL.fit(D.draw(w, r, { counts: false })).persistZ);
+    const m = sum(z) / n, sd = Math.sqrt(sum(z.map((x) => (x - m) ** 2)) / (n - 1));
+    assert.ok(Math.abs(m) < 0.3 && Math.abs(sd - 1) < 0.25, `${JSON.stringify(wp)}: mean ${m}, sd ${sd}`);
+  }
+  const w = D.makeWorld({}), z = Array.from({ length: 30 }, () => SL.fit(D.draw(w, r, { coupled: true })).persistZ);
+  assert.ok(z.every((x) => x > 2), `coupled: min z ${Math.min(...z)}`);
+});
+
+test('Coupled draw: the across-month noise sees what the within-month σ̂ misses (fitted S̄ against the actual Var(yⱼₖ − θⱼₖ), true pattern)', () => {
+  const w = D.makeWorld({}), mom = SL.trueMoments(w), r = E.rng(22), n = 150, S = w.S;
+  const act = Array.from({ length: S }, () => new Array(P).fill(0)), fw = act.map((x) => x.slice()), fa = act.map((x) => x.slice());
+  for (let d = 0; d < n; d++) {
+    const data = D.draw(w, r, { coupled: true }), f = SL.fit(data, { p: mom.p }), g = SL.fit(data, { p: mom.p, noise: 'auto' }), th = SL.theta(data, mom.m);
+    assert.ok(g.useAcross);
+    for (let j = 0; j < S; j++) for (let k = 0; k < P; k++) { act[j][k] += (f.y[j][k] - th[j][k]) ** 2 / n; fw[j][k] += f.Sbar[j][k][k] / n; fa[j][k] += g.Sbar[j][k][k] / n; }
+  }
+  const rw = [], ra = [];
+  for (let j = 0; j < S; j++) for (let k = 0; k < P; k++) { rw.push(fw[j][k] / act[j][k]); ra.push(fa[j][k] / act[j][k]); }
+  ra.sort((a, b) => a - b);
+  assert.ok(Math.max(...rw) < 0.2, `within: at most ${Math.max(...rw)} of the actual`);
+  assert.ok(ra[Math.floor(ra.length / 2)] > 0.6 && ra[Math.floor(ra.length / 2)] < 1.6, `across: median ${ra[ra.length >> 1]}`);
+  assert.ok(ra[0] > 0.2 && ra[ra.length - 1] < 5, `across: range ${ra[0]} – ${ra[ra.length - 1]}`);
+});
+
+test('Coupled draw: with noise \'auto\' the three fits beat the chain ladder by far (Cape Cod still best); on the default draw \'auto\' costs little', () => {
+  const wc = D.makeWorld({}), a = SL.simulate(wc, 60, 3, null, { draw: { coupled: true }, fit: { noise: 'auto' } });
+  for (const id of ['split', 'cover', 'joint']) assert.ok(a[id].mse < 0.15 * a.own.mse && a.pool.mse < a[id].mse, `${id}: ${a[id].mse} vs CL ${a.own.mse}, CC ${a.pool.mse}`);
+  const s0 = SL.simulate(wc, 100, 1), s1 = SL.simulate(wc, 100, 1, null, { fit: { noise: 'auto' } });
+  for (const id of ['split', 'cover', 'joint']) assert.ok(s1[id].mse < 1.15 * s0[id].mse, `default draw, ${id}: auto ${s1[id].mse} vs within ${s0[id].mse}`);
+});

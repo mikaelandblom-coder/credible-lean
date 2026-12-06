@@ -1909,6 +1909,16 @@ severity) are such predictors, and so is the matrix blend.
   across development months and the within-month estimate is far too small. Numerical only (app).
 \end{remark}
 
+\begin{remark}[Finding 85: noise that persists across development months]
+  Keep the shape $\bar S_j = \Sigma\circ F_j$ ($F_j$ with $1/(w_jp_{jk})$ on the diagonal) and fit $\Sigma$ from the
+  spread across accident months: with $e_j = y_j - \bar y$, $\mathbb E[e_{ja}e_{jb}] = \Lambda_{ab}c_j + \Sigma_{ab}g_j$,
+  $c_j = 1 - 2\pi_j + \sum_l\pi_l^2$, $g_j = (1 - 2\pi_j)F_{j,ab} + \sum_l\pi_l^2F_{l,ab}$, so a weighted regression of
+  the cross-products on $(c_j, g_j)$ is unbiased for both (Fay--Herriot with sampling variances known up to a scale).
+  The mix of maturities separates $\Sigma$ from $\Lambda$ only when the noise is not small next to $\Lambda$; the app
+  uses it when the within-month residuals are serially correlated. On incurred built from reported claims this takes
+  the three fits from the chain ladder's error to a few per cent of it. Numerical only (app).
+\end{remark}
+
 \begin{remark}[Finding 66: where to put a large-loss cap]
   A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
   Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean
