@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 78 (2026-12-06, `Factor.benktander_bestZ_plugIn_pool_triangle`): the pooling for the reserving fit: `λ` from exposure, `C = cI`, common `s²`, `τ²`, means level × pattern; Henderson with `Factor.triForms` is nonsingular for `N ≥ 2`. Study: bias of `Ẑ` and how often its denominator is `≤ 0` on 3- to 10-year triangles.
 - Finding 76 (2026-12-06): if the app gets a reserving view, show `Z*` from fitted `(r, c)` next to BF, CL and GB (`Z = p`), and the bias pull `(rZ* + p²δ²)/(r + p²δ²)`. No current page needs it.
 - Finding 76 plug-in (2026-12-06, `Factor.benktander_bestZ_plugIn`): a reserving view could fit `Ẑ` from the triangle (Henderson moments of `sᵀKs`, `sᵀℓ`) instead of known `(r, c)`; worth a study of the ratio's bias and how often `(sᵀKs)^ ≤ 0` on short triangles.
 - Finding 77 (2026-12-06): that reserving fit needs pooled parameters (per-cohort `γλⱼ²`, `Cⱼⱼ`, `sⱼ²` are not identified for the newest year); choose the pooling before building it.

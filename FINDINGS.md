@@ -106,6 +106,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
 | 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
+| 78 | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1709,5 +1710,25 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    flat; not pursued, since the newest-year dependence already decides the question.
    **For practice:** the per-cohort parametrization (`Par J`) is too rich for a triangle; a plug-in needs pooling
    (loadings or `C`, `s²` shared or structured across cohorts, or the newest year's loading taken from exposure),
-   i.e. a smaller `Par`. Open: the smallest pooled parameter set for which MINQUE on the triangle is nonsingular
-   (candidate check via `Model.minque_det_ne_zero_iff` with `W` on the triangle cells).
+   i.e. a smaller `Par`. Answered by Finding 78: four pooled parameters suffice.
+
+78. **Pooled, the triangle is enough: Henderson III is nonsingular and the plug-in `Z*` is unbiased moment by
+   moment (proved; Lean `Factor.hendersonMat_pool_triangle_det_ne_zero`, `…_ar1_det_ne_zero`,
+   `Factor.benktander_bestZ_plugIn_pool_triangle`, file `BenktanderPooled.lean`).** 2026-12-06. Answers Finding 77's
+   open question. **Pooled set:** loadings `λⱼ` given (exposure), `Γ = γΓ₀` with `Γ₀` known (AR(1), known `φ`),
+   `C = c·I`, `sⱼ² = s²` for all years, and `τ²`: four parameters, table
+   `γλᵢλⱼΓ₀(t,s) + δᵢⱼδₜₛ(c + s²/wᵢₜ) + τ²δᵢⱼ` (`covG_zero_eq_pool`). **Design:** `E X_{jt} = μⱼpₜ`, level per
+   accident year × known pattern (`levelPattern`). **Result:** for every `N ≥ 2` four rank-one forms
+   `Xₐ(p₁X_{j0} − p₀X_{j1})` (a cell times a within-year contrast, free of `μⱼ`, all cells on the triangle) give
+   `det H ≠ 0` if `λ_{N−1}λ_N ≠ 0`, `Γ₀(0,0)p₁ ≠ Γ₀(0,1)p₀` (AR(1): `p₁ ≠ φp₀`), `p₁ ≠ p₀`, `p₁ ≠ 0`, and
+   `w₀₀ ≠ w_{N−1,0}`. **Why it works:** the newest cell `(N,0)` against year `N−1`'s contrast sees only the
+   factor (`γ`); cell `(0,2)` against year 0's contrast sees `τ²(p₁ − p₀)`; cells `(0,0)` and `(N−1,0)` against
+   their own year's contrast see `p₁(c + s²/w)` at two volumes, separating `c` from `s²`. So volumes may be
+   constant within a year (typical: one exposure per accident year) as long as they differ between years.
+   **Plug-in:** with these forms `seenCovHatPool`, `seenVarHatPool` are unbiased for `Cov(V, R)`, `Var R` for every
+   level `μⱼ`, and `benktanderZHatPool` is a function of the triangle alone. **Caveats:** the forms are a sufficient
+   choice, not MINQUE (no efficiency claim); the ratio is not unbiased and its denominator can be `≤ 0`; pooling is
+   an assumption (a year with its own `C` or `s²` biases the plug-in); a flat pattern loses `τ²` (Finding 27:
+   then the design is a row indicator). **For practice:** a usable BF/CL weight from one triangle needs about four
+   pooled moments, and the newest year's weight is then borrowed from its covariance with the year before.
+   Not done: MINQUE / REML forms on the triangle (variance of `Ẑ`), loadings estimated rather than given.

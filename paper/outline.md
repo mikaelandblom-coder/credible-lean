@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 78 (2026-12-06, `Factor.benktander_bestZ_plugIn_pool_triangle`): with pooled parameters (loadings given, common shock and noise) the plug-in works on a triangle; the newest year's factor is read from its covariance with the year before. Completes the Finding 77 half-sentence; concordance entry.
 - Finding 76 (2026-12-06, `Benktander.lean`): BF, chain ladder and Benktander are the thesis's two-estimator blend (CL as cohort, BF as portfolio estimate); the BF/CL weight is a covariance ratio, BF iff unseen ⟂ seen, CL iff `R = pU`; a doubtful prior moves the weight to CL. A short reserving paragraph (link to S131), concordance entries.
 - Finding 76 plug-in (2026-12-06, `Factor.benktander_bestZ_plugIn`): the BF/CL weight can be estimated from the triangle, each of its two moments unbiasedly (a ratio estimator); one sentence in the reserving paragraph, concordance entry.
 - Finding 77 (2026-12-06, `Factor.hendersonMat_triangle_det_eq_zero`): the plug-in needs pooled parameters on a triangle; the newest year's single cell cannot separate its own factor, shock and noise parameters, and `Z*` for that year needs them apart. Half a sentence after the plug-in one.

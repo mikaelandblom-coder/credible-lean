@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- (2026-12-06) Finding 78 (`Factor.hendersonMat_pool_triangle_det_ne_zero`, `Factor.benktander_bestZ_plugIn_pool_triangle`): use-it under the plug-in `Ẑ`: pool (`λ` given, `C = cI`, common `s²`, `τ²`) with level × pattern means; nonsingular on a triangle with `N ≥ 2` if `p₁ ≠ φp₀`, `p₁ ≠ p₀` and two years differ in volume; appendix Findings line for 78.
 - (2026-12-06) BF/CL/Benktander (Finding 76, `Benktander.bestZ_eq`, `bestZ_noise`, `bestZ_mack`, `bestZ_biased`): best CL weight `Z* = p Cov(V,R)/((1−p) Var R)`; noise form; Mack's `p(τ²−s²)/(pτ²+(1−p)s²)`; Benktander is `Z = p`; prior bias `δ`: `(rZ* + p²δ²)/(r + p²δ²)`. New section "Reserving"; appendix Findings line for 76.
 - (2026-12-06) Finding 76, multi-cell form (`Factor.benktander_bestZ`, true MSE `Benktander.bestZ_mse_optimal`, `Factor.Cells.benktander_mse_optimal`): with `R` = a row's observed cells (indicator `s`), `Z* = p sᵀℓ/((1−p) sᵀKs)` read off the cell model's `K`, `ℓ`. Goes into the new "Reserving" section.
 - (2026-12-06) Finding 76, plug-in (`Factor.benktander_bestZ_plugIn`, `Model.henderson_plugIn_unbiased`): `Ẑ = p·(sᵀℓ)^/((1−p)·(sᵀKs)^)`, both moments unbiased by Henderson III given `Γ = γΓ₀`, loadings per cohort; watch-out: a ratio estimator (biased, denominator may be ≤ 0). Reserving section.

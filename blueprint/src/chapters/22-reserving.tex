@@ -306,5 +306,69 @@ estimate.
   $\operatorname{Var} X_{N0}$: not identified by the triangle. Under an additive design (row + column) the
   row block $I \otimes 11^\top$ is $DND^\top$, so $\tau^2$ is lost too (as in
   Finding~27). A usable plug-in needs pooled parameters (e.g.\ loadings or noise shared
-  across cohorts); not built.
+  across cohorts); built in Theorem~\ref{thm:bf_pool_nonsingular}.
+\end{remark}
+
+\begin{theorem}[Pooled Henderson III is nonsingular on a paid triangle]\label{thm:bf_pool_nonsingular}
+  \lean{Credibility.Factor.poolBasis, Credibility.Factor.linTable_poolBasis,
+        Credibility.Factor.covG_zero_eq_pool, Credibility.Factor.levelPattern,
+        Credibility.Factor.rk1, Credibility.Factor.sum_rk1_mul,
+        Credibility.Factor.rk1_mul_levelPattern, Credibility.Factor.rk1_eq_zero_of_not,
+        Credibility.Factor.poolForms, Credibility.Factor.poolForms_mul_levelPattern,
+        Credibility.Factor.hendersonMat_poolForms_det_ne_zero, Credibility.Factor.triForms,
+        Credibility.Factor.triForms_support,
+        Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero,
+        Credibility.Factor.hendersonMat_pool_triangle_ar1_det_ne_zero}
+  \leanok
+  \uses{thm:Factor_henderson, lem:henderson_singular}
+  Pool the parameters: loadings $\lambda_j$ given, $\Gamma = \gamma\Gamma_0$, $C = cI$, $s_j^2 = s^2$
+  for all cohorts, and $\tau^2$. The table is
+  $\gamma\lambda_i\lambda_j(\Gamma_0)_{ts} + \delta_{ij}\delta_{ts}(c + s^2/w_{it}) + \tau^2\delta_{ij}$,
+  linear in $(\gamma, c, s^2, \tau^2)$. Take means $\mathrm{E}X_{jt} = \mu_jp_t$ (level per
+  accident year, known pattern) and the triangle $j + t \le N$, $N \ge 2$. The four forms
+  $X_a\,(p_1X_{j0} - p_0X_{j1})$ with $(a, j) = ((N,0), N{-}1)$, $((0,2), 0)$, $((0,0), 0)$,
+  $((N{-}1,0), N{-}1)$ are invariant, read only the triangle, and give a nonsingular system if
+  $\lambda_{N-1}\lambda_N \ne 0$, $(\Gamma_0)_{00}p_1 \ne (\Gamma_0)_{01}p_0$ (AR(1):
+  $p_1 \ne \varphi p_0$), $p_1 \ne p_0$, $p_1 \ne 0$ and $w_{00} \ne w_{N-1,0}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Factor_henderson, lem:henderson_singular}
+  Pairing $X_a(uX_y - vX_{y'})$ with a table reads $uV_{ay} - vV_{ay'}$. Suppose $H\theta = 0$.
+  The newest cell against year $N{-}1$'s contrast sees only the factor:
+  $\gamma\lambda_N\lambda_{N-1}((\Gamma_0)_{00}p_1 - (\Gamma_0)_{01}p_0) = 0$, so $\gamma = 0$.
+  The cell $(0,2)$ against year $0$'s contrast then sees $\tau^2(p_1 - p_0)$, so $\tau^2 = 0$.
+  The cells $(0,0)$ and $(N{-}1,0)$ against their own year's contrast see $p_1(c + s^2/w)$ at
+  two volumes, so $s^2 = c = 0$.
+\end{proof}
+
+\begin{corollary}[A pooled plug-in best chain-ladder weight on a paid triangle]\label{cor:bf_plugIn_pool}
+  \lean{Credibility.Factor.poolTableHat, Credibility.Factor.seenVarHatPool,
+        Credibility.Factor.seenCovHatPool, Credibility.Factor.benktanderZHatPool,
+        Credibility.Factor.benktander_bestZ_plugIn_pool,
+        Credibility.Factor.benktanderZHatPool_eq_of_support,
+        Credibility.Factor.benktander_bestZ_plugIn_pool_triangle}
+  \leanok
+  \uses{lem:henderson_plugIn, cor:bf_cells, cor:bf_plugIn, thm:bf_pool_nonsingular}
+  In the pooled model, the plug-ins $\widehat{s^T\ell}$, $\widehat{s^TKs}$ of
+  Corollary~\ref{cor:bf_plugIn} with the pooled table are unbiased for every fixed effect when
+  the pooled system is nonsingular. On a paid triangle with the forms of
+  Theorem~\ref{thm:bf_pool_nonsingular} this holds under its conditions, whatever the levels
+  $\mu_j$, and $\hat Z$ is a function of the triangle alone.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:henderson_plugIn, cor:bf_cells, cor:bf_plugIn, thm:bf_pool_nonsingular}
+  As Corollary~\ref{cor:bf_plugIn}, with the pooled table
+  (Theorem~\ref{thm:bf_pool_nonsingular}) in place of the per-cohort one.
+\end{proof}
+
+\begin{remark}[Finding 78: what pooling buys]
+  The newest year's single cell is no longer asked to carry its own parameters: its
+  covariance with year $N{-}1$'s within-year contrast identifies $\gamma$, and $c$, $s^2$ come
+  from older years of different volume. The price is the pooling assumption itself ($C$ and
+  $s^2$ equal across cohorts, loadings known); the ratio $\hat Z$ is still not unbiased and its
+  denominator can be $\le 0$. With a flat pattern the design is a row indicator, the row
+  block $I \otimes 11^\top$ is $DND^\top$ and $\tau^2$ is lost to every invariant form
+  (Finding~27); $p_1 \ne p_0$ is where the forms here use the pattern's shape.
 \end{remark}
