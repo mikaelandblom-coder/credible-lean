@@ -397,6 +397,7 @@ Finished items are in `studies/PLAN-done.md`.
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
 by moving it back above as `- [ ]`.)
+- *Parked (owner, 2026-12-06).* Pooled-reserving thread, Findings 78 → 80 (S132, S133). Gained: pooled MINQUE is a usable fit on a paid triangle and the hand-picked rank-one forms are provably level-dependent (T1, T2 in Lean); the plug-in `Ẑ` pays only when `Z*` is far from `p` (e.g. `Z* ≥ 1`). Open if resumed: shrinking `Ẑ` towards `p`, REML iteration, both-sided-invariant rank-two forms, loadings estimated. Next in the main thread: handbook catch-up (Findings 78–80).
 - *Parked (owner, 2026-12-05; exploration, no study yet).* Nil claims (reported with 0 incurred) in the frequency × severity
   product (`freqSevFit`, Findings 71–72). Setup 1: count them in N, zeros in the severity mean (point mass at 0 raises the
   per-claim variance σ², so lowers severity credibility). Setup 2: drop them from N and the severity. Both are consistent;
