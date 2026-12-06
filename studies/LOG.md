@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S132, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S133, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -170,6 +170,7 @@ continue the numbering here; the full text and its trust label are below.
 | S74 | `runs/blup-verdict.js` | The bootstrapped gain-against-price verdict for the BLUP adds nothing; S72's BLUP loss is the balance switch (corrBS itself +22 mean, up to +206 points balanced) |
 | S73 | `runs/blup-price.js` | The BLUP's weight price over the blend on corrBS's `K̂`: +32 to +38 points with a σⱼ spread at app volume, ≤ +4 with equal σⱼ; no sign in general |
 | S132 | `runs/pooled-minque.js` | Exploration, Finding 78's rank-one forms vs pooled MINQUE (prior I; prior = true table) on simulated paid triangles N = 5..10 (AR(1) φ = 0.5, C = cI, common s², τ², means μⱼpₜ, loadings and volumes from exposure): exact normal-theory RMSE of γ̂, ĉ, ŝ², τ̂² is 20-400 x the true value for the rank-one forms (base worlds, up to 720 at noise ×0.25) (it grows with the level: they are not invariant on the left) against 0.9-26 x for MINQUE(I) and 0.6-18 x for MINQUE(true); P(Var R̂ ≤ 0) of the newest year 49-52% (rank-one), 38% → 0.7% (MINQUE(I), N = 5 → 10), 33% → 0.3% (true prior); the plug-in Ẑ never beats the best fixed weight (Benktander Z = p, excess 0.8-1.8% of the best blend, or CL when φ = 0.9) |
+| S133 | `runs/pooled-zhat-far.js` | Exploration, the S132 plug-in Ẑ in worlds with Z* far from p (N = 7, 10; noise-, level- and persistent-factor-dominated): Finding 80's "Ẑ never beats Z = p" fails when Z* ≥ 1 (MINQUE(I) Ẑ 15-629% excess against Z = p 53-1318%), holds when Z* ≪ p (Ẑ 10-41% against BF and Z = p 0.1-4.8%); clipped to [0, 1] Ẑ can never beat CL when Z* > 1, unclipped above, MINQUE(I) Ẑ beats every fixed weight in the level-dominated world at N = 10 (58-75% against CL 214-624%) and at N = 7 for year N−1 (146% against 306%) |
 
 ## Observations
 
@@ -2403,3 +2404,19 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (invariant on both sides, e.g. products of two contrasts) is not tried. No clipping or shrinkage of Ẑ towards p (the obvious practical fix) is studied.
   *General:* partly (Finding 80). The level dependence of the rank-one forms and the level freedom of MINQUE are statements for every world (Lean targets in Finding 80); the sizes
     (RMSE multiples, P(den ≤ 0), plug-in against Z = p) are a ranking in the worlds visited. Not added to PLAN.md Pending beyond one line on the reserving view.
+
+- S133. *[numerical]* **The plug-in Ẑ in worlds with Z* far from p** (2026-12-06; *exploration*, the open test of Finding 80: "Ẑ never beats Z = p" was seen only in worlds with Z* ≈ p).
+    `runs/pooled-zhat-far.js` (output `pooled-zhat-far.out.txt`, 4000 draws), the S132 machinery (`runs/pooled-minque.js`, now also a module; its own output unchanged) with the four moments
+    (γ, c, s², τ²) set per world, φ = 0.5 unless said, g = 5%. No new literature search.
+    **Worlds** (Z* for the newest year / year N−1 at N = 7; p = 0.17 / 0.38): noise-dominated c = 10 (Z* 0.07 / 0.16), volume-noise s² = 1000 (0.09 / 0.20), level-dominated τ² = 20 with weak
+    factor γ = 0.1 (1.34 / 1.75), persistent strong factor γ = 20, φ = 0.9 (0.96 / 1.28).
+    **Z* ≪ p:** Ẑ (MINQUE, either prior) has excess 16-42% (N = 7) and 10-22% (N = 10) of the best blend's MSE, against BF 1.2-4.8% and Z = p 0.1-3.7%: the claim holds; its median is near 0
+    (it finds the right side) but its spread is large (q10 of −1 to −5) and P(Ĉov ≤ 0) is 50-58%.
+    **Z* ≥ 1:** MINQUE(I) Ẑ clipped to [0, 1] has excess 15-629% against Z = p 53-1318% (in every case lower): **it beats Benktander by far**, so Finding 80's claim is false here. It never beats CL, and cannot:
+    a weight clipped at 1 is never closer to a Z* > 1 than 1 is. With the upper clip removed, MINQUE(I) Ẑ beats every fixed weight in the level-dominated world at N = 10
+    (58 / 75% against CL 624 / 214%) and for year N−1 at N = 7 (146% against CL 306%), not for the newest year at N = 7 (149% against 67%; with the true prior 552%: a rare huge Ẑ from a small
+    V̂ar R); in the persistent-factor world CL (0.2-11%) stays best against MINQUE(I) 15-40%, while the oracle prior gets 0-1%.
+    **Caveats.** Four worlds, chosen to put Z* far from p; normal noise; the level-dominated world has a level variance 40 x S132's; "unclipped above" is not a rule a practitioner would use
+    blindly.
+  *General:* the clip statement is general (projection onto [0, 1]: if Z* ∉ [0, 1] the clipped weight is never better than the nearest end, BF or CL; if Z* ∈ [0, 1] clipping never hurts);
+    the rest is a ranking in four worlds. Finding 80 updated.

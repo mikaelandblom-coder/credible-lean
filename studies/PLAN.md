@@ -380,7 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- Finding 80 / S132 (2026-12-06): a reserving view should show Benktander (`Z = p`) as the default next to BF and CL, and `Ẑ` only with its spread: in the simulated pooled worlds `Ẑ` from a triangle of `N ≤ 8` never beats `Z = p` and its `Var R` estimate is non-positive in up to 38% (MINQUE, `N = 5`).
+- Finding 80 / S132 (2026-12-06): a reserving view should show Benktander (`Z = p`) as the default next to BF and CL, and `Ẑ` only with its spread: in the simulated pooled worlds `Ẑ` from a triangle of `N ≤ 8` never beats `Z = p` and its `Var R` estimate is non-positive in up to 38% (MINQUE, `N = 5`). S133: when `Z* ≥ 1` (dominant level, persistent factor) `Ẑ` beats `Z = p` by far; the view should not clip `Ẑ` silently at 1 but flag a `Ẑ` above 1 (CL or beyond).
 - Finding 78 (2026-12-06, `Factor.benktander_bestZ_plugIn_pool_triangle`): the pooling for the reserving fit: `λ` from exposure, `C = cI`, common `s²`, `τ²`, means level × pattern; Henderson with `Factor.triForms` is nonsingular for `N ≥ 2`. Study: bias of `Ẑ` and how often its denominator is `≤ 0` on 3- to 10-year triangles.
 - Finding 76 (2026-12-06): if the app gets a reserving view, show `Z*` from fitted `(r, c)` next to BF, CL and GB (`Z = p`), and the bias pull `(rZ* + p²δ²)/(r + p²δ²)`. No current page needs it.
 - Finding 76 plug-in (2026-12-06, `Factor.benktander_bestZ_plugIn`): a reserving view could fit `Ẑ` from the triangle (Henderson moments of `sᵀKs`, `sᵀℓ`) instead of known `(r, c)`; worth a study of the ratio's bias and how often `(sᵀKs)^ ≤ 0` on short triangles.

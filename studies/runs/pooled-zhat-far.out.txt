@@ -1,0 +1,183 @@
+S133 plug-in Z-hat against fixed weights in worlds with Z* far from p (S132 machinery).
+
+=== noise-dominated (c = 10): Z* << p   (N=7, true gamma,c,s2,tau2 = 0.10, 10.00, 100.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.5e+1 | gamma 673.80 [10.90; MCsd/exact 1.00] neg 51% | c 25.22 [-0.01; MCsd/exact 1.02] neg 45% | s2 275.44 [-0.46; MCsd/exact 1.02] neg 52% | tau2 712.45 [5.17; MCsd/exact 1.01] neg 49%
+  MINQUE W=I     cond 1.2e+3 | gamma 16.07 [0.47; MCsd/exact 1.00] neg 54% | c 3.65 [0.02; MCsd/exact 1.00] neg 40% | s2 40.12 [-0.30; MCsd/exact 0.99] neg 48% | tau2 20.58 [-0.54; MCsd/exact 0.97] neg 59%
+  MINQUE W=true  cond 1.2e+3 | gamma 16.05 [0.48; MCsd/exact 1.00] neg 54% | c 3.65 [0.02; MCsd/exact 1.00] neg 40% | s2 40.11 [-0.33; MCsd/exact 0.99] neg 48% | tau2 20.55 [-0.52; MCsd/exact 0.97] neg 58%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 0.067; excess of BF (Z=0) 1.2%, CL (Z=1) 225.8%, Benktander (Z=p) 2.8%
+     F78 rank-one   med 1.38  q10-q90 -0.27..3.01  P(den<=0) 49.3%  P(cov<=0) 49.5%  excess 89.0%
+     MINQUE W=I     med 0.01  q10-q90 -2.28..0.96  P(den<=0) 18.7%  P(cov<=0) 58.1%  excess 37.3%
+     MINQUE W=true  med 0.02  q10-q90 -2.29..0.96  P(den<=0) 18.4%  P(cov<=0) 58.1%  excess 37.7%
+   row j0=6: p = 0.379, Z* = 0.159; excess of BF (Z=0) 2.0%, CL (Z=1) 54.9%, Benktander (Z=p) 3.7%
+     F78 rank-one   med 1.78  q10-q90 0.54..2.91  P(den<=0) 49.3%  P(cov<=0) 49.4%  excess 25.5%
+     MINQUE W=I     med 0.40  q10-q90 -5.16..1.49  P(den<=0) 29.9%  P(cov<=0) 58.2%  excess 16.5%
+     MINQUE W=true  med 0.42  q10-q90 -5.02..1.49  P(den<=0) 29.9%  P(cov<=0) 58.0%  excess 16.6%
+
+=== volume-noise-dominated (s2 = 1000): Z* << p   (N=7, true gamma,c,s2,tau2 = 0.10, 0.80, 1000.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.5e+1 | gamma 588.84 [-7.95; MCsd/exact 1.00] neg 50% | c 300.49 [2.43; MCsd/exact 0.99] neg 46% | s2 25.95 [-0.17; MCsd/exact 0.99] neg 52% | tau2 702.81 [-6.52; MCsd/exact 1.00] neg 50%
+  MINQUE W=I     cond 1.2e+3 | gamma 14.51 [0.37; MCsd/exact 0.99] neg 54% | c 40.01 [0.38; MCsd/exact 1.01] neg 48% | s2 3.56 [-0.04; MCsd/exact 1.01] neg 39% | tau2 19.90 [-0.08; MCsd/exact 1.00] neg 58%
+  MINQUE W=true  cond 1.2e+3 | gamma 14.39 [0.36; MCsd/exact 0.99] neg 54% | c 39.52 [0.39; MCsd/exact 1.01] neg 50% | s2 3.52 [-0.04; MCsd/exact 1.01] neg 37% | tau2 19.82 [-0.09; MCsd/exact 1.00] neg 57%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 0.089; excess of BF (Z=0) 1.9%, CL (Z=1) 202.2%, Benktander (Z=p) 1.7%
+     F78 rank-one   med 1.44  q10-q90 -0.12..3.10  P(den<=0) 49.7%  P(cov<=0) 50.1%  excess 81.6%
+     MINQUE W=I     med 0.08  q10-q90 -2.51..1.13  P(den<=0) 22.8%  P(cov<=0) 57.9%  excess 40.0%
+     MINQUE W=true  med 0.13  q10-q90 -2.61..1.15  P(den<=0) 23.1%  P(cov<=0) 57.3%  excess 41.7%
+   row j0=6: p = 0.379, Z* = 0.200; excess of BF (Z=0) 3.0%, CL (Z=1) 48.2%, Benktander (Z=p) 2.4%
+     F78 rank-one   med 1.82  q10-q90 0.66..2.95  P(den<=0) 49.8%  P(cov<=0) 50.0%  excess 23.1%
+     MINQUE W=I     med 0.58  q10-q90 -4.09..1.62  P(den<=0) 33.4%  P(cov<=0) 57.9%  excess 16.1%
+     MINQUE W=true  med 0.62  q10-q90 -4.05..1.61  P(den<=0) 33.9%  P(cov<=0) 57.3%  excess 16.4%
+
+=== level-dominated (tau2 = 20), weak factor: Z* > 1   (N=7, true gamma,c,s2,tau2 = 0.10, 0.80, 100.00, 20.00, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.5e+1 | gamma 291.73 [0.73; MCsd/exact 0.99] neg 50% | c 146.52 [-1.82; MCsd/exact 1.00] neg 47% | s2 124.43 [1.31; MCsd/exact 1.00] neg 51% | tau2 8.21 [0.11; MCsd/exact 1.00] neg 50%
+  MINQUE W=I     cond 1.2e+3 | gamma 11.47 [-0.09; MCsd/exact 1.01] neg 52% | c 11.72 [-0.24; MCsd/exact 1.02] neg 45% | s2 9.57 [0.19; MCsd/exact 1.02] neg 46% | tau2 1.11 [0.02; MCsd/exact 1.05] neg 5%
+  MINQUE W=true  cond 1.2e+4 | gamma 3.76 [0.04; MCsd/exact 1.02] neg 47% | c 7.89 [0.01; MCsd/exact 0.99] neg 46% | s2 6.92 [-0.02; MCsd/exact 0.99] neg 43% | tau2 0.82 [-0.01; MCsd/exact 1.03] neg 5%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 1.343; excess of BF (Z=0) 1022.5%, CL (Z=1) 66.7%, Benktander (Z=p) 777.2%
+     F78 rank-one   med 1.42  q10-q90 -0.31..2.68  P(den<=0) 47.6%  P(cov<=0) 49.4%  excess 611.8%
+     MINQUE W=I     med 1.26  q10-q90 0.54..1.53  P(den<=0) 1.1%  P(cov<=0) 4.3%  excess 161.8%
+     MINQUE W=true  med 1.34  q10-q90 0.88..1.46  P(den<=0) 2.1%  P(cov<=0) 5.0%  excess 134.4%
+   row j0=6: p = 0.379, Z* = 1.751; excess of BF (Z=0) 1661.6%, CL (Z=1) 305.8%, Benktander (Z=p) 1020.7%
+     F78 rank-one   med 1.81  q10-q90 0.41..2.66  P(den<=0) 48.1%  P(cov<=0) 49.5%  excess 1034.2%
+     MINQUE W=I     med 1.69  q10-q90 1.00..1.87  P(den<=0) 1.5%  P(cov<=0) 4.4%  excess 392.2%
+     MINQUE W=true  med 1.75  q10-q90 1.41..1.82  P(den<=0) 3.4%  P(cov<=0) 5.0%  excess 382.8%
+
+=== persistent strong factor (gamma = 20, phi = 0.9): Z* ~ 1   (N=7, true gamma,c,s2,tau2 = 20.00, 0.80, 20.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.7e+1 | gamma 5.73 [0.12; MCsd/exact 1.00] neg 49% | c 105.08 [0.15; MCsd/exact 1.00] neg 46% | s2 430.72 [-3.40; MCsd/exact 1.01] neg 51% | tau2 337.57 [6.90; MCsd/exact 0.98] neg 50%
+  MINQUE W=I     cond 1.0e+3 | gamma 1.28 [0.02; MCsd/exact 1.03] neg 1% | c 24.48 [-0.13; MCsd/exact 0.99] neg 51% | s2 95.22 [0.06; MCsd/exact 0.98] neg 46% | tau2 42.24 [-0.20; MCsd/exact 0.99] neg 54%
+  MINQUE W=true  cond 8.6e+4 | gamma 0.60 [-0.01; MCsd/exact 0.98] neg 0% | c 5.04 [0.28; MCsd/exact 1.01] neg 41% | s2 22.34 [-1.22; MCsd/exact 1.01] neg 49% | tau2 3.83 [0.04; MCsd/exact 0.99] neg 48%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 0.960; excess of BF (Z=0) 124.1%, CL (Z=1) 0.2%, Benktander (Z=p) 83.5%
+     F78 rank-one   med 1.21  q10-q90 0.60..1.86  P(den<=0) 47.7%  P(cov<=0) 47.9%  excess 64.0%
+     MINQUE W=I     med 0.84  q10-q90 -0.25..1.24  P(den<=0) 1.4%  P(cov<=0) 17.4%  excess 33.8%
+     MINQUE W=true  med 0.96  q10-q90 0.89..1.00  P(den<=0) 0.3%  P(cov<=0) 0.3%  excess 1.0%
+   row j0=6: p = 0.379, Z* = 1.276; excess of BF (Z=0) 129.7%, CL (Z=1) 6.1%, Benktander (Z=p) 64.1%
+     F78 rank-one   med 1.55  q10-q90 1.04..2.12  P(den<=0) 47.9%  P(cov<=0) 48.0%  excess 68.5%
+     MINQUE W=I     med 1.17  q10-q90 -0.90..1.57  P(den<=0) 2.9%  P(cov<=0) 19.8%  excess 38.9%
+     MINQUE W=true  med 1.27  q10-q90 1.21..1.32  P(den<=0) 0.3%  P(cov<=0) 0.4%  excess 6.7%
+
+=== noise-dominated (c = 10): Z* << p   (N=10, true gamma,c,s2,tau2 = 0.10, 10.00, 100.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.9e+1 | gamma 548.20 [3.58; MCsd/exact 1.01] neg 51% | c 16.58 [-0.20; MCsd/exact 0.99] neg 45% | s2 181.00 [1.59; MCsd/exact 0.99] neg 52% | tau2 674.59 [14.28; MCsd/exact 0.98] neg 49%
+  MINQUE W=I     cond 4.0e+2 | gamma 7.91 [-0.07; MCsd/exact 0.98] neg 54% | c 1.85 [-0.01; MCsd/exact 1.01] neg 30% | s2 21.16 [0.19; MCsd/exact 1.01] neg 47% | tau2 6.90 [0.05; MCsd/exact 1.03] neg 53%
+  MINQUE W=true  cond 4.3e+2 | gamma 7.86 [-0.06; MCsd/exact 0.98] neg 53% | c 1.84 [-0.01; MCsd/exact 1.01] neg 30% | s2 21.14 [0.16; MCsd/exact 1.01] neg 47% | tau2 6.87 [0.03; MCsd/exact 1.02] neg 53%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 0.090; excess of BF (Z=0) 1.5%, CL (Z=1) 154.2%, Benktander (Z=p) 1.0%
+     F78 rank-one   med 1.77  q10-q90 -0.66..4.09  P(den<=0) 48.8%  P(cov<=0) 49.1%  excess 62.4%
+     MINQUE W=I     med -0.01  q10-q90 -0.95..0.74  P(den<=0) 3.7%  P(cov<=0) 52.5%  excess 19.8%
+     MINQUE W=true  med -0.01  q10-q90 -0.96..0.75  P(den<=0) 3.7%  P(cov<=0) 52.3%  excess 19.8%
+   row j0=9: p = 0.359, Z* = 0.218; excess of BF (Z=0) 2.6%, CL (Z=1) 33.8%, Benktander (Z=p) 1.1%
+     F78 rank-one   med 2.40  q10-q90 0.47..4.25  P(den<=0) 49.2%  P(cov<=0) 49.1%  excess 16.5%
+     MINQUE W=I     med 0.01  q10-q90 -3.04..1.40  P(den<=0) 5.8%  P(cov<=0) 52.7%  excess 9.9%
+     MINQUE W=true  med 0.02  q10-q90 -3.15..1.39  P(den<=0) 5.8%  P(cov<=0) 52.4%  excess 10.1%
+
+=== volume-noise-dominated (s2 = 1000): Z* << p   (N=10, true gamma,c,s2,tau2 = 0.10, 0.80, 1000.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.9e+1 | gamma 451.24 [-0.63; MCsd/exact 1.00] neg 49% | c 195.74 [-5.05; MCsd/exact 0.98] neg 47% | s2 16.80 [0.37; MCsd/exact 0.98] neg 52% | tau2 665.33 [18.26; MCsd/exact 0.99] neg 49%
+  MINQUE W=I     cond 4.0e+2 | gamma 6.90 [-0.11; MCsd/exact 1.00] neg 53% | c 19.28 [0.62; MCsd/exact 0.98] neg 46% | s2 1.81 [-0.06; MCsd/exact 0.97] neg 29% | tau2 6.59 [0.09; MCsd/exact 1.00] neg 51%
+  MINQUE W=true  cond 4.2e+2 | gamma 6.74 [-0.14; MCsd/exact 0.99] neg 53% | c 18.79 [0.62; MCsd/exact 0.98] neg 48% | s2 1.77 [-0.06; MCsd/exact 0.98] neg 27% | tau2 6.50 [0.10; MCsd/exact 1.01] neg 50%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 0.133; excess of BF (Z=0) 2.9%, CL (Z=1) 124.0%, Benktander (Z=p) 0.1%
+     F78 rank-one   med 1.91  q10-q90 -0.30..4.14  P(den<=0) 49.3%  P(cov<=0) 49.0%  excess 53.0%
+     MINQUE W=I     med 0.03  q10-q90 -1.44..0.93  P(den<=0) 7.1%  P(cov<=0) 51.0%  excess 21.5%
+     MINQUE W=true  med 0.05  q10-q90 -1.46..0.93  P(den<=0) 6.6%  P(cov<=0) 50.0%  excess 22.1%
+   row j0=9: p = 0.359, Z* = 0.305; excess of BF (Z=0) 4.8%, CL (Z=1) 25.0%, Benktander (Z=p) 0.2%
+     F78 rank-one   med 2.47  q10-q90 0.77..4.19  P(den<=0) 49.5%  P(cov<=0) 49.1%  excess 13.9%
+     MINQUE W=I     med 0.19  q10-q90 -3.74..1.60  P(den<=0) 11.2%  P(cov<=0) 51.1%  excess 9.9%
+     MINQUE W=true  med 0.21  q10-q90 -4.32..1.59  P(den<=0) 10.5%  P(cov<=0) 50.0%  excess 10.1%
+
+=== level-dominated (tau2 = 20), weak factor: Z* > 1   (N=10, true gamma,c,s2,tau2 = 0.10, 0.80, 100.00, 20.00, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.9e+1 | gamma 233.17 [1.43; MCsd/exact 0.98] neg 50% | c 97.97 [1.00; MCsd/exact 0.99] neg 44% | s2 82.27 [-0.84; MCsd/exact 1.00] neg 53% | tau2 7.80 [-0.11; MCsd/exact 0.99] neg 50%
+  MINQUE W=I     cond 4.0e+2 | gamma 13.14 [-0.52; MCsd/exact 0.96] neg 57% | c 13.76 [-0.16; MCsd/exact 0.97] neg 40% | s2 11.22 [0.17; MCsd/exact 0.98] neg 50% | tau2 0.84 [-0.01; MCsd/exact 0.98] neg 0%
+  MINQUE W=true  cond 1.7e+4 | gamma 2.10 [0.03; MCsd/exact 1.02] neg 36% | c 3.86 [-0.01; MCsd/exact 1.00] neg 41% | s2 3.54 [0.01; MCsd/exact 1.01] neg 37% | tau2 0.59 [-0.02; MCsd/exact 0.97] neg 0%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 1.802; excess of BF (Z=0) 1081.5%, CL (Z=1) 214.1%, Benktander (Z=p) 894.4%
+     F78 rank-one   med 1.80  q10-q90 -0.49..3.61  P(den<=0) 48.2%  P(cov<=0) 49.6%  excess 714.9%
+     MINQUE W=I     med 1.69  q10-q90 1.04..2.19  P(den<=0) 0.0%  P(cov<=0) 0.1%  excess 230.3%
+     MINQUE W=true  med 1.79  q10-q90 1.52..1.92  P(den<=0) 0.0%  P(cov<=0) 0.3%  excess 220.2%
+   row j0=9: p = 0.359, Z* = 2.414; excess of BF (Z=0) 1818.6%, CL (Z=1) 624.0%, Benktander (Z=p) 1317.9%
+     F78 rank-one   med 2.44  q10-q90 0.38..4.00  P(den<=0) 48.8%  P(cov<=0) 49.6%  excess 1273.4%
+     MINQUE W=I     med 2.34  q10-q90 1.73..2.67  P(den<=0) 0.0%  P(cov<=0) 0.2%  excess 628.7%
+     MINQUE W=true  med 2.41  q10-q90 2.19..2.49  P(den<=0) 0.1%  P(cov<=0) 0.3%  excess 629.4%
+
+=== persistent strong factor (gamma = 20, phi = 0.9): Z* ~ 1   (N=10, true gamma,c,s2,tau2 = 20.00, 0.80, 20.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.6e+1 | gamma 5.34 [0.06; MCsd/exact 1.00] neg 49% | c 71.59 [0.08; MCsd/exact 1.02] neg 45% | s2 284.33 [-1.38; MCsd/exact 1.01] neg 51% | tau2 321.72 [0.48; MCsd/exact 1.03] neg 51%
+  MINQUE W=I     cond 3.3e+2 | gamma 1.32 [0.02; MCsd/exact 1.03] neg 0% | c 25.80 [-0.03; MCsd/exact 1.03] neg 45% | s2 97.50 [-0.07; MCsd/exact 1.03] neg 50% | tau2 23.40 [-0.01; MCsd/exact 1.02] neg 54%
+  MINQUE W=true  cond 8.7e+4 | gamma 0.49 [-0.00; MCsd/exact 1.02] neg 0% | c 2.39 [-0.02; MCsd/exact 0.99] neg 34% | s2 11.04 [0.10; MCsd/exact 1.00] neg 45% | tau2 1.47 [0.01; MCsd/exact 0.98] neg 26%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 1.131; excess of BF (Z=0) 87.8%, CL (Z=1) 1.2%, Benktander (Z=p) 64.3%
+     F78 rank-one   med 1.43  q10-q90 0.76..2.18  P(den<=0) 49.1%  P(cov<=0) 48.9%  excess 46.8%
+     MINQUE W=I     med 1.01  q10-q90 0.24..1.44  P(den<=0) 0.1%  P(cov<=0) 3.0%  excess 15.2%
+     MINQUE W=true  med 1.13  q10-q90 1.10..1.15  P(den<=0) 0.0%  P(cov<=0) 0.0%  excess 1.2%
+   row j0=9: p = 0.359, Z* = 1.539; excess of BF (Z=0) 90.3%, CL (Z=1) 11.1%, Benktander (Z=p) 53.1%
+     F78 rank-one   med 1.90  q10-q90 1.20..2.69  P(den<=0) 49.3%  P(cov<=0) 48.9%  excess 52.1%
+     MINQUE W=I     med 1.42  q10-q90 0.34..1.86  P(den<=0) 0.1%  P(cov<=0) 4.5%  excess 20.9%
+     MINQUE W=true  med 1.54  q10-q90 1.51..1.56  P(den<=0) 0.0%  P(cov<=0) 0.0%  excess 11.1%
+
+##### Z* > 1 worlds again, Z-hat clipped to [0, inf) instead of [0, 1] (a clip at 1 can never beat CL when Z* > 1)
+
+=== level-dominated (tau2 = 20), weak factor: Z* > 1, no upper clip   (N=7, true gamma,c,s2,tau2 = 0.10, 0.80, 100.00, 20.00, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.5e+1 | gamma 291.73 [0.73; MCsd/exact 0.99] neg 50% | c 146.52 [-1.82; MCsd/exact 1.00] neg 47% | s2 124.43 [1.31; MCsd/exact 1.00] neg 51% | tau2 8.21 [0.11; MCsd/exact 1.00] neg 50%
+  MINQUE W=I     cond 1.2e+3 | gamma 11.47 [-0.09; MCsd/exact 1.01] neg 52% | c 11.72 [-0.24; MCsd/exact 1.02] neg 45% | s2 9.57 [0.19; MCsd/exact 1.02] neg 46% | tau2 1.11 [0.02; MCsd/exact 1.05] neg 5%
+  MINQUE W=true  cond 1.2e+4 | gamma 3.76 [0.04; MCsd/exact 1.02] neg 47% | c 7.89 [0.01; MCsd/exact 0.99] neg 46% | s2 6.92 [-0.02; MCsd/exact 0.99] neg 43% | tau2 0.82 [-0.01; MCsd/exact 1.03] neg 5%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 1.343; excess of BF (Z=0) 1022.5%, CL (Z=1) 66.7%, Benktander (Z=p) 777.2%
+     F78 rank-one   med 1.42  q10-q90 -0.31..2.68  P(den<=0) 47.6%  P(cov<=0) 49.4%  excess 173704.6%
+     MINQUE W=I     med 1.26  q10-q90 0.54..1.53  P(den<=0) 1.1%  P(cov<=0) 4.3%  excess 149.0%
+     MINQUE W=true  med 1.34  q10-q90 0.88..1.46  P(den<=0) 2.1%  P(cov<=0) 5.0%  excess 551.8%
+   row j0=6: p = 0.379, Z* = 1.751; excess of BF (Z=0) 1661.6%, CL (Z=1) 305.8%, Benktander (Z=p) 1020.7%
+     F78 rank-one   med 1.81  q10-q90 0.41..2.66  P(den<=0) 48.1%  P(cov<=0) 49.5%  excess 444035.1%
+     MINQUE W=I     med 1.69  q10-q90 1.00..1.87  P(den<=0) 1.5%  P(cov<=0) 4.4%  excess 146.0%
+     MINQUE W=true  med 1.75  q10-q90 1.41..1.82  P(den<=0) 3.4%  P(cov<=0) 5.0%  excess 113.1%
+
+=== persistent strong factor (gamma = 20, phi = 0.9): Z* ~ 1, no upper clip   (N=7, true gamma,c,s2,tau2 = 20.00, 0.80, 20.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 3.7e+1 | gamma 5.73 [0.12; MCsd/exact 1.00] neg 49% | c 105.08 [0.15; MCsd/exact 1.00] neg 46% | s2 430.72 [-3.40; MCsd/exact 1.01] neg 51% | tau2 337.57 [6.90; MCsd/exact 0.98] neg 50%
+  MINQUE W=I     cond 1.0e+3 | gamma 1.28 [0.02; MCsd/exact 1.03] neg 1% | c 24.48 [-0.13; MCsd/exact 0.99] neg 51% | s2 95.22 [0.06; MCsd/exact 0.98] neg 46% | tau2 42.24 [-0.20; MCsd/exact 0.99] neg 54%
+  MINQUE W=true  cond 8.6e+4 | gamma 0.60 [-0.01; MCsd/exact 0.98] neg 0% | c 5.04 [0.28; MCsd/exact 1.01] neg 41% | s2 22.34 [-1.22; MCsd/exact 1.01] neg 49% | tau2 3.83 [0.04; MCsd/exact 0.99] neg 48%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=7 (newest, 1 cell): p = 0.172, Z* = 0.960; excess of BF (Z=0) 124.1%, CL (Z=1) 0.2%, Benktander (Z=p) 83.5%
+     F78 rank-one   med 1.21  q10-q90 0.60..1.86  P(den<=0) 47.7%  P(cov<=0) 47.9%  excess 1131.2%
+     MINQUE W=I     med 0.84  q10-q90 -0.25..1.24  P(den<=0) 1.4%  P(cov<=0) 17.4%  excess 39.5%
+     MINQUE W=true  med 0.96  q10-q90 0.89..1.00  P(den<=0) 0.3%  P(cov<=0) 0.3%  excess 1.0%
+   row j0=6: p = 0.379, Z* = 1.276; excess of BF (Z=0) 129.7%, CL (Z=1) 6.1%, Benktander (Z=p) 64.1%
+     F78 rank-one   med 1.55  q10-q90 1.04..2.12  P(den<=0) 47.9%  P(cov<=0) 48.0%  excess 5917.7%
+     MINQUE W=I     med 1.17  q10-q90 -0.90..1.57  P(den<=0) 2.9%  P(cov<=0) 19.8%  excess 38.2%
+     MINQUE W=true  med 1.27  q10-q90 1.21..1.32  P(den<=0) 0.3%  P(cov<=0) 0.4%  excess 0.9%
+
+=== level-dominated (tau2 = 20), weak factor: Z* > 1, no upper clip   (N=10, true gamma,c,s2,tau2 = 0.10, 0.80, 100.00, 20.00, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.9e+1 | gamma 233.17 [1.43; MCsd/exact 0.98] neg 50% | c 97.97 [1.00; MCsd/exact 0.99] neg 44% | s2 82.27 [-0.84; MCsd/exact 1.00] neg 53% | tau2 7.80 [-0.11; MCsd/exact 0.99] neg 50%
+  MINQUE W=I     cond 4.0e+2 | gamma 13.14 [-0.52; MCsd/exact 0.96] neg 57% | c 13.76 [-0.16; MCsd/exact 0.97] neg 40% | s2 11.22 [0.17; MCsd/exact 0.98] neg 50% | tau2 0.84 [-0.01; MCsd/exact 0.98] neg 0%
+  MINQUE W=true  cond 1.7e+4 | gamma 2.10 [0.03; MCsd/exact 1.02] neg 36% | c 3.86 [-0.01; MCsd/exact 1.00] neg 41% | s2 3.54 [0.01; MCsd/exact 1.01] neg 37% | tau2 0.59 [-0.02; MCsd/exact 0.97] neg 0%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 1.802; excess of BF (Z=0) 1081.5%, CL (Z=1) 214.1%, Benktander (Z=p) 894.4%
+     F78 rank-one   med 1.80  q10-q90 -0.49..3.61  P(den<=0) 48.2%  P(cov<=0) 49.6%  excess 24209.7%
+     MINQUE W=I     med 1.69  q10-q90 1.04..2.19  P(den<=0) 0.0%  P(cov<=0) 0.1%  excess 75.4%
+     MINQUE W=true  med 1.79  q10-q90 1.52..1.92  P(den<=0) 0.0%  P(cov<=0) 0.3%  excess 19.3%
+   row j0=9: p = 0.359, Z* = 2.414; excess of BF (Z=0) 1818.6%, CL (Z=1) 624.0%, Benktander (Z=p) 1317.9%
+     F78 rank-one   med 2.44  q10-q90 0.38..4.00  P(den<=0) 48.8%  P(cov<=0) 49.6%  excess 1967268.0%
+     MINQUE W=I     med 2.34  q10-q90 1.73..2.67  P(den<=0) 0.0%  P(cov<=0) 0.2%  excess 58.2%
+     MINQUE W=true  med 2.41  q10-q90 2.19..2.49  P(den<=0) 0.1%  P(cov<=0) 0.3%  excess 18.6%
+
+=== persistent strong factor (gamma = 20, phi = 0.9): Z* ~ 1, no upper clip   (N=10, true gamma,c,s2,tau2 = 20.00, 0.80, 20.00, 0.50, 4000 draws)
+  estimates: relative RMSE (= sqrt var / true, exact normal theory), MC bias/true in brackets, P(est<0) in %; cond(H)
+  F78 rank-one   cond 2.6e+1 | gamma 5.34 [0.06; MCsd/exact 1.00] neg 49% | c 71.59 [0.08; MCsd/exact 1.02] neg 45% | s2 284.33 [-1.38; MCsd/exact 1.01] neg 51% | tau2 321.72 [0.48; MCsd/exact 1.03] neg 51%
+  MINQUE W=I     cond 3.3e+2 | gamma 1.32 [0.02; MCsd/exact 1.03] neg 0% | c 25.80 [-0.03; MCsd/exact 1.03] neg 45% | s2 97.50 [-0.07; MCsd/exact 1.03] neg 50% | tau2 23.40 [-0.01; MCsd/exact 1.02] neg 54%
+  MINQUE W=true  cond 8.7e+4 | gamma 0.49 [-0.00; MCsd/exact 1.02] neg 0% | c 2.39 [-0.02; MCsd/exact 0.99] neg 34% | s2 11.04 [0.10; MCsd/exact 1.00] neg 45% | tau2 1.47 [0.01; MCsd/exact 0.98] neg 26%
+  plug-in Z-hat by row (Z* true; med, q10-q90 of Z-hat; P(Var R-hat<=0); P(Cov-hat<=0); excess MSE % of best blend, Z-hat clipped to [0,1]):
+   row j0=10 (newest, 1 cell): p = 0.163, Z* = 1.131; excess of BF (Z=0) 87.8%, CL (Z=1) 1.2%, Benktander (Z=p) 64.3%
+     F78 rank-one   med 1.43  q10-q90 0.76..2.18  P(den<=0) 49.1%  P(cov<=0) 48.9%  excess 1962.5%
+     MINQUE W=I     med 1.01  q10-q90 0.24..1.44  P(den<=0) 0.1%  P(cov<=0) 3.0%  excess 18.9%
+     MINQUE W=true  med 1.13  q10-q90 1.10..1.15  P(den<=0) 0.0%  P(cov<=0) 0.0%  excess 0.1%
+   row j0=9: p = 0.359, Z* = 1.539; excess of BF (Z=0) 90.3%, CL (Z=1) 11.1%, Benktander (Z=p) 53.1%
+     F78 rank-one   med 1.90  q10-q90 1.20..2.69  P(den<=0) 49.3%  P(cov<=0) 48.9%  excess 173.9%
+     MINQUE W=I     med 1.42  q10-q90 0.34..1.86  P(den<=0) 0.1%  P(cov<=0) 4.5%  excess 15.1%
+     MINQUE W=true  med 1.54  q10-q90 1.51..1.56  P(den<=0) 0.0%  P(cov<=0) 0.0%  excess 0.0%

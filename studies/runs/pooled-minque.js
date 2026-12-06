@@ -30,7 +30,7 @@ const NAMES = ['gamma', 'c', 's2', 'tau2'];
 // ---- one world: returns everything for a given parameter set
 function world(N, o) {
   const { g, phi, kappa } = o;
-  const th = [1.5 * kappa, 0.8 * kappa, 100 * kappa, 0.5 * kappa]; // gamma, c, s2, tau2
+  const th = o.th || [1.5 * kappa, 0.8 * kappa, 100 * kappa, 0.5 * kappa]; // gamma, c, s2, tau2 (o.th overrides, for S133)
   const e = Array.from({ length: N + 1 }, (_, j) => 100 * (1 + g) ** j), lam = e.map((x) => x / 100), mu = e.map((x) => 0.7 * x);
   const praw = Array.from({ length: N + 1 }, (_, t) => (t + 1) * 0.6 ** t), ps = praw.reduce((a, b) => a + b, 0), p = praw.map((x) => x / ps);
   const cells = [], obs = [];
@@ -100,7 +100,7 @@ function mc(w, draws, seed) {
         let r = 0, c = 0; for (const a of R.seen) { for (const b of R.seen) r += T(a, b); for (const b of R.fut) c += T(a, b); }
         const o = res[name].rows[ri]; if (r <= 0) o.den++; if (c <= 0) o.cov++;
         const z = R.p * c / ((1 - R.p) * r); o.z.push(r > 0 ? z : NaN);
-        const zc = r > 0 ? Math.min(1, Math.max(0, z)) : 0; // a practitioner clips to [0,1]; a non-positive Var R falls back to BF
+        const zc = r > 0 ? Math.min(w.clipHi ?? 1, Math.max(0, z)) : 0; // a practitioner clips to [0,1]; a non-positive Var R falls back to BF
         o.ex.push(R.r * ((1 - R.p) / R.p) ** 2 * (zc - R.zstar) ** 2);
       });
     }
@@ -131,6 +131,8 @@ function report(label, w, draws, seed, verbose) {
   });
 }
 
+module.exports = { world, mc, report };
+if (require.main !== module) return;
 const base = { g: 0.05, phi: 0.5, kappa: 1 };
 console.log('S132 pooled Henderson III (F78 rank-one forms) vs pooled MINQUE (prior I; prior = true table). Base: g = 5% exposure growth, phi = 0.5, noise scale kappa = 1.');
 console.log('\n##### 1. triangle size, base world');
