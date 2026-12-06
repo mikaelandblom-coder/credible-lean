@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S131, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S132, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -169,6 +169,7 @@ continue the numbering here; the full text and its trust label are below.
 | S75 | `runs/balance-cost.js` | Cost of balancing = E(T − μ̄)² − E(r̄ − μ̄)², exact per draw; cross-fitted level 1.2–2.2× corrBS's own error with σⱼ spread 2 |
 | S74 | `runs/blup-verdict.js` | The bootstrapped gain-against-price verdict for the BLUP adds nothing; S72's BLUP loss is the balance switch (corrBS itself +22 mean, up to +206 points balanced) |
 | S73 | `runs/blup-price.js` | The BLUP's weight price over the blend on corrBS's `K̂`: +32 to +38 points with a σⱼ spread at app volume, ≤ +4 with equal σⱼ; no sign in general |
+| S132 | `runs/pooled-minque.js` | Exploration, Finding 78's rank-one forms vs pooled MINQUE (prior I; prior = true table) on simulated paid triangles N = 5..10 (AR(1) φ = 0.5, C = cI, common s², τ², means μⱼpₜ, loadings and volumes from exposure): exact normal-theory RMSE of γ̂, ĉ, ŝ², τ̂² is 20-400 x the true value for the rank-one forms (base worlds, up to 720 at noise ×0.25) (it grows with the level: they are not invariant on the left) against 0.9-26 x for MINQUE(I) and 0.6-18 x for MINQUE(true); P(Var R̂ ≤ 0) of the newest year 49-52% (rank-one), 38% → 0.7% (MINQUE(I), N = 5 → 10), 33% → 0.3% (true prior); the plug-in Ẑ never beats the best fixed weight (Benktander Z = p, excess 0.8-1.8% of the best blend, or CL when φ = 0.9) |
 
 ## Observations
 
@@ -2373,3 +2374,32 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     which is not built; unearned premium not touched (no monthly premium in the file).
   *General:* BF, CL and GB are points of one linear family indexed by the weight on the observed development; the data show the optimal weight rises with the developed
     share, which is what the cell BLUP gives with fitted loadings, and the Lean target (BF/CL/BLUP as one family of K) is still open. Not added to PLAN.md Pending.
+
+- S132. *[numerical]* **Finding 78's rank-one forms against pooled MINQUE, on simulated triangles** (owner 2026-12-06; *exploration*: no practitioner has asked for it, it
+    tests which of two proved estimators one would use). `runs/pooled-minque.js` (output `pooled-minque.out.txt`, 4000 draws, common random numbers). No new literature search.
+    **World** = the pooled model of Finding 78: X_jt = μⱼpₜ + λⱼFₜ + uⱼ + e_jt on the cells j + t ≤ N, F an AR(1) path (Γ₀ = φ^|t-s|, φ known) times γ = 1.5, Var u = τ² = 0.5,
+    Var e = c + s²/wⱼ with c = 0.8, s² = 100; exposure eⱼ = 100(1.05)^j, λⱼ = eⱼ/100, wⱼ = eⱼ (one volume per accident year), μⱼ = 0.7 eⱼ, pₜ ∝ (t+1)·0.6^t summing to 1 (p₀ = 0.16-0.19);
+    normal noise (the estimators are distribution-free, the simulation is not). **Estimators**: (a) Finding 78's four rank-one forms (`Factor.triForms`), (b) MINQUE with prior W = I
+    on the observed cells, (c) MINQUE with W = the true table (an oracle, what REML would approach); all three Henderson III, θ̂ = H⁻¹(XᵀQₖX). The plug-in Ẑ = p·Ĉov(V,R)/((1-p)·V̂ar R)
+    reads the fitted table (row N: one seen cell, p = p₀; row N-1: two). Exact variances of θ̂ use Cov(qₖ,q_l) = 2 tr(QₖΣQ_lΣ) + 4 mᵀQₖΣQ_l m (symmetrized Q); the Monte Carlo sd agrees to
+    1.00 ± 0.03 and the means to within noise (all three unbiased, as proved).
+    **1. The four estimates (relative RMSE = sd / true value, exact).** N = 7: rank-one 23, 122, 104, 361 for (γ, c, s², τ²); MINQUE(I) 1.05, 11.7, 10.3, 9.4; MINQUE(true) 0.79, 8.2, 7.3, 5.3.
+    N = 5: 27 / 200 / 171 / 399, 1.3 / 21 / 18 / 26, 1.1 / 16 / 14 / 18; N = 10: 20 / 81 / 68 / 341, 0.88 / 6.8 / 6.2 / 4.2, 0.60 / 3.9 / 3.6 / 1.9. The order rank-one ≫ MINQUE(I) > MINQUE(true)
+    holds for every parameter, every N and every one of 7 variations (g = 1-15%, φ = 0, 0.9, noise ×0.25, ×4). Only MINQUE is free of the level: scaling all four variances by κ
+    leaves its RMSE unchanged (κ = 0.25 and 4 give the same numbers), while the rank-one forms get 2 x worse at κ = 0.25 (γ 46, c 239) and 2 x better at κ = 4 (12, 66): their
+    variance carries a term m_x² Var(contrast) from the cell's own mean (`QD = 0` but `DᵀQ ≠ 0`). Even MINQUE is poor at N ≤ 7: ĉ and ŝ² are 7-20 x their size (c and s²/w differ only through
+    the volumes, 5% apart), 36-50% of them are negative; γ̂ is the one that works (RMSE about 1, φ = 0.9: 1.2-1.6 since the factor is then harder to separate from the level). At g = 1% (volumes nearly
+    equal) the MINQUE RMSE of c and s² is 54 / 44 (N = 7), 5 x worse than at g = 5%; at g = 15% it is 5.5 / 5.4.
+    **2. The denominator** (newest year N, P(V̂ar R ≤ 0)): rank-one 49-52% at every N (the estimate is a coin flip: its noise is the level times the contrast), MINQUE(I) 38 / 25 / 12 / 4.8 / 1.9 / 0.7%
+    for N = 5..10, MINQUE(true) 33 / 16 / 6.2 / 1.9 / 0.7 / 0.3%; year N-1: MINQUE(I) 46 / 36 / 21 / 8.1 / 3.1 / 0.8%, true prior 42 / 26 / 9.9 / 3.2 / 1.0 / 0.4%, above the newest year up to N = 9. P(Ĉov ≤ 0) is 40-55% for MINQUE(I) at every N
+    (and 17-26% for the true prior at N ≥ 9): the covariance is the weak part, not the variance. g = 1-2% raises P(den ≤ 0) at N = 7 to 17 / 15% (from 12%), g = 15% lowers it to 1.6%.
+    **3. The plug-in Ẑ against fixed weights** (excess MSE of the blend at Ẑ clipped to [0,1] over the best blend, `r((1-p)/p)²(Z-Z*)²` against `v - c²/r`; a non-positive V̂ar R falls back to BF).
+    Newest year, N = 7: Z* = 0.269, p = 0.172; BF 10.8%, CL 80%, **Benktander Z = p 1.4%**, rank-one 38%, MINQUE(I) 23%, MINQUE(true) 16-17%. The same ordering at every N (N = 10: BF 8.9%, Z = p 1.8%,
+    MINQUE(I) 12.6%, MINQUE(true) 6.9%) and for year N-1. **The plug-in never beats the best fixed weight in the worlds visited**: Z* is close to p here (Mack's scaling is nearly true when
+    the factor is only moderately autocorrelated), so Benktander is almost optimal; with φ = 0.9, Z* = 0.73 / 1.10 and the best fixed weight is CL (9.4% / 0.7%), the plug-in
+    23-31% (newest) and 26-36% (N-1) beats BF and Benktander (68 / 86% and 40 / 37%) but not CL. The median of Ẑ given V̂ar R > 0 is low for MINQUE at N ≥ 7 (0.1-0.2 against Z* 0.27-0.30; the ratio is biased) and 1.1-1.6 for the rank-one forms.
+    **Caveats.** One world family: the signal-to-noise (cell mean 11 against noise sd about 1.4), the 5% volume spread and Z* ≈ p are choices, not data; the loadings, the pattern and φ are given;
+    normal noise; every variation changes one setting at N = 7. The "true table" prior is an oracle. The rank-one forms of Finding 78 are not translation invariant on the left; a better hand-picked set
+    (invariant on both sides, e.g. products of two contrasts) is not tried. No clipping or shrinkage of Ẑ towards p (the obvious practical fix) is studied.
+  *General:* partly (Finding 80). The level dependence of the rank-one forms and the level freedom of MINQUE are statements for every world (Lean targets in Finding 80); the sizes
+    (RMSE multiples, P(den ≤ 0), plug-in against Z = p) are a ranking in the worlds visited. Not added to PLAN.md Pending beyond one line on the reserving view.

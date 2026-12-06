@@ -108,6 +108,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
 | 78 | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
 | 79 | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
+| 80 | Study S132: Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean targets (level freedom, level growth) | numerical |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1754,4 +1755,22 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    case: a zero loading). **For practice:** with positive loadings (exposure), a non-flat pattern and volumes
    that differ between two years, MINQUE on the triangle is unbiased for the four pooled moments, and the newest
    year then enters `Ẑ` only through the fitted table. Not done: REML iteration, the variance of `Ẑ` under normal
-   noise, comparison of MINQUE against the rank-one forms of Finding 78 by simulation.
+   noise. Comparison of MINQUE against the rank-one forms of Finding 78 by simulation: Finding 80 (S132).
+
+80. **Rank-one forms against MINQUE, by simulation (study S132, `studies/runs/pooled-minque.js`; numerical, two Lean targets open).**
+   2026-12-06, exploration. Pooled model of Finding 78, paid triangles `N = 5..10`, normal noise. **(i) Variance of the four estimates
+   `(γ̂, ĉ, ŝ², τ̂²)`** (exact, `Cov(qₖ,q_l) = 2 tr(QₖΣQ_lΣ) + 4 mᵀQₖΣQ_l m`): Finding 78's rank-one forms are 20-400 times the true value in sd (up to 720 at noise ×1/4), MINQUE with
+   `W = I` 0.9-26 times, with `W` at the true table 0.6-18 times; the order holds in all 13 worlds tried. Only MINQUE's variance is free of the level (scaling all four
+   variances by `κ` leaves its relative sd unchanged; the rank-one forms get 2 x worse at `κ = 1/4`). **Why (a structural statement, not yet in Lean):** `QD = 0` makes
+   `quad Q X` free of `μ` in mean, but a rank-one `Q` has `DᵀQ ≠ 0`, so `quad Q (Dβ + ε) = quad Q ε + βᵀDᵀQε`: the extra term is the cell's own mean times a contrast
+   of noise, of variance `βᵀDᵀQΣQᵀDβ` (exact under symmetric noise) and growing without bound in the level; with both-sided invariance (`QD = 0`, `DᵀQ = 0`, as `RVₖR`) the
+   estimate is the same function of `ε` whatever `β` is. **(ii) The plug-in `Ẑ`:** `P(V̂ar R ≤ 0)` for the newest year is 49-52% with the rank-one forms, 38% (`N = 5`) to 0.7% (`N = 10`)
+   with MINQUE(`I`), 33% to 0.3% with the true prior; `P(Ĉov ≤ 0)` is 40-55% with MINQUE(`I`). The blend at the (clipped) `Ẑ` is 7-35% above the best blend in MSE, and **never better than the
+   fixed Benktander weight `Z = p`** (0.8-1.8%) in the worlds visited, where `Z* ≈ p`; with `φ = 0.9`, `Z* = 0.73 / 1.10` and CL is best (0.7-9%), the plug-in still not (23-36%).
+   **Lean targets** (neither proved; labelled as targets): (T1) for `QD = 0` and `DᵀQ = 0`, `quad Q (X + Dβ) = quad Q X`, hence `Model.henderson (minqueForms W D V) V` and
+   `benktanderZHatPool` with these forms are level-free, pointwise, for every noise law (a few lines from `minqueR_mul` and its transpose; check `FactorHenderson.lean`);
+   (T2) for a rank-one form `e_x(u e_y - v e_{y'})ᵀ` the level term is `m_x·(uε_y - vε_{y'})` with `m_x = μ_j p_t` the mean of the first cell: under symmetric noise
+   its variance `m_x²Var(uε_y - vε_{y'})` adds to the level-free part, so the variance is at least that and grows like `μ_j²`. **Not proved and not claimed:** that MINQUE beats every both-sided-invariant set (only MIVQUE with the true `W` is optimal in that class,
+   and only for one linear function of `θ` at a time); that `Ẑ` never beats `Z = p` (the worlds have `Z* ≈ p`; a world with `Z*` far from `p` and weak factor noise is the test); any size.
+   **For practice:** under pooling the usable fit is MINQUE (any prior) and not the hand-picked forms; `Ẑ` from one triangle is too noisy to replace a fixed weight at `N ≤ 8`: report the
+   fixed rules (BF, `Z = p`, CL) next to it, and shrink or clip `Ẑ` (not studied). Not done: shrinking `Ẑ` towards `p`; REML iteration; both-sided-invariant rank-two forms; loadings estimated.

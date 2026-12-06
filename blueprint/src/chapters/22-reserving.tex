@@ -416,3 +416,16 @@ estimate.
   for $\gamma$, $c$, $s^2$: rank $3 < 4$ for every prior. With positive loadings and volumes
   that differ between years the conditions hold.
 \end{remark}
+
+\begin{remark}[Finding 80: the rank-one forms depend on the level, MINQUE does not (simulation S132)]
+  On simulated triangles ($N = 5$ to $10$, pooled model of Finding~78, normal noise) the rank-one
+  forms of Finding~78 give estimates of $\gamma, c, s^2, \tau^2$ with standard deviation 20 to
+  400 times the true value, MINQUE with prior $W = I$ 0.9 to 26 times, with $W$ at the true table
+  0.6 to 18 times. A rank-one $Q$ has $QD = 0$ but $D^\top Q \ne 0$, so
+  $\operatorname{quad} Q(D\beta + \varepsilon) = \operatorname{quad} Q\varepsilon + \beta^\top D^\top Q\varepsilon$: the variance
+  grows with the level $\beta$; the forms $RV_kR$ are the same function of $\varepsilon$ for
+  every $\beta$. The plug-in $\hat Z$ has $\widehat{\operatorname{Var}}\,R \le 0$ in 49 to 52\% of the draws
+  for the newest year with the rank-one forms, and 38\% ($N = 5$) to 0.7\% ($N = 10$) with MINQUE;
+  in the worlds simulated it never beats the fixed weight $Z = p$. A ranking in the worlds
+  visited, not a theorem; both statements about the level are Lean targets.
+\end{remark}
