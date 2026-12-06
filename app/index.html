@@ -613,6 +613,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <h2 id="h-dv-fs">Frequency × severity <span class="sub">the ultimate of the slice picked above, two ways</span></h2>
     <p class="sub" style="margin:0 0 8px">Every cell also has a reported-claim count, which develops faster than the incurred; severity is incurred ÷ count. Both fits see the triangles only and have the form today’s incurred + the part still to come × a credibility rate. <b>Direct</b>: one z on the incurred rate. <b>Product</b>: one z on the claim rate times one z on the mean claim, the volumes of the mean claim being the claim counts (the product of <a href="#h-l-prod">Frequency × severity</a> under Layers). BF (z = 0, the Cape-Cod rate) is the reference both fall back to.</p>
     <p class="sub" style="margin:0 0 8px">Finding 72 proves that the product never loses to the single z for Poisson counts with a gamma frequency level, and heavy mixes of frequencies can reverse it by a few percent. That is a theorem in its own setting (known collective, counts and severity generated together). Here the world is different: a lognormal level, moments fitted from a development triangle, and incurred increments that are not generated from the counts. So what follows is a ranking in this world, not an instance of the theorem.</p>
+    <label class="check"><input type="checkbox" id="dv-fs-coupled"> Incurred generated from the counts <span class="sub">(each claim has a size; incurred noise scales with the counts, as in Finding 72)</span></label>
     <svg class="chart" id="dv-fs-chart" role="img" aria-label="Error of the direct and the product ultimate, best method = 100"></svg>
     <p class="sub" style="margin:4px 0 0" id="dv-fs-sub"></p>
     <div class="tablewrap" id="dv-fs"></div>
@@ -2183,7 +2184,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
 
   // ---------- development: cumulative incurred per development month up to today (app/development.js)
   const DV = window.Development;
-  const dvs = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, seed: 1, gran: 'total', slice: 0, perVol: false };
+  const dvs = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, seed: 1, gran: 'total', slice: 0, perVol: false, coupled: false };
   const DV_SLIDERS = [
     { key: 'S', label: 'Accident months observed <span class="sub">(today is the last)</span>', min: 3, max: 36, step: 1, fmt: (v) => v },
     { key: 'levelSd', label: 'Level shock per accident month and cover <span class="sub">(log-SD)</span>', min: 0, max: 0.5, step: 0.05, fmt: (v) => v.toFixed(2) },
@@ -2282,10 +2283,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   const DV_FS = { bf: 'BF (z = 0)', direct: 'Direct: one z on the incurred rate', product: 'Product: z on claim rate × z on mean claim' };
   let dvFsJob = 0;
   function dvFS() {
-    const my = ++dvFsJob, acc = [], world = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), rng = E.rng(9100), gran = dvs.gran, k = dvs.slice;
+    const my = ++dvFsJob, acc = [], world = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), rng = E.rng(9100), gran = dvs.gran, k = dvs.slice, opts = dvs.coupled ? { coupled: true } : undefined;
     const step = () => {
       if (my !== dvFsJob) return;
-      acc.push(...DV.collectProduct(world, gran, k, rng, 25));
+      acc.push(...DV.collectProduct(world, gran, k, rng, 25, opts));
       if (acc.length < DVN) { $('dv-fs-sub').textContent = `Computing… ${acc.length} of ${DVN} draws`; setTimeout(step, 0); return; }
       dvFSShow(DV.summarizeProduct(acc));
     };
@@ -2293,7 +2294,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   }
   function dvFSShow(s) {
     const ms = ['bf', 'direct', 'product'], best = Math.min(...ms.map((m) => s.all[m].rms)), pc = (v, d = 1) => (100 * v).toFixed(d) + '%';
-    $('dv-fs-sub').innerHTML = `${s.draws} draws (each with claim counts), slice <b>${DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran)[dvs.slice].name}</b>. Relative error of the ultimate against the true one, root-mean-square over the accident months still developing; the best method = 100. Product ÷ direct = <b>${s.ratio.toFixed(3)}</b> (below 1: the product wins); it has the smaller error in ${pc(s.wins, 0)} of the (draw, month) pairs. Mean z: incurred rate ${s.z.direct.toFixed(2)}, claim rate ${s.z.freq.toFixed(2)}, mean claim ${s.z.sev.toFixed(2)}.`;
+    $('dv-fs-sub').innerHTML = `${s.draws} draws (each with claim counts${dvs.coupled ? ', the incurred generated from them' : ''}), slice <b>${DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran)[dvs.slice].name}</b>. Relative error of the ultimate against the true one, root-mean-square over the accident months still developing; the best method = 100. Product ÷ direct = <b>${s.ratio.toFixed(3)}</b> (below 1: the product wins); it has the smaller error in ${pc(s.wins, 0)} of the (draw, month) pairs. Mean z: incurred rate ${s.z.direct.toFixed(2)}, claim rate ${s.z.freq.toFixed(2)}, mean claim ${s.z.sev.toFixed(2)}.`;
     floorBars($('dv-fs-chart'), ms.map((m) => ({ label: DV_FS[m], v: 100 * s.all[m].rms / best, kind: m === 'product' ? 'fit' : m === 'direct' ? 'other' : 'ref' })));
     $('dv-fs').innerHTML = '<table><thead><tr><th>Method</th><th>Typical error</th><th>Bias</th></tr></thead><tbody>' +
       ms.map((m) => `<tr><td>${DV_FS[m]}</td><td>${pc(s.all[m].rms)}</td><td>${(100 * s.all[m].bias).toFixed(2)}%</td></tr>`).join('') + '</tbody></table>';
@@ -2306,6 +2307,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   $('dv-clip').addEventListener('change', () => { dvf.clip = $('dv-clip').checked; dvRefit(); });
   $('dv-gran').addEventListener('change', () => { dvs.gran = $('dv-gran').value; dvs.slice = 0; dvFillSlice(); dvRender(); dvRefit(); });
   $('dv-slice').addEventListener('change', () => { dvs.slice = +$('dv-slice').value; dvRender(); dvRefit(); });
+  $('dv-fs-coupled').addEventListener('change', () => { dvs.coupled = $('dv-fs-coupled').checked; clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 50); });
   $('dv-pervol').addEventListener('change', () => { dvs.perVol = $('dv-pervol').checked; dvRender(); });
   $('dv-draw').addEventListener('click', () => { dvs.seed++; $('dv-seed').value = dvs.seed; dvDraw(); });
   $('dv-seed').addEventListener('change', () => { const v = Math.floor(+$('dv-seed').value); dvs.seed = Number.isFinite(v) && v >= 0 ? v : 1; $('dv-seed').value = dvs.seed; dvDraw(); });

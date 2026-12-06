@@ -80,6 +80,7 @@
    * the noise of an increment has variance noise² · rate · volume · (increment of F).
    */
   function draw(world, rng, opts) {
+    if (opts && opts.coupled) return drawCoupled(world, rng, opts);
     const withN = !(opts && opts.counts === false), { S, params } = world, cells = [];
     for (let s = 0; s < S; s++) {
       for (let c = 0; c < COVERS.length; c++) {
@@ -103,6 +104,40 @@
         const G = 1 - Math.exp(-(q.a + 1) / THETA_N[q.c][q.l]);
         n += ns.poisson(q.w * FREQ[q.c][q.l] * q.lvl * (G - prevG));
         prevG = G; q.n = n; q.nmu = expectedN(world, q.s, q.a, q.c, q.l);
+      }
+    }
+    return { S, w: world.w, cells };
+  }
+
+  /**
+   * Coupled mode of draw (opts.coupled): the incurred is generated from the claim counts. Per accident month, cover and layer the claim
+   * counts get the frequency level shock (lognormal, sd levelSd, shared by the layers of a cover) and the Poisson increments of the
+   * count pattern, as in the default mode. Every reported claim i has a size Y_i (gamma, mean SEV·ψ, coefficient of variation opts.sigma,
+   * default 1; a sum of m sizes is gamma with shape m/σ²) and is revealed along the incurred pattern: the increment of development month a
+   * is (dF_a / G_a) · Σ{Y_i : claim i reported by month a}, where F, G are the incurred and the count pattern (so E[increment] = w·RATE·dF, as in
+   * the default mode). ψ is the severity level shock (lognormal, mean one, sd opts.sevSd, default levelSd; one per accident month and cover).
+   * The incurred noise scales with the counts (variance ∝ counts, no `noise` parameter). Truth and expected values are those of the default
+   * mode (all shocks have mean one).
+   */
+  function drawCoupled(world, rng, opts) {
+    const { S, params } = world, sigma = opts.sigma === undefined ? 1 : opts.sigma, sevSd = opts.sevSd === undefined ? params.levelSd : opts.sevSd;
+    const shape = 1 / (sigma * sigma), cells = [];
+    const shock = (sd) => Math.exp(sd * rng.normal() - sd * sd / 2);
+    const ns = countStream(Math.floor(rng() * 4294967296));
+    for (let s = 0; s < S; s++) {
+      for (let c = 0; c < COVERS.length; c++) {
+        const lvl = shock(params.levelSd), psi = shock(sevSd);
+        for (let l = 0; l < LAYERS.length; l++) {
+          let x = 0, n = 0, ysum = 0, prev = 0, prevG = 0;
+          for (let a = 0; a <= S - 1 - s; a++) {
+            const F = 1 - Math.exp(-(a + 1) / THETA[c][l]), G = 1 - Math.exp(-(a + 1) / THETA_N[c][l]), dF = F - prev;
+            const dN = ns.poisson(world.w[s] * FREQ[c][l] * lvl * (G - prevG));
+            if (dN > 0) ysum += rng.gamma(dN * shape) / shape * SEV[c][l] * psi;
+            x += ysum * dF / G;
+            n += dN; prev = F; prevG = G;
+            cells.push({ s, a, t: s + a, c, l, w: world.w[s], x, mu: expected(world, s, a, c, l), lvl, n, nmu: expectedN(world, s, a, c, l) });
+          }
+        }
       }
     }
     return { S, w: world.w, cells };
@@ -372,11 +407,11 @@
     return { rows, direct, freq, sev };
   }
 
-  /** Relative errors (estimate − true)/true of bf, direct and product over `n` fresh draws (with claim counts) of the world, slice k of gran. */
-  function collectProduct(world, gran, k, rng, n) {
+  /** Relative errors (estimate − true)/true of bf, direct and product over `n` fresh draws (with claim counts; opts.coupled: incurred generated from the counts, see drawCoupled) of the world, slice k of gran. */
+  function collectProduct(world, gran, k, rng, n, opts) {
     const out = [];
     for (let d = 0; d < n; d++) {
-      const sl = aggregate(draw(world, rng), gran, false)[k], fit = fitProduct(sl, world.w);
+      const sl = aggregate(draw(world, rng, opts), gran, false)[k], fit = fitProduct(sl, world.w);
       out.push(fit.rows.map((r) => {
         const tr = truth(world, gran, k, r.s), e = (v) => (v - tr) / tr;
         return { s: r.s, bf: e(r.bf), direct: e(r.direct), product: e(r.product), zD: r.zD, zF: r.zF, zY: r.zY };

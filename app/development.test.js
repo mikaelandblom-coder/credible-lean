@@ -243,3 +243,46 @@ test('The ordinary many-draws study (collect) is untouched by counts: it draws n
   const a = D.collect(w, 'total', 0, r1, 3), b = D.collect(w, 'total', 0, r2, 3);
   assert.deepEqual(a, b);
 });
+
+test('Coupled draw: default stays as before; coupled incurred is built from the counts, unbiased, with variance growing with the counts', () => {
+  const w = D.makeWorld({ S: 10 });
+  // The default mode is unchanged: no option, or coupled: false, gives the same data for the same seed.
+  assert.deepEqual(D.draw(w, E.rng(3)), D.draw(w, E.rng(3), { coupled: false }));
+  const cp = D.draw(w, E.rng(3), { coupled: true }), again = D.draw(w, E.rng(3), { coupled: true });
+  assert.deepEqual(cp, again);
+  assert.equal(cp.cells.length, D.draw(w, E.rng(3)).cells.length);
+  // Cumulative and nonnegative; no new claims in a month means no new incurred only if the running claim total is zero.
+  const by = new Map();
+  for (const q of cp.cells) {
+    const key = `${q.s}-${q.c}-${q.l}`, prev = by.get(key) || { x: 0, n: 0 };
+    assert.ok(q.x >= prev.x - 1e-12 && q.n >= prev.n && q.x >= 0 && Number.isInteger(q.n), 'cumulative');
+    if (q.n === 0) assert.equal(q.x, 0, 'no claims, no incurred');
+    by.set(key, { x: q.x, n: q.n });
+  }
+  // Mean of the cumulative incurred and counts equals the expected ones (all shocks have mean one).
+  const N = 400, sx = {}, sn = {}, big = D.makeWorld({ S: 6, volume: 2000 }), rng = E.rng(11);
+  for (let d = 0; d < N; d++) for (const q of D.draw(big, rng, { coupled: true }).cells) {
+    if (q.c !== 0 || q.l !== 0 || q.s !== 0) continue;
+    sx[q.a] = (sx[q.a] || 0) + q.x / N; sn[q.a] = (sn[q.a] || 0) + q.n / N;
+  }
+  for (const a of [0, 2, 5]) { close(sx[a] / D.expected(big, 0, a, 0, 0), 1, 0.08, `mean incurred at ${a}`); close(sn[a] / D.expectedN(big, 0, a, 0, 0), 1, 0.08, `mean count at ${a}`); }
+  // Noise scales with the counts: relative sd of the incurred falls as volume (hence counts) grows; a smaller sigma gives a smaller spread.
+  const rsd = (opts, vol) => {
+    const wd = D.makeWorld({ S: 4, volume: vol, levelSd: 0 }), r = E.rng(5), v = [];
+    for (let d = 0; d < 300; d++) v.push(D.draw(wd, r, opts).cells.find((q) => q.s === 0 && q.a === 3 && q.c === 1 && q.l === 0).x);
+    const m = v.reduce((a, b) => a + b, 0) / v.length;
+    return Math.sqrt(v.reduce((a, b) => a + (b - m) * (b - m), 0) / v.length) / m;
+  };
+  assert.ok(rsd({ coupled: true, sevSd: 0 }, 4000) < 0.6 * rsd({ coupled: true, sevSd: 0 }, 400), 'relative noise falls with the counts');
+  assert.ok(rsd({ coupled: true, sigma: 0.3, sevSd: 0 }, 400) < rsd({ coupled: true, sigma: 1.5, sevSd: 0 }, 400), 'sigma scales the spread');
+});
+
+test('Frequency × severity panel in coupled mode: reproducible, finite, default mode unchanged by the new argument', () => {
+  const w = D.makeWorld({ S: 12 }), run = (o) => D.summarizeProduct(D.collectProduct(w, 'cover', 0, E.rng(5), 30, o));
+  assert.deepEqual(run(), run({ coupled: false }));
+  const a = run({ coupled: true }), b = run({ coupled: true });
+  assert.deepEqual(a, b);
+  assert.notDeepEqual(a, run());
+  close(a.ratio, a.all.product.rms / a.all.direct.rms, 1e-12, 'ratio');
+  for (const m of ['bf', 'direct', 'product']) assert.ok(Number.isFinite(a.all[m].rms) && a.all[m].rms > 0, m);
+});
