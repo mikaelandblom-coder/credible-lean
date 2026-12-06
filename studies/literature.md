@@ -2346,3 +2346,10 @@ a calendar-year shock common to all accident years is typical. *Generality:* mod
 - Nieto-Barajas and Targino (2019, arXiv): hierarchical priors borrow strength across companies' triangles (a credibility-like step, no BS weights).
 Nothing found on Bühlmann-Straub z across companies on Schedule P.
 
+### 10av. AR(1) or trend in a *common* year effect (2026-12-06, for S128; repo search only, no new fetch)
+Searched §10b, §10c, §10d and §8 first (see the answer at the top of §10): credibility with a *common* AR(1) or trend factor across risks is not
+in the literature found. Per-risk dynamic effects: Gerber-Jones, Sundt, Pinquet (2020; negative per-period weights possible), Chen-Cheung-Choi-Yam
+(2020). Per-area AR(1) in small-area estimation: Rao-Yu (1994). A common trend across states: named as future work by Ledolter-Klugman-Lee (1991).
+Dynamic factor models: Stock-Watson (2002). Used in S128: Goldberger's BLUP over all cells with cov(eₛ, eₜ) = c φ^|s-t| (the common shock enters the
+target), the pair-product fit by year lag as a variogram (a constant shock drops out of any centered statistic, which is why φ → 1 is identified
+only through c(1 − φ): the random-walk limit). Not searched beyond the repo.

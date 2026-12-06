@@ -284,3 +284,152 @@ console.log('\ncontrast, stacked: Δ vs corrBS (not BS), in % of corrBS MSE ± S
 for (const lab of ['premium-weighted, small half', 'premium-weighted, small third', 'premium-weighted, middle third', 'premium-weighted, large third']) {
   console.log(`  ${lab.padEnd(32)} ` + ['cBS rho0', 'thesis', 'thesis diag', 'shock+sig'].map((nm) => { const [dl, se] = deltaSE(R[lab][nm].a, R[lab].cBS.a, R[lab].cBS.w); return `${nm} ${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; }).join('  '));
 }
+
+// ================================================================ 4. S128: an autocorrelated common year effect
+// The common shock follows an AR(1) over accident years: cov(e_s, e_t) = c φ^|s−t| (same e for every company; Cov of company i's cell s
+// and company j's cell t is that, plus τ² and noise on the diagonal). Pair products by year lag: for i ≠ j and ANY two years s (of i), t (of j),
+//   E rᵢₛ rⱼₜ = M(s,t) = C(s,t) − Σᵥ C(s,v) aⱼᵥ − Σᵤ aᵢᵤ C(u,t) + Σᵤᵥ aᵢᵤ aⱼᵥ C(u,v),   C = c Σₗ φˡ Cₗ (Cₗ = 1 on |s−t| = ℓ),
+// linear in C, so each pair product carries the 9 numbers xₗ (M for C = Cₗ) and the fit needs only A = Σ ω q xₗ, B = Σ ω xₗ xₘ, Q = Σ ω q²
+// (ω = 1/(VᵢₛVⱼₜ), V = c + s²/w as before): c(φ) = (Σ φˡAₗ)/(φˡ B φᵐ), profile over φ. A constant shock is annihilated by the centering
+// (Σₗ xₗ ≡ 0), so the lag profile is reported as the variogram γ(ℓ) = g₀ − gℓ (AR(1): c(1 − φˡ); independent years: c for every ℓ ≥ 1; trend: rising).
+const PHIG = Array.from({ length: 70 }, (_, n) => Math.round((-0.4 + 0.02 * n) * 100) / 100);
+function arStats(d, orig, par) {
+  const J = d.X.length, T = d.X[0].length, wt = d.w.map(sum), a = d.w.map((r, j) => r.map((x) => x / wt[j]));
+  const m = d.X.map((r, j) => sum(r.map((x, t) => d.w[j][t] * x)) / wt[j]);
+  const r = d.X.map((row, j) => row.map((x, t) => (d.w[j][t] > 0 ? x - m[j] : 0)));
+  const V = (j, t) => par.c + par.s2 / d.w[j][t];
+  const ca = a.map((aj) => Array.from({ length: T }, (_, l) => Array.from({ length: T }, (__, s) => (l === 0 ? aj[s] : (s + l < T ? aj[s + l] : 0) + (s - l >= 0 ? aj[s - l] : 0)))));
+  const A = Array(T).fill(0), B = Array.from({ length: T }, () => Array(T).fill(0)), x = Array(T).fill(0), bil = Array(T).fill(0);
+  let Q = 0, n = 0;
+  for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) {
+    if (orig && orig[i] === orig[j]) continue;
+    bil.fill(0);
+    for (let u = 0; u < T; u++) if (a[i][u] > 0) for (let v = 0; v < T; v++) if (a[j][v] > 0) bil[Math.abs(u - v)] += a[i][u] * a[j][v];
+    for (let s = 0; s < T; s++) if (d.w[i][s] > 0) for (let t = 0; t < T; t++) if (d.w[j][t] > 0) {
+      const lag = Math.abs(s - t);
+      for (let l = 0; l < T; l++) x[l] = (l === lag ? 1 : 0) - ca[j][l][s] - ca[i][l][t] + bil[l];
+      const q = r[i][s] * r[j][t], om = 1 / (V(i, s) * V(j, t)); n++;
+      Q += om * q * q;
+      for (let l = 0; l < T; l++) { const f = om * x[l]; A[l] += f * q; for (let l2 = l; l2 < T; l2++) B[l][l2] += f * x[l2]; }
+    }
+  }
+  for (let l = 0; l < T; l++) for (let l2 = 0; l2 < l; l2++) B[l][l2] = B[l2][l];
+  return { A, B, Q, n, T };
+}
+// profile over φ (or φ fixed): c ≥ 0 by weighted LS
+function arFit(S, phiFixed) {
+  let best = null;
+  for (const phi of phiFixed === undefined ? PHIG : [phiFixed]) {
+    const pw = Array.from({ length: S.T }, (_, l) => phi ** l);
+    const s1 = sum(pw.map((p, l) => p * S.A[l])), s2 = sum(pw.map((p, l) => p * sum(pw.map((p2, l2) => p2 * S.B[l][l2]))));
+    const c = Math.max(0, s1 / s2), sse = S.Q - 2 * c * s1 + c * c * s2;
+    if (!best || sse < best.sse) best = { phi, c, sse, r2: (S.Q - sse) / S.Q };
+  }
+  return best;
+}
+// free lag profile: variogram γ(ℓ), ℓ = 1..T−1 (g₀ = 0, gℓ = −γ(ℓ)); returns {gam, r2}
+function arVariogram(S) {
+  const T = S.T, Ap = S.A.slice(1), Bp = S.B.slice(1).map((r) => r.slice(1)), tr = sum(Bp.map((r, i) => r[i]));
+  const g = E.solve(Bp.map((r, i) => r.map((x, j) => (i === j ? x + 1e-9 * tr : x))), Ap);
+  const ess = 2 * sum(g.map((x, l) => x * Ap[l])) - sum(g.map((x, l) => x * sum(g.map((y, l2) => y * Bp[l][l2]))));
+  return { gam: g.map((x) => -x), r2: ess / S.Q };
+}
+function arEstimate(d, orig, phiFixed) {
+  const P = pairModel(d, orig), p0 = shockParams(P, d, pooledS2(d));
+  let S = arStats(d, orig, { c: p0.c, s2: p0.s2 }), f = arFit(S, phiFixed);
+  S = arStats(d, orig, { c: Math.max(f.c, 1e-6), s2: p0.s2 }); f = arFit(S, phiFixed);
+  return { c: f.c, phi: f.phi, s2: p0.s2, S, f };
+}
+
+// ---- predictors. Mean level: Σᵢⱼ = aᵢᵀ C aⱼ (+ s²ⱼ/wⱼ* on the diagonal), σ̃ⱼ² of corrBS less the AR shock's own share (as shock+sig).
+function arSetup(d, est) {
+  const J = d.X.length, T = d.X[0].length, { m, wt } = E.cohortMeans(d), a = d.w.map((r, j) => r.map((x) => x / wt[j]));
+  const C = Array.from({ length: T }, (_, s) => Array.from({ length: T }, (__, t) => est.c * est.phi ** Math.abs(s - t)));
+  const Ca = a.map((aj) => C.map((row) => sum(row.map((x, v) => x * aj[v])))), aCa = a.map((aj, j) => sum(aj.map((x, s) => x * Ca[j][s])));
+  const vc = E.fitVC(d), n = d.w.map((r) => r.filter((x) => x > 0).length);
+  const s2j = vc.sigma2.map((x, j) => {
+    let sh = 0; for (let t = 0; t < T; t++) if (d.w[j][t] > 0) sh += d.w[j][t] * (C[t][t] - 2 * Ca[j][t] + aCa[j]);
+    return Math.max(x - sh / Math.max(n[j] - 1, 1), 0.01 * est.s2);
+  });
+  const Sig = Array.from({ length: J }, (_, i) => Array.from({ length: J }, (__, j) => (i === j ? aCa[i] + s2j[i] / wt[i] : sum(a[i].map((x, s) => x * Ca[j][s])))));
+  const tau2 = Math.max(E.thesisTau(m, wt, Sig).tau2, 0);
+  return { J, T, m, wt, C, s2j, Sig, tau2 };
+}
+function arBlend(d, est) { // mean blend with the AR covariance of the means: no forecast of the target year's shock
+  const S = arSetup(d, est), K = S.Sig.map((r, i) => r.map((x, j) => (i === j ? x + S.tau2 : x))), { b, z } = E.bestBlendWeights(K, S.tau2);
+  return E.blend(S.m, z, b).rates;
+}
+// cell-level BLUP (Goldberger): x = μ1 + u + e + ε over all cells; target μ + uᵢ + e_k; μ by GLS. ŷᵢ = μ̂ + Σ_cells c φ^(k−s) α + τ² Σₛ αᵢₛ, α = K⁻¹(x − μ̂1)
+function chSolve(L, b) {
+  const n = b.length, y = new Array(n), x = new Array(n);
+  for (let i = 0; i < n; i++) { let s = b[i]; const Li = L[i]; for (let k = 0; k < i; k++) s -= Li[k] * y[k]; y[i] = s / Li[i]; }
+  for (let i = n - 1; i >= 0; i--) { let s = y[i]; for (let k = i + 1; k < n; k++) s -= L[k][i] * x[k]; x[i] = s / L[i][i]; }
+  return x;
+}
+function cellBLUP(d, est) {
+  const S = arSetup(d, est), T = S.T, cells = [];
+  d.X.forEach((row, j) => row.forEach((x, t) => { if (d.w[j][t] > 0) cells.push([j, t, x]); }));
+  const N = cells.length, pw = Array.from({ length: T + 1 }, (_, l) => est.c * est.phi ** l);
+  const K = Array.from({ length: N }, () => new Array(N).fill(0));
+  for (let p = 0; p < N; p++) for (let r = 0; r <= p; r++) {
+    const [jp, sp] = cells[p], [jr, sr] = cells[r];
+    K[p][r] = K[r][p] = pw[Math.abs(sp - sr)] + (jp === jr ? S.tau2 + (sp === sr ? S.s2j[jp] / d.w[jp][sp] : 0) : 0);
+  }
+  let L = E.cholesky(K); for (let e = 1e-8; !L; e *= 10) { for (let p = 0; p < N; p++) K[p][p] += e; L = E.cholesky(K); }
+  const one = new Array(N).fill(1), v = chSolve(L, one), w = chSolve(L, cells.map((c) => c[2]));
+  const mu = sum(w) / sum(v), al = w.map((x, p) => x - mu * v[p]);
+  let f = 0; const lev = new Array(S.J).fill(0);
+  cells.forEach(([j, s], p) => { f += pw[T - s] * al[p]; lev[j] += al[p]; });
+  return lev.map((x) => mu + f + S.tau2 * x);
+}
+
+console.log('\n=== 4. S128: AR(1) on the common year effect, cov(e_s, e_t) = c φ^|s−t|  (accident years 1988-96 first, then held out)');
+{
+  const B4 = 100, est = arEstimate(d9, null), est0 = arEstimate(d9, null, 0), vg = arVariogram(est.S), T9 = 9;
+  const rnd = (() => { let s = 128; return () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }; })();
+  const boot = [];
+  for (let b = 0; b < B4; b++) {
+    const pick = Array.from({ length: J9 }, () => Math.floor(rnd() * J9)), db = { X: pick.map((j) => d9.X[j]), w: pick.map((j) => d9.w[j]) };
+    const Sb = arStats(db, pick, { c: est.c, s2: est.s2 }); boot.push({ f: arFit(Sb), f0: arFit(Sb, 0), g: arVariogram(Sb).gam });
+  }
+  const sd = (xs) => { const m = sum(xs) / xs.length; return Math.sqrt(sum(xs.map((x) => (x - m) ** 2)) / (xs.length - 1)); };
+  console.log(`pair products (i ≠ j, any two years): ${est.S.n}; bootstrap over companies B = ${B4}, one pass at the point-estimate weights`);
+  console.log(`independent years (φ = 0):  c ${(est0.c * 1e3).toFixed(2)}e-3 ± ${(sd(boot.map((x) => x.f0.c)) * 1e3).toFixed(2)}e-3   weighted R² ${(100 * est0.f.r2).toFixed(2)}%`);
+  console.log(`AR(1) profile fit:          c ${(est.c * 1e3).toFixed(2)}e-3 ± ${(sd(boot.map((x) => x.f.c)) * 1e3).toFixed(2)}e-3, φ ${est.phi.toFixed(2)} ± ${sd(boot.map((x) => x.f.phi)).toFixed(2)}   weighted R² ${(100 * est.f.r2).toFixed(2)}%   (c(1−φ) ${(est.c * (1 - est.phi) * 1e3).toFixed(2)}e-3 ± ${(sd(boot.map((x) => x.f.c * (1 - x.f.phi))) * 1e3).toFixed(2)}e-3)`);
+  console.log(`free variogram (8 lags):    weighted R² ${(100 * vg.r2).toFixed(2)}%   (weighted SSE gain of AR(1) over φ = 0: ${(100 * (est.f.r2 - est0.f.r2)).toFixed(2)} points; the free profile adds ${(100 * (vg.r2 - est.f.r2)).toFixed(2)} more)`);
+  console.log('R² by fixed φ:  ' + [0, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.98].map((p) => `φ ${p}: ${(100 * arFit(est.S, p).r2).toFixed(2)}% (c ${(arFit(est.S, p).c * 1e3).toFixed(1)}e-3)`).join('   '));
+  console.log('variogram γ(ℓ) = ½E(eₛ − eₛ₊ₗ)² in 1e-3 (AR(1) fit c(1−φˡ); independent years: c for all ℓ ≥ 1):');
+  for (let l = 1; l < T9; l++) console.log(`  lag ${l}  γ̂ ${(vg.gam[l - 1] * 1e3).toFixed(1).padStart(6)} ± ${(sd(boot.map((x) => x.g[l - 1])) * 1e3).toFixed(1).padStart(4)}   AR(1) ${(est.c * (1 - est.phi ** l) * 1e3).toFixed(1).padStart(6)}   independent ${(est0.c * 1e3).toFixed(1).padStart(5)}`);
+}
+
+console.log('\n--- 4b. held out as in section 3 (fit AY 1988..k-1, predict AY k); MSE relative to BS = 100');
+console.log('cBS = corrBS; shock+sig = independent years (mean blend); AR blend = mean blend with the AR covariance, no forecast of the target-year shock;');
+console.log('cell φ=0 = cell-level BLUP with independent year shocks (adjusts each company for the estimated common year effects); cell AR = the same with the fitted φ, which also forecasts the target-year shock e_k from the past ones');
+console.log('BS+η, cBS+η = BS / corrBS plus η, the premium-weighted mean residual of the last training year (naive carry-forward, no year-effect model); cell φ=.9 = cell AR with φ fixed at 0.9');
+const N4 = ['BS', 'cBS', 'shock+sig', 'AR blend', 'cell φ=0', 'cell AR', 'cell φ=.9', 'BS+η', 'cBS+η'];
+const R4 = {};
+for (const k of [5, 6, 7, 8, 9]) {
+  const { ids, d } = fold(k), y = ids.map((j) => XF[j][k]), w = ids.map((j) => WF[j][k]), wt = d.w.map(sum);
+  const est = arEstimate(d, null), est0 = arEstimate(d, null, 0), est9 = arEstimate(d, null, 0.9);
+  const res = { BS: FITS.BS(d), cBS: FITS.cBS(d), 'shock+sig': FITS['shock+sig'](d), 'AR blend': arBlend(d, est), 'cell φ=0': cellBLUP(d, est0), 'cell AR': cellBLUP(d, est), 'cell φ=.9': cellBLUP(d, est9) };
+  // naive carry-forward: BS (or corrBS) plus η = premium-weighted mean residual of the last training year (no model of the year effect)
+  { const m = E.cohortMeans(d).m; let nu = 0, de = 0; d.w.forEach((r, j) => { if (r[k - 1] > 0) { nu += r[k - 1] * (d.X[j][k - 1] - m[j]); de += r[k - 1]; } });
+    res['BS+η'] = res.BS.map((x) => x + nu / de); res['cBS+η'] = res.cBS.map((x) => x + nu / de); }
+  const tt = arSetup(d, est).tau2, ind = res.BS.map((_, i) => i);
+  console.log(`\nk = ${k} (AY ${T0 + k}): J = ${ids.length}; φ̂ ${est.phi.toFixed(2)}, ĉ ${(est.c * 1e3).toFixed(1)}e-3 (c(1−φ) ${(est.c * (1 - est.phi) * 1e3).toFixed(2)}e-3), τ̂² ${tt.toFixed(4)}; φ = 0: ĉ ${(est0.c * 1e3).toFixed(1)}e-3; φ = .9: ĉ ${(est9.c * 1e3).toFixed(1)}e-3`);
+  const med = q(wt, 0.5), small = ind.filter((i) => wt[i] < med), ord = ind.slice().sort((x, z) => wt[x] - wt[z]), n3 = Math.floor(ord.length / 3);
+  const tert = [ord.slice(0, n3), ord.slice(n3, 2 * n3), ord.slice(2 * n3)];
+  for (const [lab, set, ww] of [['premium-weighted, all', ind, w], ['premium-weighted, small half', small, w], ['unweighted, all', ind, w.map(() => 1)],
+    ['premium-weighted, small third', tert[0], w], ['premium-weighted, middle third', tert[1], w], ['premium-weighted, large third', tert[2], w]]) {
+    const E2 = {}; for (const nm of N4) E2[nm] = set.map((i) => (res[nm][i] - y[i]) ** 2);
+    const wsub = set.map((i) => ww[i]), bsm = sum(E2.BS.map((x, i) => x * wsub[i])) / sum(wsub);
+    console.log(`  ${lab.padEnd(30)} BS mse ${bsm.toFixed(4)} | ` + N4.filter((nm) => nm !== 'BS').map((nm) => { const [dl, se] = deltaSE(E2[nm], E2.BS, wsub); return `${nm} ${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; }).join('  '));
+    R4[lab] = R4[lab] || {}; for (const nm of N4) { R4[lab][nm] = R4[lab][nm] || { a: [], w: [] }; R4[lab][nm].a.push(...E2[nm]); R4[lab][nm].w.push(...wsub); }
+  }
+}
+const LAB4 = ['premium-weighted, all', 'premium-weighted, small half', 'unweighted, all', 'premium-weighted, small third', 'premium-weighted, middle third', 'premium-weighted, large third'];
+console.log('\nstacked over k = 5..9 (SE optimistic: the same company recurs across folds): Δ vs BS in % of BS MSE ± SE');
+for (const lab of LAB4) console.log(`  ${lab.padEnd(32)} ` + N4.filter((nm) => nm !== 'BS').map((nm) => { const [dl, se] = deltaSE(R4[lab][nm].a, R4[lab].BS.a, R4[lab].BS.w); return `${nm} ${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; }).join('  '));
+console.log('\nstacked, Δ vs corrBS in % of corrBS MSE ± SE; cell AR vs cell φ=0 (the AR part alone), and cell AR vs the naive BS+η:');
+for (const lab of LAB4) console.log(`  ${lab.padEnd(32)} ` + ['shock+sig', 'AR blend', 'cell φ=0', 'cell AR', 'cell φ=.9', 'BS+η', 'cBS+η'].map((nm) => { const [dl, se] = deltaSE(R4[lab][nm].a, R4[lab].cBS.a, R4[lab].cBS.w); return `${nm} ${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; }).join('  ') +
+  `   | cell AR vs cell φ=0: ${(() => { const [dl, se] = deltaSE(R4[lab]['cell AR'].a, R4[lab]['cell φ=0'].a, R4[lab]['cell φ=0'].w); return `${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; })()}; vs BS+η: ${(() => { const [dl, se] = deltaSE(R4[lab]['cell AR'].a, R4[lab]['BS+η'].a, R4[lab]['BS+η'].w); return `${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; })()}`);

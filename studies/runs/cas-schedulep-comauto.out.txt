@@ -110,3 +110,80 @@ contrast, stacked: Δ vs corrBS (not BS), in % of corrBS MSE ± SE:
   premium-weighted, small third    cBS rho0 -0.0±0.0  thesis -8.4±3.4  thesis diag -8.4±3.4  shock+sig -0.0±0.0
   premium-weighted, middle third   cBS rho0 +0.0±0.0  thesis +5.4±2.5  thesis diag +5.4±2.5  shock+sig -0.0±0.0
   premium-weighted, large third    cBS rho0 -0.0±0.0  thesis +0.7±1.0  thesis diag +0.7±1.0  shock+sig +0.1±0.1
+
+=== 4. S128: AR(1) on the common year effect, cov(e_s, e_t) = c φ^|s−t|  (accident years 1988-96 first, then held out)
+pair products (i ≠ j, any two years): 365253; bootstrap over companies B = 100, one pass at the point-estimate weights
+independent years (φ = 0):  c 0.00e-3 ± 0.19e-3   weighted R² 0.00%
+AR(1) profile fit:          c 0.00e-3 ± 1.35e-3, φ -0.40 ± 0.45   weighted R² 0.00%   (c(1−φ) 0.00e-3 ± 0.14e-3)
+free variogram (8 lags):    weighted R² 0.04%   (weighted SSE gain of AR(1) over φ = 0: 0.00 points; the free profile adds 0.04 more)
+R² by fixed φ:  φ 0: 0.00% (c 0.0e-3)   φ 0.3: 0.00% (c 0.0e-3)   φ 0.5: 0.00% (c 0.0e-3)   φ 0.7: 0.00% (c 0.0e-3)   φ 0.8: 0.00% (c 0.0e-3)   φ 0.9: 0.00% (c 0.0e-3)   φ 0.95: 0.00% (c 0.0e-3)   φ 0.98: 0.00% (c 0.0e-3)
+variogram γ(ℓ) = ½E(eₛ − eₛ₊ₗ)² in 1e-3 (AR(1) fit c(1−φˡ); independent years: c for all ℓ ≥ 1):
+  lag 1  γ̂   -0.0 ±  0.1   AR(1)    0.0   independent   0.0
+  lag 2  γ̂    0.2 ±  0.3   AR(1)    0.0   independent   0.0
+  lag 3  γ̂    0.2 ±  0.4   AR(1)    0.0   independent   0.0
+  lag 4  γ̂    0.0 ±  0.4   AR(1)    0.0   independent   0.0
+  lag 5  γ̂   -0.2 ±  0.5   AR(1)    0.0   independent   0.0
+  lag 6  γ̂   -0.4 ±  0.6   AR(1)    0.0   independent   0.0
+  lag 7  γ̂   -0.5 ±  0.8   AR(1)    0.0   independent   0.0
+  lag 8  γ̂   -0.9 ±  1.2   AR(1)    0.0   independent   0.0
+
+--- 4b. held out as in section 3 (fit AY 1988..k-1, predict AY k); MSE relative to BS = 100
+cBS = corrBS; shock+sig = independent years (mean blend); AR blend = mean blend with the AR covariance, no forecast of the target-year shock;
+cell φ=0 = cell-level BLUP with independent year shocks (adjusts each company for the estimated common year effects); cell AR = the same with the fitted φ, which also forecasts the target-year shock e_k from the past ones
+BS+η, cBS+η = BS / corrBS plus η, the premium-weighted mean residual of the last training year (naive carry-forward, no year-effect model); cell φ=.9 = cell AR with φ fixed at 0.9
+
+k = 5 (AY 1993): J = 88; φ̂ -0.40, ĉ 0.0e-3 (c(1−φ) 0.00e-3), τ̂² 0.0111; φ = 0: ĉ 0.4e-3; φ = .9: ĉ 1.6e-3
+  premium-weighted, all          BS mse 0.0133 | cBS +4.7±5.0  shock+sig +4.8±5.0  AR blend +4.7±5.0  cell φ=0 +4.2±4.9  cell AR +4.7±5.0  cell φ=.9 +8.7±6.7  BS+η +6.1±4.3  cBS+η +11.8±7.7
+  premium-weighted, small half   BS mse 0.0776 | cBS +0.1±2.6  shock+sig +0.1±2.7  AR blend +0.1±2.6  cell φ=0 +0.1±2.6  cell AR +0.1±2.6  cell φ=.9 +2.1±4.3  BS+η +1.9±2.6  cBS+η +3.0±5.0
+  unweighted, all                BS mse 0.0706 | cBS +4.6±5.7  shock+sig +4.5±5.7  AR blend +4.6±5.7  cell φ=0 +4.4±5.7  cell AR +4.6±5.7  cell φ=.9 +5.5±6.6  BS+η +0.6±1.6  cBS+η +6.3±7.0
+  premium-weighted, small third  BS mse 0.0761 | cBS -7.8±4.0  shock+sig -7.8±4.1  AR blend -7.8±4.0  cell φ=0 -7.5±4.0  cell AR -7.8±4.0  cell φ=.9 -10.8±5.5  BS+η -5.3±2.6  cBS+η -12.0±6.2
+  premium-weighted, middle third BS mse 0.0602 | cBS +17.1±14.6  shock+sig +17.0±14.6  AR blend +17.1±14.6  cell φ=0 +16.6±14.5  cell AR +17.1±14.6  cell φ=.9 +22.1±16.1  BS+η +5.8±2.9  cBS+η +24.6±16.8
+  premium-weighted, large third  BS mse 0.0096 | cBS +1.5±4.2  shock+sig +1.7±4.1  AR blend +1.5±4.2  cell φ=0 +0.9±4.1  cell AR +1.5±4.2  cell φ=.9 +5.8±7.1  BS+η +7.5±6.3  cBS+η +9.7±8.7
+
+k = 6 (AY 1994): J = 94; φ̂ 0.44, ĉ 0.4e-3 (c(1−φ) 0.24e-3), τ̂² 0.0109; φ = 0: ĉ 0.3e-3; φ = .9: ĉ 0.7e-3
+  premium-weighted, all          BS mse 0.0113 | cBS +4.1±4.0  shock+sig +4.2±4.0  AR blend +4.2±4.0  cell φ=0 +4.0±3.9  cell AR +3.2±3.8  cell φ=.9 +3.5±3.9  BS+η -1.1±2.2  cBS+η +2.6±4.0
+  premium-weighted, small half   BS mse 0.0481 | cBS -5.3±3.3  shock+sig -5.4±3.3  AR blend -5.4±3.3  cell φ=0 -5.3±3.2  cell AR -5.6±3.0  cell φ=.9 -5.5±3.1  BS+η -0.2±0.9  cBS+η -5.9±2.9
+  unweighted, all                BS mse 0.0587 | cBS +0.3±3.5  shock+sig +0.2±3.5  AR blend +0.2±3.5  cell φ=0 +0.3±3.4  cell AR +0.1±3.3  cell φ=.9 +0.2±3.4  BS+η -0.1±0.6  cBS+η -0.3±3.1
+  premium-weighted, small third  BS mse 0.0708 | cBS -7.7±4.4  shock+sig -7.7±4.4  AR blend -7.7±4.4  cell φ=0 -7.6±4.4  cell AR -7.3±4.0  cell φ=.9 -7.5±4.2  BS+η +1.1±0.9  cBS+η -7.0±3.7
+  premium-weighted, middle third BS mse 0.0375 | cBS +17.4±12.8  shock+sig +17.5±12.8  AR blend +17.5±12.8  cell φ=0 +17.5±12.8  cell AR +16.6±12.2  cell φ=.9 +16.9±12.4  BS+η -1.2±1.6  cBS+η +15.5±11.7
+  premium-weighted, large third  BS mse 0.0087 | cBS +1.7±3.6  shock+sig +1.8±3.5  AR blend +1.9±3.5  cell φ=0 +1.6±3.5  cell AR +0.7±3.6  cell φ=.9 +1.1±3.5  BS+η -1.4±3.1  cBS+η +0.1±4.2
+
+k = 7 (AY 1995): J = 93; φ̂ 0.32, ĉ 0.3e-3 (c(1−φ) 0.19e-3), τ̂² 0.0101; φ = 0: ĉ 0.2e-3; φ = .9: ĉ 0.2e-3
+  premium-weighted, all          BS mse 0.0127 | cBS +5.0±5.4  shock+sig +5.0±5.4  AR blend +5.0±5.4  cell φ=0 +5.0±5.3  cell AR +5.0±5.2  cell φ=.9 +5.0±5.2  BS+η +0.8±2.9  cBS+η +5.4±5.3
+  premium-weighted, small half   BS mse 0.1527 | cBS +0.2±2.8  shock+sig +0.2±2.8  AR blend +0.2±2.8  cell φ=0 +0.2±2.8  cell AR +0.1±2.6  cell φ=.9 +0.2±2.6  BS+η +0.0±0.9  cBS+η -0.0±2.0
+  unweighted, all                BS mse 0.1015 | cBS +1.4±2.7  shock+sig +1.4±2.7  AR blend +1.4±2.7  cell φ=0 +1.4±2.7  cell AR +1.2±2.6  cell φ=.9 +1.3±2.6  BS+η -0.2±0.6  cBS+η +0.8±2.3
+  premium-weighted, small third  BS mse 0.1091 | cBS -5.4±2.6  shock+sig -5.4±2.6  AR blend -5.4±2.6  cell φ=0 -5.4±2.5  cell AR -5.5±2.4  cell φ=.9 -5.5±2.5  BS+η +0.3±1.0  cBS+η -5.6±2.3
+  premium-weighted, middle third BS mse 0.0713 | cBS +3.0±3.7  shock+sig +2.9±3.7  AR blend +2.9±3.6  cell φ=0 +3.0±3.6  cell AR +2.9±3.4  cell φ=.9 +2.9±3.5  BS+η -0.1±1.2  cBS+η +2.5±2.7
+  premium-weighted, large third  BS mse 0.0070 | cBS +9.0±10.2  shock+sig +9.0±10.2  AR blend +9.0±10.2  cell φ=0 +9.0±10.1  cell AR +9.0±9.9  cell φ=.9 +9.1±10.0  BS+η +1.6±5.6  cBS+η +10.2±10.2
+
+k = 8 (AY 1996): J = 98; φ̂ 0.26, ĉ 0.1e-3 (c(1−φ) 0.11e-3), τ̂² 0.0103; φ = 0: ĉ 0.1e-3; φ = .9: ĉ 0.0e-3
+  premium-weighted, all          BS mse 0.0156 | cBS -2.2±4.1  shock+sig -2.2±4.0  AR blend -2.2±4.0  cell φ=0 -2.3±4.0  cell AR -2.2±4.0  cell φ=.9 -2.2±4.1  BS+η +0.0±0.1  cBS+η -2.2±4.1
+  premium-weighted, small half   BS mse 0.0593 | cBS -4.3±3.2  shock+sig -4.3±3.2  AR blend -4.3±3.2  cell φ=0 -4.3±3.1  cell AR -4.3±3.2  cell φ=.9 -4.3±3.2  BS+η -0.0±0.0  cBS+η -4.3±3.2
+  unweighted, all                BS mse 0.0681 | cBS -2.1±3.6  shock+sig -2.1±3.6  AR blend -2.1±3.6  cell φ=0 -2.1±3.6  cell AR -2.1±3.6  cell φ=.9 -2.1±3.6  BS+η -0.0±0.0  cBS+η -2.1±3.6
+  premium-weighted, small third  BS mse 0.1086 | cBS -3.7±3.6  shock+sig -3.7±3.6  AR blend -3.7±3.6  cell φ=0 -3.7±3.5  cell AR -3.7±3.6  cell φ=.9 -3.7±3.6  BS+η -0.0±0.0  cBS+η -3.7±3.6
+  premium-weighted, middle third BS mse 0.0287 | cBS +19.0±25.5  shock+sig +19.0±25.5  AR blend +19.0±25.5  cell φ=0 +19.1±25.5  cell AR +19.1±25.6  cell φ=.9 +19.0±25.5  BS+η -0.0±0.0  cBS+η +19.0±25.6
+  premium-weighted, large third  BS mse 0.0135 | cBS -4.7±4.1  shock+sig -4.7±4.1  AR blend -4.7±4.1  cell φ=0 -4.8±4.1  cell AR -4.7±4.0  cell φ=.9 -4.7±4.1  BS+η +0.0±0.1  cBS+η -4.7±4.1
+
+k = 9 (AY 1997): J = 103; φ̂ -0.40, ĉ 0.0e-3 (c(1−φ) 0.00e-3), τ̂² 0.0095; φ = 0: ĉ 0.0e-3; φ = .9: ĉ 0.0e-3
+  premium-weighted, all          BS mse 0.0131 | cBS -8.6±5.2  shock+sig -8.6±5.2  AR blend -8.6±5.2  cell φ=0 -8.6±5.2  cell AR -8.6±5.2  cell φ=.9 -8.6±5.2  BS+η -0.9±3.0  cBS+η -9.9±6.7
+  premium-weighted, small half   BS mse 0.0870 | cBS -8.4±3.2  shock+sig -8.4±3.2  AR blend -8.4±3.2  cell φ=0 -8.4±3.2  cell AR -8.4±3.2  cell φ=.9 -8.4±3.2  BS+η +0.5±0.8  cBS+η -8.2±2.7
+  unweighted, all                BS mse 0.0690 | cBS -10.0±3.0  shock+sig -10.0±3.0  AR blend -10.0±3.0  cell φ=0 -10.0±3.0  cell AR -10.0±3.0  cell φ=.9 -10.0±3.0  BS+η +0.6±0.5  cBS+η -9.8±2.7
+  premium-weighted, small third  BS mse 0.1197 | cBS -13.7±3.5  shock+sig -13.7±3.5  AR blend -13.7±3.5  cell φ=0 -13.7±3.5  cell AR -13.7±3.5  cell φ=.9 -13.7±3.5  BS+η +1.4±0.7  cBS+η -12.7±3.1
+  premium-weighted, middle third BS mse 0.0424 | cBS -19.5±12.3  shock+sig -19.5±12.3  AR blend -19.5±12.3  cell φ=0 -19.5±12.3  cell AR -19.5±12.3  cell φ=.9 -19.5±12.3  BS+η +0.9±1.3  cBS+η -19.4±11.7
+  premium-weighted, large third  BS mse 0.0096 | cBS -4.6±5.3  shock+sig -4.6±5.3  AR blend -4.6±5.3  cell φ=0 -4.6±5.3  cell AR -4.6±5.3  cell φ=.9 -4.6±5.3  BS+η -1.8±4.5  cBS+η -6.7±7.6
+
+stacked over k = 5..9 (SE optimistic: the same company recurs across folds): Δ vs BS in % of BS MSE ± SE
+  premium-weighted, all            cBS +0.2±2.0  shock+sig +0.3±2.0  AR blend +0.2±2.0  cell φ=0 +0.1±2.0  cell AR +0.1±2.0  cell φ=.9 +0.9±2.1  BS+η +0.9±1.2  cBS+η +1.1±2.3
+  premium-weighted, small half     cBS -2.8±1.4  shock+sig -2.8±1.4  AR blend -2.8±1.4  cell φ=0 -2.8±1.4  cell AR -2.9±1.4  cell φ=.9 -2.5±1.5  BS+η +0.4±0.6  cBS+η -2.4±1.5
+  unweighted, all                  cBS -1.2±1.7  shock+sig -1.2±1.7  AR blend -1.2±1.7  cell φ=0 -1.2±1.7  cell AR -1.3±1.6  cell φ=.9 -1.1±1.7  BS+η +0.1±0.4  cBS+η -1.1±1.7
+  premium-weighted, small third    cBS -7.9±1.7  shock+sig -7.9±1.7  AR blend -7.9±1.7  cell φ=0 -7.9±1.7  cell AR -7.9±1.7  cell φ=.9 -8.3±1.8  BS+η -0.1±0.5  cBS+η -8.1±1.7
+  premium-weighted, middle third   cBS +6.2±5.6  shock+sig +6.2±5.5  AR blend +6.2±5.6  cell φ=0 +6.1±5.5  cell AR +6.0±5.5  cell φ=.9 +7.2±5.7  BS+η +1.2±0.9  cBS+η +7.4±5.7
+  premium-weighted, large third    cBS -0.4±2.3  shock+sig -0.3±2.3  AR blend -0.4±2.3  cell φ=0 -0.6±2.3  cell AR -0.6±2.3  cell φ=.9 +0.3±2.5  BS+η +1.0±1.7  cBS+η +0.6±2.9
+
+stacked, Δ vs corrBS in % of corrBS MSE ± SE; cell AR vs cell φ=0 (the AR part alone), and cell AR vs the naive BS+η:
+  premium-weighted, all            shock+sig +0.0±0.0  AR blend +0.0±0.0  cell φ=0 -0.1±0.1  cell AR -0.2±0.3  cell φ=.9 +0.6±0.6  BS+η +0.7±2.3  cBS+η +0.9±1.2   | cell AR vs cell φ=0: -0.0±0.2; vs BS+η: -0.8±2.2
+  premium-weighted, small half     shock+sig -0.0±0.0  AR blend -0.0±0.0  cell φ=0 -0.0±0.0  cell AR -0.1±0.1  cell φ=.9 +0.3±0.4  BS+η +3.3±1.7  cBS+η +0.4±0.7   | cell AR vs cell φ=0: -0.1±0.1; vs BS+η: -3.3±1.6
+  unweighted, all                  shock+sig -0.0±0.0  AR blend -0.0±0.0  cell φ=0 -0.0±0.0  cell AR -0.1±0.1  cell φ=.9 +0.1±0.2  BS+η +1.4±1.7  cBS+η +0.1±0.4   | cell AR vs cell φ=0: -0.0±0.1; vs BS+η: -1.4±1.7
+  premium-weighted, small third    shock+sig -0.0±0.0  AR blend -0.0±0.0  cell φ=0 +0.0±0.0  cell AR +0.0±0.1  cell φ=.9 -0.4±0.3  BS+η +8.4±2.0  cBS+η -0.3±0.5   | cell AR vs cell φ=0: -0.0±0.1; vs BS+η: -7.8±1.8
+  premium-weighted, middle third   shock+sig -0.0±0.0  AR blend +0.0±0.0  cell φ=0 -0.1±0.1  cell AR -0.1±0.2  cell φ=.9 +0.9±0.5  BS+η -4.7±5.3  cBS+η +1.2±0.9   | cell AR vs cell φ=0: -0.1±0.2; vs BS+η: +4.7±5.5
+  premium-weighted, large third    shock+sig +0.1±0.1  AR blend +0.0±0.0  cell φ=0 -0.2±0.1  cell AR -0.2±0.4  cell φ=.9 +0.7±0.9  BS+η +1.4±2.8  cBS+η +1.0±1.7   | cell AR vs cell φ=0: -0.0±0.3; vs BS+η: -1.5±2.7

@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S127, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S128, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S128 | `runs/cas-schedulep.js wkcomp` (section 4) | Practice, S127's year effect as an AR(1) common shock cov = c·φ^|s−t| on workers' comp: pair products by year lag give φ̂ = 0.98 ± 0.01 (grid edge; the shock is a trend, variogram rising to lag 7, R² 6.1% against 0.9-1.7% for independent years), the cell-level BLUP with the AR forecast of the target-year shock beats BS by 36 ± 7% (large third 42 ± 8%) held out, but so does the one-line BS + last year's portfolio residual (41 ± 7%), AY 1997 loses +9 to +15% with either, and the AR(1) gain is a trend carry-forward available only if lag-10 values of the last year are known; other liability and commercial auto: c ≈ 0, no AR gain |
 | S127 | `runs/cas-schedulep.js wkcomp|comauto` (`cas-schedulep-data.py`) | Practice, S126 repeated on CAS Schedule P workers' compensation (80 companies) and commercial auto (103): the year effect repeats in workers' comp and is far stronger (shock c = 10.8e-3 ± 2.4e-3, ρ̂ by pair volume 0.06 → 0.89, year-effect test p < 1e-4 in the middle and large thirds; it is a trend, 0.80 → 0.55) and is absent in commercial auto (c = 0, ρ̂ ≈ 0); held out, the shock form still does not beat BS, corrBS gains 3-5% in every third in workers' comp (small half −2.7 ± 0.8, ρ = 0 the same) and −2.8 ± 1.4 in the small half of commercial auto, so the gain is per-company noise variances, not ρ, in all three lines |
 | S126 | `runs/cas-schedulep.js` (`cas-schedulep-data.py`) | Practice, CAS Schedule P other liability (131 companies × AY 1988-96, lag-10 loss ratio, volume = net premium, z 0.07–1.00): between-company correlation is small and shows only among the biggest (pair-volume ρ̂ 0 below $3M, 0.05 at 3–30M, 0.25 ± 0.24 above; year-effect test p 0.013 only in the top premium third), shock-shaped not eq. (16)-shaped but not significant (c = 3.0e-3 ± 3.4e-3); held out the shock form ties BS (+0.0 ± 0.8), corrBS gains 7% on the small half (−6.8 ± 1.8) with ρ = 0 the same, the fitted thesis table is independent (θ̂ = 0) |
 | S125 | `runs/eumtpl-span.js` (`pg15-data.py`) | Practice, pg15training (100,021 policies, 2 years, 471 SubGroup2 cohorts of ~90 policies, N = PPD+BI claims, Z claim-free), each year held out in turn: product and α-blend beat BS on the totals by 14–16% (level-matched −15.3 ± 4.1 / −15.5 ± 3.8; both directions agree, −10.7 / −18.8) while the Z column adds nothing (span − blend2 +0.7 ± 1.3 pts; in-sample ceiling +0.2 ± 0.4; Z coefficient −0.28 or +0.60 in sample); the gain is the frequency×severity split (severity credibility 0, frequency 0.76 against 0.26 on the totals). Z thread closed |
@@ -2259,3 +2260,41 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* none: three lines of business, one holdout ranking each. A target worth stating in general: a common year effect that is a
   *trend* (autocorrelated) cannot be learned by a shock form with independent years; what a credibility estimator can use of it is the
   trend, not ρ. Not added to PLAN.md Pending.
+- S128. *[numerical]* **Is the year effect an AR(1)? CAS Schedule P workers' compensation, held out** (owner 2026-12-06).
+    Section 4 of `runs/cas-schedulep.js` (S126/S127 output unchanged above it; `.out.txt` of all three lines regenerated, the first 112 lines
+    identical). **Literature first** (literature §10c, §10d, §10av): a *common* AR(1) factor across risks in a credibility blend was not found
+    (Rao-Yu 1994 and Pinquet have AR(1) per area or risk, areas independent; Ledolter-Klugman-Lee name the common trend as future work; Zehnwirth
+    1985 gives the Kalman form), so the pieces are Goldberger's BLUP and a dynamic-factor covariance. **Model.** cov(eₛ, eₜ) = c φ^|s−t| for the common
+    shock; for companies i ≠ j and *any* two years s (of i), t (of j) the exact centered product is
+    E rᵢₛ rⱼₜ = C(s,t) − Σᵥ C(s,v) aⱼᵥ − Σᵤ aᵢᵤ C(u,t) + Σ aᵢᵤ aⱼᵥ C(u,v), linear in C, so each product carries nine numbers (one per lag) and
+    (A, B, Q) suffice: c(φ) by weighted LS, profile over φ ∈ [-0.4, 0.98], weights 1/(VᵢₛVⱼₜ) as before, SE by bootstrap over companies (B = 100).
+    A constant shock is annihilated by the centering, so the lag profile is a variogram γ(ℓ) = c(1 − φˡ). **Fit, AY 1988-96.** Independent years
+    (φ = 0): c = 11.3e-3 ± 2.3e-3, weighted R² 1.7% (0.9% in the profile at φ = 0); AR(1): φ̂ = 0.98 ± 0.01 *at the grid edge*, ĉ = 268e-3 ± 70e-3
+    (not identified apart from c(1 − φ) = 5.4e-3 ± 1.0e-3: a random walk, R² 6.1%; fixed φ = 0.9 gives 5.9%, 0.5 gives 3.7%); free variogram R² 6.5%.
+    γ̂(ℓ) in 1e-3, ℓ = 1..8: -0.4 / 2.9 / 9.2 / 16.6 / 23.6 / 29.0 / 32.1 / 31.8 (SE 0.2 to 8.7), against 11.3 flat for independent years: a rising
+    variogram (a trend), with a lag-1 value of zero that independent shocks cannot give. **Held out** (fit 1988..k-1, predict AY k, k = 5..9, Δ in %
+    of BS MSE, stacked, premium-weighted, SE optimistic). Predictors: *cell AR* = cell-level BLUP over all companies' cells (levels τ², common AR(1)
+    shock, per-company noise σ̃ⱼ² less the shock's share), target μ + uᵢ + e_k, so it forecasts e_k from the past shocks; *cell φ=0* the same with
+    independent years; *AR blend* the mean blend with the AR covariance (no forecast); *BS+η* naive: BS plus η, the premium-weighted mean residual of
+    the last training year. All companies: corrBS -4.5 ± 0.9, shock+sig -1.5 ± 0.7, AR blend -2.7 ± 0.7, cell φ=0 +4.2 ± 1.4, **cell AR -36.3 ± 6.5**,
+    cell AR at φ = 0.9 -34.7 ± 6.4, **BS+η -41.4 ± 6.7**, corrBS+η -41.6 ± 7.1. Large third: cell AR -41.8 ± 8.3, BS+η -48.5 ± 8.6 (cell AR worse
+    than BS+η by 13.1 ± 3.1 against corrBS); small half: cell AR -4.8 ± 3.5, BS+η -3.0 ± 4.0 (cell AR better by 1.8 ± 0.8); small third -8.6 ± 11.3
+    against -4.0 ± 12.8. By year: all-company Δ for cell AR / BS+η is -30.5 / -44.6 (AY 1993), -80.7 / -85.4 (1994), -57.9 / -62.8 (1995), -24.4 /
+    -27.2 (1996), **+9.2 / +12.4 (1997)**: the gain is the 1991-93 fall in loss ratios continuing, and it is gone in the one year the trend flattens
+    (0.547 to 0.577). Other liability: ĉ = 3.7e-3 ± 3.9e-3, φ̂ 0.32 ± 0.29, R² 0.02%; all AR variants equal corrBS within 1 SE (cell AR -6.4 vs corrBS
+    -6.8 in the small half); commercial auto: ĉ = 0, all AR variants equal corrBS (BS+η does no harm there either but gains nothing, +0.4 ± 0.6
+    small half). **Reading.** (1) The common year effect in workers' comp *is* autocorrelated, and the AR(1) form is the right shape for it:
+    variogram rising, 4.4 points of weighted R² over independent years, so S127's "independent years" caveat is confirmed as the reason the shock
+    form did not pay. (2) The held-out gain is large (cell AR -36%, 80% in AY 1994) but it is a *trend carry-forward*: a one-line recipe, BS plus last
+    year's portfolio residual, does as well or better (-41%), so the AR(1) machinery (φ, c, K over cells) adds nothing to the large and middle
+    thirds and only about 2 points in the small half. φ is not identified apart from c(1 − φ), so the fitted model is a random walk with the
+    common shock carried at weight ≈ 1. (3) What it needs is the *last year's lag-10 loss ratios* (η is the mean residual of AY k-1 at development
+    lag 10): in real time AY k-1 is immature, so this is the same cross-section design caveat as S126/S127, and now it decides the result: the
+    forecast uses exactly the cells that are not yet available. (4) Where the common effect is a trend the gain is not a credibility gain
+    (per-company levels): the cell φ=0 predictor, which removes year effects without forecasting, loses to BS (+4.2 ± 1.4); the AR part and
+    the level part are separate. **Caveats.** One line of business with a trend that fits 1993-96 well; AY 1997 is the single out-of-trend
+    year; φ at the grid edge; the same company recurs across folds (SE optimistic); BS+η is a stylized benchmark, not a recommendation (no
+    shrinkage of η, no check that it survives a regime change); the cell BLUP has τ², c, φ plugged in, no uncertainty of them.
+  *General:* a common year effect that is a trend is not learned by independent-years K (S127, confirmed here by the variogram), and the gain from
+  forecasting it is carried by the *most recent common shock*, not by the covariance form; the Lean target stays the Goldberger form with
+  Cov(x, e_k) = c φ^(k-s) (Step 3 of `notes/card-data.md`), where a negative per-period weight is the expected finding. Not added to PLAN.md Pending.
