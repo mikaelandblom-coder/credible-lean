@@ -29,6 +29,13 @@
   const RATE = [[0.50, 0.20, 0.10], [0.30, 0.25, 0.25], [0.60, 0.15, 0.05]];
   const THETA = [[1.5, 2.5, 4], [6, 10, 18], [2.5, 4, 8]];
 
+  /** Reported claims per unit of volume (ultimate), per cover and layer; the mean claim is SEV = RATE / FREQ. */
+  const FREQ = [[0.25, 0.04, 0.005], [0.12, 0.03, 0.004], [0.30, 0.03, 0.003]];
+  const SEV = RATE.map((row, c) => row.map((r, l) => r / FREQ[c][l]));
+  /** The count pattern's time scale is COUNT_SPEED · θ: claims are reported before they are settled (count pattern faster). */
+  const COUNT_SPEED = 0.4;
+  const THETA_N = THETA.map((row) => row.map((t) => COUNT_SPEED * t));
+
   const DEFAULTS = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, seed: 1 };
 
   function makeWorld(over) {
@@ -41,13 +48,39 @@
   /** Expected cumulative incurred of accident month s after a+1 months, cover c, layer l (before the level shock). */
   const expected = (world, s, a, c, l) => world.w[s] * RATE[c][l] * (1 - Math.exp(-(a + 1) / THETA[c][l]));
 
+  /** Expected cumulative reported claims of accident month s after a+1 months, cover c, layer l (before the level shock). */
+  const expectedN = (world, s, a, c, l) => world.w[s] * FREQ[c][l] * (1 - Math.exp(-(a + 1) / THETA_N[c][l]));
+
+  /** A private stream for the counts (mulberry32) with an exact Poisson sampler (Knuth, in pieces of mean ≤ 20). */
+  function countStream(seed) {
+    let a = seed >>> 0;
+    const u = () => {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    u.poisson = (m) => {
+      let n = 0;
+      while (m > 0) {
+        const piece = Math.min(m, 20), L = Math.exp(-piece);
+        let k = 0, prod = u();
+        while (prod > L) { k++; prod *= u(); }
+        n += k; m -= piece;
+      }
+      return n;
+    };
+    return u;
+  }
+
   /**
    * One data set: for every accident month, cover and layer, the cumulative incurred at each development month seen so far.
    * The level shock (lognormal, one per accident month and cover, shared by its layers) moves the whole pattern;
    * the noise of an increment has variance noise² · rate · volume · (increment of F).
    */
-  function draw(world, rng) {
-    const { S, params } = world, cells = [];
+  function draw(world, rng, opts) {
+    const withN = !(opts && opts.counts === false), { S, params } = world, cells = [];
     for (let s = 0; s < S; s++) {
       for (let c = 0; c < COVERS.length; c++) {
         const lvl = Math.exp(params.levelSd * rng.normal() - params.levelSd * params.levelSd / 2);
@@ -57,9 +90,19 @@
             const F = 1 - Math.exp(-(a + 1) / THETA[c][l]), dF = F - prev;
             x += world.w[s] * RATE[c][l] * lvl * dF + params.noise * Math.sqrt(RATE[c][l] * world.w[s] * dF) * rng.normal();
             prev = F;
-            cells.push({ s, a, t: s + a, c, l, w: world.w[s], x, mu: expected(world, s, a, c, l) });
+            cells.push({ s, a, t: s + a, c, l, w: world.w[s], x, mu: expected(world, s, a, c, l), lvl });
           }
         }
+      }
+    }
+    if (withN) {
+      const ns = countStream(Math.floor(rng() * 4294967296));
+      let n = 0, prevG = 0;
+      for (const q of cells) {
+        if (q.a === 0) { n = 0; prevG = 0; }
+        const G = 1 - Math.exp(-(q.a + 1) / THETA_N[q.c][q.l]);
+        n += ns.poisson(q.w * FREQ[q.c][q.l] * q.lvl * (G - prevG));
+        prevG = G; q.n = n; q.nmu = expectedN(world, q.s, q.a, q.c, q.l);
       }
     }
     return { S, w: world.w, cells };
@@ -78,17 +121,23 @@
       : gran === 'cover' ? COVERS.slice()
         : COVERS.flatMap((c) => LAYERS.map((l) => `${c} · ${l}`));
     const slices = names.map((name) => ({ name, tri: Array.from({ length: data.S }, (_, s) => new Array(seen(data.S, s)).fill(0)) }));
-    for (const cell of data.cells) slices[key(cell.c, cell.l)].tri[cell.s][cell.a] += cell.x;
+    const withN = data.cells.length > 0 && data.cells[0].n !== undefined;
+    if (withN) for (const sl of slices) sl.ntri = Array.from({ length: data.S }, (_, s) => new Array(seen(data.S, s)).fill(0));
+    for (const cell of data.cells) { const sl = slices[key(cell.c, cell.l)]; sl.tri[cell.s][cell.a] += cell.x; if (withN) sl.ntri[cell.s][cell.a] += cell.n; }
     if (perVolume) for (const sl of slices) sl.tri.forEach((row, s) => { for (let a = 0; a < row.length; a++) row[a] /= data.w[s]; });
     // Pad to a square with null so a table can index every (s, a).
-    for (const sl of slices) sl.tri = sl.tri.map((row) => row.concat(new Array(data.S - row.length).fill(null)));
+    for (const sl of slices) {
+      sl.tri = sl.tri.map((row) => row.concat(new Array(data.S - row.length).fill(null)));
+      if (sl.ntri) sl.ntri = sl.ntri.map((row) => row.concat(new Array(data.S - row.length).fill(null)));
+    }
     return slices;
   }
 
-  /** Long CSV of what the fit would see: accident month, development month, calendar month, cover, layer, volume, cumulative incurred. */
+  /** Long CSV of what the fit would see: accident month, development month, calendar month, cover, layer, volume, cumulative incurred, reported claims. */
   function toCSV(data) {
-    const rows = ['accident_month,dev_month,calendar_month,cover,layer,volume,cumulative_incurred'];
-    for (const q of data.cells) rows.push([q.s + 1, q.a + 1, q.t + 1, COVERS[q.c], LAYERS[q.l], q.w.toFixed(3), q.x.toFixed(4)].join(','));
+    const withN = data.cells.length > 0 && data.cells[0].n !== undefined;
+    const rows = ['accident_month,dev_month,calendar_month,cover,layer,volume,cumulative_incurred' + (withN ? ',cumulative_reported_claims' : '')];
+    for (const q of data.cells) rows.push([q.s + 1, q.a + 1, q.t + 1, COVERS[q.c], LAYERS[q.l], q.w.toFixed(3), q.x.toFixed(4)].concat(withN ? [q.n] : []).join(','));
     return rows.join('\n') + '\n';
   }
 
@@ -244,7 +293,7 @@
   function collect(world, gran, k, rng, n, opts) {
     const out = [];
     for (let d = 0; d < n; d++) {
-      const sl = aggregate(draw(world, rng), gran, false)[k], est = estimate(sl.tri, world.w, opts);
+      const sl = aggregate(draw(world, rng, { counts: false }), gran, false)[k], est = estimate(sl.tri, world.w, opts);
       out.push(est.rows.map((r) => {
         const tr = truth(world, gran, k, r.s), e = (v) => (v - tr) / tr;
         return { s: r.s, tr, bf: e(r.bf), gb: e(r.gb), cl: e(r.cl), zh: e(r.zh), z: r.z, zStatus: r.zStatus, p: r.p };
@@ -273,5 +322,88 @@
     return { draws: records.length, byMonth, all };
   }
 
-  return { COVERS, LAYERS, DEFAULTS, PHI, makeWorld, expected, draw, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
+  // ------------------------------------------------------------------------------------------------ frequency × severity
+  /**
+   * Bühlmann–Straub on cells {j, y, v} (cohort j, value y, volume v > 0), J cohorts: pooled mean μ̂, within-cohort variance s² per unit
+   * of volume from the cohorts' own spread, between-cohort variance τ² by the moment estimator (truncated at 0, so z = 0 and every
+   * cohort gets μ̂), z_j = τ²/(τ² + s²/V_j), level_j = μ̂ + z_j (Ȳ_j − μ̂). A cohort without volume gets μ̂.
+   */
+  function bsFit(J, cells) {
+    const V = new Array(J).fill(0), Sy = new Array(J).fill(0), cnt = new Array(J).fill(0);
+    for (const c of cells) { V[c.j] += c.v; Sy[c.j] += c.v * c.y; cnt[c.j]++; }
+    const Vt = V.reduce((a, b) => a + b, 0), mu = Vt > 0 ? Sy.reduce((a, b) => a + b, 0) / Vt : 0;
+    const Yj = V.map((v, j) => (v > 0 ? Sy[j] / v : mu));
+    let ss = 0, df = 0, K = 0, between = 0, sumV2 = 0;
+    for (const c of cells) ss += c.v * (c.y - Yj[c.j]) ** 2;
+    for (let j = 0; j < J; j++) if (V[j] > 0) { df += cnt[j] - 1; K++; between += V[j] * (Yj[j] - mu) ** 2; sumV2 += V[j] * V[j]; }
+    const s2 = df > 0 ? ss / df : 0, denom = Vt - sumV2 / (Vt || 1);
+    const tau2 = K > 1 && denom > 0 ? Math.max((between - (K - 1) * s2) / denom, 0) : 0;
+    const z = V.map((v) => (tau2 > 0 && v > 0 ? tau2 / (tau2 + s2 / v) : 0));
+    return { mu, tau2, s2, z, level: Yj.map((y, j) => mu + z[j] * (y - mu)) };
+  }
+
+  /**
+   * The ultimate of every accident month s = 1 … S−1 of one slice (tri, ntri: cumulative incurred and cumulative reported claims,
+   * volumes w), two ways, both of the form  x + (1 − p)·w·ρ̂_s  with p the fitted incurred pattern (fitPattern) and ρ̂_s a credibility rate
+   * per unit of volume at the final development month, from the increments of accident month j at development month a, scaled by the
+   * pattern's share p_a of that month (so each increment estimates the month's ultimate level):
+   *   direct   — one BS on the incurred rate ΔX/(w p_a), volumes w·p_a: ρ̂ = the credibility rate;
+   *   product  — φ̂ψ̂: one BS on the claim rate ΔN/(w q_a) (q_a = the claim-count pattern's share, volumes w·q_a), one BS on the mean claim
+   *              (ΔX/p_a)/(ΔN/q_a) with the scaled claim counts ΔN/q_a as volumes (cells without new claims carry no weight).
+   * z → 0 gives the Bornhuetter–Ferguson with the Cape-Cod rate (bf). Returns { rows, direct, freq, sev } (the three BS fits).
+   */
+  function fitProduct(sl, w) {
+    const S = sl.tri.length, P = fitPattern(sl.tri).P, Q = fitPattern(sl.ntri).P;
+    const inc = (t, s, a) => t[s][a] - (a ? t[s][a - 1] : 0), share = (R, a) => R[a] - (a ? R[a - 1] : 0);
+    const cD = [], cF = [], cY = [];
+    for (let s = 0; s < S; s++) for (let a = 0; a <= S - 1 - s; a++) {
+      const p = share(P, a), q = share(Q, a), dX = inc(sl.tri, s, a), dN = inc(sl.ntri, s, a);
+      if (p > 0) cD.push({ j: s, y: dX / (w[s] * p), v: w[s] * p });
+      if (q > 0) cF.push({ j: s, y: dN / (w[s] * q), v: w[s] * q });
+      if (p > 0 && q > 0 && dN > 0) cY.push({ j: s, y: (dX / p) / (dN / q), v: dN / q });
+    }
+    const direct = bsFit(S, cD), freq = bsFit(S, cF), sev = bsFit(S, cY), rows = [];
+    let num = 0, den = 0; for (let s = 0; s < S; s++) { num += sl.tri[s][S - 1 - s]; den += w[s] * P[S - 1 - s]; }
+    for (let s = 1; s < S; s++) {
+      const x = sl.tri[s][S - 1 - s], p = P[S - 1 - s], rest = (1 - p) * w[s];
+      rows.push({ s, x, p, bf: x + rest * (num / den), direct: x + rest * direct.level[s], product: x + rest * freq.level[s] * sev.level[s],
+        zD: direct.z[s], zF: freq.z[s], zY: sev.z[s], phi: freq.level[s], psi: sev.level[s] });
+    }
+    return { rows, direct, freq, sev };
+  }
+
+  /** Relative errors (estimate − true)/true of bf, direct and product over `n` fresh draws (with claim counts) of the world, slice k of gran. */
+  function collectProduct(world, gran, k, rng, n) {
+    const out = [];
+    for (let d = 0; d < n; d++) {
+      const sl = aggregate(draw(world, rng), gran, false)[k], fit = fitProduct(sl, world.w);
+      out.push(fit.rows.map((r) => {
+        const tr = truth(world, gran, k, r.s), e = (v) => (v - tr) / tr;
+        return { s: r.s, bf: e(r.bf), direct: e(r.direct), product: e(r.product), zD: r.zD, zF: r.zF, zY: r.zY };
+      }));
+    }
+    return out;
+  }
+  /**
+   * Root-mean-square and mean relative error of bf, direct and product, over all accident months and draws (`all`) and per month;
+   * `ratio` = rms(product)/rms(direct) (below 1: the product wins), `wins` = share of (draw, month) with the smaller absolute error
+   * for the product, and the mean z of each BS.
+   */
+  function summarizeProduct(records) {
+    const M = ['bf', 'direct', 'product'], months = records[0].length;
+    const rmsOf = (v) => Math.sqrt(v.reduce((a, b) => a + b * b, 0) / v.length), mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+    const all = {}, flat = records.flat();
+    for (const m of M) { const v = flat.map((x) => x[m]); all[m] = { rms: rmsOf(v), bias: mean(v) }; }
+    const byMonth = Array.from({ length: months }, (_, i) => {
+      const col = records.map((r) => r[i]), row = { s: col[0].s };
+      for (const m of M) { const v = col.map((x) => x[m]); row[m] = { rms: rmsOf(v), bias: mean(v) }; }
+      row.ratio = row.product.rms / row.direct.rms;
+      return row;
+    });
+    return { draws: records.length, all, byMonth, ratio: all.product.rms / all.direct.rms,
+      wins: flat.filter((x) => Math.abs(x.product) < Math.abs(x.direct)).length / flat.length,
+      z: { direct: mean(flat.map((x) => x.zD)), freq: mean(flat.map((x) => x.zF)), sev: mean(flat.map((x) => x.zY)) } };
+  }
+
+  return { COVERS, LAYERS, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
 });

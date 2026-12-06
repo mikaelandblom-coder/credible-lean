@@ -564,7 +564,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   <!-- ===================== Development ===================== -->
   <div class="world" data-world="development" hidden>
-  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate.</p>
+  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer; each cell also carries the number of reported claims. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate.</p>
 
   <section class="card" aria-labelledby="h-development">
     <h2 id="h-development">World <span class="sub">the truth</span></h2>
@@ -576,7 +576,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   <section class="card" aria-labelledby="h-dv-draw">
     <div class="flexhead"><h2 id="h-dv-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
-      <span class="btnrow"><label class="seed" for="dv-seed">Seed <input type="number" id="dv-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="dv-draw" class="primary">New draw</button><button type="button" id="dv-csv" title="Every cell seen today: accident, development and calendar month, cover, layer, volume, cumulative incurred">CSV</button></span></div>
+      <span class="btnrow"><label class="seed" for="dv-seed">Seed <input type="number" id="dv-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="dv-draw" class="primary">New draw</button><button type="button" id="dv-csv" title="Every cell seen today: accident, development and calendar month, cover, layer, volume, cumulative incurred, cumulative reported claims">CSV</button></span></div>
     <div class="grid2" style="margin-top:8px">
       <div><label for="dv-gran">Granularity</label><select id="dv-gran">
         <option value="total">Total</option>
@@ -608,6 +608,15 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <svg class="chart" id="dv-many-chart" role="img" aria-label="Error of each ultimate estimate, best method = 100"></svg>
     <div class="tablewrap" id="dv-many"></div>
     <details class="more"><summary>By accident month (error and spread of Ẑ)</summary><div class="tablewrap" id="dv-many-month"></div></details>
+  </section>
+  <section class="card" aria-labelledby="h-dv-fs">
+    <h2 id="h-dv-fs">Frequency × severity <span class="sub">the ultimate of the slice picked above, two ways</span></h2>
+    <p class="sub" style="margin:0 0 8px">Every cell also has a reported-claim count, which develops faster than the incurred; severity is incurred ÷ count. Both fits see the triangles only and have the form today’s incurred + the part still to come × a credibility rate. <b>Direct</b>: one z on the incurred rate. <b>Product</b>: one z on the claim rate times one z on the mean claim, the volumes of the mean claim being the claim counts (the product of <a href="#h-l-prod">Frequency × severity</a> under Layers). BF (z = 0, the Cape-Cod rate) is the reference both fall back to.</p>
+    <p class="sub" style="margin:0 0 8px">Finding 72 proves that the product never loses to the single z for Poisson counts with a gamma frequency level, and heavy mixes of frequencies can reverse it by a few percent. That is a theorem in its own setting (known collective, counts and severity generated together). Here the world is different: a lognormal level, moments fitted from a development triangle, and incurred increments that are not generated from the counts. So what follows is a ranking in this world, not an instance of the theorem.</p>
+    <svg class="chart" id="dv-fs-chart" role="img" aria-label="Error of the direct and the product ultimate, best method = 100"></svg>
+    <p class="sub" style="margin:4px 0 0" id="dv-fs-sub"></p>
+    <div class="tablewrap" id="dv-fs"></div>
+    <details class="more"><summary>By accident month</summary><div class="tablewrap" id="dv-fs-month"></div></details>
   </section>
   </div>
 
@@ -2269,7 +2278,30 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       s.byMonth.map((r) => `<tr><td>${r.s + 1}</td><td>${r.p.toFixed(2)}</td><td>${pc(r.bf.rms)}</td><td>${pc(r.gb.rms)}</td><td>${pc(r.cl.rms)}</td>${dvf.fitZ ? `<td>${pc(r.zh.rms)}</td><td>${Number.isFinite(r.z.med) ? r.z.med.toFixed(2) + ' (' + r.z.q10.toFixed(2) + ' – ' + r.z.q90.toFixed(2) + ')' : 'n/a'}</td><td>${pc(r.z.gt1, 0)}</td><td>${pc(r.z.lt0, 0)}</td><td>${pc(r.z.undef, 0)}</td>` : ''}</tr>`).join('') +
       '</tbody></table><p class="sub" style="margin:4px 0 0">Typical error = root-mean-square relative error in that month, over the draws.</p>';
   }
-  const dvRefit = () => { dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); };
+  // Frequency × severity on the same slice: direct z on the incurred rate against the product (app/development.js: fitProduct, collectProduct).
+  const DV_FS = { bf: 'BF (z = 0)', direct: 'Direct: one z on the incurred rate', product: 'Product: z on claim rate × z on mean claim' };
+  let dvFsJob = 0;
+  function dvFS() {
+    const my = ++dvFsJob, acc = [], world = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), rng = E.rng(9100), gran = dvs.gran, k = dvs.slice;
+    const step = () => {
+      if (my !== dvFsJob) return;
+      acc.push(...DV.collectProduct(world, gran, k, rng, 25));
+      if (acc.length < DVN) { $('dv-fs-sub').textContent = `Computing… ${acc.length} of ${DVN} draws`; setTimeout(step, 0); return; }
+      dvFSShow(DV.summarizeProduct(acc));
+    };
+    setTimeout(step, 0);
+  }
+  function dvFSShow(s) {
+    const ms = ['bf', 'direct', 'product'], best = Math.min(...ms.map((m) => s.all[m].rms)), pc = (v, d = 1) => (100 * v).toFixed(d) + '%';
+    $('dv-fs-sub').innerHTML = `${s.draws} draws (each with claim counts), slice <b>${DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran)[dvs.slice].name}</b>. Relative error of the ultimate against the true one, root-mean-square over the accident months still developing; the best method = 100. Product ÷ direct = <b>${s.ratio.toFixed(3)}</b> (below 1: the product wins); it has the smaller error in ${pc(s.wins, 0)} of the (draw, month) pairs. Mean z: incurred rate ${s.z.direct.toFixed(2)}, claim rate ${s.z.freq.toFixed(2)}, mean claim ${s.z.sev.toFixed(2)}.`;
+    floorBars($('dv-fs-chart'), ms.map((m) => ({ label: DV_FS[m], v: 100 * s.all[m].rms / best, kind: m === 'product' ? 'fit' : m === 'direct' ? 'other' : 'ref' })));
+    $('dv-fs').innerHTML = '<table><thead><tr><th>Method</th><th>Typical error</th><th>Bias</th></tr></thead><tbody>' +
+      ms.map((m) => `<tr><td>${DV_FS[m]}</td><td>${pc(s.all[m].rms)}</td><td>${(100 * s.all[m].bias).toFixed(2)}%</td></tr>`).join('') + '</tbody></table>';
+    $('dv-fs-month').innerHTML = '<table><thead><tr><th>Acc. month</th><th>BF</th><th>Direct</th><th>Product</th><th>Product ÷ direct</th></tr></thead><tbody>' +
+      s.byMonth.map((r) => `<tr><td>${r.s + 1}</td><td>${pc(r.bf.rms)}</td><td>${pc(r.direct.rms)}</td><td>${pc(r.product.rms)}</td><td>${r.ratio.toFixed(2)}</td></tr>`).join('') + '</tbody></table>';
+  }
+  let dvFsPending = null;
+  const dvRefit = () => { dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 300); };
   $('dv-fitz').addEventListener('change', () => { dvf.fitZ = $('dv-fitz').checked; $('dv-clip').disabled = !dvf.fitZ; dvRefit(); });
   $('dv-clip').addEventListener('change', () => { dvf.clip = $('dv-clip').checked; dvRefit(); });
   $('dv-gran').addEventListener('change', () => { dvs.gran = $('dv-gran').value; dvs.slice = 0; dvFillSlice(); dvRender(); dvRefit(); });

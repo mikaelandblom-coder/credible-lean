@@ -148,3 +148,98 @@ test('Many draws: the summary is reproducible, shares add up, and the errors are
   const last = a.byMonth[10];
   assert.ok(last.cl.rms > last.gb.rms && last.gb.rms > last.bf.rms * 0.99, `${last.cl.rms} ${last.gb.rms} ${last.bf.rms}`);
 });
+
+// ---------------------------------------------------------------- claim counts and the frequency × severity fit (third slice)
+test('Counts do not touch the incurred: the same seed gives the same incurred with or without them (and as before counts existed)', () => {
+  const w = D.makeWorld({ S: 6 }), a = D.draw(w, E.rng(1)), b = D.draw(w, E.rng(1), { counts: false });
+  assert.deepEqual(a.cells.map((q) => q.x), b.cells.map((q) => q.x));
+  assert.ok(b.cells.every((q) => q.n === undefined));
+  close(a.cells[0].x, 24.704612012236534, 1e-12, 'first cell of seed 1, S = 6, as drawn before counts');
+  close(a.cells[1].x, 37.90496699125939, 1e-12, 'second cell');
+});
+
+test('Counts: whole numbers, cumulative (never fall), reproducible, and the aggregate slices add up', () => {
+  const w = D.makeWorld({ S: 8 }), data = D.draw(w, E.rng(3)), again = D.draw(w, E.rng(3));
+  assert.deepEqual(data.cells.map((q) => q.n), again.cells.map((q) => q.n));
+  const prev = {};
+  for (const q of data.cells) {
+    assert.ok(Number.isInteger(q.n) && q.n >= 0);
+    const key = `${q.s},${q.c},${q.l}`;
+    if (q.a > 0) assert.ok(q.n >= prev[key], 'cumulative');
+    prev[key] = q.n;
+  }
+  const tot = D.aggregate(data, 'total')[0], cov = D.aggregate(data, 'cover'), cl = D.aggregate(data, 'coverLayer');
+  for (let s = 0; s < 8; s++) for (let a = 0; a < 8; a++) {
+    if (a > 7 - s) { assert.equal(tot.ntri[s][a], null); continue; }
+    assert.equal(sum(cov.map((x) => x.ntri[s][a])), tot.ntri[s][a]);
+    assert.equal(sum(cl.map((x) => x.ntri[s][a])), tot.ntri[s][a]);
+  }
+});
+
+test('The count pattern is faster than the incurred pattern in every cover and layer; mean claim = incurred rate ÷ claim rate', () => {
+  const w = D.makeWorld({ S: 12 });
+  for (let c = 0; c < 3; c++) for (let l = 0; l < 3; l++) {
+    for (const a of [0, 3, 6]) {
+      const fx = D.expected(w, 4, a, c, l) / D.expected(w, 4, 11, c, l), fn = D.expectedN(w, 4, a, c, l) / D.expectedN(w, 4, 11, c, l);
+      assert.ok(fn > fx, `count share ${fn} > incurred share ${fx} at a = ${a}, (${c}, ${l})`);
+    }
+    close(D.FREQ[c][l] * D.SEV[c][l], [[0.50, 0.20, 0.10], [0.30, 0.25, 0.25], [0.60, 0.15, 0.05]][c][l], 1e-12, 'rate = freq × sev');
+  }
+});
+
+test('The average count matches the expected count (the level shock has mean one, counts are Poisson given it)', () => {
+  const w = D.makeWorld({ S: 5, levelSd: 0.3 }), r = E.rng(11), n = 3000;
+  let x = 0, mu = 0, v = 0;
+  for (let k = 0; k < n; k++) { const q = D.draw(w, r).cells.find((c) => c.s === 0 && c.a === 4 && c.c === 0 && c.l === 0); x += q.n / n; v += q.n * q.n / n; mu = q.nmu; }
+  close(x, mu, 0.02, 'mean count');
+  assert.ok(v - x * x > mu, 'overdispersed: the shared level adds variance to the Poisson');
+});
+
+test('CSV: one more column, the cumulative reported claims', () => {
+  const data = D.draw(D.makeWorld({ S: 4 }), E.rng(2)), rows = D.toCSV(data).trim().split('\n');
+  assert.equal(rows[0].split(',').length, 8); assert.ok(rows[0].endsWith(',cumulative_reported_claims'));
+  assert.equal(rows.length, data.cells.length + 1);
+  assert.ok(rows.slice(1).every((r, i) => Number(r.split(',')[7]) === data.cells[i].n));
+  assert.equal(D.toCSV(D.draw(D.makeWorld({ S: 4 }), E.rng(2), { counts: false })).split('\n')[0].split(',').length, 7);
+});
+
+test('Bühlmann–Straub on cells: no spread between cohorts gives z = 0 and the pooled mean; no noise within gives z = 1', () => {
+  const same = D.bsFit(3, [0, 1, 2].flatMap((j) => [1, 2, 3].map((t) => ({ j, y: [1, 3, 2][t - 1] + 0 * j, v: 5 }))));
+  assert.deepEqual(same.z, [0, 0, 0]); close(same.level[0], 2, 1e-12, 'pooled');
+  const exact = D.bsFit(3, [0, 1, 2].flatMap((j) => [1, 2].map(() => ({ j, y: 10 * j, v: 4 }))));
+  for (const z of exact.z) close(z, 1, 1e-12, 'z = 1'); close(exact.level[2], 20, 1e-12, 'own level');
+  const none = D.bsFit(2, [{ j: 0, y: 3, v: 2 }]);
+  assert.equal(none.level[1], none.mu, 'a cohort without volume gets the pooled mean');
+});
+
+test('fitProduct: ultimate = today + (1 − p)·w·rate; BF for z = 0; both fits agree and recover the truth without any noise or level shock', () => {
+  // No incurred noise, no level shock: only the Poisson counts are random, so the direct fit is exact and the product is close.
+  const w = D.makeWorld({ S: 14, noise: 0, levelSd: 0, volume: 4000 }), sl = D.aggregate(D.draw(w, E.rng(6)), 'total')[0];
+  const fit = D.fitProduct(sl, w.w);
+  assert.equal(fit.rows.length, 13);
+  for (const r of fit.rows) {
+    const tr = D.truth(w, 'total', 0, r.s);
+    assert.ok(Math.abs(r.direct / tr - 1) < 0.02, `direct ${r.direct} vs ${tr}`);
+    assert.ok(Math.abs(r.product / tr - 1) < 0.1, `product ${r.product} vs ${tr}`);
+    assert.ok(r.zD >= 0 && r.zD <= 1 && r.zF >= 0 && r.zF <= 1 && r.zY >= 0 && r.zY <= 1);
+  }
+  const est = D.estimate(sl.tri, w.w, { fitZ: false });
+  fit.rows.forEach((r, i) => { close(r.bf, est.rows[i].bf, 1e-9, 'bf = estimate().bf'); close(r.x, est.rows[i].x, 1e-12, 'today'); });
+});
+
+test('Many draws of the product fit: reproducible, finite, and a ratio that is the quotient of the two rms errors', () => {
+  const w = D.makeWorld({ S: 12 }), run = () => D.summarizeProduct(D.collectProduct(w, 'cover', 0, E.rng(5), 40));
+  const a = run(), b = run();
+  assert.deepEqual(a, b);
+  assert.equal(a.draws, 40); assert.equal(a.byMonth.length, 11);
+  close(a.ratio, a.all.product.rms / a.all.direct.rms, 1e-12, 'ratio');
+  for (const m of ['bf', 'direct', 'product']) assert.ok(Number.isFinite(a.all[m].rms) && a.all[m].rms > 0 && a.all[m].rms < 1, m);
+  assert.ok(a.wins > 0 && a.wins < 1);
+  assert.ok(a.z.direct >= 0 && a.z.direct <= 1 && a.z.freq >= 0 && a.z.freq <= 1 && a.z.sev >= 0 && a.z.sev <= 1);
+});
+
+test('The ordinary many-draws study (collect) is untouched by counts: it draws no counts and keeps its random stream', () => {
+  const w = D.makeWorld({ S: 8 }), r1 = E.rng(21), r2 = E.rng(21);
+  const a = D.collect(w, 'total', 0, r1, 3), b = D.collect(w, 'total', 0, r2, 3);
+  assert.deepEqual(a, b);
+});
