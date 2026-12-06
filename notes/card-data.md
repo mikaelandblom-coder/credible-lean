@@ -206,6 +206,16 @@ To prove:
   amplitudes still need old accident months (same limit as S130). **Gaps:** Lean has only the BLUP given `K` (`Factor.blupL_optimal`), no joint
   estimator or its bias; chain ladder is a ratio (nonlinear in `f`), the BLUP is linear: compare on a triangle; no monthly data in the repo.
   Related: Mack 1993, Gisler & Wüthrich 2008, Happ, Maier & Merz 2014 (`studies/literature.md`).
+- **Bornhuetter-Ferguson (BF) and the unearned part** (2026-12-06, owner question; the repo had no BF at all). In the cell model above the
+  predictor of an unseen cell is `m_a·(prior) + Cov(unseen, seen)·K⁻¹·(seen − mean)`. **BF** is the case with the second term switched off
+  (unseen increment uncorrelated with the seen ones: prior loss ratio × premium × share still to come); **chain ladder** is the case where the
+  shock multiplies the whole ultimate (`λ_a ∝ m_a`, seen cells scale the rest); the **BLUP** weights between them by the fitted `λ, τ², σ²`
+  (the BF-vs-CL credibility of Benktander / Neuhaus / Mack 2000 / Gisler 2006, to be checked and logged in `studies/literature.md`). The BF
+  prior is not hand-set here: it is the company's Bühlmann-Straub estimate from mature years (S128's baseline). **Unearned part of the current
+  year:** premium not yet earned is future exposure `w` of the same accident period, i.e. more unseen cells of the target (prior rate × `w`
+  plus the same shock term if the shock is a calendar-year effect, as in the Goldberger form `Cov(x, e_k) = c φ^(k−s)`); no new theory, only
+  the target as a sum of seen, unseen-earned and unearned cells. Gap: BF/CL/BLUP head-to-head on a triangle; the unearned part needs
+  premium by month, which the CAS file lacks.
 
 Cell-level data `xⱼₜ` are rates `Nⱼₜ/wⱼₜ` (or `Sⱼₜ/wⱼₜ`).
 
