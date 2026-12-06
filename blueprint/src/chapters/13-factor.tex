@@ -285,15 +285,40 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
   \leanok
   \uses{lem:Factor_cellTarget, def:Blup}
   For any design of fixed effects, Theorem~\ref{thm:Blup_optimal} and
-  Theorem~\ref{thm:Blup_mse} hold for $K$, $\ell$, $v$ with loadings per cell. With all past
-  cells at one lag $a$ and the target at lag $b$, the factor part of $\ell$ is $L_b/L_a$ times
-  the one with every loading $L_a$: the predictor rescales the immature residual itself.
+  Theorem~\ref{thm:Blup_mse} hold for $K$, $\ell$, $v$ with loadings per cell.
 \end{corollary}
 \begin{proof}
   \leanok
   \uses{thm:Factor_cellK, thm:Blup_optimal, thm:Blup_mse}
   $K \succ 0$ (Theorem~\ref{thm:Factor_cellK}).
 \end{proof}
+
+\begin{corollary}[The predictor rescales the immature residual]\label{cor:Factor_cellScale}
+  \lean{Credibility.Factor.ellFactorL, Credibility.Factor.ellLevel,
+        Credibility.Factor.ellL_eq_factor_add_level, Credibility.Factor.ellFactorL_eq_smul,
+        Credibility.Factor.blupL_eq_smul_add}
+  \leanok
+  \uses{lem:Factor_cellTarget, def:Blup}
+  Let every observed cell load with $a$, every target cell with $b'$ ($L_{j_0t} = b'$ where
+  $b_t \ne 0$), and no observed cell lie in the target's months. Then
+  $\ell = (b'/a)\,\ell^{\mathrm{f}}_a + \ell^{\mathrm{lev}}$, with
+  $\ell^{\mathrm{f}}_a = a^2(\Gamma b)_{t}$ the factor part when every cell loads with $a$ and
+  $\ell^{\mathrm{lev}}_{(i,t)} = \tau^2\delta_{ij_0}\sum_s b_s$; so for any design $X$,
+  $d^*(\ell, x_0) = (b'/a)\,d^*(\ell^{\mathrm{f}}_a, 0) + d^*(\ell^{\mathrm{lev}}, x_0)$, all
+  with the same $K$. No condition on $X$; for $a = 0$ both factor terms vanish.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Factor_cellTarget, lem:Blup_linear}
+  Lemma~\ref{lem:Factor_cellTarget} gives the split, $\beta = b'b$; then
+  Lemma~\ref{lem:Blup_linear} with $r = b'/a$, $x_1 = 0$.
+\end{proof}
+
+\begin{remark}[S129--S130: the scale is automatic]\label{rem:factor_cellScale}
+  \uses{cor:Factor_cellScale}
+  With the past at lag $a$ and the target at lag $b$, the predictor rescales the immature
+  residual by $L_b/L_a$ itself: no hand-made development factor is needed on top.
+\end{remark}
 
 \begin{corollary}[The predictor]\label{cor:Factor_blup}
   \lean{Credibility.Factor.blup_optimal, Credibility.Factor.predMse_blup,

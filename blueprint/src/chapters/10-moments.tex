@@ -896,6 +896,18 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Lemma~\ref{lem:Blup_pythagoras} with $e = d^*$ (Lemma~\ref{lem:Blup_foc}).
 \end{proof}
 
+\begin{lemma}[The weights are linear in the target]\label{lem:Blup_linear}
+  \lean{Credibility.Core.blup_smul_add}
+  \leanok
+  \uses{def:Blup}
+  For any $K$, $X$: $d^*(r\ell_1 + \ell_2, rx_1 + x_2) = r\,d^*(\ell_1, x_1) + d^*(\ell_2, x_2)$.
+  A target split as $rY_1 + Y_2$ is predicted part by part.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each term of $d^*$ is linear in $(\ell, x_0)$.
+\end{proof}
+
 \begin{corollary}[The first-order condition characterises $d^*$]\label{cor:Blup_eq_of_normal}
   \lean{Credibility.Core.eq_blup_of_normal}
   \leanok

@@ -28,7 +28,9 @@ injective map `c : n → J × T` (cohorts enter and leave: `n = {(j, t) | t ∈ 
   or future, loads with its own `L j t` (e.g. by development lag), the level still per cohort.
   The factor part is `diag(λ)Γ_cells diag(λ) ⪰ 0` for any `λ : n → ℝ` (`factorPartL_posSemidef`),
   `K ≻ 0` (`KL_posDef`), `ℓ`, `v` with the target's own loadings (`ellL_apply_of_future`,
-  `varL_eq`) and the predictor (`blupL_optimal`, `predMseL_blup`). Loadings per cohort are
+  `varL_eq`) and the predictor (`blupL_optimal`, `predMseL_blup`). With the past at one loading
+  `a` and the target at `b'`, the predictor is `b'/a` times the factor-part predictor plus the
+  level-part predictor (`blupL_eq_smul_add`): it rescales the residual itself. Loadings per cohort are
   `L j t = λⱼ`; the results above for them are corollaries.
 * **The predictor** is Step 1's best linear unbiased predictor for this `K`, `ℓ`, `v`
   (`blup_optimal`, `predMse_blup`), with the season design of Step 2 (`blup_season_optimal`).
@@ -702,6 +704,38 @@ theorem varL_eq (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) :
     exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
   · exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
 
+/-- The factor part `Lᵢₜ(Γβ)ₜ`, `β = (L_{j₀t}bₜ)ₜ`, of `ℓ` with loadings per cell. -/
+noncomputable def ellFactorL (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) : n → ℝ :=
+  fun p => L (c p).1 (c p).2 * (M.Γ *ᵥ fun t => L j₀ t * b t) (c p).2
+
+/-- The level part `τ²δ_{ij₀}Σₛbₛ` of `ℓ`. -/
+noncomputable def ellLevel (j₀ : J) (b : T → ℝ) : n → ℝ :=
+  fun p => M.τ2 * (if (c p).1 = j₀ then 1 else 0) * ∑ t, b t
+
+/-- **`ℓ` is its factor part plus its level part** when no observed cell is in the target's
+months (`ellL_apply_of_future`). -/
+theorem ellL_eq_factor_add_level (L : J → T → ℝ) (j₀ : J) {b : T → ℝ}
+    (hb : ∀ p, b (c p).2 = 0) :
+    M.ellL c L j₀ b = M.ellFactorL c L j₀ b + M.ellLevel c j₀ b :=
+  funext fun p => M.ellL_apply_of_future c L j₀ (hb p)
+
+/-- **One loading for the past, one for the target**: if every observed cell loads with `a`
+and every target cell with `b'`, the factor part of `ℓ` is `b'/a` times the one where every
+cell, target included, loads with `a`. (For `a = 0` both sides are `0`.) -/
+theorem ellFactorL_eq_smul (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) {a b' : ℝ}
+    (ha : ∀ p, L (c p).1 (c p).2 = a) (hb' : ∀ t, b t ≠ 0 → L j₀ t = b') :
+    M.ellFactorL c L j₀ b = (b' / a) • M.ellFactorL c (fun _ _ => a) j₀ b := by
+  have hβ : (fun t => L j₀ t * b t) = b' • b := funext fun t => by
+    by_cases h : b t = 0
+    · simp [h]
+    · simp [hb' t h]
+  ext p
+  simp only [ellFactorL, ha, hβ, Pi.smul_apply, smul_eq_mul]
+  rw [show (fun t => a * b t) = a • b from rfl, mulVec_smul, mulVec_smul]
+  by_cases h0 : a = 0
+  · simp [h0]
+  · simp only [Pi.smul_apply, smul_eq_mul]; field_simp
+
 /-- `ℓ = Cov(x, Y)` for the target `Y = Σₜ bₜX_{j₀t}` (`bₜ = 1` on the next 12 months). -/
 noncomputable def ell (j₀ : J) (b : T → ℝ) : n → ℝ :=
   fun p => ∑ t, b t * M.obsCov (c p).1 j₀ (c p).2 t
@@ -755,6 +789,21 @@ theorem predMseL_blup (L : J → T → ℝ) (hc : Function.Injective c) {q : Typ
         + (x₀ - Xᵀ *ᵥ ((M.KL c L)⁻¹ *ᵥ M.ellL c L j₀ b))
           ⬝ᵥ ((Xᵀ * (M.KL c L)⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ ((M.KL c L)⁻¹ *ᵥ M.ellL c L j₀ b))) :=
   Core.predMse_blup (M.KL_posDef hc L) hX _ _ x₀
+
+/-- **The predictor rescales the immature residual by itself** (S129-S130): if every observed
+cell loads with `a`, every target cell with `b'`, and no observed cell is in the target's
+months, the predictor is `b'/a` times the predictor of the factor part with every loading `a`
+(mean `0`) plus the predictor of the level part (mean `x₀`), all with the same `K`. Any design
+`X`: `Core.blup` is linear in `(ℓ, x₀)` (`Core.blup_smul_add`). -/
+theorem blupL_eq_smul_add (L : J → T → ℝ) {q : Type*} [Fintype q] [DecidableEq q]
+    (X : Matrix n q ℝ) (j₀ : J) {b : T → ℝ} (x₀ : q → ℝ) {a b' : ℝ}
+    (ha : ∀ p, L (c p).1 (c p).2 = a) (hb' : ∀ t, b t ≠ 0 → L j₀ t = b')
+    (hb : ∀ p, b (c p).2 = 0) :
+    Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀
+      = (b' / a) • Core.blup (M.KL c L) X (M.ellFactorL c (fun _ _ => a) j₀ b) 0
+        + Core.blup (M.KL c L) X (M.ellLevel c j₀ b) x₀ := by
+  rw [← Core.blup_smul_add, smul_zero, zero_add, M.ellL_eq_factor_add_level c L j₀ hb,
+    M.ellFactorL_eq_smul c L j₀ b ha hb']
 
 /-- **The best linear unbiased predictor** of cohort `j₀`'s next 12 months under the common
 factor model, for any design `X` of fixed effects (`Core.blup_optimal`). -/

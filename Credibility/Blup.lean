@@ -118,6 +118,15 @@ theorem blup_unique {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
   simp only [star_trivial] at this
   linarith
 
+/-- **The weights are linear in the target**: in `(ℓ, x₀)` jointly, for any `K` and `X`. A
+target split as `rY₁ + Y₂` (covariances `rℓ₁ + ℓ₂`, means `rx₁ + x₂`) is predicted by
+`r d*(ℓ₁, x₁) + d*(ℓ₂, x₂)`. -/
+theorem blup_smul_add (K : Matrix n n ℝ) (X : Matrix n q ℝ) (r : ℝ) (ℓ₁ ℓ₂ : n → ℝ)
+    (x₁ x₂ : q → ℝ) :
+    blup K X (r • ℓ₁ + ℓ₂) (r • x₁ + x₂) = r • blup K X ℓ₁ x₁ + blup K X ℓ₂ x₂ := by
+  simp only [blup, mulVec_add, mulVec_smul, mulVec_sub, smul_sub, smul_add]
+  abel
+
 /-- Unbiased weights that satisfy the first-order condition (`Ke - ℓ` in the column space of
 `X`) are the best predictor's weights. -/
 theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
