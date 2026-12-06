@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S125, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S126, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S126 | `runs/cas-schedulep.js` (`cas-schedulep-data.py`) | Practice, CAS Schedule P other liability (131 companies × AY 1988-96, lag-10 loss ratio, volume = net premium, z 0.07–1.00): between-company correlation is small and shows only among the biggest (pair-volume ρ̂ 0 below $3M, 0.05 at 3–30M, 0.25 ± 0.24 above; year-effect test p 0.013 only in the top premium third), shock-shaped not eq. (16)-shaped but not significant (c = 3.0e-3 ± 3.4e-3); held out the shock form ties BS (+0.0 ± 0.8), corrBS gains 7% on the small half (−6.8 ± 1.8) with ρ = 0 the same, the fitted thesis table is independent (θ̂ = 0) |
 | S125 | `runs/eumtpl-span.js` (`pg15-data.py`) | Practice, pg15training (100,021 policies, 2 years, 471 SubGroup2 cohorts of ~90 policies, N = PPD+BI claims, Z claim-free), each year held out in turn: product and α-blend beat BS on the totals by 14–16% (level-matched −15.3 ± 4.1 / −15.5 ± 3.8; both directions agree, −10.7 / −18.8) while the Z column adds nothing (span − blend2 +0.7 ± 1.3 pts; in-sample ceiling +0.2 ± 0.4; Z coefficient −0.28 or +0.60 in sample); the gain is the frequency×severity split (severity credibility 0, frequency 0.76 against 0.26 on the totals). Z thread closed |
 | S124 | `runs/eumtpl-span.js` | Practice, euMTPL (2.37M policy-years, 108 provinces / 862 province×gender×fuel cohorts, 3 years, counts N, claim-free Z, loss L), held out by year: the span pricer's Z column adds nothing out of sample (province, all claim types: span +4.1 ± 4.1% against the totals while the α-blend of product and totals gives −6.4 ± 1.7%); fine cohorts: blend2 −8.3 ± 1.4, span −7.7 ± 1.5; the Z coefficient flips sign across folds; the gain over BS on the totals comes from shrinking the heavy severity (z_Y 0.07–0.61 against frequency z 0.93–0.98), not from Z; with the Poisson-like claim type cd nothing separates (−1.0 ± 0.4 at best). Zeros 92.3% against Poisson 87.5% (overlapping claim types), cd 96.73% against 96.62% |
 | S123 | `runs/lgpif-freqsev.js` | Practice, LGPIF held out: the product (rescaled), BS on the totals, the layer split and S119-style stacked blends (stack weights from an inner leave-one-year-out). Zeros 70.2% against Poisson 62.2% (pooled) but 69.0% at each entity's own rate: entity heterogeneity, not zero-inflation. MSE separates nothing (blend2 −0.00 ± 0.02 vs totals; product +2.2 ± 1.1); the totals/product blend puts weight ≈ 1.00 on the totals (never loses, never gains); the three-way blend gains MAE −3.6 ± 1.4 only with extrapolating weights (totals −0.1 to −1.0, split 1.1–1.9) and under-prices 4% |
@@ -2186,3 +2187,34 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     cohort × year effect; cohort size (~90) is the thin case, 471 cohorts is more than S124's province run. *General:* a ranking on a
     second portfolio, but now two real portfolios (euMTPL, pg15training) with policy-level `Z` agree: the `Z` column adds nothing out of sample. The span-with-`Z`
     thread stops here (PLAN.md Parked); `fremotor2freq9907b` stays untried, as a counts-only check with no severity key.
+
+- S126. *[numerical]* **Is the between-company correlation real? CAS Schedule P, other liability** (owner 2026-12-06).
+    `runs/cas-schedulep.js` (data `data/cas-othliab.csv` from `cas-schedulep-data.py`; output `runs/cas-schedulep.out.txt`).
+    Company = cohort, accident year (AY) 1988-97 = period, response = incurred loss ratio at development lag 10 (net of reinsurance),
+    volume = net earned premium. A cell counts only with premium ≥ $0.1M and loss ≥ 0 (one $10k-premium cell has ratio 241 and doubles
+    the pooled σ²); companies need ≥ 4 valid years in 1988-96 and a valid 1997 cell: 131 of 239, 1084 cells. **z first.** Premium
+    over 9 years: median $11M, 10-90% 1.5-67, max 2014. BS (σ̂² 0.57, τ̂² 0.097): z 0.07 / 0.20 / 0.30 / 0.65 / 0.83 / 0.92 / 1.00
+    (min/10/25/50/75/90/max), median 0.25 / 0.65 / 0.87 by premium third. corrBS: ρ̂ 0.024, z median 0.84, because σ̃ⱼ² is
+    typically 0.16 against a pooled 0.57 (a few companies up to 39 inflate the pooled σ²). **Shape.** Pair-product regression
+    (exact centering factors, weights 1/(VᵢVⱼ), SE bootstrap over companies): shock c = 3.0e-3 ± 3.4e-3, eq. (16) h = 5.2e-3 ± 5.1e-3,
+    both weighted R² ≈ 0.1%; neither is separated from 0. Correlation by pair volume: -0.00 / 0.00 / 0.05 / 0.05 / 0.25 / 0.28
+    (bins <1, 1-3, 3-10, 10-30, 30-100, ≥100 $M; SE 0.00-0.03 up to 10M, 0.12, 0.24, 1.1 above): rising, the shock's sign (eq. (16)
+    predicts flat), but only the last two bins differ from 0 by eye and they hold 293 pair-years. Year effect (premium-weighted
+    mean residual): sd 0.032 / 0.052 / 0.073 over years in the small / middle / large third, test Q ≈ χ²₈: p 0.9999 / 0.65 / 0.013,
+    so a year effect is real only among the largest third (and that third's median premium is just $4M a year); AY 1994-95 carry
+    it (ρ for two $100M companies about 0.6-0.7, c_t SE as large as the estimate). The engine's ρ̂ is 0.024, -0.009 after dividing
+    the year index out (S85, S86 again). **Held out** (fit 1988..k-1, predict AY k, k = 5..9; premium-weighted MSE, BS = 100,
+    Δ ± SE from paired company differences, stacked over k): small half pool +48.8 ± 6.8, own +7.6 ± 8.5, corrBS -6.8 ± 1.8, corrBS
+    with ρ = 0 -6.7 ± 1.8, thesis σσρ -9.1 ± 3.0, shock (pooled s²) -1.2 ± 0.4, shock with σ̃ⱼ² -6.7 ± 1.8; all companies: every
+    difference within ±1 SE of 0 (SE 28 points: a few $100M companies carry the score); AY 1997 alone: corrBS -24 ± 25 overall, -0.9 ± 3.5
+    small half. By premium third (stacked) corrBS: small -7.5 ± 1.4, middle -3.7 ± 2.7, large +0.8 ± 29. The thesis table
+    has θ̂ = 0 (damping removes every off-diagonal), so "thesis σσρ" here is independence with the unshrunk own variances;
+    against corrBS it gains another -4.9 ± 1.8 in the small third and loses +3 ± 3.6 in the large one. **Reading.** The gain
+    over BS is per-company noise variances on the small companies, as in S86 (and not ρ, not the shock). The correlation
+    that exists is a year effect among the larger companies, flat in covariance, which is where z ≈ 1 and credibility changes little.
+    **Caveats.** Lag-10 values of late AYs are not known in real time (this is a cross-section design, not reserving); 131
+    companies is the part of the file with ≥ 4 clean years; "large third" is large only relative to this data; the shock
+    form uses one pooled shock c for all pairs (no loadings) and years independent; the heavy-tailed σⱼ² make all pooled-σ
+    fits worse. Prior use: Meyers-Shi data on dependence is between *lines* (Avanzi-Taylor-Wong 2016 call such correlation partly illusory,
+    literature §10au); across-company credibility on it is new here.
+  *General:* none: one line of business, one holdout ranking. Candidate target in PLAN.md Pending.

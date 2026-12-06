@@ -2337,3 +2337,12 @@ a calendar-year shock common to all accident years is typical. *Generality:* mod
 - Neither found anything new on BS with *within-period correlation across risks* beyond the Wen–Wu / Huang–Wu /
   Ebrahimzadeh line already in §8 and §10q, and Bühlmann–Moriconi (2015) is the one new near-match. Consistent with
   the novelty claim in §10q, with the caveat that both indexes are weak on journals in Chinese.
+
+### 10au. Schedule P and dependence (2026-12-06, for S126; SciSpace, abstracts only)
+- Morris (2026), §10l, is the only credibility use of Schedule P found (logistic weights, EWMA); not across-company correlation.
+- Avanzi, Taylor, Wong (2016), *Correlations between insurance lines of business: an illusion or a real phenomenon?*, ASTIN Bulletin: Meyers-Shi data,
+  correlation between lines can be illusory (common drivers, small samples). Consistent with S126: pooled ρ̂ ≈ 0 once the year effect is divided out.
+- Shi and Frees (2011), Abdallah-Boucher-Cossette (2015), Côté-Genest-Abdallah (2016): copulas across run-off triangles (lines of one company).
+- Nieto-Barajas and Targino (2019, arXiv): hierarchical priors borrow strength across companies' triangles (a credibility-like step, no BS weights).
+Nothing found on Bühlmann-Straub z across companies on Schedule P.
+
