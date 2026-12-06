@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S122, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S124, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S124 | `runs/eumtpl-span.js` | Practice, euMTPL (2.37M policy-years, 108 provinces / 862 province×gender×fuel cohorts, 3 years, counts N, claim-free Z, loss L), held out by year: the span pricer's Z column adds nothing out of sample (province, all claim types: span +4.1 ± 4.1% against the totals while the α-blend of product and totals gives −6.4 ± 1.7%); fine cohorts: blend2 −8.3 ± 1.4, span −7.7 ± 1.5; the Z coefficient flips sign across folds; the gain over BS on the totals comes from shrinking the heavy severity (z_Y 0.07–0.61 against frequency z 0.93–0.98), not from Z; with the Poisson-like claim type cd nothing separates (−1.0 ± 0.4 at best). Zeros 92.3% against Poisson 87.5% (overlapping claim types), cd 96.73% against 96.62% |
 | S123 | `runs/lgpif-freqsev.js` | Practice, LGPIF held out: the product (rescaled), BS on the totals, the layer split and S119-style stacked blends (stack weights from an inner leave-one-year-out). Zeros 70.2% against Poisson 62.2% (pooled) but 69.0% at each entity's own rate: entity heterogeneity, not zero-inflation. MSE separates nothing (blend2 −0.00 ± 0.02 vs totals; product +2.2 ± 1.1); the totals/product blend puts weight ≈ 1.00 on the totals (never loses, never gains); the three-way blend gains MAE −3.6 ± 1.4 only with extrapolating weights (totals −0.1 to −1.0, split 1.1–1.9) and under-prices 4% |
 | S122 | `runs/freqsev-mixed-poisson.py` | Finding 73: split vs BS on totals under mixed Poisson counts, exact sums: two-point 1.028/1.086 (Finding 72) with the loss bound holding; Poisson–lognormal loses only in the corner CV(ψ) 4, σ/m_Y ≤ 0.3 (CV(φ) 1: 1.003, 1.25: 1.027, 2: 1.045), never above 1.0000 with CV(ψ) ≤ 1, per-claim CV ≥ 1 |
 | S121 | `runs/span-fitted.js` | S120 with Finding 72's closed form (G from the fitted severity numbers and (N, Z); h = E[φ g(N, Z)] from held-out counts, fold prices averaged): better than stacking in 3 of 4 worlds, but at J 200, T 5 still behind the product (Δ +0.02 to +0.49, all within 1.5 SE); ahead at T 10 (0.72 vs 0.86, Δ −0.14 ± 0.12) and at J 1000, T 10 (0.82 vs 0.90, Δ −0.084 ± 0.022) |
@@ -2118,3 +2119,40 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     from frequency × severity here. The split on layers remains the only gain, and it is on MAE. No finding: nothing
     contradicts Finding 72 or S119 (their worlds have Z and a rate-heterogeneous cohort of many policies).
     *Not tested:* a dataset with policy-level counts and `Z` (PLAN.md:400 stays open).
+
+- S124. *[numerical]* **The (N, Z) span pricer on policy-level data: euMTPL held out by year** (owner 2026-12-06; PLAN.md:400's open item after
+    S123; candidates and licences in literature §10at). `runs/eumtpl-span.js` (data builder `runs/eumtpl-data.py`, derived cells
+    `data/eumtpl-cells.csv`), output `eumtpl-span.out.txt`; run takes 0.2 s. euMTPL: 2,373,197 policy-years of a European MTPL
+    portfolio, calendar years 7–9, four claim types (the policies of one year are not followed into the next). Cohorts: provinces
+    (108, median 5,242 policies per province-year) and province × gender × fuel (862, median 405). `all` = the four types'
+    records summed (heavy severity: mean 2,459, CV 4.6), `cd` = one type (Poisson-like). Per cohort and year: exposure `W`,
+    claims `N`, claim-free policies `Z`, loss `L`. **Design.** Leave one year out (three folds, two training years), target
+    the cell's `L/W`, weight `W`, paired differences against the totals clustered by cohort; level-matched (each price list scaled
+    to the held-out portfolio's loss rate, so relativities are scored; the raw numbers differ by under 2 points). Pricers as in
+    S123 and the app (`app/layers.js`): pool, own, totals (BS on `L/W`), product (BS frequency × BS mean severity, rescaled to the
+    training loss), blend2 (totals + a(product − totals)), span (+ b z_F(ζ̂ − ζ̄)ψ̂, S119's regressors with `Z`). Two training years
+    leave no cohort-year replication to stack on, so the noise per unit exposure comes from the policies (s² = Σ(Σx²/e − X²/W)/Σ(n − 1),
+    severity noise per claim likewise) and the stack coefficients from fitting on one training year and scoring the other.
+    **Counts.** `all`: 92.26% zeros against 87.5% for Poisson at the pooled rate and at each cohort's rate (so not entity
+    heterogeneity, unlike LGPIF in S123): the claim types overlap, N = 2 is more frequent than N = 1, and `Z` is not a function of `N`. `cd`: 96.73% against 96.62%.
+    **Result** (Δ against the totals, % of its MSE, ± clustered SE; level-matched):
+    | cohorts / claims | product | blend2 | span (with Z) | in-sample ceilings blend2* / span* |
+    |---|---|---|---|---|
+    | province, `all` | −5.5 ± 2.6 | −6.4 ± 1.7 | **+4.1 ± 4.1** | −6.5 ± 2.4 / −13.1 ± 5.7 |
+    | province, `cd` | +0.04 ± 0.39 | +0.37 ± 0.41 | +7.4 ± 2.1 | +0.3 ± 1.6 / −10.4 ± 9.3 |
+    | province×gender×fuel, `all` | −7.7 ± 1.7 | −8.3 ± 1.4 | −7.7 ± 1.5 | −8.6 ± 1.4 / −8.7 ± 1.4 |
+    | province×gender×fuel, `cd` | −1.0 ± 0.4 | −0.2 ± 0.4 | −1.3 ± 0.7 | −0.2 ± 0.9 / −1.5 ± 1.1 |
+    Own and pool lose to the totals everywhere (own +2 to +25%, pool +16 to +196%). **Reading.** (1) The gain over BS on the totals
+    comes from splitting frequency from severity, not from `Z`: frequency is credible (z_F 0.93–0.98) while the severity factor
+    shrinks the cohorts' big claims (z_Y 0.61 by province, 0.07 by the fine cells), the S123/Finding 71 mechanism in a skewed
+    portfolio; the α-blend gets it with a guarantee (never above 1.004 in these four rows). (2) The `Z` column adds nothing out of sample.
+    At the fine cohorts the ceiling with `Z` equals the ceiling without (−8.7 against −8.6): no signal. By province the in-sample
+    ceiling with `Z` is −13.1 ± 5.7, but its coefficient is −1.16…+1.87 across the three folds (stack: −0.30, 1.39, 1.18), and the
+    stacked span loses by 4.1 ± 4.1: S120's story (108 cohorts cannot pin the coefficient down), with the sign flip as the mark. (3) With Poisson-like `cd` counts
+    (where N is sufficient, Finding 72) the product ties the totals and the span loses by 7% by province (coefficient noise).
+    No finding: nothing contradicts S119 (the guarantee holds for known coefficients) or S120–S121 (estimated coefficients cost
+    more than `Z` brings). **Caveats.** Three years, one portfolio, policies not followed (no policy-level persistence); the
+    between-cohort variance absorbs any cohort × year effect (the noise is policy-level only), which over-credits; the inner stack
+    is fitted on one year and applied to two; claim records, not accidents. *General:* a ranking on one portfolio; PLAN.md's parked
+    span-with-`Z` item stays parked. *Not tested:* pg15training (2 years, 471 cohorts of about 90 policies, two coverages;
+    feasible now that noise comes from the policies), the French motor panel `fremotor2freq9907b` for a counts-only `Z` test (9 years but no severity key).

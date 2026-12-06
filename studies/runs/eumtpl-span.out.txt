@@ -1,0 +1,100 @@
+
+=== province / all: 108 cohorts, 3 years (held out each in turn), exposure 1487022
+last fold's noise/between: s2L 30530397, s2N 0.457, s2Y 1.27e+8, lamL 9505, lamN 1.98e-3, tau2Y 1.04e+5; claim-free share 0.9239
+mean credibility (exposure-weighted over folds): totals 0.772, frequency 0.979, severity 0.611
+fold h=7: blend2 a=0.625; span a=0.467, b=-0.298; oracle blend2 a=0.325, span a=1.707, b=1.868
+fold h=8: blend2 a=0.616; span a=1.314, b=1.390; oracle blend2 a=0.710, span a=-0.022, b=-1.160
+fold h=9: blend2 a=0.875; span a=1.605, b=1.178; oracle blend2 a=1.400, span a=1.082, b=-0.382
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 1.8304e+4  ratio 1.6077  Δ vs totals 60.77% ± 13.24%
+   own      MSE 1.2201e+4  ratio 1.0717  Δ vs totals 7.17% ± 3.39%
+   totals   MSE 1.1385e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 1.0839e+4  ratio 0.9520  Δ vs totals -4.80% ± 2.54%
+   blend2   MSE 1.0711e+4  ratio 0.9408  Δ vs totals -5.92% ± 1.56%
+   span     MSE 1.1780e+4  ratio 1.0347  Δ vs totals 3.47% ± 4.01%
+   blend2*  MSE 1.0609e+4  ratio 0.9318  Δ vs totals -6.82% ± 2.28%
+   span*    MSE 9.8664e+3  ratio 0.8666  Δ vs totals -13.34% ± 6.24%
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 1.7654e+4  ratio 1.6886  Δ vs totals 68.86% ± 15.47%
+   own      MSE 1.1223e+4  ratio 1.0735  Δ vs totals 7.35% ± 3.64%
+   totals   MSE 1.0455e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 9.8758e+3  ratio 0.9446  Δ vs totals -5.54% ± 2.63%
+   blend2   MSE 9.7890e+3  ratio 0.9363  Δ vs totals -6.37% ± 1.65%
+   span     MSE 1.0881e+4  ratio 1.0408  Δ vs totals 4.08% ± 4.12%
+   blend2*  MSE 9.7716e+3  ratio 0.9347  Δ vs totals -6.53% ± 2.35%
+   span*    MSE 9.0854e+3  ratio 0.8690  Δ vs totals -13.10% ± 5.72%
+
+=== province / cd: 108 cohorts, 3 years (held out each in turn), exposure 1487022
+last fold's noise/between: s2L 354042, s2N 0.065, s2Y 1.56e+6, lamL 411, lamN 1.01e-4, tau2Y 2.72e+4; claim-free share 0.9688
+mean credibility (exposure-weighted over folds): totals 0.922, frequency 0.944, severity 0.883
+fold h=7: blend2 a=0.543; span a=1.086, b=0.110; oracle blend2 a=0.646, span a=7.479, b=0.826
+fold h=8: blend2 a=0.215; span a=2.774, b=0.586; oracle blend2 a=-1.853, span a=-4.193, b=-0.373
+fold h=9: blend2 a=-1.202; span a=-1.044, b=0.025; oracle blend2 a=6.647, span a=5.897, b=-0.061
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 5.9704e+2  ratio 2.5506  Δ vs totals 155.06% ± 27.16%
+   own      MSE 2.3854e+2  ratio 1.0191  Δ vs totals 1.91% ± 1.09%
+   totals   MSE 2.3408e+2  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 2.3449e+2  ratio 1.0018  Δ vs totals 0.18% ± 0.38%
+   blend2   MSE 2.3573e+2  ratio 1.0071  Δ vs totals 0.71% ± 0.43%
+   span     MSE 2.4764e+2  ratio 1.0580  Δ vs totals 5.80% ± 2.50%
+   blend2*  MSE 2.2913e+2  ratio 0.9789  Δ vs totals -2.11% ± 1.69%
+   span*    MSE 2.1022e+2  ratio 0.8981  Δ vs totals -10.19% ± 7.43%
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 5.5426e+2  ratio 2.9625  Δ vs totals 196.25% ± 33.97%
+   own      MSE 1.9128e+2  ratio 1.0224  Δ vs totals 2.24% ± 1.29%
+   totals   MSE 1.8709e+2  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 1.8717e+2  ratio 1.0004  Δ vs totals 0.04% ± 0.39%
+   blend2   MSE 1.8778e+2  ratio 1.0037  Δ vs totals 0.37% ± 0.41%
+   span     MSE 2.0100e+2  ratio 1.0743  Δ vs totals 7.43% ± 2.12%
+   blend2*  MSE 1.8760e+2  ratio 1.0027  Δ vs totals 0.27% ± 1.55%
+   span*    MSE 1.6760e+2  ratio 0.8958  Δ vs totals -10.42% ± 9.31%
+
+=== prov_gender_fuel / all: 862 cohorts, 3 years (held out each in turn), exposure 1487022
+last fold's noise/between: s2L 30529086, s2N 0.456, s2Y 1.27e+8, lamL 13602, lamN 3.42e-3, tau2Y 4.02e+4; claim-free share 0.9239
+mean credibility (exposure-weighted over folds): totals 0.481, frequency 0.925, severity 0.065
+fold h=7: blend2 a=0.858; span a=0.738, b=-0.429; oracle blend2 a=0.552, span a=0.694, b=0.442
+fold h=8: blend2 a=0.803; span a=1.000, b=0.683; oracle blend2 a=0.784, span a=0.685, b=-0.318
+fold h=9: blend2 a=0.811; span a=1.005, b=0.588; oracle blend2 a=1.067, span a=1.068, b=0.003
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 6.4556e+4  ratio 1.1558  Δ vs totals 15.58% ± 2.45%
+   own      MSE 6.9159e+4  ratio 1.2382  Δ vs totals 23.82% ± 5.79%
+   totals   MSE 5.5854e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 5.1473e+4  ratio 0.9216  Δ vs totals -7.84% ± 1.75%
+   blend2   MSE 5.1125e+4  ratio 0.9153  Δ vs totals -8.47% ± 1.46%
+   span     MSE 5.1440e+4  ratio 0.9210  Δ vs totals -7.90% ± 1.54%
+   blend2*  MSE 5.0693e+4  ratio 0.9076  Δ vs totals -9.24% ± 1.43%
+   span*    MSE 5.0649e+4  ratio 0.9068  Δ vs totals -9.32% ± 1.45%
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 6.3905e+4  ratio 1.1625  Δ vs totals 16.25% ± 2.57%
+   own      MSE 6.8780e+4  ratio 1.2512  Δ vs totals 25.12% ± 6.06%
+   totals   MSE 5.4972e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 5.0757e+4  ratio 0.9233  Δ vs totals -7.67% ± 1.71%
+   blend2   MSE 5.0406e+4  ratio 0.9169  Δ vs totals -8.31% ± 1.43%
+   span     MSE 5.0767e+4  ratio 0.9235  Δ vs totals -7.65% ± 1.52%
+   blend2*  MSE 5.0247e+4  ratio 0.9140  Δ vs totals -8.60% ± 1.41%
+   span*    MSE 5.0199e+4  ratio 0.9132  Δ vs totals -8.68% ± 1.42%
+
+=== prov_gender_fuel / cd: 862 cohorts, 3 years (held out each in turn), exposure 1487022
+last fold's noise/between: s2L 354069, s2N 0.065, s2Y 1.58e+6, lamL 432, lamN 1.24e-4, tau2Y 1.99e+4; claim-free share 0.9688
+mean credibility (exposure-weighted over folds): totals 0.740, frequency 0.800, severity 0.636
+fold h=7: blend2 a=1.752; span a=2.838, b=0.562; oracle blend2 a=0.495, span a=2.384, b=0.679
+fold h=8: blend2 a=0.153; span a=0.473, b=0.323; oracle blend2 a=-0.274, span a=-0.649, b=-0.195
+fold h=9: blend2 a=0.270; span a=0.137, b=-0.138; oracle blend2 a=3.345, span a=3.639, b=0.136
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 1.2250e+3  ratio 1.4270  Δ vs totals 42.70% ± 4.62%
+   own      MSE 9.9117e+2  ratio 1.1546  Δ vs totals 15.46% ± 2.80%
+   totals   MSE 8.5847e+2  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 8.4926e+2  ratio 0.9893  Δ vs totals -1.07% ± 0.40%
+   blend2   MSE 8.5762e+2  ratio 0.9990  Δ vs totals -0.10% ± 0.44%
+   span     MSE 8.5085e+2  ratio 0.9911  Δ vs totals -0.89% ± 0.71%
+   blend2*  MSE 8.3174e+2  ratio 0.9689  Δ vs totals -3.11% ± 1.07%
+   span*    MSE 8.2133e+2  ratio 0.9567  Δ vs totals -4.33% ± 1.24%
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 1.1823e+3  ratio 1.4600  Δ vs totals 46.00% ± 4.93%
+   own      MSE 9.4288e+2  ratio 1.1644  Δ vs totals 16.44% ± 2.80%
+   totals   MSE 8.0974e+2  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 8.0188e+2  ratio 0.9903  Δ vs totals -0.97% ± 0.37%
+   blend2   MSE 8.0788e+2  ratio 0.9977  Δ vs totals -0.23% ± 0.36%
+   span     MSE 7.9934e+2  ratio 0.9872  Δ vs totals -1.28% ± 0.74%
+   blend2*  MSE 8.0835e+2  ratio 0.9983  Δ vs totals -0.17% ± 0.91%
+   span*    MSE 7.9759e+2  ratio 0.9850  Δ vs totals -1.50% ± 1.07%

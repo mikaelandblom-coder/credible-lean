@@ -2180,6 +2180,33 @@ functions of the counts. Can they be written as moments of observables alone (no
 - Used: Finding 72's ranking (affine posterior mean) covers exactly Poisson–gamma among mixed Poisson laws, so
   Finding 73 bounds the loss elsewhere instead of extending the class.
 
+### 10at. Open policy-level datasets with claim-free counts `Z` (2026-12-06, for S124; web access limited to what the proxy allows)
+Search for a public dataset with several policies per cohort and policy-level claim counts over several years, so that the
+span pricer's `(N, Z)` (Finding 72, S119–S121) can be held out by year. Checked first in the repo: `studies/data/workerscomp.csv`
+(121 classes × 7 years, payroll and loss only: no policy counts) and LGPIF (one policy per entity-year, S123: no `Z`).
+Source for all rows below: the R package **CASdatasets** (Dutang, Charpentier et al.; licence GPL (≥ 2); repository
+`dutangc/CASdatasets`, `data/*.rda` read from the raw-file mirror, `man/*.Rd` for the descriptions); CRAN, OpenML, UCI and
+Kaggle hosts are blocked in the Default environment. The package licence covers the package; the underlying portfolios are
+"unknown insurers" and their own terms are not stated, so the repo ships only the derived cohort-year sums
+(`studies/data/eumtpl-cells.csv`, built by `studies/runs/eumtpl-data.py`), never policy rows.
+| dataset | what | years | cohorts and sizes | usable for (N, Z) held out by year? |
+|---|---|---|---|---|
+| **euMTPL** | 2,373,197 policy-years, European MTPL, counts and costs for four claim types (nc, cg, fcg, cd); `policy_id` unique per row | 3 (7, 8, 9) | 108 provinces, median 5,242 policies per province-year (min 88); province × gender × fuel: 862 cohorts, median 405 | **Yes: used in S124** (policies not followed across years) |
+| pg15training | 100,021 policies, third-party property and bodily-injury counts and amounts (`Numtppd`, `Numtpbi`, `Indtppd`, `Indtpbi`) | 2 (2009, 2010), different policies | `SubGroup2` 471 cells, median 91 per year; `Group1` 20 | Possible with one training year only: the S124 noise estimator (from the policies) makes it feasible; not run. Next candidate |
+| pg16trainpol / pg16trainclaim | 87,228 policy rows with claims file | 2 or more (`Year`) | `Area`, `PolicyCateg`, … | Not examined beyond the columns |
+| pg17trainpol, pg17testyear1–4 | 100,000 policies per file, `id_year` | train is Year 0 only; test years 1–4 are separate files | `vh_make`, `pol_insee_code`, … | Training claims only for year 0: no held-out year with claims |
+| fremotor2/3/4freq9907b (+ `u`) | French private motor, 366k policy-years per part, `NbClaim`, `Expo`, policies followed | 9 (1999–2007) | `Usage` 18 × `VehType` 15 × `VehPower` 8: 667 cells, median 4 policies per year (too sparse; coarser keys needed) | Counts and `Z` yes; **severity file `fremotor2sev9907` has only Year, ClaimAmount, ClaimNb (no policy key), so no loss per cohort**: counts-only test possible |
+| freMTPL2freq / freMTPLfreq | 677,991 / 413,169 policies, `ClaimNb`, `Exposure`, `Region` (22) | one year, no calendar year | — | No year to hold out (a random split only) |
+| ausprivauto0405, beMTPL97, sgautonb, freMPL1–10 | one year each | 1 | — | No |
+| beMTPL16 | 70,791 rows, 58,723 contracts, `policy_year` 1–4, claim indicator 0/1 | 4 | `vehicle_brand` 66 | Rejected: `claim_value` is independent of the claim indicator (mean 82,107 on rows with a claim, 80,070 on rows without; min 2, max 169,694: anonymised or synthetic amounts) |
+| swmotorcycle | 64,548 aggregated cells, 1994–98 (Ohlsson & Johansson) | 5 | — | No `Z` (cells, not policies) |
+euMTPL's own description: "compiles three years of experience from a European MTPL portfolio, including frequency and severity values for
+different types of losses … first decade of the 21st century"; source "unknown non-life insurers from European Union" (`man/euMTPL.Rd`).
+Its claim types overlap (a CARD claim of type cg also carries a flat-rate fcg record): N = 2 is more frequent than N = 1 (87,293
+against 75,614 policy-years), so summed counts are claim records, not accidents, and the claim-free share is 92.26% against 87.5%
+under Poisson (S124). What the literature search did not do: look for other multi-year policy-level sets outside CASdatasets (the hosts
+of the Wisconsin LGPIF, the Swedish and Australian sets were covered in §10ag and S123).
+
 ### 10ao. Connector test: SciSpace and alphaXiv (2026-12-04; abstracts and metadata only, nothing read in full)
 Five searches (3 SciSpace `search`, 2 alphaXiv `discover_papers`, plus one more of each) on: Bühlmann–Straub with
 dependence over risks or years; multivariate and hierarchical credibility; EBLUP, shrinkage and small areas.
