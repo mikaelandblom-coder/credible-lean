@@ -2029,7 +2029,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     A wider scratch sweep (π 0–0.95, λ̄ 0.2–5, CV(λ) 0.5–3, W 1–40, CV(ψ) 0.25–4, σ/m_Y 0.3–10; 6400 worlds): two-statistic
     above 1 in 86, all at CV(λ) ≥ 2; weighted up to 1.0040 (11); three-statistic never; BS on N up to 1.035 (W 1,
     λ̄ 5, CV(ψ) 4). The three-statistic credibility is within 1% of Bayes throughout the grid.
-  *General:* no ≤ 1 theorem for affine frequency outside affine posterior means; the identity says the loss is at most
+  *General:* partly: with the Bayes frequency of (N, Z) the split never loses (Finding 72, `FreqSev.split_le_affine_of_zeroModified`, zero-modified counts of fixed shape); for an affine frequency there is no ≤ 1 theorem outside affine posterior means; the identity says the loss is at most
   `(m_Y² + τ_Y²)·(frequency MSE excess over Bayes)` minus the Bayes margin. Whether the ratio statistic's success has a
   reason (it is the claiming policies' MLE of λ) is open, exploration.
 - S119. *[numerical]* **Credibility on a span containing both pricers** (owner 2026-12-05; Finding 72, fix for S118).
@@ -2061,7 +2061,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     0.99 against 0.97, 0.88, 0.84, 0.86). A few extreme cohorts (gamma shapes 1/9 and 1/16) drive the projection: the
     forecast-combination puzzle (literature §10u). And S118's loss of the split pricer does not appear with fitted
     pricers: the product beats the totals in every zero-inflated world here.
-  *General:* the span's guarantee is for known coefficients; where it pays (heavy-tailed heterogeneity) they are not
+  *General:* partly: the span's guarantee is for known coefficients; where it pays (heavy-tailed heterogeneity) they are not
   estimable at portfolio sizes, so for practice the product stands. Not tried: the closed form (Finding 72) with
   `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target. *Tried in S121.*
 - S121. *[numerical]* **The span pricer by its closed form: counts-only targets** (owner 2026-12-05; Finding 72 "Closed
@@ -2088,6 +2088,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     cohort-year. At J 200, T 5 it does not beat the product (no Δ beyond 1.5 SE, CV 2 with a few draws that blow up);
     with 10 years it is ahead, at J 1000 by 3.7 SE, where even S120's oracle coefficients lose out of sample (0.999
     vs 0.968).
-  *General:* the span's coefficients are estimable, but only through the closed form (moments from the severity fit,
+  *General:* partly: the span's coefficients are estimable, but only through the closed form (moments from the severity fit,
   counts-only targets), and only on large portfolios (here 1000 cohorts × 10 years × 8 policies). At typical sizes
   the product stands. Not tried: shrinking h towards its value under the product (a blend of the two pricers).
+

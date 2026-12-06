@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-06
+- §8.5 new paragraph "Split pricing against the totals" (Finding 72): why the split price with the expected claim rate never loses to any price affine in the totals (conjugate counts: Bühlmann–Straub frequency; non-conjugate counterexamples); the span pricer for zero-inflated counts and that it does not pay when fitted (S119–S121); for zero-modified counts of fixed shape, $(N, Z)$ is sufficient and the Bayes frequency removes the conjugacy condition (proved in Lean). Concordance (Appendix A) lists the Lean names.
+
 ## 2026-12-04
 - §1, §8.4 and the novelty table (§10): Bühlmann and Moriconi (2015) are the reserving precedent for a period shock common to all cohorts (one equal loading, independent levels, run-off triangle, unbiased variance estimators); "new" now covers general loadings, correlated levels, any volumes and unequal histories, and the constant-volume limit.
 

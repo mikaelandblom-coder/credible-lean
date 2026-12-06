@@ -133,16 +133,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - Finding 71: the pure premium's MSE needs only the severity's second moments given the counts (refines Finding 33);
   product vs BS on totals as a comparison of two formulas (sweep: product never lost). Frequency × severity section; concordance.
-- Finding 72 (2026-12-05): the span pricer needs only `(m_Y, τ_Y², σ²)`, moments of `(N, Z)` and `E[φ g(N, Z)]`;
-  under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption; the span theorem is distribution-free) `(N, Z)` is sufficient, so the span loses no data, only nonlinearity.
-  Sufficiency now proved in Lean (2026-12-05, `Credibility/FreqSevSufficiency.lean`, `postMean_eq_postMeanNZ`; finite priors; fails with uncertain shape, `postMean_ne_of_uncertain_shape`): the paper can say "proved" in the motivation, not "derived".
-  Also (`split_le_affine_of_zeroModified`): with the Bayes frequency of (N, Z) the product never loses to the totals for this family, no conjugacy; the S118 loss is of the affine frequency.
-- Finding 72: why split beats totals under Poisson–gamma (best pricer among `f(N) + g(N)T`; BS frequency = posterior mean);
-  equality surface `CV(ψ) = CV(φ)·σ/m_Y`; non-conjugate counterexamples. Same section; concordance.
-  Extended 2026-12-04: any conjugate one-statistic count family (Diaconis–Ylvisaker), so binomial and NB–beta too;
-  concordance `FreqSev.split_le_affine_of_condExp_affine`. Zero-inflated counts (two statistics, S117): one sentence, `\study{117}`.
-  S118/S119 (2026-12-05): split can lose with two-statistic counts; the span `{1, T, ψ̂, Zψ̂}` never does (projection).
-  One sentence, `\study{118}`, `\study{119}`; concordance `FreqSev.span_le_split_and_totals`.
+- (Cleared 2026-12-06: Finding 72, in §8.5 "Split pricing against the totals" and the concordance: split vs totals (best among `f(N) + g(N)T`; conjugate families; non-conjugate counterexamples), the span pricer and its closed form, S116–S121 (the span does not pay when fitted), sufficiency of `(N, Z)` and the Bayes-frequency split (`postMean_eq_postMeanNZ`, `split_le_affine_of_zeroModified`).)
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
 - Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
   exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.
