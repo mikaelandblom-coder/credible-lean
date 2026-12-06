@@ -1,6 +1,7 @@
 \chapter{Extension: Bornhuetter--Ferguson, chain ladder and Benktander}\label{ch:reserving}
 % Not in the thesis: owner question after S131 (notes/card-data.md, "Bornhuetter-Ferguson and the
-% unearned part"). Lean: Credibility/Benktander.lean. Finding 76.
+% unearned part"). Lean: Credibility/Benktander.lean, BenktanderMoments.lean,
+% BenktanderCells.lean. Finding 76.
 
 Not in the thesis. One accident row: reported $R$, still to come $V$, ultimate $U = R + V$,
 developed share $p\in(0,1)$ with $\mathbb E R = p\mu$ and $\mathbb E U = \mu$, and only the
@@ -125,3 +126,97 @@ estimate.
   4--6 matches the bias of Theorem~\ref{thm:bf_biased} (the prior missed the 1993--95
   downturn): a weight above one is impossible under uncorrelated noise without bias.
 \end{remark}
+
+\section*{The moment layer}
+
+\begin{lemma}[Covariance of affine combinations]\label{lem:cov_affine}
+  \lean{ProbabilityTheory.covariance_affine_affine}
+  \leanok
+  For square-integrable $X$, $Y$:
+  $\cov(aX + bY + k,\ a'X + b'Y + k') = aa'\operatorname{Var}X + (ab' + ba')\cov(X,Y)
+  + bb'\operatorname{Var}Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_moments_lin}
+  Constants drop out; expand bilinearly.
+\end{proof}
+
+\begin{definition}[Chain ladder, BF and the ultimate as random variables]\label{def:bf_random}
+  \lean{Credibility.Benktander.cl, Credibility.Benktander.bf, Credibility.Benktander.ult}
+  \leanok
+  For random $R$, $V$: $\mathrm{CL} = R/p$, $\mathrm{BF} = R + (1-p)\mu$, $U = R + V$.
+\end{definition}
+
+\begin{lemma}[The six moments are the actual ones]\label{lem:bf_moments_true}
+  \lean{Credibility.Benktander.cl_eq, Credibility.Benktander.bf_eq,
+        Credibility.Benktander.ult_eq, Credibility.Benktander.memLp_affine,
+        Credibility.Benktander.var_affine, Credibility.Benktander.var_cl,
+        Credibility.Benktander.var_bf, Credibility.Benktander.var_ult,
+        Credibility.Benktander.cov_cl_bf, Credibility.Benktander.cov_cl_ult,
+        Credibility.Benktander.cov_bf_ult}
+  \leanok
+  \uses{def:bf_moments, def:bf_random}
+  For any square-integrable $R$, $V$ with $\operatorname{Var}R = r$, $\cov(R,V) = c$,
+  $\operatorname{Var}V = v$, the variances and covariances of CL, BF and $U$ are the six
+  fields of Definition~\ref{def:bf_moments}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cov_affine}
+  Each of CL, BF, $U$ is $aR + bV + k$; apply Lemma~\ref{lem:cov_affine}.
+\end{proof}
+
+\begin{theorem}[$Z^*$ minimises the true mean squared error]\label{thm:bf_mse_true}
+  \lean{Credibility.Benktander.mse_blend, Credibility.Benktander.bestZ_mse_optimal,
+        Credibility.Benktander.bestZ_mse_le_affine}
+  \leanok
+  \uses{def:bf_random, def:bf_moments}
+  If moreover $\mathbb E R = p\mu$ and $\mathbb E V = (1-p)\mu$, then
+  $\mathbb E(Z\,\mathrm{CL} + (1-Z)\,\mathrm{BF} - U)^2$ is the error variance of
+  Definition~\ref{def:bf_moments}; for $r > 0$, $p\ne 0,1$ the blend at $Z^*$ has the
+  smallest mean squared error among all blends and among all predictors
+  $\mu + \beta(R - p\mu)$. No distribution is assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:bf_moments_true, thm:blend_mse, thm:bf_bestZ, lem:bf_blend_eq}
+  Theorem~\ref{thm:blend_mse} with Lemma~\ref{lem:bf_moments_true}; optimality by
+  Theorem~\ref{thm:bf_bestZ}, affine predictors by Lemma~\ref{lem:bf_blend_eq}.
+\end{proof}
+
+\section*{Seen and unseen as sums of cells}
+
+\begin{corollary}[The best chain-ladder weight in the cell model]\label{cor:bf_cells}
+  \lean{Credibility.Factor.seen, Credibility.Factor.seen_var_pos,
+        Credibility.Factor.benktander_bestZ, Credibility.Factor.benktander_bestZ_optimal}
+  \leanok
+  \uses{def:Factor_cell, lem:Factor_cellTarget, def:bf_moments}
+  In the cell model with loadings per cell, let $R$ be the sum of row $j_0$'s observed cells
+  ($s$ the indicator of those cells) and $V = \sum_t b_t X_{j_0t}$ its future cells. With
+  $\operatorname{Var}R = s^TKs$, $\cov(V,R) = s^T\ell$, $\operatorname{Var}V = v$:
+  \[
+    Z^* = \frac{p\, s^T\ell}{(1-p)\, s^TKs},
+  \]
+  and $s^TKs > 0$ once the row has an observed cell.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_bestZ, thm:Factor_cellK}
+  Theorem~\ref{thm:bf_bestZ}; $s^TKs > 0$ by $K\succ 0$ (Theorem~\ref{thm:Factor_cellK}).
+\end{proof}
+
+\begin{theorem}[\ldots{} in true mean squared error]\label{thm:bf_cells_mse}
+  \lean{Credibility.Factor.Cells.benktander_mse_optimal}
+  \leanok
+  \uses{def:Factor_Cells, cor:bf_cells, def:bf_random}
+  For random cells with the covariances of the cell model, $R$ and $V$ as in
+  Corollary~\ref{cor:bf_cells} and $\mathbb E R = p\mu$, $\mathbb E V = (1-p)\mu$, the blend at
+  that $Z^*$ minimises $\mathbb E(Z\,\mathrm{CL} + (1-Z)\,\mathrm{BF} - U)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_mse_true, lem:Blup_moments_lin, def:Factor_Cells, cor:bf_cells}
+  $s^Tx$ and $V$ have the moments of Lemma~\ref{lem:Blup_moments_lin} for the cells' target;
+  apply Theorem~\ref{thm:bf_mse_true}.
+\end{proof}

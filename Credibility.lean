@@ -33,6 +33,8 @@ import Credibility.Model
 import Credibility.BuhlmannStraub
 import Credibility.Balance
 import Credibility.Benktander
+import Credibility.BenktanderCells
+import Credibility.BenktanderMoments
 import Credibility.TwoCohorts
 import Credibility.Merging
 import Credibility.PreTestNormal

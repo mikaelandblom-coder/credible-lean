@@ -1665,5 +1665,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **For practice:** the BF/CL weight is not a convention: it is a covariance ratio the cell model can estimate
    (`λ_a`, `τ²`, `σ²` of the joint fit, not built); Benktander's `Z = p` is right only on the curve
    `κ = (1 − p)/(2 − p)`; and a doubtful prior is a reason to move towards CL, by the amount above.
-   **Not yet:** the moment layer (that the six blend moments are the actual covariances of `R/p`, `R + (1 − p)μ`,
-   `U`) is not formalized; nor the multi-cell version (seen and unseen as sums of cells of `Factor`'s `K`).
+   **Moment layer (proved, `BenktanderMoments.lean`):** for any square-integrable `R`, `V` with these second moments
+   the six blend moments are the actual covariances of `R/p`, `R + (1 − p)μ`, `U` (`var_cl` … `cov_bf_ult`, via
+   `ProbabilityTheory.covariance_affine_affine`); with `E R = pμ`, `E V = (1 − p)μ`, `Z*` minimises the true MSE
+   among blends and among all `μ + β(R − pμ)` (`bestZ_mse_optimal`, `bestZ_mse_le_affine`).
+   **Multi-cell form (proved, `BenktanderCells.lean`):** in `Factor`'s cell model (loadings per cell), `R` = sum of
+   row `j₀`'s observed cells (indicator `s = Factor.seen`), `V = Σₜ bₜX_{j₀t}`: `Z* = p·sᵀℓ/((1 − p)·sᵀKs)` with
+   `K = KL`, `ℓ = ellL` (`Factor.benktander_bestZ`), `sᵀKs > 0` from `KL_posDef` (`seen_var_pos`), and for random
+   cells with those covariances the blend at `Z*` minimises the true MSE (`Factor.Cells.benktander_mse_optimal`).
+   Still open: `p` is a given number here; estimating `λ`, `τ²`, `σ²` (hence `Z*`) from a triangle is not built.

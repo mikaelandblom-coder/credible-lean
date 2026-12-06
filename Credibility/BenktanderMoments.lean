@@ -1,0 +1,133 @@
+import Credibility.Benktander
+import Credibility.CoreMoments
+
+/-!
+# The moment layer for the Benktander blend (Finding 76, distribution-free)
+
+`Benktander.lean` takes the six second moments of chain ladder `CL = R / p`,
+Bornhuetter–Ferguson `BF = R + (1 - p) μ` and the ultimate `U = R + V` as given numbers
+(`Benktander.moments p r c v`). Here they become actual moments: for **any**
+square-integrable `R`, `V` with `Var R = r`, `Cov(R, V) = c`, `Var V = v` they are the
+variances and covariances of `CL`, `BF`, `U` (`var_cl`, …, `cov_bf_ult`), each from one
+generic lemma for affine combinations (`ProbabilityTheory.covariance_affine_affine`). With
+`E R = p μ`, `E V = (1 - p) μ` the blend's mean squared error is `errVar` (`mse_blend`, via
+`BlendMoments.integral_sq_blend_sub`), so `Z*` minimises the true error among blends
+(`bestZ_mse_optimal`) and among all affine predictors `μ + β (R - p μ)`
+(`bestZ_mse_le_affine`). No distribution is assumed.
+-/
+
+open MeasureTheory ProbabilityTheory
+
+namespace Credibility
+namespace Benktander
+
+section Affine
+variable {Ω : Type*}
+
+/-- Chain ladder `R / p`. -/
+noncomputable def cl (p : ℝ) (R : Ω → ℝ) : Ω → ℝ := fun ω => R ω / p
+
+/-- Bornhuetter–Ferguson `R + (1 - p) μ`. -/
+noncomputable def bf (p μ : ℝ) (R : Ω → ℝ) : Ω → ℝ := fun ω => R ω + (1 - p) * μ
+
+/-- The ultimate `U = R + V`. -/
+def ult (R V : Ω → ℝ) : Ω → ℝ := fun ω => R ω + V ω
+
+variable (R V : Ω → ℝ)
+
+/-- CL, BF and `U` as affine combinations `a R + b V + k`. -/
+lemma cl_eq (p : ℝ) : cl p R = fun ω => p⁻¹ * R ω + 0 * V ω + 0 := by
+  funext ω; simp [cl, div_eq_inv_mul]
+
+lemma bf_eq (p μ : ℝ) : bf p μ R = fun ω => 1 * R ω + 0 * V ω + (1 - p) * μ := by
+  funext ω; simp [bf]
+
+lemma ult_eq : ult R V = fun ω => 1 * R ω + 1 * V ω + 0 := by
+  funext ω; simp [ult]
+
+end Affine
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+  {R V : Ω → ℝ}
+
+lemma memLp_affine (hR : MemLp R 2 P) (hV : MemLp V 2 P) (a b k : ℝ) :
+    MemLp (fun ω => a * R ω + b * V ω + k) 2 P :=
+  ((hR.const_mul a).add (hV.const_mul b)).add (memLp_const k)
+
+section Moments
+variable {p r c v : ℝ} (μ : ℝ) (hR : MemLp R 2 P) (hV : MemLp V 2 P)
+  (hr : Var[R; P] = r) (hc : cov[R, V; P] = c) (hv : Var[V; P] = v)
+include hR hV hr hc hv
+
+/-- The variance of an affine combination, from `Var R`, `cov(R, V)`, `Var V`. -/
+lemma var_affine (a b k : ℝ) :
+    Var[fun ω => a * R ω + b * V ω + k; P] = a * a * r + (a * b + b * a) * c + b * b * v := by
+  rw [← covariance_self (memLp_affine hR hV a b k).aestronglyMeasurable.aemeasurable,
+    covariance_affine_affine hR hV, hr, hc, hv]
+
+theorem var_cl : Var[cl p R; P] = (moments p r c v).varCohort := by
+  rw [cl_eq R V, var_affine hR hV hr hc hv, moments]; field_simp; ring
+
+theorem var_bf : Var[bf p μ R; P] = (moments p r c v).varPortfolio := by
+  rw [bf_eq R V, var_affine hR hV hr hc hv, moments]; ring
+
+theorem var_ult : Var[ult R V; P] = (moments p r c v).varTarget := by
+  rw [ult_eq R V, var_affine hR hV hr hc hv, moments]; ring
+
+theorem cov_cl_bf : cov[cl p R, bf p μ R; P] = (moments p r c v).covEst := by
+  rw [cl_eq R V, bf_eq R V, covariance_affine_affine hR hV, hr, hc, hv, moments]
+  field_simp; ring
+
+theorem cov_cl_ult : cov[cl p R, ult R V; P] = (moments p r c v).covCohortTarget := by
+  rw [cl_eq R V, ult_eq R V, covariance_affine_affine hR hV, hr, hc, hv, moments]
+  field_simp; ring
+
+theorem cov_bf_ult : cov[bf p μ R, ult R V; P] = (moments p r c v).covPortfolioTarget := by
+  rw [bf_eq R V, ult_eq R V, covariance_affine_affine hR hV, hr, hc, hv, moments]; ring
+
+variable (hp : p ≠ 0) (hRm : P[R] = p * μ) (hVm : P[V] = (1 - p) * μ)
+include hp hRm hVm
+
+/-- **The blend's mean squared error is `errVar`**: for any square-integrable `R`, `V` with
+`E R = p μ`, `E V = (1 - p) μ` and second moments `r`, `c`, `v`,
+`E[(Z · CL + (1 - Z) · BF - U)²] = (moments p r c v).errVar Z`. -/
+theorem mse_blend (z : ℝ) :
+    P[fun ω => (z * cl p R ω + (1 - z) * bf p μ R ω - ult R V ω) ^ 2]
+      = (moments p r c v).errVar z := by
+  have hRi : Integrable R P := hR.integrable (by norm_num)
+  have hVi : Integrable V P := hV.integrable (by norm_num)
+  refine (moments p r c v).integral_sq_blend_sub (μ := μ) ?_ ?_ ?_ ?_ ?_ ?_
+    (var_cl hR hV hr hc hv) (var_bf μ hR hV hr hc hv) (var_ult hR hV hr hc hv)
+    (cov_cl_bf μ hR hV hr hc hv) (cov_cl_ult hR hV hr hc hv) (cov_bf_ult μ hR hV hr hc hv) z
+  · rw [cl_eq R V]; exact memLp_affine hR hV _ _ _
+  · rw [bf_eq R V]; exact memLp_affine hR hV _ _ _
+  · rw [ult_eq R V]; exact memLp_affine hR hV _ _ _
+  · simp only [cl]; rw [integral_div, hRm]; field_simp
+  · simp only [bf]; rw [integral_add hRi (integrable_const _), hRm]; simp; ring
+  · simp only [ult]; rw [integral_add hRi hVi, hRm, hVm]; ring
+
+/-- **`Z*` minimises the true mean squared error** among blends of CL and BF. -/
+theorem bestZ_mse_optimal (hp1 : p ≠ 1) (hr0 : 0 < r) (z : ℝ) :
+    P[fun ω => ((moments p r c v).bestZ * cl p R ω + (1 - (moments p r c v).bestZ) * bf p μ R ω
+        - ult R V ω) ^ 2]
+      ≤ P[fun ω => (z * cl p R ω + (1 - z) * bf p μ R ω - ult R V ω) ^ 2] := by
+  rw [mse_blend μ hR hV hr hc hv hp hRm hVm, mse_blend μ hR hV hr hc hv hp hRm hVm]
+  exact bestZ_optimal hp hp1 hr0 c v z
+
+/-- **…and among all affine predictors `μ + β (R - p μ)` with mean `μ`**: the blend at `Z*` is
+the BLUP of the ultimate given the reported amount (prior mean known). -/
+theorem bestZ_mse_le_affine (hp1 : p ≠ 1) (hr0 : 0 < r) (β : ℝ) :
+    P[fun ω => ((moments p r c v).bestZ * cl p R ω + (1 - (moments p r c v).bestZ) * bf p μ R ω
+        - ult R V ω) ^ 2]
+      ≤ P[fun ω => (μ + β * (R ω - p * μ) - ult R V ω) ^ 2] := by
+  have h : (fun ω => (μ + β * (R ω - p * μ) - ult R V ω) ^ 2)
+      = fun ω => ((p * (β - 1) / (1 - p)) * cl p R ω
+          + (1 - p * (β - 1) / (1 - p)) * bf p μ R ω - ult R V ω) ^ 2 := by
+    funext ω; simp only [cl, bf]; rw [affine_eq_blend hp hp1]
+  rw [h]
+  exact bestZ_mse_optimal μ hR hV hr hc hv hp hRm hVm hp1 hr0 _
+
+end Moments
+
+end Benktander
+end Credibility
