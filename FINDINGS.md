@@ -128,6 +128,8 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
 | 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
 | 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
+| 83 | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
+| 84 | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
 | 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
@@ -1831,7 +1833,42 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    0.02 (split 147 < per cover 164 < joint 185) and 0.05/0.1. Counterexample to "split is safe": at the default it is
    worse than the chain ladder alone for the month's total (126 vs 118), since nine independent `z`s shrink a shared
    level nine times. **Not covered:** the PSD projection (the formula overstates the joint fit's price where `Λ̂` is clipped
-   a lot: 311 predicted vs 185 at levelSd 0.02); pattern-estimation error; noise correlated across slices (layers of the
-   same claims: then `S̄ⱼ` needs cross terms, Finding 59's per-pair counts); the coupled (claim-count) draw. **For
+   a lot: 311 predicted vs 185 at levelSd 0.02); pattern-estimation error; noise correlated across slices and the coupled
+   (claim-count) draw: both in Finding 84. **For
    practice:** on a triangle by cover × layer, blend each cover's layers jointly (3 × 3) unless the fitted level spread is
    tiny next to the noise; the panel's `J*` says how many accident months the joint fit needs.
+
+84. **Slices of a triangle with noise shared by a cover's layers, and with incurred built from claim counts
+   (numerical: `app/slices.js`, `app/slices.test.js`; no Lean).** 2026-12-06, follow-up of Finding 83's "not covered".
+   **Correlated noise.** A claim hits several layers in the same month, so increments of a cover's layers share noise:
+   `Cov(Δxₜₖ, Δxₜₗ) = σₖₗ·w√(ΔpₜₖΔpₜₗ)` (the Development world's `noiseRho = ρ`: `σₖₗ = ρσₖσₗ`). In per-volume
+   increments `uₜₖ = Δxₜₖ/(wΔpₜₖ)` that is eq. (39)'s convention with a volume `vₜₖ = wΔpₜₖ` per slice, so the
+   chain-ladder ultimates get `S̄ⱼ,ₖₗ = σₖₗ·Σₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` (still PSD: a Schur product). The layers have
+   different patterns, so the weighted cross-products are not `(nⱼ − 1)σₖₗ`: their mean is
+   `(nⱼ − 2 + R²/(VₖVₗ))σₖₗ`, `R = Σₜ√(vₜₖvₜₗ)`, Finding 59's per-pair count with the development months as the
+   years; `σ̂ₖₗ = ΣⱼQⱼₖₗ/ΣⱼNⱼₖₗ` is unbiased given the pattern (each cover's 3 × 3 `σ̂` projected to PSD).
+   **Price:** `S̄ⱼ = σ̂ ∘ sfacⱼ` moves `S̄ᵢ` by `Δσₐᵦ·sfacᵢₐᵦ` and `Λ̂` by `−Δσₐᵦhₐᵦ`, `hₐᵦ = Σπⱼ(1 − πⱼ)sfacⱼₐᵦ/c`;
+   the noise part is `Σ_qq' Cov(σ̂_q, σ̂_q')φ_qᵀMφ_q'`, `φ_q[a] = hₐᵦuᵦ + sfacᵢₐᵦzᵦ` (and symmetrically), with
+   `Cov(σ̂)` exact given the pattern under normal noise (Isserlis on the within-month residuals; `2σ⁴/n_S` on the
+   diagonal, so Finding 83's term is the case `ρ = 0`). Left out: `Cov(σ̂ₐᵦ, cohort means)`, zero unless two
+   correlated slices have non-proportional patterns. **Checks** (`S = 12`, `ρ = 0.5`): `σ̂` unbiased within 2%
+   (1500 draws), `Cov(σ̂)` within Monte Carlo error, the noise price 1.02–1.07 × the Monte Carlo excess from `σ̂`
+   alone. Default world (`levelSd 0.15`, noise 0.3), % of the joint floor, predicted / 400 draws, cross terms fitted:
+   `ρ = 0.5`: split 124 / 129, per cover 110 / 114, joint 123 / 120; `ρ = 0.8`: 171 / 181, 127 / 127, 161 / 143
+   (joint: Finding 83's PSD gap). **Ignoring the cross terms** (diagonal `S̄`, Finding 83's fit) costs per cover
+   132 vs 114 at `ρ = 0.5` and 196 vs 127 at `ρ = 0.8` (joint alike; split never uses them): the noise covariance
+   then lands in `Λ̂`'s off-diagonal (`+Σπ(1 − π)S̄ⱼ,ₖₗ/c`), and the blend credits shared noise as a shared level.
+   Fitting them when `ρ = 0` costs nothing visible (109 both ways). So the fit now estimates them by default.
+   **Coupled draw** (`DV.draw(world, rng, { coupled: true })`: counts with a frequency shock, gamma sizes with a
+   severity shock, each claim revealed along the incurred pattern; `data.level` = frequency × severity shock).
+   Here the increment of month `a` is `(dF/G)·(sizes of the claims reported by a)`: once a month's claims are in,
+   its increments move together, so the noise persists across development months and the within-month residuals
+   barely see it. The fitted `S̄ⱼ` is 17–180 × smaller than the actual `Var(yⱼₖ − θⱼₖ)` (default world, 400 draws,
+   true pattern), all three fits stay at 96–100% of the chain ladder's error, and Cape Cod alone is 30–50 × better.
+   Cross-layer noise correlations come out ≈ 0 there (each layer has its own claim stream: Finding 54).
+   **Not covered:** a noise estimate that sees persistent claim noise (from the counts, `Var ∝ N·E[Y²]` as in
+   Findings 71–72, or from the spread across accident months with `S̄ⱼ ∝ 1/(wⱼpⱼ)` and an unknown scale, which the
+   mix of maturities may identify); the misspecified fit's risk in closed form. **For practice:** on a triangle by
+   cover × layer, estimate the noise covariance of a cover's layers (per-pair count) before blending them jointly;
+   and check that increments within an accident month are not driven by one set of reported claims (case reserves
+   set once), or the within-month noise estimate, and every credibility weight built on it, is far too optimistic.

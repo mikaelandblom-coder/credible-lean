@@ -1900,6 +1900,15 @@ severity) are such predictors, and so is the matrix blend.
   Numerical only (app); on the Development world the per-cover fit is best unless the level shock is tiny.
 \end{remark}
 
+\begin{remark}[Finding 84: noise shared by a cover's layers; claim-count data]
+  When a claim hits several layers in the same month, $\bar S_j$ gets cross terms
+  $\sigma_{kl}\sum_t\sqrt{\Delta p_{tk}\Delta p_{tl}}/(w_jp_{jk}p_{jl})$. The layers have different patterns, so the
+  pooled within-month cross-products estimate $\sigma_{kl}$ only after division by the per-pair count
+  $n_j - 2 + R^2/(V_kV_l)$ of Finding~59. Ignoring them puts the shared noise into $\hat\Lambda$ and costs the per-cover fit
+  up to a third of its error in the app's world. When the incurred is built from reported claims, the noise persists
+  across development months and the within-month estimate is far too small. Numerical only (app).
+\end{remark}
+
 \begin{remark}[Finding 66: where to put a large-loss cap]
   A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
   Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean

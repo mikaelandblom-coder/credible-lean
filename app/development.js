@@ -36,7 +36,9 @@
   const COUNT_SPEED = 0.4;
   const THETA_N = THETA.map((row) => row.map((t) => COUNT_SPEED * t));
 
-  const DEFAULTS = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, seed: 1 };
+  /** noiseRho: correlation of the increment noise between the layers of one cover at the same development month (claims hit
+   *  several layers at once; Finding 83's follow-up). 0 draws exactly the default stream. */
+  const DEFAULTS = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, noiseRho: 0, seed: 1 };
 
   function makeWorld(over) {
     const params = Object.assign({}, DEFAULTS, over || {});
@@ -77,22 +79,26 @@
   /**
    * One data set: for every accident month, cover and layer, the cumulative incurred at each development month seen so far.
    * The level shock (lognormal, one per accident month and cover, shared by its layers) moves the whole pattern;
-   * the noise of an increment has variance noise² · rate · volume · (increment of F).
+   * the noise of an increment has variance noise² · rate · volume · (increment of F); with params.noiseRho = ρ > 0 the
+   * layers of a cover share a part of it at each development month (normal z = √ρ·z₀ + √(1 − ρ)·zₗ, correlation ρ).
    * `level[s][c]` keeps the shocks (the truth of app/slices.js, never shown to a fit).
    */
   function draw(world, rng, opts) {
     if (opts && opts.coupled) return drawCoupled(world, rng, opts);
     const withN = !(opts && opts.counts === false), { S, params } = world, cells = [], level = [];
+    const rho = params.noiseRho || 0;
     for (let s = 0; s < S; s++) {
       level.push([]);
       for (let c = 0; c < COVERS.length; c++) {
         const lvl = Math.exp(params.levelSd * rng.normal() - params.levelSd * params.levelSd / 2);
         level[s].push(lvl);
+        const z0 = rho > 0 ? Array.from({ length: S - s }, () => rng.normal()) : null;
         for (let l = 0; l < LAYERS.length; l++) {
           let x = 0, prev = 0;
           for (let a = 0; a <= S - 1 - s; a++) {
             const F = 1 - Math.exp(-(a + 1) / THETA[c][l]), dF = F - prev;
-            x += world.w[s] * RATE[c][l] * lvl * dF + params.noise * Math.sqrt(RATE[c][l] * world.w[s] * dF) * rng.normal();
+            const z = rho > 0 ? Math.sqrt(rho) * z0[a] + Math.sqrt(1 - rho) * rng.normal() : rng.normal();
+            x += world.w[s] * RATE[c][l] * lvl * dF + params.noise * Math.sqrt(RATE[c][l] * world.w[s] * dF) * z;
             prev = F;
             cells.push({ s, a, t: s + a, c, l, w: world.w[s], x, mu: expected(world, s, a, c, l), lvl });
           }

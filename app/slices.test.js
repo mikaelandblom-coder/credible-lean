@@ -141,3 +141,53 @@ test('Layers.breakEvenMoments: a list of S/Wⱼ gives exactly the matrix path (L
   const c = L.breakEvenMoments(Lam, S, W, 4, null, null, { nS: 16 });
   close(c.price, a.price, 1e-12, 'nS = J(T − 1)');
 });
+
+// ---------- noise correlated across a cover's layers (claims hit several layers at once; Finding 83's follow-up)
+
+test('Per-pair count: Finding 59\'s counterexample (volumes (1, 1) and (1, 4): 0.9, not T − 1 = 1)', () => {
+  const row = (a, b) => [a, b].concat(new Array(P - 2).fill(1)), Sig = diagM(ones);
+  const sc = SL.sigmaCov(Sig, [[row(1, 1), row(1, 4)]], [1], [[0, 0], [0, 1]]);
+  close(sc.N[0], 1, 1e-12, 'diagonal: n − 1'); close(sc.N[1], 0.9, 1e-12, 'cross: T − 2 + R²/(VₐVᵦ)');
+});
+
+test('Correlated noise: σ̂ (variances and a cover\'s covariances) unbiased given the pattern; Cov(σ̂) exact; S̄ has the cross terms', () => {
+  const w = D.makeWorld({ S: 12, noiseRho: 0.5 }), mom = SL.trueMoments(w), r = E.rng(5), n = 1500, pairs = mom.sigCov.pairs;
+  assert.equal(pairs.length, 18);
+  close(mom.Sbar[3][0][1], mom.Sig[0][1] * sum(mom.dp[3].map((x) => Math.sqrt(x[0] * x[1]))) / (w.w[3] * mom.p[3][0] * mom.p[3][1]), 1e-12, 'S̄ cross term');
+  assert.equal(mom.Sbar[3][0][3], 0, 'none across covers');
+  close(mom.sigCov.C[0][0], 2 * mom.Sig[0][0] ** 2 / mom.nS, 1e-9, 'diagonal: 2σ⁴/n_S');
+  const xs = [];
+  for (let d = 0; d < n; d++) { const f = SL.fit(D.draw(w, r, { counts: false }), { p: mom.p }); xs.push(pairs.map(([a, b]) => f.Sig[a][b])); }
+  const mean = pairs.map((_, q) => sum(xs.map((x) => x[q])) / n);
+  pairs.forEach(([a, b], q) => close(mean[q] / mom.Sig[a][b], 1, 0.02, `σ̂ ${a}${b}`));
+  const cv = (q, q2) => sum(xs.map((x) => (x[q] - mean[q]) * (x[q2] - mean[q2]))) / (n - 1), ix = (a, b) => pairs.findIndex((x) => x[0] === a && x[1] === b);
+  for (const [q, q2] of [[ix(0, 1), ix(0, 1)], [ix(0, 0), ix(0, 1)], [ix(3, 4), ix(4, 4)], [ix(6, 7), ix(6, 8)]]) close(cv(q, q2) / mom.sigCov.C[q][q2], 1, 0.12, `Cov(σ̂) ${pairs[q]} ${pairs[q2]}`);
+});
+
+test('Correlated noise: the price\'s noise term matches the Monte Carlo excess from σ̂ alone (via S̄ and Λ̂\'s correction), each fit', () => {
+  const w = D.makeWorld({ S: 12, noiseRho: 0.5 }), mom = SL.trueMoments(w), r = E.rng(6), n = 600, Wall = sum(w.w), c = sum(mom.pi.map((x) => x * (1 - x)));
+  const ex = { split: 0, cover: 0, joint: 0 };
+  const Z0 = {}; for (const id in ex) Z0[id] = mom.Sbar.map((Sb) => SL.blockZ(mom.Lam, Sb, SL.BLOCKS[id], false));
+  for (let d = 0; d < n; d++) {
+    const f = SL.fit(D.draw(w, r, { counts: false }), { p: mom.p });
+    const Lh = mom.Lam.map((row, a) => row.map((x, b) => x - sum(mom.pi.map((p, j) => p * (1 - p) * (f.Sbar[j][a][b] - mom.Sbar[j][a][b]))) / c));
+    for (const id in ex) w.w.forEach((wi, i) => {
+      const Z1 = SL.blockZ(Lh, f.Sbar[i], SL.BLOCKS[id], false), G = mom.Lam.map((row, a) => row.map((x, b) => x + mom.Sbar[i][a][b]));
+      const om = ones.map((_, k) => sum(ones.map((__, t) => Z1[t][k] - Z0[id][i][t][k])));
+      ex[id] += wi / Wall * sum(om.map((x, a) => x * mv(G, om)[a])) / n;
+    });
+  }
+  for (const id in ex) close(ex[id] / SL.risk(mom, id).noise, 1, 0.12, id);
+});
+
+test('Correlated noise (ρ = 0.8): the prediction holds for split and per cover, and ignoring the cross terms costs (Monte Carlo)', () => {
+  const w = D.makeWorld({ noiseRho: 0.8 }), v = SL.verdict(SL.trueMoments(w)), s = SL.simulate(w, 200, 1), sn = SL.simulate(w, 200, 1, null, { fit: { cross: 'none' } });
+  for (const id of ['split', 'cover']) close(s[id].mse / v.fits[id].risk, 1, 0.15, id);
+  assert.ok(s.cover.mse < 0.8 * sn.cover.mse, `per cover: ${s.cover.mse} with cross terms vs ${sn.cover.mse} without`);
+  assert.ok(Math.abs(s.split.mse - sn.split.mse) < 1e-12, 'split never uses them');
+});
+
+test('Coupled draw (incurred from claim counts): the fit runs; its within-month S̄ misses the persistent claim noise, so all three fits stay near the chain ladder', () => {
+  const w = D.makeWorld({}), s = SL.simulate(w, 40, 3, null, { draw: { coupled: true } });
+  for (const id of ['split', 'cover', 'joint']) { assert.ok(Number.isFinite(s[id].mse)); assert.ok(s[id].mse > 0.5 * s.own.mse && s.pool.mse < 0.2 * s[id].mse, id); }
+});
