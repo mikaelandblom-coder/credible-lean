@@ -1787,3 +1787,13 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (iv) One REML-style step: small and mixed (`P(V̂ar R ≤ 0)` 10 → 6% in the base world at `N = 7`, up 18 → 20% when noise-dominated; no change at `Z* ≥ 1`). (v) The unclipped mean square is dominated by rare huge `Ẑ` (up to `10⁴-10⁵ %`); clipped to `[0, 1]` is the only usable version.
    **Worlds:** six, normal noise, given loadings, `W = I`. **For practice:** do not ship a shrunken `Ẑ_k` with fixed `k`; report `Z = p` (and CL when `Z*` is believed ≥ 1) and `Ẑ` with `V̂` beside it, or use `k̂` as a compromise that never wins at either end.
    App: no change (PLAN Pending). Not done: REML to convergence; a rule choosing between `p` and `Ẑ` from a data-driven `δ` (pretest thresholds beyond `t = 1, 2`); loadings estimated.
+   fixed rules (BF, `Z = p`, CL) next to it, read a `Ẑ` well above 1 as a sign for CL or beyond, and shrink or clip `Ẑ` (not studied). Not done: shrinking `Ẑ` towards `p`; REML iteration; both-sided-invariant rank-two forms; loadings estimated.
+82. **The joint blend's γ̂ is not stable at typical J (study S135, `studies/runs/gamma-stability.js`; numerical).** 2026-12-06, exploration, the gate left by Finding 68 ("not yet tested:
+   whether `γ̂` is stable on data", `notes/variance-blend.md` §7). `γ̂` (and `κ̄̂₃`) by S114's linear moment equation `E[(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)] = γ + κ̄₃/Wⱼ`, in the Regions world with
+   variances that follow means (cohorts differ in claim rate, `σⱼ² ∝ μⱼ`, `γ > 0`: the best case), `J = 10..50`, `T = 3, 5`, volumes 50-1000, 1000 draws per cell: `sd(γ̂)/mean(γ̂)` is
+   1.27-2.71 at `J ≤ 20` (every one of 12 cells above 1, the owner's threshold) and 0.91-1.95 at `J = 30..50`; `P(γ̂ ≤ 0)` is 35-69% at `J ≤ 20` and 27-47% at `J ≥ 30`; median `γ̂/γ`
+   0-0.7: biased low (the clip `|γ̂| ≤ τ̂β̂` and `κ̄̂₃ ≥ 0` pull it down) and wide. More volume does not fix it: it is `γ`, a covariance of two small things (`τ²` and `β²` against the
+   volume noise), that is estimated, and the per-cohort product `(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)` has relative noise of order one. Where `γ = 0` (the engine's Regions world, the Development world,
+   which has no cohort-level heterogeneity) `γ̂ ≤ 0` in 48-86%: the fit sees nothing and says nothing. **For practice:** the joint blend with an estimated `γ` is not an app option at these
+   `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%) comes from the scalar κ form and own variances, which need no `γ`. If someone needs the joint blend, fix `ρ` by
+   a prior or use the scalar fallback (S114). **Not tried:** a log or power-`p` joint blend, `J > 50`, a shrunk `ρ̂`. Blueprint remark under Finding 70 (`20-cumulants.tex`).

@@ -393,8 +393,7 @@ Finished items are in `studies/PLAN-done.md`.
 - Loadings per cell (2026-12-06, `Factor.blupL_optimal`): if the app ever shows development lags, a per-lag loading `Lₐ` in the factor step is now covered by the proofs (`KL_posDef`); fitting `Lₐ/L₁₀` needs lag-a and lag-10 cells of the same AY (not in a ten-AY triangle).
 - Finding 74 (2026-12-06): if the app shows several development lags, rescale each cell by its loading (`Factor.blupL_eq_rescale`) rather than scaling a single-lag forecast.
 - Finding 75 (2026-12-06): if the app shows lags, a diagnostic "cost of ignoring loadings ≤ Σ (w/s²) g²" (`Factor.predMseL_naive_sub_le`), flagging large offsetting naive weights across lags.
-- Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
-  once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
+- Finding 68 / 82 (2026-12-06, S135): the joint `(μⱼ, σⱼ²)` blend is **not** an app option: `γ̂` is not stable (sd/mean 1.3–2.7 at `J ≤ 20` even where variances follow means, `P(γ̂ ≤ 0)` 35–69%). Revisit only if a log or power-`p` form, a prior on `ρ`, or `J > 50` data changes that; the −7 ± 2% per-company variance gain (S86, S126) is already in the κ and own-variance fits.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
