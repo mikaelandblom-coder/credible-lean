@@ -26,7 +26,6 @@ page target is dropped: it is a reference, not a read.
 
 ## Pending
 
-- [ ] `res:spanClosed` (handbook.tex ~l.2120): update the watch-out (now says only E[Tψ̂|N] is proved): also proved are E[ψ̂|N] = m_Y (`condExp_bsSev`), E[ψ̂²|N] = a(N) (`condExp_sq_bsSev`) and E[ψ̂ψ|N] = a(N) (`condExp_mul_psi_bsSev`, with ψ a variable and E[ψ|N] = m_Y, E[Tψ|N] = N(m_Y²+τ_Y²) as hypotheses); add the three `\lean{}` links. E[Tψ|N] is that hypothesis, so nothing is left open.
 (Results proved since the last handbook update that may belong here.)
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

@@ -2128,10 +2128,13 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   \]
   and $h = \mathbb E[r\varphi\psi]$ needs the rate only through $\mathbb E[\varphi\,g(N, Z)]$, $g \in \{1, N, a(N), N a(N), Z a(N)\}$.
   \lean{Credibility.FreqSev.condExp_mul_bsSev}
+  \lean{Credibility.FreqSev.condExp_bsSev}
+  \lean{Credibility.FreqSev.condExp_sq_bsSev}
+  \lean{Credibility.FreqSev.condExp_mul_psi_bsSev}
 \end{result}
 \use Fill $G$ from the fitted $(m_Y, \tau_Y^2, \sigma^2)$ and the moments of $(N, Z)$; estimate $h$ from next period's counts.
 \begin{caveat}
-  Only the entry $\mathbb E[T\hat\psi \mid N] = N\mu_2$ is proved in Lean (from the first two conditional moments of $T$); the rest of $M(N)$ is the same algebra, not formalized.
+  Every entry of $M(N)$ is proved in Lean except the two moments of $T$ given $N$, which are inputs: $\mathbb E[\hat\psi \mid N] = m_Y$, $\mathbb E[\hat\psi^2 \mid N] = a(N)$ and $\mathbb E[T\hat\psi \mid N] = N\mu_2$ follow from them. The Lean statement for $\hat\psi\,\psi$ takes $\psi$ as a variable with $\mathbb E[\psi \mid N] = m_Y$ and $\mathbb E[T\psi \mid N] = N\mu_2$ as hypotheses; those two are model assumptions, not left-over work.
 \end{caveat}
 
 \begin{result}[$(N, Z)$ is sufficient under zero-modified counts]\label{res:suffNZ}
