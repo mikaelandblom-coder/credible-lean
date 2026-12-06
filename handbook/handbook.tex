@@ -2381,6 +2381,12 @@ estimate, BF the portfolio's, $U$ the target). Benktander's method is the blend 
 \begin{caveat}
   \emph{When $\hat Z$ pays (Finding 80; studies S132, S133, simulation).} From one triangle $\hat Z$ is noisy: $\widehat{\Var R} \le 0$ in 38\% of triangles at $N = 5$, 0.7\% at $N = 10$ (MINQUE, $W = I$). It helps only when $Z^\ast$ is far from $p$, e.g.\ $Z^\ast \ge 1$ (level-dominated: $\hat Z$ 15--629\% excess against $Z = p$ 53--1318\%); with $Z^\ast$ near or below $p$ it never beat $Z = p$ or BF. Clipped at 1 it never beats chain ladder when $Z^\ast > 1$. Report BF, $Z = p$ and CL next to it.
 \end{caveat}
+\begin{caveat}
+  \emph{Shrinking $\hat Z$ towards $p$ does not help (Finding 81; study S134, simulation).} Along $Z_k = p + k(\hat Z - p)$ the blend's
+  mean square error is a parabola in $k$, minimal at $k_{\mathrm{opt}} = (Z^\ast - p)\,\mathbb E(\hat Z - p)/\mathbb E(\hat Z - p)^2$
+  (with $\hat Z$ unbiased of variance $V$: $\delta^2/(\delta^2 + V)$, $\delta = Z^\ast - p$; not proved in Lean). For MINQUE's $\hat Z$ (biased towards 0, heavy-tailed) the best $k$ on a grid is $0$ where $Z^\ast \lesssim p$ and $1$ where $Z^\ast \ge 1$, rarely between;
+  $k = 0.5$ costs 2--5\% excess where $Z = p$ costs 0--2\%, and keeps 25--40\% of the gain at $Z^\ast \ge 1$. Use $Z = p$ (or CL if $Z^\ast \ge 1$ is believed); show $\hat Z$ with its spread, not blended with $p$.
+\end{caveat}
 
 % ===========================================================================
 \appendix
@@ -2669,6 +2675,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Model.quad_add_mulVec_of_invariant}
   \lean{Credibility.Factor.variance_quad_rk1_add_mulVec}
   \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}
+  \item[{81. Shrinking $\hat Z$ towards $p$ gives no interior optimum.}] Along $Z_k = p + k(\hat Z - p)$ the best $k$ is $0$ (where $Z^\ast \lesssim p$) or $1$ (where $Z^\ast \ge 1$), rarely between (simulation, S134, six worlds, $N = 5$--$10$); a fixed $k = 0.5$ is worse than $Z = p$ in the first case and keeps 25--40\% of the gain in the second. The James--Stein $k = d^2/(d^2 + \hat V)$ is a compromise, never the best end. A statement for every $\hat Z$ with second moment, $k_{\mathrm{opt}} = (Z^\ast - p)\,\mathbb E(\hat Z - p)/\mathbb E(\hat Z - p)^2$, is a Lean target, not proved.
 \end{description}
 
 \end{document}
