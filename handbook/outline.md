@@ -27,7 +27,6 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- Finding 73: loss bound of split vs totals, `MSE(split) ≤ MSE(totals) + τ_Y² E[z_Y(φ̂ − φ̄)²]` (`FreqSev.split_le_totals_add`, `integral_sq_mul_bsSev_sub_le`), watch-out "split can lose when CV(ψ) is large and claims within a cohort are alike"; appendix "Findings" line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
