@@ -1,0 +1,32 @@
+counts: 5639 entity-years, mean count 1.110, zero share 70.2%; Poisson zero share at the pooled rate 62.2%, at each entity's own rate 69.0%; entities with no claim in 5 years 469 of 1227 (38.2%)
+
+stack weights per held-out year (unsplit, fs+bal [, split]): blend2 | blend3
+  2006: 0.87 0.13 | -0.96 0.05 1.92
+  2007: 1.00 0.00 | -0.72 -0.00 1.72
+  2008: 1.00 0.00 | -0.08 0.00 1.08
+  2009: 0.94 0.06 | -0.85 0.02 1.83
+  2010: 1.01 -0.01 | -0.41 0.01 1.40
+
+held out (leave one year out), coverage-weighted, pool = 100:
+                  pool unsplit/years   split/years      freq×sev        fs+bal        blend2        blend3
+MSE              100.0         100.0          99.9         101.9         102.2         100.0          99.9
+MAE              100.0          98.9          96.6          93.5          99.0          98.5          95.3
+pred/act         0.998         1.006         0.977         0.907         1.004         1.005         0.960
+
+MSE difference, % of pool, ± entity-clustered SE:
+  split/years    vs unsplit/years    -0.03 ± 0.03
+  freq×sev       vs unsplit/years     1.96 ± 1.06
+  fs+bal         vs unsplit/years     2.21 ± 1.11
+  blend2         vs unsplit/years    -0.00 ± 0.02
+  blend3         vs unsplit/years    -0.03 ± 0.05
+  blend2         vs fs+bal           -2.21 ± 1.10
+  blend3         vs split/years       0.00 ± 0.03
+
+MAE difference, % of pool, ± entity-clustered SE:
+  split/years    vs unsplit/years    -2.30 ± 0.79
+  freq×sev       vs unsplit/years    -5.39 ± 6.05
+  fs+bal         vs unsplit/years     0.16 ± 6.36
+  blend2         vs unsplit/years    -0.36 ± 0.49
+  blend3         vs unsplit/years    -3.56 ± 1.40
+  blend2         vs fs+bal           -0.52 ± 5.94
+  blend3         vs split/years      -1.26 ± 0.62

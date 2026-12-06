@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S123 | `runs/lgpif-freqsev.js` | Practice, LGPIF held out: the product (rescaled), BS on the totals, the layer split and S119-style stacked blends (stack weights from an inner leave-one-year-out). Zeros 70.2% against Poisson 62.2% (pooled) but 69.0% at each entity's own rate: entity heterogeneity, not zero-inflation. MSE separates nothing (blend2 −0.00 ± 0.02 vs totals; product +2.2 ± 1.1); the totals/product blend puts weight ≈ 1.00 on the totals (never loses, never gains); the three-way blend gains MAE −3.6 ± 1.4 only with extrapolating weights (totals −0.1 to −1.0, split 1.1–1.9) and under-prices 4% |
 | S122 | `runs/freqsev-mixed-poisson.py` | Finding 73: split vs BS on totals under mixed Poisson counts, exact sums: two-point 1.028/1.086 (Finding 72) with the loss bound holding; Poisson–lognormal loses only in the corner CV(ψ) 4, σ/m_Y ≤ 0.3 (CV(φ) 1: 1.003, 1.25: 1.027, 2: 1.045), never above 1.0000 with CV(ψ) ≤ 1, per-claim CV ≥ 1 |
 | S121 | `runs/span-fitted.js` | S120 with Finding 72's closed form (G from the fitted severity numbers and (N, Z); h = E[φ g(N, Z)] from held-out counts, fold prices averaged): better than stacking in 3 of 4 worlds, but at J 200, T 5 still behind the product (Δ +0.02 to +0.49, all within 1.5 SE); ahead at T 10 (0.72 vs 0.86, Δ −0.14 ± 0.12) and at J 1000, T 10 (0.82 vs 0.90, Δ −0.084 ± 0.022) |
 | S120 | `runs/span-fitted.js` | Finding 72's span pricer with coefficients from the data (held-out-year stacking on the app's layers world): ties the product in the default world (Δ −0.010 ± 0.014); in zero-inflated worlds (π 0.9, CV(λ) 3, J 200) loses to it by 10–50% (2.3–3.2 SE); even oracle coefficients from 40 000 cohorts lose out of sample in 3 of 4; the fitted product beats the totals there (0.72–0.93) |
@@ -2101,3 +2102,19 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     CV(ψ) 1–4, σ/m_Y 0.1–0.3: 0.98 (CV(φ) 0.5), 1.003 (1), 1.027 (1.25), 1.040 (1.5), 1.045 (2; also 1.034 at CV(φ) 3 in a scratch run).
   *General:* proved: the loss bound holds for every count law (`FreqSev.split_le_totals_add`, res:splitLoss); the lognormal numbers only place the losses in a corner (heavy rate heterogeneity, cohorts' mean severities far more spread than claims within a cohort).
 
+- S123. *[numerical]* **Finding 72's product and S119's blend on LGPIF** (owner 2026-12-06; exploration). `runs/lgpif-freqsev.js`
+    (reuses S93's data and moments; run takes 4 s). Same held-out design as S93 (leave one year out, coverage-weighted,
+    pool = 100; entity-clustered SE). **Counts:** 70.2% of 5,639 entity-years have no claim; Poisson at the pooled rate gives
+    62.2%, at each entity's own rate 69.0%, so the excess zeros are entity heterogeneity (38% of entities claim-free in five
+    years), not a zero-inflated mixture; claim counts are overdispersed ×1.9–3.1 per band (S93). One policy per entity-year, so
+    there is no `Z` (claim-free policies) statistic: S119's span reduces to blends of candidate prices. **Blends:** weights from
+    an inner leave-one-year-out in the training years, sum to one. blend2 (totals, rescaled product): weight on the product
+    0.00–0.13, MSE −0.00 ± 0.02 and MAE −0.36 ± 0.49 against the totals, so it never loses (S119's guarantee) and gains nothing.
+    blend3 (adds the layer split): weights totals −0.96…−0.08, split 1.08–1.92, product ≈ 0: an extrapolation of the split,
+    MAE −3.56 ± 1.40 against the totals but −1.26 ± 0.62 against the split alone, pred/act 0.960 (MAE rewards under-pricing
+    here, S97), MSE no different. Product alone: MSE +2.2 ± 1.1 against the totals (S93). **Reading.** On LGPIF the product's
+    level bias and noisy cross-moments dominate, and the claim-count signal the product would add is small
+    (Λ̂ only in the lowest layer); the span guard behaves as designed (never worse than the totals) but there is nothing to gain
+    from frequency × severity here. The split on layers remains the only gain, and it is on MAE. No finding: nothing
+    contradicts Finding 72 or S119 (their worlds have Z and a rate-heterogeneous cohort of many policies).
+    *Not tested:* a dataset with policy-level counts and `Z` (PLAN.md:400 stays open).
