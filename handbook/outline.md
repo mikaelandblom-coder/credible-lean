@@ -30,6 +30,7 @@ page target is dropped: it is a reference, not a read.
 - (2026-12-06) BF/CL/Benktander (Finding 76, `Benktander.bestZ_eq`, `bestZ_noise`, `bestZ_mack`, `bestZ_biased`): best CL weight `Z* = p Cov(V,R)/((1−p) Var R)`; noise form; Mack's `p(τ²−s²)/(pτ²+(1−p)s²)`; Benktander is `Z = p`; prior bias `δ`: `(rZ* + p²δ²)/(r + p²δ²)`. New section "Reserving"; appendix Findings line for 76.
 - (2026-12-06) Finding 76, multi-cell form (`Factor.benktander_bestZ`, true MSE `Benktander.bestZ_mse_optimal`, `Factor.Cells.benktander_mse_optimal`): with `R` = a row's observed cells (indicator `s`), `Z* = p sᵀℓ/((1−p) sᵀKs)` read off the cell model's `K`, `ℓ`. Goes into the new "Reserving" section.
 - (2026-12-06) Finding 76, plug-in (`Factor.benktander_bestZ_plugIn`, `Model.henderson_plugIn_unbiased`): `Ẑ = p·(sᵀℓ)^/((1−p)·(sᵀKs)^)`, both moments unbiased by Henderson III given `Γ = γΓ₀`, loadings per cohort; watch-out: a ratio estimator (biased, denominator may be ≤ 0). Reserving section.
+- (2026-12-06) Finding 77 (`Factor.hendersonMat_triangle_det_eq_zero`): watch-out under the plug-in `Ẑ`: on a paid triangle with per-cohort parameters Henderson is singular (newest year = one cell; `C`, `s²`, `γλ²` share it); appendix Findings line for 77.
 - (2026-12-06) Change of units: `d*(AᵀKA, AᵀX, Aᵀℓ, x₀) = A⁻¹d*` (`Core.blup_congr`); loadings at
   several lags: rescale cell `p` by `1/aₚ`, predict, map back `d*ₚ = d'ₚ/aₚ` (`Factor.blupL_eq_rescale`).
 - (2026-12-06) Finding 74: same error after rescaling, `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')`

@@ -24,6 +24,12 @@ cells (the model carries it there).
 `ZHat = p · seenCovHat / ((1 - p) · seenVarHat)` is `Z*` with each moment replaced by an
 unbiased estimate (`benktander_bestZ_plugIn`). The ratio itself is not unbiased, and its
 denominator can be `≤ 0` on a given triangle; nothing here bounds its error.
+**But not on a paid triangle** (Finding 77, `hendersonMat_triangle_det_eq_zero`): forms that
+read only the observed cells see the tables only there (`Model.hendersonMat_det_eq_zero_of_support`);
+the newest accident year is one cell, where `Cⱼⱼ` and `sⱼ²` (and `γλⱼ²`) share one entry, so the
+system is singular for every shape, volume, design and choice of forms
+(`hendersonMat_shape_det_eq_zero_of_const_on`). The per-cohort parameters are too many for a
+triangle; a usable plug-in needs pooled parameters.
 Distribution-free throughout.
 -/
 
@@ -68,6 +74,21 @@ theorem henderson_eq_of_support {Q V : L → Matrix (J × T) (J × T) ℝ} {obs 
     · rw [hX x hxy.1, hX y hxy.2]
     · simp [hQ k x y hxy]
   simp only [henderson, h]
+
+/-- **A dependence on the observed cells makes every system on them singular**: if every `Qₖ`
+vanishes outside the observed cells and some `c ≠ 0` has `Σₗ cₗVₗ = 0` there, then `Hc = 0`.
+The basis need only be dependent where the forms look (e.g. on a triangle). -/
+theorem hendersonMat_det_eq_zero_of_support {Q V : L → Matrix (J × T) (J × T) ℝ}
+    {obs : J × T → Prop} (hQ : ∀ k x y, ¬ (obs x ∧ obs y) → Q k x y = 0) {c : L → ℝ}
+    (hc : c ≠ 0) (h : ∀ x y, obs x → obs y → linTable V c x y = 0) :
+    (hendersonMat Q V).det = 0 :=
+  exists_mulVec_eq_zero_iff.mp ⟨c, hc, by
+    rw [hendersonMat_mulVec]
+    funext k
+    refine sum_eq_zero fun x _ => sum_eq_zero fun y _ => ?_
+    by_cases hxy : obs x ∧ obs y
+    · rw [h x y hxy.1 hxy.2, mul_zero]
+    · rw [hQ k x y hxy, zero_mul]⟩
 
 end PlugIn
 
@@ -164,6 +185,51 @@ theorem benktanderZHat_eq_of_support
   have h : Model.henderson Q (shapeBasis Γ₀ M.w) X = Model.henderson Q (shapeBasis Γ₀ M.w) X' :=
     Model.henderson_eq_of_support hQ fun x ⟨i, hi⟩ => hi ▸ hX i
   simp only [benktanderZHat, seenCovHat, seenVarHat, tableHat, h]
+
+/-! ### A paid triangle: the system given the shape is singular -/
+
+omit [Fintype T] in
+/-- Where cohort `j` is observed at volume `w j t₀`, its process-noise table is `1/w j t₀` times
+its shock table. -/
+lemma shapeBasis_s2_eq_smul_on {obs : J × T → Prop} (w : J → T → ℝ) {j : J} {t₀ : T}
+    (hw : ∀ t, obs (j, t) → w j t = w j t₀) (x y : J × T) (hx : obs x) :
+    Model.linTable (shapeBasis Γ₀ w)
+      (Pi.single (.inr (.inr (.inl j))) 1 - Pi.single (.inr (.inl s(j, j))) (1 / w j t₀)) x y
+      = 0 := by
+  rw [Model.linTable_single_sub]
+  simp only [shapeBasis, Sym2.eq_iff]
+  by_cases hp : x.1 = j <;> by_cases hq : y.1 = j <;> by_cases ht : x.2 = y.2 <;>
+    simp [hp, hq, ht]
+  rw [← ht, hw x.2 (by rw [← hp]; exact hx), sub_self]
+
+/-- **A cohort seen at one volume makes the system on the observed cells singular**: if every
+form vanishes outside the observed cells and cohort `j`'s observed cells all have the volume
+`w j t₀`, then `sⱼ²` and `Cⱼⱼ` enter what the forms see only through `Cⱼⱼ + sⱼ²/w j t₀`, and
+`det H = 0` for every `Γ₀` and every choice of forms (cf. `hendersonMat_shape_det_eq_zero_of_const`
+on the full grid). -/
+theorem hendersonMat_shape_det_eq_zero_of_const_on {obs : J × T → Prop}
+    (w : J → T → ℝ) {j : J} {t₀ : T} (hw : ∀ t, obs (j, t) → w j t = w j t₀)
+    (hQ : ∀ k x y, ¬ (obs x ∧ obs y) → Q k x y = 0) :
+    (Model.hendersonMat Q (shapeBasis Γ₀ w)).det = 0 := by
+  have hl : (Sum.inr (Sum.inl s(j, j)) : Par J) ≠ Sum.inr (Sum.inr (Sum.inl j)) :=
+    fun h => Sum.inl_ne_inr (Sum.inr_injective h)
+  exact Model.hendersonMat_det_eq_zero_of_support hQ
+    (Model.single_sub_single_ne_zero hl (1 / w j t₀))
+    fun x y hx _ => shapeBasis_s2_eq_smul_on Γ₀ w hw x y hx
+
+/-- **Henderson III given the shape is singular on a paid triangle** (Finding 77): with accident
+years and development lags `0, …, N` and observed cells `j + t ≤ N`, the newest year is seen in
+one cell, so for every `Γ₀` (e.g. AR(1) with a known `φ`), every volume and every choice of forms
+reading only the triangle, `det H = 0`: the hypothesis `hH` of `benktander_bestZ_plugIn` fails. -/
+theorem hendersonMat_triangle_det_eq_zero {N : ℕ} (Γ₀ : Matrix (Fin (N + 1)) (Fin (N + 1)) ℝ)
+    (w : Fin (N + 1) → Fin (N + 1) → ℝ)
+    (Q : Par (Fin (N + 1)) → Matrix (Fin (N + 1) × Fin (N + 1)) (Fin (N + 1) × Fin (N + 1)) ℝ)
+    (hQ : ∀ k x y, ¬ (x.1.val + x.2.val ≤ N ∧ y.1.val + y.2.val ≤ N) → Q k x y = 0) :
+    (Model.hendersonMat Q (shapeBasis Γ₀ w)).det = 0 :=
+  hendersonMat_shape_det_eq_zero_of_const_on Γ₀ Q (obs := fun x => x.1.val + x.2.val ≤ N) w
+    (j := Fin.last N) (t₀ := 0) (fun t ht => by
+      have : t = 0 := Fin.ext (by simp at ht; omega)
+      rw [this]) hQ
 
 end Factor
 

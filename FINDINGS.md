@@ -105,6 +105,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
+| 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1683,7 +1684,30 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (`benktanderZHat_eq_of_support`). Not covered: the ratio is not unbiased and its denominator can be `≤ 0`; loadings
    per development lag (`L j t`, as in `benktander_bestZ`) make the factor part quadratic in the loadings, so the
    plug-in is stated for loadings per cohort only; `p` is still given (from the pattern); Henderson's nonsingularity
-   on a triangle is not checked (cf. Findings 27-29: a cohort season hides `τ²`, which `Z*` needs through `ℓ`).
+   on a triangle fails (Finding 77).
    Literature (§10ax): Mack (2000) and Hürlimann (2009) give `Z` in closed form under their scaling; Saluz, Bühlmann &
    Gisler (2014) estimate still-to-come shares and a credibility CL/BF weight jointly; none checked for a
    distribution-free unbiased moment plug-in of this kind (abstracts only).
+
+77. **On a paid triangle the plug-in `Z*` of Finding 76 has no nonsingular Henderson system (proved; Lean
+   `Factor.hendersonMat_triangle_det_eq_zero`, `hendersonMat_shape_det_eq_zero_of_const_on`,
+   `Model.hendersonMat_det_eq_zero_of_support`, file `BenktanderEstimation.lean`).** 2026-12-06.
+   Expected: with means "accident-year level × pattern" (or row + column), shape `Γ₀` = AR(1) with known `φ`,
+   cells `j + t ≤ N`, MINQUE / Henderson III on the triangle is nonsingular for a few years, as
+   `Factor.benktander_bestZ_plugIn` assumes (`hH`). Found: never, for any `N`, `Γ₀`, volumes, design or forms reading
+   only the triangle. **Counterexample:** the newest year `N` is observed in one cell `(N, 0)`. Restricted to the
+   triangle its tables `Eₙₙ ⊗ I` (for `C_NN`) and `Eₙₙ ⊗ diag(1/w)` (for `s_N²`) are both the single entry at
+   `((N,0),(N,0))`, so `c = e_{s_N²} − e_{C_NN}/w_{N0}` gives `Σ cₗVₗ = 0` on the triangle and `Hc = 0` for every
+   form supported there. (`A_NN = γλ_N²` sits in the same entry, so it is lost too when `Γ₀(0,0) ≠ 0`.) More
+   generally, any cohort observed at one volume only is singular (`…_of_const_on`, the triangle version of
+   `hendersonMat_shape_det_eq_zero_of_const`). **Why it matters for `Z*`:** for the newest year
+   `Var R = A_NN + C_NN + s_N²/w + τ²` is identified only as a sum, but `Cov(V, R) = Σ_{t ≥ 1} b_t(A_NN Γ₀(0,t) + τ²)`
+   needs `A_NN` apart: the row where BF matters most is the one the triangle cannot fit with per-cohort parameters.
+   **Design:** under the additive design (row + column) the row block `I ⊗ 11ᵀ` is `D_row D_rowᵀ`, so `τ²` is lost
+   as well (the mechanism of Finding 27, `Model.hendersonMat_det_eq_zero_of_design`; not instantiated in Lean for this
+   design). Under "level × known pattern" (`D` = row indicator × `pₜ`) `I ⊗ 11ᵀ` is not of that form unless `p` is
+   flat; not pursued, since the newest-year dependence already decides the question.
+   **For practice:** the per-cohort parametrization (`Par J`) is too rich for a triangle; a plug-in needs pooling
+   (loadings or `C`, `s²` shared or structured across cohorts, or the newest year's loading taken from exposure),
+   i.e. a smaller `Par`. Open: the smallest pooled parameter set for which MINQUE on the triangle is nonsingular
+   (candidate check via `Model.minque_det_ne_zero_iff` with `W` on the triangle cells).

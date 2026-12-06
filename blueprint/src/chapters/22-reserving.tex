@@ -276,3 +276,35 @@ estimate.
   cohort. The share $p$ is a given number (from the development pattern), and the error of
   $\hat Z$ is not bounded.
 \end{remark}
+
+\begin{theorem}[Henderson III given the shape is singular on a paid triangle]\label{thm:bf_triangle_singular}
+  \lean{Credibility.Model.hendersonMat_det_eq_zero_of_support,
+        Credibility.Factor.shapeBasis_s2_eq_smul_on,
+        Credibility.Factor.hendersonMat_shape_det_eq_zero_of_const_on,
+        Credibility.Factor.hendersonMat_triangle_det_eq_zero}
+  \leanok
+  \uses{lem:henderson_singular, thm:Factor_henderson}
+  If every form vanishes outside the observed cells and $\sum_lc_lV_l = 0$ on the observed
+  cells for some $c \ne 0$, then $Hc = 0$. If cohort $j$ is observed only at one volume, $s_j^2$
+  and $C_{jj}$ enter the observed cells only through $C_{jj} + s_j^2/w_j$, so the shape system is
+  singular for every $\Gamma_0$ and every choice of forms on those cells. On a paid triangle
+  ($j, t = 0, \dots, N$, observed $j + t \le N$) the newest year is one cell: the hypothesis of
+  Corollary~\ref{cor:bf_plugIn} fails for every $\Gamma_0$ (AR(1) with any $\varphi$), every
+  design and every choice of forms that reads only the triangle.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:henderson_singular, thm:Factor_henderson}
+  $(Hc)_k = \sum_{p,q}(Q_k)_{pq}(\sum_lc_lV_l)_{pq}$ (Lemma~\ref{lem:henderson_singular}), zero
+  term by term. Take $c = e_{s_j^2} - e_{C_{jj}}/w_j$; on the triangle, $j = N$ and $t_0 = 0$.
+\end{proof}
+
+\begin{remark}[Finding 77: the triangle does not separate the newest year's parameters]
+  With one parameter set per cohort ($A_{jj} = \gamma\lambda_j^2$, $C_{jj}$, $s_j^2$), the newest
+  accident year's single cell carries three parameters, and $Z^*$ for that year needs
+  $\cov(X_{N0}, X_{Nt}) = A_{NN}\Gamma_{0,0t} + \tau^2$ on future lags apart from
+  $\var X_{N0}$: not identified by the triangle. Under an additive design (row + column) the
+  row block $I \otimes 11^\top$ is $DND^\top$, so $\tau^2$ is lost too (as in
+  Finding~27). A usable plug-in needs pooled parameters (e.g.\ loadings or noise shared
+  across cohorts); not built.
+\end{remark}
