@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-06
+- §8.5 paragraph "The pure premium" (Finding 71): the error of the product `φ̂ψ̂` no longer needs third and fourth moments; given the claim counts only the severity's second moments enter (exact formula, Finding 33 refined); product against Bühlmann–Straub on the totals is a comparison of two formulas (never lost in 324 Poisson–gamma worlds, general ranking needs the law of the counts). Concordance entry extended.
 - §8.5 new paragraph "Split pricing against the totals" (Finding 72): why the split price with the expected claim rate never loses to any price affine in the totals (conjugate counts: Bühlmann–Straub frequency; non-conjugate counterexamples); the span pricer for zero-inflated counts and that it does not pay when fitted (S119–S121); for zero-modified counts of fixed shape, $(N, Z)$ is sufficient and the Bayes frequency removes the conjugacy condition (proved in Lean). Concordance (Appendix A) lists the Lean names.
 
 ## 2026-12-04

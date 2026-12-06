@@ -2589,8 +2589,27 @@ a product is the product of the means plus the covariance
 (\hb{res:prodBias}{85}, \finding{33}). Separate predictions of uncorrelated
 components give no bias. With a level correlation, separate predictions
 miss it, and a positive one makes the product underprice. The bias is
-exact; the error of the product needs third and fourth moments, which
-belong to the optional distribution layer.
+exact. The error of the product looked harder: expanding the square
+seems to need third and fourth moments of both components (\finding{33}). It
+does not, once the claim counts are held fixed. Write the error as
+$\hat\varphi(\hat\psi - \psi) + \psi(\hat\varphi - \varphi)$ and square it:
+given the counts, the severity side contributes only its conditional second
+moments, which the severity's covariance structure supplies, and the
+frequency side enters through $\hat\varphi^2$ and the counts (the severity
+cells have the claim counts as volumes, so the two sides are not independent,
+but the severity levels are independent of the frequency side). The error is
+then an exact formula for any separate unbiased linear predictors
+(\hb{res:purePremiumMse}{86}, \finding{71}); with known collectives it
+reduces to two terms: the severity's remaining error $\tau_Y^2(1 - z_Y(N))$
+times $\varphi^2 - (\hat\varphi - \varphi)^2$, and the frequency's own error
+times $\tau_Y^2 + m_Y^2$. What stays outside the second moments is the joint law of
+the frequency side with the counts, which fixes how $\hat\varphi^2$ and the
+count-dependent severity error average. So the product against
+Bühlmann--Straub on the totals is a comparison of two formulas, each exact:
+in a sweep of 324 Poisson--gamma worlds with known collectives the product
+never lost (error ratio $0.09$--$1.00$), but a ranking for every world needs
+the law of $N$ and is not proved; the next paragraph proves the ranking
+where the frequency is the expected rate given the counts.
 
 \paragraph{Split pricing against the totals.} There are two ways to price a
 cohort's pure premium. \emph{Totals}: one Bühlmann--Straub blend of its total
@@ -3866,6 +3885,10 @@ definitions or steps of a derivation.
     \lean{Credibility.Core.Estimates.balance_cost_portLin},
     \lean{Credibility.Core.Estimates.balance_blup_cost}.
   \item[Beyond the thesis: split pricing against the totals (§\ref{sec:vector}).]
+    The error of the product needs only the severity's second moments given
+    the counts (\finding{71}): \hb{res:purePremiumMse}{86} ·
+    \lean{Credibility.FreqSev.mse_purePremium},
+    \lean{Credibility.FreqSev.integral_sq_mul_sub_mul}.
     The split never loses to a price $f(N) + g(N)T$ given the expected rate,
     and conjugate frequencies: \hb{res:splitTotals}{87} ·
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine},
