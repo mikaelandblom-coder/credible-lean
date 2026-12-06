@@ -433,6 +433,46 @@ estimate.
   Expand $(X + D\beta)^\top Q(X + D\beta)$: the terms with $QD$ and $D^\top Q$ vanish.
 \end{proof}
 
+\begin{lemma}[A rank-one form, its contrast and its symmetric matrix]\label{lem:bf_rank_one_parts}
+  \lean{Credibility.Factor.rk1_eq_ite, Credibility.Factor.rk1Contrast_dotProduct,
+        Credibility.Factor.quad_rk1, Credibility.Factor.rk1_contrast_mulVec_eq,
+        Credibility.Factor.rk1Sym_symm, Credibility.Factor.sum_rk1Sym,
+        Credibility.Factor.rk1Sym_mulVec}
+  \leanok
+  $\operatorname{quad} Q X = X_x(uX_y - vX_{y'}) = X_x\,c^\top X$ with $c = ue_y - ve_{y'}$;
+  $QD = 0$ gives $c^\top D\beta = 0$; $\tfrac12(Q + Q^\top)$ is symmetric, gives the same
+  estimate, and maps a mean $m$ with $c^\top m = 0$ to $\tfrac{m_x}{2}c$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Read off the entries of $Q = e_x c^\top$.
+\end{proof}
+
+\begin{theorem}[A rank-one form reads the level of its cell]\label{thm:bf_rank_one_level}
+  \lean{Credibility.Factor.quad_rk1_add, Credibility.Factor.quad_rk1_add_mulVec,
+        Credibility.Cumulants.covQuad_zero_three, Credibility.Factor.covQuad_rk1Sym,
+        Credibility.Factor.quadCovTable_rk1Sym, Credibility.Factor.variance_quad_rk1_add_mulVec,
+        Credibility.Factor.le_variance_quad_rk1_add_mulVec,
+        Credibility.Factor.tendsto_variance_quad_rk1_smul}
+  \leanok
+  \uses{lem:bf_rank_one_parts}
+  Let $Q$ estimate $X_x(uX_y - vX_{y'})$ with $QD = 0$, and $X = D\beta + \varepsilon$,
+  $m = D\beta$. Then $\operatorname{quad} Q X = \operatorname{quad} Q\varepsilon + m_x(u\varepsilon_y - v\varepsilon_{y'})$.
+  For noise with mean zero and zero third moments (e.g.\ symmetric) in $L^4$,
+  \[ \operatorname{Var}(\operatorname{quad} Q X) = \operatorname{Var}(\operatorname{quad} Q\varepsilon)
+     + m_x^2\operatorname{Var}(u\varepsilon_y - v\varepsilon_{y'}), \]
+  so the variance is at least $m_x^2\operatorname{Var}(u\varepsilon_y - v\varepsilon_{y'})$, and at the
+  level $s\beta$ it tends to infinity as $|s| \to \infty$ when $m_x \ne 0$ and the contrast has
+  positive variance. In the covariance table of such forms the level adds exactly
+  $m_{x_k}m_{x_l}\,c_k^\top Cc_l$, $c_k$ the contrasts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $X_x = m_x + \varepsilon_x$ and the contrast of $X$ equals that of $\varepsilon$. The two
+  terms are uncorrelated: the covariance of a quadratic and a linear form of mean-zero noise is
+  its third moments. In the table, $\tfrac12(Q + Q^\top)m = \tfrac{m_x}{2}c$.
+\end{proof}
+
 \begin{remark}[Finding 80: the rank-one forms depend on the level, MINQUE does not (simulation S132)]
   On simulated triangles ($N = 5$ to $10$, pooled model of Finding~78, normal noise) the rank-one
   forms of Finding~78 give estimates of $\gamma, c, s^2, \tau^2$ with standard deviation 20 to
@@ -444,5 +484,5 @@ estimate.
   for the newest year with the rank-one forms, and 38\% ($N = 5$) to 0.7\% ($N = 10$) with MINQUE;
   in the worlds simulated it never beats the fixed weight $Z = p$. A ranking in the worlds
   visited, not a theorem. The level freedom of MINQUE is Theorem~\ref{thm:bf_level_free}; the
-  growth of the rank-one variance with the level is still a Lean target.
+  growth of the rank-one variance with the level is Theorem~\ref{thm:bf_rank_one_level}.
 \end{remark}

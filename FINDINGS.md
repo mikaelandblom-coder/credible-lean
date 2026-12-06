@@ -1757,17 +1757,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    year then enters `Ẑ` only through the fitted table. Not done: REML iteration, the variance of `Ẑ` under normal
    noise. Comparison of MINQUE against the rank-one forms of Finding 78 by simulation: Finding 80 (S132).
 
-80. **Rank-one forms against MINQUE, by simulation (study S132, `studies/runs/pooled-minque.js`; numerical, two Lean targets open).**
+80. **Rank-one forms against MINQUE, by simulation (study S132, `studies/runs/pooled-minque.js`; numerical; Lean targets T1, T2 proved).**
    2026-12-06, exploration. Pooled model of Finding 78, paid triangles `N = 5..10`, normal noise. **(i) Variance of the four estimates
    `(γ̂, ĉ, ŝ², τ̂²)`** (exact, `Cov(qₖ,q_l) = 2 tr(QₖΣQ_lΣ) + 4 mᵀQₖΣQ_l m`): Finding 78's rank-one forms are 20-400 times the true value in sd (up to 720 at noise ×1/4), MINQUE with
    `W = I` 0.9-26 times, with `W` at the true table 0.6-18 times; the order holds in all 13 worlds tried. Only MINQUE's variance is free of the level (scaling all four
-   variances by `κ` leaves its relative sd unchanged; the rank-one forms get 2 x worse at `κ = 1/4`). **Why (a structural statement, not yet in Lean):** `QD = 0` makes
+   variances by `κ` leaves its relative sd unchanged; the rank-one forms get 2 x worse at `κ = 1/4`). **Why (a structural statement, in Lean as T1, T2):** `QD = 0` makes
    `quad Q X` free of `μ` in mean, but a rank-one `Q` has `DᵀQ ≠ 0`, so `quad Q (Dβ + ε) = quad Q ε + βᵀDᵀQε`: the extra term is the cell's own mean times a contrast
-   of noise, of variance `βᵀDᵀQΣQᵀDβ` (exact under symmetric noise) and growing without bound in the level; with both-sided invariance (`QD = 0`, `DᵀQ = 0`, as `RVₖR`) the
+   of noise, of variance `βᵀDᵀQΣQᵀDβ` (exact under symmetric noise) and growing without bound in the level (now T2); with both-sided invariance (`QD = 0`, `DᵀQ = 0`, as `RVₖR`) the
    estimate is the same function of `ε` whatever `β` is. **(ii) The plug-in `Ẑ`:** `P(V̂ar R ≤ 0)` for the newest year is 49-52% with the rank-one forms, 38% (`N = 5`) to 0.7% (`N = 10`)
    with MINQUE(`I`), 33% to 0.3% with the true prior; `P(Ĉov ≤ 0)` is 40-55% with MINQUE(`I`). The blend at the (clipped) `Ẑ` is 7-35% above the best blend in MSE, and **never better than the
    fixed Benktander weight `Z = p`** (0.8-1.8%) in the worlds visited, where `Z* ≈ p`; with `φ = 0.9`, `Z* = 0.73 / 1.10` and CL is best (0.7-9%), the plug-in still not (23-36%).
-   **Lean targets** (T1 proved 2026-12-06: `Model.quad_add_mulVec_of_invariant`, `Model.henderson_add_mulVec`, `Model.henderson_minque_add_mulVec`, `Factor.benktanderZHatPool_add_mulVec`; T2 open): (T1) for `QD = 0` and `DᵀQ = 0`, `quad Q (X + Dβ) = quad Q X`, hence `Model.henderson (minqueForms W D V) V` and
+   **Lean targets** (T1 proved 2026-12-06: `Model.quad_add_mulVec_of_invariant`, `Model.henderson_add_mulVec`, `Model.henderson_minque_add_mulVec`, `Factor.benktanderZHatPool_add_mulVec`; T2 proved 2026-12-06 in `BenktanderPooledMoments.lean`: `Factor.quad_rk1_add_mulVec`, `Factor.quadCovTable_rk1Sym`, `Factor.variance_quad_rk1_add_mulVec` (exact: `Var(quad Q X) = Var(quad Q ε) + mₓ²Var(uε_y - vε_{y'})` for noise with mean 0 and zero third moments, no fourth-moment assumption), `Factor.le_variance_quad_rk1_add_mulVec`, `Factor.tendsto_variance_quad_rk1_smul` (to ∞ as `|s| → ∞` at level `sβ` if `mₓ ≠ 0` and the contrast has positive variance)): (T1) for `QD = 0` and `DᵀQ = 0`, `quad Q (X + Dβ) = quad Q X`, hence `Model.henderson (minqueForms W D V) V` and
    `benktanderZHatPool` with these forms are level-free, pointwise, for every noise law (a few lines from `minqueR_mul` and its transpose; check `FactorHenderson.lean`);
    (T2) for a rank-one form `e_x(u e_y - v e_{y'})ᵀ` the level term is `m_x·(uε_y - vε_{y'})` with `m_x = μ_j p_t` the mean of the first cell: under symmetric noise
    its variance `m_x²Var(uε_y - vε_{y'})` adds to the level-free part, so the variance is at least that and grows like `μ_j²`. **Not proved and not claimed:** that MINQUE beats every both-sided-invariant set (only MIVQUE with the true `W` is optimal in that class,
