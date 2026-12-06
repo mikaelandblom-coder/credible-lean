@@ -25,6 +25,8 @@ of `paper/paper.tex`). The paper also displays its ~10 key formulas, so it stand
 page target is dropped: it is a reference, not a read.
 
 ## Pending
+
+- [ ] `res:spanClosed` (handbook.tex ~l.2120): update the watch-out (now says only E[Tψ̂|N] is proved): also proved are E[ψ̂|N] = m_Y (`condExp_bsSev`) and E[ψ̂²|N] = a(N) (`condExp_sq_bsSev`); add both `\lean{}` links. Still open: the ψ entries E[ψ̂ψ|N], E[Tψ|N] (need ψ in the setup).
 (Results proved since the last handbook update that may belong here.)
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

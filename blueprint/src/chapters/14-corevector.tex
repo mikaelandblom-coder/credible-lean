@@ -1245,8 +1245,34 @@ severity) are such predictors, and so is the matrix blend.
   and $k m_Y^2 + \sigma^2 = k(m_Y^2 + \tau_Y^2)$.
 \end{proof}
 
+\begin{lemma}[Bühlmann--Straub severity is conditionally unbiased]\label{lem:FreqSev_bsSevMean}
+  \lean{Credibility.FreqSev.condExp_bsSev}
+  \leanok
+  Let $\mathbb E[T\mid n] = N m_Y$, $N \ge 0$ known to $n$, $\sigma^2, \tau_Y^2 > 0$, $k = \sigma^2/\tau_Y^2$ and
+  $\hat S = (k m_Y + T)/(N + k)$. Then $\mathbb E[\hat S\mid n] = m_Y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_condLinMse}
+  Pull the bounded weight $1/(N + k)$ out: $(k m_Y + N m_Y)/(N + k) = m_Y$.
+\end{proof}
+
+\begin{lemma}[Bühlmann--Straub severity: second moment]\label{lem:FreqSev_bsSevSq}
+  \lean{Credibility.FreqSev.condExp_sq_bsSev}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:FreqSev_bsSev},
+  $\mathbb E[\hat S^2\mid n] = m_Y^2 + \tau_Y^2\,N/(N + k) = a(N)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_condLinMse}
+  Pull the bounded weight $1/(N + k)^2$ out of $(k m_Y)^2 + 2 k m_Y T + T^2$:
+  $((k m_Y)^2 + 2 k m_Y N m_Y + N\sigma^2 + N^2(m_Y^2 + \tau_Y^2))/(N + k)^2 = m_Y^2 + \tau_Y^2 N/(N + k)$,
+  using $\sigma^2 = k\tau_Y^2$.
+\end{proof}
+
 \begin{remark}[Finding 72: closed form of the span; sufficiency under (a, b, 1) counts]
-  \uses{lem:FreqSev_bsSev}
+  \uses{lem:FreqSev_bsSev, lem:FreqSev_bsSevMean, lem:FreqSev_bsSevSq}
   With $\mu_2 = m_Y^2 + \tau_Y^2$ and $a(N) = m_Y^2 + \tau_Y^2 N/(N + k)$, given the counts
   $\mathbb E[T\hat\psi\mid N] = \mathbb E[T\psi\mid N] = N\mu_2$ (Lemma~\ref{lem:FreqSev_bsSev}) and
   $\mathbb E[\hat\psi^2\mid N] = \mathbb E[\hat\psi\psi\mid N] = a(N)$. The regressors are $r = L(N, Z)(1, T, \hat\psi)$, so
