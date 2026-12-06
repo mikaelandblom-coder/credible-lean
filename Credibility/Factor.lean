@@ -24,6 +24,12 @@ injective map `c : n → J × T` (cohorts enter and leave: `n = {(j, t) | t ∈ 
 * **The target** `Y = Σₜ bₜX_{j₀t}` (`bₜ = 1` on the next 12 months): `ℓ = Cov(x, Y)` (`ell`) and
   `v = Var Y` (`var`). For months not yet observed, `ℓ` only sees the factor and the cohort level:
   `ℓ_{(i,t)} = λᵢλ_{j₀}(Γb)ₜ + τ²δ_{ij₀}Σₛbₛ` (`ell_apply_of_future`); `v` in `var_eq`.
+* **Loadings per cell** (`obsCovL`, `notes/card-data.md` Step 3, S129-S130): cell `(j, t)`, past
+  or future, loads with its own `L j t` (e.g. by development lag), the level still per cohort.
+  The factor part is `diag(λ)Γ_cells diag(λ) ⪰ 0` for any `λ : n → ℝ` (`factorPartL_posSemidef`),
+  `K ≻ 0` (`KL_posDef`), `ℓ`, `v` with the target's own loadings (`ellL_apply_of_future`,
+  `varL_eq`) and the predictor (`blupL_optimal`, `predMseL_blup`). Loadings per cohort are
+  `L j t = λⱼ`; the results above for them are corollaries.
 * **The predictor** is Step 1's best linear unbiased predictor for this `K`, `ℓ`, `v`
   (`blup_optimal`, `predMse_blup`), with the season design of Step 2 (`blup_season_optimal`).
 * **Valid fitted tables** (`tableK`, no `τ²`): `≻ 0` when every `sⱼ² > 0` (`tableK_posDef`);
@@ -73,6 +79,20 @@ variable [DecidableEq J] [DecidableEq T]
 noncomputable def obsCov (i j : J) (t s : T) : ℝ :=
   M.load i * M.load j * M.Γ t s + M.toShock.obsCov i j t s
 
+/-! ### Loadings per cell
+
+A cell `(j, t)` loads on the factor with its own `L j t` (e.g. depending on the development lag
+`t - j`): `cov(Xᵢₜ, Xⱼₛ) = LᵢₜLⱼₛΓₜₛ + δₜₛCᵢⱼ + δₜₛδᵢⱼsᵢ²/wᵢₜ + τ²δᵢⱼ`, the level part still per
+cohort. Loadings per cohort are `L j t = λⱼ` (`obsCov_eq_obsCovL`). -/
+
+/-- `cov(Xᵢₜ, Xⱼₛ)` with loadings per cell `L`: `LᵢₜLⱼₛΓₜₛ` on top of `Shock` (`M.load` unused). -/
+noncomputable def obsCovL (L : J → T → ℝ) (i j : J) (t s : T) : ℝ :=
+  L i t * L j s * M.Γ t s + M.toShock.obsCov i j t s
+
+/-- Loadings per cohort are loadings per cell constant in the month. -/
+theorem obsCov_eq_obsCovL (i j : J) (t s : T) :
+    M.obsCov i j t s = M.obsCovL (fun j _ => M.load j) i j t s := rfl
+
 /-! ### Instances: `Shock` -/
 
 /-- **`Γ = 0` is `Shock`**. -/
@@ -114,13 +134,24 @@ noncomputable def levelPart : Matrix n n ℝ :=
 /-- The process noise `sᵢ²/wᵢₜ` of each cell. -/
 noncomputable def cellNoise (p : n) : ℝ := M.s2 (c p).1 / M.w (c p).1 (c p).2
 
+/-- `K = Cov(x)` with loadings per cell `L`. -/
+noncomputable def KL (L : J → T → ℝ) : Matrix n n ℝ :=
+  of fun p q => M.obsCovL L (c p).1 (c q).1 (c p).2 (c q).2
+
+/-- The factor part `λₚλ_qΓ_{tₚt_q}` for any loadings `λ : n → ℝ` of the observed cells:
+`diag(λ) Γ_cells diag(λ)`. -/
+noncomputable def factorPartL (lam : n → ℝ) : Matrix n n ℝ :=
+  of fun p q => lam p * lam q * M.Γ (c p).2 (c q).2
+
 variable {c}
 
-/-- `K` splits into the factor, the shock, the level and the process noise. -/
-theorem K_eq_parts [DecidableEq n] (hc : Function.Injective c) :
-    M.K c = diagonal (M.cellNoise c) + (M.factorPart c + M.shockPart c + M.levelPart c) := by
+/-- `K` with loadings per cell splits into the factor, the shock, the level and the process
+noise, the factor part with `λₚ = L_{jₚtₚ}`. -/
+theorem KL_eq_parts [DecidableEq n] (hc : Function.Injective c) (L : J → T → ℝ) :
+    M.KL c L = diagonal (M.cellNoise c)
+      + (M.factorPartL c (fun p => L (c p).1 (c p).2) + M.shockPart c + M.levelPart c) := by
   ext p q
-  simp only [K, factorPart, shockPart, levelPart, obsCov, Shock.obsCov, toShock, of_apply]
+  simp only [KL, factorPartL, shockPart, levelPart, obsCovL, Shock.obsCov, toShock, of_apply]
   by_cases hpq : p = q
   · subst hpq; simp [cellNoise]; ring
   · have : ¬((c p).2 = (c q).2 ∧ (c p).1 = (c q).1) := fun h =>
@@ -130,18 +161,30 @@ theorem K_eq_parts [DecidableEq n] (hc : Function.Injective c) :
       simp [hpq, ht, hj]
     · simp [hpq, ht]
 
+/-- `K` splits into the factor, the shock, the level and the process noise. -/
+theorem K_eq_parts [DecidableEq n] (hc : Function.Injective c) :
+    M.K c = diagonal (M.cellNoise c) + (M.factorPart c + M.shockPart c + M.levelPart c) :=
+  M.KL_eq_parts hc fun j _ => M.load j
+
 variable (c)
 
 omit [DecidableEq J] in
-/-- The factor part is `BᵀΓB` with `B_{t,(j,s)} = δₜₛλⱼ`, so it is `⪰ 0`. -/
-theorem factorPart_posSemidef [Fintype n] [Fintype T] : (M.factorPart c).PosSemidef := by
-  set B : Matrix T n ℝ := of fun t p => if (c p).2 = t then M.load (c p).1 else 0
-  have h : M.factorPart c = Bᴴ * M.Γ * B := by
+/-- **The factor part with loadings per cell is `⪰ 0`**: it is `BᵀΓB` with
+`B_{t,p} = δ_{t tₚ}λₚ`. -/
+theorem factorPartL_posSemidef [Fintype n] [Fintype T] (lam : n → ℝ) :
+    (M.factorPartL c lam).PosSemidef := by
+  set B : Matrix T n ℝ := of fun t p => if (c p).2 = t then lam p else 0
+  have h : M.factorPartL c lam = Bᴴ * M.Γ * B := by
     ext p q
-    simp [factorPart, B, Matrix.mul_apply, ite_mul, mul_ite]
+    simp [factorPartL, B, Matrix.mul_apply, ite_mul, mul_ite]
     ring
   rw [h]
   exact M.Γ_posSemidef.conjTranspose_mul_mul_same B
+
+omit [DecidableEq J] in
+/-- The factor part is `BᵀΓB` with `B_{t,(j,s)} = δₜₛλⱼ`, so it is `⪰ 0`. -/
+theorem factorPart_posSemidef [Fintype n] [Fintype T] : (M.factorPart c).PosSemidef :=
+  M.factorPartL_posSemidef c fun p => M.load (c p).1
 
 omit [DecidableEq J] in
 /-- The shock part is a weighted sum of `C` over months, as in `Shock`: `⪰ 0`. -/
@@ -453,25 +496,19 @@ theorem tableK_counter_month :
 
 end ValidTables
 
-/-- **`K ≻ 0`** for any observed cells: the fitted-table case (`tableK_posDef`) with
-`A = λλᵀ`, `Φ = Γ`, plus the level part `τ²δᵢⱼ ⪰ 0`. -/
+/-- **`K ≻ 0` with loadings per cell**, for any observed cells: the process noise is a positive
+diagonal, the factor part `diag(λ)Γdiag(λ)`, the shock and the level parts are `⪰ 0`. -/
+theorem KL_posDef [Fintype n] [DecidableEq n] [Fintype J] [Fintype T] {c : n → J × T}
+    (hc : Function.Injective c) (L : J → T → ℝ) : (M.KL c L).PosDef := by
+  rw [M.KL_eq_parts hc L]
+  refine (posDef_diagonal_iff.2 fun p => div_pos (M.s2_pos _) (M.w_pos _ _)).add_posSemidef ?_
+  exact ((M.factorPartL_posSemidef c _).add (M.shockPart_posSemidef c)).add
+    (M.levelPart_posSemidef c)
+
+/-- **`K ≻ 0`** for any observed cells: loadings per cell (`KL_posDef`) with `λₚ = λ_{jₚ}`. -/
 theorem K_posDef [Fintype n] [DecidableEq n] [Fintype J] [Fintype T] {c : n → J × T}
-    (hc : Function.Injective c) : (M.K c).PosDef := by
-  have h : M.K c = tableK (vecMulVec M.load M.load) M.Γ M.C M.s2 M.w c + M.levelPart c := by
-    ext p q
-    simp only [K, tableK, levelPart, obsCov, Shock.obsCov, toShock, of_apply,
-      vecMulVec_apply]
-    by_cases hpq : p = q
-    · subst hpq; simp; ring
-    · have : ¬((c p).2 = (c q).2 ∧ (c p).1 = (c q).1) := fun h =>
-        hpq (hc (Prod.ext h.2 h.1))
-      by_cases ht : (c p).2 = (c q).2
-      · have hj : (c p).1 ≠ (c q).1 := fun h => this ⟨ht, h⟩
-        simp [hpq, ht, hj]
-      · simp [hpq, ht]
-  rw [h]
-  exact (tableK_posDef (posSemidef_loadings M.load) M.Γ_posSemidef M.C_posSemidef M.s2_pos
-    M.w_pos c).add_posSemidef (M.levelPart_posSemidef c)
+    (hc : Function.Injective c) : (M.K c).PosDef :=
+  M.KL_posDef hc fun j _ => M.load j
 
 /-! ### Instances of `Γ`: AR(1) and a break at known dates -/
 
@@ -629,6 +666,42 @@ theorem regime_posSemidef [Fintype T] {B : Type*} [Fintype B] [DecidableEq B] (r
 
 variable [Fintype T]
 
+/-- `ℓ = Cov(x, Y)` with loadings per cell `L`, for the target `Y = Σₜ bₜX_{j₀t}`: each target
+cell `(j₀, t)` loads with its own `L j₀ t`. -/
+noncomputable def ellL (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) : n → ℝ :=
+  fun p => ∑ t, b t * M.obsCovL L (c p).1 j₀ (c p).2 t
+
+/-- `v = Var Y` with loadings per cell `L`. -/
+noncomputable def varL (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) : ℝ :=
+  ∑ t, ∑ s, b t * b s * M.obsCovL L j₀ j₀ t s
+
+/-- **`ℓ` for months not yet observed, loadings per cell**: with `β = (L_{j₀t}bₜ)ₜ` the
+loading-weighted target, `ℓ_{(i,t)} = Lᵢₜ(Γβ)ₜ + τ²δ_{ij₀}Σₛbₛ`. -/
+theorem ellL_apply_of_future (L : J → T → ℝ) (j₀ : J) {b : T → ℝ} {p : n}
+    (hb : b (c p).2 = 0) :
+    M.ellL c L j₀ b p = L (c p).1 (c p).2 * (M.Γ *ᵥ fun t => L j₀ t * b t) (c p).2
+      + M.τ2 * (if (c p).1 = j₀ then 1 else 0) * ∑ t, b t := by
+  simp only [ellL, obsCovL, Shock.obsCov, toShock, mul_add, sum_add_distrib, mulVec, dotProduct,
+    mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true, hb, zero_mul, zero_add, mul_sum]
+  congr 1
+  · exact sum_congr rfl fun t _ => by ring
+  · by_cases h : (c p).1 = j₀ <;> simp [h, mul_comm]
+
+/-- **`v` with loadings per cell**: with `β = (L_{j₀t}bₜ)ₜ`,
+`v = βᵀΓβ + Σₜbₜ²(C_{j₀j₀} + s_{j₀}²/w_{j₀t}) + τ²(Σₜbₜ)²`. -/
+theorem varL_eq (L : J → T → ℝ) (j₀ : J) (b : T → ℝ) :
+    M.varL L j₀ b = (fun t => L j₀ t * b t) ⬝ᵥ (M.Γ *ᵥ fun t => L j₀ t * b t)
+      + ∑ t, b t ^ 2 * (M.C j₀ j₀ + M.s2 j₀ / M.w j₀ t) + M.τ2 * (∑ t, b t) ^ 2 := by
+  have h : ∀ t s, M.obsCovL L j₀ j₀ t s = L j₀ t * L j₀ s * M.Γ t s
+      + (if t = s then M.C j₀ j₀ + M.s2 j₀ / M.w j₀ t else 0) + M.τ2 := fun t s => by
+    simp [obsCovL, Shock.obsCov, toShock]; ring
+  simp only [varL, h, mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ,
+    ite_true, dotProduct, mulVec, mul_sum, sq, sum_mul]
+  congr 1
+  · congr 1
+    exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
+  · exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
+
 /-- `ℓ = Cov(x, Y)` for the target `Y = Σₜ bₜX_{j₀t}` (`bₜ = 1` on the next 12 months). -/
 noncomputable def ell (j₀ : J) (b : T → ℝ) : n → ℝ :=
   fun p => ∑ t, b t * M.obsCov (c p).1 j₀ (c p).2 t
@@ -642,29 +715,46 @@ cohort level link the data to the target, `ℓ_{(i,t)} = λᵢλ_{j₀}(Γb)ₜ 
 theorem ell_apply_of_future (j₀ : J) {b : T → ℝ} {p : n} (hb : b (c p).2 = 0) :
     M.ell c j₀ b p = M.load (c p).1 * M.load j₀ * (M.Γ *ᵥ b) (c p).2
       + M.τ2 * (if (c p).1 = j₀ then 1 else 0) * ∑ t, b t := by
-  simp only [ell, obsCov, Shock.obsCov, toShock, mul_add, sum_add_distrib, mulVec, dotProduct,
-    mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true, hb, zero_mul, zero_add, mul_sum]
-  congr 1
-  · exact sum_congr rfl fun t _ => by ring
-  · by_cases h : (c p).1 = j₀ <;> simp [h, mul_comm]
+  rw [show M.ell c j₀ b = M.ellL c (fun j _ => M.load j) j₀ b from rfl,
+    M.ellL_apply_of_future c _ j₀ hb,
+    show (fun t => M.load j₀ * b t) = M.load j₀ • b from rfl, mulVec_smul, Pi.smul_apply,
+    smul_eq_mul]
+  ring
 
 /-- **`v` for the target**: `v = λ_{j₀}²bᵀΓb + Σₜbₜ²(C_{j₀j₀} + s_{j₀}²/w_{j₀t}) + τ²(Σₜbₜ)²`. -/
 theorem var_eq (j₀ : J) (b : T → ℝ) :
     M.var j₀ b = M.load j₀ ^ 2 * (b ⬝ᵥ (M.Γ *ᵥ b))
       + ∑ t, b t ^ 2 * (M.C j₀ j₀ + M.s2 j₀ / M.w j₀ t) + M.τ2 * (∑ t, b t) ^ 2 := by
-  have h : ∀ t s, M.obsCov j₀ j₀ t s = M.load j₀ ^ 2 * M.Γ t s
-      + (if t = s then M.C j₀ j₀ + M.s2 j₀ / M.w j₀ t else 0) + M.τ2 := fun t s => by
-    simp [obsCov, Shock.obsCov, toShock, sq]; ring
-  simp only [var, h, mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ,
-    ite_true, dotProduct, mulVec, mul_sum, sq, sum_mul]
-  congr 1
-  · congr 1
-    exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
-  · exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
+  rw [show M.var j₀ b = M.varL (fun j _ => M.load j) j₀ b from rfl, M.varL_eq,
+    show (fun t => M.load j₀ * b t) = M.load j₀ • b from rfl, mulVec_smul, smul_dotProduct,
+    dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  ring
 
 /-! ### The predictor: Step 1 and Step 2 for this `K`, `ℓ`, `v` -/
 
 variable [Fintype n] [DecidableEq n] [Fintype J] {c}
+
+/-- **The best linear unbiased predictor with loadings per cell** of cohort `j₀`'s next 12
+months, for any design `X` of fixed effects (`Core.blup_optimal`). -/
+theorem blupL_optimal (L : J → T → ℝ) (hc : Function.Injective c) {q : Type*} [Fintype q]
+    [DecidableEq q] {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec) (j₀ : J) (b : T → ℝ)
+    (x₀ : q → ℝ) {d : n → ℝ} (hd : Xᵀ *ᵥ d = x₀) :
+    Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀)
+      ≤ Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b) d :=
+  Core.blup_optimal (M.KL_posDef hc L) hX _ _ x₀ hd
+
+/-- **Its error with loadings per cell** `v - ℓᵀK⁻¹ℓ + rᵀ(XᵀK⁻¹X)⁻¹r`, `r = x₀ - XᵀK⁻¹ℓ`
+(`Core.predMse_blup`). -/
+theorem predMseL_blup (L : J → T → ℝ) (hc : Function.Injective c) {q : Type*} [Fintype q]
+    [DecidableEq q] {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec) (j₀ : J) (b : T → ℝ)
+    (x₀ : q → ℝ) :
+    Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀)
+      = M.varL L j₀ b - M.ellL c L j₀ b ⬝ᵥ ((M.KL c L)⁻¹ *ᵥ M.ellL c L j₀ b)
+        + (x₀ - Xᵀ *ᵥ ((M.KL c L)⁻¹ *ᵥ M.ellL c L j₀ b))
+          ⬝ᵥ ((Xᵀ * (M.KL c L)⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ ((M.KL c L)⁻¹ *ᵥ M.ellL c L j₀ b))) :=
+  Core.predMse_blup (M.KL_posDef hc L) hX _ _ x₀
 
 /-- **The best linear unbiased predictor** of cohort `j₀`'s next 12 months under the common
 factor model, for any design `X` of fixed effects (`Core.blup_optimal`). -/
@@ -673,7 +763,7 @@ theorem blup_optimal (hc : Function.Injective c) {q : Type*} [Fintype q] [Decida
     {d : n → ℝ} (hd : Xᵀ *ᵥ d = x₀) :
     Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) (Core.blup (M.K c) X (M.ell c j₀ b) x₀)
       ≤ Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) d :=
-  Core.blup_optimal (M.K_posDef hc) hX _ _ x₀ hd
+  M.blupL_optimal (fun j _ => M.load j) hc hX j₀ b x₀ hd
 
 /-- **Its error** `v - ℓᵀK⁻¹ℓ + rᵀ(XᵀK⁻¹X)⁻¹r`, `r = x₀ - XᵀK⁻¹ℓ` (`Core.predMse_blup`). -/
 theorem predMse_blup (hc : Function.Injective c) {q : Type*} [Fintype q] [DecidableEq q]
@@ -682,7 +772,7 @@ theorem predMse_blup (hc : Function.Injective c) {q : Type*} [Fintype q] [Decida
       = M.var j₀ b - M.ell c j₀ b ⬝ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b)
         + (x₀ - Xᵀ *ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b))
           ⬝ᵥ ((Xᵀ * (M.K c)⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b))) :=
-  Core.predMse_blup (M.K_posDef hc) hX _ _ x₀
+  M.predMseL_blup (fun j _ => M.load j) hc hX j₀ b x₀
 
 /-- **With an estimated season** (Step 2): the season design on the cells' calendar months;
 the target `Σₜ bₜX_{j₀t}` has mean `Σₘ Sₘ(b)βₘ`, so the predictor is unbiased iff its month

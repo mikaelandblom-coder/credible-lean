@@ -382,6 +382,7 @@ One chat per step; none needs Lean except step 5.
 Finished items are in `studies/PLAN-done.md`.
 - S126 target (2026-12-06, hypothesis, not settled): when does the shock form beat independent BS? With flat shock `c` and noise `s²/w`, a cohort's mean error carries `c Σₜ aₜ²` (does not shrink with volume), so the shock changes `z` only when `c` is comparable to `s²/w*`, i.e. for cohorts that already have `z ≈ 1`. Target: a bound on the rate difference between the shock-form and the independent blend in terms of `c w*/s²`; check it against S126 (shock ties BS, +0.0 ± 0.8). Also the per-company variance gain on small cohorts (S86, S126: -7 ± 2%) as a general statement is Finding 68's thread.
 - Finding 73 (2026-12-06): no app change needed unless the app shows split vs totals; then a note that the loss is capped by the frequency's excess over Bayes (corner: CV(ψ) large, σ/m_Y small).
+- Loadings per cell (2026-12-06, `Factor.blupL_optimal`): if the app ever shows development lags, a per-lag loading `Lₐ` in the factor step is now covered by the proofs (`KL_posDef`); fitting `Lₐ/L₁₀` needs lag-a and lag-10 cells of the same AY (not in a ten-AY triangle).
 - Finding 68 proved (`VarianceBlend`, 2026-12-03): the joint `(μⱼ, σⱼ²)` blend as a variance-credibility option
   once the study (`notes/variance-blend.md` §7, estimate `γ, κ̄₃`) shows `γ̂` is stable.
 
