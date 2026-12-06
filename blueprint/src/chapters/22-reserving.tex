@@ -422,6 +422,7 @@ estimate.
         Credibility.Model.henderson_add_mulVec, Credibility.Model.henderson_minque_add_mulVec,
         Credibility.Factor.benktanderZHatPool_add_mulVec}
   \leanok
+  \uses{def:unbiased, def:henderson, cor:bf_plugIn_pool}
   If $QD = 0$ and $D^\top Q = 0$ then $\operatorname{quad} Q(X + D\beta) = \operatorname{quad} Q X$.
   The MINQUE forms $RV_kR$ satisfy both, so Henderson III with them, and the pooled plug-in
   $\hat Z$ built on any such forms, return the same value at $X + D\beta$ as at $X$: pointwise,
@@ -439,6 +440,7 @@ estimate.
         Credibility.Factor.rk1Sym_symm, Credibility.Factor.sum_rk1Sym,
         Credibility.Factor.rk1Sym_mulVec}
   \leanok
+  \uses{thm:bf_pool_nonsingular, def:unbiased}
   $\operatorname{quad} Q X = X_x(uX_y - vX_{y'}) = X_x\,c^\top X$ with $c = ue_y - ve_{y'}$;
   $QD = 0$ gives $c^\top D\beta = 0$; $\tfrac12(Q + Q^\top)$ is symmetric, gives the same
   estimate, and maps a mean $m$ with $c^\top m = 0$ to $\tfrac{m_x}{2}c$.
@@ -455,7 +457,8 @@ estimate.
         Credibility.Factor.le_variance_quad_rk1_add_mulVec,
         Credibility.Factor.tendsto_variance_quad_rk1_smul}
   \leanok
-  \uses{lem:bf_rank_one_parts}
+  \uses{lem:bf_rank_one_parts, def:covQuad, thm:variance_sum_quad,
+    thm:covariance_quad_lin_of_cumulants, lem:Cumulants_memLp_quadForm}
   Let $Q$ estimate $X_x(uX_y - vX_{y'})$ with $QD = 0$, and $X = D\beta + \varepsilon$,
   $m = D\beta$. Then $\operatorname{quad} Q X = \operatorname{quad} Q\varepsilon + m_x(u\varepsilon_y - v\varepsilon_{y'})$.
   For noise with mean zero and zero third moments (e.g.\ symmetric) in $L^4$,
