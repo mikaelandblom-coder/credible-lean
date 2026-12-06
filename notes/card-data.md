@@ -187,6 +187,14 @@ To prove:
   independent in it. A further value of the "latent factor over time" switch: a `Γ` block per
   card instead of `λλᵀ ⊗ Γ`; the same `K ⪰ 0` pattern covers it.
 
+- **Loadings that depend on the development lag** (2026-12-06, from S128-S130 on CAS workers' comp): a cell seen at lag `a` loads on the
+  year-`s` shock with `λₐ`, the target (lag 10) with `λ₁₀`: `cov = λₐλ_b Γₛₜ` for cells at lags `a`, `b`, the level part `τ²δᵢⱼ` still per
+  company. Data: `λ₁/λ₁₀ ≈ 1/2.3` (S129, slope of the lag-10 on the lag-1 portfolio residual), and the BLUP then rescales the immature
+  residual by `λ₁₀/λ₁` by itself (the "scale b" of S129/S130). `Factor.lean` has loadings per cohort `λⱼ`; this needs them per cell
+  (`λ : n → ℝ`), `factorPart = diag(λ) Γc diag(λ) ⪰ 0` by the same `BᵀΓB` argument, and `ell`/`var` with `λ` of the target cell. Identifying
+  `λₐ/λ₁₀` needs lag-a and lag-10 cells of the same AY, i.e. AYs at least 10 years old: not possible in the ten-AY CAS file (S130's
+  leak-free slopes are the shortfall); `studies/runs/cas-realtime.js` has the pair data.
+
 Cell-level data `xⱼₜ` are rates `Nⱼₜ/wⱼₜ` (or `Sⱼₜ/wⱼₜ`).
 
 ### Step 3b. A known demand signal with unknown sensitivities (Lean)
