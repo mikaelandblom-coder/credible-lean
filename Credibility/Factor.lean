@@ -917,6 +917,39 @@ theorem predMseL_naive_sub_le (L : J → T → ℝ) (hc : Function.Injective c) 
     rw [M.ellL_eq_factor_add_level c L j₀ hb, M.ellL_eq_factor_add_level c _ j₀ hb]; abel
   rwa [hK, hℓ] at h
 
+/-- **The cost of ignoring the loadings, past cells at `1`** (Finding 75, special case): if every
+observed cell loads with `1` and the target loads with `b'` on its months, the misfit of
+`predMseL_naive_sub_le` is `g = -(Γ(β - b))` on the cells with `β - b = (b' - 1)b`, so the loss is
+at most `(b' - 1)² Σₚ (wₚ/sₚ²) ((Γb)_{tₚ})²`: it grows with the squared gap between the target's
+loading and `1`, times how strongly the target's months are tied to the past months by `Γ`. -/
+theorem predMseL_naive_sub_le_of_past_one (L : J → T → ℝ) (hc : Function.Injective c)
+    {q : Type*} [Fintype q] [DecidableEq q] {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (j₀ : J) {b : T → ℝ} (x₀ : q → ℝ)
+    (hb : ∀ p, b (c p).2 = 0) {b' : ℝ} (h1 : ∀ p, L (c p).1 (c p).2 = 1)
+    (hb' : ∀ t, b t ≠ 0 → L j₀ t = b') :
+    Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c fun _ _ => 1) X (M.ellL c (fun _ _ => 1) j₀ b) x₀)
+      - Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀)
+      ≤ (b' - 1) ^ 2 * ∑ p, (M.Γ *ᵥ b) (c p).2 ^ 2 / M.cellNoise c p := by
+  refine (M.predMseL_naive_sub_le L hc hX j₀ x₀ hb).trans (le_of_eq ?_)
+  have hlam : (fun p => L (c p).1 (c p).2) = 1 := funext h1
+  have hβ : (fun t => L j₀ t * b t) = b' • b := funext fun t => by
+    by_cases h : b t = 0
+    · simp [h]
+    · simp [hb' t h]
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  have hg : ((M.factorPartL c (fun p => L (c p).1 (c p).2) - M.factorPartL c 1)
+        *ᵥ Core.blup (M.KL c fun _ _ => 1) X (M.ellL c (fun _ _ => 1) j₀ b) x₀
+      - (M.ellFactorL c L j₀ b - M.ellFactorL c (fun _ _ => 1) j₀ b)) p
+      = -((b' - 1) * (M.Γ *ᵥ b) (c p).2) := by
+    simp only [hlam, sub_self, zero_mulVec, Pi.zero_apply, Pi.sub_apply, ellFactorL, hβ, h1 p,
+      one_mul, mulVec_smul, Pi.smul_apply, smul_eq_mul]
+    ring
+  rw [hg]
+  ring
+
 /-- **With two loadings the split of `blupL_eq_smul_add` fails** (Finding 74): one unknown
 mean (`X = 1`), every observed cell in month `t₀`, two of them with different loadings, and the
 factor linked to the target, `(Γβ)_{t₀} ≠ 0`. With one loading `a` everywhere, the factor moves

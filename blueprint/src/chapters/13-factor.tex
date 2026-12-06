@@ -394,6 +394,22 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
   $K - K_1$, the level part in $\ell - \ell_1$ (Corollary~\ref{cor:Factor_cellScale}).
 \end{proof}
 
+\begin{corollary}[The cost of ignoring the loadings: past cells at $1$]\label{cor:Factor_naiveLossPastOne}
+  \lean{Credibility.Factor.predMseL_naive_sub_le_of_past_one}
+  \leanok
+  \uses{cor:Factor_naiveLoss}
+  Let no observed cell lie in the target's months, every observed cell load with $1$, and the
+  target with $b'$ on the months where $b_t \ne 0$. Then the loss of $d_1$ against $d^*$ is at
+  most $(b'-1)^2\sum_p (w_p/s_p^2)\,\big((\Gamma b)_{t_p}\big)^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Factor_naiveLoss}
+  With $a = 1$ the term $(\mathrm{diag}(a)\Gamma_c\mathrm{diag}(a) - \Gamma_c)d_1$ vanishes and
+  $\ell^{\mathrm f}(L) - \ell^{\mathrm f}(1) = \Gamma(\beta - b)$ on the cells, with
+  $\beta_t = L_{j_0t}b_t = b'b_t$. So $g_p = -(b'-1)(\Gamma b)_{t_p}$.
+\end{proof}
+
 \begin{remark}[Finding 75: the cost is not controlled by the loadings alone]\label{rem:factor_naiveLoss}
   \uses{cor:Factor_naiveLoss}
   The bound grows with the naive weights $d_1$, and so does the loss: one cohort at months
