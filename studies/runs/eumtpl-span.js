@@ -11,12 +11,15 @@
 // severity noise from sum (SqY - L^2/N) / sum (positive policies - 1). Between-cohort variance as mbs/freqSevFit.
 // Held out: leave one year out (3 folds), target the cell's pure premium L/W, weight W; level-matched (every price list
 // multiplied by the held-out portfolio's loss rate over its own mean) so that relativities are scored, and raw.
+// S125 (2026-12-06) reuses this file for pg15training (2 years, one training year per fold): optional arguments
+// `csv def:type,...` and a column `part` ('all', or 0/1 = the two random halves of a year's policies, see pg15-data.py) used
+// for the inner stack when a fold has a single training year; each direction (hold out one year) is also printed alone.
 // Paired differences against the totals, clustered by cohort. Rows blend2*, span* are in-sample ceilings (coefficients fitted
-// on the held-out year), not pricers. Run: node studies/runs/eumtpl-span.js
+// on the held-out year), not pricers. Run: node studies/runs/eumtpl-span.js   (S125: node studies/runs/eumtpl-span.js ../data/pg15-cells.csv subgroup2:all)
 'use strict';
 const fs = require('fs'), path = require('path');
-const rows = fs.readFileSync(path.join(__dirname, '../data/eumtpl-cells.csv'), 'utf8').trim().split('\n').slice(1)
-  .map((l) => l.split(',')).map((a) => ({ def: a[0], type: a[1], cohort: a[2], year: +a[3], n: +a[4], W: +a[5], N: +a[6], L: +a[7], Z: +a[8], SqN: +a[9], SqL: +a[10], SqY: +a[11] }));
+const rows = fs.readFileSync(path.join(__dirname, process.argv[2] || '../data/eumtpl-cells.csv'), 'utf8').trim().split('\n').slice(1)
+  .map((l) => l.split(',')).map((a) => ({ def: a[0], type: a[1], cohort: a[2], year: +a[3], n: +a[4], W: +a[5], N: +a[6], L: +a[7], Z: +a[8], SqN: +a[9], SqL: +a[10], SqY: +a[11], part: a[12] === undefined ? 'all' : a[12] }));
 const sum = (v) => v.reduce((s, x) => s + x, 0);
 
 function solve(A, b) { const n = b.length, M = A.map((r, i) => [...r, b[i]]);
@@ -36,10 +39,10 @@ function bs(X, V, s2) {
 }
 
 // fit every pricer from the cells of the given years; cohorts = all cohort labels (empty ones get the collective)
-function fit(cells, cohorts, years) {
+function fit(cells, cohorts, years, part = 'all') {
   const A = cohorts.map(() => ({ n: 0, W: 0, N: 0, L: 0, Z: 0 }));
   let dfN = 0, ssN = 0, ssL = 0, dfY = 0, ssY = 0; const idx = new Map(cohorts.map((c, j) => [c, j]));
-  for (const r of cells) { if (!years.includes(r.year)) continue; const a = A[idx.get(r.cohort)];
+  for (const r of cells) { if (!years.includes(r.year) || r.part !== part) continue; const a = A[idx.get(r.cohort)];
     a.n += r.n; a.W += r.W; a.N += r.N; a.L += r.L; a.Z += r.Z;
     if (r.n > 1 && r.W > 0) { dfN += r.n - 1; ssN += r.SqN - r.N * r.N / r.W; ssL += r.SqL - r.L * r.L / r.W; }
     const pos = r.n - r.Z; if (pos > 1 && r.N > 0) { dfY += pos - 1; ssY += r.SqY - r.L * r.L / r.N; } }
@@ -64,19 +67,21 @@ function wls(xs, ys, ws) { const k = xs[0].length, G = Array.from({ length: k },
   const D = G.map((r, a) => Math.sqrt(r[a]) || 1), Gs = G.map((r, a) => r.map((x, b) => x / (D[a] * D[b]) + (a === b ? 1e-9 : 0)));
   return solve(Gs, h.map((x, a) => x / D[a])).map((x, a) => x / D[a]); }
 
-function run(def, type) {
+function run(def, type, holds) {
   const cells = rows.filter((r) => r.def === def && r.type === type), cohorts = [...new Set(cells.map((r) => r.cohort))];
   const YEARS = [...new Set(cells.map((r) => r.year))].sort(), idx = new Map(cohorts.map((c, j) => [c, j]));
-  const cell = (y) => { const o = cohorts.map(() => null); cells.filter((r) => r.year === y).forEach((r) => { o[idx.get(r.cohort)] = r; }); return o; };
+  const cell = (y, part = 'all') => { const o = cohorts.map(() => null); cells.filter((r) => r.year === y && r.part === part).forEach((r) => { o[idx.get(r.cohort)] = r; }); return o; };
   const names = ['pool', 'own', 'totals', 'product', 'blend2', 'span', 'blend2*', 'span*'];
   const keys = ['raw', 'lvl'], J = cohorts.length;
   const acc = {}; keys.forEach((k) => names.forEach((n) => { acc[k + n] = Array(J).fill(0); })); const wsum = Array(J).fill(0);
   const coefs = []; let infoSum = null; const zsum = { tot: 0, F: 0, Y: 0, wt: 0 };
-  for (const h of YEARS) {
+  for (const h of holds || YEARS) {
     const tr = YEARS.filter((y) => y !== h), F = fit(cells, cohorts, tr);
     // inner stacking: fit on one training year, target the other
     const X2 = [], X1 = [], Y = [], Wt = [];
-    for (const b of tr) { const a = tr.filter((y) => y !== b), Fi = fit(cells, cohorts, a), cb = cell(b);
+    // (one training year: fit on one random half of its policies, target the other half, and back)
+    const inner = tr.length > 1 ? tr.map((b) => [tr.filter((y) => y !== b), 'all', b, 'all']) : [[tr, '0', tr[0], '1'], [tr, '1', tr[0], '0']];
+    for (const [a, pf, b, pt] of inner) { const Fi = fit(cells, cohorts, a, pf), cb = cell(b, pt);
       cohorts.forEach((_, j) => { const c = cb[j]; if (!c || !(c.W > 0)) return;
         X1.push([Fi.prod[j] - Fi.tot[j]]); X2.push([Fi.prod[j] - Fi.tot[j], Fi.zreg[j]]); Y.push(c.L / c.W - Fi.tot[j]); Wt.push(c.W); }); }
     const c1 = wls(X1, Y, Wt), c2 = wls(X2, Y, Wt); coefs.push({ h, c1, c2 });
@@ -97,7 +102,7 @@ function run(def, type) {
     infoSum = F.info;
   }
   const Wall = sum(wsum);
-  console.log(`\n=== ${def} / ${type}: ${J} cohorts, ${YEARS.length} years (held out each in turn), exposure ${Wall.toFixed(0)}`);
+  console.log(`\n=== ${def} / ${type}: ${J} cohorts, ${YEARS.length} years (held out ${holds ? holds.join('') + ' only' : 'each in turn'}), exposure ${Wall.toFixed(0)}`);
   console.log(`last fold's noise/between: s2L ${infoSum.s2L.toFixed(0)}, s2N ${infoSum.s2N.toFixed(3)}, s2Y ${infoSum.s2Y.toExponential(2)}, lamL ${infoSum.lamL.toFixed(0)}, lamN ${infoSum.lamN.toExponential(2)}, tau2Y ${infoSum.tau2.toExponential(2)}; claim-free share ${infoSum.zbar.toFixed(4)}`);
   console.log(`mean credibility (exposure-weighted over folds): totals ${(zsum.tot / zsum.wt).toFixed(3)}, frequency ${(zsum.F / zsum.wt).toFixed(3)}, severity ${(zsum.Y / zsum.wt).toFixed(3)}`);
   coefs.forEach((c) => console.log(`fold h=${c.h}: blend2 a=${c.c1[0].toFixed(3)}; span a=${c.c2[0].toFixed(3)}, b=${c.c2[1].toFixed(3)}; oracle blend2 a=${c.oracle[0][0].toFixed(3)}, span a=${c.oracle[1][0].toFixed(3)}, b=${c.oracle[1][1].toFixed(3)}`));
@@ -107,6 +112,15 @@ function run(def, type) {
     for (const n of names) { const v = acc[k + n], mse = sum(v) / Wall, d = v.map((x, j) => x - base[j]), dm = sum(d) / J;
       const se = Math.sqrt(sum(d.map((x) => (x - dm) ** 2)) * J / (J - 1)) / Wall;
       console.log(`   ${n.padEnd(8)} MSE ${mse.toExponential(4)}  ratio ${(mse / mse0).toFixed(4)}  Δ vs totals ${(((mse - mse0) / mse0) * 100).toFixed(2)}% ± ${((se / mse0) * 100).toFixed(2)}%`); }
+    if (process.argv[2]) { // S125: what Z adds on top of the α-blend, paired and clustered (stacked, and the in-sample ceilings)
+      for (const [a, b] of [['span', 'blend2'], ['span*', 'blend2*']]) { const d = acc[k + a].map((x, j) => x - acc[k + b][j]), dm = sum(d) / J;
+        const se = Math.sqrt(sum(d.map((x) => (x - dm) ** 2)) * J / (J - 1)) / Wall;
+        console.log(`   ${a} minus ${b}: ${((sum(d) / Wall / mse0) * 100).toFixed(2)}% ± ${((se / mse0) * 100).toFixed(2)}% of the totals' MSE`); } }
   }
 }
-for (const def of ['province', 'prov_gender_fuel']) for (const type of ['all', 'cd']) run(def, type);
+const combos = process.argv[3] ? process.argv[3].split(',').map((t) => t.split(':')) : [['province', 'all'], ['province', 'cd'], ['prov_gender_fuel', 'all'], ['prov_gender_fuel', 'cd']];
+for (const [def, type] of combos) {
+  run(def, type);
+  const ys = [...new Set(rows.filter((r) => r.def === def && r.type === type).map((r) => r.year))].sort();
+  if (process.argv[2] && ys.length === 2) { run(def, type, [ys[0]]); run(def, type, [ys[1]]); } // S125: each direction alone
+}

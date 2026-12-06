@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S124, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S125, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S125 | `runs/eumtpl-span.js` (`pg15-data.py`) | Practice, pg15training (100,021 policies, 2 years, 471 SubGroup2 cohorts of ~90 policies, N = PPD+BI claims, Z claim-free), each year held out in turn: product and α-blend beat BS on the totals by 14–16% (level-matched −15.3 ± 4.1 / −15.5 ± 3.8; both directions agree, −10.7 / −18.8) while the Z column adds nothing (span − blend2 +0.7 ± 1.3 pts; in-sample ceiling +0.2 ± 0.4; Z coefficient −0.28 or +0.60 in sample); the gain is the frequency×severity split (severity credibility 0, frequency 0.76 against 0.26 on the totals). Z thread closed |
 | S124 | `runs/eumtpl-span.js` | Practice, euMTPL (2.37M policy-years, 108 provinces / 862 province×gender×fuel cohorts, 3 years, counts N, claim-free Z, loss L), held out by year: the span pricer's Z column adds nothing out of sample (province, all claim types: span +4.1 ± 4.1% against the totals while the α-blend of product and totals gives −6.4 ± 1.7%); fine cohorts: blend2 −8.3 ± 1.4, span −7.7 ± 1.5; the Z coefficient flips sign across folds; the gain over BS on the totals comes from shrinking the heavy severity (z_Y 0.07–0.61 against frequency z 0.93–0.98), not from Z; with the Poisson-like claim type cd nothing separates (−1.0 ± 0.4 at best). Zeros 92.3% against Poisson 87.5% (overlapping claim types), cd 96.73% against 96.62% |
 | S123 | `runs/lgpif-freqsev.js` | Practice, LGPIF held out: the product (rescaled), BS on the totals, the layer split and S119-style stacked blends (stack weights from an inner leave-one-year-out). Zeros 70.2% against Poisson 62.2% (pooled) but 69.0% at each entity's own rate: entity heterogeneity, not zero-inflation. MSE separates nothing (blend2 −0.00 ± 0.02 vs totals; product +2.2 ± 1.1); the totals/product blend puts weight ≈ 1.00 on the totals (never loses, never gains); the three-way blend gains MAE −3.6 ± 1.4 only with extrapolating weights (totals −0.1 to −1.0, split 1.1–1.9) and under-prices 4% |
 | S122 | `runs/freqsev-mixed-poisson.py` | Finding 73: split vs BS on totals under mixed Poisson counts, exact sums: two-point 1.028/1.086 (Finding 72) with the loss bound holding; Poisson–lognormal loses only in the corner CV(ψ) 4, σ/m_Y ≤ 0.3 (CV(φ) 1: 1.003, 1.25: 1.027, 2: 1.045), never above 1.0000 with CV(ψ) ≤ 1, per-claim CV ≥ 1 |
@@ -2156,3 +2157,32 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     is fitted on one year and applied to two; claim records, not accidents. *General:* a ranking on one portfolio; PLAN.md's parked
     span-with-`Z` item stays parked. *Not tested:* pg15training (2 years, 471 cohorts of about 90 policies, two coverages;
     feasible now that noise comes from the policies), the French motor panel `fremotor2freq9907b` for a counts-only `Z` test (9 years but no severity key).
+
+- S125. *[numerical]* **The (N, Z) span pricer on pg15training, held out by year** (owner 2026-12-06; the untried item of S124).
+    `runs/eumtpl-span.js` run as `node studies/runs/eumtpl-span.js ../data/pg15-cells.csv subgroup2:all` (S124's script, now taking
+    a csv and a cohort:type list; its S124 output is unchanged), data builder `runs/pg15-data.py`, cells `data/pg15-cells.csv`,
+    output `pg15-span.out.txt`. pg15training (CASdatasets, open): 100,021 policies, CalYear 2009 (50,021) and 2010 (50,000) with
+    different policies; cohorts SubGroup2 (471, median 89 policies per cohort-year, minimum 42). N = Numtppd + Numtpbi, L = Indtppd +
+    Indtpbi, `Z` = claim-free policies, exposure Exppdays/365. Zeros 84.09% against Poisson 82.43% at the pooled rate and 82.76% at
+    each cohort's rate (a little excess; 19 claims with zero loss). **Design** as S124 with two changes: a fold has one
+    training year, so the inner stack (a, b) fits on a random half of the training policies and targets the other half (and back; seed 125,
+    `part` column), and each direction is reported alone (train 2009 → predict 2010, and train 2010 → predict 2009) as well as pooled.
+    The noise per exposure comes from the policies, severity noise per claim likewise. Level-matched, paired differences against the totals,
+    clustered by cohort (471).
+    **Result** (Δ against the totals, % of its MSE, level-matched; raw in the output file):
+    | held out | product | blend2 | span (with Z) | span − blend2 | ceilings blend2* / span* |
+    |---|---|---|---|---|---|
+    | both (train the other year) | −15.3 ± 4.1 | −15.5 ± 3.8 | −14.8 ± 3.7 | +0.7 ± 1.3 | −15.8 ± 4.0 / −15.6 ± 3.9 |
+    | 2009 (train 2010) | −10.7 ± 5.1 | −11.0 ± 5.0 | −11.6 ± 4.7 | −0.6 ± 1.0 | −12.1 / −12.2 |
+    | 2010 (train 2009) | −18.8 ± 5.8 | −18.9 ± 5.2 | −17.2 ± 5.4 | +1.7 ± 1.7 | −18.5 / −18.2 |
+    Own +47%, pool +17% against the totals. **Reading.** (1) Again the gain over BS on the totals is the frequency × severity split, and it
+    is large here (−15%): frequency is credible (z_F 0.76) while the severity between-cohort variance is estimated as 0 (z_Y = 0, so the
+    product is BS frequency × the collective mean severity), whereas BS on the totals gives z = 0.26 because heavy claims inflate its noise.
+    Both directions agree in sign (−10.7 and −18.8). The α-blend ties the product (a 0.85–0.98), so it costs nothing. (2) `Z` adds nothing
+    again: span − blend2 is +0.7 ± 1.3 (stacked) and +0.2 ± 0.4 (in-sample ceilings, where `Z` is free to help), and the sign changes by
+    direction (−0.6, +1.7); the in-sample coefficient on `Z` is +0.60 (hold out 2009) and −0.28 (hold out 2010), the stacked one +0.53 and +0.97:
+    S124's sign flip in a second portfolio. No finding. **Caveats.** Two years, one portfolio, policies not followed; the half-split stack is fitted
+    on half-size fits and applied to full ones (the stacked a is 1.3–1.5 for the span, partly compensating); the between-cohort variance absorbs any
+    cohort × year effect; cohort size (~90) is the thin case, 471 cohorts is more than S124's province run. *General:* a ranking on a
+    second portfolio, but now two real portfolios (euMTPL, pg15training) with policy-level `Z` agree: the `Z` column adds nothing out of sample. The span-with-`Z`
+    thread stops here (PLAN.md Parked); `fremotor2freq9907b` stays untried, as a counts-only check with no severity key.

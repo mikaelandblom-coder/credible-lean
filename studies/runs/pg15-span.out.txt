@@ -1,0 +1,82 @@
+
+=== subgroup2 / all: 471 cohorts, 2 years (held out each in turn), exposure 89769
+last fold's noise/between: s2L 3617522, s2N 0.252, s2Y 1.48e+7, lamL 10886, lamN 7.78e-3, tau2Y 0.00e+0; claim-free share 0.8455
+mean credibility (exposure-weighted over folds): totals 0.262, frequency 0.764, severity 0.000
+fold h=2009: blend2 a=0.975; span a=1.276, b=0.532; oracle blend2 a=0.653, span a=1.049, b=0.604
+fold h=2010: blend2 a=0.854; span a=1.542, b=0.968; oracle blend2 a=1.047, span a=0.855, b=-0.276
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 5.9133e+4  ratio 1.1583  Δ vs totals 15.83% ± 5.33%
+   own      MSE 7.3827e+4  ratio 1.4461  Δ vs totals 44.61% ± 7.81%
+   totals   MSE 5.1052e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 4.3889e+4  ratio 0.8597  Δ vs totals -14.03% ± 3.65%
+   blend2   MSE 4.3962e+4  ratio 0.8611  Δ vs totals -13.89% ± 3.35%
+   span     MSE 4.4326e+4  ratio 0.8683  Δ vs totals -13.17% ± 3.10%
+   blend2*  MSE 4.3159e+4  ratio 0.8454  Δ vs totals -15.46% ± 3.59%
+   span*    MSE 4.2772e+4  ratio 0.8378  Δ vs totals -16.22% ± 3.59%
+   span minus blend2: 0.71% ± 1.25% of the totals' MSE
+   span* minus blend2*: -0.76% ± 0.42% of the totals' MSE
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 5.6737e+4  ratio 1.1698  Δ vs totals 16.98% ± 5.58%
+   own      MSE 7.1384e+4  ratio 1.4718  Δ vs totals 47.18% ± 8.49%
+   totals   MSE 4.8502e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 4.1063e+4  ratio 0.8466  Δ vs totals -15.34% ± 4.13%
+   blend2   MSE 4.0977e+4  ratio 0.8449  Δ vs totals -15.51% ± 3.82%
+   span     MSE 4.1320e+4  ratio 0.8519  Δ vs totals -14.81% ± 3.65%
+   blend2*  MSE 4.0850e+4  ratio 0.8422  Δ vs totals -15.78% ± 3.97%
+   span*    MSE 4.0941e+4  ratio 0.8441  Δ vs totals -15.59% ± 3.93%
+   span minus blend2: 0.71% ± 1.25% of the totals' MSE
+   span* minus blend2*: 0.19% ± 0.38% of the totals' MSE
+
+=== subgroup2 / all: 471 cohorts, 2 years (held out 2009 only), exposure 44904
+last fold's noise/between: s2L 4584307, s2N 0.278, s2Y 1.77e+7, lamL 16775, lamN 9.61e-3, tau2Y 0.00e+0; claim-free share 0.8363
+mean credibility (exposure-weighted over folds): totals 0.281, frequency 0.774, severity 0.000
+fold h=2009: blend2 a=0.975; span a=1.276, b=0.532; oracle blend2 a=0.653, span a=1.049, b=0.604
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 5.1118e+4  ratio 1.1623  Δ vs totals 16.23% ± 5.94%
+   own      MSE 7.3660e+4  ratio 1.6748  Δ vs totals 67.48% ± 10.73%
+   totals   MSE 4.3981e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 4.0317e+4  ratio 0.9167  Δ vs totals -8.33% ± 5.16%
+   blend2   MSE 4.0119e+4  ratio 0.9122  Δ vs totals -8.78% ± 5.03%
+   span     MSE 3.9109e+4  ratio 0.8892  Δ vs totals -11.08% ± 4.64%
+   blend2*  MSE 3.8879e+4  ratio 0.8840  Δ vs totals -11.60% ± 3.45%
+   span*    MSE 3.8199e+4  ratio 0.8685  Δ vs totals -13.15% ± 3.32%
+   span minus blend2: -2.30% ± 1.06% of the totals' MSE
+   span* minus blend2*: -1.55% ± 1.10% of the totals' MSE
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 4.8722e+4  ratio 1.1742  Δ vs totals 17.42% ± 5.94%
+   own      MSE 6.2380e+4  ratio 1.5033  Δ vs totals 50.33% ± 9.70%
+   totals   MSE 4.1496e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 3.7040e+4  ratio 0.8926  Δ vs totals -10.74% ± 5.11%
+   blend2   MSE 3.6922e+4  ratio 0.8898  Δ vs totals -11.02% ± 5.00%
+   span     MSE 3.6682e+4  ratio 0.8840  Δ vs totals -11.60% ± 4.65%
+   blend2*  MSE 3.6477e+4  ratio 0.8791  Δ vs totals -12.09% ± 3.57%
+   span*    MSE 3.6445e+4  ratio 0.8783  Δ vs totals -12.17% ± 3.42%
+   span minus blend2: -0.58% ± 0.95% of the totals' MSE
+   span* minus blend2*: -0.08% ± 1.00% of the totals' MSE
+
+=== subgroup2 / all: 471 cohorts, 2 years (held out 2010 only), exposure 44865
+last fold's noise/between: s2L 3617522, s2N 0.252, s2Y 1.48e+7, lamL 10886, lamN 7.78e-3, tau2Y 0.00e+0; claim-free share 0.8455
+mean credibility (exposure-weighted over folds): totals 0.243, frequency 0.754, severity 0.000
+fold h=2010: blend2 a=0.854; span a=1.542, b=0.968; oracle blend2 a=1.047, span a=0.855, b=-0.276
+-- raw (no level adjustment): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 6.7154e+4  ratio 1.1553  Δ vs totals 15.53% ± 4.97%
+   own      MSE 7.3994e+4  ratio 1.2729  Δ vs totals 27.29% ± 8.91%
+   totals   MSE 5.8128e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 4.7465e+4  ratio 0.8166  Δ vs totals -18.34% ± 5.56%
+   blend2   MSE 4.7809e+4  ratio 0.8225  Δ vs totals -17.75% ± 4.92%
+   span     MSE 4.9548e+4  ratio 0.8524  Δ vs totals -14.76% ± 5.04%
+   blend2*  MSE 4.7443e+4  ratio 0.8162  Δ vs totals -18.38% ± 5.75%
+   span*    MSE 4.7350e+4  ratio 0.8146  Δ vs totals -18.54% ± 5.82%
+   span minus blend2: 2.99% ± 1.69% of the totals' MSE
+   span* minus blend2*: -0.16% ± 0.44% of the totals' MSE
+-- level-matched (relativities): MSE of the pure premium (per exposure unit^2) and ratio to totals; paired difference ± cohort-clustered SE
+   pool     MSE 6.4759e+4  ratio 1.1665  Δ vs totals 16.65% ± 5.35%
+   own      MSE 8.0397e+4  ratio 1.4482  Δ vs totals 44.82% ± 10.40%
+   totals   MSE 5.5515e+4  ratio 1.0000  Δ vs totals 0.00% ± 0.00%
+   product  MSE 4.5091e+4  ratio 0.8122  Δ vs totals -18.78% ± 5.80%
+   blend2   MSE 4.5036e+4  ratio 0.8112  Δ vs totals -18.88% ± 5.16%
+   span     MSE 4.5962e+4  ratio 0.8279  Δ vs totals -17.21% ± 5.44%
+   blend2*  MSE 4.5226e+4  ratio 0.8147  Δ vs totals -18.53% ± 6.00%
+   span*    MSE 4.5442e+4  ratio 0.8185  Δ vs totals -18.15% ± 6.03%
+   span minus blend2: 1.67% ± 1.73% of the totals' MSE
+   span* minus blend2*: 0.39% ± 0.44% of the totals' MSE
