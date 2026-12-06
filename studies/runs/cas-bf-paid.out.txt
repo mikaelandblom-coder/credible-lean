@@ -1,0 +1,68 @@
+--- 1. pooled link ratios f_b (lag b+1 / lag b, AYs with lag b+1 seen at the end of 1997: s <= 9-b), F_a = product f_b, b = a..9, p_a = 1/F_a
+  f_1 = 2.2022  (757 cells)
+  f_2 = 1.3152  (670 cells)
+  f_3 = 1.1497  (583 cells)
+  f_4 = 1.0813  (496 cells)
+  f_5 = 1.0465  (409 cells)
+  f_6 = 1.0322  (323 cells)
+  f_7 = 1.0251  (239 cells)
+  f_8 = 1.0199  (155 cells)
+  f_9 = 1.0102  (77 cells)
+  a:         1      2      3      4      5      6      7      8      9
+  F_a:   4.107  1.865  1.418  1.234  1.141  1.090  1.056  1.030  1.010
+  p_a:   0.243  0.536  0.705  0.811  0.877  0.917  0.947  0.971  0.990
+
+--- 2. held out: lag-10 loss ratio of AY s = 3..9 (seen at lag a = 10-s), 560 company-AYs; MSE x 1e4 for CL and Δ vs CL in % of CL MSE ± SE
+  a=1  (n = 85; CL MSE 374.8)
+      BF (A: company BS, earlier AYs)      -41.0 ± 25.5
+      BF (B: market mean)                  -33.7 ± 26.6
+      BF (C: company BS, all other AYs)    -41.0 ± 25.5
+      GB (A)                               -41.1 ± 22.0
+      GB (C)                               -41.1 ± 22.0
+      50/50 CL, BF(A)                      -34.1 ± 16.5
+  a=2-3  (n = 165; CL MSE 107.1)
+      BF (A: company BS, earlier AYs)      +4.2 ± 16.4
+      BF (B: market mean)                  +3.7 ± 20.4
+      BF (C: company BS, all other AYs)    +6.0 ± 15.5
+      GB (A)                               -9.2 ± 7.3
+      GB (C)                               -6.7 ± 6.8
+      50/50 CL, BF(A)                      -8.4 ± 8.1
+  a=4-6  (n = 236; CL MSE 15.1)
+      BF (A: company BS, earlier AYs)      +38.8 ± 13.9
+      BF (B: market mean)                  +38.7 ± 11.2
+      BF (C: company BS, all other AYs)    +31.1 ± 13.6
+      GB (A)                               +1.0 ± 2.4
+      GB (C)                               +2.3 ± 2.1
+      50/50 CL, BF(A)                      +9.8 ± 7.0
+  a=7-9  (n = 74; CL MSE 3.7)
+      BF (A: company BS, earlier AYs)      +4.1 ± 8.3
+      BF (B: market mean)                  +4.6 ± 10.0
+      BF (C: company BS, all other AYs)    +6.9 ± 19.9
+      GB (A)                               -0.1 ± 0.5
+      GB (C)                               -0.4 ± 0.9
+      50/50 CL, BF(A)                      +0.3 ± 4.3
+  all  (n = 560; CL MSE 89.7)
+      BF (A: company BS, earlier AYs)      -18.5 ± 14.7
+      BF (B: market mean)                  -14.7 ± 15.8
+      BF (C: company BS, all other AYs)    -18.4 ± 14.5
+      GB (A)                               -26.2 ± 11.7
+      GB (C)                               -25.2 ± 11.7
+      50/50 CL, BF(A)                      -21.4 ± 9.0
+
+by AY (seen lag a = 10-s), all companies, Δ vs CL in %:
+method                                    1991/7    1992/6    1993/5    1994/4    1995/3    1996/2    1997/1
+BF (A: company BS, earlier AYs)             +4.1      +9.0     +57.5     +40.1     +24.8      -4.6     -41.0
+BF (B: market mean)                         +4.6      +4.4     +56.9     +41.8     +22.6      -4.4     -33.7
+BF (C: company BS, all other AYs)           +6.9      +7.6     +42.1     +34.0     +21.2      -0.5     -41.0
+GB (A)                                      -0.1      +0.0      +1.8      +1.0      -2.8     -11.9     -41.1
+GB (C)                                      -0.4      +0.0      +2.8      +2.8      -1.7      -8.9     -41.1
+50/50 CL, BF(A)                             +0.3      +2.1     +16.4      +9.4      +0.3     -12.1     -34.1
+
+ex post best Z_a on CL in Z*CL + (1-Z)*BF(A), by seen lag (descriptive, not a forecast; p_a = share developed):
+  a = 1: p_a 0.243  Z* 0.13  (n = 85)
+  a = 2: p_a 0.536  Z* 0.44  (n = 83)
+  a = 3: p_a 0.705  Z* 0.76  (n = 82)
+  a = 4: p_a 0.811  Z* 0.97  (n = 78)
+  a = 5: p_a 0.877  Z* 1.08  (n = 77)
+  a = 6: p_a 0.917  Z* 0.96  (n = 81)
+  a = 7: p_a 0.947  Z* 0.78  (n = 74)

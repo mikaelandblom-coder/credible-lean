@@ -214,8 +214,8 @@ To prove:
   prior is not hand-set here: it is the company's Bühlmann-Straub estimate from mature years (S128's baseline). **Unearned part of the current
   year:** premium not yet earned is future exposure `w` of the same accident period, i.e. more unseen cells of the target (prior rate × `w`
   plus the same shock term if the shock is a calendar-year effect, as in the Goldberger form `Cov(x, e_k) = c φ^(k−s)`); no new theory, only
-  the target as a sum of seen, unseen-earned and unearned cells. Gap: BF/CL/BLUP head-to-head on a triangle; the unearned part needs
-  premium by month, which the CAS file lacks.
+  the target as a sum of seen, unseen-earned and unearned cells. BF vs CL vs Benktander (with a fitted BS prior) is S131 (`studies/runs/cas-bf.js`); still open: BLUP from the joint fit on the same triangle (needs
+  the joint estimator), and the unearned part (needs premium by month, which the CAS file lacks).
 
 Cell-level data `xⱼₜ` are rates `Nⱼₜ/wⱼₜ` (or `Sⱼₜ/wⱼₜ`).
 
