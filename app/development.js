@@ -1,12 +1,15 @@
 /*
  * Development view: cumulative incurred at every development month up to "today", by cover and layer.
- * Data only for now (first slice, 2026-12-06; no fit yet, the development formulas are still being worked out:
- * notes/card-data.md "Estimating the development pattern in the same fit", Findings 74–76).
+ * Data (first slice, 2026-12-06) and the Benktander family on one slice, from its triangle alone (second slice, 2026-12-06):
+ * BF, chain ladder and Benktander (Z = p) ultimates, and an optional fitted Z-hat by pooled MINQUE
+ * (FINDINGS.md 76, 78–80; reference simulation studies/runs/pooled-minque.js, study S132).
  *
  * One file, run by the page and by the tests under Node (app/development.test.js). No dependencies.
  * Kept apart as in engine.js (PLAN.md §1, principle 1):
  *   world — makeWorld(params), draw(world, rng): the truth and one data set;
- *   view  — aggregate(data, gran, perVolume): the triangle of one slice (total, a cover, a cover × layer).
+ *   view  — aggregate(data, gran, perVolume): the triangle of one slice (total, a cover, a cover × layer);
+ *   fit   — estimate(tri, w, opts): pattern, BF / Benktander / chain ladder ultimates and Z-hat for each accident month
+ *           still developing; truth(world, gran, k, s); collect / summarize: many draws against the true ultimate.
  *
  * Accident month s = 0..S−1, today = month S−1. Accident month s has been seen at development months
  * a = 0..S−1−s, so the newest month has one data point, the one before it two (now and a month ago), and so on:
@@ -89,5 +92,186 @@
     return rows.join('\n') + '\n';
   }
 
-  return { COVERS, LAYERS, DEFAULTS, makeWorld, expected, draw, aggregate, toCSV };
+  // ------------------------------------------------------------------------------------------------ the Benktander family
+  // The "ultimate" is the cumulative incurred at the last development month S (the pattern need not have reached 100% there),
+  // so the truth of accident month s is the expected cumulative incurred at development month S: DV.expected(world, s, S−1, …).
+
+  /** Cover/layer pairs of slice k under granularity gran (the order of aggregate). */
+  function members(gran, k) {
+    const all = [];
+    for (let c = 0; c < COVERS.length; c++) for (let l = 0; l < LAYERS.length; l++) all.push([c, l]);
+    return gran === 'total' ? all : gran === 'cover' ? all.filter(([c]) => c === k) : all.filter(([c, l]) => c * LAYERS.length + l === k);
+  }
+  /** The true ultimate of accident month s in slice k: the expected cumulative incurred at the final development month. */
+  const truth = (world, gran, k, s) => members(gran, k).reduce((a, [c, l]) => a + expected(world, s, world.S - 1, c, l), 0);
+
+  /**
+   * Chain-ladder pattern from the triangle: f_a = Σ X[s][a+1] / Σ X[s][a] over the months that have both, and
+   * P[a] = Π_{k ≥ a} 1/f_k, the share of the final-month cumulative reached at development month a (P[S−1] = 1).
+   * A column sum ≤ 0 (possible in a noisy slice) gives f = 1 and is counted in `flat`.
+   */
+  function fitPattern(tri) {
+    const S = tri.length, f = new Array(S - 1).fill(1); let flat = 0;
+    for (let a = 0; a < S - 1; a++) {
+      let num = 0, den = 0;
+      for (let s = 0; s + a + 1 < S; s++) { num += tri[s][a + 1]; den += tri[s][a]; }
+      if (den > 0 && num > 0) f[a] = num / den; else flat++;
+    }
+    const P = new Array(S).fill(1);
+    for (let a = S - 2; a >= 0; a--) P[a] = P[a + 1] / f[a];
+    return { f, P, flat };
+  }
+
+  /** AR(1) persistence of the factor's shape Γ₀(t, s) = φ^|t−s|: Finding 78 takes Γ₀ as known; S132 uses 0.5. The one number the fit is told. */
+  const PHI = 0.5;
+
+  /**
+   * Pooled MINQUE (prior W = I) on the observed cells of a triangle: Finding 79, S132 (b). Cells are the increments
+   * x_{jt} = X[j][t] − X[j][t−1], mean μ_j·p_t (level per accident month, pattern p_t from fitPattern), covariance
+   *   γ λ_iλ_j φ^|t−s| + δ_ij δ_ts (c + s²/w_j) + τ² δ_ij,   λ_j = w_j / mean(w),
+   * four parameters θ = (γ, c, s², τ²). The forms Q_k = R V_k R (R = I − D(DᵀD)⁻¹Dᵀ, block-diagonal by accident month) are
+   * never built: residuals r_j = R_j x_j give q_k = r'V_k r in O(n), and H_kl = tr(R V_k R V_l) is summed block by block.
+   * Returns { theta, ok } (ok false when H is singular or a month's pattern vanishes).
+   */
+  function minque(tri, w, P, phi) {
+    const S = tri.length, N = S - 1;
+    const p = P.map((x, t) => (t ? x - P[t - 1] : x)), mw = w.reduce((a, b) => a + b, 0) / S, lam = w.map((x) => x / mw);
+    const Gm = Array.from({ length: S }, (_, t) => Array.from({ length: S }, (_, u) => phi ** Math.abs(t - u)));
+    const Q = [], U = [], n = [], r = [];
+    for (let j = 0; j < S; j++) {
+      const nj = S - j, pj = p.slice(0, nj), nn = pj.reduce((a, b) => a + b * b, 0);
+      if (!(nn > 0) || !Number.isFinite(nn)) return { theta: null, ok: false };
+      const q = pj.map((x) => x / Math.sqrt(nn)), x = Array.from({ length: nj }, (_, t) => tri[j][t] - (t ? tri[j][t - 1] : 0));
+      const qx = q.reduce((a, b, t) => a + b * x[t], 0), q1 = q.reduce((a, b) => a + b, 0);
+      Q.push(q); n.push(nj);
+      r.push(x.map((v, t) => v - q[t] * qx));
+      U.push(q.map((_, t) => 1 - q[t] * q1));
+    }
+    const sq = (v) => v.reduce((a, b) => a + b * b, 0), sm = (v) => v.reduce((a, b) => a + b, 0);
+    const g = new Array(S).fill(0);
+    let a1 = 0, a2 = 0, a3 = 0;
+    for (let j = 0; j < S; j++) { a1 += sq(r[j]); a2 += sq(r[j]) / w[j]; a3 += sm(r[j]) ** 2; r[j].forEach((v, t) => { g[t] += lam[j] * v; }); }
+    let a0 = 0; for (let t = 0; t < S; t++) for (let u = 0; u < S; u++) a0 += Gm[t][u] * g[t] * g[u];
+    const qv = [a0, a1, a2, a3];
+    // H, block by block.
+    const H = Array.from({ length: 4 }, () => new Array(4).fill(0));
+    const aj = U.map((u) => sq(u)), diagG = [], uGu = [];
+    for (let j = 0; j < S; j++) {
+      let qGq = 0, uG = 0;
+      for (let t = 0; t < n[j]; t++) for (let u = 0; u < n[j]; u++) { qGq += Q[j][t] * Gm[t][u] * Q[j][u]; uG += U[j][t] * Gm[t][u] * U[j][u]; }
+      diagG.push(n[j] - qGq); uGu.push(uG);
+      const l2 = lam[j] ** 2;
+      H[1][1] += n[j] - 1; H[1][2] += (n[j] - 1) / w[j]; H[2][2] += (n[j] - 1) / w[j] ** 2;
+      H[1][3] += aj[j]; H[2][3] += aj[j] / w[j]; H[3][3] += aj[j] ** 2;
+      H[0][1] += l2 * diagG[j]; H[0][2] += l2 * diagG[j] / w[j]; H[0][3] += l2 * uGu[j];
+    }
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      let fro = 0, gq = 0, gi = 0, bil = 0;   // ‖G_ji‖², ‖G_ij q_j‖², ‖G_ji q_i‖², q_jᵀ G_ji q_i
+      const wi = new Array(n[i]).fill(0);
+      for (let t = 0; t < n[j]; t++) {
+        let row = 0;
+        for (let u = 0; u < n[i]; u++) { const G = Gm[t][u]; fro += G * G; row += G * Q[i][u]; wi[u] += G * Q[j][t]; }
+        gi += row * row; bil += Q[j][t] * row;
+      }
+      gq = sq(wi);
+      H[0][0] += lam[j] ** 2 * lam[i] ** 2 * (fro - gq - gi + bil * bil);
+    }
+    for (let k = 0; k < 4; k++) for (let l = 0; l < k; l++) H[k][l] = H[l][k];
+    let theta;
+    try { theta = solveSmall(H, qv); } catch (e) { return { theta: null, ok: false }; }
+    return { theta, ok: theta.every(Number.isFinite), H, q: qv, p };
+  }
+  // Small Gaussian elimination (partial pivoting), local so this file keeps no dependency.
+  function solveSmall(A, b) {
+    const m = b.length, M = A.map((row, i) => row.concat([b[i]]));
+    for (let c = 0; c < m; c++) {
+      let piv = c; for (let r = c + 1; r < m; r++) if (Math.abs(M[r][c]) > Math.abs(M[piv][c])) piv = r;
+      let sc = 0; for (let k = 0; k < m; k++) sc = Math.max(sc, Math.abs(A[c][k]));
+      if (!(Math.abs(M[piv][c]) > 1e-12 * (sc || 1))) throw new Error('singular');
+      [M[c], M[piv]] = [M[piv], M[c]];
+      for (let r = c + 1; r < m; r++) { const f = M[r][c] / M[c][c]; for (let k = c; k <= m; k++) M[r][k] -= f * M[c][k]; }
+    }
+    const x = new Array(m);
+    for (let r = m - 1; r >= 0; r--) { let v = M[r][m]; for (let k = r + 1; k < m; k++) v -= M[r][k] * x[k]; x[r] = v / M[r][r]; }
+    return x;
+  }
+
+  /**
+   * Plug-in weight of accident month j0 from the fitted table (Finding 76: Z* = p·Cov(V,R)/((1−p)·Var R), R = the seen cells,
+   * V = the cells still to come). status 'ok', or 'varNonPos' when the fitted Var R ≤ 0 (Z-hat undefined: Finding 80).
+   */
+  function zHat(fit, w, S, j0, P, phi) {
+    const [gam, c, s2, tau2] = fit.theta, nj = S - j0, nf = S - nj, mw = w.reduce((a, b) => a + b, 0) / S, l2 = (w[j0] / mw) ** 2;
+    let gSS = 0, gSF = 0;
+    for (let t = 0; t < nj; t++) { for (let u = 0; u < nj; u++) gSS += phi ** Math.abs(t - u); for (let u = nj; u < S; u++) gSF += phi ** (u - t); }
+    const varR = gam * l2 * gSS + nj * (c + s2 / w[j0]) + tau2 * nj * nj, covVR = gam * l2 * gSF + tau2 * nj * nf, p = P[nj - 1];
+    if (!(varR > 0)) return { z: NaN, status: 'varNonPos', varR, covVR };
+    return { z: p * covVR / ((1 - p) * varR), status: 'ok', varR, covVR };
+  }
+
+  /**
+   * The Benktander family on one slice's triangle (cumulative, not per volume), from the triangle and the volumes alone.
+   * Accident month s (1 … S−1; month 0 is complete): x = today's cumulative, p = share reached (fitted pattern),
+   *   cl  = x / p                      chain ladder,
+   *   bf  = x + (1 − p)·μ̂_s           Bornhuetter–Ferguson, prior μ̂_s = ρ̂ w_s with the Cape-Cod rate ρ̂ = Σ x / Σ w_s p_s,
+   *   gb  = p·cl + (1 − p)·bf          Benktander (Z = p; = x + (1 − p)·bf),
+   *   zh  = Ẑ·cl + (1 − Ẑ)·bf         with the fitted Ẑ (opts.fitZ); opts.clip clips Ẑ to [0, 1] (default: not clipped, so Ẑ > 1 shows);
+   *                                     where Ẑ is undefined (fitted Var R ≤ 0) it falls back to BF and `zStatus` says so.
+   */
+  function estimate(tri, w, opts) {
+    const o = Object.assign({ fitZ: true, clip: false, phi: PHI }, opts || {}), S = tri.length;
+    const pat = fitPattern(tri), P = pat.P, last = (s) => tri[s][S - 1 - s];
+    let num = 0, den = 0; for (let s = 0; s < S; s++) { num += last(s); den += w[s] * P[S - 1 - s]; }
+    const rho = num / den, fit = o.fitZ ? minque(tri, w, P, o.phi) : null, rows = [];
+    for (let s = 1; s < S; s++) {
+      const x = last(s), p = P[S - 1 - s], mu = rho * w[s], cl = x / p, bf = x + (1 - p) * mu, gb = p * cl + (1 - p) * bf;
+      const row = { s, x, p, mu, cl, bf, gb, z: NaN, zStatus: 'off', zh: NaN };
+      if (fit) {
+        if (!fit.ok) { row.zStatus = 'unfit'; row.zh = bf; }
+        else {
+          const zz = zHat(fit, w, S, s, P, o.phi); row.z = zz.z; row.zStatus = zz.status;
+          const use = zz.status === 'ok' ? (o.clip ? Math.min(1, Math.max(0, zz.z)) : zz.z) : 0;
+          row.zh = use * cl + (1 - use) * bf;
+        }
+      }
+      rows.push(row);
+    }
+    return { rows, pattern: pat, rho, fit };
+  }
+
+  // ------------------------------------------------------------------------------------------------ many draws
+  /** Error of each estimate against the true ultimate, relative to it, for `n` fresh draws of the world. Returns raw records. */
+  function collect(world, gran, k, rng, n, opts) {
+    const out = [];
+    for (let d = 0; d < n; d++) {
+      const sl = aggregate(draw(world, rng), gran, false)[k], est = estimate(sl.tri, world.w, opts);
+      out.push(est.rows.map((r) => {
+        const tr = truth(world, gran, k, r.s), e = (v) => (v - tr) / tr;
+        return { s: r.s, tr, bf: e(r.bf), gb: e(r.gb), cl: e(r.cl), zh: e(r.zh), z: r.z, zStatus: r.zStatus, p: r.p };
+      }));
+    }
+    return out;
+  }
+  const quant = (a, q) => { if (!a.length) return NaN; const v = a.slice().sort((x, y) => x - y); return v[Math.min(v.length - 1, Math.floor(q * v.length))]; };
+  /**
+   * Per accident month and overall: root-mean-square and mean relative error of each method (rms, bias), and for Ẑ: median, q10, q90 of the
+   * defined values, and the shares > 1, < 0 and undefined (Var R̂ ≤ 0). `all` pools the months (each month, each draw once).
+   */
+  function summarize(records) {
+    const M = ['bf', 'gb', 'cl', 'zh'], months = records[0].length, byMonth = [], all = {};
+    const rmsOf = (vals) => Math.sqrt(vals.reduce((a, b) => a + b * b, 0) / vals.length), mean = (v) => v.reduce((a, b) => a + b, 0) / v.length;
+    for (const m of M) { const v = records.flatMap((r) => r.map((x) => x[m])); all[m] = { rms: rmsOf(v), bias: mean(v) }; }
+    for (let i = 0; i < months; i++) {
+      const col = records.map((r) => r[i]), row = { s: col[0].s, p: mean(col.map((x) => x.p)), tr: col[0].tr };
+      for (const m of M) { const v = col.map((x) => x[m]); row[m] = { rms: rmsOf(v), bias: mean(v) }; }
+      const zs = col.filter((x) => x.zStatus === 'ok').map((x) => x.z), n = col.length;
+      row.z = { med: quant(zs, 0.5), q10: quant(zs, 0.1), q90: quant(zs, 0.9), gt1: zs.filter((z) => z > 1).length / n, lt0: zs.filter((z) => z < 0).length / n, undef: col.filter((x) => x.zStatus !== 'ok').length / n };
+      byMonth.push(row);
+    }
+    const zAll = records.flat(), nz = zAll.length;
+    all.z = { gt1: zAll.filter((x) => x.zStatus === 'ok' && x.z > 1).length / nz, lt0: zAll.filter((x) => x.zStatus === 'ok' && x.z < 0).length / nz, undef: zAll.filter((x) => x.zStatus !== 'ok').length / nz };
+    return { draws: records.length, byMonth, all };
+  }
+
+  return { COVERS, LAYERS, DEFAULTS, PHI, makeWorld, expected, draw, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
 });

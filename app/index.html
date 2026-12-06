@@ -564,13 +564,13 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 
   <!-- ===================== Development ===================== -->
   <div class="world" data-world="development" hidden>
-  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer. <b>Data only for now</b>: the fits come once the development formulas are settled.</p>
+  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate.</p>
 
   <section class="card" aria-labelledby="h-development">
     <h2 id="h-development">World <span class="sub">the truth</span></h2>
     <div id="dv-sliders"></div>
     <details class="more"><summary>More on this world</summary>
-      <p>Three covers (property pays out fast, motor in between, liability slowly) and three layers (primary, middle, excess; the excess layer is slower still). Each cover and layer has its own pattern: the share of the ultimate incurred after a months is 1 − exp(−a/θ). An accident month’s level moves with a shock shared by its layers; the cumulative incurred is the sum of noisy increments, so it can fall (a reserve release). Cell (accident month s, development month a) was reported in calendar month s + a: the table is the triangle of what a company knows today.</p>
+      <p>Three covers (property pays out fast, motor in between, liability slowly) and three layers (primary, middle, excess; the excess layer is slower still). Each cover and layer has its own pattern: the share of the ultimate incurred after a months is 1 − exp(−a/θ). An accident month’s level moves with a shock shared by its layers; the cumulative incurred is the sum of noisy increments, so it can fall (a reserve release). Cell (accident month s, development month a) was reported in calendar month s + a: the table is the triangle of what a company knows today. The <b>ultimate</b> is the expected cumulative incurred at the last development month (slow patterns have not always reached 100% there).</p>
     </details>
   </section>
 
@@ -589,6 +589,25 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <svg class="chart" id="dv-chart" role="img" aria-label="Cumulative incurred by development month, one line per accident month"></svg>
     <p class="sub" id="dv-note" style="margin:4px 0 0"></p>
     <details class="more"><summary>Triangle (accident month × development month)</summary><div class="tablewrap" id="dv-table"></div></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-dv-ult">
+    <h2 id="h-dv-ult">Ultimates <span class="sub">this draw, accident months still developing</span></h2>
+    <div class="tablewrap" id="dv-ult"></div>
+    <p class="sub" style="margin:4px 0 0" id="dv-ult-note"></p>
+    <details class="more"><summary>What each column is</summary>
+      <p><b>p̂</b> is the share of the last month’s cumulative reached so far, from chain-ladder factors of the triangle (fitted pattern). <b>CL</b> = today’s value / p̂ (trusts the data fully). <b>BF</b> = today’s value + (1 − p̂)·prior, with the prior a pooled loss rate times the month’s volume (Cape Cod rate: all months’ values over all months’ volume × p̂; no true parameter is used). <b>Benktander</b> = p̂·CL + (1 − p̂)·BF, the blend with weight Z = p̂ (the same as today’s value + (1 − p̂)·BF: one more BF step). <b>Ẑ</b> is the fitted credibility weight Z* = p·Cov(future, seen)/((1 − p)·Var(seen)) with the variances from pooled MINQUE on the triangle (Findings 78–80): four moments (a factor shared by the months, noise per cell and per volume, a level per month), the factor’s persistence fixed at φ = 0.5 as in study S132. Ẑ is shown as fitted, not clipped (▲ above 1, ▼ below 0); ‘n/a’ is a fitted Var(seen) ≤ 0, where the blend falls back to BF. The pooled model treats each month’s level as a free number, so this world’s level shock (proportional to the pattern) is not something it can see: read Ẑ here as a test of the plug-in, not as the true weight. <span class="badge open">not proved</span> that this plug-in beats a fixed weight (Finding 80: it does only when Z* ≥ 1).</p>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-dv-many">
+    <div class="flexhead"><h2 id="h-dv-many" style="margin:0">Accuracy <span class="sub">many draws</span></h2></div>
+    <label class="check"><input type="checkbox" id="dv-fitz" checked> Fitted Ẑ <span class="sub">(pooled MINQUE; a little slower)</span></label>
+    <label class="check"><input type="checkbox" id="dv-clip"> Clip Ẑ to [0, 1] <span class="sub">(off: Ẑ is used as fitted)</span></label>
+    <p class="sub" style="margin:4px 0 0" id="dv-many-sub"></p>
+    <svg class="chart" id="dv-many-chart" role="img" aria-label="Error of each ultimate estimate, best method = 100"></svg>
+    <div class="tablewrap" id="dv-many"></div>
+    <details class="more"><summary>By accident month (error and spread of Ẑ)</summary><div class="tablewrap" id="dv-many-month"></div></details>
   </section>
   </div>
 
@@ -2170,10 +2189,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     const inp = row.querySelector('input'), out = row.querySelector('output');
     const show = () => { out.innerHTML = s.fmt(+inp.value); };
     show();
-    inp.addEventListener('input', () => { dvs[s.key] = +inp.value; show(); dvDraw(); });
+    inp.addEventListener('input', () => { dvs[s.key] = +inp.value; show(); dvDraw(true); });
   }
   let dvData = null;
-  function dvDraw() { dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), E.rng(dvs.seed)); dvRender(); }
+  function dvDraw(many) { dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), E.rng(dvs.seed)); dvRender(); if (many) dvRefit(); else dvUltimates(); }
   function dvSlices() { return DV.aggregate(dvData, dvs.gran, dvs.perVol); }
   function dvFillSlice() {
     const names = DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran).map((x) => x.name);
@@ -2210,8 +2229,51 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     });
     $('dv-note').textContent = `Today is accident month ${S}: ${S === 1 ? 'one data point' : 'one data point; the month before it has two, the oldest has ' + S}. ${dvData.cells.length.toLocaleString('en')} cells in all (${DV.COVERS.length} covers × ${DV.LAYERS.length} layers).`;
   }
-  $('dv-gran').addEventListener('change', () => { dvs.gran = $('dv-gran').value; dvs.slice = 0; dvFillSlice(); dvRender(); });
-  $('dv-slice').addEventListener('change', () => { dvs.slice = +$('dv-slice').value; dvRender(); });
+
+  // Ultimates and accuracy of the Benktander family on the slice picked above (app/development.js: estimate, collect, summarize).
+  const dvf = { fitZ: true, clip: false }, DVN = 200, DV_NAMES = { bf: 'BF', gb: 'Benktander (Z = p̂)', cl: 'Chain ladder', zh: 'Fitted Ẑ' };
+  const dvFmt = (v) => (Math.abs(v) >= 1000 ? v.toFixed(0) : v.toFixed(1));
+  function dvUltimates() {
+    const sl = DV.aggregate(dvData, dvs.gran, false)[dvs.slice], w = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise });
+    const est = DV.estimate(sl.tri, dvData.w, { fitZ: dvf.fitZ, clip: dvf.clip }), z = (r) => {
+      if (r.zStatus === 'off') return '';
+      if (r.zStatus !== 'ok') return '<td title="fitted Var(seen) ≤ 0: Ẑ undefined, the blend uses BF (Z = 0)">n/a</td><td>' + dvFmt(r.zh) + '</td>';
+      const flag = r.z > 1 ? ' ▲' : r.z < 0 ? ' ▼' : '';
+      return `<td${flag ? ' style="font-weight:600" title="outside [0, 1]' + (dvf.clip ? ': clipped in the blend' : ': used as fitted') + '"' : ''}>${r.z.toFixed(2)}${flag}</td><td>${dvFmt(r.zh)}</td>`;
+    };
+    const head = `<tr><th>Acc. month</th><th>Today</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>True</th></tr>`;
+    $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${r.s + 1}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
+    const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
+    $('dv-ult-note').textContent = `${dvData.S - 1} accident months still developing (the oldest is complete by definition). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of volume${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
+      (dvf.fitZ ? (f && f.ok ? ` Fitted moments (γ̂, ĉ, ŝ², τ̂²) = ${f.theta.map((x) => x.toPrecision(3)).join(', ')}${f.theta.some((x) => x < 0) ? ' (a negative variance estimate is possible: the estimator is unbiased, not constrained)' : ''}. ${nb} of ${est.rows.length} Ẑ outside [0, 1]${dvf.clip ? ' (clipped in the blend)' : ' (used as fitted)'}.` : ' The pooled fit is singular for this triangle: Ẑ not available.') : '');
+  }
+  let dvJob = 0, dvPending = null;
+  function dvMany() {
+    const my = ++dvJob, acc = [], world = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), rng = E.rng(9000), gran = dvs.gran, k = dvs.slice, chunk = dvf.fitZ && dvs.S > 24 ? 10 : 25;
+    const step = () => {
+      if (my !== dvJob) return;
+      acc.push(...DV.collect(world, gran, k, rng, chunk, { fitZ: dvf.fitZ, clip: dvf.clip }));
+      if (acc.length < DVN) { $('dv-many-sub').textContent = `Computing… ${acc.length} of ${DVN} draws`; setTimeout(step, 0); return; }
+      dvManyShow(DV.summarize(acc), world);
+    };
+    setTimeout(step, 0);
+  }
+  function dvManyShow(s, world) {
+    const ms = ['bf', 'gb', 'cl'].concat(dvf.fitZ ? ['zh'] : []), best = Math.min(...ms.map((m) => s.all[m].rms)), pc = (v, d = 1) => (100 * v).toFixed(d) + '%';
+    $('dv-many-sub').innerHTML = `${s.draws} draws from this world, slice <b>${DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran)[dvs.slice].name}</b>. Relative error of the ultimate (estimate − true) / true, root-mean-square over the accident months still developing; the best method = 100. The true ultimate is the expected cumulative incurred at the last development month, so the level shock and noise of the real outcome are part of the error.`;
+    floorBars($('dv-many-chart'), ms.map((m) => ({ label: DV_NAMES[m], v: 100 * s.all[m].rms / best, kind: m === 'gb' ? 'fit' : m === 'zh' ? 'other' : 'ref' })));
+    $('dv-many').innerHTML = `<table><thead><tr><th>Method</th><th>Typical error</th><th>Bias</th></tr></thead><tbody>` +
+      ms.map((m) => `<tr><td>${DV_NAMES[m]}</td><td>${pc(s.all[m].rms)}</td><td>${(100 * s.all[m].bias).toFixed(2)}%</td></tr>`).join('') + '</tbody></table>' +
+      (dvf.fitZ ? `<p class="sub" style="margin:4px 0 0">Ẑ above 1 in ${pc(s.all.z.gt1, 0)} of the fits, below 0 in ${pc(s.all.z.lt0, 0)}, undefined (fitted Var ≤ 0, blend = BF) in ${pc(s.all.z.undef, 0)}${dvf.clip ? '; clipped to [0, 1] in the blend' : '; none of this is clipped in the blend'}. A ranking in the worlds visited, not a theorem.</p>` : '');
+    $('dv-many-month').innerHTML = `<table><thead><tr><th>Acc. month</th><th>p̂</th><th>BF</th><th>Benk.</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Ẑ med (q10–q90)</th><th>Ẑ&gt;1</th><th>Ẑ&lt;0</th><th>n/a</th>' : ''}</tr></thead><tbody>` +
+      s.byMonth.map((r) => `<tr><td>${r.s + 1}</td><td>${r.p.toFixed(2)}</td><td>${pc(r.bf.rms)}</td><td>${pc(r.gb.rms)}</td><td>${pc(r.cl.rms)}</td>${dvf.fitZ ? `<td>${pc(r.zh.rms)}</td><td>${Number.isFinite(r.z.med) ? r.z.med.toFixed(2) + ' (' + r.z.q10.toFixed(2) + ' – ' + r.z.q90.toFixed(2) + ')' : 'n/a'}</td><td>${pc(r.z.gt1, 0)}</td><td>${pc(r.z.lt0, 0)}</td><td>${pc(r.z.undef, 0)}</td>` : ''}</tr>`).join('') +
+      '</tbody></table><p class="sub" style="margin:4px 0 0">Typical error = root-mean-square relative error in that month, over the draws.</p>';
+  }
+  const dvRefit = () => { dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); };
+  $('dv-fitz').addEventListener('change', () => { dvf.fitZ = $('dv-fitz').checked; $('dv-clip').disabled = !dvf.fitZ; dvRefit(); });
+  $('dv-clip').addEventListener('change', () => { dvf.clip = $('dv-clip').checked; dvRefit(); });
+  $('dv-gran').addEventListener('change', () => { dvs.gran = $('dv-gran').value; dvs.slice = 0; dvFillSlice(); dvRender(); dvRefit(); });
+  $('dv-slice').addEventListener('change', () => { dvs.slice = +$('dv-slice').value; dvRender(); dvRefit(); });
   $('dv-pervol').addEventListener('change', () => { dvs.perVol = $('dv-pervol').checked; dvRender(); });
   $('dv-draw').addEventListener('click', () => { dvs.seed++; $('dv-seed').value = dvs.seed; dvDraw(); });
   $('dv-seed').addEventListener('change', () => { const v = Math.floor(+$('dv-seed').value); dvs.seed = Number.isFinite(v) && v >= 0 ? v : 1; $('dv-seed').value = dvs.seed; dvDraw(); });
@@ -2224,7 +2286,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     monthly: { start: mUpdate, redraw: mUpdate },
     crossed: { start: () => { cUpdate(); holdoutPanel('crossed', { a: 'crossed', b: 'thesis', data: () => cData, world: () => cWorld, seed: () => cs.seed, fitOpts: () => ({ weights: cs.weights, trunc: cs.trunc, method: cs.method }) }); }, redraw: () => {} },
     layers: { start: () => { lUpdate(); holdoutPanel('layers', { a: 'split', b: 'unsplit', data: () => lData, world: () => lWorld, seed: () => ls.seed }); }, redraw: () => {} },
-    development: { start: () => { dvFillSlice(); dvDraw(); }, redraw: dvRender },
+    development: { start: () => { dvFillSlice(); dvDraw(true); }, redraw: dvRender },
     lines: { start: () => { tUpdate(); holdoutPanel('lines', { a: 'joint', b: 'common', data: () => tData, world: () => tWorld, seed: () => ts.seed }); }, redraw: () => {} },
   };
   let active = null;
