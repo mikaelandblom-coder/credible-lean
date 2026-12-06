@@ -451,5 +451,5 @@
       z: { direct: mean(flat.map((x) => x.zD)), freq: mean(flat.map((x) => x.zF)), sev: mean(flat.map((x) => x.zY)) } };
   }
 
-  return { COVERS, LAYERS, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
+  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
 });

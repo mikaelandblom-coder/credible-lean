@@ -1909,3 +1909,31 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the spread across accident months (it needs a real mix of maturities and noise not much below the level variance),
    and expect the credibility weights to fall toward Cape Cod.
 
+86. **The price of the across-month noise fit (numerical: `app/slices.js` `acrossAlpha`, `acrossCov`, `coupledMoments`,
+   `risk` with `noiseFit: 'across'`; `app/slices.test.js`; no Lean).** 2026-12-06, follow-up of Finding 85's "not covered".
+   **First order.** With the weights fixed, the across fit is linear in the cohort cross-products: `σ̂_q = Σⱼα_qj eⱼₐeⱼᵦ`,
+   `α_qj = oⱼ(s₁₁gⱼ − s₁₂cⱼ)/det` (the Σ row of the WLS solve, `Σα_qjcⱼ = 0`, `Σα_qjgⱼ = 1`). So with
+   `Γⱼₖ = Cov(eⱼ, eₖ) = δⱼₖGⱼ − πⱼGⱼ − πₖGₖ + Σπₗ²Gₗ` and normal fourth moments, `Cov(σ̂_q, σ̂_q') = Σⱼₖα_qjα_q'k(Γⱼₖ,ₐcΓⱼₖ,ᵦd + Γⱼₖ,ₐdΓⱼₖ,ᵦc)`
+   replaces Finding 84's within `Cov(σ̂)` in the noise term, and, new, `σ̂` is built from the same `eⱼ` as `Λ̂`'s
+   cross-products `A = Σπⱼeⱼeⱼᵀ`: `ω = (ΔA)_b u/c − Σ_q Δσ_q φ_q` gains the cross term `−(2/c)Σ_q v_qᵀMφ_q`,
+   `v_q[r] = Σ_s κ_q[r][s]u_s`, `κ_q = Cov(A, σ̂_q)`. It is negative (an over-estimated noise also lowers `Λ̂`, and the two
+   errors partly cancel in `Z`), about 5% of the noise term here. Checks: `risk`'s between + noise + cross equals a
+   brute-force Isserlis `2Σ Mᵣₛ tr(QᵣĜQₛĜ)` on the stacked data to 1e-9 (J = 5, all three fits); `Cov(σ̂)` and `κ` match
+   the Monte Carlo of the linear map (J = 60); the iterated (data-dependent) weights add 12–18% to `Var σ̂`.
+   **Against the Monte Carlo** (normal, model right, generic `Λ`, joint/split, 40 draws): MC excess / first-order price
+   2.0/1.27 at J = 100, 1.19/1.14 at J = 300, 1.07/1.01 at J = 800 (SE ≈ 0.09): exact to first order, slow to converge
+   (the slope of a regression on `(c, g)` is a high-variance object). **On the coupled draw** (`coupledMoments`: the actual
+   noise `e^{sevSd²}(1 + σ²)·FREQ·SEV²·Σ_d ΔG_d c_dn²/(wⱼpⱼₖ²)` matches the draws, median 0.99, p10–p90 0.79–1.21; the fit's
+   limit is the WLS projection with the `1/(wp)` shape) the error splits into three parts, default world, true pattern,
+   split/cover/joint: the floor (actual moments known) 0.054/0.050/0.050; the limit's shape miss, err 0.17/0.18/0.18 (the
+   2–3× trend over maturity, Finding 85, triples the floor); the first-order price 0.42/0.86/0.89, while the draws give
+   0.24/0.28/0.27 (100 draws, SE 0.02; Cape Cod 0.10, chain ladder 0.59). **So at J = 18 the first-order price overstates
+   the across fit's cost 2.5–4×** (ratio MC/risk 0.41/0.27/0.25; 0.52/0.37/0.37 at S = 36; 0.96/0.68/0.68 at S = 72;
+   0.27/0.16/0.15 at levelSd 0.3): the noise is 4–2000× `Λ`, `Var σ̂` is of the order `σ⁴`, and `Λ̂` is clipped at 0 (Z
+   stays in [0, 1]), so the loss is bounded where the linearization is not. The ranking it gives (split cheapest) agrees with
+   the draws, but its level does not. **Not covered:** a price that sees the clipping (second order, or `min` with the
+   Cape-Cod error), the cross-product kurtosis of compound-Poisson noise, the floor at the within σ̂. **For practice:** on
+   claim-count incurred the across fit's cost is mostly its shape (`1/(volume·p)` misses the noise's trend over maturity),
+   not its estimation; at 18 months Cape Cod alone (0.10) still beats all three fits (0.24–0.28), so a noise shape fitted
+   over maturity is the next lever, not a sharper price.
+

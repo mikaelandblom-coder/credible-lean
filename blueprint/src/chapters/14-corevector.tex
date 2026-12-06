@@ -1919,6 +1919,16 @@ severity) are such predictors, and so is the matrix blend.
   the three fits from the chain ladder's error to a few per cent of it. Numerical only (app).
 \end{remark}
 
+\begin{remark}[Finding 86: the price of the across-month noise fit]
+  With fixed weights the across fit is linear in the cross-products, $\hat\Sigma_q = \sum_j\alpha_{qj}e_{ja}e_{jb}$, so
+  with $\Gamma_{jk} = \operatorname{Cov}(e_j, e_k) = \delta_{jk}G_j - \pi_jG_j - \pi_kG_k + \sum_l\pi_l^2G_l$ its
+  covariance follows by Isserlis. Unlike the within-month estimate it shares the cohort means with $\hat\Lambda$, and the
+  first-order price gains a negative cross term $-\tfrac2c\sum_q v_q^\top M\varphi_q$, $v_q$ built from
+  $\operatorname{Cov}(A, \hat\Sigma_q)$. Exact to first order (brute force), within 1--7\% of the Monte Carlo at
+  $J = 800$, but with 18 months of incurred built from claims it overstates the cost several times ($\hat\Lambda$ is
+  clipped at zero). There the fit's error is mostly the noise shape's miss over maturity. Numerical only (app).
+\end{remark}
+
 \begin{remark}[Finding 66: where to put a large-loss cap]
   A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
   Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean

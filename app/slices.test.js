@@ -227,3 +227,99 @@ test('Coupled draw: with noise \'auto\' the three fits beat the chain ladder by 
   const s0 = SL.simulate(wc, 100, 1), s1 = SL.simulate(wc, 100, 1, null, { fit: { noise: 'auto' } });
   for (const id of ['split', 'cover', 'joint']) assert.ok(s1[id].mse < 1.15 * s0[id].mse, `default draw, ${id}: auto ${s1[id].mse} vs within ${s0[id].mse}`);
 });
+
+// ---------- the price of the across-month noise fit (Finding 86)
+
+/** hetMom with the shape the across fit needs (sfac = diag 1/(wⱼpⱼₖ), Σ = diag σ²) and a wide mix of maturities. */
+function acrossMom(J, seed) {
+  const r = E.rng(seed), Lam = genericLam(r), sig = Array.from({ length: P }, (_, k) => 0.5 + 0.15 * k);
+  const w = Array.from({ length: J }, (_, j) => 1 + 2 * (j % 5)), p = Array.from({ length: J }, (_, j) => ones.map((_, k) => 0.15 + 0.85 * ((j + k) % 4) / 3));
+  const sfac = w.map((x, j) => diagM(ones.map((_, k) => 1 / (x * p[j][k])))), Sig = diagM(sig);
+  const Sbar = sfac.map((F) => F.map((row, a) => row.map((f, b) => f * Sig[a][b])));
+  return { Lam, Sig, w, p, sfac, Sbar, sigma2: sig, nS: Infinity, pi: SL.cohortWeights(w, p), noiseFit: 'across', pairs: ones.map((_, k) => [k, k]),
+    G: Sbar.map((Sb) => Lam.map((x, i) => x.map((y, k) => y + Sb[i][k]))) };
+}
+const drawY = (mom, cL, r) => mom.Sbar.map((Sb) => { const th = mv(cL, ones.map(() => r.normal())); return th.map((x, k) => x + Math.sqrt(Sb[k][k]) * r.normal()); });
+
+test('Across noise: Cov(σ̂) and Cov(Λ̂\'s cross-products, σ̂) of the linearized fit are exact (Isserlis); the iterated weights add 5–25 %', () => {
+  const J = 60, n = 2500, mom = acrossMom(J, 82), cL = chol(mom.Lam), r = E.rng(9), pi = mom.pi, pairs = mom.pairs;
+  const alpha = SL.acrossAlpha(mom, pairs), ac = SL.acrossCov(mom.G, pi, pairs, alpha), xs = [];
+  for (let d = 0; d < n; d++) {
+    const y = drawY(mom, cL, r), yb = ones.map((_, k) => sum(y.map((row, j) => pi[j] * row[k]))), e = y.map((row) => row.map((x, k) => x - yb[k]));
+    const S2 = diagM(mom.sigma2.map((s) => 1e-6 * s));
+    SL.acrossNoise(S2, y, mom.sfac, pi, pairs);
+    xs.push({ lin: pairs.map((_, q) => sum(e.map((ej, j) => alpha[q][j] * ej[q] * ej[q]))), fit: S2.map((row, k) => row[k]), A: [0, 2, 5].map((k) => sum(e.map((ej, j) => pi[j] * ej[k] * ej[k]))) });
+  }
+  const mean = (f) => sum(xs.map(f)) / n, cov = (f, g) => { const a = mean(f), b = mean(g); return sum(xs.map((x) => (f(x) - a) * (g(x) - b))) / (n - 1); };
+  [0, 2, 5].forEach((q, t) => {
+    close(mean((x) => x.lin[q]) / mom.sigma2[q], 1, 0.06, `linear σ̂ ${q} unbiased`);
+    close(cov((x) => x.lin[q], (x) => x.lin[q]) / ac.C[q][q], 1, 0.08, `Var σ̂ ${q}`);
+    const sA = Math.sqrt(cov((x) => x.A[t], (x) => x.A[t]) * ac.C[q][q]);  // κ on the correlation scale (|error| < 3 SE)
+    assert.ok(Math.abs(cov((x) => x.A[t], (x) => x.lin[q]) - ac.kap[q][q][q]) / sA < 3 / Math.sqrt(n), `Cov(A, σ̂) ${q}: ${cov((x) => x.A[t], (x) => x.lin[q])} vs ${ac.kap[q][q][q]}`);
+    const infl = cov((x) => x.fit[q], (x) => x.fit[q]) / ac.C[q][q];
+    assert.ok(infl > 0.95 && infl < 1.3, `fitted weights: Var σ̂ ${q} × ${infl}`);
+  });
+});
+
+test('Across noise: risk\'s between + noise + cross is E[ωᵀMω] of the linearized ω, checked by brute-force Isserlis on the stacked data (J = 5)', () => {
+  // ω = (ΣⱼπⱼDⱼ)_b u/c − Σ_q Δσ_q φ_q is a quadratic form YᵀQᵣY in the stacked y (Cov blockdiag Gⱼ = Ĝ), so E[ωᵀMω] = 2Σᵣₛ Mᵣₛ tr(QᵣĜQₛĜ).
+  const J = 5, mom = acrossMom(J, 31), pi = mom.pi, c = sum(pi.map((x) => x * (1 - x))), pairs = mom.pairs, alpha = SL.acrossAlpha(mom, pairs), N = J * P, i = 2;
+  const Gh = Array.from({ length: N }, (_, x) => Array.from({ length: N }, (__, y) => (Math.floor(x / P) === Math.floor(y / P) ? mom.G[Math.floor(x / P)][x % P][y % P] : 0)));
+  const mm = (A, B) => A.map((r) => B[0].map((_, k) => sum(r.map((x, t) => x * B[t][k]))));
+  for (const id of ['split', 'cover', 'joint']) {
+    const blocks = SL.BLOCKS[id], bo = []; blocks.forEach((ix, b) => ix.forEach((k) => { bo[k] = b; }));
+    const H = diagM(ones.map(() => 0));
+    for (const ix of blocks) { const Gb = ix.map((a) => ix.map((b) => mom.G[i][a][b])); ix.forEach((a, x) => ix.forEach((b, y) => { H[a][b] = E.solve(Gb, ix.map((_, t) => (t === y ? 1 : 0)))[x]; })); }
+    const M = mm(mm(H, mom.G[i]), H), Lb = mom.Lam.map((r, a) => r.map((x, b) => (bo[a] === bo[b] ? x : 0)));
+    const u = mv(H, mv(mom.Sbar[i].map((r, a) => r.map((x, b) => (bo[a] === bo[b] ? x : 0))), ones)), z = mv(H, mv(Lb, ones));
+    const phi = pairs.map(([a], q) => { const v = ones.map(() => 0); v[a] = sum(pi.map((x, j) => x * (1 - x) * mom.sfac[j][a][a])) / c * u[a] + mom.sfac[i][a][a] * z[a]; return v; });
+    // e_j = Σ_l (δ_jl − π_l) y_l: the coefficient of y_l's entry a in (e_j)_a is (δ_jl − π_l).
+    const Q = ones.map(() => Array.from({ length: N }, () => new Array(N).fill(0)));
+    const addOuter = (Qr, j, a, b, wgt) => { for (let l = 0; l < J; l++) for (let l2 = 0; l2 < J; l2++) { const v = wgt * ((j === l) - pi[l]) * ((j === l2) - pi[l2]) / 2; Qr[l * P + a][l2 * P + b] += v; Qr[l2 * P + b][l * P + a] += v; } };
+    for (let r = 0; r < P; r++) for (let j = 0; j < J; j++) {
+      for (let s2 = 0; s2 < P; s2++) if (bo[r] === bo[s2]) addOuter(Q[r], j, r, s2, pi[j] * u[s2] / c);
+      pairs.forEach(([a, b], q) => { if (phi[q][r] !== 0) addOuter(Q[r], j, a, b, -alpha[q][j] * phi[q][r]); });
+    }
+    const QG = Q.map((Qr) => mm(Qr, Gh));
+    let brute = 0;
+    for (let r = 0; r < P; r++) for (let s2 = 0; s2 < P; s2++) if (M[r][s2] !== 0) { let t = 0; for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) t += QG[r][x][y] * QG[s2][y][x]; brute += 2 * M[r][s2] * t; }
+    const pr = SL.risk(mom, id).per[i];
+    close((pr.between + pr.noise + pr.cross) / brute, 1, 1e-9, `${id}: risk vs brute force`);
+    assert.ok(pr.cross < 0, `${id}: cross term negative`);
+  }
+});
+
+test('Across noise: the first-order price matches the Monte Carlo excess of the across plug-in to within its higher-order terms (normal, J = 300)', () => {
+  // The excess per draw is heavy-tailed (SE ≈ 7 % at 60 draws); at J = 300 it runs ~15 % above first order, 2–5 % at J = 800 (Finding 86).
+  const J = 300, R = 60, mom = acrossMom(J, 82), cL = chol(mom.Lam), Wall = sum(mom.w), r = E.rng(4), id = 'joint';
+  const pred = SL.risk(mom, id), Zs = mom.Sbar.map((Sb) => SL.blockZ(mom.Lam, Sb, SL.BLOCKS[id], false));
+  let m = 0;
+  for (let rep = 0; rep < R; rep++) {
+    const y = drawY(mom, cL, r), S2 = diagM(mom.sigma2.map((s) => 1e-6 * s));
+    SL.acrossNoise(S2, y, mom.sfac, mom.pi, mom.pairs);
+    const Sbh = mom.sfac.map((F) => F.map((row, a) => row.map((f, b) => f * S2[a][b]))), Lh = SL.lamHat(y, Sbh, mom.pi);
+    for (let i = 0; i < J; i++) {
+      const Zh = SL.blockZ(Lh, Sbh[i], SL.BLOCKS[id], false), om = ones.map((_, k) => sum(ones.map((__, t) => Zh[t][k] - Zs[i][t][k])));
+      m += mom.w[i] / Wall * sum(om.map((x, t) => x * mv(mom.G[i], om)[t])) / R;
+    }
+  }
+  if (process.env.SHOW) console.log('across joint', m / pred.price);
+  assert.ok(m / pred.price > 0.9 && m / pred.price < 1.45, `MC excess / first-order price ${m / pred.price}`);
+});
+
+test('Coupled draw: the actual noise formula matches the draws; the across fit lands between its limit\'s error and the first-order risk (the price overstates at J = 18)', () => {
+  const w = D.makeWorld({}), cm = SL.coupledMoments(w), r = E.rng(5), n = 200;
+  const act = w.w.map(() => new Array(P).fill(0));
+  for (let d = 0; d < n; d++) {
+    const data = D.draw(w, r, { coupled: true }), f = SL.fit(data, { p: cm.p }), th = SL.theta(data, cm.m);
+    for (let j = 0; j < w.S; j++) for (let k = 0; k < P; k++) act[j][k] += (f.y[j][k] - th[j][k]) ** 2 / n;
+  }
+  const rat = []; act.forEach((row, j) => row.forEach((x, k) => rat.push(x / cm.truth.Sbar[j][k][k]))); rat.sort((a, b) => a - b);
+  assert.ok(rat[rat.length >> 1] > 0.9 && rat[rat.length >> 1] < 1.1 && rat[Math.floor(0.1 * rat.length)] > 0.7 && rat[Math.floor(0.9 * rat.length)] < 1.35, `actual/formula ${rat[0]} – ${rat[rat.length - 1]}`);
+  const v = SL.verdict(cm), floor = SL.risk(cm.oracle, 'joint').err, s = SL.simulate(w, 100, 3, null, { draw: { coupled: true }, fit: { noise: 'across', p: cm.p } });
+  for (const f of SL.FITS) {
+    const rk = v.fits[f.id];
+    assert.ok(floor < 0.5 * rk.err, `${f.id}: the shape miss costs (floor ${floor}, limit ${rk.err})`);
+    assert.ok(rk.err < s[f.id].mse && s[f.id].mse < 0.8 * rk.risk, `${f.id}: limit ${rk.err} < MC ${s[f.id].mse} < risk ${rk.risk}`);
+  }
+});

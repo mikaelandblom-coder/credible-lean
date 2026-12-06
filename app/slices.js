@@ -120,7 +120,7 @@
    * share its level shock: Λ = (e^{levelSd²} − 1)·m_c m_cᵀ in the cover's block, 0 across covers), σₖ² = noise²·mₖ
    * (an increment's variance is noise²·rate·volume·ΔF), σₖₗ = ρσₖσₗ within a cover (params.noiseRho), true pattern pⱼₖ,
    * S̄ⱼ = σ ∘ sfacⱼ (diag(σₖ²/(wⱼpⱼₖ)) when ρ = 0), n_S = S(S − 1)/2, and the covariance of the σ̂ entries the fit
-   * estimates (opts.cross: 'cover', the default, or 'none').
+   * estimates (opts.cross: 'cover', the default, or 'none'). opts.noise = 'across': `risk` prices the across fit instead.
    */
   function trueMoments(world, opts) {
     const { S, w, params } = world, m = [], p = w.map(() => []), dp = w.map((_, j) => Array.from({ length: S - j }, () => []));
@@ -138,8 +138,8 @@
     const Sig = sigma2.map((x, i) => sigma2.map((y, k) => (i === k ? x : coverOf(i) === coverOf(k) ? rho * Math.sqrt(x * y) : 0)));
     const sfac = w.map((x, j) => sfacOf(dp[j], x, p[j]));
     const Sbar = sfac.map((F) => F.map((r, i) => r.map((f, k) => f * Sig[i][k])));
-    const cross = (opts && opts.cross) || 'cover';
-    return { m, Lam, sigma2, Sig, p, dp, w, sfac, Sbar, pi: cohortWeights(w, p), nS: S * (S - 1) / 2, sigCov: sigmaCov(Sig, dp, w, pairList(cross)) };
+    const cross = (opts && opts.cross) || 'cover', noiseFit = (opts && opts.noise) === 'across' ? 'across' : 'within';
+    return { m, Lam, sigma2, Sig, p, dp, w, sfac, Sbar, pi: cohortWeights(w, p), nS: S * (S - 1) / 2, sigCov: sigmaCov(Sig, dp, w, pairList(cross)), pairs: pairList(cross), noiseFit };
   }
 
   /** Λ̂ = [Σπⱼ(yⱼ − ȳ)(yⱼ − ȳ)ᵀ − Σπⱼ(1 − πⱼ)S̄ⱼ] / Σπⱼ(1 − πⱼ): unbiased given the S̄ⱼ, for any weights π (Σπ = 1). */
@@ -236,6 +236,92 @@
   }
 
   /**
+   * The across fit as a linear map of the cross-products (first order: weights fixed at the moments' values, no floor, no PSD
+   * projection): σ̂_q = Σⱼ α_qj eⱼₐeⱼᵦ for q = (a, b), α_qj = oⱼ(s₁₁gⱼ − s₁₂cⱼ)/det, the Σ row of `acrossNoise`'s WLS solve, so
+   * Σⱼα_qjcⱼ = 0 and Σⱼα_qjgⱼ = 1 (unbiased). Weights oⱼ = 1/(VⱼₐVⱼᵦ), Vⱼₖ = Λₖₖ⁺cⱼ + Σₖₖgⱼₖₖ, from mom's Λ, Σ, sfac, π.
+   * Returns α as an array over pairs of arrays over cohorts.
+   */
+  function acrossAlpha(mom, pairs) {
+    const pi = mom.pi, p2 = sum(pi.map((x) => x * x)), cj = pi.map((x) => 1 - 2 * x + p2);
+    const gj = (a, b) => { const m = sum(pi.map((x, l) => x * x * mom.sfac[l][a][b])); return pi.map((x, j) => (1 - 2 * x) * mom.sfac[j][a][b] + m); };
+    const Vk = Array.from({ length: P }, (_, k) => { const g = gj(k, k); return cj.map((c, j) => Math.max(mom.Lam[k][k], 0) * c + mom.Sig[k][k] * g[j]); });
+    return pairs.map(([a, b]) => {
+      const g = gj(a, b), o = Vk[a].map((x, j) => 1 / (x * Vk[b][j]));
+      let s11 = 0, s12 = 0, s22 = 0;
+      cj.forEach((c, j) => { s11 += o[j] * c * c; s12 += o[j] * c * g[j]; s22 += o[j] * g[j] * g[j]; });
+      const det = s11 * s22 - s12 * s12;
+      return cj.map((c, j) => (det > 0 ? o[j] * (s11 * g[j] - s12 * c) / det : 0));
+    });
+  }
+
+  /**
+   * Second moments of the across fit (normal fourth moments): with Γⱼₖ = Cov(eⱼ, eₖ) = δⱼₖGⱼ − πⱼGⱼ − πₖGₖ + Σπₗ²Gₗ (G the
+   * actual Cov yⱼ) and Cov(eⱼₐeⱼᵦ, eₖceₖd) = Γⱼₖ,ₐcΓⱼₖ,ᵦd + Γⱼₖ,ₐdΓⱼₖ,ᵦc,
+   *   C_qq' = Cov(σ̂_q, σ̂_q') = Σⱼₖ α_qjα_q'k(…),   κ_q[r][s] = Cov(Aᵣₛ, σ̂_q), A = Σⱼπⱼeⱼeⱼᵀ (the cross-products Λ̂ is built from).
+   * κ ≠ 0 is new: the within σ̂ comes from the increments and is independent of A (normal noise), the across σ̂ from the same
+   * cohort means as Λ̂. O(J²); fine for a triangle's J.
+   */
+  function acrossCov(G, pi, pairs, alpha) {
+    const J = G.length, nq = pairs.length, C = zeros(nq), kap = pairs.map(() => zeros(P));
+    const Gbar = zeros(P);
+    G.forEach((Gl, l) => { for (let r = 0; r < P; r++) for (let s = 0; s < P; s++) Gbar[r][s] += pi[l] * pi[l] * Gl[r][s]; });
+    const Gm = zeros(P);
+    for (let j = 0; j < J; j++) for (let k = 0; k < J; k++) {
+      for (let r = 0; r < P; r++) for (let s = 0; s < P; s++) Gm[r][s] = (j === k ? G[j][r][s] : 0) - pi[j] * G[j][r][s] - pi[k] * G[k][r][s] + Gbar[r][s];
+      for (let q = 0; q < nq; q++) {
+        const [a, b] = pairs[q], aqk = alpha[q][k], aqj = alpha[q][j];
+        for (let q2 = 0; q2 < nq; q2++) { const [c, d] = pairs[q2]; C[q][q2] += aqj * alpha[q2][k] * (Gm[a][c] * Gm[b][d] + Gm[a][d] * Gm[b][c]); }
+        const w = pi[j] * aqk, K = kap[q];
+        if (w !== 0) for (let r = 0; r < P; r++) for (let s = 0; s < P; s++) K[r][s] += w * (Gm[r][a] * Gm[s][b] + Gm[r][b] * Gm[s][a]);
+      }
+    }
+    return { C, kap };
+  }
+
+  /**
+   * The coupled draw's moments (DV.draw(world, rng, { coupled: true }); Finding 85). Truth: θⱼ = levelⱼ·ψⱼ·m per cover, so
+   * Λ = (e^{levelSd² + sevSd²} − 1)·m_c m_cᵀ in a cover's block; the actual noise of the chain-ladder yⱼₖ (true pattern) is
+   *   Var(yⱼₖ − θⱼₖ) = e^{sevSd²}(1 + σ²)·FREQ·SEV²·Σ_{d≤n} ΔG_d c_dn² / (wⱼpⱼₖ²),  c_dn = Σ_{b=d..n} ΔF_b/G_b,
+   * diagonal (the layers' claims are separate). The across fit converges to the WLS projection of E[eⱼeⱼᵀ] on (cⱼ, gⱼ) with the
+   * model's shape sfacⱼ (Σ* = Σⱼα_qjΓⱼⱼ, refitted with its own weights; Λ* = lamHat's limit), which misses the actual shape by
+   * the 2–3× trend over maturity. Returns moments for `risk`/`verdict` with the fit's limit (Λ*, Σ*, S̄* = Σ*∘sfac),
+   * noiseFit 'across', and `truth` (Λ, actual S̄): `risk` then scores the limit's blend against the truth (err includes the
+   * shape bias) and prices the fit around it; `oracle`, the truth as known moments (its joint err is the floor).
+   */
+  function coupledMoments(world, opts) {
+    const o = opts || {}, base = trueMoments(world), { S, w, params } = world;
+    const sigma = o.sigma === undefined ? 1 : o.sigma, sevSd = o.sevSd === undefined ? params.levelSd : o.sevSd;
+    const v = Math.exp(params.levelSd ** 2 + sevSd ** 2) - 1, m = base.m;
+    const Lam = m.map((x, i) => m.map((y, k) => (coverOf(i) === coverOf(k) ? v * x * y : 0)));
+    const Sbar = w.map((wj, j) => {
+      const n = S - 1 - j, d = new Array(P).fill(0);
+      for (let k = 0; k < P; k++) {
+        const c = coverOf(k), l = k % NL, F = (a) => (a < 0 ? 0 : 1 - Math.exp(-(a + 1) / DV.THETA[c][l])), Gc = (a) => (a < 0 ? 0 : 1 - Math.exp(-(a + 1) / DV.THETA_N[c][l]));
+        let s = 0;
+        for (let dd = 0; dd <= n; dd++) { let cdn = 0; for (let b = dd; b <= n; b++) cdn += (F(b) - F(b - 1)) / Gc(b); s += (Gc(dd) - Gc(dd - 1)) * cdn * cdn; }
+        d[k] = Math.exp(sevSd * sevSd) * (1 + sigma * sigma) * DV.FREQ[c][l] * DV.SEV[c][l] ** 2 * s / (wj * base.p[j][k] ** 2);
+      }
+      return diagM(d);
+    });
+    const G = Sbar.map((Sb) => Lam.map((r, a) => r.map((x, b) => x + Sb[a][b])));
+    const pi = base.pi, cc = sum(pi.map((x) => x * (1 - x))), pairs = pairList('cover');
+    const EA = zeros(P), Ee = G.map((Gj, j) => Gj.map((r, a) => r.map((x, b) => (1 - 2 * pi[j]) * x + sum(G.map((Gl, l) => pi[l] * pi[l] * Gl[a][b])))));
+    Ee.forEach((Ej, j) => { for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) EA[a][b] += pi[j] * Ej[a][b]; });
+    // The limit: start from the actual noise's mean scale, refit the weights from the limit itself.
+    let lim = { Lam, Sig: diagM(Array.from({ length: P }, (_, k) => sum(Sbar.map((Sb, j) => Sb[k][k] / base.sfac[j][k][k])) / Sbar.length)), sfac: base.sfac, pi };
+    for (let it = 0; it < 4; it++) {
+      const alpha = acrossAlpha(lim, pairs), Sig = zeros(P);
+      pairs.forEach(([a, b], q) => { Sig[a][b] = Sig[b][a] = sum(alpha[q].map((x, j) => x * Ee[j][a][b])); });
+      const Sb = base.sfac.map((F) => F.map((r, a) => r.map((f, b) => f * Sig[a][b])));
+      const L = EA.map((r, a) => r.map((x, b) => (x - sum(pi.map((p, j) => p * (1 - p) * Sb[j][a][b]))) / cc));
+      lim = { Lam: L, Sig, Sbar: Sb, sfac: base.sfac, pi };
+    }
+    return Object.assign({}, base, { Lam: E.projectPSD(lim.Lam).P, LamRaw: lim.Lam, Sig: lim.Sig, Sbar: lim.Sbar, sigma2: lim.Sig.map((r, k) => r[k]), sigCov: undefined,
+      noiseFit: 'across', pairs, truth: { Lam, Sbar },
+      oracle: Object.assign({}, base, { Lam, Sbar, sigma2: Sbar[0].map(() => 0), sigCov: { pairs: [], C: [] }, pairs: [], noiseFit: 'within' }) });
+  }
+
+  /**
    * The fit, from the data alone: per slice the chain-ladder pattern (DV.fitPattern; opts.p gives a pattern instead,
    * for tests), yⱼₖ = xⱼₖ/(wⱼpⱼₖ), the Cape-Cod collective m̂ₖ = Σⱼxⱼₖ/Σⱼwⱼpⱼₖ, the noise σ̂ from the increments
    * (cells with Δp > 0, volume vₜₖ = wⱼΔpₜₖ, per-volume increment uₜₖ, own mean ūₖ over the slice's cells):
@@ -310,10 +396,12 @@
     return { y, p, dp, m, sigma2, Sig, sigWithin, noise, across, persist, persistZ, useAcross, sfac, Sbar, pi, LamRaw, est, cross, nS: S * (S - 1) / 2, clipped: E.projectPSD(LamRaw).clipped, sigClipped };
   }
 
-  /** The fitted moments as `risk` and `verdict` take them (Λ̂ projected to PSD; σ̂'s covariance from the fitted σ̂ and pattern). */
+  /** The fitted moments as `risk` and `verdict` take them (Λ̂ projected to PSD; σ̂'s covariance from the fitted σ̂ and pattern; the across price when the fit used the across noise). */
   function fittedMoments(f, w) {
-    return { Lam: E.projectPSD(f.LamRaw).P, Sig: f.Sig, Sbar: f.Sbar, sfac: f.sfac, p: f.p, w, pi: f.pi, sigma2: f.sigma2, nS: f.nS,
-      sigCov: sigmaCov(f.Sig, f.dp, w, pairList(f.cross)) };
+    const pairs = pairList(f.cross), m = { Lam: E.projectPSD(f.LamRaw).P, Sig: f.Sig, Sbar: f.Sbar, sfac: f.sfac, p: f.p, w, pi: f.pi, sigma2: f.sigma2, nS: f.nS,
+      pairs, noiseFit: f.useAcross ? 'across' : 'within' };
+    if (!f.useAcross) m.sigCov = sigmaCov(f.Sig, f.dp, w, pairs);
+    return m;
   }
 
   /**
@@ -330,26 +418,39 @@
    * Cov(σ̂) exact given the pattern (`sigmaCov`). With only variances and independent σ̂ₖ²: Σₖ (2σₖ⁴/n_S) gₖ² Mₖₖ,
    * gₖ = hₖuₖ + zₖ/(wᵢpᵢₖ) (moments without `sigCov` use that). Not included: the covariance between σ̂ₐᵦ (a ≠ b) and the
    * cohort means, zero for normal noise unless two correlated slices have non-proportional patterns.
+   * Across fit (mom.noiseFit = 'across'; `acrossNoise`): σ̂_q = Σⱼα_qj eⱼₐeⱼᵦ (`acrossAlpha`), so Cov(σ̂) comes from the cohort
+   * means (`acrossCov`), and Δσ is correlated with ΔΛ's cross-products: ω = (ΔA)_b u/c − Σ_q Δσ_q φ_q gives
+   *   cross = −(2/c) Σ_q v_qᵀMφ_q,  v_q[r] = Σ_{s in r's block} Cov(Aᵣₛ, σ̂_q) u_s  (A = Σπⱼeⱼeⱼᵀ),
+   * and price = between + noise + cross (floor at the within σ̂ and the PSD projections not included). With mom.truth
+   * ({ Lam, Sbar }, the actual moments; `coupledMoments`) Z comes from mom's (the fit's limit) and err, M = HGH and the
+   * Isserlis terms from the truth: a misspecified noise shape shows in err, the price is taken around the limit.
    */
   function risk(mom, fitId, a) {
     const av = a || new Array(P).fill(1), blocks = BLOCKS[fitId], J = mom.w.length, pi = mom.pi, Wall = sum(mom.w);
     const c = sum(pi.map((x) => x * (1 - x))), blockOf = new Array(P);
     blocks.forEach((ix, b) => ix.forEach((k) => { blockOf[k] = b; }));
     const same = (i, k) => blockOf[i] === blockOf[k];
-    const G = mom.Sbar.map((Sb) => mom.Lam.map((r, i) => r.map((x, k) => x + Sb[i][k])));
+    // The fit's moments (or its limit) give Z; the truth (mom.truth, else the same) gives the actual Cov yⱼ = G.
+    const T0 = mom.truth || mom;
+    const Gf = mom.Sbar.map((Sb) => mom.Lam.map((r, i) => r.map((x, k) => x + Sb[i][k])));
+    const G = T0.Sbar.map((Sb) => T0.Lam.map((r, i) => r.map((x, k) => x + Sb[i][k])));
     const sf = (j, a, b) => (mom.sfac ? mom.sfac[j][a][b] : a === b ? 1 / (mom.w[j] * mom.p[j][a]) : 0);
-    const sc = mom.sigCov || { pairs: mom.sigma2.map((_, k) => [k, k]), C: diagM(mom.sigma2.map((s) => 2 * s * s / mom.nS)) };
+    const across = mom.noiseFit === 'across';
+    const pairs = mom.pairs || (mom.sigCov && mom.sigCov.pairs) || mom.sigma2.map((_, k) => [k, k]);
+    let sc, kap = null;
+    if (across) { const ac = acrossCov(G, pi, pairs, acrossAlpha(mom, pairs)); sc = { pairs, C: ac.C }; kap = ac.kap; }
+    else sc = mom.sigCov || { pairs, C: diagM(mom.sigma2.map((s) => 2 * s * s / mom.nS)) };
     const hq = sc.pairs.map(([a, b]) => sum(pi.map((x, j) => x * (1 - x) * sf(j, a, b))) / c);
     const Lb = mom.Lam.map((r, i) => r.map((x, k) => (same(i, k) ? x : 0)));
-    let err = 0, price = 0, between = 0, noise = 0;
+    let err = 0, price = 0, between = 0, noise = 0, cross = 0;
     const per = [];
     for (let i = 0; i < J; i++) {
       const Sb = mom.Sbar[i], H = zeros(P);
-      for (const ix of blocks) { const Hb = inv(sub(G[i], ix)); ix.forEach((r, x) => ix.forEach((k, y) => { H[r][k] = Hb[x][y]; })); }
-      // G[i] on a block equals Λ_b + S̄_b, so H is blockdiag(G_b⁻¹) whether or not G has cross-block terms.
+      for (const ix of blocks) { const Hb = inv(sub(Gf[i], ix)); ix.forEach((r, x) => ix.forEach((k, y) => { H[r][k] = Hb[x][y]; })); }
+      // Gf[i] on a block equals Λ_b + S̄_b, so H is blockdiag(G_b⁻¹) whether or not G has cross-block terms.
       const Z = mul(Lb, H), IZ = Z.map((r, x) => r.map((v, y) => (x === y ? 1 : 0) - v));
       const e = mv(tp(IZ), av), f = mv(tp(Z), av);
-      const ei = dot(e, mv(mom.Lam, e)) + dot(f, mv(Sb, f));
+      const ei = dot(e, mv(T0.Lam, e)) + dot(f, mv(T0.Sbar[i], f));
       const M = mul(mul(H, G[i]), H), Sbd = Sb.map((r, x) => r.map((v, y) => (same(x, y) ? v : 0)));
       const u = mv(H, mv(Sbd, av)), z = mv(H, mv(Lb, av));
       const ub = blocks.map((ix) => u.map((v, k) => (ix.includes(k) ? v : 0)));
@@ -367,7 +468,7 @@
       let bi = T(Gbar, SUbar, GUbar, GUbar);
       for (let l = 0; l < J; l++) bi += (p2[l] * (1 - pi[l]) ** 2 - p2[l] * p2[l]) * T(G[l], SU[l], GU[l], GU[l]);
       bi /= c * c;
-      let ni = 0;
+      let ni = 0, xi = 0;
       const MPhi = sc.pairs.map(([a, b], q) => {
         const phi = new Array(P).fill(0);
         if (!same(a, b)) return null;
@@ -376,11 +477,18 @@
         return [phi, mv(M, phi)];
       });
       for (let q = 0; q < MPhi.length; q++) for (let q2 = 0; q2 < MPhi.length; q2++) if (MPhi[q] && MPhi[q2] && sc.C[q][q2] !== 0) ni += sc.C[q][q2] * dot(MPhi[q][0], MPhi[q2][1]);
+      // Across fit: ω = (ΔA)_b u/c − Σ_q Δσ_q φ_q with Δσ built from the same eⱼ as ΔA, so E[ωᵀMω] gains −(2/c)Σ_q v_qᵀMφ_q,
+      // v_q[r] = Σ_{s in r's block} κ_q[r][s]u_s.
+      if (kap) MPhi.forEach((x, q) => {
+        if (!x) return;
+        const vq = u.map((_, r) => sum(u.map((us, s) => (same(r, s) ? kap[q][r][s] * us : 0))));
+        xi -= 2 / c * dot(vq, x[1]);
+      });
       const wt = mom.w[i] / Wall;
-      err += wt * ei; between += wt * bi; noise += wt * ni; price += wt * (bi + ni);
-      per.push({ err: ei, between: bi, noise: ni });
+      err += wt * ei; between += wt * bi; noise += wt * ni; cross += wt * xi; price += wt * (bi + ni + xi);
+      per.push({ err: ei, between: bi, noise: ni, cross: xi });
     }
-    return { err, between, noise, price, risk: err + price, per };
+    return { err, between, noise, cross, price, risk: err + price, per };
   }
 
   /**
@@ -438,5 +546,5 @@
     });
   }
 
-  return { P, FITS, BLOCKS, pairList, sfacOf, sigmaCov, persistence, acrossNoise, trueMoments, cohortWeights, lamHat, blockZ, fit, fittedMoments, risk, verdict, quickRule, theta, simulate, sweep };
+  return { P, FITS, BLOCKS, pairList, sfacOf, sigmaCov, persistence, acrossNoise, acrossAlpha, acrossCov, coupledMoments, trueMoments, cohortWeights, lamHat, blockZ, fit, fittedMoments, risk, verdict, quickRule, theta, simulate, sweep };
 });
