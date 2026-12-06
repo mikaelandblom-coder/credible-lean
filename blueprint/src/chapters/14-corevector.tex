@@ -1271,8 +1271,23 @@ severity) are such predictors, and so is the matrix blend.
   using $\sigma^2 = k\tau_Y^2$.
 \end{proof}
 
+\begin{lemma}[Bühlmann--Straub severity against the severity level: $\mathbb E{[\hat S\psi\mid N]}$]\label{lem:FreqSev_bsSevPsi}
+  \lean{Credibility.FreqSev.condExp_mul_psi_bsSev}
+  \leanok
+  Under the hypotheses of Lemma~\ref{lem:FreqSev_bsSev} on $N$, $\sigma^2$, $\tau_Y^2$, $k$ and $\hat S$, let $\psi$ and $T\psi$ be
+  integrable with $\mathbb E[\psi\mid n] = m_Y$ and $\mathbb E[T\psi\mid n] = N(m_Y^2 + \tau_Y^2)$. Then
+  $\mathbb E[\hat S\psi\mid n] = m_Y^2 + \tau_Y^2\,N/(N + k) = a(N)$, equal to $\mathbb E[\hat S^2\mid n]$
+  (Lemma~\ref{lem:FreqSev_bsSevSq}). The entry $\mathbb E[T\psi\mid n] = N(m_Y^2 + \tau_Y^2)$ is the hypothesis.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_condLinMse}
+  Pull the bounded weights $k m_Y/(N + k)$ and $1/(N + k)$ out of $\hat S\psi = (k m_Y\psi + T\psi)/(N + k)$:
+  $(k m_Y^2 + N(m_Y^2 + \tau_Y^2))/(N + k) = m_Y^2 + \tau_Y^2 N/(N + k)$.
+\end{proof}
+
 \begin{remark}[Finding 72: closed form of the span; sufficiency under (a, b, 1) counts]
-  \uses{lem:FreqSev_bsSev, lem:FreqSev_bsSevMean, lem:FreqSev_bsSevSq}
+  \uses{lem:FreqSev_bsSev, lem:FreqSev_bsSevMean, lem:FreqSev_bsSevSq, lem:FreqSev_bsSevPsi}
   With $\mu_2 = m_Y^2 + \tau_Y^2$ and $a(N) = m_Y^2 + \tau_Y^2 N/(N + k)$, given the counts
   $\mathbb E[T\hat\psi\mid N] = \mathbb E[T\psi\mid N] = N\mu_2$ (Lemma~\ref{lem:FreqSev_bsSev}) and
   $\mathbb E[\hat\psi^2\mid N] = \mathbb E[\hat\psi\psi\mid N] = a(N)$. The regressors are $r = L(N, Z)(1, T, \hat\psi)$, so
