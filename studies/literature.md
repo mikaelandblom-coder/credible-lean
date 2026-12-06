@@ -2353,3 +2353,13 @@ in the literature found. Per-risk dynamic effects: Gerber-Jones, Sundt, Pinquet 
 Dynamic factor models: Stock-Watson (2002). Used in S128: Goldberger's BLUP over all cells with cov(eₛ, eₜ) = c φ^|s-t| (the common shock enters the
 target), the pair-product fit by year lag as a variogram (a constant shock drops out of any centered statistic, which is why φ → 1 is identified
 only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
+
+### 10aw. Area-specific treatment effects as a random slope (2026-12-06; alphaXiv, full text seen, OA)
+- Li, Zhang & Jiang (2026), *Small area causal inference*, arXiv 2611.22339. Each area (a sire's offspring) has a
+  random intercept and a random treatment slope, correlated within the area (normal LMM, ML fit). They predict the
+  area's treatment effect by EBP instead of doubly robust estimation; asymptotic optimality and prediction intervals.
+  In our terms: multivariate credibility, where the slope borrows from the correlated intercept (`CoreVector`,
+  Hachemeister). Practitioner reading: "what did this rating or underwriting change do in *this* segment?" (niche).
+  **For us:** normal, ML, asymptotic; nothing for the moment-only core. Not used. One observation: in their real
+  data the fitted intercept–slope correlation is −0.99, which they fix by collapsing to one effect: fitted
+  correlation matrices land on the boundary, as in our damping and cone-projection work (`Damping`, `ConeProjection`).
