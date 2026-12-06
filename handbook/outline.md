@@ -27,21 +27,8 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- (2026-12-06) Finding 80 T2 (`Factor.variance_quad_rk1_add_mulVec`, `Factor.tendsto_variance_quad_rk1_smul`): watch-out next to Finding 78's forms: `Var(X_x(uX_y − vX_{y'})) = Var(level-free) + m_x²·Var(uε_y − vε_{y'})` under symmetric noise, so hand-picked rank-one forms get worse with the level; appendix Findings line for 80 (T1 `Model.quad_add_mulVec_of_invariant`, T2).
-- (2026-12-06) Finding 80 (study S132, numerical): watch-out under the plug-in `Ẑ`: with MINQUE (not hand-picked rank-one forms) the `V̂ar R` can be `≤ 0` in a large share of small triangles (38% at `N = 5`, 0.7% at `N = 10`); `Ẑ` beat no fixed weight in the worlds simulated. Lean statements now exist (T1, T2, item above).
-- (2026-12-06) Finding 79 (`Factor.minque_pool_triangle_det_ne_zero`, `Factor.minque_pool_triangle_unbiased`): watch-out under the plug-in `Ẑ`: MINQUE on the triangle never reads the newest cell; nonsingular for any prior if `p₀ ≠ 0`, `p₁ ≠ p₀`, `λ₀λ_{N−1} ≠ 0` and `p₁²/w₀₀ + p₀²/w₀₁ ≠ p₁²/w_{N−1,0} + p₀²/w_{N−1,1}`; appendix Findings line for 79.
-- (2026-12-06) Finding 78 (`Factor.hendersonMat_pool_triangle_det_ne_zero`, `Factor.benktander_bestZ_plugIn_pool_triangle`): use-it under the plug-in `Ẑ`: pool (`λ` given, `C = cI`, common `s²`, `τ²`) with level × pattern means; nonsingular on a triangle with `N ≥ 2` if `p₁ ≠ φp₀`, `p₁ ≠ p₀` and two years differ in volume; appendix Findings line for 78.
-- (2026-12-06) BF/CL/Benktander (Finding 76, `Benktander.bestZ_eq`, `bestZ_noise`, `bestZ_mack`, `bestZ_biased`): best CL weight `Z* = p Cov(V,R)/((1−p) Var R)`; noise form; Mack's `p(τ²−s²)/(pτ²+(1−p)s²)`; Benktander is `Z = p`; prior bias `δ`: `(rZ* + p²δ²)/(r + p²δ²)`. New section "Reserving"; appendix Findings line for 76.
-- (2026-12-06) Finding 76, multi-cell form (`Factor.benktander_bestZ`, true MSE `Benktander.bestZ_mse_optimal`, `Factor.Cells.benktander_mse_optimal`): with `R` = a row's observed cells (indicator `s`), `Z* = p sᵀℓ/((1−p) sᵀKs)` read off the cell model's `K`, `ℓ`. Goes into the new "Reserving" section.
-- (2026-12-06) Finding 76, plug-in (`Factor.benktander_bestZ_plugIn`, `Model.henderson_plugIn_unbiased`): `Ẑ = p·(sᵀℓ)^/((1−p)·(sᵀKs)^)`, both moments unbiased by Henderson III given `Γ = γΓ₀`, loadings per cohort; watch-out: a ratio estimator (biased, denominator may be ≤ 0). Reserving section.
-- (2026-12-06) Finding 77 (`Factor.hendersonMat_triangle_det_eq_zero`): watch-out under the plug-in `Ẑ`: on a paid triangle with per-cohort parameters Henderson is singular (newest year = one cell; `C`, `s²`, `γλ²` share it); appendix Findings line for 77.
 - (2026-12-06) Change of units: `d*(AᵀKA, AᵀX, Aᵀℓ, x₀) = A⁻¹d*` (`Core.blup_congr`); loadings at
   several lags: rescale cell `p` by `1/aₚ`, predict, map back `d*ₚ = d'ₚ/aₚ` (`Factor.blupL_eq_rescale`).
-- (2026-12-06) Finding 74: same error after rescaling, `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')`
-  (`Factor.predMseL_rescale`); watch-out: with several lags don't scale a single-lag factor forecast by
-  `L_target/L_past` (`Factor.blupL_ne_smul_add`); appendix "Findings" line.
-- (2026-12-06) Finding 75: misspecified weights lose at most `Σ gₚ²/Nₚ`, `g = (K − K')d' − (ℓ − ℓ')`, `0 < N ⪯ K` diagonal (`Core.predMse_sub_blup_le_of_misspec`); ignoring lag loadings: `N = s²/w`, `g` the factor misfit on the naive weights (`Factor.predMseL_naive_sub_le`); watch-out: large offsetting naive weights across lags amplify small loading errors; appendix "Findings" line.
-- (2026-12-06) Finding 75 special case: past cells all at loading 1, target at `b'`: loss ≤ `(b'−1)² Σₚ (wₚ/sₚ²)((Γb)_{tₚ})²` (`Factor.predMseL_naive_sub_le_of_past_one`); fold into the Finding 75 line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

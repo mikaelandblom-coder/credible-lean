@@ -2235,6 +2235,109 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \end{caveat}
 
 % ===========================================================================
+\section{Reserving: chain ladder, Bornhuetter--Ferguson and the weight between them}\label{sec:reserving}
+
+\noindent\textit{Context:} paper, \paper{Reserving: chain ladder and Bornhuetter--Ferguson as one blend}.
+
+One accident row. $R$ is what is reported, $V$ what is still unseen, $U = R + V$ the ultimate;
+$p$ is the reported share, $\mathbb E R = p\mu$, $\mathbb E U = \mu$, $r = \Var R$, $c = \cov(R, V)$.
+Chain ladder $R/p$ and Bornhuetter--Ferguson $R + (1-p)\mu$ both have mean $\mu$, so
+$Z\cdot\mathrm{CL} + (1 - Z)\cdot\mathrm{BF}$ is the blend of Result~\ref{res:bestZ} (CL the cohort's
+estimate, BF the portfolio's, $U$ the target). Benktander's method is the blend at $Z = p$.
+
+\begin{result}[The best chain-ladder weight]\label{res:bfcl}
+  \[
+    Z^\ast = \frac{p\,\cov(V, R)}{(1-p)\,\Var R}.
+  \]
+  It is the BLUP of $U$ given $R$ among all affine predictors with mean $\mu$, and the same weight
+  minimises the true error of any random $R$, $V$ with these moments.
+  $Z^\ast = 0$ (BF) iff $\cov(V, R) = 0$; with $R = pU + \varepsilon$, $\Var U = \tau^2$,
+  $\Var\varepsilon = \sigma^2$, uncorrelated,
+  \[
+    Z^\ast = \frac{p\,(p(1-p)\tau^2 - \sigma^2)}{(1-p)(p^2\tau^2 + \sigma^2)} \le 1,
+  \]
+  and with Mack's $\sigma^2 = p(1-p)s^2$: $Z^\ast = p(\tau^2 - s^2)/(p\tau^2 + (1-p)s^2)$.
+  \lean{Credibility.Benktander.bestZ_eq}
+  \lean{Credibility.Benktander.bestZ_optimal}
+  \lean{Credibility.Benktander.bestZ_bf}
+  \lean{Credibility.Benktander.bestZ_cl}
+  \lean{Credibility.Benktander.bestZ_noise}
+  \lean{Credibility.Benktander.bestZ_noise_le_one}
+  \lean{Credibility.Benktander.bestZ_mack}
+  \lean{Credibility.Benktander.benktander_eq}
+  \lean{Credibility.Benktander.bestZ_mse_optimal}
+\end{result}
+\use $Z^\ast$ is a covariance ratio, not a convention: BF and CL are its ends, Benktander's $Z = p$ is right only on one curve ($s^2/\tau^2 = (1-p)/(2-p)$ under Mack's scaling).
+\begin{caveat}
+  A wrong prior $\hat\mu = \mu + \delta$ adds $((1-Z)(1-p)\delta)^2$ to the error, and the best weight becomes $(rZ^\ast + p^2\delta^2)/(r + p^2\delta^2)$: a doubtful prior moves the weight towards CL.
+\end{caveat}
+\lean{Credibility.Benktander.bestZ_biased}
+
+\begin{result}[The weight read off the cell model]\label{res:bfclCells}
+  With $R$ the sum of a row's observed cells (indicator $s$) and $V$ its future cells, in the factor
+  model with loadings per cell (Result~\ref{res:factor}),
+  \[
+    Z^\ast = \frac{p\,s^{\mathsf T}\ell}{(1-p)\,s^{\mathsf T}Ks},
+  \]
+  $K$, $\ell$ the model's own; $s^{\mathsf T}Ks > 0$ since $K \succ 0$, and for random cells with
+  these covariances the blend at $Z^\ast$ has the smallest true error.
+  \lean{Credibility.Factor.benktander_bestZ}
+  \lean{Credibility.Factor.Cells.benktander_mse_optimal}
+\end{result}
+
+\begin{result}[Estimating the weight from a triangle]\label{res:bfclPlugIn}
+  $s^{\mathsf T}\ell$ and $s^{\mathsf T}Ks$ are fixed linear combinations of the table's entries, so with
+  the factor's shape $\Gamma = \gamma\Gamma_0$ and loadings per cohort, Henderson III or MINQUE
+  (Result~\ref{res:factor_est}) gives an unbiased estimate of each, for every level, and
+  \[
+    \hat Z = \frac{p\,\widehat{s^{\mathsf T}\ell}}{(1-p)\,\widehat{s^{\mathsf T}Ks}}.
+  \]
+  \lean{Credibility.Model.henderson_plugIn_unbiased}
+  \lean{Credibility.Factor.benktander_bestZ_plugIn}
+\end{result}
+\begin{caveat}
+  $\hat Z$ is a ratio: biased, and its denominator can be $\le 0$. Per-cohort parameters are singular on a paid triangle: the newest year is one cell, so its $C$, $s^2$ and $\gamma\lambda^2$ share it (Finding 77).
+\end{caveat}
+\lean{Credibility.Factor.hendersonMat_triangle_det_eq_zero}
+
+\begin{result}[Pooled, the triangle is enough]\label{res:bfclPooled}
+  Take loadings $\lambda_j$ given (exposure), $\Gamma = \gamma\Gamma_0$ with $\Gamma_0$ known, one $C = cI$,
+  one $s^2$ and $\tau^2$, and means level $\times$ known pattern $p_t$. For $N \ge 2$ four rank-one forms
+  $X_a(p_1X_{j0} - p_0X_{j1})$ give a nonsingular system, and the plug-in $\hat Z$ is unbiased
+  moment by moment, if $p_1 \ne \varphi p_0$ (AR(1)), $p_1 \ne p_0$, $\lambda_{N-1}\lambda_N \ne 0$ and
+  two years differ in volume.
+  \lean{Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero}
+  \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle}
+\end{result}
+\use Constant volume within a year is enough if the volumes differ between years; the newest year's weight is borrowed from its covariance with the year before.
+\begin{caveat}
+  Pooling is an assumption: a year with its own $C$ or $s^2$ biases $\hat Z$. A flat pattern $p_t$ loses $\tau^2$ (Finding 27).
+\end{caveat}
+
+\begin{result}[MINQUE on the triangle]\label{res:bfclMinque}
+  Any prior $W \succ 0$ on the observed cells: MINQUE is nonsingular, so unbiased for $\gamma, c, s^2, \tau^2$
+  and every level, if $p_0 \ne 0$, $p_1 \ne p_0$, $\lambda_0\lambda_{N-1} \ne 0$ and, with
+  $u = (p_1, -p_0)$, $u^{\mathsf T}\Gamma_0u \ne 0$ and $p_1^2/w_{00} + p_0^2/w_{01} \ne p_1^2/w_{N-1,0} + p_0^2/w_{N-1,1}$.
+  \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}
+  \lean{Credibility.Factor.minque_pool_triangle_unbiased}
+\end{result}
+\begin{caveat}
+  MINQUE sees only contrasts, so never the newest cell itself. A zero loading in year 0 with constant volume breaks it (Finding 79).
+\end{caveat}
+
+\begin{caveat}
+  \emph{Level-free or not (Finding 80).} Hand-picked rank-one forms are free of the level in mean only:
+  $\Var\bigl(X_x(uX_y - vX_{y'})\bigr)$ is the level-free part plus $m_x^2\Var(u\varepsilon_y - v\varepsilon_{y'})$, $m_x$ the first cell's mean
+  (symmetric noise), which grows without bound with the level. Forms invariant on both sides ($QD = 0 = D^{\mathsf T}Q$, as MINQUE's) are level-free in distribution.
+\end{caveat}
+\lean{Credibility.Model.quad_add_mulVec_of_invariant}
+\lean{Credibility.Factor.variance_quad_rk1_add_mulVec}
+\lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}
+\begin{caveat}
+  \emph{When $\hat Z$ pays (Finding 80; studies S132, S133, simulation).} From one triangle $\hat Z$ is noisy: $\widehat{\Var R} \le 0$ in 38\% of triangles at $N = 5$, 0.7\% at $N = 10$ (MINQUE, $W = I$). It helps only when $Z^\ast$ is far from $p$, e.g.\ $Z^\ast \ge 1$ (level-dominated: $\hat Z$ 15--629\% excess against $Z = p$ 53--1318\%); with $Z^\ast$ near or below $p$ it never beat $Z = p$ or BF. Clipped at 1 it never beats chain ladder when $Z^\ast > 1$. Report BF, $Z = p$ and CL next to it.
+\end{caveat}
+
+% ===========================================================================
 \appendix
 \section{A worked example}\label{sec:example}
 
@@ -2495,6 +2598,32 @@ which has the details. The paper explains each where it belongs.
   \item[{73. The split loses to the totals by at most the severity's heterogeneity times the frequency's miss of Bayes.}] For every count law, $\mathrm{MSE}(\text{split}) \le \mathrm{MSE}(\text{totals}) + \tau_Y^2\,\mathbb E[z_Y(\hat\varphi - \bar\varphi)^2]$ (Result~\ref{res:splitLoss}). For mixed Poisson counts the ranking of Result~\ref{res:splitTotals} holds only for the gamma mixing law; Poisson--lognormal with $\mathrm{CV}(\psi) = 4$, $\sigma/m_Y \le 0.3$ loses by up to $4.5\%$, with $\mathrm{CV}(\psi) \le 1$ never (S122).
   \lean{Credibility.FreqSev.split_le_totals_add}
   \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}
+  \item[{74. Past cells at two loadings: rescale each cell, don't scale a one-lag forecast.}] With several development lags in the data the predictor is not $b'/a$ times a single-lag factor predictor plus the level predictor (one unknown mean, two cohorts at loadings 1 and 2: the spread between lags identifies the factor). What survives is the rescaled form: $x'_p = x_p/a_p$ has unit loadings, $d^\ast = E\,d'$, same error.
+  \lean{Credibility.Factor.blupL_ne_smul_add}
+  \lean{Credibility.Factor.blupL_eq_rescale}
+  \lean{Credibility.Factor.predMseL_rescale}
+  \lean{Credibility.Core.blup_congr}
+  \item[{75. Ignoring the lag loadings costs at most the covariance misfit on the naive weights.}] Any unbiased $d$ loses at most $\sum_p g_p^2/N_p$, $g = Kd - \ell - Xc$, $0 < N \preceq K$ diagonal; for naive weights $N = s^2/w$ and $g$ is the factor misfit. No bound in $\max|a_p - 1|$ alone: large offsetting naive weights across lags amplify a small loading error (loss $\approx 24.6\,\Var Y$ at $\delta = 0.05$, weights $\approx (-100, 101)$). With past cells at loading 1 and the target at $b'$: at most $(b'-1)^2\sum_p (w_p/s_p^2)((\Gamma b)_{t_p})^2$.
+  \lean{Credibility.Core.predMse_sub_blup_le_of_misspec}
+  \lean{Credibility.Factor.predMseL_naive_sub_le}
+  \lean{Credibility.Factor.predMseL_naive_sub_le_of_past_one}
+  \item[{76. Bornhuetter--Ferguson, chain ladder and Benktander are one blend.}] The best chain-ladder weight is $Z^\ast = p\cov(V,R)/((1-p)\Var R)$ (Result~\ref{res:bfcl}): BF iff $\cov(V,R) = 0$, CL iff $R = pU$, Mack's $p(\tau^2 - s^2)/(p\tau^2 + (1-p)s^2)$ under his scaling, Benktander's $Z = p$ on one curve only; a prior bias $\delta$ pulls the weight towards CL. A paid triangle (S131) shows $Z^\ast$ rising with the lag, in line with this.
+  \lean{Credibility.Benktander.bestZ_eq}
+  \lean{Credibility.Benktander.bestZ_mack}
+  \lean{Credibility.Benktander.bestZ_biased}
+  \lean{Credibility.Factor.benktander_bestZ}
+  \item[{77. On a paid triangle the per-cohort plug-in has no nonsingular Henderson system.}] The newest accident year is observed in one cell, so its $C$, $s^2$ and $\gamma\lambda^2$ share one table entry and $Hc = 0$ for a nonzero $c$, for every $N$, $\Gamma_0$, volumes and forms on the triangle; yet $\cov(V,R)$ for that year needs $\gamma\lambda^2$ apart. A plug-in needs pooled parameters (Result~\ref{res:bfclPooled}).
+  \lean{Credibility.Factor.hendersonMat_triangle_det_eq_zero}
+  \item[{78. Pooled, the triangle is enough.}] With $\lambda$ given, $C = cI$, one $s^2$ and $\tau^2$, level $\times$ pattern means and $N \ge 2$, four rank-one forms give $\det H \ne 0$ (conditions in Result~\ref{res:bfclPooled}); the newest year's weight is read from its covariance with the year before, and $\hat Z$ is a function of the triangle alone. The forms are sufficient, not efficient.
+  \lean{Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero}
+  \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle}
+  \item[{79. Pooled MINQUE on a triangle is nonsingular for every prior, on other conditions than Finding 78.}] It sees only contrasts, so never the newest cell; the condition is $p_0 \ne 0$, $p_1 \ne p_0$, $\lambda_0\lambda_{N-1} \ne 0$, $u^{\mathsf T}\Gamma_0u \ne 0$ and volumes that differ between years 0 and $N-1$ (Result~\ref{res:bfclMinque}). Counterexample to Finding 78's conditions: $N = 2$, $\lambda = (0,1,1)$, AR(1) $\varphi = 0.5$, $p = (1, 0.6, 0.3)$, constant volume in year 0: singular for every prior (not in Lean).
+  \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}
+  \lean{Credibility.Factor.minque_pool_triangle_unbiased}
+  \item[{80. Rank-one forms against MINQUE; when the plug-in pays.}] Rank-one forms are 20--400 times the true standard deviation in the four estimates, MINQUE 0.9--26 times (simulation, S132): their variance grows with the level (proved), MINQUE's does not. $\widehat{\Var R} \le 0$ in 38\% of triangles at $N = 5$, 0.7\% at $N = 10$. $\hat Z$ never beat $Z = p$ when $Z^\ast \approx p$ or below, and beats it by far when $Z^\ast \ge 1$ (S133); clipped at 1 it never beats chain ladder.
+  \lean{Credibility.Model.quad_add_mulVec_of_invariant}
+  \lean{Credibility.Factor.variance_quad_rk1_add_mulVec}
+  \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}
 \end{description}
 
 \end{document}

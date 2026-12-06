@@ -2373,8 +2373,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     not a forecast. **Caveats.** One line, one cutoff, one out-of-trend year; paid at lag 10 is the target (tail factor 1, no tail development); pooled link
     ratios, no company-specific development; the BF prior is a plain BS of CL ultimates, not the joint fit of the S131 plan (levels m_a, amplitudes λ_a, τ², σ², φ),
     which is not built; unearned premium not touched (no monthly premium in the file).
-  *General:* BF, CL and GB are points of one linear family indexed by the weight on the observed development; the data show the optimal weight rises with the developed
-    share, which is what the cell BLUP gives with fitted loadings, and the Lean target (BF/CL/BLUP as one family of K) is still open. Not added to PLAN.md Pending.
+  *General:* partly: BF, CL and GB are points of one linear family indexed by the weight on the observed development, and the best weight is a covariance ratio (proved, Finding 76, `Benktander.bestZ_eq`, and in the cell model `Factor.benktander_bestZ`); that the data's best weight rises with the developed
+    share is one triangle, ex post, not a forecast. Not added to PLAN.md Pending.
 
 - S132. *[numerical]* **Finding 78's rank-one forms against pooled MINQUE, on simulated triangles** (owner 2026-12-06; *exploration*: no practitioner has asked for it, it
     tests which of two proved estimators one would use). `runs/pooled-minque.js` (output `pooled-minque.out.txt`, 4000 draws, common random numbers). No new literature search.
@@ -2418,5 +2418,6 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     V̂ar R); in the persistent-factor world CL (0.2-11%) stays best against MINQUE(I) 15-40%, while the oracle prior gets 0-1%.
     **Caveats.** Four worlds, chosen to put Z* far from p; normal noise; the level-dominated world has a level variance 40 x S132's; "unclipped above" is not a rule a practitioner would use
     blindly.
-  *General:* the clip statement is general (projection onto [0, 1]: if Z* ∉ [0, 1] the clipped weight is never better than the nearest end, BF or CL; if Z* ∈ [0, 1] clipping never hurts);
+  *General:* partly: the clip statement is general (projection onto [0, 1]: if the best weight lies outside [0, 1] the clipped weight is never better than the nearest end, BF or CL; if inside, clipping never hurts);
     the rest is a ranking in four worlds. Finding 80 updated.
+

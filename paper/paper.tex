@@ -2797,6 +2797,35 @@ few years of a heavy tail do not identify it (Section~\ref{sec:data}).
 \file{notes/time-trends.md} §1--3,
 \file{notes/card-data.md} Step~6.}
 
+\subsection{Reserving: chain ladder and Bornhuetter--Ferguson as one blend}\label{sec:reserving}
+
+\oneline In claims reserving the thesis's two estimators already exist: chain ladder
+$R/p$ and Bornhuetter--Ferguson $R + (1-p)\mu$, for the reported part $R$ of an accident year's
+ultimate, $p$ the reported share and $\mu$ the prior. Both have mean $\mu$, so any mix of them is
+the thesis's blend, and the best weight is a covariance ratio the cell model can read off.
+
+Write $V$ for the unseen part. The best weight on chain ladder is
+\[
+  Z^\ast = \frac{p\,\cov(V, R)}{(1-p)\,\Var R},
+\]
+so Bornhuetter--Ferguson is best exactly when the unseen part is uncorrelated with the seen part,
+chain ladder when the reported amount is a fixed share of the ultimate, and Benktander's iterated
+method ($Z = p$) only on one curve in between; Mack's closed form is the case where the noise of the
+reported share scales as $p(1-p)$. A doubtful prior moves the best weight towards chain ladder
+(Findings~\finding{76}). On a paid triangle $\cov(V, R)$ and $\Var R$ are linear in the factor
+model's parameters, so Henderson III or MINQUE gives each without bias, but with parameters per
+accident year the system is singular: the newest year is one cell and cannot separate its own shock,
+noise and factor (\finding{77}). Pooling them (loadings from exposure, one shock, one noise) makes
+the system nonsingular (\finding{78}), also for MINQUE with any prior, which never reads the newest
+cell itself but only contrasts (\finding{79}). In simulation the pooled MINQUE fit is far more
+stable than hand-picked rank-one forms, whose variance grows with the level (proved), but from one
+triangle the plug-in weight did not beat Benktander's $Z = p$ unless $Z^\ast \ge 1$, where it beats
+it by far, and clipped at 1 it never beats chain ladder (\finding{80}, \study{132}, \study{133}).
+Report BF, $Z = p$ and chain ladder next to a fitted weight.
+
+\see{\hb{res:bfcl}{96}, \hb{res:bfclCells}{97}, \hb{res:bfclPlugIn}{98}, \hb{res:bfclPooled}{99}, \hb{res:bfclMinque}{100} ·
+\finding{76}--\finding{80} · \study{131}--\study{133}.}
+
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
 
@@ -3800,6 +3829,10 @@ New results, each explained in its own section.
     layers and bands, which to blend apart (\finding{52}--\finding{54}); their
     moments estimated without bias (\finding{59}) and the price of fitting them
     (\finding{61}, \finding{62}).
+  \item[Reserving (§\ref{sec:reserving}).] Chain ladder, Bornhuetter--Ferguson
+    and Benktander as one blend with a covariance-ratio weight; its
+    estimation from a triangle, singular per accident year and nonsingular
+    pooled (\finding{76}--\finding{80}).
   \item[Public data (§\ref{sec:data}).] Credibility on top of a tariff GLM:
     tariff in credibility weights, shrunk by one factor, then $z_j$; the
     factor from the coefficients' year-to-year spread (\finding{55}).
@@ -3924,6 +3957,25 @@ definitions or steps of a derivation.
     \lean{Credibility.FreqSev.postMean_eq_postMeanNZ},
     \lean{Credibility.FreqSev.postMean_ne_of_uncertain_shape},
     \lean{Credibility.FreqSev.split_le_affine_of_zeroModified}.
+  \item[Beyond the thesis: reserving (§\ref{sec:reserving}).]
+    The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{96} ·
+    \lean{Credibility.Benktander.bestZ_eq},
+    \lean{Credibility.Benktander.bestZ_mack},
+    \lean{Credibility.Benktander.bestZ_biased},
+    \lean{Credibility.Factor.benktander_bestZ}. Its plug-in and the singular
+    per-cohort system (\finding{77}): \hb{res:bfclPlugIn}{98} ·
+    \lean{Credibility.Factor.benktander_bestZ_plugIn},
+    \lean{Credibility.Factor.hendersonMat_triangle_det_eq_zero}.
+    Pooled, the triangle is enough (\finding{78}): \hb{res:bfclPooled}{99} ·
+    \lean{Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero},
+    \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle};
+    MINQUE (\finding{79}): \hb{res:bfclMinque}{100} ·
+    \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}.
+    Hand-picked rank-one forms get worse with the level, forms invariant on
+    both sides do not (\finding{80}) ·
+    \lean{Credibility.Model.quad_add_mulVec_of_invariant},
+    \lean{Credibility.Factor.variance_quad_rk1_add_mulVec},
+    \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}.
 \end{description}
 
 \section{Concept index}\label{app:index}
