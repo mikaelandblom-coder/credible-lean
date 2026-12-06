@@ -1890,6 +1890,16 @@ severity) are such predictors, and so is the matrix blend.
   rule gives 63 and 20 cohorts; the simulated crossing is near 25 and 15.
 \end{remark}
 
+\begin{remark}[Finding 83: the same question on a run-off triangle]
+  The chain-ladder ultimate per volume of a slice is the Bühlmann--Straub mean of its increments, increment $t$ of
+  accident month $j$ weighted by $w_j\Delta p_t$, so the development months play the years and each accident month
+  has its own noise $\bar S_j = \operatorname{diag}(\sigma_k^2/(w_jp_{jk}))$. With weights $\pi_j$ summing to one,
+  $\hat\Lambda = [\sum_j\pi_j(y_j - \bar y)(y_j - \bar y)^\top - \sum_j\pi_j(1 - \pi_j)\bar S_j]/\sum_j\pi_j(1 - \pi_j)$
+  is unbiased given the pattern. The price of the remark above becomes a weighted Isserlis sum over the cohorts, which
+  is $(P + 1)q/(J - 1)$ for equal cohorts; block-diagonal fits (one $3\times 3$ block per cover) have their own price.
+  Numerical only (app); on the Development world the per-cover fit is best unless the level shock is tiny.
+\end{remark}
+
 \begin{remark}[Finding 66: where to put a large-loss cap]
   A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
   Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean

@@ -172,6 +172,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 #recipe-box .sub button { margin-left: 6px; min-height: 32px; padding: 4px 10px; font-size: 13px; }
 .btnrow { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+tr.hl td { background: var(--grid); }
 </style>
 </head>
 <body>
@@ -619,6 +620,18 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
     <div class="tablewrap" id="dv-fs"></div>
     <details class="more"><summary>By accident month</summary><div class="tablewrap" id="dv-fs-month"></div></details>
   </section>
+
+  <section class="card" aria-labelledby="h-dv-sl">
+    <h2 id="h-dv-sl">Fit each slice alone, or jointly? <span class="sub">9 cover × layer slices</span></h2>
+    <p class="sub" style="margin:0 0 6px">Each slice’s chain-ladder ultimate is a Bühlmann–Straub mean whose “years” are the development months seen, so its noise grows as the month is younger (σ²/(volume × p̂)). Across slices, a cover’s layers share the month’s level shock. Three ways to blend the chain-ladder ultimates with the Cape-Cod prior: one z per slice (split), a 3 × 3 matrix Z per cover, or one 9 × 9 matrix Z. With the true moments the joint fit is never worse; fitted, it pays for estimating more covariances. The target here is the month’s ultimate given its level shock (the credibility target), scored on the month’s total over the 9 slices.</p>
+    <div id="dv-sl-verdict"></div>
+    <svg class="chart" id="dv-sl-chart" role="img" aria-label="Error of the three fits over many draws, the joint fit with true moments = 100"></svg>
+    <div class="tablewrap" id="dv-sl-table"></div>
+    <details class="more" open><summary>Where the verdict flips: the level shock</summary><div class="tablewrap" id="dv-sl-sweep"></div></details>
+    <details class="more"><summary>How it is computed</summary>
+      <p>Noise: per slice, each increment divided by volume × the pattern’s increment estimates the month’s ultimate per volume; their spread within a month, pooled over months, gives σ̂² (n_S = S(S − 1)/2 degrees of freedom). Levels: Λ̂ = [Σπ(y − ȳ)(y − ȳ)ᵀ − Σπ(1 − π)S̄] / Σπ(1 − π) over the accident months, unbiased given the pattern for any weights π (here volume × mean p̂), the multivariate Bühlmann–Straub / Fay–Herriot moment estimator with each month’s own noise S̄ⱼ; each fit projects its blocks of Λ̂ to a valid covariance. Price of fitting: the first-order (Kackar–Harville, Prasad–Rao) excess of the plug-in Z, from the second moments of Λ̂ and σ̂² under normal fourth moments; with equal months it is Finding 63’s (P + 1)q/(J − 1). Break-even: the price falls like 1/(J − 1), split’s bias β does not, so a fit beats split once J − 1 &gt; (its price − split’s price)·(J − 1)/β, at this triangle’s mix of maturities. <span class="badge open">not proved</span> Numerical (Finding 83, app/slices.test.js): within 15% of the Monte Carlo in the default world; the formula ignores the PSD projection, so it overstates the joint fit’s price when Λ̂ is clipped a lot (a small level shock).</p>
+    </details>
+  </section>
   </div>
 
   <footer>
@@ -633,6 +646,7 @@ details.glossary summary { margin: 0; font-weight: 600; color: var(--text); font
 <script src="layers.js"></script>
 <script src="lines.js"></script>
 <script src="development.js"></script>
+<script src="slices.js"></script>
 <script src="holdout.js"></script>
 <script>
 // Offline: cache the app shell (sw.js, network first). Only over http(s); a failure leaves the page as it was.
@@ -2202,7 +2216,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     inp.addEventListener('input', () => { dvs[s.key] = +inp.value; show(); dvDraw(true); });
   }
   let dvData = null;
-  function dvDraw(many) { dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), E.rng(dvs.seed)); dvRender(); if (many) dvRefit(); else dvUltimates(); }
+  function dvDraw(many) { dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise }), E.rng(dvs.seed)); dvRender(); if (many) dvRefit(); else dvUltimates(); slPanel(many); }
   function dvSlices() { return DV.aggregate(dvData, dvs.gran, dvs.perVol); }
   function dvFillSlice() {
     const names = DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran).map((x) => x.name);
@@ -2302,6 +2316,56 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       s.byMonth.map((r) => `<tr><td>${r.s + 1}</td><td>${pc(r.bf.rms)}</td><td>${pc(r.direct.rms)}</td><td>${pc(r.product.rms)}</td><td>${r.ratio.toFixed(2)}</td></tr>`).join('') + '</tbody></table>';
   }
   let dvFsPending = null;
+  // ---------- fit each slice alone or jointly (app/slices.js, Finding 83)
+  const SL = window.Slices, SLN = 200, SL_SDS = [0, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5];
+  const SL_SHORT = { split: 'Split', cover: 'Per cover', joint: 'Joint' };
+  let slJob = 0, slTrue = null, slMC = null;
+  const slWorld = () => DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise });
+  const slJs = (x) => (Number.isFinite(x) ? Math.ceil(x).toString() : '∞');
+  const slBe = (x) => (x <= 1 ? 'any (its price is no higher than split’s)' : `J* = ${slJs(x)}`);
+  const slRel = (risk, m) => `${(100 * Math.sqrt(Math.max(risk, 0)) / m.reduce((a, b) => a + b, 0)).toFixed(1)}%`;
+  function slPanel(many) {
+    const f = SL.fit(dvData), fm = { Lam: E.projectPSD(f.LamRaw).P, Sbar: f.Sbar, p: f.p, w: dvData.w, pi: f.pi, sigma2: f.sigma2, nS: f.nS };
+    const vf = SL.verdict(fm);
+    if (many || !slTrue) { const mom = SL.trueMoments(slWorld()); slTrue = { mom, v: SL.verdict(mom) }; slMC = null; }
+    const vt = slTrue.v, nm = (id) => SL.FITS.find((x) => x.id === id).name, J = vf.J;
+    const why = vf.best === 'split' ? 'the fitted level shock is too small, next to the noise, to be worth estimating its covariances' : vf.best === 'cover' ? 'a cover’s layers move together, and the 3 × 3 blocks capture that for less than the full 9 × 9' : 'the slices move together across covers too';
+    $('dv-sl-verdict').innerHTML = `<p style="margin:0 0 6px">Recommendation from this draw’s data: <b>${nm(vf.best)}</b> (${why}). Break-even against split (accident months needed): per cover ${slBe(vf.Jstar.cover)}, jointly ${slBe(vf.Jstar.joint)}; this triangle has J = ${J}. <span class="sub">Truth: ${SL_SHORT[vt.best].toLowerCase()} best, J* = ${slJs(vt.Jstar.cover)} and ${slJs(vt.Jstar.joint)}. Fitted J* is noisy with few months (press New draw to see it move). Λ̂ had ${f.clipped} of 9 eigenvalues clipped.</span></p>`;
+    slShow();
+    if (!many && slMC) return;
+    const my = ++slJob, world = slWorld(), acc = [];
+    $('dv-sl-table').innerHTML = '<p class="sub">Computing…</p>';
+    const step = () => {
+      if (my !== slJob) return;
+      acc.push(SL.simulate(world, 20, 7000 + acc.length));
+      if (acc.length * 20 < SLN) { $('dv-sl-table').innerHTML = `<p class="sub">Computing… ${acc.length * 20} of ${SLN} draws</p>`; setTimeout(step, 0); return; }
+      slMC = {};
+      for (const id of ['split', 'cover', 'joint', 'own', 'pool']) {
+        const m = acc.reduce((a, r) => a + r[id].mse, 0) / acc.length, v2 = acc.reduce((a, r) => a + r[id].se ** 2, 0) / acc.length ** 2;
+        slMC[id] = { mse: m, se: Math.sqrt(v2) };
+      }
+      slShow();
+      slSweep();
+    };
+    setTimeout(step, 0);
+  }
+  function slShow() {
+    const vt = slTrue.v, fl = vt.fits.joint.err, m = slTrue.mom.m, ids = ['split', 'cover', 'joint'], pc = (x) => (fl > 0 ? (100 * x / fl).toFixed(0) : '–');
+    if (!slMC) return;
+    if (fl > 0) floorBars($('dv-sl-chart'), ids.map((id) => ({ label: SL_SHORT[id], v: 100 * slMC[id].mse / fl, e: 100 * slMC[id].se / fl, kind: id === vt.best ? 'fit' : 'other' })).concat([{ label: 'Chain ladder alone', v: 100 * slMC.own.mse / fl, e: 100 * slMC.own.se / fl, kind: 'ref' }]));
+    else $('dv-sl-chart').innerHTML = '';
+    $('dv-sl-table').innerHTML = `<table><thead><tr><th>Fit</th><th>Predicted</th><th>${SLN} draws</th><th>Typical error</th></tr></thead><tbody>` +
+      ids.map((id) => `<tr><td>${id === vt.best ? '<b>' : ''}${SL.FITS.find((x) => x.id === id).name}${id === vt.best ? '</b>' : ''}</td><td>${pc(vt.fits[id].risk)}</td><td>${pc(slMC[id].mse)}</td><td>${slRel(slMC[id].mse, m)}</td></tr>`).join('') +
+      `<tr><td>Chain ladder alone (Z = I)</td><td></td><td>${pc(slMC.own.mse)}</td><td>${slRel(slMC.own.mse, m)}</td></tr><tr><td>Cape Cod alone (Z = 0)</td><td></td><td>${pc(slMC.pool.mse)}</td><td>${slRel(slMC.pool.mse, m)}</td></tr></tbody></table>` +
+      `<p class="sub" style="margin:4px 0 0">Mean squared error of an accident month’s total ultimate per volume (all months, volume-weighted), as % of the joint fit with the true moments (the floor = 100); predicted = floor + split’s or per cover’s bias + the first-order price of fitting. Typical error: root mean square, relative to the expected total. The draws include what the prediction leaves out: the fitted pattern and the Cape-Cod prior.</p>`;
+  }
+  function slSweep() {
+    const sw = SL.sweep({ S: dvs.S, volume: dvs.volume, noise: dvs.noise }, SL_SDS), m = slTrue.mom.m;
+    const flip = sw.findIndex((r, i) => i > 0 && r.best !== sw[i - 1].best);
+    $('dv-sl-sweep').innerHTML = `<table><thead><tr><th>Level shock (log-SD)</th><th>Split</th><th>Per cover</th><th>Joint</th><th>J* cover / joint</th></tr></thead><tbody>` +
+      sw.map((r) => `<tr${Math.abs(r.levelSd - dvs.levelSd) < 1e-9 ? ' class="hl"' : ''}><td>${r.levelSd}</td>${['split', 'cover', 'joint'].map((id) => `<td>${id === r.best ? '<b>' : ''}${slRel(r.risk[id], m)}${id === r.best ? '</b>' : ''}</td>`).join('')}<td>${slJs(r.Jstar.cover)} / ${slJs(r.Jstar.joint)}</td></tr>`).join('') +
+      `</tbody></table><p class="sub" style="margin:4px 0 0">Predicted typical error of each fit (bold: the best), all else as set above. ${flip > 0 ? `The verdict flips between ${sw[flip - 1].levelSd} and ${sw[flip].levelSd}: below, the shared level is too small to pay for its covariances.` : 'No flip in this range.'} More noise or fewer accident months moves the flip to larger shocks. Per cover beats the joint fit in this world at every level: the shock is shared within a cover only, so the cross-cover covariances the joint fit estimates are zero.</p>`;
+  }
   const dvRefit = () => { dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 300); };
   $('dv-fitz').addEventListener('change', () => { dvf.fitZ = $('dv-fitz').checked; $('dv-clip').disabled = !dvf.fitZ; dvRefit(); });
   $('dv-clip').addEventListener('change', () => { dvf.clip = $('dv-clip').checked; dvRefit(); });

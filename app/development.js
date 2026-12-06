@@ -78,13 +78,16 @@
    * One data set: for every accident month, cover and layer, the cumulative incurred at each development month seen so far.
    * The level shock (lognormal, one per accident month and cover, shared by its layers) moves the whole pattern;
    * the noise of an increment has variance noise² · rate · volume · (increment of F).
+   * `level[s][c]` keeps the shocks (the truth of app/slices.js, never shown to a fit).
    */
   function draw(world, rng, opts) {
     if (opts && opts.coupled) return drawCoupled(world, rng, opts);
-    const withN = !(opts && opts.counts === false), { S, params } = world, cells = [];
+    const withN = !(opts && opts.counts === false), { S, params } = world, cells = [], level = [];
     for (let s = 0; s < S; s++) {
+      level.push([]);
       for (let c = 0; c < COVERS.length; c++) {
         const lvl = Math.exp(params.levelSd * rng.normal() - params.levelSd * params.levelSd / 2);
+        level[s].push(lvl);
         for (let l = 0; l < LAYERS.length; l++) {
           let x = 0, prev = 0;
           for (let a = 0; a <= S - 1 - s; a++) {
@@ -106,7 +109,7 @@
         prevG = G; q.n = n; q.nmu = expectedN(world, q.s, q.a, q.c, q.l);
       }
     }
-    return { S, w: world.w, cells };
+    return { S, w: world.w, cells, level };
   }
 
   /**
@@ -121,12 +124,14 @@
    */
   function drawCoupled(world, rng, opts) {
     const { S, params } = world, sigma = opts.sigma === undefined ? 1 : opts.sigma, sevSd = opts.sevSd === undefined ? params.levelSd : opts.sevSd;
-    const shape = 1 / (sigma * sigma), cells = [];
+    const shape = 1 / (sigma * sigma), cells = [], level = [];
     const shock = (sd) => Math.exp(sd * rng.normal() - sd * sd / 2);
     const ns = countStream(Math.floor(rng() * 4294967296));
     for (let s = 0; s < S; s++) {
+      level.push([]);
       for (let c = 0; c < COVERS.length; c++) {
         const lvl = shock(params.levelSd), psi = shock(sevSd);
+        level[s].push(lvl * psi);
         for (let l = 0; l < LAYERS.length; l++) {
           let x = 0, n = 0, ysum = 0, prev = 0, prevG = 0;
           for (let a = 0; a <= S - 1 - s; a++) {
@@ -140,7 +145,7 @@
         }
       }
     }
-    return { S, w: world.w, cells };
+    return { S, w: world.w, cells, level };
   }
 
   /** Cells per accident month: S − s (one for today's month, two for the month before, …). */

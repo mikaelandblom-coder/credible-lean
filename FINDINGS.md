@@ -1797,3 +1797,41 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    which has no cohort-level heterogeneity) `γ̂ ≤ 0` in 48-86%: the fit sees nothing and says nothing. **For practice:** the joint blend with an estimated `γ` is not an app option at these
    `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%) comes from the scalar κ form and own variances, which need no `γ`. If someone needs the joint blend, fix `ρ` by
    a prior or use the scalar fallback (S114). **Not tried:** a log or power-`p` joint blend, `J > 50`, a shrunk `ρ̂`. Blueprint remark under Finding 70 (`20-cumulants.tex`).
+
+83. **Fit each cover × layer slice of a triangle alone, per cover or jointly: the chain ladder as a Bühlmann–Straub mean, a
+   cross-slice moment estimator, and the break-even (derivation; numerical: `app/slices.js`, `app/slices.test.js`; no Lean).**
+   2026-12-06, from the Development tab's blocked item (Finding 63's rule needs `T ≥ 2` repeats per cohort and noise
+   `S/Wⱼ`; a triangle has one ultimate per accident month). **The bridge:** increment `t` of accident month `j` in slice `k`,
+   divided by `wⱼΔpₜₖ`, estimates the month's ultimate per volume `θⱼₖ` with noise `σₖ²/(wⱼΔpₜₖ)` when increments have
+   variance `σₖ²·w·ΔF` (the Development world; a Mack-type variance-function noise); their `wⱼΔp`-weighted mean is
+   `xⱼₖ/(wⱼpⱼₖ)`, the chain ladder. So the development months are the "years" and the chain-ladder ultimates per volume
+   `yⱼ` follow the multivariate Bühlmann–Straub model with per-cohort noise `S̄ⱼ = diag(σₖ²/(wⱼpⱼₖ))` (younger month,
+   more noise), i.e. multivariate Fay–Herriot with known sampling covariances. **Estimators** (moments only, given the
+   pattern): `σ̂ₖ²` pooled within months over `Σⱼ(nⱼ − 1) = S(S − 1)/2` degrees of freedom;
+   `Λ̂ = [Σπⱼ(yⱼ − ȳ)(yⱼ − ȳ)ᵀ − Σπⱼ(1 − πⱼ)S̄ⱼ] / Σπⱼ(1 − πⱼ)`, `ȳ = Σπⱼyⱼ`, unbiased for any weights `Σπ = 1`
+   (`E Σπⱼ(yⱼ − ȳ)(yⱼ − ȳ)ᵀ = Σπⱼ(1 − πⱼ)(Λ + S̄ⱼ)`; with `S̄ⱼ = S/Wⱼ`, `π ∝ W` it is B&G (4.26), `Layers.mbs`).
+   Blend `ûⱼ = m̂ + Zⱼ(yⱼ − m̂)`, `m̂` the Cape-Cod rate per slice, `Zⱼ = Λ̂(Λ̂ + S̄ⱼ)⁻¹` (9 × 9), in 3 × 3 blocks per
+   cover, or diagonal (split), blocks projected to PSD. **Price** (first order, normal fourth moments): for block
+   structure `b`, cohort `i`, `H = blockdiag(G_b⁻¹)`, `M = HGᵢH`, `u = HS̄ᵢa`, `z = HΛ_b a`, the excess of the plug-in is
+   `E[ωᵀMω]`, `ω = ΔΛ_b u − ΔS̄ᵢz`; by Isserlis, with `C_lm = π_lδ_lm − π_lπ_m`, `c = Σπ(1 − π)`, the between part is
+   `Σ_lm C_lm² Σ_rs M_rs[G_l,rs u⁽ʳ⁾ᵀG_m u⁽ˢ⁾ + (G_l u⁽ˢ⁾)_r(G_m u⁽ʳ⁾)_s]/c²` (`u⁽ʳ⁾` = `u` on `r`'s block; O(J) since
+   `C_lm² = π_l²π_m²` off the diagonal), which is Finding 63's `(P + 1)q/(J − 1)` for one block and equal cohorts
+   (checked to 1e-9); the noise part is `Σₖ(2σₖ⁴/n_S)gₖ²Mₖₖ`, `gₖ = hₖuₖ + zₖ/(wᵢpᵢₖ)`, `hₖ = Σⱼπⱼ(1 − πⱼ)/(c wⱼpⱼₖ)`.
+   **Break-even:** price falls like `1/(J − 1)`, a block fit's bias `β_b = err_split − err_b` does not, so
+   `J*_b = 1 + (J − 1)(price_b − price_split)/β_b` (Finding 63's rule with split's own price and per-cohort noise, at the
+   triangle's mix of maturities); `Layers.breakEvenMoments` now also takes a list of per-cohort `S̄ⱼ` (Layers results
+   unchanged). **Checks:** `Λ̂`, `σ̂²` unbiased given the pattern (1200 draws, within 6% and 2%); the between part equals
+   sampled `ΔΛ` within 6% for all three structures; the raw joint plug-in's Monte Carlo excess is 1.01 × the price at
+   `J = 800` (1.08–1.28 at `J = 200–300`: higher order); default world (`S = 18`, levelSd 0.15, noise 0.3), error as % of
+   the joint fit with true moments, predicted / 400 draws (pattern and Cape Cod fitted): split 122 / 126 ± 5, per cover
+   103 / 109 ± 4, joint 106 / 111 ± 4; chain ladder alone 118, Cape Cod alone 1557. **In this world** the shock is shared
+   within a cover only, so per cover is the joint BLUP with known moments and pays less (3 × 3 blocks): it is never
+   beaten by the joint fit. Split wins only when the level shock is tiny: the verdict flips at levelSd 0.03–0.04 (noise
+   0.3, `S = 18`), 0.05–0.075 (noise 0.6 or `S = 6`), 0.1–0.15 (noise 1); the Monte Carlo ranks the fits the same way at
+   0.02 (split 147 < per cover 164 < joint 185) and 0.05/0.1. Counterexample to "split is safe": at the default it is
+   worse than the chain ladder alone for the month's total (126 vs 118), since nine independent `z`s shrink a shared
+   level nine times. **Not covered:** the PSD projection (the formula overstates the joint fit's price where `Λ̂` is clipped
+   a lot: 311 predicted vs 185 at levelSd 0.02); pattern-estimation error; noise correlated across slices (layers of the
+   same claims: then `S̄ⱼ` needs cross terms, Finding 59's per-pair counts); the coupled (claim-count) draw. **For
+   practice:** on a triangle by cover × layer, blend each cover's layers jointly (3 × 3) unless the fitted level spread is
+   tiny next to the noise; the panel's `J*` says how many accident months the joint fit needs.

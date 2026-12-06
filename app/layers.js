@@ -481,18 +481,22 @@
    * Rule: the matrix blend once J − 1 > (P + 1)q/β, i.e. J > J* = 1 + (P + 1)q/β. First order and conservative
    * (split also pays to fit its diagonals; S105: Monte Carlo crossings at 25 and 15 where J* = 63 and 20). Unequal volumes are
    * outside the proof (there n_B is an effective count, Finding 63); J − 1 is used as given.
+   * Per-cohort noise (Finding 83): S may instead be a list of the cohorts' own S̄ⱼ (e.g. a chain-ladder ultimate's
+   * diag(σₖ²/(wⱼpⱼₖ)), not S/Wⱼ); W then only weights the cohorts, and opts.nS replaces J(T − 1) (T unused).
    */
-  function breakEvenMoments(Lam, S, W, J, T, a) {
-    const P = Lam.length, av = a || new Array(P).fill(1), Wall = sum(W);
-    const ridge = 1e-12 * Math.max(1e-300, ...S.map((r, k) => r[k]));
+  function breakEvenMoments(Lam, S, W, J, T, a, opts) {
+    const P = Lam.length, av = a || new Array(P).fill(1), Wall = sum(W), perCohort = Array.isArray(S[0][0]);
+    const nS = opts && opts.nS != null ? opts.nS : J * (T - 1);
+    const Sj = (x, j) => (perCohort ? S[j] : scale(S, 1 / x));
+    const ridge = 1e-12 * Math.max(1e-300, ...(perCohort ? S.flatMap((M) => M.map((r, k) => r[k])) : S.map((r, k) => r[k])));
     let beta = 0, q = 0, price = 0, floor = 0;
-    W.forEach((x) => {
-      const Sb = scale(S, 1 / x), G = add(add(Lam, Sb), eye(P), ridge), Gi = inv(G), Zs = mul(Lam, Gi);
+    W.forEach((x, j) => {
+      const Sb = Sj(x, j), G = add(add(Lam, Sb), eye(P), ridge), Gi = inv(G), Zs = mul(Lam, Gi);
       const Zd = diag(Lam.map((r, k) => zBS(r[k], Sb[k][k], 1)));
       const v = mv(tr(add(Zd, Zs, -1)), av), Sa = mv(Sb, av);
       const bj = sum(v.map((y, i) => y * mv(G, v)[i])), qj = sum(Sa.map((y, i) => y * mv(Gi, Sa)[i]));
       const trGS = sum(mul(Gi, Sb).map((r, i) => r[i])), aSa = sum(av.map((y, i) => y * Sa[i]));
-      const pj = (P + 1) * qj / (J - 1) + (qj + trGS * aSa) / (J * (T - 1));
+      const pj = (P + 1) * qj / (J - 1) + (qj + trGS * aSa) / nS;
       const fj = sum(av.map((y, i) => y * mv(add(Lam, mul(Zs, Lam), -1), av)[i])); // aᵀ(Λ − Z*Λ)a, the floor
       beta += x / Wall * bj; q += x / Wall * qj; price += x / Wall * pj; floor += x / Wall * fj;
     });

@@ -317,6 +317,14 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   *J. Multivariate Anal.* 88) and multivariate against univariate Fay–Herriot (Benavent & Morales 2016,
   reported gains with real cross-correlation) are the comparisons; neither gives the matrix − split price
   difference of Finding 61 (from memory and abstracts, not re-read).
+- *Slices of a run-off triangle, `app/slices.js` (2026-12-06, Finding 83).* Reused, from the notes above (not re-read):
+  multivariate Fay–Herriot with known, area-specific sampling covariances (Datta et al. 1991; Benavent & Morales 2016)
+  for the per-cohort noise `S̄ⱼ`, with its Prasad–Rao-type moment estimator (spread minus mean noise) as `Λ̂`;
+  Kackar–Harville / Prasad–Rao `g₃` for the price, as in Finding 63; Mack (1993) for the variance-function noise of
+  increments; Happ, Maier & Merz (2014) and Gisler & Wüthrich (2008) as the reserving precedents for credibility across
+  triangles (theirs: across companies or for the factors; ours: across slices of one portfolio, with block structures).
+  Not found in these notes: the chain-ladder ultimate read as a BS mean over development months with weights
+  `wΔp`, or a split-against-joint break-even for triangles; no new search run in this chat.
 
 ## 8. Correlated noise across cohorts: prior art and foundation (2026-11-19)
 Owner's question: the thesis (§2.2.3) found no reference for correlated *observation noise*

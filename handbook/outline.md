@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 83 (2026-12-06, numerical, no Lean): chain ladder per volume as a BS mean over development months (`S̄ⱼ = σ²/(wⱼpⱼ)`); cross-slice `Λ̂` with per-cohort noise; break-even `J*` for split / per cover / joint on a cover × layer triangle. Formula entries if a Lean version lands; appendix Findings line now.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
