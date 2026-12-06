@@ -1,0 +1,112 @@
+CAS Schedule P, commercial auto, lag-10 incurred loss ratio; 158 companies, 103 used (>= 4 valid years among 1988-96 and a valid 1997 cell; cell valid if premium >= $0.1M and loss >= 0)
+cells 859; years per company 4..9: 5 5 3 5 4 81
+premium 1988-96 per company ($M) min/10/25/50/75/90/max: 0.7 / 2.2 / 4.4 / 14.6 / 47.5 / 217.1 / 3137.3
+loss ratio, own means: 0.17 / 0.43 / 0.57 / 0.68 / 0.77 / 0.86 / 1.25; portfolio mean 0.693
+BS    sigma2 0.127 tau2 0.0095   z min/10/25/50/75/90/max: 0.05 / 0.14 / 0.25 / 0.52 / 0.78 / 0.94 / 1.00
+cBS   rho -0.003 tau2 0.0095   z: 0.08 / 0.24 / 0.33 / 0.63 / 0.84 / 0.92 / 0.99   sigma~2: 0.04 / 0.05 / 0.06 / 0.08 / 0.12 / 0.29 / 0.58
+shock c 0.00e+0 s2 0.128 tau2 0.0095   z: 0.05 / 0.14 / 0.25 / 0.52 / 0.78 / 0.94 / 1.00
+shock+sig  tau2 0.0095   z: 0.08 / 0.24 / 0.33 / 0.63 / 0.84 / 0.92 / 0.99
+z by premium tertile (small / middle / large), median [10%-90%]:
+  BS     0.18 [0.08-0.29]   0.52 [0.34-0.64]   0.89 [0.73-0.98]
+  cBS    0.29 [0.10-0.47]   0.63 [0.44-0.77]   0.88 [0.74-0.96]
+  shock  0.18 [0.08-0.28]   0.52 [0.34-0.64]   0.89 [0.73-0.98]
+z > 0.9: BS 16, cBS 14 of 103; z < 0.3: BS 34, cBS 20
+
+--- 2. between-company correlation, accident years 1988-96
+pairs x years: 40781; shock fit: c 0.00e+0, s2 0.128 (a $10M company: shock sd 0.000, noise sd 0.113 of loss ratio)
+premium-weighted loss ratio by AY 1988..96 (the year effect): 0.689 0.705 0.689 0.650 0.656 0.683 0.688 0.679 0.688
+weighted pair-product regression  E rᵢrⱼ = c·x1 + h·x2   (SE: bootstrap over companies, B = 300)
+  shock only   c -0.02e-3 ± 0.30e-3   weighted R² 0.00%
+  eq. (16) only h -0.28e-3 ± 1.26e-3   weighted R² 0.00%   (ρ = h/σ² = -0.002)
+  both         c -0.01e-3 ± 0.35e-3, h -0.22e-3 ± 1.66e-3   weighted R² 0.00%
+  (R² = share of the weighted sum of squared pair products explained; pair products are very noisy, so small numbers are normal)
+correlation by pair volume √(wᵢₜwⱼₜ) in $M  (eq. (16): flat; shock: rising)
+   0.1-1    pairs  11765  ρ̂ 0.007 ± 0.010
+     1-3    pairs  13710  ρ̂ 0.011 ± 0.013
+     3-10   pairs  10571  ρ̂ -0.029 ± 0.027
+    10-30   pairs   3739  ρ̂ -0.035 ± 0.059
+    30-100  pairs    912  ρ̂ 0.185 ± 0.168
+   100-∞    pairs     84  ρ̂ -0.479 ± 2.259
+year-specific shock variance c_t and the implied correlation of two $100M companies c/(c + s²/100):
+  AY 1988  c_t   -0.5e-3 ± 1.2   ρ -0.40   year effect +0.008
+  AY 1989  c_t    0.5e-3 ± 1.0   ρ 0.30   year effect +0.024
+  AY 1990  c_t   -0.4e-3 ± 0.5   ρ -0.35   year effect +0.008
+  AY 1991  c_t    1.2e-3 ± 0.9   ρ 0.49   year effect -0.031
+  AY 1992  c_t    0.6e-3 ± 1.3   ρ 0.33   year effect -0.025
+  AY 1993  c_t   -0.2e-3 ± 0.4   ρ -0.12   year effect +0.002
+  AY 1994  c_t   -0.1e-3 ± 0.7   ρ -0.10   year effect +0.007
+  AY 1995  c_t   -0.2e-3 ± 0.4   ρ -0.19   year effect -0.002
+  AY 1996  c_t   -0.9e-3 ± 1.2   ρ -0.67   year effect +0.007
+premium-weighted year effect (mean residual) by size tertile, AY 1988..96:
+  small  sd over years 0.053  corr with large -0.27  slope on large -0.67   0.01 -0.03 -0.11 0.05 -0.05 0.03 -0.03 0.06 0.01
+  middle sd over years 0.051  corr with large -0.72  slope on large -1.74   -0.11 -0.03 -0.02 0.04 0.05 0.02 0.05 0.02 -0.03
+  large  sd over years 0.021  corr with large 1.00  slope on large 1.00   0.02 0.03 0.01 -0.04 -0.03 0.00 0.01 -0.00 0.01
+year-effect test per tertile: Q = Σ ηₜ²/noise variance (≈ χ²₈ if no shock), p by Wilson-Hilferty:
+  small  Q 3.6  p 0.8959
+  middle Q 11.4  p 0.1777
+  large  Q 13.3  p 0.0989
+large tertile only (35 companies, median premium $12M a year): shock c 0.07e-3 ± 0.35e-3 (R² 0.01%), eq.(16) h 1.0e-3 ± 5.6e-3 (R² 0.00%); implied ρ at $12M: 0.00 (pooled σ² 0.23)
+engine fitVC: rho-hat -0.003; after dividing the weighted year index out -0.001
+
+--- 3. held out: fit AY 1988..k-1, predict AY k (lag-10 loss ratio); MSE relative to BS = 100
+premium-weighted unless noted; Δ = method − BS in % of BS MSE (± SE from the paired company differences)
+
+k = 5 (AY 1993): J = 88, target premium $1197M; BS z median 0.50
+  premium-weighted, all          BS mse 0.0133 | pool 147.6(+47.6±27.0)  own 100.6(+0.6±5.2)  BS 100  cBS rho0 104.7(+4.7±5.0)  cBS 104.7(+4.7±5.0)  thesis 106.1(+6.1±7.5)  thesis diag 106.1(+6.1±7.5)  shock 99.7(-0.3±0.5)  shock+sig 104.8(+4.8±5.0)
+  premium-weighted, small half   BS mse 0.0776 | pool 109.2(+9.2±10.5)  own 106.9(+6.9±11.5)  BS 100  cBS rho0 100.1(+0.1±2.6)  cBS 100.1(+0.1±2.6)  thesis 99.5(-0.5±6.3)  thesis diag 99.5(-0.5±6.3)  shock 99.6(-0.4±0.9)  shock+sig 100.1(+0.1±2.7)
+  unweighted, all                BS mse 0.0706 | pool 126.3(+26.3±11.2)  own 97.8(-2.2±11.9)  BS 100  cBS rho0 104.6(+4.6±5.7)  cBS 104.6(+4.6±5.7)  thesis 103.2(+3.2±9.7)  thesis diag 103.2(+3.2±9.7)  shock 98.9(-1.1±0.6)  shock+sig 104.5(+4.5±5.7)
+  unweighted, small half         BS mse 0.0931 | pool 106.7(+6.7±4.4)  own 103.0(+3.0±16.9)  BS 100  cBS rho0 95.8(-4.2±2.9)  cBS 95.8(-4.2±2.9)  thesis 88.6(-11.4±8.8)  thesis diag 88.6(-11.4±8.8)  shock 99.2(-0.8±0.6)  shock+sig 95.7(-4.3±2.9)
+  premium-weighted, small third  BS mse 0.0761 | pool 107.4(+7.4±6.6)  own 100.2(+0.2±23.2)  BS 100  cBS rho0 92.2(-7.8±4.0)  cBS 92.2(-7.8±4.0)  thesis 80.9(-19.1±12.6)  thesis diag 80.9(-19.1±12.6)  shock 98.7(-1.3±0.9)  shock+sig 92.2(-7.8±4.1)
+  premium-weighted, middle third BS mse 0.0602 | pool 142.2(+42.2±26.4)  own 99.6(-0.4±15.0)  BS 100  cBS rho0 117.1(+17.1±14.6)  cBS 117.1(+17.1±14.6)  thesis 127.2(+27.2±20.5)  thesis diag 127.2(+27.2±20.5)  shock 98.8(-1.2±1.4)  shock+sig 117.0(+17.0±14.6)
+  premium-weighted, large third  BS mse 0.0096 | pool 154.4(+54.4±37.1)  own 101.0(+1.0±4.5)  BS 100  cBS rho0 101.5(+1.5±4.2)  cBS 101.5(+1.5±4.2)  thesis 100.9(+0.9±6.8)  thesis diag 100.9(+0.9±6.8)  shock 100.1(+0.1±0.5)  shock+sig 101.7(+1.7±4.1)
+
+k = 6 (AY 1994): J = 94, target premium $1295M; BS z median 0.51
+  premium-weighted, all          BS mse 0.0113 | pool 138.3(+38.3±23.8)  own 107.4(+7.4±7.7)  BS 100  cBS rho0 104.1(+4.1±4.0)  cBS 104.1(+4.1±4.0)  thesis 106.9(+6.9±6.7)  thesis diag 106.9(+6.9±6.7)  shock 100.1(+0.1±0.4)  shock+sig 104.2(+4.2±4.0)
+  premium-weighted, small half   BS mse 0.0481 | pool 111.3(+11.3±7.4)  own 110.5(+10.5±16.6)  BS 100  cBS rho0 94.7(-5.3±3.3)  cBS 94.7(-5.3±3.3)  thesis 90.5(-9.5±8.2)  thesis diag 90.5(-9.5±8.2)  shock 99.5(-0.5±0.5)  shock+sig 94.6(-5.4±3.3)
+  unweighted, all                BS mse 0.0587 | pool 121.2(+21.2±7.8)  own 117.4(+17.4±16.5)  BS 100  cBS rho0 100.3(+0.3±3.5)  cBS 100.3(+0.3±3.5)  thesis 100.3(+0.3±6.9)  thesis diag 100.3(+0.3±6.9)  shock 99.5(-0.5±0.3)  shock+sig 100.2(+0.2±3.5)
+  unweighted, small half         BS mse 0.0926 | pool 107.4(+7.4±4.1)  own 120.8(+20.8±20.5)  BS 100  cBS rho0 95.0(-5.0±2.6)  cBS 95.0(-5.0±2.6)  thesis 91.5(-8.5±7.0)  thesis diag 91.5(-8.5±7.0)  shock 99.5(-0.5±0.4)  shock+sig 94.9(-5.1±2.6)
+  premium-weighted, small third  BS mse 0.0708 | pool 109.9(+9.9±6.0)  own 114.1(+14.1±23.2)  BS 100  cBS rho0 92.3(-7.7±4.4)  cBS 92.3(-7.7±4.4)  thesis 88.1(-11.9±11.7)  thesis diag 88.1(-11.9±11.7)  shock 99.2(-0.8±0.6)  shock+sig 92.3(-7.7±4.4)
+  premium-weighted, middle third BS mse 0.0375 | pool 118.0(+18.0±38.6)  own 128.4(+28.4±31.3)  BS 100  cBS rho0 117.4(+17.4±12.8)  cBS 117.4(+17.4±12.8)  thesis 129.5(+29.5±21.2)  thesis diag 129.5(+29.5±21.2)  shock 100.7(+0.7±1.7)  shock+sig 117.5(+17.5±12.8)
+  premium-weighted, large third  BS mse 0.0087 | pool 147.7(+47.7±31.3)  own 100.6(+0.6±3.3)  BS 100  cBS rho0 101.7(+1.7±3.6)  cBS 101.7(+1.7±3.6)  thesis 102.8(+2.8±5.9)  thesis diag 102.8(+2.8±5.9)  shock 100.0(+0.0±0.3)  shock+sig 101.8(+1.8±3.5)
+
+k = 7 (AY 1995): J = 93, target premium $1319M; BS z median 0.52
+  premium-weighted, all          BS mse 0.0127 | pool 163.7(+63.7±24.1)  own 93.8(-6.2±5.6)  BS 100  cBS rho0 105.0(+5.0±5.4)  cBS 105.0(+5.0±5.4)  thesis 107.8(+7.8±7.9)  thesis diag 107.8(+7.8±7.9)  shock 99.5(-0.5±0.3)  shock+sig 105.0(+5.0±5.4)
+  premium-weighted, small half   BS mse 0.1527 | pool 112.9(+12.9±6.9)  own 89.5(-10.5±7.0)  BS 100  cBS rho0 100.2(+0.2±2.8)  cBS 100.2(+0.2±2.8)  thesis 100.5(+0.5±5.0)  thesis diag 100.5(+0.5±5.0)  shock 99.4(-0.6±0.2)  shock+sig 100.2(+0.2±2.8)
+  unweighted, all                BS mse 0.1015 | pool 119.0(+19.0±6.4)  own 96.1(-3.9±7.7)  BS 100  cBS rho0 101.4(+1.4±2.7)  cBS 101.4(+1.4±2.7)  thesis 101.1(+1.1±5.0)  thesis diag 101.1(+1.1±5.0)  shock 99.6(-0.4±0.2)  shock+sig 101.4(+1.4±2.7)
+  unweighted, small half         BS mse 0.1732 | pool 108.5(+8.5±3.4)  own 95.5(-4.5±8.8)  BS 100  cBS rho0 98.4(-1.6±2.0)  cBS 98.4(-1.6±2.0)  thesis 96.1(-3.9±4.5)  thesis diag 96.1(-3.9±4.5)  shock 99.6(-0.4±0.2)  shock+sig 98.3(-1.7±2.0)
+  premium-weighted, small third  BS mse 0.1091 | pool 111.1(+11.1±4.3)  own 89.4(-10.6±10.1)  BS 100  cBS rho0 94.6(-5.4±2.6)  cBS 94.6(-5.4±2.6)  thesis 90.4(-9.6±6.5)  thesis diag 90.4(-9.6±6.5)  shock 99.3(-0.7±0.2)  shock+sig 94.6(-5.4±2.6)
+  premium-weighted, middle third BS mse 0.0713 | pool 126.4(+26.4±13.7)  own 94.3(-5.7±9.4)  BS 100  cBS rho0 103.0(+3.0±3.7)  cBS 103.0(+3.0±3.7)  thesis 106.4(+6.4±6.3)  thesis diag 106.4(+6.4±6.3)  shock 99.5(-0.5±0.4)  shock+sig 102.9(+2.9±3.7)
+  premium-weighted, large third  BS mse 0.0070 | pool 203.4(+103.4±43.9)  own 94.6(-5.4±7.5)  BS 100  cBS rho0 109.0(+9.0±10.2)  cBS 109.0(+9.0±10.2)  thesis 113.1(+13.1±14.6)  thesis diag 113.1(+13.1±14.6)  shock 99.6(-0.4±0.5)  shock+sig 109.0(+9.0±10.2)
+
+k = 8 (AY 1996): J = 98, target premium $1335M; BS z median 0.54
+  premium-weighted, all          BS mse 0.0156 | pool 120.2(+20.2±22.1)  own 104.7(+4.7±5.0)  BS 100  cBS rho0 97.8(-2.2±4.1)  cBS 97.8(-2.2±4.1)  thesis 98.0(-2.0±5.3)  thesis diag 98.0(-2.0±5.3)  shock 100.0(+0.0±0.1)  shock+sig 97.8(-2.2±4.0)
+  premium-weighted, small half   BS mse 0.0593 | pool 109.7(+9.7±5.0)  own 109.6(+9.6±13.3)  BS 100  cBS rho0 95.7(-4.3±3.2)  cBS 95.7(-4.3±3.2)  thesis 95.6(-4.4±7.5)  thesis diag 95.6(-4.4±7.5)  shock 99.8(-0.2±0.2)  shock+sig 95.7(-4.3±3.2)
+  unweighted, all                BS mse 0.0681 | pool 110.1(+10.1±8.7)  own 101.3(+1.3±9.8)  BS 100  cBS rho0 97.9(-2.1±3.6)  cBS 97.9(-2.1±3.6)  thesis 95.2(-4.8±6.9)  thesis diag 95.2(-4.8±6.9)  shock 99.9(-0.1±0.1)  shock+sig 97.9(-2.1±3.6)
+  unweighted, small half         BS mse 0.1044 | pool 104.8(+4.8±2.9)  own 100.2(+0.2±12.1)  BS 100  cBS rho0 95.6(-4.4±2.7)  cBS 95.6(-4.4±2.7)  thesis 91.0(-9.0±7.4)  thesis diag 91.0(-9.0±7.4)  shock 99.8(-0.2±0.1)  shock+sig 95.6(-4.4±2.7)
+  premium-weighted, small third  BS mse 0.1086 | pool 106.1(+6.1±3.2)  own 106.3(+6.3±15.5)  BS 100  cBS rho0 96.3(-3.7±3.6)  cBS 96.3(-3.7±3.6)  thesis 96.1(-3.9±9.0)  thesis diag 96.1(-3.9±9.0)  shock 99.8(-0.2±0.2)  shock+sig 96.3(-3.7±3.6)
+  premium-weighted, middle third BS mse 0.0287 | pool 209.4(+109.4±74.5)  own 83.7(-16.3±26.8)  BS 100  cBS rho0 119.0(+19.0±25.5)  cBS 119.0(+19.0±25.5)  thesis 127.7(+27.7±35.9)  thesis diag 127.7(+27.7±35.9)  shock 98.9(-1.1±0.9)  shock+sig 119.0(+19.0±25.5)
+  premium-weighted, large third  BS mse 0.0135 | pool 110.8(+10.8±26.2)  own 107.1(+7.1±5.1)  BS 100  cBS rho0 95.3(-4.7±4.1)  cBS 95.3(-4.7±4.1)  thesis 94.6(-5.4±4.9)  thesis diag 94.6(-5.4±4.9)  shock 100.2(+0.2±0.1)  shock+sig 95.3(-4.7±4.1)
+
+k = 9 (AY 1997): J = 103, target premium $1342M; BS z median 0.52
+  premium-weighted, all          BS mse 0.0131 | pool 141.7(+41.7±24.6)  own 105.7(+5.7±6.8)  BS 100  cBS rho0 91.4(-8.6±5.2)  cBS 91.4(-8.6±5.2)  thesis 89.1(-10.9±6.5)  thesis diag 89.1(-10.9±6.5)  shock 100.0(-0.0±0.0)  shock+sig 91.4(-8.6±5.2)
+  premium-weighted, small half   BS mse 0.0870 | pool 116.9(+16.9±4.2)  own 74.2(-25.8±10.7)  BS 100  cBS rho0 91.6(-8.4±3.2)  cBS 91.6(-8.4±3.2)  thesis 82.1(-17.9±7.9)  thesis diag 82.1(-17.9±7.9)  shock 100.1(+0.1±0.0)  shock+sig 91.6(-8.4±3.2)
+  unweighted, all                BS mse 0.0690 | pool 109.3(+9.3±5.0)  own 86.6(-13.4±10.3)  BS 100  cBS rho0 90.0(-10.0±3.0)  cBS 90.0(-10.0±3.0)  thesis 81.2(-18.8±7.2)  thesis diag 81.2(-18.8±7.2)  shock 100.0(+0.0±0.0)  shock+sig 90.0(-10.0±3.0)
+  unweighted, small half         BS mse 0.1154 | pool 113.2(+13.2±3.2)  own 74.8(-25.2±11.2)  BS 100  cBS rho0 91.9(-8.1±2.8)  cBS 91.9(-8.1±2.8)  thesis 81.9(-18.1±8.2)  thesis diag 81.9(-18.1±8.2)  shock 100.1(+0.1±0.0)  shock+sig 91.9(-8.1±2.8)
+  premium-weighted, small third  BS mse 0.1197 | pool 119.2(+19.2±4.8)  own 58.2(-41.8±14.7)  BS 100  cBS rho0 86.3(-13.7±3.5)  cBS 86.3(-13.7±3.5)  thesis 69.2(-30.8±10.2)  thesis diag 69.2(-30.8±10.2)  shock 100.1(+0.1±0.0)  shock+sig 86.3(-13.7±3.5)
+  premium-weighted, middle third BS mse 0.0424 | pool 110.0(+10.0±32.6)  own 132.9(+32.9±25.4)  BS 100  cBS rho0 80.5(-19.5±12.3)  cBS 80.5(-19.5±12.3)  thesis 77.0(-23.0±15.4)  thesis diag 77.0(-23.0±15.4)  shock 100.0(-0.0±0.1)  shock+sig 80.5(-19.5±12.3)
+  premium-weighted, large third  BS mse 0.0096 | pool 154.9(+54.9±35.3)  own 107.7(+7.7±6.0)  BS 100  cBS rho0 95.4(-4.6±5.3)  cBS 95.4(-4.6±5.3)  thesis 96.4(-3.6±6.1)  thesis diag 96.4(-3.6±6.1)  shock 100.0(-0.0±0.0)  shock+sig 95.4(-4.6±5.3)
+
+stacked over k = 5..9 (company-folds treated as independent; the same company appears in several folds, so the SE is optimistic):
+  premium-weighted, all          pool 141.3(+41.3±10.7)  own 102.5(+2.5±2.6)  cBS rho0 100.2(+0.2±2.0)  cBS 100.2(+0.2±2.0)  thesis 101.1(+1.1±2.8)  thesis diag 101.1(+1.1±2.8)  shock 99.9(-0.1±0.1)  shock+sig 100.3(+0.3±2.0)
+  premium-weighted, small half   pool 112.4(+12.4±3.5)  own 94.7(-5.3±4.9)  cBS rho0 97.2(-2.8±1.4)  cBS 97.2(-2.8±1.4)  thesis 94.8(-5.2±3.1)  thesis diag 94.8(-5.2±3.1)  shock 99.7(-0.3±0.2)  shock+sig 97.2(-2.8±1.4)
+  unweighted, all                pool 117.0(+17.0±3.5)  own 98.8(-1.2±4.9)  cBS rho0 98.8(-1.2±1.7)  cBS 98.8(-1.2±1.7)  thesis 96.2(-3.8±3.2)  thesis diag 96.2(-3.8±3.2)  shock 99.6(-0.4±0.1)  shock+sig 98.8(-1.2±1.7)
+  unweighted, small half         pool 108.4(+8.4±1.6)  own 97.1(-2.9±5.9)  cBS rho0 95.5(-4.5±1.1)  cBS 95.5(-4.5±1.1)  thesis 90.2(-9.8±3.1)  thesis diag 90.2(-9.8±3.1)  shock 99.7(-0.3±0.1)  shock+sig 95.5(-4.5±1.2)
+  premium-weighted, small third  pool 111.5(+11.5±2.3)  own 89.8(-10.2±7.7)  cBS rho0 92.1(-7.9±1.7)  cBS 92.1(-7.9±1.7)  thesis 84.4(-15.6±4.6)  thesis diag 84.4(-15.6±4.6)  shock 99.5(-0.5±0.2)  shock+sig 92.1(-7.9±1.7)
+  premium-weighted, middle third pool 135.0(+35.0±14.3)  own 106.7(+6.7±8.9)  cBS rho0 106.2(+6.2±5.6)  cBS 106.2(+6.2±5.6)  thesis 111.9(+11.9±8.0)  thesis diag 111.9(+11.9±8.0)  shock 99.5(-0.5±0.5)  shock+sig 106.2(+6.2±5.5)
+  premium-weighted, large third  pool 147.9(+47.9±14.8)  own 103.1(+3.1±2.3)  cBS rho0 99.6(-0.4±2.3)  cBS 99.6(-0.4±2.3)  thesis 100.3(+0.3±3.1)  thesis diag 100.3(+0.3±3.1)  shock 100.0(+0.0±0.1)  shock+sig 99.7(-0.3±2.3)
+
+contrast, stacked: Δ vs corrBS (not BS), in % of corrBS MSE ± SE:
+  premium-weighted, small half     cBS rho0 -0.0±0.0  thesis -2.5±1.8  thesis diag -2.5±1.8  shock+sig -0.0±0.0
+  premium-weighted, small third    cBS rho0 -0.0±0.0  thesis -8.4±3.4  thesis diag -8.4±3.4  shock+sig -0.0±0.0
+  premium-weighted, middle third   cBS rho0 +0.0±0.0  thesis +5.4±2.5  thesis diag +5.4±2.5  shock+sig -0.0±0.0
+  premium-weighted, large third    cBS rho0 -0.0±0.0  thesis +0.7±1.0  thesis diag +0.7±1.0  shock+sig +0.1±0.1

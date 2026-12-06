@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S126, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S127, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -110,6 +110,7 @@ continue the numbering here; the full text and its trust label are below.
 | S70 | `runs/crossed-small.js` | Small crossed tables: REML on the cell means is never much worse than the default and often far better |
 | S71 | `runs/crossed-fit.js` | REML holds on larger crossed tables (up to 6×4): the app's crossed default |
 | S72 | `runs/recommended-fit.js` | Balanced, no fit wins: the BLUP gains with equal σⱼ and high ρ, loses with a wide σⱼ spread; g/p adds nothing |
+| S127 | `runs/cas-schedulep.js wkcomp|comauto` (`cas-schedulep-data.py`) | Practice, S126 repeated on CAS Schedule P workers' compensation (80 companies) and commercial auto (103): the year effect repeats in workers' comp and is far stronger (shock c = 10.8e-3 ± 2.4e-3, ρ̂ by pair volume 0.06 → 0.89, year-effect test p < 1e-4 in the middle and large thirds; it is a trend, 0.80 → 0.55) and is absent in commercial auto (c = 0, ρ̂ ≈ 0); held out, the shock form still does not beat BS, corrBS gains 3-5% in every third in workers' comp (small half −2.7 ± 0.8, ρ = 0 the same) and −2.8 ± 1.4 in the small half of commercial auto, so the gain is per-company noise variances, not ρ, in all three lines |
 | S126 | `runs/cas-schedulep.js` (`cas-schedulep-data.py`) | Practice, CAS Schedule P other liability (131 companies × AY 1988-96, lag-10 loss ratio, volume = net premium, z 0.07–1.00): between-company correlation is small and shows only among the biggest (pair-volume ρ̂ 0 below $3M, 0.05 at 3–30M, 0.25 ± 0.24 above; year-effect test p 0.013 only in the top premium third), shock-shaped not eq. (16)-shaped but not significant (c = 3.0e-3 ± 3.4e-3); held out the shock form ties BS (+0.0 ± 0.8), corrBS gains 7% on the small half (−6.8 ± 1.8) with ρ = 0 the same, the fitted thesis table is independent (θ̂ = 0) |
 | S125 | `runs/eumtpl-span.js` (`pg15-data.py`) | Practice, pg15training (100,021 policies, 2 years, 471 SubGroup2 cohorts of ~90 policies, N = PPD+BI claims, Z claim-free), each year held out in turn: product and α-blend beat BS on the totals by 14–16% (level-matched −15.3 ± 4.1 / −15.5 ± 3.8; both directions agree, −10.7 / −18.8) while the Z column adds nothing (span − blend2 +0.7 ± 1.3 pts; in-sample ceiling +0.2 ± 0.4; Z coefficient −0.28 or +0.60 in sample); the gain is the frequency×severity split (severity credibility 0, frequency 0.76 against 0.26 on the totals). Z thread closed |
 | S124 | `runs/eumtpl-span.js` | Practice, euMTPL (2.37M policy-years, 108 provinces / 862 province×gender×fuel cohorts, 3 years, counts N, claim-free Z, loss L), held out by year: the span pricer's Z column adds nothing out of sample (province, all claim types: span +4.1 ± 4.1% against the totals while the α-blend of product and totals gives −6.4 ± 1.7%); fine cohorts: blend2 −8.3 ± 1.4, span −7.7 ± 1.5; the Z coefficient flips sign across folds; the gain over BS on the totals comes from shrinking the heavy severity (z_Y 0.07–0.61 against frequency z 0.93–0.98), not from Z; with the Poisson-like claim type cd nothing separates (−1.0 ± 0.4 at best). Zeros 92.3% against Poisson 87.5% (overlapping claim types), cd 96.73% against 96.62% |
@@ -2218,3 +2219,43 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     fits worse. Prior use: Meyers-Shi data on dependence is between *lines* (Avanzi-Taylor-Wong 2016 call such correlation partly illusory,
     literature §10au); across-company credibility on it is new here.
   *General:* none: one line of business, one holdout ranking. Candidate target in PLAN.md Pending.
+- S127. *[numerical]* **Does S126 repeat? CAS Schedule P, workers' compensation and commercial auto** (owner 2026-12-06).
+    Same script and cell rules as S126 (`runs/cas-schedulep.js wkcomp|comauto`, data `data/cas-wkcomp.csv`, `data/cas-comauto.csv` from
+    `cas-schedulep-data.py <html> <csv> <lob>`; outputs `runs/cas-schedulep-wkcomp.out.txt`, `-comauto.out.txt`; the S126 output reproduces
+    byte for byte). Workers' comp: 132 companies, 80 used, 655 cells, premium over 9 years median $55M (10-90% 3-628); commercial auto:
+    158, 103 used, 859 cells, median $15M (2-217). **z first.** Workers' comp, BS (σ̂² 0.67, τ̂² 0.0075): z 0.01 / 0.04 / 0.11 / 0.38 /
+    0.69 / 0.88 / 0.97 (min/10/25/50/75/90/max), median 0.07 / 0.37 / 0.79 by premium third; corrBS (ρ̂ 0.30) median 0.58 (0.17 / 0.54 /
+    0.83); shock form median 0.80 (0.35 / 0.80 / 0.96). Commercial auto, BS (σ̂² 0.127, τ̂² 0.0095): z 0.05 / 0.14 / 0.25 / 0.52 / 0.78 /
+    0.94 / 1.00, median 0.18 / 0.52 / 0.89; corrBS (ρ̂ -0.003) median 0.63 (0.29 / 0.63 / 0.88); the shock fit is c = 0, so its z is BS's.
+    As in S126 the pooled σ² is inflated by a few companies (σ̃ⱼ² median 0.33 against 0.67 in workers' comp, 0.08 against 0.127 in
+    commercial auto), which is why corrBS lifts z on the small companies. **Shape.** Workers' comp: shock c = 10.8e-3 ± 2.4e-3 (weighted R² 10.8%),
+    eq. (16) h = 48.7e-3 ± 16.0e-3 (3.7%); with both, c = 10.5e-3 ± 2.7e-3 and h = 4.9e-3 ± 11.0e-3: the shock form wins, eq. (16) adds
+    nothing. ρ̂ by pair volume (bins <1 ... ≥100 $M) 0.06 / 0.13 / 0.39 / 0.54 / 0.62 / 0.89 (SE 0.03 / 0.05 / 0.07 / 0.09 / 0.12 / 0.27): rising
+    steeply, the shock's shape and not eq. (16)'s. Year effect (premium-weighted mean residual): sd 0.112 / 0.096 / 0.111 over years in
+    the small / middle / large third, test p 0.46 / < 1e-4 / < 1e-4; the large third alone: c = 10.3e-3 ± 3.0e-3, implied ρ 0.46 at
+    its median $38M. The year index runs 0.805 0.806 0.833 0.784 0.720 0.586 0.566 0.547 0.577 (AY 1988-96): a trend, not independent
+    shocks (c_t is small in AY 1992 where the index crosses its mean, and the engine's ρ̂ 0.30 falls to -0.002 once the index is divided
+    out, S85/S86 again). Commercial auto: c = -0.02e-3 ± 0.30e-3, h = -0.28e-3 ± 1.26e-3, ρ̂ by volume 0.01 / 0.01 / -0.03 / -0.04 /
+    0.19 ± 0.17 / -0.5 ± 2.3, year-effect sd 0.053 / 0.051 / 0.021 and p 0.90 / 0.18 / 0.099, engine ρ̂ -0.003: no between-company
+    correlation at any size. **Held out** (fit 1988..k-1, predict AY k, k = 5..9; premium-weighted MSE, BS = 100, Δ ± SE stacked over k).
+    Workers' comp, small third: corrBS -5.0 ± 3.3, corrBS ρ = 0 -4.6 ± 2.8, thesis σσρ -13.0 ± 8.7, shock -3.9 ± 13.0; small half: corrBS
+    -2.7 ± 0.8, ρ = 0 -2.7 ± 0.7, thesis -5.3 ± 1.9, shock -2.1 ± 2.8; middle third: corrBS -3.4 ± 0.9, thesis -6.6 ± 1.5, shock -1.8 ± 1.8;
+    large third: corrBS -4.8 ± 1.2, ρ = 0 -6.0 ± 1.4, thesis -10.8 ± 2.0, shock +1.7 ± 0.6; all: corrBS -4.5 ± 0.9, ρ = 0 -5.4 ± 1.1,
+    thesis -10.1 ± 1.6, shock +0.8 ± 0.7. Commercial auto, small third: corrBS -7.9 ± 1.7 (ρ = 0 the same), thesis -15.6 ± 4.6, shock
+    -0.5 ± 0.2; small half: corrBS -2.8 ± 1.4, thesis -5.2 ± 3.1; middle third: corrBS +6.2 ± 5.6, thesis +11.9 ± 8.0; large third:
+    corrBS -0.4 ± 2.3, thesis +0.3 ± 3.1; all: +0.2 ± 2.0. Pooled estimates lose everywhere (+7 to +48). SEs treat the five folds as
+    independent and are optimistic; AY 1997 alone is noisy (one own-mean outlier in the small third). **Reading.** (1) *The year effect among
+    larger companies repeats in workers' comp, stronger than in other liability, and is absent in commercial auto*: it is a
+    line-of-business feature, flat in covariance (shock-shaped), not a general law. (2) *It still does not pay out of sample.* The shock
+    form (independent years) ties BS or loses on the large third (+1.7 ± 0.6), because the common effect of the target year is a trend and
+    not predictable from independent shocks; corrBS with ρ̂ = 0.30 gains no more than with ρ = 0. (3) *The small-company gain repeats*
+    (sign in all three lines, 3-8% by third) and is per-company noise variances σ̃ⱼ², as in S86 and S126; it is the part usable on
+    real data now. (4) The thesis σσρ table gains most in workers' comp (θ̂ ≈ 0.18 on a slightly larger set, so some off-diagonal survives:
+    here it is not independence, unlike S126) and is the worst in the commercial-auto middle third (+11.9 ± 8.0): not a stable ranking
+    over three lines. **Caveats.** Same as S126 (lag-10 values of late AYs not known in real time, one pooled shock, years independent, "large"
+    is relative to the data), plus: a time-trend or autocorrelated year effect (AR(1) on c_t) is not tried, so "shock does not help
+    held out" is about the independent-years form only; two further lines are three lines, not a population of data sets; the other
+    two Schedule P lines (private passenger auto, product liability) are not run.
+  *General:* none: three lines of business, one holdout ranking each. A target worth stating in general: a common year effect that is a
+  *trend* (autocorrelated) cannot be learned by a shock form with independent years; what a credibility estimator can use of it is the
+  trend, not ρ. Not added to PLAN.md Pending.

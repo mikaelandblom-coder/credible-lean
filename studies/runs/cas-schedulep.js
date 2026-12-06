@@ -6,13 +6,15 @@
 // Questions: (1) the z distribution; (2) is the between-company correlation real, and does it shrink with volume
 // (thesis eq. (16): cov = ρσ²/√(wᵢwⱼ), flat correlation) or stay flat in covariance (Finding 23: shock c, correlation rising
 // with volume)? (3) held-out year: independent BS, corrBS (ρ̂, ρ = 0), the thesis σσρ table, and the shock form.
-// Run: node studies/runs/cas-schedulep.js
+// Run: node studies/runs/cas-schedulep.js [othliab|wkcomp|comauto]   (S127: the other two lines, same layout)
 'use strict';
 const fs = require('fs'), path = require('path');
 const E = require('../../app/engine.js');
 const sum = (a) => a.reduce((s, x) => s + x, 0);
+const LOB = process.argv[2] || 'othliab';
+const LOBNAME = { othliab: 'other liability', wkcomp: "workers' compensation", comauto: 'commercial auto' }[LOB];
 const FLOOR = 0.1, MINY = 4, B = 300, T0 = 1988;
-const rows = fs.readFileSync(path.join(__dirname, '../data/cas-othliab.csv'), 'utf8').split('\n')
+const rows = fs.readFileSync(path.join(__dirname, '../data/cas-' + LOB + '.csv'), 'utf8').split('\n')
   .filter((l) => l && !l.startsWith('#') && !l.startsWith('GR')).map((l) => l.split(',').map(Number));
 const cos = [...new Set(rows.map((r) => r[0]))], TT = 10;
 const XF = cos.map(() => Array(TT).fill(0)), WF = cos.map(() => Array(TT).fill(0));
@@ -149,7 +151,7 @@ const names = Object.keys(FITS);
 const F9 = fold(9), d9 = F9.d, J9 = d9.X.length, wt9 = d9.w.map(sum);
 {
   const bs = E.fitBS(d9), vc = E.fitVC(d9), sh = shockFit(d9, false), shp = shockFit(d9, true);
-  console.log(`CAS Schedule P, other liability, lag-10 incurred loss ratio; ${cos.length} companies, ${J9} used (>= ${MINY} valid years among 1988-96 and a valid 1997 cell; cell valid if premium >= $${FLOOR}M and loss >= 0)`);
+  console.log(`CAS Schedule P, ${LOBNAME}, lag-10 incurred loss ratio; ${cos.length} companies, ${J9} used (>= ${MINY} valid years among 1988-96 and a valid 1997 cell; cell valid if premium >= $${FLOOR}M and loss >= 0)`);
   const cells = sum(d9.w.map((r) => r.filter((x) => x > 0).length));
   console.log(`cells ${cells}; years per company 4..9: ${[4, 5, 6, 7, 8, 9].map((k) => d9.w.filter((r) => r.filter((x) => x > 0).length === k).length).join(' ')}`);
   console.log(`premium 1988-96 per company ($M) min/10/25/50/75/90/max: ${qs(wt9, 1)}`);
