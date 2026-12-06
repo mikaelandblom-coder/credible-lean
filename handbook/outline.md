@@ -27,13 +27,9 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- (2026-12-06) Change of units: `d*(AᵀKA, AᵀX, Aᵀℓ, x₀) = A⁻¹d*` (`Core.blup_congr`); loadings at
-  several lags: rescale cell `p` by `1/aₚ`, predict, map back `d*ₚ = d'ₚ/aₚ` (`Factor.blupL_eq_rescale`).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
-- Factor model with loadings per cell (2026-12-06, `Factor.obsCovL`): `cov = LᵢₜLⱼₛΓₜₛ + …`, `ℓ_{(i,t)} = Lᵢₜ(Γβ)ₜ + τ²δ_{ij₀}Σbₛ`, `β = L_{j₀·}b`, `v = βᵀΓβ + …` (`ellL_apply_of_future`, `varL_eq`); one entry next to the factor model's `ℓ`, `v`, watch-out: lag loadings `Lₐ/L₁₀` need AYs at least 10 years old (`notes/card-data.md` Step 3).
-- The scale is automatic (2026-12-06, `Factor.blupL_eq_smul_add`, `Core.blup_smul_add`): past at loading `a`, target at `b'`, no overlap ⇒ `d*(ℓ, x₀) = (b'/a)·d*(ℓᶠₐ, 0) + d*(ℓˡᵉᵛ, x₀)`, any design; one line next to the entry above, watch-out: the BLUP rescales by `L_target/L_lag` only if `L` is right (S130: a fitted scale gains ≤ 4 points).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 

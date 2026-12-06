@@ -2330,9 +2330,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     from outside. (2) The BS baseline is the same optimistic one for all rows. (3) One line, one trend (1988-97), one out-of-trend year; SE optimistic
     (companies recur across folds). (4) The gain is still a trend carry-forward (S128), now of the first-year signal, i.e. an assumption that the year
     effect persists and that early incurred under-reports its size by a stable factor.
-  *General:* in the AR(1) / trend reading of S128 the usable real-time statistic is the most recent *immature* year effect scaled by an amplitude
+  *General:* partly: in the AR(1) / trend reading of S128 the usable real-time statistic is the most recent *immature* year effect scaled by an amplitude
   factor (here about 2.3 at lag 1), not the mature one; the Goldberger forecast Cov(x, e_k) = c φ^(k-s) then needs the covariance of the lag-a
-  cell with the lag-10 shock (a loading λ_a on e_s, λ_1 ≈ 1/2.3), a development-dependent factor model. Parked as a direction; not added to PLAN.md Pending.
+  cell with the lag-10 shock (a loading λ_a on e_s, λ_1 ≈ 1/2.3), a development-dependent factor model. The cell model with loadings per cell is proved (Findings 74, 75); the gain itself is one triangle. Not added to PLAN.md Pending.
 - S130. *[numerical]* **S129's amplitude scale without lag-10 values** (owner 2026-12-06). Section 3 of `runs/cas-realtime.js` (sections 1-2 and their
     output unchanged). **Design.** b_m = through-origin slope of the lag-m portfolio residual on the lag-1 residual over AYs s = 1..k-m (lag m of AY s
     is seen when s ≤ k-m; company means over AYs ≤ k-m in both columns): the amplitude of the year effect at lag m relative to lag 1, estimated only from
@@ -2348,7 +2348,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     biased low and grow as the trend years enter the fit. (3) So the real-time recipe that survives is the simple one: BS plus the raw lag-1 portfolio
     residual (-20 ± 3, with the smallest SE, large third -24 ± 4), with the amplitude correction left as an upside needing outside development factors.
     **Caveats.** As S129 (one line, one trend, one out-of-trend year, BS keeps mature history, SE optimistic); b_m is fitted on 1-8 points.
-  *General:* nothing new: it supports S129's reading that the real-time gain is a trend carry-forward whose amplitude needs mature development information.
+  *General:* none: nothing new: it supports S129's reading that the real-time gain is a trend carry-forward whose amplitude needs mature development information.
     Not added to PLAN.md Pending.
 
 - S131. *[numerical]* **Chain ladder, Bornhuetter-Ferguson and Benktander with a fitted prior** (owner 2026-12-06; `notes/card-data.md`, "Bornhuetter-Ferguson and the

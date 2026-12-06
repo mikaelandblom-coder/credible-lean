@@ -584,6 +584,16 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \lean{Credibility.Core.predMse_aggregate_eq_blup_add}
 \lean{Credibility.Core.predMse_blup_nested}
 
+\begin{result}[Change of units, and linearity in the target]\label{res:blupUnits}
+  Rescaling the data, $x' = A^{\mathsf T}x$ with $A$ invertible (a diagonal $A$ rescales each cell), gives
+  $K' = A^{\mathsf T}KA$, $X' = A^{\mathsf T}X$, $\ell' = A^{\mathsf T}\ell$, the same $x_0$, and best weights
+  $d^{*\prime} = A^{-1}d^*$: the same predictor $d^{*\prime\mathsf T}x' = d^{*\mathsf T}x$. The weights are also
+  linear in the target: $d^*(r\ell_1 + \ell_2,\ rx_1 + x_2) = r\,d^*(\ell_1, x_1) + d^*(\ell_2, x_2)$.
+  \lean{Credibility.Core.blup_congr}
+  \lean{Credibility.Core.blup_smul_add}
+\end{result}
+\use Express cells in the unit where the model is simplest (loading 1), predict, map the weights back.
+
 \begin{result}[GLS mean plus predicted residuals]\label{res:blup_residual}
   For one common mean ($X = 1$, target $\mu_j$, $\ell = L_{j\cdot}$),
   \[
@@ -1714,6 +1724,41 @@ the shock model, AR(1) is $\gamma\phi^{|t-s|}$, a break at known dates is a bloc
   Best weights can be negative even with positive autocorrelation (Finding 25).
 \end{caveat}
 \lean{Credibility.Factor.blup_neg_of_ar1}
+
+\begin{result}[Loadings per cell]\label{res:factorL}
+  Let the loading depend on the cell, $L_{jt}$ (a development lag, a month): $\cov(X_{it}, X_{js}) =
+  L_{it}L_{js}\Gamma_{ts} + \delta_{ts}(C_{ij} + \delta_{ij}s_i^2/w_{it}) + \tau^2\delta_{ij}$. $K \succ 0$ and
+  Result~\ref{res:blup} holds as before. For a target $\sum_t b_tX_{j_0t}$ in months not yet observed,
+  with $\beta_t = L_{j_0t}b_t$,
+  \[
+    \ell_{(i,t)} = L_{it}(\Gamma\beta)_t + \tau^2\delta_{ij_0}\textstyle\sum_s b_s, \qquad
+    v = \beta^{\mathsf T}\Gamma\beta + \sum_t b_t^2\bigl(C_{j_0j_0} + s_{j_0}^2/w_{j_0t}\bigr) + \tau^2\bigl(\sum_t b_t\bigr)^2.
+  \]
+  \lean{Credibility.Factor.KL_posDef}
+  \lean{Credibility.Factor.blupL_optimal}
+  \lean{Credibility.Factor.ellL_apply_of_future}
+  \lean{Credibility.Factor.varL_eq}
+\end{result}
+\begin{caveat}
+  Lag loadings $L_a/L_{10}$ need accident years at least 10 years old to be estimated; a loading is a model assumption, not a free fit (study S130: a fitted scale gains at most 4 points).
+\end{caveat}
+
+\begin{result}[The scale is automatic]\label{res:factorScale}
+  Past cells all at loading $a$, the target at $b'$, no observed cell in the target's months: for any design,
+  \[
+    d^*(\ell, x_0) = \tfrac{b'}{a}\,d^*(\ell^{\text{factor}}_a, 0) + d^*(\ell^{\text{level}}, x_0),
+  \]
+  so the predictor rescales the factor part by $b'/a$ itself. With past cells at several loadings there is no such
+  split; rescale each cell by its own loading (Result~\ref{res:blupUnits}): $d^* = E\,d'$, $E = \operatorname{diag}(1/L_p)$,
+  with the same error.
+  \lean{Credibility.Factor.blupL_eq_smul_add}
+  \lean{Credibility.Factor.blupL_eq_rescale}
+  \lean{Credibility.Factor.predMseL_rescale}
+\end{result}
+\begin{caveat}
+  With several development lags, don't scale a single-lag factor forecast by $L_{\text{target}}/L_{\text{past}}$ (Finding 74). The predictor rescales by $L_{\text{target}}/L_{\text{lag}}$ only if $L$ is right.
+\end{caveat}
+\lean{Credibility.Factor.blupL_ne_smul_add}
 
 \begin{result}[Estimating the factor]\label{res:factor_est}
   \begin{itemize}

@@ -131,7 +131,6 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- Factor model with loadings per cell (2026-12-06, `Factor.KL_posDef`, `blupL_optimal`): a sentence in the factor-model section that loadings may depend on the cell (development lag), so the predictor rescales an immature residual by `L_target/L_lag` itself (S129-S130); concordance entry.
 - Finding 74 (2026-12-06, `Factor.blupL_ne_smul_add`, `predMseL_rescale`): the `L_target/L_lag` rescaling holds for one past lag only; with several, rescale each cell by its own loading (same predictor, same error).
 - Finding 75 (2026-12-06, `Factor.predMseL_naive_sub_le`): the cost of ignoring lag loadings is the covariance misfit on the naive weights, not `max|aₚ − 1|` alone (counterexample: 5% loading error, loss 25×Var Y when the naive weights extrapolate across lags); one sentence after Finding 74's, concordance entry.
 - (Cleared 2026-12-06: Finding 71, in §8.5 "The pure premium" and the concordance entry "Beyond the thesis: split pricing against the totals": the product's MSE needs only the severity's second moments given the counts; product vs BS on totals as two formulas, sweep never lost, ranking needs the law of `N`.)
