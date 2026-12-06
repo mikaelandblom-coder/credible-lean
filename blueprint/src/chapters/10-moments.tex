@@ -908,6 +908,21 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Each term of $d^*$ is linear in $(\ell, x_0)$.
 \end{proof}
 
+\begin{lemma}[The weights follow a change of units]\label{lem:Blup_congr}
+  \lean{Credibility.Core.blup_congr}
+  \leanok
+  \uses{def:Blup}
+  For any $K$, $X$ and invertible $A$: the data $x' = A^Tx$ have covariance $A^TKA$, design
+  $A^TX$ and $\mathrm{Cov}(x', Y) = A^T\ell$, and
+  $d^*(A^TKA, A^TX, A^T\ell, x_0) = A^{-1}d^*(K, X, \ell, x_0)$: the same predictor
+  $d'^Tx' = d^{*T}x$. No condition on $X$, which is rescaled with the data.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $(A^TKA)^{-1} = A^{-1}K^{-1}A^{-T}$, so $X^TK^{-1}X$ and $X^TK^{-1}\ell$ are unchanged and
+  $K'^{-1}(\ell' + X'u) = A^{-1}K^{-1}(\ell + Xu)$.
+\end{proof}
+
 \begin{corollary}[The first-order condition characterises $d^*$]\label{cor:Blup_eq_of_normal}
   \lean{Credibility.Core.eq_blup_of_normal}
   \leanok

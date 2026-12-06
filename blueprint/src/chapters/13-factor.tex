@@ -314,6 +314,24 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
   Lemma~\ref{lem:Blup_linear} with $r = b'/a$, $x_1 = 0$.
 \end{proof}
 
+\begin{corollary}[Loadings at several lags: rescale each cell]\label{cor:Factor_cellRescale}
+  \lean{Credibility.Factor.factorPartL_rescale, Credibility.Factor.ellFactorL_rescale,
+        Credibility.Factor.blupL_eq_rescale}
+  \leanok
+  \uses{lem:Factor_cellTarget, def:Blup}
+  Let observed cell $p$ load with $a_p = L_{j_pt_p} \ne 0$ and $E = \mathrm{diag}(1/a_p)$.
+  The rescaled data $x'_p = x_p/a_p$ have unit loadings in the factor part,
+  $E\,\mathrm{diag}(a)\Gamma_{\mathrm{cells}}\mathrm{diag}(a)\,E = \Gamma_{\mathrm{cells}}$,
+  and the factor part of $E\ell$ is $(\Gamma\beta)_{t_p}$, $\beta = (L_{j_0t}b_t)_t$. For any
+  design $X$, $d^*(K, X, \ell, x_0) = E\,d^*(EKE, EX, E\ell, x_0)$, i.e.\ $d^*_p = d'_p/a_p$.
+  No condition on $X$: it is rescaled with the data.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_congr}
+  Lemma~\ref{lem:Blup_congr} with $A = E$ ($E^T = E$, $E^{-1} = \mathrm{diag}(a)$).
+\end{proof}
+
 \begin{remark}[S129--S130: the scale is automatic]\label{rem:factor_cellScale}
   \uses{cor:Factor_cellScale}
   With the past at lag $a$ and the target at lag $b$, the predictor rescales the immature

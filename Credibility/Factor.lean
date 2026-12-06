@@ -30,7 +30,10 @@ injective map `c : n → J × T` (cohorts enter and leave: `n = {(j, t) | t ∈ 
   `K ≻ 0` (`KL_posDef`), `ℓ`, `v` with the target's own loadings (`ellL_apply_of_future`,
   `varL_eq`) and the predictor (`blupL_optimal`, `predMseL_blup`). With the past at one loading
   `a` and the target at `b'`, the predictor is `b'/a` times the factor-part predictor plus the
-  level-part predictor (`blupL_eq_smul_add`): it rescales the residual itself. Loadings per cohort are
+  level-part predictor (`blupL_eq_smul_add`): it rescales the residual itself. With the past at
+  several loadings `aₚ ≠ 0`, the predictor is that of the data rescaled to `xₚ/aₚ` (unit loadings
+  in the factor part), mapped back (`blupL_eq_rescale`, `factorPartL_rescale`,
+  `ellFactorL_rescale`). Loadings per cohort are
   `L j t = λⱼ`; the results above for them are corollaries.
 * **The predictor** is Step 1's best linear unbiased predictor for this `K`, `ℓ`, `v`
   (`blup_optimal`, `predMse_blup`), with the season design of Step 2 (`blup_season_optimal`).
@@ -804,6 +807,51 @@ theorem blupL_eq_smul_add (L : J → T → ℝ) {q : Type*} [Fintype q] [Decidab
         + Core.blup (M.KL c L) X (M.ellLevel c j₀ b) x₀ := by
   rw [← Core.blup_smul_add, smul_zero, zero_add, M.ellL_eq_factor_add_level c L j₀ hb,
     M.ellFactorL_eq_smul c L j₀ b ha hb']
+
+omit [DecidableEq J] [DecidableEq T] [Fintype T] [Fintype J] in
+/-- **Rescaling each cell by its loading gives unit loadings**: with `E = diag(1/λₚ)`, all
+`λₚ ≠ 0`, `E diag(λ)Γ_cells diag(λ) E = Γ_cells`. -/
+theorem factorPartL_rescale {lam : n → ℝ} (hlam : ∀ p, lam p ≠ 0) :
+    diagonal (fun p => (lam p)⁻¹) * M.factorPartL c lam * diagonal (fun p => (lam p)⁻¹)
+      = M.factorPartL c 1 := by
+  ext p q
+  simp only [diagonal_mul, mul_diagonal, factorPartL, of_apply, Pi.one_apply]
+  field_simp [hlam p, hlam q]
+
+omit [DecidableEq J] [DecidableEq T] [Fintype J] in
+/-- **…and the factor part of `ℓ` becomes `(Γβ)ₜ`**, `β = (L_{j₀t}bₜ)ₜ`: after rescaling, the
+target's loadings enter only through `β`. -/
+theorem ellFactorL_rescale (L : J → T → ℝ) (j₀ : J) (b : T → ℝ)
+    (ha : ∀ p, L (c p).1 (c p).2 ≠ 0) :
+    diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ M.ellFactorL c L j₀ b
+      = fun p => (M.Γ *ᵥ fun t => L j₀ t * b t) (c p).2 := by
+  ext p
+  simp only [mulVec_diagonal, ellFactorL]
+  field_simp [ha p]
+
+omit [Fintype J] in
+/-- **Loadings at several lags: rescale each cell by its loading** (S129-S130). If observed
+cell `p` loads with `aₚ = L_{jₚtₚ} ≠ 0`, the predictor with loadings `L` is the predictor of the
+rescaled data `x'ₚ = xₚ/aₚ` mapped back, `d*ₚ = d'ₚ/aₚ`: with `E = diag(1/aₚ)`, `d'` is the best
+predictor for `K' = EKE` (unit loadings in its factor part, `factorPartL_rescale`), design
+`EX` and `ℓ' = Eℓ` (`ellFactorL_rescale`), the same `x₀`. Any design `X`, no condition on it:
+it is rescaled with the data (`Core.blup_congr`). -/
+theorem blupL_eq_rescale (L : J → T → ℝ) {q : Type*} [Fintype q] [DecidableEq q]
+    (X : Matrix n q ℝ) (j₀ : J) (b : T → ℝ) (x₀ : q → ℝ) (ha : ∀ p, L (c p).1 (c p).2 ≠ 0) :
+    Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀
+      = diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ
+          Core.blup (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * M.KL c L
+              * diagonal (fun p => (L (c p).1 (c p).2)⁻¹))
+            (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * X)
+            (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ M.ellL c L j₀ b) x₀ := by
+  set E : Matrix n n ℝ := diagonal fun p => (L (c p).1 (c p).2)⁻¹
+  have hE : IsUnit E.det := by
+    rw [det_diagonal]
+    exact isUnit_iff_ne_zero.2 (prod_ne_zero_iff.2 fun p _ => inv_ne_zero (ha p))
+  have hEt : Eᵀ = E := diagonal_transpose _
+  have h := Core.blup_congr (M.KL c L) X (M.ellL c L j₀ b) x₀ hE
+  rw [hEt] at h
+  rw [h, mulVec_mulVec, mul_nonsing_inv _ hE, one_mulVec]
 
 /-- **The best linear unbiased predictor** of cohort `j₀`'s next 12 months under the common
 factor model, for any design `X` of fixed effects (`Core.blup_optimal`). -/

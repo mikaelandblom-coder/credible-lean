@@ -127,6 +127,33 @@ theorem blup_smul_add (K : Matrix n n ℝ) (X : Matrix n q ℝ) (r : ℝ) (ℓ�
   simp only [blup, mulVec_add, mulVec_smul, mulVec_sub, smul_sub, smul_add]
   abel
 
+/-- **The weights follow a change of units of the data**: for any invertible `A`, the data
+`x' = Aᵀx` have `Cov(x') = AᵀKA`, design `AᵀX` and `Cov(x', Y) = Aᵀℓ`, and their best weights
+are `A⁻¹d*`, so `d'ᵀx' = d*ᵀx`: the same predictor. No condition on `K` or `X` (the design is
+rescaled with the data); `A` diagonal rescales each cell. -/
+theorem blup_congr (K : Matrix n n ℝ) (X : Matrix n q ℝ) (ℓ : n → ℝ) (x₀ : q → ℝ)
+    {A : Matrix n n ℝ} (hA : IsUnit A.det) :
+    blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀ = A⁻¹ *ᵥ blup K X ℓ x₀ := by
+  have hAt : IsUnit Aᵀ.det := by rwa [det_transpose]
+  have hinv : (Aᵀ * K * A)⁻¹ = A⁻¹ * K⁻¹ * Aᵀ⁻¹ := by
+    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.mul_assoc]
+  have hc : Aᵀ⁻¹ * Aᵀ = 1 := nonsing_inv_mul _ hAt
+  have hc' : A * A⁻¹ = 1 := mul_nonsing_inv _ hA
+  have h1 : (Aᵀ * K * A)⁻¹ *ᵥ (Aᵀ *ᵥ ℓ) = A⁻¹ *ᵥ (K⁻¹ *ᵥ ℓ) := by
+    rw [hinv, mulVec_mulVec, Matrix.mul_assoc, Matrix.mul_assoc, hc, Matrix.mul_one,
+      ← mulVec_mulVec]
+  have h2 : (Aᵀ * X)ᵀ * (Aᵀ * K * A)⁻¹ * (Aᵀ * X) = Xᵀ * K⁻¹ * X := by
+    rw [hinv, transpose_mul, transpose_transpose]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc Aᵀ⁻¹ Aᵀ X, hc, Matrix.one_mul, ← Matrix.mul_assoc A A⁻¹, hc',
+      Matrix.one_mul]
+  have h3 : (Aᵀ * X)ᵀ *ᵥ (A⁻¹ *ᵥ (K⁻¹ *ᵥ ℓ)) = Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ) := by
+    rw [transpose_mul, transpose_transpose, mulVec_mulVec, Matrix.mul_assoc, hc',
+      Matrix.mul_one]
+  have h4 : ∀ u : q → ℝ, (Aᵀ * X) *ᵥ u = Aᵀ *ᵥ (X *ᵥ u) := fun u => (mulVec_mulVec _ _ _).symm
+  rw [blup, h1, h2, h3, blup, hinv, h4, ← mulVec_add, mulVec_mulVec, Matrix.mul_assoc,
+    Matrix.mul_assoc, hc, Matrix.mul_one, ← mulVec_mulVec]
+
 /-- Unbiased weights that satisfy the first-order condition (`Ke - ℓ` in the column space of
 `X`) are the best predictor's weights. -/
 theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
