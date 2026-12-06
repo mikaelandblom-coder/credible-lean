@@ -109,3 +109,38 @@ for (const lab of LAB) {
 console.log('\nby AY, premium-weighted all companies, Δ vs BS in %:');
 console.log('predictor'.padEnd(22) + [5, 6, 7, 8, 9].map((k) => String(T0 + k).padStart(8)).join(''));
 for (const nm of N) console.log(nm.padEnd(22) + [5, 6, 7, 8, 9].map((k) => ((per[k][nm] >= 0 ? '+' : '') + per[k][nm].toFixed(1)).padStart(8)).join(''));
+
+// ================================================================ 3. S130: a leak-free scale
+// b_m = through-origin slope of the lag-m portfolio residual on the lag-1 residual over AYs s = 1..k-m (both known at the end of AY k-1:
+// lag m of AY s is seen when s ≤ k-m), company means over AYs ≤ k-m in both columns. It is the amplitude of the year effect at lag m relative to lag 1,
+// no lag-10 value needed. Used as the scale of η₁ (raw η₁ × b_m), as if the lag-m amplitude were the lag-10 one (a lower bound for it).
+// 'latest' = the most mature lag with ≥ 3 points, m = k-3.  'oracle b' = S129's, fitted on lag-10 residuals of AYs up to k-1 (not available).
+const N3 = ['η1 raw', 'η1 ×b2', 'η1 ×b3', 'η1 ×b latest (m=k-3)', 'η1 ×oracle b'];
+const R3 = {}, per3 = {}, bs3 = {};
+console.log('\n--- 3. S130: leak-free scale. b_m = slope of lag-m residual on lag-1 residual over AYs 1..k-m; Δ vs BS in % of BS MSE (BS, η as in section 2)');
+for (const k of [5, 6, 7, 8, 9]) {
+  const { ids, d } = fold(k), y = ids.map((j) => XF[j][k]), w = ids.map((j) => WF[j][k]), wt = d.w.map(sum);
+  const bs = E.fitBS(d).rates;
+  const slope = (m) => { // lag-m residual on lag-1 residual
+    const xs = [], ys = [];
+    for (let s = 1; s <= k - m; s++) { const x1 = resid(1, ids, s, k - m), xm = resid(m, ids, s, k - m); if (x1 !== null && xm !== null) { xs.push(x1); ys.push(xm); } }
+    return xs.length >= 2 ? sum(xs.map((x, i) => x * ys[i])) / sum(xs.map((x) => x * x)) : 1;
+  };
+  const rho = resid(1, ids, k - 1, k - 1), s2 = slope(2), s3 = slope(3), sl = slope(k - 3);
+  const xs = [], ys = [];
+  for (let s = 1; s <= k - 1; s++) { const xa = resid(1, ids, s, k - 1), x10 = resid(10, ids, s, k - 1); if (xa !== null && x10 !== null) { xs.push(xa); ys.push(x10); } }
+  const ob = sum(xs.map((x, i) => x * ys[i])) / sum(xs.map((x) => x * x));
+  const eta = { 'η1 raw': rho, 'η1 ×b2': rho * s2, 'η1 ×b3': rho * s3, 'η1 ×b latest (m=k-3)': rho * sl, 'η1 ×oracle b': rho * ob };
+  console.log(`k = ${k} (AY ${T0 + k}): ρ₁ ${rho.toFixed(3)}; b₂ ${s2.toFixed(2)} b₃ ${s3.toFixed(2)} b(k-3 = ${k - 3}) ${sl.toFixed(2)} oracle b ${ob.toFixed(2)}`);
+  const ind = bs.map((_, i) => i), med = q(wt, 0.5), ord = ind.slice().sort((x, z) => wt[x] - wt[z]), n3 = Math.floor(ord.length / 3);
+  const sets = [['premium-weighted, all', ind, w], ['premium-weighted, small half', ind.filter((i) => wt[i] < med), w], ['premium-weighted, large third', ord.slice(2 * n3), w]];
+  for (const [lab, set, ww] of sets) {
+    const wsub = set.map((i) => ww[i]), eB = set.map((i) => (bs[i] - y[i]) ** 2);
+    R3[lab] = R3[lab] || { BS: { a: [], w: [] } }; R3[lab].BS.a.push(...eB); R3[lab].BS.w.push(...wsub);
+    for (const nm of N3) { const e = set.map((i) => (bs[i] + eta[nm] - y[i]) ** 2); R3[lab][nm] = R3[lab][nm] || { a: [], w: [] }; R3[lab][nm].a.push(...e); R3[lab][nm].w.push(...wsub);
+      if (lab === 'premium-weighted, all') { per3[nm] = per3[nm] || {}; per3[nm][k] = deltaSE(e, eB, wsub)[0]; } }
+  }
+}
+console.log('\nstacked: Δ vs BS in % of BS MSE ± SE');
+for (const lab of Object.keys(R3)) console.log(`  ${lab.padEnd(32)} ` + N3.map((nm) => { const [dl, se] = deltaSE(R3[lab][nm].a, R3[lab].BS.a, R3[lab].BS.w); return `${nm} ${dl >= 0 ? '+' : ''}${dl.toFixed(1)}±${se.toFixed(1)}`; }).join('  '));
+console.log('by AY, all companies:'); for (const nm of N3) console.log(nm.padEnd(24) + [5, 6, 7, 8, 9].map((k) => ((per3[nm][k] >= 0 ? '+' : '') + per3[nm][k].toFixed(1)).padStart(8)).join(''));
