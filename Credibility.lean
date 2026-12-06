@@ -37,6 +37,7 @@ import Credibility.BenktanderCells
 import Credibility.BenktanderEstimation
 import Credibility.BenktanderMoments
 import Credibility.BenktanderPooled
+import Credibility.BenktanderMinque
 import Credibility.TwoCohorts
 import Credibility.Merging
 import Credibility.PreTestNormal

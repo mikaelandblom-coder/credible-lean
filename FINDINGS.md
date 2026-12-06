@@ -107,6 +107,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
 | 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
 | 78 | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
+| 79 | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1731,4 +1732,26 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    an assumption (a year with its own `C` or `s²` biases the plug-in); a flat pattern loses `τ²` (Finding 27:
    then the design is a row indicator). **For practice:** a usable BF/CL weight from one triangle needs about four
    pooled moments, and the newest year's weight is then borrowed from its covariance with the year before.
-   Not done: MINQUE / REML forms on the triangle (variance of `Ẑ`), loadings estimated rather than given.
+   Not done: REML iteration and the variance of `Ẑ` (MINQUE: Finding 79), loadings estimated rather than given.
+
+79. **Pooled MINQUE on a paid triangle: nonsingular for every prior, but on other conditions than Finding 78
+   (proved; Lean `Factor.minque_pool_obs_det_ne_zero`, `Factor.minque_pool_triangle_det_ne_zero`,
+   `Factor.minque_pool_triangle_unbiased`, file `BenktanderMinque.lean`).** 2026-12-06. Same pooled model and design
+   as Finding 78, restricted to the cells `j + t ≤ N` (`obsTable`, `obsDesign`), any prior `W ≻ 0` there.
+   **Mechanism:** MINQUE's forms `RVₖR` are invariant on both sides, so they see the table only through pairs of
+   contrasts (`Model.dotProduct_mulVec_eq_zero_of_minqueR`); a contrast has `Σₜ pₜaⱼₜ = 0` in every year, so with
+   `p₀ ≠ 0` the newest year's single cell `(N,0)` is in none. Finding 78's `γ` route (newest cell against year
+   `N−1`'s contrast) is closed. **Result:** with `u = (p₁, −p₀)` on lags 0, 1, MINQUE is nonsingular (so unbiased
+   for `γ, c, s², τ²` for every level `μⱼ`) if `p₀ ≠ 0`, `p₁ ≠ p₀`, `λ₀λ_{N−1} ≠ 0`, `uᵀΓ₀u ≠ 0` (AR(1) with
+   `|φ| < 1`: always, as `p ≠ 0`) and `p₁²/w₀₀ + p₀²/w₀₁ ≠ p₁²/w_{N−1,0} + p₀²/w_{N−1,1}` (constant volume per
+   year: `w₀ ≠ w_{N−1}`). **Why:** `u₀ᵀSu_{N−1}` crosses years, so only the factor: `γ`; `u₀ᵀSu₀ − u_{N−1}ᵀSu_{N−1}`
+   is `s²` times the difference of `u`'s noise; the year-0 contrast `p × 1 = (p₁−p₂, p₂−p₀, p₀−p₁)` on lags 0–2 is
+   orthogonal to `1`, so it sees `c` alone; then `u₀ᵀSu₀ = τ²(p₁−p₀)²`. **Counterexample to Finding 78's conditions
+   for MINQUE:** `N = 2`, `λ = (0, 1, 1)`, AR(1) `φ = 0.5`, `p = (1, 0.6, 0.3)`, year-0 volumes all `2`, year 1
+   `(5, 3)`: Finding 78's conditions hold, but year 0 (`λ₀ = 0`, constant volume) sees only `c + s²/2` and `τ²`,
+   year 1 has one contrast, year 2 none, so at most 3 independent equations for 4 parameters: singular for every
+   prior (numerically: smallest singular value of `H` 6·10⁻¹⁹ against 2·10⁻⁴ with `λ₀ = 1`). Not in Lean (an edge
+   case: a zero loading). **For practice:** with positive loadings (exposure), a non-flat pattern and volumes
+   that differ between two years, MINQUE on the triangle is unbiased for the four pooled moments, and the newest
+   year then enters `Ẑ` only through the fitted table. Not done: REML iteration, the variance of `Ẑ` under normal
+   noise, comparison of MINQUE against the rank-one forms of Finding 78 by simulation.

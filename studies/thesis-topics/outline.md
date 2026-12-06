@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- Finding 79 (2026-12-06): pooled MINQUE on the triangle is nonsingular (`BenktanderMinque.lean`); open for the reserving topic: REML iteration, variance of `Ẑ`, MINQUE vs Finding 78's rank-one forms by simulation.
 - Finding 78 (2026-12-06): a pooled plug-in BF/CL weight on a triangle (`BenktanderPooled.lean`); the reserving topic of Finding 76 now has an estimator; efficiency (MINQUE/REML on the triangle) is open.
 - Finding 76 (2026-12-06): BF/CL weight from the cell model's fitted covariances (multi-cell `K`, joint estimator of `λ_a, τ², σ²`) as a reserving topic; compare Hürlimann 2009, Gisler & Wüthrich 2008.
 - Finding 71 (2026-12-04): is `φ̂ψ̂` never worse than BS on totals? A ranking for a class of count laws (mixed Poisson) is a candidate topic.

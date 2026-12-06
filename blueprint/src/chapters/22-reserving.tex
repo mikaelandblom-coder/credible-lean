@@ -372,3 +372,47 @@ estimate.
   block $I \otimes 11^\top$ is $DND^\top$ and $\tau^2$ is lost to every invariant form
   (Finding~27); $p_1 \ne p_0$ is where the forms here use the pattern's shape.
 \end{remark}
+
+\begin{theorem}[Pooled MINQUE is nonsingular on a paid triangle]\label{thm:bf_pool_minque}
+  \lean{Credibility.Factor.obsTable, Credibility.Factor.obsDesign,
+        Credibility.Factor.obsPoolBasis, Credibility.Factor.sum_smul_obsPoolBasis_apply,
+        Credibility.Factor.obsPoolBasis_transpose, Credibility.Factor.obsCell,
+        Credibility.Factor.obsCell_fst,
+        Credibility.Factor.two_dotProduct_mulVec, Credibility.Factor.three_dotProduct_mulVec,
+        Credibility.Factor.obsDesign_transpose_mulVec_single,
+        Credibility.Factor.minque_pool_obs_det_ne_zero,
+        Credibility.Factor.obsDesign_levelPattern_det_isUnit, Credibility.Factor.triObs,
+        Credibility.Factor.minque_pool_triangle_det_ne_zero,
+        Credibility.Factor.minque_pool_triangle_unbiased}
+  \leanok
+  \uses{thm:bf_pool_nonsingular, thm:minque_nonsingular, lem:minque_contrasts,
+        thm:henderson_unbiased}
+  Restrict the pooled table and the design $\mu_jp_t$ to the triangle $j + t \le N$, $N \ge 2$,
+  and take any prior $W \succ 0$ on it. With $u = (p_1, -p_0)$ on lags $0, 1$, MINQUE is
+  nonsingular, so unbiased for $(\gamma, c, s^2, \tau^2)$ whatever the levels, if $p_0 \ne 0$,
+  $p_1 \ne p_0$, $\lambda_0\lambda_{N-1} \ne 0$, $u^\top\Gamma_0u \ne 0$ (AR(1) with
+  $|\varphi| < 1$: always) and
+  $p_1^2/w_{00} + p_0^2/w_{01} \ne p_1^2/w_{N-1,0} + p_0^2/w_{N-1,1}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:minque_nonsingular, lem:minque_contrasts, thm:henderson_unbiased}
+  If $RSR = 0$, $a^\top Sb = 0$ for all contrasts $a, b$. Let $u_j$ be $u$ in year $j$.
+  $u_0^\top Su_{N-1}$ crosses years, so sees only $\gamma\lambda_0\lambda_{N-1}u^\top\Gamma_0u$:
+  $\gamma = 0$. $u_0^\top Su_0 - u_{N-1}^\top Su_{N-1}$ is $s^2$ times the difference of the
+  noise of $u$: $s^2 = 0$. The year-0 contrast $p \times \mathbf 1$ on lags $0, 1, 2$ is
+  orthogonal to $\mathbf 1$, so sees $c\,\|p \times \mathbf 1\|^2$: $c = 0$. Then
+  $u_0^\top Su_0 = \tau^2(p_1 - p_0)^2$: $\tau^2 = 0$. $p_0 \ne 0$ makes the restricted design
+  of full rank.
+\end{proof}
+
+\begin{remark}[Finding 79: MINQUE never reads the newest cell]
+  MINQUE's forms $RV_kR$ are invariant on both sides, so they see the table only through
+  pairs of contrasts, and with $p_0 \ne 0$ the newest year's single cell is in none. So
+  $\gamma$ comes from two older years ($\lambda_0\lambda_{N-1} \ne 0$ in place of
+  $\lambda_{N-1}\lambda_N \ne 0$), and the volume condition is on the contrast's noise.
+  Finding~78's conditions alone are not enough: $N = 2$, $\lambda = (0, 1, 1)$ and constant
+  year-0 volumes leave year 0 seeing only $c + s^2/w_0$ and $\tau^2$ and year 1 one equation
+  for $\gamma$, $c$, $s^2$: rank $3 < 4$ for every prior. With positive loadings and volumes
+  that differ between years the conditions hold.
+\end{remark}
