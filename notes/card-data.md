@@ -194,6 +194,18 @@ To prove:
   (`obsCovL`), `factorPartL = diag(λ) Γc diag(λ) ⪰ 0` by the same `BᵀΓB` argument, `KL_posDef`, `ellL`/`varL` with the target cell's own loading, `blupL_optimal`. Identifying
   `λₐ/λ₁₀` needs lag-a and lag-10 cells of the same AY, i.e. AYs at least 10 years old: not possible in the ten-AY CAS file (S130's
   leak-free slopes are the shortfall); `studies/runs/cas-realtime.js` has the pair data.
+- **Estimating the development pattern in the same fit** (2026-12-06, owner question: a monthly triangle, accident month `s` × development
+  month `a`, calendar month `s+a`). The loadings above *are* a development pattern, so one fit can estimate it. Cell model
+  `x_{j,s,a} = m_a + λ_a e_s + [κ_{s+a}] + u_j + ε`: `m_a` the **level pattern** (the chain-ladder factors in additive/ratio form: a fixed
+  effect per lag, GLS), `λ_a` the **amplitude pattern** (one-factor loadings, read off the cross-lag covariance inside an accident month;
+  pair `(a,b)` is seen together for `s ≤ T − max(a,b)`), `u_j` the company level (`τ²`), `κ` an optional calendar-diagonal shock (a second
+  factor; not built). Classical chain ladder is the special case `λ_a ∝ m_a` (multiplicative `X = d_a(μ + θ_s)`); S129 says it can fail
+  (level ratio lag 10 / lag a 0.92-0.98 but amplitude 1/2.3 at lag 1), so keep two patterns and test the proportionality.
+  Fit: alternate GLS for `m` given `K` and a moment/variogram fit of `(λ, τ², σ², φ)` from the residuals (REML-like; no hand-set values);
+  credibility enters by shrinking a risk's own pattern towards the pooled one. Monthly cells give many more rows for the early lags; the late
+  amplitudes still need old accident months (same limit as S130). **Gaps:** Lean has only the BLUP given `K` (`Factor.blupL_optimal`), no joint
+  estimator or its bias; chain ladder is a ratio (nonlinear in `f`), the BLUP is linear: compare on a triangle; no monthly data in the repo.
+  Related: Mack 1993, Gisler & Wüthrich 2008, Happ, Maier & Merz 2014 (`studies/literature.md`).
 
 Cell-level data `xⱼₜ` are rates `Nⱼₜ/wⱼₜ` (or `Sⱼₜ/wⱼₜ`).
 
