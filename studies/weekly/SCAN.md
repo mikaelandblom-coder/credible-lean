@@ -32,7 +32,10 @@ Sources, all open access only (no publisher or library PDFs):
      machine-learning, biology and social-science hits unless the method is a shrinkage or
      mixed-model one).
 2. **alphaXiv** `discover_papers` (arXiv: stat.ME, stat.AP, q-fin.RM, math.ST) and
-   **SciSpace** `search` (year filter is coarse: check every date yourself).
+   **SciSpace** `search` (year filter is coarse: check every date yourself). The scheduled task
+   stores no connectors, so these tools are usually absent: then use the OpenAlex topic query
+   (keep hits whose `primary_location.landing_page_url` contains arxiv.org), and the Semantic Scholar API (`api.semanticscholar.org/graph/v1/paper/search`,
+   `publicationDateOrYear=<start>:`), and say "no connectors" under "Blocked or thin".
 3. Papers cited by, or citing, a paper already in `studies/literature.md` are worth one look.
 
 Topic terms (the repo's own subjects): credibility, Bühlmann–Straub, hierarchical / regression /
