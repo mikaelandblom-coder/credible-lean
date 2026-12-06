@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- (2026-12-06) BF/CL/Benktander (Finding 76, `Benktander.bestZ_eq`, `bestZ_noise`, `bestZ_mack`, `bestZ_biased`): best CL weight `Z* = p Cov(V,R)/((1−p) Var R)`; noise form; Mack's `p(τ²−s²)/(pτ²+(1−p)s²)`; Benktander is `Z = p`; prior bias `δ`: `(rZ* + p²δ²)/(r + p²δ²)`. New section "Reserving"; appendix Findings line for 76.
 - (2026-12-06) Change of units: `d*(AᵀKA, AᵀX, Aᵀℓ, x₀) = A⁻¹d*` (`Core.blup_congr`); loadings at
   several lags: rescale cell `p` by `1/aₚ`, predict, map back `d*ₚ = d'ₚ/aₚ` (`Factor.blupL_eq_rescale`).
 - (2026-12-06) Finding 74: same error after rescaling, `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')`

@@ -1,0 +1,127 @@
+\chapter{Extension: Bornhuetter--Ferguson, chain ladder and Benktander}\label{ch:reserving}
+% Not in the thesis: owner question after S131 (notes/card-data.md, "Bornhuetter-Ferguson and the
+% unearned part"). Lean: Credibility/Benktander.lean. Finding 76.
+
+Not in the thesis. One accident row: reported $R$, still to come $V$, ultimate $U = R + V$,
+developed share $p\in(0,1)$ with $\mathbb E R = p\mu$ and $\mathbb E U = \mu$, and only the
+second moments $r = \operatorname{Var}R$, $c = \operatorname{Cov}(R,V)$,
+$v = \operatorname{Var}V$. Chain ladder predicts $R/p$, Bornhuetter--Ferguson
+$R + (1-p)\mu$; both have mean $\mu$, so their mix is the blend of
+Chapter~\ref{ch:blend}, with chain ladder as the cohort estimate and BF as the portfolio
+estimate.
+
+\begin{definition}[The BF/CL blend]\label{def:bf_moments}
+  \lean{Credibility.Benktander.moments}
+  \leanok
+  \uses{def:errVar}
+  The moments of $Z\,R/p + (1-Z)(R + (1-p)\mu)$ against $U$:
+  $\operatorname{Var}(R/p) = r/p^2$, $\operatorname{Var}(\mathrm{BF}) = r$,
+  $\operatorname{Var}U = r + 2c + v$, $\operatorname{Cov}(\mathrm{CL},\mathrm{BF}) = r/p$,
+  $\operatorname{Cov}(\mathrm{CL},U) = (r+c)/p$, $\operatorname{Cov}(\mathrm{BF},U) = r + c$.
+\end{definition}
+
+\begin{lemma}[Every unbiased affine predictor is a blend]\label{lem:bf_blend_eq}
+  \lean{Credibility.Benktander.blend_eq, Credibility.Benktander.affine_eq_blend,
+        Credibility.Benktander.benktander_eq}
+  \leanok
+  \uses{def:errVar}
+  $Z\,R/p + (1-Z)(R + (1-p)\mu) = \mu + \bigl(1 + Z(1-p)/p\bigr)(R - p\mu)$, and the slope
+  $\beta$ is reached at $Z = p(\beta-1)/(1-p)$. Benktander's estimate
+  $R + (1-p)\,\mathrm{BF}$ is the blend at $Z = p$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Algebra.
+\end{proof}
+
+\begin{lemma}[Curvature]\label{lem:bf_gap}
+  \lean{Credibility.Benktander.gap_eq, Credibility.Benktander.gap_pos}
+  \leanok
+  \uses{def:bf_moments, def:bestZ}
+  $\operatorname{Var}(\mathrm{CL} - \mathrm{BF}) = r(1-p)^2/p^2$, positive for $r > 0$, $p\ne 0, 1$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand.
+\end{proof}
+
+\begin{theorem}[The best chain-ladder weight]\label{thm:bf_bestZ}
+  \lean{Credibility.Benktander.bestZ_eq, Credibility.Benktander.bestZ_optimal}
+  \leanok
+  \uses{def:bf_moments, def:bestZ}
+  \[
+    Z^* = \frac{p\,c}{(1-p)\,r}
+        = \frac{\operatorname{Cov}(V,R)/\operatorname{Var}R}{(1-p)/p},
+  \]
+  the slope of the unseen on the seen against the slope chain ladder implies. The blend at
+  $Z^*$ has the smallest error variance of all blends, so by Lemma~\ref{lem:bf_blend_eq} it is
+  the best affine predictor of $U$ with mean $\mu$ (the BLUP with known prior mean).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:bf_gap, thm:bestZ_optimal}
+  Eq.~(7) with Lemma~\ref{lem:bf_gap}; optimality is Theorem~\ref{thm:bestZ_optimal}.
+\end{proof}
+
+\begin{corollary}[BF and chain ladder as end points]\label{cor:bf_cl}
+  \lean{Credibility.Benktander.bestZ_bf, Credibility.Benktander.bestZ_eq_zero_iff,
+        Credibility.Benktander.bestZ_cl}
+  \leanok
+  \uses{def:bf_moments}
+  $Z^* = 0$ (BF) exactly when $\operatorname{Cov}(R,V) = 0$; $Z^* = 1$ (chain ladder) when
+  $R = pU$, i.e.\ $r = p^2\tau^2$, $c = p(1-p)\tau^2$: the shock multiplies the whole
+  ultimate.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_bestZ}
+  Theorem~\ref{thm:bf_bestZ}.
+\end{proof}
+
+\begin{corollary}[Reported = share times ultimate plus noise; Mack 2000]\label{cor:bf_noise}
+  \lean{Credibility.Benktander.bestZ_noise, Credibility.Benktander.bestZ_noise_le_one,
+        Credibility.Benktander.bestZ_noise_nonneg_iff, Credibility.Benktander.bestZ_mack}
+  \leanok
+  \uses{def:bf_moments}
+  With $R = pU + \varepsilon$, $\operatorname{Var}U = \tau^2$, $\operatorname{Var}\varepsilon =
+  \sigma^2$, $\operatorname{Cov}(U,\varepsilon) = 0$:
+  \[
+    Z^* = \frac{p\,\bigl(p(1-p)\tau^2 - \sigma^2\bigr)}{(1-p)(p^2\tau^2 + \sigma^2)} \le 1,
+  \]
+  nonnegative iff $\sigma^2 \le p(1-p)\tau^2$. With Mack's scaling $\sigma^2 = p(1-p)s^2$,
+  $Z^* = p(\tau^2 - s^2)/(p\tau^2 + (1-p)s^2)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_bestZ}
+  Theorem~\ref{thm:bf_bestZ} with $r = p^2\tau^2 + \sigma^2$, $c = p(1-p)\tau^2 - \sigma^2$.
+\end{proof}
+
+\begin{definition}[A biased prior]\label{def:bf_biased}
+  \lean{Credibility.Benktander.biased}
+  \leanok
+  \uses{def:bf_moments}
+  With prior $\mu + \delta$, BF carries the bias $(1-p)\delta$: the blend moments with
+  $\operatorname{Var}(\mathrm{BF})$ raised by $((1-p)\delta)^2$.
+\end{definition}
+
+\begin{theorem}[A prior bias pulls towards chain ladder]\label{thm:bf_biased}
+  \lean{Credibility.Benktander.errVar_biased, Credibility.Benktander.bestZ_biased}
+  \leanok
+  \uses{def:bf_biased}
+  The mean squared error is the error variance plus $((1-Z)(1-p)\delta)^2$, and the best
+  weight is $\bigl(r Z^* + p^2\delta^2\cdot 1\bigr)/(r + p^2\delta^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_bestZ}
+  Expand; the weight by Theorem~\ref{thm:bf_bestZ} and eq.~(7).
+\end{proof}
+
+\begin{remark}[Finding 76]\label{rem:bf}
+  On the CAS paid triangle (S131) the ex post best weights $0.13, 0.44, 0.76$ at
+  $p = 0.24, 0.54, 0.71$ rise with $p$, as $Z^*$ does; but $Z^*/p$ rises too, while Mack's
+  scaling with a constant $s^2/\tau^2$ makes it fall, and $Z^* \approx 1$ (once $1.08$) at lags
+  4--6 matches the bias of Theorem~\ref{thm:bf_biased} (the prior missed the 1993--95
+  downturn): a weight above one is impossible under uncorrelated noise without bias.
+\end{remark}

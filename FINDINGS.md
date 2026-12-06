@@ -104,6 +104,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
+| 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
@@ -1639,3 +1640,30 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    loadings within `±δ` costs `O(δ²)` times the factor variance on those weights; if the naive predictor uses
    large opposite-signed weights across lags, fit the loadings (or rescale, Finding 74) before trusting it.
 
+76. **Bornhuetter–Ferguson, chain ladder and Benktander are one credibility blend; the BLUP of the ultimate
+   weights CL by `Z* = p·Cov(V, R)/((1 − p)·Var R)` (proved; Lean `Benktander.bestZ_eq`, `bestZ_optimal`,
+   `bestZ_bf`, `bestZ_cl`, `bestZ_noise`, `bestZ_noise_le_one`, `bestZ_mack`, `bestZ_biased`, file `Benktander.lean`).**
+   2026-12-06; owner question after S131 (`notes/card-data.md`, "Bornhuetter-Ferguson and the unearned part").
+   **Setup (one accident row, moments only):** reported `R`, unseen `V`, ultimate `U = R + V`, `E R = pμ`, `E U = μ`,
+   `r = Var R`, `c = Cov(R, V)`. CL `R/p` and BF `R + (1 − p)μ` both have mean `μ`, so `Z·CL + (1 − Z)·BF` is the
+   thesis's eq. (7) blend (CL as cohort estimate, BF as portfolio estimate, `U` as target). Every affine predictor with
+   mean `μ` is such a blend (`Z = p(β − 1)/(1 − p)` for slope `β`), so the best `Z` is the BLUP with known prior mean.
+   **Result:** `Z* = (Cov(V,R)/Var R) / ((1 − p)/p)`: the regression slope of unseen on seen against the slope CL
+   implies. `c = 0` gives BF (`Z* = 0`, iff); `R = pU` gives CL (`Z* = 1`). With `R = pU + ε`, `Var U = τ²`,
+   `Var ε = σ²`, `Cov(U, ε) = 0`: `Z* = p(p(1 − p)τ² − σ²)/((1 − p)(p²τ² + σ²))`, always `≤ 1`, `≥ 0` iff
+   `σ² ≤ p(1 − p)τ²`. Mack (2000)'s scaling `σ² = p(1 − p)s²` gives `Z* = p(τ² − s²)/(pτ² + (1 − p)s²)`, his
+   `p/(p + t)`, `t = s²/(τ² − s²)`. Benktander (GB) is the blend at `Z = p`.
+   **Wrong prior:** with `μ̂ = μ + δ` the MSE gains `((1 − Z)(1 − p)δ)²` and the best weight becomes
+   `(r·Z* + p²δ²·1)/(r + p²δ²)`: a credibility mix of `Z*` and CL, so prior bias pulls towards chain ladder.
+   **Against S131** (paid, ex post `Z*_a` = 0.13, 0.44, 0.76 at `p_a` = 0.24, 0.54, 0.71; ≈ 1 at lags 4-6, 1.08 at
+   lag 5): the rise with `p` is what the formula gives. Under Mack's scaling with a constant `κ = s²/τ²` the formula
+   says `Z*/p = (1 − κ)/(κ + p(1 − κ))` *falls* with `p`; the data's `Z*/p` rises (0.54, 0.81, 1.07). Backed out, the
+   implied `κ` falls from 0.62 (lag 1) to 0.41 and 0.18. Two readings, not separated by one triangle: the noise of
+   the reported share shrinks faster than `p(1 − p)`, or (S131's own reading) the BS prior missed the 1993-95
+   downturn, and the bias term pulls the later lags to `Z ≈ 1`; a `Z* > 1` (lag 5) is impossible under uncorrelated
+   noise without bias, so at least there the bias reading is needed (or noise correlated with the ultimate).
+   **For practice:** the BF/CL weight is not a convention: it is a covariance ratio the cell model can estimate
+   (`λ_a`, `τ²`, `σ²` of the joint fit, not built); Benktander's `Z = p` is right only on the curve
+   `κ = (1 − p)/(2 − p)`; and a doubtful prior is a reason to move towards CL, by the amount above.
+   **Not yet:** the moment layer (that the six blend moments are the actual covariances of `R/p`, `R + (1 − p)μ`,
+   `U`) is not formalized; nor the multi-cell version (seen and unseen as sums of cells of `Factor`'s `K`).

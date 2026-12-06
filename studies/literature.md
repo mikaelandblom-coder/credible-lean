@@ -2363,3 +2363,21 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   **For us:** normal, ML, asymptotic; nothing for the moment-only core. Not used. One observation: in their real
   data the fitted intercept–slope correlation is −0.99, which they fix by collapsing to one effect: fitted
   correlation matrices land on the boundary, as in our damping and cone-projection work (`Damping`, `ConeProjection`).
+
+### 10ax. BF/CL credibility: Benktander, Neuhaus, Mack, Hürlimann (2026-12-06, for Finding 76; SciSpace, abstracts only)
+- Mack (2000), *Credible claims reserves: the Benktander method*, ASTIN Bulletin 30(2). Model `E(C/U | U) = p`,
+  `Var(C/U | U) = p(1 − p)β²(U)`; optimal reserve `Z·R_CL + (1 − Z)·R_BF`, `Z = p/(p + t)`, `t = Eα²(U)/(Var U − Eα²(U))`;
+  Benktander (`Z = p`) almost always beats CL and BF in MSE. Abstract seen; the formula from memory, re-derived in
+  Lean (`Benktander.bestZ_mack`, our `s² = Eα²`): agrees. **Used**: the noise scaling and the comparison.
+- Neuhaus (1992/1993), *Another pragmatic loss reserving method or Bornhuetter-Ferguson revisited*, Scand. Act. J. /
+  IME: an approximate credibility weight that needs no exact second moments. Not used (our `Z*` is exact given `K`).
+- Hürlimann (2009), *Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited*, ASTIN
+  Bulletin 39(1): a simple optimal weight between individual (CL) and collective (BF) loss-ratio reserves. Closest to
+  Finding 76; not read in full. Venter (1989, IME), three-way credibility (loss-based, exposure-based, BF); Robbin (1986).
+- Gisler (2006), *The estimation error in the chain-ladder reserving method: a Bayesian approach*, ASTIN Bulletin
+  36(2): estimation error of the CL factors (Mack vs BBMW), **not** the BF/CL weight; the owner's "Gisler 2006" is
+  probably this one or Gisler & Wüthrich (2008), *Credibility for the chain ladder reserving method* (§ above:
+  credibility for the factors across triangles, exact Bayes in the EDF). Wüthrich (2007, Bayesian EDF reserving):
+  credibility-weighted CL and BF reserves under conjugate priors (distribution layer).
+- Nothing found on the prior-bias pull `(rZ* + p²δ²)/(r + p²δ²)` stated as such; it is the usual bias-variance
+  argument (a biased collective is a noisier portfolio estimate). Open access not checked; nothing fetched.

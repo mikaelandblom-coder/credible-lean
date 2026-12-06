@@ -1,0 +1,201 @@
+import Credibility.Blend
+
+/-!
+# Bornhuetter–Ferguson, chain ladder and Benktander as one credibility blend
+
+One accident row: `R` is the amount reported so far (the seen part), `V` the amount still to
+come (the unseen part), `U = R + V` the ultimate. The development pattern says
+`E R = p μ` and `E U = μ`, with `p ∈ (0, 1)` the developed share and `μ` the prior ultimate
+(e.g. a Bühlmann–Straub estimate from mature years, `notes/card-data.md`).
+Two classical predictors of `U`:
+
+* chain ladder (CL): `R / p`;
+* Bornhuetter–Ferguson (BF): `R + (1 - p) μ`.
+
+Both have mean `μ`, so the blend `Z · CL + (1 - Z) · BF` is the thesis's two-estimator
+blend (§2.1.1, eq. (7), `BlendMoments`) with CL as the "cohort" estimate, BF as the
+"portfolio" estimate and `U` as the target. Its six second moments follow from
+`r = Var R`, `c = Cov(R, V)`, `v = Var V` alone (`moments`); as everywhere in the core they
+are given numbers, nothing distributional is assumed.
+
+Every affine predictor `μ + β (R - p μ)` with mean `μ` is such a blend
+(`blend_eq`, `Z = p (β - 1) / (1 - p)`), so the BLUP of `U` given `R` (prior mean known)
+is the blend at the best factor, which is (`bestZ_eq`)
+
+  `Z* = p c / ((1 - p) r) = Cov(V, R) / Var R ÷ ((1 - p) / p)`,
+
+the regression slope of the unseen on the seen, measured against the slope `(1 - p) / p`
+that chain ladder implies. Special cases:
+
+* `c = 0` (unseen uncorrelated with seen): `Z* = 0`, BF (`bestZ_bf`);
+* `R = p U` (the shock multiplies the whole ultimate): `Z* = 1`, CL (`bestZ_cl`);
+* `R = p U + ε` with `Var U = τ²`, `Var ε = σ²`, `Cov(U, ε) = 0`:
+  `Z* = p (p (1 - p) τ² - σ²) / ((1 - p) (p² τ² + σ²))` (`bestZ_noise`), always `≤ 1`
+  (`bestZ_noise_le_one`), and `≥ 0` iff `σ² ≤ p (1 - p) τ²`;
+* Mack (2000)'s scaling `σ² = p (1 - p) s²`: `Z* = p (τ² - s²) / (p τ² + (1 - p) s²)`
+  (`bestZ_mack`), i.e. Mack's `p / (p + t)` with `t = s² / (τ² - s²)`.
+  Benktander's method is the blend at `Z = p` (`benktander_eq`).
+
+A wrong prior (`μ̂ = μ + δ`) adds `((1 - Z)(1 - p) δ)²` to the error, as if BF had the extra
+variance `((1 - p) δ)²` (`biased`, `errVar_biased`), and the best factor becomes the
+credibility mix `(r Z* + p² δ² · 1) / (r + p² δ²)` of `Z*` and CL (`bestZ_biased`):
+a prior bias pulls the weight towards chain ladder. Finding 76.
+-/
+
+namespace Credibility
+namespace Benktander
+
+/-- The second moments of the blend `Z · (R / p) + (1 - Z) · (R + (1 - p) μ)` as a predictor
+of `U = R + V`, from `r = Var R`, `c = Cov(R, V)`, `v = Var V`: CL is the cohort estimate,
+BF the portfolio estimate, `U` the target. -/
+noncomputable def moments (p r c v : ℝ) : BlendMoments where
+  varCohort := r / p ^ 2
+  varPortfolio := r
+  varTarget := r + 2 * c + v
+  covEst := r / p
+  covCohortTarget := (r + c) / p
+  covPortfolioTarget := r + c
+
+/-- Every blend of CL and BF is the affine predictor `μ + β (R - p μ)` with slope
+`β = 1 + Z (1 - p) / p`: it has mean `μ` for every `Z`. -/
+theorem blend_eq {p : ℝ} (hp : p ≠ 0) (R μ Z : ℝ) :
+    Z * (R / p) + (1 - Z) * (R + (1 - p) * μ) = μ + (1 + Z * (1 - p) / p) * (R - p * μ) := by
+  field_simp; ring
+
+/-- …and conversely every slope `β` is reached, at `Z = p (β - 1) / (1 - p)`. -/
+theorem affine_eq_blend {p : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (R μ β : ℝ) :
+    μ + β * (R - p * μ) =
+      (p * (β - 1) / (1 - p)) * (R / p) + (1 - p * (β - 1) / (1 - p)) * (R + (1 - p) * μ) := by
+  have : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  field_simp; ring
+
+/-- Benktander's method, BF applied to the BF ultimate, is the blend at `Z = p`. -/
+theorem benktander_eq (p R μ : ℝ) (hp : p ≠ 0) :
+    R + (1 - p) * (R + (1 - p) * μ) = p * (R / p) + (1 - p) * (R + (1 - p) * μ) := by
+  field_simp
+
+/-- `Var(CL - BF) = r (1 - p)² / p²`. -/
+theorem gap_eq {p : ℝ} (hp : p ≠ 0) (r c v : ℝ) :
+    (moments p r c v).gap = r * (1 - p) ^ 2 / p ^ 2 := by
+  simp only [BlendMoments.gap, moments]; field_simp; ring
+
+theorem gap_pos {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r) (c v : ℝ) :
+    0 < (moments p r c v).gap := by
+  rw [gap_eq hp]
+  have : 0 < (1 - p) ^ 2 :=
+    lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 (sub_ne_zero.mpr (Ne.symm hp1))))
+  positivity
+
+/-- The best CL weight: `Z* = p c / ((1 - p) r)`. -/
+theorem bestZ_eq {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : r ≠ 0) (c v : ℝ) :
+    (moments p r c v).bestZ = p * c / ((1 - p) * r) := by
+  have : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  rw [BlendMoments.bestZ, gap_eq hp]
+  simp only [moments]
+  field_simp; ring
+
+/-- The blend at `Z*` is the BLUP of the ultimate: no blend of CL and BF (equivalently, by
+`affine_eq_blend`, no affine predictor with mean `μ`) has a smaller error variance. -/
+theorem bestZ_optimal {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r) (c v z : ℝ) :
+    (moments p r c v).errVar (moments p r c v).bestZ ≤ (moments p r c v).errVar z :=
+  (moments p r c v).bestZ_optimal (gap_pos hp hp1 hr c v) z
+
+/-- Bornhuetter–Ferguson is the BLUP exactly when the unseen part is uncorrelated with the
+seen part. -/
+theorem bestZ_bf {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : r ≠ 0) (v : ℝ) :
+    (moments p r 0 v).bestZ = 0 := by
+  rw [bestZ_eq hp hp1 hr]; simp
+
+theorem bestZ_eq_zero_iff {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : r ≠ 0) (c v : ℝ) :
+    (moments p r c v).bestZ = 0 ↔ c = 0 := by
+  have : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  rw [bestZ_eq hp hp1 hr]
+  constructor
+  · intro h
+    rcases div_eq_zero_iff.mp h with h | h
+    · exact (mul_eq_zero.mp h).resolve_left hp
+    · exact absurd h (mul_ne_zero this hr)
+  · rintro rfl; simp
+
+/-- Chain ladder is the BLUP when the reported amount is the share `p` of the ultimate
+(`R = p U`, `Var U = τ²`): the shock multiplies the whole ultimate. -/
+theorem bestZ_cl {p τ2 : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hτ : τ2 ≠ 0) :
+    (moments p (p ^ 2 * τ2) (p * (1 - p) * τ2) ((1 - p) ^ 2 * τ2)).bestZ = 1 := by
+  have : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  rw [bestZ_eq hp hp1 (by positivity)]
+  field_simp
+
+/-- Reported = share times ultimate plus noise: `R = p U + ε`, `Var U = τ²`, `Var ε = σ²`,
+`Cov(U, ε) = 0`, so `Var R = p² τ² + σ²`, `Cov(R, V) = p (1 - p) τ² - σ²`,
+`Var V = (1 - p)² τ² + σ²`. -/
+theorem bestZ_noise {p τ2 σ2 : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : p ^ 2 * τ2 + σ2 ≠ 0) :
+    (moments p (p ^ 2 * τ2 + σ2) (p * (1 - p) * τ2 - σ2) ((1 - p) ^ 2 * τ2 + σ2)).bestZ =
+      p * (p * (1 - p) * τ2 - σ2) / ((1 - p) * (p ^ 2 * τ2 + σ2)) :=
+  bestZ_eq hp hp1 hr _ _
+
+/-- In the noise model the best CL weight never exceeds one: more than chain ladder needs a
+negative noise variance. -/
+theorem bestZ_noise_le_one {p τ2 σ2 : ℝ} (hp : 0 < p) (hp1 : p < 1) (hσ : 0 ≤ σ2)
+    (hr : 0 < p ^ 2 * τ2 + σ2) :
+    (moments p (p ^ 2 * τ2 + σ2) (p * (1 - p) * τ2 - σ2) ((1 - p) ^ 2 * τ2 + σ2)).bestZ ≤ 1 := by
+  rw [bestZ_noise hp.ne' hp1.ne hr.ne', div_le_one (by nlinarith)]
+  nlinarith
+
+/-- …and it is nonnegative exactly when `σ² ≤ p (1 - p) τ²`, i.e. `Cov(R, V) ≥ 0`. -/
+theorem bestZ_noise_nonneg_iff {p τ2 σ2 : ℝ} (hp : 0 < p) (hp1 : p < 1)
+    (hr : 0 < p ^ 2 * τ2 + σ2) :
+    0 ≤ (moments p (p ^ 2 * τ2 + σ2) (p * (1 - p) * τ2 - σ2) ((1 - p) ^ 2 * τ2 + σ2)).bestZ ↔
+      σ2 ≤ p * (1 - p) * τ2 := by
+  have h1 : 0 < 1 - p := sub_pos.mpr hp1
+  rw [bestZ_noise hp.ne' hp1.ne hr.ne', div_nonneg_iff]
+  constructor
+  · rintro (⟨h, -⟩ | ⟨-, h⟩)
+    · have := (mul_nonneg_iff_of_pos_left hp).mp h; linarith
+    · nlinarith [mul_pos h1 hr]
+  · intro h
+    left
+    exact ⟨mul_nonneg hp.le (by linarith), (mul_pos h1 hr).le⟩
+
+/-- Mack (2000)'s scaling of the noise, `σ² = p (1 - p) s²` (`s² = E α²(U)` in his notation):
+`Z* = p (τ² - s²) / (p τ² + (1 - p) s²)`, which is his `p / (p + t)` with
+`t = s² / (τ² - s²)`. -/
+theorem bestZ_mack {p τ2 s2 : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hd : p * τ2 + (1 - p) * s2 ≠ 0) :
+    (moments p (p ^ 2 * τ2 + p * (1 - p) * s2) (p * (1 - p) * τ2 - p * (1 - p) * s2)
+        ((1 - p) ^ 2 * τ2 + p * (1 - p) * s2)).bestZ =
+      p * (τ2 - s2) / (p * τ2 + (1 - p) * s2) := by
+  have h1 : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  have hr : p ^ 2 * τ2 + p * (1 - p) * s2 ≠ 0 := by
+    rw [show p ^ 2 * τ2 + p * (1 - p) * s2 = p * (p * τ2 + (1 - p) * s2) by ring]
+    exact mul_ne_zero hp hd
+  rw [bestZ_eq hp hp1 hr]
+  field_simp
+
+/-! ### A wrong prior -/
+
+/-- With the prior `μ̂ = μ + δ` the BF estimate carries the bias `(1 - p) δ`, and the
+blend's mean squared error is the error variance of these moments: BF gets the extra
+"variance" `((1 - p) δ)²` (`errVar_biased`). -/
+noncomputable def biased (p r c v δ : ℝ) : BlendMoments :=
+  { moments p r c v with varPortfolio := r + ((1 - p) * δ) ^ 2 }
+
+/-- MSE of the blend with a biased prior = error variance + squared bias `((1 - Z)(1 - p) δ)²`. -/
+theorem errVar_biased (p r c v δ z : ℝ) :
+    (biased p r c v δ).errVar z = (moments p r c v).errVar z + ((1 - z) * ((1 - p) * δ)) ^ 2 := by
+  simp only [BlendMoments.errVar, biased, moments]; ring
+
+/-- The best weight under a prior bias `δ` mixes `Z*` and chain ladder (`Z = 1`) with
+weights `r` and `p² δ²`: a bias pulls the weight towards CL. -/
+theorem bestZ_biased {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r) (c v δ : ℝ) :
+    (biased p r c v δ).bestZ =
+      (r * (moments p r c v).bestZ + p ^ 2 * δ ^ 2 * 1) / (r + p ^ 2 * δ ^ 2) := by
+  have h1 : 1 - p ≠ 0 := sub_ne_zero.mpr (Ne.symm hp1)
+  have hd : r + p ^ 2 * δ ^ 2 ≠ 0 := by positivity
+  rw [bestZ_eq hp hp1 hr.ne', BlendMoments.bestZ, BlendMoments.gap]
+  simp only [biased, moments]
+  have hg : r + ((1 - p) * δ) ^ 2 - 2 * (r / p) + r / p ^ 2 =
+      (1 - p) ^ 2 * (r + p ^ 2 * δ ^ 2) / p ^ 2 := by field_simp; ring
+  rw [hg]
+  field_simp; ring
+
+end Benktander
+end Credibility
