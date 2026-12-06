@@ -11,6 +11,7 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+- §6 (fits): why a region's variance gains from volume only through its mean, the joint blend of mean and variance, a variance that depends on the level, and where the variance helps the mean (Findings 68–70); concordance entry. Open directions: Jewell's conjugate fact is used as a hypothesis by Findings 70 and 72, not proved.
 ## 2026-12-06
 - §8.4 (monthly data with a common factor): a paragraph on loadings that depend on the cell (development lag): the predictor rescales by `L_target/L_lag` itself with one past loading, rescale each cell with several lags, and the cost of ignoring the loadings is bounded by the covariance misfit (Findings 74, 75; studies S129, S130). Concordance entry added.
 - §8.6 new subsection "Reserving: chain ladder and Bornhuetter–Ferguson as one blend" (Findings 76–80): the best chain-ladder weight as a covariance ratio, its estimation from a paid triangle (singular per accident year, nonsingular pooled, also for MINQUE), and in simulation the plug-in beats Benktander's $Z = p$ only when $Z^\ast \ge 1$ (studies S132, S133). Concordance entry added.

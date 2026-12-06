@@ -131,16 +131,10 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- Finding 74 (2026-12-06, `Factor.blupL_ne_smul_add`, `predMseL_rescale`): the `L_target/L_lag` rescaling holds for one past lag only; with several, rescale each cell by its own loading (same predictor, same error).
-- Finding 75 (2026-12-06, `Factor.predMseL_naive_sub_le`): the cost of ignoring lag loadings is the covariance misfit on the naive weights, not `max|aₚ − 1|` alone (counterexample: 5% loading error, loss 25×Var Y when the naive weights extrapolate across lags); one sentence after Finding 74's, concordance entry.
 - (Cleared 2026-12-06: Finding 71, in §8.5 "The pure premium" and the concordance entry "Beyond the thesis: split pricing against the totals": the product's MSE needs only the severity's second moments given the counts; product vs BS on totals as two formulas, sweep never lost, ranking needs the law of `N`.)
 - (Cleared 2026-12-06: Finding 72, in §8.5 "Split pricing against the totals" and the concordance: split vs totals (best among `f(N) + g(N)T`; conjugate families; non-conjugate counterexamples), the span pricer and its closed form, S116–S121 (the span does not pay when fitted), sufficiency of `(N, Z)` and the Bayes-frequency split (`postMean_eq_postMeanNZ`, `split_le_affine_of_zeroModified`).)
+- (Cleared 2026-12-06: Findings 68–70 in §6 "Fits" and the concordance entry "the variance blend"; Findings 74, 75 were already in the concordance.)
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
-- Finding 70: the variance is a signal about the mean only where the total is not sufficient (Tweedie: BS
-  exact; frequency world: small gain, counts do better). One paragraph after Finding 69's; concordance entries.
-- Finding 68: why a cohort's variance needs its mean (years cap `σ̂ⱼ²`; volume enters through `X̄ⱼ`), the joint
-  blend, in the variance-credibility section; after the Yong–Zeng–Zhang priority check. Now proved
-  (`VarianceBlend`, 2026-12-03): concordance entries.
 - Finding 69 / S115: a level-dependent variance (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones (only `E σⱼ²`
   enters), also across classes (GLS collective and BS blend stay optimal; `LevelNoisePortfolio`; other classes' individual cells add only noise, `bs_blend_optimal_cells_of_levelNoise`); the variance is a signal about the level, not a noise weight. Variance-credibility section; concordance.
 - (Cleared 2026-12-01: §9 crop insurance subsection (S106, S107, Findings 64, 65); "What the four agree on"; Finding 65 in "Which fit to use".)
