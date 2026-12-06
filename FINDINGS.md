@@ -1599,3 +1599,20 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (claims within a cohort far more alike than cohorts' mean severities). For practice: with ordinary severity
    (per-claim CV ≥ 1, CV(ψ) ≤ 1) split; in the corner the loss is capped by the frequency's excess over Bayes, which a
    fitted mixing law (or Finding 72's span) can estimate.
+
+74. **With past cells at two loadings the predictor no longer splits as `b'/a` times a single-loading factor
+   predictor plus the level predictor; the split that survives is in rescaled data (proved; Lean
+   `Factor.blupL_ne_smul_add`, `Factor.predMseL_rescale`, `Core.blup_eq_zero_iff`, `Core.predMse_congr`, files
+   `Factor.lean`, `Blup.lean`).** 2026-12-06; S129-S130 thread.
+   **One loading** (`blupL_eq_smul_add`): past at `a`, target at `b'`: `d* = (b'/a) d*(ℓᶠ_a, 0) + d*(ℓˡᵉᵛ, x₀)`, the
+   factor predictor does not see the target's loading. **Two loadings, counterexample:** one unknown mean (`X = 1`),
+   two cohorts observed in the same month `t₀` at lags with loadings `1` and `2`, target in later months with
+   `(Γβ)_{t₀} ≠ 0`. With any common loading `a` the factor moves both cells alike, `ℓᶠ_a ∈ span(1)`, and the mean
+   absorbs it: `d*(ℓᶠ_a, 0) = 0`. The true factor part `ℓᶠ = (1, 2)·(Γβ)_{t₀}` is not constant, so its predictor is
+   not `0`: no `s`, `a` give `d* = s d*(ℓᶠ_a, 0) + d*(ℓˡᵉᵛ, x₀)`. The spread between lags identifies the factor.
+   **What survives:** linearity in `b'` (trivial, `Core.blup_smul_add`) and the rescaled form: `x'ₚ = xₚ/aₚ` has unit
+   factor loadings, `d* = E d'` (`blupL_eq_rescale`) and the same error,
+   `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')` (`predMseL_rescale`); noise, shock and level parts become `E(·)E`.
+   **For practice:** with several development lags in the data, don't scale a single-lag factor forecast by
+   `L_target/L_past`; rescale each cell by its own loading and run the ordinary predictor on that.
+

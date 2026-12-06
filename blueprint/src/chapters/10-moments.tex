@@ -923,6 +923,19 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $K'^{-1}(\ell' + X'u) = A^{-1}K^{-1}(\ell + Xu)$.
 \end{proof}
 
+\begin{lemma}[The error follows the same change of units]\label{lem:Blup_mseCongr}
+  \lean{Credibility.Core.predMse_congr}
+  \leanok
+  \uses{def:Blup}
+  For any $K$, $\ell$, $v$, any $A$ and weights $d'$:
+  $\mathrm{mse}(A^TKA, A^T\ell, v; d') = \mathrm{mse}(K, \ell, v; Ad')$, since $d'^Tx' = (Ad')^Tx$.
+  With Lemma~\ref{lem:Blup_congr}, the best predictor's error is unchanged by rescaling.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand $d'^TA^TKAd' - 2d'^TA^T\ell + v$.
+\end{proof}
+
 \begin{corollary}[The first-order condition characterises $d^*$]\label{cor:Blup_eq_of_normal}
   \lean{Credibility.Core.eq_blup_of_normal}
   \leanok
@@ -935,6 +948,20 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   \uses{thm:Blup_optimal, lem:Blup_pythagoras, lem:Blup_foc}
   By Lemma~\ref{lem:Blup_pythagoras} around $e$, $\mathrm{mse}(d^*) \ge \mathrm{mse}(e)$;
   uniqueness in Theorem~\ref{thm:Blup_optimal}.
+\end{proof}
+
+\begin{corollary}[A target confounded with the fixed effects gets zero weights]\label{cor:Blup_eqZero}
+  \lean{Credibility.Core.blup_eq_zero_iff}
+  \leanok
+  \uses{def:Blup}
+  If $K \succ 0$ and $X$ has full column rank, then $d^*(K, X, \ell, 0) = 0$ iff $\ell = Xu$ for
+  some $u$ (with $X = 1$: the same covariance with every cell).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  If $d^* = 0$, Lemma~\ref{lem:Blup_foc} gives $-\ell \in \mathrm{col}(X)$; conversely $e = 0$
+  satisfies Corollary~\ref{cor:Blup_eq_of_normal} with $c = -u$.
 \end{proof}
 
 \begin{theorem}[The error of the best predictor]\label{thm:Blup_mse}

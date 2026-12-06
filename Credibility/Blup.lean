@@ -154,6 +154,14 @@ theorem blup_congr (K : Matrix n n ℝ) (X : Matrix n q ℝ) (ℓ : n → ℝ) (
   rw [blup, h1, h2, h3, blup, hinv, h4, ← mulVec_add, mulVec_mulVec, Matrix.mul_assoc,
     Matrix.mul_assoc, hc, Matrix.mul_one, ← mulVec_mulVec]
 
+omit [DecidableEq n] [DecidableEq q] in
+/-- **The error follows the same change of units**: for any `A` (invertible or not), the weights
+`d'` on `x' = Aᵀx` (`Cov(x') = AᵀKA`, `Cov(x', Y) = Aᵀℓ`) have the error of the weights `Ad'`
+on `x`, since `d'ᵀx' = (Ad')ᵀx`. With `blup_congr`, the best predictor's error is unchanged. -/
+theorem predMse_congr (K : Matrix n n ℝ) (ℓ : n → ℝ) (v : ℝ) (A : Matrix n n ℝ) (d : n → ℝ) :
+    predMse (Aᵀ * K * A) (Aᵀ *ᵥ ℓ) v d = predMse K ℓ v (A *ᵥ d) := by
+  simp only [predMse, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
+
 /-- Unbiased weights that satisfy the first-order condition (`Ke - ℓ` in the column space of
 `X`) are the best predictor's weights. -/
 theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
@@ -165,6 +173,23 @@ theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q �
   have := hK.posSemidef.dotProduct_mulVec_nonneg (blup K X ℓ x₀ - e)
   simp only [star_trivial] at this
   linarith
+
+/-- **A target confounded with the fixed effects gets zero weights**: with target mean `0`,
+the predictor is `0` iff `ℓ = Xu` for some `u`, i.e. `Cov(x, Y)` lies in the column space of the
+design (e.g. the same covariance with every cell when `X = 1`). -/
+theorem blup_eq_zero_iff {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) :
+    blup K X ℓ 0 = 0 ↔ ∃ u, ℓ = X *ᵥ u := by
+  constructor
+  · intro h
+    refine ⟨-((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (0 - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))), ?_⟩
+    have := mulVec_blup hK X ℓ 0
+    rw [h, mulVec_zero, zero_sub] at this
+    rw [mulVec_neg, ← this, neg_neg]
+  · rintro ⟨u, rfl⟩
+    refine (eq_blup_of_normal hK hX _ 0 (c := -u) ?_ ?_).symm
+    · rw [mulVec_zero, zero_sub, mulVec_neg]
+    · rw [mulVec_zero]
 
 omit [DecidableEq n] [DecidableEq q] in
 /-- Relabelling the cells by `σ` does not change the error when `K` and `ℓ` are unchanged

@@ -332,6 +332,51 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
   Lemma~\ref{lem:Blup_congr} with $A = E$ ($E^T = E$, $E^{-1} = \mathrm{diag}(a)$).
 \end{proof}
 
+\begin{corollary}[Its error in rescaled form]\label{cor:Factor_cellRescaleMse}
+  \lean{Credibility.Factor.predMseL_rescale}
+  \leanok
+  \uses{cor:Factor_cellRescale, lem:Blup_mseCongr}
+  Under Corollary~\ref{cor:Factor_cellRescale}, the error of the predictor with loadings $L$
+  is that of the rescaled predictor:
+  $\mathrm{mse}(K, \ell, v; d^*) = \mathrm{mse}(EKE, E\ell, v; d')$,
+  $d' = d^*(EKE, EX, E\ell, x_0)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Factor_cellRescale, lem:Blup_mseCongr}
+  $d^* = Ed'$ (Corollary~\ref{cor:Factor_cellRescale}), then Lemma~\ref{lem:Blup_mseCongr}
+  with $A = E = E^T$.
+\end{proof}
+
+\begin{theorem}[With two loadings the split fails]\label{thm:Factor_twoLagSplit}
+  \lean{Credibility.Factor.blupL_ne_smul_add}
+  \leanok
+  \uses{cor:Factor_cellScale}
+  Let $X = 1$, every observed cell lie in one month $t_0$ outside the target's months, two of
+  them load with $L_{j_1t_0} \ne L_{j_2t_0}$, and $(\Gamma\beta)_{t_0} \ne 0$. Then for every
+  $a$ and $s$, $d^*(\ell, x_0) \ne s\,d^*(\ell^{\mathrm{f}}_a, 0) + d^*(\ell^{\mathrm{lev}}, x_0)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Factor_cellK, lem:Factor_cellTarget, lem:Blup_linear, cor:Blup_eqZero}
+  $\ell^{\mathrm{f}}_a$ is constant over the cells, so $d^*(\ell^{\mathrm{f}}_a, 0) = 0$
+  (Corollary~\ref{cor:Blup_eqZero}). Equality and Lemma~\ref{lem:Blup_linear} would give
+  $d^*(\ell^{\mathrm{f}}, 0) = 0$ for the true factor part
+  $\ell^{\mathrm{f}}_p = L_{j_pt_0}(\Gamma\beta)_{t_0}$, hence $\ell^{\mathrm{f}}$ constant:
+  $L_{j_1t_0} = L_{j_2t_0}$.
+\end{proof}
+
+\begin{remark}[Finding 74: two lags need the rescaled form]\label{rem:factor_twoLag}
+  \uses{thm:Factor_twoLagSplit}
+  With one past loading the factor predictor is $b'/a$ times a predictor that does not see the
+  target's loading (Corollary~\ref{cor:Factor_cellScale}). With two it is not: two cohorts in the
+  same month at lags with loadings $1$ and $2$, one unknown mean. With one loading the factor
+  moves both cells alike and the mean absorbs it; with two the spread $(a_1 - a_2)(\Gamma\beta)_{t_0}$
+  identifies it. The split that survives is in rescaled data
+  (Corollaries~\ref{cor:Factor_cellRescale}, \ref{cor:Factor_cellRescaleMse}): unit loadings in
+  the factor part, the noise and level parts become $E(\cdot)E$.
+\end{remark}
+
 \begin{remark}[S129--S130: the scale is automatic]\label{rem:factor_cellScale}
   \uses{cor:Factor_cellScale}
   With the past at lag $a$ and the target at lag $b$, the predictor rescales the immature

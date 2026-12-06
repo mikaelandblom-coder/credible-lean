@@ -33,7 +33,9 @@ injective map `c : n → J × T` (cohorts enter and leave: `n = {(j, t) | t ∈ 
   level-part predictor (`blupL_eq_smul_add`): it rescales the residual itself. With the past at
   several loadings `aₚ ≠ 0`, the predictor is that of the data rescaled to `xₚ/aₚ` (unit loadings
   in the factor part), mapped back (`blupL_eq_rescale`, `factorPartL_rescale`,
-  `ellFactorL_rescale`). Loadings per cohort are
+  `ellFactorL_rescale`), with the same error (`predMseL_rescale`). The one-loading split does not
+  extend: two cells in one month at different loadings, `X = 1` (`blupL_ne_smul_add`, Finding 74).
+  Loadings per cohort are
   `L j t = λⱼ`; the results above for them are corollaries.
 * **The predictor** is Step 1's best linear unbiased predictor for this `K`, `ℓ`, `v`
   (`blup_optimal`, `predMse_blup`), with the season design of Step 2 (`blup_season_optimal`).
@@ -852,6 +854,66 @@ theorem blupL_eq_rescale (L : J → T → ℝ) {q : Type*} [Fintype q] [Decidabl
   have h := Core.blup_congr (M.KL c L) X (M.ellL c L j₀ b) x₀ hE
   rw [hEt] at h
   rw [h, mulVec_mulVec, mul_nonsing_inv _ hE, one_mulVec]
+
+omit [Fintype J] in
+/-- **Its error in rescaled form** (S129-S130): with `E = diag(1/aₚ)`, `aₚ = L_{jₚtₚ} ≠ 0`, the
+error of the predictor with loadings `L` is that of the rescaled predictor `d'` for `K' = EKE`,
+`ℓ' = Eℓ`, the same `v` (`blupL_eq_rescale`, `Core.predMse_congr`). -/
+theorem predMseL_rescale (L : J → T → ℝ) {q : Type*} [Fintype q] [DecidableEq q]
+    (X : Matrix n q ℝ) (j₀ : J) (b : T → ℝ) (x₀ : q → ℝ) (ha : ∀ p, L (c p).1 (c p).2 ≠ 0) :
+    Core.predMse (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+        (Core.blup (M.KL c L) X (M.ellL c L j₀ b) x₀)
+      = Core.predMse (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * M.KL c L
+            * diagonal (fun p => (L (c p).1 (c p).2)⁻¹))
+          (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ M.ellL c L j₀ b) (M.varL L j₀ b)
+          (Core.blup (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * M.KL c L
+              * diagonal (fun p => (L (c p).1 (c p).2)⁻¹))
+            (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * X)
+            (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ M.ellL c L j₀ b) x₀) := by
+  rw [M.blupL_eq_rescale L X j₀ b x₀ ha]
+  have h := Core.predMse_congr (M.KL c L) (M.ellL c L j₀ b) (M.varL L j₀ b)
+    (diagonal fun p => (L (c p).1 (c p).2)⁻¹)
+    (Core.blup (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * M.KL c L
+        * diagonal (fun p => (L (c p).1 (c p).2)⁻¹))
+      (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) * X)
+      (diagonal (fun p => (L (c p).1 (c p).2)⁻¹) *ᵥ M.ellL c L j₀ b) x₀)
+  rw [diagonal_transpose] at h
+  exact h.symm
+
+/-- **With two loadings the split of `blupL_eq_smul_add` fails** (Finding 74): one unknown
+mean (`X = 1`), every observed cell in month `t₀`, two of them with different loadings, and the
+factor linked to the target, `(Γβ)_{t₀} ≠ 0`. With one loading `a` everywhere, the factor moves
+every cell alike and is absorbed by the mean: its predictor is `0`. With two loadings it moves
+them by different amounts and is predicted. So no scalar `s` and no common loading `a` give the
+predictor as `s` times the factor-part predictor plus the level-part predictor. -/
+theorem blupL_ne_smul_add (L : J → T → ℝ) (hc : Function.Injective c) (j₀ : J) {b : T → ℝ}
+    (x₀ : Fin 1 → ℝ) {t₀ : T} {p₁ p₂ : n} (hmonth : ∀ p, (c p).2 = t₀)
+    (hL : L (c p₁).1 t₀ ≠ L (c p₂).1 t₀) (hg : (M.Γ *ᵥ fun t => L j₀ t * b t) t₀ ≠ 0)
+    (hb : ∀ p, b (c p).2 = 0) (a s : ℝ) :
+    Core.blup (M.KL c L) (of fun _ _ => 1 : Matrix n (Fin 1) ℝ) (M.ellL c L j₀ b) x₀
+      ≠ s • Core.blup (M.KL c L) (of fun _ _ => 1 : Matrix n (Fin 1) ℝ) (M.ellFactorL c (fun _ _ => a) j₀ b) 0
+        + Core.blup (M.KL c L) (of fun _ _ => 1 : Matrix n (Fin 1) ℝ) (M.ellLevel c j₀ b) x₀ := by
+  intro h
+  set X : Matrix n (Fin 1) ℝ := of fun _ _ => 1
+  have hK := M.KL_posDef hc L
+  have hX : Function.Injective X.mulVec := fun u v huv => by
+    funext i
+    fin_cases i
+    simpa [X, mulVec, dotProduct] using congrFun huv p₁
+  have h0 : Core.blup (M.KL c L) X (M.ellFactorL c (fun _ _ => a) j₀ b) 0 = 0 :=
+    (Core.blup_eq_zero_iff hK hX _).2 ⟨fun _ => a * (M.Γ *ᵥ fun t => a * b t) t₀, by
+      ext p; simp [ellFactorL, hmonth, X, mulVec, dotProduct]⟩
+  rw [h0, smul_zero, zero_add] at h
+  have hsplit := Core.blup_smul_add (M.KL c L) X 1 (M.ellFactorL c L j₀ b) (M.ellLevel c j₀ b)
+    0 x₀
+  rw [one_smul, one_smul, zero_add, ← M.ellL_eq_factor_add_level c L j₀ hb, h] at hsplit
+  have hF : Core.blup (M.KL c L) X (M.ellFactorL c L j₀ b) 0 = 0 := by
+    simpa using hsplit
+  obtain ⟨u, hu⟩ := (Core.blup_eq_zero_iff hK hX _).1 hF
+  have e1 := congrFun hu p₁
+  have e2 := congrFun hu p₂
+  simp only [ellFactorL, hmonth, X, mulVec, dotProduct, of_apply, one_mul] at e1 e2
+  exact hL (mul_right_cancel₀ hg (e1.trans e2.symm))
 
 /-- **The best linear unbiased predictor** of cohort `j₀`'s next 12 months under the common
 factor model, for any design `X` of fixed effects (`Core.blup_optimal`). -/

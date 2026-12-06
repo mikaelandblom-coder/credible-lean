@@ -29,6 +29,9 @@ page target is dropped: it is a reference, not a read.
 (Results proved since the last handbook update that may belong here.)
 - (2026-12-06) Change of units: `d*(AᵀKA, AᵀX, Aᵀℓ, x₀) = A⁻¹d*` (`Core.blup_congr`); loadings at
   several lags: rescale cell `p` by `1/aₚ`, predict, map back `d*ₚ = d'ₚ/aₚ` (`Factor.blupL_eq_rescale`).
+- (2026-12-06) Finding 74: same error after rescaling, `mse(K, ℓ, v; d*) = mse(EKE, Eℓ, v; d')`
+  (`Factor.predMseL_rescale`); watch-out: with several lags don't scale a single-lag factor forecast by
+  `L_target/L_past` (`Factor.blupL_ne_smul_add`); appendix "Findings" line.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
