@@ -2110,6 +2110,16 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `(γ·CV − 2CV²)/J` for `J` equal cohorts, `CV` and `γ` the coefficient of variation and skewness of one cohort-year's ultimate: about 6% for `CV = 0.2`, `γ = 1`,
    `J = 2`, and shrinking like 1/volume. **So:** the in-sample `Γ` of (i) is exact for the same year and right to first order across years; the
    remainder is a third-moment term of relative size `O(CV/J)`, logged here and not chased (multi-age version not derived).
+   *With a count law (distribution layer, derivation only, 2026-12-07).* **Poisson counts, free severity `Z`** (cells compound Poisson, `m = λEZ`, `s² = λEZ²`,
+   `κ = λEZ³` per unit volume): the relative size becomes `(1/(nJ))[EZ³/(EZ·EZ²) − 2EZ²/(EZ)²]`, `n` the expected claims per cohort-year: order `1/(nJ)`, positive iff
+   `EZ³·EZ > 2(EZ²)²` (lognormal: `σ² > ln 2`). The exact value still needs `E[1/A]`, i.e. the whole severity law. **Count triangles with Poisson counts** are fully determined
+   (given the column total the cells are multinomial; `Cov(1/A, C_j) = π_j(1 − EA·E[1/A])`): the extra term is negative, about `−1/(nJ)` of `m²Γ_TT`.
+   **Zero-modified `(a, b, 1)` counts** (Finding 72's set-up: `W` policies with iid counts; claims of a policy land in period `k` with probability `y_k`): cumulants still scale
+   with volume, but a row's cells are no longer independent unless the counts are Poisson: `Cov(X_k, X_l) = w(δ_kl s²y_k + c y_ky_l)`, `c = (EZ)²(Var N − EN)` per policy
+   (`c > 0` negative binomial, `c < 0` binomial). The extra part is rank one along the pattern, and every chain-ladder numerator has zero exposure to it
+   (`c(y_{k+1} − (f_k − 1)Y_k) = 0`, the identity of (i)(b)), so **(i) and the first-order zero of the extra term hold for the whole family**; the `c p_t²` part lands in each
+   cohort's own block. The second-order formula above assumed independent cells in a row and needs a correction from the count law's higher factorial cumulants (zero for
+   Poisson); not derived.
    **For practice:** a nonzero `Ĉ` or `ρ̂` fitted on CL loss ratios from a pooled pattern is not evidence of a market shock: subtract `m_i m_j B` (computable from the triangle,
    (i)) before reading it as one, or fit on developed years only. In the pricing `K`, enter the pattern error as the factor term `m mᵀ ⊗ Γ` (pooled) or per cohort, not as part of `C`.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
