@@ -1705,6 +1705,26 @@ process noise that does shrink:
 \lean{Credibility.Shock.hSum_expo_w}
 \lean{Credibility.Shock.not_unbiased_s2_of_const}
 
+\begin{result}[A pooled pattern error: exact moments]\label{res:patternExact}
+  Chain-ladder ratios are $\hat\mu_{jt} = U_{jt}\rho_{jt}$: $U$ the year's ratio with the true
+  pattern, $\rho_{jt} = p_t/\hat p_t$ the relative pattern error (pooled: $\rho_{jt} = \rho_t$).
+  If the family $\rho$ is independent of the family $U$ (a pattern fitted outside the pricing
+  cells), with $R = E[\rho\rho^{\mathsf T}] = \Gamma + \pi\pi^{\mathsf T}$,
+  $\Gamma = \cov\rho$, $\pi = E\rho$,
+  \[
+    \cov(\hat\mu_p, \hat\mu_q) = \cov(U_p, U_q)\,R_{pq} + (EU_p)(EU_q)\,\Gamma_{pq},
+  \]
+  and, with no market shock and $\lambda_j = EU_{jt}$,
+  \[
+    E\hat C_{ij} = \lambda_i\lambda_j\sum_t (e_t - a_i)^{\mathsf T} R\,(e_t - a_j)\Big/\sum_t d_{ijt}.
+  \]
+  \lean{Credibility.Factor.integral_crossHat_pooled}
+\end{result}
+\use A positive $\hat C$ or $\hat\rho$ from a pooled pattern is not evidence of a market shock: with equal weights the sum is $\sum_t E[(\rho_t - a^{\mathsf T}\rho)^2] > 0$ once the fit holds a developed and an undeveloped year. Per-cohort patterns uncorrelated across cohorts with mean one ($R = \mathbf 1\mathbf 1^{\mathsf T}$) give $0$.
+\begin{caveat}
+  Exact for a pattern independent of the pricing cells; for a pattern fitted on the pricing triangles themselves it is first order. In the credibility model's own moments the loadings $\lambda_j$ are the prior means (equal under a common collective mean).
+\end{caveat}
+
 \subsection*{The season}
 
 Monthly rates $X_{jt}$ with an additive season, $E X_{jt} = \beta_{m(t)}$, and as target next
@@ -2800,7 +2820,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Benktander.cov_bfErr_level}
   \item[{90. A market level common to companies: no fitted ranking for every world.}] It adds $\mathbf 1\mathbf 1^{\mathsf T}\otimes G$ to $K$ and the BLUP is optimal for known variances; fitted, a local level beat the exchangeable price by 12--56\% where the market drifts and lost 4--23\% in an 8-year cycle (counterexample: a path returning to its mean). The market error does not shrink with the number of companies (simulation, S139).
   \lean{Credibility.Core.blup_optimal}
-  \item[{91. A pooled development pattern is a common factor in the cohorts' loss ratios.}] To first order its error adds $m_im_j\Gamma_{ts}$ across cohorts, so a fitted shock $\hat C$ or $\hat\rho$ is positive with no market shock (per-cohort patterns give $0$). With equal loadings it leaves the BLUP weights unchanged and raises every cohort's error by the full $c$ (Result~\ref{res:blupRankOne}); the shock fit sees only the part of $\Gamma$ that demeaning leaves.
+  \item[{91. A pooled development pattern is a common factor in the cohorts' loss ratios.}] Its error adds $\lambda_i\lambda_j\Gamma_{ts}$ across cohorts (the loadings $\lambda_j$ are the prior means, $m_j$ given the levels): exact for a pattern independent of the pricing cells (Result~\ref{res:patternExact}), first order in-sample. So a fitted shock $\hat C$ or $\hat\rho$ is positive with no market shock (per-cohort patterns give $0$). With equal loadings it leaves the BLUP weights unchanged and raises every cohort's error by the full $c$ (Result~\ref{res:blupRankOne}); the shock fit sees only the part of $\Gamma$ that demeaning leaves.
   \lean{Credibility.Core.blup_add_rankOne_of_mem_range}
   \lean{Credibility.Core.blup_add_rankOne_one}
   \lean{Credibility.Factor.crossHat_factor_unbiased}

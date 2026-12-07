@@ -137,7 +137,6 @@ may need a paragraph.)
 - (Cleared 2026-12-06: Findings 68–70 in §6 "Fits" and the concordance entry "the variance blend"; Findings 74, 75 were already in the concordance.)
 - (Cleared 2026-12-04: Bühlmann & Moriconi (2015) as the reserving precedent, in §1 item 1, §8.4 and the novelty table.)
 - Finding 69 / S115: a level-dependent variance (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones (only `E σⱼ²`
-- Finding 91 (iv) (2026-12-07): the pooled-pattern factor is exact when the pattern comes from data outside the pricing cells; in the credibility model's moments its loadings are the prior means, so equal loadings hold under a common collective mean; weights unchanged needs equal period weights and an unbiased pattern (`π = 1`). Check "What is not settled" and §8 "Ultimates as pricing data" for the first-order-only wording.
   enters), also across classes (GLS collective and BS blend stay optimal; `LevelNoisePortfolio`; other classes' individual cells add only noise, `bs_blend_optimal_cells_of_levelNoise`); the variance is a signal about the level, not a noise weight. Variance-credibility section; concordance.
 - (Cleared 2026-12-01: §9 crop insurance subsection (S106, S107, Findings 64, 65); "What the four agree on"; Finding 65 in "Which fit to use".)
 - (Cleared 2026-11-30: §9 The Wisconsin property fund, review closed: a summary paragraph "What the fund shows" and what is left open.)
