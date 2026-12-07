@@ -51,6 +51,12 @@ tactics.
   (who uses it, how common, does it generalize) and the **Model** line go
   *outside* the block, after it, for the owner to decide whether to continue; they are never part of the
   text pasted into the next chat.
+- One prompt, one model, one environment (owner, 2026-12-07): every next-chat
+  suggestion names, outside the block, **Environment:** *lean* (any `.lean` file,
+  `lake`) or *Default* (app, docs, studies, no Lean), and one **Model** (Opus or
+  Sonnet), never both. A task that needs both is split into two prompts, in order
+  (e.g. Opus: the Lean statement; Sonnet: the app step after it), each with its own
+  environment and model line.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results
   useful to a pricing actuary with real portfolio data, under assumptions such
   data typically meet. Exploring is welcome when it is labelled as such. So
@@ -62,7 +68,8 @@ tactics.
     histories, skewed claims) or a corner of parameter space?
   - **Does it generalize?** A statement for every world, or a ranking in the
     worlds a study visits?
-  - **Model:** Opus or Sonnet, with a few words why (see "Usage").
+  - **Environment:** *lean* or *Default*, with a few words why.
+  - **Model:** Opus or Sonnet (one), with a few words why (see "Usage").
 - Edge cases get logged, not chased: a result that matters only under an
   obscure assumption gets its line in `FINDINGS.md` (or "Parked" in
   `studies/PLAN.md`) with its counterexample, and the thread moves on.
