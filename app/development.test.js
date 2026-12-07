@@ -308,3 +308,78 @@ test('yearView: years are sums of their months; the current year adds an unexpir
   const y24 = D.yearView(w24, 'total', 0, s24.tri, D.estimate(s24.tri, d24.w, { fitZ: false }));
   assert.equal(y24.unexpired, null); assert.equal(y24.m, 12); assert.equal(y24.Y, 2);
 });
+
+// ---- standard error of every ultimate (PLAN-ultimates U4, second half; S136, Finding 88)
+const SEstudy = require('../studies/runs/ultimate-se.js');
+const seDraw = (S, seed) => { const world = D.makeWorld({ S, volume: 100, levelSd: 0.15, noise: 0.3 }); return { world, data: D.draw(world, E.rng(seed)) }; };
+/** Smallest eigenvalue of a symmetric matrix by Jacobi rotations. */
+function minEig(A) {
+  const n = A.length, M = A.map((r) => r.slice());
+  for (let sweep = 0; sweep < 60; sweep++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) off += M[i][j] ** 2;
+    if (off < 1e-24) break;
+    for (let p = 0; p < n; p++) for (let q = 0; q < p; q++) {
+      if (Math.abs(M[p][q]) < 1e-300) continue;
+      const th = (M[q][q] - M[p][p]) / (2 * M[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < n; k++) { const a = M[k][p], b = M[k][q]; M[k][p] = c * a - s * b; M[k][q] = s * a + c * b; }
+      for (let k = 0; k < n; k++) { const a = M[p][k], b = M[q][k]; M[p][k] = c * a - s * b; M[q][k] = s * a + c * b; }
+    }
+  }
+  return Math.min(...M.map((r, i) => r[i]));
+}
+
+test('ultimateSE agrees with the study script (same fixed draw): ultimates and error covariances of CL, BF, Benktander', () => {
+  const { data } = seDraw(18, 7), sl = D.aggregate(data, 'cover', false)[1];
+  const a = D.ultimateSE(sl.tri, data.w), b = SEstudy.ultimateSE(sl.tri, data.w);
+  for (const M of ['cl', 'bf', 'gb']) {
+    assert.equal(a.cov[M].length, 17);
+    a.cov[M].forEach((row, i) => row.forEach((v, j) => close(v, b.cov[M][i][j], 1e-9 * Math.max(1, Math.abs(v)), `${M}[${i}][${j}]`)));
+    a.est.rows.forEach((r, i) => close(r[M], b.est.rows[i][M], 1e-9, M));
+  }
+  close(a.fit.nu2, b.fit.nu2, 1e-12, 'nu2'); close(a.fit.sigma2, b.fit.sigma2, 1e-12, 'sigma2');
+});
+
+test('ultimateSE: the covariance is symmetric and positive semi-definite, variances positive, for every method and slice', () => {
+  const { data } = seDraw(14, 3);
+  for (const [gran, k] of [['total', 0], ['cover', 0], ['coverLayer', 5]]) {
+    const R = D.ultimateSESlice(data, gran, k);
+    for (const M of ['cl', 'bf', 'gb']) {
+      const C = R.cov[M], tr = C.reduce((t, r, i) => t + r[i], 0);
+      C.forEach((row, i) => { assert.ok(row[i] > 0, `${gran} ${M} var ${i}`); row.forEach((v, j) => close(v, C[j][i], 1e-9 * (Math.abs(v) + 1), 'symmetric')); });
+      assert.ok(minEig(C) > -1e-6 * tr, `${gran} ${M} min eigenvalue ${minEig(C)} (trace ${tr})`);
+    }
+  }
+});
+
+test('ultimateSESlice: the total is the sum of the three covers fitted one by one (Finding 88); a cover is fitted as it is', () => {
+  const { data } = seDraw(14, 5), parts = D.aggregate(data, 'cover', false).map((sl) => D.ultimateSE(sl.tri, data.w)), tot = D.ultimateSESlice(data, 'total', 0);
+  assert.equal(tot.parts, 3);
+  for (const M of ['cl', 'bf', 'gb']) tot.est.rows.forEach((r, i) => { close(r[M], parts.reduce((t, q) => t + q.est.rows[i][M], 0), 1e-9, M); close(tot.cov[M][i][i], parts.reduce((t, q) => t + q.cov[M][i][i], 0), 1e-9 * tot.cov[M][i][i], 'var'); });
+  assert.equal(D.ultimateSESlice(data, 'cover', 1).parts, 1);
+});
+
+test('yearSE: the variance of an accident year is the sum of its months’ covariance block; the first month (complete) adds nothing', () => {
+  const { data } = seDraw(18, 9), R = D.ultimateSESlice(data, 'total', 0), ys = D.yearSE(R.cov, 18);
+  assert.equal(ys.length, 2);
+  for (const M of ['cl', 'bf', 'gb']) {
+    let v0 = 0; for (let i = 0; i < 11; i++) for (let j = 0; j < 11; j++) v0 += R.cov[M][i][j];   // months 1..11 are rows 0..10
+    close(ys[0][M], Math.sqrt(v0), 1e-9 * Math.sqrt(v0), 'year 1');
+    let v1 = 0; for (let i = 11; i < 17; i++) for (let j = 11; j < 17; j++) v1 += R.cov[M][i][j];
+    close(ys[1][M], Math.sqrt(v1), 1e-9 * Math.sqrt(v1), 'year 2');
+  }
+  assert.equal(D.totalSE({ cl: [[4, 1], [1, 9]] }).cl, Math.sqrt(15));
+});
+
+test('SE_CAS: the coverage numbers shown on the page are the ones in the S136 output (part b)', () => {
+  const fs = require('fs'), path = require('path'), f = path.join(__dirname, '../studies/runs/ultimate-se.out.txt');
+  if (!fs.existsSync(f)) return;
+  const txt = fs.readFileSync(f, 'utf8');
+  for (const [meas, label] of [['incur', 'incurred'], ['paid', 'paid']]) {
+    const part = txt.split('--- (b)').find((s) => s.startsWith(` CAS workers' comp, ${label}`));
+    assert.ok(part, label);
+    const rowOf = (name) => part.split('\n').find((l) => l.startsWith(name)).split('|').slice(1).map((c) => c.trim().split(/\s+/).map((x) => parseFloat(x)));   // [mack, macks, cl, bf, gb] × [±1, ±2, rms z]
+    const map = { 'lag 1–3': 'lag 1-3', 'lag 4–6': 'lag 4-6', 'lag 7–9': 'lag 7-9', 'all years': 'all company-AYs', 'company total': 'company total' };
+    for (const [name, vals] of D.SE_CAS[meas].bands) { const r = rowOf(map[name]); [2, 3, 4].forEach((c, i) => assert.deepEqual(vals[i], r[c], `${meas} ${name} ${i}`)); }
+    assert.ok(part.includes(`${D.SE_CAS[meas].n} companies`));
+  }
+});

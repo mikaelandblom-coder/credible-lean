@@ -85,9 +85,46 @@
       const head = `<tr><th>Acc. ${un}</th><th>${R ? 'Latest' : 'Today'}</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>${R ? '10-year value' : 'True'}</th></tr>`;
       $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${dvLab(r.s)}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(R ? dvReal.final[r.s] : DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
       if (!R) dvYears(est, sl, w);
+      dvSE(sl, w);
     const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
       $('dv-ult-note').textContent = `${(R ? dvReal.S : dvData.S) - 1} accident ${un}s still developing (the oldest is complete by definition${R ? ', here: its lag-10 value is used as is' : ''}). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of ${R ? 'premium' : 'volume'}${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
         (dvf.fitZ ? (f && f.ok ? ` Fitted moments (γ̂, ĉ, ŝ², τ̂²) = ${f.theta.map((x) => x.toPrecision(3)).join(', ')}${f.theta.some((x) => x < 0) ? ' (a negative variance estimate is possible: the estimator is unbiased, not constrained)' : ''}. ${nb} of ${est.rows.length} Ẑ outside [0, 1]${dvf.clip ? ' (clipped in the blend)' : ' (used as fitted)'}.` : ' The pooled fit is singular for this triangle: Ẑ not available.') : '');
+    }
+    // Ultimate ± standard error (PLAN-ultimates U4; app/development.js: ultimateSE, S136, Finding 88).
+    const SE_M = ['cl', 'bf', 'gb'], SE_NAMES = { cl: 'CL', bf: 'BF', gb: 'Benktander' };
+    const pm = (v, se) => `${dvFmt(v)} <span class="sub">± ${dvFmt(se)}</span>`;
+    function dvSE(sl, world) {
+      const R = dvr.on, un = dvUnit(), note = $('dv-se-note'), covEl = $('dv-se-cov'); covEl.innerHTML = '';
+      let r = null, why = '';
+      if (R && dvr.company === 'all') why = 'The spread is fitted one company at a time (a mixed total undercovers, Finding 88). Pick one company above to see it.';
+      else {
+        try {
+          r = R ? DV.ultimateSE(dvReal.tri, dvReal.w) : DV.ultimateSESlice(dvData, dvs.gran, dvs.slice);
+          if (!r.est.rows.every((x) => SE_M.every((M) => Number.isFinite(x[M]) && r.cov[M][x.s - 1][x.s - 1] > 0))) { r = null; why = 'The spread is not available for this triangle (a first-development value is not positive, or the fit is degenerate).'; }
+        } catch (e) { r = null; why = 'The spread is not available for this triangle.'; }
+      }
+      if (!r) { $('dv-se').innerHTML = ''; $('dv-se-yr').innerHTML = ''; note.textContent = why; return; }
+      const se = (M, i) => Math.sqrt(r.cov[M][i][i]), truthOf = R ? (x) => dvReal.final[x.s] : (x) => DV.truth(world, dvs.gran, dvs.slice, x.s);
+      const head = `<tr><th>Acc. ${un}</th>${SE_M.map((M) => `<th>${SE_NAMES[M]} ± SE</th>`).join('')}<th>${R ? '10-year value' : 'True'}</th></tr>`;
+      $('dv-se').innerHTML = `<table><thead>${head}</thead><tbody>` + r.est.rows.map((x, i) => `<tr><td>${dvLab(x.s)}</td>${SE_M.map((M) => `<td>${pm(x[M], se(M, i))}</td>`).join('')}<td>${dvFmt(truthOf(x))}</td></tr>`).join('') + '</tbody></table>';
+      let yearTxt = '';
+      if (R) {   // the company's total over its accident years, from the full covariance
+        const t = DV.totalSE(r.cov), sum = (M) => r.est.rows.reduce((a, x) => a + x[M], 0), tr = r.est.rows.reduce((a, x) => a + truthOf(x), 0);
+        $('dv-se-yr').innerHTML = `<table><thead><tr><th>All ${dvReal.S - 1} developing years</th>${SE_M.map((M) => `<th>${SE_NAMES[M]} ± SE</th>`).join('')}<th>10-year value</th></tr></thead><tbody><tr><td>Sum</td>${SE_M.map((M) => `<td>${pm(sum(M), t[M])}</td>`).join('')}<td>${dvFmt(tr)}</td></tr></tbody></table>`;
+        const cv = DV.SE_CAS[dvr.measure], c = (v) => `${v[0]}% / ${v[1]}%`;
+        covEl.innerHTML = `<p style="margin:8px 0 2px"><b>Not calibrated on this data.</b> How often the 10-year value fell within ±1 SE / ±2 SE, ${cv.n} CAS companies, each cut at the latest diagonal (S136; a calibrated SE gives 68% / 95%):</p>` +
+          `<table><thead><tr><th>Seen lag</th>${SE_M.map((M) => `<th>${SE_NAMES[M]}</th>`).join('')}<th>Error ÷ SE (typical)</th></tr></thead><tbody>` +
+          cv.bands.map(([lab, v]) => `<tr><td>${lab}</td>${v.map((x) => `<td>${c(x)}</td>`).join('')}<td>${Math.min(...v.map((x) => x[2])).toFixed(2)}–${Math.max(...v.map((x) => x[2])).toFixed(2)}</td></tr>`).join('') + '</tbody></table>' +
+          `<p class="sub" style="margin:4px 0 0">${dvr.measure === 'paid' ? '<b>Paid: about 1.8× too narrow</b> (error ÷ SE 1.7–1.9, the realized correlation between years is about twice the model’s). Read ± SE as a floor, not a 68% band.' : 'Incurred: about right for young lags, too wide for mature ones (error ÷ SE below 1); the company total is near 71% / 94%.'} The target is the 10-year value, which is not final.</p>`;
+        yearTxt = `Accident years are the rows; the total’s SE uses the covariance between years.`;
+      } else {
+        const yv = DV.yearView(world, dvs.gran, dvs.slice, sl.tri, r.est), ys = DV.yearSE(r.cov, dvs.S), u = yv.unexpired;
+        $('dv-se-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th>${SE_M.map((M) => `<th>${SE_NAMES[M]} ± SE</th>`).join('')}<th>True</th></tr></thead><tbody>` +
+          yv.rows.map((x, i) => `<tr><td>Year ${x.y + 1}${i === yv.Y - 1 ? (u ? ' (earned part)' : ' (latest)') : ''}</td><td>${x.months}</td>${SE_M.map((M) => `<td>${pm(x[M], ys[i][M])}</td>`).join('')}<td>${dvFmt(x.truth)}</td></tr>`).join('') + '</tbody></table>';
+        yearTxt = `An accident year’s SE comes from the summed covariance of its months, not from adding the months’ SEs.${u ? ` <b>The unexpired part of the current year (${u.months} month${u.months === 1 ? '' : 's'}, an expectation with no data) has no SE here</b>: the year in progress shows its earned part only.` : ''}`;
+        covEl.innerHTML = `<p class="sub" style="margin:8px 0 0">Calibrated in this world (S136, 1000 draws, ${r.parts > 1 ? 'each cover fitted and added' : 'this slice fitted as it is'}): ±1 SE covers 64–69% and ±2 SE 93–95% of the realized ultimates, per month and per accident year. A different world (heavier tails, unequal volumes) is not covered by that check.</p>`;
+      }
+      note.innerHTML = `${R ? 'Real data: ' : ''}Each cell is ultimate ± one standard error, error = estimate − what the ${R ? 'year’s 10-year value turns out to be' : 'period finally reaches (the realized cumulative)'}. ${yearTxt}${!R && r.parts > 1 ? ' The total is fitted cover by cover, so its ultimates are the sums of the covers’ and differ slightly from the table above.' : ''}`;
     }
     // Accident years (PLAN-ultimates U2): the months added up, and the year in progress = earned part + unexpired part (an expectation).
     function dvYears(est, sl, world) {

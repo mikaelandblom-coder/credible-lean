@@ -144,7 +144,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   EBLUP; log in `studies/literature.md`). Edge cases get a Finding line, not a thread.
   Done when: `Dv.estimate` takes no φ; accuracy on the simulated world is not worse
   than with φ told, or the loss is stated as a number.
-- [ ] **U4 A spread on every ultimate** (Opus to derive, then Sonnet to show). Per accident
+- [x] **U4 A spread on every ultimate** (Opus to derive, then Sonnet to show). Per accident
   year: ultimate ± standard error from the triangle alone (Mack-type process + parameter
   error for CL; the BF / Benktander variance from Finding 81's delta method), plus the
   correlation between years' errors. Check calibration before it is shown (a spread that
@@ -172,6 +172,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   `app/development.js` with tests, show the delta SE for CL / BF / Benktander, fitted per cover when the slice is the total; on the CAS
   data show the S136 coverage beside it; accident-year SEs from the covariance (`yearView`); the unexpired part of the current year has no SE
   yet (say so). Not the raw Mack SE (tail).
+  *Second half done 2026-12-07 (Sonnet):* `ultimateSE` (delta method only), `ultimateSESlice` (total = each cover fitted, ultimates and covariances added), `yearSE`, `totalSE`, `SE_CAS` moved into `app/development.js` with 5 tests (agrees with `studies/runs/ultimate-se.js` on a fixed draw; covariance symmetric and PSD; the total is the sum of the covers; year SE from the summed block; `SE_CAS` equals the S136 output). Page: card "Ultimate ± standard error" in `app/ui-development.js` (`dvSE`): per accident month and per accident year (`yearView` rows, SE from the summed covariance) for CL, BF, Benktander; the unexpired part of the current year has no SE (said on the page). CAS: one company at a time (the pooled "All companies" sum is not fitted: a mixed total undercovers, Finding 88; the page says so), S136's coverage shown beside the SE and labelled not calibrated (paid about 1.8× too narrow). The SE table's total-slice ultimates are the sums of the covers', so they differ slightly from the table above it (said on the page).
 - [ ] **U5 Ultimates into pricing** (**Opus**, the main prize). Treat a young year's
   ultimate as a **noisy observation** of its cohort mean: extra noise variance (U4's SE²)
   on top of `s²/w`, correlated across years. This is the existing credibility core with

@@ -487,5 +487,119 @@
     return { Y, m, rows, unexpired, current };
   }
 
-  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView };
+  // ------------------------------------------------------------------------------------------------ standard error of every ultimate
+  // PLAN-ultimates U4 (second half): moved from studies/runs/ultimate-se.js (S136, Finding 88; derivation in notes/ultimate-se.md).
+  // ONE delta method for CL, BF and Benktander (Z = p̂) under the additive model of the increments with a random level (Mack 2008's BF model
+  // plus Bühlmann–Straub's level variance, moments only): E[X_sk | U_s] = U_s y_k, Var = w_s s_k², E U_s = ρ w_s, Var U_s = ν² w_s².
+  // Error e_s = g_s(D) − T_s; to first order Cov(e_s, e_t) = g_s'Σg_t − g_s'c_t − g_t'c_s + [s = t] Var T_s (gradients by finite differences).
+  // Raw Mack (1993) is NOT here: calibrated up to age 9, it fails in the tail (S136). No number is set by hand: y, ρ, σ², ν² come from the triangle.
+
+  /** Parameters of the additive model from the triangle: y (pattern increments), s2 per column, nu2, rho. */
+  function additiveFit(tri, w, est) {
+    const S = tri.length, P = est.pattern.P, y = P.map((v, k) => v - (k ? P[k - 1] : 0)), rho = est.rho;
+    const lev = []; for (let s = 0; s < S; s++) { const a = S - 1 - s; lev.push(tri[s][a] / P[a]); }   // the year's own CL level U_s
+    // s_k² = σ² |y_k| (one scale for all columns): σ² from the residuals around the year's own CL level, leverage-corrected.
+    const ymax = Math.max(...y.map(Math.abs)), ya = y.map((v) => Math.max(Math.abs(v), 1e-3 * ymax));
+    let num = 0, dof = 0;
+    for (let s = 0; s < S; s++) {
+      const a = S - 1 - s; if (a < 1) continue;
+      for (let k = 0; k <= a; k++) {
+        const X = tri[s][k] - (k ? tri[s][k - 1] : 0), r = X - lev[s] * y[k];
+        num += r * r / (w[s] * ya[k]); dof += 1 - Math.min(0.95, Math.max(0, ya[k] / Math.abs(P[a])));
+      }
+    }
+    const sigma2 = dof > 0 ? num / dof : 0, s2 = ya.map((v) => sigma2 * v);
+    // ν²: weighted moment estimator on the CL loss ratios L_s = U_s / w_s, Var L_s = ν² + v_s, v_s = Σ_{k≤a} s_k² / (w_s p_s²); clipped at 0.
+    let A = 0, Pi = 0, Pi2 = 0, PV = 0, P2V = 0;
+    for (let s = 0; s < S; s++) {
+      const a = S - 1 - s, p = P[a]; if (!(p > 0)) continue;
+      let sk = 0; for (let k = 0; k <= a; k++) sk += s2[k];
+      const L = lev[s] / w[s], v = sk / (w[s] * p * p), pi = w[s] * p;
+      A += pi * (L - rho) ** 2; Pi += pi; Pi2 += pi * pi; PV += pi * v; P2V += pi * pi * v;
+    }
+    const nu2 = Math.max(0, (A - PV + P2V / Pi) / (Pi - Pi2 / Pi));
+    return { y, s2, sigma2, nu2, rho };
+  }
+
+  /** Delta-method error covariance (rows of est.rows = accident periods 1..S−1) of each method in Ms ⊂ {cl, bf, gb}. */
+  function deltaCov(tri, w, est, fit, Ms) {
+    const S = tri.length, rows = est.rows, m = rows.length, { y, s2, nu2 } = fit;
+    const cells = []; for (let u = 0; u < S; u++) for (let k = 0; k <= S - 1 - u; k++) cells.push([u, k]);
+    const base = Object.fromEntries(Ms.map((M) => [M, rows.map((r) => r[M])]));
+    const G = Object.fromEntries(Ms.map((M) => [M, rows.map(() => new Array(cells.length).fill(0))]));
+    let scale = 0, nC = 0; for (const [u, k] of cells) { scale += Math.abs(tri[u][k]); nC++; }
+    const h = 1e-6 * Math.max(1e-12, scale / nC);
+    cells.forEach(([u, k], i) => {   // bump increment (u, k): every later cumulative of the year moves with it
+      const t2 = tri.map((row) => row.slice());
+      for (let j = k; j <= S - 1 - u; j++) t2[u][j] += h;
+      const e2 = estimate(t2, w, { fitZ: false });
+      for (const M of Ms) for (let r = 0; r < m; r++) G[M][r][i] = (e2.rows[r][M] - base[M][r]) / h;
+    });
+    // Σ is block-diagonal by year u: ν² w_u² y_k y_j + [k = j] w_u s_k².  c_t(u, k) = [u = t](ν² w_t² y_k + w_t s_k²).
+    const varT = (t) => { let v = nu2 * w[t] * w[t]; for (let k = 0; k < S; k++) v += w[t] * s2[k]; return v; };
+    const start = []; let idx = 0; for (let u = 0; u < S; u++) { start.push(idx); idx += S - u; }
+    const out = {};
+    for (const M of Ms) {
+      const g = G[M], C = Array.from({ length: m }, () => new Array(m).fill(0));
+      const gy = g.map((gr) => Array.from({ length: S }, (_, u) => { let a = 0; for (let k = 0; k <= S - 1 - u; k++) a += gr[start[u] + k] * y[k]; return a; }));
+      const gc = (r, t) => { let a = 0; for (let k = 0; k <= S - 1 - t; k++) a += g[r][start[t] + k] * (nu2 * w[t] * w[t] * y[k] + w[t] * s2[k]); return a; };
+      for (let r = 0; r < m; r++) for (let q = 0; q <= r; q++) {
+        let a = 0;
+        for (let u = 0; u < S; u++) {
+          a += nu2 * w[u] * w[u] * gy[r][u] * gy[q][u];
+          let b = 0; for (let k = 0; k <= S - 1 - u; k++) b += g[r][start[u] + k] * g[q][start[u] + k] * s2[k];
+          a += w[u] * b;
+        }
+        a += -gc(r, rows[q].s) - gc(q, rows[r].s) + (r === q ? varT(rows[q].s) : 0);
+        C[r][q] = C[q][r] = a;
+      }
+      out[M] = C;
+    }
+    return out;
+  }
+
+  /** One triangle: the estimates and the error covariance of CL, BF and Benktander (the delta method only). */
+  function ultimateSE(tri, w) {
+    const est = estimate(tri, w, { fitZ: false }), fit = additiveFit(tri, w, est);
+    return { est, fit, cov: deltaCov(tri, w, est, fit, ['cl', 'bf', 'gb']), parts: 1 };
+  }
+
+  /** Independent parts (covers) fitted separately, ultimates and covariances added (Finding 88: the sum of one-cover fits is calibrated; one fit to a mixed total is not). */
+  function ultimateSEParts(Rs) {
+    const rows = Rs[0].est.rows.map((r, i) => Object.assign({}, r, Object.fromEntries(['cl', 'bf', 'gb', 'x', 'mu'].map((M) => [M, Rs.reduce((t, q) => t + q.est.rows[i][M], 0)]))));
+    const cov = Object.fromEntries(['cl', 'bf', 'gb'].map((M) => [M, Rs[0].cov[M].map((row, i) => row.map((_, j) => Rs.reduce((t, q) => t + q.cov[M][i][j], 0)))]));
+    return { est: { rows, rho: Rs.reduce((t, q) => t + q.est.rho, 0), pattern: Rs[0].est.pattern }, fit: { nu2: Rs.map((q) => q.fit.nu2) }, cov, parts: Rs.length };
+  }
+
+  /** The SE of one slice of a draw: the total is fitted cover by cover and added; a cover or a cover × layer is fitted as it is. */
+  function ultimateSESlice(data, gran, k) {
+    if (gran === 'total') return ultimateSEParts(aggregate(data, 'cover', false).map((sl) => ultimateSE(sl.tri, data.w)));
+    return ultimateSE(aggregate(data, gran, false)[k].tri, data.w);
+  }
+
+  /** SE per accident year from the covariance of the months (rows s = 1..S−1; month 0 is complete): Var = sum of the block of that year's months. */
+  function yearSE(cov, S, per) {
+    const P = per || 12, Y = Math.ceil(S / P), out = [];
+    for (let y = 0; y < Y; y++) {
+      const idx = []; for (let s = Math.max(1, P * y); s <= Math.min(P * y + P - 1, S - 1); s++) idx.push(s - 1);
+      const v = {}; for (const M of Object.keys(cov)) { let t = 0; for (const i of idx) for (const j of idx) t += cov[M][i][j]; v[M] = Math.sqrt(Math.max(0, t)); }
+      out.push(v);
+    }
+    return out;
+  }
+
+  /** SE of the sum of all rows (a company's total over its accident years). */
+  const totalSE = (cov) => Object.fromEntries(Object.keys(cov).map((M) => [M, Math.sqrt(Math.max(0, cov[M].reduce((t, row) => t + row.reduce((a, b) => a + b, 0), 0)))]));
+
+  /**
+   * Coverage of ultimate ± SE on the CAS workers' comp companies, from S136 (studies/runs/ultimate-se.out.txt, part (b)): each company's triangle
+   * cut at the latest diagonal, target its lag-10 value (not final). Share of company-years with |error| ≤ 1 SE and ≤ 2 SE (normal: 68% / 95%)
+   * and rms(error / SE) (1 = calibrated, > 1: SE too small). Order cl, bf, gb. NOT calibrated: shown beside the SE as a warning.
+   */
+  const SE_CAS = {
+    incur: { n: 62, bands: [['lag 1–3', [[73, 94, 1.13], [73, 92, 1.18], [74, 94, 1.13]]], ['lag 4–6', [[90, 97, 0.78], [90, 97, 0.80], [90, 97, 0.78]]], ['lag 7–9', [[98, 99, 0.46], [97, 100, 0.40], [98, 99, 0.46]]], ['all years', [[87, 97, 0.84], [87, 96, 0.86], [87, 97, 0.84]]], ['company total', [[71, 94, 1.16], [71, 94, 1.16], [71, 94, 1.16]]]] },
+    paid: { n: 58, bands: [['lag 1–3', [[44, 75, 2.11], [43, 80, 1.81], [40, 76, 2.08]]], ['lag 4–6', [[53, 82, 1.81], [56, 87, 1.66], [53, 84, 1.81]]], ['lag 7–9', [[69, 89, 1.65], [70, 88, 1.71], [69, 89, 1.65]]], ['all years', [[55, 82, 1.87], [56, 85, 1.73], [54, 83, 1.86]]], ['company total', [[39, 61, 2.74], [23, 63, 2.64], [30, 65, 2.66]]]] },
+  };
+
+  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
 });

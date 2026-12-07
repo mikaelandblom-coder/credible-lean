@@ -1,7 +1,7 @@
 # A standard error for every ultimate (PLAN-ultimates U4)
 
 2026-12-07. Derivation behind study S136 (`studies/runs/ultimate-se.js`); literature in
-`studies/literature.md` §10ba. Moments only, no distribution. Display (U4 second half) not done.
+`studies/literature.md` §10ba. Moments only, no distribution. Display done 2026-12-07 (`app/development.js`: `ultimateSE`, `ultimateSESlice`, `yearSE`; `app/ui-development.js`: `dvSE`).
 
 ## 1. Two models of a triangle
 

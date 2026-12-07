@@ -620,6 +620,18 @@ tr.hl td { background: var(--grid); }
     </details>
   </section>
 
+  <section class="card" id="dv-se-card" aria-labelledby="h-dv-se">
+    <h2 id="h-dv-se">Ultimate ± standard error <span class="sub">from the triangle alone</span></h2>
+    <div class="tablewrap" id="dv-se"></div>
+    <div class="tablewrap" id="dv-se-yr"></div>
+    <div id="dv-se-cov"></div>
+    <p class="sub" style="margin:4px 0 0" id="dv-se-note"></p>
+    <details class="more"><summary>How the spread is built</summary>
+      <p>One delta method for all three estimators. The triangle is read as increments with mean (level of the accident period) × (pattern) and a noise that grows with the pattern; the level varies between periods around the Cape Cod rate. Everything is fitted from the triangle: the pattern, the noise scale and the between-period level variance (no number is set by hand). The error of an ultimate, estimate minus what the period finally reaches, then has three parts: noise in the months still to come, the period’s own level (for BF, which ignores the data), and the estimation error of the pattern and the rate. The last part is shared between periods, so the errors of neighbouring periods are positively correlated; an accident year’s SE adds up the whole covariance, not the variances. The raw Mack formula is not used: it is fine up to development age 9 but too narrow in the tail.</p>
+      <p>When the slice is the total, each cover is fitted and its ultimates and covariances are added (the covers’ level shocks are independent). Fitting the mixed total as one triangle undercovers (Finding 88).</p>
+    </details>
+  </section>
+
   <section class="card" aria-labelledby="h-dv-many">
     <div class="flexhead"><h2 id="h-dv-many" style="margin:0">Accuracy <span class="sub" id="dv-many-h">many draws</span></h2></div>
     <label class="check" id="dv-fitz-row"><input type="checkbox" id="dv-fitz"> Pooled Ẑ <span class="sub">(MINQUE; φ told (0.5), not fitted; a little slower)</span></label>
