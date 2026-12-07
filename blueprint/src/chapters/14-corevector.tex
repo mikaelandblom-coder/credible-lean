@@ -1929,6 +1929,15 @@ severity) are such predictors, and so is the matrix blend.
   clipped at zero). There the fit's error is mostly the noise shape's miss over maturity. Numerical only (app).
 \end{remark}
 
+\begin{remark}[Finding 87: a noise shape fitted over maturity]
+  On incurred built from reported claims the actual noise times $w_jp_{jk}$ is a power of the maturity, $\propto
+  p_{jk}^{\gamma_k}$, to within 1.5\%. Fitting $\bar S_{jkk} = \Sigma_{kk}\,\mathrm{sfac}_{jkk}\,p_{jk}^{\gamma_k}$, with
+  $\gamma_k$ profiled by the residual sum of squares of the same moment regression (a log-linear generalized variance
+  function), removes the shape bias: the limit's error equals the floor to within 10\%, and the simulated error of all
+  three fits halves, close to Cape Cod. Where the volume shape is right the extra parameter is poorly identified, so it
+  is used only behind the persistence test. Numerical only (app).
+\end{remark}
+
 \begin{remark}[Finding 66: where to put a large-loss cap]
   A cap at $c$ is the split at $c$ with the top layer at $z = 0$; at a fixed cut its MSE is
   Lemma~\ref{lem:layers_mse_diagonal}, and Gisler's semi-linear premium (the best linear one in the capped mean

@@ -20,7 +20,7 @@
  * Development tab's other panels score against.
  *
  * Noise that persists across a month's development months (incurred built from reported claims): `persistence` tests for it,
- * `acrossNoise` fits the noise scale from the spread across accident months; fit(data, { noise: 'auto' }) (Finding 85).
+ * `acrossNoise` fits the noise scale from the spread across accident months; fit(data, { noise: 'auto' }) (Finding 85), with a noise shape fitted over maturity by { shape: 'power' } (Finding 87).
  *
  * One file, run by the page and by the tests under Node (app/slices.test.js). Uses engine.js, development.js, layers.js.
  */
@@ -203,25 +203,53 @@
    * (normal fourth moments), refitted twice from Σ̃ = the within estimate, Λ̃ = 0. A variance below the within estimate is
    * raised to it (the within-month noise is a part of the total). Overwrites Sig's entries in `pairs`; Λ̂ follows from `lamHat`.
    * Weakly identified when the noise is small next to Λ and most months are nearly complete (sfacⱼ nearly constant): there the
-   * slope's SE reaches 30σ², so use it where the noise persists (`persistence`), not by default. Returns { raw, se, within }.
+   * slope's SE reaches 30σ², so use it where the noise persists (`persistence`), not by default.
+   * opts.shape = 'power' (with opts.p, the pattern pⱼₖ): the shape gets one parameter per slice, S̄ⱼₖₖ = Σₖₖ·sfacⱼₖₖ·pⱼₖ^γₖ
+   * (cross terms pⱼₐ^{γₐ/2}pⱼᵦ^{γᵦ/2}), a log-linear generalized variance function in the maturity (Maples, Bell & Huang 2009
+   * use one in the sample size). γₖ is profiled: for each γ the same WLS on (c, g(γ)), γ minimizing the weighted residual sum
+   * of squares (grid on [−1, 2], then halving steps), within each reweighting pass. On incurred built from claims the actual
+   * noise·wp is a power of p to 1.5% (γ 0.3–0.8; Finding 87); where the default shape is right (γ = 0) and the noise small
+   * next to Λ the extra parameter is poorly identified, so use it behind the persistence pretest.
+   * Returns { raw, se, within, gamma, sfac } (sfac the fitted shape, sfac0 itself without 'power').
    */
-  function acrossNoise(Sig, y, sfac, pi, pairs) {
+  function acrossNoise(Sig, y, sfac0, pi, pairs, opts) {
+    const o = opts || {}, power = o.shape === 'power' && o.p, gam = new Array(P).fill(0);
+    let sfac = sfac0;
     const J = y.length, p2 = sum(pi.map((x) => x * x)), cj = pi.map((x) => 1 - 2 * x + p2);
-    const gj = (a, b) => { const m = sum(pi.map((x, l) => x * x * sfac[l][a][b])); return pi.map((x, j) => (1 - 2 * x) * sfac[j][a][b] + m); };
+    const gOf = (F, a, b) => { const m = sum(pi.map((x, l) => x * x * F[l][a][b])); return pi.map((x, j) => (1 - 2 * x) * F[j][a][b] + m); };
+    const gj = (a, b) => gOf(sfac, a, b);
     const ybar = y[0].map((_, k) => sum(y.map((r, j) => pi[j] * r[k]))), e = y.map((r) => r.map((x, k) => x - ybar[k]));
     const within = Sig.map((r) => r.slice()), lam = new Array(P).fill(0), sig = Sig.map((r, k) => r[k]), raw = sig.slice(), se = new Array(P).fill(Infinity);
     // WLS of the cross-products on (c, g); with weights 1/Var(d) (Var(eₐ²) ≈ 2V², Var(eₐeᵦ) ≈ VₐVᵦ) the slope's SE is √(k·s₁₁/det).
-    const reg = (a, b, wt, k) => {
-      const g = gj(a, b);
+    const reg = (a, b, wt, k, gv) => {
+      const g = gv || gj(a, b);
       let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
       for (let j = 0; j < J; j++) { const d = e[j][a] * e[j][b], o = wt[j]; s11 += o * cj[j] ** 2; s12 += o * cj[j] * g[j]; s22 += o * g[j] ** 2; t1 += o * cj[j] * d; t2 += o * g[j] * d; }
       const det = s11 * s22 - s12 * s12;
       return det > 1e-12 * s11 * s22 ? { L: (s22 * t1 - s12 * t2) / det, S: (s11 * t2 - s12 * t1) / det, se: Math.sqrt(k * s11 / det) } : { L: 0, S: within[a][b], se: Infinity };
     };
     const V = (k) => { const g = gj(k, k); return cj.map((c, j) => Math.max(lam[k], 0) * c + sig[k] * g[j]); };
-    for (let it = 0; it < 3; it++) for (let k = 0; k < P; k++) {
+    // opts.shape = 'power': per slice one more parameter, S̄ⱼₖ = Σₖₖ·sfacⱼₖₖ·pⱼₖ^γₖ (a log-linear GVF in the maturity), γₖ profiled
+    // by the weighted residual sum of squares of the cross-products (weights fixed within a pass), on a grid then refined.
+    const gamDiag = (k, gk) => sfac0.map((F, j) => F[k][k] * Math.pow(o.p[j][k], gk));
+    const regPow = (k, wt, gk) => {
+      const Fk = gamDiag(k, gk), m = sum(pi.map((x, l) => x * x * Fk[l])), g = pi.map((x, j) => (1 - 2 * x) * Fk[j] + m), r = reg(k, k, wt, 2, g);
+      let rss = 0;
+      for (let j = 0; j < J; j++) rss += wt[j] * (e[j][k] * e[j][k] - r.L * cj[j] - r.S * g[j]) ** 2;
+      return Object.assign(r, { rss: r.S > 0 && Number.isFinite(r.se) ? rss : Infinity, g });
+    };
+    const gridG = Array.from({ length: 41 }, (_, i) => -1 + i * 0.075);  // γ ∈ [−1, 2]
+        for (let it = 0; it < 3; it++) for (let k = 0; k < P; k++) {
       if (!(within[k][k] > 0)) continue;
-      const r = reg(k, k, V(k).map((x) => 1 / (x * x)), 2);
+      const wt = V(k).map((x) => 1 / (x * x));
+      let r;
+      if (power) {
+        let best = gridG.reduce((bg, gk) => { const t = regPow(k, wt, gk); return t.rss < bg.rss ? Object.assign(t, { gk }) : bg; }, { rss: Infinity, gk: 0 });
+        if (Number.isFinite(best.rss)) for (let h = 0.0375; h > 1e-3; h /= 2) for (const gk of [best.gk - h, best.gk + h]) { const t = regPow(k, wt, gk); if (t.rss < best.rss) best = Object.assign(t, { gk }); }
+        else best = Object.assign(regPow(k, wt, 0), { gk: 0 });
+        gam[k] = best.gk; r = best;
+        sfac = sfac0.map((F, j) => F.map((row, a) => row.map((f, b) => f * Math.pow(o.p[j][a], gam[a] / 2) * Math.pow(o.p[j][b], gam[b] / 2))));
+      } else r = reg(k, k, wt, 2);
       lam[k] = r.L; raw[k] = r.S; se[k] = r.se; sig[k] = Math.max(r.S, within[k][k]);  // weights need a positive variance
     }
     const final = raw.map((x, k) => (within[k][k] > 0 ? Math.max(x, within[k][k]) : x));
@@ -232,7 +260,7 @@
       const r = reg(a, b, Vk[a].map((x, j) => 1 / (x * Vk[b][j])), 1);
       Sig[a][b] = Sig[b][a] = r.S;
     }
-    return { raw, se, within: within.map((r, k) => r[k]) };
+    return { raw, se, within: within.map((r, k) => r[k]), gamma: gam, sfac };
   }
 
   /**
@@ -287,6 +315,9 @@
    * the 2–3× trend over maturity. Returns moments for `risk`/`verdict` with the fit's limit (Λ*, Σ*, S̄* = Σ*∘sfac),
    * noiseFit 'across', and `truth` (Λ, actual S̄): `risk` then scores the limit's blend against the truth (err includes the
    * shape bias) and prices the fit around it; `oracle`, the truth as known moments (its joint err is the floor).
+   * opts.shape = 'power': the limit of `acrossNoise`'s power shape (γ profiled on the expected cross-products; returns gamma).
+   * Its err is the floor to 10% (Finding 87); `risk`'s first-order price is then far too high (γ's estimation not in it, and
+   * c and g(γ) nearly collinear).
    */
   function coupledMoments(world, opts) {
     const o = opts || {}, base = trueMoments(world), { S, w, params } = world;
@@ -308,16 +339,36 @@
     const EA = zeros(P), Ee = G.map((Gj, j) => Gj.map((r, a) => r.map((x, b) => (1 - 2 * pi[j]) * x + sum(G.map((Gl, l) => pi[l] * pi[l] * Gl[a][b])))));
     Ee.forEach((Ej, j) => { for (let a = 0; a < P; a++) for (let b = 0; b < P; b++) EA[a][b] += pi[j] * Ej[a][b]; });
     // The limit: start from the actual noise's mean scale, refit the weights from the limit itself.
+    // opts.shape = 'power' (`acrossNoise`'s log-linear GVF): γₖ minimizes the weighted residual sum of squares of E[eⱼₖ²] on
+    // (cⱼ, gⱼ(γ)), the population version of the profile.
+    const power = o.shape === 'power', gam = new Array(P).fill(0), p2 = sum(pi.map((x) => x * x)), cj = pi.map((x) => 1 - 2 * x + p2);
+    const gOfF = (F, k, j) => (1 - 2 * pi[j]) * F[j][k][k] + sum(pi.map((x, l) => x * x * F[l][k][k]));  // acrossNoise's gⱼ, diagonal
+    const shaped = () => base.sfac.map((F, j) => F.map((r, a) => r.map((f, b) => f * Math.pow(base.p[j][a], gam[a] / 2) * Math.pow(base.p[j][b], gam[b] / 2))));
     let lim = { Lam, Sig: diagM(Array.from({ length: P }, (_, k) => sum(Sbar.map((Sb, j) => Sb[k][k] / base.sfac[j][k][k])) / Sbar.length)), sfac: base.sfac, pi };
     for (let it = 0; it < 4; it++) {
-      const alpha = acrossAlpha(lim, pairs), Sig = zeros(P);
+      if (power) for (let k = 0; k < P; k++) {
+        const g0 = gam[k], Vk = cj.map((c, j) => Math.max(lim.Lam[k][k], 0) * c + lim.Sig[k][k] * gOfF(lim.sfac, k, j)), o2 = Vk.map((x) => 1 / (x * x));
+        const rss = (gk) => {
+          const Fk = base.sfac.map((F, j) => F[k][k] * Math.pow(base.p[j][k], gk)), m2 = sum(pi.map((x, l) => x * x * Fk[l])), g = pi.map((x, j) => (1 - 2 * x) * Fk[j] + m2);
+          let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
+          cj.forEach((c, j) => { const d = Ee[j][k][k]; s11 += o2[j] * c * c; s12 += o2[j] * c * g[j]; s22 += o2[j] * g[j] * g[j]; t1 += o2[j] * c * d; t2 += o2[j] * g[j] * d; });
+          const det = s11 * s22 - s12 * s12, L = (s22 * t1 - s12 * t2) / det, Sv = (s11 * t2 - s12 * t1) / det;
+          return sum(cj.map((c, j) => o2[j] * (Ee[j][k][k] - L * c - Sv * g[j]) ** 2));
+        };
+        let best = g0, bv = rss(g0);
+        for (let i = 0; i <= 40; i++) { const gk = -1 + 0.075 * i, v2 = rss(gk); if (v2 < bv) { bv = v2; best = gk; } }
+        for (let h = 0.0375; h > 1e-4; h /= 2) for (const gk of [best - h, best + h]) { const v2 = rss(gk); if (v2 < bv) { bv = v2; best = gk; } }
+        gam[k] = best;
+      }
+      const sf = power ? shaped() : base.sfac;
+      const alpha = acrossAlpha(Object.assign({}, lim, { sfac: sf }), pairs), Sig = zeros(P);
       pairs.forEach(([a, b], q) => { Sig[a][b] = Sig[b][a] = sum(alpha[q].map((x, j) => x * Ee[j][a][b])); });
-      const Sb = base.sfac.map((F) => F.map((r, a) => r.map((f, b) => f * Sig[a][b])));
+      const Sb = sf.map((F) => F.map((r, a) => r.map((f, b) => f * Sig[a][b])));
       const L = EA.map((r, a) => r.map((x, b) => (x - sum(pi.map((p, j) => p * (1 - p) * Sb[j][a][b]))) / cc));
-      lim = { Lam: L, Sig, Sbar: Sb, sfac: base.sfac, pi };
+      lim = { Lam: L, Sig, Sbar: Sb, sfac: sf, pi };
     }
-    return Object.assign({}, base, { Lam: E.projectPSD(lim.Lam).P, LamRaw: lim.Lam, Sig: lim.Sig, Sbar: lim.Sbar, sigma2: lim.Sig.map((r, k) => r[k]), sigCov: undefined,
-      noiseFit: 'across', pairs, truth: { Lam, Sbar },
+    return Object.assign({}, base, { Lam: E.projectPSD(lim.Lam).P, LamRaw: lim.Lam, Sig: lim.Sig, Sbar: lim.Sbar, sfac: lim.sfac, sigma2: lim.Sig.map((r, k) => r[k]), sigCov: undefined,
+      noiseFit: 'across', pairs, gamma: gam, truth: { Lam, Sbar },
       oracle: Object.assign({}, base, { Lam, Sbar, sigma2: Sbar[0].map(() => 0), sigCov: { pairs: [], C: [] }, pairs: [], noiseFit: 'within' }) });
   }
 
@@ -332,6 +383,7 @@
    * opts.noise: 'within' (default, the above); 'across', the noise fitted from the spread across accident months (`acrossNoise`),
    * which also sees noise that persists across a month's development months (the coupled draw); 'auto', 'across' when the pooled
    * lag-one persistence of the within-month residuals (`persistence`) has z > 2, else 'within' (Finding 85).
+   * opts.shape = 'power': the across noise with a fitted shape over maturity (`acrossNoise`; Finding 87); sfac is then the fitted one.
    * Then S̄ⱼ = σ̂ ∘ sfacⱼ, π, Λ̂ (raw), and each fit's blended ultimates per volume `est[id][j]`.
    */
   function fit(data, opts) {
@@ -370,7 +422,8 @@
       }
       Sig[a][b] = Sig[b][a] = nn > 1e-9 ? q / nn : 0;
     }
-    const sigWithin = Sig.map((r) => r.slice()), noise = o.noise || 'within', sfac = w.map((x, j) => sfacOf(dp[j], x, p[j])), pi = cohortWeights(w, p);
+    const sigWithin = Sig.map((r) => r.slice()), noise = o.noise || 'within';
+    let sfac = w.map((x, j) => sfacOf(dp[j], x, p[j])), pi = cohortWeights(w, p);
     // Pooled persistence: z = Σₖzₖ/√(Σₖₗ ρ̂ₖₗ²) over the slices (ρ̂ the within noise correlations; under independent increments
     // Corr(r̂ₖ, r̂ₗ) ≈ ρₖₗ², products of normals), ≈ N(0, 1) when the noise does not persist.
     const ok = persist.map((x) => Number.isFinite(x.zscore));
@@ -382,7 +435,8 @@
     }
     const persistZ = zvar > 0 ? zsum / Math.sqrt(zvar) : 0;
     const useAcross = noise === 'across' || (noise === 'auto' && persistZ > 2);
-    const across = useAcross ? acrossNoise(Sig, y, sfac, pi, pairs) : null;
+    const across = useAcross ? acrossNoise(Sig, y, sfac, pi, pairs, { shape: o.shape, p }) : null;
+    if (across) sfac = across.sfac;
     let sigClipped = 0;
     if (cross !== 'none') for (let c = 0; c < NC; c++) {
       const ix = Array.from({ length: NL }, (_, l) => c * NL + l), pr = E.projectPSD(sub(Sig, ix));

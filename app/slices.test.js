@@ -323,3 +323,24 @@ test('Coupled draw: the actual noise formula matches the draws; the across fit l
     assert.ok(rk.err < s[f.id].mse && s[f.id].mse < 0.8 * rk.risk, `${f.id}: limit ${rk.err} < MC ${s[f.id].mse} < risk ${rk.risk}`);
   }
 });
+
+// ---------- a noise shape fitted over maturity: S̄ⱼₖ = Σₖ·sfacⱼₖ·pⱼₖ^γₖ (Finding 87)
+
+test('Coupled draw, power shape: the limit recovers the actual noise (S̄ ratio ≈ 1, err ≈ the floor) and γ the log-log slope of the actual noise·wp', () => {
+  const w = D.makeWorld({}), cm = SL.coupledMoments(w, { shape: 'power' }), floor = SL.risk(cm.oracle, 'joint').err;
+  const rat = []; cm.Sbar.forEach((Sb, j) => { for (let k = 0; k < P; k++) rat.push(Sb[k][k] / cm.truth.Sbar[j][k][k]); }); rat.sort((a, b) => a - b);
+  assert.ok(rat[Math.floor(0.1 * rat.length)] > 0.8 && rat[Math.floor(0.9 * rat.length)] < 1.15, `limit/actual ${rat[0]} – ${rat[rat.length - 1]}`);
+  for (const f of SL.FITS) assert.ok(SL.risk(cm, f.id).err < 1.15 * floor, `${f.id}: err ${SL.risk(cm, f.id).err} vs floor ${floor}`);
+  for (let k = 0; k < P; k++) {
+    const xs = cm.p.map((r) => Math.log(r[k])), ys = cm.truth.Sbar.map((Sb, j) => Math.log(Sb[k][k] * w.w[j] * cm.p[j][k]));
+    const mx = sum(xs) / xs.length, my = sum(ys) / ys.length, g = sum(xs.map((x, i) => (x - mx) * (ys[i] - my))) / sum(xs.map((x) => (x - mx) ** 2));
+    assert.ok(Math.abs(cm.gamma[k] - g) < 0.1, `slice ${k}: γ ${cm.gamma[k]} vs slope ${g}`);
+  }
+});
+
+test('Coupled draw, power shape: every fit\'s error falls well below the volume shape\'s (split close to Cape Cod)', () => {
+  const w = D.makeWorld({}), p = SL.coupledMoments(w).p;
+  const a = SL.simulate(w, 60, 3, null, { draw: { coupled: true }, fit: { noise: 'auto', p } }), b = SL.simulate(w, 60, 3, null, { draw: { coupled: true }, fit: { noise: 'auto', p, shape: 'power' } });
+  for (const id of ['split', 'cover', 'joint']) assert.ok(b[id].mse < 0.7 * a[id].mse, `${id}: power ${b[id].mse} vs volume ${a[id].mse}`);
+  assert.ok(b.split.mse < 1.3 * b.pool.mse, `split ${b.split.mse} vs Cape Cod ${b.pool.mse}`);
+});

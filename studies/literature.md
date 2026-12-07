@@ -2417,3 +2417,13 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
 - Nothing found on testing within-accident-year serial correlation of incremental residuals as a switch for the noise
   estimate; Venter-style residual diagnostics plot it but do not act on it. Open access not checked; nothing fetched.
 
+### 10az. A power-law (log-linear) GVF in Fay–Herriot (2026-12-06, for Finding 87; SciSpace, abstracts only)
+- Maples, Bell & Huang (2009), *Small area variance modeling with application to county poverty estimates from the
+  American Community Survey* (JSM proceedings): sampling variances smoothed by a GVF log-linear in the sample size, fitted
+  with the small-area model. **Used**: the form, in the maturity instead of the sample size: `S̄ⱼₖ ∝ p^γ/(wp)`, `γ`
+  profiled in the moment regression (no distribution).
+- Milla (2017, AJTAS), GVF-smoothed sampling variances with a Prasad–Rao MSE plus a term for their uncertainty; Watakajaturaphon
+  & Fúquene-Patiño (2026), global-local priors with a GVF; Sugasawa, Tamae & Kubokawa (2017, Scand. J. Stat.), shrinking
+  means and variances. Not used: they need direct variance estimates per area, which a within-month estimate cannot give
+  when the noise persists. The MSE term for the GVF's own parameters is what `risk` lacks (Finding 87, "not covered").
+

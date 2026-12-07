@@ -31,6 +31,7 @@ page target is dropped: it is a reference, not a read.
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ
 - Finding 86 (2026-12-06, numerical, no Lean): price of the across noise fit: `Cov(σ̂)` from `Γⱼₖ = δⱼₖGⱼ − πⱼGⱼ − πₖGₖ + Σπₗ²Gₗ` and the cross term with `Λ̂`; watch-out: first order overstates 2.5–4× at J = 18 (clipping)
+- Finding 87 (2026-12-06, numerical, no Lean): across noise with a shape over maturity `S̄ⱼₖ = Σₖ·p^γₖ/(wⱼpⱼₖ)` (log-linear GVF, `γ` profiled); use it: claim-count incurred (actual noise a power of `p` to 1.5%); watch-out: only behind the persistence test
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

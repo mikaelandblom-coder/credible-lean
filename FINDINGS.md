@@ -1937,3 +1937,31 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    not its estimation; at 18 months Cape Cod alone (0.10) still beats all three fits (0.24–0.28), so a noise shape fitted
    over maturity is the next lever, not a sharper price.
 
+
+87. **A noise shape fitted over maturity for the across-month noise (numerical: `app/slices.js` `acrossNoise`,
+   `fit(…, { shape: 'power' })`, `coupledMoments(…, { shape: 'power' })`; `app/slices.test.js`; no Lean).** 2026-12-06,
+   follow-up of Finding 86's "for practice". **The actual shape is a power law.** On the coupled draw the actual noise
+   times `wⱼpⱼₖ` (Finding 85's formula) is `∝ pⱼₖ^γₖ` to within 1.5% (log-log residual SD 0.003–0.015 per slice), with
+   `γ` from 0.33 (Liability excess, slow) to 0.81 (Property primary, fast): `1/(wp)`'s miss is one exponent per slice.
+   **The fit:** `S̄ⱼₖₖ = Σₖₖ·sfacⱼₖₖ·pⱼₖ^γₖ` (cross terms with `pₐ^{γₐ/2}pᵦ^{γᵦ/2}`), a log-linear generalized variance
+   function in the maturity (Maples, Bell & Huang 2009 use one in the sample size), `γₖ` profiled by the weighted
+   residual sum of squares of the same WLS on `(c, g(γ))`; moments only. **Bias:** its population limit recovers the
+   actual `S̄` (limit/actual p10/50/90 0.86/1.03/1.08, was 0.13/0.26/0.50) and `γ` the log-log slopes (within 0.02); the
+   limit's error drops from 0.17/0.18/0.18 to 0.054/0.051/0.051, the floor 0.050 (split/cover/joint, default world; same
+   at levelSd 0.05, 0.3 and S = 36). **MSE** (`simulate(world, 200, seed, null, { draw: { coupled: true }, fit: { noise:
+   'auto' } })`, fitted pattern unless said; volume shape → power shape; Cape Cod in brackets): default world, true
+   pattern 0.24/0.27/0.27 → 0.11/0.14/0.15 (0.10); seed 7 0.19/0.21/0.22 → 0.11/0.16/0.21 (0.10); levelSd 0.05 0.20/0.22/0.26
+   → 0.054/0.089/0.14 (0.033); levelSd 0.3 0.35/0.44/0.40 → 0.30/0.31/0.30 (0.34, now beaten); S = 36 0.22/0.25/0.25 →
+   0.12/0.15/0.15 (0.09). So the shape halves every fit's error; split comes within 10–60% of Cape Cod, and beats it when
+   the level spread is large. The rest is estimation at J = 18 (the limit is at the floor). **Where the default shape is
+   right** (default draw, `γ = 0` true, noise 8% of `Λ`): behind the pretest the cost is small (`auto`, % of the chain
+   ladder: 113/96/99 → 118/101/103, from the 1–2% false alarms), but forced on (`noise: 'across'`) the extra parameter is
+   poorly identified (484/368/354 → 1009/822/948; noise 1: 89/84/82 → 110/98/95). So `shape: 'power'` is opt-in and
+   belongs behind the persistence test. **Tried, no help:** keeping `γ` only when the RSS drop is significant (F > 4
+   against `γ = 0`): forced-on default draw 961/761/732, coupled slightly worse; the F ratio is no test under heavy-tailed
+   cross-products. **Not covered:** the price: `risk`'s first order at the power limit is 3.7/7.6/7.7 against an actual
+   excess of 0.06–0.15 (`γ`'s estimation is not in it and `c`, `g(γ)` are nearly collinear once the shape bends), so it
+   is no guide here; a shape for cross terms when the noise is correlated across layers (the coupled draw's is diagonal).
+   **For practice:** on incurred built from reported claims, fit the noise variance over maturity as `scale·p^γ/(volume·p)`
+   with one exponent per segment, not `1/(volume·p)`: the credibility fits then halve their error and get close to Cape
+   Cod at 18 months, ahead of it when segments differ much in level.
