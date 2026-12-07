@@ -296,6 +296,11 @@ test('yearView: years are sums of their months; the current year adds an unexpir
   const cl0 = sl.tri[0][17] + est.rows.slice(0, 11).reduce((a, r) => a + r.cl, 0);
   assert.ok(Math.abs(yv.rows[0].cl - cl0) < 1e-9 * cl0);
   assert.equal(yv.rows[1].months, 6);
+  // not yet seen: 1 − (latest-diagonal sum) ÷ CL ultimate; month 0 is complete, the youngest year has the larger unseen share
+  const seen0 = sl.tri.slice(0, 12).reduce((a, row, s) => a + row[17 - s], 0);
+  assert.ok(Math.abs(yv.rows[0].seen - seen0) < 1e-9 * seen0);
+  assert.ok(Math.abs(yv.rows[0].unseen - (1 - seen0 / yv.rows[0].cl)) < 1e-12);
+  assert.ok(yv.rows[1].unseen > yv.rows[0].unseen && yv.rows[0].unseen >= 0 && yv.rows[1].unseen < 1);
   // unexpired: 6 months at the mean volume of the last 12 months and the Cape Cod rate; the current year's ultimate = earned part + it
   const vol = data.w.slice(-12).reduce((a, b) => a + b, 0) / 12;
   assert.ok(Math.abs(yv.unexpired.ult - 6 * vol * est.rho) < 1e-9);

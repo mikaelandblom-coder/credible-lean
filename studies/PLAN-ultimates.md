@@ -260,8 +260,8 @@ Each step answers: who uses it · how common · does it generalize · model.
   *First slice, study done 2026-12-07 (S142, `runs/diagnostics-diagonal.js`, Sonnet):* a diagonal-effect statistic `Q` and an accident-year
   drift statistic `Tr` from the cut triangle. On CAS wkcomp `Q` is far above its simulated null (median 1.3 vs 0.73, 44–46% of companies above the
   null's 95%), so the portfolio has a calendar effect, but `Q` does not rank companies by SE failure (Spearman −0.05…−0.10; incurred and paid have
-  the same `Q`, only paid's SE is too narrow); `Tr` says nothing. No page change. Left open: tail-factor sensitivity (a tail factor scales every
-  ultimate one for one: nothing to show) and the "not yet seen" share `1 − p̂` as a column on the Accident years card (display only, no study).
+  the same `Q`, only paid's SE is too narrow); `Tr` says nothing. No page change.
+  *"Not yet seen" done 2026-12-07 (Sonnet):* `yearView` rows carry `seen` (latest diagonal) and `unseen = 1 − seen / CL ultimate`; column "Not yet seen" on the simulated Accident years card (earned part for the current year; tooltip shows the seen amount); test in `development.test.js`, 290 pass, tab checked in Playwright. Not on the public-data card (it shows paid vs incurred). Left open: tail-factor sensitivity (a tail factor scales every ultimate one for one: nothing to show); calendar/diagonal flag stays dropped (S142).
 - [ ] **U8 Catch-up** (Sonnet). Handbook (ultimate formulas, with `\lean{}` where proved),
   paper, and the app's own "How it's computed" panel for what U1–U5 added; lines under
   "Pending" in `handbook/outline.md` and `paper/outline.md` as each step closes.

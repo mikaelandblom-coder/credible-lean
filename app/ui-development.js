@@ -159,16 +159,17 @@
       let prod = null; try { prod = DV.productYears(sl, world.w); } catch (e) { prod = null; }
       const pc = (i) => (prod ? `<td>${cell(prod[i].product)}</td>` : '<td>–</td>');
       const cell = (v) => dvFmt(v), err = (v, t) => (t > 0 ? ((100 * (v - t)) / t).toFixed(1) + '%' : '–');
+      const us = (r) => `<td title="seen so far: ${dvFmt(r.seen)}">${Number.isFinite(r.unseen) ? (100 * r.unseen).toFixed(0) + '%' : '–'}</td>`;
       let body = '';
       yv.rows.forEach((r, i) => {
         const cur = i === yv.Y - 1 && u;
         body += `<tr><td>Year ${r.y + 1}${i === yv.Y - 1 ? (u ? " (now)" : " (latest)") : ""}</td><td>${r.months}</td>` +
-          (cur ? `<td colspan="3" class="sub">earned part: ${cell(r.cl)} / ${cell(r.bf)} / ${cell(r.gb)}</td>${pc(i)}<td>${cell(r.truth)}</td></tr>` +
-            `<tr><td>&nbsp;&nbsp;unexpired part</td><td>${u.months}</td><td colspan="3" class="sub">${u.months} × ${dvFmt(u.volume)} × ${u.rho.toFixed(3)} = ${cell(u.ult)} <em>(expectation)</em></td><td></td><td>${cell(u.truth)}</td></tr>` +
-            `<tr><td><b>Year ${r.y + 1} ultimate</b></td><td></td><td><b>${cell(c.cl)}</b></td><td><b>${cell(c.bf)}</b></td><td><b>${cell(c.gb)}</b></td><td></td><td><b>${cell(c.truth)}</b></td></tr>`
-            : `<td>${cell(r.cl)}</td><td>${cell(r.bf)}</td><td>${cell(r.gb)}</td>${pc(i)}<td>${cell(r.truth)}</td></tr>`);
+          (cur ? `<td colspan="3" class="sub">earned part: ${cell(r.cl)} / ${cell(r.bf)} / ${cell(r.gb)}</td>${pc(i)}${us(r)}<td>${cell(r.truth)}</td></tr>` +
+            `<tr><td>&nbsp;&nbsp;unexpired part</td><td>${u.months}</td><td colspan="3" class="sub">${u.months} × ${dvFmt(u.volume)} × ${u.rho.toFixed(3)} = ${cell(u.ult)} <em>(expectation)</em></td><td></td><td></td><td>${cell(u.truth)}</td></tr>` +
+            `<tr><td><b>Year ${r.y + 1} ultimate</b></td><td></td><td><b>${cell(c.cl)}</b></td><td><b>${cell(c.bf)}</b></td><td><b>${cell(c.gb)}</b></td><td></td><td></td><td><b>${cell(c.truth)}</b></td></tr>`
+            : `<td>${cell(r.cl)}</td><td>${cell(r.bf)}</td><td>${cell(r.gb)}</td>${pc(i)}${us(r)}<td>${cell(r.truth)}</td></tr>`);
       });
-      $('dv-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th><th>CL</th><th>BF</th><th>Benktander</th><th>Counts × sev.</th><th>True</th></tr></thead><tbody>${body}</tbody></table>`;
+      $('dv-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th><th>CL</th><th>BF</th><th>Benktander</th><th>Counts × sev.</th><th title="1 − seen ÷ chain-ladder ultimate: how much of the year is still a forecast">Not yet seen</th><th>True</th></tr></thead><tbody>${body}</tbody></table>`;
       const last = yv.rows[yv.Y - 1], tt = u ? c.truth : last.truth, tot = (M) => (u ? c[M] : last[M]);
       $('dv-yr-note').textContent = `Counts × severity (earned part, no SE: a product SE is not derived, so no flag) is a second reading of the same year. ${dvs.S} months observed = ${yv.Y - 1} full year${yv.Y === 2 ? '' : 's'} + ${yv.m} month${yv.m === 1 ? '' : 's'} of the current one. Current year against true: BF ${err(tot('bf'), tt)}, Benktander ${err(tot('gb'), tt)}, CL ${err(tot('cl'), tt)} (this draw only). ${u ? 'The unexpired part is an expectation at uniform writing, not a development.' : 'The current year is complete (twelve months earned).'}`;
     }

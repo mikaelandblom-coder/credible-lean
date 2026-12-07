@@ -472,6 +472,8 @@
     for (let y = 0; y < Y; y++) {
       const first = P * y, last = Math.min(P * y + P - 1, S - 1), r = { y, months: last - first + 1, earned: (last - first + 1) / P, truth: 0 };
       for (const M of ms) { r[M] = 0; for (let s = first; s <= last; s++) r[M] += monthUlt(s, M); }
+      r.seen = 0; for (let s = first; s <= last; s++) r.seen += tri[s][S - 1 - s];   // on the latest diagonal
+      r.unseen = r.cl > 0 ? 1 - r.seen / r.cl : NaN;   // share of the CL ultimate not yet seen (1 − p̂ of the year, volume-weighted)
       for (let s = first; s <= last; s++) r.truth += truth(wTruth, gran, k, s);
       rows.push(r);
     }
