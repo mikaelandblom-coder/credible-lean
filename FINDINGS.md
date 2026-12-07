@@ -2016,4 +2016,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    to 0.01). Fitted (pooled pattern, κ̂), the order is lost: CL with volume `w·p` is 1.03–1.30 of the oracle MSE at ten years and 1.4–2.1 at three years (τ̂² = 0 in
    25–77%), best of four treatments in 11 of 30 cases; on CAS workers' comp paid, BF costs 17–21%, but "as exact" is 1–2% *better* than `w·p` (−0.43 ± 0.18 ×10⁻³ on 32.4).
    Mechanism (closed form, AR(1) year effects φ = 0.9): the volume rule is exact for the noise, but an exchangeable price misses the recency tilt of the level covariance, and
-   "as exact" tilts the right way by accident (7 of 9 cases). Target T7 (`studies/PLAN-ultimates.md`): a fitted year-persistence φ̂ inside the Core BLUP.
+   "as exact" tilts the right way by accident (7 of 9 cases).
+   **Qualified again by S138 (2026-12-07, `studies/runs/ultimates-persist.js`, target T7):** pricing with the Core BLUP whose `K = K_level(φ̂) + diag(σ̂²/(w p̂))`, φ̂ fitted from the triangles (variogram, no hand-set number), beats both exchangeable CL `w·p` and "as exact"
+   in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
+   but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.

@@ -258,7 +258,7 @@ function casHoldout(ds, measure, Lf, cuts) {
 }
 
 // ----------------------------------------------------------------------------------------------- main
-module.exports = { closedForm, fitHier, treatments, price, chainPattern, PAT };
+module.exports = { closedForm, closedAR, fitHier, treatments, price, chainPattern, rng, PAT };
 if (require.main !== module) return;
 const draws = +(process.argv[2] || 2000);
 console.log('S137: estimated ultimates as pricing data. Ratios = MSE of the price of Theta / MSE of the oracle (CL loss ratios, volume w·p, true parameters); closed = formulas of notes/ultimates-pricing.md §6.');

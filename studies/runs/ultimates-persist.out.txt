@@ -1,0 +1,372 @@
+S138: persistent accident-year effects, fitted year-persistence in the Core BLUP. Ratios = MSE of the price of the NEXT year's level Theta + delta_next / MSE of the oracle (true phi, nu2, s2, tau2, m, true pattern); closed = closedAR of S137 (exchangeable-assumption prices against the BLUP that knows phi).
+Treatments: cl = CL w·p, exchangeable; exact = CL as exact; ar0 = AR fit, phi := 0; ar = AR fit, phi-hat (T7); arTrue = AR fit, true phi; arExact = AR params, as exact.
+
+######## (1) Monte Carlo, R = 20 portfolios, nu = 0.15 (1.5 tau), AR(1) year effects ########
+
+== incurred 10 | kappa 1 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 25.102e-3 (closed form 25.133e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.01 (0.00)
+CL as exact             |  1.00   1.00 (0.00)   1.01 (0.00)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.01 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.01 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.01 (0.00)
+AR params, as exact     |    -    1.00 (0.00)   1.02 (0.00)
+fit: phi-hat median 0.00 (true 0), mean 0.09; nu2-hat/nu2 median 1.08; s2-hat/s2 median 0.92; tau2-hat = 0 in 3%
+
+== incurred 10 | kappa 1 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 21.799e-3 (closed form 22.010e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.11   1.11 (0.00)   1.14 (0.01)
+CL as exact             |  1.08   1.08 (0.00)   1.10 (0.00)
+AR fit, phi := 0        |    -    1.11 (0.00)   1.14 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.05 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.04 (0.00)
+AR params, as exact     |    -    1.07 (0.00)   1.10 (0.01)
+fit: phi-hat median 0.48 (true 0.5), mean 0.52; nu2-hat/nu2 median 1.15; s2-hat/s2 median 0.91; tau2-hat = 0 in 15%
+
+== incurred 10 | kappa 1 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 10.573e-3 (closed form 10.458e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.35   1.34 (0.01)   1.45 (0.01)
+CL as exact             |  1.27   1.27 (0.01)   1.29 (0.01)
+AR fit, phi := 0        |    -    1.34 (0.01)   1.45 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.09 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.05 (0.00)
+AR params, as exact     |    -    1.18 (0.01)   1.26 (0.01)
+fit: phi-hat median 0.88 (true 0.9), mean 0.79; nu2-hat/nu2 median 1.09; s2-hat/s2 median 0.93; tau2-hat = 0 in 44%
+
+== incurred 10 | kappa 3 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 26.027e-3 (closed form 26.288e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.02 (0.00)
+CL as exact             |  1.01   1.01 (0.00)   1.02 (0.00)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.02 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.03 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.02 (0.00)
+AR params, as exact     |    -    1.01 (0.00)   1.07 (0.01)
+fit: phi-hat median 0.00 (true 0), mean 0.18; nu2-hat/nu2 median 1.28; s2-hat/s2 median 0.96; tau2-hat = 0 in 11%
+
+== incurred 10 | kappa 3 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 24.296e-3 (closed form 24.475e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.05   1.06 (0.00)   1.09 (0.00)
+CL as exact             |  1.02   1.03 (0.00)   1.06 (0.00)
+AR fit, phi := 0        |    -    1.06 (0.00)   1.09 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.07 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.05 (0.00)
+AR params, as exact     |    -    1.09 (0.00)   1.17 (0.01)
+fit: phi-hat median 0.46 (true 0.5), mean 0.50; nu2-hat/nu2 median 1.44; s2-hat/s2 median 0.95; tau2-hat = 0 in 26%
+
+== incurred 10 | kappa 3 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 14.066e-3 (closed form 13.898e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.18   1.16 (0.01)   1.20 (0.01)
+CL as exact             |  1.10   1.09 (0.00)   1.11 (0.01)
+AR fit, phi := 0        |    -    1.16 (0.01)   1.20 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.11 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.08 (0.00)
+AR params, as exact     |    -    1.19 (0.01)   1.32 (0.01)
+fit: phi-hat median 0.78 (true 0.9), mean 0.63; nu2-hat/nu2 median 1.34; s2-hat/s2 median 0.90; tau2-hat = 0 in 39%
+
+== incurred 10 | kappa 10 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 28.327e-3 (closed form 28.471e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.05 (0.00)
+CL as exact             |  1.01   1.01 (0.00)   1.07 (0.00)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.05 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.12 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.05 (0.00)
+AR params, as exact     |    -    1.01 (0.00)   1.25 (0.02)
+fit: phi-hat median 0.00 (true 0), mean 0.24; nu2-hat/nu2 median 1.91; s2-hat/s2 median 0.96; tau2-hat = 0 in 29%
+
+== incurred 10 | kappa 10 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 27.608e-3 (closed form 27.459e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.02   1.02 (0.00)   1.07 (0.00)
+CL as exact             |  1.00   1.00 (0.00)   1.06 (0.00)
+AR fit, phi := 0        |    -    1.02 (0.00)   1.07 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.15 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.08 (0.00)
+AR params, as exact     |    -    1.09 (0.00)   1.35 (0.02)
+fit: phi-hat median 0.28 (true 0.5), mean 0.41; nu2-hat/nu2 median 2.45; s2-hat/s2 median 0.94; tau2-hat = 0 in 37%
+
+== incurred 10 | kappa 10 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 19.116e-3 (closed form 18.991e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.10   1.09 (0.00)   1.10 (0.01)
+CL as exact             |  1.04   1.04 (0.00)   1.09 (0.01)
+AR fit, phi := 0        |    -    1.09 (0.00)   1.10 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.18 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.13 (0.01)
+AR params, as exact     |    -    1.16 (0.01)   1.47 (0.02)
+fit: phi-hat median 0.18 (true 0.9), mean 0.40; nu2-hat/nu2 median 2.10; s2-hat/s2 median 0.91; tau2-hat = 0 in 30%
+
+== paid 10 | kappa 1 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 25.673e-3 (closed form 25.503e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.01 (0.00)
+CL as exact             |  1.02   1.03 (0.00)   1.04 (0.00)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.01 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.02 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.01 (0.00)
+AR params, as exact     |    -    1.03 (0.00)   1.10 (0.01)
+fit: phi-hat median 0.00 (true 0), mean 0.07; nu2-hat/nu2 median 1.04; s2-hat/s2 median 0.96; tau2-hat = 0 in 1%
+
+== paid 10 | kappa 1 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 24.429e-3 (closed form 24.298e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.06   1.06 (0.00)   1.11 (0.00)
+CL as exact             |  1.02   1.02 (0.00)   1.05 (0.00)
+AR fit, phi := 0        |    -    1.06 (0.00)   1.11 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.05 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.04 (0.00)
+AR params, as exact     |    -    1.50 (0.01)   1.51 (0.02)
+fit: phi-hat median 0.48 (true 0.5), mean 0.49; nu2-hat/nu2 median 1.07; s2-hat/s2 median 0.98; tau2-hat = 0 in 13%
+
+== paid 10 | kappa 1 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 13.146e-3 (closed form 13.343e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.19   1.19 (0.01)   1.33 (0.01)
+CL as exact             |  1.07   1.07 (0.00)   1.14 (0.01)
+AR fit, phi := 0        |    -    1.19 (0.01)   1.33 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.12 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.09 (0.01)
+AR params, as exact     |    -    2.26 (0.02)   2.10 (0.03)
+fit: phi-hat median 0.86 (true 0.9), mean 0.75; nu2-hat/nu2 median 0.94; s2-hat/s2 median 0.98; tau2-hat = 0 in 39%
+
+== paid 10 | kappa 3 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 26.528e-3 (closed form 26.871e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.03 (0.00)
+CL as exact             |  1.06   1.07 (0.00)   1.08 (0.00)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.03 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.05 (0.00)
+AR fit, true phi        |    -    1.00 (0.00)   1.03 (0.00)
+AR params, as exact     |    -    1.07 (0.00)   1.31 (0.02)
+fit: phi-hat median 0.00 (true 0), mean 0.15; nu2-hat/nu2 median 1.18; s2-hat/s2 median 0.97; tau2-hat = 0 in 10%
+
+== paid 10 | kappa 3 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 26.289e-3 (closed form 26.407e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.03   1.03 (0.00)   1.08 (0.00)
+CL as exact             |  1.03   1.03 (0.00)   1.09 (0.00)
+AR fit, phi := 0        |    -    1.03 (0.00)   1.08 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.10 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.06 (0.00)
+AR params, as exact     |    -    1.69 (0.02)   1.83 (0.03)
+fit: phi-hat median 0.44 (true 0.5), mean 0.47; nu2-hat/nu2 median 1.33; s2-hat/s2 median 0.97; tau2-hat = 0 in 28%
+
+== paid 10 | kappa 3 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 16.964e-3 (closed form 16.859e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.10   1.09 (0.00)   1.17 (0.01)
+CL as exact             |  1.03   1.03 (0.00)   1.16 (0.01)
+AR fit, phi := 0        |    -    1.09 (0.00)   1.16 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.14 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.11 (0.01)
+AR params, as exact     |    -    2.19 (0.02)   2.03 (0.04)
+fit: phi-hat median 0.48 (true 0.9), mean 0.49; nu2-hat/nu2 median 0.90; s2-hat/s2 median 0.96; tau2-hat = 0 in 28%
+
+== paid 10 | kappa 10 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 29.280e-3 (closed form 29.120e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.08 (0.00)
+CL as exact             |  1.10   1.10 (0.00)   1.20 (0.01)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.08 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.15 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.08 (0.00)
+AR params, as exact     |    -    1.10 (0.00)   1.86 (0.05)
+fit: phi-hat median 0.00 (true 0), mean 0.21; nu2-hat/nu2 median 1.63; s2-hat/s2 median 0.97; tau2-hat = 0 in 31%
+
+== paid 10 | kappa 10 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 28.833e-3 (closed form 28.835e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.01   1.01 (0.00)   1.10 (0.01)
+CL as exact             |  1.07   1.07 (0.00)   1.23 (0.01)
+AR fit, phi := 0        |    -    1.01 (0.00)   1.10 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.20 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.11 (0.01)
+AR params, as exact     |    -    1.61 (0.01)   2.35 (0.06)
+fit: phi-hat median 0.20 (true 0.5), mean 0.35; nu2-hat/nu2 median 2.08; s2-hat/s2 median 0.96; tau2-hat = 0 in 37%
+
+== paid 10 | kappa 10 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 21.648e-3 (closed form 21.737e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.06   1.06 (0.00)   1.14 (0.01)
+CL as exact             |  1.06   1.06 (0.00)   1.36 (0.01)
+AR fit, phi := 0        |    -    1.06 (0.00)   1.14 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.24 (0.01)
+AR fit, true phi        |    -    1.00 (0.00)   1.24 (0.01)
+AR params, as exact     |    -    2.00 (0.02)   2.71 (0.08)
+fit: phi-hat median 0.06 (true 0.9), mean 0.33; nu2-hat/nu2 median 1.44; s2-hat/s2 median 0.94; tau2-hat = 0 in 27%
+
+== paid 3 | kappa 1 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 29.868e-3 (closed form 29.184e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.11 (0.01)
+CL as exact             |  1.06   1.05 (0.00)   1.11 (0.01)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.08 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.28 (0.02)
+AR fit, true phi        |    -    1.00 (0.00)   1.08 (0.00)
+AR params, as exact     |    -    1.05 (0.00)   1.64 (0.03)
+fit: phi-hat median 0.00 (true 0), mean 0.25; nu2-hat/nu2 median 1.81; s2-hat/s2 median 0.82; tau2-hat = 0 in 41%
+
+== paid 3 | kappa 1 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 25.357e-3 (closed form 25.722e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.03   1.02 (0.00)   1.16 (0.01)
+CL as exact             |  1.01   1.01 (0.00)   1.17 (0.01)
+AR fit, phi := 0        |    -    1.02 (0.00)   1.14 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.34 (0.02)
+AR fit, true phi        |    -    1.00 (0.00)   1.17 (0.01)
+AR params, as exact     |    -    1.42 (0.01)   1.88 (0.04)
+fit: phi-hat median 0.00 (true 0.5), mean 0.35; nu2-hat/nu2 median 1.45; s2-hat/s2 median 0.86; tau2-hat = 0 in 38%
+
+== paid 3 | kappa 1 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 14.593e-3 (closed form 14.390e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.31   1.30 (0.01)   1.34 (0.01)
+CL as exact             |  1.13   1.13 (0.01)   1.34 (0.01)
+AR fit, phi := 0        |    -    1.30 (0.01)   1.09 (0.00)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.32 (0.02)
+AR fit, true phi        |    -    1.00 (0.00)   1.40 (0.02)
+AR params, as exact     |    -    1.83 (0.02)   2.13 (0.05)
+fit: phi-hat median 0.00 (true 0.9), mean 0.29; nu2-hat/nu2 median 0.63; s2-hat/s2 median 0.84; tau2-hat = 0 in 27%
+
+== paid 3 | kappa 3 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 30.296e-3 (closed form 30.605e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.15 (0.01)
+CL as exact             |  1.12   1.12 (0.01)   1.18 (0.01)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.15 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.71 (0.04)
+AR fit, true phi        |    -    1.00 (0.00)   1.15 (0.01)
+AR params, as exact     |    -    1.12 (0.01)   2.77 (0.09)
+fit: phi-hat median 0.00 (true 0), mean 0.25; nu2-hat/nu2 median 2.57; s2-hat/s2 median 0.82; tau2-hat = 0 in 55%
+
+== paid 3 | kappa 3 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 28.392e-3 (closed form 28.548e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.01   1.02 (0.00)   1.19 (0.01)
+CL as exact             |  1.06   1.06 (0.00)   1.25 (0.01)
+AR fit, phi := 0        |    -    1.02 (0.00)   1.20 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.64 (0.04)
+AR fit, true phi        |    -    1.00 (0.00)   1.31 (0.01)
+AR params, as exact     |    -    1.58 (0.01)   2.82 (0.09)
+fit: phi-hat median 0.00 (true 0.5), mean 0.27; nu2-hat/nu2 median 1.83; s2-hat/s2 median 0.87; tau2-hat = 0 in 44%
+
+== paid 3 | kappa 3 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 20.887e-3 (closed form 20.726e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.18   1.18 (0.01)   1.33 (0.01)
+CL as exact             |  1.10   1.10 (0.00)   1.42 (0.01)
+AR fit, phi := 0        |    -    1.18 (0.01)   1.21 (0.01)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   1.68 (0.04)
+AR fit, true phi        |    -    1.00 (0.00)   1.98 (0.05)
+AR params, as exact     |    -    1.95 (0.02)   3.06 (0.10)
+fit: phi-hat median 0.00 (true 0.9), mean 0.23; nu2-hat/nu2 median 1.38; s2-hat/s2 median 0.82; tau2-hat = 0 in 32%
+
+== paid 3 | kappa 10 | phi 0 | nu 0.15 | R 20 | 1000 draws | oracle MSE 31.864e-3 (closed form 31.735e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.00   1.00 (0.00)   1.38 (0.02)
+CL as exact             |  1.13   1.13 (0.01)   1.62 (0.04)
+AR fit, phi := 0        |    -    1.00 (0.00)   1.42 (0.02)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   2.86 (0.11)
+AR fit, true phi        |    -    1.00 (0.00)   1.42 (0.02)
+AR params, as exact     |    -    1.13 (0.01)   6.10 (0.27)
+fit: phi-hat median 0.00 (true 0), mean 0.26; nu2-hat/nu2 median 5.28; s2-hat/s2 median 0.85; tau2-hat = 0 in 67%
+
+== paid 3 | kappa 10 | phi 0.5 | nu 0.15 | R 20 | 1000 draws | oracle MSE 30.572e-3 (closed form 30.847e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.01   1.01 (0.00)   1.39 (0.02)
+CL as exact             |  1.09   1.09 (0.00)   1.68 (0.03)
+AR fit, phi := 0        |    -    1.01 (0.00)   1.44 (0.02)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   2.75 (0.11)
+AR fit, true phi        |    -    1.00 (0.00)   1.83 (0.04)
+AR params, as exact     |    -    1.52 (0.01)   5.85 (0.25)
+fit: phi-hat median 0.00 (true 0.5), mean 0.25; nu2-hat/nu2 median 5.16; s2-hat/s2 median 0.83; tau2-hat = 0 in 60%
+
+== paid 3 | kappa 10 | phi 0.9 | nu 0.15 | R 20 | 1000 draws | oracle MSE 27.134e-3 (closed form 27.184e-3) ==
+treatment               | closed  known (se)    fit (se)
+CL w·p, exchangeable    |  1.07   1.07 (0.00)   1.46 (0.02)
+CL as exact             |  1.07   1.08 (0.00)   1.86 (0.04)
+AR fit, phi := 0        |    -    1.07 (0.00)   1.47 (0.02)
+AR fit, phi-hat (T7)    |    -    1.00 (0.00)   3.06 (0.13)
+AR fit, true phi        |    -    1.00 (0.00)   3.91 (0.14)
+AR params, as exact     |    -    1.92 (0.02)   6.78 (0.31)
+fit: phi-hat median 0.00 (true 0.9), mean 0.24; nu2-hat/nu2 median 3.70; s2-hat/s2 median 0.83; tau2-hat = 0 in 53%
+
+######## (2) CAS Schedule P workers' comp hold-out ########
+
+== CAS workers' comp, paid, ultimate := lag 6; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n   p-hat(new) phi-hat nu-hat   s2-hat  | CL w·p excheng. CL as exact     AR fit phi:=0   AR phi-hat (T7) AR as exact     AR on L-g, +0   phi:=0 on L-g,+ AR on L-g, +g l AR on L-g, +g t
+6  57     0.25    0.98   0.527  3.7e+1 |           36.65           35.99           36.76           23.12           23.51           44.81           10.10           19.03           23.27
+7  57     0.25    0.98   0.555  2.8e+1 |           42.18           41.59           42.23           28.38           29.40           50.72           18.20           27.04           23.45
+8  57     0.26    0.98   0.563  2.1e+1 |           30.87           30.51           30.89           14.11           15.15           28.29           15.34           13.23           12.94
+9  57     0.26    0.98   0.602  1.9e+1 |           19.72           19.61           19.74           21.09           22.94           21.38           19.81           21.48           25.75
+by cut: market level g (centred, loss-ratio units x1e2) of years 1..c, forecast g_last / g_trend, and the premium-weighted mean TARGET minus the grand mean m (the market shock to be forecast):
+6  g = [2.0 1.9 6.0 2.3 -2.3 -9.9]  last -9.9  trend -7.6  next-year market level above m -21.0  (phi-hat on L-g 0.98, nu-hat 0.475)
+7  g = [4.6 4.7 8.0 4.5 -1.9 -10.6 -9.1]  last -9.1  trend -11.6  next-year market level above m -19.9  (phi-hat on L-g 0.98, nu-hat 0.443)
+8  g = [6.8 6.9 10.0 6.4 0.4 -10.1 -10.4 -10.0]  last -10.0  trend -14.5  next-year market level above m -15.7  (phi-hat on L-g 0.98, nu-hat 0.427)
+9  g = [6.4 6.5 9.7 6.8 0.8 -9.9 -10.4 -10.1 0.1]  last 0.1  trend -11.0  next-year market level above m -14.2  (phi-hat on L-g 0.98, nu-hat 0.521)
+bias^2 share of the MSE (the premium-weighted mean error across companies, squared, / MSE), by cut:
+6  CL w·p exche bias 18.1pp share 89%   AR phi-hat ( bias 9.5pp share 39%   phi:=0 on L- bias 7.9pp share 62%   AR on L-g, + bias 8.1pp share 34%
+7  CL w·p exche bias 17.5pp share 73%   AR phi-hat ( bias 8.6pp share 26%   phi:=0 on L- bias 8.1pp share 36%   AR on L-g, + bias 8.4pp share 26%
+8  CL w·p exche bias 12.8pp share 53%   AR phi-hat ( bias 2.8pp share 6%   phi:=0 on L- bias 2.6pp share 4%   AR on L-g, + bias 2.6pp share 5%
+9  CL w·p exche bias 7.2pp share 26%   AR phi-hat ( bias 2.9pp share 4%   phi:=0 on L- bias 7.2pp share 26%   AR on L-g, + bias 3.6pp share 6%
+all cuts (equal weight per cut): MSE x1e3, difference to CL w·p (± paired se), difference to CL as exact (± paired se):
+  CL w·p excheng.       32.36   vs CL   0.00 ± 0.00   vs exact   0.43 ± 0.18
+  CL as exact           31.92   vs CL  -0.43 ± 0.18   vs exact   0.00 ± 0.00
+  AR fit phi:=0         32.40   vs CL   0.05 ± 0.04   vs exact   0.48 ± 0.18
+  AR phi-hat (T7)       21.67   vs CL -10.68 ± 8.03   vs exact -10.25 ± 7.95
+  AR as exact           22.75   vs CL  -9.61 ± 8.46   vs exact  -9.18 ± 8.38
+  AR on L-g, +0         36.30   vs CL   3.94 ± 10.63   vs exact   4.38 ± 10.57
+  phi:=0 on L-g,+g last  15.87   vs CL -16.49 ± 4.27   vs exact -16.06 ± 4.24
+  AR on L-g, +g last    20.19   vs CL -12.16 ± 7.69   vs exact -11.73 ± 7.61
+  AR on L-g, +g trend   21.35   vs CL -11.00 ± 7.71   vs exact -10.57 ± 7.63
+
+== CAS workers' comp, paid, ultimate := lag 8; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n   p-hat(new) phi-hat nu-hat   s2-hat  | CL w·p excheng. CL as exact     AR fit phi:=0   AR phi-hat (T7) AR as exact     AR on L-g, +0   phi:=0 on L-g,+ AR on L-g, +g l AR on L-g, +g t
+8  57     0.24    0.98   0.596  2.2e+1 |           35.95           35.57           35.95           17.19           18.46           33.64           17.99           16.12           15.49
+9  57     0.24    0.98   0.637  2.0e+1 |           23.69           23.56           23.71           24.96           27.13           25.48           23.82           25.62           28.45
+by cut: market level g (centred, loss-ratio units x1e2) of years 1..c, forecast g_last / g_trend, and the premium-weighted mean TARGET minus the grand mean m (the market shock to be forecast):
+8  g = [7.1 7.3 10.6 6.8 0.4 -10.7 -11.0 -10.5]  last -10.5  trend -15.3  next-year market level above m -16.5  (phi-hat on L-g 0.98, nu-hat 0.460)
+9  g = [6.3 7.1 10.6 7.2 0.9 -10.5 -11.0 -10.7 0.1]  last 0.1  trend -11.6  next-year market level above m -15.2  (phi-hat on L-g 0.98, nu-hat 0.558)
+bias^2 share of the MSE (the premium-weighted mean error across companies, squared, / MSE), by cut:
+8  CL w·p exche bias 13.9pp share 53%   AR phi-hat ( bias 3.3pp share 6%   phi:=0 on L- bias 3.1pp share 5%   AR on L-g, + bias 3.0pp share 6%
+9  CL w·p exche bias 8.2pp share 29%   AR phi-hat ( bias 3.9pp share 6%   phi:=0 on L- bias 8.3pp share 29%   AR on L-g, + bias 4.7pp share 9%
+all cuts (equal weight per cut): MSE x1e3, difference to CL w·p (± paired se), difference to CL as exact (± paired se):
+  CL w·p excheng.       29.82   vs CL   0.00 ± 0.00   vs exact   0.25 ± 0.11
+  CL as exact           29.57   vs CL  -0.25 ± 0.11   vs exact   0.00 ± 0.00
+  AR fit phi:=0         29.83   vs CL   0.01 ± 0.03   vs exact   0.26 ± 0.10
+  AR phi-hat (T7)       21.08   vs CL  -8.74 ± 9.14   vs exact  -8.49 ± 9.10
+  AR as exact           22.80   vs CL  -7.02 ± 9.93   vs exact  -6.77 ± 9.89
+  AR on L-g, +0         29.56   vs CL  -0.26 ± 9.50   vs exact  -0.00 ± 9.46
+  phi:=0 on L-g,+g last  20.90   vs CL  -8.92 ± 4.60   vs exact  -8.66 ± 4.58
+  AR on L-g, +g last    20.87   vs CL  -8.95 ± 8.76   vs exact  -8.69 ± 8.71
+  AR on L-g, +g trend   21.97   vs CL  -7.85 ± 8.07   vs exact  -7.60 ± 8.03
+
+== CAS workers' comp, incurred, ultimate := lag 6; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n   p-hat(new) phi-hat nu-hat   s2-hat  | CL w·p excheng. CL as exact     AR fit phi:=0   AR phi-hat (T7) AR as exact     AR on L-g, +0   phi:=0 on L-g,+ AR on L-g, +g l AR on L-g, +g t
+6  61     0.92    0.98   0.540  4.1e+1 |           54.60           54.57           54.54           31.79           31.78           59.43           26.41           29.74           41.33
+7  61     0.95    0.98   0.487  4.5e+1 |           65.43           65.40           65.32           45.19           45.21           70.18           41.99           44.86           36.85
+8  61     0.96    0.98   0.491  4.8e+1 |           47.00           46.99           46.95           21.91           21.91           40.83           29.90           21.94           13.50
+9  61     0.97    0.98   0.554  4.6e+1 |           28.47           28.47           28.44           15.04           15.10           21.13           22.97           14.01           15.06
+by cut: market level g (centred, loss-ratio units x1e2) of years 1..c, forecast g_last / g_trend, and the premium-weighted mean TARGET minus the grand mean m (the market shock to be forecast):
+6  g = [0.1 0.5 4.9 2.1 -0.0 -7.5]  last -7.5  trend -4.2  next-year market level above m -19.0  (phi-hat on L-g 0.98, nu-hat 0.529)
+7  g = [3.5 3.1 6.3 3.3 -0.5 -9.5 -6.2]  last -6.2  trend -8.7  next-year market level above m -20.2  (phi-hat on L-g 0.98, nu-hat 0.409)
+8  g = [6.4 6.1 8.8 4.9 -1.2 -9.9 -8.3 -6.8]  last -6.8  trend -12.1  next-year market level above m -15.8  (phi-hat on L-g 0.98, nu-hat 0.383)
+9  g = [8.8 8.4 11.1 7.4 0.5 -11.0 -10.4 -9.3 -5.4]  last -5.4  trend -14.3  next-year market level above m -9.9  (phi-hat on L-g 0.98, nu-hat 0.415)
+bias^2 share of the MSE (the premium-weighted mean error across companies, squared, / MSE), by cut:
+6  CL w·p exche bias 22.6pp share 93%   AR phi-hat ( bias 16.6pp share 87%   phi:=0 on L- bias 15.1pp share 86%   AR on L-g, + bias 16.0pp share 86%
+7  CL w·p exche bias 22.5pp share 78%   AR phi-hat ( bias 17.3pp share 66%   phi:=0 on L- bias 16.6pp share 65%   AR on L-g, + bias 17.3pp share 67%
+8  CL w·p exche bias 16.6pp share 58%   AR phi-hat ( bias 10.7pp share 52%   phi:=0 on L- bias 10.1pp share 34%   AR on L-g, + bias 10.6pp share 51%
+9  CL w·p exche bias 8.0pp share 22%   AR phi-hat ( bias 3.9pp share 10%   phi:=0 on L- bias 2.8pp share 4%   AR on L-g, + bias 3.8pp share 11%
+all cuts (equal weight per cut): MSE x1e3, difference to CL w·p (± paired se), difference to CL as exact (± paired se):
+  CL w·p excheng.       48.88   vs CL   0.00 ± 0.00   vs exact   0.02 ± 0.01
+  CL as exact           48.86   vs CL  -0.02 ± 0.01   vs exact   0.00 ± 0.00
+  AR fit phi:=0         48.81   vs CL  -0.06 ± 0.11   vs exact  -0.05 ± 0.11
+  AR phi-hat (T7)       28.48   vs CL -20.39 ± 6.94   vs exact -20.38 ± 6.94
+  AR as exact           28.50   vs CL -20.38 ± 6.95   vs exact -20.36 ± 6.95
+  AR on L-g, +0         47.89   vs CL  -0.99 ± 8.46   vs exact  -0.97 ± 8.46
+  phi:=0 on L-g,+g last  30.32   vs CL -18.56 ± 3.44   vs exact -18.54 ± 3.44
+  AR on L-g, +g last    27.64   vs CL -21.24 ± 6.80   vs exact -21.22 ± 6.80
+  AR on L-g, +g trend   26.68   vs CL -22.19 ± 7.08   vs exact -22.18 ± 7.08
+
+== CAS workers' comp, incurred, ultimate := lag 8; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n   p-hat(new) phi-hat nu-hat   s2-hat  | CL w·p excheng. CL as exact     AR fit phi:=0   AR phi-hat (T7) AR as exact     AR on L-g, +0   phi:=0 on L-g,+ AR on L-g, +g l AR on L-g, +g t
+8  61     0.96    0.98   0.517  3.8e+1 |           48.79           48.78           48.73           23.88           23.88           42.87           31.59           23.85           15.28
+9  61     0.97    0.98   0.577  3.7e+1 |           47.46           47.46           47.42           35.59           35.65           40.99           42.58           34.36           35.81
+by cut: market level g (centred, loss-ratio units x1e2) of years 1..c, forecast g_last / g_trend, and the premium-weighted mean TARGET minus the grand mean m (the market shock to be forecast):
+8  g = [5.6 6.3 8.9 5.0 -1.1 -9.8 -8.2 -6.7]  last -6.7  trend -11.8  next-year market level above m -15.9  (phi-hat on L-g 0.98, nu-hat 0.418)
+9  g = [7.9 8.5 11.4 7.5 0.5 -11.0 -10.4 -9.2 -5.4]  last -5.4  trend -14.0  next-year market level above m -9.4  (phi-hat on L-g 0.98, nu-hat 0.443)
+bias^2 share of the MSE (the premium-weighted mean error across companies, squared, / MSE), by cut:
+8  CL w·p exche bias 16.7pp share 57%   AR phi-hat ( bias 11.1pp share 51%   phi:=0 on L- bias 10.3pp share 34%   AR on L-g, + bias 10.9pp share 50%
+9  CL w·p exche bias 7.5pp share 12%   AR phi-hat ( bias 3.6pp share 4%   phi:=0 on L- bias 2.4pp share 1%   AR on L-g, + bias 3.5pp share 4%
+all cuts (equal weight per cut): MSE x1e3, difference to CL w·p (± paired se), difference to CL as exact (± paired se):
+  CL w·p excheng.       48.13   vs CL   0.00 ± 0.00   vs exact   0.00 ± 0.00
+  CL as exact           48.12   vs CL  -0.00 ± 0.00   vs exact   0.00 ± 0.00
+  AR fit phi:=0         48.07   vs CL  -0.05 ± 0.12   vs exact  -0.05 ± 0.12
+  AR phi-hat (T7)       29.73   vs CL -18.39 ± 7.05   vs exact -18.39 ± 7.05
+  AR as exact           29.76   vs CL -18.36 ± 7.06   vs exact -18.36 ± 7.06
+  AR on L-g, +0         41.93   vs CL  -6.20 ± 7.80   vs exact  -6.19 ± 7.80
+  phi:=0 on L-g,+g last  37.09   vs CL -11.04 ± 3.37   vs exact -11.04 ± 3.37
+  AR on L-g, +g last    29.11   vs CL -19.02 ± 6.86   vs exact -19.01 ± 6.86
+  AR on L-g, +g trend   25.54   vs CL -22.58 ± 7.21   vs exact -22.58 ± 7.20

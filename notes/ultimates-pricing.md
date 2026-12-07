@@ -193,4 +193,4 @@ observation in these cases, not a general statement.
   covariance of §5. Show the naive "as exact" next to it.
 - **Study (done, S137):** the table of §6 by simulation with estimated pattern, `κ̂`, the Development world's level shock and a CAS hold-out. The order of §6 holds
   with known parameters only; fitted, at short histories, or with persistent year effects it does not (see the end of §6). **Next, T7:** a fitted year-persistence
-  `φ̂` in the pricing `K` (`studies/PLAN-ultimates.md` U5).
+  `φ̂` in the pricing `K` (`studies/PLAN-ultimates.md` U5): **done, S138** (wins only in a corner of the simulated worlds; on CAS its gain is a common market movement, φ̂ at the ceiling).

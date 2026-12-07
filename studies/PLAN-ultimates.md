@@ -210,11 +210,14 @@ Each step answers: who uses it · how common · does it generalize · model.
     shock, and a CAS hold-out (pricing the next year from the cut triangles). *Done 2026-12-07 (S137, `runs/ultimates-pricing.js`):* known
     parameters reproduce §6; fitted, CL `w·p` is best in 11 of 30 cases and 3-year histories lose 40–110% to estimating κ (τ̂² = 0 in 25–77%);
     CAS paid: BF 17–21% worse, "as exact" 1–2% *better* than `w·p`; closed form with AR(1) year effects shows why (recency tilt).
-  - [ ] **T7 (study + target, Sonnet then Opus if a statement is wanted):** price with the Core BLUP whose `K` is `K_level(φ̂) + diag(σ̂²/(w p̂))`
+  - [x] **T7 (study + target, Sonnet then Opus if a statement is wanted):** price with the Core BLUP whose `K` is `K_level(φ̂) + diag(σ̂²/(w p̂))`
     with a *fitted* year-persistence `φ̂` (AR(1) on the portfolio's year effects, no hand-set number); on the S137 CAS hold-out and the S137
     sim worlds (add a persistent-year world to the simulation), does it beat both exchangeable CL `w·p` and "as exact"? Statement to aim for:
     the fitted price's excess over the oracle is `(c − c*)ᵀΣ(c − c*)` (`Core.predMse_sub_blup_le_of_misspec`), small when `φ̂` is close.
     Open question: the CAS reversal may be a calendar/trend factor rather than year persistence (S137 does not separate them).
+    *Study done 2026-12-07 (S138, `runs/ultimates-persist.js`):* fitted φ̂ (AR variogram) beats both in 5 of 27 sim cases (10 years, κ = 1, φ ≥ 0.5), loses at κ = 10 and 3 years;
+    on CAS it closes the gap (paid 32.4 → 21.7, incurred 48.9 → 28.5) with φ̂ = 0.98 in every fit, and a market-level (accident-year common) forecast does as well on paid: the market movement, not company persistence, did it.
+    Statement: not stated (fitted weights are random; the quadratic form holds for fixed weights). Open, if wanted: a local-level/trend term in `K_level` plus a market factor (Opus: model, then Lean), and a hold-out with a market reversal (no such data here).
   - [ ] **App (Sonnet):** the switch "cohorts' ultimates are estimated" in Regions / Monthly: CL loss ratios with volume
     `w·p̂` plus the pattern-error covariance (note §5: the delta covariance against the level, not the ultimate; a small
     change to `ultimateSE`), next to "as exact".
