@@ -42,6 +42,6 @@ to find which file holds a topic; each file's module docstring has the details a
 ## The app (`app/`, not Lean)
 - Page `index.html` keeps the markup, the shared helpers (sliders, tables, charts, tooltip) and the Regions world.
   Each other world's UI is moving to `ui-<world>.js` (PLAN-ultimates R1–R5): `UIDevelopment.init(ctx)` and
-  `UIMonthly.init(ctx)` and `UILayers.init(ctx)` return `{start, redraw}` for the page's `WORLDS` table. Table
-  (crossed) and Trend lines are still inline. The maths sits beside them (`development.js`, `slices.js`, `monthly.js`,
+  `UIMonthly.init(ctx)`, `UILayers.init(ctx)` and `UICrossed.init(ctx)` return `{start, redraw}` for the page's
+  `WORLDS` table. Trend lines is still inline. The maths sits beside them (`development.js`, `slices.js`, `monthly.js`,
   `monthly-ultimates.js`, `ultimates.js`, …); new files go in `sw.js`.
