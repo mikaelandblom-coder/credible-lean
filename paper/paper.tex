@@ -58,7 +58,7 @@
 \newcommand{\notyet}[1]{\par\noindent\textit{Not yet written. Will cover: #1}\par}
 
 % Working title (owner to confirm: paper/outline.md, "Open choices").
-\title{Credibility from second moments: a guide}
+\title{Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean}
 \author{M.~Andblom\\Independent researcher\\[0.5ex]
   {\small Contact: \href{https://github.com/mikaelandblom-coder/credible-lean}{the project repository}
   or \href{mailto:mikaelandblom@hotmail.com}{mikaelandblom@hotmail.com}}}
@@ -1346,6 +1346,9 @@ each pair that shares a period needs a positive denominator, which two shared
 periods guarantee (Section~\ref{sec:unequal}). The same holds for immature years: with a
 known development share $p$, the volume $w\cdot p$ is just another volume, so these
 estimators apply to the chain-ladder ratios unchanged (Section~\ref{sec:reserving}).
+On immature data, though, read a fitted $\hat\rho$ or $\hat C$ as partly pattern error, not
+only market correlation: a pattern pooled over cohorts is a factor they share, which makes
+the fitted correlation positive with no market shock (\finding{91}, Section~\ref{sec:reserving}).
 
 \paragraph{The plug-in \texorpdfstring{$\hat K$}{K-hat}, and damping.}
 
@@ -2879,7 +2882,7 @@ conditioning the unearned months on the earned ones gains little exactly and los
 $\hat\varphi$ from two years (\hb{res:ultCurrent}{111}). A development pattern fitted on all cohorts is a common factor in
 their newest years: a fitted cross-cohort shock comes out positive without any market shock, and
 this is exact when the pattern is fitted outside the pricing cells (\hb{res:patternExact}{71}).
-Fitted on the pricing triangles themselves the picture stays exact within a year and right to first order across years: a year's own row never enters its pattern factor, so same-year cohorts share exactly the pattern's variance, while an older year's row enters a newer year's factor and leaves a skewness term of relative size about CV$/J$ whose sign is not fixed (\finding{91}).
+Fitted on the same triangles, the same holds to first order (\finding{91}).
 
 \see{\hb{res:bfcl}{101}, \hb{res:bfclCells}{102}, \hb{res:bfclPlugIn}{103}, \hb{res:bfclPooled}{104}, \hb{res:bfclMinque}{105},
 \hb{res:ultErr}{106}, \hb{res:ultSE}{107}, \hb{res:ultPricing}{108}, \hb{res:ultCL}{109}, \hb{res:ultBF}{110}, \hb{res:ultCurrent}{111} ·
@@ -3245,8 +3248,8 @@ spatial credibility with the same two kinds of dependence as below
     conditional on the years observed and say nothing about a different
     future year.
   \item \emph{Losses may not be developed.} Workers' compensation's last year
-    is 28\% below the others, possibly immature; a hold-out on it rewards
-    fits that under-price.
+    is 28\% below the others and may not be fully developed (the other three
+    data sets are); a hold-out on it rewards fits that under-price.
   \item \emph{Score with the deviance or squared error, not absolute error,}
     and read rank statistics (Gini) only next to a table of predicted
     against actual by band of prediction.
@@ -3720,7 +3723,9 @@ one example by hand.
     year's noise, no model of the correlation can pay on next year's rates
     (\finding{65}). Otherwise estimate one pooled $\hat\rho$
     (\hb{res:pooled}{33}) and read off what ignoring it would cost
-    (\hb{res:ignoreCorr}{16}, Section~\ref{sec:special}). After removing a
+    (\hb{res:ignoreCorr}{16}, Section~\ref{sec:special}). On immature data a
+    positive $\hat\rho$ is partly pattern error, not only market correlation
+    (\finding{91}). After removing a
     year index estimated from the same cohorts, the pooled $\hat\rho$ sits
     near $-1/(J-1)$ whatever the truth (\finding{64}): look for correlation by
     distance or group instead (Section~\ref{sec:data}). If the cost is small,
@@ -3751,12 +3756,11 @@ one example by hand.
 
 \paragraph{What is not settled.}
 
-The claims of novelty rest on a literature search in which two of the
-seven closest prior works were read only in summary (the table in
-Section~\ref{sec:related}). The recommendations for fitted models rest on
+The recommendations for fitted models rest on
 simulation in the worlds described in Appendix~\ref{app:studies}, not on
 theorems, and the monthly world is not anchored to real data; four
-public data sets have been fitted (Section~\ref{sec:data}). Those four are fully developed, so
+public data sets have been fitted (Section~\ref{sec:data}). Three are fully developed and
+workers' compensation possibly is not, so
 the advice on immature years (Section~\ref{sec:reserving}) is tested only on CAS Schedule P, not on
 other real data. The error of one development pattern fitted on the whole portfolio does act
 as a factor common to all cohorts in their newest periods, so a fitted $\hat C$ or

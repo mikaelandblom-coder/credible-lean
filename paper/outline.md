@@ -1,7 +1,7 @@
 # The paper: outline (draft, 2026-11-16)
 
-Working title: *Credibility from second moments: a guide* (owner to confirm;
-see the end).
+Title (chosen by the owner, 2026-12-07): *Credibility for correlated data: one
+covariance matrix from pricing to reserving, checked in Lean*.
 
 The paper is the main document of the project (it grew out of the 2023
 thesis, but "the thesis" always means that original) and the first complete
@@ -214,7 +214,9 @@ may need a paragraph.)
 
 ## Open choices for the owner
 
-- **Title**, among for example:
+- **Title**: chosen 2026-12-07: *Credibility for correlated data: one
+  covariance matrix from pricing to reserving, checked in Lean*. Earlier
+  candidates, for the record:
   - *Credibility from second moments: a guide*: names what stays fixed
     however the theory grows (only means and covariances are assumed).
   - *Credibility theory, machine-checked: a guide*: leads with the Lean

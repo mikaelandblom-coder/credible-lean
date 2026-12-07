@@ -6,7 +6,7 @@
 Credibility theory for data that are correlated across cohorts, from first
 and second moments only, with every result machine-checked in Lean 4 +
 Mathlib. The main document is the paper
-**[*Credibility from second moments: a guide*](https://mikaelandblom-coder.github.io/credible-lean/paper/)**.
+**[*Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*](https://mikaelandblom-coder.github.io/credible-lean/paper/)**.
 The project grew out of the master thesis *Generalized Bühlmann–Straub
 credibility theory for correlated data* (M. Andblom, actuarial mathematics,
 Stockholm University, 2023:2;
@@ -168,7 +168,7 @@ Mathlib-style names (`Matrix.…`, `Finset.…`, `ProbabilityTheory.…`).
 
 ## Citing
 
-Please cite the paper, *Credibility from second moments: a guide*
+Please cite the paper, *Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*
 (GitHub's "Cite this repository" gives it, from
 [`CITATION.cff`](CITATION.cff)). To cite the code, use the Zenodo concept DOI
 [10.5281/zenodo.24054631](https://doi.org/10.5281/zenodo.24054631), which

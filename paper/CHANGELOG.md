@@ -1,6 +1,6 @@
 # Paper changelog
 
-What changed in the paper (*Credibility from second moments: a guide*), newest
+What changed in the paper (*Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*), newest
 first. The title page of every PDF says "version of <date>, commit <hash>": if
 your copy is older than the top entry here, the
 [latest PDF](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)
@@ -14,6 +14,7 @@ are not listed.
 
 - Title page: contact line (project repository, email).
 ## 2026-12-07
+- New title: "Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean". Second-read fixes (`paper/review-2026-12-07.md` C1–C4): workers' compensation's last year "may not be fully developed" (the other three data sets are), consistently in §9 and "What is not settled"; a fitted `ρ̂` or `Ĉ` on immature data is partly pattern error (one sentence in §5 and in the checklist, Finding 91); §8.6's last sentence in plain words; the novelty caveat dropped from "What is not settled" (the "Read" column in §10 stays).
 - "What is not settled" and §8.4 "Ultimates as pricing data": the pooled-pattern factor is exact when the pattern is fitted outside the pricing cells, first order when fitted on the pricing triangles themselves (Finding 91 (iv), handbook entry on exact pattern-error moments).
 - "What is not settled": pattern error as a cross-cohort shock is no longer called unknown; it is a common factor to first order and inflates a fitted `Ĉ`/`ρ̂` (Finding 91, S143); what stays open is pooling against cohorts with different patterns.
 - Pre-review edits (`paper/review-2026-12-07.md`): "the floor" defined where it first appears (§3.4); abstract, contribution 3 and the Conclusion now list crossed levels and reserving; affiliation on the title page; an unlogged paid-against-incurred number dropped from §8.6; immature years placed in the estimation advice (a checklist step, a row in "Which fit to use", a pointer in the model's watch list, a sentence in §5 that `w·p` is just another volume); "What is not settled" says the advice on immature years is tested only on CAS, and that pattern error as a cross-cohort shock is open; §5 and §8.6 paragraphs open with the recommendation, most study citations moved to the See line.
