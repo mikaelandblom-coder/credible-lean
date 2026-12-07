@@ -1,8 +1,9 @@
 name: Blueprint
 
-# Builds Lean, the blueprint (web + pdf) and checks they agree, in two parallel
-# jobs (`lean`, `docs`); `docs` also builds the handbook and the paper (PDF, and
-# the paper as a web page at /paper/) and tests the app (app/), published at /app/.
+# Builds Lean, the blueprint (web + pdf) and checks they agree, in three parallel
+# jobs (`lean`, `docs`, `app`); `docs` also builds the handbook and the paper (PDF,
+# and the paper as a web page at /paper/) and copies the app (app/) to /app/;
+# `app` runs the app's Node tests, skipped when nothing they read has changed.
 # Deploys to GitHub Pages on pushes to main.
 # Pushes to main and tags only: session branches (ccr-…, claude/…) used to
 # trigger a second, duplicate run of every commit.
@@ -15,14 +16,17 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Not on main: a cancelled run never saves its build cache, so the next run
+  # recompiled the project from an older cache (up to 5 minutes). On main,
+  # a newer push waits for the running one instead.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
 
 jobs:
-  # Two jobs in parallel: `lean` needs no TeX and `docs` needs no Lean, so the
-  # run takes as long as the slower one, not their sum.
+  # Three jobs in parallel: `lean` needs no TeX, `docs` needs no Lean, `app` needs
+  # neither, so the run takes as long as the slowest one, not their sum.
   lean:
     runs-on: ubuntu-latest
     steps:
@@ -63,8 +67,9 @@ jobs:
       # The project's own compiled files from the latest earlier run. Lake
       # compares content hashes, so only files that changed (and the files
       # importing them) are rebuilt.
-      - name: Cache project build
-        uses: actions/cache@v4
+      - name: Restore project build
+        id: build-cache
+        uses: actions/cache/restore@v4
         with:
           path: .lake/build
           key: build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
@@ -73,6 +78,15 @@ jobs:
 
       - name: Build Lean project
         run: lake build
+
+      # Saved right after the build, not at the end of the job: a later check
+      # failing must not throw the compiled files away.
+      - name: Save project build
+        if: steps.build-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.sha }}
 
       # Open `sorry`s are fine on main while a file is in progress; what must
       # not happen is a theorem counted as proved that depends on one, or an
@@ -201,11 +215,10 @@ jobs:
           diff <(sort -u blueprint/lean_decls) <(python3 scripts/blueprint_check.py --decls | sort -u)
           python3 scripts/blueprint_find.py
 
-      # The practitioner app (studies/PLAN.md): its engine's identity tests run
-      # under Node, then the page is published at /app/ next to the blueprint.
-      - name: Test and add the app
+      # The practitioner app (studies/PLAN.md), published at /app/ next to the
+      # blueprint. Its tests run in the `app` job.
+      - name: Add the app
         run: |
-          node --test app/*.test.js
           mkdir -p blueprint/web/app
           cp -r app/index.html $(ls app/*.js | grep -v '\.test\.js$' | grep -v test-util) app/sw.js app/manifest.webmanifest app/icons blueprint/web/app/
 
@@ -232,9 +245,31 @@ jobs:
         with:
           path: blueprint/web
 
+  # The app's engine tests (Node, about 1 minute on a runner, mostly Monte Carlo
+  # checks). They read only app/ and a few studies/runs files, so a green run is
+  # remembered under the hash of exactly those files and not repeated while they
+  # are unchanged (the cache is saved only when the tests pass).
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Remember a green test run
+        id: app-green
+        uses: actions/cache@v4
+        with:
+          path: .app-tests-green
+          key: app-tests-${{ hashFiles('app/**', 'studies/runs/*.js', 'studies/runs/ultimate-se.out.txt') }}
+
+      - name: Test the app
+        if: steps.app-green.outputs.cache-hit != 'true'
+        run: |
+          node --test app/*.test.js
+          touch .app-tests-green
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [lean, docs]
+    needs: [lean, docs, app]
     runs-on: ubuntu-latest
     permissions:
       pages: write

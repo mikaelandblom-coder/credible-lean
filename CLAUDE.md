@@ -177,7 +177,7 @@ Commit each closed `sorry` separately, with a short message, after:
 5. After pushing a `.tex` change, check the Blueprint run on `main` (`gh api
    "repos/mikaelandblom-coder/credible-lean/actions/runs?head_sha=<sha>"`, then `.../runs/<id>/jobs`;
    TeX isn't installed in sessions) and fix it if it fails. Its
-   jobs `lean` and `docs` take about 2 minutes; don't wait for `deploy`.
+   jobs `lean`, `docs` and `app` take about 2 minutes; don't wait for `deploy`.
 
 CI also runs `scripts/CheckAxioms.lean`: open `sorry`s are fine, but a theorem
 counted as proved must not depend on one (even through a lemma), and no axioms
