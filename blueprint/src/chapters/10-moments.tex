@@ -1101,6 +1101,43 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $X_1^Td_2^* = M^Tx_{02} = X_1^Td_1^*$.
 \end{proof}
 
+\begin{theorem}[A rank-one term in the range of the design]\label{thm:Blup_rankOne}
+  \lean{Credibility.Core.blup_add_rankOne_of_mem_range,
+        Credibility.Core.predMse_blup_add_rankOne_of_mem_range,
+        Credibility.Core.predMse_add_rankOne,
+        Credibility.Core.dotProduct_blup_mem_range,
+        Credibility.Core.posDef_add_rankOne}
+  \leanok
+  \uses{def:Blup}
+  Let $K \succ 0$, $X$ of full column rank, $u = X\gamma$ and $c \ge 0$; keep $(\ell, v, x_0)$.
+  Then $K + c\,uu^T$ has the same best weights $d^*$, and
+  $\mathrm{mse}_{K+cuu^T}(d^*) = \mathrm{mse}_K(d^*) + c\,(u^Td^*)^2$ with $u^Td^* = \gamma^Tx_0$.
+  A shared factor loading along the design (a pooled-pattern error with equal loadings,
+  Finding~91) moves no weight and adds $c(\gamma^Tx_0)^2$ to every error.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal, lem:Blup_pythagoras}
+  $(K + cuu^T)d^* - \ell = X\big(b + c(u^Td^*)\gamma\big)$ by Lemma~\ref{lem:Blup_foc}, still in
+  the column space of $X$, so Corollary~\ref{cor:Blup_eq_of_normal} gives the same weights. The
+  error changes by $c(u^Td^*)^2$ by expanding the quadratic form, and $u^Td^* = \gamma^TX^Td^* =
+  \gamma^Tx_0$ by unbiasedness.
+\end{proof}
+
+\begin{corollary}[One common mean: the equal-loading error]\label{cor:Blup_rankOne_one}
+  \lean{Credibility.Core.blup_add_rankOne_one}
+  \leanok
+  \uses{thm:Blup_rankOne}
+  With $X = \mathbf 1$, $x_0 = 1$ and $c \ge 0$: $K + c\,\mathbf 1\mathbf 1^T$ has the same best
+  weights, and the error rises by exactly $c$ (Finding~5's mechanism: the weights see only
+  differences; Finding~91 (iii): the error does not average out over cohorts).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_rankOne}
+  Theorem~\ref{thm:Blup_rankOne} with $\gamma = 1$.
+\end{proof}
+
 \begin{lemma}[Symmetry is inherited]\label{lem:Blup_symmetry}
   \lean{Credibility.Core.predMse_comp_equiv, Credibility.Core.blup_comp_equiv}
   \leanok

@@ -455,5 +455,88 @@ theorem predMse_blup_nested {r : Type*} [Fintype r] [DecidableEq r] {K : Matrix 
   rw [transpose_mulVec_blup hK hM, transpose_mul, ← mulVec_mulVec,
     transpose_mulVec_blup hK hX₂]
 
+/-! ### A rank-one term in the range of the design -/
+
+section RankOne
+
+/-- `K + c·uuᵀ` with `c ≥ 0` stays positive definite. -/
+theorem posDef_add_rankOne {K : Matrix n n ℝ} (hK : K.PosDef) (u : n → ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    (K + c • vecMulVec u u).PosDef :=
+  hK.add_posSemidef ((posSemidef_vecMulVec_self_star u).smul hc)
+
+omit [DecidableEq q] in
+/-- The error of any weights under `K + c·uuᵀ` is their error under `K` plus `c(uᵀd)²`. -/
+theorem predMse_add_rankOne (K : Matrix n n ℝ) (ℓ : n → ℝ) (v : ℝ) (u d : n → ℝ) (c : ℝ) :
+    predMse (K + c • vecMulVec u u) ℓ v d = predMse K ℓ v d + c * (u ⬝ᵥ d) ^ 2 := by
+  simp only [predMse, add_mulVec, smul_mulVec, vecMulVec_mulVec, dotProduct_add,
+    dotProduct_smul, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, smul_eq_mul, dotProduct_comm d u]
+  ring
+
+/-- **A rank-one term in the range of the design leaves the best predictor unchanged**: if
+`u = Xγ` (e.g. a loading common to all cells when `X = 1`) and `c ≥ 0`, then `K + c·uuᵀ` has the
+same universal-kriging weights `d*`, since `(K + c·uuᵀ)d* - ℓ = X(b + c(uᵀd*)γ)` is still in the
+column space of `X`. The target `(ℓ, v, x₀)` is unchanged. -/
+theorem blup_add_rankOne_of_mem_range {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (x₀ γ : q → ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    blup (K + c • vecMulVec (X *ᵥ γ) (X *ᵥ γ)) X ℓ x₀ = blup K X ℓ x₀ := by
+  refine (eq_blup_of_normal (posDef_add_rankOne hK _ hc) hX ℓ x₀
+    (c := (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))
+      + (c * ((X *ᵥ γ) ⬝ᵥ blup K X ℓ x₀)) • γ) ?_
+    (transpose_mulVec_blup hK hX ℓ x₀)).symm
+  have hv : vecMulVec (X *ᵥ γ) (X *ᵥ γ) *ᵥ blup K X ℓ x₀
+      = ((X *ᵥ γ) ⬝ᵥ blup K X ℓ x₀) • (X *ᵥ γ) := by
+    rw [vecMulVec_mulVec]; simp
+  have key := mulVec_blup hK X ℓ x₀
+  rw [add_mulVec, smul_mulVec, hv, mulVec_add, mulVec_smul, ← key, smul_smul]
+  abel
+
+/-- **…and raises its error by `c(uᵀd*)² = c(γᵀx₀)²`**: the pattern error does not average out
+(Finding 91 (iii)). -/
+theorem predMse_blup_add_rankOne_of_mem_range {K : Matrix n n ℝ} (hK : K.PosDef)
+    {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ γ : q → ℝ)
+    {c : ℝ} (hc : 0 ≤ c) :
+    predMse (K + c • vecMulVec (X *ᵥ γ) (X *ᵥ γ)) ℓ v
+        (blup (K + c • vecMulVec (X *ᵥ γ) (X *ᵥ γ)) X ℓ x₀)
+      = predMse K ℓ v (blup K X ℓ x₀) + c * ((X *ᵥ γ) ⬝ᵥ blup K X ℓ x₀) ^ 2 := by
+  rw [blup_add_rankOne_of_mem_range hK hX ℓ x₀ γ hc, predMse_add_rankOne]
+
+/-- The shift `uᵀd*` is `γᵀx₀`, so it does not depend on `K` or `ℓ`. -/
+theorem dotProduct_blup_mem_range {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (x₀ γ : q → ℝ) :
+    (X *ᵥ γ) ⬝ᵥ blup K X ℓ x₀ = γ ⬝ᵥ x₀ := by
+  rw [dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, transpose_mulVec_blup hK hX,
+    dotProduct_comm]
+
+/-- **One common mean, a loading common to all cells** (`X = 1`, `x₀ = 1`): `K + c·11ᵀ` has the
+same best weights and every cell's error rises by exactly `c` (Finding 91 (iii); Finding 5's
+mechanism: the weights see only differences). -/
+theorem blup_add_rankOne_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (ℓ : n → ℝ)
+    (v x₀ : ℝ) {c : ℝ} (hc : 0 ≤ c) :
+    blup (K + c • vecMulVec 1 1) (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀)
+        = blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀) ∧
+      predMse (K + c • vecMulVec 1 1) ℓ v
+          (blup (K + c • vecMulVec 1 1) (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ
+            (fun _ => x₀))
+        = predMse K ℓ v (blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀))
+          + c * x₀ ^ 2 := by
+  have hX : Function.Injective (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)).mulVec := by
+    intro a b h
+    obtain ⟨i⟩ := ‹Nonempty n›
+    funext t
+    have := congrFun h i
+    simpa [mulVec, dotProduct, Subsingleton.elim t ()] using this
+  have hu : (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) *ᵥ (fun _ => (1 : ℝ)) = 1 := by
+    funext i; simp [mulVec, dotProduct]
+  have h1 := blup_add_rankOne_of_mem_range hK hX ℓ (fun _ => x₀) (fun _ => (1 : ℝ)) hc
+  have h2 := predMse_blup_add_rankOne_of_mem_range hK hX ℓ v (fun _ => x₀) (fun _ => (1 : ℝ)) hc
+  rw [hu] at h1 h2
+  have h3 := dotProduct_blup_mem_range hK hX ℓ (fun _ => x₀) (fun _ => (1 : ℝ))
+  rw [hu] at h3
+  rw [h3] at h2
+  refine ⟨h1, h2.trans ?_⟩
+  simp [dotProduct]
+
+end RankOne
+
 end Core
 end Credibility

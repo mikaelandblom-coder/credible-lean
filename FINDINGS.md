@@ -2071,7 +2071,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    0.02 with `J = 10` or on incurred, 0.38 with two ages: small at many cohorts, not small for two or three cohorts on paid data. **The shock fit sees only part of it:** demeaning
    each cohort removes the part of `Γ` its years share (Finding 26's mechanism), so over ten years the shock table books `(aᵀa)·m²B` = 14% of the pattern's true covariance
    of the cohort means `m² aᵀΓa` (paid and incurred alike; 100% with two ages and one undeveloped year).
-   **(iii) What it costs the BLUP (proof sketch, not in Lean).** If the loadings are equal (`m_j = m`) and every cohort has the same period weights `a`, the pooled pattern adds
+   **(iii) What it costs the BLUP (proved, `Core.blup_add_rankOne_of_mem_range`, `predMse_blup_add_rankOne_of_mem_range`, `blup_add_rankOne_one`; blueprint `thm:Blup_rankOne`, `cor:Blup_rankOne_one`).** If the loadings are equal (`m_j = m`) and every cohort has the same period weights `a`, the pooled pattern adds
    `c·11ᵀ`, `c = m² aᵀΓa`, to the covariance of the cohort means. With the collective mean estimated (design `1`, `Σc = 1`), `K c* − ℓ = 1γ` gives `(K + c11ᵀ)c* − ℓ = 1(γ + c)`,
    so the BLUP is unchanged (Finding 5's mechanism: `zⱼ = τ²/(τ² + σⱼⱼ − c)` sees only differences), and every cohort's MSE rises by the full `c`: the pattern error
    does not average out over cohorts, it shrinks only with the pooled volume. Unequal levels or volume profiles tilt the weights by a term of order `Var(m_j)` (not computed).
