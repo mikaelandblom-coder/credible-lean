@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Review leads (2026-12-07, `paper/reviews/2026-12-07-deep-review.md` part C): study C1 (constant-loading shock `C` vs one ρ on raw 5-year crop data, testing §9.4's untested reading) and C3 (price `b_j ≥ 0` against damping on `K̂`). Owner to pick.
 - Finding 91 (2026-12-07, S143): the Estimated ultimates cards fit a pattern per cohort; a "pooled pattern" option would need the factor term `m mᵀ ⊗ Γ` in `K` (not in `C`) and a note that a fitted shock on CL ratios partly reads pattern error. Only if the owner wants the pooled option.
 - Finding 90 (2026-12-07, S139): if the U5 app step lands, its pricing card could offer "market level (fitted)" beside exchangeable; not before the U5 switch exists. Tracked in `studies/PLAN-ultimates.md` U5.
 - Finding 89 (2026-12-07): the U5 app step is done for Regions (card "Estimated ultimates", `app/ultimates.js`) and for Monthly (same card title in the Monthly tab, `app/monthly-ultimates.js`; see `studies/PLAN-ultimates.md` U5).
