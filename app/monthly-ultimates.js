@@ -138,6 +138,9 @@
   //                                 (plain average of the same calendar month before the current year), whatever the tables (`unconditionalWeights`).
 
   const CY_KEYS = ['ideal', 'asExact', 'estimated', 'uncondIdeal', 'uncond'];
+  // S141 (notes/current-year-ultimate.md §6): two more predictors on the estimated data, added to the five without changing them.
+  const CY_EXTRA = ['estimatedIndex', 'middle'];
+  const CY_ALL = CY_KEYS.concat(CY_EXTRA);
 
   /** The year's volume shares b_{j,u} = w_{j,u} / Σᵤ w_{j,u} (one row of 12 per cohort). */
   const yearWeights = (wTarget) => wTarget.map((row) => { const S = sum(row); return row.map((x) => x / S); });
@@ -146,7 +149,7 @@
    * One data set ending k months into the year, with its triangles (a new stream: `drawMonthlyTriangles` is untouched). The cells are
    * `Monthly.drawCells(world, r, 12)` (data years plus the whole current year); the first T + k months are observed, each with a triangle as
    * in `drawMonthlyTriangles` (bridge development noise, the fully developed ratio is X exactly); `pattern` must have T + k months.
-   * Returns { data, tris, full, level, T: T + k, start: T, k, b, target, Xyear } (Xyear: the true current-year ratios, 12 per cohort).
+   * Returns { data, tris, full, level, T: T + k, start: T, k, b, target, Xyear } (data.index only in a world with an index; Xyear: the true current-year ratios, 12 per cohort).
    */
   function drawCurrentYear(world, pattern, r, k) {
     const { J, Y, truth } = world, T0 = 12 * Y, Tn = T0 + k, { y } = pattern, sk = world.skew;
@@ -167,7 +170,9 @@
       tris.push(tri); full.push(tot); level.push(lv);
     }
     const b = yearWeights(world.wFuture), Xyear = Xall.map((row) => row.slice(T0, T0 + 12));
-    return { data: { J, Y, w, X }, tris, full, level, T: Tn, start: T0, k, b, Xyear, target: Xyear.map((row, j) => sum(row.map((x, u) => b[j][u] * x))) };
+    const data = { J, Y, w, X };
+    if (cells.data.index) data.index = cells.data.index; // the world's external index (ends with the last full data year), if it has one
+    return { data, tris, full, level, T: Tn, start: T0, k, b, Xyear, target: Xyear.map((row, j) => sum(row.map((x, u) => b[j][u] * x))) };
   }
 
   /**
@@ -241,6 +246,47 @@
     });
   }
 
+  /**
+   * The **middle** predictor's weights (S141, notes/current-year-ultimate.md §6): the unearned months at the plain season mean (the
+   * unconditional weights `dU` of the unearned calendar months), the earned months by a BLUP that uses no autocorrelation: it sees only
+   * the cells of the earned calendar months (the earned cells and the earlier years' same months, all cohorts) under the working covariance
+   * "months uncorrelated": cov(X_{is}, X_{i's}) = B_{ii'} + δ_{ii'} s²_i/w_{is} (B = A + C, the same-month covariance) plus `extra`
+   * (the pattern error Σ); volumes `wObs` (w·p̂ for chain-ladder ratios). It shrinks each young earned ratio towards its season mean by
+   * volume and takes the same month of the other cohorts, but never moves a month by where the factor is now. Any working covariance
+   * gives an unbiased predictor (the season columns are constrained, Xᵀd = x₀), so its exact MSE is `M.predMse` under the true tables.
+   * tab = { A, C, s2 }; spec as `yearMoments`; k = T − start. Returns the J weight vectors over the J·T cells, or null if K_w is not
+   * positive definite.
+   */
+  function middleWeights(J, T, spec, tab, wObs, extra, dU) {
+    const { start, b, wTarget } = spec, k = T - start, { A, C, s2 } = tab;
+    const B = A.map((row, i) => row.map((a, j) => a + C[i][j])), cells = [];
+    for (let i = 0; i < J; i++) for (let t = 0; t < T; t++) if (t % 12 < k) cells.push([i, t]);
+    const m = cells.length, col = cells.map(([i, t]) => i * k + (t % 12)), q = J * k;
+    const K = cells.map(([i, t]) => cells.map(([i2, t2]) => {
+      let v = t === t2 ? B[i][i2] + (i === i2 ? s2[i] / wObs[i][t] : 0) : 0;
+      if (extra && i === i2) v += extra[i][t][t2];
+      return v;
+    }));
+    const L = M.cholesky(K);
+    if (!L) return null;
+    const sol = (rhs) => {
+      const z = rhs.slice();
+      for (let i = 0; i < m; i++) { let x = z[i]; for (let r = 0; r < i; r++) x -= L[i][r] * z[r]; z[i] = x / L[i][i]; }
+      for (let i = m - 1; i >= 0; i--) { let x = z[i]; for (let r = i + 1; r < m; r++) x -= L[r][i] * z[r]; z[i] = x / L[i][i]; }
+      return z;
+    };
+    const Xt = (v) => { const out = new Array(q).fill(0); for (let p = 0; p < m; p++) out[col[p]] += v[p]; return out; };
+    const KiX = Array.from({ length: q }, (_, c) => sol(col.map((x) => (x === c ? 1 : 0)))), G = KiX.map(Xt);
+    return Array.from({ length: J }, (_, j0) => {
+      const l = cells.map(([i, t]) => (t >= start ? b[j0][t - start] * (B[i][j0] + (i === j0 ? s2[j0] / wTarget[j0][t - start] : 0)) : 0));
+      const Kl = sol(l), x0 = new Array(q).fill(0);
+      for (let u = 0; u < k; u++) x0[j0 * k + u] = b[j0][u];
+      const g = M.solve(G, Xt(Kl).map((x, c) => x0[c] - x)), d = dU[j0].map((x, p) => (p % T % 12 < k ? 0 : x));
+      cells.forEach(([i, t], p) => { d[i * T + t] += Kl[p] + KiX.reduce((s, a, c) => s + a[p] * g[c], 0); });
+      return d;
+    });
+  }
+
   /** dᵀX over the observed cells (X: J rows of T). */
   const applyWeights = (d, X) => { const T = X[0].length; let s = 0; for (let p = 0; p < d.length; p++) if (d[p]) s += d[p] * X[Math.floor(p / T)][p % T]; return s; };
 
@@ -259,22 +305,41 @@
     return B ? { pred: B.weights.map((d) => applyWeights(d, sub.X)), fallback: false, phi: f.phi } : unc();
   }
 
-  /** All five predictions on one draw: BLUP on ideal / as-exact / estimated data, and the unconditional predictor on ideal and CL data. */
+  /** The middle predictor from `sub` (tables from the Monthly fit as `predictYear`, only A + C and s² used); falls back to the unconditional one (flagged). */
+  function predictMiddle(sub, extra, spec, dU, phiMethod) {
+    const unc = () => ({ pred: dU.map((d) => applyWeights(d, sub.X)), fallback: true });
+    const fo = typeof phiMethod === 'number' ? { phi: phiMethod } : { phiMethod: phiMethod || 'profile' };
+    const f = M.fit(sub, Object.assign(fo, { psd: true, extra: extra || undefined }));
+    if (f.singular || !Number.isFinite(f.phi)) return unc();
+    const tab = { A: f.A, C: f.C, s2: f.s2 };
+    if (M.degenerateTable(tab)) return unc();
+    const W = middleWeights(sub.J, sub.X[0].length, spec, tab, sub.w, extra, dU);
+    return W ? { pred: W.map((d) => applyWeights(d, sub.X)), fallback: false } : unc();
+  }
+
+  /**
+   * All five predictions on one draw: BLUP on ideal / as-exact / estimated data, and the unconditional predictor on ideal and CL data,
+   * plus (S141, keys `CY_EXTRA`) on the estimated data: `estimatedIndex`, the BLUP with φ̂ from the world's external index (`Monthly.fit`
+   * phiMethod 'index'; without an index in `d.data` it is the `estimated` prediction, flagged `noIndex`), and `middle` (`middleWeights`). */
   function fitCurrentYear(world, d, est, phiMethod) {
     const { J, Y } = world, w = d.data.w, wp = w.map((row, j) => row.map((v, t) => v * est.p[j][t]));
     const spec = { start: d.start, b: d.b, wTarget: world.wFuture }, dU = unconditionalWeights(J, d.T, spec);
+    const estimated = predictYear({ J, Y, w: wp, X: est.X }, est.Sigma, spec, dU, phiMethod), ix = d.data.index;
     return {
       ideal: predictYear({ J, Y, w, X: d.full }, null, spec, dU, phiMethod),
       asExact: predictYear({ J, Y, w, X: est.X }, null, spec, dU, phiMethod),
-      estimated: predictYear({ J, Y, w: wp, X: est.X }, est.Sigma, spec, dU, phiMethod),
+      estimated,
       uncondIdeal: { pred: dU.map((x) => applyWeights(x, d.full)), fallback: false },
       uncond: { pred: dU.map((x) => applyWeights(x, est.X)), fallback: false },
+      estimatedIndex: ix ? predictYear({ J, Y, w: wp, X: est.X, index: ix }, est.Sigma, spec, dU, 'index') : Object.assign({ noIndex: true }, estimated),
+      middle: predictMiddle({ J, Y, w: wp, X: est.X }, est.Sigma, spec, dU, phiMethod),
     };
   }
 
   /**
    * Exact MSEs under the true tables (no simulation): BLUP and unconditional on fully developed data (the floor) and on CL ratios with the
-   * pattern known (volume w·P of each month's maturity, Σ = 0). Per cohort, and their mean.
+   * pattern known (volume w·P of each month's maturity, Σ = 0). Per cohort, and their mean. The middle predictor
+   * (`middleWeights`, true B = A + C and s², no φ in its weights) is evaluated under the true K: `middle`, `middleMean` (≥ BLUP, exactly).
    */
   function currentYearExact(world, k, theta) {
     const { J, Y, truth } = world, T0 = 12 * Y, Tn = T0 + k, pat = monthlyPattern(theta, Tn);
@@ -283,7 +348,8 @@
     const tab = { phi: truth.phi, A: truth.A, C: truth.C, s2: truth.s2 };
     const one = (wObs) => {
       const mom = yearMoments(J, wObs, tab, spec), B = yearBlup(mom), U = dU.map((d, j) => M.predMse(mom, j, d));
-      return { blup: B.mse, uncond: U, blupMean: sum(B.mse) / J, uncondMean: sum(U) / J };
+      const dM = middleWeights(J, Tn, spec, tab, wObs, null, dU), Md = dM.map((d, j) => M.predMse(mom, j, d));
+      return { blup: B.mse, uncond: U, middle: Md, blupMean: sum(B.mse) / J, uncondMean: sum(U) / J, middleMean: sum(Md) / J };
     };
     return { full: one(w), knownPattern: one(w.map((row) => row.map((x, t) => x * pat.P[Tn - 1 - t]))) };
   }
@@ -293,10 +359,10 @@
     const o = Object.assign({ n: 10, seed: 1, theta: 6, k: 4, phiMethod: 'profile' }, opts || {}), { J, Y } = world, Tn = 12 * Y + o.k;
     const r = M.rng(o.seed), pat = monthlyPattern(o.theta, Tn);
     const out = { n: 0, theta: o.theta, k: o.k, se: {}, fallback: {}, pEarned: 0, wEarned: 0 };
-    CY_KEYS.forEach((key) => { out.se[key] = 0; out.fallback[key] = 0; });
+    CY_ALL.forEach((key) => { out.se[key] = 0; out.fallback[key] = 0; });
     for (let i = 0; i < o.n; i++) {
       const d = drawCurrentYear(world, pat, r, o.k), est = estimatedData(world, d), f = fitCurrentYear(world, d, est, o.phiMethod);
-      for (const key of CY_KEYS) {
+      for (const key of CY_ALL) {
         f[key].pred.forEach((p, j) => { out.se[key] += (p - d.target[j]) ** 2; });
         if (f[key].fallback) out.fallback[key]++;
       }
@@ -308,7 +374,7 @@
 
   const mergeYear = (parts) => parts.reduce((a, b) => {
     const out = { n: a.n + b.n, theta: a.theta, k: a.k, se: {}, fallback: {}, pEarned: a.pEarned + b.pEarned, wEarned: a.wEarned + b.wEarned };
-    CY_KEYS.forEach((key) => { out.se[key] = a.se[key] + b.se[key]; out.fallback[key] = a.fallback[key] + b.fallback[key]; });
+    CY_ALL.forEach((key) => { out.se[key] = a.se[key] + b.se[key]; out.fallback[key] = a.fallback[key] + b.fallback[key]; });
     return out;
   });
 
@@ -318,9 +384,11 @@
    */
   function summarizeYear(world, acc) {
     const J = world.J, ex = currentYearExact(world, acc.k, acc.theta), out = { n: acc.n, theta: acc.theta, k: acc.k, fallback: acc.fallback, maturityEarned: acc.pEarned / acc.wEarned, exact: ex };
-    for (const key of CY_KEYS) out[key] = acc.se[key] / (J * acc.n);
+    for (const key of CY_ALL) out[key] = acc.se[key] / (J * acc.n);
     out.gap = { ideal: out.uncondIdeal - out.ideal, asExact: out.uncond - out.asExact, estimated: out.uncond - out.estimated,
-      exactFull: ex.full.uncondMean - ex.full.blupMean, exactKnownPattern: ex.knownPattern.uncondMean - ex.knownPattern.blupMean };
+      estimatedIndex: out.uncond - out.estimatedIndex, middle: out.uncond - out.middle,
+      exactFull: ex.full.uncondMean - ex.full.blupMean, exactKnownPattern: ex.knownPattern.uncondMean - ex.knownPattern.blupMean,
+      exactMiddleFull: ex.full.uncondMean - ex.full.middleMean, exactMiddleKnownPattern: ex.knownPattern.uncondMean - ex.knownPattern.middleMean };
     return out;
   }
 
@@ -328,6 +396,6 @@
   function compareYear(world, opts) { return summarizeYear(world, collectYear(world, opts)); }
 
   return { monthlyPattern, drawMonthlyTriangles, estimatedData, predict, fitTreatments, collect, merge, summarize, compare, KEYS,
-    CY_KEYS, yearWeights, drawCurrentYear, yearMoments, yearBlup, unconditionalWeights, applyWeights, predictYear, fitCurrentYear, currentYearExact,
+    CY_KEYS, CY_EXTRA, CY_ALL, yearWeights, drawCurrentYear, yearMoments, yearBlup, unconditionalWeights, applyWeights, middleWeights, predictYear, predictMiddle, fitCurrentYear, currentYearExact,
     collectYear, mergeYear, summarizeYear, compareYear };
 });
