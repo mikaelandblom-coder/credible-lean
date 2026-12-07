@@ -380,7 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- S140 (2026-12-07, `notes/current-year-ultimate.md`): the Monthly tab's "Estimated ultimates" card could add a "current year, k months in" switch showing the BLUP and the unconditional predictor (earned CL + season mean) side by side with their exact MSEs (`MonthlyUltimates.compareYear`, `currentYearExact`); the study says the unconditional one is the safer default with two years of data.
+- *Done* (2026-12-07, S140): the Monthly tab's "Estimated ultimates" card has a Target select, next 12 months or current year k months in (k = 1…11): unconditional, BLUP (φ̂ from the data), BLUP with φ̂ from the index (when the world has one) and the middle predictor, simulated typical errors and the exact gain of conditioning (`MonthlyUltimates.collectYear`, `summarizeYear`; `page.test.js`).
 - Finding 90 (2026-12-07, S139): if the U5 app step lands, its pricing card could offer "market level (fitted)" beside exchangeable; not before the U5 switch exists. Tracked in `studies/PLAN-ultimates.md` U5.
 - Finding 89 (2026-12-07): the U5 app step is done for Regions (card "Estimated ultimates", `app/ultimates.js`) and for Monthly (same card title in the Monthly tab, `app/monthly-ultimates.js`; see `studies/PLAN-ultimates.md` U5).
 - Ultimates for pricing (owner, 2026-12-07): the plan with chat-sized steps R1–R7 (refactors) and U1–U8 (own triangle, accident years and current year, no hand-set φ, spread on ultimates, ultimates into pricing) is `studies/PLAN-ultimates.md`; it reopens only what the pricing use needs of the parked pooled-reserving thread.

@@ -420,11 +420,13 @@ tr.hl td { background: var(--grid); }
     <label class="check"><input type="checkbox" id="mu-on"> Cohorts’ ultimates are estimated <span class="sub">(each cohort gets a development triangle by accident month; the young months’ loss ratios are chain-ladder ultimates)</span></label>
     <div id="mu-body" hidden>
       <label class="seed" for="mu-theta">Pattern <select id="mu-theta"><option value="3">fast (θ = 3 months)</option><option value="6" selected>medium (θ = 6 months)</option><option value="12">slow (θ = 12 months)</option></select></label>
+      <label class="seed" for="mu-k">Target <select id="mu-k"><option value="0" selected>next 12 months</option><option value="1">current year, 1 month in</option><option value="2">current year, 2 months in</option><option value="3">current year, 3 months in</option><option value="4">current year, 4 months in</option><option value="5">current year, 5 months in</option><option value="6">current year, 6 months in</option><option value="7">current year, 7 months in</option><option value="8">current year, 8 months in</option><option value="9">current year, 9 months in</option><option value="10">current year, 10 months in</option><option value="11">current year, 11 months in</option></select></label>
       <p class="sub" id="mu-lede" style="margin:8px 0 0"></p>
       <div class="tablewrap" id="mu-table"></div>
       <details class="more"><summary>What the two fits do</summary>
         <p class="sub" style="margin:8px 0 0"><b>As exact</b> feeds the chain-ladder ratios to the fit and the BLUP with each month’s own volume w, as if they were true loss ratios. <b>Estimated</b> gives a young month the volume w·p̂ (p̂ its fitted maturity: the noise of the ratio is s²/(w p̂)) and tells MINQUE and the BLUP the covariance between the months of one cohort that the shared pattern error creates (the Development tab’s delta method against the level, notes/ultimates-pricing.md §5). MINQUE then subtracts what that covariance adds to every cross-product, θ̂ = H⁻¹(q − h): <span class="badge open">not proved yet</span> (the Lean MINQUE has no offset). <b>Ideal</b> is the same random numbers with every month fully developed. The pattern, φ and all tables are fitted from the data (the triangles are 24 months for two years of data); the world’s numbers are used only to draw.</p>
         <p class="sub" style="margin:8px 0 0">The score is the squared error of each cohort’s predicted next-12-month mean against the realised one, so it includes the target months’ own noise, the same for every fit: only differences count. The floor is the expected error of the BLUP with the true tables on exact data; the other rows are averages over a few draws, so the ideal fit can land below it by chance. Cohorts fit their own patterns (pattern errors independent), the error is first order, and the market factor of Finding 90 is not in this card. One world and three pattern speeds, a few draws: a ranking in the worlds it visits, not a statement for every world.</p>
+        <p class="sub" style="margin:8px 0 0"><b>Current year, k months in</b> (notes/current-year-ultimate.md; S140, S141): the data end k months into the year and the target is the year’s volume-weighted loss ratio, the k earned months (not fully developed) plus the months still to be earned. <b>Unconditional</b> = the earned months’ chain-ladder ratios plus the earlier years’ season mean for the rest: fixed weights, no fitted persistence φ. <b>BLUP</b> conditions the unearned months on the earned ones through φ̂; with two years of data φ̂ is poor and it loses early in the year, so the unconditional predictor is the safer default. <b>BLUP, φ̂ from the index</b> (only with an index) takes φ̂ from the external index. <b>Middle</b> shrinks the earned months with no autocorrelation term (no φ). “Exact” is the closed-form error with the true tables (no simulation). The score includes the unearned months’ own noise, the same for every predictor: only differences count.</p>
       </details>
     </div>
   </section>
@@ -1825,14 +1827,28 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     if (!on || !mWorld) return;
     const my = ++mujob, world = mWorld;
     if (world.Y < 2) { $('mu-lede').textContent = 'Needs at least two years of monthly data.'; $('mu-table').innerHTML = ''; return; }
-    const theta = +$('mu-theta').value, N = 30, CH = 5, parts = [], base = ms.seed * 1009;
+    const theta = +$('mu-theta').value, kEarned = +$('mu-k').value, N = 30, CH = 5, parts = [], base = ms.seed * 1009;
     let done = 0;
     $('mu-table').style.opacity = 0.5;
     const step = () => {
       if (my !== mujob) return;
-      parts.push(window.MonthlyUltimates.collect(world, { n: CH, seed: base + done + 1, theta }));
+      parts.push(kEarned ? window.MonthlyUltimates.collectYear(world, { n: CH, seed: base + done + 1, theta, k: kEarned }) : window.MonthlyUltimates.collect(world, { n: CH, seed: base + done + 1, theta }));
       done += CH;
       if (done < N) { $('mu-lede').textContent = `Computing… ${done} of ${N} draws`; setTimeout(step, 0); return; }
+      if (kEarned) {
+        const MU = window.MonthlyUltimates, c = MU.summarizeYear(world, MU.mergeYear(parts)), ex = c.exact.full, hasIx = !!world.index;
+        const rows = [['Unconditional: earned months’ CL ratios + earlier years’ season mean', c.uncond, ex.uncondMean], ['BLUP, φ̂ fitted from the data', c.estimated, null],
+          ['Middle predictor (no φ)', c.middle, ex.middleMean]];
+        if (hasIx) rows.splice(2, 0, ['BLUP, φ̂ from the index', c.estimatedIndex, null]);
+        const fbn = c.fallback.estimated + (hasIx ? c.fallback.estimatedIndex : 0) + c.fallback.middle;
+        $('mu-lede').innerHTML = `Current year, ${kEarned} month${kEarned > 1 ? 's' : ''} in: the year’s loss ratio (earned months, ${pct(c.maturityEarned, 0)} developed on average, plus the months still to earn). Typical error of each cohort’s prediction, ${c.n} draws.${fbn ? ` (${fbn} fits fell back to the unconditional predictor.)` : ''}`;
+        const sq = (v) => (v / c.uncond - 1) * 100;
+        $('mu-table').innerHTML = '<table><thead><tr><th>Predictor</th><th class="num">Typical error</th><th class="num">Squared error vs unconditional</th></tr></thead><tbody>' +
+          rows.map(([n, v]) => `<tr><td>${n}</td><td class="num">${pct(Math.sqrt(v), 1)}</td><td class="num">${v === c.uncond ? '–' : (sq(v) > 0 ? '+' : '') + sq(v).toFixed(0) + '%'}</td></tr>`).join('') +
+          `<tr><td>Ideal (all months developed): unconditional / BLUP</td><td class="num">${pct(Math.sqrt(c.uncondIdeal), 1)} / ${pct(Math.sqrt(c.ideal), 1)}</td><td class="num">–</td></tr></tbody></table>` +
+          `<p class="sub" style="margin:8px 0 0">Exact, true tables, no simulation (gain of conditioning on the earned months = unconditional minus BLUP, as % of the unconditional squared error): developed data ${(100 * c.gap.exactFull / ex.uncondMean).toFixed(0)}%, chain-ladder data with the pattern known ${(100 * c.gap.exactKnownPattern / c.exact.knownPattern.uncondMean).toFixed(0)}%. A fitted φ̂ gives some of that back; with two years of data the unconditional predictor is the safer default.</p>`;
+        $('mu-table').style.opacity = 1; return;
+      }
       const c = window.MonthlyUltimates.summarize(world, window.MonthlyUltimates.merge(parts)), fb = c.fallback;
       const row = (name, v, k) => `<tr><td>${name}</td><td class="num">${pct(Math.sqrt(v.mse), 1)}</td><td class="num">${k ? '+' + pct(v.excess, 0) : '–'}</td></tr>`;
       const nfb = fb.ideal + fb.asExact + fb.estimated;
@@ -1844,7 +1860,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     };
     setTimeout(step, 0);
   }
-  $('mu-on').addEventListener('change', mRenderUlt); $('mu-theta').addEventListener('change', mRenderUlt);
+  $('mu-on').addEventListener('change', mRenderUlt); $('mu-theta').addEventListener('change', mRenderUlt); $('mu-k').addEventListener('change', mRenderUlt);
 
   // ---------- crossed levels (app/crossed.js: world, then the fit from the data alone)
   const CR = window.Crossed;

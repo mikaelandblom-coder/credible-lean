@@ -103,3 +103,11 @@ test('CI publishes every precached file: the cp line copies app/*.js except test
     assert.ok(named || globbed, `${f} is copied by CI`);
   }
 });
+
+test('monthly tab: the estimated-ultimates card offers the current year k months in, wired to collectYear/summarizeYear (S140)', () => {
+  assert.match(html, /<select id="mu-k"><option value="0" selected>next 12 months<\/option>(<option value="\d+">current year, \d+ months? in<\/option>){11}<\/select>/);
+  assert.match(html, /MonthlyUltimates\.collectYear\(world/);
+  assert.match(html, /MU\.summarizeYear\(world, MU\.mergeYear\(parts\)\)/);
+  assert.match(html, /\$\('mu-k'\)\.addEventListener\('change', mRenderUlt\)/);
+  assert.match(html, /unconditional predictor is the safer default/);
+});
