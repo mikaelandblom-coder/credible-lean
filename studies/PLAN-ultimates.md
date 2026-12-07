@@ -73,9 +73,8 @@ then asks whether U5's Lean target is in reach.
   *Done 2026-12-07:* the world, draw, break-even card, many draws and the exact Frequency × severity card; `index.html` loses the same lines. No `page.test.js` regex read the Layers block, so none needed repointing.
 - [x] **R4 Table (crossed) UI** into `app/ui-crossed.js` (`UICrossed.init(ctx)` → `{start, redraw}`).
   *Done 2026-12-07:* world, draw, fit, weights card, many draws (137 lines); `index.html` loses the same. No `page.test.js` regex read the block. 283 tests pass; Table tab text identical before/after in Playwright, no page errors. `sw.js` and `notes/layout.md` updated.
-- [ ] **R5 Trend lines** the same way, just before U1e, not as a batch; Regions and the shared helpers stay in `index.html`
-  (or `ui-common.js`). Rule of three: shared helpers (sliders, tables, charts) move to
-  `ui-common.js` when the third world needs them.
+- [x] **R5 Trend lines UI** into `app/ui-lines.js` (`UILines.init(ctx)` → `{start, redraw}`).
+  *Done 2026-12-07:* world, draw, fits, many draws (88 lines). 283 tests pass; Trend lines tab text identical before/after in Playwright, no page errors. Regions and the shared helpers stay in `index.html`; shared helpers move to `ui-common.js` when the third world needs them (rule of three; not yet).
 - [ ] **R6 Split `engine.js`** (2,742 lines) along its own sections (BS core, ragged,
   noise, fits, balance: the test files already mirror this). Needs a one-page plan first
   (what goes where, public API unchanged, the browser load order in `index.html` and
