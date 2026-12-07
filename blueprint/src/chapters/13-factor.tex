@@ -904,8 +904,49 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   $s = t$, $\mathbb E[\rho_t^2(U_{jt} - \mathbb EU_{jt})] = \mathbb E\rho_t^2\cdot 0$.
 \end{proof}
 
+\begin{lemma}[$\mathbb E\hat C_{ij}$ from the raw cross moments]\label{lem:crossHat_eq}
+  \lean{Credibility.Factor.integral_crossHat_eq}
+  \leanok
+  \uses{def:Shock_estimators}
+  For any data with integrable cross products, $i \ne j$,
+  $\mathbb E\hat C_{ij} = \sum_t(e_t - a_i)^\top A(e_t - a_j)/\sum_t d_{ijt}$ with
+  $A_{ts} = \mathbb E[X_{it}X_{js}]$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each residual is $r_{kt} = \sum_{t'}(e_t - a_k)_{t'}X_{kt'}$; expand the product and take
+  expectations term by term.
+\end{proof}
+
+\begin{theorem}[Finding 91 (iv): the shock fit with an in-sample pooled pattern]\label{thm:crossHat_inSample_fit}
+  \lean{Credibility.Factor.integral_crossHat_inSample, Credibility.Factor.inSampleRem,
+        Credibility.Factor.integral_mul_mul_inSample}
+  \leanok
+  \uses{thm:crossHat_inSample, lem:crossHat_eq}
+  Chain-ladder ratios $U_{jt}\rho_t$ with one pattern fitted on the pricing triangles (years
+  oldest first, $i \ne j$, $\mathbb EU_{kt} = \lambda_k$), with the independence of
+  Theorem~\ref{thm:crossHat_inSample} for each pair of years (roles of $i,j$ swapped when $t < s$).
+  Then
+  \[
+    \mathbb E\hat C_{ij}
+      = \frac{\lambda_i\lambda_j\sum_t(e_t - a_i)^\top R(e_t - a_j)
+              + \sum_t(e_t - a_i)^\top E(e_t - a_j)}{\sum_t d_{ijt}},
+    \qquad R = \mathbb E[\rho\rho^\top],
+  \]
+  the independent-pattern value of Theorem~\ref{thm:crossHat_pattern} plus the residual weights
+  applied to the remainder $E_{ts} = \lambda_i\mathbb E[\rho_t\rho_s(U_{js} - \lambda_j)]$ for
+  $s \le t$ ($\lambda_j\mathbb E[\rho_t\rho_s(U_{it} - \lambda_i)]$ for $t < s$). $E$ is zero on the
+  diagonal and depends on third moments off it; it is a named term, not evaluated.
+\end{theorem}
+\begin{proof}
+  \leanok
+  By Theorem~\ref{thm:crossHat_inSample} plus the two means,
+  $\mathbb E[U_{it}\rho_tU_{js}\rho_s] = \lambda_i\lambda_jR_{ts} + E_{ts}$; insert in
+  Lemma~\ref{lem:crossHat_eq} and split by linearity.
+\end{proof}
+
 \begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
-  \uses{thm:Factor_shock_bias, thm:crossHat_pattern, thm:crossHat_inSample}
+  \uses{thm:Factor_shock_bias, thm:crossHat_pattern, thm:crossHat_inSample, thm:crossHat_inSample_fit}
   When each cohort's newest periods are chain-ladder loss ratios from one pattern fitted on all
   cohorts, the pattern error is a factor with loadings the cohorts' means and second moments
   $R = \Gamma + \pi\pi^\top$ ($\Gamma = \operatorname{Cov}\rho$, $\pi = \mathbb E\rho$), exactly when
@@ -914,7 +955,9 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   to first order, with nested $\Gamma_{ts} = v_{\min(t,s)}$ (derivation in \texttt{FINDINGS.md}).
   In sample the same-year cross-cohort entries are still exactly $\lambda_i\lambda_j\Gamma_{tt}$, but an
   older year $s$ adds $\lambda_i\operatorname{Cov}(\rho_t, (U_{js} - \lambda_j)\rho_s)$
-  (Theorem~\ref{thm:crossHat_inSample}), because row $(j,s)$ enters $\rho_t$. It is zero at first
+  (Theorem~\ref{thm:crossHat_inSample}), because row $(j,s)$ enters $\rho_t$; in $\hat C_{ij}$ it
+  adds the residual weights times these terms to the independent-pattern value
+  (Theorem~\ref{thm:crossHat_inSample_fit}). It is zero at first
   order and not zero in general: with two cohorts, two ages ($y_1 = y_2 = \tfrac12$), unit volumes
   and every cell $1$ or $3$ with probability $\tfrac12$, it is $-\tfrac1{48}$. To second order, with
   two ages, it is $\frac{y_2}{y_1M^2}(\kappa_j - 2s_j^2S/M)$ ($\kappa_j$ the third cumulant per

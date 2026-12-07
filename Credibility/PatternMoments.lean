@@ -34,6 +34,11 @@ enters its pattern factor, nor an older year's, but an older year's row enters a
   (it depends on third moments of the cells: Finding 91 (iv) gives a counterexample).
 * `cov_mul_mul_inSample_sameYear`: for the same year the extra term vanishes, so the same-year
   cross-cohort covariance is exactly `E Uᵢ·E Uⱼ·Var ρₜ`.
+* `integral_crossHat_inSample`: the shock fit with an in-sample pooled pattern,
+  `E Ĉᵢⱼ` = the value of `integral_crossHat_pooled` plus the residual weights applied to the
+  remainder `inSampleRem` (`λᵢE[ρₜρₛ(Uⱼₛ - λⱼ)]` for `s ≤ t`), which stays unevaluated;
+  via `integral_crossHat_eq` (`E Ĉᵢⱼ` from the raw cross moments) and
+  `integral_mul_mul_inSample` (one cross moment).
 -/
 
 open Finset Matrix MeasureTheory ProbabilityTheory
@@ -302,6 +307,138 @@ theorem cov_mul_mul_inSample_sameYear [IsProbabilityMeasure P] (Ui Uj ρt : Ω �
   ring
 
 end InSample
+
+/-! ### The shock fit with an in-sample pooled pattern -/
+
+section InSampleFit
+
+variable {J T Ω : Type*} [DecidableEq J] [DecidableEq T] [Fintype J] [Fintype T]
+  [MeasurableSpace Ω] {P : Measure Ω} {a : J → T → ℝ}
+
+omit [DecidableEq J] [Fintype J] in
+/-- **`E Ĉᵢⱼ` from the raw cross moments**: for any data whose cross products
+`Xᵢₜ'Xⱼₛ'` are integrable, `E Ĉᵢⱼ = Σₜ(eₜ - aᵢ)ᵀA(eₜ - aⱼ)/Σₜdᵢⱼₜ` with `Aₜₛ = E[XᵢₜXⱼₛ]`.
+No moment structure assumed: `Ĉᵢⱼ` only sees the cross block of the raw second moments. -/
+theorem integral_crossHat_eq (X : J × T → Ω → ℝ) (i j : J)
+    (hX : ∀ t s, Integrable (fun ω => X (i, t) ω * X (j, s) ω) P) :
+    ∫ ω, Shock.crossHat a (fun p => X p ω) i j ∂P
+      = (∑ t, resQuad a (Matrix.of fun t s => ∫ ω, X (i, t) ω * X (j, s) ω ∂P) i j t)
+        / ∑ t, Shock.d a i j t := by
+  have hres : ∀ (Y : J × T → ℝ) k t,
+      Shock.res a Y k t = ∑ t', ((if t' = t then 1 else 0) - a k t') * Y (k, t') := by
+    intro Y k t
+    simp [Shock.res, sub_mul, sum_sub_distrib, ite_mul]
+  have hpt : ∀ ω, Shock.crossHat a (fun p => X p ω) i j
+      = (∑ t, ∑ t', ∑ s', ((if t' = t then 1 else 0) - a i t') *
+          ((if s' = t then 1 else 0) - a j s') * (X (i, t') ω * X (j, s') ω))
+        / ∑ t, Shock.d a i j t := by
+    intro ω
+    simp only [Shock.crossHat, hres, sum_mul_sum]
+    congr 1
+    exact sum_congr rfl fun t _ => sum_congr rfl fun t' _ => sum_congr rfl fun s' _ => by ring
+  simp_rw [hpt]
+  rw [integral_div]
+  congr 1
+  rw [integral_finsetSum _ fun t _ => integrable_finsetSum _ fun t' _ =>
+    integrable_finsetSum _ fun s' _ => (hX t' s').const_mul _]
+  refine sum_congr rfl fun t _ => ?_
+  rw [integral_finsetSum _ fun t' _ => integrable_finsetSum _ fun s' _ => (hX t' s').const_mul _]
+  refine sum_congr rfl fun t' _ => ?_
+  rw [integral_finsetSum _ fun s' _ => (hX t' s').const_mul _]
+  refine sum_congr rfl fun s' _ => ?_
+  rw [integral_const_mul]
+  rfl
+
+/-- The in-sample remainder of the cross moments (Finding 91 (iv)), years ordered oldest first:
+for `s ≤ t` (row `(j,s)` may enter `ρₜ`) it is `λᵢE[ρₜρₛ(Uⱼₛ - λⱼ)]`, for `t < s` (row `(i,t)`
+may enter `ρₛ`) `λⱼE[ρₜρₛ(Uᵢₜ - λᵢ)]`. It is zero on the diagonal under the same-year
+independence (`cov_mul_mul_inSample_sameYear`); off it, a third-moment term, left unevaluated. -/
+noncomputable def inSampleRem [LinearOrder T] (U : J × T → Ω → ℝ) (ρ : T → Ω → ℝ) (lam : J → ℝ)
+    (i j : J) : Matrix T T ℝ :=
+  Matrix.of fun t s => if s ≤ t then lam i * ∫ ω, ρ t ω * ρ s ω * (U (j, s) ω - lam j) ∂P
+    else lam j * ∫ ω, ρ t ω * ρ s ω * (U (i, t) ω - lam i) ∂P
+
+omit [Fintype J] [Fintype T] [DecidableEq J] [DecidableEq T] in
+/-- One cross moment with an in-sample pattern: `E[Uᵢρₜ·Uⱼρₛ] = λᵢλⱼE[ρₜρₛ] + λᵢE[ρₜρₛ(Uⱼ - λⱼ)]`
+under the independence of `cov_mul_mul_inSample` (its covariance form plus the two means). -/
+theorem integral_mul_mul_inSample (Ui Uj ρt ρs : Ω → ℝ) (hUi : Measurable Ui)
+    (hUj : Measurable Uj) (hρt : Measurable ρt) (hρs : Measurable ρs)
+    (hi : IndepFun Ui (fun ω => (ρt ω, Uj ω, ρs ω)) P) (hj : IndepFun Uj ρs P)
+    (h3 : Integrable (fun ω => ρt ω * ρs ω * Uj ω) P) (h2 : Integrable (fun ω => ρt ω * ρs ω) P) :
+    ∫ ω, Ui ω * ρt ω * (Uj ω * ρs ω) ∂P
+      = (∫ ω, Ui ω ∂P) * (∫ ω, Uj ω ∂P) * ∫ ω, ρt ω * ρs ω ∂P
+        + (∫ ω, Ui ω ∂P) * ∫ ω, ρt ω * ρs ω * (Uj ω - ∫ ω', Uj ω' ∂P) ∂P := by
+  have h := cov_mul_mul_inSample Ui Uj ρt ρs hUi hUj hρt hρs hi hj h3 h2
+  have e2 : ∫ ω, Ui ω * ρt ω ∂P = (∫ ω, Ui ω ∂P) * ∫ ω, ρt ω ∂P := by
+    have h' := (hi.comp (φ := id) (ψ := fun x : ℝ × ℝ × ℝ => x.1) measurable_id
+      measurable_fst).integral_fun_mul_eq_mul_integral
+      hUi.aestronglyMeasurable hρt.aestronglyMeasurable
+    simpa only [Function.comp_apply, id] using h'
+  have e3 : ∫ ω, Uj ω * ρs ω ∂P = (∫ ω, Uj ω ∂P) * ∫ ω, ρs ω ∂P :=
+    hj.integral_fun_mul_eq_mul_integral hUj.aestronglyMeasurable hρs.aestronglyMeasurable
+  rw [e2, e3] at h
+  linarith
+
+omit [DecidableEq J] [Fintype J] in
+/-- **Finding 91 (iv), the shock fit with an in-sample pooled pattern.** Chain-ladder ratios
+`Uⱼₜρₜ` with one pattern fitted on the pricing triangles themselves (years ordered oldest
+first, `i ≠ j`): for `s ≤ t`, row `(i,t)` is independent of `(ρₜ, Uⱼₛ, ρₛ)` and `Uⱼₛ` of `ρₛ`;
+for `t < s` the same with the cohorts' roles swapped; year means `E Uₖₜ = λₖ`. Then
+`E Ĉᵢⱼ = λᵢλⱼΣₜ(eₜ - aᵢ)ᵀR(eₜ - aⱼ)/Σₜdᵢⱼₜ + Σₜ(eₜ - aᵢ)ᵀE(eₜ - aⱼ)/Σₜdᵢⱼₜ`, `R = E[ρρᵀ]`:
+the value of `integral_crossHat_pooled` (pattern independent of the cells) plus the residual
+weights applied to the remainder `E = inSampleRem` (`λᵢE[ρₜρₛ(Uⱼₛ - λⱼ)]` for `s ≤ t`).
+Exact and distribution-free; the remainder depends on third moments and is not evaluated. -/
+theorem integral_crossHat_inSample [LinearOrder T] (U : J × T → Ω → ℝ) (ρ : T → Ω → ℝ)
+    (hUm : ∀ p, Measurable (U p)) (hρm : ∀ t, Measurable (ρ t)) (hU : ∀ p, Integrable (U p) P)
+    (hρ : ∀ t, MemLp (ρ t) 2 P) (lam : J → ℝ) (hlam : ∀ k t, ∫ ω, U (k, t) ω ∂P = lam k)
+    (h3 : ∀ k u t s, Integrable (fun ω => ρ t ω * ρ s ω * U (k, u) ω) P) {i j : J}
+    (hnew : ∀ t s, s ≤ t → IndepFun (U (i, t)) (fun ω => (ρ t ω, U (j, s) ω, ρ s ω)) P ∧
+      IndepFun (U (j, s)) (ρ s) P)
+    (hold : ∀ t s, t < s → IndepFun (U (j, s)) (fun ω => (ρ s ω, U (i, t) ω, ρ t ω)) P ∧
+      IndepFun (U (i, t)) (ρ t) P) :
+    ∫ ω, Shock.crossHat a (fun p => U p ω * ρ p.2 ω) i j ∂P
+      = lam i * lam j * (∑ t, resQuad a (Matrix.of fun t s => ∫ ω, ρ t ω * ρ s ω ∂P) i j t)
+          / ∑ t, Shock.d a i j t
+        + (∑ t, resQuad a (inSampleRem (P := P) U ρ lam i j) i j t) / ∑ t, Shock.d a i j t := by
+  have h2 : ∀ t s, Integrable (fun ω => ρ t ω * ρ s ω) P := fun t s => (hρ t).integrable_mul (hρ s)
+  -- each cross moment: the factor term plus the remainder
+  have hmom : ∀ t s, ∫ ω, U (i, t) ω * ρ t ω * (U (j, s) ω * ρ s ω) ∂P
+      = lam i * lam j * (∫ ω, ρ t ω * ρ s ω ∂P) + inSampleRem (P := P) U ρ lam i j t s := by
+    intro t s
+    by_cases hst : s ≤ t
+    · obtain ⟨hi, hj⟩ := hnew t s hst
+      rw [integral_mul_mul_inSample _ _ _ _ (hUm _) (hUm _) (hρm t) (hρm s) hi hj (h3 j s t s)
+        (h2 t s)]
+      simp [inSampleRem, hst, hlam]
+    · obtain ⟨hj, hi⟩ := hold t s (lt_of_not_ge hst)
+      have h := integral_mul_mul_inSample _ _ _ _ (hUm (j, s)) (hUm (i, t)) (hρm s) (hρm t) hj hi
+        (h3 i t s t) (h2 s t)
+      rw [show (fun ω => U (i, t) ω * ρ t ω * (U (j, s) ω * ρ s ω))
+          = fun ω => U (j, s) ω * ρ s ω * (U (i, t) ω * ρ t ω) from funext fun ω => by ring, h]
+      simp only [inSampleRem, Matrix.of_apply, hst, ite_false, hlam]
+      simp only [mul_comm (ρ s _) (ρ t _)]
+      ring
+  have hint : ∀ t s, Integrable (fun ω => U (i, t) ω * ρ t ω * (U (j, s) ω * ρ s ω)) P := by
+    intro t s
+    by_cases hst : s ≤ t
+    · obtain ⟨hi, -⟩ := hnew t s hst
+      have hind := hi.comp (φ := id) (ψ := fun x : ℝ × ℝ × ℝ => x.1 * x.2.2 * x.2.1)
+        measurable_id (by fun_prop)
+      exact (hind.integrable_mul (hU _) (h3 j s t s)).congr
+        (Filter.Eventually.of_forall fun ω => by simp only [Pi.mul_apply, Function.comp_apply, id]; ring)
+    · obtain ⟨hj, -⟩ := hold t s (lt_of_not_ge hst)
+      have hind := hj.comp (φ := id) (ψ := fun x : ℝ × ℝ × ℝ => x.1 * x.2.2 * x.2.1)
+        measurable_id (by fun_prop)
+      exact (hind.integrable_mul (hU _) (h3 i t s t)).congr
+        (Filter.Eventually.of_forall fun ω => by simp only [Pi.mul_apply, Function.comp_apply, id]; ring)
+  rw [integral_crossHat_eq (fun p ω => U p ω * ρ p.2 ω) i j hint, ← add_div]
+  congr 1
+  simp only [hmom, mul_sum, ← sum_add_distrib]
+  refine sum_congr rfl fun t _ => ?_
+  simp only [resQuad, Matrix.of_apply, mul_sum, ← sum_add_distrib]
+  exact sum_congr rfl fun t' _ => sum_congr rfl fun s' _ => by ring
+
+end InSampleFit
 
 end Factor
 end Credibility

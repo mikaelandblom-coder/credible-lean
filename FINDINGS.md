@@ -2110,6 +2110,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `(γ·CV − 2CV²)/J` for `J` equal cohorts, `CV` and `γ` the coefficient of variation and skewness of one cohort-year's ultimate: about 6% for `CV = 0.2`, `γ = 1`,
    `J = 2`, and shrinking like 1/volume. **So:** the in-sample `Γ` of (i) is exact for the same year and right to first order across years; the
    remainder is a third-moment term of relative size `O(CV/J)`, logged here and not chased (multi-age version not derived).
+  *In the shock fit, exactly* (2026-12-07, `Factor.integral_crossHat_inSample`; blueprint `thm:crossHat_inSample_fit`): with an in-sample pooled pattern,
+  `E Ĉ_ij` = the independent-pattern value `λ_iλ_jΣ_t(e_t − a_i)ᵀR(e_t − a_j)/Σ_t d_ijt` (`integral_crossHat_pooled`, `R = E[ρρᵀ]`) plus
+  `Σ_t(e_t − a_i)ᵀE(e_t − a_j)/Σ_t d_ijt`, `E_ts = λ_iE[ρ_tρ_s(U_js − λ_j)]` for `s ≤ t` (cohorts swapped for `t < s`; `Factor.inSampleRem`), zero on the diagonal.
+  Distribution-free; `E` stays a named term (third moments). So the bias `m_im_jB` of (i) is exact up to the residual-weighted remainder, of relative size `O(CV/J)` above.
    *With a count law (distribution layer, derivation only, 2026-12-07).* **Poisson counts, free severity `Z`** (cells compound Poisson, `m = λEZ`, `s² = λEZ²`,
    `κ = λEZ³` per unit volume): the relative size becomes `(1/(nJ))[EZ³/(EZ·EZ²) − 2EZ²/(EZ)²]`, `n` the expected claims per cohort-year: order `1/(nJ)`, positive iff
    `EZ³·EZ > 2(EZ²)²` (lognormal: `σ² > ln 2`). The exact value still needs `E[1/A]`, i.e. the whole severity law. **Count triangles with Poisson counts** are fully determined
