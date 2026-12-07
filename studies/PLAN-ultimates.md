@@ -167,7 +167,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   per accident year; error correlation right within ~0.05); raw Mack fails in the tail; on the **total of three covers** CL-type SEs
   undercover (41–49%) unless each cover is fitted and the parts added (65–69% / 94–95%). CAS wkcomp vs lag 10: incurred young lags fine,
   mature too wide; **paid too narrow** (54–56% / 82–85%, totals 23–39% / 61–65%), realized correlation twice the model's.
-  Lean: no exact statement for `x/p̂` (a ratio: first order only); the process + prior part is exact, **target T4** (`notes/ultimate-se.md` §2,
+  Lean: no exact statement for `x/p̂` (a ratio: first order only); the process + prior part is exact, **target T4, done 2026-12-07 (`Benktander.errVar_noise_add`)** (`notes/ultimate-se.md` §2,
   a `ring` corollary of `Benktander.moments`, for a chat in the lean environment). Second half (display, Sonnet): move `ultimateSE` into
   `app/development.js` with tests, show the delta SE for CL / BF / Benktander, fitted per cover when the slice is the total; on the CAS
   data show the S136 coverage beside it; accident-year SEs from the covariance (`yearView`); the unexpired part of the current year has no SE

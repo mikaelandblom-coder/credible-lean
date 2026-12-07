@@ -127,15 +127,30 @@ estimate.
   downturn): a weight above one is impossible under uncorrelated noise without bias.
 \end{remark}
 
-\begin{remark}[Finding 88: the error of the whole family, and its calibration]\label{rem:bf_se}
+\begin{lemma}[Finding 88: the error of the whole family]\label{lem:bf_se}
+  \lean{Credibility.Benktander.errVar_noise_add, Credibility.Benktander.errVar_noise_add_benktander}
+  \leanok
+  \uses{def:bf_moments}
   If the noise adds to the ultimate ($R = pU + \varepsilon$, future $V = (1-p)U + \eta$, all
-  uncorrelated), then $r = p^2\tau^2 + \sigma^2$, $c = p(1-p)\tau^2$, $v = (1-p)^2\tau^2 + \sigma_V^2$
-  in Definition~\ref{def:bf_moments}, and the error variance of the blend is
-  $(1-Z)^2(1-p)^2\tau^2 + Z^2\bigl((1-p)/p\bigr)^2\sigma^2 + \sigma_V^2$ (Lean target, not stated).
-  With fitted parameters and a delta method for their error (S136) the resulting standard error
-  is calibrated within one segment of the simulated world, too small on a slice that adds
-  segments with independent shocks (fit the parts and add), and about $1.8$ times too small on
-  the CAS paid triangles.
+  uncorrelated, $\operatorname{Var}\eta = \sigma_V^2$), then $r = p^2\tau^2 + \sigma^2$,
+  $c = p(1-p)\tau^2$, $v = (1-p)^2\tau^2 + \sigma_V^2$ in Definition~\ref{def:bf_moments}, and for
+  $p \ne 0$ the error variance of the blend at $Z$ is
+  \[
+    (1-Z)^2(1-p)^2\tau^2 + Z^2\Bigl(\frac{1-p}{p}\Bigr)^2\sigma^2 + \sigma_V^2 .
+  \]
+  Benktander ($Z = p$): $(1-p)^4\tau^2 + (1-p)^2\sigma^2 + \sigma_V^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:bf_moments}
+  Unfold the error variance of the blend and simplify.
+\end{proof}
+
+\begin{remark}[Finding 88: calibration]\label{rem:bf_se}
+  With fitted parameters and a delta method for their error (S136), the standard error from
+  Lemma~\ref{lem:bf_se} is calibrated within one segment of the simulated world, too small on a
+  slice that adds segments with independent shocks (fit the parts and add), and about $1.8$ times
+  too small on the CAS paid triangles.
 \end{remark}
 
 \section*{The moment layer}

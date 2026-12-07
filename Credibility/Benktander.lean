@@ -156,7 +156,27 @@ theorem bestZ_noise_nonneg_iff {p τ2 σ2 : ℝ} (hp : 0 < p) (hp1 : p < 1)
     left
     exact ⟨mul_nonneg hp.le (by linarith), (mul_pos h1 hr).le⟩
 
-/-- Mack (2000)'s scaling of the noise, `σ² = p (1 - p) s²` (`s² = E α²(U)` in his notation):
+/-- The error variance of the whole family when the noise adds to the ultimate: `R = p U + ε`,
+future `V = (1 - p) U + η`, with `U, ε, η` uncorrelated (`Var U = τ²`, `Var ε = σ²`,
+`Var η = σV²`), so `Var R = p² τ² + σ²`, `Cov(R, V) = p (1 - p) τ²`,
+`Var V = (1 - p)² τ² + σV²`. The blend at `Z` has
+`Var(blend - U) = (1 - Z)² (1 - p)² τ² + Z² (1 - p)² σ² / p² + σV²`
+(Finding 88, target T4). -/
+theorem errVar_noise_add {p τ2 σ2 σV2 : ℝ} (hp : p ≠ 0) (z : ℝ) :
+    (moments p (p ^ 2 * τ2 + σ2) (p * (1 - p) * τ2) ((1 - p) ^ 2 * τ2 + σV2)).errVar z =
+      (1 - z) ^ 2 * (1 - p) ^ 2 * τ2 + z ^ 2 * (1 - p) ^ 2 * σ2 / p ^ 2 + σV2 := by
+  simp only [BlendMoments.errVar, moments]
+  field_simp
+  ring
+
+/-- Benktander's method (`Z = p`): error variance `(1 - p)⁴ τ² + (1 - p)² σ² + σV²`. -/
+theorem errVar_noise_add_benktander {p τ2 σ2 σV2 : ℝ} (hp : p ≠ 0) :
+    (moments p (p ^ 2 * τ2 + σ2) (p * (1 - p) * τ2) ((1 - p) ^ 2 * τ2 + σV2)).errVar p =
+      (1 - p) ^ 4 * τ2 + (1 - p) ^ 2 * σ2 + σV2 := by
+  rw [errVar_noise_add hp]
+  field_simp
+
+/-- Mack (2000)'s scaling of the noise,`σ² = p (1 - p) s²` (`s² = E α²(U)` in his notation):
 `Z* = p (τ² - s²) / (p τ² + (1 - p) s²)`, which is his `p / (p + t)` with
 `t = s² / (τ² - s²)`. -/
 theorem bestZ_mack {p τ2 s2 : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hd : p * τ2 + (1 - p) * s2 ≠ 0) :

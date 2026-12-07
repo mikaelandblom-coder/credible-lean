@@ -38,7 +38,7 @@ CL (`Z = 1`) pays the seen noise blown up by `(1 − p)/p`; both pay the unseen 
 (`Z = p`) pays `(1 − p)⁴τ² + p(1 − p)²·σ²/p + σ_V²`. In `Benktander.moments p r c v` this is
 `r = p²τ² + σ²`, `c = p(1 − p)τ²`, `v = (1 − p)²τ² + σ_V²` (note `c` has no `−σ²`: here the noise adds
 to the ultimate, unlike `bestZ_noise`, where `U` is fixed and `V = U − R`). **Lean target T4**
-(Core corollary, one `ring` after unfolding `BlendMoments.errVar`, not yet stated):
+(done: `Benktander.errVar_noise_add`, and `errVar_noise_add_benktander` for `Z = p`):
 `(moments p (p²τ² + σ²) (p(1−p)τ²) ((1−p)²τ² + σV²)).errVar z = (1−z)²(1−p)²τ² + z²(1−p)²σ²/p² + σV²`.
 
 ## 3. Parameter error and the correlation between years: one delta method

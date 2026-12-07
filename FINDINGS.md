@@ -1966,8 +1966,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    with one exponent per segment, not `1/(volume·p)`: the credibility fits then halve their error and get close to Cape
    Cod at 18 months, ahead of it when segments differ much in level.
 88. **A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid
-   data (study S136, `studies/runs/ultimate-se.js`, `notes/ultimate-se.md`; closed form exact, coverage numerical; Lean target T4 not
-   proved).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
+   data (study S136, `studies/runs/ultimate-se.js`, `notes/ultimate-se.md`; closed form exact, coverage numerical; Lean: T4 proved,
+   `Benktander.errVar_noise_add`).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
    (`Var U = τ²`, `Var ε = σ²`, `Var η = σ_V²`, uncorrelated), the blend `Z·CL + (1 − Z)·BF` with known `p` and prior mean has
    `MSE(Z) = (1 − Z)²(1 − p)²τ² + Z²((1 − p)/p)²σ² + σ_V²`: BF pays the prior error, CL the seen noise times `(1 − p)/p`, both the
    unseen noise (Benktander `Z = p`). It is `Benktander.moments` with `c = p(1 − p)τ²` (no `−σ²`: the noise adds to the ultimate).
