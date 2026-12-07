@@ -2099,7 +2099,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `a_j`, or a market shock (scaled by `R_tt`). The MSE rises by `c` exactly, plus the diagonal's second-order part.
    *Pattern fitted on the pricing triangles themselves* (conditionally on levels, cells independent): row `(i,t)` never enters `ρ_t` or an older year's `ρ_s`, so the
    **same-year** cross-cohort covariance is exactly `m_im_j Var ρ_t`; for `s` older than `t`, row `(j,s)` enters `ρ_t` and the covariance is
-   `m_im_jΓ_ts + m_i Cov(ρ_t, (U_js − m_j)ρ_s)`, whose extra term is zero at first order under proportional variance ((i)(b)) and not computed beyond.
+   `m_im_jΓ_ts + m_i Cov(ρ_t, (U_js − m_j)ρ_s)` (both exact and distribution-free: `Factor.cov_mul_mul_inSample`, `cov_mul_mul_inSample_sameYear`; blueprint
+   `thm:crossHat_inSample`; 2026-12-07). The extra term is zero at first order under proportional variance ((i)(b)) but **not zero in general, and not a second moment**,
+   so no distribution-free exact formula for it exists. *Counterexample:* two cohorts, two ages (`y_1 = y_2 = ½`), unit volumes, every cell `1` or `3` with probability
+   `½` (mean `2`, variance `1`, `m = 4`, `s² = 2`): `Cov(ρ_2, U_11) = −1/48` by enumerating the 16 outcomes (`Var ρ_2 = 65/576`). *Exact, two ages:* with
+   `A = Σ_j C_{j,1,1}`, `B = Σ_j X_{j,1,2}` (the developed year's two columns), `ρ_2 = y_1(1 + B/A)` and the extra term is
+   `(y_1/w_j)[E B·Cov(1/A, C_{j,1,1}) + E[1/A]·Var X_{j,1,2}]`, which needs `E[1/A]`. *Second order* (expand `1/A`; checked against exact Poisson cells, e.g. `−1.515` vs
+   `−1.500 ×10⁻⁶`): `(y_2/(y_1M²))(κ_j − 2s_j²S/M)`, `κ_j` the cells' third cumulant per unit volume. Its sign follows skewness (negative for Poisson or symmetric cells,
+   positive for compound Poisson with lognormal severity when `σ² > ln 2` and equal cohorts). Relative to `m²Γ_TT` it is `(κ_j − 2s_j²S/M)/(mS)`, i.e.
+   `(γ·CV − 2CV²)/J` for `J` equal cohorts, `CV` and `γ` the coefficient of variation and skewness of one cohort-year's ultimate: about 6% for `CV = 0.2`, `γ = 1`,
+   `J = 2`, and shrinking like 1/volume. **So:** the in-sample `Γ` of (i) is exact for the same year and right to first order across years; the
+   remainder is a third-moment term of relative size `O(CV/J)`, logged here and not chased (multi-age version not derived).
    **For practice:** a nonzero `Ĉ` or `ρ̂` fitted on CL loss ratios from a pooled pattern is not evidence of a market shock: subtract `m_i m_j B` (computable from the triangle,
    (i)) before reading it as one, or fit on developed years only. In the pricing `K`, enter the pattern error as the factor term `m mᵀ ⊗ Γ` (pooled) or per cohort, not as part of `C`.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.

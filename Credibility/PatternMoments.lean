@@ -26,8 +26,14 @@ factor table of `Factor` with loadings the means and factor second moments `R`.
   with mean one leave `E Ĉᵢⱼ = 0`.
 
 Distribution-free: independence of the pattern from the pricing ratios and second moments only.
-For a pattern fitted on the pricing data themselves the factorisation holds to first order only
-(Finding 91 (i)).
+
+**A pattern fitted on the pricing triangles themselves** (Finding 91 (iv)): a year's own row never
+enters its pattern factor, nor an older year's, but an older year's row enters a newer year's.
+* `cov_mul_mul_inSample`: exactly, `Cov(Uᵢρₜ, Uⱼρₛ) = E Uᵢ·E Uⱼ·Cov(ρₜ, ρₛ)
+  + E Uᵢ·E[ρₜρₛ(Uⱼ - E Uⱼ)]`; the extra term is zero at first order but not in general
+  (it depends on third moments of the cells: Finding 91 (iv) gives a counterexample).
+* `cov_mul_mul_inSample_sameYear`: for the same year the extra term vanishes, so the same-year
+  cross-cohort covariance is exactly `E Uᵢ·E Uⱼ·Var ρₜ`.
 -/
 
 open Finset Matrix MeasureTheory ProbabilityTheory
@@ -220,6 +226,82 @@ theorem integral_crossHat_perCohort (U ρ : J × T → Ω → ℝ) (hU : ∀ p, 
   simp [h0]
 
 end Moments
+
+/-! ### A pattern fitted on the pricing triangles themselves -/
+
+section InSample
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
+
+/-- **The cross-cohort covariance with an in-sample pattern, exactly** (Finding 91 (iv)).
+Chain-ladder ratios `Uᵢρₜ` (cohort `i`, newer year `t`) and `Uⱼρₛ` (cohort `j ≠ i`, older
+year `s`), with the pattern fitted on the pricing triangles: row `(i,t)` enters neither `ρₜ`
+nor `ρₛ` (`Uᵢ` independent of `(ρₜ, Uⱼ, ρₛ)`) and row `(j,s)` does not enter `ρₛ`
+(`Uⱼ` independent of `ρₛ`), but it may enter `ρₜ`. Then
+`Cov(Uᵢρₜ, Uⱼρₛ) = E Uᵢ·E Uⱼ·Cov(ρₜ, ρₛ) + E Uᵢ·E[ρₜρₛ(Uⱼ - E Uⱼ)]`: the factor term plus an
+extra term `E Uᵢ·Cov(ρₜ, (Uⱼ - E Uⱼ)ρₛ)` carried by row `(j,s)`'s share in `ρₜ`. Exact and
+distribution-free; the extra term is not a second moment (Finding 91 (iv): zero at first order,
+not zero in general). -/
+theorem cov_mul_mul_inSample (Ui Uj ρt ρs : Ω → ℝ) (hUi : Measurable Ui) (hUj : Measurable Uj)
+    (hρt : Measurable ρt) (hρs : Measurable ρs)
+    (hi : IndepFun Ui (fun ω => (ρt ω, Uj ω, ρs ω)) P) (hj : IndepFun Uj ρs P)
+    (h3 : Integrable (fun ω => ρt ω * ρs ω * Uj ω) P) (h2 : Integrable (fun ω => ρt ω * ρs ω) P) :
+    ∫ ω, Ui ω * ρt ω * (Uj ω * ρs ω) ∂P - (∫ ω, Ui ω * ρt ω ∂P) * ∫ ω, Uj ω * ρs ω ∂P
+      = (∫ ω, Ui ω ∂P) * (∫ ω, Uj ω ∂P) * ((∫ ω, ρt ω * ρs ω ∂P) - (∫ ω, ρt ω ∂P) * ∫ ω, ρs ω ∂P)
+        + (∫ ω, Ui ω ∂P) * ∫ ω, ρt ω * ρs ω * (Uj ω - ∫ ω', Uj ω' ∂P) ∂P := by
+  have e1 : ∫ ω, Ui ω * ρt ω * (Uj ω * ρs ω) ∂P
+      = (∫ ω, Ui ω ∂P) * ∫ ω, ρt ω * ρs ω * Uj ω ∂P := by
+    have h := (hi.comp (φ := id) (ψ := fun x : ℝ × ℝ × ℝ => x.1 * x.2.2 * x.2.1)
+      measurable_id (by fun_prop)).integral_fun_mul_eq_mul_integral
+      hUi.aestronglyMeasurable ((hρt.mul hρs).mul hUj).aestronglyMeasurable
+    simp only [Function.comp_apply, id] at h
+    rw [show (fun ω => Ui ω * ρt ω * (Uj ω * ρs ω))
+        = fun ω => Ui ω * (ρt ω * ρs ω * Uj ω) from funext fun ω => by ring, h]
+  have e2 : ∫ ω, Ui ω * ρt ω ∂P = (∫ ω, Ui ω ∂P) * ∫ ω, ρt ω ∂P := by
+    have h := (hi.comp (φ := id) (ψ := fun x : ℝ × ℝ × ℝ => x.1) measurable_id
+      measurable_fst).integral_fun_mul_eq_mul_integral
+      hUi.aestronglyMeasurable hρt.aestronglyMeasurable
+    simpa only [Function.comp_apply, id] using h
+  have e3 : ∫ ω, Uj ω * ρs ω ∂P = (∫ ω, Uj ω ∂P) * ∫ ω, ρs ω ∂P :=
+    hj.integral_fun_mul_eq_mul_integral hUj.aestronglyMeasurable hρs.aestronglyMeasurable
+  have e4 : ∫ ω, ρt ω * ρs ω * (Uj ω - ∫ ω', Uj ω' ∂P) ∂P
+      = (∫ ω, ρt ω * ρs ω * Uj ω ∂P) - (∫ ω', Uj ω' ∂P) * ∫ ω, ρt ω * ρs ω ∂P := by
+    simp only [mul_sub]
+    rw [integral_sub h3 (h2.mul_const _), integral_mul_const, mul_comm]
+  rw [e1, e2, e3, e4]
+  ring
+
+/-- **The same-year cross-cohort covariance with an in-sample pattern is exactly the factor
+term** (Finding 91 (iv)): if row `(i,t)` is independent of `(ρₜ, row (j,t))` and row `(j,t)`
+of `ρₜ` (a year's own row never enters its pattern factor), then
+`Cov(Uᵢρₜ, Uⱼρₜ) = E Uᵢ·E Uⱼ·Var ρₜ`, with no linearisation. A corollary of
+`cov_mul_mul_inSample` with `s = t`: the extra term `E[ρₜ²(Uⱼ - E Uⱼ)]` vanishes. -/
+theorem cov_mul_mul_inSample_sameYear [IsProbabilityMeasure P] (Ui Uj ρt : Ω → ℝ)
+    (hUi : Measurable Ui) (hUj : Measurable Uj) (hρt : Measurable ρt)
+    (hUjI : Integrable Uj P) (hρ2 : MemLp ρt 2 P)
+    (hi : IndepFun Ui (fun ω => (ρt ω, Uj ω)) P) (hj : IndepFun Uj ρt P) :
+    ∫ ω, Ui ω * ρt ω * (Uj ω * ρt ω) ∂P - (∫ ω, Ui ω * ρt ω ∂P) * ∫ ω, Uj ω * ρt ω ∂P
+      = (∫ ω, Ui ω ∂P) * (∫ ω, Uj ω ∂P) * ((∫ ω, ρt ω * ρt ω ∂P) - (∫ ω, ρt ω ∂P) ^ 2) := by
+  have hi' : IndepFun Ui (fun ω => (ρt ω, Uj ω, ρt ω)) P :=
+    hi.comp (φ := id) (ψ := fun x : ℝ × ℝ => (x.1, x.2, x.1)) measurable_id (by fun_prop)
+  have hsq : Integrable (fun ω => ρt ω * ρt ω) P := hρ2.integrable_mul hρ2
+  have hjc : IndepFun (fun ω => ρt ω * ρt ω) (fun ω => Uj ω - ∫ ω', Uj ω' ∂P) P :=
+    hj.symm.comp (φ := fun r => r * r) (ψ := fun u => u - ∫ ω', Uj ω' ∂P)
+      (by fun_prop) (by fun_prop)
+  have h3 : Integrable (fun ω => ρt ω * ρt ω * Uj ω) P := by
+    have := (hj.symm.comp (φ := fun r => r * r) (ψ := id) (by fun_prop)
+      measurable_id).integrable_mul hsq hUjI
+    exact this.congr (Filter.Eventually.of_forall fun ω => by simp)
+  rw [cov_mul_mul_inSample Ui Uj ρt ρt hUi hUj hρt hρt hi' hj h3 hsq]
+  have h0 : ∫ ω, ρt ω * ρt ω * (Uj ω - ∫ ω', Uj ω' ∂P) ∂P = 0 := by
+    rw [hjc.integral_fun_mul_eq_mul_integral (hρt.mul hρt).aestronglyMeasurable
+      (hUj.sub measurable_const).aestronglyMeasurable,
+      integral_sub hUjI (integrable_const _), integral_const]
+    simp
+  rw [h0]
+  ring
+
+end InSample
 
 end Factor
 end Credibility

@@ -882,14 +882,45 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   the residual weights sum to zero, so a constant $R$ drops out.
 \end{proof}
 
+\begin{theorem}[Finding 91, exact: a pattern fitted in sample]\label{thm:crossHat_inSample}
+  \lean{Credibility.Factor.cov_mul_mul_inSample, Credibility.Factor.cov_mul_mul_inSample_sameYear}
+  \leanok
+  \uses{lem:mul_mul_indep}
+  Let the pattern be fitted on the pricing triangles themselves, cohorts $i \ne j$, year $t$ newer
+  than or equal to year $s$. Row $(i,t)$ enters neither $\rho_t$ nor $\rho_s$ and row $(j,s)$ does
+  not enter $\rho_s$ ($U_{it}$ independent of $(\rho_t, U_{js}, \rho_s)$, $U_{js}$ of $\rho_s$). Then
+  \[
+    \operatorname{Cov}(U_{it}\rho_t, U_{js}\rho_s)
+      = \mathbb EU_{it}\,\mathbb EU_{js}\operatorname{Cov}(\rho_t,\rho_s)
+        + \mathbb EU_{it}\,\mathbb E\bigl[\rho_t\rho_s(U_{js} - \mathbb EU_{js})\bigr].
+  \]
+  For the same year ($s = t$, with $U_{jt}$ independent of $\rho_t$) the last term vanishes:
+  $\operatorname{Cov}(U_{it}\rho_t, U_{jt}\rho_t) = \mathbb EU_{it}\,\mathbb EU_{jt}\operatorname{Var}\rho_t$, exactly.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Independence splits $\mathbb E[U_{it}\cdot\rho_t\rho_sU_{js}]$, $\mathbb E[U_{it}\rho_t]$ and
+  $\mathbb E[U_{js}\rho_s]$ into products (as in Lemma~\ref{lem:mul_mul_indep}); collect terms. For
+  $s = t$, $\mathbb E[\rho_t^2(U_{jt} - \mathbb EU_{jt})] = \mathbb E\rho_t^2\cdot 0$.
+\end{proof}
+
 \begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
-  \uses{thm:Factor_shock_bias, thm:crossHat_pattern}
+  \uses{thm:Factor_shock_bias, thm:crossHat_pattern, thm:crossHat_inSample}
   When each cohort's newest periods are chain-ladder loss ratios from one pattern fitted on all
   cohorts, the pattern error is a factor with loadings the cohorts' means and second moments
   $R = \Gamma + \pi\pi^\top$ ($\Gamma = \operatorname{Cov}\rho$, $\pi = \mathbb E\rho$), exactly when
   the pattern comes from data independent of the pricing cells
   (Theorem~\ref{thm:crossHat_pattern}); for a pattern fitted on the pricing triangles themselves,
   to first order, with nested $\Gamma_{ts} = v_{\min(t,s)}$ (derivation in \texttt{FINDINGS.md}).
+  In sample the same-year cross-cohort entries are still exactly $\lambda_i\lambda_j\Gamma_{tt}$, but an
+  older year $s$ adds $\lambda_i\operatorname{Cov}(\rho_t, (U_{js} - \lambda_j)\rho_s)$
+  (Theorem~\ref{thm:crossHat_inSample}), because row $(j,s)$ enters $\rho_t$. It is zero at first
+  order and not zero in general: with two cohorts, two ages ($y_1 = y_2 = \tfrac12$), unit volumes
+  and every cell $1$ or $3$ with probability $\tfrac12$, it is $-\tfrac1{48}$. To second order, with
+  two ages, it is $\frac{y_2}{y_1M^2}(\kappa_j - 2s_j^2S/M)$ ($\kappa_j$ the third cumulant per
+  unit volume): it depends on the claims' skewness, so no distribution-free exact formula exists,
+  and its sign is not fixed; relative to $\lambda^2\Gamma_{tt}$ it is about
+  $(\gamma\,\mathrm{CV} - 2\,\mathrm{CV}^2)/J$ for $J$ equal cohorts.
   With no shock, $\hat C_{ij}$ estimates
   $\lambda_i\lambda_j\sum_t(e_t - a_i)^\top R(e_t - a_j)/\sum_t d_{ijt}$; with equal weights this is
   $\lambda_i\lambda_j\sum_t\mathbb E[(\rho_t - a^\top\rho)^2]/\sum_t d_t > 0$ as soon as one year in the
