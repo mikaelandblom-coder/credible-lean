@@ -2120,6 +2120,13 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (`c(y_{k+1} − (f_k − 1)Y_k) = 0`, the identity of (i)(b)), so **(i) and the first-order zero of the extra term hold for the whole family**; the `c p_t²` part lands in each
    cohort's own block. The second-order formula above assumed independent cells in a row and needs a correction from the count law's higher factorial cumulants (zero for
    Poisson); not derived.
+   *What layers add (derivation only, 2026-12-07).* The sign and size of the Poisson-count term hang on the severity shape index `EZ³·EZ/(EZ²)²` (positive iff `> 2`). Layer
+   means per claim `L_k = ∫_{a_k}^{b_k} S` (`S` the survival function; claim counts per cell are in Finding 83's cover × layer triangles) bound it without a severity
+   law: `EZ² = 2∫xS`, `EZ³ = 3∫x²S`, so layer `k` contributes between `2a_kL_k` and `2b_kL_k` to `EZ²` and between `3a_k²L_k` and `3b_k²L_k` to `EZ³`; finer layers tighten the
+   bounds, and they are first moments, well estimated. The layers' noise moments (`LayerMoments`, Finding 53: `E N·E[gh]` under Poisson) are second moments again and add nothing
+   on the third. Out of reach: the unlimited top layer (only `∫S`), whose `EZ³` needs a tail model (e.g. Pareto above the retention), a distribution-layer assumption; with a
+   policy limit `u` (`Z ≤ u`) the bounds close. Where it matters: the term scales `1/(nJ)`, so it is largest for the top layer's own pattern (few claims, heavy skew), not the
+   ground-up pattern; within a capped layer the index is bounded and the term small. Not a Lean statement.
    **For practice:** a nonzero `Ĉ` or `ρ̂` fitted on CL loss ratios from a pooled pattern is not evidence of a market shock: subtract `m_i m_j B` (computable from the triangle,
    (i)) before reading it as one, or fit on developed years only. In the pricing `K`, enter the pattern error as the factor term `m mᵀ ⊗ Γ` (pooled) or per cohort, not as part of `C`.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
