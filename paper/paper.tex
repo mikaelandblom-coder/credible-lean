@@ -59,7 +59,7 @@
 
 % Working title (owner to confirm: paper/outline.md, "Open choices").
 \title{Credibility from second moments: a guide}
-\author{M.~Andblom}
+\author{M.~Andblom\\Stockholm University}
 % The version line: paper/version.tex, written by CI (date and commit of the
 % last change to this file). Changes are listed in paper/CHANGELOG.md.
 \input{version}
@@ -85,7 +85,8 @@
   exactly and to first order, also for skewed and heavy-tailed claims. Further
   situations (unequal histories, shared group levels, crossed levels such as
   country and car type, monthly data with a persistent factor, several quantities
-  per cohort) are new covariance matrices for
+  per cohort, claims reserving by chain ladder and Bornhuetter--Ferguson) are new
+  covariance matrices for
   the same machinery. Every result the paper calls proved is machine-checked in the
   proof assistant Lean (simulation and data results are reported as such),
   including the classical results it builds on, restated in one notation as special
@@ -185,8 +186,10 @@ the version with volumes that most insurers use. The paper adds four things.
     from skewed data, and the sign of the cross term under heavy tails.
   \item \emph{One machinery for further situations}
     (Section~\ref{sec:extensions}): unequal histories, levels shared within
-    groups, choosing the cohorts, monthly data with a common factor and a
-    season, and several quantities per cohort, each a new $K$, so the results
+    groups, crossed levels (country and car type), choosing the cohorts, monthly
+    data with a common factor and a season, several quantities per cohort, and
+    claims reserving (chain ladder and Bornhuetter--Ferguson as one blend),
+    each a new $K$, so the results
     above apply to each without new derivations.
   \item \emph{A formalized base for credibility.} Every result the paper
     calls proved, new or classical, is proved in Lean. The classical results the
@@ -458,7 +461,9 @@ there and read off.
     inflation, or a reporting pattern that carries one year's errors into
     the next breaks $\delta_{ts}$. A persistent factor over months and a
     known trend are handled as extensions (Sections~\ref{sec:factor}
-    and~\ref{sec:vector}); the rest is open (Section~\ref{sec:open}).
+    and~\ref{sec:vector}); for immature years of a development pattern, use
+    chain-ladder ratios with volume $w\cdot p$ (Section~\ref{sec:reserving});
+    the rest is open (Section~\ref{sec:open}).
   \item \emph{$\tau^2$ is not what you see inside one cohort.} Looking at a
     single cohort's history, its true level is already fixed, so its spread
     over time shows only $\sigma_{jt}^2$. The spread between cohorts is what
@@ -967,7 +972,10 @@ and the factor; under one fitted correlation it needs only $\hat\rho$ (next
 paragraph). In simulation the gain survives estimation when $\hat K$ has few
 parameters: plugged into the one-correlation fit of
 Section~\ref{sec:estimation}, the BLUP beats the fitted blend broadly, and
-ties at $\rho = 0$. In 56 worlds with skewed claims, unequal volumes and
+ties at $\rho = 0$. Errors below are measured against the \emph{floor}, the mean squared error of
+the best blend with fixed weights computed from the true moments (a point is
+one percent of it; Section~\ref{sec:moments} says why a fit can still go
+under it). In 56 worlds with skewed claims, unequal volumes and
 unequal noise variances it was worse in 6, by at most 6 points of the floor,
 and up to 72 points better (\study{72}, \study{74}). Its weights do pay more than the
 blend's for the same estimated $\hat K$, since they read every off-diagonal
@@ -1333,7 +1341,9 @@ cohorts' $\hat\sigma_j^2$ with $1/T$ where it should be $1/J$
 (\hb{res:bs_tau}{33}). With cohorts observed over different periods, the
 $T - 2$ in the denominator becomes a volume-weighted count per pair, and
 each pair that shares a period needs a positive denominator, which two shared
-periods guarantee (Section~\ref{sec:unequal}).
+periods guarantee (Section~\ref{sec:unequal}). The same holds for immature years: with a
+known development share $p$, the volume $w\cdot p$ is just another volume, so these
+estimators apply to the chain-ladder ratios unchanged (Section~\ref{sec:reserving}).
 
 \paragraph{The plug-in \texorpdfstring{$\hat K$}{K-hat}, and damping.}
 
@@ -1346,52 +1356,36 @@ $\theta < 1$; then $\hat K$ is positive definite whenever the estimated
 correlation table is semidefinite (\hb{res:damped}{34}). Damping is one case of
 \emph{tapering}: multiplying $\hat K$ entrywise by any correlation matrix keeps it
 positive definite and keeps the variances (the Schur product theorem; Furrer, Genton
-and Nychka 2006), so ordered cohorts can damp distant pairs more. In simulated
-worlds whose correlation does decay with distance this buys the blend nothing over plain
-damping, even with the best fixed taper: the blend uses $\hat K$ only through its weights
-$b$ and $z$ (study findings \study{33}--\study{35}). The best linear predictor, which uses each pair, does
-gain from it once there are many cohorts (about twenty), and loses with few (\study{36}--\study{37}).
-Whether to taper can be decided from the data, by comparing the two candidate tables'
-estimated losses with no tuning constant: the rule almost never tapers when it should
-not, but it is timid, keeping only part of the gain where tapering pays (\study{46}--\study{47}). Gaps
-like these between fits depend on the portfolio: at the thesis's high volumes they shrink
-about threefold, unless the cohorts' noise levels differ as much as in the thesis's own
-study (\study{48}, \study{51}). How much to damp?
-The best fixed $\theta$ grows with the correlation and with the length of
-the history, from 0 without correlation to nearly 1 at $\rho = 0.9$ or 20
-years, and no damping at all ($\theta = 1$) is risky with short
-histories: with five years and eight regions, $\hat K$ fails to be positive
-definite in nearly a quarter of the draws (study findings \study{1}, \study{2}). Damping is
-not free either: with the true correlations, damping by $\theta$ has a proved
-worst-case bound, for equal correlations and, through its extreme eigenvalues, for
-any table, between none at $\theta = 1$ and the bound for ignoring
-correlation at $\theta = 0$ (\hb{res:ignoreCorr}{16};
-Section~\ref{sec:special}).
+and Nychka 2006), so ordered cohorts can damp distant pairs more. For the blend plain
+damping is enough: the blend uses $\hat K$ only through its weights $b$ and $z$, and a
+taper buys it nothing even where the correlation decays with distance (\study{33}). The best
+linear predictor, which uses each pair, gains from a taper with many cohorts (about
+twenty) and loses with few; whether to taper can be decided from the data with no tuning
+constant (\study{36}). How much to damp? The best fixed $\theta$ grows with the correlation
+and with the length of the history, from 0 without correlation to nearly 1 at $\rho = 0.9$
+or 20 years, and no damping at all ($\theta = 1$) is risky with short histories: with five
+years and eight regions, $\hat K$ fails to be positive definite in nearly a quarter of the
+draws (\study{1}). Damping is not free either: with the true correlations it has a proved
+worst-case bound, between none at $\theta = 1$ and the bound for ignoring correlation at
+$\theta = 0$ (\hb{res:ignoreCorr}{16}; Section~\ref{sec:special}).
 
 \paragraph{Shrink for the loss you care about.}
 
-The obvious way to choose
-$\theta$ is to make $\hat K$ as close as possible to the true $K$. That is
-the wrong target. That target has an exact answer: the $\theta$ minimising the
-expected squared error of the damped table is $\sum s^2/(\sum s^2 + \sum V)$, signal over
-signal plus noise, and the app's rule is its plug-in (\hb{res:bestTheta}{35}); damping a valid table by it keeps it valid
-(\hb{res:bestTheta}{35}). But the rates want \emph{less} damping than the best estimate
-of $K$ would get, most of all under heavy tails (\study{12}). The same shows when the exact
-variance of the estimated covariances, kurtosis included, is plugged into the rule: it
-damps more, and the rates get worse at high correlation (\study{38}--\study{39}). The app's rule works
-because it measures the noise of the estimated \emph{correlation}, which the GLS weights
-depend on, not of the covariance: dividing by the estimated standard deviations removes
-the noise a pair shares with the variances (\study{40}). Normal theory is enough for that
-rule; with the true cumulants it moves by a point at most, and under very heavy tails the
-exact version breaks down (\study{41}--\study{42}, Section~\ref{sec:beyond}). The reason, a
-hypothesis so far: $\hat K$ is computed from the same years as the cohort
-means, so a hard winter in this data set shows up in $\hat K$ and the GLS
-weights cancel that very shock. $\hat K$ is worth more as a measurement of
-\emph{this} history's common noise than as an estimate of the population
-$K$ (\study{13}). The minimum-variance portfolio literature reached the same
-lesson in finance (Ledoit and Wolf 2017).
-Leave-one-year-out cross-validation does not help either, for the same
-reason: a held-out year's shock cannot be cancelled (\study{14}).
+Choose $\theta$ for the rates, not for how close $\hat K$ is to $K$. The
+$\theta$ that minimises the expected squared error of the damped table has an exact
+answer, $\sum s^2/(\sum s^2 + \sum V)$, signal over signal plus noise, and the app's rule is
+its plug-in; damping a valid table by it keeps it valid (\hb{res:bestTheta}{35}). But the
+rates want \emph{less} damping than that, most of all under heavy tails (\study{12}). The
+app's rule works because it measures the noise of the estimated \emph{correlation}, which
+the GLS weights depend on, not of the covariance: dividing by the estimated standard
+deviations removes the noise a pair shares with the variances (\study{40}). Plugging in
+the exact variance of the estimated covariances, kurtosis included, damps more and does
+worse. The reason, a hypothesis so far: $\hat K$ is computed from the same years as the
+cohort means, so a hard winter in this data set shows up in $\hat K$ and the GLS weights
+cancel that very shock. $\hat K$ is worth more as a measurement of \emph{this} history's
+common noise than as an estimate of the population $K$ (\study{13}); the
+minimum-variance portfolio literature reached the same lesson in finance (Ledoit and Wolf
+2017), and leave-one-year-out cross-validation does not help for the same reason.
 
 \paragraph{A fit with no tuning.}
 
@@ -1419,35 +1413,26 @@ gets there by giving the covariances fewer parameters:
     does not improve the rates (\finding{48}, \study{81}).
   \item \emph{Variances by credibility.} Each cohort's $\hat\sigma_j^2$ is
     blended with the pooled one by a credibility factor whose own parameters
-    (the noise of $\hat\sigma_j^2$, the spread of the true $\sigma_j^2$)
     come from moment equations: Bühlmann--Straub one level up (\study{17}).
+    Take the noise of $\hat\sigma_j^2$ from the volumes, not from the region's own
+    years: the exact noise under a compound-Poisson cell, with the mean fourth cumulant
+    by a moment regression, usually 0 on aggregate data (\hb{res:vcKappa}{47}). Trust in
+    a region's own variance is then at most $(T_j - 1)/(T_j + 1)$, a third at two years,
+    in every world (\finding{51}): no region, loss-free or not, gets a zero variance. In
+    simulated claim worlds this removes the old default's 1.3--3.3-fold excess error over
+    Bühlmann--Straub, and in the skewed world of \finding{35} it cuts the under-pricing to
+    a quarter. The noise estimate $W_j$ from a region's own years is the alternative that
+    fails: it is low by a relative $O(1/T)$ (25\% at five years under normal noise), but
+    its exact unbiased correction (\hb{res:vcW}{46}) makes the rates worse, by 4 points of
+    the floor (\finding{47}), since unbiased inputs do not give the best factor for the
+    rates; and it is 0 for a loss-free region, so exactly the least informative regions
+    get full trust in their own variance (\study{88}).
     Bühlmann and Gisler (2005, eq.~4.23) give that noise under normal
-    noise, the same for every region, and pool the $\hat\sigma_j^2$ equally,
-    since better weights would need fourth moments; with skewed claims the
-    fourth cumulant adds a part that falls with the volume (\study{89}), but it is
-    not estimable from aggregate data. For hierarchical credibility they
-    weigh averaged against per-group variances and warn that estimating the
-    latter typically costs more than it gains (p.~165); credibility for the
-    variances sits between the two. The
-    noise estimate $W_j$ from a region's own years is low by a relative
-    $O(1/T)$ (25\% at five years under normal noise) and has an exact unbiased
-    correction for independent years with finite fourth moments: $T \ge 4$ with equal
-    volumes, any volumes when the noise's shape is known up to two scales
-    (\hb{res:vcW}{46}), but the corrected $W_j$ makes the rates worse,
-    by 4 points of the floor on average: unbiased inputs to the
-    variances' credibility factor do not give the best factor for the rates
-    (\finding{47}, \study{80}). Worse, $W_j$ from a region's own years is 0 for a
-    loss-free region and whenever its years happen to lie close together,
-    so exactly the least informative regions get full trust in their own
-    variance (\study{88}). The app therefore takes $W_j$ from the volumes: the exact
-    noise of $\hat\sigma_j^2$ under a compound-Poisson cell, with the mean
-    fourth cumulant by a moment regression, usually 0 on aggregate data
-    (\hb{res:vcKappa}{47}; \study{89}, \study{92}). In every world and for any data its
-    trust in a region's own variance is then at most $(T_j - 1)/(T_j + 1)$,
-    a third at two years, since the volumes cannot lower the $\sigma^4$ part of the noise
-    (\finding{51}): no region, loss-free or not, gets a zero variance. In simulated claim worlds this
-    removes the old default's 1.3--3.3-fold excess error over Bühlmann--Straub,
-    and in the skewed world of \finding{35} it cuts the under-pricing to a quarter.
+    noise and pool the $\hat\sigma_j^2$ equally, since better weights would need fourth
+    moments; with skewed claims the fourth cumulant adds a part that falls with the
+    volume, but it is not estimable from aggregate data. For hierarchical credibility they
+    warn that estimating per-group variances typically costs more than it gains
+    (p.~165); credibility for the variances sits between the two.
     Why the volumes cannot help alone: a region's variance gains precision
     from volume only through its mean, since $\operatorname{cov}(\bar X_j,
     \hat\sigma_j^2) = \kappa_3/W$ (\finding{68}). Blending $(\mu_j, \sigma_j^2)$
@@ -1457,10 +1442,10 @@ gets there by giving the covariances fewer parameters:
     (\finding{70}; \hb{res:jointBlend}{48}, \hb{res:countsTotals}{49}).
     A variance that depends on the level leaves Bühlmann--Straub's weights
     the best linear ones, with $\bar\sigma^2 = E\sigma_j^2$ (\finding{69},
-    \hb{res:levelNoise}{50}); weights built on a region's own
-    $\sigma_j^2$ are not linear and lost by 7--48 points (\study{115}). A
-    common $\sigma^2$ fails when regions really differ (\study{16}), and a separate
-    $\hat\sigma_j^2$ per region is fragile with short histories (\study{10}).
+    \hb{res:levelNoise}{50}); weights built on a region's own $\sigma_j^2$ are not
+    linear and lost by 7--48 points. A common $\sigma^2$ fails when regions really
+    differ, and a separate $\hat\sigma_j^2$ per region is fragile with short histories
+    (\study{16}).
   \item \emph{Every parameter by a moment equation}, nothing chosen by hand.
 \end{itemize}
 Over 45 simulated worlds it is the most robust of the fits tried: best or
@@ -1498,6 +1483,7 @@ for each data situation. ``S'' numbers are study findings
   Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
   Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{28}) & \study{52}, \study{72}, \study{74} \\
   Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
+  Recent years not fully developed & chain-ladder ratios with volume $w\cdot p$, never BF ultimates as independent observations (Section~\ref{sec:reserving}) & \finding{89}, \hb{res:ultCL}{107} \\
   Exposure balance required & the fit, then a common shift of all rates; its cost is exact (\hb{res:balanceCost}{37}) & \finding{16}, \finding{46} \\
   Skewed claims & a pooled noise variance, or balance & \finding{35} \\
   Several correlated quantities & the matrix best predictor, not the matrix blend & \finding{22} \\
@@ -1547,7 +1533,7 @@ estimates, so the fitted factor shrinks hardest exactly when the raw mean
 is most off (\study{21}). For the Bühlmann--Straub fit, with one noise variance per unit of
 volume, the first-order cross term is never positive when the levels are heavy-tailed and
 the noise has no excess kurtosis, for any volumes (\hb{res:bsPrice}{44}); heavy-tailed noise can flip
-the sign when a cohort's volume sits in one year (Finding 39). That is how a fitted model can beat the best blend with
+the sign when a cohort's volume sits in one year (\finding{39}). That is how a fitted model can beat the best blend with
 fixed weights (\study{9}). The split itself is exact for every distribution: with $A$ the error
 of the best predictor $d^{*\top}x$ and $B = \hat d^\top x - d^{*\top}x$ the fitted predictor's
 distance from it,
@@ -1584,7 +1570,8 @@ would guess; Section~\ref{sec:beyond} explains how.
 
 \paragraph{Estimated weights and skewed claims.}
 
-That guarantee needs symmetry, and claims are skewed. Whatever the distribution, a
+With skewed claims, price with a pooled variance or impose balance. That guarantee needs
+symmetry, and claims are skewed. Whatever the distribution, a
 rate built with weights estimated from the same data, summing to one in every draw, is
 biased by exactly the sum of the covariances between each weight and the estimate it weights
 (\hb{res:randomWeights}{36}). Fixed weights never are. With right-skewed claims a cohort
@@ -1611,7 +1598,7 @@ through the levels, and is zero when the weights come from residuals alone
 (\hb{res:randomWeights}{36}); the level chooses those common year weights itself, so this holds
 for any volumes, also when they vary by year, and its cost is then priced on the yearly cells
 (\hb{res:balanceCost}{37}). With volumes varying by year it removed the under-pricing
-(from up to $-166$ basis points to within simulation noise, \study{82}). In the app's
+(from up to $-166$ basis points to within simulation noise). In the app's
 worlds it was unbiased, cost at most one point more than exposure balance without correlation
 and 2--46 points less under $\rho = 0.6$ (\study{63}). It is still a worse portfolio level than the
 fit's own when noise variances differ, so the app's balance switch shifts to it only when the
@@ -1653,6 +1640,10 @@ sets like it (\study{26}).
 \see{\hb{res:damped}{34}, \hb{res:estimation}{31}, \hb{res:bs_tau}{33}, \hb{res:integral_quad}{20}, \hb{res:plugIn}{38}, \hb{res:randomWeights}{36}, \hb{res:unequal}{51} ·
 \app{Regions: Fits}, \app{Regions: How it's computed} ·
 \finding{7}, \finding{35} ·
+evidence for tapering and damping: \study{2}, \study{34}--\study{35}, \study{37}, \study{46}--\study{48}, \study{51};
+for the choice of $\theta$: \study{14}, \study{38}--\study{39}, \study{41}--\study{42};
+for the variance fit: \study{80}, \study{89}, \study{92}, \study{10}, \study{115};
+for cross-fitted balance: \study{82} ·
 Appendix~\ref{app:studies} ·
 \file{studies/LOG.md} (``Ansatz''), \file{studies/runs/variance-credibility.js}, \file{studies/runs/skew-bias.js} ·
 \file{studies/literature.md} §2, §4 ·
@@ -2829,7 +2820,7 @@ so Bornhuetter--Ferguson is best exactly when the unseen part is uncorrelated wi
 chain ladder when the reported amount is a fixed share of the ultimate, and Benktander's iterated
 method ($Z = p$) only on one curve in between; Mack's closed form is the case where the noise of the
 reported share scales as $p(1-p)$. A doubtful prior moves the best weight towards chain ladder
-(Findings~\finding{76}). On a paid triangle $\cov(V, R)$ and $\Var R$ are linear in the factor
+(\finding{76}). On a paid triangle $\cov(V, R)$ and $\Var R$ are linear in the factor
 model's parameters, so Henderson III or MINQUE gives each without bias, but with parameters per
 accident year the system is singular: the newest year is one cell and cannot separate its own shock,
 noise and factor (\finding{77}). Pooling them (loadings from exposure, one shock, one noise) makes
@@ -2840,36 +2831,37 @@ triangle the plug-in weight did not beat Benktander's $Z = p$ unless $Z^\ast \ge
 it by far, and clipped at 1 it never beats chain ladder (\finding{80}, \study{132}, \study{133}).
 Report BF, $Z = p$ and chain ladder next to a fitted weight.
 
-\paragraph{A triangle by cover and layer.} Split a run-off triangle by cover and layer and the
-development months play the part of the years: an increment divided by its volume estimates the
+\paragraph{A triangle by cover and layer.} Fit a cover's layers jointly, estimate their noise
+covariance first, and test incurred residuals for serial correlation before trusting any weight.
+Split a run-off triangle by cover and layer and the development months play the part of the
+years: an increment divided by its volume estimates the
 accident month's ultimate with noise that shrinks with the volume, and the chain ladder is their
 volume-weighted mean, a Bühlmann--Straub mean with noise proportional to $1/(w\,p)$ (\finding{83}).
 Each slice is then a cohort of the matrix blend, and a cover's layers are best fitted jointly ($3 \times 3$)
 unless the spread between levels is tiny. Their noise covariance has to be estimated first: a claim
-hits several layers in one month, and ignoring that credits shared noise as level (\finding{84}).
+hits several layers in one month, and ignoring that credits shared noise as level.
 When incurred is built from reported claims the noise persists across development months, and the
 within-month residuals see only $1/6$ to $1/200$ of it, so every weight built on them is too
 optimistic. Test those residuals for serial correlation; if it is there, fit the noise scale across
 accident months (\finding{85}), with a shape $\text{scale}\cdot p^{\gamma}/(\text{volume}\cdot p)$ and one
-exponent per segment: the fits then halve their error and reach Cape Cod at 18 months
-(\finding{87}). On claim-count incurred the fit's cost is mostly that shape over maturity, not its
-estimation, and its first-order price overstates at 18 months (\finding{86}). All five are
-numerical or derived, with no Lean statement.
+exponent per segment: the fits then halve their error and reach Cape Cod at 18 months. On
+claim-count incurred the fit's cost is mostly that shape over maturity, not its estimation. All
+five findings (\finding{83}--\finding{87}) are numerical or derived, with no Lean statement.
 
-\paragraph{A standard error for every ultimate.} In the additive model, where the noise adds to the
+\paragraph{A standard error for every ultimate.} Report an ultimate's standard error with its
+backtest coverage beside it. In the additive model, where the noise adds to the
 ultimate, the blend's error is a prior part (what Bornhuetter--Ferguson pays), the seen noise times
 $(1-p)/p$ (what chain ladder pays) and the unseen noise, which both pay
 (\hb{res:ultErr}{104}); one delta method adds the parameter error and the correlation between
 accident years (\hb{res:ultSE}{105}). It is calibrated within one segment, too small on a slice that
 mixes segments with independent shocks and about $1.8$ times too small on real paid data
-(\finding{88}, \study{136}), so report its backtest coverage beside it. Used as a flag, the SE
-needs a common target. Compared at one combined SE, a paid and an incurred ultimate of the same year
-mostly disagree about their level, since each is projected to its own lag-10 value and incurred sits
-above paid in 71\% of company-years (62 CAS companies); moving paid to the incurred level by the
-oldest year's ratio cuts the flags from 20\% to 11\% (a first reading, not a logged study). There is
-no standard error for a counts $\times$ severity ultimate yet.
+(\finding{88}). Used as a flag, the SE needs a common target: a paid and an incurred ultimate of
+the same year mostly disagree about their level, since each is projected to its own lag-10 value.
+There is no standard error for a counts $\times$ severity ultimate yet.
 
-\paragraph{Ultimates as pricing data.} A pricing step that weights accident years' estimated
+\paragraph{Ultimates as pricing data.} Enter an immature year as its chain-ladder ultimate with
+volume $w\cdot p$: not as exact, and not as a Bornhuetter--Ferguson ultimate with its standard
+error taken as independent. A pricing step that weights accident years' estimated
 ultimates is a predictor from the triangle's cells, so the right moments are those of the aggregate,
 not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{106}). A chain-ladder
 ultimate then enters as an observation with volume $w\cdot p$ (\hb{res:ultCL}{107}), and Bornhuetter--Ferguson and
@@ -2877,13 +2869,12 @@ Benktander are recodes of it, so feeding them with their SE as if independent sh
 (\hb{res:ultBF}{108}). Treating young years as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best
 MSE with known parameters and exchangeable years, but fitted the order is lost at three-year
 histories, and on CAS paid ``as exact'' is 1--2\% better than $w\cdot p$ (persistent year effects)
-and BF 17--21\% worse (\finding{89}, \study{137}). A market factor common to companies, fitted as a
+and BF 17--21\% worse (\finding{89}). A market factor common to companies, fitted as a
 local level, prices next year's loss better where the market drifts and worse in an underwriting
-cycle; on CAS paid the gain is the market, on incurred the company's own drift, and no fitted trend
-is safe (\finding{90}, \study{139}). For the current year $k$ months in, conditioning the unearned
-months on the earned ones gains little exactly and loses with a $\hat\varphi$ from two years; the
-earned months' chain-ladder ultimates plus the earlier years' season mean are the safer default
-(\hb{res:ultCurrent}{109}, \study{140}).
+cycle, and no fitted trend is safe (\finding{90}). For the current year $k$ months in, the
+earned months' chain-ladder ultimates plus the earlier years' season mean are the safer default:
+conditioning the unearned months on the earned ones gains little exactly and loses with a
+$\hat\varphi$ from two years (\hb{res:ultCurrent}{109}).
 
 \see{\hb{res:bfcl}{99}, \hb{res:bfclCells}{100}, \hb{res:bfclPlugIn}{101}, \hb{res:bfclPooled}{102}, \hb{res:bfclMinque}{103},
 \hb{res:ultErr}{104}, \hb{res:ultSE}{105}, \hb{res:ultPricing}{106}, \hb{res:ultCL}{107}, \hb{res:ultBF}{108}, \hb{res:ultCurrent}{109} ·
@@ -3650,7 +3641,8 @@ of the cohort estimates is written down and shown positive definite, the
 portfolio weights, the credibility factor, the best linear predictor and their
 true mean squared errors follow, for any distribution with those moments.
 Bühlmann--Straub is the case of a diagonal $K$; unequal histories, group levels,
-crossed levels, a monthly factor and several quantities per cohort are other matrices.
+crossed levels, a monthly factor, several quantities per cohort and the
+reserving triangle are other matrices.
 
 \paragraph{What changes against Bühlmann--Straub.}
 
@@ -3709,6 +3701,12 @@ one example by hand.
     mean (\hb{res:tariffThenExperience}{29}, Section~\ref{sec:data}); a
     multiplicative tariff turns the data into ratios of actual to expected
     with volumes $w\,m^{2-p}$ (\hb{res:ratioUnits}{30}).
+  \item \emph{Are the recent years fully developed?} If not, enter each
+    immature year as its chain-ladder loss ratio with volume $w\cdot\hat p$,
+    exposure times the share developed (\hb{res:ultCL}{107}), and never as a
+    Bornhuetter--Ferguson ultimate with its standard error treated as independent
+    (\hb{res:ultBF}{108}); the estimated pattern's own error adds a covariance
+    (\hb{res:ultSE}{105}, Section~\ref{sec:reserving}).
   \item \emph{Which cohorts?} Merge or group only if a held-out check
     confirms it. Cohorts chosen from the same data look better in sample
     than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{67}).
@@ -3753,7 +3751,11 @@ seven closest prior works were read only in summary (the table in
 Section~\ref{sec:related}). The recommendations for fitted models rest on
 simulation in the worlds described in Appendix~\ref{app:studies}, not on
 theorems, and the monthly world is not anchored to real data; four
-public data sets have been fitted (Section~\ref{sec:data}). A tested fit for
+public data sets have been fitted (Section~\ref{sec:data}). Those four are fully developed, so
+the advice on immature years (Section~\ref{sec:reserving}) is tested only on CAS Schedule P, not on
+other real data. Whether the error of one development pattern fitted on the whole portfolio acts as
+a shock common to all cohorts in their newest periods, and so partly inflates a fitted
+$\hat\rho$, is not known. A tested fit for
 crossed levels and for the group model, and the cost of choosing cohorts from the same
 data are open (Section~\ref{sec:open}). So is whether choosing to clip $\hat z_j$ on held-out
 years keeps clipping's small gain without its large loss (\study{83}).
