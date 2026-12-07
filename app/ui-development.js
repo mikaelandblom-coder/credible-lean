@@ -138,17 +138,18 @@
         rs = ['incur', 'paid'].map((m) => { const t = DSets.casTriangle(dvr.ds, { company: dvr.company, measure: m }); return { t, r: DV.ultimateSE(t.tri, t.w) }; });
         if (!rs.every(({ r }) => r.est.rows.every((x, i) => Number.isFinite(x.gb) && r.cov.gb[i][i] > 0))) throw new Error('degenerate');
       } catch (e) { note.textContent = 'Paid against incurred is not available for this company (a triangle is degenerate).'; return; }
-      const [I, Pd] = rs, sd = (q, i) => Math.sqrt(q.r.cov.gb[i][i]);
+      const [I, Pd] = rs, sd = (q, i) => Math.sqrt(q.r.cov.gb[i][i]), R0 = DV.levelRatio(I.t.tri, Pd.t.tri);
+      if (!Number.isFinite(R0)) { note.textContent = 'Paid against incurred is not available for this company (the oldest year’s paid value is not positive).'; return; }
       let fl = 0, body = '';
       I.r.est.rows.forEach((x, i) => {
-        const d = DV.disagree({ v: x.gb, se: sd(I, i) }, { v: Pd.r.est.rows[i].gb, se: sd(Pd, i) });
+        const pv = DV.rescale({ v: Pd.r.est.rows[i].gb, se: sd(Pd, i) }, R0), d = DV.disagree({ v: x.gb, se: sd(I, i) }, pv);
         if (d.flag) fl++;
-        body += `<tr><td>${dvLab(x.s)}</td><td>${pm(x.gb, sd(I, i))}</td><td>${pm(Pd.r.est.rows[i].gb, sd(Pd, i))}<span class="sub"> *</span></td><td>${dvFmt(d.diff)}</td>` +
-          `<td${d.flag ? ' style="font-weight:600"' : ''} title="difference ÷ √(SE² + SE²): ${d.z.toFixed(2)}">${d.flag ? '⚑ differ' : 'agree'}</td><td>${dvFmt(I.t.final[x.s])} / ${dvFmt(Pd.t.final[x.s])}</td></tr>`;
+        body += `<tr><td>${dvLab(x.s)}</td><td>${pm(x.gb, sd(I, i))}</td><td>${pm(pv.v, pv.se)}<span class="sub"> *</span></td><td>${dvFmt(d.diff)}</td>` +
+          `<td${d.flag ? ' style="font-weight:600"' : ''} title="difference ÷ √(SE² + SE²): ${d.z.toFixed(2)}">${d.flag ? '⚑ differ' : 'agree'}</td></tr>`;
       });
-      out.innerHTML = `<table><thead><tr><th>Acc. year</th><th>Incurred ± SE</th><th>Paid ± SE *</th><th>Inc − paid</th><th>Flag</th><th>10-year value inc / paid</th></tr></thead><tbody>${body}</tbody></table>`;
-      note.innerHTML = `Benktander ultimate of each year from the company’s incurred and from its paid triangle; ⚑ = they differ by more than √(SE² + SE²) (the two errors taken as independent, so the flag is a little quiet). ${fl} of ${I.r.est.rows.length} years flagged. ` +
-        '<b>* Paid’s SE is about 1.8× too narrow on this data (S136), so a flag involving it fires too often.</b> Each source is projected to its <i>own</i> 10-year value, and incurred ends above paid while claims are still open: a gap in level is not by itself a signal. First reading, not a result.';
+      out.innerHTML = `<table><thead><tr><th>Acc. year</th><th>Incurred ± SE</th><th>Paid × ${R0.toFixed(2)} ± SE *</th><th>Inc − paid</th><th>Flag</th></tr></thead><tbody>${body}</tbody></table>`;
+      note.innerHTML = `Benktander ultimate of each year from the company’s incurred and from its paid triangle. Paid is moved to the incurred level by the oldest year’s ratio of 10-year values (×${R0.toFixed(2)}, taken as known), so both aim at the same quantity. ⚑ = they differ by more than √(SE² + SE²) (errors taken as independent, so the flag is a little quiet). ${fl} of ${I.r.est.rows.length} years flagged. ` +
+        '<b>* Paid’s SE is about 1.8× too narrow on this data (S136), so a flag involving it fires too often.</b> First reading, not a result.';
     }
     // Accident years (PLAN-ultimates U2): the months added up, and the year in progress = earned part + unexpired part (an expectation).
     function dvYears(est, sl, world) {

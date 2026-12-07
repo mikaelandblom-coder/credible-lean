@@ -39,3 +39,16 @@ test('productYears: a year is the sum of its months’ product (and direct) ulti
   close(py[1].product, y1, 1e-9 * Math.abs(y1), 'year 2 product');
   assert.throws(() => D.productYears({ tri: sl.tri }, data.w), 'needs the claim counts');
 });
+
+test('levelRatio / rescale: a triangle that is 1.6× another differs by 1.6 at the oldest year; rescaled, the flag goes quiet', () => {
+  const world = D.makeWorld({ S: 18, volume: 100, levelSd: 0.15, noise: 0.3 }), data = D.draw(world, E.rng(7));
+  const sl = D.aggregate(data, 'cover', false)[1], big = sl.tri.map((row) => row.map((v) => (v === null ? null : 1.6 * v)));
+  const r = D.levelRatio(big, sl.tri); close(r, 1.6, 1e-12, 'ratio');
+  const a = D.ultimateSE(big, data.w), b = D.ultimateSE(sl.tri, data.w), se = (R, i) => Math.sqrt(R.cov.gb[i][i]);
+  a.est.rows.forEach((x, i) => {
+    const raw = D.disagree({ v: x.gb, se: se(a, i) }, { v: b.est.rows[i].gb, se: se(b, i) });
+    const adj = D.disagree({ v: x.gb, se: se(a, i) }, D.rescale({ v: b.est.rows[i].gb, se: se(b, i) }, r));
+    assert.equal(raw.flag, true, `raw ${i}`); assert.equal(adj.flag, false, `rescaled ${i}`);
+  });
+  assert.ok(Number.isNaN(D.levelRatio(big, sl.tri.map((row) => row.map((v) => (v === null ? null : 0))))), 'non-positive base gives NaN');
+});

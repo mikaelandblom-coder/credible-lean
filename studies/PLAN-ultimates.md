@@ -248,6 +248,11 @@ Each step answers: who uses it · how common · does it generalize · model.
   in 98%; each source is projected to its *own* lag-10 value, so most of the gap is the open case reserve, not noise. Reading: the flag mainly
   detects a level gap, and paid-vs-incurred on this data needs a common target (e.g. paid scaled to the incurred level, or a tail) before a flag
   means "two sources disagree about the same quantity". Open: a product SE; a paid draw in the simulated world.
+  *Follow-up, same day (first reading):* paid moved to the incurred level by the oldest year's ratio of lag-10 values (`levelRatio`, `rescale`;
+  one noisy number taken as known): over the same 61 companies the flag falls from 20% to 11% of company-years and incurred above paid from
+  72% to 54%, i.e. the gap was mostly level. Pooling two years (r01) gave 10% / 49%, not adopted (mixes lags). 11% is below the 32% an
+  independent, calibrated pair would give, so the combined SE is wide (positively correlated errors would make it wider still); the flag is a floor on
+  disagreement, not a test.
 - [ ] **U7 Diagnostics** (Sonnet, *exploration*). Pattern stability by accident year,
   calendar-year (diagonal) effects, tail factor sensitivity, the share of an
   ultimate that is "not yet seen". Each as one small chart or a flag, only if U4's

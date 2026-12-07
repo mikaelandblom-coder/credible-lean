@@ -626,6 +626,14 @@
   }
 
   /**
+   * Common target for two sources of one company (U6 follow-up): ratio of their complete oldest year (the lag-10 values, both observed),
+   * level(A)/level(B). Multiplying B's ultimates and SEs by it (rescale) moves B to A's level, so the flag sees a disagreement about the
+   * pattern or the year, not the open case reserve at lag 10. One noisy number taken as known: B's SE does not grow for it. NaN if B's value is not positive.
+   */
+  const levelRatio = (triA, triB) => { const S = triA.length, r = triA[0][S - 1] / triB[0][S - 1]; return triB[0][S - 1] > 0 && Number.isFinite(r) && r > 0 ? r : NaN; };
+  const rescale = (x, r) => ({ v: x.v * r, se: x.se * r });
+
+  /**
    * Counts × severity per accident year: the earned months of year y added up, from fitProduct(sl, w) (sl needs `ntri`), as yearView does for
    * CL / BF / Benktander (the oldest month is complete: its last value). `direct` is the one-z incurred-rate fit of the same function.
    * No standard error: the delta method of U4 covers cl, bf and gb only; a product SE is new math (parked, PLAN-ultimates U6 note).
@@ -641,5 +649,5 @@
     return out;
   }
 
-  return { disagree, productYears, COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
+  return { disagree, levelRatio, rescale, productYears, COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
 });
