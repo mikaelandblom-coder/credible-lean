@@ -125,6 +125,8 @@ Blueprint and checks (needs graphviz and a TeX install with xelatex):
 
 App tests: `node --test app/*.test.js`.
 
+Step-by-step for each part (app, studies, Lean, scripts, PDFs), e.g. from the Zenodo zip: [`notes/local-setup.md`](notes/local-setup.md).
+
 CI (`.github/workflows/blueprint.yml`) builds the blueprint, handbook and
 paper, tests the app, and deploys all five documents above to GitHub Pages on every push to
 `main`. The **lean** cloud environment runs `scripts/fetch_mathlib.sh --build`
