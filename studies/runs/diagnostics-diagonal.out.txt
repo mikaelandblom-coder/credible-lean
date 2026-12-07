@@ -1,0 +1,16 @@
+S142: calendar (diagonal) and drift diagnostics from the cut triangle, against where the delta SE fails.
+
+--- (a) simulated Development world, total, 10 x 10 triangle, 400 draws (no diagonal effect, no drift by construction)
+Q quantiles 10/50/90/95%: 0.34 / 0.73 / 1.28 / 1.46   |Tr| quantiles 50/90/95%: 0.80 / 1.99 / 2.26
+
+--- (b) CAS workers' comp, incurred, Benktander ultimate vs lag-10 value: 61 companies
+Q: median 1.29 (sim median 0.73, sim 95% 1.46); share above the sim 95%: 46%
+|Tr|: median 1.18 (sim median 0.80, sim 95% 2.26); share above the sim 95%: 20%
+by tercile of Q   : low  n=20 cov1 83% rms z 0.99 | mid  n=20 cov1 91% rms z 0.57 | high n=21 cov1 86% rms z 0.91   Spearman(Q, company rms z) = -0.10
+by tercile of |Tr|: low  n=20 cov1 85% rms z 0.96 | mid  n=20 cov1 88% rms z 0.87 | high n=21 cov1 87% rms z 0.68   Spearman(|Tr|, company rms z) = -0.04
+
+--- (b) CAS workers' comp, paid, Benktander ultimate vs lag-10 value: 57 companies
+Q: median 1.32 (sim median 0.73, sim 95% 1.46); share above the sim 95%: 44%
+|Tr|: median 1.10 (sim median 0.80, sim 95% 2.26); share above the sim 95%: 25%
+by tercile of Q   : low  n=19 cov1 57% rms z 1.64 | mid  n=19 cov1 54% rms z 2.30 | high n=19 cov1 51% rms z 1.53   Spearman(Q, company rms z) = -0.05
+by tercile of |Tr|: low  n=19 cov1 57% rms z 1.74 | mid  n=19 cov1 53% rms z 1.94 | high n=19 cov1 53% rms z 1.88   Spearman(|Tr|, company rms z) = -0.12
