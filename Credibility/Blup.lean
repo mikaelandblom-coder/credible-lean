@@ -365,6 +365,69 @@ theorem predMse_aggregate_eq_blup_add {m : Type*} [Fintype m] {K : Matrix n n �
   rw [predMse_mulVec]
   exact predMse_eq_blup_add hK hX ℓ v x₀ (by rw [← transpose_mul_mulVec]; exact hc)
 
+/-- **Lossless aggregation**: if `KA = BM`, `ℓ = Bl` and `X = BN` (covariances, target and
+design lie in the range of `B`) and `AᵀB` is invertible, the best predictor from the aggregated
+data `Aᵀx` lifts to the best predictor from `x`: `d* = A c*`. E.g. development-triangle cells
+with variance proportional to the pattern reduce to the years' chain-ladder ultimates
+(`notes/ultimates-pricing.md` §3). -/
+theorem blup_eq_mulVec_blup_aggregate {m : Type*} [Fintype m] [DecidableEq m]
+    {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec)
+    (ℓ : n → ℝ) (x₀ : q → ℝ) {A B : Matrix n m ℝ} {M : Matrix m m ℝ} {l : m → ℝ}
+    {N : Matrix m q ℝ} (hKA : K * A = B * M) (hℓ : ℓ = B *ᵥ l) (hXB : X = B * N)
+    (hAB : IsUnit (Aᵀ * B)) :
+    blup K X ℓ x₀ = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀ := by
+  have hABinj : Function.Injective (Aᵀ * B).mulVec :=
+    (Matrix.mulVec_injective_iff_isUnit).2 hAB
+  -- `A` has full column rank, so `AᵀKA ≻ 0`
+  have hA : Function.Injective A.mulVec := by
+    intro u w h
+    have hT : IsUnit (Aᵀ * B)ᵀ := by
+      rw [Matrix.isUnit_iff_isUnit_det, det_transpose]
+      exact (Matrix.isUnit_iff_isUnit_det _).1 hAB
+    apply Matrix.mulVec_injective_iff_isUnit.2 hT
+    simp only [transpose_mul, transpose_transpose, ← mulVec_mulVec, h]
+  have hK' : (Aᵀ * K * A).PosDef := by
+    simpa [conjTranspose_eq_transpose_of_trivial] using hK.conjTranspose_mul_mul_same hA
+  -- `AᵀX = (AᵀB)N` has full column rank
+  have hN : Function.Injective N.mulVec := by
+    intro u w h
+    apply hX
+    simp only [hXB, ← mulVec_mulVec, h]
+  have hX' : Function.Injective (Aᵀ * X).mulVec := by
+    intro u w h
+    apply hN; apply hABinj
+    simpa only [hXB, ← Matrix.mul_assoc, ← mulVec_mulVec] using h
+  set c := blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
+  set γ := ((Aᵀ * X)ᵀ * (Aᵀ * K * A)⁻¹ * (Aᵀ * X))⁻¹ *ᵥ
+    (x₀ - (Aᵀ * X)ᵀ *ᵥ ((Aᵀ * K * A)⁻¹ *ᵥ (Aᵀ *ᵥ ℓ)))
+  have hfoc : (Aᵀ * K * A) *ᵥ c - Aᵀ *ᵥ ℓ = (Aᵀ * X) *ᵥ γ :=
+    mulVec_blup hK' (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
+  clear_value γ
+  -- the aggregated first-order condition is `AᵀB(Mc - l - Nγ) = 0`
+  have hMc : M *ᵥ c - l = N *ᵥ γ := by
+    have e1 : (Aᵀ * K * A) *ᵥ c = (Aᵀ * B) *ᵥ (M *ᵥ c) := by
+      rw [Matrix.mul_assoc, hKA, mulVec_mulVec, Matrix.mul_assoc]
+    have e2 : Aᵀ *ᵥ ℓ = (Aᵀ * B) *ᵥ l := by rw [hℓ, mulVec_mulVec]
+    have e3 : (Aᵀ * X) *ᵥ γ = (Aᵀ * B) *ᵥ (N *ᵥ γ) := by
+      rw [hXB, mulVec_mulVec, Matrix.mul_assoc]
+    rw [e1, e2, e3, ← mulVec_sub] at hfoc
+    exact hABinj hfoc
+  refine (eq_blup_of_normal hK hX ℓ x₀ (c := γ) ?_ ?_).symm
+  · rw [mulVec_mulVec, hKA, ← mulVec_mulVec, hℓ, ← mulVec_sub, hMc, hXB, mulVec_mulVec]
+  · rw [← transpose_mul_mulVec]; exact transpose_mulVec_blup hK' hX' _ x₀
+
+/-- …so under the same conditions the aggregated best predictor loses nothing: the excess
+`(Ac* - d*)ᵀK(Ac* - d*)` of `predMse_aggregate_eq_blup_add` is `0`. -/
+theorem predMse_blup_aggregate_eq {m : Type*} [Fintype m] [DecidableEq m]
+    {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec)
+    (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) {A B : Matrix n m ℝ} {M : Matrix m m ℝ} {l : m → ℝ}
+    {N : Matrix m q ℝ} (hKA : K * A = B * M) (hℓ : ℓ = B *ᵥ l) (hXB : X = B * N)
+    (hAB : IsUnit (Aᵀ * B)) :
+    predMse (Aᵀ * K * A) (Aᵀ *ᵥ ℓ) v (blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀)
+      = predMse K ℓ v (blup K X ℓ x₀) := by
+  have h := blup_eq_mulVec_blup_aggregate hK hX ℓ x₀ hKA hℓ hXB hAB
+  rw [predMse_mulVec, ← h]
+
 /-- **Nested designs** (a Kruskal-type condition): if the coarse design is `X₁ = X₂M` with
 `x₀₁ = Mᵀx₀₂`, the fine predictor equals the coarse one iff the coarse `d*` meets the fine
 constraints `X₂ᵀd = x₀₂`. -/

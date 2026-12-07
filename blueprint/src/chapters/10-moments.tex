@@ -1036,6 +1036,23 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Theorem~\ref{thm:Blup_optimal} with $d = Ac$ (Lemma~\ref{lem:Blup_aggregate}).
 \end{proof}
 
+\begin{theorem}[Lossless aggregation]\label{thm:Blup_aggregate_lift}
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate,
+        Credibility.Core.predMse_blup_aggregate_eq}
+  \leanok
+  \uses{def:Blup}
+  If $KA = BM$, $\ell = Bl$, $X = BN$ and $A^TB$ is invertible, the best predictor from the
+  aggregated data lifts: $d^* = A\,c^*$ with $c^*$ the best predictor for $(A^TKA, A^TX, A^T\ell)$.
+  So the excess of Theorem~\ref{thm:Blup_aggregate} is $0$: aggregation loses nothing.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal, lem:Blup_aggregate}
+  $A$ and $N$ have full column rank, so the aggregated problem is well posed. Its first-order
+  condition reads $A^TB(Mc^* - l - Ng) = 0$, so $Mc^* - l = Ng$ and $K(Ac^*) - \ell = Xg$;
+  $X^T(Ac^*) = x_0$ by Lemma~\ref{lem:Blup_aggregate}. Corollary~\ref{cor:Blup_eq_of_normal} gives $Ac^* = d^*$.
+\end{proof}
+
 \begin{remark}[Finding 89: estimated ultimates as pricing data]\label{rem:ultimates_pricing}
   A pricing step on accident years' ultimates $x = GD$ is a predictor from aggregated data, so
   Theorem~\ref{thm:Blup_aggregate} prices it, with moments $GK_DG^T$ (not ``true loss ratio plus an
