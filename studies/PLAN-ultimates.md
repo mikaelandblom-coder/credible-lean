@@ -206,8 +206,15 @@ Each step answers: who uses it · how common · does it generalize · model.
     `range B` with `AᵀB` invertible, then `blup = A·(aggregated blup)`); T6 = `Cov(e_CL, U) = 0`,
     `Cov(e_CL, T) = ((1 − p)/p)σ² − σ_V²`, `Cov(e_BF, U) = −(1 − p)τ²` in the moment layer
     (`BenktanderMoments.lean`, `ring`-level, Sonnet). Note §3–4.
-  - [ ] **Study (Sonnet):** §6's table by simulation with an estimated pattern, fitted `κ`, the Development world's level
-    shock, and a CAS hold-out (pricing the next year from the cut triangles).
+  - [x] **Study (Sonnet):** §6's table by simulation with an estimated pattern, fitted `κ`, the Development world's level
+    shock, and a CAS hold-out (pricing the next year from the cut triangles). *Done 2026-12-07 (S137, `runs/ultimates-pricing.js`):* known
+    parameters reproduce §6; fitted, CL `w·p` is best in 11 of 30 cases and 3-year histories lose 40–110% to estimating κ (τ̂² = 0 in 25–77%);
+    CAS paid: BF 17–21% worse, "as exact" 1–2% *better* than `w·p`; closed form with AR(1) year effects shows why (recency tilt).
+  - [ ] **T7 (study + target, Sonnet then Opus if a statement is wanted):** price with the Core BLUP whose `K` is `K_level(φ̂) + diag(σ̂²/(w p̂))`
+    with a *fitted* year-persistence `φ̂` (AR(1) on the portfolio's year effects, no hand-set number); on the S137 CAS hold-out and the S137
+    sim worlds (add a persistent-year world to the simulation), does it beat both exchangeable CL `w·p` and "as exact"? Statement to aim for:
+    the fitted price's excess over the oracle is `(c − c*)ᵀΣ(c − c*)` (`Core.predMse_sub_blup_le_of_misspec`), small when `φ̂` is close.
+    Open question: the CAS reversal may be a calendar/trend factor rather than year persistence (S137 does not separate them).
   - [ ] **App (Sonnet):** the switch "cohorts' ultimates are estimated" in Regions / Monthly: CL loss ratios with volume
     `w·p̂` plus the pattern-error covariance (note §5: the delta covariance against the level, not the ultimate; a small
     change to `ultimateSE`), next to "as exact".

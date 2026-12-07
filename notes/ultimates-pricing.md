@@ -167,6 +167,13 @@ Patterns (oldest year first): 10 years incurred
 | 3 years paid | 0.90 | 3 | 0.23 | 1.99 | 1.08 | 1.04 |
 | 3 years paid | 0.90 | 10 | 0.08 | 1.63 | 1.02 | 1.02 |
 
+**Simulation (S137, `studies/runs/ultimates-pricing.js`).** With true parameters the Monte Carlo reproduces the "as exact" and "BF, external prior" columns to
+0.01 (R = 20 portfolios, 2000 draws); my reading of the Cape Cod column gives 1.00–1.03 against the 1.00–1.04 above (3 years paid, κ = 1: 1.02 against 1.04; the
+script of this table was not kept, so the difference is not resolved). Estimating the pattern (pooled, anchored at the known tail) is harmless; estimating κ is not:
+at ten years CL `w·p` is 1.03–1.30 of the oracle MSE, at three years 1.4–2.1 (τ̂² = 0 in 25–77% of draws), and the order of the table survives only at ten years
+and κ ≤ 3. On CAS paid data (cuts of 6–9 accident years, price the next year) BF is 17–21% worse than `w·p`, but "as exact" is 1–2% *better*. §7's open
+point (a factor common to accident years) is the likely reason: with AR(1) year effects (φ = 0.9) "as exact" beats `w·p` in 7 of 9 closed-form cases.
+
 Read: ignoring development error costs most on paid data and short experience periods, at every
 `κ`. The BF double shrink costs most when credibility is high (small `κ`). The naive Cape Cod BF
 is within 4%: its overcounting of the old years and its inflated SE nearly cancel. That is an
@@ -184,6 +191,6 @@ observation in these cases, not a general statement.
 - **App** (PLAN-ultimates U5, app step): in the Regions / Monthly worlds, a switch "cohorts'
   ultimates are estimated" that feeds CL loss ratios with volume `w·p̂` plus the pattern-error
   covariance of §5. Show the naive "as exact" next to it.
-- **Study:** the table of §6 by simulation, with estimated pattern, `κ̂` and the Development
-  world's level shock, plus a hold-out check on CAS. Hypothesis: the order of §6 holds; the size
-  is not settled.
+- **Study (done, S137):** the table of §6 by simulation with estimated pattern, `κ̂`, the Development world's level shock and a CAS hold-out. The order of §6 holds
+  with known parameters only; fitted, at short histories, or with persistent year effects it does not (see the end of §6). **Next, T7:** a fitted year-persistence
+  `φ̂` in the pricing `K` (`studies/PLAN-ultimates.md` U5).

@@ -2012,3 +2012,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    reduction without proportional variance (the cell shape then carries information). **For practice:** feed the pricing
    step chain-ladder loss ratios with volume `w × (share developed)` and the pattern error's covariance; never treat young
    years' ultimates as exact; do not credibility-weight BF ultimates as if independent.
+   **Qualified by S137 (2026-12-07, `studies/runs/ultimates-pricing.js`):** the numbers above are known-parameter, exchangeable-year statements (the simulation reproduces §6
+   to 0.01). Fitted (pooled pattern, κ̂), the order is lost: CL with volume `w·p` is 1.03–1.30 of the oracle MSE at ten years and 1.4–2.1 at three years (τ̂² = 0 in
+   25–77%), best of four treatments in 11 of 30 cases; on CAS workers' comp paid, BF costs 17–21%, but "as exact" is 1–2% *better* than `w·p` (−0.43 ± 0.18 ×10⁻³ on 32.4).
+   Mechanism (closed form, AR(1) year effects φ = 0.9): the volume rule is exact for the noise, but an exchangeable price misses the recency tilt of the level covariance, and
+   "as exact" tilts the right way by accident (7 of 9 cases). Target T7 (`studies/PLAN-ultimates.md`): a fitted year-persistence φ̂ inside the Core BLUP.

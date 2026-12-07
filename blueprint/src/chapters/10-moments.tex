@@ -1061,7 +1061,11 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   plus noise $s^2/(wp)$: an observation with volume $wp$. Bornhuetter--Ferguson with the Cape Cod prior
   is an invertible recode of the chain-ladder vector (Lemma~\ref{lem:Blup_congr}); with an external
   prior, fed as an independent observation, it shrinks twice (weight about $Zp$). Lean targets T5, T6
-  (\texttt{notes/ultimates-pricing.md}).
+  (\texttt{notes/ultimates-pricing.md}). The ranking of the naive treatments is a statement about
+  known parameters and exchangeable accident years: study S137 finds that with fitted parameters and
+  three-year histories it is lost to estimation error, and that with persistent year effects (and on
+  CAS paid data) treating young years as exact is no worse than volume $wp$, because the recency
+  tilt of the level covariance, not the noise volume, is then what the price misses.
 \end{remark}
 
 \begin{theorem}[Nested designs]\label{thm:Blup_nested}

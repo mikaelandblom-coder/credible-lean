@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S136, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S137, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -173,6 +173,7 @@ continue the numbering here; the full text and its trust label are below.
 | S133 | `runs/pooled-zhat-far.js` | Exploration, the S132 plug-in Ẑ in worlds with Z* far from p (N = 7, 10; noise-, level- and persistent-factor-dominated): Finding 80's "Ẑ never beats Z = p" fails when Z* ≥ 1 (MINQUE(I) Ẑ 15-629% excess against Z = p 53-1318%), holds when Z* ≪ p (Ẑ 10-41% against BF and Z = p 0.1-4.8%); clipped to [0, 1] Ẑ can never beat CL when Z* > 1, unclipped above, MINQUE(I) Ẑ beats every fixed weight in the level-dominated world at N = 10 (58-75% against CL 214-624%) and at N = 7 for year N−1 (146% against 306%) |
 | S135 | `runs/gamma-stability.js` | Exploration → general target: is γ̂ of the joint (μⱼ, σⱼ²) blend stable enough for an app option? Regions world with σⱼ² ∝ μⱼ (γ > 0), J = 10–50, T = 3, 5, 50–1000 vehicle-years: sd(γ̂)/mean(γ̂) 1.3–2.7 at J ≤ 20 (every cell > 1), 0.9–2.0 at J 30–50, P(γ̂ ≤ 0) 35–69% at J ≤ 20 (27–47% at J ≥ 30), median γ̂/γ 0–0.7; engine world and Development world (γ = 0): P(γ̂ ≤ 0) 48–86%; verdict unstable, no app option |
 | S136 | `runs/ultimate-se.js` | Practice (PLAN-ultimates U4), a standard error for every ultimate from the triangle alone, calibrated: Mack (1993) for CL, and one delta method (additive model with a random level, Mack 2008 + BS level variance) for CL, BF, Benktander; Development world, realized ultimate, 1000 draws: within one cover the delta SE covers 64–69% / 93–95% (±1/±2 SE) at every age and per accident year, model vs realized error correlation of neighbouring months within ~0.05; raw Mack fails in the tail (56%/82%), smoothing does not fix it; on a slice adding covers with independent shocks CL-type SEs undercover (41–49% ±1), BF 60–67%, fitting each cover and adding restores 66–69%/94–95% (Finding 88); CAS wkcomp vs lag-10: incurred young lags 73–74%/92–94%, paid 54–56%/82–85% (rms z 1.7–1.9), realized error correlation of neighbouring years 0.47–0.61 against the model's 0.18–0.32 |
+| S137 | `runs/ultimates-pricing.js` | Practice (PLAN-ultimates U5 study), Finding 89's closed-form table by simulation: CL loss ratios with volume w·p vs CL ultimates as exact vs naive BF (external prior, Cape Cod) as pricing data; R = 20 portfolios, 10- and 3-year paid/incurred patterns, κ = 1, 3, 10, with the pattern pooled-fitted, κ̂ fitted, the Development world's year shock (ν = 0.15), and a CAS wkcomp hold-out pricing accident year c+1 from the cut triangles: known parameters reproduce §6 (MC within 0.01 of the closed form; as exact 1.05–1.99, BF ext 1.01–1.54 of the best MSE); **fitted, the ordering is no longer clean** (CL w·p 1.03–2.14 of the oracle, best of four treatments in 11 of 30 cases; 3-year histories lose 40–110% to estimation, τ̂² = 0 in 25–77%); CAS paid: BF 17–21% worse than CL w·p, **as exact 1–2% better** (−0.43 ± 0.18), mature years only +47%, incurred all within 0.4%; closed form with persistent year effects (AR(1)) reproduces the reversal |
 | S134 | `runs/pooled-zhat-shrink.js` | Exploration, shrinking the pooled plug-in towards Benktander, Z_k = p + k(Ẑ − p) (MINQUE W = I; S132 base and φ = 0.9 worlds + S133's four, N = 5..10, newest year and N−1): along the line the excess MSE is a parabola in k with minimum at k_opt = (Z*−p)·E(Ẑ−p)/E(Ẑ−p)²; **the best k is 0 or 1, almost never in between**: 0 where Z* ≈ p or Z* < p (every N), 1 where Z* ≥ 1 (level-dominated, N ≥ 5; persistent factor), 0.5-1 only for Z* 0.7-1.1 (φ = 0.9); k = 0.5 pays 2-5% (base) against Z = p 0.0-1.8% and keeps only 25-40% of the gain at Z* ≥ 1; James-Stein k̂ = d²/(d²+V̂) (V̂ stable, never < 0) lands between (base 4-17%, level-dominated 203-635% against k = 1 186-630%, Z = p 647-1318%); pretest |d| > √V̂ and one REML-style step move little |
 
 ## Observations
@@ -2493,3 +2494,46 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   is the lag-10 value; the per-company Pearson correlations pool companies of very different sizes.
   *General:* the closed form of the process + prior error (`notes/ultimate-se.md` §2, Lean target T4) holds in every world with those moments; the coverages are
   a ranking in the worlds and data visited.
+
+- S137. *[numerical]* **Estimated ultimates as pricing data: Finding 89's table by simulation, fitted, and a CAS hold-out** (owner 2026-12-07; PLAN-ultimates U5 study;
+  `notes/ultimates-pricing.md` §6, Finding 89). `runs/ultimates-pricing.js`, output `ultimates-pricing.out.txt` (2000 draws per case, 8 s).
+  **World:** R = 20 portfolios (R = 6 as a check), the §6 patterns (10 years incurred/paid, 3 years incurred/paid; the oldest year's maturity is the known tail
+  anchor), increments U·y + √(σ²y)·z, U = Θ + δ, Θ ~ (1, 0.1²), κ = σ²/τ² = 1, 3, 10, w = 1; δ ~ (0, ν²) with ν = 0 (§6) or 0.15 (the Development world's levelSd, additive
+  instead of lognormal). Target Θ of each portfolio, MSE of the price over portfolios and draws, ratio to the oracle (CL loss ratios, volume w·p, true parameters).
+  Treatments (all credibility-weighted with the assumed covariance diag(v) + τ²11′): `cl` (volume w·p, v = ν² + σ²/(wp)), `exact` (the same ultimates, v = ν² + σ²/w),
+  `exactR` (as exact, ν², σ², τ² refitted from the ultimates), `bfExt` (BF with an external prior, v = ν² + σ²/w + MSE_BF), `bfCC` (BF with the portfolio's own Cape Cod prior,
+  MSE_BF plus (1 − p)²σ²/Σwp), `mature` (years with p ≥ 0.99 only), `coll` (collective mean). Modes: *closed* (formulas), *known* (Monte Carlo, true parameters), *fit*
+  (pattern: pooled chain-ladder factors of all R triangles; ν², σ² by moments from the within-portfolio spread, τ² and m by DerSimonian–Laird on the portfolio means; the
+  external prior is the fitted collective mean), *own* (pattern from the portfolio's own triangle).
+  **(1) Known parameters reproduce §6.** The closed form gives the note's "as exact" and "BF external prior" columns to two decimals in all 12 rows; the Monte Carlo is within 0.01
+  of it. Cape Cod: my reading of §6 (parameter error (1 − p)²σ²/Σwp added to MSE_BF) gives 1.00–1.03, the note's column 1.00–1.04 (3 years paid κ = 1: 1.02 against 1.04; no
+  variant of the formula matched all rows; the note's script was not kept). As exact 1.05–1.99, BF external prior 1.01–1.54 (ν = 0); with the year shock ν = 0.15 they shrink
+  to 1.01–1.45 and 1.01–1.29 (the year effect is common noise to every treatment), the order stays.
+  **(2) Estimation costs more than the treatment choice, and removes the clean order.** Fitted (pooled pattern, κ̂), the CL w·p price is 1.03–1.30 of the oracle for 10-year
+  histories (κ̂ median 0.9× the true one, pattern error < 1% at every age: the pooled pattern is not the problem) and **1.4–2.1 for 3-year histories** (1.4–2.3 with the year shock): with three
+  years per portfolio and R = 20, τ̂² = 0 in 25–47% of draws for incurred and 70–77% for paid (ν = 0; 33–44% and 65–70% with the year shock). Among the four treatments CL w·p is best in 11 of
+  30 fitted cases, BF with an external prior in 11, Cape Cod BF in 6, as exact in 2: the order of the known case survives only for long histories (10 years) at κ ≤ 3, and BF's fitted
+  advantage at short histories and high κ is the collective prior doing the shrinking that τ̂² fails to do (at 3 years with κ = 10 the collective mean alone beats the fitted CL w·p,
+  1.5 and 1.9 against 1.6 and 2.1 (ν = 0), and BF with an external prior beats both). Refitting κ from the ultimates (`exactR`) lands within 0.15 of `exact` at 10 years, up to 0.35 at 3 years, in
+  either direction. Pattern from the portfolio's own triangle (10 years, κ = 3, ν = 0): CL w·p 1.20 (incurred), 1.45 (paid), as exact 1.38, 2.93 against 1.08, 1.13 and 1.18, 1.82 with the pooled
+  pattern: the pattern should be pooled. R = 6 portfolios: fitted CL w·p 1.13–2.4 (10 years 1.13–1.37): κ̂ is the weak part, not the treatment.
+  Mature years only (throwing the young years away) is 1.6–3.6 of the oracle at 10 years, never better than CL w·p there, and is the collective mean at 3 years (no year is mature).
+  **(3) CAS Schedule P workers' comp** (57 paid / 61 incurred companies with positive cells; cuts c = 6–9 accident years, ultimate := the lag-6 value, price accident year c+1,
+  premium-weighted MSE of the loss ratio; lag 8 with c = 8, 9 the same picture). *Incurred* (p̂ of the newest year 0.92–0.97): CL w·p, as exact, BF all within 0.4%;
+  mature only +3.7 ± 3.4 (×10⁻³, MSE 48.9); the collective mean alone is not distinguishable (−3.6 ± 8.1). *Paid* (p̂ of the newest year 0.25): MSE (×10⁻³) CL w·p 32.4, **as exact 31.9
+  (−0.43 ± 0.18), as exact refitted 31.7 (−0.65 ± 0.22)**, BF Cape Cod 38.0 (+5.7 ± 1.7), BF with the collective prior 39.1 (+6.8 ± 2.1), mature only 47.5 (+15.2 ± 4.7),
+  collective only 44.0 (+11.7 ± 5.5). So on real paid data BF double-shrinking costs 17–21%, as in §6's direction, but treating the ultimates as exact is not the costly mistake:
+  it is 1–2% *better* than the exact-volume rule, by 2.4–3 paired s.e.
+  **(4) The reversal has a closed-form mechanism: persistent year effects.** Closed form (`closedAR`, ν = 1.5τ): year effects AR(1) with correlation φ between neighbouring
+  accident years, target the next year's level Θ + δ_next, the same exchangeable pricing step, ratio to the BLUP that knows φ. At φ = 0 the §6 order (CL w·p 1.00, as exact 1.00–1.13); at φ = 0.9 as exact beats CL w·p in 7 of 9 cases (two ties; paid 10, κ = 1: 1.07 against 1.19; incurred 10, κ = 1: 1.27 against 1.35),
+  both exchangeable prices lose 4–35% to the oracle, and BF is 1.04–1.86. At 10 years the oracle puts 0.19–0.69 of its weight on the newest 3 accident years (0.11–0.25 without persistence). The volume w·p is a statement about *noise* and stays exact for every
+  covariance of the levels (Finding 89 (ii)); what an exchangeable pricing step misses is the **recency tilt** of K_level, and treating young years as exact tilts towards recent
+  years by accident. Whether the CAS paid reversal is this effect (and not a calendar-year or trend factor, or the lag-6 target) is a hypothesis, not tested here.
+  **Verdict.** Finding 89's exact statements stand (known pattern and parameters; the Monte Carlo is the same Core formula). Its numerical reading ("as exact costs 61–99% on
+  paid, never treat young years as exact") holds in the exchangeable world with known parameters; it is **not** a ranking that survives fitted parameters, short histories, or
+  persistent year effects. **Caveats.** One simulated family (normal noise, additive year shocks, equal volumes, variance ∝ pattern: the model's own form, so the fit tests estimation, not the
+  model); CAS companies differ by 100× in premium and the "ultimate" is lag 6 or 8, not final; 4 cuts overlap in data (paired s.e. over companies, not over years); the external prior of
+  BF is the collective's fitted mean in the fits and the CAS run, the true mean in the known runs.
+  *General:* the known-parameter statements are proved (Core + T5/T6, Finding 89); the fitted and CAS orderings are rankings in the worlds visited. **Target T7 (open,
+  `studies/PLAN-ultimates.md` U5):** price with the Core BLUP whose K is K_level(φ̂) + diag(σ̂²/(w p̂)) with a *fitted* year-persistence φ̂ (no hand-set number); state its excess over
+  the oracle as (c − c*)ᵀΣ(c − c*) for the fitted weights (`Core.predMse_sub_blup_le_of_misspec`) and test on CAS paid whether it beats both CL w·p (exchangeable) and as exact.

@@ -1,0 +1,427 @@
+S137: estimated ultimates as pricing data. Ratios = MSE of the price of Theta / MSE of the oracle (CL loss ratios, volume w·p, true parameters); closed = formulas of notes/ultimates-pricing.md §6.
+Treatments: cl = CL, volume w·p; exact = CL as exact; exactR = CL as exact, refit; bfExt = BF, external prior; bfCC = BF, Cape Cod; mature = mature years only; coll = collective only. Modes: known = true parameters and pattern; fit = pooled pattern + fitted nu2, s2, tau2, m; own = pattern from the portfolio's own triangle.
+
+######## (1) the closed form of §6 (nu = 0), my evaluation, for the comparison with the note ########
+incurred 10   kappa  1  Z 0.89  as exact 1.13  BF ext 1.19  BF Cape Cod 1.02
+incurred 10   kappa  3  Z 0.73  as exact 1.12  BF ext 1.07  BF Cape Cod 1.01
+incurred 10   kappa 10  Z 0.45  as exact 1.09  BF ext 1.02  BF Cape Cod 1.01
+paid 10       kappa  1  Z 0.86  as exact 1.81  BF ext 1.54  BF Cape Cod 1.03
+paid 10       kappa  3  Z 0.67  as exact 1.77  BF ext 1.17  BF Cape Cod 1.02
+paid 10       kappa 10  Z 0.37  as exact 1.61  BF ext 1.04  BF Cape Cod 1.02
+incurred 3    kappa  1  Z 0.67  as exact 1.09  BF ext 1.18  BF Cape Cod 1.01
+incurred 3    kappa  3  Z 0.40  as exact 1.09  BF ext 1.05  BF Cape Cod 1.01
+incurred 3    kappa 10  Z 0.17  as exact 1.05  BF ext 1.01  BF Cape Cod 1.00
+paid 3        kappa  1  Z 0.47  as exact 1.94  BF ext 1.32  BF Cape Cod 1.02
+paid 3        kappa  3  Z 0.23  as exact 1.99  BF ext 1.08  BF Cape Cod 1.03
+paid 3        kappa 10  Z 0.08  as exact 1.63  BF ext 1.02  BF Cape Cod 1.02
+
+######## (2) Monte Carlo, R = 20 portfolios, nu = 0 (the world of §6) ########
+
+== incurred 10 | kappa 1 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.89 | oracle MSE (CL, known) 1.108e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.03 (0.00)   | 0.11  0.12
+CL as exact          |  1.13   1.13 (0.00)   1.16 (0.00)   | 0.13  0.13
+CL as exact, refit   |    -    1.13 (0.00)   1.16 (0.00)   | 0.13  0.13
+BF, external prior   |  1.19   1.19 (0.00)   1.21 (0.01)   | 0.13  0.13
+BF, Cape Cod         |  1.02   1.02 (0.00)   1.04 (0.00)   | 0.11  0.12
+mature years only    |    -    2.97 (0.03)   3.64 (0.04)   | 0.33  0.41
+collective only      |    -    8.98 (0.09)   8.59 (0.08)   | 1.00  0.96
+fit: median kappa-hat 0.87 (true 1), s2-hat/s2 0.90, nu2-hat median 4.0e-4 (true 0.0e+0), tau2-hat/tau2 median 0.95, tau2-hat = 0 in 0%; pooled p-hat error: youngest year median -0.0%, middle -0.0%
+
+== incurred 10 | kappa 3 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.73 | oracle MSE (CL, known) 2.752e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      own (se)       | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.08 (0.00)   1.20 (0.01)   | 0.28  0.30
+CL as exact          |  1.12   1.12 (0.00)   1.18 (0.01)   1.38 (0.01)   | 0.31  0.33
+CL as exact, refit   |    -    1.12 (0.00)   1.19 (0.01)   1.37 (0.01)   | 0.31  0.33
+BF, external prior   |  1.07   1.06 (0.00)   1.12 (0.00)   1.20 (0.01)   | 0.29  0.31
+BF, Cape Cod         |  1.01   1.01 (0.00)   1.08 (0.00)   1.18 (0.00)   | 0.28  0.30
+mature years only    |    -    2.18 (0.02)   2.43 (0.02)   2.38 (0.02)   | 0.60  0.67
+collective only      |    -    3.63 (0.03)   3.53 (0.03)   3.54 (0.03)   | 1.00  0.97
+fit: median kappa-hat 2.65 (true 3), s2-hat/s2 0.91, nu2-hat median 1.3e-4 (true 0.0e+0), tau2-hat/tau2 median 0.95, tau2-hat = 0 in 0%; pooled p-hat error: youngest year median 0.1%, middle -0.0%
+
+== incurred 10 | kappa 10 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.45 | oracle MSE (CL, known) 5.562e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.22 (0.01)   | 0.56  0.68
+CL as exact          |  1.09   1.10 (0.00)   1.31 (0.01)   | 0.61  0.73
+CL as exact, refit   |    -    1.10 (0.00)   1.31 (0.01)   | 0.61  0.73
+BF, external prior   |  1.02   1.02 (0.00)   1.20 (0.01)   | 0.57  0.67
+BF, Cape Cod         |  1.01   1.01 (0.00)   1.22 (0.01)   | 0.56  0.68
+mature years only    |    -    1.50 (0.01)   1.65 (0.01)   | 0.83  0.92
+collective only      |    -    1.79 (0.01)   1.85 (0.01)   | 1.00  1.03
+fit: median kappa-hat 8.42 (true 10), s2-hat/s2 0.91, nu2-hat median 6.8e-4 (true 0.0e+0), tau2-hat/tau2 median 0.90, tau2-hat = 0 in 7%; pooled p-hat error: youngest year median -0.0%, middle 0.0%
+
+== paid 10 | kappa 1 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.86 | oracle MSE (CL, known) 1.457e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.06 (0.00)   | 0.15  0.16
+CL as exact          |  1.81   1.80 (0.01)   1.83 (0.01)   | 0.26  0.27
+CL as exact, refit   |    -    1.80 (0.01)   1.74 (0.01)   | 0.26  0.26
+BF, external prior   |  1.54   1.52 (0.01)   1.55 (0.01)   | 0.22  0.23
+BF, Cape Cod         |  1.03   1.03 (0.00)   1.07 (0.00)   | 0.15  0.16
+mature years only    |    -    3.42 (0.03)   3.34 (0.03)   | 0.50  0.49
+collective only      |    -    6.82 (0.06)   6.56 (0.06)   | 1.00  0.96
+fit: median kappa-hat 0.95 (true 1), s2-hat/s2 0.93, nu2-hat median 4.6e-4 (true 0.0e+0), tau2-hat/tau2 median 0.95, tau2-hat = 0 in 0%; pooled p-hat error: youngest year median -0.2%, middle -0.0%
+
+== paid 10 | kappa 3 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.67 | oracle MSE (CL, known) 3.337e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      own (se)       | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.13 (0.00)   1.45 (0.01)   | 0.33  0.38
+CL as exact          |  1.77   1.78 (0.01)   1.82 (0.01)   2.93 (0.03)   | 0.59  0.61
+CL as exact, refit   |    -    1.78 (0.01)   1.70 (0.01)   2.35 (0.02)   | 0.59  0.57
+BF, external prior   |  1.17   1.18 (0.00)   1.27 (0.01)   1.37 (0.01)   | 0.39  0.42
+BF, Cape Cod         |  1.02   1.02 (0.00)   1.13 (0.00)   1.41 (0.01)   | 0.34  0.38
+mature years only    |    -    2.24 (0.02)   2.24 (0.02)   2.19 (0.02)   | 0.75  0.75
+collective only      |    -    2.99 (0.02)   2.96 (0.02)   2.96 (0.02)   | 1.00  0.99
+fit: median kappa-hat 2.88 (true 3), s2-hat/s2 0.94, nu2-hat median 7.8e-4 (true 0.0e+0), tau2-hat/tau2 median 0.95, tau2-hat = 0 in 1%; pooled p-hat error: youngest year median 0.1%, middle -0.0%
+
+== paid 10 | kappa 10 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.37 | oracle MSE (CL, known) 6.323e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.30 (0.01)   | 0.63  0.82
+CL as exact          |  1.61   1.61 (0.01)   1.88 (0.02)   | 1.02  1.19
+CL as exact, refit   |    -    1.61 (0.01)   1.74 (0.02)   | 1.02  1.09
+BF, external prior   |  1.04   1.04 (0.00)   1.28 (0.01)   | 0.66  0.80
+BF, Cape Cod         |  1.02   1.02 (0.00)   1.32 (0.01)   | 0.64  0.83
+mature years only    |    -    1.45 (0.01)   1.61 (0.01)   | 0.91  1.01
+collective only      |    -    1.59 (0.01)   1.72 (0.01)   | 1.00  1.09
+fit: median kappa-hat 9.20 (true 10), s2-hat/s2 0.94, nu2-hat median 3.7e-4 (true 0.0e+0), tau2-hat/tau2 median 0.86, tau2-hat = 0 in 12%; pooled p-hat error: youngest year median -0.1%, middle -0.1%
+
+== incurred 3 | kappa 1 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.67 | oracle MSE (CL, known) 3.327e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.69 (0.01)   | 0.33  0.57
+CL as exact          |  1.09   1.09 (0.00)   1.66 (0.01)   | 0.36  0.55
+CL as exact, refit   |    -    1.09 (0.00)   1.45 (0.01)   | 0.36  0.48
+BF, external prior   |  1.18   1.18 (0.00)   1.94 (0.01)   | 0.39  0.65
+BF, Cape Cod         |  1.01   1.01 (0.00)   1.71 (0.01)   | 0.34  0.57
+mature years only    |    -    3.00 (0.02)   2.95 (0.02)   | 1.00  0.98
+collective only      |    -    3.00 (0.02)   2.95 (0.02)   | 1.00  0.98
+fit: median kappa-hat 0.76 (true 1), s2-hat/s2 0.44, nu2-hat median 1.4e-2 (true 0.0e+0), tau2-hat/tau2 median 0.32, tau2-hat = 0 in 25%; pooled p-hat error: youngest year median 0.1%, middle 0.0%
+
+== incurred 3 | kappa 3 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.40 | oracle MSE (CL, known) 6.004e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.39 (0.01)   | 0.60  0.84
+CL as exact          |  1.09   1.09 (0.00)   1.40 (0.01)   | 0.66  0.85
+CL as exact, refit   |    -    1.09 (0.00)   1.37 (0.01)   | 0.66  0.83
+BF, external prior   |  1.05   1.05 (0.00)   1.41 (0.01)   | 0.63  0.85
+BF, Cape Cod         |  1.01   1.01 (0.00)   1.38 (0.01)   | 0.61  0.83
+mature years only    |    -    1.66 (0.01)   1.75 (0.01)   | 1.00  1.05
+collective only      |    -    1.66 (0.01)   1.75 (0.01)   | 1.00  1.05
+fit: median kappa-hat 1.88 (true 3), s2-hat/s2 0.55, nu2-hat median 2.6e-2 (true 0.0e+0), tau2-hat/tau2 median 0.30, tau2-hat = 0 in 36%; pooled p-hat error: youngest year median -0.1%, middle -0.1%
+
+== incurred 3 | kappa 10 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.17 | oracle MSE (CL, known) 8.290e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.58 (0.02)   | 0.84  1.32
+CL as exact          |  1.05   1.05 (0.00)   1.68 (0.02)   | 0.88  1.40
+CL as exact, refit   |    -    1.05 (0.00)   1.64 (0.02)   | 0.88  1.38
+BF, external prior   |  1.01   1.01 (0.00)   1.45 (0.01)   | 0.85  1.22
+BF, Cape Cod         |  1.00   1.00 (0.00)   1.56 (0.02)   | 0.84  1.31
+mature years only    |    -    1.19 (0.00)   1.52 (0.01)   | 1.00  1.27
+collective only      |    -    1.19 (0.00)   1.52 (0.01)   | 1.00  1.27
+fit: median kappa-hat 2.85 (true 10), s2-hat/s2 0.68, nu2-hat median 4.7e-2 (true 0.0e+0), tau2-hat/tau2 median 0.15, tau2-hat = 0 in 47%; pooled p-hat error: youngest year median 0.0%, middle -0.0%
+
+== paid 3 | kappa 1 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.47 | oracle MSE (CL, known) 5.205e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.85 (0.01)   | 0.52  0.96
+CL as exact          |  1.94   1.95 (0.01)   1.84 (0.01)   | 1.02  0.96
+CL as exact, refit   |    -    1.95 (0.01)   1.62 (0.01)   | 1.02  0.84
+BF, external prior   |  1.32   1.33 (0.01)   1.95 (0.01)   | 0.69  1.02
+BF, Cape Cod         |  1.02   1.02 (0.00)   1.85 (0.01)   | 0.53  0.96
+mature years only    |    -    1.92 (0.01)   2.03 (0.01)   | 1.00  1.06
+collective only      |    -    1.92 (0.01)   2.03 (0.01)   | 1.00  1.06
+fit: median kappa-hat 0.87 (true 1), s2-hat/s2 0.54, nu2-hat median 3.6e-2 (true 0.0e+0), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 77%; pooled p-hat error: youngest year median -0.0%, middle -0.0%
+
+== paid 3 | kappa 3 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.23 | oracle MSE (CL, known) 7.671e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.55 (0.01)   | 0.77  1.19
+CL as exact          |  1.99   1.99 (0.01)   1.63 (0.02)   | 1.52  1.25
+CL as exact, refit   |    -    1.99 (0.01)   1.80 (0.02)   | 1.52  1.38
+BF, external prior   |  1.08   1.08 (0.00)   1.55 (0.01)   | 0.83  1.18
+BF, Cape Cod         |  1.03   1.03 (0.00)   1.53 (0.01)   | 0.79  1.17
+mature years only    |    -    1.31 (0.01)   1.60 (0.01)   | 1.00  1.22
+collective only      |    -    1.31 (0.01)   1.60 (0.01)   | 1.00  1.22
+fit: median kappa-hat 1.50 (true 3), s2-hat/s2 0.65, nu2-hat median 6.0e-2 (true 0.0e+0), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 74%; pooled p-hat error: youngest year median -0.1%, middle -0.2%
+
+== paid 3 | kappa 10 | nu 0 | R 20 | 2000 draws | Z(known, w·p) 0.08 | oracle MSE (CL, known) 9.248e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   2.14 (0.04)   | 0.92  1.96
+CL as exact          |  1.63   1.64 (0.01)   2.80 (0.06)   | 1.50  2.57
+CL as exact, refit   |    -    1.64 (0.01)   3.15 (0.06)   | 1.50  2.90
+BF, external prior   |  1.02   1.02 (0.00)   1.90 (0.03)   | 0.93  1.74
+BF, Cape Cod         |  1.02   1.02 (0.00)   2.10 (0.03)   | 0.93  1.93
+mature years only    |    -    1.09 (0.00)   1.93 (0.03)   | 1.00  1.77
+collective only      |    -    1.09 (0.00)   1.93 (0.03)   | 1.00  1.77
+fit: median kappa-hat 2.08 (true 10), s2-hat/s2 0.79, nu2-hat median 1.0e-1 (true 0.0e+0), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 70%; pooled p-hat error: youngest year median -0.3%, middle -0.1%
+
+######## (3) with the Development world's year-level shock (nu = 0.15 m, tau = 0.1 m), R = 20 ########
+
+== incurred 10 | kappa 1 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.89 | oracle MSE (CL, known) 2.656e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.07 (0.00)   | 0.26  0.28
+CL as exact          |    -    1.02 (0.00)   1.09 (0.00)   | 0.27  0.29
+CL as exact, refit   |    -    1.02 (0.00)   1.09 (0.00)   | 0.27  0.29
+BF, external prior   |    -    1.11 (0.00)   1.16 (0.00)   | 0.29  0.31
+BF, Cape Cod         |    -    1.04 (0.00)   1.10 (0.00)   | 0.27  0.29
+mature years only    |    -    2.35 (0.02)   2.58 (0.02)   | 0.62  0.68
+collective only      |    -    3.80 (0.03)   3.68 (0.03)   | 1.00  0.97
+fit: median kappa-hat 0.96 (true 1), s2-hat/s2 0.95, nu2-hat median 2.4e-2 (true 2.2e-2), tau2-hat/tau2 median 0.95, tau2-hat = 0 in 0%; pooled p-hat error: youngest year median -0.0%, middle -0.0%
+
+== incurred 10 | kappa 3 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.73 | oracle MSE (CL, known) 3.772e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.12 (0.00)   | 0.38  0.42
+CL as exact          |    -    1.05 (0.00)   1.16 (0.00)   | 0.39  0.44
+CL as exact, refit   |    -    1.05 (0.00)   1.16 (0.00)   | 0.39  0.44
+BF, external prior   |    -    1.06 (0.00)   1.15 (0.00)   | 0.40  0.43
+BF, Cape Cod         |    -    1.02 (0.00)   1.13 (0.00)   | 0.38  0.43
+mature years only    |    -    1.92 (0.01)   2.08 (0.02)   | 0.72  0.78
+collective only      |    -    2.65 (0.02)   2.62 (0.02)   | 1.00  0.99
+fit: median kappa-hat 2.93 (true 3), s2-hat/s2 0.96, nu2-hat median 2.4e-2 (true 2.2e-2), tau2-hat/tau2 median 0.93, tau2-hat = 0 in 1%; pooled p-hat error: youngest year median -0.1%, middle -0.0%
+
+== incurred 10 | kappa 10 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.45 | oracle MSE (CL, known) 6.024e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.24 (0.01)   | 0.60  0.75
+CL as exact          |    -    1.06 (0.00)   1.31 (0.01)   | 0.64  0.79
+CL as exact, refit   |    -    1.06 (0.00)   1.31 (0.01)   | 0.64  0.79
+BF, external prior   |    -    1.02 (0.00)   1.21 (0.01)   | 0.61  0.73
+BF, Cape Cod         |    -    1.01 (0.00)   1.25 (0.01)   | 0.61  0.75
+mature years only    |    -    1.43 (0.01)   1.59 (0.01)   | 0.86  0.95
+collective only      |    -    1.66 (0.01)   1.73 (0.01)   | 1.00  1.04
+fit: median kappa-hat 8.62 (true 10), s2-hat/s2 0.96, nu2-hat median 2.6e-2 (true 2.2e-2), tau2-hat/tau2 median 0.89, tau2-hat = 0 in 11%; pooled p-hat error: youngest year median -0.2%, middle -0.1%
+
+== paid 10 | kappa 1 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.85 | oracle MSE (CL, known) 3.028e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.10 (0.00)   | 0.30  0.33
+CL as exact          |    -    1.20 (0.00)   1.29 (0.01)   | 0.36  0.39
+CL as exact, refit   |    -    1.20 (0.00)   1.29 (0.01)   | 0.36  0.39
+BF, external prior   |    -    1.29 (0.01)   1.33 (0.01)   | 0.39  0.40
+BF, Cape Cod         |    -    1.08 (0.00)   1.16 (0.00)   | 0.33  0.35
+mature years only    |    -    2.52 (0.02)   2.49 (0.02)   | 0.76  0.75
+collective only      |    -    3.31 (0.03)   3.23 (0.03)   | 1.00  0.98
+fit: median kappa-hat 1.03 (true 1), s2-hat/s2 0.99, nu2-hat median 2.2e-2 (true 2.2e-2), tau2-hat/tau2 median 0.94, tau2-hat = 0 in 0%; pooled p-hat error: youngest year median 0.0%, middle 0.0%
+
+== paid 10 | kappa 3 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.66 | oracle MSE (CL, known) 4.361e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.17 (0.01)   | 0.44  0.51
+CL as exact          |    -    1.39 (0.01)   1.53 (0.01)   | 0.60  0.66
+CL as exact, refit   |    -    1.39 (0.01)   1.47 (0.01)   | 0.60  0.64
+BF, external prior   |    -    1.14 (0.00)   1.25 (0.01)   | 0.50  0.54
+BF, Cape Cod         |    -    1.04 (0.00)   1.20 (0.01)   | 0.45  0.52
+mature years only    |    -    1.93 (0.01)   1.96 (0.01)   | 0.84  0.85
+collective only      |    -    2.30 (0.02)   2.30 (0.02)   | 1.00  1.00
+fit: median kappa-hat 3.12 (true 3), s2-hat/s2 0.99, nu2-hat median 2.3e-2 (true 2.2e-2), tau2-hat/tau2 median 0.94, tau2-hat = 0 in 3%; pooled p-hat error: youngest year median -0.1%, middle -0.0%
+
+== paid 10 | kappa 10 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.37 | oracle MSE (CL, known) 6.616e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.34 (0.01)   | 0.66  0.88
+CL as exact          |    -    1.45 (0.01)   1.85 (0.02)   | 0.96  1.22
+CL as exact, refit   |    -    1.45 (0.01)   1.69 (0.02)   | 0.96  1.12
+BF, external prior   |    -    1.04 (0.00)   1.29 (0.01)   | 0.69  0.85
+BF, Cape Cod         |    -    1.02 (0.00)   1.37 (0.01)   | 0.67  0.90
+mature years only    |    -    1.39 (0.01)   1.58 (0.01)   | 0.92  1.04
+collective only      |    -    1.52 (0.01)   1.67 (0.01)   | 1.00  1.10
+fit: median kappa-hat 8.54 (true 10), s2-hat/s2 0.97, nu2-hat median 2.4e-2 (true 2.2e-2), tau2-hat/tau2 median 0.94, tau2-hat = 0 in 15%; pooled p-hat error: youngest year median 0.0%, middle 0.2%
+
+== incurred 3 | kappa 1 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.66 | oracle MSE (CL, known) 5.590e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.36 (0.01)   | 0.56  0.76
+CL as exact          |    -    1.01 (0.00)   1.36 (0.01)   | 0.57  0.76
+CL as exact, refit   |    -    1.01 (0.00)   1.30 (0.01)   | 0.57  0.73
+BF, external prior   |    -    1.09 (0.00)   1.41 (0.01)   | 0.61  0.79
+BF, Cape Cod         |    -    1.02 (0.00)   1.36 (0.01)   | 0.57  0.77
+mature years only    |    -    1.78 (0.01)   1.81 (0.01)   | 1.00  1.02
+collective only      |    -    1.78 (0.01)   1.81 (0.01)   | 1.00  1.02
+fit: median kappa-hat 0.65 (true 1), s2-hat/s2 0.54, nu2-hat median 3.2e-2 (true 2.2e-2), tau2-hat/tau2 median 0.31, tau2-hat = 0 in 33%; pooled p-hat error: youngest year median 0.1%, middle 0.0%
+
+== incurred 3 | kappa 3 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.40 | oracle MSE (CL, known) 6.881e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.37 (0.01)   | 0.70  0.95
+CL as exact          |    -    1.03 (0.00)   1.39 (0.01)   | 0.72  0.97
+CL as exact, refit   |    -    1.03 (0.00)   1.37 (0.01)   | 0.72  0.95
+BF, external prior   |    -    1.04 (0.00)   1.33 (0.01)   | 0.73  0.93
+BF, Cape Cod         |    -    1.01 (0.00)   1.36 (0.01)   | 0.70  0.95
+mature years only    |    -    1.44 (0.01)   1.56 (0.01)   | 1.00  1.09
+collective only      |    -    1.44 (0.01)   1.56 (0.01)   | 1.00  1.09
+fit: median kappa-hat 1.52 (true 3), s2-hat/s2 0.60, nu2-hat median 4.5e-2 (true 2.2e-2), tau2-hat/tau2 median 0.30, tau2-hat = 0 in 40%; pooled p-hat error: youngest year median -0.0%, middle -0.1%
+
+== incurred 3 | kappa 10 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.17 | oracle MSE (CL, known) 8.496e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.70 (0.02)   | 0.85  1.44
+CL as exact          |    -    1.03 (0.00)   1.81 (0.02)   | 0.88  1.54
+CL as exact, refit   |    -    1.03 (0.00)   1.76 (0.02)   | 0.88  1.50
+BF, external prior   |    -    1.01 (0.00)   1.52 (0.02)   | 0.86  1.29
+BF, Cape Cod         |    -    1.00 (0.00)   1.67 (0.02)   | 0.85  1.42
+mature years only    |    -    1.18 (0.00)   1.55 (0.02)   | 1.00  1.32
+collective only      |    -    1.18 (0.00)   1.55 (0.02)   | 1.00  1.32
+fit: median kappa-hat 2.45 (true 10), s2-hat/s2 0.70, nu2-hat median 6.3e-2 (true 2.2e-2), tau2-hat/tau2 median 0.35, tau2-hat = 0 in 44%; pooled p-hat error: youngest year median 0.0%, middle -0.0%
+
+== paid 3 | kappa 1 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.47 | oracle MSE (CL, known) 6.718e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.51 (0.01)   | 0.67  1.01
+CL as exact          |    -    1.25 (0.01)   1.53 (0.01)   | 0.84  1.02
+CL as exact, refit   |    -    1.25 (0.01)   1.46 (0.01)   | 0.84  0.98
+BF, external prior   |    -    1.21 (0.01)   1.58 (0.01)   | 0.81  1.06
+BF, Cape Cod         |    -    1.02 (0.00)   1.51 (0.01)   | 0.68  1.01
+mature years only    |    -    1.49 (0.01)   1.64 (0.01)   | 1.00  1.10
+collective only      |    -    1.49 (0.01)   1.64 (0.01)   | 1.00  1.10
+fit: median kappa-hat 0.64 (true 1), s2-hat/s2 0.54, nu2-hat median 5.6e-2 (true 2.2e-2), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 69%; pooled p-hat error: youngest year median -0.1%, middle -0.1%
+
+== paid 3 | kappa 3 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.23 | oracle MSE (CL, known) 8.121e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.54 (0.01)   | 0.81  1.24
+CL as exact          |    -    1.45 (0.01)   1.66 (0.02)   | 1.17  1.34
+CL as exact, refit   |    -    1.45 (0.01)   1.79 (0.02)   | 1.17  1.45
+BF, external prior   |    -    1.08 (0.00)   1.50 (0.01)   | 0.87  1.22
+BF, Cape Cod         |    -    1.01 (0.00)   1.51 (0.01)   | 0.82  1.22
+mature years only    |    -    1.23 (0.01)   1.56 (0.01)   | 1.00  1.26
+collective only      |    -    1.23 (0.01)   1.56 (0.01)   | 1.00  1.26
+fit: median kappa-hat 1.27 (true 3), s2-hat/s2 0.66, nu2-hat median 8.1e-2 (true 2.2e-2), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 70%; pooled p-hat error: youngest year median 0.7%, middle 0.1%
+
+== paid 3 | kappa 10 | nu 0.15 | R 20 | 2000 draws | Z(known, w·p) 0.08 | oracle MSE (CL, known) 9.181e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   2.32 (0.05)   | 0.93  2.15
+CL as exact          |    -    1.45 (0.01)   3.14 (0.08)   | 1.35  2.91
+CL as exact, refit   |    -    1.45 (0.01)   3.38 (0.08)   | 1.35  3.13
+BF, external prior   |    -    1.02 (0.00)   1.99 (0.04)   | 0.94  1.84
+BF, Cape Cod         |    -    1.01 (0.00)   2.28 (0.04)   | 0.94  2.12
+mature years only    |    -    1.08 (0.00)   2.01 (0.04)   | 1.00  1.86
+collective only      |    -    1.08 (0.00)   2.01 (0.04)   | 1.00  1.86
+fit: median kappa-hat 1.96 (true 10), s2-hat/s2 0.80, nu2-hat median 1.2e-1 (true 2.2e-2), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 65%; pooled p-hat error: youngest year median 0.3%, middle -0.1%
+
+######## (4) few portfolios (R = 6), nu = 0 ########
+
+== incurred 10 | kappa 1 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.89 | oracle MSE (CL, known) 1.097e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.13 (0.01)   | 0.11  0.12
+CL as exact          |  1.13   1.14 (0.01)   1.24 (0.01)   | 0.12  0.14
+CL as exact, refit   |    -    1.14 (0.01)   1.27 (0.01)   | 0.12  0.14
+BF, external prior   |  1.19   1.19 (0.01)   1.26 (0.01)   | 0.13  0.14
+BF, Cape Cod         |  1.02   1.01 (0.00)   1.11 (0.01)   | 0.11  0.12
+mature years only    |    -    3.00 (0.04)   3.34 (0.05)   | 0.33  0.37
+collective only      |    -    9.16 (0.16)   7.81 (0.14)   | 1.00  0.85
+fit: median kappa-hat 0.77 (true 1), s2-hat/s2 0.80, nu2-hat median 5.6e-4 (true 0.0e+0), tau2-hat/tau2 median 0.87, tau2-hat = 0 in 1%; pooled p-hat error: youngest year median -0.0%, middle -0.0%
+
+== incurred 10 | kappa 3 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.73 | oracle MSE (CL, known) 2.743e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.27 (0.01)   | 0.28  0.35
+CL as exact          |  1.12   1.11 (0.01)   1.34 (0.01)   | 0.30  0.37
+CL as exact, refit   |    -    1.11 (0.01)   1.39 (0.01)   | 0.30  0.38
+BF, external prior   |  1.07   1.07 (0.00)   1.28 (0.01)   | 0.29  0.35
+BF, Cape Cod         |  1.01   1.02 (0.00)   1.27 (0.01)   | 0.28  0.35
+mature years only    |    -    2.17 (0.03)   2.32 (0.03)   | 0.60  0.64
+collective only      |    -    3.63 (0.06)   3.33 (0.05)   | 1.00  0.92
+fit: median kappa-hat 2.27 (true 3), s2-hat/s2 0.80, nu2-hat median 1.4e-3 (true 0.0e+0), tau2-hat/tau2 median 0.82, tau2-hat = 0 in 7%; pooled p-hat error: youngest year median 0.1%, middle 0.1%
+
+== paid 10 | kappa 1 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.86 | oracle MSE (CL, known) 1.466e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.24 (0.01)   | 0.15  0.18
+CL as exact          |  1.81   1.76 (0.02)   1.90 (0.02)   | 0.26  0.28
+CL as exact, refit   |    -    1.76 (0.02)   2.04 (0.03)   | 0.26  0.30
+BF, external prior   |  1.54   1.54 (0.02)   1.62 (0.02)   | 0.22  0.24
+BF, Cape Cod         |  1.03   1.02 (0.00)   1.21 (0.01)   | 0.15  0.18
+mature years only    |    -    3.47 (0.05)   3.11 (0.05)   | 0.50  0.45
+collective only      |    -    6.88 (0.12)   6.05 (0.10)   | 1.00  0.88
+fit: median kappa-hat 0.94 (true 1), s2-hat/s2 0.86, nu2-hat median 6.4e-4 (true 0.0e+0), tau2-hat/tau2 median 0.83, tau2-hat = 0 in 2%; pooled p-hat error: youngest year median -0.1%, middle 0.0%
+
+== paid 10 | kappa 3 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.67 | oracle MSE (CL, known) 3.350e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.37 (0.01)   | 0.33  0.45
+CL as exact          |  1.77   1.79 (0.02)   2.01 (0.03)   | 0.59  0.66
+CL as exact, refit   |    -    1.79 (0.02)   2.17 (0.03)   | 0.59  0.72
+BF, external prior   |  1.17   1.18 (0.01)   1.41 (0.02)   | 0.39  0.47
+BF, Cape Cod         |  1.02   1.02 (0.00)   1.35 (0.01)   | 0.34  0.45
+mature years only    |    -    2.26 (0.03)   2.22 (0.03)   | 0.75  0.73
+collective only      |    -    3.02 (0.05)   2.86 (0.04)   | 1.00  0.95
+fit: median kappa-hat 2.62 (true 3), s2-hat/s2 0.89, nu2-hat median 6.1e-4 (true 0.0e+0), tau2-hat/tau2 median 0.79, tau2-hat = 0 in 12%; pooled p-hat error: youngest year median -0.2%, middle -0.2%
+
+== paid 3 | kappa 1 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.47 | oracle MSE (CL, known) 5.284e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   1.99 (0.03)   | 0.52  1.04
+CL as exact          |  1.94   1.93 (0.02)   2.06 (0.03)   | 1.01  1.08
+CL as exact, refit   |    -    1.93 (0.02)   2.16 (0.03)   | 1.01  1.13
+BF, external prior   |  1.32   1.33 (0.01)   2.10 (0.03)   | 0.69  1.10
+BF, Cape Cod         |  1.02   1.01 (0.00)   1.95 (0.03)   | 0.53  1.02
+mature years only    |    -    1.91 (0.02)   2.26 (0.03)   | 1.00  1.18
+collective only      |    -    1.91 (0.02)   2.26 (0.03)   | 1.00  1.18
+fit: median kappa-hat 0.30 (true 1), s2-hat/s2 0.46, nu2-hat median 3.4e-2 (true 0.0e+0), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 70%; pooled p-hat error: youngest year median 0.2%, middle -0.0%
+
+== paid 3 | kappa 3 | nu 0 | R 6 | 2000 draws | Z(known, w·p) 0.23 | oracle MSE (CL, known) 7.742e-3 (tau2 0.01) ==
+treatment            | closed  known (se)    fit (se)      | coll-relative: known fit
+CL, volume w·p       |  1.00   1.00 (0.00)   2.38 (0.05)   | 0.78  1.87
+CL as exact          |  1.99   1.99 (0.02)   2.73 (0.06)   | 1.56  2.14
+CL as exact, refit   |    -    1.99 (0.02)   3.28 (0.08)   | 1.56  2.57
+BF, external prior   |  1.08   1.07 (0.01)   2.17 (0.04)   | 0.84  1.70
+BF, Cape Cod         |  1.03   1.03 (0.00)   2.26 (0.04)   | 0.81  1.77
+mature years only    |    -    1.28 (0.01)   2.28 (0.04)   | 1.00  1.78
+collective only      |    -    1.28 (0.01)   2.28 (0.04)   | 1.00  1.78
+fit: median kappa-hat 0.50 (true 3), s2-hat/s2 0.61, nu2-hat median 5.3e-2 (true 0.0e+0), tau2-hat/tau2 median 0.00, tau2-hat = 0 in 66%; pooled p-hat error: youngest year median 0.2%, middle 0.1%
+
+######## (6) closed form: persistent year effects (AR(1), correlation phi between neighbouring accident years), nu = 0.15 m = 1.5 tau; target the NEXT year's expected level Theta + delta; MSE of the exchangeable-assumption prices / MSE of the BLUP that knows the AR covariance ########
+incurred 10  kappa  1 phi 0.0  oracle weight on newest 3 years 0.25 | CL w·p 1.00  as exact 1.00  BF ext 1.01  BF Cape Cod 1.00
+incurred 10  kappa  1 phi 0.5  oracle weight on newest 3 years 0.57 | CL w·p 1.11  as exact 1.08  BF ext 1.16  BF Cape Cod 1.17
+incurred 10  kappa  1 phi 0.9  oracle weight on newest 3 years 0.69 | CL w·p 1.35  as exact 1.27  BF ext 1.56  BF Cape Cod 1.49
+incurred 10  kappa  3 phi 0.0  oracle weight on newest 3 years 0.22 | CL w·p 1.00  as exact 1.01  BF ext 1.01  BF Cape Cod 1.00
+incurred 10  kappa  3 phi 0.5  oracle weight on newest 3 years 0.45 | CL w·p 1.05  as exact 1.02  BF ext 1.08  BF Cape Cod 1.08
+incurred 10  kappa  3 phi 0.9  oracle weight on newest 3 years 0.49 | CL w·p 1.18  as exact 1.10  BF ext 1.30  BF Cape Cod 1.23
+incurred 10  kappa 10 phi 0.0  oracle weight on newest 3 years 0.20 | CL w·p 1.00  as exact 1.01  BF ext 1.00  BF Cape Cod 1.00
+incurred 10  kappa 10 phi 0.5  oracle weight on newest 3 years 0.34 | CL w·p 1.02  as exact 1.00  BF ext 1.03  BF Cape Cod 1.03
+incurred 10  kappa 10 phi 0.9  oracle weight on newest 3 years 0.34 | CL w·p 1.10  as exact 1.04  BF ext 1.17  BF Cape Cod 1.12
+paid 10      kappa  1 phi 0.0  oracle weight on newest 3 years 0.17 | CL w·p 1.00  as exact 1.02  BF ext 1.03  BF Cape Cod 1.01
+paid 10      kappa  1 phi 0.5  oracle weight on newest 3 years 0.40 | CL w·p 1.06  as exact 1.02  BF ext 1.11  BF Cape Cod 1.11
+paid 10      kappa  1 phi 0.9  oracle weight on newest 3 years 0.46 | CL w·p 1.19  as exact 1.07  BF ext 1.47  BF Cape Cod 1.33
+paid 10      kappa  3 phi 0.0  oracle weight on newest 3 years 0.13 | CL w·p 1.00  as exact 1.06  BF ext 1.02  BF Cape Cod 1.01
+paid 10      kappa  3 phi 0.5  oracle weight on newest 3 years 0.27 | CL w·p 1.03  as exact 1.03  BF ext 1.05  BF Cape Cod 1.05
+paid 10      kappa  3 phi 0.9  oracle weight on newest 3 years 0.29 | CL w·p 1.10  as exact 1.03  BF ext 1.26  BF Cape Cod 1.15
+paid 10      kappa 10 phi 0.0  oracle weight on newest 3 years 0.11 | CL w·p 1.00  as exact 1.10  BF ext 1.01  BF Cape Cod 1.00
+paid 10      kappa 10 phi 0.5  oracle weight on newest 3 years 0.19 | CL w·p 1.01  as exact 1.07  BF ext 1.02  BF Cape Cod 1.02
+paid 10      kappa 10 phi 0.9  oracle weight on newest 3 years 0.19 | CL w·p 1.06  as exact 1.06  BF ext 1.15  BF Cape Cod 1.06
+paid 3       kappa  1 phi 0.0  oracle weight on newest 3 years 1.00 | CL w·p 1.00  as exact 1.06  BF ext 1.05  BF Cape Cod 1.00
+paid 3       kappa  1 phi 0.5  oracle weight on newest 3 years 1.00 | CL w·p 1.03  as exact 1.01  BF ext 1.15  BF Cape Cod 1.04
+paid 3       kappa  1 phi 0.9  oracle weight on newest 3 years 1.00 | CL w·p 1.31  as exact 1.13  BF ext 1.86  BF Cape Cod 1.31
+paid 3       kappa  3 phi 0.0  oracle weight on newest 3 years 1.00 | CL w·p 1.00  as exact 1.12  BF ext 1.02  BF Cape Cod 1.00
+paid 3       kappa  3 phi 0.5  oracle weight on newest 3 years 1.00 | CL w·p 1.01  as exact 1.06  BF ext 1.07  BF Cape Cod 1.01
+paid 3       kappa  3 phi 0.9  oracle weight on newest 3 years 1.00 | CL w·p 1.18  as exact 1.10  BF ext 1.37  BF Cape Cod 1.13
+paid 3       kappa 10 phi 0.0  oracle weight on newest 3 years 1.00 | CL w·p 1.00  as exact 1.13  BF ext 1.01  BF Cape Cod 1.00
+paid 3       kappa 10 phi 0.5  oracle weight on newest 3 years 1.00 | CL w·p 1.01  as exact 1.09  BF ext 1.02  BF Cape Cod 1.00
+paid 3       kappa 10 phi 0.9  oracle weight on newest 3 years 1.00 | CL w·p 1.07  as exact 1.07  BF ext 1.12  BF Cape Cod 1.04
+
+######## (5) CAS Schedule P workers' comp hold-out ########
+
+== CAS workers' comp, incurred, ultimate := lag 6; price accident year c+1 from accident years 1..c (premium-weighted MSE x 1e3 of the loss ratio; "vs CL" = MSE − MSE of CL w·p, paired se over companies) ==
+c  n    p-hat(newest)  median Z (CL) | CL, volume w·p CL as exact    CL as exact, r BF, external p BF, Cape Cod   mature years o collective onl
+6  61     0.92          0.82      |          54.60          54.57          54.54          54.70          54.97          58.02          50.05
+7  61     0.95          0.84      |          65.43          65.40          65.38          65.47          65.65          69.75          54.42
+8  61     0.96          0.82      |          47.00          46.99          46.99          47.11          47.14          51.43          45.18
+9  61     0.97          0.80      |          28.47          28.47          28.47          28.53          28.54          31.25          31.58
+vs CL (x1e3, ± paired se; negative = better than CL w·p):
+6  CL as exact -0.03±0.01  CL as exact, -0.06±0.01  BF, external 0.10±0.26  BF, Cape Cod 0.37±0.12  mature years 3.42±6.40  collective o -4.55±7.94
+7  CL as exact -0.02±0.01  CL as exact, -0.05±0.01  BF, external 0.04±0.19  BF, Cape Cod 0.22±0.06  mature years 4.33±1.42  collective o -11.01±11.55
+8  CL as exact -0.01±0.00  CL as exact, -0.01±0.00  BF, external 0.11±0.06  BF, Cape Cod 0.14±0.04  mature years 4.43±1.16  collective o -1.82±5.51
+9  CL as exact -0.00±0.00  CL as exact, -0.00±0.00  BF, external 0.06±0.04  BF, Cape Cod 0.06±0.03  mature years 2.77±1.31  collective o 3.11±3.79
+all cuts, equal weight per cut: CL, volume w 48.88  CL as exact 48.86 (-0.02±0.01)  CL as exact, 48.84 (-0.03±0.01)  BF, external 48.95 (0.08±0.17)  BF, Cape Cod 49.07 (0.20±0.08)  mature years 52.61 (3.74±3.42)  collective o 45.31 (-3.57±8.05)
+
+== CAS workers' comp, incurred, ultimate := lag 8; price accident year c+1 from accident years 1..c (premium-weighted MSE x 1e3 of the loss ratio; "vs CL" = MSE − MSE of CL w·p, paired se over companies) ==
+c  n    p-hat(newest)  median Z (CL) | CL, volume w·p CL as exact    CL as exact, r BF, external p BF, Cape Cod   mature years o collective onl
+8  61     0.96          0.82      |          48.79          48.78          48.78          48.88          48.93          53.13          45.71
+9  61     0.97          0.81      |          47.46          47.46          47.46          47.51          47.52          50.12          47.60
+vs CL (x1e3, ± paired se; negative = better than CL w·p):
+8  CL as exact -0.01±0.00  CL as exact, -0.01±0.00  BF, external 0.09±0.06  BF, Cape Cod 0.14±0.04  mature years 4.34±1.16  collective o -3.08±5.85
+9  CL as exact -0.00±0.00  CL as exact, -0.00±0.00  BF, external 0.05±0.04  BF, Cape Cod 0.06±0.03  mature years 2.66±1.28  collective o 0.14±5.06
+all cuts, equal weight per cut: CL, volume w 48.13  CL as exact 48.12 (-0.00±0.00)  CL as exact, 48.12 (-0.01±0.00)  BF, external 48.19 (0.07±0.06)  BF, Cape Cod 48.22 (0.10±0.04)  mature years 51.63 (3.50±1.27)  collective o 46.66 (-1.47±5.48)
+
+== CAS workers' comp, paid, ultimate := lag 6; price accident year c+1 from accident years 1..c (premium-weighted MSE x 1e3 of the loss ratio; "vs CL" = MSE − MSE of CL w·p, paired se over companies) ==
+c  n    p-hat(newest)  median Z (CL) | CL, volume w·p CL as exact    CL as exact, r BF, external p BF, Cape Cod   mature years o collective onl
+6  57     0.25          0.78      |          36.65          35.99          35.66          44.32          42.40          47.80          52.73
+7  57     0.25          0.77      |          42.18          41.59          41.25          49.85          48.86          57.69          53.41
+8  57     0.26          0.77      |          30.87          30.51          30.29          38.11          37.35          49.67          41.03
+9  57     0.26          0.78      |          19.72          19.61          19.61          24.19          23.50          34.93          28.85
+vs CL (x1e3, ± paired se; negative = better than CL w·p):
+6  CL as exact -0.66±0.26  CL as exact, -0.99±0.35  BF, external 7.66±2.51  BF, Cape Cod 5.75±2.09  mature years 11.15±5.39  collective o 16.07±6.31
+7  CL as exact -0.59±0.19  CL as exact, -0.92±0.22  BF, external 7.67±2.62  BF, Cape Cod 6.68±2.04  mature years 15.52±5.31  collective o 11.24±6.69
+8  CL as exact -0.36±0.13  CL as exact, -0.58±0.14  BF, external 7.24±1.66  BF, Cape Cod 6.48±1.31  mature years 18.80±3.61  collective o 10.16±5.08
+9  CL as exact -0.11±0.06  CL as exact, -0.11±0.07  BF, external 4.47±1.27  BF, Cape Cod 3.77±1.18  mature years 15.21±3.51  collective o 9.13±3.40
+all cuts, equal weight per cut: CL, volume w 32.36  CL as exact 31.92 (-0.43±0.18)  CL as exact, 31.70 (-0.65±0.22)  BF, external 39.12 (6.76±2.11)  BF, Cape Cod 38.03 (5.67±1.73)  mature years 47.52 (15.17±4.67)  collective o 44.01 (11.65±5.53)
+
+== CAS workers' comp, paid, ultimate := lag 8; price accident year c+1 from accident years 1..c (premium-weighted MSE x 1e3 of the loss ratio; "vs CL" = MSE − MSE of CL w·p, paired se over companies) ==
+c  n    p-hat(newest)  median Z (CL) | CL, volume w·p CL as exact    CL as exact, r BF, external p BF, Cape Cod   mature years o collective onl
+8  57     0.24          0.76      |          35.95          35.57          35.30          44.23          43.34          50.59          46.51
+9  57     0.24          0.78      |          23.69          23.56          23.57          29.32          28.30          38.85          34.20
+vs CL (x1e3, ± paired se; negative = better than CL w·p):
+8  CL as exact -0.38±0.14  CL as exact, -0.65±0.17  BF, external 8.28±1.97  BF, Cape Cod 7.39±1.50  mature years 14.64±4.30  collective o 10.56±5.47
+9  CL as exact -0.13±0.07  CL as exact, -0.12±0.08  BF, external 5.63±1.54  BF, Cape Cod 4.61±1.42  mature years 15.16±3.49  collective o 10.51±3.87
+all cuts, equal weight per cut: CL, volume w 29.82  CL as exact 29.57 (-0.25±0.11)  CL as exact, 29.44 (-0.38±0.14)  BF, external 36.77 (6.95±1.81)  BF, Cape Cod 35.82 (6.00±1.51)  mature years 44.72 (14.90±3.92)  collective o 40.35 (10.53±4.73)
