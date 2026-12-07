@@ -218,11 +218,14 @@ Each step answers: who uses it · how common · does it generalize · model.
     *Study done 2026-12-07 (S138, `runs/ultimates-persist.js`):* fitted φ̂ (AR variogram) beats both in 5 of 27 sim cases (10 years, κ = 1, φ ≥ 0.5), loses at κ = 10 and 3 years;
     on CAS it closes the gap (paid 32.4 → 21.7, incurred 48.9 → 28.5) with φ̂ = 0.98 in every fit, and a market-level (accident-year common) forecast does as well on paid: the market movement, not company persistence, did it.
     Statement: not stated (fitted weights are random; the quadratic form holds for fixed weights). Open, if wanted: a local-level/trend term in `K_level` plus a market factor (Opus: model, then Lean), and a hold-out with a market reversal (no such data here).
+    *Follow-up done 2026-12-07 (S139, `runs/ultimates-market.js`, Finding 90):* market factor (local level / local linear trend, REML on the cross-section means) plus the company level in one `Core.blup` (universal kriging);
+    no new Lean (known variances: existing Core). Fitted, no ranking for every world (counterexample in Finding 90): local level −12…−56% where the market drifts, +4…+23% in an 8-year cycle; a fitted trend up to +84%.
+    CAS: level paid 18.2 (cl 32.4); incurred's extra gain is company drift (φ̂ = 0.98 also after removing the market). Rule: fitted local level, plus company φ̂ when it fits at the ceiling; no fitted trend.
   - [ ] **App (Sonnet):** the switch "cohorts' ultimates are estimated" in Regions / Monthly: CL loss ratios with volume
     `w·p̂` plus the pattern-error covariance (note §5: the delta covariance against the level, not the ultimate; a small
     change to `ultimateSE`), next to "as exact".
-  - Not covered (logged, not chased unless the owner asks): a calendar or trend factor common to accident years, which
-    also moves next year's loss (Finding 88's CAS correlation).
+  - Not covered (logged, not chased unless the owner asks): a calendar (diagonal) factor, which also moves next year's loss (Finding 88's
+    CAS correlation). The accident-year market factor is S139 / Finding 90; separating it from a diagonal effect is open.
 - [ ] **U6 Paid, incurred, counts** (Sonnet, *exploration*). Show ultimates from paid and
   incurred side by side, and from claim counts × severity (the coupled draw and
   `fitProduct` already exist); flag when they disagree by more than their SEs. Needs U4.

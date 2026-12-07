@@ -1,0 +1,330 @@
+S139: a market factor (local level / local linear trend, fitted by REML) in the pricing BLUP. Ratios = MSE of the next year's level price / MSE of exchangeable CL w·p (S137).
+Treatments: cl = CL w·p exchangeable; ar = AR phi-hat (S138); last0 = L-g, + last g (S138); mkL = market local level; mkLar = level + company phi-hat; mkT = market local trend; mkT0 = trend, no pattern err; mkTrue = market, true params; gKnown = floor: market known.
+
+######## (1) Monte Carlo, R = 20 companies, nu = 0.15, tau = 0.1, market worlds ########
+
+== none | incurred 10 | kappa 1 | R 20 | 400 draws | CL MSE 25.03e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    25.03 | 1.00 (0.00)
+AR phi-hat (S138)      |    25.18 | 1.01 (0.00)
+L-g, + last g (S138)   |    28.03 | 1.12 (0.01)
+market local level     |    25.26 | 1.01 (0.00)
+level + company phi-hat|    25.41 | 1.02 (0.00)
+market local trend     |    26.40 | 1.06 (0.01)
+trend, no pattern err  |    26.45 | 1.06 (0.01)
+market, true params    |    24.90 | 0.99 (0.00)
+floor: market known    |    25.03 | 1.00 (0.00)
+fit: level model q_eta-hat median 0.0e+0 (0 in 61%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 77%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 1.19 mkL 1.42 mkT 2.57
+
+== none | incurred 10 | kappa 3 | R 20 | 400 draws | CL MSE 26.65e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    26.65 | 1.00 (0.00)
+AR phi-hat (S138)      |    27.07 | 1.02 (0.00)
+L-g, + last g (S138)   |    32.91 | 1.24 (0.02)
+market local level     |    27.37 | 1.03 (0.01)
+level + company phi-hat|    27.74 | 1.04 (0.01)
+market local trend     |    30.03 | 1.13 (0.02)
+trend, no pattern err  |    30.15 | 1.13 (0.02)
+market, true params    |    26.45 | 0.99 (0.00)
+floor: market known    |    26.65 | 1.00 (0.00)
+fit: level model q_eta-hat median 0.0e+0 (0 in 55%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 79%); company phi-hat (mkLar) median 0.02; mean-over-companies error squared x1e3: cl 1.47 mkL 2.19 mkT 4.85
+
+== none | paid 10 | kappa 1 | R 20 | 400 draws | CL MSE 25.63e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    25.63 | 1.00 (0.00)
+AR phi-hat (S138)      |    25.77 | 1.01 (0.00)
+L-g, + last g (S138)   |    32.89 | 1.28 (0.03)
+market local level     |    25.95 | 1.01 (0.00)
+level + company phi-hat|    26.09 | 1.02 (0.00)
+market local trend     |    28.14 | 1.10 (0.01)
+trend, no pattern err  |    28.41 | 1.11 (0.01)
+market, true params    |    25.49 | 0.99 (0.00)
+floor: market known    |    25.63 | 1.00 (0.00)
+fit: level model q_eta-hat median 0.0e+0 (0 in 67%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 80%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 1.34 mkL 1.66 mkT 3.85
+
+== none | paid 10 | kappa 3 | R 20 | 400 draws | CL MSE 28.44e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    28.44 | 1.00 (0.00)
+AR phi-hat (S138)      |    29.18 | 1.03 (0.00)
+L-g, + last g (S138)   |    50.30 | 1.77 (0.07)
+market local level     |    29.19 | 1.03 (0.01)
+level + company phi-hat|    29.87 | 1.05 (0.01)
+market local trend     |    34.82 | 1.22 (0.02)
+trend, no pattern err  |    35.90 | 1.26 (0.03)
+market, true params    |    28.04 | 0.99 (0.00)
+floor: market known    |    28.45 | 1.00 (0.00)
+fit: level model q_eta-hat median 0.0e+0 (0 in 63%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 74%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 1.79 mkL 2.59 mkT 8.22
+
+== level | incurred 10 | kappa 1 | R 20 | 400 draws | CL MSE 37.50e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    37.50 | 1.00 (0.00)
+AR phi-hat (S138)      |    35.06 | 0.93 (0.01)
+L-g, + last g (S138)   |    31.56 | 0.84 (0.02)
+market local level     |    30.53 | 0.81 (0.02)
+level + company phi-hat|    30.63 | 0.82 (0.02)
+market local trend     |    32.89 | 0.88 (0.03)
+trend, no pattern err  |    32.92 | 0.88 (0.03)
+market, true params    |    29.99 | 0.80 (0.02)
+floor: market known    |    25.20 | 0.67 (0.02)
+fit: level model q_eta-hat median 2.2e-3 (0 in 7%); trend model q_eta 1.2e-3, q_zeta 0.0e+0 (q_zeta = 0 in 61%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 13.58 mkL 6.69 mkT 9.04
+
+== level | incurred 10 | kappa 3 | R 20 | 400 draws | CL MSE 37.71e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    37.71 | 1.00 (0.00)
+AR phi-hat (S138)      |    36.00 | 0.95 (0.01)
+L-g, + last g (S138)   |    35.54 | 0.94 (0.03)
+market local level     |    32.18 | 0.85 (0.02)
+level + company phi-hat|    32.52 | 0.86 (0.02)
+market local trend     |    35.73 | 0.95 (0.03)
+trend, no pattern err  |    35.97 | 0.95 (0.03)
+market, true params    |    31.22 | 0.83 (0.02)
+floor: market known    |    26.50 | 0.70 (0.02)
+fit: level model q_eta-hat median 2.1e-3 (0 in 14%); trend model q_eta 5.4e-4, q_zeta 0.0e+0 (q_zeta = 0 in 62%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 12.70 mkL 7.26 mkT 10.81
+
+== level | paid 10 | kappa 1 | R 20 | 400 draws | CL MSE 37.71e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    37.71 | 1.00 (0.00)
+AR phi-hat (S138)      |    36.46 | 0.97 (0.01)
+L-g, + last g (S138)   |    35.23 | 0.93 (0.03)
+market local level     |    30.82 | 0.82 (0.02)
+level + company phi-hat|    30.93 | 0.82 (0.02)
+market local trend     |    34.19 | 0.91 (0.03)
+trend, no pattern err  |    34.39 | 0.91 (0.03)
+market, true params    |    29.97 | 0.79 (0.02)
+floor: market known    |    24.69 | 0.65 (0.02)
+fit: level model q_eta-hat median 2.1e-3 (0 in 13%); trend model q_eta 8.3e-4, q_zeta 0.0e+0 (q_zeta = 0 in 64%); company phi-hat (mkLar) median 0.02; mean-over-companies error squared x1e3: cl 14.34 mkL 7.53 mkT 10.90
+
+== level | paid 10 | kappa 3 | R 20 | 400 draws | CL MSE 41.31e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    41.31 | 1.00 (0.00)
+AR phi-hat (S138)      |    40.94 | 0.99 (0.01)
+L-g, + last g (S138)   |    50.66 | 1.23 (0.05)
+market local level     |    36.17 | 0.88 (0.02)
+level + company phi-hat|    36.68 | 0.89 (0.02)
+market local trend     |    41.94 | 1.02 (0.04)
+trend, no pattern err  |    42.42 | 1.03 (0.04)
+market, true params    |    34.91 | 0.85 (0.02)
+floor: market known    |    27.52 | 0.67 (0.02)
+fit: level model q_eta-hat median 1.8e-3 (0 in 21%); trend model q_eta 2.7e-4, q_zeta 0.0e+0 (q_zeta = 0 in 66%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 15.38 mkL 10.36 mkT 16.12
+
+== trend | incurred 10 | kappa 1 | R 20 | 400 draws | CL MSE 66.78e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    66.78 | 1.00 (0.00)
+AR phi-hat (S138)      |    41.74 | 0.62 (0.02)
+L-g, + last g (S138)   |    29.27 | 0.44 (0.02)
+market local level     |    29.69 | 0.44 (0.02)
+level + company phi-hat|    29.86 | 0.45 (0.02)
+market local trend     |    27.86 | 0.42 (0.02)
+trend, no pattern err  |    27.89 | 0.42 (0.02)
+market, true params    |    27.13 | 0.41 (0.02)
+floor: market known    |    25.10 | 0.38 (0.02)
+fit: level model q_eta-hat median 2.1e-3 (0 in 10%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 62%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 42.93 mkL 5.96 mkT 4.13
+
+== trend | incurred 10 | kappa 3 | R 20 | 400 draws | CL MSE 61.77e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    61.77 | 1.00 (0.00)
+AR phi-hat (S138)      |    47.72 | 0.77 (0.02)
+L-g, + last g (S138)   |    35.26 | 0.57 (0.02)
+market local level     |    33.99 | 0.55 (0.02)
+level + company phi-hat|    34.58 | 0.56 (0.02)
+market local trend     |    32.74 | 0.53 (0.02)
+trend, no pattern err  |    32.93 | 0.53 (0.02)
+market, true params    |    30.87 | 0.50 (0.02)
+floor: market known    |    27.30 | 0.44 (0.02)
+fit: level model q_eta-hat median 1.9e-3 (0 in 15%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 64%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 35.87 mkL 8.21 mkT 6.95
+
+== trend | paid 10 | kappa 1 | R 20 | 400 draws | CL MSE 66.75e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    66.75 | 1.00 (0.00)
+AR phi-hat (S138)      |    48.69 | 0.73 (0.02)
+L-g, + last g (S138)   |    35.09 | 0.53 (0.03)
+market local level     |    32.88 | 0.49 (0.02)
+level + company phi-hat|    33.00 | 0.49 (0.02)
+market local trend     |    30.90 | 0.46 (0.02)
+trend, no pattern err  |    31.03 | 0.46 (0.02)
+market, true params    |    29.71 | 0.45 (0.02)
+floor: market known    |    25.64 | 0.38 (0.02)
+fit: level model q_eta-hat median 1.7e-3 (0 in 13%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 67%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 42.27 mkL 8.47 mkT 6.49
+
+== trend | paid 10 | kappa 3 | R 20 | 400 draws | CL MSE 71.26e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    71.26 | 1.00 (0.00)
+AR phi-hat (S138)      |    58.91 | 0.83 (0.02)
+L-g, + last g (S138)   |    49.36 | 0.69 (0.04)
+market local level     |    40.55 | 0.57 (0.02)
+level + company phi-hat|    40.89 | 0.57 (0.02)
+market local trend     |    38.40 | 0.54 (0.03)
+trend, no pattern err  |    38.86 | 0.55 (0.03)
+market, true params    |    35.40 | 0.50 (0.02)
+floor: market known    |    27.95 | 0.39 (0.02)
+fit: level model q_eta-hat median 2.1e-3 (0 in 19%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 66%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 44.89 mkL 14.31 mkT 12.16
+
+== cycle | incurred 10 | kappa 1 | R 20 | 400 draws | CL MSE 30.37e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    30.37 | 1.00 (0.00)
+AR phi-hat (S138)      |    31.09 | 1.02 (0.00)
+L-g, + last g (S138)   |    31.33 | 1.03 (0.02)
+market local level     |    31.60 | 1.04 (0.01)
+level + company phi-hat|    31.81 | 1.05 (0.01)
+market local trend     |    35.95 | 1.18 (0.03)
+trend, no pattern err  |    35.93 | 1.18 (0.03)
+floor: market known    |    25.55 | 0.84 (0.01)
+fit: level model q_eta-hat median 4.3e-3 (0 in 0%); trend model q_eta 6.5e-5, q_zeta 1.6e-3 (q_zeta = 0 in 20%); company phi-hat (mkLar) median 0.02; mean-over-companies error squared x1e3: cl 6.12 mkL 7.40 mkT 11.75
+
+== cycle | incurred 10 | kappa 3 | R 20 | 400 draws | CL MSE 31.53e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    31.53 | 1.00 (0.00)
+AR phi-hat (S138)      |    32.65 | 1.04 (0.00)
+L-g, + last g (S138)   |    36.75 | 1.17 (0.03)
+market local level     |    35.46 | 1.12 (0.02)
+level + company phi-hat|    35.88 | 1.14 (0.02)
+market local trend     |    43.17 | 1.37 (0.04)
+trend, no pattern err  |    43.17 | 1.37 (0.04)
+floor: market known    |    27.14 | 0.86 (0.01)
+fit: level model q_eta-hat median 4.3e-3 (0 in 2%); trend model q_eta 1.1e-3, q_zeta 8.4e-4 (q_zeta = 0 in 33%); company phi-hat (mkLar) median 0.02; mean-over-companies error squared x1e3: cl 5.82 mkL 9.73 mkT 17.45
+
+== cycle | paid 10 | kappa 1 | R 20 | 400 draws | CL MSE 31.20e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    31.20 | 1.00 (0.00)
+AR phi-hat (S138)      |    32.21 | 1.03 (0.00)
+L-g, + last g (S138)   |    37.49 | 1.20 (0.03)
+market local level     |    35.64 | 1.14 (0.02)
+level + company phi-hat|    35.66 | 1.14 (0.02)
+market local trend     |    44.79 | 1.44 (0.04)
+trend, no pattern err  |    45.09 | 1.45 (0.04)
+floor: market known    |    26.70 | 0.86 (0.01)
+fit: level model q_eta-hat median 4.4e-3 (0 in 0%); trend model q_eta 1.5e-4, q_zeta 1.5e-3 (q_zeta = 0 in 27%); company phi-hat (mkLar) median 0.02; mean-over-companies error squared x1e3: cl 5.91 mkL 10.41 mkT 19.57
+
+== cycle | paid 10 | kappa 3 | R 20 | 400 draws | CL MSE 31.63e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    31.63 | 1.00 (0.00)
+AR phi-hat (S138)      |    33.05 | 1.04 (0.01)
+L-g, + last g (S138)   |    51.48 | 1.63 (0.06)
+market local level     |    39.02 | 1.23 (0.02)
+level + company phi-hat|    39.45 | 1.25 (0.02)
+market local trend     |    58.09 | 1.84 (0.06)
+trend, no pattern err  |    57.72 | 1.82 (0.06)
+floor: market known    |    27.67 | 0.87 (0.01)
+fit: level model q_eta-hat median 4.5e-3 (0 in 3%); trend model q_eta 3.7e-4, q_zeta 9.4e-4 (q_zeta = 0 in 35%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 5.38 mkL 12.88 mkT 31.94
+
+== turn | incurred 10 | kappa 1 | R 20 | 400 draws | CL MSE 25.93e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    25.93 | 1.00 (0.00)
+AR phi-hat (S138)      |    26.74 | 1.03 (0.01)
+L-g, + last g (S138)   |    33.66 | 1.30 (0.02)
+market local level     |    29.67 | 1.14 (0.02)
+level + company phi-hat|    29.89 | 1.15 (0.02)
+market local trend     |    36.22 | 1.40 (0.03)
+trend, no pattern err  |    36.24 | 1.40 (0.03)
+floor: market known    |    25.16 | 0.97 (0.00)
+fit: level model q_eta-hat median 1.5e-3 (0 in 1%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 72%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 2.15 mkL 5.93 mkT 12.48
+
+== turn | incurred 10 | kappa 3 | R 20 | 400 draws | CL MSE 27.19e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    27.19 | 1.00 (0.00)
+AR phi-hat (S138)      |    28.72 | 1.06 (0.01)
+L-g, + last g (S138)   |    40.11 | 1.48 (0.04)
+market local level     |    31.07 | 1.14 (0.02)
+level + company phi-hat|    31.67 | 1.17 (0.02)
+market local trend     |    39.08 | 1.44 (0.03)
+trend, no pattern err  |    39.32 | 1.45 (0.03)
+floor: market known    |    26.33 | 0.97 (0.00)
+fit: level model q_eta-hat median 1.5e-3 (0 in 4%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 78%); company phi-hat (mkLar) median 0.04; mean-over-companies error squared x1e3: cl 2.28 mkL 6.23 mkT 14.24
+
+== turn | paid 10 | kappa 1 | R 20 | 400 draws | CL MSE 27.17e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    27.17 | 1.00 (0.00)
+AR phi-hat (S138)      |    27.58 | 1.02 (0.01)
+L-g, + last g (S138)   |    38.92 | 1.43 (0.04)
+market local level     |    28.99 | 1.07 (0.02)
+level + company phi-hat|    29.16 | 1.07 (0.02)
+market local trend     |    36.95 | 1.36 (0.03)
+trend, no pattern err  |    37.14 | 1.37 (0.03)
+floor: market known    |    25.62 | 0.94 (0.01)
+fit: level model q_eta-hat median 1.3e-3 (0 in 3%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 77%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 2.95 mkL 4.81 mkT 12.77
+
+== turn | paid 10 | kappa 3 | R 20 | 400 draws | CL MSE 29.83e-3 ==
+treatment              | MSE x1e3 | ratio to CL (se)
+CL w·p exchangeable    |    29.83 | 1.00 (0.00)
+AR phi-hat (S138)      |    30.95 | 1.04 (0.01)
+L-g, + last g (S138)   |    58.90 | 1.97 (0.07)
+market local level     |    32.11 | 1.08 (0.02)
+level + company phi-hat|    32.60 | 1.09 (0.02)
+market local trend     |    45.83 | 1.54 (0.04)
+trend, no pattern err  |    47.19 | 1.58 (0.05)
+floor: market known    |    28.46 | 0.95 (0.01)
+fit: level model q_eta-hat median 1.5e-3 (0 in 14%); trend model q_eta 0.0e+0, q_zeta 0.0e+0 (q_zeta = 0 in 74%); company phi-hat (mkLar) median 0.00; mean-over-companies error squared x1e3: cl 3.17 mkL 5.51 mkT 19.24
+
+######## (2) CAS Schedule P workers' comp hold-out (as S138) ########
+
+== CAS workers' comp, paid, ultimate := lag 6; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n  | CL w·p exchang AR phi-hat (S1 L-g, + last g  market local l level + compan market local t trend, no patt | level: sd_eta  | trend: sd_eta sd_zeta | company phi-hat (mkLar)
+6  57 |          36.65          23.12          10.10          16.99          21.18           8.54           8.25 |  0.030         | 0.000  0.017        | 0.98
+7  57 |          42.18          28.38          18.20          18.99          27.04          12.99          13.03 |  0.036         | 0.000  0.014        | 0.98
+8  57 |          30.87          14.11          15.34          16.33          13.36          14.77          14.77 |  0.038         | 0.023  0.000        | 0.98
+9  57 |          19.72          21.09          19.81          20.35          21.33          40.62          40.99 |  0.049         | 0.000  0.043        | 0.98
+market series g-hat (precision-weighted cross-section mean, x1e2) and the premium-weighted mean target (x1e2); mean error (bias, x1e2) by treatment:
+6  g-hat = [71.2 71.3 70.6 68.2 65.0 59.2]  target 47.9  bias cl 18.1  ar 9.5  last0 7.9  mkL 11.5  mkLar 9.0  mkT 6.8  mkT0 6.6
+7  g-hat = [71.1 71.0 69.3 66.7 62.3 55.9 55.4]  target 45.8  bias cl 17.5  ar 8.6  last0 8.1  mkL 8.6  mkLar 8.3  mkT 3.7  mkT0 3.7
+8  g-hat = [71.2 71.0 68.7 65.6 61.7 53.8 52.8 53.6]  target 47.9  bias cl 12.8  ar 2.8  last0 2.6  mkL 4.0  mkLar 2.7  mkT -0.0  mkT0 0.0
+9  g-hat = [72.4 71.6 69.3 65.9 61.6 54.0 51.9 54.3 64.5]  target 52.3  bias cl 7.2  ar 2.9  last0 7.2  mkL 7.6  mkLar 3.5  mkT 16.1  mkT0 16.2
+all cuts (equal weight per cut): MSE x1e3, vs CL w·p and vs AR phi-hat (± paired se over company-cuts):
+  CL w·p exchangeable     32.36   vs CL   0.00 ± 0.00   vs AR  10.68 ± 4.31
+  AR phi-hat (S138)       21.67   vs CL -10.68 ± 4.31   vs AR   0.00 ± 0.00
+  L-g, + last g (S138)    15.87   vs CL -16.49 ± 3.03   vs AR  -5.81 ± 4.05
+  market local level      18.17   vs CL -14.19 ± 2.70   vs AR  -3.51 ± 3.98
+  level + company phi-hat  20.73   vs CL -11.63 ± 4.19   vs AR  -0.94 ± 0.36
+  market local trend      19.23   vs CL -13.13 ± 4.21   vs AR  -2.45 ± 4.85
+  trend, no pattern err   19.26   vs CL -13.10 ± 4.22   vs AR  -2.41 ± 4.86
+
+== CAS workers' comp, paid, ultimate := lag 8; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n  | CL w·p exchang AR phi-hat (S1 L-g, + last g  market local l level + compan market local t trend, no patt | level: sd_eta  | trend: sd_eta sd_zeta | company phi-hat (mkLar)
+8  57 |          35.95          17.19          17.99          19.31          16.30          17.21          17.21 |  0.040         | 0.025  0.000        | 0.98
+9  57 |          23.69          24.96          23.82          25.01          25.43          49.30          49.74 |  0.051         | 0.000  0.045        | 0.98
+market series g-hat (precision-weighted cross-section mean, x1e2) and the premium-weighted mean target (x1e2); mean error (bias, x1e2) by treatment:
+8  g-hat = [74.4 74.7 72.6 69.3 65.2 56.8 55.8 56.6]  target 50.3  bias cl 13.9  ar 3.3  last0 3.1  mkL 4.6  mkLar 3.2  mkT 0.6  mkT0 0.7
+9  g-hat = [75.5 75.1 73.1 70.1 65.6 57.5 55.3 57.7 68.7]  target 54.8  bias cl 8.2  ar 3.9  last0 8.3  mkL 8.9  mkLar 4.5  mkT 18.0  mkT0 18.1
+all cuts (equal weight per cut): MSE x1e3, vs CL w·p and vs AR phi-hat (± paired se over company-cuts):
+  CL w·p exchangeable     29.82   vs CL   0.00 ± 0.00   vs AR   8.74 ± 6.98
+  AR phi-hat (S138)       21.08   vs CL  -8.74 ± 6.98   vs AR   0.00 ± 0.00
+  L-g, + last g (S138)    20.90   vs CL  -8.92 ± 3.72   vs AR  -0.18 ± 6.49
+  market local level      22.16   vs CL  -7.66 ± 3.37   vs AR   1.08 ± 6.45
+  level + company phi-hat  20.87   vs CL  -8.95 ± 6.74   vs AR  -0.21 ± 0.71
+  market local trend      33.25   vs CL   3.43 ± 6.31   vs AR  12.17 ± 8.43
+  trend, no pattern err   33.48   vs CL   3.66 ± 6.35   vs AR  12.40 ± 8.47
+
+== CAS workers' comp, incurred, ultimate := lag 6; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n  | CL w·p exchang AR phi-hat (S1 L-g, + last g  market local l level + compan market local t trend, no patt | level: sd_eta  | trend: sd_eta sd_zeta | company phi-hat (mkLar)
+6  61 |          54.60          31.79          26.41          39.17          31.76          31.68          31.42 |  0.022         | 0.000  0.000        | 0.98
+7  61 |          65.43          45.19          41.99          45.32          44.95          34.16          34.46 |  0.030         | 0.010  0.000        | 0.98
+8  61 |          47.00          21.91          29.90          34.96          22.30          40.43          40.66 |  0.036         | 0.000  0.028        | 0.98
+9  61 |          28.47          15.04          22.97          25.49          14.26          33.18          33.27 |  0.045         | 0.000  0.035        | 0.98
+market series g-hat (precision-weighted cross-section mean, x1e2) and the premium-weighted mean target (x1e2); mean error (bias, x1e2) by treatment:
+6  g-hat = [82.1 83.1 80.8 79.1 76.4 73.9]  target 58.3  bias cl 22.6  ar 16.6  last0 15.1  mkL 18.8  mkLar 16.6  mkT 16.7  mkT0 16.7
+7  g-hat = [81.8 82.5 78.9 76.0 73.4 68.2 70.3]  target 54.7  bias cl 22.5  ar 17.3  last0 16.6  mkL 17.5  mkLar 17.3  mkT 13.9  mkT0 14.1
+8  g-hat = [81.8 82.5 77.7 74.2 69.4 65.4 64.9 68.7]  target 57.3  bias cl 16.6  ar 10.7  last0 10.1  mkL 12.4  mkLar 10.8  mkT 14.4  mkT0 14.5
+9  g-hat = [81.9 82.6 77.7 74.0 68.8 60.6 61.5 63.5 68.6]  target 62.9  bias cl 8.0  ar 3.9  last0 2.8  mkL 5.7  mkLar 4.0  mkT 10.5  mkT0 10.5
+all cuts (equal weight per cut): MSE x1e3, vs CL w·p and vs AR phi-hat (± paired se over company-cuts):
+  CL w·p exchangeable     48.88   vs CL   0.00 ± 0.00   vs AR  20.39 ± 4.43
+  AR phi-hat (S138)       28.48   vs CL -20.39 ± 4.43   vs AR   0.00 ± 0.00
+  L-g, + last g (S138)    30.32   vs CL -18.56 ± 3.11   vs AR   1.83 ± 3.71
+  market local level      36.24   vs CL -12.64 ± 2.16   vs AR   7.75 ± 3.70
+  level + company phi-hat  28.32   vs CL -20.56 ± 4.39   vs AR  -0.16 ± 0.16
+  market local trend      34.86   vs CL -14.01 ± 3.08   vs AR   6.38 ± 4.00
+  trend, no pattern err   34.95   vs CL -13.93 ± 3.07   vs AR   6.47 ± 4.00
+
+== CAS workers' comp, incurred, ultimate := lag 8; price accident year c+1 from years 1..c; premium-weighted MSE x 1e3 ==
+c  n  | CL w·p exchang AR phi-hat (S1 L-g, + last g  market local l level + compan market local t trend, no patt | level: sd_eta  | trend: sd_eta sd_zeta | company phi-hat (mkLar)
+8  61 |          48.79          23.88          31.59          36.87          24.18          42.30          42.53 |  0.036         | 0.000  0.028        | 0.98
+9  61 |          47.46          35.59          42.58          44.92          34.45          52.47          52.55 |  0.046         | 0.000  0.037        | 0.98
+market series g-hat (precision-weighted cross-section mean, x1e2) and the premium-weighted mean target (x1e2); mean error (bias, x1e2) by treatment:
+8  g-hat = [81.1 82.6 77.6 74.1 69.3 65.5 64.9 68.9]  target 57.0  bias cl 16.7  ar 11.1  last0 10.3  mkL 12.6  mkLar 11.1  mkT 14.6  mkT0 14.7
+9  g-hat = [81.1 82.7 77.7 73.9 68.7 60.6 61.5 63.5 68.8]  target 63.3  bias cl 7.5  ar 3.6  last0 2.4  mkL 5.3  mkLar 3.7  mkT 10.2  mkT0 10.2
+all cuts (equal weight per cut): MSE x1e3, vs CL w·p and vs AR phi-hat (± paired se over company-cuts):
+  CL w·p exchangeable     48.13   vs CL   0.00 ± 0.00   vs AR  18.39 ± 6.01
+  AR phi-hat (S138)       29.73   vs CL -18.39 ± 6.01   vs AR   0.00 ± 0.00
+  L-g, + last g (S138)    37.09   vs CL -11.04 ± 3.48   vs AR   7.35 ± 5.82
+  market local level      40.90   vs CL  -7.23 ± 2.21   vs AR  11.16 ± 5.52
+  level + company phi-hat  29.32   vs CL -18.81 ± 5.92   vs AR  -0.42 ± 0.37
+  market local trend      47.39   vs CL  -0.74 ± 1.74   vs AR  17.66 ± 5.78
+  trend, no pattern err   47.54   vs CL  -0.59 ± 1.73   vs AR  17.81 ± 5.79

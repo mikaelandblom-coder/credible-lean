@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- [ ] Finding 90 (2026-12-07, S139): with the Finding 89 paragraph: a market factor common to companies (fitted local level) prices next year's loss better where the market drifts, worse in an underwriting cycle; on CAS paid the market, on incurred company drift; no fitted trend. Cite `\study{139}`.
 - [ ] Finding 89 (2026-12-07): estimated ultimates as pricing data: CL loss ratios with volume `w × share developed`; BF/Benktander are recodes of CL (double shrink if fed as independent); treating young years as exact costs up to about 2× MSE on paid *with known parameters and exchangeable years*; S137: fitted, the order is lost at three-year histories, and on CAS paid "as exact" is 1–2% better than `w·p` (persistent year effects), BF 17–21% worse. A paragraph bridging §8.4 (reserving) and the pricing sections, once the U5 study lands.
 - Finding 83 (2026-12-06): on a run-off triangle by cover × layer, fit each cover's layers jointly (3 × 3) unless the level spread is tiny; the chain ladder is a BS mean over development months. A sentence in §8.4 (reserving) next to Finding 63.
 - Finding 84 (2026-12-06): on a triangle by cover × layer, estimate the noise covariance of a cover's layers before blending them (ignoring it credits shared noise as level); within-month noise fails when increments come from one set of reported claims.

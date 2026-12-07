@@ -102,6 +102,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 30 | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
+| 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
@@ -2020,3 +2021,27 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Qualified again by S138 (2026-12-07, `studies/runs/ultimates-persist.js`, target T7):** pricing with the Core BLUP whose `K = K_level(φ̂) + diag(σ̂²/(w p̂))`, φ̂ fitted from the triangles (variogram, no hand-set number), beats both exchangeable CL `w·p` and "as exact"
    in only 5 of 27 simulated AR(1) worlds (ten-year histories, κ = 1, φ ≥ 0.5) and loses at κ = 10 and at three years (estimating ν², φ costs more than it saves). On CAS it more than closes the S137 gap (MSE ×10³ paid 32.4 → 21.7, incurred 48.9 → 28.5; −10.7 ± 8.0 and −20.4 ± 6.9 paired s.e.),
    but φ̂ = 0.98 in every fit: the gain is a common market movement (falling loss ratios; the last market level forecasts it as well, paid 15.9), not company-level year persistence, and the four cuts hold one market path. Read the "never treat young years as exact" advice as: right for the noise volume, silent on the level covariance.
+
+90. **A market factor in the pricing BLUP: no fitted ranking for every world** (2026-12-07, study S139, `studies/runs/ultimates-market.js`; PLAN-ultimates U5 / T7 follow-up; → 89).
+   *Question.* S138 found the CAS gain of a fitted year-persistence to be mostly a market movement common to companies. Does pricing with a fitted market term
+   (`L_{r,s} = x_s'β + Θ_r + g_s + δ_{r,s} + ε_{r,s}`, `g` a local level or local linear trend common to companies, Ledolter & Lee 1993) beat the exchangeable
+   price in general?
+   **Exact (variances known):** the price is `Core.blup` (universal kriging, the initial level and slope as fixed effects) with
+   `K = τ²(I_R ⊗ 11ᵀ) + (11ᵀ_R ⊗ G) + ν²Φ + diag(s²/(w p)) (+ the pooled pattern's error)`, `K ≻ 0` because a PSD sum plus a positive diagonal. It is optimal in every world with those moments, and a wrong `G` costs `(c − c*)ᵀΣ(c − c*)`
+   (`Core.blup_optimal`, `Core.predMse_sub_blup_le_of_misspec`). No new theorem. The market's share of the error is common to every company, so it does not
+   shrink with the number of companies `R`. A paired standard error over companies (S138, S139 on CAS) misses it, and one market history is one draw.
+   **No ranking with fitted variances (counterexample).** Let `R → ∞`, so the market path `g_1..g_J` is seen without error. An unbiased market forecast is `aᵀg` with
+   `Σa = 1`: the fitted local level tends to `a = e_J` (the last level) and the exchangeable price to `a = 1/J` (the mean). On a path that returns to its mean
+   (`g_{J+1} = ḡ`) the exchangeable price is exact and the local level errs by `(g_J − ḡ)²`. On a random walk with `g_{J+1} = g_J` it is the other way. Ten years of one path
+   do not identify which `G` holds: in an 8-year cycle (amplitude 0.10, random phase), REML fits a random walk (`q̂_η > 0` in 97–100% of draws). Simulated
+   (R = 20, J = 10, τ = 0.1, ν = 0.15; MSE ratio to exchangeable CL `w·p`): local level 0.81–0.88 (random-walk market), 0.44–0.57 (trend market), 1.01–1.03
+   (none), **1.04–1.23 (cycle), 1.07–1.14 (turn back to the mean)**. A fitted local linear trend: 0.42–0.54 in the trend world, **1.18–1.84 in the cycle**,
+   1.36–1.54 at the turn. So no fitted market treatment beats the exchangeable price in every world, and none loses in every world.
+   **CAS (S138's hold-out):** local level paid 18.2 vs 32.4 (cl), incurred 36.2 vs 48.9. At the one turn in the data (paid cut 9: the youngest year's market point jumps
+   10 points and the next year does not follow) the trend doubles the exchangeable MSE (40.6 vs 19.7). Company φ̂ stays at the ceiling (0.98) after the market is
+   removed, while the simulation gives φ̂ ≈ 0 when there is no company persistence. So on incurred the extra gain is company drift (market level + φ̂ 28.3, the same as S138's φ̂
+   alone, 28.5), and on paid it is the market (level alone best). This corrects S138's reading for incurred.
+   **For practice:** with peers' or segments' triangles, add the market as a fitted local level (the robust choice: −12% to −56% where the market drifts, +1% to +3%
+   where there is none, +4% to +23% in an 8-year cycle). Add a company persistence when it fits at its ceiling. Do not extrapolate a fitted market trend from ten years
+   (Venezian 1985: trend ratemaking produces cycles). Which of these wins is a statement about the market's covariance, which one history cannot settle.
+

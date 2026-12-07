@@ -2477,3 +2477,19 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
 - Nothing found stating the lossless reduction of a year's cells to its CL ultimate (Finding 89 (i)) as a pricing fact;
   it is the GLS reading of CL (CL is the GLS level when the variance is proportional to the pattern, `notes/ultimate-se.md`
   §3). Open access not checked; nothing fetched.
+
+### 10bc. A market factor common to companies in the pricing step (2026-12-07, for S139, PLAN-ultimates U5 / T7 follow-up; SciSpace, abstracts only; §10c above for evolutionary credibility)
+- Ledolter & Lee (1993), *Analysis of many short time sequences: forecast improvements achieved by shrinkage*, J. Forecasting:
+  `y_it = μ_t + δ_i + ε_it` with `μ_t` a random walk common to all groups, `δ_i` the group offset. **Used**: S139's model is
+  this one with chain-ladder volumes `w·p` (Finding 89), a fitted local level or local linear trend for `μ_t` (Harvey's
+  structural models, §10b), an optional per-company AR(1) (Rao & Yu 1994, §10c) and the pooled pattern's error in `K`.
+  The fit by REML on the cross-section means is ours; not read in full.
+- El-Bassiouni (1993), *A mixed model for loss ratio analysis*, IME: loss ratios as company + random time effects, variance
+  `∝ 1/volume`, maximum likelihood. The exchangeable-time special case of the same model. Not read.
+- Venezian (1985), *Ratemaking methods and profit cycles in property and liability insurance*, JRI: ratemaking by regressing
+  loss ratios on time *produces* a quasi-cycle in profit margins. **Used** as the warning that matches S139's cycle world:
+  a fitted trend forecast is the worst of the market treatments when the market turns. Lamm-Tennant, Starks & Stokes (1992,
+  JRI), an empirical Bayes loss-ratio estimator, cite the US underwriting cycle at about six years (S139 uses eight).
+  Wang, Major & Pan (2010, CAS) model the cycle by regime switching; Grace (2023) finds firm-level loss-ratio dynamics heterogeneous. Not used.
+- Shi & Hartman (2016, NAAJ), *Credibility in loss reserving*: borrowing strength across insurers' triangles. Not used
+  (reserving side; S139 borrows only the market level).

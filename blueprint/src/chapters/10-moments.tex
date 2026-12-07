@@ -1069,6 +1069,19 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   histories and low credibility constant, and on CAS its gain is a common market movement (fitted persistence at the ceiling), not company-level persistence.
 \end{remark}
 
+\begin{remark}[Finding 90: a market factor in the pricing step]\label{rem:market_factor}
+  \uses{thm:Blup_optimal, cor:Blup_misspec}
+  A market level $g_s$ common to all companies of an accident year (a local level or local linear
+  trend, initial level and slope as fixed effects) adds $11^T\otimes G$ to $K$, so with known
+  variances the price is the universal-kriging predictor of Theorem~\ref{thm:Blup_optimal}, and a
+  wrong $G$ costs the quadratic form of Corollary~\ref{cor:Blup_misspec}. Its error is common to every
+  company, so it does not shrink with their number. With fitted variances no ranking holds in
+  every world: with the market seen exactly, the local level forecasts the last level and the
+  exchangeable price the mean, and each is exact on a path the other misses. Study S139 finds the
+  fitted local level $12$--$56\%$ better where the market drifts and $4$--$23\%$ worse in an
+  eight-year cycle, and a fitted trend up to $84\%$ worse when the market turns.
+\end{remark}
+
 \begin{theorem}[Nested designs]\label{thm:Blup_nested}
   \lean{Credibility.Core.blup_eq_blup_iff_of_nested, Credibility.Core.predMse_blup_nested}
   \leanok

@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 90 (2026-12-07, S139): if the U5 app step lands, its pricing card could offer "market level (fitted)" beside exchangeable; not before the U5 switch exists. Tracked in `studies/PLAN-ultimates.md` U5.
 - Finding 89 (2026-12-07): the U5 app step (switch "cohorts' ultimates are estimated" in Regions / Monthly: CL loss ratios with volume `w·p̂` and the pattern-error covariance against the level) is tracked in `studies/PLAN-ultimates.md` U5.
 - Ultimates for pricing (owner, 2026-12-07): the plan with chat-sized steps R1–R7 (refactors) and U1–U8 (own triangle, accident years and current year, no hand-set φ, spread on ultimates, ultimates into pricing) is `studies/PLAN-ultimates.md`; it reopens only what the pricing use needs of the parked pooled-reserving thread.
 - *Done* (2026-12-07, Finding 87): the slice panel offers the power noise shape (checkbox shown on the coupled draw with auto noise), the fitted γ per slice (this draw and the limit) and the Monte Carlo errors with it; predicted column = the limit's err (not risk's price, useless there). Opt-in.
