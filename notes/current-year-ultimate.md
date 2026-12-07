@@ -90,9 +90,26 @@ Reading for practice: with two years of monthly data, price the unearned months 
 earned months' CL ultimates; condition (BLUP) only when φ is pinned by something else (an external index, a longer history), or late
 in the year. Not a statement for every world: the exact gap is ≥ 0 always; the ranking with a fitted φ̂ is this world's.
 
+## 5b. S141: φ from the index, the middle predictor, Y = 3 (numbers in `studies/runs/current-year-index-middle-Y{2,3}.out.txt`)
+
+Same grid with a 5-year external index (noise γ, ending with the last full data year). `estimatedIndex`: the estimated BLUP with φ̂ from
+the index. `middle` (`middleWeights`): unearned months at the plain season mean; earned months by the BLUP over the cells of the earned
+calendar months under the working covariance `B + δ s²/(w p̂) + Σ̂` (`B = Â + Ĉ`, months uncorrelated): shrinks each young earned ratio
+towards its season mean by volume, borrows the same month of the other cohorts, ignores where the factor is. Unbiased for any working
+covariance (`Xᵀd = x₀`); exact MSE = `M.predMse` under the true tables; ≥ BLUP, = unconditional on fully developed data.
+
+- **Exact (known pattern, Y = 2):** the middle predictor takes about 33% / 57% / 85–90% of the BLUP's gain at k = 1 / 4 / 11.
+- **Y = 2 fitted (gap to unconditional):** profile BLUP loses 11–37% at k ≤ 4, ties at k = 8, wins 2–8% at k = 11; index BLUP ties at
+  k ≤ 4 and wins 4–11% at k = 8–11; middle never loses beyond noise, +0…+14%.
+- **Y = 3:** profile loses 11–14% only at k = 1, ties k = 4–8, wins late; index wins from k = 4 (5–13%); middle +0…+18%, most late with a slow pattern.
+- The middle predictor's MSE barely changes when its tables are fitted at the true φ: it does not depend on φ̂.
+- Individual gaps have paired s.e. of 1–4% of the MSE: the pattern across rows is the result.
+
+Practice: index or three years of data → BLUP; otherwise the middle predictor rather than the plain unconditional. This world only
+(J = 4, φ = 0.6, index noise γ).
+
 ## 6. Open
 
-- φ from the external index (`Monthly.fit` `phiMethod: 'index'`, `world.index`) or Y = 3: does the fitted BLUP recover the exact gain?
-- A middle predictor: unconditional for the unearned months but the earned months shrunk (BLUP restricted to the earned cells and the
-  season mean), which needs only `s²` and `p̂`, not φ: the exact numbers suggest it takes most of the gain.
+- Index quality: a shorter or noisier index, φ near 1; whether φ̂ from the index plus Y = 3 beats either alone.
+- A middle predictor that also uses the factor through a φ-free shrinkage of the unearned months (the BLUP's remaining gain at k ≥ 8).
 - The MINQUE offset with `Σ` and the first-order `Σ` remain not proved (as in the next-12-month stream).
