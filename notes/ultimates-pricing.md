@@ -186,6 +186,12 @@ observation in these cases, not a general statement.
   also moves next year's loss, so `Cov(error, Y) ≠ 0`. Then even the CL error is not
   "level-free" for pricing. The Core handles it once the covariance is modelled (it is `ℓ_x`);
   this repo has no model of it (Braun 2004; Bühlmann & Moriconi 2015's diagonal effects, §10bb).
+- **A pattern pooled over cohorts** (Finding 91, S143). In a pricing step across cohorts (regions) whose CL ratios use one
+  pattern fitted on all of them, the pattern error is, to first order, a factor common to the cohorts: loadings their
+  levels `m_j`, `Γ_{ts} = v_{min(t,s)}` with `v_t = Σ_{k≥a_t}(S_k/M_k²)(1/Y_k − 1/Y_{k+1})` (zero for developed years, largest
+  for the newest), uncorrelated with the CL ratios' own noise under proportional variance. A shock fit reads part of it as
+  `Ĉ > 0` (`Factor.crossHat_factor_unbiased`); with equal levels and volume profiles it is `c·11ᵀ` on the cohort means and
+  leaves the BLUP unchanged but adds `c` to every cohort's MSE. Per-cohort patterns have no cross term.
 - **Lean:** T5 (the lifting lemma, Core level, `Blup.lean`) and T6 (the CL/BF error covariances,
   moment layer, `BenktanderMoments.lean`). Both are for a chat in the lean environment.
 - **App** (PLAN-ultimates U5, app step): in the Regions / Monthly worlds, a switch "cohorts'

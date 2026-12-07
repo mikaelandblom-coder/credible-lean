@@ -828,6 +828,20 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   $\varphi = 0$ (a rank-one shock, $C + \gamma\lambda\lambda^\top$) and a constant factor ($C$).
 \end{remark}
 
+\begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
+  \uses{thm:Factor_shock_bias}
+  When each cohort's newest periods are chain-ladder loss ratios from one pattern fitted on all
+  cohorts, the pattern error is, to first order and under variance proportional to the pattern,
+  a factor with loadings $\lambda_j = m_j$ (the cohorts' levels) and nested
+  $\Gamma_{ts} = v_{\min(t,s)}$, zero for developed years and largest for the newest, uncorrelated
+  with the process noise (derivation in \texttt{FINDINGS.md}, not in Lean). So
+  Theorem~\ref{thm:Factor_shock_bias} applies: with no shock ($C = 0$), $\hat C_{ij}$ estimates
+  $m_im_j\sum_t(e_t - a_i)^\top\Gamma(e_t - a_j)/\sum_t d_{ijt} > 0$ (two cohorts, two ages, equal
+  weights: $m^2v_T/2$). A pattern fitted per cohort is the per-cohort part $G_j$ instead and leaves
+  $\hat C_{ij}$, $i \ne j$, unbiased. With equal loadings and weights the pooled term is $c\,\mathbf 1\mathbf 1^\top$ on
+  the cohort means and does not change the BLUP's weights, only its error.
+\end{remark}
+
 \begin{lemma}[Regrouping a bilinear double sum]\label{lem:sum_mul_sum_bilin}
   \lean{Credibility.Factor.sum_mul_sum_bilin}
   \leanok

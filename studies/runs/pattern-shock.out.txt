@@ -1,0 +1,52 @@
+S143, 40000 draws
+
+two ages, T = 2: J = 2, T = 2, w = 1000, s2 = 1, m = 0.7, 0.7, pooled pattern, weights equal
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   0.05/0.00  -0.21/0.00   (x1e-4)
+   0.03/0.00  7.41/7.50   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 7.50e-4 vs own noise s2/(w p) = 25.00e-4
+  E C^_12 (true C = 0): simulated 3.826 ± 0.108 e-4, first order 3.750e-4
+
+paid 10 years: J = 2, T = 10, w = 1000, s2 = 1, m = 0.7, 0.7, pooled pattern, weights equal
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   2.31/2.24  1.81/2.24  2.18/2.24   (x1e-4)
+   2.22/2.24  3.01/3.41  3.49/3.41   (x1e-4)
+   2.18/2.24  3.65/3.41  7.44/7.58   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 7.58e-4 vs own noise s2/(w p) = 125.00e-4
+  E C^_12 (true C = 0): simulated 1.092 ± 0.077 e-4, first order 1.135e-4
+
+paid 10 years: J = 2, T = 10, w = 1000, s2 = 1, m = 0.7, 0.7, pooled pattern, weights wp
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   1.86/2.24  2.46/2.24  2.79/2.24   (x1e-4)
+   2.11/2.24  3.02/3.41  4.49/3.41   (x1e-4)
+   2.40/2.24  3.27/3.41  7.79/7.58   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 7.58e-4 vs own noise s2/(w p) = 125.00e-4
+  E C^_12 (true C = 0): simulated 1.171 ± 0.081 e-4, first order 1.255e-4
+
+paid 10 years: J = 2, T = 10, w = 1000, s2 = 1, m = 0.6, 0.8, pooled pattern, weights equal
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   2.21/2.19  2.32/2.19  2.27/2.19   (x1e-4)
+   2.20/2.19  3.28/3.34  3.81/3.34   (x1e-4)
+   2.75/2.19  3.01/3.34  7.16/7.42   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 7.42e-4 vs own noise s2/(w p) = 125.00e-4
+  E C^_12 (true C = 0): simulated 1.102 ± 0.078 e-4, first order 1.112e-4
+
+incurred 10 years: J = 2, T = 10, w = 1000, s2 = 1, m = 0.7, 0.7, pooled pattern, weights equal
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   0.47/0.46  0.59/0.46  0.40/0.46   (x1e-4)
+   0.62/0.46  0.64/0.70  0.78/0.70   (x1e-4)
+   0.53/0.46  0.70/0.70  1.67/1.54   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 1.54e-4 vs own noise s2/(w p) = 33.33e-4
+  E C^_12 (true C = 0): simulated 0.208 ± 0.026 e-4, first order 0.231e-4
+
+paid 10 years: J = 10, T = 10, w = 1000, s2 = 1, m = 0.7, 0.7, pooled pattern, weights equal
+  Cov(e_1t, e_2s), newest years (rows t, columns s): simulated / first order m1 m2 Gamma
+   0.71/0.45  0.79/0.45  0.83/0.45   (x1e-4)
+   0.82/0.45  0.42/0.68  0.76/0.68   (x1e-4)
+   0.94/0.45  0.14/0.68  2.24/1.52   (x1e-4)
+  newest year: pattern shock m^2 Gamma_TT = 1.52e-4 vs own noise s2/(w p) = 125.00e-4
+  E C^_12 (true C = 0): simulated 0.291 ± 0.075 e-4, first order 0.227e-4
+
+paid 10 years: J = 2, T = 10, w = 1000, s2 = 1, m = 0.7, 0.7, per-cohort pattern, weights equal
+  Cov(e_1T, e_2T) simulated -0.11e-4 (first order 0)
+  E C^_12 (true C = 0): simulated 0.008 ± 0.081 e-4, first order 0.000e-4

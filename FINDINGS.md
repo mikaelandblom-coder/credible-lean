@@ -103,6 +103,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
+| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock, the BLUP's weights do not see it under equal loadings → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
@@ -2044,4 +2045,39 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **For practice:** with peers' or segments' triangles, add the market as a fitted local level (the robust choice: −12% to −56% where the market drifts, +1% to +3%
    where there is none, +4% to +23% in an 8-year cycle). Add a company persistence when it fits at its ceiling. Do not extrapolate a fitted market trend from ten years
    (Venezian 1985: trend ratemaking produces cycles). Which of these wins is a statement about the market's covariance, which one history cannot settle.
+
+91. **A development pattern pooled over cohorts is a common factor in their chain-ladder loss ratios; a fitted `Ĉ` (or `ρ̂`) reads part of it** (2026-12-07, study S143, `studies/runs/pattern-shock.js`; derivation below and `notes/ultimates-pricing.md` §7; → 23, 26, 89).
+   *Question* (paper, "What is not settled"): when cohorts' newest periods are CL loss ratios from one pattern fitted on the whole portfolio, does the pattern error act as a
+   shock common to the cohorts, so that a fitted `ρ̂`, or the shock `C` of Handbook "Shock plus process noise", partly measures pattern error? Nothing in the repo or
+   in the literature searched (`studies/literature.md` §10bd) treats the cross-cohort version: Finding 88 / S136 and Finding 89 §5 treat correlation across accident
+   years *within* one triangle, and the app fits a pattern per cohort (`studies/PLAN-ultimates.md`, U5: "Not done: a pooled pattern across regions").
+   **Setting.** Cohorts `j = 1..J` (regions), accident years `t = 1..T` (oldest first, ages `a_t`), each cohort its own triangle under Finding 89's additive model with
+   variance proportional to the pattern (`Var X_{j,t,k} = w_{jt} s_j² y_k`, cells independent given the levels), level `m_j` (mean loss ratio). The pricing data are the CL
+   loss ratios `μ̂_{jt} = C_{j,t,a_t}/(w_{jt} p̂_t)`, with `p̂` from link ratios `f̂_k` **pooled** over every cohort, or fitted **per cohort**.
+   **(i) First order: the pattern error is a factor with known `Γ` (derivation, not in Lean).** Write `δ_t = (p̂_t − p_t)/p_t ≈ −Σ_{k≥a_t}(f̂_k − f_k)/f_k`. Then
+   `μ̂_{jt} − L_{jt} ≈ ε_{jt}/(w_{jt}p_t) − m_j δ_t`, with `ε` the year's own noise (variance `w s² p`, Finding 89). Three exact facts about the numerators
+   `N_k = Σ (C_{k+1} − f_k C_k)` make the rest clean: (a) their level part is `0` (Finding 89 §5); (b) under proportional variance `Cov(N_k, C_{t,a})` = `w s²(y_{k+1} − (f_k − 1)Y_k)` = `0`
+   for every year's latest cumulative (`f_k − 1 = y_{k+1}/Y_k`), so the CL ratios' own noise is uncorrelated with every `δ`; (c) `Cov(N_k, N_l) = 0` for `k ≠ l` (Mack's
+   uncorrelated factors, the same identity). With the denominators at their means this gives
+   `Cov(μ̂_{it}, μ̂_{js}) = δ_{ij}δ_{ts} s_j²/(w_{jt}p_t) + m_i m_j Γ_{ts}`, `Γ_{ts} = v_{min(t,s)}`, `v_t = Σ_{k≥a_t} (S_k/M_k²)(1/Y_k − 1/Y_{k+1})`,
+   `S_k = Σ w s²`, `M_k = Σ m w` over the cells that enter `f̂_k` (all cohorts if pooled, cohort `j` alone if not). With equal volumes `W` per factor, `m²v_t = s²(1/p_t − 1)/W`.
+   So the **pooled** pattern adds the factor term of the factor model (Handbook "The factor model") with loadings `λ_j = m_j` and a nested `Γ`: zero for developed years,
+   growing to the newest year, the same draw for every cohort. **Per-cohort** patterns add the same shape cohort by cohort (the per-cohort part `G_j` of that model, about `J` times
+   larger) and **no** cross-cohort term. Checked by Monte Carlo (S143): simulated cross-cohort covariances match `m_i m_j Γ_{ts}` within noise (e.g. newest year 7.44 vs 7.58 ×10⁻⁴); per-cohort patterns give −0.11 ×10⁻⁴ (first order 0).
+   **(ii) The shock fit reads it (proved given (i)).** By `Factor.crossHat_factor_unbiased` (blueprint `thm:Factor_shock_bias`), for `i ≠ j`
+   `E Ĉ_{ij} = C_{ij} + m_i m_j Σ_t (e_t − a_i)ᵀΓ(e_t − a_j)/Σ_t d_{ijt}`. **Counterexample to "Ĉ measures a market shock":** `C = 0`, two cohorts, two ages (`p = 0.4` for the
+   newest year), equal weights: `E Ĉ_{12} = m² v_T/2 > 0` (S143: 3.83 ± 0.11 vs 3.75 ×10⁻⁴). Per-cohort patterns give `E Ĉ_{ij} = 0` (S143: 0.01 ± 0.08), and their error lands in
+   `Ĉ_jj` and `ŝ_j²`. Size (S143, `w = 1000`, `s² = 1`, `m = 0.7`, `T = 10`): the spurious `Ĉ_{12}` is 0.11 of a developed year's noise `s²/w` on a paid pattern with `J = 2`,
+   0.02 with `J = 10` or on incurred, 0.38 with two ages: small at many cohorts, not small for two or three cohorts on paid data. **The shock fit sees only part of it:** demeaning
+   each cohort removes the part of `Γ` its years share (Finding 26's mechanism), so over ten years the shock table books `(aᵀa)·m²B` = 14% of the pattern's true covariance
+   of the cohort means `m² aᵀΓa` (paid and incurred alike; 100% with two ages and one undeveloped year).
+   **(iii) What it costs the BLUP (proof sketch, not in Lean).** If the loadings are equal (`m_j = m`) and every cohort has the same period weights `a`, the pooled pattern adds
+   `c·11ᵀ`, `c = m² aᵀΓa`, to the covariance of the cohort means. With the collective mean estimated (design `1`, `Σc = 1`), `K c* − ℓ = 1γ` gives `(K + c11ᵀ)c* − ℓ = 1(γ + c)`,
+   so the BLUP is unchanged (Finding 5's mechanism: `zⱼ = τ²/(τ² + σⱼⱼ − c)` sees only differences), and every cohort's MSE rises by the full `c`: the pattern error
+   does not average out over cohorts, it shrinks only with the pooled volume. Unequal levels or volume profiles tilt the weights by a term of order `Var(m_j)` (not computed).
+   **For practice:** a nonzero `Ĉ` or `ρ̂` fitted on CL loss ratios from a pooled pattern is not evidence of a market shock: subtract `m_i m_j B` (computable from the triangle,
+   (i)) before reading it as one, or fit on developed years only. In the pricing `K`, enter the pattern error as the factor term `m mᵀ ⊗ Γ` (pooled) or per cohort, not as part of `C`.
+   It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
+   **Not covered:** cohorts whose true patterns differ (pooling then adds a bias, the price of the smaller variance); the diagonal split of the pattern error between `Ĉ_jj`
+   and `ŝ_j²`; a calendar effect on the latest diagonal (Finding 88), which is a real common shock with the same time profile and is not separated from this one here.
 

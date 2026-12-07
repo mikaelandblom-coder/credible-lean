@@ -2493,3 +2493,16 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   Wang, Major & Pan (2010, CAS) model the cycle by regime switching; Grace (2023) finds firm-level loss-ratio dynamics heterogeneous. Not used.
 - Shi & Hartman (2016, NAAJ), *Credibility in loss reserving*: borrowing strength across insurers' triangles. Not used
   (reserving side; S139 borrows only the market level).
+
+### 10bd. A pooled development pattern as a common shock across cohorts (2026-12-07, for Finding 91; SciSpace and alphaXiv, abstracts only)
+- Braun (2004), Merz & Wüthrich (2007, 2008 NAAJ), Zhang (2010, IME), Portugal (2023, Variance): multivariate chain ladder
+  for correlated triangles, with each triangle's own (or SUR-linked) factors and the correlation put in the process. Not used:
+  they model correlation of the data, not the correlation that one shared factor estimate puts into several segments' estimates.
+- Avanzi, Taylor & Wong (2016, ASTIN Bulletin), *Correlations between insurance lines of business: an illusion or a real
+  phenomenon?*: measured correlations between lines can be artefacts of the model (common drivers left in the residuals).
+  **Used** as the closest precedent in spirit for Finding 91 (ii): a fitted cross-cohort correlation partly produced by the
+  estimation, here by a shared pattern. Not read in full.
+- Ajne (1994) and Fuchs (2014, SAJ), consistency of CL for a portfolio and its subportfolios: when pooled and per-segment
+  CL agree (point estimates only). Not used.
+- Nothing found on the parameter error of a pattern pooled over segments as a cross-segment shock in a credibility or
+  pricing fit, or on pooled versus per-segment patterns as a variance/correlation trade-off. Open access not checked; nothing fetched.

@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 91 (2026-12-07, S143): the Estimated ultimates cards fit a pattern per cohort; a "pooled pattern" option would need the factor term `m mᵀ ⊗ Γ` in `K` (not in `C`) and a note that a fitted shock on CL ratios partly reads pattern error. Only if the owner wants the pooled option.
 - Finding 90 (2026-12-07, S139): if the U5 app step lands, its pricing card could offer "market level (fitted)" beside exchangeable; not before the U5 switch exists. Tracked in `studies/PLAN-ultimates.md` U5.
 - Finding 89 (2026-12-07): the U5 app step is done for Regions (card "Estimated ultimates", `app/ultimates.js`) and for Monthly (same card title in the Monthly tab, `app/monthly-ultimates.js`; see `studies/PLAN-ultimates.md` U5).
 - Ultimates for pricing (owner, 2026-12-07): the plan with chat-sized steps R1–R7 (refactors) and U1–U8 (own triangle, accident years and current year, no hand-set φ, spread on ultimates, ultimates into pricing) is `studies/PLAN-ultimates.md`; it reopens only what the pricing use needs of the parked pooled-reserving thread.
