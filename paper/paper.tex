@@ -2840,8 +2840,54 @@ triangle the plug-in weight did not beat Benktander's $Z = p$ unless $Z^\ast \ge
 it by far, and clipped at 1 it never beats chain ladder (\finding{80}, \study{132}, \study{133}).
 Report BF, $Z = p$ and chain ladder next to a fitted weight.
 
-\see{\hb{res:bfcl}{99}, \hb{res:bfclCells}{100}, \hb{res:bfclPlugIn}{101}, \hb{res:bfclPooled}{102}, \hb{res:bfclMinque}{103} ·
-\finding{76}--\finding{80} · \study{131}--\study{133}.}
+\paragraph{A triangle by cover and layer.} Split a run-off triangle by cover and layer and the
+development months play the part of the years: an increment divided by its volume estimates the
+accident month's ultimate with noise that shrinks with the volume, and the chain ladder is their
+volume-weighted mean, a Bühlmann--Straub mean with noise proportional to $1/(w\,p)$ (\finding{83}).
+Each slice is then a cohort of the matrix blend, and a cover's layers are best fitted jointly ($3 \times 3$)
+unless the spread between levels is tiny. Their noise covariance has to be estimated first: a claim
+hits several layers in one month, and ignoring that credits shared noise as level (\finding{84}).
+When incurred is built from reported claims the noise persists across development months, and the
+within-month residuals see only $1/6$ to $1/200$ of it, so every weight built on them is too
+optimistic. Test those residuals for serial correlation; if it is there, fit the noise scale across
+accident months (\finding{85}), with a shape $\text{scale}\cdot p^{\gamma}/(\text{volume}\cdot p)$ and one
+exponent per segment: the fits then halve their error and reach Cape Cod at 18 months
+(\finding{87}). On claim-count incurred the fit's cost is mostly that shape over maturity, not its
+estimation, and its first-order price overstates at 18 months (\finding{86}). All five are
+numerical or derived, with no Lean statement.
+
+\paragraph{A standard error for every ultimate.} In the additive model, where the noise adds to the
+ultimate, the blend's error is a prior part (what Bornhuetter--Ferguson pays), the seen noise times
+$(1-p)/p$ (what chain ladder pays) and the unseen noise, which both pay
+(\hb{res:ultErr}{104}); one delta method adds the parameter error and the correlation between
+accident years (\hb{res:ultSE}{105}). It is calibrated within one segment, too small on a slice that
+mixes segments with independent shocks and about $1.8$ times too small on real paid data
+(\finding{88}, \study{136}), so report its backtest coverage beside it. Used as a flag, the SE
+needs a common target. Compared at one combined SE, a paid and an incurred ultimate of the same year
+mostly disagree about their level, since each is projected to its own lag-10 value and incurred sits
+above paid in 71\% of company-years (62 CAS companies); moving paid to the incurred level by the
+oldest year's ratio cuts the flags from 20\% to 11\% (a first reading, not a logged study). There is
+no standard error for a counts $\times$ severity ultimate yet.
+
+\paragraph{Ultimates as pricing data.} A pricing step that weights accident years' estimated
+ultimates is a predictor from the triangle's cells, so the right moments are those of the aggregate,
+not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{106}). A chain-ladder
+ultimate then enters as an observation with volume $w\cdot p$ (\hb{res:ultCL}{107}), and Bornhuetter--Ferguson and
+Benktander are recodes of it, so feeding them with their SE as if independent shrinks twice
+(\hb{res:ultBF}{108}). Treating young years as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best
+MSE with known parameters and exchangeable years, but fitted the order is lost at three-year
+histories, and on CAS paid ``as exact'' is 1--2\% better than $w\cdot p$ (persistent year effects)
+and BF 17--21\% worse (\finding{89}, \study{137}). A market factor common to companies, fitted as a
+local level, prices next year's loss better where the market drifts and worse in an underwriting
+cycle; on CAS paid the gain is the market, on incurred the company's own drift, and no fitted trend
+is safe (\finding{90}, \study{139}). For the current year $k$ months in, conditioning the unearned
+months on the earned ones gains little exactly and loses with a $\hat\varphi$ from two years; the
+earned months' chain-ladder ultimates plus the earlier years' season mean are the safer default
+(\hb{res:ultCurrent}{109}, \study{140}).
+
+\see{\hb{res:bfcl}{99}, \hb{res:bfclCells}{100}, \hb{res:bfclPlugIn}{101}, \hb{res:bfclPooled}{102}, \hb{res:bfclMinque}{103},
+\hb{res:ultErr}{104}, \hb{res:ultSE}{105}, \hb{res:ultPricing}{106}, \hb{res:ultCL}{107}, \hb{res:ultBF}{108}, \hb{res:ultCurrent}{109} ·
+\finding{76}--\finding{80}, \finding{83}--\finding{90} · \study{131}--\study{133}, \study{136}, \study{137}, \study{139}, \study{140}.}
 
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
