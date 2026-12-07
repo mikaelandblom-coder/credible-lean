@@ -91,3 +91,15 @@ test('development tab: the pooled Ẑ is off by default and says its φ is told,
   assert.match(ui, /const dvf = \{ fitZ: false, clip: false \}/);
   assert.match(ui, /zh: 'Pooled Ẑ \(φ told, not fitted\)'/);
 });
+
+test('CI publishes every precached file: the cp line copies app/*.js except tests (slices.js was once left out)', () => {
+  const ci = fs.readFileSync(path.join(__dirname, '..', '.github', 'workflows', 'blueprint.yml'), 'utf8');
+  const line = ci.split('\n').find((l) => /cp -r app\/index\.html/.test(l));
+  assert.ok(line, 'cp line found');
+  const sw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+  const list = [...sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((x) => x[1]).filter((f) => f.endsWith('.js'));
+  for (const f of list) {
+    const named = line.includes(`app/${f}`), globbed = /ls app\/\*\.js/.test(line) && !/test/.test(f);
+    assert.ok(named || globbed, `${f} is copied by CI`);
+  }
+});
