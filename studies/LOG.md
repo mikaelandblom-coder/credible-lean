@@ -2498,7 +2498,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   One simulated family (lognormal level, normal noise, variance ∝ pattern: the delta model's own form, so (a) tests the estimation, not the model); the CAS target
   is the lag-10 value; the per-company Pearson correlations pool companies of very different sizes.
   *General:* partly: the closed form of the process + prior error (`notes/ultimate-se.md` section 2, Lean target T4) holds in every world with those moments; the coverages are
-  a ranking in the worlds and data visited.
+    a ranking in the worlds and data visited.
 
 - S137. *[numerical]* **Estimated ultimates as pricing data: Finding 89's table by simulation, fitted, and a CAS hold-out** (owner 2026-12-07; PLAN-ultimates U5 study;
   `notes/ultimates-pricing.md` §6, Finding 89). `runs/ultimates-pricing.js`, output `ultimates-pricing.out.txt` (2000 draws per case, 8 s).
@@ -2539,9 +2539,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   persistent year effects. **Caveats.** One simulated family (normal noise, additive year shocks, equal volumes, variance ∝ pattern: the model's own form, so the fit tests estimation, not the
   model); CAS companies differ by 100× in premium and the "ultimate" is lag 6 or 8, not final; 4 cuts overlap in data (paired s.e. over companies, not over years); the external prior of
   BF is the collective's fitted mean in the fits and the CAS run, the true mean in the known runs.
-  *General:* partly: the known-parameter statements are proved (Core + T5/T6, Finding 89); the fitted and CAS orderings are rankings in the worlds visited. **Target T7 (open,
-  `studies/PLAN-ultimates.md` U5):** price with the Core BLUP whose K is K_level(φ̂) + diag(σ̂²/(w p̂)) with a *fitted* year-persistence φ̂ (no hand-set number); state its excess over
-  the oracle as (c − c*)ᵀΣ(c − c*) for the fitted weights (`Core.predMse_sub_blup_le_of_misspec`) and test on CAS paid whether it beats both CL w·p (exchangeable) and as exact.
+  *General:* partly: the known-parameter statements are proved (Core + T5/T6, Finding 89); the fitted and CAS orderings are rankings in the worlds visited. Target T7 (open, see
+    `studies/PLAN-ultimates.md` U5): price with the Core BLUP whose covariance has a fitted year-persistence (no hand-set number); state its excess over
+    the oracle as a quadratic form in the weight error for the fitted weights (`Core.predMse_sub_blup_le_of_misspec`) and test on CAS paid whether it beats both the exchangeable chain ladder and as exact.
 
 - S138. *[numerical]* **A fitted year-persistence in the pricing step: simulation with AR(1) year effects and the S137 CAS hold-out** (owner 2026-12-07; PLAN-ultimates U5 target T7;
   Finding 89, S137). `runs/ultimates-persist.js`, output `ultimates-persist.out.txt` (1000 draws per case, 100 s; imports `closedAR`, `fitHier`, `treatments` from S137).
