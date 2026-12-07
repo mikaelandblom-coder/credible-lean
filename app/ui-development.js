@@ -6,7 +6,7 @@
   function init(ctx) {
     const { E, $, el, cssVar, niceTicks, legend, floorBars, download } = ctx;
   // ---------- development: cumulative incurred per development month up to today (app/development.js)
-    const DV = window.Development;
+    const DV = window.Development, DSets = window.DataSets;
     const dvs = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, noiseRho: 0, seed: 1, gran: 'total', slice: 0, perVol: false, coupled: false, slCoupled: false, slNoise: 'within', slShape: false };
     const DV_SLIDERS = [
       { key: 'S', label: 'Accident months observed <span class="sub">(today is the last)</span>', min: 3, max: 36, step: 1, fmt: (v) => v },
@@ -26,7 +26,13 @@
       inp.addEventListener('input', () => { dvs[s.key] = +inp.value; show(); dvDraw(true); });
     }
     let dvData = null;
-    function dvDraw(many) { dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise, noiseRho: dvs.noiseRho }), E.rng(dvs.seed)); dvRender(); if (many) dvRefit(); else dvUltimates(); slPanel(many); }
+    // Public data (PLAN-ultimates U1a): on = the triangle comes from a data file, not from the simulated world.
+    const dvr = { on: false, ds: null, company: 'all', measure: 'incur' };
+    let dvReal = null;
+    const dvUnit = () => (dvr.on ? 'year' : 'month'), dvLab = (s) => (dvr.on ? dvReal.ay0 + s : s + 1);
+    function dvDraw(many) {
+      if (dvr.on) { dvReal = DSets.casTriangle(dvr.ds, { company: dvr.company, measure: dvr.measure }); dvReal.ay0 = dvr.ds.ay0; dvRender(); dvUltimates(); dvRealMany(); return; }
+      dvData = DV.draw(DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise, noiseRho: dvs.noiseRho }), E.rng(dvs.seed)); dvRender(); if (many) dvRefit(); else dvUltimates(); slPanel(many); }
     function dvSlices() { return DV.aggregate(dvData, dvs.gran, dvs.perVol); }
     function dvFillSlice() {
       const names = DV.aggregate({ S: 1, w: [1], cells: [] }, dvs.gran).map((x) => x.name);
@@ -35,16 +41,16 @@
       dvs.slice = Math.min(dvs.slice, names.length - 1); $('dv-slice').value = dvs.slice;
     }
     function dvRender() {
-      if (!dvData) return;
-      const sl = dvSlices()[dvs.slice], S = dvData.S, tri = sl.tri, fmtv = (v) => dvs.perVol ? v.toFixed(3) : v.toFixed(1);
+      if (!dvData && !dvr.on) return;
+      const R = dvr.on, un = dvUnit(), sl = R ? { name: dvReal.name, tri: dvs.perVol ? dvReal.tri.map((row, s) => row.map((v) => (v === null ? null : v / dvReal.w[s]))) : dvReal.tri } : dvSlices()[dvs.slice], S = R ? dvReal.S : dvData.S, tri = sl.tri, fmtv = (v) => dvs.perVol ? v.toFixed(3) : v.toFixed(1);
       // Table: rows are accident months, columns development months; blank where not yet seen.
       const step = S > 18 ? Math.ceil(S / 18) : 1, cols = Array.from({ length: S }, (_, a) => a).filter((a) => a % step === 0);
-      $('dv-table').innerHTML = `<table><thead><tr><th>Accident month</th>${cols.map((a) => `<th>${a + 1}</th>`).join('')}</tr></thead><tbody>` +
-        tri.map((row, s) => `<tr><td>${s + 1}${s === S - 1 ? ' (today)' : ''}</td>${cols.map((a) => `<td>${row[a] == null ? '' : fmtv(row[a])}</td>`).join('')}</tr>`).join('') +
-        `</tbody></table><p class="sub" style="margin:4px 0 0">Columns are development months${step > 1 ? ` (every ${step}th shown)` : ''}; cell (s, a) was reported in calendar month s + a.</p>`;
+      $('dv-table').innerHTML = `<table><thead><tr><th>Accident ${un}</th>${cols.map((a) => `<th>${a + 1}</th>`).join('')}</tr></thead><tbody>` +
+        tri.map((row, s) => `<tr><td>${dvLab(s)}${s === S - 1 ? (R ? ' (latest)' : ' (today)') : ''}</td>${cols.map((a) => `<td>${row[a] == null ? '' : fmtv(row[a])}</td>`).join('')}</tr>`).join('') +
+        `</tbody></table><p class="sub" style="margin:4px 0 0">Columns are development ${R ? 'years' : 'months'}${step > 1 ? ` (every ${step}th shown)` : ''}; ${R ? 'cell (s, a) was reported in calendar year s + a.' : 'cell (s, a) was reported in calendar month s + a.'}</p>`;
       // Chart: one line per accident month, older months darker; the dot at the end of each line is its latest value (today).
       const C = cssVar('--fit'), svg = $('dv-chart'); svg.innerHTML = '';
-      legend($('dv-legend'), [[`${sl.name}: cumulative incurred${dvs.perVol ? ' per unit of volume' : ''}, one line per accident month (darker = older); dots = today`, C]]);
+      legend($('dv-legend'), [[`${sl.name}: cumulative incurred${dvs.perVol ? ' per unit of volume' : ''}, one line per accident ${un} (darker = older); dots = ${R ? 'the latest diagonal' : 'today'}`, C]]);
       const W = svg.clientWidth || 360, H = 232, left = 48, right = 10, top = 10, bot = 38;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
       let hi = 0, lo = 0; for (const row of tri) for (const v of row) if (v != null) { hi = Math.max(hi, v); lo = Math.min(lo, v); }
@@ -55,12 +61,13 @@
         const tx = el('text', { x: left - 4, y: y(t) + 4, 'text-anchor': 'end' }, svg); tx.textContent = t.toPrecision(2);
       }
       for (const a of niceTicks(1, S, 5)) { if (a < 1 || a > S || a !== Math.round(a)) continue; const tx = el('text', { x: x(a - 1), y: H - 22, 'text-anchor': 'middle' }, svg); tx.textContent = a; }
-      const lb = el('text', { x: (left + W - right) / 2, y: H - 6, 'text-anchor': 'middle' }, svg); lb.textContent = 'development month';
+      const lb = el('text', { x: (left + W - right) / 2, y: H - 6, 'text-anchor': 'middle' }, svg); lb.textContent = R ? 'development year' : 'development month';
       tri.forEach((row, s) => {
         const n = S - s, pts = row.slice(0, n), op = 0.25 + 0.75 * (S - 1 - s) / Math.max(S - 1, 1);
         if (n > 1) el('path', { d: pts.map((v, a) => `${a ? 'L' : 'M'}${x(a).toFixed(1)},${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: C, 'stroke-width': 1.5, opacity: op.toFixed(2) }, svg);
         el('circle', { cx: x(n - 1).toFixed(1), cy: y(pts[n - 1]).toFixed(1), r: 2.5, fill: C, opacity: Math.max(op, 0.5).toFixed(2) }, svg);
       });
+      if (R) { $('dv-note').textContent = `${dvReal.name}: ${S} accident years ${dvReal.ay0}–${dvReal.ay0 + S - 1}, cut at the latest diagonal (the newest year has one point, the oldest ${S}). Cells are $000 (net of reinsurance); the volume is the year’s premium.`; return; }
       $('dv-note').textContent = `Today is accident month ${S}: ${S === 1 ? 'one data point' : 'one data point; the month before it has two, the oldest has ' + S}. ${dvData.cells.length.toLocaleString('en')} cells in all (${DV.COVERS.length} covers × ${DV.LAYERS.length} layers).`;
     }
 
@@ -68,17 +75,17 @@
     const dvf = { fitZ: false, clip: false }, DVN = 200, DV_NAMES = { bf: 'BF', gb: 'Benktander (Z = p̂)', cl: 'Chain ladder', zh: 'Pooled Ẑ (φ told, not fitted)' };
     const dvFmt = (v) => (Math.abs(v) >= 1000 ? v.toFixed(0) : v.toFixed(1));
     function dvUltimates() {
-      const sl = DV.aggregate(dvData, dvs.gran, false)[dvs.slice], w = DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise, noiseRho: dvs.noiseRho });
-      const est = DV.estimate(sl.tri, dvData.w, { fitZ: dvf.fitZ, clip: dvf.clip }), z = (r) => {
+      const R = dvr.on, un = dvUnit(), sl = R ? { tri: dvReal.tri } : DV.aggregate(dvData, dvs.gran, false)[dvs.slice], w = R ? null : DV.makeWorld({ S: dvs.S, volume: dvs.volume, levelSd: dvs.levelSd, noise: dvs.noise, noiseRho: dvs.noiseRho });
+      const est = DV.estimate(sl.tri, R ? dvReal.w : dvData.w, { fitZ: dvf.fitZ, clip: dvf.clip }), z = (r) => {
         if (r.zStatus === 'off') return '';
         if (r.zStatus !== 'ok') return '<td title="fitted Var(seen) ≤ 0: Ẑ undefined, the blend uses BF (Z = 0)">n/a</td><td>' + dvFmt(r.zh) + '</td>';
         const flag = r.z > 1 ? ' ▲' : r.z < 0 ? ' ▼' : '';
         return `<td${flag ? ' style="font-weight:600" title="outside [0, 1]' + (dvf.clip ? ': clipped in the blend' : ': used as fitted') + '"' : ''}>${r.z.toFixed(2)}${flag}</td><td>${dvFmt(r.zh)}</td>`;
       };
-      const head = `<tr><th>Acc. month</th><th>Today</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>True</th></tr>`;
-      $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${r.s + 1}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
+      const head = `<tr><th>Acc. ${un}</th><th>${R ? 'Latest' : 'Today'}</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>${R ? '10-year value' : 'True'}</th></tr>`;
+      $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${dvLab(r.s)}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(R ? dvReal.final[r.s] : DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
       const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
-      $('dv-ult-note').textContent = `${dvData.S - 1} accident months still developing (the oldest is complete by definition). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of volume${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
+      $('dv-ult-note').textContent = `${(R ? dvReal.S : dvData.S) - 1} accident ${un}s still developing (the oldest is complete by definition${R ? ', here: its lag-10 value is used as is' : ''}). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of ${R ? 'premium' : 'volume'}${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
         (dvf.fitZ ? (f && f.ok ? ` Fitted moments (γ̂, ĉ, ŝ², τ̂²) = ${f.theta.map((x) => x.toPrecision(3)).join(', ')}${f.theta.some((x) => x < 0) ? ' (a negative variance estimate is possible: the estimator is unbiased, not constrained)' : ''}. ${nb} of ${est.rows.length} Ẑ outside [0, 1]${dvf.clip ? ' (clipped in the blend)' : ' (used as fitted)'}.` : ' The pooled fit is singular for this triangle: Ẑ not available.') : '');
     }
     let dvJob = 0, dvPending = null;
@@ -193,7 +200,48 @@
         sw.map((r) => `<tr${Math.abs(r.levelSd - dvs.levelSd) < 1e-9 ? ' class="hl"' : ''}><td>${r.levelSd}</td>${['split', 'cover', 'joint'].map((id) => `<td>${id === r.best ? '<b>' : ''}${slRel(r.risk[id], m)}${id === r.best ? '</b>' : ''}</td>`).join('')}<td>${slJs(r.Jstar.cover)} / ${slJs(r.Jstar.joint)}</td></tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Predicted typical error of each fit (bold: the best), all else as set above. ${flip > 0 ? `The verdict flips between ${sw[flip - 1].levelSd} and ${sw[flip].levelSd}: below, the shared level is too small to pay for its covariances.` : 'No flip in this range.'} More noise or fewer accident months moves the flip to larger shocks. Per cover beats the joint fit in this world at every level: the shock is shared within a cover only, so the cross-cover covariances the joint fit estimates are zero.</p>`;
     }
-    const dvRefit = () => { dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 300); };
+    // Public data: accuracy over companies, not draws. Every usable company is cut at the latest diagonal and its estimates are scored
+    // against its own lag-10 value (not final). The data were not generated by the fitted model.
+    function dvRealMany() {
+      const sc = DSets.casScore(dvr.ds, (tri, w) => DV.estimate(tri, w, { fitZ: false }), { measure: dvr.measure }), ms = ['bf', 'gb', 'cl'];
+      const best = Math.min(...ms.map((m) => sc.methods[m].rms)), pc = (v, d = 1) => (100 * v).toFixed(d) + '%';
+      $('dv-many-sub').innerHTML = `${sc.n} companies (of ${dvr.ds.companies.length}; the others have a zero or negative premium in some year${sc.skipped ? `, and ${sc.skipped} could not be fitted` : ''}), each cut at the latest diagonal. Relative error of each ultimate against the company’s <b>10-year value (not final)</b>, root-mean-square over companies and the ${dvr.ds.S - 1} accident years still developing; the best method = 100. These data were not generated by the fitted model, and the companies are not independent draws: a ranking on this data set, not a theorem.`;
+      floorBars($('dv-many-chart'), ms.map((m) => ({ label: DV_NAMES[m], v: 100 * sc.methods[m].rms / best, kind: m === 'gb' ? 'fit' : 'ref' })));
+      $('dv-many').innerHTML = '<table><thead><tr><th>Method</th><th>Typical error</th><th>Bias</th></tr></thead><tbody>' +
+        ms.map((m) => `<tr><td>${DV_NAMES[m]}</td><td>${pc(sc.methods[m].rms)}</td><td>${(100 * sc.methods[m].bias).toFixed(2)}%</td></tr>`).join('') + '</tbody></table>';
+      $('dv-many-month').innerHTML = '<table><thead><tr><th>Acc. year</th><th>BF</th><th>Benk.</th><th>CL</th></tr></thead><tbody>' +
+        sc.byYear.map((r) => `<tr><td>${dvr.ds.ay0 + r.s}</td>${ms.map((m) => `<td>${pc(r.methods[m].rms)}</td>`).join('')}</tr>`).join('') +
+        '</tbody></table><p class="sub" style="margin:4px 0 0">Typical error = root-mean-square relative error in that accident year, over companies.</p>';
+    }
+    // Switch between the simulated world and the public data set.
+    function dvSetSource(src) {
+      dvr.on = src === 'cas' && !!dvr.ds;
+      dvJob++; dvFsJob++; slJob++; clearTimeout(dvPending); clearTimeout(dvFsPending);
+      for (const id of ['dv-world-card', 'dv-fs-card', 'dv-sl-card', 'dv-gran-row', 'dv-btnrow']) $(id).hidden = dvr.on;
+      $('dv-cas-co').hidden = $('dv-cas-me').hidden = $('dv-real-note').hidden = !dvr.on;
+      $('dv-draw-sub').textContent = dvr.on ? 'public data set' : 'one draw';
+      $('dv-many-h').textContent = dvr.on ? 'companies' : 'many draws';
+      $('dv-fitz-row').hidden = $('dv-clip-row').hidden = dvr.on;
+      if (dvr.on) {
+        dvf.fitZ = false; $('dv-fitz').checked = false; $('dv-clip').disabled = true;
+        $('dv-real-note').innerHTML = 'Source: CAS Loss Reserving Data (NAIC Schedule P), workers’ compensation, 1988–1997, $000, net of reinsurance (Meyers and Shi 2011). The fit sees the triangle cut at the latest diagonal and nothing else; the 10-year value stands in for the ultimate and is <b>not final</b>.';
+        dvDraw(true);
+      } else { dvFillSlice(); dvDraw(true); }
+    }
+    // The public data file is optional: without it (not deployed, or offline) the choice stays hidden. A file that is there but bad says so.
+    function dvLoadData() {
+      if (typeof fetch !== 'function' || !DSets || !/^https?:$/.test(location.protocol)) return;
+      fetch('data/cas-wkcomp-lags.csv').then((r) => { if (!r.ok) throw new Error('absent'); return r.text(); }).then((t) => {
+        try { dvr.ds = DSets.casParse(t); } catch (e) { $('dv-src-row').hidden = false; $('dv-src').disabled = true; $('dv-real-note').hidden = false; $('dv-real-note').textContent = 'Public data set not loaded: ' + e.message; return; }
+        $('dv-co').innerHTML = '<option value="all">All companies (the sum)</option>' + DSets.usable(dvr.ds).map((c) => c.code).sort((a, b) => a - b).map((c) => `<option value="${c}">Company ${c}</option>`).join('');
+        $('dv-src-row').hidden = false;
+      }).catch(() => {});
+    }
+    $('dv-src').addEventListener('change', () => dvSetSource($('dv-src').value));
+    $('dv-co').addEventListener('change', () => { dvr.company = $('dv-co').value; dvDraw(true); });
+    $('dv-me').addEventListener('change', () => { dvr.measure = $('dv-me').value; dvDraw(true); });
+    dvLoadData();
+    const dvRefit = () => { if (dvr.on) { dvUltimates(); dvRealMany(); return; } dvUltimates(); clearTimeout(dvPending); $('dv-many-sub').textContent = 'Computing…'; dvPending = setTimeout(dvMany, 150); clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 300); };
     $('dv-fitz').addEventListener('change', () => { dvf.fitZ = $('dv-fitz').checked; $('dv-clip').disabled = !dvf.fitZ; dvRefit(); });
     $('dv-clip').addEventListener('change', () => { dvf.clip = $('dv-clip').checked; dvRefit(); });
     $('dv-gran').addEventListener('change', () => { dvs.gran = $('dv-gran').value; dvs.slice = 0; dvFillSlice(); dvRender(); dvRefit(); });

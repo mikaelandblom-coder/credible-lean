@@ -567,7 +567,7 @@ tr.hl td { background: var(--grid); }
   <div class="world" data-world="development" hidden>
   <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer; each cell also carries the number of reported claims. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate.</p>
 
-  <section class="card" aria-labelledby="h-development">
+  <section class="card" id="dv-world-card" aria-labelledby="h-development">
     <h2 id="h-development">World <span class="sub">the truth</span></h2>
     <div id="dv-sliders"></div>
     <details class="more"><summary>More on this world</summary>
@@ -576,9 +576,18 @@ tr.hl td { background: var(--grid); }
   </section>
 
   <section class="card" aria-labelledby="h-dv-draw">
-    <div class="flexhead"><h2 id="h-dv-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
-      <span class="btnrow"><label class="seed" for="dv-seed">Seed <input type="number" id="dv-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="dv-draw" class="primary">New draw</button><button type="button" id="dv-csv" title="Every cell seen today: accident, development and calendar month, cover, layer, volume, cumulative incurred, cumulative reported claims">CSV</button></span></div>
-    <div class="grid2" style="margin-top:8px">
+    <div class="flexhead"><h2 id="h-dv-draw" style="margin:0">Data <span class="sub" id="dv-draw-sub">one draw</span></h2>
+      <span class="btnrow" id="dv-btnrow"><label class="seed" for="dv-seed">Seed <input type="number" id="dv-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="dv-draw" class="primary">New draw</button><button type="button" id="dv-csv" title="Every cell seen today: accident, development and calendar month, cover, layer, volume, cumulative incurred, cumulative reported claims">CSV</button></span></div>
+    <!-- Public data (PLAN-ultimates U1a): shown only when data/cas-wkcomp-lags.csv can be fetched; the file is not deployed until the CAS answers about hosting. -->
+    <div id="dv-src-row" hidden>
+      <div class="grid2" style="margin-top:8px">
+        <div><label for="dv-src">Data</label><select id="dv-src"><option value="sim">Simulated (the world above)</option><option value="cas">Public: CAS Schedule P, workers’ compensation</option></select></div>
+        <div id="dv-cas-co" hidden><label for="dv-co">Company</label><select id="dv-co"></select></div>
+      </div>
+      <div class="grid2" id="dv-cas-me" hidden style="margin-top:8px"><div><label for="dv-me">Measure</label><select id="dv-me"><option value="incur">Incurred</option><option value="paid">Paid</option></select></div></div>
+      <p class="sub" id="dv-real-note" style="margin:4px 0 0" hidden></p>
+    </div>
+    <div class="grid2" id="dv-gran-row" style="margin-top:8px">
       <div><label for="dv-gran">Granularity</label><select id="dv-gran">
         <option value="total">Total</option>
         <option value="cover">By cover</option>
@@ -602,15 +611,15 @@ tr.hl td { background: var(--grid); }
   </section>
 
   <section class="card" aria-labelledby="h-dv-many">
-    <div class="flexhead"><h2 id="h-dv-many" style="margin:0">Accuracy <span class="sub">many draws</span></h2></div>
-    <label class="check"><input type="checkbox" id="dv-fitz"> Pooled Ẑ <span class="sub">(MINQUE; φ told (0.5), not fitted; a little slower)</span></label>
-    <label class="check"><input type="checkbox" id="dv-clip" disabled> Clip Ẑ to [0, 1] <span class="sub">(off: Ẑ is used as fitted)</span></label>
+    <div class="flexhead"><h2 id="h-dv-many" style="margin:0">Accuracy <span class="sub" id="dv-many-h">many draws</span></h2></div>
+    <label class="check" id="dv-fitz-row"><input type="checkbox" id="dv-fitz"> Pooled Ẑ <span class="sub">(MINQUE; φ told (0.5), not fitted; a little slower)</span></label>
+    <label class="check" id="dv-clip-row"><input type="checkbox" id="dv-clip" disabled> Clip Ẑ to [0, 1] <span class="sub">(off: Ẑ is used as fitted)</span></label>
     <p class="sub" style="margin:4px 0 0" id="dv-many-sub"></p>
     <svg class="chart" id="dv-many-chart" role="img" aria-label="Error of each ultimate estimate, best method = 100"></svg>
     <div class="tablewrap" id="dv-many"></div>
     <details class="more"><summary>By accident month (error and spread of Ẑ)</summary><div class="tablewrap" id="dv-many-month"></div></details>
   </section>
-  <section class="card" aria-labelledby="h-dv-fs">
+  <section class="card" id="dv-fs-card" aria-labelledby="h-dv-fs">
     <h2 id="h-dv-fs">Frequency × severity <span class="sub">the ultimate of the slice picked above, two ways</span></h2>
     <p class="sub" style="margin:0 0 8px">Every cell also has a reported-claim count, which develops faster than the incurred; severity is incurred ÷ count. Both fits see the triangles only and have the form today’s incurred + the part still to come × a credibility rate. <b>Direct</b>: one z on the incurred rate. <b>Product</b>: one z on the claim rate times one z on the mean claim, the volumes of the mean claim being the claim counts (the product of <a href="#h-l-prod">Frequency × severity</a> under Layers). BF (z = 0, the Cape-Cod rate) is the reference both fall back to.</p>
     <p class="sub" style="margin:0 0 8px">Finding 72 proves that the product never loses to the single z for Poisson counts with a gamma frequency level, and heavy mixes of frequencies can reverse it by a few percent. That is a theorem in its own setting (known collective, counts and severity generated together). Here the world is different: a lognormal level, moments fitted from a development triangle, and incurred increments that are not generated from the counts. So what follows is a ranking in this world, not an instance of the theorem.</p>
@@ -621,7 +630,7 @@ tr.hl td { background: var(--grid); }
     <details class="more"><summary>By accident month</summary><div class="tablewrap" id="dv-fs-month"></div></details>
   </section>
 
-  <section class="card" aria-labelledby="h-dv-sl">
+  <section class="card" id="dv-sl-card" aria-labelledby="h-dv-sl">
     <h2 id="h-dv-sl">Fit each slice alone, or jointly? <span class="sub">9 cover × layer slices</span></h2>
     <p class="sub" style="margin:0 0 6px">Each slice’s chain-ladder ultimate is a Bühlmann–Straub mean whose “years” are the development months seen, so its noise grows as the month is younger (σ²/(volume × p̂)). Across slices, a cover’s layers share the month’s level shock. Three ways to blend the chain-ladder ultimates with the Cape-Cod prior: one z per slice (split), a 3 × 3 matrix Z per cover, or one 9 × 9 matrix Z. With the true moments the joint fit is never worse; fitted, it pays for estimating more covariances. The target here is the month’s ultimate given its level shock (the credibility target), scored on the month’s total over the 9 slices.</p>
     <label class="check"><input type="checkbox" id="dv-sl-coupled"> Incurred generated from the claim counts <span class="sub">(the coupled draw: the noise persists across a month’s development)</span></label>
@@ -652,6 +661,7 @@ tr.hl td { background: var(--grid); }
 <script src="lines.js"></script>
 <script src="development.js"></script>
 <script src="slices.js"></script>
+<script src="data-sets.js"></script>
 <script src="ui-development.js"></script>
 <script src="holdout.js"></script>
 <script>

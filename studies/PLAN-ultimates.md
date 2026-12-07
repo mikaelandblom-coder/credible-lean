@@ -88,7 +88,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   fit (`PLAN.md` §1, principle 5). Done when: the option is off by default, the label shows
   and a test checks the default. *Done 2026-12-07* (checkbox "Pooled Ẑ … φ told (0.5), not fitted", `page.test.js`; the library default `fitZ: true` is unchanged for the studies).
 
-- [ ] **U1 Public data sets in the app** (Sonnet; owner, 2026-12-07: the app illustrates the
+- [ ] **U1 Public data sets (U1a done; U1b–U1e open) in the app** (Sonnet; owner, 2026-12-07: the app illustrates the
   framework, it is not a reserving or pricing tool, so **no upload**; the user picks one of
   the public data sets the repo already uses). Each world gets a "Data: simulated | public
   data set" choice; the fit sees only the data, as with a simulated draw (principle 1).
@@ -119,6 +119,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   is an illustration; the general statements stay in Lean and `FINDINGS.md`.
   Done when: the same adapter code path serves simulated and public data (a test feeds
   the CAS file and checks a known cell and a known triangle sum), and bad files fail loudly.
+  *U1a done 2026-12-07 (Development only):* `app/data-sets.js` (`casParse`, `casTriangle`, `casScore`), `app/data-sets.test.js` (known cell, triangle sums, bad files), a "Data: simulated | public" choice in the Development tab (company or sum, incurred or paid; world, fs and slice panels hidden on public data; Accuracy = error over companies against the lag-10 value). Findings: only **65 of the 132 companies** have a positive premium in every year (the others are left out and the page says so); 61 of those fit (4 skipped, non-finite estimate). First reading, not a result: BF 23.0%, Benktander 23.6%, CL 23.5% typical error, bias +5 to +6%. **Not deployed:** the page fetches `data/cas-wkcomp-lags.csv`, which is absent (gitignored `app/data/`), so the choice stays hidden until the CAS answers; to turn it on, copy the file to `app/data/`, add the source line the CAS asks for, and list it in `sw.js` only if offline matters. Also fixed: CI copied a fixed list of app files and had missed `slices.js` and `ui-development.js` (the live Development tab was broken for a few minutes after the R1 push); it now copies `app/*.js` except tests, and a test checks it.
 - [ ] **U2 Accident years and the current year** (Sonnet; the CAS data of U1 are annual, so the year view is native there; the part-earned current year is shown on the simulated monthly world). Aggregate months into accident
   **years** (or quarters); the current year enters with its **earned exposure to date**
   (months earned, or an earned-premium column), and the page shows its ultimate as
