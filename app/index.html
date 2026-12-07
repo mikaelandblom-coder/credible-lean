@@ -322,6 +322,20 @@ tr.hl td { background: var(--grid); }
     </details>
   </section>
 
+  <section class="card" aria-labelledby="h-ult">
+    <h2 id="h-ult">Estimated ultimates <span class="sub">when the young years are not fully developed</span></h2>
+    <label class="check"><input type="checkbox" id="u-on"> Cohorts’ ultimates are estimated <span class="sub">(each region gets a development triangle; the young years’ loss ratios are chain-ladder ultimates)</span></label>
+    <div id="u-body" hidden>
+      <label class="seed" for="u-theta">Pattern <select id="u-theta"><option value="6">fast (incurred-like, θ = 6 months)</option><option value="18" selected>medium (θ = 18 months)</option><option value="40">slow (paid-like, θ = 40 months)</option></select></label>
+      <p class="sub" id="u-lede" style="margin:8px 0 0"></p>
+      <div class="tablewrap" id="u-table"></div>
+      <details class="more"><summary>What the two fits do</summary>
+        <p class="sub" style="margin:8px 0 0"><b>As exact</b> feeds the chain-ladder ratios to Bühlmann–Straub with each year’s own volume w, as if they were true loss ratios. <b>Estimated</b> gives a young year the volume w·p̂ (p̂ its fitted maturity: the noise of a chain-ladder ratio is σ²/(w p̂); notes/ultimates-pricing.md §3, Finding 89) and adds the covariance of the pattern error between years, from the delta method of the Development tab taken against the level and not the ultimate (§5). τ̂² is corrected for that extra variance. Everything is fitted from the triangles; the world’s numbers are used only to draw. <b>Ideal</b> is the same random numbers with every year fully developed, for scale.</p>
+        <p class="sub" style="margin:8px 0 0">Regions are independent here (each fits its own pattern), ρ and group levels are off, and the pattern error is first order. This is one world and three pattern speeds: a ranking in the worlds it visits, not a statement for every world (S137: fitted, the ordering is not clean; short histories lose to estimating κ).</p>
+      </details>
+    </div>
+  </section>
+
   <section class="card" aria-labelledby="h-price">
     <h2 id="h-price">Decide <span class="sub">which fit, from the data alone</span></h2>
     <div id="ho-regions"></div>
@@ -682,6 +696,7 @@ tr.hl td { background: var(--grid); }
 <script src="layers.js"></script>
 <script src="lines.js"></script>
 <script src="development.js"></script>
+<script src="ultimates.js"></script>
 <script src="slices.js"></script>
 <script src="data-sets.js"></script>
 <script src="ui-development.js"></script>
@@ -2169,7 +2184,27 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     renderDraw();
     job++; // cancel a running many-draws job now: it would finish with the new state's fits missing
     clearTimeout(pending); pending = setTimeout(renderMany, 120);
+    clearTimeout(upending); upending = setTimeout(renderUlt, 400);
   }
+
+  // ---------- Estimated ultimates (PLAN-ultimates U5; app/ultimates.js): the young years' loss ratios are chain-ladder ultimates
+  let upending = null;
+  function renderUlt() {
+    const on = $('u-on').checked; $('u-body').hidden = !on;
+    if (!on || !world) return;
+    const theta = +$('u-theta').value, my = ++ujob; $('u-table').style.opacity = 0.5;
+    setTimeout(() => {
+      if (my !== ujob) return;
+      const c = window.Ultimates.compare(world, { n: 100, seed: state.seed, theta });
+      const row = (name, k, ex) => `<tr><td>${name}</td><td class="num">${c[k].rms.toFixed(4)}</td><td class="num">${k === 'ideal' ? '–' : '+' + pct(c[k].rms / c.ideal.rms - 1, 0)}</td><td class="num">${c[k].z.toFixed(2)}</td></tr>`;
+      $('u-lede').innerHTML = `${pct(c.young, 0)} of the volume is in years less than 95% developed; the average maturity is ${pct(c.maturity, 0)}. Error of the rates against the true levels, ${c.n} draws.`;
+      $('u-table').innerHTML = '<table><thead><tr><th>Treatment</th><th class="num">Error (rms)</th><th class="num">Above ideal</th><th class="num">Mean z</th></tr></thead><tbody>' +
+        row('Ideal: all years developed', 'ideal') + row('As exact', 'asExact') + row('Estimated: volume w·p̂ + pattern covariance', 'estimated') + '</tbody></table>';
+      $('u-table').style.opacity = 1;
+    }, 0);
+  }
+  let ujob = 0;
+  $('u-on').addEventListener('change', renderUlt); $('u-theta').addEventListener('change', renderUlt);
 
   // ---------- Decide: two fits compared on held-out years (app/holdout.js), one panel per yearly world.
   // The practitioner's question "which fit on my data?"; the score's fairness is CrossFit.integral_heldOutScore_sub.

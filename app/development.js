@@ -521,8 +521,14 @@
     return { y, s2, sigma2, nu2, rho };
   }
 
-  /** Delta-method error covariance (rows of est.rows = accident periods 1..S−1) of each method in Ms ⊂ {cl, bf, gb}. */
-  function deltaCov(tri, w, est, fit, Ms) {
+  /**
+   * Delta-method error covariance (rows of est.rows = accident periods 1..S−1) of each method in Ms ⊂ {cl, bf, gb}.
+   * `target`: 'ult' (default) is the error against the period's final ultimate T_t, the reserving use (future noise included);
+   * 'level' is the error against its level U_t (T_t without the noise still to come): c_t = ν² w_t² y only, Var U_t = ν² w_t².
+   * That is the error a pricing step sees when it takes the ultimate as an observation of the level (notes/ultimates-pricing.md §5, Finding 89).
+   */
+  function deltaCov(tri, w, est, fit, Ms, target) {
+    const lev = target === 'level';
     const S = tri.length, rows = est.rows, m = rows.length, { y, s2, nu2 } = fit;
     const cells = []; for (let u = 0; u < S; u++) for (let k = 0; k <= S - 1 - u; k++) cells.push([u, k]);
     const base = Object.fromEntries(Ms.map((M) => [M, rows.map((r) => r[M])]));
@@ -536,13 +542,13 @@
       for (const M of Ms) for (let r = 0; r < m; r++) G[M][r][i] = (e2.rows[r][M] - base[M][r]) / h;
     });
     // Σ is block-diagonal by year u: ν² w_u² y_k y_j + [k = j] w_u s_k².  c_t(u, k) = [u = t](ν² w_t² y_k + w_t s_k²).
-    const varT = (t) => { let v = nu2 * w[t] * w[t]; for (let k = 0; k < S; k++) v += w[t] * s2[k]; return v; };
+    const varT = (t) => { let v = nu2 * w[t] * w[t]; if (!lev) for (let k = 0; k < S; k++) v += w[t] * s2[k]; return v; };
     const start = []; let idx = 0; for (let u = 0; u < S; u++) { start.push(idx); idx += S - u; }
     const out = {};
     for (const M of Ms) {
       const g = G[M], C = Array.from({ length: m }, () => new Array(m).fill(0));
       const gy = g.map((gr) => Array.from({ length: S }, (_, u) => { let a = 0; for (let k = 0; k <= S - 1 - u; k++) a += gr[start[u] + k] * y[k]; return a; }));
-      const gc = (r, t) => { let a = 0; for (let k = 0; k <= S - 1 - t; k++) a += g[r][start[t] + k] * (nu2 * w[t] * w[t] * y[k] + w[t] * s2[k]); return a; };
+      const gc = (r, t) => { let a = 0; for (let k = 0; k <= S - 1 - t; k++) a += g[r][start[t] + k] * (nu2 * w[t] * w[t] * y[k] + (lev ? 0 : w[t] * s2[k])); return a; };
       for (let r = 0; r < m; r++) for (let q = 0; q <= r; q++) {
         let a = 0;
         for (let u = 0; u < S; u++) {
@@ -559,9 +565,9 @@
   }
 
   /** One triangle: the estimates and the error covariance of CL, BF and Benktander (the delta method only). */
-  function ultimateSE(tri, w) {
+  function ultimateSE(tri, w, target) {
     const est = estimate(tri, w, { fitZ: false }), fit = additiveFit(tri, w, est);
-    return { est, fit, cov: deltaCov(tri, w, est, fit, ['cl', 'bf', 'gb']), parts: 1 };
+    return { est, fit, cov: deltaCov(tri, w, est, fit, ['cl', 'bf', 'gb'], target), parts: 1 };
   }
 
   /** Independent parts (covers) fitted separately, ultimates and covariances added (Finding 88: the sum of one-cover fits is calibrated; one fit to a mixed total is not). */
