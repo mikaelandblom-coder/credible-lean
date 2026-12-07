@@ -31,10 +31,22 @@ the credibility core (U4) is the main prize.
   `engine.js` (195 KB) are the weak spots; modules are otherwise clean.
 
 ## Order and why
-`R1` first (so features land in a small file, not the 238 KB one), then `U1 → U2` (the app
-can show public data and accident years), `U3` (remove the hand-set φ), `U4 → U5` (error, then the
-bridge to pricing), `U6–U7` as exploration. Refactors `R2–R5` can run any time, one file
-per chat, never in the same chat as a feature.
+`R1` first (so features land in a small file, not the 238 KB one), then `U0` (label the
+hand-set φ, minutes), `U1 → U2` (the app can show public data and accident years),
+`U4 → U5` (error, then the bridge to pricing), `U3` only if U5 shows the pooled `Ẑ` matters
+for pricing (revised 2026-12-07: U4 and U5 do not need `Ẑ`, and U3 reopens the parked
+MINQUE thread), `U6–U7` as exploration. Refactors `R2–R5` are not a batch: each runs in
+the chat just before the `U1b–U1e` step for the same world, so a world is refactored when
+a feature is about to land in it; never in the same chat as a feature.
+
+**Owner decisions to settle early** (one line each, so they do not stall a chat later):
+- Licensing for U1b–U1e: may the GPL cell files (actuar, insuranceData, CASdatasets) be
+  hosted on the page, or does the page link to the source and the builder script? (U1a
+  uses CAS Schedule P, which is public, and is not blocked.)
+
+**Budget note:** U4 (Opus derivation) and U5 (Opus) are about four chats of Opus work, so
+the three-chat depth check will fire mid-thread, during U5. That is expected; the check
+then asks whether U5's Lean target is in reach.
 
 ## Track R: structure (all Sonnet; `node --test app/*.test.js` green after each step)
 - [ ] **R1 Development UI out of `index.html`** into `app/ui-development.js` (the
@@ -43,19 +55,26 @@ per chat, never in the same chat as a feature.
   tests that regex `index.html` for this world to import the module or read its file.
   Done when: `index.html` loses ≥ 600 script lines, all 232 tests pass, the tab works
   (check with the `run` skill / a Playwright screenshot).
-- [ ] **R2–R5 The other worlds** the same way, one per chat, in this order: Layers,
-  Monthly, Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
+- [ ] **R2–R5 The other worlds** the same way, one per chat, each just before that
+  world's U1 step (U1b–U1e), not as a batch: Layers, Monthly, Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
   (or `ui-common.js`). Rule of three: shared helpers (sliders, tables, charts) move to
   `ui-common.js` when the third world needs them.
 - [ ] **R6 Split `engine.js`** (2,742 lines) along its own sections (BS core, ragged,
   noise, fits, balance: the test files already mirror this). Needs a one-page plan first
   (what goes where, public API unchanged, the browser load order in `index.html` and
-  `sw.js`). Only after R1–R5.
+  `sw.js`). Only after R1–R5, and only when `engine.js` actually gets in the way of a
+  feature step (a refactor that changes no behaviour has to pay for itself).
 - [ ] **R7 Housekeeping**: clear the 3 "*Done*" notes in `studies/PLAN.md` Pending
   (hook says so); add a `notes/layout.md` line for the new `ui-*.js` files.
 
 ## Track U: features (the order matters)
 Each step answers: who uses it · how common · does it generalize · model.
+
+- [ ] **U0 Label the hand-set φ** (Sonnet, minutes; can share R1's chat). Until U3 is done
+  or dropped, the pooled `Ẑ` in the Development tab is off by default and labelled
+  "φ told (0.5), not fitted", so the page does not present a hand-set hyperparameter as a
+  fit (`PLAN.md` §1, principle 5). Done when: the option is off by default, the label shows
+  and a test checks the default.
 
 - [ ] **U1 Public data sets in the app** (Sonnet; owner, 2026-12-07: the app illustrates the
   framework, it is not a reserving or pricing tool, so **no upload**; the user picks one of
@@ -98,7 +117,12 @@ Each step answers: who uses it · how common · does it generalize · model.
   *Who:* pricing and planning. *Common:* every portfolio has a part-earned year.
   *Generalizes:* a recipe. Open question to settle first in the chat: how the unexpired
   exposure's pattern is treated (assume uniform writing, say so on the page).
-- [ ] **U3 No hand-set φ** (**Opus**). The fit is told persistence φ = 0.5 (S132's value).
+  Watch out: the "expected rate" for the unexpired part, like BF's a-priori, is built
+  from the older years' ultimates, the same data U5 later credibility-weights. Say so on
+  the page, and keep track of it for U5 (see the overlap question there).
+- [ ] **U3 No hand-set φ** (**Opus**; *conditional*, after U5: do it only if U5 shows
+  the pooled `Ẑ` matters for pricing; otherwise park it with a line, and U0's label stays).
+  The fit is told persistence φ = 0.5 (S132's value).
   Either estimate φ from the triangle (pooled MINQUE moment, check it is identified on
   short triangles) or change the fit so it does not need it; the same step lets the fit see
   a pattern-proportional level shock (what the simulated world has). Study first
@@ -110,10 +134,17 @@ Each step answers: who uses it · how common · does it generalize · model.
 - [ ] **U4 A spread on every ultimate** (Opus to derive, then Sonnet to show). Per accident
   year: ultimate ± standard error from the triangle alone (Mack-type process + parameter
   error for CL; the BF / Benktander variance from Finding 81's delta method), plus the
-  correlation between years' errors. Check calibration on the simulated world (coverage of
-  ±1 SE / ±2 SE over many draws) before it is shown: a spread that is wrong is worse than
-  none. Order of work: calibrate the SE in a study, then display. Also the first thing
-  U5 needs.
+  correlation between years' errors. Check calibration before it is shown (a spread that
+  is wrong is worse than none), in two places:
+  - **simulated world**: coverage of ±1 SE / ±2 SE over many draws (tests the method on
+    its own assumptions);
+  - **real data**: the 132 companies of `cas-wkcomp-lags.csv` (U1a): cut each triangle at
+    the latest diagonal, compute ultimate ± SE, and count how often the lag-10 value falls
+    within ±1 SE / ±2 SE (tests it on data it was not built for; caveat: lag 10 is not
+    final, so coverage is of the 10-year value).
+  Order of work: calibrate the SE in a study, then display. Also the first thing U5 needs.
+  Done when: both coverage tables are logged (an S-number in `studies/LOG.md`), and the
+  page shows the SE only for the methods whose coverage is reported.
   *Who:* anyone who must say how sure an ultimate is. *Common:* always.
   *Generalizes:* a ranking in the worlds visited until a Lean statement exists; look
   for one (variance of `x/p̂` and of Benktander as a Core corollary).
@@ -121,8 +152,19 @@ Each step answers: who uses it · how common · does it generalize · model.
   ultimate as a **noisy observation** of its cohort mean: extra noise variance (U4's SE²)
   on top of `s²/w`, correlated across years. This is the existing credibility core with
   unequal, correlated noise; ask first which Lean result it instantiates (CLAUDE.md
-  "Architecture") and prove only what is new: the cohort covariance `K` with an
-  estimation-error block, and its positive definiteness. App step: in the Regions /
+  "Architecture") and prove only what is new.
+  **First question (revised 2026-12-07):** adding an *independent* error block to `K` is
+  free (PD + PSD is PD), so that is not where the content is. The core assumes the noise
+  is uncorrelated with the cohort mean, and an estimated ultimate's error is not:
+  - chain ladder: the error is multiplicative, so it scales with the cohort's own level;
+  - BF / Benktander (and U2's expected rate): the a-priori is built from the older
+    years' ultimates, the same observations the credibility step then weights (the data
+    are used twice).
+  So the chat starts by writing the ultimate's error as a linear combination of the
+  triangle's cells, and asks which parts are correlated with the cohort mean and with the
+  other years' observations, and whether the core result survives (with an extra term in
+  `K` and in the cross-covariance) or needs a new statement. A counterexample, or the extra
+  term, is likely the finding (`FINDINGS.md` + blueprint remark). App step: in the Regions /
   Monthly worlds a switch "cohorts' ultimates are estimated" that takes the Development
   tab's ultimates and SEs as inputs instead of true losses. Study: how much pricing
   accuracy is lost by treating estimated ultimates as exact (hypothesis, not a result).
@@ -144,5 +186,5 @@ Each step answers: who uses it · how common · does it generalize · model.
 - A result that matters in general goes to `FINDINGS.md` (and Lean when it is a
   statement about every world), not only into the app.
 - Fitted models never take hand-set hyperparameters (§1 principle 5).
-- Depth check: after three chats on U3–U5 the prompt says what the thread has gained for
+- Depth check: after three chats on U4–U5 (and U3 if it runs) the prompt says what the thread has gained for
   a pricing actuary and asks whether to continue.
