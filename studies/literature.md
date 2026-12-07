@@ -2452,3 +2452,28 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
 - Lindholm, Lindskog & Wahl (2020, AAS): estimating conditional MSEP without out-of-sample data. Not used.
 - Nothing found on calibrating these SEs on many real triangles (coverage of ±1, ±2 SE against later diagonals);
   S136's CAS table is, as far as this search goes, the repo's own check. Open access not checked; nothing fetched.
+
+### 10bb. Estimated ultimates as pricing data (2026-12-07, for Finding 89, PLAN-ultimates U5; SciSpace and alphaXiv, abstracts only)
+- Su, Stein & Robertson (2023), *D-Ratios and Credibility in Experience Rating* (NCCI): in NCCI's plan the weight on the
+  reported primary loss ratio is `Z_p·D` (`D` the expected share reported), because credibility acts on reported +
+  expected unreported (a BF value). **Used**: the closest statement of Finding 89 (iii), the double shrink; we add when
+  it is optimal (never, with CL at volume `w·p` available) and its price.
+- Riegel (2015), *A quantitative study of chain ladder based pricing approaches for long-tail quota shares*, ASTIN
+  Bulletin: pricing from CL-developed accident years; the CL prediction error is part of the pricing uncertainty, with
+  first-year volatility and restated premiums added. **Used**: support for feeding the CL error into pricing; not read.
+- Saluz, Bühlmann & Gisler (2014, SSRN), *BF reserving with repricing*: credibility for the a-priori (pricing) ultimate
+  from claims experience, a CL/BF weighted average in a special case (§10ax): the same bridge seen from reserving.
+  De Vylder (1982) and Mack (1990, IME), *(Improved) estimation of IBNR claims by credibility theory*: the accident-year
+  factor credibility-weighted; Mack's model is a special case of Bühlmann–Straub. Our "CL at volume `w·p`" is that BS
+  reading applied to pricing. Not read in full.
+- Wacek (2007, CAS), *The path of the ultimate loss ratio estimate*: CL and BF ultimate loss ratios over time, uncertainty
+  for reserving and pricing (lognormal model, distribution layer). Not used.
+- Bühlmann & Moriconi (2015, ASTIN Bulletin), *Credibility claims reserving with stochastic diagonal effects*: calendar
+  (diagonal) effects in a BS reserving model; the route for the common factor of Finding 88 that also hits next year's
+  loss (Finding 89, not covered). Braun (2004) for correlated triangles (§10ba).
+- Small-area side (alphaXiv): Fay–Herriot assumes the direct estimator's sampling error is independent of the area
+  effect; nothing found on direct estimators that are themselves shrunk (a BF value is one). Measurement error in
+  covariates (Ybarra & Lohr 2008, from memory; arXiv 2103.04025, 2608.09626) is a different problem. Not used.
+- Nothing found stating the lossless reduction of a year's cells to its CL ultimate (Finding 89 (i)) as a pricing fact;
+  it is the GLS reading of CL (CL is the GLS level when the variance is proportional to the pattern, `notes/ultimate-se.md`
+  §3). Open access not checked; nothing fetched.

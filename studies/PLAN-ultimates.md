@@ -195,6 +195,24 @@ Each step answers: who uses it · how common · does it generalize · model.
   accuracy is lost by treating estimated ultimates as exact (hypothesis, not a result).
   *Who:* pricing actuary using developing years. *Common:* every year but the oldest.
   *Generalizes:* aim for a statement for every world; the simulation only illustrates.
+  *Derivation done 2026-12-07 (Opus; `notes/ultimates-pricing.md`, Finding 89, literature §10bb):* no new Core theorem is
+  needed: the two-step is a predictor from aggregated data (`Core.predMse_aggregate_eq_blup_add`), and a recode changes
+  nothing (`Core.blup_congr`). In the additive model with variance proportional to the pattern, a year's cells reduce
+  losslessly to its CL ultimate, and the CL loss ratio is an observation with volume `w·p` whose error is uncorrelated with
+  every level, so "s²/w + SE²" is exact for CL. BF with an external prior shrinks twice if fed with its SE (NCCI's `Z·D`).
+  BF with the Cape Cod prior is an invertible recode of CL (harmless with the right `K`). Closed-form price of the naive
+  treatments: "as exact" 5–13% (incurred) to 61–99% (paid); BF with an external prior up to 54%. Open, in order:
+  - [ ] **T5, T6 (Lean, lean environment, Opus for T5):** T5 = Core lifting lemma in `Blup.lean` (if `KA`, `ℓ`, `X` lie in
+    `range B` with `AᵀB` invertible, then `blup = A·(aggregated blup)`); T6 = `Cov(e_CL, U) = 0`,
+    `Cov(e_CL, T) = ((1 − p)/p)σ² − σ_V²`, `Cov(e_BF, U) = −(1 − p)τ²` in the moment layer
+    (`BenktanderMoments.lean`, `ring`-level, Sonnet). Note §3–4.
+  - [ ] **Study (Sonnet):** §6's table by simulation with an estimated pattern, fitted `κ`, the Development world's level
+    shock, and a CAS hold-out (pricing the next year from the cut triangles).
+  - [ ] **App (Sonnet):** the switch "cohorts' ultimates are estimated" in Regions / Monthly: CL loss ratios with volume
+    `w·p̂` plus the pattern-error covariance (note §5: the delta covariance against the level, not the ultimate; a small
+    change to `ultimateSE`), next to "as exact".
+  - Not covered (logged, not chased unless the owner asks): a calendar or trend factor common to accident years, which
+    also moves next year's loss (Finding 88's CAS correlation).
 - [ ] **U6 Paid, incurred, counts** (Sonnet, *exploration*). Show ultimates from paid and
   incurred side by side, and from claim counts × severity (the coupled draw and
   `fitProduct` already exist); flag when they disagree by more than their SEs. Needs U4.

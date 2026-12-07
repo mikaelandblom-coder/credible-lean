@@ -1985,3 +1985,29 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    that no model here has. **For practice:** compute the SE per homogeneous segment and add; on real data report it with its backtest
    coverage, not as a calibrated interval. **Not covered:** correlated parts (Braun 2004's cross terms); a data-driven inflation
    from the company's own past diagonals (U7); the unexpired part of the current year (U2) has no SE yet.
+89. **Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it
+   (derivation `notes/ultimates-pricing.md`; exact under the additive model with a known pattern, first order with an
+   estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; new Lean targets
+   T5, T6 not proved).** 2026-12-07, PLAN-ultimates U5. **Setting:** a pricing step that weights accident years' ultimates
+   is a linear predictor from the triangle's cells (`x = GD`), so the Core covers it. Its right moments are `G K_D Gᵀ`, not
+   "true loss ratio + independent SE²", and it loses exactly `(Gᵀc − d*)ᵀK_D(Gᵀc − d*)` against the BLUP from the cells.
+   **Exact (additive model `E[X_{s,k} | U] = U_s y_k`, variance `w_s s² y_k` proportional to the pattern, known pattern):**
+   (i) the BLUP from all cells depends on each year only through its latest cumulative, i.e. its chain-ladder ultimate:
+   `K_D A`, `ℓ` and `X` lie in "proportional to `y` within a year", so the aggregated BLUP lifts (T5). (ii) The CL loss
+   ratio is the level plus noise of variance `s²/(w p)`, uncorrelated with every level: a credibility observation with
+   volume `w·p`. Its error against the true ultimate has `Cov(e_CL, T) = ((1 − p)/p)σ² − σ_V² = 0`, so
+   `s²/w + SE²_CL = s²/(wp)` exactly (T6). (iii) BF with an external prior is `p·CL + (1 − p)ρ`, its error correlated with
+   the level (`−(1 − p)τ²`). Fed with its SE as an independent observation it shrinks twice: the data get weight `≈ Z·p`,
+   NCCI's `Z·D` (Su, Stein & Robertson 2023). (iv) BF with the Cape Cod prior from the same triangle is `M·CL`,
+   `M = diag(p) + (1 − p)πᵀ` invertible with `M1 = 1`, so with the right `K` it gives the CL answer (`blup_congr`): using the
+   data twice costs nothing. Benktander is BF with `p → 1 − (1 − p)²`; the current year's unexpired part (U2) adds nothing.
+   **First order (estimated pattern):** `f̂_k − f_k` has a noise-only numerator, so CL errors stay level-free but are
+   correlated across years through `p̂`: `K_x = K_level + Cov(L̂ − U/w)`, the delta covariance of Finding 88 against the
+   level. **Numerical (closed form, §6 of the note; one portfolio, no year effects):** treating CL ultimates as exact
+   (full volume) costs 5–13% of the best MSE on incurred patterns and 61–99% on paid. Naive BF with an external prior costs
+   1–54%, most at high credibility. Naive Cape Cod BF costs 0–4% (its two errors nearly cancel; an observation, not a
+   statement). **Not covered:** a factor common to accident years (calendar or trend; on CAS paid, twice the model's
+   correlation) also moves next year's loss, so `Cov(error, Y) ≠ 0` even for CL, and the repo has no model of it; the
+   reduction without proportional variance (the cell shape then carries information). **For practice:** feed the pricing
+   step chain-ladder loss ratios with volume `w × (share developed)` and the pattern error's covariance; never treat young
+   years' ultimates as exact; do not credibility-weight BF ultimates as if independent.
