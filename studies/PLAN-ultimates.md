@@ -265,6 +265,7 @@ Each step answers: who uses it · how common · does it generalize · model.
 - [ ] **U8 Catch-up** (Sonnet). Handbook (ultimate formulas, with `\lean{}` where proved),
   paper, and the app's own "How it's computed" panel for what U1–U5 added; lines under
   "Pending" in `handbook/outline.md` and `paper/outline.md` as each step closes.
+  *App part done 2026-12-07 (Sonnet):* every card U1–U7 added already carries its own explanation on the page (Estimated ultimates in Regions and Monthly, Target select, SE spread, paid vs incurred note, counts × severity note); the only gap was the "Not yet seen" column, now explained under "How the current year is built". Handbook and paper parts remain (their Pending lists).
 
 ## Rules for every chat in this plan
 - One step per chat; finish with the commit, the plan line ticked, and a next-chat prompt.
