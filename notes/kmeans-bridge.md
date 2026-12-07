@@ -2,7 +2,7 @@ Absorbed into paper §12 on 2026-11-17; kept as the working record.
 
 # The k-means bridge: when are MSE-optimal cohorts intervals?
 
-On paper, 2026-11-11 (roadmap §1). The aim is to use `kmeans_contiguous`
+On paper, 2026-11-11 (roadmap, now §3 "Choosing cohorts from the data"). The aim is to use `kmeans_contiguous`
 (`Credibility/KMeans.lean`) for choosing cohorts. Numbers are checked by
 [`kmeans_bridge.py`](kmeans_bridge.py).
 

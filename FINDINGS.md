@@ -199,7 +199,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    every `z` and `μ̂`. Open question: when does merging two cohorts
    lower the total MSE? Probably it depends on the data, not on `zᵢ = zⱼ`.
    Natural setting: two-level (hierarchical) credibility, cohorts nested in
-   groups (Bühlmann & Gisler, ch. 6). See `notes/roadmap.md` §5.
+   groups (Bühlmann & Gisler, ch. 6). See `notes/roadmap.md` §3.
    *Partly answered (`notes/merging-cohorts.md`; the pair-alone result is
    proved in `Credibility/Merging.lean`, `merge_iff`).* With
    `d = E(μ₁-μ₂)²` and `V = Var(μ̂₁-μ̂₂) = σ₁² + σ₂² - 2σ₁σ₂ρ`, for a pair

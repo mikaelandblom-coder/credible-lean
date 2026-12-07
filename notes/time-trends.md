@@ -1,7 +1,7 @@
 # Time trends, and frequency × severity
 
 Planning note, 2026-11-19 (owner's question). Not in the thesis. Expands
-`notes/roadmap.md` §2 ("Deterministic trend") and answers how to blend when
+`notes/roadmap.md` §2e ("Deterministic trend") and answers how to blend when
 frequency and severity are observed separately. Steps 1–2 are proved in
 `Credibility/Trend.lean` (2026-11-19); step 2's claim holds only for the true
 `g` (Finding 21).
@@ -69,7 +69,7 @@ Target changes from `μⱼ` to next year's value `aⱼ + bⱼ (T+1 − t̄ⱼ)`.
 
 Random-walk or AR(1) levels (Gerber & Jones 1975; Bühlmann & Gisler, ch. 9,
 evolutionary credibility / Kalman filter). Ties in with the "serial
-correlation" item in the roadmap: recent years get more weight. Only after
+correlation" item of the old roadmap (done as the general autocovariance of `Factor`): recent years get more weight. Only after
 step 3.
 
 ## 2. Frequency and severity

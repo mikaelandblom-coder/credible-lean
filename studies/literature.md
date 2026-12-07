@@ -171,7 +171,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   credibility models*, IAE Amsterdam (ch. 6: the two-way cross classification model).
 
 - Clustering credibility estimates (checked 2026-11-17, full text read; cited in paper §12, §14,
-  Finding 6, `notes/roadmap.md` §5): van Rijn, Weber & Merz (2026), *Credibility Clustering for
+  Finding 6, `notes/roadmap.md` §3): van Rijn, Weber & Merz (2026), *Credibility Clustering for
   Experience Rating: An Automated Approach to Risk Group Allocation in Group Life Insurance*,
   arXiv:2611.07110. Multidimensional Bühlmann–Straub per economic sector, then unweighted
   Euclidean k-means (100 random starts) on the credibility estimates, then credibility again on
@@ -470,7 +470,7 @@ not re-checked online.
   thesis's `ρᵢⱼ δₜₛ`. Feasible SUR estimates `σᵢⱼ` from same-period cross products of
   residuals, as §2.8 does for `K`.
 - Parks (1967), JASA 62, 500–509: FGLS with errors both contemporaneously and serially (AR(1))
-  correlated; the roadmap's "serial correlation" step.
+  correlated; the old roadmap's "serial correlation" step (done: `Factor`).
 - Beck & Katz (1995), *What to do (and not to do) with time-series cross-section data*, APSR
   89, 634–647: Parks FGLS with the full `Σ̂` is badly overconfident unless T is much larger
   than the number of units; they recommend OLS with panel-corrected standard errors. Same
@@ -479,7 +479,7 @@ not re-checked online.
 - Driscoll & Kraay (1998), Rev. Econ. Stat. 80, 549–560; Pesaran (2006), *common correlated
   effects*, Econometrica 74, 967–1012; Bai (2009), interactive fixed effects, Econometrica
   77, 1229–1279: cross-sectional dependence as common factors with unit-specific loadings, the
-  rank-one / low-rank `K` of Core (`notes/roadmap.md`, "period shocks are already in").
+  rank-one / low-rank `K` of Core (old roadmap "period shocks are already in"; now `notes/roadmap.md` §2b, `Shock`).
 - Separating a common component from sampling noise of known relative size `1/wⱼₜ` is the
   method-of-moments step of variance-component estimation (Henderson's method III; in small-area
   estimation the Fay–Herriot model takes the sampling variances as known). From memory.
@@ -1666,7 +1666,7 @@ For `CrossFit.lean`, `PreTestNormal.lean` (Finding 43), paper §Open directions 
   New here: the tie point `δ²(2 − m) = mV` with shrinkage `m = 1 − k` above the threshold, and the
   statement for the credibility predictor of each cohort (the factor `a²` is common, so all
   cohorts agree on the ranking).
-- **Grouping papers of `notes/roadmap.md` §5.** Diao & Weng (2019, NAAJ 23(2), regression-tree
+- **Grouping papers of `notes/roadmap.md` §3.** Diao & Weng (2019, NAAJ 23(2), regression-tree
   credibility): grow by a credibility-adjusted loss, prune by cross-validation, i.e. they already
   use held-out error for the selection step. Campo & Antonio (2024, AAS 18(3), arXiv:2304.09046):
   cluster the levels of a hierarchical factor from embeddings / credibility estimates and choose

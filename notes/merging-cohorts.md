@@ -3,7 +3,7 @@ Absorbed into paper §12 on 2026-11-17; kept as the working record.
 # When does merging two cohorts lower the credibility MSE?
 
 A note on the open question in FINDINGS item 6 and the roadmap
-(`notes/roadmap.md` §5, "Choosing cohorts from the data"; formerly in the README). Result A (excess-loss identity and
+(`notes/roadmap.md` §3, "Choosing cohorts from the data"; formerly in the README). Result A (excess-loss identity and
 `merge_iff`) is in [`Credibility/Merging.lean`](../Credibility/Merging.lean). Numbers are
 checked by [`merging_cohorts.py`](merging_cohorts.py).
 

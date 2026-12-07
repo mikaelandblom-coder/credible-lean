@@ -53,10 +53,13 @@ situation is a new `K` for the same machinery.
 - **Choosing cohorts.** Optimal pooled cohorts are intervals of the sorted
   levels (finding 14), and held-out years rarely choose between two good
   fits (finding 60).
+- **Reserving and pricing with one covariance matrix.** Benktander, Bornhuetter–Ferguson
+  and chain-ladder weights as best linear predictors, their plug-in and pooled fits, and
+  ultimates entering the pricing blend (findings 76–91; plan in `studies/PLAN-ultimates.md`).
 - **A real portfolio.** The Wisconsin local government property fund as a
   worked case study in the paper.
 
-All 63 findings, including where the thesis needed an extra hypothesis, are
+All findings, including where the thesis needed an extra hypothesis, are
 in **[FINDINGS.md](FINDINGS.md)**.
 
 ## Where to read
@@ -75,7 +78,7 @@ The handbook and paper link each result to its Lean proof.
 
 ## Status
 
-Every result is proved: 1568 theorems, no `sorry`.
+Every result is proved, with no `sorry`.
 **[PROGRESS.md](PROGRESS.md)** lists each theorem (regenerate it with `python3 scripts/progress.py`). CI
 checks that no proved result depends on `sorry` or on axioms beyond Lean's
 standard three.
