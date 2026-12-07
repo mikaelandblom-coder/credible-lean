@@ -4,7 +4,7 @@
 'use strict';
 const CACHE = 'credibility-lab-v1';
 const SHELL = [
-  './', 'index.html', 'engine.js', 'monthly.js', 'crossed.js', 'layers.js', 'lines.js', 'development.js', 'ultimates.js', 'monthly-ultimates.js', 'slices.js', 'data-sets.js', 'ui-development.js', 'ui-monthly.js', 'holdout.js',
+  './', 'index.html', 'engine.js', 'monthly.js', 'crossed.js', 'layers.js', 'lines.js', 'development.js', 'ultimates.js', 'monthly-ultimates.js', 'slices.js', 'data-sets.js', 'ui-development.js', 'ui-monthly.js', 'ui-layers.js', 'holdout.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png', 'icons/apple-touch-icon.png',
 ];
 

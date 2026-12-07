@@ -69,8 +69,10 @@ then asks whether U5's Lean target is in reach.
   *Done 2026-12-07:* `app/ui-development.js` (212 lines, `UIDevelopment.init(ctx)` → `{start, redraw}`); the block was only ~200 lines, not 600, so `index.html` went 2,438 → 2,237 lines (the 600 target was an overestimate; the real gain is that Development features now land in the small file). 232 tests pass, tab checked in Playwright. `sw.js` lists the new file.
 - [x] **R2 Monthly UI** into `app/ui-monthly.js` (`UIMonthly.init(ctx)` → `{start, redraw}`).
   *Done 2026-12-07:* the whole monthly block (world, draw, fits, many draws, rolling-origin comparison, "Estimated ultimates" card with `mRenderUlt`), 412 lines; `index.html` 2,364 → 1,952 lines. `page.test.js` regexes for the card now read `ui-monthly.js`; 283 tests pass; Monthly tab text identical before/after in Playwright, no page errors. `sw.js` lists the file.
-- [ ] **R3–R5 The other worlds** the same way, one per chat, each just before that
-  world's U1 step (U1c–U1e), not as a batch: Layers, Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
+- [x] **R3 Layers UI** into `app/ui-layers.js` (`UILayers.init(ctx)` → `{start, redraw}`).
+  *Done 2026-12-07:* the world, draw, break-even card, many draws and the exact Frequency × severity card; `index.html` loses the same lines. No `page.test.js` regex read the Layers block, so none needed repointing.
+- [ ] **R4–R5 The other worlds** the same way, one per chat, each just before that
+  world's U1 step (U1d–U1e), not as a batch: Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
   (or `ui-common.js`). Rule of three: shared helpers (sliders, tables, charts) move to
   `ui-common.js` when the third world needs them.
 - [ ] **R6 Split `engine.js`** (2,742 lines) along its own sections (BS core, ragged,
