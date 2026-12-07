@@ -49,6 +49,8 @@ def latex(s):
     """LaTeX for a LOG.md headline: Greek and symbols in math, a combining
     hat or tilde on the letter before it."""
     s = unicodedata.normalize("NFD", s).replace("`", "")
+    # x^(k-s) is a superscript
+    s = re.sub(r"\^\(([^)]*)\)", lambda m: "\x01^{" + m.group(1).replace("\u2212", "-") + "}\x01", s)
     s = re.sub(r"\*\*([^*]+)\*\*", r"\\emph{\1}", s)
     s = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", s)
     # a one-letter symbol with a short subscript (v_j, w_max) goes into math
@@ -78,7 +80,7 @@ def latex(s):
             out.append(c)
         i += 1
     # merge adjacent math: "$\sigma$$_j$" -> "$\sigma_j$"
-    return re.sub(r"\$\$", "", "".join(out))
+    return re.sub(r"\$\$", "", "".join(out).replace("\x01", "$"))
 
 
 def log_entries():
