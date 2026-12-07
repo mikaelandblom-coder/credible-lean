@@ -703,6 +703,25 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   $m$ is taken as known; fitted on the same data it absorbs part of each entity's level (iterate, Ohlsson 2008). Needs the variance function: a wrong $p$ misweights the cells.
 \end{caveat}
 
+\begin{result}[A common loading in the range of the design]\label{res:blupRankOne}
+  Let $K$ be positive definite, $X$ of full column rank, $u = X\gamma$ and $c \ge 0$. With the
+  target $(\ell, v, x_0)$ unchanged, $K + c\,uu^\top$ has the same best weights $d^\ast$, and
+  \[
+    \mathrm{mse}_{K + c\,uu^\top}(d^\ast) = \mathrm{mse}_K(d^\ast) + c\,(u^\top d^\ast)^2,
+    \qquad u^\top d^\ast = \gamma^\top x_0 .
+  \]
+  One common mean ($X = \mathbf 1$, $x_0 = 1$): $K + c\,\mathbf 1\mathbf 1^\top$ moves no weight and
+  raises every error by exactly $c$.
+  \lean{Credibility.Core.blup_add_rankOne_of_mem_range}
+  \lean{Credibility.Core.predMse_blup_add_rankOne_of_mem_range}
+  \lean{Credibility.Core.dotProduct_blup_mem_range}
+  \lean{Credibility.Core.blup_add_rankOne_one}
+\end{result}
+\use A shared shock or pattern error with equal loadings (a pooled development pattern, Finding 91) does not change the prices; put it in the stated error in full.
+\begin{caveat}
+  It does not average out over cohorts: the extra error $c$ shrinks only with the pooled volume. Unequal loadings tilt the weights by a term of order $\operatorname{Var}(m_j)$ (not computed).
+\end{caveat}
+
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
 
@@ -2781,6 +2800,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Benktander.cov_bfErr_level}
   \item[{90. A market level common to companies: no fitted ranking for every world.}] It adds $\mathbf 1\mathbf 1^{\mathsf T}\otimes G$ to $K$ and the BLUP is optimal for known variances; fitted, a local level beat the exchangeable price by 12--56\% where the market drifts and lost 4--23\% in an 8-year cycle (counterexample: a path returning to its mean). The market error does not shrink with the number of companies (simulation, S139).
   \lean{Credibility.Core.blup_optimal}
+  \item[{91. A pooled development pattern is a common factor in the cohorts' loss ratios.}] To first order its error adds $m_im_j\Gamma_{ts}$ across cohorts, so a fitted shock $\hat C$ or $\hat\rho$ is positive with no market shock (per-cohort patterns give $0$). With equal loadings it leaves the BLUP weights unchanged and raises every cohort's error by the full $c$ (Result~\ref{res:blupRankOne}); the shock fit sees only the part of $\Gamma$ that demeaning leaves.
+  \lean{Credibility.Core.blup_add_rankOne_of_mem_range}
+  \lean{Credibility.Core.blup_add_rankOne_one}
+  \lean{Credibility.Factor.crossHat_factor_unbiased}
 \end{description}
 
 \end{document}
