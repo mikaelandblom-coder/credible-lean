@@ -626,6 +626,7 @@ tr.hl td { background: var(--grid); }
     <p class="sub" style="margin:0 0 6px">Each slice’s chain-ladder ultimate is a Bühlmann–Straub mean whose “years” are the development months seen, so its noise grows as the month is younger (σ²/(volume × p̂)). Across slices, a cover’s layers share the month’s level shock. Three ways to blend the chain-ladder ultimates with the Cape-Cod prior: one z per slice (split), a 3 × 3 matrix Z per cover, or one 9 × 9 matrix Z. With the true moments the joint fit is never worse; fitted, it pays for estimating more covariances. The target here is the month’s ultimate given its level shock (the credibility target), scored on the month’s total over the 9 slices.</p>
     <label class="check"><input type="checkbox" id="dv-sl-coupled"> Incurred generated from the claim counts <span class="sub">(the coupled draw: the noise persists across a month’s development)</span></label>
     <label>Noise estimate <select id="dv-sl-noise"><option value="within">Within each month (the increments’ spread)</option><option value="auto">Auto: across months when the noise persists</option></select></label>
+    <label class="check" id="dv-sl-shape-row" hidden><input type="checkbox" id="dv-sl-shape"> Noise shape over maturity <span class="sub">(a fitted power γ per slice; Finding 87)</span></label>
     <div id="dv-sl-verdict"></div>
     <svg class="chart" id="dv-sl-chart" role="img" aria-label="Error of the three fits over many draws, the joint fit with true moments = 100"></svg>
     <div class="tablewrap" id="dv-sl-table"></div>
@@ -2201,7 +2202,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
 
   // ---------- development: cumulative incurred per development month up to today (app/development.js)
   const DV = window.Development;
-  const dvs = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, noiseRho: 0, seed: 1, gran: 'total', slice: 0, perVol: false, coupled: false, slCoupled: false, slNoise: 'within' };
+  const dvs = { S: 18, volume: 100, levelSd: 0.15, noise: 0.3, noiseRho: 0, seed: 1, gran: 'total', slice: 0, perVol: false, coupled: false, slCoupled: false, slNoise: 'within', slShape: false };
   const DV_SLIDERS = [
     { key: 'S', label: 'Accident months observed <span class="sub">(today is the last)</span>', min: 3, max: 36, step: 1, fmt: (v) => v },
     { key: 'levelSd', label: 'Level shock per accident month and cover <span class="sub">(log-SD)</span>', min: 0, max: 0.5, step: 0.05, fmt: (v) => v.toFixed(2) },
@@ -2328,19 +2329,29 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   const slJs = (x) => (Number.isFinite(x) ? Math.ceil(x).toString() : '∞');
   const slBe = (x) => (x <= 1 ? 'any (its price is no higher than split’s)' : `J* = ${slJs(x)}`);
   const slRel = (risk, m) => `${(100 * Math.sqrt(Math.max(risk, 0)) / m.reduce((a, b) => a + b, 0)).toFixed(1)}%`;
+  // Fitted power γ per slice (noise ∝ p^γ over maturity; Finding 87): this draw's, and the limit's (large-sample value).
+  function slGamma(f, lim) {
+    const names = DV.COVERS.flatMap((c) => DV.LAYERS.map((l) => `${c} · ${l}`)), g = f.across && f.across.gamma;
+    if (!g) return '<p class="sub" style="margin:0 0 6px">Noise shape: this draw did not pass the persistence test, so the within-month noise was used and no γ was fitted.</p>';
+    return '<details class="more"><summary>Fitted noise shape γ per slice (noise ∝ pᵞ; 0 = the default shape)</summary><div class="tablewrap"><table><thead><tr><th>Slice</th><th>This draw</th><th>Limit</th></tr></thead><tbody>' +
+      names.map((n, k) => `<tr><td>${n}</td><td>${g[k].toFixed(2)}</td><td>${lim ? lim[k].toFixed(2) : '–'}</td></tr>`).join('') + '</tbody></table></div></details>';
+  }
   function slPanel(many) {
     const data = dvs.slCoupled ? DV.draw(slWorld(), E.rng(dvs.seed), { coupled: true }) : dvData;
-    const f = SL.fit(data, { noise: dvs.slNoise }), vf = SL.verdict(SL.fittedMoments(f, data.w));
+    const shapeOk = dvs.slCoupled && dvs.slNoise === 'auto', shape = shapeOk && dvs.slShape ? 'power' : undefined;
+    $('dv-sl-shape-row').hidden = !shapeOk;
+    const f = SL.fit(data, { noise: dvs.slNoise, shape }), vf = SL.verdict(SL.fittedMoments(f, data.w));
     if (many || !slTrue) {
       // Coupled draw with the across noise: the fit's limit, scored against the actual moments (SL.coupledMoments); the floor is
       // the joint fit with the actual moments. Coupled with the within noise: no prediction (its misspecified price is not derived).
-      const across = dvs.slCoupled && dvs.slNoise === 'auto', mom = across ? SL.coupledMoments(slWorld()) : SL.trueMoments(slWorld());
-      slTrue = { mom, v: SL.verdict(mom), floor: across ? SL.risk(mom.oracle, 'joint').err : null, predict: !dvs.slCoupled || across }; slMC = null;
+      const across = dvs.slCoupled && dvs.slNoise === 'auto', mom = across ? SL.coupledMoments(slWorld(), { shape }) : SL.trueMoments(slWorld());
+      slTrue = { mom, v: SL.verdict(mom), floor: across ? SL.risk(mom.oracle, 'joint').err : null, predict: !dvs.slCoupled || across, power: !!shape, gamma: shape ? mom.gamma : null }; slMC = null;
     }
     const vt = slTrue.v, nm = (id) => SL.FITS.find((x) => x.id === id).name, J = vf.J;
     const why = vf.best === 'split' ? 'the fitted level shock is too small, next to the noise, to be worth estimating its covariances' : vf.best === 'cover' ? 'a cover’s layers move together, and the 3 × 3 blocks capture that for less than the full 9 × 9' : 'the slices move together across covers too';
     $('dv-sl-verdict').innerHTML = `<p style="margin:0 0 6px">Recommendation from this draw’s data: <b>${nm(vf.best)}</b> (${why}). Break-even against split (accident months needed): per cover ${slBe(vf.Jstar.cover)}, jointly ${slBe(vf.Jstar.joint)}; this triangle has J = ${J}. <span class="sub">Truth: ${SL_SHORT[vt.best].toLowerCase()} best, J* = ${slJs(vt.Jstar.cover)} and ${slJs(vt.Jstar.joint)}. Fitted J* is noisy with few months (press New draw to see it move). Λ̂ had ${f.clipped} of 9 eigenvalues clipped.</span></p>` +
       `<p class="sub" style="margin:0 0 6px">Does the noise persist across a month’s development months? Pooled lag-one test of the within-month residuals: <b>z = ${f.persistZ.toFixed(1)}</b> (≈ N(0, 1) when it does not; above 2 the auto setting fits the noise from the spread across accident months). This fit used the <b>${f.useAcross ? 'across-month' : 'within-month'}</b> noise.</p>` +
+      (shape ? slGamma(f, slTrue.gamma) : '') +
       (dvs.slCoupled ? `<p class="sub" style="margin:0 0 6px"><b>Coupled draw:</b> the incurred is generated from the claim counts, so a month’s noise persists across its development months and the within-month σ̂ misses most of it (17–180 × too small in the default world, Finding 84). ${dvs.slNoise === 'auto' ? 'The across-month noise sees it (Finding 85): the fits fall towards the Cape-Cod prior. The predicted column is the fit’s limit (which misses the noise’s 2–3× trend over maturity, so even it is above the floor) plus the first-order price of the across fit; with this triangle’s ${J} months the first-order price overstates the draws by several times (Λ̂ is clipped at zero, so the loss is bounded; Finding 86).' : 'The three fits then stay close to the chain ladder, and the Cape-Cod prior alone does far better; switch the noise estimate to auto. No prediction for the within fit on this draw.'}</p>` : '');
     slShow();
     if (!many && slMC) return;
@@ -2348,7 +2359,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     $('dv-sl-table').innerHTML = '<p class="sub">Computing…</p>';
     const step = () => {
       if (my !== slJob) return;
-      acc.push(SL.simulate(world, 20, 7000 + acc.length, null, { draw: dvs.slCoupled ? { coupled: true } : {}, fit: { noise: dvs.slNoise } }));
+      acc.push(SL.simulate(world, 20, 7000 + acc.length, null, { draw: dvs.slCoupled ? { coupled: true } : {}, fit: { noise: dvs.slNoise, shape } }));
       if (acc.length * 20 < SLN) { $('dv-sl-table').innerHTML = `<p class="sub">Computing… ${acc.length * 20} of ${SLN} draws</p>`; setTimeout(step, 0); return; }
       slMC = {};
       for (const id of ['split', 'cover', 'joint', 'own', 'pool']) {
@@ -2366,9 +2377,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     if (fl > 0) floorBars($('dv-sl-chart'), ids.map((id) => ({ label: SL_SHORT[id], v: 100 * slMC[id].mse / fl, e: 100 * slMC[id].se / fl, kind: id === vt.best ? 'fit' : 'other' })).concat([{ label: 'Chain ladder alone', v: 100 * slMC.own.mse / fl, e: 100 * slMC.own.se / fl, kind: 'ref' }]));
     else $('dv-sl-chart').innerHTML = '';
     $('dv-sl-table').innerHTML = `<table><thead><tr><th>Fit</th><th>Predicted</th><th>${SLN} draws</th><th>Typical error</th></tr></thead><tbody>` +
-      ids.map((id) => `<tr><td>${id === vt.best ? '<b>' : ''}${SL.FITS.find((x) => x.id === id).name}${id === vt.best ? '</b>' : ''}</td><td>${slTrue.predict ? pc(vt.fits[id].risk) : '–'}</td><td>${pc(slMC[id].mse)}</td><td>${slRel(slMC[id].mse, m)}</td></tr>`).join('') +
+      ids.map((id) => `<tr><td>${id === vt.best ? '<b>' : ''}${SL.FITS.find((x) => x.id === id).name}${id === vt.best ? '</b>' : ''}</td><td>${slTrue.predict ? pc(slTrue.power ? vt.fits[id].err : vt.fits[id].risk) : '–'}</td><td>${pc(slMC[id].mse)}</td><td>${slRel(slMC[id].mse, m)}</td></tr>`).join('') +
       `<tr><td>Chain ladder alone (Z = I)</td><td></td><td>${pc(slMC.own.mse)}</td><td>${slRel(slMC.own.mse, m)}</td></tr><tr><td>Cape Cod alone (Z = 0)</td><td></td><td>${pc(slMC.pool.mse)}</td><td>${slRel(slMC.pool.mse, m)}</td></tr></tbody></table>` +
-      `<p class="sub" style="margin:4px 0 0">Mean squared error of an accident month’s total ultimate per volume (all months, volume-weighted), as % of the joint fit with the true moments (the floor = 100); predicted = floor + split’s or per cover’s bias + the first-order price of fitting. Typical error: root mean square, relative to the expected total. The draws include what the prediction leaves out: the fitted pattern and the Cape-Cod prior.</p>`;
+      `<p class="sub" style="margin:4px 0 0">Mean squared error of an accident month’s total ultimate per volume (all months, volume-weighted), as % of the joint fit with the true moments (the floor = 100); predicted = floor + split’s or per cover’s bias + the first-order price of fitting${slTrue.power ? ' — with the power shape the price is left out: the predicted column is the limit’s error alone (the floor to about 10%, Finding 87), since the first-order price is 3.7–7.7 against an actual excess of 0.06–0.15 there; read the draws column for the cost of fitting' : ''}. Typical error: root mean square, relative to the expected total. The draws include what the prediction leaves out: the fitted pattern and the Cape-Cod prior.</p>`;
   }
   function slSweep() {
     const sw = SL.sweep({ S: dvs.S, volume: dvs.volume, noise: dvs.noise, noiseRho: dvs.noiseRho }, SL_SDS), m = slTrue.mom.m;
@@ -2385,6 +2396,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   $('dv-fs-coupled').addEventListener('change', () => { dvs.coupled = $('dv-fs-coupled').checked; clearTimeout(dvFsPending); $('dv-fs-sub').textContent = 'Computing…'; dvFsPending = setTimeout(dvFS, 50); });
   $('dv-sl-coupled').addEventListener('change', () => { dvs.slCoupled = $('dv-sl-coupled').checked; slPanel(true); });
   $('dv-sl-noise').addEventListener('change', () => { dvs.slNoise = $('dv-sl-noise').value; slPanel(true); });
+  $('dv-sl-shape').addEventListener('change', () => { dvs.slShape = $('dv-sl-shape').checked; slPanel(true); });
   $('dv-pervol').addEventListener('change', () => { dvs.perVol = $('dv-pervol').checked; dvRender(); });
   $('dv-draw').addEventListener('click', () => { dvs.seed++; $('dv-seed').value = dvs.seed; dvDraw(); });
   $('dv-seed').addEventListener('change', () => { const v = Math.floor(+$('dv-seed').value); dvs.seed = Number.isFinite(v) && v >= 0 ? v : 1; $('dv-seed').value = dvs.seed; dvDraw(); });
