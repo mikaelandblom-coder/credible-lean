@@ -84,7 +84,7 @@
       };
       const head = `<tr><th>Acc. ${un}</th><th>${R ? 'Latest' : 'Today'}</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>${R ? '10-year value' : 'True'}</th></tr>`;
       $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${dvLab(r.s)}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(R ? dvReal.final[r.s] : DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
-      if (!R) dvYears(est, sl, w);
+      if (!R) dvYears(est, sl, w); else dvPaidInc();
       dvSE(sl, w);
     const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
       $('dv-ult-note').textContent = `${(R ? dvReal.S : dvData.S) - 1} accident ${un}s still developing (the oldest is complete by definition${R ? ', here: its lag-10 value is used as is' : ''}). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of ${R ? 'premium' : 'volume'}${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
@@ -126,22 +126,50 @@
       }
       note.innerHTML = `${R ? 'Real data: ' : ''}Each cell is ultimate ± one standard error, error = estimate − what the ${R ? 'year’s 10-year value turns out to be' : 'period finally reaches (the realized cumulative)'}. ${yearTxt}${!R && r.parts > 1 ? ' The total is fitted cover by cover, so its ultimates are the sums of the covers’ and differ slightly from the table above.' : ''}`;
     }
+    // Public data, accident-year card (PLAN-ultimates U6): the Benktander ultimate from the incurred and from the paid triangle of one company,
+    // each ± its SE, flagged when they differ by more than the combined SE. Paid's SE is known to be about 1.8× too narrow (S136): labelled, not hidden.
+    function dvPaidInc() {
+      const out = $('dv-yr'), note = $('dv-yr-note');
+      $('h-dv-yr').innerHTML = 'Accident years <span class="sub">paid against incurred, one company</span>';
+      out.innerHTML = '';
+      if (dvr.company === 'all') { note.textContent = 'Pick one company above: paid and incurred are compared company by company (the spread is fitted one company at a time, Finding 88).'; return; }
+      let rs;
+      try {
+        rs = ['incur', 'paid'].map((m) => { const t = DSets.casTriangle(dvr.ds, { company: dvr.company, measure: m }); return { t, r: DV.ultimateSE(t.tri, t.w) }; });
+        if (!rs.every(({ r }) => r.est.rows.every((x, i) => Number.isFinite(x.gb) && r.cov.gb[i][i] > 0))) throw new Error('degenerate');
+      } catch (e) { note.textContent = 'Paid against incurred is not available for this company (a triangle is degenerate).'; return; }
+      const [I, Pd] = rs, sd = (q, i) => Math.sqrt(q.r.cov.gb[i][i]);
+      let fl = 0, body = '';
+      I.r.est.rows.forEach((x, i) => {
+        const d = DV.disagree({ v: x.gb, se: sd(I, i) }, { v: Pd.r.est.rows[i].gb, se: sd(Pd, i) });
+        if (d.flag) fl++;
+        body += `<tr><td>${dvLab(x.s)}</td><td>${pm(x.gb, sd(I, i))}</td><td>${pm(Pd.r.est.rows[i].gb, sd(Pd, i))}<span class="sub"> *</span></td><td>${dvFmt(d.diff)}</td>` +
+          `<td${d.flag ? ' style="font-weight:600"' : ''} title="difference ÷ √(SE² + SE²): ${d.z.toFixed(2)}">${d.flag ? '⚑ differ' : 'agree'}</td><td>${dvFmt(I.t.final[x.s])} / ${dvFmt(Pd.t.final[x.s])}</td></tr>`;
+      });
+      out.innerHTML = `<table><thead><tr><th>Acc. year</th><th>Incurred ± SE</th><th>Paid ± SE *</th><th>Inc − paid</th><th>Flag</th><th>10-year value inc / paid</th></tr></thead><tbody>${body}</tbody></table>`;
+      note.innerHTML = `Benktander ultimate of each year from the company’s incurred and from its paid triangle; ⚑ = they differ by more than √(SE² + SE²) (the two errors taken as independent, so the flag is a little quiet). ${fl} of ${I.r.est.rows.length} years flagged. ` +
+        '<b>* Paid’s SE is about 1.8× too narrow on this data (S136), so a flag involving it fires too often.</b> Each source is projected to its <i>own</i> 10-year value, and incurred ends above paid while claims are still open: a gap in level is not by itself a signal. First reading, not a result.';
+    }
     // Accident years (PLAN-ultimates U2): the months added up, and the year in progress = earned part + unexpired part (an expectation).
     function dvYears(est, sl, world) {
+      $('h-dv-yr').innerHTML = 'Accident years <span class="sub">the months added up, and the year in progress</span>';
       const yv = DV.yearView(world, dvs.gran, dvs.slice, sl.tri, est), P = 12, u = yv.unexpired, c = yv.current;
+      // Counts × severity (U6): the product fit's earned part per year, beside Benktander. No SE for it, so no flag: shown as a reading only.
+      let prod = null; try { prod = DV.productYears(sl, world.w); } catch (e) { prod = null; }
+      const pc = (i) => (prod ? `<td>${cell(prod[i].product)}</td>` : '<td>–</td>');
       const cell = (v) => dvFmt(v), err = (v, t) => (t > 0 ? ((100 * (v - t)) / t).toFixed(1) + '%' : '–');
       let body = '';
       yv.rows.forEach((r, i) => {
         const cur = i === yv.Y - 1 && u;
         body += `<tr><td>Year ${r.y + 1}${i === yv.Y - 1 ? (u ? " (now)" : " (latest)") : ""}</td><td>${r.months}</td>` +
-          (cur ? `<td colspan="3" class="sub">earned part: ${cell(r.cl)} / ${cell(r.bf)} / ${cell(r.gb)}</td><td>${cell(r.truth)}</td></tr>` +
-            `<tr><td>&nbsp;&nbsp;unexpired part</td><td>${u.months}</td><td colspan="3" class="sub">${u.months} × ${dvFmt(u.volume)} × ${u.rho.toFixed(3)} = ${cell(u.ult)} <em>(expectation)</em></td><td>${cell(u.truth)}</td></tr>` +
-            `<tr><td><b>Year ${r.y + 1} ultimate</b></td><td></td><td><b>${cell(c.cl)}</b></td><td><b>${cell(c.bf)}</b></td><td><b>${cell(c.gb)}</b></td><td><b>${cell(c.truth)}</b></td></tr>`
-            : `<td>${cell(r.cl)}</td><td>${cell(r.bf)}</td><td>${cell(r.gb)}</td><td>${cell(r.truth)}</td></tr>`);
+          (cur ? `<td colspan="3" class="sub">earned part: ${cell(r.cl)} / ${cell(r.bf)} / ${cell(r.gb)}</td>${pc(i)}<td>${cell(r.truth)}</td></tr>` +
+            `<tr><td>&nbsp;&nbsp;unexpired part</td><td>${u.months}</td><td colspan="3" class="sub">${u.months} × ${dvFmt(u.volume)} × ${u.rho.toFixed(3)} = ${cell(u.ult)} <em>(expectation)</em></td><td></td><td>${cell(u.truth)}</td></tr>` +
+            `<tr><td><b>Year ${r.y + 1} ultimate</b></td><td></td><td><b>${cell(c.cl)}</b></td><td><b>${cell(c.bf)}</b></td><td><b>${cell(c.gb)}</b></td><td></td><td><b>${cell(c.truth)}</b></td></tr>`
+            : `<td>${cell(r.cl)}</td><td>${cell(r.bf)}</td><td>${cell(r.gb)}</td>${pc(i)}<td>${cell(r.truth)}</td></tr>`);
       });
-      $('dv-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th><th>CL</th><th>BF</th><th>Benktander</th><th>True</th></tr></thead><tbody>${body}</tbody></table>`;
+      $('dv-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th><th>CL</th><th>BF</th><th>Benktander</th><th>Counts × sev.</th><th>True</th></tr></thead><tbody>${body}</tbody></table>`;
       const last = yv.rows[yv.Y - 1], tt = u ? c.truth : last.truth, tot = (M) => (u ? c[M] : last[M]);
-      $('dv-yr-note').textContent = `${dvs.S} months observed = ${yv.Y - 1} full year${yv.Y === 2 ? '' : 's'} + ${yv.m} month${yv.m === 1 ? '' : 's'} of the current one. Current year against true: BF ${err(tot('bf'), tt)}, Benktander ${err(tot('gb'), tt)}, CL ${err(tot('cl'), tt)} (this draw only). ${u ? 'The unexpired part is an expectation at uniform writing, not a development.' : 'The current year is complete (twelve months earned).'}`;
+      $('dv-yr-note').textContent = `Counts × severity (earned part, no SE: a product SE is not derived, so no flag) is a second reading of the same year. ${dvs.S} months observed = ${yv.Y - 1} full year${yv.Y === 2 ? '' : 's'} + ${yv.m} month${yv.m === 1 ? '' : 's'} of the current one. Current year against true: BF ${err(tot('bf'), tt)}, Benktander ${err(tot('gb'), tt)}, CL ${err(tot('cl'), tt)} (this draw only). ${u ? 'The unexpired part is an expectation at uniform writing, not a development.' : 'The current year is complete (twelve months earned).'}`;
     }
     let dvJob = 0, dvPending = null;
     function dvMany() {
@@ -272,7 +300,8 @@
     function dvSetSource(src) {
       dvr.on = src === 'cas' && !!dvr.ds;
       dvJob++; dvFsJob++; slJob++; clearTimeout(dvPending); clearTimeout(dvFsPending);
-      for (const id of ['dv-world-card', 'dv-fs-card', 'dv-sl-card', 'dv-yr-card', 'dv-gran-row', 'dv-btnrow']) $(id).hidden = dvr.on;
+      for (const id of ['dv-world-card', 'dv-fs-card', 'dv-sl-card', 'dv-gran-row', 'dv-btnrow']) $(id).hidden = dvr.on;
+      $('dv-yr-card').hidden = false;
       $('dv-cas-co').hidden = $('dv-cas-me').hidden = $('dv-real-note').hidden = !dvr.on;
       $('dv-draw-sub').textContent = dvr.on ? 'public data set' : 'one draw';
       $('dv-many-h').textContent = dvr.on ? 'companies' : 'many draws';

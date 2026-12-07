@@ -607,5 +607,39 @@
     paid: { n: 58, bands: [['lag 1–3', [[44, 75, 2.11], [43, 80, 1.81], [40, 76, 2.08]]], ['lag 4–6', [[53, 82, 1.81], [56, 87, 1.66], [53, 84, 1.81]]], ['lag 7–9', [[69, 89, 1.65], [70, 88, 1.71], [69, 89, 1.65]]], ['all years', [[55, 82, 1.87], [56, 85, 1.73], [54, 83, 1.86]]], ['company total', [[39, 61, 2.74], [23, 63, 2.64], [30, 65, 2.66]]]] },
   };
 
-  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
+  // ------------------------------------------------------------------------------------------------ two sources for one accident year
+  // PLAN-ultimates U6 (exploration). Paid and incurred triangles, or the product (counts × severity), each give an ultimate for the same year.
+
+  /**
+   * Do two ultimates of the same accident year disagree by more than their combined standard error? a, b = { v, se } (se may be missing:
+   * a method without a reported coverage, or an SE not computed). Combined SE = √(se_a² + se_b²), i.e. the two errors are taken as independent;
+   * errors of two readings of one year are positively correlated, so the true SE of the difference is smaller and the flag is then too quiet.
+   * Returns { diff, se, z, flag }; flag is null when either side has no SE (nothing to compare against), else |z| > k (default 1).
+   */
+  function disagree(a, b, k) {
+    const bad = (x) => !x || !Number.isFinite(x.v);
+    if (bad(a) || bad(b)) return { diff: NaN, se: null, z: null, flag: null };
+    const diff = a.v - b.v;
+    if (![a.se, b.se].every((s) => Number.isFinite(s) && s >= 0)) return { diff, se: null, z: null, flag: null };
+    const se = Math.hypot(a.se, b.se), z = se > 0 ? diff / se : diff === 0 ? 0 : Math.sign(diff) * Infinity;
+    return { diff, se, z, flag: Math.abs(z) > (k === undefined ? 1 : k) };
+  }
+
+  /**
+   * Counts × severity per accident year: the earned months of year y added up, from fitProduct(sl, w) (sl needs `ntri`), as yearView does for
+   * CL / BF / Benktander (the oldest month is complete: its last value). `direct` is the one-z incurred-rate fit of the same function.
+   * No standard error: the delta method of U4 covers cl, bf and gb only; a product SE is new math (parked, PLAN-ultimates U6 note).
+   */
+  function productYears(sl, w, per) {
+    const P = per || 12, S = sl.tri.length, Y = Math.ceil(S / P), rows = fitProduct(sl, w).rows, out = [];
+    const at = (s, M) => (s === 0 ? sl.tri[0][S - 1] : rows[s - 1][M]);
+    for (let y = 0; y < Y; y++) {
+      let product = 0, direct = 0;
+      for (let s = P * y; s <= Math.min(P * y + P - 1, S - 1); s++) { product += at(s, 'product'); direct += at(s, 'direct'); }
+      out.push({ y, product, direct });
+    }
+    return out;
+  }
+
+  return { disagree, productYears, COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
 });

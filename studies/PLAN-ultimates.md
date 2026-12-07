@@ -235,9 +235,19 @@ Each step answers: who uses it · how common · does it generalize · model.
     *Monthly current year 2026-12-07 (card switch added the same day: Target select in the Monthly card).* The data end k months into the year; target the year's volume-weighted ratio (earned months' ultimates + unearned months). Derivation `notes/current-year-ultimate.md` (target weights bᵤ = volume shares; an earned month adds bᵤ(C + s²/w) to ℓ with its true volume, its CL error is in K only; the unconditional predictor = earned CL ratios + earlier years' season mean, a fixed-weight restricted predictor, exact gap `(d_U − d*)ᵀK(d_U − d*)`). Code `app/monthly-ultimates.js` (`drawCurrentYear`, new stream; `yearMoments`, `yearBlup`, `unconditionalWeights`, `fitCurrentYear`, `currentYearExact`, `compareYear`), tests `app/monthly-current-year.test.js` (8, exact MSE vs simulation). S140: exact gain of conditioning 2–12% (full data), up to 43% (slow pattern, k = 11); with φ̂ from two years the fitted BLUP loses at k ≤ 4 (+14…+44%) and ties at k = 8–11; φ given: ties early, wins 5–13% late. *S141 (2026-12-07):* φ̂ from the index (`estimatedIndex`) removes the early-year loss (tie at k ≤ 4, wins 4–15% late; Y = 3 alone does it from k = 4); the middle predictor (`middleWeights`: unearned at the season mean, earned months shrunk, no φ) never loses beyond noise (0…+18%) and takes 33% / 57% / 90% of the exact gain at k = 1 / 4 / 11; tests 15 in `app/monthly-current-year.test.js`. Open: weaker or shorter index, φ near 1; no app card yet.
   - Not covered (logged, not chased unless the owner asks): a calendar (diagonal) factor, which also moves next year's loss (Finding 88's
     CAS correlation). The accident-year market factor is S139 / Finding 90; separating it from a diagonal effect is open.
-- [ ] **U6 Paid, incurred, counts** (Sonnet, *exploration*). Show ultimates from paid and
+- [x] **U6 Paid, incurred, counts** (Sonnet, *exploration*). Show ultimates from paid and
   incurred side by side, and from claim counts × severity (the coupled draw and
   `fitProduct` already exist); flag when they disagree by more than their SEs. Needs U4.
+  *Done 2026-12-07 (first reading, not a result; `app/development.js` `disagree`, `productYears`; `app/paid-incurred.test.js`):*
+  the two sources never meet in one data set: the simulated world draws incurred and claim counts (no paid), the CAS data has paid and
+  incurred (no counts). So the "Accident years" card shows **paid vs incurred** on public data (one company: Benktander ultimate ± U4 SE for
+  each, flag ⚑ when |difference| > √(SE² + SE²), errors taken as independent so the flag is a little quiet; paid's SE labelled "about 1.8× too
+  narrow", S136) and, in the simulated world, a **counts × severity** column (`fitProduct`, earned part) beside Benktander with **no SE and no
+  flag**: a product SE is new math (delta method of `fitProduct`), parked. A throwaway run over the 62 usable companies (558 company-years, not
+  logged as an S-number): the flag fires in 19% of years, but incurred sits above paid in 71% of them, and incurred's 10-year value exceeds paid's
+  in 98%; each source is projected to its *own* lag-10 value, so most of the gap is the open case reserve, not noise. Reading: the flag mainly
+  detects a level gap, and paid-vs-incurred on this data needs a common target (e.g. paid scaled to the incurred level, or a tail) before a flag
+  means "two sources disagree about the same quantity". Open: a product SE; a paid draw in the simulated world.
 - [ ] **U7 Diagnostics** (Sonnet, *exploration*). Pattern stability by accident year,
   calendar-year (diagonal) effects, tail factor sensitivity, the share of an
   ultimate that is "not yet seen". Each as one small chart or a flag, only if U4's
