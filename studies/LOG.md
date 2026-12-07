@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S135, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S136, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -172,6 +172,7 @@ continue the numbering here; the full text and its trust label are below.
 | S132 | `runs/pooled-minque.js` | Exploration, Finding 78's rank-one forms vs pooled MINQUE (prior I; prior = true table) on simulated paid triangles N = 5..10 (AR(1) φ = 0.5, C = cI, common s², τ², means μⱼpₜ, loadings and volumes from exposure): exact normal-theory RMSE of γ̂, ĉ, ŝ², τ̂² is 20-400 x the true value for the rank-one forms (base worlds, up to 720 at noise ×0.25) (it grows with the level: they are not invariant on the left) against 0.9-26 x for MINQUE(I) and 0.6-18 x for MINQUE(true); P(Var R̂ ≤ 0) of the newest year 49-52% (rank-one), 38% → 0.7% (MINQUE(I), N = 5 → 10), 33% → 0.3% (true prior); the plug-in Ẑ never beats the best fixed weight (Benktander Z = p, excess 0.8-1.8% of the best blend, or CL when φ = 0.9) |
 | S133 | `runs/pooled-zhat-far.js` | Exploration, the S132 plug-in Ẑ in worlds with Z* far from p (N = 7, 10; noise-, level- and persistent-factor-dominated): Finding 80's "Ẑ never beats Z = p" fails when Z* ≥ 1 (MINQUE(I) Ẑ 15-629% excess against Z = p 53-1318%), holds when Z* ≪ p (Ẑ 10-41% against BF and Z = p 0.1-4.8%); clipped to [0, 1] Ẑ can never beat CL when Z* > 1, unclipped above, MINQUE(I) Ẑ beats every fixed weight in the level-dominated world at N = 10 (58-75% against CL 214-624%) and at N = 7 for year N−1 (146% against 306%) |
 | S135 | `runs/gamma-stability.js` | Exploration → general target: is γ̂ of the joint (μⱼ, σⱼ²) blend stable enough for an app option? Regions world with σⱼ² ∝ μⱼ (γ > 0), J = 10–50, T = 3, 5, 50–1000 vehicle-years: sd(γ̂)/mean(γ̂) 1.3–2.7 at J ≤ 20 (every cell > 1), 0.9–2.0 at J 30–50, P(γ̂ ≤ 0) 35–69% at J ≤ 20 (27–47% at J ≥ 30), median γ̂/γ 0–0.7; engine world and Development world (γ = 0): P(γ̂ ≤ 0) 48–86%; verdict unstable, no app option |
+| S136 | `runs/ultimate-se.js` | Practice (PLAN-ultimates U4), a standard error for every ultimate from the triangle alone, calibrated: Mack (1993) for CL, and one delta method (additive model with a random level, Mack 2008 + BS level variance) for CL, BF, Benktander; Development world, realized ultimate, 1000 draws: within one cover the delta SE covers 64–69% / 93–95% (±1/±2 SE) at every age and per accident year, model vs realized error correlation of neighbouring months within ~0.05; raw Mack fails in the tail (56%/82%), smoothing does not fix it; on a slice adding covers with independent shocks CL-type SEs undercover (41–49% ±1), BF 60–67%, fitting each cover and adding restores 66–69%/94–95% (Finding 88); CAS wkcomp vs lag-10: incurred young lags 73–74%/92–94%, paid 54–56%/82–85% (rms z 1.7–1.9), realized error correlation of neighbouring years 0.47–0.61 against the model's 0.18–0.32 |
 | S134 | `runs/pooled-zhat-shrink.js` | Exploration, shrinking the pooled plug-in towards Benktander, Z_k = p + k(Ẑ − p) (MINQUE W = I; S132 base and φ = 0.9 worlds + S133's four, N = 5..10, newest year and N−1): along the line the excess MSE is a parabola in k with minimum at k_opt = (Z*−p)·E(Ẑ−p)/E(Ẑ−p)²; **the best k is 0 or 1, almost never in between**: 0 where Z* ≈ p or Z* < p (every N), 1 where Z* ≥ 1 (level-dominated, N ≥ 5; persistent factor), 0.5-1 only for Z* 0.7-1.1 (φ = 0.9); k = 0.5 pays 2-5% (base) against Z = p 0.0-1.8% and keeps only 25-40% of the gain at Z* ≥ 1; James-Stein k̂ = d²/(d²+V̂) (V̂ stable, never < 0) lands between (base 4-17%, level-dominated 203-635% against k = 1 186-630%, Z = p 647-1318%); pretest |d| > √V̂ and one REML-style step move little |
 
 ## Observations
@@ -2464,3 +2465,31 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   heterogeneity, CV(λ) 0.5, α = 5); J = 50 is the largest tried, so the cutoff for stability is between J = 50 and larger; a log or power form (S114's parked step) or a prior on ρ = γ/(τβ)
   might stabilise it and is not tested here.
   *General:* a ranking in the worlds visited: the plug-in's instability at J ≤ 20 is not a statement about every world. A closed form for the relative noise of γ̂ (from the variance of the product (X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)) is the general target, not derived here.
+- S136. *[numerical]* **A standard error for every ultimate, and its calibration** (owner 2026-12-07; PLAN-ultimates U4, first half; `notes/ultimate-se.md`,
+  Finding 88). `runs/ultimate-se.js`, output `ultimate-se.out.txt` (1000 draws per simulated case, 250 at S = 36). Methods: `mack` (Mack 1993, raw σ_k², tail rule),
+  `macks` (σ_k² log-linear in k), and one delta method for `cl`, `bf`, `gb` (Development.estimate's CL, Cape Cod BF, Benktander Z = p) under the additive model
+  E[X_sk | U_s] = U_s y_k, Var = w_s σ²|y_k|, Var U_s = ν² w_s² (σ², ν² fitted from the triangle; no hand-set number). Cells: share of |error| ≤ 1 SE / ≤ 2 SE
+  (normal 68/95%) and rms(error/SE).
+  **(a) Development world, target the realized cumulative at month S** (future increments drawn from the same model).
+  One cover (Liability; and Liability · Excess, noisy and slow): `cl`, `bf`, `gb` 65–68% / 93–95% at ages 1–3, 4–9 and 10+, 64–69% / 94–95% per accident
+  year (sum of months, SE from the full covariance), rms z 1.03–1.22. `mack` 67–69% / 94–95% up to age 9, **56–57% / 82–83% at age 10+** (σ_k² of the last
+  ages from one or two pairs; rms z explodes), `macks` worse there (50% / 81%). Same picture without level shocks (levelSd 0).
+  Total of the three covers (one triangle): `mack`, `macks`, `cl` 41–49% / 73–80%, `gb` 44–58%, `bf` 60–67% / 89–94%; S = 36 the same (CL-type 35–54%);
+  level-dominated world (levelSd 0.4, noise 0.1) CL-type 23–42%, `bf` 59–68% / 90–95%. **The total as the sum of the three covers, each fitted with its own
+  SE** (ultimates and covariances added, covers independent): every method 65–69% / 94–95% except Mack's tail (58% / 85%).
+  Correlation of errors of neighbouring months, model (mean over draws) / realized (over draws): months 6–7 0.22–0.28 / 0.24–0.28 (CL-type), BF 0.07–0.25 /
+  0.08–0.23; months 12–13 0.10–0.15 / 0.11–0.20; newest two 0.03–0.09 / 0.04–0.11. The correlation is parameter error (shared pattern and ρ̂), small for the
+  newest periods and about 0.2–0.3 for the middle ones.
+  **(b) CAS Schedule P workers' comp, 65 usable companies cut at the 1997 diagonal, target the lag-10 value** (not final; 3 companies skipped for incurred, 7 for
+  paid: a non-positive lag-1 value). Incurred (barely develops): delta methods 73–74% / 92–94% at lags 1–3, then too wide (90% / 97% at lags 4–6, 97–98% / 99–100%
+  at 7–9), company totals 71–72% / 94%; Mack 45–54% / 72–79%. Paid: delta methods 43–47% / 75–80% at lags 1–3, 53–57% / 82–87% at 4–6, 69–70% / 88–89% at 7–9,
+  rms z 1.7–1.9; Mack 39–47% / 63–72%; company totals 23–39% / 61–65%. Realized correlation of neighbouring years' z-scores 0.47–0.61 against the model's 0.18–0.32
+  (Mack incurred −0.20, dominated by its tail outliers).
+  **Verdict.** The delta SE is calibrated on its own assumptions for all three methods, per period and per accident year, with the correlation right; Mack's
+  raw tail is not. Two ways to fail: a slice mixing parts with different patterns and independent shocks (fit the parts, Finding 88), and real data with a common
+  factor across accident years (CAS paid: SE about 1.8 x too small, correlation about twice the model's). **For the display (U4 second half):** show the delta SE
+  for CL, BF, Benktander on simulated slices fitted per cover (or finer); on public data show it with the CAS coverage beside it, not as calibrated. **Caveats.**
+  One simulated family (lognormal level, normal noise, variance ∝ pattern: the delta model's own form, so (a) tests the estimation, not the model); the CAS target
+  is the lag-10 value; the per-company Pearson correlations pool companies of very different sizes.
+  *General:* the closed form of the process + prior error (`notes/ultimate-se.md` §2, Lean target T4) holds in every world with those moments; the coverages are
+  a ranking in the worlds and data visited.

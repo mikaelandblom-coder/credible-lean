@@ -161,6 +161,17 @@ Each step answers: who uses it · how common · does it generalize · model.
   *Who:* anyone who must say how sure an ultimate is. *Common:* always.
   *Generalizes:* a ranking in the worlds visited until a Lean statement exists; look
   for one (variance of `x/p̂` and of Benktander as a Core corollary).
+  *First half done 2026-12-07 (S136, Finding 88, `notes/ultimate-se.md`, `studies/runs/ultimate-se.js`; literature §10ba):*
+  Mack (1993) for CL and one delta method for CL, BF and Benktander (additive model with a random level, σ² and ν² fitted),
+  covariance between periods included. Calibrated in the simulated world **within one cover** (±1/±2 SE 64–69% / 93–95%, per month and
+  per accident year; error correlation right within ~0.05); raw Mack fails in the tail; on the **total of three covers** CL-type SEs
+  undercover (41–49%) unless each cover is fitted and the parts added (65–69% / 94–95%). CAS wkcomp vs lag 10: incurred young lags fine,
+  mature too wide; **paid too narrow** (54–56% / 82–85%, totals 23–39% / 61–65%), realized correlation twice the model's.
+  Lean: no exact statement for `x/p̂` (a ratio: first order only); the process + prior part is exact, **target T4** (`notes/ultimate-se.md` §2,
+  a `ring` corollary of `Benktander.moments`, for a chat in the lean environment). Second half (display, Sonnet): move `ultimateSE` into
+  `app/development.js` with tests, show the delta SE for CL / BF / Benktander, fitted per cover when the slice is the total; on the CAS
+  data show the S136 coverage beside it; accident-year SEs from the covariance (`yearView`); the unexpired part of the current year has no SE
+  yet (say so). Not the raw Mack SE (tail).
 - [ ] **U5 Ultimates into pricing** (**Opus**, the main prize). Treat a young year's
   ultimate as a **noisy observation** of its cohort mean: extra noise variance (U4's SE²)
   on top of `s²/w`, correlated across years. This is the existing credibility core with

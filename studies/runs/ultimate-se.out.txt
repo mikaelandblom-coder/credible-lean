@@ -1,0 +1,112 @@
+S136: ultimate ± SE, calibration. Methods: mack = Mack (1993) for CL (raw sigma_a^2, tail rule); macks = the same with log-linear smoothed sigma_a^2; cl, bf, gb = one delta method (additive model with a random level).
+Normal reference: ±1 SE 68%, ±2 SE 95%, rms z 1.00. rms z > 1: SE too small.
+
+--- (a) default world, total: S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  45%  78%  1.67 |  43%  76%  1.73 |  44%  76%  1.72 |  67%  94%  1.05 |  58%  89%  1.27 
+age 4-9               |  43%  75%  1.77 |  43%  75%  1.79 |  41%  73%  1.85 |  60%  89%  1.24 |  44%  75%  1.75 
+age 10+               |  48%  75% 6980.08 |  41%  72%  2.06 |  56%  86%  1.36 |  61%  91%  1.21 |  56%  86%  1.35 
+all months            |  46%  75% 4788.30 |  42%  74%  1.91 |  49%  80%  1.61 |  62%  91%  1.19 |  52%  83%  1.49 
+year 1                |  49%  80%  1.64 |  43%  72%  1.93 |  53%  83%  1.43 |  57%  88%  1.30 |  53%  84%  1.42 
+year 2 (part)         |  48%  80%  1.60 |  45%  78%  1.67 |  46%  78%  1.65 |  65%  93%  1.10 |  56%  88%  1.28 
+corr. of errors, newest two months: model (mean) / realized: mack 0.06/0.04, macks 0.07/0.04, cl 0.06/0.04, bf 0.01/0.02, gb 0.02/0.03
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.12/0.11, macks 0.10/0.11, cl 0.14/0.11, bf 0.01/0.08, gb 0.13/0.12
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.27, macks 0.22/0.27, cl 0.26/0.27, bf 0.15/0.20, gb 0.27/0.27
+mean corr. of neighbouring months' errors: mack 0.16, macks 0.17, cl 0.20, bf 0.10, gb 0.19;  nu2-hat median 3.70e-2, = 0 in 0%
+
+--- (a) default world, Liability (slow pattern): S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  69%  94%  1.04 |  67%  93%  1.10 |  67%  93%  1.08 |  67%  94%  1.04 |  67%  95%  1.04 
+age 4-9               |  67%  95%  1.03 |  66%  94%  1.07 |  65%  94%  1.07 |  67%  95%  1.02 |  66%  95%  1.04 
+age 10+               |  56%  82% 129933.53 |  50%  81%  1.68 |  65%  93%  1.14 |  66%  94%  1.11 |  65%  94%  1.14 
+all months            |  62%  88% 89133.67 |  59%  87%  1.39 |  65%  93%  1.10 |  66%  95%  1.07 |  66%  94%  1.09 
+year 1                |  59%  90%  1.22 |  53%  85%  1.41 |  64%  94%  1.06 |  69%  94%  1.03 |  65%  94%  1.06 
+year 2 (part)         |  68%  95%  1.02 |  64%  94%  1.08 |  65%  94%  1.08 |  66%  95%  1.02 |  67%  94%  1.03 
+corr. of errors, newest two months: model (mean) / realized: mack 0.06/0.07, macks 0.07/0.07, cl 0.06/0.07, bf 0.04/-0.02, gb 0.04/-0.01
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.13/0.20, macks 0.11/0.20, cl 0.14/0.20, bf -0.00/-0.03, gb 0.08/0.11
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.25, macks 0.23/0.25, cl 0.27/0.25, bf 0.07/0.08, gb 0.26/0.25
+mean corr. of neighbouring months' errors: mack 0.16, macks 0.18, cl 0.20, bf 0.06, gb 0.17;  nu2-hat median 9.10e-3, = 0 in 0%
+
+--- (a) default world, Liability · Excess (noisy, slowest): S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  69%  94%  1.09 |  66%  93%  1.17 |  65%  94%  1.07 |  67%  94%  1.07 |  66%  94%  1.06 
+age 4-9               |  68%  95%  1.05 |  66%  94%  1.09 |  66%  94%  1.06 |  68%  95%  1.03 |  67%  94%  1.04 
+age 10+               |  57%  83% 273796.37 |  50%  81%  1.70 |  66%  93%  1.22 |  67%  94%  1.20 |  66%  93%  1.22 
+all months            |  63%  89% 187822.76 |  59%  88%  1.42 |  66%  94%  1.14 |  67%  94%  1.12 |  66%  94%  1.13 
+year 1                |  60%  90%  1.24 |  52%  84%  1.50 |  65%  94%  1.08 |  66%  95%  1.06 |  65%  94%  1.08 
+year 2 (part)         |  69%  96%  0.99 |  65%  94%  1.04 |  64%  94%  1.04 |  68%  96%  1.00 |  68%  96%  0.99 
+corr. of errors, newest two months: model (mean) / realized: mack 0.06/0.08, macks 0.07/0.08, cl 0.07/0.08, bf 0.07/0.00, gb 0.08/0.02
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.13/0.13, macks 0.11/0.13, cl 0.15/0.13, bf 0.07/0.05, gb 0.14/0.12
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.24, macks 0.23/0.24, cl 0.27/0.24, bf 0.17/0.13, gb 0.28/0.25
+mean corr. of neighbouring months' errors: mack 0.17, macks 0.18, cl 0.21, bf 0.14, gb 0.21;  nu2-hat median 5.53e-4, = 0 in 0%
+
+--- (a) default world, total as the sum of the 3 covers, each fitted with its own SE: S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  68%  95%  0.99 |  67%  94%  1.05 |  66%  94%  1.05 |  69%  95%  1.01 |  68%  95%  1.02 
+age 4-9               |  67%  95%  1.04 |  67%  94%  1.06 |  65%  94%  1.07 |  67%  95%  1.03 |  66%  94%  1.06 
+age 10+               |  58%  85%  3.18 |  51%  82%  1.57 |  66%  94%  1.06 |  67%  95%  1.05 |  66%  94%  1.06 
+all months            |  63%  90%  2.31 |  59%  88%  1.32 |  66%  94%  1.06 |  67%  95%  1.04 |  66%  94%  1.06 
+year 1                |  64%  91%  1.17 |  56%  86%  1.37 |  67%  94%  1.05 |  68%  94%  1.04 |  69%  95%  1.05 
+year 2 (part)         |  66%  96%  1.01 |  64%  95%  1.06 |  64%  95%  1.07 |  68%  95%  1.01 |  68%  95%  1.02 
+corr. of errors, newest two months: model (mean) / realized: mack 0.06/0.06, macks 0.07/0.06, cl 0.06/0.06, bf 0.01/0.02, gb 0.03/0.02
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.12/0.20, macks 0.10/0.20, cl 0.13/0.20, bf -0.00/0.02, gb 0.09/0.12
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.28, macks 0.22/0.28, cl 0.26/0.28, bf 0.08/0.12, gb 0.26/0.29
+mean corr. of neighbouring months' errors: mack 0.16, macks 0.17, cl 0.20, bf 0.07, gb 0.17;  nu2-hat median 1.35e-2, = 0 in 0%
+
+--- (a) default world, total, S = 36: S = 36, 250 draws; target the realized cumulative at month 36; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  40%  74%  1.85 |  35%  64%  2.24 |  39%  73%  1.86 |  66%  94%  1.06 |  59%  89%  1.28 
+age 4-9               |  36%  67%  2.11 |  41%  71%  1.87 |  35%  64%  2.20 |  58%  90%  1.25 |  39%  68%  2.02 
+age 10+               |  48%  78% 83.99 |  44%  76%  1.73 |  54%  84%  1.47 |  59%  89%  1.24 |  54%  84%  1.46 
+all months            |  45%  76% 72.40 |  43%  74%  1.80 |  50%  80%  1.65 |  60%  90%  1.23 |  52%  82%  1.56 
+year 1                |  54%  83%  1.52 |  47%  76%  1.75 |  63%  94%  1.11 |  67%  94%  1.09 |  63%  94%  1.11 
+year 2                |  48%  78%  1.55 |  46%  76%  1.68 |  52%  82%  1.44 |  52%  88%  1.33 |  52%  82%  1.44 
+year 3                |  40%  74%  1.81 |  39%  72%  1.90 |  40%  74%  1.82 |  60%  94%  1.12 |  50%  85%  1.39 
+corr. of errors, newest two months: model (mean) / realized: mack 0.03/0.11, macks 0.04/0.11, cl 0.03/0.11, bf 0.01/0.01, gb 0.01/0.08
+corr. of errors, months 30, 31: model (mean) / realized: mack 0.05/0.00, macks 0.05/0.00, cl 0.06/0.00, bf -0.01/0.03, gb 0.05/0.01
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.26, macks 0.26/0.26, cl 0.28/0.26, bf 0.25/0.23, gb 0.28/0.26
+mean corr. of neighbouring months' errors: mack 0.12, macks 0.13, cl 0.15, bf 0.10, gb 0.15;  nu2-hat median 4.23e-2, = 0 in 0%
+
+--- (a) no level shock (levelSd 0), total: S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  69%  95%  1.03 |  66%  93%  1.11 |  66%  93%  1.07 |  69%  96%  0.99 |  68%  94%  1.04 
+age 4-9               |  67%  95%  1.04 |  67%  94%  1.06 |  65%  94%  1.07 |  66%  94%  1.04 |  66%  94%  1.06 
+age 10+               |  55%  81% 942.13 |  49%  78%  1.77 |  65%  93%  1.09 |  66%  93%  1.08 |  65%  93%  1.09 
+all months            |  62%  88% 646.30 |  58%  86%  1.45 |  65%  94%  1.08 |  67%  94%  1.05 |  66%  94%  1.07 
+year 1                |  61%  88%  1.26 |  52%  82%  1.51 |  66%  94%  1.10 |  66%  93%  1.10 |  66%  93%  1.10 
+year 2 (part)         |  66%  95%  1.02 |  63%  94%  1.08 |  64%  94%  1.07 |  66%  96%  1.01 |  65%  95%  1.04 
+corr. of errors, newest two months: model (mean) / realized: mack 0.06/0.05, macks 0.07/0.05, cl 0.06/0.05, bf 0.09/0.09, gb 0.09/0.09
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.13/0.15, macks 0.10/0.15, cl 0.14/0.15, bf 0.15/0.18, gb 0.15/0.16
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.22/0.28, macks 0.22/0.28, cl 0.27/0.28, bf 0.27/0.28, gb 0.27/0.28
+mean corr. of neighbouring months' errors: mack 0.16, macks 0.17, cl 0.20, bf 0.21, gb 0.21;  nu2-hat median 1.65e-4, = 0 in 42%
+
+--- (a) level-dominated (levelSd 0.4, noise 0.1), total: S = 18, 1000 draws; target the realized cumulative at month 18; cells: ±1 SE, ±2 SE coverage, rms z = rms(error/SE)
+accident months       | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+age 1-3 months        |  23%  44%  3.82 |  23%  44%  3.75 |  26%  48%  3.73 |  68%  95%  1.05 |  56%  87%  1.45 
+age 4-9               |  25%  48%  3.61 |  24%  46%  3.69 |  23%  45%  3.82 |  61%  91%  1.29 |  29%  55%  2.98 
+age 10+               |  33%  59% 15147.07 |  33%  61%  2.94 |  42%  71%  2.09 |  59%  90%  1.31 |  42%  71%  2.07 
+all months            |  29%  52% 10390.81 |  28%  53%  3.37 |  33%  58%  3.11 |  61%  91%  1.26 |  40%  68%  2.35 
+year 1                |  32%  57%  2.95 |  30%  54%  3.29 |  33%  61%  2.36 |  50%  79%  1.59 |  33%  62%  2.30 
+year 2 (part)         |  21%  43%  3.62 |  21%  43%  3.62 |  22%  44%  3.49 |  62%  93%  1.11 |  51%  85%  1.42 
+corr. of errors, newest two months: model (mean) / realized: mack 0.08/0.09, macks 0.08/0.09, cl 0.06/0.09, bf 0.00/-0.01, gb 0.00/0.03
+corr. of errors, months 12, 13: model (mean) / realized: mack 0.12/0.10, macks 0.11/0.10, cl 0.14/0.10, bf -0.04/0.04, gb 0.09/0.10
+corr. of errors, months 6, 7: model (mean) / realized: mack 0.21/0.18, macks 0.23/0.18, cl 0.27/0.18, bf 0.02/0.09, gb 0.27/0.18
+mean corr. of neighbouring months' errors: mack 0.16, macks 0.18, cl 0.21, bf 0.02, gb 0.17;  nu2-hat median 2.84e-1, = 0 in 0%
+
+--- (b) CAS workers' comp, incurred: 62 companies (of 65 usable; skipped 3 {"nonPositiveLag1":3}), cut at the 1997 diagonal, target the lag-10 value
+seen lag (AY)         | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+lag 1-3               |  54%  79%  1.81 |  48%  75%  2.01 |  73%  94%  1.13 |  73%  92%  1.18 |  74%  94%  1.13 
+lag 4-6               |  50%  75%  2.43 |  45%  69%  2.90 |  90%  97%  0.78 |  90%  97%  0.80 |  90%  97%  0.78 
+lag 7-9               |  45%  72% 28.91 |  43%  79%  2.56 |  98%  99%  0.46 |  97% 100%  0.40 |  98%  99%  0.46 
+all company-AYs       |  50%  76% 16.38 |  45%  74%  2.51 |  87%  97%  0.84 |  87%  96%  0.86 |  87%  97%  0.84 
+company total (AY 2-10)|  34%  68%  2.31 |  29%  65%  2.66 |  71%  94%  1.16 |  71%  94%  1.16 |  71%  94%  1.16 
+corr. of neighbouring years' errors, model (mean) / realized (z-scores pooled over companies and pairs): mack 0.20/-0.20, macks 0.22/0.47, cl 0.30/0.60, bf 0.32/0.61, gb 0.30/0.61
+
+--- (b) CAS workers' comp, paid: 58 companies (of 65 usable; skipped 7 {"nonPositiveLag1":7}), cut at the 1997 diagonal, target the lag-10 value
+seen lag (AY)         | mack ±1   ±2  rms z | macks ±1   ±2  rms z | cl   ±1   ±2  rms z | bf   ±1   ±2  rms z | gb   ±1   ±2  rms z 
+lag 1-3               |  40%  71%  2.16 |  36%  75%  2.26 |  44%  75%  2.11 |  43%  80%  1.81 |  40%  76%  2.08 
+lag 4-6               |  47%  72%  5.77 |  32%  65%  4.33 |  53%  82%  1.81 |  56%  87%  1.66 |  53%  84%  1.81 
+lag 7-9               |  39%  63% 138.83 |  39%  63%  4.51 |  69%  89%  1.65 |  70%  88%  1.71 |  69%  89%  1.65 
+all company-AYs       |  42%  69% 78.61 |  35%  67%  3.84 |  55%  82%  1.87 |  56%  85%  1.73 |  54%  83%  1.86 
+company total (AY 2-10)|  35%  61%  2.91 |  33%  54%  3.21 |  39%  61%  2.74 |  23%  63%  2.64 |  30%  65%  2.66 
+corr. of neighbouring years' errors, model (mean) / realized (z-scores pooled over companies and pairs): mack 0.19/0.57, macks 0.20/0.29, cl 0.25/0.48, bf 0.18/0.47, gb 0.25/0.47

@@ -127,6 +127,17 @@ estimate.
   downturn): a weight above one is impossible under uncorrelated noise without bias.
 \end{remark}
 
+\begin{remark}[Finding 88: the error of the whole family, and its calibration]\label{rem:bf_se}
+  If the noise adds to the ultimate ($R = pU + \varepsilon$, future $V = (1-p)U + \eta$, all
+  uncorrelated), then $r = p^2\tau^2 + \sigma^2$, $c = p(1-p)\tau^2$, $v = (1-p)^2\tau^2 + \sigma_V^2$
+  in Definition~\ref{def:bf_moments}, and the error variance of the blend is
+  $(1-Z)^2(1-p)^2\tau^2 + Z^2\bigl((1-p)/p\bigr)^2\sigma^2 + \sigma_V^2$ (Lean target, not stated).
+  With fitted parameters and a delta method for their error (S136) the resulting standard error
+  is calibrated within one segment of the simulated world, too small on a slice that adds
+  segments with independent shocks (fit the parts and add), and about $1.8$ times too small on
+  the CAS paid triangles.
+\end{remark}
+
 \section*{The moment layer}
 
 \begin{lemma}[Covariance of affine combinations]\label{lem:cov_affine}

@@ -1965,3 +1965,23 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **For practice:** on incurred built from reported claims, fit the noise variance over maturity as `scale·p^γ/(volume·p)`
    with one exponent per segment, not `1/(volume·p)`: the credibility fits then halve their error and get close to Cape
    Cod at 18 months, ahead of it when segments differ much in level.
+88. **A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid
+   data (study S136, `studies/runs/ultimate-se.js`, `notes/ultimate-se.md`; closed form exact, coverage numerical; Lean target T4 not
+   proved).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
+   (`Var U = τ²`, `Var ε = σ²`, `Var η = σ_V²`, uncorrelated), the blend `Z·CL + (1 − Z)·BF` with known `p` and prior mean has
+   `MSE(Z) = (1 − Z)²(1 − p)²τ² + Z²((1 − p)/p)²σ² + σ_V²`: BF pays the prior error, CL the seen noise times `(1 − p)/p`, both the
+   unseen noise (Benktander `Z = p`). It is `Benktander.moments` with `c = p(1 − p)τ²` (no `−σ²`: the noise adds to the ultimate).
+   **Parameter error and the correlation between years** by one delta method for CL, BF and Benktander (Röhr 2016's route; Finding 81's
+   step), with `σ²` (one GVF scale, variance ∝ pattern) and `τ² = ν²w²` (Bühlmann–Straub moment estimator) fitted from the triangle.
+   **Numerical (S136):** within one cover of the Development world the delta SE covers 64–69% / 93–95% (±1 / ±2 SE) at every age and per
+   accident year, and the model's correlation of neighbouring periods' errors matches the realized one within about 0.05; Mack (1993)
+   does too up to age 9 but not in the tail (56% / 82%), where `σ_k²` rests on one or two pairs. **The failure mode:** on a slice that
+   adds parts with different patterns and independent level shocks (the total of three covers), the chain-ladder SEs (Mack and delta)
+   cover only 41–49% / 73–80% (23–33% when level shocks dominate): the mix of the parts makes a year's successive link ratios correlated,
+   which both models assume away; BF (60–67%) suffers less, its error being the year's level, which the model has. Fitting each part and
+   adding ultimates and covariances restores 65–69% / 94–95%. **On CAS workers' comp** (lag-10 value as target): paid SEs are about
+   1.8 x too small (54–56% / 82–85%; company totals 23–39% / 61–65%) and the realized correlation of neighbouring years' errors
+   (0.47–0.61) is about twice the model's: a factor common to accident years (trend, calendar effects; S131's 1993–95 downturn)
+   that no model here has. **For practice:** compute the SE per homogeneous segment and add; on real data report it with its backtest
+   coverage, not as a calibrated interval. **Not covered:** correlated parts (Braun 2004's cross terms); a data-driven inflation
+   from the company's own past diagonals (U7); the unexpired part of the current year (U2) has no SE yet.

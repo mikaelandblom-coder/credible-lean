@@ -2427,3 +2427,28 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   means and variances. Not used: they need direct variance estimates per area, which a within-month estimate cannot give
   when the noise persists. The MSE term for the GVF's own parameters is what `risk` lacks (Finding 87, "not covered").
 
+
+### 10ba. Standard error of an ultimate: Mack, BF, error propagation (2026-12-07, for S136, PLAN-ultimates U4; SciSpace, abstracts only)
+- Mack (1993), *Distribution-free calculation of the standard error of chain ladder reserve estimates*, ASTIN Bulletin
+  23(2) (§ above): MSE of each CL ultimate = process + parameter error from `σ_k²`, tail rule for the last `σ²`, and
+  the total-reserve formula, read here as the covariance of two years' errors (parameter error only). **Used**: as is
+  (`mack` in S136), and log-linear smoothing of `σ_k²` (`macks`) as the usual remedy for the tail. Formulas from
+  memory, checked against the structure of the abstracts below; nothing fetched.
+- Mack (2008), *The prediction error of Bornhuetter/Ferguson*, ASTIN Bulletin 38(1): an additive model for BF
+  (incremental mean `U_i y_k`, variance proportional to `U_i`), prediction error of BF with process, parameter and
+  prior error. Alai, Merz & Wüthrich (2009, 2011, Annals of Actuarial Science): BF MSEP in the ODP/GLM model;
+  Saluz, Gisler & Wüthrich (2011, ASTIN Bulletin 41(2)): which pattern BF should use, and its MSEP. **Used**: Mack
+  (2008)'s additive model with a random level `U_s` (variance `ν²w²`, the year's level the BF prior does not see)
+  as the covariance model of the delta method; variance proportional to the pattern (`s_k² = σ²|y_k|`). Not used:
+  the ODP/GLM route (distribution layer).
+- Röhr (2016), *Chain ladder and error propagation*, ASTIN Bulletin 46(2): Mack's and Merz–Wüthrich's estimators come
+  out of the error-propagation (delta) formula. Gisler (2019, ASTIN Bulletin, above in §10ay) rederives them simply.
+  **Used**: the justification for one delta method for CL, BF and Benktander (`notes/ultimate-se.md` §3).
+- Braun (2004, ASTIN Bulletin 34(2)) and Merz & Wüthrich (2007, AAS): CL prediction error for correlated
+  triangles. Not used yet: the S136 "sum of the parts" case assumes the covers independent; with correlated
+  parts these give the cross terms (Finding 88, not covered).
+- Merz & Wüthrich (2008/2015, *Claims run-off uncertainty: the full picture*): one-year vs total view. Not used: the
+  pricing question is the total (ultimate) view.
+- Lindholm, Lindskog & Wahl (2020, AAS): estimating conditional MSEP without out-of-sample data. Not used.
+- Nothing found on calibrating these SEs on many real triangles (coverage of ±1, ±2 SE against later diagonals);
+  S136's CAS table is, as far as this search goes, the repo's own check. Open access not checked; nothing fetched.
