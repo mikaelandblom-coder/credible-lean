@@ -197,6 +197,7 @@ continue the numbering here; the full text and its trust label are below.
    signal ρ̄² against the sampling variance of a correlation from T years. It lands within 0–2
    points of the best fixed θ in 23 of 24 worlds (worst: +7, at τ = 0.03, ρ = 0.6). It needs no
    tuning and goes to 0 by itself when there is no correlation.
+  *General:* partly: res:bestTheta gives the best damping of the table (it grows with the signal and falls with the noise of the pairs), and this rule is its plug-in with the average correlation; the 0–2 points are this world's.
 - S4. *[numerical]* **The common-covariance fit (G1 as stated) breaks down when volumes differ.** At θ = 0.95 it
    is 116–193 180 % of the floor. True covariances scale like `1/√(wᵢ* wⱼ*)`, so one common `c`
    exceeds the noise variance `vⱼ` of the large regions. Then `τ̂² + vⱼ − c` in
@@ -1779,9 +1780,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     would: a structured shock covariance, `C` in `Shock.lean` (Finding 23) as a function of distance (as Poon &
     Lu 2015 do for the thesis's `Σ`, by distance classes), and correlated levels for RMA's smoothing. Whether that
     gains over BS is the open question: with z = 0.3–0.95 at 23 years, the noise covariance moves the blend little.
-  *General:* proved: (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts: proved, Finding 64
-  (`YearEffect.lean`; weighted version for the pair estimator with volumes `wⱼₜ = vⱼuₜ`); (b) the gain of a distance-
-  structured `C` over BS: S107 (none held out; at `K̂` the price of ignoring it is ≤ 0.5 % of the held-out error).
+  *General:* partly: (a) the forced `−1/(J − 1)` after removing a year effect from the same cohorts is proved, Finding 64
+  (`YearEffect.lean`; weighted version for the pair estimator with volumes `w_jt = v_j u_t`); (b) the gain of a
+  distance-structured `C` over BS is S107 (none held out; at `K̂` the price of ignoring it is ≤ 0.5 % of the held-out error).
 
 - S107. *[numerical]* **A distance-structured noise correlation on the crop data: real, fitted, and worth nothing
     held out** (S106's open (b); `runs/rma-corn-dist.js`, outputs `rma-corn-dist.out.txt` (leave one year out) and
@@ -2085,7 +2086,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     pricers: the product beats the totals in every zero-inflated world here.
   *General:* partly: the span's guarantee is for known coefficients; where it pays (heavy-tailed heterogeneity) they are not
   estimable at portfolio sizes, so for practice the product stands. Not tried: the closed form (Finding 72) with
-  `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target. *Tried in S121.*
+  `E[φ g(N, Z)]` from held-out counts, which keeps severity noise out of the target. Tried in S121.
 - S121. *[numerical]* **The span pricer by its closed form: counts-only targets** (owner 2026-12-05; Finding 72 "Closed
     form of the span pricer", S120's open item.) `runs/span-fitted.js` (column `closed`), output `span-fitted.out.txt`;
     the same worlds and draws as S120, plus ZI severity CV 4 at T 10 and at J 1000, T 10. Equal volumes only. Per held-out
@@ -2310,9 +2311,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     the level part are separate. **Caveats.** One line of business with a trend that fits 1993-96 well; AY 1997 is the single out-of-trend
     year; φ at the grid edge; the same company recurs across folds (SE optimistic); BS+η is a stylized benchmark, not a recommendation (no
     shrinkage of η, no check that it survives a regime change); the cell BLUP has τ², c, φ plugged in, no uncertainty of them.
-  *General:* a common year effect that is a trend is not learned by independent-years K (S127, confirmed here by the variogram), and the gain from
-  forecasting it is carried by the *most recent common shock*, not by the covariance form; the Lean target stays the Goldberger form with
-  Cov(x, e_k) = c φ^(k-s) (Step 3 of `notes/card-data.md`), where a negative per-period weight is the expected finding. Not added to PLAN.md Pending.
+  *General:* partly: a common year effect that is a trend is not learned by independent-years K (confirmed here by the variogram),
+  and the gain from forecasting it is carried by the *most recent common shock*, not by the covariance form. Open: the Goldberger
+  form with Cov(x, e_k) = c φ^(k-s) (Step 3 of `notes/card-data.md`), where a negative per-period weight is the expected finding.
 - S129. *[numerical]* **BS plus η in real time: workers' compensation, η from immature diagonals** (owner 2026-12-06).
     `runs/cas-realtime.js` (output `.out.txt`); `cas-schedulep-data.py … wkcomp lags` now also writes `data/cas-wkcomp-lags.csv` (every development
     lag 1-10, 132 companies x 10 AYs x 10 lags; the lag-10 file is unchanged). No literature search (none needed: same design as S128).
@@ -2498,7 +2499,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   for CL, BF, Benktander on simulated slices fitted per cover (or finer); on public data show it with the CAS coverage beside it, not as calibrated. **Caveats.**
   One simulated family (lognormal level, normal noise, variance ∝ pattern: the delta model's own form, so (a) tests the estimation, not the model); the CAS target
   is the lag-10 value; the per-company Pearson correlations pool companies of very different sizes.
-  *General:* partly: the closed form of the process + prior error (`notes/ultimate-se.md` section 2, Lean target T4) holds in every world with those moments; the coverages are
+  *General:* partly: the closed form of the process + prior error (proved in Lean: `Benktander.errVar_noise_add`) holds in every world with those moments; the coverages are
     a ranking in the worlds and data visited.
 
 - S137. *[numerical]* **Estimated ultimates as pricing data: Finding 89's table by simulation, fitted, and a CAS hold-out** (owner 2026-12-07; PLAN-ultimates U5 study;
@@ -2540,8 +2541,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   persistent year effects. **Caveats.** One simulated family (normal noise, additive year shocks, equal volumes, variance ∝ pattern: the model's own form, so the fit tests estimation, not the
   model); CAS companies differ by 100× in premium and the "ultimate" is lag 6 or 8, not final; 4 cuts overlap in data (paired s.e. over companies, not over years); the external prior of
   BF is the collective's fitted mean in the fits and the CAS run, the true mean in the known runs.
-  *General:* partly: the known-parameter statements are proved (Core + T5/T6, Finding 89); the fitted and CAS orderings are rankings in the worlds visited. Target T7 (open, see
-    `studies/PLAN-ultimates.md` U5): price with the Core BLUP whose covariance has a fitted year-persistence (no hand-set number); state its excess over
+  *General:* partly: the known-parameter statements are proved (Core, Finding 89); the fitted and CAS orderings are rankings in the worlds visited. Open: price with the Core BLUP whose covariance has a fitted year-persistence (no hand-set number); state its excess over
     the oracle as a quadratic form in the weight error for the fitted weights (`Core.predMse_sub_blup_le_of_misspec`) and test on CAS paid whether it beats both the exchangeable chain ladder and as exact.
 
 - S138. *[numerical]* **A fitted year-persistence in the pricing step: simulation with AR(1) year effects and the S137 CAS hold-out** (owner 2026-12-07; PLAN-ultimates U5 target T7;
@@ -2568,7 +2568,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   on incurred the market level gets most of it (−18.6 of −20.4) and company-level φ̂ adds a little (cut 8, 9 of lag 8: 37.1 → 29.1), not separable from noise here. φ̂ = 0.98 on the pooled fit is the portfolio-level AR(1) following the market's trend. So: **a calendar/market effect did it, φ̂ is how the exchangeable-free BLUP happens to track it**; the simulation's mechanism (independent company-level AR(1) shocks) is not what the data show.
   **Caveats.** (i) The four cuts overlap and the market shock is *one* path (falling workers' comp loss ratios of the 1990s): the paired s.e. over companies ignores that the target errors share it (paid: −10.7 ± 8.0 is 1.3 s.e.), so a trend-follower wins here and would lose at a reversal (c = 9 paid already loses: market level +0.1 in year 9 against −10 before). (ii) g is a common *accident-year* factor; a
   calendar-year (diagonal) effect is not separated from it, because a young year's ultimate extrapolates the latest diagonal. (iii) φ̂ at the ceiling means AR(1) is the wrong family for the data; a local-level / trend term would be the honest model (not built). (iv) One simulated family (normal noise, equal volumes, variance ∝ pattern: the model's form), R = 20.
-  *General:* the exact statements are those already proved (the BLUP's excess over the oracle is the quadratic form for fixed weights, `Core.predMse_sub_blup_le_of_misspec`); with data-dependent φ̂ the weights are random and the excess is not a quadratic form of a fixed difference (not stated; the simulation is a ranking in the worlds visited). Verdict for the pricing actuary: with ten years of history and low κ a fitted persistence is worth fitting, and on CAS it is worth a lot, but what it buys there is following the market's level; do not report φ̂ as a company-level persistence.
+  *General:* partly: the exact statements are those already proved (the BLUP's excess over the oracle is the quadratic form for fixed weights, `Core.predMse_sub_blup_le_of_misspec`); with data-dependent φ̂ the weights are random and the excess is not a quadratic form of a fixed difference (not stated; the simulation is a ranking in the worlds visited). Verdict for the pricing actuary: with ten years of history and low κ a fitted persistence is worth fitting, and on CAS it is worth a lot, but what it buys there is following the market's level; do not report φ̂ as a company-level persistence.
 
 - S139. *[numerical]* **A market factor (local level / trend) in the pricing BLUP: simulation with drifting, cyclical and turning markets, and the S138 CAS hold-out** (2026-12-07; PLAN-ultimates U5 / T7 follow-up; Finding 90, S138, Finding 89).
   `runs/ultimates-market.js`, output `ultimates-market.out.txt` (400 draws per case, 3 min; imports `fitHier`, `treatments` from S137, `fitAR`, `priceAR` from S138). Literature §10bc (Ledolter & Lee 1993: common random-walk level + group offset; Venezian 1985).
@@ -2577,7 +2577,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Fit, no hand-set number:** company part by S137's exchangeable fit on `L − ĝ` (ĝ the precision-weighted cross-section mean; two passes), then `(q_η, q_ζ)` by REML on the series ĝ with its known sampling variance and `C_pat` (log grid with 0, refined).
   **World.** S137's world A (τ = 0.1, ν = 0.15, m = 1, R = 20, J = 10, pooled CL pattern) plus a market path per draw: none; level (random walk, sd 0.05); trend (initial slope N(0, 0.02²), slope random walk 0.01, level noise 0.02); cycle (0.10 sin(2πs/8 + random phase)); turn (falls 2 points a year, then next year +8 points, which lands near the history's mean). Incurred 10, paid 10 × κ = 1, 3.
   **(1) Simulation, MSE of next year's level / MSE of exchangeable CL `w·p`** (se ≤ 0.07): (ranges over the 4 pattern × κ cases)
-  *General:* partly: with the variances known, the price is `Core.blup` with the `K` above (`K ≻ 0`: a PSD sum plus a positive diagonal), optimal for every world with those moments (`Core.blup_optimal`), and a wrong `G` costs the quadratic form (`Core.predMse_sub_blup_le_of_misspec`): no new Lean. With fitted variances there is **no ranking for every world**: Finding 90 (counterexample: the cycle world; the limit argument there). Verdict for the pricing actuary: with peers' (or segments') triangles, add the market as a fitted **local level**; it is the robust choice (−12…−56% where the market drifts, +1…+3% where it does not, +4…+23% in an 8-year cycle). Add a company φ̂ when it fits at the ceiling (CAS incurred). Do not fit a market trend from ten years: it pays only in a trend world and loses up to 84% when the market turns.
+  *General:* partly: with the variances known, the price is `Core.blup` with the `K` above (`K ≻ 0`: a PSD sum plus a positive diagonal), optimal for every world with those moments (`Core.blup_optimal`), and a wrong `G` costs the quadratic form (`Core.predMse_sub_blup_le_of_misspec`): no new Lean. With fitted variances there is no ranking for every world: Finding 90 (counterexample: the cycle world; the limit argument there). Verdict for the pricing actuary: with peers' (or segments') triangles, add the market as a fitted **local level**; it is the robust choice (−12…−56% where the market drifts, +1…+3% where it does not, +4…+23% in an 8-year cycle). Add a company φ̂ when it fits at the ceiling (CAS incurred). Do not fit a market trend from ten years: it pays only in a trend world and loses up to 84% when the market turns.
 
   | market | AR φ̂ (S138) | last g (S138) | local level | level + φ̂ | local trend | true params | floor (g known) |
   |---|---|---|---|---|---|---|---|

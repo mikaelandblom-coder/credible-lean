@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Review B2 (2026-12-07, `paper/reviews/2026-12-07-deep-review.md`): the cross-fitted portfolio level is unbiased only when the weights do not see the levels (`Core.Estimates.integral_crossFit_sub_eq_zero`, hypothesis `cov(d̂, level) = 0`). Two channels are untested: a level-dependent noise variance (Tweedie: residual size tracks `μⱼ`, so `σ̂²` and the weights correlate with the level) and `τ̂²` inside `b`. A study with skewed *levels* (the app skews only the noise) would measure the bias; if it is material, a Finding with the counterexample.
 - Review leads (2026-12-07, `paper/reviews/2026-12-07-deep-review.md` part C): study C1 (constant-loading shock `C` vs one ρ on raw 5-year crop data, testing §9.4's untested reading) and C3 (price `b_j ≥ 0` against damping on `K̂`). Owner to pick.
 - Finding 91 (2026-12-07, S143): the Estimated ultimates cards fit a pattern per cohort; a "pooled pattern" option would need the factor term `m mᵀ ⊗ Γ` in `K` (not in `C`) and a note that a fitted shock on CL ratios partly reads pattern error. Only if the owner wants the pooled option.
 - Finding 90 (2026-12-07, S139): if the U5 app step lands, its pricing card could offer "market level (fitted)" beside exchangeable; not before the U5 switch exists. Tracked in `studies/PLAN-ultimates.md` U5.

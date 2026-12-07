@@ -888,7 +888,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   noise), year weights $\pi_s$ common to all regions, $\sum_s\pi_s = 1$: the rate
   $\sum_s\pi_s\hat d^{(s)\top}X_{\cdot s}$ has bias $\sum_s\pi_s\sum_i\cov(\hat d^{(s)}_i, \mu_i)$,
   $0$ for fixed levels, and $0$ whenever the weights are uncorrelated with the levels, e.g.\ built
-  from within-region residuals only ($\hat\rho$, $\hat\sigma^2$: residuals do not contain the level).
+  from within-region residuals only ($\hat\rho$, $\hat\sigma^2$: residuals do not contain the level), provided the noise does not depend on the level (not so for Tweedie noise) and $\hat\tau^2$, which sees the levels, is not among them.
   \lean{Credibility.Core.Estimates.integral_crossFit_sub}
   \lean{Credibility.Core.Estimates.integral_crossFit_sub_eq_zero}
   \lean{Credibility.Core.Estimates.residual_eq_noise}
@@ -1107,7 +1107,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \lean{Credibility.VarianceFunction.variance_quad_of_conditional_sources}
   \lean{Credibility.VarianceFunction.variance_quad_of_powerVariance}
 \end{result}
-\use Normal theory is the first two terms. Estimate skewness and kurtosis from the pooled, $\sqrt{\text{volume}}$-scaled residuals (SE $\approx \sqrt{6/N}$, $\sqrt{24/N}$); don't test for normality.
+\use Normal theory is the first two terms. Estimate skewness and kurtosis from the pooled, $\sqrt{\text{volume}}$-scaled residuals (reference SE $\approx \sqrt{6/N}$, $\sqrt{24/N}$ for i.i.d.\ normal residuals; scaling equalizes variances, not higher cumulants); don't test for normality.
 \begin{caveat}
   Under a variance function, average the cumulants over the levels; with $p > 1$ the mean level understates them.
 \end{caveat}

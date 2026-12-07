@@ -25,7 +25,9 @@ LOG = ROOT / "studies" / "LOG.md"
 OUT = ROOT / "paper" / "studies.tex"
 
 # Real data rather than a simulated world (by the study script's name).
-REAL = ("hachemeister", "workerscomp", "lgpif")
+REAL = ("hachemeister", "workerscomp", "lgpif", "rma-corn", "cas-realtime", "cas-bf")
+# Simulation with a real-data hold-out in the same study.
+MIXED = ("ultimate-se", "ultimates-pricing", "ultimates-persist", "ultimates-market")
 
 # Plain text from LOG.md to LaTeX (the paper has no Unicode fonts).
 UNI = {
@@ -34,14 +36,20 @@ UNI = {
     "κ": r"\kappa", "η": r"\eta", "ζ": r"\zeta", "β": r"\beta", "≥": r"\ge", "≤": r"\le", "≻": r"\succ",
     "±": r"\pm", "×": r"\times", "−": "-", "²": "^2", "₃": "_3",
     "ⱼ": "_j", "⁺": "^+", ">": ">", "<": "<", "∝": r"\propto", "∈": r"\in", "*": "^*",
+    "ₜ": "_t", "δ": r"\delta", "γ": r"\gamma", "μ": r"\mu", "ν": r"\nu", "ψ": r"\psi",
+    "α": r"\alpha", "ω": r"\omega", "Δ": r"\Delta", "Γ": r"\Gamma", "ε": r"\varepsilon",
+    "≈": r"\approx", "≠": r"\ne", "→": r"\to", "∑": r"\sum", "∞": r"\infty",
+    "₀": "_0", "₁": "_1", "₂": "_2", "ᵢ": "_i", "ₖ": "_k", "ₙ": "_n", "ₐ": "_a", "ᵦ": "_b",
+    "ᵀ": "^T", "⁻": "^-", "¹": "^1", "³": "^3", "∼": r"\sim", "≪": r"\ll", "√": r"\surd",
 }
-TEXT = {"–": "--", "—": "---", "…": r"\ldots{}", "’": "'"}
+TEXT = {"–": "--", "—": "---", "…": r"\ldots{}", "’": "'", "·": r"$\cdot$"}
 
 
 def latex(s):
     """LaTeX for a LOG.md headline: Greek and symbols in math, a combining
     hat or tilde on the letter before it."""
     s = unicodedata.normalize("NFD", s).replace("`", "")
+    s = re.sub(r"\*\*([^*]+)\*\*", r"\\emph{\1}", s)
     s = re.sub(r"\*([^*]+)\*", r"\\emph{\1}", s)
     # a one-letter symbol with a short subscript (v_j, w_max) goes into math
     s = re.sub(r"\b([A-Za-z])_([A-Za-z0-9]{1,3})\b", "$\\1\0{\\2}$", s)
@@ -91,7 +99,7 @@ def log_entries():
         if head.endswith(")") and "hypothesis" in head or len(head.split()) < 3 or head.startswith("Why ("):
             head = ihead or head
         # the General line and its indented continuation lines, up to the next field
-        g = re.search(r"\*General:\*\s*(.*?)(?=\n {0,2}\S|\Z)", m.group(3), re.S)
+        g = re.search(r"\*General:\*\s*(.*?)(?=\n\s*\n|\n {0,2}(?:\*\*|\*[A-Z][^*\n]*:\*|[-|#])|\Z)", m.group(3), re.S)
         gen = " ".join(g.group(1).split()).rstrip(".") if g else None
         entries[n] = (m.group(2), head, script, gen)
     for n, (script, ihead) in index.items():
@@ -102,6 +110,8 @@ def log_entries():
 def group(label, script):
     if any(r in script for r in REAL):
         return "real"
+    if any(r in script for r in MIXED):
+        return "mixed"
     kinds = set(re.findall(r"exact|theory|derived|numerical|hypothesis", label))
     if kinds == {"exact"}:
         return "exact"
@@ -128,6 +138,9 @@ GROUPS = [
      "the noise law or the fits."),
     ("hypothesis", "Hypothesis",
      "A proposed explanation, not checked on its own."),
+    ("mixed", "Simulation and real data",
+     "A simulated world and a hold-out on public data in the same study; the log says which "
+     "number comes from which."),
     ("real", "On real data",
      "Held-out comparisons on public data sets: evidence about one portfolio, not a theorem "
      "and not a simulation."),
@@ -141,6 +154,8 @@ def general(text, hb):
     """LaTeX for a General: line, with handbook labels, Findings and studies as links."""
     out = []
     text = re.sub(r"\bhandbook `?(?=res:)", "", text)  # \\hb already prints "Handbook"
+    # bookkeeping about the project's plan files is not for the paper's reader
+    text = re.sub(r"\s*\.?\s*Not added to `?PLAN\.md`? Pending[^.]*(\.|$)", "", text)
     for part in re.split(r"(res:[A-Za-z0-9_]+|Finding \d+|\bS\d+\b)", text):
         if part.startswith("res:"):
             if part not in hb:
@@ -214,7 +229,8 @@ def render(entries, cites, hb):
                 sys.exit(f"paper_studies.py: S{n} is cited but has no *General:* line in studies/LOG.md")
             if not gen.startswith(STATUS):
                 sys.exit(f"paper_studies.py: S{n}'s General line must start with one of {STATUS}")
-            where = ", ".join(("\\S" if s.isdigit() else "App.~") + s for s in cites[n])
+            where = ", ".join(("\\S" if s.isdigit() else "App.~" if len(s) == 1 else "") + s
+                              for s in cites[n])
             run = re.search(r"runs/([\w.-]+\.js)", script)
             if run and not (ROOT / "studies" / "runs" / run.group(1)).exists():
                 sys.exit(f"paper_studies.py: S{n}'s script runs/{run.group(1)} is missing")
@@ -233,6 +249,15 @@ def main():
     entries = log_entries()
     errors = bare_numbers(tex)
     cites = citations(strip_comments(tex))
+    # a listed study that names another one in its headline or General line pulls it in
+    # (one step), so no entry of Appendix D points at a study the appendix lacks
+    for n in sorted(cites):
+        _, head, _, gen = entries.get(n, ("", "", "", None))
+        for m in sorted({int(x) for x in re.findall(r"\bS(\d+)\b", head + " " + (gen or ""))}):
+            if m != n and m in entries and m not in cites:
+                cites[m] = []
+            if m in cites and not cites[m]:
+                cites[m].append(f"cited by S{n}")
     errors += [f"\\study{{{n}}}: S{n} is not in studies/LOG.md" for n in cites if n not in entries]
     if errors:
         print("\n".join(errors))

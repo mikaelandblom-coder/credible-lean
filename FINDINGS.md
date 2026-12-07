@@ -295,7 +295,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    common variance, but not in general (new; positive halves proved:
    `pool_optimal_contiguous`, `blend_optimal_contiguous`).** Units with fixed levels `xᵢ` and uncorrelated estimates of
    variance `vᵢ` are grouped into at most `k` cohorts, each pooled by inverse
-   variance. The exposure-weighted total MSE `Σ wᵢ MSEᵢ` (`wᵢ = 1/vᵢ`) is
+   variance. The exposure-weighted total MSE `Σ wᵢ MSEᵢ` (`wᵢ = 1/vᵢ`, the precision: it is the exposure only when `vᵢ = σ²/exposureᵢ` with one `σ²`) is
    exactly the weighted k-means cost of the levels plus the number of
    cohorts, so by `kmeans_contiguous` the optimal cohorts are intervals of
    the sorted levels, for any `vᵢ`. Common variance is the special case. With
