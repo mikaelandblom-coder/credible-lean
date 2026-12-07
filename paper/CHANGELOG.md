@@ -11,6 +11,7 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+- Title page: contact line (project repository, email).
 ## 2026-12-07
 - "What is not settled": pattern error as a cross-cohort shock is no longer called unknown; it is a common factor to first order and inflates a fitted `Ĉ`/`ρ̂` (Finding 91, S143); what stays open is pooling against cohorts with different patterns.
 - Pre-review edits (`paper/review-2026-12-07.md`): "the floor" defined where it first appears (§3.4); abstract, contribution 3 and the Conclusion now list crossed levels and reserving; affiliation on the title page; an unlogged paid-against-incurred number dropped from §8.6; immature years placed in the estimation advice (a checklist step, a row in "Which fit to use", a pointer in the model's watch list, a sentence in §5 that `w·p` is just another volume); "What is not settled" says the advice on immature years is tested only on CAS, and that pattern error as a cross-cohort shock is open; §5 and §8.6 paragraphs open with the recommendation, most study citations moved to the See line.
