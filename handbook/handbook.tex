@@ -2392,6 +2392,98 @@ estimate, BF the portfolio's, $U$ the target). Benktander's method is the blend 
   $k = 0.5$ costs 2--5\% excess where $Z = p$ costs 0--2\%, and keeps 25--40\% of the gain at $Z^\ast \ge 1$. Use $Z = p$ (or CL if $Z^\ast \ge 1$ is believed); show $\hat Z$ with its spread, not blended with $p$.
 \end{caveat}
 
+\subsection*{Ultimates: their error, and their use as pricing data}
+
+Findings 88--89 (notes \texttt{ultimate-se.md}, \texttt{ultimates-pricing.md}). Here the noise adds to the ultimate:
+$R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \tau^2$, $\Var\varepsilon = \sigma^2$
+(seen), $\Var\eta = \sigma_V^2$ (unseen), all uncorrelated; $p$ and the prior mean $\mu = \mathbb E U$ known.
+(Result~\ref{res:bfcl}'s Mack case has $U$ fixed and $V = U - R$: another model.)
+
+\begin{result}[Error of the chain-ladder/BF blend]\label{res:ultErr}
+  The blend $Z\cdot\mathrm{CL} + (1-Z)\cdot\mathrm{BF}$ has, against $T$,
+  \[
+    \mathrm{MSE}(Z) = (1-Z)^2(1-p)^2\tau^2 + Z^2\Bigl(\frac{1-p}{p}\Bigr)^2\sigma^2 + \sigma_V^2,
+  \]
+  and Benktander's $Z = p$ gives $(1-p)^4\tau^2 + (1-p)^2\sigma^2 + \sigma_V^2$.
+  \lean{Credibility.Benktander.errVar_noise_add}
+  \lean{Credibility.Benktander.errVar_noise_add_benktander}
+\end{result}
+\use BF pays the prior error, CL the seen noise times $(1-p)/p$, both the unseen noise; the standard error is the square root, computed per homogeneous segment and then added.
+\begin{caveat}
+  Known $p$ and $\mu$ only. On a slice that mixes segments with independent shocks it is too small (coverage of $\pm1$ SE 41--49\%), and about 1.8 times too small on CAS paid (Finding 88).
+\end{caveat}
+
+\begin{result}[Standard error with parameter error: one delta method]\label{res:ultSE}
+  Every estimator of an accident year's ultimate is a smooth function $g_s(D)$ of the observed increments $D$. To first order
+  the errors $e_s = g_s(D) - T_s$ of years $s, t$ have covariance
+  \[
+    \cov(e_s, e_t) = g_s^{\mathsf T}\Sigma\, g_t - g_s^{\mathsf T}c_t - g_t^{\mathsf T}c_s + [s = t]\,\Var T_s,
+  \]
+  $g_s = \nabla g_s$ at the observed triangle, $\Sigma = \cov(D)$, $c_t = \cov(D, T_t)$. Exact for linear $g$ (covariance of a linear combination).
+\end{result}
+\use One formula gives process, prior and parameter error and the correlation between neighbouring years (parameter error only: shared pattern and prior); fit $\sigma^2$ (one scale, variance proportional to the pattern) and $\tau^2$ from the triangle.
+\begin{caveat}
+  First order, not proved in Lean. Calibrated within one cover (coverage of $\pm1$ SE 64--69\%); real paid data have a factor common to accident years that neither this nor Mack's model has, so report the SE with its backtest coverage (Finding 88).
+\end{caveat}
+
+\begin{result}[A pricing step on ultimates is a predictor from aggregated data]\label{res:ultPricing}
+  A pricing step that weights estimated ultimates $x = GD$ ($D$ the cells, $G$ the estimator) uses the moments
+  $K_x = GK_DG^{\mathsf T}$, $\ell_x = G\ell_D$, not ``true loss ratios plus an independent SE$^2$'', and loses against the BLUP from the cells exactly
+  $(G^{\mathsf T}c - d^\ast)^{\mathsf T}K_D(G^{\mathsf T}c - d^\ast)$. An invertible recode of the data, with the moments carried along, changes nothing.
+  \lean{Credibility.Core.predMse_aggregate_eq_blup_add}
+  \lean{Credibility.Core.blup_congr}
+  \lean{Credibility.Core.predMse_sub_blup_le_of_misspec}
+\end{result}
+\use Write down $K_x$ from the cells; the last lemma bounds what wrong moments cost.
+\begin{caveat}
+  A factor common to accident years also moves next year's loss, so the error is no longer uncorrelated with the target; it needs its own covariance (Finding 90).
+\end{caveat}
+
+\begin{result}[A chain-ladder ultimate is an observation with volume $w\cdot p$]\label{res:ultCL}
+  With the cells' variance proportional to the pattern, $\sigma_V^2 = \frac{1-p}{p}\sigma^2$, the loss ratio $\hat L = x/(pw)$ is the level plus noise of variance $s^2/(wp)$, and
+  \[
+    \cov(e_{\mathrm{CL}}, U) = 0, \qquad \cov(e_{\mathrm{CL}}, T) = \frac{1-p}{p}\sigma^2 - \sigma_V^2 = 0,
+    \qquad \frac{s^2}{w} + \mathrm{SE}^2_{\mathrm{CL}} = \frac{s^2}{wp}.
+  \]
+  Moreover the BLUP from all the cells depends on each year only through its chain-ladder ultimate: if $KA = BM$, $\ell = Bl$, $X = BN$ and $A^{\mathsf T}B$ is invertible, the BLUP from the aggregated data $A^{\mathsf T}x$ lifts to the BLUP from $x$ and loses nothing.
+  \lean{Credibility.Benktander.cov_clErr_level}
+  \lean{Credibility.Benktander.cov_clErr_ult}
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate}
+  \lean{Credibility.Core.predMse_blup_aggregate_eq}
+\end{result}
+\use Feed the pricing step chain-ladder loss ratios with volume $w\times$(share developed) and the pattern error's covariance; never full volume.
+\begin{caveat}
+  The volume is exact for the noise only; the year-effect covariance still needs its own fit. Fitted $\hat\kappa$ at ten years costs 1.03--1.30 of the oracle MSE, 1.4--2.1 at three; with persistent year effects treating ultimates as exact can even win (Findings 89, S137--S138).
+\end{caveat}
+
+\begin{result}[Bornhuetter--Ferguson as pricing data]\label{res:ultBF}
+  $\mathrm{BF} = p\cdot\mathrm{CL} + (1-p)\rho$ for an external prior $\rho$, and its error is correlated with the level:
+  \[
+    \cov(e_{\mathrm{BF}}, U) = -(1-p)\tau^2.
+  \]
+  Fed with its SE as an independent observation it shrinks twice: the data get weight about $Z\cdot p$ (NCCI's $Z\cdot D$). With the Cape Cod prior from the same triangle,
+  $\hat L_{\mathrm{BF}} = M\hat L_{\mathrm{CL}}$, $M = \mathrm{diag}(p) + (1-p)\pi^{\mathsf T}$, $\pi_s = p_sw_s/\sum pw$, $M\mathbf 1 = \mathbf 1$ and $M$ invertible; Benktander is BF with $p$ replaced by $1 - (1-p)^2$.
+  \lean{Credibility.Benktander.cov_bfErr_level}
+  \lean{Credibility.Core.blup_congr}
+\end{result}
+\use Subtract the offset and divide by $p$ to get back chain ladder with volume $w\cdot p$; with the right $K$ the recode costs nothing.
+\begin{caveat}
+  Treating ultimates as exact costs 5--13\% of the best MSE on incurred and 61--99\% on paid (closed form); naive BF with an external prior 1--54\%, most at high credibility; naive Cape Cod BF 0--4\% (two errors that nearly cancel: an observation, not a statement).
+\end{caveat}
+
+\begin{result}[The current year's ultimate in the monthly model]\label{res:ultCurrent}
+  $k$ months into the year, the target is the year's loss ratio $Y_j = \sum_u b_{j,u}X_{j,T+u}$ with $b_{j,u}$ the month's volume share. Observed ratios are chain-ladder ratios (volume $w\cdot p$, error uncorrelated with every true ratio). The target's covariance with an observed cell $(i, s)$ is
+  \[
+    \ell_{(i,s)} = \sum_u b_{j,u}A_{ij}\varphi^{|s - T - u|} + [s = T+u\text{ earned}]\;b_{j,u}\Bigl(C_{ij} + \delta_{ij}\frac{s_j^2}{w_{j,T+u}}\Bigr),
+  \]
+  the second term with the month's true volume $w$, not $w\cdot p$; $K$ is the Result~\ref{res:factor} table with volume $w\cdot p$ plus the pattern error. The unconditional predictor (earned months' CL ratio, unearned months at the earlier years' season mean) is unbiased, and it loses to the BLUP exactly $(d_U - d^\ast)^{\mathsf T}K(d_U - d^\ast)$.
+  \lean{Credibility.Core.predMse_eq_blup_add}
+\end{result}
+\use With two years of monthly data price the unearned months at the season mean and use the earned months' CL ratios; condition on the factor (BLUP) when $\varphi$ is pinned by an index, three years, or late in the year.
+\begin{caveat}
+  The gap is $\ge 0$ in every world, but with $\hat\varphi$ fitted from two years the BLUP lost to the unconditional predictor at $k \le 4$ (+14\% to +44\%; S140, default world only); the pattern error is first order, not proved.
+\end{caveat}
+
 % ===========================================================================
 \appendix
 \section{A worked example}\label{sec:example}
@@ -2681,6 +2773,14 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}
   \item[{81. Shrinking $\hat Z$ towards $p$ gives no interior optimum.}] Along $Z_k = p + k(\hat Z - p)$ the best $k$ is $0$ (where $Z^\ast \lesssim p$) or $1$ (where $Z^\ast \ge 1$), rarely between (simulation, S134, six worlds, $N = 5$--$10$); a fixed $k = 0.5$ is worse than $Z = p$ in the first case and keeps 25--40\% of the gain in the second. The James--Stein $k = d^2/(d^2 + \hat V)$ is a compromise, never the best end. A statement for every $\hat Z$ with second moment, $k_{\mathrm{opt}} = (Z^\ast - p)\,\mathbb E(\hat Z - p)/\mathbb E(\hat Z - p)^2$, is a Lean target, not proved.
   \item[{82. The joint blend's $\hat\gamma$ is not stable at typical $J$.}] With $\gamma = \cov(\mu_j, \sigma_j^2)$ estimated by the moment equation $E[(\bar X_j - \hat\mu)(\hat\sigma_j^2 - \bar\sigma^2)] = \gamma + \bar\kappa_3/W_j$, even in the best case (cohorts differ only in claim rate), $\mathrm{sd}(\hat\gamma)/\mathrm{mean}(\hat\gamma)$ is $1.3$--$2.7$ at $J \le 20$ and $0.9$--$2.0$ at $J = 30$--$50$, $\hat\gamma \le 0$ in $35$--$69\%$ of draws at $J \le 20$, and the median $\hat\gamma/\gamma$ is $0$--$0.7$ (simulation, S135). Where $\gamma = 0$, $\hat\gamma \le 0$ in about half. Not tried: a log or power form, a prior on $\rho$, $J > 50$.
+  \item[{88. A standard error for every ultimate.}] In the additive model the blend's error is $(1-Z)^2(1-p)^2\tau^2 + Z^2((1-p)/p)^2\sigma^2 + \sigma_V^2$ (Result~\ref{res:ultErr}), and one delta method gives parameter error and the correlation between years (Result~\ref{res:ultSE}). Calibrated within one segment (coverage 64--69\% for $\pm1$ SE), too small on a slice mixing segments with independent shocks (41--49\%) and about 1.8 times too small on CAS paid (simulation, S136).
+  \lean{Credibility.Benktander.errVar_noise_add}
+  \item[{89. Estimated ultimates as pricing data: chain ladder enters with volume $w\cdot p$.}] BF and Benktander are recodes of it; BF fed with its SE shrinks twice. Treating ultimates as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best MSE with known parameters; fitted, or with persistent year effects, the order is not general (Results~\ref{res:ultCL}, \ref{res:ultBF}; S137--S138).
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate}
+  \lean{Credibility.Benktander.cov_clErr_ult}
+  \lean{Credibility.Benktander.cov_bfErr_level}
+  \item[{90. A market level common to companies: no fitted ranking for every world.}] It adds $\mathbf 1\mathbf 1^{\mathsf T}\otimes G$ to $K$ and the BLUP is optimal for known variances; fitted, a local level beat the exchangeable price by 12--56\% where the market drifts and lost 4--23\% in an 8-year cycle (counterexample: a path returning to its mean). The market error does not shrink with the number of companies (simulation, S139).
+  \lean{Credibility.Core.blup_optimal}
 \end{description}
 
 \end{document}
