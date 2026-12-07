@@ -83,3 +83,11 @@ test('page in a browser: the new switches run without errors (skipped without Pl
     assert.deepEqual(errs, []);
   } finally { await browser.close(); }
 });
+
+test('development tab: the pooled Ẑ is off by default and says its φ is told, not fitted (PLAN-ultimates U0)', () => {
+  const ui = fs.readFileSync(path.join(__dirname, 'ui-development.js'), 'utf8');
+  assert.match(html, /<input type="checkbox" id="dv-fitz">[^<]*Pooled Ẑ[^]*?φ told \(0\.5\), not fitted/);
+  assert.match(html, /<input type="checkbox" id="dv-clip" disabled>/);
+  assert.match(ui, /const dvf = \{ fitZ: false, clip: false \}/);
+  assert.match(ui, /zh: 'Pooled Ẑ \(φ told, not fitted\)'/);
+});
