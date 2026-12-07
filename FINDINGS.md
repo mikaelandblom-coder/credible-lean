@@ -1987,8 +1987,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    from the company's own past diagonals (U7); the unexpired part of the current year (U2) has no SE yet.
 89. **Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it
    (derivation `notes/ultimates-pricing.md`; exact under the additive model with a known pattern, first order with an
-   estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; new Lean targets
-   T5, T6 not proved).** 2026-12-07, PLAN-ultimates U5. **Setting:** a pricing step that weights accident years' ultimates
+   estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; T5
+   `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; T6 `Benktander.cov_clErr_level`,
+   `cov_clErr_ult`, `cov_bfErr_level`).** 2026-12-07, PLAN-ultimates U5. **Setting:** a pricing step that weights accident years' ultimates
    is a linear predictor from the triangle's cells (`x = GD`), so the Core covers it. Its right moments are `G K_D Gᵀ`, not
    "true loss ratio + independent SE²", and it loses exactly `(Gᵀc − d*)ᵀK_D(Gᵀc − d*)` against the BLUP from the cells.
    **Exact (additive model `E[X_{s,k} | U] = U_s y_k`, variance `w_s s² y_k` proportional to the pattern, known pattern):**

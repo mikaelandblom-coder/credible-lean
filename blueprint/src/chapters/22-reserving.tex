@@ -168,6 +168,19 @@ estimate.
   Constants drop out; expand bilinearly.
 \end{proof}
 
+\begin{lemma}[Covariance of affine combinations of three variables]\label{lem:cov_affine3}
+  \lean{ProbabilityTheory.covariance_affine_affine₃}
+  \leanok
+  For square-integrable $X$, $Y$, $Z$, the covariance of $aX + bY + cZ + k$ and
+  $a'X + b'Y + c'Z + k'$ is $\sum$ (products of coefficients) $\times$ (variances and pairwise
+  covariances).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cov_affine}
+  Split off $cZ$ and $c'Z$; Lemma~\ref{lem:cov_affine} for the $(X, Y)$ block, bilinearity for the rest.
+\end{proof}
+
 \begin{definition}[Chain ladder, BF and the ultimate as random variables]\label{def:bf_random}
   \lean{Credibility.Benktander.cl, Credibility.Benktander.bf, Credibility.Benktander.ult}
   \leanok
@@ -191,6 +204,27 @@ estimate.
   \leanok
   \uses{lem:cov_affine}
   Each of CL, BF, $U$ is $aR + bV + k$; apply Lemma~\ref{lem:cov_affine}.
+\end{proof}
+
+\begin{lemma}[Finding 89: the errors of CL and BF against the level]\label{lem:cl_err_cov}
+  \lean{Credibility.Benktander.cov_affine_noise, Credibility.Benktander.cov_clErr_level,
+        Credibility.Benktander.cov_clErr_ult,
+        Credibility.Benktander.cov_bfErr_level}
+  \leanok
+  \uses{def:bf_random}
+  Let $R = pU + \varepsilon$, $V = (1-p)U + \eta$ with $U, \varepsilon, \eta$ square-integrable and
+  uncorrelated, $\operatorname{Var}U = \tau^2$, $\operatorname{Var}\varepsilon = \sigma^2$,
+  $\operatorname{Var}\eta = \sigma_V^2$, and $p \ne 0$. Then
+  $\cov(\mathrm{CL} - (R+V), U) = 0$,
+  $\cov(\mathrm{CL} - (R+V), R+V) = \frac{1-p}{p}\sigma^2 - \sigma_V^2$ (zero when
+  $\sigma_V^2 = \frac{1-p}{p}\sigma^2$, variance proportional to the pattern), and with a known prior
+  $\cov(\mathrm{BF} - (R+V), U) = -(1-p)\tau^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cov_affine3}
+  $\mathrm{CL} - (R+V) = \frac{1-p}{p}\varepsilon - \eta$ and
+  $\mathrm{BF} - (R+V) = -(1-p)U - \eta + (1-p)\mu$; apply Lemma~\ref{lem:cov_affine3}.
 \end{proof}
 
 \begin{theorem}[$Z^*$ minimises the true mean squared error]\label{thm:bf_mse_true}

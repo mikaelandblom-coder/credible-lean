@@ -202,7 +202,7 @@ Each step answers: who uses it · how common · does it generalize · model.
   every level, so "s²/w + SE²" is exact for CL. BF with an external prior shrinks twice if fed with its SE (NCCI's `Z·D`).
   BF with the Cape Cod prior is an invertible recode of CL (harmless with the right `K`). Closed-form price of the naive
   treatments: "as exact" 5–13% (incurred) to 61–99% (paid); BF with an external prior up to 54%. Open, in order:
-  - [ ] **T5, T6 (Lean, lean environment, Opus for T5):** T5 = Core lifting lemma in `Blup.lean` (if `KA`, `ℓ`, `X` lie in
+  - [x] **T5, T6 (Lean, lean environment, Opus for T5):** *Done 2026-12-07:* `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; `Benktander.cov_clErr_level`, `cov_clErr_ult`, `cov_bfErr_level` (via new `covariance_affine_affine₃`). T5 = Core lifting lemma in `Blup.lean` (if `KA`, `ℓ`, `X` lie in
     `range B` with `AᵀB` invertible, then `blup = A·(aggregated blup)`); T6 = `Cov(e_CL, U) = 0`,
     `Cov(e_CL, T) = ((1 − p)/p)σ² − σ_V²`, `Cov(e_BF, U) = −(1 − p)τ²` in the moment layer
     (`BenktanderMoments.lean`, `ring`-level, Sonnet). Note §3–4.

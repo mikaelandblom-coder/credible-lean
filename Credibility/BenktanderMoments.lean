@@ -13,7 +13,10 @@ generic lemma for affine combinations (`ProbabilityTheory.covariance_affine_affi
 `E R = p μ`, `E V = (1 - p) μ` the blend's mean squared error is `errVar` (`mse_blend`, via
 `BlendMoments.integral_sq_blend_sub`), so `Z*` minimises the true error among blends
 (`bestZ_mse_optimal`) and among all affine predictors `μ + β (R - p μ)`
-(`bestZ_mse_le_affine`). No distribution is assumed.
+(`bestZ_mse_le_affine`). With the noise adding to the ultimate (`R = pU + ε`,
+`V = (1 - p)U + η`, all uncorrelated), CL's error is uncorrelated with the level and, under
+proportional variance, with the ultimate, while BF's is not (`cov_clErr_level`, `cov_clErr_ult`,
+`cov_bfErr_level`; Finding 89, T6). No distribution is assumed.
 -/
 
 open MeasureTheory ProbabilityTheory
@@ -128,6 +131,62 @@ theorem bestZ_mse_le_affine (hp1 : p ≠ 1) (hr0 : 0 < r) (β : ℝ) :
   exact bestZ_mse_optimal μ hR hV hr hc hv hp hRm hVm hp1 hr0 _
 
 end Moments
+
+section NoiseAdd
+variable {U ε η : Ω → ℝ} {p τ2 σ2 σV2 : ℝ} (μ : ℝ)
+  (hU : MemLp U 2 P) (hε : MemLp ε 2 P) (hη : MemLp η 2 P)
+  (hτ : Var[U; P] = τ2) (hσ : Var[ε; P] = σ2) (hσV : Var[η; P] = σV2)
+  (hUε : cov[U, ε; P] = 0) (hUη : cov[U, η; P] = 0) (hεη : cov[ε, η; P] = 0)
+  (hRe : R = fun ω => p * U ω + ε ω) (hVe : V = fun ω => (1 - p) * U ω + η ω)
+include hU hε hη hτ hσ hσV hUε hUη hεη hRe hVe
+
+omit hRe hVe in
+/-- Three-variable form of the errors and the target (`U`, `ε`, `η`). -/
+lemma cov_affine_noise (a b c k a' b' c' k' : ℝ) :
+    cov[fun ω => a * U ω + b * ε ω + c * η ω + k,
+        fun ω => a' * U ω + b' * ε ω + c' * η ω + k'; P]
+      = a * a' * τ2 + b * b' * σ2 + c * c' * σV2 := by
+  rw [covariance_affine_affine₃ hU hε hη, hτ, hσ, hσV, hUε, hUη, hεη]; ring
+
+/-- **The chain-ladder error is uncorrelated with the level** when the noise adds to the
+ultimate (`R = pU + ε`, `V = (1 - p)U + η`, all uncorrelated): `Cov(CL - (R + V), U) = 0`
+(`notes/ultimates-pricing.md` §3, Finding 89, target T6). -/
+theorem cov_clErr_level (hp : p ≠ 0) :
+    cov[fun ω => cl p R ω - ult R V ω, U; P] = 0 := by
+  have e1 : (fun ω => cl p R ω - ult R V ω)
+      = fun ω => 0 * U ω + ((1 - p) / p) * ε ω + (-1) * η ω + 0 := by
+    funext ω; subst hRe hVe; simp only [cl, ult]; field_simp; ring
+  rw [e1]
+  convert cov_affine_noise hU hε hη hτ hσ hσV hUε hUη hεη _ _ _ _ 1 0 0 0 using 2
+  · funext ω; ring
+  · ring
+
+/-- **…and with the ultimate**: `Cov(CL - (R + V), R + V) = ((1 - p)/p) σ² - σV²`, which is `0`
+under proportional variance `σV² = ((1 - p)/p) σ²`; then CL's error is pure noise and adding
+its squared standard error to the process variance is exact (T6). -/
+theorem cov_clErr_ult (hp : p ≠ 0) :
+    cov[fun ω => cl p R ω - ult R V ω, ult R V; P] = (1 - p) / p * σ2 - σV2 := by
+  have e1 : (fun ω => cl p R ω - ult R V ω)
+      = fun ω => 0 * U ω + ((1 - p) / p) * ε ω + (-1) * η ω + 0 := by
+    funext ω; subst hRe hVe; simp only [cl, ult]; field_simp; ring
+  have e2 : ult R V = fun ω => 1 * U ω + 1 * ε ω + 1 * η ω + 0 := by
+    funext ω; subst hRe hVe; simp only [ult]; ring
+  rw [e1, e2, cov_affine_noise hU hε hη hτ hσ hσV hUε hUη hεη]; ring
+
+/-- **The BF error (known prior `μ`) is correlated with the level**:
+`Cov(BF - (R + V), U) = -(1 - p) τ²`, so treating BF as an unbiased observation of the
+level pulls towards the prior twice (T6). -/
+theorem cov_bfErr_level :
+    cov[fun ω => bf p μ R ω - ult R V ω, U; P] = -(1 - p) * τ2 := by
+  have e1 : (fun ω => bf p μ R ω - ult R V ω)
+      = fun ω => (-(1 - p)) * U ω + 0 * ε ω + (-1) * η ω + (1 - p) * μ := by
+    funext ω; subst hRe hVe; simp only [bf, ult]; ring
+  rw [e1]
+  convert cov_affine_noise hU hε hη hτ hσ hσV hUε hUη hεη _ _ _ _ 1 0 0 0 using 2
+  · funext ω; ring
+  · ring
+
+end NoiseAdd
 
 end Benktander
 end Credibility
