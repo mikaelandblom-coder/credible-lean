@@ -192,6 +192,9 @@ observation in these cases, not a general statement.
   for the newest), uncorrelated with the CL ratios' own noise under proportional variance. A shock fit reads part of it as
   `Ĉ > 0` (`Factor.crossHat_factor_unbiased`); with equal levels and volume profiles it is `c·11ᵀ` on the cohort means and
   leaves the BLUP unchanged but adds `c` to every cohort's MSE. Per-cohort patterns have no cross term.
+  **Exact** (Finding 91 (iv), `PatternMoments.lean`) when the pattern is fitted on data outside the pricing cells: `Cov(Uρ) = Cov U ∘ R + (EU)(EU)ᵀ ∘ Γ`,
+  `R = E[ρρᵀ]`; in the credibility moments the loadings are the prior means (equal under one collective mean), so the weights stay those of the
+  known-pattern model when the period weights agree across cohorts and the pattern is unbiased for `1/p`.
 - **Lean:** T5 (the lifting lemma, Core level, `Blup.lean`) and T6 (the CL/BF error covariances,
   moment layer, `BenktanderMoments.lean`). Both are for a chat in the lean environment.
 - **App** (PLAN-ultimates U5, app step): in the Regions / Monthly worlds, a switch "cohorts'

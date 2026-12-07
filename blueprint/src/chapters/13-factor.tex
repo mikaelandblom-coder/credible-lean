@@ -828,18 +828,76 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   $\varphi = 0$ (a rank-one shock, $C + \gamma\lambda\lambda^\top$) and a constant factor ($C$).
 \end{remark}
 
-\begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
+\begin{lemma}[Products of independent families]\label{lem:mul_mul_indep}
+  \lean{Credibility.Factor.integral_mul_mul_of_indepFun,
+        Credibility.Factor.integrable_mul_mul_of_indepFun,
+        Credibility.Factor.secondMoment_posSemidef}
+  \leanok
+  If the family $(U_p)$ is independent of the family $(\rho_p)$, then
+  $\mathbb E[(U_p\rho_p)(U_q\rho_q)] = \mathbb E[U_pU_q]\,\mathbb E[\rho_p\rho_q]$, and the products are
+  integrable when all are square integrable. The second-moment matrix
+  $R_{ts} = \mathbb E[\rho_t\rho_s]$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Independence passes to $U_pU_q$ and $\rho_p\rho_q$; then $\mathbb E[XY] = \mathbb E X\,\mathbb E Y$.
+  For $R$: $x^\top Rx = \mathbb E[(\sum_t x_t\rho_t)^2] \ge 0$.
+\end{proof}
+
+\begin{theorem}[The shock fit reads a cross-cohort factor]\label{thm:crossHat_cross}
+  \lean{Credibility.Factor.ofCross, Credibility.Factor.crossG, Credibility.Factor.covG_ofCross,
+        Credibility.Factor.crossHat_cross_unbiased}
+  \leanok
+  \uses{def:Shock_estimators}
+  A table whose cross-cohort entries are $\lambda_i\lambda_jR_{ts}$ ($i \ne j$, $R \succeq 0$) is a
+  factor table (no shock, each cohort's own block as its per-cohort part), so for $i \ne j$
+  $\hat C_{ij}$ is unbiased for $\lambda_i\lambda_j\sum_t(e_t - a_i)^\top R(e_t - a_j)/\sum_t d_{ijt}$.
+\end{theorem}
+\begin{proof}
+  \leanok
   \uses{thm:Factor_shock_bias}
+  Theorem~\ref{thm:Factor_shock_bias} for that factor model, with $C = 0$.
+\end{proof}
+
+\begin{theorem}[Finding 91, exact: a pooled pattern biases the shock fit]\label{thm:crossHat_pattern}
+  \lean{Credibility.Factor.integral_crossHat_pattern, Credibility.Factor.integral_crossHat_pooled,
+        Credibility.Factor.integral_crossHat_perCohort}
+  \leanok
+  \uses{def:Shock_estimators}
+  Let the pricing data be chain-ladder ratios $\hat\mu_{jt} = U_{jt}\rho_{jt}$: $U_{jt}$ the
+  year's ratio with the true pattern, $\rho_{jt} = p_t/\hat p_t$ the relative pattern error,
+  the family $\rho$ independent of the family $U$ (a pattern fitted outside the pricing cells),
+  and no market shock: $\mathbb E[U_{it}U_{js}] = \lambda_i\lambda_j$ for $i \ne j$. If
+  $\mathbb E[\rho_{it}\rho_{js}] = R_{ts}$ for $i \ne j$, then
+  $\mathbb E\hat C_{ij} = \lambda_i\lambda_j\sum_t(e_t - a_i)^\top R(e_t - a_j)/\sum_t d_{ijt}$, exactly.
+  A \emph{pooled} pattern ($\rho_{jt} = \rho_t$) has $R = \mathbb E[\rho\rho^\top]$; \emph{per-cohort}
+  patterns uncorrelated across cohorts with mean one have $R = \mathbf 1\mathbf 1^\top$ and
+  $\mathbb E\hat C_{ij} = 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:mul_mul_indep, thm:crossHat_cross}
+  By Lemma~\ref{lem:mul_mul_indep} the raw second moments are $\mathbb E[U_pU_q]\,\mathbb E[\rho_p\rho_q]$,
+  a table as in Theorem~\ref{thm:crossHat_cross}; take its expectation at mean $0$. Per cohort,
+  the residual weights sum to zero, so a constant $R$ drops out.
+\end{proof}
+
+\begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
+  \uses{thm:Factor_shock_bias, thm:crossHat_pattern}
   When each cohort's newest periods are chain-ladder loss ratios from one pattern fitted on all
-  cohorts, the pattern error is, to first order and under variance proportional to the pattern,
-  a factor with loadings $\lambda_j = m_j$ (the cohorts' levels) and nested
-  $\Gamma_{ts} = v_{\min(t,s)}$, zero for developed years and largest for the newest, uncorrelated
-  with the process noise (derivation in \texttt{FINDINGS.md}, not in Lean). So
-  Theorem~\ref{thm:Factor_shock_bias} applies: with no shock ($C = 0$), $\hat C_{ij}$ estimates
-  $m_im_j\sum_t(e_t - a_i)^\top\Gamma(e_t - a_j)/\sum_t d_{ijt} > 0$ (two cohorts, two ages, equal
-  weights: $m^2v_T/2$). A pattern fitted per cohort is the per-cohort part $G_j$ instead and leaves
-  $\hat C_{ij}$, $i \ne j$, unbiased. With equal loadings and weights the pooled term is $c\,\mathbf 1\mathbf 1^\top$ on
-  the cohort means and does not change the BLUP's weights, only its error.
+  cohorts, the pattern error is a factor with loadings the cohorts' means and second moments
+  $R = \Gamma + \pi\pi^\top$ ($\Gamma = \operatorname{Cov}\rho$, $\pi = \mathbb E\rho$), exactly when
+  the pattern comes from data independent of the pricing cells
+  (Theorem~\ref{thm:crossHat_pattern}); for a pattern fitted on the pricing triangles themselves,
+  to first order, with nested $\Gamma_{ts} = v_{\min(t,s)}$ (derivation in \texttt{FINDINGS.md}).
+  With no shock, $\hat C_{ij}$ estimates
+  $\lambda_i\lambda_j\sum_t(e_t - a_i)^\top R(e_t - a_j)/\sum_t d_{ijt}$; with equal weights this is
+  $\lambda_i\lambda_j\sum_t\mathbb E[(\rho_t - a^\top\rho)^2]/\sum_t d_t > 0$ as soon as one year in the
+  fit is developed and another is not (two cohorts, two ages: $m^2v_T/2$). Per-cohort patterns, or
+  a fit on developed years only ($\rho \equiv 1$), leave $\hat C_{ij}$, $i \ne j$, unbiased. In the
+  credibility model's own moments the loadings are the prior means, so with a common collective
+  mean and equal period weights the pooled term is $c\,\mathbf 1\mathbf 1^\top$ on the cohort means
+  and does not change the BLUP's weights (Corollary~\ref{cor:Blup_rankOne_one}), only its error.
 \end{remark}
 
 \begin{lemma}[Regrouping a bilinear double sum]\label{lem:sum_mul_sum_bilin}

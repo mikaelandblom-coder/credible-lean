@@ -23,6 +23,7 @@ import Credibility.FactorMoments
 import Credibility.FactorRelativity
 import Credibility.FactorEstimation
 import Credibility.FactorHenderson
+import Credibility.PatternMoments
 import Credibility.Core
 import Credibility.Equicorr
 import Credibility.EquicorrModel

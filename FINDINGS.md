@@ -2054,7 +2054,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Setting.** Cohorts `j = 1..J` (regions), accident years `t = 1..T` (oldest first, ages `a_t`), each cohort its own triangle under Finding 89's additive model with
    variance proportional to the pattern (`Var X_{j,t,k} = w_{jt} s_j² y_k`, cells independent given the levels), level `m_j` (mean loss ratio). The pricing data are the CL
    loss ratios `μ̂_{jt} = C_{j,t,a_t}/(w_{jt} p̂_t)`, with `p̂` from link ratios `f̂_k` **pooled** over every cohort, or fitted **per cohort**.
-   **(i) First order: the pattern error is a factor with known `Γ` (derivation, not in Lean).** Write `δ_t = (p̂_t − p_t)/p_t ≈ −Σ_{k≥a_t}(f̂_k − f_k)/f_k`. Then
+   **(i) First order: the pattern error is a factor with known `Γ` (derivation, not in Lean; exact version (iv)).** Write `δ_t = (p̂_t − p_t)/p_t ≈ −Σ_{k≥a_t}(f̂_k − f_k)/f_k`. Then
    `μ̂_{jt} − L_{jt} ≈ ε_{jt}/(w_{jt}p_t) − m_j δ_t`, with `ε` the year's own noise (variance `w s² p`, Finding 89). Three exact facts about the numerators
    `N_k = Σ (C_{k+1} − f_k C_k)` make the rest clean: (a) their level part is `0` (Finding 89 §5); (b) under proportional variance `Cov(N_k, C_{t,a})` = `w s²(y_{k+1} − (f_k − 1)Y_k)` = `0`
    for every year's latest cumulative (`f_k − 1 = y_{k+1}/Y_k`), so the CL ratios' own noise is uncorrelated with every `δ`; (c) `Cov(N_k, N_l) = 0` for `k ≠ l` (Mack's
@@ -2074,7 +2074,32 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **(iii) What it costs the BLUP (proved, `Core.blup_add_rankOne_of_mem_range`, `predMse_blup_add_rankOne_of_mem_range`, `blup_add_rankOne_one`; blueprint `thm:Blup_rankOne`, `cor:Blup_rankOne_one`).** If the loadings are equal (`m_j = m`) and every cohort has the same period weights `a`, the pooled pattern adds
    `c·11ᵀ`, `c = m² aᵀΓa`, to the covariance of the cohort means. With the collective mean estimated (design `1`, `Σc = 1`), `K c* − ℓ = 1γ` gives `(K + c11ᵀ)c* − ℓ = 1(γ + c)`,
    so the BLUP is unchanged (Finding 5's mechanism: `zⱼ = τ²/(τ² + σⱼⱼ − c)` sees only differences), and every cohort's MSE rises by the full `c`: the pattern error
-   does not average out over cohorts, it shrinks only with the pooled volume. Unequal levels or volume profiles tilt the weights by a term of order `Var(m_j)` (not computed).
+   does not average out over cohorts, it shrinks only with the pooled volume. (The condition `m_j = m` is refined in (iv): in the credibility model's own moments the loadings are the prior means.)
+   **(iv) Exact, when the pattern comes from independent data (proved, `Factor.integral_mul_mul_of_indepFun`, `integral_crossHat_pattern`, `integral_crossHat_pooled`,
+   `integral_crossHat_perCohort`, via `crossHat_cross_unbiased` = `crossHat_factor_unbiased` for `ofCross`; blueprint `thm:crossHat_pattern`; 2026-12-07).** Write
+   `μ̂_{jt} = U_{jt}ρ_{jt}` exactly: `U = C/(w p)` the year's ratio with the true pattern, `ρ_{jt} = p_t/p̂_t` the relative pattern error (pooled: `ρ_{jt} = ρ_t`).
+   If the family `ρ` is independent of the family `U` (pattern fitted on accident years outside the pricing cells, another book, a benchmark), raw second moments multiply:
+   `E[μ̂_pμ̂_q] = E[U_pU_q]·R_pq`, `R = E[ρρᵀ] = Γ + ππᵀ` (`Γ = Cov ρ`, `π = E ρ`), hence
+   `Cov(μ̂_p, μ̂_q) = Cov(U_p, U_q)·R_pq + E U_p·E U_q·Γ_pq`, with no linearisation. **Pooled:** across cohorts with no market shock this is
+   `λ_iλ_jΓ_ts`, `λ_j = E U_{jt}`; a market shock enters as `δ_ts C_ij R_tt` (scaled by `E ρ_t²`). **Per cohort** (patterns independent across cohorts): `Γ` has no
+   cross-cohort part and `R_{(i,t)(j,s)} = π^i_t π^j_s`, so the cross-cohort covariance is `Cov(U_it, U_js)π^i_tπ^j_s`: exactly `0` with no shock.
+   *Which `λ`:* conditionally on the cohorts' levels (the triangle model of (i)) `λ_j = m_j`; in the credibility model's own moments (levels random, independent, common
+   collective mean `m`, independent of the pattern data) `λ_j = m` for every cohort, and the level spread moves to the cohort's own block `τ²R`.
+   *When `Ĉ` (and `ρ̂`) are biased:* with no shock, `E Ĉ_ij = λ_iλ_j Σ_t (e_t − a_i)ᵀR(e_t − a_j)/Σ_t d_ijt` exactly; with equal weights the sum is
+   `Σ_t E[(ρ_t − aᵀρ)²]`, which is `> 0` as soon as the fit holds one year whose pattern factor differs from the others' (a developed year has `ρ ≡ 1`, an undeveloped one
+   `Var ρ > 0`): a pooled chain-ladder pattern always biases `Ĉ_ij` upwards. It includes the pattern's ratio bias `(π_t − aᵀπ)²`. The pooled `ρ̂` of `Estimation` /
+   `LineResiduals` sums the same cross-products of within-cohort residuals over `i ≠ j`, so its numerator gains `Σ_{i≠j} λ_iλ_j Σ_t(e_t − a_i)ᵀR(e_t − a_j)` (same
+   mechanism; not a separate Lean statement). *Unbiased:* per-cohort patterns uncorrelated across cohorts with mean one (`R = 11ᵀ`, the residual weights sum to `0`), or a
+   fit on developed years only (`ρ ≡ 1`, same theorem); per-cohort patterns with ratio bias give `λ_iλ_jΣ_t(π^i_t − a_iᵀπ^i)(π^j_t − a_jᵀπ^j)/Σd`, a product of two second-order biases.
+   *When the weights stay unchanged (exact):* cohort means `X̄_j = Σ_t a_t μ̂_jt`; with independent levels around a common collective mean, no market shock, and **the same
+   period weights `a` for every cohort**, `Cov(X̄_i, X̄_j) = m² aᵀΓa = c` for all `i ≠ j`, so the true `K` is `D + c11ᵀ` with `D_jj = aᵀ(Cov U_j ∘ R)a`, and with the collective
+   mean estimated the BLUP equals the BLUP for `D` (`Core.blup_add_rankOne_one`); `ℓ` is `(aᵀπ)` times the known-pattern one and the means `m·aᵀπ`. So the weights are
+   those of the known-pattern model exactly when `π = 1` (a pattern estimator unbiased for `1/p`, e.g. Mack's `E Π f̂ = Π f`) **and** the diagonal used is `D` (the
+   known-pattern diagonal plus `aᵀ(Cov U_j ∘ Γ)a`, second order). They tilt, at first order, only through unequal prior means (a tariff `x_jᵀβ`), unequal period weights
+   `a_j`, or a market shock (scaled by `R_tt`). The MSE rises by `c` exactly, plus the diagonal's second-order part.
+   *Pattern fitted on the pricing triangles themselves* (conditionally on levels, cells independent): row `(i,t)` never enters `ρ_t` or an older year's `ρ_s`, so the
+   **same-year** cross-cohort covariance is exactly `m_im_j Var ρ_t`; for `s` older than `t`, row `(j,s)` enters `ρ_t` and the covariance is
+   `m_im_jΓ_ts + m_i Cov(ρ_t, (U_js − m_j)ρ_s)`, whose extra term is zero at first order under proportional variance ((i)(b)) and not computed beyond.
    **For practice:** a nonzero `Ĉ` or `ρ̂` fitted on CL loss ratios from a pooled pattern is not evidence of a market shock: subtract `m_i m_j B` (computable from the triangle,
    (i)) before reading it as one, or fit on developed years only. In the pricing `K`, enter the pattern error as the factor term `m mᵀ ⊗ Γ` (pooled) or per cohort, not as part of `C`.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
