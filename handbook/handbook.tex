@@ -1722,7 +1722,7 @@ process noise that does shrink:
 \end{result}
 \use A positive $\hat C$ or $\hat\rho$ from a pooled pattern is not evidence of a market shock: with equal weights the sum is $\sum_t E[(\rho_t - a^{\mathsf T}\rho)^2] > 0$ once the fit holds a developed and an undeveloped year. Per-cohort patterns uncorrelated across cohorts with mean one ($R = \mathbf 1\mathbf 1^{\mathsf T}$) give $0$.
 \begin{caveat}
-  Exact for a pattern independent of the pricing cells; for a pattern fitted on the pricing triangles themselves it is first order. In the credibility model's own moments the loadings $\lambda_j$ are the prior means (equal under a common collective mean).
+  Exact for a pattern independent of the pricing cells; for a pattern fitted on the pricing triangles themselves it is exact for the same year and first order across years (Finding~91). In the credibility model's own moments the loadings $\lambda_j$ are the prior means (equal under a common collective mean).
 \end{caveat}
 
 \subsection*{The season}
@@ -2820,10 +2820,13 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Benktander.cov_bfErr_level}
   \item[{90. A market level common to companies: no fitted ranking for every world.}] It adds $\mathbf 1\mathbf 1^{\mathsf T}\otimes G$ to $K$ and the BLUP is optimal for known variances; fitted, a local level beat the exchangeable price by 12--56\% where the market drifts and lost 4--23\% in an 8-year cycle (counterexample: a path returning to its mean). The market error does not shrink with the number of companies (simulation, S139).
   \lean{Credibility.Core.blup_optimal}
-  \item[{91. A pooled development pattern is a common factor in the cohorts' loss ratios.}] Its error adds $\lambda_i\lambda_j\Gamma_{ts}$ across cohorts (the loadings $\lambda_j$ are the prior means, $m_j$ given the levels): exact for a pattern independent of the pricing cells (Result~\ref{res:patternExact}), first order in-sample. So a fitted shock $\hat C$ or $\hat\rho$ is positive with no market shock (per-cohort patterns give $0$). With equal loadings it leaves the BLUP weights unchanged and raises every cohort's error by the full $c$ (Result~\ref{res:blupRankOne}); the shock fit sees only the part of $\Gamma$ that demeaning leaves.
+  \item[{91. A pooled development pattern is a common factor in the cohorts' loss ratios.}] Its error adds $\lambda_i\lambda_j\Gamma_{ts}$ across cohorts (the loadings $\lambda_j$ are the prior means, $m_j$ given the levels): exact for a pattern independent of the pricing cells (Result~\ref{res:patternExact}). Fitted on the pricing triangles themselves (cells independent given the levels), the same-year cross-cohort covariance is still exactly $m_im_j\Var\rho_t$; for an older year $s<t$ it adds $m_i\cov(\rho_t,(U_{js}-m_j)\rho_s)$, zero at first order but not in general and not a second moment (counterexample: two cohorts, two ages, cells $1$ or $3$ with probability $\tfrac12$ each: $\cov(\rho_2,U_{11}) = -1/48$). Its second-order size relative to $m^2\Gamma$ is about $(\gamma\mathrm{CV} - 2\mathrm{CV}^2)/J$, sign following the skewness $\gamma$. In the shock fit, $E\hat C_{ij}$ is the value of Result~\ref{res:patternExact} plus $\sum_t(e_t-a_i)^{\mathsf T}\mathcal E(e_t-a_j)/\sum_t d_{ijt}$, $\mathcal E_{ts} = \lambda_i E[\rho_t\rho_s(U_{js}-\lambda_j)]$ for $s\le t$, a third-moment remainder that second moments cannot give. So a fitted shock $\hat C$ or $\hat\rho$ is positive with no market shock (per-cohort patterns give $0$). With equal loadings it leaves the BLUP weights unchanged and raises every cohort's error by the full $c$ (Result~\ref{res:blupRankOne}); the shock fit sees only the part of $\Gamma$ that demeaning leaves.
   \lean{Credibility.Core.blup_add_rankOne_of_mem_range}
   \lean{Credibility.Core.blup_add_rankOne_one}
   \lean{Credibility.Factor.crossHat_factor_unbiased}
+  \lean{Credibility.Factor.cov_mul_mul_inSample}
+  \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear}
+  \lean{Credibility.Factor.integral_crossHat_inSample}
 \end{description}
 
 \end{document}

@@ -10,6 +10,7 @@ has the changes listed above your date. Exact differences:
 One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
+- Finding 91: a pattern fitted on the pricing triangles themselves is exact within a year and first order across years, with a third-moment remainder (one sentence in "Ultimates as pricing data", concordance entry).
 
 - Title page: contact line (project repository, email).
 ## 2026-12-07

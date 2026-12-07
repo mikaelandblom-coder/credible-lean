@@ -2878,12 +2878,12 @@ earned months' chain-ladder ultimates plus the earlier years' season mean are th
 conditioning the unearned months on the earned ones gains little exactly and loses with a
 $\hat\varphi$ from two years (\hb{res:ultCurrent}{111}). A development pattern fitted on all cohorts is a common factor in
 their newest years: a fitted cross-cohort shock comes out positive without any market shock, and
-this is exact when the pattern is fitted outside the pricing cells (\hb{res:patternExact}{71},
-\finding{91}).
+this is exact when the pattern is fitted outside the pricing cells (\hb{res:patternExact}{71}).
+Fitted on the pricing triangles themselves the picture stays exact within a year and right to first order across years: a year's own row never enters its pattern factor, so same-year cohorts share exactly the pattern's variance, while an older year's row enters a newer year's factor and leaves a skewness term of relative size about CV$/J$ whose sign is not fixed (\finding{91}).
 
 \see{\hb{res:bfcl}{101}, \hb{res:bfclCells}{102}, \hb{res:bfclPlugIn}{103}, \hb{res:bfclPooled}{104}, \hb{res:bfclMinque}{105},
 \hb{res:ultErr}{106}, \hb{res:ultSE}{107}, \hb{res:ultPricing}{108}, \hb{res:ultCL}{109}, \hb{res:ultBF}{110}, \hb{res:ultCurrent}{111} ·
-\finding{76}--\finding{80}, \finding{83}--\finding{90} · \study{131}--\study{133}, \study{136}, \study{137}, \study{139}, \study{140}.}
+\finding{76}--\finding{80}, \finding{83}--\finding{91} · \study{131}--\study{133}, \study{136}, \study{137}, \study{139}, \study{140}.}
 
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
@@ -4077,6 +4077,11 @@ definitions or steps of a derivation.
     \lean{Credibility.Model.quad_add_mulVec_of_invariant},
     \lean{Credibility.Factor.variance_quad_rk1_add_mulVec},
     \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}.
+  \item[Finding 91.] A pooled pattern's error as a common factor: exact moments for a pattern independent of the cells, \hb{res:patternExact}{71} ·
+    \lean{Credibility.Factor.integral_crossHat_pooled}; fitted on the pricing triangles, exact within a year and with a third-moment remainder across years ·
+    \lean{Credibility.Factor.cov_mul_mul_inSample},
+    \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear},
+    \lean{Credibility.Factor.integral_crossHat_inSample}.
 \end{description}
 
 \section{Concept index}\label{app:index}
