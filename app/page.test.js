@@ -105,9 +105,10 @@ test('CI publishes every precached file: the cp line copies app/*.js except test
 });
 
 test('monthly tab: the estimated-ultimates card offers the current year k months in, wired to collectYear/summarizeYear (S140)', () => {
+  const ui = fs.readFileSync(path.join(__dirname, 'ui-monthly.js'), 'utf8');
   assert.match(html, /<select id="mu-k"><option value="0" selected>next 12 months<\/option>(<option value="\d+">current year, \d+ months? in<\/option>){11}<\/select>/);
-  assert.match(html, /MonthlyUltimates\.collectYear\(world/);
-  assert.match(html, /MU\.summarizeYear\(world, MU\.mergeYear\(parts\)\)/);
-  assert.match(html, /\$\('mu-k'\)\.addEventListener\('change', mRenderUlt\)/);
-  assert.match(html, /unconditional predictor is the safer default/);
+  assert.match(ui, /MonthlyUltimates\.collectYear\(world/);
+  assert.match(ui, /MU\.summarizeYear\(world, MU\.mergeYear\(parts\)\)/);
+  assert.match(ui, /\$\('mu-k'\)\.addEventListener\('change', mRenderUlt\)/);
+  assert.match(ui, /unconditional predictor is the safer default/);
 });

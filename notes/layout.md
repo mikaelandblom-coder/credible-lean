@@ -38,3 +38,10 @@ to find which file holds a topic; each file's module docstring has the details a
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
   chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
 
+
+## The app (`app/`, not Lean)
+- Page `index.html` keeps the markup, the shared helpers (sliders, tables, charts, tooltip) and the Regions world.
+  Each other world's UI is moving to `ui-<world>.js` (PLAN-ultimates R1–R5): `UIDevelopment.init(ctx)` and
+  `UIMonthly.init(ctx)` return `{start, redraw}` for the page's `WORLDS` table. Layers, Table (crossed) and Trend
+  lines are still inline. The maths sits beside them (`development.js`, `slices.js`, `monthly.js`,
+  `monthly-ultimates.js`, `ultimates.js`, …); new files go in `sw.js`.

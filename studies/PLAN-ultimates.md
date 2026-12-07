@@ -67,8 +67,10 @@ then asks whether U5's Lean target is in reach.
   Done when: `index.html` loses ≥ 600 script lines, all 232 tests pass, the tab works
   (check with the `run` skill / a Playwright screenshot).
   *Done 2026-12-07:* `app/ui-development.js` (212 lines, `UIDevelopment.init(ctx)` → `{start, redraw}`); the block was only ~200 lines, not 600, so `index.html` went 2,438 → 2,237 lines (the 600 target was an overestimate; the real gain is that Development features now land in the small file). 232 tests pass, tab checked in Playwright. `sw.js` lists the new file.
-- [ ] **R2–R5 The other worlds** the same way, one per chat, each just before that
-  world's U1 step (U1b–U1e), not as a batch: Layers, Monthly, Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
+- [x] **R2 Monthly UI** into `app/ui-monthly.js` (`UIMonthly.init(ctx)` → `{start, redraw}`).
+  *Done 2026-12-07:* the whole monthly block (world, draw, fits, many draws, rolling-origin comparison, "Estimated ultimates" card with `mRenderUlt`), 412 lines; `index.html` 2,364 → 1,952 lines. `page.test.js` regexes for the card now read `ui-monthly.js`; 283 tests pass; Monthly tab text identical before/after in Playwright, no page errors. `sw.js` lists the file.
+- [ ] **R3–R5 The other worlds** the same way, one per chat, each just before that
+  world's U1 step (U1c–U1e), not as a batch: Layers, Table (crossed), Trend lines; Regions and the shared helpers stay in `index.html`
   (or `ui-common.js`). Rule of three: shared helpers (sliders, tables, charts) move to
   `ui-common.js` when the third world needs them.
 - [ ] **R6 Split `engine.js`** (2,742 lines) along its own sections (BS core, ragged,
@@ -76,7 +78,7 @@ then asks whether U5's Lean target is in reach.
   (what goes where, public API unchanged, the browser load order in `index.html` and
   `sw.js`). Only after R1–R5, and only when `engine.js` actually gets in the way of a
   feature step (a refactor that changes no behaviour has to pay for itself).
-- [ ] **R7 Housekeeping**: clear the 3 "*Done*" notes in `studies/PLAN.md` Pending
+- [x] **R7 Housekeeping** *(done 2026-12-07; `notes/layout.md` now has an app section)*: clear the 3 "*Done*" notes in `studies/PLAN.md` Pending
   (hook says so); add a `notes/layout.md` line for the new `ui-*.js` files.
 
 ## Track U: features (the order matters)
