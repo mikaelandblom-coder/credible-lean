@@ -21,8 +21,17 @@ Plain static HTML and JS, no build step, no modules.
 2. `lake exe cache get` downloads the prebuilt Mathlib (needs network; a few GB).
    The toolchain in `lean-toolchain` (v4.36.0-rc2) installs itself on the first `lake` call.
 3. `lake build` compiles the project (minutes with the cache, hours without it).
-4. Check what is proved: `lake env lean --run scripts/CheckAxioms.lean`
-   (open `sorry`s are listed; proved theorems must use only `propext`, `Classical.choice`, `Quot.sound`).
+   Measured 2026-12-07 on a cloud container (fresh clone, warm Mathlib cache, 18482
+   jobs, project compiled from scratch): 7 min 48 s; `lake exe cache get` took
+   2 min 8 s there (it first clones the Lake packages and builds the cache tool;
+   a cold download of the Mathlib cache takes longer, depending on bandwidth).
+4. Check what is proved. The audit needs the list of proved theorems as input:
+   `python3 scripts/progress.py --proved > proved.txt`
+   `lake env lean --run scripts/CheckAxioms.lean proved.txt`
+   (about 15 s; open `sorry`s in unproved theorems are fine, proved theorems must
+   use only `propext`, `Classical.choice`, `Quot.sound`). Expected last line:
+   `3570 declarations audited, 1856 proved theorems sorry-free, 0 declarations still depend on sorry`
+   (counts grow with the project). Without the `proved.txt` argument it only prints a usage line.
 
 `scripts/fetch_mathlib.sh` does steps 1–2 in one go (`--build` adds step 3).
 
