@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 88 / T4 (2026-12-07, Lean): `Benktander.errVar_noise_add`, error variance of the CL/BF blend at `Z` with noise adding to the ultimate: `(1−Z)²(1−p)²τ² + Z²(1−p)²σ²/p² + σ_V²` (Benktander `Z = p`: `errVar_noise_add_benktander`). Formula entry in the reserving section.
 - Finding 83 (2026-12-06, numerical, no Lean): chain ladder per volume as a BS mean over development months (`S̄ⱼ = σ²/(wⱼpⱼ)`); cross-slice `Λ̂` with per-cohort noise; break-even `J*` for split / per cover / joint on a cover × layer triangle. Formula entries if a Lean version lands; appendix Findings line now.
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ
