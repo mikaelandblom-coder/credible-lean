@@ -610,6 +610,16 @@ tr.hl td { background: var(--grid); }
     </details>
   </section>
 
+  <section class="card" id="dv-yr-card" aria-labelledby="h-dv-yr">
+    <h2 id="h-dv-yr">Accident years <span class="sub">the months added up, and the year in progress</span></h2>
+    <div class="tablewrap" id="dv-yr"></div>
+    <p class="sub" style="margin:4px 0 0" id="dv-yr-note"></p>
+    <details class="more"><summary>How the current year is built</summary>
+      <p>A full accident year is the sum of its twelve months’ ultimates (the columns above, month by month). The year in progress has only the months earned so far, each developed as before. Its <b>unexpired part</b> is not a development: those months have no data yet, so it is an expectation, the remaining months × a monthly volume × the expected rate. Two assumptions, both stated here and not fitted: <b>uniform writing</b> (the unexpired months are written at the average monthly volume of the last twelve) and the expected rate is the <b>Cape Cod rate</b> (total seen ÷ total volume × pattern), the same prior BF uses. That prior is built from the older months’ data, the same data a credibility weighting of the year’s own experience would use, so the year’s own number and the prior are not independent (the overlap the pricing step has to account for). The “True” column includes the future months at the world’s own volumes (slow growth and seasonality), so the error of the uniform-writing assumption is part of the comparison.</p>
+      <p>BF is the natural default for an immature year: the data of a young year say little, the prior carries it. The chain ladder multiplies a handful of early points by 1 ÷ p̂ and is the noisiest there.</p>
+    </details>
+  </section>
+
   <section class="card" aria-labelledby="h-dv-many">
     <div class="flexhead"><h2 id="h-dv-many" style="margin:0">Accuracy <span class="sub" id="dv-many-h">many draws</span></h2></div>
     <label class="check" id="dv-fitz-row"><input type="checkbox" id="dv-fitz"> Pooled Ẑ <span class="sub">(MINQUE; φ told (0.5), not fitted; a little slower)</span></label>

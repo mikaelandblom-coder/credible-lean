@@ -84,9 +84,27 @@
       };
       const head = `<tr><th>Acc. ${un}</th><th>${R ? 'Latest' : 'Today'}</th><th>p̂</th><th>BF</th><th>Benktander</th><th>CL</th>${dvf.fitZ ? '<th>Ẑ</th><th>Blend at Ẑ</th>' : ''}<th>${R ? '10-year value' : 'True'}</th></tr>`;
       $('dv-ult').innerHTML = `<table><thead>${head}</thead><tbody>` + est.rows.map((r) => `<tr><td>${dvLab(r.s)}</td><td>${dvFmt(r.x)}</td><td>${r.p.toFixed(3)}</td><td>${dvFmt(r.bf)}</td><td>${dvFmt(r.gb)}</td><td>${dvFmt(r.cl)}</td>${dvf.fitZ ? z(r) : ''}<td>${dvFmt(R ? dvReal.final[r.s] : DV.truth(w, dvs.gran, dvs.slice, r.s))}</td></tr>`).join('') + '</tbody></table>';
-      const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
+      if (!R) dvYears(est, sl, w);
+    const f = est.fit, nb = est.rows.filter((r) => r.zStatus === 'ok' && (r.z > 1 || r.z < 0)).length;
       $('dv-ult-note').textContent = `${(R ? dvReal.S : dvData.S) - 1} accident ${un}s still developing (the oldest is complete by definition${R ? ', here: its lag-10 value is used as is' : ''}). Prior: Cape Cod loss rate ${est.rho.toFixed(3)} per unit of ${R ? 'premium' : 'volume'}${est.pattern.flat ? `; ${est.pattern.flat} development factor(s) not positive, set to 1` : ''}.` +
         (dvf.fitZ ? (f && f.ok ? ` Fitted moments (γ̂, ĉ, ŝ², τ̂²) = ${f.theta.map((x) => x.toPrecision(3)).join(', ')}${f.theta.some((x) => x < 0) ? ' (a negative variance estimate is possible: the estimator is unbiased, not constrained)' : ''}. ${nb} of ${est.rows.length} Ẑ outside [0, 1]${dvf.clip ? ' (clipped in the blend)' : ' (used as fitted)'}.` : ' The pooled fit is singular for this triangle: Ẑ not available.') : '');
+    }
+    // Accident years (PLAN-ultimates U2): the months added up, and the year in progress = earned part + unexpired part (an expectation).
+    function dvYears(est, sl, world) {
+      const yv = DV.yearView(world, dvs.gran, dvs.slice, sl.tri, est), P = 12, u = yv.unexpired, c = yv.current;
+      const cell = (v) => dvFmt(v), err = (v, t) => (t > 0 ? ((100 * (v - t)) / t).toFixed(1) + '%' : '–');
+      let body = '';
+      yv.rows.forEach((r, i) => {
+        const cur = i === yv.Y - 1 && u;
+        body += `<tr><td>Year ${r.y + 1}${i === yv.Y - 1 ? (u ? " (now)" : " (latest)") : ""}</td><td>${r.months}</td>` +
+          (cur ? `<td colspan="3" class="sub">earned part: ${cell(r.cl)} / ${cell(r.bf)} / ${cell(r.gb)}</td><td>${cell(r.truth)}</td></tr>` +
+            `<tr><td>&nbsp;&nbsp;unexpired part</td><td>${u.months}</td><td colspan="3" class="sub">${u.months} × ${dvFmt(u.volume)} × ${u.rho.toFixed(3)} = ${cell(u.ult)} <em>(expectation)</em></td><td>${cell(u.truth)}</td></tr>` +
+            `<tr><td><b>Year ${r.y + 1} ultimate</b></td><td></td><td><b>${cell(c.cl)}</b></td><td><b>${cell(c.bf)}</b></td><td><b>${cell(c.gb)}</b></td><td><b>${cell(c.truth)}</b></td></tr>`
+            : `<td>${cell(r.cl)}</td><td>${cell(r.bf)}</td><td>${cell(r.gb)}</td><td>${cell(r.truth)}</td></tr>`);
+      });
+      $('dv-yr').innerHTML = `<table><thead><tr><th>Year</th><th>Months</th><th>CL</th><th>BF</th><th>Benktander</th><th>True</th></tr></thead><tbody>${body}</tbody></table>`;
+      const last = yv.rows[yv.Y - 1], tt = u ? c.truth : last.truth, tot = (M) => (u ? c[M] : last[M]);
+      $('dv-yr-note').textContent = `${dvs.S} months observed = ${yv.Y - 1} full year${yv.Y === 2 ? '' : 's'} + ${yv.m} month${yv.m === 1 ? '' : 's'} of the current one. Current year against true: BF ${err(tot('bf'), tt)}, Benktander ${err(tot('gb'), tt)}, CL ${err(tot('cl'), tt)} (this draw only). ${u ? 'The unexpired part is an expectation at uniform writing, not a development.' : 'The current year is complete (twelve months earned).'}`;
     }
     let dvJob = 0, dvPending = null;
     function dvMany() {
@@ -217,7 +235,7 @@
     function dvSetSource(src) {
       dvr.on = src === 'cas' && !!dvr.ds;
       dvJob++; dvFsJob++; slJob++; clearTimeout(dvPending); clearTimeout(dvFsPending);
-      for (const id of ['dv-world-card', 'dv-fs-card', 'dv-sl-card', 'dv-gran-row', 'dv-btnrow']) $(id).hidden = dvr.on;
+      for (const id of ['dv-world-card', 'dv-fs-card', 'dv-sl-card', 'dv-yr-card', 'dv-gran-row', 'dv-btnrow']) $(id).hidden = dvr.on;
       $('dv-cas-co').hidden = $('dv-cas-me').hidden = $('dv-real-note').hidden = !dvr.on;
       $('dv-draw-sub').textContent = dvr.on ? 'public data set' : 'one draw';
       $('dv-many-h').textContent = dvr.on ? 'companies' : 'many draws';

@@ -451,5 +451,41 @@
       z: { direct: mean(flat.map((x) => x.zD)), freq: mean(flat.map((x) => x.zF)), sev: mean(flat.map((x) => x.zY)) } };
   }
 
-  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize };
+  // ------------------------------------------------------------------------------------------------ accident years and the current year
+  /**
+   * Accident-year view of the monthly estimates (PLAN-ultimates U2). Year y holds months 12y .. 12y+11; the last year holds only the
+   * m = S − 12(Y − 1) months earned so far. Each month's ultimate comes from `est` (estimate()'s rows; the oldest month, s = 0, has no row and
+   * counts as complete: its last value), so a year's ultimate by method M (cl, bf, gb) is the sum over its earned months.
+   * The current year, when it is not complete (m < 12), also has an unexpired part: (12 − m) months written at the average monthly volume of
+   * the last 12 months (UNIFORM WRITING, an assumption the page states) at the expected rate est.rho, the Cape Cod rate built from all the
+   * months' data (so the older years' ultimates feed it, as BF's a-priori does; U5 will have to account for that). It is an expectation, not
+   * a development: no data of those months exist. Truth (simulated world only): the expected ultimates of the months, including the future
+   * ones at the world's own volumes, so the uniform-writing error shows up in the comparison.
+   * Returns { Y, m, rows: [{ y, months, earned, cl, bf, gb, truth }], unexpired: null | { months, volume, rho, ult, truth }, current: {cl, bf, gb, truth} }.
+   */
+  function yearView(world, gran, k, tri, est, per) {
+    const P = per || 12, S = world.S, Y = Math.ceil(S / P), m = S - P * (Y - 1), ms = ['cl', 'bf', 'gb'];
+    const monthUlt = (s, M) => (s === 0 ? tri[0][S - 1] : est.rows[s - 1][M]);
+    const wFull = Array.from({ length: P * Y }, (_, s) => (s < S ? world.w[s] : makeWorld({ S: s + 1, volume: world.params.volume }).w[s]));
+    const wTruth = { w: wFull, S };
+    const rows = [];
+    for (let y = 0; y < Y; y++) {
+      const first = P * y, last = Math.min(P * y + P - 1, S - 1), r = { y, months: last - first + 1, earned: (last - first + 1) / P, truth: 0 };
+      for (const M of ms) { r[M] = 0; for (let s = first; s <= last; s++) r[M] += monthUlt(s, M); }
+      for (let s = first; s <= last; s++) r.truth += truth(wTruth, gran, k, s);
+      rows.push(r);
+    }
+    let unexpired = null;
+    if (m < P) {
+      const n = P - m, vol = world.w.slice(-Math.min(P, S)).reduce((a, b) => a + b, 0) / Math.min(P, S);
+      let t = 0; for (let s = S; s < P * Y; s++) t += truth(wTruth, gran, k, s);
+      unexpired = { months: n, volume: vol, rho: est.rho, ult: n * vol * est.rho, truth: t };
+    }
+    const cur = rows[Y - 1], u = unexpired;
+    const current = { truth: cur.truth + (u ? u.truth : 0) };
+    for (const M of ms) current[M] = cur[M] + (u ? u.ult : 0);
+    return { Y, m, rows, unexpired, current };
+  }
+
+  return { COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView };
 });

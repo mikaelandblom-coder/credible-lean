@@ -286,3 +286,25 @@ test('Frequency × severity panel in coupled mode: reproducible, finite, default
   close(a.ratio, a.all.product.rms / a.all.direct.rms, 1e-12, 'ratio');
   for (const m of ['bf', 'direct', 'product']) assert.ok(Number.isFinite(a.all[m].rms) && a.all[m].rms > 0, m);
 });
+
+test('yearView: years are sums of their months; the current year adds an unexpired part at the Cape Cod rate (PLAN-ultimates U2)', () => {
+  const world = D.makeWorld({ S: 18, volume: 100, levelSd: 0.15, noise: 0.3 }), data = D.draw(world, E.rng(3));
+  const sl = D.aggregate(data, 'total', false)[0], est = D.estimate(sl.tri, data.w, { fitZ: false });
+  const yv = D.yearView(world, 'total', 0, sl.tri, est);
+  assert.equal(yv.Y, 2); assert.equal(yv.m, 6); assert.equal(yv.rows.length, 2);
+  // year 0 = months 0..11: month 0 is its last value, months 1..11 are the estimate rows
+  const cl0 = sl.tri[0][17] + est.rows.slice(0, 11).reduce((a, r) => a + r.cl, 0);
+  assert.ok(Math.abs(yv.rows[0].cl - cl0) < 1e-9 * cl0);
+  assert.equal(yv.rows[1].months, 6);
+  // unexpired: 6 months at the mean volume of the last 12 months and the Cape Cod rate; the current year's ultimate = earned part + it
+  const vol = data.w.slice(-12).reduce((a, b) => a + b, 0) / 12;
+  assert.ok(Math.abs(yv.unexpired.ult - 6 * vol * est.rho) < 1e-9);
+  assert.ok(Math.abs(yv.current.bf - (yv.rows[1].bf + yv.unexpired.ult)) < 1e-9);
+  // the truth of the current year includes the six future months at the world's own volumes
+  const w2 = D.makeWorld({ S: 24, volume: 100 }).w, fut = [18, 19, 20, 21, 22, 23].reduce((a, s) => a + D.truth({ w: w2, S: 18 }, 'total', 0, s), 0);
+  assert.ok(Math.abs(yv.unexpired.truth - fut) < 1e-9);
+  // a complete year (S = 24) has no unexpired part
+  const w24 = D.makeWorld({ S: 24, volume: 100 }), d24 = D.draw(w24, E.rng(3)), s24 = D.aggregate(d24, 'total', false)[0];
+  const y24 = D.yearView(w24, 'total', 0, s24.tri, D.estimate(s24.tri, d24.w, { fitZ: false }));
+  assert.equal(y24.unexpired, null); assert.equal(y24.m, 12); assert.equal(y24.Y, 2);
+});
