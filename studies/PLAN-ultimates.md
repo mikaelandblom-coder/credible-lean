@@ -20,7 +20,7 @@ the credibility core (U4) is the main prize.
 - Development tab (`app/development.js`, `app/slices.js`): simulated triangle by cover ×
   layer; CL / BF / Benktander (`Z = p̂`) per accident **month**; optional pooled-MINQUE
   `Ẑ`; accuracy against the true ultimate; slice-fitting panel (Findings 83–87).
-- Missing for the job above: real-data input; accident **years** with a partial current
+- Missing for the job above: public real data (no upload: the app illustrates the framework, it is not a tool); accident **years** with a partial current
   year; a spread on each ultimate; ultimates fed into the pricing worlds; `Ẑ` is told
   φ = 0.5 (breaks `PLAN.md` §1, principle 5); the pooled model cannot see this world's
   pattern-proportional level shock.
@@ -32,7 +32,7 @@ the credibility core (U4) is the main prize.
 
 ## Order and why
 `R1` first (so features land in a small file, not the 238 KB one), then `U1 → U2` (the app
-can hold your data and years), `U3` (remove the hand-set φ), `U4 → U5` (error, then the
+can show public data and accident years), `U3` (remove the hand-set φ), `U4 → U5` (error, then the
 bridge to pricing), `U6–U7` as exploration. Refactors `R2–R5` can run any time, one file
 per chat, never in the same chat as a feature.
 
@@ -57,16 +57,39 @@ per chat, never in the same chat as a feature.
 ## Track U: features (the order matters)
 Each step answers: who uses it · how common · does it generalize · model.
 
-- [ ] **U1 Your own triangle** (Sonnet). A "Your data" mode in the Development tab: paste
-  or upload a CSV (accident period × development period, cumulative or incremental, paid
-  or incurred, optional exposure per period; `toCSV` already exports the simulated one),
-  validate it, run the existing `estimate` on it, show ultimates for CL / BF /
-  Benktander. No truth to compare with, so the Accuracy panel is hidden and the page
-  says so; the fit never sees anything but the pasted data (principle 1).
-  *Who:* anyone with a triangle. *Common:* always. *Generalizes:* n/a (tooling).
-  Done when: a pasted triangle gives the same numbers as the simulated one with the same
-  cells (a test), bad input gives a readable message.
-- [ ] **U2 Accident years and the current year** (Sonnet). Aggregate months into accident
+- [ ] **U1 Public data sets in the app** (Sonnet; owner, 2026-12-07: the app illustrates the
+  framework, it is not a reserving or pricing tool, so **no upload**; the user picks one of
+  the public data sets the repo already uses). Each world gets a "Data: simulated | public
+  data set" choice; the fit sees only the data, as with a simulated draw (principle 1).
+  The repo's sets (`studies/data/`, `studies/runs/*-data.py`) and where they fit:
+  - **Development**: CAS Schedule P workers' compensation, all lags 1–10
+    (`cas-wkcomp-lags.csv`: 132 companies × accident years 1988–97, premium, incurred, paid).
+    Cut at the latest diagonal to get a real triangle; the lag-10 value stands in for the
+    ultimate, so the **Accuracy panel works on real data** (label: "10-year value, not
+    final"). Pick one company or the sum of all. Annual, so it brings U2's year view.
+  - **Regions / Table**: `workerscomp.csv` (121 classes × 7 years, payroll, loss) and the lag-10
+    Schedule P loss ratios (`cas-wkcomp`, `cas-comauto`, `cas-othliab`: companies × years,
+    premium as volume).
+  - **Trend lines**: Hachemeister (1975) bodily injury, 5 states × 12 quarters; the numbers
+    sit inline in `studies/runs/hachemeister.js`, move them to a data file.
+  - **Layers / frequency × severity**: `eumtpl-cells.csv` and `pg15-cells.csv` (cohort-year
+    cells with N, L, claim-free count Z).
+  - Not offered: LGPIF (no CSV in the repo; its builder script downloads it).
+  Real data have no truth to compare with, so the **Decide** panel (rolling origin on held-out
+  years, `holdout.js`) is the scoring there, and the page says the data were not generated
+  by the fitted model. Mechanics: one loader `app/data-sets.js` (parse, validate, one adapter
+  per world), files copied to `app/data/` and loaded on demand (the lags file is 327 KB,
+  eumtpl 480 KB; add them to `sw.js` only if offline use matters), and a source line per
+  set (CAS public; actuar, insuranceData and CASdatasets are GPL: **owner to confirm** that
+  hosting the cell files on the page is fine, else the page links to the source and the
+  builder script). Split into chats: **U1a** loader + Development with CAS wkcomp (do this
+  first, it serves the ultimates thread); **U1b–U1e** one world each.
+  *Who:* a reader of the paper or handbook who asks "does this hold on real data?".
+  *Common:* these are the data the repo's studies already used. *Generalizes:* no, it
+  is an illustration; the general statements stay in Lean and `FINDINGS.md`.
+  Done when: the same adapter code path serves simulated and public data (a test feeds
+  the CAS file and checks a known cell and a known triangle sum), and bad files fail loudly.
+- [ ] **U2 Accident years and the current year** (Sonnet; the CAS data of U1 are annual, so the year view is native there; the part-earned current year is shown on the simulated monthly world). Aggregate months into accident
   **years** (or quarters); the current year enters with its **earned exposure to date**
   (months earned, or an earned-premium column), and the page shows its ultimate as
   *earned part so far + unexpired part at the expected rate*, labelled as an expectation
