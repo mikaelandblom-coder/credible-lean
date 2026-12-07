@@ -39,10 +39,12 @@ MINQUE thread), `U6–U7` as exploration. Refactors `R2–R5` are not a batch: e
 the chat just before the `U1b–U1e` step for the same world, so a world is refactored when
 a feature is about to land in it; never in the same chat as a feature.
 
-**Owner decisions to settle early** (one line each, so they do not stall a chat later):
-- Licensing for U1b–U1e: may the GPL cell files (actuar, insuranceData, CASdatasets) be
-  hosted on the page, or does the page link to the source and the builder script? (U1a
-  uses CAS Schedule P, which is public, and is not blocked.)
+**Owner decisions** (settled 2026-12-07): the app hosts only data that are public by
+origin (CAS Schedule P). Sets that come from GPL packages (actuar, insuranceData,
+CASdatasets) are **not hosted**: the page links to the source and the repo's builder
+script. Consequence for U1b–U1e: Regions and Table use the CAS Schedule P loss ratios;
+Layers (`eumtpl`, `pg15`) and Trend lines (Hachemeister) stay simulated-only in the app
+until a non-GPL source is found; the studies keep using them offline.
 
 **Budget note:** U4 (Opus derivation) and U5 (Opus) are about four chats of Opus work, so
 the three-chat depth check will fire mid-thread, during U5. That is expected; the check
@@ -99,9 +101,8 @@ Each step answers: who uses it · how common · does it generalize · model.
   by the fitted model. Mechanics: one loader `app/data-sets.js` (parse, validate, one adapter
   per world), files copied to `app/data/` and loaded on demand (the lags file is 327 KB,
   eumtpl 480 KB; add them to `sw.js` only if offline use matters), and a source line per
-  set (CAS public; actuar, insuranceData and CASdatasets are GPL: **owner to confirm** that
-  hosting the cell files on the page is fine, else the page links to the source and the
-  builder script). Split into chats: **U1a** loader + Development with CAS wkcomp (do this
+  set (CAS public, hosted; GPL sets are link-only, see "Owner decisions"). Split into
+  chats: **U1a** loader + Development with CAS wkcomp (do this
   first, it serves the ultimates thread); **U1b–U1e** one world each.
   *Who:* a reader of the paper or handbook who asks "does this hold on real data?".
   *Common:* these are the data the repo's studies already used. *Generalizes:* no, it
