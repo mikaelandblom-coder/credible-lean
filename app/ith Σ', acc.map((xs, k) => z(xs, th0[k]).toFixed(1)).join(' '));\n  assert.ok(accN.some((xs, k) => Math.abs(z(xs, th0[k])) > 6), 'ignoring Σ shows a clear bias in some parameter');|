@@ -1,0 +1,1 @@
+  console.log('naive z', accN.map((xs, k) => z(xs, th0[k]).toFixed(1)).join(' '), '

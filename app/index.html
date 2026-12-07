@@ -415,6 +415,20 @@ tr.hl td { background: var(--grid); }
     <div class="tablewrap" id="m-prem-many"></div>
   </section>
 
+  <section class="card" aria-labelledby="h-mu">
+    <h2 id="h-mu">Estimated ultimates <span class="sub">when the latest months are not fully developed</span></h2>
+    <label class="check"><input type="checkbox" id="mu-on"> Cohorts’ ultimates are estimated <span class="sub">(each cohort gets a development triangle by accident month; the young months’ loss ratios are chain-ladder ultimates)</span></label>
+    <div id="mu-body" hidden>
+      <label class="seed" for="mu-theta">Pattern <select id="mu-theta"><option value="3">fast (θ = 3 months)</option><option value="6" selected>medium (θ = 6 months)</option><option value="12">slow (θ = 12 months)</option></select></label>
+      <p class="sub" id="mu-lede" style="margin:8px 0 0"></p>
+      <div class="tablewrap" id="mu-table"></div>
+      <details class="more"><summary>What the two fits do</summary>
+        <p class="sub" style="margin:8px 0 0"><b>As exact</b> feeds the chain-ladder ratios to the fit and the BLUP with each month’s own volume w, as if they were true loss ratios. <b>Estimated</b> gives a young month the volume w·p̂ (p̂ its fitted maturity: the noise of the ratio is s²/(w p̂)) and tells MINQUE and the BLUP the covariance between the months of one cohort that the shared pattern error creates (the Development tab’s delta method against the level, notes/ultimates-pricing.md §5). MINQUE then subtracts what that covariance adds to every cross-product, θ̂ = H⁻¹(q − h): <span class="badge open">not proved yet</span> (the Lean MINQUE has no offset). <b>Ideal</b> is the same random numbers with every month fully developed. The pattern, φ and all tables are fitted from the data (the triangles are 24 months for two years of data); the world’s numbers are used only to draw.</p>
+        <p class="sub" style="margin:8px 0 0">The score is the squared error of each cohort’s predicted next-12-month mean against the realised one, so it includes the target months’ own noise, the same for every fit: only differences count. The floor is the expected error of the BLUP with the true tables on exact data; the other rows are averages over a few draws, so the ideal fit can land below it by chance. Cohorts fit their own patterns (pattern errors independent), the error is first order, and the market factor of Finding 90 is not in this card. One world and three pattern speeds, a few draws: a ranking in the worlds it visits, not a statement for every world.</p>
+      </details>
+    </div>
+  </section>
+
   <section class="card" aria-labelledby="h-roll">
     <h2 id="h-roll">Decide <span class="sub">compare two fits on data (rolling origin)</span></h2>
     <p class="sub" style="margin:0 0 6px">How you would choose between two fits on real data, checked here where the truth is known: refit at every month before a forecast origin, score each fit on the next 12 months, and test the difference of the losses (Diebold–Mariano).</p>
@@ -697,6 +711,7 @@ tr.hl td { background: var(--grid); }
 <script src="lines.js"></script>
 <script src="development.js"></script>
 <script src="ultimates.js"></script>
+<script src="monthly-ultimates.js"></script>
 <script src="slices.js"></script>
 <script src="data-sets.js"></script>
 <script src="ui-development.js"></script>
@@ -1800,7 +1815,36 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     rReset();
     mRenderDraw();
     clearTimeout(mPending); mPending = setTimeout(mRenderMany, 150);
+    clearTimeout(mupending); mupending = setTimeout(mRenderUlt, 600);
   }
+
+  // ---------- Estimated ultimates in the Monthly tab (PLAN-ultimates U5; app/monthly-ultimates.js): chain-ladder ultimates as pricing data
+  let mupending = null, mujob = 0;
+  function mRenderUlt() {
+    const on = $('mu-on').checked; $('mu-body').hidden = !on;
+    if (!on || !mWorld) return;
+    const my = ++mujob, world = mWorld;
+    if (world.Y < 2) { $('mu-lede').textContent = 'Needs at least two years of monthly data.'; $('mu-table').innerHTML = ''; return; }
+    const theta = +$('mu-theta').value, N = 30, CH = 5, parts = [], base = ms.seed * 1009;
+    let done = 0;
+    $('mu-table').style.opacity = 0.5;
+    const step = () => {
+      if (my !== mujob) return;
+      parts.push(window.MonthlyUltimates.collect(world, { n: CH, seed: base + done + 1, theta }));
+      done += CH;
+      if (done < N) { $('mu-lede').textContent = `Computing… ${done} of ${N} draws`; setTimeout(step, 0); return; }
+      const c = window.MonthlyUltimates.summarize(world, window.MonthlyUltimates.merge(parts)), fb = c.fallback;
+      const row = (name, v, k) => `<tr><td>${name}</td><td class="num">${pct(Math.sqrt(v.mse), 1)}</td><td class="num">${k ? '+' + pct(v.excess, 0) : '–'}</td></tr>`;
+      const nfb = fb.ideal + fb.asExact + fb.estimated;
+      $('mu-lede').innerHTML = `${pct(c.young, 0)} of the volume is in months less than 95% developed; the latest 12 months are on average ${pct(c.maturityLast12, 0)} developed. Typical error of each cohort’s next-12-month mean, ${c.n} draws.${nfb ? ` (${nfb} fits fell back to the last-12-month mean.)` : ''}`;
+      $('mu-table').innerHTML = '<table><thead><tr><th>Treatment</th><th class="num">Typical error</th><th class="num">Squared error above ideal</th></tr></thead><tbody>' +
+        `<tr><td>Floor: true tables, exact data</td><td class="num">${pct(Math.sqrt(c.floor), 1)}</td><td class="num">–</td></tr>` +
+        row('Ideal: all months developed', c.ideal, false) + row('As exact', c.asExact, true) + row('Estimated: volume w·p̂ + pattern covariance', c.estimated, true) + '</tbody></table>';
+      $('mu-table').style.opacity = 1;
+    };
+    setTimeout(step, 0);
+  }
+  $('mu-on').addEventListener('change', mRenderUlt); $('mu-theta').addEventListener('change', mRenderUlt);
 
   // ---------- crossed levels (app/crossed.js: world, then the fit from the data alone)
   const CR = window.Crossed;

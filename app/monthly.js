@@ -228,19 +228,20 @@
     f[0] = g * r.skewed(k);
     for (let t = 1; t < n; t++) f[t] = phi * f[t - 1] + g * Math.sqrt(1 - phi * phi) * r.skewed(k);
     const level = truth.season.map(() => Math.sqrt(truth.tau2) * r.skewed(k));
-    const X = Array.from({ length: J }, () => new Array(T + h));
+    const X = Array.from({ length: J }, () => new Array(T + h)), proc = Array.from({ length: J }, () => new Array(T + h));
     for (let t = 0; t < T + h; t++) {
       const e = LC.map(() => r.skewed(k));
       for (let i = 0; i < J; i++) {
         let shock = 0;
         for (let m = 0; m <= i; m++) shock += LC[i][m] * e[m];
-        X[i][t] = truth.season[i][t % 12] + truth.load[i] * f[pre + t] + shock
-          + Math.sqrt(truth.s2[i] / w[i][t]) * r.skewed(k) + level[i];
+        const pn = Math.sqrt(truth.s2[i] / w[i][t]) * r.skewed(k); // the cell's process noise s²/w part (same stream as before)
+        proc[i][t] = pn;
+        X[i][t] = truth.season[i][t % 12] + truth.load[i] * f[pre + t] + shock + pn + level[i];
       }
     }
     const data = { J, Y, w: world.w.map((row) => row.slice()), X: X.map((row) => row.slice(0, T)) };
     if (index) data.index = f.slice(0, pre + T).map((x, t) => index.season[t % 12] + x + Math.sqrt(index.noise) * r.skewed(k));
-    return { data, future: X.map((row) => row.slice(T)) };
+    return { data, future: X.map((row) => row.slice(T)), proc };
   }
 
 
@@ -271,7 +272,7 @@
    * R = I_J ⊗ P, so H_kl = tr(E_ab E_cd)·tr(PMPN) and q_k = r_aᵀ M r_b (twice off the diagonal).
    * Same numbers as `minqueDense`, at T × T cost; `prepare` caches the φ-free part for the profile.
    */
-  function prepare(data) {
+  function prepare(data, extra) {
     // T need not be a multiple of 12 (a rolling origin cuts the data at any month): each calendar
     // month m is centred on its own count of months.
     const { J, Y, w, X } = data, T = X[0].length, cnt = new Array(12).fill(0);
@@ -293,11 +294,28 @@
       for (let t = 0; t < T; t++) s[t % 12] += v[t];
       return v.map((x, t) => x - s[t % 12] / cnt[t % 12]);
     };
-    return { J, Y, T, w, P, r, diag, trDD, qd, centre };
+    const pr = { J, Y, T, w, P, r, diag, trDD, qd, centre, extra: extra || null, hC: null, hS: null, rSr: 0, sNorm: 0 };
+    if (extra) {
+      // Known extra covariance Σ (block diagonal, one T × T block per cohort): E q = Hθ + h, h_k = tr(R V_k R Σ).
+      // φ-free parts here: with S_j = PΣ_jP, h(C_jj) = tr S_j, h(s²_j) = tr(D_j S_j); also r'Σr and ‖RΣR‖² for the profile.
+      if (extra.length !== J || extra.some((B) => B.length !== T || B.some((row) => row.length !== T))) throw new Error('extra must be J blocks of T × T');
+      const sw = (B) => { const cols = B.map(centre); return B.map((_, t) => centre(cols.map((c) => c[t]))); };
+      pr.hC = []; pr.hS = [];
+      extra.forEach((B, j) => {
+        const S = sw(B);
+        let tr = 0, trD = 0, fro = 0, rb = 0;
+        for (let t = 0; t < T; t++) {
+          tr += S[t][t]; trD += S[t][t] / w[j][t];
+          for (let u = 0; u < T; u++) { fro += S[t][u] * S[t][u]; rb += r[j][t] * B[t][u] * r[j][u]; }
+        }
+        pr.hC.push(tr); pr.hS.push(trD); pr.sNorm += fro; pr.rSr += rb;
+      });
+    }
+    return pr;
   }
 
-  function minque(data, phi, prep) {
-    const pr = prep || prepare(data), { J, Y, T, w, r, diag, trDD, qd } = pr, { list } = basis(J, Y, w, phi);
+  function minque(data, phi, prep, extra) {
+    const pr = prep || prepare(data, extra), { J, Y, T, w, r, diag, trDD, qd } = pr, { list } = basis(J, Y, w, phi);
     const pw = new Array(T);
     pw[0] = 1;
     for (let k = 1; k < T; k++) pw[k] = pw[k - 1] * phi;
@@ -320,10 +338,19 @@
       else s = qd(diag[fac(b)], b.i, b.j);
       return b.i === b.j ? s : 2 * s;
     });
-    return finish(list, H, qv);
+    // Known extra covariance: h_k = tr(R V_k R Σ), nonzero only on the diagonal tables (A_jj, C_jj, s²_j); θ̂ = H⁻¹(q − h).
+    const h = list.map((b) => {
+      if (!pr.extra || b.i !== b.j) return 0;
+      if (b.kind === 'C') return pr.hC[b.i];
+      if (b.kind === 's') return pr.hS[b.i];
+      let s = 0;
+      for (let t = 0; t < T; t++) for (let u = 0; u < T; u++) s += PFP[t][u] * pr.extra[b.i][u][t];
+      return s;
+    });
+    return Object.assign(finish(list, H, qv.map((x, k) => x - h[k])), { h });
   }
 
-  /** Rank check and solve, shared by both MINQUE versions. */
+  /** Rank check and solve, shared by both MINQUE versions. `qv` is q − h (h = 0 without a known extra covariance). */
   function finish(list, H, qv) {
     // Rank check on the scaled system H_kl / √(H_kk H_ll): the tables differ in scale (1/w ≪ 1).
     const d = H.map((row, k) => Math.sqrt(Math.max(row[k], 0)));
@@ -341,7 +368,7 @@
    * H_kl = tr(R V_k R V_l), q_k = (RX)ᵀ V_k (RX); θ̂ = H⁻¹q. Unbiased for A = γλλᵀ, C, s² whatever
    * τ² and the season, when H is nonsingular (`Factor.minque_ar1_two_years_unbiased`).
    */
-  function minqueDense(data, phi) {
+  function minqueDense(data, phi, extra) {
     const { J, Y, w, X } = data, { list, entry, T } = basis(J, Y, w, phi), n = J * T, K = list.length;
     // Classes (j, m): the months of cohort j with calendar month m.
     const cls = (p) => Math.floor(p / T) * 12 + ((p % T) % 12);
@@ -380,7 +407,15 @@
       for (let p = 0; p < n; p++) for (let q = 0; q < n; q++) s += r[p] * tables[k][p][q] * r[q];
       qv[k] = s;
     }
-    return finish(list, H, qv);
+    const h = new Array(K).fill(0);
+    if (extra) { // h_k = tr(R V_k R Σ) with Σ block diagonal
+      for (let k = 0; k < K; k++) {
+        let s = 0;
+        for (let j = 0; j < J; j++) for (let t = 0; t < T; t++) for (let u = 0; u < T; u++) s += proj[k][j * T + t][j * T + u] * extra[j][u][t];
+        h[k] = s;
+      }
+    }
+    return Object.assign(finish(list, H, qv.map((x, k) => x - h[k])), { h });
   }
 
   /**
@@ -458,13 +493,15 @@
    * distribution-free (no likelihood). A plug-in REML profile was tried and fails: θ̂(φ) is
    * unbiased, so the fitted table is often not positive definite.
    */
-  function phiProfile(data) {
-    const pr = prepare(data);
+  function phiProfile(data, extra) {
+    const pr = prepare(data, extra);
     let rr = 0;
     pr.r.forEach((row) => row.forEach((x) => { rr += x * x; }));
+    // With a known extra covariance Σ the fit is to rrᵀ − RΣR: ‖·‖² = (rᵀr)² − 2rᵀΣr + ‖RΣR‖² (= (rᵀr)² without Σ), and q is q − h.
+    const den = rr * rr - 2 * pr.rSr + pr.sNorm;
     const share = (phi) => {
       const mq = minque(data, phi, pr);
-      return mq.singular ? NaN : mq.q.reduce((a, x, k) => a + x * mq.theta[k], 0) / (rr * rr);
+      return mq.singular ? NaN : mq.q.reduce((a, x, k) => a + x * mq.theta[k], 0) / den;
     };
     const curve = [];
     for (let k = 1; k < 50; k++) curve.push({ phi: k / 50, share: share(k / 50) });
@@ -569,12 +606,13 @@
    * predictors (`ewmaYears`, `ownYearsBest`).
    */
   function targetMoments(J, w, tab, wFuture) {
-    const T = w[0].length, n = J * T, { phi, A, C, s2 } = tab;
+    const T = w[0].length, n = J * T, { phi, A, C, s2 } = tab, ex = tab.extra;
     const pw = Array.from({ length: T + 12 }, (_, k) => Math.pow(phi, k));
     const K = Array.from({ length: n }, () => new Array(n).fill(0));
     for (let i = 0; i < J; i++) for (let t = 0; t < T; t++) for (let j = 0; j < J; j++) for (let s = 0; s < T; s++) {
       let v = A[i][j] * pw[Math.abs(t - s)];
       if (t === s) v += C[i][j] + (i === j ? s2[i] / w[i][t] : 0);
+      if (ex && i === j) v += ex[i][t][s];
       K[i * T + t][j * T + s] = v;
     }
     const futB = Array.from({ length: T }, (_, t) => { let s = 0; for (let u = T; u < T + 12; u++) s += pw[u - t] / 12; return s; });
@@ -746,6 +784,8 @@
    * opts.phiMethod: 'profile' (default), 'moment' (year-on-year cross-products) or 'index' (the
    * external index, when the data carry one); opts.phi fixes φ (the oracle, for comparison only).
    * opts.psd: constrain the tables to be valid covariances (`constrainPSD`); default unbiased.
+   * opts.extra: a known extra covariance of the observations, J blocks of T × T (one per cohort, block diagonal): E q = Hθ + h, so
+   * MINQUE takes θ̂ = H⁻¹(q − h) (PLAN-ultimates U5, Monthly: the estimation error of chain-ladder ratios). Not in the Lean MINQUE: not proved yet.
    */
   function fit(data, opts) {
     const o = opts || {};
@@ -753,10 +793,10 @@
     const noIndex = method === 'index' && !data.index;
     if (noIndex) method = 'profile';
     const ph = method === 'given' ? { phi: o.phi } : method === 'moment' ? phiHat(data)
-      : method === 'index' ? phiIndex(data) : phiProfile(data);
+      : method === 'index' ? phiIndex(data) : phiProfile(data, o.extra);
     const warnings = diagnose(data, ph.phi);
     if (noIndex) warnings.unshift({ code: 'noIndex', text: 'No index in the data: φ̂ by profiling instead.' });
-    const mq = Number.isFinite(ph.phi) ? minque(data, ph.phi) : { singular: true, cond: NaN };
+    const mq = Number.isFinite(ph.phi) ? minque(data, ph.phi, undefined, o.extra) : { singular: true, cond: NaN };
     const J = data.J, A = J ? Array.from({ length: J }, () => new Array(J).fill(NaN)) : [];
     const C = A.map((row) => row.slice()), s2 = new Array(J).fill(NaN);
     if (mq.singular) warnings.push({ code: 'singular', text: 'The MINQUE system is singular: the parameters are not all estimable from these data.', lean: 'Model.minque_det_ne_zero_iff' });
@@ -779,7 +819,9 @@
         : { name: 'φ̂ by profiling the MINQUE fit (least squares over φ)', value: ph.phi, badge: 'not proved yet' };
     const steps = [
       phiStep,
-      { name: 'MINQUE for (γλλᵀ, C, s²) given φ̂, τ² dropped', badge: 'proved', lean: 'Factor.minque_ar1_two_years_unbiased' },
+      o.extra
+        ? { name: 'MINQUE for (γλλᵀ, C, s²) given φ̂, τ² dropped, the known extra covariance Σ subtracted: θ̂ = H⁻¹(q − h), h = tr(RVₖRΣ)', badge: 'not proved yet' }
+        : { name: 'MINQUE for (γλλᵀ, C, s²) given φ̂, τ² dropped', badge: 'proved', lean: 'Factor.minque_ar1_two_years_unbiased' },
     ];
     if (o.psd) steps.push({ name: 'Constrained to valid tables (γλλᵀ ⪰ 0, C ⪰ 0, s² ≥ 0): projection in the MINQUE metric', badge: 'proved', lean: 'ConeProjection.integral_hsq_proj_le' });
     // The MINQUE system and both parameter vectors, for the H-norm check (`hNormCheck`).
@@ -1003,5 +1045,5 @@
     return { d, dm, wpe, verdict, verdictWpe, meanA, meanB };
   }
 
-  return { DEFAULTS, rng, solve, cholesky, eigSym, makeWorld, covTable, draw, basis, prepare, minque, minqueDense, yoyPooled, yoyShape, phiHat, phiProfile, phiIndex, toCSV, diagnose, fit, eigSymVec, clipPSD, constrainPSD, drawFuture, predictor, targetMoments, predMse, yearMoments, yearCells, ewmaWeights, ewmaYears, ownYearsBest, annualMeans, lastYear, truthTheta, hNormCheck, sZeroCohorts, zeroVarianceCohorts, truncate, ROLL_FITS, degenerateTable, rollPredict, rollingOrigin, betaInc, tCdf, dmTest, wpeTest, dmSize, compareFits };
+  return { DEFAULTS, rng, solve, cholesky, eigSym, makeWorld, covTable, draw, basis, prepare, minque, minqueDense, yoyPooled, yoyShape, phiHat, phiProfile, phiIndex, toCSV, diagnose, fit, eigSymVec, clipPSD, constrainPSD, drawFuture, drawCells, predictor, targetMoments, predMse, yearMoments, yearCells, ewmaWeights, ewmaYears, ownYearsBest, annualMeans, lastYear, truthTheta, hNormCheck, sZeroCohorts, zeroVarianceCohorts, truncate, ROLL_FITS, degenerateTable, rollPredict, rollingOrigin, betaInc, tCdf, dmTest, wpeTest, dmSize, compareFits };
 });

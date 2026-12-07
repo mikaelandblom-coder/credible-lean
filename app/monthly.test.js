@@ -430,3 +430,83 @@ test('own years counted back from the last month: exact identity when T is not w
     close(pred, d.reduce((a, x, p) => a + x * sub.X[Math.floor(p / 42)][p % 42], 0), 1e-12, 'prediction = dᵀx');
   }
 });
+
+// ---------------------------------------------------------------- known extra covariance Σ (PLAN-ultimates U5, Monthly)
+
+/** A random PSD block per cohort (T × T): scale · B Bᵀ with B of 3 columns. */
+const randomSigma = (J, T, r, scale) => Array.from({ length: J }, () => {
+  const B = Array.from({ length: T }, () => [r.normal(), r.normal(), r.normal()]);
+  return B.map((a) => B.map((b) => scale * (a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+});
+const zeroSigma = (J, T) => Array.from({ length: J }, () => Array.from({ length: T }, () => new Array(T).fill(0)));
+
+test('extra covariance: the Kronecker MINQUE equals the dense one with a known Σ, and Σ = 0 changes nothing', () => {
+  const r = M.rng(11);
+  for (const par of [{ J: 2 }, { J: 3, phi: 0.4 }]) {
+    const w = M.makeWorld(par), d = M.draw(w, r), T = 12 * w.Y, S = randomSigma(w.J, T, r, 0.003);
+    const a = M.minqueDense(d, 0.55, S), b = M.minque(d, 0.55, undefined, S);
+    a.theta.forEach((x, k) => { close(x, b.theta[k], 1e-8, `theta ${k}`); close(a.h[k], b.h[k], 1e-9, `h ${k}`); close(a.q[k], b.q[k], 1e-8, `q ${k}`); });
+    assert.ok(b.h.some((x) => x !== 0), 'Σ moves h');
+    const z = zeroSigma(w.J, T), plain = M.minque(d, 0.55), withZero = M.minque(d, 0.55, undefined, z);
+    assert.deepEqual(withZero.theta, plain.theta); assert.deepEqual(withZero.q, plain.q); assert.deepEqual(withZero.H, plain.H);
+    assert.deepEqual(M.minqueDense(d, 0.55, z).theta, M.minqueDense(d, 0.55).theta);
+    const f0 = M.fit(d, { phi: 0.55 }), f1 = M.fit(d, { phi: 0.55, extra: z });
+    assert.deepEqual(f1.A, f0.A); assert.deepEqual(f1.C, f0.C); assert.deepEqual(f1.s2, f0.s2);
+    assert.deepEqual(M.phiProfile(d, z).curve, M.phiProfile(d).curve, 'profile curve unchanged by Σ = 0');
+  }
+});
+
+test('extra covariance: E q = Hθ + h exactly (unbiased for A, C, s² when the cells carry the known Σ)', () => {
+  const r = M.rng(12), w = M.makeWorld({ J: 2, tau2: 0.05 }), T = 12 * w.Y, n = w.J * T, phi = w.truth.phi, d = M.draw(w, r);
+  const S = randomSigma(w.J, T, r, 0.004), { list, entry } = M.basis(w.J, w.Y, w.w, phi), V = M.covTable(w);
+  for (let j = 0; j < w.J; j++) for (let t = 0; t < T; t++) for (let u = 0; u < T; u++) V[j * T + t][j * T + u] += S[j][t][u];
+  // R V R for Cov = covTable + Σ (R centres each cohort × calendar month class), then E q_k = Σ_pq V_k[p][q] (R Cov R)[p][q].
+  const cls = (p) => Math.floor(p / T) * 12 + ((p % T) % 12), size = new Array(w.J * 12).fill(0);
+  for (let p = 0; p < n; p++) size[cls(p)]++;
+  const centre = (v) => { const s = new Array(w.J * 12).fill(0); v.forEach((x, p) => { s[cls(p)] += x; }); return v.map((x, p) => x - s[cls(p)] / size[cls(p)]); };
+  const rows = V.map(centre), RVR = Array.from({ length: n }, () => new Array(n));
+  for (let q = 0; q < n; q++) { const col = centre(rows.map((row) => row[q])); for (let p = 0; p < n; p++) RVR[p][q] = col[p]; }
+  const Eq = list.map((b) => { let s = 0; for (let p = 0; p < n; p++) for (let q = 0; q < n; q++) s += entry(b, Math.floor(p / T), p % T, Math.floor(q / T), q % T) * RVR[p][q]; return s; });
+  for (const mq of [M.minque(d, phi, undefined, S), M.minqueDense(d, phi, S)]) {
+    const th = M.solve(mq.H, Eq.map((x, k) => x - mq.h[k])), truth = M.truthTheta(w, list);
+    th.forEach((x, k) => close(x, truth[k], 1e-8, `theta ${list[k].kind}${list[k].i}${list[k].j}`));
+  }
+  // without subtracting h the expectation is off
+  const mq = M.minque(d, phi, undefined, S), naive = M.solve(mq.H, Eq), truth = M.truthTheta(w, list);
+  assert.ok(naive.some((x, k) => Math.abs(x - truth[k]) > 1e-4), 'ignoring Σ is biased');
+});
+
+test('extra covariance: on simulated data with a given Σ the estimates are unbiased for A, C and s² (4 SE, fixed seed; the exact identity above shows ignoring Σ is not)', () => {
+  const r = M.rng(13), w = M.makeWorld({ J: 2 }), T = 12 * w.Y, phi = w.truth.phi, N = 300;
+  // Σ_j: a shared shape times a level, like a development-error covariance (full rank is not needed)
+  const S = Array.from({ length: w.J }, (_, j) => Array.from({ length: T }, (_, t) => Array.from({ length: T }, (_, u) => 0.01 * (j + 1) * (t === u ? 1 : 0.5) * (1 + (t > 12 ? 1 : 0)) * (1 + (u > 12 ? 1 : 0)))));
+  const L = S.map((B) => M.cholesky(B)), th0 = M.truthTheta(w, M.basis(w.J, w.Y, w.w, phi).list);
+  const acc = th0.map(() => []);
+  for (let i = 0; i < N; i++) {
+    const d = M.draw(w, r);
+    d.X = d.X.map((row, j) => { const z = row.map(() => r.normal()); return row.map((x, t) => { let e = 0; for (let u = 0; u <= t; u++) e += L[j][t][u] * z[u]; return x + e; }); });
+    M.minque(d, phi, undefined, S).theta.forEach((x, k) => acc[k].push(x));
+  }
+  const z = (xs, t0) => { const m = xs.reduce((a, x) => a + x, 0) / xs.length, sd = Math.sqrt(xs.reduce((a, x) => a + (x - m) ** 2, 0) / (xs.length - 1)); return (m - t0) / (sd / Math.sqrt(xs.length)); };
+  acc.forEach((xs, k) => assert.ok(Math.abs(z(xs, th0[k])) < 4, `parameter ${k}: z = ${z(xs, th0[k])}`));
+});
+
+test('extra covariance: targetMoments adds Σ to the cohort blocks of K and nothing else; predictor accepts it', () => {
+  const r = M.rng(14), w = M.makeWorld({ J: 2 }), T = 12 * w.Y, S = randomSigma(w.J, T, r, 0.002), tab = { phi: w.truth.phi, A: w.truth.A, C: w.truth.C, s2: w.truth.s2 };
+  const a = M.targetMoments(w.J, w.w, tab, w.wFuture), b = M.targetMoments(w.J, w.w, Object.assign({ extra: S }, tab), w.wFuture);
+  for (let p = 0; p < a.n; p++) for (let q = 0; q < a.n; q++) {
+    const same = Math.floor(p / T) === Math.floor(q / T);
+    close(b.K[p][q] - a.K[p][q], same ? S[Math.floor(p / T)][p % T][q % T] : 0, 1e-12, `K ${p},${q}`);
+  }
+  assert.deepEqual(a.ell(0), b.ell(0)); close(a.v(1), b.v(1), 1e-15, 'v');
+  const P0 = M.predictor(w.J, w.Y, w.w, tab, w.wFuture), P1 = M.predictor(w.J, w.Y, w.w, Object.assign({ extra: S }, tab), w.wFuture);
+  assert.ok(P1.mse.every((x, j) => x > P0.mse[j]), 'noisier cells: the exact MSE of the BLUP rises');
+});
+
+test('drawCells exposes the process-noise part: X minus it is the cell level, and the old stream is untouched', () => {
+  const w = M.makeWorld({ J: 2 }), a = M.drawCells(w, M.rng(3), 12), b = M.drawFuture(w, M.rng(3));
+  assert.deepEqual(a.data.X, b.data.X); assert.deepEqual(a.future, b.future);
+  assert.equal(a.proc.length, 2); assert.equal(a.proc[0].length, 12 * w.Y + 12);
+  const v = a.proc[0].slice(0, 24).reduce((s, x, t) => s + x * x * w.w[0][t] / w.truth.s2[0], 0) / 24;
+  assert.ok(v > 0.5 && v < 2, `E[proc² w/s²] ≈ 1, got ${v}`);
+});
