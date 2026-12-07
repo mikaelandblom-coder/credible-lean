@@ -80,8 +80,8 @@ Every result is proved: 1568 theorems, no `sorry`.
 checks that no proved result depends on `sorry` or on axioms beyond Lean's
 standard three.
 
-Next steps: [`notes/roadmap.md`](notes/roadmap.md) (the mathematics) and
-[`studies/PLAN.md`](studies/PLAN.md) (the app and its simulation studies).
+Next steps: [`notes/roadmap.md`](notes/roadmap.md), the one document for open
+threads (it points to the detailed plans, including the app's `studies/PLAN.md`).
 
 ## Repository
 
