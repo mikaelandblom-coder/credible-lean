@@ -66,3 +66,19 @@ test('bad files fail loudly', () => {
   assert.throws(() => DS.casTriangle(ds, { company: 999999 }), /no company/);
   assert.throws(() => DS.casTriangle(ds, { measure: 'x' }), /unknown measure/);
 });
+
+test('Hachemeister (1975): 5 states × 12 quarters, known cells and sums, copies are independent', () => {
+  const d = DS.hachemeister();
+  assert.equal(d.X.length, 5); assert.ok(d.X.every((r) => r.length === 12) && d.w.every((r) => r.length === 12));
+  assert.equal(d.X[0][0], 1738); assert.equal(d.w[0][0], 7861); assert.equal(d.X[4][11], 1690); assert.equal(d.w[3][4], 315);
+  const sum = (a) => a.reduce((s, x) => s + x, 0);
+  assert.equal(sum(d.w.map(sum)), 174047); assert.equal(sum(d.X.map(sum)), 100261);
+  d.X[0][0] = 0; assert.equal(DS.hachemeister().X[0][0], 1738);
+});
+
+test('Hachemeister feeds the Trend lines fits and the Decide adapter like a simulated draw', () => {
+  const TL = require('./lines.js'), HO = require('./holdout.js'), d = DS.hachemeister();
+  for (const f of TL.FITS) { const r = TL.fit(d, f); assert.equal(r.pred.length, 5); assert.ok(r.pred.every((p) => Number.isFinite(p.forecast))); }
+  const c = HO.compare(HO.ADAPTERS.lines, d, 'joint', 'common', { burn: 3 });
+  assert.equal(c.origins.length, 9); assert.ok(Number.isFinite(c.meanA) && Number.isFinite(c.meanB));
+});

@@ -566,7 +566,7 @@ tr.hl td { background: var(--grid); }
   <div class="world" data-world="lines" hidden>
   <p class="world-lede">Each cohort’s loss rate follows its own line; the target is next year’s level, the rate a premium needs.</p>
 
-  <section class="card" aria-labelledby="h-lines">
+  <section class="card" id="tl-world-card" aria-labelledby="h-lines">
     <h2 id="h-lines">World <span class="sub">the truth</span></h2>
     <div id="tl-sliders"></div>
     <details class="more"><summary>More on this world</summary>
@@ -575,13 +575,16 @@ tr.hl td { background: var(--grid); }
   </section>
 
   <section class="card" aria-labelledby="h-t-draw">
-    <div class="flexhead"><h2 id="h-t-draw" style="margin:0">Data <span class="sub">one draw</span></h2>
-      <span class="btnrow"><label class="seed" for="tl-seed">Seed <input type="number" id="tl-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="tl-draw" class="primary">New draw</button><button type="button" id="tl-csv" title="The data the fit sees: cohort, year, volume, loss rate">CSV</button></span></div>
+    <div class="flexhead"><h2 id="h-t-draw" style="margin:0">Data <span class="sub" id="tl-draw-sub">one draw</span></h2>
+      <span class="btnrow" id="tl-btnrow"><label class="seed" for="tl-seed">Seed <input type="number" id="tl-seed" inputmode="numeric" min="0" step="1" value="1"></label><button id="tl-draw" class="primary">New draw</button><button type="button" id="tl-csv" title="The data the fit sees: cohort, year, volume, loss rate">CSV</button></span></div>
+    <!-- Public data (PLAN-ultimates U1e): Hachemeister (1975) is hosted inside data-sets.js, so the choice is always there. -->
+    <div class="grid2" style="margin-top:8px"><div><label for="tl-src">Data</label><select id="tl-src"><option value="sim">Simulated (the world above)</option><option value="hach">Public: Hachemeister (1975), bodily injury, 5 states</option></select></div></div>
+    <p class="sub" id="tl-real-note" style="margin:4px 0 0" hidden></p>
     <div id="tl-est"></div>
     <div id="tl-z"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-t-many">
+  <section class="card" id="tl-many-card" aria-labelledby="h-t-many">
     <h2 id="h-t-many">Accuracy <span class="sub">many draws</span></h2>
     <p class="sub" style="margin:0" id="tl-many-sub"></p>
     <svg class="chart" id="tl-chart" role="img" aria-label="Error of each trend-line fit, floor = 100"></svg>
@@ -1513,7 +1516,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     const nm = (s) => esc(fits[sel(s).value]);
     sel('one').addEventListener('click', () => {
       const c = HO.compare(ad, ctx.data(), sel('a').value, sel('b').value, opts());
-      const f = (x) => pct(Math.sqrt(Math.max(x, 0)), 2);
+      const f = ctx.fmt || ((x) => pct(Math.sqrt(Math.max(x, 0)), 2)); // ctx.fmt: for data in dollars, not rates
       const verdict = !c.test ? 'too few held-out years for a test (needs 3)' : c.verdict === 'none'
         ? `<b>no evidence of a difference</b> (p = ${c.test.p.toFixed(2)}): the usual answer with a few years, not a tie`
         : `<b>${c.verdict === 'A' ? nm('a') : nm('b')} is better</b> (p = ${c.test.p.toFixed(3)})`;

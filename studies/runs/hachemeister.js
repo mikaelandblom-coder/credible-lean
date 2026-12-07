@@ -1,25 +1,12 @@
 // Real data: Hachemeister (1975), bodily-injury average claim amounts, 5 US states × 12 quarters
 // (1970 Q3 – 1973 Q2), weights = numbers of claims. Data as shipped in the R package actuar
-// (`data(hachemeister)`, GPL; read from github.com/cran/actuar data/hachemeister.rda).
+// (Hachemeister 1975; the numbers now live in app/data-sets.js).
 // Compares Bühlmann–Straub with the app's fit (correlated BS, one ρ, credibility-weighted σ̃ⱼ²) and the
 // plug-in BLUP on the same K̂, in full and held out. Run: node studies/runs/hachemeister.js
 'use strict';
 const E = require('../../app/engine.js');
 const sum = (a) => a.reduce((s, x) => s + x, 0);
-const X = [
-  [1738, 1642, 1794, 2051, 2079, 2234, 2032, 2035, 2115, 2262, 2267, 2517],
-  [1364, 1408, 1597, 1444, 1342, 1675, 1470, 1448, 1464, 1831, 1612, 1471],
-  [1759, 1685, 1479, 1763, 1674, 2103, 1502, 1622, 1828, 2155, 2233, 2059],
-  [1223, 1146, 1010, 1257, 1426, 1532, 1953, 1123, 1343, 1243, 1762, 1306],
-  [1456, 1499, 1609, 1741, 1482, 1572, 1606, 1735, 1607, 1573, 1613, 1690],
-];
-const W = [
-  [7861, 9251, 8706, 8575, 7917, 8263, 9456, 8003, 7365, 7832, 7849, 9077],
-  [1622, 1742, 1523, 1515, 1622, 1602, 1964, 1515, 1527, 1748, 1654, 1861],
-  [1147, 1357, 1329, 1204, 998, 1077, 1277, 1218, 896, 1003, 1108, 1121],
-  [407, 396, 348, 341, 315, 328, 352, 331, 287, 384, 321, 342],
-  [2902, 3172, 3046, 3068, 2693, 2910, 3275, 2697, 2663, 3017, 3242, 3425],
-];
+const { X, w: W } = require('../../app/data-sets.js').hachemeister(); // the numbers live in the app (hosted there)
 const J = X.length, T = X[0].length;
 const cut = (a, t0, t1) => a.map((r) => r.slice(t0, t1));
 const f = (x, d = 0) => (Array.isArray(x) ? x.map((v) => f(v, d)).join(' ') : x.toFixed(d).padStart(d ? 7 : 6));

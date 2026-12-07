@@ -112,3 +112,10 @@ test('monthly tab: the estimated-ultimates card offers the current year k months
   assert.match(ui, /\$\('mu-k'\)\.addEventListener\('change', mRenderUlt\)/);
   assert.match(ui, /unconditional predictor is the safer default/);
 });
+
+test('page: Trend lines offers the hosted Hachemeister data and keeps the Decide errors in dollars for it', () => {
+  for (const id of ['tl-src', 'tl-real-note', 'tl-world-card', 'tl-many-card']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(html, /<option value="hach">Public: Hachemeister \(1975\)/);
+  const ui = fs.readFileSync(path.join(__dirname, 'ui-lines.js'), 'utf8');
+  assert.match(ui, /DSets\.hachemeister\(\)/); assert.match(ui, /fmt: \(x\) => \(tr\.on \? '\$'/);
+});

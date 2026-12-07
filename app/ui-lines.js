@@ -36,34 +36,38 @@
   });
   let tWorld = null, tData = null, tJob = 0;
   $('tl-csv').addEventListener('click', () => { if (tData) download(`credibility-lines-seed${ts.seed}.csv`, TL.toCSV(tData)); });
+  // Public data (PLAN-ultimates U1e): Hachemeister (1975), hosted inside data-sets.js. Amounts are dollars, not loss rates, so P formats
+  // them as numbers; there is no truth, so the "True" column and the Accuracy card give way to the Decide panel.
+  const DSets = window.DataSets, tr = { on: false };
+  const P = (v, d) => (tr.on ? v.toFixed(d >= 2 ? 1 : 0) : pct(v, d)), S2 = (v) => (tr.on ? v.toExponential(2) : v.toFixed(2));
   const T_NAMES = { joint: 'Joint lines, shocks modelled (recommended)', indep: 'Lines by credibility, shocks ignored', common: 'Portfolio trend for every cohort', own: 'Own line only (Z = I)' };
 
   function tRenderDraw() {
-    const { target, data } = TL.draw(tWorld, E.rng(ts.seed));
+    const { target, data } = tr.on ? { target: null, data: DSets.hachemeister() } : TL.draw(tWorld, E.rng(ts.seed));
     tData = data; hoReset('lines');
-    const F = Object.fromEntries(TL.FITS.map((f) => [f, TL.fit(data, f)])), o = TL.oracle(tWorld, data), j0 = F.joint, p = tWorld.params;
+    const F = Object.fromEntries(TL.FITS.map((f) => [f, TL.fit(data, f)])), o = tr.on ? null : TL.oracle(tWorld, data), j0 = F.joint, p = tr.on ? null : tWorld.params, tp = (g) => (tr.on ? '–' : g(p));
     const sd = (L, k) => Math.sqrt(Math.max(L[k][k], 0)), cr = (L) => (L[0][0] > 0 && L[1][1] > 0 ? (L[0][1] / Math.sqrt(L[0][0] * L[1][1])).toFixed(2) : '–');
     const rows = [
-      ['Portfolio level (at t̄)', pct(p.mA, 1), pct(j0.portfolio[0], 1), pct(F.indep.portfolio[0], 1)],
-      ['Portfolio trend per year', pct(p.mB, 2), pct(j0.portfolio[1], 2), pct(F.indep.portfolio[1], 2)],
-      ['Level spread τa', pct(p.tauA, 1), pct(sd(j0.Lam, 0), 1), pct(sd(F.indep.Lam, 0), 1)],
-      ['Slope spread τb', pct(p.tauB, 2), pct(sd(j0.Lam, 1), 2), pct(sd(F.indep.Lam, 1), 2)],
-      ['Level–slope correlation (damped by θ̂)', p.rAB.toFixed(2), `${cr(j0.Lam)} (θ̂ = ${j0.theta.toFixed(2)})`, `${cr(F.indep.Lam)} (θ̂ = ${F.indep.theta.toFixed(2)})`],
-      ['Noise σ²', p.sigma2.toFixed(2), j0.noise.s2.toFixed(2), F.indep.noise.s2.toFixed(2)],
-      ['Year shock ρ', p.rho.toFixed(2), j0.noise.rho.toFixed(2), 'set to 0'],
+      ['Portfolio level (at t̄)', tp((q) => pct(q.mA, 1)), P(j0.portfolio[0], 1), P(F.indep.portfolio[0], 1)],
+      ['Portfolio trend per year', tp((q) => pct(q.mB, 2)), P(j0.portfolio[1], 2), P(F.indep.portfolio[1], 2)],
+      ['Level spread τa', tp((q) => pct(q.tauA, 1)), P(sd(j0.Lam, 0), 1), P(sd(F.indep.Lam, 0), 1)],
+      ['Slope spread τb', tp((q) => pct(q.tauB, 2)), P(sd(j0.Lam, 1), 2), P(sd(F.indep.Lam, 1), 2)],
+      ['Level–slope correlation (damped by θ̂)', tp((q) => q.rAB.toFixed(2)), `${cr(j0.Lam)} (θ̂ = ${j0.theta.toFixed(2)})`, `${cr(F.indep.Lam)} (θ̂ = ${F.indep.theta.toFixed(2)})`],
+      ['Noise σ²', tp((q) => q.sigma2.toFixed(2)), S2(j0.noise.s2), S2(F.indep.noise.s2)],
+      ['Year shock ρ', tp((q) => q.rho.toFixed(2)), j0.noise.rho.toFixed(2), 'set to 0'],
     ];
     $('tl-est').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>What the fit estimates</b> (this draw, data only). ŝ² pools the cohorts’ line residuals over T − 2 degrees of freedom; ρ̂ŝ² pools same-year residual products of different cohorts, each divided by tr((I − Pᵢ)(I − Pⱼ)) (the cohorts’ hat matrices), so both are unbiased for any volumes. Λ̂ is the exposure-weighted spread of the fitted lines minus their noise, the noise shared through the shocks added back; ignoring the shocks reads them as cohorts that move alike, mostly in the slopes.</p>
       <div class="tablewrap"><table><thead><tr><th>Parameter</th><th>True</th><th>Joint fit</th><th>Shocks ignored</th></tr></thead><tbody>` +
       rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('') +
       `</tbody></table></div><p class="sub" style="margin:4px 0 0"><span class="badge proved">proved</span> ${lean(TL.LEAN.s2Pool)}, ${lean(TL.LEAN.rhoPool)}; Λ̂ unbiased for any noise covariance between cohorts and any volumes: ${lean(TL.LEAN.spread)}, ${lean(TL.LEAN.lambda)}. The damping θ̂ = max(0, 1 − V̂/r̂²) is the plug-in of ${lean(TL.LEAN.damping)} (θ̂ = 0: level and slope credibilities separate). Standard deviations are of the PSD-projected Λ̂.</p>`;
     const W = data.w.map((r) => r[r.length - 1]), order = W.map((_, j) => j).sort((a, b) => W[a] - W[b]), J = order.length;
-    const pick = [[order[0], 'smallest'], [order[Math.floor(J / 2)], 'median'], [order[J - 1], 'largest']];
+    const pick = tr.on ? order.map((j) => [j, `state ${j + 1}`]) : [[order[0], 'smallest'], [order[Math.floor(J / 2)], 'median'], [order[J - 1], 'largest']];
     const zt = (j) => { const A = j0.pred[j].A; return `<table class="mtab"><tbody>${[0, 1].map((k) => `<tr>${[0, 1].map((l) => `<td>${A[k][2 * j + l].toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`; };
-    const fc = (f, j) => pct(F[f].pred[j].forecast, 1);
+    const fc = (f, j) => P(F[f].pred[j].forecast, 1);
     $('tl-z').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Credibility for level and slope</b> (joint fit): the 2 × 2 weight Ẑ of each cohort on its own fitted line (rows: level, slope predicted; columns: own level, own slope read). The rest of the weight goes to the portfolio line and, with shocks, to the other cohorts’ lines (a shared bad year is subtracted). Next year’s rate is the predicted line at year T + 1, with its plug-in error bar.</p>
       <div class="tablewrap"><table><thead><tr><th>Cohort</th><th>Volume</th><th>Ẑ (own)</th><th>True next level</th><th>Joint ± error</th><th>Shocks ignored</th><th>Portfolio trend</th><th>Own line</th></tr></thead><tbody>` +
-      pick.map(([j, nm]) => `<tr><td>${nm}</td><td>${W[j].toFixed(0)}</td><td>${zt(j)}</td><td>${pct(target[j], 1)}</td><td><b>${fc('joint', j)}</b> ± ${pct(Math.sqrt(j0.pred[j].mse), 1)}</td><td>${fc('indep', j)}</td><td>${fc('common', j)}</td><td>${fc('own', j)}</td></tr>`).join('') +
-      `</tbody></table></div><p class="sub" style="margin:4px 0 0"><span class="badge proved">proved</span> With the true moments the joint line gives every forecast cᵀβ (here c = (1, T + 1 − t̄)) the smallest mean squared error among unbiased linear predictors, for every distribution (${lean(TL.LEAN.forecast)}), with error cᵀ M c from the same matrix (${lean(TL.LEAN.forecastMse)}). With the true moments the error for these cohorts would be ${pick.map(([j]) => pct(Math.sqrt(o.pred[j].mse), 1)).join(', ')}. The fit’s error bar plugs in the estimates and leaves out their own noise: under Many draws it runs about 10–15% low.</p>`;
+      pick.map(([j, nm]) => `<tr><td>${nm}</td><td>${W[j].toFixed(0)}</td><td>${zt(j)}</td><td>${tr.on ? '–' : P(target[j], 1)}</td><td><b>${fc('joint', j)}</b> ± ${P(Math.sqrt(j0.pred[j].mse), 1)}</td><td>${fc('indep', j)}</td><td>${fc('common', j)}</td><td>${fc('own', j)}</td></tr>`).join('') +
+      `</tbody></table></div><p class="sub" style="margin:4px 0 0"><span class="badge proved">proved</span> With the true moments the joint line gives every forecast cᵀβ (here c = (1, T + 1 − t̄)) the smallest mean squared error among unbiased linear predictors, for every distribution (${lean(TL.LEAN.forecast)}), with error cᵀ M c from the same matrix (${lean(TL.LEAN.forecastMse)}). ${tr.on ? '' : `With the true moments the error for these cohorts would be ${pick.map(([j]) => P(Math.sqrt(o.pred[j].mse), 1)).join(', ')}. `}The fit’s error bar plugs in the estimates and leaves out their own noise: under Many draws it runs about 10–15% low.</p>`;
   }
 
   const TN = 120, TCHUNK = 10;
@@ -90,11 +94,27 @@
   let tPending = null;
   function tSchedule() { clearTimeout(tPending); tPending = setTimeout(tUpdate, 150); }
   function tUpdate() {
+    if (tr.on) { tWorld = null; tRenderDraw(); return; }
     tWorld = TL.makeWorld({ J: ts.J, T: ts.T, tauB: ts.tauB, rAB: ts.rAB, rho: ts.rho, spread: ts.spread, volNoise: ts.volNoise, volume: ts.volume });
     tRenderDraw(); tRenderMany();
   }
 
-    return { start: () => { tUpdate(); holdoutPanel('lines', { a: 'joint', b: 'common', data: () => tData, world: () => tWorld, seed: () => ts.seed }); }, redraw: () => {} };
+    // Switch between the simulated world and the public data set.
+    function tSetSource(src) {
+      tr.on = src === 'hach';
+      tJob++; clearTimeout(tPending);
+      $('tl-world-card').hidden = $('tl-many-card').hidden = tr.on;
+      for (const el of [$('tl-seed').parentNode, $('tl-draw')]) el.hidden = tr.on;
+      $('tl-draw-sub').textContent = tr.on ? 'public data set' : 'one draw';
+      $('tl-real-note').hidden = !tr.on;
+      const many = $('ho-lines-many'); if (many) many.hidden = tr.on;
+      if (tr.on) {
+        $('tl-real-note').innerHTML = 'Source: Hachemeister (1975), bodily-injury average claim amounts in dollars, 5 US states × 12 quarters (1970 Q3 – 1973 Q2), weights = numbers of claims; see Hachemeister, “Credibility for regression models with application to trend”, in <i>Credibility: Theory and Applications</i> (Berkeley credibility proceedings, 1975), 129–163. The fit sees claims and amounts only; the data were not generated by the fitted model, there is no truth to compare with, and a “year” here is a quarter. To judge the fits, use Decide below: it refits on the quarters before each origin and scores the next quarter.';
+      }
+      tUpdate();
+    }
+    $('tl-src').addEventListener('change', () => tSetSource($('tl-src').value));
+    return { start: () => { tUpdate(); holdoutPanel('lines', { a: 'joint', b: 'common', data: () => tData, world: () => tWorld, seed: () => ts.seed, fmt: (x) => (tr.on ? '$' + Math.sqrt(Math.max(x, 0)).toFixed(0) : pct(Math.sqrt(Math.max(x, 0)), 2)) }); if (tr.on) $('ho-lines-many').hidden = true; }, redraw: () => {} };
   }
   root.UILines = { init };
 })(typeof window !== 'undefined' ? window : globalThis);
