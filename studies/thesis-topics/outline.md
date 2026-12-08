@@ -10,4 +10,3 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- 2026-12-08, Lean: E10's `res:ultSE` is exact for affine estimators (`UltimateSE`; tag stays D for the first order) and needs uncorrelated targets across years (Finding 97: add `cov(T_s, T_t)`); Finding 83's `σ̂ₖ²`, `Λ̂` proved unbiased (`SliceEstimation`): move them from "to prove or check" to proved; Finding 93's `b ≥ 0` statement proved (`NonnegWeights`).

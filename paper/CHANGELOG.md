@@ -11,6 +11,7 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 ## 2026-12-08
+- §8.5 and Appendix A (Findings 83, 93, 97): the delta-method standard error of ultimates is exact for affine estimators in Lean and needs the covariance of the years' targets as its last term (a total's SE is too small otherwise); the slice estimators' unbiasedness (Finding 83) and the sign of $z$ under $b \ge 0$ (Finding 93) get concordance entries.
 - §8.5 and Appendix A (Finding 96): new paragraph "Sums insured": empty layers are zero levels and the blend is unit-free (amounts or shares); pooling cards whose limits fall inside a layer inflates $\hat\Lambda$, now proved in Lean (`LayerLimits.lean`).
 - §8.5 and Appendix A (Finding 72): conjugacy is now proved in Lean for Poisson--gamma, binomial--beta and negative binomial--beta (the last needs a beta shape above 1); the conjugate case of split against totals no longer rests on an assumed posterior mean for these three (COM-Poisson stays assumed). Concordance lists the three theorems.
 - §9.3 (property fund): the multiplicative step 3 is now tested with volumes $w\,m^{2-p}$ at $p = 1$, $\hat p = 1.74$ and $p = 2$ (S148, Deep Review lead 5): the volume does not matter once the level is balanced, the additive step finds no blend, and a shrunk tariff must be rebalanced in $w\,m^{2-p}$. "We have not run it on the fund" removed.
