@@ -12,36 +12,8 @@ scope/length, novelty wording and unverified references. Estimation is the main 
 
 ## A. Fix in the paper (catch-up chat; Default, Sonnet)
 
-1. **Abstract overclaims on balance (checked: reviewer is right).** l. 85–86 says "no positive
-   volume measure balances the best blend". False in general: two equally noisy cohorts
-   with noise correlation `ρ > 0` give `b = (½, ½)`, `z₁ = z₂ = τ²/(τ² + v(1−ρ)) ∈ (0,1)`,
-   so equal volumes balance. §4 (l. 1161–1179) has it right: `u_j ∝ b_j/(1−z_j)`, negative
-   only when some `b_j < 0` or some `z_j > 1`. Suggested wording: "…and the best blend need
-   not be balanceable by any positive volumes". Also make l. 1178 "Either way" read
-   conditionally ("In either case"). Add a `paper/CHANGELOG.md` line.
-   Optional: "costs at most a known factor" (l. 85) is correct (Kantorovich, l. 875) but
-   could say "a factor known from the eigenvalues of `K`".
-2. **Novelty in the abstract.** The intro already credits Poon & Lu (2015) for the model,
-   BLUP and pair estimators and lists what is new (l. 175–185). The abstract does not: add
-   one clause naming the closest prior work and that the new part is the blend (`z` for any
-   `K`, `c_j`, price of the blend form, balance).
-3. **Bring the blend-vs-BLUP price forward.** Reviewer finds it the most interesting result.
-   It is in the intro (l. 160–162) as a closing remark; consider making it one of the three
-   headline results with `z ∉ [0,1]`/`c_j` and the totals-vs-rates message (item 5).
-4. **"A fit with no tuning" (l. 1410) reads stronger than the evidence.** Say: no hand-set
-   shrinkage parameter, but one common correlation is a modelling choice; the fit clips
-   `ρ̂` at 0 (checked: `app/engine.js:1373`, `Math.max(0, rbar)`), while the theory allows
-   negative `ρ`; credibility-weighted variances have no general unbiasedness result and
-   `ρ̂` is biased (rates robust in simulation only). One or two sentences, in §5 and in the
-   Conclusion's "what is not settled".
-5. **Applied headline: correlation matters for the risk of totals more than for each rate.**
-   Already in §9 crop (l. ~3257–3270, "Where it matters: the risk of a total"; "gains are
-   small and often within chance"). Promote it to the intro and Conclusion (and possibly the
-   abstract). Across the four data sets the gains came from a common trend (Hachemeister),
-   unequal noise variances (WC), layer correlation (Wisconsin), not from cross-cohort `ρ`.
-6. **Call §9 "diagnostic case studies", with its limits in one list:** short histories;
-   WC's last year possibly immature; bootstrap resamples cohorts, not future years; crop is
-   one line; no portfolio yet with strong cross-cohort noise correlation *and* a rate gain.
+Items 1–6 (abstract balance claim, novelty clause, headline results, "no tuning" caveat, totals-vs-rates, §9 as diagnostic case studies) are done and deleted (2026-12-08). Item numbers below are as first written.
+
 7. **Structural vs distributional assumptions.** "Distribution-free" is true, but the
    assumptions that matter are structural: common prior mean, independent levels (base
    model), no serial noise correlation, the contemporaneous `ρ` structure, variance ∝ 1/w.
@@ -113,7 +85,7 @@ The repo already ranks the winner's curse first in §11 (l. 3598ff.), so leads 1
 
 ## Suggested order
 
-1. A1 (abstract) now, with A2–A6: one paper catch-up chat (Default, Sonnet).
+1. ~~A1–A6~~ done 2026-12-08.
 2. B12 references: one chat (Default, Sonnet).
 3. A7–A11: a second paper chat (Default, Sonnet); A9 may need a study script.
 4. Owner: decide C13 (split or not) before more paper growth.

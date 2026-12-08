@@ -78,14 +78,20 @@
   Bühlmann--Straub credibility assumes that cohorts' errors are independent, yet a
   storm, an inflation shock or a surge in demand moves every cohort in the same
   period. This paper develops credibility for correlated cohorts from first and
-  second moments only. The portfolio weights, the credibility factor and the best
+  second moments only. The model and its best linear predictor are Poon and
+  Lu's (2015); the new part is the blend of a cohort's own estimate with the
+  portfolio's: its credibility factor for any covariance, the exact price of
+  the blend form against the best predictor, and which volumes balance it. The portfolio weights, the credibility factor and the best
   linear predictor are all read off one matrix, the covariance $K$ of the cohort
   estimates, and Bühlmann--Straub is the case of zero correlation. With
   correlation the best factor can exceed one or turn negative without anything
-  having gone wrong, ignoring the correlation costs at most a known factor, and no
-  positive volume measure balances the best blend. The paper then shows how to fit
+  having gone wrong, ignoring the correlation costs at most a factor known from the
+  correlation table, and the best blend need not be balanceable by any positive
+  volumes. The paper then shows how to fit
   the model without hand-set parameters and what fitting from the same data costs,
-  exactly and to first order, also for skewed and heavy-tailed claims. Further
+  exactly and to first order, also for skewed and heavy-tailed claims. On four
+  public data sets the correlation matters more for the risk of a total than
+  for each cohort's rate. Further
   situations (unequal histories, shared group levels, crossed levels such as
   country and car type, monthly data with a persistent factor, several quantities
   per cohort, claims reserving by chain ladder and Bornhuetter--Ferguson) are new
@@ -165,7 +171,13 @@ two cohorts or without correlation, a little otherwise.
 
 This is the oldest idea in actuarial science that still has a name of its
 own. Bühlmann (1967) gave it its modern form and Bühlmann and Straub (1970)
-the version with volumes that most insurers use. The paper adds four things.
+the version with volumes that most insurers use. Three results carry the paper:
+the credibility factor can leave $[0, 1]$ under correlation, with a quantity to
+report instead (Section~\ref{sec:z}); the exact price of the blend form against
+the best linear predictor, nothing for two cohorts or without correlation and a
+little otherwise (Section~\ref{sec:blup}); and, on the four public data sets,
+that correlation matters more for the risk of a total than for each cohort's
+rate (Section~\ref{sec:data}). The paper adds four things.
 \begin{enumerate}
   \item \emph{Credibility for correlated cohorts, from second moments only}
     (Sections~\ref{sec:modelpart}--\ref{sec:balance} and~\ref{sec:moments}). Cohorts may be
@@ -1175,8 +1187,10 @@ precision $w_{j*}/\sigma_j^2$, not the exposure. With correlation a
 balancing volume can turn negative in two ways, since $u_j$ has the sign of
 $b_j/(1 - z_j)$: some $b_j$ are negative (Section~\ref{sec:weights}), or some
 $z_j$ exceed one while every $b_j$ is still positive (two cohorts at moderate
-correlation, Section~\ref{sec:z}). Either way no positive volume measure
-balances the best blend.
+correlation, Section~\ref{sec:z}). In either case no positive volume measure
+balances the best blend; when every $b_j > 0$ and every $z_j < 1$ one does
+(two equally noisy cohorts with $\rho > 0$ have $b = (\tfrac12, \tfrac12)$, $z_j \in (0, 1)$,
+and equal volumes balance).
 The same holds for vector levels with matrices for numbers
 (Section~\ref{sec:vector}).
 
@@ -1474,7 +1488,10 @@ this fit: the model, $\hat K \succ 0$ for any $\hat\rho \in [0,1)$, the blend's
 weights given $\hat K$, and that the pooled $\hat\rho$ is unbiased when the true
 $\sigma_j$ are used (\hb{res:pooled}{33}). What is not: the credibility-weighted
 $\tilde\sigma_j^2$ have no unbiasedness theorem, and $\hat\rho$ with $\tilde\sigma_j$ plugged in
-is biased (above). Nor is the best $\tilde\sigma_j^2$ the one closest to $\sigma_j^2$: the rates lose
+is biased (above). ``No tuning'' means no hand-set shrinkage parameter, not no
+modelling choice: one common correlation for all pairs is such a choice, the fit
+clips $\hat\rho$ at $0$ while the theory allows a negative $\rho$, and the rates
+are robust to the bias of $\hat\rho$ in simulation only. Nor is the best $\tilde\sigma_j^2$ the one closest to $\sigma_j^2$: the rates lose
 asymmetrically in a misstated noise variance, and on the multiplicative scale understating is the worse
 error exactly when $z < 1/2$ (\hb{res:bs}{8}, \finding{95}). The quality of the whole is numerical, as it is for
 the EBLUP in small-area estimation. (The
@@ -2940,7 +2957,8 @@ Fitted on the same triangles, the same holds to first order (\finding{91}).
 Klugman's workers' compensation classes, the Wisconsin Local Government
 Property Insurance Fund and US federal crop insurance by county. Real data are a third kind of evidence, next to
 the theorems and the simulations (Appendix~\ref{app:studies}): they show
-what a fit does on one portfolio, not what it does in general. Their value
+what a fit does on one portfolio, not what it does in general. They are
+diagnostic case studies, with limits listed at the end of the section. Their value
 here has been the questions they raised: they led to
 \finding{51}, \finding{54}, \finding{55}, \finding{64} and \finding{65}, all
 now proved in Lean.
@@ -3308,6 +3326,9 @@ spatial credibility with the same two kinds of dependence as below
     bootstraps resample entities or classes, not years: their intervals are
     conditional on the years observed and say nothing about a different
     future year.
+  \item \emph{One line and one crop:} the crop data are one line of business, and
+    no portfolio here has strong cross-cohort noise correlation \emph{and} a gain
+    in rates from it.
   \item \emph{Losses may not be developed.} Workers' compensation's last year
     is 28\% below the others and may not be fully developed (the other three
     data sets are); a hold-out on it rewards fits that under-price.
@@ -3787,7 +3808,11 @@ others already say, the best factor can exceed one or turn negative while the
 blend stays smooth, ignoring the correlation costs up to a factor that depends
 only on the correlation table ($33\%$ for two cohorts at $\rho = 0.5$), balance
 is no longer free, and the blend form itself can lose a little against the best
-linear predictor.
+linear predictor. On the four public data sets the correlation between cohorts
+mattered more for the risk of a total than for any cohort's rate: the gains in
+rates came from a common trend (Hachemeister), unequal noise variances
+(workers' compensation) and correlation between layers (Wisconsin), not from
+cross-cohort correlation.
 
 \paragraph{The costs at a glance.}
 
@@ -3886,7 +3911,10 @@ one example by hand.
 
 The recommendations for fitted models rest on
 simulation in the worlds described in Appendix~\ref{app:studies}, not on
-theorems, and the monthly world is not anchored to real data; four
+theorems. The fit has no hand-set shrinkage parameter but does assume one common
+correlation, clips $\hat\rho$ at $0$ although the theory allows a negative one,
+and has no unbiasedness theorem for its credibility-weighted variances;
+$\hat\rho$ is biased and the rates are robust to it in simulation only. The monthly world is not anchored to real data; four
 public data sets have been fitted (Section~\ref{sec:data}). Three are fully developed and
 workers' compensation possibly is not, so
 the advice on immature years (Section~\ref{sec:reserving}) is tested only on CAS Schedule P, not on
