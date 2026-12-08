@@ -2,13 +2,10 @@
 
 An automated review of `paper/paper.tex` (the PDF of 2026-12-07), pasted by the owner and triaged
 in a Default chat. Page numbers are the reviewer's; line numbers are `paper/paper.tex` on that date.
-Each item: what to do, and whether it was checked. Parts A and B, lead C1 (crop breakdown test, S144) and lead C2 (cost of aggregating to cohort means, Finding 92) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
+Each item: what to do, and whether it was checked. Parts A and B, lead C1 (crop breakdown test, S144), lead C2 (cost of aggregating to cohort means, Finding 92) and lead C3 (`b ≥ 0` against damping, S145, Finding 93) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
 
 ## C. Research leads (owner decides; ranked by use to a pricing actuary)
 
-3. **Price `b_j ≥ 0` (study, then maybe Lean).** Constraining the portfolio weights removes
-   `z_j < 0` for every `J`; compare against correlation damping on `K̂` in short, near-singular
-   histories.
 4. **H4 (S13), in-sample shock cancellation (Opus).** The only "Hypothesis" in Appendix D; not in
    §11. First step: sign of the cross term `E[AB]` as a function of the damping θ in `J`
    equicorrelated cohorts with a common period shock.
