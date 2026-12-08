@@ -76,6 +76,7 @@ import Credibility.FreqSevMse
 import Credibility.FreqSevConjugate
 import Credibility.FreqSevSufficiency
 import Credibility.FreqSevPoissonGamma
+import Credibility.FreqSevConjugatePriors
 import Credibility.FreqSevLoss
 import Credibility.Shock
 import Credibility.ShockMoments

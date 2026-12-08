@@ -1405,7 +1405,7 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.FreqSev.condExp_rate_eq_affine_poissonGamma,
         Credibility.FreqSev.integral_sq_sub_le_affine_of_poissonGamma}
   \leanok
-  \uses{thm:FreqSev_conjugate, lem:FreqSev_condExpAtoms}
+  \uses{thm:FreqSev_conjugate}
   Distribution layer. Let the claim rate $\varphi$ have the gamma density with shape $\alpha > 0$ and
   rate $\beta > 0$, and given $\varphi = x$ let the count $N$ be Poisson with mean $Wx$, $W \ge 0$:
   $P(N = k, \varphi \in A) = \int_A \mathrm{Gamma}_{\alpha,\beta}(x)\,e^{-Wx}(Wx)^k/k!\,dx$. Then
@@ -1415,11 +1415,57 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
+  \uses{lem:FreqSev_condExpAtoms}
   On $\{N = k\}$ the joint density is $C_k x^{\alpha + k - 1}e^{-(\beta + W)x}$, so
   $P(N = k) = C_k\Gamma(\alpha + k)/(\beta + W)^{\alpha + k}$ and
   $\mathbb E[\varphi; N = k] = C_k\Gamma(\alpha + k + 1)/(\beta + W)^{\alpha + k + 1}$, ratio
   $(\alpha + k)/(\beta + W)$. Summing over $k$, $\varphi$ is gamma distributed, hence integrable.
   Lemma~\ref{lem:FreqSev_condExpAtoms} turns the atoms into the conditional expectation.
+\end{proof}
+
+\begin{lemma}[Beta-mixed counts: atoms, under a beta prior]\label{lem:FreqSev_betaMixture}
+  \lean{Credibility.FreqSev.betaPDFReal_nonneg, Credibility.FreqSev.betaPDFReal_of_not_mem,
+        Credibility.FreqSev.betaPDF_of_not_mem, Credibility.FreqSev.integral_betaPDFReal,
+        Credibility.FreqSev.integrable_betaPDFReal, Credibility.FreqSev.beta_add_one_left,
+        Credibility.FreqSev.beta_sub_one_add_one, Credibility.FreqSev.mul_betaPDFReal,
+        Credibility.FreqSev.odds_mul_betaPDFReal,
+        Credibility.FreqSev.map_restrict_eq_withDensity_beta, Credibility.FreqSev.map_eq_betaMeasure,
+        Credibility.FreqSev.integrable_comp_of_betaMixture,
+        Credibility.FreqSev.setIntegral_comp_eq_of_betaMixture,
+        Credibility.FreqSev.measureReal_eq_of_betaMixture}
+  \leanok
+  Distribution layer. Let $p$ have the beta density $\mathrm{Beta}_{a,b}$ and
+  $P(N = k, p \in A) = \int_A \mathrm{Beta}_{a,b}(x)\,q_k(x)\,dx$, with $\sum_k q_k = 1$ on $(0, 1)$.
+  Then $p \sim \mathrm{Beta}(a, b)$, and if the joint density on $\{N = k\}$ is
+  $C_k\,\mathrm{Beta}_{s,t}$ on $(0, 1)$, then $P(N = k) = C_k$ and
+  $\mathbb E[h(p); N = k] = C_k\int h\,\mathrm{Beta}_{s,t}$. Moreover
+  $x\,\mathrm{Beta}_{s,t}(x) = \tfrac{s}{s + t}\mathrm{Beta}_{s+1,t}(x)$ and, for $s > 1$,
+  $\tfrac{1 - x}{x}\mathrm{Beta}_{s,t}(x) = \tfrac{t}{s - 1}\mathrm{Beta}_{s-1,t+1}(x)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Push the restricted law forward to the parameter; the beta ratios come from $\Gamma(z + 1) = z\Gamma(z)$.
+\end{proof}
+
+\begin{theorem}[Binomial--beta conjugacy, under binomial--beta]\label{thm:FreqSev_binomialBeta}
+  \lean{Credibility.FreqSev.binomial_projIcc_singleton,
+        Credibility.FreqSev.measurable_binomial_projIcc_singleton,
+        Credibility.FreqSev.tsum_binomial_singleton, Credibility.FreqSev.toReal_binomialBeta,
+        Credibility.FreqSev.condExp_eq_binomialBeta, Credibility.FreqSev.condExp_eq_affine_binomialBeta,
+        Credibility.FreqSev.integral_sq_sub_le_affine_of_binomialBeta}
+  \leanok
+  \uses{thm:FreqSev_conjugate}
+  Distribution layer. Let the claim probability $p$ of each of $m$ policies have the beta density
+  with shapes $a, b > 0$, and given $p = x$ let $N \sim \mathrm{Bin}(m, x)$. Then
+  $\mathbb E[p\mid N] = (a + N)/(a + b + m)$ almost surely: the hypothesis of
+  Theorem~\ref{thm:FreqSev_conjugate} with $\alpha_0 = a/(a + b + m)$, $\alpha_1 = 1/(a + b + m)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_condExpAtoms, lem:FreqSev_betaMixture}
+  On $\{N = k\}$, $k \le m$, the joint density is $\binom mk\frac{B(a + k, b + m - k)}{B(a, b)}\mathrm{Beta}_{a+k,b+m-k}$,
+  so the ratio of first moment to mass is $(a + k)/(a + b + m)$ (Lemma~\ref{lem:FreqSev_betaMixture});
+  for $k > m$ both vanish. Lemma~\ref{lem:FreqSev_condExpAtoms} concludes.
 \end{proof}
 
 \begin{theorem}[The posterior mean is the conditional expectation given the counts]\label{thm:FreqSev_bayesFreq}
