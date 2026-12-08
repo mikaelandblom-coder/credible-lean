@@ -1805,7 +1805,12 @@ This section assumes symmetric noise; nothing else depends on it.
   covary with the cross term (hypothesis H4 of study S13 is false here), and with normal
   idiosyncratic noise and levels the cross term is $0$ for every $\theta$ and every shock law. To
   first order it is negative for every $\theta$, of size set by the excess kurtoses of noise and
-  levels (study S146). Not formalized; unequal volumes are open.
+  levels (study S146). With unequal volumes cohort $j$'s mean loads the shock by
+  $s_j = \sqrt{\rho v_j}$ and the shock's part of $\hat\Sigma$ is $\hat S_\eta\, s s^\top$. Under normal laws the
+  cross term is still $0$. A heavy-tailed shock adds a negative first-order term that grows with $\theta$:
+  the in-sample $\hat\Sigma$ carries this history's shock, as hypothesis H4 says. It is a few percent of
+  the floor in the app's default world, small next to the bias that damping puts into
+  $\mathbb E B^2$ (study S147). Not formalized.
 \end{remark}
 
 \begin{definition}[The loss along a path between two predictors]\label{def:mixLoss}
