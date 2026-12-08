@@ -3701,9 +3701,14 @@ level (Ohlsson 2008 iterates), and the log scale.
 Appendix~\ref{app:studies} marks each study as proved, partly proved or open. The open or partly open
 ones not named above, each with the statement that is missing:
 \begin{itemize}
-  \item \emph{In-sample shock cancellation} (\study{13}, the one hypothesis H4): that a $\hat\Sigma$ fitted
-    on the same years as the means covaries with this draw's shock, by the cross term of
-    \hb{res:plugIn}{39}; the sign of that term as the damping varies is the first step.
+  \item \emph{In-sample shock cancellation} (\study{13}, hypothesis H4, \finding{94}): that a $\hat\Sigma$
+    fitted on the same years as the means covaries with this history's common shock, so that damping towards
+    the population $K$ throws information away. With equal volumes it does not: the shock never enters the
+    plug-in cross term of \hb{res:plugIn}{39}, which is $\le 0$ for every damping $\theta$ to first order
+    (\study{146}). With unequal volumes only a non-normal shock enters, through the shock's sample variance
+    in $\hat\Sigma$; the term is negative and grows with $\theta$, a few percent of the floor, and small next
+    to the bias that damping puts into $E B^2$ (\study{147}); under normal laws it is $0$. What is missing is
+    a Lean statement (a conditional-normal version of the plug-in result).
   \item \emph{Error estimates for the fit} (\study{19}, \study{23}, \study{25}): the jackknife error
     is right on average within about 15\% and has no shock term, and nothing on it is in Lean; SURE is unbiased
     with known noise variances (\hb{res:givenLevel}{22}), and with $\hat\Sigma$ plugged in it is open.

@@ -11,6 +11,7 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 ## 2026-12-08
+- §11 "Open items from the studies": the in-sample shock cancellation item (S13/H4) is rewritten after Finding 94 (S146, S147): with equal volumes the shock never enters the plug-in cross term, which is $\le 0$ for every $\theta$; with unequal volumes only a non-normal shock enters, negative, a few percent of the floor, small next to damping's bias in $E B^2$.
 - §9.4 (crop data): the breakdown of the one-$\rho$ fit on raw five-year data is now tested (S144, Deep Review lead 1): the shock model with a constant loading and one process variance does not break down; per-county variances or a loading by level bring it back. "Not tested separately" removed.
 - §11: new paragraph "Open items from the studies" listing the open or partly open studies not named elsewhere (S13/H4, S19, S23, S25, S42, S59, S80, S83, S101, S137, S143, counts $\times$ severity SE).
 - Novelty table: a row for Finding 65 (a better level estimate gains little held out), after a literature check; one sentence in §8.4 citing Riegel (2026) on calendar-year effects with prior information. Wen and Liu (2026) checked and not cited.

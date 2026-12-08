@@ -2827,6 +2827,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Factor.cov_mul_mul_inSample}
   \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear}
   \lean{Credibility.Factor.integral_crossHat_inSample}
+  \item[{94. In-sample shock cancellation fails for equal volumes.}] With equal volumes and a common shock, the shock never enters the plug-in cross term $E[AB]$ of Result~\ref{res:plugIn}: $J\,E[AB] = E[(\hat z - z)Q]$ with $Q$ free of the shock, so normal noise and levels give $0$ for any shock law. To first order $E[AB] \approx -(J-1)\tau^4v'[\kappa_e v' + \kappa_u(v'+h)]/(J^2(\tau^2+v')(\tau^2+v'+h)^2)$, $h = (1-\theta)\rho v$, which is $\le 0$ for every damping $\theta$ when the kurtoses are $\ge 0$. With unequal volumes a non-normal shock enters through its sample variance in $\hat\Sigma$: a negative term growing with $\theta$, a few percent of the floor, small next to the bias damping puts into $E B^2$; normal laws still give $0$ (simulation and first-order algebra, S146, S147; not in Lean).
 \end{description}
 
 \end{document}
