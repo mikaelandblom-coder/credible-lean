@@ -30,7 +30,8 @@ Ylvisaker (1979): in a one-statistic exponential family the posterior mean of th
 affine in the sufficient statistic exactly under the conjugate prior. Examples, `φ` the mean count
 per unit exposure: Poisson–gamma (`(α + N)/(β + W)`, Jewell 1974), binomial–beta, negative binomial
 with size proportional to exposure and a beta prior on `p`, COM-Poisson with `ν` known (Kadane et
-al. 2006). The conjugacy itself is not formalized; it is the hypothesis `hpost`, and the
+al. 2006). Here the conjugacy is the hypothesis `hpost`; for Poisson–gamma it is proved in the
+distribution layer `FreqSevPoissonGamma` (`condExp_rate_eq_affine_poissonGamma`), and the
 uncorrelatedness of rate and severity given the counts is `hI₁`, `hI₂`.
 
 Outside conjugacy the frequency credibility is not the posterior mean and the split pricer can lose:

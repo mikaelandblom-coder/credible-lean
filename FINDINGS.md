@@ -1525,7 +1525,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    and COM-Poisson with `ν` known (Kadane et al. 2006). Sweeps: worst ratio 0.99994 (NB–beta) and 0.9994
    (binomial–beta) in the first sweep; S116 (exact sums, 630 conjugate worlds) never above 1, reaching 1.00000 at
    equality-type points. The 1.003 counterexample used a **non-conjugate** gamma prior on the NB mean (S116: 1.0024,
-   2 of 162 worlds). Not formalized: the conjugacy (hypothesis `hpost`). Two-statistic families (zero-modified
+   2 of 162 worlds). Conjugacy: Poisson–gamma proved (2026-12-08, distribution layer `Credibility/FreqSevPoissonGamma.lean`: from the joint law `P(N = k, φ ∈ A) = ∫_A gammaPDF(α, β, x) Po(Wx){k} dx`, `E[φ | σ(N)] = (α + N)/(β + W)` a.s., `FreqSev.condExp_rate_eq_poissonGamma`; `hpost` form `condExp_rate_eq_affine_poissonGamma`; Bühlmann–Straub frequency `integral_sq_sub_le_affine_of_poissonGamma`); the other conjugate families (binomial–beta, NB–beta, COM-Poisson) still enter as the hypothesis `hpost`. Two-statistic families (zero-modified
    counts, COM-Poisson with uncertain `ν`) fall outside. S117 (exploration, zero-inflated Poisson, π known, gamma λ):
    split with two-statistic credibility on (N, claim-free policies) never lost (432 worlds); BS on N alone lost once
    by 0.0001; the two-statistic credibility is within 1% of E[φ | N, Z] at λ̄ ≤ 0.2 but up to 118% worse at λ̄ = 2

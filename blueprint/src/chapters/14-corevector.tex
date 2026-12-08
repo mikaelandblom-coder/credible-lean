@@ -1181,8 +1181,8 @@ severity) are such predictors, and so is the matrix blend.
   one-parameter exponential family the posterior mean of the mean parameter is affine in the
   sufficient statistic exactly under the conjugate prior: Poisson--gamma ($(\alpha + N)/(\beta + W)$),
   binomial--beta, negative binomial with size proportional to exposure and a beta prior on $p$,
-  COM-Poisson with $\nu$ known. In all of them the product never loses to the totals (conjugacy
-  not formalized; in sweeps the worst ratios are $0.99994$, negative binomial--beta, and $0.9994$,
+  COM-Poisson with $\nu$ known. In all of them the product never loses to the totals (the
+  Poisson--gamma conjugacy is Theorem~\ref{thm:FreqSev_poissonGamma}, the others are not formalized; in sweeps the worst ratios are $0.99994$, negative binomial--beta, and $0.9994$,
   binomial--beta). With severity credibility constant
   $k = \sigma^2/\tau_Y^2$ the Poisson--gamma product is $(\alpha + N)(k m_Y + T)/((\beta + W)(N + k))$, the
   totals' pricer exactly when $k = \alpha$, i.e.\ $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
@@ -1376,6 +1376,37 @@ severity) are such predictors, and so is the matrix blend.
   Factor each count's probability as $(p_0^M\text{ or }(1 - p_0^M)/B(\theta))\cdot\theta^{N_i}\cdot(1\text{ or }c(N_i))$;
   the last product is free of the parameters and cancels from the posterior mean. Instances by field algebra, the
   counterexample by direct computation.
+\end{proof}
+
+\begin{theorem}[Poisson--gamma conjugacy, under Poisson--gamma]\label{thm:FreqSev_poissonGamma}
+  \lean{Credibility.FreqSev.pgDensity, Credibility.FreqSev.toReal_pgDensity_of_pos,
+        Credibility.FreqSev.poissonMeasure_toNNReal_singleton, Credibility.FreqSev.measurable_pgDensity,
+        Credibility.FreqSev.pgDensity_of_neg, Credibility.FreqSev.pgDensity_ne_top,
+        Credibility.FreqSev.tsum_poissonMeasure_singleton, Credibility.FreqSev.tsum_pgDensity,
+        Credibility.FreqSev.map_restrict_eq_withDensity,
+        Credibility.FreqSev.integral_mul_rpow_mul_exp_neg_mul_Ioi,
+        Credibility.FreqSev.map_eq_gammaMeasure, Credibility.FreqSev.integrable_rate,
+        Credibility.FreqSev.setIntegral_eq_mul_measureReal,
+        Credibility.FreqSev.condExp_rate_eq_poissonGamma,
+        Credibility.FreqSev.condExp_rate_eq_affine_poissonGamma,
+        Credibility.FreqSev.integral_sq_sub_le_affine_of_poissonGamma}
+  \leanok
+  \uses{thm:FreqSev_conjugate}
+  Distribution layer. Let the claim rate $\varphi$ have the gamma density with shape $\alpha > 0$ and
+  rate $\beta > 0$, and given $\varphi = x$ let the count $N$ be Poisson with mean $Wx$, $W \ge 0$:
+  $P(N = k, \varphi \in A) = \int_A \mathrm{Gamma}_{\alpha,\beta}(x)\,e^{-Wx}(Wx)^k/k!\,dx$. Then
+  $\mathbb E[\varphi\mid N] = (\alpha + N)/(\beta + W)$ almost surely: the hypothesis of
+  Theorem~\ref{thm:FreqSev_conjugate} with $\alpha_0 = \alpha/(\beta + W)$, $\alpha_1 = 1/(\beta + W)$,
+  so $(\alpha + N)/(\beta + W)$ is the Bühlmann--Straub frequency.
+\end{theorem}
+\begin{proof}
+  \leanok
+  On $\{N = k\}$ the joint density is $C_k x^{\alpha + k - 1}e^{-(\beta + W)x}$, so
+  $P(N = k) = C_k\Gamma(\alpha + k)/(\beta + W)^{\alpha + k}$ and
+  $\mathbb E[\varphi; N = k] = C_k\Gamma(\alpha + k + 1)/(\beta + W)^{\alpha + k + 1}$, ratio
+  $(\alpha + k)/(\beta + W)$. Summing over $k$, $\varphi$ is gamma distributed, hence integrable. A function
+  known to $N$ is constant on each $\{N = k\}$, and the atoms with $P(N = k) = 0$ are countably many null
+  sets, so on each atom of positive probability the conditional expectation is that ratio.
 \end{proof}
 
 \begin{theorem}[The posterior mean is the conditional expectation given the counts]\label{thm:FreqSev_bayesFreq}
