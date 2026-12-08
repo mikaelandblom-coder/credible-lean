@@ -2136,7 +2136,10 @@ correlation (Remark~\ref{rem:commonShift}). How much can the shift lose then?
   close, the shift is close. In the example of Remark~\ref{rem:commonShift} the
   shift loses $0.012$ against $c^*$; the bound is $0.095$ (the blends' price), and
   Lemma~\ref{lem:Core_commonShift_le} with $k = \sum u\kappa/\sum u$ gives $0.012$,
-  the exact excess.
+  the exact excess. The relative excess has no small world-free bound: with
+  $\sigma_j^2 = 1/u_j$, $J = 7$, $u = (10, 0.1, \dots, 0.1)$, $\rho = 0.95$, $\tau^2 = 10$ the shift
+  is 12.8\% worse than $c^*$ (\texttt{studies/runs/shift-excess.py}); with volume spread
+  $10\times$ and $\rho \le 0.5$ the worst found is 1.6\%.
 \end{remark}
 
 \subsection*{Totals over correlated cohorts}

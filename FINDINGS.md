@@ -361,6 +361,13 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    error is uncorrelated with every zero-sum imbalance, so `κⱼ = (wⱼ − d*ⱼ)ᵀKw` and
    `κⱼ² ≤ V·priceⱼ` (Cauchy–Schwarz). The exact excess over `c*` is `Σⱼ uⱼ(κⱼ − κ̄)²/V`
    (`commonShift_le_add` with `k = κ̄`). In the example above: excess `0.012`, bound `0.095`.
+   *The 2.2% does not generalize (2026-12-08, `studies/runs/shift-excess.py`).* The relative excess
+   `Σⱼ uⱼ(κⱼ − κ̄)²/(V · loss(c*))` has no small world-free bound. With `σⱼ² = 1/uⱼ` and one large cohort,
+   `J = 7`, `u = (10, 0.1, …, 0.1)`, `ρ = 0.95`, `τ² = 10`: the shift is 12.8% worse than `c*` (excess 0.73,
+   loss 5.71). Hill-climbing with `σⱼ² ∝ 1/uⱼ` and common `ρ`: at most 1.6% (volume spread 10×, `ρ ≤ 0.5`),
+   6% (10×, `ρ ≤ 0.95`), 13.5% (100×, `ρ ≤ 0.95`); with `σⱼ` free of `uⱼ` (σ² spread 100×) up to 40%. So the
+   shift is near-optimal for moderate correlation and volume spread; the proved bound above is the general
+   statement, and a relative bound would need such limits as hypotheses.
 
 17. **The blend is continuous through the two-cohort singularity
    (Lean: `TwoCohorts.bestZ_mul_one_sub_b1`,
@@ -1016,7 +1023,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    do not give the better `ζⱼ` for the rates: the downward bias of `Wⱼ` shrinks the σⱼ² less, which pays
    when they differ. The app kept the raw `Wⱼ` (corrected one: `opts.corrW`); since S92 its default is the volume-based `Wⱼ` of
    Finding 51. Open (hypothesis): the
-   rates' loss is asymmetric in `ζ`, so the target for `ζ` is not `β²/(β² + Var σ̂²)`.
+   rates' loss is asymmetric in `ζ`, so the target for `ζ` is not `β²/(β² + Var σ̂²)`. *The asymmetry is
+   proved (Finding 95); its direction depends on `zⱼ`.*
 
 48. **corrBS's `ρ̂` is biased up by the low level of the `σ̃ⱼ²`, and fixing either changes nothing for the rates
    (new; proved: `VcW.sum_shrink_le_iff`, `sum_shrink_le`, `sum_sigTilde_le`, `rhoPooled_smul`, `rhoPooled_ge_levelMatched`).** With the true
@@ -2170,3 +2178,20 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* in this world damping costs through `E B²` (it biases `ẑ` down by `h`: ρ = .9, `E B²` 1109 → 21 ×10⁻⁶ from θ = 0 to 1, cross term −14 → −5), not through lost shock information; the reason to keep θ near 1 is the bias, which is S12's finding seen from the other side. Unequal volumes, where cohort j's mean loads the shock by `√(ρvⱼ)` and `B` can carry it (the rest of H4).
    *Unequal volumes (S147, app default world, J = T = 10, `fitCorr` common and full):* with one growth for all cohorts, `mⱼ = m°ⱼ + sⱼη̃` (`sⱼ = √(ρvⱼ)`) and the shock's part of Σ̂ is exactly `Ŝ_η ssᵀ`; `E[AB] = E[Σ ωⱼAⱼ(Δm°)ⱼ] + E[η̃ Σ ωⱼAⱼ(Δs)ⱼ]` with `Δ = d̂ − d*`, the second term 0 when s ∝ 1 (giving the equal-volume identity above). Under normal laws the cross term is still 0 (Monte Carlo ±10 ×10⁻⁶). A non-normal shock adds, to first order, `2E[AB]_κη ≈ 2κ_η Σⱼ ωⱼaⱼ[Σαₜ⁴ ∂_q gⱼ + (1 − Σαₜ⁴)/(T−1) ∂_λ gⱼ]` (`aⱼ = (d*s)ⱼ`, `gⱼ = (Δ(q, λ)s)ⱼ`, `q = η̃²`, `λ = Ŝ_η`): ≤ 0 and growing with θ, carried by `Ŝ_η`. A heavy-tailed shock year inflates both the means and Σ̂, and an undamped fit hedges it: **H4 holds in sign**. Monte Carlo has the sign and θ-shape at .4–.9 of the size. Default laws, ρ .9, full fit: the gamma-2 shock moves the cross term by −5 / −45 / −71 ×10⁻⁶ at θ = 0 / .5 / .9 (about 3% of the floor), while `E B²` falls 2942 → 1942. So the shock term adds roughly 7% to the case for θ near 1; the bias stays the main reason. θ = 1 and the common fit at θ ≥ .9 fail to be PD in 1–9% of draws (logged, not chased).
    **Candidate Lean target (not proved):** `Core.Target.plugIn_cross_zero_of_condNormal`: if, given a σ-algebra `G` (the shock), the data are jointly normal with a `G`-free conditional BLUP `d*`, then `E[AB] = 0` for every data-measurable `d̂` (the conditional form of `plugIn_mse_of_normal`); with the exchangeable decomposition `Σⱼ AⱼBⱼ = (ẑ − z)Q` as the model-level corollary. Low priority: S147 shows H4 matters only through a non-normal shock with unequal volumes, and little.
+
+95. **Misstating the noise variance costs the rates asymmetrically, and which side is worse depends on `z`
+   (new; proved: `NoiseMisstated.sq_zOf_sub_lt_add`, `sq_zOf_div_lt_iff`, `sq_zOf_div_eq_iff`,
+   `errVar_zOf_sub_gt_add`, `errVar_zOf_div_lt_iff`)** (2026-12-08, Finding 47's open hypothesis).
+   A fit plugs an estimate `s` of the noise variance `σ²` into `z = τ²/(τ² + s)`. The rate's error variance is
+   `errVar(z*) + gap·(z(s) − z*)²` (`errVar_eq`): symmetric in `z`, not in `s`. For every world (numbers only,
+   any distribution), whenever the blend's best factor is `τ²/(τ² + σ²)` (Bühlmann–Straub, diagonal `K`):
+   (a) *additive* error `δ` (`0 < δ < τ² + σ²`): understating costs more, by the factor
+   `((τ² + σ² + δ)/(τ² + σ² − δ))²`; (b) *multiplicative* error `c > 1` (the scale of a variance estimate,
+   `σ̂² ∼ σ²χ²/df`): understating (`σ²/c`) costs more iff `τ² < σ²`, i.e. iff `z < 1/2`; overstating (`cσ²`) costs
+   more iff `z > 1/2`; equal at `z = 1/2`. Example: `τ² = 1`, `σ² = 4` (`z = 0.2`), `c = 2`: understating moves `z` by
+   0.133, overstating by 0.089. Consequence for Finding 47: the rates' target for `ζⱼ` is not the
+   `σ̃ⱼ²`-MSE optimum `β²/(β² + Var σ̂²)`; a noise variance biased low pays for low-`z` (small, noisy) cohorts and
+   costs for high-`z` ones, consistent with S80 (the downward-biased raw `Wⱼ` helps with spread-out `σⱼ`). Not
+   claimed: a closed-form best `ζⱼ` (it needs the distribution of `σ̂ⱼ²`, beyond second moments). Literature:
+   Hirose–Lahiri (2018) on the over-shrinkage of EBLUP from low `τ̂²`; Longford (2013) on asymmetric loss for
+   variance estimates (`studies/literature.md` §10bg).

@@ -83,6 +83,7 @@ import Credibility.ShockMoments
 import Credibility.Cumulants
 import Credibility.VcW
 import Credibility.VcKappa
+import Credibility.NoiseMisstated
 import Credibility.VarianceBlend
 import Credibility.FitStatistics
 import Credibility.FitCrossTerm

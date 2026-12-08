@@ -12,7 +12,7 @@ to find which file holds a topic; each file's module docstring has the details a
 - Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
 - Cells vs cohort means: `CohortMeans` (the cell covariance `K̄` over `J × T`, `K̄ ≻ 0` from `ρ ≻ 0`; the exact price of aggregating to cohort means; lossless when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs; Finding 92).
 - Moment layer: `CoreMoments`, `Moments`, `RandomWeights`, `Cumulants`
-  (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
+  (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `NoiseMisstated` (plugging a wrong noise variance into `z`: the loss is asymmetric, Finding 95), `VcKappa` (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).
 - BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
   (mixed-model equations), `ObservedBest` (collective mean given the levels), `Equicorr` (one common correlation: the BLUP is a

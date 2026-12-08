@@ -2559,3 +2559,15 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     **used**; `ascPochhammer_succ_eval` for the sign of the generalized binomial coefficient. A single
     Diaconis–Ylvisaker power-series statement was not attempted: the three families share the atom lemma
     `condExp_comap_nat_eq_of_setIntegral`, and each needs only its kernel algebra (two `Γ(z+1) = zΓ(z)` ratios).
+
+### 10bg. Misstated variance components and the shift's excess (2026-12-08, for Findings 16 and 95; SciSpace, abstracts only)
+- Searched: effect of an estimated variance ratio on EBLUP / credibility MSE; asymmetric loss for variance estimates.
+  - Hirose & Lahiri (2018, Ann. Statist.), a `τ²` estimator that protects EBLUP from over-shrinkage (a low `τ̂²` pulls
+    every area to the mean): the same asymmetry one level up. Das, Jiang & Rao (2004, Ann. Statist.) and Harville &
+    Carriquiry (1992): second-order MSE of the empirical predictor, where the plug-in cost is `E gap·(ẑ − z)²` to first
+    order. Longford (2013, S. Afr. Statist. J.): variance estimates under asymmetric losses (aversion to understating).
+  - Not found: the exact two-sided statement for `z = τ²/(τ² + s)` on additive and multiplicative scales, with the
+    `z = 1/2` switch. Proved here (`Credibility/NoiseMisstated.lean`, Finding 95); it is elementary, the literature
+    works at second order in the estimator's distribution.
+  - Shift vs best balanced correction: Wang, Fuller & Qu (2008) (already §G7b); no world-free relative bound in the
+    literature either; the counterexample of Finding 16's 2026-12-08 note is new.

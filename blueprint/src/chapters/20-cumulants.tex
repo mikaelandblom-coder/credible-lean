@@ -1873,6 +1873,37 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   better $\zeta_j$ for the rates. The app keeps the raw $W_j$.
 \end{remark}
 
+\begin{theorem}[Misstating the noise variance: the loss is asymmetric (Finding 95)]\label{thm:noiseMisstated}
+  \lean{Credibility.NoiseMisstated.zOf, Credibility.NoiseMisstated.zOf_sub_zOf,
+        Credibility.NoiseMisstated.sq_zOf_sub_lt_add, Credibility.NoiseMisstated.sq_zOf_div_sub,
+        Credibility.NoiseMisstated.sq_zOf_mul_sub, Credibility.NoiseMisstated.sq_zOf_div_lt_iff,
+        Credibility.NoiseMisstated.sq_zOf_div_eq_iff, Credibility.NoiseMisstated.errVar_zOf_sub_gt_add,
+        Credibility.NoiseMisstated.errVar_zOf_div_lt_iff}
+  \leanok
+  Let the blend's best factor be $z^* = \tau^2/(\tau^2 + \sigma^2)$, $\operatorname{gap} > 0$, and write
+  $z(s) = \tau^2/(\tau^2 + s)$ for a plugged-in noise variance $s$. (a) For $0 < \delta < \tau^2 + \sigma^2$:
+  $\operatorname{errVar}(z(\sigma^2 + \delta)) < \operatorname{errVar}(z(\sigma^2 - \delta))$.
+  (b) For $\tau^2, \sigma^2 > 0$ and $c > 1$: $\operatorname{errVar}(z(c\sigma^2)) < \operatorname{errVar}(z(\sigma^2/c))$
+  iff $\tau^2 < \sigma^2$ (i.e.\ $z^* < 1/2$), with equality of the two gaps iff $\tau^2 = \sigma^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_eq}
+  By the vertex form, $\operatorname{errVar}(z) - \operatorname{errVar}(z^*) = \operatorname{gap}\,(z - z^*)^2$, and
+  $z(s) - z(\sigma^2) = \tau^2(\sigma^2 - s)/((\tau^2 + s)(\tau^2 + \sigma^2))$. In (a) the numerators agree and
+  the denominator is smaller for $s = \sigma^2 - \delta$; in (b) the gaps are
+  $\tau^2\sigma^2(c-1)/((c\tau^2 + \sigma^2)(\tau^2 + \sigma^2))$ and the same with $\tau^2 + c\sigma^2$, and
+  $c\tau^2 + \sigma^2 < \tau^2 + c\sigma^2$ iff $\tau^2 < \sigma^2$.
+\end{proof}
+
+\begin{remark}[Finding 95: the rates' target for $\zeta_j$ is not the variance's]
+  Finding 47 found that unbiased inputs to $\zeta_j$ do not give the better rates. Theorem~\ref{thm:noiseMisstated}
+  says why the target differs: the rate's loss in the plugged-in $\tilde\sigma_j^2$ is not symmetric. On the
+  multiplicative scale of a variance estimate, understating $\sigma_j^2$ is the worse error for cohorts with
+  $z_j < 1/2$ (small, noisy ones) and overstating it for $z_j > 1/2$. A best $\zeta_j$ for the rates needs the
+  distribution of $\hat\sigma_j^2$, beyond second moments.
+\end{remark}
+
 \section{\texorpdfstring{The level of the $\tilde\sigma_j^2$ and $\hat\rho$ (G1c)}{The level of the sigma-tilde and rho-hat (G1c)}}
 
 \begin{theorem}[Exact condition for a lower level]\label{thm:sum_shrink_le_iff}
