@@ -1797,6 +1797,17 @@ This section assumes symmetric noise; nothing else depends on it.
   Expand $(A + B)^2$; $\mathbb E A^2 = \mathrm{mse}(d)$ by Theorem~\ref{thm:Blup_mse_true}.
 \end{proof}
 
+\begin{remark}[Finding 94: the cross term and a common shock]\label{rem:shock_cross}
+  In $J$ cohorts of equal volume whose noise shares a common year shock, a pooled fit
+  $\hat z(\theta)$ with damping $\theta$ has $J\,\mathbb E[AB] = \mathbb E[(\hat z - z)Q]$ with
+  $Q = \sum_j d_j(z d_j - (\mu_j - \bar\mu))$, $d_j = m_j - \bar m$, and $Q$ does not depend on the
+  shock: the shock sits in $\bar m$, which $\sum_j d_j = 0$ removes. So the in-sample shock does not
+  covary with the cross term (hypothesis H4 of study S13 is false here), and with normal
+  idiosyncratic noise and levels the cross term is $0$ for every $\theta$ and every shock law. To
+  first order it is negative for every $\theta$, of size set by the excess kurtoses of noise and
+  levels (study S146). Not formalized; unequal volumes are open.
+\end{remark}
+
 \begin{definition}[The loss along a path between two predictors]\label{def:mixLoss}
   \lean{Credibility.mixLoss, Credibility.bestMix}
   \leanok
