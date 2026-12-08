@@ -1182,7 +1182,8 @@ severity) are such predictors, and so is the matrix blend.
   sufficient statistic exactly under the conjugate prior: Poisson--gamma ($(\alpha + N)/(\beta + W)$),
   binomial--beta, negative binomial with size proportional to exposure and a beta prior on $p$,
   COM-Poisson with $\nu$ known. In all of them the product never loses to the totals (the
-  Poisson--gamma conjugacy is Theorem~\ref{thm:FreqSev_poissonGamma}, the others are not formalized; in sweeps the worst ratios are $0.99994$, negative binomial--beta, and $0.9994$,
+  conjugacies are Theorems~\ref{thm:FreqSev_poissonGamma}, \ref{thm:FreqSev_binomialBeta} and
+  \ref{thm:FreqSev_negBinomialBeta}, COM-Poisson is not formalized; in sweeps the worst ratios are $0.99994$, negative binomial--beta, and $0.9994$,
   binomial--beta). With severity credibility constant
   $k = \sigma^2/\tau_Y^2$ the Poisson--gamma product is $(\alpha + N)(k m_Y + T)/((\beta + W)(N + k))$, the
   totals' pricer exactly when $k = \alpha$, i.e.\ $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
@@ -1466,6 +1467,32 @@ severity) are such predictors, and so is the matrix blend.
   On $\{N = k\}$, $k \le m$, the joint density is $\binom mk\frac{B(a + k, b + m - k)}{B(a, b)}\mathrm{Beta}_{a+k,b+m-k}$,
   so the ratio of first moment to mass is $(a + k)/(a + b + m)$ (Lemma~\ref{lem:FreqSev_betaMixture});
   for $k > m$ both vanish. Lemma~\ref{lem:FreqSev_condExpAtoms} concludes.
+\end{proof}
+
+\begin{theorem}[Negative binomial--beta conjugacy, under negative binomial--beta]\label{thm:FreqSev_negBinomialBeta}
+  \lean{Credibility.FreqSev.negBinomialPMF, Credibility.FreqSev.ascPochhammer_eval_nonneg,
+        Credibility.FreqSev.choose_add_sub_one_nonneg, Credibility.FreqSev.negBinomialPMF_nonneg,
+        Credibility.FreqSev.hasSum_negBinomialPMF, Credibility.FreqSev.measurable_negBinomialPMF,
+        Credibility.FreqSev.tsum_ofReal_negBinomialPMF, Credibility.FreqSev.toReal_negBinomialBeta,
+        Credibility.FreqSev.condExp_eq_negBinomialBeta,
+        Credibility.FreqSev.condExp_eq_affine_negBinomialBeta,
+        Credibility.FreqSev.integral_sq_sub_le_affine_of_negBinomialBeta}
+  \leanok
+  \uses{thm:FreqSev_conjugate}
+  Distribution layer. Let $p$ have the beta density with shapes $a > 1$, $b > 0$, and given $p = x$
+  let $N$ be negative binomial with size $rW$ proportional to the volume ($r, W \ge 0$),
+  $P(N = k) = \binom{rW + k - 1}{k}x^{rW}(1 - x)^k$, mean $W\,r(1 - x)/x$. The claim rate per unit
+  volume $\varphi = r(1 - p)/p$ then has $\mathbb E[\varphi\mid N] = r(b + N)/(a + rW - 1)$ almost
+  surely: the hypothesis of Theorem~\ref{thm:FreqSev_conjugate} with $\alpha_0 = rb/(a + rW - 1)$,
+  $\alpha_1 = r/(a + rW - 1)$. For $a \le 1$, $\mathbb E\varphi = \infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FreqSev_condExpAtoms, lem:FreqSev_betaMixture}
+  The counts sum to one by the binomial series $\sum_k\binom{\rho + k - 1}{k}y^k = (1 - y)^{-\rho}$. On
+  $\{N = k\}$ the joint density is $\binom{rW + k - 1}{k}\frac{B(a + rW, b + k)}{B(a, b)}\mathrm{Beta}_{a+rW,b+k}$,
+  and $\int\frac{1 - x}{x}\mathrm{Beta}_{s,t} = t/(s - 1)$ gives the ratio $r(b + k)/(a + rW - 1)$
+  (Lemma~\ref{lem:FreqSev_betaMixture}); Lemma~\ref{lem:FreqSev_condExpAtoms} concludes.
 \end{proof}
 
 \begin{theorem}[The posterior mean is the conditional expectation given the counts]\label{thm:FreqSev_bayesFreq}

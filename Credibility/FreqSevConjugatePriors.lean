@@ -24,7 +24,7 @@ The two moments needed are `∫ x Beta_{s,t} = s/(s + t)` (`mul_betaPDFReal`) an
 **Binomial–beta** (`condExp_eq_binomialBeta`). `m` policies with claim probability `p`, given
 `p = x` the count is `Bin(m, x)` (Mathlib's `binomial`): `E[p | N] = (a + N)/(a + b + m)`.
 
-**Negative binomial–beta** (to come). Given `p = x`, `N` is negative binomial
+**Negative binomial–beta** (`condExp_eq_negBinomialBeta`). Given `p = x`, `N` is negative binomial
 with size `ρ = rW` proportional to the volume `W`, `P(N = k) = (ρ + k - 1 choose k) x^ρ (1 - x)^k`
 (`negBinomialPMF`; Mathlib has no negative binomial law with real size), mean `ρ(1 - x)/x`. The claim
 rate per unit volume is `φ = r(1 - p)/p` and `E[φ | N] = r(b + N)/(a + rW - 1)`. This needs `a > 1`:
@@ -92,7 +92,7 @@ lemma beta_sub_one_add_one (hs : 1 < s) (ht : 0 < t) :
 lemma mul_betaPDFReal (hs : 0 < s) (ht : 0 < t) (x : ℝ) :
     x * betaPDFReal s t x = s / (s + t) * betaPDFReal (s + 1) t x := by
   by_cases hx : 0 < x ∧ x < 1
-  · simp only [betaPDFReal, if_pos hx, beta_add_one_left hs ht, add_sub_cancel_right]
+  · simp only [betaPDFReal, hx, and_self, ite_true, beta_add_one_left hs ht, add_sub_cancel_right]
     rw [rpow_sub_one hx.1.ne' s]
     have := beta_pos hs ht
     have : 0 < x ^ s := rpow_pos_of_pos hx.1 s
@@ -104,7 +104,7 @@ lemma mul_betaPDFReal (hs : 0 < s) (ht : 0 < t) (x : ℝ) :
 lemma odds_mul_betaPDFReal (hs : 1 < s) (ht : 0 < t) (x : ℝ) :
     (1 - x) / x * betaPDFReal s t x = t / (s - 1) * betaPDFReal (s - 1) (t + 1) x := by
   by_cases hx : 0 < x ∧ x < 1
-  · simp only [betaPDFReal, if_pos hx, beta_sub_one_add_one hs ht, add_sub_cancel_right]
+  · simp only [betaPDFReal, hx, and_self, ite_true, beta_sub_one_add_one hs ht, add_sub_cancel_right]
     have h1 : 0 < 1 - x := by linarith [hx.2]
     rw [show s - 1 - 1 = (s - 1) - 1 by ring, rpow_sub_one hx.1.ne' (s - 1),
       rpow_sub_one h1.ne' t]
@@ -250,7 +250,7 @@ lemma toReal_binomialBeta {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (m k : ℕ) {x :
     ENNReal.toReal_ofReal (betaPDFReal_nonneg ha hb x),
     ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg (by positivity) (pow_nonneg hx.1.le _))
       (pow_nonneg h1.le _))]
-  simp only [betaPDFReal, hx', and_self, if_true]
+  simp only [betaPDFReal, hx', and_self, ite_true]
   rw [add_sub_right_comm, rpow_add hx.1, rpow_natCast, add_sub_right_comm (b : ℝ),
     rpow_add h1, rpow_natCast]
   field_simp
@@ -332,6 +332,160 @@ theorem integral_sq_sub_le_affine_of_binomialBeta [IsProbabilityMeasure P] (ha :
     (condExp_eq_affine_binomialBeta ha hb m hp hN hjoint) hF hN2
 
 end BinomialBeta
+
+section NegBinomialBeta
+
+/-- The negative binomial probability of `k` with real size `ρ ≥ 0` and success probability `x`:
+`(ρ + k - 1 choose k) x^ρ (1 - x)^k = Γ(ρ + k)/(Γ(ρ) k!) x^ρ (1 - x)^k`, mean `ρ(1 - x)/x`. -/
+noncomputable def negBinomialPMF (ρ x : ℝ) (k : ℕ) : ℝ :=
+  Ring.choose (ρ + k - 1) k * x ^ ρ * (1 - x) ^ k
+
+lemma ascPochhammer_eval_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (k : ℕ) :
+    0 ≤ (ascPochhammer ℝ k).eval ρ := by
+  induction k with
+  | zero => simp
+  | succ k ih => rw [ascPochhammer_succ_eval]; positivity
+
+/-- The generalized binomial coefficient `(ρ + k - 1 choose k) = ρ(ρ + 1)⋯(ρ + k - 1)/k!` is
+nonnegative for `ρ ≥ 0`. -/
+lemma choose_add_sub_one_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (k : ℕ) : 0 ≤ Ring.choose (ρ + k - 1) k := by
+  rw [Ring.choose_eq_smul, Polynomial.descPochhammer_smeval_eq_ascPochhammer,
+    Polynomial.ascPochhammer_smeval_eq_eval,
+    show ρ + k - 1 - k + 1 = ρ by ring, smul_eq_mul]
+  exact mul_nonneg (by positivity) (ascPochhammer_eval_nonneg hρ k)
+
+lemma negBinomialPMF_nonneg {ρ x : ℝ} (hρ : 0 ≤ ρ) (hx : x ∈ Ioo (0 : ℝ) 1) (k : ℕ) :
+    0 ≤ negBinomialPMF ρ x k :=
+  mul_nonneg (mul_nonneg (choose_add_sub_one_nonneg hρ k) (rpow_nonneg hx.1.le _))
+    (pow_nonneg (by linarith [hx.2]) _)
+
+/-- **The negative binomial law sums to one**: `Σ_k (ρ + k - 1 choose k)(1 - x)^k = x^{-ρ}`, the
+binomial series (Mathlib's `one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`). -/
+lemma hasSum_negBinomialPMF (ρ : ℝ) {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 1) :
+    HasSum (negBinomialPMF ρ x) 1 := by
+  have hy : (1 - x) ∈ Metric.eball (0 : ℝ) 1 := by
+    rw [Metric.mem_eball, edist_dist, dist_zero_right, Real.norm_eq_abs,
+      abs_of_pos (by linarith [hx.2])]
+    exact ENNReal.ofReal_lt_one.2 (by linarith [hx.1])
+  have h := (one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero ρ).hasSum hy
+  simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add, sub_sub_cancel] at h
+  have h' := h.mul_left (x ^ ρ)
+  rw [mul_one_div_cancel (rpow_pos_of_pos hx.1 ρ).ne'] at h'
+  convert h' using 1
+  funext k
+  simp only [negBinomialPMF]
+  ring
+
+lemma measurable_negBinomialPMF (ρ : ℝ) (k : ℕ) : Measurable fun x => negBinomialPMF ρ x k := by
+  unfold negBinomialPMF
+  fun_prop
+
+
+lemma tsum_ofReal_negBinomialPMF {ρ x : ℝ} (hρ : 0 ≤ ρ) (hx : x ∈ Ioo (0 : ℝ) 1) :
+    ∑' k, ENNReal.ofReal (negBinomialPMF ρ x k) = 1 := by
+  rw [← ENNReal.ofReal_tsum_of_nonneg (negBinomialPMF_nonneg hρ hx)
+    (hasSum_negBinomialPMF ρ hx).summable, (hasSum_negBinomialPMF ρ hx).tsum_eq, ENNReal.ofReal_one]
+
+/-- On `(0, 1)` the negative binomial–beta joint density on `{N = k}` is
+`C_k · Beta_{a+ρ, b+k}` with `C_k = (ρ + k - 1 choose k) B(a + ρ, b + k)/B(a, b)`. -/
+lemma toReal_negBinomialBeta {a b ρ : ℝ} (ha : 0 < a) (hb : 0 < b) (hρ : 0 ≤ ρ) (k : ℕ) {x : ℝ}
+    (hx : x ∈ Ioo (0 : ℝ) 1) :
+    (betaPDF a b x * ENNReal.ofReal (negBinomialPMF ρ x k)).toReal
+      = Ring.choose (ρ + k - 1) k * beta (a + ρ) (b + k) / beta a b
+        * betaPDFReal (a + ρ) (b + k) x := by
+  have h1 : 0 < 1 - x := by linarith [hx.2]
+  have hx' : 0 < x ∧ x < 1 := hx
+  have hB := beta_pos (by positivity : 0 < a + ρ) (by positivity : 0 < b + k)
+  have hB0 := beta_pos ha hb
+  rw [ENNReal.toReal_mul, betaPDF, ENNReal.toReal_ofReal (betaPDFReal_nonneg ha hb x),
+    ENNReal.toReal_ofReal (negBinomialPMF_nonneg hρ hx k)]
+  simp only [betaPDFReal, hx', and_self, ite_true, negBinomialPMF]
+  rw [show a + ρ - 1 = (a - 1) + ρ by ring, rpow_add hx.1, show (b : ℝ) + k - 1 = (b - 1) + k by ring,
+    rpow_add h1, rpow_natCast]
+  field_simp
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {p : Ω → ℝ} {N : Ω → ℕ}
+  {a b r W : ℝ}
+
+/-- **Negative binomial–beta conjugacy: the posterior mean of the claim rate is
+`r(b + N)/(a + rW - 1)`.** Under negative binomial–beta: `p` has the beta density with shapes
+`a > 1`, `b > 0`, and given `p = x` the claim count `N` is negative binomial with size `rW`
+proportional to the volume `W` (`r, W ≥ 0`) and success probability `x`
+(`negBinomialPMF`), so that its mean is `W · r(1 - x)/x`. That is the joint law
+`P(N = k, p ∈ A) = ∫_A Beta_{a,b}(x) · NB(rW, x){k} dx`. Then the claim rate per unit volume
+`φ = r(1 - p)/p` has, given the counts `σ(N)`, `E[φ | N] = r(b + N)/(a + rW - 1)` almost surely.
+The hypothesis `a > 1` is needed: for `a ≤ 1`, `E φ = ∞`. -/
+theorem condExp_eq_negBinomialBeta [IsFiniteMeasure P] (ha : 1 < a) (hb : 0 < b) (hr : 0 ≤ r)
+    (hW : 0 ≤ W) (hp : Measurable p) (hN : Measurable N)
+    (hjoint : ∀ (k : ℕ) (A : Set ℝ), MeasurableSet A →
+      P ({ω | N ω = k} ∩ p ⁻¹' A)
+        = ∫⁻ x in A, betaPDF a b x * ENNReal.ofReal (negBinomialPMF (r * W) x k)) :
+    P[fun ω => r * ((1 - p ω) / p ω) | MeasurableSpace.comap N ⊤] =ᵐ[P]
+      fun ω => r * (b + N ω) / (a + r * W - 1) := by
+  have ha0 : 0 < a := by linarith
+  have hρ : 0 ≤ r * W := mul_nonneg hr hW
+  have hq : ∀ k, Measurable fun x => ENNReal.ofReal (negBinomialPMF (r * W) x k) := fun k =>
+    (measurable_negBinomialPMF _ k).ennreal_ofReal
+  have hsum : ∀ x ∈ Ioo (0 : ℝ) 1, ∑' k, ENNReal.ofReal (negBinomialPMF (r * W) x k) = 1 :=
+    fun _ hx => tsum_ofReal_negBinomialPMF hρ hx
+  have hqt : ∀ k x, ENNReal.ofReal (negBinomialPMF (r * W) x k) ≠ ∞ := fun _ _ =>
+    ENNReal.ofReal_ne_top
+  have hh : Measurable fun x : ℝ => r * ((1 - x) / x) := by fun_prop
+  have hint : Integrable (fun ω => r * ((1 - p ω) / p ω)) P := by
+    refine integrable_comp_of_betaMixture ha0 hb hp hN hq hsum hjoint hh ?_
+    refine ((integrable_betaPDFReal (s := a - 1) (t := b + 1) (by linarith)
+      (by linarith)).const_mul (r * (b / (a - 1)))).congr
+      (Filter.Eventually.of_forall fun x => ?_)
+    simp only
+    rw [mul_assoc r ((1 - x) / x), odds_mul_betaPDFReal ha hb]
+    ring
+  refine condExp_comap_nat_eq_of_setIntegral (fun k : ℕ => r * (b + k) / (a + r * W - 1)) hN hint
+    fun k => ?_
+  have hs : 1 < a + r * W := by linarith
+  have ht : 0 < b + k := by positivity
+  have hatom := fun x (hx : x ∈ Ioo (0 : ℝ) 1) => toReal_negBinomialBeta ha0 hb hρ k hx
+  rw [setIntegral_comp_eq_of_betaMixture (h := fun x => r * ((1 - x) / x)) hp k (hq k) (hqt k)
+      hatom hjoint hh,
+    measureReal_eq_of_betaMixture hp k (hq k) (hqt k) (by linarith) ht hatom hjoint]
+  simp only [mul_assoc, odds_mul_betaPDFReal hs ht, integral_const_mul,
+    integral_betaPDFReal (s := a + r * W - 1) (t := b + k + 1) (by linarith) (by linarith)]
+  have : a + r * W - 1 ≠ 0 := by linarith
+  field_simp
+
+/-- **`hpost` under negative binomial–beta**: the posterior mean is affine in the count,
+`E[φ | N] = α₀ + α₁N` with `α₀ = rb/(a + rW - 1)`, `α₁ = r/(a + rW - 1)`. -/
+theorem condExp_eq_affine_negBinomialBeta [IsFiniteMeasure P] (ha : 1 < a) (hb : 0 < b)
+    (hr : 0 ≤ r) (hW : 0 ≤ W) (hp : Measurable p) (hN : Measurable N)
+    (hjoint : ∀ (k : ℕ) (A : Set ℝ), MeasurableSet A →
+      P ({ω | N ω = k} ∩ p ⁻¹' A)
+        = ∫⁻ x in A, betaPDF a b x * ENNReal.ofReal (negBinomialPMF (r * W) x k)) :
+    P[fun ω => r * ((1 - p ω) / p ω) | MeasurableSpace.comap N ⊤] =ᵐ[P]
+      fun ω => r * b / (a + r * W - 1) + r / (a + r * W - 1) * (N ω : ℝ) := by
+  filter_upwards [condExp_eq_negBinomialBeta ha hb hr hW hp hN hjoint] with ω h
+  rw [h]
+  ring
+
+/-- **Under negative binomial–beta, `r(b + N)/(a + rW - 1)` is the Bühlmann–Straub frequency**: it
+beats every predictor `c₀ + c₁N` affine in the count. `integral_sq_sub_le_affine_of_condExp` with
+`hpost` discharged by `condExp_eq_affine_negBinomialBeta`. -/
+theorem integral_sq_sub_le_affine_of_negBinomialBeta [IsProbabilityMeasure P] (ha : 1 < a)
+    (hb : 0 < b) (hr : 0 ≤ r) (hW : 0 ≤ W) (hp : Measurable p) (hN : Measurable N)
+    (hjoint : ∀ (k : ℕ) (A : Set ℝ), MeasurableSet A →
+      P ({ω | N ω = k} ∩ p ⁻¹' A)
+        = ∫⁻ x in A, betaPDF a b x * ENNReal.ofReal (negBinomialPMF (r * W) x k))
+    (hF : MemLp (fun ω => r * ((1 - p ω) / p ω)) 2 P) (hN2 : MemLp (fun ω => (N ω : ℝ)) 2 P)
+    (c₀ c₁ : ℝ) :
+    ∫ ω, (r * b / (a + r * W - 1) + r / (a + r * W - 1) * (N ω : ℝ) - r * ((1 - p ω) / p ω)) ^ 2 ∂P
+      ≤ ∫ ω, (c₀ + c₁ * (N ω : ℝ) - r * ((1 - p ω) / p ω)) ^ 2 ∂P := by
+  have hm : MeasurableSpace.comap N ⊤ ≤ mΩ := by
+    rintro s ⟨A, -, rfl⟩
+    exact hN (Set.to_countable A).measurableSet
+  have hNm : StronglyMeasurable[MeasurableSpace.comap N ⊤] fun ω => (N ω : ℝ) :=
+    ((measurable_from_top (f := fun k : ℕ => (k : ℝ))).comp (comap_measurable N)).stronglyMeasurable
+  exact integral_sq_sub_le_affine_of_condExp (F := fun ω => r * ((1 - p ω) / p ω)) hm hNm
+    (condExp_eq_affine_negBinomialBeta ha hb hr hW hp hN hjoint) hF hN2
+
+end NegBinomialBeta
 
 end FreqSev
 end Credibility

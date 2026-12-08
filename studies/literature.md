@@ -2552,3 +2552,10 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     Mathlib) would allow a kernel formulation (`gammaMeasure ⊗ₘ Po(W·)`); not used, the joint law is stated on sets.
   - No prior formalization of a credibility conjugacy found. Verdict: textbook result, **new in Lean** here
     (`Credibility/FreqSevPoissonGamma.lean`).
+  - Extension (2026-12-08, binomial–beta and negative binomial–beta, `Credibility/FreqSevConjugatePriors.lean`): Mathlib
+    supplies `betaPDF`, `betaPDFReal`, `lintegral_betaPDF_eq_one`, `beta` (as `Γ(a)Γ(b)/Γ(a+b)`), `binomial` with
+    `binomial_singleton`, and the real binomial series `Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`
+    (`Σ (ρ+k−1 choose k) yᵏ = (1−y)^{−ρ}`, used for the negative binomial law, which Mathlib lacks with real size), all
+    **used**; `ascPochhammer_succ_eval` for the sign of the generalized binomial coefficient. A single
+    Diaconis–Ylvisaker power-series statement was not attempted: the three families share the atom lemma
+    `condExp_comap_nat_eq_of_setIntegral`, and each needs only its kernel algebra (two `Γ(z+1) = zΓ(z)` ratios).
