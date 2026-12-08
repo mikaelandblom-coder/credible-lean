@@ -2582,3 +2582,48 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     independent of the sum insured, i.e. shares common) and what to do when it fails.
   - Not found: what the pooled multidimensional B&G estimators estimate when cards' means, `Λⱼ`, `Sⱼ` differ
     (Finding 96); the unit-equivariance of the matrix blend is folklore, stated nowhere we saw.
+
+### 10bi. Reference check for the paper's list (2026-12-08, review item B12; OpenAlex records, open copies where they exist)
+Goal: verify every `paper/references.tex` entry that was marked unchecked, and say what of §10's "from memory" /
+"abstract only" caveats could be lifted. Method: OpenAlex (title, venue, volume, pages, abstract, `open_access`);
+`scripts/fetch_paper.sh` for open copies. All nine now carry title, venue and pages in the list.
+- **Confirmed as written** (title and venue match the claim they support, abstract read): Braun (2004), *The prediction
+  error of the chain ladder method applied to correlated run-off triangles*, ASTIN Bull. 34(2), 399–423 (Mack's method
+  for a portfolio of correlated triangles). Merz & Wüthrich (2007), *Prediction error of the chain ladder reserving
+  method applied to correlated run-off triangles*, Ann. Actuar. Sci. 2(1), 25–50 (time-series model, MSEP of N correlated
+  triangles). Diaconis & Ylvisaker (1979), *Conjugate priors for exponential families*, Ann. Stat. 7(2), 269–281
+  (posterior-linearity characterization, as §10aq says). Consonni & Veronese (1992), *Conjugate priors for exponential
+  families having quadratic variance functions*, JASA 87(420), 1123–1127 (prior on the mean; abstract starts from
+  posterior linearity). Benavent & Morales (2016), *Multivariate Fay–Herriot models for small area estimation*, CSDA 94,
+  372–390 (online 2015). Venter (1989), *A three-way credibility approach to loss reserving*, IME 8(1), 63–69 (no abstract
+  in OpenAlex; title matches the three-way description). Hamman et al. (2018) is Hamman, Pappalardo, Bence, Peacor &
+  Osenberg, *Ecosphere* 9(9), e02419: "bias ... when the estimated effect size and its weight are correlated", as §10j used it.
+- **Corrected:** Doncaster et al. (2017) is **Doncaster & Spake**, *Correction for bias in meta-analysis of
+  little-replicated studies*, Methods Ecol. Evol. 9(3), 634–644 (online 2017, print 2018). Abstract: replace each study's
+  error variance by its cross-study mean (pooled) and weight by that; matches §10j's use (Finding 35). The paper now cites
+  it as 2018.
+- **Replaced:** "Datta et al. (1991)" could not be confirmed (not in OpenAlex; no open copy; Ito & Kubokawa's reference
+  list, arXiv 1804.09941, read in full, does not cite it). Its role (multivariate Fay–Herriot with a fully unknown random-effect
+  covariance) is carried by **Fay (1987)**, *Application of multivariate regression to small domain estimation*, in Platek et al.
+  (eds), *Small Area Statistics*, 91–102, and **Datta, Day & Basawa (1999)**, *Empirical best linear unbiased and empirical
+  Bayes prediction in multivariate small area estimation*, JSPI 75, 269–279 (both from that reference list, which says this
+  situation "has been studied by Fay (1987), Fuller and Harter (1987), Datta et al. (1998)"). Datta, Day & Maiti (1998,
+  Sankhyā 60, 344–362) is the same line, not cited in the paper. The paper's row now cites Fay and Datta–Day–Basawa.
+- **Copas (1986) was misattributed:** the JRSS B 48(2), 223–237 paper is **Jones & Copas (1986)**, *On the robustness of
+  shrinkage predictors in regression to differences between past and future data* (its abstract opens "Copas (1983)
+  investigates ..."). Added to the list; the novelty row (§10ah) cites it so. Copas (1983) abstract and van Houwelingen
+  & le Cessie (1990) abstract read (OpenAlex): the shrinkage statements in §10ah hold. OpenAlex gives Copas (1983) pages
+  311–335 (without the discussion); the list keeps 311–354 (with it).
+- **Poon & Lu (2015), NAAJ 19(4), 289–310: still not read in full.** OpenAlex: closed access, no repository copy
+  (only publisher and RePEc records); the SFU thesis (Poon 2013, summit.sfu.ca, re-fetched) is the open basis and was read in
+  full in §10q. The article stays at pp. 289–293, 296–300, 304–305 (owner's screenshots, §10q). To finish it the owner would
+  need to supply pp. 294–295, 301–303, 306–310 (the appendices are in the thesis).
+- **Riegel (2026), *A chain ladder method using prior information on calendar year effects*, ASTIN Bull. 56(3), 742–769:**
+  closed access, no repository copy (OpenAlex `oa_status: closed`; not on arXiv). Abstract only, as the paper says; no
+  comparison with §8.4/§8.6 beyond the abstract is possible. It reads: log-normal Mack extension with external information
+  on the relative size of calendar-year effects, EM estimation, standard errors, industry data.
+- **Merz & Wüthrich (2007) full text:** an open repository copy exists (ETH Research Collection, reroDoc) but the ETH host is
+  not on the allowlist and `doc.rero.ch` answered 503 twice, so only the abstract was read. Not a "new here" input.
+- **Caveats in `paper.tex` §10 lifted:** "some references are from memory" (every title, venue and pages checked) and
+  "abstracts, partly from memory (§10ah)" (the three sources behind that row checked; B&G ch. 8 and Zellner/George–Foster
+  were not re-checked and are not in the row). The "abstracts" and "not read in full" qualifiers stay where they are true.

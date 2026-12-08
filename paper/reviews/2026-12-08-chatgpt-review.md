@@ -18,12 +18,7 @@ Items 7–11 (assumption list and `K = L + N`, negative weights, three-cohort ex
 
 ## B. References (catch-up chat; Default, Sonnet; Opus not needed)
 
-12. **Unchecked entries.** `paper/references.tex` has entries whose titles/venues are
-    marked unchecked; §10 says some works were read only in summary or from memory
-    (l. 3546, 3579); Riegel (2026) is cited from its abstract (l. 2446). Before any
-    submission: verify every entry (open-access copies only), read the remaining
-    closest works in full (Poon & Lu 2015: only some pages read, §10q), and remove the
-    "from memory" caveats. Riegel: a full comparison with §8.4/§8.6 if an open copy exists.
+Item 12 (unchecked references) is done and deleted (2026-12-08): all entries verified, see `studies/literature.md` §10bi. Left open, because no open-access copy exists: Poon & Lu (2015) pp. 294–295, 301–303, 306–310 (owner would have to supply them) and a full Riegel (2026) comparison; both stay stated as partly read / abstract only in the paper.
 
 ## C. Owner decisions (no chat until decided)
 
@@ -66,7 +61,7 @@ The repo already ranks the winner's curse first in §11 (l. 3598ff.), so leads 1
 ## Suggested order
 
 1. ~~A1–A6~~ done 2026-12-08.
-2. B12 references: one chat (Default, Sonnet).
+2. ~~B12 references~~ done 2026-12-08 (two sources not open-access, see B).
 3. ~~A7–A11~~ done 2026-12-08.
 4. Owner: decide C13 (split or not) before more paper growth.
 5. Research: L1 or L2 (Opus; Lean if a statement comes out of it).
