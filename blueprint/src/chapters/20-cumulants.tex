@@ -1463,6 +1463,7 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
 
 \begin{lemma}[Lyapunov's inequality]\label{lem:lyapunov}
   \lean{MeasureTheory.integral_sq_pow_three_le_of_nonneg, MeasureTheory.sq_integral_sq_le_of_nonneg,
+        MeasureTheory.sq_integral_sq_lt_of_nonneg,
         MeasureTheory.sq_integral_cube_le_of_nonneg, MeasureTheory.sq_integral_mul_le,
         MeasureTheory.sq_le_mul_of_forall_quadratic_nonneg}
   \leanok
@@ -1472,6 +1473,8 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   \leanok
   Two Cauchy--Schwarz steps (the discriminant of $t \mapsto \operatorname{E}[Y^k(Y - t)^2] \ge 0$):
   $(\operatorname{E}Y^2)^2 \le \operatorname{E}Y\operatorname{E}Y^3$ and $(\operatorname{E}Y^3)^2 \le \operatorname{E}Y^2\operatorname{E}Y^4$; multiply.
+  The first is strict in $L^3$ ($\operatorname{E}Y > 0$) unless $Y \in \{0, c\}$ a.s., $c = \operatorname{E}Y^2/\operatorname{E}Y$:
+  $\operatorname{E}Y\operatorname{E}Y^3 - (\operatorname{E}Y^2)^2 = \operatorname{E}Y\cdot\operatorname{E}[Y(Y - c)^2]$.
 \end{proof}
 
 \begin{theorem}[Claim A: $\zeta_j < Z_j$ under a common severity]\label{thm:zeta_lt_bestZ}
@@ -1547,15 +1550,19 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
 \end{proof}
 
 \begin{corollary}[Frequency-only heterogeneity: a strict but small gain]\label{thm:errVar_bestZ_lt_bs_frequency}
-  \lean{Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency}
+  \lean{Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency,
+        Credibility.VarianceBlend.errVar_bestZ_lt_bs_frequency_of_severity}
   \leanok
   With $\tau^2 = m_1^2V_\lambda$, $\gamma = m_1m_2V_\lambda$, $s = m_2E_\lambda/W$, $k = m_3E_\lambda/W$, the joint blend beats
-  Bühlmann--Straub for $\mu_j$ strictly whenever $m_2^2 \ne m_1m_3$.
+  Bühlmann--Straub for $\mu_j$ strictly whenever $m_2^2 \ne m_1m_3$. For $m_k = \operatorname{E}Y^k$ of a severity
+  $Y \ge 0$ in $L^3$ this holds by Cauchy--Schwarz (Lemma~\ref{lem:lyapunov}) unless $Y \in \{0, c\}$ a.s.
+  (\texttt{errVar\_bestZ\_lt\_bs\_frequency\_of\_severity}); for such two-point laws the gain is zero.
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:errVar_bestZ_mean_gain}
-  $\gamma s - \tau^2 k = m_1V_\lambda E_\lambda(m_2^2 - m_1m_3)/W$.
+  \uses{thm:errVar_bestZ_mean_gain, lem:lyapunov}
+  $\gamma s - \tau^2 k = m_1V_\lambda E_\lambda(m_2^2 - m_1m_3)/W$; for the severity form, $m_2^2 < m_1m_3$ is the strict
+  Cauchy--Schwarz of Lemma~\ref{lem:lyapunov}.
 \end{proof}
 
 \begin{lemma}[Less noise, same level variance]\label{lem:shrinkMse_div_lt_le}

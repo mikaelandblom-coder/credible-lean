@@ -1477,7 +1477,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    while BS on the claim counts (frequency credibility) gives 51–89%. For practice: σ̂ⱼ² as a signal about the level is
    a weak proxy for the claim count; with counts in the data, split frequency and severity. Not formalized: the
    sufficiency / Rao–Blackwell step (measure-theoretic), the Tweedie identity `Cov(μ, μᵖ)Eμᵖ = p Var μ Eμ^(2p−1)`
-   under the conjugate prior (checked for `p = 1, 2`), and `m₂² < m₁m₃` from Cauchy–Schwarz (taken as a hypothesis).
+   under the conjugate prior (checked for `p = 1, 2`), and (until 2026-12-08) `m₂² < m₁m₃` from Cauchy–Schwarz, now proved: `MeasureTheory.sq_integral_sq_lt_of_nonneg`
+   (`L³`, `E Y > 0`) and `VarianceBlend.errVar_bestZ_lt_bs_frequency_of_severity`. **Non-degeneracy is needed and exact:**
+   `m₁m₃ − m₂² = m₁·E[Y(Y − c)²]`, `c = m₂/m₁`, so equality holds iff `Y ∈ {0, c}` a.s. (e.g. a constant severity gives
+   `m₂² = m₁m₃`, zero gain). "Strict for every non-degenerate severity" above means: not a.s. `0` or `c`; an a.s. positive,
+   non-constant severity qualifies. The number-level `errVar_bestZ_lt_bs_frequency` keeps its hypothesis `m₂² ≠ m₁m₃`.
    Proved afterwards (`bs_counts_lt_totals`, any volumes, `J ≥ 2`, `m₁² < m₂`): BS on counts × m₁ has the totals' noise divided by
    `r₂ = m₂/m₁²`, so every cohort's `z` is strictly higher and the known-collective MSE is smaller by a factor in `(1, r₂]`.
 71. **The MSE of the pure premium `φ̂ψ̂` needs the severity's moments only given the counts (proved

@@ -46,7 +46,9 @@ The joint blend's gain for the mean (Finding 70):
 * `errVar_bestZ_fin_two_zero_eq_bs_sub`: its MSE for `μⱼ` is Bühlmann–Straub's minus
   `(γs − τ²k)²/((τ² + s)D)`; `errVar_bestZ_fin_two_zero_eq_bs_iff`, `_lt_bs_iff`: no gain iff
   `γ/τ² = κ̄₃/σ̄²` (e.g. Tweedie `p = 1`, any prior);
-* `errVar_bestZ_lt_bs_frequency`: a strict gain in the frequency-only world when `m₂² ≠ m₁m₃`.
+* `errVar_bestZ_lt_bs_frequency`: a strict gain in the frequency-only world when `m₂² ≠ m₁m₃`;
+  `errVar_bestZ_lt_bs_frequency_of_severity`: the same from a severity law (`m₂² ≠ m₁m₃` by
+  Cauchy–Schwarz, unless `Y ∈ {0, c}` a.s.).
 
 A variance that depends on the level (`σⱼ² = f(μⱼ)`, S115), noise given by conditional moments:
 
@@ -439,8 +441,8 @@ theorem errVar_bestZ_fin_two_zero_lt_bs_iff (τ2 γ β2 s k v : ℝ) (hs : 0 < �
 
 /-- **Frequency-only heterogeneity** (Finding 70, the world of Claim A): cohorts differ only in
 claim rate (`τ² = m₁²Vλ`, `γ = m₁m₂Vλ`, `s = m₂Eλ/W`, `k = m₃Eλ/W`). Then the joint blend beats
-Bühlmann–Straub for the mean strictly iff `m₂² ≠ m₁m₃`, which holds for every non-degenerate
-severity (`m₂² ≤ m₁m₃` by Cauchy–Schwarz). The gain is small (0.3–5% of the MSE in
+Bühlmann–Straub for the mean strictly iff `m₂² ≠ m₁m₃`, which holds for every severity not a.s. in `{0, c}`
+(`m₂² ≤ m₁m₃` by Cauchy–Schwarz; `errVar_bestZ_lt_bs_frequency_of_severity`). The gain is small (0.3–5% of the MSE in
 `notes/variance-blend.md` §8): the signal is the claim count, which `σ̂ⱼ²` only proxies. -/
 theorem errVar_bestZ_lt_bs_frequency (m₁ m₂ m₃ Elam Vlam W β2 v : ℝ) (hm₁ : 0 < m₁)
     (hE : 0 < Elam) (hV : 0 < Vlam) (hW : 0 < W) (hm : m₂ ^ 2 ≠ m₁ * m₃)
@@ -459,6 +461,33 @@ theorem errVar_bestZ_lt_bs_frequency (m₁ m₂ m₃ Elam Vlam W β2 v : ℝ) (h
     rw [← sub_eq_zero] at h; rw [← h]; ring
   have hc : m₁ * Vlam * Elam / W ≠ 0 := by positivity
   linarith [(mul_eq_zero.mp h').resolve_left hc]
+
+/-- **Frequency-only heterogeneity from the severity law** (Finding 70): the hypothesis
+`m₂² ≠ m₁m₃` of `errVar_bestZ_lt_bs_frequency` is Cauchy–Schwarz for the moments `mₖ = E Yᵏ` of a
+severity `Y ≥ 0` in `L³` with `E Y > 0` (`MeasureTheory.sq_integral_sq_lt_of_nonneg`). It needs one
+plain non-degeneracy assumption: `Y` is not almost surely `0` or `c = E Y²/E Y` (a severity that
+is a.s. positive and not a.s. constant qualifies); for such two-point laws `m₂² = m₁m₃` and the
+gain is zero (`errVar_bestZ_fin_two_zero_eq_bs_iff`). -/
+theorem errVar_bestZ_lt_bs_frequency_of_severity {Ω : Type*} [MeasurableSpace Ω] {Q : Measure Ω}
+    [IsProbabilityMeasure Q] (Y : Ω → ℝ) (hY0 : 0 ≤ Y) (hY : MemLp Y 3 Q)
+    (hm₁ : 0 < ∫ ω, Y ω ∂Q)
+    (hnd : ¬ ∀ᵐ ω ∂Q, Y ω = 0 ∨ Y ω * ∫ ω, Y ω ∂Q = ∫ ω, Y ω ^ 2 ∂Q)
+    (Elam Vlam W β2 v : ℝ) (hE : 0 < Elam) (hV : 0 < Vlam) (hW : 0 < W)
+    (hs : 0 < (∫ ω, Y ω ∂Q) ^ 2 * Vlam + (∫ ω, Y ω ^ 2 ∂Q) * Elam / W)
+    (hD : 0 < ((∫ ω, Y ω ∂Q) ^ 2 * Vlam + (∫ ω, Y ω ^ 2 ∂Q) * Elam / W) * (β2 + v)
+      - ((∫ ω, Y ω ∂Q) * (∫ ω, Y ω ^ 2 ∂Q) * Vlam + (∫ ω, Y ω ^ 3 ∂Q) * Elam / W) ^ 2) :
+    (layerMoments !![(∫ ω, Y ω ∂Q) ^ 2 * Vlam, (∫ ω, Y ω ∂Q) * (∫ ω, Y ω ^ 2 ∂Q) * Vlam;
+          (∫ ω, Y ω ∂Q) * (∫ ω, Y ω ^ 2 ∂Q) * Vlam, β2]
+        !![(∫ ω, Y ω ^ 2 ∂Q) * Elam / W, (∫ ω, Y ω ^ 3 ∂Q) * Elam / W;
+          (∫ ω, Y ω ^ 3 ∂Q) * Elam / W, v]).errVar
+      (layerMoments !![(∫ ω, Y ω ∂Q) ^ 2 * Vlam, (∫ ω, Y ω ∂Q) * (∫ ω, Y ω ^ 2 ∂Q) * Vlam;
+          (∫ ω, Y ω ∂Q) * (∫ ω, Y ω ^ 2 ∂Q) * Vlam, β2]
+        !![(∫ ω, Y ω ^ 2 ∂Q) * Elam / W, (∫ ω, Y ω ^ 3 ∂Q) * Elam / W;
+          (∫ ω, Y ω ^ 3 ∂Q) * Elam / W, v]).bestZ 0 0
+      < (∫ ω, Y ω ∂Q) ^ 2 * Vlam * ((∫ ω, Y ω ^ 2 ∂Q) * Elam / W)
+        / ((∫ ω, Y ω ∂Q) ^ 2 * Vlam + (∫ ω, Y ω ^ 2 ∂Q) * Elam / W) :=
+  errVar_bestZ_lt_bs_frequency _ _ _ Elam Vlam W β2 v hm₁ hE hV hW
+    (sq_integral_sq_lt_of_nonneg hY0 hY hm₁ hnd).ne hs hD
 
 end MeanGain
 
