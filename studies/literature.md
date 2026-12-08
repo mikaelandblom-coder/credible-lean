@@ -2506,3 +2506,34 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   CL agree (point estimates only). Not used.
 - Nothing found on the parameter error of a pattern pooled over segments as a cross-segment shock in a credibility or
   pricing fit, or on pooled versus per-segment patterns as a variance/correlation trade-off. Open access not checked; nothing fetched.
+
+### 10be. Held-out gain of a better level estimate; two 2026 ASTIN papers (2026-12-08, for Finding 65 and the deep review's A17/B4; SciSpace, abstracts only, no open-access copy fetched)
+- Finding 65 (a held-out year's score is the rule's level MSE plus a noise price that is the same for every rule, so a better
+  rule wins at most `(1 − 1/κ)·M_B/(M_B + N)` of `B`'s score; Lean `CrossFit.heldOut_gain_div_le`). Searched: prediction error
+  = estimation error + irreducible noise; efficiency bounds of BLUE over OLS (Kantorovich).
+  - Harville (1985), *Decomposition of prediction error*, JASA: prediction error of an unobserved `w` from `y` decomposed into
+    parts, one per missing piece of knowledge; components uncorrelated under conditions. **Closest** decomposition; no bound on
+    what a better estimator can win. Abstract only.
+  - Afshartous & de Leeuw (2002 report; 2005, Comm. Stat. Simul. Comput.), *Decomposition of prediction error in multilevel
+    models*: components of prediction error for a future observation in group `j`, estimated by simulation over group sizes and
+    intraclass correlations; analytic part only for bias. Abstract only.
+  - Rosset & Tibshirani (2017), random-X vs fixed-X prediction error: the extra error from random design. Not used.
+  - Kantorovich-type efficiency bounds, OLSE vs BLUE (Liu & Neudecker 1997; Liu 2000; Wang & Yang 1989; Yang 1996): bound the
+    *level* efficiency, as in Finding 19 (Bloomfield & Watson, Styan, already cited). Not used here; nothing found that turns
+    such a bound into a cap on the *held-out* gain through the common noise price.
+  - Goldberger (1962): the BLUP's gain "may be substantial"; already cited.
+  - Verdict: **new here** (row added to the paper's §10 table), read from abstracts.
+- Wen & Liu (2026), *A new credibility estimation of process variance with applications*, ASTIN Bulletin (published 2026-04-20,
+  doi 10.1017/asb.2026.10094): **real**. Credibility estimators of the process variance by constrained linear projection, known
+  and unknown hypothetical mean; affine-optimal, conditionally unbiased, consistent, asymptotically normal; applied to
+  variance-related premium principles; moment conditions only. Relevant to our noise variances `σ_j²`, but they estimate the
+  variance of one risk by an affine rule in its own and the collective's squared deviations, not the pooled or per-cell
+  `σ̂_j²` with correlation. Not cited in the paper (abstract only; no open-access copy found). A future comparison of their
+  estimator with ours (Findings 35, 38) is a lead, not a claim.
+- Riegel (2026), *A chain ladder method using prior information on calendar year effects*, ASTIN Bulletin (published
+  2026-08-10, doi 10.1017/asb.2026.10114): **real**. Log-normal Mack chain ladder extended with external information on the
+  *relative* size of calendar-year effects; EM estimation, standard errors; industry data with pronounced effects. Predecessor:
+  Riegel (2022, EAJ), incremental loss ratio method with prior calendar-year information. **Cited** in the paper, one sentence
+  in §8.4 next to Bühlmann & Moriconi (2015) (abstract only; the claim is limited to the abstract). Related, not used: Wüthrich
+  (2010, NAAJ), Salzmann & Wüthrich (2012, EAJ), Brydon & Verrall (2009), Kuang, Nielsen & Nielsen (2011): calendar-year effects
+  in chain ladder.

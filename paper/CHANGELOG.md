@@ -10,11 +10,13 @@ has the changes listed above your date. Exact differences:
 One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
+## 2026-12-08
+- Novelty table: a row for Finding 65 (a better level estimate gains little held out), after a literature check; one sentence in §8.4 citing Riegel (2026) on calendar-year effects with prior information. Wen and Liu (2026) checked and not cited.
+
+## 2026-12-07
 - External review of 2026-12-07, part A and B1--B3 done: corrected claims (the three choices are made in sequence; a negative $z_j$ needs only $b_j > 1$, so with three or more cohorts it is not a two-cohort affair; part way to the BLUP helps more than in proportion; the merge rule's $V$ is the noise variance; the cross term vanishes under joint normality of levels and noise; pooling's "one unit per cohort" needs the loss weighted by precision, or one $\sigma^2$ per unit of volume), regularity clauses (positive definite $\hat K$, full-rank $X$, $z_j \ne 1$, $\Var(\hat\mu_j - \hat\mu) > 0$), stale "not yet" claims removed, "never hurts, for every held-out $\hat z_j$", the balance counterexample with one $D$ and its volumes, limits of the pooled cumulant estimator, see-lines completed, long Lean names break in Appendix A, Appendix D relabelled (real data; simulation and real data) and its truncated lines completed, and seven new rows in the novelty table.
 - Finding 91: a pattern fitted on the pricing triangles themselves is exact within a year and first order across years, with a third-moment remainder (one sentence in "Ultimates as pricing data", concordance entry).
-
 - Title page: contact line (project repository, email).
-## 2026-12-07
 - New title: "Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean". Second-read fixes (`paper/review-2026-12-07.md` C1–C4): workers' compensation's last year "may not be fully developed" (the other three data sets are), consistently in §9 and "What is not settled"; a fitted `ρ̂` or `Ĉ` on immature data is partly pattern error (one sentence in §5 and in the checklist, Finding 91); §8.6's last sentence in plain words; the novelty caveat dropped from "What is not settled" (the "Read" column in §10 stays).
 - "What is not settled" and §8.4 "Ultimates as pricing data": the pooled-pattern factor is exact when the pattern is fitted outside the pricing cells, first order when fitted on the pricing triangles themselves (Finding 91 (iv), handbook entry on exact pattern-error moments).
 - "What is not settled": pattern error as a cross-cohort shock is no longer called unknown; it is a common factor to first order and inflates a fitted `Ĉ`/`ρ̂` (Finding 91, S143); what stays open is pooling against cohorts with different patterns.

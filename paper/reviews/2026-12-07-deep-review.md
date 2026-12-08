@@ -2,19 +2,7 @@
 
 An automated review of `paper/paper.tex` (the PDF of 2026-12-07), pasted by the owner and triaged
 in a Default chat. Page numbers are the reviewer's; line numbers are `paper/paper.tex` on that date.
-Each item: what to do, and whether it was checked. Tick items off (delete them) as a catch-up chat fixes them.
-
-## A. Fixes (checked, or plainly right): paper catch-up
-
-17. **§10 novelty table** (done 2026-12-07 for Findings 35, 38–40, 55, 63, 71–73, 76–80, 91, from the literature notes, abstracts only).
-    Still open: Finding 65 (a better level estimate gains little held out): no literature check on file; add its row only after one.
-
-## B. Check before changing
-
-4. **References the reviewer suggests:** Wen & Liu (2026), "A new credibility estimation of process
-   variance with applications"; Riegel (2026), "A chain ladder method using prior information on
-   calendar year effects". Unverified (automated reviewers can invent references). Look them up
-   (SciSpace, open access only) and log in `studies/literature.md` before citing.
+Each item: what to do, and whether it was checked. Parts A and B are done and deleted (2026-12-08); only part C remains.
 
 ## C. Research leads (owner decides; ranked by use to a pricing actuary)
 
