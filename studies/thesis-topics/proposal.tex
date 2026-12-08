@@ -292,7 +292,7 @@ frequency weighted by volume and severity by claim counts.}
  \item Split pricing (frequency predicted from the counts, severity from the claims given the
    counts) against Bühlmann--Straub on the totals: with a frequency that is Bayes (conjugate counts:
    Poisson--gamma, binomial--beta, negative binomial--beta) split never loses (Result
-   \hb{res:splitTotals}, Findings 72); for any count law it loses by at most the severity's
+   \hb{res:splitTotals}, Finding 72); for any count law it loses by at most the severity's
    heterogeneity times the frequency fit's miss of the Bayes frequency (Result
    \hb{res:splitLoss}, Finding 73).
  \item Fitting the joint $K$: the spread of the cohort estimates, corrected for their noise within
@@ -389,8 +389,8 @@ $K$ as before, a pooled pattern or one per cover. The weight of chain ladder aga
 fitted covariances, not set by hand.}
 {\item Chain ladder, Bornhuetter--Ferguson and Benktander as one credibility blend, and the best
    weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}).
- \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle with free parameters
-   (Finding 77), but has one when the parameters are shared across accident years (one shock
+ \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle when the newest year has
+   parameters of its own (it is seen in one cell; Finding 77), but has one when the parameters are shared across accident years (one shock
    covariance, one noise variance, a known pattern), and is then unbiased moment by moment
    (Finding 78, Results \hb{res:bfclPlugIn}, \hb{res:bfclPooled}); the same for MINQUE on other
    conditions (Finding 79, Result \hb{res:bfclMinque}). The pattern is known there: an estimated
@@ -616,12 +616,14 @@ details.
     it. The moments are exact for an independent pattern; with an in-sample pattern an extra term
     remains, which is not zero for older years.
   \item \textbf{The common shock does not enter the plug-in cross term} (Finding 94): with equal
-    volumes the in-sample cancellation expected from a common shock is false, and the term is
-    negative for every damping; with unequal volumes a non-normal shock enters, in the expected
+    volumes the in-sample cancellation expected from a common shock is false: the term is zero
+    under normal noise and levels, and not positive otherwise, for every damping; with unequal volumes a non-normal shock enters, in the expected
     direction but small.
   \item \textbf{Misstating the noise variance costs asymmetrically} (Finding 95): the rate's
-    error is the best one plus a square of the credibility's miss, so an additive error
-    understating the noise costs more, and a multiplicative one does iff $z < \tfrac12$.
+    error is the best one plus a square of the credibility's miss, so (Bühlmann--Straub, any
+    distribution) an additive error that understates the noise costs more than the same
+    overstating it, and for a multiplicative error understating costs more iff $z < \tfrac12$,
+    overstating iff $z > \tfrac12$.
     Unbiased inputs are not the best inputs (Finding 47).
   \item \textbf{Aggregating cells to cohort means costs exactly a quadratic form} (Finding 92):
     nothing when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs, otherwise
