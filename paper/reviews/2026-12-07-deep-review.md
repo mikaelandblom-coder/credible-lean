@@ -2,13 +2,10 @@
 
 An automated review of `paper/paper.tex` (the PDF of 2026-12-07), pasted by the owner and triaged
 in a Default chat. Page numbers are the reviewer's; line numbers are `paper/paper.tex` on that date.
-Each item: what to do, and whether it was checked. Parts A and B are done and deleted (2026-12-08); only part C remains.
+Each item: what to do, and whether it was checked. Parts A and B and lead C1 (crop breakdown test, S144) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
 
 ## C. Research leads (owner decides; ranked by use to a pricing actuary)
 
-1. **Crop breakdown test (study, Default).** §9.4: on raw 5-year crop data the one-ρ fit breaks
-   down (deviance about 3× the pool's), read as "a year effect loading by year index, not by σ̂_j;
-   not tested". Run the constant-loading shock model `C` (§8.4) on the same data.
 2. **Cost of aggregating to cohort means (Lean, Opus).** With volume shares `w_jt/w_*t` moving
    over time, the cell-level BLUP over all `J·T` cells can hedge period shocks better than the
    cohort-mean BLUP. Closed-form excess via Handbook (24); lossless under proportional volumes

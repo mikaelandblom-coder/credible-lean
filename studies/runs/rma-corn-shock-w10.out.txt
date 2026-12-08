@@ -1,0 +1,40 @@
+fit window: the 10 years before each held-out year (held out 2011–2024)
+states with ≥ 30 counties: IA 99, IL 93, IN 84, KS 75, MI 37, MN 66, MO 60, NE 86, OH 61, SD 48, TX 30, WI 55
+IA raw: BS z 0.27–0.83, cBS ρ̂ 0.382; shock const: sd 3.66 pts, τ̂ 2.48, z 0.11–1.00; shock level: sd 88% of level, τ̂ 2.43, z 0.09–0.99
+IA adj: BS z 0.27–0.82, cBS ρ̂ -0.001; shock const: sd 0.75 pts, τ̂ 1.73, z 0.12–0.99; shock level: sd 44% of level, τ̂ 1.75, z 0.12–0.98
+IL raw: BS z 0.07–0.79, cBS ρ̂ 0.241; shock const: sd 2.97 pts, τ̂ 1.71, z 0.11–1.01; shock level: sd 76% of level, τ̂ 1.65, z 0.09–0.97
+IL adj: BS z 0.19–0.92, cBS ρ̂ 0.009; shock const: sd 1.51 pts, τ̂ 2.83, z 0.12–1.00; shock level: sd 63% of level, τ̂ 2.85, z 0.12–1.00
+IN raw: BS z 0.19–0.86, cBS ρ̂ 0.445; shock const: sd 4.71 pts, τ̂ 3.09, z 0.23–1.01; shock level: sd 77% of level, τ̂ 3.04, z 0.20–1.00
+IN adj: BS z 0.33–0.93, cBS ρ̂ -0.011; shock const: sd 0.00 pts, τ̂ 3.09, z 0.23–0.99; shock level: sd 21% of level, τ̂ 3.11, z 0.23–1.00
+KS raw: BS z 0.11–0.78, cBS ρ̂ 0.404; shock const: sd 8.16 pts, τ̂ 3.83, z 0.20–1.01; shock level: sd 108% of level, τ̂ 3.88, z 0.17–1.00
+KS adj: BS z 0.22–0.89, cBS ρ̂ -0.004; shock const: sd 1.49 pts, τ̂ 4.63, z 0.06–1.00; shock level: sd 19% of level, τ̂ 4.64, z 0.06–1.00
+MI raw: BS z 0.12–0.63, cBS ρ̂ 0.341; shock const: sd 3.78 pts, τ̂ 1.77, z 0.29–1.02; shock level: sd 63% of level, τ̂ 1.68, z 0.24–0.98
+MI adj: BS z 0.22–0.78, cBS ρ̂ -0.025; shock const: sd 0.00 pts, τ̂ 1.67, z 0.23–0.98; shock level: sd 0% of level, τ̂ 1.67, z 0.23–0.98
+MN raw: BS z 0.16–0.88, cBS ρ̂ 0.357; shock const: sd 3.14 pts, τ̂ 2.58, z 0.13–1.00; shock level: sd 63% of level, τ̂ 2.51, z 0.11–0.98
+MN adj: BS z 0.22–0.92, cBS ρ̂ -0.004; shock const: sd 0.85 pts, τ̂ 2.86, z 0.07–1.00; shock level: sd 29% of level, τ̂ 2.85, z 0.07–1.00
+MO raw: BS z 0.20–0.83, cBS ρ̂ 0.329; shock const: sd 5.69 pts, τ̂ 3.66, z 0.19–1.00; shock level: sd 54% of level, τ̂ 3.61, z 0.17–0.99
+MO adj: BS z 0.31–0.90, cBS ρ̂ -0.012; shock const: sd 0.38 pts, τ̂ 3.47, z 0.26–0.99; shock level: sd 13% of level, τ̂ 3.49, z 0.26–1.00
+NE raw: BS z 0.04–0.63, cBS ρ̂ 0.501; shock const: sd 5.60 pts, τ̂ 1.99, z 0.05–1.00; shock level: sd 101% of level, τ̂ 1.89, z 0.04–0.96
+NE adj: BS z 0.18–0.90, cBS ρ̂ -0.012; shock const: sd 0.00 pts, τ̂ 2.80, z 0.10–0.99; shock level: sd 11% of level, τ̂ 2.80, z 0.10–0.99
+OH raw: BS z 0.00–0.00, cBS ρ̂ 0.607; shock const: sd 8.36 pts, τ̂ 1.55, z 0.09–0.96; shock level: sd 117% of level, τ̂ 1.32, z 0.04–0.56
+OH adj: BS z 0.24–0.81, cBS ρ̂ -0.007; shock const: sd 1.70 pts, τ̂ 3.17, z 0.07–0.98; shock level: sd 34% of level, τ̂ 3.21, z 0.07–0.97
+SD raw: BS z 0.13–0.83, cBS ρ̂ 0.437; shock const: sd 13.29 pts, τ̂ 6.38, z 0.32–1.01; shock level: sd 104% of level, τ̂ 6.40, z 0.27–1.00
+SD adj: BS z 0.33–0.94, cBS ρ̂ 0.001; shock const: sd 3.23 pts, τ̂ 7.14, z 0.32–1.00; shock level: sd 24% of level, τ̂ 7.14, z 0.32–1.00
+TX raw: BS z 0.49–0.96, cBS ρ̂ 0.184; shock const: sd 6.51 pts, τ̂ 9.44, z 0.37–1.00; shock level: sd 53% of level, τ̂ 9.41, z 0.36–1.00
+TX adj: BS z 0.48–0.95, cBS ρ̂ 0.011; shock const: sd 4.20 pts, τ̂ 9.12, z 0.30–1.00; shock level: sd 44% of level, τ̂ 9.12, z 0.30–1.00
+WI raw: BS z 0.26–0.88, cBS ρ̂ 0.331; shock const: sd 5.81 pts, τ̂ 3.79, z 0.43–1.00; shock level: sd 62% of level, τ̂ 3.69, z 0.36–0.94
+WI adj: BS z 0.41–0.93, cBS ρ̂ -0.013; shock const: sd 0.00 pts, τ̂ 4.46, z 0.34–0.98; shock level: sd 14% of level, τ̂ 4.47, z 0.34–0.98
+
+squared error, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                        pool            own             BS        cBS r=0            cBS     cBS pooled           BLUP  sh const/pool   sh const/cty  sh level/pool   sh level/cty   cBLUP pooled   shBLUP const   shBLUP level
+  raw abs         100.0 ±0.7     102.0 ±1.9      98.7 ±0.0      97.4 ±1.3     100.9 ±5.8      96.2 ±3.6    118.6 ±11.6      98.4 ±0.5    199.7 ±97.1     102.9 ±6.5     104.3 ±6.7     105.6 ±8.6    199.8 ±97.2    120.5 ±12.0
+  raw rel         100.0 ±4.7    111.5 ±10.3      95.3 ±0.0      95.3 ±0.6     100.8 ±3.8     103.4 ±6.5    342.5 ±93.5      96.5 ±2.6      98.9 ±3.0      97.8 ±1.7      99.7 ±2.5    173.3 ±40.6     100.0 ±3.8     105.5 ±7.1
+  adj abs         100.0 ±1.5     102.4 ±0.9      98.7 ±0.0      99.0 ±0.9      98.9 ±1.0      98.7 ±0.0      98.8 ±1.2      98.9 ±0.1      98.6 ±1.4      98.3 ±2.3      98.8 ±2.7      98.5 ±0.2      98.6 ±1.4     105.3 ±7.0
+  adj rel         100.0 ±5.9    128.4 ±12.4     102.3 ±0.0      99.8 ±2.4      99.8 ±2.4     102.5 ±0.1     100.3 ±2.1     103.2 ±0.4     101.3 ±1.8     102.3 ±0.3      99.2 ±2.6     103.0 ±0.5     101.2 ±1.9     103.8 ±0.9
+
+Poisson deviance, liability-weighted, all states and held-out years, pool = 100;  (± SE of the difference to BS, years as replicates)
+                        pool            own             BS        cBS r=0            cBS     cBS pooled           BLUP  sh const/pool   sh const/cty  sh level/pool   sh level/cty   cBLUP pooled   shBLUP const   shBLUP level
+  raw abs         100.0 ±0.7     103.3 ±2.4      99.0 ±0.0      98.6 ±2.1    126.9 ±17.4    107.3 ±12.5   723.4 ±197.8      98.9 ±0.8    128.3 ±16.7    125.5 ±16.6    274.2 ±73.7   409.0 ±161.0    129.2 ±16.9    405.0 ±89.2
+  raw rel         100.0 ±1.8     109.8 ±7.2      97.7 ±0.0      98.6 ±0.5     109.5 ±4.6    119.2 ±17.8   722.8 ±188.8      98.4 ±2.2     102.1 ±3.5     101.1 ±1.2     103.8 ±2.3   404.8 ±115.4     103.7 ±4.2     109.7 ±7.2
+  adj abs         100.0 ±1.8     104.5 ±1.9      99.4 ±0.0     101.2 ±1.9     101.1 ±2.0      99.3 ±0.1     101.4 ±2.6      99.6 ±0.1     102.4 ±3.2     102.9 ±5.5     104.0 ±5.8      99.4 ±0.5     102.4 ±3.2    149.9 ±30.4
+  adj rel         100.0 ±5.3     113.5 ±5.5      99.1 ±0.0      99.7 ±0.4      99.8 ±0.4      99.2 ±0.0     100.0 ±0.4      99.6 ±0.2     102.5 ±0.9     100.8 ±0.5     100.8 ±1.2      99.4 ±0.2     102.5 ±0.9     103.4 ±1.3

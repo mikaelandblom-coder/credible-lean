@@ -3159,7 +3159,7 @@ whose cohorts share local shocks: weather hits neighbouring counties
 together. RMA itself rates a county by Bühlmann's factor against the counties
 that border it (Coble et al.\ 2010), and Schnapp et al.\ (2000) proposed a
 spatial credibility with the same two kinds of dependence as below
-(\study{106}, \study{107}, \study{108}).
+(\study{106}, \study{107}, \study{108}, \study{144}).
 \begin{itemize}
   \item \emph{Correlated noise between cohorts is real, and local.} After each
     state's year index is divided out, the noise of counties less than 50~km
@@ -3184,7 +3184,14 @@ spatial credibility with the same two kinds of dependence as below
     data and expects the rest to cancel in a mean weighted by $\hat\sigma_j$
     (\hb{res:blup_equicorr}{28}). A year effect loads by the year's index, not by
     $\hat\sigma_j$, and over five years it does not average out, so the own data
-    are trusted far too much (our reading; not tested separately).
+    are trusted far too much. Refitted with the shock model of
+    Section~\ref{sec:factor} (a shock that does not shrink with volume, the same
+    loading for every county, one process variance; \hb{res:shock}{69}), the same raw
+    five-year data do not break down: deviance 100 against the pool's 100, as
+    Bühlmann--Straub (\study{144}). With a process variance per county, or a loading
+    proportional to the county's level, the breakdown returns (deviance 150--520), so
+    the weak point is the one-$\rho$ shape with per-county variances, and a year index
+    is not repaired by loading it on the level.
   \item \emph{Modelling the correlation does not pay next year.} A noise
     correlation that decays with distance, fitted per pair (range about
     50~km), ties Bühlmann--Straub held out, and so does its best linear
