@@ -2037,6 +2037,9 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \begin{caveat}
   Split need not beat unsplit: it loses when layer levels move together with comparable noise (Finding 52).
 \end{caveat}
+\use Unit-free: measured in amounts or in shares of a sum insured ($\mu\mapsto D\mu$, $D$ invertible) the blend is $DZ^*D^{-1}$ and the error covariance $D(\cdot)D^{\mathsf T}$, so with known moments both give the same premium; the choice matters only for which moments are common across cards (Finding 96).
+  \lean{Credibility.VecBlendMoments.bestZ_conj}
+  \lean{Credibility.VecBlendMoments.errVar_conj}
 
 \begin{result}[Estimating the layer moments]\label{res:layerEstimation}
   Cells $X_{jt} \in \mathbb R^P$ with one volume $v_{jt}$ for all layers, $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda + \delta_{ts}S/v_{jt})$,
@@ -2054,6 +2057,11 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \begin{caveat}
   Needs one volume per cell (e.g.\ the coverage); per-layer volumes bias $\hat S$ (Finding 59). Unbiased $\hat\Lambda$ is
   not PSD in every sample, the plug-in's price is Result~\ref{res:layerPrice}.
+\end{caveat}
+\begin{caveat}
+  Pool only cards with the same layer means. If the cards' limits fall inside a layer, their means $m_j$ differ and, with $w_j = v_j/v$, $D = \sum_j w_j(1 - w_j)$, $\bar m = \sum_j w_j m_j$, $\mathbb E\hat S$ is the average of the $S_j$ weighted by $|T_j| - 1$ while $\hat\Lambda$ gains $D^{-1}\sum_j w_j(m_j - \bar m)(m_j - \bar m)^{\mathsf T}$: the limit is read as level variance and every $\hat z$ on that layer is too high. Cut at the limits or put the tier in the tariff (Finding 96).
+  \lean{Credibility.LayerEstimation.Hetero.withinS_integral}
+  \lean{Credibility.LayerEstimation.Hetero.lambdaHat_integral}
 \end{caveat}
 
 \begin{result}[The price of fitted layer moments]\label{res:layerPrice}
@@ -2838,6 +2846,11 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight}
   \lean{Credibility.Model.cellCov_posDef}
   \item[{94. In-sample shock cancellation fails for equal volumes.}] With equal volumes and a common shock, the shock never enters the plug-in cross term $E[AB]$ of Result~\ref{res:plugIn}: $J\,E[AB] = E[(\hat z - z)Q]$ with $Q$ free of the shock, so normal noise and levels give $0$ for any shock law. To first order $E[AB] \approx -(J-1)\tau^4v'[\kappa_e v' + \kappa_u(v'+h)]/(J^2(\tau^2+v')(\tau^2+v'+h)^2)$, $h = (1-\theta)\rho v$, which is $\le 0$ for every damping $\theta$ when the kurtoses are $\ge 0$. With unequal volumes a non-normal shock enters through its sample variance in $\hat\Sigma$: a negative term growing with $\theta$, a few percent of the floor, small next to the bias damping puts into $E B^2$; normal laws still give $0$ (simulation and first-order algebra, S146, S147; not in Lean).
+  \item[{96. Sums insured: pooled $\hat\Lambda$ reads the limit as level variance; the matrix blend is unit-free.}] Cards whose limits fall inside a layer have different layer means $m_j$: $\mathbb E\hat S = \sum_j(|T_j| - 1)S_j/\sum_j(|T_j| - 1)$ stays unbiased for the average noise, but $\mathbb E\hat\Lambda$ adds $D^{-1}\sum_j w_j(m_j - \bar m)(m_j - \bar m)^{\mathsf T}$ (Result~\ref{res:layerEstimation}); the blend itself is the same in amounts or shares (Result~\ref{res:layers}). Remedy: cut at the limits, or take the limit out in the tariff.
+  \lean{Credibility.VecBlendMoments.bestZ_conj}
+  \lean{Credibility.VecBlendMoments.errVar_conj}
+  \lean{Credibility.LayerEstimation.Hetero.withinS_integral}
+  \lean{Credibility.LayerEstimation.Hetero.lambdaHat_integral}
 \end{description}
 
 \end{document}
