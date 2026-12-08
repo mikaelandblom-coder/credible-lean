@@ -2,14 +2,10 @@
 
 An automated review of `paper/paper.tex` (the PDF of 2026-12-07), pasted by the owner and triaged
 in a Default chat. Page numbers are the reviewer's; line numbers are `paper/paper.tex` on that date.
-Each item: what to do, and whether it was checked. Parts A and B and lead C1 (crop breakdown test, S144) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
+Each item: what to do, and whether it was checked. Parts A and B, lead C1 (crop breakdown test, S144) and lead C2 (cost of aggregating to cohort means, Finding 92) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
 
 ## C. Research leads (owner decides; ranked by use to a pricing actuary)
 
-2. **Cost of aggregating to cohort means (Lean, Opus).** With volume shares `w_jt/w_*t` moving
-   over time, the cell-level BLUP over all `J·T` cells can hedge period shocks better than the
-   cohort-mean BLUP. Closed-form excess via Handbook (24); lossless under proportional volumes
-   `w_jt = u_j p_t` or no cross-cohort correlation (conjecture).
 3. **Price `b_j ≥ 0` (study, then maybe Lean).** Constraining the portfolio weights removes
    `z_j < 0` for every `J`; compare against correlation damping on `K̂` in short, near-singular
    histories.

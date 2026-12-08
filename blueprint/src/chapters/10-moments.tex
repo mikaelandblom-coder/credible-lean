@@ -1053,6 +1053,99 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $X^T(Ac^*) = x_0$ by Lemma~\ref{lem:Blup_aggregate}. Corollary~\ref{cor:Blup_eq_of_normal} gives $Ac^* = d^*$.
 \end{proof}
 
+\begin{definition}[Cells and their aggregation to cohort means]\label{def:cellCov}
+  \lean{Credibility.Model.cellCov, Credibility.Model.aggMat, Credibility.Model.cohortInd,
+        Credibility.Model.cellTarget}
+  \leanok
+  \uses{def:obsCov}
+  The cells $\mu_{jt}$ have covariance $\bar K$ (Definition~\ref{def:obsCov}), indexed by $J \times T$,
+  and covariances $\tau^2\delta_{jk}$ with the level $\mu_k$. The cohort means are $A^T\mu$ with
+  $A_{(j,t),k} = a_{jt}\delta_{jk}$ (eq.~(22)); $B_{(j,t),k} = \delta_{jk}$ is the cohort indicator.
+\end{definition}
+
+\begin{lemma}[Aggregating the cells gives the thesis's moments]\label{lem:cellCov_aggregate}
+  \lean{Credibility.Model.sum_a, Credibility.Model.aggMat_transpose_mul_cellCov_mul_aggMat,
+        Credibility.Model.aggMat_transpose_mul_cohortInd,
+        Credibility.Model.aggMat_transpose_mulVec_cellTarget,
+        Credibility.Model.aggMat_transpose_mul_replicateCol,
+        Credibility.Model.aggMat_mulVec_injective, Credibility.Model.K_posDef_of_cellCov}
+  \leanok
+  \uses{def:cellCov, def:K}
+  $A^T\bar KA = K$ (eq.~(21)), $A^TB = I$, $A^T\ell_k = \tau^2e_k$, $A^T1 = 1$; so $A$ is injective and
+  $\bar K \succ 0$ implies $K \succ 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The weights of each cohort sum to one; the rest is expanding the sums.
+\end{proof}
+
+\begin{lemma}[The cells' covariance is positive definite]\label{lem:cellCov_posDef}
+  \lean{Credibility.Model.dotProduct_cellCov_mulVec, Credibility.Model.cellCov_posDef}
+  \leanok
+  \uses{def:cellCov}
+  $x^T\bar Kx = \sum_t y_t^T\rho\,y_t + \tau^2\sum_j(\sum_t x_{jt})^2$ with $y_{t,j} = \sigma_{jt}x_{jt}$,
+  so $\bar K \succ 0$ when $\rho \succ 0$. With $\rho$ only semidefinite (enough for $K$) the cells can
+  be singular: two perfectly correlated cohorts over two periods.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Some $x_{jt} \ne 0$ makes $y_t \ne 0$, so its $\rho$-form is positive and the other terms are $\ge 0$.
+\end{proof}
+
+\begin{theorem}[The exact price of aggregating to cohort means]\label{thm:cohortMeans_price}
+  \lean{Credibility.Model.predMse_cohortMeans_eq_cells_add}
+  \leanok
+  \uses{def:cellCov}
+  Any unbiased rule $c$ ($\sum_j c_j = 1$) on the cohort means predicts $\mu_k$ with the error of
+  the best predictor $d^*$ from the cells plus exactly $(Ac - d^*)^T\bar K(Ac - d^*)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_aggregate, lem:cellCov_aggregate}
+  Theorem~\ref{thm:Blup_aggregate} with the aggregation $A$ and Lemma~\ref{lem:cellCov_aggregate}.
+\end{proof}
+
+\begin{lemma}[$\bar KA$ is constant over a cohort's periods]\label{lem:cellCov_mul_aggMat}
+  \lean{Credibility.Model.cellCov_mul_aggMat_apply, Credibility.Model.cellCov_mul_aggMat_apply_eq}
+  \leanok
+  \uses{def:cellCov}
+  $(\bar KA)_{(i,t),j} = \sigma_{it}\sigma_{jt}\rho_{ij}a_{jt} + \tau^2\delta_{ij}
+  = \rho_{ij}\,(\sigma_{it}/\sigma_{jt})\,(\sum_s\sigma_{js}^{-2})^{-1} + \tau^2\delta_{ij}$, which does not
+  depend on $t$ when $\sigma_{it}/\sigma_{jt}$ does not for every pair with $\rho_{ij} \ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $a_{jt} = \sigma_{jt}^{-2}/\sum_s\sigma_{js}^{-2}$.
+\end{proof}
+
+\begin{theorem}[Cohort means lose nothing when the noise keeps its shape]\label{thm:cohortMeans_lossless}
+  \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight,
+        Credibility.Model.predMse_blupWeight_eq_cells}
+  \leanok
+  \uses{def:cellCov}
+  If $\sigma_{it}/\sigma_{jt}$ does not depend on $t$ for every pair with $\rho_{ij} \ne 0$
+  (uncorrelated cohorts, or proportional volumes $w_{jt} = u_jp_t$), the best linear unbiased
+  predictor of $\mu_k$ from the cells is the thesis's best predictor on the cohort means, lifted:
+  $d^* = A\,d^*_K$, with the same error.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_aggregate_lift, lem:cellCov_mul_aggMat, lem:cellCov_aggregate,
+    lem:Core_blupWeight_eq_blup}
+  By Lemma~\ref{lem:cellCov_mul_aggMat}, $\bar KA = BN$; also $\ell_k = B(\tau^2e_k)$, $1 = B1$ and
+  $A^TB = I$, so Theorem~\ref{thm:Blup_aggregate_lift} applies; Lemma~\ref{lem:cellCov_aggregate}
+  identifies the aggregated problem with $(K, 1, \tau^2e_k)$, whose solution is the one of
+  Lemma~\ref{lem:Core_blupWeight_eq_blup}.
+\end{proof}
+
+\begin{remark}[Finding 92: the cost of aggregating cells to cohort means]\label{rem:cohortMeans}
+  Theorem~\ref{thm:cohortMeans_price} is exact for any volumes. Outside the condition of
+  Theorem~\ref{thm:cohortMeans_lossless} the price is positive in the examples computed: crossing
+  shares $w = (1, 4; 4, 1)$ cost $3\%$, $20\%$, $152\%$ of the cells' error at $\rho = 0.3, 0.6, 0.9$;
+  a cohort growing $20\%$ a year against a flat one over five years costs under $1\%$ at
+  $\rho \le 0.6$. Open: the converse, and the price with fitted moments.
+\end{remark}
+
 \begin{remark}[Finding 89: estimated ultimates as pricing data]\label{rem:ultimates_pricing}
   A pricing step on accident years' ultimates $x = GD$ is a predictor from aggregated data, so
   Theorem~\ref{thm:Blup_aggregate} prices it, with moments $GK_DG^T$ (not ``true loss ratio plus an

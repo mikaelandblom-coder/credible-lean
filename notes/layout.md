@@ -10,6 +10,7 @@ to find which file holds a topic; each file's module docstring has the details a
   `TwoCohorts` (§2.7, eq. 32), `Expectation` (§2.8, expectation of quadratic
   estimators), `Estimation` (§2.8, eqs. 37–41), `Balance` (§2.9).
 - Unequal lengths `Tⱼ`: `Unequal`, `UnequalEstimation`, `UnequalMoments`.
+- Cells vs cohort means: `CohortMeans` (the cell covariance `K̄` over `J × T`, `K̄ ≻ 0` from `ρ ≻ 0`; the exact price of aggregating to cohort means; lossless when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs; Finding 92).
 - Moment layer: `CoreMoments`, `Moments`, `RandomWeights`, `Cumulants`
   (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `VcKappa` (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).

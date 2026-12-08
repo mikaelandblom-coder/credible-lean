@@ -29,6 +29,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 36 | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved |
 | 18 | Exact price of the blend against the BLUP; when they coincide | proved |
 | 45 | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved |
+| 92 | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly |
 
 **Ignoring or fitting correlation**
 
@@ -2136,4 +2137,19 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
    **Not covered:** cohorts whose true patterns differ (pooling then adds a bias, the price of the smaller variance); the diagonal split of the pattern error between `Ĉ_jj`
    and `ŝ_j²`; a calendar effect on the latest diagonal (Finding 88), which is a real common shock with the same time profile and is not separated from this one here.
-
+92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).
+   *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
+   predictor from all `J·T` cells, covariance `K̄` of eq. (16), hedge the period's correlated noise better?
+   *Proved (distribution-free):* (i) any unbiased rule `c` on the cohort means predicts `μₖ` with the cell-level BLUP's error plus exactly `(Ac − d*)ᵀK̄(Ac − d*)`,
+   `A` the aggregation (`Model.predMse_cohortMeans_eq_cells_add`, an instance of Handbook `res:blup`). (ii) **Lossless** when `σᵢₜ/σⱼₜ` does not depend on `t` for
+   every pair with `ρᵢⱼ ≠ 0`: then the cell-level BLUP *is* the thesis's BLUP on the cohort means, lifted (`d* = A·blupWeight K (τ²I) k`), with the same MSE
+   (`Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells`). This covers both cases of the conjecture: `ρᵢⱼ = 0` off the diagonal, and
+   proportional volumes `wⱼₜ = uⱼpₜ` with `σⱼₜ² = sⱼ²/wⱼₜ`. The reason: `K̄A` is then constant over each cohort's periods, so Core's lifting lemma applies.
+   (iii) `K̄ ≻ 0` needs `ρ ≻ 0`; `ρ ⪰ 0` (enough for `K`, Finding 1) is not: two perfectly correlated cohorts with two periods give a singular `K̄`
+   (`Model.cellCov_posDef`).
+   *Numerical (exact, from (i); `τ² = s² = 1`, target cohort 1):* the condition is sharp in these examples: crossing shares `w = (1, 4; 4, 1)` cost 3.4% / 20% / 152% of
+   the cell-level MSE at `ρ = 0.3 / 0.6 / 0.9`, `(1, 9; 9, 1)` 6% / 35% / 270%; proportional `(1, 2; 2, 4)` and `ρ = 0` cost 0. Realistic drift is cheap: one
+   cohort growing 20% a year against a flat one over five years costs 0.16% / 0.91% at `ρ = 0.3 / 0.6`; `(1, 1.5; 1.5, 1)` 0.4% / 2.2%.
+   *For practice:* with known moments, keep the cohort means unless shares swing strongly *and* cohorts are highly correlated; the cell-level BLUP's gain comes from
+   differencing out a period's correlated noise, which needs a well-fitted `ρ` at the cell level.
+   **Not proved:** the converse (lossless only under the condition) for every `J`, `T`; the cost with fitted moments.

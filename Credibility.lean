@@ -99,3 +99,4 @@ import Credibility.CrossedPoolWeights
 import Credibility.CrossedPoolNormal
 import Credibility.CrossedSmall
 import Credibility.YearEffect
+import Credibility.CohortMeans
