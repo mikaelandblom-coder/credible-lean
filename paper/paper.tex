@@ -2661,7 +2661,10 @@ two prices, so the split never loses to any price in this family, the totals'
 Bühlmann--Straub included (\hb{res:splitTotals}{92}, \finding{72}; for every
 distribution, given that frequency). That expected rate is
 the Bühlmann--Straub frequency when it is affine in $N$, which is the
-conjugate case: Poisson--gamma, binomial--beta, negative binomial--beta.
+conjugate case: Poisson--gamma, binomial--beta, negative binomial--beta (for
+these three the affine posterior mean is itself proved in Lean, \finding{72};
+the negative binomial needs a beta shape above 1, or the rate has no mean;
+COM-Poisson stays an assumption).
 There the split with Bühlmann--Straub frequency never loses to the totals; in Poisson--gamma the two prices coincide exactly when
 $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$, the severity's relative
 spread of levels against the frequency's, scaled by the noise (\study{116}, exact
@@ -3681,7 +3684,9 @@ Section~\ref{sec:beyond} holds what is proved. Open: the classical fact that in
 exponential dispersion families with conjugate priors the linear credibility
 estimator is the Bayes predictor (Jewell 1974), so the best linear rule is then
 the best rule. \finding{70} and~\finding{72} use it as a hypothesis
-(an affine posterior mean), not as a proved statement about the families; and intervals for a single cohort's rate that keep their
+(an affine posterior mean), not as a proved statement about the families (the
+posterior means of Poisson--gamma, binomial--beta and negative binomial--beta
+are proved one by one, \finding{72}); and intervals for a single cohort's rate that keep their
 coverage, which the average error cannot give
 (Section~\ref{sec:moments}).
 
@@ -4137,7 +4142,11 @@ definitions or steps of a derivation.
     The split never loses to a price $f(N) + g(N)T$ given the expected rate,
     and conjugate frequencies: \hb{res:splitTotals}{92} ·
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine},
-    \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}. The price of
+    \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}. The conjugate
+    posterior means (\finding{72}, distribution layer) ·
+    \lean{Credibility.FreqSev.condExp_rate_eq_poissonGamma},
+    \lean{Credibility.FreqSev.condExp_eq_binomialBeta},
+    \lean{Credibility.FreqSev.condExp_eq_negBinomialBeta}. The price of
     a frequency that misses: \hb{res:splitMiss}{93} ·
     \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}.
     The most the split can lose to the totals, for every count law

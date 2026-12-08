@@ -2163,16 +2163,20 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
   \]
   when $\hat\varphi = \mathbb E[\varphi \mid N]$, so the product never loses. That holds when this
   posterior mean is affine in $N$, i.e.\ with a conjugate prior: Poisson--gamma $(\alpha + N)/(\beta + W)$,
-  binomial--beta, negative binomial (size $\propto$ exposure)--beta, COM-Poisson with $\nu$ known.
+  binomial--beta $(a + N)/(a + b + m)$, negative binomial (size $\propto$ exposure)--beta
+  $r(b + N)/(a + rW - 1)$, COM-Poisson with $\nu$ known (this one assumed, not proved).
   Poisson--gamma: equal to the totals price iff $\mathrm{CV}(\psi) = \mathrm{CV}(\varphi)\,\sigma/m_Y$.
   \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
   \lean{Credibility.FreqSev.integral_sq_sub_le_affine_of_condExp}
   \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}
+  \lean{Credibility.FreqSev.condExp_rate_eq_poissonGamma}
+  \lean{Credibility.FreqSev.condExp_eq_binomialBeta}
+  \lean{Credibility.FreqSev.condExp_eq_negBinomialBeta}
 \end{result}
 \use With roughly gamma-shaped heterogeneity, price frequency and severity separately and multiply.
 \begin{caveat}
   Not for a non-conjugate prior: Poisson counts with a two-point prior (5\% of cohorts at $5.4\times$ the rate) give totals
-  $3\%$ better, negative binomial counts with a gamma prior $0.3\%$ (Finding 72). Conjugacy itself is not formalized.
+  $3\%$ better, negative binomial counts with a gamma prior $0.3\%$ (Finding 72). Conjugacy is proved in Lean for Poisson--gamma, binomial--beta and negative binomial--beta (the last needs $a > 1$); COM-Poisson is not.
 \end{caveat}
 
 \begin{result}[The price of a frequency that misses]\label{res:splitMiss}
@@ -2779,7 +2783,7 @@ which has the details. The paper explains each where it belongs.
   \item[{71. The MSE of the pure premium needs the severity's moments only given the counts.}] Exact formula for separate linear predictors, no third or fourth moments of both blocks (Result~\ref{res:purePremiumMse}); against the totals the product never lost in 324 worlds, not proved in general.
   \lean{Credibility.FreqSev.mse_purePremium}
   \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_of_c_eq_neg}
-  \item[{72. Split frequency $\times$ severity beats the totals under conjugate counts; the span cannot lose.}] With a frequency posterior mean affine in $N$ (Poisson--gamma, binomial--beta, \dots), $\mathrm{MSE}(c_0 + c_1T) = \mathrm{MSE}(\hat\varphi\hat\psi) + \mathbb E(\hat\varphi\hat\psi - c_0 - c_1T)^2$ (Result~\ref{res:splitTotals}); a non-conjugate prior can reverse it (1.027), and so can the best affine frequency in $(N, Z)$ with zero-inflated counts and $\mathrm{CV}(\lambda) \ge 2$ (1.016, Result~\ref{res:splitMiss}). The best linear predictor in $\{1, T, \hat\psi, Z\hat\psi\}$ beats split, totals and every blend (0.927 in that world; Result~\ref{res:priceSpan}).
+  \item[{72. Split frequency $\times$ severity beats the totals under conjugate counts; the span cannot lose.}] With a frequency posterior mean affine in $N$ (Poisson--gamma, binomial--beta, negative binomial--beta: conjugacy proved in Lean; COM-Poisson open), $\mathrm{MSE}(c_0 + c_1T) = \mathrm{MSE}(\hat\varphi\hat\psi) + \mathbb E(\hat\varphi\hat\psi - c_0 - c_1T)^2$ (Result~\ref{res:splitTotals}); a non-conjugate prior can reverse it (1.027), and so can the best affine frequency in $(N, Z)$ with zero-inflated counts and $\mathrm{CV}(\lambda) \ge 2$ (1.016, Result~\ref{res:splitMiss}). The best linear predictor in $\{1, T, \hat\psi, Z\hat\psi\}$ beats split, totals and every blend (0.927 in that world; Result~\ref{res:priceSpan}).
   \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine}
   \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}
   \lean{Credibility.FreqSev.span_le_split_and_totals}
