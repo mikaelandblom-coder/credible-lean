@@ -3689,6 +3689,30 @@ level (Ohlsson 2008 iterates), and the log scale.
     positive definiteness, its moments) needs proving.
 \end{itemize}
 
+\paragraph{Open items from the studies.}
+
+Appendix~\ref{app:studies} marks each study as proved, partly proved or open. The open or partly open
+ones not named above, each with the statement that is missing:
+\begin{itemize}
+  \item \emph{In-sample shock cancellation} (\study{13}, the one hypothesis H4): that a $\hat\Sigma$ fitted
+    on the same years as the means covaries with this draw's shock, by the cross term of
+    \hb{res:plugIn}{39}; the sign of that term as the damping varies is the first step.
+  \item \emph{Error estimates for the fit} (\study{19}, \study{23}, \study{25}): the jackknife error
+    is right on average within about 15\% and has no shock term, and nothing on it is in Lean; SURE is unbiased
+    with known noise variances (\hb{res:givenLevel}{22}), and with $\hat\Sigma$ plugged in it is open.
+  \item \emph{Heavy tails and corrections to the weights} (\study{42}, \study{80}, \study{101}): a rule for the
+    correlation that needs no fourth cumulant; why the unbiased $W_j$ (\finding{47}) worsens the rates; why
+    a variance per cohort beats the pooled one at equal $\sigma_j$ (\finding{57}, second order).
+  \item \emph{Two rules of thumb without a condition} (\study{59}, \study{83}): when the OBP mean beats
+    weights proportional to $z$ with known parameters; clipping an in-sample $\hat z_j$
+    (held-out is settled, \finding{36}).
+  \item \emph{Reserving} (\study{137}, \study{143}): pricing with the Core BLUP whose year persistence is
+    fitted, with its excess over the oracle as a quadratic form in the weight error, tested on CAS paid;
+    a standard error for the counts-times-severity ultimate (a delta method, not done; the app shows none);
+    pooled against per-cohort development patterns when the true patterns differ (the loading under
+    equal loadings is a sketch).
+\end{itemize}
+
 \see{\hb{res:blup}{24} ·
 \app{Regions: Fits} (``BLUP'') ·
 \file{notes/crossed-2x2.md}, \file{notes/roadmap.md}, \file{notes/xol-blend.md},

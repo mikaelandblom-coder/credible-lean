@@ -11,6 +11,7 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 ## 2026-12-08
+- §11: new paragraph "Open items from the studies" listing the open or partly open studies not named elsewhere (S13/H4, S19, S23, S25, S42, S59, S80, S83, S101, S137, S143, counts $\times$ severity SE).
 - Novelty table: a row for Finding 65 (a better level estimate gains little held out), after a literature check; one sentence in §8.4 citing Riegel (2026) on calendar-year effects with prior information. Wen and Liu (2026) checked and not cited.
 
 ## 2026-12-07

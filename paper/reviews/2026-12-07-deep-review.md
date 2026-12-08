@@ -24,5 +24,3 @@ Each item: what to do, and whether it was checked. Parts A and B are done and de
 6. Lower value, not proposed: Jewell (1974) in Lean; positioning the Lean work against Mathlib;
    generic perturbation bounds for `c_j`, `d*_jj`; Fisher-z / rank variance proxies for ρ̂ under
    infinite kurtosis (S42) unless S42 matters in practice.
-7. §11 omits several open items from Appendix D (H4/S13; S19, S23, S25, S42, S59, S80, S83, S101;
-   reserving: T7/S137, counts × severity SE, pattern pooling S143). Add a short list.
