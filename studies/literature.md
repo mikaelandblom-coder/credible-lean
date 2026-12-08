@@ -2571,3 +2571,14 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     works at second order in the estimator's distribution.
   - Shift vs best balanced correction: Wang, Fuller & Qu (2008) (already §G7b); no world-free relative bound in the
     literature either; the counterexample of Finding 16's 2026-12-08 note is new.
+
+### 10bh. Sums insured, limits and layers (2026-12-08, for Finding 96 and `notes/sums-insured.md`; SciSpace, abstracts only)
+  - Klugman (1990), *Credibility for increased limits*, IME: severity differs by limit and lower-limit data
+    cannot give sample means at higher limits; credibility across limits. The ragged-grid problem of the note's item 4.
+  - Clark (2011), *Credibility for a tower of excess layers* (CAS): minimum-variance multi-factor blend using lower
+    layers' experience for an upper one; the matrix blend of `Layers` in reinsurance form.
+  - Mack & Fackler (2003), *Exposure-rating in liability reinsurance*: liability claim sizes do not scale with the
+    sum insured (amounts common); Parodi (2020, ASTIN), property exposure rating's scalability (damage ratio
+    independent of the sum insured, i.e. shares common) and what to do when it fails.
+  - Not found: what the pooled multidimensional B&G estimators estimate when cards' means, `Λⱼ`, `Sⱼ` differ
+    (Finding 96); the unit-equivariance of the matrix blend is folklore, stated nowhere we saw.

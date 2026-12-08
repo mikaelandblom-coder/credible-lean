@@ -410,12 +410,16 @@ layers above it: the layers of a cover with a low sum insured are empty, so a pa
 fitted per layer pools only the covers that reach it. Then check: is a layer defined by
 amounts, or as a share of the cover's sum insured? The first mixes covers within a layer and gives
 claims at the limit (the same amount for many claims), the second gives every cover the same
-layers. Is the paid amount of full-limit claims a mass point, and does it break the
-variance proportional to volume that the noise fit assumes? Reading the noise from the
-data (Findings 84--87) is the first thing to check.}
+layers. With known moments the choice does not change the premium; it decides which moments are
+common across cards, and a pattern or $\hat\Lambda$ pooled over cards whose limits fall inside a
+layer mixes them (Finding 96; \texttt{notes/sums-insured.md}). The full-limit claims are a mass
+point, but it does not break the variance proportional to volume: a layer's noise is a compound sum
+of band pieces, proportional to volume whatever the size law (Result \hb{res:bandCov}); it changes
+the fourth moments only. Reading the noise from the data (Findings 84--87) is still the first thing
+to check.}
 {Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPlugIn}, \hb{res:bfclPooled},
 \hb{res:bfclMinque}, \hb{res:ultErr}, \hb{res:ultSE}, \hb{res:ultPricing}, \hb{res:ultCL},
-\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings 76--79, 83--89, 91; Gisler and
+\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings 76--79, 83--89, 91, 96; Gisler and
 W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
 
 \section{Other approaches worth considering}\label{sec:other}
@@ -520,10 +524,16 @@ per coverage, chosen by cross-validation (studies S109--S111). Check the level s
 (Finding 65): if one cover dominates the cards' claims, the total gains little from the split, but
 a small cover priced on its own may. The covers have their own sums insured, so the layers are
 not alike across covers: a claim stops inside a layer, a layer above a cover's limit is empty,
-and the claims at the limit pile up at one amount. Cut the layers as shares of the sum insured or
-in amounts, and the moments $\Lambda$ and $S$ of an empty or nearly empty layer are not
-estimable; the matrix blend should then run on the layers a cover reaches (a smaller $P$ per
-cover; E10 for the development of those layers).}
+and the claims at the limit pile up at one amount. An empty layer is not missing data but a level
+that is zero, so the matrix blend runs on the layers a cover reaches (a smaller $P$ per cover; on the
+full grid $\Lambda + S$ is singular); the partial layer and the mass at the limit change the size of
+$S$, not its scaling with volume. With known moments shares and amounts give the same premium (the
+blend is unit-free); they differ in which moments are common across cards. Pooling cards whose sums
+insured differ, with a layer that holds some of their limits, reads the spread of the cards' means
+as level variance: $\hat\Lambda$ too large, every $\hat z$ on that layer too high (Finding 96;
+\texttt{notes/sums-insured.md}). So cut at the limits (each card reaches a prefix of full layers,
+each entry of $\hat\Lambda$ estimated on the cards that reach both) or put the tier in the tariff;
+E10 for the development of those layers.}
 {With the card data's covers and layers as given: how many cards against the break-even, and
 does the fitted matrix blend beat split held out? Is the cards in force really the volume of every
 cover and layer? (If the cuts can be chosen: where?)}

@@ -1799,6 +1799,72 @@ severity) are such predictors, and so is the matrix blend.
   $(1, 1)$ and $(1, 4)$: $0.9\,S_{pr}$ instead of $S_{pr}$. The per-pair count of eq.~(39) corrects it.
 \end{remark}
 
+\section*{Sums insured: units of the layers, and cards whose limits differ}
+% Lean: Credibility/LayerLimits.lean; notes/sums-insured.md
+
+\begin{definition}[The layers in other units]\label{def:LL_conj}
+  \lean{Credibility.VecBlendMoments.conj}
+  \leanok
+  \uses{def:VBM}
+  For a $P\times P$ matrix $D$, the moments of $D\mu$: every moment $M$ of Definition~\ref{def:VBM}
+  becomes $DMD^\top$. Layers in amounts against shares of a fixed sum insured is $D$ diagonal.
+\end{definition}
+
+\begin{theorem}[The matrix blend does not depend on the units of the layers]\label{thm:LL_conj}
+  \lean{Credibility.VecBlendMoments.conj_gap, Credibility.VecBlendMoments.conj_cross,
+        Credibility.VecBlendMoments.conj_varRest, Credibility.VecBlendMoments.bestZ_conj,
+        Credibility.VecBlendMoments.errVar_conj}
+  \leanok
+  \uses{def:LL_conj}
+  For $D$ invertible the best matrix in units $D\mu$ is $DZ^*D^{-1}$, and the blend with $DZD^{-1}$ has
+  error covariance $D\,\mathrm{errVar}(Z)\,D^\top$. So with known moments every premium $a^\top\mu$
+  is the same whether the layers are cut in amounts or in shares of the sum insured.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Each moment is congruent by $D$, so $\mathrm{gap}$, $\mathrm{cross}$ and $\mathrm{varRest}$ are;
+  $(DGD^\top)^{-1} = D^{-\top}G^{-1}D^{-1}$ and $D^{-1}D = 1$.
+\end{proof}
+
+\begin{definition}[Cards with their own moments]\label{def:LL_hetero}
+  \lean{Credibility.LayerEstimation.Hetero}
+  \leanok
+  \uses{def:LE_cells}
+  As Definition~\ref{def:LE_cells}, with a mean $m_j$, level covariance $\Lambda_j$ and noise $S_j$ per
+  card: $\mathbb E X_{jt} = m_j$, $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda_j + \delta_{ts}S_j/v_{jt})$.
+\end{definition}
+
+\begin{theorem}[What the pooled layer estimators estimate (Finding 96)]\label{thm:LL_hetero}
+  \lean{Credibility.LayerEstimation.Hetero.withinS_integral,
+        Credibility.LayerEstimation.Hetero.lambdaHat_integral}
+  \leanok
+  \uses{def:LL_hetero, def:LE_estimators}
+  Under Definition~\ref{def:LL_hetero}, with $w_j = v_j/v$, $D = \sum_j w_j(1 - w_j)$,
+  $\bar m = \sum_j w_jm_j$: $\mathbb E\hat S = \bar S = \sum_j(|T_j| - 1)S_j/\sum_j(|T_j| - 1)$ and
+  \[
+    \mathbb E\hat\Lambda = D^{-1}\Bigl(\sum_j w_j(1 - w_j)\Lambda_j + \sum_j w_j(m_j - \bar m)(m_j - \bar m)^\top
+      + v^{-1}\sum_j (1 - w_j)(S_j - \bar S)\Bigr).
+  \]
+\end{theorem}
+\begin{proof}
+  \uses{thm:LE_contrast, lem:LE_bg}
+  Within a card the means and levels cancel (Theorem~\ref{thm:LE_contrast} card by card), so card $j$'s
+  cross-products have mean $(|T_j| - 1)S_j$. For $B$ of Lemma~\ref{lem:LE_bg},
+  $\bar X_j - \bar X = \sum_k(\delta_{jk} - w_k)\bar X_k$ has mean $m_j - \bar m$ and variance
+  $\sum_k(\delta_{jk} - w_k)^2(\Lambda_k + S_k/v_k)$, and $\sum_j w_j(\delta_{jk} - w_k)^2 = w_k(1 - w_k)$;
+  then $\hat\Lambda = B/D - (J - 1)\hat S/(vD)$ and $\sum_k(1 - w_k) = J - 1$.
+\end{proof}
+
+\begin{remark}[Finding 96: a limit effect not in the tariff is read as level variance]
+  Cards whose sums insured differ, with layers cut in amounts not at every limit, have different means
+  on the layer that holds a limit; layers cut as shares, where amounts are common, the same. With common
+  $\Lambda$ and $S$ the estimators keep $\mathbb E\hat S = S$ but $\mathbb E\hat\Lambda = \Lambda +
+  D^{-1}\sum_j w_j(m_j - \bar m)(m_j - \bar m)^\top$: every card's $\hat z$ on that layer is too high.
+  Cut at the limits (each card then reaches a prefix of full layers, and entry $(p, r)$ is estimated on
+  the cards that reach both, Theorem~\ref{thm:LE_unbiased} on that sub-portfolio) or put the limit in
+  the tariff. Monte Carlo check of the formula: \texttt{notes/sums-insured.md}.
+\end{remark}
+
 \section*{The price of fitted layer moments: matrix blend against split}
 % Lean: Credibility/LayerPlugIn.lean
 

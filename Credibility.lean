@@ -69,6 +69,7 @@ import Credibility.CoreVectorMoments
 import Credibility.Layers
 import Credibility.LayerMoments
 import Credibility.LayerEstimation
+import Credibility.LayerLimits
 import Credibility.LayerPlugIn
 import Credibility.LayerCut
 import Credibility.FreqSev
