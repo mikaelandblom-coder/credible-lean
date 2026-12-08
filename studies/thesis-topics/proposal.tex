@@ -23,8 +23,27 @@
 
 \newcommand{\site}{https://mikaelandblom-coder.github.io/credible-lean/}
 \newcommand{\repo}{https://github.com/mikaelandblom-coder/credible-lean}
-% \hb{label}: the number of a handbook result (no link: the handbook is a separate PDF).
-\newcommand{\hb}[1]{\ref*{H-#1}}
+% Tags (see Section 1): P proved in Lean, D derived on paper only, N numerical.
+% \tg{X}: the raised tag. \F{n}: a Finding number with its tag from the table below (status in
+% FINDINGS.md); \F[N]{n} overrides it for a claim of Finding n that is not the proved one.
+% \hb{label}: a handbook result's number and its tag: P unless listed in the table below (every
+% handbook result carries \lean{} links, checked by scripts/handbook_check.py; the exception has none).
+% The number has no link: the handbook is a separate PDF.
+\newcommand{\tg}[1]{\textsuperscript{\scriptsize\textsf{#1}}}
+\newcommand{\defftag}[2]{\expandafter\def\csname ftag#2\endcsname{#1}}
+\newcommand{\Fl}[2]{\ifx\relax#1\relax\csname ftag#2\endcsname\else#1\fi}
+\newcommand{\F}[2][\relax]{#2\tg{\Fl{#1}{#2}}}
+\newcommand{\hb}[1]{\ref*{H-#1}\tg{\ifcsname htag@#1\endcsname\csname htag@#1\endcsname\else P\fi}}
+\expandafter\def\csname htag@res:ultSE\endcsname{D}
+\makeatletter
+\newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
+\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,95,96}
+\deftags{D}{23,88,93,94}
+\deftags{N}{35,41,83,84,85,86,87}
+\makeatother
+% \tocheck{items}: the D or N claims of a topic, kept out of its re-derive list.
+\newcommand{\tocheck}[1]{{\small\textit{To prove or check} (tagged D or N: not for re-derivation).
+  \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\renewcommand{\labelenumi}{(\alph{enumi})}#1\end{enumerate}}\par}
 \newcommand{\Handbook}{\href{\site latest/?handbook}{Handbook}}
 \newcommand{\hmu}{\hat\mu}
 \newcommand{\cov}{\operatorname{cov}}
@@ -62,7 +81,7 @@
 \maketitle
 \vspace{-1.5em}
 
-\section{Aim}
+\section{Aim}\label{sec:aim}
 
 Credibility theory prices a segment of a portfolio (a \emph{cohort}: a region, a product, an
 underwriting year) by blending its own experience with the portfolio's. The classical
@@ -83,7 +102,11 @@ Section~\ref{sec:open} in case the data call for one.
 Re-deriving matters because the repository's results were developed with extensive AI assistance
 and their proofs are written in the proof assistant Lean, which you are not expected to read. A
 thesis that derives, in its own notation, every result it uses is self-contained, and deriving is
-the best way to learn the subject.
+the best way to learn the subject. Each Finding and handbook result cited below carries a tag, taken
+from the status in \texttt{FINDINGS.md} and from the handbook's Lean links (\tg{P} proved in Lean,
+\tg{D} derived on paper only, \tg{N} numerical: simulation or exact computation without a proof), and
+the re-derive lists rely on P results only, while what is tagged D or N stands in a short ``To prove
+or check'' list for its topic.
 
 \textbf{Status.} This is a proposal, not a plan to follow: you may deviate from it and adjust it as
 the data and your interests suggest. The formulation itself is part of the work: review it, and
@@ -121,11 +144,11 @@ exposure balance, cohorts observed over different periods, and the group model w
 correlated noise. A first task is to check that claim against the papers. The price of ignoring
 the correlation has a fitted version too: Bühlmann--Straub fitted on correlated cohorts estimates
 $\tau^2$ minus the volume-weighted average noise covariance, yet for two cohorts still costs at most
-$1/(1 - \rho^2)$ (Finding 49), and with equal noise covariances $c$ at most $v_j/(v_j - c)$, $v_j$ the noise variance of $\hmu_j$, for any number
-of cohorts (Finding 50). Equal covariances are the natural one-parameter model only with equal
+$1/(1 - \rho^2)$ (Finding \F{49}), and with equal noise covariances $c$ at most $v_j/(v_j - c)$, $v_j$ the noise variance of $\hmu_j$, for any number
+of cohorts (Finding \F{50}). Equal covariances are the natural one-parameter model only with equal
 volumes: with one correlation $\rho$ and noise $\sigma^2/w_j$, the average covariance exceeds the largest
 cohort's noise variance once its volume is more than $1/\rho^2$ times every other, and its credibility
-factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding 56). A sharp bound for three or more cohorts with unequal covariances is open.
+factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding \F{56}). A sharp bound for three or more cohorts with unequal covariances is open.
 
 \textbf{The recipe.} Every result follows from one matrix.
 \begin{enumerate}\setlength{\itemsep}{1pt}
@@ -191,7 +214,7 @@ too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
   The common movement is unobserved & Correlation of the portfolio's monthly residual with the index; the pair covariances again after removing the index & E7 \\ \rowsep
   Parameters are known & Skewness of the residuals; share of paid amounts from the largest 1\% of claims; the number of cards and months & E8; A7 \\ \rowsep
   Cohort levels are unrelated & $\hat\sigma_a^2$, the variance of a country level (Result \hb{res:est_groups}), against its standard error & E9; A1 \\ \rowsep
-  A richer model can pay & The level share $M/(M + N)$ of a first fit (Bühlmann--Straub with per-card variances): its level error against a year's noise (Result \hb{res:heldout}) & if small: stop there (Finding 65) \\
+  A richer model can pay & The level share $M/(M + N)$ of a first fit (Bühlmann--Straub with per-card variances): its level error against a year's noise (Result \hb{res:heldout}) & if small: stop there (Finding \F{65}) \\
   \bottomrule
 \end{tabular}
 \end{center}
@@ -201,7 +224,7 @@ cohorts reads as correlation between them. On Hachemeister's public data the est
 fell from 0.50 to 0.03 once the common trend was removed (study S85). Detrend (Result
 \hb{res:trend}) before estimating $\rho$ in E2 or E5. After removing a year effect estimated from
 the same cards, the pooled $\hat\rho$ is forced near $-1/(J - 1)$ whatever the structure
-(Finding 64): look for correlation by country or by lag, not in the pooled value.
+(Finding \F{64}): look for correlation by country or by lag, not in the pooled value.
 
 Each model below is a \emph{suggestion}: change it if the data or the literature call for
 something else. E3 is the common base of E4--E9. Whatever the choice, it needs the method of
@@ -246,7 +269,7 @@ means $Ex = X\beta$, $EY = x_0^{\mathsf T}\beta$.}
    blend the best predictor?
  \item Next year's outcome instead of the level: why $z$ stays the same.}
 {On the data, how much does the best predictor gain over the blend? On a fitted $\hat K$ its
-weights pay a price that can exceed the gain where noise variances differ (Finding 45): does the
+weights pay a price that can exceed the gain where noise variances differ (Finding \F{45}): does the
 gain survive estimation?}
 {Results \hb{res:blup}, \hb{res:forecast}, \hb{res:blupPrice}}{small to medium}
 
@@ -292,9 +315,9 @@ frequency weighted by volume and severity by claim counts.}
  \item Split pricing (frequency predicted from the counts, severity from the claims given the
    counts) against Bühlmann--Straub on the totals: with a frequency that is Bayes (conjugate counts:
    Poisson--gamma, binomial--beta, negative binomial--beta) split never loses (Result
-   \hb{res:splitTotals}, Finding 72); for any count law it loses by at most the severity's
+   \hb{res:splitTotals}, Finding \F{72}); for any count law it loses by at most the severity's
    heterogeneity times the frequency fit's miss of the Bayes frequency (Result
-   \hb{res:splitLoss}, Finding 73).
+   \hb{res:splitLoss}, Finding \F{73}).
  \item Fitting the joint $K$: the spread of the cohort estimates, corrected for their noise within
    and between cohorts, is unbiased for the level covariance under any distribution (Results
    \hb{res:vecSpread}, \hb{res:lineResid}).}
@@ -302,7 +325,7 @@ frequency weighted by volume and severity by claim counts.}
 joint fit pays when the years carry common shocks and is nearly free otherwise. Is the split worth
 it on the cards' counts: is their frequency close to a conjugate (gamma-like) heterogeneity, or
 is it a few bad cards among many good ones, where the totals can be a few percent better
-(Finding 72)? Open: how large the loss can be for a non-conjugate mixing law, with a frequency
+(Finding \F{72})? Open: how large the loss can be for a non-conjugate mixing law, with a frequency
 that is fitted, not known.}
 {Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread},
 \hb{res:splitTotals}, \hb{res:splitMiss}, \hb{res:splitLoss}, \hb{res:splitZM}}{medium}
@@ -329,25 +352,28 @@ true moments.}
 {\item The error of the plug-in predictor is $\mathrm{mse}(d^*) + EB^2 + 2E[AB]$, with $A$ the
    oracle's error and $B$ the plug-in's distance from it. Under normal noise $E[AB] = 0$ (a result
    that assumes a distribution: say so).
- \item The bias of estimated weights, $\sum_i \cov(\hat d_i, \hmu_i)$: why it is negative for
-   right-skewed claims, and why balancing the total premium removes it at portfolio level.
+ \item The bias of estimated weights, $\sum_i \cov(\hat d_i, \hmu_i)$, and why balancing the
+   total premium removes it at portfolio level.
  \item An estimated table need not be positive definite. Projecting it onto valid tables never
    increases the error.
  \item Standard errors of the moment estimators: their variance needs third and fourth moments
    (the general formula is Handbook Result \hb{res:varQuad}). Estimated from a cohort's own
    years it is low by a relative $O(1/T)$, and the exact correction is known, but it makes the rates
-   worse (Finding 47); the plugged-in variances also bias $\hat\rho$ up, without touching $\hat K$'s
-   covariances (Finding 48). Unbiased inputs are not the best inputs here: why?
+   worse (Finding \F{47}); the plugged-in variances also bias $\hat\rho$ up, without touching $\hat K$'s
+   covariances (Finding \F{48}). Unbiased inputs are not the best inputs here: why?
  \item Is it safe to fit a correlation when there is none? To first order, in a balanced world,
-   one pooled $\hat\rho$ adds $1/(JT - 1)$ of Bühlmann--Straub's own price (Finding 57); in the
-   studies the fit with $\hat\rho$ is even slightly better than Bühlmann--Straub at $\rho = 0$, and
-   an earlier loss there came from the variance blend, not from $\hat\rho$.
+   one pooled $\hat\rho$ adds $1/(JT - 1)$ of Bühlmann--Straub's own price (Finding \F{57}).
  \item Balancing the total premium costs exactly $E(T - \bar\mu)^2 - E(\bar r - \bar\mu)^2$: it pays
-   iff the total you balance to estimates the portfolio level better than the fit does (Finding 46).}
+   iff the total you balance to estimates the portfolio level better than the fit does (Finding \F{46}).}
 {How skewed and how heavy-tailed are the residuals? Is the booked total a better estimate of the
 portfolio level than the fit, i.e.\ should the cards be balanced?}
 {Results \hb{res:randomWeights}, \hb{res:plugIn}, \hb{res:valid_tables}, \hb{res:balanceCost},
 \hb{res:vcW}}{medium}
+\tocheck{\item Why the weight bias of item 2 is negative for right-skewed claims: simulated in the app
+   (Finding \F{35}), not proved.
+ \item In the studies the fit with $\hat\rho$ is even slightly better than Bühlmann--Straub at
+   $\rho = 0$, and an earlier loss there came from the variance blend, not from $\hat\rho$
+   (simulation\tg{N}); the second order and unequal volumes are open (Section~\ref{sec:open}).}
 
 \ext{E9. Cards grouped by country}
 {Cards come from several countries. Cards of one country share its market, distribution and claims
@@ -367,7 +393,7 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
    (country $\times$ tier): $K$, its estimators and the best pool weights are in Results
    \hb{res:crossed}, \hb{res:crossed_est}, \hb{res:crossed_pool}. The open question is whether
    the cards support a tier effect, not its theory: two countries by two tiers cannot estimate
-   the crossed variances at any volume (Finding 44).}
+   the crossed variances at any volume (Finding \F{44}).}
 {Do cards of one country resemble each other beyond their own experience?}
 {Results \hb{res:phi}--\hb{res:est_groups}}{medium}
 
@@ -379,29 +405,28 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {A claim is seen at every development month, so a card's recent months are immature: their paid
 amounts are the part of the ultimate that has developed. Pricing from developed months only
 throws these away. Instead, estimate the development pattern $p_a$ (the share paid by month $a$)
-from the same data and use the young months at their volume $w\cdot p$ (Finding 89): a
+from the same data and use the young months at their volume $w\cdot p$ (Finding \F{89}): a
 chain-ladder ultimate of a month with maturity $p$ is an observation of the level with volume
 $w\,p$, so less volume where less has developed.}
 {Per card (or cover, or layer) an accident month $s$ with development months $a$, increments
-with variance proportional to the volume and the pattern (Findings 83, 89), a level per card with
+with variance proportional to the volume and the pattern (Findings \F{83}, \F{89}), a level per card with
 $K$ as before, a pooled pattern or one per cover. The weight of chain ladder against a prior
-(Bornhuetter--Ferguson) is $Z^\ast = p\,\cov(V,R)/((1-p)\Var R)$ (Finding 76), read off the
+(Bornhuetter--Ferguson) is $Z^\ast = p\,\cov(V,R)/((1-p)\Var R)$ (Finding \F{76}), read off the
 fitted covariances, not set by hand.}
 {\item Chain ladder, Bornhuetter--Ferguson and Benktander as one credibility blend, and the best
    weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}).
  \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle when the newest year has
-   parameters of its own (it is seen in one cell; Finding 77), but has one when the parameters are shared across accident years (one shock
+   parameters of its own (it is seen in one cell; Finding \F{77}), but has one when the parameters are shared across accident years (one shock
    covariance, one noise variance, a known pattern), and is then unbiased moment by moment
-   (Finding 78, Results \hb{res:bfclPlugIn}, \hb{res:bfclPooled}); the same for MINQUE on other
-   conditions (Finding 79, Result \hb{res:bfclMinque}). The pattern is known there: an estimated
+   (Finding \F{78}, Results \hb{res:bfclPlugIn}, \hb{res:bfclPooled}); the same for MINQUE on other
+   conditions (Finding \F{79}, Result \hb{res:bfclMinque}). The pattern is known there: an estimated
    pattern is what this topic adds.
- \item The error of the blend and its standard error with parameter error (Results
-   \hb{res:ultErr}, \hb{res:ultSE}).
+ \item The error of the blend (Result \hb{res:ultErr}).
  \item Why a pricing step on estimated ultimates is a predictor from aggregated data, and what a
    chain-ladder or BF ultimate is as an observation (Results \hb{res:ultPricing},
    \hb{res:ultCL}, \hb{res:ultBF}). Treating the ultimates as exact is the costly mistake.
  \item That a pattern pooled over cards is a factor common to them: an exact error
-   (Result \hb{res:patternExact}, Finding 91), which a fitted correlation reads as shock (E2).}
+   (Result \hb{res:patternExact}, Finding \F{91}).}
 {Does the pattern differ by cover, by layer or by country? With monthly development the early
 lags have many rows, but the late lags need old accident months, so how far out is the pattern
 identified? Where the sums insured differ between covers, do the claims of a low limit finish
@@ -412,15 +437,28 @@ amounts, or as a share of the cover's sum insured? The first mixes covers within
 claims at the limit (the same amount for many claims), the second gives every cover the same
 layers. With known moments the choice does not change the premium; it decides which moments are
 common across cards, and a pattern or $\hat\Lambda$ pooled over cards whose limits fall inside a
-layer mixes them (Finding 96; \texttt{notes/sums-insured.md}). The full-limit claims are a mass
+layer mixes them (Finding \F{96}; \texttt{notes/sums-insured.md}). The full-limit claims are a mass
 point, but it does not break the variance proportional to volume: a layer's noise is a compound sum
 of band pieces, proportional to volume whatever the size law (Result \hb{res:bandCov}); it changes
-the fourth moments only. Reading the noise from the data (Findings 84--87) is still the first thing
+the fourth moments only. Reading the noise from the data (Findings \F{84}--\F{87}) is still the first thing
 to check.}
 {Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPlugIn}, \hb{res:bfclPooled},
 \hb{res:bfclMinque}, \hb{res:ultErr}, \hb{res:ultSE}, \hb{res:ultPricing}, \hb{res:ultCL},
-\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings 76--79, 83--89, 91, 96; Gisler and
+\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings \F{76}--\F{79}, \F{83}, \F{84}, \F{85}, \F{86}, \F{87}, \F{88}, \F{89}, \F{91}, \F{96}; Gisler and
 W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
+\tocheck{\item The standard error of an ultimate with parameter error: one delta method, first order
+   and not proved (Result \hb{res:ultSE}); its calibration is numerical, right within one cover and
+   too small on a mixed slice and on real paid data (Finding \F{88}).
+ \item An estimated development pattern: the results above are exact for a known pattern; for a
+   pattern fitted on the pricing triangles the error of the blend is first order across years, and
+   Finding \F{91} leaves an extra term for older years (derived, not proved). With a pattern
+   fitted from two years the BLUP lost to the unconditional predictor at small $k$ (Result
+   \hb{res:ultCurrent}, study S140, default world only\tg{N}).
+ \item That a fitted correlation or shock covariance reads part of a pooled pattern's error as shock
+   (E2): simulation, study S143 (Finding \F[N]{91}).
+ \item The chain ladder as a Bühlmann--Straub mean over development months, split against joint
+   fits and its break-even number of cards, and the noise read across development months
+   (Findings \F{83}, \F{84}, \F{85}--\F{87}): exact computation and simulation, no proof.}
 
 \section{Other approaches worth considering}\label{sec:other}
 
@@ -432,7 +470,7 @@ checks that would strengthen a thesis on the card data. Each is optional.
 or another learner on those covariates and use it as the collective mean; credibility then blends
 each card's own residual with zero. This is a case of E3, with the learner in the place of
 $X\beta$ (``small area learning''). On the log scale it is a credibility correction to a
-multiplicative tariff. For a linear tariff the best order is known (Finding 55): fit it in the
+multiplicative tariff. For a linear tariff the best order is known (Finding \F{55}): fit it in the
 credibility weights, shrink its covariate part by one factor $\gamma$ (Copas 1983, here its moment
 estimator), then blend each card toward it with the usual $z_j$, with no tuning. If cards of one
 tariff cell share month shocks, $\gamma$ must come from the spread of per-period refits; on the
@@ -461,16 +499,16 @@ the sorted estimates where an estimated risk is smallest was 2--74\% worse than 
 simulations, and with a separate $\tau^2$ per group the optimal groups are not intervals.
 What is known: scoring the chosen rule on held-out years is unbiased for any distribution, and
 choosing groups or none that way had small regret in simulation; merging two cohorts when their gap
-looks small loses to both fixed rules for every threshold (Finding 43, under normal noise).
+looks small loses to both fixed rules for every threshold (Finding \F{43}, under normal noise).
 Held-out years do not rescue data-chosen cuts: choosing the cut on held-out years lost to one group
 in 56 of 72 simulated worlds, and won only with clusters at least $3\tau$ apart, because with many
 candidate cuts the lowest held-out score is nearly always a split (study S96). Nor can a few
-held-out years tell two good fits apart (Finding 60, Section~\ref{sec:method}).}
+held-out years tell two good fits apart (Finding \F{60}, Section~\ref{sec:method}).}
 {How large is the curse for many cohorts and data-chosen cuts, and is there a correction, as the
 price of estimation corrects a fitted model's error? Held-out choice is not the answer, and a
 correction is open (Section~\ref{sec:open}).}
 {Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals},
-\hb{res:bsPrice}, \hb{res:heldout}; Findings 14, 41, 43, 60.}
+\hb{res:bsPrice}, \hb{res:heldout}; Findings \F{14}, \F{41}, \F{43}, \F{60}.}
 
 \other{A4. Baselines for the persistent factor}
 {A practitioner weights a card's own years by $\lambda^{\text{age}}$ (exponential smoothing; Morris
@@ -508,20 +546,20 @@ level is then a vector, one risk premium per layer. Three ways to price the tota
 the total (unsplit), one factor per layer (split), or the matrix blend
 $Z^* = \Lambda(\Lambda + S)^{-1}$, in which each layer's blend also reads the other layers. With
 known moments the matrix blend is at least as good for the total as both, in every world; between
-split and unsplit there is no fixed order (Finding 52). Because the layers of a cell share one
+split and unsplit there is no fixed order (Finding \F{52}). Because the layers of a cell share one
 volume, the level covariance $\Lambda$ and the noise $S$ are estimated without bias from the
-portfolio itself, with unequal volumes and history lengths (Finding 59); a volume per layer (say
+portfolio itself, with unequal volumes and history lengths (Finding \F{59}); a volume per layer (say
 its claim count) would bias $\hat S$. Fitting the cross-layer moments has a price that split does
-not pay (Finding 61), but split is biased: slices of the same claims are never uncorrelated
-(Finding 62). The matrix blend's price falls like $(P + 1)q/(J - 1)$ with $P$ layers and $J$ cards,
+not pay (Finding \F{61}), but split is biased: slices of the same claims are never uncorrelated
+(Finding \F{62}). The matrix blend's price falls like $(P + 1)q/(J - 1)$ with $P$ layers and $J$ cards,
 so it wins once $J - 1 > (P + 1)q/\beta$, with $q$ and split's bias $\beta$ computed from the
-fitted moments (Finding 63; from about 15--25 cohorts in simulation, study S105). On the public
+fitted moments (Finding \F{63}; from about 15--25 cohorts in simulation, study S105). On the public
 Wisconsin property data, layers given at \$25k and \$250k, the fitted matrix blend beat split in
 92\% of bootstrap refits, a tie on average (study S104). By coverage on the same fund, the matrix
 blend had nothing to gain for an entity's total, because one coverage carried 83\% of the losses and
 the coverages' noise barely correlated; what paid was per-coverage credibility with a large-loss cap
 per coverage, chosen by cross-validation (studies S109--S111). Check the level share first
-(Finding 65): if one cover dominates the cards' claims, the total gains little from the split, but
+(Finding \F{65}): if one cover dominates the cards' claims, the total gains little from the split, but
 a small cover priced on its own may. The covers have their own sums insured, so the layers are
 not alike across covers: a claim stops inside a layer, a layer above a cover's limit is empty,
 and the claims at the limit pile up at one amount. An empty layer is not missing data but a level
@@ -530,7 +568,7 @@ full grid $\Lambda + S$ is singular); the partial layer and the mass at the limi
 $S$, not its scaling with volume. With known moments shares and amounts give the same premium (the
 blend is unit-free); they differ in which moments are common across cards. Pooling cards whose sums
 insured differ, with a layer that holds some of their limits, reads the spread of the cards' means
-as level variance: $\hat\Lambda$ too large, every $\hat z$ on that layer too high (Finding 96;
+as level variance: $\hat\Lambda$ too large, every $\hat z$ on that layer too high (Finding \F{96};
 \texttt{notes/sums-insured.md}). So cut at the limits (each card reaches a prefix of full layers,
 each entry of $\hat\Lambda$ estimated on the cards that reach both) or put the tier in the tariff;
 E10 for the development of those layers.}
@@ -538,16 +576,16 @@ E10 for the development of those layers.}
 does the fitted matrix blend beat split held out? Is the cards in force really the volume of every
 cover and layer? (If the cuts can be chosen: where?)}
 {Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
-\hb{res:layerBreakEven}; Findings 52, 59, 61--63; Bühlmann--Gisler ch.~7.}
+\hb{res:layerBreakEven}; Findings \F{52}, \F{59}, \F{61}--\F{63}; Bühlmann--Gisler ch.~7.}
 
 \other{A8. The risk of a total over correlated cohorts}
 {The extensions price each cohort's rate. A reinsurer, a fund or a country manager also needs the
 risk of a \emph{total}: next year's error on the sum over cohorts that share shocks. There the noise
 correlation does not average out: with every pairwise correlation at least $r$ the total's variance
 is at least $\sum_i\Var X_i\,(1 + r(n_{\mathrm{eff}} - 1))$, $n_{\mathrm{eff}} = (\sum_i
-\mathrm{sd}\,X_i)^2/\sum_i\Var X_i$ (Finding 67). The same correlation can be worthless for the
+\mathrm{sd}\,X_i)^2/\sum_i\Var X_i$ (Finding \F{67}). The same correlation can be worthless for the
 rates: a held-out gain is at most the gain in level error times the level share $M/(M + N)$, the
-level error against a year's noise (Finding 65), and with long histories that share is small. On
+level error against a year's noise (Finding \F{65}), and with long histories that share is small. On
 public US crop insurance (RMA, corn, 977 counties over 24 years) the noise of neighbouring counties
 correlates about 0.5 below 50~km and vanishes beyond 150~km after a per-state year effect; a
 distance-structured correlation fitted to it gains nothing on next year's county rates, and RMA's
@@ -559,8 +597,8 @@ total of one country's cards, which share its demand shocks (E2, E5).}
 {Model the correlation for the variance of totals, not the rates: does a fitted structure (by
 distance for the crop data, a common factor for the cards) give totals' prediction intervals that
 cover held out, where independence under-covers? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
-whatever the local structure (Finding 64): look by distance or by group.}
-{Handbook Results \hb{res:totalVar}, \hb{res:heldout}, \hb{res:shock}; Findings 64, 65, 67;
+whatever the local structure (Finding \F{64}): look by distance or by group.}
+{Handbook Results \hb{res:totalVar}, \hb{res:heldout}, \hb{res:shock}; Findings \F{64}, \F{65}, \F{67};
 Schnapp et al.\ (2000); Poon and Lu (2015); Miranda and Glauber (1997); Coble et al.\ (2010) for
 RMA's rule (repository, \texttt{studies/literature.md} §10ai).}
 
@@ -569,11 +607,11 @@ RMA's rule (repository, \texttt{studies/literature.md} §10ai).}
 Not expected, and not part of the core: take one only if the card data make it matter.
 \begin{itemize}\setlength{\itemsep}{1pt}
   \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
-    unequal covariances (Section~2; Findings 49, 50).
+    unequal covariances (Section~2; Findings \F{49}, \F{50}).
   \item A correction for the winner's curse when cohorts are grouped from their own estimates (A3).
-  \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding 57).
+  \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
-    fitted correlation understated the crop totals' realized variance (A8, Finding 67).
+    fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
   \item For the development topic (E10): an estimated development pattern in the same fit as the
     credibility (REML or an iteration, not rank-one forms), the variance of the fitted weight
     $\hat Z$, MINQUE against the rank-one forms by simulation, correlated noise between layers
@@ -586,62 +624,63 @@ The continuation found results that seem to be new, often gaps in the 2023 thesi
 of them, check: is it correct, is it already known (a reference is as good an outcome as a
 confirmation), and does it matter in practice? Each is in the \Handbook{}, whose appendix \emph{Findings} lists all findings with their
 counterexamples and Lean proofs, and in \href{\repo/blob/main/FINDINGS.md}{FINDINGS.md} with the
-details.
+details. The tags are those of Section~\ref{sec:aim}; the items tagged D or N, and the parts of
+other items that are numerical, are collected after the list as ``to prove or check''.
 \begin{enumerate}\setlength{\itemsep}{1pt}
-  \item \textbf{The 2023 model makes a common shock shrink with volume} (Finding 23, Result
+  \item\label{rv:shock} \textbf{The 2023 model makes a common shock shrink with volume} (Finding \F{23}, Result
     \hb{res:shock}). With a fixed $\rho_{ij}$ the shared shock falls like $1/\sqrt{w_{it}w_{jt}}$;
     the fix is E2.
-  \item \textbf{Whole years do not remove the season} when volumes are seasonal (Finding 24,
+  \item \textbf{Whole years do not remove the season} when volumes are seasonal (Finding \F{24},
     Result \hb{res:season}): one cohort, two years of two months and twice the volume in the
     first month give weights $\tfrac43$, $\tfrac23$ and a bias $(\beta_1 - \beta_2)/3$.
-  \item \textbf{Positive autocorrelation does not keep the best weights positive} (Finding 25,
+  \item \textbf{Positive autocorrelation does not keep the best weights positive} (Finding \F{25},
     Result \hb{res:factor}): with an AR(1) factor and $\phi = \tfrac12$ a weight of $-\tfrac1{30}$
     is optimal.
-  \item \textbf{Estimated weights under-price skewed portfolios} (Finding 35, Result
+  \item\label{rv:skew} \textbf{Estimated weights under-price skewed portfolios} (Finding \F{35}, Result
     \hb{res:randomWeights}): the bias is exactly $\sum_i\cov(\hat d_i, \hmu_i)$, negative when a
     high draw also raises the cohort's estimated variance; balancing on exposure removes it for
     the portfolio. Compare with inverse-variance weighting in meta-analysis.
-  \item \textbf{Optimal groups of cohorts are intervals} (Finding 14, Results
+  \item \textbf{Optimal groups of cohorts are intervals} (Finding \F{14}, Results
     \hb{res:pool_intervals}, \hb{res:blend_intervals}): pooling cohorts is weighted $k$-means in
     one dimension, and with a common variance the same holds for the blend.
-  \item \textbf{The own-data weight stays bounded} where $z_j$ explodes (Finding 17, Result
+  \item \textbf{The own-data weight stays bounded} where $z_j$ explodes (Finding \F{17}, Result
     \hb{res:z}): near the two-cohort singularity $z_j$ is large or negative, but
     $c_j = b_j + z_j(1 - b_j)$ is not.
-  \item \textbf{Bühlmann--Straub fitted on correlated cohorts misses twice} (Finding 49, Result
+  \item\label{rv:three} \textbf{Bühlmann--Straub fitted on correlated cohorts misses twice} (Finding \F{49}, Result
     \hb{res:pseudoTrue}): its $\hat\tau^2$ estimates $\tau^2$ minus the average noise covariance,
     and its weights ignore the covariance; for two cohorts its error is still at most $1/(1 - \rho^2)$
-    times the best, but not for three.
-  \item \textbf{A short history's own variance is never fully trusted} (Finding 51, Result
+    times the best, but not for three (numerical\tg{N}).
+  \item \textbf{A short history's own variance is never fully trusted} (Finding \F{51}, Result
     \hb{res:vcKappa}): with its noise taken from the volumes, the trust is at most
     $(T_j - 1)/(T_j + 1)$ for any data, so a loss-free cohort no longer gets a rate of zero.
-  \item \textbf{Layers: split need not beat the total} (Finding 52, Result \hb{res:layers}): the
+  \item \textbf{Layers: split need not beat the total} (Finding \F{52}, Result \hb{res:layers}): the
     matrix blend beats both in every world, but one factor per layer can lose to one factor on the
     total when the layers move together with comparable noise.
-  \item \textbf{Held-out years rarely choose the fit} (Finding 60, Result \hb{res:heldout}): two
+  \item \textbf{Held-out years rarely choose the fit} (Finding \F{60}, Result \hb{res:heldout}): two
     good fits differ at second order, a held-out year's noise at first order. Compare with Shao (1993)
     on cross-validation between nearly equal models.
-  \item \textbf{A pattern pooled over cohorts is a shock common to them} (Finding 91, Result
+  \item \textbf{A pattern pooled over cohorts is a shock common to them} (Finding \F{91}, Result
     \hb{res:patternExact}): when the newest periods are chain-ladder loss ratios from one fitted
     pattern, its error acts on all cohorts alike, so a fitted $\hat\rho$ or $\hat C$ reads part of
     it. The moments are exact for an independent pattern; with an in-sample pattern an extra term
     remains, which is not zero for older years.
-  \item \textbf{The common shock does not enter the plug-in cross term} (Finding 94): with equal
+  \item\label{rv:cross} \textbf{The common shock does not enter the plug-in cross term} (Finding \F{94}): with equal
     volumes the in-sample cancellation expected from a common shock is false: the term is zero
     under normal noise and levels, and not positive otherwise, for every damping; with unequal volumes a non-normal shock enters, in the expected
     direction but small.
-  \item \textbf{Misstating the noise variance costs asymmetrically} (Finding 95): the rate's
+  \item \textbf{Misstating the noise variance costs asymmetrically} (Finding \F{95}): the rate's
     error is the best one plus a square of the credibility's miss, so (Bühlmann--Straub, any
     distribution) an additive error that understates the noise costs more than the same
     overstating it, and for a multiplicative error understating costs more iff $z < \tfrac12$,
     overstating iff $z > \tfrac12$.
-    Unbiased inputs are not the best inputs (Finding 47).
-  \item \textbf{Aggregating cells to cohort means costs exactly a quadratic form} (Finding 92):
+    Unbiased inputs are not the best inputs (Finding \F{47}).
+  \item \textbf{Aggregating cells to cohort means costs exactly a quadratic form} (Finding \F{92}):
     nothing when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs, otherwise
     the cell-level best predictor hedges the period's noise better.
-  \item \textbf{Constraining the weights to $b \ge 0$ leaves negative $z$} (Finding 93): it
+  \item\label{rv:bpos} \textbf{Constraining the weights to $b \ge 0$ leaves negative $z$} (Finding \F{93}): it
     confines them to the excluded cohorts; in short fits damping costs less than the constraint.
   \item \textbf{Split frequency and severity beats Bühlmann--Straub on the totals under
-    conjugate counts} (Findings 72, 73, Results \hb{res:splitTotals}, \hb{res:splitLoss}); for
+    conjugate counts} (Findings \F{72}, \F{73}, Results \hb{res:splitTotals}, \hb{res:splitLoss}); for
     mixed Poisson counts beyond the gamma law no ranking holds.
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
@@ -649,9 +688,22 @@ details.
     \texttt{studies/literature.md} §10q), the blend's factor and its range, the price of the blend
     form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--16
     were checked less thoroughly (item 11 was searched in the repository's literature notes,
-    \S10bd; the others are not yet placed in the literature). Finding 55 (tariff first, then experience; A1) combines known pieces. A reader with the
+    \S10bd; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
+
+\tocheck{\item Item~\ref{rv:shock} (Finding \F{23}): the $1/\sqrt{w_{it}w_{jt}}$ scaling of the shared
+   shock is a one-line computation from the model, not a proved statement; whether the card data
+   show it is E2's data question.
+ \item Item~\ref{rv:skew}: the sign of the bias under skewed claims is simulated (Finding \F{35});
+   only the identity behind it is proved (Result \hb{res:randomWeights}).
+ \item Item~\ref{rv:three}: the cost for three cohorts with unequal covariances is a numerical
+   example (Result \hb{res:pseudoTrue}); a sharp bound is open (Section~\ref{sec:open}).
+ \item Item~\ref{rv:cross} (Finding \F{94}): the exact expression for the cross term is derived
+   on paper; the first-order formula, the unequal-volume case and the Monte Carlo are not proved.
+ \item Item~\ref{rv:bpos} (Finding \F{93}): the identity for the constrained weights is derived
+   on paper and checked on random $K$; that damping costs less than the constraint in short fits is
+   simulation\tg{N}.}
 
 \section{Comparing models on data}\label{sec:method}
 
@@ -678,14 +730,14 @@ the mix (Result \hb{res:plugIn_mix}); one held-out year adds a price that does n
 the data (Result \hb{res:heldOut_price}), and a common factor linking the held-out month to the
 fitted ones biases the choice (Result \hb{res:heldOut_bias}). Hold out several periods, or keep
 the theory's full weight on the best predictor.
-How many periods is proved, for every distribution (Finding 60): two good fits differ in error
+How many periods is proved, for every distribution (Finding \F{60}): two good fits differ in error
 only at second order in their distance, while a held-out period's noise moves the score at first
 order, so one period's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Result
 \hb{res:heldout}). In the app's worlds 80\% power would take 37 to over 2000 years. So take the
 fit the theory recommends, and use held-out scores only for big, structural choices.
 Before fitting a richer model at all, compute the level share $M/(M + N)$ from a first fit (its
 level error against a year's noise): no fit can gain more than that share on held-out rates
-(Finding 65, Result \hb{res:heldout}).
+(Finding \F{65}, Result \hb{res:heldout}).
 
 \section{Warm-up: public data sets}\label{sec:warmup}
 
@@ -701,7 +753,7 @@ the repository (\texttt{studies/runs/}).
   \item \textbf{Workers' compensation} (Klugman 1992), 121 classes over 7 years, payrolls over five
     orders of magnitude (R package \texttt{insuranceData}). Here $z_j$ covers $[0, 1]$. The gain is
     in per-class variances, and classes with no losses get a rate of zero unless the own variance is
-    guarded (Finding 51, Result \hb{res:vcKappa}; studies S86--S90). Lesson: short histories and
+    guarded (Finding \F{51}, Result \hb{res:vcKappa}; studies S86--S90). Lesson: short histories and
     small volumes, as for new cards (E1).
   \item \textbf{The Wisconsin property fund} (Frees, \emph{Loss Data Analytics}), 1,227 entities
     over 5 years, claims cut into given layers with coverage as the one volume. Fit split and the
@@ -710,7 +762,7 @@ the repository (\texttt{studies/runs/}).
     how to score when they dominate.
   \item \textbf{US crop insurance} (USDA RMA, \emph{Summary of Business}), corn by county,
     2001--2024, loss cost on liability. Find the local noise correlation by distance after a state
-    year effect, compute the level share before fitting it (Finding 65), and the variance of totals
+    year effect, compute the level share before fitting it (Finding \F{65}), and the variance of totals
     over neighbouring counties (A8; studies S106--S108, S113). Lesson: a correlation can be real,
     useless for rates and the main term for totals.
 \end{itemize}
@@ -727,8 +779,8 @@ the repository (\texttt{studies/runs/}).
     machine cannot check whether the definitions say what is intended, whether a model fits real
     data, or whether a result is already known: that is what verifying means here (Sections
     \ref{sec:review} and \ref{sec:method}).
-  \item \textbf{No Lean needed.} Every handbook result links to its machine-checked proof in the
-    proof assistant Lean. Reading it is optional.
+  \item \textbf{No Lean needed.} Every handbook result tagged P links to its machine-checked proof
+    in the proof assistant Lean. Reading it is optional.
   \item \textbf{Your own code} (R or Python) for estimation and back-testing. The app is for
     intuition and for checking the method, not a dependency.
   \item \textbf{Moments, not distributions.} The core model assumes first and second moments only.
