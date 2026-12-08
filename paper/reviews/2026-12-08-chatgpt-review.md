@@ -14,27 +14,7 @@ scope/length, novelty wording and unverified references. Estimation is the main 
 
 Items 1–6 (abstract balance claim, novelty clause, headline results, "no tuning" caveat, totals-vs-rates, §9 as diagnostic case studies) are done and deleted (2026-12-08). Item numbers below are as first written.
 
-7. **Structural vs distributional assumptions.** "Distribution-free" is true, but the
-   assumptions that matter are structural: common prior mean, independent levels (base
-   model), no serial noise correlation, the contemporaneous `ρ` structure, variance ∝ 1/w.
-   Put them in one list in §2 (the watch list near l. 457 is partial), plus
-   `K = L + N` (level covariance + noise covariance; base model `L = τ²I`) with a sentence
-   per extension in §8 saying which part it changes.
-   Also state in §7 or the intro: second moments suffice for the best linear predictor
-   under squared loss, not for quantile/asymmetric loss, tail risk or capital.
-8. **Negative GLS weights: three questions.** One paragraph in §3.1: optimal under squared
-   error / stable under estimated `K` / acceptable operationally (explainable premiums).
-9. **One hand-checkable three-cohort example.** Check first whether the running example
-   (l. ~759, "1.000, 1.038") already shows all of: non-diagonal `K`, `b` with a negative
-   weight, `z ∉ [0,1]`, `c_j`, and blend-vs-BLUP MSE. If not, one table with numbers a
-   reader can reproduce in a spreadsheet (and an app preset).
-10. **Diagnostics for a fitted `K̂`.** Add to the Conclusion's "From data to a model"
-    checklist: eigenvalues/condition number of `K̂` (§2.2 l. 564 says PD ≠ well conditioned
-    but gives no check), spread of `b`, sensitivity of premiums to a plausible change in `ρ̂`.
-    And one paragraph on effective information: with `T` periods, `ρ` is estimated from
-    `T` cross-sections however many cohorts there are.
-11. **Positioning of Huang & Wu (2015).** Read in full already (`studies/literature.md`
-    §10q); check the paper distinguishes their dependence structure from ours in §10.
+Items 7–11 (assumption list and `K = L + N`, negative weights, three-cohort example, `K̂` diagnostics and effective information, Huang & Wu) are done and deleted (2026-12-08; 11 needed no edit, §10 already separates their dependence structure).
 
 ## B. References (catch-up chat; Default, Sonnet; Opus not needed)
 
@@ -87,6 +67,6 @@ The repo already ranks the winner's curse first in §11 (l. 3598ff.), so leads 1
 
 1. ~~A1–A6~~ done 2026-12-08.
 2. B12 references: one chat (Default, Sonnet).
-3. A7–A11: a second paper chat (Default, Sonnet); A9 may need a study script.
+3. ~~A7–A11~~ done 2026-12-08.
 4. Owner: decide C13 (split or not) before more paper growth.
 5. Research: L1 or L2 (Opus; Lean if a statement comes out of it).

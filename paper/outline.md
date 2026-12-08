@@ -131,7 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- ChatGPT review (2026-12-08, `paper/reviews/2026-12-08-chatgpt-review.md`): items A7–A11 and B12 (structural assumptions list, negative-weight paragraph, three-cohort example, diagnostics for a fitted K̂, Huang & Wu positioning; references). A1–A6 done 2026-12-08. Part C is the owner's decision.
+- ChatGPT review (2026-12-08, `paper/reviews/2026-12-08-chatgpt-review.md`): item B12 (references: verify every entry from open-access copies, read Poon & Lu in full). A1–A11 done 2026-12-08. Part C is the owner's decision.
 - (Cleared 2026-12-07: Findings 83–90, U6, S140 in §8.4 "A triangle by cover and layer", "A standard error for every ultimate", "Ultimates as pricing data".)
 - (Cleared 2026-12-06: Finding 71, in §8.5 "The pure premium" and the concordance entry "Beyond the thesis: split pricing against the totals": the product's MSE needs only the severity's second moments given the counts; product vs BS on totals as two formulas, sweep never lost, ranking needs the law of `N`.)
 - (Cleared 2026-12-06: Finding 72, in §8.5 "Split pricing against the totals" and the concordance: split vs totals (best among `f(N) + g(N)T`; conjugate families; non-conjugate counterexamples), the span pricer and its closed form, S116–S121 (the span does not pay when fitted), sufficiency of `(N, Z)` and the Bayes-frequency split (`postMean_eq_postMeanNZ`, `split_le_affine_of_zeroModified`).)

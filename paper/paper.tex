@@ -165,7 +165,7 @@ weights change $K$, hence the card weights and $z_j$). Section~\ref{sec:weights}
 Section~\ref{sec:z} the third. Whether restricting the rate to this form,
 own estimate against portfolio, costs anything against a rule that uses
 every cohort separately is answered in Section~\ref{sec:blup}: nothing for
-two cohorts or without correlation, a little otherwise.
+two cohorts or without correlation, an exact amount otherwise.
 
 \paragraph{What this paper contributes.}
 
@@ -174,8 +174,8 @@ own. Bühlmann (1967) gave it its modern form and Bühlmann and Straub (1970)
 the version with volumes that most insurers use. Three results carry the paper:
 the credibility factor can leave $[0, 1]$ under correlation, with a quantity to
 report instead (Section~\ref{sec:z}); the exact price of the blend form against
-the best linear predictor, nothing for two cohorts or without correlation and a
-little otherwise (Section~\ref{sec:blup}); and, on the four public data sets,
+the best linear predictor, nothing for two cohorts or without correlation, an exact
+amount otherwise (Section~\ref{sec:blup}); and, on the four public data sets,
 that correlation matters more for the risk of a total than for each cohort's
 rate (Section~\ref{sec:data}). The paper adds four things.
 \begin{enumerate}
@@ -447,6 +447,19 @@ covariances.
 \end{tabular}
 \end{center}
 
+Written as one matrix, every estimate's covariance is $K = L + N$: the level
+covariance $L$ (the base model has $L = \tau^2 I$, levels independent with one
+variance) plus the noise covariance $N$ (within a cohort the years average out,
+across cohorts only within a period). The extensions of Section~\ref{sec:extensions}
+each change one part: unequal histories change $N$ (summed over shared periods
+only); groups and crossed levels change $L$ (shared parts of the level); a monthly
+factor changes $N$ (a shock that persists and does not shrink with volume); several
+quantities per cohort make both blocks matrices; reserving adds the pattern's error
+to $N$. Choosing cohorts builds no new $K$: it chooses which estimates enter it.
+Second moments suffice for the best linear predictor under squared error. They do not
+settle quantile or asymmetric loss, tail risk or capital, which need the distribution
+(Section~\ref{sec:beyond}).
+
 \paragraph{Bühlmann--Straub inside.}
 
 In Bühlmann--Straub notation $\mu$ is the
@@ -654,6 +667,19 @@ from it would make $\hmu$ more precise, and the weights would not have been
 the best. Section~\ref{sec:z} uses this to make the credibility factor
 simple.
 
+\paragraph{Are negative weights acceptable?}
+
+Three separate questions. \emph{Optimal?} Yes: for squared error and the true $K$ the
+GLS weights are the best linear unbiased ones, negative entries included, and no
+constrained weights do better. \emph{Stable?} Not guaranteed: with an estimated
+$\hat K$ negative or large weights amplify its errors, and constraining $b \ge 0$ does
+not stop $z < 0$ in fits (\study{145}); what helps is a $\hat K$ with few parameters
+(one $\hat\rho$, Section~\ref{sec:estimation}) and a look at the spread of $b$ (Section~\ref{sec:conclusion}).
+\emph{Acceptable in practice?} A cohort's premium can fall when another cohort's
+experience rises, which is hard to explain to an underwriter or a regulator; if that
+rules it out, restrict the weights knowingly and accept the loss, and report $c_j$
+next to $z_j$ (Section~\ref{sec:z}).
+
 \paragraph{The finance connection.}
 
 Read the cohorts as assets and $K$ as the
@@ -670,7 +696,8 @@ care about (Section~\ref{sec:estimation}).
     need not reproduce total claims. When that matters, see
     Section~\ref{sec:balance}.
   \item \emph{Negative and very large weights are fragile.} They are
-    optimal for the true $K$, but they amplify errors in an estimated one.
+    optimal for the true $K$, but they amplify errors in an estimated one
+    (three questions on this, below).
   \item \emph{The weights are best for $\hmu$, and that is enough.} They are
     chosen for the portfolio level $\mu$, not for each blend; the
     credibility factor then makes the best of the $\hmu$ it is given. The
@@ -1007,6 +1034,38 @@ of it, about $-25$ points there. Where the BLUP did lose clearly, by up to
 is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
 fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
 \study{30}--\study{32}).
+
+\paragraph{One example with everything, by hand.}
+
+Three cohorts with $\tau^2 = 1$, noise variances $0.25$, $1$, $4$ and every noise
+correlation $0.8$, so $K = \tau^2 I + N$ with $N_{ij} = 0.8\sqrt{v_iv_j}$ off the diagonal:
+\[
+  K = \begin{pmatrix} 1.25 & 0.4 & 0.8 \\ 0.4 & 2 & 1.6 \\ 0.8 & 1.6 & 5 \end{pmatrix}.
+\]
+A spreadsheet reproduces everything below from $K^{-1}$: $b = K^{-1}\mathbf 1/(\mathbf 1^\top K^{-1}\mathbf 1)$,
+$s^2 = 1/(\mathbf 1^\top K^{-1}\mathbf 1) = 0.951$, $z_j = (1 - b_j)\tau^2/(K_{jj} - s^2)$,
+$c_j = b_j + z_j(1 - b_j)$, and the error of any weight vector $w$ on the estimates for
+cohort~$j$ is $w^\top K w - 2\tau^2 w_j + \tau^2$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+cohort & $b_j$ & $z_j$ & $c_j$ & blend & BLUP & blend excess & independent $K$ \\
+\midrule
+1 & $0.664$ & $1.122$ & $1.041$ & $0.246$ & $0.184$ & $34\%$ & $0.319$ \\
+2 & $0.370$ & $0.600$ & $0.748$ & $0.832$ & $0.674$ & $23\%$ & $0.980$ \\
+3 & $-0.035$ & $0.256$ & $0.230$ & $1.756$ & $1.737$ & $1.0\%$ & $1.789$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The portfolio weights have a negative entry ($b_3$), the factor $z_1$ exceeds one
+while the blend stays smooth and $c_1$ says the same thing without the odd
+coordinate (above one only slightly), the non-diagonal $K$ matters (the last column
+is the Bühlmann--Straub rule built on the diagonal of $K$, scored with the true $K$),
+and the blend form costs a third of the error for cohort~1 against the BLUP, which
+puts $(1.103, 0.024, -0.127)$ on the three estimates where the blend puts
+$(1.041, -0.045, 0.004)$. So the small price in the example of \finding{16} (moderate correlation) does not carry
+over: with strong correlation and unequal noise variances the price of the blend form is large. (Numbers computed from the formulas above; not yet an app preset.)
 
 \paragraph{How the fitted predictor reads.}
 
@@ -3807,7 +3866,7 @@ With cohorts correlated within a period, a cohort's weight depends on what the
 others already say, the best factor can exceed one or turn negative while the
 blend stays smooth, ignoring the correlation costs up to a factor that depends
 only on the correlation table ($33\%$ for two cohorts at $\rho = 0.5$), balance
-is no longer free, and the blend form itself can lose a little against the best
+is no longer free, and the blend form itself can lose against the best
 linear predictor. On the four public data sets the correlation between cohorts
 mattered more for the risk of a total than for any cohort's rate: the gains in
 rates came from a common trend (Hachemeister), unequal noise variances
@@ -3894,6 +3953,13 @@ one example by hand.
     noisy. Cap or split the claims into layers (\hb{res:capCut}{90}) and
     estimate the fourth cumulants rather than testing for normality
     (Section~\ref{sec:beyond}).
+  \item \emph{Is the fitted $\hat K$ safe to use?} Positive definite is not well
+    conditioned (Section~\ref{sec:K}). Look at the eigenvalues of $\hat K$ and its
+    condition number, at the spread of $b$ (a large or negative entry is where an error
+    in $\hat K$ is amplified), and at how much the premiums move if $\hat\rho$ moves
+    by a plausible amount, say its standard error across periods. If they move more
+    than the decision can bear, fewer parameters or damping come before a richer $\hat K$
+    (Section~\ref{sec:estimation}). These are checks, not tests with a threshold.
   \item \emph{Fit and report.} Fit with credibility-weighted variances. With
     strong correlation, and when rates are not shifted afterwards, use the best
     linear predictor on the same $\hat K$ (\hb{res:blup}{24}); with one fitted correlation it is three
@@ -3906,6 +3972,15 @@ one example by hand.
     at most what the blend loses against the best linear predictor. The shift
     trades the fit's portfolio level for the target's (Section~\ref{sec:balance}).
 \end{enumerate}
+
+\paragraph{How much information the correlation has.}
+
+With $T$ periods, a correlation between cohorts is estimated from $T$ cross-sections:
+the cross-products of different pairs in one period share that period's shocks, so more
+cohorts add pairs but not independent periods. A pooled $\hat\rho$ over
+$J$ cohorts is therefore still only as certain as a handful of years allows, and short
+histories (as in all four data sets, Section~\ref{sec:data}) leave it uncertain
+(\finding{64}). This is a reading of the estimator, not a proved bound on its variance.
 
 \paragraph{What is not settled.}
 
@@ -3992,7 +4067,7 @@ numbers refer to the published thesis.
   \item[The blend form (§2.5, §2.7).] The thesis optimizes $z$ within
     blends of a cohort's own estimate and the portfolio's. Against the best
     rule that uses every cohort separately, the blend loses nothing for two
-    cohorts, without correlation and with equal covariances, and a little
+    cohorts, without correlation and with equal covariances, and an exact amount
     otherwise; the price is an exact formula (\finding{18};
     Section~\ref{sec:blup}).
   \item[Balance (§2.9).] The thesis shows that Bühlmann--Straub balances
