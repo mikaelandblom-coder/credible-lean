@@ -1641,7 +1641,24 @@
     // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): τ̂² from the precision-weighted moment equation instead.
     const tauBase = opts && opts.tau === 'fh' ? fhTau(m, Sig) : tt.tau2;
     const tauRaw = tauBase + (P && P.tau ? P.tau : 0);
-    return { m, wt, S, own, pooled, W, betweenRaw, between, kappa, zeta, s2, qa, rhoRaw, rho, Sig, c: tt.c, tauRaw, t2: Math.max(tauRaw, 0) };
+    // opts.tilt (Finding 95, S149; not a default): the blend's diagonal v = σ̃ⱼ²/wⱼ* is replaced by the v' whose z is the mean
+    // of z at σ̃ⱼ²e^{±eⱼ}, eⱼ = √(ζⱼWⱼ)/σ̃ⱼ² (the fit's own relative sd of σⱼ², BS one level up, no free number): z = τ²/(τ² + v) is
+    // a sigmoid in log v, so this raises σ̃ⱼ² where z > 1/2 and lowers it where z < 1/2. tilt = −1: the opposite shift (a control).
+    // ρ̂, the off-diagonals and τ̂² keep the untilted σ̃ⱼ² (Finding 48: only the diagonal moves).
+    let s2d = s2;
+    if (opts && opts.tilt && Math.max(tauRaw, 0) > 0) {
+      // tilt 'down' / 'up': only the cohorts with z < 1/2 (σ̃ⱼ² down) / z > 1/2 (σ̃ⱼ² up), a diagnostic for S149
+      const t2 = Math.max(tauRaw, 0), sg = opts.tilt < 0 ? -1 : 1, side = opts.tilt === 'down' ? -1 : opts.tilt === 'up' ? 1 : 0;
+      s2d = s2.map((x, j) => {
+        const e = x > 0 ? Math.min(Math.sqrt(zeta[j] * W[j]) / x, 1) : 0;
+        if (!(e > 0)) return x;
+        const v = x / wt[j], z0 = t2 / (t2 + v);
+        if (side && (z0 > 0.5 ? 1 : -1) !== side) return x;
+        const zb = z0 + sg * ((t2 / (t2 + v * Math.exp(e)) + t2 / (t2 + v * Math.exp(-e))) / 2 - z0);
+        return t2 * (1 - zb) / zb * wt[j];
+      });
+    }
+    return { m, wt, S, own, pooled, W, betweenRaw, between, kappa, zeta, s2, s2d, qa, rhoRaw, rho, Sig, c: tt.c, tauRaw, t2: Math.max(tauRaw, 0) };
   }
 
   /**
@@ -1660,7 +1677,7 @@
   /** K̂, the GLS blend and its known-parameter MSE g₁₂ⱼ for parameters p, on the design (wt, S) and means m. */
   function vcBlend(p, wt, S, m) {
     const J = m.length, sd = p.s2.map(Math.sqrt);
-    const K = S.map((row, i) => row.map((x, j) => (i === j ? p.s2[i] / wt[i] + p.t2 : p.rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
+    const K = S.map((row, i) => row.map((x, j) => (i === j ? (p.s2d || p.s2)[i] / wt[i] + p.t2 : p.rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const { b, z: z0, s2 } = bestBlendWeights(K, p.t2);
     const z = p.t2 > 0 ? z0 : z0.map(() => 0);
     const res = blend(m, z, b);
