@@ -578,6 +578,7 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \use On a fitted $\hat K$ it beats the plug-in blend with correlation (98\% of the blend's floor at $\rho = 0.6$), ties without. Under normal noise with $\beta$ known it is $E[Y \mid x]$.
 \begin{caveat}
   Aggregates $c^\top(A^\top x)$ (annual totals, recency weighting of own years) lose exactly $(Ac - d^*)^\top K(Ac - d^*)$; an unneeded design column costs $(d_2^* - d_1^*)^\top K(d_2^* - d_1^*)$.
+  The cohort means of the thesis lose nothing against all $J\cdot T$ cells when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs (proportional volumes, or $\rho_{ij} = 0$); otherwise price the loss above, and $\bar K \succ 0$ needs $\rho \succ 0$ (Finding 92).
 \end{caveat}
 \lean{Credibility.Core.Target.knownMeanPred_mse_le_of_normal}
 \lean{Credibility.Core.predMse_blup_le_aggregate}
@@ -684,7 +685,7 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \end{result}
 \use Credibility on top of a GLM: fit the tariff in credibility weights, not volume weights, shrink its covariate part by $\hat\gamma_Q$ (or $\hat\gamma$ with one year), then blend each entity toward its own tariff.
 \begin{caveat}
-  $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55.
+  $\chi^2$ needs $\cov\hat\delta$ for the year priced: an entity-clustered sandwich misses year shocks shared by a tariff cell (Wisconsin: $\hat\gamma = 0.86$ against a held-out optimum near $0.3$); see Finding 55. After shrinking, reset the tariff's level in $w m^{2-p}$ (Handbook~(30)), not in total losses (S148).
 \end{caveat}
 
 \begin{result}[A multiplicative tariff: ratios with effective volumes]\label{res:ratioUnits}
@@ -2828,6 +2829,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Factor.cov_mul_mul_inSample}
   \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear}
   \lean{Credibility.Factor.integral_crossHat_inSample}
+  \item[{92. Aggregating cells to cohort means costs exactly $(Ac - d^*)^\top\bar K(Ac - d^*)$.}] Zero when $\sigma_{it}/\sigma_{jt}$ does not depend on $t$ for every pair with $\rho_{ij} \ne 0$ (proportional volumes, or $\rho_{ij} = 0$); crossing volume shares make it positive. The cell covariance $\bar K$ is positive definite when $\rho \succ 0$; $\rho \succeq 0$ is not enough.
+  \lean{Credibility.Model.predMse_cohortMeans_eq_cells_add}
+  \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight}
+  \lean{Credibility.Model.cellCov_posDef}
   \item[{94. In-sample shock cancellation fails for equal volumes.}] With equal volumes and a common shock, the shock never enters the plug-in cross term $E[AB]$ of Result~\ref{res:plugIn}: $J\,E[AB] = E[(\hat z - z)Q]$ with $Q$ free of the shock, so normal noise and levels give $0$ for any shock law. To first order $E[AB] \approx -(J-1)\tau^4v'[\kappa_e v' + \kappa_u(v'+h)]/(J^2(\tau^2+v')(\tau^2+v'+h)^2)$, $h = (1-\theta)\rho v$, which is $\le 0$ for every damping $\theta$ when the kurtoses are $\ge 0$. With unequal volumes a non-normal shock enters through its sample variance in $\hat\Sigma$: a negative term growing with $\theta$, a few percent of the floor, small next to the bias damping puts into $E B^2$; normal laws still give $0$ (simulation and first-order algebra, S146, S147; not in Lean).
 \end{description}
 
