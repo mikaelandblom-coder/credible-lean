@@ -700,7 +700,8 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \end{result}
 \use Run the whole core on actual-to-expected ratios with volumes $w m^{2-p}$ ($p = 1$: expected claims; $p = 2$: exposure); the rate is $m$ times the credibility ratio (Ohlsson and Johansson 2006).
 \begin{caveat}
-  $m$ is taken as known; fitted on the same data it absorbs part of each entity's level (iterate, Ohlsson 2008). Needs the variance function: a wrong $p$ misweights the cells.
+  $m$ is known; fitted on the same data it absorbs part of each entity's level (Ohlsson 2008), and a wrong $p$ misweights the cells.
+  Reset a shrunk tariff's level in $w m^{2-p}$, not in total losses: $\hat p = 1.74$ gave ratio 0.963 (S148).
 \end{caveat}
 
 \begin{result}[A common loading in the range of the design]\label{res:blupRankOne}

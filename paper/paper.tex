@@ -3090,7 +3090,16 @@ prices $m$ taken as known, the multiplicative step~3 is the same blend on the
 ratios of actual to expected losses, with volumes $w\,m^{2-p}$ for the
 GLM's Tweedie power $p$ (\hb{res:ratioUnits}{30}; Ohlsson and Johansson
 2006): a large expected loss counts for more than its exposure when $p < 2$.
-We have not run it on the fund.
+On the fund the choice of volume changes nothing once the level is balanced:
+$p = 1$ (volume $w\,m$, as in \study{98} and \study{99}), the fitted
+$\hat p = 1.74$ (volume $w\,m^{0.26}$) and $p = 2$ (exposure) all give held-out
+deviance 98.9 $\pm$ 0.1, because $z$ stays below 0.06 even for the largest
+entity (\study{148}). The additive step on $y - m$ with volume $w$ finds
+$\hat\Lambda = 0$ and no blend, since the noise grows like $m^p$ and the volume
+ignores it; the ratio form removes that. One caution: after shrinking a tariff,
+reset its level in the credibility volume $w\,m^{2-p}$, where the GLM's own
+score balances, not in total losses; otherwise the collective ratio is off
+and the price is 2.5--8\% low for $p > 1$.
 
 \paragraph{By coverage.}
 The same fund also writes equipment (inland marine) and comprehensive and
