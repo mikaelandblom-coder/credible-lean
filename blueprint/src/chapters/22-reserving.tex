@@ -163,8 +163,9 @@ estimate.
 \begin{theorem}[Finding 88: the delta-method covariance is exact for affine estimators]\label{thm:ult_se}
   \lean{Credibility.UltimateSE.cov_err_affine, Credibility.UltimateSE.cov_err_affine_of_uncorr}
   \leanok
-  \uses{def:ult_err}
-  With $D$ and $T$ square integrable, $\Sigma = \cov(D)$, $c_t = \cov(D, T_t)$:
+  \uses{def:ult_err, lem:bf_se}
+  The parameter and process error around Lemma~\ref{lem:bf_se}'s known-parameter error, and the correlation
+  between years. With $D$ and $T$ square integrable, $\Sigma = \cov(D)$, $c_t = \cov(D, T_t)$:
   \[
     \cov(e_s, e_t) = g_s^\top\Sigma g_t - g_s^\top c_t - g_t^\top c_s + \cov(T_s, T_t),
   \]
