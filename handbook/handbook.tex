@@ -263,6 +263,14 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.bs_a}
 \end{result}
 \use An identity: it holds for any data, whether or not the model is right, and with unequal lengths (Section~\ref{sec:unequal}).
+\begin{caveat}
+  A fit plugs an estimate $s$ of $\sigma^2$ into $z = \tau^2/(\tau^2 + s)$; the rate's excess error is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$, asymmetric in $s$ (Finding 95). Additive error $\delta$: understating costs more. Multiplicative error $c > 1$: understating costs more iff $z < 1/2$, overstating iff $z > 1/2$, equal at $z = 1/2$. So a noise variance biased low pays for small, noisy cohorts and costs for large ones; the best $\tilde\sigma_j^2$ is not the one minimising $\mathbb E(\tilde\sigma_j^2 - \sigma_j^2)^2$.
+  \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add}
+  \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff}
+  \lean{Credibility.NoiseMisstated.sq_zOf_div_eq_iff}
+  \lean{Credibility.NoiseMisstated.errVar_zOf_sub_gt_add}
+  \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff}
+\end{caveat}
 
 \begin{result}[Which weights balance the blend]\label{res:balance}
   For any factors $z_j$ and weights $b_j$ with $\sum_j b_j = 1$, the blend
@@ -320,7 +328,7 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.Core.Estimates.commonShift_mse_le_add}
   \lean{Credibility.Core.commonShift_le_add}
 \end{result}
-\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction; the bound says why.
+\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction in 2000 random worlds; the bound says why. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
 
 \subsection*{Two cohorts}
 
@@ -2654,7 +2662,7 @@ which has the details. The paper explains each where it belongs.
   \item[{15. The best balanced blend: closed form, but poor.}] Balanced blends are $z_j = 1 - c\,b_j/u_j$; even the best has up to twice the optimal error.
   \lean{Credibility.Core.bestBalanced_optimal}
   \lean{Credibility.Core.Estimates.bestBalanced_mse_optimal}
-  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts. Otherwise the shift loses at most $\sum_j u_j(w_j - d^*_j)^\top K(w_j - d^*_j)$, the blends' price against the BLUP.
+  \item[{16. The common shift is the best balanced correction only without correlation.}] Best $c_j^* = (\lambda u_j/\varphi_j - \kappa_j)/V$; the shift iff all $\kappa_j = \cov(\hmu_j^b - \mu_j, D)$ agree, as for independent cohorts. Otherwise the shift loses at most $\sum_j u_j(w_j - d^*_j)^\top K(w_j - d^*_j)$, the blends' price against the BLUP; the relative loss has no small world-free bound (12.8\% at $J = 7$, one large cohort, $\rho = 0.95$).
   \lean{Credibility.Core.bestCorrection_optimal}
   \lean{Credibility.Core.commonShift_le_add_blendPrice}
   \lean{Credibility.Core.Estimates.commonShift_mse_optimal_of_diag}
@@ -2881,6 +2889,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.bestZ_nonneg_of_nnGLS}
   \lean{Credibility.Core.bestZ_neg_iff_of_nnGLS}
   \item[{94. In-sample shock cancellation fails for equal volumes.}] With equal volumes and a common shock, the shock never enters the plug-in cross term $E[AB]$ of Result~\ref{res:plugIn}: $J\,E[AB] = E[(\hat z - z)Q]$ with $Q$ free of the shock, so normal noise and levels give $0$ for any shock law. To first order $E[AB] \approx -(J-1)\tau^4v'[\kappa_e v' + \kappa_u(v'+h)]/(J^2(\tau^2+v')(\tau^2+v'+h)^2)$, $h = (1-\theta)\rho v$, which is $\le 0$ for every damping $\theta$ when the kurtoses are $\ge 0$. With unequal volumes a non-normal shock enters through its sample variance in $\hat\Sigma$: a negative term growing with $\theta$, a few percent of the floor, small next to the bias damping puts into $E B^2$; normal laws still give $0$ (simulation and first-order algebra, S146, S147; not in Lean).
+  \item[{95. Misstating the noise variance costs asymmetrically; which side is worse depends on $z$.}] With $z = \tau^2/(\tau^2 + s)$ and $s$ the fitted noise variance, the excess is $\mathrm{gap}\cdot(z(s) - z^\ast)^2$ (diagonal $K$, any distribution). Additive error $\delta$: understating is worse by the factor $((\tau^2+\sigma^2+\delta)/(\tau^2+\sigma^2-\delta))^2$. Multiplicative $c > 1$: understating is worse iff $\tau^2 < \sigma^2$ ($z < 1/2$). Example $\tau^2 = 1$, $\sigma^2 = 4$, $c = 2$: $z$ moves $0.133$ down, $0.089$ up (Result~\ref{res:bs}).
+  \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add}
+  \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff}
+  \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff}
   \item[{96. Sums insured: pooled $\hat\Lambda$ reads the limit as level variance; the matrix blend is unit-free.}] Cards whose limits fall inside a layer have different layer means $m_j$: $\mathbb E\hat S = \sum_j(|T_j| - 1)S_j/\sum_j(|T_j| - 1)$ stays unbiased for the average noise, but $\mathbb E\hat\Lambda$ adds $D^{-1}\sum_j w_j(m_j - \bar m)(m_j - \bar m)^{\mathsf T}$ (Result~\ref{res:layerEstimation}); the blend itself is the same in amounts or shares (Result~\ref{res:layers}). Remedy: cut at the limits, or take the limit out in the tariff.
   \lean{Credibility.VecBlendMoments.bestZ_conj}
   \lean{Credibility.VecBlendMoments.errVar_conj}

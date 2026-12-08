@@ -1103,7 +1103,9 @@ group averages. Each is the best predictor of a smaller data set, and its
 excess error over the full predictor is again an exact quadratic form in the
 weights (\hb{res:blup}{24}). So aggregated data
 never beat the cells when the covariances are known, and the cost of
-aggregating is a formula, not a simulation.
+aggregating is a formula, not a simulation. Aggregating the cells to cohort means is free
+when volume shares are stable or the cohorts uncorrelated, and costs under 1\% for realistic share
+drift (more only when shares cross and $\rho$ is high; \finding{92}).
 
 One rule practitioners use is worth spelling out: weighting a cohort's own
 years by recency, $\lambda^{\text{age}}$ (exponential smoothing; Morris
@@ -1292,7 +1294,8 @@ against the BLUP, volume-weighted, for any blend and any correlation
 imbalance, so only the blend's distance from the BLUP can tilt the best shares.
 In 2000 random worlds the shift was never more than 2.2\% worse than
 the best shares, which would need the fitted covariances of the errors with
-$D$. So the shift is the one to use.
+$D$; but that holds for moderate correlation and volume spread only: with one
+large cohort among seven and $\rho = 0.95$ it is 12.8\% worse. So the shift is the one to use.
 
 \watch
 \begin{itemize}
@@ -1471,7 +1474,9 @@ this fit: the model, $\hat K \succ 0$ for any $\hat\rho \in [0,1)$, the blend's
 weights given $\hat K$, and that the pooled $\hat\rho$ is unbiased when the true
 $\sigma_j$ are used (\hb{res:pooled}{33}). What is not: the credibility-weighted
 $\tilde\sigma_j^2$ have no unbiasedness theorem, and $\hat\rho$ with $\tilde\sigma_j$ plugged in
-is biased (above). The quality of the whole is numerical, as it is for
+is biased (above). Nor is the best $\tilde\sigma_j^2$ the one closest to $\sigma_j^2$: the rates lose
+asymmetrically in a misstated noise variance, and on the multiplicative scale understating is the worse
+error exactly when $z < 1/2$ (\hb{res:bs}{8}, \finding{95}). The quality of the whole is numerical, as it is for
 the EBLUP in small-area estimation. (The
 thesis's own estimators, one $\hat\sigma^2_{ij}\hat\rho_{ij}$ per pair and $\hat\tau^2$,
 are proved unbiased; Appendix~\ref{app:changes} names them.)
@@ -4214,6 +4219,13 @@ definitions or steps of a derivation.
     \lean{Credibility.Factor.cov_mul_mul_inSample},
     \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear},
     \lean{Credibility.Factor.integral_crossHat_inSample}.
+  \item[Finding 92.] Aggregating cells to cohort means costs exactly the quadratic form of the weights' distance from the best, \hb{res:blup}{24} ·
+    \lean{Credibility.Model.predMse_cohortMeans_eq_cells_add},
+    \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight} (file \texttt{CohortMeans.lean}).
+  \item[Finding 95.] Misstating the noise variance costs asymmetrically, \hb{res:bs}{8} ·
+    \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add},
+    \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff},
+    \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff} (file \texttt{NoiseMisstated.lean}).
   \item[Finding 96.] Sums insured: the matrix blend is unit-free, \hb{res:layers}{84} ·
     \lean{Credibility.VecBlendMoments.bestZ_conj},
     \lean{Credibility.VecBlendMoments.errVar_conj}; pooling cards whose limits differ inflates $\hat\Lambda$ by the spread of their means, \hb{res:layerEstimation}{85} ·
