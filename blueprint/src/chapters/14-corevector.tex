@@ -740,6 +740,26 @@ severity) are such predictors, and so is the matrix blend.
   (Lemma~\ref{lem:CV_blupW_eq_blup}); Theorem~\ref{thm:Blup_mse_true}.
 \end{proof}
 
+\begin{theorem}[The expected spread when means and covariances differ]\label{thm:CV_spread_means}
+  \lean{Credibility.CoreVector.integral_spread_eq}
+  \leanok
+  Let $\hat\beta_j \in \mathbb R^P$ be square-integrable random vectors with means $b_j$ and any
+  covariance $\cov(\hat\beta_{jp}, \hat\beta_{ir}) = (N_{ji})_{pr}$. For weights with
+  $\sum_j \omega_j = 1$, $\bar\beta = \sum_j \omega_j\hat\beta_j$ and $\bar b = \sum_j\omega_jb_j$,
+  \[
+    \mathbb E\sum_j \omega_j(\hat\beta_j - \bar\beta)(\hat\beta_j - \bar\beta)^\top
+      = \sum_j \omega_j N_{jj} - \sum_i\sum_k \omega_i\omega_k N_{ik}
+        + \sum_j \omega_j(b_j - \bar b)(b_j - \bar b)^\top:
+  \]
+  the spread of the means adds to the spread of the noise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\hat\beta_j - \bar\beta = \sum_k (\delta_{jk} - \omega_k)\hat\beta_k$ has mean $b_j - \bar b$, and
+  $\mathbb E[XY] = \cov(X, Y) + \mathbb EX\,\mathbb EY$ with bilinearity of the covariance; then
+  $\sum_j\omega_j(\delta_{jk} - \omega_k)(\delta_{jl} - \omega_l) = \delta_{kl}\omega_k - \omega_k\omega_l$.
+\end{proof}
+
 \begin{theorem}[The expected weighted spread of vector estimates]\label{thm:CV_spread}
   \lean{Credibility.CoreVector.integral_spread}
   \leanok
@@ -757,15 +777,10 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{def:Core_Estimates, lem:Core_moments_lin}
-  $\hat\beta_j - \bar\beta = \sum_k (\delta_{jk} - \omega_k)\hat\beta_k$ has mean $0$, so each
-  entry of the expectation is a covariance of two linear combinations of the centred
-  $\hat\beta_{kp}$ (Definition~\ref{def:Core_Estimates} over $J \times P$,
-  Lemma~\ref{lem:Core_moments_lin}):
-  $\sum_{k,l} (\delta_{jk} - \omega_k)(\delta_{jl} - \omega_l)(\delta_{kl}\Lambda + N_{kl})$.
-  Weighting by $\omega_j$ and summing, $\sum_j \omega_j(1 - 2\omega_j + \sum_k\omega_k^2)
-  = 1 - \sum_j\omega_j^2$, and the three cross sums of $N$ leave
-  $\sum_j\omega_jN_{jj} - \sum_{i,k}\omega_i\omega_kN_{ik}$.
+  \uses{thm:CV_spread_means}
+  Theorem~\ref{thm:CV_spread_means} with the covariance $\delta_{ji}\Lambda + N_{ji}$: the means are
+  common, so $b_j - \bar b = 0$, and $\sum_j\omega_j\Lambda - \sum_j\omega_j^2\Lambda
+  = (1 - \sum_j\omega_j^2)\Lambda$.
 \end{proof}
 
 \begin{definition}[The corrected moment $\hat\Lambda$]\label{def:CV_correctedLambda}
@@ -781,9 +796,22 @@ severity) are such predictors, and so is the matrix blend.
   \]
 \end{definition}
 
-\begin{theorem}[The corrected $\hat\Lambda$ is unbiased]\label{thm:CV_correctedLambda}
-  \lean{Credibility.CoreVector.integral_correctedLambda,
+\begin{lemma}[The mean of the corrected $\hat\Lambda$]\label{lem:CV_correctedLambda_mean}
+  \lean{Credibility.CoreVector.integral_correctedLambda_eq,
         Credibility.CoreVector.integrable_spread}
+  \leanok
+  \uses{def:CV_correctedLambda}
+  For square-integrable $\hat\beta_j$ and integrable $\hat N_{ik}$ with $\mathbb E\hat N_{ik} = N_{ik}$,
+  $\mathbb E\hat\Lambda = \bigl(\mathbb E S - \sum_j\omega_jN_{jj} + \sum_{i,k}\omega_i\omega_kN_{ik}\bigr)
+  / (1 - \sum_j\omega_j^2)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity of the expectation.
+\end{proof}
+
+\begin{theorem}[The corrected $\hat\Lambda$ is unbiased]\label{thm:CV_correctedLambda}
+  \lean{Credibility.CoreVector.integral_correctedLambda}
   \leanok
   \uses{def:CV_correctedLambda}
   Under the moments of Theorem~\ref{thm:CV_spread}, with $\sum_j\omega_j = 1$,
@@ -792,8 +820,8 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:CV_spread}
-  Linearity of the expectation and Theorem~\ref{thm:CV_spread}.
+  \uses{thm:CV_spread, lem:CV_correctedLambda_mean}
+  Lemma~\ref{lem:CV_correctedLambda_mean} and Theorem~\ref{thm:CV_spread}.
 \end{proof}
 
 \begin{remark}[The thesis's $\hat\tau^2$ has the same correction]
@@ -1705,25 +1733,36 @@ severity) are such predictors, and so is the matrix blend.
 \section*{Estimating the layer moments $S$ and $\Lambda$}
 % Lean: Credibility/LayerEstimation.lean
 
+\begin{definition}[Cards with their own moments]\label{def:LL_hetero}
+  \lean{Credibility.LayerEstimation.Hetero}
+  \leanok
+  Cohort (card) $j$ is observed in the years $T_j$; cell $(j, t)$ has a layer vector $X_{jt} \in \mathbb R^P$
+  and one volume $v_{jt} > 0$ shared by its layers. Assumed, with a mean $m_j$, level covariance
+  $\Lambda_j$ and noise $S_j$ per card: $\mathbb E X_{jt} = m_j$,
+  $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda_j + \delta_{ts}S_j/v_{jt})$.
+\end{definition}
+
 \begin{definition}[Layer cells, moments only]\label{def:LE_cells}
   \lean{Credibility.LayerEstimation.Cells, Credibility.LayerEstimation.vtot,
         Credibility.LayerEstimation.vall, Credibility.LayerEstimation.cohortMean}
   \leanok
-  Cohort $j$ is observed in the years $T_j$; cell $(j, t)$ has a layer vector $X_{jt} \in \mathbb R^P$ and one
-  volume $v_{jt} > 0$ shared by its layers (Bühlmann \& Gisler 2005, (7.31)). Assumed: $\mathbb E X_{jt} = m$ and
+  \uses{def:LL_hetero}
+  Definition~\ref{def:LL_hetero} with the same $m$, $\Lambda$, $S$ for every cohort (one volume per cell:
+  Bühlmann \& Gisler 2005, (7.31)): $\mathbb E X_{jt} = m$ and
   $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda + \delta_{ts}S/v_{jt})$. With $v_j = \sum_{t\in T_j}v_{jt}$,
   $v = \sum_j v_j$, the cohort mean is $\bar X_j = \sum_{t\in T_j}(v_{jt}/v_j)X_{jt}$.
 \end{definition}
 
 \begin{lemma}[Linear combinations of cells]\label{lem:LE_lin}
-  \lean{Credibility.LayerEstimation.Cells.memLp_lin, Credibility.LayerEstimation.Cells.integral_lin,
-        Credibility.LayerEstimation.Cells.cov_lin, Credibility.LayerEstimation.Cells.sub_cohortMean_eq,
-        Credibility.LayerEstimation.Cells.memLp_cohortMean,
-        Credibility.LayerEstimation.Cells.integrable_within_cohort,
-        Credibility.LayerEstimation.Cells.vtot_pos, Credibility.LayerEstimation.Cells.sum_div_vtot}
+  \lean{Credibility.LayerEstimation.Hetero.memLp_lin, Credibility.LayerEstimation.Hetero.integral_lin,
+        Credibility.LayerEstimation.Hetero.cov_lin, Credibility.LayerEstimation.Hetero.sub_cohortMean_eq,
+        Credibility.LayerEstimation.Hetero.memLp_cohortMean,
+        Credibility.LayerEstimation.Hetero.integrable_within_cohort,
+        Credibility.LayerEstimation.vtot_pos, Credibility.LayerEstimation.sum_div_vtot}
   \leanok
-  \uses{def:LE_cells}
-  $\cov(\sum_t c_tX_{jtp}, \sum_s d_sX_{isr}) = \delta_{ji}\bigl((\sum c)(\sum d)\Lambda_{pr} + S_{pr}\sum_t c_td_t/v_{jt}\bigr)$,
+  \uses{def:LL_hetero, def:LE_cells}
+  Under Definition~\ref{def:LL_hetero},
+  $\cov(\sum_t c_tX_{jtp}, \sum_s d_sX_{isr}) = \delta_{ji}\bigl((\sum c)(\sum d)(\Lambda_j)_{pr} + (S_j)_{pr}\sum_t c_td_t/v_{jt}\bigr)$,
   and $X_{jt} - \bar X_j = \sum_s(\delta_{st} - v_{js}/v_j)X_{js}$.
 \end{lemma}
 \begin{proof}
@@ -1732,19 +1771,23 @@ severity) are such predictors, and so is the matrix blend.
 \end{proof}
 
 \begin{theorem}[Contrasts and cohort means]\label{thm:LE_contrast}
-  \lean{Credibility.LayerEstimation.Cells.integral_contrast_mul,
-        Credibility.LayerEstimation.Cells.cov_cohortMean,
-        Credibility.LayerEstimation.Cells.integral_cohortMean}
+  \lean{Credibility.LayerEstimation.Hetero.integral_contrast_mul,
+        Credibility.LayerEstimation.Hetero.cov_cohortMean,
+        Credibility.LayerEstimation.Hetero.integral_cohortMean,
+        Credibility.LayerEstimation.Hetero.integral_within_cohort}
   \leanok
   \uses{lem:LE_lin}
-  For contrasts within a cohort ($\sum c = \sum d = 0$),
-  $\mathbb E[(\sum_t c_tX_{jtp})(\sum_t d_tX_{jtr})] = S_{pr}\sum_t c_td_t/v_{jt}$: the level cancels.
-  The cohort means have mean $m$ and $\cov(\bar X_j, \bar X_i) = \delta_{ji}(\Lambda + S/v_j)$.
+  Under Definition~\ref{def:LL_hetero}, for contrasts within a cohort ($\sum c = \sum d = 0$),
+  $\mathbb E[(\sum_t c_tX_{jtp})(\sum_t d_tX_{jtr})] = (S_j)_{pr}\sum_t c_td_t/v_{jt}$: the mean and level
+  cancel. So $\mathbb E\sum_t v_{jt}(X_{jt} - \bar X_j)(X_{jt} - \bar X_j)^\top = (|T_j| - 1)S_j$.
+  The cohort means have mean $m_j$ and $\cov(\bar X_j, \bar X_i) = \delta_{ji}(\Lambda_j + S_j/v_j)$.
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{lem:LE_lin}
   Lemma~\ref{lem:LE_lin}; for the means $\sum_t v_{jt}/v_j = 1$ and $\sum_t (v_{jt}/v_j)^2/v_{jt} = 1/v_j$.
+  Each $X_{jt} - \bar X_j$ is a contrast with coefficients $\delta_{st} - v_{js}/v_j$, so
+  $\mathbb E\,v_{jt}(X_{jtp} - \bar X_{jp})(X_{jtr} - \bar X_{jr}) = (S_j)_{pr}(1 - v_{jt}/v_j)$.
 \end{proof}
 
 \begin{definition}[The within and between estimators]\label{def:LE_estimators}
@@ -1772,8 +1815,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{proof}
 
 \begin{theorem}[The layer moments are estimated without bias]\label{thm:LE_unbiased}
-  \lean{Credibility.LayerEstimation.Cells.integral_within_cohort,
-        Credibility.LayerEstimation.Cells.withinS_unbiased,
+  \lean{Credibility.LayerEstimation.Cells.withinS_unbiased,
         Credibility.LayerEstimation.Cells.lambdaHat_unbiased}
   \leanok
   \uses{def:LE_estimators}
@@ -1784,9 +1826,7 @@ severity) are such predictors, and so is the matrix blend.
 \begin{proof}
   \leanok
   \uses{thm:LE_contrast, thm:CV_correctedLambda}
-  One cohort's cross-products: each $X_{jt} - \bar X_j$ is a contrast with coefficients
-  $\delta_{st} - v_{js}/v_j$, so $\mathbb E\,v_{jt}(X_{jtp} - \bar X_{jp})(X_{jtr} - \bar X_{jr})
-  = S_{pr}(1 - v_{jt}/v_j)$ (Theorem~\ref{thm:LE_contrast}), and the sum over $t$ is $(|T_j| - 1)S_{pr}$.
+  One cohort's cross-products have mean $(|T_j| - 1)S$ (Theorem~\ref{thm:LE_contrast}).
   For $\hat\Lambda$, the cohort means have noise $N_{ji} = \delta_{ji}S/v_j$, estimated without bias by
   $\hat S/v_j$; Theorem~\ref{thm:CV_correctedLambda} with $\sum_j\omega_j^2 < 1$.
 \end{proof}
@@ -1826,14 +1866,6 @@ severity) are such predictors, and so is the matrix blend.
   $(DGD^\top)^{-1} = D^{-\top}G^{-1}D^{-1}$ and $D^{-1}D = 1$.
 \end{proof}
 
-\begin{definition}[Cards with their own moments]\label{def:LL_hetero}
-  \lean{Credibility.LayerEstimation.Hetero}
-  \leanok
-  \uses{def:LE_cells}
-  As Definition~\ref{def:LE_cells}, with a mean $m_j$, level covariance $\Lambda_j$ and noise $S_j$ per
-  card: $\mathbb E X_{jt} = m_j$, $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda_j + \delta_{ts}S_j/v_{jt})$.
-\end{definition}
-
 \begin{theorem}[What the pooled layer estimators estimate (Finding 96)]\label{thm:LL_hetero}
   \lean{Credibility.LayerEstimation.Hetero.withinS_integral,
         Credibility.LayerEstimation.Hetero.lambdaHat_integral}
@@ -1847,12 +1879,14 @@ severity) are such predictors, and so is the matrix blend.
   \]
 \end{theorem}
 \begin{proof}
-  \uses{thm:LE_contrast, lem:LE_bg}
+  \leanok
+  \uses{lem:LE_lin, thm:LE_contrast, thm:CV_spread_means, lem:CV_correctedLambda_mean}
   Within a card the means and levels cancel (Theorem~\ref{thm:LE_contrast} card by card), so card $j$'s
-  cross-products have mean $(|T_j| - 1)S_j$. For $B$ of Lemma~\ref{lem:LE_bg},
-  $\bar X_j - \bar X = \sum_k(\delta_{jk} - w_k)\bar X_k$ has mean $m_j - \bar m$ and variance
-  $\sum_k(\delta_{jk} - w_k)^2(\Lambda_k + S_k/v_k)$, and $\sum_j w_j(\delta_{jk} - w_k)^2 = w_k(1 - w_k)$;
-  then $\hat\Lambda = B/D - (J - 1)\hat S/(vD)$ and $\sum_k(1 - w_k) = J - 1$.
+  cross-products have mean $(|T_j| - 1)S_j$. The cohort means have means $m_j$ and noise
+  $N_{ji} = \delta_{ji}(\Lambda_j + S_j/v_j)$, so by Theorem~\ref{thm:CV_spread_means} the spread has mean
+  $\sum_jw_j(1 - w_j)(\Lambda_j + S_j/v_j) + \sum_jw_j(m_j - \bar m)(m_j - \bar m)^\top$; the correction
+  $\hat N_{jj} = \hat S/v_j$ has mean $\bar S/v_j$ (Lemma~\ref{lem:CV_correctedLambda_mean}). With
+  $w_j/v_j = 1/v$ and $1 - \sum_jw_j^2 = D$ this is the formula.
 \end{proof}
 
 \begin{remark}[Finding 96: a limit effect not in the tariff is read as level variance]

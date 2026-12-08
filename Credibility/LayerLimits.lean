@@ -87,18 +87,6 @@ namespace LayerEstimation
 
 variable {Ω J T P : Type*} [MeasurableSpace Ω]
 
-/-- Cell data of cards whose moments differ (their own sums insured): `E Xⱼₜₚ = mⱼₚ`,
-`cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λⱼ + δₜₛ Sⱼ/vⱼₜ)`. `Cells` is the case of common `m`, `Λ`, `S`. -/
-structure Hetero [DecidableEq J] [DecidableEq T] (obs : J → Finset T) (v : J → T → ℝ)
-    (m : J → P → ℝ) (Λ S : J → Matrix P P ℝ) (Pr : Measure Ω) where
-  /-- The layer data `Xⱼₜₚ`. -/
-  X : J → T → P → Ω → ℝ
-  memLp : ∀ j, ∀ t ∈ obs j, ∀ p, MemLp (X j t p) 2 Pr
-  mean : ∀ j, ∀ t ∈ obs j, ∀ p, Pr[X j t p] = m j p
-  cov : ∀ j, ∀ t ∈ obs j, ∀ i, ∀ s ∈ obs i, ∀ p r,
-    cov[X j t p, X i s r; Pr] =
-      if j = i then Λ j p r + (if t = s then S j p r / v j t else 0) else 0
-
 variable {obs : J → Finset T} {v : J → T → ℝ} [DecidableEq J] [DecidableEq T] [Fintype J]
   {m : J → P → ℝ} {Λ S : J → Matrix P P ℝ} {Pr : Measure Ω} [IsProbabilityMeasure Pr]
   (C : Hetero obs v m Λ S Pr)
@@ -111,7 +99,10 @@ theorem withinS_integral (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j,
     (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
     Matrix.of (fun p r => Pr[fun ω => withinS obs v C.X ω p r])
       = (∑ j, ((#(obs j) : ℝ) - 1))⁻¹ • ∑ j, ((#(obs j) : ℝ) - 1) • S j := by
-  sorry
+  ext p r
+  simp only [Matrix.of_apply, withinS, withinSum, Matrix.smul_apply, smul_eq_mul]
+  rw [integral_const_mul, integral_finsetSum _ fun j _ => C.integrable_within_cohort j p r]
+  simp only [C.integral_within_cohort hv hobs, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
 
 /-- **What `Λ̂` estimates when the cards' moments differ** (Finding 96). With `wⱼ = vⱼ/v`,
 `D = Σⱼ wⱼ(1 − wⱼ)`, `m̄ = Σⱼ wⱼmⱼ` and `S̄` the average of `withinS_integral`,
@@ -128,7 +119,56 @@ theorem lambdaHat_integral [Fintype P] [DecidableEq P]
           (∑ j, (w j * (1 - w j)) • Λ j
             + ∑ j, w j • vecMulVec (m j - mbar) (m j - mbar)
             + (vall obs v)⁻¹ • ∑ j, (1 - w j) • (S j - Sbar)) := by
-  sorry
+  intro w mbar Sbar
+  have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
+  have hall : 0 < vall obs v := sum_pos (fun j _ => vtot_pos hv hobs j) univ_nonempty
+  have hw : ∑ j, w j = 1 := by simp only [w]; rw [← sum_div]; exact div_self hall.ne'
+  have hwv : ∀ j, w j * (vtot obs v j)⁻¹ = (vall obs v)⁻¹ := fun j => by
+    simp only [w]; field_simp [(vtot_pos hv hobs j).ne']
+  have hS := withinS_integral C hv hobs hdf
+  have hSi : ∀ p r, Integrable (fun ω => withinS obs v C.X ω p r) Pr := fun p r => by
+    simp only [withinS, withinSum, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul]
+    exact (integrable_finsetSum _ fun j _ => C.integrable_within_cohort j p r).const_mul _
+  have hSe : ∀ p r, Pr[fun ω => withinS obs v C.X ω p r] = Sbar p r := fun p r => by
+    have e := congrFun (congrFun hS p) r
+    simp only [Matrix.of_apply] at e
+    exact e
+  have hL := CoreVector.integral_correctedLambda_eq (fun x => C.memLp_cohortMean x.1 x.2) w
+    (fun ω i k => if i = k then (vtot obs v i)⁻¹ • withinS obs v C.X ω else 0)
+    (fun i k => if i = k then (vtot obs v i)⁻¹ • Sbar else 0)
+    (fun i k p r => by
+      by_cases h : i = k
+      · simpa [h] using (hSi p r).const_mul (vtot obs v k)⁻¹
+      · simp [h])
+    (fun i k p r => by
+      by_cases h : i = k <;> simp [h, integral_const_mul, hSe])
+  have hsp := CoreVector.integral_spread_eq (fun x => cohortMean obs v C.X x.1 x.2) m
+    (fun j i => if j = i then Λ j + (vtot obs v j)⁻¹ • S j else 0)
+    (fun x => C.memLp_cohortMean x.1 x.2) (fun j p => C.integral_cohortMean hv hobs j p)
+    (fun j i p r => by
+      rw [C.cov_cohortMean hv hobs]
+      by_cases h : j = i <;> simp [h, div_eq_inv_mul]) w hw
+  change Matrix.of (fun p r => Pr[fun ω => CoreVector.correctedLambda w
+    (fun x => cohortMean obs v C.X x.1 x.2)
+    (fun ω i k => if i = k then (vtot obs v i)⁻¹ • withinS obs v C.X ω else 0) ω p r]) = _
+  rw [hL, hsp]
+  ext p r
+  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul,
+    vecMulVec_apply, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_ite, smul_zero,
+    sum_ite_eq, mem_univ, ite_true]
+  have hmb : ∀ q, mbar q = ∑ k, w k * m k q := fun q => by simp [mbar]
+  have h3 : 1 - ∑ j, w j ^ 2 = ∑ j, w j * (1 - w j) := by
+    simp only [mul_sub, mul_one, sum_sub_distrib, hw, sq]
+  have key : ∑ c, w c * (Λ c p r + (vtot obs v c)⁻¹ * S c p r)
+      - ∑ c, w c * w c * (Λ c p r + (vtot obs v c)⁻¹ * S c p r)
+      - ∑ x, w x * ((vtot obs v x)⁻¹ * Sbar p r) + ∑ x, w x * w x * ((vtot obs v x)⁻¹ * Sbar p r)
+      = ∑ x, w x * (1 - w x) * Λ x p r + (vall obs v)⁻¹ * ∑ c, (1 - w c) * (S c p r - Sbar p r) := by
+    rw [← sum_sub_distrib, ← sum_sub_distrib, ← sum_add_distrib, mul_sum, ← sum_add_distrib]
+    refine sum_congr rfl fun c _ => ?_
+    linear_combination (S c p r - Sbar p r) * (1 - w c) * hwv c
+  rw [h3, hmb, hmb]
+  congr 1
+  linear_combination key
 
 end Hetero
 

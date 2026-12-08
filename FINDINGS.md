@@ -133,7 +133,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
 | 83 | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
 | 84 | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
-| 96 | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | partly |
+| 96 | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
 | 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
@@ -2199,9 +2199,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 96. **Pooling cards whose sums insured differ: the layer estimators read the spread of the cards' means
    as level variance; the matrix blend itself is unit-free (amounts or shares)** (2026-12-08,
-   `notes/sums-insured.md`, proposal A7/E10; `Credibility/LayerLimits.lean`; partly: unit-freeness proved
-   (`VecBlendMoments.bestZ_conj`, `errVar_conj`), the estimator statement with `sorry`
-   (`LayerEstimation.Hetero.withinS_integral`, `lambdaHat_integral`), Monte Carlo checked; → 52, 59, 63).
+   `notes/sums-insured.md`, proposal A7/E10; `Credibility/LayerLimits.lean`; proved: unit-freeness
+   (`VecBlendMoments.bestZ_conj`, `errVar_conj`) and the estimators
+   (`LayerEstimation.Hetero.withinS_integral`, `lambdaHat_integral`, via `CoreVector.integral_spread_eq`,
+   the spread with cohort-specific means), Monte Carlo checked; → 52, 59, 63).
    *Question:* do the unequal-observation results cover a cover × layer grid in which a cover's sum insured
    empties the layers above it and a claim stops inside a layer? *Answer:* not `Unequal` (it misses readings of
    a level that exists; an empty layer's level is zero), but the vector model does, mostly as corollaries

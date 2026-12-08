@@ -13,8 +13,9 @@ same for all cohorts), with `cov(μ̂ᵢ, μ̂ₖ) = K`, `cov(μᵢ, μ̂ₖ) = 
 the error `Aᵀx - μⱼ` has mean `0` and true error covariance `E[(Aᵀx - μⱼ)(Aᵀx - μⱼ)ᵀ]`
 equal to `linMse K L j A`; for the matrix blend `μ̂ + Z(μ̂ⱼ - μ̂)` it is
 `(moments K L j).errVar Z`. So the BLUP and `bestZ` results of `CoreVector` are statements
-about real random vectors. `integral_spread` gives the expected weighted spread of vector
-estimates under any noise covariance between cohorts, and `integral_correctedLambda` that the
+about real random vectors. `integral_spread_eq` gives the expected weighted spread of vector
+estimates with their own means and any covariance (`integral_spread`: a common mean, any noise
+covariance between cohorts), and `integral_correctedLambda` that the
 moment `Λ̂` corrected by an unbiased `N̂` is unbiased (S67). `forecast_mse_optimal`: for any fixed
 combination `c` of the components (a cohort line's next level, `c = (1, T + 1)`), the BLUP's
 forecast `cᵀ(A*ᵀx)` beats every linear predictor unbiased for `cᵀμⱼ`, with error
@@ -395,111 +396,6 @@ theorem mse_forecast_blup [Nonempty J] (hK : K.PosDef) (j : J) (c : P → ℝ) :
 
 end VecEstimates
 
-/-- **The expected weighted spread of vector estimates** (S67's corrected moment identity for
-`Λ̂`). Random vectors `β̂ⱼ` (`est (j, p)`), square integrable with a common mean `b`, and
-`cov(β̂ⱼₚ, β̂ᵢᵣ) = δⱼᵢΛₚᵣ + (Nⱼᵢ)ₚᵣ`: the cohorts' own variation `Λ` plus any noise covariance
-`N`, within and between cohorts. For weights `ω` with `Σⱼ ωⱼ = 1` and `β̄ = Σⱼ ωⱼβ̂ⱼ`,
-`E Σⱼ ωⱼ(β̂ⱼ - β̄)(β̂ⱼ - β̄)ᵀ = (1 - Σⱼ ωⱼ²)Λ + Σⱼ ωⱼNⱼⱼ - Σᵢ Σₖ ωᵢωₖNᵢₖ`. So the corrected
-`Λ̂ = (S - Σⱼ ωⱼN̂ⱼⱼ + Σᵢ Σₖ ωᵢωₖN̂ᵢₖ) / (1 - Σⱼ ωⱼ²)` is unbiased for every noise covariance
-`N` it is given unbiased estimates of. Only moments, no distribution. -/
-theorem integral_spread {Pr : Measure Ω} [IsProbabilityMeasure Pr] (est : J × P → Ω → ℝ)
-    (b : P → ℝ) (Λ : Matrix P P ℝ) (N : J → J → Matrix P P ℝ)
-    (hL2 : ∀ x, MemLp (est x) 2 Pr) (hmean : ∀ x, Pr[est x] = b x.2)
-    (hcov : ∀ j i p r, cov[est (j, p), est (i, r); Pr] = (if j = i then Λ p r else 0) + N j i p r)
-    (w : J → ℝ) (hw : ∑ j, w j = 1) :
-    Matrix.of (fun p r => Pr[fun ω => ∑ j, w j * ((est (j, p) ω - ∑ k, w k * est (k, p) ω)
-        * (est (j, r) ω - ∑ k, w k * est (k, r) ω))])
-      = (1 - ∑ j, w j ^ 2) • Λ + ∑ j, w j • N j j - ∑ i, ∑ k, (w i * w k) • N i k := by
-  ext p r
-  rw [Matrix.of_apply]
-  set a : J → J → ℝ := fun j k => (if k = j then 1 else 0) - w k with ha
-  have hD : ∀ j q ω, est (j, q) ω - ∑ k, w k * est (k, q) ω = ∑ k, a j k * est (k, q) ω := by
-    intro j q ω
-    simp [ha, sub_mul, sum_sub_distrib, ite_mul]
-  have hsa : ∀ j, ∑ k, a j k = 0 := fun j => by simp [ha, sum_sub_distrib, hw]
-  -- the centred variables as `Core.Estimates` over `J × P` (level = estimate)
-  let C : Matrix (J × P) (J × P) ℝ := Matrix.of fun x y => cov[est x, est y; Pr]
-  have hcen : ∀ x, MemLp (fun ω => est x ω - b x.2) 2 Pr := fun x =>
-    (hL2 x).sub (memLp_const _)
-  have hcc : ∀ x y, cov[fun ω => est x ω - b x.2, fun ω => est y ω - b y.2; Pr] = C x y :=
-    fun x y => by
-      rw [covariance_sub_const_left ((hL2 x).integrable (by norm_num)),
-        covariance_sub_const_right ((hL2 y).integrable (by norm_num))]
-      rfl
-  have hcm : ∀ x, Pr[fun ω => est x ω - b x.2] = 0 := fun x => by
-    rw [integral_sub ((hL2 x).integrable (by norm_num)) (integrable_const _), hmean]
-    simp
-  let E : Core.Estimates C C 0 Pr :=
-    { est := fun x ω => est x ω - b x.2, level := fun x ω => est x ω - b x.2,
-      est_memLp := hcen, level_memLp := hcen, est_mean := hcm, level_mean := hcm,
-      cov_est := hcc, cov_level_est := hcc, cov_level := hcc }
-  set d : J → P → J × P → ℝ := fun j q x => if x.2 = q then a j x.1 else 0 with hd
-  have hE : ∀ j q ω, ∑ k, a j k * est (k, q) ω = E.portLin (d j q) ω := by
-    intro j q ω
-    simp only [Core.Estimates.portLin, Core.portLin, E, hd, Fintype.sum_prod_type, ite_mul,
-      zero_mul, sum_ite_eq', mem_univ, ite_true, mul_sub, sum_sub_distrib, ← sum_mul, hsa]
-    ring
-  have hm : ∀ j q, MemLp (fun ω => ∑ k, a j k * est (k, q) ω) 2 Pr := fun j q => by
-    simp_rw [hE]; exact E.memLp_portLin _
-  have hc : ∀ j, Pr[fun ω => (∑ k, a j k * est (k, p) ω) * ∑ k, a j k * est (k, r) ω]
-      = ∑ k, ∑ l, a j k * a j l * ((if k = l then Λ p r else 0) + N k l p r) := by
-    intro j
-    have e := covariance_eq_sub (E.memLp_portLin (d j p)) (E.memLp_portLin (d j r))
-    rw [E.integral_portLin, E.integral_portLin, mul_zero, mul_zero, mul_zero, sub_zero,
-      E.cov_portLin] at e
-    simp only [Pi.mul_apply] at e
-    simp_rw [hE]
-    rw [← e]
-    simp only [dotProduct, mulVec, hd, C, Matrix.of_apply, Fintype.sum_prod_type, ite_mul,
-      zero_mul, sum_ite_eq', mem_univ, ite_true, mul_ite, mul_zero, hcov, mul_sum]
-    refine sum_congr rfl fun k _ => ?_
-    rw [sum_comm]
-    simp only [sum_ite_eq', mem_univ, ite_true]
-    exact sum_congr rfl fun _ _ => by ring
-  simp_rw [hD]
-  have hs := integral_finsetSum (μ := Pr) univ
-    (f := fun j ω => w j * ((∑ k, a j k * est (k, p) ω) * ∑ k, a j k * est (k, r) ω))
-    fun j _ => ((hm j p).integrable_mul (hm j r)).const_mul (w j)
-  rw [hs]
-  simp only [integral_const_mul]
-  simp only [hc]
-  have hin : ∀ j, ∑ k, ∑ l, a j k * a j l * ((if k = l then Λ p r else 0) + N k l p r)
-      = (1 - 2 * w j + ∑ k, w k ^ 2) * Λ p r + (N j j p r - ∑ l, w l * N j l p r
-        - ∑ k, w k * N k j p r + ∑ k, ∑ l, w k * w l * N k l p r) := by
-    intro j
-    simp only [mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true]
-    congr 1
-    · simp only [ha, ← sum_mul]
-      congr 1
-      simp only [sub_mul, mul_sub, sum_sub_distrib, ite_mul, mul_ite, one_mul, mul_one,
-        zero_mul, mul_zero, sum_ite_eq', mem_univ, ite_true]
-      simp only [sq]; ring
-    · simp only [ha, sub_mul, mul_sub, sum_sub_distrib, ite_mul, mul_ite, one_mul, mul_one,
-        zero_mul, mul_zero, sum_ite_eq', mem_univ, ite_true]
-      rw [Finset.sum_eq_single (f := fun x => ∑ y, if x = j then w y * N x y p r else 0) j
-        (fun b _ hb => by simp [hb]) (by simp)]
-      simp only [ite_true]
-      ring
-  simp only [hin, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.sum_apply,
-    smul_eq_mul]
-  set S := ∑ k, w k ^ 2
-  set T := ∑ k, ∑ l, w k * w l * N k l p r
-  have e1 : ∑ x, w x * ∑ l, w l * N x l p r = T := by simp [T, mul_sum, mul_assoc]
-  have e2 : ∑ x, w x * ∑ k, w k * N k x p r = T := by
-    rw [show T = ∑ l, ∑ k, w k * w l * N k l p r from sum_comm]
-    refine sum_congr rfl fun x _ => ?_
-    rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
-  have e3 : ∑ x, w x * (1 - 2 * w x + S) = 1 - S := by
-    simp only [mul_add, mul_sub, mul_one, sum_add_distrib, sum_sub_distrib, ← sum_mul, hw, S]
-    have : ∑ x, w x * (2 * w x) = 2 * ∑ k, w k ^ 2 := by
-      rw [mul_sum]; exact sum_congr rfl fun _ _ => by ring
-    rw [this]; ring
-  have hx : ∀ x, w x * ((1 - 2 * w x + S) * Λ p r + (N x x p r - ∑ l, w l * N x l p r
-      - ∑ k, w k * N k x p r + T)) = w x * (1 - 2 * w x + S) * Λ p r + w x * N x x p r
-      - w x * ∑ l, w l * N x l p r - w x * ∑ k, w k * N k x p r + w x * T := fun x => by ring
-  simp only [hx, sum_add_distrib, sum_sub_distrib, ← sum_mul, e1, e2, e3, hw]
-  ring
-
 /-- The weighted spread `Σⱼ ωⱼ(β̂ⱼ - β̄)(β̂ⱼ - β̄)ᵀ`, `β̄ = Σⱼ ωⱼβ̂ⱼ`, of vector estimates. -/
 noncomputable def spread (w : J → ℝ) (est : J × P → Ω → ℝ) (ω : Ω) : Matrix P P ℝ :=
   Matrix.of fun p r => ∑ j, w j * ((est (j, p) ω - ∑ k, w k * est (k, p) ω)
@@ -523,23 +419,106 @@ theorem integrable_spread {Pr : Measure Ω} (w : J → ℝ) {est : J × P → Ω
   simp only [spread, Matrix.of_apply]
   exact integrable_finsetSum _ fun j _ => ((hm j p).integrable_mul (hm j r)).const_mul (w j)
 
-/-- **The corrected moment `Λ̂` is unbiased** for any noise covariance between cohorts:
-with estimates `β̂ⱼ` as in `integral_spread`, weights `Σⱼ ωⱼ = 1` with `Σⱼ ωⱼ² ≠ 1`, and any
-integrable estimates `N̂ᵢₖ` with `E N̂ᵢₖ = Nᵢₖ`, `E Λ̂ = Λ`. No distribution, and nothing on how
-`N̂` is built beyond its mean. -/
-theorem integral_correctedLambda {Pr : Measure Ω} [IsProbabilityMeasure Pr]
-    (est : J × P → Ω → ℝ) (b : P → ℝ) (Λ : Matrix P P ℝ) (N : J → J → Matrix P P ℝ)
+omit [Fintype P] [DecidableEq P] in
+/-- **The expected weighted spread when the cohorts' means and covariances differ.** Random
+vectors `β̂ⱼ` (`est (j, p)`), square integrable, with means `bⱼ` and any covariance
+`cov(β̂ⱼₚ, β̂ᵢᵣ) = (Nⱼᵢ)ₚᵣ`. For weights with `Σⱼ ωⱼ = 1` and `b̄ = Σⱼ ωⱼbⱼ`,
+`E Σⱼ ωⱼ(β̂ⱼ - β̄)(β̂ⱼ - β̄)ᵀ = Σⱼ ωⱼNⱼⱼ - Σᵢ Σₖ ωᵢωₖNᵢₖ + Σⱼ ωⱼ(bⱼ - b̄)(bⱼ - b̄)ᵀ`:
+the spread of the means adds to the spread of the noise. Only moments. -/
+theorem integral_spread_eq {Pr : Measure Ω} [IsProbabilityMeasure Pr] (est : J × P → Ω → ℝ)
+    (b : J → P → ℝ) (N : J → J → Matrix P P ℝ)
+    (hL2 : ∀ x, MemLp (est x) 2 Pr) (hmean : ∀ j p, Pr[est (j, p)] = b j p)
+    (hcov : ∀ j i p r, cov[est (j, p), est (i, r); Pr] = N j i p r)
+    (w : J → ℝ) (hw : ∑ j, w j = 1) :
+    Matrix.of (fun p r => Pr[fun ω => spread w est ω p r])
+      = ∑ j, w j • N j j - ∑ i, ∑ k, (w i * w k) • N i k
+        + ∑ j, w j • vecMulVec (b j - ∑ k, w k • b k) (b j - ∑ k, w k • b k) := by
+  ext p r
+  set a : J → J → ℝ := fun j k => (if k = j then 1 else 0) - w k with ha
+  have hD : ∀ j q ω, est (j, q) ω - ∑ k, w k * est (k, q) ω = ∑ k, a j k * est (k, q) ω := by
+    intro j q ω; simp [ha, sub_mul, sum_sub_distrib, ite_mul]
+  have hm : ∀ j q, MemLp (fun ω => ∑ k, a j k * est (k, q) ω) 2 Pr := fun j q =>
+    memLp_finsetSum _ fun k _ => (hL2 (k, q)).const_mul (a j k)
+  have hE : ∀ j q, Pr[fun ω => ∑ k, a j k * est (k, q) ω] = b j q - ∑ k, w k * b k q := by
+    intro j q
+    rw [integral_finsetSum _ fun k _ => ((hL2 (k, q)).integrable (by norm_num)).const_mul _]
+    simp only [integral_const_mul, hmean]
+    simp [ha, sub_mul, sum_sub_distrib, ite_mul]
+  have hc : ∀ j, Pr[fun ω => (∑ k, a j k * est (k, p) ω) * ∑ k, a j k * est (k, r) ω]
+      = ∑ k, ∑ l, a j k * a j l * N k l p r
+        + (b j p - ∑ k, w k * b k p) * (b j r - ∑ k, w k * b k r) := by
+    intro j
+    have e := covariance_eq_sub (hm j p) (hm j r)
+    rw [covariance_fun_sum_fun_sum' (fun k _ => (hL2 (k, p)).const_mul (a j k))
+      (fun l _ => (hL2 (l, r)).const_mul (a j l)), hE, hE] at e
+    simp_rw [covariance_const_mul_left, covariance_const_mul_right, hcov] at e
+    rw [eq_sub_iff_add_eq] at e
+    simp only [Pi.mul_apply] at e
+    rw [← e]
+    congr 1
+    exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
+  simp only [spread, Matrix.of_apply]
+  simp_rw [hD]
+  rw [integral_finsetSum (μ := Pr) univ
+    (f := fun j ω => w j * ((∑ k, a j k * est (k, p) ω) * ∑ k, a j k * est (k, r) ω))
+    fun j _ => ((hm j p).integrable_mul (hm j r)).const_mul (w j)]
+  simp only [integral_const_mul, hc]
+  have hcoef : ∀ k l, ∑ j, w j * a j k * a j l = (if k = l then w k else 0) - w k * w l := by
+    intro k l
+    simp only [ha, sub_mul, mul_sub, sum_sub_distrib, ite_mul, mul_ite, one_mul, mul_one,
+      zero_mul, mul_zero, ← sum_mul, hw]
+    by_cases h : k = l
+    · subst h; simp
+    · simp [h]; ring
+  have hN : ∑ j, w j * ∑ k, ∑ l, a j k * a j l * N k l p r
+      = ∑ j, w j * N j j p r - ∑ i, ∑ k, w i * w k * N i k p r := by
+    simp only [mul_sum]
+    rw [sum_comm]
+    rw [sum_congr rfl fun k _ => sum_comm]
+    simp only [← mul_assoc, ← sum_mul, hcoef, sub_mul, sum_sub_distrib, ite_mul, zero_mul,
+      sum_ite_eq, mem_univ, ite_true]
+  simp only [mul_add, sum_add_distrib, hN, Matrix.add_apply, Matrix.sub_apply, Matrix.sum_apply,
+    Matrix.smul_apply, smul_eq_mul, vecMulVec_apply, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply]
+
+omit [Fintype P] [DecidableEq P] in
+/-- **The expected weighted spread of vector estimates** (S67's corrected moment identity for
+`Λ̂`). Random vectors `β̂ⱼ` (`est (j, p)`), square integrable with a common mean `b`, and
+`cov(β̂ⱼₚ, β̂ᵢᵣ) = δⱼᵢΛₚᵣ + (Nⱼᵢ)ₚᵣ`: the cohorts' own variation `Λ` plus any noise covariance
+`N`, within and between cohorts. For weights `ω` with `Σⱼ ωⱼ = 1` and `β̄ = Σⱼ ωⱼβ̂ⱼ`,
+`E Σⱼ ωⱼ(β̂ⱼ - β̄)(β̂ⱼ - β̄)ᵀ = (1 - Σⱼ ωⱼ²)Λ + Σⱼ ωⱼNⱼⱼ - Σᵢ Σₖ ωᵢωₖNᵢₖ`. So the corrected
+`Λ̂ = (S - Σⱼ ωⱼN̂ⱼⱼ + Σᵢ Σₖ ωᵢωₖN̂ᵢₖ) / (1 - Σⱼ ωⱼ²)` is unbiased for every noise covariance
+`N` it is given unbiased estimates of. Only moments, no distribution. -/
+theorem integral_spread {Pr : Measure Ω} [IsProbabilityMeasure Pr] (est : J × P → Ω → ℝ)
+    (b : P → ℝ) (Λ : Matrix P P ℝ) (N : J → J → Matrix P P ℝ)
     (hL2 : ∀ x, MemLp (est x) 2 Pr) (hmean : ∀ x, Pr[est x] = b x.2)
     (hcov : ∀ j i p r, cov[est (j, p), est (i, r); Pr] = (if j = i then Λ p r else 0) + N j i p r)
-    (w : J → ℝ) (hw : ∑ j, w j = 1) (hw2 : ∑ j, w j ^ 2 ≠ 1)
-    (Nh : Ω → J → J → Matrix P P ℝ) (hNi : ∀ i k p r, Integrable (fun ω => Nh ω i k p r) Pr)
+    (w : J → ℝ) (hw : ∑ j, w j = 1) :
+    Matrix.of (fun p r => Pr[fun ω => ∑ j, w j * ((est (j, p) ω - ∑ k, w k * est (k, p) ω)
+        * (est (j, r) ω - ∑ k, w k * est (k, r) ω))])
+      = (1 - ∑ j, w j ^ 2) • Λ + ∑ j, w j • N j j - ∑ i, ∑ k, (w i * w k) • N i k := by
+  have h := integral_spread_eq est (fun _ => b) (fun j i => (if j = i then Λ else 0) + N j i) hL2
+    (fun j p => hmean (j, p)) (fun j i p r => by rw [hcov]; split_ifs <;> simp) w hw
+  simp only [spread, Matrix.of_apply] at h
+  rw [h]
+  have hb : b - ∑ k, w k • b = 0 := by rw [← sum_smul, hw, one_smul, sub_self]
+  simp only [hb, vecMulVec_zero, smul_zero, sum_const_zero, add_zero]
+  simp only [ite_true, smul_add,
+    sum_add_distrib, smul_ite, smul_zero, sum_ite_eq, mem_univ, sq, ← sum_smul, sub_smul, one_smul]
+  rw [hw, one_smul]
+  abel
+
+omit [DecidableEq J] [Fintype P] [DecidableEq P] in
+/-- The mean of the corrected moment `Λ̂` for any estimates: with integrable `N̂ᵢₖ` of mean `Nᵢₖ`,
+`E Λ̂ = (E Σⱼ ωⱼ(β̂ⱼ - β̄)(β̂ⱼ - β̄)ᵀ - Σⱼ ωⱼNⱼⱼ + Σᵢ Σₖ ωᵢωₖNᵢₖ) / (1 - Σⱼ ωⱼ²)`. -/
+theorem integral_correctedLambda_eq {Pr : Measure Ω} [IsProbabilityMeasure Pr]
+    {est : J × P → Ω → ℝ} (hL2 : ∀ x, MemLp (est x) 2 Pr) (w : J → ℝ)
+    (Nh : Ω → J → J → Matrix P P ℝ) (N : J → J → Matrix P P ℝ)
+    (hNi : ∀ i k p r, Integrable (fun ω => Nh ω i k p r) Pr)
     (hN : ∀ i k p r, Pr[fun ω => Nh ω i k p r] = N i k p r) :
-    Matrix.of (fun p r => Pr[fun ω => correctedLambda w est Nh ω p r]) = Λ := by
-  have hS := integral_spread est b Λ N hL2 hmean hcov w hw
+    Matrix.of (fun p r => Pr[fun ω => correctedLambda w est Nh ω p r])
+      = (1 - ∑ j, w j ^ 2)⁻¹ • (Matrix.of (fun p r => Pr[fun ω => spread w est ω p r])
+          - ∑ j, w j • N j j + ∑ i, ∑ k, (w i * w k) • N i k) := by
   ext p r
-  have hA : Pr[fun ω => spread w est ω p r]
-      = ((1 - ∑ j, w j ^ 2) • Λ + ∑ j, w j • N j j - ∑ i, ∑ k, (w i * w k) • N i k) p r := by
-    simpa [spread] using congrFun (congrFun hS p) r
   have iB : Integrable (fun ω => ∑ j, w j * Nh ω j j p r) Pr :=
     integrable_finsetSum _ fun j _ => (hNi j j p r).const_mul _
   have iC : Integrable (fun ω => ∑ i, ∑ k, w i * w k * Nh ω i k p r) Pr :=
@@ -553,17 +532,31 @@ theorem integral_correctedLambda {Pr : Measure Ω} [IsProbabilityMeasure Pr]
     refine sum_congr rfl fun i _ => ?_
     rw [integral_finsetSum _ fun k _ => (hNi i k p r).const_mul _]
     simp only [integral_const_mul, hN]
-  have h1 : (1 - ∑ j, w j ^ 2) ≠ 0 := sub_ne_zero.2 (Ne.symm hw2)
   simp only [Matrix.of_apply, correctedLambda, Matrix.smul_apply, Matrix.add_apply,
     Matrix.sub_apply, Matrix.sum_apply, smul_eq_mul]
   have iAB : Integrable (fun ω => spread w est ω p r - ∑ j, w j * Nh ω j j p r) Pr :=
     (integrable_spread w hL2 p r).sub iB
   rw [integral_const_mul, integral_add iAB iC,
-    integral_sub (integrable_spread w hL2 p r) iB, hA, hB, hC]
-  simp only [Matrix.add_apply, Matrix.sub_apply, Matrix.smul_apply, Matrix.sum_apply,
-    smul_eq_mul]
-  field_simp
-  ring
+    integral_sub (integrable_spread w hL2 p r) iB, hB, hC]
+
+omit [Fintype P] [DecidableEq P] in
+/-- **The corrected moment `Λ̂` is unbiased** for any noise covariance between cohorts:
+with estimates `β̂ⱼ` as in `integral_spread`, weights `Σⱼ ωⱼ = 1` with `Σⱼ ωⱼ² ≠ 1`, and any
+integrable estimates `N̂ᵢₖ` with `E N̂ᵢₖ = Nᵢₖ`, `E Λ̂ = Λ`. No distribution, and nothing on how
+`N̂` is built beyond its mean. -/
+theorem integral_correctedLambda {Pr : Measure Ω} [IsProbabilityMeasure Pr]
+    (est : J × P → Ω → ℝ) (b : P → ℝ) (Λ : Matrix P P ℝ) (N : J → J → Matrix P P ℝ)
+    (hL2 : ∀ x, MemLp (est x) 2 Pr) (hmean : ∀ x, Pr[est x] = b x.2)
+    (hcov : ∀ j i p r, cov[est (j, p), est (i, r); Pr] = (if j = i then Λ p r else 0) + N j i p r)
+    (w : J → ℝ) (hw : ∑ j, w j = 1) (hw2 : ∑ j, w j ^ 2 ≠ 1)
+    (Nh : Ω → J → J → Matrix P P ℝ) (hNi : ∀ i k p r, Integrable (fun ω => Nh ω i k p r) Pr)
+    (hN : ∀ i k p r, Pr[fun ω => Nh ω i k p r] = N i k p r) :
+    Matrix.of (fun p r => Pr[fun ω => correctedLambda w est Nh ω p r]) = Λ := by
+  have hS := integral_spread est b Λ N hL2 hmean hcov w hw
+  rw [integral_correctedLambda_eq hL2 w Nh N hNi hN]
+  simp only [spread, Matrix.of_apply]
+  rw [hS, show ∀ A B C : Matrix P P ℝ, A + B - C - B + C = A from fun A B C => by abel, smul_smul,
+    inv_mul_cancel₀ (sub_ne_zero.2 (Ne.symm hw2)), one_smul]
 
 end CoreVector
 

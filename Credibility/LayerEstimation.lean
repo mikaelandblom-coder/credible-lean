@@ -10,7 +10,8 @@ the right first and second moments.
 The data: cohort `j` is observed in the years `Tⱼ` (`obs j`, unequal lengths allowed), cell `(j, t)`
 has a vector `Xⱼₜ` (one pure premium per layer `p`) and one volume `vⱼₜ > 0` shared by its layers
 (e.g. the coverage: Bühlmann & Gisler 2005, (7.31), one weight per cell). Only moments are assumed
-(`Cells`): `E Xⱼₜ = m`, and
+(`Cells`, the case of common moments of `Hetero`, whose cohorts have their own `mⱼ`, `Λⱼ`, `Sⱼ`;
+the helpers below are stated for `Hetero`): `E Xⱼₜ = m`, and
 `cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λ + δₜₛ S/vⱼₜ)`: cohorts uncorrelated, a cohort's years share its level
 (`Λ`) and have uncorrelated noise `S/vⱼₜ` across years, with any covariance across layers.
 
@@ -42,16 +43,24 @@ namespace Credibility.LayerEstimation
 
 variable {Ω J T P : Type*} [MeasurableSpace Ω]
 
-/-- Cell data of the multidimensional Bühlmann–Straub model with one volume per cell, as moment
-assumptions only: `E Xⱼₜₚ = mₚ`, `cov(Xⱼₜₚ, Xᵢₛᵣ) = δⱼᵢ(Λₚᵣ + δₜₛ Sₚᵣ/vⱼₜ)` on observed cells. -/
-structure Cells [DecidableEq J] [DecidableEq T] (obs : J → Finset T) (v : J → T → ℝ) (m : P → ℝ)
-    (Λ S : Matrix P P ℝ) (Pr : Measure Ω) where
+/-- Cell data of cards whose moments differ (their own sums insured, `LayerLimits`):
+`E Xⱼₜₚ = mⱼₚ`, `cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λⱼ + δₜₛ Sⱼ/vⱼₜ)`. `Cells` is the case of common `m`, `Λ`, `S`. -/
+structure Hetero [DecidableEq J] [DecidableEq T] (obs : J → Finset T) (v : J → T → ℝ)
+    (m : J → P → ℝ) (Λ S : J → Matrix P P ℝ) (Pr : Measure Ω) where
   /-- The layer data `Xⱼₜₚ`. -/
   X : J → T → P → Ω → ℝ
   memLp : ∀ j, ∀ t ∈ obs j, ∀ p, MemLp (X j t p) 2 Pr
-  mean : ∀ j, ∀ t ∈ obs j, ∀ p, Pr[X j t p] = m p
+  mean : ∀ j, ∀ t ∈ obs j, ∀ p, Pr[X j t p] = m j p
   cov : ∀ j, ∀ t ∈ obs j, ∀ i, ∀ s ∈ obs i, ∀ p r,
-    cov[X j t p, X i s r; Pr] = if j = i then Λ p r + (if t = s then S p r / v j t else 0) else 0
+    cov[X j t p, X i s r; Pr] =
+      if j = i then Λ j p r + (if t = s then S j p r / v j t else 0) else 0
+
+/-- Cell data of the multidimensional Bühlmann–Straub model with one volume per cell, as moment
+assumptions only: `E Xⱼₜₚ = mₚ`, `cov(Xⱼₜₚ, Xᵢₛᵣ) = δⱼᵢ(Λₚᵣ + δₜₛ Sₚᵣ/vⱼₜ)` on observed cells.
+`Hetero` with the same `m`, `Λ`, `S` for every cohort. -/
+abbrev Cells [DecidableEq J] [DecidableEq T] (obs : J → Finset T) (v : J → T → ℝ) (m : P → ℝ)
+    (Λ S : Matrix P P ℝ) (Pr : Measure Ω) :=
+  Hetero obs v (fun _ => m) (fun _ => Λ) (fun _ => S) Pr
 
 variable (obs : J → Finset T) (v : J → T → ℝ)
 
@@ -133,10 +142,27 @@ theorem lambdaHat_eq_bg [Fintype J] [DecidableEq J] [Fintype P] [DecidableEq P]
   field_simp
   ring
 
-variable {obs v} [DecidableEq J] [DecidableEq T] {m : P → ℝ} {Λ S : Matrix P P ℝ}
-  {Pr : Measure Ω} (C : Cells obs v m Λ S Pr)
+variable {obs v}
 
-namespace Cells
+section vtot
+
+variable (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
+
+include hv hobs in
+lemma vtot_pos (j : J) : 0 < vtot obs v j := sum_pos (fun t ht => hv j t ht) (hobs j)
+
+include hv hobs in
+lemma sum_div_vtot (j : J) : ∑ t ∈ obs j, v j t / vtot obs v j = 1 := by
+  rw [← sum_div]; exact div_self (vtot_pos hv hobs j).ne'
+
+end vtot
+
+section Hetero
+
+variable [DecidableEq J] [DecidableEq T] {m : J → P → ℝ} {Λ S : J → Matrix P P ℝ}
+  {Pr : Measure Ω} (C : Hetero obs v m Λ S Pr)
+
+namespace Hetero
 
 lemma memLp_lin (j : J) (c : T → ℝ) (p : P) :
     MemLp (fun ω => ∑ t ∈ obs j, c t * C.X j t p ω) 2 Pr :=
@@ -145,18 +171,18 @@ lemma memLp_lin (j : J) (c : T → ℝ) (p : P) :
 variable [IsProbabilityMeasure Pr]
 
 lemma integral_lin (j : J) (c : T → ℝ) (p : P) :
-    Pr[fun ω => ∑ t ∈ obs j, c t * C.X j t p ω] = (∑ t ∈ obs j, c t) * m p := by
+    Pr[fun ω => ∑ t ∈ obs j, c t * C.X j t p ω] = (∑ t ∈ obs j, c t) * m j p := by
   rw [integral_finsetSum _ fun t ht => ((C.memLp j t ht p).integrable (by norm_num)).const_mul (c t),
     sum_mul]
   refine sum_congr rfl fun t ht => ?_
   rw [integral_const_mul, C.mean j t ht p]
 
 /-- The covariance of two linear combinations of cells: within one cohort
-`Σₜ Σₛ cₜdₛ Λₚᵣ + Sₚᵣ Σₜ cₜdₜ/vⱼₜ`, across cohorts `0`. -/
+`Σₜ Σₛ cₜdₛ (Λⱼ)ₚᵣ + (Sⱼ)ₚᵣ Σₜ cₜdₜ/vⱼₜ`, across cohorts `0`. -/
 lemma cov_lin (j i : J) (c d : T → ℝ) (p r : P) :
     cov[fun ω => ∑ t ∈ obs j, c t * C.X j t p ω, fun ω => ∑ s ∈ obs i, d s * C.X i s r ω; Pr]
-      = if j = i then (∑ t ∈ obs j, c t) * (∑ s ∈ obs j, d s) * Λ p r
-          + S p r * ∑ t ∈ obs j, c t * d t / v j t else 0 := by
+      = if j = i then (∑ t ∈ obs j, c t) * (∑ s ∈ obs j, d s) * Λ j p r
+          + S j p r * ∑ t ∈ obs j, c t * d t / v j t else 0 := by
   rw [covariance_fun_sum_fun_sum' (fun t ht => (C.memLp j t ht p).const_mul (c t))
     (fun s hs => (C.memLp i s hs r).const_mul (d s))]
   simp_rw [covariance_const_mul_left, covariance_const_mul_right]
@@ -170,11 +196,11 @@ lemma cov_lin (j i : J) (c d : T → ℝ) (p r : P) :
   · simp
 
 /-- **Contrasts within a cohort see only the noise**: for `Σ cₜ = Σ dₜ = 0`,
-`E[(Σ cₜXⱼₜₚ)(Σ dₜXⱼₜᵣ)] = Sₚᵣ Σₜ cₜdₜ/vⱼₜ`. -/
+`E[(Σ cₜXⱼₜₚ)(Σ dₜXⱼₜᵣ)] = (Sⱼ)ₚᵣ Σₜ cₜdₜ/vⱼₜ`: the mean and level cancel. -/
 theorem integral_contrast_mul (j : J) (c d : T → ℝ) (hc : ∑ t ∈ obs j, c t = 0)
     (hd : ∑ t ∈ obs j, d t = 0) (p r : P) :
     Pr[fun ω => (∑ t ∈ obs j, c t * C.X j t p ω) * ∑ t ∈ obs j, d t * C.X j t r ω]
-      = S p r * ∑ t ∈ obs j, c t * d t / v j t := by
+      = S j p r * ∑ t ∈ obs j, c t * d t / v j t := by
   have e := covariance_eq_sub (C.memLp_lin j c p) (C.memLp_lin j d r)
   rw [C.cov_lin, C.integral_lin, C.integral_lin, hc, hd] at e
   simp only [ite_true, zero_mul, mul_zero, zero_add, sub_zero] at e
@@ -201,19 +227,10 @@ lemma integrable_within_cohort (j : J) (p r : P) :
 variable (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
 
 include hv hobs in
-omit [DecidableEq J] [DecidableEq T] [IsProbabilityMeasure Pr] in
-lemma vtot_pos (j : J) : 0 < vtot obs v j := sum_pos (fun t ht => hv j t ht) (hobs j)
-
-include hv hobs in
-omit [DecidableEq J] [DecidableEq T] [IsProbabilityMeasure Pr] in
-lemma sum_div_vtot (j : J) : ∑ t ∈ obs j, v j t / vtot obs v j = 1 := by
-  rw [← sum_div]; exact div_self (vtot_pos hv hobs j).ne'
-
-include hv hobs in
-/-- **The cohort means**: `E X̄ⱼ = m`, `cov(X̄ⱼ, X̄ᵢ) = δⱼᵢ(Λ + S/vⱼ)`. -/
+/-- **The cohort means**: `E X̄ⱼ = mⱼ`, `cov(X̄ⱼ, X̄ᵢ) = δⱼᵢ(Λⱼ + Sⱼ/vⱼ)`. -/
 theorem cov_cohortMean (j i : J) (p r : P) :
     cov[cohortMean obs v C.X j p, cohortMean obs v C.X i r; Pr]
-      = (if j = i then Λ p r else 0) + (if j = i then S p r / vtot obs v j else 0) := by
+      = (if j = i then Λ j p r else 0) + (if j = i then S j p r / vtot obs v j else 0) := by
   show cov[fun ω => ∑ t ∈ obs j, v j t / vtot obs v j * C.X j t p ω,
     fun ω => ∑ s ∈ obs i, v i s / vtot obs v i * C.X i s r ω; Pr] = _
   rw [C.cov_lin]
@@ -230,16 +247,16 @@ theorem cov_cohortMean (j i : J) (p r : P) :
   · simp
 
 include hv hobs in
-theorem integral_cohortMean (j : J) (p : P) : Pr[cohortMean obs v C.X j p] = m p := by
+theorem integral_cohortMean (j : J) (p : P) : Pr[cohortMean obs v C.X j p] = m j p := by
   show Pr[fun ω => ∑ t ∈ obs j, v j t / vtot obs v j * C.X j t p ω] = _
   rw [C.integral_lin, sum_div_vtot hv hobs j, one_mul]
 
 include hv hobs in
-/-- One cohort's weighted cross-products: `E Σₜ vⱼₜ(Xⱼₜₚ − X̄ⱼₚ)(Xⱼₜᵣ − X̄ⱼᵣ) = (Tⱼ − 1)Sₚᵣ`. -/
+/-- One cohort's weighted cross-products: `E Σₜ vⱼₜ(Xⱼₜₚ − X̄ⱼₚ)(Xⱼₜᵣ − X̄ⱼᵣ) = (Tⱼ − 1)(Sⱼ)ₚᵣ`. -/
 theorem integral_within_cohort (j : J) (p r : P) :
     Pr[fun ω => ∑ t ∈ obs j, v j t * ((C.X j t p ω - cohortMean obs v C.X j p ω)
         * (C.X j t r ω - cohortMean obs v C.X j r ω))]
-      = ((#(obs j) : ℝ) - 1) * S p r := by
+      = ((#(obs j) : ℝ) - 1) * S j p r := by
   set V := vtot obs v j with hVdef
   have hV : 0 < V := vtot_pos hv hobs j
   have h1 : ∑ s ∈ obs j, v j s / V = 1 := sum_div_vtot hv hobs j
@@ -268,9 +285,18 @@ theorem integral_within_cohort (j : J) (p r : P) :
     ((C.memLp_lin j (c t) p).integrable_mul (C.memLp_lin j (c t) r)).const_mul _]
   rw [sum_congr rfl fun t ht => by
     rw [integral_const_mul, C.integral_contrast_mul j (c t) (c t) (hc t ht) (hc t ht), hsq t ht]]
-  rw [sum_congr rfl fun t ht => show v j t * (S p r * (1 / v j t - 1 / V))
-      = S p r - S p r * (v j t / V) by field_simp [(hv j t ht).ne']]
+  rw [sum_congr rfl fun t ht => show v j t * (S j p r * (1 / v j t - 1 / V))
+      = S j p r - S j p r * (v j t / V) by field_simp [(hv j t ht).ne']]
   rw [sum_sub_distrib, ← mul_sum, h1, sum_const, nsmul_eq_mul]; ring
+
+end Hetero
+
+end Hetero
+
+namespace Cells
+
+variable [DecidableEq J] [DecidableEq T] {m : P → ℝ} {Λ S : Matrix P P ℝ} {Pr : Measure Ω}
+  [IsProbabilityMeasure Pr] (C : Cells obs v m Λ S Pr) (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
 
 variable [Fintype J]
 
