@@ -25,6 +25,7 @@ import Credibility.FactorEstimation
 import Credibility.FactorHenderson
 import Credibility.PatternMoments
 import Credibility.Core
+import Credibility.NonnegWeights
 import Credibility.Equicorr
 import Credibility.EquicorrModel
 import Credibility.CoreMoments
@@ -40,6 +41,7 @@ import Credibility.BenktanderMoments
 import Credibility.BenktanderPooled
 import Credibility.BenktanderPooledMoments
 import Credibility.BenktanderMinque
+import Credibility.UltimateSE
 import Credibility.TwoCohorts
 import Credibility.Merging
 import Credibility.PreTestNormal
@@ -70,6 +72,7 @@ import Credibility.Layers
 import Credibility.LayerMoments
 import Credibility.LayerEstimation
 import Credibility.LayerLimits
+import Credibility.SliceEstimation
 import Credibility.LayerPlugIn
 import Credibility.LayerCut
 import Credibility.FreqSev

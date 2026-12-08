@@ -153,6 +153,37 @@ estimate.
   too small on the CAS paid triangles.
 \end{remark}
 
+\begin{definition}[The error of an affine ultimate]\label{def:ult_err}
+  \lean{Credibility.UltimateSE.err}
+  \leanok
+  For observed increments $D$, targets $T_s$ and an affine estimator $a_s + g_s^\top D$ of year $s$:
+  $e_s = a_s + g_s^\top D - T_s$. The delta method's linearization at the observed triangle is of this form.
+\end{definition}
+
+\begin{theorem}[Finding 88: the delta-method covariance is exact for affine estimators]\label{thm:ult_se}
+  \lean{Credibility.UltimateSE.cov_err_affine, Credibility.UltimateSE.cov_err_affine_of_uncorr}
+  \leanok
+  \uses{def:ult_err}
+  With $D$ and $T$ square integrable, $\Sigma = \cov(D)$, $c_t = \cov(D, T_t)$:
+  \[
+    \cov(e_s, e_t) = g_s^\top\Sigma g_t - g_s^\top c_t - g_t^\top c_s + \cov(T_s, T_t),
+  \]
+  and the last term is $[s = t]\Var T_s$ when the targets of different years are uncorrelated.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Bilinearity of the covariance; the constants $a_s$ drop out.
+\end{proof}
+
+\begin{remark}[Finding 97: the handbook's form needs uncorrelated targets]\label{rem:ult_se_targets}
+  The delta-method formula with $[s = t]\Var T_s$ drops $\cov(T_s, T_t)$, which is not zero when the
+  accident years share a factor in their targets (a calendar-year shock, trend, a pooled pattern: Findings 88,
+  90, 91). Counterexample: $g_s = g_t = 0$, $T_s = T_t = F$ with $\Var F > 0$: the errors have covariance
+  $\Var F$, the formula $0$. This is the correlation of neighbouring years' errors that S136 found twice as large
+  on CAS paid as the model's. How close the linearized errors are to those of the nonlinear estimators (the
+  ``first order'') is not proved.
+\end{remark}
+
 \section*{The moment layer}
 
 \begin{lemma}[Covariance of affine combinations]\label{lem:cov_affine}

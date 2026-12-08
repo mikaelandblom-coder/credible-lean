@@ -1817,7 +1817,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    a prior or use the scalar fallback (S114). **Not tried:** a log or power-`p` joint blend, `J > 50`, a shrunk `ρ̂`. Blueprint remark under Finding 70 (`20-cumulants.tex`).
 
 83. **Fit each cover × layer slice of a triangle alone, per cover or jointly: the chain ladder as a Bühlmann–Straub mean, a
-   cross-slice moment estimator, and the break-even (derivation; numerical: `app/slices.js`, `app/slices.test.js`; no Lean).**
+   cross-slice moment estimator, and the break-even (derivation; numerical: `app/slices.js`, `app/slices.test.js`; Lean: the
+   estimators' unbiasedness, `SliceEstimation`).**
    2026-12-06, from the Development tab's blocked item (Finding 63's rule needs `T ≥ 2` repeats per cohort and noise
    `S/Wⱼ`; a triangle has one ultimate per accident month). **The bridge:** increment `t` of accident month `j` in slice `k`,
    divided by `wⱼΔpₜₖ`, estimates the month's ultimate per volume `θⱼₖ` with noise `σₖ²/(wⱼΔpₜₖ)` when increments have
@@ -1838,7 +1839,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Break-even:** price falls like `1/(J − 1)`, a block fit's bias `β_b = err_split − err_b` does not, so
    `J*_b = 1 + (J − 1)(price_b − price_split)/β_b` (Finding 63's rule with split's own price and per-cohort noise, at the
    triangle's mix of maturities); `Layers.breakEvenMoments` now also takes a list of per-cohort `S̄ⱼ` (Layers results
-   unchanged). **Checks:** `Λ̂`, `σ̂²` unbiased given the pattern (1200 draws, within 6% and 2%); the between part equals
+   unchanged). **Checks:** `Λ̂`, `σ̂²` unbiased given the pattern (1200 draws, within 6% and 2%; proved 2026-12-08 for
+   any `π` with `Σπ = 1`, `Σπ² ≠ 1`: `SliceEstimation.Slices.sigmaHat_unbiased`, `lambdaHat_unbiased`, `lambdaHat_eq`;
+   `triangle_df` gives `Σⱼ(nⱼ − 1) = S(S − 1)/2`); the between part equals
    sampled `ΔΛ` within 6% for all three structures; the raw joint plug-in's Monte Carlo excess is 1.01 × the price at
    `J = 800` (1.08–1.28 at `J = 200–300`: higher order); default world (`S = 18`, levelSd 0.15, noise 0.3), error as % of
    the joint fit with true moments, predicted / 400 draws (pattern and Cape Cod fitted): split 122 / 126 ± 5, per cover
@@ -1983,7 +1986,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Cod at 18 months, ahead of it when segments differ much in level.
 88. **A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid
    data (study S136, `studies/runs/ultimate-se.js`, `notes/ultimate-se.md`; closed form exact, coverage numerical; Lean: T4 proved,
-   `Benktander.errVar_noise_add`).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
+   `Benktander.errVar_noise_add`; the delta-method covariance exact for affine estimators, `UltimateSE.cov_err_affine`, → 97).** 2026-12-07, PLAN-ultimates U4. **Exact (moments only):** in the additive model `R = pU + ε`, future `V = (1 − p)U + η`
    (`Var U = τ²`, `Var ε = σ²`, `Var η = σ_V²`, uncorrelated), the blend `Z·CL + (1 − Z)·BF` with known `p` and prior mean has
    `MSE(Z) = (1 − Z)²(1 − p)²τ² + Z²((1 − p)/p)²σ² + σ_V²`: BF pays the prior error, CL the seen noise times `(1 − p)/p`, both the
    unseen noise (Benktander `Z = p`). It is `Benktander.moments` with `c = p(1 − p)τ²` (no `−σ²`: the noise adds to the ultimate).
@@ -2166,11 +2169,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* with known moments, keep the cohort means unless shares swing strongly *and* cohorts are highly correlated; the cell-level BLUP's gain comes from
    differencing out a period's correlated noise, which needs a well-fitted `ρ` at the cell level.
    **Not proved:** the converse (lossless only under the condition) for every `J`, `T`; the cost with fitted moments.
-93. **Constraining the portfolio weights to `b ≥ 0` does not remove negative `z`; it confines it to the excluded cohorts** (2026-12-08, S145, Deep Review lead 3, `paper/reviews/2026-12-07-deep-review.md`; algebra, not in Lean yet).
+93. **Constraining the portfolio weights to `b ≥ 0` does not remove negative `z`; it confines it to the excluded cohorts** (2026-12-08, S145, Deep Review lead 3, `paper/reviews/2026-12-07-deep-review.md`; algebra; Lean: `NonnegWeights`).
    *Claim tested* (reviewer): with `b ≥ 0`, `zⱼ < 0` cannot occur. *Result:* false as stated, true for the kept cohorts. Let `b` minimise `bᵀKb` over `b ≥ 0`, `Σb = 1`, so `Kb = s²1 + λ`, `λ ≥ 0`, `λⱼbⱼ = 0`, and let `zⱼ` be the best `z` for these `b` (`L = τ²I`: `zⱼ = (B−C)/(A+B−2C)` of eq. (7)). Then `B − C = τ²(1 − bⱼ) − λⱼ` and `zⱼ = (τ²(1−bⱼ) − λⱼ)/Var(μ̂ⱼ − μ̂)`. So `zⱼ ≥ 0` whenever `bⱼ > 0`, and `zⱼ < 0` iff `bⱼ = 0` and `λⱼ = (Kb)ⱼ − bᵀKb > τ²`. With unconstrained GLS (`λ = 0`) it is `zⱼ ∝ (1 − bⱼ)τ²`, negative iff `bⱼ > 1` (Core's `bestZ_eq`).
    *Numbers:* identity to 1e−10 in 16000 random `K`; in short fits (T = 3–5, J = 5–20, ρ .3–.9) `b ≥ 0` gives some `z < 0` in 14–52% of draws against ≤ 2% for GLS on the same `K̂`, and costs 0–161 MSE points (% of the oracle BLUP) against GLS on the same damped `K̂` (most at ρ .9, J ≥ 10, T = 3); it does cure the near-singular case (J = 5, T = 4–5, undamped: GLS 475–20992%, `b ≥ 0` 127–203%). Damping `K̂` (θ = ½ or θ̂) beats it almost everywhere and has no sign problem; the BLUP on damped `K̂` is best.
    *For practice:* use damping, not `b ≥ 0`, against near-singular `K̂`; if a hard sign rule is wanted, clip `z` to [0,1] (S145: never raised the MSE of the `b ≥ 0` fits).
-   **Candidate Lean target (not proved):** `Core.bestZ_nonneg_of_nnGLS`: for `K ≻ 0`, `b` the minimiser of `bᵀKb` on `{b ≥ 0, Σb = 1}`, `zⱼ ≥ 0` whenever `bⱼ > 0`, with `zⱼ = (τ²(1−bⱼ) − λⱼ)/g` as above; it needs the KKT conditions of the constrained minimiser (existence by compactness, optimality as a variational inequality), the rest is Core's `blendMSE` algebra. Low priority: the practical answer is already damping (Findings 19–20).
+   **Lean (proved 2026-12-08, `Credibility/NonnegWeights.lean`):** `Core.bestZ_nonneg_of_nnGLS`: for `K ≻ 0`, `τ² ≥ 0`, `b` a minimiser of `bᵀKb` on `{b ≥ 0, Σb = 1}`, `zⱼ ≥ 0` whenever `bⱼ > 0`; `bestZ_neg_iff_of_nnGLS`: `zⱼ < 0` iff `bⱼ = 0` and `λⱼ > τ²`; `portMoments_bestZ_eq`: `zⱼ = (τ²(1−bⱼ) − λⱼ)/g`; KKT (`dotProduct_mulVec_le_of_isMinOn`, `mulVec_eq_of_isMinOn`) from the variational inequality along `b → eᵢ`; existence `exists_isMinOn_nnSimplex`. The statement holds as written.
 
 94. **In-sample shock cancellation (H4) is false for equal volumes: the common shock never enters the plug-in cross term, which is negative for every damping θ; with unequal volumes a non-normal shock enters, in H4's direction but small** (2026-12-08, S146, S147 (`studies/runs/shock-cross-unequal.js`), Deep Review lead 4, `paper/reviews/2026-12-07-deep-review.md`; `studies/runs/shock-cross-term.js`; algebra and first-order derivation, not in Lean; → S13, 19–20).
    *Hypothesis tested* (S13, H4): a `Σ̂` fitted on the same years as the means covaries with this history's common shock, and GLS uses that, so damping towards the population `K` throws information away. *Setting:* J cohorts, equal volumes and σ, noise `√ρ·shock + √(1−ρ)·idiosyncratic`, mean variance `v`, `v' = (1−ρ)v`, pooled fit `ẑ(θ) = τ̂²/(τ̂² + v̂' + (1−θ)ĉ)`, rates `m̄ + ẑ(mⱼ − m̄)`; `A` = oracle − μⱼ, `B` = fit − oracle, as in `Core.Target.integral_sq_plugIn`.
@@ -2219,3 +2222,16 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    card's `ẑ` on that layer is too high. *For practice:* cut the layers at the limits, or put the tier in the
    tariff before credibility (Finding 55). Monte Carlo (J = 4, unequal lengths and volumes, 400 000 draws):
    `E Λ̂` 2.405 against the formula's 2.402 (s.e. 0.003).
+
+97. **The delta-method covariance of ultimates (handbook `res:ultSE`) needs uncorrelated targets across accident years**
+   (2026-12-08, Lean: `Credibility/UltimateSE.lean`; → 88, 90, 91). *Statement checked:* for estimators `g_s(D)` of
+   the targets `T_s`, to first order `cov(e_s, e_t) = g_sᵀΣg_t − g_sᵀc_t − g_tᵀc_s + [s = t]Var T_s`, exact for linear
+   `g`. *Result:* for affine estimators the exact covariance is `g_sᵀΣg_t − g_sᵀc_t − g_tᵀc_s + cov(T_s, T_t)`
+   (`UltimateSE.cov_err_affine`, moments only); the handbook's last term is right only when the targets of different
+   years are uncorrelated (`cov_err_affine_of_uncorr`). *Counterexample:* `g_s = g_t = 0`, `T_s = T_t = F`,
+   `Var F > 0`: `cov(e_s, e_t) = Var F`, the formula 0. In the additive model of `res:ultErr` with independent years
+   it holds; with a factor common to accident years (calendar shock, trend, a pooled pattern: Findings 88, 90, 91)
+   the missing `cov(T_s, T_t)` is what S136 saw on CAS paid (neighbouring years' errors correlated about twice the
+   model's). The "first order" (how close the linearized errors are to those of the nonlinear CL/BF estimators)
+   is not proved. *For practice:* add `cov(T_s, T_t)` when the targets share a factor; a total's SE over years
+   otherwise comes out too small.

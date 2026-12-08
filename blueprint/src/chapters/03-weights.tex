@@ -447,6 +447,64 @@ $i \ne k$.
   $K^{-1}u = K^{-1}Kx = x$.
 \end{proof}
 
+\begin{definition}[A portfolio with any weights]\label{def:Core.portMoments}
+  \lean{Credibility.Core.portMoments, Credibility.Core.nnSimplex}
+  \leanok
+  \uses{def:Core.moments}
+  For weights $\bb$ with $\sum_j b_j = 1$ and uncorrelated levels of variance $\tau^2$: the moments of
+  Definition~\ref{def:Core.moments} with $\Var(\hmu) = \bb^\top K\bb$, $\cov(\hmu_j, \hmu) = (K\bb)_j$,
+  $\cov(\hmu, \mu_j) = b_j\tau^2$, $\Var(\hmu_j) = K_{jj}$. The simplex is $\{\bb \ge 0, \sum_j b_j = 1\}$.
+\end{definition}
+
+\begin{theorem}[Eq.\ (7) for any portfolio weights]\label{thm:Core_portMoments_bestZ}
+  \lean{Credibility.Core.portMoments_gap, Credibility.Core.portMoments_bestZ_eq}
+  \leanok
+  \uses{def:Core.portMoments}
+  For symmetric $K$, $\Var(\hmu_j - \hmu) = g = (e_j - \bb)^\top K(e_j - \bb)$, and
+  $z_j = (\tau^2(1 - b_j) - \lambda_j)/g$ with $\lambda_j = (K\bb)_j - \bb^\top K\bb$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Unfold \eqth{7}.
+\end{proof}
+
+\begin{lemma}[The minimiser on the simplex: KKT]\label{lem:Core_nnGLS_kkt}
+  \lean{Credibility.Core.dotProduct_mulVec_le_of_isMinOn, Credibility.Core.mulVec_eq_of_isMinOn,
+        Credibility.Core.exists_isMinOn_nnSimplex, Credibility.Core.single_mem_nnSimplex,
+        Credibility.Core.mem_nnSimplex_segment}
+  \leanok
+  \uses{def:Core.portMoments}
+  $\bb^\top K\bb$ has a minimiser on the simplex. If $K \succeq 0$ and $\bb$ is one, then $\lambda_i \ge 0$
+  for every $i$, and $\lambda_j = 0$ wherever $b_j > 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The simplex is closed and bounded. Along $\bb + t(e_i - \bb)$, $t \in [0, 1]$, the form is
+  $\bb^\top K\bb + 2t\lambda_i + t^2 q$, $q \ge 0$; were $\lambda_i < 0$, $t = -\lambda_i/(q - \lambda_i)$ would lower it.
+  Then $\sum_j b_j\lambda_j = \bb^\top K\bb - \bb^\top K\bb = 0$ with every term $\ge 0$.
+\end{proof}
+
+\begin{theorem}[Finding 93: nonnegative GLS weights and the sign of $z$]\label{thm:Core_bestZ_nonneg_of_nnGLS}
+  \lean{Credibility.Core.bestZ_nonneg_of_nnGLS, Credibility.Core.bestZ_neg_iff_of_nnGLS}
+  \leanok
+  \uses{thm:Core_portMoments_bestZ, lem:Core_nnGLS_kkt}
+  Let $K \succ 0$, $\tau^2 \ge 0$ and $\bb$ the minimiser of $\bb^\top K\bb$ on the simplex. Then $z_j \ge 0$
+  whenever $b_j > 0$, and $z_j < 0$ if and only if $b_j = 0$ and $\lambda_j > \tau^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_portMoments_bestZ, lem:Core_nnGLS_kkt}
+  Where $b_j > 0$, $\lambda_j = 0$ and $z_j = \tau^2(1 - b_j)/g \ge 0$. Where $b_j = 0$, $\bb \ne e_j$, so $g > 0$
+  and $z_j$ has the sign of $\tau^2 - \lambda_j$.
+\end{proof}
+
+\begin{remark}[Finding 93: $\bb \ge 0$ moves negative $z$, it does not remove it]\label{rem:nnGLS}
+  The reviewer's claim ``with $\bb \ge 0$, $z_j < 0$ cannot occur'' is false as stated: it holds on the kept
+  cohorts and fails on an excluded cohort with $\lambda_j > \tau^2$. In short fits (S145) $\bb \ge 0$ gave some
+  $z < 0$ in 14--52\% of draws against at most 2\% for GLS on the same $\hat K$, and damping $\hat K$ beat it almost
+  everywhere. Against a near-singular $\hat K$, damp; if a sign rule is wanted, clip $z$ to $[0, 1]$.
+\end{remark}
+
 \section{The proposed credibility factor}
 
 \begin{definition}[Portfolio weights of the model]\label{def:Model.b}

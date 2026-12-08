@@ -2107,12 +2107,80 @@ severity) are such predictors, and so is the matrix blend.
   rule gives 63 and 20 cohorts; the simulated crossing is near 25 and 15.
 \end{remark}
 
+\begin{definition}[The slices of a triangle (Finding 83)]\label{def:SE_slices}
+  \lean{Credibility.SliceEstimation.Slices, Credibility.SliceEstimation.vtot,
+        Credibility.SliceEstimation.y, Credibility.SliceEstimation.sigmaHat,
+        Credibility.SliceEstimation.noiseHat, Credibility.SliceEstimation.lambdaHat,
+        Credibility.SliceEstimation.triangleObs, Credibility.SliceEstimation.Slices.slice}
+  \leanok
+  \uses{def:CV_correctedLambda, def:LE_cells}
+  Slice $k$ (cover $\times$ layer) of accident month $j$ at development month $t \in T_j$: the increment over its
+  volume $v_{jtk} = w_j\Delta p_{tk}$ is a cell $X_{jtk}$ with $\mathbb E X_{jtk} = m_k$ and
+  $\cov(X_{jtk}, X_{isr}) = \delta_{ji}(\Lambda_{kr} + \delta_{ts}\delta_{kr}\sigma_k^2/v_{jtk})$ (increments of variance
+  $\sigma_k^2 w\Delta p$, known pattern). The chain ladder per volume is $y_{jk} = \sum_t(v_{jtk}/v_{jk})X_{jtk}$,
+  $v_{jk} = w_jp_{jk}$; $\hat\sigma_k^2 = \sum_j\sum_t v_{jtk}(X_{jtk} - y_{jk})^2/\sum_j(n_j - 1)$;
+  $\hat{\bar S}_j = \operatorname{diag}(\hat\sigma_k^2/v_{jk})$; $\hat\Lambda$ is the corrected moment
+  (Definition~\ref{def:CV_correctedLambda}) of the $y_j$ with weights $\pi$ and noise estimates $\hat{\bar S}_j$ within a
+  month, $0$ between months.
+\end{definition}
+
+\begin{lemma}[Finding 83's form of $\hat\Lambda$]\label{lem:SE_lambdaHat_eq}
+  \lean{Credibility.SliceEstimation.lambdaHat_eq}
+  \leanok
+  \uses{def:SE_slices}
+  For $\sum_j\pi_j = 1$,
+  $\hat\Lambda = [\sum_j\pi_j(y_j - \bar y)(y_j - \bar y)^\top - \sum_j\pi_j(1 - \pi_j)\hat{\bar S}_j]/\sum_j\pi_j(1 - \pi_j)$,
+  $\bar y = \sum_j\pi_jy_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The correction $\sum_j\pi_j\hat N_{jj} - \sum_{i,l}\pi_i\pi_l\hat N_{il}$ with $\hat N$ zero between months is
+  $\sum_j\pi_j(1 - \pi_j)\hat{\bar S}_j$, and $1 - \sum_j\pi_j^2 = \sum_j\pi_j(1 - \pi_j)$.
+\end{proof}
+
+\begin{lemma}[The chain-ladder ultimates per volume]\label{lem:SE_y}
+  \lean{Credibility.SliceEstimation.Slices.cov_lin, Credibility.SliceEstimation.Slices.integral_y,
+        Credibility.SliceEstimation.Slices.cov_y, Credibility.SliceEstimation.Slices.memLp_lin,
+        Credibility.SliceEstimation.Slices.memLp_y, Credibility.SliceEstimation.Slices.y_eq_cohortMean,
+        Credibility.SliceEstimation.Slices.integrable_sigmaHat, Credibility.SliceEstimation.vtot_pos}
+  \leanok
+  \uses{def:SE_slices}
+  With positive volumes and every month seen at least once: $\mathbb E y_{jk} = m_k$ and
+  $\cov(y_j, y_i) = \delta_{ji}(\Lambda + \bar S_j)$, $\bar S_j = \operatorname{diag}(\sigma_k^2/v_{jk})$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:LE_contrast}
+  Slice by slice $y_{jk}$ is the cohort mean of Theorem~\ref{thm:LE_contrast}. Across slices the noise is
+  uncorrelated, so $\cov(y_{jk}, y_{jr}) = \Lambda_{kr}$ for $k \ne r$; within slice $k$ the noise adds
+  $\sigma_k^2\sum_t(v_{jtk}/v_{jk})^2/v_{jtk} = \sigma_k^2/v_{jk}$.
+\end{proof}
+
+\begin{theorem}[Finding 83: the slice estimators are unbiased]\label{thm:SE_unbiased}
+  \lean{Credibility.SliceEstimation.Slices.sigmaHat_unbiased,
+        Credibility.SliceEstimation.Slices.lambdaHat_unbiased,
+        Credibility.SliceEstimation.triangle_df}
+  \leanok
+  \uses{def:SE_slices}
+  If some month has two development months, $\mathbb E\hat\sigma_k^2 = \sigma_k^2$; for any weights with
+  $\sum_j\pi_j = 1$, $\sum_j\pi_j^2 \ne 1$, also $\mathbb E\hat\Lambda = \Lambda$. On a triangle of $S$ accident months
+  $\sum_j(n_j - 1) = S(S - 1)/2$. Given the pattern; distribution-free.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LE_unbiased, thm:CV_correctedLambda, lem:SE_y}
+  Slice $k$ alone is one-layer layer data with volumes $v_{jtk}$, so $\hat\sigma_k^2$ is its $\hat S$
+  (Theorem~\ref{thm:LE_unbiased}). For $\hat\Lambda$: the $y_j$ have noise $N_{ji} = \delta_{ji}\bar S_j$
+  (Lemma~\ref{lem:SE_y}), estimated without bias by $\hat{\bar S}_j$; Theorem~\ref{thm:CV_correctedLambda}.
+  Month $j$ of the triangle is seen $n_j = S - j$ times.
+\end{proof}
+
 \begin{remark}[Finding 83: the same question on a run-off triangle]
   The chain-ladder ultimate per volume of a slice is the Bühlmann--Straub mean of its increments, increment $t$ of
   accident month $j$ weighted by $w_j\Delta p_t$, so the development months play the years and each accident month
   has its own noise $\bar S_j = \operatorname{diag}(\sigma_k^2/(w_jp_{jk}))$. With weights $\pi_j$ summing to one,
   $\hat\Lambda = [\sum_j\pi_j(y_j - \bar y)(y_j - \bar y)^\top - \sum_j\pi_j(1 - \pi_j)\bar S_j]/\sum_j\pi_j(1 - \pi_j)$
-  is unbiased given the pattern. The price of the remark above becomes a weighted Isserlis sum over the cohorts, which
+  is unbiased given the pattern (Theorem~\ref{thm:SE_unbiased}, as is the pooled $\hat\sigma_k^2$). The price of the remark above becomes a weighted Isserlis sum over the cohorts, which
   is $(P + 1)q/(J - 1)$ for equal cohorts; block-diagonal fits (one $3\times 3$ block per cover) have their own price.
   Numerical only (app); on the Development world the per-cover fit is best unless the level shock is tiny.
 \end{remark}
