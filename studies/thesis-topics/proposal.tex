@@ -150,7 +150,10 @@ in Section~1, steps 1--5 in Results \hb{res:invVar}, \hb{res:gls}, \hb{res:z},
 
 A travel insurance is sold through several card products. For each card product (a cohort) and
 month there are cards in force, claim counts and paid amounts, also split by cover (the insured
-benefits) and by claim-size layer, so a card can be reviewed at a finer grain than its total. The
+benefits) and by claim-size layer, so a card can be reviewed at a finer grain than its total. Each
+claim is seen at every development month, so the data are a monthly triangle per card, cover and
+layer, not only a table of developed months. Each cover has its own sum insured, so a claim stops
+inside a layer, and the top layers are empty for a cover with a low limit. The
 number of cardholders is known only as the total in force per card and month, not who is new. The task is to price each card for
 the next underwriting year. Classical credibility treats the cards as independent, but travel
 demand moves them all at once, with the pandemic as the extreme case. The business is seasonal,
@@ -158,7 +161,8 @@ volumes differ widely between cards, cards start and stop within the window, and
 several countries, each with its own tiers.
 
 \textit{Left to the student:} the number of factors, the treatment of the pandemic, reporting delay
-(simplest: use developed months only), and the grain of the model: the total, by cover, by layer,
+(simplest: use developed months only; the data allow more, estimating the development pattern as
+part of the pricing, topic E10), and the grain of the model: the total, by cover, by layer,
 or both. Whether new cardholders behave differently cannot be seen directly, since only the total
 in force is known; the net change in cards in force is at most a rough proxy.
 \textit{Data and publication:} aggregated or anonymized company data by agreement; the thesis text
@@ -285,12 +289,23 @@ frequency weighted by volume and severity by claim counts.}
    true?
  \item The bias of the pure premium as a product of two predictions,
    $E[\hat f\hat s] - E[fs]$.
+ \item Split pricing (frequency predicted from the counts, severity from the claims given the
+   counts) against Bühlmann--Straub on the totals: with a frequency that is Bayes (conjugate counts:
+   Poisson--gamma, binomial--beta, negative binomial--beta) split never loses (Result
+   \hb{res:splitTotals}, Findings 72); for any count law it loses by at most the severity's
+   heterogeneity times the frequency fit's miss of the Bayes frequency (Result
+   \hb{res:splitLoss}, Finding 73).
  \item Fitting the joint $K$: the spread of the cohort estimates, corrected for their noise within
    and between cohorts, is unbiased for the level covariance under any distribution (Results
    \hb{res:vecSpread}, \hb{res:lineResid}).}
 {Do frequency and severity residuals covary, and does a joint fit predict better? In simulation a
-joint fit pays when the years carry common shocks and is nearly free otherwise.}
-{Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread}}{medium}
+joint fit pays when the years carry common shocks and is nearly free otherwise. Is the split worth
+it on the cards' counts: is their frequency close to a conjugate (gamma-like) heterogeneity, or
+is it a few bad cards among many good ones, where the totals can be a few percent better
+(Finding 72)? Open: how large the loss can be for a non-conjugate mixing law, with a frequency
+that is fitted, not known.}
+{Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread},
+\hb{res:splitTotals}, \hb{res:splitMiss}, \hb{res:splitLoss}, \hb{res:splitZM}}{medium}
 
 \ext{E7. A known demand index}
 {If a public series (passenger statistics) tracks demand, use it as a covariate with a
@@ -359,6 +374,49 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 \medskip
 \textit{Other directions in the handbook, not needed for the card data:} when to merge cohorts and how to choose them (Results \hb{res:merge},
 \hb{res:pool_intervals}, \hb{res:blend_intervals}), and balance (Results \hb{res:balance}--\hb{res:commonShift}).
+
+\ext{E10. Development months: estimate the pattern as part of the pricing}
+{A claim is seen at every development month, so a card's recent months are immature: their paid
+amounts are the part of the ultimate that has developed. Pricing from developed months only
+throws these away. Instead, estimate the development pattern $p_a$ (the share paid by month $a$)
+from the same data and use the young months at their volume $w\cdot p$ (Finding 89): a
+chain-ladder ultimate of a month with maturity $p$ is an observation of the level with volume
+$w\,p$, so less volume where less has developed.}
+{Per card (or cover, or layer) an accident month $s$ with development months $a$, increments
+with variance proportional to the volume and the pattern (Findings 83, 89), a level per card with
+$K$ as before, a pooled pattern or one per cover. The weight of chain ladder against a prior
+(Bornhuetter--Ferguson) is $Z^\ast = p\,\cov(V,R)/((1-p)\Var R)$ (Finding 76), read off the
+fitted covariances, not set by hand.}
+{\item Chain ladder, Bornhuetter--Ferguson and Benktander as one credibility blend, and the best
+   weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}).
+ \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle with free parameters
+   (Finding 77), but has one when the parameters are shared across accident years (one shock
+   covariance, one noise variance, a known pattern), and is then unbiased moment by moment
+   (Finding 78, Results \hb{res:bfclPlugIn}, \hb{res:bfclPooled}); the same for MINQUE on other
+   conditions (Finding 79, Result \hb{res:bfclMinque}). The pattern is known there: an estimated
+   pattern is what this topic adds.
+ \item The error of the blend and its standard error with parameter error (Results
+   \hb{res:ultErr}, \hb{res:ultSE}).
+ \item Why a pricing step on estimated ultimates is a predictor from aggregated data, and what a
+   chain-ladder or BF ultimate is as an observation (Results \hb{res:ultPricing},
+   \hb{res:ultCL}, \hb{res:ultBF}). Treating the ultimates as exact is the costly mistake.
+ \item That a pattern pooled over cards is a factor common to them: an exact error
+   (Result \hb{res:patternExact}, Finding 91), which a fitted correlation reads as shock (E2).}
+{Does the pattern differ by cover, by layer or by country? With monthly development the early
+lags have many rows, but the late lags need old accident months, so how far out is the pattern
+identified? Where the sums insured differ between covers, do the claims of a low limit finish
+sooner than those of a high one? A claim that stops inside a layer does not develop into the
+layers above it: the layers of a cover with a low sum insured are empty, so a pattern
+fitted per layer pools only the covers that reach it. Then check: is a layer defined by
+amounts, or as a share of the cover's sum insured? The first mixes covers within a layer and gives
+claims at the limit (the same amount for many claims), the second gives every cover the same
+layers. Is the paid amount of full-limit claims a mass point, and does it break the
+variance proportional to volume that the noise fit assumes? Reading the noise from the
+data (Findings 84--87) is the first thing to check.}
+{Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPlugIn}, \hb{res:bfclPooled},
+\hb{res:bfclMinque}, \hb{res:ultErr}, \hb{res:ultSE}, \hb{res:ultPricing}, \hb{res:ultCL},
+\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings 76--79, 83--89, 91; Gisler and
+W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
 
 \section{Other approaches worth considering}\label{sec:other}
 
@@ -460,7 +518,12 @@ blend had nothing to gain for an entity's total, because one coverage carried 83
 the coverages' noise barely correlated; what paid was per-coverage credibility with a large-loss cap
 per coverage, chosen by cross-validation (studies S109--S111). Check the level share first
 (Finding 65): if one cover dominates the cards' claims, the total gains little from the split, but
-a small cover priced on its own may.}
+a small cover priced on its own may. The covers have their own sums insured, so the layers are
+not alike across covers: a claim stops inside a layer, a layer above a cover's limit is empty,
+and the claims at the limit pile up at one amount. Cut the layers as shares of the sum insured or
+in amounts, and the moments $\Lambda$ and $S$ of an empty or nearly empty layer are not
+estimable; the matrix blend should then run on the layers a cover reaches (a smaller $P$ per
+cover; E10 for the development of those layers).}
 {With the card data's covers and layers as given: how many cards against the break-even, and
 does the fitted matrix blend beat split held out? Is the cards in force really the volume of every
 cover and layer? (If the cuts can be chosen: where?)}
@@ -501,6 +564,10 @@ Not expected, and not part of the core: take one only if the card data make it m
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding 57).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding 67).
+  \item For the development topic (E10): an estimated development pattern in the same fit as the
+    credibility (REML or an iteration, not rank-one forms), the variance of the fitted weight
+    $\hat Z$, MINQUE against the rank-one forms by simulation, correlated noise between layers
+    of one cover, and a pattern that differs between covers whose sums insured differ.
 \end{itemize}
 
 \section{Results to review}\label{sec:review}
@@ -543,12 +610,34 @@ details.
   \item \textbf{Held-out years rarely choose the fit} (Finding 60, Result \hb{res:heldout}): two
     good fits differ at second order, a held-out year's noise at first order. Compare with Shao (1993)
     on cross-validation between nearly equal models.
+  \item \textbf{A pattern pooled over cohorts is a shock common to them} (Finding 91, Result
+    \hb{res:patternExact}): when the newest periods are chain-ladder loss ratios from one fitted
+    pattern, its error acts on all cohorts alike, so a fitted $\hat\rho$ or $\hat C$ reads part of
+    it. The moments are exact for an independent pattern; with an in-sample pattern an extra term
+    remains, which is not zero for older years.
+  \item \textbf{The common shock does not enter the plug-in cross term} (Finding 94): with equal
+    volumes the in-sample cancellation expected from a common shock is false, and the term is
+    negative for every damping; with unequal volumes a non-normal shock enters, in the expected
+    direction but small.
+  \item \textbf{Misstating the noise variance costs asymmetrically} (Finding 95): the rate's
+    error is the best one plus a square of the credibility's miss, so an additive error
+    understating the noise costs more, and a multiplicative one does iff $z < \tfrac12$.
+    Unbiased inputs are not the best inputs (Finding 47).
+  \item \textbf{Aggregating cells to cohort means costs exactly a quadratic form} (Finding 92):
+    nothing when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs, otherwise
+    the cell-level best predictor hedges the period's noise better.
+  \item \textbf{Constraining the weights to $b \ge 0$ leaves negative $z$} (Finding 93): it
+    confines them to the excluded cohorts; in short fits damping costs less than the constraint.
+  \item \textbf{Split frequency and severity beats Bühlmann--Straub on the totals under
+    conjugate counts} (Findings 72, 73, Results \hb{res:splitTotals}, \hb{res:splitLoss}); for
+    mixed Poisson counts beyond the gamma law no ranking holds.
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
     Lu 2015). Checked against it and the common-effect papers (repository,
     \texttt{studies/literature.md} §10q), the blend's factor and its range, the price of the blend
-    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 were checked
-    less thoroughly. Finding 55 (tariff first, then experience; A1) combines known pieces. A reader with the
+    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--16
+    were checked less thoroughly (item 11 was searched in the repository's literature notes,
+    \S10bd; the others are not yet placed in the literature). Finding 55 (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
 
