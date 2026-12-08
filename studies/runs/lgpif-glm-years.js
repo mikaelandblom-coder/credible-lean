@@ -49,6 +49,10 @@ function covSand(rows, b, p) { const k = b.length, A = zeros(k), U = new Map();
   const Ai = inv(A), mm = (P, Q2) => P.map((r) => Q2[0].map((_, c) => sum(r.map((x, i) => x * Q2[i][c])))), n = U.size;
   return mm(mm(Ai, B), Ai).map((r) => r.map((x) => x * n / (n - 1))); }
 
+// Reused by lgpif-mult.js (S148); the report below runs only as a script.
+module.exports = { yearSpread };
+if (require.main !== module) return; // CommonJS: a top-level return ends the module when required
+
 const VARS = ['GLM', 'GLM γ CV', 'GLM γ Q', 'GLM γ Q blocks'];
 function fold(train) {
   const rows = rowsOf(train), g = fitGLM(rows, ALL), Y = yearSpread(train, g.p), gcv = gammaCV(train);

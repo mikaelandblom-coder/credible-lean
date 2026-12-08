@@ -2,12 +2,10 @@
 
 An automated review of `paper/paper.tex` (the PDF of 2026-12-07), pasted by the owner and triaged
 in a Default chat. Page numbers are the reviewer's; line numbers are `paper/paper.tex` on that date.
-Each item: what to do, and whether it was checked. Parts A and B, lead C1 (crop breakdown test, S144), lead C2 (cost of aggregating to cohort means, Finding 92), lead C3 (`b ≥ 0` against damping, S145, Finding 93) and lead C4 (in-sample shock cancellation, S146, Finding 94) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
+Each item: what to do, and whether it was checked. Parts A and B, lead C1 (crop breakdown test, S144), lead C2 (cost of aggregating to cohort means, Finding 92), lead C3 (`b ≥ 0` against damping, S145, Finding 93) and lead C4 (in-sample shock cancellation, S146, Finding 94) and lead C5 (multiplicative blend on the Wisconsin fund, S148) are done and deleted (2026-12-08); the rest of part C remains (lead numbers are as first written).
 
 ## C. Research leads (owner decides; ranked by use to a pricing actuary)
 
-5. **Multiplicative blend on the Wisconsin fund.** Run Handbook (30) with volumes `w m^{2−p}` on
-   LGPIF (§9.3 says not run); state how S98–S99 combined γ_Q with the multiplicative GLM.
 6. Lower value, not proposed: Jewell (1974) in Lean; positioning the Lean work against Mathlib;
    generic perturbation bounds for `c_j`, `d*_jj`; Fisher-z / rank variance proxies for ρ̂ under
    infinite kurtosis (S42) unless S42 matters in practice.
