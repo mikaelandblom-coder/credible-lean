@@ -1387,8 +1387,19 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
   total, no exposure balance.
 
 *Poon & Lu (2015), NAAJ 19(4), the article: pp. 289–293, 296–300 and 304–305 read (owner's
-screenshots, 2026-11-29); not seen: Thm 3.2–3.4 (premiums; the thesis versions are read, above),
-the proofs (App. B), the rest of §4 and §5's setup.*
+screenshots, 2026-11-29); **pp. 294–295, 301–303 and 306–310 added (owner's screenshots, 2026-12-09):
+the article is now read in full** (a few lines under the screenshot toolbar aside).*
+- *Added 2026-12-09.* (1) Thm 3.3/Remarks 3.2–3.7: homogeneous premium (3.6) with `μ̂^hom`, MSPE (3.7) and
+  the special cases (diagonal `V`: Wen & Wu 2011; `V = σ²I`, `A = aI`: classical BS) match the thesis.
+  (2) The proofs (App. B) are routine algebra (Woodbury; B.9–B.13 give `E v̂_ij = v_ij` and
+  `E ½Σϖ(X̄*_i − X̄*_j)² = γ_f + γ*_g`, with `γ*_g` "not a semivariogram", corrected by `γ̂*_g`); no new
+  idea, no gap found. (3) Table 2 (leave-one-year-out, Iowa): out-of-sample error full 0.00291,
+  classical 0.00296, reduced 0.00302, own average 0.00310: the full model beats classical by only 2% and
+  the own average by 6% on these crop data. (4) §5.1 simulation: normal, `Θ ~ N(0, A)`, parameters set
+  to the §4 estimates, 1000 samples; with `n = 120` instead of 12 periods the SD and CV of `μ̂` and `γ̂_f`
+  barely improve (Fig. 5), since they depend on `K = 100` counties, not on periods. Nothing changes
+  the comparison above; the remaining gap to a "full" reading is the 5 lines hidden by the toolbar on
+  pp. 296 and 303–304.
 - *Two kinds of dependence (p. 289):* through the risk parameters (permanent: soil, elevation) and
   among losses given the parameters (temporary: "weather conditions that affect the losses similarly
   for farms within the affected areas in a given year"). The second is our correlated noise `C`.
