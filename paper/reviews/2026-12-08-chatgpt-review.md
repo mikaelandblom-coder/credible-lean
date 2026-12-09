@@ -18,7 +18,7 @@ Items 7–11 (assumption list and `K = L + N`, negative weights, three-cohort ex
 
 ## B. References (catch-up chat; Default, Sonnet; Opus not needed)
 
-Item 12 (unchecked references) is done and deleted (2026-12-08): all entries verified, see `studies/literature.md` §10bi. Left open, because no open-access copy exists: Poon & Lu (2015) pp. 294–295, 301–303, 306–310 (owner would have to supply them) and a full Riegel (2026) comparison; both stay stated as partly read / abstract only in the paper.
+Item 12 (unchecked references) is done and deleted (2026-12-08): all entries verified, see `studies/literature.md` §10bi. Left open, because no open-access copy exists: Poon & Lu (2015) pp. 294–295, 301–303, 306–310 (owner would have to supply them) (a full Riegel (2026) comparison is done 2026-12-09, author copy supplied by the owner, literature.md §10bi); Poon & Lu stays stated as partly read in the paper.
 
 ## C. Owner decisions (no chat until decided)
 

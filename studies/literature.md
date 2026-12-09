@@ -2534,7 +2534,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   2026-08-10, doi 10.1017/asb.2026.10114): **real**. Log-normal Mack chain ladder extended with external information on the
   *relative* size of calendar-year effects; EM estimation, standard errors; industry data with pronounced effects. Predecessor:
   Riegel (2022, EAJ), incremental loss ratio method with prior calendar-year information. **Cited** in the paper, one sentence
-  in §8.4 next to Bühlmann & Moriconi (2015) (abstract only; the claim is limited to the abstract). Related, not used: Wüthrich
+  in §8.4 next to Bühlmann & Moriconi (2015) (read in full 2026-12-09 from an author copy the owner supplied, §10bi). Related, not used: Wüthrich
   (2010, NAAJ), Salzmann & Wüthrich (2012, EAJ), Brydon & Verrall (2009), Kuang, Nielsen & Nielsen (2011): calendar-year effects
   in chain ladder.
 
@@ -2618,10 +2618,25 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
   (only publisher and RePEc records); the SFU thesis (Poon 2013, summit.sfu.ca, re-fetched) is the open basis and was read in
   full in §10q. The article stays at pp. 289–293, 296–300, 304–305 (owner's screenshots, §10q). To finish it the owner would
   need to supply pp. 294–295, 301–303, 306–310 (the appendices are in the thesis).
-- **Riegel (2026), *A chain ladder method using prior information on calendar year effects*, ASTIN Bull. 56(3), 742–769:**
-  closed access, no repository copy (OpenAlex `oa_status: closed`; not on arXiv). Abstract only, as the paper says; no
-  comparison with §8.4/§8.6 beyond the abstract is possible. It reads: log-normal Mack extension with external information
-  on the relative size of calendar-year effects, EM estimation, standard errors, industry data.
+- **Riegel (2026), *A chain ladder method using prior information on calendar year effects*, ASTIN Bull. 56(3), 742–769: read
+  in full (2026-12-09; 30-page author copy from ResearchGate, supplied by the owner; not stored in the repo; the online
+  supplement with the case study and simulations was not in the copy).** Model (LMCLcy): log-normal Mack chain ladder
+  (loss development factors `R = C_k/C_{k-1}`, variance `σ_k²/C_{k-1}`, i.e. volume = previous cumulative claims), each LDF
+  scaled by a log-normal calendar-year factor `F` with *known* prior moments `f` (market-wide relative effect) and `t²`
+  (how much portfolios differ), comonotonic within a diagonal, independent across diagonals, accident years independent given
+  `F`. `t = ρ|f−1|`: ρ = 0 takes the market effect as fully applying, larger ρ gives it less credibility. Estimation by EM
+  (MLE of `μ_k, σ_k` and posterior means of the diagonal effects), closed-form MSEP, a robustified variant (common variance
+  structure) with proved EM convergence. Result as stated in the conclusions: with the market prior the method helps for
+  low-volatility triangles, does not improve on classical chain ladder for medium and high volatility, can be unstable for
+  extremely volatile ones; long-tail only. **Against the paper's §8.4/§8.6:** (1) the same object seen from a different
+  side: his `f, t` are an *external, given* second-moment description of the shock; ours is a `C` that is either given (the
+  core) or estimated from volume variation (Finding 70), and nothing in the repo uses an external market prior for it; (2)
+  multiplicative log-normal on development factors, normal likelihood, EM, against additive, distribution-free, `K = L + C`
+  with BLUP; (3) his prior is a *relative* effect with the level (LDFs) free, which is the cross-portfolio information our
+  model has no slot for. No contradiction; no result of ours is superseded. Candidate use (not started): a market-wide
+  prior on the shock size `C` (shrinking it towards an external value) inside the repo's `K`
+  framework; his low-volatility-only finding is consistent with, but does not prove, our limit that a squared residual
+  mixes shock and process noise. The paper keeps a one-sentence mention (now "full text").
 - **Merz & Wüthrich (2007) full text:** an open repository copy exists (ETH Research Collection, reroDoc) but the ETH host is
   not on the allowlist and `doc.rero.ch` answered 503 twice, so only the abstract was read. Not a "new here" input.
 - **Caveats in `paper.tex` §10 lifted:** "some references are from memory" (every title, venue and pages checked) and
