@@ -134,6 +134,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 83 | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
 | 84 | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
 | 96 | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
+| 98 | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family could cut `Λ`'s fitting price (open, S-study proposed) → 52, 63, 72 | remark |
 | 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
@@ -2275,3 +2276,22 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    model's). The "first order" (how close the linearized errors are to those of the nonlinear CL/BF estimators)
    is not proved. *For practice:* add `cov(T_s, T_t)` when the targets share a factor; a total's SE over years
    otherwise comes out too small.
+
+98. **A severity law of exponential-family type makes layers redundant for the mean; they pay only for uncertain or
+   heavy tails, and a scale family could cut the fitting price of `Λ` (remark, argued from the literature, not proved
+   in Lean; no study yet).** Owner's question (2026-12-09): is there a severity analogue of Finding 72's zero-modified
+   (a, b, 1) counts, for aggregate data where only layer totals are seen? *Negative part.* Finding 72 gains because
+   `(N, Z)` is sufficient for the count law. For claim sizes, a fixed finite set of statistics is sufficient for every
+   claim count only in an exponential family (Pitman–Koopman–Darmois). With known shape (gamma, inverse Gaussian,
+   Tweedie) `(N, T)` is already sufficient, and BS on `T/N` is exact Bayes under the conjugate prior (Jewell 1974;
+   Ohlsson & Johansson 2006; `studies/literature.md`), so layer totals add nothing for the mean; the mirror of
+   `FreqSevSufficiency.postMean_ne_of_uncertain_shape` is that an uncertain shape (or a lognormal/Pareto, outside the
+   class) needs statistics such as `Σ log Y`, which layer totals `Σ g(Yᵢ)`, `g` piecewise linear, approximate. That is
+   the only place the matrix blend (Finding 52) can gain from tail information, an exploration. *Estimation part
+   (conjecture).* Finding 63's price `(P + 1)q/(J − 1)` comes from fitting `Λ` freely; a law fixes only the noise `S`
+   (`LayerMoments`, with `J(T − 1)` degrees of freedom already). A scale family (cohort `j` has claims `sⱼY`, the
+   exposure-curve assumption; Clark 2011) gives `Λ ≈ σ_s² v vᵀ`, `vₐ = d/ds E gₐ(sY)`, rank one (two with a frequency
+   direction), so the fitting price would fall from `P + 1` free directions to about 2 and Finding 63's break-even `J`
+   with it. Not tested: the misspecified case (cohorts differ in tail shape) is the cost to measure. *Proposed:* a
+   study of free against rank-1/2 PSD `Λ̂` on held-out MSE (Wisconsin layers, S104; lognormal, Pareto), then a Lean
+   target if it pays. Parked until the owner picks it up.
