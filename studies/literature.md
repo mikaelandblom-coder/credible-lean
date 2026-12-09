@@ -2800,3 +2800,79 @@ fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with 
     `BalanceCost`.
 - Fetch notes: `fetch_paper.sh` on `casact.org` worked; on `cambridge.org` use the article page's `citation_pdf_url`; `doi.org` stays blocked (403).
 
+
+### 10bm. Twelve free ASTIN and CAS papers read: correlated triangles, Mack's error, diagnostics, common shocks (2026-12-09, from cambridge.org and casact.org)
+Search: at most 6 queries per source. Every paper below opened without a login (ASTIN Bulletin PDFs via the article page's `citation_pdf_url`;
+CAS monographs on casact.org). Cambridge search results mark paywalled items "Get access"; free ones carry no marker. Read in full unless noted.
+- **Braun (2004), *Prediction error of the chain ladder method applied to correlated run-off triangles*, ASTIN 34(2), 399–423.** Mack for two
+  triangles. Assumption: `Cov(F_ik, G_ik | past) = r_k/√(C_{i,k−1}D_{i,k−1})`, accident years independent, `r̂_k` with divisor `n−k−1+w_k²`.
+  - Recursions give the covariance of the random error (27), of the estimation error (29)/(31)/(32), and of the sum over accident years (30).
+  - RAA general vs auto liability, 14×14: implied factor correlations about 0.25–0.7 in early columns. Portfolio prediction error 509 075 (GL 427 289,
+    AL 162 872), implied correlation 0.36; bounds ρ=1: 590 161, ρ=0: 457 278, ρ=−1: 264 417. Pooled chain ladder gives 483 274 and a reserve about
+    265 Mio lower; he calls it unusable because the patterns differ.
+  - Simplified `r_k = c·s_k t_k`: all implied correlations of ultimates, estimates and totals are ≤ ĉ, so correlation measured on reserves
+    understates the correlation of the development. Warns that calendar-year correlation breaks the independence of accident years; remove calendar
+    effects first. Cites Brehm (2002), Kirschner et al. (2002), not read.
+  - **For us:** the correlation-of-factors route (one parameter per development year, no credibility). Comparator for Finding 88 and S136's "sum of
+    parts with correlated covers". It models correlated data, not shared parameter estimates (Finding 91).
+- **Mack (1993), *Distribution-free calculation of the standard error of chain ladder reserve estimates*, ASTIN 23(2), 213–225.** Thm 1: the two
+  assumptions are exactly what the CL algorithm implies. Thm 2: `f̂_k` unbiased and uncorrelated, though neighbours share data. Thm 3 and Corollary: MSE per
+  accident year and total; the cross term goes through the common `f̂`, `σ̂`. Conditional MSE given the data. Taylor–Ashe: Mack s.e. 13% vs 15–16% for
+  log-linear models. Notes calendar effects can distort independence of accident years; specification error is not covered. (Replaces the abstract-only
+  mention near line 126.)
+  - **For us:** the cross term of the total is the Finding 91 mechanism, in the original source.
+- **Mack (1999), *The standard error of chain ladder reserve estimates: recursive calculation and inclusion of a tail factor*, ASTIN 29(2), 361–366.**
+  Recursive s.e. form; weights `w_ik` with α ∈ {0,1,2}; tail factor with its own estimation and random error (tail 1.05 ± 0.02/0.03 raises the s.e.).
+  Total s.e. 4054 on 48 906. **For us:** the tail factor is the one place a prior enters Mack's frame; no credibility.
+- **Ajne (1994), *Additivity of chain-ladder projections*, ASTIN 24(2), 311–318.** Thm 1: pooled CL equals the sum of the parts iff, for each accident
+  year, (a) equal cumulative-pattern lag or (b) equal rate of volume increase. Thm 2: if one part is at least as long-tailed and at least as fast
+  growing, pooled ≤ sum. Lesson: segment when parts differ in both. **For us:** the exact conditions behind the §10bk fact that pooled CL is not the sum.
+- **Schmidt & Schnaus (1996), *An extension of Mack's model for the chain ladder method*, ASTIN 26(2), 247–262** (some formulas garbled in extraction).
+  Decision-theoretic model with random `F_k`, `E(F_ik|G_k)=F_k`, `Var=V_k/S`. The CL factor is the optimal conditional-MSE predictor of unobserved
+  development factors iff weights ∝ 1/var; Mack is a special case. Optimality is for the first unobserved calendar year only; for the ultimate (a product
+  of factors) it is left open. **For us:** same logic as Finding 76's single-cell BLP, and the open problem is ours too: products of factors are not linear.
+- **Taylor (2003), *Chain ladder bias*, ASTIN 33(2), 313–330.** Under independent increments (`E X(i,j) = α_i β_j`) the CL forecast is biased upward
+  (Jensen, convex `Π n̂(k)`; Thm 3); under Mack's dependent model it is unbiased (Thm 1). Consistent with Stanard (1985). **For us:** the two model
+  worlds give different CL behaviour; one-line caution for any study that simulates cross-classified data and fits CL.
+- **Taylor (1978), *Statistical models for claims run-off*… goodness-of-fit test, ASTIN 10(1), 78–86.** Chi-square test with a compound-Poisson variance
+  correction; needs claim counts. **For us:** historical only.
+- **Wüthrich (2003), *Claims reserving using Tweedie's compound Poisson model*, ASTIN 33(2), 331–346.** Variance function `μ^p`, `p ∈ (1,2)`, between
+  ODP and gamma; mean parameters orthogonal to `(φ, p)`; MSEP = process + estimation with cross-cell covariance from the GLM parameters. Swiss motor:
+  p̂ = 1.1741, reserve 1 451 299, MSEP^½ 271 503 (18.7%); ODP 371 208 (21.7%); gamma 336 842 (24.3%); Mack 286 752; lognormal 271 252.
+  **For us:** the exponential-dispersion alternative; matches the families where credibility is exact (Gisler–Wüthrich Thm 5.4–5.5).
+- **Bühlmann–Merz–Wüthrich et al. (2006), *Final remark*, ASTIN 36(2), 553.** The dispute with Mack is the right form of resampling (complete,
+  conditional, compromise), not an algebra error; it applies to bootstrap too. Confirms the §10bl reading.
+- **Purcaru & Denuit (2003), *Dependence in dynamic claim frequency credibility models*, ASTIN 33(1), 23–40.** Poisson counts given random effects
+  with E=1; static, lognormal, AR(1), exchangeable and copula effects. Latent MPLRD or association passes to the counts; the posterior is stochastically
+  increasing in the whole history, not only the total (static model: total only). Distributional. **For us:** observed dependence is inherited from
+  the latent effects; background for Finding 88/91.
+- **Hardy & Panjer (1998), *A credibility approach to mortality risk*, ASTIN 28(2), 269–283.** Bühlmann–Straub on mortality ratios (19 Canadian
+  companies); assumption A4 rules out a common year effect, so they remove the industry trend each year first. **For us:** a published instance of "no
+  common calendar effect" in a BS model, the opposite of our common-shock extension; also how to detrend.
+- **Lindskog & McNeil (2003), *Common Poisson shock models*, ASTIN 33(2), 209–238** (§§1–5.2 and 5.6 read; 5.3–5.5 unread). Counts driven by m
+  independent Poisson shock processes with Bernoulli indicators: `Cov(N_j,N_k) = t Σ_e λ^(e) p_jk^(e)(1,1)`; independent iff all joint terms are 0;
+  equivalent fatal-shock form; Panjer recursion. Aggregates: `Cov(Z_j,Z_k) = E(X_j X_k)·Cov(N_j,N_k)` (Prop 7). Dependent severities change the tail
+  far more than shocks alone. **For us:** a clean second-moment-only common-shock covariance (a sum over shock types), a candidate template for the
+  moment layer; complements Finding 91's pooled-pattern shock.
+- **Meyers, CAS Monograph 8 (2nd ed., 2019, `08-Meyers.pdf`)** (read: preface, Ch. 1, 3, 4, 7 definition, 8, 10 intro and summary, 12 summary; unread: Ch. 2, 5, 6, 9, 11, rest of 10, appendix).
+  200 Schedule P triangles, p-p plots and KS tests. Mack on incurred has a light tail; Mack and ODP bootstrap on paid over-estimate the ultimate.
+  CAY model: `Corr(log C_w, log C_{w−1}) = r/(1+r²)`, zero beyond lag 1; `r > 0` in a large majority, widening the s.e. (1859 vs 1057 for Mack).
+  CAY beats independence in 26 of 200 by elpd_loo, but 121 of 200 by elpd_test. CSR (settlement speed-up, a calendar effect) is common. Dependence
+  between lines is hard to detect from the upper triangle; main source found is a missed accident-year effect.
+  **For us:** empirical support that Mack understates risk through a missing cross-cohort effect, and a benchmark data set and predictive-percentile
+  validation for the app.
+- **Taylor & McGuire, CAS Monograph 3 (`03-Taylor.pdf`)** (read: Ch. 5 Table 5-4, Ch. 6 §6.2–6.3, Ch. 7 calendar-period passage; rest unread).
+  Cross-classified CL total RMSEP 14 076 vs 10 275 from the root of summed accident-year MSEPs: the gap is the shared-parameter covariance (Finding 91
+  mechanism). Diagnostics: standardised deviance residuals by accident, development and calendar period, an actual/expected heat map, p-p plot;
+  diagonal clusters mean calendar effects. Accident, development, calendar terms are collinear, so impose a simple structure.
+  **For us:** the checklist for the app's "check your data" panel (see §10bl).
+- **Conclusions.** Nothing free does Bühlmann–Straub across correlated triangles with a closed-form credibility weight: nearest are Gisler–Wüthrich
+  (independent triangles) and Braun (correlated factors, no credibility). The shared-estimate cross terms (Mack 1993, Taylor–McGuire) are Finding 91's
+  mechanism; Lindskog–McNeil and Purcaru–Denuit are structural precedents for the dependence part of Findings 88 and 91.
+- **Seen in search, not fetched or read** (titles only): Cambridge hits on common-shock models for claim arrays, dependence modelling in multivariate
+  run-off triangles, one-year and ultimate correlations in dependent triangles, multivariate latent risk (a credibility approach), calendar-year effects
+  and the chain ladder, prior information on calendar-year effects, Bayesian chain ladder, double chain ladder. Next batch.
+- **Unread or not found:** paywalled items; Meyers Monograph 1; Shapland's ERM monograph and the Clark–Ding–Zhou copula bootstrap (webinar page only);
+  Brehm (2002), Kirschner et al. (2002); Mack (1994) CAS Forum and IME papers; Murphy (1994); Venter (1998).
+- Fetch notes: `casact.org` site search returns site pages, not PDFs; monograph pages link `/sites/default/files/2021-02/08-Meyers.pdf`, `01-Meyers.PDF`,
+  `03-Taylor.pdf`. `doi.org` stays blocked (403).
