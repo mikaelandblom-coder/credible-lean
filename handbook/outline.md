@@ -27,8 +27,6 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- Finding 91 (vi) (2026-12-09, derivation + S152, no Lean): watch-out for a pooled-pattern price: its stated MSE adds `m²aᵀΓa` with the loss ratios' own `Γ` (`v_{max}` under the chain-ladder mean), not the reserving parameter error (`v_{min}`); unequal sizes under constant-CV noise: weights = known-pattern BLUP with `ℓ − m²Bφ`
-- Finding 91 (v) (2026-12-09, derivation + S151, no Lean): appendix line for Finding 91 needs the caveat: pooled-pattern cross-cohort `Γ_ts = v_{max(t,s)}` (newer year's) under the chain-ladder mean (lognormal / Mack cells), `v_{min}` only under additive increments; `E Ĉ_ij` flips sign; watch-out on any pooled-pattern `Ĉ` correction entry
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ
 - Finding 86 (2026-12-06, numerical, no Lean): price of the across noise fit: `Cov(σ̂)` from `Γⱼₖ = δⱼₖGⱼ − πⱼGⱼ − πₖGₖ + Σπₗ²Gₗ` and the cross term with `Λ̂`; watch-out: first order overstates 2.5–4× at J = 18 (clipping)
