@@ -2339,7 +2339,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 99. **A data-chosen cut has a floor: it gains at least the squared mean absolute deviation, so with no groups it
    costs about `(2/π)(n − 1)` degrees of freedom, not one (proved: `CutCurse.sq_sum_abs_le_cutGain`,
-   `sq_sum_integral_abs_le`, `integral_abs_sub_wmean_ge`; numerical: S155).** Review lead L1 and the paper's open
+   `sq_sum_integral_abs_le`, `integral_abs_sub_wmean_ge`, `integral_cutGain_null_ge`; numerical: S155).** Review lead L1 and the paper's open
    direction "a correction for the winner's curse of a data-chosen cut" (S61, S96, Finding 43). Cut `n` cohorts
    (volumes `wⱼ > 0`, estimates `xⱼ`, weighted mean `x̄`) into two groups and predict each by its group's mean. The
    in-sample gain (drop in `Σⱼ wⱼ(xⱼ − ·)²`) is the between-group sum of squares `S_A²/W_A + S_B²/W_B`

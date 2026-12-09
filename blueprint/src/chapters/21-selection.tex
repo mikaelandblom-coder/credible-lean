@@ -230,11 +230,23 @@ expectation, a floor that grows with the number of cohorts.
   \lean{Credibility.CutCurse.wmean, Credibility.CutCurse.setMean,
     Credibility.CutCurse.groupMean, Credibility.CutCurse.cutGain}
   \leanok
+  \uses{def:cv_score}
   For volumes $w_j > 0$, estimates $x_j$, weighted mean $\bar x$ and a cut
-  $A \subseteq J$, the gain is
-  $\sum_j w_j(x_j - \bar x)^2 - \sum_j w_j(x_j - \bar x_{g(j)})^2$, with
-  $\bar x_{g(j)}$ the weighted mean of $j$'s group ($A$ or its complement).
+  $A \subseteq J$, the gain is the drop of the score (Definition~\ref{def:cv_score},
+  observations $x$) from predicting every cohort by $\bar x$ to predicting it by
+  $\bar x_{g(j)}$, the weighted mean of $j$'s group ($A$ or its complement).
 \end{definition}
+
+\begin{lemma}[The gain as sums of squares]\label{lem:cutGain_eq_sub}
+  \lean{Credibility.CutCurse.cutGain_eq_sub}
+  \leanok
+  \uses{def:cutGain}
+  $\text{gain} = \sum_j w_j(x_j - \bar x)^2 - \sum_j w_j(x_j - \bar x_{g(j)})^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Unfold the score.
+\end{proof}
 
 \begin{lemma}[One group]\label{lem:part_gain}
   \lean{Credibility.CutCurse.part_gain}
@@ -251,13 +263,13 @@ expectation, a floor that grows with the number of cohorts.
 \begin{theorem}[The gain is the between-group sum of squares]\label{thm:cutGain_eq}
   \lean{Credibility.CutCurse.cutGain_eq}
   \leanok
-  \uses{lem:part_gain}
+  \uses{lem:part_gain, lem:cutGain_eq_sub}
   $\text{gain} = S_A^2/W_A + S_B^2/W_B$ with $S_A = \sum_{j\in A} w_j(x_j - \bar x)$
   and $B$ the complement.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:part_gain}
+  \uses{lem:part_gain, lem:cutGain_eq_sub}
   Split both sums over $A$ and $B$ and apply Lemma~\ref{lem:part_gain} to each.
 \end{proof}
 
@@ -331,8 +343,24 @@ expectation, a floor that grows with the number of cohorts.
   and the second term is independent of the first with mean $0$.
 \end{proof}
 
-\begin{remark}[Finding 99: a data-chosen cut costs about $(2/\pi)(n-1)$ degrees of freedom]\label{rem:cut_floor}
+\begin{corollary}[A cut chosen on pure noise]\label{cor:integral_cutGain_null_ge}
+  \lean{Credibility.CutCurse.integral_cutGain_null_ge}
+  \leanok
   \uses{thm:sq_sum_integral_abs_le, thm:integral_abs_sub_wmean_ge}
+  With all levels equal and independent noises of mean $0$ (any law), the
+  chosen cut gains in mean at least
+  $\bigl(\sum_j w_j(1 - w_j/W)\,\mathbb E|\varepsilon_j|\bigr)^2 / W$; for $n$
+  equal volumes, $\frac{(n-1)^2}{n}(\mathbb E|\varepsilon|)^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:sq_sum_integral_abs_le, thm:integral_abs_sub_wmean_ge}
+  Theorem~\ref{thm:integral_abs_sub_wmean_ge} term by term inside
+  Theorem~\ref{thm:sq_sum_integral_abs_le}.
+\end{proof}
+
+\begin{remark}[Finding 99: a data-chosen cut costs about $(2/\pi)(n-1)$ degrees of freedom]\label{rem:cut_floor}
+  \uses{cor:integral_cutGain_null_ge}
   With all levels equal, $n$ equal volumes and noise variance $\sigma^2$, the
   best cut gains in mean at least $\frac{(n-1)^2}{n}(\mathbb E|\varepsilon|)^2$,
   i.e.\ $\frac{2}{\pi}\frac{(n-1)^2}{n}\sigma^2$ under normal noise, against

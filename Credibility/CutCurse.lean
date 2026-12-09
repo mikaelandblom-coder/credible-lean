@@ -1,4 +1,4 @@
-import Mathlib
+import Credibility.CrossFit
 
 /-!
 # The winner's curse of a data-chosen cut, pathwise (distribution-free)
@@ -43,10 +43,18 @@ noncomputable def setMean (w x : J → ℝ) (A : Finset J) : ℝ :=
 noncomputable def groupMean (w x : J → ℝ) (s : J → Prop) [DecidablePred s] (j : J) : ℝ :=
   if s j then setMean w x (univ.filter s) else setMean w x (univ.filter fun k => ¬ s k)
 
-/-- The in-sample gain of a cut `s`: the drop of the weighted sum of squares when each cohort is
-predicted by its group's mean instead of the overall mean. -/
+/-- The in-sample gain of a cut `s`: the drop of the score (`CrossFit.score`, observations `x`) when
+each cohort is predicted by its group's mean instead of the overall mean. -/
 noncomputable def cutGain (w x : J → ℝ) (s : J → Prop) [DecidablePred s] : ℝ :=
-  ∑ j, w j * (x j - wmean w x) ^ 2 - ∑ j, w j * (x j - groupMean w x s j) ^ 2
+  CrossFit.score w (fun _ (_ : Unit) => wmean w x) (fun j _ => x j) ()
+    - CrossFit.score w (fun j (_ : Unit) => groupMean w x s j) (fun j _ => x j) ()
+
+/-- The gain as a difference of weighted sums of squares. -/
+theorem cutGain_eq_sub (w x : J → ℝ) (s : J → Prop) [DecidablePred s] :
+    cutGain w x s
+      = ∑ j, w j * (x j - wmean w x) ^ 2 - ∑ j, w j * (x j - groupMean w x s j) ^ 2 := by
+  simp only [cutGain, CrossFit.score]
+  congr 1 <;> exact Finset.sum_congr rfl fun j _ => by ring
 
 omit [Fintype J] in
 /-- On one group `A` with positive weights, replacing any centre `m` by the group's own mean `g`
@@ -78,7 +86,7 @@ theorem cutGain_eq (w x : J → ℝ) (hw : ∀ j, 0 < w j) (s : J → Prop) [Dec
       = (∑ j ∈ univ.filter s, w j * (x j - wmean w x)) ^ 2 / ∑ j ∈ univ.filter s, w j
         + (∑ j ∈ univ.filter (fun k => ¬ s k), w j * (x j - wmean w x)) ^ 2
           / ∑ j ∈ univ.filter (fun k => ¬ s k), w j := by
-  rw [← part_gain w x hw, ← part_gain w x hw, cutGain,
+  rw [← part_gain w x hw, ← part_gain w x hw, cutGain_eq_sub,
     ← Finset.sum_filter_add_sum_filter_not univ s (fun j => w j * (x j - wmean w x) ^ 2),
     ← Finset.sum_filter_add_sum_filter_not univ s (fun j => w j * (x j - groupMean w x s j) ^ 2)]
   have hA : ∑ j ∈ univ.filter s, w j * (x j - groupMean w x s j) ^ 2
@@ -285,6 +293,27 @@ theorem integral_abs_sub_wmean_ge [Nonempty J] [DecidableEq J] (w : J → ℝ) (
     _ = P[fun ω => |(1 - w j / W) * ε j ω|] := by
         congr 1; funext ω; simp only [abs_mul, abs_of_nonneg hc]
     _ ≤ _ := key
+
+/-- **A cut chosen on pure noise** (any law, independent noises of mean `0`): if the chosen cut's
+gain `G` is at least that of the cut at the weighted mean, then
+`E G ≥ (Σⱼ wⱼ(1 - wⱼ/W)E|εⱼ|)² / W`; for `n` equal volumes, `((n - 1)²/n)(E|ε|)²`, against one
+noise unit for a cut fixed in advance. -/
+theorem integral_cutGain_null_ge [Nonempty J] [DecidableEq J] (w : J → ℝ) (hw : ∀ j, 0 < w j)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0) (G : Ω → ℝ) (hG : Integrable G P)
+    (hGe : ∀ ω, cutGain w (fun j => ε j ω) (fun j => wmean w (fun k => ε k ω) < ε j ω) ≤ G ω) :
+    (∑ j, w j * ((1 - w j / ∑ k, w k) * P[fun ω => |ε j ω|])) ^ 2 / ∑ k, w k ≤ P[G] := by
+  have hW : 0 < ∑ k, w k := Finset.sum_pos (fun k _ => hw k) univ_nonempty
+  have hc : ∀ j, 0 ≤ 1 - w j / ∑ k, w k := fun j => by
+    rw [sub_nonneg, div_le_one hW]
+    exact Finset.single_le_sum (fun k _ => (hw k).le) (Finset.mem_univ j)
+  refine le_trans ?_ (sq_sum_integral_abs_le w hw ε hε G hG hGe)
+  refine div_le_div_of_nonneg_right ?_ hW.le
+  refine pow_le_pow_left₀ (Finset.sum_nonneg fun j _ => mul_nonneg (hw j).le
+    (mul_nonneg (hc j) (integral_nonneg fun _ => abs_nonneg _))) ?_ 2
+  exact Finset.sum_le_sum fun j _ => mul_le_mul_of_nonneg_left
+    (integral_abs_sub_wmean_ge w hw ε hind hmeas (fun k => (hε k).integrable one_le_two) hm j)
+    (hw j).le
 
 end Null
 
