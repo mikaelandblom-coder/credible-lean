@@ -2309,7 +2309,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 98. **A severity law of exponential-family type makes layers redundant for the mean; they pay only for uncertain or
    heavy tails, and a scale family could cut the fitting price of `Λ` (remark, argued from the literature, not proved
-   in Lean; the scale-family conjecture tested in S153: it does not pay at `P = 3`).** Owner's question (2026-12-09): is there a severity analogue of Finding 72's zero-modified
+   in Lean; the scale-family conjecture tested in S153 and S154: it does not pay at `P = 3` or `6`).** Owner's question (2026-12-09): is there a severity analogue of Finding 72's zero-modified
    (a, b, 1) counts, for aggregate data where only layer totals are seen? *Negative part.* Finding 72 gains because
    `(N, Z)` is sufficient for the count law. For claim sizes, a fixed finite set of statistics is sufficient for every
    claim count only in an exponential family (Pitman–Koopman–Darmois). With known shape (gamma, inverse Gaussian,
@@ -2328,5 +2328,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    at `J = 200`, `v = 2000`: the 1.2% second eigenvalue becomes bias), does not lower the crossing `J` against split,
    and with a frequency spread, or a cohort-varying tail shape, costs 5–200 × (2.6 → 115): a missing direction is
    pooled completely. Rank 2 equals the free fit at `P = 3` (5 against 6 parameters). Finding 63's `J*` is above the
-   free fit's empirical crossing by 1.7–6 × in 6 of 16 worlds, within a grid step in 8, below in 2. Open: `P ≥ 6`
-   layers (free 21 parameters, rank 1 / 2: 6 / 11), where a rank-`r` price might pay; no Lean target before that.
+   free fit's empirical crossing by 1.7–6 × in 6 of 16 worlds, within a grid step in 8, below in 2. *Tested at `P = 6`
+   (S154, equal-share layers, free 21 parameters, rank 1 / 2 / 3: 6 / 11 / 15): same answer.* The right rank (2) gains
+   1.5–3.3 points of the total's excess in thin data (`v = 200`, `J ≥ 60`, lognormal; ≤ 0.6 Lomax) and up to 19 for the
+   top layer, and loses at large volume (Lomax 32 against 3.3 at `v = 2000`: a 0.5% third eigenvalue is bias); rank 1
+   is ×10–1000 off; a rank chosen by the data (eigenvalues of the whitened `B − Ŝ/T` above the Marchenko–Pastur edge) needs
+   no hand-set number and stays within 0–6 points of free for `J ≥ 60`, but never beats it by more than 1.7 on the total. So
+   the free PSD-projected fit stays the recommendation; a rank-`r` price is parked, no Lean target.
