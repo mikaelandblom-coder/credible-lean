@@ -22,6 +22,8 @@ Item 12 (unchecked references) is done and deleted (2026-12-08): all entries ver
 
 ## C. Owner decisions (no chat until decided)
 
+*Owner, 2026-12-09:* C13 is leaning yes (split off a shorter journal paper) but deferred: decide once all research leads (D) and the reference follow-ups (B) have been worked through, to see whether the framework is complete enough to publish. No split work until then.
+
 13. **Journal version vs project document.** Reviewer: 85 pp. is a theory article, handbook,
     project log, Lean report, simulation catalogue and reserving paper at once. Suggests a
     shorter core paper (model, blend, general `z`, BLUP price, balance, estimation, a few
