@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 100 (2026-12-09, numerical, no Lean): the hard cut's excess over Bühlmann–Straub at normal levels `s²[(Z − 2/π)² + 2/π − 4/π²] ≥ 0.23 s²` per cohort; watch-out: a hierarchical blend on a data-chosen cut does not fix it (its within-group `Ẑ_w` is too low)
 - Finding 99 (2026-12-09, `CutCurse.sq_sum_abs_le_cutGain`, `sq_sum_integral_abs_le`, `integral_cutGain_null_ge`): floor of a data-chosen cut `gain ≥ (Σw|x − x̄|)²/W`; watch-out: at the null it is `≈ (2/π)(n − 1)σ²`, so neither the explained share nor the fitted group credibility is evidence of groups
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ

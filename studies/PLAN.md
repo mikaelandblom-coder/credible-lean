@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 100 (2026-12-09, S156): a cohort-grouping card would show BS against the cut on a continuous spread and on two clusters (the cut wins only on the second). No current card needs it.
 - Finding 99 (2026-12-09, S155): if the app ever offers data-chosen groups, show next to the cut its null floor `(2/π)(n − 1)` noise units (or the held-out comparison) and a warning that the fitted group credibility is near 1 even without groups. No current card needs it.
 - Venter (2006) triangle checks (2026-12-09, `studies/literature.md` §10bl): a "check your data" panel on the triangle cards could show the correlation of consecutive age-to-age factors and the average residual / share positive by diagonal (calendar-year effect). Cheap, distribution-free; not started.
 - App preset (2026-12-08, paper §3.2 "One example with everything, by hand"): three cohorts, τ² = 1, noise variances 0.25, 1, 4, all noise correlations 0.8: b = (0.664, 0.370, −0.035), z = (1.122, 0.600, 0.256), blend vs BLUP excess 34%, 23%, 1.0%. A preset that reproduces these numbers lets a reader check the paper's table.

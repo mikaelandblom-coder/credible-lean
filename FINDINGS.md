@@ -89,6 +89,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 41 | With its own `τ²` per group, optimal groups need not be intervals | partly |
 | 43 | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
 | 99 | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
+| 100 | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical |
 
 **Monthly data: shocks, season, common factor**
 
@@ -2365,3 +2366,38 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    uniform penalty; a uniform selection-adjusted risk is open. Not covered: cuts into more than two groups (the floor
    holds, since a finer partition gains more; the null mean is larger), and noise variances estimated from the data.
    Literature: `studies/literature.md` §10bp.
+
+100. **Soft membership against a data-chosen hard cut: neither wins in every world (numerical, S156; large-`n`
+   formula derived under normal levels and noise, no Lean yet).** Review lead L1, step 2 after Finding 99. `n` cohorts,
+   equal volumes, noise variance `σ²` (known), loss `Σⱼ(prediction − μⱼ)²/n`. Compared, all fitted, no hand-set
+   numbers: Bühlmann–Straub on the cohorts (`x̄ + Ẑ(xⱼ − x̄)`), the hard cut (group mean of the median cut or of the
+   best cut), and a hierarchical blend on the best cut (group level shrunk by Finding 99's ANOVA `Ẑ_G`, within-group
+   `Ẑ_w` from the pooled within-group variance), also with Finding 99's null floor subtracted from the group gain.
+   **Derivation, normal levels** `μ ~ N(m, τ²)`, normal noise, `s² = τ² + σ²`, `Z = τ²/s²`, large `n`: given the data,
+   any predictor's loss is `Zσ²` (the posterior variance) plus its squared distance to the posterior mean
+   `m + Z(xⱼ − m)`, which BS attains. The median cut predicts `m ± s√(2/π)`, so its excess per cohort is
+   `E(s√(2/π)·sign u − Zu)² = s²[(Z − 2/π)² + 2/π − 4/π²] ≥ 0.231 s²` (`u ~ N(0, s²)`): **at least 23% of the total
+   variance, at every `Z`**, i.e. 0.64σ² at `Z = 0`, 0.5σ² at `Z = ½`, 3.0σ² at `Z = 0.9`. The hierarchical blend
+   converges to `Ẑ_G → 1` and `Ẑ_w → max(0, 1 − σ²/(s²(1 − 2/π)))`: the cut takes `2/π` of the spread, so the
+   within-group variance it leaves is too small and `Ẑ_w` too low; excess `s²[(2/π)(a² − 2ab) + b²]`, `a = 1 − Ẑ_w`,
+   `b = Z − Ẑ_w`: 0.64σ² at `Z = 0`, 0.5σ² at `Z = ½`, 0.18σ² at `Z = 0.9`. S156 (`n = 100`) matches: cut
+   0.65 / 1.02 / 3.96 against theory 0.64 / 1.00 / 3.91, hier 1.10 against 1.08 at `Z = 0.9`.
+   **Counterexample to "soft beats hard in every world": two tight clusters far apart.** Levels `±Δ/2` (halves), no
+   within spread: the cut finds the clusters and its loss tends to `0` (`2σ²/n` per cohort with the true groups), while
+   BS shrinks every cohort to one mean with `Z → Δ²/(Δ² + 4σ²)`, loss `≈ Zσ² → σ²`. S156: at `Δ = 3σ` the cut already
+   wins (0.65 against 0.72, `n = 100`), at `6σ` 0.035 against 0.92 (×26). With a within-cluster spread `τ_w² = σ²`
+   BS wins again at every gap up to `10σ` (0.98 against 1.02), and the hierarchical blend beats both from `Δ ≈ 6σ`
+   (0.69 against 0.93 at `6σ`, 0.53 at `10σ`). **The hierarchical blend is no safe middle either**: at normal levels it loses to BS by 0.6σ² per
+   cohort at the null (0.64 against 0.02, `n = 100`; Finding 99's fake-group credibility) and by ×1.2–2 at `Z` = ½–0.9;
+   subtracting Finding 99's null floor `(2/π)(n − 1)²/n` from the group gain fixes the null (0.29) but not the
+   within-group bias (1.01 against 0.52 at `Z = ½`). It beats the best cut it is fitted on in every world of S156 except tight clusters
+   `≥ 6σ` apart (0.072 against 0.067, `n = 100`); the median cut, which knows the halves are equal, does better there.
+   Reading: a hard cut is a step function fitted to the levels; it wins only when the levels are a step function (gaps
+   of `≳ 3σ` between groups much tighter than the noise). For a continuous spread of cohort levels, the typical
+   pricing case, plain Bühlmann–Straub beats it by at least 23% of the spread, and so does the hierarchical blend fitted on a
+   data-chosen cut. The oracle `min(BS, cut)` is far below every fitted rule in clustered worlds, so what is still
+   open is a **selection rule** that tells a step from a spread (bimodality, the cut's share `B*/T` against its
+   null value `2/π`, a held-out year, Finding 60) and a within-group variance corrected for the cut (the `1 − 2/π`
+   factor at normal levels). Candidate Lean target (normal-noise file): the per-cohort identity
+   `E(s√(2/π)·sign u − μ)² = Zσ² + s²[(Z − 2/π)² + 2/π − 4/π²]` for the cut at the true mean (no sample median).
+

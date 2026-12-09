@@ -372,6 +372,18 @@ expectation, a floor that grows with the number of cohorts.
   noise; held-out years (Theorem~\ref{thm:heldOutScore}) can.
 \end{remark}
 
+\begin{remark}[Finding 100: neither soft membership nor a hard cut wins in every world]\label{rem:soft_vs_cut}
+  \uses{cor:integral_cutGain_null_ge}
+  With normal levels of variance $\tau^2$, normal noise, $s^2 = \tau^2 + \sigma^2$
+  and $Z = \tau^2/s^2$, the group means of the median cut lose to
+  Bühlmann--Straub by $s^2[(Z - 2/\pi)^2 + 2/\pi - 4/\pi^2] \ge 0.23\,s^2$ per
+  cohort for large $n$ (derivation, not yet in Lean). With two tight clusters
+  far apart the order flips: the cut's loss tends to $0$, Bühlmann--Straub's to
+  $\sigma^2$ (S156). A hierarchical blend fitted on the cut sits in between and
+  loses to Bühlmann--Straub at the null, where the cut's groups are fake
+  (Finding 99).
+\end{remark}
+
 \section{Merging when the gap looks small, under normal noise}
 
 \begin{definition}[Pre-test rule]\label{def:pretest}
