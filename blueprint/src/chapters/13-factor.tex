@@ -977,6 +977,12 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   credibility model's own moments the loadings are the prior means, so with a common collective
   mean and equal period weights the pooled term is $c\,\mathbf 1\mathbf 1^\top$ on the cohort means
   and does not change the BLUP's weights (Corollary~\ref{cor:Blup_rankOne_one}), only its error.
+  For a target outside the triangle (next year's loss ratio) that error is the constant of the
+  cohort means' own covariance, $m^2a^\top\Gamma a$ with the loss ratios' $\Gamma$ ($v_{\max(t,s)}$ under
+  the chain-ladder mean), not the prediction error's $v_{\min(t,s)}$; when row sizes differ under
+  constant-CV noise the extra covariance is $m^2B(\varphi\mathbf 1^\top + \mathbf 1\varphi^\top)$, and the
+  weights are those for the known-pattern $K$ with $\ell - m^2B\varphi$ (Finding~91 (vi), study S152;
+  derivation, not in Lean).
 \end{remark}
 
 \begin{lemma}[Regrouping a bilinear double sum]\label{lem:sum_mul_sum_bilin}

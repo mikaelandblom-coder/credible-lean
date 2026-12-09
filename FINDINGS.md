@@ -104,7 +104,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
-| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings → 23, 26, 89 | partly |
+| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
@@ -2188,11 +2188,40 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Lean.* `Factor.integral_crossHat_inSample` stays exact; what changes is the size of its remainder `inSampleRem`: under the chain-ladder mean it is **first order**
    (`E_ts ≈ λ_iλ_j(v_t − v_s)`, twice (ii)'s bias with the opposite sign in `Ĉ`), not the `O(CV/J)` of (iv), whose second-order formula assumed independent cells in a row.
    *(iii).* With equal loadings and period weights the cohort means' cross-covariance is again one constant, `m²aᵀΓ^CLa = m²(2aᵀv − aᵀΓ^add a)`, so the rank-one argument
-   (weights unchanged) carries; which constant the stated MSE must carry (the error keeps `Γ^add`) was not re-derived.
+   (weights unchanged) carries; which constant the stated MSE must carry (the error keeps `Γ^add`): the cohort means' `m²aᵀΓ^CLa` for a target outside the triangle, (vi).
    *For practice:* the correction to a pooled-pattern `Ĉ` has a sign that depends on the triangle: add `m_im_jB` (rather than subtract it) when development is
    autoregressive. The triangle says which: within a column, regress the increment `C_{k+1} − C_k` on `C_k` (slope `f_k − 1` under the chain-ladder mean, `0` under
    additive increments). Intermediate dependence (slope between `0` and `f_k − 1`) gives an intermediate `Γ`; with `φ ≠ 1` (unequal row sizes under lognormal noise) the
    `(v_t − v_s)` term is reweighted row by row. *General:* first order, every world with the chain-ladder conditional mean and `φ = 1`; not in Lean.
+   **(vi) The stated MSE of a price carries the cohort means' own cross-covariance, `m²aᵀΓ^CLa` under the chain-ladder mean, not the prediction error's `m²aᵀΓ^adda`; unequal row sizes tilt the weights** (2026-12-09, derivation, not in Lean; checked in S152, `studies/runs/pattern-shock-mult.js … next`).
+   *Setting.* (v)'s (pooled pattern fitted on the pricing triangles, cells independent across rows and cohorts, no market shock), the same period weights `a` for every cohort, levels
+   around a common collective mean `m` (loadings `λ_j = m`, (iv)), a rule `c` on the cohort means `X̄_j = Σ_t a_tμ̂_jt` with `Σc = 1` (collective mean estimated), and a target `Y`
+   independent of the triangles given the levels: next accident year's loss ratio of cohort `k`, or its level.
+   *Derivation (first order).* Split `X̄_j = X̄⁰_j + Δ_j`, `X̄⁰` with the true pattern, `Δ_j ≈ m aᵀ(ρ − 1)` (the same for every cohort). `Y` is independent of the data, so
+   `MSE(c) − MSE⁰(c) = Var(cᵀΔ) + 2Cov(cᵀΔ, cᵀX̄⁰) = m²aᵀΓ^adda + 2m Σ_j c_j Σ_{t,s} a_ta_s Cov(ρ_t, U_js)`: the first part is the prediction error's (`Cov ρ = Γ^add`), the
+   second is (v)'s extra term, `Cov(ρ_t, U_js) ≈ m Σ_{k∈K_t∖K_s} φ_{js,k}v_k` (links year `t` lacks and year `s` has seen; `φ_{js,k}` row `(j,s)`'s variance share over its volume
+   share in `f̂_k`). With `φ_{js,k} = φ_j` (a cohort's rows the same size over the years):
+   `MSE(c) − MSE⁰(c) = m²(aᵀΓ^adda + 2B φᵀc)`, `B = Σ_{s older than t} a_ta_s(v_t − v_s) ≥ 0`.
+   With `φ = 1` this is `m²aᵀΓ^CLa` (`aᵀ(Γ^CL − Γ^add)a = Σ_{t≠s}a_ta_s|v_t − v_s| = 2B`); under additive increments the cross term is `0` and it is `m²aᵀΓ^adda`.
+   **So in both worlds the stated MSE carries the off-diagonal constant of the cohort means' own covariance (the `c` of (iii)), not the prediction error's.** `Γ^add` is the error of
+   `μ̂` against the triangle's own realised ultimates (reserving, Merz–Wüthrich), which move with the pattern under the chain-ladder mean; a next-year target does not.
+   *Weights.* The same split gives `Cov(X̄_i, X̄_j) = D_ij + m²(aᵀΓ^adda + B(φ_i + φ_j))`, diagonal included, so `K = D + m²(c₀11ᵀ + B(φ1ᵀ + 1φᵀ))` with `D` the
+   known-pattern `K` and `c₀ = aᵀΓ^adda`. With design `1`, `Kc − ℓ = 1γ` reads `Dc − (ℓ − m²Bφ) = 1(γ − m²c₀ − m²Bφᵀc)`, so **`blup(K, ℓ) = blup(D, ℓ − m²Bφ)`** (exact
+   given this `K`): only `φ − φ̄1` moves the weights; with `φ = 1` it is (iii) (`Core.blup_add_rankOne_one`). With unequal `φ` the weights tilt away from large-`φ` cohorts
+   (rows that drive `f̂` and whose own estimates move with it), by `m²B(φ_j − φ_i)` against `ℓ`'s scale `τ²`: the pattern variance over the level variance, small
+   (S152's paid sizes 500/2500: `m²B = 1.5 ×10⁻⁴` against `τ² = 49 ×10⁻⁴`). The MSE at any `c` is `MSE_D(c) + m²(c₀ + 2Bφᵀc)`.
+   *Where `φ ≠ 1`.* `φ_{js,k}` = `(V_{js,k}/Σ V)/(E C_{js,k+1}/Σ E C)`, `V = E Var(C_{k+1} | C_k)`. Mack's `σ_k²C_k`: `φ = 1` at any sizes. Lognormal links with one CV for every
+   row (`Var ∝ C_k²`): `φ_j = W_jΣW/ΣW²` for row sizes `W`; its volume-weighted mean is `1`, big cohorts above. A mix (process `∝ C`, parameter `∝ C²`) lies between.
+   *Checked (S152, 200 000 draws, ×10⁻⁴, rule `c = ½e_k + ½·1/J`, `τ = 0.07`, extra MSE over the true pattern on the same draws).* Additive paid: 0.81 ± 0.02 vs `m²aᵀΓ^adda` 0.81
+   (`Γ^CL` would give 2.85). Lognormal paid `J = 2`: 2.96 / 2.88 ± 0.07 vs `m²aᵀΓ^CLa` 2.98 (`Γ^add` 0.85; split: variance part 0.85, covariance part 2.17 vs `2m²B` 2.13); two ages
+   5.63 / 5.69 ± 0.05 vs 5.66 (1.89); incurred 0.60 / 0.59 vs 0.59; `J = 4` 1.45–1.56 vs 1.49. Sizes 500/2500 (`φ` = 0.23/1.15): paid 2.57 / 4.11 ± 0.08 vs 2.64 / 4.06; two ages
+   5.31 / 7.95 ± 0.06 vs 5.24 / 7.76 (the last 2.5% off: second order, like S151's residual, not chased).
+   *For practice:* under the chain-ladder mean a pooled pattern costs a next-year price `m²aᵀΓ^CLa`, here 3.5 times the prediction-error figure (2.98 vs 0.85 on the paid pattern):
+   the pattern's reserving parameter error (Mack, Merz–Wüthrich) understates its cost in a price. The triangle says which constant ((v): within-column slope of the increment on
+   `C_k`). The weights stay the known-pattern ones unless volumes differ a lot under CV-constant noise, and then the tilt is small.
+   *Lean target:* the Core identity `blup(D + u1ᵀ + 1uᵀ + c11ᵀ, 1, ℓ) = blup(D, 1, ℓ − u)`, with `predMse = predMse_D + c + 2uᵀc*`, next to `Core.blup_add_rankOne_one`; the
+   moments stay derivations. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
+   a cohort's years; not in Lean.
 
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
