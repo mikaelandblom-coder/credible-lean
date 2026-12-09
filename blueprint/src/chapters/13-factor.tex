@@ -946,7 +946,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{proof}
 
 \begin{remark}[Finding 91: a pooled development pattern is a factor]\label{rem:pattern_shock}
-  \uses{thm:Factor_shock_bias, thm:crossHat_pattern, thm:crossHat_inSample, thm:crossHat_inSample_fit, cor:Blup_rankTwo_one}
+  \uses{thm:Factor_shock_bias, thm:crossHat_pattern, thm:crossHat_inSample, thm:crossHat_inSample_fit, cor:Blup_rankTwo_one, cor:Blup_const_one, cor:Blup_tilt_one}
   When each cohort's newest periods are chain-ladder loss ratios from one pattern fitted on all
   cohorts, the pattern error is a factor with loadings the cohorts' means and second moments
   $R = \Gamma + \pi\pi^\top$ ($\Gamma = \operatorname{Cov}\rho$, $\pi = \mathbb E\rho$), exactly when
@@ -982,7 +982,8 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   the chain-ladder mean), not the prediction error's $v_{\min(t,s)}$; when row sizes differ under
   constant-CV noise the extra covariance is $m^2B(\varphi\mathbf 1^\top + \mathbf 1\varphi^\top)$, and the
   weights are those for the known-pattern $K$ with $\ell - m^2B\varphi$ (Finding~91 (vi), study S152;
-  the weights and error identity are Corollary~\ref{cor:Blup_rankTwo_one}, the moments a derivation, not in Lean).
+  the weights and error identity are Corollary~\ref{cor:Blup_rankTwo_one}, and
+  ``only $\varphi - \bar\varphi\mathbf 1$ moves the weights'' is Corollaries~\ref{cor:Blup_const_one} and~\ref{cor:Blup_tilt_one}; the moments are a derivation, not in Lean).
 \end{remark}
 
 \begin{lemma}[Regrouping a bilinear double sum]\label{lem:sum_mul_sum_bilin}

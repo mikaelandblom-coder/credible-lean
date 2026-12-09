@@ -2221,7 +2221,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `C_k`). The weights stay the known-pattern ones unless volumes differ a lot under CV-constant noise, and then the tilt is small.
    *Lean (proved 2026-12-09):* `Core.blup_add_rankTwo_one` (`Blup.lean`, blueprint `cor:Blup_rankTwo_one`): for `K` and `K' = K + u1ᵀ + 1uᵀ + c11ᵀ` both PosDef,
    `blup(K', 1, ℓ, x₀) = blup(K, 1, ℓ − x₀u, x₀)` and `predMse_{K'}(ℓ) = predMse_K(ℓ) + c·x₀² + 2x₀·uᵀd*` at it (`K'` PosDef is a hypothesis); the
-   moments stay derivations. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
+   moments stay derivations. `Core.blup_add_const_one` (`blup(K, 1, ℓ + t1, x₀) = blup(K, 1, ℓ, x₀)`, `cor:Blup_const_one`) and `Core.blup_sub_smul_add_const_one` / `blup_sub_smul_eq_centered_one` (`cor:Blup_tilt_one`) give the claim "only `φ − φ̄1` moves the weights": the weights see `u` only through `u − ū1`. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
    a cohort's years; not in Lean.
 
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).

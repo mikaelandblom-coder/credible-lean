@@ -28,6 +28,7 @@ page target is dropped: it is a reference, not a read.
 
 (Results proved since the last handbook update that may belong here.)
 - Finding 91 (vi) (2026-12-09, Lean: `Core.blup_add_rankTwo_one`): the weights/error identity behind the pooled-pattern watch-out below: with covariance `K + u1ᵀ + 1uᵀ + c11ᵀ` and one common mean, weights are `K`'s for target `ℓ − x₀u`, error `+ c x₀² + 2x₀uᵀd*`; link it from that formula.
+  Also `Core.blup_add_const_one` / `Core.blup_sub_smul_eq_centered_one`: a constant shift of the target, hence of the tilt `u`, does not move the weights (only `u − ū1` does); one clause in the same formula.
 - Finding 91 (vi) (2026-12-09, derivation + S152, no Lean): watch-out for a pooled-pattern price: its stated MSE adds `m²aᵀΓa` with the loss ratios' own `Γ` (`v_{max}` under the chain-ladder mean), not the reserving parameter error (`v_{min}`); unequal sizes under constant-CV noise: weights = known-pattern BLUP with `ℓ − m²Bφ`
 - Finding 91 (v) (2026-12-09, derivation + S151, no Lean): appendix line for Finding 91 needs the caveat: pooled-pattern cross-cohort `Γ_ts = v_{max(t,s)}` (newer year's) under the chain-ladder mean (lognormal / Mack cells), `v_{min}` only under additive increments; `E Ĉ_ij` flips sign; watch-out on any pooled-pattern `Ĉ` correction entry
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data

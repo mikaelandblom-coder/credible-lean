@@ -623,6 +623,31 @@ theorem blup_add_const_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (�
   rw [this]
   module
 
+/-- **Only the deviation of the tilt moves the weights** (Finding 91 (vi): "only `φ - φ̄1`
+moves the weights"): in `blup_add_rankTwo_one` the shifted target `ℓ - x₀u` can be replaced by
+`ℓ - x₀(u + t1)` for any `t`, so `u` matters only through `u - ū1`, `ū` its mean. -/
+theorem blup_sub_smul_add_const_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef)
+    (u ℓ : n → ℝ) (x₀ t : ℝ) :
+    blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • (u + t • (1 : n → ℝ)))
+        (fun _ => x₀)
+      = blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • u) (fun _ => x₀) := by
+  have := blup_add_const_one hK (ℓ - x₀ • u) x₀ (-(x₀ * t))
+  rw [← this]
+  congr 1
+  funext i
+  simp
+  ring
+
+/-- The same, phrased with the mean `ū = (∑ uᵢ)/N`: the weights see `u` only through its
+deviation `u - ū1`. -/
+theorem blup_sub_smul_eq_centered_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef)
+    (u ℓ : n → ℝ) (x₀ : ℝ) :
+    blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ))
+        (ℓ - x₀ • (u - ((∑ i, u i) / Fintype.card n) • (1 : n → ℝ))) (fun _ => x₀)
+      = blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • u) (fun _ => x₀) := by
+  have := blup_sub_smul_add_const_one hK u ℓ x₀ (-((∑ i, u i) / Fintype.card n))
+  simpa [sub_eq_add_neg] using this
+
 end RankOne
 
 end Core

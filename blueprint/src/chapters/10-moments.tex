@@ -1266,6 +1266,23 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $\mathbf 1^Td^* = x_0$ is unchanged; Corollary~\ref{cor:Blup_eq_of_normal} gives the weights.
 \end{proof}
 
+\begin{corollary}[One common mean: only the tilt's deviation moves the weights]\label{cor:Blup_tilt_one}
+  \lean{Credibility.Core.blup_sub_smul_add_const_one, Credibility.Core.blup_sub_smul_eq_centered_one}
+  \leanok
+  \uses{cor:Blup_const_one}
+  Let $K \succ 0$, $X = \mathbf 1$, $u \in \mathbb R^n$ with mean $\bar u$. Then
+  $d^*_K(\ell - x_0(u + t\mathbf 1)) = d^*_K(\ell - x_0u)$ for every $t$, in particular
+  $d^*_K(\ell - x_0(u - \bar u\mathbf 1)) = d^*_K(\ell - x_0u)$. In Corollary~\ref{cor:Blup_rankTwo_one}
+  the weights therefore depend on the tilt $u$ only through $u - \bar u\mathbf 1$
+  (Finding~91 (vi): ``only $\varphi - \bar\varphi\mathbf 1$ moves the weights'').
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_const_one}
+  $\ell - x_0(u + t\mathbf 1) = (\ell - x_0u) + (-x_0t)\mathbf 1$; apply
+  Corollary~\ref{cor:Blup_const_one} with shift $-x_0t$, and take $t = -\bar u$.
+\end{proof}
+
 \begin{lemma}[Symmetry is inherited]\label{lem:Blup_symmetry}
   \lean{Credibility.Core.predMse_comp_equiv, Credibility.Core.blup_comp_equiv}
   \leanok
