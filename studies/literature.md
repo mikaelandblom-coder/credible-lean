@@ -2638,3 +2638,46 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
 - **Afshartous & de Leeuw (2005), eScholarship copy:** `escholarship.org` added to the allowlist, but the fetch still
   answers 403 (CloudFront challenge on the PDF); stays at abstract. Hürlimann (2009) and Merz & Wüthrich (2007) on
   `doc.rero.ch`: 503 on 2026-12-09 too.
+
+### 10bj. Three open copies read (2026-12-09, owner uploaded the PDFs; read in full except appendix tables: §1–7 of Hürlimann, §1–4.2 and §5 of Merz–Wüthrich, §1–4 of Afshartous–de Leeuw)
+- **Hürlimann, *Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited*** (file named
+  `Huerlimann_Paper_Zurich2005`: the preprint; the paper cites the ASTIN Bull. 39(1) 2009 version, which may differ). Setting:
+  exposures `V_i`, loss ratios `m_k`; collective (BF-like) `R^coll = q·U^BC`, individual (CL-like) `R^ind = (q/p)·C`, credible
+  `R^c = Z·R^ind + (1 − Z)·R^coll`; Benktander is `Z = p`, Neuhaus `Z = Σm_k`.
+  - **Thm 4.1** (only `U^BC` independent of `C`, `R`, `U`, and `E U^BC = E U`): `Z* = (p/q)·(Cov[C,R] + p q Var U^BC)/(Var C + p² Var U^BC)`.
+    **Thm 4.2** under `E[C/U | U] = p`, `Var[C/U | U] = p q β²(U)` (Mack's scaling, our `σ² = p(1−p)s²`): `Z* = p/(p + t)`,
+    `t = Eα²/(Var U^BC + Var U − Eα²)`. With `Var U^BC = 0` (prior exact) this is our `Benktander.bestZ_mack`; the extra term is the
+    prior's own estimation variance. Thm 4.3 gives the three MSEs. **Agrees with Finding 76; no contradiction.**
+  - §5–6 estimate it "pragmatically": `Var U^BC` from Mack (1997); `Var U = f·Var U^BC`, `f ≥ 1`; `β` constant (Beta ratio). Choosing
+    the parameters to minimise the variance of `R^c` gives `t* = (f − 1 + q + √((f+1)² + q²))/2`, parameter-free; with **`f = 1`**
+    `t* = (q + √(q²+4))/2 ≥ 1`, so **`Z* ≤ 1/2`**. `f` and `β` are not estimated from the data (set by a variance-minimising
+    argument), so this is not the Henderson-III plug-in of `Factor.benktander_bestZ_plugIn`; `Z* ≤ 1/2` holds only in the `f = 1` corner.
+  - Numbers (three examples: Mack 1997 6×6, a real project, A.M. Best GL): MSE ratio to "optimal" (model-based, with the same
+    pragmatic parameters, not out of sample): Neuhaus 1.01–1.05, Benktander 1.02–1.06, collective 1.02–1.09, individual (CL) 1.03–2.18
+    (worst in the latest year). Conclusion: without data to estimate the weights, the three simple weights are "highly recommended".
+  - **Still true:** nothing found on estimating `Z*` from one triangle with unequal volumes by an unbiased moment fit.
+- **Merz & Wüthrich (2007), *Prediction error of the chain ladder reserving method applied to correlated run-off triangles*, Ann.
+  Actuar. Sci. 2(1), 25–50** (ETH copy). `N` triangles, model T1–T4: `C_{i,j}^{(n)} = f_{j−1}^{(n)} C_{i,j−1}^{(n)} + σ_{j−1}^{(n)}
+  √C_{i,j−1}^{(n)} ε_{i,j}^{(n)}`, accident years independent, `Cor(ε^{(n)}, ε^{(m)}) = ρ_{j−1}^{(n,m)}` within the same cell (moments only).
+  Conditional MSEP by conditional resampling of the factors; unbiased `ρ̂` (3.18).
+  - **Result 3.5 / (4.32):** the MSEP of the aggregate over accident years has a cross term `2 Σ_{i<k} Σ_{n,m} Ĉ_i^{(n)} Ĉ_k^{(m)} Δ^{(n,m)}`
+    that is **nonzero although the accident years are independent**, because the estimates share the factors `f̂` (also `n = m`).
+    That is exactly the mechanism of Finding 91 (a pooled pattern is a shock common to the cohorts).
+  - Braun (2004): its `Δ` is a linear approximation from below (his `ρ^B` is a covariance, not a correlation); differences small in the example.
+  - **Correction to §10bd:** it said these papers "model correlation of the data, not the correlation that one shared factor estimate
+    puts into several segments' estimates". For the *aggregate MSEP* they do (also Mack 1993, Buchwalder et al. 2006 for one triangle).
+    What is still not found: the consequence for a *fitted cross-cohort correlation / credibility `Ĉ`* reading it as real correlation.
+    Finding 91's mechanism is known; its use in a credibility fit stays new. Paper row narrowed (below).
+  - Not used: frequentist MSEP of a chain-ladder point estimate, not credibility or a pricing fit.
+- **Afshartous & de Leeuw, *Decomposition of prediction error in multilevel models*** (eScholarship, dated 2002: the working paper; the
+  paper cites the 2005 Comm. Stat. Simul. Comput. version). Harville (1985) "information states" for predicting a future `y_{*j}`:
+  2 = all parameters known, 3 = `γ` estimated, 4 = variance components estimated too, 5 = level-2 covariates `W_j` missing (imputed
+  by the average), 6 = level-1 covariates `X_{*j}` missing. Simulation (normal, balanced, two levels, `J` = 10–100 groups, `n` = 5–50,
+  ICC 0.2–0.8, 100 replications each). **No analytic decomposition**; the prediction rule is the BLUP/shrinkage `Θ̂β + (I−Θ)Wγ`.
+  - Cost of estimating `γ` and the variance components: tiny. Only `n = 5` shows it: `J = 10` goes 0.376 → 0.387 → 0.413 (states 2, 3, 4),
+    `J ≥ 50` almost nothing (state 4 at `J = 100`: 0.382 vs 0.381). Cost of a missing `W_j`: moderate for `n = 5` (0.41 → 0.76 at `J = 10`),
+    gone at `n = 50`. Cost of a missing `X_{*j}`: about ten times the error (≈ 3.0 vs 0.27), barely helped by more groups or members.
+  - **For us:** supports Finding 65's reading that parameter estimation is the small part (`J ≥ 25`, normal, balanced); not a bound
+    and not distribution-free, so it stays a precedent for the split into parts, not for the cap. Finding 65 stays **new here**.
+    The big cost is missing *individual-level* information, comparable in spirit to a segment's own data being absent.
+- Not fetched via the sandbox (blocked, 403/503); these came from the owner's uploads, so no allowlist change is needed for them.

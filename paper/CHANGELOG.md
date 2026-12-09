@@ -10,7 +10,9 @@ has the changes listed above your date. Exact differences:
 One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
+
 ## 2026-12-09
+- §10 novelty table: Hürlimann, Merz–Wüthrich and Afshartous–de Leeuw read in full; the cross-cohort shock row now says that the shared factor estimates already put cross-accident-year terms into the prediction error of a total (Merz–Wüthrich 2007), and that only their use in a fitted correlation is not found.
 - Novelty table: Avanzi, Taylor and Wong (2016) read in full; their mechanism (an omitted shared covariate leaves a common shock between triangles) is stated in the row.
 ## 2026-12-08
 - References (ChatGPT review B12): every entry now has a checked title, venue and pages; Doncaster and Spake is 2018; "Copas (1986)" is Jones and Copas (1986); the unconfirmable Datta et al. (1991) is replaced by Fay (1987) and Datta, Day and Basawa (1999); §10's "some references are from memory" caveat is removed. Poon and Lu (2015) and Riegel (2026) have no open copy and stay partly read / abstract only.
