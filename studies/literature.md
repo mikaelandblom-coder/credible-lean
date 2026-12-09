@@ -2914,14 +2914,14 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
     expression of the cross-line weight in terms of `ρ`, `τ²` and exposures, no moment estimators (the `τ²`, `r` come from a numerical optimisation).
     The correlation is between the *latent risks of one customer's lines*, customers independent; **correlation between different risks' data**, the thesis's
     setting, is not treated.
-  - **For us:** a published instance of the Core/`K` level (BLP with a given positive definite covariance): with `T ⊗` exposure structure it is a corollary
-    of the Core results, as the layout note already says; the explicit cross-line weight that the paper lacks is what our Core formulas supply for the 2-line, equal-exposure case.
+  - **For us:** a published instance of the Core/`K` level (BLP with a given positive definite covariance): with `T ⊗` exposure structure it should be a corollary
+    of the Core results (not checked in Lean here); the explicit cross-line weight that the paper lacks is what our Core formulas supply for the 2-line, equal-exposure case.
     Relation to Finding 76: same projection `Cov(target, data)·Var(data)⁻¹`, there with `Cov(V,R)/Var R` for a single row and known `p`; here with a vector of lines.
     Not related to F88/F91 (no parameter error, no shared estimates).
 - **Not read, paywalled on the article page ("Get access"); metadata and cross-references only, no content claimed:**
   - Avanzi, Taylor & Wong (2018), *Common shock models for claim arrays*, ASTIN 48(3), 1109–1136. Delong–Szatkowski list it among "flexible multivariate
     claims development models" with common shocks and copulas; nothing more is known here. Would bear on Finding 91 only if its shock is shared through a *fitted* pattern
-    (unknown). Lindskog–McNeil (§10bm) and Avanzi–Taylor–Wong (2016, §10bk or earlier) remain the common-shock sources actually read.
+    (unknown). Lindskog–McNeil (§10bm) and Avanzi–Taylor–Wong (2016, §10bi) remain the common-shock sources actually read.
   - Merz, Wüthrich & Hashorva (2013, issue date; cited as 2012 online), *Dependence modelling in multivariate claims run-off triangles*, Annals of Actuarial Science 7(1), 3–25.
     Second hand from Delong–Szatkowski: the source of the multivariate Hertig model, Theorem 2.1's conditional law and the dependences A–C (Wüthrich 2015 ch. 5.2.5 repeats them).
     The closest published relative of Finding 88's cross-year parameter covariance (Gaussian, Bayesian); try the SSRN/author copy of Wüthrich (2015) instead.
