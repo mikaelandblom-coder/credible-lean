@@ -2627,3 +2627,14 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
 - **Caveats in `paper.tex` §10 lifted:** "some references are from memory" (every title, venue and pages checked) and
   "abstracts, partly from memory (§10ah)" (the three sources behind that row checked; B&G ch. 8 and Zellner/George–Foster
   were not re-checked and are not in the row). The "abstracts" and "not read in full" qualifiers stay where they are true.
+- **Avanzi, Taylor & Wong (2016), ASTIN Bull. 46(2), 225–263: read in full (2026-12-09; UNSW open copy, CC BY-NC-ND;
+  `unsworks.unsw.edu.au` added to the Default allowlist; fetch via the DSpace `server/api/core/bitstreams/<id>/content`
+  URL, the `/download` link serves an HTML shell).** Result: §5 shows that omitting influential covariates from each LoB's
+  model makes the fitted errors linear transforms of the same omitted variable, "akin to a common shock (Lindskog and
+  McNeil, 2003)" (eq. 5.26–5.27); real data (Meyers–Shi, AUSI): a simple chain ladder gives Home–Motor correlation
+  +0.60, near zero once inflation and a seasonal effect are modelled (Tables 6.5–6.6). §7: the effect may persist into
+  forecasts. So their mechanism is an omitted common covariate between two triangles, not a development pattern pooled
+  over cohorts of one triangle (Finding 91). The paper's row now says that and reads "full (open copy)". No contradiction.
+- **Afshartous & de Leeuw (2005), eScholarship copy:** `escholarship.org` added to the allowlist, but the fetch still
+  answers 403 (CloudFront challenge on the PDF); stays at abstract. Hürlimann (2009) and Merz & Wüthrich (2007) on
+  `doc.rero.ch`: 503 on 2026-12-09 too.

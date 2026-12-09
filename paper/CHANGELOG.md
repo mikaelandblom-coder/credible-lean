@@ -10,6 +10,8 @@ has the changes listed above your date. Exact differences:
 One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
+## 2026-12-09
+- Novelty table: Avanzi, Taylor and Wong (2016) read in full; their mechanism (an omitted shared covariate leaves a common shock between triangles) is stated in the row.
 ## 2026-12-08
 - References (ChatGPT review B12): every entry now has a checked title, venue and pages; Doncaster and Spake is 2018; "Copas (1986)" is Jones and Copas (1986); the unconfirmable Datta et al. (1991) is replaced by Fay (1987) and Datta, Day and Basawa (1999); §10's "some references are from memory" caveat is removed. Poon and Lu (2015) and Riegel (2026) have no open copy and stay partly read / abstract only.
 - §2, §3.1, §3.2, Conclusion (ChatGPT review A7–A11): $K = L + N$ with which part each extension changes, and second moments do not cover tail or quantile loss; new paragraph "Are negative weights acceptable?"; a three-cohort example by hand with a negative $b$, $z_1 > 1$, $c_j$ and the blend against the BLUP (the blend form costs 34\%, 23\%, 1\% there, so "a little" is dropped); $\hat K$ diagnostics in the checklist and a paragraph on how much information the correlation has.
