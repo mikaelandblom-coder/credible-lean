@@ -2898,7 +2898,7 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
   - **For us:** (a) *F88*: dependence B is a calendar-year shock on the new diagonal, the same object as the calendar effect Finding 88 notes but does not separate;
     their `τ = 0 ⇒ independent` is the exact counterpart of F88's statement that without parameter error the neighbouring periods' errors are uncorrelated,
     and `τ > 0` plays the role of the delta covariance. (b) *F91*: their `T` is diagonal, **independent across lines**; Finding 91 is the case with a shared
-    pattern, i.e. `T` with non-zero cross-line blocks. Nothing here treats it. (c) *F76*: §3.3 is the Finding 76 point (the BLP depends on what is
+    pattern, i.e. `T` with non-zero cross-line blocks. Nothing here treats it (S150 simulates it: a cross-line block is a flat cohort-level correlation, not F91's nested pattern-error factor). (c) *F76*: §3.3 is the Finding 76 point (the BLP depends on what is
     conditioned on) for two lines. (d) New usable fact, moments only: ultimate covariance = sum of one-year covariances when the yearly increments are
     uncorrelated, so a correlation between covers is horizon-dependent; relevant to S136's "sum of parts with correlated covers". Gaussian world, correlations
     are inputs (never fitted); no credibility.

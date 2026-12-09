@@ -1,0 +1,154 @@
+S150, 200000 draws; paid / incurred patterns of S143, m = 0.7, w = 1000, s2 = 1
+
+paid: J = 2, T = 10, r = 0, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : -0.09(-0.00)/0.00   0.58(0.00)/0.00   0.22(0.00)/0.00
+   realised ultimate L  : -0.09(-0.00)/0.00   0.32(0.00)/0.00   0.97(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   -0.04(-0.00)/0.00   0.44(0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal -0.04 (first order 0.00), off-diagonal -0.16 (first order 0.00)
+  corr of cohort means (over years) across draws: -0.00   (the level part: flat in t)
+  fits on mu^: E C^_12 = 0.11 ± 0.17 e-4 (first order 0.00);  mean rho^ = -0.000 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = 0.001
+
+paid: J = 2, T = 10, r = 0, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : -0.08(-0.00)/0.00   1.86(0.01)/1.77   11.89(0.09)/11.37
+   realised ultimate L  : -0.08(-0.00)/0.00   -0.07(-0.00)/0.00   0.28(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   0.68(0.07)/0.59   3.65(0.03)/3.79
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 2.83 (first order 2.74), off-diagonal 4.50 (first order 2.18)
+  corr of cohort means (over years) across draws: 0.14   (the level part: flat in t)
+  fits on mu^: E C^_12 = -1.66 ± 0.17 e-4 (first order 0.57);  mean rho^ = -0.008 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.007
+
+paid: J = 2, T = 10, r = 0.5, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 3.45(0.01)/3.79   4.16(0.02)/3.79   3.46(0.02)/3.79
+   realised ultimate L  : 3.45(0.01)/3.79   3.92(0.02)/3.79   3.22(0.01)/3.79
+   prediction error mu^-L: 0.00(NaN)/0.00   0.00(0.00)/0.00   0.32(0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 3.78 (first order 3.79), off-diagonal 3.81 (first order 3.79)
+  corr of cohort means (over years) across draws: 0.11   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.04 ± 0.17 e-4 (first order -0.00);  mean rho^ = -0.001 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.001
+
+paid: J = 2, T = 10, r = 0.5, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 3.47(0.01)/3.79   5.50(0.02)/5.27   13.05(0.09)/13.26
+   realised ultimate L  : 3.47(0.01)/3.79   4.29(0.02)/3.79   3.27(0.01)/3.79
+   prediction error mu^-L: 0.00(NaN)/0.00   0.95(0.10)/0.89   5.64(0.04)/5.68
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 5.96 (first order 6.08), off-diagonal 7.56 (first order 5.22)
+  corr of cohort means (over years) across draws: 0.23   (the level part: flat in t)
+  fits on mu^: E C^_12 = -1.60 ± 0.17 e-4 (first order 0.85);  mean rho^ = -0.008 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.007
+
+paid: J = 2, T = 10, r = 1, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 8.80(0.03)/7.58   7.86(0.03)/7.58   7.12(0.05)/7.58
+   realised ultimate L  : 8.80(0.03)/7.58   8.03(0.03)/7.58   7.16(0.03)/7.58
+   prediction error mu^-L: 0.00(NaN)/0.00   0.01(0.00)/0.00   -0.26(-0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 7.68 (first order 7.58), off-diagonal 7.60 (first order 7.58)
+  corr of cohort means (over years) across draws: 0.21   (the level part: flat in t)
+  fits on mu^: E C^_12 = 0.08 ± 0.17 e-4 (first order -0.00);  mean rho^ = -0.001 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = 0.000
+
+paid: J = 2, T = 10, r = 1, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 8.96(0.04)/7.58   9.24(0.04)/8.76   15.54(0.11)/15.16
+   realised ultimate L  : 8.96(0.04)/7.58   7.84(0.03)/7.58   7.60(0.03)/7.58
+   prediction error mu^-L: 0.00(NaN)/0.00   1.25(0.14)/1.18   8.16(0.06)/7.58
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 9.89 (first order 9.41), off-diagonal 10.82 (first order 8.27)
+  corr of cohort means (over years) across draws: 0.32   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.93 ± 0.17 e-4 (first order 1.14);  mean rho^ = -0.005 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.004
+
+incurred: J = 2, T = 10, r = 0, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 0.01(0.00)/0.00   -0.02(-0.00)/0.00   0.05(0.00)/0.00
+   realised ultimate L  : 0.01(0.00)/0.00   -0.01(-0.00)/0.00   0.07(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   0.01(0.00)/0.00   -0.00(-0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 0.01 (first order 0.00), off-diagonal -0.01 (first order 0.00)
+  corr of cohort means (over years) across draws: -0.00   (the level part: flat in t)
+  fits on mu^: E C^_12 = 0.02 ± 0.04 e-4 (first order 0.00);  mean rho^ = 0.000 (rho^ undefined/clipped in 17% of draws); mean raw residual corr = 0.001
+
+incurred: J = 2, T = 10, r = 0, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : -0.05(-0.00)/0.00   0.49(0.01)/0.37   2.32(0.06)/2.31
+   realised ultimate L  : -0.05(-0.00)/0.00   0.12(0.00)/0.00   0.16(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   0.12(0.07)/0.12   0.80(0.03)/0.77
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 0.59 (first order 0.56), off-diagonal 0.93 (first order 0.45)
+  corr of cohort means (over years) across draws: 0.13   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.33 ± 0.04 e-4 (first order 0.12);  mean rho^ = -0.005 (rho^ undefined/clipped in 18% of draws); mean raw residual corr = -0.006
+
+incurred: J = 2, T = 10, r = 0.5, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 0.88(0.02)/0.77   0.74(0.01)/0.77   0.85(0.02)/0.77
+   realised ultimate L  : 0.88(0.02)/0.77   0.75(0.01)/0.77   0.74(0.01)/0.77
+   prediction error mu^-L: 0.00(NaN)/0.00   0.01(0.00)/0.00   0.00(0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 0.77 (first order 0.77), off-diagonal 0.80 (first order 0.77)
+  corr of cohort means (over years) across draws: 0.10   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.03 ± 0.04 e-4 (first order 0.00);  mean rho^ = -0.001 (rho^ undefined/clipped in 17% of draws); mean raw residual corr = -0.001
+
+incurred: J = 2, T = 10, r = 0.5, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 1.09(0.02)/0.77   1.16(0.02)/1.08   2.69(0.07)/2.70
+   realised ultimate L  : 1.09(0.02)/0.77   0.83(0.01)/0.77   0.64(0.01)/0.77
+   prediction error mu^-L: 0.00(NaN)/0.00   0.19(0.10)/0.18   1.19(0.05)/1.16
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 1.29 (first order 1.24), off-diagonal 1.55 (first order 1.06)
+  corr of cohort means (over years) across draws: 0.21   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.26 ± 0.04 e-4 (first order 0.17);  mean rho^ = -0.004 (rho^ undefined/clipped in 18% of draws); mean raw residual corr = -0.005
+
+incurred: J = 2, T = 10, r = 1, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 1.56(0.03)/1.54   1.76(0.03)/1.54   1.70(0.04)/1.54
+   realised ultimate L  : 1.56(0.03)/1.54   1.75(0.03)/1.54   1.71(0.03)/1.54
+   prediction error mu^-L: 0.00(NaN)/0.00   -0.01(-0.00)/0.00   0.07(0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 1.61 (first order 1.54), off-diagonal 1.55 (first order 1.54)
+  corr of cohort means (over years) across draws: 0.19   (the level part: flat in t)
+  fits on mu^: E C^_12 = 0.05 ± 0.04 e-4 (first order 0.00);  mean rho^ = 0.000 (rho^ undefined/clipped in 17% of draws); mean raw residual corr = 0.001
+
+incurred: J = 2, T = 10, r = 1, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 1.46(0.02)/1.54   1.52(0.03)/1.78   3.05(0.08)/3.08
+   realised ultimate L  : 1.46(0.02)/1.54   1.31(0.02)/1.54   1.59(0.03)/1.54
+   prediction error mu^-L: 0.00(NaN)/0.00   0.25(0.14)/0.24   1.58(0.06)/1.54
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 1.93 (first order 1.91), off-diagonal 2.13 (first order 1.68)
+  corr of cohort means (over years) across draws: 0.29   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.20 ± 0.04 e-4 (first order 0.23);  mean rho^ = -0.002 (rho^ undefined/clipped in 17% of draws); mean raw residual corr = -0.003
+
+paid: J = 4, T = 10, r = 0, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 0.06(0.00)/0.00   0.02(0.00)/0.89   5.69(0.04)/5.68
+   realised ultimate L  : 0.06(0.00)/0.00   -0.66(-0.00)/0.00   0.14(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   0.31(0.03)/0.30   1.94(0.01)/1.89
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 1.34 (first order 1.37), off-diagonal 2.28 (first order 1.09)
+  corr of cohort means (over years) across draws: 0.07   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.94 ± 0.17 e-4 (first order 0.28);  mean rho^ = -0.005 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.004
+
+paid: J = 4, T = 10, r = 1, per-cohort pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 8.04(0.03)/7.58   7.30(0.03)/7.58   7.53(0.05)/7.58
+   realised ultimate L  : 8.04(0.03)/7.58   7.25(0.03)/7.58   7.11(0.03)/7.58
+   prediction error mu^-L: 0.00(NaN)/0.00   0.01(0.00)/0.00   -0.07(-0.00)/0.00
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 7.52 (first order 7.58), off-diagonal 7.45 (first order 7.58)
+  corr of cohort means (over years) across draws: 0.21   (the level part: flat in t)
+  fits on mu^: E C^_12 = 0.07 ± 0.17 e-4 (first order -0.00);  mean rho^ = -0.001 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.000
+
+paid: J = 4, T = 10, r = 1, pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : 8.41(0.03)/7.58   6.86(0.03)/8.17   11.45(0.08)/11.37
+   realised ultimate L  : 8.41(0.03)/7.58   6.20(0.02)/7.58   7.51(0.03)/7.58
+   prediction error mu^-L: 0.00(NaN)/0.00   0.61(0.07)/0.59   3.90(0.03)/3.79
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 8.56 (first order 8.49), off-diagonal 9.07 (first order 7.93)
+  corr of cohort means (over years) across draws: 0.29   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.50 ± 0.17 e-4 (first order 0.57);  mean rho^ = -0.003 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.002
+
+paid: J = 2, T = 10, r = 0, kappa = 0 (no parameter variance), pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : -0.16(-0.00)/0.00   1.70(0.01)/1.18   8.39(0.06)/7.58
+   realised ultimate L  : -0.16(-0.00)/0.00   0.37(0.00)/0.00   1.08(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   1.25(0.14)/1.18   7.80(0.06)/7.58
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 1.98 (first order 1.83), off-diagonal 3.04 (first order 0.69)
+  corr of cohort means (over years) across draws: 0.12   (the level part: flat in t)
+  fits on mu^: E C^_12 = -1.05 ± 0.17 e-4 (first order 1.14);  mean rho^ = -0.006 (rho^ undefined/clipped in 3% of draws); mean raw residual corr = -0.005
+
+incurred: J = 2, T = 10, r = 0, kappa = 0 (no parameter variance), pooled pattern, tau_k^2 = S143 Gamma increment (J = 2 pooled)
+  cross-cohort cov x1e-4 (corr) simulated / first order, for accident years oldest | middle | newest
+   CL loss ratio mu^   : -0.04(-0.00)/0.00   0.35(0.01)/0.24   1.75(0.05)/1.54
+   realised ultimate L  : -0.04(-0.00)/0.00   0.12(0.00)/0.00   0.22(0.00)/0.00
+   prediction error mu^-L: 0.00(NaN)/0.00   0.26(0.15)/0.24   1.62(0.06)/1.54
+  cross-cov matrix of mu^ over years, mean entry x1e-4: diagonal 0.35 (first order 0.37), off-diagonal 0.62 (first order 0.14)
+  corr of cohort means (over years) across draws: 0.10   (the level part: flat in t)
+  fits on mu^: E C^_12 = -0.26 ± 0.04 e-4 (first order 0.23);  mean rho^ = -0.004 (rho^ undefined/clipped in 18% of draws); mean raw residual corr = -0.005
