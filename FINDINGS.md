@@ -2153,6 +2153,16 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    It barely moves the weights when the levels are similar; it matters for the stated MSE, which must carry `m² aᵀΓa` in full.
    **Not covered:** cohorts whose true patterns differ (pooling then adds a bias, the price of the smaller variance); the diagonal split of the pattern error between `Ĉ_jj`
    and `ŝ_j²`; a calendar effect on the latest diagonal (Finding 88), which is a real common shock with the same time profile and is not separated from this one here.
+   *Cross-check with Merz & Wüthrich (2007) (2026-12-09, `studies/literature.md` §10bj; by hand, not Lean, not simulated).* Their cross-accident-year term
+   (eq. 4.30–4.31, `i < k`, `n = m`) is the same object: `Ĉ_J = C·Π f̂ = C/p̂` is our `μ̂·w`, and `Cov(Ĉ_i − E, Ĉ_k − E | D) = C_i C_k Π_{unshared} f ·[Π_{shared} E(f̂_l² | D) − Π f_l²]`
+   with `E(f̂_l² | D) = f_l² + σ_l²/S_l`, shared = the factors the older year still lacks. Relative to `C_i C_k Π f²` this is `Π(1 + σ_l²/(f_l² S_l)) − 1 = Σ_shared σ_l²/(f_l² S_l) + O(2nd)`,
+   which is our `Γ_{ts} = v_{min(t,s)}` at first order: under the additive model of (i) `Var(N_k) = w s² Y_{k+1} y_{k+1}/Y_k`, so `Var f̂_k/f_k² = (S_k/M_k²)(1/Y_k − 1/Y_{k+1})`, the summand of `v_t`
+   (Mack's `σ_k² = s² y_{k+1} Y_{k+1}/(m Y_k²)` in the same model). **So (i) reproduces their cross term at first order; their exact product is the second-order part, and they get the
+   products of `f̂` by conditional resampling (columns independent given `D`), which is the case the in-sample extra term above vanishes at first order.** *Not in M–W:* a pricing step, `Ĉ`, the BLUP.
+   **Caveat for "per-cohort patterns have no cross term":** it needs the cells independent across cohorts (no market shock). M–W's (3.12) carries `ρ_l^{(n,m)}`: with correlated triangles the *per-triangle*
+   factor errors are correlated across triangles, `Σ_l σ_l^{(n)}σ_l^{(m)}ρ_l^{(n,m)} Σ_i √(C^{(n)}C^{(m)})/(S^{(n)}S^{(m)})`, so a per-cohort pattern also feeds a cross-cohort term once the shock `C ≠ 0`.
+   (iv)'s per-cohort statement assumes independent pattern errors across cohorts; with a market shock it is an approximation. Not simulated (S143 has independent cells); log as a variant if it matters.
+
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
    predictor from all `J·T` cells, covariance `K̄` of eq. (16), hedge the period's correlated noise better?

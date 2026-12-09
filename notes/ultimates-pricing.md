@@ -191,7 +191,12 @@ observation in these cases, not a general statement.
   levels `m_j`, `Γ_{ts} = v_{min(t,s)}` with `v_t = Σ_{k≥a_t}(S_k/M_k²)(1/Y_k − 1/Y_{k+1})` (zero for developed years, largest
   for the newest), uncorrelated with the CL ratios' own noise under proportional variance. A shock fit reads part of it as
   `Ĉ > 0` (`Factor.crossHat_factor_unbiased`); with equal levels and volume profiles it is `c·11ᵀ` on the cohort means and
-  leaves the BLUP unchanged but adds `c` to every cohort's MSE. Per-cohort patterns have no cross term.
+  leaves the BLUP unchanged but adds `c` to every cohort's MSE. Per-cohort patterns have no cross term *when the cells are independent across cohorts*
+  (with a market shock the per-cohort factor errors are correlated too: Merz & Wüthrich 2007, their `ρ_l^{(n,m)}`).
+  **Known mechanism, new use.** Merz & Wüthrich (2007, eq. 3.8/4.32) already give the cross-accident-year covariance of CL estimation errors through the shared `f̂`:
+  relative `Π(1 + σ_l²/(f_l²S_l)) − 1` over the factors both years lack, which is Finding 91's `Γ_{ts} = v_{min(t,s)}` at first order (Finding 91, cross-check). What Finding 91 adds is the
+  use: a *pricing* fit's `Ĉ`/`ρ̂` reads it as correlation (`Factor.crossHat_factor_unbiased`), it leaves the BLUP unchanged under equal loadings and weights but adds `c` to the MSE,
+  and the in-sample and independent-pattern exact versions. Their MSEP is of a reserve (one-year-free, total view), not of a credibility fit.
   **Exact** (Finding 91 (iv), `PatternMoments.lean`) when the pattern is fitted on data outside the pricing cells: `Cov(Uρ) = Cov U ∘ R + (EU)(EU)ᵀ ∘ Γ`,
   `R = E[ρρᵀ]`; in the credibility moments the loadings are the prior means (equal under one collective mean), so the weights stay those of the
   known-pattern model when the period weights agree across cohorts and the pattern is unbiased for `1/p`.
