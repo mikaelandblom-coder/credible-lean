@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-09
+- Novelty table, BF/CL/Benktander row: Mack (2000) read in full; with a random prior his optimal weight is the wrong-prior weight of Finding 76 (prior variance in place of squared bias), so the row no longer implies the prior's pull towards chain ladder is new.
 - §10 novelty table: Hürlimann, Merz–Wüthrich and Afshartous–de Leeuw read in full; the cross-cohort shock row now says that the shared factor estimates already put cross-accident-year terms into the prediction error of a total (Merz–Wüthrich 2007), and that only their use in a fitted correlation is not found.
 - Novelty table: Avanzi, Taylor and Wong (2016) read in full; their mechanism (an omitted shared covariate leaves a common shock between triangles) is stated in the row.
 ## 2026-12-08

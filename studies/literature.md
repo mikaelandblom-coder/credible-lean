@@ -2681,3 +2681,62 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     and not distribution-free, so it stays a precedent for the split into parts, not for the cap. Finding 65 stays **new here**.
     The big cost is missing *individual-level* information, comparable in spirit to a segment's own data being absent.
 - Not fetched via the sandbox (blocked, 403/503); these came from the owner's uploads, so no allowlist change is needed for them.
+
+### 10bk. Three open copies read: Buchwalder et al., Gisler–Wüthrich, Mack (2000) (2026-12-09, owner uploaded the PDFs; read in full except data tables)
+- **Mack (2000), *Credible claims reserves: the Benktander method*, ASTIN Bull. 30(2), 333–347** (with the correction note to §5).
+  Replaces the "abstract seen, formula from memory" of §10ax. One accident year, payout pattern `p` known, prior `U₀` independent of `C, R, U`
+  with `E U₀ = E U`. `R_BF = qU₀`, `R_CL = qC/p`, `R_c = cR_CL + (1−c)R_BF`.
+  - **Thm 1:** iterating `R = qU`, `U = C + R` from any `U₀` gives `U^(m) = (1−q^m)U_CL + q^m U₀`: BF → Benktander (`m = 1`, `c = p`) → CL.
+  - **Thm 2** (only second moments): `c* = (p/q)·(Cov(C,R) + p q Var U₀)/(Var C + p² Var U₀)`. **Thm 3** under `E(C/U | U) = p`,
+    `Var(C/U | U) = p q β²(U)`, `α² = U²β²`: `c* = p/(p+t)`, `t = Eα²/(Var U₀ + Var U − Eα²)`. **Thm 4:** `mse(R_BF) = Eα² q(1 + q/t)`,
+    `mse(R_CL) = Eα² q/p`, `mse(R_c) = Eα²(c²/p + 1/q + (1−c)²/t) q²`. So BF beats CL iff `p < t`; Benktander beats BF iff `t < 2 − p`
+    and CL iff `t > pq/(1+p)`. These are *unconditional* (averaged over `C`) mean squared errors.
+  - **Thm 5:** the Bühlmann–Straub model over *development periods* of one accident year (`S_j | Θ` independent, `E(S_j/m_j | Θ) = μ(Θ)`,
+    `Var = σ²(Θ)/m_j`) gives the same formulas with `Eα² → Eσ²(Θ)`; `Eσ²` has the unbiased within-year estimate
+    `(1/(k−1)) Σ m_j (S_j/m_j − U_CL)²`. Model (2)–(3) needs several accident years to estimate `Eα²`.
+  - Example (`U₀ = 90%`, `p = 0.5`, `C = 55%`): `t = 0.346`, s.e. BF 21.3%, CL 19.3%, GB 17.3%, `R_c*` 17.2% (`c* = 0.59`); a lognormal exact-Bayes
+    model has 16.8% on average (after the correction note: its `E[Var(R|C)]` is 16.8%, not 17.0%), i.e. the exact model gains little
+    over GB or `c*`. Conclusion: GB beats BF and CL unless `t` is extreme; `t` is essentially `Var(C/U | U)/Var U`.
+  - **Reconciles with Finding 76 (new):** Thm 2 *is* `Benktander.bestZ_biased` with `δ² := Var U₀`. In Finding 76's notation (reported `R`, unseen `V`)
+    Mack's `c*` is `(r·Z* + p²v₀)/(r + p²v₀)`, `v₀ = Var U₀`: the random, unbiased prior's variance plays the role of the squared bias
+    of a wrong prior mean. So the "prior-bias pull towards CL" of §10ax ("nothing found") **is** in Mack (2000) and Hürlimann Thm 4.1, as prior
+    *variance*. The `t` quoted in §10ax and Finding 76 (`t = s²/(τ² − s²)`) is the `Var U₀ = 0` case. What Lean has not: the
+    random-prior form (a one-line corollary of `bestZ_biased`, not stated). What stays new: the multi-cell `Z*` on a table, the moment layer,
+    and the unbiased plug-in of the two moments.
+- **Buchwalder, Bühlmann, Merz & Wüthrich (2006), *The mean square error of prediction in the chain ladder reserving method (Mack and Murphy
+  revisited)*, ASTIN Bull. 36(2), 521–542.** Time-series form of Mack's model: `X_{k,j} = f_{j−1}X_{k,j−1} + σ_{j−1}√X_{k,j−1} ε_{k,j}`
+  (T1–T2), moments only. MSEP = process variance `Γ²` (recursion 4.9) + estimation error `Δ²` (recursion 4.22).
+  Estimation error by resampling the factors `f̂` given the data: Approach 1 unconditional, 2 partly, **3 conditional** (their choice,
+  multiplicative). Result: `Δ² = X² (Π(f̂² + σ̂²/S) − Π f̂²)`; Mack's (1993) estimation term is its linear (first-order) approximation
+  `X² Π f̂² Σ σ̂²/(S f̂²)`, from below. Murphy (1994, Model IV) reaches the same recursion although his assumption that `f̂`'s are
+  uncorrelated is inconsistent (the squares are negatively correlated). Example (Mack's triangle): total s.e. 2 447 618 vs 2 447 095 (0.02%).
+  - **Aggregate over accident years** (4.36–4.37): cross term `2 Σ_{k<l} X_k X̂_l Δ²…` is nonzero although accident years are independent,
+    because the estimates share `f̂`: the Finding 91 mechanism, already there (also in Merz–Wüthrich 2007, §10bj). Accounting-year
+    (diagonal) forms for cumulative and incremental payments (Results 4.3, 4.4). Their §3.2: `2J − 2` parameters for `J(J+1)/2` cells,
+    "overparameterised", suggests `σ² = const` or a smooth curve for `f_j`; no remedy given.
+  - Not used: frequentist MSEP of the CL point estimate; no credibility.
+- **Gisler & Wüthrich, *Credibility for the chain ladder reserving method*** (the Orlando 2007 preprint of ASTIN Bull. 38(2), 2008; §10ax, §1
+  cited the journal title). Bayesian chain ladder: `F_j` independent random factors; given `F`, Mack's M1–M2 with `Var(Y_{ij} | F, B_j) = σ_j²(F_j)/C_{ij}`.
+  - **Thm 3.2:** the `F_j` are *posteriorly independent* given the triangle (likelihood factorises). **Thm 3.6:** Bayes ultimate
+    `C Π E[F_j | D]`. **Thm 3.7:** `mse = CΓ + C²·Var(Π F_j | D)`; the "process" and "estimation" parts are averages over `F`, not Mack's.
+  - **Thm 4.3:** credibility for `F_j` is plain **Bühlmann–Straub over the accident years of column `j`**, observations `Y_{ij}` with weights `C_{ij}`:
+    `F_j^Cred = α_j F̂_j + (1−α_j) f_j`, `α_j = S_j/(S_j + σ_j²/τ_j²)`, `f_j = E F_j`; the prior is the *portfolio* (other triangles). The
+    product `C Π F_j^Cred` is "credibility *based*", not a credibility estimator (not linear). **Thm 4.4:** approximate MSE (`≃`: `F^Bayes ≈ F^Cred`,
+    posterior variance `≈ α σ²/S`), `Γ*`, `Δ* = Π((F^Cred)² + α σ²/S) − Π (F^Cred)²`; Cor. 4.5 adds the cross term for the total.
+  - **Thm 5.4–5.5:** exact credibility: `Y | Θ` in the one-parameter exponential dispersion family (Tweedie `p = 0`, `1 < p < 2`; `p = 2` needs `η² < 1`;
+    `p > 2` fails) with conjugate priors gives `F^Bayes = F^Cred` (Jewell 1974) and the MSE formulas. **Thm 6.1–6.2:** `τ² → ∞` (`α → 1`)
+    gives classical CL and a new MSEP estimator `Γ̂ + Δ̂` whose `Δ̂` equals the conditional-resampling one of Buchwalder et al.; their `Γ̂`
+    is a bit larger by the `σ̂_n²/S_n` terms.
+  - Example (six business units, building engineering, `I = 20`): structural parameters by the standard (Bühlmann–Gisler §4.8) estimators;
+    `τ̂₀² < 0` → `α₀ = 1` (truncation, no further comment). Reserves: all BU CL 2 987 vs credibility 2 810 (6%; per BU 4–38%); the
+    development patterns are smoothed towards the portfolio. Estimated `√mse`: sum 1 254 vs 1 261; per BU the credibility figure is *higher*
+    for B, C, E, F: it is an *estimate* of each method's own MSEP, not an out-of-sample comparison, so it does not rank the two. Sum over BU
+    *assumes independent business units*; the CL of the pooled triangle (2 746, s.e. 48.4%) differs from the sum (the CL is not additive).
+  - **For us:** (i) it is our Core with independent accident years: a diagonal `K`, `Y_{ij}` as observations of the column's mean `F_j`,
+    prior = other triangles; the extension that is ours is *dependent* triangles (calendar-year or market effects, cf. Merz–Wüthrich 2007,
+    Bühlmann–Moriconi 2015), so cross-BU independence is the assumption we would drop. (ii) The `Δ` formula is exact only given the posterior
+    independence of Thm 3.2; the products `Π F_j` are why the ultimate is not a linear predictor, which is why the BLUP framework of
+    Finding 76 works on one ratio or one cell at a time. (iii) `τ̂² < 0` truncation: compare our truncation findings (`FINDINGS.md` around lines 1059–1064 and 1093), not re-derived here.
+  - Not read: Gisler (2006), ASTIN Bull. 36(2), 554–565, the one-triangle sibling (it is their ref. [5]; this paper takes the same
+    non-informative-prior limit); Mack–Quarg–Braun (2006) and Venter (2006), the comments in the same issue.
+- Fetch: none; these came from the owner's uploads, so no allowlist change is needed.
