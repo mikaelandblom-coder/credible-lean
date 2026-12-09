@@ -2877,9 +2877,9 @@ CAS monographs on casact.org). Cambridge search results mark paywalled items "Ge
 - Fetch notes: `casact.org` site search returns site pages, not PDFs; monograph pages link `/sites/default/files/2021-02/08-Meyers.pdf`, `01-Meyers.PDF`,
   `03-Taylor.pdf`. `doi.org` stays blocked (403).
 
-### 10bn. The §10bm "not fetched" batch: two of five free, three paywalled (2026-12-09, cambridge.org)
+### 10bn. The §10bm "not fetched" batch: five papers (two open on Cambridge, two supplied PDFs, one arXiv stand-in for a paywalled one) (2026-12-09)
 Same procedure as §10bm: Cambridge search by title, `citation_pdf_url` from the article page, `bash scripts/fetch_paper.sh`. Three of the five show
-"Get access" on the article page and were **not fetched**; two open without a login and were read. Refers to Finding 88 (delta covariance of the
+"Get access" on the article page and were **not fetched** from Cambridge; two open without a login and were read. Refers to Finding 88 (delta covariance of the
 parameter error across years), Finding 91 (pooled-pattern shock common to cohorts) and Finding 76 (single-cell BLP `Z*`) in `FINDINGS.md`.
 - **Delong & Szatkowski (2025), *One-year and ultimate correlations in dependent claims run-off triangles*, Annals of Actuarial Science 19(1), 159–192**
   (open access, CC BY; read §§1–4 and the conclusions in full, §5 numerics and Appendix proofs skimmed; some formulas garbled in extraction).
@@ -2918,18 +2918,51 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
     of the Core results (not checked in Lean here); the explicit cross-line weight that the paper lacks is what our Core formulas supply for the 2-line, equal-exposure case.
     Relation to Finding 76: same projection `Cov(target, data)·Var(data)⁻¹`, there with `Cov(V,R)/Var R` for a single row and known `p`; here with a vector of lines.
     Not related to F88/F91 (no parameter error, no shared estimates).
-- **Not read, paywalled on the article page ("Get access"); metadata and cross-references only, no content claimed:**
-  - Avanzi, Taylor & Wong (2018), *Common shock models for claim arrays*, ASTIN 48(3), 1109–1136. Delong–Szatkowski list it among "flexible multivariate
-    claims development models" with common shocks and copulas; nothing more is known here. Would bear on Finding 91 only if its shock is shared through a *fitted* pattern
-    (unknown). Lindskog–McNeil (§10bm) and Avanzi–Taylor–Wong (2016, §10bi) remain the common-shock sources actually read.
-  - Merz, Wüthrich & Hashorva (2013, issue date; cited as 2012 online), *Dependence modelling in multivariate claims run-off triangles*, Annals of Actuarial Science 7(1), 3–25.
-    Second hand from Delong–Szatkowski: the source of the multivariate Hertig model, Theorem 2.1's conditional law and the dependences A–C (Wüthrich 2015 ch. 5.2.5 repeats them).
-    The closest published relative of Finding 88's cross-year parameter covariance (Gaussian, Bayesian); try the SSRN/author copy of Wüthrich (2015) instead.
-  - Brydon & Verrall (2009), *Calendar year effects, claims inflation and the chain-ladder technique*, Annals of Actuarial Science 4(2), 287–301. Title only. The nearer free-looking
-    item `A chain ladder method using prior information on calendar year effects` also exists on Cambridge; not opened.
-- **Conclusions.** Neither fetched paper has a closed-form cross-risk credibility weight with parameter error, and neither treats a pooled-pattern shock (Finding 91)
-  or the delta covariance across years (Finding 88) directly; Delong–Szatkowski's `τ = 0 ⇒ independent` and diagonal `T` mark exactly the gap those findings fill.
-  Their horizon result (Thm 4.5) is a new, usable second-moment fact for the app's "correlated covers" part, labelled as Gaussian-model-specific.
+- **Three more, read after the first pass (2026-12-09).** The paywalled Cambridge pages were replaced by: the arXiv preprint Taylor & Vu (a follow-up on common shocks, **not** the
+  Avanzi–Taylor–Wong 2018 paper itself, which stays unread), and two PDFs supplied by the owner (Merz et al.; Brydon & Verrall; both Cambridge copies, not fetched by
+  `fetch_paper.sh`, not stored in the repo). All three read in full except Taylor–Vu §6 numerics and appendices (skimmed).
+  - **Taylor & Vu (2021), *Auto-balanced common shock claim models*, arXiv 2112.14715** (fetched `.papers/arxiv-2112.14715.*`). Common shocks on claim arrays in the
+    general frame of Avanzi–Taylor–Wong (2018): `X^{(n)}_{ij} = α W_{π(i,j)} + β W^{(n)}_{π(i,j)} + Z^{(n)}_{ij}`, an *umbrella* shock common to all arrays (lines), an
+    *array-specific* shock, and an idiosyncratic part, on any partition of the cells (cell, row, column, calendar diagonal, or several at once, eq. 5.4). Tweedie
+    shocks stay Tweedie iff the mixing constants are `α = θ_W/θ_Z` (Lemma 3.1); cell moments `E X = μ(1 + v/v_π + v/v^{(n)}_π)`, `Var X = σ²(…)` (Lemma 4.1).
+    **Auto-balance** (Prop 5.1, 5.7): the shocks' proportional share of each cell's mean is the same in every cell iff the coefficients of variation obey
+    `v_{ij} = C^{(n)} v_π`, `v_{ij}= K^{(n)} v^{(n)}_π` (shock CoVs constant over connected classes of cells, Prop 5.8; congruent arrays not needed, Prop 5.13).
+    Numerics: two synthetic 15×15 triangles, `p = 1.8`; shock shares 1–11% of the mean.
+    - **For us:** (a) *F91*: the pooled-pattern error of Finding 91 enters the loss ratio as `−m_j δ_t`, i.e. a common factor whose weight is proportional to the cell level
+      `m_j`: that is exactly an auto-balanced shock (constant proportional share), so Prop 5.1 says when a Tweedie common-shock simulator can mimic it; the paper's *umbrella
+      across arrays* is the cross-cohort part F91 needs, but its shock is a *given random variable*, not the estimation error of a fitted pattern, so it does not say
+      what a fit reads. (b) *F88*: the diagonal partition (Ex. 5.11) is a calendar-year shock. (c) Cross-cell covariance is not stated in the text read (only marginals);
+      it follows as `αα' Var W` within a shared subset. (d) Distributional (Tweedie), balance is a modelling convenience, not a statistical property. Background only.
+  - **Merz, Wüthrich & Hashorva (2013), *Dependence modelling in multivariate claims run-off triangles*, Annals of Actuarial Science 7(1), 3–25** (owner's PDF; read in
+    full, appendix proofs skimmed). The source of the Hertig-type model used by Delong–Szatkowski: `ξ_{i,j,n} = log(C_{ijn}/C_{i,j−1,n})`, `ξ | Θ ~ N(AΘ, Σ)`,
+    `Θ ~ N(μ, T)`. Unconditional law `N(Aμ, Σ + A T A')` (Thm 3.1): **the parameter prior adds `A T A'`, i.e. the same covariance block `T_{(j,n),(z,m)}` between *every* two
+    accident years**, a shared-parameter term (no accident-year parameter). Predictive law is the Gaussian BLP (Thm 3.4), ultimate predictor and MSEP in closed form (Thm 4.1, 4.3),
+    claims development result Thm 5.2. Case study = Braun (2004)'s GL and MTPL triangles, `T = τ²·1`, `τ = 1` (diagonal: independent prior across lines); `Σ = diag(ρ_σ) Λ diag(ρ_σ)`
+    with accounting-year correlation `r` and cell-wise cross-line correlation. Conclusions 1–5: accounting-year dependence raises the prediction error a lot and non-linearly;
+    the "average implied correlation between accident years" can exceed 1 (it divides a covariance from one model by a variance from another) and need not rise with `r`;
+    cell-wise cross-line dependence adds only moderately; a top-down overall correlation (Solvency II, SST) tends to understate the error; correlation is only reliable bottom-up.
+    - **For us:** (a) *F88*: `A T A'` is the Bayesian, Gaussian form of the delta covariance (shared estimated parameter ⇒ correlated errors across accident years);
+      MWH have no accident-year parameter and no estimation of `Σ`, `T`, so no fitted-`K` analogue. (b) *F91*: the cross-line blocks of `T` are free in the theory and set to zero in
+      the study; **taking them non-zero is the pooled-pattern shock of Finding 91** (a pattern shared by lines/cohorts), so the framework contains F91 as a case nobody ran.
+      (c) *F76*: Thm 3.4 is the same conditional-mean-given-data projection as the BLP of Finding 76, in logs and with Gaussian `T`. (d) Conclusion 2 is a caution for any
+      "implied correlation" read-off from reserves: Braun's bound result (§10bm) says the same.
+  - **Brydon & Verrall (2009), *Calendar year effects, claims inflation and the chain-ladder technique*, Annals of Actuarial Science 4(2), 287–301** (owner's PDF; read in full).
+    Fits an over-dispersed Poisson age-period-cohort model `E C_{ij} = exp(μ + α_i + β_j + γ_{i+j−1})` (identified by Kuang–Nielsen–Nielsen 2008) to the *completed square* from
+    the chain ladder, to read off the calendar-year effects the chain ladder implicitly projects, in 10×10 synthetic experiments. Findings: with a constant past calendar trend the
+    CL projects it; with a varying trend it does **not** project a constant (not I(1)), nor a linear trend (not I(2), I(3)): it behaves like a weighted average of past
+    calendar effects with the most recent weighted most; a shock in the latest diagonal pulls the future trend up and is followed by an "inflationary dip" in the next year, so a
+    1-year VaR from a CL bootstrap may be understated; correlations arise "purely from the arithmetic" of the CL. Advice: examine calendar effects, model them unless the trend is
+    constant or absent, and treat CL as a back-of-the-envelope method. Point forecasts only, synthetic data, no standard errors.
+    - **For us:** (a) *F88*: the empirical side of F88's note that a calendar effect on the latest diagonal acts like a common shock the CL reads and carries forward; their
+      "most weight on the latest diagonal" is the same structure as a fitted `p̂` weighted to recent years. (b) *F91*: the CL's implicit calendar projection is a
+      second route by which a fitted pattern carries common (diagonal) information; not the pooled-over-cohorts route. (c) *F76*: none directly. For the app's "check your data"
+      panel (§10bm Taylor–McGuire): add a latest-diagonal shock test.
+- **Conclusions.** None of the five has a closed-form cross-risk credibility weight with parameter error (Englund et al.: matrix BLP only), and none runs the pooled-pattern shock of
+  Finding 91 or a fitted-parameter delta covariance (Finding 88). The nearest structure is Merz–Wüthrich–Hashorva's `Σ + A T A'`: the `A T A'` term is the Gaussian counterpart of Finding 88's
+  cross-year covariance, and **its cross-line blocks of `T` are the Finding 91 case**, free in the theory and set to zero in every study read (MWH, Delong–Szatkowski). Taylor–Vu's
+  auto-balance says a shock with constant proportional share (as F91's `−m_jδ_t`) is a well-formed Tweedie common shock. Brydon–Verrall: the CL itself reads the latest calendar diagonal
+  with most weight. Delong–Szatkowski's horizon identity (Thm 4.5) is the one new second-moment fact. Unread still: Avanzi–Taylor–Wong (2018), paywalled.
+  Possible next step (exploration, Lean-free): a simulation with a non-zero cross-line block of `T` in the MWH model, compared with Finding 91's S143.
 - **Fetch notes:** `https://www.cambridge.org/core/search?q=<title>` works without a filter; adding `&filters[journalTitle]=ASTIN` returned nothing. Two of the five papers are in
   *Annals of Actuarial Science*, not ASTIN (Merz et al., Delong–Szatkowski, Brydon–Verrall). Access status: the page contains the text "Get access" only for paywalled items (free ones show
   `has-access`). Saved: `.papers/one-cambridge.*`, `.papers/mlr-cambridge.*` (gitignored).
