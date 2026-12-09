@@ -2966,3 +2966,10 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
 - **Fetch notes:** `https://www.cambridge.org/core/search?q=<title>` works without a filter; adding `&filters[journalTitle]=ASTIN` returned nothing. Two of the five papers are in
   *Annals of Actuarial Science*, not ASTIN (Merz et al., Delong–Szatkowski, Brydon–Verrall). Access status: the page contains the text "Get access" only for paywalled items (free ones show
   `has-access`). Saved: `.papers/one-cambridge.*`, `.papers/mlr-cambridge.*` (gitignored).
+
+### 10bo. Exposure curves and low-rank structure for S153 (2026-12-09; abstracts only, SciSpace / alphaXiv)
+- *Bernegger (1997), "The Swiss Re exposure curves and the MBBEFD distribution class", ASTIN Bull. 27(1); Dutang et al. (2016) vignette; Gatti–Wüthrich (2023/24).* The exposure curve `G(x) = E[min(Y, x)]/E[Y]` is a function of the *damage ratio* `Y/MPL` only: the scale-family assumption (claims `s·Y`, the same law up to the sum insured) that Finding 98 turns into a rank-one `Λ`. Used for the idea, not the curves: S153 needs only `h(s) = E g(sY)`.
+- *Mack–Fackler (2003), exposure rating in liability; Parodi (2020), generalised exposure rating.* Both say scalability breaks down in liability and for large risks (claim sizes not scaled by the sum insured; uncertain MPL), which is the misspecified world S153 prices: a cohort-varying tail shape.
+- *Low-rank covariance (alphaXiv search).* Factor/spiked-covariance and group-shrinkage work (2023–26) is high-dimensional (`p ≫ n`); nothing found on a rank-constrained between-group matrix in credibility with `P ≈ 3–6`. The rank-`k` PSD fit used (truncated eigendecomposition, also after whitening by `Ŝ̄`) is the standard Frobenius/generalized-eigen one, not new.
+- **For us.** S153: the geometry is right (rank ≤ 2 within 3–5%) but truncation does not pay at `P = 3`; retest at `P ≥ 6`.
+

@@ -134,7 +134,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 83 | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
 | 84 | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
 | 96 | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
-| 98 | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family could cut `Λ`'s fitting price (open, S-study proposed) → 52, 63, 72 | remark |
+| 98 | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family (rank-1/2 `Λ`) gains at most a point at `P = 3` and costs 5–200 × when frequency or tail shape also vary (S153); `P ≥ 6` open → 52, 63, 72 | numerical |
 | 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
 | 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
@@ -2308,7 +2308,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 98. **A severity law of exponential-family type makes layers redundant for the mean; they pay only for uncertain or
    heavy tails, and a scale family could cut the fitting price of `Λ` (remark, argued from the literature, not proved
-   in Lean; no study yet).** Owner's question (2026-12-09): is there a severity analogue of Finding 72's zero-modified
+   in Lean; the scale-family conjecture tested in S153: it does not pay at `P = 3`).** Owner's question (2026-12-09): is there a severity analogue of Finding 72's zero-modified
    (a, b, 1) counts, for aggregate data where only layer totals are seen? *Negative part.* Finding 72 gains because
    `(N, Z)` is sufficient for the count law. For claim sizes, a fixed finite set of statistics is sufficient for every
    claim count only in an exponential family (Pitman–Koopman–Darmois). With known shape (gamma, inverse Gaussian,
@@ -2321,6 +2321,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (`LayerMoments`, with `J(T − 1)` degrees of freedom already). A scale family (cohort `j` has claims `sⱼY`, the
    exposure-curve assumption; Clark 2011) gives `Λ ≈ σ_s² v vᵀ`, `vₐ = d/ds E gₐ(sY)`, rank one (two with a frequency
    direction), so the fitting price would fall from `P + 1` free directions to about 2 and Finding 63's break-even `J`
-   with it. Not tested: the misspecified case (cohorts differ in tail shape) is the cost to measure. *Proposed:* a
-   study of free against rank-1/2 PSD `Λ̂` on held-out MSE (Wisconsin layers, S104; lognormal, Pareto), then a Lean
-   target if it pays. Parked until the owner picks it up.
+   with it. *Tested (S153, `P = 3`, numerical): it does not pay.* The scale geometry holds (`Λ` within 3–5% of
+   `f²(cθ²uuᵀ + cs²vvᵀ)`, top eigenvalue 96–99%), but rank 1 gains at most 0.5–1.5 points of the total premium's excess
+   over the oracle blend (top layer up to 26, thin data `v = 200`, `J ≥ 60`), loses once volumes are large (2.3 → 4.4
+   at `J = 200`, `v = 2000`: the 1.2% second eigenvalue becomes bias), does not lower the crossing `J` against split,
+   and with a frequency spread, or a cohort-varying tail shape, costs 5–200 × (2.6 → 115): a missing direction is
+   pooled completely. Rank 2 equals the free fit at `P = 3` (5 against 6 parameters). Finding 63's `J*` is above the
+   free fit's empirical crossing by 1.7–6 × in 6 of 16 worlds, within a grid step in 8, below in 2. Open: `P ≥ 6`
+   layers (free 21 parameters, rank 1 / 2: 6 / 11), where a rank-`r` price might pay; no Lean target before that.
