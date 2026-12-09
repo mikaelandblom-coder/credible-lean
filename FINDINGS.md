@@ -104,7 +104,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
-| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock, the BLUP's weights do not see it under equal loadings → 23, 26, 89 | partly |
+| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
 | 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
 | 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
@@ -2165,6 +2165,33 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Caveat for "per-cohort patterns have no cross term":** it needs the cells independent across cohorts (no market shock). M–W's (3.12) carries `ρ_l^{(n,m)}`: with correlated triangles the *per-triangle*
    factor errors are correlated across triangles, `Σ_l σ_l^{(n)}σ_l^{(m)}ρ_l^{(n,m)} Σ_i √(C^{(n)}C^{(m)})/(S^{(n)}S^{(m)})`, so a per-cohort pattern also feeds a cross-cohort term once the shock `C ≠ 0`.
    (iv)'s per-cohort statement assumes independent pattern errors across cohorts; with a market shock it is an approximation. Not simulated (S143 has independent cells); log as a variant if it matters.
+   **(v) Caveat: (i)(b), and with it the sign in (ii), hold for additive increments only; under the chain-ladder model's own mean the off-diagonal `Γ` is the newer year's** (2026-12-09, derivation, not in Lean; checked in S151, `studies/runs/pattern-shock-mult.js`; settles S150's open question).
+   *Mechanism.* (i)(b)'s `Cov(N_k, C_latest) = 0` needs `E[C_{k+1} | C_k] = C_k + const` (independent increments, Finding 89's model): the residual `C_{k+1} − f_kC_k` then
+   correlates negatively with `C_k`, and that cancels exactly. If instead each row follows the chain-ladder mean `E[C_{k+1} | C_k, past] = f_kC_k` (Mack's first assumption;
+   S150's lognormal cells `C_{k+1} = C_ke^ξ`; Mack's `Var = σ_k²C_k`), the residual is a martingale difference and, for a row `s` that enters `f̂_k` (so its latest position is `≥ k+1`),
+   `Cov(N_k, C_{s,latest}) = (Π_{k<l<latest} f_l)·E Var(C_{s,k+1} | C_{s,k}) > 0`: a row that developed high pushes `f̂_k` up and has a high latest cumulative.
+   *Exact first order.* Write `v_t = Σ_{k ∈ K_t} Var f̂_k/f_k²`, `K_t` the links year `t` has not yet seen, `φ_{js}` = row `(j,s)`'s share of `Var N_k` over its share of `E Σ C_{k+1}`
+   (`φ = 1` when the conditional variance is proportional to the expected cumulative: Mack with one `σ_k²` per link, or lognormal rows of equal size). For `s` older than `t`,
+   `m_i Cov(ρ_t, U_js) ≈ m_im_jφ_{js}(v_t − v_s)`, so with `φ = 1` and `i ≠ j`
+   `Cov(μ̂_{it}, μ̂_{js}) = m_im_jΓ^CL_ts`, `Γ^CL_ts = v_{max(t,s)}` (the **newer** year's `v`) `= v_t + v_s − v_{min(t,s)}`,
+   instead of (i)'s `v_{min(t,s)}` (the older year's). The same-year entries are unchanged. Cells independent across rows and cohorts, no market shock; distribution-free otherwise.
+   *The truth moves with it.* `E[L_js | data] = C_{js,latest}Π f`, so `Cov(ρ_t, L_js) = Cov(ρ_t, U_js)` to first order: the extra term is shared with the realised ultimates,
+   and the **prediction error `μ̂ − L` keeps (i)'s `Γ_ts = v_{min(t,s)}`** in both worlds (S151). This is consistent with the Merz–Wüthrich cross-check above: their target is the
+   prediction error.
+   *What it does to (ii).* `Γ^CL = v1ᵀ + 1vᵀ − Γ^add`, and the residual weights kill `v1ᵀ + 1vᵀ` (`(e_t − a_i)ᵀ1 = 0`), so for **any** period weights, at first order,
+   **`E Ĉ_ij` under the chain-ladder mean is minus its value under additive increments**: same size, opposite sign. With equal weights `T·trΓ^CL − 1ᵀΓ^CL1 = Σ_t v_t(T + 1 − 2t) ≤ 0`
+   (`v` grows towards the newest year), strictly unless every year has the same `v`. *Counterexample to (ii)'s sign:* `C = 0`, two cohorts, two ages (`p = 0.4`), lognormal cells:
+   `E Ĉ_12 = −m²v_T/2` (S151: −3.79 ± 0.07 vs −3.77 ×10⁻⁴; additive +3.83 ± 0.05 vs +3.75). Paid, `T = 10`: −1.32 ± 0.17 vs −1.18 (`J = 2`; S150's control −1.05 vs −1.14),
+   −0.71 ± 0.17 vs −0.59 (`J = 4`); incurred −0.22 ± 0.04 vs −0.23. Off-diagonal mean entry of the cross-cohort matrix (paid, `J = 2`) 3.02 vs `Γ^CL` 3.09 (`Γ^add` 0.73);
+   of the error matrix 0.73 vs 0.73. The pooled `ρ̂`'s numerator is biased down the same way.
+   *Lean.* `Factor.integral_crossHat_inSample` stays exact; what changes is the size of its remainder `inSampleRem`: under the chain-ladder mean it is **first order**
+   (`E_ts ≈ λ_iλ_j(v_t − v_s)`, twice (ii)'s bias with the opposite sign in `Ĉ`), not the `O(CV/J)` of (iv), whose second-order formula assumed independent cells in a row.
+   *(iii).* With equal loadings and period weights the cohort means' cross-covariance is again one constant, `m²aᵀΓ^CLa = m²(2aᵀv − aᵀΓ^add a)`, so the rank-one argument
+   (weights unchanged) carries; which constant the stated MSE must carry (the error keeps `Γ^add`) was not re-derived.
+   *For practice:* the correction to a pooled-pattern `Ĉ` has a sign that depends on the triangle: add `m_im_jB` (rather than subtract it) when development is
+   autoregressive. The triangle says which: within a column, regress the increment `C_{k+1} − C_k` on `C_k` (slope `f_k − 1` under the chain-ladder mean, `0` under
+   additive increments). Intermediate dependence (slope between `0` and `f_k − 1`) gives an intermediate `Γ`; with `φ ≠ 1` (unequal row sizes under lognormal noise) the
+   `(v_t − v_s)` term is reweighted row by row. *General:* first order, every world with the chain-ladder conditional mean and `φ = 1`; not in Lean.
 
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased

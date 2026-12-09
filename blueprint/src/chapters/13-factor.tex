@@ -957,8 +957,13 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   older year $s$ adds $\lambda_i\operatorname{Cov}(\rho_t, (U_{js} - \lambda_j)\rho_s)$
   (Theorem~\ref{thm:crossHat_inSample}), because row $(j,s)$ enters $\rho_t$; in $\hat C_{ij}$ it
   adds the residual weights times these terms to the independent-pattern value
-  (Theorem~\ref{thm:crossHat_inSample_fit}). It is zero at first
-  order and not zero in general: with two cohorts, two ages ($y_1 = y_2 = \tfrac12$), unit volumes
+  (Theorem~\ref{thm:crossHat_inSample_fit}). Under additive independent increments it is zero at first
+  order. Under the chain-ladder model's own mean ($\mathbb E[C_{k+1}\mid C_k] = f_kC_k$, e.g.\ lognormal
+  link ratios) it is first order: an older row that developed high raises $\hat f_k$, so the
+  cross-cohort $\Gamma_{ts}$ of the loss ratios becomes the newer year's $v_{\max(t,s)}$ (the
+  prediction error keeps $v_{\min(t,s)}$), and the bias of $\hat C_{ij}$ below changes sign: $-m^2v_T/2$
+  in the two-age example (Finding~91 (v), study S151). Even additively it is
+  not zero in general: with two cohorts, two ages ($y_1 = y_2 = \tfrac12$), unit volumes
   and every cell $1$ or $3$ with probability $\tfrac12$, it is $-\tfrac1{48}$. To second order, with
   two ages, it is $\frac{y_2}{y_1M^2}(\kappa_j - 2s_j^2S/M)$ ($\kappa_j$ the third cumulant per
   unit volume): it depends on the claims' skewness, so no distribution-free exact formula exists,
