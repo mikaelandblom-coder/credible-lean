@@ -1231,6 +1231,26 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Theorem~\ref{thm:Blup_rankOne} with $\gamma = 1$.
 \end{proof}
 
+\begin{corollary}[One common mean: unequal loadings]\label{cor:Blup_rankTwo_one}
+  \lean{Credibility.Core.blup_add_rankTwo_one}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  Let $K \succ 0$, $X = \mathbf 1$, $u \in \mathbb R^n$, $c \in \mathbb R$ with
+  $K' = K + u\mathbf 1^T + \mathbf 1u^T + c\,\mathbf 1\mathbf 1^T \succ 0$ (a hypothesis), and the
+  target $(\ell, v, x_0)$. Then $d^*_{K'}(\ell) = d^*_K(\ell - x_0u)$ and, with $d^*$ this vector,
+  $\mathrm{mse}_{K'}(d^*) = \mathrm{mse}_K(d^*) + c\,x_0^2 + 2x_0\,u^Td^*$ (here $\mathrm{mse}_K$ keeps
+  the original $\ell$). With $u = 0$ this is Corollary~\ref{cor:Blup_rankOne_one}; unequal loadings
+  tilt the weights by the target $\ell \mapsto \ell - x_0u$ and add the cross term
+  (Finding~91 (vi)).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  Unbiasedness gives $\mathbf 1^Td^* = x_0$, so $K'd^* - \ell = (Kd^* - (\ell - x_0u)) +
+  (u^Td^* + cx_0)\mathbf 1$, a multiple of $\mathbf 1$ by Lemma~\ref{lem:Blup_foc}; Corollary~\ref{cor:Blup_eq_of_normal}
+  gives the weights. The error follows by expanding the quadratic form with $\mathbf 1^Td^* = x_0$.
+\end{proof}
+
 \begin{lemma}[Symmetry is inherited]\label{lem:Blup_symmetry}
   \lean{Credibility.Core.predMse_comp_equiv, Credibility.Core.blup_comp_equiv}
   \leanok

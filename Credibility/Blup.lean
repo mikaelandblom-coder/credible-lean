@@ -536,6 +536,63 @@ theorem blup_add_rankOne_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (
   refine ⟨h1, h2.trans ?_⟩
   simp [dotProduct]
 
+/-- **Pattern error with unequal loadings** (`X = 1`, `x₀` the common-mean coefficient): if the
+covariance gains `u1ᵀ + 1uᵀ + c11ᵀ` (a factor with loadings `1 + ` a cell-specific tilt `u`, as
+in Finding 91 (vi)) and stays positive definite, the best weights are those of `K` for the
+shifted target `ℓ - x₀u`: the unbiasedness `1ᵀd = x₀` turns the extra terms into a multiple of
+`1`, which the constraint absorbs. -/
+theorem blup_add_rankTwo_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (u ℓ : n → ℝ) (v : ℝ)
+    (x₀ c : ℝ)
+    (hK' : (K + vecMulVec u 1 + vecMulVec 1 u + c • vecMulVec 1 1).PosDef) :
+    blup (K + vecMulVec u 1 + vecMulVec 1 u + c • vecMulVec 1 1)
+        (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀)
+      = blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • u) (fun _ => x₀) ∧
+    predMse (K + vecMulVec u 1 + vecMulVec 1 u + c • vecMulVec 1 1) ℓ v
+        (blup (K + vecMulVec u 1 + vecMulVec 1 u + c • vecMulVec 1 1)
+          (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀))
+      = predMse K ℓ v (blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • u)
+          (fun _ => x₀)) + c * x₀ ^ 2
+        + 2 * x₀ * (u ⬝ᵥ blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ - x₀ • u)
+          (fun _ => x₀)) := by
+  have hX : Function.Injective (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)).mulVec := by
+    intro a b h
+    obtain ⟨i⟩ := ‹Nonempty n›
+    funext t
+    have := congrFun h i
+    simpa [mulVec, dotProduct, Subsingleton.elim t ()] using this
+  set X : Matrix n Unit ℝ := Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ) with hXdef
+  set d := blup K X (ℓ - x₀ • u) (fun _ => x₀) with hd
+  have hsum : (1 : n → ℝ) ⬝ᵥ d = x₀ := by
+    have := congrFun (transpose_mulVec_blup hK hX (ℓ - x₀ • u) (fun _ => x₀)) ()
+    simpa [hXdef, mulVec, dotProduct] using this
+  have key := mulVec_blup hK X (ℓ - x₀ • u) (fun _ => x₀)
+  set b := ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ ((fun _ => x₀) - Xᵀ *ᵥ (K⁻¹ *ᵥ (ℓ - x₀ • u)))) with hb
+  have hone : X *ᵥ b = (b ()) • (1 : n → ℝ) := by
+    funext i; simp [hXdef, mulVec, dotProduct]
+  have heq : d = blup (K + vecMulVec u 1 + vecMulVec 1 u + c • vecMulVec 1 1) X ℓ
+      (fun _ => x₀) := by
+    refine eq_blup_of_normal hK' hX ℓ (fun _ => x₀)
+      (c := fun _ => b () + (u ⬝ᵥ d) + c * x₀) ?_ ?_
+    · have h1 : K *ᵥ d = ℓ - x₀ • u + (b ()) • (1 : n → ℝ) := by
+        rw [← hone]; rw [← key]; abel
+      have hs : X *ᵥ (fun _ : Unit => b () + (u ⬝ᵥ d) + c * x₀)
+          = (b () + (u ⬝ᵥ d) + c * x₀) • (1 : n → ℝ) := by
+        funext i; simp [hXdef, mulVec, dotProduct]
+      have hv : ∀ a w : n → ℝ, vecMulVec a w *ᵥ d = (w ⬝ᵥ d) • a := by
+        intro a w; rw [vecMulVec_mulVec]; simp
+      rw [hs, add_mulVec, add_mulVec, add_mulVec, smul_mulVec, hv, hv, hv, h1, hsum]
+      module
+    · exact transpose_mulVec_blup hK hX _ _
+  refine ⟨heq.symm, ?_⟩
+  rw [← heq]
+  have hv : ∀ a w : n → ℝ, vecMulVec a w *ᵥ d = (w ⬝ᵥ d) • a := by
+    intro a w; rw [vecMulVec_mulVec]; simp
+  have hs1 : d ⬝ᵥ (1 : n → ℝ) = x₀ := by rw [dotProduct_comm]; exact hsum
+  simp only [predMse, add_mulVec, smul_mulVec, hv, dotProduct_add, dotProduct_smul, hsum,
+    smul_eq_mul, hs1]
+  rw [dotProduct_comm d u]
+  ring
+
 end RankOne
 
 end Core

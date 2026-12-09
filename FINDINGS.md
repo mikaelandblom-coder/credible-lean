@@ -2219,7 +2219,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *For practice:* under the chain-ladder mean a pooled pattern costs a next-year price `m²aᵀΓ^CLa`, here 3.5 times the prediction-error figure (2.98 vs 0.85 on the paid pattern):
    the pattern's reserving parameter error (Mack, Merz–Wüthrich) understates its cost in a price. The triangle says which constant ((v): within-column slope of the increment on
    `C_k`). The weights stay the known-pattern ones unless volumes differ a lot under CV-constant noise, and then the tilt is small.
-   *Lean target:* the Core identity `blup(D + u1ᵀ + 1uᵀ + c11ᵀ, 1, ℓ) = blup(D, 1, ℓ − u)`, with `predMse = predMse_D + c + 2uᵀc*`, next to `Core.blup_add_rankOne_one`; the
+   *Lean (proved 2026-12-09):* `Core.blup_add_rankTwo_one` (`Blup.lean`, blueprint `cor:Blup_rankTwo_one`): for `K` and `K' = K + u1ᵀ + 1uᵀ + c11ᵀ` both PosDef,
+   `blup(K', 1, ℓ, x₀) = blup(K, 1, ℓ − x₀u, x₀)` and `predMse_{K'}(ℓ) = predMse_K(ℓ) + c·x₀² + 2x₀·uᵀd*` at it (`K'` PosDef is a hypothesis); the
    moments stay derivations. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
    a cohort's years; not in Lean.
 
