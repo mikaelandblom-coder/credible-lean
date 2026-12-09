@@ -247,7 +247,8 @@ finished items move to `studies/PLAN-done.md`.
   and commits a digest `studies/weekly/<date>.md` to `main`. A paper you use moves from the
   digest into `studies/literature.md`; tune the scan by editing `SCAN.md`.
 - Fetch open-access copies only (preprints, theses, repositories; never
-  library or publisher PDFs): `bash scripts/fetch_paper.sh <url> [name]`
+  library or publisher PDFs; exception, owner 2026-12-09: free ASTIN Bulletin articles on
+  `cambridge.org`, article page → `citation_pdf_url`): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
   propose adding it to the environment.
 - Connectors: for the literature rule, search with SciSpace (`search`, `fetch`:

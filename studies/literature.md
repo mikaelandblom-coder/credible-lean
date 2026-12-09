@@ -2737,6 +2737,66 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     Bühlmann–Moriconi 2015), so cross-BU independence is the assumption we would drop. (ii) The `Δ` formula is exact only given the posterior
     independence of Thm 3.2; the products `Π F_j` are why the ultimate is not a linear predictor, which is why the BLUP framework of
     Finding 76 works on one ratio or one cell at a time. (iii) `τ̂² < 0` truncation: compare our truncation findings (`FINDINGS.md` around lines 1059–1064 and 1093), not re-derived here.
-  - Not read: Gisler (2006), ASTIN Bull. 36(2), 554–565, the one-triangle sibling (it is their ref. [5]; this paper takes the same
-    non-informative-prior limit); Mack–Quarg–Braun (2006) and Venter (2006), the comments in the same issue.
+  - Gisler (2006), Mack–Quarg–Braun (2006) and Venter (2006), the comments in the same issue, are read in §10bl.
 - Fetch: none; these came from the owner's uploads, so no allowlist change is needed.
+
+### 10bl. Four open copies read: the Mack-vs-BBMW debate and Merz–Wüthrich (2008) (2026-12-09, owner uploaded the PDFs; read in full except data tables)
+Closes the "not read" line of §10bk. `www.cambridge.org` and `cambridge.org` added to the Default allowlist today; `scripts/fetch_paper.sh`
+no longer refuses `cambridge.org` (CLAUDE.md note). Tested: article page → `citation_pdf_url` → `content/view/…pdf` returns the PDF (Gisler–Wüthrich 2008
+fetched as a check). `casact.org` already worked (Merz–Wüthrich fetched with the script). Same issue as BBMW (§10bk), ASTIN Bull. 36(2), 2006.
+- **Mack, Quarg & Braun (2006), *The mean square error of prediction in the chain ladder reserving method – a comment*, 543–552.**
+  Their BBMW critique in one line: BBMW's conditional-resampling estimation error `Δ²` treats `f̂_l²` as uncorrelated, but they are negatively correlated.
+  - **Theorem (their §5):** in Mack's model, `Cov(f̂²_{l−1}, f̂²_l | B_{l−1}) ≤ −σ²_{l−1}σ²_l/(S²_{l−1} f_{l−1}) < 0`. Reason: a high `f̂_{l−1}`
+    makes column `l` large, and with `Var ∝ 1/X` that lowers the next factor's variance. The resampled `f̂^{D_K}` have covariance 0 by construction, and
+    are not the factors of any run-off triangle (they reuse the old `X_{k,j−1}` as denominator). Hence BBMW (and Murphy 1994, numerically identical,
+    Venter) *overstate* `e_{k,j}`; Mack (1993) approximates `E(Σ T_l² + 2ΣT_mT_l | B_l)` by the diagonal terms (it drops the cross terms `E(T_mT_l|B_l)`, which vanish by Mack's uncorrelated-factors theorem).
+  - **Two factors, exact (§6):** average estimation error `Var(f̂₁f̂₂|B₁) = f₁²Var f̂₂ + Var f̂₁ f₂² + Var f̂₁ Var f̂₂ + Cov(f̂₁², f̂₂²)`;
+    `E CEE_BBMW = Var(f̂₁f̂₂) − Cov(f̂₁²,f̂₂²)` (too high); `E CEE_Mack = Var(f̂₁f̂₂) − (Var f̂₁Var f̂₂ + Cov(f̂₁²,f̂₂²))`: the two correction terms are
+    similar in size, opposite in sign, nearly cancel. Enumerated example (3 accident years, `ε = ±1`, 32 triangles): true 2.37, Mack 2.53, BBMW 2.70;
+    Mack closer in 22 of 32.
+  - Also: BBMW's time-series model is Mack's with `ε` *independent within the accident year*; positivity cannot be repaired without making the `ε`
+    dependent on `X_{k,j−1}`, so simulation from it can give negative payments.
+  - **For us:** a clean, checkable instance of "shrinking a product of estimated ratios": the first-order (linear) error is the honest one, the
+    exact product form needs a joint law the moments do not give. Compare (not checked line by line) Finding 76, which works with one linear predictor at a time
+    and not with `Π F_j`.
+- **Gisler (2006), *The estimation error in the chain-ladder reserving method: a Bayesian approach*, 554–565.** Same non-informative-prior limit as
+  Gisler–Wüthrich (§10bk), for one triangle. `F` random, given `F` Mack/BBMW structure, `a → ∞` prior.
+  - **Model I (normal `Y_{kj}|F` with `Var = σ_j²/X_{kj}`, flat prior):** posterior `F_j ~ N(f̂_j, σ_j²/S_j)`, independent across `j`; Bayes MSE
+    `X²(Π(f̂² + σ²/S) − Πf̂²)` is exactly BBMW's formula. A Taylor step (3.8) gives Mack's. Drawback: negative `X` possible.
+  - **Model II (gamma, `Var = τ_j²F_j²/X`):** posterior `Θ_j = 1/F_j` gamma; `E[F²|D] = f̂²(1 + τ²/(S − τ²))`, infinite if `S ≤ τ²`; estimator
+    (3.19) is a bit higher than BBMW. Not exactly BBMW because `σ²_j = τ²_jF_j²` depends on the parameter.
+  - **Conclusion:** posterior independence of the `F_j` is *not* a special feature but follows from "Markov given `F`" plus independent priors, so
+    `E[ΠF²|D] = ΠE[F²|D]` is legitimate in a Bayesian reading. Which formula is better is "a question of philosophy": average over *triangles* given `B`
+    (then Mack, BBMW has an upward bias) or over *true `f`* given the triangle (then BBMW). The difference is practically small. Process variance
+    would also change under the strict conditional reading.
+  - **For us:** it settles *where* the BBMW/Mack disagreement lives: the reference class of the average, not a mistake in algebra. Our Core is the
+    second reading (given data, random parameters); the moment layer is the first (average over data given the parameters). A statement of both in
+    Lean-style generality would be a one-page remark; not planned.
+- **Venter (2006), *Discussion of The mean square error of prediction in the chain ladder reserving method*, 566–571.** Practitioner's reading.
+  - Murphy and Mack differ only in independent vs uncorrelated `f̂`: testable by correlating *squared deviations of the factors* from column
+    means; he finds them significantly positive for the 3rd–4th with the 2nd–3rd and 4th–5th factors in BBMW's triangle, which rules out independence
+    (consistent with MQB, who prove negative correlation of the squares).
+  - Tests of the chain-ladder model (regress incremental on cumulative divided by `√x`; intercept should be 0, slope significant): fail in all
+    first five columns; adjacent factors 3→4 and 4→5 significantly negatively correlated; diagonal (calendar-year) effects visible in the last three
+    diagonals (average residual −160 758 / 22 930 / 74 814; 1, 3, 6 positive of 7, 8, 8).
+  - **Alternative:** multiplicative fixed-effects (Poisson-constant-severity, over-dispersed Poisson MLE = chain-ladder reserve; Hachemeister–Stanard 1975,
+    Kremer 1985, Mack 1991, Renshaw–Verrall 1998, Clark 2003). Same reserve, better fit, but standard error 2 827 000 vs Mack 2 447 000 for BBMW's triangle:
+    process sd falls ~50%, parameter sd rises ~70%. Reading: fit has to be paid for in parameter variance; PCS is "a parameterised BF".
+  - **For us:** the cheap diagnostics (correlation of consecutive factors, residual by diagonal) are the data checks for the independence of accident
+    years and the absence of a calendar effect, the two assumptions Findings 91 and 76 lean on; candidates for the app's "check your data" panel
+    (Pending line in `studies/PLAN.md`).
+- **Merz & Wüthrich (2008), *Modelling the claims development result for solvency purposes*, CAS E-Forum Fall, 542–568.** One-year view of the CL
+  model (Mack's M1–M2, Markov). Claims development result `CDR_i(I+1) = E[C_{iJ}|D_I] − E[C_{iJ}|D_{I+1}]` (true), observable `Ĉ^I − Ĉ^{I+1}`.
+  - `E[CDR|D_I] = 0` (martingale), so the budget prediction is 0; `Var(CDR_i|D_I) = E[C_{iJ}|D_I]² (σ²_{I−i}/f²_{I−i})/C_{i,I−i}` (2.18).
+  - **Results 3.1–3.3** (linearised with `Π(1+a) − 1 ≈ Σa`, A.1): `msep(0) = Ĉ²(Γ̂ + Δ̂)`, `msep(CDR̂) = Ĉ²(Φ̂ + Δ̂)`, with `Ψ̂ = (σ̂²/f̂²)_{I−i}/C_{i,I−i}`,
+    `Γ̂ = Φ̂ + Ψ̂`; aggregate adds `2Σ_{k>i}Ĉ_iĈ_k(Φ̂ + Λ̂)` (Λ̂ 3.13): the cross-accident-year term appears again because estimates share `f̂`.
+    `msep(0) = msep(CDR̂) + Var(CDR)` (3.11), decoupling prospective (solvency) from retrospective (is the observed result an outlier).
+  - **Result 3.5 vs Mack:** the one-year `msep` is Mack's with only the next diagonal's process and estimation error fully kept; later cells are scaled
+    by `C_{i,I−i}/S^{I+1}_j ≤ 1`. Corrects a redundant term in (4.25) of Merz–Wüthrich (2007).
+  - Example (9 accident years, short-tailed; table of `f̂`, `σ̂²`): observed aggregate CDR −40 075; sd of true CDR 65 412; `msep(CDR̂)^½` 33 856,
+    `msep(0)^½` 81 080, Mack total 108 401. Long-tailed lines: one-year about 2/3 of full run-off (AISAM-ACME).
+  - **For us:** extends the "which error do you quote" question to a horizon: a pricing actuary asking next-year reserve risk wants Result 3.1, not
+    Mack. Not used in Lean (frequentist MSEP of CL, no credibility); the closest piece is the decoupling (3.11), a Pythagoras identity like our
+    `BalanceCost`.
+- Fetch notes: `fetch_paper.sh` on `casact.org` worked; on `cambridge.org` use the article page's `citation_pdf_url`; `doi.org` stays blocked (403).
+
