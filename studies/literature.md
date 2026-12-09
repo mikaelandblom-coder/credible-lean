@@ -2876,3 +2876,60 @@ CAS monographs on casact.org). Cambridge search results mark paywalled items "Ge
   Brehm (2002), Kirschner et al. (2002); Mack (1994) CAS Forum and IME papers; Murphy (1994); Venter (1998).
 - Fetch notes: `casact.org` site search returns site pages, not PDFs; monograph pages link `/sites/default/files/2021-02/08-Meyers.pdf`, `01-Meyers.PDF`,
   `03-Taylor.pdf`. `doi.org` stays blocked (403).
+
+### 10bn. The §10bm "not fetched" batch: two of five free, three paywalled (2026-12-09, cambridge.org)
+Same procedure as §10bm: Cambridge search by title, `citation_pdf_url` from the article page, `bash scripts/fetch_paper.sh`. Three of the five show
+"Get access" on the article page and were **not fetched**; two open without a login and were read. Refers to Finding 88 (delta covariance of the
+parameter error across years), Finding 91 (pooled-pattern shock common to cohorts) and Finding 76 (single-cell BLP `Z*`) in `FINDINGS.md`.
+- **Delong & Szatkowski (2025), *One-year and ultimate correlations in dependent claims run-off triangles*, Annals of Actuarial Science 19(1), 159–192**
+  (open access, CC BY; read §§1–4 and the conclusions in full, §5 numerics and Appendix proofs skimmed; some formulas garbled in extraction).
+  Multivariate Hertig lognormal model (Merz–Wüthrich–Hashorva 2012; Wüthrich 2015): `C_{i,j,n} = C_{i,j−1,n} e^{ξ_{i,j,n}}`, `ξ | Θ` Gaussian,
+  `Θ ~ N(μ, T)`. Three noise dependences: A cell-wise `ρ`, B plus same-calendar-year `ρ`, C plus AR(1) in calendar year. Parameter uncertainty
+  `T = τ²·diag(μ²)`, independent across lines and development years.
+  - Thm 2.1 / Cor 2.1: the conditional law of the unseen `ξ` given the seen is the Gaussian BLP; under A or B with **`τ = 0` the unseen noise is
+    independent of the seen**, so every cross-year dependence of the reserve comes from `τ > 0` (the shared parameter), not from the noise.
+  - §3.3: with `τ ∈ (0,∞)`, `E[Θ₁ | X₁] ≠ E[Θ₁ | X₁, X₂]`, so the prediction and its MSE for one line change with the information set (one line or
+    both). To get proper correlations one must use the same information for the stand-alone and the joint risk.
+  - Thm 4.5 (any model with the one-year decomposition (4.9), the authors say; the chain ladder only approximately): `ρ^Ult = Σ_k R¹_k R²_k ρ^{1Y}_k`,
+    `R^n_k` the sd share of the one-year loss in calendar year `k` in the ultimate sd (root sign lost in extraction), so the ultimate correlation is a weighted
+    mean of the one-year correlations, `C·min ρ^{1Y} ≤ ρ^Ult ≤ max ρ^{1Y}` with `C = 2√L/(1+L²)` from Cassels' inequality; the two cannot all be equal unless
+    the run-off patterns are proportional. Thm 4.6 (exponential volatility `σ_j = σ₀e^{−αj}`): `ρ^Ult ≈ √((1−e^{−2α₁})(1−e^{−2α₂}))/(1−e^{−(α₁+α₂)}) · ρ^{1Y}`,
+    equal only if `α₁ = α₂`. Polish Solvency II data, 11 lines: capital misestimated by up to 4% from using the wrong one; a synthetic case gives 7.5%.
+  - **For us:** (a) *F88*: dependence B is a calendar-year shock on the new diagonal, the same object as the calendar effect Finding 88 notes but does not separate;
+    their `τ = 0 ⇒ independent` is the exact counterpart of F88's statement that without parameter error the neighbouring periods' errors are uncorrelated,
+    and `τ > 0` plays the role of the delta covariance. (b) *F91*: their `T` is diagonal, **independent across lines**; Finding 91 is the case with a shared
+    pattern, i.e. `T` with non-zero cross-line blocks. Nothing here treats it. (c) *F76*: §3.3 is the Finding 76 point (the BLP depends on what is
+    conditioned on) for two lines. (d) New usable fact, moments only: ultimate covariance = sum of one-year covariances when the yearly increments are
+    uncorrelated, so a correlation between covers is horizon-dependent; relevant to S136's "sum of parts with correlated covers". Gaussian world, correlations
+    are inputs (never fitted); no credibility.
+- **Englund, Guillén, Gustafsson, Nielsen & Nielsen (2008), *Multivariate latent risk: a credibility approach*, ASTIN 38(1), 137–146** (open; read in full, 10 pages; already
+  logged in §10b, no change to that entry).
+  Poisson counts `N_{ijp}` with a-priori means `λ_{ijp}`, latent `Q_i = (Q_{i1},…,Q_{iP})`, `E Q = 1`, `Cov Q = T` (one latent risk per line, correlation not 1),
+  customers independent. Estimator = the generic vector BLP, eq. (2): `Q̂_i = E Q_i + Cov(Q_i, Ȳ_i) Var(Ȳ_i)⁻¹ (Ȳ_i − E Ȳ_i)`. Time-dependent version (§3):
+  `Cov(Q_{ijp}, Q_{ij*p*}) = r_{pp*}^{|j−j*|} τ²_{pp*}` (same customer), a stationary vector process. Structural parameters by numerical weighted least squares (3), starting
+  from the one-dimensional fits. Danish commercial water damage and theft, 7 656 policies: `τ²₁₂ = 0.619` (so latent correlation `0.619/√(0.447·1.702) ≈ 0.71`
+  in the simple model; the paper says "0.6"), `r₁₂ = 0.351`; the two-dimensional models beat the one-dimensional in a hold-out year only "slightly" (no test given).
+  - **Does it give a closed-form credibility weight for correlated risks? No.** Only the one-dimensional Bühlmann–Straub weight `a_i = λ_i·/(λ_i· + τ⁻²)` is explicit (eq. 1).
+    For correlated latent risks the answer is the matrix BLP (2), a closed form only in the sense "covariance times inverse covariance": no scalar `Z`, no
+    expression of the cross-line weight in terms of `ρ`, `τ²` and exposures, no moment estimators (the `τ²`, `r` come from a numerical optimisation).
+    The correlation is between the *latent risks of one customer's lines*, customers independent; **correlation between different risks' data**, the thesis's
+    setting, is not treated.
+  - **For us:** a published instance of the Core/`K` level (BLP with a given positive definite covariance): with `T ⊗` exposure structure it is a corollary
+    of the Core results, as the layout note already says; the explicit cross-line weight that the paper lacks is what our Core formulas supply for the 2-line, equal-exposure case.
+    Relation to Finding 76: same projection `Cov(target, data)·Var(data)⁻¹`, there with `Cov(V,R)/Var R` for a single row and known `p`; here with a vector of lines.
+    Not related to F88/F91 (no parameter error, no shared estimates).
+- **Not read, paywalled on the article page ("Get access"); metadata and cross-references only, no content claimed:**
+  - Avanzi, Taylor & Wong (2018), *Common shock models for claim arrays*, ASTIN 48(3), 1109–1136. Delong–Szatkowski list it among "flexible multivariate
+    claims development models" with common shocks and copulas; nothing more is known here. Would bear on Finding 91 only if its shock is shared through a *fitted* pattern
+    (unknown). Lindskog–McNeil (§10bm) and Avanzi–Taylor–Wong (2016, §10bk or earlier) remain the common-shock sources actually read.
+  - Merz, Wüthrich & Hashorva (2013, issue date; cited as 2012 online), *Dependence modelling in multivariate claims run-off triangles*, Annals of Actuarial Science 7(1), 3–25.
+    Second hand from Delong–Szatkowski: the source of the multivariate Hertig model, Theorem 2.1's conditional law and the dependences A–C (Wüthrich 2015 ch. 5.2.5 repeats them).
+    The closest published relative of Finding 88's cross-year parameter covariance (Gaussian, Bayesian); try the SSRN/author copy of Wüthrich (2015) instead.
+  - Brydon & Verrall (2009), *Calendar year effects, claims inflation and the chain-ladder technique*, Annals of Actuarial Science 4(2), 287–301. Title only. The nearer free-looking
+    item `A chain ladder method using prior information on calendar year effects` also exists on Cambridge; not opened.
+- **Conclusions.** Neither fetched paper has a closed-form cross-risk credibility weight with parameter error, and neither treats a pooled-pattern shock (Finding 91)
+  or the delta covariance across years (Finding 88) directly; Delong–Szatkowski's `τ = 0 ⇒ independent` and diagonal `T` mark exactly the gap those findings fill.
+  Their horizon result (Thm 4.5) is a new, usable second-moment fact for the app's "correlated covers" part, labelled as Gaussian-model-specific.
+- **Fetch notes:** `https://www.cambridge.org/core/search?q=<title>` works without a filter; adding `&filters[journalTitle]=ASTIN` returned nothing. Two of the five papers are in
+  *Annals of Actuarial Science*, not ASTIN (Merz et al., Delong–Szatkowski, Brydon–Verrall). Access status: the page contains the text "Get access" only for paywalled items (free ones show
+  `has-access`). Saved: `.papers/one-cambridge.*`, `.papers/mlr-cambridge.*` (gitignored).
