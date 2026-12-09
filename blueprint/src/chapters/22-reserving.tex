@@ -119,12 +119,33 @@ estimate.
   Expand; the weight by Theorem~\ref{thm:bf_bestZ} and eq.~(7).
 \end{proof}
 
+\begin{corollary}[A random prior; Mack 2000, Thm 2]\label{cor:bf_random_prior}
+  \lean{Credibility.Benktander.randomPrior, Credibility.Benktander.randomPrior_eq_biased,
+        Credibility.Benktander.bestZ_randomPrior}
+  \leanok
+  \uses{thm:bf_biased}
+  If BF uses a random prior ultimate $U_0$, independent of $R$ and $V$, with $E\,U_0 = E\,U$ and
+  $\operatorname{Var}U_0 = v_0$, then $\operatorname{Var}(\mathrm{BF}) = r + (1-p)^2 v_0$ and
+  the best weight is
+  \[
+    \frac{r Z^* + p^2 v_0}{r + p^2 v_0}.
+  \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_biased}
+  A random prior with variance $v_0$ is the biased prior of Theorem~\ref{thm:bf_biased} with
+  $\delta^2 = v_0$.
+\end{proof}
+
 \begin{remark}[Finding 76]\label{rem:bf}
   On the CAS paid triangle (S131) the ex post best weights $0.13, 0.44, 0.76$ at
   $p = 0.24, 0.54, 0.71$ rise with $p$, as $Z^*$ does; but $Z^*/p$ rises too, while Mack's
   scaling with a constant $s^2/\tau^2$ makes it fall, and $Z^* \approx 1$ (once $1.08$) at lags
   4--6 matches the bias of Theorem~\ref{thm:bf_biased} (the prior missed the 1993--95
   downturn): a weight above one is impossible under uncorrelated noise without bias.
+  The bias term is Mack's (2000, Thm 2) and Hürlimann's (Thm 4.1) prior variance,
+  Corollary~\ref{cor:bf_random_prior}; what is new here is the multi-cell $Z^*$ and its plug-in.
 \end{remark}
 
 \begin{lemma}[Finding 88: the error of the whole family]\label{lem:bf_se}

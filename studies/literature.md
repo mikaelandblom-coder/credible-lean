@@ -2701,7 +2701,7 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     Mack's `c*` is `(r·Z* + p²v₀)/(r + p²v₀)`, `v₀ = Var U₀`: the random, unbiased prior's variance plays the role of the squared bias
     of a wrong prior mean. So the "prior-bias pull towards CL" of §10ax ("nothing found") **is** in Mack (2000) and Hürlimann Thm 4.1, as prior
     *variance*. The `t` quoted in §10ax and Finding 76 (`t = s²/(τ² − s²)`) is the `Var U₀ = 0` case. What Lean has not: the
-    random-prior form (a one-line corollary of `bestZ_biased`, not stated). What stays new: the multi-cell `Z*` on a table, the moment layer,
+    random-prior form (a one-line corollary of `bestZ_biased`; now stated, `Benktander.bestZ_randomPrior`). What stays new: the multi-cell `Z*` on a table, the moment layer,
     and the unbiased plug-in of the two moments.
 - **Buchwalder, Bühlmann, Merz & Wüthrich (2006), *The mean square error of prediction in the chain ladder reserving method (Mack and Murphy
   revisited)*, ASTIN Bull. 36(2), 521–542.** Time-series form of Mack's model: `X_{k,j} = f_{j−1}X_{k,j−1} + σ_{j−1}√X_{k,j−1} ε_{k,j}`

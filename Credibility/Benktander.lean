@@ -39,7 +39,9 @@ that chain ladder implies. Special cases:
 A wrong prior (`μ̂ = μ + δ`) adds `((1 - Z)(1 - p) δ)²` to the error, as if BF had the extra
 variance `((1 - p) δ)²` (`biased`, `errVar_biased`), and the best factor becomes the
 credibility mix `(r Z* + p² δ² · 1) / (r + p² δ²)` of `Z*` and CL (`bestZ_biased`):
-a prior bias pulls the weight towards chain ladder. Finding 76.
+a prior bias pulls the weight towards chain ladder. Finding 76. A random prior `U₀`
+independent of `R, V` with `Var U₀ = v₀` does the same with `δ² = v₀` (`bestZ_randomPrior`,
+Mack 2000 Thm 2).
 -/
 
 namespace Credibility
@@ -216,6 +218,28 @@ theorem bestZ_biased {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r) (c 
       (1 - p) ^ 2 * (r + p ^ 2 * δ ^ 2) / p ^ 2 := by field_simp; ring
   rw [hg]
   field_simp; ring
+
+/-! ### A random prior (Mack 2000, Thm 2) -/
+
+/-- The blend moments when BF uses a *random* prior ultimate `U₀`, independent of `R` and `V`, with
+`E U₀ = E U` and `Var U₀ = v₀`: BF is `R + (1 - p) U₀`, so `Var BF = r + (1 - p)² v₀`, and
+independence leaves `Cov(CL, BF) = r / p` and `Cov(BF, U) = r + c` as with a known prior mean. -/
+noncomputable def randomPrior (p r c v v₀ : ℝ) : BlendMoments :=
+  { moments p r c v with varPortfolio := r + (1 - p) ^ 2 * v₀ }
+
+/-- A random prior with variance `v₀ ≥ 0` is a prior bias with `δ² = v₀`. -/
+theorem randomPrior_eq_biased (p r c v : ℝ) {v₀ : ℝ} (hv : 0 ≤ v₀) :
+    randomPrior p r c v v₀ = biased p r c v (Real.sqrt v₀) := by
+  simp only [randomPrior, biased, mul_pow, Real.sq_sqrt hv]
+
+/-- Random-prior form of the best weight, as in Mack (2000), Thm 2, and Hürlimann, Thm 4.1: with
+`Var U₀ = v₀` the best CL weight is `(r Z* + p² v₀) / (r + p² v₀)`, the credibility mix of `Z*`
+and chain ladder in which the prior variance plays the role of the squared bias `δ²`. -/
+theorem bestZ_randomPrior {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r) (c v : ℝ) {v₀ : ℝ}
+    (hv : 0 ≤ v₀) :
+    (randomPrior p r c v v₀).bestZ =
+      (r * (moments p r c v).bestZ + p ^ 2 * v₀) / (r + p ^ 2 * v₀) := by
+  rw [randomPrior_eq_biased p r c v hv, bestZ_biased hp hp1 hr, Real.sq_sqrt hv, mul_one]
 
 end Benktander
 end Credibility

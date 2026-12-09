@@ -1678,6 +1678,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `p/(p + t)`, `t = s²/(τ² − s²)`. Benktander (GB) is the blend at `Z = p`.
    **Wrong prior:** with `μ̂ = μ + δ` the MSE gains `((1 − Z)(1 − p)δ)²` and the best weight becomes
    `(r·Z* + p²δ²·1)/(r + p²δ²)`: a credibility mix of `Z*` and CL, so prior bias pulls towards chain ladder.
+   **Random prior (2026-12-09, `bestZ_randomPrior`):** a prior `U₀` independent of `R, V` with `E U₀ = E U`, `Var U₀ = v₀`
+   gives the same weight with `δ² = v₀` (`randomPrior_eq_biased`): this is Mack (2000) Thm 2 and Hürlimann Thm 4.1
+   (`studies/literature.md` §10bk), so the bias pull is known, as prior variance.
    **Against S131** (paid, ex post `Z*_a` = 0.13, 0.44, 0.76 at `p_a` = 0.24, 0.54, 0.71; ≈ 1 at lags 4-6, 1.08 at
    lag 5): the rise with `p` is what the formula gives. Under Mack's scaling with a constant `κ = s²/τ²` the formula
    says `Z*/p = (1 − κ)/(κ + p(1 − κ))` *falls* with `p`; the data's `Z*/p` rises (0.54, 0.81, 1.07). Backed out, the
