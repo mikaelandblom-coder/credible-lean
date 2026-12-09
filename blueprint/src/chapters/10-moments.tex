@@ -1251,6 +1251,21 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   gives the weights. The error follows by expanding the quadratic form with $\mathbf 1^Td^* = x_0$.
 \end{proof}
 
+\begin{corollary}[One common mean: a constant shift of the target]\label{cor:Blup_const_one}
+  \lean{Credibility.Core.blup_add_const_one}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  Let $K \succ 0$, $X = \mathbf 1$ and $t \in \mathbb R$. Then $d^*_K(\ell + t\mathbf 1) = d^*_K(\ell)$:
+  adding a constant to every cell's covariance with the target does not move the weights.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  By Lemma~\ref{lem:Blup_foc}, $Kd^*_K(\ell) - \ell = \gamma\mathbf 1$, so
+  $Kd^*_K(\ell) - (\ell + t\mathbf 1) = (\gamma - t)\mathbf 1$ is again a multiple of $\mathbf 1$, and
+  $\mathbf 1^Td^* = x_0$ is unchanged; Corollary~\ref{cor:Blup_eq_of_normal} gives the weights.
+\end{proof}
+
 \begin{lemma}[Symmetry is inherited]\label{lem:Blup_symmetry}
   \lean{Credibility.Core.predMse_comp_equiv, Credibility.Core.blup_comp_equiv}
   \leanok

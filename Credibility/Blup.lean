@@ -593,6 +593,36 @@ theorem blup_add_rankTwo_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (
   rw [dotProduct_comm d u]
   ring
 
+/-- **A constant shift of the target does not move the weights** (`X = 1`): `Cov(x, Y)` and
+`Cov(x, Y) + t·1` give the same best weights, since the first-order condition `Kd - ℓ = 1γ`
+absorbs `t·1` into `γ`. -/
+theorem blup_add_const_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (ℓ : n → ℝ)
+    (x₀ t : ℝ) :
+    blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) (ℓ + t • (1 : n → ℝ)) (fun _ => x₀)
+      = blup K (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) ℓ (fun _ => x₀) := by
+  have hX : Function.Injective (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)).mulVec := by
+    intro a b h
+    obtain ⟨i⟩ := ‹Nonempty n›
+    funext s
+    have := congrFun h i
+    simpa [mulVec, dotProduct, Subsingleton.elim s ()] using this
+  set X : Matrix n Unit ℝ := Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ) with hXdef
+  have key := mulVec_blup hK X ℓ (fun _ => x₀)
+  set b := ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ ((fun _ => x₀) - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) with hb
+  have hs : ∀ a : ℝ, X *ᵥ (fun _ : Unit => a) = a • (1 : n → ℝ) := by
+    intro a; funext i; simp [hXdef, mulVec, dotProduct]
+  have hone : X *ᵥ b = (b ()) • (1 : n → ℝ) := by
+    funext i; simp [hXdef, mulVec, dotProduct]
+  symm
+  refine eq_blup_of_normal hK hX _ _ (c := fun _ => b () - t) ?_
+    (transpose_mulVec_blup hK hX _ _)
+  rw [hs, mulVec_sub] at *
+  rw [hone] at key
+  have : K *ᵥ blup K X ℓ (fun _ => x₀) = ℓ + (b ()) • (1 : n → ℝ) := by
+    rw [← key]; abel
+  rw [this]
+  module
+
 end RankOne
 
 end Core
