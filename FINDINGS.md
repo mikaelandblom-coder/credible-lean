@@ -2401,3 +2401,37 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    factor at normal levels). Candidate Lean target (normal-noise file): the per-cohort identity
    `E(s√(2/π)·sign u − μ)² = Zσ² + s²[(Z − 2/π)² + 2/π − 4/π²]` for the cut at the true mean (no sample median).
 
+101. **Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within
+   0.02–0.04 noise units of the oracle on average, and a selection-adjusted hierarchical blend needs no choice at all
+   (numerical, S157; the identity behind it derived, no Lean yet).** Review lead L1, step 3, the open item of Finding 100.
+   Same worlds as S156 (`n` = 20, 100 cohorts, equal volumes, normal noise `σ² = 1` known; normal levels `Z` = 0–0.9; two
+   clusters 1–10σ apart, within spread 0 or σ²), data as two years of half volume. **Identity (any data, any selection):**
+   for groups chosen from `x` and group means `gⱼ`, the between sum of squares is `B* = Σⱼ wⱼ gⱼ(xⱼ − x̄)` (pathwise:
+   `gⱼ − x̄` is constant on a group and `Σ_G wⱼ(xⱼ − gⱼ) = 0`). With `x = μ + ε`, independent noise of mean 0 and
+   `Var εⱼ = σ²/wⱼ`: `E B* = E Σⱼ wⱼ(gⱼ − x̄)(μⱼ − μ̄) + σ²(df − 1)`, `df = Σⱼ wⱼ E[gⱼεⱼ]/σ²` (Efron's degrees of
+   freedom of the grouped fit; `2` for groups fixed in advance, so the classical `E B = signal + σ²`), and
+   `E W = E(within signal) + σ²(n − df)` in the equal-volume case. Finding 99 is the lower bound `df − 1 ≳ (2/π)(n − 1)` at
+   the null. **Rule hierD** puts this into the hierarchical blend: `Ẑ_G = max(0, 1 − σ²(df̂ − 1)/B*)`,
+   `Ẑ_w = max(0, 1 − σ²(n − df̂)/W)`, Jewell's form, `df̂` by parametric bootstrap. Large `n`, normal levels: `Ẑ_G, Ẑ_w → Z`,
+   excess over BS `(2/π)Z²(1 − Z)σ² ≤ 0.094σ²` per cohort (at `Z = ⅔`), against `≥ 0.23 s²` for the cut and `≥ 0.5σ²` for
+   S156's hier. S157 (`n = 100`, `R = 2000`): hierD is within 0.11 of the best of BS, best cut, hier in every world (mean
+   0.049), 0.15 against BS 0.93 on tight clusters 6σ apart, 0.55 against 1.00 on clusters 10σ apart with spread.
+   **Choice rules** among BS, best cut, hier, hierD, excess over `min(BS, best, hier)` mean / worst, `n = 100`:
+   held-out year (cross-fit both years, `CrossFit.integral_heldOutScore`) 0.018 / 0.11, below `min(BS, best)` itself
+   on average (0.521 against 0.542); covariance penalty (Efron 2004: in-sample loss + `2σ² df̂/n`, `CrossFit.integral_score`)
+   0.034 / 0.29 (misses tight clusters 4σ apart: picks BS two times in three); Engelman–Hartigan share `B*/T` above its
+   simulated normal null 95% point (0.7017 at `n = 100`, mean 0.6498, `2/π` = 0.6366), else BS: 0.037 / 0.14; the
+   nonparametric empirical Bayes reference (Kiefer–Wolfowitz NPMLE, normal noise) 0.025 / 0.12. At `n = 20` all are
+   noisier: EH 0.067 / 0.19, CP 0.075 / 0.33, HO 0.091 / 0.24, hierD 0.100 / 0.17 (BS alone 0.19 / 0.92).
+   **Dead ends:** the bootstrap must be centred at the moment-matched fit `x̄ + √Ẑ(x − x̄)` (Louis 1984); centred at `x` the
+   spread doubles and CP picks hier at the null (0.58 against BS 0.09, `n = 20`, `R = 100`). Finding 99's floor
+   subtracted on the `σ²` scale (S156's hierF) fails at `Z > 0` because the null gain scales with `s²`, not `σ²`; the
+   bootstrap `df` scales correctly by construction. Contrast with Finding 60 (held-out years rarely choose between two
+   credibility fits): here the candidates differ by up to ×10 in loss, so one held-out year separates them at `n = 100`.
+   Reading for practice: before grouping cohorts by their own estimates, either check the grouping on a held-out year or
+   shrink the groups with the selection-adjusted credibility; both need no hand-set number (EH needs a test level).
+   *General* only as the identity and the large-`n` normal formula; the rankings are S157's worlds (equal volumes, known
+   `σ²`, two groups). Literature: `studies/literature.md` §10bq. **Lean target** (distribution-free, a `CutCurse` file):
+   the pathwise `cutGain = Σⱼ wⱼ gⱼ(xⱼ − x̄)` and its expectation `E cutGain = E Σ wⱼ(gⱼ − x̄)(μⱼ − μ̄) + Σ wⱼE[gⱼεⱼ] − σ²`
+   for a selection measurable in `x`; the large-`n` normal formulas of Findings 100–101 would go in a `*Normal.lean` file.
+

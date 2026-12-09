@@ -384,6 +384,21 @@ expectation, a floor that grows with the number of cohorts.
   (Finding 99).
 \end{remark}
 
+\begin{remark}[Finding 101: a selection-adjusted group credibility]\label{rem:cut_select}
+  \uses{cor:integral_cutGain_null_ge}
+  For groups chosen from the data, the between sum of squares is
+  $B^* = \sum_j w_j g_j (x_j - \bar x)$ in every data set, so in mean it is
+  the signal plus $\sigma^2(\mathrm{df} - 1)$, where
+  $\mathrm{df} = \sum_j w_j \mathbb E[g_j \varepsilon_j]/\sigma^2$ is the
+  grouped fit's degrees of freedom ($2$ for fixed groups, about
+  $(2/\pi)(n - 1)$ at the null by Finding 99). Replacing ANOVA's $1$ by
+  $\mathrm{df} - 1$ in the group credibility (and $n - 2$ by $n - \mathrm{df}$
+  within) gives a blend within $0.11\sigma^2$ of the best of
+  Bühlmann--Straub and the cut in every world of S157; a held-out year
+  (Theorem~\ref{thm:heldOutScore}) choosing between them does as well on
+  average. Derivation, not yet in Lean.
+\end{remark}
+
 \section{Merging when the gap looks small, under normal noise}
 
 \begin{definition}[Pre-test rule]\label{def:pretest}

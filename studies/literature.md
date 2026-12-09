@@ -3023,3 +3023,23 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
   AAS, mixture credibility formulas), Lee & Jeong (2024, AAS, fused intercepts by ADMM), Lindholm (2023, SAJ, tariff
   cells from a partition of predictions); van Rijn, Weber & Merz (2026, §5) cluster credibility estimates hard. None
   corrects for the selection. Not used yet; candidates for "soft membership as remedy" if that thread opens.
+
+### 10bq. Choosing between pooling and a data-chosen cut: modality tests, search degrees of freedom, NPMLE (2026-12-09, for S157 and Finding 100; SciSpace and alphaXiv, abstracts only)
+- **Modality and cluster tests.** Hartigan & Hartigan (1985, Ann. Statist. 13, the dip test), Hartigan (1985, J.
+  Classification, review: likelihood tests for the number of mixture components fail), Engelman & Hartigan (1969) max-F
+  and its trimmed version (García-Escudero et al. 2009; §10bp), SigClust and its relative-fit test (Liu et al. 2008;
+  Chakravarti, Balakrishnan & Wasserman 2019, arXiv: low power over large regions), Z-Dip (2025, simulated null),
+  Hennig (2010, merging mixture components: "not identifiable, needs a cluster concept"). **Used:** the max-F share
+  `B*/T` with a simulated normal null (scale-free, so exact under normal levels at every `Z`) as rule (a) of S157. All
+  are tests, so they need a level: the 5% is a hand-set number.
+- **Selection-aware risk.** Efron (2004) covariance penalties, Ye (1998) GDF, Tibshirani (2015) search df (§10x).
+  **Used:** the cut's df `Σ cov(gⱼ, xⱼ)/σ²` by parametric bootstrap, as a penalty (rule CP) and inside the
+  group credibility (rule hierD). The bootstrap centre matters: centred at `x` the spread is doubled and the penalty for
+  a hierarchical fit is too small (CP picked it at the null); centred at the moment-matched fit `x̄ + √Ẑ(x − x̄)`
+  (Louis 1984, JASA 79, constrained Bayes; Ghosh 1992) it works.
+- **Nonparametric empirical Bayes (normal noise).** Kiefer–Wolfowitz NPMLE of the level law, Jiang & Zhang (2009,
+  Ann. Statist. 37, GMLEB), Koenker & Mizera (2014, JASA); adaptivity to finitely discrete mixing laws (arXiv
+  2604.12087), smooth NPMLE (arXiv 2603.27843), NPMLE minimax for compound decisions (arXiv 2309.11401). It adapts to
+  both a step and a spread with no selection step, so it is the literature's answer to "step or spread". **Used:** as a
+  reference column (S157, NPEB). It needs the noise law and is not linear, so it belongs to a `*Normal.lean` layer at most.
+
