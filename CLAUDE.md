@@ -246,6 +246,13 @@ finished items move to `studies/PLAN-done.md`.
 - Weekly scan (owner, 2026-12-06): a scheduled task follows `studies/weekly/SCAN.md`
   and commits a digest `studies/weekly/<date>.md` to `main`. A paper you use moves from the
   digest into `studies/literature.md`; tune the scan by editing `SCAN.md`.
+- Literature work belongs in **Default** (owner, 2026-12-09): its network allowlist
+  holds the paper hosts; don't duplicate them in **lean**. A Lean chat that needs a
+  paper says so and leaves the reading to a Default chat.
+- ResearchGate (owner, 2026-12-09; `www.researchgate.net` is on the Default allowlist): only
+  full texts the author uploaded themselves (no "request full-text" pages, no publisher
+  PDFs re-hosted), fetched by URL; the site may refuse automated fetches, then the owner
+  downloads the PDF and attaches it to the chat.
 - Fetch open-access copies only (preprints, theses, repositories; never
   library or publisher PDFs; exception, owner 2026-12-09: free ASTIN Bulletin articles on
   `cambridge.org`, article page → `citation_pdf_url`): `bash scripts/fetch_paper.sh <url> [name]`
