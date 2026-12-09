@@ -10,3 +10,4 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- Finding 99 (2026-12-09, S155): topic A3 "Which cards to pool": its question "How large is the curse for many cohorts" is now answered at the null (a data-chosen cut gains at least the squared mean absolute deviation, about `(2/π)(n − 1)` noise units with no groups, any noise law; fitted group credibility near 1); what stays open is a uniform selection-adjusted risk away from the null and soft membership as the remedy.

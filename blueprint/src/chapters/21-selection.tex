@@ -218,6 +218,132 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   The minimum lies below each score pointwise.
 \end{proof}
 
+\section{The floor of a data-chosen cut}
+% Lean: Credibility/CutCurse.lean (Finding 99)
+
+Cut the cohorts into two groups at a value of their own estimates and predict
+each by its group's mean. How much does such a cut gain in sample when there is
+nothing to find? Pathwise, at least the squared mean absolute deviation; in
+expectation, a floor that grows with the number of cohorts.
+
+\begin{definition}[Gain of a cut]\label{def:cutGain}
+  \lean{Credibility.CutCurse.wmean, Credibility.CutCurse.setMean,
+    Credibility.CutCurse.groupMean, Credibility.CutCurse.cutGain}
+  \leanok
+  For volumes $w_j > 0$, estimates $x_j$, weighted mean $\bar x$ and a cut
+  $A \subseteq J$, the gain is
+  $\sum_j w_j(x_j - \bar x)^2 - \sum_j w_j(x_j - \bar x_{g(j)})^2$, with
+  $\bar x_{g(j)}$ the weighted mean of $j$'s group ($A$ or its complement).
+\end{definition}
+
+\begin{lemma}[One group]\label{lem:part_gain}
+  \lean{Credibility.CutCurse.part_gain}
+  \leanok
+  \uses{def:cutGain}
+  On a group $A$, replacing any centre $m$ by the group's own mean lowers the
+  sum of squares by $(\sum_{A} w_j(x_j - m))^2 / W_A$ ($0$ for an empty group).
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the difference of squares; the group mean is $\sum_A w_jx_j / W_A$.
+\end{proof}
+
+\begin{theorem}[The gain is the between-group sum of squares]\label{thm:cutGain_eq}
+  \lean{Credibility.CutCurse.cutGain_eq}
+  \leanok
+  \uses{lem:part_gain}
+  $\text{gain} = S_A^2/W_A + S_B^2/W_B$ with $S_A = \sum_{j\in A} w_j(x_j - \bar x)$
+  and $B$ the complement.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:part_gain}
+  Split both sums over $A$ and $B$ and apply Lemma~\ref{lem:part_gain} to each.
+\end{proof}
+
+\begin{lemma}[Harmonic and arithmetic mean]\label{lem:sq_two_mul_div_le}
+  \lean{Credibility.CutCurse.sq_two_mul_div_le}
+  \leanok
+  For $a, b \ge 0$, $a + b > 0$ and $S$ vanishing when its group is empty,
+  $(2S)^2/(a+b) \le S^2/a + S^2/b$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $4ab \le (a+b)^2$.
+\end{proof}
+
+\begin{theorem}[The floor of a cut, pathwise]\label{thm:sq_sum_abs_le_cutGain}
+  \lean{Credibility.CutCurse.sq_sum_abs_le_cutGain}
+  \leanok
+  \uses{thm:cutGain_eq, lem:sq_two_mul_div_le}
+  For every data set, the cut at the weighted mean,
+  $A = \{j : x_j > \bar x\}$, gains at least
+  $\bigl(\sum_j w_j|x_j - \bar x|\bigr)^2 / W$. So the best cut of the sorted
+  estimates explains at least the share
+  $\bigl(\sum_j w_j|x_j - \bar x|\bigr)^2 / \bigl(W\sum_j w_j(x_j-\bar x)^2\bigr)$
+  of the spread (Geary's ratio squared), whatever the levels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:cutGain_eq, lem:sq_two_mul_div_le}
+  $S_A + S_B = 0$ and $\sum_j w_j|x_j - \bar x| = S_A - S_B = 2S_A$; apply
+  Lemma~\ref{lem:sq_two_mul_div_le} with $a = W_A$, $b = W_B$.
+\end{proof}
+
+\begin{theorem}[The floor in expectation]\label{thm:sq_sum_integral_abs_le}
+  \lean{Credibility.CutCurse.sq_sum_integral_abs_le}
+  \leanok
+  \uses{thm:sq_sum_abs_le_cutGain}
+  For any joint law of square-integrable estimates (correlations allowed), a
+  chosen cut whose gain $G$ is at least that of the cut at the weighted mean has
+  $\mathbb E G \ge \bigl(\sum_j w_j\,\mathbb E|x_j - \bar x|\bigr)^2 / W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:sq_sum_abs_le_cutGain}
+  Theorem~\ref{thm:sq_sum_abs_le_cutGain} pointwise, then
+  $(\mathbb E Y)^2 \le \mathbb E Y^2$ for $Y = \sum_j w_j|x_j - \bar x|$.
+\end{proof}
+
+\begin{lemma}[Independent noise of mean zero]\label{lem:integral_abs_le_integral_abs_add}
+  \lean{Credibility.CutCurse.integral_abs_le_integral_abs_add}
+  \leanok
+  If $Y$ is independent of $X$ and $\mathbb E Y = 0$, then
+  $\mathbb E|X + Y| \ge \mathbb E|X|$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The joint law is the product of the laws; for each value $x$,
+  $\mathbb E|x + Y| \ge |x + \mathbb E Y| = |x|$ (Jensen); integrate over $x$.
+\end{proof}
+
+\begin{theorem}[With no groups the floor grows with the number of cohorts]\label{thm:integral_abs_sub_wmean_ge}
+  \lean{Credibility.CutCurse.integral_abs_sub_wmean_ge}
+  \leanok
+  \uses{lem:integral_abs_le_integral_abs_add}
+  For independent noises $\varepsilon_j$ of mean $0$ (any law),
+  $\mathbb E|\varepsilon_j - \bar\varepsilon| \ge (1 - w_j/W)\,\mathbb E|\varepsilon_j|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:integral_abs_le_integral_abs_add}
+  $\varepsilon_j - \bar\varepsilon = (1 - w_j/W)\varepsilon_j - \tfrac1W\sum_{k\ne j}w_k\varepsilon_k$,
+  and the second term is independent of the first with mean $0$.
+\end{proof}
+
+\begin{remark}[Finding 99: a data-chosen cut costs about $(2/\pi)(n-1)$ degrees of freedom]\label{rem:cut_floor}
+  \uses{thm:sq_sum_integral_abs_le, thm:integral_abs_sub_wmean_ge}
+  With all levels equal, $n$ equal volumes and noise variance $\sigma^2$, the
+  best cut gains in mean at least $\frac{(n-1)^2}{n}(\mathbb E|\varepsilon|)^2$,
+  i.e.\ $\frac{2}{\pi}\frac{(n-1)^2}{n}\sigma^2$ under normal noise, against
+  $\sigma^2$ for a cut fixed in advance: a risk estimate that counts the cut as
+  one parameter is optimistic by a term of order $n$. The ANOVA estimate of
+  the group variance then gives the fake groups a credibility near $1$
+  ($0.92$ at $n = 20$, S155), as high as for real clusters $3\sigma$ apart.
+  Neither the explained share nor the group credibility can tell a cut from
+  noise; held-out years (Theorem~\ref{thm:heldOutScore}) can.
+\end{remark}
+
 \section{Merging when the gap looks small, under normal noise}
 
 \begin{definition}[Pre-test rule]\label{def:pretest}

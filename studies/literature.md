@@ -2988,3 +2988,27 @@ parameter error across years), Finding 91 (pooled-pattern shock common to cohort
 - *Low-rank covariance (alphaXiv search).* Factor/spiked-covariance and group-shrinkage work (2023–26) is high-dimensional (`p ≫ n`); nothing found on a rank-constrained between-group matrix in credibility with `P ≈ 3–6`. The rank-`k` PSD fit used (truncated eigendecomposition, also after whitening by `Ŝ̄`) is the standard Frobenius/generalized-eigen one, not new.
 - **For us.** S153: the geometry is right (rank ≤ 2 within 3–5%) but truncation does not pay at `P = 3`; retest at `P ≥ 6`.
 
+### 10bp. The winner's curse of a data-chosen cut: clustering tests, selective inference, fission (2026-12-09, for Finding 99 and review lead L1; SciSpace and alphaXiv, abstracts only)
+- **Engelman & Hartigan (1969, JASA), Hartigan (1978, Ann. Statist. 6, "Asymptotic distributions for clustering
+  criteria"), Bock (1985, J. Classification)**: the best two-group split of a univariate sample maximises the
+  between-group sum of squares; for a normal sample with no clusters it explains `2/π` of the total, and the max-F
+  statistic gives a test for clusters. García-Escudero, Gordaliza & Matrán (2009) robustify it by trimming.
+  **Used:** the null constant `2/π`, which Finding 99's pathwise floor `(Σw|x − x̄|)²/W` attains asymptotically
+  (Geary's ratio squared). **New here:** the floor holds for every data set and any weights, and its null mean
+  is a distribution-free lower bound for independent noise (`CutCurse.lean`); read as search degrees of freedom of a
+  credibility cut and as the fake group credibility it induces.
+- **Selective inference after clustering.** Gao, Bien & Witten (2024, JASA; §10x); Selective inference for
+  clustering under unknown covariance (arXiv 2610.17458, 2026), exact selective inference for spectral clustering
+  (arXiv 2611.04995, 2026), a review of inference conditional on selection (arXiv 2604.09779, 2026); FDR control via
+  data splitting for testing after clustering (arXiv 2410.06451). All condition on the chosen clusters under normal
+  noise (or split the sample). Not used: they test a gap, they do not price a blend; a selection-adjusted merge test
+  would go in a `*Normal.lean` file.
+- **Data fission / thinning in practice.** Leiner et al. (arXiv 2112.11079), Neufeld et al. (arXiv 2301.07276, §10x);
+  limits for post-clustering analysis (arXiv 2405.13591: fission needs the noise law and loses power); data thinning
+  for small-area model validation (arXiv 2604.04141, 2026): the SAE analogue of choosing on one half and blending on
+  the other. Not used: distribution layer only; held-out years remain the distribution-free split.
+- **Insurance clustering with soft membership.** Xie, Gan & Lawniczak (2024, Asia-Pacific J. Risk Ins.; Gaussian
+  mixture regression for territories), Xie & Gan (2023, Risks; fuzzy c-means + GLMM), Abed & Payandeh Najafabadi (2025,
+  AAS, mixture credibility formulas), Lee & Jeong (2024, AAS, fused intercepts by ADMM), Lindholm (2023, SAJ, tariff
+  cells from a partition of predictions); van Rijn, Weber & Merz (2026, §5) cluster credibility estimates hard. None
+  corrects for the selection. Not used yet; candidates for "soft membership as remedy" if that thread opens.

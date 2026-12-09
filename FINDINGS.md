@@ -88,6 +88,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 14 | Optimal cohorts are intervals for pooling and a common variance, not in general | partly |
 | 41 | With its own `τ²` per group, optimal groups need not be intervals | partly |
 | 43 | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
+| 99 | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
 
 **Monthly data: shocks, season, common factor**
 
@@ -2335,3 +2336,32 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    is ×10–1000 off; a rank chosen by the data (eigenvalues of the whitened `B − Ŝ/T` above the Marchenko–Pastur edge) needs
    no hand-set number and stays within 0–6 points of free for `J ≥ 60`, but never beats it by more than 1.7 on the total. So
    the free PSD-projected fit stays the recommendation; a rank-`r` price is parked, no Lean target.
+
+99. **A data-chosen cut has a floor: it gains at least the squared mean absolute deviation, so with no groups it
+   costs about `(2/π)(n − 1)` degrees of freedom, not one (proved: `CutCurse.sq_sum_abs_le_cutGain`,
+   `sq_sum_integral_abs_le`, `integral_abs_sub_wmean_ge`; numerical: S155).** Review lead L1 and the paper's open
+   direction "a correction for the winner's curse of a data-chosen cut" (S61, S96, Finding 43). Cut `n` cohorts
+   (volumes `wⱼ > 0`, estimates `xⱼ`, weighted mean `x̄`) into two groups and predict each by its group's mean. The
+   in-sample gain (drop in `Σⱼ wⱼ(xⱼ − ·)²`) is the between-group sum of squares `S_A²/W_A + S_B²/W_B`
+   (`cutGain_eq`). **Pathwise, for every data set**, the cut at `x̄` gains at least `(Σⱼ wⱼ|xⱼ − x̄|)²/W`
+   (`sq_sum_abs_le_cutGain`; `S_A = −S_B = ½Σwⱼ|xⱼ − x̄|` and `4ab ≤ (a + b)²`), so the best cut of the sorted estimates
+   explains at least the share `(Σw|x − x̄|)²/(WΣw(x − x̄)²)` of the spread, Geary's ratio squared: about `2/π ≈ 64 %` for
+   a bell-shaped spread, whatever the truth. **In expectation**, any joint law, correlations allowed:
+   `E gain ≥ (Σⱼ wⱼE|xⱼ − x̄|)²/W` (`sq_sum_integral_abs_le`). **With no groups** (all levels equal) and independent
+   noise of mean `0`, any law: `E|εⱼ − ε̄| ≥ (1 − wⱼ/W)E|εⱼ|` (`integral_abs_sub_wmean_ge`), so for `n` equal volumes
+   and noise variance `σ²` the best cut gains in mean at least `((n − 1)²/n)(E|ε|)²`, `(2/π)((n − 1)²/n)σ²` under
+   normal noise, against `σ²` for a cut fixed in advance (one degree of freedom, classical ANOVA). Sharp for normal
+   noise and equal volumes: the best two-group split of a normal sample explains `2/π` (Engelman & Hartigan 1969,
+   Hartigan 1978); S155 measures `E B* = 65.2σ²` against the floor's `64.5σ²` at `n = 100`.
+   Why it matters for blending: a risk estimate for fixed groups (SURE with one parameter per group) is optimistic by
+   a term of order `n`, which is S61's 2–74 % loss; and the ANOVA estimate of the group variance gives the fake groups a
+   credibility `Z_G` near 1 (S155: 0.92 at `n = 20`, 0.985 at `n = 100`, any of normal, Laplace, skewed noise), as high
+   as for real clusters `3σ` apart (0.98). The explained share does little better (0.69 at the null against 0.77 with
+   clusters, `n = 20`). So **neither the explained share nor the group credibility of a data-chosen cut is evidence
+   of groups**; a held-out year is (`CrossFit.integral_heldOutScore`), but weakly (Finding 60, S96).
+   Correction, partial: subtract the null floor, i.e. count a data-chosen cut as `≈ (2/π)(n − 1)` parameters (normal,
+   equal volumes; fewer with unequal volumes, 0.43n in S155), or the Engelman–Hartigan max-F test. Away from the null the
+   search cost falls (well-separated clusters cost one parameter), so the floor is a statement at the null, not a
+   uniform penalty; a uniform selection-adjusted risk is open. Not covered: cuts into more than two groups (the floor
+   holds, since a finer partition gains more; the null mean is larger), and noise variances estimated from the data.
+   Literature: `studies/literature.md` §10bp.

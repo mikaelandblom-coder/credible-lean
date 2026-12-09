@@ -15,6 +15,7 @@ import Credibility.PlugInSymmetric
 import Credibility.PlugIn
 import Credibility.PlugInMix
 import Credibility.CrossFit
+import Credibility.CutCurse
 import Credibility.PlugInNormal
 import Credibility.BlupNormal
 import Credibility.Season

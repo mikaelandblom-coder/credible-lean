@@ -37,7 +37,8 @@ to find which file holds a topic; each file's module docstring has the details a
 - Reserving: `Benktander` (BF, chain ladder and Benktander as one blend; best CL weight, Finding 76), `BenktanderMoments` (its moment layer: true MSE), `BenktanderCells` (seen/unseen as sums of cells of `Factor`'s `KL`), `BenktanderEstimation` (plug-in `Z*` from a triangle: Henderson III on `sᵀKs`, `sᵀℓ`), `BenktanderPooled` (pooled parameters: nonsingular on a paid triangle, Finding 78), `BenktanderMinque` (pooled MINQUE on the triangle's cells, Finding 79), `UltimateSE` (delta-method covariance of ultimates' errors, exact for affine estimators; needs uncorrelated targets, Finding 97).
 - Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
-  chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise).
+  chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise), `CutCurse`
+  (the floor of a data-chosen cut, Finding 99).
 
 
 ## The app (`app/`, not Lean)
