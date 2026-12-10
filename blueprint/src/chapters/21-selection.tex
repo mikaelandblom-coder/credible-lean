@@ -273,6 +273,21 @@ expectation, a floor that grows with the number of cohorts.
   Split both sums over $A$ and $B$ and apply Lemma~\ref{lem:part_gain} to each.
 \end{proof}
 
+\begin{theorem}[The gain as a covariance of fit and data]\label{thm:cutGain_eq_sum_mul}
+  \lean{Credibility.CutCurse.cutGain_eq_sum_mul, Credibility.CutCurse.setMean_mul_sum,
+    Credibility.CutCurse.sum_mul_sub_wmean}
+  \leanok
+  \uses{thm:cutGain_eq}
+  For every data set and every cut, with $g_j$ the mean of $j$'s group,
+  $\text{gain} = \sum_j w_j g_j (x_j - \bar x)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:cutGain_eq}
+  On a group $A$, $g_A S_A = \bar x S_A + S_A^2/W_A$; sum over $A$ and $B$ and
+  use $S_A + S_B = 0$.
+\end{proof}
+
 \begin{lemma}[Harmonic and arithmetic mean]\label{lem:sq_two_mul_div_le}
   \lean{Credibility.CutCurse.sq_two_mul_div_le}
   \leanok
@@ -385,7 +400,7 @@ expectation, a floor that grows with the number of cohorts.
 \end{remark}
 
 \begin{remark}[Finding 101: a selection-adjusted group credibility]\label{rem:cut_select}
-  \uses{cor:integral_cutGain_null_ge}
+  \uses{cor:integral_cutGain_null_ge, thm:cutGain_eq_sum_mul}
   For groups chosen from the data, the between sum of squares is
   $B^* = \sum_j w_j g_j (x_j - \bar x)$ in every data set, so in mean it is
   the signal plus $\sigma^2(\mathrm{df} - 1)$, where

@@ -101,6 +101,60 @@ theorem cutGain_eq (w x : J → ℝ) (hw : ∀ j, 0 < w j) (s : J → Prop) [Dec
   rw [hA, hB]
   ring
 
+omit [Fintype J] in
+/-- On one group `A` with positive weights, the group's mean times its sum of deviations from any
+centre `m`: `ḡ_A·S = m·S + S²/W_A` with `S = Σ_{j∈A} wⱼ(xⱼ - m)` (`0 = 0` for an empty group). -/
+theorem setMean_mul_sum (w x : J → ℝ) (hw : ∀ j, 0 < w j) (A : Finset J) (m : ℝ) :
+    setMean w x A * ∑ j ∈ A, w j * (x j - m)
+      = m * ∑ j ∈ A, w j * (x j - m) + (∑ j ∈ A, w j * (x j - m)) ^ 2 / ∑ j ∈ A, w j := by
+  rcases A.eq_empty_or_nonempty with rfl | hA
+  · simp
+  have hWA : 0 < ∑ j ∈ A, w j := Finset.sum_pos (fun j _ => hw j) hA
+  have h2 : ∑ j ∈ A, w j * (x j - m) = (∑ j ∈ A, w j * x j) - m * ∑ j ∈ A, w j := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [h2, setMean]
+  field_simp
+  ring
+
+/-- The deviations from the weighted mean sum to `0`: `Σⱼ wⱼ(xⱼ - x̄) = 0`. -/
+theorem sum_mul_sub_wmean (w x : J → ℝ) (hw : ∀ j, 0 < w j) :
+    ∑ j, w j * (x j - wmean w x) = 0 := by
+  rcases isEmpty_or_nonempty J with hJ | hJ
+  · simp
+  have hW : 0 < ∑ j, w j := Finset.sum_pos (fun j _ => hw j) univ_nonempty
+  have h2 : ∑ j, w j * (x j - wmean w x) = (∑ j, w j * x j) - wmean w x * ∑ j, w j := by
+    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [h2, wmean]
+  field_simp
+  ring
+
+/-- **The gain of a cut as a covariance of fit and data** (pathwise, every data set, every cut):
+`cutGain = Σⱼ wⱼ gⱼ(xⱼ - x̄)`, `gⱼ` the mean of `j`'s group. The grouped fit `g` is linear in `x`
+for a fixed cut; for a cut chosen from `x`, this is the form whose expectation splits into
+signal, Efron's optimism `Σⱼ wⱼ E[gⱼεⱼ]` and the price of the overall mean
+(`integral_cutGain`). -/
+theorem cutGain_eq_sum_mul (w x : J → ℝ) (hw : ∀ j, 0 < w j) (s : J → Prop) [DecidablePred s] :
+    cutGain w x s = ∑ j, w j * groupMean w x s j * (x j - wmean w x) := by
+  rw [cutGain_eq w x hw, ← Finset.sum_filter_add_sum_filter_not univ s]
+  set m := wmean w x
+  have hA : ∑ j ∈ univ.filter s, w j * groupMean w x s j * (x j - m)
+      = setMean w x (univ.filter s) * ∑ j ∈ univ.filter s, w j * (x j - m) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j hj => by
+      rw [groupMean, ite_eq_left (Finset.mem_filter.1 hj).2]; ring
+  have hB : ∑ j ∈ univ.filter (fun k => ¬ s k), w j * groupMean w x s j * (x j - m)
+      = setMean w x (univ.filter fun k => ¬ s k)
+        * ∑ j ∈ univ.filter (fun k => ¬ s k), w j * (x j - m) := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j hj => by
+      rw [groupMean, ite_eq_right (Finset.mem_filter.1 hj).2]; ring
+  have hsum := sum_mul_sub_wmean w x hw
+  rw [← Finset.sum_filter_add_sum_filter_not univ s] at hsum
+  rw [hA, hB, setMean_mul_sum w x hw, setMean_mul_sum w x hw]
+  linear_combination (-m) * hsum
+
 /-- The algebra behind the floor: for group volumes `a, b ≥ 0` with `a + b > 0`, and a group sum
 `S` that vanishes when its group is empty, `(2S)²/(a + b) ≤ S²/a + S²/b`. -/
 theorem sq_two_mul_div_le (a b S : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : 0 < a + b)
