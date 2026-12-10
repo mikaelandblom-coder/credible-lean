@@ -2436,4 +2436,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `E cutGain = E Σ wⱼ(gⱼ − x̄)(μⱼ − μ̄) + Σ wⱼE[gⱼεⱼ] − Σ wⱼ² Var εⱼ / W` (`integral_cutGain`), `− σ²` when
    `Var εⱼ = σ²/wⱼ` (`integral_cutGain_of_variance`). Open: the large-`n` normal formulas of Findings 100–101 (a
    `*Normal.lean` file).
+   **Adjusted group credibility, known `df`** (Lean, distribution-free): with `df = Σⱼ wⱼE[gⱼεⱼ]/σ²` (`cutDf`, a
+   number of the noise law, not bootstrapped), `E[B* − σ²(df − 1)] = E Σⱼ wⱼ(gⱼ − x̄)(μⱼ − μ̄)` exactly, for any measurable
+   cut and any noise law with variance `σ²/wⱼ` (`integral_cutGain_sub_df`); `Ẑ_G·B*` is that statistic when `B* ≠ 0`
+   (`adjGroupCred_mul`). **Not distribution-free, logged, not in the core:** (i) `Ẑ_G = 1 − σ²(df − 1)/B*` itself is a
+   ratio; for `df ≥ 1` and `B* > 0` a.s. Jensen gives only `E Ẑ_G ≤ 1 − σ²(df − 1)/E B*` (downward), and its size, (ii) the
+   upward bias of the truncation `max(0, ·)` and (iii) the net sign, all depend on the law of `B*` (normal noise: a
+   `*Normal.lean` target). (iv) `df` estimated by parametric bootstrap (S157's `df̂`) needs a noise family to simulate
+   from; its error enters as `σ²(df̂ − df)` and is not covered by the identity.
 

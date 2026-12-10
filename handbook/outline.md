@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 101 (2026-12-10, Lean `CutCurse.integral_cutGain_sub_df`): adjusted between sum of squares `E[B* − σ²(df − 1)] =` signal, `df = Σⱼ wⱼE[gⱼεⱼ]/σ²` known, any noise law; use it: group credibility `Ẑ_G = 1 − σ²(df − 1)/B*` after a data-chosen cut; watch-out: `Ẑ_G` itself (ratio, truncation) and a bootstrapped `df` are not covered. Also its line in the appendix "Findings".
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ
 - Finding 86 (2026-12-06, numerical, no Lean): price of the across noise fit: `Cov(σ̂)` from `Γⱼₖ = δⱼₖGⱼ − πⱼGⱼ − πₖGₖ + Σπₗ²Gₗ` and the cross term with `Λ̂`; watch-out: first order overstates 2.5–4× at J = 18 (clipping)

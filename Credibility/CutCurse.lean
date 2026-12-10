@@ -456,6 +456,46 @@ theorem measurable_setMean_filter [Fintype J] (w : J → ℝ) {x : J → Ω → 
   · exact Measurable.ite (hp k) (measurable_const.mul (hx k)) measurable_const
   · exact Measurable.ite (hp k) measurable_const measurable_const
 
+omit [IsProbabilityMeasure P] in
+/-- A group mean over a measurably chosen group is in `L²` when the data are: it is bounded by
+`Σₖ |xₖ|` (`abs_setMean_le`). -/
+theorem memLp_groupMean (w : J → ℝ) (hw : ∀ j, 0 < w j) {x : J → Ω → ℝ}
+    (hxm : ∀ k, Measurable (x k)) (hxL : ∀ k, MemLp (x k) 2 P)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j}) (j : J) :
+    MemLp (fun ω => groupMean w (fun k => x k ω) (s ω) j) 2 P := by
+  have hgm : Measurable fun ω => groupMean w (fun k => x k ω) (s ω) j := by
+    simp only [groupMean]
+    exact Measurable.ite (hs j) (measurable_setMean_filter w hxm s hs)
+      (measurable_setMean_filter w hxm (fun ω k => ¬ s ω k) fun k => (hs k).compl)
+  have hSL : MemLp (fun ω => ∑ k, |x k ω|) 2 P := memLp_finsetSum univ fun k _ => (hxL k).abs
+  exact hSL.of_le hgm.aestronglyMeasurable
+    (ae_of_all _ fun ω => by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg (a := ∑ k, |x k ω|) (Finset.sum_nonneg fun k _ => abs_nonneg _)]
+      simp only [groupMean]
+      split_ifs <;> exact abs_setMean_le w _ hw _)
+
+omit [IsProbabilityMeasure P] in
+/-- The weighted mean of data in `L²` is in `L²`. -/
+theorem memLp_wmean (w : J → ℝ) {x : J → Ω → ℝ} (hxL : ∀ k, MemLp (x k) 2 P) :
+    MemLp (fun ω => wmean w (fun k => x k ω)) 2 P := by
+  have : (fun ω => wmean w (fun k => x k ω)) = fun ω => (∑ j, w j * x j ω) * (∑ j, w j)⁻¹ := by
+    funext ω; simp only [wmean, div_eq_mul_inv]
+  rw [this]
+  exact (memLp_finsetSum univ fun j _ => (hxL j).const_mul (w j)).mul_const _
+
+omit [IsProbabilityMeasure P] in
+/-- The gain of a measurably chosen cut on data in `L²` is integrable
+(`cutGain = Σⱼ wⱼgⱼ(xⱼ - x̄)`, a sum of products of `L²` functions). -/
+theorem integrable_cutGain (w : J → ℝ) (hw : ∀ j, 0 < w j) {x : J → Ω → ℝ}
+    (hxm : ∀ k, Measurable (x k)) (hxL : ∀ k, MemLp (x k) 2 P)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j}) :
+    Integrable (fun ω => cutGain w (fun k => x k ω) (s ω)) P := by
+  simp_rw [cutGain_eq_sum_mul w _ hw, mul_assoc]
+  exact integrable_finsetSum _ fun j _ =>
+    ((memLp_groupMean w hw hxm hxL s hs j).integrable_mul
+      ((hxL j).sub (memLp_wmean w hxL))).const_mul (w j)
+
 /-- **The mean gain of a data-chosen cut** (distribution-free, Finding 101): for `x = μ + ε`,
 levels `μ` fixed, independent noises of mean `0` and finite variance, and any cut `s(ω)` chosen
 measurably (from `x` or otherwise),
@@ -481,22 +521,8 @@ theorem integral_cutGain [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ 
   set xb : Ω → ℝ := fun ω => wmean w (fun k => x k ω) with hxbdef
   set E : Ω → ℝ := fun ω => ∑ j, w j * ε j ω with hEdef
   -- the group means are measurable and in `L²`
-  have hgm : ∀ j, Measurable (g j) := fun j => by
-    simp only [hgdef, groupMean]
-    exact Measurable.ite (hs j) (measurable_setMean_filter w hxm s hs)
-      (measurable_setMean_filter w hxm (fun ω k => ¬ s ω k) fun k => (hs k).compl)
-  have hSL : MemLp (fun ω => ∑ k, |x k ω|) 2 P := memLp_finsetSum univ fun k _ => (hxL k).abs
-  have hgL : ∀ j, MemLp (g j) 2 P := fun j => hSL.of_le (hgm j).aestronglyMeasurable
-    (ae_of_all _ fun ω => by
-      rw [Real.norm_eq_abs, Real.norm_eq_abs,
-        abs_of_nonneg (a := ∑ k, |x k ω|) (Finset.sum_nonneg fun k _ => abs_nonneg _)]
-      simp only [hgdef, groupMean]
-      split_ifs <;> exact abs_setMean_le w _ hw _)
-  have hxbL : MemLp xb 2 P := by
-    have : xb = fun ω => (∑ j, w j * x j ω) * (∑ j, w j)⁻¹ := by
-      funext ω; simp only [hxbdef, wmean, div_eq_mul_inv]
-    rw [this]
-    exact (memLp_finsetSum univ fun j _ => (hxL j).const_mul (w j)).mul_const _
+  have hgL : ∀ j, MemLp (g j) 2 P := memLp_groupMean w hw hxm hxL s hs
+  have hxbL : MemLp xb 2 P := memLp_wmean w hxL
   have hEL : MemLp E 2 P := memLp_finsetSum univ fun j _ => (hε j).const_mul (w j)
   -- pathwise split
   have hpt : (fun ω => cutGain w (fun j => μ j + ε j ω) (s ω))
@@ -559,6 +585,46 @@ theorem integral_cutGain_of_variance [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by rw [hvar]; field_simp [(hw j).ne']
   rw [this]; field_simp
+
+/-- **Efron's degrees of freedom of the grouped fit** (Finding 101): `df = Σⱼ wⱼ E[gⱼεⱼ] / σ²`,
+`gⱼ` the mean of `j`'s group in the data `x = μ + ε`, the groups chosen by `s(ω)`. It is `2` for
+a cut fixed in advance and about `(2/π)(n - 1)` for the best cut at the null (Finding 99). Here it
+is a number computed from the law of `ε` (known `df`), not estimated from the data. -/
+noncomputable def cutDf (P : Measure Ω) (w μ : J → ℝ) (ε : J → Ω → ℝ) (s : Ω → J → Prop)
+    [∀ ω, DecidablePred (s ω)] (σ2 : ℝ) : ℝ :=
+  (∑ j, w j * P[fun ω => groupMean w (fun k => μ k + ε k ω) (s ω) j * ε j ω]) / σ2
+
+/-- **The selection-adjusted group credibility** (Finding 101, rule hierD without the cut at `0`):
+`Ẑ_G = 1 - σ²(df - 1)/B*`, ANOVA's `1` replaced by `df - 1`. -/
+noncomputable def adjGroupCred (σ2 df B : ℝ) : ℝ := 1 - σ2 * (df - 1) / B
+
+/-- `Ẑ_G·B*` is the adjusted between sum of squares `B* - σ²(df - 1)` whenever `B* ≠ 0`. -/
+theorem adjGroupCred_mul (σ2 df B : ℝ) (hB : B ≠ 0) :
+    adjGroupCred σ2 df B * B = B - σ2 * (df - 1) := by
+  rw [adjGroupCred]; field_simp
+
+/-- **The selection-adjusted between sum of squares is unbiased** (distribution-free, Finding 101):
+for `x = μ + ε`, levels `μ` fixed, independent noises of mean `0` and variance `σ²/wⱼ` (any
+law), and any measurably chosen cut, with `df` its known degrees of freedom (`cutDf`),
+`E[B* - σ²(df - 1)] = E Σⱼ wⱼ(gⱼ - x̄)(μⱼ - μ̄)`: subtracting `σ²(df - 1)` instead of ANOVA's
+`σ²` removes the winner's curse of the search exactly. This is what makes
+`Ẑ_G = 1 - σ²(df - 1)/B*` (`adjGroupCred`) the group credibility's moment estimator:
+`Ẑ_G·B*` is this statistic whenever `B* ≠ 0` (`adjGroupCred_mul`). `Ẑ_G` itself, a ratio, and
+its truncation at `0` are not unbiased; their bias depends on the noise law (Finding 101). -/
+theorem integral_cutGain_sub_df [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ : J → ℝ)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0) (σ2 : ℝ) (hσ : σ2 ≠ 0)
+    (hvar : ∀ j, Var[ε j; P] = σ2 / w j)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j}) :
+    P[fun ω => cutGain w (fun j => μ j + ε j ω) (s ω) - σ2 * (cutDf P w μ ε s σ2 - 1)]
+      = P[fun ω => ∑ j, w j * (groupMean w (fun k => μ k + ε k ω) (s ω) j
+            - wmean w (fun k => μ k + ε k ω)) * (μ j - wmean w μ)] := by
+  have hint := integrable_cutGain (P := P) w hw (x := fun k ω => μ k + ε k ω)
+    (fun k => measurable_const.add (hmeas k)) (fun k => (memLp_const (μ k)).add (hε k)) s hs
+  rw [integral_sub hint (integrable_const _), integral_const, probReal_univ, one_smul,
+    integral_cutGain_of_variance w hw μ ε hind hmeas hε hm σ2 hvar s hs, cutDf]
+  field_simp
+  ring
 
 end Mean
 

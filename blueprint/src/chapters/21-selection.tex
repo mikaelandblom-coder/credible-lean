@@ -417,7 +417,8 @@ expectation, a floor that grows with the number of cohorts.
 
 \begin{theorem}[The mean gain of a data-chosen cut]\label{thm:integral_cutGain}
   \lean{Credibility.CutCurse.integral_cutGain, Credibility.CutCurse.abs_setMean_le,
-    Credibility.CutCurse.measurable_setMean_filter}
+    Credibility.CutCurse.measurable_setMean_filter, Credibility.CutCurse.memLp_groupMean,
+    Credibility.CutCurse.memLp_wmean}
   \leanok
   \uses{lem:cutGain_add_eq}
   Let $x = \mu + \varepsilon$ with fixed levels $\mu$ and independent noises of
@@ -450,8 +451,44 @@ expectation, a floor that grows with the number of cohorts.
   $\sum_j w_j^2\sigma^2/w_j = \sigma^2 W$.
 \end{proof}
 
+\begin{definition}[Degrees of freedom of a cut; adjusted group credibility]\label{def:cutDf}
+  \lean{Credibility.CutCurse.cutDf, Credibility.CutCurse.adjGroupCred}
+  \leanok
+  \uses{def:cutGain}
+  $\mathrm{df} = \sum_j w_j\,\mathbb E[g_j\varepsilon_j]/\sigma^2$, a number of the
+  noise law and the selection rule; $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$.
+\end{definition}
+
+\begin{lemma}[The adjusted credibility times $B^*$]\label{lem:adjGroupCred_mul}
+  \lean{Credibility.CutCurse.adjGroupCred_mul}
+  \leanok
+  \uses{def:cutDf}
+  $\hat Z_G B^* = B^* - \sigma^2(\mathrm{df} - 1)$ when $B^* \ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:cutDf}
+  Clear the denominator.
+\end{proof}
+
+\begin{corollary}[The adjusted between sum of squares is unbiased]\label{cor:integral_cutGain_sub_df}
+  \lean{Credibility.CutCurse.integral_cutGain_sub_df, Credibility.CutCurse.integrable_cutGain}
+  \leanok
+  \uses{cor:integral_cutGain_of_variance, thm:integral_cutGain, thm:cutGain_eq_sum_mul, def:cutDf}
+  Under the assumptions of Corollary~\ref{cor:integral_cutGain_of_variance}
+  (any noise law), with $\mathrm{df}$ known,
+  $\mathbb E[B^* - \sigma^2(\mathrm{df} - 1)]
+  = \mathbb E\sum_j w_j(g_j - \bar x)(\mu_j - \bar\mu)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:integral_cutGain_of_variance, thm:integral_cutGain, thm:cutGain_eq_sum_mul, def:cutDf}
+  $B^*$ is integrable ($g_j$ and $x_j - \bar x$ are in $L^2$); subtract the
+  constant from Corollary~\ref{cor:integral_cutGain_of_variance}.
+\end{proof}
+
 \begin{remark}[Finding 101: a selection-adjusted group credibility]\label{rem:cut_select}
-  \uses{cor:integral_cutGain_null_ge, thm:cutGain_eq_sum_mul, cor:integral_cutGain_of_variance}
+  \uses{cor:integral_cutGain_null_ge, thm:cutGain_eq_sum_mul, cor:integral_cutGain_sub_df}
   For groups chosen from the data, the between sum of squares is
   $B^* = \sum_j w_j g_j (x_j - \bar x)$ in every data set, so in mean it is
   the signal plus $\sigma^2(\mathrm{df} - 1)$, where
@@ -464,7 +501,10 @@ expectation, a floor that grows with the number of cohorts.
   (Theorem~\ref{thm:heldOutScore}) choosing between them does as well on
   average. The identity is Theorem~\ref{thm:cutGain_eq_sum_mul} (pathwise) and
   Corollary~\ref{cor:integral_cutGain_of_variance} (in mean, any noise law);
-  the rankings are S157's.
+  the rankings are S157's. With $\mathrm{df}$ known, $B^* - \sigma^2(\mathrm{df} - 1)$
+  is unbiased for the signal (Corollary~\ref{cor:integral_cutGain_sub_df});
+  the bias of the ratio $\hat Z_G$, of its truncation at $0$ and of a
+  bootstrapped $\mathrm{df}$ depends on the noise law.
 \end{remark}
 
 \section{Merging when the gap looks small, under normal noise}
