@@ -23,6 +23,13 @@ joint law of the `xⱼ` (correlations allowed), the gain of the chosen cut is at
 `xⱼ - x̄` is pure noise, and that floor grows like the number of cohorts, while a cut fixed in
 advance has mean gain of one noise unit: the search costs about `(2/π)(n - 1)` degrees of
 freedom, not `1`.
+
+What the cut costs in mean, for any cut (Finding 101): pathwise the gain is a covariance of fit and
+data, `cutGain = Σⱼ wⱼ gⱼ(xⱼ - x̄)` (`cutGain_eq_sum_mul`, `gⱼ` the group mean). For `x = μ + ε`
+with independent noises of mean `0` and a cut chosen measurably (from `x` or otherwise),
+`E cutGain = E Σⱼ wⱼ(gⱼ - x̄)(μⱼ - μ̄) + Σⱼ wⱼ E[gⱼεⱼ] - Σⱼ wⱼ² Var εⱼ / W` (`integral_cutGain`):
+signal, plus the grouped fit's optimism (Efron's covariance penalty), minus one noise unit `σ²`
+when `Var εⱼ = σ²/wⱼ` (`integral_cutGain_of_variance`).
 -/
 
 open MeasureTheory ProbabilityTheory Finset
@@ -370,6 +377,190 @@ theorem integral_cutGain_null_ge [Nonempty J] [DecidableEq J] (w : J → ℝ) (h
     (hw j).le
 
 end Null
+
+omit [Fintype J] in
+/-- A group mean with positive weights is at most the sum of the absolute values:
+`|ḡ_A| ≤ Σₖ |xₖ|`. -/
+theorem abs_setMean_le [Fintype J] (w x : J → ℝ) (hw : ∀ j, 0 < w j) (A : Finset J) :
+    |setMean w x A| ≤ ∑ k, |x k| := by
+  have hS : 0 ≤ ∑ k, |x k| := Finset.sum_nonneg fun k _ => abs_nonneg _
+  rcases A.eq_empty_or_nonempty with rfl | hA
+  · simpa [setMean] using hS
+  have hWA : 0 < ∑ j ∈ A, w j := Finset.sum_pos (fun j _ => hw j) hA
+  rw [setMean, abs_div, abs_of_pos hWA, div_le_iff₀ hWA, Finset.mul_sum]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
+  rw [abs_mul, abs_of_pos (hw j), mul_comm]
+  exact mul_le_mul_of_nonneg_right
+    (Finset.single_le_sum (f := fun k => |x k|) (fun k _ => abs_nonneg _) (Finset.mem_univ j))
+    (hw j).le
+
+/-- A group's mean is a weighted mean, so the fit preserves the total: `Σⱼ wⱼgⱼ = Σⱼ wⱼxⱼ`. -/
+theorem sum_mul_groupMean (w x : J → ℝ) (hw : ∀ j, 0 < w j) (s : J → Prop) [DecidablePred s] :
+    ∑ j, w j * groupMean w x s j = ∑ j, w j * x j := by
+  have key : ∀ A : Finset J, setMean w x A * ∑ j ∈ A, w j = ∑ j ∈ A, w j * x j := fun A => by
+    rcases A.eq_empty_or_nonempty with rfl | hA
+    · simp
+    have hWA : 0 < ∑ j ∈ A, w j := Finset.sum_pos (fun j _ => hw j) hA
+    rw [setMean]; field_simp
+  rw [← Finset.sum_filter_add_sum_filter_not univ s,
+    ← Finset.sum_filter_add_sum_filter_not univ s (fun j => w j * x j), ← key, ← key,
+    Finset.mul_sum, Finset.mul_sum]
+  congr 1 <;> refine Finset.sum_congr rfl fun j hj => ?_
+  · rw [groupMean, ite_eq_left (Finset.mem_filter.1 hj).2]; ring
+  · rw [groupMean, ite_eq_right (Finset.mem_filter.1 hj).2]; ring
+
+/-- The gain of a cut on `x = μ + e`, split into signal, fit-noise covariance and the price of the
+overall mean (pathwise): `cutGain = Σⱼ wⱼ(gⱼ - x̄)(μⱼ - μ̄) + Σⱼ wⱼgⱼeⱼ - x̄·Σⱼ wⱼeⱼ`. -/
+theorem cutGain_add_eq (w μ e : J → ℝ) (hw : ∀ j, 0 < w j) (s : J → Prop) [DecidablePred s] :
+    cutGain w (fun j => μ j + e j) s
+      = ∑ j, w j * (groupMean w (fun k => μ k + e k) s j - wmean w (fun k => μ k + e k))
+          * (μ j - wmean w μ)
+        + ∑ j, w j * (groupMean w (fun k => μ k + e k) s j * e j)
+        - wmean w (fun k => μ k + e k) * ∑ j, w j * e j := by
+  rcases isEmpty_or_nonempty J with hJ | hJ
+  · rw [cutGain_eq_sum_mul _ _ hw]; simp
+  have hW : 0 < ∑ j, w j := Finset.sum_pos (fun j _ => hw j) univ_nonempty
+  set x : J → ℝ := fun k => μ k + e k
+  set g := groupMean w x s
+  have hxbar : wmean w x = wmean w μ + wmean w e := by
+    simp only [wmean, x, mul_add, Finset.sum_add_distrib, add_div]
+  have hebar : wmean w e * ∑ j, w j = ∑ j, w j * e j := by rw [wmean]; field_simp
+  have hxW : wmean w x * ∑ j, w j = ∑ j, w j * x j := by rw [wmean]; field_simp
+  have hg := sum_mul_groupMean w x hw s
+  have hμ := sum_mul_sub_wmean w μ hw
+  rw [cutGain_eq_sum_mul w x hw]
+  have h : ∀ j, w j * g j * (x j - wmean w x)
+      = w j * (g j - wmean w x) * (μ j - wmean w μ) + w j * (g j * e j)
+        - wmean w x * (w j * e j)
+        + (wmean w x * (w j * (μ j - wmean w μ)) - wmean w e * (w j * g j)
+          + wmean w x * (w j * e j)) := fun j => by
+    simp only [x] at hxbar ⊢; rw [hxbar]; ring
+  rw [Finset.sum_congr rfl fun j _ => h j, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+    ← Finset.mul_sum, ← Finset.mul_sum, hμ, hg, ← hxW, ← hebar]
+  ring
+
+section Mean
+
+variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
+
+omit [Fintype J] in
+/-- A group mean over a measurably chosen group is measurable. -/
+theorem measurable_setMean_filter [Fintype J] (w : J → ℝ) {x : J → Ω → ℝ}
+    (hx : ∀ k, Measurable (x k)) (p : Ω → J → Prop) [∀ ω, DecidablePred (p ω)]
+    (hp : ∀ k, MeasurableSet {ω | p ω k}) :
+    Measurable fun ω => setMean w (fun k => x k ω) (univ.filter (p ω)) := by
+  simp only [setMean, Finset.sum_filter]
+  refine Measurable.div (Finset.measurable_sum _ fun k _ => ?_)
+    (Finset.measurable_sum _ fun k _ => ?_)
+  · exact Measurable.ite (hp k) (measurable_const.mul (hx k)) measurable_const
+  · exact Measurable.ite (hp k) measurable_const measurable_const
+
+/-- **The mean gain of a data-chosen cut** (distribution-free, Finding 101): for `x = μ + ε`,
+levels `μ` fixed, independent noises of mean `0` and finite variance, and any cut `s(ω)` chosen
+measurably (from `x` or otherwise),
+`E cutGain = E Σⱼ wⱼ(gⱼ - x̄)(μⱼ - μ̄) + Σⱼ wⱼ E[gⱼεⱼ] - Σⱼ wⱼ² Var εⱼ / W`:
+the signal between the groups, plus the grouped fit's optimism (Efron's covariance penalty,
+`σ²·df` for `Var εⱼ = σ²/wⱼ`), minus the price of fitting the overall mean
+(`E[x̄ Σⱼ wⱼεⱼ]`). For a cut fixed in advance the optimism is `2σ²`, the classical
+`E B = signal + σ²`. -/
+theorem integral_cutGain [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ : J → ℝ)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j}) :
+    P[fun ω => cutGain w (fun j => μ j + ε j ω) (s ω)]
+      = P[fun ω => ∑ j, w j * (groupMean w (fun k => μ k + ε k ω) (s ω) j
+            - wmean w (fun k => μ k + ε k ω)) * (μ j - wmean w μ)]
+        + ∑ j, w j * P[fun ω => groupMean w (fun k => μ k + ε k ω) (s ω) j * ε j ω]
+        - (∑ j, w j ^ 2 * Var[ε j; P]) / ∑ j, w j := by
+  have hW : 0 < ∑ j, w j := Finset.sum_pos (fun j _ => hw j) univ_nonempty
+  set x : J → Ω → ℝ := fun k ω => μ k + ε k ω with hxdef
+  have hxm : ∀ k, Measurable (x k) := fun k => measurable_const.add (hmeas k)
+  have hxL : ∀ k, MemLp (x k) 2 P := fun k => (memLp_const (μ k)).add (hε k)
+  set g : J → Ω → ℝ := fun j ω => groupMean w (fun k => x k ω) (s ω) j with hgdef
+  set xb : Ω → ℝ := fun ω => wmean w (fun k => x k ω) with hxbdef
+  set E : Ω → ℝ := fun ω => ∑ j, w j * ε j ω with hEdef
+  -- the group means are measurable and in `L²`
+  have hgm : ∀ j, Measurable (g j) := fun j => by
+    simp only [hgdef, groupMean]
+    exact Measurable.ite (hs j) (measurable_setMean_filter w hxm s hs)
+      (measurable_setMean_filter w hxm (fun ω k => ¬ s ω k) fun k => (hs k).compl)
+  have hSL : MemLp (fun ω => ∑ k, |x k ω|) 2 P := memLp_finsetSum univ fun k _ => (hxL k).abs
+  have hgL : ∀ j, MemLp (g j) 2 P := fun j => hSL.of_le (hgm j).aestronglyMeasurable
+    (ae_of_all _ fun ω => by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg (a := ∑ k, |x k ω|) (Finset.sum_nonneg fun k _ => abs_nonneg _)]
+      simp only [hgdef, groupMean]
+      split_ifs <;> exact abs_setMean_le w _ hw _)
+  have hxbL : MemLp xb 2 P := by
+    have : xb = fun ω => (∑ j, w j * x j ω) * (∑ j, w j)⁻¹ := by
+      funext ω; simp only [hxbdef, wmean, div_eq_mul_inv]
+    rw [this]
+    exact (memLp_finsetSum univ fun j _ => (hxL j).const_mul (w j)).mul_const _
+  have hEL : MemLp E 2 P := memLp_finsetSum univ fun j _ => (hε j).const_mul (w j)
+  -- pathwise split
+  have hpt : (fun ω => cutGain w (fun j => μ j + ε j ω) (s ω))
+      = fun ω => ∑ j, w j * (g j ω - xb ω) * (μ j - wmean w μ)
+          + ∑ j, w j * (g j ω * ε j ω) - xb ω * E ω := by
+    funext ω; exact cutGain_add_eq w μ (fun j => ε j ω) hw (s ω)
+  have i1 : Integrable (fun ω => ∑ j, w j * (g j ω - xb ω) * (μ j - wmean w μ)) P :=
+    integrable_finsetSum _ fun j _ =>
+      ((((hgL j).sub hxbL).integrable one_le_two).const_mul (w j)).mul_const _
+  have i2 : ∀ j, Integrable (fun ω => g j ω * ε j ω) P := fun j => (hgL j).integrable_mul (hε j)
+  have i2' : Integrable (fun ω => ∑ j, w j * (g j ω * ε j ω)) P :=
+    integrable_finsetSum _ fun j _ => (i2 j).const_mul (w j)
+  have i3 : Integrable (fun ω => xb ω * E ω) P := hxbL.integrable_mul hEL
+  have i12 : Integrable (fun ω => ∑ j, w j * (g j ω - xb ω) * (μ j - wmean w μ)
+      + ∑ j, w j * (g j ω * ε j ω)) P := i1.add i2'
+  rw [hpt, integral_sub i12 i3, integral_add i1 i2',
+    integral_finsetSum _ fun j _ => (i2 j).const_mul (w j)]
+  simp only [integral_const_mul]
+  congr 1
+  -- the price of the overall mean: `E[x̄·Σ wε] = E[(Σ wε)²]/W = Σ w² Var ε / W`
+  have hEm : P[E] = 0 := by
+    rw [hEdef, integral_finsetSum _ fun j _ => ((hε j).integrable one_le_two).const_mul (w j)]
+    simp [integral_const_mul, hm]
+  have hxbE : (fun ω => xb ω * E ω)
+      = fun ω => wmean w μ * E ω + E ω ^ 2 / ∑ j, w j := by
+    funext ω
+    simp only [hxbdef, hEdef, hxdef, wmean, mul_add, Finset.sum_add_distrib]
+    field_simp
+  have hVar : Var[E; P] = ∑ j, w j ^ 2 * Var[ε j; P] := by
+    have hfun : E = ∑ j, fun ω => w j * ε j ω := by
+      funext ω; simp [hEdef, Finset.sum_apply]
+    rw [hfun, IndepFun.variance_sum (fun j _ => (hε j).const_mul (w j))]
+    · exact Finset.sum_congr rfl fun j _ => variance_const_mul _ _ _
+    · intro j _ k _ hjk
+      exact (hind.indepFun hjk).comp (measurable_const.mul measurable_id)
+        (measurable_const.mul measurable_id)
+  rw [hxbE, integral_add ((hEL.integrable one_le_two).const_mul _)
+      (hEL.integrable_sq.div_const _), integral_const_mul, hEm, integral_div,
+    ← variance_of_integral_eq_zero hEL.aestronglyMeasurable.aemeasurable hEm, hVar]
+  ring
+
+/-- **Finding 101's identity** (noise variance `σ²/wⱼ`): the price of the overall mean is one
+noise unit, `E cutGain = E Σⱼ wⱼ(gⱼ - x̄)(μⱼ - μ̄) + Σⱼ wⱼ E[gⱼεⱼ] - σ²`. With
+`df = Σⱼ wⱼ E[gⱼεⱼ]/σ²` (Efron's degrees of freedom of the grouped fit), the gain's mean is the
+signal plus `σ²(df - 1)`. -/
+theorem integral_cutGain_of_variance [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ : J → ℝ)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0) (σ2 : ℝ)
+    (hvar : ∀ j, Var[ε j; P] = σ2 / w j)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j}) :
+    P[fun ω => cutGain w (fun j => μ j + ε j ω) (s ω)]
+      = P[fun ω => ∑ j, w j * (groupMean w (fun k => μ k + ε k ω) (s ω) j
+            - wmean w (fun k => μ k + ε k ω)) * (μ j - wmean w μ)]
+        + ∑ j, w j * P[fun ω => groupMean w (fun k => μ k + ε k ω) (s ω) j * ε j ω]
+        - σ2 := by
+  have hW : 0 < ∑ j, w j := Finset.sum_pos (fun j _ => hw j) univ_nonempty
+  rw [integral_cutGain w hw μ ε hind hmeas hε hm s hs]
+  congr 1
+  have : ∑ j, w j ^ 2 * Var[ε j; P] = σ2 * ∑ j, w j := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun j _ => by rw [hvar]; field_simp [(hw j).ne']
+  rw [this]; field_simp
+
+end Mean
 
 end CutCurse
 end Credibility

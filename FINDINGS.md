@@ -2403,7 +2403,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 101. **Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within
    0.02–0.04 noise units of the oracle on average, and a selection-adjusted hierarchical blend needs no choice at all
-   (numerical, S157; the identity behind it derived, no Lean yet).** Review lead L1, step 3, the open item of Finding 100.
+   (numerical, S157; the identity behind it in Lean: `CutCurse.cutGain_eq_sum_mul`, `CutCurse.integral_cutGain`).** Review lead L1, step 3, the open item of Finding 100.
    Same worlds as S156 (`n` = 20, 100 cohorts, equal volumes, normal noise `σ² = 1` known; normal levels `Z` = 0–0.9; two
    clusters 1–10σ apart, within spread 0 or σ²), data as two years of half volume. **Identity (any data, any selection):**
    for groups chosen from `x` and group means `gⱼ`, the between sum of squares is `B* = Σⱼ wⱼ gⱼ(xⱼ − x̄)` (pathwise:
@@ -2431,7 +2431,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Reading for practice: before grouping cohorts by their own estimates, either check the grouping on a held-out year or
    shrink the groups with the selection-adjusted credibility; both need no hand-set number (EH needs a test level).
    *General* only as the identity and the large-`n` normal formula; the rankings are S157's worlds (equal volumes, known
-   `σ²`, two groups). Literature: `studies/literature.md` §10bq. **Lean target** (distribution-free, a `CutCurse` file):
-   the pathwise `cutGain = Σⱼ wⱼ gⱼ(xⱼ − x̄)` and its expectation `E cutGain = E Σ wⱼ(gⱼ − x̄)(μⱼ − μ̄) + Σ wⱼE[gⱼεⱼ] − σ²`
-   for a selection measurable in `x`; the large-`n` normal formulas of Findings 100–101 would go in a `*Normal.lean` file.
+   `σ²`, two groups). Literature: `studies/literature.md` §10bq. **Lean** (distribution-free, `CutCurse`): pathwise
+   `cutGain = Σⱼ wⱼ gⱼ(xⱼ − x̄)` (`cutGain_eq_sum_mul`); in mean, for any measurable split and independent noise of mean 0,
+   `E cutGain = E Σ wⱼ(gⱼ − x̄)(μⱼ − μ̄) + Σ wⱼE[gⱼεⱼ] − Σ wⱼ² Var εⱼ / W` (`integral_cutGain`), `− σ²` when
+   `Var εⱼ = σ²/wⱼ` (`integral_cutGain_of_variance`). Open: the large-`n` normal formulas of Findings 100–101 (a
+   `*Normal.lean` file).
 

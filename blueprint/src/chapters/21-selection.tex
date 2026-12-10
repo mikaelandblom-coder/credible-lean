@@ -399,8 +399,59 @@ expectation, a floor that grows with the number of cohorts.
   (Finding 99).
 \end{remark}
 
+\begin{lemma}[The gain on signal plus noise, pathwise]\label{lem:cutGain_add_eq}
+  \lean{Credibility.CutCurse.cutGain_add_eq, Credibility.CutCurse.sum_mul_groupMean}
+  \leanok
+  \uses{thm:cutGain_eq_sum_mul}
+  For $x = \mu + e$ and every cut,
+  $\text{gain} = \sum_j w_j(g_j - \bar x)(\mu_j - \bar\mu) + \sum_j w_j g_j e_j
+  - \bar x\sum_j w_j e_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:cutGain_eq_sum_mul}
+  Theorem~\ref{thm:cutGain_eq_sum_mul} with $x_j - \bar x = (\mu_j - \bar\mu)
+  + e_j - \bar e$, $\sum_j w_j(\mu_j - \bar\mu) = 0$ and
+  $\sum_j w_j g_j = \sum_j w_j x_j$ (group means keep group totals).
+\end{proof}
+
+\begin{theorem}[The mean gain of a data-chosen cut]\label{thm:integral_cutGain}
+  \lean{Credibility.CutCurse.integral_cutGain, Credibility.CutCurse.abs_setMean_le,
+    Credibility.CutCurse.measurable_setMean_filter}
+  \leanok
+  \uses{lem:cutGain_add_eq}
+  Let $x = \mu + \varepsilon$ with fixed levels $\mu$ and independent noises of
+  mean $0$ and finite variance (any law), and let the cut be chosen measurably
+  (from $x$ or otherwise). Then
+  \[\mathbb E\,\text{gain} = \mathbb E\sum_j w_j(g_j - \bar x)(\mu_j - \bar\mu)
+    + \sum_j w_j\,\mathbb E[g_j\varepsilon_j]
+    - \frac{1}{W}\sum_j w_j^2\operatorname{Var}\varepsilon_j.\]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:cutGain_add_eq}
+  Integrate Lemma~\ref{lem:cutGain_add_eq}; group means are bounded by
+  $\sum_k|x_k|$, so all terms are integrable. With $\bar x = \bar\mu +
+  \frac1W\sum_j w_j\varepsilon_j$ the last term has mean
+  $\operatorname{Var}(\sum_j w_j\varepsilon_j)/W$.
+\end{proof}
+
+\begin{corollary}[Finding 101's identity]\label{cor:integral_cutGain_of_variance}
+  \lean{Credibility.CutCurse.integral_cutGain_of_variance}
+  \leanok
+  \uses{thm:integral_cutGain}
+  With $\operatorname{Var}\varepsilon_j = \sigma^2/w_j$, the last term is
+  $\sigma^2$: the mean gain is the signal plus $\sigma^2(\mathrm{df} - 1)$,
+  $\mathrm{df} = \sum_j w_j\,\mathbb E[g_j\varepsilon_j]/\sigma^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:integral_cutGain}
+  $\sum_j w_j^2\sigma^2/w_j = \sigma^2 W$.
+\end{proof}
+
 \begin{remark}[Finding 101: a selection-adjusted group credibility]\label{rem:cut_select}
-  \uses{cor:integral_cutGain_null_ge, thm:cutGain_eq_sum_mul}
+  \uses{cor:integral_cutGain_null_ge, thm:cutGain_eq_sum_mul, cor:integral_cutGain_of_variance}
   For groups chosen from the data, the between sum of squares is
   $B^* = \sum_j w_j g_j (x_j - \bar x)$ in every data set, so in mean it is
   the signal plus $\sigma^2(\mathrm{df} - 1)$, where
@@ -411,7 +462,9 @@ expectation, a floor that grows with the number of cohorts.
   within) gives a blend within $0.11\sigma^2$ of the best of
   Bühlmann--Straub and the cut in every world of S157; a held-out year
   (Theorem~\ref{thm:heldOutScore}) choosing between them does as well on
-  average. Derivation, not yet in Lean.
+  average. The identity is Theorem~\ref{thm:cutGain_eq_sum_mul} (pathwise) and
+  Corollary~\ref{cor:integral_cutGain_of_variance} (in mean, any noise law);
+  the rankings are S157's.
 \end{remark}
 
 \section{Merging when the gap looks small, under normal noise}
