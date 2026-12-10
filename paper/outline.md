@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 101 (i) (2026-12-10, Lean): a sentence where the adjusted group credibility appears: the ratio `Ẑ_G` has no mean under normal noise for a fixed cut (`E Ẑ_G = −∞`), so only its truncation at `0` is a usable estimator; truncated, it is biased up by ≈ 0.15 at the null and down away from it.
 - Finding 101 (2026-12-10, Lean): where the paper mentions the selection-adjusted group credibility, add that with `df` known the adjusted between sum of squares is unbiased for any noise law (`integral_cutGain_sub_df`, concordance), while `Ẑ_G` itself is not.
 - Finding 91 (vi) (2026-12-09, S152): §8.4 "Ultimates as pricing data": a pooled pattern's cost in a next-year price is the cohort means' own covariance, about 3.5× the reserving parameter error under the chain-ladder mean (paid example); a sentence with (v)'s, `\study{152}` if cited.
 - Finding 91 (v) (2026-12-09, S151): §8.4 "Ultimates as pricing data": the spurious shock from a pooled pattern has the sign of the triangle's dependence: positive under additive increments, negative under the chain-ladder mean (lognormal / Mack); the prediction error's factor is the same in both. A sentence, and `\study{151}` if cited.

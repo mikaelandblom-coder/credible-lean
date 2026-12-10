@@ -626,6 +626,132 @@ theorem integral_cutGain_sub_df [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w 
   field_simp
   ring
 
+/-- **Jensen for a reciprocal** (pathwise algebra plus the tangent line of `b ↦ 1/b`): for `B > 0`
+a.s., integrable together with `1/B`, and `c ≥ 0`, `E[1 - c/B] ≤ 1 - c/E B`. -/
+theorem integral_one_sub_div_le {B : Ω → ℝ} (hB : ∀ᵐ ω ∂P, 0 < B ω) (hBi : Integrable B P)
+    (hinv : Integrable (fun ω => (B ω)⁻¹) P) {c : ℝ} (hc : 0 ≤ c) :
+    P[fun ω => 1 - c / B ω] ≤ 1 - c / P[B] := by
+  have hfun : (fun ω => 1 - c / B ω) = fun ω => 1 - c * (B ω)⁻¹ := by
+    funext ω; rw [div_eq_mul_inv]
+  rw [hfun, integral_sub (integrable_const _) (hinv.const_mul c), integral_const, probReal_univ,
+    one_smul, integral_const_mul]
+  have hinvnn : 0 ≤ P[fun ω => (B ω)⁻¹] :=
+    integral_nonneg_of_ae (hB.mono fun ω h => (inv_pos.2 h).le)
+  rcases le_or_gt P[B] 0 with hm | hm
+  · have : c / P[B] ≤ 0 := div_nonpos_of_nonneg_of_nonpos hc hm
+    nlinarith [mul_nonneg hc hinvnn]
+  -- tangent line at `m = E B`: `1/b ≥ 2/m - b/m²`
+  set m := P[B] with hmdef
+  have htan : ∀ᵐ ω ∂P, 2 / m - B ω / m ^ 2 ≤ (B ω)⁻¹ := hB.mono fun ω hb => by
+    have key : (B ω)⁻¹ - (2 / m - B ω / m ^ 2) = (B ω - m) ^ 2 / (B ω * m ^ 2) := by
+      field_simp; ring
+    have : 0 ≤ (B ω - m) ^ 2 / (B ω * m ^ 2) := by positivity
+    linarith
+  have hlow : P[fun ω => 2 / m - B ω / m ^ 2] ≤ P[fun ω => (B ω)⁻¹] :=
+    integral_mono_ae ((integrable_const _).sub (hBi.div_const _)) hinv htan
+  have hval : P[fun ω => 2 / m - B ω / m ^ 2] = 1 / m := by
+    rw [integral_sub (integrable_const _) (hBi.div_const _), integral_const, probReal_univ,
+      one_smul, integral_div, ← hmdef]
+    field_simp; ring
+  rw [hval] at hlow
+  have : c / m ≤ c * P[fun ω => (B ω)⁻¹] := by
+    rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hlow hc
+  linarith
+
+/-- **The adjusted group credibility is biased downward** (distribution-free part of Finding 101,
+item (i)): for a measurably chosen cut with known `df ≥ 1` (`cutDf`), `B* > 0` a.s. and `1/B*`
+integrable, `E Ẑ_G ≤ 1 - σ²(df - 1)/E B* = S/(S + σ²(df - 1))`, `S` the mean between-group
+signal (`integral_cutGain_sub_df`). Jensen on `1/B*`; its size depends on the law of `B*`.
+Integrability of `1/B*` is a real condition: under normal noise and a cut fixed in advance it
+fails and `E Ẑ_G = -∞` (`CutCurseNormal`). -/
+theorem integral_adjGroupCred_le [Nonempty J] (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ : J → ℝ)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0) (σ2 : ℝ) (hσ : 0 < σ2)
+    (hvar : ∀ j, Var[ε j; P] = σ2 / w j)
+    (s : Ω → J → Prop) [∀ ω, DecidablePred (s ω)] (hs : ∀ j, MeasurableSet {ω | s ω j})
+    (hdf : 1 ≤ cutDf P w μ ε s σ2)
+    (hpos : ∀ᵐ ω ∂P, 0 < cutGain w (fun j => μ j + ε j ω) (s ω))
+    (hinv : Integrable (fun ω => (cutGain w (fun j => μ j + ε j ω) (s ω))⁻¹) P) :
+    P[fun ω => adjGroupCred σ2 (cutDf P w μ ε s σ2) (cutGain w (fun j => μ j + ε j ω) (s ω))]
+      ≤ 1 - σ2 * (cutDf P w μ ε s σ2 - 1)
+          / (P[fun ω => ∑ j, w j * (groupMean w (fun k => μ k + ε k ω) (s ω) j
+              - wmean w (fun k => μ k + ε k ω)) * (μ j - wmean w μ)]
+            + σ2 * (cutDf P w μ ε s σ2 - 1)) := by
+  have hint := integrable_cutGain (P := P) w hw (x := fun k ω => μ k + ε k ω)
+    (fun k => measurable_const.add (hmeas k)) (fun k => (memLp_const (μ k)).add (hε k)) s hs
+  have hmean := integral_cutGain_sub_df w hw μ ε hind hmeas hε hm σ2 hσ.ne' hvar s hs
+  rw [integral_sub hint (integrable_const _), integral_const, probReal_univ, one_smul] at hmean
+  have hEB : P[fun ω => cutGain w (fun j => μ j + ε j ω) (s ω)]
+      = P[fun ω => ∑ j, w j * (groupMean w (fun k => μ k + ε k ω) (s ω) j
+          - wmean w (fun k => μ k + ε k ω)) * (μ j - wmean w μ)]
+        + σ2 * (cutDf P w μ ε s σ2 - 1) := by linarith
+  rw [← hEB]
+  exact integral_one_sub_div_le hpos hint hinv
+    (mul_nonneg hσ.le (by linarith))
+
+omit [Fintype J] in
+/-- The optimism of one group mean: for a fixed group `G ∋ j` and independent noises of mean `0`,
+`E[ḡ_G εⱼ] = wⱼ Var εⱼ / W_G`. -/
+theorem integral_setMean_mul [Fintype J] (w : J → ℝ) (μ : J → ℝ) (ε : J → Ω → ℝ)
+    (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j)) (hε : ∀ j, MemLp (ε j) 2 P)
+    (hm : ∀ j, P[ε j] = 0) (G : Finset J) {j : J} (hj : j ∈ G) :
+    P[fun ω => setMean w (fun k => μ k + ε k ω) G * ε j ω]
+      = w j * Var[ε j; P] / ∑ k ∈ G, w k := by
+  classical
+  have hint : ∀ k, Integrable (fun ω => w k * μ k * ε j ω + w k * (ε k ω * ε j ω)) P := fun k =>
+    (((hε j).integrable one_le_two).const_mul _).add (((hε k).integrable_mul (hε j)).const_mul _)
+  have hfun : (fun ω => setMean w (fun k => μ k + ε k ω) G * ε j ω)
+      = fun ω => (∑ k ∈ G, (w k * μ k * ε j ω + w k * (ε k ω * ε j ω))) / ∑ k ∈ G, w k := by
+    funext ω
+    simp only [setMean, div_mul_eq_mul_div, Finset.sum_mul]
+    congr 1
+    exact Finset.sum_congr rfl fun k _ => by ring
+  have hterm : ∀ k ∈ G, P[fun ω => w k * μ k * ε j ω + w k * (ε k ω * ε j ω)]
+      = if k = j then w j * Var[ε j; P] else 0 := fun k _ => by
+    have i1 : Integrable (fun ω => w k * μ k * ε j ω) P :=
+      ((hε j).integrable one_le_two).const_mul _
+    have i2 : Integrable (fun ω => w k * (ε k ω * ε j ω)) P :=
+      ((hε k).integrable_mul (hε j)).const_mul _
+    rw [integral_add i1 i2, integral_const_mul, integral_const_mul, hm, mul_zero, zero_add]
+    split_ifs with hkj
+    · subst hkj
+      rw [variance_of_integral_eq_zero (hmeas k).aemeasurable (hm k)]
+      congr 1; exact integral_congr_ae (ae_of_all _ fun ω => by simp [sq])
+    · rw [(hind.indepFun hkj).integral_fun_mul_eq_mul_integral (hmeas k).aestronglyMeasurable
+        (hmeas j).aestronglyMeasurable, hm, zero_mul, mul_zero]
+  rw [hfun, integral_div, integral_finsetSum _ fun k _ => hint k, Finset.sum_congr rfl hterm,
+    Finset.sum_ite_eq' G j, ite_eq_left_iff.2 fun h => absurd hj h]
+
+/-- **A cut fixed in advance has two degrees of freedom** (distribution-free, Finding 101): for
+two nonempty groups, independent noises of mean `0` and variance `σ²/wⱼ`, `cutDf = 2`, so the
+adjusted group credibility of a fixed cut is `1 - σ²/B*` (ANOVA's). -/
+theorem cutDf_const (w : J → ℝ) (hw : ∀ j, 0 < w j) (μ : J → ℝ)
+    (ε : J → Ω → ℝ) (hind : iIndepFun ε P) (hmeas : ∀ j, Measurable (ε j))
+    (hε : ∀ j, MemLp (ε j) 2 P) (hm : ∀ j, P[ε j] = 0) (σ2 : ℝ) (hσ : σ2 ≠ 0)
+    (hvar : ∀ j, Var[ε j; P] = σ2 / w j) (s : J → Prop) [DecidablePred s]
+    (hA : ∃ j, s j) (hB : ∃ j, ¬ s j) :
+    cutDf P w μ ε (fun _ => s) σ2 = 2 := by
+  obtain ⟨jA, hjA⟩ := hA
+  obtain ⟨jB, hjB⟩ := hB
+  have hWA : 0 < ∑ k ∈ univ.filter s, w k :=
+    Finset.sum_pos (fun j _ => hw j) ⟨jA, by simpa using hjA⟩
+  have hWB : 0 < ∑ k ∈ univ.filter (fun k => ¬ s k), w k :=
+    Finset.sum_pos (fun j _ => hw j) ⟨jB, by simpa using hjB⟩
+  have hj : ∀ j, w j * P[fun ω => groupMean w (fun k => μ k + ε k ω) s j * ε j ω]
+      = if s j then w j * σ2 / ∑ k ∈ univ.filter s, w k
+        else w j * σ2 / ∑ k ∈ univ.filter (fun k => ¬ s k), w k := fun j => by
+    by_cases hsj : s j
+    · simp only [groupMean, hsj, ite_true]
+      rw [integral_setMean_mul w μ ε hind hmeas hε hm _ (by simpa using hsj), hvar]
+      field_simp [(hw j).ne']
+    · simp only [groupMean, hsj, ite_false]
+      rw [integral_setMean_mul w μ ε hind hmeas hε hm _ (by simpa using hsj), hvar]
+      field_simp [(hw j).ne']
+  rw [cutDf, Finset.sum_congr rfl fun j _ => hj j, Finset.sum_ite, ← Finset.sum_div,
+    ← Finset.sum_div, ← Finset.sum_mul, ← Finset.sum_mul]
+  field_simp
+  ring
+
 end Mean
 
 end CutCurse

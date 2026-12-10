@@ -2444,4 +2444,18 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    upward bias of the truncation `max(0, ·)` and (iii) the net sign, all depend on the law of `B*` (normal noise: a
    `*Normal.lean` target). (iv) `df` estimated by parametric bootstrap (S157's `df̂`) needs a noise family to simulate
    from; its error enters as `σ²(df̂ − df)` and is not covered by the identity.
+   **(i)–(iii) settled for a fixed cut** (2026-12-10, Lean `CutCurse`, `CutCurseNormal`): (i) Jensen proved as stated only
+   when `1/B*` is integrable: `E Ẑ_G ≤ 1 − σ²(df − 1)/E B* = S/(S + σ²(df − 1))`, `S` the mean signal
+   (`integral_adjGroupCred_le`, any noise law, `df ≥ 1`, `B* > 0` a.s.); the integrability hypothesis is needed, since
+   Lean's integral of a non-integrable function is `0`. A fixed cut has `df = 2` for any noise law (`cutDf_const`). Under
+   normal noise and a fixed cut, `B* = S_A²(1/W_A + 1/W_B)` with `S_A` normal of positive variance (`cutGain_eq_sq_mul`),
+   so `E[1/B*] = ∞` (`not_integrable_inv_cutGain_of_normal`) and `Ẑ_G = 1 − σ²/B*` has **no mean**: `E Ẑ_G = −∞`
+   (`not_integrable_adjGroupCred_of_normal`, `not_integrable_adjGroupCred_cutDf_of_normal`). The untruncated rule is
+   unusable in mean; only `max(0, Ẑ_G)` is. (ii)–(iii) for the truncation, derivation and numerics, not in Lean: with
+   `B*/σ² = (Z + δ)²`, `Z` standard normal, `E max(0, Ẑ_G) = E(1 − (Z + δ)⁻²)⁺`; at the null (`δ = 0`, target `0`) this is
+   `4(1 − Φ(1)) − 2φ(1) ≈ 0.151` (integration by parts, `∫₁^∞ φ(z)z⁻²dz = φ(1) − (1 − Φ(1))`), upward. Against the
+   ratio `δ²/(δ² + 1)` the net bias is `+0.151, −0.009, −0.198, −0.238, −0.191, −0.072, −0.008` at
+   `δ = 0, 0.5, 1, 1.5, 2, 3, 5` (quadrature, scratch script): upward only near the null, downward from `δ ≈ 0.5`.
+   Open (Lean target, exploration): the null value `4(1 − Φ(1)) − 2φ(1)` (needs `∫ φ/z²` on a half-line); the
+   data-chosen cut (`df > 2`) under normal noise, where `B*` is no longer a scaled `χ²₁`.
 

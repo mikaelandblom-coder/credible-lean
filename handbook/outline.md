@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 101 (i) (2026-12-10, Lean `CutCurse.integral_adjGroupCred_le`, `CutCurse.cutDf_const`, `CutCurse.not_integrable_adjGroupCred_of_normal`): watch-out for `Ẑ_G = 1 − σ²(df − 1)/B*`: Jensen `E Ẑ_G ≤ S/(S + σ²(df − 1))` when `1/B*` is integrable; a fixed cut has `df = 2`; under normal noise a fixed cut's `Ẑ_G` has no mean (`E = −∞`), use `max(0, Ẑ_G)` (null mean ≈ 0.151). Also its line in the appendix "Findings".
 - Finding 101 (2026-12-10, Lean `CutCurse.integral_cutGain_sub_df`): adjusted between sum of squares `E[B* − σ²(df − 1)] =` signal, `df = Σⱼ wⱼE[gⱼεⱼ]/σ²` known, any noise law; use it: group credibility `Ẑ_G = 1 − σ²(df − 1)/B*` after a data-chosen cut; watch-out: `Ẑ_G` itself (ratio, truncation) and a bootstrapped `df` are not covered. Also its line in the appendix "Findings".
 - Finding 84 (2026-12-06, numerical, no Lean): cross terms of the slice noise `S̄ⱼ,ₖₗ = σₖₗΣₜ√(ΔpₜₖΔpₜₗ)/(wⱼpⱼₖpⱼₗ)` and the per-pair count `nⱼ − 2 + R²/(VₖVₗ)`; watch-out: within-month noise is far too small on claim-count (case-reserve) data
 - Finding 85 (2026-12-06, numerical, no Lean): across-month noise `E[eⱼₐeⱼᵦ] = Λₐᵦcⱼ + Σₐᵦgⱼ` (regression for the noise scale) and the persistence test (lag-one correlation of within-month residuals, null mean `−Σ√(vₜvₜ₊₁)/V/(n − 1)`); watch-out: identified only when noise is not small next to Λ

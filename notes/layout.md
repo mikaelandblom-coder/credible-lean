@@ -38,7 +38,8 @@ to find which file holds a topic; each file's module docstring has the details a
 - Totals: `TotalRisk` (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging`, `KMeans`, `KMeansBridge`, `CrossFit` (held-out score of a
   chosen rule), `PreTestNormal` (merge iff the gap looks small, under normal noise), `CutCurse`
-  (the floor of a data-chosen cut, Finding 99).
+  (the floor of a data-chosen cut, Finding 99; mean gain and adjusted group credibility, Finding 101),
+  `CutCurseNormal` (under normal noise: a fixed cut's `Ẑ_G` has no mean, Finding 101).
 
 
 ## The app (`app/`, not Lean)
