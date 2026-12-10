@@ -11,6 +11,8 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-10
+- §8.3 "Choosing cohorts from the same data": the winner's curse of a data-chosen cut now has a floor (the best cut gains at least the squared mean absolute deviation, so with no groups it costs about (2/π)(n − 1) noise units), a statement that the hard cut loses to Bühlmann–Straub on a continuous spread of levels, and a correction (count the cut's degrees of freedom: mean gain = signal + σ²(df − 1)); the open line now asks for a uniform bound on the adjusted rule. Concordance entries for Findings 99 and 101.
 ## 2026-12-09
 - Novelty table: Poon and Lu (2015) now read in full (the missing pages supplied by the owner); no change to the claims.
 - §8.4: Riegel (2026) read in full (owner-supplied author copy); the sentence now says what the model does (market moments given, EM, helps for low-volatility triangles) instead of "abstract only".

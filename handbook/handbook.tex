@@ -1651,6 +1651,45 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
 \lean{Credibility.CrossFit.integral_heldOutScore_sub}
 \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
 
+\begin{result}[Floor of a data-chosen cut]\label{res:cutFloor}
+  Cohort estimates $x_j$ with volumes $w_j$, $W = \sum_j w_j$, $\bar x = \sum_j w_jx_j/W$. The
+  gain of a two-group cut, $\sum_j w_j(x_j - \bar x)^2 - \sum_j w_j(x_j - g_j)^2$ with $g_j$ the
+  group mean, is for the cut at $\bar x$ at least
+  \[
+    \Bigl(\sum_j w_j\,|x_j - \bar x|\Bigr)^2 \big/ W,
+  \]
+  in every data set. With no groups ($x_j = \varepsilon_j$, independent, mean $0$) the best cut
+  therefore gains in expectation at least $\bigl(\sum_j w_j(1 - w_j/W)E|\varepsilon_j|\bigr)^2/W$;
+  for $n$ equal volumes and normal noise of variance $\sigma^2$ per cohort that is
+  $(2/\pi)(n - 1)^2\sigma^2/n$.
+  \lean{Credibility.CutCurse.sq_sum_abs_le_cutGain}
+  \lean{Credibility.CutCurse.sq_sum_integral_abs_le}
+  \lean{Credibility.CutCurse.integral_cutGain_null_ge}
+\end{result}
+\use Judge a cut by its gain \emph{minus} this floor, not by the explained share.
+\begin{caveat}
+  With no groups the best cut costs about $(2/\pi)(n - 1)$ noise units, not the $1$ of a cut fixed in advance: neither the explained share nor the group credibility fitted on the chosen groups is evidence that groups exist (Finding 99). On a continuous spread of levels the cut's group means lose to plain Bühlmann--Straub by at least $0.23$ of the total variance per cohort at normal levels (Finding 100, numerical; a hierarchical blend on the cut does not fix it).
+\end{caveat}
+
+\begin{result}[Mean gain of a cut and its degrees of freedom]\label{res:cutDf}
+  For any cut chosen measurably from $x_j = \mu_j + \varepsilon_j$, with independent noises of
+  mean $0$ and $\Var\varepsilon_j = \sigma^2/w_j$, pathwise the gain is
+  $\sum_j w_j g_j(x_j - \bar x)$, and
+  \[
+    E\,\text{gain} = E\sum_j w_j(g_j - \bar x)(\mu_j - \bar\mu)
+      + \sum_j w_j E[g_j\varepsilon_j] - \sigma^2 .
+  \]
+  With $\mathrm{df} = \sum_j w_jE[g_j\varepsilon_j]/\sigma^2$ the grouped fit's degrees of freedom,
+  the between-group sum of squares $B^*$ has $E B^* = \text{signal} + \sigma^2(\mathrm{df} - 1)$.
+  \lean{Credibility.CutCurse.cutGain_eq_sum_mul}
+  \lean{Credibility.CutCurse.integral_cutGain}
+  \lean{Credibility.CutCurse.integral_cutGain_of_variance}
+\end{result}
+\use Group credibility selection-adjusted: $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$, within groups $1 - \sigma^2(n - \mathrm{df})/W$, with $\mathrm{df}$ estimated by bootstrap (Finding 101; the identity is proved, the rule is numerical).
+\begin{caveat}
+  ANOVA's $\mathrm{df} = 2$ holds for groups fixed in advance; for groups cut from the same estimates $\mathrm{df}$ is larger and $B^*$ is inflated by the noise.
+\end{caveat}
+
 % ===========================================================================
 \section{Monthly data}\label{sec:monthly}
 
