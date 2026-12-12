@@ -458,6 +458,37 @@ theorem UnbiasedMean.integral_eq {Ω : Type*} [MeasurableSpace Ω] {P : MeasureT
     (fun p _ => hZ p) (fun p _ => hm p) (fun p q _ _ => hc p q)]
   exact hE β
 
+/-- **An unbiased form vanishes on the design**: `f(Xβ) = 0` for every `β` (its expectation at
+means `Xβ` is `θ` for every `β`, and at `β = 0` too, so the part `quad Q (Xβ)` is zero). -/
+lemma UnbiasedMean.apply_mulVec_eq_zero {C : n → n → ℝ} {X : Matrix n B ℝ} {f : (n → ℝ) → ℝ}
+    {θ : ℝ} (h : UnbiasedMean C X f θ) (β : B → ℝ) : f (X *ᵥ β) = 0 := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  have h0 := hE 0
+  have hβ := hE β
+  rw [EcovMean_eq] at h0 hβ
+  simp only [Matrix.mulVec_zero, quad, Pi.zero_apply, mul_zero, sum_const_zero, add_zero] at h0
+  rw [← hQ]
+  unfold quad at hβ ⊢
+  linarith
+
+/-- **Misspecified means**: an unbiased form `f` (for `θ` under `C` and `X`) applied to random
+cells with covariances `C` and *any* means `μ`, not necessarily of the form `Xβ`, has expectation
+`θ + f(μ)`. Distribution-free. `integral_eq` is the case `μ = Xβ` (`apply_mulVec_eq_zero`). -/
+theorem UnbiasedMean.integral_eq_add {Ω : Type*} [MeasurableSpace Ω]
+    {P : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure P] {C : n → n → ℝ}
+    {X : Matrix n B ℝ} {f : (n → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C X f θ) (Z : n → Ω → ℝ)
+    (μ : n → ℝ) (hZ : ∀ p, MeasureTheory.MemLp (Z p) 2 P) (hm : ∀ p, ∫ ω, Z p ω ∂P = μ p)
+    (hc : ∀ p q, ProbabilityTheory.covariance (Z p) (Z q) P = C p q) :
+    ∫ ω, f (fun p => Z p ω) ∂P = θ + f μ := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  simp_rw [← hQ]
+  rw [integral_quad_of_mean Z C μ Q (fun _ => True) (fun _ _ _ => ⟨trivial, trivial⟩)
+    (fun p _ => hZ p) (fun p _ => hm p) (fun p q _ _ => hc p q), EcovMean_eq]
+  have h0 := hE 0
+  rw [EcovMean_eq] at h0
+  simp only [Matrix.mulVec_zero, quad, Pi.zero_apply, mul_zero, sum_const_zero, add_zero] at h0
+  rw [h0]
+
 /-! ### Cohort forms: linear forms on one cohort of `J × T`-indexed data
 
 A residual of a cohort mean, or a cohort mean itself, reads only the cells of one cohort `i`:
