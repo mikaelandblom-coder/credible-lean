@@ -66,9 +66,8 @@ A new extension then answers one line: which part, and which general result it i
 
 Order: U0 first (cheap, fixes navigation and checks this table); then the Lean steps U1–U4,
 one chat each, `lake build` after every change; U5–U6 last, when no other Lean chat runs, since
-moving files touches every import. Thesis-facing statements never change; only their proofs
-become `simpa using <general result>` (CLAUDE.md, Architecture). Nothing goes above the `K`
-level (no L² projections).
+moving files touches every import. Nothing goes above the `K` level (no L² projections).
+From 2026-12-12 the refactor steps follow §5 (health over compatibility): replace, don't twin.
 
 - **U0. The map** (Default, Sonnet). Classify every file and every Finding into parts A–G (a
   `Part` column in `notes/layout.md` and in the `FINDINGS.md` index); flag files that fit no part
@@ -235,3 +234,49 @@ The breadth stays: the extensions are the project's value. No statement is weake
 distributional assumption enters the core, Findings keep their numbers. The gain is that each
 extension reads as "a `K` in part A, priced by the general results of B–E", and that the next
 estimator, restricted rule or plug-in price is a corollary, not a file.
+
+## 5. Review after U0–U1: health over compatibility (owner, 2026-12-12)
+
+U0 and U1 got the mathematics right: one `Core.UnbiasedMean` and one Henderson III for any index,
+estimators that now hold for any noise table, one residual step for Shock, Crossed and Unequal.
+But they were done additively. Between the plan (`711964b`) and the Mathlib bump (`a279ec6`):
+Lean lines 42,768 → 45,039, theorems 2,112 → 2,254, open name clashes in `PROGRESS.md`'s backlog
+10/96 → 15/123. A unification that grows the code is a sign of twins:
+- every crossed estimator now has two theorems, `foo_unbiasedMean` (Core) and `foo_unbiasedX`
+  (the old `Model.UnbiasedX` form, kept as a corollary); the same in `Shock` and
+  `UnequalEstimation` (theorem counts 37 → 53, 27 → 53);
+- `LayerEstimation` keeps its old random-variable route (`cov_lin`, `integral_within_cohort`,
+  `withinS_unbiased`) beside the new Core instances (`withinSI_unbiased`, `lambdaHatI_unbiased`);
+- `Model.UnbiasedMean` survives as `Iff.rfl` to the Core one.
+
+The cause was the plan and the rules, not the chats: the plan said "keep as corollary",
+"statements unchanged", and CLAUDE.md's "Thesis-facing theorems keep their exact statements"
+was read as "every existing theorem is frozen".
+
+**What is frozen, what is not** (proposed CLAUDE.md wording, owner to approve):
+- *Frozen (the spec):* the mathematical claim of each thesis result (equation numbers in its
+  docstring), each Finding's claim and number, no weakening, no distributional assumption in the
+  core.
+- *Not frozen (the code):* the Lean form of a statement (which predicate, which index type, which
+  namespace), names, files, intermediate lemmas and extension theorems. A refactor states the
+  claim once, in its general form, and deletes the old form; blueprint, handbook, paper
+  concordance and app comments follow the new name (the check scripts find every broken link).
+  A thesis result keeps a declaration with its equation number only where the general statement
+  does not read as that equation.
+- *Measure:* a refactor commit reports Lean lines, theorem count and the backlog line of
+  `PROGRESS.md`; a step that grows them says why in its message.
+
+**Revised steps** (before U2):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file):
+  `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
+  `_unbiasedX`), `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` /
+  `SliceEstimation` (drop the random-variable route; `withinS_unbiased` from the Core instance via
+  `Core.UnbiasedMean.integral_eq`, as `lambdaHat_unbiased` already is), `Expectation` (delete
+  `Model.UnbiasedMean`, `UnbiasedX`, `UnbiasedCov` if nothing needs the `J × T` form). Repoint
+  about 30 references in blueprint, handbook and paper. Target: net fewer lines and theorems.
+- **U1d** (the open third part of U1): `Estimation` / `BuhlmannStraub` estimators and
+  `Hierarchical.unbiasedG_of` as Core instances, done the U1c way from the start.
+- **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
+  layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
+- **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical
+  chat; do it right after U1c, while few other chats run.
