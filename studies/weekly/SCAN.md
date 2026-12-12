@@ -64,6 +64,24 @@ Rate each kept paper (CLAUDE.md "Direction"):
 or *pre-empts* one of our Findings or the paper's "New here" list is the most valuable catch: flag
 it first.
 
+## 3b. Lean and Mathlib (added 2026-12-12)
+Read-only, no `lake`, no `.lean` edits (Default environment; `lean-lang.org` and
+`raw.githubusercontent.com` are allowed; `github.com` pages and the Mathlib changelog are not).
+1. Pin: `lean-toolchain` and the Mathlib `rev` in `lakefile.toml` (CLAUDE.md "Versions").
+2. Newest toolchain: `curl -s https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain`.
+3. Release notes of every Lean version after the pin up to the newest:
+   `https://lean-lang.org/doc/reference/latest/releases/v<X.Y.Z>/` (HTML: strip tags, keep
+   "Highlights" and "Breaking Changes"; a release candidate says so at the top).
+4. Mathlib: compare the files we lean on at the pin and at `master`
+   (`https://raw.githubusercontent.com/leanprover-community/mathlib4/<rev|master>/<path>.lean`;
+   e.g. `Mathlib/Analysis/Matrix/PosDef.lean`, `Mathlib/Analysis/Matrix/Order.lean`, and the
+   files named in `notes/layout.md` for matrices, `condExp`, Gaussians), and `diff` them.
+Report only what could make the formalization cleaner or break it: a lemma we proved ourselves
+that Mathlib now has (grep our `.lean` files for the name), a breaking change that touches our
+tactics (`simp`, `grind`, `positivity`, `omega`, docstring syntax), build-time gains. Never
+propose a bump on its own; a bump invalidates the build cache (CLAUDE.md). "Nothing relevant"
+is fine. A concrete item gets verdict **ACT** with a Lean-environment prompt.
+
 ## 4. Write the digest
 `studies/weekly/<today>.md`, readable on a phone, under about 60 lines:
 - Header: window, sources searched, counts (seen / read abstract / read in full).
@@ -71,6 +89,8 @@ it first.
   sentences, then the rating lines above.
 - **Also seen** (one line each, only WATCH and COMPARE).
 - **Skipped**: the count and the two most common reasons, not a list.
+- **Lean and Mathlib** (3-5 lines): pin vs newest toolchain, and the items from section 3b, or
+  "nothing relevant".
 - **Blocked or thin**: any host refused, any source that returned nothing.
 
 ## 5. Commit and report
