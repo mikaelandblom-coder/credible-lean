@@ -29,12 +29,12 @@ def Observed (f : (J × T → ℝ) → ℝ) : Prop :=
 `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)] = (1 - aᵢₜ - aⱼₜ)σᵢₜσⱼₜρᵢⱼ + σ²ᵢⱼρᵢⱼ`. The algebra holds
 for any `t`; `t ∈ Tᵢⱼ` is what makes both factors observed. -/
 theorem unbiased_dev (i j : J) {t : T} (_ht : t ∈ M.overlap i j) :
-    M.toModel.Unbiased
+    Core.UnbiasedMean M.toModel.cov (oneMean J T)
       (fun X => (X (i, t) - ∑ s ∈ M.obs i, M.a i s * X (i, s))
         * (X (j, t) - ∑ s ∈ M.obs j, M.a j s * X (j, s)))
       ((1 - M.a i t - M.a j t) * M.σ i t * M.σ j t * M.ρ i j + M.σ2 i j * M.ρ i j) := by
   have ha : ∀ k, ∑ s, M.a k s = 1 := M.sum_a_univ
-  refine (?_ : M.toModel.Unbiased (fun X => (X (i, t) - ∑ s, M.a i s * X (i, s))
+  refine (?_ : Core.UnbiasedMean M.toModel.cov (oneMean J T) (fun X => (X (i, t) - ∑ s, M.a i s * X (i, s))
     * (X (j, t) - ∑ s, M.a j s * X (j, s))) _).congr
     (fun X => by rw [M.sum_a_mul i (fun s => X (i, s)), M.sum_a_mul j (fun s => X (j, s))]) rfl
   -- Coefficients of `μₖₜ - μ̂ₖ`.
@@ -227,7 +227,7 @@ The residual-product step is `Core.unbiasedMean_mul` on two cohort forms whose c
 zero (levels and mean drop out); `tauHat` is the same on `μ̂ⱼ - Σᵢ xᵢμ̂ᵢ`, with expectation
 `Σₖ Σₗ yₖyₗ(Nₖₗ Sₖₗ/(wₖ*wₗ*) + τ²δₖₗ)`. These are the only unbiasedness theorems of
 this file: the thesis table is `N = σσρ` (`cov_eq_unequalCov`, `muCov_eq`: `muCov` is `σ²ᵢⱼρᵢⱼ`), and
-`Model.unbiased_of_mean` (`Estimation.lean`) turns a Core form there into `Model.Unbiased`. -/
+a Core form there is a statement at `Model.cov` after one `rw` (`Model.tauHatBS_unbiased_general`). -/
 
 section CoreForm
 
@@ -656,17 +656,6 @@ lemma cov_eq_unequalCov (p q : J × T) :
     have := Real.sqrt_pos.mpr (hw q.1 q.2)
     field_simp
   · simp [h]
-
-/-- **`Model.Unbiased` is `Core.UnbiasedMean`** for the table `unequalCov` at the thesis noise
-table and the design of one mean. -/
-theorem unbiased_iff_mean {f : (J × T → ℝ) → ℝ} {θ : ℝ} :
-    M.toModel.Unbiased f θ ↔
-      Core.UnbiasedMean (unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2)
-        (oneMean J T) f θ := by
-  have h : M.toModel.cov = unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
-    funext fun p => funext fun q => M.cov_eq_unequalCov sig hw hσ p q
-  unfold Model.Unbiased
-  rw [h]
 
 omit [Fintype J] [DecidableEq J] [Fintype T] in
 /-- The covariance of the noise of `μ̂ᵢ, μ̂ⱼ` at the thesis noise table is `σ²ᵢⱼρᵢⱼ` (eq. (37)). -/

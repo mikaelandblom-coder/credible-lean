@@ -163,7 +163,7 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   *Seventh part, `UnequalEstimation`, 2026-12-12:* every estimator is of the form, with no exception:
   the table is linear in `(N, τ²)` once the volumes `w` are known (`unequalCov_eq_linCov`; raw table
   `unequalCov`, for **any** real noise table `N` and `τ²`, the thesis being `Nᵢⱼ = σᵢσⱼρᵢⱼ`,
-  `unbiased_iff_mean`) and the mean is one number (`oneMean`). Observed periods `Tⱼ ⊆ T` cost
+  `cov_eq_unequalCov`) and the mean is one number (`oneMean`). Observed periods `Tⱼ ⊆ T` cost
   nothing: the table lives on all of `J × T`, and the cohort forms (`aw`, `cRes`) have zero
   coefficients outside `Tⱼ`. `qHat`, `sigRhoHat`, `cHat`, `commonCovHat`, `rhoPooled`, `tauHat`,
   `KHat`, `sigCommon`, `cHatCommon`, `tauHatCommon` are `Core.UnbiasedMean (unequalCov w N τ²)
@@ -175,7 +175,7 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   forms. `tauHat` needs only `w** − Σ wⱼ*²/w** ≠ 0` (`wall_sub_ne_zero`: `J ≥ 2`) and no symmetry of
   `N` (`tau_alg`: `Σⱼ xⱼ(E dⱼ² − cⱼ) = τ²(1 − Σ xₖ²)` for any noise covariances). The
   thesis form of each (`Unequal.*_unbiased`, `Model.*_unbiased`) was deleted in U1c: the thesis table is
-  `N = σσρ` (`unbiased_iff_mean`, `cov_eq_unequalCov`);
+  `N = σσρ` (`cov_eq_unequalCov`);
   `muCov_eq`: `Sᵢⱼ/(wᵢ*wⱼ*)·Nᵢⱼ = σ²ᵢⱼρᵢⱼ` (`σ2ρ_special`). `unbiased_dev` (any `σ`, not the
   special case) is untouched: its table is `M.cov` with general `σ`, not `unequalCov`.
   Lifted to `CoreHenderson`: `Core.cohortForm`, `sum_cohortForm_mul`, `sum_cohortForm`,
@@ -275,8 +275,8 @@ was read as "every existing theorem is frozen".
 - **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation`, `SliceEstimation` and `Expectation` done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
   `_unbiasedX`), `Shock`, `UnequalEstimation` + `Estimation` (the `Unequal.*_unbiased` and
-  `Model.*_unbiased` twins are gone; `Model.unbiased_of_mean` takes a Core form at the thesis table
-  back to `Model.Unbiased` for `Hierarchical.lean` and `tauHatBS_unbiased_*` until U1d), `LayerEstimation` /
+  `Model.*_unbiased` twins are gone; `Model.unbiased_of_mean` was the bridge for `Hierarchical.lean` and
+  `tauHatBS_unbiased_*` until U1d), `LayerEstimation` /
   `SliceEstimation` (`Cells.withinS_unbiased` and `Slices.sigmaHat_unbiased`, `lambdaHat_unbiased`
   from the Core instances via `Core.UnbiasedMean.integral_eq`; the `Slices` moment route deleted,
   `Slices.vtot_pos` merged into `LayerEstimation.vtot_pos`. Kept: `Hetero`'s moment lemmas, which
@@ -284,12 +284,15 @@ was read as "every existing theorem is frozen".
   table has a `Λⱼ`, `Sⱼ` per cohort. Open: a per-cohort `layerCov` would let `Hetero.withinS_integral`
   be a Core statement too, and then `Cells.withinS_unbiased` its case; design question for a
   refactor chat), `Expectation` (done:
-  `Model.UnbiasedMean`, `UnbiasedCov` and their lemmas are gone; `Model.Unbiased` and `Unbiasedφ`/`UnbiasedG` are
+  `Model.UnbiasedMean`, `UnbiasedCov` and their lemmas are gone; `Unbiasedφ`/`UnbiasedG` are
   `Core.UnbiasedMean` at `oneMean J T`; `Model.unbiasedMean_diff_mul` and `unbiasedMean_add_design` stay for
   `FactorEstimation` / `FactorHenderson`; `UnbiasedX` was already gone). Repoint
   about 30 references in blueprint, handbook and paper. Target: net fewer lines and theorems.
-- **U1d** (the open third part of U1): `Estimation` / `BuhlmannStraub` estimators and
-  `Hierarchical.unbiasedG_of` as Core instances, done the U1c way from the start.
+- **U1d** (done 2026-12-12): `tauHatBS_unbiased_*`, `unbiased_dev`,
+  `Hierarchical.unbiasedG_of`, `sigRhoHat_unbiasedG`, `tauHat_unbiasedG`, `pairHat_unbiased` are stated as
+  `Core.UnbiasedMean M.cov (oneMean J T)`; `Model.unbiased_of_mean`, `Unequal.unbiased_iff_mean` and the
+  `Model.Unbiased` wrapper are deleted (one `rw [hcov]` with `hcov : M.cov = unequalCov …` per proof).
+  `Model.unbiased_mul` stays, in Core form.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical

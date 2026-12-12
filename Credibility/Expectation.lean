@@ -14,7 +14,7 @@ Unbiasedness is the Core's `Core.UnbiasedMean` (`CoreHenderson`, any index type,
 used for data indexed by `J × T`: with one mean it is the design `oneMean J T`, and the
 tools (`unique`, `congr`, linearity, `unbiasedMean_mul`, `integral_eq`) are the Core ones
 (`notes/unification.md` §3 U1, §5 U1c). Here: the thesis table `C = obsCov`, eq. (16)
-(`Model.E`, `Model.Unbiased`); the hierarchical bridges (`Hierarchical.lean`) use other
+(`Model.E`, `Core.UnbiasedMean M.cov (oneMean J T)`); the hierarchical bridges (`Hierarchical.lean`) use other
 tables. `Moments.lean` shows that `Model.E` is the actual expectation for any random
 variables with the moments of eq. (15) (`Noise.integral_quad`), a case of
 `integral_quad_of_cov` below.
@@ -117,15 +117,10 @@ lemma E_congr (μ : ℝ) {Q Q' : J × T → J × T → ℝ} (h : ∀ X, quad Q X
     M.E μ Q = M.E μ Q' :=
   Ecov_congr M.cov_symm μ h
 
-/-- `f` is unbiased for `θ`: a quadratic form in the data whose expectation is
-`θ` whatever the mean `μ`. -/
-def Unbiased (f : (J × T → ℝ) → ℝ) (θ : ℝ) : Prop :=
-  Core.UnbiasedMean M.cov (oneMean J T) f θ
-
 /-- The product of two linear forms, the first with coefficients summing to `0`
 (so the mean `μ` drops out), has expectation `cov(ℓᵀX, mᵀX)`. -/
 lemma unbiased_mul (ℓ m : J × T → ℝ) (hℓ : ∑ p, ℓ p = 0) :
-    M.Unbiased (fun X => (∑ p, ℓ p * X p) * (∑ q, m q * X q))
+    Core.UnbiasedMean M.cov (oneMean J T) (fun X => (∑ p, ℓ p * X p) * (∑ q, m q * X q))
       (∑ p, ∑ q, ℓ p * m q * M.obsCov p.1 q.1 p.2 q.2) :=
   Core.unbiasedMean_mul M.cov (oneMean J T) ℓ m ((oneMean_mulVec_eq_zero ℓ).2 hℓ)
 

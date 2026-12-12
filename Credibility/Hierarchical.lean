@@ -717,7 +717,7 @@ lemma EG_eq (φ μ : ℝ) (Q : J × T → J × T → ℝ) :
 /-- Bridge 5: an estimator unbiased for `θ` in the thesis model has, with group
 levels, expectation `θ - φτ²(Σⱼ f(1_{j}) - Σ_g f(1_g))`: evaluate it on the
 noise-free cohort and group patterns. -/
-theorem unbiasedG_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : M.Unbiased f θ) (φ : ℝ) :
+theorem unbiasedG_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : Core.UnbiasedMean M.cov (oneMean J T) f θ) (φ : ℝ) :
     M.UnbiasedG grp φ f
       (θ - φ * M.τ2 * ∑ j, f (grpData id j) + φ * M.τ2 * ∑ g, f (grpData grp g)) := by
   obtain ⟨Q, hQ, hE⟩ := hf
@@ -802,9 +802,12 @@ within a cohort. -/
 theorem sigRhoHat_unbiasedG (hT : 2 ≤ Fintype.card T) (φ : ℝ) (i j : J) :
     M.UnbiasedG grp φ (fun X => sigRhoHat w X i j) (M.σ2 i j * M.ρ i j) := by
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  have h := M.unbiasedG_of grp (M.unbiased_of_mean sig hw hσ
-    ((M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (M.toUnequal_den_ne hw hT i j)).congr
-      (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ i j))) φ
+  have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
+    funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
+  have h := M.unbiasedG_of grp (by
+    rw [hcov]
+    exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (M.toUnequal_den_ne hw hT i j)).congr
+      (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ i j)) φ
   simpa [sigRhoHat_grpData _ hw] using h
 
 /-- Bridge 5: with group levels, `E τ̂² = τ² - φτ²·π`, with `π` the weighted
@@ -814,10 +817,13 @@ share of same-group pairs (`withinShare`, weights `wⱼ*`). `τ̂²` averages
 theorem tauHat_unbiasedG (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) (φ : ℝ) :
     M.UnbiasedG grp φ (tauHat w) (M.τ2 - φ * M.τ2 * withinShare grp (wtot w)) := by
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  have h := M.unbiasedG_of grp (M.unbiased_of_mean sig hw hσ
-    ((M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT)
+  have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
+    funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
+  have h := M.unbiasedG_of grp (by
+    rw [hcov]
+    exact (M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT)
       (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
-      (fun X => M.toUnequal_tauHat hw X) rfl)) φ
+      (fun X => M.toUnequal_tauHat hw X) rfl) φ
   convert h using 1
   rw [← sum_tauHat_grpData grp hJ hw]
   ring
@@ -866,7 +872,7 @@ theorem KHat_unbiasedG_iff (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card 
 /-- In the thesis model the pair estimator is unbiased for `2τ²` (`i ≠ j`):
 `E(μ̂ᵢ - μ̂ⱼ)² = Kᵢᵢ + Kⱼⱼ - 2Kᵢⱼ`. -/
 theorem pairHat_unbiased (hT : 2 ≤ Fintype.card T) {i j : J} (hij : i ≠ j) :
-    M.Unbiased (fun X => pairHat w X i j) (2 * M.τ2) := by
+    Core.UnbiasedMean M.cov (oneMean J T) (fun X => pairHat w X i j) (2 * M.τ2) := by
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
   have ha := M.a_special sig hw hσ
   have hW : ∀ k, (∑ t, w k t) / wtot w k = 1 := fun k => div_self (wtot_pos hw k).ne'
@@ -888,13 +894,16 @@ theorem pairHat_unbiased (hT : 2 ≤ Fintype.card T) {i j : J} (hij : i ≠ j) :
       Finset.sum_sub_distrib, Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq',
       Finset.mem_univ, ite_true, K]
     ring
-  have hsq : M.Unbiased (fun X => (muHat w X i - muHat w X j) ^ 2)
+  have hsq : Core.UnbiasedMean M.cov (oneMean J T) (fun X => (muHat w X i - muHat w X j) ^ 2)
       (M.K i i + M.K j j - M.K i j - M.K j i) :=
     (M.unbiased_mul ℓ ℓ hsum).congr (fun X => by rw [hlin, sq]) hcov
-  have hs : ∀ k l, M.Unbiased (fun X => sigRhoHat w X k l) (M.σ2 k l * M.ρ k l) := fun k l =>
-    M.unbiased_of_mean sig hw hσ
-      ((M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ k l (M.toUnequal_den_ne hw hT k l)).congr
-        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ k l))
+  have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
+    funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
+  have hs : ∀ k l, Core.UnbiasedMean M.cov (oneMean J T) (fun X => sigRhoHat w X k l)
+      (M.σ2 k l * M.ρ k l) := fun k l => by
+    rw [hcov]
+    exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ k l (M.toUnequal_den_ne hw hT k l)).congr
+        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ k l)
   refine (hsq.add ((((hs i i).add (hs j j)).add ((hs i j).const_mul (-2))).const_mul (-1))).congr
     (fun X => by simp only [pairHat]; ring) ?_
   have hσ2 : M.σ2 j i = M.σ2 i j := by

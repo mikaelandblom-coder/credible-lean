@@ -16,7 +16,7 @@ proved once for any symmetric $C$.
 \begin{definition}[Expectation of quadratic estimators]\label{def:unbiased}
   \lean{Credibility.Model.quad, Credibility.Model.Ecov,
         Credibility.Model.cov, Credibility.Model.mom2,
-        Credibility.Model.E, Credibility.Model.Unbiased}
+        Credibility.Model.E}
   \leanok
   \uses{def:obsCov}
   $\mathbb{E}^C_\mu\bigl[\sum_{p,q} Q_{pq}\mu_p\mu_q\bigr] =
@@ -219,7 +219,7 @@ proved once for any symmetric $C$.
 \begin{corollary}[Estimation, \eqth{37}--\eqth{41}]\label{cor:estimation}
   \lean{Credibility.Model.unbiased_dev, Credibility.Model.a_special,
         Credibility.Model.σ2ρ_special, Credibility.Model.sigRhoHat_self,
-        Credibility.Model.unbiased_of_mean, Credibility.Model.toUnequal_muCov}
+        Credibility.Model.toUnequal_muCov}
   \leanok
   \uses{def:estimators, def:unbiased, def:K}
   \begin{enumerate}
@@ -247,8 +247,9 @@ proved once for any symmetric $C$.
   $T_{ij} = T$, the count $n_{ij}$ is $T - 2$, and $T \ge 2$ makes every denominator
   positive (Lemma~\ref{lem:U_estimators_full}). The unbiasedness is the Core form of
   Theorem~\ref{thm:U_core} at $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ (there is no separate
-  statement for the full model); \texttt{unbiased\_of\_mean} turns it into
-  \texttt{Model.Unbiased} for the estimators below.
+  statement for the full model); the estimators below are stated as
+  \texttt{Core.UnbiasedMean M.cov (oneMean J T)}, one \texttt{rw} from it
+  (\texttt{M.cov} is \texttt{unequalCov} at that table).
 \end{proof}
 
 \begin{corollary}[One common covariance or correlation, PLAN G1]\label{cor:pooled}

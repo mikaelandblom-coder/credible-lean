@@ -126,7 +126,7 @@ the `τ̂²` and `K̂ᵢⱼ` formulas are the thesis ones with the new `wⱼ*`, 
 `E[ℓᵀX mᵀX] = ℓᵀK̄m` for `Σℓ = 0`, so it goes through. Hypotheses: `J ≥ 2`
 and `D > 0` for every pair with `Tᵢⱼ ≠ ∅` (in particular `|Tⱼ| ≥ 2` for all `j`).
 
-**Only observed data.** Lean reuses `Model.Unbiased`, which puts a (latent)
+**Only observed data.** Lean reuses `Core.UnbiasedMean M.cov (oneMean J T)`, which puts a (latent)
 value in every cell `(j, t) ∈ J × T`. To make sure no estimator peeks at a
 cell outside `Tⱼ`, `Unequal.Observed f` says `f` depends only on the
 observed cells, and `KHat_observed` checks it for `K̂`. The expectations then

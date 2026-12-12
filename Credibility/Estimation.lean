@@ -12,9 +12,10 @@ The thesis observes every cohort in every period: this is `Unequal` with `Tⱼ =
 thesis noise table in `UnequalEstimation.lean` (`Unequal.sigRhoHat_unbiasedMean`, `cHat_`,
 `tauHat_`, `KHat_`, `qHat_`, `commonCovHat_`, `rhoPooled_`, `cHatCommon_`, `tauHatCommon_`): with
 `Tⱼ = T` and `T ≥ 2` every denominator is nonzero (`toUnequal_den_ne`), and `J ≥ 2` makes
-`w** - Σⱼ wⱼ*²/w**` nonzero (`Unequal.wall_sub_ne_zero`). `unbiased_of_mean` takes such a form
-back to `Model.Unbiased` for the files that still use that notion (`tauHatBS_unbiased_*`,
-`Hierarchical.lean`).
+`w** - Σⱼ wⱼ*²/w**` nonzero (`Unequal.wall_sub_ne_zero`). The statements here (`unbiased_dev`,
+`tauHatBS_unbiased_*`) and in `Hierarchical.lean` are `Core.UnbiasedMean M.cov (oneMean J T)` too:
+`M.cov` is `unequalCov` at the thesis noise table (`Unequal.cov_eq_unequalCov`), so a Core form
+there is one `rw` away.
 
 Data are indexed by `p = (j, t) : J × T`.
 -/
@@ -29,7 +30,8 @@ variable (M : Model J T)
 /-- The display before (37): `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)] = (1 - aᵢₜ - aⱼₜ)σᵢₜσⱼₜρᵢⱼ + σ²ᵢⱼρᵢⱼ`,
 for any `σⱼₜ`. -/
 theorem unbiased_dev (i j : J) (t : T) :
-    M.Unbiased (fun X => (X (i, t) - ∑ s, M.a i s * X (i, s)) * (X (j, t) - ∑ s, M.a j s * X (j, s)))
+    Core.UnbiasedMean M.cov (oneMean J T)
+      (fun X => (X (i, t) - ∑ s, M.a i s * X (i, s)) * (X (j, t) - ∑ s, M.a j s * X (j, s)))
       ((1 - M.a i t - M.a j t) * M.σ i t * M.σ j t * M.ρ i j + M.σ2 i j * M.ρ i j) := by
   have : Nonempty T := ⟨t⟩
   refine (M.toUnequal.unbiased_dev i j (t := t) (by simp [Unequal.overlap, toUnequal])).congr
@@ -157,15 +159,6 @@ lemma toUnequal_den_ne [Nonempty T] (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintyp
 variable {w} (sig : J → ℝ) (hw : ∀ j t, 0 < w j t) (hσ : ∀ j t, M.σ j t = sig j / √(w j t))
 include hw hσ
 
-/-- **The thesis model is the Core form at the thesis noise table.** With `σⱼₜ = σⱼ/√wⱼₜ` the
-covariance of `M` is `unequalCov` at `Nᵢⱼ = σᵢσⱼρᵢⱼ` (`Unequal.cov_eq_unequalCov`), so a
-`Core.UnbiasedMean` statement there (`Unequal.sigRhoHat_unbiasedMean`, `tauHat_unbiasedMean`, …)
-is `M.Unbiased`. -/
-theorem unbiased_of_mean [Nonempty T] {f : (J × T → ℝ) → ℝ} {θ : ℝ}
-    (h : Core.UnbiasedMean (Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2)
-      (oneMean J T) f θ) : M.Unbiased f θ :=
-  (M.toUnequal.unbiased_iff_mean sig hw hσ).2 h
-
 /-- The noise covariance of `μ̂ᵢ, μ̂ⱼ` at the thesis table is `σ²ᵢⱼρᵢⱼ` (eq. (37)): the value of the
 Core forms (`Unequal.sigRhoHat_unbiasedMean`, …) is the thesis value. -/
 lemma toUnequal_muCov [Nonempty T] (i j : J) :
@@ -212,7 +205,7 @@ theorem sigRhoHat_self (X : J × T → ℝ) (j : J) :
 `D = w** - Σᵢ wᵢ*²/w**`, for any correlations and base variances. Proof: it differs from the
 thesis estimator (39) by `(Σⱼ wⱼ*ĉⱼ - (J - 1)σ̂²)/D`. -/
 theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) :
-    M.Unbiased (tauHatBS w) (M.τ2 + 1 / (wall w - ∑ i, wtot w i ^ 2 / wall w)
+    Core.UnbiasedMean M.cov (oneMean J T) (tauHatBS w) (M.τ2 + 1 / (wall w - ∑ i, wtot w i ^ 2 / wall w)
       * ((∑ j, wtot w j * ∑ i, ((if i = j then 1 else 0) - wtot w i / wall w)
           * (M.σ2 i j * M.ρ i j))
         + -(((Fintype.card J : ℝ) - 1) / Fintype.card J)
@@ -233,20 +226,23 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
   -- The Core forms of `Unequal` at the full model (`Tⱼ = T`), at the thesis noise table.
   have hden := M.toUnequal_den_ne hw hT
   have hμ := M.toUnequal_muCov sig hw hσ
-  have hs : ∀ i j, M.Unbiased (fun X => sigRhoHat w X i j) (M.σ2 i j * M.ρ i j) := fun i j =>
-    M.unbiased_of_mean sig hw hσ
-      ((M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (hden i j)).congr
-        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (hμ i j))
-  have hc : ∀ j, M.Unbiased (fun X => cHat w X j)
-      (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := fun j =>
-    M.unbiased_of_mean sig hw hσ
-      ((M.toUnequal.cHat_unbiasedMean w hw _ _ hden j).congr
+  have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
+    funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
+  have hs : ∀ i j, Core.UnbiasedMean M.cov (oneMean J T) (fun X => sigRhoHat w X i j)
+      (M.σ2 i j * M.ρ i j) := fun i j => by
+    rw [hcov]
+    exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (hden i j)).congr
+        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (hμ i j)
+  have hc : ∀ j, Core.UnbiasedMean M.cov (oneMean J T) (fun X => cHat w X j)
+      (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := fun j => by
+    rw [hcov]
+    exact (M.toUnequal.cHat_unbiasedMean w hw _ _ hden j).congr
         (fun X => by simp only [Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl)
-        (sum_congr rfl fun i _ => by rw [hμ, M.toUnequal_wtot, M.toUnequal_wall]))
-  have hτ : M.Unbiased (tauHat w) M.τ2 :=
-    M.unbiased_of_mean sig hw hσ
-      ((M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
-        (fun X => M.toUnequal_tauHat hw X) rfl)
+        (sum_congr rfl fun i _ => by rw [hμ, M.toUnequal_wtot, M.toUnequal_wall])
+  have hτ : Core.UnbiasedMean M.cov (oneMean J T) (tauHat w) M.τ2 := by
+    rw [hcov]
+    exact (M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
+        (fun X => M.toUnequal_tauHat hw X) rfl
   exact (hτ.add
     (((Core.UnbiasedMean.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
       ((Core.UnbiasedMean.sum univ fun j _ =>
@@ -271,7 +267,7 @@ of eq. (13) is unbiased not for `τ²` but for `τ² - c̄`, where
 between cohort means. So positively correlated cohorts make it low. -/
 theorem tauHatBS_unbiased_corr (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) {s : ℝ}
     (hs : ∀ j, sig j = s) :
-    M.Unbiased (tauHatBS w) (M.τ2
+    Core.UnbiasedMean M.cov (oneMean J T) (tauHatBS w) (M.τ2
       - (∑ p ∈ (univ : Finset J).offDiag, wtot w p.1 * wtot w p.2 * (M.σ2 p.1 p.2 * M.ρ p.1 p.2))
         / ∑ p ∈ (univ : Finset J).offDiag, wtot w p.1 * wtot w p.2) := by
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
@@ -318,7 +314,7 @@ base variance `σⱼ = s` (the Bühlmann–Straub model), the classical `τ̂²`
 case `c̄ = 0` of `tauHatBS_unbiased_corr`. -/
 theorem tauHatBS_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
     (hρ : ∀ i j, i ≠ j → M.ρ i j = 0) (s : ℝ) (hs : ∀ j, sig j = s) :
-    M.Unbiased (tauHatBS w) M.τ2 := by
+    Core.UnbiasedMean M.cov (oneMean J T) (tauHatBS w) M.τ2 := by
   refine (M.tauHatBS_unbiased_corr sig hw hσ hT hJ hs).congr (fun _ => rfl) ?_
   rw [sum_eq_zero fun p hp => by rw [hρ p.1 p.2 (mem_offDiag.mp hp).2.2]; ring]
   simp
