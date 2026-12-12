@@ -2533,13 +2533,18 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (`predMse_weight`) and nothing linear does better (`weight_optimal`); `K = L + diag(r) ≻ 0` with `L = BDBᵀ` the
    shock in its innovations (`K_posDef`). **Reading off the weights:** `g_T(s) = k_sΦ(s,T)Π_{s<u<T}(1 − k_u)`
    (`weight_eq_prod`), a discounted credibility sequence, `≥ 0` whenever every `φ_t ≥ 0` (`weight_nonneg`).
-   **Against Finding 25 and Pinquet (2020):** negative per-period weights need `φ < 0` (weights then alternate), a
-   second state dimension (AR(p), Pinquet's case) or several cohorts (Finding 25's two-cohort example is a cross-cohort
-   effect). A level plus an AR(1) shock on one series (a two-dimensional state, known mean, unequal volumes) gave no
-   negative weight in 20 000 random worlds (`N ≤ 8`, numerical, not proved). **What is new against the literature**
-   (`studies/literature.md` §10c): the recursion itself is Gerber–Jones / De Jong–Zehnwirth; new here is the
-   machine-checked equivalence with the repo's closed-form BLUP in `K = L + N` form, the explicit weight formula and
-   the sign result. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (done: Finding 104), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
+   **Against Finding 25 and Pinquet (2020)** (read in full, `studies/literature.md` §10bs): negative per-period weights need
+   `φ < 0` (weights then alternate), a second state dimension (AR(p): Pinquet's Props. 6-7 give the exact condition for
+   `p = 2`, all `φ_h ≥ 0`, and a sufficient one for `p ≥ 3`; a negative `φ_h` gives a negative weight at large volume) or
+   several cohorts (Finding 25's two-cohort example is a cross-cohort effect). **The sign result for a stationary scalar
+   AR(1) with `φ ≥ 0` and any unequal volumes is Pinquet's Props. 1, 3 (M-matrix argument); a level plus a stationary AR(1)
+   shock on one series (a two-dimensional state, known mean) is his Prop. 8, stationary law, proof in his online appendix
+   (not seen).** Our 20 000-world check agrees with it. **What is new against the literature**
+   (`studies/literature.md` §10c, §10bs): the recursion itself is Gerber-Jones / De Jong-Zehnwirth; new here is the
+   machine-checked equivalence with the repo's closed-form BLUP in `K = L + N` form, the explicit weight formula (Pinquet
+   has no Kalman form) and the sign result **for time-varying `φ_t`, `q_t`, which includes the non-stationary random walk
+   (Pinquet assumes stationarity)**; the sign result itself in the stationary case is not new. Pinquet does not treat
+   several cohorts or a vector state. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (done: Finding 104), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
    (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
