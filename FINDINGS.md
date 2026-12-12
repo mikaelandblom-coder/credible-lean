@@ -107,7 +107,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
 | 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
-| 105 | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | numerical |
+| 105 | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2566,7 +2566,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 105. **A cohort's error given its own level is `z + (1 − z)ξ²` times the average error; the naive interval covers
    central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, with any noise law (derived by hand, simulated,
-   S159; ratio proved in Lean, coverage not)** (2026-12-12, review lead L4, first step; `studies/runs/cohort-intervals.js`,
+   S159; ratio and normal-noise coverage formula proved in Lean, the simulated coverages not)** (2026-12-12, review lead L4, first step; `studies/runs/cohort-intervals.js`,
    `studies/literature.md` §10bt). **Statement.** Take the base model with `E x̄ⱼ = θⱼ`, `Var x̄ⱼ = Dⱼ`, level
    variance `τ²`, `z = τ²/(τ² + D)`, a fixed collective mean `μ` and `ξ = (θⱼ − μ)/τ`. The thesis-side MSE averages
    over the levels: `E_unc(blend − θⱼ)² = zD = (1 − z)τ²`. Given the level, `Core.integral_sq_blend_given_level`
@@ -2575,7 +2575,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    have mean `μ` and variance `τ²`. Only second moments are used. With estimated parameters the collective mean adds
    `(1 − z)²τ²/Σz` to both. **Under normal noise** (distribution layer; known parameters) the error given `θⱼ` is
    `N(−(1 − z)(θⱼ − μ), z²D)`, so the interval `blend ± 1.96√(zD)` covers with probability
-   `Φ(1.96/√z − b) − Φ(−1.96/√z − b)`, `b = √((1 − z)/z)·|ξ|`: it is 95% only on average over `ξ ~ N(0, 1)`, 99.8% at
+   `Φ(1.96/√z − b) − Φ(−1.96/√z − b)`, `b = √((1 − z)/z)·|ξ|` (`ObservedBestNormal.prob_abs_blend_sub_le`,
+   any critical value `c ≥ 0` in place of 1.96, `D > 0`): it is 95% only on average over `ξ ~ N(0, 1)`, 99.8% at
    `ξ = 0` and 49.9% at `ξ = 2.5` for `z = 0.38` (checked by simulation). **Numerical** (S159, `J = 30` cohorts, lognormal
    levels, volumes of lognormal spread, `T = 3, 5, 10`; normal, lognormal (skewness 6) and compound Poisson-gamma noise;
    fitted `σ²`, `τ²`): the naive interval covers 86–93% on average; by the cohort's true level at `T = 5`: low 90–91%,

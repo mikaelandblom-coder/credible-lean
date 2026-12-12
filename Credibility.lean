@@ -33,6 +33,7 @@ import Credibility.EquicorrModel
 import Credibility.CoreMoments
 import Credibility.RandomWeights
 import Credibility.ObservedBest
+import Credibility.ObservedBestNormal
 import Credibility.Model
 import Credibility.BuhlmannStraub
 import Credibility.Balance

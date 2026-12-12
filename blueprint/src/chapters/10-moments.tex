@@ -826,16 +826,37 @@ are assumed, and the collective mean $m$ is a fixed number.
   $zD = (1-z)\tau^2$ this is $zD\,(z + (1-z)\xi^2)$.
 \end{proof}
 
-\begin{remark}[Finding 105: reading, and the coverage under normal noise (study S159)]\label{rem:given_level_ratio}
-  \uses{thm:Core_blend_given_level_ratio}
+\begin{remark}[Finding 105: reading (study S159)]\label{rem:given_level_ratio}
+  \uses{thm:Core_blend_given_level_ratio, thm:ObservedBestNormal_coverage}
   Here $zD = (1-z)\tau^2$ is the error averaged over the levels. The ratio
   $z + (1-z)\xi^2$ is below $1$ for a cohort near the collective mean and above $1$ outside it; the
-  average over $\xi \sim (0, 1)$ is $1$. Under normal noise the interval $\text{blend} \pm 1.96\sqrt{zD}$ covers the
-  level with probability $\Phi(1.96/\sqrt z - b) - \Phi(-1.96/\sqrt z - b)$, $b = \sqrt{(1-z)/z}\,|\xi|$,
-  which is $95\%$ only on average. The ratio is in Lean (Theorem~\ref{thm:Core_blend_given_level_ratio});
-  the coverage formula is not; simulated in S159 (extreme cohorts $\xi > 1.5$ covered
-  $50$--$56\%$, central ones $96\%$).
+  average over $\xi \sim (0, 1)$ is $1$. Under normal noise the interval
+  $\text{blend} \pm 1.96\sqrt{zD}$ is therefore $95\%$ only on average
+  (Theorem~\ref{thm:ObservedBestNormal_coverage}); simulated in S159 (extreme cohorts $\xi > 1.5$
+  covered $50$--$56\%$, central ones $96\%$).
 \end{remark}
+
+\begin{theorem}[Finding 105: the coverage given the level, under normal noise]\label{thm:ObservedBestNormal_coverage}
+  % Lean: Credibility/ObservedBestNormal.lean (distribution layer)
+  \lean{Credibility.ObservedBestNormal.gaussianReal_singleton, Credibility.ObservedBestNormal.cdf_gaussianReal_neg,
+        Credibility.ObservedBestNormal.measureReal_Icc, Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
+  \leanok
+  \uses{thm:Core_blend_given_level_ratio}
+  Let $\bar x \sim N(\theta, D)$ with $D > 0$, $\tau > 0$, $z = \tau^2/(\tau^2 + D)$, $m$ fixed,
+  $\xi = (\theta - m)/\tau$, $b = \sqrt{(1-z)/z}\,|\xi|$ and $c \ge 0$. Then
+  \[
+    P\bigl(|z\bar x + (1-z)m - \theta| \le c\sqrt{zD}\bigr)
+      = \Phi(c/\sqrt z - b) - \Phi(-c/\sqrt z - b).
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  The error given $\theta$ is $z\sqrt D\,(Y - k)$ with $Y = (\bar x - \theta)/\sqrt D \sim N(0,1)$
+  and $k = \sqrt D(\theta - m)/\tau^2$, using $(1-z)\tau^2 = zD$; so the event is
+  $k - c/\sqrt z \le Y \le k + c/\sqrt z$, and $|k| = b$. For $k \ge 0$ use
+  $\Phi(-x) = 1 - \Phi(x)$. The scale $zD$ is the average error of
+  Theorem~\ref{thm:Core_blend_given_level_ratio}.
+\end{proof}
 
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
   \lean{Credibility.Core.sum_mul_sq_sub_eq, Credibility.Core.obpMean,
