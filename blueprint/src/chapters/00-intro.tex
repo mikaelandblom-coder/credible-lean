@@ -25,6 +25,17 @@ moments are assumed. Here the second moments are taken as given numbers
 throughout: the statements are about the formulas the moments must
 satisfy, not (yet) about random variables.
 
+\paragraph{The spine.} Everything below answers one question: predict a target
+$t$ from data $x$ with $\mathrm{E}\,x = X\beta$, $\Var x = K$ and $\cov(x, t) = \ell$.
+One identity carries it: for unbiased weights $d$,
+$\mathrm{MSE}(d) = \mathrm{MSE}(d^*) + (d - d^*)^T K (d - d^*)$, so every rule
+costs its $K$-distance to the best one $d^*$. The chapters fall under seven
+parts: (A)~models, i.e.\ which $K$ and why $K \succ 0$; (B)~the best rule and
+the price of restricted rules; (C)~the moments are the true covariances of
+any variables with those moments; (D)~fitting $K$; (E)~the price of fitting;
+(F)~choosing from the data; (G)~beyond second moments, including the
+optional distribution layer.
+
 \paragraph{Notation.} This blueprint follows the thesis notation and
 equation numbers, with one exception: the cohort effect is written
 $\eta_j$ instead of the thesis's $\varepsilon_j$, so that it is not

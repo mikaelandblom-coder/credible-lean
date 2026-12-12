@@ -46,13 +46,19 @@ One question: predict a target `t` from data `x` with `E x = Xβ`, `Cov x = K`,
 
 | Part | Question | Files today (examples) |
 |---|---|---|
-| A. Models | which `K`, `L`, and why `K ≻ 0` | `Model`, `Unequal`, `Hierarchical`, `Crossed`, `Factor`, `Season`, `Shock`, `Kalman`, `CoreVector`, `Layers`, `BenktanderCells`, `CohortMeans`, `Equicorr` |
-| B. Best rule and restricted rules | `d*`, and the price of a smaller class | `Core`, `Blup`, `Blend`, `Weights`, `BuhlmannStraub`, `Balance*`, `Merging`, `KMeans*`, `Benktander`, `NonnegWeights`, `TariffBlend`, `Damping` |
+| A. Models | which `K`, `L`, and why `K ≻ 0` | `Model`, `Unequal`, `Hierarchical`, `Crossed`, `Factor`, `Season`, `Shock`, `Kalman`, `Layers`, `BenktanderCells`, `Equicorr` |
+| B. Best rule and restricted rules | `d*`, and the price of a smaller class | `Core`, `CoreVector`, `Blup`, `Blend`, `Weights`, `BuhlmannStraub`, `Balance*`, `CommonCov`, `CohortMeans`, `Merging`, `KMeans*`, `Benktander`, `NonnegWeights`, `TariffBlend` |
 | C. The moments are real | `K`, `L` are true covariances of any variables | `CoreMoments`, `BlupMoments`, `*Moments`, `RandomWeights` |
-| D. Fitting `K` | unbiased quadratic estimators, valid (PSD) estimates | `Expectation`, `*Estimation`, `FactorHenderson`, `BenktanderMinque`, `ConeProjection`, `OffDiagonal` |
+| D. Fitting `K` | unbiased quadratic estimators, valid (PSD) estimates | `Expectation`, `*Estimation`, `FactorHenderson`, `BenktanderMinque`, `ConeProjection`, `OffDiagonal`, `Damping`, `YearEffect`, `LineResiduals`, `VcW` |
 | E. The price of fitting | plug-in against true moments | `PlugIn`, `PlugInMix`, `BlupPrice`, `FitStatistics`, `FitCrossTerm`, `LayerPlugIn`, `CoreTotal`, `CorrPrice`, `NoiseMisstated` |
-| F. Choosing from the data | selection, held-out scores | `CrossFit`, `CutCurse`, `ClipHeldOut`, `PreTestNormal` |
-| G. Beyond second moments | cumulants, variance functions, distribution layer | `Cumulants`, `VcKappa`, `VarianceFunction`, `VarianceBlend`, `*Normal`, `Linex*`, `FreqSevConjugate*` |
+| F. Choosing from the data | selection, held-out scores | `CrossFit`, `CutCurse`, `ClipHeldOut` |
+| G. Beyond second moments | cumulants, variance functions, distribution layer | `Cumulants`, `VcKappa`, `VarianceFunction`, `VarianceBlend`, every `*Normal` (also `PreTestNormal`, `CutCurseNormal`), `PlugInSymmetric`, `Linex*`, `FreqSev…` conjugate files |
+
+Corrected in U0 (2026-12-12), after classifying every file (`notes/layout.md`) and Finding
+(`FINDINGS.md` index): `CoreVector` is Core at the vector level, so B, not A; `CohortMeans` is the
+price of a restricted class (aggregating), so B; `Damping` shrinks fitted `ŝᵢⱼ`, so D, not B; G
+holds every distribution-layer file, whatever its question (`PreTestNormal` is G, not F). Files
+that fit two parts are listed at the end of `notes/layout.md`.
 
 A new extension then answers one line: which part, and which general result it instantiates.
 

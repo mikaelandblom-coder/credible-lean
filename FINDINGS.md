@@ -10,140 +10,155 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 
 **Thesis gaps and the model**
 
-| # | Claim | Status |
-|---|---|---|
-| 1 | `K ≻ 0` needs `τ² > 0` and `ρ ⪰ 0`, not "covariance matrix" | proved |
-| 2 | The thesis needs `J ≥ 2` (eq. (26) is `0/0` at `J = 1`) | proved |
-| 3 | Below the singularity, `z₁ > 1` iff `σ₁ < σ₂ρ` | proved |
-| 7 | Estimators need `T ≥ 2`, `J ≥ 2`; eq. (13) has `1/T` for `1/J` | proved |
-| 11 | Results are distribution-free; `ρ ⪰ 0` holds whenever the model is consistent | proved |
-| 12 | The same for unequal lengths, with the per-period condition of Finding 8 | proved |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 1 | A | `K ≻ 0` needs `τ² > 0` and `ρ ⪰ 0`, not "covariance matrix" | proved |
+| 2 | B | The thesis needs `J ≥ 2` (eq. (26) is `0/0` at `J = 1`) | proved |
+| 3 | B | Below the singularity, `z₁ > 1` iff `σ₁ < σ₂ρ` | proved |
+| 7 | D | Estimators need `T ≥ 2`, `J ≥ 2`; eq. (13) has `1/T` for `1/J` | proved |
+| 11 | C | Results are distribution-free; `ρ ⪰ 0` holds whenever the model is consistent | proved |
+| 12 | A | The same for unequal lengths, with the per-period condition of Finding 8 | proved |
 
 **Weights, the factor and the blend**
 
-| # | Claim | Status |
-|---|---|---|
-| 4 | `b₁ = z₁/(z₁ + z₂)` for two cohorts; fails from three | proved |
-| 5 | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly |
-| 17 | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved |
-| 36 | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved |
-| 18 | Exact price of the blend against the BLUP; when they coincide | proved |
-| 45 | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved |
-| 92 | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 4 | B | `b₁ = z₁/(z₁ + z₂)` for two cohorts; fails from three | proved |
+| 5 | B | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly |
+| 17 | B | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved |
+| 36 | B | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved |
+| 18 | B | Exact price of the blend against the BLUP; when they coincide | proved |
+| 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved |
+| 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly |
 
 **Ignoring or fitting correlation**
 
-| # | Claim | Status |
-|---|---|---|
-| 19 | Ignoring correlation costs at most `1/(1 − δ²)`; the stated MSE is off at first order | proved |
-| 20 | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved |
-| 49 | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly |
-| 50 | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved |
-| 56 | One common covariance needs nearly equal volumes | proved |
-| 57 | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved |
-| 58 | With a volume spread that share can be 9–15 times larger | numerical |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 19 | B | Ignoring correlation costs at most `1/(1 − δ²)`; the stated MSE is off at first order | proved |
+| 20 | B | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved |
+| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly |
+| 50 | E | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved |
+| 56 | B | One common covariance needs nearly equal volumes | proved |
+| 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved |
+| 58 | E | With a volume spread that share can be 9–15 times larger | numerical |
+| 67 | A | A noise correlation too weak to move any rate still adds up in a total over the cohorts: variance `Σσ²(1 + r(n_eff − 1))` for one common `r` → 65 | proved |
 
 **Balance and portfolio level**
 
-| # | Claim | Status |
-|---|---|---|
-| 15 | Best balanced blend: closed form, poor way to balance | proved |
-| 16 | The common shift is the best balanced correction only without correlation | proved |
-| 35 | Under skewed claims, estimated variances under-price; balance removes it | partly |
-| 46 | Balancing swaps the fit's portfolio level for the target's | proved |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 15 | B | Best balanced blend: closed form, poor way to balance | proved |
+| 16 | B | The common shift is the best balanced correction only without correlation | proved |
+| 35 | G | Under skewed claims, estimated variances under-price; balance removes it | partly |
+| 46 | B | Balancing swaps the fit's portfolio level for the target's | proved |
+| 93 | B | Constraining the portfolio weights to `b ≥ 0` does not remove negative `z`; it confines it to the excluded cohorts | proved |
 
 **Fitting the second moments**
 
-| # | Claim | Status |
-|---|---|---|
-| 37 | `B` is uncorrelated with `P`, `Qn` only under three conditions | proved |
-| 38 | Estimating the noise variance flips the sign of its kurtosis term → 39 | proved |
-| 39 | Heavy-tailed noise can raise BS's plug-in MSE (volume in one year) | proved |
-| 40 | The level part of the cross term has no sign for the BLUP | numerical |
-| 47 | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
-| 48 | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
-| 51 | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
-| 68 | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved |
-| 69 | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved |
-| 60 | Held-out years rarely choose between two good fits | proved |
-| 64 | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
-| 65 | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 37 | E | `B` is uncorrelated with `P`, `Qn` only under three conditions | proved |
+| 38 | E | Estimating the noise variance flips the sign of its kurtosis term → 39 | proved |
+| 39 | E | Heavy-tailed noise can raise BS's plug-in MSE (volume in one year) | proved |
+| 40 | E | The level part of the cross term has no sign for the BLUP | numerical |
+| 47 | D | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
+| 48 | D | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
+| 51 | D | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
+| 68 | G | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved |
+| 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved |
+| 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved |
+| 60 | F | Held-out years rarely choose between two good fits | proved |
+| 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
+| 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
+| 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
+| 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
+| 95 | E | Misstating the noise variance costs the rates asymmetrically; which side is worse depends on `z` → 47 | proved |
+| 102 | E | The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights (S158) | proved |
 
 **Cohorts observed over different periods**
 
-| # | Claim | Status |
-|---|---|---|
-| 8 | `K ≻ 0` for any overlap pattern under a per-period condition | proved |
-| 9 | Eq. (39)'s `T − 2` becomes a volume-weighted per-pair count | proved |
-| 10 | Balance survives unequal lengths | proved |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 8 | A | `K ≻ 0` for any overlap pattern under a per-period condition | proved |
+| 9 | D | Eq. (39)'s `T − 2` becomes a volume-weighted per-pair count | proved |
+| 10 | B | Balance survives unequal lengths | proved |
 
 **Groups, crossed levels and choosing the cohorts**
 
-| # | Claim | Status |
-|---|---|---|
-| 13 | With group levels, `τ̂²` is biased by the within-group pairs | proved |
-| 42 | Crossed ANOVA estimators are biased under correlated noise | proved |
-| 44 | A 2×2 crossed table cannot estimate its variances | proved |
-| 6 | Equal credibility is not grouping; when merging pays → 43 | partly |
-| 14 | Optimal cohorts are intervals for pooling and a common variance, not in general | partly |
-| 41 | With its own `τ²` per group, optimal groups need not be intervals | partly |
-| 43 | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
-| 99 | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
-| 100 | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 13 | D | With group levels, `τ̂²` is biased by the within-group pairs | proved |
+| 42 | D | Crossed ANOVA estimators are biased under correlated noise | proved |
+| 44 | D | A 2×2 crossed table cannot estimate its variances | proved |
+| 6 | B | Equal credibility is not grouping; when merging pays → 43 | partly |
+| 14 | B | Optimal cohorts are intervals for pooling and a common variance, not in general | partly |
+| 41 | B | With its own `τ²` per group, optimal groups need not be intervals | partly |
+| 43 | G | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
+| 99 | F | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
+| 100 | F | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical |
+| 101 | F | Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within 0.02–0.04 noise units of the oracle; a selection-adjusted hierarchical blend needs no choice (S157) → 100 | partly |
 
 **Monthly data: shocks, season, common factor**
 
-| # | Claim | Status |
-|---|---|---|
-| 23 | A common shock does not shrink with volume; fixed `ρᵢⱼ` makes it | remark |
-| 24 | The season does not drop out of the 12-month predictor | proved |
-| 25 | Positive autocorrelation does not keep the weights positive | proved |
-| 26 | The shock fit absorbs only part of a persistent factor | proved |
-| 27 | Cohort-specific means hide the cohort level from invariant estimators | proved |
-| 28 | Under a cohort season the covariance is seen only through repeated months | proved |
-| 29 | With two years, `s²` needs volumes that vary over the calendar | proved |
-| 30 | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
-| 31 | The factor drops out of relativities only with matching month weights | proved |
-| 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
-| 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
-| 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
-| 105 | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
-| 106 | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly |
-| 107 | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c`, Bayes risk `aμ(g − 1)` (S161) → 106 | proved |
-| 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
-| 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
-| 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
-| 75 | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
-| 76 | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
-| 77 | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
-| 78 | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
-| 79 | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
-| 80 | Study S132 (T1 proved, `Factor.benktanderZHatPool_add_mulVec`): Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean target T2 (level growth) | numerical |
-| 81 | Study S134: shrinking the pooled plug-in `Ẑ` towards `p` along `Z_k = p + k(Ẑ − p)`: best `k` is 0 or 1, not in between; no single `k` serves both `Z* ≈ p` and `Z* ≥ 1`; Lean target T3 (`k_opt`) | numerical |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 23 | A | A common shock does not shrink with volume; fixed `ρᵢⱼ` makes it | remark |
+| 24 | A | The season does not drop out of the 12-month predictor | proved |
+| 25 | B | Positive autocorrelation does not keep the weights positive | proved |
+| 26 | E | The shock fit absorbs only part of a persistent factor | proved |
+| 27 | D | Cohort-specific means hide the cohort level from invariant estimators | proved |
+| 28 | D | Under a cohort season the covariance is seen only through repeated months | proved |
+| 29 | D | With two years, `s²` needs volumes that vary over the calendar | proved |
+| 30 | D | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
+| 31 | B | The factor drops out of relativities only with matching month weights | proved |
+| 34 | D | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
+| 103 | B | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
+| 104 | B | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
+| 105 | B | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
+| 106 | G | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly |
+| 107 | G | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c`, Bayes risk `aμ(g − 1)` (S161) → 106 | proved |
+| 90 | E | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
+| 91 | C | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
+| 74 | B | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
+| 75 | B | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
+| 76 | B | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
+| 77 | D | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
+| 78 | D | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
+| 79 | D | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
+| 80 | D | Study S132 (T1 proved, `Factor.benktanderZHatPool_add_mulVec`): Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean target T2 (level growth) | numerical |
+| 81 | E | Study S134: shrinking the pooled plug-in `Ẑ` towards `p` along `Z_k = p + k(Ẑ − p)`: best `k` is 0 or 1, not in between; no single `k` serves both `Z* ≈ p` and `Z* ≥ 1`; Lean target T3 (`k_opt`) | numerical |
+| 88 | E | A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid data (S136) → 97 | partly |
+| 89 | B | Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it → 76 | partly |
+| 97 | C | The delta-method covariance of ultimates needs uncorrelated targets across accident years; exact for affine estimators → 88 | proved |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
-| # | Claim | Status |
-|---|---|---|
-| 21 | A known trend moves no weight; an estimated one moves relativities | proved |
-| 22 | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved |
-| 32 | Separate equals joint frequency × severity without block diagonality | proved |
-| 33 | The bias of the pure premium `φ̂ψ̂` is exact | proved |
-| 71 | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly |
-| 73 | Split loses to BS on totals by at most τ_Y² E[z_Y(φ̂ − E[φ|N])²], any count law; mixed Poisson: ranking only for gamma, Poisson–lognormal counterexample → 72 | partly |
-| 52 | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
-| 53 | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
-| 54 | With a claim stream per band, only shared shocks correlate bands | proved |
-| 59 | Layer moments are unbiased only with one volume per cell | partly |
-| 61 | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
-| 62 | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
-| 63 | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
-| 83 | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
-| 84 | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
-| 96 | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
-| 98 | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family (rank-1/2 `Λ`) gains at most a point at `P = 3` and costs 5–200 × when frequency or tail shape also vary (S153); `P ≥ 6` open → 52, 63, 72 | numerical |
-| 66 | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
-| 55 | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
+| # | Part | Claim | Status |
+|---|---|---|---|
+| 21 | A | A known trend moves no weight; an estimated one moves relativities | proved |
+| 22 | B | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved |
+| 32 | B | Separate equals joint frequency × severity without block diagonality | proved |
+| 33 | B | The bias of the pure premium `φ̂ψ̂` is exact | proved |
+| 71 | B | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly |
+| 72 | G | Split frequency × severity never loses to BS on the totals under conjugate frequency, Poisson–gamma and any one-statistic exponential family → 71, 73 | partly |
+| 73 | G | Split loses to BS on totals by at most τ_Y² E[z_Y(φ̂ − E[φ|N])²], any count law; mixed Poisson: ranking only for gamma, Poisson–lognormal counterexample → 72 | partly |
+| 52 | B | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
+| 53 | C | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
+| 54 | C | With a claim stream per band, only shared shocks correlate bands | proved |
+| 59 | D | Layer moments are unbiased only with one volume per cell | partly |
+| 61 | E | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
+| 62 | E | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
+| 63 | E | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
+| 83 | B | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
+| 84 | D | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
+| 85 | D | A noise estimate that sees claim noise persisting across development months (app `slices.js`, no Lean) → 84 | numerical |
+| 86 | E | The price of the across-month noise fit (app, no Lean) → 85 | numerical |
+| 87 | D | A noise shape fitted over maturity for the across-month noise: a power law (app, no Lean) → 86 | numerical |
+| 96 | D | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
+| 98 | G | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family (rank-1/2 `Λ`) gains at most a point at `P = 3` and costs 5–200 × when frequency or tail shape also vary (S153); `P ≥ 6` open → 52, 63, 72 | numerical |
+| 66 | B | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
+| 55 | B | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
 cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the best blend with known parameters;
