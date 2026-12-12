@@ -60,6 +60,21 @@ theorem integral_sq_blend_given_level {xbar : Ω → ℝ} {θ D : ℝ} (hx : Mem
   · congr 1; funext ω; ring
   · ring
 
+/-- **The error given the level against the average error** (Finding 105). With the credibility
+factor `z = τ²/(τ² + D)` (so the error averaged over the levels is `zD = (1 − z)τ²`) and
+`ξ = (θ − m)/τ`, the blend's error given the level is `(z + (1 − z)ξ²)` times the average error:
+below it for a cohort near the collective mean, above it outside. Second moments only. -/
+theorem integral_sq_blend_given_level_ratio {xbar : Ω → ℝ} {θ D τ : ℝ} (hx : MemLp xbar 2 P)
+    (hmean : P[xbar] = θ) (hvar : Var[xbar; P] = D) (hτ : 0 < τ) (m : ℝ) :
+    P[fun ω => (τ ^ 2 / (τ ^ 2 + D) * xbar ω + (1 - τ ^ 2 / (τ ^ 2 + D)) * m - θ) ^ 2]
+      = (τ ^ 2 / (τ ^ 2 + D) + (1 - τ ^ 2 / (τ ^ 2 + D)) * ((θ - m) / τ) ^ 2)
+        * (τ ^ 2 / (τ ^ 2 + D) * D) := by
+  have hD : 0 ≤ D := hvar ▸ variance_nonneg xbar P
+  have h : τ ^ 2 + D ≠ 0 := by positivity
+  rw [integral_sq_blend_given_level hx hmean hvar]
+  field_simp
+  ring
+
 /-- **An unbiased estimate of that error** (SURE, fixed `m`): no distribution is needed,
 because `m` is fixed. `E[(1 − z)²(x̄ − m)² − 2(1 − z)D + D] = z²D + (1 − z)²(m − θ)²`. -/
 theorem integral_sure_given_level {xbar : Ω → ℝ} {θ D : ℝ} (hx : MemLp xbar 2 P)

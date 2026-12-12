@@ -809,17 +809,31 @@ are assumed, and the collective mean $m$ is a fixed number.
   $(1-z)^2D - 2(1-z)D + D = z^2D$.
 \end{proof}
 
-\begin{remark}[Finding 105: the error given a cohort's level against the average error (study S159)]\label{rem:given_level_ratio}
+\begin{theorem}[Finding 105: the error given a cohort's level against the average error]\label{thm:Core_blend_given_level_ratio}
+  % Lean: Credibility/ObservedBest.lean
+  \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
+  \leanok
   \uses{thm:Core_blend_given_level}
-  With $z = \tau^2/(\tau^2 + D)$ one has $zD = (1-z)\tau^2$, the error averaged over the levels. Put
-  $\xi = (\theta - m)/\tau$. Theorem~\ref{thm:Core_blend_given_level} gives
+  Let $\mathbb E\bar x = \theta$, $\mathrm{Var}\,\bar x = D$, $\tau > 0$, $z = \tau^2/(\tau^2 + D)$, $m$ fixed and
+  $\xi = (\theta - m)/\tau$. Then
   \[
-    \frac{\mathbb E\,(z\bar x + (1-z)m - \theta)^2}{zD} = z + (1-z)\xi^2 ,
+    \mathbb E\,(z\bar x + (1-z)m - \theta)^2 = \bigl(z + (1-z)\xi^2\bigr)\, zD .
   \]
-  below $1$ for a cohort near the collective mean and above $1$ outside it; the average over
-  $\xi \sim (0, 1)$ is $1$. Under normal noise the interval $\text{blend} \pm 1.96\sqrt{zD}$ covers the
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:Core_blend_given_level} gives $z^2D + (1-z)^2(m-\theta)^2$; with
+  $zD = (1-z)\tau^2$ this is $zD\,(z + (1-z)\xi^2)$.
+\end{proof}
+
+\begin{remark}[Finding 105: reading, and the coverage under normal noise (study S159)]\label{rem:given_level_ratio}
+  \uses{thm:Core_blend_given_level_ratio}
+  Here $zD = (1-z)\tau^2$ is the error averaged over the levels. The ratio
+  $z + (1-z)\xi^2$ is below $1$ for a cohort near the collective mean and above $1$ outside it; the
+  average over $\xi \sim (0, 1)$ is $1$. Under normal noise the interval $\text{blend} \pm 1.96\sqrt{zD}$ covers the
   level with probability $\Phi(1.96/\sqrt z - b) - \Phi(-1.96/\sqrt z - b)$, $b = \sqrt{(1-z)/z}\,|\xi|$,
-  which is $95\%$ only on average. Not in Lean; simulated in S159 (extreme cohorts $\xi > 1.5$ covered
+  which is $95\%$ only on average. The ratio is in Lean (Theorem~\ref{thm:Core_blend_given_level_ratio});
+  the coverage formula is not; simulated in S159 (extreme cohorts $\xi > 1.5$ covered
   $50$--$56\%$, central ones $96\%$).
 \end{remark}
 

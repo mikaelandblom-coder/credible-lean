@@ -2566,7 +2566,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 105. **A cohort's error given its own level is `z + (1 − z)ξ²` times the average error; the naive interval covers
    central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, with any noise law (derived by hand, simulated,
-   S159; not in Lean)** (2026-12-12, review lead L4, first step; `studies/runs/cohort-intervals.js`,
+   S159; ratio proved in Lean, coverage not)** (2026-12-12, review lead L4, first step; `studies/runs/cohort-intervals.js`,
    `studies/literature.md` §10bt). **Statement.** Take the base model with `E x̄ⱼ = θⱼ`, `Var x̄ⱼ = Dⱼ`, level
    variance `τ²`, `z = τ²/(τ² + D)`, a fixed collective mean `μ` and `ξ = (θⱼ − μ)/τ`. The thesis-side MSE averages
    over the levels: `E_unc(blend − θⱼ)² = zD = (1 − z)τ²`. Given the level, `Core.integral_sq_blend_given_level`
@@ -2588,8 +2588,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    81–85% of the extreme cohorts at `T = 5`, 73–77% at `T = 10`). The cure for one-sided risk is a loading that grows with
    `|x̄ⱼ − μ̂|`, not a wider symmetric interval. **Not claimed:** a distribution-free interval conditional on `θⱼ` (none
    exists in general: Barber et al. 2021, via Zhang & Tuoto); Reluga et al.'s 2–4% (needs a bias large against the
-   noise); a closed form with estimated parameters. **Target.** Lean (small, Sonnet): the identity as a corollary of
-   `integral_sq_blend_given_level` and `zD = (1 − z)τ²`; the normal-layer coverage formula in its own file
+   noise); a closed form with estimated parameters. **Target.** Lean: the identity is proved, `Core.integral_sq_blend_given_level_ratio` (`ObservedBest.lean`); the normal-layer coverage formula in its own file
    (`*Normal.lean`), Opus. **Next (log only, not chased):** LINEX/asymmetric-loss premium of the blend (loading `∝`
    conditional variance), a conditional interval with estimated bias that keeps average coverage (selective-inference
    style), levels with a heavy upper tail.
