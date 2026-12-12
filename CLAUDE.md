@@ -134,7 +134,8 @@ reads like the thesis; special cases are corollaries.
 - Rule of three: generalize when a third instance of a pattern appears, not
   before. Don't go more abstract than the `K` level (e.g. L² projections): the
   blueprint must stay readable as actuarial math.
-- New extension: first ask which existing general result it instantiates. Prove
+- New extension: first name its part (A–G, `notes/unification.md` §2), then ask which
+  existing general result it instantiates. Prove
   only what is genuinely new: its `K`, its positive definiteness, its moments.
 - `PROGRESS.md` ends with the refactoring backlog (theorem names in several
   namespaces; `progress.py --dupes` prints the open ones; accepted
