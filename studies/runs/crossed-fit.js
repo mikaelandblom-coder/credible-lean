@@ -2,7 +2,7 @@
 // Pair weights per class: equal, ∝ wᵢ*wⱼ* (Dannenburg's volume weights, with the full noise
 // correction), or inverse variance 1/(E(μ̂ᵢ − μ̂ⱼ)²)² from a first equal-weight pass (no settings); truncation: clip each variance at 0 (Euclidean projection) or least squares on the
 // three pool equations with θ ≥ 0 (projection in their metric). Both are unbiased before truncation
-// (Model.crossed_unbiasedX) and both projections are never further from the truth in their own
+// (Model.crossed_unbiasedMean) and both projections are never further from the truth in their own
 // metric (ConeProjection.hsq_proj_le), so only the rates' error can decide.
 // Also REML on the cell means from iv-clip (S70, studies/runs/crossed-small.js; C.fit method 'reml').
 // Also: the ANOVA statistics (volume weights, noise cross term omitted, Finding 42), the thesis fit

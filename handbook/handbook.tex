@@ -1631,24 +1631,23 @@ centred, of unit variance. So $\cov(\mu_i, \mu_j) = \alpha^2[\text{same row}] +
   \]
   are unbiased. With $\bar x = \sum_k w_kx_k/W$:
   $\sum_k w_k(x_k - \bar x)^2 = \sum_{k,l} w_kw_l(x_k - x_l)^2/(2W)$.
-  \lean{Credibility.Model.pairHat_unbiasedX}
-  \lean{Credibility.Model.crossed_unbiasedX}
-  \lean{Credibility.Model.sigRhoHat_unbiasedX}
-  \lean{Credibility.Model.unbiasedX_of}
+  \lean{Credibility.Model.pairHat_unbiasedMean}
+  \lean{Credibility.Model.crossed_unbiasedMean}
+  \lean{Credibility.Model.sigRhoHat_unbiasedMean}
   \lean{Finset.sum_mul_sq_sub_eq_pairs}
   \lean{Credibility.Model.NoiseX.crossed_integral}
   The classical ANOVA statistic $\sum_S \tfrac{u_k}{U}(\hmu_k - \bar\mu)^2 - \sum_S \tfrac{u_k}{U}(1 - \tfrac{u_k}{U})\hat v_k$
   is the pool with weights $u_ku_l/(2U^2)$ without the cross term: for cells in one row,
   $E = (\beta^2 + \gamma^2)(1 - \sum_S (u_k/U)^2) - \sum_{k \ne l}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$.
   \lean{Finset.sum_mul_sq_sub_noise_eq_pairs}
-  \lean{Credibility.Model.anovaStat_unbiasedX}
-  \lean{Credibility.Model.anovaStat_row_unbiasedX}
-  \lean{Credibility.Model.anovaStat_row_unbiasedX_of_uncorr}
+  \lean{Credibility.Model.anovaStat_unbiasedMean}
+  \lean{Credibility.Model.anovaStat_row_unbiasedMean}
+  \lean{Credibility.Model.anovaStat_row_unbiasedMean_of_uncorr}
   About the grand mean, with row and column volumes $U_a$, $U_b$:
   $E = \alpha^2(1 - \sum_a (U_a/U)^2) + \beta^2(1 - \sum_b (U_b/U)^2) + \gamma^2(1 - \sum_k (u_k/U)^2)$
   minus the same cross term.
-  \lean{Credibility.Model.anovaStat_grand_unbiasedX}
-  \lean{Credibility.Model.anovaStat_grand_unbiasedX_of_uncorr}
+  \lean{Credibility.Model.anovaStat_grand_unbiasedMean}
+  \lean{Credibility.Model.anovaStat_grand_unbiasedMean_of_uncorr}
   In a $2\times 2$ table each variance $\theta \in \{\alpha^2, \beta^2, \gamma^2\}$ has one degree of
   freedom: every quadratic estimate free of the common mean and unbiased for $\theta$ has Gaussian
   variance at least $2\theta^2$, at any volume and noise covariance.
@@ -2897,7 +2896,7 @@ which has the details. The paper explains each where it belongs.
   \item[{41. A $\tau^2$ per group breaks intervals (numerical).}] Equal volumes, $D = 1$, $\theta = (-5, -0.2, -0.1, 0, 0.1, 0.2, 5)$: best groups $\{-5, 5\}$ and the middle five. With one common $\tau^2$ they are intervals.
   \lean{Credibility.group_optimal_contiguous}
   \item[{42. Crossed ANOVA estimators miss the noise cross term.}] Goulet's (Dannenburg's) statistic is a pool of pair differences whose noise correction lacks $+2\sigma^2_{kl}\rho_{kl}$: within a row, $E = (\beta^2 + \gamma^2)(1 - \sum (u_k/U)^2) - \sum_{k \ne l}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$, and the grand-mean equation loses the same cross term; exact (eqs.~(67)--(69), two-way) when the noise is uncorrelated.
-  \lean{Credibility.Model.anovaStat_row_unbiasedX}
+  \lean{Credibility.Model.anovaStat_row_unbiasedMean}
   \item[{43. Merging when the gap looks small loses to both rules (normal noise).}] Under normal noise the rule's MSE is $E u^2 + a^2R$, $R$ the risk of hard thresholding the observed gap; where always and never merging tie ($\delta^2(2 - m) = mV$), the pre-test rule is worse than both for every threshold $c > 0$.
   \lean{Credibility.PreTest.integral_sq_pretest}
   \lean{Credibility.PreTest.lt_gapRisk_of_tie}

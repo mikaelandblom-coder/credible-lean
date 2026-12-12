@@ -255,23 +255,6 @@ The cohorts of a thesis model (noise $\sigma_{jt}$, correlations $\rho_{ij}$ wit
 are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigma_{js}\rho_{ij}
 [t = s] + L_{ij}$ with the crossed $L$ of Definition~\ref{def:crossed}.
 
-\begin{theorem}[From the thesis to crossed levels]\label{thm:unbiasedX_of}
-  \lean{Credibility.Model.obsCovX, Credibility.Model.UnbiasedX, Credibility.Model.obsCovX_symm,
-    Credibility.Model.Ecov_obsCovX_eq, Credibility.Model.unbiasedX_of}
-  \leanok
-  \uses{def:crossed, def:unbiased}
-  An estimator $f$ unbiased for $\theta$ in the thesis model has, with crossed levels,
-  expectation $\theta + (\gamma^2 - \tau^2)\sum_j f(\mathbf 1_j) + \alpha^2\sum_a f(\mathbf 1_{r = a})
-  + \beta^2\sum_b f(\mathbf 1_{c = b})$, evaluated on the noise-free cell, row and column patterns.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:unbiasedG_of, def:crossed}
-  As Theorem~\ref{thm:unbiasedG_of}: $L = \alpha^2\sum_a \mathbf 1_a\mathbf 1_a^T
-  + \beta^2\sum_b \mathbf 1_b\mathbf 1_b^T + \gamma^2\sum_j e_je_j^T$, and $\sum_{p,q} Q_{pq}
-  d_pd_q = f(d)$ for each pattern $d$.
-\end{proof}
-
 \begin{definition}[The crossed table for any noise table]\label{def:crossedCov}
   \lean{Credibility.Model.crossedCov, Credibility.Model.crossedV, Credibility.Model.crossedParam,
         Credibility.Model.covMu, Credibility.Model.aw}
@@ -295,13 +278,11 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
     Credibility.Model.unbiasedMean_res, Credibility.Model.sum_cRes_mul,
     Credibility.Model.qHat_unbiasedMean, Credibility.Model.sigRhoHat_unbiasedMean,
     Credibility.Model.bil_cohort_aw, Credibility.Model.muHat_sub_sq_unbiasedMean,
-    Credibility.Model.pairHat_unbiasedMean, Credibility.Model.pairPool_unbiasedMean,
+    Credibility.Model.pairHat_unbiasedMean,
     Credibility.Model.crossedCov_eq_linCov, Credibility.Model.sum_aw,
     Credibility.Model.sqrtSum_comm, Credibility.Model.sqrtSum_pos,
-    Credibility.Model.sameRowPool_unbiasedMean, Credibility.Model.sameColPool_unbiasedMean,
-    Credibility.Model.crossPool_unbiasedMean, Credibility.Model.crossed_unbiasedMean,
-    Credibility.Model.obsCovX_eq_crossedCov,
-    Credibility.Model.noiseTable_symm, Credibility.Model.unbiasedX_iff_mean}
+    Credibility.Model.obsCovX, Credibility.Model.obsCovX_eq_crossedCov,
+    Credibility.Model.noiseTable_symm}
   \leanok
   \uses{def:crossedCov, def:core_unbiased_mean, thm:core_unbiased_mean}
   For every real noise table $N$ (symmetric, for the pair estimators) and every real $\alpha^2, \beta^2,
@@ -320,8 +301,8 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   \end{itemize}
   (The ANOVA statistic is Theorem~\ref{thm:anovaStat}, also at this level.) For $N_{ij} =
   \sigma_i\sigma_j\rho_{ij}$ and $\sigma_{jt} = \sigma_j/\sqrt{w_{jt}}$ the table is that of the thesis
-  model with crossed levels, and these are the statements of Theorems~\ref{thm:pairHat_X}
-  and~\ref{thm:crossed_identified}.
+  model with crossed levels (Definition~\ref{def:crossed}, eq.~(16) with the crossed $L$), and
+  these are the thesis statements; for the pools see Theorem~\ref{thm:crossed_identified}.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -335,32 +316,14 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   estimators, and unbiasedness is linear.
 \end{proof}
 
-\begin{theorem}[The pair estimators with crossed levels]\label{thm:pairHat_X}
-  \lean{Credibility.Model.sigRhoHat_unbiasedX, Credibility.Model.pairHat_unbiasedX}
-  \leanok
-  \uses{thm:unbiasedX_of, thm:pairHat_G}
-  With $T \ge 2$ and $\sigma_{jt} = \sigma_j/\sqrt{w_{jt}}$: $\widehat{\sigma^2_{ij}\rho_{ij}}$
-  stays unbiased, and for $i \ne j$ the pair estimator $\widehat P_{ij}$ is unbiased for
-  $2\gamma^2 + 2\alpha^2[r(i) \ne r(j)] + 2\beta^2[c(i) \ne c(j)]$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:crossed_core, cor:estimation}
-  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:crossed_core}: with $\sigma_{jt} =
-  \sigma_j/\sqrt{w_{jt}}$ the table is the Core's, and
-  $\sigma^2_{ij}\rho_{ij} = \tfrac{S_{ij}}{w_{i*}w_{j*}}\sigma_i\sigma_j\rho_{ij}$ (eq.~(37),
-  Corollary~\ref{cor:estimation}). (Theorem~\ref{thm:unbiasedX_of} is another route: the thesis
-  expectation plus the estimator on the noise-free patterns.)
-\end{proof}
-
 \begin{theorem}[The three variances are identified]\label{thm:crossed_identified}
   \lean{Credibility.Model.sameRowPairs, Credibility.Model.sameColPairs,
     Credibility.Model.crossPairs, Credibility.Model.pairPool,
-    Credibility.Model.pairPool_unbiasedX, Credibility.Model.sameRowPool_unbiasedX,
-    Credibility.Model.sameColPool_unbiasedX, Credibility.Model.crossPool_unbiasedX,
-    Credibility.Model.crossed_unbiasedX}
+    Credibility.Model.pairPool_unbiasedMean, Credibility.Model.sameRowPool_unbiasedMean,
+    Credibility.Model.sameColPool_unbiasedMean, Credibility.Model.crossPool_unbiasedMean,
+    Credibility.Model.crossed_unbiasedMean}
   \leanok
-  \uses{thm:pairHat_X}
+  \uses{thm:crossed_core}
   With weights $r$, $c$, $n$ summing to one on the ordered pairs in the same row (different
   columns), the same column (different rows) and neither, the pools $\widehat P_r$, $\widehat P_c$,
   $\widehat P_n$ are unbiased for $2(\beta^2 + \gamma^2)$, $2(\alpha^2 + \gamma^2)$ and
@@ -376,7 +339,7 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   \leanok
   \uses{thm:crossed_core}
   The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:crossed_core}: linearity of
-  unbiasedness over the pair estimators of Theorem~\ref{thm:pairHat_X}.
+  unbiasedness over its pair estimators.
 \end{proof}
 
 \begin{lemma}[Sums of squares are pair averages]\label{lem:sum_sq_pairs}
@@ -413,9 +376,9 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 
 \begin{theorem}[The exact expectation of the ANOVA statistics]\label{thm:anovaStat}
   \lean{Credibility.Model.anovaStat, Credibility.Model.anovaStat_unbiasedMean,
-    Credibility.Model.anovaStat_unbiasedX, Credibility.Model.sum_offDiag_wtot}
+    Credibility.Model.sum_offDiag_wtot}
   \leanok
-  \uses{thm:pairHat_X, lem:sum_sq_noise_pairs}
+  \uses{thm:crossed_core, lem:sum_sq_noise_pairs}
   For a set $S$ of cells with volumes $u_k$ and unbiased noise estimates $\hat v_k$ of
   $\sigma^2_{kk}\rho_{kk}$, the statistic $G = \sum_S (u_k/U)(\hmu_k - \bar\mu)^2 -
   \sum_S (u_k/U)(1 - u_k/U)\hat v_k$ has, with crossed levels and any noise correlations,
@@ -433,18 +396,19 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   Lemma~\ref{lem:sum_sq_noise_pairs}, $G$ is a pool of $(\hmu_k - \hmu_l)^2 - \hat v_k - \hat v_l
   = \widehat P_{kl} + (\widehat{\sigma^2_{kk}\rho_{kk}} - \hat v_k)
   + (\widehat{\sigma^2_{ll}\rho_{ll}} - \hat v_l) - 2\widehat{\sigma^2_{kl}\rho_{kl}}$;
-  Theorem~\ref{thm:pairHat_X}.
+  Theorem~\ref{thm:crossed_core}.
 \end{proof}
 
 \begin{theorem}[Goulet's within-row equation, and its bias]\label{thm:anovaStat_row}
-  \lean{Credibility.Model.anovaStat_row_unbiasedX,
-    Credibility.Model.anovaStat_row_unbiasedX_of_uncorr}
+  \lean{Credibility.Model.anovaStat_row_unbiasedMean,
+    Credibility.Model.anovaStat_row_unbiasedMean_of_uncorr}
   \leanok
   \uses{thm:anovaStat}
   If the cells of $S$ lie in one row and different columns,
   $E G = (\beta^2 + \gamma^2)(1 - \sum_S (u_k/U)^2) - \sum_{k \ne l \in S}(u_ku_l/U^2)
   \sigma^2_{kl}\rho_{kl}$. With noise uncorrelated across the cells of $S$ this is Goulet's
-  eq.~(67) (two-way) exactly.
+  eq.~(67) (two-way) exactly. (In Lean for any noise table $N$, with $\sigma^2_{kl}\rho_{kl}$ replaced
+  by $S_{kl}N_{kl}/(w_{k*}w_{l*})$.)
 \end{theorem}
 \begin{proof}
   \leanok
@@ -454,14 +418,15 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 
 \begin{theorem}[Goulet's grand equation, and its bias]\label{thm:anovaStat_grand}
   \lean{Credibility.Model.grpVolume, Credibility.Model.sum_grpVolume_sq,
-    Credibility.Model.sum_offDiag_wtot_ne, Credibility.Model.anovaStat_grand_unbiasedX,
-    Credibility.Model.anovaStat_grand_unbiasedX_of_uncorr}
+    Credibility.Model.sum_offDiag_wtot_ne, Credibility.Model.anovaStat_grand_unbiasedMean,
+    Credibility.Model.anovaStat_grand_unbiasedMean_of_uncorr}
   \leanok
   \uses{thm:anovaStat}
   For any nonempty set $S$ of cells, with row and column volumes $U_a$, $U_b$,
   $E G = \alpha^2(1 - \sum_a (U_a/U)^2) + \beta^2(1 - \sum_b (U_b/U)^2) + \gamma^2(1 - \sum_k
   (u_k/U)^2) - \sum_{k \ne l \in S}(u_ku_l/U^2)\sigma^2_{kl}\rho_{kl}$. With noise uncorrelated
-  across the cells of $S$ this is Goulet's eq.~(69) (two-way) exactly.
+  across the cells of $S$ this is Goulet's eq.~(69) (two-way) exactly. (In Lean for any noise table
+  $N$, as in Theorem~\ref{thm:anovaStat_row}.)
 \end{theorem}
 \begin{proof}
   \leanok
@@ -680,10 +645,10 @@ Distribution layer: here the cells are jointly normal.
     Credibility.Model.NoiseX.cov_common_of, Credibility.Model.NoiseX.cov_eff_trueMean,
     Credibility.Model.NoiseX.cov_eff_obs, Credibility.Model.NoiseX.cov_eff_cohortEst,
     Credibility.Model.NoiseX.memLp_obs, Credibility.Model.NoiseX.obs_mean,
-    Credibility.Model.NoiseX.cov_obs, Credibility.Model.NoiseX.integral_quad,
-    Credibility.Model.NoiseX.integral_of_unbiasedX, Credibility.Model.NoiseX.crossed_integral}
+    Credibility.Model.NoiseX.cov_obs,
+    Credibility.Model.NoiseX.integral_of_unbiasedMean, Credibility.Model.NoiseX.crossed_integral}
   \leanok
-  \uses{def:noiseX, thm:unbiasedX_of}
+  \uses{def:noiseX, def:crossedCov}
   For $\alpha^2, \beta^2 \ge 0$: $E\mu_{jt} = \mu$, $\cov(\mu_{it}, \mu_{js})$ is the crossed
   table of Section~\ref{sec:crossed_estimation}, every quadratic form has the expectation used
   there, and so the pair estimators of Theorem~\ref{thm:crossed_identified} have expectations
@@ -691,11 +656,11 @@ Distribution layer: here the cells are jointly normal.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:cov_obs, thm:integral_quad_cov, thm:crossed_identified, lem:Core_common}
+  \uses{thm:cov_obs, thm:core_integral_quad_mean, thm:crossed_identified, lem:Core_common}
   The row and column component is a common component of orthonormal effects
   (Lemma~\ref{lem:Core_common}), uncorrelated with $\eta$ and $\varepsilon$, so the covariance
   is that of the thesis (Theorem~\ref{thm:cov_obs}) plus $\alpha^2[\text{same row}] +
-  \beta^2[\text{same column}]$; then Theorem~\ref{thm:integral_quad_cov}.
+  \beta^2[\text{same column}]$; then Theorem~\ref{thm:core_integral_quad_mean}.
 \end{proof}
 
 \begin{theorem}[The crossed predictor in true mean squared error]\label{thm:noiseX_blup}

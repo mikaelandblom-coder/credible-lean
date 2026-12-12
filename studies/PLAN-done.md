@@ -8,7 +8,7 @@ what was built, studied and proved. Order as they stood in the plan.
   + γ²I`. Show the three-factor predictor (`Crossed.blup_balanced`, general `K` via `Core.blup`)
   against the blend, the blend's excess per layer (`Crossed.sum_linMse_blend`) and a cell without
   data predicted from its row and column (`Crossed.missing_blup`). Fit: `α̂², β̂², γ̂²` from
-  pools of same-row / same-column / neither pair estimators (`Model.crossed_unbiasedX`, unbiased
+  pools of same-row / same-column / neither pair estimators (`Model.crossed_unbiasedMean`, unbiased
   for any weights summing to one per class; weights `∝ w_k w_l` are Dannenburg's ANOVA
   estimators). Choice of weights and truncation at 0 to be settled by simulation (no hand-set
   choices).

@@ -85,7 +85,7 @@ function exactMean(world, f) {
   return acc;
 }
 
-test('The pair pools are unbiased for α², β², γ², any weights, any noise correlation (Model.crossed_unbiasedX)', () => {
+test('The pair pools are unbiased for α², β², γ², any weights, any noise correlation (Model.crossed_unbiasedMean)', () => {
   for (const par of [{ rho: 0.5, spread: 1, T: 5 }, { nr: 3, nc: 2, rho: 0.3, missing: true, T: 4 }]) {
     const w = C.makeWorld(par), t = w.truth;
     for (const wt of ['equal', 'vol']) {

@@ -215,7 +215,7 @@
   }
 
   /**
-   * The three pair pools and the raw α̂², β̂², γ̂² (Model.crossed_unbiasedX). weights: 'iv' (inverse variance,
+   * The three pair pools and the raw α̂², β̂², γ̂² (Model.crossed_unbiasedMean). weights: 'iv' (inverse variance,
    * the default: studies/runs/crossed-fit.js), 'equal' (each pair of a class alike), 'vol' (∝ wᵢ*wⱼ*), or 'anova'
    * (∝ wᵢ*wⱼ* and the noise cross term omitted: Dannenburg's and Goulet's ANOVA statistics as pair pools,
    * biased under correlated noise, Finding 42).
@@ -240,7 +240,7 @@
     }
     const P = {};
     for (const k of ['r', 'c', 'n']) P[k] = count[k] ? pool[k][0] / pool[k][1] : NaN;
-    // crossed_unbiasedX: α̂² = (P̂_n − P̂_r)/2, β̂² = (P̂_n − P̂_c)/2, γ̂² = (P̂_r + P̂_c − P̂_n)/2
+    // crossed_unbiasedMean: α̂² = (P̂_n − P̂_r)/2, β̂² = (P̂_n − P̂_c)/2, γ̂² = (P̂_r + P̂_c − P̂_n)/2
     const raw = [(P.n - P.r) / 2, (P.n - P.c) / 2, (P.r + P.c - P.n) / 2];
     return { idx, sub, row, col, wt, m, Sig, P, count, raw };
   }
@@ -373,9 +373,9 @@
     if (data.nr === 2 && data.nc === 2) warnings.push('a 2×2 table: each of α̂², β̂², γ̂² rests on one degree of freedom, so any unbiased estimate of one from the cell means has standard deviation at least √2 times the true value, at any volume (normal theory; CrossedSmall.sq_le_trace_row). The fit cannot tell rows, columns and cells apart reliably: use the thesis fit (one τ²), or add rows or columns.');
     const steps = [
       { name: 'cell means μ̂ⱼ', badge: 'proved', lean: 'Model.a_special' },
-      { name: 'noise σ²ᵢⱼρᵢⱼ^ (eq. (39))', badge: 'proved', lean: 'Model.sigRhoHat_unbiasedX', note: 'unbiased with crossed levels too: the levels cancel within a cell' },
-      { name: 'pair estimators P̂ᵢⱼ = (μ̂ᵢ − μ̂ⱼ)² − (σ̂ᵢᵢ + σ̂ⱼⱼ − 2σ̂ᵢⱼ)', badge: o.weights === 'anova' ? 'not proved yet' : 'proved', lean: o.weights === 'anova' ? 'Model.anovaStat_unbiasedX' : 'Model.pairHat_unbiasedX', note: o.weights === 'anova' ? 'ANOVA: the cross term −2σ̂ᵢⱼ is left out, biased by the noise covariances' : 'E P̂ᵢⱼ = 2γ² + 2α²[other row] + 2β²[other column]' },
-      { name: `three pools (${o.weights === 'equal' ? 'equal weights' : o.weights === 'iv' ? 'inverse-variance weights' : 'weights ∝ wᵢ*wⱼ*'}) → α̂², β̂², γ̂²`, values: raw, badge: o.weights === 'anova' || o.weights === 'iv' ? 'not proved yet' : 'proved', lean: o.weights === 'anova' ? 'Model.anovaStat_unbiasedX' : 'Model.crossed_unbiasedX', note: `pairs: ${count.r} same row, ${count.c} same column, ${count.n} neither` + (o.weights === 'iv' ? '. Weights 1/(P̂_class + noise of the difference)² from a first equal-weight pass: unbiased for fixed weights (Model.crossed_unbiasedX); with weights from the same data only nearly (γ̂² about +7% of τ² at ρ = 0.5 in the study)' : '') },
+      { name: 'noise σ²ᵢⱼρᵢⱼ^ (eq. (39))', badge: 'proved', lean: 'Model.sigRhoHat_unbiasedMean', note: 'unbiased with crossed levels too: the levels cancel within a cell' },
+      { name: 'pair estimators P̂ᵢⱼ = (μ̂ᵢ − μ̂ⱼ)² − (σ̂ᵢᵢ + σ̂ⱼⱼ − 2σ̂ᵢⱼ)', badge: o.weights === 'anova' ? 'not proved yet' : 'proved', lean: o.weights === 'anova' ? 'Model.anovaStat_unbiasedMean' : 'Model.pairHat_unbiasedMean', note: o.weights === 'anova' ? 'ANOVA: the cross term −2σ̂ᵢⱼ is left out, biased by the noise covariances' : 'E P̂ᵢⱼ = 2γ² + 2α²[other row] + 2β²[other column]' },
+      { name: `three pools (${o.weights === 'equal' ? 'equal weights' : o.weights === 'iv' ? 'inverse-variance weights' : 'weights ∝ wᵢ*wⱼ*'}) → α̂², β̂², γ̂²`, values: raw, badge: o.weights === 'anova' || o.weights === 'iv' ? 'not proved yet' : 'proved', lean: o.weights === 'anova' ? 'Model.anovaStat_unbiasedMean' : 'Model.crossed_unbiasedMean', note: `pairs: ${count.r} same row, ${count.c} same column, ${count.n} neither` + (o.weights === 'iv' ? '. Weights 1/(P̂_class + noise of the difference)² from a first equal-weight pass: unbiased for fixed weights (Model.crossed_unbiasedMean); with weights from the same data only nearly (γ̂² about +7% of τ² at ρ = 0.5 in the study)' : '') },
       { name: `truncation at 0 (${o.trunc === 'nnls' ? 'least squares, θ ≥ 0' : 'clip'})`, values: pooled, badge: 'proved', lean: 'ConeProjection.hsq_proj_le', note: 'a projection onto a convex set that contains the truth: its error is at most the raw one, in every draw' },
       ...(isReml ? [{ name: 'REML on the cell means: θ̂ ≥ 0 maximizing the restricted likelihood of μ̂ ~ N(μ1, Σ̂ + L(θ)), from the step above', values: theta, badge: 'not proved yet', note: `projected Fisher scoring, ${rm ? rm.iter : 0} steps. A Gaussian working likelihood: its score is unbiased at the true θ for any noise, but the estimate is not; the default because its rates beat the pools' in 69 of 128 small-table worlds and 48 of 96 larger ones, and were never worse by more than 5 points of the floor` }] : []),
       { name: 'K̂ = L̂ + Σ̂ (Σ̂ from corrBS: σ̃ⱼ², one ρ̂)', values: [vc.rho], badge: 'proved', lean: 'Crossed.K_posDef', note: 'K̂ ≻ 0: L̂ ⪰ 0 for α̂², β̂², γ̂² ≥ 0 and Σ̂ ≻ 0' },

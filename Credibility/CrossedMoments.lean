@@ -13,9 +13,9 @@ for **any** square-integrable `η`, `ε` with the moments of the thesis model `M
 level variance `M.τ2 = γ²`, the cell effect) and any row effects `A_a` and column effects `B_b`:
 centred, of unit variance, uncorrelated with each other, with `η` and with `ε`. Then:
 
-* `obsCovX` is the covariance of the observations, so `UnbiasedX` is about the true expectation
-  (`integral_quad`), and the pair estimators of `α²`, `β²`, `γ²` are unbiased in fact
-  (`crossed_integral`);
+* `obsCovX` is the covariance of the observations, so `Core.UnbiasedMean` at the thesis noise table
+  is about the true expectation (`integral_of_unbiasedMean`), and the pair estimators of `α²`, `β²`,
+  `γ²` are unbiased in fact (`crossed_integral`);
 * `cov(μ̂ᵢ, μ̂ⱼ)` is the crossed `K` and `cov(μᵢ, μⱼ)` the crossed `L` (`toEstimates`), so the
   crossed best predictor has the smallest true mean squared error (`blup_mse_optimal`);
 * such random variables exist iff `ρ ⪰ 0`, as in the thesis (`exists_noiseX_iff`): the row and
@@ -194,25 +194,22 @@ theorem cov_obs {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2) (i j : J) (t
   ring
 
 omit [Fintype A] [Fintype B] in
-/-- §2.8 in true expectation with crossed levels: for any quadratic form of the data,
-`E[Σₚ,q Qₚq μₚ μq]` is `Ecov` for the table `obsCovX`. So `UnbiasedX f θ` means `E f = θ`
-for any random variables with these moments. -/
-theorem integral_quad {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2) (Q : J × T → J × T → ℝ) :
-    P[fun ω => quad Q (fun p => N.obs α2 β2 μ p.1 p.2 ω)]
-      = Ecov (fun p q => M.obsCovX row col α2 β2 M.τ2 p.1 q.1 p.2 q.2) μ Q :=
-  integral_quad_of_cov (fun p => N.obs α2 β2 μ p.1 p.2) _ μ Q (fun _ => True)
-    (fun _ _ _ => ⟨trivial, trivial⟩) (fun p _ => N.memLp_obs α2 β2 μ p.1 p.2)
-    (fun p _ => N.obs_mean α2 β2 μ p.1 p.2) (fun p q _ _ => N.cov_obs μ hα hβ p.1 q.1 p.2 q.2)
+/-- §2.8 in true expectation with crossed levels: an estimator unbiased in the Core's sense for the
+crossed table at the thesis noise table `Nᵢⱼ = σᵢσⱼρᵢⱼ` (`σⱼₜ = σⱼ/√wⱼₜ`) has that expectation in
+fact, for any random variables with these moments. -/
+theorem integral_of_unbiasedMean {w : J → T → ℝ} (sig : J → ℝ) (hw : ∀ j t, 0 < w j t)
+    (hσ : ∀ j t, M.σ j t = sig j / √(w j t)) {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2)
+    {f : (J × T → ℝ) → ℝ} {θ : ℝ}
+    (hf : Core.UnbiasedMean (crossedCov row col w (Matrix.of fun i j => sig i * sig j * M.ρ i j)
+      α2 β2 M.τ2) (oneMean J T) f θ) :
+    P[fun ω => f (fun p => N.obs α2 β2 μ p.1 p.2 ω)] = θ :=
+  hf.integral_eq (fun p ω => N.obs α2 β2 μ p.1 p.2 ω) (fun _ => μ)
+    (fun p => N.memLp_obs α2 β2 μ p.1 p.2)
+    (fun p => by simp [oneMean, Matrix.mulVec, dotProduct, N.obs_mean])
+    (fun p q => (N.cov_obs μ hα hβ p.1 q.1 p.2 q.2).trans
+      (M.obsCovX_eq_crossedCov row col sig hw hσ α2 β2 M.τ2 p q))
 
 omit [Fintype A] [Fintype B] in
-/-- An estimator unbiased with crossed levels (`UnbiasedX`) has that expectation in fact. -/
-theorem integral_of_unbiasedX {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2)
-    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : M.UnbiasedX row col α2 β2 M.τ2 f θ) :
-    P[fun ω => f (fun p => N.obs α2 β2 μ p.1 p.2 ω)] = θ := by
-  obtain ⟨Q, hQ, hE⟩ := hf
-  simp only [← hQ]
-  rw [N.integral_quad μ hα hβ, hE]
-
 /-- **The crossed variances are estimated without bias, in fact**: for any random variables
 with these moments, the pooled pair estimators of `CrossedEstimation.lean` have expectations
 `α²`, `β²` and `γ²` (`= M.τ2`). -/
@@ -228,9 +225,10 @@ theorem crossed_integral {w : J → T → ℝ} (sig : J → ℝ)
       ∧ P[fun ω => (pairPool w (sameRowPairs row col) r (fun p => N.obs α2 β2 μ p.1 p.2 ω)
         + pairPool w (sameColPairs row col) c (fun p => N.obs α2 β2 μ p.1 p.2 ω)
         - pairPool w (crossPairs row col) n (fun p => N.obs α2 β2 μ p.1 p.2 ω)) / 2] = M.τ2 := by
-  obtain ⟨h1, h2, h3⟩ := M.crossed_unbiasedX row col sig hw hσ hT α2 β2 M.τ2 r c n hr hc hn
-  exact ⟨N.integral_of_unbiasedX μ hα hβ h1, N.integral_of_unbiasedX μ hα hβ h2,
-    N.integral_of_unbiasedX μ hα hβ h3⟩
+  obtain ⟨h1, h2, h3⟩ := crossed_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 M.τ2
+    r c n hr hc hn
+  exact ⟨N.integral_of_unbiasedMean μ sig hw hσ hα hβ h1, N.integral_of_unbiasedMean μ sig hw hσ hα hβ h2,
+    N.integral_of_unbiasedMean μ sig hw hσ hα hβ h3⟩
 
 /-! ### The cell estimates and levels as a Core moment layer -/
 

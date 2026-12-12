@@ -6,7 +6,7 @@ import Credibility.CrossedEstimation
 
 Moment layer for `CrossedEstimation.lean` (`studies/PLAN.md`, crossed entry, general targets
 (1) and (3)). Every pool `Σₚ aₚP̂ₚ` of the pair estimators of one class with `Σₚ aₚ = 1` is
-unbiased (`pairPool_unbiasedX`); which has the least variance?
+unbiased (`pairPool_unbiasedMean`); which has the least variance?
 
 * `Cumulants.variance_sum_quad`: the variance of `Σₚ aₚ xᵀAₚx` is `aᵀVa`, `V` the table of
   `Cumulants.covQuad` (moments up to order four, distribution-free); so the minimum-variance
@@ -303,7 +303,7 @@ theorem variance_pairPool (w : J → T → ℝ) (S : Finset (J × J)) (Z : J × 
 
 /-- **The minimum-variance unbiased pool within a class is GLS on the pair estimators'
 covariance table.** Among weights summing to one on `S` (the pools unbiased for the class's
-value, `pairPool_unbiasedX`), the GLS weights `V⁻¹1/1ᵀV⁻¹1` of the table `V` of
+value, `pairPool_unbiasedMean`), the GLS weights `V⁻¹1/1ᵀV⁻¹1` of the table `V` of
 `cov(P̂ₚ, P̂_q)` (`Cumulants.covQuad`, from the moment tables of the cells) have the least
 variance. Distribution-free: only moments up to order four enter. -/
 theorem pairPool_gls_optimal (w : J → T → ℝ) (S : Finset (J × J)) (Z : J × T → Ω → ℝ)

@@ -147,11 +147,11 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   `(μ̂ᵢ − μ̂ⱼ)²` is a product of two such forms with expectation `Kᵢᵢ + Kⱼⱼ − Kᵢⱼ − Kⱼᵢ`
   (`muHat_sub_sq_unbiasedMean`), and subtracting the three noise estimators in `pairHat` leaves the
   levels. The pair estimators need `N` symmetric; the `Model` versions get it from `ρ_symm`
-  (`noiseTable_symm`). Each `Model.*_unbiasedX` keeps its statement and is `unbiasedX_iff_mean` of
-  the Core one (`obsCovX_eq_crossedCov`: `obsCovX` is `crossedCov` at `σⱼₜ = σⱼ/√wⱼₜ`); the Goulet
-  corollaries (`anovaStat_row_`, `anovaStat_grand_`) only rewrite the value and stay at `Model`.
-  Nothing from `unbiasedX_of` (thesis expectation shifted by the noise-free patterns) is used any
-  more; it is kept as the other route. Not used: `Core.unbiasedMean_weighted_spread` (the ANOVA
+  (`noiseTable_symm`). *U1c (2026-12-12): the `Model.*_unbiasedX` twins, `Model.UnbiasedX` and
+  `unbiasedX_of` (thesis expectation shifted by the noise-free patterns) are deleted; the thesis
+  case is the Core theorem at `N = σσρ` (`obsCovX_eq_crossedCov`: `obsCovX` is `crossedCov` at
+  `σⱼₜ = σⱼ/√wⱼₜ`), and the Goulet corollaries are `anovaStat_row_`, `anovaStat_grand_unbiasedMean`
+  (+ `_of_uncorr`) at the Core level.* Not used: `Core.unbiasedMean_weighted_spread` (the ANOVA
   statistic's spread is rewritten as pair differences by the existing
   `Finset.sum_mul_sq_sub_noise_eq_pairs`, the weights `uₖuₗ/(2U²)` being pair weights, not cohort
   volumes of one estimand); the cohort-form pattern (`cohortForm`, `sum_cohort_pair`: a linear
@@ -267,7 +267,7 @@ was read as "every existing theorem is frozen".
   `PROGRESS.md`; a step that grows them says why in its message.
 
 **Revised steps** (before U2):
-- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
   `_unbiasedX`), `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` /
   `SliceEstimation` (drop the random-variable route; `withinS_unbiased` from the Core instance via

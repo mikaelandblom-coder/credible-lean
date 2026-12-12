@@ -10,9 +10,8 @@ table with rows `row j` and columns `col j`, and their levels are crossed:
 
   `cov(μᵢₜ, μⱼₛ) = σᵢₜσⱼₛρᵢⱼ[t = s] + α²[same row] + β²[same column] + γ²[i = j]`.
 
-As in Bridge 5 (`Hierarchical.lean`), the level part is a sum of rank-one patterns, so every
-estimator unbiased in the thesis model has, with crossed levels, an expectation shifted by its
-values on the noise-free row, column and cell patterns (`unbiasedX_of`). Hence:
+As in Bridge 5 (`Hierarchical.lean`), the level part is a sum of rank-one patterns (row, column,
+cell). Hence:
 
 * `σ²ᵢⱼρᵢⱼ^` stays unbiased (it uses deviations within a cohort only);
 * the pair estimator `P̂ᵢⱼ = (μ̂ᵢ - μ̂ⱼ)² - (noise estimate)` is unbiased for
@@ -31,18 +30,16 @@ the same period. Only first and second moments are assumed.
 table is linear in the parameters `(N, α², β², γ²)` for *any* real noise table `N` (the thesis:
 `Nᵢⱼ = σᵢσⱼρᵢⱼ`) and levels (`crossedCov`, `crossedCov_eq_linCov`), and the mean is one number
 (`oneMean`). Every estimator of this file is a quadratic form unbiased in the Core's sense for
-every such parameter: `unbiasedMean_res`, `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`
-(`E σ²ᵢⱼρᵢⱼ^ = (Sᵢⱼ/(wᵢ*wⱼ*))Nᵢⱼ`, the noise covariance of `μ̂ᵢ, μ̂ⱼ`), `muHat_sub_sq_unbiasedMean`
+every such parameter, and that is its only statement: `unbiasedMean_res`, `qHat_unbiasedMean`,
+`sigRhoHat_unbiasedMean` (`E σ²ᵢⱼρᵢⱼ^ = (Sᵢⱼ/(wᵢ*wⱼ*))Nᵢⱼ`, the noise covariance of `μ̂ᵢ, μ̂ⱼ`;
+eq. (37) makes it `σ²ᵢⱼρᵢⱼ` at the thesis table), `muHat_sub_sq_unbiasedMean`
 (`E(μ̂ᵢ - μ̂ⱼ)² = Kᵢᵢ + Kⱼⱼ - Kᵢⱼ - Kⱼᵢ`, `covMu`), `pairHat_unbiasedMean`, the pools
 (`pairPool_`, `sameRowPool_`, `sameColPool_`, `crossPool_unbiasedMean`), `crossed_unbiasedMean` and
-`anovaStat_unbiasedMean`. The `UnbiasedX` theorems are their case `Nᵢⱼ = σᵢσⱼρᵢⱼ`
-(`unbiasedX_iff_mean`, `obsCovX_eq_crossedCov`). None is a non-form: the pair and pool weights
+`anovaStat_unbiasedMean`, with Goulet's equations (67)–(69) as `anovaStat_row_` and
+`anovaStat_grand_unbiasedMean` (and their `_of_uncorr` cases). The thesis case is `N = σσρ`
+(`obsCovX_eq_crossedCov`, `noiseTable_symm`). None is a non-form: the pair and pool weights
 `a`, `r`, `c`, `n` are given numbers, and the noise estimates `v̂ₖ` of `anovaStat` are inputs
-required to be unbiased forms themselves. The Goulet-equation corollaries (`anovaStat_row_`,
-`anovaStat_grand_unbiasedX` and their `_of_uncorr` cases) only rewrite the value of
-`anovaStat_unbiasedX`, so they stay at the `Model` level. `unbiasedX_of` (the thesis expectation
-shifted by the patterns) is the older route and is kept: it needs no `w` and no special case
-`σⱼₜ = σⱼ/√wⱼₜ`.
+required to be unbiased forms themselves.
 -/
 
 open Finset
@@ -59,41 +56,6 @@ variable (M : Model J T) (row : J → A) (col : J → B)
 noncomputable def obsCovX (α2 β2 γ2 : ℝ) (i j : J) (t s : T) : ℝ :=
   M.σ i t * M.σ j s * M.ρ i j * (if t = s then 1 else 0)
     + Crossed.levelCov row col α2 β2 γ2 i j
-
-/-- `f` is unbiased for `θ` with crossed levels, whatever the mean `μ`. -/
-def UnbiasedX (α2 β2 γ2 : ℝ) (f : (J × T → ℝ) → ℝ) (θ : ℝ) : Prop :=
-  UnbiasedCov (fun p q => M.obsCovX row col α2 β2 γ2 p.1 q.1 p.2 q.2) f θ
-
-omit [Fintype J] [Fintype T] [Fintype A] [Fintype B] in
-/-- The table `obsCovX` is symmetric, so `UnbiasedX` fixes the value (`UnbiasedCov.unique`). -/
-lemma obsCovX_symm (α2 β2 γ2 : ℝ) (p q : J × T) :
-    M.obsCovX row col α2 β2 γ2 q.1 p.1 q.2 p.2 = M.obsCovX row col α2 β2 γ2 p.1 q.1 p.2 q.2 := by
-  simp only [obsCovX, Crossed.levelCov_apply, M.ρ_symm q.1 p.1, eq_comm (a := q.2),
-    eq_comm (a := q.1), eq_comm (a := row q.1), eq_comm (a := col q.1)]
-  ring
-
-/-- The crossed levels move an expectation by the estimator at the noise-free patterns:
-`γ² - τ²` times the cell patterns, `α²` times the row patterns, `β²` times the column patterns. -/
-lemma Ecov_obsCovX_eq (α2 β2 γ2 μ : ℝ) (Q : J × T → J × T → ℝ) :
-    Ecov (fun p q => M.obsCovX row col α2 β2 γ2 p.1 q.1 p.2 q.2) μ Q
-      = M.E μ Q + (γ2 - M.τ2) * ∑ j, quad Q (grpData id j)
-        + α2 * ∑ a, quad Q (grpData row a) + β2 * ∑ b, quad Q (grpData col b) := by
-  rw [sum_quad_grpData, sum_quad_grpData, sum_quad_grpData]
-  simp only [E, Ecov, cov, obsCov, obsCovX, Crossed.levelCov_apply, Finset.mul_sum,
-    ← Finset.sum_add_distrib, id]
-  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
-
-/-- **From the thesis to crossed levels.** An estimator unbiased for `θ` in the thesis model
-has, with crossed levels, expectation `θ + (γ² - τ²)Σⱼ f(1_{j}) + α²Σₐ f(1_{row a})
-+ β²Σ_b f(1_{col b})`. -/
-theorem unbiasedX_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : M.Unbiased f θ) (α2 β2 γ2 : ℝ) :
-    M.UnbiasedX row col α2 β2 γ2 f
-      (θ + (γ2 - M.τ2) * ∑ j, f (grpData id j) + α2 * ∑ a, f (grpData row a)
-        + β2 * ∑ b, f (grpData col b)) := by
-  obtain ⟨Q, hQ, hE⟩ := hf
-  refine ⟨Q, hQ, fun μ => ?_⟩
-  rw [Ecov_obsCovX_eq, show M.E μ Q = θ from hE μ]
-  simp only [hQ]
 
 section CoreForm
 
@@ -496,12 +458,14 @@ theorem anovaStat_unbiasedMean (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.car
 
 end CoreForm
 
-/-! ### Back to the thesis: the Model theorems are the Core ones at the thesis noise table
+/-! ### Back to the thesis: the crossed table at the thesis noise table
 
-With `σⱼₜ = σⱼ/√wⱼₜ` the table `obsCovX` is `crossedCov` at the noise table `Nᵢⱼ = σᵢσⱼρᵢⱼ`
-(`obsCovX_eq_crossedCov`), so `UnbiasedX` is `Core.UnbiasedMean` there (`unbiasedX_iff_mean`) and
-every theorem below is a one-line use of its Core version above, the value `σ²ᵢⱼρᵢⱼ =
+With `σⱼₜ = σⱼ/√wⱼₜ` the covariance `obsCovX` of the thesis model with crossed levels is `crossedCov`
+at the noise table `Nᵢⱼ = σᵢσⱼρᵢⱼ` (`obsCovX_eq_crossedCov`), so every theorem above holds for the
+thesis model by taking that `N` (symmetric: `noiseTable_symm`); the value `σ²ᵢⱼρᵢⱼ =
 (Sᵢⱼ/(wᵢ*wⱼ*))σᵢσⱼρᵢⱼ` being eq. (37) (`σ2ρ_special`). -/
+
+section Thesis
 
 variable {w : J → T → ℝ} (sig : J → ℝ) (hw : ∀ j t, 0 < w j t)
   (hσ : ∀ j t, M.σ j t = sig j / √(w j t))
@@ -530,181 +494,26 @@ lemma noiseTable_symm (i j : J) :
   simp only [Matrix.of_apply, M.ρ_symm j i]
   ring
 
-omit [Fintype A] [Fintype B] in
-/-- **`UnbiasedX` is `Core.UnbiasedMean`** for the table `crossedCov` at the thesis noise table
-and the design of one mean. -/
-theorem unbiasedX_iff_mean (α2 β2 γ2 : ℝ) {f : (J × T → ℝ) → ℝ} {θ : ℝ} :
-    M.UnbiasedX row col α2 β2 γ2 f θ ↔
-      Core.UnbiasedMean (crossedCov row col w (Matrix.of fun i j => sig i * sig j * M.ρ i j)
-        α2 β2 γ2) (oneMean J T) f θ := by
-  have h : (fun p q : J × T => M.obsCovX row col α2 β2 γ2 p.1 q.1 p.2 q.2)
-      = crossedCov row col w (Matrix.of fun i j => sig i * sig j * M.ρ i j) α2 β2 γ2 :=
-    funext fun p => funext fun q => M.obsCovX_eq_crossedCov row col sig hw hσ α2 β2 γ2 p q
-  unfold UnbiasedX
-  rw [h]
-  exact Model.unbiasedCov_iff_unbiasedMean
+end Thesis
 
-omit [Fintype A] [Fintype B] in
-/-- With crossed levels `σ²ᵢⱼρᵢⱼ^` is still unbiased: the levels cancel within a cohort. -/
-theorem sigRhoHat_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (i j : J) :
-    M.UnbiasedX row col α2 β2 γ2 (fun X => sigRhoHat w X i j) (M.σ2 i j * M.ρ i j) :=
-  ((M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (sigRhoHat_unbiasedMean row col w hw hT _ α2 β2 γ2 i j)).congr (fun _ => rfl)
-    (by rw [M.σ2ρ_special sig hw hσ]; rfl)
-
-omit [Fintype A] [Fintype B] in
-/-- **The pair estimator with crossed levels** (`i ≠ j`): `P̂ᵢⱼ` is unbiased for
-`2γ² + 2α²[row i ≠ row j] + 2β²[col i ≠ col j]`. -/
-theorem pairHat_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) {i j : J} (hij : i ≠ j) :
-    M.UnbiasedX row col α2 β2 γ2 (fun X => pairHat w X i j)
-      (2 * γ2 + 2 * α2 * (if row i = row j then 0 else 1)
-        + 2 * β2 * (if col i = col j then 0 else 1)) :=
-  (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (pairHat_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 hij)
-
-omit [Fintype A] [Fintype B] in
-/-- A pool over pairs of one class, with weights summing to one, is unbiased for the class's
-value `v`. -/
-lemma pairPool_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) {v : ℝ} (S : Finset (J × J))
-    (hS : ∀ p ∈ S, p.1 ≠ p.2 ∧ 2 * γ2 + 2 * α2 * (if row p.1 = row p.2 then 0 else 1)
-        + 2 * β2 * (if col p.1 = col p.2 then 0 else 1) = v) (a : J × J → ℝ) (ha : ∑ p ∈ S, a p = 1) :
-    M.UnbiasedX row col α2 β2 γ2 (pairPool w S a) v :=
-  (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (pairPool_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 S hS a ha)
-
-omit [Fintype A] [Fintype B] in
-/-- Same row: the pool is unbiased for `2(β² + γ²)`. -/
-theorem sameRowPool_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (a : J × J → ℝ)
-    (ha : ∑ p ∈ sameRowPairs row col, a p = 1) :
-    M.UnbiasedX row col α2 β2 γ2 (pairPool w (sameRowPairs row col) a) (2 * (β2 + γ2)) :=
-  (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (sameRowPool_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 a ha)
-
-omit [Fintype A] [Fintype B] in
-/-- Same column: the pool is unbiased for `2(α² + γ²)`. -/
-theorem sameColPool_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (a : J × J → ℝ)
-    (ha : ∑ p ∈ sameColPairs row col, a p = 1) :
-    M.UnbiasedX row col α2 β2 γ2 (pairPool w (sameColPairs row col) a) (2 * (α2 + γ2)) :=
-  (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (sameColPool_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 a ha)
-
-omit [Fintype A] [Fintype B] in
-/-- Neither: the pool is unbiased for `2(α² + β² + γ²)`. -/
-theorem crossPool_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (a : J × J → ℝ)
-    (ha : ∑ p ∈ crossPairs row col, a p = 1) :
-    M.UnbiasedX row col α2 β2 γ2 (pairPool w (crossPairs row col) a) (2 * (α2 + β2 + γ2)) :=
-  (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2
-    (crossPool_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 a ha)
-
-omit [Fintype A] [Fintype B] in
-/-- **The three variances are identified.** With weights `r`, `c`, `n` summing to one on the
-same-row, same-column and neither pairs (any weights: equal, volume-based, …),
-
-  `α̂² = (P̂_n - P̂_r)/2`, `β̂² = (P̂_n - P̂_c)/2`, `γ̂² = (P̂_r + P̂_c - P̂_n)/2`
-
-are unbiased for `α²`, `β²`, `γ²`, whatever the mean and the noise correlations. -/
-theorem crossed_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (r c n : J × J → ℝ)
-    (hr : ∑ p ∈ sameRowPairs row col, r p = 1) (hc : ∑ p ∈ sameColPairs row col, c p = 1)
-    (hn : ∑ p ∈ crossPairs row col, n p = 1) :
-    M.UnbiasedX row col α2 β2 γ2
-        (fun X => (pairPool w (crossPairs row col) n X - pairPool w (sameRowPairs row col) r X) / 2) α2
-      ∧ M.UnbiasedX row col α2 β2 γ2
-        (fun X => (pairPool w (crossPairs row col) n X - pairPool w (sameColPairs row col) c X) / 2) β2
-      ∧ M.UnbiasedX row col α2 β2 γ2
-        (fun X => (pairPool w (sameRowPairs row col) r X + pairPool w (sameColPairs row col) c X
-          - pairPool w (crossPairs row col) n X) / 2) γ2 := by
-  obtain ⟨h1, h2, h3⟩ := crossed_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2
-    r c n hr hc hn
-  exact ⟨(M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2 h1,
-    (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2 h2,
-    (M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2 h3⟩
-
-omit [Fintype A] [Fintype B] in
-/-- **The exact expectation of the ANOVA statistic** with crossed levels and any noise
-correlations: with `cₖₗ = uₖuₗ/(2U²)`,
-
-  `E G = Σ_{k ≠ l ∈ S} cₖₗ (2γ² + 2α²[rows differ] + 2β²[columns differ] - 2σ²ₖₗρₖₗ)`,
-
-for any unbiased noise estimates `v̂ₖ`. -/
-theorem anovaStat_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (S : Finset J)
-    (hS : S.Nonempty) (v : J → (J × T → ℝ) → ℝ)
-    (hv : ∀ k, M.UnbiasedX row col α2 β2 γ2 (v k) (M.σ2 k k * M.ρ k k)) :
-    M.UnbiasedX row col α2 β2 γ2 (anovaStat w S v)
-      (∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (2 * (∑ l ∈ S, wtot w l) ^ 2)
-        * (2 * γ2 + 2 * α2 * (if row p.1 = row p.2 then 0 else 1)
-          + 2 * β2 * (if col p.1 = col p.2 then 0 else 1) - 2 * (M.σ2 p.1 p.2 * M.ρ p.1 p.2))) := by
-  have h := anovaStat_unbiasedMean row col w hw hT _ (M.noiseTable_symm sig) α2 β2 γ2 S hS v
-    (fun k => ((M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).1 (hv k)).congr (fun _ => rfl)
-      (by rw [M.σ2ρ_special sig hw hσ]; rfl))
-  refine ((M.unbiasedX_iff_mean row col sig hw hσ α2 β2 γ2).2 h).congr (fun _ => rfl) ?_
-  refine Finset.sum_congr rfl fun p _ => ?_
-  rw [M.σ2ρ_special sig hw hσ]
-  rfl
-
-omit [Fintype J] [DecidableEq T] hw hσ in
+omit [Fintype J] [DecidableEq T] in
 /-- `Σ_{k ≠ l ∈ S} uₖuₗ/U² = 1 - Σ_S (uₖ/U)²`. -/
-lemma sum_offDiag_wtot (S : Finset J) (hU : ∑ l ∈ S, wtot w l ≠ 0) :
+lemma sum_offDiag_wtot {w : J → T → ℝ} (S : Finset J) (hU : ∑ l ∈ S, wtot w l ≠ 0) :
     ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
       = 1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2 := by
   rw [Finset.sum_offDiag_eq S fun a b => wtot w a * wtot w b / (∑ l ∈ S, wtot w l) ^ 2]
   simp only [← Finset.sum_div, ← Finset.mul_sum, ← Finset.sum_mul, div_pow]
   field_simp
 
-omit [Fintype A] [Fintype B] in
-/-- **Goulet's within-row equation, exactly, and its bias under correlated noise** (Finding 42).
-If the cells of `S` lie in one row, in different columns, the ANOVA statistic has expectation
-
-  `(β² + γ²)(1 - Σ_S (uₖ/U)²) - Σ_{k ≠ l ∈ S} (uₖuₗ/U²) σ²ₖₗρₖₗ`.
-
-The first term is Goulet's eq. (67) (two-way); the second is missing from it: noise correlated
-across cells in the same period biases the statistic, downward when the correlations are
-positive. -/
-theorem anovaStat_row_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (S : Finset J)
-    (hS : S.Nonempty) (hrow : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → row k = row l ∧ col k ≠ col l)
-    (v : J → (J × T → ℝ) → ℝ)
-    (hv : ∀ k, M.UnbiasedX row col α2 β2 γ2 (v k) (M.σ2 k k * M.ρ k k)) :
-    M.UnbiasedX row col α2 β2 γ2 (anovaStat w S v)
-      ((β2 + γ2) * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)
-        - ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
-          * (M.σ2 p.1 p.2 * M.ρ p.1 p.2)) := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  have hU : ∑ l ∈ S, wtot w l ≠ 0 :=
-    (Finset.sum_pos (fun l _ => wtot_pos hw l) hS).ne'
-  refine (M.anovaStat_unbiasedX row col sig hw hσ hT α2 β2 γ2 S hS v hv).congr (fun _ => rfl) ?_
-  rw [← sum_offDiag_wtot S hU, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun p hp => ?_
-  obtain ⟨h1, h2, h3⟩ := Finset.mem_offDiag.mp hp
-  obtain ⟨hr, hc⟩ := hrow p.1 h1 p.2 h2 h3
-  simp only [hr, hc, ite_true, ite_false]
-  field_simp
-  ring
-
-omit [Fintype A] [Fintype B] in
-/-- …so with noise uncorrelated across the cells of `S` the ANOVA statistic is unbiased for
-Goulet's `(β² + γ²)(1 - Σ_S (uₖ/U)²)`: the exact match with eq. (67). -/
-theorem anovaStat_row_unbiasedX_of_uncorr (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ)
-    (S : Finset J) (hS : S.Nonempty)
-    (hrow : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → row k = row l ∧ col k ≠ col l)
-    (hρ : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → M.ρ k l = 0) (v : J → (J × T → ℝ) → ℝ)
-    (hv : ∀ k, M.UnbiasedX row col α2 β2 γ2 (v k) (M.σ2 k k * M.ρ k k)) :
-    M.UnbiasedX row col α2 β2 γ2 (anovaStat w S v)
-      ((β2 + γ2) * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)) := by
-  refine (M.anovaStat_row_unbiasedX row col sig hw hσ hT α2 β2 γ2 S hS hrow v hv).congr
-    (fun _ => rfl) ?_
-  rw [Finset.sum_eq_zero (s := S.offDiag) fun p hp => by
-    obtain ⟨h1, h2, h3⟩ := Finset.mem_offDiag.mp hp
-    rw [hρ p.1 h1 p.2 h2 h3, mul_zero, mul_zero], sub_zero]
-
-
 /-- The volume of the cells of `S` in group `g` (a row or a column): `U_g = Σ_{k ∈ S, g(k) = g} uₖ`. -/
 noncomputable def grpVolume {G : Type*} (w : J → T → ℝ) (S : Finset J) (grp : J → G)
     [DecidableEq G] (g : G) : ℝ :=
   ∑ k ∈ S, if grp k = g then wtot w k else 0
 
-omit [Fintype J] [DecidableEq T] hw hσ in
-omit [DecidableEq J] in
+omit [Fintype J] [DecidableEq T] [DecidableEq J] in
 /-- `Σ_g U_g² = Σ_{k, l ∈ S} uₖuₗ[g(k) = g(l)]`. -/
-lemma sum_grpVolume_sq {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J) (grp : J → G) :
+lemma sum_grpVolume_sq {w : J → T → ℝ} {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J)
+    (grp : J → G) :
     ∑ g, grpVolume w S grp g ^ 2
       = ∑ a ∈ S, ∑ b ∈ S, wtot w a * wtot w b * (if grp a = grp b then 1 else 0) := by
   simp only [grpVolume, sq, Finset.sum_mul_sum]
@@ -721,10 +530,10 @@ lemma sum_grpVolume_sq {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J) (g
       simp [ha, this]
     · simp [ha]
 
-omit [Fintype J] [DecidableEq T] hw hσ in
+omit [Fintype J] [DecidableEq T] in
 /-- The weighted share of pairs in different groups: `Σ_{k ≠ l ∈ S} uₖuₗ[g(k) ≠ g(l)]/U²
 = 1 - Σ_g (U_g/U)²`. -/
-lemma sum_offDiag_wtot_ne {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J)
+lemma sum_offDiag_wtot_ne {w : J → T → ℝ} {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J)
     (grp : J → G) (hU : ∑ l ∈ S, wtot w l ≠ 0) :
     ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
         * (if grp p.1 = grp p.2 then 0 else 1)
@@ -739,44 +548,102 @@ lemma sum_offDiag_wtot_ne {G : Type*} [Fintype G] [DecidableEq G] (S : Finset J)
   simp only [this, ← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
   field_simp
 
+variable (w : J → T → ℝ)
+
+omit [Fintype A] [Fintype B] in
+/-- **Goulet's within-row equation, exactly, and its bias under correlated noise** (Finding 42).
+If the cells of `S` lie in one row, in different columns, the ANOVA statistic has expectation
+
+  `(β² + γ²)(1 - Σ_S (uₖ/U)²) - Σ_{k ≠ l ∈ S} (uₖuₗ/U²) Cₖₗ`,
+
+`Cₖₗ = (Sₖₗ/(uₖuₗ))Nₖₗ` the noise covariance of `μ̂ₖ, μ̂ₗ` (the thesis: `σ²ₖₗρₖₗ`, eq. (37)). The first
+term is Goulet's eq. (67) (two-way); the second is missing from it: noise correlated across cells in
+the same period biases the statistic, downward when the correlations are positive. -/
+theorem anovaStat_row_unbiasedMean (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T)
+    (N : Matrix J J ℝ) (hN : ∀ i j, N j i = N i j) (α2 β2 γ2 : ℝ) (S : Finset J)
+    (hS : S.Nonempty) (hrow : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → row k = row l ∧ col k ≠ col l)
+    (v : J → (J × T → ℝ) → ℝ)
+    (hv : ∀ k, Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (v k)
+      (sqrtSum w k k / (wtot w k * wtot w k) * N k k)) :
+    Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (anovaStat w S v)
+      ((β2 + γ2) * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)
+        - ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
+          * (sqrtSum w p.1 p.2 / (wtot w p.1 * wtot w p.2) * N p.1 p.2)) := by
+  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
+  have hU : ∑ l ∈ S, wtot w l ≠ 0 :=
+    (Finset.sum_pos (fun l _ => wtot_pos hw l) hS).ne'
+  refine (anovaStat_unbiasedMean row col w hw hT N hN α2 β2 γ2 S hS v hv).congr (fun _ => rfl) ?_
+  rw [← sum_offDiag_wtot S hU, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  obtain ⟨h1, h2, h3⟩ := Finset.mem_offDiag.mp hp
+  obtain ⟨hr, hc⟩ := hrow p.1 h1 p.2 h2 h3
+  simp only [hr, hc, ite_true, ite_false]
+  have e1 := (wtot_pos hw p.1).ne'
+  have e2 := (wtot_pos hw p.2).ne'
+  field_simp
+  ring
+
+omit [Fintype A] [Fintype B] in
+/-- …so with noise uncorrelated across the cells of `S` the ANOVA statistic is unbiased for
+Goulet's `(β² + γ²)(1 - Σ_S (uₖ/U)²)`: the exact match with eq. (67). -/
+theorem anovaStat_row_unbiasedMean_of_uncorr (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T)
+    (N : Matrix J J ℝ) (hN : ∀ i j, N j i = N i j) (α2 β2 γ2 : ℝ) (S : Finset J)
+    (hS : S.Nonempty) (hrow : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → row k = row l ∧ col k ≠ col l)
+    (hρ : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → N k l = 0) (v : J → (J × T → ℝ) → ℝ)
+    (hv : ∀ k, Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (v k)
+      (sqrtSum w k k / (wtot w k * wtot w k) * N k k)) :
+    Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (anovaStat w S v)
+      ((β2 + γ2) * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)) := by
+  refine (anovaStat_row_unbiasedMean row col w hw hT N hN α2 β2 γ2 S hS hrow v hv).congr
+    (fun _ => rfl) ?_
+  rw [Finset.sum_eq_zero (s := S.offDiag) fun p hp => by
+    obtain ⟨h1, h2, h3⟩ := Finset.mem_offDiag.mp hp
+    rw [hρ p.1 h1 p.2 h2 h3, mul_zero, mul_zero], sub_zero]
+
 /-- **Goulet's grand equation (69), two-way, and its bias** (Finding 42). For any nonempty set `S`
 of cells, the ANOVA statistic about the grand mean has expectation
 
-  `α²(1 - Σₐ(U_a/U)²) + β²(1 - Σ_b(U_b/U)²) + γ²(1 - Σₖ(uₖ/U)²) - Σ_{k ≠ l}(uₖuₗ/U²)σ²ₖₗρₖₗ`,
+  `α²(1 - Σₐ(U_a/U)²) + β²(1 - Σ_b(U_b/U)²) + γ²(1 - Σₖ(uₖ/U)²) - Σ_{k ≠ l}(uₖuₗ/U²)Cₖₗ`,
 
-`U_a`, `U_b` the row and column volumes. The first three terms are eq. (69) (two-way); the last is
-the bias of correlated noise. -/
-theorem anovaStat_grand_unbiasedX (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ) (S : Finset J)
+`U_a`, `U_b` the row and column volumes, `Cₖₗ = (Sₖₗ/(uₖuₗ))Nₖₗ` the noise covariance of `μ̂ₖ, μ̂ₗ`
+(the thesis: `σ²ₖₗρₖₗ`). The first three terms are eq. (69) (two-way); the last is the bias of
+correlated noise. -/
+theorem anovaStat_grand_unbiasedMean (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T)
+    (N : Matrix J J ℝ) (hN : ∀ i j, N j i = N i j) (α2 β2 γ2 : ℝ) (S : Finset J)
     (hS : S.Nonempty) (v : J → (J × T → ℝ) → ℝ)
-    (hv : ∀ k, M.UnbiasedX row col α2 β2 γ2 (v k) (M.σ2 k k * M.ρ k k)) :
-    M.UnbiasedX row col α2 β2 γ2 (anovaStat w S v)
+    (hv : ∀ k, Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (v k)
+      (sqrtSum w k k / (wtot w k * wtot w k) * N k k)) :
+    Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (anovaStat w S v)
       (α2 * (1 - ∑ a, (grpVolume w S row a / ∑ l ∈ S, wtot w l) ^ 2)
         + β2 * (1 - ∑ b, (grpVolume w S col b / ∑ l ∈ S, wtot w l) ^ 2)
         + γ2 * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)
         - ∑ p ∈ S.offDiag, wtot w p.1 * wtot w p.2 / (∑ l ∈ S, wtot w l) ^ 2
-          * (M.σ2 p.1 p.2 * M.ρ p.1 p.2)) := by
+          * (sqrtSum w p.1 p.2 / (wtot w p.1 * wtot w p.2) * N p.1 p.2)) := by
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
   have hU : ∑ l ∈ S, wtot w l ≠ 0 :=
     (Finset.sum_pos (fun l _ => wtot_pos hw l) hS).ne'
-  refine (M.anovaStat_unbiasedX row col sig hw hσ hT α2 β2 γ2 S hS v hv).congr (fun _ => rfl) ?_
+  refine (anovaStat_unbiasedMean row col w hw hT N hN α2 β2 γ2 S hS v hv).congr (fun _ => rfl) ?_
   rw [← sum_offDiag_wtot_ne S row hU, ← sum_offDiag_wtot_ne S col hU, ← sum_offDiag_wtot S hU,
     Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
     ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun p _ => ?_
+  have e1 := (wtot_pos hw p.1).ne'
+  have e2 := (wtot_pos hw p.2).ne'
   field_simp
   ring
 
 /-- …so with noise uncorrelated across the cells of `S` the grand statistic is unbiased for
 Goulet's eq. (69) (two-way) exactly. -/
-theorem anovaStat_grand_unbiasedX_of_uncorr (hT : 2 ≤ Fintype.card T) (α2 β2 γ2 : ℝ)
-    (S : Finset J) (hS : S.Nonempty) (hρ : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → M.ρ k l = 0)
-    (v : J → (J × T → ℝ) → ℝ)
-    (hv : ∀ k, M.UnbiasedX row col α2 β2 γ2 (v k) (M.σ2 k k * M.ρ k k)) :
-    M.UnbiasedX row col α2 β2 γ2 (anovaStat w S v)
+theorem anovaStat_grand_unbiasedMean_of_uncorr (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T)
+    (N : Matrix J J ℝ) (hN : ∀ i j, N j i = N i j) (α2 β2 γ2 : ℝ) (S : Finset J)
+    (hS : S.Nonempty) (hρ : ∀ k ∈ S, ∀ l ∈ S, k ≠ l → N k l = 0) (v : J → (J × T → ℝ) → ℝ)
+    (hv : ∀ k, Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (v k)
+      (sqrtSum w k k / (wtot w k * wtot w k) * N k k)) :
+    Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T) (anovaStat w S v)
       (α2 * (1 - ∑ a, (grpVolume w S row a / ∑ l ∈ S, wtot w l) ^ 2)
         + β2 * (1 - ∑ b, (grpVolume w S col b / ∑ l ∈ S, wtot w l) ^ 2)
         + γ2 * (1 - ∑ k ∈ S, (wtot w k / ∑ l ∈ S, wtot w l) ^ 2)) := by
-  refine (M.anovaStat_grand_unbiasedX row col sig hw hσ hT α2 β2 γ2 S hS v hv).congr
+  refine (anovaStat_grand_unbiasedMean row col w hw hT N hN α2 β2 γ2 S hS v hv).congr
     (fun _ => rfl) ?_
   rw [Finset.sum_eq_zero (s := S.offDiag) fun p hp => by
     obtain ⟨h1, h2, h3⟩ := Finset.mem_offDiag.mp hp

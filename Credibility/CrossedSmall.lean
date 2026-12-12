@@ -21,7 +21,7 @@ crossed tables"; S70). In a 2×2 table the four cell means `μ̂` span the mean,
 * `bestMultiple_le_third`: so the MSE-best multiple `θ²/(θ² + V)` of such an estimate is at most `1/3`.
 
 The pair pools of `CrossedEstimation.lean` with weights fixed in advance are such estimators
-(`Model.crossed_unbiasedX`, with the noise known). More volume shrinks only `Σ`; the bound does
+(`Model.crossed_unbiasedMean`, with the noise known). More volume shrinks only `Σ`; the bound does
 not move. Finding 44.
 -/
 
