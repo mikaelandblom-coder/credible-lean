@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-388 papers: 76 full text, 195 abstract only, 85 not read, 32 not stated; 107 in references.tex.
+390 papers: 81 full text, 192 abstract only, 85 not read, 32 not stated; 107 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Alai, Merz & Wüthrich | 2009 | §10ba | abstract only | no |
 | Andrews | 1993 | §10h | abstract only | no |
 | Angelica, Nurrohmah & Fithriani | 2021 | §10ao | abstract only | no |
+| Angers et al. | 2018 | §10bs | full text | no |
 | Antonio & Beirlant | 2006 | §8 | full text | no |
 | Arlot & Celisse | 2010 | §10ah | not read | no |
 | Atanasiu | 2007 | §10ao | abstract only | no |
@@ -47,6 +48,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Bloomfield & Watson | 1975 | §3 | abstract only | yes |
 | Bock | 1985 | §10bp | abstract only | no |
 | Bodnar, Parolya & Schmid | 2018 | §1 | abstract only | yes |
+| Bolancé, Guillén & Pinquet | 2003 | §10bs | full text | no |
 | Boucher & Denuit | 2008 | §10aq | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | §10br | abstract only | no |
 | Braun | 2004 | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
@@ -291,8 +293,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pfeffermann & Barnard | 1991 | §4 | abstract only | yes |
 | Pfeffermann & Tiller | 2006 | §10d | not stated | no |
 | Pfeffermann | 2013 | §10q2 | abstract only | yes |
-| Pinquet, Guillén & Bolancé | 2001 | §10c, §10h | abstract only | no |
-| Pinquet | 2020 | §3, §10c, §10h, §10av, §10bs | abstract only | no |
+| Pinquet, Guillén & Bolancé | 2001 | §10c, §10h, §10bs | full text | no |
+| Pinquet | 2020 | §3, §10c, §10h, §10av, §10bs | full text | no |
 | Poon | 2013 | §10q, §10q2, §10ai | full text | yes |
 | Poon & Lu | 2015 | §10q, §10s, §10ai, §10bi | full text | yes |
 | Porter, Wikle & Holan | 2014 | §10br | abstract only | no |
@@ -303,7 +305,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pratesi & Salvati | 2008 | §10br | abstract only | no |
 | Pratesi & Salvati | 2009 | §10br | abstract only | no |
 | Pukelsheim | 1981 | §10h | abstract only | no |
-| Purcaru & Denuit | 2003 | §10bm | full text | no |
+| Purcaru & Denuit | 2003 | §10bm, §10bs | full text | no |
 | Raknerud | 2002 | §10f | not stated | no |
 | Rao | 1971 | §10t | not stated | no |
 | Rao & Kleffe | 1988 | §10l | not read | no |
@@ -376,7 +378,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Watson & Engle | 1983 | §10h | abstract only | no |
 | Wen, Wu & Zhou | 2009 | §3, §8, §10h, §10aj, §10ao, §10q | full text | yes |
 | Wen & Deng | 2011 | §8, §10a, §10q, §10q2, §10aj, §10ao | full text | yes |
-| Wen & Liu | 2026 | §10l, §10an, §10be, §10bs | abstract only | no |
+| Wen & Liu | 2026 | §10l, §10an, §10be, §10bs | full text | no |
 | WFQ | 2008 | §10q2 | abstract only | no |
 | Whitehouse | 2017 | §10i | not read | no |
 | Wu | 2018 | §10ao | abstract only | no |
