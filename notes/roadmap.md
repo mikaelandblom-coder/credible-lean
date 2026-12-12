@@ -86,6 +86,12 @@ Further credibility papers to formalize in thesis notation, each its own
 `Credibility/<Topic>.lean` and blueprint chapter, come from the weekly scan
 (`studies/weekly/`) and `studies/literature.md`.
 
+### 2f. Unifying the framework (owner, 2026-12-12)
+Organise files, blueprint and Findings by one spine (seven parts: models, restricted rules,
+moments, fitting, price of fitting, selection, beyond second moments) and prove three general
+results whose instances are now separate proofs (generic Henderson III, restricted classes in
+the `K`-metric, one MSE primitive). Plan, steps U0–U6: [`unification.md`](unification.md).
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total

@@ -1,0 +1,110 @@
+# Unifying the framework: a plan
+
+Owner question, 2026-12-12: "lots of cool extensions, but a bit all over the place; can we unify
+and streamline?" This note is the answer and the plan. Each step below is one chat (or a few);
+the roadmap (`notes/roadmap.md` §2f) points here.
+
+## 1. Diagnosis
+
+The mathematics is more unified than it looks. The Lean code already has one Core at the level
+of `K` (`Core`, `Blup`: covariance `K`, level covariance `L`, design `X`, target `ℓ`), one moment
+hub (`Core.Estimates`, `Core.Target`, which the model moment files instantiate), a general
+Henderson III / MINQUE theorem (`Model.henderson_unbiased`, `FactorHenderson`), a general
+first-order plug-in price (`BlupPrice`, Prasad–Rao `g₃`), and the paper's conclusion already
+names the spine ("every departure from the best predictor is an excess MSE", the cost table in
+`paper/paper.tex` §Conclusion).
+
+What makes it feel scattered:
+
+1. **Organised by history, not by role.** About 125 flat files in `Credibility/`, several named
+   after the question that started them (`CutCurse`, `VcW`, `VcKappa`, `CorrPrice`,
+   `ClipHeldOut`). The blueprint's 24 chapters are in the order work happened (`23-kalman` last).
+   Four documents, four groupings (layout, blueprint, paper, `FINDINGS.md` index).
+2. **Parallel APIs for one idea.** The MSE of a linear rule exists as `BlendMoments.errVar`
+   (scalar), `VecBlendMoments.errVar` (vector), `Core.linMse` (common mean) and `Core.predMse`
+   (design `X`), bridged by lemmas (`Core.linMse_blendWeight`, `CoreVector` l. 831–931), and each
+   extension picks one.
+3. **General tools in model namespaces.** Henderson III and `UnbiasedMean`/`UnbiasedCov`
+   (`Expectation`) live under `Model` (the `J × T` table). `CrossedEstimation`,
+   `LayerEstimation`, `SliceEstimation` do not import them and prove unbiasedness by hand;
+   `Shock.CdiagHat`, `Shock.s2Hat` are "not yet derived from `Model.henderson_unbiased`
+   (owner, 2026-11-21: at a third instance)": the third instance is long here.
+4. **Restricted rules priced one by one.** The blend, Bühlmann–Straub ignoring correlation,
+   balance and the common shift, merging and k-means, cohort means, split against matrix layers,
+   BF / chain ladder / Benktander, nonnegative weights: each is "the best rule in a smaller class,
+   and its price is its `K`-distance to the BLUP" (`Core.linMse_eq_blupWeight_add` is that
+   Pythagoras for the common-mean case), but each file proves its own optimum and price.
+5. **The estimation cost is general only in part.** `BlupPrice` is at Core level; the first-order
+   cross term (`FitStatistics`, `FitCrossTerm`) is for Bühlmann–Straub (the paper's cost table:
+   "first order, proved for Bühlmann–Straub").
+
+## 2. The spine
+
+One question: predict a target `t` from data `x` with `E x = Xβ`, `Cov x = K`,
+`Cov(x, t) = ℓ`. One identity: for unbiased weights `d`,
+`MSE(d) = MSE(d*) + (d − d*)ᵀ K (d − d*)`. Every file is one of seven parts:
+
+| Part | Question | Files today (examples) |
+|---|---|---|
+| A. Models | which `K`, `L`, and why `K ≻ 0` | `Model`, `Unequal`, `Hierarchical`, `Crossed`, `Factor`, `Season`, `Shock`, `Kalman`, `CoreVector`, `Layers`, `BenktanderCells`, `CohortMeans`, `Equicorr` |
+| B. Best rule and restricted rules | `d*`, and the price of a smaller class | `Core`, `Blup`, `Blend`, `Weights`, `BuhlmannStraub`, `Balance*`, `Merging`, `KMeans*`, `Benktander`, `NonnegWeights`, `TariffBlend`, `Damping` |
+| C. The moments are real | `K`, `L` are true covariances of any variables | `CoreMoments`, `BlupMoments`, `*Moments`, `RandomWeights` |
+| D. Fitting `K` | unbiased quadratic estimators, valid (PSD) estimates | `Expectation`, `*Estimation`, `FactorHenderson`, `BenktanderMinque`, `ConeProjection`, `OffDiagonal` |
+| E. The price of fitting | plug-in against true moments | `PlugIn`, `PlugInMix`, `BlupPrice`, `FitStatistics`, `FitCrossTerm`, `LayerPlugIn`, `CoreTotal`, `CorrPrice`, `NoiseMisstated` |
+| F. Choosing from the data | selection, held-out scores | `CrossFit`, `CutCurse`, `ClipHeldOut`, `PreTestNormal` |
+| G. Beyond second moments | cumulants, variance functions, distribution layer | `Cumulants`, `VcKappa`, `VarianceFunction`, `VarianceBlend`, `*Normal`, `Linex*`, `FreqSevConjugate*` |
+
+A new extension then answers one line: which part, and which general result it instantiates.
+
+## 3. Steps
+
+Order: U0 first (cheap, fixes navigation and checks this table); then the Lean steps U1–U4,
+one chat each, `lake build` after every change; U5–U6 last, when no other Lean chat runs, since
+moving files touches every import. Thesis-facing statements never change; only their proofs
+become `simpa using <general result>` (CLAUDE.md, Architecture). Nothing goes above the `K`
+level (no L² projections).
+
+- **U0. The map** (Default, Sonnet). Classify every file and every Finding into parts A–G (a
+  `Part` column in `notes/layout.md` and in the `FINDINGS.md` index); flag files that fit no part
+  or two. Add the spine (§2 above, shortened) to the top of `notes/layout.md` and to the
+  blueprint intro (`00-intro.tex`). Propose to the owner one line for CLAUDE.md's "New extension"
+  rule ("name its part"); the owner edits steering files.
+- **U1. Fitting `K`, generic** (lean, Opus). Move Henderson III / MINQUE and
+  `UnbiasedMean`/`UnbiasedCov` from `Model` to a Core-level statement: data `x` with
+  `E x = Xβ`, `Cov x = Σₗ θₗ Vₗ`, invariant forms. Keep `Model.henderson_unbiased` as a
+  corollary. Then, one per chat (Sonnet once the general statement exists): `Shock.CdiagHat`,
+  `Shock.s2Hat`; `CrossedEstimation`; `LayerEstimation`, `SliceEstimation`;
+  `UnequalEstimation`. A file whose estimator is not of that form gets a line saying why.
+- **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
+  affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
+  `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.
+  Check first what `Blup.lean` §"Restricted predictors" and `Core.blendWeight_bestZ_optimal`
+  already give. Then corollaries (Sonnet, one per chat): the blend, Bühlmann–Straub ignoring
+  correlation, the balanced correction, cohort means (`CohortMeans`), split against matrix
+  layers (`Layers`), Benktander's CL weight.
+- **U3. One MSE primitive** (lean, Sonnet, after U2). `Core.predMse` is the primitive;
+  `Core.linMse` is its case `X = 1`, `ℓ = Lⱼ`; `BlendMoments.errVar` and
+  `VecBlendMoments.errVar` keep their thesis-facing statements, proved from it. Clears part of
+  the refactoring backlog in `PROGRESS.md` (`blup_congr`, `blup_optimal`, `blend_eq`).
+- **U4. The cross term beyond Bühlmann–Straub** (lean, Opus; exploration until U4a says it is
+  feasible). U4a: decide whether `FitCrossTerm`'s first-order `2E[AB]` lifts to `Core.Target`
+  with any `K` and an unbiased `K̂` quadratic in the data (needs fourth moments, `Cumulants`). If
+  yes, the cost table's "Estimation" row becomes general; if not, log why in `FINDINGS.md`.
+- **U5. Folders by part** (lean, Sonnet, no other Lean chat running). `Credibility/Core/`,
+  `Models/`, `Moments/`, `Fitting/`, `Price/`, `Selection/`, `Reserving/`, `Distribution/`
+  (the `*Normal`, conjugate and LINEX files: the optional distribution layer, visibly apart).
+  Module paths change, declaration names do not (so handbook and blueprint `\lean{}` links stay).
+  Check the scripts walk subfolders (they do for `ForMathlib/`), regenerate `PROGRESS.md`, and
+  tag a major release, since `require` users see new module paths. Optional, owner decides:
+  rename story-named files (`CutCurse` → `Selection/DataChosenCut`, …).
+- **U6. Blueprint and documents by part** (Default, Sonnet, after U5). Group the blueprint's
+  chapters under seven `\part`s in the order of §2 (chapters keep their files); the paper's
+  sections already follow roughly this order: check §8 "Extensions" against parts A and B and
+  note mismatches in `paper/outline.md` Pending.
+
+## 4. What this does not change
+
+The breadth stays: the extensions are the project's value. No statement is weakened, no
+distributional assumption enters the core, Findings keep their numbers. The gain is that each
+extension reads as "a `K` in part A, priced by the general results of B–E", and that the next
+estimator, restricted rule or plug-in price is a corollary, not a file.
