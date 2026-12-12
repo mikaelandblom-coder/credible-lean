@@ -91,8 +91,22 @@ level (no L² projections).
   layer `integral_quad_of_mean`, `UnbiasedMean.integral_eq`. Each `Model` twin keeps its statement
   and is a one-line use of the Core version (`Model.Ecov_congr` too, via `EcovMean_congr`).
   Blueprint: `thm:core_unbiased_mean` (06-estimation), `thm:core_integral_quad_mean`
-  (10-moments). Next: the per-file chats above, starting with those whose data index is not
-  `J × T` (`LayerEstimation`, `SliceEstimation`: cells × layers).
+  (10-moments).
+  *Third part, `LayerEstimation`, 2026-12-12:* both estimators are of the form (quadratic in the
+  cells, mean `Xβ`, `K` linear in `(Λ, S)`): `Ŝ` and `Λ̂` are `Core.UnbiasedMean` instances on their
+  own index `Idx` (observed cells × layers, any `T`): `withinSI_unbiased`, `lambdaHatI_unbiased`
+  (`layerCov_eq_linCov`: the table is `Core.linCov`). New at Core level, in `CoreHenderson`:
+  `Core.unbiasedMean_weighted_spread`, the weighted sum of squares of linear estimates that share
+  one estimand (`Σₜ vₜ(aₜ − ā)(bₜ − b̄)` is unbiased for `(1/2V)ΣΣ vₜvₛ cov(ℓₜ − ℓₛ, ℓ'ₜ − ℓ'ₛ)`);
+  `Ŝ` is its use over the cells of a cohort, the spread inside `Λ̂` over the cohort means. It is the
+  generic form of Bühlmann–Straub's two sums of squares, so the scalar `Model` estimators
+  (`Estimation`, `BuhlmannStraub`) and `SliceEstimation`'s `σ̂ₖ²`, `Λ̂` are candidates to become
+  its corollaries. `Cells.lambdaHat_unbiased` is now `UnbiasedMean.integral_eq` of the Core
+  statement (the old proof via `CoreVector.integral_correctedLambda` is gone); `withinS_unbiased`
+  keeps its proof (its statement has no `Fintype P`, the index needs it). Not of the form:
+  `cohortMean` (linear, an input) and the PSD projection of `Λ̂` (nonlinear). Next: the per-file
+  chats above: `SliceEstimation` (same cohort/slice index, `Core.unbiasedMean_weighted_spread`
+  twice), `Shock`, `CrossedEstimation`, `UnequalEstimation`.
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

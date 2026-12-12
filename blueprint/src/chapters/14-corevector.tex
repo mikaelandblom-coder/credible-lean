@@ -1825,10 +1825,65 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:LE_contrast, thm:CV_correctedLambda}
+  \uses{thm:LE_contrast, thm:LE_core}
   One cohort's cross-products have mean $(|T_j| - 1)S$ (Theorem~\ref{thm:LE_contrast}).
-  For $\hat\Lambda$, the cohort means have noise $N_{ji} = \delta_{ji}S/v_j$, estimated without bias by
-  $\hat S/v_j$; Theorem~\ref{thm:CV_correctedLambda} with $\sum_j\omega_j^2 < 1$.
+  For $\hat\Lambda$: Theorem~\ref{thm:LE_core} (unbiased as a quadratic form for the table of
+  Definition~\ref{def:LE_core_table}) and \texttt{UnbiasedMean.integral\_eq}: the table is the covariance
+  of any random cells with these moments. (Earlier route, same statement: the cohort means have noise
+  $N_{ji} = \delta_{ji}S/v_j$, estimated without bias by $\hat S/v_j$,
+  Theorem~\ref{thm:CV_correctedLambda} with $\sum_j\omega_j^2 < 1$.)
+\end{proof}
+
+\begin{definition}[The layer cells as a Core table]\label{def:LE_core_table}
+  \lean{Credibility.LayerEstimation.Idx, Credibility.LayerEstimation.idx,
+        Credibility.LayerEstimation.layerCov, Credibility.LayerEstimation.layerV,
+        Credibility.LayerEstimation.layerParam, Credibility.LayerEstimation.cohortDesign,
+        Credibility.LayerEstimation.commonDesign, Credibility.LayerEstimation.levelMap,
+        Credibility.LayerEstimation.cmv, Credibility.LayerEstimation.cmI,
+        Credibility.LayerEstimation.withinSumI, Credibility.LayerEstimation.withinSI,
+        Credibility.LayerEstimation.spreadI, Credibility.LayerEstimation.lambdaHatI,
+        Credibility.LayerEstimation.cellData}
+  \leanok
+  \uses{def:LE_cells, def:LE_estimators, def:core_unbiased_mean}
+  Data $y$ indexed by the observed cells times the layers, $(j, t \in T_j, p)$ (any $T$, not $J\times T$).
+  Covariance table $C_{(j,t,p),(i,s,r)} = \delta_{ji}(\Lambda_{pr} + \delta_{ts}S_{pr}/v_{jt})$, linear in the
+  parameters $(\Lambda_{pr}, S_{pr})$. Designs: one level per cohort and layer ($E y_{jtp} = m_{jp}$) or one
+  per layer ($E y_{jtp} = m_p$, the design of Definition~\ref{def:LE_cells}). The estimators
+  $\hat S_{pr}$, $\hat\Lambda_{pr}$ as functions of $y$.
+\end{definition}
+
+\begin{theorem}[$\hat S$ and $\hat\Lambda$ are unbiased quadratic forms, at the level of $K$]\label{thm:LE_core}
+  \lean{Credibility.LayerEstimation.layerCov_eq_linCov,
+        Credibility.LayerEstimation.withinSumI_unbiased, Credibility.LayerEstimation.withinSI_unbiased,
+        Credibility.LayerEstimation.withinSI_unbiased_common,
+        Credibility.LayerEstimation.spreadI_unbiased, Credibility.LayerEstimation.lambdaHatI_unbiased,
+        Credibility.LayerEstimation.cohortMean_eq, Credibility.LayerEstimation.withinS_eq,
+        Credibility.LayerEstimation.lambdaHat_eq, Credibility.LayerEstimation.bil_cmv,
+        Credibility.LayerEstimation.sum_cmv, Credibility.LayerEstimation.sum_idx,
+        Credibility.LayerEstimation.sum_weight_sq_ne_one, Credibility.LayerEstimation.layerCov_idx,
+        Credibility.LayerEstimation.sum_single_mul, Credibility.LayerEstimation.sum_coe_vtot,
+        Credibility.LayerEstimation.cohortDesign_mul_levelMap,
+        Credibility.LayerEstimation.sum_cmv_one}
+  \leanok
+  \uses{def:LE_core_table, thm:core_weighted_spread, thm:core_unbiased_mean, lem:LE_bg}
+  For the table of Definition~\ref{def:LE_core_table}, with some cohort of two years:
+  $\hat S_{pr}$ is unbiased for $S_{pr}$ whatever the cohort levels (one level per cohort and layer, hence
+  also one per layer); with $J \ge 2$ cohorts $\hat\Lambda_{pr}$ is unbiased for $\Lambda_{pr}$ under one level
+  per layer. $\mathbb E\sum_j\sum_tv_{jt}(y_{jt} - \bar y_j)(y_{jt} - \bar y_j)^\top = \sum_j(|T_j| - 1)S$ and
+  the spread of the cohort means has mean $(1 - \sum_j(v_j/v)^2)\Lambda + \frac{J-1}{v}S$, so
+  $\hat\Lambda = (1 - \sum_j(v_j/v)^2)^{-1}(\text{spread} - \frac{J-1}{v}\hat S)$ is unbiased. The Lean
+  definitions of the file are these functions of the cells (\texttt{cohortMean\_eq}, \texttt{withinS\_eq},
+  \texttt{lambdaHat\_eq}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_weighted_spread, thm:core_unbiased_mean, lem:LE_bg}
+  Theorem~\ref{thm:core_weighted_spread}, once with the cells of a cohort as the estimates (cell
+  differences have the same design row; the table gives $S_{pr}(1/v_{jt} + 1/v_{js})$ for $t \ne s$, hence
+  $(|T_j| - 1)S_{pr}$), once with the cohort means as the estimates ($\operatorname{cov}(\bar X_j, \bar X_k)
+  = \delta_{jk}(\Lambda + S/v_j)$ at table level, hence the mean of the spread). A smaller design and
+  linearity of unbiasedness (Theorem~\ref{thm:core_unbiased_mean}) give $\hat\Lambda$ from the spread and
+  $\hat S$, through Lemma~\ref{lem:LE_bg}'s form of $\hat\Lambda$.
 \end{proof}
 
 \begin{remark}[Finding 59: one volume per cell is needed]

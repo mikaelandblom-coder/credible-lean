@@ -277,6 +277,83 @@ lemma unbiasedMean_mul (C : n → n → ℝ) (X : Matrix n B ℝ) (ℓ m : n →
       simp_rw [this, ← mul_sum, ← sum_mul, h0, zero_mul]
     simp only [EcovMean, mul_add, sum_add_distrib, h1, add_zero]
 
+omit [Fintype B] in
+/-- **Cells with the same design row differ by a form that annihilates the design**:
+`Xᵀ(e_a − e_{a'}) = 0` when `X a = X a'`. -/
+lemma mulVec_single_sub_single [DecidableEq n] (X : Matrix n B ℝ) {a a' : n} (h : X a = X a') :
+    Xᵀ *ᵥ (Pi.single a 1 - Pi.single a' 1 : n → ℝ) = 0 := by
+  rw [Matrix.mulVec_sub, Matrix.mulVec_single, Matrix.mulVec_single, sub_eq_zero]
+  funext b
+  simp [h]
+
+/-- The covariance `Σₚ,q ℓₚ m_q Cₚq` of the linear forms `ℓᵀy` and `mᵀy` under the table `C`. -/
+def bil (C : n → n → ℝ) (ℓ m : n → ℝ) : ℝ := ∑ p, ∑ q, ℓ p * m q * C p q
+
+/-- Differences in both arguments expand to four terms. -/
+lemma bil_sub_sub (C : n → n → ℝ) (a b c d : n → ℝ) :
+    bil C (a - b) (c - d) = bil C a c - bil C a d - bil C b c + bil C b d := by
+  simp only [bil, Pi.sub_apply, sub_mul, mul_sub, sum_sub_distrib]
+  ring
+
+/-- The covariance of two single cells is the table entry. -/
+lemma bil_single [DecidableEq n] (C : n → n → ℝ) (a b : n) :
+    bil C (Pi.single a 1) (Pi.single b 1) = C a b := by
+  simp [bil, Pi.single_apply]
+
+/-- **Weighted sum of squares, pairwise**: for weights `vₜ` with `Σₜ vₜ = V ≠ 0` and
+`ā = Σₜ (vₜ/V) aₜ`, `Σₜ vₜ(aₜ − ā)(bₜ − b̄) = (1/2V) Σₜ Σₛ vₜvₛ(aₜ − aₛ)(bₜ − bₛ)`. -/
+lemma sum_mul_sub_mean_eq {ι : Type*} [Fintype ι] (v : ι → ℝ) (V : ℝ) (hV : ∑ t, v t = V)
+    (hV0 : V ≠ 0) (a b : ι → ℝ) :
+    ∑ t, v t * ((a t - ∑ s, v s / V * a s) * (b t - ∑ s, v s / V * b s))
+      = (1 / (2 * V)) * ∑ t, ∑ s, v t * v s * ((a t - a s) * (b t - b s)) := by
+  have hA : ∑ s, v s / V * a s = (∑ s, v s * a s) / V := by
+    rw [sum_div]; exact sum_congr rfl fun s _ => by ring
+  have hB : ∑ s, v s / V * b s = (∑ s, v s * b s) / V := by
+    rw [sum_div]; exact sum_congr rfl fun s _ => by ring
+  rw [hA, hB]
+  set Sa := ∑ s, v s * a s
+  set Sb := ∑ s, v s * b s
+  set Sab := ∑ s, v s * (a s * b s)
+  have e1 : ∑ t, v t * ((a t - Sa / V) * (b t - Sb / V))
+      = Sab - Sa / V * Sb - Sb / V * Sa + Sa / V * (Sb / V) * V := by
+    have : ∀ t, v t * ((a t - Sa / V) * (b t - Sb / V))
+        = v t * (a t * b t) - Sb / V * (v t * a t) - Sa / V * (v t * b t)
+          + Sa / V * (Sb / V) * v t := fun t => by ring
+    simp only [this, sum_add_distrib, sum_sub_distrib, ← mul_sum, hV, Sa, Sb, Sab]
+    ring
+  have e2 : ∑ t, ∑ s, v t * v s * ((a t - a s) * (b t - b s))
+      = 2 * V * Sab - 2 * Sa * Sb := by
+    have : ∀ t s, v t * v s * ((a t - a s) * (b t - b s))
+        = (v t * (a t * b t)) * v s - (v t * a t) * (v s * b s) - (v t * b t) * (v s * a s)
+          + v t * (v s * (a s * b s)) := fun t s => by ring
+    simp only [this, sum_add_distrib, sum_sub_distrib, ← mul_sum, ← sum_mul, hV]
+    ring
+  rw [e1, e2]
+  field_simp
+  ring
+
+/-- **Weighted spread of linear estimates sharing one estimand** (Bühlmann–Straub's sums of
+squares at table level). Linear forms `ℓₜᵀy`, `ℓ'ₜᵀy` (`t` in a finite index) whose design images
+agree, `Xᵀ(ℓₜ − ℓₛ) = 0` (each is unbiased for the same thing), and weights `vₜ`, `Σ vₜ = V ≠ 0`:
+`Σₜ vₜ(ℓₜᵀy − ℓ̄ᵀy)(ℓ'ₜᵀy − ℓ̄'ᵀy)` is unbiased, for every `β`, for
+`(1/2V) Σₜ Σₛ vₜvₛ cov(ℓₜ − ℓₛ, ℓ'ₜ − ℓ'ₛ)`: only differences of estimates enter, so the common
+estimand cancels. The within-cohort sums of squares and the spread of cohort means are this. -/
+theorem unbiasedMean_weighted_spread {ι : Type*} [Fintype ι] (C : n → n → ℝ) (X : Matrix n B ℝ)
+    (v : ι → ℝ) (V : ℝ) (hV : ∑ t, v t = V) (hV0 : V ≠ 0) (ℓ ℓ' : ι → n → ℝ)
+    (hℓ : ∀ t s, Xᵀ *ᵥ (ℓ t - ℓ s) = 0) :
+    UnbiasedMean C X
+      (fun y => ∑ t, v t * (((∑ x, ℓ t x * y x) - ∑ s, v s / V * ∑ x, ℓ s x * y x) *
+        ((∑ x, ℓ' t x * y x) - ∑ s, v s / V * ∑ x, ℓ' s x * y x)))
+      ((1 / (2 * V)) * ∑ t, ∑ s, v t * v s * bil C (ℓ t - ℓ s) (ℓ' t - ℓ' s)) := by
+  have h : ∀ t s, UnbiasedMean C X (fun y => ((∑ x, ℓ t x * y x) - ∑ x, ℓ s x * y x) *
+      ((∑ x, ℓ' t x * y x) - ∑ x, ℓ' s x * y x)) (bil C (ℓ t - ℓ s) (ℓ' t - ℓ' s)) :=
+    fun t s => (unbiasedMean_mul C X (ℓ t - ℓ s) (ℓ' t - ℓ' s) (hℓ t s)).congr
+      (fun y => by simp only [Pi.sub_apply, sub_mul, sum_sub_distrib]) rfl
+  have hs := (UnbiasedMean.sum univ fun t _ => UnbiasedMean.sum univ fun s _ =>
+    (h t s).const_mul (v t * v s)).const_mul (1 / (2 * V))
+  refine hs.congr (fun y => ?_) rfl
+  rw [sum_mul_sub_mean_eq v V hV hV0 (fun t => ∑ x, ℓ t x * y x) (fun t => ∑ x, ℓ' t x * y x)]
+
 /-- `EcovMean` is the actual expectation: for random variables `Zₚ` and a quadratic form
 reading only cells in `S`, if on `S` the `Zₚ` are square integrable with means `mₚ` and
 `cov(Zₚ, Z_q) = C p q`, then `E[Σₚ,q Qₚq Zₚ Z_q] = EcovMean C m Q`. No distribution is
