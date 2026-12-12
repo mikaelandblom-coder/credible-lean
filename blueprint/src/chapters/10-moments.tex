@@ -809,6 +809,20 @@ are assumed, and the collective mean $m$ is a fixed number.
   $(1-z)^2D - 2(1-z)D + D = z^2D$.
 \end{proof}
 
+\begin{remark}[Finding 105: the error given a cohort's level against the average error (study S159)]\label{rem:given_level_ratio}
+  \uses{thm:Core_blend_given_level}
+  With $z = \tau^2/(\tau^2 + D)$ one has $zD = (1-z)\tau^2$, the error averaged over the levels. Put
+  $\xi = (\theta - m)/\tau$. Theorem~\ref{thm:Core_blend_given_level} gives
+  \[
+    \frac{\mathbb E\,(z\bar x + (1-z)m - \theta)^2}{zD} = z + (1-z)\xi^2 ,
+  \]
+  below $1$ for a cohort near the collective mean and above $1$ outside it; the average over
+  $\xi \sim (0, 1)$ is $1$. Under normal noise the interval $\text{blend} \pm 1.96\sqrt{zD}$ covers the
+  level with probability $\Phi(1.96/\sqrt z - b) - \Phi(-1.96/\sqrt z - b)$, $b = \sqrt{(1-z)/z}\,|\xi|$,
+  which is $95\%$ only on average. Not in Lean; simulated in S159 (extreme cohorts $\xi > 1.5$ covered
+  $50$--$56\%$, central ones $96\%$).
+\end{remark}
+
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
   \lean{Credibility.Core.sum_mul_sq_sub_eq, Credibility.Core.obpMean,
         Credibility.Core.condRisk_obpMean_le, Credibility.Core.sure_obpMean_le}
