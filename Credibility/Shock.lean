@@ -190,14 +190,6 @@ noncomputable def shockCov {J T : Type*} [DecidableEq J] [DecidableEq T] (w : J 
   (if p.2 = q.2 then C p.1 q.1 + (if p.1 = q.1 then s2 p.1 / w p.1 p.2 else 0) else 0)
     + τ2 * (if p.1 = q.1 then 1 else 0)
 
-/-- The design of one common mean: one column of ones, `E X = (μ, …, μ)`. -/
-def oneMean (J T : Type*) : Matrix (J × T) Unit ℝ := Matrix.of fun _ _ => 1
-
-lemma oneMean_mulVec_eq_zero {J T : Type*} [Fintype J] [Fintype T] (ℓ : J × T → ℝ) :
-    (oneMean J T)ᵀ *ᵥ ℓ = 0 ↔ ∑ p, ℓ p = 0 := by
-  simp only [oneMean, funext_iff, mulVec, dotProduct, transpose_apply, of_apply, one_mul,
-    Pi.zero_apply, forall_const]
-
 /-- The volume tables of `shockCov`: the covariance is `Σₗ θₗVₗ` for the parameters
 `θ = (Cᵢⱼ, sₖ², τ²)`, `L = (J × J) ⊕ (J ⊕ Unit)`. -/
 noncomputable def shockV {J T : Type*} [DecidableEq J] [DecidableEq T] (w : J → T → ℝ) :

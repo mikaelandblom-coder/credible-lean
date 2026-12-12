@@ -134,7 +134,32 @@ level (no L² projections).
   (identifiability). Not derived from `Core.henderson_unbiased` (the closed forms are Cramer's
   rule on two weightings, a Henderson system with `A = 0`; deriving them is a third-instance
   question, `FactorHenderson`).
-  Next: the per-file chats above: `CrossedEstimation`, `UnequalEstimation`.
+  *Sixth part, `CrossedEstimation`, 2026-12-12:* every estimator is of the form, with no exception:
+  the table is linear in `(N, α², β², γ²)` once the volumes `w` are known (`crossedCov_eq_linCov`;
+  raw table `crossedCov`, for **any** real noise table `N`, the thesis being `Nᵢⱼ = σᵢσⱼρᵢⱼ`) and the
+  mean is one number (`oneMean`, moved from `Shock` to `Expectation` since two files now share it).
+  `sigRhoHat`, `pairHat`, the pools, `crossed_unbiasedMean` (α̂², β̂², γ̂²) and `anovaStat` are
+  `Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T)` on the data's own `J × T`
+  (`sigRhoHat_unbiasedMean`, `pairHat_unbiasedMean`, `pairPool_`, `sameRowPool_`, `sameColPool_`,
+  `crossPool_`, `crossed_unbiasedMean`, `anovaStat_unbiasedMean`). The residual-product step is new
+  and proved from `Core.unbiasedMean_mul` alone: a residual is a linear form on one cohort with
+  coefficients summing to zero, so the levels and the mean drop out and only the noise remains
+  (`unbiasedMean_res`, `qHat_unbiasedMean`; `sigRhoHat` has expectation `(Sᵢⱼ/(wᵢ*wⱼ*))Nᵢⱼ`);
+  `(μ̂ᵢ − μ̂ⱼ)²` is a product of two such forms with expectation `Kᵢᵢ + Kⱼⱼ − Kᵢⱼ − Kⱼᵢ`
+  (`muHat_sub_sq_unbiasedMean`), and subtracting the three noise estimators in `pairHat` leaves the
+  levels. The pair estimators need `N` symmetric; the `Model` versions get it from `ρ_symm`
+  (`noiseTable_symm`). Each `Model.*_unbiasedX` keeps its statement and is `unbiasedX_iff_mean` of
+  the Core one (`obsCovX_eq_crossedCov`: `obsCovX` is `crossedCov` at `σⱼₜ = σⱼ/√wⱼₜ`); the Goulet
+  corollaries (`anovaStat_row_`, `anovaStat_grand_`) only rewrite the value and stay at `Model`.
+  Nothing from `unbiasedX_of` (thesis expectation shifted by the noise-free patterns) is used any
+  more; it is kept as the other route. Not used: `Core.unbiasedMean_weighted_spread` (the ANOVA
+  statistic's spread is rewritten as pair differences by the existing
+  `Finset.sum_mul_sq_sub_noise_eq_pairs`, the weights `uₖuₗ/(2U²)` being pair weights, not cohort
+  volumes of one estimand); the cohort-form pattern (`cohortForm`, `sum_cohort_pair`: a linear
+  form on one cohort, and the double sum collapsing to that cohort) is the second instance, after
+  the local `hpair` in `Shock.unbiasedMean_res`; a third (check `UnequalEstimation`) lifts it to
+  `CoreHenderson`.
+  Next: the per-file chat above: `UnequalEstimation`.
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

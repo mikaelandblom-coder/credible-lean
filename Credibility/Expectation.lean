@@ -20,6 +20,8 @@ linearity of `UnbiasedCov` is a corollary. `UnbiasedMean` is the Core's `Core.Un
 (`CoreHenderson`, any index type) for data indexed by `J × T` (`unbiasedMean_iff_core`), and
 the tools below (`ecovMean_eq_iff`, linearity, `unique`, `unbiasedMean_mul`, the integral
 lemmas) are one-line uses of their Core versions (`notes/unification.md` §3 U1).
+`oneMean` (the design of one column of ones) lives at the end of this file: `Shock` and
+`CrossedEstimation` state their estimators as `Core.UnbiasedMean … (oneMean J T)`.
 
 The thesis is `C = obsCov`, eq. (16) (`Model.E`, `Model.Unbiased`); the
 hierarchical bridges (`Hierarchical.lean`) use other tables. `Moments.lean`
@@ -347,3 +349,15 @@ lemma unbiased_mul (ℓ m : J × T → ℝ) (hℓ : ∑ p, ℓ p = 0) :
   unbiasedCov_mul M.cov ℓ m hℓ
 
 end Credibility.Model
+
+namespace Credibility
+
+/-- The design of one common mean: one column of ones, `E X = (μ, …, μ)`. -/
+def oneMean (J T : Type*) : Matrix (J × T) Unit ℝ := Matrix.of fun _ _ => 1
+
+lemma oneMean_mulVec_eq_zero {J T : Type*} [Fintype J] [Fintype T] (ℓ : J × T → ℝ) :
+    (oneMean J T)ᵀ *ᵥ ℓ = 0 ↔ ∑ p, ℓ p = 0 := by
+  simp only [oneMean, funext_iff, mulVec, dotProduct, transpose_apply, of_apply, one_mul,
+    Pi.zero_apply, forall_const]
+
+end Credibility

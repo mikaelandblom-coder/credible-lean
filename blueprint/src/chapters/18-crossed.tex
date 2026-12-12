@@ -272,6 +272,69 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   d_pd_q = f(d)$ for each pattern $d$.
 \end{proof}
 
+\begin{definition}[The crossed table for any noise table]\label{def:crossedCov}
+  \lean{Credibility.Model.crossedCov, Credibility.Model.crossedV, Credibility.Model.crossedParam,
+        Credibility.Model.covMu, Credibility.Model.aw}
+  \leanok
+  \uses{def:crossed, def:core_unbiased_mean}
+  For volumes $w$, any real matrix $N$ (the noise table: the thesis has $N_{ij} = \sigma_i\sigma_j
+  \rho_{ij}$) and any real $\alpha^2, \beta^2, \gamma^2$ (no sign condition), the table on the cells
+  $(j, t)$ is $[t = s]\,N_{ij}/\sqrt{w_{it}w_{js}} + L_{ij}$, with the crossed $L$ of
+  Definition~\ref{def:crossed}. It is \emph{linear in the parameters} $(N_{ij}, \alpha^2, \beta^2,
+  \gamma^2)$ (the form Core's Henderson III is about), and the mean is one number (the design of one
+  column of ones). The covariance of two cohort means $\hmu_i, \hmu_j$, $\hmu_j = \sum_t a_{jt}\mu_{jt}$
+  with $a_{jt} = w_{jt}/w_{j*}$, is $K_{ij} = \tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} + L_{ij}$,
+  $S_{ij} = \sum_t\sqrt{w_{it}w_{jt}}$.
+\end{definition}
+
+\begin{theorem}[Every crossed estimator is an unbiased quadratic form, at the level of $K$]\label{thm:crossed_core}
+  \lean{Credibility.Model.cohortForm, Credibility.Model.sum_cohortForm_mul,
+    Credibility.Model.sum_cohortForm, Credibility.Model.sum_cohort_pair, Credibility.Model.cRes,
+    Credibility.Model.sum_cRes, Credibility.Model.sum_cohortForm_cRes,
+    Credibility.Model.unbiasedMean_res, Credibility.Model.sum_cRes_mul,
+    Credibility.Model.qHat_unbiasedMean, Credibility.Model.sigRhoHat_unbiasedMean,
+    Credibility.Model.bil_cohort_aw, Credibility.Model.muHat_sub_sq_unbiasedMean,
+    Credibility.Model.pairHat_unbiasedMean, Credibility.Model.pairPool_unbiasedMean,
+    Credibility.Model.crossedCov_eq_linCov, Credibility.Model.sum_aw,
+    Credibility.Model.sqrtSum_comm, Credibility.Model.sqrtSum_pos,
+    Credibility.Model.sameRowPool_unbiasedMean, Credibility.Model.sameColPool_unbiasedMean,
+    Credibility.Model.crossPool_unbiasedMean, Credibility.Model.crossed_unbiasedMean,
+    Credibility.Model.obsCovX_eq_crossedCov,
+    Credibility.Model.noiseTable_symm, Credibility.Model.unbiasedX_iff_mean}
+  \leanok
+  \uses{def:crossedCov, def:core_unbiased_mean, thm:core_unbiased_mean}
+  For every real noise table $N$ (symmetric, for the pair estimators) and every real $\alpha^2, \beta^2,
+  \gamma^2$, with volumes $w > 0$ and $T \ge 2$, in the Core's sense (Theorem~\ref{thm:core_unbiased_mean})
+  under the table of Definition~\ref{def:crossedCov}:
+  \begin{itemize}
+    \item the residual products $(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j)$ and $Q_{ij}$ have
+      expectation $N_{ij}\bigl(T - 2 + S_{ij}^2/(w_{i*}w_{j*})\bigr)$, and $\widehat{\sigma^2_{ij}\rho_{ij}}$
+      has expectation $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij}$: the levels cancel inside a cohort;
+    \item $(\hmu_i - \hmu_j)^2$ has expectation $K_{ii} + K_{jj} - K_{ij} - K_{ji}$, and for $i \ne j$ the
+      pair estimator $\widehat P_{ij}$ is unbiased for $2\gamma^2 + 2\alpha^2[r(i) \ne r(j)] +
+      2\beta^2[c(i) \ne c(j)]$: the noise cancels, only the levels remain;
+    \item the pools over the same-row, same-column and other pairs, and the estimators
+      $\hat\alpha^2$, $\hat\beta^2$, $\hat\gamma^2$, are unbiased for the values of
+      Theorem~\ref{thm:crossed_identified}.
+  \end{itemize}
+  (The ANOVA statistic is Theorem~\ref{thm:anovaStat}, also at this level.) For $N_{ij} =
+  \sigma_i\sigma_j\rho_{ij}$ and $\sigma_{jt} = \sigma_j/\sqrt{w_{jt}}$ the table is that of the thesis
+  model with crossed levels, and these are the statements of Theorems~\ref{thm:pairHat_X}
+  and~\ref{thm:crossed_identified}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_unbiased_mean}
+  A residual $\mu_{it} - \hmu_i$ is a linear form on one cohort whose coefficients sum to zero, so the
+  levels and the mean drop out of a product of two of them (Theorem~\ref{thm:core_unbiased_mean}, the
+  product of two linear forms, the first annihilating the design); what is left is the noise
+  $[t = s]N_{ij}/\sqrt{w_{it}w_{js}}$, summed in closed form ($a_{is}a_{js}/\sqrt{w_{is}w_{js}} =
+  \sqrt{w_{is}w_{js}}/(w_{i*}w_{j*})$). $\hmu_i - \hmu_j$ is such a form too, with covariance
+  $K_{ii} + K_{jj} - K_{ij} - K_{ji}$; subtracting the three noise estimators leaves the levels. The
+  pools and $\hat\alpha^2, \hat\beta^2, \hat\gamma^2$ are sums and scalar multiples of the pair
+  estimators, and unbiasedness is linear.
+\end{proof}
+
 \begin{theorem}[The pair estimators with crossed levels]\label{thm:pairHat_X}
   \lean{Credibility.Model.sigRhoHat_unbiasedX, Credibility.Model.pairHat_unbiasedX}
   \leanok
@@ -282,10 +345,12 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiasedX_of, cor:estimation, thm:pairHat_G, thm:estimation_G}
-  Theorem~\ref{thm:unbiasedX_of} with the thesis expectations ($2\tau^2$ for a pair,
-  Theorem~\ref{thm:pairHat_G}) and the pair estimator on the patterns:
-  $\sum_g \widehat P_{ij}(\mathbf 1_g) = 2[g(i) \ne g(j)]$.
+  \uses{thm:crossed_core, cor:estimation}
+  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:crossed_core}: with $\sigma_{jt} =
+  \sigma_j/\sqrt{w_{jt}}$ the table is the Core's, and
+  $\sigma^2_{ij}\rho_{ij} = \tfrac{S_{ij}}{w_{i*}w_{j*}}\sigma_i\sigma_j\rho_{ij}$ (eq.~(37),
+  Corollary~\ref{cor:estimation}). (Theorem~\ref{thm:unbiasedX_of} is another route: the thesis
+  expectation plus the estimator on the noise-free patterns.)
 \end{proof}
 
 \begin{theorem}[The three variances are identified]\label{thm:crossed_identified}
@@ -309,8 +374,9 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:pairHat_X}
-  Linearity of unbiasedness over Theorem~\ref{thm:pairHat_X}.
+  \uses{thm:crossed_core}
+  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:crossed_core}: linearity of
+  unbiasedness over the pair estimators of Theorem~\ref{thm:pairHat_X}.
 \end{proof}
 
 \begin{lemma}[Sums of squares are pair averages]\label{lem:sum_sq_pairs}
@@ -346,8 +412,8 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{proof}
 
 \begin{theorem}[The exact expectation of the ANOVA statistics]\label{thm:anovaStat}
-  \lean{Credibility.Model.anovaStat, Credibility.Model.anovaStat_unbiasedX,
-    Credibility.Model.sum_offDiag_wtot}
+  \lean{Credibility.Model.anovaStat, Credibility.Model.anovaStat_unbiasedMean,
+    Credibility.Model.anovaStat_unbiasedX, Credibility.Model.sum_offDiag_wtot}
   \leanok
   \uses{thm:pairHat_X, lem:sum_sq_noise_pairs}
   For a set $S$ of cells with volumes $u_k$ and unbiased noise estimates $\hat v_k$ of
@@ -355,12 +421,16 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
   \sum_S (u_k/U)(1 - u_k/U)\hat v_k$ has, with crossed levels and any noise correlations,
   expectation $\sum_{k \ne l \in S} \frac{u_ku_l}{2U^2}\bigl(2\gamma^2 + 2\alpha^2[r(k) \ne r(l)]
   + 2\beta^2[c(k) \ne c(l)] - 2\sigma^2_{kl}\rho_{kl}\bigr)$; and
-  $\sum_{k \ne l \in S} u_ku_l/U^2 = 1 - \sum_S (u_k/U)^2$.
+  $\sum_{k \ne l \in S} u_ku_l/U^2 = 1 - \sum_S (u_k/U)^2$. The same holds for any real noise table $N$
+  and levels (Definition~\ref{def:crossedCov}), with $\sigma^2_{kl}\rho_{kl}$ replaced by
+  $S_{kl}N_{kl}/(w_{k*}w_{l*})$, for noise estimates $\hat v_k$ unbiased in the Core's sense.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:sum_sq_noise_pairs, thm:pairHat_X}
-  By Lemma~\ref{lem:sum_sq_noise_pairs}, $G$ is a pool of $(\hmu_k - \hmu_l)^2 - \hat v_k - \hat v_l
+  \uses{lem:sum_sq_noise_pairs, thm:crossed_core}
+  At the level of Definition~\ref{def:crossedCov} (for any noise table, with the pair estimators of
+  Theorem~\ref{thm:crossed_core}; the thesis case is the one above). By
+  Lemma~\ref{lem:sum_sq_noise_pairs}, $G$ is a pool of $(\hmu_k - \hmu_l)^2 - \hat v_k - \hat v_l
   = \widehat P_{kl} + (\widehat{\sigma^2_{kk}\rho_{kk}} - \hat v_k)
   + (\widehat{\sigma^2_{ll}\rho_{ll}} - \hat v_l) - 2\widehat{\sigma^2_{kl}\rho_{kl}}$;
   Theorem~\ref{thm:pairHat_X}.
