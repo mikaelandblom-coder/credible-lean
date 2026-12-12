@@ -5,12 +5,12 @@ Written by `python3 scripts/lit_refs.py --index`; CI runs `--check`. **Do not ed
 are heading numbers in `literature.md` (`grep -n '^#.* 10bp\.'`). *Read* is taken from the
 wording nearest each mention ("abstracts only", "read in full", "not read", "from memory"),
 best status over all mentions; *not stated* means no such wording was found (mostly background
-citations in the early sections, e.g. Henderson, Prasad & Rao, Schur, where the log says nothing on how
+citations in the early sections, e.g. Henderson 1963, Schur, Stein 1981, where the log says nothing on how
 the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-388 papers: 76 full text, 179 abstract only, 90 not read, 43 not stated; 107 in references.tex.
+388 papers: 76 full text, 195 abstract only, 85 not read, 32 not stated; 107 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -37,16 +37,16 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Bates & Granger | 1969 | §10u | not read | no |
 | Bańbura & Modugno | 2014 | §10h | abstract only | no |
 | Beck & Katz | 1995 | §9 | not read | yes |
-| Bell, Datta & Ghosh | 2013 | §4, §10ak | not read | yes |
+| Bell, Datta & Ghosh | 2013 | §4, §10ak | abstract only | yes |
 | Benavent & Morales | 2016 | §10bi | abstract only | yes |
 | Berg & Fuller | 2018 | §10ak | not read | no |
 | Bergmeir, Hyndman & Koo | 2018 | §10i | abstract only | no |
 | Bernegger | 1997 | §10bo | abstract only | no |
 | Bhowmick, Roy, Datta, Irimata & Maples | 2026 | §4 | abstract only | no |
 | Bickel & Levina | 2008 | §6 | not read | no |
-| Bloomfield & Watson | 1975 | §3 | not stated | yes |
+| Bloomfield & Watson | 1975 | §3 | abstract only | yes |
 | Bock | 1985 | §10bp | abstract only | no |
-| Bodnar, Parolya & Schmid | 2018 | §1 | not stated | yes |
+| Bodnar, Parolya & Schmid | 2018 | §1 | abstract only | yes |
 | Boucher & Denuit | 2008 | §10aq | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | §10br | abstract only | no |
 | Braun | 2004 | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
@@ -63,7 +63,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Bühlmann & Moriconi | 2015 | §10ao, §10bb, §10be | full text | yes |
 | Campo & Antonio, Henderson et al. | 2020 | §10ao | full text | no |
 | Campo & Antonio | 2024 | §10x | not read | no |
-| Cantet | 1997 | §3 | not stated | no |
+| Cantet | 1997 | §3 | abstract only | no |
 | Carriquiry | 1992 | §10bg | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 | §10br | abstract only | no |
 | Chen, Cheung, Choi & Yam | 2020 | §10c | not read | no |
@@ -118,7 +118,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Fisher | 1958 | §5, §10q2 | abstract only | yes |
 | Fonseca | 2026 | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | §10h | not read | no |
-| Frahm & Memmel | 2010 | §1 | not stated | yes |
+| Frahm & Memmel | 2010 | §1 | abstract only | yes |
 | Frees, Young and Luo | 1999 | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | §10f, §10ab | not read | yes |
 | Frees | 2004 | §10f | not stated | no |
@@ -155,7 +155,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Hachemeister | 1975 | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | §4 | abstract only | no |
 | Hamman et al. | 2018 | §10j, §10bi | abstract only | yes |
-| Happ, Maier & Merz | 2014 | §4, §7b | not read | yes |
+| Happ, Maier & Merz | 2014 | §4, §7b | abstract only | yes |
 | Hardy & Panjer | 1998 | §10bm | full text | no |
 | Hartigan | 1978 | §10bp | abstract only | no |
 | Hartigan & Hartigan | 1985 | §10bq | abstract only | no |
@@ -165,7 +165,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Harville | 1985 | §10be, §10bj | full text | yes |
 | Henderson | 1953 | §10h | not read | no |
 | Henderson | 1963 | Bibliography | not stated | yes |
-| Henderson | 1975 | §3 | not stated | yes |
+| Henderson | 1975 | §3 | abstract only | yes |
 | Hennig | 2010 | §10bq | abstract only | no |
 | Hewitt | 1971 | §7 | not stated | no |
 | Hindmarsh & Steel | 2021 | §10ao | abstract only | no |
@@ -182,7 +182,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Jewell | 1975 | §3, §7, §10c, §10h, §10ac, §10ao | abstract only | yes |
 | Jewell & Schnieper | 1985 | §10ap | abstract only | no |
 | Jewell | 1989 | §10ap | abstract only | no |
-| Jiang, Lahiri & Wan | 2002 | §4 | not stated | yes |
+| Jiang, Lahiri & Wan | 2002 | §4 | abstract only | yes |
 | Jiang & Zhang | 2009 | §10bq | abstract only | no |
 | Jiang, Nguyen & Rao | 2011 | §10o, §10p | abstract only | yes |
 | Jiang, Nguyen & Rao | 2015 | §10o | abstract only | no |
@@ -192,8 +192,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Judge & Bock | 1978 | §10x | not read | no |
 | Kaas, Dannenburg & Goovaerts | 1997 | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | §6 | not stated | no |
-| Kackar & Harville | 1981 | §4 | not read | yes |
-| Kackar & Harville | 1984 | §2, §4 | not read | yes |
+| Kackar & Harville | 1981 | §4 | abstract only | yes |
+| Kackar & Harville | 1984 | §2, §4 | abstract only | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | §10aq | abstract only | no |
 | Katzfuss | 2013 | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | §6 | not stated | no |
@@ -222,7 +222,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Le Courtois | 2016 | §10ap | abstract only | no |
 | Ledoit & Wolf | 2003 | §10aj, §10br | abstract only | no |
 | Ledoit & Wolf | 2004 | §1, §10aj | abstract only | yes |
-| Ledoit & Wolf | 2017 | §1 | not stated | yes |
+| Ledoit & Wolf | 2017 | §1 | abstract only | yes |
 | Ledolter, Klugman & Lee | 1991 | §10, §10b, §10g | full text | no |
 | Ledolter & Lee | 1993 | §10bc | not read | no |
 | Ledolter-Klugman-Lee | 1991 | §10av | not stated | no |
@@ -288,7 +288,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pesaran | 2006 | §9, §10d | not read | no |
 | Petrucci, Pratesi & Salvati | 2005 | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 | §10d | not stated | no |
-| Pfeffermann & Barnard | 1991 | §4 | not stated | yes |
+| Pfeffermann & Barnard | 1991 | §4 | abstract only | yes |
 | Pfeffermann & Tiller | 2006 | §10d | not stated | no |
 | Pfeffermann | 2013 | §10q2 | abstract only | yes |
 | Pinquet, Guillén & Bolancé | 2001 | §10c, §10h | abstract only | no |
@@ -298,7 +298,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Porter, Wikle & Holan | 2014 | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | §10s | not stated | no |
 | Portugal | 2023 | §10bd | abstract only | no |
-| Prasad & Rao | 1990 | §2, §4 | not stated | yes |
+| Prasad & Rao | 1990 | §2, §4 | abstract only | yes |
 | Pratesi, Salvati & Molina | 2007 | §10br | abstract only | no |
 | Pratesi & Salvati | 2008 | §10br | abstract only | no |
 | Pratesi & Salvati | 2009 | §10br | abstract only | no |
@@ -326,7 +326,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Schnapp, Driscoll, Zacharias & Josephson | 2000 | §10q, §10q2, §10ac, §10ai | full text | yes |
 | Schnieper | 1995 | §10ao | abstract only | no |
 | Schur | 1911 | §6 | not stated | no |
-| Schäfer & Strimmer | 2005 | §1 | not stated | no |
+| Schäfer & Strimmer | 2005 | §1 | abstract only | no |
 | Searle | 1971 | §10l | not read | no |
 | Searle, Casella & McCulloch | 1992 | §10l | not read | no |
 | Seber & Lee | 2003 | §10l | not read | no |
@@ -346,7 +346,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Stock & Watson | 2002 | §10d, §10h | not read | no |
 | Stock-Watson | 2002 | §10av | not stated | no |
 | Stone | 1974 | §10x | not read | no |
-| Styan | 1983 | §3, §10ac | not read | yes |
+| Styan | 1983 | §3, §10ac | abstract only | yes |
 | Su, Stein & Robertson | 2023 | §10bb | abstract only | no |
 | Sugasawa, Tamae & Kubokawa | 2017 | §10an, §10az | full text | no |
 | Sundt | 1981 | §10c, §10h | not read | no |
@@ -398,7 +398,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Zellner | 1986 | §10ah | not read | no |
 | Zhang & Wen | 2010 | §10ao, §10bd | abstract only | no |
 | Zhang, Cui & Chen | 2017 | §8, §10q | full text | yes |
-| Zhang & Chen | 2018 | §3 | not stated | yes |
+| Zhang & Chen | 2018 | §3 | abstract only | yes |
 | Zhang & Wen | 2020 | §10ax | abstract only | no |
 | Zhang & Jiang | 2025 | §10p, §10o | full text | no |
 | Zhao & Poudyal | 2026 | §10l | abstract only | no |

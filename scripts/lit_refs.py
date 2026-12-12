@@ -24,7 +24,8 @@ is in references.tex. Read status is taken from the wording nearest each mention
 hit wins, in this order of places: (1) the text right after the citation, up to the next
 citation ("not read", "abstract only"); (2) the bullet or paragraph that holds it;
 (3) the bullets above it in the nesting; (4) the section heading and the lines before its
-first bullet ("abstracts only", "read in full", "from memory, not fetched"). Values:
+first bullet; (5) for sections 1 to 4 only, the file's opening sentence ("from abstracts and
+summaries, full texts not read yet") ("abstracts only", "read in full", "from memory, not fetched"). Values:
 full text / abstract only / not read / not stated (no wording found). A paper mentioned
 in several sections gets its best status. Wording like "read in full except X" or "not
 read" about another paper in the same bullet can still fool it: the index is a finding
@@ -191,6 +192,9 @@ def intro_text(lines, h):
     return " ".join(out)
 
 
+EARLY = {"1", "2", "3", "4"}   # written with the preamble ("collected 2026-11-14 from abstracts and summaries")
+
+
 def mentions():
     """Every "Surname (year)" in literature.md with its section and read status."""
     lines = LIT.read_text().splitlines()
@@ -221,6 +225,8 @@ def mentions():
                 levels = [" ".join(lines[a:b])] + ancestors_text(lines, a)
                 if head is not None:
                     levels.append(intro_text(lines, head))
+                if sec in EARLY:
+                    levels.append(lines[2])             # preamble: "from abstracts and summaries"
                 for t in levels:
                     st = classify(t, WIDE)
                     if st:
@@ -277,7 +283,7 @@ def build_index():
         "are heading numbers in `literature.md` (`grep -n '^#.* 10bp\\.'`). *Read* is taken from the",
         "wording nearest each mention (\"abstracts only\", \"read in full\", \"not read\", \"from memory\"),",
         "best status over all mentions; *not stated* means no such wording was found (mostly background",
-        "citations in the early sections, e.g. Henderson, Prasad & Rao, Schur, where the log says nothing on how",
+        "citations in the early sections, e.g. Henderson 1963, Schur, Stein 1981, where the log says nothing on how",
         "the source was read; not a claim that it was not read). *In refs* means",
         "an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting",
         "words can pass for authors, and a note about one paper in a bullet can colour its neighbour.",
