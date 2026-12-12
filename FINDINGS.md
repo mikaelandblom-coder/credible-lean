@@ -106,6 +106,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
+| 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis → 103 | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2538,6 +2539,21 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    negative weight in 20 000 random worlds (`N ≤ 8`, numerical, not proved). **What is new against the literature**
    (`studies/literature.md` §10c): the recursion itself is Gerber–Jones / De Jong–Zehnwirth; new here is the
    machine-checked equivalence with the repo's closed-form BLUP in `K = L + N` form, the explicit weight formula and
-   the sign result. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (BLUP with `X = 1`: the
-   augmented or diffuse filter), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
+   the sign result. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (done: Finding 104), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
    (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.
+
+104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
+   and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/KalmanMean.lean`).**
+   Review lead L3, step 2; the setting of Finding 103 with `x_t = μ + θ_t + ε_t`, `μ` unknown, target `μ + θ_N`,
+   predictor unbiased for every `μ`: `Core.blup (K N) (replicateCol Unit 1) (ell N) 1`. **Innovations:** the
+   known-mean filter's one-step errors `e_t(y) = y_t − Σ_{s<t} g_t(s)y_s` (`e = Ay`, `A` unit lower triangular) are
+   uncorrelated for the data with variances `F_t = P_t + r_t` (`innovMat_mul_K_mul_transpose`), so `K⁻¹ = AᵀF⁻¹A`
+   (`K_inv_eq`). **Statement** (`blup_one`, `blup_one_dotProduct`): `d* = g_N + (1 − Σ_s g_N(s))·K⁻¹1/I` with
+   `K⁻¹1 = AᵀF⁻¹e(1)`, `I = 1ᵀK⁻¹1 = Σ_t e_t(1)²/F_t`, `e_t(1) = 1 − Σ_{s<t} g_t(s)` (`oneInnov_apply`); on data,
+   `d*ᵀx = g_Nᵀx + (1 − Σg_N)·μ̂`, `μ̂ = Σ_t e_t(1)e_t(x)/F_t / Σ_t e_t(1)²/F_t`, the regression of the data's innovations
+   on the constant's. No extra hypothesis (for `N = 0` both sides are `0`). **Reading:** the known-mean predictor puts
+   weight `1 − Σg_N` on the collective mean; with the mean unknown, that weight goes on its GLS estimate, computed by
+   the same recursion in one pass (two running sums), no `K` inverse and no diffuse prior. This is the augmented-filter
+   idea of the state-space literature (de Jong's diffuse filter; reference to be checked and logged in
+   `studies/literature.md` by a Default chat); new here is the machine-checked equivalence with the repo's
+   universal-kriging BLUP. **Not covered:** the error of `d*` in recursive form, vector state, estimating `φ`, `q`.

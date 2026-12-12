@@ -68,6 +68,7 @@ import Credibility.GroupPoolWeights
 import Credibility.KMeans
 import Credibility.KMeansBridge
 import Credibility.Kalman
+import Credibility.KalmanMean
 import Credibility.Trend
 import Credibility.CoreVector
 import Credibility.CoreVectorMoments

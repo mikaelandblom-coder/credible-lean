@@ -1,6 +1,6 @@
 \chapter{Extension: the Kalman form for a persistent shock}\label{ch:kalman}
 % Not in the thesis: review lead L3 (paper/reviews/2026-12-08-chatgpt-review.md, part D).
-% Lean: Credibility/Kalman.lean. Finding 103.
+% Lean: Credibility/Kalman.lean, Credibility/KalmanMean.lean. Findings 103, 104.
 
 Not in the thesis. One series of yearly observations $x_t = \theta_t + \varepsilon_t$: a common
 shock $\theta_{t+1} = \varphi_t\theta_t + \eta_{t+1}$ with $\operatorname{Var}\theta_0 = p_0$,
@@ -134,3 +134,58 @@ are instances.
   \uses{lem:Kalman_step}
   Constant variance by induction, then one step at a time.
 \end{proof}
+
+\section*{Unknown mean}
+The series is now $x_t = \mu + \theta_t + \varepsilon_t$ with $\mu$ unknown; the target is
+$\mu + \theta_N$ and the predictor must be unbiased for every $\mu$: the predictor of
+Definition~\ref{def:Blup} with $X = \mathbf 1$, $x_0 = 1$.
+
+\begin{definition}[Innovations]\label{def:Kalman_innov}
+  \lean{Credibility.Kalman.innovMat, Credibility.Kalman.innovVar,
+        Credibility.Kalman.oneInnov, Credibility.Kalman.glsWeight, Credibility.Kalman.meanInfo}
+  \leanok
+  \uses{def:Kalman_rec}
+  The known-mean filter turns a series $y$ into its one-step prediction errors
+  $e_t(y) = y_t - \sum_{s<t} g_t(s)y_s$, $e = Ay$ with $A$ unit lower triangular; $F_t = P_t + r_t$.
+  For the constant series, $e_t(\mathbf 1) = 1 - \sum_{s<t} g_t(s)$; $I = \sum_t e_t(\mathbf 1)^2/F_t$.
+\end{definition}
+
+\begin{theorem}[The innovations are uncorrelated]\label{thm:Kalman_innov}
+  \lean{Credibility.Kalman.innovVar_pos, Credibility.Kalman.sum_range_weight,
+        Credibility.Kalman.K_mul_innovMat_transpose, Credibility.Kalman.innovMat_apply_of_le,
+        Credibility.Kalman.K_transpose, Credibility.Kalman.innovMat_mul_K_mul_transpose,
+        Credibility.Kalman.K_inv_eq, Credibility.Kalman.oneInnov_apply}
+  \leanok
+  \uses{def:Kalman_innov, thm:Kalman_normal}
+  $AKA^\top = \mathrm{diag}(F)$, so $K^{-1} = A^\top\mathrm{diag}(F)^{-1}A$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Kalman_rec}
+  By the normal equations $\operatorname{cov}(x_t, e_u) = 0$ for $t < u$ and
+  $\operatorname{Var} e_u = \operatorname{cov}(x_u, e_u) = P_u + r_u$; the rest by symmetry.
+\end{proof}
+
+\begin{theorem}[The unknown-mean predictor from the known-mean filter]\label{thm:Kalman_mean}
+  \lean{Credibility.Kalman.blup_one, Credibility.Kalman.blup_one_dotProduct}
+  \leanok
+  \uses{def:Kalman_innov, def:Blup}
+  $d^* = g_N + \bigl(1 - \textstyle\sum_s g_N(s)\bigr)\,K^{-1}\mathbf 1/I$: applied to data $x$,
+  \[ d^{*\top}x = g_N^\top x + \Bigl(1 - \sum_s g_N(s)\Bigr)\hat\mu,\qquad
+     \hat\mu = \frac{\sum_t e_t(\mathbf 1)e_t(x)/F_t}{\sum_t e_t(\mathbf 1)^2/F_t}. \]
+  Run the known-mean filter on the data and on the constant series; the leftover weight goes on the
+  GLS mean, which is the regression of the data's innovations on the constant's. No extra hypothesis.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Kalman_innov, thm:Kalman_normal, thm:Kalman_posDef}
+  In $d^* = K^{-1}\ell + K^{-1}\mathbf 1(\mathbf 1^\top K^{-1}\mathbf 1)^{-1}(1 - \mathbf 1^\top K^{-1}\ell)$:
+  $K^{-1}\ell = g_N$, $K^{-1}\mathbf 1 = A^\top\mathrm{diag}(F)^{-1}e(\mathbf 1)$ and
+  $\mathbf 1^\top K^{-1}\mathbf 1 = I$.
+\end{proof}
+
+\begin{remark}[Finding 104]
+  The unknown mean needs no diffuse prior and no new recursion: the known-mean filter, run on two
+  series, gives every piece of the universal-kriging formula, and the leftover weight
+  $1 - \sum_s g_N(s)$ is the weight the known-mean predictor puts on the collective mean.
+\end{remark}
