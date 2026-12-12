@@ -2648,10 +2648,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 107. **Under LINEX loss the level law's right tail decides: a linear premium has finite expected loss iff the levels
    have an exponential moment at `a(1 − w)`, so with lognormal (or Pareto) levels every credibility premium with
    weight `w < 1` has infinite expected LINEX loss; with gamma levels and Poisson-type noise the Bayes LINEX premium is
-   `blend · g(a zD/μ)`, `g(c) = −log(1 − c)/c` (both derived by hand, not in Lean; simulated, S161)** (2026-12-12,
+   `blend · g(a zD/μ)`, `g(c) = −log(1 − c)/c` ((a) in Lean, `LinexMgf`; (b) derived by hand, not in Lean; simulated, S161)** (2026-12-12,
    review lead L4, third step; → 106, 105; literature §10bu). **(a) Finiteness, any level law.** Let `x̄ = θ + ε` with
    the noise `ε` independent of the level `θ`, `E ε = 0`, and price with `w x̄ + (1 − w)μ + ℓ`. Then the shortfall is
-   `(1 − w)θ − wε − (1 − w)μ − ℓ`, so `E e^{a(θ − premium)} = e^{−a((1 − w)μ + ℓ)}·M_θ(a(1 − w))·M_ε(−aw)` and
+   `(1 − w)θ − wε − (1 − w)μ − ℓ`, so `E e^{a(θ − premium)} = e^{−a((1 − w)μ + ℓ)}·M_θ(a(1 − w))·M_ε(−aw)` (Lean `LinexMgf.integral_exp_shortfall`, integrability iff both factors: `LinexMgf.integrable_exp_shortfall_iff`; no exponential moment and `w < 1`, `a > 0` gives a non-integrable LINEX loss: `LinexMgf.not_integrable_linex_of_no_exp_moment`) and
    `E linex_a = that − a(E θ − E premium) − 1`. It is finite iff `M_θ(a(1 − w)) < ∞` and `M_ε(−aw) < ∞`. Normal levels
    and noise give back Finding 106 (a) (`e^{−aℓ + a²V/2}`). **Lognormal, Pareto or any level law without exponential
    moments: infinite for every `w < 1`**, whatever the loading, for the blend (`w = z`) as for the collective (`w = 0`);

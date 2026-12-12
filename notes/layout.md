@@ -15,7 +15,7 @@ to find which file holds a topic; each file's module docstring has the details a
   (variance of quadratic estimators, order four), `VcW` (the app's `Wⱼ`, `β̂²`), `NoiseMisstated` (plugging a wrong noise variance into `z`: the loss is asymmetric, Finding 95), `VcKappa` (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).
 - BLUP of a general target: `Blup`, `BlupMoments`, `BlupNormal`, `Henderson`
-  (mixed-model equations), `ObservedBest` (collective mean given the levels), `ObservedBestNormal` (coverage of the blend's interval given the level, under normal noise, Finding 105), `LinexNormal` (LINEX premium of the blend given the level and on average, under normal noise, Finding 106), `Equicorr` (one common correlation: the BLUP is a
+  (mixed-model equations), `ObservedBest` (collective mean given the levels), `ObservedBestNormal` (coverage of the blend's interval given the level, under normal noise, Finding 105), `LinexNormal` (LINEX premium of the blend given the level and on average, under normal noise, Finding 106), `LinexMgf` (LINEX loss of a linear premium for any level law: mgf factorization, no exponential moment means infinite loss, Finding 107 (a)), `Equicorr` (one common correlation: the BLUP is a
   three-term blend, Sherman–Morrison), `EquicorrModel` (the thesis model with stable volume shares has that `K`), `TariffBlend` (ridge GLS tariff
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric`, `PlugIn` (exact MSE),

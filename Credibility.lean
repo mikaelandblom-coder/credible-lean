@@ -35,6 +35,7 @@ import Credibility.RandomWeights
 import Credibility.ObservedBest
 import Credibility.ObservedBestNormal
 import Credibility.LinexNormal
+import Credibility.LinexMgf
 import Credibility.Model
 import Credibility.BuhlmannStraub
 import Credibility.Balance

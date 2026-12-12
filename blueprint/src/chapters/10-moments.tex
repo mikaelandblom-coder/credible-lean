@@ -924,16 +924,41 @@ are assumed, and the collective mean $m$ is a fixed number.
   $\sqrt{zD}\,\Phi^{-1}(\alpha)$ (derived, not in Lean).
 \end{remark}
 
+\begin{theorem}[Finding 107 (a): the LINEX loss of a linear premium for any level law]\label{thm:LinexMgf_factor}
+  % Lean: Credibility/LinexMgf.lean (distribution layer: uses the levels' law, no noise family)
+  \lean{Credibility.LinexMgf.exp_shortfall, Credibility.LinexMgf.two_mul_le_exp,
+        Credibility.LinexMgf.exp_le_two_mul_linex_add_two,
+        Credibility.LinexMgf.integrable_exp_shortfall_iff, Credibility.LinexMgf.integral_exp_shortfall,
+        Credibility.LinexMgf.not_integrable_linex_of_no_exp_moment}
+  \leanok
+  \uses{thm:LinexNormal_given_level}
+  Let the level $\theta$ and the noise $\varepsilon$ be independent real random variables,
+  $\bar x = \theta + \varepsilon$, and price with $w\bar x + (1-w)m + \ell$. Then
+  \[
+    \mathbb E\,e^{a(\theta - w\bar x - (1-w)m - \ell)} = e^{-a((1-w)m + \ell)}\,M_\theta\bigl(a(1-w)\bigr)\,M_\varepsilon(-aw),
+  \]
+  and the left side is integrable iff both moment generating functions are finite there. If
+  $e^{t\theta}$ is integrable for no $t > 0$ (lognormal or Pareto levels), then for $a > 0$ and
+  $w < 1$ the LINEX loss $\mathrm{linex}_a(\theta - w\bar x - (1-w)m - \ell)$ is not integrable,
+  whatever $m$ and $\ell$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shortfall is $(1-w)\theta - w\varepsilon - ((1-w)m + \ell)$, so its exponential is a constant
+  times a product of independent positive factors; the expectation of the product is the product of
+  the expectations, and a positive factor has positive expectation, so the product is finite iff
+  both are. For the corollary, $2x \le e^x$ gives $e^{ae} \le 2\,\mathrm{linex}_a(e) + 2$, so an
+  integrable loss would give $M_\theta(a(1-w)) < \infty$.
+\end{proof}
+
 \begin{remark}[Finding 107: skewed levels (study S161)]\label{rem:linex_skewed_levels}
-  \uses{thm:LinexNormal_average}
-  The average in Theorem~\ref{thm:LinexNormal_average} needs the levels' exponential moments. For any
-  level law and noise $\varepsilon$ independent of $\theta$,
-  $\mathbb E\,e^{a(\theta - w\bar x - (1-w)m - \ell)} = e^{-a((1-w)m + \ell)}\,M_\theta(a(1-w))\,M_\varepsilon(-aw)$,
-  so with lognormal or Pareto levels every premium with weight $w < 1$ has infinite expected LINEX
-  loss, whatever its loading. With gamma levels (mean $m$) and over-dispersed Poisson noise the
+  \uses{thm:LinexNormal_average, thm:LinexMgf_factor}
+  The average in Theorem~\ref{thm:LinexNormal_average} needs the levels' exponential moments
+  (Theorem~\ref{thm:LinexMgf_factor}): with lognormal or Pareto levels every premium with weight
+  $w < 1$ has infinite expected LINEX loss, whatever its loading. With gamma levels (mean $m$) and over-dispersed Poisson noise the
   posterior is gamma with mean the blend and variance $zD\cdot\mathrm{blend}/m$, and the Bayes LINEX
   premium is $\mathrm{blend}\cdot g(azD/m)$, $g(c) = -\log(1-c)/c$, with Bayes risk $am(g(c)-1)$
-  (derived, not in Lean).
+  (part (b), derived, not in Lean).
 \end{remark}
 
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
