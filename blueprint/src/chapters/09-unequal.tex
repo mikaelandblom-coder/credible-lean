@@ -473,9 +473,7 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
     Credibility.Unequal.KHat_unbiasedMean, Credibility.Unequal.commonCovHat_unbiasedMean_of,
     Credibility.Unequal.sigCommon_unbiasedMean, Credibility.Unequal.cHatCommon_unbiasedMean,
     Credibility.Unequal.tauHatCommon_unbiasedMean, Credibility.Unequal.cov_eq_unequalCov,
-    Credibility.Unequal.unbiased_iff_mean, Credibility.Unequal.muCov_eq,
-    Credibility.Core.cohortForm, Credibility.Core.sum_cohortForm_mul,
-    Credibility.Core.sum_cohortForm, Credibility.Core.sum_cohort_pair}
+    Credibility.Unequal.unbiased_iff_mean, Credibility.Unequal.muCov_eq}
   \leanok
   \uses{def:U_cov, def:U_estimators, def:U_pooled, def:core_unbiased_mean, thm:core_unbiased_mean}
   For every real noise table $N$ and every real $\tau^2$, with volumes $w > 0$, in the Core's sense
@@ -503,18 +501,20 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_unbiased_mean}
+  \uses{thm:core_unbiased_mean, thm:core_cohort_res, thm:Shock_tauHat}
   A residual $\mu_{it} - \hmu_i$ is a linear form on one cohort whose coefficients ($\delta_{st} -
   a_{is}$, zero outside $T_i$ except at $t$) sum to zero, so the levels and the mean drop out of a
   product of two of them (Theorem~\ref{thm:core_unbiased_mean}, the product of two linear forms, the
-  first annihilating the design); what is left is the noise $[t = s]N_{ij}/\sqrt{w_{it}w_{js}}$, whose
+  first annihilating the design; Theorem~\ref{thm:core_cohort_res}); what is left is the noise
+  $[t = s]N_{ij}/\sqrt{w_{it}w_{js}}$, whose
   sum over $s$ closes to $(1 - a_{it} - a_{jt})/\sqrt{w_{it}w_{jt}} + S_{ij}/(w_{i*}w_{j*})$ for
   $t \in T_{ij}$ ($a_{is}a_{js}/\sqrt{w_{is}w_{js}} = \sqrt{w_{is}w_{js}}/(w_{i*}w_{j*})$ on $T_{ij}$,
   zero off it). Weight by $\sqrt{w_{it}w_{jt}}$ and sum over $T_{ij}$. For $\widehat{\tau^2}$ the
   form $\hmu_j - \sum_i v_i\hmu_i$ ($v_i = w_{i*}/w_{**}$) has coefficients summing to zero too, with
   expectation $\sum_{k,l}(\delta_{kj} - v_k)(\delta_{lj} - v_l)(A_{kl} + \tau^2\delta_{kl})$,
   $A_{kl} = \tfrac{S_{kl}}{w_{k*}w_{l*}}N_{kl}$; weighting by $v_j$ and subtracting $\sum_i(\delta_{ij} -
-  v_i)A_{ij}$ leaves $\tau^2(1 - \sum v_k^2)$ with no symmetry of $A$. The rest is linearity.
+  v_i)A_{ij}$ leaves $\tau^2(1 - \sum v_k^2)$ with no symmetry of $A$, and $\sum v_k^2 < 1$ for $J \ge 2$
+  (Theorem~\ref{thm:Shock_tauHat}). The rest is linearity.
 \end{proof}
 
 \begin{lemma}\label{lem:U_observed}

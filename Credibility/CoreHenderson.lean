@@ -487,3 +487,42 @@ lemma sum_cohort_pair (i j : J) (c d : T → ℝ) (F : J × T → J × T → ℝ
 end CohortForm
 
 end Credibility.Core
+
+namespace Credibility
+
+/-- The design of one common mean: one column of ones, `E X = (μ, …, μ)`. -/
+def oneMean (J T : Type*) : Matrix (J × T) Unit ℝ := Matrix.of fun _ _ => 1
+
+lemma oneMean_mulVec_eq_zero {J T : Type*} [Fintype J] [Fintype T] (ℓ : J × T → ℝ) :
+    (oneMean J T)ᵀ *ᵥ ℓ = 0 ↔ ∑ p, ℓ p = 0 := by
+  simp only [oneMean, funext_iff, mulVec, dotProduct, transpose_apply, of_apply, one_mul,
+    Pi.zero_apply, forall_const]
+
+end Credibility
+
+namespace Credibility.Core
+
+variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
+
+/-- **The residual-product step** (`Shock`, `CrossedEstimation`, `UnequalEstimation`). For a
+table of the shape `C((i,t),(j,s)) = [t = s]·n(i, j, t) + L(i, j)` (period-wise noise plus a
+level part constant in time) and two cohort forms `Σₛ cₛX(i,s)`, `Σₛ dₛX(j,s)`, the first with
+coefficients summing to zero, the product is unbiased for `Σₛ cₛdₛ n(i, j, s)` under one common
+mean: the mean and the level part `L` drop out, only the same-period noise remains. -/
+theorem unbiasedMean_res {C : J × T → J × T → ℝ} (n : J → J → T → ℝ) (L : J → J → ℝ)
+    (hC : ∀ p q, C p q = (if p.2 = q.2 then n p.1 q.1 p.2 else 0) + L p.1 q.1)
+    {i j : J} {c d : T → ℝ} (hc : ∑ s, c s = 0) :
+    UnbiasedMean C (oneMean J T) (fun X => (∑ s, c s * X (i, s)) * ∑ s, d s * X (j, s))
+      (∑ s, c s * d s * n i j s) := by
+  refine (unbiasedMean_mul C (oneMean J T) (cohortForm i c) (cohortForm j d)
+    ((oneMean_mulVec_eq_zero _).2 (by rw [sum_cohortForm, hc]))).congr
+    (fun X => by rw [sum_cohortForm_mul, sum_cohortForm_mul]) ?_
+  rw [sum_cohort_pair]
+  simp only [hC, mul_add, sum_add_distrib]
+  have hL : ∑ s, ∑ u, c s * d u * L i j = 0 := by
+    simp only [mul_assoc, ← mul_sum, ← sum_mul, hc, zero_mul]
+  rw [hL, add_zero]
+  refine sum_congr rfl fun s _ => ?_
+  simp only [mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true]
+
+end Credibility.Core

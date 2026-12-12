@@ -157,23 +157,18 @@ variable (w : J → T → ℝ)
 
 omit [Fintype A] [Fintype B] in
 /-- **Same-period residual products** `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)]` for any noise table `N` and level variances. -/
-theorem unbiasedMean_res {i j : J} (hi : wtot w i ≠ 0) (hj : wtot w j ≠ 0) (N : Matrix J J ℝ)
+theorem unbiasedMean_res {i j : J} (hi : wtot w i ≠ 0) (_hj : wtot w j ≠ 0) (N : Matrix J J ℝ)
     (α2 β2 γ2 : ℝ) (t : T) :
     Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T)
       (fun X => (X (i, t) - muHat w X i) * (X (j, t) - muHat w X j))
       (N i j * ∑ s, cRes w i t s * cRes w j t s / √(w i s * w j s)) := by
-  refine (Core.unbiasedMean_mul (crossedCov row col w N α2 β2 γ2) (oneMean J T)
-    (cohortForm i (cRes w i t)) (cohortForm j (cRes w j t))
-    ((oneMean_mulVec_eq_zero _).2 (by rw [sum_cohortForm, sum_cRes w hi]))).congr
-    (fun X => by rw [sum_cohortForm_cRes, sum_cohortForm_cRes]) ?_
-  rw [sum_cohort_pair]
-  simp only [crossedCov, mul_add, sum_add_distrib]
-  have hL : ∑ s, ∑ u, cRes w i t s * cRes w j t u * Crossed.levelCov row col α2 β2 γ2 i j = 0 := by
-    simp only [mul_assoc, ← mul_sum, ← sum_mul, sum_cRes w hj, zero_mul, mul_zero, sum_const_zero]
-  rw [hL, add_zero, mul_sum]
-  refine sum_congr rfl fun s _ => ?_
-  simp only [mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true]
-  ring
+  refine (Core.unbiasedMean_res (C := crossedCov row col w N α2 β2 γ2)
+    (fun i j s => N i j / √(w i s * w j s)) (Crossed.levelCov row col α2 β2 γ2) (fun p q => by
+      by_cases h : p.2 = q.2 <;> simp [crossedCov, h]) (sum_cRes w hi t)).congr
+    (fun X => by rw [← sum_cohortForm_cRes w i t X, ← sum_cohortForm_cRes w j t X,
+      sum_cohortForm_mul, sum_cohortForm_mul]) ?_
+  rw [mul_sum]
+  exact sum_congr rfl fun s _ => by ring
 
 
 omit [Fintype J] [DecidableEq J] [Fintype A] [Fintype B] in

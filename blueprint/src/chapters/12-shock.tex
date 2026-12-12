@@ -264,8 +264,9 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_unbiased_mean}
-  For contrasts $\sum_j c_j = 0$, $\mathbb E[(c^\top\hmu)(c'^\top\hmu)] = c^\top K c'$
+  \uses{thm:core_unbiased_mean, thm:core_cohort_res}
+  Residual products are products of two forms on one cohort each (Theorem~\ref{thm:core_cohort_res}:
+  the table is $[t = s](C_{ij} + \delta_{ij}s_i^2/w_{it}) + \tau^2\delta_{ij}$). For contrasts $\sum_j c_j = 0$, $\mathbb E[(c^\top\hmu)(c'^\top\hmu)] = c^\top K c'$
   (Theorem~\ref{thm:core_unbiased_mean}, the product of two linear forms, the first annihilating the
   design); residuals are such contrasts, and the $\tau^2$ term cancels for the same reason. So
   $\mathbb E B = \sum_j x_jK_{jj} - x^\top Kx$ with $K = \Sigma + \tau^2 I$. The rest is linearity of

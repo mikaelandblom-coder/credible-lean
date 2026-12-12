@@ -184,6 +184,19 @@ level (no L² projections).
   --dupes` lists them): one lemma for tables of shape `[p.2 = q.2]·n(p.1, q.1, p.2) + L(p.1, q.1)`
   and cohort forms with coefficients summing to zero would serve all three; (b) `Shock.sum_sq_lt_one`
   and `Unequal.wall_sub_ne_zero` prove the same fact (`Σ xₖ² < 1`, shares of `J ≥ 2` cohorts).
+  *Refactor of (a) and (b), 2026-12-12:* (a) is `Core.unbiasedMean_res` (`CoreHenderson`, next to
+  `cohortForm`): for a table with `C((i,t),(j,s)) = [t = s]·n(i, j, t) + L(i, j)` (given as a
+  hypothesis, so `crossedCov`/`unequalCov` with `√(wᵢₜwⱼₛ)` qualify) and two cohort forms, the first
+  with `Σ cₛ = 0`, the product is unbiased for `Σₛ cₛdₛn(i, j, s)` under `oneMean` (moved from
+  `Expectation` to `CoreHenderson` to state it). `Shock.`, `Model.` and `Unequal.unbiasedMean_res`
+  are its corollaries with unchanged statements (blueprint `thm:core_cohort_res`, 06-estimation); the
+  second form's hypothesis `Σ dₛ = 0` is no longer needed (`_hj`, kept in the statements). (b)
+  `Unequal.wall_sub_ne_zero` now uses `Shock.sum_sq_lt_one` (`UnequalEstimation` imports `Shock`).
+  Still open (dupes): `Model.`/`Unequal.` `sum_cRes`, `sum_cRes_mul`, `sum_cohortForm_cRes`, `sum_aw`,
+  `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`: same algebra, but on different tables (crossed `L`
+  against `τ²δ`) and index sets (`univ` against `Tᵢⱼ`), and the `Model` versions take no `Model`, so
+  `toUnequal` cannot reach them; closing them needs the `Unequal` lemmas stated for any `L` (the
+  hypothesis form above) and for given observed sets rather than an `Unequal` structure.
   This closes the per-file list of U1; open: the scalar `Estimation` / `BuhlmannStraub` estimators
   as `Core.unbiasedMean_weighted_spread` corollaries (third part), and `Hierarchical.lean`'s
   `unbiasedG_of` (not on the list; same form with group effects).

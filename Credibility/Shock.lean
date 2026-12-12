@@ -350,24 +350,15 @@ theorem unbiasedMean_res (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2
     (i j : J) (t : T) :
     Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => res a X i t * res a X j t)
       (d a i j t * C i j + (if i = j then s2 i * M.h a i t else 0)) := by
-  -- Coefficients of `rₖₜ`: `cₖ(t') = δₜₜ' - aₖₜ'` on cohort `k`.
+  -- Coefficients of `rₖₜ`: `cₖ(t') = δₜₜ' - aₖₜ'` on cohort `k`; the table is
+  -- `[t = s](Cᵢⱼ + δᵢⱼsᵢ²/wᵢₜ) + τ²δᵢⱼ`, so `Core.unbiasedMean_res` applies.
   let c : J → T → ℝ := fun k t' => (if t' = t then 1 else 0) - a k t'
-  let ℓ : J → J × T → ℝ := fun k p => if p.1 = k then c k p.2 else 0
-  have hc0 : ∀ k, ∑ t', c k t' = 0 := fun k => by simp [c, sum_sub_distrib, ha]
-  have hlin : ∀ k (X : J × T → ℝ), ∑ p, ℓ k p * X p = res a X k t := fun k X => by
-    rw [Fintype.sum_prod_type, sum_eq_single k (fun l _ hl => by simp [ℓ, hl]) (by simp)]
-    simp [ℓ, c, res, sub_mul, sum_sub_distrib]
-  have hsum : ∑ p, ℓ i p = 0 := by
-    have := hlin i (fun _ => 1)
-    simp only [mul_one] at this
-    rw [this, res]; simp [ha]
-  have hpair : ∀ F : J × T → J × T → ℝ,
-      ∑ p, ∑ q, ℓ i p * ℓ j q * F p q = ∑ t', ∑ s', c i t' * c j s' * F (i, t') (j, s') := by
-    intro F
-    rw [Fintype.sum_prod_type, sum_eq_single i (fun k _ hk => by simp [ℓ, hk]) (by simp)]
-    refine sum_congr rfl fun t' _ => ?_
-    rw [Fintype.sum_prod_type, sum_eq_single j (fun l _ hl => by simp [ℓ, hl]) (by simp)]
-    simp [ℓ]
+  have hc0 : ∑ t', c i t' = 0 := by simp [c, sum_sub_distrib, ha]
+  have hlin : ∀ k (X : J × T → ℝ), ∑ s, c k s * X (k, s) = res a X k t := fun k X => by
+    simp [c, res, sub_mul, sum_sub_distrib]
+  refine (Core.unbiasedMean_res (fun i j t => C i j + (if i = j then s2 i / M.w i t else 0))
+    (fun i j => τ2 * (if i = j then 1 else 0)) (fun _ _ => rfl) (d := c j) hc0).congr
+    (fun X => by rw [hlin, hlin]) ?_
   have hd : ∑ t', c i t' * c j t' = d a i j t := by
     simp only [c, d, sub_mul, mul_sub, ite_mul, mul_ite, one_mul, mul_one, zero_mul, mul_zero,
       sum_sub_distrib, sum_ite_eq', mem_univ, ite_true]
@@ -379,14 +370,7 @@ theorem unbiasedMean_res (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2
     rw [mul_add, mul_sum, show ∑ x, a i x * a i x * (s2 i / M.w i x)
       = ∑ x, s2 i * (a i x ^ 2 / M.w i x) from sum_congr rfl fun x _ => by ring]
     ring
-  refine (Core.unbiasedMean_mul (shockCov M.w C s2 τ2) (oneMean J T) (ℓ i) (ℓ j)
-    ((oneMean_mulVec_eq_zero _).2 hsum)).congr (fun X => by rw [hlin, hlin]) ?_
-  rw [hpair]
-  simp only [shockCov, mul_add, sum_add_distrib]
-  have hτ : ∑ t', ∑ s', c i t' * c j s' * (τ2 * (if i = j then 1 else 0)) = 0 := by
-    simp only [← sum_mul, ← mul_sum, hc0, mul_zero, zero_mul, sum_const_zero]
-  rw [hτ, add_zero]
-  simp only [mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true, mul_add, sum_add_distrib]
+  simp only [mul_add, sum_add_distrib]
   rw [← sum_mul, hd]
   congr 1
   split_ifs with hij

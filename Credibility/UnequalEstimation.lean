@@ -1,6 +1,7 @@
 import Credibility.Unequal
 import Credibility.Expectation
 import Credibility.Balance
+import Credibility.Shock
 
 /-!
 # Unequal lengths: parameter estimation and balance (§2.8, §2.9)
@@ -229,7 +230,7 @@ its statement and is the Core one at the thesis table (`unbiased_iff_mean`). -/
 
 section CoreForm
 
-open Credibility.Core (cohortForm sum_cohortForm_mul sum_cohortForm sum_cohort_pair)
+open Credibility.Core (cohortForm sum_cohortForm_mul sum_cohort_pair)
 
 /-- **The covariance table of the data** `X : J × T → ℝ`, for volumes `w`, a noise table `N` and a
 level variance `τ²`: `cov(Xⱼₜ, Xᵢₛ) = δₜₛ Nⱼᵢ/√(wⱼₜwᵢₛ) + τ²δⱼᵢ`. Raw: any real `N`, `τ²`; linear in
@@ -333,17 +334,18 @@ lemma sum_cohortForm_cRes (i : J) (t : T) (X : J × T → ℝ) :
     ite_true]
 
 /-- **Same-period residual products** `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)]` for any noise table `N`. -/
-theorem unbiasedMean_res {i j : J} (hi : M.wtot w i ≠ 0) (hj : M.wtot w j ≠ 0)
+theorem unbiasedMean_res {i j : J} (hi : M.wtot w i ≠ 0) (_hj : M.wtot w j ≠ 0)
     (N : Matrix J J ℝ) (τ2 : ℝ) (t : T) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T)
       (fun X => (X (i, t) - M.muHat w X i) * (X (j, t) - M.muHat w X j))
       (N i j * ∑ s, M.cRes w i t s * M.cRes w j t s / √(w i s * w j s)) := by
-  refine (Core.unbiasedMean_mul (unequalCov w N τ2) (oneMean J T)
-    (cohortForm i (M.cRes w i t)) (cohortForm j (M.cRes w j t))
-    ((oneMean_mulVec_eq_zero _).2 (by rw [sum_cohortForm, M.sum_cRes w hi]))).congr
-    (fun X => by rw [M.sum_cohortForm_cRes, M.sum_cohortForm_cRes]) ?_
-  rw [sum_cohort_unequalCov, M.sum_cRes w hi, M.sum_cRes w hj]
-  ring
+  refine (Core.unbiasedMean_res (C := unequalCov w N τ2) (fun i j s => N i j / √(w i s * w j s))
+    (fun i j => τ2 * (if i = j then 1 else 0)) (fun p q => by
+      by_cases h : p.2 = q.2 <;> simp [unequalCov, h]) (M.sum_cRes w hi t)).congr
+    (fun X => by rw [← M.sum_cohortForm_cRes w i t X, ← M.sum_cohortForm_cRes w j t X,
+      sum_cohortForm_mul, sum_cohortForm_mul]) ?_
+  rw [mul_sum]
+  exact sum_congr rfl fun s _ => by ring
 
 omit [Fintype J] [DecidableEq J] in
 /-- The noise factor of `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)]` in closed form, for a shared period `t`. -/
@@ -504,9 +506,10 @@ omit [Fintype J] [DecidableEq J] [Fintype T] in
 lemma den_ne (hden : ∀ i j, (M.overlap i j).Nonempty → 0 < M.den w i j) :
     ∀ i j, (M.overlap i j).Nonempty → M.den w i j ≠ 0 := fun i j h => (hden i j h).ne'
 
-omit [Fintype T] [DecidableEq T] in
+omit [DecidableEq J] [Fintype T] [DecidableEq T] in
 /-- With `J ≥ 2` cohorts (each with positive volume) the denominator `w** - Σ wⱼ*²/w**` of `τ̂²`
-is nonzero: the shares `xⱼ = wⱼ*/w**` are in `(0, 1)`, so `Σ xⱼ² < 1`. -/
+is nonzero: the shares `xⱼ = wⱼ*/w**` are positive and sum to one, so `Σ xⱼ² < 1`
+(`Shock.sum_sq_lt_one`). -/
 lemma wall_sub_ne_zero (hw : ∀ j t, 0 < w j t) (hJ : 2 ≤ Fintype.card J) :
     M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0 := by
   have hW : ∀ k, 0 < M.wtot w k := M.wtot_pos hw
@@ -515,15 +518,7 @@ lemma wall_sub_ne_zero (hw : ∀ j t, 0 < w j t) (hJ : 2 ≤ Fintype.card J) :
   set x : J → ℝ := fun k => M.wtot w k / M.wall w with hx_def
   have hx : ∑ k, x k = 1 := by rw [hx_def, ← sum_div]; exact div_self hWall.ne'
   have hxpos : ∀ k, 0 < x k := fun k => div_pos (hW k) hWall
-  have hx1 : ∀ k, x k < 1 := fun k => by
-    obtain ⟨l, hl⟩ := Fintype.exists_ne_of_one_lt_card (by omega) k
-    rw [← hx, ← add_sum_erase _ _ (mem_univ k)]
-    have : 0 < ∑ m ∈ univ.erase k, x m :=
-      sum_pos (fun m _ => hxpos m) ⟨l, mem_erase.mpr ⟨hl, mem_univ _⟩⟩
-    linarith
-  have hQ : ∑ k, x k ^ 2 < 1 := by
-    rw [← hx]
-    exact sum_lt_sum_of_nonempty univ_nonempty fun k _ => by nlinarith [hxpos k, hx1 k]
+  have hQ : ∑ k, x k ^ 2 < 1 := Shock.sum_sq_lt_one hx hxpos hJ
   have hdenom : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w = M.wall w * (1 - ∑ k, x k ^ 2) := by
     simp only [hx_def, div_pow, ← sum_div, mul_sub, mul_one]
     field_simp
