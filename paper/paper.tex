@@ -1035,6 +1035,26 @@ is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
 fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
 \study{30}--\study{32}).
 
+\paragraph{The price of a total.}
+For a total $\sum_jv_j\mu_j$ the best weights are the share-weighted sum of the cohorts'
+best weights, and a fitted $\hat K$ reaches the total's premium only through its error
+applied to the weights used, $\Delta K\hat\ell_v$ (with $\Delta\ell_v$ for a mis-stated level
+variance). The excess over the best weights is exactly a quadratic form in that vector, and
+at most its $K^{-1}$-norm (\hb{res:totalGate}{41}). The weights must be the
+\emph{fitted} ones: the same bound with the true weights holds only to first order, and a
+$\hat K$ that understates the noise makes the fitted weights extreme, so the error can be
+$50$ times the first-order figure (an example with $\hat K=0.1K$, \finding{102}). With a floor on the fit, $\hat K\succeq(1-\varepsilon)K$,
+the true weights do give a guarantee, the first-order price times $(1-\varepsilon)^{-2}$
+(\hb{res:totalGateTrue}{42}); with a two-sided relative error $\varepsilon$ in $K$ the cost is
+at most $\varepsilon^2/(1-\varepsilon)^2$ of the true weights' own noise variance, $6\%$ at
+$\varepsilon=0.2$ (\hb{res:totalNorm}{43}); a level error adds to it in norm, not in square
+(\hb{res:totalNormL}{44}). All are sharp. In the simulation behind the claim that correlation
+matters more for totals (study S158 of the log, no ledger entry yet: 30 cohorts, very unequal volumes), a structured $\hat K$
+(one-parameter distance decay) is worth about twice as much on a total as on a cohort, and
+shows mainly as a calibrated risk: the diagonal fit states a total's risk $3$--$7$ times too low
+where shocks have the same sign, while the realized error of next year's total improves by at
+most $7\%$; random-sign factors cancel in the sum.
+
 \paragraph{One example with everything, by hand.}
 
 Three cohorts with $\tau^2 = 1$, noise variances $0.25$, $1$, $4$ and every noise

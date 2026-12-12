@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-12
+- Best-linear-predictor section: new paragraph "The price of a total": a fitted $\hat K$ reaches a total only through its error on the total's own weights; the exact gate on the fitted weights, the first-order-only bound with true weights (counterexample), the guarantee under $\hat K\succeq(1-\varepsilon)K$, and the S158 totals result.
+
 ## 2026-12-10
 - §8.3 "Choosing cohorts from the same data": the winner's curse of a data-chosen cut now has a floor (the best cut gains at least the squared mean absolute deviation, so with no groups it costs about (2/π)(n − 1) noise units), a statement that the hard cut loses to Bühlmann–Straub on a continuous spread of levels, and a correction (count the cut's degrees of freedom: mean gain = signal + σ²(df − 1)); the open line now asks for a uniform bound on the adjusted rule. Concordance entries for Findings 99 and 101.
 ## 2026-12-09
