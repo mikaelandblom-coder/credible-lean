@@ -2500,3 +2500,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    at most the fraction `ε²/(1 − ε)²` of the true weights' own noise variance (`ε = 0.2`: 6.25%). Step:
    `(ΔKx)ᵀK⁻¹(ΔKx) ≤ ε²xᵀKx` (`dotProduct_inv_mulVec_le_sq`, elementary: polarization on `εx ± K⁻¹ΔKx`, no
    spectral theorem).
+   **Norm form with `ΔL` (closed):** with `Δℓ_v = totalCov L' v − totalCov L v`,
+   `excess ≤ (‖Δℓ_v‖_{K⁻¹} + ε‖ℓ*_v‖_K)²/(1 − ε)²` (`predMse_totalWeight_sub_le_of_abs`; `‖r‖²_{K⁻¹} = rᵀK⁻¹r`,
+   `‖x‖²_K = xᵀKx`). The two errors add in norm, not in square: the level error `τ̂² ≠ τ²` and the noise error `ε` can
+   reinforce. Step: triangle inequality in the `K⁻¹`-norm (`dotProduct_inv_mulVec_sub_le`, Cauchy–Schwarz from the
+   discriminant of `0 ≤ (u − tw)ᵀK⁻¹(u − tw)`). For `L = τ²I`, `L̂ = τ̂²I`: `Δℓ_v = (τ̂² − τ²)v`
+   (`predMse_totalWeight_sub_le_of_abs_smul_one`). With `ε = 0` it is the exact first-order gate for a level error alone.

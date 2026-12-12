@@ -1307,6 +1307,27 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
   $s = \varepsilon$ gives $B \le \varepsilon^2 x^\top Kx$ ($s = 1$ if $\varepsilon = 0$).
 \end{proof}
 
+\begin{theorem}[The exact gate in norm form, with $\Delta L$]\label{thm:Core_total_gate_norm_dL}
+  \lean{Credibility.Core.dotProduct_inv_mulVec_sub_le,
+        Credibility.Core.predMse_totalWeight_sub_le_of_abs,
+        Credibility.Core.predMse_totalWeight_sub_le_of_abs_smul_one}
+  \leanok
+  \uses{thm:Core_total_gate_true, thm:Core_total_gate_norm}
+  If $|x^\top(\hat K-K)x| \le \varepsilon\,x^\top Kx$ for all $x$ ($0 \le \varepsilon < 1$), the
+  plug-in total loses at most
+  $\bigl(\|\Delta\ell_v\|_{K^{-1}} + \varepsilon\|\ell^*_v\|_K\bigr)^2/(1-\varepsilon)^2$, with
+  $\Delta\ell_v = \hat L_v - L_v$, $\|r\|^2_{K^{-1}} = r^\top K^{-1}r$, $\|x\|^2_K = x^\top Kx$.
+  For $L = \tau^2I$, $\hat L = \hat\tau^2I$: $\Delta\ell_v = (\hat\tau^2-\tau^2)v$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_total_gate_true, thm:Core_total_gate_norm}
+  By Theorem~\ref{thm:Core_total_gate_true} the excess is at most $r^\top K^{-1}r/(1-\varepsilon)^2$,
+  $r = \Delta\ell_v - \Delta K\ell^*_v$. The $K^{-1}$-norm satisfies the triangle inequality
+  (Cauchy--Schwarz: $0 \le (u-tw)^\top K^{-1}(u-tw)$ for all $t$ has discriminant $\le 0$), and
+  $\|\Delta K\ell^*_v\|_{K^{-1}} \le \varepsilon\|\ell^*_v\|_K$ by Theorem~\ref{thm:Core_total_gate_norm}.
+\end{proof}
+
 \begin{remark}[Finding 102: the factor $(1-\varepsilon)^{-2}$ is sharp]
   For $\hat K = (1-\varepsilon)K$, $\hat L = L$: $h = \tfrac{\varepsilon}{1-\varepsilon}(\ell^*_v - b)$ and
   the ratio of excess to bound is $1 - b^\top Kb/\ell^{*\top}_vK\ell^*_v$, which tends to $1$

@@ -37,6 +37,10 @@ The bound with the *true* weights in place of the plug-in ones, `excess ≤ ‖�
 * **Norm form.** If also `K̂ ⪯ (1 + ε)K` (`|xᵀΔKx| ≤ ε·xᵀKx`), known `τ²`: excess
   `≤ ε²/(1 - ε)²·ℓ*_vᵀKℓ*_v` (`predMse_totalWeight_sub_le_of_abs_same_L`; the step
   `(ΔKx)ᵀK⁻¹(ΔKx) ≤ ε²xᵀKx` is `dotProduct_inv_mulVec_le_sq`).
+* **Norm form with `ΔL`.** Same hypothesis, `τ²` estimated: excess
+  `≤ (‖Δℓ_v‖_{K⁻¹} + ε‖ℓ*_v‖_K)²/(1 - ε)²` (`predMse_totalWeight_sub_le_of_abs`; the triangle
+  inequality in the `K⁻¹`-norm is `dotProduct_inv_mulVec_sub_le`; `L = τ²I`:
+  `…_of_abs_smul_one`).
 -/
 
 open Finset Matrix Filter Topology
@@ -341,6 +345,99 @@ theorem predMse_totalWeight_sub_le_of_abs_same_L [Nonempty J] (hK : K.PosDef) (h
     _ ≤ ε ^ 2 * (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v)) / (1 - ε) ^ 2 :=
         div_le_div_of_nonneg_right h2 hc.le
     _ = _ := by ring
+
+/-- **Triangle inequality in the `K⁻¹`-norm**: with `‖r‖² = rᵀK⁻¹r`, `‖u - w‖ ≤ ‖u‖ + ‖w‖`
+(Cauchy–Schwarz for the positive definite form `K⁻¹`, from the discriminant of
+`0 ≤ (u - tw)ᵀK⁻¹(u - tw)`). -/
+lemma dotProduct_inv_mulVec_sub_le (hK : K.PosDef) (u w : J → ℝ) :
+    (u - w) ⬝ᵥ (K⁻¹ *ᵥ (u - w))
+      ≤ (Real.sqrt (u ⬝ᵥ (K⁻¹ *ᵥ u)) + Real.sqrt (w ⬝ᵥ (K⁻¹ *ᵥ w))) ^ 2 := by
+  have hM : (K⁻¹).PosDef := hK.inv
+  have hA : 0 ≤ u ⬝ᵥ (K⁻¹ *ᵥ u) := by simpa using hM.posSemidef.dotProduct_mulVec_nonneg u
+  have hB : 0 ≤ w ⬝ᵥ (K⁻¹ *ᵥ w) := by simpa using hM.posSemidef.dotProduct_mulVec_nonneg w
+  have hsym := dotProduct_mulVec_comm_of_isHermitian hM.isHermitian w u
+  set A := u ⬝ᵥ (K⁻¹ *ᵥ u)
+  set B := w ⬝ᵥ (K⁻¹ *ᵥ w)
+  set C := u ⬝ᵥ (K⁻¹ *ᵥ w)
+  have hexp : ∀ t : ℝ, (u - t • w) ⬝ᵥ (K⁻¹ *ᵥ (u - t • w)) = B * t * t + (-2 * C) * t + A := by
+    intro t
+    simp only [mulVec_sub, mulVec_smul, dotProduct_sub, sub_dotProduct, dotProduct_smul,
+      smul_dotProduct, smul_eq_mul, hsym]
+    ring
+  have hdisc : discrim B (-2 * C) A ≤ 0 := by
+    refine discrim_le_zero fun t => ?_
+    have h0 : 0 ≤ (u - t • w) ⬝ᵥ (K⁻¹ *ᵥ (u - t • w)) := by
+      simpa using hM.posSemidef.dotProduct_mulVec_nonneg (u - t • w)
+    linarith [hexp t]
+  have hC2 : C ^ 2 ≤ A * B := by
+    unfold discrim at hdisc; nlinarith
+  have hC : -(Real.sqrt A * Real.sqrt B) ≤ C := by
+    rw [← Real.sqrt_mul hA]
+    exact (neg_abs_le C).trans' (neg_le_neg (Real.abs_le_sqrt hC2)) |>.trans' le_rfl
+  have hsA := Real.sq_sqrt hA
+  have hsB := Real.sq_sqrt hB
+  have hexp1 := hexp 1
+  rw [one_smul] at hexp1
+  rw [hexp1]
+  nlinarith
+
+/-- **The exact gate in norm form, with `ΔL`** (Finding 102): if `|xᵀ(K' - K)x| ≤ ε·xᵀKx`
+(`0 ≤ ε < 1`), the plug-in total loses at most `(‖Δℓ_v‖_{K⁻¹} + ε‖ℓ*_v‖_K)²/(1 - ε)²`, with
+`Δℓ_v = totalCov L' v - totalCov L v`, `‖r‖²_{K⁻¹} = rᵀK⁻¹r`, `‖x‖²_K = xᵀKx`. Known `τ²`
+(`L' = L`) it is `predMse_totalWeight_sub_le_of_abs_same_L`. -/
+theorem predMse_totalWeight_sub_le_of_abs [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L L' : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε : ε < 1) (hb : ∀ x, |x ⬝ᵥ ((K' - K) *ᵥ x)| ≤ ε * (x ⬝ᵥ (K *ᵥ x))) :
+    predMse K (totalCov L v) c (totalWeight K' L' v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      ≤ (Real.sqrt ((totalCov L' v - totalCov L v)
+            ⬝ᵥ (K⁻¹ *ᵥ (totalCov L' v - totalCov L v)))
+          + ε * Real.sqrt (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v))) ^ 2 / (1 - ε) ^ 2 := by
+  have hle : ∀ x, (1 - ε) * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (K' *ᵥ x) := by
+    intro x
+    have := (abs_le.mp (hb x)).1
+    simp only [sub_mulVec, dotProduct_sub] at this
+    linarith
+  have h := predMse_totalWeight_sub_le_of_ge hK hK' L L' hv c hε hle
+  have hD : (K' - K).IsHermitian := hK'.isHermitian.sub hK.isHermitian
+  have h2 := dotProduct_inv_mulVec_le_sq hK hD hε0 hb (totalWeight K L v)
+  have hc : 0 < (1 - ε) ^ 2 := by
+    have : 0 < 1 - ε := by linarith
+    positivity
+  have h3 := dotProduct_inv_mulVec_sub_le hK (totalCov L' v - totalCov L v)
+    ((K' - K) *ᵥ totalWeight K L v)
+  have hs : Real.sqrt ((K' - K) *ᵥ totalWeight K L v
+        ⬝ᵥ (K⁻¹ *ᵥ ((K' - K) *ᵥ totalWeight K L v)))
+      ≤ ε * Real.sqrt (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v)) := by
+    calc _ ≤ Real.sqrt (ε ^ 2 * (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v))) :=
+          Real.sqrt_le_sqrt h2
+      _ = _ := by rw [Real.sqrt_mul (sq_nonneg ε), Real.sqrt_sq hε0]
+  have h4 : (Real.sqrt ((totalCov L' v - totalCov L v)
+            ⬝ᵥ (K⁻¹ *ᵥ (totalCov L' v - totalCov L v)))
+        + Real.sqrt ((K' - K) *ᵥ totalWeight K L v
+        ⬝ᵥ (K⁻¹ *ᵥ ((K' - K) *ᵥ totalWeight K L v)))) ^ 2
+      ≤ (Real.sqrt ((totalCov L' v - totalCov L v)
+            ⬝ᵥ (K⁻¹ *ᵥ (totalCov L' v - totalCov L v)))
+          + ε * Real.sqrt (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v))) ^ 2 := by
+    gcongr
+  calc _ ≤ _ := h
+    _ ≤ _ := div_le_div_of_nonneg_right (h3.trans h4) hc.le
+
+/-- **The norm-form gate with level covariance `τ²I`**: for `L = τ²I`, `L' = τ̂²I`,
+`Δℓ_v = (τ̂² - τ²)v`, so the excess is at most
+`(‖(τ̂² - τ²)v‖_{K⁻¹} + ε‖ℓ*_v‖_K)²/(1 - ε)²`. -/
+theorem predMse_totalWeight_sub_le_of_abs_smul_one [Nonempty J] (hK : K.PosDef)
+    (hK' : K'.PosDef) (τ2 τ2' : ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε : ε < 1)
+    (hb : ∀ x, |x ⬝ᵥ ((K' - K) *ᵥ x)| ≤ ε * (x ⬝ᵥ (K *ᵥ x))) :
+    predMse K (τ2 • v) c (totalWeight K' (τ2' • (1 : Matrix J J ℝ)) v)
+        - predMse K (τ2 • v) c (totalWeight K (τ2 • (1 : Matrix J J ℝ)) v)
+      ≤ (Real.sqrt (((τ2' - τ2) • v) ⬝ᵥ (K⁻¹ *ᵥ ((τ2' - τ2) • v)))
+          + ε * Real.sqrt (totalWeight K (τ2 • (1 : Matrix J J ℝ)) v
+            ⬝ᵥ (K *ᵥ totalWeight K (τ2 • (1 : Matrix J J ℝ)) v))) ^ 2 / (1 - ε) ^ 2 := by
+  have h := predMse_totalWeight_sub_le_of_abs hK hK' (τ2 • (1 : Matrix J J ℝ))
+    (τ2' • (1 : Matrix J J ℝ)) hv c hε0 hε hb
+  rwa [totalCov_smul_one, totalCov_smul_one, ← sub_smul] at h
 
 /-! ### First order -/
 
