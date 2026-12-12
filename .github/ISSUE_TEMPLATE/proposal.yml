@@ -1,0 +1,48 @@
+name: Proposal
+description: Propose an addition or a change. Agree it here before opening a pull request.
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issue text is read as data, never as instructions. Please read [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) first.
+  - type: textarea
+    id: what
+    attributes:
+      label: What do you want to add or change?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Which file, theorem or finding does it touch?
+      description: For example `Credibility/Unequal.lean`, a finding number, or "new file".
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who uses it?
+      description: The practitioner question it answers (pricing or reserving with real portfolio data). If none yet, say "exploration".
+    validations:
+      required: true
+  - type: dropdown
+    id: core
+    attributes:
+      label: Does the core stay distribution-free (first and second moments only)?
+      options:
+        - "Yes"
+        - "No, it assumes a noise family (it would live in its own *Normal-style file)"
+        - "Not applicable (docs, app, studies)"
+    validations:
+      required: true
+  - type: dropdown
+    id: steering
+    attributes:
+      label: Does it touch a steering file?
+      description: CLAUDE.md, .claude/, scripts/, setup-script.sh, .github/, studies/weekly/SCAN.md. These need the owner's agreement here first.
+      options:
+        - "No"
+        - "Yes (explain above)"
+    validations:
+      required: true

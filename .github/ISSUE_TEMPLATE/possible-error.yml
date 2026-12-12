@@ -1,0 +1,22 @@
+name: Possible error
+description: A theorem, statement, formula or document that looks wrong. A counterexample is especially welcome.
+labels: ["possible-error"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where?
+      description: File, theorem name, equation number (thesis numbering) or document section.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it look wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: counterexample
+    attributes:
+      label: Counterexample or check (if any)
+      description: Numbers, a small case, or a Lean `#eval`/`example`.

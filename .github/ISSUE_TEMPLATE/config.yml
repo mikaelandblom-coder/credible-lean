@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or open-ended idea
+    url: https://github.com/mikaelandblom-coder/credible-lean/discussions
+    about: Ask whether something is in scope, or float an idea, before opening a proposal or a pull request.

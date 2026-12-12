@@ -1,0 +1,24 @@
+name: Literature suggestion
+description: A paper that bears on the project. Open-access sources only.
+labels: ["literature"]
+body:
+  - type: input
+    id: paper
+    attributes:
+      label: Paper (authors, title, year)
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Open-access link
+      description: Preprint, thesis or repository. No library or publisher PDFs.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter here?
+      description: Which result, which part of the project (credibility, small-area estimation, covariance shrinkage, ...).
+    validations:
+      required: true

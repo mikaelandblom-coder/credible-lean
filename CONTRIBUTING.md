@@ -44,6 +44,9 @@ Not welcome: changes of direction, new distributional assumptions in the core,
 bulk reformatting or renaming, and anything that edits the files listed under
 "Files that need the owner" without prior agreement in an issue.
 
+Questions and open-ended ideas go to Discussions; proposals, possible errors and
+literature suggestions go to Issues (use the forms).
+
 ## How to contribute
 
 1. Fork the repository and branch from `main` (never push to `origin/main`).
