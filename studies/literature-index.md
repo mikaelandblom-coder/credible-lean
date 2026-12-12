@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-397 papers: 80 full text, 201 abstract only, 84 not read, 32 not stated; 108 in references.tex.
+397 papers: 80 full text, 201 abstract only, 84 not read, 32 not stated; 111 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -67,7 +67,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Cantet | 1997 | §3 | abstract only | no |
 | Carriquiry | 1992 | §10bg | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 | §10br | abstract only | no |
-| Chatterjee, Lahiri & Li | 2008 | §10bt | abstract only | no |
+| Chatterjee, Lahiri & Li | 2008 | §10bt | abstract only | yes |
 | Chen, Cheung, Choi & Yam | 2020 | §10c | not read | no |
 | Chen, Hirose & Lahiri | 2025 | §10bt | abstract only | yes |
 | Chernozhukov et al. | 2018 | §10x | not read | no |
@@ -233,7 +233,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Lee & Shi | 2019 | §10ag | not read | no |
 | Lee & Jeong | 2024 | §10bp | abstract only | no |
 | Lee, Kim & So | 2026 | §10aq | abstract only | no |
-| Li, Zhang & Jiang | 2026 | §10aw | full text | no |
+| Li, Zhang & Jiang | 2026 | §10aw | full text | yes |
 | Lindholm, Lindskog & Wahl | 2020 | §10ba | abstract only | no |
 | Lindholm | 2023 | §10bp | abstract only | no |
 | Lindskog & McNeil | 2003 | §10af, §10bm | abstract only | yes |
@@ -409,5 +409,5 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Zhang & Chen | 2018 | §3 | abstract only | yes |
 | Zhang & Wen | 2020 | §10ax | abstract only | no |
 | Zhang & Jiang | 2025 | §10p | not stated | no |
-| Zhang & Tuoto | 2026 | §10bt | full text | no |
+| Zhang & Tuoto | 2026 | §10bt | full text | yes |
 | Zhao & Poudyal | 2026 | §10l | abstract only | no |
