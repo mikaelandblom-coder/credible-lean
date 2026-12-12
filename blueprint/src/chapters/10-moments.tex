@@ -2942,6 +2942,23 @@ example ignoring the correlation between cohorts. How much can that cost?
   Theorem 1, after Cleveland 1971). New here: the estimated mean and the form free of $\tau^2$.
 \end{remark}
 
+\begin{theorem}[The expectation of a quadratic form, at the level of $K$]\label{thm:core_integral_quad_mean}
+  \lean{Credibility.Core.integral_quad_of_mean, Credibility.Core.UnbiasedMean.integral_eq}
+  \leanok
+  \uses{def:core_unbiased_mean}
+  Let $Z_p$ be random variables and $Q$ a quadratic form reading only a set $S$ of cells. If
+  on $S$ the $Z_p$ are square integrable with means $m_p$ and $\cov(Z_p,Z_q) = C_{pq}$, then
+  $\mathbb E\bigl[\sum_{p,q} Q_{pq}Z_pZ_q\bigr] = \sum_{p,q} Q_{pq}(C_{pq} + m_pm_q)$. So an
+  estimator unbiased for $\theta$ under $C$ and $X$ (Definition~\ref{def:core_unbiased_mean}) has
+  true expectation $\theta$ for any square-integrable cells with means $X\beta$ and
+  covariances $C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Terms with $Q_{pq} = 0$ vanish. Otherwise both cells are in $S$, so
+  $\mathbb E[Z_pZ_q] = C_{pq} + m_pm_q$ and the product is integrable.
+\end{proof}
+
 \begin{theorem}[The expectation of a quadratic form, means from a design]\label{thm:integral_quad_mean}
   \lean{Credibility.Model.integral_quad_of_mean, Credibility.Model.UnbiasedMean.integral_eq}
   \leanok
@@ -2955,8 +2972,8 @@ example ignoring the correlation between cohorts. How much can that cost?
 \end{theorem}
 \begin{proof}
   \leanok
-  Terms with $Q_{pq} = 0$ vanish. Otherwise both cells are in $S$, so
-  $\mathbb E[Z_pZ_q] = C_{pq} + m_pm_q$ and the product is integrable.
+  \uses{thm:core_integral_quad_mean}
+  The case $n = J\times T$ of Theorem~\ref{thm:core_integral_quad_mean}.
 \end{proof}
 
 \begin{theorem}[The expectation of a quadratic form]\label{thm:integral_quad_cov}

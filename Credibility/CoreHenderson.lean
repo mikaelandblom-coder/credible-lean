@@ -120,4 +120,213 @@ theorem henderson_unbiased {Q V : L → Matrix n n ℝ} {X : Matrix n B ℝ}
         exact sum_congr rfl fun m _ => by ring
     rw [h, mulVec_mulVec, hHi, nonsing_inv_mul _ hH, one_mulVec]
 
+/-! ### Unbiasedness: the general tools
+
+Proved once here, for data indexed by any finite type `n`; `Model.UnbiasedMean` and its
+lemmas (`Expectation`) are the case `n = J × T`. -/
+
+/-- **For a symmetric table, the expectation depends only on the form, not on the matrix
+representing it** (at any means `m`): two matrices with the same quadratic form differ by an
+antisymmetric one, and `Cₚq + mₚm_q` is symmetric. -/
+lemma EcovMean_congr {C : n → n → ℝ} (hC : ∀ p q, C q p = C p q) (m : n → ℝ)
+    {Q Q' : n → n → ℝ} (h : ∀ y, quad Q y = quad Q' y) :
+    EcovMean C m Q = EcovMean C m Q' := by
+  classical
+  set D : n → n → ℝ := fun p q => Q p q - Q' p q with hD
+  have h0 : ∀ y, quad D y = 0 := fun y => by
+    have := h y
+    simp only [quad, hD, sub_mul, sum_sub_distrib] at *
+    linarith
+  -- Polarization: `D` is antisymmetric.
+  have hanti : ∀ p q, D q p = -D p q := by
+    intro p q
+    have h1 := h0 (Pi.single p 1 + Pi.single q 1)
+    have h2 := h0 (Pi.single p 1)
+    have h3 := h0 (Pi.single q 1)
+    simp only [quad, Pi.add_apply, Pi.single_apply, mul_add, sum_add_distrib, mul_ite,
+      mul_one, mul_zero, sum_ite_eq', mem_univ, ite_true] at h1 h2 h3
+    linarith
+  have hE : EcovMean C m D = -EcovMean C m D := by
+    conv_lhs => rw [EcovMean, sum_comm]
+    simp only [EcovMean, ← sum_neg_distrib]
+    refine sum_congr rfl fun p _ => sum_congr rfl fun q _ => ?_
+    rw [hanti, hC]; ring
+  have : EcovMean C m D = 0 := by linarith
+  simp only [EcovMean, hD, sub_mul, sum_sub_distrib] at this
+  simp only [EcovMean]; linarith
+
+/-- The form at the means `Xβ` is `βᵀ(XᵀQX)β`. -/
+lemma quad_mulVec (X : Matrix n B ℝ) (Q : n → n → ℝ) (β : B → ℝ) :
+    quad Q (X *ᵥ β) = β ⬝ᵥ ((Xᵀ * Matrix.of Q * X) *ᵥ β) := by
+  have h : ∀ y : n → ℝ, quad Q y = y ⬝ᵥ (Matrix.of Q *ᵥ y) := fun y => quad_eq_dotProduct Q y
+  rw [h, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec β Xᵀ,
+    Matrix.vecMul_transpose]
+
+/-- Polarization: a quadratic form `βᵀAβ` vanishes for all `β` iff `A + Aᵀ = 0`. -/
+lemma dotProduct_mulVec_self_eq_zero_iff [DecidableEq B] (A : Matrix B B ℝ) :
+    (∀ β, β ⬝ᵥ (A *ᵥ β) = 0) ↔ A + Aᵀ = 0 := by
+  constructor
+  · intro h
+    ext a b
+    have h1 := h (Pi.single a 1 + Pi.single b 1)
+    have h2 := h (Pi.single a 1)
+    have h3 := h (Pi.single b 1)
+    simp only [Matrix.mulVec_add, add_dotProduct, dotProduct_add, Matrix.mulVec_single,
+      single_dotProduct, MulOpposite.op_one, one_smul, Matrix.col_apply, one_mul]
+      at h1 h2 h3
+    simp only [Matrix.add_apply, Matrix.transpose_apply, Matrix.zero_apply]
+    linarith
+  · intro h β
+    have hA : Aᵀ = -A := eq_neg_of_add_eq_zero_right h
+    have : β ⬝ᵥ (A *ᵥ β) = β ⬝ᵥ (Aᵀ *ᵥ β) := by
+      rw [Matrix.dotProduct_mulVec, Matrix.mulVec_transpose, dotProduct_comm]
+    rw [hA, Matrix.neg_mulVec, dotProduct_neg] at this
+    linarith
+
+/-- **Unbiased for every `β` iff the form annihilates the design**: a quadratic form with
+matrix `Q` has expectation `θ` for all means `Xβ` iff `Σₚ,q QₚqCₚq = θ` and
+`Xᵀ(Q + Qᵀ)X = 0` (the form vanishes on the column space of `X`). -/
+theorem ecovMean_eq_iff {C : n → n → ℝ} [DecidableEq B] (X : Matrix n B ℝ) (Q : n → n → ℝ)
+    (θ : ℝ) :
+    (∀ β, EcovMean C (X *ᵥ β) Q = θ) ↔
+      ∑ p, ∑ q, Q p q * C p q = θ ∧ Xᵀ * (Matrix.of Q + (Matrix.of Q)ᵀ) * X = 0 := by
+  have hA : Xᵀ * (Matrix.of Q + (Matrix.of Q)ᵀ) * X
+      = Xᵀ * Matrix.of Q * X + (Xᵀ * Matrix.of Q * X)ᵀ := by
+    simp only [Matrix.mul_add, Matrix.add_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
+      Matrix.mul_assoc]
+  rw [hA, ← dotProduct_mulVec_self_eq_zero_iff]
+  simp only [EcovMean_eq, quad_mulVec]
+  constructor
+  · intro h
+    have h0 := h 0
+    simp only [Matrix.mulVec_zero, dotProduct_zero, add_zero] at h0
+    exact ⟨h0, fun β => by have := h β; linarith⟩
+  · rintro ⟨h0, h⟩ β
+    rw [h β, add_zero, h0]
+
+/-- For a symmetric table, an estimator has one expectation under a design: unbiasedness fixes
+the value. -/
+lemma UnbiasedMean.unique {C : n → n → ℝ} (hC : ∀ p q, C q p = C p q) {X : Matrix n B ℝ}
+    {f : (n → ℝ) → ℝ} {θ θ' : ℝ} (h : UnbiasedMean C X f θ) (h' : UnbiasedMean C X f θ') :
+    θ = θ' := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  obtain ⟨Q', hQ', hE'⟩ := h'
+  rw [← hE 0, ← hE' 0]
+  exact EcovMean_congr hC _ fun y => (hQ y).trans (hQ' y).symm
+
+/-- Unbiasedness is about the function and the value, not their presentation. -/
+lemma UnbiasedMean.congr {C : n → n → ℝ} {X : Matrix n B ℝ} {f g : (n → ℝ) → ℝ} {θ θ' : ℝ}
+    (h : UnbiasedMean C X f θ) (hf : ∀ y, f y = g y) (hθ : θ = θ') :
+    UnbiasedMean C X g θ' := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  exact ⟨Q, fun y => (hQ y).trans (hf y), fun β => (hE β).trans hθ⟩
+
+/-- Linearity: sums. -/
+lemma UnbiasedMean.add {C : n → n → ℝ} {X : Matrix n B ℝ} {f g : (n → ℝ) → ℝ} {θ φ : ℝ}
+    (hf : UnbiasedMean C X f θ) (hg : UnbiasedMean C X g φ) :
+    UnbiasedMean C X (fun y => f y + g y) (θ + φ) := by
+  obtain ⟨Q, hQ, hE⟩ := hf
+  obtain ⟨Q', hQ', hE'⟩ := hg
+  refine ⟨fun p q => Q p q + Q' p q, fun y => ?_, fun β => ?_⟩
+  · beta_reduce; rw [← hQ, ← hQ']; simp only [quad, add_mul, sum_add_distrib]
+  · rw [← hE β, ← hE' β]; simp only [EcovMean, add_mul, sum_add_distrib]
+
+/-- Linearity: scalar multiples. -/
+lemma UnbiasedMean.const_mul {C : n → n → ℝ} {X : Matrix n B ℝ} {f : (n → ℝ) → ℝ} {θ : ℝ}
+    (c : ℝ) (hf : UnbiasedMean C X f θ) : UnbiasedMean C X (fun y => c * f y) (c * θ) := by
+  obtain ⟨Q, hQ, hE⟩ := hf
+  refine ⟨fun p q => c * Q p q, fun y => ?_, fun β => ?_⟩
+  · beta_reduce; rw [← hQ]; simp only [quad, mul_sum, mul_assoc]
+  · rw [← hE β]; simp only [EcovMean, mul_sum, mul_assoc]
+
+/-- Linearity: finite sums. -/
+lemma UnbiasedMean.sum {C : n → n → ℝ} {X : Matrix n B ℝ} {ι : Type*} (s : Finset ι)
+    {f : ι → (n → ℝ) → ℝ} {θ : ι → ℝ} (hf : ∀ k ∈ s, UnbiasedMean C X (f k) (θ k)) :
+    UnbiasedMean C X (fun y => ∑ k ∈ s, f k y) (∑ k ∈ s, θ k) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨0, fun y => by simp [quad], fun β => by simp [EcovMean]⟩
+  | insert k s hk ih =>
+    simp only [sum_insert hk]
+    exact (hf k (mem_insert_self k s)).add (ih fun k' hk' => hf k' (mem_insert_of_mem hk'))
+
+/-- **A smaller design**: unbiased for every `β` under `X` stays so under any design `X * E`
+whose columns lie in the column space of `X`. -/
+lemma UnbiasedMean.of_mul {C : n → n → ℝ} {B' : Type*} [Fintype B'] {X : Matrix n B ℝ}
+    {f : (n → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C X f θ) (E : Matrix B B' ℝ) :
+    UnbiasedMean C (X * E) f θ := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  exact ⟨Q, hQ, fun β => by rw [← Matrix.mulVec_mulVec]; exact hE _⟩
+
+/-- **The product of two linear forms, the first annihilating the design** (`Xᵀℓ = 0`, so the
+fixed effects drop out), has expectation `cov(ℓᵀy, mᵀy)` for every `β`. -/
+lemma unbiasedMean_mul (C : n → n → ℝ) (X : Matrix n B ℝ) (ℓ m : n → ℝ) (hℓ : Xᵀ *ᵥ ℓ = 0) :
+    UnbiasedMean C X (fun y => (∑ p, ℓ p * y p) * (∑ q, m q * y q))
+      (∑ p, ∑ q, ℓ p * m q * C p q) := by
+  refine ⟨fun p q => ℓ p * m q, fun y => ?_, fun β => ?_⟩
+  · simp only [quad, sum_mul_sum]
+    exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+  · have h0 : ∑ p, ℓ p * (X *ᵥ β) p = 0 := by
+      have : ℓ ⬝ᵥ (X *ᵥ β) = (Xᵀ *ᵥ ℓ) ⬝ᵥ β := by
+        rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
+      rw [hℓ, zero_dotProduct] at this
+      exact this
+    have h1 : ∑ p, ∑ q, ℓ p * m q * ((X *ᵥ β) p * (X *ᵥ β) q) = 0 := by
+      have : ∀ p q, ℓ p * m q * ((X *ᵥ β) p * (X *ᵥ β) q)
+          = (ℓ p * (X *ᵥ β) p) * (m q * (X *ᵥ β) q) := fun p q => by ring
+      simp_rw [this, ← mul_sum, ← sum_mul, h0, zero_mul]
+    simp only [EcovMean, mul_add, sum_add_distrib, h1, add_zero]
+
+/-- `EcovMean` is the actual expectation: for random variables `Zₚ` and a quadratic form
+reading only cells in `S`, if on `S` the `Zₚ` are square integrable with means `mₚ` and
+`cov(Zₚ, Z_q) = C p q`, then `E[Σₚ,q Qₚq Zₚ Z_q] = EcovMean C m Q`. No distribution is
+assumed, and nothing about cells outside `S`. -/
+theorem integral_quad_of_mean {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+    [MeasureTheory.IsProbabilityMeasure P] (Z : n → Ω → ℝ) (C : n → n → ℝ)
+    (m : n → ℝ) (Q : n → n → ℝ) (S : n → Prop)
+    (hQ : ∀ p q, Q p q ≠ 0 → S p ∧ S q) (hZ : ∀ p, S p → MeasureTheory.MemLp (Z p) 2 P)
+    (hm : ∀ p, S p → ∫ ω, Z p ω ∂P = m p)
+    (hc : ∀ p q, S p → S q → ProbabilityTheory.covariance (Z p) (Z q) P = C p q) :
+    ∫ ω, quad Q (fun p => Z p ω) ∂P = EcovMean C m Q := by
+  -- Each term is `0` or a product of two square-integrable cells,
+  -- with `E[ZₚZ_q] = cov(Zₚ, Z_q) + mₚm_q`.
+  have hI : ∀ p q : n, MeasureTheory.Integrable (fun ω => Q p q * (Z p ω * Z q ω)) P := by
+    intro p q
+    by_cases h : Q p q = 0
+    · simp [h]
+    obtain ⟨hp, hq⟩ := hQ p q h
+    exact ((hZ p hp).integrable_mul (hZ q hq)).const_mul _
+  have hE : ∀ p q : n,
+      ∫ ω, Q p q * (Z p ω * Z q ω) ∂P = Q p q * (C p q + m p * m q) := by
+    intro p q
+    by_cases h : Q p q = 0
+    · simp [h]
+    obtain ⟨hp, hq⟩ := hQ p q h
+    have hcov := ProbabilityTheory.covariance_eq_sub (hZ p hp) (hZ q hq)
+    rw [hc p q hp hq, hm p hp, hm q hq] at hcov
+    rw [MeasureTheory.integral_const_mul, hcov]
+    simp only [Pi.mul_def]
+    ring
+  simp only [quad, EcovMean, mul_assoc]
+  rw [MeasureTheory.integral_finsetSum _ fun p _ =>
+    MeasureTheory.integrable_finsetSum _ fun q _ => hI p q]
+  refine sum_congr rfl fun p _ => ?_
+  rw [MeasureTheory.integral_finsetSum _ fun q _ => hI p q]
+  exact sum_congr rfl fun q _ => hE p q
+
+/-- **Unbiased is about the true expectation**: if `f` is unbiased for `θ` under `C` and `X`,
+then for any square-integrable random cells with means `Xβ` and covariances `C`,
+`E f(Z) = θ`. No distribution is assumed. -/
+theorem UnbiasedMean.integral_eq {Ω : Type*} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+    [MeasureTheory.IsProbabilityMeasure P] {C : n → n → ℝ} {X : Matrix n B ℝ}
+    {f : (n → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C X f θ) (Z : n → Ω → ℝ) (β : B → ℝ)
+    (hZ : ∀ p, MeasureTheory.MemLp (Z p) 2 P) (hm : ∀ p, ∫ ω, Z p ω ∂P = (X *ᵥ β) p)
+    (hc : ∀ p q, ProbabilityTheory.covariance (Z p) (Z q) P = C p q) :
+    ∫ ω, f (fun p => Z p ω) ∂P = θ := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  simp_rw [← hQ]
+  rw [integral_quad_of_mean Z C _ Q (fun _ => True) (fun _ _ _ => ⟨trivial, trivial⟩)
+    (fun p _ => hZ p) (fun p _ => hm p) (fun p q _ _ => hc p q)]
+  exact hE β
+
 end Credibility.Core

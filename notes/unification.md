@@ -85,11 +85,14 @@ level (no L² projections).
   (`Core.quad`, `Core.EcovMean`, `Core.UnbiasedMean`, `Core.linCov`, `Core.henderson_unbiased`,
   any finite index `n`); `Model.henderson_unbiased` is its `n = J × T` case, and
   `Model.UnbiasedMean` is `Core.UnbiasedMean` by `Iff.rfl` (`Model.unbiasedMean_iff_core`).
-  Still under `Model` only: the linearity lemmas (`UnbiasedMean.add`, `.const_mul`, `.sum`,
-  `.congr`, `.unique`, `.of_mul`), `ecovMean_eq_iff`, `unbiasedMean_mul`, and the moment layer
-  (`integral_quad_of_mean`, `UnbiasedMean.integral_eq`); move them to `Core` before the
-  per-file chats that need a data index other than `J × T` (`LayerEstimation`,
-  `SliceEstimation`: cells × layers).
+  *Second part, 2026-12-12:* the general tools are at Core level too (`CoreHenderson.lean`, any
+  `n`): `EcovMean_congr`, `quad_mulVec`, `dotProduct_mulVec_self_eq_zero_iff`, `ecovMean_eq_iff`,
+  `UnbiasedMean.{unique, congr, add, const_mul, sum, of_mul}`, `unbiasedMean_mul`, and the moment
+  layer `integral_quad_of_mean`, `UnbiasedMean.integral_eq`. Each `Model` twin keeps its statement
+  and is a one-line use of the Core version (`Model.Ecov_congr` too, via `EcovMean_congr`).
+  Blueprint: `thm:core_unbiased_mean` (06-estimation), `thm:core_integral_quad_mean`
+  (10-moments). Next: the per-file chats above, starting with those whose data index is not
+  `J × T` (`LayerEstimation`, `SliceEstimation`: cells × layers).
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.
