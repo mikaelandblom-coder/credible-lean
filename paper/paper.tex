@@ -3007,6 +3007,22 @@ mixes segments with independent shocks and about $1.8$ times too small on real p
 the same year mostly disagree about their level, since each is projected to its own lag-10 value.
 There is no standard error for a counts $\times$ severity ultimate yet.
 
+\paragraph{Which estimation error: the reference class.} For a chain-ladder reserve, Mack (1993)
+gives a first-order estimation error, and Buchwalder, B\"uhlmann, Merz and W\"uthrich (2006)
+and Murphy (1994) the exact product of the estimated factors, resampled with the factors
+independent. The two differ because consecutive squared factors are negatively correlated
+(Mack, Quarg and Braun 2006: a high factor makes the next column large and, with a variance
+inversely proportional to volume, lowers the next factor's variance), so the product form
+overstates for the average over triangles given the data. Gisler (2006) shows that this is a
+choice of reference class, not an algebra error: with a flat prior on the factors, their
+posteriors are independent and the product form is the Bayes error given the triangle, while
+Mack's is the average over triangles given the true factors; the difference is small in practice.
+This paper's two readings are these two: the credibility results take the parameters as random
+given the data, the moment layer averages over data given the parameters, and the standard error
+above is a first-order one. For a horizon, Merz and W\"uthrich (2008) give the one-year
+claims-development error, Mack's with only the next diagonal fully kept (about two thirds of the
+full run-off for long-tailed lines), so a solvency question asks for that one, not Mack's.
+
 \paragraph{Ultimates as pricing data.} Enter an immature year as its chain-ladder ultimate with
 volume $w\cdot p$: not as exact, and not as a Bornhuetter--Ferguson ultimate with its standard
 error taken as independent. A pricing step that weights accident years' estimated
