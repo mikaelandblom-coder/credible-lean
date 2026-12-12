@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-12
+- §8.4 "Ultimates as pricing data": the spurious shock from a pooled development pattern has the sign of the triangle's dependence (positive additive, negative chain-ladder), and its cost in a next-year price is about 3.5 times the reserving parameter error (paid example).
 - §8.3: the adjusted group credibility: the adjusted between sum of squares is unbiased for any noise law, the ratio is not (no mean for a fixed cut under normal noise; truncated, up by about 0.15 at the null and down away from it).
 - Best-linear-predictor section: new paragraph "The price of a total": a fitted $\hat K$ reaches a total only through its error on the total's own weights; the exact gate on the fitted weights, the first-order-only bound with true weights (counterexample), the guarantee under $\hat K\succeq(1-\varepsilon)K$, and the S158 totals result.
 
