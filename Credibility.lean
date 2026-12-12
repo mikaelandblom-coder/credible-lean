@@ -94,6 +94,7 @@ import Credibility.VarianceBlend
 import Credibility.FitStatistics
 import Credibility.FitCrossTerm
 import Credibility.BlupPrice
+import Credibility.CoreTotal
 import Credibility.BalanceCost
 import Credibility.BalanceShift
 import Credibility.ClipHeldOut

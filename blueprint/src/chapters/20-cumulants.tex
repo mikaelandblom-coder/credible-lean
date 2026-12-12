@@ -1140,6 +1140,130 @@ they are statements about weights.
   bootstrapped verdict on this price picks no better than always taking the BLUP (study S74).
 \end{remark}
 
+\subsection*{The plug-in BLUP of a total (S158)}
+
+A pricing target is often a share-weighted total $t = \sum_j v_j\mu_j$, $\sum_j v_j = 1$. Row $j$
+of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \sum_j v_jL_j$.
+
+\begin{definition}[The total's covariances and weights]\label{def:Core_totalWeight}
+  \lean{Credibility.Core.totalCov, Credibility.Core.totalWeight}
+  \leanok
+  \uses{def:Core_blup}
+  $\ell_v = \sum_j v_jL_j$ and $\ell^*_v = \sum_j v_j d^*_j$, the share-weighted sum of the
+  cohort BLUP weights.
+\end{definition}
+
+\begin{lemma}[Basic facts]\label{lem:Core_totalWeight_basic}
+  \lean{Credibility.Core.totalCov_single, Credibility.Core.totalWeight_single,
+        Credibility.Core.totalCov_smul_one, Credibility.Core.totalCov_add_smul,
+        Credibility.Core.sum_totalWeight, Credibility.Core.mulVec_totalWeight}
+  \leanok
+  \uses{def:Core_totalWeight}
+  The cohort is $v = e_j$; for $L = \tau^2 I$, $\ell_v = \tau^2 v$; $\ell_v$ is linear in $L$;
+  if $\sum_j v_j = 1$ then $\sum_i(\ell^*_v)_i = 1$; and $K\ell^*_v - \ell_v$ is constant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blup_foc}
+  Sum the cohort statements (Lemma~\ref{lem:Core_blup_foc}) with weights $v_j$.
+\end{proof}
+
+\begin{theorem}[Linearity in $v$ and the exact excess]\label{thm:Core_totalWeight_eq_blup}
+  \lean{Credibility.Core.totalWeight_eq_blup, Credibility.Core.predMse_eq_totalWeight_add,
+        Credibility.Core.predMse_totalWeight_working}
+  \leanok
+  \uses{def:Core_totalWeight, def:Blup}
+  If $\sum_j v_j = 1$, $\ell^*_v$ is the BLUP of $t$ (general target, $X = 1$, covariances
+  $\ell_v$), and any unbiased $d$, in particular the plug-in weights $\hat\ell_v$ of a working
+  $(\hat K, \hat L)$, has $\mathrm{mse}(d) = \mathrm{mse}(\ell^*_v) + (d - \ell^*_v)^\top K(d - \ell^*_v)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_totalWeight_basic, cor:Blup_eq_of_normal, thm:Blup_optimal,
+    lem:Core_blupWeight_eq_blup}
+  $\ell^*_v$ is unbiased and meets the first-order condition
+  (Lemma~\ref{lem:Core_totalWeight_basic}), so it is the BLUP
+  (Corollary~\ref{cor:Blup_eq_of_normal}); then Theorem~\ref{thm:Blup_optimal}.
+\end{proof}
+
+\begin{theorem}[The total's weight error, in two geometries]\label{thm:Core_totalWeight_sub}
+  \lean{Credibility.Core.totalWeight_sub_eq, Credibility.Core.totalWeight_sub_eq'}
+  \leanok
+  \uses{def:Core_totalWeight, def:Core_zeroSumSolve}
+  With $\Delta K = \hat K - K$, $\Delta\ell_v = \sum_j v_j(\hat L_j - L_j)$:
+  \[ \hat\ell_v - \ell^*_v = \hat Q\bigl(\Delta\ell_v - \Delta K\,\ell^*_v\bigr)
+     = -Q\bigl(\Delta K\,\hat\ell_v - \Delta\ell_v\bigr). \]
+  Exact. $\hat K$ enters only through its action on the target's own weights.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_totalWeight_basic, lem:Core_zeroSumSolve}
+  As in Theorem~\ref{thm:Core_blupWeight_sub}: zero sum, and $\hat K(\hat\ell_v - \ell^*_v) - r$ is
+  a difference of constants; the second form swaps the roles of the two models.
+\end{proof}
+
+\begin{lemma}[$Q$ against $K^{-1}$]\label{lem:Core_zeroSumSolve_le}
+  \lean{Credibility.Core.dotProduct_zeroSumSolve, Credibility.Core.dotProduct_zeroSumSolve_le}
+  \leanok
+  \uses{def:Core_zeroSumSolve}
+  $r^\top Qr = r^\top K^{-1}r - (1^\top K^{-1}r)^2/1^\top K^{-1}1 \le r^\top K^{-1}r$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:glsWeight_eq_smul, lem:invTotal_pos, lem:Core_linMse_pythagoras}
+  $b = K^{-1}1/1^\top K^{-1}1$ and $K^{-1}$ is symmetric.
+\end{proof}
+
+\begin{theorem}[The gate for a total]\label{thm:Core_total_gate}
+  \lean{Credibility.Core.predMse_totalWeight_sub_eq, Credibility.Core.predMse_totalWeight_sub_le,
+        Credibility.Core.predMse_totalWeight_sub_le_smul_one}
+  \leanok
+  \uses{thm:Core_totalWeight_eq_blup, thm:Core_totalWeight_sub, lem:Core_zeroSumSolve_le}
+  The plug-in total loses exactly $\hat g^\top Q\hat g \le \hat g^\top K^{-1}\hat g$, with
+  $\hat g = \Delta K\,\hat\ell_v - \Delta\ell_v$; for $L = \tau^2 I$, $\hat L = \hat\tau^2 I$:
+  $\Delta\ell_v = (\hat\tau^2 - \tau^2)v$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_totalWeight_eq_blup, thm:Core_totalWeight_sub, lem:Core_zeroSumSolve,
+    lem:Core_zeroSumSolve_le, lem:Core_totalWeight_basic}
+  Theorem~\ref{thm:Core_totalWeight_eq_blup}, the true-geometry form of
+  Theorem~\ref{thm:Core_totalWeight_sub} and $(Qr)^\top KQr = r^\top Qr$.
+\end{proof}
+
+\begin{definition}[The first-order price of a total]\label{def:Core_totalPrice}
+  \lean{Credibility.Core.totalPrice}
+  \leanok
+  \uses{def:Core_totalWeight, def:Core_zeroSumSolve}
+  $\mathrm{price}_v = r^\top Qr$, $r = \Delta L_v - \Delta K\,\ell^*_v$.
+\end{definition}
+
+\begin{theorem}[The total at first order]\label{thm:Core_tendsto_totalPrice}
+  \lean{Credibility.Core.tendsto_totalWeight_sub_div, Credibility.Core.tendsto_totalPrice,
+        Credibility.Core.totalPrice_le}
+  \leanok
+  \uses{def:Core_totalPrice}
+  Along $K + t\Delta K$, $L + t\Delta L$: $(\hat\ell_v(t) - \ell^*_v)/t \to
+  Q(\Delta L_v - \Delta K\,\ell^*_v) = -K^{-1}P(\Delta K\,\ell^*_v - \Delta L_v)$, the excess over
+  $t^2$ tends to $\mathrm{price}_v$, and $\mathrm{price}_v \le r^\top K^{-1}r$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_totalWeight_sub, lem:Core_price_continuity, lem:Core_zeroSumSolve,
+    lem:Core_zeroSumSolve_le, lem:Core_totalWeight_basic}
+  Along the line the error is $t\,Q_t r$ (Theorem~\ref{thm:Core_totalWeight_sub}); continuity
+  (Lemma~\ref{lem:Core_price_continuity}).
+\end{proof}
+
+\begin{remark}[Finding 102: the gate needs the plug-in weights]
+  The bound with the true weights, $\mathrm{excess} \le (\Delta K\ell^*_v)^\top K^{-1}(\Delta K\ell^*_v)$
+  (known $\tau^2$), holds at first order (Theorem~\ref{thm:Core_tendsto_totalPrice}) but not
+  exactly: $J = 2$, $K = I$, $L = \mathrm{diag}(1, 0)$, cohort $1$ ($v = e_1$), $\hat K = 0.1I$,
+  $\hat L = L$ give $\ell^* = (1, 0)$, $\hat\ell = (5.5, -4.5)$, excess $40.5$ against
+  $(\Delta K\ell^*)^\top K^{-1}\Delta K\ell^* = 0.81$. The exact gate
+  (Theorem~\ref{thm:Core_total_gate}) evaluates the error on $\hat\ell_v$: $40.905$.
+\end{remark}
+
 \section{The app's \texorpdfstring{$W_j$}{Wj}: the estimated variance of \texorpdfstring{$\hat\sigma_j^2$}{sigma-hat squared} (G1a, G1b)}
 
 In one region with volumes $w_t$, $a_t = w_t/\sum w$, residuals $r_t = X_t - \sum_s a_sX_s$ and $n$

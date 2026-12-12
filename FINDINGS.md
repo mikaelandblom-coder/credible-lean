@@ -2459,3 +2459,21 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Open (Lean target, exploration): the null value `4(1 − Φ(1)) − 2φ(1)` (needs `∫ φ/z²` on a half-line); the
    data-chosen cut (`df > 2`) under normal noise, where `B*` is no longer a scaled `χ²₁`.
 
+
+102. **The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights
+   (Lean, distribution-free, `CoreTotal`; the general target of S158).** For `t = Σⱼ vⱼμⱼ` (`Σv = 1`), the best weights
+   are the share-weighted sum of the cohort BLUPs, `ℓ*_v = Σⱼ vⱼℓ*ⱼ` (`totalWeight_eq_blup`: linearity in `v` holds
+   because `Σv = 1` keeps the sum unbiased). Any unbiased weights, the plug-in `ℓ̂_v` of a working `(K̂, L̂)` included,
+   lose exactly `(ℓ̂_v − ℓ*_v)ᵀK(ℓ̂_v − ℓ*_v)` (`predMse_totalWeight_working`). The weight error is exact in two
+   geometries: `ℓ̂_v − ℓ*_v = Q̂(Δℓ_v − ΔK ℓ*_v) = −Q(ΔK ℓ̂_v − Δℓ_v)` with `Qr = K⁻¹r − (1ᵀK⁻¹r)b` (`totalWeight_sub_eq`,
+   `totalWeight_sub_eq'`); S158's first-order form `−Ω⁻¹P(ΔΩℓ*_v − Δτ²v)` is the limit (`tendsto_totalWeight_sub_div`).
+   **Gate:** excess `= ĝᵀQĝ = ĝᵀK⁻¹ĝ − (1ᵀK⁻¹ĝ)²/1ᵀK⁻¹1 ≤ ĝᵀK⁻¹ĝ` with `ĝ = ΔK ℓ̂_v − Δℓ_v` (`predMse_totalWeight_sub_le`;
+   `Δℓ_v = (τ̂² − τ²)v` for `L = τ²I`). **Gap in S158's candidate statement:** the bound with the *true* weights,
+   `excess ≤ (ΔKℓ*_v)ᵀK⁻¹(ΔKℓ*_v)`, is only first order (`totalPrice_le`). Counterexample: `J = 2`, `K = I`,
+   `L = diag(1, 0)`, cohort 1 (`v = e₁`), `K̂ = 0.1I`, `L̂ = L`: `ℓ* = (1, 0)`, `ℓ̂ = (5.5, −4.5)`, excess 40.5 against
+   0.81; the exact gate on `ℓ̂` gives 40.905. A `K̂` that understates the noise scale makes the plug-in weights extreme,
+   and the error then acts on those weights, not on the true ones. Reading for practice: `K̂` matters for a total only
+   through `ΔK` applied to the total's own weight vector; a gate computed from the fitted weights `ℓ̂_v` (with a bound
+   on `ΔK`, e.g. Finding 65's style) is valid for any size of error, one computed from `ℓ*_v` only for small errors.
+   *General:* yes (any `K ≻ 0`, `K̂ ≻ 0`, `L`, `L̂`, `v` with `Σv = 1`). Open: the ratio total : cohort of the
+   first-order price for same-sign errors (S158's "≤ J").

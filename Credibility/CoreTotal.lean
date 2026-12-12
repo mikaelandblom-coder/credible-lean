@@ -1,0 +1,267 @@
+import Credibility.BlupPrice
+
+/-!
+# The plug-in BLUP of a total `Σⱼ vⱼμⱼ` under a working `K̂` (extension, distribution-free)
+
+A pricing target is often not one cohort's level but a share-weighted total `t = Σⱼ vⱼμⱼ`
+with `Σⱼ vⱼ = 1` (a portfolio premium, a segment, a region). Row `j` of the level
+covariance `L` is `cov(μⱼ, μ̂ᵢ)`, so `cov(μ̂ᵢ, t) = Σⱼ vⱼ Lⱼᵢ` (`totalCov`). The working
+model `(K̂, L̂)` (e.g. a fitted structured `K̂ = L + C + S` and `τ̂²`, study S158) gives the
+plug-in weights `ℓ̂_v`; the true model `(K, L)` the best ones `ℓ*_v`.
+
+* **Linearity in `v`.** The best weights for the total are the share-weighted sum of the
+  cohort BLUPs, `ℓ*_v = Σⱼ vⱼ ℓ*ⱼ` (`totalWeight_eq_blup`): the general `Core.blup` with
+  `X = 1` and target covariances `totalCov L v`. The cohort is the case `v = eⱼ`
+  (`totalWeight_single`).
+* **Exact excess.** Any unbiased weights, the plug-in ones included, lose exactly
+  `(ℓ̂_v - ℓ*_v)ᵀK(ℓ̂_v - ℓ*_v)` (`predMse_eq_totalWeight_add`).
+* **Exact weight error, in two geometries.** With `ΔK = K̂ - K` and `Δℓ_v = Σⱼ vⱼ(L̂ⱼ - Lⱼ)`:
+  `ℓ̂_v - ℓ*_v = Q̂(Δℓ_v - ΔK ℓ*_v)` (`totalWeight_sub_eq`, working geometry) and
+  `ℓ̂_v - ℓ*_v = -Q(ΔK ℓ̂_v - Δℓ_v)` (`totalWeight_sub_eq'`, true geometry), with
+  `Qr = K⁻¹r - (1ᵀK⁻¹r) b` the projection off the unbiasedness constraint
+  (`zeroSumSolve`). So `K̂` enters only through its action on the target's own weight vector.
+* **The gate.** The excess is `ĝᵀQĝ = ĝᵀK⁻¹ĝ - (1ᵀK⁻¹ĝ)²/1ᵀK⁻¹1 ≤ ĝᵀK⁻¹ĝ` with
+  `ĝ = ΔK ℓ̂_v - Δℓ_v`, the error in the moments applied to the weights used
+  (`predMse_totalWeight_sub_eq`, `predMse_totalWeight_sub_le`); for `L = τ²I`, `L̂ = τ̂²I`,
+  `Δℓ_v = (τ̂² - τ²)v` (`predMse_totalWeight_sub_le_smul_one`).
+* **First order.** Along `K + tΔK`, `L + tΔL`: `(ℓ̂_v(t) - ℓ*_v)/t → Q(ΔL_v - ΔK ℓ*_v)`
+  (`tendsto_totalWeight_sub_div`), and the excess over `t²` tends to `totalPrice = rᵀQr ≤ rᵀK⁻¹r`
+  with `r = ΔL_v - ΔK ℓ*_v` (`tendsto_totalPrice`, `totalPrice_le`).
+
+The bound with the *true* weights in place of the plug-in ones, `excess ≤ ‖ΔK ℓ*_v‖²` in the
+`K⁻¹`-norm, holds only at first order: it fails for a working `K̂` far from `K` (Finding 102).
+-/
+
+open Finset Matrix Filter Topology
+
+namespace Credibility
+namespace Core
+
+variable {J : Type*} [Fintype J] [DecidableEq J]
+variable {K K' : Matrix J J ℝ}
+
+/-- `cov(μ̂ᵢ, Σⱼ vⱼμⱼ) = Σⱼ vⱼ Lⱼᵢ`: the covariances of the cohort estimates with the total
+`Σⱼ vⱼμⱼ`, when row `j` of `L` is `cov(μⱼ, μ̂·)`. -/
+def totalCov (L : Matrix J J ℝ) (v : J → ℝ) : J → ℝ := ∑ j, v j • L j
+
+/-- The weights `ℓ*_v = Σⱼ vⱼ ℓ*ⱼ` of the share-weighted sum of the cohort BLUPs. -/
+noncomputable def totalWeight (K L : Matrix J J ℝ) (v : J → ℝ) : J → ℝ :=
+  ∑ j, v j • blupWeight K L j
+
+omit [DecidableEq J] in
+/-- One cohort is the total with `v = eⱼ`. -/
+theorem totalCov_single (L : Matrix J J ℝ) (j : J) [DecidableEq J] :
+    totalCov L (Pi.single j 1) = L j := by
+  rw [totalCov, Finset.sum_eq_single j (fun i _ hi => by simp [hi])
+    (by simp)]
+  simp
+
+/-- One cohort is the total with `v = eⱼ`. -/
+theorem totalWeight_single (K L : Matrix J J ℝ) (j : J) :
+    totalWeight K L (Pi.single j 1) = blupWeight K L j := by
+  rw [totalWeight, Finset.sum_eq_single j (fun i _ hi => by simp [hi])
+    (by simp)]
+  simp
+
+omit [DecidableEq J] in
+/-- With level covariance `τ²I`, the total's covariances are `τ²v`. -/
+theorem totalCov_smul_one [DecidableEq J] (τ2 : ℝ) (v : J → ℝ) :
+    totalCov (τ2 • (1 : Matrix J J ℝ)) v = τ2 • v := by
+  funext i
+  simp only [totalCov, Finset.sum_apply, Pi.smul_apply, Matrix.smul_apply, smul_eq_mul]
+  rw [Finset.sum_eq_single i (fun j _ hj => by simp [Matrix.one_apply_ne hj]) (by simp)]
+  simp [mul_comm]
+
+omit [DecidableEq J] in
+/-- `totalCov` is linear in `L`. -/
+theorem totalCov_add_smul (L ΔL : Matrix J J ℝ) (t : ℝ) (v : J → ℝ) :
+    totalCov (L + t • ΔL) v = totalCov L v + t • totalCov ΔL v := by
+  funext i
+  simp only [totalCov, Finset.sum_apply, Pi.add_apply, Pi.smul_apply, Matrix.add_apply,
+    Matrix.smul_apply, smul_eq_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+/-- The weights of the total are unbiased: `Σᵢ (ℓ*_v)ᵢ = 1`. -/
+theorem sum_totalWeight [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) {v : J → ℝ}
+    (hv : ∑ j, v j = 1) : ∑ i, totalWeight K L v i = 1 := by
+  simp only [totalWeight, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+  rw [Finset.sum_comm]
+  simp only [← Finset.mul_sum, sum_blupWeight hK, mul_one, hv]
+
+/-- The first-order condition for the total: `K ℓ*_v - Σⱼ vⱼLⱼ` is a constant vector. -/
+theorem mulVec_totalWeight (hK : K.PosDef) (L : Matrix J J ℝ) (v : J → ℝ) (i : J) :
+    (K *ᵥ totalWeight K L v) i - totalCov L v i
+      = ∑ j, v j * ((1 - 1 ⬝ᵥ (K⁻¹ *ᵥ L j)) * (invTotal K)⁻¹) := by
+  simp only [totalWeight, totalCov, mulVec_sum, mulVec_smul, Finset.sum_apply, Pi.smul_apply,
+    smul_eq_mul, ← Finset.sum_sub_distrib, ← mul_sub, mulVec_blupWeight hK]
+
+/-- **Linearity in `v`**: the share-weighted sum of the cohort BLUPs is the BLUP of the total,
+the general `Core.blup` with `X = 1`, `x₀ = 1` and target covariances `Σⱼ vⱼLⱼ`. -/
+theorem totalWeight_eq_blup [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) {v : J → ℝ}
+    (hv : ∑ j, v j = 1) :
+    totalWeight K L v = blup K (replicateCol Unit (1 : J → ℝ)) (totalCov L v) 1 := by
+  refine eq_blup_of_normal hK replicateCol_one_mulVec_injective (totalCov L v) 1
+    (c := fun _ => ∑ j, v j * ((1 - 1 ⬝ᵥ (K⁻¹ *ᵥ L j)) * (invTotal K)⁻¹)) ?_ ?_
+  · funext i
+    simpa [mulVec, dotProduct, replicateCol] using mulVec_totalWeight hK L v i
+  · rw [replicateCol_one_transpose_mulVec, sum_totalWeight hK L hv]
+    rfl
+
+/-- **The exact excess for a total**: any unbiased weights `d` (`Σᵢ dᵢ = 1`) predict
+`Σⱼ vⱼμⱼ` (variance `c`) with mean squared error `MSE(ℓ*_v) + (d - ℓ*_v)ᵀK(d - ℓ*_v)`.
+The cohort case `v = eⱼ` is `linMse_eq_blupWeight_add`. -/
+theorem predMse_eq_totalWeight_add [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ)
+    {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {d : J → ℝ} (hd : ∑ i, d i = 1) :
+    predMse K (totalCov L v) c d = predMse K (totalCov L v) c (totalWeight K L v)
+      + (d - totalWeight K L v) ⬝ᵥ (K *ᵥ (d - totalWeight K L v)) := by
+  rw [totalWeight_eq_blup hK L hv]
+  exact predMse_eq_blup_add hK replicateCol_one_mulVec_injective _ c 1
+    (by rw [replicateCol_one_transpose_mulVec, hd]; rfl)
+
+/-- **The plug-in BLUP of a total**: the weights `ℓ̂_v` of a working `(K̂, L̂)` lose exactly
+`(ℓ̂_v - ℓ*_v)ᵀK(ℓ̂_v - ℓ*_v)` against the best ones. -/
+theorem predMse_totalWeight_working [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L L' : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) :
+    predMse K (totalCov L v) c (totalWeight K' L' v)
+      = predMse K (totalCov L v) c (totalWeight K L v)
+        + (totalWeight K' L' v - totalWeight K L v)
+          ⬝ᵥ (K *ᵥ (totalWeight K' L' v - totalWeight K L v)) :=
+  predMse_eq_totalWeight_add hK L hv c (sum_totalWeight hK' L' hv)
+
+/-- **The weight error of a total, working geometry**: with `K'`, `L'` in place of `K`, `L`,
+`ℓ̂_v - ℓ*_v = Q'(Δℓ_v - (K' - K)ℓ*_v)`, `Δℓ_v = Σⱼ vⱼ(L'ⱼ - Lⱼ)`, `Q' = zeroSumSolve K'`.
+Exact; the cohort case is `blupWeight_sub_eq`. -/
+theorem totalWeight_sub_eq [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef) (L L' : Matrix J J ℝ)
+    {v : J → ℝ} (hv : ∑ j, v j = 1) :
+    totalWeight K' L' v - totalWeight K L v
+      = zeroSumSolve K' (totalCov L' v - totalCov L v - (K' - K) *ᵥ totalWeight K L v) := by
+  refine eq_zeroSumSolve hK'
+    (c := ∑ j, v j * ((1 - 1 ⬝ᵥ (K'⁻¹ *ᵥ L' j)) * (invTotal K')⁻¹)
+      - ∑ j, v j * ((1 - 1 ⬝ᵥ (K⁻¹ *ᵥ L j)) * (invTotal K)⁻¹)) ?_ fun i => ?_
+  · simp only [Pi.sub_apply, sum_sub_distrib, sum_totalWeight hK L hv,
+      sum_totalWeight hK' L' hv, sub_self]
+  · have h' := mulVec_totalWeight hK' L' v i
+    have h := mulVec_totalWeight hK L v i
+    simp only [mulVec_sub, sub_mulVec, Pi.sub_apply] at h h' ⊢
+    linarith
+
+/-- **The weight error of a total, true geometry**: `ℓ̂_v - ℓ*_v = -Q(ĝ)` with
+`ĝ = (K' - K)ℓ̂_v - Δℓ_v`, the error in the moments applied to the weights used. Exact. -/
+theorem totalWeight_sub_eq' [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef) (L L' : Matrix J J ℝ)
+    {v : J → ℝ} (hv : ∑ j, v j = 1) :
+    totalWeight K' L' v - totalWeight K L v
+      = -zeroSumSolve K ((K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v)) := by
+  have h := totalWeight_sub_eq hK' hK L' L hv
+  have harg : totalCov L v - totalCov L' v - (K - K') *ᵥ totalWeight K' L' v
+      = (K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v) := by
+    rw [← neg_sub K' K, neg_mulVec]; abel
+  rw [harg] at h
+  rw [← h, neg_sub]
+
+/-- `rᵀQr = rᵀK⁻¹r - (1ᵀK⁻¹r)²/1ᵀK⁻¹1`: the `K⁻¹`-norm of `r` less its part along the
+unbiasedness constraint. -/
+theorem dotProduct_zeroSumSolve (hK : K.PosDef) (r : J → ℝ) :
+    r ⬝ᵥ zeroSumSolve K r = r ⬝ᵥ (K⁻¹ *ᵥ r) - (1 ⬝ᵥ (K⁻¹ *ᵥ r)) ^ 2 / invTotal K := by
+  have hs : r ⬝ᵥ (K⁻¹ *ᵥ 1) = 1 ⬝ᵥ (K⁻¹ *ᵥ r) :=
+    dotProduct_mulVec_comm_of_isHermitian hK.inv.isHermitian r 1
+  rw [zeroSumSolve, glsWeight_eq_smul, dotProduct_sub, dotProduct_smul, dotProduct_smul, hs,
+    smul_eq_mul, smul_eq_mul]
+  ring
+
+/-- `rᵀQr ≤ rᵀK⁻¹r`. -/
+theorem dotProduct_zeroSumSolve_le [Nonempty J] (hK : K.PosDef) (r : J → ℝ) :
+    r ⬝ᵥ zeroSumSolve K r ≤ r ⬝ᵥ (K⁻¹ *ᵥ r) := by
+  rw [dotProduct_zeroSumSolve hK]
+  have := div_nonneg (sq_nonneg (1 ⬝ᵥ (K⁻¹ *ᵥ r))) (invTotal_pos hK).le
+  linarith
+
+/-- **The excess of the plug-in total, exactly**: `ĝᵀQĝ` with `ĝ = (K' - K)ℓ̂_v - Δℓ_v`. -/
+theorem predMse_totalWeight_sub_eq [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L L' : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) :
+    predMse K (totalCov L v) c (totalWeight K' L' v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      = ((K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v))
+          ⬝ᵥ zeroSumSolve K ((K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v)) := by
+  rw [predMse_totalWeight_working hK hK' L L' hv c, add_sub_cancel_left,
+    totalWeight_sub_eq' hK hK' L L' hv, mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg,
+    zeroSumSolve_quad hK]
+
+/-- **The gate for a total**: the plug-in total loses at most `ĝᵀK⁻¹ĝ`, the `K⁻¹`-norm of
+`ĝ = (K' - K)ℓ̂_v - Δℓ_v`: the error in the moments, applied to the weights used. -/
+theorem predMse_totalWeight_sub_le [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L L' : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) :
+    predMse K (totalCov L v) c (totalWeight K' L' v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      ≤ ((K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v))
+          ⬝ᵥ (K⁻¹ *ᵥ ((K' - K) *ᵥ totalWeight K' L' v - (totalCov L' v - totalCov L v))) := by
+  rw [predMse_totalWeight_sub_eq hK hK' L L' hv c]
+  exact dotProduct_zeroSumSolve_le hK _
+
+/-- **The gate with level covariance `τ²I`** (study S158): with `L = τ²I`, `L' = τ̂²I`, the
+plug-in total loses at most `ĝᵀK⁻¹ĝ`, `ĝ = (K' - K)ℓ̂_v - (τ̂² - τ²)v`. -/
+theorem predMse_totalWeight_sub_le_smul_one [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (τ2 τ2' : ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) :
+    predMse K (τ2 • v) c (totalWeight K' (τ2' • (1 : Matrix J J ℝ)) v)
+        - predMse K (τ2 • v) c (totalWeight K (τ2 • (1 : Matrix J J ℝ)) v)
+      ≤ ((K' - K) *ᵥ totalWeight K' (τ2' • (1 : Matrix J J ℝ)) v - (τ2' - τ2) • v)
+          ⬝ᵥ (K⁻¹ *ᵥ ((K' - K) *ᵥ totalWeight K' (τ2' • (1 : Matrix J J ℝ)) v
+            - (τ2' - τ2) • v)) := by
+  have h := predMse_totalWeight_sub_le hK hK' (τ2 • (1 : Matrix J J ℝ))
+    (τ2' • (1 : Matrix J J ℝ)) hv c
+  rwa [totalCov_smul_one, totalCov_smul_one, ← sub_smul] at h
+
+/-! ### First order -/
+
+/-- **The first-order price of the plug-in total** in the direction `(ΔK, ΔL)`: `rᵀQr` with
+`r = ΔL_v - ΔK ℓ*_v`. The cohort case is `blupPrice`. -/
+noncomputable def totalPrice (K L : Matrix J J ℝ) (v : J → ℝ) (ΔK ΔL : Matrix J J ℝ) : ℝ :=
+  (totalCov ΔL v - ΔK *ᵥ totalWeight K L v)
+    ⬝ᵥ zeroSumSolve K (totalCov ΔL v - ΔK *ᵥ totalWeight K L v)
+
+/-- **The first-order weight error of the plug-in total**: along `K + tΔK`, `L + tΔL`
+(eventually positive definite), `(ℓ̂_v(t) - ℓ*_v)/t → Q(ΔL_v - ΔK ℓ*_v)`, i.e.
+`-K⁻¹P(ΔK ℓ*_v - ΔL_v)` with `P` the projection off the unbiasedness constraint. -/
+theorem tendsto_totalWeight_sub_div [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ)
+    {v : J → ℝ} (hv : ∑ j, v j = 1) (hKt : ∀ᶠ t in 𝓝 (0 : ℝ), (K + t • ΔK).PosDef) :
+    Tendsto (fun t : ℝ => t⁻¹ • (totalWeight (K + t • ΔK) (L + t • ΔL) v - totalWeight K L v))
+      (𝓝[≠] 0) (𝓝 (zeroSumSolve K (totalCov ΔL v - ΔK *ᵥ totalWeight K L v))) := by
+  set r := totalCov ΔL v - ΔK *ᵥ totalWeight K L v
+  have hc := (continuousAt_gls_zeroSumSolve_line hK ΔK r).2
+  have hlim : Tendsto (fun t : ℝ => zeroSumSolve (K + t • ΔK) r) (𝓝[≠] 0)
+      (𝓝 (zeroSumSolve K r)) := by
+    have := hc.tendsto; simp only [zero_smul, add_zero] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  refine hlim.congr' ?_
+  filter_upwards [nhdsWithin_le_nhds hKt, self_mem_nhdsWithin] with t hKt' ht
+  have harg : totalCov (L + t • ΔL) v - totalCov L v - (K + t • ΔK - K) *ᵥ totalWeight K L v
+      = t • r := by
+    rw [totalCov_add_smul, add_sub_cancel_left, add_sub_cancel_left, smul_mulVec, smul_sub]
+  rw [totalWeight_sub_eq hK hKt' L _ hv, harg, zeroSumSolve_smul, smul_smul,
+    inv_mul_cancel₀ (show t ≠ 0 from ht), one_smul]
+
+/-- **The plug-in total's price at first order**: the excess `(ℓ̂_v(t) - ℓ*_v)ᵀK(ℓ̂_v(t) - ℓ*_v)`
+(`predMse_totalWeight_working`) divided by `t²` tends to `totalPrice`. -/
+theorem tendsto_totalPrice [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ)
+    {v : J → ℝ} (hv : ∑ j, v j = 1) (hKt : ∀ᶠ t in 𝓝 (0 : ℝ), (K + t • ΔK).PosDef) :
+    Tendsto (fun t : ℝ => (totalWeight (K + t • ΔK) (L + t • ΔL) v - totalWeight K L v)
+        ⬝ᵥ (K *ᵥ (totalWeight (K + t • ΔK) (L + t • ΔL) v - totalWeight K L v)) / t ^ 2)
+      (𝓝[≠] 0) (𝓝 (totalPrice K L v ΔK ΔL)) := by
+  have hq := tendsto_quad (K := K) (tendsto_totalWeight_sub_div hK L ΔK ΔL hv hKt)
+  rw [zeroSumSolve_quad hK] at hq
+  refine hq.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with t ht
+  have ht' : t ≠ 0 := ht
+  set h := totalWeight (K + t • ΔK) (L + t • ΔL) v - totalWeight K L v
+  rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  field_simp
+
+/-- **The first-order gate for a total**: `totalPrice ≤ rᵀK⁻¹r` with `r = ΔL_v - ΔK ℓ*_v`; for
+known `τ²` (`ΔL = 0`) this is `‖ΔK ℓ*_v‖²` in the `K⁻¹`-norm. -/
+theorem totalPrice_le [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ) (v : J → ℝ) :
+    totalPrice K L v ΔK ΔL
+      ≤ (totalCov ΔL v - ΔK *ᵥ totalWeight K L v)
+          ⬝ᵥ (K⁻¹ *ᵥ (totalCov ΔL v - ΔK *ᵥ totalWeight K L v)) :=
+  dotProduct_zeroSumSolve_le hK _
+
+end Core
+end Credibility

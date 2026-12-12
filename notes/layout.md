@@ -20,7 +20,7 @@ to find which file holds a topic; each file's module docstring has the details a
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric`, `PlugIn` (exact MSE),
   `PlugInNormal`, `PlugInMix` (part way from blend to BLUP), `BlupPrice` (first-order
-  price of the BLUP's weights against the blend's on the same `K̂`).
+  price of the BLUP's weights against the blend's on the same `K̂`), `CoreTotal` (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
 - Hierarchical (groups): `Hierarchical`, `GroupWeights`, `HierarchicalMoments`, `GroupPoolWeights`
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed`, `CrossedEstimation`, `CrossedMoments`,
