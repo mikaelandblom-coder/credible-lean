@@ -293,6 +293,25 @@ was read as "every existing theorem is frozen".
   `Core.UnbiasedMean M.cov (oneMean J T)`; `Model.unbiased_of_mean`, `Unequal.unbiased_iff_mean` and the
   `Model.Unbiased` wrapper are deleted (one `rw [hcov]` with `hcov : M.cov = unequalCov …` per proof).
   `Model.unbiased_mul` stays, in Core form.
+- **Measured after U1c–U1d** (2026-12-12, commit `1ccf930`): Lean lines 42,768 (plan, `711964b`)
+  → 45,039 (U1 peak) → 44,323; theorems 2,112 → 2,254 → 2,175; backlog 10/96 → 15/123 → 10/100.
+  Twin removal took back about a third of U1's growth. What remains is partly real (`CoreHenderson`,
+  710 lines; estimators now hold for any noise table, which needs a table-is-linear lemma per
+  model) and partly a second tax, **twin definitions**: an estimator defined both on random
+  variables and on a data vector, joined by bridges (`LayerEstimation`: `withinS`/`withinSI`,
+  `lambdaHat`/`lambdaHatI`, `cohortMean_eq`, `withinS_eq`, `lambdaHat_eq`, and the random-variable
+  route kept for `LayerLimits`; `CrossedEstimation`: `cRes_eq_core`, `sqrtSum_eq_core`,
+  `qHat_eq_core`, `core_count_univ`; `FactorHenderson.henderson_eq_core`). Per file:
+  `LayerEstimation` 356 → 781, `SliceEstimation` 266 → 527, `CrossedEstimation` 376 → 654.
+- **U1e. One definition per estimator** (lean, Opus to design the `LayerEstimation` /
+  `LayerLimits` part, which is the per-cohort `layerCov` question above; the rest Sonnet): each
+  estimator is defined once, as a function of the data vector; its random version is that function
+  applied to the cells (`cellData`), and its expectation comes from one generic lemma
+  (`Core.UnbiasedMean.integral_eq`), not a per-file route. Model-level definitions that duplicate a
+  Core one become the Core one (`abbrev` or direct use), so no `_eq_core` bridge is needed.
+  Also: one index type and its sum lemmas (`Idx`, `sum_idx`, `sum_cmv`) shared by
+  `LayerEstimation`, `SliceEstimation` and `LineResidualsMoments` if they repeat. Target:
+  the estimation files back near their pre-U1 size.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical
