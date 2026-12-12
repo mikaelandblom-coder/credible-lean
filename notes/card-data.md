@@ -159,7 +159,7 @@ Finding 25 (`blup_neg_of_ar1`): a negative weight with `φ = 1/2`, balanced pane
 dynamics (`δᵢⱼGᵢ`, e.g. per-card AR(1)): `Factor.KG_posDef`, `ellG_eq`, `varG_eq`,
 `blupG_optimal`. Moment layer `Credibility/FactorMoments.lean`: `Factor.Cells` (any random
 cells with a covariance table and means `Dβ`), `Cells.toTarget`, true MSE
-`Cells.blup_mse_optimal`, `Cells.mse_blup`, `Cells.blupG_mse_optimal`. Open: the Kalman form
+`Cells.blup_mse_optimal`, `Cells.mse_blup`, `Cells.blupG_mse_optimal`. Open: the Kalman form (one series with a scalar shock done: `Kalman`, Finding 103; vector state open)
 (app only) and the estimation of `Γ`, `λ` (Step 4).
 One table that generalizes `Shock` and covers the factor-over-time switch:
 

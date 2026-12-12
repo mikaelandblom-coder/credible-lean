@@ -105,6 +105,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 30 | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
+| 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2517,3 +2518,26 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `1ᵀK⁻¹r ∝ 1ᵀℓ*_v = 1 ≠ 0` and the projection drops `bᵀKb`). Numerics (40 000 random `K`, `|ΔK| ⪯ εK`, `ΔL`,
    `J ≤ 5`): max ratio 0.9993. Edge (parked): for `L = τ²I` inside a model with noise, `K ⪰ τ²I` strictly, `Kℓ*_v ∥ v`
    needs `τ²1ᵀK⁻¹v = 1`, which fails, so the `…_smul_one` bound may be loose there by a factor not computed.
+
+103. **The Kalman form of the predictor for a persistent common shock is the closed-form best linear predictor;
+   with one state dimension and `φ ≥ 0` its per-year weights are never negative (proved, `Credibility/Kalman.lean`).**
+   Review lead L3 (`paper/reviews/2026-12-08-chatgpt-review.md` part D), first step. One series `x_t = θ_t + ε_t`,
+   `θ_{t+1} = φ_tθ_t + η_{t+1}`, `Var θ₀ = p₀`, `Var η_{t+1} = q_t ≥ 0`, noise `r_t = s²/w_t > 0`, all uncorrelated,
+   mean known; only second moments. Instances: AR(1) in its stationary law (`φ_t = φ`, `q_t = p₀(1 − φ²)`) is `Factor`'s
+   `Γ = ar1 N p₀ φ` (`stateCovMat_eq_ar1`); the random walk (Gerber–Jones) is `φ ≡ 1`; a constant level with known
+   collective mean (Bühlmann–Straub) is `φ ≡ 1`, `q ≡ 0`, `p₀ = τ²`. **Statement:** with `P₀ = p₀`,
+   `k_T = P_T/(P_T + r_T)` (a BS credibility factor `w_T/(w_T + s²/P_T)` with `P_T` for `τ²`),
+   `P_{T+1} = φ_T²(1 − k_T)P_T + q_T` and weights `g_{T+1} = φ_T((1 − k_T)g_T + k_Te_T)`, the Kalman weights solve
+   `Kg_N = ℓ` (`normal_eq`), so they equal `Core.blup` with no fixed effect, `K⁻¹ℓ` (`weight_eq_blup`), with error `P_N`
+   (`predMse_weight`) and nothing linear does better (`weight_optimal`); `K = L + diag(r) ≻ 0` with `L = BDBᵀ` the
+   shock in its innovations (`K_posDef`). **Reading off the weights:** `g_T(s) = k_sΦ(s,T)Π_{s<u<T}(1 − k_u)`
+   (`weight_eq_prod`), a discounted credibility sequence, `≥ 0` whenever every `φ_t ≥ 0` (`weight_nonneg`).
+   **Against Finding 25 and Pinquet (2020):** negative per-period weights need `φ < 0` (weights then alternate), a
+   second state dimension (AR(p), Pinquet's case) or several cohorts (Finding 25's two-cohort example is a cross-cohort
+   effect). A level plus an AR(1) shock on one series (a two-dimensional state, known mean, unequal volumes) gave no
+   negative weight in 20 000 random worlds (`N ≤ 8`, numerical, not proved). **What is new against the literature**
+   (`studies/literature.md` §10c): the recursion itself is Gerber–Jones / De Jong–Zehnwirth; new here is the
+   machine-checked equivalence with the repo's closed-form BLUP in `K = L + N` form, the explicit weight formula and
+   the sign result. **Not covered (next steps, `studies/PLAN.md` Pending):** unknown mean (BLUP with `X = 1`: the
+   augmented or diffuse filter), several cohorts / a vector state (`Factor`'s `τ²` level + `Γ` per cohort), Riegel's
+   (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.

@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 103 (2026-12-12, `Credibility/Kalman.lean`): §10 "Time" (~l. 3815) calls the recursive Kalman form open; for one series with a one-dimensional AR(1)/random-walk shock and known mean it is now proved equal to the closed-form predictor, with error `P_N` and weights `≥ 0` for `φ ≥ 0`. Still open there: unknown mean, several cohorts, estimating `φ`, `q` with guarantees. Concordance entry.
 - ChatGPT review (2026-12-08, `paper/reviews/2026-12-08-chatgpt-review.md`): A1–A11 and B12 done 2026-12-08 (B12 left only the non-open Poon & Lu pp. and Riegel text). Part C is the owner's decision.
 - (Cleared 2026-12-07: Findings 83–90, U6, S140 in §8.4 "A triangle by cover and layer", "A standard error for every ultimate", "Ultimates as pricing data".)
 - (Cleared 2026-12-06: Finding 71, in §8.5 "The pure premium" and the concordance entry "Beyond the thesis: split pricing against the totals": the product's MSE needs only the severity's second moments given the counts; product vs BS on totals as two formulas, sweep never lost, ranking needs the law of `N`.)

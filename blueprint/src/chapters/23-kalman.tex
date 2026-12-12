@@ -1,0 +1,136 @@
+\chapter{Extension: the Kalman form for a persistent shock}\label{ch:kalman}
+% Not in the thesis: review lead L3 (paper/reviews/2026-12-08-chatgpt-review.md, part D).
+% Lean: Credibility/Kalman.lean. Finding 103.
+
+Not in the thesis. One series of yearly observations $x_t = \theta_t + \varepsilon_t$: a common
+shock $\theta_{t+1} = \varphi_t\theta_t + \eta_{t+1}$ with $\operatorname{Var}\theta_0 = p_0$,
+$\operatorname{Var}\eta_{t+1} = q_t$, and noise of variance $r_t = s^2/w_t$, all uncorrelated.
+Only second moments; the mean is known. AR(1) in its stationary law, the random walk
+(Gerber--Jones) and a constant level (Bühlmann--Straub, $\varphi = 1$, $q = 0$, $p_0 = \tau^2$)
+are instances.
+
+\begin{definition}[The shock covariance]\label{def:Kalman_cov}
+  \lean{Credibility.Kalman, Credibility.Kalman.trans, Credibility.Kalman.innov,
+        Credibility.Kalman.stateCov, Credibility.Kalman.covObs, Credibility.Kalman.stateCovMat,
+        Credibility.Kalman.K, Credibility.Kalman.ell, Credibility.Kalman.var}
+  \leanok
+  $\operatorname{cov}(\theta_t,\theta_s) = \sum_{u\le\min(t,s)}\sigma_u^2\Phi(u,t)\Phi(u,s)$ with
+  $\Phi(u,t) = \varphi_u\cdots\varphi_{t-1}$, $\sigma_0^2 = p_0$, $\sigma_{u+1}^2 = q_u$;
+  $K = L + \mathrm{diag}(r)$ over years $0,\dots,N-1$, $\ell_t = \operatorname{cov}(\theta_t,\theta_N)$.
+\end{definition}
+
+\begin{lemma}[One step forward]\label{lem:Kalman_step}
+  \lean{Credibility.Kalman.innov_nonneg, Credibility.Kalman.trans_self,
+        Credibility.Kalman.trans_succ, Credibility.Kalman.stateCov_comm,
+        Credibility.Kalman.stateCov_succ_right, Credibility.Kalman.stateCov_succ_succ}
+  \leanok
+  \uses{def:Kalman_cov}
+  $\operatorname{cov}(\theta_t,\theta_{T+1}) = \varphi_T\operatorname{cov}(\theta_t,\theta_T)$ for
+  $t \le T$, and $\operatorname{Var}\theta_{T+1} = \varphi_T^2\operatorname{Var}\theta_T + q_T$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split off the last factor of $\Phi$ and the last innovation.
+\end{proof}
+
+\begin{theorem}[$K \succ 0$]\label{thm:Kalman_posDef}
+  \lean{Credibility.Kalman.K_eq, Credibility.Kalman.stateCovMat_posSemidef,
+        Credibility.Kalman.K_posDef}
+  \leanok
+  \uses{def:Kalman_cov}
+  $L = BDB^\top \succeq 0$ with $B_{tu} = \Phi(u,t)$ for $u \le t$ and $D = \mathrm{diag}(\sigma^2)$;
+  with $r > 0$, $K \succ 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shock in its innovations.
+\end{proof}
+
+\begin{definition}[The Kalman recursion]\label{def:Kalman_rec}
+  \lean{Credibility.Kalman.predVar, Credibility.Kalman.gain, Credibility.Kalman.weight,
+        Credibility.Kalman.kalmanWeight}
+  \leanok
+  \uses{def:Kalman_cov}
+  $P_0 = p_0$; the gain $k_T = P_T/(P_T + r_T) = w_T/(w_T + s^2/P_T)$, a Bühlmann--Straub
+  credibility factor with $P_T$ in the place of $\tau^2$; $P_{T+1} = \varphi_T^2(1-k_T)P_T + q_T$.
+  The weights of the prediction of $\theta_T$ from the years before $T$:
+  $g_0 = 0$, $g_{T+1} = \varphi_T\bigl((1-k_T)g_T + k_Te_T\bigr)$: blend last year's prediction
+  with the new year by credibility $k_T$, then roll forward.
+\end{definition}
+
+\begin{lemma}[Properties of the recursion]\label{lem:Kalman_rec}
+  \lean{Credibility.Kalman.predVar_nonneg, Credibility.Kalman.predVar_add_r_pos,
+        Credibility.Kalman.predVar_succ, Credibility.Kalman.gain_mem,
+        Credibility.Kalman.weight_eq_zero, Credibility.Kalman.sum_weight_succ}
+  \leanok
+  \uses{def:Kalman_rec}
+  $P_T \ge 0$, $0 \le k_T \le 1$, $P_{T+1} = \varphi_T^2(1-k_T)P_T + q_T$, $g_T(s) = 0$ for
+  $s \ge T$, and $\sum_{s\le T} f_s g_{T+1}(s) = \varphi_T\bigl((1-k_T)\sum_{s<T} f_s g_T(s) +
+  k_Tf_T\bigr)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Induction on $T$.
+\end{proof}
+
+\begin{theorem}[The Kalman weights solve the normal equations]\label{thm:Kalman_normal}
+  \lean{Credibility.Kalman.normal_eq, Credibility.Kalman.K_mulVec_weight}
+  \leanok
+  \uses{def:Kalman_rec, def:Kalman_cov}
+  $Kg_N = \ell$, and $\sum_{s<N}\operatorname{cov}(\theta_s,\theta_N)g_N(s) =
+  \operatorname{Var}\theta_N - P_N$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Kalman_step, lem:Kalman_rec}
+  Induction on $N$. For $t < N$ the old equation and $\operatorname{cov}(x_t, x_N) =
+  \operatorname{cov}(\theta_t,\theta_N)$ give $\varphi_N\operatorname{cov}(\theta_t,\theta_N)$; for
+  $t = N$ the error identity and $k_N(P_N + r_N) = P_N$ give $\varphi_N\operatorname{Var}\theta_N$.
+\end{proof}
+
+\begin{theorem}[The Kalman form is the closed-form predictor]\label{thm:Kalman_blup}
+  \lean{Credibility.Kalman.weight_eq_blup, Credibility.Kalman.predMse_weight,
+        Credibility.Kalman.weight_optimal}
+  \leanok
+  \uses{def:Kalman_rec, def:Blup}
+  The Kalman weights are $K^{-1}\ell$, the best linear predictor of next year's shock
+  $\theta_N$ from all $N$ years, and its error is $P_N$: no linear predictor does better.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Kalman_normal, thm:Kalman_posDef, thm:Blup_optimal}
+  $K \succ 0$ and $Kg_N = \ell$; the error is $\operatorname{Var}\theta_N - g_N^\top\ell = P_N$;
+  then Theorem~\ref{thm:Blup_optimal} with no fixed effect.
+\end{proof}
+
+\begin{theorem}[Reading off the weights]\label{thm:Kalman_weights}
+  \lean{Credibility.Kalman.weight_eq_prod, Credibility.Kalman.weight_nonneg}
+  \leanok
+  \uses{def:Kalman_rec}
+  For $s < T$: $g_T(s) = k_s\,\Phi(s,T)\prod_{s<u<T}(1-k_u)$. If every $\varphi_t \ge 0$, every
+  weight is $\ge 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Kalman_rec}
+  Induction on $T$; the gains lie in $[0,1]$.
+\end{proof}
+
+\begin{remark}[Finding 103]
+  With one state dimension and $\varphi \ge 0$ the per-period weights are a discounted
+  credibility sequence, never negative. Negative weights (Finding 25, Pinquet 2020) need
+  $\varphi < 0$, a second state dimension (AR($p$)) or several cohorts; a level plus an AR(1)
+  shock on one series stayed nonnegative in 20\,000 random worlds (not proved).
+\end{remark}
+
+\begin{corollary}[AR(1) in its stationary law is the factor model's $\Gamma$]\label{cor:Kalman_ar1}
+  \lean{Credibility.Kalman.stateCovMat_eq_ar1}
+  \leanok
+  \uses{def:Kalman_cov, def:Factor_ar1}
+  With $\varphi_t = \varphi$ and $q_t = p_0(1-\varphi^2)$, $L_{ts} = p_0\varphi^{|t-s|}$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Kalman_step}
+  Constant variance by induction, then one step at a time.
+\end{proof}
