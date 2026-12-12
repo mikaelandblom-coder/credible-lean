@@ -458,7 +458,7 @@ quantities per cohort make both blocks matrices; reserving adds the pattern's er
 to $N$. Choosing cohorts builds no new $K$: it chooses which estimates enter it.
 Second moments suffice for the best linear predictor under squared error. They do not
 settle quantile or asymmetric loss, tail risk or capital, which need the distribution
-(Section~\ref{sec:beyond}).
+(Section~\ref{sec:beyond}; for the exponential loss see Section~\ref{sec:moments}).
 
 \paragraph{Bühlmann--Straub inside.}
 
@@ -1863,7 +1863,10 @@ the tariff carries a size factor), model the trend directly, as an offset in the
 (\hb{res:blup}{27}): it gains far more when the trend is there and has a visible price when it is
 not (\study{59}--\study{62}).
 
-The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{23}). An interval from the average error therefore covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%, whatever the noise law (\study{159}; under normal noise the coverage is a formula, in Lean). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) repair the average coverage, not the cohort's; no distribution-free interval given the level exists in general. Report the given-level error next to each cohort, and load for one-sided risk by the distance from the collective.
+The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{23}). An interval from the average error therefore covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%, whatever the noise law (\study{159}; under normal noise the coverage is a formula, in Lean). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) repair the average coverage, not the cohort's; no distribution-free interval given the level exists in general. Report the given-level error next to each cohort.
+
+\paragraph{One-sided loss.}
+When underpricing costs more than overpricing, second moments no longer settle the premium, but the blend still carries it. Under the exponential (LINEX) loss $e^{ae} - ae - 1$ on the shortfall (Varian 1975; Zellner 1986) and normal noise, the best loading for one cohort is its own bias $(1-w)(\theta_j - \mu)$ plus $\tfrac a2 w^2 D$, an oracle that needs $\theta_j$; averaged over normal levels the best linear premium is the blend plus $\tfrac a2$ times the average error $zD$, so an outlying cohort's underpricing is the price of not knowing its level and needs no level-dependent loading (\hb{res:linex}{24}, \study{160}). A loading that grows with the distance from the collective pays only when the levels are skewed. There the upper tail of the level law decides (\hb{res:linexTail}{25}): the expected loss of a premium with weight $w < 1$ on the cohort's mean is finite iff the levels have an exponential moment at $a(1-w)$, so with lognormal or Pareto levels every shrunk premium has infinite expected loss and no loading repairs it. Check the tail before using an exponential loss. With gamma levels and count data the loading is multiplicative: the Bayes premium is $\text{blend}\cdot g(a zD/\mu)$ with $g(c) = -\log(1-c)/c$ (the gamma--Poisson LINEX rule is classical; the credibility form and the heavy-tail criterion are new here; \study{161}).
 
 \watch
 \begin{itemize}
@@ -4417,6 +4420,14 @@ definitions or steps of a derivation.
   \item[Finding 105.] A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, and under normal noise the interval from the average error covers with probability $\Phi(c/\sqrt z - b) - \Phi(-c/\sqrt z - b)$, \hb{res:givenLevelRatio}{23} ·
     \lean{Credibility.Core.integral_sq_blend_given_level_ratio},
     \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le} (files \texttt{ObservedBest.lean}, \texttt{ObservedBestNormal.lean}).
+  \item[Finding 106.] Under LINEX loss and normal noise the best loading given the level is the cohort's bias plus $\tfrac a2 w^2 D$, and on average over normal levels the blend plus $\tfrac a2 zD$ is the best linear premium, \hb{res:linex}{24} ·
+    \lean{Credibility.LinexNormal.linex_given_level_le},
+    \lean{Credibility.LinexNormal.linex_average_le},
+    \lean{Credibility.LinexNormal.linex_excess_average_loading} (file \texttt{LinexNormal.lean}).
+  \item[Finding 107.] Without an exponential moment of the levels every shrunk premium has infinite expected LINEX loss; gamma levels with Poisson noise give the Bayes premium $\text{blend}\cdot g(a zD/\mu)$ and risk $a\mu(g-1)$, \hb{res:linexTail}{25} ·
+    \lean{Credibility.LinexMgf.not_integrable_linex_of_no_exp_moment},
+    \lean{Credibility.LinexGammaPoisson.linex_premium_blend},
+    \lean{Credibility.LinexGammaPoisson.bayesRisk_blend} (files \texttt{LinexMgf.lean}, \texttt{LinexGammaPoisson.lean}).
 \end{description}
 
 \section{Concept index}\label{app:index}

@@ -64,9 +64,9 @@ def latex(s):
             out.append(f'\\"{c}')
             i += 2
             continue
-        if nxt in ("\u0302", "\u0303"):
+        if nxt in ("\u0302", "\u0303", "\u0304"):
             base = UNI.get(c, c)
-            acc = r"\hat" if nxt == "\u0302" else r"\tilde"
+            acc = {"\u0302": r"\hat", "\u0303": r"\tilde", "\u0304": r"\bar"}[nxt]
             out.append(f"${acc}{{{base}}}$")
             i += 2
             continue

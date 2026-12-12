@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-12
+- "Given the levels": new paragraph "One-sided loss": under exponential (LINEX) loss the best loading given the level is the cohort's bias plus $\tfrac a2 w^2D$, and the blend plus $\tfrac a2 zD$ is best on average over normal levels; without an exponential moment of the levels every shrunk premium has infinite expected loss; gamma levels with count data give the multiplicative loading $g(a zD/\mu)$ (Findings 106, 107, S160, S161). The sentence "load for one-sided risk by the distance from the collective" is dropped: it holds only for skewed levels.
 - "Given the levels": a cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so an interval from the average MSE covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%; bootstrap and conformal intervals fix the average only (Finding 105, S159).
 - §8.4: new paragraph "Which estimation error: the reference class" (Mack vs the exact product form; Gisler's reading; one-year vs run-off). Citations only.
 - §8.4 "Ultimates as pricing data": the spurious shock from a pooled development pattern has the sign of the triangle's dependence (positive additive, negative chain-ladder), and its cost in a next-year price is about 3.5 times the reserving parameter error (paid example).
