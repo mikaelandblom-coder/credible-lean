@@ -3,7 +3,7 @@
 // Ratio X_jt = loss cost = 100 · indemnity / liability; volume w_jt = liability in $M. Cohorts = counties.
 // Question (owner, 2026-12-01): is there correlated noise between cohorts that a common year effect does not
 // explain (the thesis's within-period cross-cohort covariance; Hachemeister S85 and workers' comp S86 had none)?
-// Part 1: the pair estimator of the noise correlation (thesis §2.8, Model.qHat_unbiased; Poon & Lu 2015 Thm 4.5)
+// Part 1: the pair estimator of the noise correlation (thesis §2.8, Unequal.qHat_unbiasedMean; Poon & Lu 2015 Thm 4.5)
 //   ρ̂_jk = Q_jk / (σ̂_j σ̂_k ((T − 2) + S_jk²/(w_j w_k))),  Q_jk = Σ_t √(w_jt w_kt)(X_jt − X̄_j)(X_kt − X̄_k),
 // averaged over pairs by distance between county centroids, after removing a year effect (none / national /
 // per state; multiplicative index as in S86, additive as a check). Baseline: the same with each county's years

@@ -1768,7 +1768,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     plans and coverage levels (`runs/rma-prep.js`; sources, fields and centroids there; raw files gitignored in
     `data/rma/`). Ratio = loss cost, 100 · indemnity / liability; volume = liability ($M). 977 counties with
     ≥ $1M liability in every year (94% of corn liability), 36 states; national loss cost 2.0 (2016) to 22.4 (2012).
-    **Part 1** (`runs/rma-corn.js`): the thesis's pair estimator `ρ̂ᵢⱼ` (as `Model.qHat_unbiased`), averaged over
+    **Part 1** (`runs/rma-corn.js`): the thesis's pair estimator `ρ̂ᵢⱼ` (as `Unequal.qHat_unbiasedMean`), averaged over
     pairs by distance between county centroids, against a baseline with each county's years permuted (keeps the
     mechanical effect of removing a year index), SE with years as replicates. No year effect: 0.83 (< 50 km),
     0.34 (300–500), 0.01 (> 1200), the 2012 drought 40% of the near bin. National index divided out: 0.73, 0.55

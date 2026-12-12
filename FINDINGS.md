@@ -237,8 +237,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `1/(2-z)` for the pair alone); it has no simple general form. Deciding the
    merge from the same data (the winner's curse): Finding 43.
 7. **Estimation needs `T ≥ 2` and `J ≥ 2`; a typo in eq. (13).** The
-   §2.8 estimators (eq. (39)) are unbiased (`Estimation.sigRhoHat_unbiased`,
-   `tauHat_unbiased`, `KHat_unbiased`, *proved*), but the thesis never states
+   §2.8 estimators (eq. (39)) are unbiased (`Unequal.sigRhoHat_unbiasedMean`,
+   `tauHat_unbiasedMean`, `KHat_unbiasedMean`, *proved*), but the thesis never states
    the sample sizes they need. With `T = 1` the denominator of the
    `σ²ᵢⱼρᵢⱼ` estimator is `Sᵢⱼ - wᵢ*wⱼ*/Sᵢⱼ = 0` (`Sᵢⱼ = √(wᵢ₁wⱼ₁)`); with
    `J = 1` the denominator of `τ̂²` is `w** - w** = 0`. Bühlmann–Straub needs
@@ -265,8 +265,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    3-cohort pattern. One shared period `t` suffices if both cohorts are also
    observed elsewhere: the denominator is then
    `(wᵢ*wⱼ*/Sᵢⱼ)(1 − ωᵢ)(1 − ωⱼ) > 0`, which sharpens the `T ≥ 2` of Finding 7
-   (`Unequal.den_of_overlap_singleton`, `sigRhoHat_unbiased`,
-   `tauHat_unbiased`, `KHat_unbiased`, *proved*).
+   (`Unequal.den_of_overlap_singleton`, `sigRhoHat_unbiasedMean`,
+   `tauHat_unbiasedMean`, `KHat_unbiasedMean`, *proved*).
 
 10. **Balance survives unequal lengths (new).** In the Bühlmann–Straub case
    (`σⱼₜ = σ/√wⱼₜ`, `ρᵢⱼ = δᵢⱼ`) with cohort `j` observed in `Tⱼ`, the
@@ -1052,7 +1052,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
 
 48. **corrBS's `ρ̂` is biased up by the low level of the `σ̃ⱼ²`, and fixing either changes nothing for the rates
    (new; proved: `VcW.sum_shrink_le_iff`, `sum_shrink_le`, `sum_sigTilde_le`, `rhoPooled_smul`, `rhoPooled_ge_levelMatched`).** With the true
-   σⱼ the pooled `ρ̂` is unbiased (`rhoPooled_unbiased`); the app plugs in `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̄²`. Two exact
+   σⱼ the pooled `ρ̂` is unbiased (`Unequal.rhoPooled_unbiasedMean`); the app plugs in `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̄²`. Two exact
    facts, in every draw: (a) `Σⱼ σ̃ⱼ² ≤ Σⱼ σ̂ⱼ²` iff `Σⱼ (1 − ζⱼ)(σ̂ⱼ² − σ̄²) ≥ 0` (the regions shrunk more are, on
    balance, the higher ones); it holds whenever `Wⱼ` is ordered like `σ̂ⱼ²` (Chebyshev's sum inequality), as the
    normal-theory `Wⱼ ∝ σ̂ⱼ⁴` is; (b) scaling every `σ̃ⱼ` by `λ` divides `ρ̂` by `λ²` and leaves every off-diagonal

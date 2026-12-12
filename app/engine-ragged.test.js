@@ -60,7 +60,7 @@ test('Floor: true K is exact in a ragged world (covariance of the means, floor M
   assert.ok(Math.abs(mean - exact) < 4 * se, `floor: simulated ${mean} vs exact ${exact} (se ${se})`);
 });
 
-test('σ̂ᵢⱼρᵢⱼ^ (eq. (39) with nᵢⱼ) is unbiased for the noise covariance in a ragged world (Unequal.sigRhoHat_unbiased)', () => {
+test('σ̂ᵢⱼρᵢⱼ^ (eq. (39) with nᵢⱼ) is unbiased for the noise covariance in a ragged world (Unequal.sigRhoHat_unbiasedMean)', () => {
   const world = E.makeWorld(RAGGED), K = E.trueK(world), r = E.rng(7), n = 20000, J = world.J;
   const mean = Array.from({ length: J }, () => new Array(J).fill(0)), m2 = Array.from({ length: J }, () => new Array(J).fill(0));
   for (let k = 0; k < n; k++) {

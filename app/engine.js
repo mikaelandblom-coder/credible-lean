@@ -1470,14 +1470,14 @@
     const steps = [
       { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'Σ̂ diagonal', formula: F.sigDiag, values: v, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-      { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_unbiased', note: 'unbiased; J(J−1)/2 pairs' },
+      { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; J(J−1)/2 pairs' },
     ];
     if (o.common) {
-      steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', lean: 'Credibility.Model.commonCovHat_unbiased', note: 'unbiased when every off-diagonal covariance is the same c' });
+      steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', note: 'unbiased when every off-diagonal covariance is the same c' });
     }
     steps.push(
-      { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', lean: o.common ? 'Credibility.Model.cHatCommon_unbiased' : 'Credibility.Model.cHat_unbiased', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
-      { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', lean: o.common ? 'Credibility.Model.tauHatCommon_unbiased' : 'Credibility.Model.tauHat_unbiased', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
+      { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', lean: o.common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
+      { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', lean: o.common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
     );
     if (proj) steps.push(projStep(proj));
     const dampProved = psd && diagPos && theta < 1, sigK = proj ? 'Σ̂⁺' : 'Σ̂';
@@ -1718,7 +1718,7 @@
       { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ², and ζⱼ ≤ (T − 1)/(T + 1) for any data`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
       { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
       ]),
-      { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
+      { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
       { name: 'τ̂²', formula: F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}` },
       { name: 'K̂', formula: F.vcK, values: [p.rho], badge: 'proved', lean: 'Credibility.Model.K_posDef', note: `K̂ ≻ 0 for any ρ̂ ∈ [0, 1): no damping, no θ; ρ̂ = ${p.rho.toFixed(3)}` },
       { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
@@ -2103,7 +2103,7 @@
         { name: 'σ̂ⱼ²', formula: F.vcSigma, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
         { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1' },
         { name: 'σ̃ⱼ²', formula: F.vcTilde, badge: 'not proved yet', gap: 'G1', rule: 'ζⱼ = 0 when β² = 0' },
-        { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Model.rhoPooled_unbiased', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ²; K̂’s off-diagonal does not see that level' },
+        { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ²; K̂’s off-diagonal does not see that level' },
         { name: 'τ̂²', formula: F.vcTau, badge: 'not proved yet', gap: 'G1', rule: `Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j; ${TAU_ZERO}` },
         { name: 'K̂', formula: F.vcK, badge: 'proved', lean: 'Credibility.Model.K_posDef', note: 'positive definite for any ρ̂ in [0, 1): no damping needed' },
         { name: 'b', formula: F.gls, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
@@ -2194,12 +2194,12 @@
     const steps = [
       { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
       { name: 'Σ̂ diagonal', formula: F.sigDiag, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-      { name: 'Σ̂ off-diagonal', formula: F.sigOff, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_unbiased', note: 'unbiased; one value per pair of regions' },
+      { name: 'Σ̂ off-diagonal', formula: F.sigOff, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; one value per pair of regions' },
     ];
-    if (common) steps.push({ name: 'common covariance', formula: F.common, badge: 'proved', lean: 'Credibility.Model.commonCovHat_unbiased', rule: 'use ĉ in place of every off-diagonal Σ̂ᵢⱼ below' });
+    if (common) steps.push({ name: 'common covariance', formula: F.common, badge: 'proved', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', rule: 'use ĉ in place of every off-diagonal Σ̂ᵢⱼ below' });
     steps.push(
-      { name: 'ĉⱼ', formula: F.cj, badge: 'proved', lean: common ? 'Credibility.Model.cHatCommon_unbiased' : 'Credibility.Model.cHat_unbiased' },
-      { name: 'τ̂²', formula: F.tau, badge: 'proved', lean: common ? 'Credibility.Model.tauHatCommon_unbiased' : 'Credibility.Model.tauHat_unbiased', rule: TAU_ZERO },
+      { name: 'ĉⱼ', formula: F.cj, badge: 'proved', lean: common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean' },
+      { name: 'τ̂²', formula: F.tau, badge: 'proved', lean: common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', rule: TAU_ZERO },
     );
     if (!common) steps.push({ name: 'Σ̂⁺ (nearest PSD)', formula: F.psdProj, badge: 'proved', lean: 'Credibility.ConeProjection.existsUnique_proj_posSemidef',
       rule: 'Σ̂⁺ = Σ̂ when Σ̂ is positive semidefinite; τ̂², ĉⱼ and the damping or taper rule keep Σ̂',

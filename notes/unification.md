@@ -171,8 +171,9 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   exceptions: `sigRhoHat` divides by `den`, a constant of `w`, and `rhoPooled` by the **given**
   `Σ σᵢσⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))`; only plugging *estimated* `σ̃ⱼ` there (the app) leaves the quadratic
   forms. `tauHat` needs only `w** − Σ wⱼ*²/w** ≠ 0` (`wall_sub_ne_zero`: `J ≥ 2`) and no symmetry of
-  `N` (`tau_alg`: `Σⱼ xⱼ(E dⱼ² − cⱼ) = τ²(1 − Σ xₖ²)` for any noise covariances). Each
-  `Unequal.*_unbiased` keeps its statement and is `unbiased_iff_mean` of the Core one;
+  `N` (`tau_alg`: `Σⱼ xⱼ(E dⱼ² − cⱼ) = τ²(1 − Σ xₖ²)` for any noise covariances). The
+  thesis form of each (`Unequal.*_unbiased`, `Model.*_unbiased`) was deleted in U1c: the thesis table is
+  `N = σσρ` (`unbiased_iff_mean`, `cov_eq_unequalCov`);
   `muCov_eq`: `Sᵢⱼ/(wᵢ*wⱼ*)·Nᵢⱼ = σ²ᵢⱼρᵢⱼ` (`σ2ρ_special`). `unbiased_dev` (any `σ`, not the
   special case) is untouched: its table is `M.cov` with general `σ`, not `unequalCov`.
   Lifted to `CoreHenderson`: `Core.cohortForm`, `sum_cohortForm_mul`, `sum_cohortForm`,
@@ -267,9 +268,11 @@ was read as "every existing theorem is frozen".
   `PROGRESS.md`; a step that grows them says why in its message.
 
 **Revised steps** (before U2):
-- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family and `Shock` done 2026-12-12):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation` and `Estimation` done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
-  `_unbiasedX`), `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` /
+  `_unbiasedX`), `Shock`, `UnequalEstimation` + `Estimation` (the `Unequal.*_unbiased` and
+  `Model.*_unbiased` twins are gone; `Model.unbiased_of_mean` takes a Core form at the thesis table
+  back to `Model.Unbiased` for `Hierarchical.lean` and `tauHatBS_unbiased_*` until U1d), `LayerEstimation` /
   `SliceEstimation` (drop the random-variable route; `withinS_unbiased` from the Core instance via
   `Core.UnbiasedMean.integral_eq`, as `lambdaHat_unbiased` already is), `Expectation` (delete
   `Model.UnbiasedMean`, `UnbiasedX`, `UnbiasedCov` if nothing needs the `J × T` form). Repoint

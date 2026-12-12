@@ -1396,7 +1396,7 @@ publisher site and was not read, so what follows is the thesis).* **It is the th
   Σ_u (X_iu − X̄_i)(X_ju − X̄_j)/(n − 1)` unbiased for `v_ij`. Thm 4.5 (with volumes): `Σ_u √(w_iu w_ju)
   (X_iu − X̄*_i)(X_ju − X̄*_j) / n*_ij` with any weights `p` in the means and `n*_ij = n − 2 +
   Σ_u √(w_iu w_ju) · Σ_v p_iv p_jv/√(w_iv w_jv) / (Σ p_i Σ p_j)`. With `p = w` this is
-  `n − 2 + S_ij²/(w_i· w_j·)`, our `E Q_ij` (handbook `res:pooled`, `Model.qHat_unbiased`), so our
+  `n − 2 + S_ij²/(w_i· w_j·)`, our `E Q_ij` (handbook `res:pooled`, `Unequal.qHat_unbiasedMean`), so our
   `σ̂²ρ̂_ij` (thesis §2.8, eqs. (37)–(41)) is theirs. They pool pairs by distance class (step covariogram), like
   our one common covariance `ĉ` per class; our pooled common *correlation* `ρ̂` and the per-pair
   count with unequal lengths `n_ij` (Finding 9) are not there. Choice of `p` "left open". Levels:

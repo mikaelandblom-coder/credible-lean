@@ -258,9 +258,8 @@ proved once for any symmetric $C$.
 
 \begin{corollary}[Estimation, \eqth{37}--\eqth{41}]\label{cor:estimation}
   \lean{Credibility.Model.unbiased_dev, Credibility.Model.a_special,
-        Credibility.Model.σ2ρ_special, Credibility.Model.sigRhoHat_unbiased,
-        Credibility.Model.cHat_unbiased, Credibility.Model.tauHat_unbiased,
-        Credibility.Model.KHat_unbiased, Credibility.Model.sigRhoHat_self}
+        Credibility.Model.σ2ρ_special, Credibility.Model.sigRhoHat_self,
+        Credibility.Model.unbiased_of_mean, Credibility.Model.toUnequal_muCov}
   \leanok
   \uses{def:estimators, def:unbiased, def:K}
   \begin{enumerate}
@@ -286,13 +285,13 @@ proved once for any symmetric $C$.
   The case $T_j = T$ of Lemmas~\ref{lem:U_unbiased_dev} and~\ref{lem:U_special}
   and Theorems~\ref{thm:U_unbiased} and~\ref{thm:U_sigRhoHat_self}: then
   $T_{ij} = T$, the count $n_{ij}$ is $T - 2$, and $T \ge 2$ makes every denominator
-  positive (Lemma~\ref{lem:U_estimators_full}).
+  positive (Lemma~\ref{lem:U_estimators_full}). The unbiasedness is the Core form of
+  Theorem~\ref{thm:U_core} at $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ (there is no separate
+  statement for the full model); \texttt{unbiased\_of\_mean} turns it into
+  \texttt{Model.Unbiased} for the estimators below.
 \end{proof}
 
 \begin{corollary}[One common covariance or correlation, PLAN G1]\label{cor:pooled}
-  \lean{Credibility.Model.qHat_unbiased, Credibility.Model.commonCovHat_unbiased,
-        Credibility.Model.rhoPooled_unbiased, Credibility.Model.cHatCommon_unbiased,
-        Credibility.Model.tauHatCommon_unbiased}
   \leanok
   \uses{def:estimators, lem:U_qHat, thm:U_pooled, lem:U_count, lem:U_estimators_full}
   With $Q_{ij} = \sum_t \sqrt{w_{it}w_{jt}}(\mu_{it}-\hmu_i)(\mu_{jt}-\hmu_j)$:

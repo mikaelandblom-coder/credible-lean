@@ -1,5 +1,5 @@
 // Purpose: conjecture + decide (G1c, Finding 48). Where does corrBS's ρ̂ bias come from, and does fixing it
-// move the rates? Part A: E ρ̂ − ρ with ρ̂'s denominator built from the true σⱼ (unbiased, rhoPooled_unbiased),
+// move the rates? Part A: E ρ̂ − ρ with ρ̂'s denominator built from the true σⱼ (unbiased, Unequal.rhoPooled_unbiasedMean),
 // the own σ̂ⱼ, the app's σ̃ⱼ, and the pooled σ̄; the level Σσ̃ⱼ²/Σσ̂ⱼ² and how often the sufficient (W ordered
 // like σ̂², VcW.sum_shrink_le) and exact (VcW.sum_shrink_le_iff) conditions hold. Part B: corrBS's MSE with
 // opts.rhoOwn (ρ̂ from the own σ̂ⱼ) and opts.sigLevel (σ̃ⱼ² rescaled to the σ̂ⱼ²'s average), paired.

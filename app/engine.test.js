@@ -123,7 +123,7 @@ test('Damping: K̂ ≻ 0 for every fitted draw, and for any θ < 1 when Σ̂ ⪰
     assert.ok(E.cholesky(K), `n=${n}, rank ${m}, θ=${th}`);
   }
 });
-test('Thesis τ̂², σ²ᵢⱼρᵢⱼ^ and K̂ are unbiased on average (Model.tauHat_unbiased, sigRhoHat_unbiased, KHat_unbiased)', () => {
+test('Thesis τ̂², σ²ᵢⱼρᵢⱼ^ and K̂ are unbiased on average (Unequal.tauHat_unbiasedMean, sigRhoHat_unbiasedMean, KHat_unbiasedMean)', () => {
   for (const params of [{ J: 6, T: 5, rho: 0.5 }, { J: 4, T: 3, rho: 0 }]) {
     const world = E.makeWorld(params), K = E.trueK(world), r = E.rng(9), n = 20000;
     const acc = { tau: [0, 0], s01: [0, 0], s00: [0, 0] };

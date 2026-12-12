@@ -101,7 +101,7 @@ state the hypotheses); the paper hid them. Nine mismatches, all fixed in the pap
 | § | Paper said | Lean has | Kind | Declaration |
 |---|---|---|---|---|
 | 5 | classical BS `τ̂²` unbiased in the uncorrelated case | also one common `σ`; biased with `σⱼ` per cohort | hidden hypothesis | `Model.tauHatBS_unbiased` (`_general`) |
-| 5 | unequal lengths: `T − 2` becomes a count per pair | each overlapping pair needs a positive denominator (two shared periods suffice) | hidden hypothesis | `Model.tauHat_unbiased` (Unequal), `den_pos_of_two_le` |
+| 5 | unequal lengths: `T − 2` becomes a count per pair | each overlapping pair needs a positive denominator (two shared periods suffice) | hidden hypothesis | `Unequal.tauHat_unbiasedMean` (Unequal), `den_pos_of_two_le` |
 | 5 | damping has an "exact worst-case price" | an upper bound, for equal correlations or via the eigenvalue range; sharpness only in a docstring | says more | `Core.linMse_damped_equicorr_le`, `Core.Estimates.damped_mse_le` |
 | 5 | `Wⱼ` has an exact unbiased correction | independent (i.i.d.) years, four moments, `T ≥ 4`, equal volumes; any volumes with the noise shape known up to two scales | hidden hypothesis | `VcW.integral_vcWCorr_equal`, `VcW.integral_vcWCorr` |
 | 5 | BS cross term negative for heavy-tailed levels, any volumes | first-order cross term, noise without excess kurtosis, one `σ²` per unit volume | hidden hypothesis | `Cumulants.crossTerm_bs_level_nonpos` |

@@ -8,8 +8,13 @@ with a cohort-dependent base variance `σⱼ²` and correlations `ρᵢⱼ`.
 
 Expectation and unbiasedness of quadratic estimators are in `Expectation.lean`.
 The thesis observes every cohort in every period: this is `Unequal` with `Tⱼ = T`
-(`toUnequal`), so the results below are corollaries of their twins in
-`UnequalEstimation.lean`.
+(`toUnequal`). Every estimator has one unbiasedness theorem, the `Core.UnbiasedMean` form at the
+thesis noise table in `UnequalEstimation.lean` (`Unequal.sigRhoHat_unbiasedMean`, `cHat_`,
+`tauHat_`, `KHat_`, `qHat_`, `commonCovHat_`, `rhoPooled_`, `cHatCommon_`, `tauHatCommon_`): with
+`Tⱼ = T` and `T ≥ 2` every denominator is nonzero (`toUnequal_den_ne`), and `J ≥ 2` makes
+`w** - Σⱼ wⱼ*²/w**` nonzero (`Unequal.wall_sub_ne_zero`). `unbiased_of_mean` takes such a form
+back to `Model.Unbiased` for the files that still use that notion (`tauHatBS_unbiased_*`,
+`Hierarchical.lean`).
 
 Data are indexed by `p = (j, t) : J × T`.
 -/
@@ -137,56 +142,36 @@ lemma toUnequal_sigRhoHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T →
   simp [sigRhoHat, Unequal.overlap, toUnequal]
   rfl
 
-omit [Fintype J] [DecidableEq J] in
-lemma toUnequal_qHat [Nonempty T] (X : J × T → ℝ) : M.toUnequal.qHat w X = qHat w X := by
-  funext i j; simp [Unequal.qHat, qHat, Unequal.overlap, toUnequal]; rfl
-
-variable {w} in
-omit [DecidableEq J] in
-lemma toUnequal_commonCovHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.commonCovHat w X = commonCovHat w X := by
-  simp only [Unequal.commonCovHat, M.toUnequal_sigRhoHat hw, commonCovHat]
-
-variable {w} in
-omit [DecidableEq J] in
-lemma toUnequal_rhoPooled [Nonempty T] (hw : ∀ j t, 0 < w j t) (sig : J → ℝ) (X : J × T → ℝ) :
-    M.toUnequal.rhoPooled w sig X = rhoPooled w sig X := by
-  simp only [Unequal.rhoPooled, M.toUnequal_qHat, rhoPooled,
-    M.toUnequal.count_of_full w hw (fun _ => rfl), M.toUnequal_sqrtSum, M.toUnequal_wtot]
-
-variable {w} in
-lemma toUnequal_cHatCommon [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.cHatCommon w X = cHatCommon w X := by
-  funext j
-  simp only [Unequal.cHatCommon, Unequal.sigCommon,
-    M.toUnequal_sigRhoHat hw, M.toUnequal_commonCovHat hw]; rfl
-
-variable {w} in
-lemma toUnequal_tauHatCommon [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.tauHatCommon w X = tauHatCommon w X := by
-  simp only [Unequal.tauHatCommon, Unequal.cHatCommon, Unequal.sigCommon,
-    M.toUnequal_sigRhoHat hw, M.toUnequal_commonCovHat hw]; rfl
-
 variable {w} in
 lemma toUnequal_tauHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
     M.toUnequal.tauHat w X = tauHat w X := by
   simp only [Unequal.tauHat, Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl
 
 variable {w} in
-lemma toUnequal_KHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.KHat w X = KHat w X := by
-  funext i j
-  simp only [Unequal.KHat, M.toUnequal_sigRhoHat hw, M.toUnequal_tauHat hw]; rfl
-
-variable {w} in
 omit [Fintype J] [DecidableEq J] in
-/-- With `T ≥ 2` every denominator `Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ` is positive. -/
-lemma toUnequal_den_pos [Nonempty T] (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T)
-    (i j : J) : (M.toUnequal.overlap i j).Nonempty → 0 < M.toUnequal.den w i j := fun _ =>
-  M.toUnequal.den_pos_of_two_le w hw (by simpa [Unequal.overlap, toUnequal] using hT)
+/-- With `T ≥ 2` every denominator `Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ` is nonzero. -/
+lemma toUnequal_den_ne [Nonempty T] (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.card T) :
+    ∀ i j, (M.toUnequal.overlap i j).Nonempty → M.toUnequal.den w i j ≠ 0 := fun _ _ _ =>
+  (M.toUnequal.den_pos_of_two_le w hw (by simpa [Unequal.overlap, toUnequal] using hT)).ne'
 
 variable {w} (sig : J → ℝ) (hw : ∀ j t, 0 < w j t) (hσ : ∀ j t, M.σ j t = sig j / √(w j t))
 include hw hσ
+
+/-- **The thesis model is the Core form at the thesis noise table.** With `σⱼₜ = σⱼ/√wⱼₜ` the
+covariance of `M` is `unequalCov` at `Nᵢⱼ = σᵢσⱼρᵢⱼ` (`Unequal.cov_eq_unequalCov`), so a
+`Core.UnbiasedMean` statement there (`Unequal.sigRhoHat_unbiasedMean`, `tauHat_unbiasedMean`, …)
+is `M.Unbiased`. -/
+theorem unbiased_of_mean [Nonempty T] {f : (J × T → ℝ) → ℝ} {θ : ℝ}
+    (h : Core.UnbiasedMean (Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2)
+      (oneMean J T) f θ) : M.Unbiased f θ :=
+  (M.toUnequal.unbiased_iff_mean sig hw hσ).2 h
+
+/-- The noise covariance of `μ̂ᵢ, μ̂ⱼ` at the thesis table is `σ²ᵢⱼρᵢⱼ` (eq. (37)): the value of the
+Core forms (`Unequal.sigRhoHat_unbiasedMean`, …) is the thesis value. -/
+lemma toUnequal_muCov [Nonempty T] (i j : J) :
+    M.toUnequal.muCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) i j = M.σ2 i j * M.ρ i j := by
+  have := M.toUnequal.muCov_eq sig hw hσ i j
+  rwa [M.toUnequal_σ2] at this
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- §2.8, from eq. (29): the special case still gives `aⱼₜ = wⱼₜ/wⱼ*`. -/
@@ -205,89 +190,6 @@ theorem σ2ρ_special (i j : J) :
   classical
   rw [← M.toUnequal_σ2, ← M.toUnequal_sqrtSum]
   exact M.toUnequal.σ2ρ_special sig hw hσ i j
-
-/-- Eq. (39), first line: `σ²ᵢⱼρᵢⱼ^` is unbiased. Needs `T ≥ 2`: with one
-period the denominator is `0`. -/
-theorem sigRhoHat_unbiased (hT : 2 ≤ Fintype.card T) (i j : J) :
-    M.Unbiased (fun X => sigRhoHat w X i j) (M.σ2 i j * M.ρ i j) := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  refine (M.toUnequal.sigRhoHat_unbiased sig hw hσ i j (M.toUnequal_den_pos hw hT i j)).congr
-    (fun X => by rw [M.toUnequal_sigRhoHat hw]) (by rw [toUnequal_σ2]; rfl)
-
-/-- `ĉⱼ` is unbiased for `cⱼ = Σᵢ (δᵢⱼ - wᵢ*/w**) σ²ᵢⱼρᵢⱼ`. -/
-theorem cHat_unbiased (hT : 2 ≤ Fintype.card T) (j : J) :
-    M.Unbiased (fun X => cHat w X j)
-      (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.cHat_unbiased sig hw hσ (M.toUnequal_den_pos hw hT) j).congr
-    (fun X => by simp only [Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl)
-    (by rw [toUnequal_σ2]; rfl)
-
-/-- PLAN G1: `E Qᵢⱼ = σᵢσⱼρᵢⱼ((T - 2) + Sᵢⱼ²/(wᵢ*wⱼ*))`. Needs a period (with none, `Qᵢⱼ = 0`). -/
-theorem qHat_unbiased [Nonempty T] (i j : J) :
-    M.Unbiased (fun X => qHat w X i j)
-      (sig i * sig j * M.ρ i j
-        * (((Fintype.card T : ℝ) - 2) + sqrtSum w i j ^ 2 / (wtot w i * wtot w j))) := by
-  refine (M.toUnequal.qHat_unbiased sig hw hσ i j).congr
-    (fun X => by rw [M.toUnequal_qHat]) ?_
-  rw [M.toUnequal.count_of_full w hw (fun _ => rfl), M.toUnequal_sqrtSum]; rfl
-
-/-- PLAN G1: with a common covariance `σ²ᵢⱼρᵢⱼ = c` for all `i ≠ j`, the average `ĉ` of the
-pair estimators (39) is unbiased for `c`. Needs `T ≥ 2` and `J ≥ 2`. -/
-theorem commonCovHat_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
-    {c : ℝ} (hc : ∀ i j, i ≠ j → M.σ2 i j * M.ρ i j = c) :
-    M.Unbiased (commonCovHat w) c := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.commonCovHat_unbiased sig hw hσ hJ (M.toUnequal_den_pos hw hT)
-    (fun i j h => by rw [toUnequal_σ2]; exact hc i j h)).congr
-    (fun X => by rw [M.toUnequal_commonCovHat hw]) rfl
-
-/-- PLAN G1: with a common correlation `ρᵢⱼ = r` for all `i ≠ j`, the pooled `ρ̂` with the true
-`σⱼ` in its denominator is unbiased for `r` (whenever that denominator is nonzero). -/
-theorem rhoPooled_unbiased [Nonempty T] {r : ℝ} (hρ : ∀ i j, i ≠ j → M.ρ i j = r)
-    (hD : ∑ p ∈ (univ : Finset J).offDiag, sig p.1 * sig p.2
-        * (((Fintype.card T : ℝ) - 2) + sqrtSum w p.1 p.2 ^ 2 / (wtot w p.1 * wtot w p.2)) ≠ 0) :
-    M.Unbiased (rhoPooled w sig) r := by
-  refine (M.toUnequal.rhoPooled_unbiased sig hw hσ hρ ?_).congr
-    (fun X => by rw [M.toUnequal_rhoPooled hw]) rfl
-  simpa only [M.toUnequal.count_of_full w hw (fun _ => rfl), M.toUnequal_sqrtSum,
-    M.toUnequal_wtot] using hD
-
-/-- PLAN G1: with a common covariance, `ĉⱼ` on the common-covariance table is unbiased for
-the same `cⱼ` as `ĉⱼ` itself. -/
-theorem cHatCommon_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
-    {c : ℝ} (hc : ∀ i j, i ≠ j → M.σ2 i j * M.ρ i j = c) (j : J) :
-    M.Unbiased (fun X => cHatCommon w X j)
-      (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.cHatCommon_unbiased sig hw hσ hJ (M.toUnequal_den_pos hw hT)
-    (fun i j h => by rw [toUnequal_σ2]; exact hc i j h) j).congr
-    (fun X => by rw [M.toUnequal_cHatCommon hw]) (by rw [toUnequal_σ2]; rfl)
-
-/-- PLAN G1: with a common covariance, `τ̂²` on the common-covariance table (every
-off-diagonal `σ²ᵢⱼρᵢⱼ^` replaced by `ĉ`) is unbiased. Needs `T ≥ 2` and `J ≥ 2`. -/
-theorem tauHatCommon_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
-    {c : ℝ} (hc : ∀ i j, i ≠ j → M.σ2 i j * M.ρ i j = c) :
-    M.Unbiased (tauHatCommon w) M.τ2 := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.tauHatCommon_unbiased sig hw hσ hJ (M.toUnequal_den_pos hw hT)
-    (fun i j h => by rw [toUnequal_σ2]; exact hc i j h)).congr
-    (fun X => by rw [M.toUnequal_tauHatCommon hw]) rfl
-
-/-- Eq. (39): `τ̂²` is unbiased. Needs `T ≥ 2` and `J ≥ 2`: with one cohort
-the denominator `w** - Σᵢ wᵢ*²/w**` is `0`. -/
-theorem tauHat_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) :
-    M.Unbiased (tauHat w) M.τ2 := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.tauHat_unbiased sig hw hσ hJ (M.toUnequal_den_pos hw hT)).congr
-    (fun X => by rw [M.toUnequal_tauHat hw]) rfl
-
-/-- Eq. (39), last line: `K̂ᵢⱼ` is unbiased for `Kᵢⱼ`. -/
-theorem KHat_unbiased (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) (i j : J) :
-    M.Unbiased (fun X => KHat w X i j) (M.K i j) := by
-  have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
-  exact (M.toUnequal.KHat_unbiased sig hw hσ hJ (M.toUnequal_den_pos hw hT) i j).congr
-    (fun X => by rw [M.toUnequal_KHat hw]) (by rw [toUnequal_K])
 
 omit hσ [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- Eq. (41): on the diagonal the estimator is the Bühlmann–Straub one,
@@ -328,10 +230,27 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
     simp only [tauHatBS, tauHat, sigHatBS, hself, mul_sub, sum_sub_distrib]
     field_simp
     ring
-  exact ((M.tauHat_unbiased sig hw hσ hT hJ).add
-    (((UnbiasedCov.sum univ fun j _ => (M.cHat_unbiased sig hw hσ hT j).const_mul (wtot w j)).add
+  -- The Core forms of `Unequal` at the full model (`Tⱼ = T`), at the thesis noise table.
+  have hden := M.toUnequal_den_ne hw hT
+  have hμ := M.toUnequal_muCov sig hw hσ
+  have hs : ∀ i j, M.Unbiased (fun X => sigRhoHat w X i j) (M.σ2 i j * M.ρ i j) := fun i j =>
+    M.unbiased_of_mean sig hw hσ
+      ((M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (hden i j)).congr
+        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (hμ i j))
+  have hc : ∀ j, M.Unbiased (fun X => cHat w X j)
+      (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := fun j =>
+    M.unbiased_of_mean sig hw hσ
+      ((M.toUnequal.cHat_unbiasedMean w hw _ _ hden j).congr
+        (fun X => by simp only [Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl)
+        (sum_congr rfl fun i _ => by rw [hμ, M.toUnequal_wtot, M.toUnequal_wall]))
+  have hτ : M.Unbiased (tauHat w) M.τ2 :=
+    M.unbiased_of_mean sig hw hσ
+      ((M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
+        (fun X => M.toUnequal_tauHat hw X) rfl)
+  exact (hτ.add
+    (((UnbiasedCov.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
       ((UnbiasedCov.sum univ fun j _ =>
-        (M.sigRhoHat_unbiased sig hw hσ hT j j).const_mul (wtot w j)).const_mul
+        (hs j j).const_mul (wtot w j)).const_mul
           (-(((Fintype.card J : ℝ) - 1) / Fintype.card J)))).const_mul _)).congr key rfl
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in

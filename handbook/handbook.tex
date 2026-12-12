@@ -859,9 +859,9 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   unbiased for $\tau^2$ and $\hat K_{ij}$ for $K_{ij}$. On the diagonal,
   $\widehat{\sigma^2_{jj}\rho_{jj}} = \hat\sigma_j^2/w_{j*}$ with the
   Bühlmann--Straub $\hat\sigma_j^2 = \frac{1}{T-1}\sum_t w_{jt}(\mu_{jt} - \hmu_j)^2$.
-  \lean{Credibility.Model.sigRhoHat_unbiased}
-  \lean{Credibility.Model.tauHat_unbiased}
-  \lean{Credibility.Model.KHat_unbiased}
+  \lean{Credibility.Unequal.sigRhoHat_unbiasedMean}
+  \lean{Credibility.Unequal.tauHat_unbiasedMean}
+  \lean{Credibility.Unequal.KHat_unbiasedMean}
   \lean{Credibility.Model.sigRhoHat_self}
   \lean{Credibility.Model.unbiased_dev}
 \end{result}
@@ -886,11 +886,10 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \]
   is unbiased for $\rho$. With unequal lengths, $T - 2$ becomes $n_{ij}$
   (Result~\ref{res:unequal_est}).
-  \lean{Credibility.Model.qHat_unbiased}
-  \lean{Credibility.Model.commonCovHat_unbiased}
-  \lean{Credibility.Model.tauHatCommon_unbiased}
-  \lean{Credibility.Model.rhoPooled_unbiased}
-  \lean{Credibility.Unequal.rhoPooled_unbiased}
+  \lean{Credibility.Unequal.qHat_unbiasedMean}
+  \lean{Credibility.Unequal.commonCovHat_unbiasedMean_of}
+  \lean{Credibility.Unequal.tauHatCommon_unbiasedMean}
+  \lean{Credibility.Unequal.rhoPooled_unbiasedMean}
 \end{result}
 \use Prefer one correlation to one covariance: with unequal volumes a common $c$ overshoots for large cohorts.
 \begin{caveat}
@@ -1404,9 +1403,9 @@ $\sigma^2_{ij}$ summed over the shared periods $T_i \cap T_j$.
   (all sums over the shared periods, except $w_{i*}$), provided each
   denominator is positive. It is when the pair shares at least two periods,
   and also with one shared period if both cohorts are observed elsewhere too.
-  \lean{Credibility.Unequal.sigRhoHat_unbiased}
-  \lean{Credibility.Unequal.tauHat_unbiased}
-  \lean{Credibility.Unequal.KHat_unbiased}
+  \lean{Credibility.Unequal.sigRhoHat_unbiasedMean}
+  \lean{Credibility.Unequal.tauHat_unbiasedMean}
+  \lean{Credibility.Unequal.KHat_unbiasedMean}
   \lean{Credibility.Unequal.den_pos_of_two_le}
   \lean{Credibility.Unequal.den_of_overlap_singleton}
   \lean{Credibility.Unequal.KHat_observed}
@@ -2805,7 +2804,7 @@ which has the details. The paper explains each where it belongs.
   \item[{8. Unequal lengths keep $K \succ 0$, under a weaker condition.}] Per period, the correlations of the cohorts observed then must be $\succeq 0$. Periods $\{1\}, \{1,2\}, \{2\}$ with $\rho_{12} = \rho_{23} = 0.9$, $\rho_{13} = -0.9$: $\rho$ indefinite, $K \succ 0$.
   \lean{Credibility.Unequal.K_posDef}
   \item[{9. The $T - 2$ becomes a per-pair count.}] $n_{ij} = |T_i \cap T_j| - \omega_i - \omega_j$; the naive $|T_i \cap T_j| - 2$ is biased unless the periods agree.
-  \lean{Credibility.Unequal.sigRhoHat_unbiased}
+  \lean{Credibility.Unequal.sigRhoHat_unbiasedMean}
   \lean{Credibility.Unequal.den_of_overlap_singleton}
   \item[{10. Balance survives unequal lengths.}] Bühlmann--Straub stays exposure-balanced; equal covariances with one disjoint pair force $c = 0$.
   \lean{Credibility.Unequal.balance}
