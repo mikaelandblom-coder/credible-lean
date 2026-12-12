@@ -858,6 +858,72 @@ are assumed, and the collective mean $m$ is a fixed number.
   Theorem~\ref{thm:Core_blend_given_level_ratio}.
 \end{proof}
 
+\begin{theorem}[Finding 106: the LINEX premium given the level, under normal noise]\label{thm:LinexNormal_given_level}
+  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  \lean{Credibility.LinexNormal.linex, Credibility.LinexNormal.linex_nonneg, Credibility.LinexNormal.linex_pos,
+        Credibility.LinexNormal.integral_exp_affine_gaussianReal,
+        Credibility.LinexNormal.integral_linex_given_level, Credibility.LinexNormal.linex_given_level_le}
+  \leanok
+  Let $\mathrm{linex}_a(e) = e^{ae} - ae - 1$, $\bar x \sim N(\theta, D)$, and price with
+  $w\bar x + (1-w)m + \ell$ for any weight $w$, fixed $m$ and loading $\ell$. Then
+  \[
+    \mathbb E\,\mathrm{linex}_a\bigl(\theta - w\bar x - (1-w)m - \ell\bigr)
+      = \tfrac{a^2}{2}w^2D + \mathrm{linex}_1\bigl(a(\ell^* - \ell)\bigr),\qquad
+    \ell^* = (1-w)(\theta - m) + \tfrac a2 w^2D,
+  \]
+  so $\ell^*$ is the best loading for this level (uniquely if $a \ne 0$), with loss $\tfrac{a^2}{2}w^2D$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The shortfall is $N\bigl((1-w)(\theta - m) - \ell,\ w^2D\bigr)$; the normal moment generating
+  function gives $e^{u} - u - 1 + \tfrac{a^2}{2}w^2D$ with $u = a(\ell^* - \ell)$, and
+  $e^u \ge 1 + u$ with equality only at $u = 0$.
+\end{proof}
+
+\begin{theorem}[Finding 106: the LINEX premium averaged over levels, under normal noise and levels]\label{thm:LinexNormal_average}
+  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  \lean{Credibility.LinexNormal.integral_linex_average, Credibility.LinexNormal.linex_average_le}
+  \leanok
+  \uses{thm:LinexNormal_given_level, def:bsZ}
+  Average the loss of Theorem~\ref{thm:LinexNormal_given_level} over levels $\theta \sim N(m, \tau^2)$:
+  it is $\tfrac{a^2}{2}V + \mathrm{linex}_1\bigl(a(\tfrac a2 V - \ell)\bigr)$ with
+  $V = (1-w)^2\tau^2 + w^2D$. With $\tau^2 + D > 0$ and $z = \tau^2/(\tau^2 + D)$,
+  $V = zD + (\tau^2 + D)(w - z)^2$, so the credibility weight with the loading $\tfrac a2 zD$
+  (half $a$ times the average MSE) is the best linear premium, with average loss $\tfrac{a^2}{2}zD$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The given-level loss is $e^{a(1-w)\theta + c} - a(1-w)\theta + \text{const}$; integrate with the
+  normal moment generating function, then $\mathrm{linex}_1 \ge 0$ and $V \ge zD$.
+\end{proof}
+
+\begin{theorem}[Finding 106: the cost of the average-case loading at a given level]\label{thm:LinexNormal_excess}
+  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  \lean{Credibility.LinexNormal.linex_excess_average_loading}
+  \leanok
+  \uses{thm:LinexNormal_given_level}
+  For the blend ($w = z$) with the average-case loading $\tfrac a2 zD$, the expected LINEX loss given
+  the level exceeds its minimum by
+  $\mathrm{linex}_1\bigl(a(1-z)(\theta - m - \tfrac a2 zD)\bigr)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Theorem~\ref{thm:LinexNormal_given_level} at both loadings;
+  $\ell^* - \tfrac a2 zD = (1-z)(\theta - m - \tfrac a2 zD)$.
+\end{proof}
+
+\begin{remark}[Finding 106: reading (study S160)]\label{rem:linex_given_level}
+  \uses{thm:LinexNormal_given_level, thm:LinexNormal_average, thm:LinexNormal_excess, thm:ObservedBestNormal_coverage}
+  The best loading for one cohort is its own bias $(1-z)(\theta - m)$ plus $\tfrac a2$ times its
+  error variance $z^2D$ (smaller than the average $zD$); it needs $\theta$, so no premium can use it.
+  Under normal levels the average-case loading $\tfrac a2 zD$ is already the best linear premium on
+  average, and a loading that grows with $\bar x - m$ (a larger weight) only moves expected loss from
+  the upper cohorts to the rest. The excess is zero at $\theta = m + \tfrac a2 zD$ and grows
+  exponentially above it. For the quantile (pinball) loss at level $\alpha$ the same picture holds
+  with $\ell^* = (1-z)(\theta - m) + z\sqrt D\,\Phi^{-1}(\alpha)$ and average-case loading
+  $\sqrt{zD}\,\Phi^{-1}(\alpha)$ (derived, not in Lean).
+\end{remark}
+
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
   \lean{Credibility.Core.sum_mul_sq_sub_eq, Credibility.Core.obpMean,
         Credibility.Core.condRisk_obpMean_le, Credibility.Core.sure_obpMean_le}

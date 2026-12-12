@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- [ ] Finding 106 (2026-12-12, `Credibility/LinexNormal.lean`, S160): ~l. 460 says second moments do not settle quantile or asymmetric loss; add that under normal noise and levels the LINEX premium is the blend plus `(a/2)·`average MSE (best on average among linear premiums), the best loading for one cohort is its bias plus `(a/2)z²D`, and a level-dependent loading pays only for skewed levels (S160). Next to Finding 105's given-levels paragraph; concordance entry.
 - Finding 103 (2026-12-12, `Credibility/Kalman.lean`): §10 "Time" (~l. 3815) calls the recursive Kalman form open; for one series with a one-dimensional AR(1)/random-walk shock and known mean it is now proved equal to the closed-form predictor, with error `P_N` and weights `≥ 0` for `φ ≥ 0`. Still open there: unknown mean, several cohorts, estimating `φ`, `q` with guarantees. Concordance entry.
 - Finding 104 (2026-12-12, `Credibility/KalmanMean.lean`): the unknown mean of §10 "Time" (~l. 3815) is now covered: the known-mean filter on data and on the constant, leftover weight on the GLS mean. Remove "unknown mean" from the open list; concordance entry.
 - ChatGPT review (2026-12-08, `paper/reviews/2026-12-08-chatgpt-review.md`): A1–A11 and B12 done 2026-12-08 (B12 left only the non-open Poon & Lu pp. and Riegel text). Part C is the owner's decision.

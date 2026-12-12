@@ -108,6 +108,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
 | 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
 | 105 | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
+| 106 | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2590,6 +2591,54 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `|x̄ⱼ − μ̂|`, not a wider symmetric interval. **Not claimed:** a distribution-free interval conditional on `θⱼ` (none
    exists in general: Barber et al. 2021, via Zhang & Tuoto); Reluga et al.'s 2–4% (needs a bias large against the
    noise); a closed form with estimated parameters. **Target.** Lean: the identity is proved, `Core.integral_sq_blend_given_level_ratio` (`ObservedBest.lean`); the normal-layer coverage formula in its own file
-   (`*Normal.lean`), Opus. **Next (log only, not chased):** LINEX/asymmetric-loss premium of the blend (loading `∝`
-   conditional variance), a conditional interval with estimated bias that keeps average coverage (selective-inference
-   style), levels with a heavy upper tail.
+   (`*Normal.lean`), Opus. **Next (log only, not chased):** LINEX/asymmetric-loss premium of the blend (done: Finding
+   106; the best loading given the level is the bias plus `(a/2)z²D`, not a multiple of the conditional variance, and
+   the "cure" above holds only under skewed levels), a conditional interval with estimated bias that keeps average
+   coverage (selective-inference style), levels with a heavy upper tail (S160: there the average-case LINEX loading
+   fails in the mean; a general statement is open).
+
+106. **The LINEX premium of the blend given the cohort's level: the best loading is the cohort's own bias plus
+   `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear premium on average, and
+   its excess at a given level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))` (proved under normal noise,
+   `Credibility/LinexNormal.lean`); a loading that grows with `|x̄ⱼ − μ̂|` pays only when the levels are skewed (S160,
+   numerical)** (2026-12-12, review lead L4, second step; → 105, 95; literature §10bt). **Setting.** As in Finding 105:
+   `x̄ ~ N(θ, D)`, a fixed collective mean `μ` (`m` in Lean), a linear premium `w x̄ + (1 − w)μ + ℓ` with any weight `w`
+   (the blend is `w = z = τ²/(τ² + D)`) and loading `ℓ`, and the LINEX loss `linex_a(e) = e^{ae} − ae − 1` on the
+   shortfall `e = θ − premium` (`a > 0`: underpricing costs exponentially, overpricing linearly; Varian 1975, Zellner
+   1986). **(b) Given the level** (`integral_linex_given_level`, `linex_given_level_le`): the shortfall is
+   `N((1 − w)(θ − μ) − ℓ, w²D)`, so `E linex_a = (a²/2)w²D + linex₁(a(ℓ* − ℓ))`, `ℓ* = (1 − w)(θ − μ) + (a/2)w²D`,
+   uniquely best for `a ≠ 0`. For the blend the best loading for this cohort is its **bias** `(1 − z)(θ − μ)` (signed,
+   linear in `ξ = (θ − μ)/τ`: `(1 − z)τξ`) **plus `a/2` times its error variance given the level `z²D`**, which is
+   smaller than the average `zD`. So the earlier note "loading `∝` the conditional variance" (Finding 105 "Next",
+   literature §10bt (4)) is not right given the level: the variance part shrinks and the bias part dominates. `ℓ*` needs
+   `θ`; it is an oracle. **(a) Averaged over levels `θ ~ N(μ, τ²)`** (`integral_linex_average`, `linex_average_le`):
+   `E linex_a = (a²/2)V + linex₁(a((a/2)V − ℓ))`, `V = (1 − w)²τ² + w²D = zD + (τ² + D)(w − z)²`, so among linear
+   premiums the credibility weight with the loading `(a/2)zD` (half `a` times the average MSE, what the core's MSE
+   gives) is best, with loss `(a²/2)zD`. Under normal levels this is also the Bayes premium among all premiums
+   (posterior `N(blend, zD)`, Zellner's posterior mean plus `(a/2)·`posterior variance; argued, not in Lean): **no
+   feasible premium, linear or not, beats it on average, and a loading that grows with `x̄ − μ̂` only moves expected
+   loss from the upper cohorts to the rest.** **The cost at a given level** (`linex_excess_average_loading`): using
+   `(a/2)zD` instead of `ℓ*` costs `linex₁(a(1 − z)(θ − μ − (a/2)zD))`: zero at `θ = μ + (a/2)zD`, about
+   `(a²(1 − z)²/2)(θ − μ)²` near it, exponential in `θ − μ` above it (checked by Monte Carlo in S160 at `ξ = −1, …, 3`:
+   0.54, 0.06, 0.14, 1.54, 6.09 against the formula's 0.54, 0.06, 0.14, 1.54, 6.09; `z = 0.385`, `a = 2`). **Quantile
+   (pinball) loss at level `α`** (derived by hand, not in Lean): given the level the best loading is
+   `(1 − z)(θ − μ) + z√D·Φ⁻¹(α)`, on average `√(zD)·Φ⁻¹(α)`; the average-case premium underprices a cohort with
+   probability `Φ(√((1 − z)/z)·ξ − Φ⁻¹(α)/√z)` (signed `ξ`; the one-sided twin of Finding 105's coverage formula),
+   `1 − α` only on average; for `α = 0.9`, `z = 0.385`, `ξ = 2.5` it is 86%. **Numerical** (S160, S159's worlds:
+   `J = 30`, `T = 3, 5, 10`, normal, lognormal and compound Poisson-gamma noise, fitted `σ²`, `τ²`, `a = 2`; mean LINEX
+   loss): with **normal levels** the average-case loading wins overall (`T = 5`: 0.57–0.67 against 1.29–1.47 for a
+   loading `(a/2)·`SURE estimate of the error given the level, 1.74–2.40 without shrinkage), and even in the extreme bin
+   (`ξ > 1.5`: 2.0–2.4 against 3.6–4.0), although it underprices 81–83% of the extreme cohorts against 60–70%; with
+   **S159's lognormal levels** (skewed) its mean loss explodes (5–160, carried by the extreme bin's 170–560 at `T = 5`; the
+   median is as low as the growing loading's), while the growing loading stays at 0.7–2.8 and no shrinkage at 0.9–3.6. So the
+   loading that grows with `|x̄ⱼ − μ̂|` (S159's "cure") is a fix for **skewed levels**, not for one-sided loss as such;
+   central and low cohorts pay for it (overpricing `+0.41` to `+0.60` against `+0.25` to `+0.27` at `T = 5`, central bin).
+   **For practice:** with roughly symmetric levels keep the blend and load it by `a/2` times the average MSE; an outlying
+   cohort's underpricing is then the price of not knowing its level and does not call for a level-dependent loading.
+   When levels are skewed (loss ratios with a long upper tail), the normal-level optimality fails and a loading that
+   grows with the distance from the collective (or a fit on a skewed level law) is worth its cost. **Against the
+   literature** (§10bt): the Bayes LINEX premium as posterior mean plus `(a/2)·`posterior variance is Zellner (1986); new
+   here are the given-level decomposition (bias plus conditional variance), the exact excess of the average-case loading
+   and the machine-checked statements. **Not claimed:** a feasible level-dependent premium that is optimal for skewed
+   levels (a general statement for heavy upper tails is open, Finding 105 "Next"); estimated parameters in the Lean
+   statements; the pinball case in Lean.
