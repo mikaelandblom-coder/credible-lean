@@ -283,45 +283,106 @@ lemma zeroSumSolve_sum_smul (K : Matrix J J ℝ) (v : J → ℝ) (r : J → J �
       show zeroSumSolve K (v a • r a) = v a • zeroSumSolve K (r a) from by
         simpa using zeroSumSolve_smul K (v a) (r a)]
 
+/-- Jensen for the `K`-norm with nonnegative weights `w` of any total: `‖Σⱼ wⱼaⱼ‖²_K ≤
+(Σⱼ wⱼ)·Σⱼ wⱼ‖aⱼ‖²_K`. (Centre at `c = m/Σw`: `Σⱼ wⱼ‖aⱼ - c‖²_K = Σⱼ wⱼ‖aⱼ‖²_K - ‖m‖²_K/Σw`.) -/
+lemma quad_sum_smul_le (hK : K.PosDef) (w : J → ℝ) (hw : ∀ j, 0 ≤ w j) (a : J → J → ℝ) :
+    (∑ j, w j • a j) ⬝ᵥ (K *ᵥ ∑ j, w j • a j)
+      ≤ (∑ j, w j) * ∑ j, w j * (a j ⬝ᵥ (K *ᵥ a j)) := by
+  have hpsd : ∀ x : J → ℝ, 0 ≤ x ⬝ᵥ (K *ᵥ x) := fun x => by
+    have := hK.posSemidef.dotProduct_mulVec_nonneg x
+    simpa using this
+  have hsym : ∀ x y : J → ℝ, x ⬝ᵥ (K *ᵥ y) = y ⬝ᵥ (K *ᵥ x) := fun x y => by
+    rw [dotProduct_mulVec_comm_of_isHermitian hK.isHermitian x y, dotProduct_comm]
+  set s := ∑ j, w j with hs
+  set m : J → ℝ := ∑ j, w j • a j with hm
+  rcases (Finset.sum_nonneg fun j _ => hw j : 0 ≤ s).eq_or_lt with h0 | hpos
+  · have hw0 : ∀ j, w j = 0 := fun j =>
+      (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => hw j)).1 h0.symm j (Finset.mem_univ j)
+    have hm0 : m = 0 := by simp [hm, hw0]
+    rw [hm0, show s = 0 from h0.symm]; simp
+  · set c : J → ℝ := s⁻¹ • m with hc
+    have hKm : K *ᵥ m = ∑ j, w j • (K *ᵥ a j) := by
+      rw [hm, mulVec_sum]; simp only [mulVec_smul]
+    have e2 : ∑ j, w j * (c ⬝ᵥ (K *ᵥ a j)) = c ⬝ᵥ (K *ᵥ m) := by
+      rw [hKm, dotProduct_sum]
+      simp only [dotProduct_smul, smul_eq_mul]
+    have e1 : ∀ j, (a j - c) ⬝ᵥ (K *ᵥ (a j - c))
+        = a j ⬝ᵥ (K *ᵥ a j) - 2 * (c ⬝ᵥ (K *ᵥ a j)) + c ⬝ᵥ (K *ᵥ c) := fun j => by
+      simp only [mulVec_sub, dotProduct_sub, sub_dotProduct, hsym (a j) c]; ring
+    have key : ∑ j, w j * ((a j - c) ⬝ᵥ (K *ᵥ (a j - c)))
+        = ∑ j, w j * (a j ⬝ᵥ (K *ᵥ a j)) - 2 * (c ⬝ᵥ (K *ᵥ m)) + s * (c ⬝ᵥ (K *ᵥ c)) := by
+      simp only [e1, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        ← Finset.sum_mul]
+      have : ∑ j, w j * (2 * (c ⬝ᵥ (K *ᵥ a j))) = 2 * (c ⬝ᵥ (K *ᵥ m)) := by
+        rw [← e2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+      rw [this]
+    have hcm : c ⬝ᵥ (K *ᵥ m) = s⁻¹ * (m ⬝ᵥ (K *ᵥ m)) := by
+      rw [hc, smul_dotProduct, smul_eq_mul]
+    have hcc : c ⬝ᵥ (K *ᵥ c) = s⁻¹ ^ 2 * (m ⬝ᵥ (K *ᵥ m)) := by
+      rw [hc, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]; ring
+    have hnn : 0 ≤ ∑ j, w j * ((a j - c) ⬝ᵥ (K *ᵥ (a j - c))) :=
+      Finset.sum_nonneg fun j _ => mul_nonneg (hw j) (hpsd _)
+    rw [key, hcm, hcc] at hnn
+    have hss : s * (s⁻¹ ^ 2 * (m ⬝ᵥ (K *ᵥ m))) = s⁻¹ * (m ⬝ᵥ (K *ᵥ m)) := by
+      field_simp
+    have h1 : s⁻¹ * (m ⬝ᵥ (K *ᵥ m)) ≤ ∑ j, w j * (a j ⬝ᵥ (K *ᵥ a j)) := by
+      rw [hss] at hnn; linarith
+    have h2 := mul_le_mul_of_nonneg_left h1 hpos.le
+    rwa [← mul_assoc, mul_inv_cancel₀ hpos.ne', one_mul] at h2
+
+/-- The total's first-order price is the `K`-norm of `Σⱼ vⱼ uⱼ`, `uⱼ = Q(ΔLⱼ - ΔK d*ⱼ)`. -/
+lemma totalPrice_eq_quad [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ) (v : J → ℝ) :
+    totalPrice K L v ΔK ΔL
+      = (∑ j, v j • zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j))
+          ⬝ᵥ (K *ᵥ ∑ j, v j • zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j)) := by
+  have hrv : totalCov ΔL v - ΔK *ᵥ totalWeight K L v
+      = ∑ j, v j • (ΔL j - ΔK *ᵥ blupWeight K L j) := by
+    simp only [totalCov, totalWeight, mulVec_sum, mulVec_smul, smul_sub, Finset.sum_sub_distrib]
+  rw [totalPrice, hrv, ← zeroSumSolve_quad hK, zeroSumSolve_sum_smul]
+
+/-- The cohort's first-order price is the `K`-norm of `uⱼ = Q(ΔLⱼ - ΔK d*ⱼ)`. -/
+lemma blupPrice_eq_quad [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
+    (ΔK ΔL : Matrix J J ℝ) :
+    blupPrice K L j ΔK ΔL
+      = zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j)
+          ⬝ᵥ (K *ᵥ zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j)) := by
+  rw [blupPrice, zeroSumSolve_quad hK]
+
 /-- **The total's first-order price is at most the share-weighted average of the cohorts'**
 (Jensen: `r ↦ rᵀQr = (Qr)ᵀK(Qr)` is convex and the total's `r` is `Σⱼ vⱼ rⱼ`). Constant `1`, no
 same-sign condition; it is sharp (`v = eⱼ`, or all `rⱼ` equal). -/
 theorem totalPrice_le_sum_blupPrice [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ)
     {v : J → ℝ} (hv0 : ∀ j, 0 ≤ v j) (hv : ∑ j, v j = 1) :
     totalPrice K L v ΔK ΔL ≤ ∑ j, v j * blupPrice K L j ΔK ΔL := by
-  set r : J → J → ℝ := fun j => ΔL j - ΔK *ᵥ blupWeight K L j with hr
-  set u : J → J → ℝ := fun j => zeroSumSolve K (r j) with hu
-  set m : J → ℝ := ∑ j, v j • u j with hm
-  have hrv : totalCov ΔL v - ΔK *ᵥ totalWeight K L v = ∑ j, v j • r j := by
-    simp only [totalCov, totalWeight, hr, mulVec_sum, mulVec_smul, smul_sub, Finset.sum_sub_distrib]
-  have hT : totalPrice K L v ΔK ΔL = m ⬝ᵥ (K *ᵥ m) := by
-    rw [totalPrice, hrv, ← zeroSumSolve_quad hK, zeroSumSolve_sum_smul]
-  have hC : ∀ j, blupPrice K L j ΔK ΔL = u j ⬝ᵥ (K *ᵥ u j) := fun j => by
-    rw [hu]; simp only; rw [zeroSumSolve_quad hK]; rfl
-  -- Σ vⱼ (uⱼ - m)ᵀK(uⱼ - m) = Σ vⱼ uⱼᵀKuⱼ - mᵀKm ≥ 0
-  have hpsd : ∀ x : J → ℝ, 0 ≤ x ⬝ᵥ (K *ᵥ x) := fun x => by
-    have := hK.posSemidef.dotProduct_mulVec_nonneg x
-    simpa using this
-  have hsym : ∀ x y : J → ℝ, x ⬝ᵥ (K *ᵥ y) = y ⬝ᵥ (K *ᵥ x) := fun x y => by
-    rw [dotProduct_mulVec_comm_of_isHermitian hK.isHermitian x y, dotProduct_comm]
-  have key : ∑ j, v j * ((u j - m) ⬝ᵥ (K *ᵥ (u j - m)))
-      = ∑ j, v j * (u j ⬝ᵥ (K *ᵥ u j)) - m ⬝ᵥ (K *ᵥ m) := by
-    have e1 : ∀ j, (u j - m) ⬝ᵥ (K *ᵥ (u j - m))
-        = u j ⬝ᵥ (K *ᵥ u j) - 2 * (m ⬝ᵥ (K *ᵥ u j)) + m ⬝ᵥ (K *ᵥ m) := fun j => by
-      simp only [mulVec_sub, dotProduct_sub, sub_dotProduct, hsym (u j) m]; ring
-    have e2 : ∑ j, v j * (m ⬝ᵥ (K *ᵥ u j)) = m ⬝ᵥ (K *ᵥ m) := by
-      have hKm : K *ᵥ m = ∑ j, v j • (K *ᵥ u j) := by
-        rw [hm, mulVec_sum]; simp only [mulVec_smul]
-      rw [hKm, dotProduct_sum]
-      simp only [dotProduct_smul, smul_eq_mul]
-    simp only [e1, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-      ← Finset.sum_mul, hv, one_mul]
-    have : ∑ j, v j * (2 * (m ⬝ᵥ (K *ᵥ u j))) = 2 * (m ⬝ᵥ (K *ᵥ m)) := by
-      rw [← e2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
-    rw [this]; ring
-  have hnn : 0 ≤ ∑ j, v j * ((u j - m) ⬝ᵥ (K *ᵥ (u j - m))) :=
-    Finset.sum_nonneg fun j _ => mul_nonneg (hv0 j) (hpsd _)
-  rw [hT]; simp only [hC]; linarith
+  have h := quad_sum_smul_le hK v hv0
+    (fun j => zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j))
+  rw [hv, one_mul] at h
+  rw [totalPrice_eq_quad hK]; simp only [blupPrice_eq_quad hK]; exact h
+
+/-- **Signed shares**: for `v` of any sign (e.g. a short position, a negative adjustment),
+`totalPrice ≤ (Σⱼ|vⱼ|)·Σⱼ|vⱼ|·blupPrice_j`: Jensen with weights `|vⱼ|` and signs absorbed into the
+`uⱼ` (the `K`-norm is even). The constant `Σ|vⱼ| ≥ 1` is the price of the signs; for `v ≥ 0` it is
+`1` (`totalPrice_le_sum_blupPrice`). -/
+theorem totalPrice_le_abs_mul_sum_blupPrice [Nonempty J] (hK : K.PosDef)
+    (L ΔK ΔL : Matrix J J ℝ) (v : J → ℝ) :
+    totalPrice K L v ΔK ΔL
+      ≤ (∑ j, |v j|) * ∑ j, |v j| * blupPrice K L j ΔK ΔL := by
+  set u : J → J → ℝ := fun j => zeroSumSolve K (ΔL j - ΔK *ᵥ blupWeight K L j) with hu
+  set σ : J → ℝ := fun j => if 0 ≤ v j then 1 else -1 with hσdef
+  have hσ : ∀ j, |v j| * σ j = v j := fun j => by
+    by_cases h : 0 ≤ v j
+    · simp [hσdef, h, abs_of_nonneg h]
+    · simp [hσdef, h, abs_of_neg (not_le.1 h)]
+  have hσ2 : ∀ j, σ j * σ j = 1 := fun j => by
+    by_cases h : 0 ≤ v j <;> simp [hσdef, h]
+  have h := quad_sum_smul_le hK (fun j => |v j|) (fun j => abs_nonneg _) (fun j => σ j • u j)
+  have hm : ∑ j, |v j| • (σ j • u j) = ∑ j, v j • u j := by
+    simp only [smul_smul, hσ]
+  have hq : ∀ j, (σ j • u j) ⬝ᵥ (K *ᵥ (σ j • u j)) = u j ⬝ᵥ (K *ᵥ u j) := fun j => by
+    rw [mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc,
+      hσ2, one_mul]
+  simp only [hm, hq] at h
+  rw [totalPrice_eq_quad hK]; simp only [blupPrice_eq_quad hK]; exact h
 
 end Core
 end Credibility

@@ -2480,5 +2480,6 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `J`, and no same-sign hypothesis (Jensen: `r ↦ rᵀQr = (Qr)ᵀK(Qr)` is convex, the total's `r` is `Σ vⱼrⱼ` because `Q` is
    linear). Sharp (`v = eⱼ`; all `rⱼ` equal). Numerics (20 000 random `K ≻ 0`, `ΔK`, `L`, `J ≤ 5`): max ratio 0.99999.
    The price of a total is therefore never worse than the average cohort's; the lower side has no bound (rⱼ of opposite
-   signs cancel, price → 0 while the cohorts' stay positive). Signed `v` (short positions): the constant is `(Σ|vⱼ|)²`
-   against the `|v|`-weighted average (numerically sharp, not in Lean).
+   signs cancel, price → 0 while the cohorts' stay positive). Signed `v` (short positions): `totalPrice ≤ (Σ|vⱼ|)·Σ|vⱼ|·blupPrice_j`, i.e. constant `(Σ|vⱼ|)²`
+   against the `|v|`-weighted average (Lean: `totalPrice_le_abs_mul_sum_blupPrice`, `quad_sum_smul_le`; needs no `Σv = 1`;
+   numerically sharp).

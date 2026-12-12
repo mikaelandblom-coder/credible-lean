@@ -1274,7 +1274,7 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve, lem:Core_totalWeight_basic}
+  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve, thm:Core_totalPrice_le_abs}
   $r_v = \sum_j v_jr_j$ with $r_j = \Delta L_j - \Delta K\ell^*_j$, $Q$ is linear, and
   $r^\top Qr = (Qr)^\top K(Qr)$ with $K \succ 0$: $\sum_j v_j u_j^\top Ku_j - m^\top Km
   = \sum_j v_j(u_j - m)^\top K(u_j - m) \ge 0$ for $u_j = Qr_j$, $m = \sum_j v_ju_j$.
@@ -1283,9 +1283,25 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
 \begin{remark}[Finding 102: total against cohorts]
   A bound ``$\le J\times$ the share-weighted average'' is true but loose: the right constant is $1$
   for non-negative shares (convexity of $r \mapsto r^\top Qr$), and it needs no same-sign
-  hypothesis. With signed shares $\sum_j v_j = 1$ the constant is $(\sum_j|v_j|)^2$ against the
-  $|v|$-weighted average (numerically sharp, unproved).
+  hypothesis. With signed shares the constant is $(\sum_j|v_j|)^2$ against the
+  $|v|$-weighted average (Theorem~\ref{thm:Core_totalPrice_le_abs}; numerically sharp).
 \end{remark}
+
+\begin{theorem}[Signed shares]\label{thm:Core_totalPrice_le_abs}
+  \lean{Credibility.Core.quad_sum_smul_le, Credibility.Core.totalPrice_eq_quad,
+        Credibility.Core.blupPrice_eq_quad, Credibility.Core.totalPrice_le_abs_mul_sum_blupPrice}
+  \leanok
+  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve}
+  For shares $v_j$ of any sign and any $\Delta K$, $\Delta L$:
+  $\mathrm{price}_v \le \bigl(\sum_j|v_j|\bigr)\sum_j|v_j|\,\mathrm{price}_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve}
+  With $u_j = Qr_j$ and $m = \sum_j v_ju_j = \sum_j|v_j|(\sigma_ju_j)$, $\sigma_j = \pm1$ the sign of
+  $v_j$: Cauchy--Schwarz in the $K$-norm, $\|m\|_K^2 \le (\sum_j|v_j|)\sum_j|v_j|\|\sigma_ju_j\|_K^2$,
+  and $\|\sigma_ju_j\|_K = \|u_j\|_K$.
+\end{proof}
 
 \section{The app's \texorpdfstring{$W_j$}{Wj}: the estimated variance of \texorpdfstring{$\hat\sigma_j^2$}{sigma-hat squared} (G1a, G1b)}
 
