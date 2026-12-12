@@ -25,7 +25,8 @@ or two are listed at the end.
   `K`, eqs. 21, 22, 26), `Weights` [B] (§2.5, eqs. 23–25), `Core` [B] (§2.5 at the `K`
   level, eq. 26; balance §2.9), `BalanceShift` [B] (the common balance shift loses at most the
   blend's price against the BLUP), `BalanceCost` [B] (the cost of balancing by one common shift), `BuhlmannStraub` [B] (§2.6, eqs. 28–30),
-  `TwoCohorts` [B] (§2.7, eq. 32), `Expectation` [D] (§2.8, expectation of quadratic
+  `TwoCohorts` [B] (§2.7, eq. 32), `CoreHenderson` [D] (Core level: unbiased quadratic estimators
+  and Henderson III / MINQUE for any `Cov y = Σₗ θₗVₗ`, mean `Xβ`; U1), `Expectation` [D] (§2.8, expectation of quadratic
   estimators), `Estimation` [D] (§2.8, eqs. 37–41), `Balance` [B] (§2.9).
 - One common covariance against unequal volumes: `CommonCov` [B] (Finding 56).
 - Unequal lengths `Tⱼ`: `Unequal` [A], `UnequalEstimation` [D], `UnequalMoments` [C].

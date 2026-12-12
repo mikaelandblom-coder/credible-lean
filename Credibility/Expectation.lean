@@ -1,4 +1,5 @@
 import Credibility.Model
+import Credibility.CoreHenderson
 
 /-!
 # Expectation of quadratic estimators (thesis §2.8)
@@ -15,7 +16,8 @@ matrix chosen for it (`Ecov_congr`), so an estimator has one expectation
 With fixed effects the mean is `Dβ` for a design `D` (`EcovMean`, `UnbiasedMean`): a form is
 unbiased for every `β` iff it vanishes on the column space of `D` (`ecovMean_eq_iff`). The
 one-mean case is the design with one column of ones (`unbiasedCov_iff_unbiasedMean`), so the
-linearity of `UnbiasedCov` is a corollary.
+linearity of `UnbiasedCov` is a corollary. `UnbiasedMean` is the Core's `Core.UnbiasedMean`
+(`CoreHenderson`, any index type) for data indexed by `J × T` (`unbiasedMean_iff_core`).
 
 The thesis is `C = obsCov`, eq. (16) (`Model.E`, `Model.Unbiased`); the
 hierarchical bridges (`Hierarchical.lean`) use other tables. `Moments.lean`
@@ -119,10 +121,15 @@ omit [DecidableEq J] [DecidableEq T] in
 /-- The expectation splits into the covariance part and the form at the means:
 `Σₚ,q QₚqCₚq + quad Q m`. -/
 lemma EcovMean_eq (m : J × T → ℝ) (Q : J × T → J × T → ℝ) :
-    EcovMean C m Q = ∑ p, ∑ q, Q p q * C p q + quad Q m := by
-  simp only [EcovMean, quad, mul_add, sum_add_distrib]
-  congr 1
-  exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+    EcovMean C m Q = ∑ p, ∑ q, Q p q * C p q + quad Q m :=
+  Core.EcovMean_eq C m Q
+
+omit [DecidableEq J] [DecidableEq T] in
+/-- **The table's unbiasedness is the Core's** (`Core.UnbiasedMean`, data indexed by
+`n = J × T`): the same definition. -/
+theorem unbiasedMean_iff_core {D : Matrix (J × T) B ℝ} {f : (J × T → ℝ) → ℝ} {θ : ℝ} :
+    UnbiasedMean C D f θ ↔ Core.UnbiasedMean C D f θ :=
+  Iff.rfl
 
 omit [DecidableEq J] [DecidableEq T] in
 /-- One mean `μ` is the constant mean vector. -/

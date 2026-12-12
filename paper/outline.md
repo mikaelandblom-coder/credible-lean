@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- U1 (2026-12-12, `Credibility/CoreHenderson.lean`): Henderson III / MINQUE is now one Core-level theorem (`Core.henderson_unbiased`, any `Cov y = Σₗ θₗVₗ`, mean `Xβ`); `Model.henderson_unbiased` is its `J × T` case. Concordance entry; where the paper calls the estimation of the factor table model-specific, say it is the generic estimator.
 - Finding 103 (2026-12-12, `Credibility/Kalman.lean`): §10 "Time" (~l. 3815) calls the recursive Kalman form open; for one series with a one-dimensional AR(1)/random-walk shock and known mean it is now proved equal to the closed-form predictor, with error `P_N` and weights `≥ 0` for `φ ≥ 0`. Still open there: unknown mean, several cohorts, estimating `φ`, `q` with guarantees. Concordance entry.
 - Finding 104 (2026-12-12, `Credibility/KalmanMean.lean`): the unknown mean of §10 "Time" (~l. 3815) is now covered: the known-mean filter on data and on the constant, leftover weight on the GLS mean. Remove "unknown mean" from the open list; concordance entry.
 - ChatGPT review (2026-12-08, `paper/reviews/2026-12-08-chatgpt-review.md`): A1–A11 and B12 done 2026-12-08 (B12 left only the non-open Poon & Lu pp. and Riegel text). Part C is the owner's decision.

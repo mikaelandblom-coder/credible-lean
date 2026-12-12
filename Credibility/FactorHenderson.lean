@@ -1,4 +1,5 @@
 import Credibility.FactorEstimation
+import Credibility.CoreHenderson
 import Credibility.ForMathlib.Matrix.Spectrum
 
 /-!
@@ -15,7 +16,9 @@ Distribution-free throughout.
   `θ` and `β`; MINQUE's `RVₖR` are such forms. Given `Γ = γΓ₀` the factor table is linear in a
   symmetric `A = γλλᵀ`, `C`, `s²`, `τ²` (`covG_zero_eq_shapeTable`). The shock fit's closed forms
   `Shock.CdiagHat`, `Shock.s2Hat` are Henderson III with particular forms (`A = 0`); they are not
-  yet derived from `Model.henderson_unbiased` (owner, 2026-11-21: at a third instance).
+  yet derived from `Model.henderson_unbiased` (owner, 2026-11-21: at a third instance). The
+  table's statements are the case `n = J × T` of the Core's (`CoreHenderson`,
+  `Core.henderson_unbiased`).
 * **When the system is nonsingular** (`Model.exists_hendersonMat_det_ne_zero_iff`): some forms
   give `det H ≠ 0` iff the basis tables are linearly independent; a dependent basis is singular
   for every choice of forms (`Model.hendersonMat_det_eq_zero`). So: a cohort with constant volume
@@ -81,40 +84,36 @@ noncomputable def henderson (Q V : L → Matrix (J × T) (J × T) ℝ) (X : J ×
 omit [DecidableEq L] in
 /-- A form is linear in its matrix: `quad (Σₖ cₖQₖ) = Σₖ cₖ quad Qₖ`. -/
 lemma quad_sum (c : L → ℝ) (Q : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) :
-    quad (fun p q => ∑ k, c k * Q k p q) X = ∑ k, c k * quad (Q k) X := by
-  simp only [quad, sum_mul, mul_sum]
-  symm
-  rw [sum_comm]
-  refine sum_congr rfl fun p _ => ?_
-  rw [sum_comm]
-  exact sum_congr rfl fun q _ => sum_congr rfl fun k _ => by ring
+    quad (fun p q => ∑ k, c k * Q k p q) X = ∑ k, c k * quad (Q k) X :=
+  Core.quad_sum c Q X
 
 omit [DecidableEq L] in
 /-- Regrouping `Σₚq (Σₖ cₖFₖ)ₚq (Σₘ bₘGₘ)ₚq` as `Σₖₘ cₖbₘ Σₚq (Fₖ)ₚq(Gₘ)ₚq`. -/
 lemma sum_lin_mul_lin (c b : L → ℝ) (F V : L → Matrix (J × T) (J × T) ℝ) :
     ∑ p, ∑ q, (∑ k, c k * F k p q) * (∑ m, b m * V m p q)
-      = ∑ k, ∑ m, c k * b m * ∑ p, ∑ q, F k p q * V m p q := by
-  calc _ = ∑ p, ∑ q, ∑ k, ∑ m, c k * b m * (F k p q * V m p q) :=
-        sum_congr rfl fun p _ => sum_congr rfl fun q _ => by
-          rw [sum_mul_sum]
-          exact sum_congr rfl fun k _ => sum_congr rfl fun m _ => by ring
-    _ = ∑ k, ∑ p, ∑ q, ∑ m, c k * b m * (F k p q * V m p q) :=
-        (sum_congr rfl fun p _ => sum_comm).trans sum_comm
-    _ = ∑ k, ∑ m, ∑ p, ∑ q, c k * b m * (F k p q * V m p q) :=
-        sum_congr rfl fun k _ =>
-          (sum_congr rfl fun p _ => sum_comm).trans sum_comm
-    _ = _ := by simp only [mul_sum]
+      = ∑ k, ∑ m, c k * b m * ∑ p, ∑ q, F k p q * V m p q :=
+  Core.sum_lin_mul_lin c b F V
 
 /-- `quad Q x = xᵀQx`. -/
 lemma quad_eq_dotProduct (Q : Matrix (J × T) (J × T) ℝ) (x : J × T → ℝ) :
-    quad Q x = x ⬝ᵥ (Q *ᵥ x) := by
-  simp only [quad, dotProduct, mulVec, mul_sum]
-  exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+    quad Q x = x ⬝ᵥ (Q *ᵥ x) :=
+  Core.quad_eq_dotProduct Q x
 
 /-- **Invariance**: a form with `QD = 0` vanishes at every mean `Dβ`. -/
 lemma quad_design_eq_zero {D : Matrix (J × T) B ℝ} {Q : Matrix (J × T) (J × T) ℝ}
-    (hQ : Q * D = 0) (β : B → ℝ) : quad Q (D *ᵥ β) = 0 := by
-  rw [quad_eq_dotProduct, mulVec_mulVec, hQ, zero_mulVec, dotProduct_zero]
+    (hQ : Q * D = 0) (β : B → ℝ) : quad Q (D *ᵥ β) = 0 :=
+  Core.quad_design_eq_zero hQ β
+
+omit [Fintype J] [Fintype T] [DecidableEq L] in
+/-- The table `Σₗ θₗVₗ` is the Core's `Core.linCov`. -/
+lemma linTable_eq_linCov (V : L → Matrix (J × T) (J × T) ℝ) (θ : L → ℝ) :
+    linTable V θ = Core.linCov V θ :=
+  rfl
+
+/-- Henderson III on the table is the Core's `Core.henderson`. -/
+lemma henderson_eq_core (Q V : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) :
+    henderson Q V X = Core.henderson Q V X :=
+  rfl
 
 /-- **Henderson III is unbiased** (Henderson 1953; Searle, Casella & McCulloch 1992, ch. 5):
 for a table linear in its parameters, invariant forms (`QₖD = 0`) and a nonsingular system
@@ -123,20 +122,8 @@ estimator is a quadratic form, distribution-free; it need not be nonnegative. -/
 theorem henderson_unbiased {Q V : L → Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
     (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (hendersonMat Q V).det) (θ : L → ℝ) (l : L) :
     UnbiasedMean (linTable V θ) D (fun X => henderson Q V X l) (θ l) := by
-  set Hi := (hendersonMat Q V)⁻¹ with hHi
-  refine ⟨fun p q => ∑ k, Hi l k * Q k p q, fun X => ?_, fun β => ?_⟩
-  · rw [quad_sum]
-    simp only [henderson, mulVec, dotProduct, ← hHi]
-  · rw [EcovMean_eq, quad_sum]
-    simp only [quad_design_eq_zero (hQ _), mul_zero, sum_const_zero, add_zero, linTable]
-    rw [sum_lin_mul_lin]
-    have h : ∑ k, ∑ m, Hi l k * θ m * ∑ p, ∑ q, Q k p q * V m p q
-        = (Hi *ᵥ (hendersonMat Q V *ᵥ θ)) l := by
-      simp only [mulVec, dotProduct, hendersonMat, of_apply]
-      exact sum_congr rfl fun k _ => by
-        rw [mul_sum]
-        exact sum_congr rfl fun m _ => by ring
-    rw [h, mulVec_mulVec, hHi, nonsing_inv_mul _ hH, one_mulVec]
+  simpa [unbiasedMean_iff_core, linTable_eq_linCov, henderson_eq_core] using
+    Core.henderson_unbiased hQ hH θ l
 
 
 /-! #### When is the system nonsingular? -/

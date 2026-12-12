@@ -57,7 +57,8 @@ proved once for any symmetric $C$.
         Credibility.Model.UnbiasedMean.unique, Credibility.Model.UnbiasedMean.congr,
         Credibility.Model.UnbiasedMean.add, Credibility.Model.UnbiasedMean.const_mul,
         Credibility.Model.UnbiasedMean.sum, Credibility.Model.UnbiasedMean.of_mul,
-        Credibility.Model.unbiasedMean_mul, Credibility.Model.unbiasedMean_diff_mul}
+        Credibility.Model.unbiasedMean_mul, Credibility.Model.unbiasedMean_diff_mul,
+        Credibility.Model.unbiasedMean_iff_core}
   \leanok
   \uses{def:unbiased_mean, lem:E_congr}
   A form $Q$ has expectation $\theta$ for all means $D\beta$ iff
@@ -76,6 +77,39 @@ proved once for any symmetric $C$.
   polarize with unit vectors: $\beta^\top A\beta = 0$ for all $\beta$ iff $A + A^\top = 0$.
   Uniqueness is Lemma~\ref{lem:E_congr} at $\beta = 0$; the rest as in
   Lemma~\ref{lem:unbiased_linear}.
+\end{proof}
+
+\begin{definition}[Fitting $K$: quadratic estimators at the level of $K$]\label{def:core_unbiased_mean}
+  \lean{Credibility.Core.quad, Credibility.Core.EcovMean, Credibility.Core.UnbiasedMean,
+        Credibility.Core.linCov, Credibility.Core.hendersonMat, Credibility.Core.henderson}
+  \leanok
+  Data $y$ indexed by any finite set, with $\mathbb{E}y = X\beta$ for a design $X$ and unknown
+  $\beta$, and covariance table $C$. A quadratic form $\sum_{p,q}Q_{pq}y_py_q$ has expectation
+  $\sum_{p,q}Q_{pq}(C_{pq} + m_pm_q)$ at means $m$ (only first and second moments); $f$ is
+  unbiased for $\theta$ if it is such a form with expectation $\theta$ for every $\beta$. For a
+  table linear in its parameters, $C = \sum_l\theta_lV_l$, and forms $Q_k$ (one per parameter),
+  Henderson III solves $H\hat\theta = (y^\top Q_ky)_k$ with
+  $H_{kl} = \sum_{p,q}(Q_k)_{pq}(V_l)_{pq}$. Definition~\ref{def:unbiased_mean} is the case of
+  the cells $p = (j, t)$ of the table.
+\end{definition}
+
+\begin{theorem}[Henderson III / MINQUE is unbiased, for any $K$ linear in its parameters]\label{thm:core_henderson_unbiased}
+  \lean{Credibility.Core.henderson_unbiased, Credibility.Core.EcovMean_eq,
+        Credibility.Core.quad_eq_dotProduct, Credibility.Core.quad_design_eq_zero,
+        Credibility.Core.quad_sum, Credibility.Core.sum_lin_mul_lin}
+  \leanok
+  \uses{def:core_unbiased_mean}
+  For any data with $\mathbb{E}y = X\beta$ and $\operatorname{Cov}y = \sum_l\theta_lV_l$: if the
+  forms are invariant, $Q_kX = 0$, and $H$ is nonsingular, every $\hat\theta_l$ is unbiased for
+  $\theta_l$, for every $\theta$ and every $\beta$ (Henderson 1953; Searle, Casella and
+  McCulloch 1992, ch.~5). MINQUE is the choice $Q_k = RV_kR$. The estimator need not be
+  nonnegative.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The expectation is $\sum_{p,q}Q_{pq}C_{pq}$ plus the form at the means, which vanishes since
+  $Q_kX = 0$. $\hat\theta_l$ is the form $\sum_k(H^{-1})_{lk}Q_k$, with expectation
+  $\sum_k(H^{-1})_{lk}(H\theta)_k = \theta_l$.
 \end{proof}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}

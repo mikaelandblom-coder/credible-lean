@@ -51,6 +51,7 @@ import Credibility.UltimateSE
 import Credibility.TwoCohorts
 import Credibility.Merging
 import Credibility.PreTestNormal
+import Credibility.CoreHenderson
 import Credibility.Expectation
 import Credibility.Estimation
 import Credibility.Unequal

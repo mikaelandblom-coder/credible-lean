@@ -81,6 +81,15 @@ level (no L² projections).
   corollary. Then, one per chat (Sonnet once the general statement exists): `Shock.CdiagHat`,
   `Shock.s2Hat`; `CrossedEstimation`; `LayerEstimation`, `SliceEstimation`;
   `UnequalEstimation`. A file whose estimator is not of that form gets a line saying why.
+  *Status 2026-12-12:* the generic statement is done: `Credibility/CoreHenderson.lean`
+  (`Core.quad`, `Core.EcovMean`, `Core.UnbiasedMean`, `Core.linCov`, `Core.henderson_unbiased`,
+  any finite index `n`); `Model.henderson_unbiased` is its `n = J × T` case, and
+  `Model.UnbiasedMean` is `Core.UnbiasedMean` by `Iff.rfl` (`Model.unbiasedMean_iff_core`).
+  Still under `Model` only: the linearity lemmas (`UnbiasedMean.add`, `.const_mul`, `.sum`,
+  `.congr`, `.unique`, `.of_mul`), `ecovMean_eq_iff`, `unbiasedMean_mul`, and the moment layer
+  (`integral_quad_of_mean`, `UnbiasedMean.integral_eq`); move them to `Core` before the
+  per-file chats that need a data index other than `J × T` (`LayerEstimation`,
+  `SliceEstimation`: cells × layers).
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

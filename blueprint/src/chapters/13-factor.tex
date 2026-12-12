@@ -1065,7 +1065,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   \lean{Credibility.Model.linTable, Credibility.Model.hendersonMat, Credibility.Model.henderson,
         Credibility.Model.minqueR, Credibility.Model.minqueForms}
   \leanok
-  \uses{def:unbiased_mean}
+  \uses{def:unbiased_mean, def:core_unbiased_mean}
   For a table $\sum_l\theta_lV_l$ and quadratic forms $Q_k$ (one per parameter), the system is
   $H_{kl} = \sum_{p,q}(Q_k)_{pq}(V_l)_{pq}$ and $\hat\theta = H^{-1}(X^\top Q_kX)_k$ (Henderson
   1953). MINQUE for a prior table $W$ (Rao 1971) takes $Q_k = RV_kR$,
@@ -1075,7 +1075,8 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \begin{lemma}[Forms are linear in their matrix]\label{lem:quad_sum}
   \lean{Credibility.Model.quad_sum, Credibility.Model.sum_lin_mul_lin,
         Credibility.Model.quad_eq_dotProduct, Credibility.Model.quad_design_eq_zero,
-        Credibility.Model.minqueR_mul}
+        Credibility.Model.minqueR_mul, Credibility.Model.linTable_eq_linCov,
+        Credibility.Model.henderson_eq_core}
   \leanok
   \uses{def:henderson}
   $X^\top(\sum_kc_kQ_k)X = \sum_kc_kX^\top Q_kX$; a form with $QD = 0$ vanishes at every mean
@@ -1083,7 +1084,9 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{lemma}
 \begin{proof}
   \leanok
-  Exchange sums; $(D\beta)^\top Q D\beta = (D\beta)^\top(QD)\beta$; $(D^\top W^{-1}D)^{-1}(D^\top W^{-1}D) = I$.
+  \uses{thm:core_henderson_unbiased}
+  The case $n = J\times T$ of Theorem~\ref{thm:core_henderson_unbiased}'s lemmas;
+  $(D^\top W^{-1}D)^{-1}(D^\top W^{-1}D) = I$.
 \end{proof}
 
 \begin{theorem}[Henderson III and MINQUE are unbiased]\label{thm:henderson_unbiased}
@@ -1096,9 +1099,9 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:quad_sum, thm:unbiased_mean}
-  $\hat\theta_l$ is the form $\sum_k(H^{-1})_{lk}Q_k$; its expectation is
-  $\sum_k(H^{-1})_{lk}(H\theta)_k = \theta_l$, the means drop out since $Q_kD = 0$.
+  \uses{thm:core_henderson_unbiased, lem:quad_sum, thm:unbiased_mean}
+  The case $n = J\times T$ of Theorem~\ref{thm:core_henderson_unbiased}; MINQUE's forms satisfy
+  $RV_kR\,D = 0$ since $RD = 0$.
 \end{proof}
 
 \begin{theorem}[Henderson III / MINQUE given the factor's shape]\label{thm:Factor_henderson}
