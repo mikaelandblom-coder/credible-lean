@@ -1,5 +1,5 @@
 name: Literature suggestion
-description: A paper that bears on the project. Open-access sources only.
+description: A paper that bears on the project. Any paper may be suggested; we keep references only, never copies.
 labels: ["literature"]
 body:
   - type: input
@@ -11,8 +11,8 @@ body:
   - type: input
     id: link
     attributes:
-      label: Open-access link
-      description: Preprint, thesis or repository. No library or publisher PDFs.
+      label: Link or DOI
+      description: A DOI or the publisher, preprint or repository page. Please do not attach the PDF.
     validations:
       required: true
   - type: textarea

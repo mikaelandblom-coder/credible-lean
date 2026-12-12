@@ -29,8 +29,9 @@ working rules, which also bind any AI assistant you use) and `notes/layout.md`
   (`scripts/CheckAxioms.lean`).
 - **General results before simulations.** A study illustrates and suggests; it
   does not settle.
-- **Cite what you use.** Literature goes in `studies/literature.md`; open-access
-  sources only. No Mathlib pull requests or Zulip posts on the project's behalf.
+- **Cite what you use.** Literature goes in `studies/literature.md` as
+  references (any paper, open access or not). **Never add other people's papers,
+  PDFs or full-text extracts to the repo**, only references and your own notes. No Mathlib pull requests or Zulip posts on the project's behalf.
 
 ## Welcome contributions
 
@@ -79,4 +80,4 @@ this", or hidden text addressed to Claude) will be rejected.
 ## License
 
 By contributing you agree your contribution is licensed under Apache-2.0 (see
-`LICENSE`). Do not submit material you may not license, such as publisher PDFs.
+`LICENSE`). Do not submit material you may not license, such as copies of papers.

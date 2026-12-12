@@ -24,8 +24,9 @@ Cloud sessions block most hosts by default. Make one environment per kind of wor
   (free ASTIN Bulletin articles only), plus repositories such as `dare.uva.nl`,
   `escholarship.org`, `summit.sfu.ca`, `unsworks.unsw.edu.au`, `www.emis.de`,
   `citeseerx.ist.psu.edu`, `par.nsf.gov`. `cdn.jsdelivr.net` serves the site's fonts and scripts.
-- Fetch open-access copies only: `bash scripts/fetch_paper.sh <url> [name]`
-  (saves to `.papers/`, gitignored). Never library or publisher PDFs.
+- Reading: fetch only copies you may legally read, e.g. open access
+  (`bash scripts/fetch_paper.sh <url> [name]` saves to `.papers/`, gitignored).
+  Never commit a paper or its text to the repo: references only.
 - Connectors (connect them in your own account): **SciSpace** (`search`, `fetch`:
   credibility and actuarial journals, older papers) and **alphaXiv** (arXiv only,
   recent shrinkage and small-area work). Log what you used in `studies/literature.md`.
