@@ -156,7 +156,7 @@ docstring has the details and Lean names.
   compiles what changed.
 - Prefer existing Mathlib lemmas: `exact?`, `apply?`, or grep in
   `.lake/packages/mathlib`.
-- Versions: Lean v4.36.0, Mathlib tag v4.36.0 (fc4f59e5, pinned 2026-12-12).
+- Versions: Lean v4.37.0-rc2, Mathlib master 7a77fffb (pinned 2026-12-12; tag v4.36.0 fc4f59e5 was the previous pin).
 
 ## When you close a `sorry` or log a finding
 Commit each closed `sorry` separately, with a short message, after:

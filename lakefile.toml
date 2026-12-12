@@ -12,9 +12,9 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-# Pinned to the Mathlib tag v4.36.0 (2026-12-12); to bump: edit rev, lean-toolchain, `lake update mathlib`
+# Pinned to Mathlib master 7a77fffb (2026-12-12, Lean v4.37.0-rc2); to bump: edit rev, lean-toolchain, `lake update mathlib`
 # (see CLAUDE.md). Bump deliberately — each bump invalidates the cache.
-rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+rev = "7a77fffb27086fe8135fc2091e59e0f65ec018e5"
 
 [[lean_lib]]
 name = "Credibility"
