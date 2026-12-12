@@ -179,9 +179,11 @@ To prove:
   future months. That is the reason for Step 1's general target.
 - **Step 1 applied:** the predictor and its MSE as one-line corollaries.
 - **Expected finding:** per-month weights can be negative, but not for an AR(1) `Γ` with `φ ≥ 0`
-  (Pinquet 2020: nonnegative generalized partial autocorrelations are a sufficient condition for
-  nonnegative weights, for one stationary scalar effect). The negative case needs `φ < 0`, a negative
-  AR(p) coefficient, or several cohorts.
+  (Pinquet 2020 gives sufficient conditions, nonnegative generalized partial autocorrelations, for
+  nonnegative weights, for one stationary scalar effect with unequal exposures; he does not impose
+  nonnegativity, and does not treat several cohorts or a vector state; see `studies/literature.md`
+  §10bs, Finding 103). The negative case needs `φ < 0`, a negative AR(p) coefficient, or several
+  cohorts.
 - **For the app:** the predictor has a Kalman-filter form (Zehnwirth 1985, valid without
   normality), so the app need not invert `K` over all cells. The Lean statement stays the
   closed form.
