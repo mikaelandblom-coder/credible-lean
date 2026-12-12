@@ -157,9 +157,37 @@ level (no L² projections).
   `Finset.sum_mul_sq_sub_noise_eq_pairs`, the weights `uₖuₗ/(2U²)` being pair weights, not cohort
   volumes of one estimand); the cohort-form pattern (`cohortForm`, `sum_cohort_pair`: a linear
   form on one cohort, and the double sum collapsing to that cohort) is the second instance, after
-  the local `hpair` in `Shock.unbiasedMean_res`; a third (check `UnequalEstimation`) lifts it to
-  `CoreHenderson`.
-  Next: the per-file chat above: `UnequalEstimation`.
+  the local `hpair` in `Shock.unbiasedMean_res`; the third is `UnequalEstimation` (seventh part),
+  where it is lifted to `CoreHenderson`.
+  *Seventh part, `UnequalEstimation`, 2026-12-12:* every estimator is of the form, with no exception:
+  the table is linear in `(N, τ²)` once the volumes `w` are known (`unequalCov_eq_linCov`; raw table
+  `unequalCov`, for **any** real noise table `N` and `τ²`, the thesis being `Nᵢⱼ = σᵢσⱼρᵢⱼ`,
+  `unbiased_iff_mean`) and the mean is one number (`oneMean`). Observed periods `Tⱼ ⊆ T` cost
+  nothing: the table lives on all of `J × T`, and the cohort forms (`aw`, `cRes`) have zero
+  coefficients outside `Tⱼ`. `qHat`, `sigRhoHat`, `cHat`, `commonCovHat`, `rhoPooled`, `tauHat`,
+  `KHat`, `sigCommon`, `cHatCommon`, `tauHatCommon` are `Core.UnbiasedMean (unequalCov w N τ²)
+  (oneMean J T)` on the data's own index (`qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`, …,
+  `tauHatCommon_unbiasedMean`); `Core.unbiasedMean_mul` is the only probabilistic step (a residual is
+  a cohort form with coefficients summing to zero, `unbiasedMean_res`). The ratios are not
+  exceptions: `sigRhoHat` divides by `den`, a constant of `w`, and `rhoPooled` by the **given**
+  `Σ σᵢσⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))`; only plugging *estimated* `σ̃ⱼ` there (the app) leaves the quadratic
+  forms. `tauHat` needs only `w** − Σ wⱼ*²/w** ≠ 0` (`wall_sub_ne_zero`: `J ≥ 2`) and no symmetry of
+  `N` (`tau_alg`: `Σⱼ xⱼ(E dⱼ² − cⱼ) = τ²(1 − Σ xₖ²)` for any noise covariances). Each
+  `Unequal.*_unbiased` keeps its statement and is `unbiased_iff_mean` of the Core one;
+  `muCov_eq`: `Sᵢⱼ/(wᵢ*wⱼ*)·Nᵢⱼ = σ²ᵢⱼρᵢⱼ` (`σ2ρ_special`). `unbiased_dev` (any `σ`, not the
+  special case) is untouched: its table is `M.cov` with general `σ`, not `unequalCov`.
+  Lifted to `CoreHenderson`: `Core.cohortForm`, `sum_cohortForm_mul`, `sum_cohortForm`,
+  `sum_cohort_pair` (from `CrossedEstimation`); `LineResiduals.cohortForm` is the same definition,
+  left alone (not an estimator file). **Open third instances, for a refactor chat (Opus: design):**
+  (a) the residual-product step now exists three times (`Shock`, `Model`, `Unequal`:
+  `unbiasedMean_res`, `sum_cRes`, `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`; `progress.py
+  --dupes` lists them): one lemma for tables of shape `[p.2 = q.2]·n(p.1, q.1, p.2) + L(p.1, q.1)`
+  and cohort forms with coefficients summing to zero would serve all three; (b) `Shock.sum_sq_lt_one`
+  and `Unequal.wall_sub_ne_zero` prove the same fact (`Σ xₖ² < 1`, shares of `J ≥ 2` cohorts).
+  This closes the per-file list of U1; open: the scalar `Estimation` / `BuhlmannStraub` estimators
+  as `Core.unbiasedMean_weighted_spread` corollaries (third part), and `Hierarchical.lean`'s
+  `unbiasedG_of` (not on the list; same form with group effects).
+  Next: U2.
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

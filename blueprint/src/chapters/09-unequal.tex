@@ -384,30 +384,34 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \begin{lemma}[The cross-product]\label{lem:U_qHat}
   \lean{Credibility.Unequal.qHat_unbiased, Credibility.Unequal.sigRhoHat_eq_qHat}
   \leanok
-  \uses{def:U_pooled, lem:U_unbiased_dev, lem:U_special}
+  \uses{def:U_pooled, lem:U_unbiased_dev, lem:U_special, thm:U_core}
   $\mathbb{E}Q_{ij} = \sigma_i\sigma_j\rho_{ij}\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)$,
   for every pair (no condition on $D_{ij}$).
 \end{lemma}
 \begin{proof}
   \leanok
-  Weight Lemma~\ref{lem:U_unbiased_dev} by $\sqrt{w_{it}w_{jt}}$ and sum over $T_{ij}$:
-  $\sqrt{w_{it}w_{jt}}\sigma_{it}\sigma_{jt} = \sigma_i\sigma_j$, the shares add up to
-  $n_{ij}$, and $S_{ij}\sigma^2_{ij}\rho_{ij} = S_{ij}^2\sigma_i\sigma_j\rho_{ij}/(w_{i*}w_{j*})$
-  (Lemma~\ref{lem:U_special}).
+  \uses{thm:U_core}
+  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:U_core}. (Weighting
+  Lemma~\ref{lem:U_unbiased_dev} by $\sqrt{w_{it}w_{jt}}$ and summing over $T_{ij}$ is the other
+  route: $\sqrt{w_{it}w_{jt}}\sigma_{it}\sigma_{jt} = \sigma_i\sigma_j$, the shares add up to
+  $n_{ij}$, and $S_{ij}\sigma^2_{ij}\rho_{ij} = S_{ij}^2\sigma_i\sigma_j\rho_{ij}/(w_{i*}w_{j*})$,
+  Lemma~\ref{lem:U_special}.)
 \end{proof}
 
 \begin{theorem}[Unbiasedness with unequal lengths]\label{thm:U_unbiased}
   \lean{Credibility.Unequal.sigRhoHat_unbiased, Credibility.Unequal.cHat_unbiased,
         Credibility.Unequal.tauHat_unbiased, Credibility.Unequal.KHat_unbiased}
   \leanok
-  \uses{def:U_estimators, lem:U_qHat, lem:U_special, lem:U_K_apply}
+  \uses{def:U_estimators, lem:U_qHat, lem:U_special, lem:U_K_apply, thm:U_core}
   If $D_{ij} > 0$ whenever $T_{ij} \ne \emptyset$, then
   $\widehat{\sigma^2_{ij}\rho_{ij}}$ is unbiased for $\sigma^2_{ij}\rho_{ij}$ and
   $\hat c_j$ for $c_j$; if moreover $J \ge 2$, then $\widehat{\tau^2}$ and $\hat K_{ij}$ are unbiased.
 \end{theorem}
 \begin{proof}
   \leanok
-  By Lemma~\ref{lem:U_qHat}, $\mathbb{E}Q_{ij} = \sigma_i\sigma_j\rho_{ij}(n_{ij} + S_{ij}^2/(w_{i*}w_{j*}))
+  \uses{thm:U_core}
+  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:U_core} (there for every noise
+  table and $\tau^2$). Directly: by Lemma~\ref{lem:U_qHat}, $\mathbb{E}Q_{ij} = \sigma_i\sigma_j\rho_{ij}(n_{ij} + S_{ij}^2/(w_{i*}w_{j*}))
   = D_{ij}\sigma^2_{ij}\rho_{ij}$ by Lemma~\ref{lem:U_special}. For
   $\widehat{\tau^2}$, $\mathbb{E}(\hmu_j - \sum_i v_i\hmu_i)^2
   = \sum_{ik}(\delta_{ij}-v_i)(\delta_{kj}-v_k)K_{ik}$ with $v_i = w_{i*}/w_{**}$,
@@ -421,7 +425,7 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
         Credibility.Unequal.sigCommon_unbiased, Credibility.Unequal.cHatCommon_unbiased,
         Credibility.Unequal.tauHatCommon_unbiased}
   \leanok
-  \uses{def:U_pooled, lem:U_qHat, thm:U_unbiased}
+  \uses{def:U_pooled, lem:U_qHat, thm:U_unbiased, thm:U_core}
   (a) If $J \ge 2$, $D_{ij} > 0$ whenever $T_{ij} \ne \emptyset$, and
   $\sigma^2_{ij}\rho_{ij} = c$ for all $i \ne j$, then $\hat c$ is unbiased for $c$, every
   entry of the common table for $\sigma^2_{ij}\rho_{ij}$, $\hat c_j^{\mathrm{com}}$ for $c_j$ and
@@ -431,12 +435,86 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \end{theorem}
 \begin{proof}
   \leanok
-  (a) Average Theorem~\ref{thm:U_unbiased} over the $J(J-1)$ pairs. The common table is then
+  \uses{thm:U_core}
+  The case $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ of Theorem~\ref{thm:U_core}. (a) Average Theorem~\ref{thm:U_unbiased} over the $J(J-1)$ pairs. The common table is then
   unbiased entry by entry, and $\widehat{\tau^2}^{\mathrm{com}}$ differs from $\widehat{\tau^2}$
   by $\sum_j w_{j*}(\hat c_j - \hat c_j^{\mathrm{com}})/D$, of expectation $0$. (b) Sum
   Lemma~\ref{lem:U_qHat} over the pairs: the numerator has expectation $r$ times the
   denominator. With $\tilde\sigma_j$ plugged in, $\hat\rho$ is a ratio of random
   quantities and (b) no longer applies.
+\end{proof}
+
+\begin{definition}[The table of the unequal-length data for any noise table]\label{def:U_cov}
+  \lean{Credibility.Unequal.unequalCov, Credibility.Unequal.unequalV,
+        Credibility.Unequal.unequalParam, Credibility.Unequal.aw, Credibility.Unequal.muCov}
+  \leanok
+  \uses{def:Unequal, def:core_unbiased_mean, def:U_count}
+  For volumes $w$, any real matrix $N$ (the noise table: the thesis has $N_{ij} = \sigma_i\sigma_j
+  \rho_{ij}$) and any real $\tau^2$, the table on the cells $(j, t)$ is
+  $[t = s]\,N_{ij}/\sqrt{w_{it}w_{js}} + \tau^2\delta_{ij}$. It is \emph{linear in the parameters}
+  $(N_{ij}, \tau^2)$ (the form Core's Henderson III is about), and the mean is one number (the design
+  of one column of ones). Cohort $j$ is observed only in $T_j$, but the table is defined on all cells:
+  the forms below put zero coefficients outside $T_j$. The cohort mean $\hmu_i = \sum_s a_{is}\mu_{is}$,
+  $a_{is} = w_{is}/w_{i*}$ on $T_i$ and $0$ elsewhere, has noise covariance
+  $\mathrm{cov}(\hmu_i, \hmu_j) - \tau^2\delta_{ij} = \tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij}$.
+\end{definition}
+
+\begin{theorem}[Every unequal-length estimator is an unbiased quadratic form, at the level of $K$]\label{thm:U_core}
+  \lean{Credibility.Unequal.unequalCov_eq_linCov, Credibility.Unequal.muHat_eq_aw,
+    Credibility.Unequal.sum_aw,
+    Credibility.Unequal.sum_aw_mul_aw, Credibility.Unequal.sum_cohort_unequalCov,
+    Credibility.Unequal.cRes, Credibility.Unequal.sum_cRes,
+    Credibility.Unequal.sum_cohortForm_cRes, Credibility.Unequal.unbiasedMean_res,
+    Credibility.Unequal.sum_cRes_mul, Credibility.Unequal.qHat_unbiasedMean,
+    Credibility.Unequal.sigRhoHat_unbiasedMean, Credibility.Unequal.cHat_unbiasedMean,
+    Credibility.Unequal.commonCovHat_unbiasedMean, Credibility.Unequal.rhoPooled_unbiasedMean,
+    Credibility.Unequal.tau_alg, Credibility.Unequal.den_ne,
+    Credibility.Unequal.wall_sub_ne_zero, Credibility.Unequal.tauHat_unbiasedMean,
+    Credibility.Unequal.KHat_unbiasedMean, Credibility.Unequal.commonCovHat_unbiasedMean_of,
+    Credibility.Unequal.sigCommon_unbiasedMean, Credibility.Unequal.cHatCommon_unbiasedMean,
+    Credibility.Unequal.tauHatCommon_unbiasedMean, Credibility.Unequal.cov_eq_unequalCov,
+    Credibility.Unequal.unbiased_iff_mean, Credibility.Unequal.muCov_eq,
+    Credibility.Core.cohortForm, Credibility.Core.sum_cohortForm_mul,
+    Credibility.Core.sum_cohortForm, Credibility.Core.sum_cohort_pair}
+  \leanok
+  \uses{def:U_cov, def:U_estimators, def:U_pooled, def:core_unbiased_mean, thm:core_unbiased_mean}
+  For every real noise table $N$ and every real $\tau^2$, with volumes $w > 0$, in the Core's sense
+  (Theorem~\ref{thm:core_unbiased_mean}) under the table of Definition~\ref{def:U_cov}:
+  \begin{itemize}
+    \item the residual products $(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j)$, $t \in T_{ij}$, and
+      $Q_{ij}$ have expectation $N_{ij}\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)$ (for $Q_{ij}$), and
+      $\widehat{\sigma^2_{ij}\rho_{ij}}$ has expectation $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij}$ whenever
+      $D_{ij} \ne 0$ or $T_{ij} = \emptyset$: the levels cancel inside a cohort;
+    \item $\hat c_j$, $\hat c$ (the average over $i \ne j$) and the pooled $\hat\rho$ with its given
+      denominator are sums and multiples of these, hence unbiased for the corresponding sums;
+    \item $\widehat{\tau^2}$ is unbiased for $\tau^2$ and $\hat K_{ij}$ for
+      $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} + \tau^2\delta_{ij}$, whenever $w_{**} - \sum_i w_{i*}^2/w_{**}
+      \ne 0$ (true for $J \ge 2$);
+    \item under a common noise covariance $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} = c$ for $i \ne j$ the
+      common table, $\hat c_j^{\mathrm{com}}$ and $\widehat{\tau^2}^{\mathrm{com}}$ are unbiased as in
+      Theorem~\ref{thm:U_pooled}.
+  \end{itemize}
+  For $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ and $\sigma_{jt} = \sigma_j/\sqrt{w_{jt}}$ the table is that
+  of the thesis model (Lemma~\ref{lem:U_special}: $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} =
+  \sigma^2_{ij}\rho_{ij}$), and these are the statements of Lemma~\ref{lem:U_qHat} and
+  Theorems~\ref{thm:U_unbiased} and~\ref{thm:U_pooled}. Nothing here is a non-form: $\hat\sigma^2\hat\rho$
+  divides by a constant of $w$, and $\hat\rho$ by the \emph{given} $\sum\sigma_i\sigma_j(\dots)$; only
+  plugging estimated $\tilde\sigma_j$ into the latter, as the app does, leaves the quadratic forms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_unbiased_mean}
+  A residual $\mu_{it} - \hmu_i$ is a linear form on one cohort whose coefficients ($\delta_{st} -
+  a_{is}$, zero outside $T_i$ except at $t$) sum to zero, so the levels and the mean drop out of a
+  product of two of them (Theorem~\ref{thm:core_unbiased_mean}, the product of two linear forms, the
+  first annihilating the design); what is left is the noise $[t = s]N_{ij}/\sqrt{w_{it}w_{js}}$, whose
+  sum over $s$ closes to $(1 - a_{it} - a_{jt})/\sqrt{w_{it}w_{jt}} + S_{ij}/(w_{i*}w_{j*})$ for
+  $t \in T_{ij}$ ($a_{is}a_{js}/\sqrt{w_{is}w_{js}} = \sqrt{w_{is}w_{js}}/(w_{i*}w_{j*})$ on $T_{ij}$,
+  zero off it). Weight by $\sqrt{w_{it}w_{jt}}$ and sum over $T_{ij}$. For $\widehat{\tau^2}$ the
+  form $\hmu_j - \sum_i v_i\hmu_i$ ($v_i = w_{i*}/w_{**}$) has coefficients summing to zero too, with
+  expectation $\sum_{k,l}(\delta_{kj} - v_k)(\delta_{lj} - v_l)(A_{kl} + \tau^2\delta_{kl})$,
+  $A_{kl} = \tfrac{S_{kl}}{w_{k*}w_{l*}}N_{kl}$; weighting by $v_j$ and subtracting $\sum_i(\delta_{ij} -
+  v_i)A_{ij}$ leaves $\tau^2(1 - \sum v_k^2)$ with no symmetry of $A$. The rest is linearity.
 \end{proof}
 
 \begin{lemma}\label{lem:U_observed}
