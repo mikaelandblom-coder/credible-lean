@@ -17,6 +17,11 @@ numbers here, as in the Core: `E[yₚy_q] = Cₚq + mₚm_q` is the definition (
   and `β`. MINQUE is the choice `Qₖ = RVₖR` (`Model.minque_unbiased`).
 
 `Model.henderson_unbiased` (the `J × T` table) is the case `n = J × T`.
+
+* **The residual step** (`unbiasedMean_res`) and, on given observed periods `obs j`, the cohort
+  means, `Qᵢⱼ` and `σ²ᵢⱼρᵢⱼ^` of eq. (39) for any table `[t = s]Nᵢⱼ/√(wᵢₜwⱼₛ) + Lᵢⱼ`
+  (`qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`): `Unequal` (`obs = Tⱼ`, `L = τ²δ`) and the
+  crossed `Model` (`obs = T`, crossed `L`) take theirs as corollaries.
 -/
 
 open Finset Matrix
@@ -524,5 +529,182 @@ theorem unbiasedMean_res {C : J × T → J × T → ℝ} (n : J → J → T → 
   rw [hL, add_zero]
   refine sum_congr rfl fun s _ => ?_
   simp only [mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true]
+
+section ObservedSets
+
+/-! ### The residual step on observed sets
+
+The cohort means and the weighted cross-products of eq. (39), for volumes `w` and observed
+periods `obs j ⊆ T` (`Unequal`: `Tⱼ`; `Model` and the crossed table: `obs j = T`), on any table of
+the shape of `unbiasedMean_res` with `n(i, j, s) = Nᵢⱼ/√(wᵢₛwⱼₛ)` and any level part `L`.
+`Unequal` and `Model` (`CrossedEstimation`) take their versions as corollaries. -/
+
+variable (obs : J → Finset T) (w : J → T → ℝ)
+
+omit [Fintype J] [DecidableEq J] in
+/-- `wⱼ* = Σ_{t∈Tⱼ} wⱼₜ`. -/
+def wtot (j : J) : ℝ := ∑ t ∈ obs j, w j t
+
+omit [Fintype J] [DecidableEq J] in
+/-- `Sᵢⱼ = Σ_{t∈Tᵢ∩Tⱼ} √(wᵢₜwⱼₜ)`. -/
+noncomputable def sqrtSum (i j : J) : ℝ := ∑ t ∈ obs i ∩ obs j, √(w i t * w j t)
+
+omit [Fintype J] [DecidableEq J] in
+/-- `μ̂ⱼ = Σ_{t∈Tⱼ} (wⱼₜ/wⱼ*) μⱼₜ`. -/
+noncomputable def muHat (X : J × T → ℝ) (j : J) : ℝ :=
+  ∑ t ∈ obs j, w j t / wtot obs w j * X (j, t)
+
+omit [Fintype J] [DecidableEq J] in
+/-- The weight of period `s` in `μ̂ᵢ`: `wᵢₛ/wᵢ*` on `Tᵢ`, `0` outside. -/
+noncomputable def aw (i : J) (s : T) : ℝ := if s ∈ obs i then w i s / wtot obs w i else 0
+
+omit [Fintype J] [DecidableEq J] in
+/-- The coefficients of the residual `X(i,t) - μ̂ᵢ`: `δₛₜ - aᵢₛ`. -/
+noncomputable def cRes (i : J) (t s : T) : ℝ := (if s = t then 1 else 0) - aw obs w i s
+
+omit [Fintype J] [DecidableEq J] in
+/-- The per-pair count `nᵢⱼ = |Tᵢⱼ| - Σ_{Tᵢⱼ} wᵢₜ/wᵢ* - Σ_{Tᵢⱼ} wⱼₜ/wⱼ*`. -/
+noncomputable def count (i j : J) : ℝ :=
+  (#(obs i ∩ obs j) : ℝ) - (∑ t ∈ obs i ∩ obs j, w i t) / wtot obs w i
+    - (∑ t ∈ obs i ∩ obs j, w j t) / wtot obs w j
+
+omit [Fintype J] [DecidableEq J] in
+/-- The denominator `Sᵢⱼ + nᵢⱼ wᵢ*wⱼ*/Sᵢⱼ` of the `σ²ᵢⱼρᵢⱼ` estimator. -/
+noncomputable def den (i j : J) : ℝ :=
+  sqrtSum obs w i j + count obs w i j * wtot obs w i * wtot obs w j / sqrtSum obs w i j
+
+omit [Fintype J] [DecidableEq J] in
+/-- `Qᵢⱼ = Σ_{t∈Tᵢⱼ} √(wᵢₜwⱼₜ)(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)`. -/
+noncomputable def qHat (X : J × T → ℝ) (i j : J) : ℝ :=
+  ∑ t ∈ obs i ∩ obs j, √(w i t * w j t) * (X (i, t) - muHat obs w X i) * (X (j, t) - muHat obs w X j)
+
+omit [Fintype J] [DecidableEq J] in
+/-- `σ²ᵢⱼρᵢⱼ^ = Qᵢⱼ / (Sᵢⱼ + nᵢⱼ wᵢ*wⱼ*/Sᵢⱼ)`. -/
+noncomputable def sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ := qHat obs w X i j / den obs w i j
+
+omit [Fintype J] [DecidableEq J] in
+lemma muHat_eq_aw (X : J × T → ℝ) (i : J) : muHat obs w X i = ∑ s, aw obs w i s * X (i, s) := by
+  simp only [muHat, aw, ite_mul, zero_mul]
+  rw [sum_ite_mem, univ_inter]
+
+omit [Fintype J] [DecidableEq J] in
+/-- The weights `aᵢₛ` sum to one. -/
+lemma sum_aw {i : J} (hi : wtot obs w i ≠ 0) : ∑ s, aw obs w i s = 1 := by
+  simp only [aw]
+  rw [sum_ite_mem, univ_inter, ← sum_div]
+  exact div_self hi
+
+omit [Fintype J] [DecidableEq J] in
+/-- `Σₛ aᵢₛaⱼₛ/√(wᵢₛwⱼₛ) = Sᵢⱼ/(wᵢ*wⱼ*)`: the noise factor of `cov(μ̂ᵢ, μ̂ⱼ)`. -/
+lemma sum_aw_mul_aw (hw : ∀ j t, 0 < w j t) (i j : J) :
+    ∑ s, aw obs w i s * aw obs w j s / √(w i s * w j s)
+      = sqrtSum obs w i j / (wtot obs w i * wtot obs w j) := by
+  have key : ∀ s, aw obs w i s * aw obs w j s / √(w i s * w j s)
+      = if s ∈ obs i ∩ obs j then √(w i s * w j s) / (wtot obs w i * wtot obs w j) else 0 :=
+    fun s => by
+    by_cases hs : s ∈ obs i ∩ obs j
+    · simp only [hs, ↓reduceIte]
+      have h1 := (mem_inter.mp hs).1
+      have h2 := (mem_inter.mp hs).2
+      have hr : 0 < √(w i s * w j s) := Real.sqrt_pos.mpr (mul_pos (hw i s) (hw j s))
+      have hr2 : √(w i s * w j s) ^ 2 = w i s * w j s := Real.sq_sqrt (mul_pos (hw i s) (hw j s)).le
+      simp only [aw, h1, h2, ↓reduceIte]
+      field_simp
+      rw [hr2]
+    · simp only [hs, ↓reduceIte]
+      rcases not_and_or.mp (fun h => hs (mem_inter.mpr h)) with h | h <;> simp [aw, h]
+  simp only [key]
+  rw [sum_ite_mem, univ_inter, ← sum_div]
+  rfl
+
+omit [Fintype J] [DecidableEq J] in
+/-- The residual coefficients sum to zero, so the levels and the mean drop out. -/
+lemma sum_cRes {i : J} (hi : wtot obs w i ≠ 0) (t : T) : ∑ s, cRes obs w i t s = 0 := by
+  simp only [cRes, sum_sub_distrib, sum_ite_eq', mem_univ, ite_true, sum_aw obs w hi, sub_self]
+
+lemma sum_cohortForm_cRes (i : J) (t : T) (X : J × T → ℝ) :
+    ∑ p, cohortForm i (cRes obs w i t) p * X p = X (i, t) - muHat obs w X i := by
+  rw [sum_cohortForm_mul, muHat_eq_aw]
+  simp only [cRes, sub_mul, sum_sub_distrib, ite_mul, one_mul, zero_mul, sum_ite_eq', mem_univ,
+    ite_true]
+
+omit [Fintype J] [DecidableEq J] in
+/-- The noise factor of `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)]` in closed form, for a shared period `t`. -/
+lemma sum_cRes_mul (hw : ∀ j t, 0 < w j t) (i j : J) {t : T} (ht : t ∈ obs i ∩ obs j) :
+    ∑ s, cRes obs w i t s * cRes obs w j t s / √(w i s * w j s)
+      = (1 - w i t / wtot obs w i - w j t / wtot obs w j) / √(w i t * w j t)
+        + sqrtSum obs w i j / (wtot obs w i * wtot obs w j) := by
+  have hit : aw obs w i t = w i t / wtot obs w i := by simp [aw, (mem_inter.mp ht).1]
+  have hjt : aw obs w j t = w j t / wtot obs w j := by simp [aw, (mem_inter.mp ht).2]
+  have key : ∀ s, cRes obs w i t s * cRes obs w j t s / √(w i s * w j s)
+      = (if s = t then (1 - aw obs w i t - aw obs w j t) / √(w i t * w j t) else 0)
+        + aw obs w i s * aw obs w j s / √(w i s * w j s) := fun s => by
+    by_cases hst : s = t
+    · subst hst
+      simp only [cRes, ↓reduceIte]
+      ring
+    · simp only [cRes, hst, ↓reduceIte]
+      ring
+  simp only [key, sum_add_distrib, sum_ite_eq', mem_univ, ite_true]
+  rw [sum_aw_mul_aw obs w hw, hit, hjt]
+
+/-- **`Qᵢⱼ` on observed sets**, for any table `C = [t = s]Nᵢⱼ/√(wᵢₜwⱼₛ) + Lᵢⱼ`:
+`E Qᵢⱼ = Nᵢⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))`; the level part and the mean cancel inside each cohort. -/
+theorem qHat_unbiasedMean (hw : ∀ j t, 0 < w j t) {C : J × T → J × T → ℝ} (N : Matrix J J ℝ)
+    (L : J → J → ℝ)
+    (hC : ∀ p q, C p q = (if p.2 = q.2 then N p.1 q.1 / √(w p.1 p.2 * w q.1 q.2) else 0)
+      + L p.1 q.1) (i j : J) :
+    UnbiasedMean C (oneMean J T) (fun X => qHat obs w X i j)
+      (N i j * (count obs w i j + sqrtSum obs w i j ^ 2 / (wtot obs w i * wtot obs w j))) := by
+  have hpos : ∀ k, ∀ t ∈ obs k, wtot obs w k ≠ 0 := fun k t ht =>
+    (sum_pos (fun s _ => hw k s) ⟨t, ht⟩).ne'
+  refine (UnbiasedMean.sum (obs i ∩ obs j) fun t ht =>
+    ((unbiasedMean_res (C := C) (i := i) (j := j) (d := cRes obs w j t) (fun i j s => N i j / √(w i s * w j s)) L
+      (fun p q => by rw [hC]; by_cases h : p.2 = q.2 <;> simp [h]) (sum_cRes obs w (hpos i t (mem_inter.mp ht).1) t)).const_mul √(w i t * w j t))).congr
+    (fun X => ?_) ?_
+  · simp only [qHat, ← sum_cohortForm_cRes obs w _ _ X, sum_cohortForm_mul]
+    exact sum_congr rfl fun t _ => by ring
+  have hS : ∀ t ∈ obs i ∩ obs j, √(w i t * w j t) * ∑ s, cRes obs w i t s * cRes obs w j t s
+        * (N i j / √(w i s * w j s))
+      = N i j * ((1 - w i t / wtot obs w i - w j t / wtot obs w j)
+          + √(w i t * w j t) * (sqrtSum obs w i j / (wtot obs w i * wtot obs w j))) :=
+    fun t ht => by
+    have hr : √(w i t * w j t) ≠ 0 := (Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))).ne'
+    have e : ∑ s, cRes obs w i t s * cRes obs w j t s * (N i j / √(w i s * w j s))
+        = N i j * ∑ s, cRes obs w i t s * cRes obs w j t s / √(w i s * w j s) := by
+      rw [mul_sum]; exact sum_congr rfl fun s _ => by ring
+    rw [e, sum_cRes_mul obs w hw i j ht]
+    field_simp
+  rw [sum_congr rfl hS, ← mul_sum, sum_add_distrib, ← sum_mul]
+  congr 1
+  simp only [count, sum_sub_distrib, sum_const, nsmul_eq_mul, mul_one, ← sum_div]
+  rw [show ∑ t ∈ obs i ∩ obs j, √(w i t * w j t) = sqrtSum obs w i j from rfl]
+  ring
+
+/-- **`σ²ᵢⱼρᵢⱼ^` on observed sets**, for any table `C = [t = s]Nᵢⱼ/√(wᵢₜwⱼₛ) + Lᵢⱼ`: unbiased for
+`(Sᵢⱼ/(wᵢ*wⱼ*)) Nᵢⱼ`, the covariance of the noise of `μ̂ᵢ, μ̂ⱼ`. Needs the denominator nonzero
+when `Tᵢⱼ ≠ ∅`. -/
+theorem sigRhoHat_unbiasedMean (hw : ∀ j t, 0 < w j t) {C : J × T → J × T → ℝ}
+    (N : Matrix J J ℝ) (L : J → J → ℝ)
+    (hC : ∀ p q, C p q = (if p.2 = q.2 then N p.1 q.1 / √(w p.1 p.2 * w q.1 q.2) else 0)
+      + L p.1 q.1) (i j : J) (hden : (obs i ∩ obs j).Nonempty → den obs w i j ≠ 0) :
+    UnbiasedMean C (oneMean J T) (fun X => sigRhoHat obs w X i j)
+      (sqrtSum obs w i j / (wtot obs w i * wtot obs w j) * N i j) := by
+  refine ((qHat_unbiasedMean obs w hw N L hC i j).const_mul (den obs w i j)⁻¹).congr
+    (fun X => by rw [sigRhoHat, div_eq_inv_mul]) ?_
+  rcases (obs i ∩ obs j).eq_empty_or_nonempty with hO | hO
+  · simp [count, sqrtSum, hO]
+  obtain ⟨t, ht⟩ := hO
+  have hden' := hden ⟨t, ht⟩
+  have hWi : wtot obs w i ≠ 0 := (sum_pos (fun s _ => hw i s) ⟨t, (mem_inter.mp ht).1⟩).ne'
+  have hWj : wtot obs w j ≠ 0 := (sum_pos (fun s _ => hw j s) ⟨t, (mem_inter.mp ht).2⟩).ne'
+  have hS : sqrtSum obs w i j ≠ 0 :=
+    (sum_pos (fun t _ => Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))) ⟨t, ht⟩).ne'
+  rw [inv_mul_eq_iff_eq_mul₀ hden']
+  simp only [den]
+  field_simp
+  ring
+
+end ObservedSets
 
 end Credibility.Core

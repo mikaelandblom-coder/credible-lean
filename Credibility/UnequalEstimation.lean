@@ -270,38 +270,20 @@ noncomputable def aw (i : J) (s : T) : ℝ := if s ∈ M.obs i then w i s / M.wt
 
 omit [Fintype J] [DecidableEq J] in
 /-- `μ̂ᵢ` is the form with coefficients `aᵢₛ`. -/
-lemma muHat_eq_aw (X : J × T → ℝ) (i : J) : M.muHat w X i = ∑ s, M.aw w i s * X (i, s) := by
-  simp only [muHat, aw, ite_mul, zero_mul]
-  rw [sum_ite_mem, univ_inter]
+lemma muHat_eq_aw (X : J × T → ℝ) (i : J) : M.muHat w X i = ∑ s, M.aw w i s * X (i, s) :=
+  Core.muHat_eq_aw M.obs w X i
 
 omit [Fintype J] [DecidableEq J] in
 /-- The weights `aᵢₛ` sum to one. -/
-lemma sum_aw {i : J} (hi : M.wtot w i ≠ 0) : ∑ s, M.aw w i s = 1 := by
-  simp only [aw]
-  rw [sum_ite_mem, univ_inter, ← sum_div]
-  exact div_self hi
+lemma sum_aw {i : J} (hi : M.wtot w i ≠ 0) : ∑ s, M.aw w i s = 1 :=
+  Core.sum_aw M.obs w hi
 
 omit [Fintype J] [DecidableEq J] in
 /-- `Σₛ aᵢₛaⱼₛ/√(wᵢₛwⱼₛ) = Sᵢⱼ/(wᵢ*wⱼ*)`: the noise factor of `cov(μ̂ᵢ, μ̂ⱼ)`. -/
 lemma sum_aw_mul_aw (hw : ∀ j t, 0 < w j t) (i j : J) :
     ∑ s, M.aw w i s * M.aw w j s / √(w i s * w j s)
-      = M.sqrtSum w i j / (M.wtot w i * M.wtot w j) := by
-  have key : ∀ s, M.aw w i s * M.aw w j s / √(w i s * w j s)
-      = if s ∈ M.overlap i j then √(w i s * w j s) / (M.wtot w i * M.wtot w j) else 0 := fun s => by
-    by_cases hs : s ∈ M.overlap i j
-    · simp only [hs, ↓reduceIte]
-      have h1 := (mem_inter.mp hs).1
-      have h2 := (mem_inter.mp hs).2
-      have hr : 0 < √(w i s * w j s) := Real.sqrt_pos.mpr (mul_pos (hw i s) (hw j s))
-      have hr2 : √(w i s * w j s) ^ 2 = w i s * w j s := Real.sq_sqrt (mul_pos (hw i s) (hw j s)).le
-      simp only [aw, h1, h2, ↓reduceIte]
-      field_simp
-      rw [hr2]
-    · simp only [hs, ↓reduceIte]
-      rcases not_and_or.mp (fun h => hs (mem_inter.mpr h)) with h | h <;> simp [aw, h]
-  simp only [key]
-  rw [sum_ite_mem, univ_inter, ← sum_div]
-  rfl
+      = M.sqrtSum w i j / (M.wtot w i * M.wtot w j) :=
+  Core.sum_aw_mul_aw M.obs w hw i j
 
 /-- The table entries of two cohort forms. -/
 lemma sum_cohort_unequalCov (i j : J) (c d : T → ℝ) (N : Matrix J J ℝ) (τ2 : ℝ) :
@@ -324,14 +306,12 @@ noncomputable def cRes (i : J) (t s : T) : ℝ := (if s = t then 1 else 0) - M.a
 
 omit [Fintype J] [DecidableEq J] in
 /-- The residual coefficients sum to zero, so the levels and the mean drop out. -/
-lemma sum_cRes {i : J} (hi : M.wtot w i ≠ 0) (t : T) : ∑ s, M.cRes w i t s = 0 := by
-  simp only [cRes, sum_sub_distrib, sum_ite_eq', mem_univ, ite_true, M.sum_aw w hi, sub_self]
+lemma sum_cRes {i : J} (hi : M.wtot w i ≠ 0) (t : T) : ∑ s, M.cRes w i t s = 0 :=
+  Core.sum_cRes M.obs w hi t
 
 lemma sum_cohortForm_cRes (i : J) (t : T) (X : J × T → ℝ) :
-    ∑ p, cohortForm i (M.cRes w i t) p * X p = X (i, t) - M.muHat w X i := by
-  rw [sum_cohortForm_mul, M.muHat_eq_aw]
-  simp only [cRes, sub_mul, sum_sub_distrib, ite_mul, one_mul, zero_mul, sum_ite_eq', mem_univ,
-    ite_true]
+    ∑ p, cohortForm i (M.cRes w i t) p * X p = X (i, t) - M.muHat w X i :=
+  Core.sum_cohortForm_cRes M.obs w i t X
 
 /-- **Same-period residual products** `E[(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)]` for any noise table `N`. -/
 theorem unbiasedMean_res {i j : J} (hi : M.wtot w i ≠ 0) (_hj : M.wtot w j ≠ 0)
@@ -352,44 +332,15 @@ omit [Fintype J] [DecidableEq J] in
 lemma sum_cRes_mul (hw : ∀ j t, 0 < w j t) (i j : J) {t : T} (ht : t ∈ M.overlap i j) :
     ∑ s, M.cRes w i t s * M.cRes w j t s / √(w i s * w j s)
       = (1 - w i t / M.wtot w i - w j t / M.wtot w j) / √(w i t * w j t)
-        + M.sqrtSum w i j / (M.wtot w i * M.wtot w j) := by
-  have hit : M.aw w i t = w i t / M.wtot w i := by simp [aw, (mem_inter.mp ht).1]
-  have hjt : M.aw w j t = w j t / M.wtot w j := by simp [aw, (mem_inter.mp ht).2]
-  have key : ∀ s, M.cRes w i t s * M.cRes w j t s / √(w i s * w j s)
-      = (if s = t then (1 - M.aw w i t - M.aw w j t) / √(w i t * w j t) else 0)
-        + M.aw w i s * M.aw w j s / √(w i s * w j s) := fun s => by
-    by_cases hst : s = t
-    · subst hst
-      simp only [cRes, ↓reduceIte]
-      ring
-    · simp only [cRes, hst, ↓reduceIte]
-      ring
-  simp only [key, sum_add_distrib, sum_ite_eq', mem_univ, ite_true]
-  rw [M.sum_aw_mul_aw w hw, hit, hjt]
+        + M.sqrtSum w i j / (M.wtot w i * M.wtot w j) :=
+  Core.sum_cRes_mul M.obs w hw i j ht
 
 /-- **`Qᵢⱼ`**: `E Qᵢⱼ = Nᵢⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))` for any noise table `N` and level variance `τ²`. -/
 theorem qHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ) (i j : J) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T) (fun X => M.qHat w X i j)
-      (N i j * (M.count w i j + M.sqrtSum w i j ^ 2 / (M.wtot w i * M.wtot w j))) := by
-  have hi := (M.wtot_pos hw i).ne'
-  have hj := (M.wtot_pos hw j).ne'
-  refine (Core.UnbiasedMean.sum (M.overlap i j) fun t _ =>
-    (M.unbiasedMean_res w hi hj N τ2 t).const_mul √(w i t * w j t)).congr
-    (fun X => ?_) ?_
-  · simp only [qHat]
-    exact sum_congr rfl fun t _ => by ring
-  have hS : ∀ t ∈ M.overlap i j, √(w i t * w j t) * (N i j * ∑ s, M.cRes w i t s * M.cRes w j t s
-        / √(w i s * w j s))
-      = N i j * ((1 - w i t / M.wtot w i - w j t / M.wtot w j)
-          + √(w i t * w j t) * (M.sqrtSum w i j / (M.wtot w i * M.wtot w j))) := fun t ht => by
-    have hr : √(w i t * w j t) ≠ 0 := (Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))).ne'
-    rw [M.sum_cRes_mul w hw i j ht]
-    field_simp
-  rw [sum_congr rfl hS, ← mul_sum, sum_add_distrib, ← sum_mul]
-  congr 1
-  simp only [count, sum_sub_distrib, sum_const, nsmul_eq_mul, mul_one, ← sum_div]
-  rw [show ∑ t ∈ M.overlap i j, √(w i t * w j t) = M.sqrtSum w i j from rfl]
-  ring
+      (N i j * (M.count w i j + M.sqrtSum w i j ^ 2 / (M.wtot w i * M.wtot w j))) :=
+  Core.qHat_unbiasedMean M.obs w hw N (fun i j => τ2 * (if i = j then 1 else 0))
+    (fun _ _ => rfl) i j
 
 /-- **The covariance of the noise of `μ̂ᵢ, μ̂ⱼ`**, `(Sᵢⱼ/(wᵢ*wⱼ*)) Nᵢⱼ`: the expectation of
 `σ²ᵢⱼρᵢⱼ^`. With the thesis noise table `Nᵢⱼ = σᵢσⱼρᵢⱼ` it is `σ²ᵢⱼρᵢⱼ` (`σ2ρ_special`). -/
@@ -401,20 +352,9 @@ inside each cohort. Needs the denominator nonzero when `Tᵢⱼ ≠ ∅`. -/
 theorem sigRhoHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ) (i j : J)
     (hden : (M.overlap i j).Nonempty → M.den w i j ≠ 0) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T) (fun X => M.sigRhoHat w X i j)
-      (M.muCov w N i j) := by
-  have hW : ∀ k, 0 < M.wtot w k := M.wtot_pos hw
-  refine ((M.qHat_unbiasedMean w hw N τ2 i j).const_mul (M.den w i j)⁻¹).congr
-    (fun X => by rw [sigRhoHat_eq_qHat, div_eq_inv_mul]) ?_
-  rcases (M.overlap i j).eq_empty_or_nonempty with hO | hO
-  · simp [muCov, count, sqrtSum, hO]
-  have hden' := hden hO
-  have hS : 0 < M.sqrtSum w i j :=
-    sum_pos (fun t _ => Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))) hO
-  rw [muCov, inv_mul_eq_iff_eq_mul₀ hden']
-  simp only [den]
-  have := (hW i).ne'; have := (hW j).ne'; have := hS.ne'
-  field_simp
-  ring
+      (M.muCov w N i j) :=
+  Core.sigRhoHat_unbiasedMean M.obs w hw N (fun i j => τ2 * (if i = j then 1 else 0))
+    (fun _ _ => rfl) i j hden
 
 /-- `ĉⱼ = Σᵢ (δᵢⱼ - wᵢ*/w**) σ²ᵢⱼρᵢⱼ^`. -/
 theorem cHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ)

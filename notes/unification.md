@@ -192,11 +192,12 @@ level (no L² projections).
   are its corollaries with unchanged statements (blueprint `thm:core_cohort_res`, 06-estimation); the
   second form's hypothesis `Σ dₛ = 0` is no longer needed (`_hj`, kept in the statements). (b)
   `Unequal.wall_sub_ne_zero` now uses `Shock.sum_sq_lt_one` (`UnequalEstimation` imports `Shock`).
-  Still open (dupes): `Model.`/`Unequal.` `sum_cRes`, `sum_cRes_mul`, `sum_cohortForm_cRes`, `sum_aw`,
-  `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`: same algebra, but on different tables (crossed `L`
-  against `τ²δ`) and index sets (`univ` against `Tᵢⱼ`), and the `Model` versions take no `Model`, so
-  `toUnequal` cannot reach them; closing them needs the `Unequal` lemmas stated for any `L` (the
-  hypothesis form above) and for given observed sets rather than an `Unequal` structure.
+  *Closed 2026-12-12:* the `Model.`/`Unequal.` pairs `sum_cRes`, `sum_cRes_mul`,
+  `sum_cohortForm_cRes`, `sum_aw`, `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean` are corollaries of
+  `Core.` lemmas on given observed sets `obs j` and any table `[t = s]Nᵢⱼ/√(wᵢₜwⱼₛ) + Lᵢⱼ`
+  (`CoreHenderson` §ObservedSets, blueprint `thm:core_obs_res`): `Unequal` by `obs = M.obs`
+  (definitional), `Model` by `obs = univ` with bridges `cRes_eq_core`, `sqrtSum_eq_core`,
+  `qHat_eq_core`, `core_count_univ` (`T - 2`). Statements unchanged.
   This closes the per-file list of U1; open: the scalar `Estimation` / `BuhlmannStraub` estimators
   as `Core.unbiasedMean_weighted_spread` corollaries (third part), and `Hierarchical.lean`'s
   `unbiasedG_of` (not on the list; same form with group effects).

@@ -290,6 +290,8 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \begin{theorem}[Every crossed estimator is an unbiased quadratic form, at the level of $K$]\label{thm:crossed_core}
   \lean{Credibility.Model.cRes,
     Credibility.Model.sum_cRes, Credibility.Model.sum_cohortForm_cRes,
+    Credibility.Model.cRes_eq_core, Credibility.Model.sqrtSum_eq_core,
+    Credibility.Model.qHat_eq_core, Credibility.Model.core_count_univ,
     Credibility.Model.unbiasedMean_res, Credibility.Model.sum_cRes_mul,
     Credibility.Model.qHat_unbiasedMean, Credibility.Model.sigRhoHat_unbiasedMean,
     Credibility.Model.bil_cohort_aw, Credibility.Model.muHat_sub_sq_unbiasedMean,
@@ -323,7 +325,7 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_unbiased_mean, thm:core_cohort_res}
+  \uses{thm:core_unbiased_mean, thm:core_cohort_res, thm:core_obs_res}
   A residual $\mu_{it} - \hmu_i$ is a linear form on one cohort whose coefficients sum to zero, so the
   levels and the mean drop out of a product of two of them (Theorem~\ref{thm:core_cohort_res}); what is left is the noise
   $[t = s]N_{ij}/\sqrt{w_{it}w_{js}}$, summed in closed form ($a_{is}a_{js}/\sqrt{w_{is}w_{js}} =

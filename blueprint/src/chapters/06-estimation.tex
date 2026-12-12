@@ -169,6 +169,36 @@ proved once for any symmetric $C$.
   $[t = s]$ factor to one sum, and the level part is $L_{ij}(\sum_sc_s)(\sum_ud_u) = 0$.
 \end{proof}
 
+\begin{theorem}[Residual cross-products on observed sets]\label{thm:core_obs_res}
+  \lean{Credibility.Core.wtot, Credibility.Core.sqrtSum, Credibility.Core.muHat,
+        Credibility.Core.aw, Credibility.Core.cRes, Credibility.Core.count, Credibility.Core.den,
+        Credibility.Core.qHat, Credibility.Core.sigRhoHat, Credibility.Core.muHat_eq_aw,
+        Credibility.Core.sum_aw, Credibility.Core.sum_aw_mul_aw, Credibility.Core.sum_cRes,
+        Credibility.Core.sum_cohortForm_cRes, Credibility.Core.sum_cRes_mul,
+        Credibility.Core.qHat_unbiasedMean, Credibility.Core.sigRhoHat_unbiasedMean}
+  \leanok
+  \uses{thm:core_cohort_res}
+  Volumes $w > 0$, observed periods $T_j$ per cohort, $T_{ij} = T_i \cap T_j$, cohort means
+  $\hmu_i = \sum_{t \in T_i}(w_{it}/w_{i*})\mu_{it}$, $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$,
+  $n_{ij} = |T_{ij}| - \sum_{T_{ij}}w_{it}/w_{i*} - \sum_{T_{ij}}w_{jt}/w_{j*}$. For any table of the
+  shape of Theorem~\ref{thm:core_cohort_res} with $n_{ijt} = N_{ij}/\sqrt{w_{it}w_{jt}}$ and any level part
+  $L$, $Q_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j)$ is unbiased
+  for $N_{ij}\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)$, and
+  $Q_{ij}/(S_{ij} + n_{ij}w_{i*}w_{j*}/S_{ij})$ for $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij}$ when that
+  denominator is nonzero (or $T_{ij} = \emptyset$). The unequal-length ($T_j$ given, $L = \tau^2\delta$) and
+  crossed ($T_j = T$, crossed $L$) estimators are its cases (Theorems~\ref{thm:U_core}
+  and~\ref{thm:crossed_core}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_cohort_res}
+  Each residual $\mu_{it} - \hmu_i$, $t \in T_{ij}$, is a form on cohort $i$ with coefficients
+  $\delta_{st} - a_{is}$ summing to zero (as $t \in T_i$, $w_{i*} > 0$), so
+  Theorem~\ref{thm:core_cohort_res} gives $N_{ij}\sum_s c_sd_s/\sqrt{w_{is}w_{js}}
+  = N_{ij}\bigl((1 - w_{it}/w_{i*} - w_{jt}/w_{j*})/\sqrt{w_{it}w_{jt}} + S_{ij}/(w_{i*}w_{j*})\bigr)$;
+  weight by $\sqrt{w_{it}w_{jt}}$ and sum over $T_{ij}$.
+\end{proof}
+
 \begin{theorem}[Henderson III / MINQUE is unbiased, for any $K$ linear in its parameters]\label{thm:core_henderson_unbiased}
   \lean{Credibility.Core.henderson_unbiased, Credibility.Core.EcovMean_eq,
         Credibility.Core.quad_eq_dotProduct, Credibility.Core.quad_design_eq_zero,

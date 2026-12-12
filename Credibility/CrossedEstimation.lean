@@ -142,15 +142,44 @@ noncomputable def cRes (w : J → T → ℝ) (i : J) (t s : T) : ℝ :=
   (if s = t then 1 else 0) - w i s / wtot w i
 
 omit [Fintype J] [DecidableEq J] in
+/-- `cRes` is `Core.cRes` with every period observed. -/
+lemma cRes_eq_core (w : J → T → ℝ) (i : J) (t : T) :
+    cRes w i t = Core.cRes (fun _ => univ) w i t := by
+  funext s
+  simp only [cRes, Core.cRes, Core.aw, mem_univ, ite_true]
+  rfl
+
+omit [Fintype J] [DecidableEq J] in
+/-- `Sᵢⱼ` is `Core.sqrtSum` with every period observed. -/
+lemma sqrtSum_eq_core (w : J → T → ℝ) (i j : J) :
+    sqrtSum w i j = Core.sqrtSum (fun _ => univ) w i j := by
+  simp only [sqrtSum, Core.sqrtSum, inter_self]
+
+omit [Fintype J] [DecidableEq J] in
+/-- `Qᵢⱼ` is `Core.qHat` with every period observed. -/
+lemma qHat_eq_core (w : J → T → ℝ) (X : J × T → ℝ) (i j : J) :
+    qHat w X i j = Core.qHat (fun _ => univ) w X i j := by
+  simp only [qHat, Core.qHat, inter_self]
+  rfl
+
+omit [Fintype J] [DecidableEq J] in
+/-- With every period observed the per-pair count is `T - 2`. -/
+lemma core_count_univ {w : J → T → ℝ} {i j : J} (hi : wtot w i ≠ 0) (hj : wtot w j ≠ 0) :
+    Core.count (fun _ => univ) w i j = (Fintype.card T : ℝ) - 2 := by
+  simp only [Core.count, inter_self, card_univ]
+  rw [show (∑ t, w i t) / Core.wtot (fun _ => univ) w i = 1 from div_self hi,
+    show (∑ t, w j t) / Core.wtot (fun _ => univ) w j = 1 from div_self hj]
+  ring
+
+omit [Fintype J] [DecidableEq J] in
 lemma sum_cRes (w : J → T → ℝ) {i : J} (hi : wtot w i ≠ 0) (t : T) : ∑ s, cRes w i t s = 0 := by
-  simp only [cRes, sum_sub_distrib, sum_ite_eq', mem_univ, ite_true, ← sum_div]
-  rw [show ∑ s, w i s = wtot w i from rfl, div_self hi, sub_self]
+  rw [cRes_eq_core]
+  exact Core.sum_cRes (fun _ => univ) w hi t
 
 lemma sum_cohortForm_cRes (w : J → T → ℝ) (i : J) (t : T) (X : J × T → ℝ) :
     ∑ p, cohortForm i (cRes w i t) p * X p = X (i, t) - muHat w X i := by
-  rw [sum_cohortForm_mul]
-  simp only [cRes, sub_mul, sum_sub_distrib, ite_mul, one_mul, zero_mul, sum_ite_eq', mem_univ,
-    ite_true, muHat, div_mul_eq_mul_div]
+  rw [cRes_eq_core]
+  exact Core.sum_cohortForm_cRes (fun _ => univ) w i t X
 
 
 variable (w : J → T → ℝ)
@@ -177,24 +206,8 @@ lemma sum_cRes_mul (hw : ∀ j t, 0 < w j t) [Nonempty T] (i j : J) (t : T) :
     ∑ s, cRes w i t s * cRes w j t s / √(w i s * w j s)
       = (1 - w i t / wtot w i - w j t / wtot w j) / √(w i t * w j t)
         + sqrtSum w i j / (wtot w i * wtot w j) := by
-  have hi := (wtot_pos hw i).ne'
-  have hj := (wtot_pos hw j).ne'
-  have key : ∀ s, cRes w i t s * cRes w j t s / √(w i s * w j s)
-      = (if s = t then (1 - w i t / wtot w i - w j t / wtot w j) / √(w i t * w j t) else 0)
-        + √(w i s * w j s) / (wtot w i * wtot w j) := fun s => by
-    have hr : 0 < √(w i s * w j s) := Real.sqrt_pos.mpr (mul_pos (hw i s) (hw j s))
-    have hr2 : √(w i s * w j s) ^ 2 = w i s * w j s := Real.sq_sqrt (mul_pos (hw i s) (hw j s)).le
-    by_cases hst : s = t
-    · subst hst
-      simp only [cRes, ite_true]
-      field_simp
-      rw [hr2]
-      ring
-    · simp only [cRes, hst, ite_false]
-      field_simp
-      nlinarith [hr2]
-  simp only [key, sum_add_distrib, sum_ite_eq', mem_univ, ite_true, ← sum_div, sqrtSum]
-
+  rw [cRes_eq_core, cRes_eq_core, sqrtSum_eq_core]
+  exact Core.sum_cRes_mul _ w hw i j (by simp)
 
 omit [Fintype A] [Fintype B] in
 /-- **`Qᵢⱼ` on the crossed table**: `E Qᵢⱼ = Nᵢⱼ((T - 2) + Sᵢⱼ²/(wᵢ*wⱼ*))`, with `Nᵢⱼ = σᵢσⱼρᵢⱼ`
@@ -204,28 +217,10 @@ theorem qHat_unbiasedMean (hw : ∀ j t, 0 < w j t) [Nonempty T] (N : Matrix J J
     Core.UnbiasedMean (crossedCov row col w N α2 β2 γ2) (oneMean J T)
       (fun X => qHat w X i j)
       (N i j * (((Fintype.card T : ℝ) - 2) + sqrtSum w i j ^ 2 / (wtot w i * wtot w j))) := by
-  have hi := (wtot_pos hw i).ne'
-  have hj := (wtot_pos hw j).ne'
-  refine (Core.UnbiasedMean.sum univ fun t _ =>
-    (unbiasedMean_res row col w hi hj N α2 β2 γ2 t).const_mul √(w i t * w j t)).congr
-    (fun X => ?_) ?_
-  · simp only [qHat]
-    exact sum_congr rfl fun t _ => by ring
-  have hS : ∑ t, √(w i t * w j t) * (N i j * ∑ s, cRes w i t s * cRes w j t s / √(w i s * w j s))
-      = N i j * ∑ t, ((1 - w i t / wtot w i - w j t / wtot w j)
-          + √(w i t * w j t) * (sqrtSum w i j / (wtot w i * wtot w j))) := by
-    rw [mul_sum]
-    refine sum_congr rfl fun t _ => ?_
-    have hr : √(w i t * w j t) ≠ 0 := (Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))).ne'
-    rw [sum_cRes_mul w hw i j t]
-    field_simp
-  rw [hS, sum_add_distrib, sum_sub_distrib, sum_sub_distrib, ← sum_div, ← sum_div, ← sum_mul]
-  simp only [sum_const, card_univ, nsmul_eq_mul, mul_one]
-  rw [show ∑ t, w i t = wtot w i from rfl, show ∑ t, w j t = wtot w j from rfl, div_self hi,
-    div_self hj, show ∑ t, √(w i t * w j t) = sqrtSum w i j from rfl]
-  congr 1
-  ring
-
+  refine (Core.qHat_unbiasedMean (fun _ => univ) w hw N (Crossed.levelCov row col α2 β2 γ2)
+    (fun _ _ => rfl) i j).congr (fun X => (qHat_eq_core w X i j).symm) ?_
+  rw [core_count_univ (wtot_pos hw i).ne' (wtot_pos hw j).ne', ← sqrtSum_eq_core]
+  rfl
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] in
 lemma sqrtSum_pos (hw : ∀ j t, 0 < w j t) [Nonempty T] (i j : J) : 0 < sqrtSum w i j :=
@@ -243,26 +238,33 @@ theorem sigRhoHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.car
   have hi := (wtot_pos hw i).ne'
   have hj := (wtot_pos hw j).ne'
   have hS := sqrtSum_pos w hw i j
-  have hden : sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j
+  have hden : Core.den (fun _ => univ) w i j
+      = sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j := by
+    rw [Core.den, core_count_univ hi hj, ← sqrtSum_eq_core]
+    rfl
+  have hden0 : sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j
       ≠ 0 := by
     have h2 : (2 : ℝ) ≤ Fintype.card T := by exact_mod_cast hT
     have := (wtot_pos hw i); have := (wtot_pos hw j)
     positivity
-  refine ((qHat_unbiasedMean row col w hw N α2 β2 γ2 i j).const_mul
-    (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j)⁻¹).congr
-    (fun X => by simp only [sigRhoHat, qHat, div_eq_inv_mul]) ?_
-  rw [inv_mul_eq_iff_eq_mul₀ hden]
-  field_simp
-  ring
-
+  refine (Core.sigRhoHat_unbiasedMean (fun _ => univ) w hw N (Crossed.levelCov row col α2 β2 γ2)
+    (fun _ _ => rfl) i j (fun _ => hden ▸ hden0)).congr
+    (fun X => by rw [Core.sigRhoHat, hden, ← qHat_eq_core]; rfl) ?_
+  rw [← sqrtSum_eq_core]
+  rfl
 
 /-- The cohort weights `aᵢₛ = wᵢₛ/wᵢ*` of `μ̂ᵢ`. -/
 noncomputable def aw (w : J → T → ℝ) (i : J) (s : T) : ℝ := w i s / wtot w i
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 lemma sum_aw (w : J → T → ℝ) {i : J} (hi : wtot w i ≠ 0) : ∑ s, aw w i s = 1 := by
-  simp only [aw, ← sum_div]
-  exact div_self hi
+  classical
+  have e : aw w i = Core.aw (fun _ => univ) w i := by
+    funext s
+    simp only [aw, Core.aw, mem_univ, ite_true]
+    rfl
+  rw [e]
+  exact Core.sum_aw (fun _ => univ) w hi
 
 /-- **The covariance of two cohort means** `K = cov(μ̂ᵢ, μ̂ⱼ) = Sᵢⱼ/(wᵢ*wⱼ*) Nᵢⱼ + Lᵢⱼ` on the
 crossed table: the noise of `μ̂ᵢ, μ̂ⱼ` plus the level covariance. -/
