@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-409 papers: 80 full text, 213 abstract only, 84 not read, 32 not stated; 111 in references.tex.
+409 papers: 80 full text, 213 abstract only, 84 not read, 32 not stated; 112 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -414,7 +414,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Zammit-Mangion & Cressie | 2021 | §10br | abstract only | no |
 | Zehnwirth | 1985 | §10, §10c, §10h | full text | no |
 | Zellner | 1962 | §9, §10h2 | not read | yes |
-| Zellner | 1986 | §10ah, §10bt | abstract only | no |
+| Zellner | 1986 | §10ah, §10bt | abstract only | yes |
 | Zhang & Wen | 2010 | §10ao, §10bd | abstract only | no |
 | Zhang, Cui & Chen | 2017 | §8, §10q | full text | yes |
 | Zhang & Chen | 2018 | §3 | abstract only | yes |
