@@ -493,7 +493,7 @@ has the same volume in every period, no function of the data is unbiased for `s�
 every model with these volumes: the data see only `Cⱼⱼ + sⱼ²/wⱼ`. -/
 theorem not_unbiased_s2_of_const [Nonempty T] (j : J) (hw : ∀ t t', M.w j t = M.w j t')
     (f : (J × T → ℝ) → ℝ) :
-    ¬ ∀ M' : Shock J T, M'.w = M.w → Model.UnbiasedCov M'.cov f (M'.s2 j) := by
+    ¬ ∀ M' : Shock J T, M'.w = M.w → Core.UnbiasedMean M'.cov (oneMean J T) f (M'.s2 j) := by
   intro H
   obtain ⟨t₀⟩ := (inferInstance : Nonempty T)
   set e := M.s2 j / 2 with he
@@ -528,7 +528,7 @@ theorem not_unbiased_s2_of_const [Nonempty T] (j : J) (hw : ∀ t t', M.w j t = 
   have h1 := H M rfl
   have h2 := H M' rfl
   rw [hcov] at h2
-  have := Model.UnbiasedCov.unique M.cov_symm h1 h2
+  have := Core.UnbiasedMean.unique M.cov_symm h1 h2
   simp only [M', Function.update_self] at this
   linarith
 

@@ -5,7 +5,7 @@ import Credibility.ForMathlib.Probability.Integrable
 # Cumulant layer: variance of a quadratic estimator
 
 The second-moment core gives the expectation of any quadratic estimator
-(`Expectation.integral_quad_of_mean`). Its variance needs moments up to order four. Here they
+(`Core.integral_quad_of_mean`). Its variance needs moments up to order four. Here they
 enter as given tables, as the covariance table `C` does elsewhere: the third cumulant `κ₃`
 (the third central moment) and the fourth cumulant `κ₄` (the fourth central moment minus its
 three Gaussian pairings). Nothing is assumed about the distribution: the tables are *defined*

@@ -49,11 +49,11 @@ for `Σᵢ aᵢ table_θ(xᵢ, yᵢ)`, for every `θ` and every fixed effect. -/
 theorem henderson_plugIn_unbiased {ι : Type*} [Fintype ι] {Q V : L → Matrix (J × T) (J × T) ℝ}
     {D : Matrix (J × T) B ℝ} (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (hendersonMat Q V).det)
     (θ : L → ℝ) (a : ι → ℝ) (x y : ι → J × T) :
-    UnbiasedMean (linTable V θ) D
+    Core.UnbiasedMean (linTable V θ) D
       (fun X => ∑ i, a i * linTable V (henderson Q V X) (x i) (y i))
       (∑ i, a i * linTable V θ (x i) (y i)) := by
-  refine (UnbiasedMean.sum univ fun i _ =>
-    (UnbiasedMean.sum univ fun l _ =>
+  refine (Core.UnbiasedMean.sum univ fun i _ =>
+    (Core.UnbiasedMean.sum univ fun l _ =>
       (henderson_unbiased hQ hH θ l).const_mul (a i * V l (x i) (y i)))).congr
     (fun X => ?_) ?_ <;>
   · refine sum_congr rfl fun i _ => ?_
@@ -150,9 +150,9 @@ theorem benktander_bestZ_plugIn {γ : ℝ} (hΓ : M.Γ = γ • Γ₀) {D : Matr
     (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (Model.hendersonMat Q (shapeBasis Γ₀ M.w)).det)
     (hc : Function.Injective c) {j₀ : J} (hrow : ∃ i, (c i).1 = j₀) (b : T → ℝ) {p : ℝ}
     (hp : p ≠ 0) (hp1 : p ≠ 1) :
-    Model.UnbiasedMean (M.covG 0) D (M.seenCovHat c Γ₀ Q j₀ b)
+    Core.UnbiasedMean (M.covG 0) D (M.seenCovHat c Γ₀ Q j₀ b)
         (seen c j₀ ⬝ᵥ M.ellL c (fun j _ => M.load j) j₀ b)
-      ∧ Model.UnbiasedMean (M.covG 0) D (M.seenVarHat c Γ₀ Q j₀)
+      ∧ Core.UnbiasedMean (M.covG 0) D (M.seenVarHat c Γ₀ Q j₀)
         (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))
       ∧ (Benktander.moments p (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))
           (seen c j₀ ⬝ᵥ M.ellL c (fun j _ => M.load j) j₀ b)

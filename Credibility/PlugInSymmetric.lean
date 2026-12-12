@@ -11,7 +11,7 @@ linear unbiased predictor (`Core.blup`): the weights `d̂(x)` are random, and `d
 longer linear in `x`. Kackar & Harville (1981) showed it is still unbiased when the estimator
 is **even** (`d̂(-u) = d̂(u)`) and **translation invariant** (`d̂(u + Xb) = d̂(u)`) and the noise
 is symmetric. Quadratic moment fits built from residuals (Henderson III, MINQUE, the forms of
-`Expectation.UnbiasedMean`, which annihilate the design) have both properties, and so does any
+`Core.UnbiasedMean`, which annihilate the design) have both properties, and so does any
 function of them (e.g. the projection onto valid tables, `ConeProjection`).
 
 * `plugIn_unbiased_of_symmetric`: for any measurable weights `d̂` with `Xᵀd̂(u) = x₀` for all

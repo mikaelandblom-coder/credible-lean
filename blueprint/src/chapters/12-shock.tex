@@ -135,9 +135,9 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:unbiased_linear}
+  \uses{thm:core_unbiased_mean}
   Moving $s_j^2/(2w_j)$ from the process noise into $C_{jj}$ leaves the table unchanged but
-  halves $s_j^2$; an estimator has one expectation (Lemma~\ref{lem:unbiased_linear}).
+  halves $s_j^2$; an estimator has one expectation (Theorem~\ref{thm:core_unbiased_mean}).
 \end{proof}
 
 \begin{remark}[Two periods never separate them]\label{rem:Shock_two_periods}

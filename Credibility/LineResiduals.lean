@@ -11,7 +11,7 @@ cells `Xⱼₜ` by weighted least squares with volumes `wⱼₜ`. The data have 
 `ẽⱼ = (I - Pⱼ)Wⱼ^{1/2}Xⱼ` (`resid`).
 
 Each residual is a linear form annihilating its cohort's design, so a product of two has an
-expectation free of the coefficients (`unbiasedMean_sum_mul`, from `Model.unbiasedMean_mul`):
+expectation free of the coefficients (`unbiasedMean_sum_mul`, from `Core.unbiasedMean_mul`):
 `E Σₜ ẽᵢₜẽⱼₜ = σ²cᵢⱼ tr((I - Pᵢ)(I - Pⱼ))` (`unbiasedMean_resid_mul`), and
 `tr((I - Pᵢ)(I - Pⱼ)) = T - 2p + tr(PᵢPⱼ)` (`trace_one_sub_hat_mul`). Hence the residual
 variance `Σₜ ẽⱼₜ²/(T - p)` is unbiased for `σ²` (`unbiasedMean_s2`), and the cross product over
@@ -22,7 +22,7 @@ can fall below `p` (levels only with non-proportional volumes, by Cauchy–Schwa
 divisor then biases `ρ̂` towards `0`. With `p = 1` (levels only) this is
 the thesis's pair estimator (handbook `res:pooled`).
 
-`UnbiasedMean.integral_eq` turns each statement into one about actual random variables with
+`Core.UnbiasedMean.integral_eq` turns each statement into one about actual random variables with
 these moments.
 -/
 
@@ -64,11 +64,11 @@ forms of cohorts `i` and `j` annihilate those cohorts' designs, `Σₜ (ℓᵢ�
 unbiased, whatever the coefficients, for `Σₜ Σₛ Σₛ' ℓᵢₜₛ mⱼₜₛ' C₍ᵢ,ₛ₎₍ⱼ,ₛ'₎`. -/
 theorem unbiasedMean_sum_mul (C : J × T → J × T → ℝ) (U : J → Matrix T B ℝ) (i j : J)
     (ℓ m : T → T → ℝ) (hℓ : ∀ t, (U i)ᵀ *ᵥ ℓ t = 0) :
-    UnbiasedMean C (blockDesign U)
+    Core.UnbiasedMean C (blockDesign U)
       (fun X => ∑ t, (∑ s, ℓ t s * X (i, s)) * (∑ s, m t s * X (j, s)))
       (∑ t, ∑ s, ∑ s', ℓ t s * m t s' * C (i, s) (j, s')) := by
-  refine (UnbiasedMean.sum univ fun t _ =>
-    unbiasedMean_mul C (blockDesign U) (cohortForm i (ℓ t)) (cohortForm j (m t))
+  refine (Core.UnbiasedMean.sum univ fun t _ =>
+    Core.unbiasedMean_mul C (blockDesign U) (cohortForm i (ℓ t)) (cohortForm j (m t))
       (blockDesign_transpose_cohortForm U i _ (hℓ t))).congr (fun X => ?_) ?_
   · simp only [cohortForm_sum]
   · refine sum_congr rfl fun t _ => ?_
@@ -130,7 +130,7 @@ lemma one_sub_hat_mul_white {j : J} (h : IsUnit ((white w U j)ᵀ * white w U j)
 coefficients. -/
 theorem unbiasedMean_resid_mul (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (i j : J) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
       (fun X => ∑ t, resid w U X i t * resid w U X j t)
       (σ2 * (if i = j then 1 else ρ)
         * trace (((1 : Matrix T T ℝ) - hat w U i) * ((1 : Matrix T T ℝ) - hat w U j))) := by
@@ -221,7 +221,7 @@ expectation `σ²` (`p < T` coefficients per line). -/
 theorem unbiasedMean_s2 (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (hT : Fintype.card B < Fintype.card T)
     (j : J) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
       (fun X => (Fintype.card T - Fintype.card B : ℝ)⁻¹ * ∑ t, resid w U X j t * resid w U X j t)
       σ2 := by
   have hT' : (Fintype.card T - Fintype.card B : ℝ) ≠ 0 := by
@@ -237,7 +237,7 @@ theorem unbiasedMean_s2 (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
 theorem unbiasedMean_cross (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) {i j : J} (hij : i ≠ j)
     (htr : trace (((1 : Matrix T T ℝ) - hat w U i) * ((1 : Matrix T T ℝ) - hat w U j)) ≠ 0) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
       (fun X => (trace (((1 : Matrix T T ℝ) - hat w U i) * ((1 : Matrix T T ℝ) - hat w U j)))⁻¹
         * ∑ t, resid w U X i t * resid w U X j t) (σ2 * ρ) := by
   refine ((unbiasedMean_resid_mul σ2 ρ hw h i j).const_mul _).congr (fun X => rfl) ?_
@@ -251,7 +251,7 @@ theorem unbiasedMean_cross_of_shape (σ2 ρ : ℝ) {U₀ : Matrix T B ℝ} {a : 
     (hU : ∀ j, U j = U₀) (hwg : ∀ j t, w j t = a j * g t) (ha : ∀ j, 0 < a j)
     (hg : ∀ t, 0 < g t) (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det)
     (hT : Fintype.card B < Fintype.card T) {i j : J} (hij : i ≠ j) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U)
       (fun X => (Fintype.card T - Fintype.card B : ℝ)⁻¹ * ∑ t, resid w U X i t * resid w U X j t)
       (σ2 * ρ) := by
   have hw : ∀ j t, 0 < w j t := fun j t => by rw [hwg]; exact mul_pos (ha j) (hg t)
@@ -279,8 +279,8 @@ noncomputable def rhoS2Pool (X : J × T → ℝ) : ℝ :=
 theorem unbiasedMean_s2Pool [Nonempty J] (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det)
     (hT : Fintype.card B < Fintype.card T) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) (s2Pool w U) σ2 := by
-  refine ((UnbiasedMean.sum univ fun j _ => unbiasedMean_s2 σ2 ρ hw h hT j).const_mul
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) (s2Pool w U) σ2 := by
+  refine ((Core.UnbiasedMean.sum univ fun j _ => unbiasedMean_s2 σ2 ρ hw h hT j).const_mul
     (Fintype.card J : ℝ)⁻¹).congr (fun X => rfl) ?_
   have : (Fintype.card J : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   simp only [sum_const, card_univ, nsmul_eq_mul]
@@ -292,8 +292,8 @@ theorem unbiasedMean_rhoS2Pool (σ2 ρ : ℝ) (hw : ∀ j t, 0 < w j t)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (hJ : 1 < Fintype.card J)
     (htr : ∀ i j : J, i ≠ j →
       trace (((1 : Matrix T T ℝ) - hat w U i) * ((1 : Matrix T T ℝ) - hat w U j)) ≠ 0) :
-    UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) (rhoS2Pool w U) (σ2 * ρ) := by
-  refine ((UnbiasedMean.sum _ fun x hx =>
+    Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) (rhoS2Pool w U) (σ2 * ρ) := by
+  refine ((Core.UnbiasedMean.sum _ fun x hx =>
     unbiasedMean_cross σ2 ρ hw h (mem_offDiag.1 hx).2.2 (htr _ _ (mem_offDiag.1 hx).2.2)).const_mul
     ((univ : Finset J).offDiag.card : ℝ)⁻¹).congr (fun X => rfl) ?_
   have hne : ((univ : Finset J).offDiag.card : ℝ) ≠ 0 := by

@@ -127,8 +127,8 @@ theorem henderson_unbiased {Q V : L → Matrix n n ℝ} {X : Matrix n B ℝ}
 
 /-! ### Unbiasedness: the general tools
 
-Proved once here, for data indexed by any finite type `n`; `Model.UnbiasedMean` and its
-lemmas (`Expectation`) are the case `n = J × T`. -/
+Proved once here, for data indexed by any finite type `n`; the models use them at `n = J × T`
+(`Expectation`: the thesis table, one mean `oneMean J T`). -/
 
 /-- **For a symmetric table, the expectation depends only on the form, not on the matrix
 representing it** (at any means `m`): two matrices with the same quadratic form differ by an

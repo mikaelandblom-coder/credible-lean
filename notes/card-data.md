@@ -272,9 +272,9 @@ AR(1); lag 0 confounds `C` with `γλλᵀ`, harmlessly for the BLUP when `Γₜ
 individual loadings need three cards; normalise the mean loading to 1. Plan there: unbiased
 year-on-year lag moments and Henderson III / MINQUE given `φ` (Lean, after extending `Ecov`
 to means `Dβ`); `φ̂`, `λ̂` and Kalman quasi-ML only consistent (app); statements I1–I5.
-Distribution-free, unbiased where possible, via `Expectation.UnbiasedCov` for
+Distribution-free, unbiased where possible, via `Core.UnbiasedMean` (one mean: `oneMean`) for
 the table of Step 3.
-**Done (2026-11-20, `FactorEstimation.lean`):** `Model.UnbiasedMean` (means `Dβ`;
+**Done (2026-11-20, `FactorEstimation.lean`):** `Model.UnbiasedMean` (now `Core.UnbiasedMean`; means `Dβ`;
 `ecovMean_eq_iff`: unbiased for all `β` iff `Σ QC = θ` and `Dᵀ(Q + Qᵀ)D = 0`), I1
 (`blup_rescale`), I2 (`blup_eq_of_lag0`), I3 (`obsCovG_of_ne`, `factor_eq_of_obsCovG_eq`), and
 the year-on-year cross-product (`yoy_unbiased_factor`, pooled `yoyPooled_unbiased`, true

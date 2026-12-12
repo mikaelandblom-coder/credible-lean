@@ -248,8 +248,8 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
       ((M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
         (fun X => M.toUnequal_tauHat hw X) rfl)
   exact (hτ.add
-    (((UnbiasedCov.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
-      ((UnbiasedCov.sum univ fun j _ =>
+    (((Core.UnbiasedMean.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
+      ((Core.UnbiasedMean.sum univ fun j _ =>
         (hs j j).const_mul (wtot w j)).const_mul
           (-(((Fintype.card J : ℝ) - 1) / Fintype.card J)))).const_mul _)).congr key rfl
 

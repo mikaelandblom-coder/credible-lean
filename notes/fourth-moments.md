@@ -24,7 +24,7 @@ Open items need `Var` of quadratic estimators:
 - G4: the best pair weights for `φτ²` minimise a variance;
 - Wen & Liu (2026), Zhao & Poudyal (2026) (literature §10l) need the same.
 
-The second-moment core gives `E` of any quadratic form (`Expectation.integral_quad_of_mean`).
+The second-moment core gives `E` of any quadratic form (`Core.integral_quad_of_mean`).
 `Var` needs moments up to order four, and the cross term needs order three.
 
 ## The lemma (one statement, then corollaries)

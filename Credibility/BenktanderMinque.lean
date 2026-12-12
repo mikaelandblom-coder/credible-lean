@@ -262,7 +262,7 @@ theorem minque_pool_triangle_unbiased {N : ℕ} (hN : 2 ≤ N)
     (hw : p 1 ^ 2 / w 0 0 + p 0 ^ 2 / w 0 1
       ≠ p 1 ^ 2 / w ⟨N - 1, by omega⟩ 0 + p 0 ^ 2 / w ⟨N - 1, by omega⟩ 1)
     (θ : Fin 4 → ℝ) (l : Fin 4) :
-    Model.UnbiasedMean (Model.linTable (obsPoolBasis (triObs N) Γ₀ ℓ w) θ)
+    Core.UnbiasedMean (Model.linTable (obsPoolBasis (triObs N) Γ₀ ℓ w) θ)
       (obsDesign (triObs N) (levelPattern p))
       (fun X => Model.henderson (Model.minqueForms W (obsDesign (triObs N) (levelPattern p))
         (obsPoolBasis (triObs N) Γ₀ ℓ w)) (obsPoolBasis (triObs N) Γ₀ ℓ w) X l) (θ l) :=

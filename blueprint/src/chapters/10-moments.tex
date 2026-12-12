@@ -2959,23 +2959,6 @@ example ignoring the correlation between cohorts. How much can that cost?
   $\mathbb E[Z_pZ_q] = C_{pq} + m_pm_q$ and the product is integrable.
 \end{proof}
 
-\begin{theorem}[The expectation of a quadratic form, means from a design]\label{thm:integral_quad_mean}
-  \lean{Credibility.Model.integral_quad_of_mean, Credibility.Model.UnbiasedMean.integral_eq}
-  \leanok
-  \uses{def:unbiased_mean}
-  Let $Z_p$ be random variables and $Q$ a quadratic form reading only a set $S$ of cells. If
-  on $S$ the $Z_p$ are square integrable with means $m_p$ and $\cov(Z_p,Z_q) = C_{pq}$, then
-  $\mathbb E\bigl[\sum_{p,q} Q_{pq}Z_pZ_q\bigr] = \sum_{p,q} Q_{pq}(C_{pq} + m_pm_q)$. So an
-  estimator unbiased for $\theta$ under $C$ and $D$ (Definition~\ref{def:unbiased_mean}) has
-  true expectation $\theta$ for any square-integrable cells with means $D\beta$ and
-  covariances $C$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:core_integral_quad_mean}
-  The case $n = J\times T$ of Theorem~\ref{thm:core_integral_quad_mean}.
-\end{proof}
-
 \begin{theorem}[The expectation of a quadratic form]\label{thm:integral_quad_cov}
   \lean{Credibility.Model.integral_quad_of_cov}
   \leanok
@@ -2990,8 +2973,8 @@ example ignoring the correlation between cohorts. How much can that cost?
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:integral_quad_mean}
-  Theorem~\ref{thm:integral_quad_mean} with the constant mean $m_p = \mu$.
+  \uses{thm:core_integral_quad_mean}
+  Theorem~\ref{thm:core_integral_quad_mean} with the constant mean $m_p = \mu$.
 \end{proof}
 
 \begin{lemma}[A common component]\label{lem:Core_addCommon}

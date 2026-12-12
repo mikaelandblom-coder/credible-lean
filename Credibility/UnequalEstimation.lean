@@ -667,7 +667,6 @@ theorem unbiased_iff_mean {f : (J × T → ℝ) → ℝ} {θ : ℝ} :
     funext fun p => funext fun q => M.cov_eq_unequalCov sig hw hσ p q
   unfold Model.Unbiased
   rw [h]
-  exact Model.unbiasedCov_iff_unbiasedMean
 
 omit [Fintype J] [DecidableEq J] [Fintype T] in
 /-- The covariance of the noise of `μ̂ᵢ, μ̂ⱼ` at the thesis noise table is `σ²ᵢⱼρᵢⱼ` (eq. (37)). -/

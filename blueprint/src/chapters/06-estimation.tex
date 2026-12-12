@@ -14,7 +14,7 @@ takes $C = \bar K$ (Definition~\ref{def:obsCov}); the shared-level extension
 proved once for any symmetric $C$.
 
 \begin{definition}[Expectation of quadratic estimators]\label{def:unbiased}
-  \lean{Credibility.Model.quad, Credibility.Model.Ecov, Credibility.Model.UnbiasedCov,
+  \lean{Credibility.Model.quad, Credibility.Model.Ecov,
         Credibility.Model.cov, Credibility.Model.mom2,
         Credibility.Model.E, Credibility.Model.Unbiased}
   \leanok
@@ -26,7 +26,7 @@ proved once for any symmetric $C$.
 \end{definition}
 
 \begin{lemma}[The expectation is well defined]\label{lem:E_congr}
-  \lean{Credibility.Model.Ecov_congr,
+  \lean{Credibility.Model.Ecov_congr, Credibility.Model.Ecov_eq_EcovMean,
         Credibility.Model.cov_symm, Credibility.Model.E_eq_sum_mom2, Credibility.Model.E_congr}
   \leanok
   \uses{def:unbiased}
@@ -41,45 +41,6 @@ proved once for any symmetric $C$.
   and $C_{pq} + \mu^2$ is symmetric: the case $m = \mu$ of Theorem~\ref{thm:core_unbiased_mean}.
 \end{proof}
 
-\begin{definition}[Means from a design]\label{def:unbiased_mean}
-  \lean{Credibility.Model.EcovMean, Credibility.Model.UnbiasedMean}
-  \leanok
-  \uses{def:unbiased}
-  With fixed effects the mean is $m = D\beta$ for a design $D$ and unknown $\beta$:
-  $\mathbb{E}^{C}_{m}\bigl[\sum_{p,q} Q_{pq}\mu_p\mu_q\bigr] = \sum_{p,q} Q_{pq}(C_{pq} + m_pm_q)$,
-  and $f$ is unbiased for $\theta$ under $C$ and $D$ if it is a quadratic form with this
-  expectation $\theta$ for every $\beta$.
-\end{definition}
-
-\begin{theorem}[Unbiased for every $\beta$]\label{thm:unbiased_mean}
-  \lean{Credibility.Model.EcovMean_eq, Credibility.Model.Ecov_eq_EcovMean,
-        Credibility.Model.quad_mulVec, Credibility.Model.dotProduct_mulVec_self_eq_zero_iff,
-        Credibility.Model.ecovMean_eq_iff, Credibility.Model.unbiasedCov_iff_unbiasedMean,
-        Credibility.Model.UnbiasedMean.unique, Credibility.Model.UnbiasedMean.congr,
-        Credibility.Model.UnbiasedMean.add, Credibility.Model.UnbiasedMean.const_mul,
-        Credibility.Model.UnbiasedMean.sum, Credibility.Model.UnbiasedMean.of_mul,
-        Credibility.Model.unbiasedMean_mul, Credibility.Model.unbiasedMean_diff_mul,
-        Credibility.Model.unbiasedMean_iff_core}
-  \leanok
-  \uses{def:unbiased_mean, lem:E_congr}
-  A form $Q$ has expectation $\theta$ for all means $D\beta$ iff
-  $\sum_{p,q}Q_{pq}C_{pq} = \theta$ and $D^\top(Q + Q^\top)D = 0$: the form vanishes on the
-  column space of $D$. One mean $\mu$ is the design with one column of ones. Unbiasedness
-  under a design is well defined for a symmetric $C$, linear, and survives passing to a
-  design $DE$ with columns in that of $D$. If $D^\top\ell = 0$, then $(\ell^\top\mu)(m^\top\mu)$
-  is unbiased for $\sum_{p,q}\ell_pm_qC_{pq}$; in particular, if rows $p$, $p'$ of $D$ agree,
-  $(\mu_p - \mu_{p'})(\mu_q - \mu_{q'})$ is unbiased for
-  $C_{pq} - C_{pq'} - C_{p'q} + C_{p'q'}$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:core_unbiased_mean}
-  The case $n = J\times T$ of Theorem~\ref{thm:core_unbiased_mean} (the expectation is
-  $\sum Q_{pq}C_{pq} + \beta^\top D^\top QD\beta$; polarize with unit vectors; uniqueness is
-  the case $\beta = 0$, as in Lemma~\ref{lem:E_congr}). The one-mean case follows as in
-  Lemma~\ref{lem:unbiased_linear}.
-\end{proof}
-
 \begin{definition}[Fitting $K$: quadratic estimators at the level of $K$]\label{def:core_unbiased_mean}
   \lean{Credibility.Core.quad, Credibility.Core.EcovMean, Credibility.Core.UnbiasedMean,
         Credibility.Core.linCov, Credibility.Core.hendersonMat, Credibility.Core.henderson}
@@ -90,8 +51,8 @@ proved once for any symmetric $C$.
   unbiased for $\theta$ if it is such a form with expectation $\theta$ for every $\beta$. For a
   table linear in its parameters, $C = \sum_l\theta_lV_l$, and forms $Q_k$ (one per parameter),
   Henderson III solves $H\hat\theta = (y^\top Q_ky)_k$ with
-  $H_{kl} = \sum_{p,q}(Q_k)_{pq}(V_l)_{pq}$. Definition~\ref{def:unbiased_mean} is the case of
-  the cells $p = (j, t)$ of the table.
+  $H_{kl} = \sum_{p,q}(Q_k)_{pq}(V_l)_{pq}$. Definition~\ref{def:unbiased} is the case of
+  the cells $p = (j, t)$ of the table and one mean $\mu$.
 \end{definition}
 
 \begin{theorem}[Unbiased for every $\beta$, at the level of $K$]\label{thm:core_unbiased_mean}
@@ -101,7 +62,7 @@ proved once for any symmetric $C$.
         Credibility.Core.UnbiasedMean.add, Credibility.Core.UnbiasedMean.const_mul,
         Credibility.Core.UnbiasedMean.sum, Credibility.Core.UnbiasedMean.of_mul,
         Credibility.Core.UnbiasedMean.comap, Credibility.Core.sum_comap,
-        Credibility.Core.unbiasedMean_mul}
+        Credibility.Core.unbiasedMean_mul, Credibility.Model.unbiasedMean_diff_mul}
   \leanok
   \uses{def:core_unbiased_mean}
   For data indexed by any finite set, a form $Q$ has expectation $\theta$ for all means $X\beta$
@@ -111,8 +72,10 @@ proved once for any symmetric $C$.
   restriction to a sub-index $\varphi : n' \to n$: if $f$ is unbiased for the table
   $C_{\varphi p\,\varphi q}$ and the rows $X_{\varphi p}$, then $y \mapsto f(y\circ\varphi)$ is unbiased for
   $C$ and $X$ (the form is pushed forward along $\varphi$). If $X^\top\ell = 0$, then
-  $(\ell^\top y)(m^\top y)$ is unbiased for $\sum_{p,q}\ell_pm_qC_{pq}$.
-  Theorem~\ref{thm:unbiased_mean} is the case $n = J\times T$.
+  $(\ell^\top y)(m^\top y)$ is unbiased for $\sum_{p,q}\ell_pm_qC_{pq}$; in particular, for cells
+  $p = (j,t)$, if rows $p$, $p'$ of $X$ agree, $(y_p - y_{p'})(y_q - y_{q'})$ is unbiased for
+  $C_{pq} - C_{pq'} - C_{p'q} + C_{p'q'}$. The thesis case is $n = J\times T$ with one mean:
+  the design of one column of ones.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -219,10 +182,7 @@ proved once for any symmetric $C$.
 \end{proof}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
-  \lean{Credibility.Model.UnbiasedCov.unique,
-        Credibility.Model.UnbiasedCov.congr, Credibility.Model.UnbiasedCov.add,
-        Credibility.Model.UnbiasedCov.const_mul, Credibility.Model.UnbiasedCov.sum,
-        Credibility.Model.unbiasedCov_mul, Credibility.Model.unbiased_mul}
+  \lean{Credibility.Model.unbiased_mul}
   \leanok
   \uses{def:unbiased}
   For a symmetric table unbiasedness fixes the value; it is preserved by sums and scalar
@@ -232,8 +192,8 @@ proved once for any symmetric $C$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_mean}
-  The one-mean case of Theorem~\ref{thm:unbiased_mean}; for the product take
+  \uses{thm:core_unbiased_mean}
+  The one-mean case of Theorem~\ref{thm:core_unbiased_mean}; for the product take
   $Q_{pq} = \ell_p m_q$.
 \end{proof}
 

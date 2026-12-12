@@ -738,7 +738,7 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   guess, iterated it is REML (Patterson & Thompson 1971, from memory). LaMotte (1973, from
   memory): unbiased and non-negative are generally incompatible. Used: given `φ` (or a block
   shape) our table is **linear** in the remaining parameters, so this is exactly the route to
-  unbiased estimators; the repo's `Expectation.UnbiasedCov` is the Henderson-III criterion and
+  unbiased estimators; the repo's `Core.UnbiasedMean` is the Henderson-III criterion and
   `Shock.CHat`, `s2Hat`, `tauHat` are instances.
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
@@ -847,14 +847,14 @@ international passengers (§10e) remain the closer signal. Eurostat `tour_occ_ni
 spending abroad (Riksbank/SCB) not verified.
 
 **Recommended estimation plan (Step 5 of `notes/card-data.md`).**
-*Unbiased (Lean, via `Expectation.UnbiasedCov` and `integral_quad_of_cov`):*
+*Unbiased (Lean, via `Core.UnbiasedMean` and `integral_quad_of_cov`):*
 1. **Lagged cross-moments of year-on-year differences.** For `i ≠ j`, `h ≥ 1`, cells in the
    overlap `obs i ∩ (obs j − h)`: `Δᵢₜ = Xᵢₜ − Xᵢ,ₜ₋₁₂` removes the card mean and any
    calendar-month season exactly; `E[ΔᵢₜΔⱼ,ₜ₊ₕ] = λᵢλⱼ(2Γ(h) − Γ(h−12) − Γ(h+12))` plus `C`
    terms only at `h = 12` (months coincide); no `τ²`, `s²/w` or `Gᵢ`. Unbiased for that combination for *every* `β`. Needs the
    generalisation of `Ecov` from one mean `μ` to means `Dβ` (an estimator is unbiased for all
    `β` iff its quadratic form annihilates `D`): a small `Expectation` lemma, then each
-   estimator is one `UnbiasedCov` proof.
+   estimator is one `Core.UnbiasedMean` proof.
 2. **Given `φ` (or a block shape), Henderson III / MINQUE in the linear parameters**
    `A = γλλᵀ` (relaxed to any symmetric `A`), `C`, `s²`, `τ²`: the table is
    `Σ Aᵢⱼ(Eᵢⱼ ⊗ R_φ) + Σ Cᵢⱼ(Eᵢⱼ ⊗ I) + diag(s²/w) + τ²(I ⊗ 11ᵀ)`. Generalizes
@@ -886,7 +886,7 @@ spending abroad (Riksbank/SCB) not verified.
   `Cᵢⱼ`; `φ = 0` refutes separability (factor = shock with `C + γλλᵀ`, `obsCov_eq_shock`
   pattern).
 - *Status (2026-11-21):* I1–I5 and plan item 1 proved in `Credibility/FactorEstimation.lean`
-  (`Model.UnbiasedMean` in `Expectation.lean`); item 3 for `Shock.crossHat` (Finding 26:
+  (`Core.UnbiasedMean`, then `Model.UnbiasedMean` in `Expectation.lean`); item 3 for `Shock.crossHat` (Finding 26:
   `C + (1 - φ)γλλᵀ` with two months) and the between-cohort spread
   (`Factor.between_factor_unbiased`: `+Σⱼxⱼ(λⱼ - λ̄)²αᵀΓα` with equal weights); item 3 in full
   (2026-11-21: `Factor.CdiagHat_factor_unbiased`, `s2Hat_factor_unbiased`,

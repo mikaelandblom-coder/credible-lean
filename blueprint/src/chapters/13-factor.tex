@@ -716,7 +716,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   \lean{Credibility.Factor.covG, Credibility.Factor.cohortSeason,
         Credibility.Factor.yoy}
   \leanok
-  \uses{def:Factor_card, def:unbiased_mean}
+  \uses{def:Factor_card, def:core_unbiased_mean}
   For cohorts $i$, $j$ and months $t$, $u = t - 12$, $s$, $v = s - 12$:
   $(X_{it} - X_{iu})(X_{js} - X_{jv})$. The means follow a season per cohort and calendar month,
   $\mathbb E X_{jt} = \beta_{j,\mathrm{mon}(t)}$ (it contains a cohort mean and a common
@@ -728,7 +728,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
         Credibility.Factor.yoy_unbiased_factor,
         Credibility.Factor.yoyPooled_unbiased, Credibility.Factor.Cells.integral_yoy}
   \leanok
-  \uses{def:Factor_yoy, thm:Factor_lagged, thm:integral_quad_mean}
+  \uses{def:Factor_yoy, thm:Factor_lagged, thm:core_integral_quad_mean}
   For any design whose rows agree for cohort $i$ in months $t$, $u$, the year-on-year
   cross-product is unbiased for every $\beta$, with expectation
   $\Sigma(i,j,t,s) - \Sigma(i,j,t,v) - \Sigma(i,j,u,s) + \Sigma(i,j,u,v)$ in the table.
@@ -741,11 +741,11 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_mean, thm:Factor_lagged, thm:integral_quad_mean}
+  \uses{thm:core_unbiased_mean, thm:Factor_lagged, thm:core_integral_quad_mean}
   Differences of cells with the same design row annihilate the design
-  (Theorem~\ref{thm:unbiased_mean}); the four table entries are lagged cross-card entries
+  (Theorem~\ref{thm:core_unbiased_mean}); the four table entries are lagged cross-card entries
   (Theorem~\ref{thm:Factor_lagged}); linearity for the pooled sum;
-  Theorem~\ref{thm:integral_quad_mean} for the true expectation.
+  Theorem~\ref{thm:core_integral_quad_mean} for the true expectation.
 \end{proof}
 
 \begin{theorem}[(I4) Loadings from three cohorts, not from two]\label{thm:Factor_three}
@@ -801,10 +801,10 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Shock_unbiased_res, lem:unbiased_linear}
+  \uses{lem:Shock_unbiased_res, thm:core_unbiased_mean}
   Split the table into factor, shock and per-cohort parts. The shock part of the expectation
   is the value of Lemma~\ref{lem:Shock_unbiased_res}, since an estimator has one expectation
-  (Lemma~\ref{lem:unbiased_linear}); the other parts are the quadratic forms in
+  (Theorem~\ref{thm:core_unbiased_mean}); the other parts are the quadratic forms in
   $e_t - a_i$, $e_t - a_j$. Then sum over $t$.
 \end{proof}
 
@@ -1013,10 +1013,10 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Shock_tauHat, lem:unbiased_linear, lem:sum_mul_sum_bilin}
+  \uses{thm:Shock_tauHat, thm:core_unbiased_mean, lem:sum_mul_sum_bilin}
   Products of contrasts as in Theorem~\ref{thm:Shock_tauHat}; split $\cov(\hat\mu_i,\hat\mu_j)$;
   the shock part has the known value (one estimator, one expectation,
-  Lemma~\ref{lem:unbiased_linear}); regroup the factor part with
+  Theorem~\ref{thm:core_unbiased_mean}); regroup the factor part with
   Lemma~\ref{lem:sum_mul_sum_bilin}; $\sum_j x_j(\delta_{jk} - x_k)^2 = x_k(1 - x_k)$.
 \end{proof}
 
@@ -1041,7 +1041,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Factor_shock_bias, thm:Factor_between, lem:unbiased_linear}
+  \uses{thm:Factor_shock_bias, thm:Factor_between, thm:core_unbiased_mean}
   Sum Theorem~\ref{thm:Factor_shock_bias} over $t$ with weights $u$; then the same linear
   combinations as in Theorems~\ref{thm:Shock_unbiased} and~\ref{thm:Shock_tauHat}, now with
   Theorem~\ref{thm:Factor_between} for the spread.
@@ -1065,7 +1065,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
   \lean{Credibility.Model.linTable, Credibility.Model.hendersonMat, Credibility.Model.henderson,
         Credibility.Model.minqueR, Credibility.Model.minqueForms}
   \leanok
-  \uses{def:unbiased_mean, def:core_unbiased_mean}
+  \uses{def:core_unbiased_mean}
   For a table $\sum_l\theta_lV_l$ and quadratic forms $Q_k$ (one per parameter), the system is
   $H_{kl} = \sum_{p,q}(Q_k)_{pq}(V_l)_{pq}$ and $\hat\theta = H^{-1}(X^\top Q_kX)_k$ (Henderson
   1953). MINQUE for a prior table $W$ (Rao 1971) takes $Q_k = RV_kR$,
@@ -1092,14 +1092,14 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \begin{theorem}[Henderson III and MINQUE are unbiased]\label{thm:henderson_unbiased}
   \lean{Credibility.Model.henderson_unbiased, Credibility.Model.minque_unbiased}
   \leanok
-  \uses{def:henderson, thm:unbiased_mean}
+  \uses{def:henderson, thm:core_unbiased_mean}
   If $Q_kD = 0$ for every $k$ and $H$ is nonsingular, every $\hat\theta_l$ is unbiased for
   $\theta_l$, for every $\theta$ and every $\beta$. In particular MINQUE, for any prior $W$
   with $D^\top W^{-1}D$ and its system nonsingular.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_henderson_unbiased, lem:quad_sum, thm:unbiased_mean}
+  \uses{thm:core_henderson_unbiased, lem:quad_sum}
   The case $n = J\times T$ of Theorem~\ref{thm:core_henderson_unbiased}; MINQUE's forms satisfy
   $RV_kR\,D = 0$ since $RD = 0$.
 \end{proof}
@@ -1159,13 +1159,13 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \begin{theorem}[No contrast free of the fixed effects, nothing estimable]\label{thm:unbiased_cells}
   \lean{Credibility.Model.unbiasedMean_eq_zero_of_cells}
   \leanok
-  \uses{thm:unbiased_mean}
+  \uses{thm:core_unbiased_mean}
   If every cell is alone in some column of the design, every quadratic estimator unbiased for
   all $\beta$ has expectation $0$ under any symmetric table.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_mean}
+  \uses{thm:core_unbiased_mean}
   $D^\top(Q + Q^\top)D = 0$ reads $Q_{pq} + Q_{qp} = 0$ entry by entry, so
   $\sum_{p,q}Q_{pq}C_{pq} = 0$ for symmetric $C$.
 \end{proof}
@@ -1199,7 +1199,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
         Credibility.Factor.shapeTable_one_eq, Credibility.Factor.shapeTable_symm,
         Credibility.Factor.not_unbiased_shape_one, Credibility.Factor.not_unbiased_factor_of_indep}
   \leanok
-  \uses{thm:Factor_henderson, lem:henderson_singular, thm:unbiased_mean, thm:Factor_ar1_id}
+  \uses{thm:Factor_henderson, lem:henderson_singular, thm:core_unbiased_mean, thm:Factor_ar1_id}
   (1) If cohort $j$ has a constant volume $w_j$, its process-noise table is $1/w_j$ times its
   shock variance table, so the system of the shock part ($A = 0$), and of the full shape, is
   singular for every choice of forms: $s_j^2$ needs volume variation
@@ -1212,7 +1212,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:henderson_singular, thm:Factor_henderson, thm:unbiased_mean, thm:Factor_ar1_id}
+  \uses{lem:henderson_singular, thm:Factor_henderson, thm:core_unbiased_mean, thm:Factor_ar1_id}
   (1) and the singularity in (2) by Lemma~\ref{lem:henderson_singular}. For the rest, the
   parameter sets $(A, C)$ and $(0, A + C)$ (for the factor model: the model and its factor moved
   into the shock) give the same symmetric table, and an estimator has one expectation under it.
@@ -1293,15 +1293,15 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{proof}
 
 \begin{theorem}[A table in the span of the design]\label{thm:unbiased_add_design}
-  \lean{Credibility.Model.UnbiasedMean.add_design}
+  \lean{Credibility.Model.unbiasedMean_add_design}
   \leanok
-  \uses{thm:unbiased_mean}
+  \uses{thm:core_unbiased_mean}
   An estimator unbiased for $\theta$ under $C$ for every $\beta$ stays unbiased under
   $C + DND^\top$ for any symmetric $N$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_mean, lem:henderson_singular}
+  \uses{thm:core_unbiased_mean, lem:henderson_singular}
   $D^\top(Q + Q^\top)D = 0$, so $2\sum_{pq}Q_{pq}(DND^\top)_{pq}
   = \operatorname{tr}(D^\top(Q + Q^\top)DN) = 0$.
 \end{proof}
@@ -1338,8 +1338,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
         Credibility.Factor.ar1Cal_symm, Credibility.Factor.minque_ar1_two_years_det_ne_zero,
         Credibility.Factor.minque_ar1_two_years_unbiased}
   \leanok
-  \uses{thm:Factor_season_nonsingular, thm:unbiased_add_design, thm:henderson_unbiased,
-        thm:Factor_card_level, def:Factor_ar1, thm:Factor_henderson}
+  \uses{thm:Factor_season_nonsingular, thm:unbiased_add_design, thm:henderson_unbiased, thm:Factor_card_level, def:Factor_ar1, thm:Factor_henderson}
   Under a cohort season, Henderson III / MINQUE without $\tau^2$ is unbiased for $A_{ij}$,
   $C_{ij}$, $s_j^2$ whatever $\tau^2$. Two years of calendar months, $\Gamma = \gamma\Gamma_0$
   with $\Gamma_0$ AR(1), $0 < \varphi < 1$, and volumes as in (ii): for every prior
@@ -1348,8 +1347,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Factor_season_nonsingular, thm:unbiased_add_design, thm:henderson_unbiased,
-        thm:Factor_card_level, def:Factor_ar1, thm:Factor_henderson}
+  \uses{thm:Factor_season_nonsingular, thm:unbiased_add_design, thm:henderson_unbiased, thm:Factor_card_level, def:Factor_ar1, thm:Factor_henderson}
   The cohort level is $DED^\top$ (Theorem~\ref{thm:Factor_card_level}), so
   Theorem~\ref{thm:unbiased_add_design} adds it to Theorem~\ref{thm:henderson_unbiased}. For
   AR(1), January and February give $2\varphi - \varphi^{11} - \varphi^{13} > 0$; then

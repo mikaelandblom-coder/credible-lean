@@ -255,7 +255,7 @@ noncomputable def Eφ (φ μ : ℝ) (Q : J × T → J × T → ℝ) : ℝ :=
 /-- `f` is unbiased for `θ` when the levels share `φτ²`: a quadratic form in the
 data with expectation `θ` for every mean `μ`. -/
 def Unbiasedφ (φ : ℝ) (f : (J × T → ℝ) → ℝ) (θ : ℝ) : Prop :=
-  UnbiasedCov (fun p q => M.obsCovφ φ p.1 q.1 p.2 q.2) f θ
+  Core.UnbiasedMean (fun p q => M.obsCovφ φ p.1 q.1 p.2 q.2) (oneMean J T) f θ
 
 end Model
 
@@ -660,10 +660,10 @@ noncomputable def EG (φ μ : ℝ) (Q : J × T → J × T → ℝ) : ℝ :=
 
 /-- `f` is unbiased for `θ` with group levels, whatever the mean `μ`. -/
 def UnbiasedG (φ : ℝ) (f : (J × T → ℝ) → ℝ) (θ : ℝ) : Prop :=
-  UnbiasedCov (fun p q => M.obsCovG grp φ p.1 q.1 p.2 q.2) f θ
+  Core.UnbiasedMean (fun p q => M.obsCovG grp φ p.1 q.1 p.2 q.2) (oneMean J T) f θ
 
 omit [Fintype J] [Fintype T] [Fintype G] in
-/-- The table `obsCovG` is symmetric, so `UnbiasedG` fixes the value (`UnbiasedCov.unique`). -/
+/-- The table `obsCovG` is symmetric, so `UnbiasedG` fixes the value (`Core.UnbiasedMean.unique`). -/
 lemma obsCovG_symm (φ : ℝ) (p q : J × T) :
     M.obsCovG grp φ q.1 p.1 q.2 p.2 = M.obsCovG grp φ p.1 q.1 p.2 q.2 := by
   simp only [obsCovG, levelCovG_apply, M.ρ_symm q.1 p.1, eq_comm (a := q.2),
@@ -721,10 +721,13 @@ theorem unbiasedG_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : M.Unbiased 
     M.UnbiasedG grp φ f
       (θ - φ * M.τ2 * ∑ j, f (grpData id j) + φ * M.τ2 * ∑ g, f (grpData grp g)) := by
   obtain ⟨Q, hQ, hE⟩ := hf
-  refine ⟨Q, hQ, fun μ => ?_⟩
+  refine ⟨Q, hQ, fun β => ?_⟩
+  obtain ⟨μ, rfl⟩ : ∃ μ, β = fun _ => μ := ⟨β (), funext fun _ => rfl⟩
+  rw [← Ecov_eq_EcovMean]
   change M.EG grp φ μ Q = _
-  rw [EG_eq, show M.E μ Q = θ from hE μ]
-  simp only [hQ]
+  rw [EG_eq, show M.E μ Q = θ from by rw [E, Ecov_eq_EcovMean]; exact hE _]
+  have hQ' : ∀ X, quad Q X = f X := hQ
+  simp only [hQ']
 
 /-! #### The estimators on the noise-free patterns -/
 
@@ -956,8 +959,8 @@ theorem phiTauPooled_unbiasedG (hT : 2 ≤ Fintype.card T) (φ : ℝ) (a b : J �
   have hP : ∀ p ∈ (Finset.univ : Finset J).offDiag, M.UnbiasedG grp φ (fun X => pairHat w X p.1 p.2)
       (2 * M.τ2 - 2 * (φ * M.τ2) * (if grp p.1 = grp p.2 then 1 else 0)) := fun p hp =>
     M.pairHat_unbiasedG grp sig hw hσ hT φ (Finset.mem_offDiag.mp hp).2.2
-  refine (((Model.UnbiasedCov.sum _ fun p hp => (hP p (Finset.mem_filter.mp hp).1).const_mul (a p)).add
-    ((Model.UnbiasedCov.sum _ fun p hp =>
+  refine (((Core.UnbiasedMean.sum _ fun p hp => (hP p (Finset.mem_filter.mp hp).1).const_mul (a p)).add
+    ((Core.UnbiasedMean.sum _ fun p hp =>
       (hP p (Finset.mem_filter.mp hp).1).const_mul (b p)).const_mul (-1))).const_mul (1 / 2)).congr
     (fun X => by ring) ?_
   have h1 : ∑ p ∈ (Finset.univ : Finset J).offDiag with grp p.1 ≠ grp p.2,

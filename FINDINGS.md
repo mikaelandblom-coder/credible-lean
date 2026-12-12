@@ -574,7 +574,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    they misweight the cross products. Equivalent if each cohort's volume is constant over
    time. The shock model is a new `obsCov` table: its `K`, positive definiteness
    (`C ⪰ 0` plus a positive diagonal) and unbiased estimators of `C` and `s²` are the work;
-   the expectation layer (`Ecov`, `UnbiasedCov` for a general table) already applies.
+   the expectation layer (`Ecov`, `Core.UnbiasedMean` for a general table) already applies.
    Econometrics names it a common factor with loadings (`studies/literature.md` §9).
    **In Lean (2026-11-19, `Credibility/Shock.lean`).** For any cohort weights summing to one,
    `Kᵢⱼ = (Σₜ aᵢₜaⱼₜ)Cᵢⱼ + δᵢⱼ(sᵢ²Σₜ aᵢₜ²/wᵢₜ + τ²)` and `K ≻ 0` (`Shock.K_apply`,
@@ -699,7 +699,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `1/wⱼ,₍₀,ₘ₎ + 1/wⱼ,₍₁,ₘ₎`. With three or more years the diagonal `diag(1/wⱼ)` within a
    calendar month is no longer of the form `u1ᵀ + 1uᵀ` (argued, not formalized). Dropping `τ²`
    costs nothing: the estimators stay unbiased whatever `τ²` (`Factor.henderson_season_unbiased`,
-   `Model.UnbiasedMean.add_design`). Practice: with two years, check that each cohort's volume
+   `Model.unbiasedMean_add_design`). Practice: with two years, check that each cohort's volume
    has a within-year pattern; otherwise report `Cⱼⱼ + sⱼ²h/2` for that cohort.
 30. **Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0`, and are not a factor model (new;
    `studies/PLAN.md`, valid tables).** Expected: the app's constrained tables (`Â ⪰ 0`, `Ĉ ⪰ 0`,

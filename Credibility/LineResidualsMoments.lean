@@ -11,7 +11,7 @@ have mean `(Uⱼb)ₜ` and covariance `lineCov + D(I ⊗ Λ)Dᵀ`: each cohort's
 common `b` with covariance `Λ` (`levelM`, `design_levelM_apply`), plus the year-correlated noise.
 
 * A form unbiased for every *fixed* line stays unbiased when the lines are random
-  (`Model.UnbiasedMean.add_design` in `FactorHenderson`: adding `DMDᵀ` to the table, `M`
+  (`Model.unbiasedMean_add_design` in `FactorHenderson`: adding `DMDᵀ` to the table, `M`
   symmetric), so the residual
   estimators of `LineResiduals.lean` keep their expectations.
 * The fitted lines `β̂ⱼ = GⱼXⱼ` (`fitW`, `LineData.coef`) have mean `b` and covariance
@@ -160,10 +160,10 @@ noncomputable def noiseHat (w : J → T → ℝ) (U : J → Matrix T B ℝ) (s2f
 
 omit [DecidableEq J] [DecidableEq T] [DecidableEq B] in
 lemma integrable_of_unbiasedMean {Pr : Measure Ω} {C : J × T → J × T → ℝ} {D : Matrix (J × T) B ℝ}
-    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C D f θ) {Z : J × T → Ω → ℝ}
+    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : Core.UnbiasedMean C D f θ) {Z : J × T → Ω → ℝ}
     (hZ : ∀ p, MemLp (Z p) 2 Pr) : Integrable (fun ω => f (fun p => Z p ω)) Pr := by
   obtain ⟨Q, hQ, -⟩ := h
-  simp_rw [← hQ, quad]
+  simp_rw [← hQ, Core.quad]
   refine integrable_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ => ?_
   have := ((hZ p).integrable_mul (hZ q)).const_mul (Q p q)
   simpa only [Pi.mul_apply, mul_assoc] using this
@@ -176,15 +176,15 @@ every distribution with these moments. -/
 theorem integral_correctedLambda_lines {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} {b : B → ℝ}
     {Pr : Measure Ω} [IsProbabilityMeasure Pr] (E : LineData w U σ2 ρ Λ b Pr)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) {s2f rf : (J × T → ℝ) → ℝ}
-    (hs2 : UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) s2f σ2)
-    (hr : UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) rf (σ2 * ρ))
+    (hs2 : Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) s2f σ2)
+    (hr : Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) rf (σ2 * ρ))
     (v : J → ℝ) (hv : ∑ j, v j = 1) (hv2 : ∑ j, v j ^ 2 ≠ 1) :
     Matrix.of (fun p r =>
       Pr[fun ω => CoreVector.correctedLambda v E.coef (noiseHat w U s2f rf E.X) ω p r]) = Λ := by
   have hM := E.transpose_levelM h
-  have hE : ∀ {f θ}, UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) f θ →
+  have hE : ∀ {f θ}, Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) f θ →
       Pr[fun ω => f (fun q => E.X q ω)] = θ := fun hf =>
-    (hf.add_design hM).integral_eq E.X (fun y => b y.2) E.memLp E.mean E.cov
+    (unbiasedMean_add_design hf hM).integral_eq E.X (fun y => b y.2) E.memLp E.mean E.cov
   refine CoreVector.integral_correctedLambda E.coef b Λ (noiseN w U σ2 ρ) E.memLp_coef
     (E.integral_coef h) (E.cov_coef h) v hv hv2 _ (fun j i p r => ?_) (fun j i p r => ?_)
   · by_cases hji : j = i

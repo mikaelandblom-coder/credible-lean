@@ -264,9 +264,9 @@ theorem benktander_bestZ_plugIn_pool {γ a s : ℝ} (hΓ : M.Γ = γ • Γ₀)
     (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (Model.hendersonMat Q (poolBasis Γ₀ M.load M.w)).det)
     (hc : Function.Injective c) {j₀ : J} (hrow : ∃ i, (c i).1 = j₀) (b : T → ℝ) {p : ℝ}
     (hp : p ≠ 0) (hp1 : p ≠ 1) :
-    Model.UnbiasedMean (M.covG 0) D (M.seenCovHatPool c Γ₀ Q j₀ b)
+    Core.UnbiasedMean (M.covG 0) D (M.seenCovHatPool c Γ₀ Q j₀ b)
         (seen c j₀ ⬝ᵥ M.ellL c (fun j _ => M.load j) j₀ b)
-      ∧ Model.UnbiasedMean (M.covG 0) D (M.seenVarHatPool c Γ₀ Q j₀)
+      ∧ Core.UnbiasedMean (M.covG 0) D (M.seenVarHatPool c Γ₀ Q j₀)
         (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))
       ∧ (Benktander.moments p (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))
           (seen c j₀ ⬝ᵥ M.ellL c (fun j _ => M.load j) j₀ b)
@@ -327,9 +327,9 @@ theorem benktander_bestZ_plugIn_pool_triangle {N : ℕ} (hN : 2 ≤ N) {n : Type
     (hobs : ∀ x : Fin (N + 1) × Fin (N + 1), x.1.val + x.2.val ≤ N ↔ ∃ i, c i = x)
     (hc : Function.Injective c) {j₀ : Fin (N + 1)} (hrow : ∃ i, (c i).1 = j₀)
     (b : Fin (N + 1) → ℝ) {p : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) :
-    (Model.UnbiasedMean (M.covG 0) (levelPattern pat) (M.seenCovHatPool c Γ₀ (triForms N pat) j₀ b)
+    (Core.UnbiasedMean (M.covG 0) (levelPattern pat) (M.seenCovHatPool c Γ₀ (triForms N pat) j₀ b)
         (seen c j₀ ⬝ᵥ M.ellL c (fun j _ => M.load j) j₀ b)
-      ∧ Model.UnbiasedMean (M.covG 0) (levelPattern pat)
+      ∧ Core.UnbiasedMean (M.covG 0) (levelPattern pat)
         (M.seenVarHatPool c Γ₀ (triForms N pat) j₀)
         (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))
       ∧ (Benktander.moments p (seen c j₀ ⬝ᵥ (M.KL c (fun j _ => M.load j) *ᵥ seen c j₀))

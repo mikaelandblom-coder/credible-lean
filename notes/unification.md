@@ -252,7 +252,7 @@ Lean lines 42,768 → 45,039, theorems 2,112 → 2,254, open name clashes in `PR
   `withinS_unbiased`) beside the new Core instances (`withinSI_unbiased`, `lambdaHatI_unbiased`)
   (U1c: `Cells.withinS_unbiased` is now the Core instance; the `Hetero` moment lemmas stay, they
   serve `LayerLimits`);
-- `Model.UnbiasedMean` survives as `Iff.rfl` to the Core one.
+- `Model.UnbiasedMean` survives as `Iff.rfl` to the Core one (deleted in U1c, see below).
 
 The cause was the plan and the rules, not the chats: the plan said "keep as corollary",
 "statements unchanged", and CLAUDE.md's "Thesis-facing theorems keep their exact statements"
@@ -272,7 +272,7 @@ was read as "every existing theorem is frozen".
   `PROGRESS.md`; a step that grows them says why in its message.
 
 **Revised steps** (before U2):
-- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` and `SliceEstimation` done 2026-12-12):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation`, `SliceEstimation` and `Expectation` done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
   `_unbiasedX`), `Shock`, `UnequalEstimation` + `Estimation` (the `Unequal.*_unbiased` and
   `Model.*_unbiased` twins are gone; `Model.unbiased_of_mean` takes a Core form at the thesis table
@@ -283,8 +283,10 @@ was read as "every existing theorem is frozen".
   `LayerLimits` needs for cards whose moments differ: not a `Core.UnbiasedMean` statement, the
   table has a `Λⱼ`, `Sⱼ` per cohort. Open: a per-cohort `layerCov` would let `Hetero.withinS_integral`
   be a Core statement too, and then `Cells.withinS_unbiased` its case; design question for a
-  refactor chat), `Expectation` (delete
-  `Model.UnbiasedMean`, `UnbiasedX`, `UnbiasedCov` if nothing needs the `J × T` form). Repoint
+  refactor chat), `Expectation` (done:
+  `Model.UnbiasedMean`, `UnbiasedCov` and their lemmas are gone; `Model.Unbiased` and `Unbiasedφ`/`UnbiasedG` are
+  `Core.UnbiasedMean` at `oneMean J T`; `Model.unbiasedMean_diff_mul` and `unbiasedMean_add_design` stay for
+  `FactorEstimation` / `FactorHenderson`; `UnbiasedX` was already gone). Repoint
   about 30 references in blueprint, handbook and paper. Target: net fewer lines and theorems.
 - **U1d** (the open third part of U1): `Estimation` / `BuhlmannStraub` estimators and
   `Hierarchical.unbiasedG_of` as Core instances, done the U1c way from the start.

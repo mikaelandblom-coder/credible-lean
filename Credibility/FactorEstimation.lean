@@ -21,7 +21,7 @@ the first unbiased estimator (`studies/literature.md` §10h). Distribution-free 
 * **The year-on-year lagged cross-product** (`yoy_unbiased`, `yoy_unbiased_factor`): with
   means `Dβ` for any design whose rows agree for the same cohort in two months (a cohort-specific
   calendar-month season, `cohortSeason`), `(Xᵢₜ - Xᵢᵤ)(Xⱼₛ - Xⱼᵥ)` with `mon t = mon u` is
-  unbiased for every `β` (`Model.UnbiasedMean`); for `i ≠ j` and months distinct across the
+  unbiased for every `β` (`Core.UnbiasedMean`); for `i ≠ j` and months distinct across the
   two cohorts its expectation is `λᵢλⱼ(Γₜₛ - Γₜᵥ - Γᵤₛ + Γᵤᵥ)`. With `u = t - 12`,
   `s = t + h`, `v = s - 12` and a stationary `Γ` this is `λᵢλⱼ(2Γ(h) - Γ(h-12) - Γ(h+12))`
   for `h ≥ 1`, `h ≠ 12`. Pooled over months: `yoyPooled_unbiased`; the true expectation for
@@ -188,7 +188,7 @@ theorem factor_eq_of_obsCovG_eq {M' : Factor J T} {G' : J → Matrix T T ℝ}
 noncomputable def covG (p q : J × T) : ℝ := M.obsCovG G p.1 q.1 p.2 q.2
 
 /-- A season per cohort and calendar month: `E Xⱼₜ = β_{j, mon t}`. It contains the cohort mean and
-a season common to all cohorts (`Model.UnbiasedMean.of_mul`). -/
+a season common to all cohorts (`Core.UnbiasedMean.of_mul`). -/
 def cohortSeason {Mo : Type*} [DecidableEq Mo] (mon : T → Mo) : Matrix (J × T) (J × Mo) ℝ :=
   of fun p k => if p.1 = k.1 ∧ mon p.2 = k.2 then 1 else 0
 
@@ -206,7 +206,7 @@ def yoy (i j : J) (t u s v : T) (X : J × T → ℝ) : ℝ := (X (i, t) - X (i, 
 agree for cohort `i` in months `t`, `u` (e.g. `cohortSeason` with `mon t = mon u`). -/
 theorem yoy_unbiased [Fintype J] [Fintype T] {B : Type*} [Fintype B] (D : Matrix (J × T) B ℝ)
     (i j : J) {t u : T} (s v : T) (hD : D (i, t) = D (i, u)) :
-    Model.UnbiasedMean (M.covG G) D (yoy i j t u s v)
+    Core.UnbiasedMean (M.covG G) D (yoy i j t u s v)
       (M.obsCovG G i j t s - M.obsCovG G i j t v - M.obsCovG G i j u s + M.obsCovG G i j u v) :=
   Model.unbiasedMean_diff_mul (M.covG G) D hD
 
@@ -216,7 +216,7 @@ theorem yoy_unbiased [Fintype J] [Fintype T] {B : Type*} [Fintype B] (D : Matrix
 theorem yoy_unbiased_factor [Fintype J] [Fintype T] {B : Type*} [Fintype B]
     (D : Matrix (J × T) B ℝ) {i j : J} (hij : i ≠ j) {t u s v : T} (hD : D (i, t) = D (i, u))
     (hts : t ≠ s) (htv : t ≠ v) (hus : u ≠ s) (huv : u ≠ v) :
-    Model.UnbiasedMean (M.covG G) D (yoy i j t u s v)
+    Core.UnbiasedMean (M.covG G) D (yoy i j t u s v)
       (M.load i * M.load j * (M.Γ t s - M.Γ t v - M.Γ u s + M.Γ u v)) :=
   (M.yoy_unbiased G D i j s v hD).congr (fun _ => rfl) (by
     rw [M.obsCovG_of_ne G hij hts, M.obsCovG_of_ne G hij htv, M.obsCovG_of_ne G hij hus,
@@ -231,11 +231,11 @@ theorem yoyPooled_unbiased [Fintype J] [Fintype T] {B : Type*} [Fintype B]
     (a : T × T × T × T → ℝ)
     (hS : ∀ k ∈ S, D (i, k.1) = D (i, k.2.1) ∧ k.1 ≠ k.2.2.1 ∧ k.1 ≠ k.2.2.2 ∧
       k.2.1 ≠ k.2.2.1 ∧ k.2.1 ≠ k.2.2.2) :
-    Model.UnbiasedMean (M.covG G) D
+    Core.UnbiasedMean (M.covG G) D
       (fun X => ∑ k ∈ S, a k * yoy i j k.1 k.2.1 k.2.2.1 k.2.2.2 X)
       (M.load i * M.load j * ∑ k ∈ S, a k *
         (M.Γ k.1 k.2.2.1 - M.Γ k.1 k.2.2.2 - M.Γ k.2.1 k.2.2.1 + M.Γ k.2.1 k.2.2.2)) := by
-  refine (Model.UnbiasedMean.sum S (θ := fun k => a k * (M.load i * M.load j *
+  refine (Core.UnbiasedMean.sum S (θ := fun k => a k * (M.load i * M.load j *
     (M.Γ k.1 k.2.2.1 - M.Γ k.1 k.2.2.2 - M.Γ k.2.1 k.2.2.1 + M.Γ k.2.1 k.2.2.2)))
     fun k hk => ?_).congr (fun _ => rfl) ?_
   · obtain ⟨hD, h1, h2, h3, h4⟩ := hS k hk
@@ -423,7 +423,7 @@ def resQuad (A : Matrix T T ℝ) (i j : J) (t : T) : ℝ :=
 `dᵢⱼₜCᵢⱼ + δᵢⱼhᵢₜsᵢ²` plus `λᵢλⱼ(eₜ - aᵢ)ᵀΓ(eₜ - aⱼ)` plus, on one cohort, `(eₜ - aᵢ)ᵀGᵢ(eₜ - aᵢ)`:
 within-card demeaning removes only the part of the factor that is constant over the months. -/
 theorem res_unbiased (ha : ∀ j, ∑ t, a j t = 1) (i j : J) (t : T) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.res a X i t * Shock.res a X j t)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.res a X i t * Shock.res a X j t)
       (Shock.d a i j t * M.C i j + (if i = j then M.s2 i * M.toShock.h a i t else 0)
         + M.load i * M.load j * resQuad a M.Γ i j t
         + (if i = j then resQuad a (G i) i i t else 0)) := by
@@ -446,11 +446,11 @@ theorem res_unbiased (ha : ∀ j, ∑ t, a j t = 1) (i j : J) (t : T) :
   -- The shock part is the `Shock` value: one estimator has one expectation.
   have hshock : ∑ p, ∑ q, ℓ i p * ℓ j q * M.toShock.cov p q
       = Shock.d a i j t * M.C i j + (if i = j then M.s2 i * M.toShock.h a i t else 0) :=
-    Model.UnbiasedCov.unique M.toShock.cov_symm
-      ((Model.unbiasedCov_mul M.toShock.cov (ℓ i) (ℓ j) hsum).congr
+    Core.UnbiasedMean.unique M.toShock.cov_symm
+      ((Core.unbiasedMean_mul M.toShock.cov (oneMean J T) (ℓ i) (ℓ j) ((oneMean_mulVec_eq_zero _).2 hsum)).congr
         (fun X => by rw [hlin, hlin]) rfl)
-      (Model.unbiasedCov_iff_unbiasedMean.2 (M.toShock.unbiasedMean_res ha M.C M.s2 M.τ2 i j t))
-  refine (Model.unbiasedCov_mul (M.covG G) (ℓ i) (ℓ j) hsum).congr
+      (M.toShock.unbiasedMean_res ha M.C M.s2 M.τ2 i j t)
+  refine (Core.unbiasedMean_mul (M.covG G) (oneMean J T) (ℓ i) (ℓ j) ((oneMean_mulVec_eq_zero _).2 hsum)).congr
     (fun X => by rw [hlin, hlin]) ?_
   have hsplit : ∀ p q, M.covG G p q = M.load p.1 * M.load q.1 * M.Γ p.2 q.2
       + M.toShock.cov p q + (if p.1 = q.1 then G p.1 p.2 q.2 else 0) := fun p q => by
@@ -473,10 +473,10 @@ theorem res_unbiased (ha : ∀ j, ∑ t, a j t = 1) (i j : J) (t : T) :
 `γ` (the factor is a rank-one shock); with a constant factor it is `0`. -/
 theorem crossHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {i j : J} (hij : i ≠ j)
     (hd : ∑ t, Shock.d a i j t ≠ 0) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.crossHat a X i j)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.crossHat a X i j)
       (M.C i j + M.load i * M.load j * (∑ t, resQuad a M.Γ i j t) / ∑ t, Shock.d a i j t) := by
-  refine (Model.UnbiasedCov.const_mul (∑ t, Shock.d a i j t)⁻¹
-    (Model.UnbiasedCov.sum univ fun t _ => M.res_unbiased G ha i j t)).congr
+  refine (Core.UnbiasedMean.const_mul (∑ t, Shock.d a i j t)⁻¹
+    (Core.UnbiasedMean.sum univ fun t _ => M.res_unbiased G ha i j t)).congr
     (fun X => by rw [Shock.crossHat, div_eq_inv_mul]) ?_
   simp only [hij, ite_false, add_zero, sum_add_distrib, ← sum_mul, ← mul_sum]
   field_simp
@@ -487,7 +487,8 @@ theorem crossHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {i j : J} (hij :
 covariance `Cᵢⱼ + γλᵢλⱼ`. -/
 theorem crossHat_ar1_two (M : Factor J (Fin 2)) (G : J → Matrix (Fin 2) (Fin 2) ℝ) {γ φ : ℝ}
     (hΓ : M.Γ = ar1 2 γ φ) {i j : J} (hij : i ≠ j) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.crossHat (fun _ _ => 1 / 2) X i j)
+    Core.UnbiasedMean (M.covG G) (oneMean J (Fin 2))
+      (fun X => Shock.crossHat (fun _ _ => 1 / 2) X i j)
       (M.C i j + (1 - φ) * γ * (M.load i * M.load j)) := by
   have hd : ∑ t, Shock.d (fun (_ : J) (_ : Fin 2) => (1 / 2 : ℝ)) i j t = 1 := by
     simp [Shock.d]; norm_num
@@ -548,7 +549,7 @@ theorem portCovG_eq (i j : J) :
 `E[(Σⱼ cⱼμ̂ⱼ)(Σⱼ c'ⱼμ̂ⱼ)] = Σᵢⱼ cᵢc'ⱼPᵢⱼ`. -/
 theorem contrast_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) (c c' : J → ℝ)
     (hc : ∑ j, c j = 0) :
-    Model.UnbiasedCov (M.covG G)
+    Core.UnbiasedMean (M.covG G) (oneMean J T)
       (fun X => (∑ j, c j * Shock.muHat a X j) * (∑ j, c' j * Shock.muHat a X j))
       (∑ i, ∑ j, c i * c' j * M.portCovG G a i j) := by
   have hlin : ∀ (e : J → ℝ) (X : J × T → ℝ),
@@ -556,8 +557,8 @@ theorem contrast_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) (c c' : J → �
     simp only [Fintype.sum_prod_type, Shock.muHat, mul_sum, mul_assoc]
   have hsum : ∑ p : J × T, c p.1 * a p.1 p.2 = 0 := by
     simp only [Fintype.sum_prod_type, ← mul_sum, ha, mul_one, hc]
-  refine (Model.unbiasedCov_mul (M.covG G) (fun p => c p.1 * a p.1 p.2)
-    (fun p => c' p.1 * a p.1 p.2) hsum).congr (fun X => by rw [hlin, hlin]) ?_
+  refine (Core.unbiasedMean_mul (M.covG G) (oneMean J T) (fun p => c p.1 * a p.1 p.2)
+    (fun p => c' p.1 * a p.1 p.2) ((oneMean_mulVec_eq_zero _).2 hsum)).congr (fun X => by rw [hlin, hlin]) ?_
   simp only [Fintype.sum_prod_type, portCovG, covG, mul_sum]
   refine sum_congr rfl fun i _ => ?_
   rw [sum_comm]
@@ -568,7 +569,7 @@ theorem contrast_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) (c c' : J → �
 factor term `Σⱼ xⱼ vⱼᵀΓvⱼ`, `vⱼ = λⱼaⱼ - Σᵢ xᵢλᵢaᵢ`, plus `Σₖ xₖ(1 - xₖ)aₖᵀGₖaₖ`: per-cohort
 dynamics look like extra heterogeneity `τ²`. -/
 theorem between_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (hx : ∑ j, x j = 1) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.between a x X)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.between a x X)
       (M.τ2 * (1 - ∑ j, x j ^ 2) + ∑ j, x j * M.toShock.errCov a j j
         - ∑ i, ∑ j, x i * x j * M.toShock.errCov a i j
         + ∑ j, x j * ∑ t, ∑ s, (M.load j * a j t - ∑ i, x i * M.load i * a i t)
@@ -586,16 +587,14 @@ theorem between_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (
   have hS : ∑ j ∈ univ, x j * ∑ k, ∑ l, c j k * c j l * M.toShock.K a k l
       = M.τ2 * (1 - ∑ j, x j ^ 2) + ∑ j, x j * M.toShock.errCov a j j
         - ∑ i, ∑ j, x i * x j * M.toShock.errCov a i j :=
-    Model.UnbiasedCov.unique M.toShock.cov_symm
-      ((Model.UnbiasedCov.sum univ fun j _ =>
-        (Model.unbiasedCov_iff_unbiasedMean.2
-          (M.toShock.unbiasedMean_contrast ha M.C M.s2 M.τ2 (c j) (c j) (hc j))).const_mul (x j)).congr hfun rfl)
+    Core.UnbiasedMean.unique M.toShock.cov_symm
+      ((Core.UnbiasedMean.sum univ fun j _ =>
+        (M.toShock.unbiasedMean_contrast ha M.C M.s2 M.τ2 (c j) (c j) (hc j)).const_mul (x j)).congr hfun rfl)
       (by
-        have h := Model.unbiasedCov_iff_unbiasedMean.2
-          (M.toShock.between_unbiasedMean ha M.toShock.C M.toShock.s2 M.toShock.τ2 hx)
+        have h := (M.toShock.between_unbiasedMean ha M.toShock.C M.toShock.s2 M.toShock.τ2 hx)
         simp only [Shock.errCov_eq]
         exact h)
-  refine ((Model.UnbiasedCov.sum univ fun j _ =>
+  refine ((Core.UnbiasedMean.sum univ fun j _ =>
     (M.contrast_factor_unbiased G ha (c j) (c j) (hc j)).const_mul (x j)).congr hfun ?_)
   have hsplit : ∑ j ∈ univ, x j * ∑ k, ∑ l, c j k * c j l * M.portCovG G a k l
       = ∑ j ∈ univ, x j * ∑ k, ∑ l, c j k * c j l * M.toShock.K a k l
@@ -648,7 +647,7 @@ theorem between_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (
 averaged month as heterogeneity `τ²`. -/
 theorem between_factor_equal_weights {α : T → ℝ} (hα : ∑ t, α t = 1) {x : J → ℝ}
     (hx : ∑ j, x j = 1) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.between (fun _ => α) x X)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.between (fun _ => α) x X)
       (M.τ2 * (1 - ∑ j, x j ^ 2) + ∑ j, x j * M.toShock.errCov (fun _ => α) j j
         - ∑ i, ∑ j, x i * x j * M.toShock.errCov (fun _ => α) i j
         + (∑ j, x j * (M.load j - ∑ i, x i * M.load i) ^ 2)
@@ -714,9 +713,9 @@ variable {a u v}
 
 /-- `E Σₜ uⱼₜrⱼₜ² = dⱼ(u)Cⱼⱼ + hⱼ(u)sⱼ² + Fⱼ(u)` under a factor. -/
 theorem sqSum_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) (j : J) :
-    Model.UnbiasedCov (M.covG G) (fun X => Shock.sqSum a u X j)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.sqSum a u X j)
       (Shock.dSum a u j * M.C j j + M.toShock.hSum a u j * M.s2 j + M.resExtraSum G a u j) := by
-  refine (Model.UnbiasedCov.sum univ fun t _ =>
+  refine (Core.UnbiasedMean.sum univ fun t _ =>
     (M.res_unbiased G ha j j t).const_mul (u j t)).congr
     (fun X => by simp only [Shock.sqSum, sq]) ?_
   simp only [ite_true, Shock.dSum, Shock.hSum, resExtraSum, resExtra, sum_mul,
@@ -726,9 +725,9 @@ theorem sqSum_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) (j : J) :
 /-- **`Ĉⱼⱼ` under a factor** is unbiased for `Cⱼⱼ + CdiagBias`. -/
 theorem CdiagHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J}
     (hdet : M.toShock.det a u v j ≠ 0) :
-    Model.UnbiasedCov (M.covG G) (fun X => M.toShock.CdiagHat a u v X j)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => M.toShock.CdiagHat a u v X j)
       (M.C j j + M.CdiagBias G a u v j) := by
-  refine (Model.UnbiasedCov.const_mul (M.toShock.det a u v j)⁻¹
+  refine (Core.UnbiasedMean.const_mul (M.toShock.det a u v j)⁻¹
     (((M.sqSum_factor_unbiased G (u := u) ha j).const_mul (M.toShock.hSum a v j)).add
       ((M.sqSum_factor_unbiased G (u := v) ha j).const_mul (-M.toShock.hSum a u j)))).congr
     (fun X => by rw [Shock.CdiagHat, div_eq_inv_mul]; ring) ?_
@@ -740,9 +739,9 @@ theorem CdiagHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J}
 /-- **`ŝⱼ²` under a factor** is unbiased for `sⱼ² + s2Bias`. -/
 theorem s2Hat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J}
     (hdet : M.toShock.det a u v j ≠ 0) :
-    Model.UnbiasedCov (M.covG G) (fun X => M.toShock.s2Hat a u v X j)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => M.toShock.s2Hat a u v X j)
       (M.s2 j + M.s2Bias G a u v j) := by
-  refine (Model.UnbiasedCov.const_mul (M.toShock.det a u v j)⁻¹
+  refine (Core.UnbiasedMean.const_mul (M.toShock.det a u v j)⁻¹
     (((M.sqSum_factor_unbiased G (u := v) ha j).const_mul (Shock.dSum a u j)).add
       ((M.sqSum_factor_unbiased G (u := u) ha j).const_mul (-Shock.dSum a v j)))).congr
     (fun X => by rw [Shock.s2Hat, div_eq_inv_mul]; ring) ?_
@@ -755,7 +754,7 @@ theorem s2Hat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J}
 theorem errCovHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1)
     (hd : ∀ i j, i ≠ j → ∑ t, Shock.d a i j t ≠ 0) (hdet : ∀ j, M.toShock.det a u v j ≠ 0)
     (i j : J) :
-    Model.UnbiasedCov (M.covG G) (fun X => M.toShock.errCovHat a u v X i j)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => M.toShock.errCovHat a u v X i j)
       (M.toShock.errCov a i j + M.errCovBias G a u v i j) := by
   rw [M.toShock.errCov_apply]
   by_cases hij : i = j
@@ -778,13 +777,13 @@ dynamics enter both through the spread and through the plugged-in `Σ̂`. -/
 theorem tauHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1)
     (hd : ∀ i j, i ≠ j → ∑ t, Shock.d a i j t ≠ 0) (hdet : ∀ j, M.toShock.det a u v j ≠ 0)
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) :
-    Model.UnbiasedCov (M.covG G) (fun X => M.toShock.tauHat a u v x X)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => M.toShock.tauHat a u v x X)
       (M.τ2 + M.tauBias G a u v x) := by
   have hne : 1 - ∑ j, x j ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hx2)
-  refine (Model.UnbiasedCov.const_mul (1 - ∑ j, x j ^ 2)⁻¹
-    (((M.between_factor_unbiased G ha hx).add ((Model.UnbiasedCov.sum univ fun j _ =>
+  refine (Core.UnbiasedMean.const_mul (1 - ∑ j, x j ^ 2)⁻¹
+    (((M.between_factor_unbiased G ha hx).add ((Core.UnbiasedMean.sum univ fun j _ =>
       (M.errCovHat_factor_unbiased G ha hd hdet j j).const_mul (x j)).const_mul (-1))).add
-      (Model.UnbiasedCov.sum univ fun i _ => Model.UnbiasedCov.sum univ fun j _ =>
+      (Core.UnbiasedMean.sum univ fun i _ => Core.UnbiasedMean.sum univ fun j _ =>
         (M.errCovHat_factor_unbiased G ha hd hdet i j).const_mul (x i * x j)))).congr
     (fun X => by rw [Shock.tauHat, div_eq_inv_mul]; ring) ?_
   rw [inv_mul_eq_iff_eq_mul₀ hne, tauBias, betweenBias, mul_add (1 - ∑ j, x j ^ 2),
@@ -815,9 +814,9 @@ dynamics, `Ĉⱼⱼ` is unbiased for `Cⱼⱼ + γλⱼ²` and `ŝⱼ²` stays u
 off-diagonal `Shock.crossHat` reads `Cᵢⱼ + γλᵢλⱼ` (`crossHat_factor_unbiased`). -/
 theorem CdiagHat_s2Hat_indep (ha : ∀ j, ∑ t, a j t = 1) {γ : ℝ}
     (hΓ : M.Γ = γ • (1 : Matrix T T ℝ)) {j : J} (hdet : M.toShock.det a u v j ≠ 0) :
-    Model.UnbiasedCov (M.covG 0) (fun X => M.toShock.CdiagHat a u v X j)
+    Core.UnbiasedMean (M.covG 0) (oneMean J T) (fun X => M.toShock.CdiagHat a u v X j)
         (M.C j j + γ * M.load j ^ 2)
-      ∧ Model.UnbiasedCov (M.covG 0) (fun X => M.toShock.s2Hat a u v X j) (M.s2 j) := by
+      ∧ Core.UnbiasedMean (M.covG 0) (oneMean J T) (fun X => M.toShock.s2Hat a u v X j) (M.s2 j) := by
   have hF : ∀ u' : J → T → ℝ, M.resExtraSum 0 a u' j = M.load j ^ 2 * γ * Shock.dSum a u' j :=
     fun u' => by
       simp only [resExtraSum, resExtra, hΓ, resQuad_smul_one, Pi.zero_apply, Shock.dSum,

@@ -842,7 +842,7 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.LineResiduals.white, Credibility.LineResiduals.hat,
         Credibility.LineResiduals.resid, Credibility.LineResiduals.lineCov}
   \leanok
-  \uses{def:unbiased_mean}
+  \uses{def:core_unbiased_mean}
   Cohort $j$ has cells $X_{jt}$ with mean $(U_j\beta_j)_t$ for its own coefficients
   $\beta_j \in \mathbb R^p$ (the block design), volumes $w_{jt} > 0$, and
   $\cov(X_{jt}, X_{is}) = \delta_{ts}\sigma^2 c_{ij}/\sqrt{w_{jt}w_{it}}$ with $c_{jj} = 1$,
@@ -875,7 +875,7 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.LineResiduals.unbiasedMean_s2,
         Credibility.LineResiduals.unbiasedMean_cross}
   \leanok
-  \uses{def:LR_fit, def:unbiased_mean}
+  \uses{def:LR_fit, def:core_unbiased_mean}
   Whatever the coefficients $\beta_j$,
   $\mathbb E\sum_t \tilde e_{it}\tilde e_{jt} = \sigma^2c_{ij}\operatorname{tr}((I - P_i)(I - P_j))$.
   So $\sum_t\tilde e_{jt}^2/(T - p)$ is unbiased for $\sigma^2$ ($p < T$), and for $i \ne j$
@@ -885,9 +885,9 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_mean, lem:LR_hat}
+  \uses{thm:core_unbiased_mean, lem:LR_hat}
   Row $t$ of $(I - P_i)W_i^{1/2}$ annihilates cohort $i$'s design, since $(I - P_i)V_i = 0$;
-  Theorem~\ref{thm:unbiased_mean} gives the expectation of each product and linearity the sum.
+  Theorem~\ref{thm:core_unbiased_mean} gives the expectation of each product and linearity the sum.
   The covariance cancels the weights, leaving $\sigma^2c_{ij}\sum_{t,s}(I - P_i)_{ts}(I - P_j)_{ts}$,
   a trace since $P_j$ is symmetric (Lemma~\ref{lem:LR_hat}).
 \end{proof}
@@ -929,7 +929,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:LR_resid, thm:unbiased_mean}
+  \uses{thm:LR_resid, thm:core_unbiased_mean}
   Averages of the unbiased forms of Theorem~\ref{thm:LR_resid}.
 \end{proof}
 
@@ -956,7 +956,7 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.LineResiduals.LineData.memLp_coef,
         Credibility.LineResiduals.integrable_of_unbiasedMean}
   \leanok
-  \uses{def:LRM_data, def:unbiased_mean}
+  \uses{def:LRM_data, def:core_unbiased_mean}
   $G_jU_j = I$; the level part of the table is $D(I \otimes \Lambda)D^\top$; the fitted lines are
   square integrable, and so is any quadratic form of the cells.
 \end{lemma}
@@ -994,7 +994,7 @@ severity) are such predictors, and so is the matrix blend.
 \begin{proof}
   \leanok
   \uses{thm:unbiased_add_design, thm:LRM_coef, lem:LRM_basic, thm:CV_correctedLambda,
-        thm:LR_pool, thm:integral_quad_mean}
+        thm:LR_pool, thm:core_integral_quad_mean}
   The random lines add $D(I \otimes \Lambda)D^\top$ to the table, which does not move a form
   unbiased for every fixed line (Theorem~\ref{thm:unbiased_add_design}); so
   $\mathbb E\hat N = N$. With Theorem~\ref{thm:LRM_coef} this is

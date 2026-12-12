@@ -51,7 +51,7 @@ Distribution-free throughout.
   year-on-year double difference (pairs with no month in common) and each cohort's
   `1/wⱼₜ + 1/wⱼᵤ` differs between two same-calendar-month pairs. Two years, AR(1) with
   `0 < φ < 1` (`minque_ar1_two_years_det_ne_zero`, `minque_ar1_two_years_unbiased`):
-  `2φ - φ¹¹ - φ¹³ > 0`. The cohort level does not move the result (`Model.UnbiasedMean.add_design`,
+  `2φ - φ¹¹ - φ¹³ > 0`. The cohort level does not move the result (`Model.unbiasedMean_add_design`,
   `henderson_season_unbiased`). With two years the volume condition is needed (Finding 29,
   `minque_cohortSeason_det_eq_zero_of_volume`): a volume that changes only between years makes
   `sⱼ²` trade against `Cⱼⱼ`.
@@ -123,8 +123,8 @@ for a table linear in its parameters, invariant forms (`QₖD = 0`) and a nonsin
 estimator is a quadratic form, distribution-free; it need not be nonnegative. -/
 theorem henderson_unbiased {Q V : L → Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
     (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (hendersonMat Q V).det) (θ : L → ℝ) (l : L) :
-    UnbiasedMean (linTable V θ) D (fun X => henderson Q V X l) (θ l) := by
-  simpa [unbiasedMean_iff_core, linTable_eq_linCov, henderson_eq_core] using
+    Core.UnbiasedMean (linTable V θ) D (fun X => henderson Q V X l) (θ l) := by
+  simpa [linTable_eq_linCov, henderson_eq_core] using
     Core.henderson_unbiased hQ hH θ l
 
 
@@ -280,7 +280,7 @@ prior is REML; the minimum-norm property is not used here. -/
 theorem minque_unbiased (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) B ℝ}
     {V : L → Matrix (J × T) (J × T) ℝ} (hD : IsUnit (Dᵀ * W⁻¹ * D).det)
     (hH : IsUnit (hendersonMat (minqueForms W D V) V).det) (θ : L → ℝ) (l : L) :
-    UnbiasedMean (linTable V θ) D (fun X => henderson (minqueForms W D V) V X l) (θ l) :=
+    Core.UnbiasedMean (linTable V θ) D (fun X => henderson (minqueForms W D V) V X l) (θ l) :=
   henderson_unbiased (fun k => by rw [minqueForms, Matrix.mul_assoc, minqueR_mul W hD,
     Matrix.mul_zero]) hH θ l
 
@@ -408,13 +408,13 @@ omit [Fintype L] [DecidableEq L] [DecidableEq J] [DecidableEq T] in
 unbiased for `θ` under `C` for every `β`, it is unbiased for `θ` under `C + DNDᵀ` for any
 symmetric `N`, since `Dᵀ(Q + Qᵀ)D = 0` makes `Σₚq Qₚq(DNDᵀ)ₚq = 0`. Such a component (e.g. the
 cohort level under a cohort season) need not be modelled. -/
-theorem UnbiasedMean.add_design {C : J × T → J × T → ℝ} {D : Matrix (J × T) B ℝ}
-    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C D f θ) {N : Matrix B B ℝ} (hN : Nᵀ = N) :
-    UnbiasedMean (fun p q => C p q + (D * N * Dᵀ) p q) D f θ := by
+theorem unbiasedMean_add_design {C : J × T → J × T → ℝ} {D : Matrix (J × T) B ℝ}
+    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : Core.UnbiasedMean C D f θ) {N : Matrix B B ℝ} (hN : Nᵀ = N) :
+    Core.UnbiasedMean (fun p q => C p q + (D * N * Dᵀ) p q) D f θ := by
   obtain ⟨Q, hf, hE⟩ := h
   refine ⟨Q, hf, ?_⟩
-  obtain ⟨hθ, h0⟩ := (ecovMean_eq_iff D Q θ).mp hE
-  refine (ecovMean_eq_iff D Q θ).mpr ⟨?_, h0⟩
+  obtain ⟨hθ, h0⟩ := (Core.ecovMean_eq_iff D Q θ).mp hE
+  refine (Core.ecovMean_eq_iff D Q θ).mpr ⟨?_, h0⟩
   set M := D * N * Dᵀ with hM
   have hMt : ∀ p q, M q p = M p q := fun p q => by
     rw [← transpose_apply M p q, hM, transpose_mul, transpose_mul, transpose_transpose, hN,
@@ -524,9 +524,9 @@ unbiased for all `β` has expectation `0` under any symmetric table: `Dᵀ(Q + Q
 `Q` antisymmetric. -/
 theorem unbiasedMean_eq_zero_of_cells {C : J × T → J × T → ℝ} (hC : ∀ p q, C q p = C p q)
     {D : Matrix (J × T) B ℝ} (hD : ∀ p, ∃ b, ∀ q, D q b = if q = p then 1 else 0)
-    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : UnbiasedMean C D f θ) : θ = 0 := by
+    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : Core.UnbiasedMean C D f θ) : θ = 0 := by
   obtain ⟨Q, -, hE⟩ := h
-  obtain ⟨hθ, h0⟩ := (ecovMean_eq_iff D Q θ).mp hE
+  obtain ⟨hθ, h0⟩ := (Core.ecovMean_eq_iff D Q θ).mp hE
   have hanti : ∀ p q, Q q p = -Q p q := fun p q => by
     obtain ⟨b, hb⟩ := hD p
     obtain ⟨b', hb'⟩ := hD q
@@ -646,7 +646,7 @@ theorem henderson_shape_unbiased (Γ₀ : Matrix T T ℝ) (w : J → T → ℝ) 
     {Q : Par J → Matrix (J × T) (J × T) ℝ} (hQ : ∀ k, Q k * D = 0)
     (hH : IsUnit (Model.hendersonMat Q (shapeBasis Γ₀ w)).det) (A C : Sym2 J → ℝ)
     (s2 : J → ℝ) (τ2 : ℝ) (l : Par J) :
-    Model.UnbiasedMean (shapeTable Γ₀ w A C s2 τ2) D
+    Core.UnbiasedMean (shapeTable Γ₀ w A C s2 τ2) D
       (fun X => Model.henderson Q (shapeBasis Γ₀ w) X l) (shapePar A C s2 τ2 l) := by
   rw [shapeTable_eq_linTable]
   exact Model.henderson_unbiased hQ hH _ l
@@ -670,13 +670,13 @@ theorem covG_zero_eq_shapeTable {Γ₀ : Matrix T T ℝ} {γ : ℝ} (hΓ : M.Γ 
 theorem henderson_factor_unbiased {Γ₀ : Matrix T T ℝ} {γ : ℝ} (hΓ : M.Γ = γ • Γ₀)
     {D : Matrix (J × T) B ℝ} {Q : Par J → Matrix (J × T) (J × T) ℝ} (hQ : ∀ k, Q k * D = 0)
     (hH : IsUnit (Model.hendersonMat Q (shapeBasis Γ₀ M.w)).det) :
-    (∀ i j, Model.UnbiasedMean (M.covG 0) D
+    (∀ i j, Core.UnbiasedMean (M.covG 0) D
         (fun X => Model.henderson Q (shapeBasis Γ₀ M.w) X (.inl s(i, j))) (γ * (M.load i * M.load j)))
-      ∧ (∀ i j, Model.UnbiasedMean (M.covG 0) D
+      ∧ (∀ i j, Core.UnbiasedMean (M.covG 0) D
         (fun X => Model.henderson Q (shapeBasis Γ₀ M.w) X (.inr (.inl s(i, j)))) (M.C i j))
-      ∧ (∀ j, Model.UnbiasedMean (M.covG 0) D
+      ∧ (∀ j, Core.UnbiasedMean (M.covG 0) D
         (fun X => Model.henderson Q (shapeBasis Γ₀ M.w) X (.inr (.inr (.inl j)))) (M.s2 j))
-      ∧ Model.UnbiasedMean (M.covG 0) D
+      ∧ Core.UnbiasedMean (M.covG 0) D
         (fun X => Model.henderson Q (shapeBasis Γ₀ M.w) X (.inr (.inr (.inr ())))) M.τ2 := by
   rw [M.covG_zero_eq_shapeTable hΓ]
   refine ⟨fun i j => ?_, fun i j => ?_, fun j => ?_, ?_⟩ <;>
@@ -776,13 +776,13 @@ the data is unbiased for `A_z` for every parameter set (whatever the design): `(
 theorem not_unbiased_shape_one (w : J → T → ℝ) (D : Matrix (J × T) B ℝ) (z : Sym2 J)
     (f : (J × T → ℝ) → ℝ) :
     ¬ ∀ (A C : Sym2 J → ℝ) (s2 : J → ℝ) (τ2 : ℝ),
-      Model.UnbiasedMean (shapeTable (1 : Matrix T T ℝ) w A C s2 τ2) D f (A z) := by
+      Core.UnbiasedMean (shapeTable (1 : Matrix T T ℝ) w A C s2 τ2) D f (A z) := by
   intro H
   have h0 := H 0 0 1 1
   have h1 := H 1 (-1) 1 1
   rw [shapeTable_one_eq] at h0 h1
   simp only [add_neg_cancel, add_zero] at h0 h1
-  have := Model.UnbiasedMean.unique (shapeTable_symm (fun t s => by
+  have := Core.UnbiasedMean.unique (shapeTable_symm (fun t s => by
     simp [Matrix.one_apply, eq_comm]) w _ _ _ _) h0 h1
   simp at this
 
@@ -794,7 +794,7 @@ theorem not_unbiased_factor_of_indep (M : Factor J T) [Nonempty T] {γ : ℝ}
     (hΓ : M.Γ = γ • (1 : Matrix T T ℝ)) {i j : J} (hne : γ * (M.load i * M.load j) ≠ 0)
     (D : Matrix (J × T) B ℝ) (f : (J × T → ℝ) → ℝ) :
     ¬ ∀ (M' : Factor J T) (γ' : ℝ), M'.Γ = γ' • (1 : Matrix T T ℝ) →
-      Model.UnbiasedMean (M'.covG 0) D f (γ' * (M'.load i * M'.load j)) := by
+      Core.UnbiasedMean (M'.covG 0) D f (γ' * (M'.load i * M'.load j)) := by
   intro H
   obtain ⟨t₀⟩ := (inferInstance : Nonempty T)
   have hγ : 0 ≤ γ := by simpa [hΓ] using M.Γ_posSemidef.diag_nonneg (i := t₀)
@@ -820,7 +820,7 @@ theorem not_unbiased_factor_of_indep (M : Factor J T) [Nonempty T] {γ : ℝ}
         Matrix.smul_apply, vecMulVec_apply, smul_eq_mul]
       ring
   rw [hT] at h0
-  have := Model.UnbiasedMean.unique (shapeTable_symm (fun t s => by
+  have := Core.UnbiasedMean.unique (shapeTable_symm (fun t s => by
     simp [Matrix.one_apply, eq_comm]) _ _ _ _ _) h1 h0
   simp only [zero_mul] at this
   exact hne this
@@ -878,7 +878,7 @@ expectation `0` under any symmetric table. Second moments need repeated calendar
 theorem unbiasedMean_cohortSeason_eq_zero {Mo : Type*} [Fintype Mo] [DecidableEq Mo]
     {mon : T → Mo} (hmon : Function.Injective mon) {C : J × T → J × T → ℝ}
     (hC : ∀ p q, C q p = C p q) {f : (J × T → ℝ) → ℝ} {θ : ℝ}
-    (h : Model.UnbiasedMean C (cohortSeason mon) f θ) : θ = 0 :=
+    (h : Core.UnbiasedMean C (cohortSeason mon) f θ) : θ = 0 :=
   Model.unbiasedMean_eq_zero_of_cells hC (fun p => ⟨(p.1, mon p.2), cohortSeason_col hmon p⟩) h
 
 /-- **A factor shape that repeats with the calendar is lost to the cohort season** (Finding 28):
@@ -1123,13 +1123,13 @@ theorem minque_cohortSeason_det_eq_zero_of_volume {Mo : Type*} [Fintype Mo] [Dec
 table**: for invariant forms and a nonsingular season system, `θ̂` is unbiased for every
 `Aᵢⱼ`, `Cᵢⱼ`, `sⱼ²`, whatever `τ²` and the fixed effects. The cohort level lies in the span of
 the design (`shapeBasis_tau_eq_cohortSeason`), so it does not move the expectation
-(`Model.UnbiasedMean.add_design`). -/
+(`Model.unbiasedMean_add_design`). -/
 theorem henderson_season_unbiased {Mo : Type*} [Fintype Mo] [DecidableEq Mo]
     (Γ₀ : Matrix T T ℝ) (w : J → T → ℝ) (mon : T → Mo)
     {Q : SeasonPar J → Matrix (J × T) (J × T) ℝ} (hQ : ∀ k, Q k * cohortSeason (J := J) mon = 0)
     (hH : IsUnit (Model.hendersonMat Q (seasonBasis Γ₀ w)).det) (A C : Sym2 J → ℝ)
     (s2 : J → ℝ) (τ2 : ℝ) (l : SeasonPar J) :
-    Model.UnbiasedMean (shapeTable Γ₀ w A C s2 τ2) (cohortSeason mon)
+    Core.UnbiasedMean (shapeTable Γ₀ w A C s2 τ2) (cohortSeason mon)
       (fun X => Model.henderson Q (seasonBasis Γ₀ w) X l) (Sum.elim A (Sum.elim C s2) l) := by
   set E : Matrix (J × Mo) (J × Mo) ℝ := of fun k k' => if k.1 = k'.1 then (1 : ℝ) else 0
   have hE : (τ2 • E)ᵀ = τ2 • E := by
@@ -1148,7 +1148,7 @@ theorem henderson_season_unbiased {Mo : Type*} [Fintype Mo] [DecidableEq Mo]
     change _ = _ + τ2 * (if p.1 = q.1 then 1 else 0)
     split_ifs <;> ring
   rw [e]
-  exact (Model.henderson_unbiased hQ hH _ l).add_design hE
+  exact Model.unbiasedMean_add_design (Model.henderson_unbiased hQ hH _ l) hE
 
 /-- **Two years, AR(1): MINQUE estimates the factor model** (card-data Step 5): for a factor
 model over two years of calendar months with `Γ = γΓ₀`, `Γ₀` the AR(1) shape with
@@ -1159,15 +1159,15 @@ theorem minque_ar1_two_years_unbiased (M : Factor J (Fin 2 × Fin 12)) {γ φ : 
     (hΓ : M.Γ = γ • ar1Cal 2 φ) (hφ0 : 0 < φ) (hφ1 : φ < 1)
     {W : Matrix (J × (Fin 2 × Fin 12)) (J × (Fin 2 × Fin 12)) ℝ} (hW : W.PosDef)
     (hw : ∀ j, ∃ m m', 1 / M.w j (0, m) + 1 / M.w j (1, m) ≠ 1 / M.w j (0, m') + 1 / M.w j (1, m')) :
-    (∀ i j, Model.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
+    (∀ i j, Core.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
         (fun X => Model.henderson (Model.minqueForms W (cohortSeason Prod.snd)
           (seasonBasis (ar1Cal 2 φ) M.w)) (seasonBasis (ar1Cal 2 φ) M.w) X (.inl s(i, j)))
         (γ * (M.load i * M.load j)))
-      ∧ (∀ i j, Model.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
+      ∧ (∀ i j, Core.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
         (fun X => Model.henderson (Model.minqueForms W (cohortSeason Prod.snd)
           (seasonBasis (ar1Cal 2 φ) M.w)) (seasonBasis (ar1Cal 2 φ) M.w) X (.inr (.inl s(i, j))))
         (M.C i j))
-      ∧ (∀ j, Model.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
+      ∧ (∀ j, Core.UnbiasedMean (M.covG 0) (cohortSeason Prod.snd)
         (fun X => Model.henderson (Model.minqueForms W (cohortSeason Prod.snd)
           (seasonBasis (ar1Cal 2 φ) M.w)) (seasonBasis (ar1Cal 2 φ) M.w) X (.inr (.inr j)))
         (M.s2 j)) := by
@@ -1238,7 +1238,7 @@ theorem henderson_shapeG_unbiased (Γ₀ G₀ : Matrix T T ℝ) (w : J → T →
     {D : Matrix (J × T) B ℝ} {Q : ParG J → Matrix (J × T) (J × T) ℝ} (hQ : ∀ k, Q k * D = 0)
     (hH : IsUnit (Model.hendersonMat Q (shapeBasisG Γ₀ G₀ w)).det) (A C : Sym2 J → ℝ)
     (s2 : J → ℝ) (τ2 : ℝ) (g : J → ℝ) (l : ParG J) :
-    Model.UnbiasedMean (shapeTableG Γ₀ G₀ w A C s2 τ2 g) D
+    Core.UnbiasedMean (shapeTableG Γ₀ G₀ w A C s2 τ2 g) D
       (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ w) X l) (shapeParG A C s2 τ2 g l) := by
   rw [shapeTableG_eq_linTable]
   exact Model.henderson_unbiased hQ hH _ l
@@ -1265,19 +1265,19 @@ theorem henderson_factorG_unbiased {Γ₀ G₀ : Matrix T T ℝ} {γ : ℝ} (hΓ
     {G : J → Matrix T T ℝ} {g : J → ℝ} (hG : ∀ j, G j = g j • G₀)
     {D : Matrix (J × T) B ℝ} {Q : ParG J → Matrix (J × T) (J × T) ℝ} (hQ : ∀ k, Q k * D = 0)
     (hH : IsUnit (Model.hendersonMat Q (shapeBasisG Γ₀ G₀ M.w)).det) :
-    (∀ i j, Model.UnbiasedMean (M.covG G) D
+    (∀ i j, Core.UnbiasedMean (M.covG G) D
         (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ M.w) X (.inl (.inl s(i, j))))
         (γ * (M.load i * M.load j)))
-      ∧ (∀ i j, Model.UnbiasedMean (M.covG G) D
+      ∧ (∀ i j, Core.UnbiasedMean (M.covG G) D
         (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ M.w) X (.inl (.inr (.inl s(i, j)))))
         (M.C i j))
-      ∧ (∀ j, Model.UnbiasedMean (M.covG G) D
+      ∧ (∀ j, Core.UnbiasedMean (M.covG G) D
         (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ M.w) X (.inl (.inr (.inr (.inl j)))))
         (M.s2 j))
-      ∧ Model.UnbiasedMean (M.covG G) D
+      ∧ Core.UnbiasedMean (M.covG G) D
         (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ M.w) X (.inl (.inr (.inr (.inr ())))))
         M.τ2
-      ∧ (∀ j, Model.UnbiasedMean (M.covG G) D
+      ∧ (∀ j, Core.UnbiasedMean (M.covG G) D
         (fun X => Model.henderson Q (shapeBasisG Γ₀ G₀ M.w) X (.inr j)) (g j)) := by
   rw [M.covG_eq_shapeTableG hΓ hG]
   refine ⟨fun i j => ?_, fun i j => ?_, fun j => ?_, ?_, fun j => ?_⟩ <;>

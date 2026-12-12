@@ -143,7 +143,7 @@ theorem crossHat_cross_unbiased {tab : J × T → J × T → ℝ} {lam : J → �
     (hR : R.PosSemidef)
     (htab : ∀ i j t s, i ≠ j → tab (i, t) (j, s) = lam i * lam j * R t s)
     (ha : ∀ j, ∑ t, a j t = 1) {i j : J} (hij : i ≠ j) (hd : ∑ t, Shock.d a i j t ≠ 0) :
-    Model.UnbiasedCov tab (fun X => Shock.crossHat a X i j)
+    Core.UnbiasedMean tab (oneMean J T) (fun X => Shock.crossHat a X i j)
       (lam i * lam j * (∑ t, resQuad a R i j t) / ∑ t, Shock.d a i j t) := by
   have h := (ofCross lam R hR).crossHat_factor_unbiased (crossG tab lam R hR) ha hij hd
   rw [covG_ofCross hR htab] at h
@@ -176,8 +176,8 @@ theorem integral_crossHat_pattern (U ρ : J × T → Ω → ℝ) (hU : ∀ p, Me
   have htab : ∀ i j t s, i ≠ j → tab (i, t) (j, s) = lam i * lam j * R t s :=
     fun i j t s h => by simp only [htab_def, hUc i j t s h, hρc i j t s h]
   obtain ⟨Q, hQ, hE⟩ := crossHat_cross_unbiased hR htab ha hij hd
-  rw [← hE 0]
-  simp only [← hQ, Model.quad, Model.Ecov]
+  rw [← hE (fun _ => 0), ← Model.Ecov_eq_EcovMean]
+  simp only [← hQ, Core.quad, Model.Ecov]
   rw [integral_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ =>
     ((integrable_mul_mul_of_indepFun U ρ hU hρ hind p q).const_mul (Q p q)).congr
       (Filter.Eventually.of_forall fun ω => by ring)]
