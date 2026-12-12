@@ -19,7 +19,7 @@ Plain static HTML and JS, no build step, no modules.
    `curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none`
    then `export PATH="$HOME/.elan/bin:$PATH"`.
 2. `lake exe cache get` downloads the prebuilt Mathlib (needs network; a few GB).
-   The toolchain in `lean-toolchain` (v4.36.0-rc2) installs itself on the first `lake` call.
+   The toolchain in `lean-toolchain` (v4.37.0-rc2) installs itself on the first `lake` call.
 3. `lake build` compiles the project (minutes with the cache, hours without it).
    Measured 2026-12-07 on a cloud container (fresh clone, warm Mathlib cache, 18482
    jobs, project compiled from scratch): 7 min 48 s; `lake exe cache get` took

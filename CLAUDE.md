@@ -161,6 +161,10 @@ docstring has the details and Lean names.
   lean environment's setup script (`update_environment`, the owner approves on a card)
   and of `setup-script.sh`. The changed script makes the next fresh container rebuild
   the snapshot; until then every chat re-downloads the cache and recompiles.
+  Check in the next chat: SessionStart prints "No files to download" and "Already
+  decompressed N file(s)" and the first `lake build` only replays (seconds). If it
+  downloads the cache, the snapshot was not rebuilt. First verified 2026-12-12 for
+  7a77fffb (9197 files decompressed, `lake build` about 4 s).
 
 ## When you close a `sorry` or log a finding
 Commit each closed `sorry` separately, with a short message, after:
