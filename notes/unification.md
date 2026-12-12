@@ -102,7 +102,8 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   (`Estimation`, `BuhlmannStraub`) and `SliceEstimation`'s `σ̂ₖ²`, `Λ̂` are candidates to become
   its corollaries. `Cells.lambdaHat_unbiased` is now `UnbiasedMean.integral_eq` of the Core
   statement (the old proof via `CoreVector.integral_correctedLambda` is gone); `withinS_unbiased`
-  keeps its proof (its statement has no `Fintype P`, the index needs it). Not of the form:
+  too since U1c (2026-12-12), both through `Cells.integral_cellData` (they take `Fintype P`, the
+  index needs it). Not of the form:
   `cohortMean` (linear, an input) and the PSD projection of `Λ̂` (nonlinear).
   *Fourth part, `SliceEstimation`, 2026-12-12:* both `σ̂ₖ²` and `Λ̂` (any weights `π`, `Σπ = 1`) are of
   the form, on `LayerEstimation.Idx` (cells × slices) with the table `sliceCov` (`sliceCov_eq_linCov`:
@@ -115,9 +116,10 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   `CoreHenderson`: `Core.UnbiasedMean.comap` (restriction to a sub-index: `f` unbiased for the
   restricted table and design makes `y ↦ f (y ∘ φ)` unbiased), the one tool that lets a sub-model's
   estimator be reused inside a larger one. `Slices.sigmaHat_unbiased` and `Slices.lambdaHat_unbiased`
-  keep their proofs (their statements have no `Fintype P`); `sigmaHat_eq_sigmaHatI`,
-  `lambdaHat_eq_lambdaHatSI` and `UnbiasedMean.integral_eq` give the same statements for finite `P`
-  (checked, not kept: it would duplicate the theorem). Not of the form: the ultimates `yⱼₖ`.
+  are `UnbiasedMean.integral_eq` of the two instances since U1c (2026-12-12), through
+  `Slices.integral_sliceData` (they take `Fintype P`; the old moment route `Slices.cov_lin`,
+  `integral_y`, `cov_y`, `slice` … is deleted: `bil_ymv` is `cov_y` at table level). Not of the
+  form: the ultimates `yⱼₖ`.
   *Fifth part, `Shock`, 2026-12-12:* every estimator is of the form, with no exception: the table
   is linear in `(C, s², τ²)` once `w` is known (`shockCov_eq_linCov`; raw table `shockCov`, defined for
   any real parameters) and the mean is one number (`oneMean`). So `unbiasedMean_res`,
@@ -247,7 +249,9 @@ Lean lines 42,768 → 45,039, theorems 2,112 → 2,254, open name clashes in `PR
   (the old `Model.UnbiasedX` form, kept as a corollary); the same in `Shock` and
   `UnequalEstimation` (theorem counts 37 → 53, 27 → 53);
 - `LayerEstimation` keeps its old random-variable route (`cov_lin`, `integral_within_cohort`,
-  `withinS_unbiased`) beside the new Core instances (`withinSI_unbiased`, `lambdaHatI_unbiased`);
+  `withinS_unbiased`) beside the new Core instances (`withinSI_unbiased`, `lambdaHatI_unbiased`)
+  (U1c: `Cells.withinS_unbiased` is now the Core instance; the `Hetero` moment lemmas stay, they
+  serve `LayerLimits`);
 - `Model.UnbiasedMean` survives as `Iff.rfl` to the Core one.
 
 The cause was the plan and the rules, not the chats: the plan said "keep as corollary",
@@ -268,13 +272,18 @@ was read as "every existing theorem is frozen".
   `PROGRESS.md`; a step that grows them says why in its message.
 
 **Revised steps** (before U2):
-- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation` and `Estimation` done 2026-12-12):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family, `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` and `SliceEstimation` done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
   `_unbiasedX`), `Shock`, `UnequalEstimation` + `Estimation` (the `Unequal.*_unbiased` and
   `Model.*_unbiased` twins are gone; `Model.unbiased_of_mean` takes a Core form at the thesis table
   back to `Model.Unbiased` for `Hierarchical.lean` and `tauHatBS_unbiased_*` until U1d), `LayerEstimation` /
-  `SliceEstimation` (drop the random-variable route; `withinS_unbiased` from the Core instance via
-  `Core.UnbiasedMean.integral_eq`, as `lambdaHat_unbiased` already is), `Expectation` (delete
+  `SliceEstimation` (`Cells.withinS_unbiased` and `Slices.sigmaHat_unbiased`, `lambdaHat_unbiased`
+  from the Core instances via `Core.UnbiasedMean.integral_eq`; the `Slices` moment route deleted,
+  `Slices.vtot_pos` merged into `LayerEstimation.vtot_pos`. Kept: `Hetero`'s moment lemmas, which
+  `LayerLimits` needs for cards whose moments differ: not a `Core.UnbiasedMean` statement, the
+  table has a `Λⱼ`, `Sⱼ` per cohort. Open: a per-cohort `layerCov` would let `Hetero.withinS_integral`
+  be a Core statement too, and then `Cells.withinS_unbiased` its case; design question for a
+  refactor chat), `Expectation` (delete
   `Model.UnbiasedMean`, `UnbiasedX`, `UnbiasedCov` if nothing needs the `J × T` form). Repoint
   about 30 references in blueprint, handbook and paper. Target: net fewer lines and theorems.
 - **U1d** (the open third part of U1): `Estimation` / `BuhlmannStraub` estimators and

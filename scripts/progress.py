@@ -122,6 +122,8 @@ def refers_to_namesake(row) -> bool:
 # Groups that share a name but are not duplicates to merge: neither copy can be
 # a corollary of the other without changing a statement. Reviewed 2026-11-11.
 EXEMPT = {
+    "lambdaHat_eq": "different estimators: `LayerEstimation.lambdaHat_eq` links the coverage-weighted `Λ̂` of cells with one volume per cell to its Core instance; `SliceEstimation.lambdaHat_eq` is Finding 83's form of `Λ̂` with any weights `π` and a volume per slice",
+    "lambdaHat_unbiased": "different estimators: `LayerEstimation.Cells.lambdaHat_unbiased` is B&G (4.26) with coverage weights `vⱼ/v` and one volume per cell; `SliceEstimation.Slices.lambdaHat_unbiased` is Finding 83's `Λ̂` with any weights `π` and a volume per slice (`CoreVector.correctedLambda`), each the `integral_eq` of its own Core instance",
     "common_eq": "each model's bridge to `Core.common` (`Unequal.NoiseG`: one group effect; `Model.NoiseX`: a row and a column effect); the facts themselves are proved once in `Core`",
     "K_eq": "different matrices: `NoiseX.K_eq` writes the crossed `K` as the thesis `K` plus the row and column terms; `AgreeOnOverlaps.K_eq` is about unequal lengths",
     "levelCov_eq": "different matrices: `NoiseX.levelCov_eq` is the crossed `L`, `Model.levelCov_eq` Bridge 2's one shared level",

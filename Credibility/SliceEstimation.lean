@@ -11,7 +11,7 @@ known pattern, `E Xⱼₜₖ = mₖ` and
 the noise is uncorrelated across development months and slices (`Slices`). The development months
 are the "years" of a multivariate Bühlmann–Straub model with a volume per slice: the
 `vⱼₜₖ`-weighted mean `yⱼₖ = Σₜ (vⱼₜₖ/vⱼₖ)Xⱼₜₖ`, `vⱼₖ = wⱼpⱼₖ`, is the chain ladder, and
-`cov(yⱼ, yᵢ) = δⱼᵢ(Λ + S̄ⱼ)`, `S̄ⱼ = diag(σₖ²/vⱼₖ)` (`cov_y`).
+`cov(yⱼ, yᵢ) = δⱼᵢ(Λ + S̄ⱼ)`, `S̄ⱼ = diag(σₖ²/vⱼₖ)` (`bil_ymv`, at table level).
 
 * `sigmaHat_unbiased`: `σ̂ₖ² = Σⱼ Σₜ vⱼₜₖ(Xⱼₜₖ − yⱼₖ)² / Σⱼ(nⱼ − 1)` has `E σ̂ₖ² = σₖ²`
   (per slice it is `LayerEstimation.Cells.withinS_unbiased`). On a triangle of `S` months
@@ -25,7 +25,9 @@ the data are indexed by the observed cells × slices (`LayerEstimation.Idx`), th
 level per slice) and the covariance is linear in `(Λ, σ²)` (`sliceCov_eq_linCov`). Both estimators
 are quadratic forms of that kind: `sigmaHatI_unbiased` (`σ̂ₖ²`, via slice `k` as a one-layer
 `LayerEstimation.Cells`) and `lambdaHatSI_unbiased` (`Λ̂`, any weights), the spread being
-`Core.unbiasedMean_weighted_spread` over the months (`spreadSI_unbiased`). Not of that form: the
+`Core.unbiasedMean_weighted_spread` over the months (`spreadSI_unbiased`). The statements on random
+variables (`Slices.sigmaHat_unbiased`, `Slices.lambdaHat_unbiased`) are `UnbiasedMean.integral_eq` of
+these (`Slices.integral_sliceData`); there is no separate moment route. Not of that form: the
 chain-ladder ultimates `yⱼₖ` themselves (linear in the cells, inputs of `Λ̂`).
 
 Given the pattern; its estimation error is not covered (Finding 91). Distribution-free.
@@ -92,173 +94,21 @@ theorem lambdaHat_eq [Fintype J] [DecidableEq J] [DecidableEq P] (π : J → ℝ
     sum_sub_distrib, ← sq]
   abel
 
-variable {obs v}
-
-lemma vtot_pos (hv : ∀ j, ∀ t ∈ obs j, ∀ k, 0 < v j t k) (hobs : ∀ j, (obs j).Nonempty) (j : J)
-    (k : P) : 0 < vtot obs v j k :=
-  sum_pos (fun t ht => hv j t ht k) (hobs j)
-
-section Slices
-
-variable [DecidableEq J] [DecidableEq T] [DecidableEq P] {m : P → ℝ} {Λ : Matrix P P ℝ}
-  {σ2 : P → ℝ} {Pr : Measure Ω} (C : Slices obs v m Λ σ2 Pr)
-
-namespace Slices
-
-/-- Slice `k` alone is a one-layer `LayerEstimation.Cells` with volumes `vⱼₜₖ`. -/
-def slice (k : P) :
-    LayerEstimation.Cells obs (fun j t => v j t k) (fun _ : Unit => m k) (fun _ _ => Λ k k)
-      (fun _ _ => σ2 k) Pr where
-  X := fun j t _ => C.X j t k
-  memLp := fun j t ht _ => C.memLp j t ht k
-  mean := fun j t ht _ => C.mean j t ht k
-  cov := fun j t ht i s hs _ _ => by
-    rw [C.cov j t ht i s hs k k]
-    simp
-
-lemma y_eq_cohortMean (k : P) (j : J) (ω : Ω) :
-    y obs v C.X j k ω = LayerEstimation.cohortMean obs (fun j t => v j t k) (C.slice k).X j () ω :=
-  rfl
-
-lemma memLp_lin (j : J) (c : T → ℝ) (k : P) :
-    MemLp (fun ω => ∑ t ∈ obs j, c t * C.X j t k ω) 2 Pr :=
-  memLp_finsetSum _ fun t ht => (C.memLp j t ht k).const_mul (c t)
-
-lemma memLp_y (j : J) (k : P) : MemLp (y obs v C.X j k) 2 Pr := C.memLp_lin j _ k
-
-variable [IsProbabilityMeasure Pr]
-
-/-- The covariance of two linear combinations of cells: within one month
-`(Σ c)(Σ d)Λₖᵣ + δₖᵣσₖ² Σₜ cₜdₜ/vⱼₜₖ`, across months `0`. -/
-lemma cov_lin (j i : J) (c d : T → ℝ) (k r : P) :
-    cov[fun ω => ∑ t ∈ obs j, c t * C.X j t k ω, fun ω => ∑ s ∈ obs i, d s * C.X i s r ω; Pr]
-      = if j = i then (∑ t ∈ obs j, c t) * (∑ s ∈ obs j, d s) * Λ k r
-          + (if k = r then σ2 k * ∑ t ∈ obs j, c t * d t / v j t k else 0) else 0 := by
-  rw [covariance_fun_sum_fun_sum' (fun t ht => (C.memLp j t ht k).const_mul (c t))
-    (fun s hs => (C.memLp i s hs r).const_mul (d s))]
-  simp_rw [covariance_const_mul_left, covariance_const_mul_right]
-  rw [sum_congr rfl fun t ht => sum_congr rfl fun s hs => by rw [C.cov j t ht i s hs k r]]
-  split_ifs with h hkr
-  · subst h hkr
-    simp only [and_true, mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, sum_mul, mul_sum]
-    congr 1
-    · rw [sum_comm]; exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
-    · exact sum_congr rfl fun t ht => by simp only [ht, ite_true]; ring
-  · subst h
-    simp only [hkr, and_false, ite_false, add_zero, sum_mul, mul_sum]
-    rw [sum_comm]; exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
-  · simp
-
-variable (hv : ∀ j, ∀ t ∈ obs j, ∀ k, 0 < v j t k) (hobs : ∀ j, (obs j).Nonempty)
-
-include hv hobs in
-/-- `E yⱼₖ = mₖ`. -/
-theorem integral_y (j : J) (k : P) : Pr[y obs v C.X j k] = m k := by
-  exact (C.slice k).integral_cohortMean (fun j t ht => hv j t ht k) hobs j ()
-
-include hv hobs in
-/-- **The chain-ladder ultimates per volume**: `cov(yⱼ, yᵢ) = δⱼᵢ(Λ + S̄ⱼ)`,
-`S̄ⱼ = diag(σₖ²/vⱼₖ)`. -/
-theorem cov_y (j i : J) (k r : P) :
-    cov[y obs v C.X j k, y obs v C.X i r; Pr]
-      = (if j = i then Λ k r else 0)
-        + (if j = i then diagonal (fun q => σ2 q / vtot obs v j q) k r else 0) := by
-  show cov[fun ω => ∑ t ∈ obs j, v j t k / vtot obs v j k * C.X j t k ω,
-    fun ω => ∑ s ∈ obs i, v i s r / vtot obs v i r * C.X i s r ω; Pr] = _
-  rw [C.cov_lin]
-  by_cases h : j = i
-  · subst h
-    have h1 : ∀ q, ∑ t ∈ obs j, v j t q / vtot obs v j q = 1 := fun q => by
-      rw [← sum_div]; exact div_self (vtot_pos hv hobs j q).ne'
-    simp only [ite_true, h1, one_mul]
-    by_cases hkr : k = r
-    · subst hkr
-      have h2 : ∑ t ∈ obs j, v j t k / vtot obs v j k * (v j t k / vtot obs v j k) / v j t k
-          = 1 / vtot obs v j k := by
-        rw [sum_congr rfl fun t ht => show v j t k / vtot obs v j k * (v j t k / vtot obs v j k)
-            / v j t k = v j t k / vtot obs v j k / vtot obs v j k by
-              field_simp [(hv j t ht k).ne'], ← sum_div, h1]
-      simp only [ite_true, h2, diagonal_apply_eq]
-      ring
-    · simp only [hkr, ite_false, diagonal_apply_ne _ hkr]
-  · simp [h]
-
-variable [Fintype J]
-
-omit [IsProbabilityMeasure Pr] in
-lemma integrable_sigmaHat (k : P) : Integrable (sigmaHat obs v C.X k) Pr := by
-  have hj : ∀ j, Integrable (fun ω => ∑ t ∈ obs j, v j t k * (C.X j t k ω - y obs v C.X j k ω) ^ 2)
-      Pr := fun j => by
-    refine integrable_finsetSum (obs j) (f := fun t ω => v j t k * (C.X j t k ω - y obs v C.X j k ω) ^ 2)
-      fun t ht => ?_
-    have h : Integrable (fun ω => (C.X j t k ω - y obs v C.X j k ω) ^ 2) Pr :=
-      MemLp.integrable_sq (f := fun ω => C.X j t k ω - y obs v C.X j k ω)
-        ((C.memLp j t ht k).sub (C.memLp_y j k))
-    exact h.const_mul _
-  have hs := (integrable_finsetSum univ (f := fun j ω =>
-    ∑ t ∈ obs j, v j t k * (C.X j t k ω - y obs v C.X j k ω) ^ 2) fun j _ => hj j).const_mul
-      (∑ j, ((#(obs j) : ℝ) - 1))⁻¹
-  exact hs
-
-include hv hobs in
-/-- **The pooled noise estimate is unbiased**: `E σ̂ₖ² = σₖ²`, provided some month has two
-development months (`Σⱼ(nⱼ − 1) ≠ 0`). -/
-theorem sigmaHat_unbiased (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) (k : P) :
-    Pr[sigmaHat obs v C.X k] = σ2 k := by
-  have h := (C.slice k).withinS_unbiased (fun j t ht => hv j t ht k) hobs hdf
-  have e := congrFun (congrFun h ()) ()
-  simp only [Matrix.of_apply] at e
-  rw [← e]
-  congr 1
-  funext ω
-  simp only [sigmaHat, LayerEstimation.withinS, LayerEstimation.withinSum, Matrix.smul_apply,
-    Matrix.of_apply, smul_eq_mul, sq]
-  rfl
-
-include hv hobs in
-/-- **Finding 83's `Λ̂` is unbiased**: for any weights with `Σπ = 1`, `Σπ² ≠ 1`, and some month
-with two development months, `E Λ̂ = Λ`. Distribution-free, given the pattern. -/
-theorem lambdaHat_unbiased (π : J → ℝ) (hπ : ∑ j, π j = 1) (hπ2 : ∑ j, π j ^ 2 ≠ 1)
-    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
-    Matrix.of (fun k r => Pr[fun ω => lambdaHat obs v π C.X ω k r]) = Λ := by
-  refine CoreVector.integral_correctedLambda (fun x => y obs v C.X x.1 x.2) m Λ
-    (fun j i => if j = i then diagonal (fun q => σ2 q / vtot obs v j q) else 0)
-    (fun x => C.memLp_y x.1 x.2) (fun x => C.integral_y hv hobs x.1 x.2)
-    (fun j i k r => by rw [C.cov_y hv hobs]; by_cases h : j = i <;> simp [h])
-    π hπ hπ2 _ (fun i l k r => ?_) (fun i l k r => ?_)
-  · by_cases h : i = l
-    · by_cases hkr : k = r
-      · simp only [h, ite_true, noiseHat, hkr, diagonal_apply_eq]
-        exact (C.integrable_sigmaHat r).div_const _
-      · simp [h, noiseHat, diagonal_apply_ne _ hkr]
-    · simp [h]
-  · by_cases h : i = l
-    · by_cases hkr : k = r
-      · simp only [h, ite_true, noiseHat, hkr, diagonal_apply_eq]
-        rw [integral_div, C.sigmaHat_unbiased hv hobs hdf]
-      · simp [h, noiseHat, diagonal_apply_ne _ hkr]
-    · simp [h]
-
-end Slices
-
-end Slices
-
 /-! ### The estimators as Core instances (part D)
 
 Both estimators are quadratic forms in the cells with mean `Xβ` (a level `mₖ` per slice) and a
 covariance table linear in `(Λ, σ²)` (`sliceCov_eq_linCov`), so `Core.UnbiasedMean`
 (`CoreHenderson`) applies; the data live on `LayerEstimation.Idx` (observed cells × slices).
-* `σ̂ₖ²` reads slice `k` only, and slice `k` is a one-layer `LayerEstimation.Cells` (`Slices.slice`):
+* `σ̂ₖ²` reads slice `k` only, and slice `k` is a one-layer cell array (`sliceCov_sliceIdx`):
   `sigmaHatI` is `LayerEstimation.withinSI` of it, and `sigmaHatI_unbiased` is
   `withinSI_unbiased_common` restricted to the sub-index (`Core.UnbiasedMean.comap`).
 * `Λ̂` (any weights) needs all slices at once with a volume per slice, so `LayerEstimation.layerCov`
   (one volume per cell) does not hold the data: the table is `sliceCov`. Its spread of the `yⱼ`
   is `Core.unbiasedMean_weighted_spread` over the months (`spreadSI_unbiased`), its noise
   correction is `σ̂ₖ²` (`sigmaHatI_unbiased`), so `lambdaHatSI_unbiased` is a sum of the two.
-* `lambdaHat_unbiased` and `sigmaHat_unbiased` keep their proofs: the index needs `Fintype P`
-  (`sigmaHat_unbiased` is the case `P = Unit` of `LayerEstimation.withinS_unbiased` already).
-  `sigmaHat_eq_sigmaHatI` and `lambdaHat_eq_lambdaHatSI` tie the definitions to the instances;
-  with `UnbiasedMean.integral_eq` they give the moment statements when `P` is finite.
+* `sigmaHat_eq_sigmaHatI` and `lambdaHat_eq_lambdaHatSI` tie the definitions to the instances; with
+  `UnbiasedMean.integral_eq` they give the moment statements `Slices.sigmaHat_unbiased` and
+  `Slices.lambdaHat_unbiased` (for finite `P`, as the index needs).
 * Not of that form: the ultimates `yⱼₖ` (linear in the cells, an input of `Λ̂`). -/
 
 section CoreInstances
@@ -392,7 +242,7 @@ include hv hobs in
 /-- The weights of `yⱼₖ` add to one. -/
 lemma sum_ymv_one (j : J) (k : P) : ∑ t : ↥(obs j), v j t k / vtot obs v j k = 1 := by
   rw [← sum_div, LayerEstimation.sum_coe_vtot (v := fun j t => v j t k) j]
-  exact div_self (vtot_pos hv hobs j k).ne'
+  exact div_self (LayerEstimation.vtot_pos (v := fun j t => v j t k) (fun j t ht => hv j t ht k) hobs j).ne'
 
 include hv hobs in
 /-- **The covariance of the chain-ladder ultimates, at table level**:
@@ -416,7 +266,7 @@ lemma bil_ymv (Λ : Matrix P P ℝ) (σ2 : P → ℝ) (j i : J) (k r : P) :
     simp only [ite_true]
     by_cases hkr : k = r
     · subst hkr
-      have hV := (vtot_pos hv hobs j k).ne'
+      have hV := (LayerEstimation.vtot_pos (v := fun j t => v j t k) (fun j t ht => hv j t ht k) hobs j).ne'
       have inner : ∀ t : ↥(obs j), ∑ s : ↥(obs j), v j s k / vtot obs v j k
           * (Λ k k + if (t : T) = s ∧ k = k then σ2 k / v j t k else 0)
           = Λ k k + v j t k / vtot obs v j k * (σ2 k / v j t k) := by
@@ -594,6 +444,55 @@ lemma lambdaHat_eq_lambdaHatSI (π : J → ℝ) (hπ : ∑ j, π j = 1) (X : J �
   · simp [hkr]
 
 end Link
+
+section Moments
+
+namespace Slices
+
+variable {obs : J → Finset T} {v : J → T → P → ℝ} {m : P → ℝ} {Λ : Matrix P P ℝ} {σ2 : P → ℝ}
+  {Pr : Measure Ω} [IsProbabilityMeasure Pr] (C : Slices obs v m Λ σ2 Pr)
+
+/-- **From the Core statement to random variables**: a function of the cells that is unbiased
+(`Core.UnbiasedMean`) for the table `sliceCov` and a level per slice has expectation `θ` in every
+world with these first and second moments (`Core.UnbiasedMean.integral_eq`). -/
+theorem integral_sliceData {f : (Idx obs P → ℝ) → ℝ} {θ : ℝ}
+    (h : Core.UnbiasedMean (sliceCov obs v Λ σ2) (LayerEstimation.commonDesign obs) f θ) :
+    Pr[fun ω => f (LayerEstimation.cellData C.X ω)] = θ :=
+  h.integral_eq (P := Pr) (fun x ω => C.X x.1 x.2.1 x.2.2 ω) m
+    (fun x => C.memLp x.1 x.2.1 x.2.1.2 x.2.2)
+    (fun x => by
+      rw [C.mean x.1 x.2.1 x.2.1.2 x.2.2]
+      simp [LayerEstimation.commonDesign, Matrix.mulVec, dotProduct])
+    (fun x y => C.cov x.1 x.2.1 x.2.1.2 y.1 y.2.1 y.2.1.2 x.2.2 y.2.2)
+
+/-- **The pooled noise estimate is unbiased**: `E σ̂ₖ² = σₖ²`, provided some month has two
+development months (`Σⱼ(nⱼ − 1) ≠ 0`). The Core instance `sigmaHatI_unbiased`, read on random
+variables. -/
+theorem sigmaHat_unbiased (hv : ∀ j, ∀ t ∈ obs j, ∀ k, 0 < v j t k)
+    (hobs : ∀ j, (obs j).Nonempty) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) (k : P) :
+    Pr[sigmaHat obs v C.X k] = σ2 k := by
+  have e : sigmaHat obs v C.X k
+      = fun ω => sigmaHatI obs v (LayerEstimation.cellData C.X ω) k :=
+    funext (sigmaHat_eq_sigmaHatI (obs := obs) (v := v) C.X k)
+  rw [e]
+  exact C.integral_sliceData (sigmaHatI_unbiased hv hobs hdf Λ σ2 k)
+
+/-- **Finding 83's `Λ̂` is unbiased**: for any weights with `Σπ = 1`, `Σπ² ≠ 1`, and some month
+with two development months, `E Λ̂ = Λ`. Distribution-free, given the pattern. The Core instance
+`lambdaHatSI_unbiased`, read on random variables. -/
+theorem lambdaHat_unbiased (hv : ∀ j, ∀ t ∈ obs j, ∀ k, 0 < v j t k)
+    (hobs : ∀ j, (obs j).Nonempty) (π : J → ℝ) (hπ : ∑ j, π j = 1) (hπ2 : ∑ j, π j ^ 2 ≠ 1)
+    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
+    Matrix.of (fun k r => Pr[fun ω => lambdaHat obs v π C.X ω k r]) = Λ := by
+  ext k r
+  have h := C.integral_sliceData (lambdaHatSI_unbiased hv hobs π hπ hπ2 hdf Λ σ2 k r)
+  simp only [Matrix.of_apply]
+  simp_rw [lambdaHat_eq_lambdaHatSI π hπ]
+  exact h
+
+end Slices
+
+end Moments
 
 end CoreInstances
 

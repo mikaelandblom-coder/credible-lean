@@ -1816,7 +1816,8 @@ severity) are such predictors, and so is the matrix blend.
 
 \begin{theorem}[The layer moments are estimated without bias]\label{thm:LE_unbiased}
   \lean{Credibility.LayerEstimation.Cells.withinS_unbiased,
-        Credibility.LayerEstimation.Cells.lambdaHat_unbiased}
+        Credibility.LayerEstimation.Cells.lambdaHat_unbiased,
+        Credibility.LayerEstimation.Cells.integral_cellData}
   \leanok
   \uses{def:LE_estimators}
   Under Definition~\ref{def:LE_cells}, if some cohort has two years, $\mathbb E\hat S = S$; with $J \ge 2$
@@ -1825,13 +1826,12 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:LE_contrast, thm:LE_core}
-  One cohort's cross-products have mean $(|T_j| - 1)S$ (Theorem~\ref{thm:LE_contrast}).
-  For $\hat\Lambda$: Theorem~\ref{thm:LE_core} (unbiased as a quadratic form for the table of
+  \uses{thm:LE_core}
+  Theorem~\ref{thm:LE_core} (each estimator is unbiased as a quadratic form for the table of
   Definition~\ref{def:LE_core_table}) and \texttt{UnbiasedMean.integral\_eq}: the table is the covariance
-  of any random cells with these moments. (Earlier route, same statement: the cohort means have noise
-  $N_{ji} = \delta_{ji}S/v_j$, estimated without bias by $\hat S/v_j$,
-  Theorem~\ref{thm:CV_correctedLambda} with $\sum_j\omega_j^2 < 1$.)
+  of any random cells with these moments (\texttt{Cells.integral\_cellData}, one bridge for both).
+  The moment lemmas above (Theorem~\ref{thm:LE_contrast}) serve the cards whose moments differ
+  (Theorem~\ref{thm:LL_hetero}), which is not a statement of that form.
 \end{proof}
 
 \begin{definition}[The layer cells as a Core table]\label{def:LE_core_table}
@@ -2166,7 +2166,7 @@ severity) are such predictors, and so is the matrix blend.
   \lean{Credibility.SliceEstimation.Slices, Credibility.SliceEstimation.vtot,
         Credibility.SliceEstimation.y, Credibility.SliceEstimation.sigmaHat,
         Credibility.SliceEstimation.noiseHat, Credibility.SliceEstimation.lambdaHat,
-        Credibility.SliceEstimation.triangleObs, Credibility.SliceEstimation.Slices.slice}
+        Credibility.SliceEstimation.triangleObs}
   \leanok
   \uses{def:CV_correctedLambda, def:LE_cells}
   Slice $k$ (cover $\times$ layer) of accident month $j$ at development month $t \in T_j$: the increment over its
@@ -2193,27 +2193,10 @@ severity) are such predictors, and so is the matrix blend.
   $\sum_j\pi_j(1 - \pi_j)\hat{\bar S}_j$, and $1 - \sum_j\pi_j^2 = \sum_j\pi_j(1 - \pi_j)$.
 \end{proof}
 
-\begin{lemma}[The chain-ladder ultimates per volume]\label{lem:SE_y}
-  \lean{Credibility.SliceEstimation.Slices.cov_lin, Credibility.SliceEstimation.Slices.integral_y,
-        Credibility.SliceEstimation.Slices.cov_y, Credibility.SliceEstimation.Slices.memLp_lin,
-        Credibility.SliceEstimation.Slices.memLp_y, Credibility.SliceEstimation.Slices.y_eq_cohortMean,
-        Credibility.SliceEstimation.Slices.integrable_sigmaHat, Credibility.SliceEstimation.vtot_pos}
-  \leanok
-  \uses{def:SE_slices}
-  With positive volumes and every month seen at least once: $\mathbb E y_{jk} = m_k$ and
-  $\cov(y_j, y_i) = \delta_{ji}(\Lambda + \bar S_j)$, $\bar S_j = \operatorname{diag}(\sigma_k^2/v_{jk})$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  \uses{thm:LE_contrast}
-  Slice by slice $y_{jk}$ is the cohort mean of Theorem~\ref{thm:LE_contrast}. Across slices the noise is
-  uncorrelated, so $\cov(y_{jk}, y_{jr}) = \Lambda_{kr}$ for $k \ne r$; within slice $k$ the noise adds
-  $\sigma_k^2\sum_t(v_{jtk}/v_{jk})^2/v_{jtk} = \sigma_k^2/v_{jk}$.
-\end{proof}
-
 \begin{theorem}[Finding 83: the slice estimators are unbiased]\label{thm:SE_unbiased}
   \lean{Credibility.SliceEstimation.Slices.sigmaHat_unbiased,
         Credibility.SliceEstimation.Slices.lambdaHat_unbiased,
+        Credibility.SliceEstimation.Slices.integral_sliceData,
         Credibility.SliceEstimation.triangle_df}
   \leanok
   \uses{def:SE_slices}
@@ -2223,10 +2206,11 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:LE_unbiased, thm:CV_correctedLambda, lem:SE_y}
-  Slice $k$ alone is one-layer layer data with volumes $v_{jtk}$, so $\hat\sigma_k^2$ is its $\hat S$
-  (Theorem~\ref{thm:LE_unbiased}). For $\hat\Lambda$: the $y_j$ have noise $N_{ji} = \delta_{ji}\bar S_j$
-  (Lemma~\ref{lem:SE_y}), estimated without bias by $\hat{\bar S}_j$; Theorem~\ref{thm:CV_correctedLambda}.
+  \uses{thm:SE_core}
+  Theorem~\ref{thm:SE_core} (the estimators are unbiased quadratic forms for the slice table) and
+  \texttt{UnbiasedMean.integral\_eq} (\texttt{Slices.integral\_sliceData}). The ultimates $y_j$ have noise
+  $N_{ji} = \delta_{ji}\bar S_j$, $\bar S_j = \operatorname{diag}(\sigma_k^2/v_{jk})$ (table level:
+  \texttt{bil\_ymv}), estimated without bias by $\hat{\bar S}_j$.
   Month $j$ of the triangle is seen $n_j = S - j$ times.
 \end{proof}
 
@@ -2265,8 +2249,8 @@ severity) are such predictors, and so is the matrix blend.
   $\sum_j\pi_j(1 - \pi_j)(\Lambda_{kr} + \delta_{kr}\sigma_k^2/v_{jk})$ and
   $\hat\Lambda_{kr} = [\text{spread} - \delta_{kr}\sum_j\pi_j(1 - \pi_j)\hat\sigma_k^2/v_{jk}]/\sum_j\pi_j(1 - \pi_j)$.
   The Lean definitions of the file are these functions of the cells (\texttt{sigmaHat\_eq\_sigmaHatI},
-  \texttt{lambdaHat\_eq\_lambdaHatSI}); \texttt{Slices.sigmaHat\_unbiased} and \texttt{Slices.lambdaHat\_unbiased} keep
-  their proofs (the index needs a finite set of slices, their statements do not).
+  \texttt{lambdaHat\_eq\_lambdaHatSI}); \texttt{Slices.sigmaHat\_unbiased} and \texttt{Slices.lambdaHat\_unbiased} are
+  \texttt{integral\_eq} of the two (Theorem~\ref{thm:SE_unbiased}; the index needs a finite set of slices).
 \end{theorem}
 \begin{proof}
   \leanok

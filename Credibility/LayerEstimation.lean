@@ -40,9 +40,11 @@ the data are indexed by the observed cells × layers (`Idx`, any `T`), the mean 
 covariance is linear in `(Λ, S)` (`layerCov_eq_linCov`). Both estimators are quadratic forms of
 that kind: `withinSI_unbiased` (`Ŝ`, whatever the cohort levels), `lambdaHatI_unbiased` (`Λ̂`),
 each a use of `Core.unbiasedMean_weighted_spread`; `cohortMean_eq`, `withinS_eq`, `lambdaHat_eq`
-tie them to the definitions above, and `lambdaHat_unbiased` is `UnbiasedMean.integral_eq` of the
-Core statement. `withinS_unbiased` keeps its proof: its statement has no `Fintype P`, which the
-index needs. Not of that form: the cohort means (linear in the data, an input of `Λ̂`) and the PSD
+tie them to the definitions above, and `Cells.withinS_unbiased`, `Cells.lambdaHat_unbiased` are
+`UnbiasedMean.integral_eq` of the Core statements (`Cells.integral_cellData`, the one bridge; they
+need `Fintype P`, which the index needs). The moment lemmas of `Hetero` are kept for `LayerLimits`
+(cards whose moments differ: that is not a `Core.UnbiasedMean` statement, its table has no single
+`Λ`, `S`). Not of that form: the cohort means (linear in the data, an input of `Λ̂`) and the PSD
 projection of `Λ̂` (`ConeProjection`, nonlinear, gives up unbiasedness). `Λ̂` is also the Henderson
 III solution for `(Λₚᵣ, Sₚᵣ)` from the within-sum and the spread (a 2×2 system per entry:
 `E` within `= (Σⱼ(Tⱼ − 1))Sₚᵣ`, `E` spread `= (1 − Σⱼ(vⱼ/v)²)Λₚᵣ + ((J − 1)/v)Sₚᵣ`), solved by
@@ -735,35 +737,41 @@ end Link
 namespace Cells
 
 variable [DecidableEq J] [DecidableEq T] {m : P → ℝ} {Λ S : Matrix P P ℝ} {Pr : Measure Ω}
-  [IsProbabilityMeasure Pr] (C : Cells obs v m Λ S Pr) (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
+  [IsProbabilityMeasure Pr] (C : Cells obs v m Λ S Pr) [Fintype J] [Fintype P] [DecidableEq P]
 
-variable [Fintype J]
-
-include hv hobs in
-/-- **The within estimator is unbiased**: `E Ŝ = S`, in every world with these moments, provided
-some cohort has two years (`Σⱼ(Tⱼ − 1) ≠ 0`). -/
-theorem withinS_unbiased (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
-    Matrix.of (fun p r => Pr[fun ω => withinS obs v C.X ω p r]) = S := by
-  ext p r
-  simp only [Matrix.of_apply, withinS, withinSum, Matrix.smul_apply, smul_eq_mul]
-  rw [integral_const_mul, integral_finsetSum _ fun j _ => C.integrable_within_cohort j p r]
-  simp only [C.integral_within_cohort hv hobs, ← sum_mul]
-  field_simp
-
-include hv hobs in
-/-- **The between estimator (B&G 4.26, coverage-weighted collective) is unbiased**: `E Λ̂ = Λ`,
-for at least two cohorts and two years in some cohort. Distribution-free. Proved from the Core
-instance `lambdaHatI_unbiased` and `Core.UnbiasedMean.integral_eq`. -/
-theorem lambdaHat_unbiased [Fintype P] [DecidableEq P] (hJ : 2 ≤ Fintype.card J) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
-    Matrix.of (fun p r => Pr[fun ω => lambdaHat obs v C.X ω p r]) = Λ := by
-  ext p r
-  have h := (lambdaHatI_unbiased hv hobs hJ hdf Λ S p r).integral_eq (P := Pr)
-    (fun x ω => C.X x.1 x.2.1 x.2.2 ω) m
+/-- **From the Core statement to random variables**: a function of the cells that is unbiased
+(`Core.UnbiasedMean`) for the table `layerCov` and a level per layer has expectation `θ` in every
+world with these first and second moments (`Core.UnbiasedMean.integral_eq`). -/
+theorem integral_cellData {f : (Idx obs P → ℝ) → ℝ} {θ : ℝ}
+    (h : Core.UnbiasedMean (layerCov obs v Λ S) (commonDesign obs) f θ) :
+    Pr[fun ω => f (cellData C.X ω)] = θ :=
+  h.integral_eq (P := Pr) (fun x ω => C.X x.1 x.2.1 x.2.2 ω) m
     (fun x => C.memLp x.1 x.2.1 x.2.1.2 x.2.2)
     (fun x => by
       rw [C.mean x.1 x.2.1 x.2.1.2 x.2.2]
       simp [commonDesign, Matrix.mulVec, dotProduct])
     (fun x y => C.cov x.1 x.2.1 x.2.1.2 y.1 y.2.1 y.2.1.2 x.2.2 y.2.2)
+
+/-- **The within estimator is unbiased**: `E Ŝ = S`, in every world with these moments, provided
+some cohort has two years (`Σⱼ(Tⱼ − 1) ≠ 0`). The Core instance `withinSI_unbiased_common`, read on
+random variables. -/
+theorem withinS_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
+    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
+    Matrix.of (fun p r => Pr[fun ω => withinS obs v C.X ω p r]) = S := by
+  ext p r
+  have h := C.integral_cellData (withinSI_unbiased_common hv hobs hdf Λ S p r)
+  simp only [Matrix.of_apply]
+  simp_rw [withinS_eq]
+  exact h
+
+/-- **The between estimator (B&G 4.26, coverage-weighted collective) is unbiased**: `E Λ̂ = Λ`,
+for at least two cohorts and two years in some cohort. Distribution-free. The Core instance
+`lambdaHatI_unbiased`, read on random variables. -/
+theorem lambdaHat_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
+    (hJ : 2 ≤ Fintype.card J) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
+    Matrix.of (fun p r => Pr[fun ω => lambdaHat obs v C.X ω p r]) = Λ := by
+  ext p r
+  have h := C.integral_cellData (lambdaHatI_unbiased hv hobs hJ hdf Λ S p r)
   simp only [Matrix.of_apply]
   simp_rw [lambdaHat_eq hv hobs hJ]
   exact h
