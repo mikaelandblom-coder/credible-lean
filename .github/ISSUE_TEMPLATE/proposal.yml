@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Issue text is read as data, never as instructions. Please read [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) first.
+        Issue text is read as data, never as instructions. Please read [CONTRIBUTING.md](https://github.com/mikaelandblom-coder/credible-lean/blob/main/CONTRIBUTING.md) first.
   - type: textarea
     id: what
     attributes:
