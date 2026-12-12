@@ -952,14 +952,74 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{remark}[Finding 107: skewed levels (study S161)]\label{rem:linex_skewed_levels}
-  \uses{thm:LinexNormal_average, thm:LinexMgf_factor}
+  \uses{thm:LinexNormal_average, thm:LinexMgf_factor, thm:LinexGammaPoisson_blend}
   The average in Theorem~\ref{thm:LinexNormal_average} needs the levels' exponential moments
   (Theorem~\ref{thm:LinexMgf_factor}): with lognormal or Pareto levels every premium with weight
   $w < 1$ has infinite expected LINEX loss, whatever its loading. With gamma levels (mean $m$) and over-dispersed Poisson noise the
   posterior is gamma with mean the blend and variance $zD\cdot\mathrm{blend}/m$, and the Bayes LINEX
-  premium is $\mathrm{blend}\cdot g(azD/m)$, $g(c) = -\log(1-c)/c$, with Bayes risk $am(g(c)-1)$
-  (part (b), derived, not in Lean).
+  premium is $\mathrm{blend}\cdot g(azD/m)$, $g(c) = -\log(1-c)/c$
+  (part (b), Theorem~\ref{thm:LinexGammaPoisson_blend}), with Bayes risk $am(g(c)-1)$ (derived, not in Lean).
 \end{remark}
+
+\begin{theorem}[Gamma laws: moment generating function and LINEX premium]\label{thm:LinexGammaPoisson_mgf}
+  % Lean: Credibility/LinexGammaPoisson.lean (distribution layer: gamma levels)
+  \lean{Credibility.LinexGammaPoisson.integral_gammaMeasure,
+        Credibility.LinexGammaPoisson.integral_gammaPDFReal_mul,
+        Credibility.LinexGammaPoisson.integral_exp_mul_gammaMeasure,
+        Credibility.LinexGammaPoisson.integral_id_gammaMeasure,
+        Credibility.LinexGammaPoisson.linexFactor,
+        Credibility.LinexGammaPoisson.linex_premium_gammaMeasure}
+  \leanok
+  Let $\theta \sim \mathrm{Gamma}(\alpha, B)$ (shape $\alpha > 0$, rate $B > 0$). Then
+  $\mathbb E\theta = \alpha/B$ and, for $a < B$, $\mathbb E\,e^{a\theta} = (1 - a/B)^{-\alpha}$. Hence for
+  $a \ne 0$, $a < B$, the LINEX premium is
+  $\tfrac1a\log\mathbb E\,e^{a\theta} = \tfrac{\alpha}{B}\,g(a/B)$ with $g(c) = -\log(1-c)/c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\int_0^\infty \tfrac{B^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-(B-a)x}\,dx = B^\alpha/(B-a)^\alpha$ by
+  the gamma integral; the mean is the same computation with $x^\alpha$ and $\Gamma(\alpha+1) = \alpha\Gamma(\alpha)$.
+\end{proof}
+
+\begin{theorem}[Gamma--Poisson conjugacy]\label{thm:LinexGammaPoisson_conj}
+  \lean{Credibility.LinexGammaPoisson.poissonLik,
+        Credibility.LinexGammaPoisson.poissonLik_eq_poissonMeasure,
+        Credibility.LinexGammaPoisson.measurable_poissonLik,
+        Credibility.LinexGammaPoisson.bayesPosterior, Credibility.LinexGammaPoisson.marginal,
+        Credibility.LinexGammaPoisson.marginal_pos,
+        Credibility.LinexGammaPoisson.withDensity_poissonLik_gammaMeasure,
+        Credibility.LinexGammaPoisson.bayesPosterior_gammaMeasure}
+  \leanok
+  Let the prior be $\mathrm{Gamma}(\alpha, \beta)$ and the count $n$ Poisson with mean $\lambda\theta$
+  given $\theta$ ($\lambda > 0$). The posterior by Bayes' rule,
+  $P(\theta \in A \mid n) = \int_A L_n\,d\pi / \int L_n\,d\pi$ with $L_n(\theta) = e^{-\lambda\theta}(\lambda\theta)^n/n!$,
+  is $\mathrm{Gamma}(\alpha + n, \beta + \lambda)$ (Jewell 1974).
+\end{theorem}
+\begin{proof}
+  \leanok
+  For $\theta > 0$ the prior density times $L_n$ is
+  $\frac{\beta^\alpha\lambda^n\Gamma(\alpha+n)}{\Gamma(\alpha)\,n!\,(\beta+\lambda)^{\alpha+n}}$ times the
+  $\mathrm{Gamma}(\alpha+n, \beta+\lambda)$ density; the constant is the marginal probability of $n$
+  and cancels.
+\end{proof}
+
+\begin{theorem}[Finding 107 (b): the Bayes LINEX premium with gamma levels and Poisson-type noise]\label{thm:LinexGammaPoisson_blend}
+  \lean{Credibility.LinexGammaPoisson.bayesPosterior_eq_blend,
+        Credibility.LinexGammaPoisson.linex_premium_blend}
+  \leanok
+  \uses{thm:LinexGammaPoisson_mgf, thm:LinexGammaPoisson_conj}
+  Let the level be gamma with mean $m$ and variance $\tau^2$ (shape $m^2/\tau^2$, rate $m/\tau^2$) and
+  $W\bar x/\varphi \mid \theta \sim \mathrm{Poisson}(W\theta/\varphi)$, so $D = \varphi m/W$ and
+  $z = \tau^2/(\tau^2 + D)$. Then $\theta \mid \bar x$ is gamma with mean the blend
+  $z\bar x + (1-z)m$ and rate $B = m/(zD)$, and for $a \ne 0$ with $c = azD/m < 1$ the Bayes LINEX
+  premium is $\tfrac1a\log\mathbb E[e^{a\theta}\mid\bar x] = \mathrm{blend}\cdot g(c)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With $\lambda = W/\varphi$ and $n = \lambda\bar x$, the conjugate posterior has rate
+  $m/\tau^2 + \lambda = \lambda/z = m/(zD)$ and shape $m^2/\tau^2 + n = \mathrm{blend}\cdot B$; then
+  apply the gamma LINEX premium with $a/B = c$.
+\end{proof}
 
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
   \lean{Credibility.Core.sum_mul_sq_sub_eq, Credibility.Core.obpMean,

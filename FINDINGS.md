@@ -109,7 +109,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
 | 105 | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
 | 106 | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly |
-| 107 | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c` (S161) → 106 | numerical |
+| 107 | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c` (S161) → 106 | partly |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2648,7 +2648,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 107. **Under LINEX loss the level law's right tail decides: a linear premium has finite expected loss iff the levels
    have an exponential moment at `a(1 − w)`, so with lognormal (or Pareto) levels every credibility premium with
    weight `w < 1` has infinite expected LINEX loss; with gamma levels and Poisson-type noise the Bayes LINEX premium is
-   `blend · g(a zD/μ)`, `g(c) = −log(1 − c)/c` ((a) in Lean, `LinexMgf`; (b) derived by hand, not in Lean; simulated, S161)** (2026-12-12,
+   `blend · g(a zD/μ)`, `g(c) = −log(1 − c)/c` ((a) in Lean, `LinexMgf`; (b) in Lean, `LinexGammaPoisson`, except the Bayes risk; simulated, S161)** (2026-12-12,
    review lead L4, third step; → 106, 105; literature §10bu). **(a) Finiteness, any level law.** Let `x̄ = θ + ε` with
    the noise `ε` independent of the level `θ`, `E ε = 0`, and price with `w x̄ + (1 − w)μ + ℓ`. Then the shortfall is
    `(1 − w)θ − wε − (1 − w)μ − ℓ`, so `E e^{a(θ − premium)} = e^{−a((1 − w)μ + ℓ)}·M_θ(a(1 − w))·M_ε(−aw)` (Lean `LinexMgf.integral_exp_shortfall`, integrability iff both factors: `LinexMgf.integrable_exp_shortfall_iff`; no exponential moment and `w < 1`, `a > 0` gives a non-integrable LINEX loss: `LinexMgf.not_integrable_linex_of_no_exp_moment`) and
@@ -2661,10 +2661,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `x̄ − μ̂`) can be finite. Only first moments and the two moment generating functions are used; independence of
    noise and level is needed (it fails for Poisson-type noise, see (b)). **(b) Gamma levels, Poisson-type noise.** Let
    `θ ~ Gamma` with mean `μ`, variance `τ²`, and `W x̄/φ | θ ~ Poisson(Wθ/φ)` (over-dispersed Poisson, Tweedie `p = 1`,
-   `D = E Var(x̄ | θ) = φμ/W`). Then (Jewell 1974 conjugacy) `θ | x̄` is gamma with mean the credibility blend
-   (`z = τ²/(τ² + D)`, collective `μ`) and rate `B = μ/(zD)`, so its variance is **`zD·blend/μ`**: the average
+   `D = E Var(x̄ | θ) = φμ/W`). Then (Jewell 1974 conjugacy; Lean `LinexGammaPoisson.bayesPosterior_gammaMeasure`, Bayes' rule for the count) `θ | x̄` is gamma with mean the credibility blend
+   (`z = τ²/(τ² + D)`, collective `μ`) and rate `B = μ/(zD)` (`LinexGammaPoisson.bayesPosterior_eq_blend`), so its variance is **`zD·blend/μ`**: the average
    posterior variance `zD` scaled by the cohort's blend. The Bayes LINEX premium `(1/a) log E[e^{aθ} | x̄]` is
-   **`blend · g(c)`, `c = a zD/μ`, `g(c) = −log(1 − c)/c = 1 + c/2 + c²/3 + …`** (to first order the loading is
+   **`blend · g(c)`, `c = a zD/μ`, `g(c) = −log(1 − c)/c = 1 + c/2 + c²/3 + …`** (Lean `LinexGammaPoisson.linex_premium_blend`, from the gamma mgf `(1 − a/B)^{−α}`, `integral_exp_mul_gammaMeasure`) (to first order the loading is
    `(a/2)·`posterior variance `= (a/2)zD·blend/μ`: Finding 106's loading, proportional to the blend), its posterior loss
    is `a·blend·(g − 1)` and its Bayes risk **`aμ(g(c) − 1)`** (normal-world value `(a²/2)zD` to first order). It needs
    `c < 1`; at `c ≥ 1` every premium has infinite expected loss. Only `z`, `D`, `μ` enter: a fitted rule with no

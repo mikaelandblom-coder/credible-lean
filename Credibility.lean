@@ -36,6 +36,7 @@ import Credibility.ObservedBest
 import Credibility.ObservedBestNormal
 import Credibility.LinexNormal
 import Credibility.LinexMgf
+import Credibility.LinexGammaPoisson
 import Credibility.Model
 import Credibility.BuhlmannStraub
 import Credibility.Balance
