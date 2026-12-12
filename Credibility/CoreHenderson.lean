@@ -453,4 +453,37 @@ theorem UnbiasedMean.integral_eq {Ω : Type*} [MeasurableSpace Ω] {P : MeasureT
     (fun p _ => hZ p) (fun p _ => hm p) (fun p q _ _ => hc p q)]
   exact hE β
 
+/-! ### Cohort forms: linear forms on one cohort of `J × T`-indexed data
+
+A residual of a cohort mean, or a cohort mean itself, reads only the cells of one cohort `i`:
+`X ↦ Σₛ c(s) X(i, s)`. The product of two such forms, summed against a covariance table,
+collapses to the two cohorts (`sum_cohort_pair`). Third instance (`Shock`, `CrossedEstimation`,
+`UnequalEstimation`), so proved once here. -/
+
+section CohortForm
+
+variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T]
+
+/-- The linear form `X ↦ Σₛ c(s) X(i, s)` on one cohort, as coefficients on all cells. -/
+def cohortForm (i : J) (c : T → ℝ) : J × T → ℝ := fun p => if p.1 = i then c p.2 else 0
+
+lemma sum_cohortForm_mul (i : J) (c : T → ℝ) (X : J × T → ℝ) :
+    ∑ p, cohortForm i c p * X p = ∑ s, c s * X (i, s) := by
+  rw [Fintype.sum_prod_type, sum_eq_single i (fun k _ hk => by simp [cohortForm, hk]) (by simp)]
+  simp [cohortForm]
+
+lemma sum_cohortForm (i : J) (c : T → ℝ) : ∑ p, cohortForm i c p = ∑ s, c s := by
+  simpa using sum_cohortForm_mul i c (fun _ => 1)
+
+/-- Two cohort forms against a table `F`: the double sum collapses to the two cohorts. -/
+lemma sum_cohort_pair (i j : J) (c d : T → ℝ) (F : J × T → J × T → ℝ) :
+    ∑ p, ∑ q, cohortForm i c p * cohortForm j d q * F p q
+      = ∑ s, ∑ u, c s * d u * F (i, s) (j, u) := by
+  rw [Fintype.sum_prod_type, sum_eq_single i (fun k _ hk => by simp [cohortForm, hk]) (by simp)]
+  refine sum_congr rfl fun s _ => ?_
+  rw [Fintype.sum_prod_type, sum_eq_single j (fun l _ hl => by simp [cohortForm, hl]) (by simp)]
+  simp [cohortForm]
+
+end CohortForm
+
 end Credibility.Core

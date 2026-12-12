@@ -133,29 +133,9 @@ theorem crossedCov_eq_linCov (row : J → A) (col : J → B) (w : J → T → �
   · simp [hts]
     ring
 
-/-! cohort forms -/
+/-! cohort forms: `Core.cohortForm` and `Core.sum_cohort_pair` (`CoreHenderson`) -/
 
-/-- The linear form `X ↦ Σₛ c(s) X(i, s)` on one cohort. -/
-def cohortForm (i : J) (c : T → ℝ) : J × T → ℝ := fun p => if p.1 = i then c p.2 else 0
-
-omit [DecidableEq T] in
-lemma sum_cohortForm_mul (i : J) (c : T → ℝ) (X : J × T → ℝ) :
-    ∑ p, cohortForm i c p * X p = ∑ s, c s * X (i, s) := by
-  rw [Fintype.sum_prod_type, sum_eq_single i (fun k _ hk => by simp [cohortForm, hk]) (by simp)]
-  simp [cohortForm]
-
-omit [DecidableEq T] in
-lemma sum_cohortForm (i : J) (c : T → ℝ) : ∑ p, cohortForm i c p = ∑ s, c s := by
-  simpa using sum_cohortForm_mul i c (fun _ => 1)
-
-omit [DecidableEq T] in
-lemma sum_cohort_pair (i j : J) (c d : T → ℝ) (F : J × T → J × T → ℝ) :
-    ∑ p, ∑ q, cohortForm i c p * cohortForm j d q * F p q
-      = ∑ s, ∑ u, c s * d u * F (i, s) (j, u) := by
-  rw [Fintype.sum_prod_type, sum_eq_single i (fun k _ hk => by simp [cohortForm, hk]) (by simp)]
-  refine sum_congr rfl fun s _ => ?_
-  rw [Fintype.sum_prod_type, sum_eq_single j (fun l _ hl => by simp [cohortForm, hl]) (by simp)]
-  simp [cohortForm]
+open Credibility.Core (cohortForm sum_cohortForm_mul sum_cohortForm sum_cohort_pair)
 
 /-- The coefficients of the residual `X(i,t) - μ̂ᵢ`: `δₛₜ - wᵢₛ/wᵢ*`. -/
 noncomputable def cRes (w : J → T → ℝ) (i : J) (t s : T) : ℝ :=
