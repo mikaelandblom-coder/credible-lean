@@ -3752,6 +3752,11 @@ chosen cut is the signal plus $\sigma^2(\mathrm{df} - 1)$ (\hb{res:cutDf}{74}), 
 a group credibility with the bootstrap $\mathrm{df}$ in place of ANOVA's $2$,
 or a check of the grouping on a held-out year, comes close to the better of
 pooling and the cut (\finding{101}, \study{157}).
+What is unbiased is the between sum of squares adjusted by $\sigma^2(\mathrm{df} - 1)$, for
+any noise law and a measurably chosen cut; the credibility itself is a ratio of it and is not.
+Under normal noise and a cut fixed in advance the ratio has no mean at all ($E\hat Z_G = -\infty$),
+so only its truncation at $0$ is usable; truncated, it is biased up by about $0.15$ at the null
+and down away from it (and with a known $\mathrm{df}$, down in general: $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df}-1))$).
 Open: that rule is numerical; a uniform bound on its selection-adjusted risk.
 
 \paragraph{Fits.}
@@ -4383,7 +4388,9 @@ definitions or steps of a derivation.
     \lean{Credibility.CutCurse.integral_cutGain_null_ge} (file \texttt{CutCurse.lean}).
   \item[Finding 101.] The gain of any cut is the covariance of fit and data, $\sum_j w_jg_j(x_j - \bar x)$, so $E\,\mathrm{gain} = E\,\mathrm{signal} + \sum_j w_jE[g_j\varepsilon_j] - \sigma^2$, \hb{res:cutDf}{74} ·
     \lean{Credibility.CutCurse.cutGain_eq_sum_mul},
-    \lean{Credibility.CutCurse.integral_cutGain_of_variance}.
+    \lean{Credibility.CutCurse.integral_cutGain_of_variance},
+    \lean{Credibility.CutCurse.integral_cutGain_sub_df},
+    \lean{Credibility.CutCurse.integral_adjGroupCred_le}.
 \end{description}
 
 \section{Concept index}\label{app:index}
