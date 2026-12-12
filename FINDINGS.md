@@ -2475,5 +2475,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    and the error then acts on those weights, not on the true ones. Reading for practice: `K̂` matters for a total only
    through `ΔK` applied to the total's own weight vector; a gate computed from the fitted weights `ℓ̂_v` (with a bound
    on `ΔK`, e.g. Finding 65's style) is valid for any size of error, one computed from `ℓ*_v` only for small errors.
-   *General:* yes (any `K ≻ 0`, `K̂ ≻ 0`, `L`, `L̂`, `v` with `Σv = 1`). Open: the ratio total : cohort of the
-   first-order price for same-sign errors (S158's "≤ J").
+   *General:* yes (any `K ≻ 0`, `K̂ ≻ 0`, `L`, `L̂`, `v` with `Σv = 1`). **Total against cohorts (closed):** for shares
+   `vⱼ ≥ 0`, `Σv = 1`, any `ΔK`, `ΔL`: `totalPrice ≤ Σⱼ vⱼ blupPrice_j` (`totalPrice_le_sum_blupPrice`), constant 1, not
+   `J`, and no same-sign hypothesis (Jensen: `r ↦ rᵀQr = (Qr)ᵀK(Qr)` is convex, the total's `r` is `Σ vⱼrⱼ` because `Q` is
+   linear). Sharp (`v = eⱼ`; all `rⱼ` equal). Numerics (20 000 random `K ≻ 0`, `ΔK`, `L`, `J ≤ 5`): max ratio 0.99999.
+   The price of a total is therefore never worse than the average cohort's; the lower side has no bound (rⱼ of opposite
+   signs cancel, price → 0 while the cohorts' stay positive). Signed `v` (short positions): the constant is `(Σ|vⱼ|)²`
+   against the `|v|`-weighted average (numerically sharp, not in Lean).

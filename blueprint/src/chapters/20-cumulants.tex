@@ -1264,6 +1264,29 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
   (Theorem~\ref{thm:Core_total_gate}) evaluates the error on $\hat\ell_v$: $40.905$.
 \end{remark}
 
+\begin{theorem}[The total against its cohorts (Jensen)]\label{thm:Core_totalPrice_le_sum}
+  \lean{Credibility.Core.zeroSumSolve_add, Credibility.Core.zeroSumSolve_sum_smul,
+        Credibility.Core.totalPrice_le_sum_blupPrice}
+  \leanok
+  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve}
+  For shares $v_j \ge 0$, $\sum_j v_j = 1$, and any $\Delta K$, $\Delta L$:
+  $\mathrm{price}_v \le \sum_j v_j\,\mathrm{price}_j$. Constant $1$, no same-sign condition; sharp.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{def:Core_totalPrice, def:Core_blupPrice, lem:Core_zeroSumSolve, lem:Core_totalWeight_basic}
+  $r_v = \sum_j v_jr_j$ with $r_j = \Delta L_j - \Delta K\ell^*_j$, $Q$ is linear, and
+  $r^\top Qr = (Qr)^\top K(Qr)$ with $K \succ 0$: $\sum_j v_j u_j^\top Ku_j - m^\top Km
+  = \sum_j v_j(u_j - m)^\top K(u_j - m) \ge 0$ for $u_j = Qr_j$, $m = \sum_j v_ju_j$.
+\end{proof}
+
+\begin{remark}[Finding 102: total against cohorts]
+  A bound ``$\le J\times$ the share-weighted average'' is true but loose: the right constant is $1$
+  for non-negative shares (convexity of $r \mapsto r^\top Qr$), and it needs no same-sign
+  hypothesis. With signed shares $\sum_j v_j = 1$ the constant is $(\sum_j|v_j|)^2$ against the
+  $|v|$-weighted average (numerically sharp, unproved).
+\end{remark}
+
 \section{The app's \texorpdfstring{$W_j$}{Wj}: the estimated variance of \texorpdfstring{$\hat\sigma_j^2$}{sigma-hat squared} (G1a, G1b)}
 
 In one region with volumes $w_t$, $a_t = w_t/\sum w$, residuals $r_t = X_t - \sum_s a_sX_s$ and $n$

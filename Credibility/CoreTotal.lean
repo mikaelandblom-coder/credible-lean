@@ -263,5 +263,65 @@ theorem totalPrice_le [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ) 
           ⬝ᵥ (K⁻¹ *ᵥ (totalCov ΔL v - ΔK *ᵥ totalWeight K L v)) :=
   dotProduct_zeroSumSolve_le hK _
 
+/-! ### The total against its cohorts (Jensen) -/
+
+/-- `Q` is additive. -/
+lemma zeroSumSolve_add (K : Matrix J J ℝ) (r s : J → ℝ) :
+    zeroSumSolve K (r + s) = zeroSumSolve K r + zeroSumSolve K s := by
+  simp only [zeroSumSolve, mulVec_add, dotProduct_add, add_smul]
+  abel
+
+/-- `Q` is linear: `Q(Σⱼ vⱼrⱼ) = Σⱼ vⱼ Q rⱼ`. -/
+lemma zeroSumSolve_sum_smul (K : Matrix J J ℝ) (v : J → ℝ) (r : J → J → ℝ) :
+    zeroSumSolve K (∑ j, v j • r j) = ∑ j, v j • zeroSumSolve K (r j) := by
+  classical
+  have h0 : zeroSumSolve K (0 : J → ℝ) = 0 := by simp [zeroSumSolve]
+  induction (Finset.univ : Finset J) using Finset.induction_on with
+  | empty => simpa using h0
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, zeroSumSolve_add, ih,
+      show zeroSumSolve K (v a • r a) = v a • zeroSumSolve K (r a) from by
+        simpa using zeroSumSolve_smul K (v a) (r a)]
+
+/-- **The total's first-order price is at most the share-weighted average of the cohorts'**
+(Jensen: `r ↦ rᵀQr = (Qr)ᵀK(Qr)` is convex and the total's `r` is `Σⱼ vⱼ rⱼ`). Constant `1`, no
+same-sign condition; it is sharp (`v = eⱼ`, or all `rⱼ` equal). -/
+theorem totalPrice_le_sum_blupPrice [Nonempty J] (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ)
+    {v : J → ℝ} (hv0 : ∀ j, 0 ≤ v j) (hv : ∑ j, v j = 1) :
+    totalPrice K L v ΔK ΔL ≤ ∑ j, v j * blupPrice K L j ΔK ΔL := by
+  set r : J → J → ℝ := fun j => ΔL j - ΔK *ᵥ blupWeight K L j with hr
+  set u : J → J → ℝ := fun j => zeroSumSolve K (r j) with hu
+  set m : J → ℝ := ∑ j, v j • u j with hm
+  have hrv : totalCov ΔL v - ΔK *ᵥ totalWeight K L v = ∑ j, v j • r j := by
+    simp only [totalCov, totalWeight, hr, mulVec_sum, mulVec_smul, smul_sub, Finset.sum_sub_distrib]
+  have hT : totalPrice K L v ΔK ΔL = m ⬝ᵥ (K *ᵥ m) := by
+    rw [totalPrice, hrv, ← zeroSumSolve_quad hK, zeroSumSolve_sum_smul]
+  have hC : ∀ j, blupPrice K L j ΔK ΔL = u j ⬝ᵥ (K *ᵥ u j) := fun j => by
+    rw [hu]; simp only; rw [zeroSumSolve_quad hK]; rfl
+  -- Σ vⱼ (uⱼ - m)ᵀK(uⱼ - m) = Σ vⱼ uⱼᵀKuⱼ - mᵀKm ≥ 0
+  have hpsd : ∀ x : J → ℝ, 0 ≤ x ⬝ᵥ (K *ᵥ x) := fun x => by
+    have := hK.posSemidef.dotProduct_mulVec_nonneg x
+    simpa using this
+  have hsym : ∀ x y : J → ℝ, x ⬝ᵥ (K *ᵥ y) = y ⬝ᵥ (K *ᵥ x) := fun x y => by
+    rw [dotProduct_mulVec_comm_of_isHermitian hK.isHermitian x y, dotProduct_comm]
+  have key : ∑ j, v j * ((u j - m) ⬝ᵥ (K *ᵥ (u j - m)))
+      = ∑ j, v j * (u j ⬝ᵥ (K *ᵥ u j)) - m ⬝ᵥ (K *ᵥ m) := by
+    have e1 : ∀ j, (u j - m) ⬝ᵥ (K *ᵥ (u j - m))
+        = u j ⬝ᵥ (K *ᵥ u j) - 2 * (m ⬝ᵥ (K *ᵥ u j)) + m ⬝ᵥ (K *ᵥ m) := fun j => by
+      simp only [mulVec_sub, dotProduct_sub, sub_dotProduct, hsym (u j) m]; ring
+    have e2 : ∑ j, v j * (m ⬝ᵥ (K *ᵥ u j)) = m ⬝ᵥ (K *ᵥ m) := by
+      have hKm : K *ᵥ m = ∑ j, v j • (K *ᵥ u j) := by
+        rw [hm, mulVec_sum]; simp only [mulVec_smul]
+      rw [hKm, dotProduct_sum]
+      simp only [dotProduct_smul, smul_eq_mul]
+    simp only [e1, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib,
+      ← Finset.sum_mul, hv, one_mul]
+    have : ∑ j, v j * (2 * (m ⬝ᵥ (K *ᵥ u j))) = 2 * (m ⬝ᵥ (K *ᵥ m)) := by
+      rw [← e2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring
+    rw [this]; ring
+  have hnn : 0 ≤ ∑ j, v j * ((u j - m) ⬝ᵥ (K *ᵥ (u j - m))) :=
+    Finset.sum_nonneg fun j _ => mul_nonneg (hv0 j) (hpsd _)
+  rw [hT]; simp only [hC]; linarith
+
 end Core
 end Credibility
