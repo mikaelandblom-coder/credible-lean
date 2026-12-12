@@ -1337,6 +1337,18 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
   (1-\varepsilon)K$, $\hat L$, $v$, $J \le 5$): max ratio $0.99999998$.
 \end{remark}
 
+\begin{remark}[Finding 102: the norm form with $\Delta L$ is sharp]
+  Take $\hat K = (1-\varepsilon)K$ and $\Delta\ell_v = s\,K\ell^*_v$, $s \ge 0$ (the level error
+  parallel to $-\Delta K\ell^*_v$). Then $\hat\ell_v - \ell^*_v = \tfrac{s+\varepsilon}{1-\varepsilon}(\ell^*_v - b)$
+  and the ratio of excess to the bound of Theorem~\ref{thm:Core_total_gate_norm_dL} is
+  $1 - b^\top Kb/\ell^{*\top}_vK\ell^*_v$ for every $\varepsilon$ and $s$: $K = I_J$, $L = I$, $v = e_1$,
+  $\hat\tau^2 = 1 + s$ give $1 - 1/J \to 1$ ($J = 2$, $\varepsilon = 0.5$, $s = 1$: excess $4.5$,
+  bound $9$). At $\varepsilon = 0$ the bound $\Delta\ell_v^\top K^{-1}\Delta\ell_v$ is attained when
+  $\mathbf 1^\top K^{-1}\Delta\ell_v = 0$; for $\varepsilon > 0$ the supremum $1$ is approached, not
+  attained. Open edge: for $L = \tau^2 I$ with $K \succ \tau^2I$ the extremal direction
+  $K\ell^*_v \parallel v$ is unavailable.
+\end{remark}
+
 \begin{theorem}[The total against its cohorts (Jensen)]\label{thm:Core_totalPrice_le_sum}
   \lean{Credibility.Core.zeroSumSolve_add, Credibility.Core.zeroSumSolve_sum_smul,
         Credibility.Core.totalPrice_le_sum_blupPrice}

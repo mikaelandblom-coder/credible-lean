@@ -2506,3 +2506,14 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    reinforce. Step: triangle inequality in the `K⁻¹`-norm (`dotProduct_inv_mulVec_sub_le`, Cauchy–Schwarz from the
    discriminant of `0 ≤ (u − tw)ᵀK⁻¹(u − tw)`). For `L = τ²I`, `L̂ = τ̂²I`: `Δℓ_v = (τ̂² − τ²)v`
    (`predMse_totalWeight_sub_le_of_abs_smul_one`). With `ε = 0` it is the exact first-order gate for a level error alone.
+   **Sharp (checked):** take `K̂ = (1 − ε)K` and `Δℓ_v = s·Kℓ*_v`, `s ≥ 0` (the level error parallel to
+   `−ΔKℓ*_v = εKℓ*_v`, so both errors push the weights the same way). Then `r = (s + ε)Kℓ*_v`,
+   `ℓ̂_v − ℓ*_v = (s + ε)/(1 − ε)·(ℓ*_v − b)`, excess `= (s + ε)²/(1 − ε)²·(ℓ*ᵀKℓ* − bᵀKb)` against the bound
+   `(s + ε)²/(1 − ε)²·ℓ*ᵀKℓ*`: ratio `1 − bᵀKb/ℓ*ᵀKℓ*` for every `ε` and every split `s` between the two errors.
+   `K = I_J`, `L = I` (so `L = τ²I`, the `…_smul_one` case too), `v = e₁`, `ℓ* = e₁`, `τ̂² = 1 + s`: ratio `1 − 1/J → 1`
+   (`J = 2`, `ε = 0.5`, `s = 1`: `ℓ̂ = (2.5, −1.5)`, excess 4.5, bound 9). At `ε = 0` the bound is `Δℓ_vᵀK⁻¹Δℓ_v` and is
+   attained exactly when `1ᵀK⁻¹Δℓ_v = 0` (`K̂ = K`, excess `Δℓ_vᵀQΔℓ_v`). For `ε > 0` the supremum 1 is not attained
+   (sketch: tightness of `(1 − ε)hᵀKh ≤ hᵀK̂h` and of `K̂⁻¹ ⪯ K⁻¹/(1 − ε)` forces `K̂ = (1 − ε)K` on `ℓ*_v`, then
+   `1ᵀK⁻¹r ∝ 1ᵀℓ*_v = 1 ≠ 0` and the projection drops `bᵀKb`). Numerics (40 000 random `K`, `|ΔK| ⪯ εK`, `ΔL`,
+   `J ≤ 5`): max ratio 0.9993. Edge (parked): for `L = τ²I` inside a model with noise, `K ⪰ τ²I` strictly, `Kℓ*_v ∥ v`
+   needs `τ²1ᵀK⁻¹v = 1`, which fails, so the `…_smul_one` bound may be loose there by a factor not computed.
