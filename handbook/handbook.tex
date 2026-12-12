@@ -984,6 +984,61 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   Neither price is always lower, and this is the weight part only: under skewed noise the cross term $2E[AB]$ can offset it (study S74).
 \end{caveat}
 
+\begin{result}[A total's plug-in price: the gate on the fitted weights]\label{res:totalGate}
+  For the total $t = \sum_j v_j\mu_j$ ($\sum v = 1$) the best weights are $\ell^*_v = \sum_j v_j\ell^*_j$.
+  Fitted weights $\hat\ell_v$ from $(\hat K, \hat L)$ lose, over $\ell^*_v$ and for any size of error,
+  \[
+    (\hat\ell_v - \ell^*_v)^\top K(\hat\ell_v - \ell^*_v) = \hat g^\top Q\hat g \le \hat g^\top K^{-1}\hat g,
+    \qquad \hat g = \Delta K\,\hat\ell_v - \Delta\ell_v,
+  \]
+  with $\Delta K = \hat K - K$ and $\Delta\ell_v = \sum_j v_j(\hat L - L)_j$ ($= (\hat\tau^2 - \tau^2)v$ for $L = \tau^2 I$).
+  \lean{Credibility.Core.predMse_totalWeight_sub_le}
+\end{result}
+\use Bound the price of a fit with a bound on $\Delta K$ and on $\hat\ell_v$, which you have: the error acts on the weights you used.
+\begin{caveat}
+  The same bound with the true weights $\ell^*_v$ in place of $\hat\ell_v$ is first order only: $J = 2$, $K = I$, $L = \mathrm{diag}(1,0)$, $v = e_1$, $\hat K = 0.1K$, $\hat L = L$ has excess $40.5$ against $0.81$ (Finding 102). A $\hat K$ that understates the noise makes $\hat\ell_v$ extreme.
+\end{caveat}
+
+\begin{result}[A total's plug-in price: the gate from the true weights]\label{res:totalGateTrue}
+  If $\hat K$ understates $K$ by at most the fraction $\varepsilon < 1$, $\hat K \succeq (1 - \varepsilon)K$ (no upper bound), then for any size of error, $\hat L \ne L$ included,
+  \[
+    (\hat\ell_v - \ell^*_v)^\top K(\hat\ell_v - \ell^*_v) \le \frac{r^\top K^{-1}r}{(1 - \varepsilon)^2},
+    \qquad r = \Delta\ell_v - \Delta K\,\ell^*_v.
+  \]
+  Sharp: for $\hat K = (1 - \varepsilon)K$ the ratio tends to $1$ ($K = I_J$, $v = e_1$: $1 - 1/J$).
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_ge}
+\end{result}
+\use With a floor on the fitted noise ($\hat K \succeq 0.8K$, factor $\le 1.56$) the first-order price becomes a guarantee; overstating $K$ ($\varepsilon \le 0$) needs no factor.
+\begin{caveat}
+  Without a lower bound on $\hat K$ the first-order price is not a bound (Result~\ref{res:totalGate}).
+\end{caveat}
+
+\begin{result}[A total's plug-in price: norm form, known $\tau^2$]\label{res:totalNorm}
+  If also $\hat K \preceq (1 + \varepsilon)K$, i.e.\ $|x^\top\Delta K x| \le \varepsilon\,x^\top Kx$ ($0 \le \varepsilon < 1$), and $\hat L = L$,
+  \[
+    (\hat\ell_v - \ell^*_v)^\top K(\hat\ell_v - \ell^*_v) \le \frac{\varepsilon^2}{(1 - \varepsilon)^2}\,\ell^{*\top}_v K\ell^*_v .
+  \]
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs_same_L}
+\end{result}
+\use A relative error $\varepsilon$ in $K$ costs at most the fraction $\varepsilon^2/(1 - \varepsilon)^2$ of the true weights' own noise variance: $\varepsilon = 0.2$ gives $6.25\%$.
+\begin{caveat}
+  Needs an upper and a lower bound on $\hat K$; with only the lower one use Result~\ref{res:totalGateTrue}.
+\end{caveat}
+
+\begin{result}[A total's plug-in price: norm form with a level error]\label{res:totalNormL}
+  With $|x^\top\Delta K x| \le \varepsilon\,x^\top Kx$ and $\hat L \ne L$,
+  \[
+    (\hat\ell_v - \ell^*_v)^\top K(\hat\ell_v - \ell^*_v) \le \frac{\bigl(\|\Delta\ell_v\|_{K^{-1}} + \varepsilon\|\ell^*_v\|_K\bigr)^2}{(1 - \varepsilon)^2},
+    \qquad \|r\|^2_{K^{-1}} = r^\top K^{-1}r,\ \|x\|^2_K = x^\top Kx .
+  \]
+  Sharp for every $\varepsilon$ and every split between the two errors (ratio $1 - 1/J$ at $K = I$, $v = e_1$).
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs}
+\end{result}
+\use The two errors add in norm, not in square: with $\hat\tau^2 \ne \tau^2$ and $\hat K$ off by $\varepsilon$ the price can be the square of their sum; $\varepsilon = 0$ is the exact gate for a level error alone.
+\begin{caveat}
+  Sharp in the worst direction only; a level error orthogonal to the noise error costs less. For $L = \tau^2 I$ inside a model with noise the bound may be loose (Finding 102).
+\end{caveat}
+
 \begin{result}[Part way from the fitted blend to the fitted best predictor]\label{res:plugIn_mix}
   With $M_0$, $M_1$ the errors of the fitted blend $\hat w^\top x$ and the fitted best predictor
   $\hat d^\top x$, and the spread $S = E(\hat d^\top x - \hat w^\top x)^2$, the weights
@@ -2946,6 +3001,11 @@ which has the details. The paper explains each where it belongs.
   \item[{97. The delta-method covariance of ultimates needs uncorrelated targets across years.}] For affine estimators the exact covariance is $g_s^{\mathsf T}\Sigma g_t - g_s^{\mathsf T}c_t - g_t^{\mathsf T}c_s + \cov(T_s, T_t)$; Result~\ref{res:ultSE}'s $[s = t]\Var T_s$ is right only if different years' targets are uncorrelated. Counterexample: $g_s = g_t = 0$, $T_s = T_t = F$: the covariance is $\Var F$, the formula $0$. With a factor common to accident years (Findings 88, 90, 91) the missing term is what S136 saw on CAS paid. The first order for nonlinear estimators is not proved.
   \lean{Credibility.UltimateSE.cov_err_affine}
   \lean{Credibility.UltimateSE.cov_err_affine_of_uncorr}
+  \item[{102. A total's plug-in price needs the gate on the fitted weights, or a floor on $\hat K$.}] For $t = \sum_jv_j\mu_j$ the excess is exactly $\hat g^{\mathsf T}Q\hat g \le \hat g^{\mathsf T}K^{-1}\hat g$, $\hat g = \Delta K\hat\ell_v - \Delta\ell_v$ (Result~\ref{res:totalGate}); the same bound with $\ell^*_v$ is first order only (counterexample $J = 2$: excess $40.5$ against $0.81$). With $\hat K \succeq (1 - \varepsilon)K$ it holds exactly with factor $(1 - \varepsilon)^{-2}$ (Result~\ref{res:totalGateTrue}); norm forms in Results~\ref{res:totalNorm}, \ref{res:totalNormL}; all sharp.
+  \lean{Credibility.Core.predMse_totalWeight_sub_le}
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_ge}
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs_same_L}
+  \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs}
 \end{description}
 
 \end{document}
