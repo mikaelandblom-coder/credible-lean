@@ -312,6 +312,12 @@ was read as "every existing theorem is frozen".
   Also: one index type and its sum lemmas (`Idx`, `sum_idx`, `sum_cmv`) shared by
   `LayerEstimation`, `SliceEstimation` and `LineResidualsMoments` if they repeat. Target:
   the estimation files back near their pre-U1 size.
+  Islands: a bridge goes by making it unnecessary (the model uses the Core definition), never by
+  deleting it while two definitions remain, which would cut the model's estimator off from the Core
+  theorem. Blueprint edges that named a bridge are repointed to the Core node; run
+  `scripts/blueprint_check.py --components` (CI fails on any island; 983 nodes, one component on
+  2026-12-12). `SliceEstimation.lambdaHat_eq` (`lem:SE_lambdaHat_eq`, Finding 83's form) is content,
+  not a bridge.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical
