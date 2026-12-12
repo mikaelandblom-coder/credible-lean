@@ -562,6 +562,50 @@ and mean squared errors, for any random variables with those moments.
   Known parameters and a fixed $\mu$; with estimated ones the collective mean adds $(1-z)^2\tau^2/\sum_j z_j$ to both errors. The coverage formula is for normal noise; the ratio holds for any noise law. No distribution-free interval given the level exists in general (Finding 105).
 \end{caveat}
 
+\begin{result}[Exponential (LINEX) loss: the loading on the blend]\label{res:linex}
+  Price a cohort with $w\hmu_j + (1-w)\mu + \ell$ and score the shortfall $e = \theta_j - \text{premium}$ by
+  $\mathrm{linex}_a(e) = e^{ae} - ae - 1$, $a > 0$ (underpricing costs exponentially, overpricing linearly).
+  Under normal noise, $\hmu_j \sim N(\theta_j, D)$ (a distribution-layer result), the best loading given the level is
+  \[
+    \ell^* = (1-w)(\theta_j - \mu) + \tfrac a2 w^2 D ,
+  \]
+  the cohort's own bias plus $a/2$ times its error variance given the level. Averaged over normal levels
+  $\theta \sim N(\mu, \tau^2)$ the best linear premium is the blend with loading $\tfrac a2 zD$,
+  $z = \tau^2/(\tau^2 + D)$, with expected loss $\tfrac{a^2}{2} zD$. At a cohort whose level is $\theta_j$ this loading
+  costs the excess $\mathrm{linex}_1\bigl(a(1-z)(\theta_j - \mu - \tfrac a2 zD)\bigr)$ over $\ell^*$.
+  \lean{Credibility.LinexNormal.linex_given_level_le}
+  \lean{Credibility.LinexNormal.linex_average_le}
+  \lean{Credibility.LinexNormal.linex_excess_average_loading}
+\end{result}
+\use Load the blend by $\tfrac a2$ times the average MSE (half the exponent times $zD$) when the levels are roughly symmetric; an outlying cohort's underpricing is then the price of not knowing its level, and no level-dependent loading is needed.
+\begin{caveat}
+  Optimal on average only for normal levels with a known $\mu$; with skewed levels (long upper tail) it fails in the mean and a loading that grows with $|\hmu_j - \hat\mu|$ pays (Finding 106, numerical). For the quantile (pinball) loss at level $\alpha$ the average-case premium underprices a cohort with probability $\Phi\bigl(\sqrt{(1-z)/z}\,\xi - \Phi^{-1}(\alpha)/\sqrt z\bigr)$, $\xi = (\theta_j - \mu)/\tau$ (derived by hand, not in Lean).
+\end{caveat}
+
+\begin{result}[Exponential (LINEX) loss: heavy-tailed levels, and gamma levels with Poisson noise]\label{res:linexTail}
+  (a) With noise $\varepsilon$ independent of the level, $E\,\varepsilon = 0$, and premium
+  $w(\theta + \varepsilon) + (1-w)\mu + \ell$ with $a > 0$,
+  \[
+    E\,e^{a(\theta - \text{premium})} = e^{-a((1-w)\mu + \ell)}\, M_\theta\bigl(a(1-w)\bigr)\, M_\varepsilon(-aw),
+  \]
+  so the expected LINEX loss is finite iff both moment generating functions are. If $\theta$ has no exponential moment
+  (lognormal, Pareto levels), the expected loss is infinite for every $w < 1$ and every loading.
+  (b) Gamma levels with mean $\mu$ and variance $\tau^2$, Poisson-type counts (over-dispersed, $D = \phi\mu/W$): the
+  posterior of $\theta_j$ is gamma with mean the credibility blend, and with $c = a zD/\mu < 1$ the Bayes LINEX premium is
+  \[
+    \text{blend}\cdot g(c), \qquad g(c) = -\log(1-c)/c = 1 + c/2 + c^2/3 + \dots ,
+  \]
+  with posterior loss $a\cdot\text{blend}\cdot(g(c) - 1)$ and Bayes risk $a\mu\,(g(c) - 1)$.
+  \lean{Credibility.LinexMgf.not_integrable_linex_of_no_exp_moment}
+  \lean{Credibility.LinexGammaPoisson.linex_premium_blend}
+  \lean{Credibility.LinexGammaPoisson.posterior_linex_blend}
+  \lean{Credibility.LinexGammaPoisson.bayesRisk_blend}
+\end{result}
+\use Before pricing with an exponential loss, check the upper tail of the level law: with gamma-like levels and Poisson-type data load the blend multiplicatively by $g(a zD/\mu)$ (to first order $\tfrac a2 zD\cdot\text{blend}/\mu$, Result~\ref{res:linex}'s loading scaled by the blend); with roughly normal levels keep the additive $\tfrac a2 zD$.
+\begin{caveat}
+  If the cohorts' true loss ratios could be lognormal or Pareto, every shrunk premium has infinite expected LINEX loss and no average-case loading fixes it; only a premium whose weight on $\hmu_j$ tends to $1$ in the upper tail (or a bounded or linear-tailed loss such as the pinball loss) is safe. Part (a) needs independence of noise and level (it fails for Poisson-type noise); part (b) needs $c < 1$, at $c \ge 1$ every premium has infinite expected loss. Known parameters; with fitted ones the gain of $\mathrm{blend}\cdot g$ in its own world was 4--10\% at $a = 2$ and none at $a = 1$ (Finding 107, numerical, S161).
+\end{caveat}
+
 \subsection*{Totals over correlated cohorts}
 
 \begin{result}[The variance of a total]\label{res:totalVar}
@@ -3029,6 +3073,15 @@ which has the details. The paper explains each where it belongs.
   \item[{105. A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so the average-MSE interval over- and under-covers.}] With $\xi = (\theta_j - \mu)/\tau$: below $1$ within one level-sd of the collective, above outside, averaging to $1$ (Result~\ref{res:givenLevelRatio}). Under normal noise the interval $\pm 1.96\sqrt{zD}$ covers $99.8\%$ at $\xi = 0$ and $49.9\%$ at $\xi = 2.5$ for $z = 0.38$; simulated (S159, $T = 5$): central cohorts 96\%, $\xi > 1.5$ 50--56\%, for normal, lognormal and compound Poisson--gamma noise. Bootstrap intervals move the average by one point and the extreme cohorts not at all; split-conformal intervals reach 95\% on average at twice the width. The ratio and the coverage formula are proved; the simulated coverages are not.
   \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
   \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
+  \item[{106. Under LINEX loss the best loading given the level is the cohort's bias plus $(a/2)z^2D$; on average over normal levels $\mathrm{blend} + (a/2)zD$ is the best linear premium.}] Its excess at a level $\theta$ is $\mathrm{linex}_1(a(1-z)(\theta - \mu - \tfrac a2 zD))$; a loading that grows with $|\hmu_j - \hat\mu|$ pays only for skewed levels (S160, numerical). Normal noise (Result~\ref{res:linex}).
+  \lean{Credibility.LinexNormal.linex_given_level_le}
+  \lean{Credibility.LinexNormal.linex_average_le}
+  \lean{Credibility.LinexNormal.linex_excess_average_loading}
+  \item[{107. Under LINEX loss the level law's right tail decides: without an exponential moment every shrunk premium has infinite expected loss.}] A linear premium with weight $w < 1$ has finite expected loss iff $M_\theta(a(1-w)) < \infty$ (lognormal, Pareto: never); gamma levels with Poisson-type noise give the Bayes premium $\mathrm{blend}\cdot g(a zD/\mu)$, $g(c) = -\log(1-c)/c$, and Bayes risk $a\mu(g(c) - 1)$ (Result~\ref{res:linexTail}; S161).
+  \lean{Credibility.LinexMgf.not_integrable_linex_of_no_exp_moment}
+  \lean{Credibility.LinexGammaPoisson.linex_premium_blend}
+  \lean{Credibility.LinexGammaPoisson.posterior_linex_blend}
+  \lean{Credibility.LinexGammaPoisson.bayesRisk_blend}
 \end{description}
 
 \end{document}
