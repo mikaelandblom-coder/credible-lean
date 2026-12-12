@@ -318,6 +318,21 @@ was read as "every existing theorem is frozen".
   `scripts/blueprint_check.py --components` (CI fails on any island; 983 nodes, one component on
   2026-12-12). `SliceEstimation.lambdaHat_eq` (`lem:SE_lambdaHat_eq`, Finding 83's form) is content,
   not a bridge.
+  *Status 2026-12-12, layer family done:* `layerCov` has a `Λⱼ`, `Sⱼ` per cohort (linear in them,
+  `layerCov_eq_linCov` over `Bool × J × P × P`); `withinSI_unbiased` is unbiased for the pooled `S̄`
+  (`sbar`), `lambdaHatI_unbiased` for Finding 96's value without the means term; the common case is
+  `sbar_const` and one line. New in `CoreHenderson`: `UnbiasedMean.integral_eq_add` (cells with *any*
+  means `μ`: `E f = θ + f(μ)`) and `apply_mulVec_eq_zero` (`f(Xβ) = 0`), so `Hetero.integral_cellData`
+  is the one random-variable lemma and Finding 96's means term is `Λ̂` at the cards' means. Deleted:
+  `cohortMean`, `withinSum`, `withinS`, `lambdaHat` (random), `Hetero`'s ten moment lemmas,
+  `cohortMean_eq`, `withinS_eq`, `lambdaHat_eq`, `Cells.integral_cellData`, `sum_idx`, `sum_div_vtot`;
+  in `SliceEstimation`: `y`, `sigmaHat`, `noiseHat`, `lambdaHat` (random) and the bridges
+  `sigmaHat_eq_sigmaHatI`, `y_eq_yI`, `lambdaHat_eq_lambdaHatSI`; `lambdaHat_eq` now says `lambdaHatSI`
+  is `CoreVector.correctedLambda`. `LayerEstimation` 781 → 600, `SliceEstimation` 527 → 468, `LayerLimits` 177 → 148 lines; blueprint
+  983 → 981 nodes, one component. Open: `LineResidualsMoments` (its `Λ̂` still goes through
+  `CoreVector.integral_correctedLambda` on random variables, index `J × T`, no `Idx` repeat), the crossed
+  bridges (`cRes_eq_core`, `sqrtSum_eq_core`, `qHat_eq_core`, `core_count_univ`) and
+  `FactorHenderson.henderson_eq_core`.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical

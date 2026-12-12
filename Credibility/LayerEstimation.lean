@@ -1,4 +1,3 @@
-import Credibility.CoreVectorMoments
 import Credibility.CoreHenderson
 
 /-!
@@ -11,21 +10,32 @@ the right first and second moments.
 The data: cohort `j` is observed in the years `Tⱼ` (`obs j`, unequal lengths allowed), cell `(j, t)`
 has a vector `Xⱼₜ` (one pure premium per layer `p`) and one volume `vⱼₜ > 0` shared by its layers
 (e.g. the coverage: Bühlmann & Gisler 2005, (7.31), one weight per cell). Only moments are assumed
-(`Cells`, the case of common moments of `Hetero`, whose cohorts have their own `mⱼ`, `Λⱼ`, `Sⱼ`;
-the helpers below are stated for `Hetero`): `E Xⱼₜ = m`, and
-`cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λ + δₜₛ S/vⱼₜ)`: cohorts uncorrelated, a cohort's years share its level
-(`Λ`) and have uncorrelated noise `S/vⱼₜ` across years, with any covariance across layers.
+(`Hetero`: card `j` has its own `mⱼ`, `Λⱼ`, `Sⱼ`; `Cells`: the same for every card):
+`E Xⱼₜ = mⱼ`, `cov(Xⱼₜ, Xᵢₛ) = δⱼᵢ(Λⱼ + δₜₛ Sⱼ/vⱼₜ)`: cohorts uncorrelated, a cohort's years share
+its level (`Λⱼ`) and have uncorrelated noise `Sⱼ/vⱼₜ` across years, with any covariance across layers.
 
-* `cov_cohortMean`: the cohort means `X̄ⱼ = Σₜ (vⱼₜ/vⱼ)Xⱼₜ` have
-  `cov(X̄ⱼ, X̄ᵢ) = δⱼᵢ(Λ + S/vⱼ)`.
-* `integral_contrast_mul`: for contrasts within a cohort (`Σ cₜ = Σ dₜ = 0`),
-  `E[(Σ cₜXⱼₜₚ)(Σ dₜXⱼₜᵣ)] = Sₚᵣ Σₜ cₜdₜ/vⱼₜ`: the level cancels.
-* `withinS_unbiased`: `Ŝ = Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ / Σⱼ(Tⱼ − 1)` has `E Ŝ = S`.
-* `lambdaHat_unbiased`: B&G's (4.26) in matrix form with the coverage-weighted collective,
-  `Λ̂ = c(J/(J − 1) Σⱼ (vⱼ/v)(X̄ⱼ − X̄)(X̄ⱼ − X̄)ᵀ − J Ŝ/v)`, `c = (J − 1)/J / Σⱼ (vⱼ/v)(1 − vⱼ/v)`
-  (`lambdaHat_eq_bg`), has `E Λ̂ = Λ`. Nothing new is proved for it: it is
-  `CoreVector.correctedLambda` with weights `vⱼ/v` and noise estimates `Ŝ/vⱼ`
-  (`CoreVector.integral_correctedLambda`).
+**One definition per estimator** (`notes/unification.md` §5 U1e). The data are a vector on the
+observed cells × layers (`Idx`, any `T`); each estimator is a function of that vector:
+* `cmI`: the cohort means `X̄ⱼ = Σₜ (vⱼₜ/vⱼ)Xⱼₜ`;
+* `withinSI`: `Ŝ = Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ / Σⱼ(Tⱼ − 1)`;
+* `lambdaHatI`: `Λ̂ = (1 − Σⱼ(vⱼ/v)²)⁻¹(B − ((J − 1)/v)Ŝ)`, `B` the coverage-weighted spread of the
+  cohort means (`spreadI`); B&G's (4.26) in matrix form (`lambdaHatI_eq_bg`).
+The random estimator is the same function of the cells, `cellData X ω`.
+
+**At the level of `K`**: the covariance table `layerCov` has a `Λⱼ`, `Sⱼ` per cohort and is linear
+in them (`layerCov_eq_linCov`). For that table:
+* `withinSI_unbiased`: `Ŝ` is unbiased for `S̄ = Σⱼ(Tⱼ − 1)Sⱼ / Σⱼ(Tⱼ − 1)` (`sbar`), whatever the
+  cohort levels (design `cohortDesign`);
+* `lambdaHatI_unbiased`: under one level per layer (`commonDesign`), `Λ̂` is unbiased for
+  `(1 − Σw²)⁻¹(Σⱼ wⱼ(1 − wⱼ)Λⱼ + v⁻¹Σⱼ(1 − wⱼ)(Sⱼ − S̄))`, `wⱼ = vⱼ/v`.
+Each is a use of `Core.unbiasedMean_weighted_spread` (over the cells of a cohort; over the cohort
+means). With common `Λ`, `S` the values are `S` and `Λ`.
+
+**On random variables** (`Hetero.integral_cellData`): an unbiased form of the cells has expectation
+`θ + f(μ)` in every world with these moments, `μ` the cell means (`Core.UnbiasedMean.integral_eq_add`),
+and `f(μ) = 0` when `μ` lies in the design (`Core.UnbiasedMean.apply_mulVec_eq_zero`). So
+`Cells.withinS_unbiased`, `Cells.lambdaHat_unbiased` (`E Ŝ = S`, `E Λ̂ = Λ`) are one line each, and
+cards whose moments differ (`LayerLimits`, Finding 96) need no moment lemma of their own.
 
 Entry by entry these are the scalar Bühlmann–Straub estimators (eqs. (37)–(41) with independent
 cohorts): each entry `(p, r)` is a bilinear form in the layer data. The volume shared by the layers
@@ -34,23 +44,10 @@ matters: with a volume per layer and noise `S/√(vⱼₜ⁽ᵖ⁾vⱼₜ⁽ʳ�
 `R = Σₜ √(vⱼₜ⁽ᵖ⁾vⱼₜ⁽ʳ⁾)`, below `(Tⱼ − 1)Sₚᵣ` unless the layers' volumes are proportional
 (Finding 59; the per-pair count of eq. (39) corrects it).
 
-**As Core instances** (`notes/unification.md` §3 U1; section "The estimators as Core instances"):
-the data are indexed by the observed cells × layers (`Idx`, any `T`), the mean is `Xβ`
-(`cohortDesign`: a level per cohort and layer; `commonDesign`: a level per layer) and the
-covariance is linear in `(Λ, S)` (`layerCov_eq_linCov`). Both estimators are quadratic forms of
-that kind: `withinSI_unbiased` (`Ŝ`, whatever the cohort levels), `lambdaHatI_unbiased` (`Λ̂`),
-each a use of `Core.unbiasedMean_weighted_spread`; `cohortMean_eq`, `withinS_eq`, `lambdaHat_eq`
-tie them to the definitions above, and `Cells.withinS_unbiased`, `Cells.lambdaHat_unbiased` are
-`UnbiasedMean.integral_eq` of the Core statements (`Cells.integral_cellData`, the one bridge; they
-need `Fintype P`, which the index needs). The moment lemmas of `Hetero` are kept for `LayerLimits`
-(cards whose moments differ: that is not a `Core.UnbiasedMean` statement, its table has no single
-`Λ`, `S`). Not of that form: the cohort means (linear in the data, an input of `Λ̂`) and the PSD
-projection of `Λ̂` (`ConeProjection`, nonlinear, gives up unbiasedness). `Λ̂` is also the Henderson
-III solution for `(Λₚᵣ, Sₚᵣ)` from the within-sum and the spread (a 2×2 system per entry:
-`E` within `= (Σⱼ(Tⱼ − 1))Sₚᵣ`, `E` spread `= (1 − Σⱼ(vⱼ/v)²)Λₚᵣ + ((J − 1)/v)Sₚᵣ`), solved by
-hand here rather than through `Core.henderson`.
-
-Not covered: the plug-in's MSE (the blends with `Ŝ`, `Λ̂` in place of `S`, `Λ`).
+Not of the form: the cohort means (linear in the data, an input of `Λ̂`) and the PSD projection of
+`Λ̂` (`ConeProjection`, nonlinear, gives up unbiasedness). `Λ̂` is also the Henderson III solution
+for `(Λₚᵣ, Sₚᵣ)` from the within-sum and the spread (a 2×2 system per entry), solved by hand here
+rather than through `Core.henderson`. Not covered: the plug-in's MSE.
 -/
 
 open Finset Matrix MeasureTheory ProbabilityTheory
@@ -86,239 +83,30 @@ def vtot (j : J) : ℝ := ∑ t ∈ obs j, v j t
 /-- `v = Σⱼ vⱼ`. -/
 def vall [Fintype J] : ℝ := ∑ j, vtot obs v j
 
-/-- The cohort mean `X̄ⱼₚ = Σ_{t∈Tⱼ} (vⱼₜ/vⱼ) Xⱼₜₚ`. -/
-noncomputable def cohortMean (X : J → T → P → Ω → ℝ) (j : J) (p : P) (ω : Ω) : ℝ :=
-  ∑ t ∈ obs j, v j t / vtot obs v j * X j t p ω
-
-/-- The within-cohort cross-products `Σⱼ Σ_{t∈Tⱼ} vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ`. -/
-noncomputable def withinSum [Fintype J] (X : J → T → P → Ω → ℝ) (ω : Ω) : Matrix P P ℝ :=
-  Matrix.of fun p r => ∑ j, ∑ t ∈ obs j,
-    v j t * ((X j t p ω - cohortMean obs v X j p ω) * (X j t r ω - cohortMean obs v X j r ω))
-
-/-- The within estimator `Ŝ = Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ / Σⱼ(Tⱼ − 1)`. -/
-noncomputable def withinS [Fintype J] (X : J → T → P → Ω → ℝ) (ω : Ω) : Matrix P P ℝ :=
-  (∑ j, ((#(obs j) : ℝ) - 1))⁻¹ • withinSum obs v X ω
-
-/-- The between estimator: `CoreVector.correctedLambda` with coverage weights `vⱼ/v` on the cohort
-means and the noise estimates `N̂ⱼⱼ = Ŝ/vⱼ`, `N̂ᵢₖ = 0` for `i ≠ k`. -/
-noncomputable def lambdaHat [Fintype J] [DecidableEq J] [Fintype P] [DecidableEq P] (X : J → T → P → Ω → ℝ) (ω : Ω) :
-    Matrix P P ℝ :=
-  CoreVector.correctedLambda (fun j => vtot obs v j / vall obs v)
-    (fun x => cohortMean obs v X x.1 x.2)
-    (fun ω i k => if i = k then (vtot obs v i)⁻¹ • withinS obs v X ω else 0) ω
-
-omit [MeasurableSpace Ω] in
-/-- **B&G's (4.26) in matrix form.** With the collective `X̄ = Σⱼ (vⱼ/v)X̄ⱼ`, the spread
-`B = Σⱼ (vⱼ/v)(X̄ⱼ − X̄)(X̄ⱼ − X̄)ᵀ` and `c = (J − 1)/J / Σⱼ (vⱼ/v)(1 − vⱼ/v)`,
-`Λ̂ = c(J/(J − 1)·B − J·Ŝ/v)`, for at least two cohorts with positive volume. -/
-theorem lambdaHat_eq_bg [Fintype J] [DecidableEq J] [Fintype P] [DecidableEq P]
-    (hJ : 2 ≤ Fintype.card J) (hV : ∀ j, 0 < vtot obs v j) (X : J → T → P → Ω → ℝ) (ω : Ω) :
-    lambdaHat obs v X ω
-      = (((Fintype.card J : ℝ) - 1) / Fintype.card J
-          / ∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)) •
-        (((Fintype.card J : ℝ) / (Fintype.card J - 1)) •
-            CoreVector.spread (fun j => vtot obs v j / vall obs v)
-              (fun x => cohortMean obs v X x.1 x.2) ω
-          - ((Fintype.card J : ℝ) / vall obs v) • withinS obs v X ω) := by
-  have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
-  have hall : 0 < vall obs v := sum_pos (fun j _ => hV j) univ_nonempty
-  unfold lambdaHat CoreVector.correctedLambda
-  set w : J → ℝ := fun j => vtot obs v j / vall obs v with hwdef
-  set Sh := withinS obs v X ω
-  set B := CoreVector.spread w (fun x => cohortMean obs v X x.1 x.2) ω
-  have hw : ∑ j, w j = 1 := by rw [hwdef, ← sum_div]; exact div_self hall.ne'
-  have h1 : ∑ j, w j • (if j = j then (vtot obs v j)⁻¹ • Sh else 0)
-      = ((Fintype.card J : ℝ) / vall obs v) • Sh := by
-    simp only [ite_true, smul_smul]
-    rw [← sum_smul]
-    congr 1
-    rw [sum_congr rfl fun j _ => show w j * (vtot obs v j)⁻¹ = 1 / vall obs v by
-      simp only [hwdef]; field_simp [(hV j).ne']]
-    simp [div_eq_mul_inv]
-  have h2 : ∑ i, ∑ k, (w i * w k) • (if i = k then (vtot obs v i)⁻¹ • Sh else 0)
-      = (1 / vall obs v) • Sh := by
-    simp only [smul_ite, smul_zero, sum_ite_eq, mem_univ, ite_true, smul_smul]
-    rw [← sum_smul]
-    congr 1
-    rw [sum_congr rfl fun j _ => show w j * w j * (vtot obs v j)⁻¹ = w j / vall obs v by
-      simp only [hwdef]; field_simp [(hV j).ne']]
-    rw [← sum_div, hw]
-  have h3 : ∑ j, w j * (1 - w j) = 1 - ∑ j, w j ^ 2 := by
-    simp only [mul_sub, mul_one, sum_sub_distrib, hw, sq]
-  have hJ1 : (Fintype.card J : ℝ) - 1 ≠ 0 := by
-    have : (2 : ℝ) ≤ Fintype.card J := by exact_mod_cast hJ
-    linarith
-  have hJ0 : (Fintype.card J : ℝ) ≠ 0 := by
-    have : (2 : ℝ) ≤ Fintype.card J := by exact_mod_cast hJ
-    linarith
-  rw [h1, h2, h3]
-  generalize 1 - ∑ j, w j ^ 2 = D
-  ext p r
-  simp only [Matrix.smul_apply, Matrix.sub_apply, Matrix.add_apply, smul_eq_mul]
-  field_simp
-  ring
+/-- The pooled noise `S̄ = Σⱼ(Tⱼ − 1)Sⱼ / Σⱼ(Tⱼ − 1)`, weighted by the degrees of freedom. -/
+noncomputable def sbar [Fintype J] (S : J → Matrix P P ℝ) : Matrix P P ℝ :=
+  (∑ j, ((#(obs j) : ℝ) - 1))⁻¹ • ∑ j, ((#(obs j) : ℝ) - 1) • S j
 
 variable {obs v}
 
-section vtot
+/-- With a common noise, `S̄ = S` (some cohort has two years). -/
+lemma sbar_const [Fintype J] (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) (S : Matrix P P ℝ) :
+    sbar obs (fun _ => S) = S := by
+  rw [sbar, ← Finset.sum_smul, smul_smul, inv_mul_cancel₀ hdf, one_smul]
 
-variable (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-
-include hv hobs in
-lemma vtot_pos (j : J) : 0 < vtot obs v j := sum_pos (fun t ht => hv j t ht) (hobs j)
-
-include hv hobs in
-lemma sum_div_vtot (j : J) : ∑ t ∈ obs j, v j t / vtot obs v j = 1 := by
-  rw [← sum_div]; exact div_self (vtot_pos hv hobs j).ne'
-
-end vtot
-
-section Hetero
-
-variable [DecidableEq J] [DecidableEq T] {m : J → P → ℝ} {Λ S : J → Matrix P P ℝ}
-  {Pr : Measure Ω} (C : Hetero obs v m Λ S Pr)
-
-namespace Hetero
-
-lemma memLp_lin (j : J) (c : T → ℝ) (p : P) :
-    MemLp (fun ω => ∑ t ∈ obs j, c t * C.X j t p ω) 2 Pr :=
-  memLp_finsetSum _ fun t ht => (C.memLp j t ht p).const_mul (c t)
-
-variable [IsProbabilityMeasure Pr]
-
-lemma integral_lin (j : J) (c : T → ℝ) (p : P) :
-    Pr[fun ω => ∑ t ∈ obs j, c t * C.X j t p ω] = (∑ t ∈ obs j, c t) * m j p := by
-  rw [integral_finsetSum _ fun t ht => ((C.memLp j t ht p).integrable (by norm_num)).const_mul (c t),
-    sum_mul]
-  refine sum_congr rfl fun t ht => ?_
-  rw [integral_const_mul, C.mean j t ht p]
-
-/-- The covariance of two linear combinations of cells: within one cohort
-`Σₜ Σₛ cₜdₛ (Λⱼ)ₚᵣ + (Sⱼ)ₚᵣ Σₜ cₜdₜ/vⱼₜ`, across cohorts `0`. -/
-lemma cov_lin (j i : J) (c d : T → ℝ) (p r : P) :
-    cov[fun ω => ∑ t ∈ obs j, c t * C.X j t p ω, fun ω => ∑ s ∈ obs i, d s * C.X i s r ω; Pr]
-      = if j = i then (∑ t ∈ obs j, c t) * (∑ s ∈ obs j, d s) * Λ j p r
-          + S j p r * ∑ t ∈ obs j, c t * d t / v j t else 0 := by
-  rw [covariance_fun_sum_fun_sum' (fun t ht => (C.memLp j t ht p).const_mul (c t))
-    (fun s hs => (C.memLp i s hs r).const_mul (d s))]
-  simp_rw [covariance_const_mul_left, covariance_const_mul_right]
-  rw [sum_congr rfl fun t ht => sum_congr rfl fun s hs => by rw [C.cov j t ht i s hs p r]]
-  split_ifs with h
-  · subst h
-    simp only [mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, sum_mul, mul_sum]
-    congr 1
-    · rw [sum_comm]; exact sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
-    · exact sum_congr rfl fun t ht => by simp only [ht, ite_true]; ring
-  · simp
-
-/-- **Contrasts within a cohort see only the noise**: for `Σ cₜ = Σ dₜ = 0`,
-`E[(Σ cₜXⱼₜₚ)(Σ dₜXⱼₜᵣ)] = (Sⱼ)ₚᵣ Σₜ cₜdₜ/vⱼₜ`: the mean and level cancel. -/
-theorem integral_contrast_mul (j : J) (c d : T → ℝ) (hc : ∑ t ∈ obs j, c t = 0)
-    (hd : ∑ t ∈ obs j, d t = 0) (p r : P) :
-    Pr[fun ω => (∑ t ∈ obs j, c t * C.X j t p ω) * ∑ t ∈ obs j, d t * C.X j t r ω]
-      = S j p r * ∑ t ∈ obs j, c t * d t / v j t := by
-  have e := covariance_eq_sub (C.memLp_lin j c p) (C.memLp_lin j d r)
-  rw [C.cov_lin, C.integral_lin, C.integral_lin, hc, hd] at e
-  simp only [ite_true, zero_mul, mul_zero, zero_add, sub_zero] at e
-  exact e.symm
-
-omit [IsProbabilityMeasure Pr] in
-/-- `Xⱼₜₚ − X̄ⱼₚ` as a contrast of the cohort's cells, with coefficients `δₛₜ − vⱼₛ/vⱼ`. -/
-lemma sub_cohortMean_eq (j : J) {t : T} (ht : t ∈ obs j) (p : P) (ω : Ω) :
-    C.X j t p ω - cohortMean obs v C.X j p ω
-      = ∑ s ∈ obs j, ((if s = t then 1 else 0) - v j s / vtot obs v j) * C.X j s p ω := by
-  simp [cohortMean, sub_mul, sum_sub_distrib, ite_mul, ht]
-
-omit [IsProbabilityMeasure Pr] in
-lemma memLp_cohortMean (j : J) (p : P) : MemLp (cohortMean obs v C.X j p) 2 Pr :=
-  C.memLp_lin j _ p
-
-omit [IsProbabilityMeasure Pr] in
-lemma integrable_within_cohort (j : J) (p r : P) :
-    Integrable (fun ω => ∑ t ∈ obs j, v j t * ((C.X j t p ω - cohortMean obs v C.X j p ω)
-      * (C.X j t r ω - cohortMean obs v C.X j r ω))) Pr :=
-  integrable_finsetSum _ fun t ht => (((C.memLp j t ht p).sub (C.memLp_cohortMean j p)).integrable_mul
-    ((C.memLp j t ht r).sub (C.memLp_cohortMean j r))).const_mul _
-
-variable (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-
-include hv hobs in
-/-- **The cohort means**: `E X̄ⱼ = mⱼ`, `cov(X̄ⱼ, X̄ᵢ) = δⱼᵢ(Λⱼ + Sⱼ/vⱼ)`. -/
-theorem cov_cohortMean (j i : J) (p r : P) :
-    cov[cohortMean obs v C.X j p, cohortMean obs v C.X i r; Pr]
-      = (if j = i then Λ j p r else 0) + (if j = i then S j p r / vtot obs v j else 0) := by
-  show cov[fun ω => ∑ t ∈ obs j, v j t / vtot obs v j * C.X j t p ω,
-    fun ω => ∑ s ∈ obs i, v i s / vtot obs v i * C.X i s r ω; Pr] = _
-  rw [C.cov_lin]
-  split_ifs with h
-  · subst h
-    have hV := (vtot_pos hv hobs j).ne'
-    have h1 := sum_div_vtot hv hobs j
-    have h2 : ∑ t ∈ obs j, v j t / vtot obs v j * (v j t / vtot obs v j) / v j t
-        = 1 / vtot obs v j := by
-      rw [sum_congr rfl fun t ht => show v j t / vtot obs v j * (v j t / vtot obs v j) / v j t
-          = v j t / vtot obs v j / vtot obs v j by field_simp [(hv j t ht).ne'], ← sum_div,
-        h1]
-    rw [h1, h2]; ring
-  · simp
-
-include hv hobs in
-theorem integral_cohortMean (j : J) (p : P) : Pr[cohortMean obs v C.X j p] = m j p := by
-  show Pr[fun ω => ∑ t ∈ obs j, v j t / vtot obs v j * C.X j t p ω] = _
-  rw [C.integral_lin, sum_div_vtot hv hobs j, one_mul]
-
-include hv hobs in
-/-- One cohort's weighted cross-products: `E Σₜ vⱼₜ(Xⱼₜₚ − X̄ⱼₚ)(Xⱼₜᵣ − X̄ⱼᵣ) = (Tⱼ − 1)(Sⱼ)ₚᵣ`. -/
-theorem integral_within_cohort (j : J) (p r : P) :
-    Pr[fun ω => ∑ t ∈ obs j, v j t * ((C.X j t p ω - cohortMean obs v C.X j p ω)
-        * (C.X j t r ω - cohortMean obs v C.X j r ω))]
-      = ((#(obs j) : ℝ) - 1) * S j p r := by
-  set V := vtot obs v j with hVdef
-  have hV : 0 < V := vtot_pos hv hobs j
-  have h1 : ∑ s ∈ obs j, v j s / V = 1 := sum_div_vtot hv hobs j
-  let c : T → T → ℝ := fun t s => (if s = t then 1 else 0) - v j s / V
-  have hc : ∀ t ∈ obs j, ∑ s ∈ obs j, c t s = 0 := fun t ht => by
-    simp only [c, sum_sub_distrib, sum_ite_eq', ht, ite_true, h1, sub_self]
-  have hsq : ∀ t ∈ obs j, ∑ s ∈ obs j, c t s * c t s / v j s = 1 / v j t - 1 / V := by
-    intro t ht
-    have e : ∀ s ∈ obs j, c t s * c t s / v j s
-        = (if s = t then 1 / v j t - 2 / V else 0) + v j s / V / V := by
-      intro s hs
-      have := (hv j s hs).ne'
-      simp only [c]
-      split_ifs with h
-      · subst h; field_simp; ring
-      · field_simp; ring
-    rw [sum_congr rfl e, sum_add_distrib, sum_ite_eq', ← sum_div, h1]
-    simp only [ht, ite_true]; ring
-  have hfun : (fun ω => ∑ t ∈ obs j, v j t * ((C.X j t p ω - cohortMean obs v C.X j p ω)
-      * (C.X j t r ω - cohortMean obs v C.X j r ω)))
-      = fun ω => ∑ t ∈ obs j, v j t * ((∑ s ∈ obs j, c t s * C.X j s p ω)
-        * ∑ s ∈ obs j, c t s * C.X j s r ω) := by
-    funext ω; exact sum_congr rfl fun t ht => by rw [C.sub_cohortMean_eq j ht p, C.sub_cohortMean_eq j ht r]
-  rw [hfun, integral_finsetSum (obs j) (f := fun t ω => v j t * ((∑ s ∈ obs j, c t s * C.X j s p ω)
-      * ∑ s ∈ obs j, c t s * C.X j s r ω)) fun t _ =>
-    ((C.memLp_lin j (c t) p).integrable_mul (C.memLp_lin j (c t) r)).const_mul _]
-  rw [sum_congr rfl fun t ht => by
-    rw [integral_const_mul, C.integral_contrast_mul j (c t) (c t) (hc t ht) (hc t ht), hsq t ht]]
-  rw [sum_congr rfl fun t ht => show v j t * (S j p r * (1 / v j t - 1 / V))
-      = S j p r - S j p r * (v j t / V) by field_simp [(hv j t ht).ne']]
-  rw [sum_sub_distrib, ← mul_sum, h1, sum_const, nsmul_eq_mul]; ring
-
-end Hetero
-
-end Hetero
+lemma vtot_pos (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty) (j : J) :
+    0 < vtot obs v j := sum_pos (fun t ht => hv j t ht) (hobs j)
 
 /-! ### The estimators as Core instances (part D)
 
 `Ŝ` and `Λ̂` are quadratic forms in the cell data with mean `Xβ` and a covariance table linear in
-`(Λ, S)`, so `Core.UnbiasedMean` (`CoreHenderson`) applies; the data live on their own index
+`(Λⱼ, Sⱼ)`, so `Core.UnbiasedMean` (`CoreHenderson`) applies; the data live on their own index
 (observed cells × layers, any `T`), not on `J × T`. Both are instances of the one Core result
 `Core.unbiasedMean_weighted_spread` (a weighted sum of squares around the weighted mean of linear
 estimates that share one estimand): `Ŝ` over the cells of each cohort, the spread of `Λ̂` over the
-cohort means. Nothing about moments is proved here: `UnbiasedMean.integral_eq` turns each statement
-into one about random variables with these first and second moments
-(`Cells.lambdaHat_unbiased`). -/
+cohort means. Nothing about moments is proved here: `UnbiasedMean.integral_eq_add` turns each
+statement into one about random variables with these first and second moments
+(`Hetero.integral_cellData`). -/
 
 /-- The index of the data: the observed cells `(j, t ∈ Tⱼ)` times the layers `p`. -/
 abbrev Idx (obs : J → Finset T) (P : Type*) := Σ j : J, ↥(obs j) × P
@@ -330,27 +118,19 @@ section Table
 
 variable [DecidableEq J] [DecidableEq T] (obs : J → Finset T) (v : J → T → ℝ)
 
-/-- **The covariance table of `Cells`** on the index: `cov(Xⱼₜₚ, Xᵢₛᵣ) = δⱼᵢ(Λₚᵣ + δₜₛSₚᵣ/vⱼₜ)`.
-Linear in `(Λ, S)`: `layerCov_eq_linCov`. -/
-noncomputable def layerCov (Λ S : Matrix P P ℝ) : Idx obs P → Idx obs P → ℝ := fun x y =>
-  if x.1 = y.1 then Λ x.2.2 y.2.2
-    + (if (x.2.1 : T) = y.2.1 then S x.2.2 y.2.2 / v x.1 x.2.1 else 0) else 0
+/-- **The covariance table of `Hetero`** on the index:
+`cov(Xⱼₜₚ, Xᵢₛᵣ) = δⱼᵢ((Λⱼ)ₚᵣ + δₜₛ(Sⱼ)ₚᵣ/vⱼₜ)`, a level covariance and a noise per cohort (`Cells`:
+the same for all). Linear in `(Λⱼ, Sⱼ)`: `layerCov_eq_linCov`. -/
+noncomputable def layerCov (Λ S : J → Matrix P P ℝ) : Idx obs P → Idx obs P → ℝ := fun x y =>
+  if x.1 = y.1 then Λ x.1 x.2.2 y.2.2
+    + (if (x.2.1 : T) = y.2.1 then S x.1 x.2.2 y.2.2 / v x.1 x.2.1 else 0) else 0
 
 /-- The table at two entries. -/
-lemma layerCov_idx (Λ S : Matrix P P ℝ) (j i : J) (t : ↥(obs j)) (s : ↥(obs i)) (p r : P) :
+lemma layerCov_idx (Λ S : J → Matrix P P ℝ) (j i : J) (t : ↥(obs j)) (s : ↥(obs i)) (p r : P) :
     layerCov obs v Λ S (idx j t p) (idx i s r)
-      = if j = i then Λ p r + (if (t : T) = s then S p r / v j t else 0) else 0 := rfl
+      = if j = i then Λ j p r + (if (t : T) = s then S j p r / v j t else 0) else 0 := rfl
 
 variable [Fintype J] [Fintype P]
-
-omit [DecidableEq J] [DecidableEq T] in
-/-- A sum over the index is a sum over the observed cells and the layers. -/
-lemma sum_idx (F : J → T → P → ℝ) :
-    ∑ x : Idx obs P, F x.1 x.2.1 x.2.2 = ∑ j, ∑ t ∈ obs j, ∑ p, F j t p := by
-  rw [Fintype.sum_sigma]
-  refine sum_congr rfl fun j _ => ?_
-  rw [Fintype.sum_prod_type]
-  exact sum_coe_sort (obs j) (fun t => ∑ p, F j t p)
 
 variable [DecidableEq P]
 
@@ -416,16 +196,16 @@ lemma sum_coe_vtot (j : J) : ∑ t : ↥(obs j), v j t = vtot obs v j :=
   sum_coe_sort (obs j) (fun t => v j t)
 
 /-- **The within-cohort cross-products are an unbiased quadratic form**, for any covariance table of
-`layerCov` shape: `Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ` has mean `Σⱼ(Tⱼ − 1)Sₚᵣ` under the design with one
-level per cohort and layer. The case of `Core.unbiasedMean_weighted_spread` with the cells of a
+`layerCov` shape: `Σⱼ Σₜ vⱼₜ(Xⱼₜ − X̄ⱼ)(Xⱼₜ − X̄ⱼ)ᵀ` has mean `Σⱼ(Tⱼ − 1)(Sⱼ)ₚᵣ` under the design with
+one level per cohort and layer: the levels `Λⱼ` cancel within a cohort. The case of `Core.unbiasedMean_weighted_spread` with the cells of a
 cohort as the estimates. -/
 theorem withinSumI_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (Λ S : Matrix P P ℝ) (p r : P) :
+    (Λ S : J → Matrix P P ℝ) (p r : P) :
     Core.UnbiasedMean (layerCov obs v Λ S) (cohortDesign obs) (fun y => withinSumI obs v y p r)
-      (∑ j, ((#(obs j) : ℝ) - 1) * S p r) := by
+      (∑ j, ((#(obs j) : ℝ) - 1) * S j p r) := by
   have hj : ∀ j, Core.UnbiasedMean (layerCov obs v Λ S) (cohortDesign obs)
       (fun y => ∑ t : ↥(obs j), v j t * ((y (idx j t p) - cmI obs v y j p)
-        * (y (idx j t r) - cmI obs v y j r))) (((#(obs j) : ℝ) - 1) * S p r) := by
+        * (y (idx j t r) - cmI obs v y j r))) (((#(obs j) : ℝ) - 1) * S j p r) := by
     intro j
     have hV0 := (vtot_pos hv hobs j).ne'
     have h := Core.unbiasedMean_weighted_spread (layerCov obs v Λ S) (cohortDesign obs)
@@ -438,10 +218,10 @@ theorem withinSumI_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀
     · simp only [Core.bil_sub_sub, Core.bil_single, layerCov_idx, ite_true]
       have hvj : ∀ t : ↥(obs j), v j t ≠ 0 := fun t => (hv j t t.2).ne'
       have key : ∀ x x_1 : ↥(obs j), v j ↑x * v j ↑x_1 *
-            (Λ p r + S p r / v j ↑x - (Λ p r + if (x : T) = x_1 then S p r / v j ↑x else 0) -
-                (Λ p r + if (x_1 : T) = x then S p r / v j ↑x_1 else 0) +
-              (Λ p r + S p r / v j ↑x_1))
-          = S p r * (v j x_1 + v j x) - (if x = x_1 then 2 * S p r * v j x else 0) := by
+            (Λ j p r + S j p r / v j ↑x - (Λ j p r + if (x : T) = x_1 then S j p r / v j ↑x else 0) -
+                (Λ j p r + if (x_1 : T) = x then S j p r / v j ↑x_1 else 0) +
+              (Λ j p r + S j p r / v j ↑x_1))
+          = S j p r * (v j x_1 + v j x) - (if x = x_1 then 2 * S j p r * v j x else 0) := by
         intro x x_1
         have := hvj x; have := hvj x_1
         by_cases h : x = x_1
@@ -455,13 +235,15 @@ theorem withinSumI_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀
       ring
   exact (Core.UnbiasedMean.sum univ fun j _ => hj j)
 
-/-- **`Ŝ` is unbiased** (`Core.UnbiasedMean`), whatever the cohort levels. -/
+/-- **`Ŝ` is unbiased for the pooled noise `S̄`** (`Core.UnbiasedMean`), whatever the cohort levels
+and level covariances: `S̄ = Σⱼ(Tⱼ − 1)Sⱼ / Σⱼ(Tⱼ − 1)` (`sbar`), `S` when the noise is common
+(`sbar_const`). -/
 theorem withinSI_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) (Λ S : Matrix P P ℝ) (p r : P) :
+    (Λ S : J → Matrix P P ℝ) (p r : P) :
     Core.UnbiasedMean (layerCov obs v Λ S) (cohortDesign obs) (fun y => withinSI obs v y p r)
-      (S p r) :=
+      (sbar obs S p r) :=
   ((withinSumI_unbiased hv hobs Λ S p r).const_mul (∑ j, ((#(obs j) : ℝ) - 1))⁻¹).congr
-    (fun _ => rfl) (by rw [← sum_mul, ← mul_assoc, inv_mul_cancel₀ hdf, one_mul])
+    (fun _ => rfl) (by simp [sbar, Matrix.sum_apply])
 
 /-- The map from levels per cohort and layer to levels per layer (forget the cohort). -/
 def levelMap : Matrix (J × P) P ℝ := Matrix.of fun b q => if b.2 = q then 1 else 0
@@ -477,11 +259,11 @@ lemma cohortDesign_mul_levelMap :
 
 /-- **`Ŝ` under the common level** (smaller design, `UnbiasedMean.of_mul`). -/
 theorem withinSI_unbiased_common (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) (Λ S : Matrix P P ℝ) (p r : P) :
+    (Λ S : J → Matrix P P ℝ) (p r : P) :
     Core.UnbiasedMean (layerCov obs v Λ S) (commonDesign obs) (fun y => withinSI obs v y p r)
-      (S p r) := by
+      (sbar obs S p r) := by
   rw [← cohortDesign_mul_levelMap]
-  exact (withinSI_unbiased hv hobs hdf Λ S p r).of_mul _
+  exact (withinSI_unbiased hv hobs Λ S p r).of_mul _
 
 end Within
 
@@ -490,20 +272,20 @@ section Param
 variable [DecidableEq J] [DecidableEq T] [Fintype J] [Fintype P] [DecidableEq P]
   (obs : J → Finset T) (v : J → T → ℝ)
 
-/-- The tables `Vₗ` of the parameters `l = (b, p, r)`: `Λₚᵣ` (`b = false`) and `Sₚᵣ` (`b = true`). -/
-noncomputable def layerV : Bool × P × P → Matrix (Idx obs P) (Idx obs P) ℝ := fun b =>
+/-- The tables `Vₗ` of the parameters `l = (b, j, p, r)`: `(Λⱼ)ₚᵣ` (`b = false`) and `(Sⱼ)ₚᵣ`
+(`b = true`). -/
+noncomputable def layerV : Bool × J × P × P → Matrix (Idx obs P) (Idx obs P) ℝ := fun b =>
   Matrix.of fun x y =>
-    if x.1 = y.1 ∧ x.2.2 = b.2.1 ∧ y.2.2 = b.2.2 then
+    if x.1 = b.2.1 ∧ y.1 = b.2.1 ∧ x.2.2 = b.2.2.1 ∧ y.2.2 = b.2.2.2 then
       (if b.1 then (if (x.2.1 : T) = y.2.1 then 1 / v x.1 x.2.1 else 0) else 1) else 0
 
-/-- The parameters `θₗ`, the entries of `Λ` and `S`. -/
-def layerParam (Λ S : Matrix P P ℝ) : Bool × P × P → ℝ := fun b =>
-  if b.1 then S b.2.1 b.2.2 else Λ b.2.1 b.2.2
+/-- The parameters `θₗ`, the entries of the `Λⱼ` and `Sⱼ`. -/
+def layerParam (Λ S : J → Matrix P P ℝ) : Bool × J × P × P → ℝ := fun b =>
+  if b.1 then S b.2.1 b.2.2.1 b.2.2.2 else Λ b.2.1 b.2.2.1 b.2.2.2
 
-omit [Fintype J] in
 /-- **The covariance is linear in the parameters**: `layerCov = Σₗ θₗVₗ` (`Core.linCov`), the form
 `Core.henderson_unbiased` and `Core.UnbiasedMean` are about. -/
-theorem layerCov_eq_linCov (Λ S : Matrix P P ℝ) :
+theorem layerCov_eq_linCov (Λ S : J → Matrix P P ℝ) :
     layerCov obs v Λ S = Core.linCov (layerV obs v) (layerParam Λ S) := by
   funext x y
   simp only [Core.linCov, layerV, layerParam, Matrix.of_apply, Fintype.sum_prod_type,
@@ -511,7 +293,9 @@ theorem layerCov_eq_linCov (Λ S : Matrix P P ℝ) :
   by_cases h : x.1 = y.1
   · simp [h, mul_ite, ite_and, div_eq_mul_inv]
     ring
-  · simp [h]
+  · have hn : ∀ a b c, ¬(x.1 = a ∧ y.1 = a ∧ x.2.2 = b ∧ y.2.2 = c) :=
+      fun a b c ⟨h1, h2, _⟩ => h (h1.trans h2.symm)
+    simp [h, hn]
 
 end Param
 
@@ -528,10 +312,10 @@ lemma sum_cmv_one (j : J) : ∑ t : ↥(obs j), v j t / vtot obs v j = 1 := by
   rw [← sum_div, sum_coe_vtot]; exact div_self (vtot_pos hv hobs j).ne'
 
 include hv hobs in
-/-- **The cohort means' covariance, at table level**: `cov(X̄ⱼₚ, X̄ₖᵣ) = δⱼₖ(Λₚᵣ + Sₚᵣ/vⱼ)`. -/
-lemma bil_cmv (Λ S : Matrix P P ℝ) (j k : J) (p r : P) :
+/-- **The cohort means' covariance, at table level**: `cov(X̄ⱼₚ, X̄ₖᵣ) = δⱼₖ((Λⱼ)ₚᵣ + (Sⱼ)ₚᵣ/vⱼ)`. -/
+lemma bil_cmv (Λ S : J → Matrix P P ℝ) (j k : J) (p r : P) :
     Core.bil (layerCov obs v Λ S) (cmv obs v j p) (cmv obs v k r)
-      = if j = k then Λ p r + S p r / vtot obs v j else 0 := by
+      = if j = k then Λ j p r + S j p r / vtot obs v j else 0 := by
   unfold Core.bil
   have h1 : ∀ x : Idx obs P, ∑ y, cmv obs v j p x * cmv obs v k r y * layerCov obs v Λ S x y
       = cmv obs v j p x * ∑ s : ↥(obs k), v k s / vtot obs v k
@@ -547,7 +331,8 @@ lemma bil_cmv (Λ S : Matrix P P ℝ) (j k : J) (p r : P) :
   · subst h
     have hV := (vtot_pos hv hobs j).ne'
     have inner : ∀ t : ↥(obs j), ∑ s : ↥(obs j), v j s / vtot obs v j
-        * (Λ p r + if (t : T) = s then S p r / v j t else 0) = Λ p r + S p r / vtot obs v j := by
+        * (Λ j p r + if (t : T) = s then S j p r / v j t else 0)
+          = Λ j p r + S j p r / vtot obs v j := by
       intro t
       have := (hv j t t.2).ne'
       simp only [mul_add, sum_add_distrib, ← sum_mul, sum_cmv_one hv hobs j, one_mul,
@@ -598,14 +383,34 @@ lemma sum_weight_sq_ne_one (hJ : 2 ≤ Fintype.card J) :
     sum_lt_sum_of_nonempty univ_nonempty fun j _ => by nlinarith [hwpos j, hw1 j]
   linarith
 
+omit [DecidableEq T] [Fintype P] [DecidableEq P] in
+/-- The pair-sum of the spread: for weights summing to one,
+`½ Σₓ Σᵧ wₓwᵧ(Kₓ − δₓᵧKₓ − δᵧₓKᵧ + Kᵧ) = Σⱼ wⱼ(1 − wⱼ)Kⱼ`. -/
+lemma sum_pair_spread (w K : J → ℝ) (hw : ∑ j, w j = 1) :
+    1 / (2 * 1) * ∑ x, ∑ x1, w x * w x1 *
+        (K x - (if x = x1 then K x else 0) - (if x1 = x then K x1 else 0) + K x1)
+      = ∑ j, w j * (1 - w j) * K j := by
+  have e : ∀ x x1, w x * w x1 *
+      (K x - (if x = x1 then K x else 0) - (if x1 = x then K x1 else 0) + K x1)
+      = w x1 * (w x * K x) + w x * (w x1 * K x1) - (if x = x1 then 2 * (w x * (w x * K x)) else 0) := by
+    intro x x1
+    by_cases h : x = x1
+    · subst h; simp; ring
+    · simp [h, Ne.symm h]; ring
+  have e2 : ∑ j, w j * (1 - w j) * K j = ∑ j, w j * K j - ∑ j, w j * (w j * K j) := by
+    rw [← sum_sub_distrib]; exact sum_congr rfl fun j _ => by ring
+  simp only [e, sum_sub_distrib, sum_add_distrib, ← sum_mul, ← mul_sum, hw, sum_ite_eq, mem_univ,
+    ite_true, one_mul, e2]
+  ring
+
 include hv hobs in
 /-- **The spread of the cohort means is an unbiased quadratic form** under the common level:
-mean `(1 − Σⱼ(vⱼ/v)²)Λ + ((J − 1)/v)S`. The case of `Core.unbiasedMean_weighted_spread` with the
-cohort means as the estimates. -/
-theorem spreadI_unbiased (hJ : 2 ≤ Fintype.card J) (Λ S : Matrix P P ℝ) (p r : P) :
+mean `Σⱼ wⱼ(1 − wⱼ)(Λⱼ + Sⱼ/vⱼ)`, `wⱼ = vⱼ/v`. The case of `Core.unbiasedMean_weighted_spread` with
+the cohort means as the estimates. -/
+theorem spreadI_unbiased (hJ : 2 ≤ Fintype.card J) (Λ S : J → Matrix P P ℝ) (p r : P) :
     Core.UnbiasedMean (layerCov obs v Λ S) (commonDesign obs) (fun y => spreadI obs v y p r)
-      ((1 - ∑ j, (vtot obs v j / vall obs v) ^ 2) * Λ p r
-        + ((Fintype.card J : ℝ) - 1) / vall obs v * S p r) := by
+      (∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)
+        * (Λ j p r + S j p r / vtot obs v j)) := by
   have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
   have hall : 0 < vall obs v := sum_pos (fun j _ => vtot_pos hv hobs j) univ_nonempty
   have hw : ∑ j, vtot obs v j / vall obs v = 1 := by
@@ -630,152 +435,166 @@ theorem spreadI_unbiased (hJ : 2 ≤ Fintype.card J) (Λ S : Matrix P P ℝ) (p 
   refine h.congr (fun y => ?_) ?_
   · simp only [sum_cmv, div_one]; rfl
   · simp only [Core.bil_sub_sub, bil_cmv hv hobs, ite_true]
-    have hV : ∀ j, vtot obs v j ≠ 0 := fun j => (vtot_pos hv hobs j).ne'
-    have key : ∀ x x1 : J, vtot obs v x / vall obs v * (vtot obs v x1 / vall obs v) *
-        (((Λ p r + S p r / vtot obs v x - if x = x1 then Λ p r + S p r / vtot obs v x else 0) -
-          if x1 = x then Λ p r + S p r / vtot obs v x1 else 0) +
-          (Λ p r + S p r / vtot obs v x1))
-        = 2 * Λ p r * (vtot obs v x / vall obs v) * (vtot obs v x1 / vall obs v)
-          + S p r / vall obs v * (vtot obs v x1 / vall obs v)
-          + S p r / vall obs v * (vtot obs v x / vall obs v)
-          - (if x = x1 then 2 * Λ p r * (vtot obs v x / vall obs v) * (vtot obs v x / vall obs v)
-              + 2 * S p r / vall obs v * (vtot obs v x / vall obs v) else 0) := by
-      intro x x1
-      have := hV x; have := hV x1; have := hall.ne'
-      by_cases h : x = x1
-      · subst h; simp; field_simp; ring
-      · simp [h, Ne.symm h]; field_simp; ring
-    simp only [key, sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum_mul, hw, sum_ite_eq,
-      mem_univ, ite_true, sum_const, card_univ, nsmul_eq_mul]
-    have e2 : ∑ x, 2 * Λ p r * (vtot obs v x / vall obs v) * (vtot obs v x / vall obs v)
-        = 2 * Λ p r * ∑ x, (vtot obs v x / vall obs v) ^ 2 :=
-      by rw [mul_sum]; exact sum_congr rfl fun x _ => by ring
-    rw [e2]
-    ring
+    exact sum_pair_spread (fun j => vtot obs v j / vall obs v)
+      (fun j => Λ j p r + S j p r / vtot obs v j) hw
 
 include hv hobs in
-/-- **`Λ̂` is unbiased** (`Core.UnbiasedMean`), for at least two cohorts and two years in some
-cohort. -/
-theorem lambdaHatI_unbiased (hJ : 2 ≤ Fintype.card J) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0)
-    (Λ S : Matrix P P ℝ) (p r : P) :
+/-- **What `Λ̂` is unbiased for** (`Core.UnbiasedMean`, one level per layer), for at least two
+cohorts: with `wⱼ = vⱼ/v` and `S̄` the pooled noise (`sbar`),
+`(1 − Σⱼwⱼ²)⁻¹(Σⱼ wⱼ(1 − wⱼ)(Λⱼ)ₚᵣ + v⁻¹Σⱼ(1 − wⱼ)((Sⱼ)ₚᵣ − S̄ₚᵣ))`. With common `Λ`, `S` this is
+`Λₚᵣ` (`Cells.lambdaHat_unbiased`); cards whose moments differ: `LayerLimits`, Finding 96. -/
+theorem lambdaHatI_unbiased (hJ : 2 ≤ Fintype.card J) (Λ S : J → Matrix P P ℝ) (p r : P) :
     Core.UnbiasedMean (layerCov obs v Λ S) (commonDesign obs) (fun y => lambdaHatI obs v y p r)
-      (Λ p r) := by
-  have hw2 := sum_weight_sq_ne_one hv hobs hJ
-  have hD : 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hw2)
+      ((1 - ∑ j, (vtot obs v j / vall obs v) ^ 2)⁻¹ *
+        (∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v) * Λ j p r
+          + (vall obs v)⁻¹ * ∑ j, (1 - vtot obs v j / vall obs v) * (S j p r - sbar obs S p r))) := by
+  have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
+  have hall : 0 < vall obs v := sum_pos (fun j _ => vtot_pos hv hobs j) univ_nonempty
+  have hw : ∑ j, vtot obs v j / vall obs v = 1 := by
+    rw [← sum_div]; exact div_self hall.ne'
   refine (((spreadI_unbiased hv hobs hJ Λ S p r).add
-    ((withinSI_unbiased_common hv hobs hdf Λ S p r).const_mul
+    ((withinSI_unbiased_common hv hobs Λ S p r).const_mul
       (-(((Fintype.card J : ℝ) - 1) / vall obs v)))).const_mul
     (1 - ∑ j, (vtot obs v j / vall obs v) ^ 2)⁻¹).congr (fun y => ?_) ?_
   · simp only [lambdaHatI]; ring
-  · generalize (∑ j, (vtot obs v j / vall obs v) ^ 2) = a at hD ⊢
-    generalize ((Fintype.card J : ℝ) - 1) / vall obs v = c
-    field_simp
+  · congr 1
+    have e1 : ∀ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)
+        * (Λ j p r + S j p r / vtot obs v j)
+        = vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v) * Λ j p r
+          + (vall obs v)⁻¹ * ((1 - vtot obs v j / vall obs v) * S j p r) := fun j => by
+      have := (vtot_pos hv hobs j).ne'; have := hall.ne'
+      field_simp
+    have e2 : ∑ j, (1 - vtot obs v j / vall obs v) * (S j p r - sbar obs S p r)
+        = ∑ j, (1 - vtot obs v j / vall obs v) * S j p r
+          - ((Fintype.card J : ℝ) - 1) * sbar obs S p r := by
+      have hJs : ∑ j : J, (1 - vtot obs v j / vall obs v) = (Fintype.card J : ℝ) - 1 := by
+        rw [sum_sub_distrib, hw]; simp
+      rw [← hJs, sum_mul, ← sum_sub_distrib]
+      exact sum_congr rfl fun j _ => by ring
+    rw [sum_congr rfl fun j _ => e1 j, sum_add_distrib, ← mul_sum, e2]
     ring
+
+omit [DecidableEq T] [Fintype P] [DecidableEq P] in
+include hv hobs in
+/-- **B&G's (4.26) in matrix form.** With the collective `X̄ = Σⱼ (vⱼ/v)X̄ⱼ`, the spread
+`B = Σⱼ (vⱼ/v)(X̄ⱼ − X̄)(X̄ⱼ − X̄)ᵀ` (`spreadI`) and `c = (J − 1)/J / Σⱼ (vⱼ/v)(1 − vⱼ/v)`,
+`Λ̂ = c(J/(J − 1)·B − J·Ŝ/v)`, for at least two cohorts. -/
+theorem lambdaHatI_eq_bg (hJ : 2 ≤ Fintype.card J) (y : Idx obs P → ℝ) (p r : P) :
+    lambdaHatI obs v y p r
+      = ((Fintype.card J : ℝ) - 1) / Fintype.card J
+          / (∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)) *
+        ((Fintype.card J : ℝ) / (Fintype.card J - 1) * spreadI obs v y p r
+          - (Fintype.card J : ℝ) / vall obs v * withinSI obs v y p r) := by
+  have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
+  have hall : 0 < vall obs v := sum_pos (fun j _ => vtot_pos hv hobs j) univ_nonempty
+  have hw : ∑ j, vtot obs v j / vall obs v = 1 := by
+    rw [← sum_div]; exact div_self hall.ne'
+  have h3 : ∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)
+      = 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 := by
+    simp only [mul_sub, mul_one, sum_sub_distrib, hw, sq]
+  have hD : 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 ≠ 0 :=
+    sub_ne_zero.2 (Ne.symm (sum_weight_sq_ne_one hv hobs hJ))
+  have hJ2 : (2 : ℝ) ≤ Fintype.card J := by exact_mod_cast hJ
+  have hJ1 : (Fintype.card J : ℝ) - 1 ≠ 0 := by linarith
+  have hJ0 : (Fintype.card J : ℝ) ≠ 0 := by linarith
+  rw [h3, lambdaHatI]
+  generalize (∑ j, (vtot obs v j / vall obs v) ^ 2) = a at hD ⊢
+  have := hall.ne'
+  field_simp
 
 end Spread
 
+
+/-! ### On random variables
+
+The random estimators are the functions above applied to the cells, `cellData X ω`; one lemma
+(`Hetero.integral_cellData`) turns every Core statement into an expectation. -/
+
 section Link
 
-variable {Ω : Type*} [DecidableEq J] [DecidableEq T] [Fintype J] [Fintype P] [DecidableEq P]
-  {obs : J → Finset T} {v : J → T → ℝ}
+variable {Ω : Type*} [MeasurableSpace Ω] [DecidableEq J] [DecidableEq T] [Fintype J] [Fintype P]
+  [DecidableEq P] {obs : J → Finset T} {v : J → T → ℝ}
 
 /-- The cells of a world at `ω`, as a point of the table index. -/
 def cellData (X : J → T → P → Ω → ℝ) (ω : Ω) : Idx obs P → ℝ :=
   fun x => X x.1 x.2.1 x.2.2 ω
 
-omit [DecidableEq J] [DecidableEq T] [Fintype J] [Fintype P] [DecidableEq P] in
-/-- `cohortMean` is `cmI` of the cells. -/
-lemma cohortMean_eq (X : J → T → P → Ω → ℝ) (j : J) (p : P) (ω : Ω) :
-    cohortMean obs v X j p ω = cmI obs v (cellData X ω) j p :=
-  (sum_coe_sort (obs j) fun t => v j t / vtot obs v j * X j t p ω).symm
-
-omit [DecidableEq J] [DecidableEq T] [Fintype P] [DecidableEq P] in
-/-- `withinS` is `withinSI` of the cells. -/
-lemma withinS_eq (X : J → T → P → Ω → ℝ) (ω : Ω) (p r : P) :
-    withinS obs v X ω p r = withinSI obs v (cellData X ω) p r := by
-  simp only [withinS, withinSum, withinSI, withinSumI, Matrix.smul_apply, Matrix.of_apply,
-    smul_eq_mul, cohortMean_eq]
-  congr 1
-  refine sum_congr rfl fun j _ => ?_
-  exact (sum_coe_sort (obs j) fun t => v j t * ((X j t p ω - cmI obs v (cellData X ω) j p)
-    * (X j t r ω - cmI obs v (cellData X ω) j r))).symm
+/-- The cell means `mⱼₚ`, as a point of the table index. -/
+def cellMean (m : J → P → ℝ) : Idx obs P → ℝ := fun x => m x.1 x.2.2
 
 omit [DecidableEq T] in
-/-- `lambdaHat` is `lambdaHatI` of the cells. -/
-lemma lambdaHat_eq (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (hJ : 2 ≤ Fintype.card J) (X : J → T → P → Ω → ℝ) (ω : Ω) (p r : P) :
-    lambdaHat obs v X ω p r = lambdaHatI obs v (cellData X ω) p r := by
+/-- Cell means of cards lie in the design with one level per cohort and layer. -/
+lemma cellMean_eq_cohortDesign (m : J → P → ℝ) :
+    (cellMean m : Idx obs P → ℝ) = cohortDesign obs *ᵥ fun b => m b.1 b.2 := by
+  funext x
+  simp [cellMean, cohortDesign, Matrix.mulVec, dotProduct, Fintype.sum_prod_type, ite_and]
+
+omit [DecidableEq J] [DecidableEq T] [Fintype J] in
+/-- Common cell means lie in the design with one level per layer. -/
+lemma cellMean_const (m : P → ℝ) :
+    (cellMean (fun _ => m) : Idx obs P → ℝ) = commonDesign obs *ᵥ m := by
+  funext x
+  simp [cellMean, commonDesign, Matrix.mulVec, dotProduct]
+
+namespace Hetero
+
+variable {m : J → P → ℝ} {Λ S : J → Matrix P P ℝ} {Pr : Measure Ω} [IsProbabilityMeasure Pr]
+  (C : Hetero obs v m Λ S Pr)
+
+omit [DecidableEq P] in
+/-- **From the Core statement to random variables**: a function `f` of the cells that is unbiased
+(`Core.UnbiasedMean`) for `θ` under the table `layerCov` and any design has expectation
+`θ + f(m)` in every world with these first and second moments (`m` the cell means,
+`Core.UnbiasedMean.integral_eq_add`); `f(m) = 0` when the means lie in the design
+(`Core.UnbiasedMean.apply_mulVec_eq_zero`, `cellMean_eq_cohortDesign`, `cellMean_const`). -/
+theorem integral_cellData {B : Type*} [Fintype B] {X : Matrix (Idx obs P) B ℝ}
+    {f : (Idx obs P → ℝ) → ℝ} {θ : ℝ} (h : Core.UnbiasedMean (layerCov obs v Λ S) X f θ) :
+    Pr[fun ω => f (cellData C.X ω)] = θ + f (cellMean m) :=
+  h.integral_eq_add (P := Pr) (fun x ω => C.X x.1 x.2.1 x.2.2 ω) (cellMean m)
+    (fun x => C.memLp x.1 x.2.1 x.2.1.2 x.2.2) (fun x => C.mean x.1 x.2.1 x.2.1.2 x.2.2)
+    (fun x y => C.cov x.1 x.2.1 x.2.1.2 y.1 y.2.1 y.2.1.2 x.2.2 y.2.2)
+
+end Hetero
+
+namespace Cells
+
+variable {m : P → ℝ} {Λ S : Matrix P P ℝ} {Pr : Measure Ω} [IsProbabilityMeasure Pr]
+  (C : Cells obs v m Λ S Pr) (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
+
+include hv hobs in
+/-- **The within estimator is unbiased**: `E Ŝ = S`, in every world with these moments, provided
+some cohort has two years (`Σⱼ(Tⱼ − 1) ≠ 0`). `withinSI_unbiased` at common moments. -/
+theorem withinS_unbiased (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
+    Matrix.of (fun p r => Pr[fun ω => withinSI obs v (cellData C.X ω) p r]) = S := by
+  ext p r
+  have h := withinSI_unbiased hv hobs (fun _ => Λ) (fun _ => S) p r
+  rw [Matrix.of_apply, Hetero.integral_cellData C h, cellMean_eq_cohortDesign,
+    h.apply_mulVec_eq_zero, add_zero, sbar_const hdf]
+
+include hv hobs in
+/-- **The between estimator (B&G 4.26, coverage-weighted collective) is unbiased**: `E Λ̂ = Λ`,
+for at least two cohorts and two years in some cohort. Distribution-free. `lambdaHatI_unbiased`
+at common moments. -/
+theorem lambdaHat_unbiased (hJ : 2 ≤ Fintype.card J) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
+    Matrix.of (fun p r => Pr[fun ω => lambdaHatI obs v (cellData C.X ω) p r]) = Λ := by
+  ext p r
+  have h := lambdaHatI_unbiased hv hobs hJ (fun _ => Λ) (fun _ => S) p r
+  rw [Matrix.of_apply, Hetero.integral_cellData C h, cellMean_const, h.apply_mulVec_eq_zero,
+    add_zero, sbar_const hdf]
   have hne : Nonempty J := Fintype.card_pos_iff.1 (by omega)
   have hall : 0 < vall obs v := sum_pos (fun j _ => vtot_pos hv hobs j) univ_nonempty
   have hw : ∑ j, vtot obs v j / vall obs v = 1 := by
     rw [← sum_div]; exact div_self hall.ne'
-  have hJ1 : (Fintype.card J : ℝ) - 1 ≠ 0 := by
-    have : (2 : ℝ) ≤ Fintype.card J := by exact_mod_cast hJ
-    linarith
-  have hJ0 : (Fintype.card J : ℝ) ≠ 0 := by
-    have : (2 : ℝ) ≤ Fintype.card J := by exact_mod_cast hJ
-    linarith
-  rw [lambdaHat_eq_bg obs v hJ (fun j => vtot_pos hv hobs j)]
-  simp only [Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
-  have hs : CoreVector.spread (fun j => vtot obs v j / vall obs v)
-      (fun x => cohortMean obs v X x.1 x.2) ω p r = spreadI obs v (cellData X ω) p r := by
-    simp only [CoreVector.spread, Matrix.of_apply, spreadI, cohortMean_eq]
+  have hD : 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 ≠ 0 :=
+    sub_ne_zero.2 (Ne.symm (sum_weight_sq_ne_one hv hobs hJ))
   have h3 : ∑ j, vtot obs v j / vall obs v * (1 - vtot obs v j / vall obs v)
       = 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 := by
     simp only [mul_sub, mul_one, sum_sub_distrib, hw, sq]
-  rw [hs, withinS_eq, h3]
-  unfold lambdaHatI
-  have hD := sum_weight_sq_ne_one hv hobs hJ
-  have hD' : 1 - ∑ j, (vtot obs v j / vall obs v) ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hD)
-  generalize (∑ j, (vtot obs v j / vall obs v) ^ 2) = a at hD' ⊢
-  generalize spreadI obs v (cellData X ω) p r = B
-  generalize withinSI obs v (cellData X ω) p r = W
-  field_simp
-
-end Link
-
-namespace Cells
-
-variable [DecidableEq J] [DecidableEq T] {m : P → ℝ} {Λ S : Matrix P P ℝ} {Pr : Measure Ω}
-  [IsProbabilityMeasure Pr] (C : Cells obs v m Λ S Pr) [Fintype J] [Fintype P] [DecidableEq P]
-
-/-- **From the Core statement to random variables**: a function of the cells that is unbiased
-(`Core.UnbiasedMean`) for the table `layerCov` and a level per layer has expectation `θ` in every
-world with these first and second moments (`Core.UnbiasedMean.integral_eq`). -/
-theorem integral_cellData {f : (Idx obs P → ℝ) → ℝ} {θ : ℝ}
-    (h : Core.UnbiasedMean (layerCov obs v Λ S) (commonDesign obs) f θ) :
-    Pr[fun ω => f (cellData C.X ω)] = θ :=
-  h.integral_eq (P := Pr) (fun x ω => C.X x.1 x.2.1 x.2.2 ω) m
-    (fun x => C.memLp x.1 x.2.1 x.2.1.2 x.2.2)
-    (fun x => by
-      rw [C.mean x.1 x.2.1 x.2.1.2 x.2.2]
-      simp [commonDesign, Matrix.mulVec, dotProduct])
-    (fun x y => C.cov x.1 x.2.1 x.2.1.2 y.1 y.2.1 y.2.1.2 x.2.2 y.2.2)
-
-/-- **The within estimator is unbiased**: `E Ŝ = S`, in every world with these moments, provided
-some cohort has two years (`Σⱼ(Tⱼ − 1) ≠ 0`). The Core instance `withinSI_unbiased_common`, read on
-random variables. -/
-theorem withinS_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
-    Matrix.of (fun p r => Pr[fun ω => withinS obs v C.X ω p r]) = S := by
-  ext p r
-  have h := C.integral_cellData (withinSI_unbiased_common hv hobs hdf Λ S p r)
-  simp only [Matrix.of_apply]
-  simp_rw [withinS_eq]
-  exact h
-
-/-- **The between estimator (B&G 4.26, coverage-weighted collective) is unbiased**: `E Λ̂ = Λ`,
-for at least two cohorts and two years in some cohort. Distribution-free. The Core instance
-`lambdaHatI_unbiased`, read on random variables. -/
-theorem lambdaHat_unbiased (hv : ∀ j, ∀ t ∈ obs j, 0 < v j t) (hobs : ∀ j, (obs j).Nonempty)
-    (hJ : 2 ≤ Fintype.card J) (hdf : ∑ j, ((#(obs j) : ℝ) - 1) ≠ 0) :
-    Matrix.of (fun p r => Pr[fun ω => lambdaHat obs v C.X ω p r]) = Λ := by
-  ext p r
-  have h := C.integral_cellData (lambdaHatI_unbiased hv hobs hJ hdf Λ S p r)
-  simp only [Matrix.of_apply]
-  simp_rw [lambdaHat_eq hv hobs hJ]
-  exact h
+  simp only [sub_self, mul_zero, sum_const_zero, add_zero, ← sum_mul, h3]
+  rw [← mul_assoc, inv_mul_cancel₀ hD, one_mul]
 
 end Cells
+
+end Link
 
 end Credibility.LayerEstimation

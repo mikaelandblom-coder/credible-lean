@@ -2297,8 +2297,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    as level variance; the matrix blend itself is unit-free (amounts or shares)** (2026-12-08,
    `notes/sums-insured.md`, proposal A7/E10; `Credibility/LayerLimits.lean`; proved: unit-freeness
    (`VecBlendMoments.bestZ_conj`, `errVar_conj`) and the estimators
-   (`LayerEstimation.Hetero.withinS_integral`, `lambdaHat_integral`, via `CoreVector.integral_spread_eq`,
-   the spread with cohort-specific means), Monte Carlo checked; → 52, 59, 63).
+   (`LayerEstimation.Hetero.withinS_integral`, `lambdaHat_integral`: the Core statements
+   `withinSI_unbiased`, `lambdaHatI_unbiased` with a `Λⱼ`, `Sⱼ` per card, plus `Λ̂` at the cards' means by
+   `Core.UnbiasedMean.integral_eq_add`), Monte Carlo checked; → 52, 59, 63).
    *Question:* do the unequal-observation results cover a cover × layer grid in which a cover's sum insured
    empties the layers above it and a claim stops inside a layer? *Answer:* not `Unequal` (it misses readings of
    a level that exists; an empty layer's level is zero), but the vector model does, mostly as corollaries

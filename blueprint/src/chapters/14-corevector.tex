@@ -1744,146 +1744,111 @@ severity) are such predictors, and so is the matrix blend.
 
 \begin{definition}[Layer cells, moments only]\label{def:LE_cells}
   \lean{Credibility.LayerEstimation.Cells, Credibility.LayerEstimation.vtot,
-        Credibility.LayerEstimation.vall, Credibility.LayerEstimation.cohortMean}
+        Credibility.LayerEstimation.vall, Credibility.LayerEstimation.sbar}
   \leanok
   \uses{def:LL_hetero}
   Definition~\ref{def:LL_hetero} with the same $m$, $\Lambda$, $S$ for every cohort (one volume per cell:
   Bühlmann \& Gisler 2005, (7.31)): $\mathbb E X_{jt} = m$ and
   $\cov(X_{jt}, X_{is}) = \delta_{ji}(\Lambda + \delta_{ts}S/v_{jt})$. With $v_j = \sum_{t\in T_j}v_{jt}$,
-  $v = \sum_j v_j$, the cohort mean is $\bar X_j = \sum_{t\in T_j}(v_{jt}/v_j)X_{jt}$.
+  $v = \sum_j v_j$. The pooled noise is $\bar S = \sum_j(|T_j| - 1)S_j/\sum_j(|T_j| - 1)$, which is $S$ when the
+  noise is common.
 \end{definition}
-
-\begin{lemma}[Linear combinations of cells]\label{lem:LE_lin}
-  \lean{Credibility.LayerEstimation.Hetero.memLp_lin, Credibility.LayerEstimation.Hetero.integral_lin,
-        Credibility.LayerEstimation.Hetero.cov_lin, Credibility.LayerEstimation.Hetero.sub_cohortMean_eq,
-        Credibility.LayerEstimation.Hetero.memLp_cohortMean,
-        Credibility.LayerEstimation.Hetero.integrable_within_cohort,
-        Credibility.LayerEstimation.vtot_pos, Credibility.LayerEstimation.sum_div_vtot}
-  \leanok
-  \uses{def:LL_hetero, def:LE_cells}
-  Under Definition~\ref{def:LL_hetero},
-  $\cov(\sum_t c_tX_{jtp}, \sum_s d_sX_{isr}) = \delta_{ji}\bigl((\sum c)(\sum d)(\Lambda_j)_{pr} + (S_j)_{pr}\sum_t c_td_t/v_{jt}\bigr)$,
-  and $X_{jt} - \bar X_j = \sum_s(\delta_{st} - v_{js}/v_j)X_{js}$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  Bilinearity of the covariance.
-\end{proof}
-
-\begin{theorem}[Contrasts and cohort means]\label{thm:LE_contrast}
-  \lean{Credibility.LayerEstimation.Hetero.integral_contrast_mul,
-        Credibility.LayerEstimation.Hetero.cov_cohortMean,
-        Credibility.LayerEstimation.Hetero.integral_cohortMean,
-        Credibility.LayerEstimation.Hetero.integral_within_cohort}
-  \leanok
-  \uses{lem:LE_lin}
-  Under Definition~\ref{def:LL_hetero}, for contrasts within a cohort ($\sum c = \sum d = 0$),
-  $\mathbb E[(\sum_t c_tX_{jtp})(\sum_t d_tX_{jtr})] = (S_j)_{pr}\sum_t c_td_t/v_{jt}$: the mean and level
-  cancel. So $\mathbb E\sum_t v_{jt}(X_{jt} - \bar X_j)(X_{jt} - \bar X_j)^\top = (|T_j| - 1)S_j$.
-  The cohort means have mean $m_j$ and $\cov(\bar X_j, \bar X_i) = \delta_{ji}(\Lambda_j + S_j/v_j)$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:LE_lin}
-  Lemma~\ref{lem:LE_lin}; for the means $\sum_t v_{jt}/v_j = 1$ and $\sum_t (v_{jt}/v_j)^2/v_{jt} = 1/v_j$.
-  Each $X_{jt} - \bar X_j$ is a contrast with coefficients $\delta_{st} - v_{js}/v_j$, so
-  $\mathbb E\,v_{jt}(X_{jtp} - \bar X_{jp})(X_{jtr} - \bar X_{jr}) = (S_j)_{pr}(1 - v_{jt}/v_j)$.
-\end{proof}
-
-\begin{definition}[The within and between estimators]\label{def:LE_estimators}
-  \lean{Credibility.LayerEstimation.withinSum, Credibility.LayerEstimation.withinS,
-        Credibility.LayerEstimation.lambdaHat}
-  \leanok
-  \uses{def:LE_cells, def:CV_correctedLambda}
-  $\hat S = \sum_j\sum_{t\in T_j} v_{jt}(X_{jt} - \bar X_j)(X_{jt} - \bar X_j)^\top / \sum_j(|T_j| - 1)$, and
-  $\hat\Lambda$ the corrected moment of Definition~\ref{def:CV_correctedLambda} on the cohort means with
-  $\omega_j = v_j/v$, $\hat N_{jj} = \hat S/v_j$, $\hat N_{ik} = 0$ for $i \ne k$.
-\end{definition}
-
-\begin{lemma}[It is Bühlmann--Gisler's (4.26) in matrix form]\label{lem:LE_bg}
-  \lean{Credibility.LayerEstimation.lambdaHat_eq_bg}
-  \leanok
-  \uses{def:LE_estimators}
-  With $J \ge 2$ cohorts of positive volume, $B = \sum_j(v_j/v)(\bar X_j - \bar X)(\bar X_j - \bar X)^\top$,
-  $\bar X = \sum_j(v_j/v)\bar X_j$ and $c = \frac{J-1}{J}\bigl(\sum_j\frac{v_j}{v}(1 - \frac{v_j}{v})\bigr)^{-1}$:
-  $\hat\Lambda = c\bigl(\frac{J}{J-1}B - J\hat S/v\bigr)$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  $\sum_j\omega_j\hat S/v_j = J\hat S/v$, $\sum_j\omega_j^2\hat S/v_j = \hat S/v$ and
-  $\sum_j\omega_j(1 - \omega_j) = 1 - \sum_j\omega_j^2$.
-\end{proof}
-
-\begin{theorem}[The layer moments are estimated without bias]\label{thm:LE_unbiased}
-  \lean{Credibility.LayerEstimation.Cells.withinS_unbiased,
-        Credibility.LayerEstimation.Cells.lambdaHat_unbiased,
-        Credibility.LayerEstimation.Cells.integral_cellData}
-  \leanok
-  \uses{def:LE_estimators}
-  Under Definition~\ref{def:LE_cells}, if some cohort has two years, $\mathbb E\hat S = S$; with $J \ge 2$
-  cohorts also $\mathbb E\hat\Lambda = \Lambda$. Every world with these first and second moments: no
-  distribution, unequal volumes and unequal lengths $|T_j|$ allowed.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{thm:LE_core}
-  Theorem~\ref{thm:LE_core} (each estimator is unbiased as a quadratic form for the table of
-  Definition~\ref{def:LE_core_table}) and \texttt{UnbiasedMean.integral\_eq}: the table is the covariance
-  of any random cells with these moments (\texttt{Cells.integral\_cellData}, one bridge for both).
-  The moment lemmas above (Theorem~\ref{thm:LE_contrast}) serve the cards whose moments differ
-  (Theorem~\ref{thm:LL_hetero}), which is not a statement of that form.
-\end{proof}
 
 \begin{definition}[The layer cells as a Core table]\label{def:LE_core_table}
   \lean{Credibility.LayerEstimation.Idx, Credibility.LayerEstimation.idx,
         Credibility.LayerEstimation.layerCov, Credibility.LayerEstimation.layerV,
         Credibility.LayerEstimation.layerParam, Credibility.LayerEstimation.cohortDesign,
         Credibility.LayerEstimation.commonDesign, Credibility.LayerEstimation.levelMap,
-        Credibility.LayerEstimation.cmv, Credibility.LayerEstimation.cmI,
-        Credibility.LayerEstimation.withinSumI, Credibility.LayerEstimation.withinSI,
-        Credibility.LayerEstimation.spreadI, Credibility.LayerEstimation.lambdaHatI,
-        Credibility.LayerEstimation.cellData}
+        Credibility.LayerEstimation.cmv, Credibility.LayerEstimation.cellData,
+        Credibility.LayerEstimation.cellMean}
   \leanok
-  \uses{def:LE_cells, def:LE_estimators, def:core_unbiased_mean}
+  \uses{def:LL_hetero, def:LE_cells, def:core_unbiased_mean}
   Data $y$ indexed by the observed cells times the layers, $(j, t \in T_j, p)$ (any $T$, not $J\times T$).
-  Covariance table $C_{(j,t,p),(i,s,r)} = \delta_{ji}(\Lambda_{pr} + \delta_{ts}S_{pr}/v_{jt})$, linear in the
-  parameters $(\Lambda_{pr}, S_{pr})$. Designs: one level per cohort and layer ($E y_{jtp} = m_{jp}$) or one
-  per layer ($E y_{jtp} = m_p$, the design of Definition~\ref{def:LE_cells}). The estimators
-  $\hat S_{pr}$, $\hat\Lambda_{pr}$ as functions of $y$.
+  Covariance table $C_{(j,t,p),(i,s,r)} = \delta_{ji}((\Lambda_j)_{pr} + \delta_{ts}(S_j)_{pr}/v_{jt})$, a level
+  covariance and a noise per cohort, linear in the parameters $((\Lambda_j)_{pr}, (S_j)_{pr})$. Designs: one level
+  per cohort and layer ($E y_{jtp} = m_{jp}$) or one per layer ($E y_{jtp} = m_p$). A world's cells at $\omega$
+  are a point $y$ of this index; so are the cell means $m_{jp}$.
 \end{definition}
+
+\begin{definition}[The within and between estimators]\label{def:LE_estimators}
+  \lean{Credibility.LayerEstimation.cmI, Credibility.LayerEstimation.withinSumI,
+        Credibility.LayerEstimation.withinSI, Credibility.LayerEstimation.spreadI,
+        Credibility.LayerEstimation.lambdaHatI}
+  \leanok
+  \uses{def:LE_core_table}
+  Functions of the data $y$ (one definition each; the random estimator is the same function of the cells):
+  the cohort means $\bar y_j = \sum_{t\in T_j}(v_{jt}/v_j)y_{jt}$;
+  $\hat S = \sum_j\sum_{t\in T_j} v_{jt}(y_{jt} - \bar y_j)(y_{jt} - \bar y_j)^\top / \sum_j(|T_j| - 1)$;
+  the spread $B = \sum_j w_j(\bar y_j - \bar y)(\bar y_j - \bar y)^\top$, $w_j = v_j/v$, $\bar y = \sum_j w_j\bar y_j$; and
+  $\hat\Lambda = (1 - \sum_j w_j^2)^{-1}(B - \frac{J-1}{v}\hat S)$, the corrected moment of
+  Definition~\ref{def:CV_correctedLambda} with $\hat N_{jj} = \hat S/v_j$, $\hat N_{ik} = 0$ for $i \ne k$.
+\end{definition}
+
+\begin{lemma}[It is Bühlmann--Gisler's (4.26) in matrix form]\label{lem:LE_bg}
+  \lean{Credibility.LayerEstimation.lambdaHatI_eq_bg}
+  \leanok
+  \uses{def:LE_estimators}
+  With $J \ge 2$ cohorts of positive volume and $c = \frac{J-1}{J}\bigl(\sum_j\frac{v_j}{v}(1 - \frac{v_j}{v})\bigr)^{-1}$:
+  $\hat\Lambda = c\bigl(\frac{J}{J-1}B - J\hat S/v\bigr)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $\sum_j w_j(1 - w_j) = 1 - \sum_j w_j^2$.
+\end{proof}
 
 \begin{theorem}[$\hat S$ and $\hat\Lambda$ are unbiased quadratic forms, at the level of $K$]\label{thm:LE_core}
   \lean{Credibility.LayerEstimation.layerCov_eq_linCov,
         Credibility.LayerEstimation.withinSumI_unbiased, Credibility.LayerEstimation.withinSI_unbiased,
         Credibility.LayerEstimation.withinSI_unbiased_common,
         Credibility.LayerEstimation.spreadI_unbiased, Credibility.LayerEstimation.lambdaHatI_unbiased,
-        Credibility.LayerEstimation.cohortMean_eq, Credibility.LayerEstimation.withinS_eq,
-        Credibility.LayerEstimation.lambdaHat_eq, Credibility.LayerEstimation.bil_cmv,
-        Credibility.LayerEstimation.sum_cmv, Credibility.LayerEstimation.sum_idx,
+        Credibility.LayerEstimation.bil_cmv, Credibility.LayerEstimation.sum_cmv,
+        Credibility.LayerEstimation.sum_pair_spread,
         Credibility.LayerEstimation.sum_weight_sq_ne_one, Credibility.LayerEstimation.layerCov_idx,
         Credibility.LayerEstimation.sum_single_mul, Credibility.LayerEstimation.sum_coe_vtot,
         Credibility.LayerEstimation.cohortDesign_mul_levelMap,
-        Credibility.LayerEstimation.sum_cmv_one}
+        Credibility.LayerEstimation.sum_cmv_one, Credibility.LayerEstimation.sbar_const,
+        Credibility.LayerEstimation.vtot_pos}
   \leanok
-  \uses{def:LE_core_table, thm:core_weighted_spread, thm:core_unbiased_mean, lem:LE_bg}
-  For the table of Definition~\ref{def:LE_core_table}, with some cohort of two years:
-  $\hat S_{pr}$ is unbiased for $S_{pr}$ whatever the cohort levels (one level per cohort and layer, hence
-  also one per layer); with $J \ge 2$ cohorts $\hat\Lambda_{pr}$ is unbiased for $\Lambda_{pr}$ under one level
-  per layer. $\mathbb E\sum_j\sum_tv_{jt}(y_{jt} - \bar y_j)(y_{jt} - \bar y_j)^\top = \sum_j(|T_j| - 1)S$ and
-  the spread of the cohort means has mean $(1 - \sum_j(v_j/v)^2)\Lambda + \frac{J-1}{v}S$, so
-  $\hat\Lambda = (1 - \sum_j(v_j/v)^2)^{-1}(\text{spread} - \frac{J-1}{v}\hat S)$ is unbiased. The Lean
-  definitions of the file are these functions of the cells (\texttt{cohortMean\_eq}, \texttt{withinS\_eq},
-  \texttt{lambdaHat\_eq}).
+  \uses{def:LE_estimators, thm:core_weighted_spread, thm:core_unbiased_mean}
+  For the table of Definition~\ref{def:LE_core_table}, with $w_j = v_j/v$:
+  $\hat S_{pr}$ is unbiased for $\bar S_{pr}$ whatever the cohort levels (one level per cohort and layer, hence
+  also one per layer): $\mathbb E\sum_j\sum_tv_{jt}(y_{jt} - \bar y_j)(y_{jt} - \bar y_j)^\top = \sum_j(|T_j| - 1)S_j$.
+  Under one level per layer the spread has mean $\sum_j w_j(1 - w_j)(\Lambda_j + S_j/v_j)$, so with $J \ge 2$
+  cohorts $\hat\Lambda_{pr}$ is unbiased for
+  \[
+    \Bigl(1 - \sum_j w_j^2\Bigr)^{-1}\Bigl(\sum_j w_j(1 - w_j)\Lambda_j + v^{-1}\sum_j(1 - w_j)(S_j - \bar S)\Bigr)_{pr},
+  \]
+  which is $\Lambda_{pr}$ when $\Lambda$ and $S$ are common.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_weighted_spread, thm:core_unbiased_mean, lem:LE_bg}
+  \uses{thm:core_weighted_spread, thm:core_unbiased_mean}
   Theorem~\ref{thm:core_weighted_spread}, once with the cells of a cohort as the estimates (cell
-  differences have the same design row; the table gives $S_{pr}(1/v_{jt} + 1/v_{js})$ for $t \ne s$, hence
-  $(|T_j| - 1)S_{pr}$), once with the cohort means as the estimates ($\operatorname{cov}(\bar X_j, \bar X_k)
-  = \delta_{jk}(\Lambda + S/v_j)$ at table level, hence the mean of the spread). A smaller design and
-  linearity of unbiasedness (Theorem~\ref{thm:core_unbiased_mean}) give $\hat\Lambda$ from the spread and
-  $\hat S$, through Lemma~\ref{lem:LE_bg}'s form of $\hat\Lambda$.
+  differences have the same design row; the table gives $(S_j)_{pr}(1/v_{jt} + 1/v_{js})$ for $t \ne s$, hence
+  $(|T_j| - 1)(S_j)_{pr}$), once with the cohort means as the estimates ($\operatorname{cov}(\bar y_j, \bar y_k)
+  = \delta_{jk}(\Lambda_j + S_j/v_j)$ at table level, and $\frac12\sum_{j,k}w_jw_k(a_j + a_k - 2\delta_{jk}a_j) =
+  \sum_j w_j(1 - w_j)a_j$). A smaller design and linearity of unbiasedness
+  (Theorem~\ref{thm:core_unbiased_mean}) give $\hat\Lambda$; $w_j/v_j = 1/v$ and $\sum_j(1 - w_j) = J - 1$.
+\end{proof}
+
+\begin{theorem}[The layer moments are estimated without bias]\label{thm:LE_unbiased}
+  \lean{Credibility.LayerEstimation.Cells.withinS_unbiased,
+        Credibility.LayerEstimation.Cells.lambdaHat_unbiased,
+        Credibility.LayerEstimation.Hetero.integral_cellData,
+        Credibility.LayerEstimation.cellMean_eq_cohortDesign,
+        Credibility.LayerEstimation.cellMean_const}
+  \leanok
+  \uses{def:LE_estimators, def:LE_cells}
+  Under Definition~\ref{def:LE_cells}, if some cohort has two years, $\mathbb E\hat S = S$; with $J \ge 2$
+  cohorts also $\mathbb E\hat\Lambda = \Lambda$. Every world with these first and second moments: no
+  distribution, unequal volumes and unequal lengths $|T_j|$ allowed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LE_core, thm:core_integral_quad_mean}
+  Theorem~\ref{thm:LE_core} at common moments and Theorem~\ref{thm:core_integral_quad_mean}: a form unbiased for
+  $\theta$ has expectation $\theta + f(m)$ for cells with means $m$ and the table's covariances
+  (\texttt{Hetero.integral\_cellData}), and $f(m) = 0$ because the common means lie in the design.
 \end{proof}
 
 \begin{remark}[Finding 59: one volume per cell is needed]
@@ -1935,13 +1900,12 @@ severity) are such predictors, and so is the matrix blend.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:LE_lin, thm:LE_contrast, thm:CV_spread_means, lem:CV_correctedLambda_mean}
-  Within a card the means and levels cancel (Theorem~\ref{thm:LE_contrast} card by card), so card $j$'s
-  cross-products have mean $(|T_j| - 1)S_j$. The cohort means have means $m_j$ and noise
-  $N_{ji} = \delta_{ji}(\Lambda_j + S_j/v_j)$, so by Theorem~\ref{thm:CV_spread_means} the spread has mean
-  $\sum_jw_j(1 - w_j)(\Lambda_j + S_j/v_j) + \sum_jw_j(m_j - \bar m)(m_j - \bar m)^\top$; the correction
-  $\hat N_{jj} = \hat S/v_j$ has mean $\bar S/v_j$ (Lemma~\ref{lem:CV_correctedLambda_mean}). With
-  $w_j/v_j = 1/v$ and $1 - \sum_jw_j^2 = D$ this is the formula.
+  \uses{thm:LE_core, thm:core_integral_quad_mean, thm:LE_unbiased}
+  Theorem~\ref{thm:LE_core} with a $\Lambda_j$, $S_j$ per card gives $\bar S$ and the first and last terms.
+  The cards' means $m_j$ lie in the design with one level per card, so $\hat S$ vanishes at them; they do not
+  lie in the design with one level per layer, so by Theorem~\ref{thm:core_integral_quad_mean} (expectation
+  $\theta + f(m)$ for any means) $\mathbb E\hat\Lambda$ gains $\hat\Lambda$ evaluated at the means: the spread
+  $\sum_jw_j(m_j - \bar m)(m_j - \bar m)^\top$ over $1 - \sum_jw_j^2 = D$, its $\hat S$ being zero.
 \end{proof}
 
 \begin{remark}[Finding 96: a limit effect not in the tariff is read as level variance]
@@ -2164,28 +2128,28 @@ severity) are such predictors, and so is the matrix blend.
 
 \begin{definition}[The slices of a triangle (Finding 83)]\label{def:SE_slices}
   \lean{Credibility.SliceEstimation.Slices, Credibility.SliceEstimation.vtot,
-        Credibility.SliceEstimation.y, Credibility.SliceEstimation.sigmaHat,
-        Credibility.SliceEstimation.noiseHat, Credibility.SliceEstimation.lambdaHat,
+        Credibility.SliceEstimation.yI, Credibility.SliceEstimation.sigmaHatI,
+        Credibility.SliceEstimation.spreadSI, Credibility.SliceEstimation.lambdaHatSI,
         Credibility.SliceEstimation.triangleObs}
   \leanok
-  \uses{def:CV_correctedLambda, def:LE_cells}
+  \uses{def:LE_cells}
   Slice $k$ (cover $\times$ layer) of accident month $j$ at development month $t \in T_j$: the increment over its
   volume $v_{jtk} = w_j\Delta p_{tk}$ is a cell $X_{jtk}$ with $\mathbb E X_{jtk} = m_k$ and
   $\cov(X_{jtk}, X_{isr}) = \delta_{ji}(\Lambda_{kr} + \delta_{ts}\delta_{kr}\sigma_k^2/v_{jtk})$ (increments of variance
   $\sigma_k^2 w\Delta p$, known pattern). The chain ladder per volume is $y_{jk} = \sum_t(v_{jtk}/v_{jk})X_{jtk}$,
   $v_{jk} = w_jp_{jk}$; $\hat\sigma_k^2 = \sum_j\sum_t v_{jtk}(X_{jtk} - y_{jk})^2/\sum_j(n_j - 1)$;
-  $\hat{\bar S}_j = \operatorname{diag}(\hat\sigma_k^2/v_{jk})$; $\hat\Lambda$ is the corrected moment
-  (Definition~\ref{def:CV_correctedLambda}) of the $y_j$ with weights $\pi$ and noise estimates $\hat{\bar S}_j$ within a
-  month, $0$ between months.
+  $\hat{\bar S}_j = \operatorname{diag}(\hat\sigma_k^2/v_{jk})$; with weights $\pi$,
+  $\hat\Lambda = [\sum_j\pi_j(y_j - \bar y)(y_j - \bar y)^\top - \sum_j\pi_j(1 - \pi_j)\hat{\bar S}_j]/\sum_j\pi_j(1 - \pi_j)$,
+  $\bar y = \sum_j\pi_jy_j$. Each is one function of the cells.
 \end{definition}
 
-\begin{lemma}[Finding 83's form of $\hat\Lambda$]\label{lem:SE_lambdaHat_eq}
+\begin{lemma}[Finding 83's $\hat\Lambda$ is a corrected moment]\label{lem:SE_lambdaHat_eq}
   \lean{Credibility.SliceEstimation.lambdaHat_eq}
   \leanok
-  \uses{def:SE_slices}
-  For $\sum_j\pi_j = 1$,
-  $\hat\Lambda = [\sum_j\pi_j(y_j - \bar y)(y_j - \bar y)^\top - \sum_j\pi_j(1 - \pi_j)\hat{\bar S}_j]/\sum_j\pi_j(1 - \pi_j)$,
-  $\bar y = \sum_j\pi_jy_j$.
+  \uses{def:SE_slices, def:CV_correctedLambda}
+  For $\sum_j\pi_j = 1$, $\hat\Lambda$ of Definition~\ref{def:SE_slices} is the corrected moment
+  (Definition~\ref{def:CV_correctedLambda}) of the $y_j$ with weights $\pi$ and noise estimates $\hat{\bar S}_j$ within a
+  month, $0$ between months.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -2217,9 +2181,7 @@ severity) are such predictors, and so is the matrix blend.
 \begin{definition}[The slices as a Core table]\label{def:SE_core_table}
   \lean{Credibility.SliceEstimation.sliceCov, Credibility.SliceEstimation.sliceIdx,
         Credibility.SliceEstimation.sliceV, Credibility.SliceEstimation.sliceParam,
-        Credibility.SliceEstimation.ymv, Credibility.SliceEstimation.yI,
-        Credibility.SliceEstimation.spreadSI, Credibility.SliceEstimation.sigmaHatI,
-        Credibility.SliceEstimation.lambdaHatSI}
+        Credibility.SliceEstimation.ymv}
   \leanok
   \uses{def:SE_slices, def:LE_core_table, def:core_unbiased_mean}
   Data $y$ indexed by the observed cells times the slices $(j, t \in T_j, k)$ (the index of
@@ -2227,7 +2189,7 @@ severity) are such predictors, and so is the matrix blend.
   $C_{(j,t,k),(i,s,r)} = \delta_{ji}(\Lambda_{kr} + \delta_{ts}\delta_{kr}\sigma_k^2/v_{jtk})$, linear in the
   parameters $(\Lambda_{kr}, \sigma_k^2)$. The volume depends on the slice, so the table of
   Definition~\ref{def:LE_core_table} (one volume per cell) does not hold the data; slice $k$ alone does
-  (one layer, volumes $v_{jtk}$). The estimators $\hat\sigma_k^2$, $\hat\Lambda_{kr}$ as functions of $y$.
+  (one layer, volumes $v_{jtk}$). The estimators of Definition~\ref{def:SE_slices} are functions of $y$.
 \end{definition}
 
 \begin{theorem}[$\hat\sigma_k^2$ and $\hat\Lambda$ are unbiased quadratic forms, at the level of $K$]\label{thm:SE_core}
@@ -2236,32 +2198,28 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.SliceEstimation.sigmaHatI_unbiased, Credibility.SliceEstimation.sum_ymv,
         Credibility.SliceEstimation.sum_ymv_one, Credibility.SliceEstimation.bil_ymv,
         Credibility.SliceEstimation.commonDesign_ymv, Credibility.SliceEstimation.spreadSI_unbiased,
-        Credibility.SliceEstimation.lambdaHatSI_unbiased,
-        Credibility.SliceEstimation.sigmaHat_eq_sigmaHatI, Credibility.SliceEstimation.y_eq_yI,
-        Credibility.SliceEstimation.lambdaHat_eq_lambdaHatSI}
+        Credibility.SliceEstimation.lambdaHatSI_unbiased}
   \leanok
-  \uses{def:SE_core_table, thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean,
-        lem:SE_lambdaHat_eq}
+  \uses{def:SE_core_table, thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean}
   For the table of Definition~\ref{def:SE_core_table}, with some month of two development months:
   $\hat\sigma_k^2$ is unbiased for $\sigma_k^2$ (whatever $\Lambda$); for any weights with $\sum_j\pi_j = 1$,
   $\sum_j\pi_j^2 \ne 1$, $\hat\Lambda_{kr}$ is unbiased for $\Lambda_{kr}$. The spread
   $\sum_j\pi_j(y_{jk} - \bar y_k)(y_{jr} - \bar y_r)$ of the chain-ladder ultimates has mean
   $\sum_j\pi_j(1 - \pi_j)(\Lambda_{kr} + \delta_{kr}\sigma_k^2/v_{jk})$ and
   $\hat\Lambda_{kr} = [\text{spread} - \delta_{kr}\sum_j\pi_j(1 - \pi_j)\hat\sigma_k^2/v_{jk}]/\sum_j\pi_j(1 - \pi_j)$.
-  The Lean definitions of the file are these functions of the cells (\texttt{sigmaHat\_eq\_sigmaHatI},
-  \texttt{lambdaHat\_eq\_lambdaHatSI}); \texttt{Slices.sigmaHat\_unbiased} and \texttt{Slices.lambdaHat\_unbiased} are
-  \texttt{integral\_eq} of the two (Theorem~\ref{thm:SE_unbiased}; the index needs a finite set of slices).
+  \texttt{Slices.sigmaHat\_unbiased} and \texttt{Slices.lambdaHat\_unbiased} are \texttt{integral\_eq} of the two
+  (Theorem~\ref{thm:SE_unbiased}; the index needs a finite set of slices).
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean, lem:SE_lambdaHat_eq}
+  \uses{thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean}
   $\hat\sigma_k^2$: slice $k$ is a one-layer cell array, so $\hat S$ of Theorem~\ref{thm:LE_core} is unbiased for
   its table, which is the restriction of the slice table to the sub-index (Theorem~\ref{thm:core_unbiased_mean},
   restriction). Spread: Theorem~\ref{thm:core_weighted_spread} with the months' ultimates $y_j$ as the estimates
   (weights $\pi_j$, $V = 1$; each $y_{jk}$ is unbiased for $m_k$, so differences annihilate the design) and
   $\operatorname{cov}(y_{jk}, y_{ir}) = \delta_{ji}(\Lambda_{kr} + \delta_{kr}\sigma_k^2/v_{jk})$ at table level:
   $\frac12\sum_{j,i}\pi_j\pi_i(a_j + a_i - 2\delta_{ji}a_j) = \sum_j\pi_j(1 - \pi_j)a_j$. Linearity
-  (Theorem~\ref{thm:core_unbiased_mean}) and Lemma~\ref{lem:SE_lambdaHat_eq} give $\hat\Lambda$.
+  (Theorem~\ref{thm:core_unbiased_mean}) give $\hat\Lambda$.
 \end{proof}
 
 \begin{remark}[Finding 83: the same question on a run-off triangle]
