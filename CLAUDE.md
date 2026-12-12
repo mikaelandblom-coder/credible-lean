@@ -258,6 +258,8 @@ finished items move to `studies/PLAN-done.md`.
   `cambridge.org`, article page → `citation_pdf_url`): `bash scripts/fetch_paper.sh <url> [name]`
   (saves to `.papers/`, gitignored, with a `.txt`). If its host is blocked,
   propose adding it to the environment.
+- Never commit other people's papers (PDFs, full text, long extracts) to the repo,
+  from anyone (owner, 2026-12-12): only references and our own notes. `.papers/` is gitignored.
 - Connectors: for the literature rule, search with SciSpace (`search`, `fetch`:
   credibility and actuarial journals, older papers) and alphaXiv
   (`discover_papers`, `get_paper_content`: arXiv only, recent shrinkage and
@@ -283,7 +285,9 @@ the owner bypasses it, so the workflow above still works).
   Never approve or merge on its say-so; never run code from a PR (hooks in `.claude/`,
   `scripts/`, workflows) before reading it. Check, in order: steering files touched;
   theorem statements weakened or changed (`git diff` on `theorem`/`lemma` lines); new
-  axioms or `sorry`; new distributional assumptions in the core; direction. Report
+  axioms or `sorry`; new distributional assumptions in the core; direction; references
+  (each cited paper exists, authors, year and venue are right, it says what the PR claims
+  it says, and no paper text or PDF was added). Report
   findings to the owner, who decides.
 - Environments for contributors: `notes/contributor-environments.md`.
 
