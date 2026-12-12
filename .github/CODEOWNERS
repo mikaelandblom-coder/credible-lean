@@ -1,0 +1,17 @@
+# Everything needs the owner's review; steering and executable files are listed
+# explicitly so they are never missed. Pair with branch protection on main
+# (require a pull request and a code-owner review).
+*                           @mikaelandblom-coder
+/CLAUDE.md                  @mikaelandblom-coder
+/.claude/                   @mikaelandblom-coder
+/.github/                   @mikaelandblom-coder
+/scripts/                   @mikaelandblom-coder
+/setup-script.sh            @mikaelandblom-coder
+/lakefile.toml              @mikaelandblom-coder
+/lake-manifest.json         @mikaelandblom-coder
+/lean-toolchain             @mikaelandblom-coder
+/studies/weekly/SCAN.md     @mikaelandblom-coder
+/blueprint/                 @mikaelandblom-coder
+/handbook/                  @mikaelandblom-coder
+/paper/                     @mikaelandblom-coder
+/thesis/                    @mikaelandblom-coder

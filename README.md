@@ -171,6 +171,12 @@ noise; nothing else depends on them. Field-neutral lemmas (matrix spectra,
 covariance of sums, sums over pairs) live in `Credibility/ForMathlib/` under
 Mathlib-style names (`Matrix.…`, `Finset.…`, `ProbabilityTheory.…`).
 
+## Contributing
+
+Contributions, AI-assisted ones included, are welcome as pull requests from a fork,
+reviewed by hand one by one; see [`CONTRIBUTING.md`](CONTRIBUTING.md) and, for
+Claude Code in the cloud, [`notes/contributor-environments.md`](notes/contributor-environments.md).
+
 ## Citing
 
 Please cite the paper, *Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean*
