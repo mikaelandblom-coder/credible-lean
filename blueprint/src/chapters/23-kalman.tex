@@ -203,7 +203,7 @@ Definition~\ref{def:Blup} with $X = \mathbf 1$, $x_0 = 1$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Kalman_innov, thm:Kalman_blup}
+  \uses{thm:Kalman_mean, thm:Kalman_blup, thm:Blup_mse}
   Theorem~\ref{thm:Blup_mse} gives $v - \ell^\top K^{-1}\ell + r^\top(\mathbf 1^\top K^{-1}\mathbf 1)^{-1}r$
   with $r = 1 - \mathbf 1^\top K^{-1}\ell = 1 - \sum_s g_N(s)$; the first two terms are $P_N$ and
   $\mathbf 1^\top K^{-1}\mathbf 1 = I$.
