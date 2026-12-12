@@ -116,6 +116,7 @@ jobs:
           python3 scripts/paper_check.py
           python3 scripts/paper_figures.py --check
           python3 scripts/paper_studies.py --check
+          python3 scripts/lit_refs.py --check
 
   docs:
     runs-on: ubuntu-latest

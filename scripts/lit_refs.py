@@ -1,16 +1,37 @@
 #!/usr/bin/env python3
-"""Papers cited in studies/literature.md but missing from paper/references.tex.
+"""Papers cited in studies/literature.md, against paper/references.tex, plus a generated index.
 
     python3 scripts/lit_refs.py            # missing papers, most-mentioned first
     python3 scripts/lit_refs.py --min 2    # only papers mentioned in 2+ places
     python3 scripts/lit_refs.py --stats    # counts only
+    python3 scripts/lit_refs.py --index    # write studies/literature-index.md
+    python3 scripts/lit_refs.py --check    # CI: fail if that file is out of date
 
-Heuristic and informational (not a CI check): literature.md is prose, so a
+Heuristic and informational (not a CI check, except --check): literature.md is prose, so a
 citation is any "Surname (year)" / "A, B & C (year)" / "Surname et al. (year)".
 A citation counts as covered when ANY surname in it matches an entry of
 references.tex with the same year (lenient: fewer false alarms). The output is a
 worklist: "mentioned in the notes" is not "used by the paper", so the owner
-decides which ones become entries. Exit code is always 0.
+decides which ones become entries. Exit code is always 0 (except --check).
+
+Distinct paper = (first surname, year); a/b year suffixes are merged. A token run of
+capitalised words needs commas, "&" or "and" between the names; a bare "Then Mack (1993)"
+keeps only "Mack". Sentence-starting words that survive go into SKIP.
+
+--index writes one row per distinct paper: authors as cited, year, the literature.md
+sections that mention it (heading numbers, in file order), read status, and whether it
+is in references.tex. Read status is taken from the wording nearest each mention, first
+hit wins, in this order of places: (1) the text right after the citation, up to the next
+citation ("not read", "abstract only"); (2) the bullet or paragraph that holds it;
+(3) the bullets above it in the nesting; (4) the section heading and the lines before its
+first bullet ("abstracts only", "read in full", "from memory, not fetched"). Values:
+full text / abstract only / not read / not stated (no wording found). A paper mentioned
+in several sections gets its best status. Wording like "read in full except X" or "not
+read" about another paper in the same bullet can still fool it: the index is a finding
+aid, the sections are the record.
+
+--index and --check are deterministic (no dates, sorted rows), so CI can compare. After
+you change literature.md, rerun --index and commit both files.
 """
 import re
 import sys
@@ -20,41 +41,89 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIT = ROOT / "studies" / "literature.md"
 REFS = ROOT / "paper" / "references.tex"
+INDEX = ROOT / "studies" / "literature-index.md"
 
-NAME = re.compile(r"^[A-ZÄÖÜÅÉ][\w'’\-äöüåéèíóúñç]+$")
+NAME = re.compile(r"^[A-ZÄÖÜÅÉ][\w'’\-–äöüåéèíóúñç]+$")
 SKIP = {"Finding", "Findings", "Section", "Step", "Steps", "Study", "Table", "Handbook",
         "Figure", "Week", "Part", "Question", "Used", "Also", "See", "The", "In", "And",
         "With", "From", "By", "Cf", "Note", "Notes", "Not", "But", "Our", "Their", "This",
-        "That", "Each", "Added", "Checked", "Derived", "Used:", "Version", "Appendix"}
+        "That", "Each", "Added", "Checked", "Derived", "Used:", "Version", "Appendix",
+        "Then", "Both", "Moreover", "Since", "Compare", "Source", "Sources", "Replaces",
+        "Replaced", "Unlike", "After", "Before", "For", "As", "At", "Of", "On", "It", "We",
+        "Its", "Cites", "Cited", "Following", "Via", "Per", "Like", "Which", "Where",
+        "Only", "First", "Second", "Third", "Later", "Earlier", "Original", "Thesis",
+        "Paper", "Proposal", "Lean", "App", "Pending", "Done", "New", "Old", "Same",
+        "Authors", "JASA", "EBLUP", "BLUP", "Z-Dip"}
 CONNECT = {"&", "and", "et", "al.", "de", "van", "von", "der", "den", "du", "le", "la", "di"}
+PARTICLES = {"de", "van", "von", "der", "den", "du", "le", "la", "di"}
+AND = {"&", "and", "et"}
 CITE = re.compile(r"\(((?:19|20)\d\d)(?!-\d)[a-z]?(?:[–,;)\s]|$)")
-HEAD = re.compile(r"^#{2,3} (\S+)")
+HEAD = re.compile(r"^(#{2,3}) (\S+)")
+BULLET = re.compile(r"^\s*[-*] ")
 
 
-def surnames_of(chain):
-    out = []
-    for t in chain:
-        t = t.strip(",;*_")
-        if NAME.match(t) and t not in SKIP:
-            out.append(t)
-    return out
+def is_initial(c):
+    return re.fullmatch(r"[A-Z]\.", c) is not None
+
+
+def is_plain(core):
+    return core not in CONNECT and not is_initial(core)
 
 
 def chain_before(text, end):
-    """Name tokens (and connectors, initials) just before position `end`."""
-    toks = text[max(0, end - 120):end].replace("**", " ").replace("*", " ").split()
+    """Author tokens just before position `end`, as [(token, followed_by_comma)]."""
+    toks = text[max(0, end - 160):end].replace("**", " ").replace("*", " ").split()
     chain = []
     for t in reversed(toks):
-        core = t.strip(",;:")
-        if (NAME.match(core.rstrip(".")) or core in CONNECT or re.fullmatch(r"[A-Z]\.", core)
-                or core.rstrip(",") == "&"):
-            chain.append(core)
-            continue
-        break
+        comma = t.endswith(",")
+        core = re.sub(r"['’]s$", "", t.strip(",;:").lstrip("(["))
+        if core in CONNECT or is_initial(core):
+            chain.append((core, comma))
+        elif core.endswith("."):
+            break                       # "Truncation." ends the previous sentence
+        elif NAME.match(core) and not re.search(r"\d", core):
+            chain.append((core, comma))
+        else:
+            break
     chain.reverse()
-    while chain and chain[0] in CONNECT:
+    cut = 0
+    for i, (c, comma) in enumerate(chain):
+        if not is_plain(c) or i + 1 >= len(chain):
+            continue
+        nxt = chain[i + 1][0]
+        if not is_plain(nxt):
+            continue
+        if not comma and c.lower() not in PARTICLES:
+            cut = i + 1                 # two names, no separator: "Then Mack"
+        elif comma and not any(x[0] in AND for x in chain[i + 1:]):
+            cut = i + 1                 # "Moreover, Mack"
+    chain = chain[cut:]
+    while chain and ((chain[0][0] in CONNECT and chain[0][0] not in PARTICLES) or chain[0][0] in SKIP):
         chain.pop(0)
     return chain
+
+
+def chain_text(chain):
+    return " ".join(c + ("," if k and i < len(chain) - 1 else "")
+                    for i, (c, k) in enumerate(chain))
+
+
+def surnames_of(chain):
+    """Surnames of a chain; a particle ("De", "Van") joins the name after it."""
+    out, pend = [], ""
+    for c, _ in chain:
+        if c.lower() in PARTICLES:
+            pend += c + " "
+            continue
+        if NAME.match(c) and c not in SKIP:
+            out.append(pend + c)
+        pend = ""
+    return out
+
+
+def words(names):
+    """Individual words of surnames, split at spaces and en dashes (Fay–Herriot)."""
+    return {w for n in names for w in re.split(r"[ –]", n) if w}
 
 
 def ref_keys():
@@ -65,38 +134,190 @@ def ref_keys():
     return keys
 
 
-def main():
-    keys = ref_keys()
-    cites = OrderedDict()   # (first surname, year) -> [chain text, [sections]]
-    covered = set()
-    section = "top"
-    for line in LIT.read_text().splitlines():
+# ---------- read status ----------
+NOTREAD = re.compile(r"not read|not fetched|not opened|not seen|unread|from memory|nothing read"
+                     r"|titles? only|metadata only")
+ABSTRACT = re.compile(r"\babstracts?\b|snippets? only|listings? only")
+FULL = re.compile(r"(?<!not )(?<!nothing )read in full|full[- ]texts? (?:seen|read|fetched|opened)"
+                  r"|\bfull[- ]text\b|\bread the full")
+REPLACED = re.compile(r"abstract[- ]only mentions?|\brepl(?:aces|aced|acing)\b[^.]*\.")
+NEAR = ("notread", "abstract", "full")      # right after the citation: negatives first
+WIDE = ("full", "abstract", "notread")      # block / heading: the stronger claim wins
+RANK = {"full": 3, "abstract": 2, "notread": 1, None: 0}
+LABEL = {"full": "full text", "abstract": "abstract only", "notread": "not read", None: "not stated"}
+
+
+def classify(text, order):
+    text = REPLACED.sub("", text.lower())
+    hit = {"notread": NOTREAD.search(text), "abstract": ABSTRACT.search(text), "full": FULL.search(text)}
+    for k in order:
+        if hit[k]:
+            return k
+    return None
+
+
+def block_of(lines, i):
+    """(start, end) of the bullet or paragraph holding line i: end is exclusive."""
+    s = i
+    while s > 0 and not BULLET.match(lines[s]) and lines[s - 1].strip() and not lines[s - 1].startswith("#"):
+        s -= 1
+    e = i + 1
+    while e < len(lines) and lines[e].strip() and not BULLET.match(lines[e]) and not lines[e].startswith("#"):
+        e += 1
+    return s, e
+
+
+def ancestors_text(lines, s):
+    """Texts of the bullets above line s with smaller indent, nearest first."""
+    out, ind, j = [], len(lines[s]) - len(lines[s].lstrip()), s - 1
+    while j >= 0 and ind > 0 and not lines[j].startswith("#"):
+        if BULLET.match(lines[j]):
+            jind = len(lines[j]) - len(lines[j].lstrip())
+            if jind < ind:
+                a, b = block_of(lines, j)
+                out.append(" ".join(lines[a:b]))
+                ind = jind
+        j -= 1
+    return out
+
+
+def intro_text(lines, h):
+    """Section heading plus the lines before its first bullet (at most 8)."""
+    out = [lines[h]]
+    for k in range(h + 1, min(h + 9, len(lines))):
+        if lines[k].startswith("#") or BULLET.match(lines[k]):
+            break
+        out.append(lines[k])
+    return " ".join(out)
+
+
+def mentions():
+    """Every "Surname (year)" in literature.md with its section and read status."""
+    lines = LIT.read_text().splitlines()
+    sec, head = "top", None
+    out = []
+    for i, line in enumerate(lines):
         h = HEAD.match(line)
         if h:
-            section = h.group(1).rstrip(".")
-        for m in CITE.finditer(line):
+            sec, head = h.group(2).rstrip("."), i
+            continue
+        cites = list(CITE.finditer(line))
+        near = []
+        for n, m in enumerate(cites):
+            stop = cites[n + 1].start() if n + 1 < len(cites) else len(line)
+            w = line[m.end():min(stop, m.end() + 90)]
+            near.append(re.split(r"\.\s+[A-Z]", w)[0])
+        for n in range(len(cites) - 2, -1, -1):          # "A (1), B (2), not read": share the tail
+            if classify(near[n], NEAR) is None and len(near[n]) < 45:
+                near[n] = near[n + 1]
+        for n, m in enumerate(cites):
             chain = chain_before(line, m.start())
             names = surnames_of(chain)
             if not names:
                 continue
-            yr = m.group(1)
-            key = (names[0], yr)
-            if any((n, yr) in keys for n in names):
-                covered.add(key)
-                continue
-            ent = cites.setdefault(key, [" ".join(chain), []])
-            if section not in ent[1]:
-                ent[1].append(section)
+            st = classify(near[n], NEAR)
+            if st is None:
+                a, b = block_of(lines, i)
+                levels = [" ".join(lines[a:b])] + ancestors_text(lines, a)
+                if head is not None:
+                    levels.append(intro_text(lines, head))
+                for t in levels:
+                    st = classify(t, WIDE)
+                    if st:
+                        break
+            out.append({"names": names, "chain": chain, "year": m.group(1), "sec": sec, "status": st})
+    return out
+
+
+def collect():
+    """Distinct papers: key (first surname, year) -> dict(text, secs, status, covered)."""
+    keys = ref_keys()
+    papers = OrderedDict()
+    for m in mentions():
+        yr = m["year"]
+        p = papers.setdefault((m["names"][0].split("–")[0], yr),
+                              {"text": "", "secs": [], "status": None, "covered": False, "names": set()})
+        txt = chain_text(m["chain"])
+        if len(txt) > len(p["text"]):
+            p["text"] = txt
+        if m["sec"] not in p["secs"]:
+            p["secs"].append(m["sec"])
+        if RANK[m["status"]] > RANK[p["status"]]:
+            p["status"] = m["status"]
+        p["names"] |= words(m["names"])
+    for (n, yr), p in list(papers.items()):     # "Reinhard (1993)" is "Gisler & Reinhard (1993)"
+        if len(p["names"]) != 1:
+            continue
+        hosts = [k for k, q in papers.items() if k != (n, yr) and k[1] == yr and n in q["names"]]
+        if hosts:
+            q = papers[sorted(hosts)[0]]
+            q["secs"] += [x for x in p["secs"] if x not in q["secs"]]
+            if RANK[p["status"]] > RANK[q["status"]]:
+                q["status"] = p["status"]
+            del papers[(n, yr)]
+    for (n, yr), p in papers.items():
+        p["covered"] = any((w, yr) in keys for w in p["names"])
+    return papers
+
+
+def sec_label(s):
+    return "preamble" if s == "top" else ("§" + s if s[0].isdigit() else s)
+
+
+def build_index():
+    papers = collect()
+    rows = sorted(papers.items(), key=lambda kv: (kv[0][0].casefold(), kv[0][1], kv[1]["text"]))
+    cnt = {k: sum(1 for _, p in rows if p["status"] == k) for k in LABEL}
+    n_ref = sum(1 for _, p in rows if p["covered"])
+    out = [
+        "# Index of studies/literature.md (generated)",
+        "",
+        "Written by `python3 scripts/lit_refs.py --index`; CI runs `--check`. **Do not edit**: change",
+        "`literature.md` and rerun. One row per distinct cited paper (first surname + year). Sections",
+        "are heading numbers in `literature.md` (`grep -n '^#.* 10bp\\.'`). *Read* is taken from the",
+        "wording nearest each mention (\"abstracts only\", \"read in full\", \"not read\", \"from memory\"),",
+        "best status over all mentions; *not stated* means no such wording was found. *In refs* means",
+        "an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting",
+        "words can pass for authors, and a note about one paper in a bullet can colour its neighbour.",
+        "",
+        f"{len(rows)} papers: " + ", ".join(f"{cnt[k]} {LABEL[k]}" for k in LABEL)
+        + f"; {n_ref} in references.tex.",
+        "",
+        "| Authors (as cited) | Year | Sections | Read | In refs |",
+        "|---|---|---|---|---|",
+    ]
+    for (n, yr), p in rows:
+        out.append(f"| {p['text']} | {yr} | {', '.join(sec_label(s) for s in p['secs'])} | "
+                   f"{LABEL[p['status']]} | {'yes' if p['covered'] else 'no'} |")
+    return "\n".join(out) + "\n"
+
+
+def main():
+    if "--index" in sys.argv:
+        INDEX.write_text(build_index())
+        print(f"wrote {INDEX.relative_to(ROOT)}")
+        return
+    if "--check" in sys.argv:
+        if not INDEX.exists() or INDEX.read_text() != build_index():
+            print("studies/literature-index.md is out of date: run "
+                  "python3 scripts/lit_refs.py --index and commit it")
+            sys.exit(1)
+        print("literature-index.md is current")
+        return
+    papers = collect()
+    cites = OrderedDict((k, p) for k, p in papers.items() if not p["covered"])
+    covered = [k for k, p in papers.items() if p["covered"]]
     minn = int(sys.argv[sys.argv.index("--min") + 1]) if "--min" in sys.argv else 1
-    rows = sorted(cites.items(), key=lambda kv: (-len(kv[1][1]), kv[0][1], kv[0][0]))
-    rows = [r for r in rows if len(r[1][1]) >= minn]
+    rows = sorted(cites.items(), key=lambda kv: (-len(kv[1]["secs"]), kv[0][1], kv[0][0]))
+    rows = [r for r in rows if len(r[1]["secs"]) >= minn]
     print(f"literature.md: {len(covered) + len(cites)} distinct cited papers; "
           f"{len(covered)} in references.tex, {len(cites)} not "
           f"({len(rows)} shown, in {minn}+ sections)")
     if "--stats" in sys.argv:
         return
-    for (n, yr), (txt, secs) in rows:
-        print(f"{txt} ({yr})  [{len(secs)}: {', '.join(secs[:4])}{'…' if len(secs) > 4 else ''}]")
+    for (n, yr), p in rows:
+        secs = p["secs"]
+        print(f"{p['text']} ({yr})  [{len(secs)}: {', '.join(secs[:4])}{'…' if len(secs) > 4 else ''}]")
 
 
 if __name__ == "__main__":
