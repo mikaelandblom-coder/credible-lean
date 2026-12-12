@@ -226,7 +226,7 @@ lemma measurable_binomial_projIcc_singleton (m k : ℕ) :
     Measurable fun x : ℝ => binomial m (projIcc 0 1 zero_le_one x) {k} := by
   simp_rw [binomial_singleton]
   have hc : Continuous fun x : ℝ => ((projIcc (0 : ℝ) 1 zero_le_one x : unitInterval) : ℝ) :=
-    continuous_subtype_val.comp continuous_projIcc
+    continuous_subtypeVal.comp continuous_projIcc
   exact ENNReal.measurable_ofReal.comp
     ((continuous_const.mul (hc.pow k)).mul ((continuous_const.sub hc).pow _)).measurable
 

@@ -561,7 +561,7 @@ theorem bestZ_KBal [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα : 0 �
     funext p; rw [glsWeight_KBal hα hβ hγ hσ]; simp [layer]
   have hL : (LBal α2 β2 γ2 *ᵥ glsWeight (KBal α2 β2 γ2 σ2 : Matrix (A × T) (A × T) ℝ)) c
       = (Fintype.card T * α2 + Fintype.card A * β2 + γ2) / (Fintype.card A * Fintype.card T) := by
-    rw [hb, mulVec, LBal_eq_layer, layer_dotProduct_layer]
+    rw [hb, mulVec]; dsimp only; rw [LBal_eq_layer, layer_dotProduct_layer]
     field_simp; ring
   have hcc : LBal α2 β2 γ2 c c = α2 + β2 + γ2 := by simp [LBal, levelCov_apply]
   have hKcc : (KBal α2 β2 γ2 σ2 : Matrix (A × T) (A × T) ℝ) c c = α2 + β2 + γ2 + σ2 := by

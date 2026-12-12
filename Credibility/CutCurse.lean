@@ -216,13 +216,13 @@ theorem sq_sum_abs_le_cutGain (w x : J → ℝ) (hw : ∀ j, 0 < w j) [Nonempty 
     intro h
     have : A = ∅ := by
       by_contra hne
-      exact (Finset.sum_pos (fun j _ => hw j) (Finset.nonempty_iff_ne_empty.2 hne)).ne' h
+      exact (Finset.sum_pos (fun j _ => hw j) (Finset.ne_empty_iff_nonempty.1 hne)).ne' h
     simp [SA, this]
   have hB0 : ∑ j ∈ B, w j = 0 → SA = 0 := by
     intro h
     have : B = ∅ := by
       by_contra hne
-      exact (Finset.sum_pos (fun j _ => hw j) (Finset.nonempty_iff_ne_empty.2 hne)).ne' h
+      exact (Finset.sum_pos (fun j _ => hw j) (Finset.ne_empty_iff_nonempty.1 hne)).ne' h
     have : SB = 0 := by simp [SB, this]
     linarith
   rw [habs, hSB, neg_sq, ← hWAB, show SA - -SA = 2 * SA by ring]
