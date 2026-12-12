@@ -292,7 +292,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pfeffermann & Tiller | 2006 | §10d | not stated | no |
 | Pfeffermann | 2013 | §10q2 | abstract only | yes |
 | Pinquet, Guillén & Bolancé | 2001 | §10c, §10h | abstract only | no |
-| Pinquet | 2020 | §3, §10c, §10h, §10av | abstract only | no |
+| Pinquet | 2020 | §3, §10c, §10h, §10av, §10bs | abstract only | no |
 | Poon | 2013 | §10q, §10q2, §10ai | full text | yes |
 | Poon & Lu | 2015 | §10q, §10s, §10ai, §10bi | full text | yes |
 | Porter, Wikle & Holan | 2014 | §10br | abstract only | no |
@@ -350,7 +350,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Su, Stein & Robertson | 2023 | §10bb | abstract only | no |
 | Sugasawa, Tamae & Kubokawa | 2017 | §10an, §10az | full text | no |
 | Sundt | 1981 | §10c, §10h | not read | no |
-| Swamy | 1970 | §10e, §10g, §10h | abstract only | no |
+| Swamy | 1970 | §10e, §10g, §10h, §10bs | abstract only | no |
 | Sørbye, Nicolau & Rue | 2022 | §10h | abstract only | no |
 | Tashman | 2000 | §10i | abstract only | no |
 | Taylor | 1978 | §10bm | full text | no |
@@ -376,7 +376,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Watson & Engle | 1983 | §10h | abstract only | no |
 | Wen, Wu & Zhou | 2009 | §3, §8, §10h, §10aj, §10ao, §10q | full text | yes |
 | Wen & Deng | 2011 | §8, §10a, §10q, §10q2, §10aj, §10ao | full text | yes |
-| Wen & Liu | 2026 | §10l, §10an, §10be | abstract only | no |
+| Wen & Liu | 2026 | §10l, §10an, §10be, §10bs | abstract only | no |
 | WFQ | 2008 | §10q2 | abstract only | no |
 | Whitehouse | 2017 | §10i | not read | no |
 | Wu | 2018 | §10ao | abstract only | no |
