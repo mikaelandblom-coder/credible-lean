@@ -1007,7 +1007,7 @@ are assumed, and the collective mean $m$ is a fixed number.
   \lean{Credibility.LinexGammaPoisson.bayesPosterior_eq_blend,
         Credibility.LinexGammaPoisson.linex_premium_blend}
   \leanok
-  \uses{thm:LinexGammaPoisson_mgf, thm:LinexGammaPoisson_conj}
+  \uses{thm:LinexGammaPoisson_mgf, thm:LinexGammaPoisson_conj, def:bsZ}
   Let the level be gamma with mean $m$ and variance $\tau^2$ (shape $m^2/\tau^2$, rate $m/\tau^2$) and
   $W\bar x/\varphi \mid \theta \sim \mathrm{Poisson}(W\theta/\varphi)$, so $D = \varphi m/W$ and
   $z = \tau^2/(\tau^2 + D)$. Then $\theta \mid \bar x$ is gamma with mean the blend
