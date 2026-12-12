@@ -128,9 +128,17 @@ reads like the thesis; special cases are corollaries.
   for linear combinations; each model supplies only its weight vectors).
 - `Model` is `Unequal` with `obs j = univ`: `Model` results with an `Unequal`
   twin are proved from it.
-- Thesis-facing theorems keep their exact statements and docstrings; only the
-  proof becomes `simpa using <general result>`, and its blueprint `\uses{}`
-  points at the general result.
+- Health over compatibility (owner, 2026-12-12): the *claim* is frozen, the *Lean
+  form* is not. Frozen: the mathematical content of each thesis result (equation
+  number in its docstring) and each Finding's claim and number; no weakening, no
+  distributional assumption in the core. Free to change: which predicate or index
+  type states a result, names, namespaces, files, helper lemmas, extension
+  theorems. A refactor states a claim once, in its general form, and deletes the
+  old form (no twins); blueprint `\lean{}`/`\uses{}`, handbook links, paper
+  concordance and app comments follow the new name (the check scripts find broken
+  links). A thesis result keeps its own declaration only where the general
+  statement does not read as that equation. A refactor commit reports Lean lines,
+  theorem count and the `PROGRESS.md` backlog line; a step that grows them says why.
 - Rule of three: generalize when a third instance of a pattern appears, not
   before. Don't go more abstract than the `K` level (e.g. L² projections): the
   blueprint must stay readable as actuarial math.
