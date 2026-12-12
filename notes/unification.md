@@ -119,7 +119,22 @@ level (no L² projections).
   keep their proofs (their statements have no `Fintype P`); `sigmaHat_eq_sigmaHatI`,
   `lambdaHat_eq_lambdaHatSI` and `UnbiasedMean.integral_eq` give the same statements for finite `P`
   (checked, not kept: it would duplicate the theorem). Not of the form: the ultimates `yⱼₖ`.
-  Next: the per-file chats above: `Shock`, `CrossedEstimation`, `UnequalEstimation`.
+  *Fifth part, `Shock`, 2026-12-12:* every estimator is of the form, with no exception: the table
+  is linear in `(C, s², τ²)` once `w` is known (`shockCov_eq_linCov`; raw table `shockCov`, defined for
+  any real parameters) and the mean is one number (`oneMean`). So `unbiasedMean_res`,
+  `crossHat_`, `sqSum_`, `CdiagHat_`, `s2Hat_`, `CHat_`, `between_`, `errCovHat_`, `tauHat_`, `KHat_unbiasedMean`
+  are `Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T)` for **every** real `(C, s2, τ2)`
+  (`C ⪰ 0` and the signs are never used); the index is the data's own `J × T` (no sub-index: the
+  between-cohort sums use all cohorts, and a per-cohort `comap` would only restate the same
+  `unbiasedMean_mul`). The proofs are the old ones with `Model.UnbiasedCov.*` replaced by
+  `Core.unbiasedMean_mul` and `Core.UnbiasedMean.{congr, add, const_mul, sum}`; each `Shock.*_unbiased`
+  keeps its statement and is `unbiasedCov_of_mean` of the Core one. New raw definitions `covOf`,
+  `errCovOf` (`K`, `Σ` at any parameters; `covOf_eq`: `K = Σ + τ²I`). The only negative result,
+  `not_unbiased_s2_of_const`, is not an estimator of another shape: no form at all is unbiased
+  (identifiability). Not derived from `Core.henderson_unbiased` (the closed forms are Cramer's
+  rule on two weightings, a Henderson system with `A = 0`; deriving them is a third-instance
+  question, `FactorHenderson`).
+  Next: the per-file chats above: `CrossedEstimation`, `UnequalEstimation`.
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

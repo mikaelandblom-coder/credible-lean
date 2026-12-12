@@ -15,8 +15,10 @@ Distribution-free throughout.
   (`QₖD = 0`) and a nonsingular system `Hₖₗ = Σ QₖVₗ`, `θ̂ = H⁻¹(quad Qₖ X)ₖ` is unbiased for every
   `θ` and `β`; MINQUE's `RVₖR` are such forms. Given `Γ = γΓ₀` the factor table is linear in a
   symmetric `A = γλλᵀ`, `C`, `s²`, `τ²` (`covG_zero_eq_shapeTable`). The shock fit's closed forms
-  `Shock.CdiagHat`, `Shock.s2Hat` are Henderson III with particular forms (`A = 0`); they are not
-  yet derived from `Model.henderson_unbiased` (owner, 2026-11-21: at a third instance). The
+  `Shock.CdiagHat`, `Shock.s2Hat` are Henderson III with particular forms (`A = 0`); they are
+  `Core.UnbiasedMean` for any parameters (`Shock.CdiagHat_unbiasedMean`, `Shock.s2Hat_unbiasedMean`,
+  `Shock.shockCov_eq_linCov`) but not yet derived from `Model.henderson_unbiased` (owner,
+  2026-11-21: at a third instance). The
   table's statements are the case `n = J × T` of the Core's (`CoreHenderson`,
   `Core.henderson_unbiased`).
 * **When the system is nonsingular** (`Model.exists_hendersonMat_det_ne_zero_iff`): some forms
