@@ -2495,3 +2495,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    price into a guarantee; overstating `K` (`ε ≤ 0`) needs no factor. Literature: the step is the Loewner
    anti-monotonicity of the inverse; the misspecified-covariance results noted in `studies/literature.md` (Kantorovich,
    Bloomfield–Watson) bound ratios of MSEs, not the excess through `ΔK`.
+   **Norm form (closed):** if also `K̂ ⪯ (1 + ε)K`, i.e. `−εK ⪯ ΔK ⪯ εK` (`0 ≤ ε < 1`), and `L̂ = L`, then
+   `excess ≤ ε²/(1 − ε)²·ℓ*_vᵀKℓ*_v` (`predMse_totalWeight_sub_le_of_abs_same_L`): a relative error of `ε` in `K` costs
+   at most the fraction `ε²/(1 − ε)²` of the true weights' own noise variance (`ε = 0.2`: 6.25%). Step:
+   `(ΔKx)ᵀK⁻¹(ΔKx) ≤ ε²xᵀKx` (`dotProduct_inv_mulVec_le_sq`, elementary: polarization on `εx ± K⁻¹ΔKx`, no
+   spectral theorem).

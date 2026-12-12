@@ -34,6 +34,9 @@ The bound with the *true* weights in place of the plug-in ones, `excess ≤ ‖�
   the excess is at most `rᵀK⁻¹r/(1 - ε)²` with `r = Δℓ_v - ΔK ℓ*_v`, for any size of error
   (`predMse_totalWeight_sub_le_of_ge`, known `τ²`: `predMse_totalWeight_sub_le_of_ge_same_L`).
   The factor is sharp; the step `K̂⁻¹ ⪯ K⁻¹/(1 - ε)` is `mul_dotProduct_inv_mulVec_le`.
+* **Norm form.** If also `K̂ ⪯ (1 + ε)K` (`|xᵀΔKx| ≤ ε·xᵀKx`), known `τ²`: excess
+  `≤ ε²/(1 - ε)²·ℓ*_vᵀKℓ*_v` (`predMse_totalWeight_sub_le_of_abs_same_L`; the step
+  `(ΔKx)ᵀK⁻¹(ΔKx) ≤ ε²xᵀKx` is `dotProduct_inv_mulVec_le_sq`).
 -/
 
 open Finset Matrix Filter Topology
@@ -282,6 +285,62 @@ theorem predMse_totalWeight_sub_le_of_ge_same_L [Nonempty J] (hK : K.PosDef) (hK
   have h := predMse_totalWeight_sub_le_of_ge hK hK' L L hv c hε hle
   rw [sub_self, zero_sub, mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg] at h
   exact h
+
+/-- **A two-sided relative bound squares on `K⁻¹`**: if `|xᵀDx| ≤ ε·xᵀKx` for all `x`
+(`-εK ⪯ D ⪯ εK`, `D` symmetric, `ε ≥ 0`), then `(Dx)ᵀK⁻¹(Dx) ≤ ε²·xᵀKx`, i.e. `M² ⪯ ε²I` for
+`M = K^{-1/2}DK^{-1/2}`. (Elementary: with `y = K⁻¹Dx`, polarization on `εx ± y` gives
+`4ε·yᵀKy ≤ ε(2ε²·xᵀKx + 2·yᵀKy)`.) -/
+lemma dotProduct_inv_mulVec_le_sq (hK : K.PosDef) {D : Matrix J J ℝ} (hD : D.IsHermitian)
+    {ε : ℝ} (hε : 0 ≤ ε) (hb : ∀ x, |x ⬝ᵥ (D *ᵥ x)| ≤ ε * (x ⬝ᵥ (K *ᵥ x))) (x : J → ℝ) :
+    (D *ᵥ x) ⬝ᵥ (K⁻¹ *ᵥ (D *ᵥ x)) ≤ ε ^ 2 * (x ⬝ᵥ (K *ᵥ x)) := by
+  have hdet : IsUnit K.det := (Matrix.isUnit_iff_isUnit_det K).mp hK.isUnit
+  set y := K⁻¹ *ᵥ (D *ᵥ x)
+  have hy : K *ᵥ y = D *ᵥ x := by rw [mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec]
+  have hB : (D *ᵥ x) ⬝ᵥ y = y ⬝ᵥ (K *ᵥ y) := by rw [hy, dotProduct_comm]
+  have hDs := dotProduct_mulVec_comm_of_isHermitian hD x y
+  have hKs := dotProduct_mulVec_comm_of_isHermitian hK.isHermitian x y
+  have hyD : y ⬝ᵥ (D *ᵥ x) = y ⬝ᵥ (K *ᵥ y) := by rw [← hy]
+  have hB0 : 0 ≤ y ⬝ᵥ (K *ᵥ y) := by simpa using hK.posSemidef.dotProduct_mulVec_nonneg y
+  have key : ∀ s : ℝ, 4 * s * (y ⬝ᵥ (K *ᵥ y))
+      ≤ ε * (2 * s ^ 2 * (x ⬝ᵥ (K *ᵥ x)) + 2 * (y ⬝ᵥ (K *ᵥ y))) := by
+    intro s
+    have h1 := (abs_le.mp (hb (s • x + y))).2
+    have h2 := (abs_le.mp (hb (s • x - y))).1
+    simp only [mulVec_add, mulVec_sub, mulVec_smul, dotProduct_add, dotProduct_sub, add_dotProduct,
+      sub_dotProduct, dotProduct_smul, smul_dotProduct, smul_eq_mul, hDs, hKs, hyD] at h1 h2
+    nlinarith
+  rw [hB]
+  rcases hε.eq_or_lt with h0 | hpos
+  · subst h0
+    have := key 1
+    nlinarith
+  · have := key ε
+    have hA0 : 0 ≤ x ⬝ᵥ (K *ᵥ x) := by simpa using hK.posSemidef.dotProduct_mulVec_nonneg x
+    nlinarith
+
+/-- **The exact gate in norm form, known `τ²`** (Finding 102): if the working `K'` is within the
+fraction `ε < 1` of `K` on both sides (`-εK ⪯ K' - K ⪯ εK`), the plug-in total loses at most
+`ε²/(1 - ε)²·ℓ*_vᵀKℓ*_v`, a fraction of the true weights' own noise variance. -/
+theorem predMse_totalWeight_sub_le_of_abs_same_L [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {ε : ℝ} (hε0 : 0 ≤ ε)
+    (hε : ε < 1) (hb : ∀ x, |x ⬝ᵥ ((K' - K) *ᵥ x)| ≤ ε * (x ⬝ᵥ (K *ᵥ x))) :
+    predMse K (totalCov L v) c (totalWeight K' L v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      ≤ ε ^ 2 / (1 - ε) ^ 2 * (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v)) := by
+  have hle : ∀ x, (1 - ε) * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (K' *ᵥ x) := by
+    intro x
+    have := (abs_le.mp (hb x)).1
+    simp only [sub_mulVec, dotProduct_sub] at this
+    linarith
+  have h := predMse_totalWeight_sub_le_of_ge_same_L hK hK' L hv c hε hle
+  have hD : (K' - K).IsHermitian := hK'.isHermitian.sub hK.isHermitian
+  have h2 := dotProduct_inv_mulVec_le_sq hK hD hε0 hb (totalWeight K L v)
+  have hc : 0 < (1 - ε) ^ 2 := by have : 0 < 1 - ε := by linarith
+                                  positivity
+  calc _ ≤ _ := h
+    _ ≤ ε ^ 2 * (totalWeight K L v ⬝ᵥ (K *ᵥ totalWeight K L v)) / (1 - ε) ^ 2 :=
+        div_le_div_of_nonneg_right h2 hc.le
+    _ = _ := by ring
 
 /-! ### First order -/
 

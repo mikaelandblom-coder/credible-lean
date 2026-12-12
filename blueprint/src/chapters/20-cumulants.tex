@@ -1288,6 +1288,25 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
   $c\,y^\top Ky \le y^\top\hat Ky = y^\top r$.
 \end{proof}
 
+\begin{theorem}[The exact gate in norm form]\label{thm:Core_total_gate_norm}
+  \lean{Credibility.Core.dotProduct_inv_mulVec_le_sq,
+        Credibility.Core.predMse_totalWeight_sub_le_of_abs_same_L}
+  \leanok
+  \uses{thm:Core_total_gate_true}
+  If $-\varepsilon K \preceq \Delta K \preceq \varepsilon K$ with $0 \le \varepsilon < 1$ and
+  $\hat L = L$, the plug-in total loses at most
+  $\frac{\varepsilon^2}{(1-\varepsilon)^2}\,\ell^{*\top}_v K\ell^*_v$. The step: for symmetric $D$
+  with $|x^\top Dx| \le \varepsilon\,x^\top Kx$, $(Dx)^\top K^{-1}(Dx) \le \varepsilon^2 x^\top Kx$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_total_gate_true}
+  By Theorem~\ref{thm:Core_total_gate_true} it suffices to bound
+  $(\Delta K x)^\top K^{-1}(\Delta K x)$. With $y = K^{-1}Dx$, $B = y^\top Ky = y^\top Dx$, polarization
+  gives $4sB = q(sx+y) - q(sx-y) \le \varepsilon(2s^2\,x^\top Kx + 2B)$ for $q(z) = z^\top Dz$;
+  $s = \varepsilon$ gives $B \le \varepsilon^2 x^\top Kx$ ($s = 1$ if $\varepsilon = 0$).
+\end{proof}
+
 \begin{remark}[Finding 102: the factor $(1-\varepsilon)^{-2}$ is sharp]
   For $\hat K = (1-\varepsilon)K$, $\hat L = L$: $h = \tfrac{\varepsilon}{1-\varepsilon}(\ell^*_v - b)$ and
   the ratio of excess to bound is $1 - b^\top Kb/\ell^{*\top}_vK\ell^*_v$, which tends to $1$
