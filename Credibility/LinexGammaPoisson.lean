@@ -24,6 +24,11 @@ its count `n = W x̄/φ` is Poisson with mean `Wθ/φ` given `θ` (volume `W`, d
 * **Actuarial form** (`bayesPosterior_eq_blend`, `linex_premium_blend`): the posterior is the
   gamma law with mean the credibility blend `z x̄ + (1 − z)μ` and rate `B = μ/(zD)`, and the Bayes
   LINEX premium `(1/a) log E[e^{aθ} | x̄]` is `blend · g(a zD/μ)` when `a zD/μ < 1`.
+* **Posterior loss and Bayes risk** (`integral_linex_gammaMeasure`, `posterior_linex_blend`,
+  `hasSum_marginal`, `bayesRisk_blend`): the premium `blend · g(c)` has posterior LINEX loss
+  `a · blend · (g(c) − 1)` (the mgf term is exactly 1); the count's marginal law (negative
+  binomial) sums to 1 by Tonelli, the posterior means average to `μ`, so the Bayes risk is
+  `aμ(g(c) − 1)`.
 -/
 
 open MeasureTheory ProbabilityTheory Real
@@ -225,6 +230,169 @@ theorem linex_premium_blend {μ τ2 W phi D z xbar a : ℝ} (hμ : 0 < μ) (hτ 
   congr 1
   · field_simp
   · congr 1; field_simp
+
+/-! ### Posterior LINEX loss and Bayes risk -/
+
+/-- **LINEX loss under a gamma law.** For `a < B`, the expected LINEX loss of the premium `p`
+when the level is `Gamma(α, B)` is `e^{−ap}(1 − a/B)^{−α} − a(α/B − p) − 1`. -/
+theorem integral_linex_gammaMeasure {α B a : ℝ} (hα : 0 < α) (hB : 0 < B) (haB : a < B) (p : ℝ) :
+    ∫ θ, LinexNormal.linex a (θ - p) ∂gammaMeasure α B
+      = exp (-(a * p)) * (1 - a / B) ^ (-α) - a * (α / B - p) - 1 := by
+  have hP := isProbabilityMeasure_gammaMeasure hα hB
+  have h1 : 0 < 1 - a / B := by rw [sub_pos, div_lt_one hB]; exact haB
+  have hexp : Integrable (fun θ => exp (a * θ)) (gammaMeasure α B) :=
+    .of_integral_ne_zero (by rw [integral_exp_mul_gammaMeasure hα hB haB]; positivity)
+  have hid : Integrable (fun θ : ℝ => θ) (gammaMeasure α B) :=
+    .of_integral_ne_zero (by rw [integral_id_gammaMeasure hα hB]; positivity)
+  have hfun : (fun θ => LinexNormal.linex a (θ - p))
+      = fun θ => (exp (-(a * p)) * exp (a * θ) - a * θ) + (a * p - 1) := by
+    funext θ; unfold LinexNormal.linex
+    rw [← exp_add]; ring_nf
+  have hI1 : Integrable (fun θ => exp (-(a * p)) * exp (a * θ)) (gammaMeasure α B) :=
+    hexp.const_mul _
+  have hI2 : Integrable (fun θ : ℝ => a * θ) (gammaMeasure α B) := hid.const_mul _
+  have hI : Integrable (fun θ => exp (-(a * p)) * exp (a * θ) - a * θ) (gammaMeasure α B) :=
+    hI1.sub hI2
+  rw [hfun, integral_add hI (integrable_const _), integral_sub hI1 hI2, integral_const_mul,
+    integral_const_mul,
+    integral_exp_mul_gammaMeasure hα hB haB, integral_id_gammaMeasure hα hB, integral_const]
+  simp; ring
+
+/-- **The Bayes LINEX premium's loss under a gamma law.** For `a ≠ 0`, `a < B`, the premium
+`(α/B)·g(a/B)` has expected LINEX loss `a·(α/B)·(g(a/B) − 1)`: the mgf term is exactly `1`. -/
+theorem integral_linex_premium_gammaMeasure {α B a : ℝ} (hα : 0 < α) (hB : 0 < B) (ha : a ≠ 0)
+    (haB : a < B) :
+    ∫ θ, LinexNormal.linex a (θ - (α / B) * linexFactor (a / B)) ∂gammaMeasure α B
+      = a * (α / B) * (linexFactor (a / B) - 1) := by
+  have h1 : 0 < 1 - a / B := by rw [sub_pos, div_lt_one hB]; exact haB
+  have hM : (1 - a / B) ^ (-α) = exp (a * ((α / B) * linexFactor (a / B))) := by
+    have h := linex_premium_gammaMeasure hα hB ha haB
+    rw [integral_exp_mul_gammaMeasure hα hB haB] at h
+    rw [← h, ← mul_assoc, mul_one_div_cancel ha, one_mul, exp_log (rpow_pos_of_pos h1 _)]
+  rw [integral_linex_gammaMeasure hα hB haB, hM, ← exp_add, neg_add_cancel, exp_zero]
+  ring
+
+/-- **Finding 107 (b), the posterior loss.** In the gamma–Poisson world of
+`bayesPosterior_eq_blend`, for `a ≠ 0` with `c = a zD/μ < 1`, the posterior expected LINEX loss
+of the Bayes premium `blend · g(c)` is `a · blend · (g(c) − 1)`. -/
+theorem posterior_linex_blend {μ τ2 W phi D z xbar a : ℝ} (hμ : 0 < μ) (hτ : 0 < τ2) (hW : 0 < W)
+    (hphi : 0 < phi) (n : ℕ) (hD : D = phi * μ / W) (hz : z = τ2 / (τ2 + D)) (hx : xbar = phi * n / W)
+    (ha : a ≠ 0) (hc : a * z * D / μ < 1) :
+    ∫ θ, LinexNormal.linex a (θ - (z * xbar + (1 - z) * μ) * linexFactor (a * z * D / μ))
+        ∂bayesPosterior (gammaMeasure (μ ^ 2 / τ2) (μ / τ2)) (poissonLik (W / phi) n)
+      = a * (z * xbar + (1 - z) * μ) * (linexFactor (a * z * D / μ) - 1) := by
+  rw [bayesPosterior_eq_blend hμ hτ hW hphi n hD hz hx]
+  have hDp : 0 < D := hD ▸ by positivity
+  have hzp : 0 < z := hz ▸ by positivity
+  have hz1 : z < 1 := hz ▸ (div_lt_one (by positivity)).2 (by linarith)
+  have hxp : 0 ≤ xbar := hx ▸ by positivity
+  have hBp : 0 < μ / (z * D) := by positivity
+  have hbl : 0 < z * xbar + (1 - z) * μ := by nlinarith [mul_nonneg hzp.le hxp]
+  have haB : a < μ / (z * D) := by
+    rw [lt_div_iff₀ (by positivity)]
+    rw [div_lt_one hμ] at hc; linarith
+  have hαB : (z * xbar + (1 - z) * μ) * (μ / (z * D)) / (μ / (z * D)) = z * xbar + (1 - z) * μ := by
+    field_simp
+  have hc' : a / (μ / (z * D)) = a * z * D / μ := by field_simp
+  have h := integral_linex_premium_gammaMeasure
+    (α := (z * xbar + (1 - z) * μ) * (μ / (z * D))) (by positivity) hBp ha haB
+  rw [hαB, hc'] at h
+  exact h
+
+/-- A gamma level is almost surely nonnegative. -/
+lemma ae_nonneg_gammaMeasure (α B : ℝ) : ∀ᵐ θ ∂gammaMeasure α B, 0 ≤ θ := by
+  rw [gammaMeasure, ae_withDensity_iff
+    (show Measurable (gammaPDF α B) from (measurable_gammaPDFReal α B).ennreal_ofReal)]
+  refine ae_of_all _ fun θ hθ => ?_
+  by_contra h
+  exact hθ (by simp [gammaPDF, gammaPDFReal, h])
+
+/-- The marginal probability of `n` is the prior mass of its Poisson likelihood. -/
+lemma lintegral_poissonLik_gammaMeasure {α β lam : ℝ} (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam)
+    (n : ℕ) :
+    ∫⁻ θ, ENNReal.ofReal (poissonLik lam n θ) ∂gammaMeasure α β
+      = ENNReal.ofReal (marginal α β lam n) := by
+  have hP := isProbabilityMeasure_gammaMeasure (a := α + n) (r := β + lam)
+    (by positivity) (by positivity)
+  rw [← setLIntegral_univ, ← withDensity_apply _ MeasurableSet.univ,
+    withDensity_poissonLik_gammaMeasure hα hβ hlam n]
+  simp
+
+/-- **The marginal law of the count is a probability law** (negative binomial):
+`∑ₙ P(n) = 1`, by Tonelli from `∑ₙ e^{−λθ}(λθ)ⁿ/n! = 1`. -/
+theorem hasSum_marginal {α β lam : ℝ} (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam) :
+    HasSum (marginal α β lam) 1 := by
+  have hP := isProbabilityMeasure_gammaMeasure hα hβ
+  have hsum : ∑' n, ENNReal.ofReal (marginal α β lam n) = 1 := by
+    simp_rw [← lintegral_poissonLik_gammaMeasure hα hβ hlam]
+    rw [← lintegral_tsum fun n => (measurable_poissonLik lam n).ennreal_ofReal.aemeasurable]
+    have : ∀ᵐ θ ∂gammaMeasure α β, ∑' n, ENNReal.ofReal (poissonLik lam n θ) = 1 := by
+      filter_upwards [ae_nonneg_gammaMeasure α β] with θ hθ
+      have h0 : 0 ≤ lam * θ := by positivity
+      have hs := hasSum_one_poissonMeasure (lam * θ).toNNReal
+      rw [Real.coe_toNNReal _ h0] at hs
+      have hpl : (fun n => poissonLik lam n θ) = fun n => exp (-(lam * θ)) * (lam * θ) ^ n / n ! :=
+        rfl
+      rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => by unfold poissonLik; positivity)
+        (hpl ▸ hs.summable), hpl, hs.tsum_eq, ENNReal.ofReal_one]
+    rw [lintegral_congr_ae this]; simp
+  have hfin : ∀ n, ENNReal.ofReal (marginal α β lam n) ≠ ⊤ := fun _ => ENNReal.ofReal_ne_top
+  have hm : marginal α β lam = fun n => (ENNReal.ofReal (marginal α β lam n)).toReal := by
+    funext n; rw [ENNReal.toReal_ofReal (marginal_pos hα hβ hlam n).le]
+  rw [hm]
+  convert (ENNReal.summable_toReal (hsum ▸ ENNReal.one_ne_top)).hasSum using 1
+  rw [← ENNReal.tsum_toReal_eq hfin, hsum, ENNReal.toReal_one]
+
+/-- The marginal probability times the posterior mean `(α + n)/(β + λ)` is `α/β` times the
+marginal probability at shape `α + 1`. -/
+lemma marginal_mul_mean {α β lam : ℝ} (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam) (n : ℕ) :
+    marginal α β lam n * ((α + n) / (β + lam)) = α / β * marginal (α + 1) β lam n := by
+  have hαn : 0 < α + n := by positivity
+  have hβl : 0 < β + lam := by positivity
+  unfold marginal
+  rw [show α + 1 + (n : ℝ) = (α + n) + 1 by ring, Gamma_add_one hαn.ne', Gamma_add_one hα.ne',
+    rpow_add_one hβ.ne', rpow_add_one hβl.ne']
+  have hG := (Gamma_pos_of_pos hα).ne'
+  have hG' := (Gamma_pos_of_pos hαn).ne'
+  have h1 : 0 < (β + lam) ^ (α + n) := rpow_pos_of_pos hβl _
+  field_simp
+
+/-- **The posterior means average to the prior mean**: `∑ₙ P(n)(α + n)/(β + λ) = α/β`. -/
+theorem hasSum_marginal_mul_mean {α β lam : ℝ} (hα : 0 < α) (hβ : 0 < β) (hlam : 0 < lam) :
+    HasSum (fun n : ℕ => marginal α β lam n * ((α + n) / (β + lam))) (α / β) := by
+  simp_rw [marginal_mul_mean hα hβ hlam]
+  simpa using (hasSum_marginal (by linarith : 0 < α + 1) hβ hlam).mul_left (α / β)
+
+/-- **Finding 107 (b), the Bayes risk.** In the gamma–Poisson world of `bayesPosterior_eq_blend`,
+for `a ≠ 0` with `c = a zD/μ < 1`, averaging the posterior LINEX loss of the Bayes premium
+`blend · g(c)` over the count `n` (marginal probability `P(n)`, negative binomial) gives the
+Bayes risk `aμ(g(c) − 1)`. -/
+theorem bayesRisk_blend {μ τ2 W phi D z a : ℝ} (hμ : 0 < μ) (hτ : 0 < τ2) (hW : 0 < W)
+    (hphi : 0 < phi) (hD : D = phi * μ / W) (hz : z = τ2 / (τ2 + D)) (ha : a ≠ 0)
+    (hc : a * z * D / μ < 1) :
+    HasSum (fun n : ℕ => marginal (μ ^ 2 / τ2) (μ / τ2) (W / phi) n *
+        ∫ θ, LinexNormal.linex a
+            (θ - (z * (phi * n / W) + (1 - z) * μ) * linexFactor (a * z * D / μ))
+          ∂bayesPosterior (gammaMeasure (μ ^ 2 / τ2) (μ / τ2)) (poissonLik (W / phi) n))
+      (a * μ * (linexFactor (a * z * D / μ) - 1)) := by
+  have hmean : ∀ n : ℕ, z * (phi * n / W) + (1 - z) * μ
+      = (μ ^ 2 / τ2 + n) / (μ / τ2 + W / phi) := by
+    intro n; subst hD hz
+    have h1 : 0 < τ2 + phi * μ / W := by positivity
+    field_simp; ring
+  have hterm : ∀ n : ℕ, marginal (μ ^ 2 / τ2) (μ / τ2) (W / phi) n *
+      ∫ θ, LinexNormal.linex a
+          (θ - (z * (phi * n / W) + (1 - z) * μ) * linexFactor (a * z * D / μ))
+        ∂bayesPosterior (gammaMeasure (μ ^ 2 / τ2) (μ / τ2)) (poissonLik (W / phi) n)
+      = a * (linexFactor (a * z * D / μ) - 1) * (marginal (μ ^ 2 / τ2) (μ / τ2) (W / phi) n *
+          ((μ ^ 2 / τ2 + n) / (μ / τ2 + W / phi))) := by
+    intro n
+    rw [posterior_linex_blend hμ hτ hW hphi n hD hz rfl ha hc, hmean]; ring
+  simp_rw [hterm]
+  have h := (hasSum_marginal_mul_mean (α := μ ^ 2 / τ2) (β := μ / τ2) (lam := W / phi)
+    (by positivity) (by positivity) (by positivity)).mul_left (a * (linexFactor (a * z * D / μ) - 1))
+  convert h using 1
+  field_simp
 
 end LinexGammaPoisson
 end Credibility

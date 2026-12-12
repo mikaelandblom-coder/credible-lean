@@ -952,13 +952,15 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{remark}[Finding 107: skewed levels (study S161)]\label{rem:linex_skewed_levels}
-  \uses{thm:LinexNormal_average, thm:LinexMgf_factor, thm:LinexGammaPoisson_blend}
+  \uses{thm:LinexNormal_average, thm:LinexMgf_factor, thm:LinexGammaPoisson_blend,
+    thm:LinexGammaPoisson_risk}
   The average in Theorem~\ref{thm:LinexNormal_average} needs the levels' exponential moments
   (Theorem~\ref{thm:LinexMgf_factor}): with lognormal or Pareto levels every premium with weight
   $w < 1$ has infinite expected LINEX loss, whatever its loading. With gamma levels (mean $m$) and over-dispersed Poisson noise the
   posterior is gamma with mean the blend and variance $zD\cdot\mathrm{blend}/m$, and the Bayes LINEX
   premium is $\mathrm{blend}\cdot g(azD/m)$, $g(c) = -\log(1-c)/c$
-  (part (b), Theorem~\ref{thm:LinexGammaPoisson_blend}), with Bayes risk $am(g(c)-1)$ (derived, not in Lean).
+  (part (b), Theorem~\ref{thm:LinexGammaPoisson_blend}), with posterior loss $a\,\mathrm{blend}\,(g(c)-1)$
+  and Bayes risk $am(g(c)-1)$ (Theorem~\ref{thm:LinexGammaPoisson_risk}).
 \end{remark}
 
 \begin{theorem}[Gamma laws: moment generating function and LINEX premium]\label{thm:LinexGammaPoisson_mgf}
@@ -1019,6 +1021,33 @@ are assumed, and the collective mean $m$ is a fixed number.
   With $\lambda = W/\varphi$ and $n = \lambda\bar x$, the conjugate posterior has rate
   $m/\tau^2 + \lambda = \lambda/z = m/(zD)$ and shape $m^2/\tau^2 + n = \mathrm{blend}\cdot B$; then
   apply the gamma LINEX premium with $a/B = c$.
+\end{proof}
+
+\begin{theorem}[Finding 107 (b): posterior loss and Bayes risk]\label{thm:LinexGammaPoisson_risk}
+  \lean{Credibility.LinexGammaPoisson.integral_linex_gammaMeasure,
+        Credibility.LinexGammaPoisson.integral_linex_premium_gammaMeasure,
+        Credibility.LinexGammaPoisson.posterior_linex_blend,
+        Credibility.LinexGammaPoisson.ae_nonneg_gammaMeasure,
+        Credibility.LinexGammaPoisson.lintegral_poissonLik_gammaMeasure,
+        Credibility.LinexGammaPoisson.hasSum_marginal,
+        Credibility.LinexGammaPoisson.marginal_mul_mean,
+        Credibility.LinexGammaPoisson.hasSum_marginal_mul_mean,
+        Credibility.LinexGammaPoisson.bayesRisk_blend}
+  \leanok
+  \uses{thm:LinexGammaPoisson_mgf, thm:LinexGammaPoisson_conj, thm:LinexGammaPoisson_blend}
+  In the setting of Theorem~\ref{thm:LinexGammaPoisson_blend}, with $a \ne 0$ and $c = azD/m < 1$,
+  the Bayes premium $\mathrm{blend}\cdot g(c)$ has posterior expected LINEX loss
+  $\mathbb E[\mathrm{linex}_a(\theta - \mathrm{blend}\cdot g(c))\mid\bar x] = a\,\mathrm{blend}\,(g(c)-1)$,
+  and averaging over the count $n$ with its marginal (negative binomial) probabilities $P(n)$ gives the
+  Bayes risk $\sum_n P(n)\,a\,\mathrm{blend}_n(g(c)-1) = am(g(c)-1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Under $\mathrm{Gamma}(\alpha, B)$, $\mathbb E\,\mathrm{linex}_a(\theta - p) = e^{-ap}(1-a/B)^{-\alpha} - a(\alpha/B - p) - 1$;
+  at the LINEX premium $p$ the first term is $1$, leaving $a(p - \alpha/B)$. For the average,
+  $\sum_n P(n) = \int \sum_n e^{-\lambda\theta}(\lambda\theta)^n/n!\,d\pi = 1$ by Tonelli, and
+  $P_\alpha(n)\,(\alpha+n)/(\beta+\lambda) = (\alpha/\beta)P_{\alpha+1}(n)$, so the posterior means
+  average to the prior mean $m$.
 \end{proof}
 
 \begin{theorem}[The observed best predictor's collective mean]\label{thm:Core_obpMean}
