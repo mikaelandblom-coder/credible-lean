@@ -73,7 +73,7 @@ theorem integrable_exp_shortfall_iff (hθ : AEMeasurable θ P) (hε : AEMeasurab
   simp_rw [exp_shortfall]
   rw [integrable_const_mul_iff (isUnit_iff_ne_zero.2 (exp_pos _).ne')]
   have hB : ∀ x y : ℝ, ((1 : NNReal) : ENNReal) * ‖x‖ₑ * ‖y‖ₑ ≤ ‖x * y‖ₑ := by
-    intro x y; simp [enorm_mul]
+    intro x y; simp [eNorm_mul]
   constructor
   · intro h
     exact ⟨hI.integrable_left_of_integrable_op (· * ·) 1 one_ne_zero hB h hX hY (hne _ _),

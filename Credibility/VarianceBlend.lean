@@ -845,7 +845,7 @@ lemma integral_noise_noise (i j : J) :
       · subst h; ring
       · simp
     simp_rw [this]
-    simp only [sum_ite_eq, mem_univ, ite_true, if_true]
+    simp only [sum_ite_eq, mem_univ, ite_true]
     have hv := (N.vol_pos i).ne'
     have : ∀ t, (w i t / vol w i) ^ 2 * ((∫ ω, N.S i ω ∂P) / w i t)
         = (∫ ω, N.S i ω ∂P) / vol w i ^ 2 * w i t := fun t => by
@@ -855,7 +855,7 @@ lemma integral_noise_noise (i j : J) :
     rw [← mul_sum]
     have : ∑ t, w i t = vol w i := rfl
     rw [this]; field_simp
-  · simp only [hij, if_false]
+  · simp only [hij, ite_false]
     refine sum_eq_zero fun t _ => sum_eq_zero fun s _ => ?_
     rw [show (fun ω => w i t / vol w i * N.e i t ω * (w j s / vol w j * N.e j s ω))
         = fun ω => w i t / vol w i * (w j s / vol w j) * (N.e i t ω * N.e j s ω) from
@@ -883,7 +883,7 @@ lemma mean_S_nonneg (j : J) : 0 ≤ ∫ ω, N.S j ω ∂P := by
   have := N.nonempty j
   obtain ⟨t⟩ := this
   have h := integral_mul_noise N.hm (w j) (N.cond2 j) t t
-  simp only [if_true] at h
+  simp only [ite_true] at h
   have h0 : 0 ≤ ∫ ω, N.e j t ω * N.e j t ω ∂P := integral_nonneg fun ω => mul_self_nonneg _
   rw [h] at h0
   have := N.w_pos j t
@@ -1019,10 +1019,10 @@ lemma integral_noise_e (k i : J) (t : ι i) :
   by_cases hki : k = i
   · subst hki
     simp_rw [integral_mul_noise N.hm (w k) (N.cond2 k)]
-    simp only [mul_ite, mul_zero, sum_ite_eq', mem_univ, if_true, estVar]
+    simp only [mul_ite, mul_zero, sum_ite_eq', mem_univ, ite_true, estVar]
     have := (N.w_pos k t).ne'
     field_simp
-  · rw [if_neg hki]
+  · rw [ite_eq_right_iff.mpr (fun h => absurd h hki)]
     refine sum_eq_zero fun s _ => ?_
     rw [← integral_condExp N.hm, integral_congr_ae (N.cond_cross k i hki s t)]; simp
 
