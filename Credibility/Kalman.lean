@@ -33,8 +33,11 @@ these second moments are assumed; the means are known (centred at the collective
   (`Core.blup` with no fixed effect), and its error is `P_N`. The proof is one induction: the
   weights solve the normal equations `K g = ℓ` (`normal_eq`).
 * **Weights are nonnegative** when every `φ_t ≥ 0` (`weight_nonneg`): with a one-dimensional
-  state, negative per-period weights (Pinquet 2020, Finding 25) need `φ < 0`, a second state
-  dimension or several cohorts. The weight on year `s` is
+  state, negative per-period weights need `φ < 0`, a second state dimension or several cohorts
+  (Finding 25). Pinquet (2020) gives sufficient conditions (nonnegative generalized partial
+  autocorrelations) for nonnegative weights, for one stationary scalar effect with unequal
+  exposures; he does not treat several cohorts or a vector state (Finding 103,
+  `studies/literature.md` §10bs). The weight on year `s` is
   `k_s Φ(s,T) Π_{s<u<T}(1 - k_u)` (`weight_eq_prod`): geometric discounting.
 -/
 
