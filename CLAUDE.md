@@ -157,6 +157,10 @@ docstring has the details and Lean names.
 - Prefer existing Mathlib lemmas: `exact?`, `apply?`, or grep in
   `.lake/packages/mathlib`.
 - Versions: Lean v4.37.0-rc2, Mathlib master 7a77fffb (pinned 2026-12-12; tag v4.36.0 fc4f59e5 was the previous pin).
+- Bumping the pin: after the bump is pushed, update the `# mathlib pin:` line of the
+  lean environment's setup script (`update_environment`, the owner approves on a card)
+  and of `setup-script.sh`. The changed script makes the next fresh container rebuild
+  the snapshot; until then every chat re-downloads the cache and recompiles.
 
 ## When you close a `sorry` or log a finding
 Commit each closed `sorry` separately, with a short message, after:
