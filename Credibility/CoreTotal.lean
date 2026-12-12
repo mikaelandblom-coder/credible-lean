@@ -30,6 +30,10 @@ plug-in weights `ℓ̂_v`; the true model `(K, L)` the best ones `ℓ*_v`.
 
 The bound with the *true* weights in place of the plug-in ones, `excess ≤ ‖ΔK ℓ*_v‖²` in the
 `K⁻¹`-norm, holds only at first order: it fails for a working `K̂` far from `K` (Finding 102).
+* **Exact gate from the true weights.** If `K̂ ⪰ (1 - ε)K` (`ε < 1`, no upper bound on `K̂`),
+  the excess is at most `rᵀK⁻¹r/(1 - ε)²` with `r = Δℓ_v - ΔK ℓ*_v`, for any size of error
+  (`predMse_totalWeight_sub_le_of_ge`, known `τ²`: `predMse_totalWeight_sub_le_of_ge_same_L`).
+  The factor is sharp; the step `K̂⁻¹ ⪯ K⁻¹/(1 - ε)` is `mul_dotProduct_inv_mulVec_le`.
 -/
 
 open Finset Matrix Filter Topology
@@ -209,6 +213,75 @@ theorem predMse_totalWeight_sub_le_smul_one [Nonempty J] (hK : K.PosDef) (hK' : 
   have h := predMse_totalWeight_sub_le hK hK' (τ2 • (1 : Matrix J J ℝ))
     (τ2' • (1 : Matrix J J ℝ)) hv c
   rwa [totalCov_smul_one, totalCov_smul_one, ← sub_smul] at h
+
+/-! ### The gate from the true weights, exact under a relative error bound -/
+
+/-- **The inverse reverses the Loewner order**, as quadratic forms: if `c·K ⪯ K'` (`c > 0`), then
+`c·rᵀK'⁻¹r ≤ rᵀK⁻¹r`. (With `y = K'⁻¹r`, `x = K⁻¹r`: `0 ≤ (cy - x)ᵀK(cy - x)` and
+`c·yᵀKy ≤ yᵀK'y = rᵀy`.) -/
+lemma mul_dotProduct_inv_mulVec_le (hK : K.PosDef) (hK' : K'.PosDef) {c : ℝ} (hc : 0 < c)
+    (hle : ∀ x, c * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (K' *ᵥ x)) (r : J → ℝ) :
+    c * (r ⬝ᵥ (K'⁻¹ *ᵥ r)) ≤ r ⬝ᵥ (K⁻¹ *ᵥ r) := by
+  have hdet : IsUnit K.det := (Matrix.isUnit_iff_isUnit_det K).mp hK.isUnit
+  have hdet' : IsUnit K'.det := (Matrix.isUnit_iff_isUnit_det K').mp hK'.isUnit
+  set y := K'⁻¹ *ᵥ r
+  set x := K⁻¹ *ᵥ r
+  have hy : K' *ᵥ y = r := by rw [mulVec_mulVec, mul_nonsing_inv _ hdet', one_mulVec]
+  have hx : K *ᵥ x = r := by rw [mulVec_mulVec, mul_nonsing_inv _ hdet, one_mulVec]
+  have hpsd : 0 ≤ (c • y - x) ⬝ᵥ (K *ᵥ (c • y - x)) := by
+    simpa using hK.posSemidef.dotProduct_mulVec_nonneg (c • y - x)
+  have hsym := dotProduct_mulVec_comm_of_isHermitian hK.isHermitian x y
+  have hexp : (c • y - x) ⬝ᵥ (K *ᵥ (c • y - x))
+      = c ^ 2 * (y ⬝ᵥ (K *ᵥ y)) - 2 * c * (y ⬝ᵥ r) + x ⬝ᵥ r := by
+    simp only [mulVec_sub, mulVec_smul, dotProduct_sub, sub_dotProduct, dotProduct_smul,
+      smul_dotProduct, smul_eq_mul, hsym, hx]
+    ring
+  have h1 := hle y
+  rw [hy] at h1
+  have hry : r ⬝ᵥ y = y ⬝ᵥ r := dotProduct_comm _ _
+  have hrx : r ⬝ᵥ x = x ⬝ᵥ r := dotProduct_comm _ _
+  rw [hry, hrx]
+  nlinarith [mul_le_mul_of_nonneg_left h1 hc.le]
+
+/-- **The exact gate from the true weights** (Finding 102): if the working `K'` understates `K`
+by at most the fraction `ε < 1` (`K' ⪰ (1 - ε)K`), the plug-in total loses at most
+`rᵀK⁻¹r/(1 - ε)²` with `r = Δℓ_v - (K' - K)ℓ*_v`: the first-order gate (`totalPrice_le`) times
+`(1 - ε)⁻²`, for any size of error, `ΔL` included. No upper bound on `K'` is needed. Sharp: the
+supremum of the ratio over `K' = (1 - ε)K` is `1`. -/
+theorem predMse_totalWeight_sub_le_of_ge [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L L' : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {ε : ℝ} (hε : ε < 1)
+    (hle : ∀ x, (1 - ε) * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (K' *ᵥ x)) :
+    predMse K (totalCov L v) c (totalWeight K' L' v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      ≤ (totalCov L' v - totalCov L v - (K' - K) *ᵥ totalWeight K L v)
+          ⬝ᵥ (K⁻¹ *ᵥ (totalCov L' v - totalCov L v - (K' - K) *ᵥ totalWeight K L v))
+          / (1 - ε) ^ 2 := by
+  have hc : 0 < 1 - ε := by linarith
+  set r := totalCov L' v - totalCov L v - (K' - K) *ᵥ totalWeight K L v
+  set h := totalWeight K' L' v - totalWeight K L v
+  rw [predMse_totalWeight_working hK hK' L L' hv c, add_sub_cancel_left, le_div_iff₀ (by positivity)]
+  have hh : h = zeroSumSolve K' r := totalWeight_sub_eq hK hK' L L' hv
+  have h1 : (1 - ε) * (h ⬝ᵥ (K *ᵥ h)) ≤ r ⬝ᵥ zeroSumSolve K' r := by
+    have := hle h
+    rw [hh, zeroSumSolve_quad hK'] at this
+    rwa [hh]
+  have h2 := dotProduct_zeroSumSolve_le hK' r
+  have h3 := mul_dotProduct_inv_mulVec_le hK hK' hc hle r
+  have hE : 0 ≤ h ⬝ᵥ (K *ᵥ h) := by simpa using hK.posSemidef.dotProduct_mulVec_nonneg h
+  nlinarith [mul_le_mul_of_nonneg_left h1 hc.le, mul_le_mul_of_nonneg_left h2 hc.le]
+
+/-- **The exact gate from the true weights, known `τ²`**: with `L' = L`, `K' ⪰ (1 - ε)K`, the
+plug-in total loses at most `(ΔK ℓ*_v)ᵀK⁻¹(ΔK ℓ*_v)/(1 - ε)²`. -/
+theorem predMse_totalWeight_sub_le_of_ge_same_L [Nonempty J] (hK : K.PosDef) (hK' : K'.PosDef)
+    (L : Matrix J J ℝ) {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {ε : ℝ} (hε : ε < 1)
+    (hle : ∀ x, (1 - ε) * (x ⬝ᵥ (K *ᵥ x)) ≤ x ⬝ᵥ (K' *ᵥ x)) :
+    predMse K (totalCov L v) c (totalWeight K' L v)
+        - predMse K (totalCov L v) c (totalWeight K L v)
+      ≤ ((K' - K) *ᵥ totalWeight K L v) ⬝ᵥ (K⁻¹ *ᵥ ((K' - K) *ᵥ totalWeight K L v))
+          / (1 - ε) ^ 2 := by
+  have h := predMse_totalWeight_sub_le_of_ge hK hK' L L hv c hε hle
+  rw [sub_self, zero_sub, mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg] at h
+  exact h
 
 /-! ### First order -/
 

@@ -1264,6 +1264,39 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
   (Theorem~\ref{thm:Core_total_gate}) evaluates the error on $\hat\ell_v$: $40.905$.
 \end{remark}
 
+\begin{theorem}[The exact gate from the true weights]\label{thm:Core_total_gate_true}
+  \lean{Credibility.Core.mul_dotProduct_inv_mulVec_le,
+        Credibility.Core.predMse_totalWeight_sub_le_of_ge,
+        Credibility.Core.predMse_totalWeight_sub_le_of_ge_same_L}
+  \leanok
+  \uses{thm:Core_totalWeight_eq_blup, thm:Core_totalWeight_sub, lem:Core_zeroSumSolve,
+    lem:Core_zeroSumSolve_le}
+  If $\hat K \succeq (1-\varepsilon)K$ with $\varepsilon < 1$ (no upper bound on $\hat K$), the
+  plug-in total loses at most $r^\top K^{-1}r/(1-\varepsilon)^2$, $r = \Delta\ell_v - \Delta K\,\ell^*_v$,
+  for any size of error, $\Delta L$ included; for known $\tau^2$:
+  $(\Delta K\ell^*_v)^\top K^{-1}(\Delta K\ell^*_v)/(1-\varepsilon)^2$. Here $c K \preceq \hat K$
+  ($c > 0$) gives $c\,r^\top\hat K^{-1}r \le r^\top K^{-1}r$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_totalWeight_eq_blup, thm:Core_totalWeight_sub, lem:Core_zeroSumSolve,
+    lem:Core_zeroSumSolve_le}
+  With $h = \hat\ell_v - \ell^*_v = \hat Qr$ (working geometry):
+  $(1-\varepsilon)\,h^\top Kh \le h^\top\hat Kh = r^\top\hat Qr \le r^\top\hat K^{-1}r
+  \le r^\top K^{-1}r/(1-\varepsilon)$. The last step: with $y = \hat K^{-1}r$, $x = K^{-1}r$,
+  $0 \le (cy - x)^\top K(cy - x) = c^2y^\top Ky - 2c\,y^\top r + x^\top r$ and
+  $c\,y^\top Ky \le y^\top\hat Ky = y^\top r$.
+\end{proof}
+
+\begin{remark}[Finding 102: the factor $(1-\varepsilon)^{-2}$ is sharp]
+  For $\hat K = (1-\varepsilon)K$, $\hat L = L$: $h = \tfrac{\varepsilon}{1-\varepsilon}(\ell^*_v - b)$ and
+  the ratio of excess to bound is $1 - b^\top Kb/\ell^{*\top}_vK\ell^*_v$, which tends to $1$
+  ($K = I_J$, $L = \mathrm{diag}(1, 0, \dots)$, $v = e_1$: $1 - 1/J$). The counterexample above is
+  $J = 2$, $\varepsilon = 0.9$: $40.5 = \tfrac12\cdot 100\cdot 0.81$. Only understating $K$ is
+  penalised: $\hat K \succeq K$ ($\varepsilon = 0$) gives the first-order gate exactly. Numerics (40\,000 random $K$, $\hat K \succeq
+  (1-\varepsilon)K$, $\hat L$, $v$, $J \le 5$): max ratio $0.99999998$.
+\end{remark}
+
 \begin{theorem}[The total against its cohorts (Jensen)]\label{thm:Core_totalPrice_le_sum}
   \lean{Credibility.Core.zeroSumSolve_add, Credibility.Core.zeroSumSolve_sum_smul,
         Credibility.Core.totalPrice_le_sum_blupPrice}

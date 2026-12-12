@@ -2483,3 +2483,15 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    signs cancel, price → 0 while the cohorts' stay positive). Signed `v` (short positions): `totalPrice ≤ (Σ|vⱼ|)·Σ|vⱼ|·blupPrice_j`, i.e. constant `(Σ|vⱼ|)²`
    against the `|v|`-weighted average (Lean: `totalPrice_le_abs_mul_sum_blupPrice`, `quad_sum_smul_le`; needs no `Σv = 1`;
    numerically sharp).
+   **Exact gate from the true weights (closed):** if the working `K̂` understates `K` by at most the fraction `ε < 1`,
+   `K̂ ⪰ (1 − ε)K` (no upper bound needed), then for any size of error, `ΔL` included,
+   `excess ≤ rᵀK⁻¹r/(1 − ε)²` with `r = Δℓ_v − ΔKℓ*_v` (`predMse_totalWeight_sub_le_of_ge`; known `τ²`:
+   `(ΔKℓ*_v)ᵀK⁻¹(ΔKℓ*_v)/(1 − ε)²`, `…_same_L`): the first-order gate times `(1 − ε)⁻²`. Proof: `h = Q̂r`, so
+   `(1 − ε)hᵀKh ≤ hᵀK̂h = rᵀQ̂r ≤ rᵀK̂⁻¹r ≤ rᵀK⁻¹r/(1 − ε)` (the inverse reverses the Loewner order,
+   `mul_dotProduct_inv_mulVec_le`, elementary). **Sharp:** for `K̂ = (1 − ε)K`, `L̂ = L` the ratio is
+   `1 − bᵀKb/ℓ*ᵀKℓ*` (`K = I_J`, `L = diag(1, 0, …)`, `v = e₁`: `1 − 1/J → 1`); the counterexample above is `J = 2`,
+   `ε = 0.9`: `40.5 = ½·100·0.81`. Numerics (40 000 random `K`, `K̂ ⪰ (1 − ε)K`, `L̂`, `v`, `J ≤ 5`): max ratio 0.99999998.
+   Reading for practice: a lower bound on the fitted noise (e.g. `K̂ ⪰ 0.8K`, so a factor ≤ 1.56) turns the first-order
+   price into a guarantee; overstating `K` (`ε ≤ 0`) needs no factor. Literature: the step is the Loewner
+   anti-monotonicity of the inverse; the misspecified-covariance results noted in `studies/literature.md` (Kantorovich,
+   Bloomfield–Watson) bound ratios of MSEs, not the excess through `ΔK`.
