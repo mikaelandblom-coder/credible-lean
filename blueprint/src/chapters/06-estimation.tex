@@ -100,13 +100,17 @@ proved once for any symmetric $C$.
         Credibility.Core.UnbiasedMean.unique, Credibility.Core.UnbiasedMean.congr,
         Credibility.Core.UnbiasedMean.add, Credibility.Core.UnbiasedMean.const_mul,
         Credibility.Core.UnbiasedMean.sum, Credibility.Core.UnbiasedMean.of_mul,
+        Credibility.Core.UnbiasedMean.comap, Credibility.Core.sum_comap,
         Credibility.Core.unbiasedMean_mul}
   \leanok
   \uses{def:core_unbiased_mean}
   For data indexed by any finite set, a form $Q$ has expectation $\theta$ for all means $X\beta$
   iff $\sum_{p,q}Q_{pq}C_{pq} = \theta$ and $X^\top(Q + Q^\top)X = 0$. For a symmetric $C$
   the expectation depends only on the form, so unbiasedness fixes the value; it is preserved by
-  sums, scalar multiples and a design $XE$ with columns in that of $X$. If $X^\top\ell = 0$, then
+  sums, scalar multiples and a design $XE$ with columns in that of $X$. It is also preserved by
+  restriction to a sub-index $\varphi : n' \to n$: if $f$ is unbiased for the table
+  $C_{\varphi p\,\varphi q}$ and the rows $X_{\varphi p}$, then $y \mapsto f(y\circ\varphi)$ is unbiased for
+  $C$ and $X$ (the form is pushed forward along $\varphi$). If $X^\top\ell = 0$, then
   $(\ell^\top y)(m^\top y)$ is unbiased for $\sum_{p,q}\ell_pm_qC_{pq}$.
   Theorem~\ref{thm:unbiased_mean} is the case $n = J\times T$.
 \end{theorem}

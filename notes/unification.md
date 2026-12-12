@@ -104,9 +104,22 @@ level (no L² projections).
   its corollaries. `Cells.lambdaHat_unbiased` is now `UnbiasedMean.integral_eq` of the Core
   statement (the old proof via `CoreVector.integral_correctedLambda` is gone); `withinS_unbiased`
   keeps its proof (its statement has no `Fintype P`, the index needs it). Not of the form:
-  `cohortMean` (linear, an input) and the PSD projection of `Λ̂` (nonlinear). Next: the per-file
-  chats above: `SliceEstimation` (same cohort/slice index, `Core.unbiasedMean_weighted_spread`
-  twice), `Shock`, `CrossedEstimation`, `UnequalEstimation`.
+  `cohortMean` (linear, an input) and the PSD projection of `Λ̂` (nonlinear).
+  *Fourth part, `SliceEstimation`, 2026-12-12:* both `σ̂ₖ²` and `Λ̂` (any weights `π`, `Σπ = 1`) are of
+  the form, on `LayerEstimation.Idx` (cells × slices) with the table `sliceCov` (`sliceCov_eq_linCov`:
+  linear in `(Λ, σ²)`). `layerCov` does not hold the whole data: it has one volume per cell, a slice
+  has its own `vⱼₜₖ`; but one slice alone is a one-layer `Cells`. So `σ̂ₖ²` is
+  `LayerEstimation.withinSI_unbiased_common` restricted to the sub-index (`sigmaHatI_unbiased`), and
+  `Λ̂` is `Core.unbiasedMean_weighted_spread` over the months with the chain-ladder ultimates `yⱼₖ`
+  as the estimates (`spreadSI_unbiased`, new table-level `bil_ymv`: `cov(yⱼₖ, yᵢᵣ) =
+  δⱼᵢ(Λₖᵣ + δₖᵣσₖ²/vⱼₖ)`) less `σ̂ₖ²` (`lambdaHatSI_unbiased`). New at Core level, in
+  `CoreHenderson`: `Core.UnbiasedMean.comap` (restriction to a sub-index: `f` unbiased for the
+  restricted table and design makes `y ↦ f (y ∘ φ)` unbiased), the one tool that lets a sub-model's
+  estimator be reused inside a larger one. `Slices.sigmaHat_unbiased` and `Slices.lambdaHat_unbiased`
+  keep their proofs (their statements have no `Fintype P`); `sigmaHat_eq_sigmaHatI`,
+  `lambdaHat_eq_lambdaHatSI` and `UnbiasedMean.integral_eq` give the same statements for finite `P`
+  (checked, not kept: it would duplicate the theorem). Not of the form: the ultimates `yⱼₖ`.
+  Next: the per-file chats above: `Shock`, `CrossedEstimation`, `UnequalEstimation`.
 - **U2. Restricted classes, generic** (lean, Opus for the statement). At `predMse` level: for an
   affine class of unbiased weights `d₀ + Aθ`, the best `θ` solves the normal equations in the
   `K`-metric, and every rule in the class costs `MSE(d*) + ‖d_best − d*‖²_K + ‖d − d_best‖²_K`.

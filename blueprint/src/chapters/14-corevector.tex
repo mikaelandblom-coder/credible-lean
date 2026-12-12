@@ -2230,6 +2230,56 @@ severity) are such predictors, and so is the matrix blend.
   Month $j$ of the triangle is seen $n_j = S - j$ times.
 \end{proof}
 
+\begin{definition}[The slices as a Core table]\label{def:SE_core_table}
+  \lean{Credibility.SliceEstimation.sliceCov, Credibility.SliceEstimation.sliceIdx,
+        Credibility.SliceEstimation.sliceV, Credibility.SliceEstimation.sliceParam,
+        Credibility.SliceEstimation.ymv, Credibility.SliceEstimation.yI,
+        Credibility.SliceEstimation.spreadSI, Credibility.SliceEstimation.sigmaHatI,
+        Credibility.SliceEstimation.lambdaHatSI}
+  \leanok
+  \uses{def:SE_slices, def:LE_core_table, def:core_unbiased_mean}
+  Data $y$ indexed by the observed cells times the slices $(j, t \in T_j, k)$ (the index of
+  Definition~\ref{def:LE_core_table}), one level per slice ($E y_{jtk} = m_k$), covariance table
+  $C_{(j,t,k),(i,s,r)} = \delta_{ji}(\Lambda_{kr} + \delta_{ts}\delta_{kr}\sigma_k^2/v_{jtk})$, linear in the
+  parameters $(\Lambda_{kr}, \sigma_k^2)$. The volume depends on the slice, so the table of
+  Definition~\ref{def:LE_core_table} (one volume per cell) does not hold the data; slice $k$ alone does
+  (one layer, volumes $v_{jtk}$). The estimators $\hat\sigma_k^2$, $\hat\Lambda_{kr}$ as functions of $y$.
+\end{definition}
+
+\begin{theorem}[$\hat\sigma_k^2$ and $\hat\Lambda$ are unbiased quadratic forms, at the level of $K$]\label{thm:SE_core}
+  \lean{Credibility.SliceEstimation.sliceCov_eq_linCov, Credibility.SliceEstimation.sliceCov_sliceIdx,
+        Credibility.SliceEstimation.sliceCov_idx, Credibility.SliceEstimation.commonDesign_submatrix,
+        Credibility.SliceEstimation.sigmaHatI_unbiased, Credibility.SliceEstimation.sum_ymv,
+        Credibility.SliceEstimation.sum_ymv_one, Credibility.SliceEstimation.bil_ymv,
+        Credibility.SliceEstimation.commonDesign_ymv, Credibility.SliceEstimation.spreadSI_unbiased,
+        Credibility.SliceEstimation.lambdaHatSI_unbiased,
+        Credibility.SliceEstimation.sigmaHat_eq_sigmaHatI, Credibility.SliceEstimation.y_eq_yI,
+        Credibility.SliceEstimation.lambdaHat_eq_lambdaHatSI}
+  \leanok
+  \uses{def:SE_core_table, thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean,
+        lem:SE_lambdaHat_eq}
+  For the table of Definition~\ref{def:SE_core_table}, with some month of two development months:
+  $\hat\sigma_k^2$ is unbiased for $\sigma_k^2$ (whatever $\Lambda$); for any weights with $\sum_j\pi_j = 1$,
+  $\sum_j\pi_j^2 \ne 1$, $\hat\Lambda_{kr}$ is unbiased for $\Lambda_{kr}$. The spread
+  $\sum_j\pi_j(y_{jk} - \bar y_k)(y_{jr} - \bar y_r)$ of the chain-ladder ultimates has mean
+  $\sum_j\pi_j(1 - \pi_j)(\Lambda_{kr} + \delta_{kr}\sigma_k^2/v_{jk})$ and
+  $\hat\Lambda_{kr} = [\text{spread} - \delta_{kr}\sum_j\pi_j(1 - \pi_j)\hat\sigma_k^2/v_{jk}]/\sum_j\pi_j(1 - \pi_j)$.
+  The Lean definitions of the file are these functions of the cells (\texttt{sigmaHat\_eq\_sigmaHatI},
+  \texttt{lambdaHat\_eq\_lambdaHatSI}); \texttt{Slices.sigmaHat\_unbiased} and \texttt{Slices.lambdaHat\_unbiased} keep
+  their proofs (the index needs a finite set of slices, their statements do not).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LE_core, thm:core_weighted_spread, thm:core_unbiased_mean, lem:SE_lambdaHat_eq}
+  $\hat\sigma_k^2$: slice $k$ is a one-layer cell array, so $\hat S$ of Theorem~\ref{thm:LE_core} is unbiased for
+  its table, which is the restriction of the slice table to the sub-index (Theorem~\ref{thm:core_unbiased_mean},
+  restriction). Spread: Theorem~\ref{thm:core_weighted_spread} with the months' ultimates $y_j$ as the estimates
+  (weights $\pi_j$, $V = 1$; each $y_{jk}$ is unbiased for $m_k$, so differences annihilate the design) and
+  $\operatorname{cov}(y_{jk}, y_{ir}) = \delta_{ji}(\Lambda_{kr} + \delta_{kr}\sigma_k^2/v_{jk})$ at table level:
+  $\frac12\sum_{j,i}\pi_j\pi_i(a_j + a_i - 2\delta_{ji}a_j) = \sum_j\pi_j(1 - \pi_j)a_j$. Linearity
+  (Theorem~\ref{thm:core_unbiased_mean}) and Lemma~\ref{lem:SE_lambdaHat_eq} give $\hat\Lambda$.
+\end{proof}
+
 \begin{remark}[Finding 83: the same question on a run-off triangle]
   The chain-ladder ultimate per volume of a slice is the Bühlmann--Straub mean of its increments, increment $t$ of
   accident month $j$ weighted by $w_j\Delta p_t$, so the development months play the years and each accident month

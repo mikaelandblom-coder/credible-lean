@@ -258,6 +258,53 @@ lemma UnbiasedMean.of_mul {C : n → n → ℝ} {B' : Type*} [Fintype B'] {X : M
   obtain ⟨Q, hQ, hE⟩ := h
   exact ⟨Q, hQ, fun β => by rw [← Matrix.mulVec_mulVec]; exact hE _⟩
 
+/-- Pushing a matrix along an index map `φ : n' → n`: `Σₚ,q (Σ_{φp'=p, φq'=q} Q'ₚ'q') gₚq = Σₚ',q' Q'ₚ'q' g_{φp'}{φq'}`. -/
+lemma sum_comap {n' : Type*} [Fintype n'] [DecidableEq n] (φ : n' → n) (Q' : n' → n' → ℝ) (g : n → n → ℝ) :
+    ∑ p, ∑ q, (∑ p', ∑ q', if φ p' = p ∧ φ q' = q then Q' p' q' else 0) * g p q
+      = ∑ p', ∑ q', Q' p' q' * g (φ p') (φ q') := by
+  have h1 : ∀ p q, (∑ p', ∑ q', if φ p' = p ∧ φ q' = q then Q' p' q' else 0) * g p q
+      = ∑ p', ∑ q', if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0 := by
+    intro p q
+    rw [sum_mul]
+    refine sum_congr rfl fun p' _ => ?_
+    rw [sum_mul]
+    refine sum_congr rfl fun q' _ => ?_
+    split_ifs <;> simp
+  simp_rw [h1]
+  calc ∑ p, ∑ q, ∑ p', ∑ q', (if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0)
+      = ∑ p, ∑ p', ∑ q, ∑ q', (if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0) :=
+        sum_congr rfl fun p _ => sum_comm
+    _ = ∑ p', ∑ p, ∑ q, ∑ q', (if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0) := sum_comm
+    _ = ∑ p', ∑ p, ∑ q', ∑ q, (if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0) :=
+        sum_congr rfl fun p' _ => sum_congr rfl fun p _ => sum_comm
+    _ = ∑ p', ∑ q', ∑ p, ∑ q, (if φ p' = p ∧ φ q' = q then Q' p' q' * g p q else 0) :=
+        sum_congr rfl fun p' _ => sum_comm
+    _ = _ := by
+        refine sum_congr rfl fun p' _ => sum_congr rfl fun q' _ => ?_
+        simp [ite_and]
+
+
+/-- **A sub-index**: data on a part of the index. If `f` is unbiased for `θ` on the sub-index
+`n'` (reached by `φ : n' → n`) with the covariance table and design restricted to it, then
+`y ↦ f (y ∘ φ)` is unbiased for `θ` on `n`. -/
+lemma UnbiasedMean.comap {n' : Type*} [Fintype n'] [DecidableEq n] {C : n → n → ℝ} {X : Matrix n B ℝ} {C' : n' → n' → ℝ}
+    {f : (n' → ℝ) → ℝ} {θ : ℝ} (φ : n' → n)
+    (h : UnbiasedMean C' (X.submatrix φ id) f θ) (hC : ∀ p q, C (φ p) (φ q) = C' p q) :
+    UnbiasedMean C X (fun y => f (fun p => y (φ p))) θ := by
+  obtain ⟨Q', hQ', hE'⟩ := h
+  refine ⟨fun p q => ∑ p', ∑ q', if φ p' = p ∧ φ q' = q then Q' p' q' else 0, fun y => ?_,
+    fun β => ?_⟩
+  · beta_reduce
+    rw [← hQ']
+    simp only [quad, mul_assoc]
+    exact sum_comap φ Q' (fun p q => y p * y q)
+  · rw [← hE' β]
+    simp only [EcovMean]
+    rw [sum_comap φ Q' (fun p q => C p q + (X *ᵥ β) p * (X *ᵥ β) q)]
+    refine sum_congr rfl fun p' _ => sum_congr rfl fun q' _ => ?_
+    rw [hC]
+    rfl
+
 /-- **The product of two linear forms, the first annihilating the design** (`Xᵀℓ = 0`, so the
 fixed effects drop out), has expectation `cov(ℓᵀy, mᵀy)` for every `β`. -/
 lemma unbiasedMean_mul (C : n → n → ℝ) (X : Matrix n B ℝ) (ℓ m : n → ℝ) (hℓ : Xᵀ *ᵥ ℓ = 0) :
