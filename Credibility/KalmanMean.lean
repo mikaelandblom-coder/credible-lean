@@ -140,6 +140,35 @@ theorem oneInnov_apply (t : Fin N) :
     sum_sub_distrib, sum_ite_eq, mem_univ, ite_true]
   rw [Fin.sum_univ_eq_sum_range (fun s => M.weight t s) N, h]
 
+theorem inv_mulVec_ell : (M.K N)⁻¹ *ᵥ M.ell N = M.kalmanWeight N := by
+  have hKu := (Matrix.isUnit_iff_isUnit_det _).mp (M.K_posDef N).isUnit
+  rw [← M.K_mulVec_weight N, mulVec_mulVec, nonsing_inv_mul _ hKu, one_mulVec]
+
+theorem inv_mulVec_one : (M.K N)⁻¹ *ᵥ 1 = M.glsWeight N := by
+  rw [K_inv_eq, ← mulVec_mulVec, ← mulVec_mulVec]
+  simp only [glsWeight, oneInnov]
+  congr 1
+  funext t
+  rw [mulVec_diagonal]
+  ring
+
+theorem one_dotProduct_glsWeight : (1 : Fin N → ℝ) ⬝ᵥ M.glsWeight N = M.meanInfo N := by
+  rw [glsWeight, dotProduct_mulVec, vecMul_transpose, ← oneInnov, meanInfo, dotProduct]
+  exact sum_congr rfl fun t _ => by ring
+
+/-- The `1 × 1` information matrix of the mean is `Σ_t e_t(1)²/F_t`. -/
+theorem gram_one : ((replicateCol Unit (1 : Fin N → ℝ))ᵀ * (M.K N)⁻¹
+    * replicateCol Unit (1 : Fin N → ℝ)) () () = M.meanInfo N := by
+  rw [← M.one_dotProduct_glsWeight N, ← M.inv_mulVec_one N]
+  simp [Matrix.mul_apply, mulVec, dotProduct, sum_comm (γ := Fin N)]
+
+theorem gram_one_inv_mulVec (a : ℝ) :
+    ((replicateCol Unit (1 : Fin N → ℝ))ᵀ * (M.K N)⁻¹ * replicateCol Unit (1 : Fin N → ℝ))⁻¹
+      *ᵥ (fun _ => a) = fun _ => a / M.meanInfo N := by
+  rw [inv_subsingleton]
+  funext u
+  rw [mulVec_diagonal, M.gram_one N, Ring.inverse_eq_inv', div_eq_inv_mul]
+
 /-- **The unknown-mean predictor from the known-mean filter**: the best unbiased predictor of
 `μ + θ_N` (`Core.blup` with `X = 1`, `x₀ = 1`) is the Kalman weights plus the leftover weight
 `1 - Σ g_N` spread by the GLS weights of the mean. -/
@@ -147,38 +176,18 @@ theorem blup_one :
     Core.blup (M.K N) (replicateCol Unit (1 : Fin N → ℝ)) (M.ell N) 1
       = M.kalmanWeight N
         + ((1 - ∑ s, M.kalmanWeight N s) / M.meanInfo N) • M.glsWeight N := by
-  have hK := M.K_posDef N
-  have hKu := (Matrix.isUnit_iff_isUnit_det _).mp hK.isUnit
-  have hg : (M.K N)⁻¹ *ᵥ M.ell N = M.kalmanWeight N := by
-    rw [← M.K_mulVec_weight N, mulVec_mulVec, nonsing_inv_mul _ hKu, one_mulVec]
-  have hgls : (M.K N)⁻¹ *ᵥ 1 = M.glsWeight N := by
-    rw [K_inv_eq, ← mulVec_mulVec, ← mulVec_mulVec]
-    simp only [glsWeight, oneInnov]
-    congr 1
-    funext t
-    rw [mulVec_diagonal]
-    ring
-  have hinfo : (1 : Fin N → ℝ) ⬝ᵥ M.glsWeight N = M.meanInfo N := by
-    rw [glsWeight, dotProduct_mulVec, vecMul_transpose, ← oneInnov, meanInfo, dotProduct]
-    exact sum_congr rfl fun t _ => by ring
+  have hg := M.inv_mulVec_ell N
+  have hgls := M.inv_mulVec_one N
   set X := replicateCol Unit (1 : Fin N → ℝ) with hX
   have hXv : ∀ c : Unit → ℝ, X *ᵥ c = c () • (1 : Fin N → ℝ) := by
     intro c; funext i; simp [hX, mulVec, dotProduct, mul_comm]
   have hXt : ∀ v : Fin N → ℝ, Xᵀ *ᵥ v = fun _ => ∑ i, v i := by
     intro v; funext u; simp [hX, mulVec, dotProduct]
-  have hXKX : (Xᵀ * (M.K N)⁻¹ * X) () () = M.meanInfo N := by
-    rw [← hinfo, ← hgls]
-    simp [hX, Matrix.mul_apply, mulVec, dotProduct, sum_comm (γ := Fin N)]
-  have hinv : ∀ a : ℝ, (Xᵀ * (M.K N)⁻¹ * X)⁻¹ *ᵥ (fun _ => a) = fun _ => a / M.meanInfo N := by
-    intro a
-    rw [inv_subsingleton]
-    funext u
-    rw [mulVec_diagonal, hXKX, Ring.inverse_eq_inv', div_eq_inv_mul]
   have h1 : (1 : Unit → ℝ) - Xᵀ *ᵥ ((M.K N)⁻¹ *ᵥ M.ell N)
       = fun _ => 1 - ∑ s, M.kalmanWeight N s := by
     rw [hg, hXt]; rfl
   simp only [Core.blup]
-  rw [h1, hinv, hXv, mulVec_add, mulVec_smul, hg, hgls]
+  rw [h1, M.gram_one_inv_mulVec N, hXv, mulVec_add, mulVec_smul, hg, hgls]
 
 /-- **The augmented recursion, applied to data `x`**: predict with the known-mean filter, then
 add the leftover weight times the GLS mean `Σ_t e_t(1)e_t(x)/F_t / Σ_t e_t(1)²/F_t`, the
@@ -192,6 +201,37 @@ theorem blup_one_dotProduct (x : Fin N → ℝ) :
     exact sum_congr rfl fun t _ => by ring
   rw [M.blup_one N, add_dotProduct, smul_dotProduct, h, smul_eq_mul]
   ring
+
+/-- **The error of the unknown-mean predictor**: the known-mean error `P_N` plus the price of
+estimating the mean, `(1 - Σ_s g_N(s))² / Σ_t e_t(1)²/F_t`. No extra hypothesis: for `N = 0`
+both sides are `P_0 + 1/0 = P_0`. -/
+theorem predMse_blup_one :
+    Core.predMse (M.K N) (M.ell N) (M.var N)
+        (Core.blup (M.K N) (replicateCol Unit (1 : Fin N → ℝ)) (M.ell N) 1)
+      = M.predVar N + (1 - ∑ s, M.kalmanWeight N s) ^ 2 / M.meanInfo N := by
+  rcases Nat.eq_zero_or_pos N with rfl | hN
+  · -- no data: the predictor is the empty vector and `meanInfo 0 = 0`
+    rw [Subsingleton.elim (Core.blup _ _ _ _) (M.kalmanWeight 0), M.predMse_weight 0]
+    simp [meanInfo]
+  · have hX : Function.Injective (replicateCol Unit (1 : Fin N → ℝ)).mulVec := by
+      intro a b h
+      funext u
+      have := congrFun h ⟨0, hN⟩
+      simpa [mulVec, dotProduct] using this
+    have hg := M.inv_mulVec_ell N
+    have hXt : ∀ v : Fin N → ℝ, (replicateCol Unit (1 : Fin N → ℝ))ᵀ *ᵥ v = fun _ => ∑ i, v i := by
+      intro v; funext u; simp [mulVec, dotProduct]
+    have h1 : (1 : Unit → ℝ) - (replicateCol Unit (1 : Fin N → ℝ))ᵀ *ᵥ ((M.K N)⁻¹ *ᵥ M.ell N)
+        = fun _ => 1 - ∑ s, M.kalmanWeight N s := by
+      rw [hg, hXt]; rfl
+    have hP := M.predMse_weight N
+    simp only [Core.predMse, K_mulVec_weight] at hP
+    rw [Core.predMse_blup (M.K_posDef N) hX, h1, M.gram_one_inv_mulVec N, hg]
+    simp only [dotProduct, Finset.sum_const, Finset.card_univ, Fintype.card_unique, one_smul] at hP ⊢
+    have hc : ∑ i, M.ell N i * M.kalmanWeight N i = ∑ i, M.kalmanWeight N i * M.ell N i :=
+      sum_congr rfl fun _ _ => mul_comm _ _
+    rw [hc, ← hP, sq, mul_div_assoc]
+    ring
 
 end Kalman
 end Credibility

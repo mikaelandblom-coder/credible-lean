@@ -106,7 +106,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 31 | The factor drops out of relativities only with matching month weights | proved |
 | 34 | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
 | 103 | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
-| 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis → 103 | proved |
+| 104 | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
 | 90 | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
 | 91 | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
 | 74 | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
@@ -2556,4 +2556,4 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the same recursion in one pass (two running sums), no `K` inverse and no diffuse prior. This is the augmented-filter
    idea of the state-space literature (de Jong's diffuse filter; reference to be checked and logged in
    `studies/literature.md` by a Default chat); new here is the machine-checked equivalence with the repo's
-   universal-kriging BLUP. **Not covered:** the error of `d*` in recursive form, vector state, estimating `φ`, `q`.
+   universal-kriging BLUP. **Error** (step 3, `predMse_blup_one`): `MSE(d*) = P_N + (1 − Σ_s g_N(s))²/I`, the known-mean error plus the price of estimating `μ`; from `Core.predMse_blup` (`v − ℓᵀK⁻¹ℓ = P_N` by `predMse_weight`, and `(1ᵀK⁻¹1)⁻¹ = 1/I`). No extra hypothesis: for `N = 0` the predictor is the empty vector, `I = 0` and Lean's `x/0 = 0` gives `MSE = P_0` (the target is then not estimable, so this is a convention, not a result); for `N > 0` `1` is injective and `I > 0`. **Not covered:** vector state, estimating `φ`, `q`.

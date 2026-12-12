@@ -167,7 +167,10 @@ Definition~\ref{def:Blup} with $X = \mathbf 1$, $x_0 = 1$.
 \end{proof}
 
 \begin{theorem}[The unknown-mean predictor from the known-mean filter]\label{thm:Kalman_mean}
-  \lean{Credibility.Kalman.blup_one, Credibility.Kalman.blup_one_dotProduct}
+  \lean{Credibility.Kalman.blup_one, Credibility.Kalman.blup_one_dotProduct,
+        Credibility.Kalman.inv_mulVec_ell, Credibility.Kalman.inv_mulVec_one,
+        Credibility.Kalman.one_dotProduct_glsWeight, Credibility.Kalman.gram_one,
+        Credibility.Kalman.gram_one_inv_mulVec}
   \leanok
   \uses{def:Kalman_innov, def:Blup}
   $d^* = g_N + \bigl(1 - \textstyle\sum_s g_N(s)\bigr)\,K^{-1}\mathbf 1/I$: applied to data $x$,
@@ -189,3 +192,18 @@ Definition~\ref{def:Blup} with $X = \mathbf 1$, $x_0 = 1$.
   series, gives every piece of the universal-kriging formula, and the leftover weight
   $1 - \sum_s g_N(s)$ is the weight the known-mean predictor puts on the collective mean.
 \end{remark}
+
+\begin{theorem}[The error of the unknown-mean predictor]\label{thm:Kalman_mean_mse}
+  \lean{Credibility.Kalman.predMse_blup_one}
+  \leanok
+  \uses{thm:Kalman_mean, thm:Kalman_blup, thm:Blup_mse}
+  $\operatorname{MSE}(d^*) = P_N + \bigl(1 - \sum_s g_N(s)\bigr)^2 / I$: the known-mean error plus the
+  price of estimating $\mu$. No extra hypothesis ($N = 0$ is the degenerate case $I = 0$, $x/0 = 0$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Kalman_innov, thm:Kalman_blup}
+  Theorem~\ref{thm:Blup_mse} gives $v - \ell^\top K^{-1}\ell + r^\top(\mathbf 1^\top K^{-1}\mathbf 1)^{-1}r$
+  with $r = 1 - \mathbf 1^\top K^{-1}\ell = 1 - \sum_s g_N(s)$; the first two terms are $P_N$ and
+  $\mathbf 1^\top K^{-1}\mathbf 1 = I$.
+\end{proof}
