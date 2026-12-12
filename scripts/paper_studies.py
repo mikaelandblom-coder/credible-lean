@@ -90,7 +90,7 @@ def log_entries():
     for m in re.finditer(r"^\| S(\d+) \| ([^|]*)\| ([^|]*)\|", text, re.M):
         index[int(m.group(1))] = (m.group(2).strip(), m.group(3).strip())
     entries = {}
-    for m in re.finditer(r"^- S(\d+)\. \*\[([^\]]+)\]\*\s*(.*?)(?=\n\s*\n|\n- S\d+\.|\n#)",
+    for m in re.finditer(r"^- S(\d+)\. \*\[([^\]]+)\]\*\s*(.*?)(?=\n\s*\n|\n- S\d+\.|\n#|\Z)",
                          text, re.M | re.S):
         n = int(m.group(1))
         body = " ".join(m.group(3).split())

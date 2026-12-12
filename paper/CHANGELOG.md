@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-12
+- "Given the levels": a cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so an interval from the average MSE covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%; bootstrap and conformal intervals fix the average only (Finding 105, S159).
 - §8.4: new paragraph "Which estimation error: the reference class" (Mack vs the exact product form; Gisler's reading; one-year vs run-off). Citations only.
 - §8.4 "Ultimates as pricing data": the spurious shock from a pooled development pattern has the sign of the triangle's dependence (positive additive, negative chain-ladder), and its cost in a next-year price is about 3.5 times the reserving parameter error (paid example).
 - §8.3: the adjusted group credibility: the adjusted between sum of squares is unbiased for any noise law, the ratio is not (no mean for a fixed cut under normal noise; truncated, up by about 0.15 at the null and down away from it).

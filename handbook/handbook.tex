@@ -542,6 +542,26 @@ and mean squared errors, for any random variables with those moments.
   Don't use the observed best collective mean as a fit: it gained at most 5\%, broke balance, and was up to 58\% worse with per-cohort variances. A volume trend goes in the design (Result~\ref{res:blup}).
 \end{caveat}
 
+\begin{result}[Given the level: the error as a multiple of the average error, and the interval's coverage]\label{res:givenLevelRatio}
+  In the setting of Result~\ref{res:givenLevel} with $m = \mu$, let $z = \tau^2/(\tau^2 + D)$ and
+  $\xi = (\theta_j - \mu)/\tau$. For every distribution with these two moments,
+  \[
+    \frac{E(z\hmu_j + (1-z)\mu - \theta_j)^2}{zD} = z + (1 - z)\xi^2 .
+  \]
+  Under normal noise, $\hmu_j \sim N(\theta_j, D)$, the interval
+  $z\hmu_j + (1-z)\mu \pm c\sqrt{zD}$ covers $\theta_j$ with probability
+  \[
+    \Phi\!\bigl(c/\sqrt z - b\bigr) - \Phi\!\bigl(-c/\sqrt z - b\bigr),
+    \qquad b = \sqrt{(1-z)/z}\,|\xi| .
+  \]
+  \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
+  \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
+\end{result}
+\use An interval from the average MSE ($c = 1.96$) covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%; it is 95\% only on average over the levels. Report the given-level error (Result~\ref{res:givenLevel}) next to each cohort.
+\begin{caveat}
+  Known parameters and a fixed $\mu$; with estimated ones the collective mean adds $(1-z)^2\tau^2/\sum_j z_j$ to both errors. The coverage formula is for normal noise; the ratio holds for any noise law. No distribution-free interval given the level exists in general (Finding 105).
+\end{caveat}
+
 \subsection*{Totals over correlated cohorts}
 
 \begin{result}[The variance of a total]\label{res:totalVar}
@@ -3006,6 +3026,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_ge}
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs_same_L}
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs}
+  \item[{105. A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so the average-MSE interval over- and under-covers.}] With $\xi = (\theta_j - \mu)/\tau$: below $1$ within one level-sd of the collective, above outside, averaging to $1$ (Result~\ref{res:givenLevelRatio}). Under normal noise the interval $\pm 1.96\sqrt{zD}$ covers $99.8\%$ at $\xi = 0$ and $49.9\%$ at $\xi = 2.5$ for $z = 0.38$; simulated (S159, $T = 5$): central cohorts 96\%, $\xi > 1.5$ 50--56\%, for normal, lognormal and compound Poisson--gamma noise. Bootstrap intervals move the average by one point and the extreme cohorts not at all; split-conformal intervals reach 95\% on average at twice the width. The ratio and the coverage formula are proved; the simulated coverages are not.
+  \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
+  \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
 \end{description}
 
 \end{document}
