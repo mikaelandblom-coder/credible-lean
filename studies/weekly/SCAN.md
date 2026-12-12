@@ -66,16 +66,25 @@ it first.
 
 ## 3b. Lean and Mathlib (added 2026-12-12)
 Read-only, no `lake`, no `.lean` edits (Default environment; `lean-lang.org` and
-`raw.githubusercontent.com` are allowed; `github.com` pages and the Mathlib changelog are not).
+`raw.githubusercontent.com` and anonymous `git clone` of public repos work; `github.com` pages and
+`gh api` for repos not attached to the session do not).
 1. Pin: `lean-toolchain` and the Mathlib `rev` in `lakefile.toml` (CLAUDE.md "Versions").
 2. Newest toolchain: `curl -s https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain`.
 3. Release notes of every Lean version after the pin up to the newest:
    `https://lean-lang.org/doc/reference/latest/releases/v<X.Y.Z>/` (HTML: strip tags, keep
    "Highlights" and "Breaking Changes"; a release candidate says so at the top).
-4. Mathlib: compare the files we lean on at the pin and at `master`
-   (`https://raw.githubusercontent.com/leanprover-community/mathlib4/<rev|master>/<path>.lean`;
-   e.g. `Mathlib/Analysis/Matrix/PosDef.lean`, `Mathlib/Analysis/Matrix/Order.lean`, and the
-   files named in `notes/layout.md` for matrices, `condExp`, Gaussians), and `diff` them.
+4. Mathlib change log = `git log` of a light clone (GitHub's API and web pages are refused for
+   repos not attached to the session; anonymous git reads of public repos work, ~5 s, 70 MB):
+   `cd / && git clone -q --filter=blob:none --no-checkout --single-branch --branch master
+   https://github.com/leanprover-community/mathlib4 /home/user/leanprover-community/mathlib4`
+   (first run `find . -maxdepth 1 -name '*:*'` in the folder you clone from; see `add_repo`'s
+   message). Then, in the clone: `git rev-list --count <pin>..master`, and
+   `git log --format='%h %ad %s' --date=short <pin>..master -- <paths>` for the paths we lean on
+   (`Mathlib/Analysis/Matrix`, `Mathlib/LinearAlgebra/Matrix`, `Mathlib/MeasureTheory`,
+   `Mathlib/Probability`, and the files named in `notes/layout.md`). Also grep the whole range for
+   `deprecated`, `rename`, `generalize`, and for the names our `Credibility/*.lean` files use
+   (e.g. `MemLp`, `condExp`, `PosDef`, `PosSemidef`). `git show <sha>:<path>` reads a file at a
+   revision. No checkout, no `lake`.
 Report only what could make the formalization cleaner or break it: a lemma we proved ourselves
 that Mathlib now has (grep our `.lean` files for the name), a breaking change that touches our
 tactics (`simp`, `grind`, `positivity`, `omega`, docstring syntax), build-time gains. Never
