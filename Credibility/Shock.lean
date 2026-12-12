@@ -17,25 +17,25 @@ One shock with loadings `λⱼ` is `C = λλᵀ` (`posSemidef_loadings`).
   `Kᵢⱼ = (Σₜ aᵢₜaⱼₜ)Cᵢⱼ + δᵢⱼ(sᵢ²Σₜ aᵢₜ²/wᵢₜ + τ²)` (`K_apply`), and `K ≻ 0` (`K_posDef`).
   The Core results (GLS weights, `bestZ`) then apply as they stand (`bestZ_eq`).
 * Estimation (§2.8): within-cohort residuals `rⱼₜ = μⱼₜ - μ̂ⱼ` remove `τ²` and the mean.
-  Same-period cross products give `Cᵢⱼ` for `i ≠ j` (`crossHat_unbiased`). On the diagonal
+  Same-period cross products give `Cᵢⱼ` for `i ≠ j` (`crossHat_unbiasedMean`). On the diagonal
   `E rⱼₜ² = dⱼⱼₜCⱼⱼ + hⱼₜsⱼ²` mixes the shock and the process noise; two weightings of
   the squared residuals separate them when a 2×2 determinant is nonzero
-  (`CdiagHat_unbiased`, `s2Hat_unbiased`). With a constant volume no estimator can
+  (`CdiagHat_unbiasedMean`, `s2Hat_unbiasedMean`). With a constant volume no estimator can
   separate them (`not_unbiased_s2_of_const`): `sⱼ²` is identified only through volume
   variation. With exposure weights, weightings `1` and `w`, `|T| ≥ 3` and varying volumes
   suffice: the determinant is negative (`det_expo_neg`).
 * Between cohorts: for portfolio weights `x` summing to one,
-  `E Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² = τ²(1 - Σⱼ xⱼ²) + Σⱼ xⱼΣⱼⱼ - xᵀΣx` (`between_unbiased`). With
-  `Σ̂` built from `Ĉ`, `ŝ²` this gives an unbiased `τ̂²` (`tauHat_unbiased`) and `K̂ = Σ̂ + τ̂²I`
-  (`KHat_unbiased`).
+  `E Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² = τ²(1 - Σⱼ xⱼ²) + Σⱼ xⱼΣⱼⱼ - xᵀΣx` (`between_unbiasedMean`). With
+  `Σ̂` built from `Ĉ`, `ŝ²` this gives an unbiased `τ̂²` (`tauHat_unbiasedMean`) and `K̂ = Σ̂ + τ̂²I`
+  (`KHat_unbiasedMean`).
 * **As `Core.UnbiasedMean`** (`notes/unification.md` §3 U1, part D). The covariance is linear in
   `(C, s², τ²)` once `w` is known (`shockCov_eq_linCov`) and the mean is one number (`oneMean`),
   so every estimator above is a quadratic form unbiased in the Core's sense, for *every* real
   `(C, s², τ²)` (no `C ⪰ 0`, no signs): `unbiasedMean_res`, `crossHat_unbiasedMean`,
   `sqSum_unbiasedMean`, `CdiagHat_unbiasedMean`, `s2Hat_unbiasedMean`, `CHat_unbiasedMean`,
   `unbiasedMean_contrast`, `between_unbiasedMean`, `errCovHat_unbiasedMean`,
-  `tauHat_unbiasedMean`, `KHat_unbiasedMean`. The `Model.UnbiasedCov` theorems of this file are
-  their case `(M.C, M.s2, M.τ2)` (`unbiasedCov_of_mean`). None is a non-form; the one negative
+  `tauHat_unbiasedMean`, `KHat_unbiasedMean`, and that is their only statement: the model `M` is the
+  case `(M.C, M.s2, M.τ2)` (`cov_eq`). None is a non-form; the one negative
   result, `not_unbiased_s2_of_const`, is about no unbiased form at all (the table is not
   identifiable), not about an estimator of another shape.
 -/
@@ -230,12 +230,6 @@ omit [Fintype J] [Fintype T] in
 /-- The covariance table of a `Shock` is `shockCov` at its parameters. -/
 theorem cov_eq : M.cov = shockCov M.w M.C M.s2 M.τ2 := rfl
 
-/-- A `Core.UnbiasedMean` statement for the parameters of `M` is the `Shock` statement. -/
-theorem unbiasedCov_of_mean {f : (J × T → ℝ) → ℝ} {θ : ℝ}
-    (h : Core.UnbiasedMean (shockCov M.w M.C M.s2 M.τ2) (oneMean J T) f θ) :
-    Model.UnbiasedCov M.cov f θ :=
-  Model.unbiasedCov_iff_unbiasedMean.2 h
-
 /-- The period-`t` noise covariance `C + diag(sⱼ²/wⱼₜ)`: shock plus process noise. -/
 noncomputable def noise (t : T) : Matrix J J ℝ := M.C + diagonal fun j => M.s2 j / M.w j t
 
@@ -327,7 +321,7 @@ lemma sum_invVarA [Nonempty T] (j : J) : ∑ t, M.invVarA j t = 1 :=
 
 /-! ### Estimation (§2.8): residuals within each cohort
 
-`Model.UnbiasedCov` for the table `cov` of this model. The cohort weights `a` are any
+`Core.UnbiasedMean` for the table `shockCov` (of this model: `cov_eq`). The cohort weights `a` are any
 fixed weights summing to one (not estimated), e.g. the exposure weights `wⱼₜ/wⱼ*`. -/
 
 variable (a)
@@ -377,13 +371,6 @@ theorem unbiasedMean_res (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2
   · subst hij; exact hh
   · simp
 
-/-- Same-period residual products: `E[rᵢₜrⱼₜ] = dᵢⱼₜCᵢⱼ + δᵢⱼ hᵢₜsᵢ²`
-(`unbiasedMean_res` at the parameters of `M`). -/
-theorem unbiased_res (ha : ∀ j, ∑ t, a j t = 1) (i j : J) (t : T) :
-    Model.UnbiasedCov M.cov (fun X => res a X i t * res a X j t)
-      (d a i j t * M.C i j + (if i = j then M.s2 i * M.h a i t else 0)) :=
-  M.unbiasedCov_of_mean (M.unbiasedMean_res ha M.C M.s2 M.τ2 i j t)
-
 variable (a) in
 /-- `Ĉᵢⱼ = Σₜ rᵢₜrⱼₜ / Σₜ dᵢⱼₜ`, the estimator of the shock covariance for `i ≠ j`. -/
 noncomputable def crossHat (X : J × T → ℝ) (i j : J) : ℝ :=
@@ -399,12 +386,6 @@ theorem crossHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ
     (fun X => by rw [crossHat, div_eq_inv_mul]) ?_
   simp only [hij, ite_false, add_zero, ← sum_mul]
   rw [inv_mul_cancel_left₀ hd]
-
-/-- `Ĉᵢⱼ` is unbiased for `Cᵢⱼ` (`i ≠ j`) whenever `Σₜ dᵢⱼₜ ≠ 0` (`sum_d_pos`). -/
-theorem crossHat_unbiased (ha : ∀ j, ∑ t, a j t = 1) {i j : J} (hij : i ≠ j)
-    (hd : ∑ t, d a i j t ≠ 0) :
-    Model.UnbiasedCov M.cov (fun X => crossHat a X i j) (M.C i j) :=
-  M.unbiasedCov_of_mean (M.crossHat_unbiasedMean ha M.C M.s2 M.τ2 hij hd)
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- `Σₜ dᵢⱼₜ = |T| - 2 + |T|Σₜ aᵢₜaⱼₜ > 0` for positive weights and `|T| ≥ 2`. -/
@@ -448,12 +429,6 @@ theorem sqSum_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (
   rw [sum_mul, sum_mul]
   congr 1 <;> exact sum_congr rfl fun t _ => by ring
 
-/-- `E Σₜ uⱼₜ rⱼₜ² = (Σₜ uⱼₜdⱼⱼₜ)Cⱼⱼ + (Σₜ uⱼₜhⱼₜ)sⱼ²`. -/
-theorem sqSum_unbiased (ha : ∀ j, ∑ t, a j t = 1) (j : J) :
-    Model.UnbiasedCov M.cov (fun X => sqSum a u X j)
-      (dSum a u j * M.C j j + M.hSum a u j * M.s2 j) :=
-  M.unbiasedCov_of_mean (M.sqSum_unbiasedMean ha M.C M.s2 M.τ2 j)
-
 variable (a u) (v : J → T → ℝ)
 
 /-- The determinant of the 2×2 system for `(Cⱼⱼ, sⱼ²)` from the weightings `u`, `v`. -/
@@ -495,16 +470,6 @@ theorem s2Hat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (
   rw [inv_mul_eq_iff_eq_mul₀ hdet, det]
   ring
 
-/-- `Ĉⱼⱼ` is unbiased for `Cⱼⱼ` when the determinant is nonzero. -/
-theorem CdiagHat_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J} (hdet : M.det a u v j ≠ 0) :
-    Model.UnbiasedCov M.cov (fun X => M.CdiagHat a u v X j) (M.C j j) :=
-  M.unbiasedCov_of_mean (M.CdiagHat_unbiasedMean ha M.C M.s2 M.τ2 hdet)
-
-/-- `ŝⱼ²` is unbiased for `sⱼ²` when the determinant is nonzero. -/
-theorem s2Hat_unbiased (ha : ∀ j, ∑ t, a j t = 1) {j : J} (hdet : M.det a u v j ≠ 0) :
-    Model.UnbiasedCov M.cov (fun X => M.s2Hat a u v X j) (M.s2 j) :=
-  M.unbiasedCov_of_mean (M.s2Hat_unbiasedMean ha M.C M.s2 M.τ2 hdet)
-
 variable (a u v) in
 /-- The estimated shock covariance: `Ĉⱼⱼ` on the diagonal, `Ĉᵢⱼ` off it. -/
 noncomputable def CHat (X : J × T → ℝ) (i j : J) : ℝ :=
@@ -520,12 +485,6 @@ theorem CHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s
   · subst hij
     simpa [CHat] using M.CdiagHat_unbiasedMean ha C s2 τ2 (hdet i)
   · simpa [CHat, hij] using M.crossHat_unbiasedMean ha C s2 τ2 hij (hd i j hij)
-
-/-- Every entry of `Ĉ` is unbiased for the shock covariance `C`. -/
-theorem CHat_unbiased (ha : ∀ j, ∑ t, a j t = 1)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0) (i j : J) :
-    Model.UnbiasedCov M.cov (fun X => M.CHat a u v X i j) (M.C i j) :=
-  M.unbiasedCov_of_mean (M.CHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet i j)
 
 /-! #### Identification needs volume variation -/
 
@@ -649,7 +608,7 @@ theorem hSum_expo_one [Nonempty T] (j : J) :
 omit [Fintype J] [DecidableEq J] in
 /-- **The determinant is negative** for exposure weights and the weightings `1` and `w`, once
 `|T| ≥ 3` and the volumes of cohort `j` vary: `Δⱼ = -F/wⱼ*²` with `F > 0` (`detGap_pos`).
-So `Ĉⱼⱼ` and `ŝⱼ²` exist (`CdiagHat_unbiased`, `s2Hat_unbiased`). At `|T| = 2`, `F = 0`. -/
+So `Ĉⱼⱼ` and `ŝⱼ²` exist (`CdiagHat_unbiasedMean`, `s2Hat_unbiasedMean`). At `|T| = 2`, `F = 0`. -/
 theorem det_expo_neg (hT : 3 ≤ Fintype.card T) (j : J) {t t' : T} (htt : M.w j t ≠ M.w j t') :
     M.det M.expo (fun _ _ => 1) M.w j < 0 := by
   have : Nonempty T := ⟨t⟩
@@ -728,13 +687,6 @@ theorem unbiasedMean_contrast (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ
   rw [sum_comm]
   exact sum_congr rfl fun j _ => sum_congr rfl fun t _ => sum_congr rfl fun s _ => by ring
 
-/-- Products of contrasts of the cohort estimates: if `Σⱼ cⱼ = 0`, then
-`E[(Σⱼ cⱼμ̂ⱼ)(Σⱼ c'ⱼμ̂ⱼ)] = Σᵢⱼ cᵢc'ⱼKᵢⱼ`. -/
-theorem unbiased_contrast (ha : ∀ j, ∑ t, a j t = 1) (c c' : J → ℝ) (hc : ∑ j, c j = 0) :
-    Model.UnbiasedCov M.cov (fun X => (∑ j, c j * muHat a X j) * (∑ j, c' j * muHat a X j))
-      (∑ i, ∑ j, c i * c' j * M.K a i j) :=
-  M.unbiasedCov_of_mean (M.unbiasedMean_contrast ha M.C M.s2 M.τ2 c c' hc)
-
 variable (a) in
 /-- The spread between cohorts `Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)²`. -/
 def between (x : J → ℝ) (X : J × T → ℝ) : ℝ :=
@@ -794,15 +746,6 @@ omit [Fintype J] [DecidableEq T] in
 /-- `Σ = errCovOf` at the parameters of `M` (`errCov_apply`). -/
 theorem errCov_eq (i j : J) : M.errCov a i j = errCovOf a M.w M.C M.s2 i j := M.errCov_apply i j
 
-/-- **The between-cohort spread.** For weights `x` summing to one,
-`E Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² = τ²(1 - Σⱼ xⱼ²) + Σⱼ xⱼΣⱼⱼ - xᵀΣx`. -/
-theorem between_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (hx : ∑ j, x j = 1) :
-    Model.UnbiasedCov M.cov (fun X => between a x X)
-      (M.τ2 * (1 - ∑ j, x j ^ 2) + ∑ j, x j * M.errCov a j j
-        - ∑ i, ∑ j, x i * x j * M.errCov a i j) := by
-  simp only [errCov_eq]
-  exact M.unbiasedCov_of_mean (M.between_unbiasedMean ha M.C M.s2 M.τ2 hx)
-
 variable (a u v) in
 /-- `Σ̂ᵢⱼ = (Σₜ aᵢₜaⱼₜ)Ĉᵢⱼ + δᵢⱼ ŝᵢ²Σₜ aᵢₜ²/wᵢₜ`, the estimated error covariance. -/
 noncomputable def errCovHat (X : J × T → ℝ) (i j : J) : ℝ :=
@@ -823,13 +766,6 @@ theorem errCovHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J �
       (fun X => by simp only [errCovHat, ite_true]; ring) (by simp only [ite_true]; ring)
   · simpa [errCovHat, hij] using
       (M.CHat_unbiasedMean ha C s2 τ2 hd hdet i j).const_mul (∑ t, a i t * a j t)
-
-/-- Every entry of `Σ̂` is unbiased for `Σ`. -/
-theorem errCovHat_unbiased (ha : ∀ j, ∑ t, a j t = 1)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0) (i j : J) :
-    Model.UnbiasedCov M.cov (fun X => M.errCovHat a u v X i j) (M.errCov a i j) := by
-  rw [errCov_eq]
-  exact M.unbiasedCov_of_mean (M.errCovHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet i j)
 
 variable (a u v) in
 /-- `τ̂² = (Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² - Σⱼ xⱼΣ̂ⱼⱼ + xᵀΣ̂x) / (1 - Σⱼ xⱼ²)`. -/
@@ -852,13 +788,6 @@ theorem tauHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) 
     (fun X => by rw [tauHat, div_eq_inv_mul]; ring) ?_
   rw [inv_mul_eq_iff_eq_mul₀ hne]
   ring
-
-/-- **`τ̂²` is unbiased** when `Σⱼ xⱼ = 1` and `Σⱼ xⱼ² ≠ 1` (`sum_sq_lt_one`). -/
-theorem tauHat_unbiased (ha : ∀ j, ∑ t, a j t = 1)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
-    {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) :
-    Model.UnbiasedCov M.cov (fun X => M.tauHat a u v x X) M.τ2 :=
-  M.unbiasedCov_of_mean (M.tauHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet hx hx2)
 
 omit [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T] in
 /-- Positive weights summing to one over at least two cohorts have `Σⱼ xⱼ² < 1`. -/
@@ -892,13 +821,6 @@ theorem KHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s
     simpa [KHat] using (M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i i).add
       (M.tauHat_unbiasedMean ha C s2 τ2 hd hdet hx hx2)
   · simpa [KHat, hij] using M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i j
-
-/-- **Every entry of `K̂` is unbiased for `K`.** -/
-theorem KHat_unbiased (ha : ∀ j, ∑ t, a j t = 1)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
-    {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) (i j : J) :
-    Model.UnbiasedCov M.cov (fun X => M.KHat a u v x X i j) (M.K a i j) :=
-  M.unbiasedCov_of_mean (M.KHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet hx hx2 i j)
 
 end Shock
 

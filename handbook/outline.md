@@ -114,7 +114,7 @@ The numbered list below is the drafting record (old numbering), kept for history
 13b. Shock plus process noise (drafted, Finding 23): `K` for any cell weights, `K ≻ 0`;
     unbiased `Ĉ`, `ŝ²`, `τ̂²`, `K̂`; "watch out": shock and process noise separate only with
     volumes that vary over `T ≥ 3` periods, and then always with weightings `1`, `w` —
-    `Shock.K_apply`, `Shock.KHat_unbiased`, `Shock.det_expo_neg`,
+    `Shock.K_apply`, `Shock.KHat_unbiasedMean`, `Shock.det_expo_neg`,
     `Shock.not_unbiased_s2_of_const`.
 14. When merging two cohorts pays off: `1/d > 1/V + 1/τ²` — `thm:merge_iff` (Finding 6).
 15. A shared level drops out (one group); several groups: `z` with `B_g`,

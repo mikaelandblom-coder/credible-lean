@@ -449,7 +449,7 @@ theorem res_unbiased (ha : ∀ j, ∑ t, a j t = 1) (i j : J) (t : T) :
     Model.UnbiasedCov.unique M.toShock.cov_symm
       ((Model.unbiasedCov_mul M.toShock.cov (ℓ i) (ℓ j) hsum).congr
         (fun X => by rw [hlin, hlin]) rfl)
-      (M.toShock.unbiased_res ha i j t)
+      (Model.unbiasedCov_iff_unbiasedMean.2 (M.toShock.unbiasedMean_res ha M.C M.s2 M.τ2 i j t))
   refine (Model.unbiasedCov_mul (M.covG G) (ℓ i) (ℓ j) hsum).congr
     (fun X => by rw [hlin, hlin]) ?_
   have hsplit : ∀ p q, M.covG G p q = M.load p.1 * M.load q.1 * M.Γ p.2 q.2
@@ -588,8 +588,13 @@ theorem between_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (
         - ∑ i, ∑ j, x i * x j * M.toShock.errCov a i j :=
     Model.UnbiasedCov.unique M.toShock.cov_symm
       ((Model.UnbiasedCov.sum univ fun j _ =>
-        (M.toShock.unbiased_contrast ha (c j) (c j) (hc j)).const_mul (x j)).congr hfun rfl)
-      (M.toShock.between_unbiased ha hx)
+        (Model.unbiasedCov_iff_unbiasedMean.2
+          (M.toShock.unbiasedMean_contrast ha M.C M.s2 M.τ2 (c j) (c j) (hc j))).const_mul (x j)).congr hfun rfl)
+      (by
+        have h := Model.unbiasedCov_iff_unbiasedMean.2
+          (M.toShock.between_unbiasedMean ha M.toShock.C M.toShock.s2 M.toShock.τ2 hx)
+        simp only [Shock.errCov_eq]
+        exact h)
   refine ((Model.UnbiasedCov.sum univ fun j _ =>
     (M.contrast_factor_unbiased G ha (c j) (c j) (hc j)).const_mul (x j)).congr hfun ?_)
   have hsplit : ∑ j ∈ univ, x j * ∑ k, ∑ l, c j k * c j l * M.portCovG G a k l

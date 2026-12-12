@@ -54,7 +54,7 @@ out-of-sample prediction on the real data.
 
 | Need | Result | Gap for this data |
 |---|---|---|
-| Shock that does not shrink with volume | `Shock.lean`: `K_apply`, `K_posDef`, `crossHat_unbiased`, `s2Hat_unbiased`, `tauHat_unbiased` | Shocks independent between months (`δₜₛ`); every card in every month (`w > 0`) |
+| Shock that does not shrink with volume | `Shock.lean`: `K_apply`, `K_posDef`, `crossHat_unbiasedMean`, `s2Hat_unbiasedMean`, `tauHat_unbiasedMean` | Shocks independent between months (`δₜₛ`); every card in every month (`w > 0`) |
 | Cards observed in different months | `Unequal` (`obs j ⊆ T`) | Not combined with the shock |
 | Known common trend | `Trend.lean` (`scale`, `detrend`, `bestZ_detrend`) | One factor `(1+g)^t`, not one per month |
 | Estimated trend moves relativities | Finding 21 | Counterexample only |
@@ -311,7 +311,7 @@ not be. Its MSE (2026-11-22): `mse(d*) + E B² + 2E[AB]` for any distribution
 term vanishes, so the plug-in costs exactly `E(EBLUP − BLUP)² ≥ 0` (`plugIn_mse_of_normal`).
 Open: a distribution-free bound on the cross term.
 - **Lagged cross-products:** for `i ≠ j` they estimate `λᵢλⱼΓ(h)`, which
-  generalizes `Shock.crossHat_unbiased`.
+  generalizes `Shock.crossHat_unbiasedMean`.
 - **`s²`:** needs volume variation (`Shock.not_unbiased_s2_of_const`).
 - **`τ̂²`:** as `Shock.tauHat`.
 - **Identification:** what can be estimated from what. With equal loadings

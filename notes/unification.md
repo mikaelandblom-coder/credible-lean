@@ -267,7 +267,7 @@ was read as "every existing theorem is frozen".
   `PROGRESS.md`; a step that grows them says why in its message.
 
 **Revised steps** (before U2):
-- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family done 2026-12-12):
+- **U1c. Remove the twins** (lean, Sonnet; one file per chat or one commit per file; `CrossedEstimation` family and `Shock` done 2026-12-12):
   `CrossedEstimation` (+ `CrossedMoments`, `CrossedPoolWeights`, `CrossedSmall`, which cite
   `_unbiasedX`), `Shock`, `UnequalEstimation`, `Estimation`, `LayerEstimation` /
   `SliceEstimation` (drop the random-variable route; `withinS_unbiased` from the Core instance via

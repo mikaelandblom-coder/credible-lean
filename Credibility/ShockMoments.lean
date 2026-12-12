@@ -10,7 +10,7 @@ cells `μⱼₜ` and levels `μⱼ` with mean `μ`, cell covariances given by th
 cells, the cohort estimates `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` are an instance of the Core moment layer
 (`Cells.toEstimates`): `K` is their actual covariance, `zⱼ` minimises the actual mean squared
 error of the blend (`Cells.bestZ_mse_optimal`), and the §2.8 estimators are unbiased in true
-expectation (`Cells.integral_of_unbiasedCov`, `Cells.integral_KHat`). No distribution is
+expectation (`Cells.integral_KHat`). No distribution is
 assumed.
 -/
 
@@ -120,23 +120,16 @@ theorem bestZ_mse_optimal (ha : ∀ j, ∑ t, a j t = 1) (j : J)
   rw [N.mse_blend a ha, N.mse_blend a ha]
   exact (M.moments a j).bestZ_optimal hgap z
 
-/-- §2.8 in true expectation: an estimator unbiased under the table `Shock.cov` has
-expectation `θ` for any random cells with that table. -/
-theorem integral_of_unbiasedCov {f : (J × T → ℝ) → ℝ} {θ : ℝ}
-    (h : Model.UnbiasedCov M.cov f θ) : P[fun ω => f (N.data ω)] = θ := by
-  obtain ⟨Q, hQ, hE⟩ := h
-  simp only [← hQ]
-  exact (Model.integral_quad_of_cov (fun p => N.cell p.1 p.2) M.cov μ Q (fun _ => True)
-    (fun _ _ _ => ⟨trivial, trivial⟩) (fun p _ => N.cell_memLp p.1 p.2)
-    (fun p _ => N.cell_mean p.1 p.2) (fun p q _ _ => N.cov_cell p.1 q.1 p.2 q.2)).trans (hE μ)
-
 /-- **`K̂` is unbiased in true expectation**: `E K̂ᵢⱼ = Kᵢⱼ` for any random cells with the
-table of shock plus process noise (`KHat_unbiased`). -/
+table of shock plus process noise (`KHat_unbiasedMean`, `Core.UnbiasedMean.integral_eq`). -/
 theorem integral_KHat (ha : ∀ j, ∑ t, a j t = 1) {u v : J → T → ℝ}
     (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) (i j : J) :
     P[fun ω => M.KHat a u v x (N.data ω) i j] = M.K a i j :=
-  N.integral_of_unbiasedCov (M.KHat_unbiased ha hd hdet hx hx2 i j)
+  (M.KHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet hx hx2 i j).integral_eq
+    (fun p ω => N.cell p.1 p.2 ω) (fun _ => μ) (fun p => N.cell_memLp p.1 p.2)
+    (fun p => by simp [oneMean, Matrix.mulVec, dotProduct, N.cell_mean])
+    (fun p q => N.cov_cell p.1 q.1 p.2 q.2)
 
 end Cells
 

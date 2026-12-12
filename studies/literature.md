@@ -2347,8 +2347,8 @@ a calendar-year shock common to all accident years is typical. *Generality:* mod
   two-step (cohort means with weights `a`, then GLS with `K`, `K_apply`, `bestZ_eq`). Whether the two coincide for the
   best `a` is not checked here. (b) Variance estimators: three sums of squares (accident-year/development-year or
   accident-year/calendar-year arrangement) give a *linear system* for `τ², χ², σ²`, unbiased, negatives set to zero; the
-  calendar-year arrangement is more efficient in their simulation. Ours: `crossHat_unbiased` (one number per pair),
-  `CdiagHat_unbiased`, `s2Hat_unbiased`, `tauHat_unbiased`. (c) Prediction: a future `ζ` cannot be estimated (mean 0), so
+  calendar-year arrangement is more efficient in their simulation. Ours: `crossHat_unbiasedMean` (one number per pair),
+  `CdiagHat_unbiasedMean`, `s2Hat_unbiasedMean`, `tauHat_unbiasedMean`. (c) Prediction: a future `ζ` cannot be estimated (mean 0), so
   MSEP gets `χ²a_i²Σγ_j²` plus a cross-year term `2χ²Σ a_ia_kΣγ_jγ_{j−|k−i|}` (Thm 6.1–6.2); our "a held-out year's
   shock cannot be cancelled" (Study 14). (d) Same direction as Finding 23: leaving the shock out is not harmless. Their
   100,000 normal triangles: Bühlmann–Straub estimators biased up (`τ̂` 0.0595 vs true 0.0496, `σ̂` 104 vs 83); ADR
