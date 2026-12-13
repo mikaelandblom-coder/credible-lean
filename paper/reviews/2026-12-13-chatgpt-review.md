@@ -96,3 +96,24 @@ small (a few definitions and theorem statements per result).
   in (2) is the owner's whatever the statement says, which is the argument for the statement
   check in C before or soon after posting. The project-log tone of `paper.tex` ("See" lines,
   repo navigation) may need trimming for "self-contained" and "scholarly standards".
+
+## F. Owner's own notes (2026-12-13) and triage
+
+- **Lead with the most impressive results; mention the repo and the Lean work.** Agree: the
+  three contributions in A1, plus one paragraph on the formalization (every result
+  machine-checked, CI, axioms check, versioned release). **Not** "Mathlib contributions":
+  there are none (CLAUDE.md, "No upstream contributions"); say instead that the proofs build
+  on Mathlib and that general lemmas are kept in the repo in Mathlib style.
+- **A series, followed up neatly.** One article now, designed so others can follow: the
+  comprehensive `paper.tex` (arXiv) as the umbrella every article cites; shared notation
+  (`paper.tex` Appendix "Notation"); one versioned release per article; independent titles
+  rather than "Part I" (a numbered part commits a journal to the next). Candidate follow-ups,
+  in order: estimation of `K` in practice; reserving and the Kalman form; the formalization
+  (ITP/CPP or *Annals of Formalized Mathematics*).
+- **The unified theory** (`notes/unification.md`, "one covariance matrix from pricing to
+  reserving"): the frame for the umbrella paper and the introduction of each article (one
+  paragraph: "this is the core of a framework where ..."), not the content of the first article.
+- **Short introduction about the author?** No section about the author in a journal or
+  arXiv paper. Instead: affiliation line ("independent researcher"), one sentence in the
+  introduction that the work starts from the author's master thesis (Stockholm University,
+  2023:2), and the author statement of D.
