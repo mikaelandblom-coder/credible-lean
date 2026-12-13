@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-409 papers: 80 full text, 213 abstract only, 84 not read, 32 not stated; 113 in references.tex.
+409 papers: 80 full text, 213 abstract only, 85 not read, 31 not stated; 113 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -319,8 +319,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pukelsheim | 1981 | §10h | abstract only | no |
 | Purcaru & Denuit | 2003 | §10bm | full text | no |
 | Raknerud | 2002 | §10f | not stated | no |
-| Rao | 1971 | §10t | not stated | no |
-| Rao & Kleffe | 1988 | §10l | not read | no |
+| Rao | 1971 | §10h, §10t | not read | no |
+| Rao & Kleffe | 1988 | §10h, §10l | not read | no |
 | Rao & Yu | 1994 | §10d, §10h | not read | no |
 | Rao-Yu | 1994 | §10av | not stated | no |
 | Reluga, Salvati, Ranjbar, Tzavidis & van der Laan | 2026 | §10p | not stated | yes |
