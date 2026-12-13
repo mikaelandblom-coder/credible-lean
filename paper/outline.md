@@ -29,8 +29,10 @@ Rules that keep this cheap to maintain:
   paragraph in an existing subsection.
 - No proofs. A proof idea in one or two sentences is welcome when it is the
   explanation.
-- Every topic ends with a **See** line: handbook numbers (not Lean names), app
-  step, and the working note it came from.
+- No **See** lines and no repo navigation in the prose (owner, 2026-12-13, for the arXiv
+  version: it must read self-contained, `paper/ARXIV.md`). Handbook numbers, findings and
+  studies stay as short citations (`\hb`, `\finding`, `\study`); companion documents are
+  named once, with plain URLs, in Section 1.1.
 - Numbers from simulations cite the study as `\study{n}` (printed in sans
   serif, linked to `studies/LOG.md`), never a bare "S12". Appendix D holds the
   simulated worlds and a ledger of every cited study by trust label, written
@@ -166,11 +168,7 @@ may need a paragraph.)
   estimator bottom-up then top-down). The other references were checked
   by web search (2026-11-17, details in `studies/literature.md`): bibliographic
   details and abstracts only, not full texts.
-- §10–11: when the app gets its "Unequal lengths" switch (`studies/PLAN.md` step 4), replace "(soon)" in
-  the See line with the step (group levels done 2026-11-27).
 - §14: the "new here" claims stand until a precedent turns up.
-- §12: when the app gets a step for choosing cohorts (`studies/PLAN.md`, G5),
-  add it to the See line. (The BLUP fit is in: §5 and §13 cite it, 2026-11-17.)
 - B: regenerate when sections change; the list is written by hand.
 - Appendix A: the concordance lists the Lean names at drafting time
   (2026-11-16); add new thesis-facing theorems there as they come.

@@ -210,6 +210,20 @@ jobs:
           mkdir -p ../blueprint/web/paper
           cp -r web/. ../blueprint/web/paper/
 
+      # arXiv readiness (paper/ARXIV.md): the files of the source package alone, in an
+      # empty folder, built with pdfLaTeX (arXiv's default engine; the build above uses
+      # xelatex). Not blocking: it only tells whether the package compiles on its own.
+      - name: arXiv package check (pdfLaTeX, not blocking)
+        continue-on-error: true
+        working-directory: paper
+        run: |
+          d=$(mktemp -d)
+          mkdir "$d/figures"
+          cp paper.tex references.tex studies.tex version.tex "$d/"
+          cp figures/*.tex "$d/figures/"
+          cd "$d"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error paper.tex
+
       # The `lean` job checks the names from `blueprint_check.py --decls`;
       # make sure that is the list leanblueprint itself extracted.
       - name: Check the declaration list and write the source links
