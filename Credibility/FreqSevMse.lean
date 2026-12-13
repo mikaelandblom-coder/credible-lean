@@ -1,5 +1,6 @@
 import Credibility.FreqSev
 import Credibility.CoreMoments
+import Credibility.ForMathlib.Probability.CondExp
 
 /-!
 # The MSE of the pure premium `φ̂ψ̂` from separate predictions (extension of `FreqSev`)
@@ -56,15 +57,6 @@ namespace FreqSev
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
 
 /-! ### Pulling out what the σ-algebra knows -/
-
-/-- `E[f g] = E[f G]` for `f` known to `m` and `E[g | m] = G`. -/
-lemma integral_mul_eq_of_condExp (hm : m ≤ mΩ) {f g G : Ω → ℝ} (hf : StronglyMeasurable[m] f)
-    (hfg : Integrable (fun ω => f ω * g ω) P) (hg : Integrable g P) (h : P[g | m] =ᵐ[P] G) :
-    ∫ ω, f ω * g ω ∂P = ∫ ω, f ω * G ω ∂P := by
-  rw [show (fun ω => f ω * g ω) = f * g from rfl, ← integral_condExp hm]
-  refine integral_congr_ae ((condExp_mul_of_stronglyMeasurable_left hf hfg hg).trans ?_)
-  filter_upwards [h] with ω hω
-  simp [hω]
 
 /-- **The MSE of a product of predictions, conditionally on the first factor's side.**
 `F̂`, `F` are known to `m`; the second factor's error has conditional moments

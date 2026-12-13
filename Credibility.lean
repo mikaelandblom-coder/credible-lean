@@ -1,5 +1,6 @@
 import Credibility.ForMathlib.Matrix.Spectrum
 import Credibility.ForMathlib.Matrix.Hadamard
+import Credibility.ForMathlib.Probability.CondExp
 import Credibility.ForMathlib.Probability.Covariance
 import Credibility.ForMathlib.Probability.Integrable
 import Credibility.ForMathlib.Probability.LinearForms

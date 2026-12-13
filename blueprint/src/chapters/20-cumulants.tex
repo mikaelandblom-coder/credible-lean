@@ -1859,9 +1859,9 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
 \end{remark}
 
 \begin{lemma}[Noise centred given the level is orthogonal to it]\label{lem:integral_mul_eq_zero_of_condExp}
-  \lean{Credibility.VarianceBlend.integral_mul_eq_zero_of_condExp}
+  \lean{MeasureTheory.integral_mul_eq_zero_of_condExp}
   \leanok
-  If $L$ is $m$-measurable, $L, e \in L^2$ and $\operatorname{E}[e \mid m] = 0$, then $\operatorname{E}[Le] = 0$.
+  If $L$ is $m$-measurable, $Le$ and $e$ are integrable (e.g.\ $L, e \in L^2$) and $\operatorname{E}[e \mid m] = 0$, then $\operatorname{E}[Le] = 0$.
 \end{lemma}
 \begin{proof}
   \leanok

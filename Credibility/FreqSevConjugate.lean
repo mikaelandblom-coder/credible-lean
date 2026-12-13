@@ -64,13 +64,6 @@ namespace FreqSev
 
 variable {Ω : Type*} {n mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
 
-/-- `E[f g] = 0` for `f` known to `n` and `E[g | n] = 0`. -/
-lemma integral_mul_eq_zero_of_condExp (hn : n ≤ mΩ) {f g : Ω → ℝ} (hf : StronglyMeasurable[n] f)
-    (hfg : Integrable (fun ω => f ω * g ω) P) (hg : Integrable g P) (h : P[g | n] =ᵐ[P] 0) :
-    ∫ ω, f ω * g ω ∂P = 0 := by
-  rw [integral_mul_eq_of_condExp hn hf hfg hg h]
-  simp
-
 /-- **The split pricer is the best predictor of the form `f(N) + g(N)·T`.**
 `n` is what the counts tell. The severity predictor `Ŝ = a + bT` and the competitor `u + vT` have
 weights `a, b, u, v` known to `n`; so does the frequency predictor `F̂`. Given `n`, the severity

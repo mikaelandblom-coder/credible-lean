@@ -3,6 +3,7 @@ import Credibility.Layers
 import Credibility.ForMathlib.Probability.Lyapunov
 import Credibility.BuhlmannStraub
 import Credibility.CoreMoments
+import Credibility.ForMathlib.Probability.CondExp
 import Credibility.ForMathlib.Probability.Covariance
 
 /-!
@@ -568,18 +569,6 @@ section LevelNoise
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : @Measure Ω mΩ} [IsProbabilityMeasure P]
 
-/-- A variable measurable for `m` is orthogonal to noise whose conditional mean given `m` is 0:
-`E[L e] = E[L·E[e | m]] = 0`. -/
-lemma integral_mul_eq_zero_of_condExp (hm : m ≤ mΩ) {L e : Ω → ℝ} (hL : StronglyMeasurable[m] L)
-    (hL2 : MemLp L 2 P) (he2 : MemLp e 2 P) (h0 : P[e | m] =ᵐ[P] 0) :
-    ∫ ω, L ω * e ω ∂P = 0 := by
-  have hint : Integrable (L * e) P := hL2.integrable_mul he2
-  rw [show (fun ω => L ω * e ω) = L * e from rfl, ← integral_condExp hm]
-  rw [integral_congr_ae ((condExp_mul_of_stronglyMeasurable_left hL hint
-    (he2.integrable one_le_two)).trans (h0.mono fun ω h =>
-      (show (L * P[e | m]) ω = (0 : Ω → ℝ) ω by simp [h])))]
-  simp
-
 omit [Fintype ι] in
 /-- Conditional second moments `E[eₜeₛ | m] = δₜₛ S/wₜ` integrate to `δₜₛ E[S]/wₜ`. -/
 lemma integral_mul_noise (hm : m ≤ mΩ) {e : ι → Ω → ℝ} {S : Ω → ℝ} (w : ι → ℝ)
@@ -614,7 +603,7 @@ theorem mse_affine_of_levelNoise (hm : m ≤ mΩ) {L S : Ω → ℝ} {e : ι →
   have he0 : ∀ t, ∫ ω, e t ω ∂P = 0 := fun t => by
     rw [← integral_condExp hm, integral_congr_ae (h1 t)]; simp
   have hLe : ∀ t, ∫ ω, L ω * e t ω ∂P = 0 := fun t =>
-    integral_mul_eq_zero_of_condExp hm hL hL2 (he2 t) (h1 t)
+    integral_mul_eq_zero_of_condExp hm hL (hL2.integrable_mul (he2 t)) ((he2 t).integrable one_le_two) (h1 t)
   have hee := integral_mul_noise hm w h2
   have hLL : Integrable (fun ω => L ω ^ 2) P := hL2.integrable_sq
   have key : ∀ ω, (a + ∑ t, c t * (L ω + e t ω) - L ω) ^ 2
@@ -822,8 +811,9 @@ lemma integral_L_noise (i j : J) : ∫ ω, N.L i ω * N.noise j ω ∂P = 0 := b
     (show Integrable (fun ω => w j t / vol w j * (N.L i ω * N.e j t ω)) P from
       ((N.L_memLp i).integrable_mul (N.e_memLp j t)).const_mul _)]
   refine sum_eq_zero fun t _ => ?_
-  rw [integral_const_mul, integral_mul_eq_zero_of_condExp N.hm (N.L_meas i) (N.L_memLp i)
-    (N.e_memLp j t) (N.cond1 j t), mul_zero]
+  rw [integral_const_mul, integral_mul_eq_zero_of_condExp N.hm (N.L_meas i) 
+    ((N.L_memLp i).integrable_mul (N.e_memLp j t)) ((N.e_memLp j t).integrable one_le_two)
+    (N.cond1 j t), mul_zero]
 
 lemma integral_noise_noise (i j : J) :
     ∫ ω, N.noise i ω * N.noise j ω ∂P = if i = j then (∫ ω, N.S j ω ∂P) / vol w j else 0 := by
@@ -1030,7 +1020,9 @@ lemma integral_noise_e (k i : J) (t : ι i) :
 lemma integral_portErr_e (d : J → ℝ) (j i : J) (t : ι i) :
     ∫ ω, (N.toEstimates.portLin d ω - N.L j ω) * N.e i t ω ∂P = d i * N.estVar i := by
   have hLe : ∀ k, ∫ ω, N.L k ω * N.e i t ω ∂P = 0 := fun k =>
-    integral_mul_eq_zero_of_condExp N.hm (N.L_meas k) (N.L_memLp k) (N.e_memLp i t) (N.cond1 i t)
+    integral_mul_eq_zero_of_condExp N.hm (N.L_meas k)
+      ((N.L_memLp k).integrable_mul (N.e_memLp i t)) ((N.e_memLp i t).integrable one_le_two)
+      (N.cond1 i t)
   have iL : ∀ k, Integrable (fun ω => N.L k ω * N.e i t ω) P :=
     fun k => (N.L_memLp k).integrable_mul (N.e_memLp i t)
   have iN : ∀ k, Integrable (fun ω => N.noise k ω * N.e i t ω) P :=

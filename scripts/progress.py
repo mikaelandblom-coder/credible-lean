@@ -150,6 +150,9 @@ EXEMPT = {
     "variance_portLin": "`Core.Estimates.variance_portLin` needs no target cohort, while `Core.Target` (via `Estimates.toTarget j`) needs one; each is one line from its own covariance expansion",
     "sub": "`Model.IsLinForm.sub` and `Model.IsQuadForm.sub` are closure under subtraction of two different predicates (linear forms, quadratic forms); neither is a case of the other",
     "toUnequal_trueMean": "the bridges `Model.Noise.toUnequal_trueMean` and `Model.NoiseG.toUnequal_trueMean` to `Tⱼ = T` are for different random variables (without and with group effects)",
+    "tauHat_unbiasedMean": "different estimators: `Unequal.tauHat_unbiasedMean` is eq. (39)'s `τ̂²` from the cohort-level `muCov` with a noise table `N` (period-fixed correlations); `Shock.tauHat_unbiasedMean` is the `τ̂²` built from `Ĉ`, `ŝ²` under shock plus process noise (`shockCov`), each the `UnbiasedMean` of its own estimator under its own covariance family",
+    "KHat_unbiasedMean": "different estimators: `K̂ = Σ̂ + τ̂²I` of `Unequal` (eq. (39), last line) and of `Shock` are built from different `Σ̂` and `τ̂²` (see `tauHat_unbiasedMean`) and are unbiased under different covariance families; each is one line from its own `τ̂²` result",
+    "cov_est": "different objects: `Shock.Cells.cov_est` is the actual covariance of the cohort estimates `K` under shock plus process noise; `LevelNoisePortfolio.cov_est` is the covariance of the portfolio with level-dependent variances (`τ²δᵢⱼ + δᵢⱼE[Sⱼ]/vⱼ`, Finding 69); each feeds the `cov_est` field of its own `Core.Estimates`",
 }
 
 

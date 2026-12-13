@@ -243,7 +243,7 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
 
 \begin{theorem}[Every shock estimator is an unbiased quadratic form, at the level of $K$]\label{thm:Shock_core}
   \lean{Credibility.shockCov_eq_linCov, Credibility.oneMean_mulVec_eq_zero,
-        Credibility.Shock.cov_eq, Credibility.Shock.covOf_eq, Credibility.Shock.errCov_eq}
+        Credibility.Shock.cov_eq, Credibility.Shock.covOf_eq, Credibility.Shock.errCov_apply}
   \leanok
   \uses{def:Shock_core_table, def:Shock_estimators, def:Shock_tauHat, thm:core_unbiased_mean}
   For every real $(C, s^2, \tau^2)$ and cohort weights summing to one, the residual products, $\hat C$,

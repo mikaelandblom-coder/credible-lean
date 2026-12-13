@@ -742,10 +742,6 @@ theorem between_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ)
   rw [h3, hB, hτ, hτ', hxx, hE]
   ring
 
-omit [Fintype J] [DecidableEq T] in
-/-- `Σ = errCovOf` at the parameters of `M` (`errCov_apply`). -/
-theorem errCov_eq (i j : J) : M.errCov a i j = errCovOf a M.w M.C M.s2 i j := M.errCov_apply i j
-
 variable (a u v) in
 /-- `Σ̂ᵢⱼ = (Σₜ aᵢₜaⱼₜ)Ĉᵢⱼ + δᵢⱼ ŝᵢ²Σₜ aᵢₜ²/wᵢₜ`, the estimated error covariance. -/
 noncomputable def errCovHat (X : J × T → ℝ) (i j : J) : ℝ :=

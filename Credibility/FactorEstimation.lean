@@ -592,7 +592,8 @@ theorem between_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1) {x : J → ℝ} (
         (M.toShock.unbiasedMean_contrast ha M.C M.s2 M.τ2 (c j) (c j) (hc j)).const_mul (x j)).congr hfun rfl)
       (by
         have h := (M.toShock.between_unbiasedMean ha M.toShock.C M.toShock.s2 M.toShock.τ2 hx)
-        simp only [Shock.errCov_eq]
+        simp only [Shock.errCovOf] at h
+        simp only [Shock.errCov_apply]
         exact h)
   refine ((Core.UnbiasedMean.sum univ fun j _ =>
     (M.contrast_factor_unbiased G ha (c j) (c j) (hc j)).const_mul (x j)).congr hfun ?_)
