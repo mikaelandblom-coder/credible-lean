@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 112 (2026-12-13): the journal article's Appendix A lists, per result, what its Lean declarations cover; the main paper's concordance (Appendix A) should mark the same parts as paper-only and cite the proving declarations (`paper/journal/statement-check.md`; the equality cases of §3–4, `g = 0 ⇔ b = eⱼ`, the `c₁` formulas, the identity and uniqueness of the best correction, `V_BF`).
 - Taylor (2026, arXiv 2612.14162; `studies/literature.md` §10bv): CL, BF, Cape Cod and Gluck's Generalized Cape Cod as one state-space model of the row ultimates; §8.8 (Kalman form: Gluck's weights are its doubly-infinite, constant-noise case) and §10 Related work can cite it.
 - T8 (2026-12-13, Finding 89): the volume rule `w·p` is now one theorem (`UltimatesPricing`), for any covariance of the years' levels and for past and current years; §8 "Ultimates as pricing data" and the concordance can cite it (the current year: own noise at full volume in the target covariance).
 - U6b (2026-12-13), left from U6: `NonnegWeights` (Finding 93) only in the concordance, `TariffBlend` (Finding 55) in §9. Part E has no blueprint chapter; §8's fitted-moment paragraphs point back to §5 (accepted).

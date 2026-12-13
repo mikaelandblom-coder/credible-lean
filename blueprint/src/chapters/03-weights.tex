@@ -226,6 +226,25 @@ $K \succ 0$, and takes the results of this section as corollaries.
   $L_{jj} - (L\bb)_j = (1-b_j)\tau^2$.
 \end{proof}
 
+\begin{remark}[Finding 112]
+  A review of the journal article against its Lean declarations (AI, 2026-12-13; statement
+  review in \texttt{paper/journal/statement-check.md}) found no contradiction, but parts of the
+  article's statements that no listed declaration covers; the theorem statements are unchanged.
+  Differences of form: \texttt{Core.bestZ\_of\_equalCov} assumes $b_j \ne 1$ (the article derives it from
+  $J \ge 2$); \texttt{TwoCohorts} assumes $|\rho| < 1$ where the article says $\rho \in [-1,1]$;
+  \texttt{Model.K\_apply} and \texttt{K\_posDef} fix the inverse-variance weights, while the article allows any
+  weights summing to one (the proof uses only that sum). Parts stated only in the article, each argued in
+  its text: the equality cases of Theorems~\ref{thm:invVarWeight_optimal} (Lemma 3.1) and~\ref{thm:glsWeight_optimal}
+  and the identity $c^\top Kc = s^2 + (c-b)^\top K(c-b)$; $g = 0 \Leftrightarrow b = e_j$ and the error value in
+  Theorem~\ref{thm:Core_bestZ_eq}; the $s^2$ formula of the special cases; the equality $b = e_1 \Leftrightarrow \rho = \rho^*$,
+  $z_1 \in (0,1]$ and the $c_1$ formulas of the two-cohort chapter; the identity and uniqueness of the best correction and the ``only if'' half of the
+  common-shift corollary (it needs the exact excess); the ``iff $J \ge 2$'' and $T = 1 \Rightarrow D = 0$ claims of the
+  unbiased estimators; $V_{BF}$ of the Bornhuetter--Ferguson proposition. Different quantity, same value:
+  \texttt{Benktander.cov\_bfErr\_level} is the covariance of the BF error with the ultimate (the article: with the level);
+  the cost of ignoring correlation is \texttt{Core.linMse\_ignoreCorr\_le\_two\_sided}, in quadratic-form bounds
+  rather than eigenvalues. A Lean form of each is open (one result at a time).
+\end{remark}
+
 \begin{lemma}[Solving $Kx = u$]\label{lem:Core_Kinv_one_eq}
   \lean{Credibility.Core.Kinv_one_eq_of_mulVec}
   \leanok

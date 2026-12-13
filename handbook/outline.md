@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 112 (2026-12-13): appendix "Findings" line: where the journal article states more than its Lean declarations (equality cases and `g = 0 ⇔ b = eⱼ`, `|ρ| < 1` in `TwoCohorts` against `ρ ∈ [−1,1]`, `bⱼ ≠ 1` in `bestZ_of_equalCov`, `Model.K_apply` fixed to inverse-variance weights); links `Core.bestZ_of_equalCov`, `TwoCohorts.gls_two`, `Model.K_apply`.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
