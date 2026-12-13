@@ -831,6 +831,23 @@
     return (lo + hi) / 2;
   }
 
+  /**
+   * One-step MINQUE of τ² (Rao; Finding 111; studies/LOG.md S167) in the model m ~ (μ1, Σ̂ + τ²I) with the noise table Σ̂ taken
+   * as given, started at the prior τ₀²: with K₀ = Σ̂ + τ₀²I and R = K₀⁻¹ − K₀⁻¹11ᵀK₀⁻¹/(1ᵀK₀⁻¹1) (so Rm = K₀⁻¹r, r the GLS residuals),
+   *   τ̂² = (mᵀR²m − tr(R²Σ̂)) / tr(R²).
+   * Unbiased for τ² for any prior τ₀² when Σ̂ is unbiased; with τ₀² = the true τ² it is the minimum-variance (zero fourth
+   * cumulant) invariant unbiased quadratic fit. Not truncated (the caller truncates at 0, as eq. (40)). Distribution-free.
+   */
+  function minqueTau(m, Sig, tau0) {
+    const J = m.length, K = addDiag(Sig, tau0), one = m.map(() => 1), Ki1 = solve(K, one), d = sum(Ki1);
+    const Ki = Array.from({ length: J }, (_, j) => solve(K, m.map((_, i) => (i === j ? 1 : 0))));   // columns of K₀⁻¹ (symmetric)
+    const R = Ki.map((row, i) => row.map((x, j) => x - Ki1[i] * Ki1[j] / d));
+    const Rm = R.map((row) => sum(row.map((x, j) => x * m[j])));
+    let trR2 = 0, trR2S = 0;
+    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) { const a = sum(R[i].map((x, k) => x * R[k][j])); trR2 += i === j ? a : 0; trR2S += a * Sig[j][i]; }
+    return (sum(Rm.map((x) => x * x)) - trR2S) / trR2;
+  }
+
   /** A with its off-diagonal entries multiplied by θ (Lean: shrinkOffDiag). */
   function shrinkOffDiag(theta, A) {
     return A.map((row, i) => row.map((x, j) => (i === j ? x : theta * x)));
@@ -1639,7 +1656,10 @@
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const tt = thesisTau(m, wt, Sig);
     // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): τ̂² from the precision-weighted moment equation instead.
-    const tauBase = opts && opts.tau === 'fh' ? fhTau(m, Sig) : tt.tau2;
+    // opts.tau = 'minque' (studies/LOG.md S167): one-step MINQUE started at eq. (39)'s own τ̂² (truncated at 0), no hand-set prior;
+    // opts.tau = a number: that τ² (a control for studies, reads the truth).
+    const tauBase = opts && opts.tau === 'fh' ? fhTau(m, Sig) : opts && opts.tau === 'minque' ? minqueTau(m, Sig, Math.max(tt.tau2, 0))
+      : opts && typeof opts.tau === 'number' ? opts.tau : tt.tau2;
     const tauRaw = tauBase + (P && P.tau ? P.tau : 0);
     // opts.tilt (Finding 95, S149; not a default): the blend's diagonal v = σ̃ⱼ²/wⱼ* is replaced by the v' whose z is the mean
     // of z at σ̃ⱼ²e^{±eⱼ}, eⱼ = √(ζⱼWⱼ)/σ̃ⱼ² (the fit's own relative sd of σⱼ², BS one level up, no free number): z = τ²/(τ² + v) is
@@ -2750,7 +2770,7 @@
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
-    projectPSD, eigenSym, bsTauBias, fhTau,
+    projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
     fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,

@@ -352,6 +352,25 @@ test('BLUP against the blend (Finding 45, PlugInMix): no "none extra"; spread S 
   const sp0 = E.blupBlendSpread(E.draw(E.makeWorld({}), E.rng(5)).data);
   assert.ok(!sp0 || sp0.S < sp.S, `S without correlation ${sp0 && sp0.S} below ${sp.S}`);
 });
+test('one-step MINQUE τ̂² (S167): unbiased for any prior with the true Σ; equals s² − v on a balanced diagonal; reaches fitVC', () => {
+  const J = 6, Sig = Array.from({ length: J }, (_, i) => Array.from({ length: J }, (__, j) => (i === j ? 0.002 * (i + 1) : 0.0005)));
+  // exact expectation: E mᵀR²m = tr(R²(Σ + τ²I)) for any prior τ₀², so (E − tr(R²Σ))/tr(R²) = τ²; check it by pushing the true mean through
+  const t2 = 0.004, K = Sig.map((row, i) => row.map((x, j) => (i === j ? x + t2 : x)));
+  const L = E.cholesky(K), rr = E.rng(11);
+  let acc = 0; const n = 20000;
+  for (let k = 0; k < n; k++) {
+    const z = Array.from({ length: J }, () => rr.normal()), m = L.map((row) => sum(row.map((x, j) => x * z[j])));   // L lower factor: m ~ (0, K)
+    acc += E.minqueTau(m.map((x) => x + 1), Sig, 0.001);
+  }
+  close(acc / n, t2, 2e-4, 'unbiased at prior 0.001');
+  const m0 = [1.1, 0.95, 1.02, 0.88, 1.2], v = 0.004, mbar = sum(m0) / 5, diag = m0.map((_, i) => m0.map((__, j) => (i === j ? v : 0)));
+  close(E.minqueTau(m0, diag, 0.01), sum(m0.map((x) => (x - mbar) ** 2)) / 4 - v, 1e-10, 'balanced: s² − v at any prior');
+  const { data } = E.draw(E.makeWorld({ rho: 0.3 }), E.rng(5));
+  const f = E.fitVC(data, { tau: 'minque' }), p = E.vcEstimate(data);
+  close(f.tau2, Math.max(E.minqueTau(f.means, p.Sig, Math.max(p.tauRaw, 0)), 0), 1e-12, 'fitVC tau: minque');
+  assert.equal(E.fitVC(data, { tau: 0.05 }).tau2, 0.05);
+  assert.ok(E.fitBLUP(data, { tau: 'minque' }).rates.every(Number.isFinite));
+});
 test('Fay–Herriot moment τ̂² (literature §10o, S100): solves rᵀ(Σ̂ + τ²I)⁻¹r = J − 1; diagonal equal v gives s² − v; 0 without a root', () => {
   const m = [1.1, 0.95, 1.02, 0.88, 1.2], J = m.length, v = 0.004, mbar = sum(m) / J;
   const diag = m.map((_, i) => m.map((__, j) => (i === j ? v : 0)));
