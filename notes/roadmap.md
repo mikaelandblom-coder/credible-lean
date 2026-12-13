@@ -2,9 +2,8 @@
 
 The one document for future points; the README links here. It is a map, not a
 plan: each thread says in a few lines where it stands and points to the file
-that holds the detail (so nothing is restated). Rewritten 2026-12-07 (the first
-version, 2026-11-11, had fallen behind: most of its items are done). Finished
-work lives in `PROGRESS.md` (every theorem) and `FINDINGS.md` (every result that
+that holds the detail (so nothing is restated). Rewritten 2026-12-13 (§1, §2, §5; earlier
+2026-12-07). Finished work lives in `PROGRESS.md` (every theorem) and `FINDINGS.md` (every result that
 went beyond the thesis); the document queues are in `studies/PLAN.md`,
 `handbook/outline.md`, `paper/outline.md` and `studies/thesis-topics/outline.md`.
 
@@ -14,83 +13,87 @@ where possible, illustrated in the app.
 
 ## 1. Where the project stands
 
-The thesis model and everything built on it is proved, with no `sorry`:
-- **Core and models** (`Core`, `Model`, `Unequal`, `Blend`), estimators and their
-  moments, damping, plug-in predictors (`PlugIn*`, distribution-free, with a normal-noise layer).
-- **Extensions done:** k-means bridge (`KMeansBridge`: pooling is weighted k-means,
-  optimal cohorts are intervals; unequal `V` is a counterexample, Finding 14),
-  group levels (`Hierarchical*`), crossed levels (`Crossed*`, Henderson's equations),
-  period shock and process noise (`Shock*`), common factor, season and cohorts
-  entering and leaving (`Factor*`, `Season`; general autocovariance, AR(1) as the
-  example, so "serial correlation" is covered), known trend (`Trend`),
-  vector levels with Hachemeister and Jewell-type frequency × severity (`CoreVector`,
-  `FreqSev*`), claim-size layers and XoL (`Layers`, `Layer*`), variance and tariff
-  blends, and Benktander / BF / chain-ladder weights with pooled plug-in
-  (`Benktander*`, `BlupPrice`).
-- **Documents:** handbook, paper, blueprint, app (`/app/`), thesis proposal.
+The thesis model and everything built on it is proved, with no `sorry`
+(2,173 theorems, `PROGRESS.md`; 107 Findings, `FINDINGS.md`; 162 studies, `studies/LOG.md`).
+One spine, seven parts A–G (`unification.md` §2): predict a target from data with
+`E x = Xβ`, `Cov x = K`; every rule costs its `K`-distance to the best one.
+- **Folders by part** (`layout.md`, done U5/U5b, 2026-12-13): `Credibility/` has `Models/` (A),
+  `Core/` (B), `Moments/` (C), `Fitting/` (D), `Price/` (E), `Selection/` (F), `HigherMoments/`
+  and `Distribution/` (G, distribution-free and the optional distribution layer;
+  `scripts/check_distribution_layer.py`), `Reserving/`, `ForMathlib/`. Declaration names did not change.
+- **Unification U0–U6 done** (`unification.md`): parts tagged everywhere (U0), one Henderson III /
+  `Core.UnbiasedMean` (U1), restricted classes priced in general (U2), one MSE primitive
+  `Core.predMse` (U3), folders (U5), blueprint under `\part` A–G (U6). Open: **unification U4** (the cross
+  term beyond Bühlmann–Straub) and two scalar-estimator corollaries under U1.
+- **Ultimates for pricing:** CL loss ratios with volume `w·p` lose nothing against all cells,
+  any level covariance, past and current year (**T8**, `Reserving/UltimatesPricing`,
+  Finding 89); Gluck's Generalized Cape Cod against the BLUP is the fixed-weight price
+  (**S162**); standard errors, market factor, paid/incurred in the app (`PLAN-ultimates.md`).
+- **Models, estimators, price, selection:** the thesis model, unequal lengths, groups, crossed
+  levels, period shock / common factor / season (`Models/`); their moments, true covariances of
+  any variables (`Moments/`); unbiased quadratic estimators, damping, valid PSD estimates
+  (`Fitting/`); plug-in against true moments, BLUP's first-order price (`Price/`); held-out and
+  data-chosen cuts (`Selection/`); k-means bridge, Kalman form, tariff blend, claim-size layers,
+  BF / chain ladder / Benktander (`Reserving/`).
+- **Documents:** handbook, paper, blueprint (24 chapters), app (`/app/`), thesis proposal.
+  Their queues are the "Pending" lists (`SessionStart` prints their state).
+- **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30); **v4.0.0 prepared**, notes in
+  [`release-v4.md`](release-v4.md) (module paths changed to folders, Mathlib `7a77fffb`).
 
 ## 2. Open threads
 
 ### 2a. Ultimates for pricing (the active thread)
-Ultimates of past and current accident years as noisy, correlated inputs to
-pricing. Plan with chat-sized steps: [`studies/PLAN-ultimates.md`](../studies/PLAN-ultimates.md);
+Plan with chat-sized steps: [`studies/PLAN-ultimates.md`](../studies/PLAN-ultimates.md);
 background: [`ultimates-pricing.md`](ultimates-pricing.md), [`ultimate-se.md`](ultimate-se.md).
-- Open: **U5** (estimated ultimates into the pricing BLUP; Opus; the main prize,
-  Findings 89–91 so far), **U1b–U1d** (public data sets in the app), **U3**
-  (no hand-set `φ`, only if U5 needs it), **U7** (diagnostics), **R6** (split `engine.js`).
-- Parked by the owner (2026-12-06): the pooled-MINQUE / `Ẑ`-shrinkage side
-  threads (Findings 78–81), listed under "Parked" in `studies/PLAN.md`.
+- Done (that plan's numbering): U0, U2, U4, U6, T5–T8 (Lean), S162, the estimated-ultimates and smoothed-ultimates cards.
+- Open: **U5** is proved for a known pattern; what is left is first order or numerical
+  (moment-layer twin, independent estimated pattern, calendar-effect counterexample: parked
+  unless the owner asks). **U1b–U1d** (public data sets in the app), **U3** (no hand-set `φ`,
+  only if needed), **U7** (diagnostics), **U8** (handbook and paper catch-up), **R6** (split `engine.js`).
+- Parked by the owner (2026-12-06): the pooled-MINQUE / `Ẑ`-shrinkage side threads
+  (Findings 78–81), under "Parked" in `studies/PLAN.md`.
 
 ### 2b. Classical extensions without correlation (Lean, not started)
 Correlation is one choice of `K`; these extend the linear second-moment theory itself.
+Each names its part first (B) and the Core result it instantiates.
 - **Scalar inhomogeneous credibility.** Known collective mean `μ`: best `z` for
   `μ + z(μ̂ⱼ − μ)`, a short Core corollary (the vector version exists:
-  `CoreVector.moments_bestZ_buhlmannGisler`). Compare with the homogeneous `z` of eq. (26).
+  `CoreVector.moments_bestZ_buhlmannGisler`).
 - **General target (evolutionary credibility).** Predict a random `Y` with known
-  `Cov(Y, μ̂)`: next period under random-walk or AR(1) levels (Gerber & Jones 1975;
-  Bühlmann & Gisler ch. 9, Kalman filter). Much is already there (`Core.Target`,
-  `Blup`); check first what is genuinely new.
+  `Cov(Y, μ̂)` (Gerber & Jones 1975; Bühlmann & Gisler ch. 9). `Core.Target`, `Blup`, and the
+  Kalman forms (`Models/Kalman`, `KalmanMean`, Findings 103–104) already cover much; check what is new.
 - **Balanced loss.** `ω(δ − X̄)² + (1 − ω)(δ − target)²` (Zhang & Chen 2018,
-  `studies/literature.md` §3): still quadratic, so the best `z` should be a convex
-  shift of eq. (26); prove at Core level.
+  `studies/literature.md` §3): the best `z` should be a convex shift of eq. (26).
 - **Period shocks, interpreted.** One short theorem: a common period effect is an
-  equal correlation `ρ`; loadings `λᵢλⱼ` give the rank-one `K` (`Shock.posSemidef_loadings`
-  is the building block; check whether the interpretation is already stated).
+  equal correlation `ρ`; loadings `λᵢλⱼ` give the rank-one `K` (`Shock.posSemidef_loadings`).
 
 ### 2c. The app
 Plan and queue: [`studies/PLAN.md`](../studies/PLAN.md). Open: step 4 (page switches
 and offline for `gainPrice`, `covTheta`, `corrTheta` on ragged data), step 5 (prove
-the gaps the app shows to matter; badges turn "proved"), step 6 (handbook link and
-screenshots). The app illustrates the framework; it is not a tool (no upload).
+the gaps the app shows to matter), step 6 (handbook link and screenshots). The app
+illustrates the framework; it is not a tool (no upload).
 
 ### 2d. Practice
-- **Reference implementation** in R (the thesis code is R): data → estimators →
-  damped `K̂` → `b`, `z` → premiums, tested by the proved identities (balance,
-  Bühlmann–Straub at `ρ = 0`) on a public dataset. Not started; the JS engine
-  (`app/engine.js`) is the working implementation so far.
-- **Card data and the thesis proposal.** Student-facing plan: `notes/card-data.md`
-  (Step 7b data comparison, Step 8 documents) and `studies/thesis-topics/`.
-  Left to the student: number of factors, equal loadings, pandemic, reporting
-  delay, grain, new cardholders.
-- **XoL, experience against exposure rating.** Eq. (7) applies as is; the layer
-  files cover the claims-size side. Not done: the experience-MLE plus rating-tool
-  worked example and the tool's bias estimate ([`xol-blend.md`](xol-blend.md)).
-- **Plug-in honesty.** Proved: the exact MSE identity, normal and symmetric cases,
-  truncation of `τ̂²` (damping). Open: efficiency of the fitted weights in general
-  (REML, variance of the fitted `z`), PLAN G-items.
+- **Reference implementation** in R (the thesis code is R): data → estimators → damped `K̂` →
+  `b`, `z` → premiums, tested by the proved identities on a public dataset. Not started; the JS
+  engine (`app/engine.js`) is the working implementation so far.
+- **Card data and the thesis proposal.** `notes/card-data.md`, `studies/thesis-topics/`.
+  Left to the student: number of factors, equal loadings, pandemic, reporting delay, grain,
+  new cardholders.
+- **XoL, experience against exposure rating.** Not done: the worked example and the tool's
+  bias estimate ([`xol-blend.md`](xol-blend.md)).
+- **Plug-in honesty.** Proved: exact MSE identity, normal and symmetric cases, damping.
+  Open: efficiency of the fitted weights in general (REML), unification U4.
 
 ### 2e. Deterministic trend and further papers
-Hachemeister's regression model is proved in `CoreVector`; what is open is the
-*estimated* trend (known common trend is done in `Trend`): [`time-trends.md`](time-trends.md).
-Further credibility papers to formalize in thesis notation, each its own
-`Credibility/<Topic>.lean` and blueprint chapter, come from the weekly scan
-(`studies/weekly/`) and `studies/literature.md`.
+Known common trend is done (`Models/Trend`), Hachemeister in `CoreVector`; open is the
+*estimated* trend: [`time-trends.md`](time-trends.md). Further credibility papers to formalize
+come from the weekly scan (`studies/weekly/`) and `studies/literature.md`; each is a new file in
+its part's folder and a blueprint chapter.
 
-### 2f. Unifying the framework (owner, 2026-12-12)
-Organise files, blueprint and Findings by one spine (seven parts: models, restricted rules,
-moments, fitting, price of fitting, selection, beyond second moments) and prove three general
-results whose instances are now separate proofs (generic Henderson III, restricted classes in
-the `K`-metric, one MSE primitive). Plan, steps U0–U6: [`unification.md`](unification.md).
+### 2f. Publication
+Plan: "Publication plan" in `paper/outline.md`. Before submitting: release v4.0.0
+(`release-v4.md`), the paper's §8 against parts A–G (its Pending list), `paper/CHANGELOG.md`.
 
 ## 3. Open problems (research questions)
 
@@ -123,11 +126,12 @@ the `K`-metric, one MSE primitive). Plan, steps U0–U6: [`unification.md`](unif
 
 ## 5. Suggested order
 
-1. The ultimates thread (2a), U5 first; it is the active direction.
-2. The three short Core results of 2b (Sonnet-sized except the general target), each
-   with its blueprint entry.
-3. The R reference implementation and the handbook link for the app (2d, 2c).
-4. Research questions (3) when a study or the weekly scan gives a starting point.
+1. Release v4.0.0 (owner: tag and GitHub release), then the paper's journal route (2f).
+2. The ultimates thread (2a): U1b–U1d and U8 are Sonnet-sized; U3 only if needed.
+3. **Unification U4** (Opus, Lean): the cross term beyond Bühlmann–Straub, the last open unification step.
+4. The short Core results of 2b, each with its blueprint entry.
+5. The R reference implementation and the handbook link for the app (2d, 2c).
+6. Research questions (3) when a study or the weekly scan gives a starting point.
 
 Keep this file current: when a thread closes, delete it here and let `PROGRESS.md`
 and `FINDINGS.md` carry the record.
