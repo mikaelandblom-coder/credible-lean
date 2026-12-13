@@ -1,0 +1,117 @@
+# Journal article: plan (for the owner to approve)
+
+Draft of 2026-12-13. Roadmap step 2f (`notes/roadmap.md`). Inputs: the review triage
+`paper/reviews/2026-12-13-chatgpt-review.md` (A, B, C, F), `paper/ARXIV.md` §1, and the
+paper `paper/paper.tex` (sections named below). Source: `paper/journal/article.tex`.
+
+## What the article is
+
+- **One focused theory article**, about 20 pages plus appendix proofs, frozen once
+  submitted (no syncing with `paper.tex`). It goes to arXiv and then to an actuarial journal
+  (`paper/outline.md`, "Publication plan": SAJ, ASTIN Bulletin, EAJ, Variance).
+- **Self-contained** (`paper/ARXIV.md` §1): every result it uses is stated in it; every
+  theorem and proposition has a hand-written proof (main text if short, else Appendix A),
+  taken from the blueprint's informal proofs. No "Finding n", "S n" or "Handbook (n)"
+  citations. It cites the paper (Zenodo concept DOI 10.5281/zenodo.24054631, with the version
+  number) as the full account, and the Lean release by its version and DOI.
+- **Lead with three contributions** (review A1, F): (i) the factor for any positive definite
+  `K`, when it leaves [0,1], and the own-data weight `c_j` to report; (ii) the exact price of
+  the blend form against the BLUP and when it is zero; (iii) balance, short. Then one
+  paragraph on the formalization. No "Part I"; an independent title.
+- **Voice:** journal style ("we", definitions before use, numbered theorems), not the
+  paper's "you". Notation: the paper's (Appendix "Notation"), so later articles share it.
+- **Builds alone with pdfLaTeX:** own preamble, standard packages only, references typed
+  by hand (no `.bib`), version line fixed text. CI builds it in an empty folder and
+  publishes the draft PDF at `/latest/?article` (added with this plan).
+
+## Title (owner to choose)
+
+1. *Optimal credibility blending under correlated cohort errors* (the reviewer's).
+2. *The credibility factor under correlated noise: range, price and balance.*
+3. *Bühlmann–Straub credibility with correlated cohorts.*
+
+Recommendation: 2 (names the three contributions; "cohort errors" in 1 reads as
+model misspecification). The draft uses 2 until the owner decides.
+
+## Outline (pages approximate)
+
+| § | Section | Content (paper section → article) | Proofs | pp. |
+|---|---------|-----------------------------------|--------|-----|
+| 1 | Introduction | Problem and the travel-card example (paper §1); three contributions; novelty table; formalization paragraph; relation to the thesis and the paper; outline | – | 3 |
+| 2 | Model and the matrix `K` | Model eq. (paper §2.1), assumptions table (trimmed), `K = L + N`, `K_ij = σ²_ij ρ_ij + τ²δ_ij`; Prop: `K ≻ 0` if `τ² > 0` and `(ρ_ij) ⪰ 0`; remarks: `J ≥ 2` needed, PSD not PD (thesis gap), moments exist iff `(ρ_ij) ⪰ 0` | Prop 2.1 short, main text | 2 |
+| 3 | Weights | Thm: inverse-variance weights within a cohort; Thm: GLS weights `b = K⁻¹1/1ᵀK⁻¹1`, `s² = 1/1ᵀK⁻¹1`; Lemma: `Kb = s²1` (every cohort covaries equally with `μ̂`); remark: negative weights, minimum-variance portfolio | classical; 2–3 lines each, main text | 1.5 |
+| 4 | The optimal factor | Thm: vertex form for any two unbiased estimates (thesis eq. 7); **Thm A**: `z_j = (L_jj − (Lb)_j)/(K_jj − s²)`, so `(1−b_j)τ²/(τ²+v_j−s²)` for `L = τ²I`, any `K ≻ 0`; Cor: diagonal `K` gives Bühlmann–Straub; two cohorts; equal covariances (`b = z/z_*`); remark: fails for three cohorts with unequal covariances, the converse for `J = 3` (stated, proof cited to paper and Lean) | main text and App. A | 2 |
+| 5 | When `z` leaves [0,1] | Two cohorts: `z_1 > 1` iff `σ_1 < σ_2ρ` below the singularity; singularity `ρ*` and when it is reachable; sign flip; the blend is smooth (`z_1(1−b_1) = τ²/D`); **Thm B**: `|c_j − b_j| ≤ τ²/λ_min(K)` for any `J`; three-cohort negative `z` with `b_j > 1`; Prop: clipping a held-out `ẑ` never hurts iff `z* ∈ [0,1]`; recommendation: report `c_j`, don't clip | App. A (all short) | 2.5 |
+| 6 | The price of the blend form | BLUP `d* = K⁻¹ℓ + (1 − 1ᵀK⁻¹ℓ)b` (Goldberger); Pythagoras `mse(d) = mse(d*) + (d−d*)ᵀK(d−d*)`; **Thm C**: price of the blend = that quadratic form, zero iff `K_ij` is constant over `i ≠ j` (so: no correlation, two cohorts, equal covariances); Cor: moving a share θ to the BLUP leaves `(1−θ)²`; Prop: one common correlation makes the BLUP a three-term blend (Sherman–Morrison) | App. A | 2.5 |
+| 7 | Balance | **Thm D**: blend balanced for volumes `u` iff `u_j(1−z_j) ∝ b_j`; Cor: diagonal `K` → precisions; Bühlmann–Straub → exposures; balancing volumes can be negative under correlation; Thm: best balanced correction (Wang–Fuller–Qu form), common shift best when `κ_j` constant (independent cohorts); counterexample under correlation; **Thm E**: the shift loses at most the volume-weighted price of the blend form | App. A | 2 |
+| 8 | Estimation, in one page | Pair estimators of the noise covariances from same-period cross products (Poon and Lu) and of `τ²`; unbiased for any distribution, `T ≥ 2`, `J ≥ 2`; unequal histories: the per-pair count replaces `T − 2`; plug-in `K̂` repaired by truncating `τ̂²` and damping; pointer to the paper for the rest (fit with no hand-set parameters, price of fitting) | statements; proof sketch App. A, full proofs cited to Lean | 1 |
+| 9 | A three-cohort example | `τ² = 1`, `v = (0.25, 1, 4)`, `ρ = 0.8`: `K`, table of `b_j, z_j, c_j`, blend MSE, BLUP MSE, excess (34%, 23%, 1%), weight vectors (paper §3.4, "One example with everything, by hand"; recomputed 2026-12-13) | numbers | 1.5 |
+| 10 | Conclusion | What changes in practice (four lines); what the paper adds (extensions, four data sets, with the empirical caveat: they do not show that correlation improves individual rates, paper §9); follow-up articles | – | 1 |
+| – | Statement on the use of AI | Paper §1.1 "Who did what, and what was checked by hand", adapted (release, which theorems the owner has checked once done) | – | 0.5 |
+| A | Proofs | Hand proofs of §§4–8, from the blueprint (chapters 01, 03, 05, 07, 10) | – | 4 |
+| B | Lean concordance | Each numbered result → Lean declaration(s), release tag | – | 1 |
+| – | References | About 20–25, from `paper/references.tex` | – | 1 |
+
+Total about 25 pages with appendices; trim candidates if a journal limit bites: the
+three-term BLUP (§6), the clipping proposition (§5), the estimation page (§8).
+
+### Results and their sources
+
+| Article | Blueprint (informal proof) | Lean | Thesis |
+|---------|---------------------------|------|--------|
+| Prop 2.1 `K ≻ 0` | ch. 02 (model) | `Model.K_posDef` family | §2.3–2.5 |
+| GLS weights, `Kb = s²1` | 03-weights `thm:glsWeight_optimal`, `lem:mulVec_glsWeight` | `glsWeight_optimal`, `mulVec_glsWeight` | eqs. (23)–(25) |
+| Vertex form | 01-blend `lem:errVar_eq` | `BlendMoments.errVar_eq` | eqs. (6)–(7) |
+| Thm A | 03-weights `thm:Core_levelMoments_bestZ_eq`, `thm:Core_bestZ_eq` | `Core.levelMoments_bestZ_eq`, `Core.bestZ_eq` | eq. (26) |
+| Special cases | 03-weights `thm:Core_diag`, `thm:Core_b_eq_of_equalCov`; 05-two | `Core.b_of_diag`, `Core.b_eq_of_equalCov`, `TwoCohorts.*` | §2.6–2.7 |
+| `z_1 > 1`, singularity, sign | 05-two `thm:z1_gt_one_iff`, `thm:singularity_reachable_iff`, `thm:z1_neg_iff` | `TwoCohorts.*` | §2.7, eqs. (32)–(34) |
+| Smooth blend, Thm B | 05-two `thm:two_blend_continuous`, `cor:Core_bestZ_bounded_eig` | `TwoCohorts.bestZ_mul_one_sub_b1`, `Core.abs_bestZ_mul_one_sub_le_eigenvalues` | new |
+| Clipping | 01-blend `thm:clipZ` | `BlendMoments.errVar_clipZ_le` | eq. (34) |
+| BLUP, Thm C | 10-moments `thm:Core_blup_optimal`, `thm:Core_blend_price`, `cor:Core_blend_blup_equalCol` | `Core.blupWeight_optimal`, `Core.errVar_eq_blupWeight_add`, `Core.exists_blendWeight_eq_blupWeight_iff` | new |
+| Three-term BLUP | 10-moments `thm:Core_blup_rankOne` | `Core.blupWeight_diag_add_rankOne` | new |
+| Thm D | 07-balance `thm:Core_balance`, `cor:Core_balance_diag` | `Core.balanced_iff`, `Core.balanced_iff_of_diag` | §2.9 |
+| Shift, Thm E | 07-balance `thm:Core_bestCorrection`; 10-moments `thm:Core_commonShift_price` | `Core.bestCorrection_optimal`, `Core.commonShift_le_add_blendPrice` | new |
+| Estimators | 06-estimation; 09-unequal | `Unequal.KHat_unbiasedMean` etc. | §2.8 |
+
+Lean names are to be checked against the release when Appendix B is written
+(`scripts/handbook_check.py`-style check by hand or a small script).
+
+### Novelty table (introduction)
+
+Rows (review A4), each "what was known / what is added":
+Bühlmann–Straub (1970) · Poon and Lu (2015), Poon (2013) · Goldberger (1962) ·
+small-area benchmarking (Wang, Fuller and Qu 2008). Taken from the paper's §10 table
+("Novelty, claim by claim"), cut to the article's three contributions.
+
+## What stays out
+
+Higher moments and the plug-in error decomposition; all extensions (unequal histories
+beyond the estimator count, groups, crossed levels, monthly factor, vector levels,
+reserving, Kalman); the cost of ignoring correlation (paper §3.3, one sentence in §10);
+choosing cohorts; the four data sets (one sentence with the caveat); studies and the app.
+
+## Open questions for the owner
+
+1. **Title** (above).
+2. **Data:** none in the article (the three-cohort example is the only illustration) or one
+   data set (the reviewer allows one; the Wisconsin property fund is the richest)?
+   Recommendation: none; it keeps the article a theory paper and avoids the "does correlation
+   help on data" question, which the data do not settle.
+3. **Cost of ignoring correlation** (Kantorovich-type bound, paper §3.3): out (as planned),
+   or a remark with the bound and no proof?
+4. **Target journal** (affects the template and length): ASTIN Bulletin or SAJ first?
+   The draft uses plain `article` class; reformatting is a late step.
+5. **arXiv primary category:** q-fin.RM (`paper/ARXIV.md`) or math.ST (the reviewer)?
+6. **A credibility expert to check the novelty claims** (review A4) before submission.
+
+## Steps
+
+1. Plan (this file) — owner approves or edits.
+2. Introduction drafted in `article.tex` (done 2026-12-13, as a first draft), with the
+   section skeleton, the AI statement and references for the introduction.
+3. §§2–4 and their proofs (Sonnet: transcription from the blueprint and the paper).
+4. §§5–7 and their proofs (Sonnet; Opus only if a proof needs re-deriving).
+5. §§8–10, Appendix B (Sonnet).
+6. Abstract (≤ 1920 characters, for arXiv too) and a read-through against `ARXIV.md` §1.
+7. Owner's statement check (review C) and update of the AI statement.
+8. External review (roadmap 2f), fixes, release v4.0.0, citation of the release last.

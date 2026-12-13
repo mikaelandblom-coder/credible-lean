@@ -6,7 +6,8 @@ handbook, blueprint and app), gets new versions, and is cited through its Zenodo
 (concept DOI 10.5281/zenodo.24054631). A journal article never changes once published, so
 it is its own frozen, self-contained file (triage B and C in
 `paper/reviews/2026-12-13-chatgpt-review.md`), and that file is what goes to arXiv. The
-article is not written yet; this checklist is for when it is. An earlier version of this
+article is in progress: `paper/journal/article.tex`, plan in `paper/journal/PLAN.md` (CI builds it
+alone with pdfLaTeX, draft PDF at `/latest/?article`). An earlier version of this
 file, the same day, targeted `paper.tex` (commit 82e4ab9); that plan is superseded.
 
 ## 1. What the article needs to be arXiv-ready

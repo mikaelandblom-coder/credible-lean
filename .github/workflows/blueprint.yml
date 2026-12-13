@@ -234,6 +234,15 @@ jobs:
           if grep -q "Reference .* undefined" proposal.log; then echo "undefined handbook reference"; exit 1; fi
           cp proposal.pdf ../../blueprint/web/thesis-proposal.pdf
 
+      # The journal article (paper/journal/PLAN.md): built alone, in an empty folder,
+      # with pdfLaTeX as arXiv does (paper/ARXIV.md, section 1). Draft PDF at /latest/?article.
+      - name: Build the journal article
+        run: |
+          d=$(mktemp -d)
+          cp paper/journal/article.tex "$d"/
+          (cd "$d" && latexmk -pdf -interaction=nonstopmode -halt-on-error article.tex)
+          cp "$d"/article.pdf blueprint/web/article.pdf
+
       # /latest/ (blueprint/latest/index.html): opens each PDF under a URL that
       # changes with every deploy (?v=<commit>, read from version.txt), so no
       # browser, CDN or phone viewer shows an old copy.
