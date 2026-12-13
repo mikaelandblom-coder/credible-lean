@@ -19,7 +19,7 @@ blend (§2.1.1, eq. (7), `BlendMoments`) with CL as the "cohort" estimate, BF as
 are given numbers, nothing distributional is assumed.
 
 Every affine predictor `μ + β (R - p μ)` with mean `μ` is such a blend
-(`blend_eq`, `Z = p (β - 1) / (1 - p)`), so the BLUP of `U` given `R` (prior mean known)
+(`blend_eq_affine`, `Z = p (β - 1) / (1 - p)`), so the BLUP of `U` given `R` (prior mean known)
 is the blend at the best factor, which is (`bestZ_eq`)
 
   `Z* = p c / ((1 - p) r) = Cov(V, R) / Var R ÷ ((1 - p) / p)`,
@@ -60,7 +60,7 @@ noncomputable def moments (p r c v : ℝ) : BlendMoments where
 
 /-- Every blend of CL and BF is the affine predictor `μ + β (R - p μ)` with slope
 `β = 1 + Z (1 - p) / p`: it has mean `μ` for every `Z`. -/
-theorem blend_eq {p : ℝ} (hp : p ≠ 0) (R μ Z : ℝ) :
+theorem blend_eq_affine {p : ℝ} (hp : p ≠ 0) (R μ Z : ℝ) :
     Z * (R / p) + (1 - Z) * (R + (1 - p) * μ) = μ + (1 + Z * (1 - p) / p) * (R - p * μ) := by
   field_simp; ring
 

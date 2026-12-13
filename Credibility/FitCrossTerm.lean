@@ -1078,29 +1078,29 @@ variable {J : Type*} [Fintype J] [DecidableEq J] {K : Matrix J J ℝ}
 
 /-- **The mean squared error of a blend is a quadratic in `z`.** For any collective weights `b`
 and `c = eⱼ - b`, the weights `z eⱼ + (1 - z) b = b + z c` have
-`linMse = linMse b + 2z cᵀ(Kb - Lⱼ) + z² cᵀKc`. -/
+`predMse(z eⱼ + (1-z) b) = predMse b + 2z cᵀ(Kb - Lⱼ) + z² cᵀKc`. -/
 theorem linMse_lineWeight (hK : K.IsHermitian) (L : Matrix J J ℝ) (j : J) (b : J → ℝ) (z : ℝ) :
-    linMse K L j (z • Pi.single j 1 + (1 - z) • b)
-      = linMse K L j b + 2 * z * ((Pi.single j 1 - b) ⬝ᵥ (K *ᵥ b - L j))
+    predMse K (L j) (L j j) (z • Pi.single j 1 + (1 - z) • b)
+      = predMse K (L j) (L j j) b + 2 * z * ((Pi.single j 1 - b) ⬝ᵥ (K *ᵥ b - L j))
         + z ^ 2 * ((Pi.single j 1 - b) ⬝ᵥ (K *ᵥ (Pi.single j 1 - b))) := by
   set e : J → ℝ := Pi.single j 1 - b
   have hd : z • Pi.single j 1 + (1 - z) • b = b + z • e := by
     funext i; simp only [e, Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   have hs := dotProduct_mulVec_comm_of_isHermitian hK b e
   rw [hd]
-  simp only [linMse, mulVec_add, mulVec_smul, dotProduct_add, add_dotProduct, dotProduct_smul,
+  simp only [predMse, mulVec_add, mulVec_smul, dotProduct_add, add_dotProduct, dotProduct_smul,
     smul_dotProduct, smul_eq_mul, dotProduct_sub, hs]
   ring
 
 /-- **The gap between two blends with the same `z`** (S53) is an exact quadratic in `z`:
 with `c = eⱼ - b`, `c' = eⱼ - b'`,
-`linMse(z eⱼ + (1-z) b) - linMse(z eⱼ + (1-z) b') = Δ₀ + 2z Δ₁ + z² Δ₂`,
-`Δ₀ = linMse b - linMse b'`, `Δ₁ = cᵀ(Kb - Lⱼ) - c'ᵀ(Kb' - Lⱼ)`, `Δ₂ = cᵀKc - c'ᵀKc'`;
+`predMse(z eⱼ + (1-z) b) - predMse(z eⱼ + (1-z) b') = Δ₀ + 2z Δ₁ + z² Δ₂`,
+`Δ₀ = predMse b - predMse b'`, `Δ₁ = cᵀ(Kb - Lⱼ) - c'ᵀ(Kb' - Lⱼ)`, `Δ₂ = cᵀKc - c'ᵀKc'`;
 at `z = 1` it is `0`. -/
 theorem linMse_lineWeight_sub (hK : K.IsHermitian) (L : Matrix J J ℝ) (j : J) (b b' : J → ℝ)
     (z : ℝ) :
-    linMse K L j (z • Pi.single j 1 + (1 - z) • b) - linMse K L j (z • Pi.single j 1 + (1 - z) • b')
-      = (linMse K L j b - linMse K L j b')
+    predMse K (L j) (L j j) (z • Pi.single j 1 + (1 - z) • b) - predMse K (L j) (L j j) (z • Pi.single j 1 + (1 - z) • b')
+      = (predMse K (L j) (L j j) b - predMse K (L j) (L j j) b')
         + 2 * z * ((Pi.single j 1 - b) ⬝ᵥ (K *ᵥ b - L j)
           - (Pi.single j 1 - b') ⬝ᵥ (K *ᵥ b' - L j))
         + z ^ 2 * ((Pi.single j 1 - b) ⬝ᵥ (K *ᵥ (Pi.single j 1 - b))

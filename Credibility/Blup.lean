@@ -14,7 +14,7 @@ The best one has the universal-kriging (Goldberger 1962) weights
 `(d - d*)ᵀK(d - d*)`. Its own error is `v - ℓᵀK⁻¹ℓ + rᵀ(XᵀK⁻¹X)⁻¹r` with
 `r = x₀ - XᵀK⁻¹ℓ`: the error with `β` known, plus the price of estimating `β`.
 
-Second moments are given numbers here; `Core.linMse` (`X = 1`, target a level) and
+Second moments are given numbers here; the MSE of the level BLUP `Core.blupWeight` (`X = 1`, `ℓ = Lⱼ`, `v = Lⱼⱼ`) and
 `CoreVector.linMse` (`X = U`, one mean per component) are special cases.
 -/
 

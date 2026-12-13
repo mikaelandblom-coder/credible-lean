@@ -1692,7 +1692,7 @@ with $\sum_i d_i = 1$ (unbiased whatever the common mean $\mu$). How much is
 lost by not using the best of them all?
 
 \begin{definition}[Linear predictors of $\mu_j$]\label{def:Core_blup}
-  \lean{Credibility.Core.linMse, Credibility.Core.blupWeight, Credibility.Core.blendWeight}
+  \lean{Credibility.Core.predMse, Credibility.Core.blupWeight, Credibility.Core.blendWeight}
   \leanok
   \uses{def:glsWeight}
   Write $\ell = L_{j\cdot}$, so $\ell_i = \cov(\mu_j, \hmu_i)$. For weights $d$:
@@ -1714,19 +1714,14 @@ lost by not using the best of them all?
   $Kb = s^2 1$ and $\sum_i b_i = 1$.
 \end{proof}
 
-\begin{lemma}[Pythagoras for linear predictors]\label{lem:Core_linMse_pythagoras}
-  \lean{Credibility.Core.linMse_eq_add_of_mulVec,
-        Credibility.Core.dotProduct_mulVec_comm_of_isHermitian}
+\begin{lemma}[The quadratic form of a symmetric matrix]\label{lem:Core_symm_form}
+  \lean{Credibility.Core.dotProduct_mulVec_comm_of_isHermitian}
   \leanok
-  \uses{def:Core_blup}
-  Let $K$ be symmetric and $Ke - \ell$ a constant vector. If
-  $\sum_i d_i = \sum_i e_i$ then
-  $\mathrm{mse}_j(d) = \mathrm{mse}_j(e) + (d-e)^TK(d-e)$.
+  For symmetric $K$, $x^TKy = y^TKx$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Expand around $e$. The cross term is $2(d-e)^T(Ke - \ell)$, a constant times
-  $\sum_i (d_i - e_i) = 0$.
+  Transpose the scalar.
 \end{proof}
 
 \begin{lemma}[One common mean is the case $X = 1$]\label{lem:Core_blupWeight_eq_blup}
@@ -1747,7 +1742,7 @@ lost by not using the best of them all?
 
 \begin{theorem}[The best linear unbiased predictor]\label{thm:Core_blup_optimal}
   \lean{Credibility.Core.blupWeight_optimal, Credibility.Core.blupWeight_unique,
-        Credibility.Core.linMse_eq_blupWeight_add}
+        Credibility.Core.predMse_eq_blupWeight_add}
   \leanok
   \uses{def:Core_blup}
   If $K$ is positive definite and $\sum_i d_i = 1$ then
@@ -1756,11 +1751,9 @@ lost by not using the best of them all?
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Core_blup_foc, lem:Core_linMse_pythagoras, thm:Blup_optimal,
-    lem:Core_blupWeight_eq_blup}
-  Lemma~\ref{lem:Core_linMse_pythagoras} with $e = d^*$
-  (Lemma~\ref{lem:Core_blup_foc}); $x^TKx > 0$ for $x \ne 0$. Optimality is also
-  Theorem~\ref{thm:Blup_optimal} with $X = 1$ (Lemma~\ref{lem:Core_blupWeight_eq_blup}).
+  \uses{thm:Blup_optimal, lem:Core_blupWeight_eq_blup}
+  Theorem~\ref{thm:Blup_optimal} with $X = 1$ (Lemma~\ref{lem:Core_blupWeight_eq_blup}):
+  $d^*$ loses $(d-d^*)^TK(d-d^*)$, and $x^TKx > 0$ for $x \ne 0$.
 \end{proof}
 
 \begin{remark}[Given the levels, the collective mean weights are $(1-z)^2$]\label{rem:obp_weights}
@@ -1811,11 +1804,10 @@ lost by not using the best of them all?
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Core_blup_foc, lem:Core_blendWeight, lem:Core_linMse_pythagoras, thm:Core_blup_optimal}
+  \uses{lem:Core_blup_foc, lem:Core_blendWeight, lem:eq_blupWeight_of_mulVec}
   If $w(z) = d^*$, subtract $Kw(z) = zK_{\cdot j} + (1-z)s^2 1$ from the
   first-order condition. Conversely $Kw(z) - \ell$ is then constant, so by
-  Lemma~\ref{lem:Core_linMse_pythagoras} no unbiased weights beat $w(z)$, and
-  the minimiser is unique.
+  Lemma~\ref{lem:eq_blupWeight_of_mulVec} $w(z) = d^*$.
 \end{proof}
 
 \begin{corollary}[Uncorrelated levels: equal covariances in column $j$]\label{cor:Core_blend_blup_equalCol}

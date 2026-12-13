@@ -24,7 +24,7 @@ the same `K̂`, exactly and at first order.
   `blendPrice` (`tendsto_blendPrice`):
   `blupPrice = rᵀQr` with `r = ΔLⱼ - ΔK d*`;
   `blendPrice = Δz²·gap - 2Δz(1 - z)(eⱼ - b)ᵀΔK b + (1 - z)²·(ΔK b)ᵀQ(ΔK b)`.
-  By `linMse_eq_blupWeight_add`, the squared weight error is exactly the extra MSE of fixed
+  By `predMse_eq_blupWeight_add`, the squared weight error is exactly the extra MSE of fixed
   weights `d` over `d*`, so the extra first-order price of the BLUP over the blend is
   `blupPrice - blendPrice`.
 
@@ -262,7 +262,7 @@ lemma zeroSumSolve_smul (K : Matrix J J ℝ) (t : ℝ) (r : J → ℝ) :
 
 /-- **The BLUP's price at first order.** Along `K + tΔK`, `L + tΔL` (eventually positive
 definite), the squared weight error in the true `K`-norm, `(d*(t) - d*)ᵀK(d*(t) - d*)`, divided
-by `t²`, tends to `blupPrice K L j ΔK ΔL`. By `linMse_eq_blupWeight_add` that squared error is the
+by `t²`, tends to `blupPrice K L j ΔK ΔL`. By `predMse_eq_blupWeight_add` that squared error is the
 extra MSE of the weights `d*(t)` over `d*`. -/
 theorem tendsto_blupPrice (hK : K.PosDef) (L ΔK ΔL : Matrix J J ℝ) (j : J)
     (hKt : ∀ᶠ t in 𝓝 (0 : ℝ), (K + t • ΔK).PosDef) :

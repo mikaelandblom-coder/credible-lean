@@ -120,7 +120,7 @@ theorem totalWeight_eq_blup [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) {v
 
 /-- **The exact excess for a total**: any unbiased weights `d` (`Σᵢ dᵢ = 1`) predict
 `Σⱼ vⱼμⱼ` (variance `c`) with mean squared error `MSE(ℓ*_v) + (d - ℓ*_v)ᵀK(d - ℓ*_v)`.
-The cohort case `v = eⱼ` is `linMse_eq_blupWeight_add`. -/
+The cohort case `v = eⱼ` is `predMse_eq_blupWeight_add`. -/
 theorem predMse_eq_totalWeight_add [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ)
     {v : J → ℝ} (hv : ∑ j, v j = 1) (c : ℝ) {d : J → ℝ} (hd : ∑ i, d i = 1) :
     predMse K (totalCov L v) c d = predMse K (totalCov L v) c (totalWeight K L v)

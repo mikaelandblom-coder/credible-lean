@@ -858,11 +858,6 @@ blend is the best one. Row `j` of `L` is `cov(μⱼ, μ̂ᵢ)`. -/
 
 section Blup
 
-/-- The mean squared error `dᵀKd - 2 dᵀLⱼ + Lⱼⱼ` of `Σᵢ dᵢ μ̂ᵢ` (`Σᵢ dᵢ = 1`) for `μⱼ`
-(`Estimates.mse_portLin`). -/
-def linMse (K L : Matrix J J ℝ) (j : J) (d : J → ℝ) : ℝ :=
-  d ⬝ᵥ (K *ᵥ d) - 2 * (d ⬝ᵥ L j) + L j j
-
 /-- The weights of the best linear unbiased predictor of `μⱼ`:
 `d* = K⁻¹Lⱼ + (1 - 1ᵀK⁻¹Lⱼ) b`, with the GLS weights `b`. -/
 noncomputable def blupWeight (K L : Matrix J J ℝ) (j : J) : J → ℝ :=
@@ -895,33 +890,6 @@ theorem mulVec_blupWeight (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) (i : J) :
     mulVec_glsWeight hK]
   simp
 
-omit [DecidableEq J] in
-/-- Pythagoras for linear predictors: if `K e - Lⱼ` is a constant vector, then any
-weights `d` with the same sum as `e` lose exactly `(d - e)ᵀK(d - e)` against `e`. -/
-theorem linMse_eq_add_of_mulVec (hK : K.IsHermitian) (L : Matrix J J ℝ) (j : J)
-    {e : J → ℝ} {c : ℝ} (he : ∀ i, (K *ᵥ e) i - L j i = c) (d : J → ℝ)
-    (hd : ∑ i, d i = ∑ i, e i) :
-    linMse K L j d = linMse K L j e + (d - e) ⬝ᵥ (K *ᵥ (d - e)) := by
-  have hsymm := dotProduct_mulVec_comm_of_isHermitian hK e d
-  -- `(d - e)ᵀ(K e - Lⱼ) = c Σ(d - e) = 0`.
-  have hx : d ⬝ᵥ (K *ᵥ e) - e ⬝ᵥ (K *ᵥ e) - (d ⬝ᵥ L j - e ⬝ᵥ L j) = 0 := by
-    have : ∑ i, (d i - e i) * ((K *ᵥ e) i - L j i) = 0 := by
-      simp only [he, ← sum_mul, sum_sub_distrib, hd, sub_self, zero_mul]
-    rw [← this]
-    simp only [dotProduct, ← sum_sub_distrib]
-    exact sum_congr rfl fun i _ => by ring
-  simp only [linMse, mulVec_sub, dotProduct_sub, sub_dotProduct]
-  linarith
-
-/-- The loss of any unbiased weights `d` against the best predictor is
-`(d - d*)ᵀK(d - d*)`. -/
-theorem linMse_eq_blupWeight_add [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
-    (d : J → ℝ) (hd : ∑ i, d i = 1) :
-    linMse K L j d = linMse K L j (blupWeight K L j)
-      + (d - blupWeight K L j) ⬝ᵥ (K *ᵥ (d - blupWeight K L j)) :=
-  linMse_eq_add_of_mulVec hK.isHermitian L j (mulVec_blupWeight hK L j) d
-    (hd.trans (sum_blupWeight hK L j).symm)
-
 omit [Fintype J] [DecidableEq J] in
 /-- The column of ones has full column rank (when there is a cohort). -/
 lemma replicateCol_one_mulVec_injective [Nonempty J] :
@@ -952,18 +920,38 @@ theorem blupWeight_eq_blup (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) :
 /-- **The best linear unbiased predictor**: `d*` has the smallest mean squared error
 among all weights with `Σᵢ dᵢ = 1`. A corollary of `blup_optimal` (`X = 1`). -/
 theorem blupWeight_optimal (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) (d : J → ℝ)
-    (hd : ∑ i, d i = 1) : linMse K L j (blupWeight K L j) ≤ linMse K L j d := by
+    (hd : ∑ i, d i = 1) : predMse K (L j) (L j j) (blupWeight K L j) ≤ predMse K (L j) (L j j) d := by
   have : Nonempty J := ⟨j⟩
   rw [blupWeight_eq_blup hK]
   exact blup_optimal hK replicateCol_one_mulVec_injective (L j) (L j j) 1
     (by rw [replicateCol_one_transpose_mulVec, hd]; rfl)
 
+/-- The loss of any unbiased weights `d` against the best predictor is
+`(d - d*)ᵀK(d - d*)` (`predMse_eq_blup_add` at `X = 1`). -/
+theorem predMse_eq_blupWeight_add [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
+    (d : J → ℝ) (hd : ∑ i, d i = 1) :
+    predMse K (L j) (L j j) d = predMse K (L j) (L j j) (blupWeight K L j)
+      + (d - blupWeight K L j) ⬝ᵥ (K *ᵥ (d - blupWeight K L j)) := by
+  rw [blupWeight_eq_blup hK]
+  exact predMse_eq_blup_add hK replicateCol_one_mulVec_injective _ _ _
+    (by rw [replicateCol_one_transpose_mulVec, hd]; rfl)
+
+/-- Unbiased weights `e` that satisfy the first-order condition (`K e - Lⱼ` constant) are the
+best predictor's weights (`eq_blup_of_normal` at `X = 1`). -/
+lemma eq_blupWeight_of_mulVec (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) {e : J → ℝ} {c : ℝ}
+    (he : ∀ i, (K *ᵥ e) i - L j i = c) (hs : ∑ i, e i = 1) : e = blupWeight K L j := by
+  have : Nonempty J := ⟨j⟩
+  rw [blupWeight_eq_blup hK]
+  exact eq_blup_of_normal hK replicateCol_one_mulVec_injective (L j) 1 (c := fun _ => c)
+    (funext fun i => by simpa [mulVec, dotProduct, replicateCol] using he i)
+    (by rw [replicateCol_one_transpose_mulVec, hs]; rfl)
+
 /-- …and it is the only one. -/
 theorem blupWeight_unique (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) {d : J → ℝ}
-    (hd : ∑ i, d i = 1) (h : linMse K L j d ≤ linMse K L j (blupWeight K L j)) :
+    (hd : ∑ i, d i = 1) (h : predMse K (L j) (L j j) d ≤ predMse K (L j) (L j j) (blupWeight K L j)) :
     d = blupWeight K L j := by
   have : Nonempty J := ⟨j⟩
-  rw [linMse_eq_blupWeight_add hK L j d hd] at h
+  rw [predMse_eq_blupWeight_add hK L j d hd] at h
   by_contra hne
   have := hK.dotProduct_mulVec_pos (x := d - blupWeight K L j) (sub_ne_zero.mpr hne)
   simp only [star_trivial] at this
@@ -984,7 +972,7 @@ theorem mulVec_blendWeight (hK : K.PosDef) (j : J) (z : ℝ) (i : J) :
 
 /-- The mean squared error of the blend's weights is `errVar`, eq. (6). -/
 theorem linMse_blendWeight [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) (z : ℝ) :
-    linMse K L j (blendWeight K j z) = (levelMoments K L (K j j) j).errVar z := by
+    predMse K (L j) (L j j) (blendWeight K j z) = (levelMoments K L (K j j) j).errVar z := by
   have h1 : blendWeight K j z ⬝ᵥ (K *ᵥ blendWeight K j z)
       = z * (z * K j j + (1 - z) * (invTotal K)⁻¹) + (1 - z) * (invTotal K)⁻¹ := by
     have hb : glsWeight K ⬝ᵥ (K *ᵥ blendWeight K j z) = (invTotal K)⁻¹ := by
@@ -998,7 +986,7 @@ theorem linMse_blendWeight [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j 
   have h2 : blendWeight K j z ⬝ᵥ L j = z * L j j + (1 - z) * (L *ᵥ glsWeight K) j := by
     rw [blendWeight, add_dotProduct, smul_dotProduct, smul_dotProduct, single_one_dotProduct]
     simp only [smul_eq_mul, mulVec, dotProduct_comm]
-  rw [linMse, h1, h2]
+  rw [predMse, h1, h2]
   simp only [BlendMoments.errVar, levelMoments, mulVec_glsWeight hK]
   ring
 
@@ -1006,11 +994,11 @@ theorem linMse_blendWeight [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j 
 `(w - d*)ᵀK(w - d*)` against the best linear unbiased predictor, `w = z eⱼ + (1 - z) b`. -/
 theorem errVar_eq_blupWeight_add [Nonempty J] (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
     (z : ℝ) :
-    (levelMoments K L (K j j) j).errVar z = linMse K L j (blupWeight K L j)
+    (levelMoments K L (K j j) j).errVar z = predMse K (L j) (L j j) (blupWeight K L j)
       + (blendWeight K j z - blupWeight K L j) ⬝ᵥ
           (K *ᵥ (blendWeight K j z - blupWeight K L j)) := by
   rw [← linMse_blendWeight hK]
-  exact linMse_eq_blupWeight_add hK L j _ (sum_blendWeight hK j z)
+  exact predMse_eq_blupWeight_add hK L j _ (sum_blendWeight hK j z)
 
 /-- **When the blend is the best linear unbiased predictor**: exactly when
 `cov(μⱼ, μ̂ᵢ) - z cov(μ̂ᵢ, μ̂ⱼ)` is the same for every cohort `i`. -/
@@ -1026,12 +1014,7 @@ theorem blendWeight_eq_blupWeight_iff (hK : K.PosDef) (L : Matrix J J ℝ) (j : 
   · rintro ⟨c, hc⟩
     have he : ∀ i, (K *ᵥ blendWeight K j z) i - L j i = (1 - z) * (invTotal K)⁻¹ - c :=
       fun i => by rw [mulVec_blendWeight hK]; linarith [hc i]
-    refine blupWeight_unique hK L j (sum_blendWeight hK j z) ?_
-    rw [linMse_eq_add_of_mulVec hK.isHermitian L j he (blupWeight K L j)
-      ((sum_blupWeight hK L j).trans (sum_blendWeight hK j z).symm)]
-    have := hK.posSemidef.dotProduct_mulVec_nonneg (blupWeight K L j - blendWeight K j z)
-    simp only [star_trivial] at this
-    linarith
+    exact eq_blupWeight_of_mulVec hK L j he (sum_blendWeight hK j z)
 
 /-- **Uncorrelated levels** (`L = τ²I`, the thesis): if cohort `j` has the same covariance
 `c ≠ Kⱼⱼ` with every other cohort estimate, the blend with `z = τ²/(Kⱼⱼ - c)` is the best
@@ -1229,8 +1212,8 @@ theorem blendWeight_sub_glsWeight (K : Matrix J J ℝ) (j : J) (z : ℝ) :
 (eq. (26)), whenever cohort `j` is not the whole portfolio (`b ≠ eⱼ`). -/
 theorem blendWeight_bestZ_optimal (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
     (hb : glsWeight K ≠ Pi.single j 1) (z : ℝ) :
-    linMse K L j (blendWeight K j (levelMoments K L (K j j) j).bestZ)
-      ≤ linMse K L j (blendWeight K j z) := by
+    predMse K (L j) (L j j) (blendWeight K j (levelMoments K L (K j j) j).bestZ)
+      ≤ predMse K (L j) (L j j) (blendWeight K j z) := by
   have : Nonempty J := ⟨j⟩
   rw [linMse_blendWeight hK, linMse_blendWeight hK]
   refine BlendMoments.bestZ_optimal _ ?_ z
@@ -1243,7 +1226,7 @@ theorem blendWeight_bestZ_optimal (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
 fraction `θ` of the way to `d*` leaves the excess `(1 - θ)²(w - d*)ᵀK(w - d*)`. -/
 theorem linMse_add_smul_blupWeight_sub (hK : K.PosDef) (L : Matrix J J ℝ) (j : J)
     {w : J → ℝ} (hw : ∑ i, w i = 1) (θ : ℝ) :
-    linMse K L j (w + θ • (blupWeight K L j - w)) = linMse K L j (blupWeight K L j)
+    predMse K (L j) (L j j) (w + θ • (blupWeight K L j - w)) = predMse K (L j) (L j j) (blupWeight K L j)
       + (1 - θ) ^ 2 * ((w - blupWeight K L j) ⬝ᵥ (K *ᵥ (w - blupWeight K L j))) := by
   have : Nonempty J := ⟨j⟩
   have hs : ∑ i, (w + θ • (blupWeight K L j - w)) i = 1 := by
@@ -1252,7 +1235,7 @@ theorem linMse_add_smul_blupWeight_sub (hK : K.PosDef) (L : Matrix J J ℝ) (j :
   have hd : w + θ • (blupWeight K L j - w) - blupWeight K L j
       = (1 - θ) • (w - blupWeight K L j) := by
     funext i; simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
-  rw [linMse_eq_blupWeight_add hK L j _ hs, hd, mulVec_smul, smul_dotProduct, dotProduct_smul,
+  rw [predMse_eq_blupWeight_add hK L j _ hs, hd, mulVec_smul, smul_dotProduct, dotProduct_smul,
     smul_eq_mul, smul_eq_mul, ← mul_assoc, sq]
 
 end Blup
@@ -1267,14 +1250,14 @@ correlation between cohorts). If the working model's error variances are within 
 
 section Misspec
 
-/-- `Var(Σᵢ dᵢμ̂ᵢ - tμⱼ) = dᵀKd - 2t dᵀLⱼ + t²Lⱼⱼ`; `linMse` is the case `t = 1`. -/
+/-- `Var(Σᵢ dᵢμ̂ᵢ - tμⱼ) = dᵀKd - 2t dᵀLⱼ + t²Lⱼⱼ`; `predMse K (Lⱼ) Lⱼⱼ` is the case `t = 1`. -/
 def predForm (K L : Matrix J J ℝ) (j : J) (d : J → ℝ) (t : ℝ) : ℝ :=
   d ⬝ᵥ (K *ᵥ d) - 2 * t * (d ⬝ᵥ L j) + t ^ 2 * L j j
 
 omit [DecidableEq J] in
 lemma predForm_one (K L : Matrix J J ℝ) (j : J) (d : J → ℝ) :
-    predForm K L j d 1 = linMse K L j d := by
-  simp [predForm, linMse]
+    predForm K L j d 1 = predMse K (L j) (L j j) d := by
+  simp [predForm, predMse]
 
 omit [DecidableEq J] in
 /-- Expanding `Var(Σᵢ (s xᵢ + u yᵢ)μ̂ᵢ - sμⱼ)` around `x`, for symmetric `K`. -/
@@ -1328,8 +1311,8 @@ theorem linMse_blupWeight_working_le (hK : K.PosDef) {K' L' : Matrix J J ℝ} (h
     (hlo : ∀ d t, a * predForm K' L' j d t ≤ predForm K L j d t)
     (hhi : ∀ d t, predForm K L j d t ≤ A * predForm K' L' j d t)
     (hQ : ∀ d t, 0 ≤ predForm K' L' j d t) :
-    4 * a * A * linMse K L j (blupWeight K' L' j)
-      ≤ (A + a) ^ 2 * linMse K L j (blupWeight K L j) := by
+    4 * a * A * predMse K (L j) (L j j) (blupWeight K' L' j)
+      ≤ (A + a) ^ 2 * predMse K (L j) (L j j) (blupWeight K L j) := by
   have : Nonempty J := ⟨j⟩
   set e := blupWeight K' L' j
   set h := e - blupWeight K L j
@@ -1337,7 +1320,7 @@ theorem linMse_blupWeight_working_le (hK : K.PosDef) {K' L' : Matrix J J ℝ} (h
   have hsum : ∑ i, h i = 0 := by
     simp [h, sum_sub_distrib, he1, sum_blupWeight hK]
   -- Pythagoras: `MSE(e) = MSE(d*) + hᵀKh`.
-  have hpy := linMse_eq_blupWeight_add hK L j e (sum_blupWeight hK' L' j)
+  have hpy := predMse_eq_blupWeight_add hK L j e (sum_blupWeight hK' L' j)
   -- The cross term of the true form is `hᵀKh`, that of the working form `0`.
   have hB : h ⬝ᵥ (K *ᵥ e) - h ⬝ᵥ L j = h ⬝ᵥ (K *ᵥ h) := by
     have h0 := dotProduct_sub_eq_zero_of_const L j (mulVec_blupWeight hK L j) hsum
@@ -1348,11 +1331,11 @@ theorem linMse_blupWeight_working_le (hK : K.PosDef) {K' L' : Matrix J J ℝ} (h
     dotProduct_sub_eq_zero_of_const L' j (mulVec_blupWeight hK' L' j) hsum
   have hp : 0 ≤ h ⬝ᵥ (K *ᵥ h) := by
     simpa using hK.posSemidef.dotProduct_mulVec_nonneg h
-  have hr : 0 ≤ linMse K L j e := by
+  have hr : 0 ≤ predMse K (L j) (L j j) e := by
     rw [← predForm_one]
     exact le_trans (mul_nonneg ha (hQ e 1)) (hlo e 1)
-  have hW := wielandt_aux (p := h ⬝ᵥ (K *ᵥ h)) (r := linMse K L j e)
-    (P := h ⬝ᵥ (K' *ᵥ h)) (R := linMse K' L' j e) ha hA hp hr
+  have hW := wielandt_aux (p := h ⬝ᵥ (K *ᵥ h)) (r := predMse K (L j) (L j j) e)
+    (P := h ⬝ᵥ (K' *ᵥ h)) (R := predMse K' (L' j) (L' j j) e) ha hA hp hr
     (fun s u => by
       have := hlo (s • e + u • h) s
       rw [predForm_smul_add hK.isHermitian, predForm_smul_add hK'.isHermitian, hB, hB'] at this
@@ -1425,8 +1408,8 @@ theorem linMse_noiseWorking_le {τ2 a A : ℝ} {V W : Matrix J J ℝ} (hτ : 0 <
     (hV : V.IsHermitian) (hW : W.PosSemidef) (ha : 0 ≤ a) (ha1 : a ≤ 1) (hA1 : 1 ≤ A)
     (hlo : ∀ y : J → ℝ, a * (y ⬝ᵥ (W *ᵥ y)) ≤ y ⬝ᵥ (V *ᵥ y))
     (hhi : ∀ y : J → ℝ, y ⬝ᵥ (V *ᵥ y) ≤ A * (y ⬝ᵥ (W *ᵥ y))) (j : J) :
-    4 * a * A * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + W) (τ2 • 1) j)
-      ≤ (A + a) ^ 2 * linMse (τ2 • 1 + V) (τ2 • 1) j
+    4 * a * A * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + W) (τ2 • 1) j)
+      ≤ (A + a) ^ 2 * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
           (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   have hW0 : ∀ y : J → ℝ, 0 ≤ y ⬝ᵥ (W *ᵥ y) := fun y => by
     simpa using hW.dotProduct_mulVec_nonneg y
@@ -1468,9 +1451,9 @@ theorem linMse_damped_le {τ2 θ δm δp : ℝ} {V : Matrix J J ℝ} (hτ : 0 < 
     (hδ : ∀ y : J → ℝ, -δm * ∑ i, V i i * y i ^ 2 ≤ y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ∧
       y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ≤ δp * ∑ i, V i i * y i ^ 2) (j : J) :
     4 * ((1 - δm) * (1 + δp) * (1 - θ * δm) * (1 + θ * δp))
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + shrinkOffDiag θ V) (τ2 • 1) j)
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + shrinkOffDiag θ V) (τ2 • 1) j)
       ≤ ((1 + δp) * (1 - θ * δm) + (1 - δm) * (1 + θ * δp)) ^ 2
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   have hS0 : ∀ y : J → ℝ, 0 ≤ ∑ i, V i i * y i ^ 2 :=
     fun y => sum_nonneg fun i _ => mul_nonneg (hv i) (sq_nonneg _)
   have hm : 0 < 1 - θ * δm := by nlinarith
@@ -1528,10 +1511,10 @@ theorem linMse_ignoreCorr_le_two_sided {τ2 δm δp : ℝ} {V : Matrix J J ℝ} 
     (hV : V.IsHermitian) (hv : ∀ i, 0 ≤ V i i) (hm0 : 0 ≤ δm) (hm1 : δm < 1) (hp0 : 0 ≤ δp)
     (hδ : ∀ y : J → ℝ, -δm * ∑ i, V i i * y i ^ 2 ≤ y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ∧
       y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ≤ δp * ∑ i, V i i * y i ^ 2) (j : J) :
-    4 * ((1 - δm) * (1 + δp)) * linMse (τ2 • 1 + V) (τ2 • 1) j
+    4 * ((1 - δm) * (1 + δp)) * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
       ≤ (2 + δp - δm) ^ 2
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   have := linMse_damped_le hτ hV hv le_rfl zero_le_one hm0 hm1 hp0 hδ j
   rw [smul_one_add_shrinkOffDiag_zero] at this
   convert this using 2 <;> ring
@@ -1547,9 +1530,9 @@ theorem linMse_ignoreCorr_le {τ2 δ : ℝ} {V : Matrix J J ℝ} (hτ : 0 < τ2)
     (hv : ∀ i, 0 ≤ V i i) (hδ0 : 0 ≤ δ) (hδ1 : δ < 1)
     (hδ : ∀ y : J → ℝ, |y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2| ≤ δ * ∑ i, V i i * y i ^ 2)
     (j : J) :
-    (1 - δ ^ 2) * linMse (τ2 • 1 + V) (τ2 • 1) j
+    (1 - δ ^ 2) * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
-      ≤ linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+      ≤ predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   have := linMse_ignoreCorr_le_two_sided hτ hV hv hδ0 hδ1 hδ0
     (fun y => (abs_le.mp (hδ y)).imp (fun h => by linarith) id) j
   nlinarith
@@ -1562,8 +1545,8 @@ theorem linMse_noiseWorking_stated {τ2 a A : ℝ} {V W : Matrix J J ℝ} (hτ :
     (ha1 : a ≤ 1) (hA1 : 1 ≤ A) (hW : ∀ y : J → ℝ, 0 ≤ y ⬝ᵥ (W *ᵥ y))
     (hlo : ∀ y : J → ℝ, a * (y ⬝ᵥ (W *ᵥ y)) ≤ y ⬝ᵥ (V *ᵥ y))
     (hhi : ∀ y : J → ℝ, y ⬝ᵥ (V *ᵥ y) ≤ A * (y ⬝ᵥ (W *ᵥ y))) (j : J) (d : J → ℝ) :
-    a * linMse (τ2 • 1 + W) (τ2 • 1) j d ≤ linMse (τ2 • 1 + V) (τ2 • 1) j d ∧
-      linMse (τ2 • 1 + V) (τ2 • 1) j d ≤ A * linMse (τ2 • 1 + W) (τ2 • 1) j d := by
+    a * predMse (τ2 • 1 + W) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) d ≤ predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) d ∧
+      predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) d ≤ A * predMse (τ2 • 1 + W) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) d := by
   simp only [← predForm_one, predForm_smul_one_add]
   have hT := mul_nonneg hτ (dotProduct_sub_two_mul_add_sq_nonneg d j 1)
   constructor
@@ -1579,11 +1562,11 @@ theorem linMse_ignoreCorr_stated_two_sided {τ2 δm δp : ℝ} {V : Matrix J J �
     (hv : ∀ i, 0 ≤ V i i) (hm0 : 0 ≤ δm) (hp0 : 0 ≤ δp)
     (hδ : ∀ y : J → ℝ, -δm * ∑ i, V i i * y i ^ 2 ≤ y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ∧
       y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2 ≤ δp * ∑ i, V i i * y i ^ 2) (j : J) :
-    (1 - δm) * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+    (1 - δm) * predMse (diagonal fun i => τ2 + V i i) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
-      ≤ linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) ∧
-    linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
-      ≤ (1 + δp) * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+      ≤ predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) ∧
+    predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+      ≤ (1 + δp) * predMse (diagonal fun i => τ2 + V i i) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) := by
   have hS := dotProduct_shrinkOffDiag_mulVec 0 V
   simp only [zero_mul, add_zero] at hS
@@ -1600,10 +1583,10 @@ theorem linMse_ignoreCorr_stated {τ2 δ : ℝ} {V : Matrix J J ℝ} (hτ : 0 �
     (hv : ∀ i, 0 ≤ V i i) (hδ0 : 0 ≤ δ)
     (hδ : ∀ y : J → ℝ, |y ⬝ᵥ (V *ᵥ y) - ∑ i, V i i * y i ^ 2| ≤ δ * ∑ i, V i i * y i ^ 2)
     (j : J) :
-    |linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
-        - linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+    |predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+        - predMse (diagonal fun i => τ2 + V i i) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
           (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)|
-      ≤ δ * linMse (diagonal fun i => τ2 + V i i) (τ2 • 1) j
+      ≤ δ * predMse (diagonal fun i => τ2 + V i i) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
           (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j) := by
   have h := linMse_ignoreCorr_stated_two_sided hτ hv hδ0 hδ0
     (fun y => (abs_le.mp (hδ y)).imp (fun h => by linarith) id) j
@@ -1673,9 +1656,9 @@ theorem linMse_ignoreCorr_le_of_offDiag {τ2 r : ℝ} {V : Matrix J J ℝ} (hτ 
     (hV : V.IsHermitian) (hv : ∀ i, 0 ≤ V i i) (hr : 0 ≤ r)
     (hρ : ∀ i k, i ≠ k → V i k ^ 2 ≤ r ^ 2 * V i i * V k k)
     (hJ : ((Fintype.card J : ℝ) - 1) * r < 1) (j : J) :
-    (1 - (((Fintype.card J : ℝ) - 1) * r) ^ 2) * linMse (τ2 • 1 + V) (τ2 • 1) j
+    (1 - (((Fintype.card J : ℝ) - 1) * r) ^ 2) * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
-      ≤ linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+      ≤ predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   have hJ1 : (1 : ℝ) ≤ Fintype.card J := by
     exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
   exact linMse_ignoreCorr_le hτ hV hv (mul_nonneg (by linarith) hr) hJ
@@ -1736,9 +1719,9 @@ theorem linMse_damped_equicorr_le {τ2 θ r : ℝ} {v : J → ℝ} (hτ : 0 < τ
     let V : Matrix J J ℝ := of fun i k => if i = k then v i else r * √(v i * v k)
     let ρ := ((Fintype.card J : ℝ) - 1) * r
     4 * ((1 - r) * (1 + ρ) * (1 - θ * r) * (1 + θ * ρ))
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + shrinkOffDiag θ V) (τ2 • 1) j)
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + shrinkOffDiag θ V) (τ2 • 1) j)
       ≤ ((1 + ρ) * (1 - θ * r) + (1 - r) * (1 + θ * ρ)) ^ 2
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   intro V ρ
   have hJ1 : (1 : ℝ) ≤ Fintype.card J := by exact_mod_cast Fintype.card_pos_iff.mpr ⟨j⟩
   have hV : V.IsHermitian := by
@@ -1758,9 +1741,9 @@ theorem linMse_ignoreCorr_equicorr_le {τ2 r : ℝ} {v : J → ℝ} (hτ : 0 < �
     (hv : ∀ i, 0 ≤ v i) (hr0 : 0 ≤ r) (hr1 : r < 1) (j : J) :
     let V : Matrix J J ℝ := of fun i k => if i = k then v i else r * √(v i * v k)
     4 * ((1 - r) * (1 + ((Fintype.card J : ℝ) - 1) * r))
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (diagonal fun i => τ2 + v i) (τ2 • 1) j)
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (diagonal fun i => τ2 + v i) (τ2 • 1) j)
       ≤ (2 + ((Fintype.card J : ℝ) - 2) * r) ^ 2
-        * linMse (τ2 • 1 + V) (τ2 • 1) j (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+        * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
   intro V
   have h := linMse_damped_equicorr_le hτ hv le_rfl zero_le_one hr0 hr1 j
   have h0 : τ2 • (1 : Matrix J J ℝ) + shrinkOffDiag 0 V = diagonal fun i => τ2 + v i := by
@@ -1775,7 +1758,7 @@ theorem linMse_ignoreCorr_equicorr_le {τ2 r : ℝ} {v : J → ℝ} (hτ : 0 < �
 /-- **A working model off by a common covariance**: if the working covariances are
 `K̃ = K - c·11ᵀ` (every entry lowered by `c`) and `L̃ = L - cI`, the best predictor `e` of
 the working model loses `(e - d*)ᵀK(e - d*) = -c(eⱼ - d*ⱼ)` against the true one
-(`linMse_eq_blupWeight_add`). This is Bühlmann–Straub fitted on correlated cohorts with
+(`predMse_eq_blupWeight_add`). This is Bühlmann–Straub fitted on correlated cohorts with
 equal noise covariances `c` (two cohorts always): its `τ̂²` estimates `τ² - c`, and the
 diagonal working `K̃ = diag(τ² - c + vᵢ)` is `K - c·11ᵀ` (Finding 49). -/
 theorem quad_blupWeight_shift (hK : K.PosDef) {K' : Matrix J J ℝ} (hK' : K'.PosDef)
@@ -1841,15 +1824,15 @@ number of cohorts (needs `vⱼ ≥ c`). Exactly it is `1 + c²/(vⱼ(τ² + c + 
 theorem linMse_shift_diagonal_le {k : J → ℝ} (hk : ∀ i, 0 < k i) {c τ2 : ℝ} (hc0 : 0 ≤ c)
     (hτ : 0 ≤ τ2) (hK : K.PosDef) (hKk : ∀ i l, K i l = diagonal k i l + c) (j : J)
     (hkj : τ2 ≤ k j) :
-    (k j - τ2) * linMse K (τ2 • 1) j (blupWeight (diagonal k) ((τ2 - c) • 1) j)
-      ≤ (k j - τ2 + c) * linMse K (τ2 • 1) j (blupWeight K (τ2 • 1) j) := by
+    (k j - τ2) * predMse K ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (diagonal k) ((τ2 - c) • 1) j)
+      ≤ (k j - τ2 + c) * predMse K ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight K (τ2 • 1) j) := by
   have : Nonempty J := ⟨j⟩
   have hK' : (diagonal k).PosDef := posDef_diagonal_iff.2 hk
   have hc : ∀ i l, diagonal k i l = K i l - c := fun i l => by rw [hKk]; ring
   have hL : (τ2 • (1 : Matrix J J ℝ) - c • 1) = (τ2 - c) • 1 := (sub_smul _ _ _).symm
   have hq := quad_blupWeight_shift hK hK' (τ2 • 1) j c hc
   rw [hL] at hq
-  have hpy := linMse_eq_blupWeight_add hK (τ2 • 1) j
+  have hpy := predMse_eq_blupWeight_add hK (τ2 • 1) j
     (blupWeight (diagonal k) ((τ2 - c) • 1) j) (sum_blupWeight hK' _ j)
   have hd1 := sum_blupWeight hK (τ2 • 1) j
   have he1 := sum_blupWeight hK' ((τ2 - c) • 1) j
@@ -1873,8 +1856,8 @@ theorem linMse_shift_diagonal_le {k : J → ℝ} (hk : ∀ i, 0 < k i) {c τ2 : 
   have hqk : k j * h j ^ 2 ≤ -c * h j := by
     rw [← hq', hform, hh0]; simpa using hsingle h
   -- `mse(d*) = Σᵢ kᵢdᵢ² + c - 2τ²dⱼ + τ²`.
-  have hm : linMse K (τ2 • 1) j d = ∑ i, k i * d i ^ 2 + c - 2 * τ2 * d j + τ2 := by
-    rw [linMse, hform, hd1]
+  have hm : predMse K ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) d = ∑ i, k i * d i ^ 2 + c - 2 * τ2 * d j + τ2 := by
+    rw [predMse, hform, hd1]
     simp only [dotProduct, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one,
       mul_zero, sum_ite_eq, mem_univ, ite_true]
     ring

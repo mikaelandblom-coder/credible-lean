@@ -117,9 +117,9 @@ All cells of $A \times T$ observed, $n_A$ rows, $n_T$ columns, $\Sigma = \sigma^
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:Core_linMse_pythagoras, thm:Core_blup_optimal, lem:Core_blup_foc}
-  By Lemma~\ref{lem:Core_linMse_pythagoras}, $d^*$ loses $(d^* - e)^TK(d^* - e) \ge 0$
-  against $e$; by uniqueness (Theorem~\ref{thm:Core_blup_optimal}) $e = d^*$.
+  \uses{cor:Blup_eq_of_normal, lem:Core_blupWeight_eq_blup}
+  Corollary~\ref{cor:Blup_eq_of_normal} with $X = 1$ (Lemma~\ref{lem:Core_blupWeight_eq_blup}):
+  $Ke - L_j$ constant is the normal equation.
 \end{proof}
 
 \begin{theorem}[The crossed credibility formula]\label{thm:crossed_balanced}

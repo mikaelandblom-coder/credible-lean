@@ -183,20 +183,6 @@ end Crossed
 
 namespace Core
 
-/-- Unbiased weights `e` that satisfy the first-order condition (`K e - Lⱼ` constant) are the
-best predictor's weights. -/
-lemma eq_blupWeight_of_mulVec {J : Type*} [Fintype J] [DecidableEq J]
-    {K : Matrix J J ℝ} (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) {e : J → ℝ} {c : ℝ}
-    (he : ∀ i, (K *ᵥ e) i - L j i = c) (hs : ∑ i, e i = 1) : e = Core.blupWeight K L j := by
-  have : Nonempty J := ⟨j⟩
-  refine Core.blupWeight_unique hK L j hs ?_
-  rw [Core.linMse_eq_add_of_mulVec hK.isHermitian L j he (Core.blupWeight K L j)
-    (by rw [Core.sum_blupWeight hK, hs])]
-  have := hK.posSemidef.dotProduct_mulVec_nonneg (Core.blupWeight K L j - e)
-  simp only [star_trivial] at this
-  linarith
-
-
 /-- A rank-one term along `1` does not change the best predictor: noise (or level) shared by
 all cohorts cancels, `d*(K + c·11ᵀ) = d*(K)` (cf. `glsWeight_add_rankOne`). -/
 theorem blupWeight_add_rankOne {J : Type*} [Fintype J] [DecidableEq J] {K : Matrix J J ℝ}
@@ -217,7 +203,8 @@ theorem blupWeight_add_rankOne {J : Type*} [Fintype J] [DecidableEq J] {K : Matr
 /-- …and it adds `c(Σᵢdᵢ)²` to the error of any weights. -/
 lemma linMse_add_rankOne {J : Type*} [Fintype J] (K L : Matrix J J ℝ) (c : ℝ) (j : J)
     (d : J → ℝ) :
-    linMse (K + c • vecMulVec 1 1) L j d = linMse K L j d + c * (∑ i, d i) ^ 2 := by
+    predMse (K + c • vecMulVec 1 1) (L j) (L j j) d
+      = predMse K (L j) (L j j) d + c * (∑ i, d i) ^ 2 := by
   have : d ⬝ᵥ ((K + c • vecMulVec 1 1) *ᵥ d) = d ⬝ᵥ (K *ᵥ d) + c * (∑ i, d i) ^ 2 := by
     simp only [Matrix.add_mulVec, Matrix.smul_mulVec, dotProduct_add, dotProduct_smul,
       smul_eq_mul]
@@ -225,7 +212,7 @@ lemma linMse_add_rankOne {J : Type*} [Fintype J] (K L : Matrix J J ℝ) (c : ℝ
     simp only [mulVec, dotProduct, vecMulVec, of_apply, Pi.one_apply, mul_one, one_mul, sq,
       Finset.sum_mul, Finset.mul_sum]
     rw [Finset.sum_comm]
-  simp only [linMse, this]
+  simp only [predMse, this]
   ring
 
 end Core
@@ -473,9 +460,9 @@ dimensions are `1` (`notes/crossed-2x2.md` §3). The loss is zero iff `z` equals
 `zₖ` of a layer that is present. -/
 theorem sum_linMse_blend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα : 0 ≤ α2)
     (hβ : 0 ≤ β2) (hγ : 0 ≤ γ2) (hσ : 0 < σ2) (z : ℝ) :
-    ∑ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+    ∑ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
         (Core.blendWeight (KBal α2 β2 γ2 σ2) c z)
-      = ∑ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+      = ∑ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
           (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
         + ((Fintype.card A - 1) * (Fintype.card T * α2 + γ2 + σ2) * (z - zRow T α2 γ2 σ2) ^ 2
           + (Fintype.card T - 1) * (Fintype.card A * β2 + γ2 + σ2) * (z - zCol A β2 γ2 σ2) ^ 2
@@ -485,8 +472,8 @@ theorem sum_linMse_blend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα 
   have hA : (0 : ℝ) < Fintype.card A := by exact_mod_cast Fintype.card_pos
   have hT : (0 : ℝ) < Fintype.card T := by exact_mod_cast Fintype.card_pos
   have hterm : ∀ c : A × T,
-      Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c (Core.blendWeight (KBal α2 β2 γ2 σ2) c z)
-        = Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+      Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c) (Core.blendWeight (KBal α2 β2 γ2 σ2) c z)
+        = Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
             (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
           + ((Fintype.card A - 1) * (Fintype.card T * α2 + γ2 + σ2) * (z - zRow T α2 γ2 σ2) ^ 2
             + (Fintype.card T - 1) * (Fintype.card A * β2 + γ2 + σ2) * (z - zCol A β2 γ2 σ2) ^ 2
@@ -495,7 +482,7 @@ theorem sum_linMse_blend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα 
     intro c
     have hs : ∑ i, Core.blendWeight (KBal α2 β2 γ2 σ2) c z i = 1 := by
       rw [blendWeight_KBal hα hβ hγ hσ, sum_layer]; field_simp; ring
-    rw [Core.linMse_eq_blupWeight_add hK _ c _ hs, blendWeight_KBal hα hβ hγ hσ,
+    rw [Core.predMse_eq_blupWeight_add hK _ c _ hs, blendWeight_KBal hα hβ hγ hσ,
       blupWeight_KBal hα hβ hγ hσ, layer_sub, mulVec_layer, layer_dotProduct_layer]
     congr 1
     field_simp
@@ -591,9 +578,9 @@ error of `z X_c + (1 - z) X̄`, and any other `z` costs `W(z - z̄)²` more,
 theorem sum_linMse_blend_zBlend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα : 0 ≤ α2)
     (hβ : 0 ≤ β2) (hγ : 0 ≤ γ2) (hσ : 0 < σ2) (hN : 1 < Fintype.card A * Fintype.card T)
     (z : ℝ) :
-    ∑ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+    ∑ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
         (Core.blendWeight (KBal α2 β2 γ2 σ2) c z)
-      = ∑ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+      = ∑ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
           (Core.blendWeight (KBal α2 β2 γ2 σ2) c (zBlend A T α2 β2 γ2 σ2))
         + (layerSignal A T α2 β2 γ2 + (Fintype.card A * Fintype.card T - 1) * σ2)
           * (z - zBlend A T α2 β2 γ2 σ2) ^ 2 := by
@@ -618,7 +605,7 @@ theorem sum_linMse_blend_zBlend [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ
 (`notes/crossed-2x2.md` §3). -/
 theorem sum_linMse_blup [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2)
     (hγ : 0 ≤ γ2) (hσ : 0 < σ2) :
-    ∑ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+    ∑ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
         (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
       = σ2 + (Fintype.card A - 1) * ((Fintype.card T * α2 + γ2) * σ2
             / (Fintype.card T * α2 + γ2 + σ2))
@@ -630,7 +617,7 @@ theorem sum_linMse_blup [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα :
   have h1 : 0 < Fintype.card T * α2 + γ2 + σ2 := by positivity
   have h2 : 0 < Fintype.card A * β2 + γ2 + σ2 := by positivity
   have h3 : 0 < γ2 + σ2 := by positivity
-  have hterm : ∀ c : A × T, Core.linMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c
+  have hterm : ∀ c : A × T, Core.predMse (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
       (Core.blupWeight (KBal α2 β2 γ2 σ2) (LBal α2 β2 γ2) c)
       = (σ2 + (Fintype.card A - 1) * ((Fintype.card T * α2 + γ2) * σ2
             / (Fintype.card T * α2 + γ2 + σ2))
@@ -640,7 +627,7 @@ theorem sum_linMse_blup [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 : ℝ} (hα :
         / (Fintype.card A * Fintype.card T) := by
     intro c
     have hcc : LBal α2 β2 γ2 c c = α2 + β2 + γ2 := by simp [LBal, levelCov_apply]
-    rw [Core.linMse, hcc, blupWeight_KBal hα hβ hγ hσ, mulVec_layer, LBal_eq_layer,
+    rw [Core.predMse, hcc, blupWeight_KBal hα hβ hγ hσ, mulVec_layer, LBal_eq_layer,
       layer_dotProduct_layer, layer_dotProduct_layer]
     simp only [zRow, zCol, zCell]
     field_simp
@@ -707,9 +694,9 @@ costs every unbiased rule the same. -/
 theorem sum_linMse_blendρ [Nonempty A] [Nonempty T] {α2 β2 γ2 σ2 ρ : ℝ} (hα : 0 ≤ α2)
     (hβ : 0 ≤ β2) (hγ : 0 ≤ γ2) (hσ : 0 < σ2 * (1 - ρ))
     (hK : (KBalρ α2 β2 γ2 σ2 ρ : Matrix (A × T) (A × T) ℝ).PosDef) (z : ℝ) :
-    ∑ c : A × T, Core.linMse (KBalρ α2 β2 γ2 σ2 ρ) (LBal α2 β2 γ2) c
+    ∑ c : A × T, Core.predMse (KBalρ α2 β2 γ2 σ2 ρ) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
         (Core.blendWeight (KBalρ α2 β2 γ2 σ2 ρ) c z)
-      = ∑ c : A × T, Core.linMse (KBalρ α2 β2 γ2 σ2 ρ) (LBal α2 β2 γ2) c
+      = ∑ c : A × T, Core.predMse (KBalρ α2 β2 γ2 σ2 ρ) (LBal α2 β2 γ2 c) (LBal α2 β2 γ2 c c)
           (Core.blupWeight (KBalρ α2 β2 γ2 σ2 ρ) (LBal α2 β2 γ2) c)
         + ((Fintype.card A - 1) * (Fintype.card T * α2 + γ2 + σ2 * (1 - ρ))
             * (z - zRow T α2 γ2 (σ2 * (1 - ρ))) ^ 2

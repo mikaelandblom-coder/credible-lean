@@ -742,7 +742,7 @@ component (e.g. frequency and severity) that uses only that component's data. So
 predictor beats separate blending; the matrix *blend* need not (Finding 22). -/
 
 /-- The error covariance `Var(Aᵀx - μⱼ) = AᵀKA - AᵀLEⱼ - EⱼᵀLA + Lⱼⱼ` of the linear
-predictor `Aᵀx` (matrix version of `Core.linMse`). -/
+predictor `Aᵀx` (matrix version of `Core.predMse`). -/
 def linMse (K L : Matrix (J × P) (J × P) ℝ) (j : J) (A : Matrix (J × P) P ℝ) : Matrix P P ℝ :=
   Aᵀ * K * A - Aᵀ * L * sel P j - (sel P j)ᵀ * L * A + (sel P j)ᵀ * L * sel P j
 
@@ -801,7 +801,7 @@ theorem mul_blupW {K : Matrix (J × P) (J × P) ℝ} (hK : K.PosDef)
     add_sub_cancel_left, Matrix.mul_assoc]
 
 /-- The loss of any unbiased weights `A` against the best predictor is `(A - A*)ᵀK(A - A*)`
-(matrix version of `Core.linMse_eq_blupWeight_add`). -/
+(matrix version of `Core.predMse_eq_blupWeight_add`). -/
 theorem linMse_eq_blupW_add [Nonempty J] {K : Matrix (J × P) (J × P) ℝ} (hK : K.PosDef)
     {L : Matrix (J × P) (J × P) ℝ} (hL : Lᵀ = L) (j : J) {A : Matrix (J × P) P ℝ}
     (hA : (stack J P)ᵀ * A = 1) :
@@ -960,14 +960,15 @@ theorem stack_transpose_mul_sepW {a : P → J → ℝ} (ha : ∀ p, ∑ k, a p k
   · subst hpq; simp [ha]
   · simp [hpq]
 
-/-- The error variance of component `p` of separate predictions is the scalar `Core.linMse`
+/-- The error variance of component `p` of separate predictions is the scalar `Core.predMse`
 of that component's data alone. -/
 theorem linMse_sepW_apply {K L : Matrix (J × P) (J × P) ℝ} (hL : Lᵀ = L) (j : J)
     (a : P → J → ℝ) (p : P) :
-    linMse K L j (sepW a) p p = Core.linMse (component K p) (component L p) j (a p) := by
+    linMse K L j (sepW a) p p
+      = Core.predMse (component K p) (component L p j) (component L p j j) (a p) := by
   have hLs : ∀ x y, L x y = L y x := fun x y => by
     rw [← transpose_apply L y x, hL]
-  simp only [linMse, Core.linMse, Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply,
+  simp only [linMse, Core.predMse, Matrix.sub_apply, Matrix.add_apply, Matrix.mul_apply,
     transpose_apply, sepW, sel, component, Fintype.sum_prod_type, dotProduct, mulVec,
     ite_mul, mul_ite, zero_mul, mul_zero, one_mul, mul_one, Finset.sum_ite_eq',
     Finset.mem_univ, ite_true, ite_and]

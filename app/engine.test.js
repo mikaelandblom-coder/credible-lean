@@ -429,7 +429,7 @@ const exampleK = () => {
   const v = [0.5, 1, 3];
   return v.map((vi, i) => v.map((vk, k) => (i === k ? 1 + vi : 0.5 * Math.sqrt(vi * vk))));
 };
-test('BLUP weights sum to 1, are optimal, and MSE(d) = MSE(d*) + (d − d*)ᵀK(d − d*) (Core.blupWeight_optimal, linMse_eq_blupWeight_add)', () => {
+test('BLUP weights sum to 1, are optimal, and MSE(d) = MSE(d*) + (d − d*)ᵀK(d − d*) (Core.blupWeight_optimal, predMse_eq_blupWeight_add)', () => {
   const r = E.rng(31);
   for (let rep = 0; rep < 20; rep++) {
     const K = E.trueK(E.makeWorld({ J: 2 + (rep % 6), rho: 0.8 * r(), noiseSpread: r(), tau: 0.02 + 0.2 * r() })), tau2 = K[0][0] - K[0][0] + (0.02 + 0.2 * r()) ** 2;

@@ -442,10 +442,10 @@ noncomputable def toTarget (j : J) :
 
 omit [DecidableEq J] in
 /-- The actual mean squared error of an unbiased linear predictor `Σᵢ dᵢ μ̂ᵢ`
-(`Σᵢ dᵢ = 1`) of `μⱼ` is `linMse`: `dᵀKd - 2 dᵀLⱼ + Lⱼⱼ`. A corollary of
+(`Σᵢ dᵢ = 1`) of `μⱼ` is `predMse K Lⱼ Lⱼⱼ`: `dᵀKd - 2 dᵀLⱼ + Lⱼⱼ`. A corollary of
 `Target.mse_portLin` (`X = 1`). -/
 theorem mse_portLin (j : J) (d : J → ℝ) (hd : ∑ i, d i = 1) :
-    P[fun ω => (E.portLin d ω - E.level j ω) ^ 2] = linMse K L j d :=
+    P[fun ω => (E.portLin d ω - E.level j ω) ^ 2] = predMse K (L j) (L j j) d :=
   (E.toTarget j).mse_portLin (by rw [replicateCol_one_transpose_mulVec, hd]; rfl)
 
 omit [IsProbabilityMeasure P] in

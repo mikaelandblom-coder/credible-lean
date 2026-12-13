@@ -295,13 +295,12 @@ theorem blup_mse_optimal [Nonempty T] {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0
     (Crossed.K_posDef_of_gamma row col hα hβ M.τ2_pos (M.errCov_posSemidef hρ)) j d hd
 
 omit [Fintype A] [Fintype B] in
-/-- …and the actual mean squared error of any such predictor is `linMse` for the crossed `K`,
+/-- …and the actual mean squared error of any such predictor is `predMse` for the crossed `K`,
 `L`: the closed forms of `Crossed.lean` (`sum_linMse_blup`, `sum_linMse_blend`) are true errors. -/
 theorem mse_portLin [Nonempty T] {α2 β2 : ℝ} (hα : 0 ≤ α2) (hβ : 0 ≤ β2) (j : J) (d : J → ℝ)
     (hd : ∑ i, d i = 1) :
     P[fun ω => ((N.toEstimates μ hα hβ).portLin d ω - N.trueMean α2 β2 μ j ω) ^ 2]
-      = Core.linMse (Crossed.K row col α2 β2 M.τ2 M.errCov)
-          (Crossed.levelCov row col α2 β2 M.τ2) j d :=
+      = Core.predMse (Crossed.K row col α2 β2 M.τ2 M.errCov) (Crossed.levelCov row col α2 β2 M.τ2 j) (Crossed.levelCov row col α2 β2 M.τ2 j j) d :=
   (N.toEstimates μ hα hβ).mse_portLin j d hd
 
 end NoiseX

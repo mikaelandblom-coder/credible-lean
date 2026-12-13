@@ -31,13 +31,13 @@ of `K(ω)`), summing to one.
 
   Algebra: `F̂Ŝ - FS = F̂(Ŝ - S) + S(F̂ - F)`, then pull out what `m` knows.
 * `condExp_sq_portLin_sub`, `condExp_mul_portLin_sub`: given the counts, the severity predictor
-  has `Core`'s MSE at the counts' covariance, `M(ω) = linMse (K ω) L j (a ω)`, and
+  has `Core`'s MSE at the counts' covariance, `M(ω) = predMse (K ω) (L j) (L j j) (a ω)`, and
   `c(ω) = aᵀLⱼ - Lⱼⱼ`.
 * `mse_purePremium` (**the `Core`-level corollary**): with a frequency `Core.Estimates` (any
   linear unbiased frequency predictor, e.g. its BLUP), the pure premium's MSE is
 
-    `E[φ̂² · linMse (K_Y(N)) L_Y j a(N)] + 2 E[φ̂(φ̂ - φ)(a(N)ᵀL_Yⱼ - τ_Y²)]
-        + (τ_Y² + m_Y²) · linMse K_F L_F j a_F`.
+    `E[φ̂² · predMse (K_Y(N)) L_Yⱼ L_Yⱼⱼ a(N)] + 2 E[φ̂(φ̂ - φ)(a(N)ᵀL_Yⱼ - τ_Y²)]
+        + (τ_Y² + m_Y²) · predMse K_F L_Fⱼ L_Fⱼⱼ a_F`.
 
   For Bühlmann–Straub severity with a known collective (`ψ̂ = m_Y + z(N)(Ȳ - m_Y)`) the middle
   weight is `c = -M = -τ_Y²(1 - z(N))`, and the first two terms combine to
@@ -140,7 +140,7 @@ variable {J : Type*} [Fintype J]
 Severity cells `xᵢ` and level `S = ψⱼ` with conditional raw moments given `m`
 `E[xᵢxₖ | m] = K(ω)ᵢₖ + m_Y²`, `E[xᵢS | m] = Lⱼᵢ + m_Y²`, `E[S² | m] = Lⱼⱼ + m_Y²`;
 bounded weights `aᵢ` known to `m` with `Σᵢ aᵢ = 1` (e.g. the BLUP of `K(ω)`). Then
-`E[(Σᵢ aᵢxᵢ - S)² | m] = linMse (K ω) L j (a ω)`. -/
+`E[(Σᵢ aᵢxᵢ - S)² | m] = predMse (K ω) (L j) (L j j) (a ω)`. -/
 theorem condExp_sq_portLin_sub (hm : m ≤ mΩ) {x a : J → Ω → ℝ} {S : Ω → ℝ}
     {K : Ω → Matrix J J ℝ} {L : Matrix J J ℝ} {mY C : ℝ} (j : J)
     (ha : ∀ i, StronglyMeasurable[m] (a i)) (haC : ∀ i ω, |a i ω| ≤ C)
@@ -149,7 +149,7 @@ theorem condExp_sq_portLin_sub (hm : m ≤ mΩ) {x a : J → Ω → ℝ} {S : Ω
     (hxS : ∀ i, P[fun ω => x i ω * S ω | m] =ᵐ[P] fun _ => L j i + mY ^ 2)
     (hSS : P[fun ω => S ω ^ 2 | m] =ᵐ[P] fun _ => L j j + mY ^ 2) :
     P[fun ω => (∑ i, a i ω * x i ω - S ω) ^ 2 | m]
-      =ᵐ[P] fun ω => Core.linMse (K ω) L j fun i => a i ω := by
+      =ᵐ[P] fun ω => Core.predMse (K ω) (L j) (L j j) fun i => a i ω := by
   have haC' : ∀ i ω, |a i ω| ≤ |C| := fun i ω => (haC i ω).trans (le_abs_self C)
   have key : ∀ ω, (∑ i, a i ω * x i ω - S ω) ^ 2
       = (∑ ik : J × J, (a ik.1 ω * a ik.2 ω) * (x ik.1 ω * x ik.2 ω)
@@ -189,7 +189,7 @@ theorem condExp_sq_portLin_sub (hm : m ≤ mΩ) {x a : J → Ω → ℝ} {S : Ω
   have e := (condExp_add (i1.add i2) hS2 m).trans
     (((condExp_add i1 i2 m).trans (s1.add s2)).add hSS)
   refine e.trans (ae_of_all _ fun ω => ?_)
-  simp only [Pi.add_apply, Core.linMse, dotProduct, mulVec, Fintype.sum_prod_type]
+  simp only [Pi.add_apply, Core.predMse, dotProduct, mulVec, Fintype.sum_prod_type]
   have h1 := ha1 ω
   have hsq : ∑ i, ∑ k, a i ω * a k ω = 1 := by
     rw [← sum_mul_sum, h1, one_mul]
@@ -250,8 +250,8 @@ conditional covariance `K_Y(ω)` (depending on the counts), level covariance `L_
 predictor `ψ̂ = Σᵢ aᵢ(ω)x̄ᵢ` with bounded weights computed from the counts (`Σ a = 1`, e.g. the
 BLUP of `K_Y(ω)`) of `ψⱼ`. Then
 
-  `E(φ̂ψ̂ - φψ)² = E[φ̂² linMse(K_Y(ω), L_Y)(a(ω)) + 2φ̂(φ̂ - φ)(a(ω)ᵀL_Yⱼ - L_Yⱼⱼ)]
-                  + (L_Yⱼⱼ + m_Y²) linMse(K_F, L_F)(a_F)`.
+  `E(φ̂ψ̂ - φψ)² = E[φ̂² predMse(K_Y(ω), L_Yⱼ, L_Yⱼⱼ)(a(ω)) + 2φ̂(φ̂ - φ)(a(ω)ᵀL_Yⱼ - L_Yⱼⱼ)]
+                  + (L_Yⱼⱼ + m_Y²) predMse(K_F, L_Fⱼ, L_Fⱼⱼ)(a_F)`.
 
 The severity cost is weighted by `φ̂²` and depends on the counts through `K_Y`; the frequency
 cost is weighted by `E ψⱼ² = τ_Y² + m_Y²`; the cross term vanishes only if `a(ω)ᵀL_Yⱼ = L_Yⱼⱼ`. -/
@@ -269,21 +269,21 @@ theorem mse_purePremium (hm : m ≤ mΩ) {KF LF : Matrix J J ℝ} {mF : ℝ}
     (i2 : Integrable (fun ω => (EF.portLin aF ω - EF.level j ω) ^ 2 * S ω ^ 2) P)
     (i3 : Integrable (fun ω => EF.portLin aF ω * (EF.portLin aF ω - EF.level j ω)
       * (S ω * (∑ i, a i ω * x i ω - S ω))) P)
-    (iM : Integrable (fun ω => EF.portLin aF ω ^ 2 * Core.linMse (KY ω) LY j (fun i => a i ω)) P)
+    (iM : Integrable (fun ω => EF.portLin aF ω ^ 2 * Core.predMse (KY ω) (LY j) (LY j j) (fun i => a i ω)) P)
     (ic : Integrable (fun ω => EF.portLin aF ω * (EF.portLin aF ω - EF.level j ω)
       * ((fun i => a i ω) ⬝ᵥ LY j - LY j j)) P) :
     ∫ ω, (EF.portLin aF ω * (∑ i, a i ω * x i ω) - EF.level j ω * S ω) ^ 2 ∂P
-      = ∫ ω, (EF.portLin aF ω ^ 2 * Core.linMse (KY ω) LY j (fun i => a i ω)
+      = ∫ ω, (EF.portLin aF ω ^ 2 * Core.predMse (KY ω) (LY j) (LY j j) (fun i => a i ω)
           + 2 * (EF.portLin aF ω * (EF.portLin aF ω - EF.level j ω)
             * ((fun i => a i ω) ⬝ᵥ LY j - LY j j))) ∂P
-        + (LY j j + mY ^ 2) * Core.linMse KF LF j aF := by
+        + (LY j j + mY ^ 2) * Core.predMse KF (LF j) (LF j j) aF := by
   rw [integral_sq_mul_sub_mul hm hFh hF (memLp_sum_mul hm ha haC hx) hS
     (condExp_sq_portLin_sub hm j ha haC ha1 hx hS hxx hxS hSS)
     (condExp_mul_portLin_sub hm j ha haC ha1 hx hS hxS hSS) hSS i1 i2 i3 iM ic,
     EF.mse_portLin j aF haF]
 
 /-- **Known-collective form.** When the severity predictor's error is conditionally orthogonal
-to the prediction (`c = -M`: `aᵀL_Yⱼ - L_Yⱼⱼ = -linMse`, as for `ψ̂ = m_Y + z(Ȳⱼ - m_Y)` with a
+to the prediction (`c = -M`: `aᵀL_Yⱼ - L_Yⱼⱼ = -predMse`, as for `ψ̂ = m_Y + z(Ȳⱼ - m_Y)` with a
 known collective, where both are `-τ_Y²(1 - z)`), the first two terms combine:
 `E(φ̂ψ̂ - φψ)² = E[M(ω)(φ² - (φ̂ - φ)²)] + E[ψ²] E(φ̂ - φ)²`. -/
 theorem integral_sq_mul_sub_mul_of_c_eq_neg (hm : m ≤ mΩ) {Fh F Sh S M : Ω → ℝ} {s : ℝ}

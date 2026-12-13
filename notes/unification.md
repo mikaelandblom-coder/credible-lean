@@ -228,8 +228,8 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   `Layers.matrix_le_split`/`_unsplit` are already one-line corollaries of it); `CohortMeans` (already
   `Core.predMse_aggregate_eq_blup_add`, the linear class `Ac` *with* the unbiasedness constraint,
   i.e. a BLUP on `AᵀKA`); Bühlmann–Straub ignoring correlation (`linMse_ignoreCorr_le`: working-`K`
-  weights, a Kantorovich bound, not a family). `Core.linMse_eq_add_of_mulVec` is a twin of
-  `predMse_eq_add_of_normal` at `X = 1`: left for U3 (`linMse` is `predMse` by definition).
+  weights, a Kantorovich bound, not a family). `Core.linMse_eq_add_of_mulVec` (a twin of
+  `predMse_eq_add_of_normal` at `X = 1`) was removed in U3.
   Lean lines 44,070 → 44,213, theorems 2,153 → 2,161, backlog 9/98 → 9/98. The growth is the new
   general section (≈100 lines with docstrings: the restricted-class theorem and the price of a class
   did not exist) plus two bridges (`errVar_eq_predMse`, `sum_errVar_eq_predMse`): the per-file
@@ -239,6 +239,17 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   `Core.linMse` is its case `X = 1`, `ℓ = Lⱼ`; `BlendMoments.errVar` and
   `VecBlendMoments.errVar` keep their thesis-facing statements, proved from it. Clears part of
   the refactoring backlog in `PROGRESS.md` (`blup_congr`, `blup_optimal`, `blend_eq`).
+  *Done 2026-12-13.* `Core.linMse` deleted: its 200 uses are `predMse K (L j) (L j j) d`
+  (`linMse_*` lemma names kept, they are statements, not twins; `linMse_eq_blupWeight_add` is now
+  `predMse_eq_blupWeight_add`, `predMse_eq_blup_add` at `X = 1`). `linMse_eq_add_of_mulVec` deleted;
+  `eq_blupWeight_of_mulVec` (moved from `Crossed.lean` to `Core.lean`) is `eq_blup_of_normal` at
+  `X = 1`, and `blendWeight_eq_blupWeight_iff` uses it. Backlog groups: `Factor.blup_optimal` /
+  `predMse_blup` are now direct corollaries of the Core ones; `Factor.blup_congr` (equal tables, a
+  different statement) is `blup_eq_of_obsCov_eq`; `Benktander.blend_eq` (an identity of reals) is
+  `blend_eq_affine`. Not converted: `VecBlendMoments.errVar_eq` (as in U2: a matrix identity over
+  fixed matrices, proved by `noncomm_ring`; deriving it from the scalar `predMse` would need a
+  polarization step that costs more than the 8 lines it replaces); `CoreVector.linMse` (matrix-valued,
+  stays the matrix version). Lean lines −30, theorems 2,161 → 2,160, backlog 9/98 → 5/96.
 - **U4. The cross term beyond Bühlmann–Straub** (lean, Opus; exploration until U4a says it is
   feasible). U4a: decide whether `FitCrossTerm`'s first-order `2E[AB]` lifts to `Core.Target`
   with any `K` and an unbiased `K̂` quadratic in the data (needs fourth moments, `Cumulants`). If

@@ -436,8 +436,9 @@ are the observed cells, any injective map $c : n \to J \times T$ (cohorts enter 
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{cor:Factor_cellBlup, lem:Season_design}
-  Corollary~\ref{cor:Factor_cellBlup} with $L_{jt} = \lambda_j$.
+  \uses{thm:Blup_optimal, thm:Blup_mse, lem:Season_design}
+  Theorems~\ref{thm:Blup_optimal} and~\ref{thm:Blup_mse} with $K \succ 0$ for $L_{jt} = \lambda_j$
+  (Corollary~\ref{cor:Factor_cellBlup} for general loadings).
 \end{proof}
 
 \begin{theorem}[Finding 25: negative weights under AR(1)]\label{thm:Factor_neg}
@@ -650,7 +651,7 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 
 \begin{theorem}[Equal tables, equal predictors]\label{thm:Factor_congr}
   \lean{Credibility.Factor.K_congr, Credibility.Factor.ell_congr, Credibility.Factor.var_congr,
-        Credibility.Factor.blup_congr}
+        Credibility.Factor.blup_eq_of_obsCov_eq}
   \leanok
   \uses{cor:Factor_blup}
   Two factor models with the same table have the same $K$, $\ell$, $v$, hence the same

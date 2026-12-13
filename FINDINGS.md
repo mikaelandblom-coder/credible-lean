@@ -993,7 +993,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `Core.blupWeight_sub_eq`, `blendWeight_sub_eq`, `tendsto_blupPrice`, `tendsto_blendPrice`).** On a fitted
    `K'`, `L'` the BLUP's weights err by exactly `Q'(L'ⱼ − Lⱼ − (K' − K)d*)` and the blend's by
    `(z' − z)(eⱼ − b') − (1 − z)Q'((K' − K)b)`, with `Q r = K⁻¹r − (1ᵀK⁻¹r)b` the zero-sum solve. At first order
-   the extra MSE (by `linMse_eq_blupWeight_add`, the squared weight error in the `K`-norm) is `rᵀQr`,
+   the extra MSE (by `predMse_eq_blupWeight_add`, the squared weight error in the `K`-norm) is `rᵀQr`,
    `r = ΔLⱼ − ΔK d*`, against `Δz²·gap − 2Δz(1 − z)(eⱼ − b)ᵀΔK b + (1 − z)²(ΔK b)ᵀQ(ΔK b)`: Das, Jiang & Rao's `g₃`
    (2004, eq. (3.4)) for each family. The BLUP reads `ΔK` through the whole vector `ΔK d*`, the blend through
    `Δz` and `ΔK b` only. Neither dominates: for random positive definite `K` and symmetric `ΔK` the BLUP's

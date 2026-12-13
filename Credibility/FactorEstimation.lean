@@ -75,7 +75,7 @@ theorem var_congr [Fintype T] (j₀ : J) (b : T → ℝ) : M.var j₀ b = M'.var
   simp [var, h]
 
 /-- **Equal tables give the same predictor and the same error for every weight vector `d`.** -/
-theorem blup_congr [Fintype T] [Fintype n] [DecidableEq n] {q : Type*} [Fintype q]
+theorem blup_eq_of_obsCov_eq [Fintype T] [Fintype n] [DecidableEq n] {q : Type*} [Fintype q]
     [DecidableEq q] (c : n → J × T) (X : Matrix n q ℝ) (j₀ : J) (b : T → ℝ) (x₀ : q → ℝ) :
     Core.blup (M.K c) X (M.ell c j₀ b) x₀ = Core.blup (M'.K c) X (M'.ell c j₀ b) x₀ ∧
       ∀ d, Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) d
@@ -117,7 +117,7 @@ theorem blup_rescale [Fintype T] [Fintype n] [DecidableEq n] {q : Type*} [Fintyp
         = Core.blup (M.K c) X (M.ell c j₀ b) x₀ ∧
       ∀ d, Core.predMse ((M.rescale a).K c) ((M.rescale a).ell c j₀ b) ((M.rescale a).var j₀ b) d
         = Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) d :=
-  blup_congr (M.obsCov_rescale ha) c X j₀ b x₀
+  blup_eq_of_obsCov_eq (M.obsCov_rescale ha) c X j₀ b x₀
 
 /-! ### (I2) Lag 0 sees only `C + γλλᵀ` -/
 
@@ -153,7 +153,7 @@ theorem blup_eq_of_lag0 [Fintype T] [Fintype n] [DecidableEq n] {q : Type*} [Fin
     Core.blup (M.K c) X (M.ell c j₀ b) x₀ = Core.blup (M'.K c) X (M'.ell c j₀ b) x₀ ∧
       ∀ d, Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) d
         = Core.predMse (M'.K c) (M'.ell c j₀ b) (M'.var j₀ b) d :=
-  blup_congr (M.obsCov_eq_of_lag0 hτ hs hw hΓ hΓ' hsum hlag) c X j₀ b x₀
+  blup_eq_of_obsCov_eq (M.obsCov_eq_of_lag0 hτ hs hw hΓ hΓ' hsum hlag) c X j₀ b x₀
 
 /-! ### (I3) Lags `≥ 1` across cohorts see only the factor -/
 

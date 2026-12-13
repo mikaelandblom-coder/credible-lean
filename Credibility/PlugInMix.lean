@@ -136,13 +136,13 @@ namespace Core
 theorem bestMix_blupWeight {J : Type*} [Fintype J] [DecidableEq J] {K : Matrix J J ℝ}
     (hK : K.PosDef) (L : Matrix J J ℝ) (j : J) {w : J → ℝ} (hw : ∑ i, w i = 1)
     (hne : w ≠ blupWeight K L j) :
-    bestMix (linMse K L j w) (linMse K L j (blupWeight K L j))
+    bestMix (predMse K (L j) (L j j) w) (predMse K (L j) (L j j) (blupWeight K L j))
       ((w - blupWeight K L j) ⬝ᵥ (K *ᵥ (w - blupWeight K L j))) = 1 := by
   have : Nonempty J := ⟨j⟩
   have hS := hK.dotProduct_mulVec_pos (x := w - blupWeight K L j) (sub_ne_zero.mpr hne)
   simp only [star_trivial] at hS
   refine (bestMix_eq_one_iff _ _ _ hS.ne').mpr ?_
-  rw [linMse_eq_blupWeight_add hK L j w hw]
+  rw [predMse_eq_blupWeight_add hK L j w hw]
   ring
 
 end Core

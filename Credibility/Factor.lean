@@ -992,7 +992,7 @@ theorem blup_optimal (hc : Function.Injective c) {q : Type*} [Fintype q] [Decida
     {d : n → ℝ} (hd : Xᵀ *ᵥ d = x₀) :
     Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) (Core.blup (M.K c) X (M.ell c j₀ b) x₀)
       ≤ Core.predMse (M.K c) (M.ell c j₀ b) (M.var j₀ b) d :=
-  M.blupL_optimal (fun j _ => M.load j) hc hX j₀ b x₀ hd
+  Core.blup_optimal (M.K_posDef hc) hX _ _ x₀ hd
 
 /-- **Its error** `v - ℓᵀK⁻¹ℓ + rᵀ(XᵀK⁻¹X)⁻¹r`, `r = x₀ - XᵀK⁻¹ℓ` (`Core.predMse_blup`). -/
 theorem predMse_blup (hc : Function.Injective c) {q : Type*} [Fintype q] [DecidableEq q]
@@ -1001,7 +1001,7 @@ theorem predMse_blup (hc : Function.Injective c) {q : Type*} [Fintype q] [Decida
       = M.var j₀ b - M.ell c j₀ b ⬝ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b)
         + (x₀ - Xᵀ *ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b))
           ⬝ᵥ ((Xᵀ * (M.K c)⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ ((M.K c)⁻¹ *ᵥ M.ell c j₀ b))) :=
-  M.predMseL_blup (fun j _ => M.load j) hc hX j₀ b x₀
+  Core.predMse_blup (M.K_posDef hc) hX _ _ x₀
 
 /-- **With an estimated season** (Step 2): the season design on the cells' calendar months;
 the target `Σₜ bₜX_{j₀t}` has mean `Σₘ Sₘ(b)βₘ`, so the predictor is unbiased iff its month

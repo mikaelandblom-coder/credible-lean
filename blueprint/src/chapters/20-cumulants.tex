@@ -1007,7 +1007,7 @@ price needs their covariances.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:Core_linMse_pythagoras}
+  \uses{lem:Core_symm_form}
   $ze_j + (1 - z)b = b + zc$; expand and use $b^\top Kc = c^\top Kb$.
 \end{proof}
 
@@ -1112,7 +1112,7 @@ they are statements about weights.
   Along $K + t\Delta K$ (positive definite near $t = 0$) and $L + t\Delta L$, with a factor $z(t)$,
   $z'(0) = \Delta z$, the squared weight errors in the true $K$-norm, divided by $t^2$, tend to
   $\mathrm{price}_{\mathrm{BLUP}}$ and $\mathrm{price}_{\mathrm{blend}}$ as $t \to 0$. By
-  Lemma~\ref{lem:Core_linMse_pythagoras} each squared weight error is the extra MSE of those
+  Theorem~\ref{thm:Core_blup_optimal} each squared weight error is the extra MSE of those
   weights over the best ones, so $\mathrm{price}_{\mathrm{BLUP}} - \mathrm{price}_{\mathrm{blend}}$
   is the first-order extra price of the BLUP's weights over the blend's.
 \end{theorem}
@@ -1210,7 +1210,7 @@ of $L$ is $\mathrm{cov}(\mu_j, \hat\mu_\cdot)$, so $\mathrm{cov}(\hat\mu, t) = \
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:glsWeight_eq_smul, lem:invTotal_pos, lem:Core_linMse_pythagoras}
+  \uses{lem:glsWeight_eq_smul, lem:invTotal_pos, lem:Core_symm_form}
   $b = K^{-1}1/1^\top K^{-1}1$ and $K^{-1}$ is symmetric.
 \end{proof}
 

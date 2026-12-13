@@ -1,7 +1,7 @@
 // S73. Purpose: size the price of the BLUP over the blend on the same K̂ (Credibility/BlupPrice.lean),
 // which Engine.gainPrice treats as "none extra". Part 1: Monte Carlo of the squared weight errors
 // (d̂ − d)ᵀK(d̂ − d) of each family on corrBS's K̂ against its own true-K weights — by
-// Core.linMse_eq_blupWeight_add this is each fit's extra MSE over its oracle when the weights are held
+// Core.predMse_eq_blupWeight_add this is each fit's extra MSE over its oracle when the weights are held
 // fixed (the E B² of PlugIn.lean, without the cross term). Part 2: does one price dominate? Finite-
 // difference directions for random K and ΔK (blupPrice against blendPrice, BlupPrice.tendsto_*).
 // Worlds: regime app / thesis, σⱼ spread 0 or 2, ρ ∈ {0, 0.3, 0.6}, T = 5, J = 8 (as S72).

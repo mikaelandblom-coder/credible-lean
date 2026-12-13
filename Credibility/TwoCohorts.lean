@@ -240,10 +240,10 @@ its mean squared error is at most `1/(1 - ρ²)` times the smallest, whatever `�
 positive definite (`τ̃² + σᵢ² > 0`); a negative `τ̃²` is allowed. -/
 theorem linMse_pseudoTrue_le (hτ : 0 < τ2) (hρ : |ρ| < 1)
     (hk1 : 0 < τ2 - σ1 * σ2 * ρ + σ1 ^ 2) (hk2 : 0 < τ2 - σ1 * σ2 * ρ + σ2 ^ 2) (j : Fin 2) :
-    (1 - ρ ^ 2) * Core.linMse (K σ1 σ2 τ2 ρ) (τ2 • 1) j
+    (1 - ρ ^ 2) * Core.predMse (K σ1 σ2 τ2 ρ) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
         (Core.blupWeight (diagonal fun i => (τ2 - σ1 * σ2 * ρ) + ![σ1 ^ 2, σ2 ^ 2] i)
           ((τ2 - σ1 * σ2 * ρ) • 1) j)
-      ≤ Core.linMse (K σ1 σ2 τ2 ρ) (τ2 • 1) j
+      ≤ Core.predMse (K σ1 σ2 τ2 ρ) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
           (Core.blupWeight (K σ1 σ2 τ2 ρ) (τ2 • 1) j) := by
   set c := σ1 * σ2 * ρ
   set K' : Matrix (Fin 2) (Fin 2) ℝ := diagonal fun i => (τ2 - c) + ![σ1 ^ 2, σ2 ^ 2] i
@@ -257,7 +257,7 @@ theorem linMse_pseudoTrue_le (hτ : 0 < τ2) (hρ : |ρ| < 1)
   have hL : (τ2 • (1 : Matrix (Fin 2) (Fin 2) ℝ) - c • 1) = (τ2 - c) • 1 := (sub_smul _ _ _).symm
   have hquad := Core.quad_blupWeight_shift hK hK' (τ2 • 1) j c hc
   rw [hL] at hquad
-  have hpy := Core.linMse_eq_blupWeight_add hK (τ2 • 1) j
+  have hpy := Core.predMse_eq_blupWeight_add hK (τ2 • 1) j
     (Core.blupWeight K' ((τ2 - c) • 1) j) (Core.sum_blupWeight hK' _ j)
   have hd1 := Core.sum_blupWeight hK (τ2 • 1) j
   have he1 := Core.sum_blupWeight hK' ((τ2 - c) • 1) j
@@ -272,7 +272,7 @@ theorem linMse_pseudoTrue_le (hτ : 0 < τ2) (hρ : |ρ| < 1)
   simp only [Fin.sum_univ_two] at hd1 he1
   simp only [K, mulVec, dotProduct, Fin.sum_univ_two, Matrix.smul_apply, Matrix.one_apply,
     smul_eq_mul] at hfoc hquad ⊢
-  simp only [Core.linMse, mulVec, dotProduct, Fin.sum_univ_two, Matrix.smul_apply,
+  simp only [Core.predMse, mulVec, dotProduct, Fin.sum_univ_two, Matrix.smul_apply,
     Matrix.one_apply, smul_eq_mul, Pi.sub_apply]
   fin_cases j
   · simp at hfoc hquad ⊢
