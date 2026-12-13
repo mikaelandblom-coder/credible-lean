@@ -79,6 +79,18 @@ quadratic in $z$ whose coefficients are six second moments.
   Then $g(z - z^*)^2 \le 0$, so $(z - z^*)^2 = 0$.
 \end{proof}
 
+\begin{lemma}[The error at the vertex]\label{lem:errVar_bestZ}
+  \lean{Credibility.BlendMoments.errVar_bestZ}
+  \leanok
+  \uses{lem:errVar_eq}
+  $E(z^*) = E(0) - g\,z^{*2}$ (with $z^* = 0$ when $g = 0$, both sides are $E(0)$).
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_eq}
+  Lemma~\ref{lem:errVar_eq} at $z = 0$.
+\end{proof}
+
 \begin{definition}[Clipping, \eqth{34}]\label{def:clipZ}
   \lean{Credibility.BlendMoments.clipZ}
   \leanok

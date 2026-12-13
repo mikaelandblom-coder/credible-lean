@@ -68,6 +68,7 @@ which Appendix A does not list for §§3–8.
 - Not stated: `E(z*) = E(0) − g z*²` (it is `errVar_eq` at `z = 0`, one line) and the case
   `g = 0 ⇒ E(z) = E(0)`, which needs Cauchy–Schwarz on actual covariances and is false for
   arbitrary numbers. No listed declaration covers the `g = 0` sentence.
+- *Closed 2026-12-13:* `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²`). The `g = 0` case is still open.
 
 ### 5. Thm 4.2 best factor — article-stronger
 - `Core.gap_eq` (`Core/Core.lean:76`): `g = τ² + vⱼ − s²`; `Core.bestZ_eq` (`:81`): eq. (26);
@@ -79,6 +80,9 @@ which Appendix A does not list for §§3–8.
   (optimality is in the unlisted `Core.blendWeight_bestZ_optimal`, `Core.lean:1213`, with
   `b ≠ eⱼ`); (iii) "`μ̂ = μ̂ⱼ` a.s. if `b = eⱼ`" (a moment-layer statement; none listed).
   Suggest listing `blendWeight_bestZ_optimal` and `CoreMoments.mse_blend`.
+- *Closed 2026-12-13:* `Core.gap_nonneg`, `Core.gap_eq_zero_iff` (i, with `Kⱼⱼ = τ² + vⱼ`),
+  `Core.errVar_bestZ_eq` (ii, the error value; holds also at `g = 0` by Lean's `x/0 = 0`),
+  `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²` of Lemma 4.1). Still open: (iii).
 
 ### 6. Cor 4.3 equal covariances; Prop 4.4 converse — article-stronger (Cor), same (Prop)
 - `Core.b_eq_of_equalCov` (`Core.lean:274`) has the extra hypothesis `τ² ≠ 0` (it states
@@ -86,6 +90,8 @@ which Appendix A does not list for §§3–8.
 - `Core.bestZ_of_equalCov` (`:285`) has the **extra hypothesis `bⱼ ≠ 1`**; the article derives
   `b ≠ eⱼ` from `J ≥ 2`. No Lean statement of "`J ≥ 2 ⇒ b ≠ eⱼ`" here, nor of
   `s² = c + (Σ1/dᵢ)⁻¹`.
+- *Closed 2026-12-13:* `Core.invTotal_inv_of_equalCov` (`s² = c + (Σ1/dᵢ)⁻¹`, any `τ²`).
+  Still open: `J ≥ 2 ⇒ b ≠ eⱼ` (the `bⱼ ≠ 1` hypothesis).
 - Diagonal case: `b_of_diag` (`:203`), `bestZ_of_diag` (`:208`, with `J ≥ 2`): same.
 - Two-cohort bullet: `TwoCohorts.b1_eq_z` (`Core/TwoCohorts.lean:84`) needs both
   `Aⱼ ≠ 0` (= article's "neither at its singularity") and `ρ ≤ 1`; same.

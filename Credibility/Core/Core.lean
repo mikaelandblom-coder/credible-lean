@@ -115,6 +115,44 @@ theorem quadForm_single_sub_glsWeight [Nonempty J] (hK : K.PosDef) (j : J) :
   simp [Matrix.col]
   exact hs
 
+/-- Thm 4.2(i) of the article: `Var(μ̂ⱼ - μ̂) = τ² + vⱼ - s² ≥ 0` when `Kⱼⱼ = τ² + vⱼ`,
+since it is the quadratic form `(eⱼ - b)ᵀK(eⱼ - b)`. -/
+theorem gap_nonneg (hK : K.PosDef) (j : J) (hKjj : K j j = τ2 + v j) :
+    0 ≤ (moments K τ2 v j).gap := by
+  have : Nonempty J := ⟨j⟩
+  rw [gap_eq hK, ← hKjj, ← quadForm_single_sub_glsWeight hK]
+  simpa only [star_trivial] using hK.posSemidef.dotProduct_mulVec_nonneg (Pi.single j 1 - glsWeight K)
+
+/-- …and it vanishes exactly when the GLS weights put everything on cohort `j` (`b = eⱼ`),
+because `K` is positive definite. -/
+theorem gap_eq_zero_iff (hK : K.PosDef) (j : J) (hKjj : K j j = τ2 + v j) :
+    (moments K τ2 v j).gap = 0 ↔ glsWeight K = Pi.single j 1 := by
+  have : Nonempty J := ⟨j⟩
+  rw [gap_eq hK, ← hKjj, ← quadForm_single_sub_glsWeight hK]
+  constructor
+  · intro h0
+    by_contra hb
+    have := hK.dotProduct_mulVec_pos (x := Pi.single j 1 - glsWeight K)
+      (sub_ne_zero.mpr (Ne.symm hb))
+    simp only [star_trivial] at this
+    exact this.ne' h0
+  · intro hb
+    simp [hb]
+
+/-- Thm 4.2(ii) of the article: the error at the best factor,
+`E(zⱼ) = s² + τ² - 2bⱼτ² - (1 - bⱼ)²τ⁴/(τ² + vⱼ - s²)`. Lean's `x/0 = 0` makes it hold
+also when the gap vanishes (`zⱼ = 0` there). -/
+theorem errVar_bestZ_eq (hK : K.PosDef) (j : J) :
+    (moments K τ2 v j).errVar (moments K τ2 v j).bestZ
+      = (invTotal K)⁻¹ + τ2 - 2 * glsWeight K j * τ2
+        - (1 - glsWeight K j) ^ 2 * τ2 ^ 2 / (τ2 + v j - (invTotal K)⁻¹) := by
+  rw [BlendMoments.errVar_bestZ, bestZ_eq hK, gap_eq hK]
+  simp only [BlendMoments.errVar, moments]
+  by_cases hg : τ2 + v j - (invTotal K)⁻¹ = 0
+  · simp [hg]; ring
+  · field_simp
+    ring
+
 /-- Finding 17: the own-data weight is bounded. If `xᵀKx ≥ m‖x‖²` for all `x`
 (e.g. `m = λ_min(K)`), then `|zⱼ| ‖eⱼ - b‖ ≤ τ²/m`. The blend
 `zⱼμ̂ⱼ + (1 - zⱼ)μ̂ = μ̂ + zⱼ(eⱼ - b)·μ̂` therefore has bounded coefficients, in
@@ -279,6 +317,23 @@ theorem b_eq_of_equalCov (hK : K.PosDef) (hτ : τ2 ≠ 0) (c : ℝ)
   simp only [div_eq_mul_inv τ2, ← mul_sum]
   rw [mul_div_mul_left _ _ hτ, glsWeight, invTotal, hinv, dotProduct_smul,
     one_dotProduct, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_div_mul_left _ _ (inv_ne_zero hne)]
+
+/-- …and the portfolio variance is `s² = c + (Σᵢ 1/dᵢ)⁻¹` with `dᵢ = τ² + vᵢ - c`
+(Cor 4.3 of the article): the common covariance plus the variance of an
+inverse-variance mean of independent parts. -/
+theorem invTotal_inv_of_equalCov [Nonempty J] (hK : K.PosDef) (c : ℝ)
+    (hc : ∀ i j, i ≠ j → K i j = c) (hdiag : ∀ j, K j j = τ2 + v j)
+    (hd : ∀ j, τ2 + v j ≠ c) :
+    (invTotal K)⁻¹ = c + (∑ i, (τ2 + v i - c)⁻¹)⁻¹ := by
+  obtain ⟨hne, hinv⟩ := Kinv_one_of_equalCov hK c hc hdiag hd
+  set V := ∑ i, (τ2 + v i - c)⁻¹
+  have htot : invTotal K = (1 + c * V)⁻¹ * V := by
+    rw [invTotal, hinv, dotProduct_smul, one_dotProduct, smul_eq_mul]
+  have hV : V ≠ 0 := by
+    intro h0; have := invTotal_pos hK; rw [htot, h0, mul_zero] at this; exact lt_irrefl _ this
+  rw [htot, mul_inv, inv_inv]
+  field_simp
+  ring
 
 /-- …and then `zⱼ = τ²/(τ² + vⱼ - c)`, eq. (32) with `σ₁σ₂ρ` replaced by `c`.
 `bⱼ ≠ 1` rules out the `0/0` case. -/

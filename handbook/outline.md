@@ -29,6 +29,7 @@ page target is dropped: it is a reference, not a read.
 (Results proved since the last handbook update that may belong here.)
 - Finding 112 (2026-12-13): appendix "Findings" line: where the journal article states more than its Lean declarations (equality cases and `g = 0 ⇔ b = eⱼ`, `|ρ| < 1` in `TwoCohorts` against `ρ ∈ [−1,1]`, `bⱼ ≠ 1` in `bestZ_of_equalCov`, `Model.K_apply` fixed to inverse-variance weights); links `Core.bestZ_of_equalCov`, `TwoCohorts.gls_two`, `Model.K_apply`.
 - 2026-12-13: `invVarWeight_unique`, `glsWeight_unique` (the optimal weights are the only minimisers) and `glsWeight_excess` (`cᵀKc = s² + (c−b)ᵀK(c−b)`): a "unique" clause or second `\lean{}` on the entries at handbook.tex lines 163 and 177.
+- 2026-12-13: `Core.errVar_bestZ_eq` (error at the best factor, `s² + τ² − 2bⱼτ² − (1−bⱼ)²τ⁴/g`), `Core.gap_eq_zero_iff` (`g = 0 ⇔ b = eⱼ`) and `Core.invTotal_inv_of_equalCov` (`s² = c + (Σ1/dᵢ)⁻¹`): link or add where the handbook states the best factor and the equal-covariance case.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

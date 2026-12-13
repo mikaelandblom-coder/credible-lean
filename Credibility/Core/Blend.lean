@@ -87,6 +87,14 @@ theorem bestZ_unique (h : 0 < m.gap) {z : ℝ} (hz : m.errVar z ≤ m.errVar m.b
     exact (mul_eq_zero.mp h1).resolve_left h.ne'
   exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hsq)
 
+/-- The error at the vertex: `E(z*) = E(0) - g z*²`. With `g = 0` both sides are `E(0)`
+(Lean's `x/0 = 0` makes `bestZ = 0`), so no hypothesis is needed. -/
+theorem errVar_bestZ : m.errVar m.bestZ = m.errVar 0 - m.gap * m.bestZ ^ 2 := by
+  by_cases h : m.gap = 0
+  · simp [bestZ, h]
+  · have := m.errVar_eq h 0
+    linarith
+
 /-! ### Clipping `z` to `[0, 1]` (thesis eq. (34), PLAN G3) -/
 
 /-- `z` clipped to `[0, 1]`, as in eq. (34). -/

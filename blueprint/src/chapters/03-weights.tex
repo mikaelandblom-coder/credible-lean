@@ -276,6 +276,35 @@ $K \succ 0$, and takes the results of this section as corollaries.
   $L_{jj} - (L\bb)_j = (1-b_j)\tau^2$.
 \end{proof}
 
+\begin{theorem}[When the gap vanishes]\label{thm:Core_gap_eq_zero_iff}
+  \lean{Credibility.Core.gap_nonneg, Credibility.Core.gap_eq_zero_iff}
+  \leanok
+  \uses{def:Core.moments, lem:Core_gap_eq}
+  If $K$ is positive definite and $K_{jj} = \tau^2 + v_j$, then
+  $g_j = \tau^2 + v_j - s^2 \ge 0$, and $g_j = 0$ if and only if $b = e_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_gap_eq, lem:Core_quadForm_gap}
+  $g_j = (e_j - b)^\top K(e_j - b)$ (Lemmas~\ref{lem:Core_gap_eq}, \ref{lem:Core_quadForm_gap}),
+  which is $\ge 0$ and vanishes only for $e_j - b = 0$.
+\end{proof}
+
+\begin{theorem}[The error at the best factor]\label{thm:Core_errVar_bestZ_eq}
+  \lean{Credibility.Core.errVar_bestZ_eq}
+  \leanok
+  \uses{def:Core.moments, thm:Core_bestZ_eq}
+  If $K$ is positive definite, then
+  $E_j(z_j) = s^2 + \tau^2 - 2b_j\tau^2 - (1 - b_j)^2\tau^4/(\tau^2 + v_j - s^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_bestZ, thm:Core_bestZ_eq, lem:Core_gap_eq}
+  Lemma~\ref{lem:errVar_bestZ}: $E_j(0) = s^2 + \tau^2 - 2b_j\tau^2$ and
+  $g_j z_j^2 = (1 - b_j)^2\tau^4/g_j$ by Theorem~\ref{thm:Core_bestZ_eq} and
+  Lemma~\ref{lem:Core_gap_eq}.
+\end{proof}
+
 \begin{remark}[Finding 112]
   A review of the journal article against its Lean declarations (AI, 2026-12-13; statement
   review in \texttt{paper/journal/statement-check.md}) found no contradiction, but parts of the
@@ -284,10 +313,11 @@ $K \succ 0$, and takes the results of this section as corollaries.
   $J \ge 2$); \texttt{TwoCohorts} assumes $|\rho| < 1$ where the article says $\rho \in [-1,1]$;
   \texttt{Model.K\_apply} and \texttt{K\_posDef} fix the inverse-variance weights, while the article allows any
   weights summing to one (the proof uses only that sum). Parts stated only in the article, each argued in
-  its text (the equality cases of Lemma 3.1 and Theorem 3.2 and the identity $c^\top Kc = s^2 + (c-b)^\top K(c-b)$
-  have since been added: Theorems~\ref{thm:invVarWeight_unique}, \ref{thm:glsWeight_unique} and
-  Lemma~\ref{lem:glsWeight_excess}): $g = 0 \Leftrightarrow b = e_j$ and the error value in
-  Theorem~\ref{thm:Core_bestZ_eq}; the $s^2$ formula of the special cases; the equality $b = e_1 \Leftrightarrow \rho = \rho^*$,
+  its text (the equality cases of Lemma 3.1 and Theorem 3.2 and the identity $c^\top Kc = s^2 + (c-b)^\top K(c-b)$,
+  $g = 0 \Leftrightarrow b = e_j$ and the error value of Theorem 4.2, and the $s^2$ formula of Corollary 4.3
+  have since been added: Theorems~\ref{thm:invVarWeight_unique}, \ref{thm:glsWeight_unique},
+  \ref{thm:Core_gap_eq_zero_iff}, \ref{thm:Core_errVar_bestZ_eq} and
+  Lemmas~\ref{lem:glsWeight_excess}, \ref{lem:Core_invTotal_inv_of_equalCov}): the equality $b = e_1 \Leftrightarrow \rho = \rho^*$,
   $z_1 \in (0,1]$ and the $c_1$ formulas of the two-cohort chapter; the identity and uniqueness of the best correction and the ``only if'' half of the
   common-shift corollary (it needs the exact excess); the ``iff $J \ge 2$'' and $T = 1 \Rightarrow D = 0$ claims of the
   unbiased estimators; $V_{BF}$ of the Bornhuetter--Ferguson proposition. Different quantity, same value:
@@ -356,6 +386,19 @@ the rank-one part lies along $u$.
   \leanok
   \uses{lem:Core_Kinv_one_of_equalCov}
   $b = K^{-1}u/u^\top K^{-1}u = w/w_*$ and $z = \tau^2 w$.
+\end{proof}
+
+\begin{lemma}[The portfolio variance]\label{lem:Core_invTotal_inv_of_equalCov}
+  \lean{Credibility.Core.invTotal_inv_of_equalCov}
+  \leanok
+  \uses{lem:Core_Kinv_one_of_equalCov}
+  Under the same hypotheses ($\tau^2$ arbitrary), $s^2 = c + 1/w_*$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_Kinv_one_of_equalCov, lem:invTotal_pos}
+  $u^\top K^{-1}u = w_*/(1 + c\,w_*)$, which is positive, so $w_* \ne 0$ and
+  $s^2 = (1 + c\,w_*)/w_*$.
 \end{proof}
 
 \begin{theorem}\label{thm:Core_bestZ_of_equalCov}
