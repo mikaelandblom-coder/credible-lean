@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-413 papers: 83 full text, 217 abstract only, 82 not read, 31 not stated; 113 in references.tex.
+416 papers: 85 full text, 217 abstract only, 83 not read, 31 not stated; 113 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -98,6 +98,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Datta, Lahiri, Maiti & Lu | 1999 | §10d, §10h, §10bi | full text | yes |
 | Datta & Lahiri | 2000 | §10o, §10bt | full text | no |
 | Datta, Ghosh, Steorts & Maples | 2011 | §10ac, §10ak | not read | yes |
+| Davidian & Carroll | 1986 | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 | §10c, §10h | abstract only | no |
 | De Vylder | 1981 | §7b | not read | no |
 | De Vylder | 1982 | §10bb | not read | no |
@@ -349,6 +350,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Schäfer & Strimmer | 2005 | §1 | abstract only | no |
 | Searle | 1971 | §10l | not read | no |
 | Searle, Casella & McCulloch | 1992 | §10l | not read | no |
+| Searle | 1995 | §10h | full text | no |
 | Seber & Lee | 2003 | §10l | not read | no |
 | Senneret, Malevergne & Abry | 2016 | §10br | abstract only | no |
 | Shao | 1993 | §10ah | not read | no |
@@ -380,6 +382,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Taylor | 2003 | §10bm | full text | no |
 | Taylor | 2007 | §7a, §10ao | full text | no |
 | Taylor & Vu | 2021 | §10bn | full text | no |
+| Teunissen & Amiri-Simkooei | 2008 | §10h, §10l | full text | no |
 | Tibshirani & Tibshirani | 2009 | §10x | not read | no |
 | Tibshirani | 2015 | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | §10x | not read | no |

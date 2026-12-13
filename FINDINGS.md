@@ -2740,10 +2740,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the plug-in's first-order excess has a `g₃`-type term `∇wᵀCov(θ̂)∇w`, which is now available for any `K`
    linear in its parameters; the cross term `2E[AB]` needs instead `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's
    error vectors `u, v`, again `covQuad`, but the second form is not invariant, so its mean and `κ₃` terms stay.
-   **Known vs new (2026-12-13, abstracts only, see `studies/literature.md` "Variance components with time
-   correlation"):** known: the Gaussian form, the covariance of two quadratic forms with `κ₃`, `κ₄`, and that
-   locally best (MIVQUE) estimators need third and fourth moments (Rao & Kleffe 1988, probably ch. 11). Not
-   found in what was reachable: the assembled `H⁻¹ΓH⁻ᵀ` for MINQUE/Henderson III with `κ₃` and `β` removed by
-   invariance, and the per-source form; full texts not read, so call it "likely a corollary of Rao & Kleffe",
-   not "new".
+   **Known vs new (2026-12-13; `studies/literature.md` "Variance components with time correlation"):**
+   known: the sandwich itself, `Cov(σ̂) = N⁻¹MN⁻¹` with `M` from the covariance of `vh(ttᵀ)`, `t = Bᵀy`
+   invariant, for any distribution (Teunissen & Amiri-Simkooei 2008, *J. Geod.* 82, Cor. 2; MINQUE, BIQUE,
+   REML are special cases there), the Gaussian form, and the covariance of two quadratic forms with `κ₃`, `κ₄`.
+   New here: `Γ` written out for arbitrary fourth cumulants (they do so only for elliptical `t`), the
+   `κ₃`-free statement made explicit, the per-source form, and the Lean proof. Rao & Kleffe (1988) not read.
    **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself; a fitted `κ₄`.

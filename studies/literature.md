@@ -765,11 +765,40 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
     I-MINQUE for iid replications with "modest assumptions on the sampled distribution".
   - Textbook form of the fourth-moment variance of one or two quadratic forms: see the entry
     "Variance of a quadratic form beyond normality" (§ below; Atiqullah 1962, Searle 1971).
-  Verdict (as far as abstracts go): the *ingredients* are classical (`Cov` of two forms with `κ₃`, `κ₄`;
-  `QX = 0` kills the mean terms; Gaussian MINQUE variance); the *assembled statement* (arbitrary
-  index set, `H⁻¹ΓH⁻ᵀ`, `κ₃` absent for invariant forms, per-source `c₄ₛ(BᵀQₖB)ₛₛ` for independent
-  sources, in Lean) is not found in what was reachable. To settle: a Default chat with the Rao & Kleffe
-  book or the 1979 report attached by the owner (ch. 11 / the MIVQUE section).
+  - **Teunissen & Amiri-Simkooei (2008)**, "Least-squares variance component estimation", *J. Geodesy*
+    82, 65–82 (open copy supplied by the owner, read 2026-12-13). Model `E y = Ax`, `D y = Q₀ + Σₖ σₖQₖ`;
+    work with the misclosures `t = Bᵀy` (`BᵀA = 0`: invariance) and `y_vh = vh(ttᵀ)`; LS-VCE
+    `σ̂ = N⁻¹r`, `nₖₗ = vec(BᵀQₖB)ᵀ[D⁺ᵀW D⁺]vec(BᵀQₗB)`. **Corollary 2:** `E σ̂ = σ` and
+    `Q_σ̂σ̂ = N⁻¹MN⁻¹`, `M = A_vhᵀ W Q_vh W A_vh`, `Q_vh = D{vh(ttᵀ)}`, stated "for any probability
+    distribution". Corollary 3: `W = Q_vh⁻¹` gives the minimum-variance quadratic unbiased estimator,
+    needing the 2nd and 4th moments of `t` (Ex. 3: iid, `Var = (μ₄ − μ₂²)/m`). §5: elliptical `t`
+    (one kurtosis `κ`, Lemma 1 / eq. 47): `Cov(tᵢtⱼ, tₖtₗ) = (κ+1)(qᵢₖqⱼₗ + qⱼₖqᵢₗ) + κ qᵢⱼqₖₗ`, i.e. our
+    `κ₄ᵢⱼₖₗ = κ(qᵢⱼqₖₗ + qᵢₖqⱼₗ + qᵢₗqⱼₖ)` (checked: consistent with Finding 108's `Γ`). §7:
+    MINQUE, BIQUE and REML are LS-VCE with particular `W`.
+    **Relation to Finding 108:** their Corollary 2 is our sandwich `H⁻¹ΓH⁻ᵀ` (`N ↔ H`, `M ↔ Γ`) for
+    every invariant quadratic unbiased estimator, any distribution; `Γ` is left as the covariance
+    matrix of `vh(ttᵀ)`. Because `t = Bᵀy` has mean 0, `β` and odd moments never appear in it; they
+    do not expand `Q_vh` into `2 tr(…) + κ₄` beyond the elliptical case. **Used:** cite as the source
+    of the distribution-free sandwich; ours adds the explicit cumulant form for arbitrary `κ₄`
+    (not elliptical), the per-source `c₄ₛ` form, and the Lean proof.
+  - Searle (1995), "An overview of variance component estimation", *Metrika* 42, 215–230 (Cornell
+    report BU-1231-M, 1994, owner-supplied, read): ANOVA sampling variances are "very complicated"
+    even under normality; MINQUE "does not require normality"; MINQUE = first REML iterate. No variance
+    formula under non-normality. Context only.
+  - Rao (1971) page check: Teunissen & Amiri-Simkooei cite "Estimation of variance and covariance
+    components—MINQUE theory", *J. Multivar. Anal.* 1, 257–275, matching our citation above;
+    the MIVQUE paper is the other 1971 *J. Multivar. Anal.* 1 article (445–456, from memory).
+  - Not relevant here (owner-supplied, read 2026-12-13): Searle, *Linear Models for Unbalanced Data*,
+    corrigenda BU-983-MB (1997), a list of typos. Davidian & Carroll (1986), "Variance function
+    estimation" (UNC report, DTIC ADA174961; JASA 1987): heteroscedastic regression, pseudo-likelihood
+    vs squared/absolute residuals, iid errors with kurtosis `κ`; a reference for `VarianceFunction`
+    (the efficiency of variance-function fits depends on kurtosis), not for variance components.
+  Verdict: the distribution-free sandwich `Cov(θ̂) = H⁻¹ΓH⁻ᵀ` for invariant quadratic unbiased
+  estimators is **known** (Teunissen & Amiri-Simkooei 2008, Cor. 2; surely older in Rao & Kleffe 1988,
+  not read). **New here:** `Γ` written out as `2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄` with `κ₃` shown to vanish for
+  general (non-elliptical) fourth cumulants, the per-source form `Σₛ c₄ₛ(BᵀQₖB)ₛₛ(BᵀQₖ'B)ₛₛ`, and the
+  Lean proof. Rao & Kleffe (1988), ch. 11, still unread (would only move the date of "known").
+
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
   Used: the same fix-up for `γλλᵀ`, `C` (or damping, `OffDiagonal.lean`), which breaks
@@ -1045,7 +1074,7 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   variance, `2 tr(ACBC) + 4 (Am)ᵀC(Bm) + κ₃ terms + ΣAᵢⱼBₖₗκ₄ᵢⱼₖₗ`; the normal case is Searle (1971),
   *Linear Models*, ch. 2; no new derivation.
   Gaussian case: Searle (1971) §2.5; Searle, Casella & McCulloch (1992), App. S. MINQUE variance
-  with kurtosis: Rao & Kleffe (1988), probably ch. 11 (see "Variance components with time correlation"; not read). Products of forms via cumulants: Bao & Ullah
+  with kurtosis: Rao & Kleffe (1988), probably ch. 11 (not read); the distribution-free sandwich form is in Teunissen & Amiri-Simkooei (2008), see "Variance components with time correlation". Products of forms via cumulants: Bao & Ullah
   (https://eml.berkeley.edu/~webfac/bgraham/secnf/Ullah.pdf). Proposed use: `notes/fourth-moments.md`
   (one lemma for G1, G2, G4 and the `κ̂ⱼ` third-moment pieces), awaiting the owner.
 - Heavy tails (owner's question, 2026-11-22; from memory, standard). No variance function gives
