@@ -371,6 +371,58 @@ can occur, but not when. The following answers that.
   (Theorem~\ref{thm:two_bestZ_eq}) and $1 - b_1 = A/D$, with $D > 0$.
 \end{proof}
 
+\begin{theorem}[Two cohorts: when the portfolio weight is all on cohort 1]\label{thm:two_b1_eq_one_iff}
+  \lean{Credibility.TwoCohorts.b1_eq_one_iff}
+  \leanok
+  \uses{def:two, lem:D_pos}
+  If $\sigma_1, \sigma_2, \tau^2 > 0$ and $\rho \le 1$ then $b_1 = 1$ iff $\rho = \rho^*$,
+  i.e.\ $b = e_1$ exactly at the singularity.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $1 - b_1 = A_1/D$ with $A_1 = \tau^2 + \sigma_1^2 - \sigma_1\sigma_2\rho = \sigma_1\sigma_2(\rho^* - \rho)$ and $D > 0$.
+\end{proof}
+
+\begin{theorem}[Two cohorts: the error variance of the blend]\label{thm:two_s2_eq}
+  \lean{Credibility.TwoCohorts.s2_eq, Credibility.TwoCohorts.s2_le, Credibility.TwoCohorts.s2_eq_iff}
+  \leanok
+  \uses{def:two, lem:D_pos}
+  If $\sigma_1, \sigma_2, \tau^2 > 0$ and $\rho \le 1$ then
+  $s^2 = \tau^2 + \sigma_1^2 - A_1^2/D$, so $s^2 \le \tau^2 + \sigma_1^2$, with equality iff
+  $\rho = \rho^*$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Clear denominators ($D > 0$) and expand; the inequality is $A_1^2/D \ge 0$.
+\end{proof}
+
+\begin{theorem}[Two cohorts: $z_1 \in (0,1]$]\label{thm:z1_mem_Ioc_iff}
+  \lean{Credibility.TwoCohorts.z1_mem_Ioc_iff}
+  \leanok
+  \uses{thm:z1_eq}
+  If $\sigma_1, \sigma_2, \tau^2 > 0$ and $\rho \ne \rho^*$, then
+  $\tau^2/A_1 \in (0, 1]$ iff $\rho\sigma_2 \le \sigma_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If $\rho\sigma_2 \le \sigma_1$ then $A_1 \ge \tau^2 > 0$. Conversely $\tau^2/A_1 > 0$ forces $A_1 > 0$,
+  and $\tau^2/A_1 \le 1$ gives $\sigma_1^2 \ge \sigma_1\sigma_2\rho$.
+\end{proof}
+
+\begin{theorem}[Two cohorts: the own-data weight $c_1$]\label{thm:two_blendWeight_eq}
+  \lean{Credibility.TwoCohorts.blendWeight_eq, Credibility.TwoCohorts.one_lt_blendWeight_iff}
+  \leanok
+  \uses{thm:two_blend_continuous, thm:two_bestZ_eq}
+  If $|\rho| < 1$ and $\rho \ne \rho^*$, then $c_1 = b_1 + z_1(1 - b_1) = (\tau^2 + A_2)/D
+  = 1 - \sigma_1(\sigma_1 - \rho\sigma_2)/D$, and $c_1 > 1$ iff $\sigma_1 < \rho\sigma_2$
+  (whether or not $\rho < \rho^*$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:two_blend_continuous, lem:D_pos}
+  $z_1(1 - b_1) = \tau^2/D$ and $b_1 = A_2/D$; then $1 - c_1 = (A_1 - \tau^2)/D = \sigma_1(\sigma_1 - \rho\sigma_2)/D$ with $D > 0$.
+\end{proof}
+
 \begin{lemma}[The gap variance as a quadratic form]\label{lem:Core_quadForm_gap}
   \lean{Credibility.Core.quadForm_single_sub_glsWeight}
   \leanok

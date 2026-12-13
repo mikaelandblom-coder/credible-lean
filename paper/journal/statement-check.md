@@ -116,7 +116,7 @@ which Appendix A does not list for §§3–8.
 - (c): paper only (as disclosed). Note "the factor in (a) is exactly `1/(1−r²)`" means the
   bound, not the attained loss; wording could say "the bound".
 
-### 8. Thm 5.1 two cohorts; Prop 5.2 smooth blend — article-stronger
+### 8. Thm 5.1 two cohorts; Prop 5.2 smooth blend — article-stronger (parts now in Lean, 2026-12-13: see Update)
 - Range of `ρ`: the article states `ρ ∈ [−1, 1]`; `TwoCohorts.gls_two` (`TwoCohorts.lean:37`),
   `bestZ_eq` (`:119`) and `bestZ_mul_one_sub_b1` (`:132`) assume **`|ρ| < 1`**. At `ρ = ±1`
   `K` is still positive definite (`τ² > 0`), so (i), (ii) and Prop 5.2 at
@@ -129,7 +129,8 @@ which Appendix A does not list for §§3–8.
 - (iv): `singularity_reachable_iff` (`:160`) states `ρ* ≤ 1 ⇔ (1+κ₁)²/κ₁ ≤ κ₂` (`κ = σ²/τ²`),
   equivalent to the article's `τ²+σ₁² ≤ σ₁σ₂` (comment in the proof, not a declaration).
   "`z₁ > 1` needs `σ₁ < σ₂`": not stated (trivial).
-- Prop 5.2: only `z₁(1−b₁) = τ²/D` is in Lean. Not stated: `c₁ = (τ²+A₂)/D = 1 − σ₁(σ₁−ρσ₂)/D`,
+- **Update 2026-12-13:** added `b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff` (all `ρ ≤ 1`), `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff` (`|ρ| < 1`); `g₁ = A₁²/D` itself is only via `s2_eq`. Open: `|ρ| = 1`, the limit.
+- Prop 5.2 (before the update): only `z₁(1−b₁) = τ²/D` was in Lean. Not stated: `c₁ = (τ²+A₂)/D = 1 − σ₁(σ₁−ρσ₂)/D`,
   "`c₁ > 1 ⇔ σ₁ < ρσ₂`", and the limit (disclosed as paper only).
 
 ### 9. Thm 5.3 own-data weight; Prop 5.4 clipping — article-stronger (Thm), same (Prop)

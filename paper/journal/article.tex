@@ -1551,13 +1551,13 @@ Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:range}: when the factor leaves $[0,1]$}}\\
 Theorem~\ref{thm:two} (two cohorts) &
   (i) \ld{TwoCohorts.D_pos}, \ld{TwoCohorts.gls_two}; (ii) \ld{TwoCohorts.z1_eq};
-  (iii) \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff}.
-  The Lean statements assume $|\rho| < 1$ (the article: $\rho \in [-1,1]$). Paper only: $b = e_1 \Leftrightarrow \rho = \rho^*$
-  and $z_1 \in (0,1]$ \\
+  also \ld{TwoCohorts.b1_eq_one_iff} ($b = e_1 \Leftrightarrow \rho = \rho^*$), \ld{TwoCohorts.s2_eq}, \ld{TwoCohorts.s2_le}, \ld{TwoCohorts.s2_eq_iff};
+  (iii) \ld{TwoCohorts.z1_mem_Ioc_iff}, \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff}.
+  The Lean statements of (ii) and (iii) assume $|\rho| < 1$ where needed (the article: $\rho \in [-1,1]$) \\
 Proposition~\ref{prop:smooth} (smooth blend) &
-  \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formula for $c_1$ follows with \ld{TwoCohorts.gls_two}). The last
-  sentence, the limit at $\rho^*$, uses continuity of $K \mapsto d^*$ and is proved on paper only. Paper only too: the
-  formulas for $c_1$ and $c_1 > 1$ \\
+  \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formulas for $c_1$ and $c_1 > 1$:
+  \ld{TwoCohorts.blendWeight_eq}, \ld{TwoCohorts.one_lt_blendWeight_iff}). The last
+  sentence, the limit at $\rho^*$, uses continuity of $K \mapsto d^*$ and is proved on paper only \\
 Definition~\ref{def:own}, Theorem~\ref{thm:c} (own-data weight) &
   \ld{Core.abs_bestZ_mul_norm_le}, \ld{Core.abs_bestZ_mul_one_sub_le}, and with eigenvalues
   \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}.

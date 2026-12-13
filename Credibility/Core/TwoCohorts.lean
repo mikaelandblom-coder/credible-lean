@@ -139,6 +139,19 @@ theorem bestZ_mul_one_sub_b1 (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ 
   field_simp
   rw [D]; ring
 
+/-- Thm 5.1(i), "`b = e₁` exactly when `ρ = ρ*`": `1 - b₁ = A₁/D` with
+`A₁ = σ₁σ₂(ρ* - ρ)`, so the portfolio weight is all on cohort 1 iff `ρ = ρ*`
+(then `b₂ = 1 - b₁ = 0`). -/
+theorem b1_eq_one_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1) :
+    b1 σ1 σ2 τ2 ρ = 1 ↔ ρ = (τ2 + σ1 ^ 2) / (σ1 * σ2) := by
+  have hD := (D_pos h1 h2 hτ hρ).ne'
+  have h1b : 1 - b1 σ1 σ2 τ2 ρ = (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ) / D σ1 σ2 τ2 ρ := by
+    rw [b1, eq_div_iff hD, sub_mul, div_mul_cancel₀ _ hD, D]; ring
+  rw [eq_div_iff (mul_pos h1 h2).ne', ← sub_eq_zero (a := b1 σ1 σ2 τ2 ρ),
+    ← neg_eq_zero, neg_sub, h1b, div_eq_zero_iff]
+  simp only [hD, or_false]
+  constructor <;> intro h <;> linarith
+
 /-- Bühlmann–Straub is recovered at `ρ = 0`: `z₁ = τ²/(τ² + σ₁²)`. -/
 theorem z1_rho_zero (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) :
     (Core.moments (K σ1 σ2 τ2 0) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ = τ2 / (τ2 + σ1 ^ 2) := by
@@ -190,6 +203,88 @@ theorem z1_gt_one_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (_hτ : 0 < τ2)
   constructor
   · intro h; nlinarith
   · intro h; nlinarith
+
+/-- Thm 5.1(i): `s² = τ² + σ₁² - A₁²/D`, so `s² ≤ τ² + σ₁²` with equality iff `ρ = ρ*`
+(equivalently `b = e₁`, `b1_eq_one_iff`). -/
+theorem s2_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1) :
+    s2 σ1 σ2 τ2 ρ = τ2 + σ1 ^ 2 - (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ) ^ 2 / D σ1 σ2 τ2 ρ := by
+  have hD := (D_pos h1 h2 hτ hρ).ne'
+  rw [s2]
+  field_simp
+  unfold D; ring
+
+theorem s2_le (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1) :
+    s2 σ1 σ2 τ2 ρ ≤ τ2 + σ1 ^ 2 := by
+  rw [s2_eq h1 h2 hτ hρ]
+  have := div_nonneg (sq_nonneg (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ)) (D_pos h1 h2 hτ hρ).le
+  linarith
+
+theorem s2_eq_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1) :
+    s2 σ1 σ2 τ2 ρ = τ2 + σ1 ^ 2 ↔ ρ = (τ2 + σ1 ^ 2) / (σ1 * σ2) := by
+  have hD := D_pos h1 h2 hτ hρ
+  rw [s2_eq h1 h2 hτ hρ, eq_div_iff (mul_pos h1 h2).ne']
+  constructor
+  · intro h
+    have : (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ) ^ 2 / D σ1 σ2 τ2 ρ = 0 := by linarith
+    rw [div_eq_zero_iff] at this
+    rcases this with h | h
+    · nlinarith [pow_eq_zero_iff (two_ne_zero) |>.1 h]
+    · exact absurd h hD.ne'
+  · intro h
+    have : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ = 0 := by linarith
+    rw [this]; simp
+
+/-- Thm 5.1(iii), the first equivalence: away from the singularity,
+`z₁ ∈ (0, 1]` iff `ρσ₂ ≤ σ₁`. (`z1_neg_iff` and `z1_gt_one_iff` give the other two.) -/
+theorem z1_mem_Ioc_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2)
+    (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
+    τ2 / (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ) ∈ Set.Ioc (0 : ℝ) 1 ↔ ρ * σ2 ≤ σ1 := by
+  rw [Set.mem_Ioc]
+  constructor
+  · rintro ⟨hpos, hle⟩
+    have hden : 0 < τ2 + σ1 ^ 2 - σ1 * σ2 * ρ := (div_pos_iff_of_pos_left hτ).1 hpos
+    rw [div_le_one hden] at hle
+    by_contra h
+    push Not at h
+    nlinarith [mul_lt_mul_of_pos_left h h1]
+  · intro h
+    have hden : τ2 ≤ τ2 + σ1 ^ 2 - σ1 * σ2 * ρ := by nlinarith [mul_le_mul_of_nonneg_left h h1.le]
+    have hpos : 0 < τ2 + σ1 ^ 2 - σ1 * σ2 * ρ := lt_of_lt_of_le hτ hden
+    exact ⟨div_pos hτ hpos, (div_le_one hpos).2 hden⟩
+
+/-- Prop 5.2, the two formulas for `c₁ = b₁ + z₁(1 - b₁)`, the weight of `μ̂₁` in the
+best blend: `c₁ = (τ² + A₂)/D = 1 - σ₁(σ₁ - ρσ₂)/D`, `A₂ = τ² + σ₂² - σ₁σ₂ρ`. -/
+theorem blendWeight_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+    (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
+    b1 σ1 σ2 τ2 ρ + (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
+        * (1 - b1 σ1 σ2 τ2 ρ)
+      = (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ
+    ∧ (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ
+      = 1 - σ1 * (σ1 - ρ * σ2) / D σ1 σ2 τ2 ρ := by
+  have hD := (D_pos h1 h2 hτ (abs_lt.1 hρ).2.le).ne'
+  refine ⟨?_, ?_⟩
+  · rw [add_comm, bestZ_mul_one_sub_b1 h1 h2 hτ hρ hsing, b1]
+    field_simp
+    ring
+  · rw [eq_sub_iff_add_eq, ← add_div, div_eq_one_iff_eq hD]
+    unfold D; ring
+
+/-- Prop 5.2, "`c₁ > 1` iff `σ₁ < ρσ₂`", whether or not `ρ < ρ*`. -/
+theorem one_lt_blendWeight_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+    (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
+    1 < b1 σ1 σ2 τ2 ρ + (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
+        * (1 - b1 σ1 σ2 τ2 ρ) ↔ σ1 < ρ * σ2 := by
+  have hDpos := D_pos h1 h2 hτ (abs_lt.1 hρ).2.le
+  rw [(blendWeight_eq h1 h2 hτ hρ hsing).1.trans (blendWeight_eq h1 h2 hτ hρ hsing).2]
+  have : σ1 * (σ1 - ρ * σ2) / D σ1 σ2 τ2 ρ < 0 ↔ σ1 * (σ1 - ρ * σ2) < 0 := by
+    rw [div_lt_iff₀ hDpos, zero_mul]
+  constructor
+  · intro h
+    have := this.1 (by linarith)
+    nlinarith
+  · intro h
+    have := this.2 (by nlinarith)
+    linarith
 
 /-! ### Bühlmann–Straub fitted on two correlated cohorts (Finding 49) -/
 
