@@ -576,28 +576,53 @@ theorem mul_bestBalancedC (φ u b : J → ℝ) (m : J → BlendMoments) (hφ : �
     · rw [pow_eq_zero_iff two_ne_zero |>.mp h0, mul_zero]
   · rw [bestBalancedC, mul_div_cancel₀ _ h]
 
+/-- The weighted loss `Σⱼ φⱼ MSEⱼ(zⱼ)` is a mean squared error (`predMse`) in the factors `z`:
+metric `diag(φⱼ Var(μ̂ⱼ - μ̂))`, vertex `zⱼ*`. So a restriction on the `z`s is a restricted class. -/
+theorem sum_errVar_eq_predMse (φ : J → ℝ) (m : J → BlendMoments) (hg : ∀ j, (m j).gap ≠ 0)
+    (z : J → ℝ) :
+    ∑ j, φ j * (m j).errVar (z j)
+      = predMse (diagonal fun j => φ j * (m j).gap) (fun j => φ j * (m j).gap * (m j).bestZ)
+          (∑ j, φ j * ((m j).errVar (m j).bestZ + (m j).gap * (m j).bestZ ^ 2)) z := by
+  have h : ∀ j, φ j * (m j).errVar (z j) = z j * (φ j * (m j).gap * z j)
+      - 2 * (z j * (φ j * (m j).gap * (m j).bestZ))
+      + φ j * ((m j).errVar (m j).bestZ + (m j).gap * (m j).bestZ ^ 2) := fun j => by
+    rw [(m j).errVar_eq (hg j)]; ring
+  simp only [h, sum_add_distrib, sum_sub_distrib, ← mul_sum, predMse, dotProduct, mulVec_diagonal]
+
 omit [DecidableEq J] in
 /-- **The best balanced blend** (PLAN G7). Among all blends `zⱼμ̂ⱼ + (1 - zⱼ)Σᵢbᵢμ̂ᵢ`
 with `Σbⱼ = 1` that are balanced for the weights `uⱼ ≠ 0`, the factors
 `zⱼ = 1 - c*·bⱼ/uⱼ` with `c* = bestBalancedC` are balanced and minimise the weighted
 loss `Σⱼ φⱼ MSEⱼ(zⱼ)` (`φⱼ ≥ 0`, each `Var(μ̂ⱼ - μ̂) > 0`). The moments `m j` are
-arbitrary, so correlated cohorts are covered. -/
+arbitrary, so correlated cohorts are covered. The balanced factors are the one-direction family
+`1 - c·(b/u)` of `sum_errVar_eq_predMse`, and `c*` solves its normal equation
+(`Core.predMse_add_smul_eq_add`). -/
 theorem bestBalanced_optimal (φ u b : J → ℝ) (m : J → BlendMoments) (hb : ∑ j, b j = 1)
     (hu : ∀ j, u j ≠ 0) (hφ : ∀ j, 0 ≤ φ j) (hg : ∀ j, 0 < (m j).gap) :
     Balanced u (balancedZ u b (bestBalancedC φ u b m)) b ∧
       ∀ z, Balanced u z b →
         ∑ j, φ j * (m j).errVar (balancedZ u b (bestBalancedC φ u b m) j)
           ≤ ∑ j, φ j * (m j).errVar (z j) := by
+  classical
   refine ⟨(balanced_iff_balancedZ _ _ _ hb hu).mpr ⟨_, rfl⟩, fun z hz => ?_⟩
   obtain ⟨c, rfl⟩ := (balanced_iff_balancedZ _ _ _ hb hu).mp hz
-  have hg0 : ∀ j, (m j).gap ≠ 0 := fun j => (hg j).ne'
-  rw [sum_errVar_balancedZ φ u b m hg0, sum_errVar_balancedZ φ u b m hg0]
-  have hS := mul_bestBalancedC φ u b m hφ hg
-  have hS2 : 0 ≤ ∑ j, φ j * (m j).gap * (b j / u j) ^ 2 := sum_nonneg fun j _ =>
-    mul_nonneg (mul_nonneg (hφ j) (hg j).le) (sq_nonneg _)
-  -- The difference is `S₂(c - c*)² ≥ 0`.
-  rw [← hS]
-  nlinarith [mul_nonneg hS2 (sq_nonneg (c - bestBalancedC φ u b m))]
+  have hz : ∀ c, balancedZ u b c = (fun _ => 1) + c • fun j => -(b j / u j) := fun c => by
+    funext j; simp only [balancedZ, Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+  rw [sum_errVar_eq_predMse φ m fun j => (hg j).ne', sum_errVar_eq_predMse φ m fun j => (hg j).ne',
+    hz, hz, predMse_add_smul_eq_add (isHermitian_diagonal _) _ _ _ _ ?_ c]
+  · have : 0 ≤ (fun j => -(b j / u j)) ⬝ᵥ ((diagonal fun j => φ j * (m j).gap) *ᵥ
+        fun j => -(b j / u j)) := by
+      simp only [dotProduct, mulVec_diagonal]
+      refine sum_nonneg fun j _ => ?_
+      have h := mul_nonneg (mul_nonneg (hφ j) (hg j).le) (sq_nonneg (b j / u j))
+      convert h using 1; ring
+    exact le_add_of_nonneg_right (mul_nonneg (sq_nonneg _) this)
+  · have hS := mul_bestBalancedC φ u b m hφ hg
+    simp only [dotProduct, mulVec_diagonal, Pi.add_apply, Pi.sub_apply, Pi.smul_apply,
+      smul_eq_mul] at hS ⊢
+    rw [← sub_eq_zero] at hS
+    rw [← hS, sum_mul, ← sum_sub_distrib]
+    exact sum_congr rfl fun j _ => by ring
 
 omit [DecidableEq J] in
 /-- **The cost of balance**: when `S₂ = Σφⱼgⱼ(bⱼ/uⱼ)² ≠ 0`, the best balanced blend loses
@@ -704,23 +729,30 @@ theorem bestCorrection_optimal (φ u mse κ : J → ℝ) (V : ℝ) (hφ : ∀ j,
       ⟨j, mem_univ j, div_pos (by positivity) (hφ j)⟩
   have h1 := sum_mul_bestCorrectionC φ u κ hV.ne' hS.ne'
   refine ⟨h1, fun c hc => ?_⟩
+  classical
   set cs := bestCorrectionC φ u κ V
-  obtain ⟨lam, hlam⟩ : ∃ lam, lam = (V + ∑ i, u i * κ i) / (∑ i, u i ^ 2 / φ i) := ⟨_, rfl⟩
-  -- First-order condition: `φⱼ(κⱼ + Vcⱼ*) = λuⱼ`.
-  have hfoc : ∀ j, φ j * (κ j + V * cs j) = lam * u j := fun j => by
+  -- The loss is `predMse` with metric `V diag φ` and target covariances `-φκ`.
+  have hL : ∀ c, correctionLoss φ mse κ V c = predMse (diagonal fun j => V * φ j)
+      (fun j => -(φ j * κ j)) (∑ j, φ j * mse j) c := fun c => by
+    simp only [correctionLoss, predMse, dotProduct, mulVec_diagonal, mul_sum, ← sum_sub_distrib,
+      ← sum_add_distrib]
+    exact sum_congr rfl fun j _ => by ring
+  -- First-order condition: `Vφⱼcⱼ* + φⱼκⱼ = λuⱼ`, `λ = (V + Σᵢuᵢκᵢ)/Σᵢ(uᵢ²/φᵢ)`.
+  have hfoc : (diagonal fun j => V * φ j) *ᵥ cs - (fun j => -(φ j * κ j))
+      = replicateCol Unit u *ᵥ fun _ => (V + ∑ i, u i * κ i) / (∑ i, u i ^ 2 / φ i) := by
+    funext j
     have := (hφ j).ne'
-    simp only [cs, bestCorrectionC, ← hlam]
+    rw [Pi.sub_apply, mulVec_diagonal]
+    simp only [cs, bestCorrectionC, mulVec, dotProduct, replicateCol_apply, univ_unique,
+      sum_singleton]
     field_simp
     ring
-  have hsplit : correctionLoss φ mse κ V c = correctionLoss φ mse κ V cs
-      + V * ∑ j, φ j * (c j - cs j) ^ 2
-      + 2 * lam * (∑ j, u j * c j - ∑ j, u j * cs j) := by
-    simp only [correctionLoss, mul_sum, ← sum_sub_distrib, ← sum_add_distrib]
-    exact sum_congr rfl fun j _ => by linear_combination (2 * (c j - cs j)) * hfoc j
-  rw [hsplit, hc, h1, sub_self, mul_zero, add_zero]
-  have : 0 ≤ ∑ j, φ j * (c j - cs j) ^ 2 :=
-    sum_nonneg fun j _ => mul_nonneg (hφ j).le (sq_nonneg _)
-  nlinarith
+  rw [hL, hL, predMse_eq_add_of_normal (isHermitian_diagonal _) _ _ _ hfoc (d := c)
+    (by funext _; simp only [mulVec, dotProduct, transpose_apply, replicateCol_apply]; rw [hc, h1])]
+  have : 0 ≤ (c - cs) ⬝ᵥ ((diagonal fun j => V * φ j) *ᵥ (c - cs)) := by
+    simp only [dotProduct, mulVec_diagonal]
+    exact sum_nonneg fun j _ => by nlinarith [mul_pos hV (hφ j), sq_nonneg ((c - cs) j)]
+  linarith
 
 omit [DecidableEq J] in
 /-- **The common shift is the best balanced correction** when the loss weights are the

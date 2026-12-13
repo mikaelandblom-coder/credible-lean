@@ -101,9 +101,9 @@ which is Bühlmann--Straub.
 
 \begin{theorem}[The best balanced blend]\label{thm:Core_bestBalanced}
   \lean{Credibility.Core.sum_errVar_balancedZ, Credibility.Core.mul_bestBalancedC,
-        Credibility.Core.bestBalanced_optimal}
+        Credibility.Core.sum_errVar_eq_predMse, Credibility.Core.bestBalanced_optimal}
   \leanok
-  \uses{lem:Core_balanced_line, lem:errVar_eq}
+  \uses{lem:Core_balanced_line, lem:errVar_eq, thm:Blup_affine}
   Let $\sum_j b_j = 1$, $u_j \ne 0$, $\varphi_j \ge 0$ and $g_j > 0$. Then
   $z(c^*)$ is balanced for $u$, and among all blends balanced for $u$ it
   minimises $\sum_j\varphi_j\,\mathrm{MSE}_j(z_j)$, for any (correlated)
@@ -111,12 +111,15 @@ which is Bühlmann--Straub.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Core_balanced_line, lem:errVar_eq}
-  By Lemma~\ref{lem:errVar_eq},
+  \uses{lem:Core_balanced_line, lem:errVar_eq, thm:Blup_affine}
+  By Lemma~\ref{lem:errVar_eq}, $\sum_j\varphi_j\mathrm{MSE}_j(z_j)$ is $\mathrm{mse}(z)$ for the
+  metric $\mathrm{diag}(\varphi_jg_j)$ with vertex $z^*$, and the balanced factors are the
+  one-direction family $z(c) = 1 - c\,a$, $a_j = b_j/u_j$: a restricted class
+  (Theorem~\ref{thm:Blup_affine}). Its normal equation is $S_2c^* = S_1$ with
+  $S_1 = \sum\varphi g(1 - z^*)a$, $S_2 = \sum\varphi g a^2 \ge 0$; it always holds (if $S_2 = 0$
+  every term of $S_1$ vanishes), so the excess over $c^*$ is $S_2(c - c^*)^2 \ge 0$. Expanded,
   $\sum_j\varphi_j\mathrm{MSE}_j(z_j(c)) = \sum_j\varphi_j\mathrm{MSE}_j(z_j^*) + S_0 - 2cS_1 + c^2S_2$
-  with $S_0 = \sum\varphi g(1 - z^*)^2$, $S_1 = \sum\varphi g(1 - z^*)a$,
-  $S_2 = \sum\varphi g a^2 \ge 0$. Always $S_2c^* = S_1$ (if $S_2 = 0$ every
-  term of $S_1$ vanishes), so the excess over $c^*$ is $S_2(c - c^*)^2 \ge 0$.
+  with $S_0 = \sum\varphi g(1 - z^*)^2$ (used for the cost below).
 \end{proof}
 
 \begin{corollary}[The cost of balance]\label{cor:Core_bestBalanced_cost}
@@ -175,16 +178,19 @@ which is Bühlmann--Straub.
 \begin{theorem}[The best balanced correction (Wang--Fuller--Qu)]\label{thm:Core_bestCorrection}
   \lean{Credibility.Core.sum_mul_bestCorrectionC, Credibility.Core.bestCorrection_optimal}
   \leanok
-  \uses{def:Core_imbalance}
+  \uses{def:Core_imbalance, lem:Blup_pythagoras}
   Let $\varphi_j > 0$, $V > 0$ and some $u_j \ne 0$. Then
   $\sum_j u_jc_j^* = 1$ (so $\theta^*$ is balanced), and among all balanced
   corrections ($\sum_j u_jc_j = 1$) $c^*$ minimises the loss.
 \end{theorem}
 \begin{proof}
   \leanok
-  Each term is a parabola in $c_j$ and $\varphi_j(\kappa_j + Vc_j^*) = \lambda u_j$. So
-  the loss of $c$ is the loss of $c^*$ plus $V\sum_j\varphi_j(c_j - c_j^*)^2$ plus
-  $2\lambda\sum_j u_j(c_j - c_j^*) = 0$.
+  \uses{lem:Blup_pythagoras}
+  The loss is $\mathrm{mse}(c)$ for the metric $V\,\mathrm{diag}\,\varphi$ and target covariances
+  $-\varphi\kappa$, and the balance constraint is the design $X = u$. The first-order condition
+  $\varphi_j(\kappa_j + Vc_j^*) = \lambda u_j$ puts $Kc^* - \ell$ in the column space of $u$, so by
+  Lemma~\ref{lem:Blup_pythagoras} the loss of $c$ is the loss of $c^*$ plus
+  $V\sum_j\varphi_j(c_j - c_j^*)^2$.
 \end{proof}
 
 \begin{corollary}[The common shift]\label{cor:Core_commonShift}

@@ -1,5 +1,4 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
+import Credibility.Blup
 
 /-!
 # The best credibility factor (thesis §2.1.1, eqs. (6)–(7))
@@ -44,15 +43,33 @@ def gap : ℝ := m.varPortfolio - 2 * m.covEst + m.varCohort
 noncomputable def bestZ : ℝ :=
   (m.varPortfolio - m.covEst + m.covCohortTarget - m.covPortfolioTarget) / m.gap
 
-/-- `errVar` is a parabola with its vertex at `bestZ`. -/
+/-- `Var` of the two estimates `(μ̂ⱼ, μ̂)`. -/
+def covMat : Matrix (Fin 2) (Fin 2) ℝ := !![m.varCohort, m.covEst; m.covEst, m.varPortfolio]
+
+/-- Their covariances with the target `μⱼ`. -/
+def covTarget : Fin 2 → ℝ := ![m.covCohortTarget, m.covPortfolioTarget]
+
+/-- Eq. (6) is the mean squared error (`Core.predMse`) of the weights
+`(z, 1 - z) = (0, 1) + z(1, -1)` on `(μ̂ⱼ, μ̂)`: the blends are a one-direction family. -/
+theorem errVar_eq_predMse (z : ℝ) :
+    m.errVar z = Core.predMse m.covMat m.covTarget m.varTarget (![0, 1] + z • ![1, -1]) := by
+  simp [errVar, Core.predMse, covMat, covTarget, dotProduct, Matrix.mulVec, Fin.sum_univ_two]
+  ring
+
+/-- `errVar` is a parabola with its vertex at `bestZ`: eq. (7) solves the normal equation of the
+family of blends (`Core.predMse_add_smul_eq_add`), and its curvature is `Var(μ̂ⱼ - μ̂)`. -/
 theorem errVar_eq (h : m.gap ≠ 0) (z : ℝ) :
     m.errVar z = m.errVar m.bestZ + m.gap * (z - m.bestZ) ^ 2 := by
   have hb : m.gap * m.bestZ =
       m.varPortfolio - m.covEst + m.covCohortTarget - m.covPortfolioTarget := by
     unfold bestZ; field_simp
-  unfold errVar
-  unfold gap at hb ⊢
-  linear_combination (2 * (z - m.bestZ)) * hb
+  have hK : m.covMat.IsHermitian := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [covMat]
+  rw [m.errVar_eq_predMse, m.errVar_eq_predMse,
+    Core.predMse_add_smul_eq_add hK _ _ _ _ (ts := m.bestZ) ?_ z]
+  · simp [gap, covMat, dotProduct, Matrix.mulVec, Fin.sum_univ_two]; ring
+  · simp [covMat, covTarget, dotProduct, Matrix.mulVec, Fin.sum_univ_two]
+    unfold gap at hb; linear_combination hb
 
 /-- Eq. (7) is optimal whenever `Var(μ̂ⱼ - μ̂) > 0`. -/
 theorem bestZ_optimal (h : 0 < m.gap) (z : ℝ) : m.errVar m.bestZ ≤ m.errVar z := by

@@ -30,17 +30,31 @@ quadratic in $z$ whose coefficients are six second moments.
   the general credibility factor \eqth{7}.
 \end{definition}
 
+\begin{lemma}[The blends are a one-direction family]\label{lem:errVar_predMse}
+  \lean{Credibility.BlendMoments.covMat, Credibility.BlendMoments.covTarget,
+        Credibility.BlendMoments.errVar_eq_predMse}
+  \leanok
+  \uses{def:errVar, def:Blup}
+  With $K$ the covariance of $(\hmu_j, \hmu)$ and $\ell$ their covariances with $\mu_j$,
+  $E(z) = \mathrm{mse}(d_0 + z a)$ with $d_0 = (0, 1)$, $a = (1, -1)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand both sides.
+\end{proof}
+
 \begin{lemma}[Vertex form]\label{lem:errVar_eq}
   \lean{Credibility.BlendMoments.errVar_eq}
   \leanok
-  \uses{def:bestZ}
+  \uses{def:bestZ, lem:errVar_predMse, thm:Blup_affine}
   If $g \neq 0$ then $E(z) = E(z^*) + g\,(z - z^*)^2$ for all $z$.
 \end{lemma}
 \begin{proof}
   \leanok
-  Both sides are quadratics in $z$ with leading coefficient $g$; since
-  $g z^*$ equals the numerator of $z^*$, their linear and constant terms
-  agree too.
+  \uses{def:bestZ, lem:errVar_predMse, thm:Blup_affine}
+  Restricted classes (Theorem~\ref{thm:Blup_affine}) with one direction $a$
+  (Lemma~\ref{lem:errVar_predMse}): $a^TKa = g$, and $g z^*$ equals the numerator of $z^*$, which
+  is the normal equation $a^T(K(d_0 + z^*a) - \ell) = 0$.
 \end{proof}
 
 \begin{theorem}[Eq.\ (7) is optimal]\label{thm:bestZ_optimal}

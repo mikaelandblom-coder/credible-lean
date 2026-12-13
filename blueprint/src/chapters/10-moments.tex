@@ -1098,15 +1098,16 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{proof}
 
 \begin{lemma}[Pythagoras for linear predictors]\label{lem:Blup_pythagoras}
-  \lean{Credibility.Core.predMse_eq_add_of_normal}
+  \lean{Credibility.Core.predMse_eq_add_of_orthogonal, Credibility.Core.predMse_eq_add_of_normal}
   \leanok
   \uses{def:Blup}
-  Let $K$ be symmetric and $Ke - \ell = Xc$ for some $c$. If $X^Td = X^Te$ then
-  $\mathrm{mse}(d) = \mathrm{mse}(e) + (d-e)^TK(d-e)$.
+  Let $K$ be symmetric. If $(d-e)^T(Ke - \ell) = 0$ then
+  $\mathrm{mse}(d) = \mathrm{mse}(e) + (d-e)^TK(d-e)$. In particular this holds when
+  $Ke - \ell = Xc$ for some $c$ and $X^Td = X^Te$.
 \end{lemma}
 \begin{proof}
   \leanok
-  The cross term is $2(d-e)^T(Ke - \ell) = 2(X^T(d-e))^Tc = 0$.
+  The cross term is $2(d-e)^T(Ke - \ell)$; with a design it is $2(X^T(d-e))^Tc = 0$.
 \end{proof}
 
 \begin{lemma}[First-order condition]\label{lem:Blup_foc}
@@ -1292,6 +1293,47 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $A$ and $N$ have full column rank, so the aggregated problem is well posed. Its first-order
   condition reads $A^TB(Mc^* - l - Ng) = 0$, so $Mc^* - l = Ng$ and $K(Ac^*) - \ell = Xg$;
   $X^T(Ac^*) = x_0$ by Lemma~\ref{lem:Blup_aggregate}. Corollary~\ref{cor:Blup_eq_of_normal} gives $Ac^* = d^*$.
+\end{proof}
+
+\begin{theorem}[Restricted classes]\label{thm:Blup_affine}
+  \lean{Credibility.Core.predMse_affine_eq_add, Credibility.Core.predMse_affine_le,
+        Credibility.Core.affineBest, Credibility.Core.affineBest_normal,
+        Credibility.Core.predMse_add_smul_eq_add}
+  \leanok
+  \uses{lem:Blup_pythagoras}
+  Let $K$ be symmetric and consider the affine family of weights $d_0 + A\theta$ (the blends, the
+  balanced blends, chain ladder against Bornhuetter--Ferguson, \ldots). If $\theta^*$ solves the
+  normal equations $A^T(K(d_0 + A\theta^*) - \ell) = 0$, then for every $\theta$
+  \[
+    \mathrm{mse}(d_0 + A\theta) = \mathrm{mse}(d_0 + A\theta^*) + (\theta - \theta^*)^TA^TKA(\theta - \theta^*),
+  \]
+  so $\theta^*$ is best in the family when $K \succeq 0$. If $A^TKA$ is invertible,
+  $\theta^* = (A^TKA)^{-1}A^T(\ell - Kd_0)$. For one direction ($d_0 + ta$) the excess is
+  $(t - t^*)^2\,a^TKa$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_pythagoras}
+  Lemma~\ref{lem:Blup_pythagoras} with $d - e = A(\theta - \theta^*)$: the cross term is
+  $(\theta - \theta^*)^TA^T(Ke - \ell) = 0$.
+\end{proof}
+
+\begin{corollary}[The price of a restricted class]\label{cor:Blup_affine_price}
+  \lean{Credibility.Core.predMse_affine_eq_blup_add}
+  \leanok
+  \uses{thm:Blup_affine, thm:Blup_optimal}
+  Let $K \succ 0$, $X$ of full column rank, and let the family lie in the unbiased weights:
+  $X^Td_0 = x_0$, $X^TA = 0$. With $\theta^*$ as in Theorem~\ref{thm:Blup_affine},
+  \[
+    \mathrm{mse}(d_0 + A\theta) = \mathrm{mse}(d^*) + \|d_0 + A\theta^* - d^*\|_K^2 + \|A(\theta - \theta^*)\|_K^2:
+  \]
+  the best predictor's error, the price of the class, and the distance from the class's best.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_affine, thm:Blup_optimal}
+  Theorem~\ref{thm:Blup_affine}, then Theorem~\ref{thm:Blup_optimal} for $d_0 + A\theta^*$, which is
+  unbiased.
 \end{proof}
 
 \begin{definition}[Cells and their aggregation to cohort means]\label{def:cellCov}

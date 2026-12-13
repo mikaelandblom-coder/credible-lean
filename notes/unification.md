@@ -210,6 +210,31 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   already give. Then corollaries (Sonnet, one per chat): the blend, Bühlmann–Straub ignoring
   correlation, the balanced correction, cohort means (`CohortMeans`), split against matrix
   layers (`Layers`), Benktander's CL weight.
+  *Done 2026-12-13 (U2):* the general statement is `Blup.lean` §"Restricted classes":
+  `predMse_eq_add_of_orthogonal` (Pythagoras, bare: `(d - e)ᵀ(Ke - ℓ) = 0`; `predMse_eq_add_of_normal`
+  is now its case), `predMse_affine_eq_add` / `_le` (family `d₀ + Aθ`, normal equations
+  `Aᵀ(K(d₀ + Aθ*) - ℓ) = 0` ⇒ excess `‖A(θ - θ*)‖²_K`; `K ⪰ 0` suffices, no invertibility, so a
+  degenerate direction such as balance's `S₂ = 0` is covered), `affineBest` / `affineBest_normal`
+  (`θ* = (AᵀKA)⁻¹Aᵀ(ℓ - Kd₀)`), `predMse_affine_eq_blup_add` (family inside the unbiased weights:
+  BLUP error + price of the class + distance in the class), `predMse_add_smul_eq_add` (one
+  direction). Blueprint `thm:Blup_affine`, `cor:Blup_affine_price`. Corollaries now:
+  `BlendMoments.errVar_eq` (eq. (7): the blends are the direction `(1, -1)` from `(0, 1)` on
+  `(μ̂ⱼ, μ̂)`, `errVar_eq_predMse`), so `bestZ_optimal`/`_unique`, `Benktander.bestZ_optimal` and
+  `Core.blendWeight_bestZ_optimal` go through it unchanged; `Core.bestBalanced_optimal` (the loss
+  `Σφⱼ MSEⱼ` is `predMse` in `z` with metric `diag(φⱼgⱼ)`, `sum_errVar_eq_predMse`; its own
+  completed-square step deleted); `Core.bestCorrection_optimal` (Wang–Fuller–Qu: metric `V diag φ`,
+  design `u`, `predMse_eq_add_of_normal`; its own `hsplit` deleted). Not converted, with reason:
+  `VecBlendMoments.errVar_eq` (a Loewner-order matrix parabola, stronger than any scalar `predMse`;
+  `Layers.matrix_le_split`/`_unsplit` are already one-line corollaries of it); `CohortMeans` (already
+  `Core.predMse_aggregate_eq_blup_add`, the linear class `Ac` *with* the unbiasedness constraint,
+  i.e. a BLUP on `AᵀKA`); Bühlmann–Straub ignoring correlation (`linMse_ignoreCorr_le`: working-`K`
+  weights, a Kantorovich bound, not a family). `Core.linMse_eq_add_of_mulVec` is a twin of
+  `predMse_eq_add_of_normal` at `X = 1`: left for U3 (`linMse` is `predMse` by definition).
+  Lean lines 44,070 → 44,213, theorems 2,153 → 2,161, backlog 9/98 → 9/98. The growth is the new
+  general section (≈100 lines with docstrings: the restricted-class theorem and the price of a class
+  did not exist) plus two bridges (`errVar_eq_predMse`, `sum_errVar_eq_predMse`): the per-file
+  proofs it replaces were 4–6-line completed squares, so each conversion costs about what it saves.
+  The gain is that the next restricted rule is a normal equation, not a file.
 - **U3. One MSE primitive** (lean, Sonnet, after U2). `Core.predMse` is the primitive;
   `Core.linMse` is its case `X = 1`, `ℓ = Lⱼ`; `BlendMoments.errVar` and
   `VecBlendMoments.errVar` keep their thesis-facing statements, proved from it. Clears part of

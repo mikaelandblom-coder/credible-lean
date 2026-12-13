@@ -40,22 +40,30 @@ theorem unbiased_iff (X : Matrix n q ℝ) (x₀ : q → ℝ) (d : n → ℝ) :
   refine ⟨fun h => funext fun i => ?_, fun h β => by rw [h]⟩
   simpa [dotProduct_single] using h (Pi.single i 1)
 
+omit [DecidableEq n] in
+/-- **Pythagoras for linear predictors**: if `d - e` is orthogonal to the gradient `Ke - ℓ`
+at `e`, then `d` loses exactly `(d - e)ᵀK(d - e)` against `e`. Every optimum in this project,
+restricted or not, is this identity at a solution of its normal equations. -/
+theorem predMse_eq_add_of_orthogonal {K : Matrix n n ℝ} (hK : K.IsHermitian) (ℓ : n → ℝ)
+    (v : ℝ) {d e : n → ℝ} (h : (d - e) ⬝ᵥ (K *ᵥ e - ℓ) = 0) :
+    predMse K ℓ v d = predMse K ℓ v e + (d - e) ⬝ᵥ (K *ᵥ (d - e)) := by
+  have hs : e ⬝ᵥ (K *ᵥ d) = d ⬝ᵥ (K *ᵥ e) := by
+    have hsymm : Kᵀ = K := by rw [← conjTranspose_eq_transpose_of_trivial]; exact hK
+    rw [dotProduct_mulVec, ← hsymm, vecMul_transpose, hsymm, dotProduct_comm]
+  simp only [predMse, mulVec_sub, dotProduct_sub, sub_dotProduct] at h ⊢
+  linarith
+
 omit [DecidableEq n] [DecidableEq q] in
-/-- **Pythagoras for linear predictors**: if `Ke - ℓ` lies in the column space of `X`
+/-- **Pythagoras with a design**: if `Ke - ℓ` lies in the column space of `X`
 (the first-order condition), then any `d` with `Xᵀd = Xᵀe` loses exactly
 `(d - e)ᵀK(d - e)` against `e`. -/
 theorem predMse_eq_add_of_normal {K : Matrix n n ℝ} (hK : K.IsHermitian) (ℓ : n → ℝ) (v : ℝ)
     (X : Matrix n q ℝ) {e : n → ℝ} {c : q → ℝ} (he : K *ᵥ e - ℓ = X *ᵥ c) {d : n → ℝ}
     (hd : Xᵀ *ᵥ d = Xᵀ *ᵥ e) :
-    predMse K ℓ v d = predMse K ℓ v e + (d - e) ⬝ᵥ (K *ᵥ (d - e)) := by
+    predMse K ℓ v d = predMse K ℓ v e + (d - e) ⬝ᵥ (K *ᵥ (d - e)) :=
   -- `(d - e)ᵀ(Ke - ℓ) = (Xᵀ(d - e))ᵀc = 0`.
-  have h0 : (d - e) ⬝ᵥ (K *ᵥ e - ℓ) = 0 := by
-    rw [he, dotProduct_mulVec, ← mulVec_transpose, mulVec_sub, hd, sub_self, zero_dotProduct]
-  have hs : e ⬝ᵥ (K *ᵥ d) = d ⬝ᵥ (K *ᵥ e) := by
-    have hsymm : Kᵀ = K := by rw [← conjTranspose_eq_transpose_of_trivial]; exact hK
-    rw [dotProduct_mulVec, ← hsymm, vecMul_transpose, hsymm, dotProduct_comm]
-  simp only [predMse, mulVec_sub, dotProduct_sub, sub_dotProduct] at h0 ⊢
-  linarith
+  predMse_eq_add_of_orthogonal hK ℓ v (by
+    rw [he, dotProduct_mulVec, ← mulVec_transpose, mulVec_sub, hd, sub_self, zero_dotProduct])
 
 /-- The weights of the best linear unbiased predictor of `Y` (universal kriging):
 `d* = K⁻¹ℓ + K⁻¹X(XᵀK⁻¹X)⁻¹(x₀ - XᵀK⁻¹ℓ)`. -/
@@ -454,6 +462,92 @@ theorem predMse_blup_nested {r : Type*} [Fintype r] [DecidableEq r] {K : Matrix 
   refine predMse_eq_add_of_normal hK.isHermitian ℓ v (X₂ * M) (mulVec_blup hK _ ℓ _) ?_
   rw [transpose_mulVec_blup hK hM, transpose_mul, ← mulVec_mulVec,
     transpose_mulVec_blup hK hX₂]
+
+/-! ### Restricted classes: affine families of weights
+
+Most rules in practice search only part of the unbiased weights: the blend `b + z(eⱼ - b)` (one
+factor), the balanced blends (one shift), chain ladder against Bornhuetter–Ferguson (one factor),
+a correction along an imbalance. Each is an affine family `d₀ + Aθ`. Its best member solves the
+normal equations `Aᵀ(K(d₀ + Aθ*) - ℓ) = 0`, and every member costs the best one's error plus
+`‖A(θ - θ*)‖²_K` (`predMse_affine_eq_add`); with `K ⪰ 0` that is the optimum
+(`predMse_affine_le`), and `θ* = (AᵀKA)⁻¹Aᵀ(ℓ - Kd₀)` when `AᵀKA` is invertible
+(`affineBest`). When the family lies in the unbiased weights (`Xᵀd₀ = x₀`, `XᵀA = 0`), its best
+member in turn costs the BLUP's error plus `‖d₀ + Aθ* - d*‖²_K`, the price of the restriction
+(`predMse_affine_eq_blup_add`). One direction (`p = Unit`, `d₀ + t a`) is
+`predMse_add_smul_eq_add`. -/
+
+section Affine
+
+variable {p : Type*} [Fintype p]
+
+omit [DecidableEq n] [DecidableEq q] in
+/-- **The best member of an affine family**: if `θ*` solves the normal equations
+`Aᵀ(K(d₀ + Aθ*) - ℓ) = 0`, every `θ` costs `predMse(d₀ + Aθ*) + ‖A(θ - θ*)‖²_K`. -/
+theorem predMse_affine_eq_add {K : Matrix n n ℝ} (hK : K.IsHermitian) (ℓ : n → ℝ) (v : ℝ)
+    (d₀ : n → ℝ) (A : Matrix n p ℝ) {θs : p → ℝ} (hθ : Aᵀ *ᵥ (K *ᵥ (d₀ + A *ᵥ θs) - ℓ) = 0)
+    (θ : p → ℝ) :
+    predMse K ℓ v (d₀ + A *ᵥ θ) = predMse K ℓ v (d₀ + A *ᵥ θs)
+      + (A *ᵥ (θ - θs)) ⬝ᵥ (K *ᵥ (A *ᵥ (θ - θs))) := by
+  have hd : d₀ + A *ᵥ θ - (d₀ + A *ᵥ θs) = A *ᵥ (θ - θs) := by rw [mulVec_sub]; abel
+  rw [predMse_eq_add_of_orthogonal hK ℓ v (e := d₀ + A *ᵥ θs) (d := d₀ + A *ᵥ θ), hd]
+  rw [hd, dotProduct_comm, dotProduct_mulVec, ← mulVec_transpose, hθ, zero_dotProduct]
+
+omit [DecidableEq n] [DecidableEq q] in
+/-- …so with `K ⪰ 0` the solution of the normal equations is best in the family. -/
+theorem predMse_affine_le {K : Matrix n n ℝ} (hK : K.PosSemidef) (ℓ : n → ℝ) (v : ℝ)
+    (d₀ : n → ℝ) (A : Matrix n p ℝ) {θs : p → ℝ} (hθ : Aᵀ *ᵥ (K *ᵥ (d₀ + A *ᵥ θs) - ℓ) = 0)
+    (θ : p → ℝ) : predMse K ℓ v (d₀ + A *ᵥ θs) ≤ predMse K ℓ v (d₀ + A *ᵥ θ) := by
+  rw [predMse_affine_eq_add hK.isHermitian ℓ v d₀ A hθ θ]
+  have := hK.dotProduct_mulVec_nonneg (A *ᵥ (θ - θs))
+  simp only [star_trivial] at this
+  linarith
+
+/-- The best member of the family `d₀ + Aθ`: `θ* = (AᵀKA)⁻¹Aᵀ(ℓ - Kd₀)`. -/
+noncomputable def affineBest [DecidableEq p] (K : Matrix n n ℝ) (A : Matrix n p ℝ)
+    (ℓ d₀ : n → ℝ) : p → ℝ :=
+  (Aᵀ * K * A)⁻¹ *ᵥ (Aᵀ *ᵥ (ℓ - K *ᵥ d₀))
+
+omit [DecidableEq n] [DecidableEq q] in
+/-- With `AᵀKA` invertible, `affineBest` solves the normal equations. -/
+theorem affineBest_normal [DecidableEq p] {K : Matrix n n ℝ} {A : Matrix n p ℝ}
+    (hA : IsUnit (Aᵀ * K * A).det) (ℓ d₀ : n → ℝ) :
+    Aᵀ *ᵥ (K *ᵥ (d₀ + A *ᵥ affineBest K A ℓ d₀) - ℓ) = 0 := by
+  have h : Aᵀ *ᵥ (K *ᵥ (A *ᵥ affineBest K A ℓ d₀)) = Aᵀ *ᵥ (ℓ - K *ᵥ d₀) := by
+    rw [affineBest, mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, mul_nonsing_inv _ hA,
+      one_mulVec]
+  rw [mulVec_add, mulVec_sub, mulVec_add, h, mulVec_sub]
+  abel
+
+/-- **The price of a restricted class**: if the family lies in the unbiased weights
+(`Xᵀd₀ = x₀`, `XᵀA = 0`), each member costs the BLUP's error, plus the price of the class
+`‖d₀ + Aθ* - d*‖²_K`, plus its distance from the class's best `‖A(θ - θ*)‖²_K`. -/
+theorem predMse_affine_eq_blup_add {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) {d₀ : n → ℝ}
+    (hd₀ : Xᵀ *ᵥ d₀ = x₀) {A : Matrix n p ℝ} (hXA : Xᵀ * A = 0) {θs : p → ℝ}
+    (hθ : Aᵀ *ᵥ (K *ᵥ (d₀ + A *ᵥ θs) - ℓ) = 0) (θ : p → ℝ) :
+    predMse K ℓ v (d₀ + A *ᵥ θ) = predMse K ℓ v (blup K X ℓ x₀)
+      + (d₀ + A *ᵥ θs - blup K X ℓ x₀) ⬝ᵥ (K *ᵥ (d₀ + A *ᵥ θs - blup K X ℓ x₀))
+      + (A *ᵥ (θ - θs)) ⬝ᵥ (K *ᵥ (A *ᵥ (θ - θs))) := by
+  rw [predMse_affine_eq_add hK.isHermitian ℓ v d₀ A hθ θ, predMse_eq_blup_add hK hX ℓ v x₀]
+  rw [mulVec_add, mulVec_mulVec, hXA, zero_mulVec, add_zero, hd₀]
+
+omit [DecidableEq n] [DecidableEq q] in
+/-- **One direction** (`p = Unit`): if `aᵀ(K(d₀ + t*a) - ℓ) = 0`, then
+`predMse(d₀ + ta) = predMse(d₀ + t*a) + (t - t*)²·aᵀKa`, a parabola in `t`. -/
+theorem predMse_add_smul_eq_add {K : Matrix n n ℝ} (hK : K.IsHermitian) (ℓ : n → ℝ) (v : ℝ)
+    (d₀ a : n → ℝ) {ts : ℝ} (ht : a ⬝ᵥ (K *ᵥ (d₀ + ts • a) - ℓ) = 0) (t : ℝ) :
+    predMse K ℓ v (d₀ + t • a) = predMse K ℓ v (d₀ + ts • a)
+      + (t - ts) ^ 2 * (a ⬝ᵥ (K *ᵥ a)) := by
+  have hA : ∀ s : ℝ, replicateCol Unit a *ᵥ (fun _ => s) = s • a := fun s => by
+    funext i; simp [mulVec, dotProduct, replicateCol, mul_comm]
+  have h := predMse_affine_eq_add hK ℓ v d₀ (replicateCol Unit a) (θs := fun _ => ts)
+    (by rw [hA]; funext u; rw [Pi.zero_apply, ← ht]; simp [mulVec, dotProduct, replicateCol])
+    (fun _ => t)
+  rw [hA, hA, show (fun _ : Unit => t) - (fun _ => ts) = fun _ => t - ts from rfl, hA] at h
+  rw [h, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
+  ring
+
+end Affine
 
 /-! ### A rank-one term in the range of the design -/
 
