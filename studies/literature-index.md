@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-416 papers: 85 full text, 217 abstract only, 83 not read, 31 not stated; 113 in references.tex.
+416 papers: 85 full text, 217 abstract only, 83 not read, 31 not stated; 115 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -324,7 +324,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pukelsheim | 1981 | §10h | abstract only | no |
 | Purcaru & Denuit | 2003 | §10bm | full text | no |
 | Raknerud | 2002 | §10f | not stated | no |
-| Rao | 1971 | §10h, §10t | full text | no |
+| Rao | 1971 | §10h, §10t | full text | yes |
 | Rao & Kleffe | 1988 | §10h, §10l | abstract only | no |
 | Rao & Yu | 1994 | §10d, §10h | not read | no |
 | Rao-Yu | 1994 | §10av | not stated | no |
@@ -382,7 +382,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Taylor | 2003 | §10bm | full text | no |
 | Taylor | 2007 | §7a, §10ao | full text | no |
 | Taylor & Vu | 2021 | §10bn | full text | no |
-| Teunissen & Amiri-Simkooei | 2008 | §10h, §10l | full text | no |
+| Teunissen & Amiri-Simkooei | 2008 | §10h, §10l | full text | yes |
 | Tibshirani & Tibshirani | 2009 | §10x | not read | no |
 | Tibshirani | 2015 | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | §10x | not read | no |
