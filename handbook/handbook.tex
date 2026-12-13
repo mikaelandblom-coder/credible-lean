@@ -2084,6 +2084,57 @@ a tariff uses are relativities: a cohort against the portfolio.
 \lean{Credibility.Factor.extra_entry}
 \lean{Credibility.Factor.extra_loadings}
 
+\subsection*{A persistent shock over many years: the Kalman form}
+
+\noindent\textit{Context:} paper, \paper{A persistent shock over many years: the Kalman form}.
+
+One series $x_t = \theta_t + \varepsilon_t$ with a known mean (centred at the collective
+premium); the shock follows $\theta_{t+1} = \varphi_t\theta_t + \eta_{t+1}$, $\Var\theta_0 = p_0$,
+$\Var\eta_{t+1} = q_t$, and the noise has variance $r_t = s^2/w_t$. The random walk is
+$\varphi_t = 1$; Bühlmann--Straub with a known mean is $\varphi_t = 1$, $q_t = 0$, $p_0 = \tau^2$.
+
+\begin{result}[The Kalman recursion is the best linear predictor]\label{res:kalman}
+  With $P_0 = p_0$,
+  \[
+    k_t = \frac{P_t}{P_t + r_t}, \qquad P_{t+1} = \varphi_t^2(1 - k_t)P_t + q_t,
+    \qquad g_{t+1} = \varphi_t\bigl((1 - k_t)\,g_t + k_t\,e_t\bigr),
+  \]
+  with $e_t$ the unit vector of year $t$. Then $g_N = K^{-1}\ell$, the best linear
+  predictor of $\theta_N$ from $x_0,\dots,x_{N-1}$, with error $P_N$, and
+  $g_N(s) = k_s\,\varphi_s\cdots\varphi_{N-1}\prod_{s<u<N}(1 - k_u)$. If every $\varphi_t \ge 0$,
+  all weights are $\ge 0$, for any volumes and any $\varphi_t$, $q_t$.
+  \lean{Credibility.Kalman.weight_eq_blup}
+  \lean{Credibility.Kalman.predMse_weight}
+  \lean{Credibility.Kalman.weight_optimal}
+  \lean{Credibility.Kalman.weight_eq_prod}
+  \lean{Credibility.Kalman.weight_nonneg}
+\end{result}
+\use Long histories and a random-walk or AR(1) shock without inverting $K$: blend last year's prediction with the new year by $k_t$, roll forward by $\varphi_t$.
+\begin{caveat}
+  One series and a known mean. A negative weight needs $\varphi < 0$, a second state dimension or several cohorts (Finding 25).
+\end{caveat}
+
+\begin{result}[Unknown mean]\label{res:kalmanMean}
+  With $F_t = P_t + r_t$ and $e_t(y) = y_t - \sum_{s<t}g_t(s)y_s$ (the one-step errors of the
+  filter run on $y$), the best unbiased predictor of $\mu + \theta_N$ is
+  \[
+    g_N^{\top}x + \Bigl(1 - \sum_s g_N(s)\Bigr)\hat\mu,
+    \qquad
+    \hat\mu = \frac{\sum_t e_t(1)\,e_t(x)/F_t}{\sum_t e_t(1)^2/F_t},
+  \]
+  with error $P_N + (1 - \sum_s g_N(s))^2\big/\sum_t e_t(1)^2/F_t$: the known-mean
+  error plus the price of estimating $\mu$. Also $K^{-1} = A^\top\mathrm{diag}(1/F_t)A$ with
+  $A$ the matrix of the innovations.
+  \lean{Credibility.Kalman.blup_one}
+  \lean{Credibility.Kalman.blup_one_dotProduct}
+  \lean{Credibility.Kalman.predMse_blup_one}
+  \lean{Credibility.Kalman.K_inv_eq}
+\end{result}
+\use The collective mean unknown: run the filter on the data and on the constant series $1$; two running sums, no matrix inverse.
+\begin{caveat}
+  One series; $\varphi$ and $q$ are taken as known.
+\end{caveat}
+
 % ===========================================================================
 \section{Trends and several quantities}\label{sec:vector}
 
@@ -3068,6 +3119,15 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_ge}
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs_same_L}
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_abs}
+  \item[{103. For one persistent shock the weights are the Kalman recursion's, and they are $\ge 0$ when $\varphi \ge 0$.}] With $k_t = P_t/(P_t + s^2/w_t)$ and $P_{t+1} = \varphi_t^2(1 - k_t)P_t + q_t$, the prediction $\varphi_T((1 - k_T)\,\mathrm{last} + k_Tx_T)$ equals $K^{-1}\ell$ and has error $P_N$; the weight on year $s$ is $k_s\Phi(s,N)\prod_{s<u<N}(1 - k_u)$, so it is $\ge 0$ for any volumes and time-varying $\varphi_t \ge 0$, $q_t$ (random walk included). Several cohorts and a vector state are open (Result~\ref{res:kalman}).
+  \lean{Credibility.Kalman.weight_eq_blup}
+  \lean{Credibility.Kalman.predMse_weight}
+  \lean{Credibility.Kalman.weight_eq_prod}
+  \lean{Credibility.Kalman.weight_nonneg}
+  \item[{104. With an unknown mean the Kalman filter run on the data and on a constant gives the best unbiased predictor.}] $g_N^{\top}x + (1 - \sum g_N)\hat\mu$ with $\hat\mu$ the regression of the data's one-step errors on the constant's; its error is the known-mean $P_N$ plus $(1 - \sum g_N)^2/\sum_te_t(1)^2/F_t$ (Result~\ref{res:kalmanMean}).
+  \lean{Credibility.Kalman.blup_one_dotProduct}
+  \lean{Credibility.Kalman.predMse_blup_one}
+  \lean{Credibility.Kalman.K_inv_eq}
   \item[{105. A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so the average-MSE interval over- and under-covers.}] With $\xi = (\theta_j - \mu)/\tau$: below $1$ within one level-sd of the collective, above outside, averaging to $1$ (Result~\ref{res:givenLevelRatio}). Under normal noise the interval $\pm 1.96\sqrt{zD}$ covers $99.8\%$ at $\xi = 0$ and $49.9\%$ at $\xi = 2.5$ for $z = 0.38$; simulated (S159, $T = 5$): central cohorts 96\%, $\xi > 1.5$ 50--56\%, for normal, lognormal and compound Poisson--gamma noise. Bootstrap intervals move the average by one point and the extreme cohorts not at all; split-conformal intervals reach 95\% on average at twice the width. The ratio and the coverage formula are proved; the simulated coverages are not.
   \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
   \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
