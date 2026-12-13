@@ -79,6 +79,19 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).
+- **U5b. `Distribution/` holds only the distribution layer**: open (review 2026-12-13). Part G
+  ("beyond second moments") is not the same as "assumes a noise family", but U5 filed both in
+  `Distribution/`: `Cumulants`, `VarianceBlend` (distribution-free, fourth and third moments as
+  given tables) and `VcKappa` (compound-Poisson cells; check its docstring, it says
+  "distribution-free") sit there, and six files outside the folder import
+  `Distribution.Cumulants` (`Moments/RandomWeights`, `Fitting/VcW`, `Fitting/CrossedSmall`,
+  `Selection/CrossFit`, `Price/FitStatistics`) or `Distribution.VarianceFunction`
+  (`Models/RatioUnits`, itself "under a power variance function"). So the folder reads as if
+  the core depended on the distribution layer, against CLAUDE.md's rule. Fix: a folder for the
+  distribution-free part-G files (e.g. `HigherMoments/`), `Distribution/` keeps only files that
+  assume a noise family (`*Normal`, conjugate, LINEX, `VarianceFunction`, `PlugInSymmetric`,
+  `FreqSev*` distribution-layer files; `RatioUnits` moves there if it assumes the power variance
+  function), and a CI check that no file outside `Distribution/` imports from it.
 - **U6. Blueprint and documents by part**: done 2026-12-13 (Default): `content.tex` groups the chapters
   under `\part` A–G (E has no chapter yet); the paper's §8 mismatches are in `paper/outline.md` Pending.
 
