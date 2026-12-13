@@ -1,4 +1,4 @@
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 import Credibility.Models.Crossed
 import Credibility.Fitting.FactorHenderson
 /-!

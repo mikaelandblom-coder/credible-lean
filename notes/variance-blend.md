@@ -2,7 +2,7 @@
 
 Derivation notes (2026-12-03, docs chat, Default environment: on paper, not yet in Lean). PLAN "Parked",
 the 2026-11-29 entry; S85–S92; `VcW`, `VcKappa`, `Cumulants.covariance_resVar_mean`; literature §10an.
-Finding 68 states the results; the Lean targets of §7 are proved in `Credibility/Distribution/VarianceBlend.lean`.
+Finding 68 states the results; the Lean targets of §7 are proved in `Credibility/HigherMoments/VarianceBlend.lean`.
 
 ## 0. The root issue in one paragraph
 
@@ -109,7 +109,7 @@ fourth-moment estimate. Whether that is too conservative (`M²` is large) is ope
 
 ## 7. Next targets
 
-* **Lean: done** (2026-12-03, `Credibility/Distribution/VarianceBlend.lean`): (a) `covariance_sigHat_mean`; (b) `coefC_ge`;
+* **Lean: done** (2026-12-03, `Credibility/HigherMoments/VarianceBlend.lean`): (a) `covariance_sigHat_mean`; (b) `coefC_ge`;
   (c) `zeta_lt_bestZ`, `zeta_lt_bestZ_of_severity` with Lyapunov
   (`MeasureTheory.integral_sq_pow_three_le_of_nonneg`, two Cauchy–Schwarz steps, no real powers); (d) B2
   `bestZ_mulVec_rankOne`, B3 `tendsto_mse_var`, `tendsto_mse_var_volume` (known collective). Not formalized:

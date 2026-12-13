@@ -1,4 +1,4 @@
-import Credibility.Distribution.VcKappa
+import Credibility.HigherMoments.VcKappa
 import Credibility.Models.Layers
 import Credibility.ForMathlib.Probability.Lyapunov
 import Credibility.Core.BuhlmannStraub

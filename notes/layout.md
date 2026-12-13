@@ -16,11 +16,11 @@ Every file is one of seven parts, tagged `[A]`–`[G]` below:
 | D. Fitting `K` | unbiased quadratic estimators, valid (PSD) estimates |
 | E. The price of fitting | plug-in against true moments |
 | F. Choosing from the data | selection, held-out scores |
-| G. Beyond second moments | cumulants, variance functions, and the optional distribution layer (every `*Normal`, `Linex*`, `FreqSev…` conjugate file, whatever its question) |
+| G. Beyond second moments | two folders: `HigherMoments/` (distribution-free: cumulant and variance-blend tables given as moments) and `Distribution/` (the optional distribution layer: every file that assumes a noise family or law, whatever its question) |
 
 **Folders** (U5, 2026-12-13). `Credibility/` has one folder per part: `Models/` (A), `Core/` (B, plus
-`CoreHenderson`), `Moments/` (C), `Fitting/` (D), `Price/` (E), `Selection/` (F), `Distribution/` (G, the
-optional distribution layer), `Reserving/` (`Benktander*`, `UltimateSE`, whatever their tag) and
+`CoreHenderson`), `Moments/` (C), `Fitting/` (D), `Price/` (E), `Selection/` (F), `HigherMoments/` (G, distribution-free: moments beyond order two as given tables), `Distribution/` (G, the
+optional distribution layer; nothing outside it imports it, `scripts/check_distribution_layer.py`), `Reserving/` (`Benktander*`, `UltimateSE`, whatever their tag) and
 `ForMathlib/`. The module of `Blend` is `Credibility.Core.Blend`; declaration names did not change.
 `Credibility.lean` imports every file. The tag after a name below says the folder.
 
@@ -55,7 +55,7 @@ or two are listed at the end.
   `FactorRelativity` [B], `FactorEstimation` [D], `FactorHenderson` [D] (Henderson III / MINQUE), `PatternMoments` [C] (a development pattern shared by cohorts: exact cross-cohort moments and the shock-fit bias; Finding 91), `Shock` [A], `ShockMoments` [C], `Kalman` [A] (the recursive form for a one-dimensional persistent shock, AR(1) or random walk: equals the closed-form predictor; weights `≥ 0` for `φ ≥ 0`; Finding 103), `KalmanMean` [A] (its unknown-mean form: the filter on data and on the constant 1; Finding 104), `FreqSev` [A]
   (frequency × severity), `FreqSevMse` [B] (MSE of the pure premium `φ̂ψ̂`, severity volumes given the counts; Finding 71), `FreqSevConjugate` [G] (distribution layer: split beats totals under conjugate frequency, any one-statistic exponential family; Finding 72), `FreqSevPoissonGamma` [G] (distribution layer: under Poisson–gamma, `E[φ | N] = (α + N)/(β + W)`, the `hpost` of `FreqSevConjugate`; Finding 72), `FreqSevConjugatePriors` [G] (distribution layer: the same under binomial–beta and negative binomial–beta; Finding 72), `FreqSevSufficiency` [G] (distribution layer: `(N, Z)` sufficient under zero-modified (a, b, 1) counts of fixed shape; Finding 72), `FreqSevLoss` [G] (distribution layer: how much split can lose to the totals for any count law; Finding 73), `Trend` [A] (known common trend).
 - Vector levels: `CoreVector` [B], `CoreVectorMoments` [C], `Layers` [A] (claim-size layers: split, unsplit, matrix), `LayerMoments` [C] (covariance of a cell's band totals), `LayerEstimation` [D] (unbiased `Ŝ`, `Λ̂`, B&G 4.26), `SliceEstimation` [D] (slices of a triangle with a volume per slice: unbiased `σ̂ₖ²`, `Λ̂` for any weights, Finding 83), `LayerLimits` [D] (sums insured: the blend is unit-free, amounts or shares; pooled `Λ̂` over cards whose limits differ reads the spread of their means as level variance, Finding 96), `LayerPlugIn` [E] (first-order price of fitted layer moments, matrix vs split), `LayerCut` [B] (where to put a large-loss cap: the cut-derivative of Gisler's MSE, Finding 66).
-- Fitting: `FitStatistics` [E], `FitCrossTerm` [E] (first-order cross term of the plug-in), `LineResiduals` [D], `LineResidualsMoments` [C] (per-cohort line fits, corrected `Λ̂`), `YearEffect` [D] (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction` [G], `RatioUnits` [A] (multiplicative tariff:
+- Fitting: `FitStatistics` [E], `FitCrossTerm` [E] (first-order cross term of the plug-in), `LineResiduals` [D], `LineResidualsMoments` [C] (per-cohort line fits, corrected `Λ̂`), `YearEffect` [D] (removing a year index forces the pooled `ρ̂` to about `−1/(J − 1)`), `VarianceFunction` [G], `RatioUnits` [G] (multiplicative tariff:
   ratios to it are cells with volume `w·m^(2−p)`, under a power variance function), `ConeProjection` [D] (valid PSD
   estimates), `OffDiagonal` [D], `Damping` [D], `NonnegWeights` [B] (portfolio weights `b ≥ 0` and the sign of `z`, Finding 93), `ClipHeldOut` [F] (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility; no part): `ForMathlib/`
@@ -80,9 +80,9 @@ Tag shown above is the one the file is filed under; the other reading is given h
 - `UltimateSE` [C]: also E (error covariance of fitted ultimates, exact for affine estimators).
 - `CrossedSmall`, `CrossedPoolWeights` [D]: named as moment layers, but their question is fitting (identifiability, best pool).
 - `LineResidualsMoments` [C]: also D (composes the corrected `Λ̂`).
-- `Cumulants` [G]: also C (moment tables of order three and four); filed under G as it goes beyond second moments.
+- `Cumulants` [G, `HigherMoments/`]: also C (moment tables of order three and four); filed under G as it goes beyond second moments. `VcKappa`, `VarianceBlend` likewise.
 - `PlugInSymmetric`, `PlugInNormal`, `PreTestNormal`, `CutCurseNormal`, `CrossedPoolNormal`, `BlupNormal`, `ObservedBestNormal` [G]: distribution layer; their question is E, E, F, F, D, B, B.
-- `RatioUnits` [A]: also G (its cells need a power variance function).
+- `RatioUnits` [G, `Distribution/`]: also A (a multiplicative tariff as a change of units; its cells need a power variance function, so it sits in the distribution layer).
 
 ## The app (`app/`, not Lean)
 - Page `index.html` keeps the markup, the shared helpers (sliders, tables, charts, tooltip) and the Regions world.

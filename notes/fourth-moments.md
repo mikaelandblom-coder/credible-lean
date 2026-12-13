@@ -1,6 +1,6 @@
 # A fourth-moment layer (2026-11-22; approved, being built)
 
-Status: approved (owner, 2026-11-22), with option (b) below. Built so far in `Credibility/Distribution/Cumulants.lean`:
+Status: approved (owner, 2026-11-22), with option (b) below. Built so far in `Credibility/HigherMoments/Cumulants.lean`:
 the general lemma (`variance_quad_of_cumulants`) and the algebra of the independent-sources corollary
 (`varQuad_sources`: given the source form of the tables), and the third-moment pieces
 (`integral_cubic_of_cumulants`, `covariance_quad_lin_of_cumulants`, `L³` only). This settles the
@@ -110,7 +110,7 @@ fourth-moment one. A separate third-moment layer would only be its first half.
 
 ## Proposed placement (if approved)
 
-- `Credibility/Distribution/Cumulants.lean` (moment layer, distribution-free: the cumulants are *defined* from
+- `Credibility/HigherMoments/Cumulants.lean` (moment layer, distribution-free: the cumulants are *defined* from
   the moments, nothing assumed about the family): the tensor statement as "`Vquad` is the actual
   variance of any random vector with `L⁴` cells", in the style of `integral_quad_of_mean`, then
   the independent-sources corollary, the `Cov` and cubic `E` pieces.

@@ -1,4 +1,4 @@
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 import Credibility.Fitting.UnequalEstimation
 /-!
 # The app's `Wⱼ`: the estimated variance of `σ̂ⱼ²` (G1a, distribution-free)

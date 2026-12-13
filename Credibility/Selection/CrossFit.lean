@@ -1,5 +1,5 @@
 import Credibility.Price.PlugInMix
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 /-!
 # Choosing cohorts on held-out years: the winner's curse and cross-fitting (distribution-free)
 

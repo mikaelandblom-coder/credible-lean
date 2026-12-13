@@ -1,6 +1,6 @@
 import Credibility.Distribution.VarianceFunction
 /-!
-# A multiplicative tariff as a change of units (external review, lead 1)
+# A multiplicative tariff as a change of units, under a power variance function (distribution layer; external review, lead 1)
 
 A tariff (a GLM, usually log link) gives each cell an expected value `m > 0`; the entity's own
 level enters as a multiplicative random effect `U` with `E[X | U] = m U`, and the variance

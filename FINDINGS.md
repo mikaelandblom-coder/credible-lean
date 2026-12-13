@@ -1438,7 +1438,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    predictive distribution (quantiles) of a total.
 
 68. **A cohort's variance gains precision from volume only through its mean (proved; Lean
-   `Credibility/Distribution/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
+   `Credibility/HigherMoments/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
    exposures, should agree with the mean blend, and should need no floors. Compound-Poisson moment profile
    (cell cumulants `σ²/w`, `κ₃/w²`, `κ₄/w³`), any volumes `wₜ`, `W = Σwₜ`. (i) The noise of
    `(X̄ⱼ, σ̂ⱼ²)` given the cohort is `Var X̄ = σ²/W`, `Cov = κ₃/W` (exact for any volumes, from

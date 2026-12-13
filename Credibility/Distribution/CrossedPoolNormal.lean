@@ -1,4 +1,4 @@
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 import Credibility.Fitting.CrossedEstimation
 /-!
 # Crossed levels: the pair pool under normal noise (distribution layer)

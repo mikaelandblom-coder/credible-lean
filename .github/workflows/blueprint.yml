@@ -108,6 +108,7 @@ jobs:
       - name: Check blueprint and handbook against Lean
         run: |
           python3 scripts/progress.py --check
+          python3 scripts/check_distribution_layer.py
           python3 scripts/blueprint_check.py
           python3 scripts/blueprint_check.py --components
           python3 scripts/blueprint_check.py --decls > "$RUNNER_TEMP/decls.txt"

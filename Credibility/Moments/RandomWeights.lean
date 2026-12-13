@@ -1,5 +1,5 @@
 import Credibility.Moments.CoreMoments
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 /-!
 # Random weights: where the bias of a fitted blend comes from (extension, distribution-free)
 

@@ -94,11 +94,11 @@ import Credibility.Distribution.FreqSevConjugatePriors
 import Credibility.Distribution.FreqSevLoss
 import Credibility.Models.Shock
 import Credibility.Moments.ShockMoments
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 import Credibility.Fitting.VcW
-import Credibility.Distribution.VcKappa
+import Credibility.HigherMoments.VcKappa
 import Credibility.Price.NoiseMisstated
-import Credibility.Distribution.VarianceBlend
+import Credibility.HigherMoments.VarianceBlend
 import Credibility.Price.FitStatistics
 import Credibility.Price.FitCrossTerm
 import Credibility.Price.BlupPrice
@@ -109,7 +109,7 @@ import Credibility.Selection.ClipHeldOut
 import Credibility.Fitting.LineResiduals
 import Credibility.Moments.LineResidualsMoments
 import Credibility.Distribution.VarianceFunction
-import Credibility.Models.RatioUnits
+import Credibility.Distribution.RatioUnits
 import Credibility.Models.Crossed
 import Credibility.Fitting.CrossedEstimation
 import Credibility.Moments.CrossedMoments

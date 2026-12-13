@@ -1,4 +1,4 @@
-import Credibility.Distribution.Cumulants
+import Credibility.HigherMoments.Cumulants
 /-!
 # Under a variance function: noise cumulants that depend on the random level
 
