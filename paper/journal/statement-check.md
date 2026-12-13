@@ -34,3 +34,179 @@ recomputation; remarks.
 - Article: model (M1)–(M3) with any weights `a_jt`, `Σ_t a_jt = 1`; `K_ij = σ²_ij ρ_ij + τ²δ_ij`; `K ≻ 0` if `ρ ⪰ 0`; `cov(μ̂_i, μ_j) = τ²δ_ij`.
 - Lean: `Model` has `τ² > 0`, `σ_jt > 0`, `ρ_jj = 1`, symmetric `ρ`. `K` is *defined* as `Σ a a K̄` (eq. 16), then `K_apply` gives the entries and `K_posDef` takes `ρ ⪰ 0`. That `K` is the actual covariance of any random variables with these moments is `Moments.cov_cohortEst` (moment layer).
 - Differences to flag (not contradictions): (a) Lean fixes `a_jt` to the inverse-variance weights (`Model.a`); the article's proposition allows any weights summing to 1 (the Lean proof does not use the form of `a`, but the stated theorem is for these `a`). (b) `cov(μ̂_i, μ_j) = τ²δ_ij` is a field of `Model.moments` and proved as a covariance in the moment layer, not in `K_posDef`.
+
+## Opus review (AI, 2026-12-13)
+
+Independent read of the article's wording (`article.tex` §§3–9) against the Lean statements
+named in Appendix A (and a few unlisted ones found on the way). Lean files read, not built.
+Verdicts: **same**, **article-stronger** (the article claims something no listed declaration
+states), **differs** (different quantity or hypothesis), **unclear**. "Numbers layer" means
+the Lean statement is about given second moments; the link to actual random variables is a
+moment-layer lemma (e.g. `Core.Estimates.mse_blend`, `Credibility/Moments/CoreMoments.lean:198`),
+which Appendix A does not list for §§3–8.
+
+### 2. Lemma 3.1 inverse-variance weights — article-stronger
+- Lean `invVarWeight_optimal` (`Core/Weights.lean:45`) gives only `Σa²σ² ≤ Σc²σ²`;
+  `invVarWeight_value` (`:33`) the value `(Σσ⁻²)⁻¹` (needs `Nonempty T`).
+- Not stated in Lean: "equality only for `c = a`" (uniqueness). The proof's identity
+  `Σ(c−a)²σ² = Σc²σ² − 1/S` is inside the proof, not a declaration.
+
+### 3. Thm 3.2 GLS weights — article-stronger
+- `sum_glsWeight` (`Weights.lean:89`), `mulVec_glsWeight` (`:102`, `Kb = s²1`),
+  `glsWeight_value` (`:109`, `bᵀKb = s²`), `glsWeight_optimal` (`:115`, `bᵀKb ≤ cᵀKc` for `Σc = 1`).
+- Not stated: the identity `cᵀKc = s² + (c−b)ᵀK(c−b)` and "equality only for `c = b`"
+  (both only inside the proof). `cov(μ̂ᵢ, μ̂) = s² = Var μ̂` is the numbers-layer `Kb = s²1`.
+
+### 4. Lemma 4.1 vertex form — article-stronger (two parts)
+- `BlendMoments.errVar_eq` (`Core/Blend.lean:60`) needs only `g ≠ 0` (article `g > 0`; Lean
+  more general there); `bestZ_optimal` (`:74`), `bestZ_unique` (`:80`) need `g > 0`. Numbers
+  layer: `A, B, Y` are six given numbers, not random variables.
+- Not stated: `E(z*) = E(0) − g z*²` (it is `errVar_eq` at `z = 0`, one line) and the case
+  `g = 0 ⇒ E(z) = E(0)`, which needs Cauchy–Schwarz on actual covariances and is false for
+  arbitrary numbers. No listed declaration covers the `g = 0` sentence.
+
+### 5. Thm 4.2 best factor — article-stronger
+- `Core.gap_eq` (`Core/Core.lean:76`): `g = τ² + vⱼ − s²`; `Core.bestZ_eq` (`:81`): eq. (26);
+  `quadForm_single_sub_glsWeight` (`:102`): `(eⱼ−b)ᵀK(eⱼ−b) = Kⱼⱼ − s²`.
+- Lean's `Core.moments` puts `Var μ̂ⱼ = τ² + vⱼ` as a separate number; it equals `Kⱼⱼ` only under
+  the article's `Kⱼⱼ = τ² + vⱼ` (true in the model, not a hypothesis of `bestZ_eq`).
+- Not stated by a listed declaration: (i) `g ≥ 0` and `g = 0 ⇔ b = eⱼ`; (ii) the error
+  value `E(zⱼ) = s² + τ² − 2bⱼτ² − (1−bⱼ)²τ⁴/g` and the optimality/uniqueness of `zⱼ` for `E_j`
+  (optimality is in the unlisted `Core.blendWeight_bestZ_optimal`, `Core.lean:1213`, with
+  `b ≠ eⱼ`); (iii) "`μ̂ = μ̂ⱼ` a.s. if `b = eⱼ`" (a moment-layer statement; none listed).
+  Suggest listing `blendWeight_bestZ_optimal` and `CoreMoments.mse_blend`.
+
+### 6. Cor 4.3 equal covariances; Prop 4.4 converse — article-stronger (Cor), same (Prop)
+- `Core.b_eq_of_equalCov` (`Core.lean:274`) has the extra hypothesis `τ² ≠ 0` (it states
+  `bⱼ = zⱼ/z*`; the article's `bⱼ = (1/dⱼ)/Σ1/dᵢ` needs no `τ²`, the "consequently" does).
+- `Core.bestZ_of_equalCov` (`:285`) has the **extra hypothesis `bⱼ ≠ 1`**; the article derives
+  `b ≠ eⱼ` from `J ≥ 2`. No Lean statement of "`J ≥ 2 ⇒ b ≠ eⱼ`" here, nor of
+  `s² = c + (Σ1/dᵢ)⁻¹`.
+- Diagonal case: `b_of_diag` (`:203`), `bestZ_of_diag` (`:208`, with `J ≥ 2`): same.
+- Two-cohort bullet: `TwoCohorts.b1_eq_z` (`Core/TwoCohorts.lean:84`) needs both
+  `Aⱼ ≠ 0` (= article's "neither at its singularity") and `ρ ≤ 1`; same.
+- Prop 4.4: `Core.equalCov_of_b_eq_z` (`Core.lean:340`): `J = Fin 3`, `K ≻ 0`, `Kⱼⱼ = τ²+vⱼ`,
+  all `bⱼ ≠ 0`, `bⱼ = zⱼ/z*` ⇒ equal off-diagonals. Same (Lean's `x/0 = 0` makes `z* ≠ 0` automatic).
+
+### 7. Lemma 4.5 BLUP; Prop 4.6 cost of ignoring correlation — same (Lemma), differs in form (Prop)
+- Lemma: `Core.blupWeight_optimal` (`Core.lean:922`), `sum_blupWeight` (`:879`),
+  `mulVec_blupWeight` (`:886`), `predMse_eq_blupWeight_add` (`:931`); uniqueness
+  `blupWeight_unique` (`:950`). `ℓ` is row `j` of `L`; `predMse d = dᵀKd − 2dᵀℓ + v`
+  (`Core/Blup.lean:30`). Same.
+- Prop (a): the listed `linMse_blupWeight_working_le` (`Core.lean:1309`) is an abstract
+  sandwich (`a·Q̃ ≤ Q ≤ A·Q̃` as hypotheses), not the eigenvalue statement. The statement that
+  matches (a) is the **unlisted** `Core.linMse_ignoreCorr_le_two_sided` (`Core.lean:1510`):
+  factor `(2+δ₊−δ₋)²/(4(1−δ₋)(1+δ₊))`, i.e. `(λmax+λmin)²/(4λminλmax)` with `δ₋ = 1−λmin`,
+  `δ₊ = λmax−1`. In Lean `δ±` are defined by quadratic-form bounds `yᵀVy − Σvᵢyᵢ² ∈ [−δ₋,δ₊]Σvᵢyᵢ²`,
+  not eigenvalues of `C`; equivalent by Rayleigh, but that step is not a declaration.
+  `linMse_ignoreCorr_le` (`:1529`) gives the `1/(1−δ²)` bound with `δ` the same way (one `δ`
+  for both sides; article's `δ = max(...)` — same). Lean needs `vᵢ ≥ 0` (article `vᵢ > 0`).
+- (b): `linMse_noiseWorking_stated` (`:1544`) for every `d`, with `a ≤ 1 ≤ A` as hypotheses
+  and quadratic-form bounds in place of eigenvalues: same up to Rayleigh.
+- (c): paper only (as disclosed). Note "the factor in (a) is exactly `1/(1−r²)`" means the
+  bound, not the attained loss; wording could say "the bound".
+
+### 8. Thm 5.1 two cohorts; Prop 5.2 smooth blend — article-stronger
+- Range of `ρ`: the article states `ρ ∈ [−1, 1]`; `TwoCohorts.gls_two` (`TwoCohorts.lean:37`),
+  `bestZ_eq` (`:119`) and `bestZ_mul_one_sub_b1` (`:132`) assume **`|ρ| < 1`**. At `ρ = ±1`
+  `K` is still positive definite (`τ² > 0`), so (i), (ii) and Prop 5.2 at
+  `|ρ| = 1` are not covered. (`z1_eq` itself needs only `ρ ≤ 1`, but is an identity of formulas.)
+- (i): Lean gives `b₁` and `s²` (in the form `det K / D`); not stated: `g₁ = A₁²/D`,
+  `s² = τ²+σ₁²−A₁²/D`, "`b = e₁ ⇔ ρ = ρ*`", "`s² ≤ τ²+σ₁²` with equality iff `ρ = ρ*`".
+- (iii): `z1_neg_iff` (`:149`) and `z1_gt_one_iff` (`:182`, with `ρ < ρ*` as hypothesis) are
+  about the closed form `τ²/A₁`. The article's `z₁ ∈ (0,1] ⇔ ρσ₂ ≤ σ₁` is not stated (it
+  follows from the two). Same content otherwise.
+- (iv): `singularity_reachable_iff` (`:160`) states `ρ* ≤ 1 ⇔ (1+κ₁)²/κ₁ ≤ κ₂` (`κ = σ²/τ²`),
+  equivalent to the article's `τ²+σ₁² ≤ σ₁σ₂` (comment in the proof, not a declaration).
+  "`z₁ > 1` needs `σ₁ < σ₂`": not stated (trivial).
+- Prop 5.2: only `z₁(1−b₁) = τ²/D` is in Lean. Not stated: `c₁ = (τ²+A₂)/D = 1 − σ₁(σ₁−ρσ₂)/D`,
+  "`c₁ > 1 ⇔ σ₁ < ρσ₂`", and the limit (disclosed as paper only).
+
+### 9. Thm 5.3 own-data weight; Prop 5.4 clipping — article-stronger (Thm), same (Prop)
+- `abs_bestZ_mul_norm_le_eigenvalues` (`Core.lean:167`), `abs_bestZ_mul_one_sub_le_eigenvalues`
+  (`:176`): `|zⱼ|‖eⱼ−b‖ ≤ τ²/λmin` and `|zⱼ(1−bⱼ)| ≤ τ²/λmin`, with `Kⱼⱼ = τ²+vⱼ`, `τ² ≥ 0`.
+  Same for the upper bounds. At `b = eⱼ` Lean's `zⱼ(1−bⱼ) = 0`, consistent with the
+  Definition's `cⱼ = 1`.
+- Not stated: `cⱼ − bⱼ ≥ 0` (disclosed in Appendix A as a two-line consequence) and
+  "in the model `K ⪰ τ²I`, so `τ²/λmin ≤ 1`" (no listed declaration).
+- Prop 5.4: `errVar_clipZ_le_iff` (`Blend.lean:128`, `g > 0`), `errVar_clipZ_bestZ` (`:122`,
+  `g·(clip zⱼ − zⱼ)²` = `g·dist²`), `errVar_clipZ_le` (`:114`). Same (numbers layer); last
+  sentence paper only, as disclosed.
+
+### 10. Lemma 6.1; Thm 6.2 price; Cor 6.3; Prop 6.4 three-term — same, with notes
+- Lemma 6.1: `blupWeight_unique` (`Core.lean:950`) is stated as uniqueness of the minimiser;
+  the article's form (sum one and `Kd − ℓ` constant ⇒ `d = d*`) is the unlisted
+  `eq_blupWeight_of_mulVec` (`Core.lean:941`, a `lemma`). Same content; suggest listing it.
+- Thm 6.2: `errVar_eq_blupWeight_add` (`:995`) is eq. (price) for `E_j` built from
+  `levelMoments K L (Kⱼⱼ)`. `exists_blendWeight_eq_blupWeight_iff` (`:1040`, `τ² ≠ 0`):
+  "some `z` gives the BLUP ⇔ `∃c ≠ Kⱼⱼ`, `Kᵢⱼ = c` for `i ≠ j`". The article says "`πⱼ(zⱼ) = 0`
+  ⇔ equal column" under `b ≠ eⱼ`; identifying "some `z`" with `zⱼ` uses uniqueness of the
+  best factor, not a single declaration. `blendWeight_eq_blupWeight_of_equalCol` (`:1023`) gives
+  the BLUP at `z = τ²/(Kⱼⱼ−c)`; "`= zⱼ`" again by uniqueness. "`zⱼ` minimises `πⱼ`" not stated
+  separately (immediate from the identity). Article's `J ≥ 2` is not needed by Lean.
+- Cor 6.3: `linMse_add_smul_blupWeight_sub` (`:1227`). Same.
+- Prop 6.4: `blupWeight_equicorr` (`Models/Equicorr.lean:158`) needs `σᵢ ≥ 0` and some
+  `σᵢ > 0` (article `σᵢ > 0`; Lean more general); `one_add_mul_pos_of_posDef` (`:46`) gives
+  `1+ρQ > 0`. Same. The equal-`σ` sentence is `blupWeight_equicorr_const` (`:183`, unlisted;
+  the listed `loadWeight_eq_glsWeight_of_const` gives only `μ̄_σ = μ̂`). Suggest listing it.
+
+### 11. Thm 7.1 balance; Cor 7.2 — same
+- `Core.balanced_iff` (`Core.lean:470`): `Σb = 1` ⇒ (balanced ⇔ `∃k, uⱼ(1−zⱼ) = k bⱼ`). Same.
+- `Core.balanced_iff_of_diag` (`:497`): extra hypothesis `vⱼ ≠ 0` (implicit in "`uⱼ ∝ 1/vⱼ`");
+  conclusion `uⱼ = c/(Kⱼⱼ−τ²)` with `c` possibly `0`. Same.
+
+### 12. Thm 7.3 best correction; Cor 7.4 shift; Thm 7.5 shift vs price — article-stronger (7.3, 7.4)
+- Thm 7.3: `bestCorrection_optimal` (`Core.lean:721`): `Σuγ* = 1` and `L(γ*) ≤ L(γ)` for balanced
+  `γ`; `u ≠ 0` as `∃j, uⱼ ≠ 0`. **Not stated**: the identity `L(γ) = L(γ*) + VΣφ(γ−γ*)²` and
+  uniqueness (both inside the proof via `predMse_eq_add_of_normal`). `ψ` and `L` are numbers
+  (`correctionLoss`, `imbalanceCov` definitions); their meaning as covariances/MSE is in
+  `CoreMoments.bestCorrection_mse_optimal` (`Moments/CoreMoments.lean:381`, unlisted).
+- Cor 7.4: the "**if and only if** `ψⱼ` constant" has only the "if" direction in Lean
+  (`commonShift_optimal`, `:761`). "Only if" needs the exact excess, which Appendix A says is
+  not formalized; so the converse of the iff is also unformalized (Appendix A mentions the
+  excess but not that the iff depends on it). `imbalanceCov_of_diag` (`:686`, `J ≥ 2`): same.
+- Thm 7.5: `commonShift_le_add` (`Core/BalanceShift.lean:38`, any constant `k`, `u ≥ 0`) gives
+  the first bound (`k = ψ̄`) and the second (`k = 0`); `commonShift_le_add_blendPrice` (`:116`)
+  gives `L(shift) ≤ L(γ) + Σuⱼπⱼ`. The middle link `(1/V)Σuψ² ≤ Σuπ` is only inside that
+  proof (via `imbalanceCov_eq_blendPrice_cov`, `sq_dotProduct_mulVec_le`). Same content.
+
+### 13. Thm 8.1 unbiased estimators; Prop 8.2 damping — differs in details
+- `Unequal.sigRhoHat_unbiasedMean`, `cHat_…`, `tauHat_…`, `KHat_unbiasedMean`
+  (`Fitting/UnequalEstimation.lean:320, 328, 435, 508`) hold for **any** noise table `N` and
+  `τ²` (article: `Nᵢⱼ = σᵢσⱼρᵢⱼ`-form); Lean's `Nᵢⱼ` is the article's `σᵢσⱼρᵢⱼ`, and the target
+  `muCov = Sᵢⱼ/(wᵢ*wⱼ*)·N` is the article's `Nᵢⱼ`. Lean asks `Dᵢⱼ ≠ 0` (article `> 0`).
+- `τ̂²`, `K̂`: Lean hypothesis is `w** − Σw²/w** ≠ 0`, not `J ≥ 2`. The bridge `J ≥ 2 ⇒ ≠ 0`
+  is the unlisted `wall_sub_ne_zero` (`:416`); the converse ("positive **iff** `J ≥ 2`") is not stated.
+- "For equal histories the condition on `Dᵢⱼ` is `T ≥ 2`": `den_pos_of_two_le` (`:141`) gives
+  `T ≥ 2 ⇒ D > 0`; "`T = 1 ⇒ D = 0`" is not stated. `count_self` gives `n_jj = |Tⱼ| − 2` (diagonal
+  only; the article's `nᵢⱼ = T−2` for all pairs under equal histories is not a listed statement).
+- `UnbiasedMean` is the repo's predicate "expectation of a quadratic form under this covariance
+  table and a common mean"; distribution-free as claimed.
+- Prop 8.2: `posDef_shrinkOffDiag` (`Fitting/OffDiagonal.lean:104`): `N̂ ⪰ 0`, `N̂ⱼⱼ > 0`,
+  `0 ≤ θ < 1` ⇒ `N̂^θ ≻ 0`. Adding `τ̂²₊I` is not in it. `Unequal.dampedK_posDef`
+  (`Models/Unequal.lean:233`) includes `+τ̂²I` but for a table of model form `σ²ᵢⱼρ̂ᵢⱼ` with
+  `ρ̂ ⪰ 0` (a different hypothesis from the article's `N̂ ⪰ 0`). Same in substance; one step
+  (`≻0 + ⪰0`) is between the two declarations.
+
+### 14. §9 immature years — Prop 9.1 same (recoded), Prop 9.2 differs, Prop 9.3 same-ish
+- Prop 9.1: `predMse_mulVec`, `predMse_aggregate_eq_blup_add`, `blup_eq_mulVec_blup_aggregate`,
+  `predMse_blup_aggregate_eq` (`Core/Blup.lean:364–449`) are general (any `K, X, ℓ, A, B`);
+  the cell model `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup` (`Reserving/UltimatesPricing.lean:195`)
+  in claims, `G ⪰ 0`, `w, s², y > 0`, every row has a cell. Recode disclosed. Same.
+- Prop 9.2 (i): `Benktander.cov_bfErr_level` (`Reserving/BenktanderMoments.lean:178`) is in a
+  specific model `R = pU + ε`, `V = (1−p)U + η` (all uncorrelated), and states
+  `cov(BF − (R+V), U) = −(1−p)τ²`: the error is taken against the **ultimate** `R+V`, not
+  against the level `μⱼ` as in the article's `cov(Û^BF − μⱼ, μⱼ)`. Same number (since
+  `R+V−U` is uncorrelated with `U`), different quantity. The second half of (i),
+  `V_BF = p²v + (1−p)²τ²`, is not in any listed declaration. (ii) arithmetic, (iii) `blup_congr`: as disclosed.
+- Prop 9.3: `Factor.cov_mul_mul_inSample_sameYear` (`Moments/PatternMoments.lean:283`) as described
+  in Appendix A (weaker independence, measurability, `Uⱼ` integrable, `ρₜ ∈ L²`). The "`> 0` if
+  `Var ρₜ > 0` and means positive" is arithmetic, not stated.
+
+### Not read
+Proofs (beyond locating where an identity lives); `Model.*`/`Unequal.*` wrappers other than those
+quoted; `Core.blup`, `eq_blup_of_normal`, `predMse_eq_add_of_normal` statements; definitions of
+`shrinkOffDiag`, `UnbiasedMean`, `unequalCov` beyond their docstrings; `Factor.integral_crossHat_pattern`,
+`UltimatesPricing.predMse_blup_clRatios_eq_cells` hypotheses in detail; `Unequal.unbiased_dev`
+beyond its statement; `Model.unbiased_dev`, `Model.sigRhoHat_self`, `bs_balance`;
+`linMse_damped_le`. Example §10 and all remarks not checked.
