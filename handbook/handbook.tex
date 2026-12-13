@@ -882,7 +882,10 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \lean{Credibility.Model.unbiased_dev}
 \end{result}
 \use Unbiased for the actual expectation, for any distribution with these moments (Result~\ref{res:integral_quad}).
+A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on the estimated noise table, beat it on the premium's error in 143 of 156 simulated worlds and lost in none (S167): on average $5.4$ points of the floor, $9$ with spread in $\sigma_j$, $1.8$ with equal $\sigma_j$; heavy tails keep the gain.
+\lean{Credibility.Model.minque_unbiased}
 \begin{caveat}
+  With equal $\sigma_j$ the smallest cohorts lose 3--4 points of it while the large ones gain (S167); simulation, not a theorem.
   $T \ge 2$, $J \ge 2$. $\widehat{\tau^2}$ can be negative and the table indefinite: truncate and repair (Result~\ref{res:damped}).
   With volumes of different shapes over the years and $T = 3 < J$ even the noise table $\hat\Sigma$ is not positive semidefinite: build $\hat K$ on its nearest PSD table $\hat\Sigma^+$ (negative eigenvalues set to 0, never further from the true $\Sigma$; Result~\ref{res:valid_tables}) and keep $\hat\Sigma$ for $\widehat{\tau^2}$ (study S78).
 \end{caveat}
@@ -1230,6 +1233,103 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   The cross term's sign is not guaranteed (Findings 39, 40). Treat $\gamma_L$ as a sensitivity.
 \end{caveat}
 \lean{Credibility.Cumulants.crossTerm_bs_pos_example}
+
+\begin{result}[The covariance of a fitted $K$ (Henderson III, MINQUE)]\label{res:hendersonCov}
+  Let $K = \sum_\ell\theta_\ell V_\ell$ and fit $\hat\theta = H^{-1}(y^\top Q_ky)_k$ with symmetric forms
+  that ignore the fixed effects ($Q_kX = 0$), $H_{k\ell} = \sum_{ij}(Q_k)_{ij}(V_\ell)_{ij}$. Then, for every distribution with
+  fourth moments,
+  \[
+    \operatorname{Cov}(\hat\theta) = H^{-1}\Gamma H^{-\top},\qquad
+    \Gamma_{kk'} = 2\operatorname{tr}(Q_kKQ_{k'}K) + \sum_{ijab}(Q_k)_{ij}(Q_{k'})_{ab}\kappa_{4,ijab}.
+  \]
+  The fixed effects and the third cumulants do not enter. With independent sources $y = X\beta + B\xi$ (levels, year shock,
+  cell noise; fourth cumulants $c_{4,s}$) the excess over the Gaussian $2\operatorname{tr}$ term is
+  $\sum_s c_{4,s}(B^\top Q_kB)_{ss}(B^\top Q_{k'}B)_{ss}$.
+  \lean{Credibility.Cumulants.covariance_henderson}
+  \lean{Credibility.Cumulants.invQuadCov_sources}
+\end{result}
+\use A standard error of $\hat\tau^2$, $\hat c$ or $\hat\rho$ that holds for skewed and heavy-tailed claims needs only an excess kurtosis per source.
+\begin{caveat}
+  The Gaussian form $2\operatorname{tr}$ understates the variance whenever a source has positive excess kurtosis and $(B^\top Q_kB)_{ss} \ne 0$; skewness does not matter.
+\end{caveat}
+
+\begin{result}[The plug-in's cross term for any $K$ linear in its parameters]\label{res:crossTermFit}
+  Let $K = D + \sum_\ell\theta_\ell V_\ell$ ($D$ known), $d^*$ the best weights and $g_\ell = \partial d^*/\partial\theta_\ell$
+  (the best predictor of a target with covariance $w_\ell - V_\ell d^*$ and mean $0$). Fit by Henderson III or MINQUE with
+  the estimator matrices $\mathcal Q_\ell = \sum_k(H^{-1})_{\ell k}Q_k$. The cross term of Result~\ref{res:plugIn} is, to first order,
+  \[
+    2E[AB] = 2\sum_\ell\langle\mathcal Q_\ell, F_\ell\rangle,\qquad
+    F_\ell(i,j) = \sum_{o,b}a_o(g_\ell)_b\,\kappa_{4,ijob},\quad a = (d^*, -1).
+  \]
+  Only fourth cumulants enter: no third cumulants, no Gaussian term, and not $D$. With independent sources
+  $2E[AB] = 2\sum_{\ell k}(H^{-1})_{\ell k}\sum_sc_{4,s}(B^\top Q_kB)_{ss}(B^\top a)_s(B^\top g_\ell)_s$.
+  Two fits differ by $2\sum_\ell\langle\mathcal Q_\ell - \mathcal Q'_\ell, F_\ell\rangle$; fits whose forms span the same space
+  give the same $\hat\theta$, so the same cross term. Fits that differ can reach any value of it unless the invariant part of every $F_\ell$ lies in the span of the $PV_mP$.
+  \lean{Credibility.Core.Target.crossTerm_blup}
+  \lean{Credibility.Cumulants.crossTerm_henderson}
+  \lean{Credibility.Cumulants.sum_kappa4_sources}
+  \lean{Credibility.Core.hasDerivAt_blup}
+  \lean{Credibility.Core.Target.crossTerm_fit_eq}
+  \lean{Credibility.Core.Target.crossTerm_fit_sub}
+  \lean{Credibility.Core.Target.crossTerm_fit_surj}
+  \lean{Credibility.Core.henderson_recombine}
+\end{result}
+\use Heavy tails move the plug-in's error at first order only through the fourth cumulants of each source; quote the cross term of the fit you use (ANOVA and REML differ by up to $3\times$ at small cohorts with unequal volumes, S165).
+\begin{caveat}
+  First order only; the sign is not guaranteed (Result~\ref{res:plugIn}). The ``every value'' half is proved in Lean; that it is also necessary is argued, not proved.
+\end{caveat}
+
+\begin{result}[Fay--Herriot: the cross term in closed form]\label{res:fayHerriotCross}
+  Areas $y_j = x_j^\top\beta + v_j + e_j$, $K = \operatorname{diag}D + \psi I$, target $\theta_i = x_0^\top\beta + v_i$, Prasad--Rao
+  $\hat\psi = (y^\top Qy - \operatorname{tr}(QD))/\operatorname{tr}Q$ for any symmetric $Q$ with $QX = 0$, and independent sources with
+  fourth cumulants $c_{4v}$ and $c_{4e_j}$. For any design
+  \[
+    2E[AB] = \frac{2}{\operatorname{tr}Q}\sum_jQ_{jj}\,g_j\bigl(c_{4v}(d^*_j - [j = i]) + c_{4e_j}d^*_j\bigr),
+  \]
+  $d^*$ the best weights, $g = \partial d^*/\partial\psi$. Known mean ($Q = I$, $m$ areas, $\gamma_i = \psi/(\psi + D_i)$, excess kurtoses $\kappa_v$, $\kappa_{e_i}$):
+  $2E[AB] = 2\psi D_i^2(D_i\kappa_{e_i} - \psi\kappa_v)/(m(\psi + D_i)^3)$, the term $2g_4$ of Chen--Lahiri--Rao.
+  \lean{Credibility.FayHerriot.crossTerm_prasadRao}
+  \lean{Credibility.FayHerriot.crossTerm_prasadRao_known_mean}
+\end{result}
+\use Kurtosis of the sampling noise raises the area's error, kurtosis of the area effect lowers it.
+\begin{caveat}
+  With $\beta$ estimated, agreement with Chen--Lahiri--Rao is to leading order in $m$ (derived, not in Lean).
+\end{caveat}
+
+\begin{result}[Year shocks: the cross term, and the balanced closed form]\label{res:yearShockCross}
+  Cells $y_{jt} = x_{jt}^\top\beta + u_j + \eta_t + e_{jt}$ (variances $\tau^2$, $c$, $s^2/w_{jt}$), target cohort $i$'s level, fitted $(c, \tau^2, s^2)$ by any invariant forms.
+  Exactly, with $Q[j,j]$ the sum of $Q$ over cohort $j$'s cells, $Q[t,t]$ over period $t$'s and $d_{j\cdot}$, $d_{\cdot t}$ the cohort and period sums:
+  \[
+    2E[AB] = 2\sum_{\ell k}(H^{-1})_{\ell k}\,S(Q_k, d^*, g_\ell),\quad
+    S = c_{4u}\sum_jQ[j,j](d_{j\cdot} - [j = i])g_{j\cdot} + c_{4\eta}\sum_tQ[t,t]d_{\cdot t}g_{\cdot t} + \sum_{jt}c_{4e_{jt}}Q_{jt,jt}d_{jt}g_{jt}.
+  \]
+  Balanced ($w_{jt} = w$, $J, T \ge 2$, $\nu = s^2/(wT)$, $z = \tau^2/(\tau^2 + \nu)$, $\kappa_u$, $\kappa_e$ the excess kurtoses of levels and cell noise), for the ANOVA forms and for MINQUE at the true $K$:
+  \[
+    2E[AB] = -\frac{2(J - 1)}{J^2}\,z^2(1 - z)\,\nu\,(\kappa_u + \kappa_e/T),
+  \]
+  at most $(\kappa_u + \kappa_e/T)(J - 1)/(2J^2)$ of $(1 - z)\tau^2$.
+  \lean{Credibility.YearShock.crossTerm_yearShock}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced_minque}
+\end{result}
+\use A quick size check of the plug-in penalty from two excess kurtoses; in balanced data ANOVA, MINQUE and REML's first step are the same fit.
+\begin{caveat}
+  With equal volumes the shock ($c$, $\kappa_\eta$) does not enter at all, and heavy tails lower the error here. With unequal volumes the fits differ (S165).
+\end{caveat}
+
+\begin{result}[MINQUE at the true $K$ minimizes the plug-in's variance term]\label{res:minqueBest}
+  The first-order excess of the plug-in BLUP is $g_3 + 2E[AB]$, $g_3 = \sum_{\ell m}G_{\ell m}\operatorname{Cov}(\hat\theta_\ell, \hat\theta_m)$, $G_{\ell m} = g_\ell^\top Kg_m$ (Result~\ref{res:plugIn}'s $E B^2$).
+  With zero fourth cumulants $2E[AB] = 0$ and, for every invariant unbiased fit, $\operatorname{Cov}(\hat\theta) - \operatorname{Cov}(\hat\theta_{\mathrm{MINQUE}}) \succeq 0$,
+  MINQUE with forms $RV_kR$, $R = K^{-1} - K^{-1}X(X^\top K^{-1}X)^{-1}X^\top K^{-1}$, at the true $K$. So $g_3$ is smallest for MINQUE for every target and design.
+  \lean{Credibility.Core.minque_hendersonEst_g3_min}
+  \lean{Credibility.Core.minque_g3_min}
+  \lean{Credibility.Core.minque_loewner_min}
+  \lean{Credibility.Core.invQuadCov_pythagoras}
+\end{result}
+\use For roughly normal claims fit by REML or MINQUE; the ANOVA fit costs up to $5\times$ in this term with unequal volumes (S166).
+\begin{caveat}
+  With heavy tails no fit ranks first for every cohort: at noise kurtosis $6$ the smallest cohort has ANOVA $7.0\%$ against MINQUE $15.6\%$ of the BLUP's MSE, the largest $18.2\%$ against $10.2\%$ (S166). Report the cross term of the fit used (Result~\ref{res:crossTermFit}).
+\end{caveat}
 
 % ===========================================================================
 \section{Beyond second moments}\label{sec:higher}
@@ -1822,7 +1922,7 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
   \lean{Credibility.CutCurse.integral_cutGain_sub_df}
   \lean{Credibility.CutCurse.cutDf_const}
 \end{result}
-\use Group credibility selection-adjusted: $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$, within groups $1 - \sigma^2(n - \mathrm{df})/W$, with $\mathrm{df}$ estimated by bootstrap (Finding 101; the identity is proved, the rule is numerical).
+\use Group credibility selection-adjusted: $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$, within groups $1 - \sigma^2(n - \mathrm{df})/W$, with $\mathrm{df}$ estimated by bootstrap (Finding 101; the identity is proved, the rule is numerical). With unequal volumes give each cohort its own within credibility $\hat Z_{w,j} = w_j\tilde\tau^2/(w_j\tilde\tau^2 + \sigma^2)$, $\tilde\tau^2 = \max\bigl(0,\ W - \sigma^2(n - \mathrm{df})\bigr)\big/\bigl(\sum_jw_j\,(n - \mathrm{df})/n\bigr)$ (S163).
 \begin{caveat}
   ANOVA's $\mathrm{df} = 2$ holds for groups fixed in advance; for groups cut from the same estimates $\mathrm{df}$ is larger and $B^*$ is inflated by the noise.
   Only $B^* - \sigma^2(\mathrm{df} - 1)$ is unbiased: $\hat Z_G$ is a ratio. If $1/B^*$ is integrable, $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df} - 1))$ with $S$ the mean signal (Jensen, low on average); under normal noise a fixed cut's $\hat Z_G = 1 - \sigma^2/B^*$ has no mean ($E\hat Z_G = -\infty$), so use $\max(0, \hat Z_G)$, whose mean at the null is $\approx 0.151$ above its target $0$ (Finding 101; the $0.151$ is by hand, not in Lean). A bootstrapped $\mathrm{df}$ is not covered.
@@ -3165,7 +3265,7 @@ which has the details. The paper explains each where it belongs.
   \item[{97. The delta-method covariance of ultimates needs uncorrelated targets across years.}] For affine estimators the exact covariance is $g_s^{\mathsf T}\Sigma g_t - g_s^{\mathsf T}c_t - g_t^{\mathsf T}c_s + \cov(T_s, T_t)$; Result~\ref{res:ultSE}'s $[s = t]\Var T_s$ is right only if different years' targets are uncorrelated. Counterexample: $g_s = g_t = 0$, $T_s = T_t = F$: the covariance is $\Var F$, the formula $0$. With a factor common to accident years (Findings 88, 90, 91) the missing term is what S136 saw on CAS paid. The first order for nonlinear estimators is not proved.
   \lean{Credibility.UltimateSE.cov_err_affine}
   \lean{Credibility.UltimateSE.cov_err_affine_of_uncorr}
-  \item[{101. Selection-adjusted between sum of squares: unbiased for the signal; $\hat Z_G$ is not.}] For any data-chosen cut and independent noise of mean $0$, variance $\sigma^2/w_j$ (any law), $E[B^* - \sigma^2(\mathrm{df} - 1)]$ is the signal, $\mathrm{df} = \sum_jw_jE[g_j\varepsilon_j]/\sigma^2$; a fixed cut has $\mathrm{df} = 2$. The ratio $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$ satisfies $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df} - 1))$ when $1/B^*$ is integrable and has no mean for a fixed cut under normal noise; $\max(0, \hat Z_G)$ has null mean $\approx 0.151$ (Result~\ref{res:cutDf}; the $0.151$ and a bootstrapped $\mathrm{df}$ are numerical).
+  \item[{101. Selection-adjusted between sum of squares: unbiased for the signal; $\hat Z_G$ is not.}] For any data-chosen cut and independent noise of mean $0$, variance $\sigma^2/w_j$ (any law), $E[B^* - \sigma^2(\mathrm{df} - 1)]$ is the signal, $\mathrm{df} = \sum_jw_jE[g_j\varepsilon_j]/\sigma^2$; a fixed cut has $\mathrm{df} = 2$. The ratio $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$ satisfies $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df} - 1))$ when $1/B^*$ is integrable and has no mean for a fixed cut under normal noise; $\max(0, \hat Z_G)$ has null mean $\approx 0.151$ (Result~\ref{res:cutDf}; the $0.151$ and a bootstrapped $\mathrm{df}$ are numerical). With unequal volumes one $\hat Z_w$ for all cohorts costs up to $0.82\sigma^2$ per cohort at large $n$ (normal levels, S163), a per-cohort $\hat Z_{w,j}$ up to $0.27\sigma^2$, against $0.094\sigma^2$ with equal volumes.
   \lean{Credibility.CutCurse.integral_cutGain_sub_df}
   \lean{Credibility.CutCurse.cutDf_const}
   \lean{Credibility.CutCurse.integral_adjGroupCred_le}
@@ -3196,6 +3296,25 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.LinexGammaPoisson.linex_premium_blend}
   \lean{Credibility.LinexGammaPoisson.posterior_linex_blend}
   \lean{Credibility.LinexGammaPoisson.bayesRisk_blend}
+  \item[{108. The covariance of a Henderson III / MINQUE fit needs only fourth cumulants.}] $\operatorname{Cov}(\hat\theta) = H^{-1}\Gamma H^{-\top}$, $\Gamma_{kk'} = 2\operatorname{tr}(Q_kKQ_{k'}K) + \sum(Q_k)_{ij}(Q_{k'})_{ab}\kappa_{4,ijab}$: the fixed effects and the third cumulants never enter, so skewed claims do not change a fitted $K$'s precision and the Gaussian form understates it under heavy tails (Result~\ref{res:hendersonCov}).
+  \lean{Credibility.Cumulants.covariance_henderson}
+  \lean{Credibility.Cumulants.invQuadCov_sources}
+  \item[{109. The plug-in's first-order cross term, for any $K$ linear in its parameters, carries only fourth cumulants.}] $2E[AB] = 2\sum_{\ell k}(H^{-1})_{\ell k}\operatorname{quadProdCov}(Q_k, a, g_\ell)$; for the BLUP only $\sum Q_ka\,g_\ell\,\kappa_4$ remains (no third cumulants, no Gaussian term), and a known part $D$ of $K$ does not enter. Closed forms: Fay--Herriot (equal to Chen--Lahiri--Rao's $2g_4$ with known mean), year shocks, and balanced year shocks $-\frac{2(J-1)}{J^2}z^2(1-z)\nu(\kappa_u + \kappa_e/T)$, in which the shock does not enter (Results~\ref{res:crossTermFit}--\ref{res:yearShockCross}).
+  \lean{Credibility.Cumulants.crossTerm_henderson}
+  \lean{Credibility.Core.Target.crossTerm_blup}
+  \lean{Credibility.Core.hasDerivAt_blup}
+  \lean{Credibility.Core.henderson_recombine}
+  \lean{Credibility.FayHerriot.crossTerm_prasadRao}
+  \lean{Credibility.YearShock.crossTerm_yearShock}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced_minque}
+  \item[{110. The cross term belongs to the fit, not only to the model.}] It is linear in the estimator matrices, $2E[AB] = 2\sum_\ell\langle\mathcal Q_\ell, F_\ell\rangle$; unbiased invariant fits reach every value unless the invariant part of each $F_\ell$ lies in the model's span. Year shocks with unequal volumes: ANOVA forms against MINQUE differ up to $3\times$ at the smallest cohort (S165); with equal volumes they coincide (Result~\ref{res:crossTermFit}).
+  \lean{Credibility.Core.Target.crossTerm_fit_eq}
+  \lean{Credibility.Core.Target.crossTerm_fit_sub}
+  \lean{Credibility.Core.Target.crossTerm_fit_surj}
+  \item[{111. With zero fourth cumulants MINQUE at the true $K$ minimizes the plug-in's variance term; with heavy tails no fit ranks first everywhere.}] $\operatorname{Cov}(\hat\theta) \succeq \operatorname{Cov}(\hat\theta_{\mathrm{MINQUE}})$ for every invariant unbiased fit, hence $g_3$ smallest for every target. At noise kurtosis $6$ (year shocks, mild volume spread) the smallest cohort has ANOVA $7.0\%$ against MINQUE $15.6\%$ of the BLUP's MSE, the largest $18.2\%$ against $10.2\%$ (S166; Result~\ref{res:minqueBest}).
+  \lean{Credibility.Core.minque_hendersonEst_g3_min}
+  \lean{Credibility.Core.minque_loewner_min}
 \end{description}
 
 \end{document}
