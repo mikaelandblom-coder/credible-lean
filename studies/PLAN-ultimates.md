@@ -304,6 +304,9 @@ Each step answers: who uses it · how common · does it generalize · model.
   "Pending" in `handbook/outline.md` and `paper/outline.md` as each step closes.
   *App part done 2026-12-07 (Sonnet):* every card U1–U7 added already carries its own explanation on the page (Estimated ultimates in Regions and Monthly, Target select, SE spread, paid vs incurred note, counts × severity note); the only gap was the "Not yet seen" column, now explained under "How the current year is built". Handbook and paper parts remain (their Pending lists).
 
+## Pending (from literature)
+- *Gluck's Generalized Cape Cod against the BLUP* (2026-12-13, `studies/literature.md` §10bv, Taylor 2026). Practitioners smooth chain-ladder row ultimates with fixed weights `λ^|i−k|` (Gluck 1997), which Taylor shows is the MMSE smoother of a random-walk level only for a doubly-infinite, homoscedastic series. Goal: the excess MSE of those weights against the BLUP of `Models/KalmanMean` at the current (and latest few) accident years, with per-year noise from the volume `w·p` rule (Finding 89) and the error covariance of `Reserving/UltimateSE` (Finding 97). Open: is it a one-line instance of the fixed-weight price in `Core/Blup.lean`, and how large is it on typical triangles (a study first, then Lean only if it matters)?
+
 ## Rules for every chat in this plan
 - One step per chat; finish with the commit, the plan line ticked, and a next-chat prompt.
 - A result that matters in general goes to `FINDINGS.md` (and Lean when it is a

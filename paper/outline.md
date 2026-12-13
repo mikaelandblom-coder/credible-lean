@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Taylor (2026, arXiv 2612.14162; `studies/literature.md` §10bv): CL, BF, Cape Cod and Gluck's Generalized Cape Cod as one state-space model of the row ultimates; §8.8 (Kalman form: Gluck's weights are its doubly-infinite, constant-noise case) and §10 Related work can cite it.
 - T8 (2026-12-13, Finding 89): the volume rule `w·p` is now one theorem (`UltimatesPricing`), for any covariance of the years' levels and for past and current years; §8 "Ultimates as pricing data" and the concordance can cite it (the current year: own noise at full volume in the target covariance).
 - U6b (2026-12-13), left from U6: `NonnegWeights` (Finding 93) only in the concordance, `TariffBlend` (Finding 55) in §9. Part E has no blueprint chapter; §8's fitted-moment paragraphs point back to §5 (accepted).
 - (Cleared 2026-12-13: U6b `Kalman`, `KalmanMean`, `RatioUnits` now §8.8 "A persistent shock over many years: the Kalman form" and §8.9 "A multiplicative tariff as a change of units", both listed in the §8 intro; U1 (Henderson III as one generic estimator, in §8.3 "Estimating it" and the concordance); Findings 103, 104, also removed from the open list in §10 "Time".)
