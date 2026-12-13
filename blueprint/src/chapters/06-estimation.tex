@@ -530,14 +530,88 @@ proved once for any symmetric $C$.
   Theorem~\ref{thm:crossTerm_blup} with three parameters and no known part.
 \end{proof}
 
+\begin{lemma}[Year shocks, balanced: the pieces]\label{lem:ys_balanced_pieces}
+  \lean{Credibility.YearShock.blup_bal,
+        Credibility.YearShock.blupDeriv_bal0,
+        Credibility.YearShock.blupDeriv_bal1,
+        Credibility.YearShock.blupDeriv_bal2,
+        Credibility.YearShock.hendersonMat_bal,
+        Credibility.YearShock.hBal_mul_hBalInv,
+        Credibility.YearShock.kappaSum_bal,
+        Credibility.YearShock.V_mulVec,
+        Credibility.YearShock.K_mulVec,
+        Credibility.YearShock.nJ_ne,
+        Credibility.YearShock.nT_ne,
+        Credibility.YearShock.sum_dBal_t,
+        Credibility.YearShock.sum_dBal_j,
+        Credibility.YearShock.sum_vBal_t,
+        Credibility.YearShock.sum_vBal_j,
+        Credibility.YearShock.sum_dBal,
+        Credibility.YearShock.K_mulVec_vBal,
+        Credibility.YearShock.ones_transpose_mulVec_vBal,
+        Credibility.YearShock.projP_mul_mul,
+        Credibility.YearShock.sum_ind_sub,
+        Credibility.YearShock.sum_ind_sub_sq,
+        Credibility.YearShock.sum_cohort_dBal_vBal,
+        Credibility.YearShock.sum_dBal_mul_vBal,
+        Credibility.YearShock.V_symm,
+        Credibility.YearShock.V_row,
+        Credibility.YearShock.projQ_eq,
+        Credibility.YearShock.projQ_cohort,
+        Credibility.YearShock.projQ_diag,
+        Credibility.YearShock.V_posSemidef0,
+        Credibility.YearShock.V_posSemidef1,
+        Credibility.YearShock.K_posDef,
+        Credibility.YearShock.ones_injective,
+        Credibility.YearShock.projQ_symm,
+        Credibility.YearShock.projQ_mul_ones}
+  \leanok
+  \uses{def:ys_model, lem:ys_kappa4}
+  With $w_{jt} = w$, $X = \mathbf 1$, $Q_k = PV_kP$: $K \succ 0$ (for $c, \tau^2 \ge 0$, $s^2, w > 0$);
+  $d^*_{jt} = (z[j = i] + (1-z)/J)/T$; $g_\ell = a_\ell v$ with $v_{jt} = ([j = i] - 1/J)/T$,
+  $a = (0, (1-z)/(\tau^2+\nu), -z/(wT(\tau^2+\nu)))$; $PV_kP = V_k - (r_k/JT)\mathbf 1\mathbf 1^\top$
+  ($r_k$ the row sums of $V_k$), so
+  $H = \begin{psmallmatrix} J^2(T-1) & 0 & J(T-1)/w\\ 0 & T^2(J-1) & T(J-1)/w\\
+  J(T-1)/w & T(J-1)/w & (JT-1)/w^2\end{psmallmatrix}$, with an explicit inverse; and
+  $S(Q, d^*, a v) = a\tfrac{J-1}{J}\bigl(-c_{4u}(1-z)Q_{[j][j]} + c_{4e}Q_{jt,jt}z/T\bigr)$ when
+  $Q_{[j][j]}$ and $Q_{jt,jt}$ are constant.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:ys_model, lem:ys_kappa4}
+  $d^*$ and $g_\ell$ satisfy the BLUP's Lagrange conditions ($Kd = \ell + X\lambda$, $X^\top d = x_0$),
+  which determine them; the rest is summing indicators.
+\end{proof}
+
+\begin{theorem}[Year shocks, balanced: the closed form]\label{thm:ys_crossTerm_balanced}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced}
+  \leanok
+  \uses{thm:ys_crossTerm, lem:ys_balanced_pieces}
+  Equal volumes $w_{jt} = w$, $X = \mathbf 1$, the ANOVA forms $Q_k = PV_kP$,
+  $P = I - \mathbf 1\mathbf 1^\top/(JT)$, $J, T \ge 2$, $c \ge 0$, $\tau^2, s^2, w > 0$, a common
+  $c_{4e}$. With $\nu = s^2/(wT)$ and $z = \tau^2/(\tau^2 + \nu)$,
+  $2\mathrm E[AB] = -\tfrac{2(J-1)}{J^2}\, z^2(1-z)\,\nu\,\bigl(c_{4u}/\tau^4 + c_{4e}w^2/(s^4T)\bigr)$.
+  Neither $c$ nor $c_{4\eta}$ enters.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ys_crossTerm, lem:ys_balanced_pieces}
+  $d^*_{jt} = (z[j = i] + (1-z)/J)/T$ and $g_\ell = a_\ell v$, $v_{jt} = ([j = i] - 1/J)/T$,
+  $a = (0, (1-z)/(\tau^2+\nu), -z/(wT(\tau^2+\nu)))$, each checked against the BLUP's Lagrange
+  conditions. $PV_kP = V_k - (r_k/JT)\mathbf 1\mathbf 1^\top$ with $r_k$ the row sums of $V_k$, so
+  $H$ is explicit, with an explicit inverse. Since $v_{\cdot t} = 0$ the shock term of $S$ vanishes;
+  the level and noise terms are $-c_{4u}(1-z)Q_{[j][j]}(J-1)/J$ and $c_{4e}Q_{jt,jt}\,z(J-1)/(JT)$
+  per unit of $a_\ell$. Summing against $H^{-1}$ gives the formula.
+\end{proof}
+
 \begin{remark}[Finding 109: year shocks]
   The shock enters only through the period sums $Q_{[t][t]}$ of the forms and $d_{\cdot t}$, $g_{\cdot t}$
   of the weights: forms blind to year effects drop $c_{4\eta}$ (but then $c$ is not fitted).
   Skewness of any source does not enter.
-  Balanced ($w_{jt} = w$, $X = \mathbf 1$; derivation, not in Lean): $d^*$ and $g_\ell$ do not depend on $c$ and
-  $d^*$, $g_\ell$ have equal period sums, so $c$ and $c_{4\eta}$ drop out; for the forms $P V_k P$,
-  $2E[AB] = -\tfrac{2(J-1)}{J^2}\, z^2(1-z)\,\nu\,(\kappa_u + \kappa_e/T)$ with $\nu = s^2/(wT)$,
-  $z = \tau^2/(\tau^2+\nu)$ and $\kappa$ the excess kurtoses.
+  Balanced (Theorem~\ref{thm:ys_crossTerm_balanced}): $d^*$ and $g_\ell$ do not depend on $c$ and
+  $g_\ell$ has zero period sums, so $c$ and $c_{4\eta}$ drop out; with the excess kurtoses
+  $\kappa_u = c_{4u}/\tau^4$, $\kappa_e = c_{4e}w^2/s^4$,
+  $2E[AB] = -\tfrac{2(J-1)}{J^2}\, z^2(1-z)\,\nu\,(\kappa_u + \kappa_e/T)$: heavy tails lower the MSE.
 \end{remark}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}

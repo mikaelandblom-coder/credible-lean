@@ -2816,7 +2816,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    where every `Qₖ` is 0, so it would not enter either (not stated in Lean). Consistent with Finding 94 (a common
    shock with equal volumes never enters the pooled plug-in's cross term): there the forms are within-year
    contrasts. App check: S164.
-   *Balanced closed form* (2026-12-13; derivation, not in Lean; checked to 10⁻¹⁵ against `yearshock-cross.js`'s
+   *Balanced closed form* (2026-12-13; Lean `YearShock.crossTerm_yearShock_balanced`, J, T ≥ 2; checked to 10⁻¹⁵ against `yearshock-cross.js`'s
    `formula` with `w` constant, (J, T) = (6, 4), (3, 7), two `θ`, two `w`). `wⱼₜ = w`, `X = 1`, `ν = s²/(wT)` (variance
    of a cohort's mean noise), `z = τ²/(τ² + ν)`, excess kurtoses `κ_u = c₄u/τ⁴`, `κ_e = c₄e w²/s⁴`. `K`'s eigenspaces are
    the two-way ANOVA ones (grand mean, cohort contrasts, period contrasts, interaction). Then
@@ -2833,5 +2833,6 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    heavy tails in either source lower the MSE here (unlike Prasad–Rao with known `D`, where noise kurtosis raises it:
    there `D` is known; here `s²` is fitted from the same cells). 'minque' gives the same value in every case checked
    (the balanced MINQUE forms span the same ANOVA sums; not proved). Order `1/J`, not `1/(JT)`: more periods do not
-   remove the level part. **Not done:** a Lean statement (the ANOVA eigen-decomposition of `K`); the unbalanced case
-   beyond S164's numbers.
+   remove the level part. Lean proves `d*`, `gₗ` by the Lagrange conditions (`blup_bal`, `blupDeriv_bal0`–`2`),
+   `H` and an explicit `H⁻¹` (`hendersonMat_bal`, `hBal_mul_hBalInv`), no eigen-decomposition needed. **Not done:**
+   'minque' forms; the unbalanced case beyond S164's numbers.
