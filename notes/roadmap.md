@@ -93,7 +93,7 @@ its part's folder and a blueprint chapter.
 
 ### 2f. Publication
 Plan: "Publication plan" in `paper/outline.md`. Order (owner, 2026-12-13): tie up loose ends →
-plan and draft the journal paper (the owner has structure suggestions) → external review (ChatGPT,
+plan and draft the journal paper (the owner has structure suggestions; review triage `paper/reviews/2026-12-13-chatgpt-review.md`) → external review (ChatGPT,
 Google Deep Review) → fix the feedback → release v4.0.0 (`release-v4.md`) → the journal cites that
 release, as the very last step.
 
