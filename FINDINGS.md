@@ -2924,7 +2924,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    estimated kurtosis, a Lean form of (b) or (c).
 
 112. **Statement review of the journal article: where its wording goes beyond the Lean statements named in
-   its Appendix A.** An AI review (Opus, 2026-12-13; the owner has checked only result 1, see
+   its Appendix A.** An AI review (Opus, 2026-12-13; the owner chose not to check by hand, see
    `paper/journal/statement-check.md`) compared each result of `paper/journal/article.tex` with its Lean
    declarations. No contradiction was found; every difference is a part of the article's statement that no
    listed declaration covers, or a hypothesis that differs in form. Theorem statements are unchanged.
@@ -2940,6 +2940,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (c) *Different quantity, same value:* Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
    with the level in the article; Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
    bounds rather than eigenvalues.
+   (d) Prop 2.1: `K ⪰ τ²I` is not stated (one step from `Unequal.errCov_posSemidef`, `K_eq_errCov`); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
    consequence of listed declarations or still open for a Lean form. Follow-up: Appendix A states them as

@@ -5,25 +5,27 @@ the owner reads the article's wording next to the Lean statement(s) named in App
 of `article.tex` and says whether they say the same thing. Lean checks the proof; this
 checks the statement. Started 2026-12-13 (Default chat, Lean files read, not built).
 
+Owner decision (2026-12-13): the owner skips the hand check of statements; all 14 groups were reviewed by an AI (Claude Opus) only. The Status column therefore reads `skipped` (owner) and the Opus verdicts are in the section below.
+
 Status: `-` not yet shown, `shown` walked through, awaiting owner, `ok` owner says
 same, `differs` logged in `FINDINGS.md`, `skipped` owner chose not to check.
 
 | # | Result (article) | Lean (Appendix A) | Status |
 |---|------------------|-------------------|--------|
-| 1 | Prop 2.1 `K = L+N`, `K ≻ 0` | `Model.K_apply`, `Model.K_posDef`, `Moments.cov_cohortEst` | shown |
-| 2 | Lemma 3.1 inverse-variance weights | `invVarWeight_optimal` | - |
-| 3 | Thm 3.2 GLS weights | `glsWeight_optimal`, `mulVec_glsWeight` | - |
-| 4 | Lemma 4.1 vertex form | `BlendMoments.errVar_eq` | - |
-| 5 | Thm 4.2 best factor | `Core.bestZ_eq` | - |
-| 6 | Cor 4.3 special cases; Prop 4.x converse | `Core.b_of_diag`, `Core.b_eq_of_equalCov`, `Core.equalCov_of_b_eq_z` | - |
-| 7 | Lemma BLUP; Prop cost of ignoring correlation | `Core.blupWeight_optimal`, `Core.linMse_blupWeight_working_le` | - |
-| 8 | Thm two cohorts; Prop smooth blend | `TwoCohorts.*` | - |
-| 9 | Thm own-data weight (`c_j`); Prop clipping | `Core.abs_bestZ_mul_one_sub_le_eigenvalues`, `BlendMoments.errVar_clipZ_le` | - |
-| 10 | Lemma constant residual; Thm price of the blend; Cor; Prop three-term | `Core.errVar_eq_blupWeight_add`, `Core.exists_blendWeight_eq_blupWeight_iff`, `Core.blupWeight_diag_add_rankOne` | - |
-| 11 | Thm balance; Cor | `Core.balanced_iff`, `Core.balanced_iff_of_diag` | - |
-| 12 | Thm best correction; Cor shift; Thm shift vs price | `Core.bestCorrection_optimal`, `Core.commonShift_le_add_blendPrice` | - |
-| 13 | Thm unbiased estimators; Prop damping | `Unequal.KHat_unbiasedMean`, `Unequal.dampedK_posDef` | - |
-| 14 | §9 immature years: CL, BF, pooled pattern | `Core.predMse_aggregate_eq_blup_add`, `Benktander.cov_bfErr_level`, `Factor.cov_mul_mul_inSample_sameYear` | - |
+| 1 | Prop 2.1 `K = L+N`, `K ≻ 0` | `Model.K_apply`, `Model.K_posDef`, `Moments.cov_cohortEst` | skipped (owner); Opus reviewed |
+| 2 | Lemma 3.1 inverse-variance weights | `invVarWeight_optimal` | skipped (owner); Opus reviewed |
+| 3 | Thm 3.2 GLS weights | `glsWeight_optimal`, `mulVec_glsWeight` | skipped (owner); Opus reviewed |
+| 4 | Lemma 4.1 vertex form | `BlendMoments.errVar_eq` | skipped (owner); Opus reviewed |
+| 5 | Thm 4.2 best factor | `Core.bestZ_eq` | skipped (owner); Opus reviewed |
+| 6 | Cor 4.3 special cases; Prop 4.x converse | `Core.b_of_diag`, `Core.b_eq_of_equalCov`, `Core.equalCov_of_b_eq_z` | skipped (owner); Opus reviewed |
+| 7 | Lemma BLUP; Prop cost of ignoring correlation | `Core.blupWeight_optimal`, `Core.linMse_blupWeight_working_le` | skipped (owner); Opus reviewed |
+| 8 | Thm two cohorts; Prop smooth blend | `TwoCohorts.*` | skipped (owner); Opus reviewed |
+| 9 | Thm own-data weight (`c_j`); Prop clipping | `Core.abs_bestZ_mul_one_sub_le_eigenvalues`, `BlendMoments.errVar_clipZ_le` | skipped (owner); Opus reviewed |
+| 10 | Lemma constant residual; Thm price of the blend; Cor; Prop three-term | `Core.errVar_eq_blupWeight_add`, `Core.exists_blendWeight_eq_blupWeight_iff`, `Core.blupWeight_diag_add_rankOne` | skipped (owner); Opus reviewed |
+| 11 | Thm balance; Cor | `Core.balanced_iff`, `Core.balanced_iff_of_diag` | skipped (owner); Opus reviewed |
+| 12 | Thm best correction; Cor shift; Thm shift vs price | `Core.bestCorrection_optimal`, `Core.commonShift_le_add_blendPrice` | skipped (owner); Opus reviewed |
+| 13 | Thm unbiased estimators; Prop damping | `Unequal.KHat_unbiasedMean`, `Unequal.dampedK_posDef` | skipped (owner); Opus reviewed |
+| 14 | §9 immature years: CL, BF, pooled pattern | `Core.predMse_aggregate_eq_blup_add`, `Benktander.cov_bfErr_level`, `Factor.cov_mul_mul_inSample_sameYear` | skipped (owner); Opus reviewed |
 
 Not checked by hand regardless: proofs line by line; the example's numbers beyond the
 recomputation; remarks.
@@ -202,6 +204,39 @@ which Appendix A does not list for §§3–8.
 - Prop 9.3: `Factor.cov_mul_mul_inSample_sameYear` (`Moments/PatternMoments.lean:283`) as described
   in Appendix A (weaker independence, measurability, `Uⱼ` integrable, `ρₜ ∈ L²`). The "`> 0` if
   `Var ρₜ > 0` and means positive" is arithmetic, not stated.
+
+### 1. (Opus) Prop 2.1 the matrix K — article-stronger (weights), same otherwise
+Checks the earlier notes in "### 1." above.
+- **Weights: the earlier note (a) is right.** `Model.a` (`Models/Model.lean:21`) is
+  `invVarWeight` (eq. 23), `Unequal.a` (`Models/Unequal.lean:36`) inverse-variance on `Tⱼ`;
+  `Model.K` (`Model.lean:27`) and `σ2` (`:24`) are built from these `a`. So `K_apply`
+  (`Model.lean:111`, `Unequal.lean:73`) and `K_posDef` (`Model.lean:123`, `Unequal.lean:188`)
+  are stated only for inverse-variance weights. The article's "any `aⱼₜ` with `Σₜ aⱼₜ = 1`"
+  (and `E μ̂ⱼ = μ`) is not a stated declaration. Closest: `Unequal.Noise.cov_cohortLin`
+  (`Moments/UnequalMoments.lean:172`, any weights `c, c'`, gives the raw double sum, not the
+  closed form `σ²ᵢⱼρᵢⱼ + τ²δᵢⱼ`) and `integral_cohortLin` (`:164`, mean `(Σc)μ`). The
+  `K_apply` proof uses only `sum_a` (`Unequal.lean:49`), so the general form is a restatement, not new math.
+- **`cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ`: earlier note (b) is half right; Appendix A's pointer is wrong.**
+  `Model.moments` (`Model.lean:86`) is a numbers-layer record: `covCohortTarget := M.τ2` is a
+  *definition* (`moments_eq_mk`, `:89`), not a proof about random variables, and only the
+  diagonal `i = j`. As actual covariances: diagonal in `Model.Noise.moments_eq`
+  (`Moments/Moments.lean:221`, 5th conjunct, needs `K ≻ 0`); full `δᵢⱼ` only as the field
+  proof `cov_level_est` of `Unequal.Noise.toEstimates` (`UnequalMoments.lean:229`, stated as
+  `cov(μᵢ, μ̂ⱼ) = (τ²I)ᵢⱼ`, i.e. `Core.Estimates` field `CoreMoments.lean:106`), and as lemma
+  `cov_cohortLin_trueMean` (`UnequalMoments.lean:183`): `(Σₜ cₜ)τ²δᵢⱼ` for **any** weights `c`.
+  No named theorem states it; Appendix A should cite `cov_cohortLin_trueMean` or `toEstimates`.
+- **M1/M2 vs `Noise`: same.** `Model.Noise` (`Moments.lean:38`) has exactly: `η_mean`, `ε_mean`
+  (mean 0), `cov_η_η = δ` (unit variance, uncorrelated), `cov_η_ε = 0` (η uncorrelated with every
+  ε), `cov_ε_ε = ρᵢⱼδₜₛ` (M2; unit variance of ε via `ρ_self`). Extras implicit in the article:
+  `MemLp 2` for each variable, `IsProbabilityMeasure P`. M3 = `Model` fields `τ2_pos`, `σ_pos`,
+  `ρ_self`, `ρ_symm` (`Models/Data.lean:18–28`); `μ` is a plain parameter. `K = cov(μ̂ᵢ, μ̂ⱼ)`:
+  `Model.Noise.cov_cohortEst` (`Moments.lean:171`), via `Unequal.Noise.cov_cohortEst`
+  (`UnequalMoments.lean:207`); entries `cov(μᵢₜ, μⱼₛ)` in `cov_obs` (`Moments.lean:155`).
+- **Positivity: same in substance.** `Model.K_apply`/`K_posDef` need `[Nonempty T]` (article
+  implicitly `T ≥ 1`). `N ⪰ 0` is `Unequal.errCov_posSemidef` (`Unequal.lean:156`, under the
+  weaker per-period block hypothesis), `K = N + τ²I` is `K_eq_errCov` (`:149`); `K ⪰ τ²I` itself
+  is not stated (one step from these two). Neither is in Appendix A. Remark 2.x (`ρ ⪰ 0` iff
+  such variables exist) is `Model.exists_noise_iff` (`Moments.lean:277`, needs `Nonempty T`).
 
 ### Not read
 Proofs (beyond locating where an identity lives); `Model.*`/`Unequal.*` wrappers other than those
