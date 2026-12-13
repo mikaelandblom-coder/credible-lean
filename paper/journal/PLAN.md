@@ -7,8 +7,7 @@ paper `paper/paper.tex` (sections named below). Source: `paper/journal/article.t
 ## What the article is
 
 - **One focused theory article**, about 20 pages plus appendix proofs, frozen once
-  submitted (no syncing with `paper.tex`). It goes to arXiv and then to an actuarial journal
-  (`paper/outline.md`, "Publication plan": SAJ, ASTIN Bulletin, EAJ, Variance).
+  submitted (no syncing with `paper.tex`). It goes to arXiv (owner, 2026-12-13: no journal submission planned for now).
 - **Self-contained** (`paper/ARXIV.md` §1): every result it uses is stated in it; every
   theorem and proposition has a hand-written proof (main text if short, else Appendix A),
   taken from the blueprint's informal proofs. No "Finding n", "S n" or "Handbook (n)"
@@ -90,19 +89,29 @@ beyond the estimator count, groups, crossed levels, monthly factor, vector level
 reserving, Kalman); the cost of ignoring correlation (paper §3.3, one sentence in §10);
 choosing cohorts; the four data sets (one sentence with the caveat); studies and the app.
 
+## Decisions (owner, 2026-12-13)
+
+- **arXiv only, for now.** No journal submission planned (hobby project, no time for a
+  referee process). The article stays frozen and self-contained, as arXiv asks; journal
+  formatting, page limits and the "citation of the release last" step are dropped. A
+  journal can still be tried later from the same file.
+- **Title:** option 2 above, unless the content changes significantly.
+- **Data:** none. A later version may add real card data from the future master thesis.
+
 ## Open questions for the owner
 
-1. **Title** (above).
-2. **Data:** none in the article (the three-cohort example is the only illustration) or one
-   data set (the reviewer allows one; the Wisconsin property fund is the richest)?
-   Recommendation: none; it keeps the article a theory paper and avoids the "does correlation
-   help on data" question, which the data do not settle.
-3. **Cost of ignoring correlation** (Kantorovich-type bound, paper §3.3): out (as planned),
-   or a remark with the bound and no proof?
-4. **Target journal** (affects the template and length): ASTIN Bulletin or SAJ first?
-   The draft uses plain `article` class; reformatting is a late step.
-5. **arXiv primary category:** q-fin.RM (`paper/ARXIV.md`) or math.ST (the reviewer)?
-6. **A credibility expert to check the novelty claims** (review A4) before submission.
+1. **Cost of ignoring correlation** (paper §3.3, Lean `Core.linMse_ignoreCorr_equicorr_le`,
+   `Core.Estimates.ignoreCorr_mse_le`): add it to §4 as one proposition (two cohorts:
+   at most `1/(1 − ρ²)` times the best error; in general a bound from the extreme
+   eigenvalues of the noise correlation table, by Wielandt's inequality; about one page
+   with proof)? Recommendation: yes; it answers "can I just ignore correlation?".
+2. **One extension:** unequal histories (cohorts entering and leaving; only `N` changes,
+   about one page) fits; reserving (chain ladder and Bornhuetter–Ferguson as one blend)
+   is the strongest result but needs the triangle setup (3–4 pages) and is planned as
+   its own article (review triage F). Recommendation: unequal histories here, reserving
+   as the second article.
+3. **arXiv primary category:** q-fin.RM (recommended) or math.ST, the other as cross-list.
+4. **A credibility expert to check the novelty claims** (review A4), if one can be found.
 
 ## Steps
 
@@ -114,4 +123,4 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 5. §§8–10, Appendix B (Sonnet).
 6. Abstract (≤ 1920 characters, for arXiv too) and a read-through against `ARXIV.md` §1.
 7. Owner's statement check (review C) and update of the AI statement.
-8. External review (roadmap 2f), fixes, release v4.0.0, citation of the release last.
+8. External review (roadmap 2f), fixes, release v4.0.0, the article cites it, then arXiv.
