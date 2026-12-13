@@ -792,6 +792,8 @@ what was built, studied and proved. Order as they stood in the plan.
   summed over the negative binomial count law) and the card "Frequency × severity, exact" in the Layers tab, with the
   equality point CV ψ = CV φ·σ; Monte Carlo, grid ratio ≤ 1 and equality checked in `layers.test.js`.
 
+- [x] Rerun S155–S157 with mulberry32 (2026-12-13): `cut-floor.js`, `soft-vs-cut.js`, `cut-select.js` had a float LCG that cycles; LOG S155–S157, Findings 99–101, proposal and blueprint numbers updated (changes of a few hundredths, same conclusions).
+
 ## Dropped at triage 2026-12-13 (done or superseded)
 
 - Finding 95 tilt (S149, 2026-12-08, done as a study): tilting `σ̃ⱼ²` by the fitted `z` (`opts.tilt`, off) gains 0.43 points on average in S80's 36 worlds (up to 4.7 at T = 3, σⱼ spread 2; +0.5 at T = 10 in the thesis regime, where `z > ½`); the reversed shift loses 0.9. No app change; the `z < ½` side alone (22 wins, 4 losses, ≤ 1.1 points) is the only candidate if the app ever needs short-history help.

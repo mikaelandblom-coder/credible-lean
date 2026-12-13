@@ -17,8 +17,13 @@
 // Run: node studies/runs/soft-vs-cut.js [R=4000]
 'use strict';
 const R = +(process.argv[2] || 4000);
+// mulberry32 (32-bit integer arithmetic; the earlier float LCG multiplied past 2^53 and cycled)
 let seed = 156;
-function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed + 0.5) / 2147483648; }
+function rand() {
+  seed = (seed + 0x6D2B79F5) | 0; let t = seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+}
 function rn() { return Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()); }
 const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
 

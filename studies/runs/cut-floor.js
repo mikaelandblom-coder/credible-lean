@@ -8,8 +8,13 @@
 // A cut fixed in advance has E B = 1 at the null (one degree of freedom). Run: node studies/runs/cut-floor.js [R=5000]
 'use strict';
 const R = +(process.argv[2] || 5000);
+// mulberry32 (32-bit integer arithmetic; the earlier float LCG multiplied past 2^53 and cycled)
 let seed = 155;
-function rand() { seed = (seed * 1103515245 + 12345) % 2147483648; return (seed + 0.5) / 2147483648; }
+function rand() {
+  seed = (seed + 0x6D2B79F5) | 0; let t = seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return (((t ^ (t >>> 14)) >>> 0) + 0.5) / 4294967296;
+}
 function rn() { return Math.sqrt(-2 * Math.log(rand())) * Math.cos(2 * Math.PI * rand()); }
 function noise(kind) {
   if (kind === 'normal') return rn();

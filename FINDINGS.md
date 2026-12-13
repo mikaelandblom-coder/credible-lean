@@ -100,7 +100,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 43 | G | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
 | 99 | F | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
 | 100 | F | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical |
-| 101 | F | Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within 0.02–0.04 noise units of the oracle; a selection-adjusted hierarchical blend needs no choice (S157) → 100 | partly |
+| 101 | F | Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within 0.01–0.04 noise units of the oracle; a selection-adjusted hierarchical blend needs no choice (S157) → 100 | partly |
 
 **Monthly data: shocks, season, common factor**
 
@@ -2383,11 +2383,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    and noise variance `σ²` the best cut gains in mean at least `((n − 1)²/n)(E|ε|)²`, `(2/π)((n − 1)²/n)σ²` under
    normal noise, against `σ²` for a cut fixed in advance (one degree of freedom, classical ANOVA). Sharp for normal
    noise and equal volumes: the best two-group split of a normal sample explains `2/π` (Engelman & Hartigan 1969,
-   Hartigan 1978); S155 measures `E B* = 65.2σ²` against the floor's `64.5σ²` at `n = 100`.
+   Hartigan 1978); S155 measures `E B* = 64.0σ²` against the floor's `63.4σ²` at `n = 100`.
    Why it matters for blending: a risk estimate for fixed groups (SURE with one parameter per group) is optimistic by
    a term of order `n`, which is S61's 2–74 % loss; and the ANOVA estimate of the group variance gives the fake groups a
-   credibility `Z_G` near 1 (S155: 0.92 at `n = 20`, 0.985 at `n = 100`, any of normal, Laplace, skewed noise), as high
-   as for real clusters `3σ` apart (0.98). The explained share does little better (0.69 at the null against 0.77 with
+   credibility `Z_G` near 1 (S155: 0.92 at `n = 20`, 0.984 at `n = 100`, any of normal, Laplace, skewed noise), as high
+   as for real clusters `3σ` apart (0.98). The explained share does little better (0.69 at the null against 0.78 with
    clusters, `n = 20`). So **neither the explained share nor the group credibility of a data-chosen cut is evidence
    of groups**; a held-out year is (`CrossFit.integral_heldOutScore`), but weakly (Finding 60, S96).
    Correction, partial: subtract the null floor, i.e. count a data-chosen cut as `≈ (2/π)(n − 1)` parameters (normal,
@@ -2411,17 +2411,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    converges to `Ẑ_G → 1` and `Ẑ_w → max(0, 1 − σ²/(s²(1 − 2/π)))`: the cut takes `2/π` of the spread, so the
    within-group variance it leaves is too small and `Ẑ_w` too low; excess `s²[(2/π)(a² − 2ab) + b²]`, `a = 1 − Ẑ_w`,
    `b = Z − Ẑ_w`: 0.64σ² at `Z = 0`, 0.5σ² at `Z = ½`, 0.18σ² at `Z = 0.9`. S156 (`n = 100`) matches: cut
-   0.65 / 1.02 / 3.96 against theory 0.64 / 1.00 / 3.91, hier 1.10 against 1.08 at `Z = 0.9`.
+   0.64 / 1.00 / 3.86 against theory 0.64 / 1.00 / 3.91, hier 1.09 against 1.08 at `Z = 0.9`.
    **Counterexample to "soft beats hard in every world": two tight clusters far apart.** Levels `±Δ/2` (halves), no
    within spread: the cut finds the clusters and its loss tends to `0` (`2σ²/n` per cohort with the true groups), while
    BS shrinks every cohort to one mean with `Z → Δ²/(Δ² + 4σ²)`, loss `≈ Zσ² → σ²`. S156: at `Δ = 3σ` the cut already
-   wins (0.65 against 0.72, `n = 100`), at `6σ` 0.035 against 0.92 (×26). With a within-cluster spread `τ_w² = σ²`
-   BS wins again at every gap up to `10σ` (0.98 against 1.02), and the hierarchical blend beats both from `Δ ≈ 6σ`
-   (0.69 against 0.93 at `6σ`, 0.53 at `10σ`). **The hierarchical blend is no safe middle either**: at normal levels it loses to BS by 0.6σ² per
-   cohort at the null (0.64 against 0.02, `n = 100`; Finding 99's fake-group credibility) and by ×1.2–2 at `Z` = ½–0.9;
-   subtracting Finding 99's null floor `(2/π)(n − 1)²/n` from the group gain fixes the null (0.29) but not the
-   within-group bias (1.01 against 0.52 at `Z = ½`). It beats the best cut it is fitted on in every world of S156 except tight clusters
-   `≥ 6σ` apart (0.072 against 0.067, `n = 100`); the median cut, which knows the halves are equal, does better there.
+   wins (0.64 against 0.71, `n = 100`), at `6σ` 0.035 against 0.90 (×26). With a within-cluster spread `τ_w² = σ²`
+   BS wins again at every gap up to `10σ` (0.97 against 1.00), and the hierarchical blend beats both from `Δ ≈ 6σ`
+   (0.69 against 0.91 at `6σ`, 0.53 at `10σ`). **The hierarchical blend is no safe middle either**: at normal levels it loses to BS by 0.6σ² per
+   cohort at the null (0.63 against 0.02, `n = 100`; Finding 99's fake-group credibility) and by ×1.2–2 at `Z` = ½–0.9;
+   subtracting Finding 99's null floor `(2/π)(n − 1)²/n` from the group gain fixes the null (0.28) but not the
+   within-group bias (0.98 against 0.52 at `Z = ½`). It beats the best cut it is fitted on in every world of S156 except tight clusters
+   `≥ 6σ` apart (0.077 against 0.073, `n = 100`); the median cut, which knows the halves are equal, does better there.
    Reading: a hard cut is a step function fitted to the levels; it wins only when the levels are a step function (gaps
    of `≳ 3σ` between groups much tighter than the noise). For a continuous spread of cohort levels, the typical
    pricing case, plain Bühlmann–Straub beats it by at least 23% of the spread, and so does the hierarchical blend fitted on a
@@ -2432,7 +2432,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `E(s√(2/π)·sign u − μ)² = Zσ² + s²[(Z − 2/π)² + 2/π − 4/π²]` for the cut at the true mean (no sample median).
 
 101. **Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within
-   0.02–0.04 noise units of the oracle on average, and a selection-adjusted hierarchical blend needs no choice at all
+   0.01–0.04 noise units of the oracle on average, and a selection-adjusted hierarchical blend needs no choice at all
    (numerical, S157; the identity behind it in Lean: `CutCurse.cutGain_eq_sum_mul`, `CutCurse.integral_cutGain`).** Review lead L1, step 3, the open item of Finding 100.
    Same worlds as S156 (`n` = 20, 100 cohorts, equal volumes, normal noise `σ² = 1` known; normal levels `Z` = 0–0.9; two
    clusters 1–10σ apart, within spread 0 or σ²), data as two years of half volume. **Identity (any data, any selection):**
@@ -2444,15 +2444,15 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the null. **Rule hierD** puts this into the hierarchical blend: `Ẑ_G = max(0, 1 − σ²(df̂ − 1)/B*)`,
    `Ẑ_w = max(0, 1 − σ²(n − df̂)/W)`, Jewell's form, `df̂` by parametric bootstrap. Large `n`, normal levels: `Ẑ_G, Ẑ_w → Z`,
    excess over BS `(2/π)Z²(1 − Z)σ² ≤ 0.094σ²` per cohort (at `Z = ⅔`), against `≥ 0.23 s²` for the cut and `≥ 0.5σ²` for
-   S156's hier. S157 (`n = 100`, `R = 2000`): hierD is within 0.11 of the best of BS, best cut, hier in every world (mean
-   0.049), 0.15 against BS 0.93 on tight clusters 6σ apart, 0.55 against 1.00 on clusters 10σ apart with spread.
+   S156's hier. S157 (`n = 100`, `R = 2000`): hierD is within 0.08 of the best of BS, best cut, hier in every world (mean
+   0.032; `n = 20`: 0.14, mean 0.077), 0.13 against BS 0.91 on tight clusters 6σ apart, 0.53 against 0.96 on clusters 10σ apart with spread.
    **Choice rules** among BS, best cut, hier, hierD, excess over `min(BS, best, hier)` mean / worst, `n = 100`:
-   held-out year (cross-fit both years, `CrossFit.integral_heldOutScore`) 0.018 / 0.11, below `min(BS, best)` itself
-   on average (0.521 against 0.542); covariance penalty (Efron 2004: in-sample loss + `2σ² df̂/n`, `CrossFit.integral_score`)
-   0.034 / 0.29 (misses tight clusters 4σ apart: picks BS two times in three); Engelman–Hartigan share `B*/T` above its
-   simulated normal null 95% point (0.7017 at `n = 100`, mean 0.6498, `2/π` = 0.6366), else BS: 0.037 / 0.14; the
-   nonparametric empirical Bayes reference (Kiefer–Wolfowitz NPMLE, normal noise) 0.025 / 0.12. At `n = 20` all are
-   noisier: EH 0.067 / 0.19, CP 0.075 / 0.33, HO 0.091 / 0.24, hierD 0.100 / 0.17 (BS alone 0.19 / 0.92).
+   held-out year (cross-fit both years, `CrossFit.integral_heldOutScore`) 0.012 / 0.06, below `min(BS, best)` itself
+   on average (0.502 against 0.528); covariance penalty (Efron 2004: in-sample loss + `2σ² df̂/n`, `CrossFit.integral_score`)
+   0.032 / 0.29 (misses tight clusters 4σ apart: picks BS two times in three); Engelman–Hartigan share `B*/T` above its
+   simulated normal null 95% point (0.7000 at `n = 100`, mean 0.6467, `2/π` = 0.6366), else BS: 0.040 / 0.17; the
+   nonparametric empirical Bayes reference (Kiefer–Wolfowitz NPMLE, normal noise) 0.020 / 0.10. At `n = 20` all are
+   noisier: EH 0.061 / 0.17, CP 0.069 / 0.30, hierD 0.077 / 0.14, HO 0.080 / 0.21 (BS alone 0.18 / 0.87).
    **Dead ends:** the bootstrap must be centred at the moment-matched fit `x̄ + √Ẑ(x − x̄)` (Louis 1984); centred at `x` the
    spread doubles and CP picks hier at the null (0.58 against BS 0.09, `n = 20`, `R = 100`). Finding 99's floor
    subtracted on the `σ²` scale (S156's hierF) fails at `Z > 0` because the null gain scales with `s²`, not `σ²`; the
@@ -2498,7 +2498,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    cohort mean, within 0.01 at log-sd 0.5 and 10–25% above at 1): small cohorts, whose group label is mostly noise, take
    the most of the group offset. So for real portfolios the hierD rule needs per-cohort within credibility, and even
    then a data-chosen cut costs up to `0.27σ²` per cohort at normal levels. Not in Lean (normal levels, large `n`).
-   S155–S157 used a random generator with period ≈ 10⁴ (S163 side result); their numbers await a rerun.
+   S155–S157 first used a random generator with period ≈ 10⁴ (S163 side result); rerun 2026-12-13 with mulberry32, numbers above are the rerun's (changes of a few hundredths, same conclusions).
 
 
 102. **The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights
