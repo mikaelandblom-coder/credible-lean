@@ -179,8 +179,7 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   `muCov_eq`: `Sᵢⱼ/(wᵢ*wⱼ*)·Nᵢⱼ = σ²ᵢⱼρᵢⱼ` (`σ2ρ_special`). `unbiased_dev` (any `σ`, not the
   special case) is untouched: its table is `M.cov` with general `σ`, not `unequalCov`.
   Lifted to `CoreHenderson`: `Core.cohortForm`, `sum_cohortForm_mul`, `sum_cohortForm`,
-  `sum_cohort_pair` (from `CrossedEstimation`); `LineResiduals.cohortForm` is the same definition,
-  left alone (not an estimator file). **Open third instances, for a refactor chat (Opus: design):**
+  `sum_cohort_pair` (from `CrossedEstimation`); `LineResiduals` uses it (its own copy was deleted 2026-12-13). **Open third instances, for a refactor chat (Opus: design):**
   (a) the residual-product step now exists three times (`Shock`, `Model`, `Unequal`:
   `unbiasedMean_res`, `sum_cRes`, `qHat_unbiasedMean`, `sigRhoHat_unbiasedMean`; `progress.py
   --dupes` lists them): one lemma for tables of shape `[p.2 = q.2]·n(p.1, q.1, p.2) + L(p.1, q.1)`
@@ -339,7 +338,7 @@ was read as "every existing theorem is frozen".
   `univ` as `Core.sqrtSum_univ`, `qHat_univ`, `aw_univ`, `cRes_univ`, `count_univ` (`T - 2`, needs
   `wⱼ* ≠ 0`; the only place `σ²ᵢⱼρᵢⱼ^`'s `T - 2` meets the Core's `nᵢⱼ`). `Model.sigRhoHat` stays its
   own definition (`Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)` is eq. (39) as printed; the Core's has `nᵢⱼ`). Still
-  twins, not in this step: `Model.quad` (`Expectation.lean`) beside `Core.quad`, and the `Unequal`
+  twins, not in this step: the `Unequal`
   estimators beside `Model`'s (`toUnequal_sigRhoHat`, `toUnequal_sqrtSum`).
   *Status 2026-12-13, lines on data:* `LineResidualsMoments` has no random variables left. `coef`,
   `noiseHat`, `lambdaHat` (`CoreVector.correctedLambda` at the data) are functions of the data
@@ -352,7 +351,7 @@ was read as "every existing theorem is frozen".
   `integrable_of_unbiasedMean`, `integral_correctedLambda_lines` / `_pooled`. Kept:
   `CoreVector.integral_correctedLambda` (any vector estimates, any `N̂`; handbook `res:vecSpread`),
   now with no Lean caller. `LineResidualsMoments` 215 → 228 lines (the spread's mean is now computed
-  at table level, 2 theorems fewer). Twin left: `LineResiduals.cohortForm` beside `Core.cohortForm`.
+  at table level, 2 theorems fewer). *Twins closed 2026-12-13:* `Model.quad` is `export Core (quad)` (no own definition); `LineResiduals.cohortForm`, `cohortForm_sum` deleted for `Core.cohortForm`, `Core.sum_cohortForm_mul`.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical

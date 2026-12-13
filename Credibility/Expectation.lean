@@ -31,8 +31,8 @@ variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
 
 /-! ### Expectation for a covariance table -/
 
-/-- The quadratic form `Σₚ,q Qₚq Xₚ Xq` in the data `X`. -/
-def quad (Q : J × T → J × T → ℝ) (X : J × T → ℝ) : ℝ := ∑ p, ∑ q, Q p q * X p * X q
+-- The quadratic form `Σₚ,q Qₚq Xₚ Xq` in the data `X` is `Core.quad` on the index `J × T`.
+export Core (quad)
 
 /-- Expectation of the quadratic form `quad Q` for data with mean `μ` and
 covariance table `C`: `Σₚ,q Qₚq (Cₚq + μ²)`. -/

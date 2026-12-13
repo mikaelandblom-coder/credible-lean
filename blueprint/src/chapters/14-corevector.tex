@@ -838,7 +838,7 @@ severity) are such predictors, and so is the matrix blend.
 % Lean: Credibility/LineResiduals.lean
 
 \begin{definition}[Per-cohort weighted lines]\label{def:LR_fit}
-  \lean{Credibility.LineResiduals.blockDesign, Credibility.LineResiduals.cohortForm,
+  \lean{Credibility.LineResiduals.blockDesign,
         Credibility.LineResiduals.white, Credibility.LineResiduals.hat,
         Credibility.LineResiduals.resid, Credibility.LineResiduals.lineCov}
   \leanok
@@ -856,10 +856,9 @@ severity) are such predictors, and so is the matrix blend.
         Credibility.LineResiduals.trace_hat, Credibility.LineResiduals.hat_mul_hat,
         Credibility.LineResiduals.one_sub_hat_mul_white,
         Credibility.LineResiduals.trace_one_sub_hat_mul,
-        Credibility.LineResiduals.cohortForm_sum,
         Credibility.LineResiduals.blockDesign_transpose_cohortForm}
   \leanok
-  \uses{def:LR_fit}
+  \uses{def:LR_fit, thm:core_cohort_res}
   If $V_j^\top V_j$ is invertible: $P_jV_j = V_j$, $P_j$ is symmetric and idempotent with
   $\operatorname{tr}P_j = p$, $(I - P_j)V_j = 0$, and
   $\operatorname{tr}((I - P_i)(I - P_j)) = T - 2p + \operatorname{tr}(P_iP_j)$.

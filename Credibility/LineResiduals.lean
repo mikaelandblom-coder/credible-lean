@@ -39,21 +39,13 @@ variable {J T B : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
 def blockDesign (U : J → Matrix T B ℝ) : Matrix (J × T) (J × B) ℝ :=
   fun p q => if q.1 = p.1 then U p.1 p.2 q.2 else 0
 
-/-- A linear form of cohort `j`'s cells, `Σₛ aₛ X₍ⱼ,ₛ₎`. -/
-def cohortForm (j : J) (a : T → ℝ) : J × T → ℝ := fun p => if p.1 = j then a p.2 else 0
-
-omit [DecidableEq T] in
-lemma cohortForm_sum (j : J) (a : T → ℝ) (X : J × T → ℝ) :
-    ∑ p, cohortForm j a p * X p = ∑ s, a s * X (j, s) := by
-  simp [cohortForm, Fintype.sum_prod_type, ite_mul]
-
 omit [DecidableEq T] [Fintype B] [DecidableEq B] in
 lemma blockDesign_transpose_cohortForm (U : J → Matrix T B ℝ) (j : J) (a : T → ℝ)
-    (ha : (U j)ᵀ *ᵥ a = 0) : (blockDesign U)ᵀ *ᵥ cohortForm j a = 0 := by
+    (ha : (U j)ᵀ *ᵥ a = 0) : (blockDesign U)ᵀ *ᵥ Core.cohortForm j a = 0 := by
   funext q
   have := congrFun ha q.2
   simp only [mulVec, dotProduct, transpose_apply, Pi.zero_apply] at this ⊢
-  simp only [blockDesign, cohortForm, Fintype.sum_prod_type]
+  simp only [blockDesign, Core.cohortForm, Fintype.sum_prod_type]
   by_cases h : q.1 = j
   · subst h; simp [mul_comm, this]
   · simp [ite_mul, h]
@@ -68,11 +60,11 @@ theorem unbiasedMean_sum_mul (C : J × T → J × T → ℝ) (U : J → Matrix T
       (fun X => ∑ t, (∑ s, ℓ t s * X (i, s)) * (∑ s, m t s * X (j, s)))
       (∑ t, ∑ s, ∑ s', ℓ t s * m t s' * C (i, s) (j, s')) := by
   refine (Core.UnbiasedMean.sum univ fun t _ =>
-    Core.unbiasedMean_mul C (blockDesign U) (cohortForm i (ℓ t)) (cohortForm j (m t))
+    Core.unbiasedMean_mul C (blockDesign U) (Core.cohortForm i (ℓ t)) (Core.cohortForm j (m t))
       (blockDesign_transpose_cohortForm U i _ (hℓ t))).congr (fun X => ?_) ?_
-  · simp only [cohortForm_sum]
+  · simp only [Core.sum_cohortForm_mul]
   · refine sum_congr rfl fun t _ => ?_
-    simp [cohortForm, Fintype.sum_prod_type, ite_mul, mul_ite]
+    simp [Core.cohortForm, Fintype.sum_prod_type, ite_mul, mul_ite]
 
 /-! ### Weighted least squares per cohort -/
 
