@@ -119,7 +119,7 @@ theorem removed_offDiag_mean (hJ : 2 ≤ Fintype.card J) (S : Matrix J J ℝ) :
 
 variable (w : J → T → ℝ)
 
-omit [DecidableEq J] [DecidableEq T] in
+omit [DecidableEq J] in
 /-- **The weighted identity for the pair estimator.** Volumes proportional across years,
 `wⱼₜ = vⱼuₜ`, and data whose `v`-weighted sum over cohorts is the same `c` in every year
 (as after subtracting the `v`-weighted year index and adding back any constant):
@@ -132,7 +132,7 @@ theorem pair_sum_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : ∀ 
   have hU : 0 < U := sum_pos (fun t _ => hu t) univ_nonempty
   have hmu : ∀ j, Model.muHat w X j = ∑ t, u t / U * X (j, t) := by
     intro j
-    simp only [Model.muHat, Model.wtot, hw, ← Finset.mul_sum]
+    simp only [Core.muHat, Core.wtot, Finset.mem_univ, hw, ← Finset.mul_sum]
     refine Finset.sum_congr rfl fun t _ => ?_
     rw [mul_div_mul_left _ _ (hv j).ne']
   have hvmu : ∑ j, v j * Model.muHat w X j = c := by
@@ -155,7 +155,7 @@ theorem pair_sum_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : ∀ 
         have key : ∀ i j, √(v i * v j) * Model.qHat w X i j = ∑ t, u t *
             ((v i * (X (i, t) - Model.muHat w X i)) * (v j * (X (j, t) - Model.muHat w X j))) := by
           intro i j
-          simp only [Model.qHat, Finset.mul_sum]
+          simp only [Core.qHat_univ, Finset.mul_sum]
           refine Finset.sum_congr rfl fun t _ => ?_
           rw [← mul_assoc, ← mul_assoc, hsq]; ring
         simp only [key, Finset.mul_sum, Finset.sum_mul]
@@ -164,7 +164,6 @@ theorem pair_sum_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : ∀ 
         exact Finset.sum_congr rfl fun t _ => Finset.sum_comm
     _ = 0 := by simp [hdev]
 
-omit [DecidableEq T] in
 /-- The same, split into pairs and cohorts: `Σ_{i≠j} √(vᵢvⱼ)Qᵢⱼ = −Σⱼ vⱼQⱼⱼ`. -/
 theorem pair_offDiag_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : ∀ j, 0 < v j)
     (hu : ∀ t, 0 < u t) (hw : ∀ j t, w j t = v j * u t) {c : ℝ} (X : J × T → ℝ)
@@ -180,7 +179,6 @@ theorem pair_offDiag_removed [Nonempty T] {v : J → ℝ} {u : T → ℝ} (hv : 
 noncomputable def sigHat (X : J × T → ℝ) (j : J) : ℝ :=
   √(Model.qHat w X j j / ((Fintype.card T : ℝ) - 1))
 
-omit [DecidableEq T] in
 /-- **The pooled `ρ̂` after removing an equal-weight year index.** Equal volumes across
 cohorts (`wⱼₜ = uₜ`) and a common cohort sum in every year: the pooled correlation with
 the cohorts' own `σ̂ⱼ` is exactly `−Σⱼσ̂ⱼ² / Σ_{i≠j} σ̂ᵢσ̂ⱼ`. -/
@@ -202,12 +200,12 @@ theorem rhoPooled_removed (hT : 2 ≤ Fintype.card T) {u : T → ℝ} (hu : ∀ 
       + Model.sqrtSum w i j ^ 2 / (Model.wtot w i * Model.wtot w j) = (Fintype.card T : ℝ) - 1 := by
     intro i j
     have hs : Model.sqrtSum w i j = ∑ t, u t := by
-      simp only [Model.sqrtSum, hw]
+      simp only [Core.sqrtSum_univ, hw]
       exact Finset.sum_congr rfl fun t _ => Real.sqrt_mul_self (hu t).le
-    have ht : ∀ k, Model.wtot w k = ∑ t, u t := fun k => by simp [Model.wtot, hw]
+    have ht : ∀ k, Model.wtot w k = ∑ t, u t := fun k => by simp [Core.wtot, hw]
     rw [hs, ht, ht, sq, div_self (mul_pos hU hU).ne']; ring
   have hqjj : ∀ j, 0 ≤ Model.qHat w X j j := fun j => by
-    simp only [Model.qHat]
+    simp only [Core.qHat_univ]
     exact Finset.sum_nonneg fun t _ => by
       rw [mul_assoc]; exact mul_nonneg (Real.sqrt_nonneg _) (mul_self_nonneg _)
   have hsig : ∀ j, sigHat w X j ^ 2 = Model.qHat w X j j / ((Fintype.card T : ℝ) - 1) :=
@@ -217,7 +215,6 @@ theorem rhoPooled_removed (hT : 2 ≤ Fintype.card T) {u : T → ℝ} (hu : ∀ 
   simp only [hsig, ← Finset.sum_div]
   rw [neg_div, neg_div, div_div, mul_comm]
 
-omit [DecidableEq T] in
 /-- **At most `−1/(J − 1)`.** Under `rhoPooled_removed`'s assumptions, with `J ≥ 2` and no
 constant cohort (`Qⱼⱼ > 0`), the pooled `ρ̂` is at most `−1/(J − 1)` (Cauchy–Schwarz;
 equality when the `σ̂ⱼ` agree), whatever the true covariance. -/

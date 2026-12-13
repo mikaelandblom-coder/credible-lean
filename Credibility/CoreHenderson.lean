@@ -572,7 +572,7 @@ the shape of `unbiasedMean_res` with `n(i, j, s) = Nᵢⱼ/√(wᵢₛwⱼₛ)` 
 
 variable (obs : J → Finset T) (w : J → T → ℝ)
 
-omit [Fintype J] [DecidableEq J] in
+omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- `wⱼ* = Σ_{t∈Tⱼ} wⱼₜ`. -/
 def wtot (j : J) : ℝ := ∑ t ∈ obs j, w j t
 
@@ -580,7 +580,7 @@ omit [Fintype J] [DecidableEq J] in
 /-- `Sᵢⱼ = Σ_{t∈Tᵢ∩Tⱼ} √(wᵢₜwⱼₜ)`. -/
 noncomputable def sqrtSum (i j : J) : ℝ := ∑ t ∈ obs i ∩ obs j, √(w i t * w j t)
 
-omit [Fintype J] [DecidableEq J] in
+omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- `μ̂ⱼ = Σ_{t∈Tⱼ} (wⱼₜ/wⱼ*) μⱼₜ`. -/
 noncomputable def muHat (X : J × T → ℝ) (j : J) : ℝ :=
   ∑ t ∈ obs j, w j t / wtot obs w j * X (j, t)
@@ -617,6 +617,43 @@ omit [Fintype J] [DecidableEq J] in
 lemma muHat_eq_aw (X : J × T → ℝ) (i : J) : muHat obs w X i = ∑ s, aw obs w i s * X (i, s) := by
   simp only [muHat, aw, ite_mul, zero_mul]
   rw [sum_ite_mem, univ_inter]
+
+/-! #### Every period observed (`obs = univ`)
+
+The full table `J × T` is the case `obs j = univ`; its estimators are these with `fun _ => univ`
+(`Model.wtot`, `muHat`, `sqrtSum`, `qHat`, `aw`, `cRes` are abbreviations). The lemmas below put the
+sums over `univ` into their plain form. -/
+
+omit [Fintype J] [DecidableEq J] in
+@[simp] lemma sqrtSum_univ (i j : J) :
+    sqrtSum (fun _ => univ) w i j = ∑ t, √(w i t * w j t) := by
+  simp only [sqrtSum, inter_self]
+
+omit [Fintype J] [DecidableEq J] in
+@[simp] lemma qHat_univ (X : J × T → ℝ) (i j : J) :
+    qHat (fun _ => univ) w X i j
+      = ∑ t, √(w i t * w j t) * (X (i, t) - muHat (fun _ => univ) w X i)
+          * (X (j, t) - muHat (fun _ => univ) w X j) := by
+  simp only [qHat, inter_self]
+
+omit [Fintype J] [DecidableEq J] in
+@[simp] lemma aw_univ (i : J) (s : T) :
+    aw (fun _ => univ) w i s = w i s / wtot (fun _ => univ) w i := by
+  simp only [aw, mem_univ, ite_true]
+
+omit [Fintype J] [DecidableEq J] in
+@[simp] lemma cRes_univ (i : J) (t s : T) :
+    cRes (fun _ => univ) w i t s = (if s = t then 1 else 0) - w i s / wtot (fun _ => univ) w i := by
+  simp only [cRes, aw_univ]
+
+omit [Fintype J] [DecidableEq J] in
+/-- With every period observed the per-pair count is `T - 2`. -/
+lemma count_univ {i j : J} (hi : wtot (fun _ => univ) w i ≠ 0) (hj : wtot (fun _ => univ) w j ≠ 0) :
+    count (fun _ => univ) w i j = (Fintype.card T : ℝ) - 2 := by
+  simp only [count, inter_self, card_univ]
+  rw [show (∑ t, w i t) / wtot (fun _ => univ) w i = 1 from div_self hi,
+    show (∑ t, w j t) / wtot (fun _ => univ) w j = 1 from div_self hj]
+  ring
 
 omit [Fintype J] [DecidableEq J] in
 /-- The weights `aᵢₛ` sum to one. -/

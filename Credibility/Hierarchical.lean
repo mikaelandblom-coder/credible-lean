@@ -731,19 +731,20 @@ theorem unbiasedG_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : Core.Unbias
 
 /-! #### The estimators on the noise-free patterns -/
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] [Fintype G] in
+omit [Fintype J] [DecidableEq J] [Fintype G] in
 lemma muHat_grpData [Nonempty T] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t) (g : G) (j : J) :
     muHat w (grpData grp g) j = grpOne grp g j := by
-  simp only [muHat, grpData]
+  simp only [Core.muHat, Core.wtot, Finset.mem_univ, grpData]
   have : (∑ t, w j t) / wtot w j = 1 := div_self (wtot_pos hw j).ne'
+  simp only [Core.wtot] at this
   rw [← Finset.sum_mul, ← Finset.sum_div, this, one_mul]
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] [Fintype G] in
+omit [Fintype J] [DecidableEq J] [Fintype G] in
 lemma sigRhoHat_grpData [Nonempty T] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t) (g : G) (i j : J) :
     sigRhoHat w (grpData grp g) i j = 0 := by
   simp [sigRhoHat, muHat_grpData grp hw, grpData]
 
-omit [DecidableEq T] [Fintype G] in
+omit [Fintype G] in
 lemma tauHat_grpData [Nonempty T] [Nonempty J] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t) (g : G) :
     tauHat w (grpData grp g)
       = (groupWeight grp (wtot w) g - groupWeight grp (wtot w) g ^ 2 / wall w)
@@ -768,7 +769,6 @@ lemma tauHat_grpData [Nonempty T] [Nonempty J] {w : J → T → ℝ} (hw : ∀ j
   field_simp
   ring
 
-omit [DecidableEq T] in
 /-- The estimator `τ̂²` at the group patterns minus at the cohort patterns is `-π`. -/
 lemma sum_tauHat_grpData (hJ : 2 ≤ Fintype.card J) [Nonempty T] {w : J → T → ℝ}
     (hw : ∀ j t, 0 < w j t) :
@@ -883,7 +883,7 @@ theorem pairHat_unbiased (hT : 2 ≤ Fintype.card T) {i j : J} (hij : i ≠ j) :
     rw [Finset.sum_comm]; simp [Finset.sum_ite_eq']
   have hlin : ∀ X : J × T → ℝ, ∑ p, ℓ p * X p = muHat w X i - muHat w X j := fun X => by
     simp only [ℓ, Fintype.sum_prod_type, sub_mul, ite_mul, zero_mul, Finset.sum_sub_distrib,
-      pull, muHat, ha]
+      pull, Core.muHat, Core.wtot, ha]
   have hsum : ∑ p, ℓ p = 0 := by
     simp only [ℓ, Fintype.sum_prod_type, Finset.sum_sub_distrib, Finset.sum_ite_irrel,
       Finset.sum_const_zero]
@@ -912,7 +912,7 @@ theorem pairHat_unbiased (hT : 2 ≤ Fintype.card T) {i j : J} (hij : i ≠ j) :
   simp [hij, Ne.symm hij]
   ring
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] hσ in
+omit [Fintype J] [DecidableEq J] hσ in
 lemma sum_pairHat_grpData [Nonempty T] (i j : J) :
     ∑ g, pairHat w (grpData grp g) i j = if grp i = grp j then 0 else 2 := by
   simp only [pairHat, muHat_grpData grp hw, sigRhoHat_grpData grp hw, grpOne]

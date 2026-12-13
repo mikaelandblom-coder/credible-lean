@@ -42,7 +42,7 @@ theorem unbiased_dev (i j : J) (t : T) :
 variable (w : J → T → ℝ)
 
 /-- `wⱼ* = Σₜ wⱼₜ`. -/
-def wtot (j : J) : ℝ := ∑ t, w j t
+abbrev wtot (j : J) : ℝ := Core.wtot (fun _ => univ) w j
 
 /-- `w** = Σⱼ wⱼ*`. -/
 def wall : ℝ := ∑ j, wtot w j
@@ -53,19 +53,18 @@ lemma wtot_pos [Nonempty T] (hw : ∀ j t, 0 < w j t) (j : J) : 0 < wtot w j :=
   sum_pos (fun t _ => hw j t) univ_nonempty
 
 /-- `Sᵢⱼ = Σₜ √(wᵢₜwⱼₜ)`. -/
-noncomputable def sqrtSum (i j : J) : ℝ := ∑ t, √(w i t * w j t)
+noncomputable abbrev sqrtSum (i j : J) : ℝ := Core.sqrtSum (fun _ => univ) w i j
 
 /-- `μ̂ⱼ = Σₜ (wⱼₜ/wⱼ*) μⱼₜ`. -/
-noncomputable def muHat (X : J × T → ℝ) (j : J) : ℝ := ∑ t, w j t / wtot w j * X (j, t)
-
-/-- The estimator of `σ²ᵢⱼρᵢⱼ`, first line of eq. (39). -/
-noncomputable def sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ :=
-  (∑ t, √(w i t * w j t) * (X (i, t) - muHat w X i) * (X (j, t) - muHat w X j))
-    / (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j)
+noncomputable abbrev muHat (X : J × T → ℝ) (j : J) : ℝ := Core.muHat (fun _ => univ) w X j
 
 /-- `Qᵢⱼ = Σₜ √(wᵢₜwⱼₜ)(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)`, the numerator of eq. (39). -/
-noncomputable def qHat (X : J × T → ℝ) (i j : J) : ℝ :=
-  ∑ t, √(w i t * w j t) * (X (i, t) - muHat w X i) * (X (j, t) - muHat w X j)
+noncomputable abbrev qHat (X : J × T → ℝ) (i j : J) : ℝ := Core.qHat (fun _ => univ) w X i j
+
+/-- The estimator of `σ²ᵢⱼρᵢⱼ`, first line of eq. (39): `Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)`. -/
+noncomputable def sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ :=
+  qHat w X i j
+    / (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j)
 
 /-- PLAN G1, one common covariance: `ĉ`, the average of `σ²ᵢⱼρᵢⱼ^` over the pairs `i ≠ j`. -/
 noncomputable def commonCovHat (X : J × T → ℝ) : ℝ :=
@@ -174,17 +173,17 @@ theorem a_special (j : J) (t : T) : M.a j t = w j t / wtot w j := by
   rw [← M.toUnequal_a]
   exact M.toUnequal.a_special sig hw hσ j (mem_univ t)
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] in
+omit [Fintype J] [DecidableEq J] in
 /-- Eq. (37): `σ²ᵢⱼρᵢⱼ = (Sᵢⱼ/(wᵢ*wⱼ*)) σᵢσⱼρᵢⱼ`. -/
 theorem σ2ρ_special (i j : J) :
     M.σ2 i j * M.ρ i j = sqrtSum w i j / (wtot w i * wtot w j) * (sig i * sig j * M.ρ i j) := by
   rcases isEmpty_or_nonempty T with hT | hT
-  · simp [σ2, sqrtSum]
+  · simp [σ2, Core.wtot]
   classical
   rw [← M.toUnequal_σ2, ← M.toUnequal_sqrtSum]
   exact M.toUnequal.σ2ρ_special sig hw hσ i j
 
-omit hσ [Fintype J] [DecidableEq J] [DecidableEq T] in
+omit hσ [Fintype J] [DecidableEq J] in
 /-- Eq. (41): on the diagonal the estimator is the Bühlmann–Straub one,
 `σ²ⱼⱼ^ = σ̂ⱼ²/wⱼ*` with `σ̂ⱼ² = Σₜ wⱼₜ(μⱼₜ - μ̂ⱼ)²/(T - 1)` from eq. (13). -/
 theorem sigRhoHat_self (X : J × T → ℝ) (j : J) :
@@ -249,14 +248,15 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
         (hs j j).const_mul (wtot w j)).const_mul
           (-(((Fintype.card J : ℝ) - 1) / Fintype.card J)))).const_mul _)).congr key rfl
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] in
+omit [Fintype J] [DecidableEq J] in
 /-- Under a common base variance `σⱼ = s`, `σ²ⱼⱼρⱼⱼ = s²/wⱼ*` (eqs. (37), (41)). -/
 lemma σ2ρ_self_common {s : ℝ} (hs : ∀ j, sig j = s) (j : J) :
     M.σ2 j j * M.ρ j j = s ^ 2 / wtot w j := by
   rcases isEmpty_or_nonempty T with hT | hT
-  · simp [σ2, wtot]
-  have hS : sqrtSum w j j = wtot w j :=
-    sum_congr rfl fun t _ => Real.sqrt_mul_self (hw j t).le
+  · simp [σ2, Core.wtot]
+  have hS : sqrtSum w j j = wtot w j := by
+    simp only [Core.sqrtSum_univ, Core.wtot, mem_univ]
+    exact sum_congr rfl fun t _ => Real.sqrt_mul_self (hw j t).le
   rw [M.σ2ρ_special sig hw hσ, hS, hs, M.ρ_self]
   field_simp [(wtot_pos hw j).ne']
 

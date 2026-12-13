@@ -330,9 +330,17 @@ was read as "every existing theorem is frozen".
   `sigmaHat_eq_sigmaHatI`, `y_eq_yI`, `lambdaHat_eq_lambdaHatSI`; `lambdaHat_eq` now says `lambdaHatSI`
   is `CoreVector.correctedLambda`. `LayerEstimation` 781 → 600, `SliceEstimation` 527 → 468, `LayerLimits` 177 → 148 lines; blueprint
   983 → 981 nodes, one component. Open: `LineResidualsMoments` (its `Λ̂` still goes through
-  `CoreVector.integral_correctedLambda` on random variables, index `J × T`, no `Idx` repeat), the crossed
-  bridges (`cRes_eq_core`, `sqrtSum_eq_core`, `qHat_eq_core`, `core_count_univ`) and
-  `FactorHenderson.henderson_eq_core`.
+  `CoreVector.integral_correctedLambda` on random variables, index `J × T`, no `Idx` repeat).
+  *Status 2026-12-13, bridges gone:* `FactorHenderson.linTable`, `hendersonMat`, `henderson` are
+  abbreviations of `Core.linCov`, `Core.hendersonMat`, `Core.henderson` (`henderson_eq_core`,
+  `linTable_eq_linCov` deleted). `Model.wtot`, `muHat`, `sqrtSum`, `qHat`, `cRes`, `aw` are
+  abbreviations of the Core definitions with `obs = fun _ => univ`; `cRes_eq_core`, `sqrtSum_eq_core`,
+  `qHat_eq_core`, `core_count_univ` are deleted, and what remains is the plain form of a sum over
+  `univ` as `Core.sqrtSum_univ`, `qHat_univ`, `aw_univ`, `cRes_univ`, `count_univ` (`T - 2`, needs
+  `wⱼ* ≠ 0`; the only place `σ²ᵢⱼρᵢⱼ^`'s `T - 2` meets the Core's `nᵢⱼ`). `Model.sigRhoHat` stays its
+  own definition (`Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)` is eq. (39) as printed; the Core's has `nᵢⱼ`). Still
+  twins, not in this step: `Model.quad` (`Expectation.lean`) beside `Core.quad`, and the `Unequal`
+  estimators beside `Model`'s (`toUnequal_sigRhoHat`, `toUnequal_sqrtSum`).
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical

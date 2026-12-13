@@ -98,9 +98,9 @@ variable {J T : Type*} [Fintype J] [Fintype T]
 noncomputable def muHatDiff (w : J → T → ℝ) (i j : J) : (J × T → ℝ) →ₗ[ℝ] ℝ where
   toFun X := muHat w X i - muHat w X j
   map_add' X Y := by
-    simp only [muHat, Pi.add_apply, mul_add, Finset.sum_add_distrib]; ring
+    simp only [Core.muHat, Pi.add_apply, mul_add, Finset.sum_add_distrib]; ring
   map_smul' c X := by
-    simp only [muHat, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    simp only [Core.muHat, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
     rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
     exact Finset.sum_congr rfl fun t _ => by ring
 
@@ -117,11 +117,11 @@ theorem variance_sq_muHat_sub_of_normal {w : J → T → ℝ} (hw : ∀ j t, 0 <
   have hD : HasGaussianLaw (fun ω => L (Z · ω)) P := hZ.map_fun L
   refine variance_sq_of_hasGaussianLaw (D := fun ω => L (Z · ω)) hD ?_
   by_cases hT : IsEmpty T
-  · simp [L, muHatDiff, muHat, Finset.univ_eq_empty]
+  · simp [L, muHatDiff, Core.muHat, Finset.univ_eq_empty]
   rw [not_isEmpty_iff] at hT
   have hint : ∀ q, Integrable (Z q) P := fun q => (hZ.eval q).integrable
   have hmu : ∀ k, ∫ ω, muHat w (Z · ω) k ∂P = μ := fun k => by
-    simp only [muHat]
+    simp only [Core.muHat]
     rw [integral_finsetSum _ fun t _ => (hint (k, t)).const_mul _]
     simp only [integral_const_mul, hm, ← Finset.sum_mul]
     rw [← Finset.sum_div, show ∑ t, w k t = wtot w k from rfl, div_self (wtot_pos hw k).ne',
