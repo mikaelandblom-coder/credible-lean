@@ -2044,10 +2044,27 @@ weight (Section~\ref{sec:estimation}, \finding{35}).
 % ===========================================================================
 \section{Extensions}\label{sec:extensions}
 
-Each extension is a new covariance matrix $K$ (Section~\ref{sec:K}): build it,
+Most extensions are a new covariance matrix $K$ (Section~\ref{sec:K}): build it,
 show it is positive definite, and the results of
-Sections~\ref{sec:blend}--\ref{sec:beyond} apply unchanged. Only what is
-genuinely new is explained here.
+Sections~\ref{sec:blend}--\ref{sec:beyond} apply unchanged. Some are not: they
+use the same $K$ and change the rule, the fit or the data around it. The Lean
+library sorts its files by question into seven parts (A: which $K$ and why it is
+positive definite; B: the best rule and the price of a smaller class; C: the
+moments are real; D: fitting $K$; E: the price of fitting; F: choosing from the
+data; G: beyond second moments). The subsections below sit in these parts:
+\begin{itemize}
+  \item \ref{sec:unequal}, \ref{sec:groups} and \ref{sec:factor}: a new $K$ (A).
+  \item \ref{sec:cohorts}: a restricted rule, merging cohorts (B), and how to choose
+    the merge from data (F), with its normal-noise layer (G).
+  \item \ref{sec:vector}: the vector-valued rule (B) on a new $K$ for layers and
+    frequency--severity (A), with its fit (D), the price of fitting (E) and
+    conjugate frequency--severity families (G).
+  \item \ref{sec:reserving}: Benktander's family (B) on the cell covariance (A),
+    with its moments (C) and fit (D).
+  \item \ref{sec:totals}: a new $K$ fact about totals (A) and the limit of one
+    common covariance (B).
+\end{itemize}
+Only what is genuinely new is explained here.
 
 \subsection{Cohorts observed over different periods}\label{sec:unequal}
 
@@ -3054,6 +3071,36 @@ pooled pattern is the cohort means' own covariance, about $3.5$ times the reserv
 error under the chain-ladder mean in the paid example (\study{152}).
 
 \see{\hb{res:patternExact}{80}, \hb{res:bfcl}{111}, \hb{res:bfclCells}{112}, \hb{res:bfclPlugIn}{113}, \hb{res:bfclPooled}{114}, \hb{res:bfclMinque}{115}, \hb{res:ultErr}{116}, \hb{res:ultSE}{117}, \hb{res:ultPricing}{118}, \hb{res:ultCL}{119}, \hb{res:ultBF}{120}, \hb{res:ultCurrent}{121} · \finding{76}--\finding{80}, \finding{83}--\finding{91} · \study{131}--\study{133}, \study{136}, \study{137}, \study{139}, \study{140}.}
+
+
+\subsection{Totals over correlated cohorts, and one common covariance}\label{sec:totals}
+
+\oneline A noise correlation too weak to move any single cohort's rate still
+adds up in a total over the cohorts, and one common covariance is a safe
+one-parameter model only when the volumes are nearly equal.
+
+\paragraph{Totals.} For a treaty, a fund's allocation or an insurer's book in
+one region the quantity of interest is a sum $\sum_i X_i$. If every pair of
+the $X_i$ has correlation at least $r$, then, for any variables (noise,
+prediction errors, losses),
+\[
+  \operatorname{Var}\Bigl(\sum_i X_i\Bigr) \;\ge\; \sum_i \operatorname{Var} X_i\,\bigl(1 + r(n_{\mathrm{eff}} - 1)\bigr),
+  \qquad n_{\mathrm{eff}} = \frac{(\sum_i \operatorname{sd} X_i)^2}{\sum_i \operatorname{Var} X_i} \in [1, n],
+\]
+with equality at equal correlations. Independence therefore understates the
+variance of a total of six neighbouring counties about threefold in the crop
+data (\study{113}), while the point prediction of the total does not improve.
+Fit the correlation for the variance of totals (capital, reinsurance), not for
+the rates (\hb{res:totalVar}{26}, \finding{67}; \finding{65} for why rates do not need it).
+
+\paragraph{One common covariance.} The fit with one covariance $c$ for all pairs
+(Section~\ref{sec:estimation}) is harmless only with nearly equal volumes: if the
+largest cohort is more than $1/\rho^2$ times every other, the average covariance
+exceeds its noise variance and its factor $z$ is unbounded near some $\tau^2$.
+One correlation $\rho$ avoids it (\hb{res:equalcov}{15}, \finding{56}).
+
+\see{\file{Credibility/Models/TotalRisk.lean}, \file{Credibility/Core/CommonCov.lean} ·
+\finding{56}, \finding{67} · \study{4}, \study{113}.}
 
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
@@ -4212,6 +4259,12 @@ New results, each explained in its own section.
     and Benktander as one blend with a covariance-ratio weight; its
     estimation from a triangle, singular per accident year and nonsingular
     pooled (\finding{76}--\finding{80}).
+  \item[Totals and one common covariance (§\ref{sec:totals}).] A noise
+    correlation too weak to move any rate still adds up in a total:
+    $\mathrm{Var}\sum_i X_i \ge \sum_i \mathrm{Var} X_i\,(1 + r(n_{\mathrm{eff}}-1))$,
+    for any variables (\finding{67}, \hb{res:totalVar}{26}); one common
+    covariance breaks down once the largest cohort exceeds $1/\rho^2$ times
+    every other (\finding{56}, \hb{res:equalcov}{15}).
   \item[Public data (§\ref{sec:data}).] Credibility on top of a tariff GLM:
     tariff in credibility weights, shrunk by one factor, then $z_j$; the
     factor from the coefficients' year-to-year spread (\finding{55}).
@@ -4364,6 +4417,16 @@ definitions or steps of a derivation.
     loadings (\finding{75}) ·
     \lean{Credibility.Core.predMse_sub_blup_le_of_misspec},
     \lean{Credibility.Factor.predMseL_naive_sub_le}.
+  \item[Beyond the thesis: totals and one common covariance (§\ref{sec:totals}).]
+    The variance of a total over correlated cohorts (\finding{67}):
+    \hb{res:totalVar}{26} ·
+    \lean{ProbabilityTheory.variance_sum_ge_of_correlation_ge},
+    \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq},
+    \lean{Credibility.Model.Noise.variance_noiseTotal}.
+    One common covariance against unequal volumes (\finding{56}):
+    \hb{res:equalcov}{15} ·
+    \lean{Credibility.CommonCov.avgCov_gt_iff},
+    \lean{Credibility.CommonCov.exists_bigZ}.
   \item[Beyond the thesis: reserving (§\ref{sec:reserving}).]
     The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{111} ·
     \lean{Credibility.Benktander.bestZ_eq},

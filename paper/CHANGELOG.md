@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-13
+- §8 intro: no longer says every extension is a new $K$; lists each subsection's part of the Lean library (A--G). New §8.7 "Totals over correlated cohorts, and one common covariance" (Findings 67, 56) and a concordance entry.
+
 ## 2026-12-12
 - "Given the levels": new paragraph "One-sided loss": under exponential (LINEX) loss the best loading given the level is the cohort's bias plus $\tfrac a2 w^2D$, and the blend plus $\tfrac a2 zD$ is best on average over normal levels; without an exponential moment of the levels every shrunk premium has infinite expected loss; gamma levels with count data give the multiplicative loading $g(a zD/\mu)$ (Findings 106, 107, S160, S161). The sentence "load for one-sided risk by the distance from the collective" is dropped: it holds only for skewed levels.
 - "Given the levels": a cohort's error given its level is $z + (1-z)\xi^2$ times the average error, so an interval from the average MSE covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%; bootstrap and conformal intervals fix the average only (Finding 105, S159).
