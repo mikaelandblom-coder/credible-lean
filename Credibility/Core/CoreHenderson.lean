@@ -15,6 +15,8 @@ numbers here, as in the Core: `E[yₚy_q] = Cₚq + mₚm_q` is the definition (
 * **Henderson III / MINQUE** (`henderson_unbiased`): for invariant forms (`QₖX = 0`) and a
   nonsingular system `Hₖₗ = Σₚq (Qₖ)ₚq(Vₗ)ₚq`, `θ̂ = H⁻¹(quad Qₖ y)ₖ` is unbiased for every `θ`
   and `β`. MINQUE is the choice `Qₖ = RVₖR` (`Model.minque_unbiased`).
+* **Only the span of the forms matters** (`henderson_recombine`): `Q'ₖ = Σₘ MₖₘQₘ` with `M`
+  invertible gives the same `θ̂`, for every `y`.
 
 `Model.henderson_unbiased` (the `J × T` table) is the case `n = J × T`.
 
@@ -101,6 +103,44 @@ variable [DecidableEq L]
 `θ̂ = H⁻¹(quad Qₖ y)ₖ`. -/
 noncomputable def henderson (Q V : L → Matrix n n ℝ) (y : n → ℝ) : L → ℝ :=
   (hendersonMat Q V)⁻¹ *ᵥ fun k => quad (Q k) y
+
+/-- Forms recombined by a matrix `M`: `Q'ₖ = Σₘ Mₖₘ Qₘ`. -/
+def recombine (M : Matrix L L ℝ) (Q : L → Matrix n n ℝ) : L → Matrix n n ℝ :=
+  fun k => ∑ m, M k m • Q m
+
+omit [DecidableEq L] in
+lemma recombine_apply (M : Matrix L L ℝ) (Q : L → Matrix n n ℝ) (k : L) (p q : n) :
+    recombine M Q k p q = ∑ m, M k m * Q m p q := by
+  simp [recombine, Matrix.sum_apply]
+
+omit [DecidableEq L] in
+/-- Recombined forms `Q'ₖ = Σₘ Mₖₘ Qₘ` give the Henderson matrix `MH`. -/
+lemma hendersonMat_recombine (M : Matrix L L ℝ) (Q V : L → Matrix n n ℝ) :
+    hendersonMat (recombine M Q) V = M * hendersonMat Q V := by
+  ext k l
+  simp only [hendersonMat, of_apply, Matrix.mul_apply, recombine_apply, sum_mul, mul_sum]
+  exact (sum_congr rfl fun p _ => sum_comm).trans (sum_comm.trans (sum_congr rfl fun m _ =>
+    sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring))
+
+omit [DecidableEq L] in
+/-- Recombined forms give the recombined quadratic forms `M(yᵀQₖy)ₖ`. -/
+lemma quad_recombine (M : Matrix L L ℝ) (Q : L → Matrix n n ℝ) (y : n → ℝ) :
+    (fun k => quad (recombine M Q k) y) = M *ᵥ fun k => quad (Q k) y := by
+  funext k
+  rw [show recombine M Q k = fun p q => ∑ m, M k m * Q m p q from
+    funext fun p => funext fun q => recombine_apply M Q k p q, quad_sum]
+  rfl
+
+/-- **Henderson III depends only on the span of its forms.** For any invertible `M`, the forms
+`Q'ₖ = Σₘ Mₖₘ Qₘ` give the same estimator: `H' = MH` and `(yᵀQ'ₖy)ₖ = M(yᵀQₖy)ₖ`, so
+`H'⁻¹(yᵀQ'ₖy)ₖ = H⁻¹M⁻¹M(yᵀQₖy)ₖ = H⁻¹(yᵀQₖy)ₖ`, for every `y`. So every moment of `θ̂`, and every
+statement about it (unbiasedness, covariance, the plug-in's cross term), is the same for both
+sets of forms. -/
+theorem henderson_recombine {M : Matrix L L ℝ} (hM : IsUnit M.det) (Q V : L → Matrix n n ℝ) :
+    henderson (recombine M Q) V = henderson Q V := by
+  funext y
+  rw [henderson, henderson, hendersonMat_recombine, quad_recombine, Matrix.mul_inv_rev,
+    mulVec_mulVec, Matrix.mul_assoc, nonsing_inv_mul _ hM, Matrix.mul_one]
 
 /-- **Henderson III is unbiased, for any data with `E y = Xβ` and `Cov y = Σₗ θₗVₗ`**
 (Henderson 1953; Searle, Casella & McCulloch 1992, ch. 5): for invariant forms (`QₖX = 0`)

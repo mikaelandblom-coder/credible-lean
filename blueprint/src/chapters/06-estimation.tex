@@ -181,6 +181,23 @@ proved once for any symmetric $C$.
   $\sum_k(H^{-1})_{lk}(H\theta)_k = \theta_l$.
 \end{proof}
 
+\begin{theorem}[Henderson III depends only on the span of its forms]\label{thm:henderson_recombine}
+  \lean{Credibility.Core.henderson_recombine, Credibility.Core.recombine,
+        Credibility.Core.recombine_apply, Credibility.Core.hendersonMat_recombine,
+        Credibility.Core.quad_recombine}
+  \leanok
+  \uses{thm:core_henderson_unbiased}
+  For any invertible $M$, the forms $Q'_k = \sum_m M_{km}Q_m$ give the same estimator as the $Q_k$,
+  for every $y$. So every statement about $\hat\theta$ (mean, covariance, the plug-in's cross term)
+  holds for both.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_henderson_unbiased}
+  $H' = MH$ and $(y^\top Q'_ky)_k = M(y^\top Q_ky)_k$, so
+  $H'^{-1}(y^\top Q'_ky)_k = H^{-1}M^{-1}M(y^\top Q_ky)_k$.
+\end{proof}
+
 \begin{lemma}[Invariance removes the mean and the third cumulants]\label{lem:covQuad_of_mulVec_eq_zero}
   \lean{Credibility.Cumulants.covQuad_of_mulVec_eq_zero, Credibility.Cumulants.invQuadCov,
         Credibility.Cumulants.invQuadCov_gaussian, Credibility.Cumulants.invQuadCov_sources}
@@ -314,6 +331,18 @@ proved once for any symmetric $C$.
 \begin{proof}
   \leanok
   Linearity of $H^{-1}$.
+\end{proof}
+
+\begin{lemma}[With a known part, too]\label{lem:hendersonKnown_recombine}
+  \lean{Credibility.Core.hendersonKnown_recombine}
+  \leanok
+  \uses{def:hendersonKnown, thm:henderson_recombine}
+  For invertible $M$, recombined forms give the same $\hat\theta$ with a known part $D$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:hendersonKnown_shift, thm:henderson_recombine}
+  The shift $H^{-1}(\sum Q_k\circ D)_k$ is also unchanged: $(\sum Q'_k\circ D)_k = M(\sum Q_k\circ D)_k$.
 \end{proof}
 
 \begin{theorem}[The plug-in's cross term, any $K$ linear in its parameters plus a known part]\label{thm:crossTerm_henderson}
@@ -604,6 +633,73 @@ proved once for any symmetric $C$.
   per unit of $a_\ell$. Summing against $H^{-1}$ gives the formula.
 \end{proof}
 
+\begin{lemma}[Year shocks, balanced: MINQUE recombines the ANOVA forms]\label{lem:ys_minque_bal}
+  \lean{Credibility.YearShock.bA,
+        Credibility.YearShock.bB,
+        Credibility.YearShock.bE,
+        Credibility.YearShock.mk,
+        Credibility.YearShock.mk_apply,
+        Credibility.YearShock.mk_congr,
+        Credibility.YearShock.sum_cohort,
+        Credibility.YearShock.sum_cohort',
+        Credibility.YearShock.sum_period',
+        Credibility.YearShock.sum_period,
+        Credibility.YearShock.bA_mul_bA,
+        Credibility.YearShock.bB_mul_bB,
+        Credibility.YearShock.bA_mul_bB,
+        Credibility.YearShock.bB_mul_bA,
+        Credibility.YearShock.bA_mul_bE,
+        Credibility.YearShock.bE_mul_bA,
+        Credibility.YearShock.bB_mul_bE,
+        Credibility.YearShock.bE_mul_bB,
+        Credibility.YearShock.bE_mul_bE,
+        Credibility.YearShock.mk_mul,
+        Credibility.YearShock.mk_add,
+        Credibility.YearShock.smul_mk,
+        Credibility.YearShock.mk_row,
+        Credibility.YearShock.mk_col,
+        Credibility.YearShock.V_mk,
+        Credibility.YearShock.K_mk,
+        Credibility.YearShock.projQ_mk,
+        Credibility.YearShock.kInv,
+        Credibility.YearShock.rBal,
+        Credibility.YearShock.K_mul_kInv,
+        Credibility.YearShock.kInv_mul_ones,
+        Credibility.YearShock.ones_mul_kInv,
+        Credibility.YearShock.minqueR_bal,
+        Credibility.YearShock.mBal,
+        Credibility.YearShock.mBal_det,
+        Credibility.YearShock.minqueForms_bal}
+  \leanok
+  \uses{def:ys_model, def:henderson}
+  With $w_{jt} = w$, $X = \mathbf 1$ and MINQUE at the true $K$ ($Q_k = RV_kR$): with
+  $\sigma = s^2/w$, $\lambda_A = \sigma + T\tau^2$, $\lambda_B = \sigma + Jc$,
+  $RV_0R = PV_0P/\lambda_B^2$, $RV_1R = PV_1P/\lambda_A^2$,
+  $RV_2R = PV_2P/\sigma^2 + (\lambda_B^{-2} - \sigma^{-2})PV_0P/(wJ) + (\lambda_A^{-2} - \sigma^{-2})PV_1P/(wT)$:
+  a lower-triangular recombination with determinant $(\sigma\lambda_A\lambda_B)^{-2} \ne 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:ys_model, def:henderson}
+  All tables lie in the commutative algebra spanned by $I$, $[j = j']$, $[t = t']$ and
+  $\mathbf 1\mathbf 1^\top$, closed under products. $K^{-1}$ is written in it and checked by
+  $KK^{-1} = I$; $K^{-1}\mathbf 1 = \mathbf 1/\lambda_0$ gives $R = K^{-1} - \mathbf 1\mathbf 1^\top/(JT\lambda_0)$;
+  the rest is comparing four coefficients.
+\end{proof}
+
+\begin{theorem}[Year shocks, balanced: the same closed form for MINQUE]\label{thm:ys_crossTerm_balanced_minque}
+  \lean{Credibility.YearShock.crossTerm_yearShock_balanced_minque}
+  \leanok
+  \uses{thm:ys_crossTerm_balanced, lem:ys_minque_bal, lem:hendersonKnown_recombine}
+  Theorem~\ref{thm:ys_crossTerm_balanced} holds unchanged when $(c, \tau^2, s^2)$ are fitted by
+  MINQUE at the true $K$ (REML's first step) instead of the ANOVA forms.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ys_crossTerm_balanced, lem:ys_minque_bal, lem:hendersonKnown_recombine}
+  The two sets of forms span the same space, so the estimators coincide.
+\end{proof}
+
 \begin{remark}[Finding 109: year shocks]
   The shock enters only through the period sums $Q_{[t][t]}$ of the forms and $d_{\cdot t}$, $g_{\cdot t}$
   of the weights: forms blind to year effects drop $c_{4\eta}$ (but then $c$ is not fitted).
@@ -612,6 +708,8 @@ proved once for any symmetric $C$.
   $g_\ell$ has zero period sums, so $c$ and $c_{4\eta}$ drop out; with the excess kurtoses
   $\kappa_u = c_{4u}/\tau^4$, $\kappa_e = c_{4e}w^2/s^4$,
   $2E[AB] = -\tfrac{2(J-1)}{J^2}\, z^2(1-z)\,\nu\,(\kappa_u + \kappa_e/T)$: heavy tails lower the MSE.
+  The same for MINQUE at the true $K$ (Theorem~\ref{thm:ys_crossTerm_balanced_minque}): the cross term,
+  like $\hat\theta$ itself, depends only on the span of the forms (Theorem~\ref{thm:henderson_recombine}).
 \end{remark}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}

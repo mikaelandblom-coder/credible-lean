@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 109 (2026-12-13): with balanced year-shock data, MINQUE at the true `K` (REML's first step) is the ANOVA fit itself (the forms span the same space, `Core.henderson_recombine`), so the cross-term closed form is the same; one sentence in §8.3 next to the balanced formula, concordance `YearShock.crossTerm_yearShock_balanced_minque`.
 - Finding 109, U4c (2026-12-13): the general cross term reproduces Chen, Lahiri & Rao's (2025) Fay–Herriot `g₄` exactly when the mean is known and to leading order otherwise; §8.3 "Estimating it" (or §10 Related work) can say so, concordance `FayHerriot.crossTerm_prasadRao`, `crossTerm_prasadRao_known_mean`; the cross term now allows a known part of `K` (`Core.hendersonKnown`).
 - Finding 109 (2026-12-13): §8.3 "Estimating it" can add that the plug-in's cross term, for any linear covariance model fitted by Henderson III, depends on the claims' shape only through the excess kurtosis (BLUP: no skewness, zero under normality); concordance `Cumulants.crossTerm_henderson`, BLUP case `Core.Target.crossTerm_blup` (U4b, 2026-12-13).
 - Finding 108 (2026-12-13): §8.3 "Estimating it" can say that a fitted `K` has a distribution-free standard error, `H⁻¹ΓH⁻ᵀ`, in which only the excess kurtosis enters (no skewness, no fixed effects); concordance entry `Cumulants.covariance_henderson`.

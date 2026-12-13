@@ -2831,8 +2831,15 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `2E[AB]/((1 − z)τ²) = −(2(J − 1)/J²) z(1 − z)(κ_u + κ_e/T)`, at most `(κ_u + κ_e/T)(J − 1)/(2J²)` (at `z = ½`).
    `κ_e/T` is the excess kurtosis of a cohort's mean noise: it is a one-way Bühlmann–Straub term on cohort means. Sign:
    heavy tails in either source lower the MSE here (unlike Prasad–Rao with known `D`, where noise kurtosis raises it:
-   there `D` is known; here `s²` is fitted from the same cells). 'minque' gives the same value in every case checked
-   (the balanced MINQUE forms span the same ANOVA sums; not proved). Order `1/J`, not `1/(JT)`: more periods do not
+   there `D` is known; here `s²` is fitted from the same cells). **MINQUE gives the same value** (2026-12-13, Lean
+   `YearShock.crossTerm_yearShock_balanced_minque`): Henderson III depends only on the span of its forms (any
+   invertible `M`, `Q'ₖ = Σ MₖₘQₘ`: `H' = MH`, `(yᵀQ'y) = M(yᵀQy)`, so `θ̂` is the same for every `y`; `Core.henderson_recombine`,
+   `hendersonKnown_recombine`), and balanced MINQUE at the true `K` is such a recombination: with `σ = s²/w`,
+   `λ_A = σ + Tτ²`, `λ_B = σ + Jc`, `RV_cR = PV_cP/λ_B²`, `RV_τR = PV_τP/λ_A²`,
+   `RV_sR = PV_sP/σ² + (λ_B⁻² − σ⁻²)PV_cP/(wJ) + (λ_A⁻² − σ⁻²)PV_τP/(wT)` (`minqueForms_bal`, lower triangular,
+   det `(σλ_Aλ_B)⁻²`). So the numerical agreement in `yearshock-cross.js` is exact. In general: any two fits whose
+   forms span the same space have the same cross term (indeed the same `θ̂`); MINQUE differs from the ANOVA fit only
+   when its forms leave that span (unbalanced data). Order `1/J`, not `1/(JT)`: more periods do not
    remove the level part. Lean proves `d*`, `gₗ` by the Lagrange conditions (`blup_bal`, `blupDeriv_bal0`–`2`),
    `H` and an explicit `H⁻¹` (`hendersonMat_bal`, `hBal_mul_hBalInv`), no eigen-decomposition needed. **Not done:**
-   'minque' forms; the unbalanced case beyond S164's numbers.
+   the unbalanced case beyond S164's numbers.

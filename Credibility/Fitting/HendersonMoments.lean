@@ -29,6 +29,7 @@ The plug-in's cross term (U4a, `notes/unification.md`):
   `integral_henderson`: `E θ̂ = θ` when the moment equations hold at `θ`;
 * `Core.hendersonKnown`: Henderson III when `K = D + Σₗ θₗVₗ` has a known part `D` (Prasad–Rao's
   Fay–Herriot `ψ̂`); `hendersonKnown_shift`: it is plain Henderson shifted by a constant;
+  `hendersonKnown_recombine`: it depends only on the span of the forms;
 * `crossTerm_henderson`: **the first-order cross term `2E[AB]` of a plug-in predictor whose
   parameters are fitted by Henderson III / MINQUE, for any `K` linear in them plus a known
   part**, `A = aᵀy` the error at the true parameters, `B = Σₗ (θ̂ₗ − θₗ) gₗᵀy`; the known part
@@ -77,6 +78,19 @@ lemma hendersonKnown_shift {Q V : L → Matrix n n ℝ} (hH : IsUnit (hendersonM
   funext k
   simp only [Pi.add_apply, ← sum_add_distrib]
   exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+
+/-- With a known part too, Henderson III depends only on the span of its forms: for invertible
+`M`, `hendersonKnown (recombine M Q) V D = hendersonKnown Q V D` (`henderson_recombine`). -/
+theorem hendersonKnown_recombine {M : Matrix L L ℝ} (hM : IsUnit M.det) (Q V : L → Matrix n n ℝ)
+    (D : Matrix n n ℝ) : hendersonKnown (recombine M Q) V D = hendersonKnown Q V D := by
+  funext y
+  have hD : (fun k => ∑ p, ∑ q, recombine M Q k p q * D p q)
+      = M *ᵥ fun k => ∑ p, ∑ q, Q k p q * D p q := by
+    funext k
+    have h := congrFun (congrFun (hendersonMat_recombine M Q (fun (_ : L) => D)) k) k
+    simpa [hendersonMat, Matrix.mul_apply, mulVec, dotProduct] using h
+  rw [hendersonKnown_eq, hendersonKnown_eq, henderson_recombine hM, hD, hendersonMat_recombine,
+    Matrix.mul_inv_rev, mulVec_mulVec, Matrix.mul_assoc, nonsing_inv_mul _ hM, Matrix.mul_one]
 
 lemma hendersonKnown_sub (Q V : L → Matrix n n ℝ) (D : Matrix n n ℝ) (y : n → ℝ) (θ : L → ℝ)
     (l : L) :
