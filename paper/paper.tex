@@ -2603,6 +2603,38 @@ metric brings them closer to the truth in every draw, and gives a positive defin
 $\hat K$ when every process-noise estimate is positive, not with nonnegative ones alone
 (\hb{res:valid_tables}{92}, \finding{30}, \finding{34}).
 
+\paragraph{What the fit costs, and which fit to use.} A fitted $\hat K$ has a standard
+error that needs no distribution. For $K = \sum_\ell\theta_\ell V_\ell$ fitted by Henderson III or
+MINQUE, $\operatorname{Cov}(\hat\theta) = H^{-1}\Gamma H^{-\top}$, where $\Gamma$ is the normal-theory
+term plus one term in the fourth cumulants; neither the fixed effects nor the skewness enter, so the
+normal-theory standard error is too small exactly when a source (levels, shocks, noise) has excess
+kurtosis (\hb{res:hendersonCov}{54}, \finding{108}). The sandwich form is known (Teunissen and
+Amiri-Simkooei 2008; the normal case is Rao 1971); the per-source form with arbitrary fourth cumulants is
+proved in Lean. The same fit sets the plug-in's cross term (Section~\ref{sec:estimation}), and for the
+best linear predictor that term depends on the claims' shape only through the excess kurtosis of each
+source: no skewness, no normal-theory term, zero under normality (\hb{res:crossTermFit}{55},
+\finding{109}). Two cases are in closed form. In a Fay--Herriot model it is Chen, Lahiri and Rao's (2025) $2g_4$
+exactly when the mean is known, and to leading order in the number of areas when it is estimated
+(\hb{res:fayHerriotCross}{56}); a known part of $K$ does not enter. For year shocks it is a sum over
+cohorts, periods and cells, and with balanced data it is
+$-2\frac{J-1}{J^2}z^2(1-z)\nu(\kappa_u + \kappa_e/T)$, with no term for the shock; there ANOVA and
+MINQUE at the true $K$ (REML's first step) are the same fit, because their forms span the same space
+(\hb{res:yearShockCross}{57}).
+
+The cross term belongs to the estimator, not to the portfolio. It is linear in the fit's estimator
+matrices, and two unbiased fits that are not the same estimator can give it any value unless the
+claims' fourth-cumulant table is explained by the model. With unequal volumes the ANOVA and REML-type fits
+differ: in the year-shock model at kurtosis 6 the smallest cohort's cross term is $-79\%$ of the
+best predictor's error for ANOVA against $-24\%$ for MINQUE, a factor of three (\study{165}). So
+quote the cross term of the fit you use. Which fit to use depends on the claims: when the fourth cumulants
+vanish, MINQUE at the true $K$ has the smallest covariance of all unbiased invariant fits, hence the
+smallest variance term for every target; ANOVA is up to five times worse with unequal volumes
+(\hb{res:minqueBest}{58}, \finding{111}), so fit roughly normal claims by REML or MINQUE. With heavy tails
+no fit ranks first everywhere: at noise kurtosis 6 the smallest cohort of one portfolio has ANOVA
+$7.0\%$ against MINQUE $15.6\%$ of the best predictor's error in excess, and the largest cohort
+$18.2\%$ against $10.2\%$ (\study{166}). Report the second-order error for the fit used, not one cohort's
+number. All of this is first order and the cross term's sign is not guaranteed.
+
 \paragraph{Choosing between fits on data.} The theory says what each model implies,
 not which one holds. The app compares fits the way data allow: a rolling origin that
 refits on the past only, predicts each cohort's next twelve months, and compares fits by
@@ -3921,7 +3953,13 @@ any noise law and a measurably chosen cut; the credibility itself is a ratio of 
 Under normal noise and a cut fixed in advance the ratio has no mean at all ($E\hat Z_G = -\infty$),
 so only its truncation at $0$ is usable; truncated, it is biased up by about $0.15$ at the null
 and down away from it (and with a known $\mathrm{df}$, down in general: $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df}-1))$).
-Open: that rule is numerical; a uniform bound on its selection-adjusted risk.
+At a large number of cohorts, normal levels and equal volumes that rule's excess over Bühlmann--Straub is
+$(2/\pi)Z^2(1-Z)\sigma^2$ per cohort, $Z$ the credibility factor. It survives an estimated $\sigma^2$ (from
+two years, within $0.004$ of the known-variance rule), but not unequal volumes: with lognormal volumes one
+within credibility for all cohorts costs up to several times more, and even one per cohort leaves up to
+$0.27\sigma^2$, three times the equal-volume value, because small cohorts, whose group label is mostly noise,
+take most of the group offset (\study{163}). Open: that rule is numerical; a uniform bound on its
+selection-adjusted risk.
 
 \paragraph{Fits.}
 
@@ -4525,6 +4563,26 @@ definitions or steps of a derivation.
     the $J\times T$ table is its case ·
     \lean{Credibility.Core.henderson_unbiased},
     \lean{Credibility.Model.henderson_unbiased}.
+  \item[Beyond the thesis: a fitted $K$, its covariance and the plug-in's cross term (§\ref{sec:factor}).]
+    The covariance of Henderson III / MINQUE with fourth cumulants only (\finding{108}) ·
+    \lean{Credibility.Cumulants.covariance_henderson},
+    \lean{Credibility.Cumulants.invQuadCov_sources}.
+    The cross term for any $K$ linear in its parameters (\finding{109}) ·
+    \lean{Credibility.Cumulants.crossTerm_henderson},
+    \lean{Credibility.Core.Target.crossTerm_blup}.
+    Fay--Herriot (Chen, Lahiri and Rao's $2g_4$) ·
+    \lean{Credibility.FayHerriot.crossTerm_prasadRao},
+    \lean{Credibility.FayHerriot.crossTerm_prasadRao_known_mean}.
+    Year shocks, balanced; MINQUE equals ANOVA there ·
+    \lean{Credibility.YearShock.crossTerm_yearShock_balanced},
+    \lean{Credibility.YearShock.crossTerm_yearShock_balanced_minque},
+    \lean{Credibility.Core.henderson_recombine}.
+    The cross term depends on the fit (\finding{110}) ·
+    \lean{Credibility.Core.Target.crossTerm_fit_sub},
+    \lean{Credibility.Core.Target.crossTerm_fit_surj}.
+    MINQUE at the true $K$ minimizes the variance term (\finding{111}) ·
+    \lean{Credibility.Core.minque_loewner_min},
+    \lean{Credibility.Core.minque_hendersonEst_g3_min}.
   \item[Beyond the thesis: a persistent shock, Kalman form (§\ref{sec:kalman}).]
     The recursion equals the closed-form best predictor (\finding{103}) ·
     \lean{Credibility.Kalman.weight_eq_blup},

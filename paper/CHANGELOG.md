@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-13
+- §8.3: new paragraph "What the fit costs, and which fit to use" (Findings 108--111, S165, S166): a distribution-free standard error of a fitted $K$ (only the excess kurtosis enters); the plug-in's cross term for any linear covariance model, its Fay--Herriot case (Chen, Lahiri and Rao's $2g_4$) and the balanced year-shock closed form; the cross term belongs to the fit (ANOVA against REML, up to a factor of three at small cohorts); MINQUE at the true $K$ is best with zero fourth cumulants, no fit ranks first with heavy tails. Appendix A entry; two references.
+- §8.3 "Choosing cohorts from the same data": the large-$n$ excess $(2/\pi)Z^2(1-Z)\sigma^2$ of the selection-adjusted blend holds with $\sigma^2$ estimated but not with unequal volumes (up to $0.27\sigma^2$ even with a per-cohort within credibility) (Finding 101, S163).
 - §8.8 "A persistent shock over many years: the Kalman form": cites Pinquet (2020) for the known sign result (one stationary AR(1)) and says what Finding 103 adds (time-varying $\varphi_t$, $q_t$, product form); new reference.
 - §8: new §8.8 "A persistent shock over many years: the Kalman form" (Findings 103, 104: the recursion is the closed-form predictor, also with an unknown mean) and §8.9 "A multiplicative tariff as a change of units"; §8 intro lists them. §10 "Time" no longer calls the Kalman form open; Henderson III is stated as one generic estimator (Appendix A entries).
 - §8 intro: no longer says every extension is a new $K$; lists each subsection's part of the Lean library (A--G). New §8.7 "Totals over correlated cohorts, and one common covariance" (Findings 67, 56) and a concordance entry.
