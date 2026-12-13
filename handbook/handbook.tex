@@ -662,6 +662,22 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \lean{Credibility.Core.predMse_aggregate_eq_blup_add}
 \lean{Credibility.Core.predMse_blup_nested}
 
+\begin{result}[Restricted classes: what a rule with fewer degrees of freedom costs]\label{res:affineClass}
+  For a family of weights $d_0 + A\theta$ (blends, balanced blends, chain ladder against BF), the best
+  member solves $A^{\mathsf T}\bigl(K(d_0 + A\theta^*) - \ell\bigr) = 0$ and, when the family is unbiased
+  ($X^{\mathsf T}d_0 = x_0$, $X^{\mathsf T}A = 0$),
+  \[
+    \mathrm{MSE}(d_0 + A\theta) = \mathrm{MSE}(d^*) + \|d_0 + A\theta^* - d^*\|_K^2 + \|A(\theta - \theta^*)\|_K^2,
+  \]
+  the BLUP's error, the price of the class, and the distance within the class.
+  \lean{Credibility.Core.predMse_affine_eq_add}
+  \lean{Credibility.Core.predMse_affine_eq_blup_add}
+\end{result}
+\use Price any restricted rule against the BLUP: the middle term is what the restriction costs, the last what a poor choice inside it costs.
+\begin{caveat}
+  $\theta^* = (A^{\mathsf T}KA)^{-1}A^{\mathsf T}(\ell - Kd_0)$ needs $A^{\mathsf T}KA$ invertible; the normal equations do not.
+\end{caveat}
+
 \begin{result}[Change of units, and linearity in the target]\label{res:blupUnits}
   Rescaling the data, $x' = A^{\mathsf T}x$ with $A$ invertible (a diagonal $A$ rescales each cell), gives
   $K' = A^{\mathsf T}KA$, $X' = A^{\mathsf T}X$, $\ell' = A^{\mathsf T}\ell$, the same $x_0$, and best weights
@@ -1987,12 +2003,15 @@ the shock model, AR(1) is $\gamma\phi^{|t-s|}$, a break at known dates is a bloc
       does not need the split.
     \item Given the factor's shape $\Gamma = \gamma\Gamma_0$, equating invariant quadratic forms to
       their expectations (Henderson III; MINQUE with a prior guess) is unbiased for $\gamma\lambda\lambda^\top$,
-      $C$, $s^2$, $\tau^2$; per-cohort dynamics of known shape add one scale per cohort.
+      $C$, $s^2$, $\tau^2$; per-cohort dynamics of known shape add one scale per cohort. In general, for
+      any data with $E y = X\beta$ and $\cov y = \sum_l \theta_l V_l$: $\hat\theta = H^{-1}(y^{\mathsf T}Q_k y)_k$,
+      $H_{kl} = \sum_{pq}(Q_k)_{pq}(V_l)_{pq}$, is unbiased if $Q_kX = 0$ and $H$ is nonsingular.
     \item Two years and an AR(1) with $0 < \phi < 1$ suffice for MINQUE under a cohort season, if each
       cohort's volume varies over the calendar.
   \end{itemize}
   \lean{Credibility.Factor.yoy_unbiased_factor}
   \lean{Credibility.Factor.blup_eq_of_lag0}
+  \lean{Credibility.Core.henderson_unbiased}
   \lean{Credibility.Factor.henderson_factor_unbiased}
   \lean{Credibility.Model.minque_unbiased}
   \lean{Credibility.Factor.henderson_factorG_unbiased}
@@ -2000,7 +2019,7 @@ the shock model, AR(1) is $\gamma\phi^{|t-s|}$, a break at known dates is a bloc
 \end{result}
 \use Estimate $\phi$ (or take it from a long index), then MINQUE given $\phi$, then constrain the tables (Result~\ref{res:valid_tables}).
 \begin{caveat}
-  Singular systems: constant volume, $\Gamma_0 = I$, cohort-specific means, a cohort season (Findings 26--29). Loadings need three cohorts.
+  The estimator is a quadratic form and need not be nonnegative. Singular systems: constant volume, $\Gamma_0 = I$, cohort-specific means, a cohort season (Findings 26--29). Loadings need three cohorts.
 \end{caveat}
 \lean{Credibility.Factor.hendersonMat_shock_det_eq_zero}
 \lean{Credibility.Factor.hendersonMat_shape_one_det_eq_zero}
@@ -2748,14 +2767,17 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
     \qquad \frac{s^2}{w} + \mathrm{SE}^2_{\mathrm{CL}} = \frac{s^2}{wp}.
   \]
   Moreover the BLUP from all the cells depends on each year only through its chain-ladder ultimate: if $KA = BM$, $\ell = Bl$, $X = BN$ and $A^{\mathsf T}B$ is invertible, the BLUP from the aggregated data $A^{\mathsf T}x$ lifts to the BLUP from $x$ and loses nothing.
+  For the cells themselves: with $K = G + \mathrm{diag}(s^2/(wp))$ for \emph{any} covariance $G \succeq 0$ of the years' levels (AR(1), a market level), the BLUP from all the cells is the lift of the BLUP from the chain-ladder loss ratios, with the same error.
   \lean{Credibility.Benktander.cov_clErr_level}
   \lean{Credibility.Benktander.cov_clErr_ult}
   \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate}
   \lean{Credibility.Core.predMse_blup_aggregate_eq}
+  \lean{Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}
+  \lean{Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}
 \end{result}
-\use Feed the pricing step chain-ladder loss ratios with volume $w\times$(share developed) and the pattern error's covariance; never full volume.
+\use Feed the pricing step chain-ladder loss ratios with volume $w\times$(share developed) and the pattern error's covariance; never full volume. For a year's \emph{true} ratio as target (the current year included), add its own noise at full volume, $b\,s^2/w$, to $\ell$; in $K$ the noise stays at $w\cdot p$.
 \begin{caveat}
-  The volume is exact for the noise only; the year-effect covariance still needs its own fit. Fitted $\hat\kappa$ at ten years costs 1.03--1.30 of the oracle MSE, 1.4--2.1 at three; with persistent year effects treating ultimates as exact can even win (Findings 89, S137--S138).
+  Needs variance proportional to the pattern and no calendar effect. The volume is exact for the noise only; the year-effect covariance still needs its own fit. Fitted $\hat\kappa$ at ten years costs 1.03--1.30 of the oracle MSE, 1.4--2.1 at three; with persistent year effects treating ultimates as exact can even win (Findings 89, S137--S138).
 \end{caveat}
 
 \begin{result}[Bornhuetter--Ferguson as pricing data]\label{res:ultBF}
