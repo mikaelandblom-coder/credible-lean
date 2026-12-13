@@ -52,12 +52,14 @@ which Appendix A does not list for §§3–8.
   `invVarWeight_value` (`:33`) the value `(Σσ⁻²)⁻¹` (needs `Nonempty T`).
 - Not stated in Lean: "equality only for `c = a`" (uniqueness). The proof's identity
   `Σ(c−a)²σ² = Σc²σ² − 1/S` is inside the proof, not a declaration.
+- *Closed 2026-12-13:* `invVarWeight_unique`, `invVarWeight_excess`.
 
 ### 3. Thm 3.2 GLS weights — article-stronger
 - `sum_glsWeight` (`Weights.lean:89`), `mulVec_glsWeight` (`:102`, `Kb = s²1`),
   `glsWeight_value` (`:109`, `bᵀKb = s²`), `glsWeight_optimal` (`:115`, `bᵀKb ≤ cᵀKc` for `Σc = 1`).
 - Not stated: the identity `cᵀKc = s² + (c−b)ᵀK(c−b)` and "equality only for `c = b`"
   (both only inside the proof). `cov(μ̂ᵢ, μ̂) = s² = Var μ̂` is the numbers-layer `Kb = s²1`.
+- *Closed 2026-12-13:* `glsWeight_excess`, `glsWeight_unique`.
 
 ### 4. Lemma 4.1 vertex form — article-stronger (two parts)
 - `BlendMoments.errVar_eq` (`Core/Blend.lean:60`) needs only `g ≠ 0` (article `g > 0`; Lean

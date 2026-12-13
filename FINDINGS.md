@@ -2932,8 +2932,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    from `J ≥ 2`); `TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`; Thm 8.1 assumes a
    nonvanishing denominator instead of `J ≥ 2`; `Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
    weights while Prop 2.1 allows any `aⱼₜ` summing to 1; `BlendMoments.errVar_eq` is about six given numbers.
-   (b) *Parts of an article statement not in Lean:* the equality cases of Lemma 3.1 and Thm 3.2 and the
-   identity `cᵀKc = s² + (c−b)ᵀK(c−b)`; `g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
+   (b) *Parts of an article statement not in Lean:* ~~the equality cases of Lemma 3.1 and Thm 3.2 and the
+   identity `cᵀKc = s² + (c−b)ᵀK(c−b)`~~ (now `invVarWeight_unique`, `glsWeight_unique`, `glsWeight_excess`,
+   with `invVarWeight_excess` for the identity in Lemma 3.1's proof; 2026-12-13); `g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
    Cor 4.3; the `b = e₁ ⇔ ρ = ρ*`, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2; the identity
    and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess, not formalized); the
    "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2.

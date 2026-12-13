@@ -41,34 +41,59 @@ theorem invVarWeight_value [Nonempty T] (σsq : T → ℝ) (hσ : ∀ t, 0 < σs
   simp only [this, ← Finset.sum_div]
   field_simp
 
-/-- Eq. (23) minimises `Σ aₜ² σₜ²` among weights summing to one. -/
-theorem invVarWeight_optimal (σsq : T → ℝ) (hσ : ∀ t, 0 < σsq t)
-    (a : T → ℝ) (ha : ∑ t, a t = 1) :
-    ∑ t, invVarWeight σsq t ^ 2 * σsq t ≤ ∑ t, a t ^ 2 * σsq t := by
+/-- Excess variance of any weights summing to one (journal article, Lemma 3.1 proof):
+`Σ cₜ²σₜ² = Σ aₜ²σₜ² + Σ (cₜ − aₜ)²σₜ²` with `a` the inverse-variance weights. -/
+theorem invVarWeight_excess (σsq : T → ℝ) (hσ : ∀ t, 0 < σsq t)
+    (c : T → ℝ) (hc : ∑ t, c t = 1) :
+    ∑ t, c t ^ 2 * σsq t = ∑ t, invVarWeight σsq t ^ 2 * σsq t
+      + ∑ t, (c t - invVarWeight σsq t) ^ 2 * σsq t := by
   have : Nonempty T := by
     by_contra h
     rw [not_nonempty_iff] at h
-    simp at ha
+    simp at hc
   set S := ∑ s, (σsq s)⁻¹
-  have hcross : ∑ t, a t * invVarWeight σsq t * σsq t = S⁻¹ := by
+  have hcross : ∑ t, c t * invVarWeight σsq t * σsq t = S⁻¹ := by
     have hS := (sum_inv_pos σsq hσ).ne'
-    have : ∀ t, a t * invVarWeight σsq t * σsq t = a t / S := by
+    have : ∀ t, c t * invVarWeight σsq t * σsq t = c t / S := by
       intro t
       have := (hσ t).ne'
       simp only [invVarWeight, S]
       field_simp
-    simp only [this, ← Finset.sum_div, ha, one_div]
-  -- Σ (aₜ - wₜ)² σₜ² ≥ 0, and the cross term equals the optimum.
-  have hnn : 0 ≤ ∑ t, (a t - invVarWeight σsq t) ^ 2 * σsq t :=
-    Finset.sum_nonneg fun t _ => mul_nonneg (sq_nonneg _) (hσ t).le
-  have hexp : ∑ t, (a t - invVarWeight σsq t) ^ 2 * σsq t
-      = ∑ t, a t ^ 2 * σsq t - 2 * ∑ t, a t * invVarWeight σsq t * σsq t
+    simp only [this, ← Finset.sum_div, hc, one_div]
+  have hexp : ∑ t, (c t - invVarWeight σsq t) ^ 2 * σsq t
+      = ∑ t, c t ^ 2 * σsq t - 2 * ∑ t, c t * invVarWeight σsq t * σsq t
         + ∑ t, invVarWeight σsq t ^ 2 * σsq t := by
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun t _ => by ring
-  rw [hexp, hcross, invVarWeight_value σsq hσ] at hnn
-  rw [invVarWeight_value σsq hσ]
+  rw [hexp, hcross, invVarWeight_value σsq hσ]
+  ring
+
+/-- Eq. (23) minimises `Σ aₜ² σₜ²` among weights summing to one. -/
+theorem invVarWeight_optimal (σsq : T → ℝ) (hσ : ∀ t, 0 < σsq t)
+    (a : T → ℝ) (ha : ∑ t, a t = 1) :
+    ∑ t, invVarWeight σsq t ^ 2 * σsq t ≤ ∑ t, a t ^ 2 * σsq t := by
+  rw [invVarWeight_excess σsq hσ a ha]
+  have : 0 ≤ ∑ t, (a t - invVarWeight σsq t) ^ 2 * σsq t :=
+    Finset.sum_nonneg fun t _ => mul_nonneg (sq_nonneg _) (hσ t).le
   linarith
+
+/-- Eq. (23) is the only minimiser (journal article, Lemma 3.1: equality only for `c = a`):
+weights summing to one with `Σ cₜ²σₜ² ≤ Σ aₜ²σₜ²` are the inverse-variance weights. -/
+theorem invVarWeight_unique (σsq : T → ℝ) (hσ : ∀ t, 0 < σsq t)
+    (c : T → ℝ) (hc : ∑ t, c t = 1)
+    (hle : ∑ t, c t ^ 2 * σsq t ≤ ∑ t, invVarWeight σsq t ^ 2 * σsq t) :
+    c = invVarWeight σsq := by
+  rw [invVarWeight_excess σsq hσ c hc] at hle
+  have h0 : ∑ t, (c t - invVarWeight σsq t) ^ 2 * σsq t = 0 :=
+    le_antisymm (by linarith)
+      (Finset.sum_nonneg fun t _ => mul_nonneg (sq_nonneg _) (hσ t).le)
+  rw [Finset.sum_eq_zero_iff_of_nonneg
+    (fun t _ => mul_nonneg (sq_nonneg _) (hσ t).le)] at h0
+  ext t
+  have := h0 t (Finset.mem_univ t)
+  rcases mul_eq_zero.mp this with h | h
+  · exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp h)
+  · exact absurd h (hσ t).ne'
 
 end InverseVariance
 
@@ -111,27 +136,47 @@ theorem glsWeight_value [Nonempty J] {K : Matrix J J ℝ} (hK : K.PosDef) :
   rw [mulVec_glsWeight hK]
   simp only [dotProduct, ← Finset.sum_mul, sum_glsWeight hK, one_mul]
 
+/-- Excess variance of any unbiased weights (journal article, Thm 3.2): for `uᵀc = 1`,
+`cᵀKc = s² + (c − b)ᵀK(c − b)` with `b` the GLS weights and `s² = bᵀKb`. -/
+theorem glsWeight_excess {K : Matrix J J ℝ} (hK : K.PosDef) (c : J → ℝ)
+    (hc : ∑ j, c j = 1) :
+    c ⬝ᵥ (K *ᵥ c) = glsWeight K ⬝ᵥ (K *ᵥ glsWeight K)
+      + (c - glsWeight K) ⬝ᵥ (K *ᵥ (c - glsWeight K)) := by
+  have : Nonempty J := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    simp at hc
+  set w := glsWeight K
+  -- `K` is symmetric, so `wᵀ K c = (K w)ᵀ c`.
+  have hsymm : Kᵀ = K := by
+    rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.isHermitian
+  have hcw : c ⬝ᵥ (K *ᵥ w) = (invTotal K)⁻¹ := by
+    rw [mulVec_glsWeight hK]
+    simp only [dotProduct, ← Finset.sum_mul, hc, one_mul]
+  have hwc : w ⬝ᵥ (K *ᵥ c) = (invTotal K)⁻¹ := by
+    rw [dotProduct_mulVec, ← hsymm, vecMul_transpose, hsymm, dotProduct_comm, hcw]
+  simp only [mulVec_sub, dotProduct_sub, sub_dotProduct]
+  rw [hcw, hwc, glsWeight_value hK]
+  ring
+
 /-- `b = K⁻¹u / uᵀK⁻¹u` (just before (24)) minimises `bᵀKb` subject to `uᵀb = 1`. -/
 theorem glsWeight_optimal {K : Matrix J J ℝ} (hK : K.PosDef) (b : J → ℝ)
     (hb : ∑ j, b j = 1) :
     glsWeight K ⬝ᵥ (K *ᵥ glsWeight K) ≤ b ⬝ᵥ (K *ᵥ b) := by
-  have : Nonempty J := by
-    by_contra h
-    rw [not_nonempty_iff] at h
-    simp at hb
-  set w := glsWeight K
-  -- `K` is symmetric, so `wᵀ K b = (K w)ᵀ b`.
-  have hsymm : Kᵀ = K := by
-    rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.isHermitian
-  have hbw : b ⬝ᵥ (K *ᵥ w) = (invTotal K)⁻¹ := by
-    rw [mulVec_glsWeight hK]
-    simp only [dotProduct, ← Finset.sum_mul, hb, one_mul]
-  have hwb : w ⬝ᵥ (K *ᵥ b) = (invTotal K)⁻¹ := by
-    rw [dotProduct_mulVec, ← hsymm, vecMul_transpose, hsymm, dotProduct_comm, hbw]
-  have hnn := hK.posSemidef.dotProduct_mulVec_nonneg (b - w)
-  simp only [star_trivial, mulVec_sub, dotProduct_sub, sub_dotProduct] at hnn
-  rw [hbw, hwb, glsWeight_value hK] at hnn
-  rw [glsWeight_value hK]
+  rw [glsWeight_excess hK b hb]
+  have := hK.posSemidef.dotProduct_mulVec_nonneg (b - glsWeight K)
+  simp only [star_trivial] at this
+  linarith
+
+/-- The GLS weights are the only minimiser (journal article, Thm 3.2: equality only for
+`c = b`): unbiased weights with `cᵀKc ≤ bᵀKb` are `b`. -/
+theorem glsWeight_unique {K : Matrix J J ℝ} (hK : K.PosDef) (c : J → ℝ)
+    (hc : ∑ j, c j = 1) (hle : c ⬝ᵥ (K *ᵥ c) ≤ glsWeight K ⬝ᵥ (K *ᵥ glsWeight K)) :
+    c = glsWeight K := by
+  rw [glsWeight_excess hK c hc] at hle
+  by_contra hne
+  have := hK.dotProduct_mulVec_pos (sub_ne_zero.mpr hne)
+  simp only [star_trivial] at this
   linarith
 
 /-- `(cK)⁻¹ = c⁻¹K⁻¹` for `c ≠ 0`, also when `K` is singular (both sides are `0`). -/
