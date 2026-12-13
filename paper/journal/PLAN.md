@@ -39,11 +39,12 @@ model misspecification). The draft uses 2 until the owner decides.
 | 1 | Introduction | Problem and the travel-card example (paper §1); three contributions; novelty table; formalization paragraph; relation to the thesis and the paper; outline | – | 3 |
 | 2 | Model and the matrix `K` | Model eq. (paper §2.1), assumptions table (trimmed), `K = L + N`, `K_ij = σ²_ij ρ_ij + τ²δ_ij`; Prop: `K ≻ 0` if `τ² > 0` and `(ρ_ij) ⪰ 0`; remarks: `J ≥ 2` needed, PSD not PD (thesis gap), moments exist iff `(ρ_ij) ⪰ 0` | Prop 2.1 short, main text | 2 |
 | 3 | Weights | Thm: inverse-variance weights within a cohort; Thm: GLS weights `b = K⁻¹1/1ᵀK⁻¹1`, `s² = 1/1ᵀK⁻¹1`; Lemma: `Kb = s²1` (every cohort covaries equally with `μ̂`); remark: negative weights, minimum-variance portfolio | classical; 2–3 lines each, main text | 1.5 |
-| 4 | The optimal factor | Thm: vertex form for any two unbiased estimates (thesis eq. 7); **Thm A**: `z_j = (L_jj − (Lb)_j)/(K_jj − s²)`, so `(1−b_j)τ²/(τ²+v_j−s²)` for `L = τ²I`, any `K ≻ 0`; Cor: diagonal `K` gives Bühlmann–Straub; two cohorts; equal covariances (`b = z/z_*`); remark: fails for three cohorts with unequal covariances, the converse for `J = 3` (stated, proof cited to paper and Lean) | main text and App. A | 2 |
+| 4 | The optimal factor | Thm: vertex form for any two unbiased estimates (thesis eq. 7); **Thm A**: `z_j = (L_jj − (Lb)_j)/(K_jj − s²)`, so `(1−b_j)τ²/(τ²+v_j−s²)` for `L = τ²I`, any `K ≻ 0`; Cor: diagonal `K` gives Bühlmann–Straub; two cohorts; equal covariances (`b = z/z_*`); remark: fails for three cohorts with unequal covariances, the converse for `J = 3` (stated, proof cited to paper and Lean); **Prop: the cost of ignoring correlation** (plain Bühlmann–Straub on correlated cohorts: two cohorts at most `1/(1 − ρ²)` times the best error; in general a bound from the extreme eigenvalues of the noise correlation table, Wielandt/Kantorovich; its stated MSE is off to first order) (paper §3.3) | main text and App. A | 3 |
 | 5 | When `z` leaves [0,1] | Two cohorts: `z_1 > 1` iff `σ_1 < σ_2ρ` below the singularity; singularity `ρ*` and when it is reachable; sign flip; the blend is smooth (`z_1(1−b_1) = τ²/D`); **Thm B**: `|c_j − b_j| ≤ τ²/λ_min(K)` for any `J`; three-cohort negative `z` with `b_j > 1`; Prop: clipping a held-out `ẑ` never hurts iff `z* ∈ [0,1]`; recommendation: report `c_j`, don't clip | App. A (all short) | 2.5 |
 | 6 | The price of the blend form | BLUP `d* = K⁻¹ℓ + (1 − 1ᵀK⁻¹ℓ)b` (Goldberger); Pythagoras `mse(d) = mse(d*) + (d−d*)ᵀK(d−d*)`; **Thm C**: price of the blend = that quadratic form, zero iff `K_ij` is constant over `i ≠ j` (so: no correlation, two cohorts, equal covariances); Cor: moving a share θ to the BLUP leaves `(1−θ)²`; Prop: one common correlation makes the BLUP a three-term blend (Sherman–Morrison) | App. A | 2.5 |
 | 7 | Balance | **Thm D**: blend balanced for volumes `u` iff `u_j(1−z_j) ∝ b_j`; Cor: diagonal `K` → precisions; Bühlmann–Straub → exposures; balancing volumes can be negative under correlation; Thm: best balanced correction (Wang–Fuller–Qu form), common shift best when `κ_j` constant (independent cohorts); counterexample under correlation; **Thm E**: the shift loses at most the volume-weighted price of the blend form | App. A | 2 |
 | 8 | Estimation, in one page | Pair estimators of the noise covariances from same-period cross products (Poon and Lu) and of `τ²`; unbiased for any distribution, `T ≥ 2`, `J ≥ 2`; unequal histories: the per-pair count replaces `T − 2`; plug-in `K̂` repaired by truncating `τ̂²` and damping; pointer to the paper for the rest (fit with no hand-set parameters, price of fitting) | statements; proof sketch App. A, full proofs cited to Lean | 1 |
+| 8b | Immature years as pricing data | Pricing on estimated ultimates is a predictor from aggregated cells (`K_x = G K_D Gᵀ`), with an exact price against the BLUP from the cells; a chain-ladder ultimate enters as an observation with volume `w·p` and loses nothing; a Bornhuetter–Ferguson ultimate fed in with its standard error as if independent shrinks twice (`cov(e_BF, U) = −(1−p)τ²`); treating young years as exact understates their noise; a development pattern pooled over cohorts is a shock they share and creates cross-cohort covariance (paper §6.7, "Ultimates as pricing data") | App. A | 2 |
 | 9 | A three-cohort example | `τ² = 1`, `v = (0.25, 1, 4)`, `ρ = 0.8`: `K`, table of `b_j, z_j, c_j`, blend MSE, BLUP MSE, excess (34%, 23%, 1%), weight vectors (paper §3.4, "One example with everything, by hand"; recomputed 2026-12-13) | numbers | 1.5 |
 | 10 | Conclusion | What changes in practice (four lines); what the paper adds (extensions, four data sets, with the empirical caveat: they do not show that correlation improves individual rates, paper §9); follow-up articles | – | 1 |
 | – | Statement on the use of AI | Paper §1.1 "Who did what, and what was checked by hand", adapted (release, which theorems the owner has checked once done) | – | 0.5 |
@@ -51,7 +52,7 @@ model misspecification). The draft uses 2 until the owner decides.
 | B | Lean concordance | Each numbered result → Lean declaration(s), release tag | – | 1 |
 | – | References | About 20–25, from `paper/references.tex` | – | 1 |
 
-Total about 25 pages with appendices; trim candidates if a journal limit bites: the
+Total about 28 pages with appendices; trim candidates if length bites: the
 three-term BLUP (§6), the clipping proposition (§5), the estimation page (§8).
 
 ### Results and their sources
@@ -86,7 +87,7 @@ small-area benchmarking (Wang, Fuller and Qu 2008). Taken from the paper's §10 
 
 Higher moments and the plug-in error decomposition; all extensions (unequal histories
 beyond the estimator count, groups, crossed levels, monthly factor, vector levels,
-reserving, Kalman); the cost of ignoring correlation (paper §3.3, one sentence in §10);
+reserving as such (the chain-ladder/Bornhuetter–Ferguson blend `Z*`, standard errors of ultimates, Kalman: a second article); only its pricing side, §8b, is in;
 choosing cohorts; the four data sets (one sentence with the caveat); studies and the app.
 
 ## Decisions (owner, 2026-12-13)
@@ -98,20 +99,17 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 - **Title:** option 2 above, unless the content changes significantly.
 - **Data:** none. A later version may add real card data from the future master thesis.
 
+- **The thesis** (Andblom 2023) is cited in the introduction and the references; theorems
+  that restate a thesis result give its equation number ("thesis eq. (26)").
+- **Cost of ignoring correlation:** in, as a proposition in §4.
+- **Extension:** the pricing side of reserving, immature years as pricing data (§8b):
+  ultimates, not capital, so it bears directly on a pricing actuary whose young years are
+  underdeveloped (owner). The reserving blend itself stays for a second article.
+
 ## Open questions for the owner
 
-1. **Cost of ignoring correlation** (paper §3.3, Lean `Core.linMse_ignoreCorr_equicorr_le`,
-   `Core.Estimates.ignoreCorr_mse_le`): add it to §4 as one proposition (two cohorts:
-   at most `1/(1 − ρ²)` times the best error; in general a bound from the extreme
-   eigenvalues of the noise correlation table, by Wielandt's inequality; about one page
-   with proof)? Recommendation: yes; it answers "can I just ignore correlation?".
-2. **One extension:** unequal histories (cohorts entering and leaving; only `N` changes,
-   about one page) fits; reserving (chain ladder and Bornhuetter–Ferguson as one blend)
-   is the strongest result but needs the triangle setup (3–4 pages) and is planned as
-   its own article (review triage F). Recommendation: unequal histories here, reserving
-   as the second article.
-3. **arXiv primary category:** q-fin.RM (recommended) or math.ST, the other as cross-list.
-4. **A credibility expert to check the novelty claims** (review A4), if one can be found.
+1. **arXiv primary category:** q-fin.RM (recommended) or math.ST, the other as cross-list.
+2. **A credibility expert to check the novelty claims** (review A4), if one can be found.
 
 ## Steps
 
