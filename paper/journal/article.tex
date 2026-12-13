@@ -23,7 +23,6 @@
 \newcommand{\mse}{\operatorname{mse}}
 \newcommand{\diag}{\operatorname{diag}}
 \newcommand{\ld}[1]{\nolinkurl{#1}}
-\newcommand{\todo}[1]{\par\noindent\textit{[To be written: #1]}\par}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -46,7 +45,26 @@
 \maketitle
 
 \begin{abstract}
-\todo{the abstract, last (PLAN.md step 6; at most 1920 characters, plain enough for arXiv).}
+Credibility theory prices a cohort by blending its own experience with that of the whole
+portfolio. Classical B\"uhlmann--Straub theory assumes independent cohorts, but a storm, a hard
+winter or a burst of claims inflation moves all cohorts in the same period, so their estimates are
+correlated through their noise. We study the blend under such correlation from first and second
+moments only, with no distribution. Everything is read off $K$, the covariance matrix of the
+cohort estimates. (1)~For every positive definite $K$ we give the best credibility factor;
+B\"uhlmann--Straub is the diagonal case. The factor can exceed one or be negative, and is then
+still the right answer: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$.
+We propose to report the own-data weight, the total weight of a cohort's own estimate in its blend,
+and prove that it stays within $\tau^2/\lambda_{\min}(K)$ of the portfolio weight. (2)~Compared
+with the best linear unbiased predictor, the blend form loses exactly a quadratic form in $K$,
+zero if and only if the cohort has the same covariance with every other cohort; in a three-cohort
+example the loss is about a third of the error. (3)~A blend balances total claims for given volumes
+if and only if a simple proportionality holds, which explains the classical exposure balance;
+under correlation the best blend need not be balanced by any positive volume measure, and the
+common shift used for benchmarking loses at most the volume-weighted price of the blend form.
+We also bound the cost of ignoring the correlation, give unbiased estimators of $K$ for unequal
+histories, and treat immature years as pricing data. Nearly all results are also proved in Lean~4;
+an appendix lists the declarations and the statements it does not cover. The text was written with
+an AI assistant under the author's direction; see the statement at the end.
 \end{abstract}
 
 % ===========================================================================
@@ -137,8 +155,10 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
   \item \emph{Balance.} A blend reproduces total claims for the volumes $u$ if
     and only if $u_j(1 - z_j) \propto b_j$ (Theorem~\ref{thm:balance}). This
     explains the classical balance property of B\"uhlmann--Straub, where the
-    measure is the exposure, and shows that under correlation no positive
-    volume measure may balance the best blend. If balance is required, the
+    measure is the exposure, and shows that under correlation the best blend
+    can be out of balance for every positive volume measure: when some
+    $b_j < 0$ and all $z_j < 1$, no nonzero measure of exposure balances it.
+    If balance is required, the
     common shift of all rates, the benchmarking of small-area estimation
     (Wang, Fuller and Qu 2008), is the best balanced correction for independent
     cohorts but not under correlation; it loses at most the volume-weighted
@@ -202,10 +222,10 @@ full.
 \end{table}
 
 \paragraph{Formalization.}
-Every theorem, proposition, lemma and corollary in this article is also proved
-in the proof assistant Lean~4 (de Moura and Ullrich 2021) with the Mathlib
+Nearly every theorem, proposition, lemma and corollary in this article is also
+proved in the proof assistant Lean~4 (de Moura and Ullrich 2021) with the Mathlib
 library (The mathlib Community 2020); Appendix~\ref{app:lean} names the Lean
-declaration of each. Lean accepts a proof only if every step follows from the
+declarations of each and lists the few statements that go beyond them. Lean accepts a proof only if every step follows from the
 previous ones and the axioms, and a continuous-integration build rechecks all
 proofs on every change, including that no result counted as proved depends on
 an unfinished proof or on an axiom beyond Lean's standard three (propositional
@@ -240,8 +260,7 @@ factor and its special cases, and Section~\ref{sec:range} what happens when it
 leaves $[0, 1]$. Section~\ref{sec:blup} compares the blend with the BLUP,
 Section~\ref{sec:balance} treats balance, Section~\ref{sec:estimation}
 estimation, and Section~\ref{sec:immature} immature years. Section~\ref{sec:example} works through one example by hand, and
-Section~\ref{sec:conclusion} concludes. Proofs not given in the text are in
-Appendix~\ref{app:proofs}.
+Section~\ref{sec:conclusion} concludes. All proofs are in the text; Appendix~\ref{app:lean} lists the Lean declarations.
 
 % ===========================================================================
 \section{The model and the matrix \texorpdfstring{$K$}{K}}\label{sec:model}
@@ -1463,9 +1482,6 @@ and is asked to tell the author.
 
 % ===========================================================================
 \appendix
-\section{Proofs}\label{app:proofs}
-\todo{hand proofs of Sections~\ref{sec:factor}--\ref{sec:estimation}, from the blueprint's informal proofs (PLAN.md, table ``Results and their sources'').}
-
 \section{Lean declarations}\label{app:lean}
 
 Each numbered result of Sections~\ref{sec:model}--\ref{sec:immature} is listed with the Lean declarations
