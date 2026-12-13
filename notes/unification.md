@@ -69,13 +69,17 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 
 - **U0. The map**: done, `5d19893` (parts tagged in `notes/layout.md`, `FINDINGS.md`, blueprint intro).
 - **U1. Fitting `K`, generic**: done, `8859f86` (U1, U1c twins removed, U1d, U1e one definition per
-  estimator). Open: scalar `Estimation` / `BuhlmannStraub` estimators as
-  `Core.unbiasedMean_weighted_spread` corollaries; `Hierarchical.unbiasedG_of`.
+  estimator), closed 2026-12-13: `Hierarchical.unbiasedG_of` is now `Core.UnbiasedMean.add_outer`
+  (shared levels are rank-one covariance terms; `EG_eq`, `sum_quad_grpData` deleted). The scalar
+  `Estimation` / `BuhlmannStraub` estimators already state one `Core.UnbiasedMean` theorem each
+  (via `Unequal.*_unbiasedMean`); re-proving them through `unbiasedMean_weighted_spread` would be a
+  second proof of the same claim, so not done.
 - **U2. Restricted classes, generic**: done, `559768a` (`Blup.lean` §"Restricted classes",
   `Core.predMse_affine_eq_add`).
 - **U3. One MSE primitive**: done, `f8432ee` (`Core.predMse`; `Core.linMse` deleted).
-- **U4. The cross term beyond Bühlmann–Straub**: open (U4a: does `FitCrossTerm`'s first-order
-  `2E[AB]` lift to `Core.Target` with any `K` and a quadratic unbiased `K̂`? needs `Cumulants`).
+- **U4. The cross term beyond Bühlmann–Straub**: parked 2026-12-13 (research, not cleanup; reopen if
+  the journal paper needs a general estimation-cost row). U4a: does `FitCrossTerm`'s first-order
+  `2E[AB]` lift to `Core.Target` with any `K` and a quadratic unbiased `K̂`? needs `Cumulants`.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).

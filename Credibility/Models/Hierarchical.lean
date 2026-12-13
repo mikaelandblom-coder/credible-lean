@@ -685,48 +685,37 @@ lemma unbiasedG_iff_unbiasedφ (h : ∀ i j, grp i = grp j) {φ : ℝ} {f : (J �
 def grpData (g : G) : J × T → ℝ := fun p => grpOne grp g p.1
 
 omit [DecidableEq J] [DecidableEq T] in
-/-- Summing a quadratic form over the group patterns picks the same-group pairs. -/
-lemma sum_quad_grpData (Q : J × T → J × T → ℝ) :
-    ∑ g, quad Q (grpData grp g) = ∑ p, ∑ q, Q p q * (if grp p.1 = grp q.1 then 1 else 0) := by
-  simp only [quad, grpData, grpOne]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun p _ => ?_
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun q _ => ?_
+/-- The group patterns tile the same-group pairs: `Σ_g 1_g(p) 1_g(q) = [g(p) = g(q)]`. -/
+lemma sum_grpData_mul (p q : J × T) :
+    ∑ g, grpData grp g p * grpData grp g q = if grp p.1 = grp q.1 then 1 else 0 := by
+  simp only [grpData, grpOne]
   by_cases h : grp p.1 = grp q.1
   · simp [h, eq_comm]
-  · simp only [h, ite_false, mul_zero]
+  · simp only [h, ite_false]
     refine Finset.sum_eq_zero fun g _ => ?_
     by_cases hp : grp p.1 = g
     · have : ¬grp q.1 = g := fun e => h (hp.trans e.symm)
       simp [this]
     · simp [hp]
 
-/-- The group level moves an expectation by `φτ²` times the estimator at the
-group patterns minus at the cohort patterns: within a group the shared part
-`φτ²` acts like a common mean. -/
-lemma EG_eq (φ μ : ℝ) (Q : J × T → J × T → ℝ) :
-    M.EG grp φ μ Q = M.E μ Q - φ * M.τ2 * ∑ j, quad Q (grpData id j)
-      + φ * M.τ2 * ∑ g, quad Q (grpData grp g) := by
-  rw [sum_quad_grpData, sum_quad_grpData]
-  simp only [EG, E, Ecov, cov, obsCovG, obsCov, levelCovG_apply', Finset.mul_sum,
-    ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, id]
-  exact Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun q _ => by ring
-
-/-- Bridge 5: an estimator unbiased for `θ` in the thesis model has, with group
-levels, expectation `θ - φτ²(Σⱼ f(1_{j}) - Σ_g f(1_g))`: evaluate it on the
-noise-free cohort and group patterns. -/
+/-- Bridge 5: an estimator unbiased for `θ` in the thesis model has, with group levels,
+expectation `θ - φτ²(Σⱼ f(1_{j}) - Σ_g f(1_g))`: the group level moves the table by rank-one terms
+(`Core.UnbiasedMean.add_outer`), evaluated on the noise-free cohort and group patterns. -/
 theorem unbiasedG_of {f : (J × T → ℝ) → ℝ} {θ : ℝ} (hf : Core.UnbiasedMean M.cov (oneMean J T) f θ) (φ : ℝ) :
     M.UnbiasedG grp φ f
       (θ - φ * M.τ2 * ∑ j, f (grpData id j) + φ * M.τ2 * ∑ g, f (grpData grp g)) := by
-  obtain ⟨Q, hQ, hE⟩ := hf
-  refine ⟨Q, hQ, fun β => ?_⟩
-  obtain ⟨μ, rfl⟩ : ∃ μ, β = fun _ => μ := ⟨β (), funext fun _ => rfl⟩
-  rw [← Ecov_eq_EcovMean]
-  change M.EG grp φ μ Q = _
-  rw [EG_eq, show M.E μ Q = θ from by rw [E, Ecov_eq_EcovMean]; exact hE _]
-  have hQ' : ∀ X, quad Q X = f X := hQ
-  simp only [hQ']
+  have h := (hf.add_outer Finset.univ (fun _ => -(φ * M.τ2)) (grpData id)).add_outer Finset.univ
+    (fun _ => φ * M.τ2) (grpData grp)
+  have hC : (fun p q : J × T => M.obsCovG grp φ p.1 q.1 p.2 q.2)
+      = fun p q => (M.cov p q + ∑ _j, -(φ * M.τ2) * grpData id _j p * grpData id _j q)
+          + ∑ _g, φ * M.τ2 * grpData grp _g p * grpData grp _g q := by
+    funext p q
+    simp only [mul_assoc, ← Finset.mul_sum, sum_grpData_mul]
+    simp only [obsCovG, cov, obsCov, levelCovG_apply', id]
+    ring
+  rw [UnbiasedG, hC]
+  convert h using 1
+  simp only [Finset.mul_sum, Finset.sum_neg_distrib, neg_mul, ← sub_eq_add_neg]
 
 /-! #### The estimators on the noise-free patterns -/
 

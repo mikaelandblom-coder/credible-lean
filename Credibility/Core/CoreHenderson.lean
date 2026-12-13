@@ -255,6 +255,37 @@ lemma UnbiasedMean.sum {C : n → n → ℝ} {X : Matrix n B ℝ} {ι : Type*} (
     simp only [sum_insert hk]
     exact (hf k (mem_insert_self k s)).add (ih fun k' hk' => hf k' (mem_insert_of_mem hk'))
 
+/-- **Shared levels move the expectation by the form at the level patterns.** If `f` is unbiased
+for `θ` under `C`, adding rank-one covariance terms `cₖ vₖₚ vₖq` (a level `cₖ` shared by the cells
+where the pattern `vₖ` is nonzero) gives a table under which `f` is unbiased for
+`θ + Σₖ cₖ f(vₖ)`: evaluate `f` on the noise-free patterns. A negative `cₖ` removes a level
+already in `C`. -/
+lemma UnbiasedMean.add_outer {C : n → n → ℝ} {X : Matrix n B ℝ} {f : (n → ℝ) → ℝ} {θ : ℝ}
+    (h : UnbiasedMean C X f θ) {ι : Type*} (s : Finset ι) (c : ι → ℝ) (v : ι → n → ℝ) :
+    UnbiasedMean (fun p q => C p q + ∑ k ∈ s, c k * v k p * v k q) X f
+      (θ + ∑ k ∈ s, c k * f (v k)) := by
+  obtain ⟨Q, hQ, hE⟩ := h
+  refine ⟨Q, hQ, fun β => ?_⟩
+  have h1 : ∀ k, ∑ p, ∑ q, Q p q * (c k * v k p * v k q) = c k * f (v k) := fun k => by
+    rw [← hQ, quad, mul_sum]
+    refine sum_congr rfl fun p _ => ?_
+    rw [mul_sum]
+    exact sum_congr rfl fun q _ => by ring
+  have h2 : EcovMean (fun p q => C p q + ∑ k ∈ s, c k * v k p * v k q) (X *ᵥ β) Q
+      = EcovMean C (X *ᵥ β) Q + ∑ k ∈ s, ∑ p, ∑ q, Q p q * (c k * v k p * v k q) := by
+    have h3 : ∀ p q, Q p q * ((C p q + ∑ k ∈ s, c k * v k p * v k q) + (X *ᵥ β) p * (X *ᵥ β) q)
+        = Q p q * (C p q + (X *ᵥ β) p * (X *ᵥ β) q)
+          + ∑ k ∈ s, Q p q * (c k * v k p * v k q) := fun p q => by
+      rw [← mul_sum]; ring
+    simp only [EcovMean, h3, sum_add_distrib]
+    congr 1
+    calc ∑ p, ∑ q, ∑ k ∈ s, Q p q * (c k * v k p * v k q)
+        = ∑ p, ∑ k ∈ s, ∑ q, Q p q * (c k * v k p * v k q) :=
+          sum_congr rfl fun p _ => sum_comm
+      _ = _ := sum_comm
+  rw [h2, hE β]
+  simp only [h1]
+
 /-- **A smaller design**: unbiased for every `β` under `X` stays so under any design `X * E`
 whose columns lie in the column space of `X`. -/
 lemma UnbiasedMean.of_mul {C : n → n → ℝ} {B' : Type*} [Fintype B'] {X : Matrix n B ℝ}
