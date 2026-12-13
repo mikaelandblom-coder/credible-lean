@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 111 (2026-12-13): §8.3 "Estimating it": which fit to use: REML/MINQUE for roughly normal claims (ANOVA up to 5× worse in the variance term with unequal volumes); with heavy tails the ranking flips between cohorts of one portfolio (`\study{166}`).
 - Finding 110 (2026-12-13): §8.3 "Estimating it": the second-order cross term is a property of the estimator, not the portfolio; with unequal volumes ANOVA/Henderson and REML-type fits differ by up to 3× at small cohorts (`\study{165}`).
 - Finding 109 (2026-12-13): with balanced year-shock data, MINQUE at the true `K` (REML's first step) is the ANOVA fit itself (the forms span the same space, `Core.henderson_recombine`), so the cross-term closed form is the same; one sentence in §8.3 next to the balanced formula, concordance `YearShock.crossTerm_yearShock_balanced_minque`.
 - Finding 109, U4c (2026-12-13): the general cross term reproduces Chen, Lahiri & Rao's (2025) Fay–Herriot `g₄` exactly when the mean is known and to leading order otherwise; §8.3 "Estimating it" (or §10 Related work) can say so, concordance `FayHerriot.crossTerm_prasadRao`, `crossTerm_prasadRao_known_mean`; the cross term now allows a known part of `K` (`Core.hendersonKnown`).

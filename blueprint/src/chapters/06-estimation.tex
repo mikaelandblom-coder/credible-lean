@@ -758,6 +758,53 @@ proved once for any symmetric $C$.
   noise kurtosis. Even balanced, where the two coincide, other invariant unbiased fits give other values.
 \end{remark}
 
+\begin{lemma}[MINQUE's forms in the $K$-inner product]\label{lem:residK_orth}
+  \lean{Credibility.Core.residK, Credibility.Core.residK_mul_mul_eq, Credibility.Core.mul_mul_residK_eq,
+        Credibility.Core.trace_mul_residK_eq, Credibility.Core.residK_mul_X,
+        Credibility.Core.residK_transpose, Credibility.Core.trace_mul_mul_comm,
+        Credibility.Core.sum_mul_nonneg_of_posSemidef}
+  \leanok
+  Let $R = K^{-1} - K^{-1}X(X^\top K^{-1}X)^{-1}X^\top K^{-1}$. Then $RX = 0$, $R$ is symmetric when $K$ is,
+  and for symmetric $\Delta$ with $\Delta X = 0$: $\operatorname{tr}(\Delta K (RVR) K) = \sum_{ij}\Delta_{ij}V_{ij}$.
+  The Frobenius product of two positive semidefinite matrices is nonnegative.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $RK\Delta = \Delta$ and $\Delta KR = \Delta$ because $X^\top\Delta = 0$; then cyclicity of the trace.
+  The last claim: Schur's product theorem, summed.
+\end{proof}
+
+\begin{theorem}[With zero fourth cumulants MINQUE at the true $K$ is best]\label{thm:minque_optimal}
+  \lean{Credibility.Core.invQuadCov_pythagoras, Credibility.Core.posSemidef_invQuadCov_gaussian,
+        Credibility.Core.minque_loewner_min, Credibility.Core.minque_g3_min,
+        Credibility.Core.minque_hendersonEst_g3_min}
+  \leanok
+  \uses{lem:residK_orth, lem:covQuad_of_mulVec_eq_zero, lem:hendersonEst}
+  Let $K$ be positive definite, $\Gamma(\mathcal Q)_{\ell m} = 2\operatorname{tr}(\mathcal Q_\ell K\mathcal Q_m K)$ (the
+  covariance of $\hat\theta$ when the fourth cumulants vanish), $\mathcal M$ the estimator matrices of MINQUE
+  at $K$ (combinations of $RV_kR$) and $\mathcal Q$ any symmetric invariant estimator matrices with the same
+  Henderson matrix. Then $\Gamma(\mathcal Q) = \Gamma(\mathcal M) + \Gamma(\mathcal Q - \mathcal M)$, the last
+  term is positive semidefinite, and so $\sum_{\ell m} G_{\ell m}\Gamma(\mathcal M)_{\ell m} \le
+  \sum_{\ell m} G_{\ell m}\Gamma(\mathcal Q)_{\ell m}$ for every positive semidefinite $G$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:residK_orth, lem:covQuad_of_mulVec_eq_zero, lem:hendersonEst}
+  $\Delta = \mathcal Q - \mathcal M$ is invariant and blind to the model, so by Lemma~\ref{lem:residK_orth}
+  it is $K$-orthogonal to every $RV_kR$; expand. $\sum_{\ell m}x_\ell x_m\Gamma(\Delta)_{\ell m} =
+  2\operatorname{tr}(DKDK)$ with $D = \sum_\ell x_\ell\Delta_\ell$, the Frobenius product of $DKD$ and $K$.
+\end{proof}
+
+\begin{remark}[Finding 111]
+  The plug-in's first-order excess is $g_3 + 2E[AB]$ with $g_3 = \sum G_{\ell m}\operatorname{Cov}(\hat\theta_\ell,
+  \hat\theta_m)$, $G_{\ell m} = g_\ell^\top K g_m$. With zero fourth cumulants $2E[AB] = 0$
+  (Theorem~\ref{thm:crossTerm_blup}), so MINQUE at the true $K$ minimizes the excess for every target.
+  With heavy tails there is no fit-independent ranking: in study S166 (year shocks, mildly unequal volumes,
+  noise excess kurtosis $6$) the ANOVA fit beats MINQUE for the smallest cohort ($7.0\%$ against $15.6\%$ of
+  the BLUP's MSE) and loses for the largest ($18.2\%$ against $10.2\%$). The fit minimizing the excess
+  depends on the target and the kurtoses.
+\end{remark}
+
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
   \lean{Credibility.Model.unbiased_mul}
   \leanok

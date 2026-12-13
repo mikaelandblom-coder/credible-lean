@@ -2876,6 +2876,48 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    portfolio: the ANOVA / Henderson fit and REML (whose first-order deviation is MINQUE's at the true `K`)
    give different values with unequal volumes, by up to a factor 3 at small cohorts. Use the cross term of
    the fit actually used. **Not claimed:** which fit minimizes the full first-order MSE `E[B²] + 2E[AB]`
-   (the cross term alone is not a criterion: making it very negative also moves `E[B²]`); a proof that
+   (the cross term alone is not a criterion: making it very negative also moves `E[B²]`; *done 2026-12-13,
+   Finding 111*); a proof that
    `PVₖP` and `RVₖR` span different spaces for every unequal design (numerical, six designs); the Lean
    form of the "iff" (only its two directions).
+
+111. **Which fit minimizes the plug-in's first-order excess `g₃ + 2E[AB]`: MINQUE at the true `K` when
+   the fourth cumulants vanish (for every target); with heavy tails no fit ranks first everywhere**
+   (Lean `Core.minque_hendersonEst_g3_min`, `minque_loewner_min`, `invQuadCov_pythagoras`, in
+   `Fitting/MinqueOptimal.lean`; counterexample S166) (2026-12-13; part E with D; exploration; → 108, 109, 110).
+   *Setting.* Finding 110's: any symmetric invariant estimator matrices `𝒬` with `⟨𝒬ₗ, Vₘ⟩ = [l = m]`
+   (unbiased Henderson III / MINQUE fits, `θ̂ₗ = yᵀ𝒬ₗy`), `K` positive definite. First-order excess of the
+   plug-in BLUP over the BLUP: `g₃ + 2E[AB]` with `g₃ = Σₗₘ Gₗₘ Cov(θ̂ₗ, θ̂ₘ)`, `Gₗₘ = gₗᵀKgₘ` (the
+   Kackar–Harville form of `E[B²]`), `Cov(θ̂)` from Finding 108, `2E[AB] = 2Σₗ⟨𝒬ₗ, Fₗ⟩` from Finding 110.
+   *(a) Zero fourth cumulants (proved).* `2E[AB] = 0` (Finding 109) and `Cov(θ̂) = Γ(𝒬) = [2 tr(𝒬ₗK𝒬ₘK)]`.
+   For MINQUE at the true `K` (`𝓜 = hendersonEst(RVₖR)`, `R = K⁻¹ − K⁻¹X(XᵀK⁻¹X)⁻¹XᵀK⁻¹`) and any such
+   `𝒬`: `Γ(𝒬) = Γ(𝓜) + Γ(𝒬 − 𝓜)` (`invQuadCov_pythagoras`: the model-blind difference `Δ` is
+   `K`-orthogonal to every `RVR`, since `tr(ΔK(RVR)K) = ⟨Δ, V⟩ = 0`, `trace_mul_residK_eq`), and
+   `Γ(Δ)` is positive semidefinite (`posSemidef_invQuadCov_gaussian`). So `Cov(θ̂) − Cov(θ̂_MINQUE) ⪰ 0`
+   (`minque_loewner_min`) and `g₃` is smallest for MINQUE for every positive semidefinite `G`
+   (`minque_g3_min`, `minque_hendersonEst_g3_min`): **one fit is best for every target and design.**
+   *(b) Nonzero fourth cumulants (counterexample, S166, exact).* Year shocks, J = 6, T = 4,
+   `(c, τ², s²) = (0.5, 1, 2)`, volumes `bⱼ^¼·exp(z/8)` (mild spread), noise excess kurtosis 6, levels and
+   shocks normal: excess as % of the BLUP's MSE, smallest cohort ANOVA (`PVₖP`) **7.0** against MINQUE
+   **15.6**; largest cohort **18.2** against **10.2**. In one portfolio each fit wins for one target, so no
+   ranking of the two holds for all targets (same flip in the second parameter set and at volume spread α = ½).
+   *(c) The optimum (derived, checked numerically, not in Lean).* With independent sources (loadings `bₛ`,
+   fourth cumulants `c₄ₛ`) the excess depends on `𝒬` only through `tr(𝒬ₗK𝒬ₘK)` and `uₗₛ = bₛᵀ𝒬ₗbₛ`; the
+   part of `𝒬ₗ` `K`-orthogonal to `span{R bₛbₛᵀ R}` only adds `Σ Gₗₘ tr(ΔₗKΔₘK) ≥ 0`, so the optimum lies
+   in that span (each `Vₘ` and each `Fₗ` is a combination of the `bₛbₛᵀ`). There, with `Mₛₛ' = (bₛᵀRbₛ')²`,
+   `N = 2M⁻¹ + diag c₄`, `V` the sources' weights in the `Vₘ`, `hₗₛ = (bₛᵀa)(bₛᵀgₗ)`:
+   `U = N⁻¹V(VᵀN⁻¹V)⁻¹ − (I − N⁻¹V(VᵀN⁻¹V)⁻¹Vᵀ)N⁻¹(c₄ₛhₗₛ)G⁺`. The first part minimizes `Cov(θ̂)` alone
+   (a BIQUE under kurtosis, target-free; MINQUE when `c₄ = 0`); the second depends on the target through `G`
+   and `h`. So with heavy tails the best fit is target-specific, and the variance-best fit is not it
+   (S166: it is sometimes worse than MINQUE). The oracle's excess (S166) reaches −39% to −74% of the BLUP's
+   MSE at kurtosis 6 by trading a large `g₃` against a larger negative cross term, where first-order terms
+   are no longer small.
+   **Practice:** for roughly normal claims use REML / MINQUE (its first step at the truth); the ANOVA fit costs
+   up to 5× in the variance term with unequal volumes (S166, `κ = 0`). With heavy-tailed claims no fit is
+   uniformly better: report the second-order MSE for the fit actually used (Finding 110) and do not pick
+   the fit from a single cohort's number. **Known vs new:** (a) is classical (Rao 1971, LaMotte 1973:
+   MINQUE at the true values is BIQUE under normality; `studies/literature.md`); new are the Lean proof
+   and its reading as the plug-in's `g₃`. BIQUE under kurtosis is presumably in Rao & Kleffe (1988, not
+   read); the target-dependent optimum with the cross term was not found in `studies/literature.md`.
+   **Not claimed:** the exact `E[B²]` (cumulants beyond the Kackar–Harville form), the remainder, a fit with
+   estimated kurtosis, a Lean form of (b) or (c).
