@@ -95,7 +95,7 @@ test('Correlated BS (vc) equals BS on ragged data when ρ̂ = 0 and all σ̃ⱼ 
   for (const params of [{ rho: 0, J: 6, T: 8, minT: 4 }, { rho: 0, J: 4, T: 5, minT: 3, spread: 2 }, { rho: 0, J: 12, T: 10, minT: 5, tau: 0.03 }]) {
     const world = E.makeWorld(params);
     for (let k = 0; k < 400; k++) {
-      const { data } = E.draw(world, r), f = E.fitVC(data);
+      const { data } = E.draw(world, r), f = E.fitVC(data, { tau: 'thesis' });   // eq. (39); the default MINQUE differs from BS's τ̂² on unequal volumes
       if (f.rhoRaw > 0 || f.between > 0) continue;
       const bs = E.fitBS(data);
       f.rates.forEach((x, j) => { close(x, bs.rates[j], 1e-9, 'rate'); close(f.z[j], bs.z[j], 1e-9, 'z'); close(f.b[j], bs.b[j], 1e-9, 'b'); });

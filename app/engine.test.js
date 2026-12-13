@@ -223,7 +223,7 @@ test('Correlated BS (vc) equals BS when ρ̂ = 0 and all σ̃ⱼ equal (β² = 0
   for (const params of [{ rho: 0 }, { rho: 0, J: 4, T: 3, spread: 2 }, { rho: 0, J: 15, tau: 0.03 }]) {
     const world = E.makeWorld(params);
     for (let k = 0; k < 400; k++) {
-      const { data } = E.draw(world, r), f = E.fitVC(data);
+      const { data } = E.draw(world, r), f = E.fitVC(data, { tau: 'thesis' });   // eq. (39) is BS's τ̂² when Σ̂ is diagonal-equal; the default MINQUE differs on unequal volumes
       if (f.rhoRaw > 0 || f.between > 0) continue;
       const bs = E.fitBS(data);
       f.rates.forEach((x, j) => { close(x, bs.rates[j], 1e-9, 'rate'); close(f.z[j], bs.z[j], 1e-9, 'z'); close(f.b[j], bs.b[j], 1e-9, 'b'); });
@@ -238,11 +238,11 @@ test('Correlated BS (vc) and its jackknife MSEP match the studies (studies/runs/
   for (const params of [{}, { rho: 0.6, J: 5, T: 4 }]) {
     const world = E.makeWorld(params);
     for (let k = 0; k < 30; k++) {
-      const { data } = E.draw(world, r), ref = fitVC(data, 'kappa'), jk = M.msep(data, 'kappa').jack, o = E.jackknifeMSEP(data);
-      E.fitVC(data).rates.forEach((x, j) => close(x, ref[j], 1e-9, 'rate'));
+      const { data } = E.draw(world, r), ref = fitVC(data, 'kappa'), jk = M.msep(data, 'kappa').jack, o = E.jackknifeMSEP(data, { tau: 'thesis' });   // the studies' reference uses eq. (39)
+      E.fitVC(data, { tau: 'thesis' }).rates.forEach((x, j) => close(x, ref[j], 1e-9, 'rate'));
       o.msep.forEach((x, j) => close(x, Math.max(jk[j], 0), 1e-9, 'MSEP'));
       const old = fitVC(data, 'cred');
-      E.fitVC(data, { vcW: 'own' }).rates.forEach((x, j) => close(x, old[j], 1e-12, 'rate, own-data Wⱼ'));
+      E.fitVC(data, { vcW: 'own', tau: 'thesis' }).rates.forEach((x, j) => close(x, old[j], 1e-12, 'rate, own-data Wⱼ'));
     }
   }
 });

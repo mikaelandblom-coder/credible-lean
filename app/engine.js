@@ -678,7 +678,8 @@
     vcW: 'Wⱼ = Aⱼ(σ̂⁴ + β²) + Cⱼκ̄,  Aⱼ = 2Σₛᵣ Gₛᵣ²/(wⱼₛwⱼᵣ), Cⱼ = Σₜ Gₜₜ²/wⱼₜ³ (G the form of σ̂ⱼ²; equal volumes 2/(T−1), 1/(Tw));  (β², κ̄) ≥ 0 from (σ̂ⱼ² − σ̂²)² ≈ β²(1 + Aⱼ) + Aⱼσ̂⁴ + Cⱼκ̄, weights 1/(β² + Wⱼ)²',
     vcTilde: 'σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂²,  ζⱼ = β²/(β² + Wⱼ)',
     vcRho: 'ρ̂ = Σᵢ<ⱼ Qᵢⱼ / Σᵢ<ⱼ σ̃ᵢσ̃ⱼ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*))',
-    vcTau: 'τ̂² = Σⱼ wⱼ*((μ̂ⱼ − μ̄)² − ĉⱼ) / (w** − Σᵢ wᵢ*²/w**),  ĉⱼ = Σᵢ (δᵢⱼ − wᵢ*/w**) Σ̂ᵢⱼ  (eq. (39))',
+    vcTau: 'τ̂² = (μ̂ᵀR²μ̂ − tr(R²Σ̂)) / tr(R²),  R = K₀⁻¹ − K₀⁻¹11ᵀK₀⁻¹/(1ᵀK₀⁻¹1),  K₀ = Σ̂ + τ₀²I,  τ₀² = eq. (39)\'s τ̂² (below)  (one-step MINQUE)',
+    vcTau39: 'τ̂² = Σⱼ wⱼ*((μ̂ⱼ − μ̄)² − ĉⱼ) / (w** − Σᵢ wᵢ*²/w**),  ĉⱼ = Σᵢ (δᵢⱼ − wᵢ*/w**) Σ̂ᵢⱼ  (eq. (39))',
     vcK: 'K̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) (i ≠ j),  σ̃ⱼ²/wⱼ* + τ̂² (i = j)',
     blupD: 'd̂ = K̂⁻¹ℓ + (1 − 1ᵀK̂⁻¹ℓ) b,  ℓ = τ̂² eⱼ;  shown: own-data weight d̂ⱼⱼ',
     blupRates: 'rateⱼ = Σᵢ d̂ᵢ μ̂ᵢ',
@@ -1655,11 +1656,13 @@
     const rhoRaw = qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const tt = thesisTau(m, wt, Sig);
-    // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): τ̂² from the precision-weighted moment equation instead.
-    // opts.tau = 'minque' (studies/LOG.md S167): one-step MINQUE started at eq. (39)'s own τ̂² (truncated at 0), no hand-set prior;
+    // τ̂² (default: one-step MINQUE, studies/LOG.md S167, Finding 111; no hand-set prior):
+    // opts.tau = 'thesis': eq. (39)'s moment estimator instead (thesisTau);
+    // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): the precision-weighted moment equation;
     // opts.tau = a number: that τ² (a control for studies, reads the truth).
-    const tauBase = opts && opts.tau === 'fh' ? fhTau(m, Sig) : opts && opts.tau === 'minque' ? minqueTau(m, Sig, Math.max(tt.tau2, 0))
-      : opts && typeof opts.tau === 'number' ? opts.tau : tt.tau2;
+    // The MINQUE step starts at eq. (39)'s own τ̂² truncated at 0 and takes Σ̂ as given.
+    const tauBase = opts && opts.tau === 'thesis' ? tt.tau2 : opts && opts.tau === 'fh' ? fhTau(m, Sig)
+      : opts && typeof opts.tau === 'number' ? opts.tau : minqueTau(m, Sig, Math.max(tt.tau2, 0));
     const tauRaw = tauBase + (P && P.tau ? P.tau : 0);
     // opts.tilt (Finding 95, S149; not a default): the blend's diagonal v = σ̃ⱼ²/wⱼ* is replaced by the v' whose z is the mean
     // of z at σ̃ⱼ²e^{±eⱼ}, eⱼ = √(ζⱼWⱼ)/σ̃ⱼ² (the fit's own relative sd of σⱼ², BS one level up, no free number): z = τ²/(τ² + v) is
@@ -1707,6 +1710,7 @@
 
   function fitVC(data, opts) {
     const pooled = !!(opts && opts.pooled), p = vcEstimate(data, opts), { m, wt, S } = p, J = m.length;
+    const tauKind = opts && opts.tau === 'thesis' ? 'thesis' : opts && (opts.tau === 'fh' || typeof opts.tau === 'number') ? 'other' : 'minque';
     const { K, b, z, mu, rates } = vcBlend(p, wt, S, m);
     const offBal = sum(wt.map((x, j) => x * (m[j] - rates[j]))) / sum(wt.map((x, j) => x * m[j]));
     const flags = { tauNeg: p.tauRaw <= 0, zOver1: z.some((x) => x > 1), zNeg: z.some((x) => x < 0), bNeg: b.some((x) => x < 0), offBalance: Math.abs(offBal) > 0.01 };
@@ -1739,7 +1743,7 @@
       { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
       ]),
       { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
-      { name: 'τ̂²', formula: F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}` },
+      { name: 'τ̂²', formula: tauKind === 'thesis' ? F.vcTau39 : tauKind === 'other' ? 'τ̂² set by the option tau (a control for studies)' : F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}. ${tauKind === 'thesis' ? 'Eq. (39), selected with tau: \'thesis\'; the default is the one-step MINQUE (' + TAU_MINQUE_NOTE + ').' : tauKind === 'minque' ? TAU_MINQUE_NOTE + '.' : 'Not the default τ̂² (the default is the one-step MINQUE).'}` },
       { name: 'K̂', formula: F.vcK, values: [p.rho], badge: 'proved', lean: 'Credibility.Model.K_posDef', note: `K̂ ≻ 0 for any ρ̂ ∈ [0, 1): no damping, no θ; ρ̂ = ${p.rho.toFixed(3)}` },
       { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
       { name: 'z', formula: F.z26, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },
@@ -2015,13 +2019,13 @@
    * An average-case error over data sets like this one, not an interval for this data set
    * (studies/LOG.md, findings S19 and S26). Data only, no tuning.
    */
-  function jackknifeMSEP(data) {
-    const T = data.X[0].length, p = vcEstimate(data), { m, wt, S } = p, J = m.length;
+  function jackknifeMSEP(data, opts) {
+    const T = data.X[0].length, p = vcEstimate(data, opts), { m, wt, S } = p, J = m.length;
     const full = vcBlend(p, wt, S, m);
     const gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
     for (let t = 0; t < T; t++) {
       const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-      const o = vcBlend(vcEstimate(d), wt, S, m);
+      const o = vcBlend(vcEstimate(d, opts), wt, S, m);
       for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
     }
     const c = (T - 1) / T;
@@ -2096,6 +2100,8 @@
     rule: `σ̂ⱼ² = (K̂ⱼⱼ − τ̂²)·wⱼ*, the noise of one vehicle-year; ${mse}`,
     note: 'the premium is the rate (the same z is optimal for next year); the error is an average over data sets like this one, not an interval',
   });
+  // The default τ̂² of corrBS / BLUP (S167, Finding 111): what the step says it does, and what it costs.
+  const TAU_MINQUE_NOTE = 'one-step MINQUE (Rao), started at eq. (39)\'s τ̂²: unbiased for τ² whenever Σ̂ is, whatever the start, no hand-set prior; in S167 it beat eq. (39) on the premium\'s MSE in 143 of 156 worlds and lost in none (mean −5.4 points of the floor: −9 with a σⱼ spread, −1.8 with equal σⱼ; the gain survives Lomax claims, short and ragged histories). Cohort by cohort, with equal σⱼ the smallest cohorts lose 3–4 points while the large ones gain (Finding 111)';
   const TAU_ZERO = 'if τ̂² ≤ 0, use τ̂² = 0 from here on (eq. (40)): then z = 0 and every region gets the portfolio level μ̂';
 
   /**
@@ -2124,7 +2130,7 @@
         { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1' },
         { name: 'σ̃ⱼ²', formula: F.vcTilde, badge: 'not proved yet', gap: 'G1', rule: 'ζⱼ = 0 when β² = 0' },
         { name: 'ρ̂', formula: F.vcRho, badge: 'proved', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', rule: 'clip ρ̂ to [0, 1) (a value ≥ 1 is set just below 1)', note: 'unbiased for a common ρ with the true σⱼ in the denominator; with σ̃ⱼ plugged in it is biased up when the σⱼ differ, since the σ̃ⱼ² average below the σ̂ⱼ²; K̂’s off-diagonal does not see that level' },
-        { name: 'τ̂²', formula: F.vcTau, badge: 'not proved yet', gap: 'G1', rule: `Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j; ${TAU_ZERO}` },
+        { name: 'τ̂²', formula: F.vcTau, badge: 'not proved yet', gap: 'G1', rule: `Σ̂ᵢⱼ = ρ̂σ̃ᵢσ̃ⱼSᵢⱼ/(wᵢ*wⱼ*) for i ≠ j and σ̃ⱼ²/wⱼ* for i = j; τ₀² = ${F.vcTau39}; ${TAU_ZERO}`, note: TAU_MINQUE_NOTE + '. Eq. (39) alone is the option tau: \'thesis\'' },
         { name: 'K̂', formula: F.vcK, badge: 'proved', lean: 'Credibility.Model.K_posDef', note: 'positive definite for any ρ̂ in [0, 1): no damping needed' },
         { name: 'b', formula: F.gls, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
         { name: 'z', formula: F.z26, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },

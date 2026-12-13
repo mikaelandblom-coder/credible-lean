@@ -366,8 +366,10 @@ test('one-step MINQUE τ̂² (S167): unbiased for any prior with the true Σ; eq
   const m0 = [1.1, 0.95, 1.02, 0.88, 1.2], v = 0.004, mbar = sum(m0) / 5, diag = m0.map((_, i) => m0.map((__, j) => (i === j ? v : 0)));
   close(E.minqueTau(m0, diag, 0.01), sum(m0.map((x) => (x - mbar) ** 2)) / 4 - v, 1e-10, 'balanced: s² − v at any prior');
   const { data } = E.draw(E.makeWorld({ rho: 0.3 }), E.rng(5));
-  const f = E.fitVC(data, { tau: 'minque' }), p = E.vcEstimate(data);
-  close(f.tau2, Math.max(E.minqueTau(f.means, p.Sig, Math.max(p.tauRaw, 0)), 0), 1e-12, 'fitVC tau: minque');
+  const f = E.fitVC(data), p = E.vcEstimate(data, { tau: 'thesis' });
+  close(f.tau2, Math.max(E.minqueTau(f.means, p.Sig, Math.max(p.tauRaw, 0)), 0), 1e-12, 'fitVC default τ̂² is the one-step MINQUE started at eq. (39)');
+  close(E.fitVC(data, { tau: 'minque' }).tau2, f.tau2, 1e-12, "tau: 'minque' is the default");
+  close(E.fitVC(data, { tau: 'thesis' }).tau2, Math.max(p.tauRaw, 0), 1e-12, "tau: 'thesis' keeps eq. (39)");
   assert.equal(E.fitVC(data, { tau: 0.05 }).tau2, 0.05);
   assert.ok(E.fitBLUP(data, { tau: 'minque' }).rates.every(Number.isFinite));
 });
@@ -384,6 +386,6 @@ test('Fay–Herriot moment τ̂² (literature §10o, S100): solves rᵀ(Σ̂ + �
   // the option reaches fitVC and the BLUP
   const { data } = E.draw(E.makeWorld({ rho: 0.3 }), E.rng(5));
   const f = E.fitVC(data, { tau: 'fh' });
-  close(f.tau2, Math.max(E.fhTau(f.means, E.vcEstimate(data).Sig), 0), 1e-12, 'fitVC tau: fh');
+  close(f.tau2, Math.max(E.fhTau(f.means, E.vcEstimate(data, { tau: 'thesis' }).Sig), 0), 1e-12, 'fitVC tau: fh');
   assert.ok(E.fitBLUP(data, { tau: 'fh' }).rates.every(Number.isFinite));
 });
