@@ -80,10 +80,11 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 - **U4. The cross term beyond Bühlmann–Straub**: U4a done 2026-12-13 (Finding 109,
   `HendersonMoments.lean`): `covariance_henderson_mul` (`cov(θ̂ₗ, (uᵀy)(vᵀy))`) and
   `crossTerm_henderson` (`2E[AB]` for any `K` linear in its parameters, Henderson III / MINQUE fit);
-  `crossTerm_henderson_of_orth`: under `Qₖ(Ca) = 0` only `κ₄` enters. Open: (U4b) prove `Qₖ(Ca) = 0`
-  and the unbiasedness conditions for `Core.blup` from `Core.Target` (joint data–target vector,
-  `gₗ` = derivative of `blup` in `θₗ`), then a model instance (e.g. year shocks) with its closed form;
-  check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case.
+  `crossTerm_henderson_of_orth`: under `Qₖ(Ca) = 0` only `κ₄` enters. U4b done 2026-12-13
+  (`Fitting/BlupCrossTerm.lean`): `Core.Target.crossTerm_blup` proves the three conditions for
+  `Core.blup` on the joint data–target vector, any `K = Σθₗ Vₗ`; `Core.hasDerivAt_blup` gives
+  `gₗ = ∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0`. Open (U4c): a model instance (e.g. year shocks) with its
+  closed form; check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).

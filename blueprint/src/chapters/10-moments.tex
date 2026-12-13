@@ -1112,11 +1112,13 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 
 \begin{lemma}[First-order condition]\label{lem:Blup_foc}
   \lean{Credibility.Core.info_posDef, Credibility.Core.mulVec_blup,
-        Credibility.Core.transpose_mulVec_blup}
+        Credibility.Core.transpose_mulVec_blup, Credibility.Core.mulVec_blup_of_isUnit,
+        Credibility.Core.transpose_mulVec_blup_of_isUnit}
   \leanok
   \uses{def:Blup}
   Let $K \succ 0$ and $X$ of full column rank. Then $X^TK^{-1}X \succ 0$,
-  $Kd^* - \ell = X(X^TK^{-1}X)^{-1}(x_0 - X^TK^{-1}\ell)$ and $X^Td^* = x_0$.
+  $Kd^* - \ell = X(X^TK^{-1}X)^{-1}(x_0 - X^TK^{-1}\ell)$ and $X^Td^* = x_0$. Both identities
+  need only that $K$ and $X^TK^{-1}X$ are invertible.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -1208,17 +1210,16 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{proof}
 
 \begin{corollary}[The first-order condition characterises $d^*$]\label{cor:Blup_eq_of_normal}
-  \lean{Credibility.Core.eq_blup_of_normal}
+  \lean{Credibility.Core.eq_blup_of_normal, Credibility.Core.eq_blup_of_isUnit}
   \leanok
   \uses{def:Blup}
   If $K \succ 0$, $X$ has full column rank, $Ke - \ell = Xc$ and $X^Te = x_0$, then
-  $e = d^*$.
+  $e = d^*$. Invertibility of $K$ and $X^TK^{-1}X$ is enough.
 \end{corollary}
 \begin{proof}
   \leanok
-  \uses{thm:Blup_optimal, lem:Blup_pythagoras, lem:Blup_foc}
-  By Lemma~\ref{lem:Blup_pythagoras} around $e$, $\mathrm{mse}(d^*) \ge \mathrm{mse}(e)$;
-  uniqueness in Theorem~\ref{thm:Blup_optimal}.
+  \uses{lem:Blup_foc}
+  $e = K^{-1}(\ell + Xc)$, and $X^Te = x_0$ gives $c = (X^TK^{-1}X)^{-1}(x_0 - X^TK^{-1}\ell)$.
 \end{proof}
 
 \begin{corollary}[A target confounded with the fixed effects gets zero weights]\label{cor:Blup_eqZero}

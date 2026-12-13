@@ -77,23 +77,47 @@ theorem info_posDef {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
     (hX : Function.Injective X.mulVec) : (Xᵀ * K⁻¹ * X).PosDef := by
   simpa [conjTranspose_eq_transpose_of_trivial] using hK.inv.conjTranspose_mul_mul_same hX
 
+/-- The first-order condition from invertibility alone: `Kd* = ℓ + Xλ`,
+`λ = (XᵀK⁻¹X)⁻¹(x₀ - XᵀK⁻¹ℓ)`. -/
+theorem mulVec_blup_of_isUnit {K : Matrix n n ℝ} (hK : IsUnit K.det) (X : Matrix n q ℝ)
+    (ℓ : n → ℝ) (x₀ : q → ℝ) :
+    K *ᵥ blup K X ℓ x₀ = ℓ + X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) := by
+  rw [blup, mulVec_mulVec, mul_nonsing_inv _ hK, one_mulVec]
+
 /-- The first-order condition: `Kd* - ℓ = X(XᵀK⁻¹X)⁻¹(x₀ - XᵀK⁻¹ℓ)`. -/
 theorem mulVec_blup {K : Matrix n n ℝ} (hK : K.PosDef) (X : Matrix n q ℝ) (ℓ : n → ℝ)
     (x₀ : q → ℝ) :
     K *ᵥ blup K X ℓ x₀ - ℓ = X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) := by
-  rw [blup, mulVec_mulVec, mul_nonsing_inv _ (isUnit_iff_ne_zero.2 hK.det_pos.ne'), one_mulVec,
-    add_sub_cancel_left]
+  rw [mulVec_blup_of_isUnit (isUnit_iff_ne_zero.2 hK.det_pos.ne'), add_sub_cancel_left]
+
+/-- Unbiasedness from invertibility of `XᵀK⁻¹X` alone: `Xᵀd* = x₀`. -/
+theorem transpose_mulVec_blup_of_isUnit {K : Matrix n n ℝ} {X : Matrix n q ℝ}
+    (hM : IsUnit (Xᵀ * K⁻¹ * X).det) (ℓ : n → ℝ) (x₀ : q → ℝ) :
+    Xᵀ *ᵥ blup K X ℓ x₀ = x₀ := by
+  have h : Xᵀ *ᵥ (K⁻¹ *ᵥ (X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)))))
+      = x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ) := by
+    rw [mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, mul_nonsing_inv _ hM, one_mulVec]
+  rw [blup, mulVec_add, mulVec_add, h, add_sub_cancel]
 
 /-- The best predictor is unbiased: `Xᵀd* = x₀`. -/
 theorem transpose_mulVec_blup {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
     (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (x₀ : q → ℝ) :
-    Xᵀ *ᵥ blup K X ℓ x₀ = x₀ := by
-  have hM : IsUnit (Xᵀ * K⁻¹ * X).det := isUnit_iff_ne_zero.2 (info_posDef hK hX).det_pos.ne'
-  have h : Xᵀ *ᵥ (K⁻¹ *ᵥ (X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)))))
-      = x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ) := by
-    rw [mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, mul_nonsing_inv _ hM,
-      one_mulVec]
-  rw [blup, mulVec_add, mulVec_add, h, add_sub_cancel]
+    Xᵀ *ᵥ blup K X ℓ x₀ = x₀ :=
+  transpose_mulVec_blup_of_isUnit (isUnit_iff_ne_zero.2 (info_posDef hK hX).det_pos.ne') ℓ x₀
+
+/-- **Uniqueness from invertibility alone**: weights with `Ke = ℓ + Xc` and `Xᵀe = x₀` are
+the BLUP's, when `K` and `XᵀK⁻¹X` are invertible. -/
+theorem eq_blup_of_isUnit {K : Matrix n n ℝ} (hK : IsUnit K.det) {X : Matrix n q ℝ}
+    (hM : IsUnit (Xᵀ * K⁻¹ * X).det) {ℓ : n → ℝ} {x₀ : q → ℝ} {e : n → ℝ} {c : q → ℝ}
+    (he : K *ᵥ e = ℓ + X *ᵥ c) (hex : Xᵀ *ᵥ e = x₀) : e = blup K X ℓ x₀ := by
+  have he' : e = K⁻¹ *ᵥ (ℓ + X *ᵥ c) := by
+    rw [← he, mulVec_mulVec, nonsing_inv_mul _ hK, one_mulVec]
+  have hc : c = (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)) := by
+    have h1 : (Xᵀ * K⁻¹ * X) *ᵥ c = x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ) := by
+      rw [← hex, he', mulVec_add, mulVec_add, ← mulVec_mulVec, ← mulVec_mulVec]
+      abel
+    rw [← h1, mulVec_mulVec, nonsing_inv_mul _ hM, one_mulVec]
+  rw [he', blup, hc]
 
 /-- **MSE decomposition**: any unbiased weights `d` (`Xᵀd = x₀`) lose exactly
 `(d - d*)ᵀK(d - d*)` against the best predictor. -/
@@ -174,13 +198,9 @@ theorem predMse_congr (K : Matrix n n ℝ) (ℓ : n → ℝ) (v : ℝ) (A : Matr
 `X`) are the best predictor's weights. -/
 theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
     (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (x₀ : q → ℝ) {e : n → ℝ} {c : q → ℝ}
-    (he : K *ᵥ e - ℓ = X *ᵥ c) (hex : Xᵀ *ᵥ e = x₀) : e = blup K X ℓ x₀ := by
-  refine blup_unique hK hX ℓ 0 x₀ hex ?_
-  rw [predMse_eq_add_of_normal hK.isHermitian ℓ 0 X he
-    ((transpose_mulVec_blup hK hX ℓ x₀).trans hex.symm)]
-  have := hK.posSemidef.dotProduct_mulVec_nonneg (blup K X ℓ x₀ - e)
-  simp only [star_trivial] at this
-  linarith
+    (he : K *ᵥ e - ℓ = X *ᵥ c) (hex : Xᵀ *ᵥ e = x₀) : e = blup K X ℓ x₀ :=
+  eq_blup_of_isUnit (isUnit_iff_ne_zero.2 hK.det_pos.ne')
+    (isUnit_iff_ne_zero.2 (info_posDef hK hX).det_pos.ne') (by rw [← he, add_sub_cancel]) hex
 
 /-- **A target confounded with the fixed effects gets zero weights**: with target mean `0`,
 the predictor is `0` iff `ℓ = Xu` for some `u`, i.e. `Cov(x, Y)` lies in the column space of the

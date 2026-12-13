@@ -324,13 +324,79 @@ proved once for any symmetric $C$.
   Lemma~\ref{lem:quadProdCov} with $u = a$.
 \end{proof}
 
+\begin{lemma}[The derivative of the BLUP weights]\label{lem:hasDerivAt_blup}
+  \lean{Credibility.Core.blupDeriv, Credibility.Core.blup_sub_blup_eq_smul,
+        Credibility.Core.continuousAt_inv_of_isUnit, Credibility.Core.hasDerivAt_blup,
+        Credibility.Core.hasDerivAt_blup_param}
+  \leanok
+  \uses{def:Blup, lem:Blup_foc}
+  If $K$ and $X^TK^{-1}X$ are invertible, the weights $d^*(t)$ for $K + tK_l$,
+  $\ell + t\ell_l$ have derivative $g_l = \mathrm{blup}(K, X, \ell_l - K_ld^*, 0)$ at $t = 0$:
+  a BLUP itself, of a target with covariance $\ell_l - K_ld^*$ and mean $0$, so $X^Tg_l = 0$.
+  With $K = \sum_l\theta_lV_l$, $\ell = \sum_l\theta_lw_l$ it is the partial derivative in
+  $\theta_l$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal, lem:Blup_linear}
+  For $K_t$, $X^TK_t^{-1}X$ invertible, $d^*(t) - d^*(0)$ and $t\,\mathrm{blup}(K_t, X,
+  \ell_l - K_ld^*, 0)$ solve the same system $K_te = t(\ell_l - K_ld^*) + Xc$, $X^Te = 0$,
+  so they agree; the slope is then a continuous function of $K_t^{-1}$ and
+  $(X^TK_t^{-1}X)^{-1}$.
+\end{proof}
+
+\begin{definition}[The joint data--target vector]\label{def:blup_joint}
+  \lean{Credibility.Core.padVec, Credibility.Core.padMat, Credibility.Core.jointCov,
+        Credibility.Core.jointMean, Credibility.Core.Target.joint}
+  \leanok
+  \uses{def:Blup_Target}
+  For data $x$ and target $Y$ (Definition~\ref{def:Blup_Target}), the cells $(x, Y)$ with mean
+  $(X\beta, x_0^\top\beta)$ and covariance $\begin{psmallmatrix}K & \ell\\ \ell^\top & v
+  \end{psmallmatrix}$; vectors padded with a target entry, forms $Q_k$ padded by zero.
+\end{definition}
+
+\begin{lemma}[The joint vector's moments]\label{lem:blup_joint}
+  \lean{Credibility.Core.padVec_dotProduct, Credibility.Core.padMat_mulVec,
+        Credibility.Core.jointCov_mulVec_some, Credibility.Core.quad_padMat,
+        Credibility.Core.hendersonMat_padMat, Credibility.Core.henderson_padMat,
+        Credibility.Core.Target.padVec_dotProduct_joint, Credibility.Core.Target.joint_mean,
+        Credibility.Core.Target.joint_cov}
+  \leanok
+  \uses{def:blup_joint}
+  The joint vector has the stated means and covariances; padded forms give the same Henderson
+  system and estimates as on the data.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Sum over the target index separately.
+\end{proof}
+
+\begin{theorem}[The BLUP's cross term: only fourth cumulants]\label{thm:crossTerm_blup}
+  \lean{Credibility.Core.Target.crossTerm_blup, Credibility.Core.Target.crossTerm_blup_deriv}
+  \leanok
+  \uses{cor:crossTerm_henderson_of_orth, def:blup_joint, lem:hasDerivAt_blup}
+  Data and target in $L^4$, $K = \sum_l\theta_lV_l$, Henderson III with symmetric invariant
+  forms ($Q_kX = 0$), $K$ and $X^TK^{-1}X$ invertible. For the BLUP's error
+  $A = d^{*\top}x - Y$ and any directions with $X^Tg_l = 0$ (the derivative of $d^*$ in
+  $\theta_l$ is one), $2\mathrm E[AB] = 2\sum_{l,k}(H^{-1})_{lk}\sum(Q_k)_{ij}a_o(g_l)_b
+  \kappa_{4}(i, j, o, b)$ with $a = (d^*, -1)$ on the joint vector.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:crossTerm_henderson_of_orth, lem:blup_joint, lem:Blup_foc}
+  Corollary~\ref{cor:crossTerm_henderson_of_orth} on the joint vector: $a^\top m =
+  (X^Td^* - x_0)^\top\beta = 0$, $g_l^\top m = (X^Tg_l)^\top\beta = 0$, and on the data rows
+  $Ca = Kd^* - \ell = X\lambda$ (Lemma~\ref{lem:Blup_foc}), killed by $Q_k$; $Q_k$ is zero on
+  the target's row.
+\end{proof}
+
 \begin{remark}[Finding 109]
   For the BLUP, $\operatorname{Cov}(\text{data}, A)$ lies in the span of the design (its
-  Lagrange condition), so $Q_k(Ca) = 0$ for invariant forms (argued, not in Lean). Then the
-  first-order cross term of the plug-in is a pure fourth-cumulant term for every $K$ linear in
-  its parameters: zero for Gaussian cells (Kackar--Harville), never touched by skewness, and with
-  independent sources one number per source. Theorem~\ref{thm:crossTerm_bs} is the
-  Bühlmann--Straub case with its own estimators.
+  Lagrange condition), so $Q_k(Ca) = 0$ for invariant forms (Theorem~\ref{thm:crossTerm_blup}).
+  Then the first-order cross term of the plug-in is a pure fourth-cumulant term for every $K$
+  linear in its parameters: zero for Gaussian cells (Kackar--Harville), never touched by
+  skewness, and with independent sources one number per source.
+  Theorem~\ref{thm:crossTerm_bs} is the Bühlmann--Straub case with its own estimators.
 \end{remark}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}

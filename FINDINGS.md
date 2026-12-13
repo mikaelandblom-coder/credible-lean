@@ -2766,8 +2766,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    at every `θ` (`aᵀm = 0`, `gₗᵀm = 0`: `Xᵀd(θ) = x₀` for all `θ`) and `Qₖ(Ca) = 0`, then
    `2E[AB] = 2 Σₗₖ (H⁻¹)ₗₖ Σ (Qₖ)ᵢⱼ aₓ (gₗ)_b κ₄ᵢⱼₓb`: **no third cumulants and no Gaussian term**; with
    independent sources `Σₛ c₄ₛ (BᵀQₖB)ₛₛ (Bᵀa)ₛ (Bᵀgₗ)ₛ` (`sum_kappa4_sources`), one fourth cumulant per source.
-   *Why `Qₖ(Ca) = 0` for the BLUP (argued, not in Lean):* on the data rows `Ca = Kd − ℓ`, and the BLUP's
-   Lagrange condition is `Kd − ℓ = Xλ`; `Qₖ` vanishes on the target's row and `QₖX = 0`.
+   *Why `Qₖ(Ca) = 0` for the BLUP* (Lean `Core.Target.crossTerm_blup`, U4b, 2026-12-13): on the data rows
+   `Ca = Kd − ℓ`, and the BLUP's Lagrange condition is `Kd − ℓ = Xλ`; `Qₖ` vanishes on the target's row and
+   `QₖX = 0`. There, for data and target of a `Core.Target` (joint vector `Option n`), `K = Σθₗ Vₗ`, `K` and
+   `XᵀK⁻¹X` invertible, all three conditions are proved for any directions with `Xᵀgₗ = 0`. **The derivative
+   of the BLUP** (`Core.hasDerivAt_blup`): `∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0` for `ℓ = Σθₗwₗ`, a BLUP of a
+   target with covariance `wₗ − Vₗd*` and mean 0 (so `Xᵀgₗ = 0`); `crossTerm_blup_deriv` takes this `gₗ`.
    **Practice:** heavy tails move the fitted predictor's MSE at first order only through `κ₄`, both in `g₃`
    (Finding 108) and in the cross term, for any linear covariance model (year shocks, crossed effects, layers),
    not just Bühlmann–Straub; skewed claims change nothing at this order. Under normality it is Kackar & Harville's
@@ -2776,6 +2780,5 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `g₄` should be a corollary (not checked). The general form for any `K` linear in its parameters was not found
    in `studies/literature.md`; call it "a generalization", not "new", until Rao & Kleffe (1988) is read.
    Finding 38 (Bühlmann–Straub, its own estimators, not Henderson III) has the same shape (`κ₄` only).
-   **Not claimed:** `Qₖ(Ca) = 0` for `Core.blup` in Lean (needs the joint data–target vector from `Core.Target`);
-   the remainder beyond first order; the sign (Finding 39: it can be positive); estimators other than
+   **Not claimed:** the remainder beyond first order; the sign (Finding 39: it can be positive); estimators other than
    Henderson III / MINQUE (a fit covered only once written as `H⁻¹(yᵀQₖy)` with invariant `Qₖ`; truncation at 0 is outside).

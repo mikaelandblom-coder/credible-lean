@@ -380,7 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- Finding 109 (2026-12-13): the first-order cross term is now a formula for any `K` linear in its parameters (Henderson III fit); the app's `firstOrder` for corrBS could be checked against it once U4b gives the BLUP instance. Not started.
+- Finding 109 (2026-12-13): the first-order cross term is now a formula for any `K` linear in its parameters (Henderson III fit); the app's `firstOrder` for corrBS could be checked against it: U4b done (`Core.Target.crossTerm_blup`, `gₗ = blup K X (wₗ − Vₗd*) 0` from `Core.hasDerivAt_blup`); waits for a model instance (U4c). Not started.
 - Finding 108 (2026-12-13): a standard error for the fitted `τ̂²` (and `Ĉ`, `ρ̂`) is now one formula, `H⁻¹ΓH⁻ᵀ`, from the noise kurtosis the app already estimates per source; optional, if the fitted-parameter panel ever shows uncertainty. Not started.
 - Rerun S155–S157 (2026-12-13, S163 side result): `cut-floor.js`, `soft-vs-cut.js`, `cut-select.js` draw from a floating-point LCG whose product exceeds 2⁵³; from seed 157 it cycles after 10 466 numbers, so `R` = 2000 repeats its draws. Swap in mulberry32 (as `cut-volumes.js`), rerun, and update S155–S157, Findings 99–101 and the paper's study figures if numbers move (S157's null share at `n = 100`: 0.6498 → 0.6467). Sonnet, Default.
 - Venter (2006) triangle checks (2026-12-09, `studies/literature.md` §10bl): a "check your data" panel on the triangle cards could show the correlation of consecutive age-to-age factors and the average residual / share positive by diagonal (calendar-year effect). Cheap, distribution-free; not started.
