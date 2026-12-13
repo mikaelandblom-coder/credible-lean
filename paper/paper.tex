@@ -63,9 +63,7 @@
 % The version line: paper/version.tex, written by CI (date and commit of the
 % last change to this file). Changes are listed in paper/CHANGELOG.md.
 \input{version}
-\date{Draft, version of \paperversion\\[0.5ex]
-  {\small Latest version: \href{\site/latest/?paper}{paper.pdf};
-  what changed since: \href{\repo/paper/CHANGELOG.md}{changelog}}}
+\date{Version of \paperversion}
 
 \begin{document}
 \maketitle
@@ -289,7 +287,9 @@ go to the statement and its proof. Continuous integration rebuilds all proofs on
 and checks that none of them rests on an unfinished step or on an extra
 axiom. So if the paper says a result is proved, the statement as written in
 Lean is true; you do not need to trust the author, or the AI assistant that
-produced the Lean code under the author's direction, to believe it.
+produced the Lean code under the author's direction, to believe the Lean
+statement. Whether that statement says what the paper's words say is a
+separate question, taken up below.
 
 \paragraph{Who did what, and what was checked by hand.}
 
@@ -314,8 +314,8 @@ something different.
     are not peer review.
 \end{itemize}
 The author has not yet checked by hand that the formal Lean statements say what
-the paper claims, and has not checked the proofs line by line; no human other
-than the author has read this version closely. A reader who finds that a Lean
+the paper claims, and has not checked the proofs line by line. The author has read
+parts of the text, not all of it closely, and no one else has reviewed it. A reader who finds that a Lean
 statement and the paper's paraphrase differ should trust Lean, and is asked to
 tell the author.
 
