@@ -27,9 +27,12 @@ The plug-in's cross term (U4a, `notes/unification.md`):
   not invariant, so its mean lets the third cumulants in;
 * `covariance_henderson_mul`: `cov(θ̂ₗ, (uᵀy)(vᵀy)) = Σₖ (H⁻¹)ₗₖ quadProdCov Qₖ …`;
   `integral_henderson`: `E θ̂ = θ` when the moment equations hold at `θ`;
+* `Core.hendersonKnown`: Henderson III when `K = D + Σₗ θₗVₗ` has a known part `D` (Prasad–Rao's
+  Fay–Herriot `ψ̂`); `hendersonKnown_shift`: it is plain Henderson shifted by a constant;
 * `crossTerm_henderson`: **the first-order cross term `2E[AB]` of a plug-in predictor whose
-  parameters are fitted by Henderson III / MINQUE, for any `K` linear in them**, `A = aᵀy` the
-  error at the true parameters, `B = Σₗ (θ̂ₗ − θₗ) gₗᵀy`;
+  parameters are fitted by Henderson III / MINQUE, for any `K` linear in them plus a known
+  part**, `A = aᵀy` the error at the true parameters, `B = Σₗ (θ̂ₗ − θₗ) gₗᵀy`; the known part
+  does not enter;
 * `crossTerm_henderson_of_orth`: for an unbiased predictor whose error is uncorrelated with the
   invariant directions (`Qₖ(Ca) = 0`, the BLUP's case), only the fourth cumulants are left: zero
   for Gaussian cells (Kackar & Harville 1984), no skewness; `sum_kappa4_sources`: one number
@@ -39,6 +42,50 @@ Findings 108 and 109 (`FINDINGS.md`).
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix
+
+namespace Credibility.Core
+
+variable {n L : Type*} [Fintype n] [Fintype L] [DecidableEq L]
+
+/-- **Henderson III with a known part of the covariance**: if `Cov y = D + Σₗ θₗVₗ` with `D`
+known, equate the forms to their expectations less the known part and solve,
+`θ̂ = H⁻¹(quad Qₖ y − Σₚq (Qₖ)ₚq Dₚq)ₖ`. With `D = 0` it is `henderson` (`hendersonKnown_zero`);
+Prasad–Rao's Fay–Herriot estimator `ψ̂ = (yᵀQy − tr(QD))/tr(Q)` is the case of one parameter,
+`V = 1`. -/
+noncomputable def hendersonKnown (Q V : L → Matrix n n ℝ) (D : Matrix n n ℝ) (y : n → ℝ) :
+    L → ℝ :=
+  (hendersonMat Q V)⁻¹ *ᵥ fun k => quad (Q k) y - ∑ p, ∑ q, Q k p q * D p q
+
+lemma hendersonKnown_eq (Q V : L → Matrix n n ℝ) (D : Matrix n n ℝ) (y : n → ℝ) :
+    hendersonKnown Q V D y
+      = henderson Q V y - (hendersonMat Q V)⁻¹ *ᵥ fun k => ∑ p, ∑ q, Q k p q * D p q := by
+  rw [hendersonKnown, henderson, ← mulVec_sub]; rfl
+
+@[simp] lemma hendersonKnown_zero (Q V : L → Matrix n n ℝ) :
+    hendersonKnown Q V 0 = henderson Q V := by
+  funext y; simp only [hendersonKnown_eq, Matrix.zero_apply, mul_zero, sum_const_zero]
+  exact (congrArg _ (mulVec_zero _)).trans (sub_zero _)
+
+/-- The known part moves the moment equations: if `Hθ = (Σ Qₖ ∘ (C − D))ₖ`, the plain
+Henderson estimator's equations hold at `θ + H⁻¹(Σ Qₖ ∘ D)ₖ`, and `θ̂ − θ` is the same. -/
+lemma hendersonKnown_shift {Q V : L → Matrix n n ℝ} (hH : IsUnit (hendersonMat Q V).det)
+    {C D : Matrix n n ℝ} {θ : L → ℝ}
+    (hθ : hendersonMat Q V *ᵥ θ = fun k => ∑ p, ∑ q, Q k p q * (C p q - D p q)) :
+    hendersonMat Q V *ᵥ (θ + (hendersonMat Q V)⁻¹ *ᵥ fun k => ∑ p, ∑ q, Q k p q * D p q)
+      = (fun k => ∑ p, ∑ q, Q k p q * C p q) := by
+  rw [mulVec_add, hθ, mulVec_mulVec, mul_nonsing_inv _ hH, one_mulVec]
+  funext k
+  simp only [Pi.add_apply, ← sum_add_distrib]
+  exact sum_congr rfl fun p _ => sum_congr rfl fun q _ => by ring
+
+lemma hendersonKnown_sub (Q V : L → Matrix n n ℝ) (D : Matrix n n ℝ) (y : n → ℝ) (θ : L → ℝ)
+    (l : L) :
+    hendersonKnown Q V D y l - θ l
+      = henderson Q V y l
+        - (θ + (hendersonMat Q V)⁻¹ *ᵥ fun k => ∑ p, ∑ q, Q k p q * D p q) l := by
+  rw [hendersonKnown_eq]; simp only [Pi.sub_apply, Pi.add_apply]; ring
+
+end Credibility.Core
 
 namespace Credibility.Cumulants
 
@@ -301,38 +348,44 @@ lemma memLp_henderson {Z : n → Ω → ℝ} (hZ : ∀ i, MemLp (Z i) 4 P) (Q V 
   exact memLp_finsetSum _ fun k _ => (memLp_quadForm hZ (Q k)).const_mul _
 
 /-- **The plug-in's cross term at first order, for Henderson III / MINQUE with any `K` linear in
-its parameters.** Let the predictor's error at the true parameters be `A = aᵀZ` and the
-linearized effect of the fit `B = Σₗ (θ̂ₗ − θₗ)(gₗᵀZ)` (`gₗ` the derivative of the weights in
-`θₗ`; the target may be one of the cells). For invariant symmetric forms (`Qₖm = 0`), moment
-equations holding at `θ` and cells in `L⁴`,
-`2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ quadProdCov Qₖ C m κ₃ κ₄ a gₗ`. No distribution is assumed. -/
+its parameters, plus a known part.** Let the predictor's error at the true parameters be
+`A = aᵀZ` and the linearized effect of the fit `B = Σₗ (θ̂ₗ − θₗ)(gₗᵀZ)` (`gₗ` the derivative of
+the weights in `θₗ`; the target may be one of the cells), with `θ̂ = hendersonKnown Q V D`, the
+Henderson fit of `C = D + Σₗ θₗVₗ` with `D` known (`D = 0`: every component estimated,
+`hendersonKnown_zero`). For invariant symmetric forms (`Qₖm = 0`), moment equations
+`Hθ = (Σ Qₖ ∘ (C − D))ₖ` and cells in `L⁴`,
+`2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ quadProdCov Qₖ C m κ₃ κ₄ a gₗ`: the known part only shifts `θ̂` by a
+constant, so it does not enter. No distribution is assumed. -/
 theorem crossTerm_henderson (Z : n → Ω → ℝ) {Q V : L → Matrix n n ℝ} {m : n → ℝ}
     (hQs : ∀ k i j, Q k j i = Q k i j) (hQm : ∀ k, Q k *ᵥ m = 0)
-    (C : Matrix n n ℝ) (κ₃ : n → n → n → ℝ) (κ₄ : n → n → n → n → ℝ)
+    (C D : Matrix n n ℝ) (κ₃ : n → n → n → ℝ) (κ₄ : n → n → n → n → ℝ)
     (hZ : ∀ i, MemLp (Z i) 4 P) (hm : ∀ i, ∫ ω, Z i ω ∂P = m i)
     (hc : ∀ i j, covariance (Z i) (Z j) P = C i j)
     (h3 : ∀ i j k, ∫ ω, (Z i ω - m i) * (Z j ω - m j) * (Z k ω - m k) ∂P = κ₃ i j k)
     (h4 : HasFourthCumulant Z m C κ₄ P) (θ : L → ℝ) (hH : IsUnit (Core.hendersonMat Q V).det)
-    (hθ : Core.hendersonMat Q V *ᵥ θ = fun k => ∑ p, ∑ q, Q k p q * C p q)
+    (hθ : Core.hendersonMat Q V *ᵥ θ = fun k => ∑ p, ∑ q, Q k p q * (C p q - D p q))
     (a : n → ℝ) (g : L → n → ℝ) :
     2 * ∫ ω, (a ⬝ᵥ fun i => Z i ω)
-        * ∑ l, (Core.henderson Q V (fun i => Z i ω) l - θ l) * (g l ⬝ᵥ fun i => Z i ω) ∂P
+        * ∑ l, (Core.hendersonKnown Q V D (fun i => Z i ω) l - θ l) * (g l ⬝ᵥ fun i => Z i ω) ∂P
       = 2 * ∑ l, ∑ k, (Core.hendersonMat Q V)⁻¹ l k * quadProdCov (Q k) C m κ₃ κ₄ a (g l) := by
+  simp only [Core.hendersonKnown_sub]
+  have hθ' := Core.hendersonKnown_shift hH hθ
+  generalize θ + (Core.hendersonMat Q V)⁻¹ *ᵥ (fun k => ∑ p, ∑ q, Q k p q * D p q) = θ' at hθ' ⊢
   set W : L → Ω → ℝ := fun l ω => (a ⬝ᵥ fun i => Z i ω) * (g l ⬝ᵥ fun i => Z i ω)
   set T : L → Ω → ℝ := fun l ω => Core.henderson Q V (fun i => Z i ω) l
   have hW : ∀ l, MemLp (W l) 2 P := fun l => by
     simpa only [W, ← quad_symOuter] using memLp_quadForm hZ (symOuter a (g l))
   have hT : ∀ l, MemLp (T l) 2 P := memLp_henderson hZ Q V
-  have hE : ∀ l, ∫ ω, T l ω ∂P = θ l := integral_henderson Z hQm C
-    (fun i => (hZ i).mono_exponent (by norm_num)) hm hc θ hH hθ
+  have hE : ∀ l, ∫ ω, T l ω ∂P = θ' l := integral_henderson Z hQm C
+    (fun i => (hZ i).mono_exponent (by norm_num)) hm hc θ' hH hθ'
   have hsplit : (fun ω => (a ⬝ᵥ fun i => Z i ω)
-      * ∑ l, (Core.henderson Q V (fun i => Z i ω) l - θ l) * (g l ⬝ᵥ fun i => Z i ω))
-      = fun ω => ∑ l, (T l ω * W l ω - θ l * W l ω) := by
+      * ∑ l, (Core.henderson Q V (fun i => Z i ω) l - θ' l) * (g l ⬝ᵥ fun i => Z i ω))
+      = fun ω => ∑ l, (T l ω * W l ω - θ' l * W l ω) := by
     funext ω; simp only [mul_sum, T, W]
     exact sum_congr rfl fun l _ => by ring
   have hTW : ∀ l, Integrable (fun ω => T l ω * W l ω) P := fun l => (hT l).integrable_mul (hW l)
   have hWi : ∀ l, Integrable (W l) P := fun l => (hW l).integrable (by norm_num)
-  have hI : ∀ l, Integrable (fun ω => T l ω * W l ω - θ l * W l ω) P :=
+  have hI : ∀ l, Integrable (fun ω => T l ω * W l ω - θ' l * W l ω) P :=
     fun l => (hTW l).sub ((hWi l).const_mul _)
   rw [hsplit, integral_finsetSum _ fun l _ => hI l]
   congr 1
@@ -388,24 +441,24 @@ lemma sum_kappa4_sources {S : Type*} [Fintype S] (A : Matrix n n ℝ) (Bm : Matr
 /-- **The BLUP-type plug-in: only fourth cumulants enter its cross term.** In
 `crossTerm_henderson`, if the predictor is unbiased at every `θ` (`aᵀm = 0`, `gₗᵀm = 0`) and its
 error is uncorrelated with the invariant directions (`Qₖ(Ca) = 0`, as for the BLUP, whose
-`Cov(data, A)` lies in the span of the design), then
+`Cov(data, A)` lies in the span of the design), then, with or without a known part `D`,
 `2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ Σ (Qₖ)ᵢⱼ aₓ (gₗ)_b κ₄ᵢⱼₓb`: no third cumulants and no Gaussian term,
 so it vanishes for Gaussian cells (Kackar & Harville 1984). -/
 theorem crossTerm_henderson_of_orth (Z : n → Ω → ℝ) {Q V : L → Matrix n n ℝ} {m : n → ℝ}
     (hQs : ∀ k i j, Q k j i = Q k i j) (hQm : ∀ k, Q k *ᵥ m = 0)
-    (C : Matrix n n ℝ) (κ₃ : n → n → n → ℝ) (κ₄ : n → n → n → n → ℝ)
+    (C D : Matrix n n ℝ) (κ₃ : n → n → n → ℝ) (κ₄ : n → n → n → n → ℝ)
     (hZ : ∀ i, MemLp (Z i) 4 P) (hm : ∀ i, ∫ ω, Z i ω ∂P = m i)
     (hc : ∀ i j, covariance (Z i) (Z j) P = C i j)
     (h3 : ∀ i j k, ∫ ω, (Z i ω - m i) * (Z j ω - m j) * (Z k ω - m k) ∂P = κ₃ i j k)
     (h4 : HasFourthCumulant Z m C κ₄ P) (θ : L → ℝ) (hH : IsUnit (Core.hendersonMat Q V).det)
-    (hθ : Core.hendersonMat Q V *ᵥ θ = fun k => ∑ p, ∑ q, Q k p q * C p q)
+    (hθ : Core.hendersonMat Q V *ᵥ θ = fun k => ∑ p, ∑ q, Q k p q * (C p q - D p q))
     {a : n → ℝ} {g : L → n → ℝ} (ha : a ⬝ᵥ m = 0) (hg : ∀ l, g l ⬝ᵥ m = 0)
     (hQa : ∀ k, Q k *ᵥ (C *ᵥ a) = 0) :
     2 * ∫ ω, (a ⬝ᵥ fun i => Z i ω)
-        * ∑ l, (Core.henderson Q V (fun i => Z i ω) l - θ l) * (g l ⬝ᵥ fun i => Z i ω) ∂P
+        * ∑ l, (Core.hendersonKnown Q V D (fun i => Z i ω) l - θ l) * (g l ⬝ᵥ fun i => Z i ω) ∂P
       = 2 * ∑ l, ∑ k, (Core.hendersonMat Q V)⁻¹ l k
           * ∑ i, ∑ j, ∑ x, ∑ b, Q k i j * a x * g l b * κ₄ i j x b := by
-  rw [crossTerm_henderson Z hQs hQm C κ₃ κ₄ hZ hm hc h3 h4 θ hH hθ a g]
+  rw [crossTerm_henderson Z hQs hQm C D κ₃ κ₄ hZ hm hc h3 h4 θ hH hθ a g]
   congr 1
   refine sum_congr rfl fun l _ => sum_congr rfl fun k _ => ?_
   rw [quadProdCov_of_orth κ₃ κ₄ (by ext i j; exact hQs k i j) ha (hg l) (hQa k)]

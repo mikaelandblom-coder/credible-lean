@@ -5,14 +5,16 @@ import Credibility.Moments.BlupMoments
 
 `Cumulants.crossTerm_henderson_of_orth` gives the first-order cross term `2E[AB]` of a plug-in
 predictor as a pure fourth-cumulant sum, under three conditions on a joint cell vector. Here
-they are proved for `Core.blup`, for any `K = Σₗ θₗVₗ` (general `K`, any design `X`):
+they are proved for `Core.blup`, for any `K = D + Σₗ θₗVₗ` with a known part `D` (general `K`,
+any design `X`; `θ̂ = Core.hendersonKnown`, `D = 0` for every component estimated):
 
 * `hasDerivAt_blup`: **the derivative of the BLUP weights** along `K + tKₗ`, `ℓ + tℓₗ` is
   `blupDeriv K Kₗ X ℓ ℓₗ x₀ = blup K X (ℓₗ - Kₗd*) 0`: a BLUP itself, with target covariance
   `ℓₗ - Kₗd*` and target mean `0` (so `Xᵀgₗ = 0`); only invertibility of `K` and `XᵀK⁻¹X` is
   used. `hasDerivAt_blup_param`: the partial derivative in `θₗ` when `K`, `ℓ` are linear in `θ`;
 * `padVec`, `padMat`, `jointCov`, `jointMean`, `Target.joint`: the joint data–target vector
-  (`Option n`, target at `none`) of a `Core.Target`, the forms `Qₖ` extended by zero;
+  (`Option n`, target at `none`) of a `Core.Target`, the forms `Qₖ` and the known part `D`
+  extended by zero;
 * `Target.crossTerm_blup`: **for the BLUP only fourth cumulants enter the cross term**, for any
   directions `gₗ` with `Xᵀgₗ = 0`; the conditions `aᵀm = 0`, `gₗᵀm = 0` and `Qₖ(Ca) = 0` are
   proved (on the data rows `Ca = Kd* - ℓ = Xλ`, the Lagrange condition, and `QₖX = 0`);
@@ -171,11 +173,14 @@ lemma hendersonMat_padMat {L : Type*} [Fintype L] (Q V : L → Matrix n n ℝ) :
   ext k l; simp [hendersonMat, Fintype.sum_option, padMat]
 
 omit [DecidableEq n] in
-lemma henderson_padMat {L : Type*} [Fintype L] [DecidableEq L] (Q V : L → Matrix n n ℝ)
-    (w : Option n → ℝ) :
-    henderson (fun k => padMat (Q k)) (fun l => padMat (V l)) w
-      = henderson Q V fun i => w (some i) := by
-  simp only [henderson, hendersonMat_padMat, quad_padMat]
+lemma hendersonKnown_padMat {L : Type*} [Fintype L] [DecidableEq L] (Q V : L → Matrix n n ℝ)
+    (D : Matrix n n ℝ) (w : Option n → ℝ) :
+    hendersonKnown (fun k => padMat (Q k)) (fun l => padMat (V l)) (padMat D) w
+      = hendersonKnown Q V D fun i => w (some i) := by
+  simp only [hendersonKnown, hendersonMat_padMat, quad_padMat]
+  congr 1
+  funext k
+  simp [Fintype.sum_option, padMat]
 
 namespace Target
 
@@ -209,8 +214,9 @@ lemma joint_cov (T : Target K ℓ v X x₀ β P) (o o' : Option n) :
   · exact T.cov_x _ _
 
 /-- **The BLUP's plug-in cross term: only fourth cumulants.** Data cells `x` and target `Y`
-(`Core.Target`) in `L⁴`, with `K = Σₗ θₗVₗ` on the data cells; `θ̂` is Henderson III / MINQUE
-with symmetric invariant forms (`QₖX = 0`) on the data. For the BLUP `d* = blup K X ℓ x₀`, error
+(`Core.Target`) in `L⁴`, with `K = D + Σₗ θₗVₗ` on the data cells, `D` known; `θ̂` is
+Henderson III / MINQUE with the known part removed (`hendersonKnown`; `D = 0`: plain
+`henderson`) and symmetric invariant forms (`QₖX = 0`) on the data. For the BLUP `d* = blup K X ℓ x₀`, error
 `A = d*ᵀx - Y`, and any directions `gₗ` that keep the predictor unbiased (`Xᵀgₗ = 0`; the
 derivative of `d*` in `θₗ` is one, `crossTerm_blup_deriv`), `B = Σₗ (θ̂ₗ - θₗ) gₗᵀx` has
 `2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ Σ (Qₖ)ᵢⱼ aₒ (gₗ)_b κ₄(i, j, o, b)`, `a = (d*, -1)` on the joint
@@ -224,11 +230,12 @@ theorem crossTerm_blup {L : Type*} [Fintype L] [DecidableEq L] [IsProbabilityMea
     (κ₄ : Option n → Option n → Option n → Option n → ℝ)
     (h4 : Cumulants.HasFourthCumulant T.joint (jointMean X x₀ β) (jointCov K ℓ v) κ₄ P)
     {Q V : L → Matrix n n ℝ} (hQs : ∀ k i j, Q k j i = Q k i j) (hQX : ∀ k, Q k * X = 0)
-    (hH : IsUnit (hendersonMat Q V).det) (θ : L → ℝ) (hKθ : ∀ i j, K i j = ∑ l, θ l * V l i j)
+    (hH : IsUnit (hendersonMat Q V).det) (D : Matrix n n ℝ) (θ : L → ℝ)
+    (hKθ : ∀ i j, K i j = D i j + ∑ l, θ l * V l i j)
     (hK : IsUnit K.det) (hM : IsUnit (Xᵀ * K⁻¹ * X).det)
     (g : L → n → ℝ) (hg : ∀ l, Xᵀ *ᵥ g l = 0) :
     2 * ∫ ω, (portLin T.x (blup K X ℓ x₀) ω - T.Y ω)
-        * ∑ l, (henderson Q V (fun i => T.x i ω) l - θ l) * portLin T.x (g l) ω ∂P
+        * ∑ l, (hendersonKnown Q V D (fun i => T.x i ω) l - θ l) * portLin T.x (g l) ω ∂P
       = 2 * ∑ l, ∑ k, (hendersonMat Q V)⁻¹ l k
           * ∑ i, ∑ j, ∑ o, ∑ b, Q k i j * padVec (blup K X ℓ x₀) (-1) o * g l b
               * κ₄ (some i) (some j) o (some b) := by
@@ -261,12 +268,12 @@ theorem crossTerm_blup {L : Type*} [Fintype L] [DecidableEq L] [IsProbabilityMea
     rw [hlag, mulVec_mulVec, hQX, zero_mulVec]
     funext o; cases o <;> rfl
   have hθ : hendersonMat (fun k => padMat (Q k)) (fun l => padMat (V l)) *ᵥ θ
-      = fun k => ∑ p, ∑ r, padMat (Q k) p r * jointCov K ℓ v p r := by
+      = fun k => ∑ p, ∑ r, padMat (Q k) p r * (jointCov K ℓ v p r - padMat D p r) := by
     rw [hendersonMat_padMat]
     funext k
     simp only [Fintype.sum_option, padMat, jointCov, Option.elim_none, Option.elim_some,
-      zero_mul, sum_const_zero, zero_add, hKθ, mulVec, dotProduct, hendersonMat, of_apply,
-      mul_sum, sum_mul]
+      zero_mul, sum_const_zero, zero_add, hKθ, add_sub_cancel_left, mulVec, dotProduct,
+      hendersonMat, of_apply, mul_sum, sum_mul]
     rw [sum_comm]
     refine sum_congr rfl fun i _ => ?_
     rw [sum_comm]
@@ -274,9 +281,9 @@ theorem crossTerm_blup {L : Type*} [Fintype L] [DecidableEq L] [IsProbabilityMea
   have hZ : ∀ o, MemLp (T.joint o) 4 P := fun o => by cases o; exacts [hY, hx _]
   have key := Cumulants.crossTerm_henderson_of_orth T.joint (Q := fun k => padMat (Q k))
     (V := fun l => padMat (V l)) (fun k i j => by
-      cases i <;> cases j <;> simp [padMat, hQs k]) hQm (jointCov K ℓ v) _ κ₄ hZ
+      cases i <;> cases j <;> simp [padMat, hQs k]) hQm (jointCov K ℓ v) (padMat D) _ κ₄ hZ
     T.joint_mean T.joint_cov (fun _ _ _ => rfl) h4 θ (by rwa [hendersonMat_padMat]) hθ ha hg' hQa
-  simp only [henderson_padMat, hendersonMat_padMat, padVec_dotProduct_joint] at key
+  simp only [hendersonKnown_padMat, hendersonMat_padMat, padVec_dotProduct_joint] at key
   refine Eq.trans ?_ (key.trans ?_)
   · congr 1
     refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
@@ -289,7 +296,7 @@ theorem crossTerm_blup {L : Type*} [Fintype L] [DecidableEq L] [IsProbabilityMea
     congr 1
     simp [Fintype.sum_option, padMat, padVec]
 
-/-- **`crossTerm_blup` with the derivative of the BLUP**: for `K = Σₗ θₗVₗ` and (for the
+/-- **`crossTerm_blup` with the derivative of the BLUP**: for `K = D + Σₗ θₗVₗ` and (for the
 derivative's meaning) `ℓ = Σₗ θₗwₗ`, take `gₗ = blupDeriv K Vₗ X ℓ wₗ x₀`, the partial
 derivative of `d*` in `θₗ` (`hasDerivAt_blup_param`). Then the plug-in's first-order cross term
 is the fourth-cumulant sum alone. -/
@@ -298,15 +305,16 @@ theorem crossTerm_blup_deriv {L : Type*} [Fintype L] [DecidableEq L] [IsProbabil
     (κ₄ : Option n → Option n → Option n → Option n → ℝ)
     (h4 : Cumulants.HasFourthCumulant T.joint (jointMean X x₀ β) (jointCov K ℓ v) κ₄ P)
     {Q V : L → Matrix n n ℝ} (hQs : ∀ k i j, Q k j i = Q k i j) (hQX : ∀ k, Q k * X = 0)
-    (hH : IsUnit (hendersonMat Q V).det) (θ : L → ℝ) (hKV : K = ∑ l, θ l • V l)
+    (hH : IsUnit (hendersonMat Q V).det) (D : Matrix n n ℝ) (θ : L → ℝ)
+    (hKV : K = D + ∑ l, θ l • V l)
     (hK : IsUnit K.det) (hM : IsUnit (Xᵀ * K⁻¹ * X).det) (w : L → n → ℝ) :
     2 * ∫ ω, (portLin T.x (blup K X ℓ x₀) ω - T.Y ω)
-        * ∑ l, (henderson Q V (fun i => T.x i ω) l - θ l)
+        * ∑ l, (hendersonKnown Q V D (fun i => T.x i ω) l - θ l)
           * portLin T.x (blupDeriv K (V l) X ℓ (w l) x₀) ω ∂P
       = 2 * ∑ l, ∑ k, (hendersonMat Q V)⁻¹ l k
           * ∑ i, ∑ j, ∑ o, ∑ b, Q k i j * padVec (blup K X ℓ x₀) (-1) o
               * blupDeriv K (V l) X ℓ (w l) x₀ b * κ₄ (some i) (some j) o (some b) :=
-  T.crossTerm_blup hx hY κ₄ h4 hQs hQX hH θ
+  T.crossTerm_blup hx hY κ₄ h4 hQs hQX hH D θ
     (fun i j => by simp [hKV, Matrix.sum_apply, smul_eq_mul]) hK hM _
     (fun l => transpose_mulVec_blup_of_isUnit hM _ 0)
 

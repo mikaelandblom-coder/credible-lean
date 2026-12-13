@@ -293,20 +293,45 @@ proved once for any symmetric $C$.
   $\mathrm E\,y^\top Q_ky = \sum Q_k\circ C + m^\top Q_km$, and $Q_km = 0$.
 \end{proof}
 
-\begin{theorem}[The plug-in's cross term, any $K$ linear in its parameters]\label{thm:crossTerm_henderson}
+\begin{definition}[Henderson III with a known part]\label{def:hendersonKnown}
+  \lean{Credibility.Core.hendersonKnown}
+  \leanok
+  \uses{thm:core_henderson_unbiased}
+  If $C = D + \sum_l\theta_lV_l$ with $D$ known, $\hat\theta = H^{-1}(y^\top Q_ky -
+  \sum Q_k\circ D)_k$. With one parameter and $V = I$ it is Prasad--Rao's
+  Fay--Herriot $\hat\psi = (y^\top Qy - \operatorname{tr}(QD))/\operatorname{tr}Q$.
+\end{definition}
+
+\begin{lemma}[The known part is a constant shift]\label{lem:hendersonKnown_shift}
+  \lean{Credibility.Core.hendersonKnown_eq, Credibility.Core.hendersonKnown_zero,
+        Credibility.Core.hendersonKnown_shift, Credibility.Core.hendersonKnown_sub}
+  \leanok
+  \uses{def:hendersonKnown}
+  $\hat\theta$ is plain Henderson III less $H^{-1}(\sum Q_k\circ D)_k$ ($D = 0$: plain Henderson);
+  if $H\theta = (\sum Q_k\circ(C - D))_k$, the plain moment equations hold at
+  $\theta + H^{-1}(\sum Q_k\circ D)_k$ and $\hat\theta - \theta$ is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity of $H^{-1}$.
+\end{proof}
+
+\begin{theorem}[The plug-in's cross term, any $K$ linear in its parameters plus a known part]\label{thm:crossTerm_henderson}
   \lean{Credibility.Cumulants.crossTerm_henderson}
   \leanok
-  \uses{thm:covariance_henderson_mul, lem:integral_henderson}
+  \uses{thm:covariance_henderson_mul, lem:integral_henderson, def:hendersonKnown}
   Let $A = a^\top Z$ be the predictor's error at the true parameters (the target may be a cell)
   and $B = \sum_l(\hat\theta_l - \theta_l)\,g_l^\top Z$ the first-order effect of fitting them by
-  Henderson III, $g_l$ the derivative of the weights in $\theta_l$. Then
-  $2\mathrm E[AB] = 2\sum_l\sum_k(H^{-1})_{lk}\,\mathrm{quadProdCov}(Q_k, a, g_l)$.
+  Henderson III with a known part $D$ (Definition~\ref{def:hendersonKnown}; $D = 0$: every
+  component estimated), $g_l$ the derivative of the weights in $\theta_l$. Then
+  $2\mathrm E[AB] = 2\sum_l\sum_k(H^{-1})_{lk}\,\mathrm{quadProdCov}(Q_k, a, g_l)$: $D$ does not
+  enter.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:covariance_henderson_mul, lem:integral_henderson}
-  $\mathrm E[(\hat\theta_l - \theta_l)W] = \operatorname{cov}(\hat\theta_l, W)$ since
-  $\hat\theta$ is unbiased.
+  \uses{thm:covariance_henderson_mul, lem:integral_henderson, lem:hendersonKnown_shift}
+  $\hat\theta - \theta$ is the plain estimator less its mean; then
+  $\mathrm E[(\hat\theta_l - \theta_l)W] = \operatorname{cov}(\hat\theta_l, W)$.
 \end{proof}
 
 \begin{corollary}[For the BLUP only fourth cumulants enter]\label{cor:crossTerm_henderson_of_orth}
@@ -358,7 +383,7 @@ proved once for any symmetric $C$.
 \begin{lemma}[The joint vector's moments]\label{lem:blup_joint}
   \lean{Credibility.Core.padVec_dotProduct, Credibility.Core.padMat_mulVec,
         Credibility.Core.jointCov_mulVec_some, Credibility.Core.quad_padMat,
-        Credibility.Core.hendersonMat_padMat, Credibility.Core.henderson_padMat,
+        Credibility.Core.hendersonMat_padMat, Credibility.Core.hendersonKnown_padMat,
         Credibility.Core.Target.padVec_dotProduct_joint, Credibility.Core.Target.joint_mean,
         Credibility.Core.Target.joint_cov}
   \leanok
@@ -375,7 +400,8 @@ proved once for any symmetric $C$.
   \lean{Credibility.Core.Target.crossTerm_blup, Credibility.Core.Target.crossTerm_blup_deriv}
   \leanok
   \uses{cor:crossTerm_henderson_of_orth, def:blup_joint, lem:hasDerivAt_blup}
-  Data and target in $L^4$, $K = \sum_l\theta_lV_l$, Henderson III with symmetric invariant
+  Data and target in $L^4$, $K = D + \sum_l\theta_lV_l$ with $D$ known, Henderson III with the
+  known part removed (Definition~\ref{def:hendersonKnown}) and symmetric invariant
   forms ($Q_kX = 0$), $K$ and $X^TK^{-1}X$ invertible. For the BLUP's error
   $A = d^{*\top}x - Y$ and any directions with $X^Tg_l = 0$ (the derivative of $d^*$ in
   $\theta_l$ is one), $2\mathrm E[AB] = 2\sum_{l,k}(H^{-1})_{lk}\sum(Q_k)_{ij}a_o(g_l)_b
@@ -397,6 +423,64 @@ proved once for any symmetric $C$.
   linear in its parameters: zero for Gaussian cells (Kackar--Harville), never touched by
   skewness, and with independent sources one number per source.
   Theorem~\ref{thm:crossTerm_bs} is the Bühlmann--Straub case with its own estimators.
+\end{remark}
+
+\begin{lemma}[Fay--Herriot: the fourth-cumulant sum]\label{lem:fh_kappa4}
+  \lean{Credibility.FayHerriot.load, Credibility.FayHerriot.c4,
+        Credibility.FayHerriot.kappa4_sum_eq, Credibility.FayHerriot.hendersonMat_one,
+        Credibility.FayHerriot.hendersonMat_one_inv}
+  \leanok
+  \uses{thm:crossTerm_blup}
+  Direct estimates $y_j = x_j^\top\beta + v_j + e_j$ and target $\theta_i = x_0^\top\beta + v_i$,
+  from independent sources $v_j$ (fourth cumulant $c_{4v}$) and $e_j$ ($c_{4e,j}$). Then
+  $\sum Q_{ab}a_og_c\kappa_4(a, b, o, c) = \sum_jQ_{jj}g_j\bigl(c_{4v}(d_j - [j = i]) +
+  c_{4e,j}d_j\bigr)$ for $a = (d, -1)$; one form against $V = I$ has $H = \operatorname{tr}Q$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:quadProdCov}
+  The sources form of Lemma~\ref{lem:quadProdCov} on the joint vector; each source loads on one area.
+\end{proof}
+
+\begin{theorem}[The Fay--Herriot plug-in's cross term]\label{thm:fh_crossTerm}
+  \lean{Credibility.FayHerriot.crossTerm_prasadRao}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:fh_kappa4}
+  $K = \operatorname{diag}D + \psi I$, $\operatorname{cov}(y, \theta_i) = \psi e_i$, Prasad--Rao's
+  $\hat\psi$ with any symmetric $Q$, $QX = 0$, $\operatorname{tr}Q \ne 0$; $d^*$ the BLUP weights,
+  $g = \partial d^*/\partial\psi$. Then
+  $2\mathrm E[AB] = \frac{2}{\operatorname{tr}Q}\sum_jQ_{jj}g_j\bigl(c_{4v}(d^*_j - [j = i]) +
+  c_{4e,j}d^*_j\bigr)$, exactly, for any design.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:fh_kappa4}
+  Theorem~\ref{thm:crossTerm_blup} with one parameter, $V = I$, the known part $\operatorname{diag}D$.
+\end{proof}
+
+\begin{corollary}[Known mean: Chen--Lahiri--Rao's $g_4$]\label{cor:fh_known_mean}
+  \lean{Credibility.FayHerriot.crossTerm_prasadRao_known_mean,
+        Credibility.FayHerriot.diag_add_smul_one, Credibility.FayHerriot.isUnit_det_diag,
+        Credibility.FayHerriot.isUnit_det_empty, Credibility.FayHerriot.blup_single,
+        Credibility.FayHerriot.blup_smul_single, Credibility.FayHerriot.blupDeriv_single}
+  \leanok
+  \uses{thm:fh_crossTerm}
+  With no fixed effects, $Q = I$, $c_{4v} = \kappa_v\psi^2$ and $c_{4e,j} = \kappa_{e,j}D_j^2$:
+  $d^* = \frac{\psi}{\psi + D_i}e_i$, $g = \frac{D_i}{(\psi + D_i)^2}e_i$ and
+  $2\mathrm E[AB] = 2\,\frac{\psi D_i^2}{m(\psi + D_i)^3}(D_i\kappa_{e,i} - \psi\kappa_v)$, exactly
+  $2g_4$ of Chen, Lahiri \& Rao (2025).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:fh_crossTerm}
+  Only $j = i$ is left; $\operatorname{tr}I = m$.
+\end{proof}
+
+\begin{remark}[Finding 109: Fay--Herriot]
+  With fixed effects estimated, $d^*$ and $g$ gain $O(m^{-1})$ entries off area $i$ and
+  $Q_{ii} = 1 - h_{ii}$, $\operatorname{tr}Q = m - p$; the cross term differs from $2g_4$ by
+  $O(m^{-2})$ when the leverages are $O(m^{-1})$, so the exact first-order term and Chen--Lahiri--Rao's
+  asymptotic one agree to leading order (derivation in \texttt{FINDINGS.md}).
 \end{remark}
 
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}

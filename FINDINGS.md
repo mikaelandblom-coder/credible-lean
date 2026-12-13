@@ -2776,9 +2776,28 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (Finding 108) and in the cross term, for any linear covariance model (year shocks, crossed effects, layers),
    not just Bühlmann–Straub; skewed claims change nothing at this order. Under normality it is Kackar & Harville's
    (1984) zero. **Known vs new:** Chen, Lahiri & Rao (2025) give the cross term `g₄` (kurtosis only, no `κ₃`) for
-   Fay–Herriot with the Prasad–Rao `ψ̂`, `D` known: that model is a one-parameter Henderson III case here, so their
-   `g₄` should be a corollary (not checked). The general form for any `K` linear in its parameters was not found
+   Fay–Herriot with the Prasad–Rao `ψ̂`, `D` known: checked below (U4c). The general form for any `K` linear in its parameters was not found
    in `studies/literature.md`; call it "a generalization", not "new", until Rao & Kleffe (1988) is read.
    Finding 38 (Bühlmann–Straub, its own estimators, not Henderson III) has the same shape (`κ₄` only).
    **Not claimed:** the remainder beyond first order; the sign (Finding 39: it can be positive); estimators other than
    Henderson III / MINQUE (a fit covered only once written as `H⁻¹(yᵀQₖy)` with invariant `Qₖ`; truncation at 0 is outside).
+   **A known part of `K`, and Fay–Herriot** (U4c, 2026-12-13; Lean `Core.hendersonKnown`, `FayHerriotCrossTerm.lean`).
+   *Known part:* if `C = D + Σθₗ Vₗ` with `D` known, fit `θ̂ = H⁻¹(yᵀQₖy − Σ Qₖ∘D)ₖ` (`hendersonKnown`). It is the
+   plain estimator less a constant, so `θ̂ − θ` equals the plain one's deviation from its own mean
+   `θ + H⁻¹(Σ Qₖ∘D)ₖ` (`hendersonKnown_shift`), and `crossTerm_henderson`, `_of_orth`, `Core.Target.crossTerm_blup`,
+   `_deriv` now state it with `D` (`D = 0`: every component estimated): **`D` does not enter the cross term.**
+   *Fay–Herriot* (`crossTerm_prasadRao`): `yⱼ = xⱼᵀβ + vⱼ + eⱼ`, `K = diag D + ψI`, target `θᵢ = x₀ᵀβ + vᵢ`
+   (no `eᵢ`; `ℓ = ψeᵢ`, `Var θᵢ = ψ`), Prasad–Rao `ψ̂ = (yᵀQy − tr(QD))/tr Q` for any symmetric `Q` with `QX = 0`,
+   independent sources `vⱼ` (fourth cumulant `c₄v`) and `eⱼ` (`c₄eⱼ`). Exactly, for any design:
+   `2E[AB] = (2/tr Q) Σⱼ Qⱼⱼ gⱼ (c₄v(d*ⱼ − [j = i]) + c₄eⱼ d*ⱼ)`, `d*` the BLUP weights, `g = ∂d*/∂ψ =
+   blup K X (eᵢ − d*) 0`. *Known mean* (`crossTerm_prasadRao_known_mean`: no `β`, `Q = I`): `d* = γᵢeᵢ`,
+   `γᵢ = ψ/(ψ + Dᵢ)`, `g = Dᵢ/(ψ + Dᵢ)² eᵢ`, and with `c₄v = κ_vψ²`, `c₄eᵢ = κ_eᵢDᵢ²` (excess kurtoses)
+   `2E[AB] = 2ψDᵢ²(Dᵢκ_eᵢ − ψκ_v)/(m(ψ + Dᵢ)³)` = **exactly `2g₄`** of Chen, Lahiri & Rao (their AMSPE has `2g₄`).
+   *With `β` estimated* (derivation, not in Lean): Prasad–Rao's `Q = I − X(XᵀX)⁻¹Xᵀ`, `tr Q = m − p`,
+   `Qᵢᵢ = 1 − hᵢᵢ`. The BLUP is `d* = γᵢeᵢ + (1 − γᵢ)WXM⁻¹x₀` (`W = K⁻¹`, `M = XᵀWX`), so off area `i`
+   `d*ⱼ = O(m⁻¹)` and `gⱼ = O(m⁻¹)`, and on it `d*ᵢ = γᵢ + O(m⁻¹)`, `gᵢ = Dᵢ/(ψ + Dᵢ)² + O(m⁻¹)`. In the sum, the
+   `j = i` term is the known-mean bracket `+ O(m⁻¹)`; the `m − 1` others are `O(m⁻²)` each, `O(m⁻¹)` together;
+   `2/(m − p) = 2/m + O(m⁻²)`. Hence `2E[AB] = 2g₄ + O(m⁻²)`: **agreement to leading order**, under their
+   regularity conditions (`xⱼ`, `Dⱼ`, `c₄eⱼ` bounded, `M/m` bounded below, so `hᵢᵢ = O(m⁻¹)`). What differs:
+   ours is the exact expectation of the first-order term for every `m` and any invariant `Q`; theirs bounds the
+   remainder (`o(m⁻¹)`), which ours does not claim. The `O(m⁻²)` part carries `c₄eⱼ` of other areas through `β̂`.

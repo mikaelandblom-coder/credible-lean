@@ -83,11 +83,11 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
   `crossTerm_henderson_of_orth`: under `Qₖ(Ca) = 0` only `κ₄` enters. U4b done 2026-12-13
   (`Fitting/BlupCrossTerm.lean`): `Core.Target.crossTerm_blup` proves the three conditions for
   `Core.blup` on the joint data–target vector, any `K = Σθₗ Vₗ`; `Core.hasDerivAt_blup` gives
-  `gₗ = ∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0`. Open (U4c): a model instance (e.g. year shocks) with its
-  closed form; check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case. Noted 2026-12-13
-  (not checked in Lean): their Fay–Herriot `K = ψI + D` has a *known* part `D`, and Prasad–Rao's `ψ̂`
-  is `(yᵀQy − tr(QD))/tr(Q)`, an affine Henderson estimator; `crossTerm_henderson` covers only
-  `θ̂ = H⁻¹(yᵀQₖy)` with every component estimated, so the comparison first needs a known offset.
+  `gₗ = ∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0`. U4c part 1 done 2026-12-13: a known part `K = D + Σθₗ Vₗ`
+  (`Core.hendersonKnown`; the four cross-term theorems state it with `D`, which does not enter) and the
+  Fay–Herriot instance (`Fitting/FayHerriotCrossTerm.lean`, `crossTerm_prasadRao`): with a known mean it is
+  exactly Chen, Lahiri & Rao's `2g₄`, with `β` estimated `2g₄ + O(m⁻²)` (Finding 109). Open (U4c part 2):
+  a second instance (e.g. year shocks) with its closed form.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).

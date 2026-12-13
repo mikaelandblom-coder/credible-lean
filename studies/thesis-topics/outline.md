@@ -10,4 +10,5 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- Finding 109, U4c (2026-12-13): Chen–Lahiri–Rao's Fay–Herriot `g₄` is a one-line instance of the general cross term (exact with a known mean); a topic on MSE estimation under non-normal small-area data can cite it as the bridge from SAE to credibility.
 - None open (catch-up 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).
