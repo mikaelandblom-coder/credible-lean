@@ -1475,8 +1475,12 @@ different.
     the companion paper and found real errors. They read the prose, not the
     Lean, share blind spots, and are not peer review.
 \end{itemize}
-The author has not yet checked by hand that the formal Lean statements say what
-the article claims, and has not checked the proofs line by line. A reader who
+The wording of each numbered result was compared with its Lean statement by an
+AI reviewer (Claude Opus, 13~December 2026). It found no contradiction, but
+several parts of the article's statements that no listed Lean declaration covers
+(Appendix~\ref{app:lean}). The author has not yet checked by hand that the
+formal Lean statements say what the article claims, and has not checked the
+proofs line by line. A reader who
 finds that a Lean statement and the article's wording differ should trust Lean,
 and is asked to tell the author.
 
@@ -1490,7 +1494,9 @@ that prove it. All names lie in the namespace \texttt{Credibility} (which is omi
 continuous-integration build to be free of unfinished proofs and of axioms beyond the standard three.
 Release: [tag to be fixed when the article is released]. The names were compared with the proof ledger of the repository (its
 blueprint) and checked to exist as completed declarations on 13~December 2026. That a Lean statement says
-what the article's wording says has been read by the AI assistant and not yet checked by the author (see the statement on the
+what the article's wording says has been compared by AI reviewers (the assistant that wrote the article, and a second pass by Claude Opus on 13~December 2026, which
+found parts of statements that no listed declaration covers, for instance equality cases and the
+converse of Corollary~\ref{cor:shift}) and not yet checked by the author (see the statement on the
 use of AI). The Lean statements are often more general than those of the article (a matrix $K$ with the
 properties used, any target covariances $\ell$, any weights); \texttt{Core} is the layer that needs only a positive
 definite matrix $K$, \texttt{Model} and \texttt{Unequal} the models that supply it.

@@ -73,6 +73,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved |
 | 109 | E | The plug-in's first-order cross term `2E[AB]` for any `K` linear in its parameters, fitted by Henderson III / MINQUE; for the BLUP only `κ₄` enters (no skewness, zero when Gaussian) → 38, 108 | partly |
 | 110 | E | The cross term depends on the fit, not only the model: `2E[AB] = 2Σₗ⟨𝒬ₗ, Fₗ⟩` in the estimator matrices; unbiased invariant fits reach every value unless `Fₗ` lies in the model's span; year shocks, unequal volumes: ANOVA forms and MINQUE differ up to 3× → 109 | partly |
+| 112 | A | Where the journal article states more than its listed Lean declarations (statement review, 2026-12-13) | remark |
 | 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
 | 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
 | 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
@@ -2921,3 +2922,25 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    read); the target-dependent optimum with the cross term was not found in `studies/literature.md`.
    **Not claimed:** the exact `E[B²]` (cumulants beyond the Kackar–Harville form), the remainder, a fit with
    estimated kurtosis, a Lean form of (b) or (c).
+
+112. **Statement review of the journal article: where its wording goes beyond the Lean statements named in
+   its Appendix A.** An AI review (Opus, 2026-12-13; the owner has checked only result 1, see
+   `paper/journal/statement-check.md`) compared each result of `paper/journal/article.tex` with its Lean
+   declarations. No contradiction was found; every difference is a part of the article's statement that no
+   listed declaration covers, or a hypothesis that differs in form. Theorem statements are unchanged.
+   (a) *Extra or different hypotheses in Lean:* `Core.bestZ_of_equalCov` assumes `bⱼ ≠ 1` (the article derives it
+   from `J ≥ 2`); `TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`; Thm 8.1 assumes a
+   nonvanishing denominator instead of `J ≥ 2`; `Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
+   weights while Prop 2.1 allows any `aⱼₜ` summing to 1; `BlendMoments.errVar_eq` is about six given numbers.
+   (b) *Parts of an article statement not in Lean:* the equality cases of Lemma 3.1 and Thm 3.2 and the
+   identity `cᵀKc = s² + (c−b)ᵀK(c−b)`; `g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
+   Cor 4.3; the `b = e₁ ⇔ ρ = ρ*`, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2; the identity
+   and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess, not formalized); the
+   "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2.
+   (c) *Different quantity, same value:* Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
+   with the level in the article; Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
+   bounds rather than eigenvalues.
+   **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
+   **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
+   consequence of listed declarations or still open for a Lean form. Follow-up: Appendix A states them as
+   "paper only" or Lean forms are added (a Lean chat, one result at a time).
