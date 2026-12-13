@@ -1813,14 +1813,21 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
       + \sum_j w_j E[g_j\varepsilon_j] - \sigma^2 .
   \]
   With $\mathrm{df} = \sum_j w_jE[g_j\varepsilon_j]/\sigma^2$ the grouped fit's degrees of freedom,
-  the between-group sum of squares $B^*$ has $E B^* = \text{signal} + \sigma^2(\mathrm{df} - 1)$.
+  the between-group sum of squares $B^*$ has $E B^* = \text{signal} + \sigma^2(\mathrm{df} - 1)$, so
+  $B^* - \sigma^2(\mathrm{df} - 1)$ is unbiased for the signal $E\sum_j w_j(g_j - \bar x)(\mu_j - \bar\mu)$, for any noise
+  law. A cut fixed in advance into two nonempty groups has $\mathrm{df} = 2$.
   \lean{Credibility.CutCurse.cutGain_eq_sum_mul}
   \lean{Credibility.CutCurse.integral_cutGain}
   \lean{Credibility.CutCurse.integral_cutGain_of_variance}
+  \lean{Credibility.CutCurse.integral_cutGain_sub_df}
+  \lean{Credibility.CutCurse.cutDf_const}
 \end{result}
 \use Group credibility selection-adjusted: $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$, within groups $1 - \sigma^2(n - \mathrm{df})/W$, with $\mathrm{df}$ estimated by bootstrap (Finding 101; the identity is proved, the rule is numerical).
 \begin{caveat}
   ANOVA's $\mathrm{df} = 2$ holds for groups fixed in advance; for groups cut from the same estimates $\mathrm{df}$ is larger and $B^*$ is inflated by the noise.
+  Only $B^* - \sigma^2(\mathrm{df} - 1)$ is unbiased: $\hat Z_G$ is a ratio. If $1/B^*$ is integrable, $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df} - 1))$ with $S$ the mean signal (Jensen, low on average); under normal noise a fixed cut's $\hat Z_G = 1 - \sigma^2/B^*$ has no mean ($E\hat Z_G = -\infty$), so use $\max(0, \hat Z_G)$, whose mean at the null is $\approx 0.151$ above its target $0$ (Finding 101; the $0.151$ is by hand, not in Lean). A bootstrapped $\mathrm{df}$ is not covered.
+  \lean{Credibility.CutCurse.integral_adjGroupCred_le}
+  \lean{Credibility.CutCurse.not_integrable_adjGroupCred_of_normal}
 \end{caveat}
 
 % ===========================================================================
@@ -2328,6 +2335,24 @@ covary in any way. This gives the joint $K$ and $L$ of the matrix blend.
 \use The moments of the blend over a triangle's slices, from the triangle alone: development months are the ``years'' and the noise per month is $\sigma_k^2/(w_jp_{jk})$ (younger months noisier). With $\pi \propto v$ and one slice this is B\&G's (4.26) (Result~\ref{res:layerEstimation}).
 \begin{caveat}
   Given the pattern: its estimation error is not covered (Finding 91). $\hat\Lambda$ is unbiased, not positive semidefinite in every sample (project the blocks); the plug-in's price and the split / per cover / joint break-even are numerical (Finding 83).
+\end{caveat}
+
+\begin{result}[Noise of a triangle's slices: shared layers and persistent claims (numerical)]\label{res:sliceNoise}
+  Layers of one cover share claims, so $\cov(\Delta x_{tk}, \Delta x_{tl}) = \sigma_{kl}\,w\sqrt{\Delta p_{tk}\Delta p_{tl}}$ and
+  \[
+    \bar S_{j,kl} = \sigma_{kl}\,\frac{\sum_t\sqrt{\Delta p_{tk}\Delta p_{tl}}}{w_jp_{jk}p_{jl}},
+    \qquad
+    \mathbb E\bigl[\textstyle\sum_t \text{weighted cross-products}\bigr] = \bigl(n_j - 2 + R^2/(V_kV_l)\bigr)\sigma_{kl},
+  \]
+  $R = \sum_t\sqrt{v_{tk}v_{tl}}$ (the per-pair count of Finding 59; $\hat\sigma_{kl} = \sum_jQ_{jkl}/\sum_jN_{jkl}$). If claim noise
+  persists across development months, the across-month residuals $e_j = y_j - \bar y$ give
+  $\mathbb E[e_{ja}e_{jb}] = \Lambda_{ab}c_j + \Sigma_{ab}g_j$, $c_j = 1 - 2\pi_j + \sum\pi^2$, $g_j = (1 - 2\pi_j)\mathrm{sfac}_j + \sum_l\pi_l^2\mathrm{sfac}_l$,
+  a regression of the cross-products on $(c, g)$ for the noise scale $\Sigma$. A shape $\bar S_{jkk} = \Sigma_{kk}\,\mathrm{sfac}_{jkk}\,p_{jk}^{\gamma_k}$
+  ($\gamma_k$ profiled) fits claim-count incurred noise to 1.5\%.
+\end{result}
+\use Several layers of one cover: estimate $\sigma_{kl}$ with the per-pair count before blending them jointly (ignoring it costs up to 35\%). On claim-count incurred: test persistence (the lag-one correlation of a month's within residuals against its null mean $-\sum\sqrt{v_tv_{t+1}}/V/(n-1)$), and if it fails fit $\Sigma$ across months with the power shape, which halves every fit's error (Findings 84, 85, 87; numerical, \texttt{app/slices.js}, no Lean).
+\begin{caveat}
+  The within-month noise is 17--180 times too small when increments in a month are driven by the same reported claims (case reserves). The across fit is identified only when noise is not small next to $\Lambda$ (forced on a default draw it loses 4--10 times) and belongs behind the persistence test. Its first-order price (Finding 86: $\mathrm{Cov}(\hat\sigma)$ from $\Gamma_{jk} = \delta_{jk}G_j - \pi_jG_j - \pi_kG_k + \sum\pi_l^2G_l$ and the cross term with $\hat\Lambda$) overstates the cost 2.5--4 times at $J = 18$ because $\hat\Lambda$ is clipped; the power shape's price is not covered.
 \end{caveat}
 
 \begin{result}[The price of fitted layer moments]\label{res:layerPrice}
@@ -3100,6 +3125,10 @@ which has the details. The paper explains each where it belongs.
   \item[{83. A triangle's slices: the chain ladder is a Bühlmann--Straub mean over development months.}] Per slice the increments over their volumes $w_jp_{tk}$ estimate the month's ultimate per volume with noise $\sigma_k^2/(w_jp_{tk})$; their weighted mean is the chain ladder, and the months are the cohorts of a multivariate B\&S model with per-cohort noise $\bar S_j$. $\hat\sigma_k^2$ and $\hat\Lambda$ (any weights $\pi$) are unbiased for given pattern (Result~\ref{res:sliceEstimation}); the break-even $J^\ast$ for split / per cover / joint is numerical (\texttt{app/slices.js}).
   \lean{Credibility.SliceEstimation.Slices.sigmaHat_unbiased}
   \lean{Credibility.SliceEstimation.Slices.lambdaHat_unbiased}
+  \item[{84. A cover's layers share noise: estimate it with the per-pair count, and distrust within-month noise on claim-count data.}] Cross terms of the slice noise $\bar S_{j,kl} = \sigma_{kl}\sum_t\sqrt{\Delta p_{tk}\Delta p_{tl}}/(w_jp_{jk}p_{jl})$ with $\mathbb E = (n_j - 2 + R^2/(V_kV_l))\sigma_{kl}$ (Result~\ref{res:sliceNoise}). Ignoring them costs per cover 132 vs 114\% of the joint floor at $\rho = 0.5$, 196 vs 127 at $\rho = 0.8$; on claim-count (coupled) data the within-month noise is 17--180 times too small (simulation, no Lean).
+  \item[{85. Persistence test and across-month noise.}] $\mathbb E[e_{ja}e_{jb}] = \Lambda_{ab}c_j + \Sigma_{ab}g_j$ identifies the noise scale from the spread across accident months, but only when noise is not small next to $\Lambda$; switch to it on a lag-one persistence $z > 2$ (false alarms 1--2\%). Coupled draw: from 98--100\% to 0.3--4\% of the chain ladder's error (simulation, no Lean).
+  \item[{86. The across-month noise fit has a price, and first order overstates it.}] $\mathrm{Cov}(\hat\sigma)$ and its cross term with $\hat\Lambda$ are exact to first order (ratio 1.01--1.27 to Monte Carlo at $J \ge 300$) but at $J = 18$ they overstate the excess 2.5--4 times, since $\hat\Lambda$ is clipped at $0$; the ranking (split cheapest) holds (simulation, no Lean).
+  \item[{87. A power shape over maturity for the across noise.}] Actual noise times $w_jp_{jk}$ is $\propto p_{jk}^{\gamma_k}$ to 1.5\% ($\gamma = 0.33$ to $0.81$); fitting $\gamma_k$ halves every fit's error on the coupled draw (0.24/0.27/0.27 to 0.11/0.14/0.15, split/cover/joint) and brings split within 10--60\% of Cape Cod. Forced on where the volume shape is right it loses 2--3 times: keep it behind the persistence test (simulation, no Lean).
   \item[{88. A standard error for every ultimate.}] In the additive model the blend's error is $(1-Z)^2(1-p)^2\tau^2 + Z^2((1-p)/p)^2\sigma^2 + \sigma_V^2$ (Result~\ref{res:ultErr}), and one delta method gives parameter error and the correlation between years (Result~\ref{res:ultSE}). Calibrated within one segment (coverage 64--69\% for $\pm1$ SE), too small on a slice mixing segments with independent shocks (41--49\%) and about 1.8 times too small on CAS paid (simulation, S136).
   \lean{Credibility.Benktander.errVar_noise_add}
   \item[{89. Estimated ultimates as pricing data: chain ladder enters with volume $w\cdot p$.}] BF and Benktander are recodes of it; BF fed with its SE shrinks twice. Treating ultimates as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best MSE with known parameters; fitted, or with persistent year effects, the order is not general (Results~\ref{res:ultCL}, \ref{res:ultBF}; S137--S138).
@@ -3136,6 +3165,11 @@ which has the details. The paper explains each where it belongs.
   \item[{97. The delta-method covariance of ultimates needs uncorrelated targets across years.}] For affine estimators the exact covariance is $g_s^{\mathsf T}\Sigma g_t - g_s^{\mathsf T}c_t - g_t^{\mathsf T}c_s + \cov(T_s, T_t)$; Result~\ref{res:ultSE}'s $[s = t]\Var T_s$ is right only if different years' targets are uncorrelated. Counterexample: $g_s = g_t = 0$, $T_s = T_t = F$: the covariance is $\Var F$, the formula $0$. With a factor common to accident years (Findings 88, 90, 91) the missing term is what S136 saw on CAS paid. The first order for nonlinear estimators is not proved.
   \lean{Credibility.UltimateSE.cov_err_affine}
   \lean{Credibility.UltimateSE.cov_err_affine_of_uncorr}
+  \item[{101. Selection-adjusted between sum of squares: unbiased for the signal; $\hat Z_G$ is not.}] For any data-chosen cut and independent noise of mean $0$, variance $\sigma^2/w_j$ (any law), $E[B^* - \sigma^2(\mathrm{df} - 1)]$ is the signal, $\mathrm{df} = \sum_jw_jE[g_j\varepsilon_j]/\sigma^2$; a fixed cut has $\mathrm{df} = 2$. The ratio $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^*$ satisfies $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df} - 1))$ when $1/B^*$ is integrable and has no mean for a fixed cut under normal noise; $\max(0, \hat Z_G)$ has null mean $\approx 0.151$ (Result~\ref{res:cutDf}; the $0.151$ and a bootstrapped $\mathrm{df}$ are numerical).
+  \lean{Credibility.CutCurse.integral_cutGain_sub_df}
+  \lean{Credibility.CutCurse.cutDf_const}
+  \lean{Credibility.CutCurse.integral_adjGroupCred_le}
+  \lean{Credibility.CutCurse.not_integrable_adjGroupCred_of_normal}
   \item[{102. A total's plug-in price needs the gate on the fitted weights, or a floor on $\hat K$.}] For $t = \sum_jv_j\mu_j$ the excess is exactly $\hat g^{\mathsf T}Q\hat g \le \hat g^{\mathsf T}K^{-1}\hat g$, $\hat g = \Delta K\hat\ell_v - \Delta\ell_v$ (Result~\ref{res:totalGate}); the same bound with $\ell^*_v$ is first order only (counterexample $J = 2$: excess $40.5$ against $0.81$). With $\hat K \succeq (1 - \varepsilon)K$ it holds exactly with factor $(1 - \varepsilon)^{-2}$ (Result~\ref{res:totalGateTrue}); norm forms in Results~\ref{res:totalNorm}, \ref{res:totalNormL}; all sharp.
   \lean{Credibility.Core.predMse_totalWeight_sub_le}
   \lean{Credibility.Core.predMse_totalWeight_sub_le_of_ge}
