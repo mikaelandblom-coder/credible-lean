@@ -414,9 +414,23 @@ these two covariances.
   Cauchy--Schwarz inequality that actual covariances satisfy.)
 \end{proof}
 
+\begin{corollary}[A flat error curve at $g = 0$]\label{cor:errVar_eq_of_gap_eq_zero}
+  \lean{Credibility.BlendMoments.errVar_eq_of_gap_eq_zero}
+  \leanok
+  \uses{def:errVar}
+  Under the hypotheses of Theorem~\ref{thm:blend_mse}, if $g = 0$ then $E(z) = E(0)$ for every $z$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:blend_mse, lem:variance_blend_sub_of_variance_sub_eq_zero}
+  By Theorem~\ref{thm:blend_mse}, $E(z)$ is the variance of the mean-zero error $zX + (1-z)Y - Z$, and
+  $\Var(X - Y) = g = 0$; Lemma~\ref{lem:variance_blend_sub_of_variance_sub_eq_zero}.
+\end{proof}
+
 \begin{theorem}[All weight on one cohort]\label{thm:portEst_of_glsWeight_eq_single}
   \lean{Credibility.Core.portEst_of_glsWeight_eq_single, Credibility.Core.blend_of_glsWeight_eq_single}
   \leanok
+  \uses{def:Core_Estimates, def:glsWeight}
   If $b = e_j$ (by Theorem~\ref{thm:Core_gap_eq_zero_iff} the case $g_j = 0$), then
   $\hmu = \hmu_j$ and $z\hmu_j + (1 - z)\hmu = \hmu_j$ for every $z$, for any estimates.
 \end{theorem}

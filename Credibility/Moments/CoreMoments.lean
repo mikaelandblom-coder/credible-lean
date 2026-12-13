@@ -93,6 +93,33 @@ theorem variance_blend_sub_of_variance_sub_eq_zero {P : Measure Ω} [IsProbabili
   rw [variance_congr hcongr, variance_add_const (hB.aestronglyMeasurable.sub hY)]
   rfl
 
+/-- …so for estimates and a target that have the moments `m`, `g = 0` makes eq. (6) flat:
+`m.errVar z = m.errVar 0` for every `z`. -/
+theorem BlendMoments.errVar_eq_of_gap_eq_zero {P : Measure Ω} [IsProbabilityMeasure P]
+    (m : BlendMoments) {X Y Z : Ω → ℝ} (hX : MemLp X 2 P) (hY : MemLp Y 2 P) (hZ : MemLp Z 2 P)
+    {μ : ℝ} (hXm : P[X] = μ) (hYm : P[Y] = μ) (hZm : P[Z] = μ)
+    (h1 : Var[X; P] = m.varCohort) (h2 : Var[Y; P] = m.varPortfolio)
+    (h3 : Var[Z; P] = m.varTarget) (h4 : cov[X, Y; P] = m.covEst)
+    (h5 : cov[X, Z; P] = m.covCohortTarget) (h6 : cov[Y, Z; P] = m.covPortfolioTarget)
+    (hg : m.gap = 0) (z : ℝ) : m.errVar z = m.errVar 0 := by
+  -- The blend error has mean zero, so its mean square is its variance.
+  have hmse : ∀ z, m.errVar z = Var[fun ω => z * X ω + (1 - z) * Y ω - Z ω; P] := fun z => by
+    have hXi : Integrable (fun ω => z * X ω) P := (hX.const_mul z).integrable one_le_two
+    have hYi : Integrable (fun ω => (1 - z) * Y ω) P := (hY.const_mul (1 - z)).integrable one_le_two
+    have hint : P[fun ω => z * X ω + (1 - z) * Y ω - Z ω] = 0 := by
+      rw [integral_sub (f := fun ω => z * X ω + (1 - z) * Y ω) (hXi.add hYi)
+          (hZ.integrable one_le_two), integral_add hXi hYi,
+        integral_const_mul, integral_const_mul, hXm, hYm, hZm]
+      ring
+    have hD : AEMeasurable (fun ω => z * X ω + (1 - z) * Y ω - Z ω) P :=
+      ((hX.aemeasurable.const_mul z).add (hY.aemeasurable.const_mul (1 - z))).sub hZ.aemeasurable
+    rw [variance_of_integral_eq_zero hD hint]
+    exact (m.integral_sq_blend_sub hX hY hZ hXm hYm hZm h1 h2 h3 h4 h5 h6 z).symm
+  have hgap : Var[X - Y; P] = 0 := by
+    rw [variance_sub hX hY, h1, h2, h4, ← hg, BlendMoments.gap]; ring
+  rw [hmse, hmse, variance_blend_sub_of_variance_sub_eq_zero hX hY hZ.aestronglyMeasurable hgap,
+    variance_blend_sub_of_variance_sub_eq_zero hX hY hZ.aestronglyMeasurable hgap]
+
 namespace Core
 
 variable {J : Type*}

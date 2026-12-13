@@ -69,7 +69,8 @@ which Appendix A does not list for §§3–8.
   `g = 0 ⇒ E(z) = E(0)`, which needs Cauchy–Schwarz on actual covariances and is false for
   arbitrary numbers. No listed declaration covers the `g = 0` sentence.
 - *Closed 2026-12-13:* `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²`);
-  `variance_blend_sub_of_variance_sub_eq_zero` (`CoreMoments.lean`, the `g = 0` case, for random variables).
+  `variance_blend_sub_of_variance_sub_eq_zero`, `BlendMoments.errVar_eq_of_gap_eq_zero` (`CoreMoments.lean`,
+  the `g = 0` case, for random variables).
 
 ### 5. Thm 4.2 best factor — article-stronger
 - `Core.gap_eq` (`Core/Core.lean:76`): `g = τ² + vⱼ − s²`; `Core.bestZ_eq` (`:81`): eq. (26);
