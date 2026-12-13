@@ -84,6 +84,16 @@ The weekly limit is the constraint; spend Opus where it pays.
 - **Sonnet**: everything else: docs and catch-ups, app/JS, studies, literature
   notes, routine Lean (corollaries, `simpa using`, statement plumbing,
   blueprint bookkeeping), refactors following an agreed plan.
+- Prompts for an Opus task state the problem, not the solution (owner,
+  2026-12-13). A Sonnet chat hasn't done the deep thinking, so its prompt for
+  Opus gives the goal, where it lives (file, declaration, Finding, plan step) and
+  the facts it checked (by `lake build`, `#check`, a run). It does not prescribe a
+  statement form, proof route, lemma names, file placement or diagnosis; if it has
+  an idea, it adds it as one line marked "unverified idea; approach is yours". If a
+  plan file covers the work (`studies/PLAN-*.md`, `notes/roadmap.md`, a note), the
+  prompt points to its step instead of restating it. An Opus chat that ends a
+  thread with a plan file leaves that file's next step written as goal, open
+  questions and its own suggested approach, so the plan comes from Opus.
 - On Sonnet, when the task turns out to need Opus (a proof stuck after about
   three real attempts, a statement whose truth is unclear, a new derivation),
   stop and say so: commit what works, then give a next-chat prompt with
