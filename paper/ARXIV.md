@@ -42,13 +42,13 @@ Leave out anything only the repo's build uses (plasTeX config, check scripts).
 - **Title:** the article's own (not the paper's; independent titles, no "Part I", triage F).
 - **Authors:** M. Andblom (no affiliation: "Independent researcher"). No AI as author
   (arXiv policy, below).
-- **Primary category:** `q-fin.RM` (Risk Management), which is where actuarial pricing and
+- **Primary category (decided, owner, 2026-12-13): `q-fin.RM` primary, `math.ST` as cross-list.** `q-fin.RM` (Risk Management) is where actuarial pricing and
   reserving work usually goes (owner's lean). The paper's statistics could also justify
   `math.ST` (an alias of `stat.TH`) as primary, since the core is a statement about
   best linear predictors from second moments; the moderators move a paper if they
   disagree. Recommendation: `q-fin.RM`, because the readers who want it (actuaries, risk
   people) follow that list and the data sets are insurance data.
-- **Cross-lists:** `math.ST` or `stat.AP` (pick one or two; `stat.ME` fits the estimation
+- **Cross-lists:** `math.ST` (decided); optionally also `stat.AP` (pick one or two in all; `stat.ME` fits the estimation
   sections), and optionally `cs.LO` for the Lean formalization (only a cross-list; as a
   primary it would be judged as logic). Two or three at most.
 - **MSC class:** 62P05 (applications of statistics to actuarial science and financial

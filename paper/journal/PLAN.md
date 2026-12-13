@@ -108,7 +108,7 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 
 ## Open questions for the owner
 
-1. **arXiv primary category:** q-fin.RM (recommended) or math.ST, the other as cross-list.
+1. ~~**arXiv primary category**~~ Decided (owner, 2026-12-13): **q-fin.RM** primary, **math.ST** as cross-list.
 2. **A credibility expert to check the novelty claims** (review A4), if one can be found.
 
 ## Steps
@@ -116,7 +116,7 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 1. Plan (this file) — owner approves or edits.
 2. Introduction drafted in `article.tex` (done 2026-12-13, as a first draft), with the
    section skeleton, the AI statement and references for the introduction.
-3. §§2–4 and their proofs (Sonnet: transcription from the blueprint and the paper).
+3. §§2–4 and their proofs (Sonnet: transcription from the blueprint and the paper). **Done 2026-12-13**: all proofs in the main text (none moved to Appendix A); also in §4: the BLUP lemma (needed for the proposition on ignoring correlation, reused in §6), the three-cohort converse with its proof, the two-cohort and common-shock cases as one corollary.
 4. §§5–7 and their proofs (Sonnet; Opus only if a proof needs re-deriving).
 5. §§8–10, Appendix B (Sonnet).
 6. Abstract (≤ 1920 characters, for arXiv too) and a read-through against `ARXIV.md` §1.

@@ -19,6 +19,8 @@
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\cov}{\operatorname{cov}}
 \newcommand{\one}{\mathbf 1}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\diag}{\operatorname{diag}}
 \newcommand{\todo}[1]{\par\noindent\textit{[To be written: #1]}\par}
 
 \theoremstyle{plain}
@@ -110,7 +112,7 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
       z_j = \frac{(1 - b_j)\,\tau^2}{\tau^2 + v_j - s^2},
     \end{equation}
     and B\"uhlmann--Straub is the case of diagonal $K$
-    (Theorem~\ref{thm:z}). With two cohorts and noise correlation $\rho$,
+    (Theorem~\ref{thm:z} and Corollary~\ref{cor:special}). With two cohorts and noise correlation $\rho$,
     $z_1 > 1$ exactly when $\sigma_1 < \rho\,\sigma_2$, below a singularity
     whose location we give; the condition does not involve $\tau^2$. Past the
     singularity $z_1$ is negative, yet the blend itself varies smoothly through
@@ -241,21 +243,427 @@ Appendix~\ref{app:proofs}.
 
 % ===========================================================================
 \section{The model and the matrix \texorpdfstring{$K$}{K}}\label{sec:model}
-\todo{model, assumptions, $K = L + N$, $K \succ 0$ if $\tau^2 > 0$ and $(\rho_{ij}) \succeq 0$; remarks on $J \ge 2$, semidefinite versus definite, and existence of the moments (PLAN.md, section 2).}
 
+A portfolio has $J$ cohorts (rating classes, regions, payment cards), each observed in $T$
+periods. Write $\mu_{jt}$ for the observed key ratio of cohort $j$ in period $t$, for
+instance the loss cost per exposure. The model (thesis eq.~(15)) is
+\begin{equation}\label{eq:model}
+  \mu_{jt} = \mu_j + \sigma_{jt}\,\varepsilon_{jt}, \qquad \mu_j = \mu + \tau\,\eta_j ,
+\end{equation}
+with the following assumptions.
+\begin{description}
+  \item[(M1)] The cohort effects $\eta_j$ and the noise terms $\varepsilon_{jt}$ have mean $0$
+    and variance $1$. The $\eta_j$ are uncorrelated with one another and with every
+    $\varepsilon_{it}$.
+  \item[(M2)] $\cov(\varepsilon_{it}, \varepsilon_{js}) = \rho_{ij}\,\delta_{ts}$, where
+    $\rho = (\rho_{ij})$ is a symmetric matrix with $\rho_{jj} = 1$ and $\delta$ is the
+    Kronecker delta. Noise is correlated across cohorts within a period and uncorrelated
+    across periods.
+  \item[(M3)] $\tau^2 > 0$ and $\sigma_{jt} > 0$ are given constants, and the overall level
+    $\mu$ is an unknown constant.
+\end{description}
+Nothing else is assumed: in particular no distribution, so every result below holds for
+any random variables with these first and second moments. The true level $\mu_j$ of
+cohort $j$ is the target; $\tau^2$ measures how much the levels differ, and
+$\sigma_{jt}\varepsilon_{jt}$ is what one period gets wrong, typically with
+$\sigma_{jt}^2 = \sigma^2/w_{jt}$ for a volume $w_{jt}$. The levels are uncorrelated,
+$\cov(\mu_i, \mu_j) = \tau^2\delta_{ij}$; all correlation between cohorts lives in the noise.
+Setting $\rho_{ij} = 0$ for $i \ne j$ gives the model of B\"uhlmann and Straub (1970), and
+Poon and Lu (2015) work with (M1)--(M3).
+
+\begin{remark}[The table must be a correlation matrix]\label{rem:rhopsd}
+  For $x \in \mathbb R^J$ the variance of $\sum_i x_i\varepsilon_{it}$ is $x^\top\rho\,x$,
+  so (M2) can hold for some random variables only if $\rho$ is positive semidefinite
+  ($\rho \succeq 0$). Conversely, if $\rho \succeq 0$ then $\varepsilon_t = \rho^{1/2}\xi_t$
+  with independent standard $\xi_t$ has the moments (M2). We assume $\rho \succeq 0$ from
+  now on.
+\end{remark}
+
+\paragraph{The estimates.}
+Cohort $j$ is estimated by a weighted average of its periods,
+$\hmu_j = \sum_t a_{jt}\mu_{jt}$ with $\sum_t a_{jt} = 1$ (thesis eq.~(17)), so that
+$\mathrm E\,\hmu_j = \mu$; Section~\ref{sec:weights} shows which weights $a_{jt}$ are best.
+Put
+\[
+  \sigma_{ij}^2 = \sum_t a_{it}a_{jt}\,\sigma_{it}\sigma_{jt}, \qquad v_j = \sigma_{jj}^2
+\]
+(thesis eqs.~(18), (19)); $v_j = \sum_t a_{jt}^2\sigma_{jt}^2$ is the variance of the noise in
+$\hmu_j$. The quantity everything below is built from is the covariance matrix of the
+cohort estimates,
+\begin{equation}\label{eq:K}
+  K = (K_{ij}), \qquad K_{ij} = \cov(\hmu_i, \hmu_j).
+\end{equation}
+
+\begin{proposition}[The matrix $K$]\label{prop:K}
+  Under (M1)--(M3), $K = L + N$ with $L = \tau^2 I$ and $N_{ij} = \sigma_{ij}^2\rho_{ij}$, that is
+  \begin{equation}\label{eq:Kentries}
+    K_{ij} = \sigma_{ij}^2\,\rho_{ij} + \tau^2\delta_{ij}
+    \qquad(\text{thesis eq.~(21)}),
+  \end{equation}
+  so $K_{jj} = \tau^2 + v_j$. Moreover $\cov(\hmu_i, \mu_j) = \tau^2\delta_{ij}$. If
+  $\rho \succeq 0$, then $N \succeq 0$ and $K \succeq \tau^2 I$; in particular $K$ is positive definite.
+\end{proposition}
+\begin{proof}
+  By (M1)--(M2), $\cov(\mu_{it}, \mu_{js}) = \tau^2\delta_{ij} + \sigma_{it}\sigma_{js}\rho_{ij}\delta_{ts}$.
+  Summing against $a_{it}a_{js}$,
+  \begin{align*}
+    K_{ij} &= \tau^2\delta_{ij}\Bigl(\sum_t a_{it}\Bigr)\Bigl(\sum_s a_{js}\Bigr)
+      + \rho_{ij}\sum_t a_{it}a_{jt}\,\sigma_{it}\sigma_{jt}
+      = \tau^2\delta_{ij} + \sigma_{ij}^2\rho_{ij}.
+  \end{align*}
+  Likewise $\cov(\hmu_i, \mu_j) = \cov(\mu_i, \mu_j) = \tau^2\delta_{ij}$, because the noise is
+  uncorrelated with the cohort effects. For $x \in \mathbb R^J$ let $y_t \in \mathbb R^J$ have
+  entries $(y_t)_j = a_{jt}\sigma_{jt}x_j$. Then
+  \[
+    x^\top K x = \tau^2\lVert x\rVert^2 + \sum_t y_t^\top\rho\,y_t \;\ge\; \tau^2\lVert x\rVert^2 ,
+  \]
+  since each $y_t^\top\rho\,y_t \ge 0$.
+\end{proof}
+
+\begin{remark}\label{rem:K}
+  (i) The thesis states, after eq.~(20), that $K$ is positive definite because it is a
+  covariance matrix. A covariance matrix is only positive semidefinite; here strictness
+  comes from $\tau^2 > 0$ together with $\rho \succeq 0$, the hypothesis of
+  Proposition~\ref{prop:K}.
+  (ii) The sections below use only that the $\hmu_i$ have the common mean $\mu$,
+  a covariance matrix $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, and
+  $\cov(\hmu_i, \mu_j) = \tau^2\delta_{ij}$. Other models (cohorts observed in different periods,
+  shared group levels) change $N$ or $L$ but give a matrix of the same kind.
+\end{remark}
+
+% ---------------------------------------------------------------------------
 \section{Weights}\label{sec:weights}
-\todo{inverse-variance weights within a cohort; GLS weights; $Kb = s^2\one$; negative weights (PLAN.md, section 3).}
 
+Two averages come before any blending: a cohort's periods into $\hmu_j$, and the cohorts
+into a portfolio estimate $\hmu$. Any weights summing to one give an unbiased estimate;
+the question is which give the most precise one.
+
+\paragraph{Within a cohort.}
+Within cohort $j$ the noise of different periods is uncorrelated, so for weights $c_t$ with
+$\sum_t c_t = 1$ the estimate $\sum_t c_t\mu_{jt}$ has error $\sum_t c_t\sigma_{jt}\varepsilon_{jt}$,
+of variance $\sum_t c_t^2\sigma_{jt}^2$.
+
+\begin{lemma}[Inverse-variance weights]\label{lem:invvar}
+  Let $a_{jt} = \sigma_{jt}^{-2}\big/\sum_s\sigma_{js}^{-2}$ (thesis eq.~(23)). For every
+  $c$ with $\sum_t c_t = 1$,
+  $\sum_t c_t^2\sigma_{jt}^2 \ge \sum_t a_{jt}^2\sigma_{jt}^2 = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$,
+  with equality only for $c = a_{j\cdot}$.
+\end{lemma}
+\begin{proof}
+  Put $S = \sum_s\sigma_{js}^{-2}$; then $a_{jt}\sigma_{jt}^2 = 1/S$ for every $t$. Hence
+  \[
+    0 \le \sum_t (c_t - a_{jt})^2\sigma_{jt}^2
+      = \sum_t c_t^2\sigma_{jt}^2 - \frac{2}{S}\sum_t c_t + \sum_t a_{jt}^2\sigma_{jt}^2
+      = \sum_t c_t^2\sigma_{jt}^2 - \frac1S ,
+  \]
+  and $\sum_t a_{jt}^2\sigma_{jt}^2 = 1/S$. Equality forces $c_t = a_{jt}$ since $\sigma_{jt} > 0$.
+\end{proof}
+
+From now on $a_{jt}$ are these weights, so $v_j = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$. A period
+with twice the volume counts twice; for $\sigma_{jt}^2 = \sigma^2/w_{jt}$ the estimate is the
+volume-weighted mean and $v_j = \sigma^2/w_{j*}$ with $w_{j*} = \sum_t w_{jt}$, as in
+B\"uhlmann--Straub. Correlation between cohorts does not change the within-cohort weights.
+
+\paragraph{Across cohorts.}
+The estimates $\hmu_j$ are correlated, so their weights come from $K$. Let $\one$ be the vector
+of ones and $e_j$ the $j$th unit vector.
+
+\begin{theorem}[GLS weights]\label{thm:gls}
+  Let $K \succ 0$. Put $s^2 = 1/(\one^\top K^{-1}\one)$ and
+  \begin{equation}\label{eq:gls}
+    b = s^2\,K^{-1}\one, \qquad \hmu = \sum_j b_j\hmu_j
+    \qquad(\text{thesis eqs.~(24), (25)}).
+  \end{equation}
+  Then $\sum_j b_j = 1$ and $Kb = s^2\one$: every cohort estimate has the same covariance
+  with $\hmu$, namely $\cov(\hmu_i, \hmu) = s^2 = \Var(\hmu)$. For every $c \in \mathbb R^J$
+  with $\sum_j c_j = 1$,
+  \[
+    \Var\Bigl(\sum_j c_j\hmu_j\Bigr) = c^\top K c = s^2 + (c - b)^\top K (c - b) \;\ge\; s^2 ,
+  \]
+  with equality only for $c = b$.
+\end{theorem}
+\begin{proof}
+  $K^{-1} \succ 0$ gives $\one^\top K^{-1}\one > 0$, so $s^2$ and $b$ are defined. Then
+  $Kb = s^2\one$ and $\sum_j b_j = s^2\,\one^\top K^{-1}\one = 1$. Hence $b^\top Kb = s^2\sum_j b_j = s^2$
+  and, for $\sum_j c_j = 1$, $c^\top Kb = s^2$. Expanding,
+  $(c - b)^\top K(c - b) = c^\top Kc - 2s^2 + s^2$. The last claim holds because $K \succ 0$.
+\end{proof}
+
+The portfolio estimate $\hmu$ is thus the generalized least squares (GLS) estimate of the
+overall level, and in finance the global minimum-variance portfolio of assets with
+covariance $K$. Its weights are not exposure weights.
+
+\begin{remark}[What the weights look like]\label{rem:weights}
+  Without correlation $K$ is diagonal and $b_j \propto 1/(\tau^2 + v_j)$. The term $\tau^2$
+  keeps a very large cohort from taking over the portfolio: even a cohort measured without
+  noise tells about its own level $\mu_j$, a typical $\tau$ away from $\mu$. With correlation,
+  a cohort that moves with many others gets less weight than its precision alone earns,
+  since much of what it says the others already say, and weights can turn negative: the
+  estimate then uses one cohort to cancel noise it shares with another, as a hedge does.
+  Negative weights are optimal for the true $K$ and squared error; they are not
+  necessarily stable when $K$ is estimated, which is why estimation (Section~\ref{sec:estimation})
+  matters, and they can be hard to explain in a tariff.
+\end{remark}
+
+% ---------------------------------------------------------------------------
 \section{The best credibility factor}\label{sec:factor}
-\todo{vertex form; Theorem~\ref{thm:z}; diagonal $K$, two cohorts, equal covariances (PLAN.md, section 4).}
+
+Fix a cohort $j$ and form the blend $\hmu_j^{\,b}(z) = z\,\hmu_j + (1 - z)\,\hmu$ of
+eq.~\eqref{eq:blend}, with $\hmu$ the GLS estimate. It has mean $\mu = \mathrm E\,\mu_j$, so it
+is unbiased for the target, and we call
+\[
+  E_j(z) = \Var\bigl(\hmu_j^{\,b}(z) - \mu_j\bigr)
+\]
+its mean squared error. The best factor minimizes $E_j$. The first lemma holds for any three
+random variables and is the quadratic that governs the choice of $z$.
+
+\begin{lemma}[Vertex form; thesis eqs.~(6), (7)]\label{lem:vertex}
+  Let $A$, $B$, $Y$ have finite second moments, and put $E(z) = \Var(zA + (1 - z)B - Y)$ and
+  $g = \Var(A - B)$. If $g > 0$ then, for all $z$,
+  \[
+    E(z) = E(z^*) + g\,(z - z^*)^2, \qquad
+    z^* = \frac{\cov(A - B,\, Y - B)}{g}, \qquad E(z^*) = E(0) - g\,z^{*2}.
+  \]
+  So $z^*$ is the unique minimizer. If $g = 0$, then $E(z) = E(0)$ for all $z$.
+\end{lemma}
+\begin{proof}
+  $E(z) = \Var\bigl((B - Y) + z(A - B)\bigr) = \Var(B - Y) - 2z\,\cov(A - B, Y - B) + z^2 g
+  = E(0) - g z^{*2} + g(z - z^*)^2$. At $z = 0$ this reads $E(0) = E(z^*) + g z^{*2}$.
+  If $g = 0$ the covariance term vanishes too (Cauchy--Schwarz) and $E(z) = E(0)$.
+\end{proof}
 
 \begin{theorem}[The best factor for any $K$]\label{thm:z}
-  \todo{statement and proof (PLAN.md, Thm A).}
+  Assume (M1)--(M3) with $\rho \succeq 0$, so that $K \succ 0$, and let $b$, $s^2$ be the GLS
+  weights and variance of \eqref{eq:gls}. For a cohort $j$ put
+  $g_j = \tau^2 + v_j - s^2$.
+  \begin{enumerate}
+    \item[(i)] $g_j = \Var(\hmu_j - \hmu) = (e_j - b)^\top K(e_j - b) \ge 0$, and $g_j = 0$ if
+      and only if $b = e_j$.
+    \item[(ii)] If $b \ne e_j$, the blend's error is
+      $E_j(z) = E_j(z_j) + g_j(z - z_j)^2$ with the unique best factor
+      \begin{equation}\label{eq:zj}
+        z_j = \frac{(1 - b_j)\,\tau^2}{\tau^2 + v_j - s^2}
+        = \frac{\cov(\hmu_j - \hmu,\ \mu_j)}{\Var(\hmu_j - \hmu)}
+        \qquad(\text{thesis eq.~(26)}),
+      \end{equation}
+      and its error is $E_j(z_j) = s^2 + \tau^2 - 2b_j\tau^2 - (1 - b_j)^2\tau^4/g_j$.
+    \item[(iii)] If $b = e_j$, then $\hmu = \hmu_j$ almost surely and every $z$ gives the same
+      blend.
+  \end{enumerate}
 \end{theorem}
+\begin{proof}
+  The moments are $\Var\hmu_j = \tau^2 + v_j$, $\Var\hmu = s^2$, $\cov(\hmu_j, \hmu) = (Kb)_j = s^2$
+  (Theorem~\ref{thm:gls}), $\cov(\hmu_j, \mu_j) = \tau^2$ and
+  $\cov(\hmu, \mu_j) = \sum_i b_i\,\tau^2\delta_{ij} = b_j\tau^2$ (Proposition~\ref{prop:K}).
+  (i) $\Var(\hmu_j - \hmu) = \tau^2 + v_j - 2s^2 + s^2 = g_j$. Also
+  $(e_j - b)^\top K(e_j - b) = K_{jj} - 2(Kb)_j + b^\top Kb = \tau^2 + v_j - 2s^2 + s^2$, which is
+  $\ge 0$ and vanishes only for $e_j - b = 0$ because $K \succ 0$.
+  (ii) Apply Lemma~\ref{lem:vertex} with $A = \hmu_j$, $B = \hmu$, $Y = \mu_j$. Since
+  $\cov(\hmu_j - \hmu, \hmu) = s^2 - s^2 = 0$,
+  $z^* = \cov(\hmu_j - \hmu, \mu_j)/g_j = (\tau^2 - b_j\tau^2)/g_j$.
+  Finally $E_j(0) = \Var(\hmu - \mu_j) = s^2 - 2b_j\tau^2 + \tau^2$ and
+  $g_jz_j^2 = (1 - b_j)^2\tau^4/g_j$.
+  (iii) Here $\Var(\hmu_j - \hmu) = g_j = 0$ and both have mean $\mu$.
+\end{proof}
+
+\begin{remark}\label{rem:zreg}
+  Formula \eqref{eq:zj} is the regression coefficient of the target on the gap $\hmu_j - \hmu$.
+  Its numerator is the real part of the gap, the cohort's own effect minus the share $b_j$ of it
+  already inside $\hmu$, and its denominator is everything the gap varies by; that it is this
+  simple is the equal-covariance property of Theorem~\ref{thm:gls}. The proof uses about the target
+  only $\ell_i = \cov(\mu_j, \hmu_i)$ and gives $z_j = (\ell_j - b^\top\ell)/(K_{jj} - s^2)$; with
+  correlated levels, $\cov(\mu_i, \mu_j) = L_{ij}$, this is $(L_{jj} - (Lb)_j)/(K_{jj} - s^2)$.
+  The denominator vanishes exactly when $b = e_j$, a singularity taken up in
+  Section~\ref{sec:range}. With a single cohort $b = e_1$, so the factor needs $J \ge 2$.
+\end{remark}
+
+\subsection{Special cases}
+
+When $K$ can be inverted by hand the factors have closed forms, and the portfolio weights
+are the factors rescaled to sum to one.
+
+\begin{corollary}[Equal covariances]\label{cor:special}
+  Let $J \ge 2$, $K \succ 0$, $K_{jj} = \tau^2 + v_j$ and $K_{ij} = c$ for all $i \ne j$. Put
+  $d_j = \tau^2 + v_j - c$ and assume $d_j \ne 0$ for all $j$. Then $b \ne e_j$ for every $j$,
+  \[
+    b_j = \frac{1/d_j}{\sum_i 1/d_i}, \qquad s^2 = c + \Bigl(\sum_i 1/d_i\Bigr)^{-1}, \qquad
+    z_j = \frac{\tau^2}{d_j} = \frac{\tau^2}{\tau^2 + v_j - c},
+  \]
+  and consequently $b_j = z_j/z_*$ with $z_* = \sum_i z_i$.
+\end{corollary}
+\begin{proof}
+  Put $w_i = 1/d_i$ and $w_* = \sum_i w_i$. Since $K = \diag(d) + c\,\one\one^\top$,
+  $(Kw)_i = d_iw_i + c\,w_* = 1 + c\,w_*$, that is $Kw = (1 + c\,w_*)\one$. If $1 + c\,w_*$ were
+  $0$ then $Kw = 0$, so $w = 0$, which is false. Hence $K^{-1}\one = w/(1 + c\,w_*)$ and
+  $\one^\top K^{-1}\one = w_*/(1 + c\,w_*) > 0$, so $w_* \ne 0$, $b = w/w_*$ and
+  $s^2 = (1 + c\,w_*)/w_* = c + 1/w_*$. As $J \ge 2$ and $w_i \ne 0$, $b \ne e_j$.
+  Then $g_j = \tau^2 + v_j - s^2 = d_j - 1/w_* = (w_* - w_j)/(w_jw_*) > 0$ by
+  Theorem~\ref{thm:z}(i), so $w_* \ne w_j$ and \eqref{eq:zj} gives
+  $z_j = \tau^2\,\frac{w_* - w_j}{w_*}\cdot\frac{w_jw_*}{w_* - w_j} = \tau^2 w_j$.
+\end{proof}
+
+Three cases are contained in this corollary.
+\begin{itemize}
+  \item \emph{No correlation} ($c = 0$, $K$ diagonal): $z_j = \tau^2/(\tau^2 + v_j)$ and
+    $b_j \propto z_j$. With $\sigma_{jt}^2 = \sigma^2/w_{jt}$, $v_j = \sigma^2/w_{j*}$, and
+    \[
+      z_j = \frac{w_{j*}}{w_{j*} + \kappa}, \qquad \kappa = \frac{\sigma^2}{\tau^2},
+      \qquad b_j = \frac{z_j}{z_*},
+    \]
+    the factors and weights of B\"uhlmann and Straub (1970) (thesis eqs.~(28)--(30)),
+    recovered exactly. It needs $J \ge 2$.
+  \item \emph{Two cohorts.} Write $v_j = \sigma_j^2$ and $c = K_{12}$. If
+    neither cohort is at its singularity, $\tau^2 + \sigma_j^2 \ne c$, then
+    $z_1 = \tau^2/(\tau^2 + \sigma_1^2 - c)$ and $b_1 = z_1/(z_1 + z_2)$. Here $c = \sigma_1\sigma_2\rho$ with $\rho = \rho_{12}$ whenever the noise
+    levels of the two cohorts are proportional over time, for instance constant volumes
+    (thesis eq.~(32)); in general $c = \sigma_{12}^2\rho$ with $|\sigma_{12}^2| \le \sigma_1\sigma_2$ by
+    the Cauchy--Schwarz inequality. The factor is B\"uhlmann--Straub's with $\sigma_1^2$ replaced by
+    $\sigma_1^2 - c$: the noise cohort 1 shares with cohort 2 also sits in $\hmu$ and cancels in
+    the gap. The identity $b_1 = z_1/(z_1 + z_2)$ is not in the thesis; it says that any split of a
+    portfolio in two keeps the classical weight formula under correlation. For two cohorts the
+    excluded case $\tau^2 + \sigma_1^2 = c$ is exactly $b = e_1$, since
+    $K^{-1}\one \propto (K_{22} - c,\ K_{11} - c)$: there $\hmu = \hmu_1$ and the factor is singular
+    (Section~\ref{sec:range}).
+  \item \emph{A common shock} ($c$ the same for all pairs, such as inflation): subtract $c$ from
+    each cohort's noise variance and use the classical formulas.
+\end{itemize}
+
+\begin{remark}[Weights from factors beyond two cohorts]\label{rem:bz}
+  The rule $b_j = z_j/z_*$ is special. With $J = 3$, $\tau^2 = 1$ and $K = \bigl(\begin{smallmatrix} 2 & \frac12 & 0\\ \frac12 & 2 & 0\\ 0 & 0 & 2\end{smallmatrix}\bigr)$
+  (cohorts 1 and 2 correlated, cohort 3 independent) one finds $b = (4, 4, 5)/13$, $s^2 = 10/13$ and
+  $z = (9/16,\ 9/16,\ 1/2)$, so $z/z_* = (9, 9, 8)/26 \ne b = (8, 8, 10)/26$. For exactly three cohorts the
+  converse holds (Proposition~\ref{prop:converse}): if $b_j = z_j/z_*$ for all $j$ and all $b_j \ne 0$,
+  the covariances $K_{ij}$, $i \ne j$, are equal.
+\end{remark}
+
+\begin{proposition}[Three cohorts: the converse]\label{prop:converse}
+  Let $J = 3$, $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, and all $b_j \ne 0$. If
+  $b_j = z_j/z_*$ for every $j$, where $z_* = \sum_i z_i$ and $z_j$ is given by \eqref{eq:zj},
+  then $K_{ij} = c$ for all $i \ne j$, for one $c$.
+\end{proposition}
+\begin{proof}
+  Since all $b_j \ne 0$ and $J = 3$, $b \ne e_j$ and \eqref{eq:zj} defines the $z_j$, with
+  $g_j > 0$. The hypothesis presupposes $z_* \ne 0$. Put $\lambda = \tau^2/z_* - s^2$.
+  The hypothesis $z_j = z_*b_j$ reads $(1 - b_j)\tau^2 = z_*b_j(K_{jj} - s^2)$, i.e.\
+  $(1 - b_j)\tau^2/z_* = b_j(K_{jj} - s^2)$. From $Kb = s^2\one$,
+  $\sum_{i \ne j}K_{ji}b_i = s^2 - K_{jj}b_j$, and $\sum_{i \ne j}b_i = 1 - b_j$, so
+  \[
+    \sum_{i \ne j}(K_{ji} + \lambda)\,b_i = s^2 + \lambda - b_j(K_{jj} + \lambda)
+    = \tau^2/z_* - b_j\bigl(K_{jj} - s^2 + \tau^2/z_*\bigr) = 0
+  \]
+  by the preceding relation. For $j = 1, 2, 3$ and $p = K_{12} + \lambda$, $q = K_{13} + \lambda$,
+  $r = K_{23} + \lambda$ this is the system $p\,b_2 + q\,b_3 = 0$, $p\,b_1 + r\,b_3 = 0$,
+  $q\,b_1 + r\,b_2 = 0$, whose determinant is $-2b_1b_2b_3 \ne 0$. So $p = q = r = 0$ and every
+  off-diagonal $K_{ij}$ equals $-\lambda$.
+\end{proof}
+
+\subsection{What ignoring the correlation costs}
+
+Applying B\"uhlmann--Straub to cohorts that are in fact correlated is not just a blend with the
+wrong factors: it is the best linear predictor of a wrong model, the one with the same diagonal
+and zeros elsewhere. We measure the loss with the true parameters. For weights $d \in \mathbb R^J$
+the predictor $\sum_i d_i\hmu_i$ of $\mu_j$ has error variance (the mean squared error when $\sum_id_i = 1$)
+\[
+  \mse_j(d) = \Var\Bigl(\sum_i d_i\hmu_i - \mu_j\Bigr) = d^\top K d - 2\tau^2 d_j + \tau^2 ,
+\]
+by Proposition~\ref{prop:K}. Write $\ell = \tau^2e_j$, so $\cov(\sum_i d_i\hmu_i, \mu_j) = d^\top\ell$.
+
+\begin{lemma}[The best linear unbiased predictor]\label{lem:blup}
+  Let $K \succ 0$ and define $d^* = K^{-1}\ell + (1 - \one^\top K^{-1}\ell)\,b$. Then
+  $\sum_i d^*_i = 1$ and $Kd^* - \ell = (1 - \one^\top K^{-1}\ell)\,s^2\one$ is a constant vector.
+  Consequently, for every $d$ with $\sum_i d_i = 1$,
+  \begin{equation}\label{eq:pyth}
+    \mse_j(d) = \mse_j(d^*) + (d - d^*)^\top K (d - d^*),
+  \end{equation}
+  so $d^*$ is the unique minimizer of $\mse_j$ among weights summing to one.
+\end{lemma}
+\begin{proof}
+  The first two claims follow from $\sum_ib_i = 1$ and $Kb = s^2\one$. For $h = d - d^*$ with
+  $\sum_ih_i = 0$, $\mse_j(d^* + h) = \mse_j(d^*) + 2h^\top(Kd^* - \ell) + h^\top Kh$, and the middle
+  term vanishes because $Kd^* - \ell$ is constant and $\one^\top h = 0$.
+\end{proof}
+
+This is the best linear unbiased predictor (BLUP; Goldberger 1962), whose properties
+Section~\ref{sec:blup} studies. For a diagonal working matrix
+$\tilde K = \diag(\tau^2 + v_i)$, Lemma~\ref{lem:blup} gives
+$\tilde d = \tilde z_je_j + (1 - \tilde z_j)\tilde b$ with $\tilde z_j = \tau^2/(\tau^2 + v_j)$ and
+$\tilde b_i \propto 1/(\tau^2 + v_i)$: this is the B\"uhlmann--Straub premium of
+Corollary~\ref{cor:special}. Its true error is $\mse_j(\tilde d)$; the error it states for itself is
+$\widetilde{\mse}_j(\tilde d)$, computed with $\tilde K$ in place of $K$.
+
+Let $N = K - \tau^2I$ be the noise covariance, $v_i = N_{ii} > 0$, and let
+$C_{ik} = N_{ik}/\sqrt{v_iv_k}$ be the correlation matrix of the noise in the cohort estimates.
+It equals $\rho$ when the noise levels of the cohorts are proportional over time (for example
+constant volumes), and in general $C_{ik} = \rho_{ik}\sigma_{ik}^2/\sqrt{v_iv_k}$. Let
+$\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda_{\min} \le 1 \le \lambda_{\max}$.
 
 \begin{proposition}[The cost of ignoring correlation]\label{prop:ignore}
-  \todo{statement and proof (PLAN.md, section 4).}
+  Let $K = \tau^2 I + N$ with $\tau^2 > 0$, $N \succeq 0$ with $v_i = N_{ii} > 0$, and
+  $\lambda_{\min} > 0$. Then for every cohort $j$:
+  \begin{enumerate}
+    \item[(a)] $\displaystyle \mse_j(d^*) \le \mse_j(\tilde d) \le
+      \frac{(\lambda_{\max} + \lambda_{\min})^2}{4\,\lambda_{\min}\lambda_{\max}}\,\mse_j(d^*)$.
+      In particular, if $\delta = \max(1 - \lambda_{\min}, \lambda_{\max} - 1) < 1$, the
+      factor is at most $1/(1 - \delta^2)$, whatever $\tau^2$ and the $v_i$.
+    \item[(b)] For every weight vector $d$,
+      $\lambda_{\min}\,\widetilde{\mse}_j(d) \le \mse_j(d) \le \lambda_{\max}\,\widetilde{\mse}_j(d)$.
+    \item[(c)] For two cohorts with noise correlation $r = C_{12}$ the factor in (a) is exactly
+      $1/(1 - r^2)$.
+  \end{enumerate}
 \end{proposition}
+\begin{proof}
+  Write $a = \lambda_{\min}$, $A = \lambda_{\max}$. If $A = a$ then $C = I$ and $\tilde d = d^*$, so
+  assume $A > a$. For $(d, t) \in \mathbb R^J \times \mathbb R$ let
+  $Q(d, t) = \Var(\sum_i d_i\hmu_i - t\mu_j) = d^\top Kd - 2t\tau^2d_j + t^2\tau^2$, and $\tilde Q$ the
+  same with $\tilde K$. Then
+  \[
+    Q(d, t) = \tau^2\bigl(\lVert d\rVert^2 - 2td_j + t^2\bigr) + d^\top Nd, \qquad
+    \tilde Q(d, t) = \tau^2\bigl(\lVert d\rVert^2 - 2td_j + t^2\bigr) + \sum_iv_id_i^2 ,
+  \]
+  and $\lVert d\rVert^2 - 2td_j + t^2 \ge (d_j - t)^2 \ge 0$. With $x_i = \sqrt{v_i}\,d_i$,
+  $d^\top Nd = x^\top Cx \in [a, A]\,\lVert x\rVert^2 = [a, A]\sum_iv_id_i^2$. As $a \le 1 \le A$,
+  \begin{equation}\label{eq:sandwich}
+    a\,\tilde Q(d, t) \le Q(d, t) \le A\,\tilde Q(d, t)\quad\text{for all } d, t .
+  \end{equation}
+  Taking $t = 1$ gives (b).
+
+  (a) The first inequality is Lemma~\ref{lem:blup}. For the second, let $h = \tilde d - d^*$, so $\sum_ih_i = 0$,
+  and $q = h^\top Kh$; by \eqref{eq:pyth}, $\mse_j(\tilde d) = \mse_j(d^*) + q$. By Lemma~\ref{lem:blup} for $K$
+  and for $\tilde K$ (whose best predictor is $\tilde d$), $Kd^* - \ell$ and $\tilde K\tilde d - \ell$ are constant
+  vectors, so $h^\top(Kd^* - \ell) = 0 = h^\top(\tilde K\tilde d - \ell)$ and $h^\top(K\tilde d - \ell) = q$.
+  Expanding the quadratic forms at $s\tilde d + uh$ with $t = s$, for all real $s$, $u$,
+  \[
+    Q(s\tilde d + uh, s) = s^2P + 2suq + u^2q, \qquad
+    \tilde Q(s\tilde d + uh, s) = s^2\tilde P + u^2\tilde q ,
+  \]
+  with $P = \mse_j(\tilde d)$, $\tilde P = \widetilde{\mse}_j(\tilde d)$ and $\tilde q = h^\top\tilde Kh$.
+  Put $X = 2suq$ and $S = s^2P + u^2q$. Then \eqref{eq:sandwich} at $(s, u)$ and at $(s, -u)$ gives
+  $S + X \le A\tilde Q$ and $a\tilde Q \le S - X$ (with $\tilde Q = s^2\tilde P + u^2\tilde q$), hence
+  $a(S + X) \le aA\tilde Q \le A(S - X)$, i.e.\ $(A + a)X \le (A - a)S$. Choose $s = A - a > 0$ and
+  $u = A + a$ and divide by $A - a$:
+  $2(A + a)^2q \le (A - a)^2P + (A + a)^2q$, that is $(A + a)^2q \le (A - a)^2P$. With
+  $P = \mse_j(d^*) + q$ this reads $4aA\,P \le (A + a)^2\mse_j(d^*)$, the second inequality.
+  The bound $1/(1 - \delta^2)$ follows because $(A + a)^2/(4aA) = (\kappa + 1)^2/(4\kappa)$ with
+  $\kappa = A/a$ increases in $\kappa \ge 1$, and $A/a \le (1 + \delta)/(1 - \delta)$, for which it equals $1/(1-\delta^2)$.
+
+  (c) The eigenvalues of $\bigl(\begin{smallmatrix}1 & r\\ r & 1\end{smallmatrix}\bigr)$ are $1 \pm |r|$, so
+  $(A + a)^2/(4aA) = 4/(4(1 - r^2))$.
+\end{proof}
+
+\begin{remark}[Efficiency and stated precision]\label{rem:ignore}
+  Part (a) is the classical inefficiency of least squares under a wrong covariance
+  (Kantorovich's inequality; Bloomfield and Watson 1975). With
+  $\epsilon = \lambda_{\max}/\lambda_{\min} - 1$, the spread of the correlation table, the loss is of order
+  $\epsilon^2$. Part (b)
+  says that the precision B\"uhlmann--Straub quotes for itself is wrong by up to
+  $\lambda_{\max} - 1$ or $1 - \lambda_{\min}$, which is of order $\epsilon$, first order in the correlation
+  (Stein 1999, Section~3.2). So with true parameters the premium survives the misspecification
+  better than its quoted standard error: at $r = 0.5$ the premium of two cohorts has at most $33\%$
+  more error than the best, while the stated error is only guaranteed to be within the factors
+  $0.5$ and $1.5$ of the truth. Both bounds are worst cases over $\tau^2$ and the $v_i$ and
+  concern true parameters; with estimated ones the comparison can turn
+  (Section~\ref{sec:estimation}).
+\end{remark}
 
 \section{When the factor leaves \texorpdfstring{$[0,1]$}{[0,1]}}\label{sec:range}
 \todo{two cohorts: $z_1 > 1$, the singularity, the sign flip, the smooth blend; Theorem~\ref{thm:c}; three cohorts; clipping (PLAN.md, section 5).}
@@ -335,6 +743,7 @@ and is asked to tell the author.
 \newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
 \bib{Andblom, M. (2023). Generalized B\"uhlmann--Straub credibility theory for correlated data. Master thesis 2023:2, Stockholm University.}
 \bib{Andblom, M. (2026). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version [to be fixed at submission], Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Bloomfield, P. and Watson, G. S. (1975). The inefficiency of least squares. \emph{Biometrika} 62(1), 121--128.}
 \bib{B\"uhlmann, H. (1967). Experience rating and credibility. \emph{ASTIN Bull.} 4(3), 199--207.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70.}
@@ -346,6 +755,7 @@ and is asked to tell the author.
 \bib{Huang, W. and Wu, X. (2015). Credibility models with dependence structure over risks and time horizon. \emph{J. Ind.\ Manag.\ Optim.} 11(2), 365--380.}
 \bib{Poon, J. (2013). Spatial cross-sectional credibility models with general dependence structure among risks. MSc project, Simon Fraser University.}
 \bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
+\bib{Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.} Springer.}
 \bib{The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381.}
 \bib{Wang, J., Fuller, W. A. and Qu, Y. (2008). Small area estimation under a restriction. \emph{Survey Methodology} 34(1), 29--36.}
 \bib{Zellner, A. (1962). An efficient method of estimating seemingly unrelated regressions and tests for aggregation bias. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 348--368.}
