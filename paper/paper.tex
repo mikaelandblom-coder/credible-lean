@@ -51,9 +51,12 @@
 \newcommand{\app}[1]{\href{\site/app/}{app: #1}}
 
 % --- The template of a topic (paper/outline.md): an opening sentence, the
-% idea in run-in paragraphs, and what to watch out for.
+% idea in run-in paragraphs, what to watch out for, and a See line.
 \newcommand{\oneline}{\par}
 \newcommand{\watch}{\paragraph{What to watch out for.}}
+% The See line: handbook, findings, files, thesis; set small so it does not interrupt the text.
+\newcommand{\see}[1]{\par\smallskip{\footnotesize\noindent\textbf{See.} #1\par}\smallskip}
+\newcommand{\notyet}[1]{\par\noindent\textit{Not yet written. Will cover: #1}\par}
 
 % Working title (owner to confirm: paper/outline.md, "Open choices").
 \title{Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean}
@@ -63,7 +66,9 @@
 % The version line: paper/version.tex, written by CI (date and commit of the
 % last change to this file). Changes are listed in paper/CHANGELOG.md.
 \input{version}
-\date{Version of \paperversion}
+\date{Draft, version of \paperversion\\[0.5ex]
+  {\small Latest version: \href{\site/latest/?paper}{paper.pdf};
+  what changed since: \href{\repo/paper/CHANGELOG.md}{changelog}}}
 
 \begin{document}
 \maketitle
@@ -243,39 +248,44 @@ Section~\ref{sec:conclusion} sums up what changes in practice.
     squared error, and Section~\ref{sec:estimation} how to estimate them.
 \end{itemize}
 
+\see{\hb{res:bestZ}{1}, \hb{res:z}{5}, \hb{res:mse}{18} ·
+\app{Regions: Data} ·
+thesis §1, §2.1.}
 
 \subsection{How to read this paper}\label{sec:read}
 
-\oneline This paper explains the ideas. The formulas, the proofs and a working
-tool live in companion documents, and the paper cites them instead of
-repeating them.
+\oneline This paper explains the ideas; the formulas, the proofs and the
+working tool each live in a document of their own, and the paper points to
+them instead of repeating them.
 
-\paragraph{Companion material.}
+\paragraph{Four documents.}
 
-The paper grew out of the author's master thesis (Andblom, Stockholm University,
-2023:2), corrects and extends it, and is meant to be read on its own. Each
-topic is one concept: what it is, the idea in plain words, and what to watch
-out for. The paper displays the formulas the story needs (the model, $K$, the
-weights, the factor, the best linear predictor) and no proofs. Three companions
-sit next to it, all at \url{https://mikaelandblom-coder.github.io/credible-lean/},
-with the source in the repository \url{https://github.com/mikaelandblom-coder/credible-lean}:
+The work comes in four documents, one for each kind of content.
 \begin{itemize}
-  \item \emph{The handbook} (\url{https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook})
-    lists every formula as a numbered result, with a line on how to use it and what to
-    watch out for. The paper cites its entries as ``Handbook~($n$)''. The
-    paper can be read without it; it is where to look up a formula in full.
-  \item \emph{The blueprint} (\url{https://mikaelandblom-coder.github.io/credible-lean/})
-    is the proof ledger: every statement with its proof and a graph of what
-    depends on what.
-  \item \emph{The app} (\url{https://mikaelandblom-coder.github.io/credible-lean/app/})
-    lets you pick a world (cohorts, volumes, correlation, noise), draw data,
-    and compare fitted models with the best blend for the true parameters.
-    The fits see only the data.
+  \item \emph{The paper} (this one) explains. It is the main document of the work:
+    it grew out of the master thesis (Andblom, Stockholm University, 2023:2),
+    corrects and extends it, and is the first thing to read or cite. Each topic is one concept: what
+    it is, the idea in plain words, and what to watch out for. It displays
+    the formulas the story needs (the model, $K$, the weights, the factor,
+    the best linear predictor) and no proofs.
+  \item \emph{The \href{\site/latest/?handbook}{handbook}} holds all the formulas:
+    every result, numbered, with a line on how to use it and what to watch out
+    for, and no explanation. The
+    paper cites them as ``Handbook~(5)''.
+  \item \emph{The \href{\site/}{blueprint}} is the proof ledger: every
+    statement with its proof and a graph of what depends on what. You reach
+    it by following a link, not by reading it front to back.
+  \item \emph{The \href{\site/app/}{app}} shows the tools at work. You pick a
+    world (cohorts, volumes, correlation, noise), draw data, and compare
+    fitted models with the best blend for the true parameters. The fits see
+    only the data.
 \end{itemize}
-Appendix~\ref{app:changes} lists what changed since the thesis, with a
-concordance from each thesis equation to its handbook number and Lean name;
-Appendix~\ref{app:notation} has the notation and its translation to
-Bühlmann--Straub.
+Every topic ends with a \emph{See} line: the handbook results (whose Lean
+links lead to the proofs), the app step to try, the findings it explains, and
+the thesis sections it replaces. Appendix~\ref{app:changes} lists what changed
+since the thesis, with a concordance from each thesis equation to its
+handbook number and Lean name; Appendix~\ref{app:notation} has the notation
+and its translation to Bühlmann--Straub.
 
 \paragraph{What ``machine-checked'' means.}
 
@@ -347,9 +357,8 @@ tell the author.
 This paper is a version, not a final report. The work is a long-run project:
 the formal library, the handbook and the app grow together, a new situation
 enters as a new covariance matrix, and every change is checked by the same
-proofs. The title page gives the date and commit of this version, and the
-changelog in the repository (\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/CHANGELOG.md})
-lists what changed between versions. Results
+proofs. The title page gives the date and commit of this version, and
+\file{paper/CHANGELOG.md} lists what changed between versions. Results
 called open here (Section~\ref{sec:open}) are the project's queue, and later
 versions may settle them or correct what this one says.
 
@@ -369,9 +378,8 @@ their level (Section~\ref{sec:groups}). The concept index
 \paragraph{Findings.}
 
 Formalizing the thesis turned up gaps (a missing
-hypothesis, a typo) and new results. They are numbered in a dated log in the
-repository (\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/FINDINGS.md}),
-and cited as ``Finding~$n$''. The paper explains each
+hypothesis, a typo) and new results. They are numbered in a dated log,
+\file{FINDINGS.md}, and cited as ``Finding~$n$''. The paper explains each
 one where it belongs; Appendix~\ref{app:changes} collects them by thesis
 section.
 
@@ -385,6 +393,10 @@ section.
     result says otherwise in its name (Section~\ref{sec:model}).
 \end{itemize}
 
+\see{\hbsec{sec:setting}{1}, \hb{res:z}{5} ·
+\app{Regions: World} ·
+\file{FINDINGS.md}, \file{paper/outline.md} ·
+thesis §1.}
 
 % ===========================================================================
 \section{The model}\label{sec:modelpart}
@@ -518,6 +530,9 @@ there and read off.
     (Section~\ref{sec:estimation}).
 \end{itemize}
 
+\see{\hbsec{sec:setting}{1}, \hb{res:bs}{8}, \hb{res:exists}{21} ·
+\app{Regions: World} ·
+thesis §2.3.}
 
 \subsection{From data to \texorpdfstring{$K$}{K}}\label{sec:K}
 
@@ -610,6 +625,10 @@ shrinkage.
     Section~\ref{sec:weights}.
 \end{itemize}
 
+\see{\hbsec{sec:setting}{1}, \hb{res:gls}{3}, \hb{res:z}{5}, \hb{res:posdef}{7}, \hb{res:damped}{39}, \hb{res:unequal}{65} ·
+\app{Regions: How it's computed} ·
+\finding{1}, \finding{2} ·
+thesis §2.3--2.5.}
 
 % ===========================================================================
 \section{The best blend}\label{sec:blend}
@@ -716,6 +735,11 @@ care about (Section~\ref{sec:estimation}).
     too (Section~\ref{sec:moments}).
 \end{itemize}
 
+\see{\hb{res:invVar}{2}, \hb{res:gls}{3}, \hb{res:upsilon}{4}, \hb{res:mse}{18} ·
+\app{Regions: Fits} ·
+\file{studies/literature.md} §1 ·
+thesis §2.5,
+eqs.~(23)--(25).}
 
 \subsection{The credibility factor}\label{sec:z}
 
@@ -841,6 +865,11 @@ $z_1 \approx -0.47$), and $z_j$ can be large near the singularity.
     for the historical level (\hb{res:forecast}{19}).
 \end{itemize}
 
+\see{\hb{res:z}{5}, \hb{res:diag}{6}, \hb{res:two}{12}, \hb{res:z1_range}{13}, \hb{res:forecast}{19} ·
+\app{Regions: Data} (the $z > 1$ warning) ·
+\finding{3}, \finding{17} ·
+\file{studies/literature.md} §3 ·
+thesis §2.5, eq.~(26); §2.7, eqs.~(32)--(34).}
 
 \subsection{Special cases}\label{sec:special}
 
@@ -973,7 +1002,8 @@ negative weight on its own data.
     by what it shares with the others, so its factor depends on them.
   \item \emph{Forcing one covariance on unequal cohorts backfires.} As a
     fitted model, a single covariance for all pairs gives exploding factors
-    when volumes differ; the app offers it only with that warning.
+    when volumes differ; the app offers it only with that warning
+    (\app{Regions: Fits}, ``common'').
   \item \emph{The price of ignoring correlation is for true parameters.}
     With fitted ones the comparison can turn: where there is no
     correlation, estimating it costs a little against plain
@@ -981,6 +1011,12 @@ negative weight on its own data.
     in place of $\rho$.
 \end{itemize}
 
+\see{\hb{res:diag}{6}, \hb{res:ignoreCorr}{16}, \hb{res:bs}{8}, \hb{res:two}{12}, \hb{res:equalcov}{15}, \hb{res:blup}{27} ·
+\app{Regions: Fits} ·
+\finding{2}, \finding{4}, \finding{5}, \finding{19},
+\finding{20} ·
+\file{studies/literature.md} §3 ·
+thesis §2.6, §2.7.}
 
 \subsection{Beyond the blend: the best linear predictor}\label{sec:blup}
 
@@ -1026,7 +1062,8 @@ part of the plug-in error; the cross term (\hb{res:plugIn}{43}) offsets most
 of it, about $-25$ points there. Where the BLUP did lose clearly, by up to
 22 points, the rates had been shifted to balance afterwards, and that loss
 is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
-fully estimated $\hat K$ the BLUP is noisy (\study{30}--\study{32}).
+fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
+\study{30}--\study{32}).
 
 \paragraph{The price of a total.}
 For a total $\sum_jv_j\mu_j$ the best weights are the share-weighted sum of the cohorts'
@@ -1216,6 +1253,12 @@ stays ahead of the fitted $\lambda$ (\study{45}).
     it (Section~\ref{sec:factor}, \finding{24}).
 \end{itemize}
 
+\see{\hb{res:blup}{27} ·
+\app{Regions: Fits} (``BLUP''), \app{Monthly: Decide} (``EWMA of own years'') ·
+\finding{18}, \finding{45} ·
+\file{studies/LOG.md} (\study{30}--\study{32}, \study{43}--\study{45}, \study{72}--\study{74}),
+\file{notes/card-data.md} Step~1 ·
+thesis §2.5.}
 
 % ===========================================================================
 \section{Balance}\label{sec:balance}
@@ -1391,9 +1434,17 @@ large cohort among seven and $\rho = 0.95$ it is 12.8\% worse. So the shift is t
     whether the parameters are right.
   \item \emph{The app's balance switch balances only when it pays}: it
     shifts to the cross-fitted level when the estimated cost on $\hat K$ is
-    negative, and shows the estimated under-pricing either way.
+    negative, and shows the estimated under-pricing either way
+    (\app{Regions: Fits}, \app{Regions: Accuracy}).
 \end{itemize}
 
+\see{\hb{res:bs}{8}, \hb{res:balance}{9}, \hb{res:bestBalanced}{10}, \hb{res:commonShift}{11}, \hb{res:balanceCost}{42} ·
+\app{Regions: Fits}, \app{Regions: Accuracy} ·
+\finding{10}, \finding{15}, \finding{16}, \finding{46} ·
+\file{studies/LOG.md} (\study{27}--\study{29}, \study{75}, \study{76}), \file{studies/runs/vc-balance.js},
+\file{studies/runs/exact-balance.js} ·
+\file{studies/literature.md} §4 ·
+thesis §2.9.}
 
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
@@ -1729,12 +1780,23 @@ sets like it (\study{26}).
     clipping $\hat\rho$ at $0$ removes the loss in simulation (\study{101}), and the recommended
     fit is no worse than Bühlmann--Straub at $\rho = 0$ (\study{101}).
   \item \emph{Report the fitted error as a typical error}, not as an
-    interval around this data set's rates.
+    interval around this data set's rates (\app{Regions: Data}, ``Typ.\ err.'').
   \item \emph{Study numbers are numerical.} The \textsf{S} numbers in this
     section come from simulated worlds (Appendix~\ref{app:studies}); each is
     labelled there by how far it can be trusted if the world changes.
 \end{itemize}
 
+\see{\hb{res:damped}{39}, \hb{res:estimation}{36}, \hb{res:bs_tau}{38}, \hb{res:integral_quad}{20}, \hb{res:plugIn}{43}, \hb{res:randomWeights}{41}, \hb{res:unequal}{65} ·
+\app{Regions: Fits}, \app{Regions: How it's computed} ·
+\finding{7}, \finding{35} ·
+evidence for tapering and damping: \study{2}, \study{34}--\study{35}, \study{37}, \study{46}--\study{48}, \study{51};
+for the choice of $\theta$: \study{14}, \study{38}--\study{39}, \study{41}--\study{42};
+for the variance fit: \study{80}, \study{89}, \study{92}, \study{10}, \study{115};
+for cross-fitted balance: \study{82} ·
+Appendix~\ref{app:studies} ·
+\file{studies/LOG.md} (``Ansatz''), \file{studies/runs/variance-credibility.js}, \file{studies/runs/skew-bias.js} ·
+\file{studies/literature.md} §2, §4 ·
+thesis §2.8, eqs.~(37)--(41).}
 
 % ===========================================================================
 \section{Why the moments are real}\label{sec:moments}
@@ -1856,6 +1918,12 @@ When underpricing costs more than overpricing, second moments no longer settle t
     study (Reluga et al.\ 2026).
 \end{itemize}
 
+\see{\hb{res:mse}{18}, \hb{res:forecast}{19}, \hb{res:integral_quad}{20}, \hb{res:exists}{21}, \hb{res:unequal}{65}, \hb{res:givenLevel}{22}, \hb{res:givenLevelRatio}{23}, \hb{res:blup}{27} ·
+\app{Regions: Accuracy} (fit against the floor) ·
+\finding{1}, \finding{11},
+\finding{12} ·
+\file{studies/LOG.md} (\study{9}) ·
+\file{studies/literature.md} §10p.}
 
 % ===========================================================================
 \section{Beyond second moments}\label{sec:beyond}
@@ -1998,6 +2066,10 @@ weight (Section~\ref{sec:estimation}, \finding{35}).
     Treat them as a sensitivity, not a fitted number.
 \end{itemize}
 
+\see{\hb{res:varQuad}{59}, \hb{res:plugIn}{43}, \hb{res:bsPrice}{53}, \hb{res:randomWeights}{41}, \hb{res:blup}{27} ·
+\finding{35}, \finding{37}--\finding{40} ·
+\file{notes/fourth-moments.md}, \file{studies/LOG.md} (\study{38}--\study{42}) ·
+\file{studies/literature.md} §10.}
 
 % ===========================================================================
 \section{Extensions}\label{sec:extensions}
@@ -2128,9 +2200,16 @@ is observed in, because the thesis argument works cohort by cohort
   \item \emph{Only observed cells are used.} Lean checks that $\hat K$ reads
     no cell outside a cohort's own periods, so nothing silently assumes the
     missing years exist.
-  \item \emph{The app has no switch for this yet.}
+  \item \emph{The app has no switch for this yet} (\app{Regions: World}, ``Unequal
+    lengths'', marked ``soon'').
 \end{itemize}
 
+\see{\hb{res:unequal}{65}, \hb{res:unequal_est}{66} ·
+\app{Regions: World} (soon) ·
+\finding{8}, \finding{9}, \finding{10},
+\finding{12} ·
+\file{notes/unequal-lengths.md} ·
+not in the thesis.}
 
 \subsection{Groups and shared levels}\label{sec:groups}
 
@@ -2323,6 +2402,7 @@ squared error (\hb{res:crossed}{73}).
     for never), because with eight regions little is at stake either way (\study{77}).
 \end{itemize}
 
+\see{\hbsec{sec:groups}{9}, \hb{res:blup}{27}, \hb{res:phi}{67}, \hb{res:groups}{68}, \hb{res:twostage}{69}, \hb{res:est_groups}{70}, \hb{res:groups_pool}{71}, \hb{res:groupEffect}{72}, \hb{res:crossed}{73}, \hb{res:crossed_balanced}{74}, \hb{res:crossed_missing}{75}, \hb{res:crossed_est}{76}, \hb{res:heldout}{81} · \finding{13}, \finding{42} · \app{Regions: World} ``Group levels'', fit ``BLUP groups'' (\study{69}, \study{77}) · \file{notes/crossed-2x2.md} · \file{studies/literature.md} §3, §10n · not in the thesis.}
 
 \subsection{Choosing the cohorts}\label{sec:cohorts}
 
@@ -2479,6 +2559,11 @@ of fitting them (Section~\ref{sec:estimation}).
   \item \emph{The app has no step for choosing cohorts yet.}
 \end{itemize}
 
+\see{\hb{res:merge}{78}, \hb{res:pool_intervals}{79}, \hb{res:blend_intervals}{80} ·
+\finding{6}, \finding{14}, \finding{41} ·
+\file{notes/merging-cohorts.md},
+\file{notes/kmeans-bridge.md}, \file{notes/group-variances.md} ·
+not in the thesis.}
 
 \subsection{Monthly data with a common factor}\label{sec:factor}
 
@@ -2583,7 +2668,7 @@ number. All of this is first order and the cross term's sign is not guaranteed.
 \paragraph{Choosing between fits on data.} The theory says what each model implies,
 not which one holds. The app compares fits the way data allow: a rolling origin that
 refits on the past only, predicts each cohort's next twelve months, and compares fits by
-paired loss differences with a Diebold--Mariano test.
+paired loss differences with a Diebold--Mariano test (\app{Monthly: Decide}).
 In the simulated world, where the truth is known, the test is weak with a few years of
 monthly data: it finds a 30\% gap in a fifth of the draws, and rejects too often when
 two fits are equally good. A ``no evidence of a difference'' is the typical result.
@@ -2624,6 +2709,10 @@ one loading; with several lags it is cleaner to rescale each cell by its own loa
 ignoring the lag loadings costs at most the covariance misfit on the naive weights (\finding{74}, \finding{75},
 \study{129}, \study{130}).
 
+\see{\hb{res:shock}{84}, \hb{res:shock_est}{85}, \hb{res:blup}{27}, \hb{res:season}{87}, \hb{res:factor}{88}, \hb{res:factor_est}{91}, \hb{res:valid_tables}{92}, \hb{res:factor_extra}{93}, \hb{res:relativity_factor}{94} ·
+\finding{23}--\finding{31}, \finding{34}, \finding{74}, \finding{75} ·
+\file{notes/card-data.md} Steps~1--5, 7b,
+\file{notes/time-trends.md}.}
 
 \subsection{Several quantities per cohort}\label{sec:vector}
 
@@ -2946,6 +3035,7 @@ few years of a heavy tail do not identify it (Section~\ref{sec:data}).
     $\hat S$ look diagonal, price a single layer with split.
 \end{itemize}
 
+\see{\hb{res:trend}{97}, \hb{res:vector}{98}, \hb{res:vecForecast}{99}, \hb{res:freqsev_joint}{100}, \hb{res:layers}{101}, \hb{res:layerEstimation}{102}, \hb{res:layerPrice}{105}, \hb{res:layerBreakEven}{106}, \hb{res:bandCov}{107}, \hb{res:capCut}{108}, \hb{res:prodBias}{109}, \hb{res:purePremiumMse}{110}, \hb{res:splitTotals}{111}, \hb{res:splitLoss}{113}, \hb{res:priceSpan}{114}, \hb{res:vecSpread}{118}, \hb{res:lineResid}{119} · \finding{21}, \finding{22}, \finding{32}, \finding{33}, \finding{52}--\finding{54}, \finding{59}, \finding{61}--\finding{63}, \finding{66}, \finding{71}--\finding{73}, \finding{96} · \study{67}, \study{104}, \study{105}, \study{116}, \study{118}--\study{122} · \file{notes/time-trends.md} §1--3, \file{notes/card-data.md} Step~6.}
 
 \subsection{Reserving: chain ladder and Bornhuetter--Ferguson as one blend}\label{sec:reserving}
 
@@ -2991,7 +3081,8 @@ exponent per segment: the fits then halve their error and reach the error of Cap
 claim-count incurred the fit's cost is mostly that shape over maturity, not its estimation. The
 five findings (\finding{83}--\finding{87}) are: the chain ladder as a Bühlmann--Straub mean per slice (83); noise
 shared by a cover's layers, and incurred built from claim counts (84); the across-month noise fit (85), its first-order price (86)
-and its power-law noise shape over maturity (87). They are numerical or derived, checked in the app's tests (no S-number); only the slice estimators' unbiasedness, for any weights, is a Lean statement
+and its power-law noise shape over maturity (87). They are numerical or derived, checked in the app's tests
+(\file{app/slices.test.js}; no S-number); only the slice estimators' unbiasedness, for any weights, is a Lean statement
 (\hb{res:sliceEstimation}{103}).
 
 \paragraph{A standard error for every ultimate.} Report an ultimate's standard error with its
@@ -3048,6 +3139,7 @@ prediction error is the same in both (\study{151}). In a next-year price the cos
 pooled pattern is the cohort means' own covariance, about $3.5$ times the reserving parameter
 error under the chain-ladder mean in the paid example (\study{152}).
 
+\see{\hb{res:patternExact}{86}, \hb{res:bfcl}{120}, \hb{res:bfclCells}{121}, \hb{res:bfclPlugIn}{122}, \hb{res:bfclPooled}{123}, \hb{res:bfclMinque}{124}, \hb{res:ultErr}{125}, \hb{res:ultSE}{126}, \hb{res:ultPricing}{127}, \hb{res:ultCL}{128}, \hb{res:ultBF}{129}, \hb{res:ultCurrent}{130} · \finding{76}--\finding{80}, \finding{83}--\finding{91} · \study{131}--\study{133}, \study{136}, \study{137}, \study{139}, \study{140}.}
 
 
 \subsection{Totals over correlated cohorts, and one common covariance}\label{sec:totals}
@@ -3076,6 +3168,8 @@ largest cohort is more than $1/\rho^2$ times every other, the average covariance
 exceeds its noise variance and its factor $z$ is unbounded near some $\tau^2$.
 One correlation $\rho$ avoids it (\hb{res:equalcov}{15}, \finding{56}).
 
+\see{\file{Credibility/Models/TotalRisk.lean}, \file{Credibility/Core/CommonCov.lean} ·
+\finding{56}, \finding{67} · \study{4}, \study{113}.}
 
 \subsection{A persistent shock over many years: the Kalman form}\label{sec:kalman}
 
@@ -3129,6 +3223,9 @@ about the constant. No matrix inverse and no diffuse prior is needed. Open
 (Section~\ref{sec:open}): several cohorts or a vector state, and estimating
 $\varphi$ and $q$ with guarantees.
 
+\see{\hb{res:kalman}{95}, \hb{res:kalmanMean}{96} ·
+\file{Credibility/Models/Kalman.lean}, \file{Credibility/Models/KalmanMean.lean} ·
+\finding{103}, \finding{104}, \finding{25}.}
 
 \subsection{A multiplicative tariff as a change of units}\label{sec:ratio}
 
@@ -3156,6 +3253,7 @@ fitting it on the same data absorbs part of each level (open, Section~\ref{sec:o
 and after shrinking a tariff its level is reset in the volume $w\,m^{2-p}$, not
 in total losses (Section~\ref{sec:data}, the property fund).
 
+\see{\file{Credibility/Distribution/RatioUnits.lean} · \hb{res:ratioUnits}{34}.}
 
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
@@ -3544,6 +3642,14 @@ spatial credibility with the same two kinds of dependence as below
     against actual by band of prediction.
 \end{itemize}
 
+\see{\hb{res:trend}{97}, \hb{res:vcKappa}{61}, \hb{res:layers}{101}, \hb{res:bandCov}{107}, \hb{res:prodBias}{109}, \hb{res:tariffThenExperience}{33} ·
+\finding{51}, \finding{52}, \finding{54}, \finding{55}, \finding{59}, \finding{61}, \finding{64}, \finding{65} ·
+\file{studies/runs/hachemeister.js}, \file{studies/runs/workerscomp.js},
+\file{studies/runs/lgpif-layers.js}, \file{studies/runs/lgpif-glm.js},
+\file{studies/runs/lgpif-glm-shrink.js}, \file{studies/runs/lgpif-glm-years.js},
+\file{studies/runs/rma-prep.js}, \file{studies/runs/rma-corn.js},
+\file{studies/runs/rma-corn-dist.js}, \file{studies/runs/rma-corn-thin.js} ·
+\file{studies/literature.md} §10.}
 
 \section{Related work}\label{sec:related}
 
@@ -3804,6 +3910,9 @@ was read in full or only from an abstract or summary.
     study, is \file{studies/literature.md}.
 \end{itemize}
 
+\see{ ·
+\file{studies/literature.md} §1--5 ·
+thesis §1, references.}
 
 % ===========================================================================
 \section{Open directions}\label{sec:open}
@@ -4006,6 +4115,11 @@ ones not named above, each with the statement that is missing:
     equal loadings is a sketch).
 \end{itemize}
 
+\see{\hb{res:blup}{27} ·
+\app{Regions: Fits} (``BLUP'') ·
+\file{notes/crossed-2x2.md}, \file{notes/roadmap.md}, \file{notes/xol-blend.md},
+\file{studies/PLAN.md} ·
+\file{studies/literature.md} §5.}
 
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
@@ -4072,7 +4186,7 @@ estimation cost it adds (Section~\ref{sec:estimation}).
 A portfolio goes from raw data to rates by a short list of questions. Each
 names the step, the section that explains it and the handbook result that
 states it. The handbook's recipe (\hbsec{sec:estimation}{6}) is the default fit,
-and its Appendix~A (\url{https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook}) works
+and its \href{\site/latest/?handbook\#nameddest=appendix.A}{Appendix~A} works
 one example by hand.
 \begin{enumerate}
   \item \emph{What is known before the data?} Remove a known trend
@@ -4796,7 +4910,8 @@ set studied, and may change with them. This appendix describes those worlds
 and lists every study the paper cites, so the two never mix. A study's
 outcome is read as a hypothesis with its conditions: the next step is
 the general statement that explains it, proved in Lean or logged as a
-Finding with its counterexample (``Study conventions'' in the repository's study plan).
+Finding with its counterexample (\file{studies/PLAN.md}, ``Study
+conventions'').
 
 \paragraph{The simulated worlds.}
 Each study is a script in \file{studies/runs/}, its output next to it,

@@ -60,6 +60,10 @@ from the 94-page paper; the risk is that a reader has to work to see what is new
 - **Order (owner, 2026-12-13, later in the same chat):** arXiv first, with `paper.tex` as
   is plus the author statement; no hand check required for that. The journal article and the
   owner's statement check come later, and are optional.
+- **Superseded (owner, 2026-12-13, a later chat):** arXiv gets the **journal article**, not
+  `paper.tex`. The paper is a living document with its repo navigation (restored); the
+  article is frozen once published and self-contained. The paper keeps the author statement
+  (§1.1). Checklist: `paper/ARXIV.md`.
 
 ## D. Draft author statement (for the article; owner to edit)
 

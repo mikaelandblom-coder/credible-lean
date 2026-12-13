@@ -29,10 +29,8 @@ Rules that keep this cheap to maintain:
   paragraph in an existing subsection.
 - No proofs. A proof idea in one or two sentences is welcome when it is the
   explanation.
-- No **See** lines and no repo navigation in the prose (owner, 2026-12-13, for the arXiv
-  version: it must read self-contained, `paper/ARXIV.md`). Handbook numbers, findings and
-  studies stay as short citations (`\hb`, `\finding`, `\study`); companion documents are
-  named once, with plain URLs, in Section 1.1.
+- Every topic ends with a **See** line: handbook numbers (not Lean names), app
+  step, and the working note it came from.
 - Numbers from simulations cite the study as `\study{n}` (printed in sans
   serif, linked to `studies/LOG.md`), never a bare "S12". Appendix D holds the
   simulated worlds and a ledger of every cited study by trust label, written
@@ -168,7 +166,11 @@ may need a paragraph.)
   estimator bottom-up then top-down). The other references were checked
   by web search (2026-11-17, details in `studies/literature.md`): bibliographic
   details and abstracts only, not full texts.
+- §10–11: when the app gets its "Unequal lengths" switch (`studies/PLAN.md` step 4), replace "(soon)" in
+  the See line with the step (group levels done 2026-11-27).
 - §14: the "new here" claims stand until a precedent turns up.
+- §12: when the app gets a step for choosing cohorts (`studies/PLAN.md`, G5),
+  add it to the See line. (The BLUP fit is in: §5 and §13 cite it, 2026-11-17.)
 - B: regenerate when sections change; the list is written by hand.
 - Appendix A: the concordance lists the Lean names at drafting time
   (2026-11-16); add new thesis-facing theorems there as they come.
@@ -190,7 +192,8 @@ may need a paragraph.)
    after the handbook is reordered.
 5. A coverage report: proved results cited by none of handbook, paper, app,
    with an explicit "not needed" list.
-6. Use the paper as the arXiv preprint ("Publication plan" below). (README and
+6. ~~Use the paper as the arXiv preprint~~: superseded 2026-12-13; arXiv gets the
+   journal article ("Publication plan" below). (README and
    `CITATION.cff` cite the paper as the primary reference since v3.0.0, 2026-11-30.)
 
 ## Publication plan (moved from the README, 2026-11-17)
@@ -198,9 +201,12 @@ may need a paragraph.)
 1. **Citable repo** (done, v2.0.0; v3.0.0 2026-11-30 cites the paper first): `CITATION.cff`; Zenodo archives each
    tagged release (concept DOI 10.5281/zenodo.24054631); GitHub topics
    `credibility-theory`, `actuarial-science`, `lean4`, `formalization`.
-2. **Preprint on arXiv**: this paper (q-fin.RM, cross-list stat.AP or
-   math.ST), stating that every result is machine-checked and linking the
-   repo. arXiv is indexed by Google Scholar; GitHub is not.
+2. **Preprint on arXiv** (owner, 2026-12-13): the **journal article**, not this paper.
+   This paper is a living document (repo navigation, See lines, new versions; cited
+   through its Zenodo DOI); a journal article never changes once published, so it is
+   its own frozen, self-contained file, posted to arXiv when it exists (q-fin.RM,
+   cross-list math.ST or stat.AP). Checklist: `paper/ARXIV.md`. arXiv is indexed by
+   Google Scholar; GitHub is not.
 3. **Two audiences.** The credibility results to an actuarial journal
    (Scandinavian Actuarial Journal, ASTIN Bulletin, European Actuarial
    Journal, Variance). The formalization itself to CPP/ITP or *Annals of
