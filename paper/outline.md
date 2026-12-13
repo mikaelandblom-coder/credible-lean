@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 101 update (2026-12-13, S163): the large-`n` excess `(2/π)Z²(1 − Z)σ²` of the selection-adjusted blend holds with `σ²` estimated but not with unequal volumes (up to 0.27σ² with a per-cohort within credibility); the paper's open line (~l. 3924) can say so.
 - Taylor (2026, arXiv 2612.14162; `studies/literature.md` §10bv): CL, BF, Cape Cod and Gluck's Generalized Cape Cod as one state-space model of the row ultimates; §8.8 (Kalman form: Gluck's weights are its doubly-infinite, constant-noise case) and §10 Related work can cite it.
 - T8 (2026-12-13, Finding 89): the volume rule `w·p` is now one theorem (`UltimatesPricing`), for any covariance of the years' levels and for past and current years; §8 "Ultimates as pricing data" and the concordance can cite it (the current year: own noise at full volume in the target covariance).
 - U6b (2026-12-13), left from U6: `NonnegWeights` (Finding 93) only in the concordance, `TariffBlend` (Finding 55) in §9. Part E has no blueprint chapter; §8's fitted-moment paragraphs point back to §5 (accepted).

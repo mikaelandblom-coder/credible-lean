@@ -652,9 +652,11 @@ Not expected, and not part of the core: take one only if the card data make it m
   \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
     unequal covariances (Section~2; Findings \F{49}, \F{50}).
   \item The winner's curse when cohorts are grouped from their own estimates (A3): the null floor
-    (Finding \F{99}) and an unbiased adjusted between sum of squares (Finding \F{101}) are known; open are
-    a selection-adjusted risk that is uniform away from the null, the large-$n$ excess of the adjusted
-    group credibility with unequal volumes and an estimated $\sigma^2$, and soft membership as the remedy.
+    (Finding \F{99}) and an unbiased adjusted between sum of squares (Finding \F{101}) are known, and so,
+    numerically, is the large-$n$ excess of the adjusted group credibility: $(2/\pi)Z^2(1 - Z)\sigma^2$ per cohort
+    with $\sigma^2$ estimated, but up to $0.27\sigma^2$ with unequal volumes, where the rule needs a per-cohort
+    within credibility (S163). Open are a proof of these limits, a selection-adjusted risk that is uniform away
+    from the null, and soft membership as the remedy.
   \item The persistent factor (E5, A4) with several cohorts: the sign of the weights and a Kalman form for a
     vector state (Finding \F{103} covers one shock on one series).
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).

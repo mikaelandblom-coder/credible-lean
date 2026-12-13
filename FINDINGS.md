@@ -2485,6 +2485,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `δ = 0, 0.5, 1, 1.5, 2, 3, 5` (quadrature, scratch script): upward only near the null, downward from `δ ≈ 0.5`.
    Open (Lean target, exploration): the null value `4(1 − Φ(1)) − 2φ(1)` (needs `∫ φ/z²` on a half-line); the
    data-chosen cut (`df > 2`) under normal noise, where `B*` is no longer a scaled `χ²₁`.
+   **Unequal volumes and an estimated `σ²`** (2026-12-13, S163, numerical; the open item A3 of the thesis proposal). The
+   large-`n` excess `(2/π)Z²(1 − Z)σ²` survives an estimated `σ²`: with `σ̂²` from two years and the bootstrap `df̂`,
+   hierD is within 0.004 of the known-`σ²`, true-`df` rule (`n` = 4000), and the formula is met within 0.002. It does
+   **not** survive unequal volumes. The rule above has one `Ẑ_w` for every cohort; with lognormal volumes (log-sd 0.5,
+   1) its excess is 0.03–0.19 and 0.07–0.82 per cohort against ≤ 0.094, mostly the cost of one `Z` for all volumes. A
+   volume-aware `Ẑ_wj = wⱼτ̃²/(wⱼτ̃² + σ²)` (equal to `Ẑ_w` when `wⱼ ≡ 1`) brings it to 0.02–0.12 and 0.02–0.27. That is
+   still up to 3.4 times the equal-volume value, close to `Ẑ_G²·meanⱼ(1 − Zⱼ)²(gⱼ − x̄)²` (`(1 − Z)²` replaced by its
+   cohort mean, within 0.01 at log-sd 0.5 and 10–25% above at 1): small cohorts, whose group label is mostly noise, take
+   the most of the group offset. So for real portfolios the hierD rule needs per-cohort within credibility, and even
+   then a data-chosen cut costs up to `0.27σ²` per cohort at normal levels. Not in Lean (normal levels, large `n`).
+   S155–S157 used a random generator with period ≈ 10⁴ (S163 side result); their numbers await a rerun.
 
 
 102. **The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights

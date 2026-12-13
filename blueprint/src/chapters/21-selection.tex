@@ -581,6 +581,11 @@ expectation, a floor that grows with the number of cohorts.
   $4(1 - \Phi(1)) - 2\varphi(1) \approx 0.151$ at the null ($\delta = 0$,
   derivation, not in Lean) and below the ratio $\delta^2/(\delta^2 + 1)$ from
   $\delta \approx 0.5$ on (numerical, worst $-0.24$ at $\delta \approx 1.5$).
+  At large $n$ under normal levels the blend's excess over Bühlmann--Straub is
+  $(2/\pi)Z^2(1 - Z)\sigma^2$ per cohort for equal volumes, also with $\sigma^2$
+  estimated; with unequal volumes it is larger (S163: up to $0.27\sigma^2$ with a
+  per-cohort within credibility, up to $0.8\sigma^2$ with one), because small
+  cohorts take the group offset (numerical, not in Lean).
 \end{remark}
 
 \section{Merging when the gap looks small, under normal noise}
