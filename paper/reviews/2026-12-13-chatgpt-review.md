@@ -78,3 +78,21 @@ the worlds visited. AI reviews from other vendors are independent of the AI that
 work and do catch real errors (the 2026-12-08 review found a wrong abstract claim), but they
 read the prose, not the Lean, share some blind spots, and are not peer review. The remaining human check is the statements, which is
 small (a few definitions and theorem statements per result).
+
+## E. arXiv's policy, as read 2026-12-13 (arXiv/arxiv-docs, commit of 2026-12-04)
+
+- **AI use** (`source/help/moderation/index.md`, "Policy for authors' use of generative AI
+  language tools"): (1) report significant use of text-to-text generative AI, as with other
+  tools, in the methods; (2) every author "take[s] full responsibility for all its contents,
+  irrespective of how the contents were generated", errors and wrong references included;
+  (3) no AI as author. No ban, no requirement of a hand check.
+- **Moderation** (same file): not peer review; may decline work lacking originality or
+  significance, not meeting scholarly standards of form, or "in need of significant review
+  and revision"; "general scrupulousness and care of preparation are required"; avoid
+  extraneous personal statements; works should be self-contained.
+- **Endorsement** (`source/help/endorsement.md`): first-time submitters may need a personal
+  endorser (e.g. a former advisor active on arXiv); an institutional email speeds it up.
+- **Consequence for the plan:** the author statement in D fits (1)–(3). The responsibility
+  in (2) is the owner's whatever the statement says, which is the argument for the statement
+  check in C before or soon after posting. The project-log tone of `paper.tex` ("See" lines,
+  repo navigation) may need trimming for "self-contained" and "scholarly standards".
