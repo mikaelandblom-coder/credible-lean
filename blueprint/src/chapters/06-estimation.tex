@@ -712,6 +712,52 @@ proved once for any symmetric $C$.
   like $\hat\theta$ itself, depends only on the span of the forms (Theorem~\ref{thm:henderson_recombine}).
 \end{remark}
 
+\begin{lemma}[Estimator matrices]\label{lem:hendersonEst}
+  \lean{Credibility.Core.hendersonEst, Credibility.Core.hendersonMat_hendersonEst,
+        Credibility.Core.hendersonKnown_hendersonEst, Credibility.Core.hendersonMat_sub_hendersonEst,
+        Credibility.Core.hendersonMat_add, Credibility.Core.hendersonMat_smul,
+        Credibility.Core.hendersonMat_sub, Credibility.Core.hendersonEst_symm,
+        Credibility.Core.hendersonEst_mul}
+  \leanok
+  \uses{thm:henderson_recombine, lem:hendersonKnown_recombine}
+  For forms $Q_k$ with $H$ invertible, the estimator matrices $\mathcal Q_\ell = \sum_k (H^{-1})_{\ell k} Q_k$
+  have Henderson matrix $1$ and give the same fit, $\hat\theta_\ell = y^\top\mathcal Q_\ell y$
+  (less the known part). For two fits, $\langle \mathcal Q_\ell - \mathcal Q'_\ell, V_m\rangle = 0$ for all $\ell, m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:henderson_recombine, lem:hendersonKnown_recombine}
+  Recombine by $M = H^{-1}$: the Henderson matrix becomes $H^{-1}H = 1$.
+\end{proof}
+
+\begin{theorem}[The cross term depends on the fit]\label{thm:crossTerm_fit}
+  \lean{Credibility.Core.Target.crossTerm_fit_eq, Credibility.Core.Target.crossTerm_fit_sub,
+        Credibility.Core.Target.crossTerm_fit_surj, Credibility.Core.crossTable,
+        Credibility.Core.Target.crossTermFit, Credibility.Core.sum_inv_mul_pair}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:hendersonEst}
+  In the setting of Theorem~\ref{thm:crossTerm_blup}, let
+  $F_\ell(i,j) = \sum_{o,b} a_o (g_\ell)_b \kappa_4(i,j,o,b)$, which does not depend on the fit.
+  Then $2E[AB] = 2\sum_\ell \langle \mathcal Q_\ell, F_\ell\rangle$; two fits differ by
+  $2\sum_\ell\langle \mathcal Q_\ell - \mathcal Q'_\ell, F_\ell\rangle$. If some symmetric invariant $\Delta$ with
+  $\langle\Delta_\ell, V_m\rangle = 0$ has $\sum_\ell\langle\Delta_\ell, F_\ell\rangle \ne 0$, invariant unbiased fits
+  reach every real cross term.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:hendersonEst}
+  Theorem~\ref{thm:crossTerm_blup} with $\sum_{\ell k}(H^{-1})_{\ell k}\langle Q_k, F_\ell\rangle = \sum_\ell\langle\mathcal Q_\ell, F_\ell\rangle$;
+  for the last claim take the fit $\mathcal Q + t\Delta$, whose Henderson matrix is $1$.
+\end{proof}
+
+\begin{remark}[Finding 110]
+  The cross term is a property of the estimator, not of the model. Year shocks with unequal volumes
+  (study S165, exact): the ANOVA-type forms $PV_kP$ and MINQUE at the true $K$ give different
+  $\mathcal Q_\ell$ in every unequal design tried, and cross terms differing up to threefold (smallest
+  cohort: $-79\%$ against $-24\%$ of the BLUP's MSE at all excess kurtoses $6$), mostly through the
+  noise kurtosis. Even balanced, where the two coincide, other invariant unbiased fits give other values.
+\end{remark}
+
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
   \lean{Credibility.Model.unbiased_mul}
   \leanok

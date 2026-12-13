@@ -72,6 +72,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved |
 | 109 | E | The plug-in's first-order cross term `2E[AB]` for any `K` linear in its parameters, fitted by Henderson III / MINQUE; for the BLUP only `κ₄` enters (no skewness, zero when Gaussian) → 38, 108 | partly |
+| 110 | E | The cross term depends on the fit, not only the model: `2E[AB] = 2Σₗ⟨𝒬ₗ, Fₗ⟩` in the estimator matrices; unbiased invariant fits reach every value unless `Fₗ` lies in the model's span; year shocks, unequal volumes: ANOVA forms and MINQUE differ up to 3× → 109 | partly |
 | 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
 | 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
 | 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
@@ -2842,4 +2843,39 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    when its forms leave that span (unbalanced data). Order `1/J`, not `1/(JT)`: more periods do not
    remove the level part. Lean proves `d*`, `gₗ` by the Lagrange conditions (`blup_bal`, `blupDeriv_bal0`–`2`),
    `H` and an explicit `H⁻¹` (`hendersonMat_bal`, `hBal_mul_hBalInv`), no eigen-decomposition needed. **Not done:**
-   the unbalanced case beyond S164's numbers.
+   the unbalanced case beyond S164's numbers; which forms, see Finding 110.
+
+110. **The plug-in's first-order cross term depends on the fit, not only on the model: it is linear in the
+   estimator matrices, and invariant unbiased Henderson III / MINQUE fits reach every value unless the
+   fourth-cumulant table lies in the model's span** (Lean `Core.Target.crossTerm_fit_eq`, `crossTerm_fit_sub`,
+   `crossTerm_fit_surj`, in `Fitting/CrossTermFit.lean`) (2026-12-13; part E; exploration; → 109).
+   *Statement.* Setting of Finding 109's BLUP case (`Core.Target`, `K = D + Σθₗ Vₗ`, any invariant symmetric
+   forms `Q`, `H` invertible). With the **estimator matrices** `𝒬ₗ = Σₖ (H⁻¹)ₗₖ Qₖ` (`hendersonEst`: `θ̂ₗ = yᵀ𝒬ₗy`
+   less the known part, `⟨𝒬ₗ, Vₘ⟩ = [l = m]`) and the fit-free table `Fₗ(i, j) = Σₒ Σ_b aₒ (gₗ)_b κ₄(i, j, o, b)`
+   (`crossTable`; `a = (d*, −1)`, `gₗ = ∂d*/∂θₗ`): `2E[AB] = 2 Σₗ ⟨𝒬ₗ, Fₗ⟩`. Two fits differ by
+   `2 Σₗ ⟨𝒬ₗ − 𝒬'ₗ, Fₗ⟩`, where `Δₗ = 𝒬ₗ − 𝒬'ₗ` is symmetric, invariant and blind to the model (`⟨Δₗ, Vₘ⟩ = 0`);
+   `Δ = 0` iff the fits are the same estimator (same span of forms: Finding 109's MINQUE = ANOVA in the
+   balanced case). Conversely, if one such `Δ` has `Σₗ ⟨Δₗ, Fₗ⟩ ≠ 0`, the fits `𝒬 + tΔ` (still invariant and
+   unbiased, `H = 1`) reach **every** real cross term. So the cross term is fixed by unbiasedness and
+   invariance alone iff the invariant part `PFₗP` of each table lies in `span{PVₘP}` (`P` the residual
+   projector); that equivalence is argued here (orthogonal complement within invariant symmetric matrices),
+   Lean has the two directions as `crossTerm_fit_sub` and `crossTerm_fit_surj`.
+   *Year shocks* (S165, exact: Lean's formula evaluated in floating point, J = 6, T = 4, seven volume designs,
+   two parameter sets). The ANOVA-type forms `PVₖP` and MINQUE at the true `K` (`RVₖR`, REML's first step) give
+   the same `𝒬` only with equal volumes; with volumes varying by cohort, by period, both, or by cell, the
+   `𝒬ₗ` differ by order one (relative max gap 0.6–3.5). Cross term at all excess kurtoses 6, % of the BLUP's
+   MSE, `(c, τ², s²) = (0.5, 1, 2)`: smallest cohort `proj` −79 / `minque` −24 (volumes by cohort), −61 / −22
+   (S164's volumes), −47 / −34 even with mild spread (volumes ×0.8–1.6); largest cohort −12 / −20 (the
+   order flips). Mostly through the noise kurtosis: per unit `κ_e`, smallest cohort −9.5% (`proj`) against
+   −1.9% (`minque`); the level part `κ_u` moves less (−3.7 / −2.1). Volumes varying only by period: the
+   level and noise parts agree to 3 digits, only the shock part differs (−0.81 / −1.57). Even balanced, the
+   cross term is not fixed by unbiasedness: `PFₗP` has 92% of its norm outside the span (the level table
+   weights cohort `i` differently from the others), so a fit treating cohorts unequally gives another value;
+   fits symmetric in the cohorts (ANOVA, MINQUE) agree.
+   **Practice:** a reported second-order MSE term for non-normal claims belongs to an estimator, not to the
+   portfolio: the ANOVA / Henderson fit and REML (whose first-order deviation is MINQUE's at the true `K`)
+   give different values with unequal volumes, by up to a factor 3 at small cohorts. Use the cross term of
+   the fit actually used. **Not claimed:** which fit minimizes the full first-order MSE `E[B²] + 2E[AB]`
+   (the cross term alone is not a criterion: making it very negative also moves `E[B²]`); a proof that
+   `PVₖP` and `RVₖR` span different spaces for every unequal design (numerical, six designs); the Lean
+   form of the "iff" (only its two directions).
