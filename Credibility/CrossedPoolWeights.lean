@@ -211,9 +211,9 @@ lemma isQuadForm_sigRhoHat (w : J → T → ℝ) (i j : J) : IsQuadForm fun X =>
   have h := (isQuadForm_sum Finset.univ fun t _ =>
     (((isLinForm_eval (i, t)).sub (isLinForm_muHat w i)).mul
       ((isLinForm_eval (j, t)).sub (isLinForm_muHat w j))).const_mul (√(w i t * w j t))).const_mul
-    (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j)⁻¹
+    (Core.den (fun _ => Finset.univ) w i j)⁻¹
   refine h.imp fun Q hQ X => (hQ X).trans ?_
-  simp only [sigRhoHat, Core.qHat_univ, div_eq_inv_mul, mul_assoc]
+  simp only [sigRhoHat, Core.sigRhoHat, Core.qHat_univ, div_eq_inv_mul, mul_assoc]
 
 /-- The pair estimator `P̂ᵢⱼ` is a quadratic form in the data. -/
 lemma isQuadForm_pairHat (w : J → T → ℝ) (i j : J) : IsQuadForm fun X => pairHat w X i j := by
@@ -349,7 +349,8 @@ estimators. -/
 lemma pairHat_comp_perm {w : J → T → ℝ} (π : Equiv.Perm J) (hw : ∀ j t, w (π j) t = w j t)
     (X : J × T → ℝ) (i j : J) :
     pairHat w (fun q => X (π q.1, q.2)) i j = pairHat w X (π i) (π j) := by
-  simp only [pairHat, sigRhoHat, Core.qHat_univ, Core.muHat, Core.wtot, Core.sqrtSum_univ, Finset.mem_univ, hw]
+  simp only [pairHat, sigRhoHat, Core.sigRhoHat, Core.den, Core.count, Finset.inter_self,
+    Core.qHat_univ, Core.muHat, Core.wtot, Core.sqrtSum_univ, Finset.mem_univ, hw]
 
 end Model
 

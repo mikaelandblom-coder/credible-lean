@@ -336,10 +336,17 @@ was read as "every existing theorem is frozen".
   abbreviations of the Core definitions with `obs = fun _ => univ`; `cRes_eq_core`, `sqrtSum_eq_core`,
   `qHat_eq_core`, `core_count_univ` are deleted, and what remains is the plain form of a sum over
   `univ` as `Core.sqrtSum_univ`, `qHat_univ`, `aw_univ`, `cRes_univ`, `count_univ` (`T - 2`, needs
-  `wⱼ* ≠ 0`; the only place `σ²ᵢⱼρᵢⱼ^`'s `T - 2` meets the Core's `nᵢⱼ`). `Model.sigRhoHat` stays its
-  own definition (`Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)` is eq. (39) as printed; the Core's has `nᵢⱼ`). Still
-  twins, not in this step: the `Unequal`
-  estimators beside `Model`'s (`toUnequal_sigRhoHat`, `toUnequal_sqrtSum`).
+  `wⱼ* ≠ 0`; the only place `σ²ᵢⱼρᵢⱼ^`'s `T - 2` meets the Core's `nᵢⱼ`). *Closed 2026-12-13, eq. (39)
+  defined once:* `Core.wall`, `cHat`, `tauHat`, `KHat`, `commonCovHat`, `rhoPooled`, `sigCommon`,
+  `cHatCommon`, `tauHatCommon` (`CoreHenderson` §ObservedSets, beside `Core.sigRhoHat`); every
+  `Unequal.*` estimator (`wtot` … `cRes` too) is an abbreviation at `obs = M.obs`, every `Model.*` one
+  at `obs = univ`, so `M.toUnequal.sigRhoHat w = sigRhoHat w` is `rfl`. `Model.sigRhoHat` is now
+  `Core.sigRhoHat`; eq. (39) as printed (`T - 2`) is the theorem `Model.sigRhoHat_eq` (`w > 0`;
+  blueprint `lem:sigRhoHat_eq`): the definitions differ only where some `wⱼ* = 0`, and every claim
+  about them assumes `w > 0`. Deleted: `toUnequal_wtot`, `_wall`, `_muHat`, `_sqrtSum`,
+  `_sigRhoHat`, `_tauHat`, `Unequal.count_of_full` (= `Core.count_univ`). Lean lines 44,072 →
+  44,070, theorems 2,159 → 2,153, backlog 9/98 → 9/98 (the nine new Core definitions, 55 lines,
+  cost what the deleted bodies and bridges saved).
   *Status 2026-12-13, lines on data:* `LineResidualsMoments` has no random variables left. `coef`,
   `noiseHat`, `lambdaHat` (`CoreVector.correctedLambda` at the data) are functions of the data
   vector; `unbiasedMean_lambdaHat` / `_pooled` say each entry of `Λ̂` is `Core.UnbiasedMean` for

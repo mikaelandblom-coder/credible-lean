@@ -757,7 +757,7 @@ theorem rhoPooled_smul {T : Type*} [DecidableEq J] [Fintype T] [DecidableEq T] (
         * (M.count w p.1 p.2 + M.sqrtSum w p.1 p.2 ^ 2 / (M.wtot w p.1 * M.wtot w p.2)) := by
     rw [mul_sum]; exact sum_congr rfl fun p _ => by ring
   have h1 : M.rhoPooled w (fun j => lam * sig j) X = M.rhoPooled w sig X / lam ^ 2 := by
-    simp only [Unequal.rhoPooled]
+    simp only [Unequal.rhoPooled, Core.rhoPooled]
     rw [e, div_div, mul_comm (lam ^ 2)]
   refine ⟨h1, fun i j => ?_⟩
   rw [h1]

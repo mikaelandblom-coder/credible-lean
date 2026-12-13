@@ -176,7 +176,7 @@ theorem sigRhoHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintype.car
     positivity
   refine (Core.sigRhoHat_unbiasedMean (fun _ => univ) w hw N (Crossed.levelCov row col α2 β2 γ2)
     (fun _ _ => rfl) i j (fun _ => hden ▸ hden0)).congr
-    (fun X => by rw [Core.sigRhoHat, hden]; rfl) ?_
+    (fun _ => rfl) ?_
   simp only [Core.sqrtSum_univ]
 
 /-- The cohort weights `aᵢₛ = wᵢₛ/wᵢ*` of `μ̂ᵢ` (`Core.aw`, all periods). -/

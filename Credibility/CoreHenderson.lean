@@ -565,10 +565,12 @@ section ObservedSets
 
 /-! ### The residual step on observed sets
 
-The cohort means and the weighted cross-products of eq. (39), for volumes `w` and observed
-periods `obs j ⊆ T` (`Unequal`: `Tⱼ`; `Model` and the crossed table: `obs j = T`), on any table of
-the shape of `unbiasedMean_res` with `n(i, j, s) = Nᵢⱼ/√(wᵢₛwⱼₛ)` and any level part `L`.
-`Unequal` and `Model` (`CrossedEstimation`) take their versions as corollaries. -/
+The estimators of eq. (39), for volumes `w` and observed periods `obs j ⊆ T` (`Unequal`: `Tⱼ`;
+`Model` and the crossed table: `obs j = T`), each defined once: `Unequal.*` and `Model.*` are
+abbreviations at `obs = M.obs` and `obs = univ` (`Model.sigRhoHat_eq` is eq. (39) as printed, with
+`T - 2`). The residual step on any table of the shape of `unbiasedMean_res` with
+`n(i, j, s) = Nᵢⱼ/√(wᵢₛwⱼₛ)` and any level part `L`: `Unequal` and `Model` (`CrossedEstimation`)
+take their versions as corollaries. -/
 
 variable (obs : J → Finset T) (w : J → T → ℝ)
 
@@ -612,6 +614,58 @@ noncomputable def qHat (X : J × T → ℝ) (i j : J) : ℝ :=
 omit [Fintype J] [DecidableEq J] in
 /-- `σ²ᵢⱼρᵢⱼ^ = Qᵢⱼ / (Sᵢⱼ + nᵢⱼ wᵢ*wⱼ*/Sᵢⱼ)`. -/
 noncomputable def sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ := qHat obs w X i j / den obs w i j
+
+omit [DecidableEq J] [DecidableEq T] in
+/-- `w** = Σⱼ wⱼ*`. -/
+def wall : ℝ := ∑ j, wtot obs w j
+
+omit [DecidableEq T] in
+/-- `ĉⱼ = Σᵢ (δᵢⱼ - wᵢ*/w**) σ²ᵢⱼρᵢⱼ^`, eq. (39). -/
+noncomputable def cHat (X : J × T → ℝ) (j : J) : ℝ :=
+  ∑ i, ((if i = j then 1 else 0) - wtot obs w i / wall obs w) * sigRhoHat obs w X i j
+
+omit [DecidableEq T] in
+/-- The estimator of `τ²`, eq. (39). -/
+noncomputable def tauHat (X : J × T → ℝ) : ℝ :=
+  (∑ j, wtot obs w j * ((muHat obs w X j - ∑ i, wtot obs w i / wall obs w * muHat obs w X i) ^ 2
+      - cHat obs w X j))
+    / (wall obs w - ∑ i, wtot obs w i ^ 2 / wall obs w)
+
+omit [DecidableEq T] in
+/-- `K̂ᵢⱼ = σ²ᵢⱼρᵢⱼ^ + τ̂²δᵢⱼ`, last line of eq. (39). -/
+noncomputable def KHat (X : J × T → ℝ) (i j : J) : ℝ :=
+  sigRhoHat obs w X i j + tauHat obs w X * (if i = j then 1 else 0)
+
+omit [DecidableEq T] in
+/-- PLAN G1, one common covariance: `ĉ`, the average of `σ²ᵢⱼρᵢⱼ^` over the pairs `i ≠ j`. -/
+noncomputable def commonCovHat (X : J × T → ℝ) : ℝ :=
+  (∑ p ∈ (univ : Finset J).offDiag, sigRhoHat obs w X p.1 p.2) / #(univ : Finset J).offDiag
+
+omit [DecidableEq T] in
+/-- PLAN G1, one common correlation: the pooled
+`ρ̂ = Σ_{i≠j} Qᵢⱼ / Σ_{i≠j} σᵢσⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))` with given base standard deviations `σⱼ`
+(the app plugs in `σ̃ⱼ`). Summing over `i < j` gives the same ratio, both sums being symmetric. -/
+noncomputable def rhoPooled (sig : J → ℝ) (X : J × T → ℝ) : ℝ :=
+  (∑ p ∈ (univ : Finset J).offDiag, qHat obs w X p.1 p.2)
+    / ∑ p ∈ (univ : Finset J).offDiag, sig p.1 * sig p.2
+        * (count obs w p.1 p.2 + sqrtSum obs w p.1 p.2 ^ 2 / (wtot obs w p.1 * wtot obs w p.2))
+
+omit [DecidableEq T] in
+/-- PLAN G1: the table with every off-diagonal entry replaced by the common `ĉ`. -/
+noncomputable def sigCommon (X : J × T → ℝ) (i j : J) : ℝ :=
+  if i = j then sigRhoHat obs w X j j else commonCovHat obs w X
+
+omit [DecidableEq T] in
+/-- PLAN G1: `ĉⱼ` of eq. (39) on the common-covariance table `sigCommon`. -/
+noncomputable def cHatCommon (X : J × T → ℝ) (j : J) : ℝ :=
+  ∑ i, ((if i = j then 1 else 0) - wtot obs w i / wall obs w) * sigCommon obs w X i j
+
+omit [DecidableEq T] in
+/-- PLAN G1: `τ̂²` of eq. (39) on the common-covariance table `sigCommon`. -/
+noncomputable def tauHatCommon (X : J × T → ℝ) : ℝ :=
+  (∑ j, wtot obs w j * ((muHat obs w X j - ∑ i, wtot obs w i / wall obs w * muHat obs w X i) ^ 2
+      - cHatCommon obs w X j))
+    / (wall obs w - ∑ i, wtot obs w i ^ 2 / wall obs w)
 
 omit [Fintype J] [DecidableEq J] in
 lemma muHat_eq_aw (X : J × T → ℝ) (i : J) : muHat obs w X i = ∑ s, aw obs w i s * X (i, s) := by

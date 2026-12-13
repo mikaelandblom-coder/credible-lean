@@ -280,7 +280,10 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 
 \begin{definition}[Estimators]\label{def:U_estimators}
   \lean{Credibility.Unequal.sigRhoHat, Credibility.Unequal.cHat,
-        Credibility.Unequal.tauHat, Credibility.Unequal.KHat}
+        Credibility.Unequal.tauHat, Credibility.Unequal.KHat,
+        Credibility.Core.wall, Credibility.Core.cHat, Credibility.Core.tauHat, Credibility.Core.KHat,
+        Credibility.Core.commonCovHat, Credibility.Core.rhoPooled, Credibility.Core.sigCommon,
+        Credibility.Core.cHatCommon, Credibility.Core.tauHatCommon}
   \leanok
   \uses{def:U_count, def:estimators}
   \eqth{39} with the sums over $T_{ij}$ and $T - 2$ replaced by $n_{ij}$:
@@ -288,14 +291,16 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
     \widehat{\sigma^2_{ij}\rho_{ij}} = \frac{1}{D_{ij}}\sum_{t \in T_{ij}}
       \sqrt{w_{it}w_{jt}}\,(\mu_{it}-\hmu_i)(\mu_{jt}-\hmu_j),
   \]
-  and $\hat c_j$, $\widehat{\tau^2}$, $\hat K_{ij}$ as in \eqth{39}.
+  and $\hat c_j$, $\widehat{\tau^2}$, $\hat K_{ij}$ as in \eqth{39}. Each is defined once, on given
+  observed sets (\texttt{Core}); the unequal-length estimators take $T_j$, those of \eqth{39}
+  take $T_j = T$.
 \end{definition}
 
 \begin{lemma}\label{lem:U_count}
-  \lean{Credibility.Unequal.count_self, Credibility.Unequal.count_of_full}
+  \lean{Credibility.Unequal.count_self}
   \leanok
   \uses{def:U_count}
-  $n_{jj} = |T_j| - 2$, and $n_{ij} = T - 2$ if all $T_j = T$.
+  $n_{jj} = |T_j| - 2$, and $n_{ij} = T - 2$ if all $T_j = T$ (Lemma~\ref{lem:sigRhoHat_eq}).
 \end{lemma}
 \begin{proof}
   \leanok
@@ -317,19 +322,16 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \end{proof}
 
 \begin{lemma}[Back to the thesis]\label{lem:U_estimators_full}
-  \lean{Credibility.Model.toUnequal_wtot, Credibility.Model.toUnequal_wall,
-        Credibility.Model.toUnequal_muHat, Credibility.Model.toUnequal_sqrtSum,
-        Credibility.Model.toUnequal_sigRhoHat, Credibility.Model.toUnequal_tauHat,
-        Credibility.Model.toUnequal_den_ne}
+  \lean{Credibility.Model.toUnequal_den_ne}
   \leanok
   \uses{def:U_estimators, def:estimators, lem:U_full}
-  With $T_j = T$ the estimators are those of \eqth{39}, and $T \ge 2$ gives
-  $D_{ij} > 0$.
+  With $T_j = T$ the estimators are those of \eqth{39} (by definition: both are the estimators on
+  observed sets at $T_j = T$), and $T \ge 2$ gives $D_{ij} > 0$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:U_count, lem:U_den}
-  $T_{ij} = T$, so $n_{ij} = T - 2$ (Lemma~\ref{lem:U_count}) and $|T_{ij}| \ge 2$.
+  \uses{lem:U_den}
+  $T_{ij} = T$, so $|T_{ij}| \ge 2$ (Lemma~\ref{lem:U_den}).
 \end{proof}
 
 \begin{lemma}\label{lem:U_special}

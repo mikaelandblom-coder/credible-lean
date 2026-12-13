@@ -214,7 +214,22 @@ proved once for any symmetric $C$.
       {w_{**} - \sum_i w_{i*}^2/w_{**}}, \qquad
     \hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \widehat{\tau^2}\delta_{ij}.
   \end{align*}
+  In Lean these are the estimators on observed sets (Definition~\ref{def:U_estimators}) at
+  $T_j = T$, where $T - 2$ is the per-pair count $n_{ij}$ (Lemma~\ref{lem:sigRhoHat_eq}).
 \end{definition}
+
+\begin{lemma}[\eqth{39} as printed]\label{lem:sigRhoHat_eq}
+  \lean{Credibility.Model.sigRhoHat_eq}
+  \leanok
+  \uses{def:estimators}
+  With volumes $w > 0$ and every period observed, the per-pair count is
+  $n_{ij} = T - \sum_t w_{it}/w_{i*} - \sum_t w_{jt}/w_{j*} = T - 2$, so
+  $\widehat{\sigma^2_{ij}\rho_{ij}}$ has the denominator $S_{ij} + (T-2)w_{i*}w_{j*}/S_{ij}$ of \eqth{39}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each cohort's shares $w_{jt}/w_{j*}$ add up to one.
+\end{proof}
 
 \begin{corollary}[Estimation, \eqth{37}--\eqth{41}]\label{cor:estimation}
   \lean{Credibility.Model.unbiased_dev, Credibility.Model.a_special,
@@ -241,11 +256,11 @@ proved once for any symmetric $C$.
 \begin{proof}
   \leanok
   \uses{lem:U_unbiased_dev, lem:U_special, thm:U_unbiased, thm:U_sigRhoHat_self,
-        lem:U_full, lem:U_estimators_full}
+        lem:U_full}
   The case $T_j = T$ of Lemmas~\ref{lem:U_unbiased_dev} and~\ref{lem:U_special}
   and Theorems~\ref{thm:U_unbiased} and~\ref{thm:U_sigRhoHat_self}: then
-  $T_{ij} = T$, the count $n_{ij}$ is $T - 2$, and $T \ge 2$ makes every denominator
-  positive (Lemma~\ref{lem:U_estimators_full}). The unbiasedness is the Core form of
+  $T_{ij} = T$, the count $n_{ij}$ is $T - 2$, and the estimators are the unequal-length ones
+  by definition; $T \ge 2$ makes every denominator positive (Lemma~\ref{lem:U_estimators_full}). The unbiasedness is the Core form of
   Theorem~\ref{thm:U_core} at $N_{ij} = \sigma_i\sigma_j\rho_{ij}$ (there is no separate
   statement for the full model); the estimators below are stated as
   \texttt{Core.UnbiasedMean M.cov (oneMean J T)}, one \texttt{rw} from it

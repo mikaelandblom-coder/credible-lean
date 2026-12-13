@@ -196,21 +196,22 @@ theorem rhoPooled_removed (hT : 2 ≤ Fintype.card T) {u : T → ℝ} (hu : ∀ 
     have : (2 : ℝ) ≤ Fintype.card T := by exact_mod_cast hT
     linarith
   have hU : 0 < ∑ t, u t := sum_pos (fun t _ => hu t) univ_nonempty
-  have hden : ∀ i j : J, ((Fintype.card T : ℝ) - 2)
+  have hden : ∀ i j : J, Core.count (fun _ => univ) w i j
       + Model.sqrtSum w i j ^ 2 / (Model.wtot w i * Model.wtot w j) = (Fintype.card T : ℝ) - 1 := by
     intro i j
     have hs : Model.sqrtSum w i j = ∑ t, u t := by
       simp only [Core.sqrtSum_univ, hw]
       exact Finset.sum_congr rfl fun t _ => Real.sqrt_mul_self (hu t).le
     have ht : ∀ k, Model.wtot w k = ∑ t, u t := fun k => by simp [Core.wtot, hw]
-    rw [hs, ht, ht, sq, div_self (mul_pos hU hU).ne']; ring
+    rw [Core.count_univ w ((ht i).trans_ne hU.ne') ((ht j).trans_ne hU.ne'), hs, ht, ht, sq,
+      div_self (mul_pos hU hU).ne']; ring
   have hqjj : ∀ j, 0 ≤ Model.qHat w X j j := fun j => by
     simp only [Core.qHat_univ]
     exact Finset.sum_nonneg fun t _ => by
       rw [mul_assoc]; exact mul_nonneg (Real.sqrt_nonneg _) (mul_self_nonneg _)
   have hsig : ∀ j, sigHat w X j ^ 2 = Model.qHat w X j j / ((Fintype.card T : ℝ) - 1) :=
     fun j => Real.sq_sqrt (div_nonneg (hqjj j) hT1.le)
-  simp only [Model.rhoPooled, hden, hoff]
+  simp only [Model.rhoPooled, Core.rhoPooled, hden, hoff]
   rw [← Finset.sum_mul]
   simp only [hsig, ← Finset.sum_div]
   rw [neg_div, neg_div, div_div, mul_comm]

@@ -45,7 +45,7 @@ variable (w : J → T → ℝ)
 abbrev wtot (j : J) : ℝ := Core.wtot (fun _ => univ) w j
 
 /-- `w** = Σⱼ wⱼ*`. -/
-def wall : ℝ := ∑ j, wtot w j
+abbrev wall : ℝ := Core.wall (fun _ => univ) w
 
 variable {w} in
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in
@@ -61,47 +61,49 @@ noncomputable abbrev muHat (X : J × T → ℝ) (j : J) : ℝ := Core.muHat (fun
 /-- `Qᵢⱼ = Σₜ √(wᵢₜwⱼₜ)(μᵢₜ - μ̂ᵢ)(μⱼₜ - μ̂ⱼ)`, the numerator of eq. (39). -/
 noncomputable abbrev qHat (X : J × T → ℝ) (i j : J) : ℝ := Core.qHat (fun _ => univ) w X i j
 
-/-- The estimator of `σ²ᵢⱼρᵢⱼ`, first line of eq. (39): `Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)`. -/
-noncomputable def sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ :=
-  qHat w X i j
-    / (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j)
+/-- The estimator of `σ²ᵢⱼρᵢⱼ`, first line of eq. (39): `Core.sigRhoHat` with every period
+observed; `sigRhoHat_eq` is the equation as printed, with `T - 2`. -/
+noncomputable abbrev sigRhoHat (X : J × T → ℝ) (i j : J) : ℝ :=
+  Core.sigRhoHat (fun _ => univ) w X i j
 
 /-- PLAN G1, one common covariance: `ĉ`, the average of `σ²ᵢⱼρᵢⱼ^` over the pairs `i ≠ j`. -/
-noncomputable def commonCovHat (X : J × T → ℝ) : ℝ :=
-  (∑ p ∈ (univ : Finset J).offDiag, sigRhoHat w X p.1 p.2) / #(univ : Finset J).offDiag
+noncomputable abbrev commonCovHat (X : J × T → ℝ) : ℝ := Core.commonCovHat (fun _ => univ) w X
 
 /-- PLAN G1, one common correlation:
-`ρ̂ = Σ_{i≠j} Qᵢⱼ / Σ_{i≠j} σᵢσⱼ((T - 2) + Sᵢⱼ²/(wᵢ*wⱼ*))` with given `σⱼ`. -/
-noncomputable def rhoPooled (sig : J → ℝ) (X : J × T → ℝ) : ℝ :=
-  (∑ p ∈ (univ : Finset J).offDiag, qHat w X p.1 p.2)
-    / ∑ p ∈ (univ : Finset J).offDiag, sig p.1 * sig p.2
-        * (((Fintype.card T : ℝ) - 2) + sqrtSum w p.1 p.2 ^ 2 / (wtot w p.1 * wtot w p.2))
+`ρ̂ = Σ_{i≠j} Qᵢⱼ / Σ_{i≠j} σᵢσⱼ(nᵢⱼ + Sᵢⱼ²/(wᵢ*wⱼ*))` with given `σⱼ` (`nᵢⱼ = T - 2`,
+`Core.count_univ`). -/
+noncomputable abbrev rhoPooled (sig : J → ℝ) (X : J × T → ℝ) : ℝ :=
+  Core.rhoPooled (fun _ => univ) w sig X
 
 /-- PLAN G1: the table with every off-diagonal entry replaced by the common `ĉ`. -/
-noncomputable def sigCommon (X : J × T → ℝ) (i j : J) : ℝ :=
-  if i = j then sigRhoHat w X j j else commonCovHat w X
+noncomputable abbrev sigCommon (X : J × T → ℝ) (i j : J) : ℝ := Core.sigCommon (fun _ => univ) w X i j
 
 /-- PLAN G1: `ĉⱼ` of eq. (39) on the common-covariance table. -/
-noncomputable def cHatCommon (X : J × T → ℝ) (j : J) : ℝ :=
-  ∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * sigCommon w X i j
+noncomputable abbrev cHatCommon (X : J × T → ℝ) (j : J) : ℝ := Core.cHatCommon (fun _ => univ) w X j
 
 /-- PLAN G1: `τ̂²` of eq. (39) on the common-covariance table. -/
-noncomputable def tauHatCommon (X : J × T → ℝ) : ℝ :=
-  (∑ j, wtot w j * ((muHat w X j - ∑ i, wtot w i / wall w * muHat w X i) ^ 2 - cHatCommon w X j))
-    / (wall w - ∑ i, wtot w i ^ 2 / wall w)
+noncomputable abbrev tauHatCommon (X : J × T → ℝ) : ℝ := Core.tauHatCommon (fun _ => univ) w X
 
 /-- `ĉⱼ = Σᵢ (δᵢⱼ - wᵢ*/w**) σ²ᵢⱼρᵢⱼ^`, eq. (39). -/
-noncomputable def cHat (X : J × T → ℝ) (j : J) : ℝ :=
-  ∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * sigRhoHat w X i j
+noncomputable abbrev cHat (X : J × T → ℝ) (j : J) : ℝ := Core.cHat (fun _ => univ) w X j
 
 /-- The estimator of `τ²`, eq. (39). -/
-noncomputable def tauHat (X : J × T → ℝ) : ℝ :=
-  (∑ j, wtot w j * ((muHat w X j - ∑ i, wtot w i / wall w * muHat w X i) ^ 2 - cHat w X j))
-    / (wall w - ∑ i, wtot w i ^ 2 / wall w)
+noncomputable abbrev tauHat (X : J × T → ℝ) : ℝ := Core.tauHat (fun _ => univ) w X
 
 /-- `K̂ᵢⱼ = σ²ᵢⱼρᵢⱼ^ + τ̂²δᵢⱼ`, last line of eq. (39). -/
-noncomputable def KHat (X : J × T → ℝ) (i j : J) : ℝ :=
-  sigRhoHat w X i j + tauHat w X * (if i = j then 1 else 0)
+noncomputable abbrev KHat (X : J × T → ℝ) (i j : J) : ℝ := Core.KHat (fun _ => univ) w X i j
+
+variable {w} in
+omit [Fintype J] [DecidableEq J] in
+/-- **First line of eq. (39), as printed:** `σ²ᵢⱼρᵢⱼ^ = Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)`. With every
+period observed the per-pair count `nᵢⱼ` of the general estimator is `T - 2` (`Core.count_univ`). -/
+theorem sigRhoHat_eq (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) (i j : J) :
+    sigRhoHat w X i j = qHat w X i j
+      / (sqrtSum w i j + ((Fintype.card T : ℝ) - 2) * wtot w i * wtot w j / sqrtSum w i j) := by
+  rcases isEmpty_or_nonempty T with hT | hT
+  · simp [Core.sigRhoHat, Core.qHat]
+  rw [sigRhoHat, Core.sigRhoHat, Core.den,
+    Core.count_univ w (wtot_pos hw i).ne' (wtot_pos hw j).ne']
 
 /-- The classical Bühlmann–Straub variance estimate, eq. (13):
 `σ̂² = (1/J) Σⱼ σ̂ⱼ²` with `σ̂ⱼ² = Σₜ wⱼₜ(μⱼₜ - μ̂ⱼ)²/(T - 1)`. The thesis writes `1/T`, a typo
@@ -117,36 +119,10 @@ noncomputable def tauHatBS (X : J × T → ℝ) : ℝ :=
       - ((Fintype.card J : ℝ) - 1) * sigHatBS w X)
     / (wall w - ∑ i, wtot w i ^ 2 / wall w)
 
-/-! ### Back to the thesis: the estimators of `Unequal` with `Tⱼ = T` -/
+/-! ### Back to the thesis: the estimators of `Unequal` with `Tⱼ = T`
 
-omit [Fintype J] [DecidableEq J] [DecidableEq T] in
-lemma toUnequal_wtot [Nonempty T] : M.toUnequal.wtot w = wtot w := rfl
-
-omit [DecidableEq J] [DecidableEq T] in
-lemma toUnequal_wall [Nonempty T] : M.toUnequal.wall w = wall w := rfl
-
-omit [Fintype J] [DecidableEq J] [DecidableEq T] in
-lemma toUnequal_muHat [Nonempty T] (X : J × T → ℝ) : M.toUnequal.muHat w X = muHat w X := rfl
-
-omit [Fintype J] [DecidableEq J] in
-lemma toUnequal_sqrtSum [Nonempty T] : M.toUnequal.sqrtSum w = sqrtSum w := by
-  funext i j; simp [Unequal.sqrtSum, sqrtSum, Unequal.overlap, toUnequal]
-
-variable {w} in
-omit [Fintype J] [DecidableEq J] in
-/-- With `Tⱼ = T` the per-pair count is `T - 2`, so the estimators agree. -/
-lemma toUnequal_sigRhoHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.sigRhoHat w X = sigRhoHat w X := by
-  funext i j
-  rw [Unequal.sigRhoHat, Unequal.den, M.toUnequal.count_of_full w hw (fun _ => rfl),
-    toUnequal_sqrtSum]
-  simp [sigRhoHat, Unequal.overlap, toUnequal]
-  rfl
-
-variable {w} in
-lemma toUnequal_tauHat [Nonempty T] (hw : ∀ j t, 0 < w j t) (X : J × T → ℝ) :
-    M.toUnequal.tauHat w X = tauHat w X := by
-  simp only [Unequal.tauHat, Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl
+`M.toUnequal.sigRhoHat w` is `sigRhoHat w` by definition (both are `Core.sigRhoHat` at
+`obs = univ`); likewise `wtot`, `wall`, `muHat`, `sqrtSum`, `cHat`, `tauHat`, `KHat`. -/
 
 variable {w} in
 omit [Fintype J] [DecidableEq J] in
@@ -180,7 +156,7 @@ theorem σ2ρ_special (i j : J) :
   rcases isEmpty_or_nonempty T with hT | hT
   · simp [σ2, Core.wtot]
   classical
-  rw [← M.toUnequal_σ2, ← M.toUnequal_sqrtSum]
+  rw [← M.toUnequal_σ2]
   exact M.toUnequal.σ2ρ_special sig hw hσ i j
 
 omit hσ [Fintype J] [DecidableEq J] in
@@ -190,14 +166,12 @@ theorem sigRhoHat_self (X : J × T → ℝ) (j : J) :
     sigRhoHat w X j j
       = (∑ t, w j t * (X (j, t) - muHat w X j) ^ 2 / ((Fintype.card T : ℝ) - 1)) / wtot w j := by
   rcases isEmpty_or_nonempty T with hT | hT
-  · simp [sigRhoHat]
+  · simp [Core.sigRhoHat, Core.qHat]
   classical
   -- The estimator does not involve the model; any one will do.
   let M₀ : Model J T := ⟨1, fun _ _ => 1, fun _ _ => 1, one_pos, fun _ _ => one_pos,
     fun _ => rfl, fun _ _ => rfl⟩
-  rw [← M₀.toUnequal_sigRhoHat hw, M₀.toUnequal.sigRhoHat_self hw X j]
-  simp [toUnequal]
-  rfl
+  exact M₀.toUnequal.sigRhoHat_self hw X j |>.trans (by simp [toUnequal])
 
 /-- **The classical `τ̂²` on any model** (eq. (13)): `τ̂²` is unbiased for
 `τ² + (Σⱼ wⱼ*cⱼ - ((J - 1)/J) Σⱼ wⱼ*σ²ⱼⱼρⱼⱼ)/D`, with `cⱼ = Σᵢ (δᵢⱼ - wᵢ*/w**)σ²ᵢⱼρᵢⱼ` and
@@ -219,7 +193,7 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
       * ((∑ j, wtot w j * cHat w X j)
       + -(((Fintype.card J : ℝ) - 1) / Fintype.card J) * ∑ j, wtot w j * sigRhoHat w X j j)
         = tauHatBS w X := fun X => by
-    simp only [tauHatBS, tauHat, sigHatBS, hself, mul_sub, sum_sub_distrib]
+    simp only [tauHatBS, tauHat, Core.tauHat, sigHatBS, hself, mul_sub, sum_sub_distrib]
     field_simp
     ring
   -- The Core forms of `Unequal` at the full model (`Tⱼ = T`), at the thesis noise table.
@@ -230,18 +204,15 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
   have hs : ∀ i j, Core.UnbiasedMean M.cov (oneMean J T) (fun X => sigRhoHat w X i j)
       (M.σ2 i j * M.ρ i j) := fun i j => by
     rw [hcov]
-    exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (hden i j)).congr
-        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (hμ i j)
+    exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (hden i j)).congr (fun _ => rfl) (hμ i j)
   have hc : ∀ j, Core.UnbiasedMean M.cov (oneMean J T) (fun X => cHat w X j)
       (∑ i, ((if i = j then 1 else 0) - wtot w i / wall w) * (M.σ2 i j * M.ρ i j)) := fun j => by
     rw [hcov]
-    exact (M.toUnequal.cHat_unbiasedMean w hw _ _ hden j).congr
-        (fun X => by simp only [Unequal.cHat, M.toUnequal_sigRhoHat hw]; rfl)
-        (sum_congr rfl fun i _ => by rw [hμ, M.toUnequal_wtot, M.toUnequal_wall])
+    exact (M.toUnequal.cHat_unbiasedMean w hw _ _ hden j).congr (fun _ => rfl)
+        (sum_congr rfl fun i _ => by rw [hμ]; rfl)
   have hτ : Core.UnbiasedMean M.cov (oneMean J T) (tauHat w) M.τ2 := by
     rw [hcov]
-    exact (M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
-        (fun X => M.toUnequal_tauHat hw X) rfl
+    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)
   exact (hτ.add
     (((Core.UnbiasedMean.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
       ((Core.UnbiasedMean.sum univ fun j _ =>
@@ -284,7 +255,7 @@ theorem tauHatBS_unbiased_corr (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.c
       = wall w * (wall w - ∑ i, wtot w i ^ 2 / wall w) := by
     rw [Finset.sum_offDiag_eq univ fun a b => wtot w a * wtot w b, ← sum_mul_sum, ← sum_div, mul_sub,
       mul_div_cancel₀ _ hWall.ne']
-    simp [wall, sq]
+    simp [Core.wall, sq]
   -- `Σⱼ wⱼ cⱼ = Σⱼ wⱼCⱼⱼ - (N + Σⱼ wⱼ²Cⱼⱼ)/w**`.
   have h1 : ∑ j, wtot w j * ∑ i, ((if i = j then 1 else 0) - wtot w i / wall w)
         * (M.σ2 i j * M.ρ i j)
@@ -303,7 +274,7 @@ theorem tauHatBS_unbiased_corr (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.c
     rw [sum_congr rfl fun j _ => by rw [mul_div_cancel₀ _ (hW j).ne']]
     simp
   have h4 : ∑ j, wtot w j * wtot w j * (M.σ2 j j * M.ρ j j) = s ^ 2 * wall w := by
-    simp only [hdiag, wall, mul_sum]
+    simp only [hdiag, Core.wall, mul_sum]
     exact sum_congr rfl fun j _ => by field_simp [(hW j).ne']
   rw [h1, h2, h3, h4, hden]
   field_simp

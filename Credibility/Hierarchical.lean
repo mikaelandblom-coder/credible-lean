@@ -742,7 +742,7 @@ lemma muHat_grpData [Nonempty T] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t)
 omit [Fintype J] [DecidableEq J] [Fintype G] in
 lemma sigRhoHat_grpData [Nonempty T] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t) (g : G) (i j : J) :
     sigRhoHat w (grpData grp g) i j = 0 := by
-  simp [sigRhoHat, muHat_grpData grp hw, grpData]
+  simp [Core.sigRhoHat, Core.qHat, muHat_grpData grp hw, grpData]
 
 omit [Fintype G] in
 lemma tauHat_grpData [Nonempty T] [Nonempty J] {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t) (g : G) :
@@ -751,8 +751,8 @@ lemma tauHat_grpData [Nonempty T] [Nonempty J] {w : J → T → ℝ} (hw : ∀ j
         / (wall w - ∑ i, wtot w i ^ 2 / wall w) := by
   have hS : 0 < wall w := Finset.sum_pos (fun j _ => wtot_pos hw j) Finset.univ_nonempty
   have hc : ∀ j, cHat w (grpData grp g) j = 0 := fun j => by
-    simp [cHat, sigRhoHat_grpData grp hw]
-  simp only [tauHat, hc, muHat_grpData grp hw, sub_zero]
+    simp [Core.cHat, sigRhoHat_grpData grp hw]
+  simp only [tauHat, Core.tauHat, hc, muHat_grpData grp hw, sub_zero]
   congr 1
   set Wg := groupWeight grp (wtot w) g
   have h1 : ∑ i, wtot w i / wall w * grpOne grp g i = Wg / wall w := by
@@ -804,10 +804,12 @@ theorem sigRhoHat_unbiasedG (hT : 2 ≤ Fintype.card T) (φ : ℝ) (i j : J) :
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
   have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
     funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
-  have h := M.unbiasedG_of grp (by
+  have h0 : Core.UnbiasedMean M.cov (oneMean J T) (fun X => sigRhoHat w X i j)
+      (M.σ2 i j * M.ρ i j) := by
     rw [hcov]
     exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ i j (M.toUnequal_den_ne hw hT i j)).congr
-      (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ i j)) φ
+      (fun _ => rfl) (M.toUnequal_muCov sig hw hσ i j)
+  have h := M.unbiasedG_of grp h0 φ
   simpa [sigRhoHat_grpData _ hw] using h
 
 /-- Bridge 5: with group levels, `E τ̂² = τ² - φτ²·π`, with `π` the weighted
@@ -819,11 +821,11 @@ theorem tauHat_unbiasedG (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
   have : Nonempty T := Fintype.card_pos_iff.mp (by omega)
   have hcov : M.cov = Unequal.unequalCov w (Matrix.of fun i j => sig i * sig j * M.ρ i j) M.τ2 :=
     funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
-  have h := M.unbiasedG_of grp (by
+  have h0 : Core.UnbiasedMean M.cov (oneMean J T) (tauHat w) M.τ2 := by
     rw [hcov]
-    exact (M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT)
-      (M.toUnequal.wall_sub_ne_zero w hw hJ)).congr
-      (fun X => M.toUnequal_tauHat hw X) rfl) φ
+    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT)
+      (M.toUnequal.wall_sub_ne_zero w hw hJ)
+  have h := M.unbiasedG_of grp h0 φ
   convert h using 1
   rw [← sum_tauHat_grpData grp hJ hw]
   ring
@@ -835,7 +837,7 @@ theorem KHat_unbiasedG (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J) (
         + (M.τ2 - φ * M.τ2 * withinShare grp (wtot w)) * (if i = j then 1 else 0)) :=
   ((M.sigRhoHat_unbiasedG grp sig hw hσ hT φ i j).add
     ((M.tauHat_unbiasedG grp sig hw hσ hT hJ φ).const_mul (if i = j then 1 else 0))).congr
-    (fun X => by simp only [KHat]; ring) (by ring)
+    (fun X => by simp only [KHat, Core.KHat]; ring) (by ring)
 
 /-- `K̂` estimates `K_G - φτ²·[g(i) = g(j)]`, the thesis `K` for the non-shared
 part `(1-φ)τ²` (all the within-group weights need, by Bridge 4), exactly when
@@ -903,7 +905,7 @@ theorem pairHat_unbiased (hT : 2 ≤ Fintype.card T) {i j : J} (hij : i ≠ j) :
       (M.σ2 k l * M.ρ k l) := fun k l => by
     rw [hcov]
     exact (M.toUnequal.sigRhoHat_unbiasedMean w hw _ _ k l (M.toUnequal_den_ne hw hT k l)).congr
-        (fun X => by rw [M.toUnequal_sigRhoHat hw]) (M.toUnequal_muCov sig hw hσ k l)
+        (fun _ => rfl) (M.toUnequal_muCov sig hw hσ k l)
   refine (hsq.add ((((hs i i).add (hs j j)).add ((hs i j).const_mul (-2))).const_mul (-1))).congr
     (fun X => by simp only [pairHat]; ring) ?_
   have hσ2 : M.σ2 j i = M.σ2 i j := by
