@@ -227,6 +227,112 @@ proved once for any symmetric $C$.
   effects and all skewness. With independent sources it is one fourth cumulant per source.
 \end{remark}
 
+\begin{lemma}[A fitted form against a product of linear forms]\label{lem:quadProdCov}
+  \lean{Credibility.Cumulants.quadProdCov, Credibility.Cumulants.symOuter,
+        Credibility.Cumulants.quad_symOuter, Credibility.Cumulants.symOuter_mulVec,
+        Credibility.Cumulants.symOuter_symm, Credibility.Cumulants.trace_mul_symOuter,
+        Credibility.Cumulants.covQuad_symOuter, Credibility.Cumulants.quadProdCov_of_orth,
+        Credibility.Cumulants.sum_kappa4_sources, Credibility.Cumulants.sum_comm_pairs,
+        Credibility.Cumulants.HasFourthCumulant.swap_last}
+  \leanok
+  \uses{def:covQuad}
+  $(u^\top y)(v^\top y) = y^\top My$ with $M = (uv^\top + vu^\top)/2$. If $Am = 0$ and $A$, $C$ are
+  symmetric, the covariance of Definition~\ref{def:covQuad} of $A$ and $M$ is
+  \[ 2(Cu)^\top A(Cv) + (v^\top m)\textstyle\sum A_{ij}u_k\kappa_{3,ijk}
+     + (u^\top m)\sum A_{ij}v_k\kappa_{3,ijk} + \sum A_{ij}u_av_b\kappa_{4,ijab}. \]
+  $M$ is not invariant, so its mean lets $\kappa_3$ in. If $u^\top m = v^\top m = 0$ and
+  $A(Cu) = 0$, only the last term is left; with independent sources it is
+  $\sum_s c_{4s}(B^\top AB)_{ss}(B^\top u)_s(B^\top v)_s$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $C M C = \tfrac12((Cu)(Cv)^\top + (Cv)(Cu)^\top)$ gives the trace; $Mm$ gives the third-cumulant
+  terms; $\kappa_4$ is symmetric in its last pair.
+\end{proof}
+
+\begin{theorem}[The covariance of a quadratic form with a product]\label{thm:covariance_quad_mul_of_cumulants}
+  \lean{Credibility.Cumulants.covariance_quad_mul_of_cumulants}
+  \leanok
+  \uses{lem:quadProdCov}
+  For cells in $L^4$ with means $m$, covariance $C$, cumulant tables $\kappa_3$, $\kappa_4$, and a
+  symmetric $A$ with $Am = 0$, $\operatorname{cov}(Z^\top AZ, (u^\top Z)(v^\top Z))$ is the
+  expression of Lemma~\ref{lem:quadProdCov}. No distribution is assumed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_quad_of_cumulants, lem:quadProdCov}
+  Write the product as $Z^\top MZ$ and apply Theorem~\ref{thm:covariance_quad_of_cumulants}.
+\end{proof}
+
+\begin{theorem}[Henderson III against a product of linear forms]\label{thm:covariance_henderson_mul}
+  \lean{Credibility.Cumulants.covariance_henderson_mul, Credibility.Cumulants.henderson_eq_sum,
+        Credibility.Cumulants.memLp_henderson}
+  \leanok
+  \uses{thm:covariance_henderson, thm:covariance_quad_mul_of_cumulants}
+  For invariant symmetric forms ($Q_km = 0$),
+  $\operatorname{cov}(\hat\theta_l, (u^\top Z)(v^\top Z)) = \sum_k (H^{-1})_{lk}\,
+  \mathrm{quadProdCov}(Q_k, u, v)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_quad_mul_of_cumulants, lem:Cumulants_memLp_quadForm}
+  Bilinearity, as in Theorem~\ref{thm:covariance_henderson}.
+\end{proof}
+
+\begin{lemma}[The mean of Henderson III, as a random variable]\label{lem:integral_henderson}
+  \lean{Credibility.Cumulants.integral_henderson}
+  \leanok
+  \uses{thm:core_henderson_unbiased}
+  If the moment equations hold at $\theta$ ($H\theta = (\sum Q_k\circ C)_k$, e.g.\
+  $C = \sum_l\theta_lV_l$ on the forms' cells) and $Q_km = 0$, then
+  $\mathrm E\,\hat\theta = \theta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:core_integral_quad_mean}
+  $\mathrm E\,y^\top Q_ky = \sum Q_k\circ C + m^\top Q_km$, and $Q_km = 0$.
+\end{proof}
+
+\begin{theorem}[The plug-in's cross term, any $K$ linear in its parameters]\label{thm:crossTerm_henderson}
+  \lean{Credibility.Cumulants.crossTerm_henderson}
+  \leanok
+  \uses{thm:covariance_henderson_mul, lem:integral_henderson}
+  Let $A = a^\top Z$ be the predictor's error at the true parameters (the target may be a cell)
+  and $B = \sum_l(\hat\theta_l - \theta_l)\,g_l^\top Z$ the first-order effect of fitting them by
+  Henderson III, $g_l$ the derivative of the weights in $\theta_l$. Then
+  $2\mathrm E[AB] = 2\sum_l\sum_k(H^{-1})_{lk}\,\mathrm{quadProdCov}(Q_k, a, g_l)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_henderson_mul, lem:integral_henderson}
+  $\mathrm E[(\hat\theta_l - \theta_l)W] = \operatorname{cov}(\hat\theta_l, W)$ since
+  $\hat\theta$ is unbiased.
+\end{proof}
+
+\begin{corollary}[For the BLUP only fourth cumulants enter]\label{cor:crossTerm_henderson_of_orth}
+  \lean{Credibility.Cumulants.crossTerm_henderson_of_orth}
+  \leanok
+  \uses{thm:crossTerm_henderson}
+  If the predictor is unbiased at every $\theta$ ($a^\top m = g_l^\top m = 0$) and
+  $Q_k(Ca) = 0$, then
+  $2\mathrm E[AB] = 2\sum_{l,k}(H^{-1})_{lk}\sum(Q_k)_{ij}a_x(g_l)_b\kappa_{4,ijxb}$:
+  no third cumulants, no Gaussian term.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:crossTerm_henderson, lem:quadProdCov}
+  Lemma~\ref{lem:quadProdCov} with $u = a$.
+\end{proof}
+
+\begin{remark}[Finding 109]
+  For the BLUP, $\operatorname{Cov}(\text{data}, A)$ lies in the span of the design (its
+  Lagrange condition), so $Q_k(Ca) = 0$ for invariant forms (argued, not in Lean). Then the
+  first-order cross term of the plug-in is a pure fourth-cumulant term for every $K$ linear in
+  its parameters: zero for Gaussian cells (Kackar--Harville), never touched by skewness, and with
+  independent sources one number per source. Theorem~\ref{thm:crossTerm_bs} is the
+  Bühlmann--Straub case with its own estimators.
+\end{remark}
+
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
   \lean{Credibility.Model.unbiased_mul}
   \leanok

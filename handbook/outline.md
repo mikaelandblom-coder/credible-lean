@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 109 (2026-12-13): the plug-in's first-order cross term for any `K` linear in its parameters, Henderson III fit, `2E[AB] = 2Σₗₖ(H⁻¹)ₗₖ quadProdCov(Qₖ, a, gₗ)` (`Cumulants.crossTerm_henderson`); BLUP: only `Σ Qₖ a gₗ κ₄` (`crossTerm_henderson_of_orth`, sources form `sum_kappa4_sources`); next to the Finding 108 entry; watch out: `Qₖ(Ca) = 0` for the BLUP is argued, not in Lean. Also the appendix "Findings" line.
 - Finding 108 (2026-12-13): `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄` for Henderson III / MINQUE (`Cumulants.covariance_henderson`; sources form `invQuadCov_sources`), next to the Henderson III entry; watch out: the Gaussian `2 tr` form understates it under heavy tails, skewness does not matter.
 - Finding 101 update (2026-12-13, S163, numerical): the `\use` line of the selection-adjusted group credibility (handbook ~l. 1825) gives one within credibility `1 − σ²(n − df)/W`; with unequal volumes use a per-cohort `wⱼτ̃²/(wⱼτ̃² + σ²)`, `τ̃² = (W − σ²(n − df))/(Σw(n − df)/n)` (watch out: with one `Ẑ_w` the large-`n` excess at normal levels reaches 0.8σ² per cohort, not 0.094σ²).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the

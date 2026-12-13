@@ -71,6 +71,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 60 | F | Held-out years rarely choose between two good fits | proved |
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved |
+| 109 | E | The plug-in's first-order cross term `2E[AB]` for any `K` linear in its parameters, fitted by Henderson III / MINQUE; for the BLUP only `κ₄` enters (no skewness, zero when Gaussian) → 38, 108 | partly |
 | 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
 | 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
 | 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
@@ -2740,10 +2741,41 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the plug-in's first-order excess has a `g₃`-type term `∇wᵀCov(θ̂)∇w`, which is now available for any `K`
    linear in its parameters; the cross term `2E[AB]` needs instead `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's
    error vectors `u, v`, again `covQuad`, but the second form is not invariant, so its mean and `κ₃` terms stay.
+   *Done 2026-12-13, Finding 109:* one pair of `κ₃` terms stays, the term `4(Qₖm)ᵀC(Mm)` drops; for the BLUP both go.
    **Known vs new (2026-12-13; `studies/literature.md` "Variance components with time correlation"):**
    known: the sandwich itself, `Cov(σ̂) = N⁻¹MN⁻¹` with `M` from the covariance of `vh(ttᵀ)`, `t = Bᵀy`
    invariant, for any distribution (Teunissen & Amiri-Simkooei 2008, *J. Geod.* 82, Cor. 2; MINQUE, BIQUE,
    REML are special cases there), the Gaussian form, and the covariance of two quadratic forms with `κ₃`, `κ₄`.
    New here: `Γ` written out for arbitrary fourth cumulants (they do so only for elliptical `t`), the
    `κ₃`-free statement made explicit, the per-source form, and the Lean proof. Rao & Kleffe (1988) not read.
-   **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself; a fitted `κ₄`.
+   **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself (now Finding 109); a fitted `κ₄`.
+
+109. **The plug-in's first-order cross term for any `K` linear in its parameters, fitted by Henderson III /
+   MINQUE: `2E[AB] = 2 Σₗ Σₖ (H⁻¹)ₗₖ quadProdCov(Qₖ, a, gₗ)`; for the BLUP only the fourth cumulants
+   enter (Lean `Cumulants.crossTerm_henderson`, `crossTerm_henderson_of_orth`, in `HendersonMoments.lean`)**
+   (2026-12-13; part E with D and G; → 38, 108; U4a in `notes/unification.md`). Setting: cells `y` (any finite
+   index; the target may be one of them) in `L⁴` with means `m`, covariance `C`, cumulant tables `κ₃`, `κ₄`;
+   symmetric invariant forms (`Qₖm = 0`); the moment equations hold at the true `θ` (`Hθ = (Σ Qₖ∘C)ₖ`, e.g.
+   `C = Σ θₗVₗ`), so `θ̂` is unbiased (`integral_henderson`). Predictor error at the true `θ`: `A = aᵀy`;
+   first-order effect of the fit: `B = Σₗ (θ̂ₗ − θₗ) gₗᵀy`, `gₗ` the derivative of the weights in `θₗ`.
+   **Step 1** (`covariance_henderson_mul`): `cov(θ̂ₗ, (uᵀy)(vᵀy)) = Σₖ (H⁻¹)ₗₖ quadProdCov(Qₖ, u, v)`,
+   `quadProdCov(Q, u, v) = 2(Cu)ᵀQ(Cv) + (vᵀm) Σ Qᵢⱼuₖκ₃ᵢⱼₖ + (uᵀm) Σ Qᵢⱼvₖκ₃ᵢⱼₖ + Σ Qᵢⱼuₐv_bκ₄ᵢⱼₐ_b`
+   (`covQuad` with the symmetrized `(uvᵀ + vuᵀ)/2`; the product is not invariant, so its mean lets one pair of
+   `κ₃` terms in, the term `4(Qm)ᵀC(Mm)` still drops). **Step 2** (`crossTerm_henderson`): `E[(θ̂ₗ − θₗ)W] =
+   cov(θ̂ₗ, W)` gives the assembly. **The BLUP** (`crossTerm_henderson_of_orth`): if the predictor is unbiased
+   at every `θ` (`aᵀm = 0`, `gₗᵀm = 0`: `Xᵀd(θ) = x₀` for all `θ`) and `Qₖ(Ca) = 0`, then
+   `2E[AB] = 2 Σₗₖ (H⁻¹)ₗₖ Σ (Qₖ)ᵢⱼ aₓ (gₗ)_b κ₄ᵢⱼₓb`: **no third cumulants and no Gaussian term**; with
+   independent sources `Σₛ c₄ₛ (BᵀQₖB)ₛₛ (Bᵀa)ₛ (Bᵀgₗ)ₛ` (`sum_kappa4_sources`), one fourth cumulant per source.
+   *Why `Qₖ(Ca) = 0` for the BLUP (argued, not in Lean):* on the data rows `Ca = Kd − ℓ`, and the BLUP's
+   Lagrange condition is `Kd − ℓ = Xλ`; `Qₖ` vanishes on the target's row and `QₖX = 0`.
+   **Practice:** heavy tails move the fitted predictor's MSE at first order only through `κ₄`, both in `g₃`
+   (Finding 108) and in the cross term, for any linear covariance model (year shocks, crossed effects, layers),
+   not just Bühlmann–Straub; skewed claims change nothing at this order. Under normality it is Kackar & Harville's
+   (1984) zero. **Known vs new:** Chen, Lahiri & Rao (2025) give the cross term `g₄` (kurtosis only, no `κ₃`) for
+   Fay–Herriot with the Prasad–Rao `ψ̂`, `D` known: that model is a one-parameter Henderson III case here, so their
+   `g₄` should be a corollary (not checked). The general form for any `K` linear in its parameters was not found
+   in `studies/literature.md`; call it "a generalization", not "new", until Rao & Kleffe (1988) is read.
+   Finding 38 (Bühlmann–Straub, its own estimators, not Henderson III) has the same shape (`κ₄` only).
+   **Not claimed:** `Qₖ(Ca) = 0` for `Core.blup` in Lean (needs the joint data–target vector from `Core.Target`);
+   the remainder beyond first order; the sign (Finding 39: it can be positive); estimators other than
+   Henderson III / MINQUE (a fit covered only once written as `H⁻¹(yᵀQₖy)` with invariant `Qₖ`; truncation at 0 is outside).

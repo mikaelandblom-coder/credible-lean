@@ -131,6 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 109 (2026-12-13): §8.3 "Estimating it" can add that the plug-in's cross term, for any linear covariance model fitted by Henderson III, depends on the claims' shape only through the excess kurtosis (BLUP: no skewness, zero under normality); concordance `Cumulants.crossTerm_henderson`.
 - Finding 108 (2026-12-13): §8.3 "Estimating it" can say that a fitted `K` has a distribution-free standard error, `H⁻¹ΓH⁻ᵀ`, in which only the excess kurtosis enters (no skewness, no fixed effects); concordance entry `Cumulants.covariance_henderson`.
 - Finding 101 update (2026-12-13, S163): the large-`n` excess `(2/π)Z²(1 − Z)σ²` of the selection-adjusted blend holds with `σ²` estimated but not with unequal volumes (up to 0.27σ² with a per-cohort within credibility); the paper's open line (~l. 3924) can say so.
 - Taylor (2026, arXiv 2612.14162; `studies/literature.md` §10bv): CL, BF, Cape Cod and Gluck's Generalized Cape Cod as one state-space model of the row ultimates; §8.8 (Kalman form: Gluck's weights are its doubly-infinite, constant-noise case) and §10 Related work can cite it.

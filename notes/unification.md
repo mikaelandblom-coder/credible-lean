@@ -77,12 +77,13 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 - **U2. Restricted classes, generic**: done, `559768a` (`Blup.lean` §"Restricted classes",
   `Core.predMse_affine_eq_add`).
 - **U3. One MSE primitive**: done, `f8432ee` (`Core.predMse`; `Core.linMse` deleted).
-- **U4. The cross term beyond Bühlmann–Straub**: parked 2026-12-13 (research, not cleanup; reopen if
-  the journal paper needs a general estimation-cost row). U4a: does `FitCrossTerm`'s first-order
-  `2E[AB]` lift to `Core.Target` with any `K` and a quadratic unbiased `K̂`? needs `Cumulants`.
-  Input in place 2026-12-13 (Finding 108, `Cumulants.covariance_henderson`): `Cov(K̂)` for any `K` linear in
-  its parameters, `H⁻¹ΓH⁻ᵀ`. Still missing for U4a: `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's error
-  vectors (a non-invariant second form, so its mean and `κ₃` terms stay), then the `2E[AB]` assembly.
+- **U4. The cross term beyond Bühlmann–Straub**: U4a done 2026-12-13 (Finding 109,
+  `HendersonMoments.lean`): `covariance_henderson_mul` (`cov(θ̂ₗ, (uᵀy)(vᵀy))`) and
+  `crossTerm_henderson` (`2E[AB]` for any `K` linear in its parameters, Henderson III / MINQUE fit);
+  `crossTerm_henderson_of_orth`: under `Qₖ(Ca) = 0` only `κ₄` enters. Open: (U4b) prove `Qₖ(Ca) = 0`
+  and the unbiasedness conditions for `Core.blup` from `Core.Target` (joint data–target vector,
+  `gₗ` = derivative of `blup` in `θₗ`), then a model instance (e.g. year shocks) with its closed form;
+  check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).
