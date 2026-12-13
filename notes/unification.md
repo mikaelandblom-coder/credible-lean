@@ -86,8 +86,10 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
   `gₗ = ∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0`. U4c part 1 done 2026-12-13: a known part `K = D + Σθₗ Vₗ`
   (`Core.hendersonKnown`; the four cross-term theorems state it with `D`, which does not enter) and the
   Fay–Herriot instance (`Fitting/FayHerriotCrossTerm.lean`, `crossTerm_prasadRao`): with a known mean it is
-  exactly Chen, Lahiri & Rao's `2g₄`, with `β` estimated `2g₄ + O(m⁻²)` (Finding 109). Open (U4c part 2):
-  a second instance (e.g. year shocks) with its closed form.
+  exactly Chen, Lahiri & Rao's `2g₄`, with `β` estimated `2g₄ + O(m⁻²)` (Finding 109). U4c part 2 done
+  2026-12-13: year shocks (`Fitting/YearShockCrossTerm.lean`, `YearShock.crossTerm_yearShock`): three components
+  `(c, τ², s²)`, sources levels / shocks / cells, `2E[AB] = 2Σₗₖ(H⁻¹)ₗₖ S(Qₖ, d*, gₗ)` with `S` a sum over cohorts,
+  periods and cells. Open: an explicit balanced form.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).

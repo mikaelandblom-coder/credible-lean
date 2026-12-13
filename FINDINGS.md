@@ -2801,3 +2801,19 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    regularity conditions (`xⱼ`, `Dⱼ`, `c₄eⱼ` bounded, `M/m` bounded below, so `hᵢᵢ = O(m⁻¹)`). What differs:
    ours is the exact expectation of the first-order term for every `m` and any invariant `Q`; theirs bounds the
    remainder (`o(m⁻¹)`), which ours does not claim. The `O(m⁻²)` part carries `c₄eⱼ` of other areas through `β̂`.
+   **Year shocks** (U4c part 2, 2026-12-13; Lean `YearShock.crossTerm_yearShock`, `kappa4_sum_eq`, in
+   `Fitting/YearShockCrossTerm.lean`). Cells `yⱼₜ = xⱼₜᵀβ + uⱼ + ηₜ + eⱼₜ`: cohort levels (`τ²`), one year shock per
+   period shared by all cohorts (`c`), cell noise (`s²/wⱼₜ`), uncorrelated; `K = c[t = t'] + τ²[j = j'] + s²diag(1/w)`
+   (`Shock`'s table with `C = c11ᵀ`, one `s²`: `K_apply`). Target cohort `i`'s level `x₀ᵀβ + uᵢ` (`ℓ = τ²[j = i]`,
+   directions `w = (0, row i, 0)`). `(c, τ², s²)` by any symmetric Henderson forms `Q₀, Q₁, Q₂` (`QₖX = 0`, `H`
+   invertible, no known part); independent sources `uⱼ` (`c₄u`), `ηₜ` (`c₄η`), `eⱼₜ` (`c₄eⱼₜ`). Exactly, for any design:
+   `2E[AB] = 2 Σₗₖ (H⁻¹)ₗₖ S(Qₖ, d*, gₗ)`, `S(Q, d, g) = c₄u Σⱼ Q[j,j](dⱼ· − [j = i])gⱼ· + c₄η Σₜ Q[t,t]d·ₜg·ₜ +
+   Σⱼₜ c₄eⱼₜ Qⱼₜ,ⱼₜ dⱼₜgⱼₜ`, `Q[j,j]` the sum of `Q` over cohort `j`'s cells, `Q[t,t]` over period `t`'s, `dⱼ·`, `d·ₜ`
+   cohort and period sums, `gₗ = blup K X (wₗ − Vₗd*) 0`. Each source enters through the sums over the cells it
+   loads. *Reading:* the shock's kurtosis enters only through the period sums of the forms and weights; forms blind
+   to year effects (`Qₖ1ₜ = 0` for all `t`) drop it, but then `H`'s shock column is 0 and `c` is not fitted. With
+   year shocks the target here excludes next year's shock; an independent future shock loads only on the target,
+   where every `Qₖ` is 0, so it would not enter either (not stated in Lean). Consistent with Finding 94 (a common
+   shock with equal volumes never enters the pooled plug-in's cross term): there the forms are within-year
+   contrasts. **Not done:** an explicit balanced closed form (`d*`, `gₗ`, `H` in `J`, `T`, `z`); the app check
+   (PLAN Pending).

@@ -122,6 +122,7 @@ def refers_to_namesake(row) -> bool:
 # Groups that share a name but are not duplicates to merge: neither copy can be
 # a corollary of the other without changing a statement. Reviewed 2026-11-11.
 EXEMPT = {
+    "kappa4_sum_eq": "each model's own sources form of `Cumulants.sum_kappa4_sources` (`FayHerriot`: area effects and sampling errors; `YearShock`: levels, year shocks and cell noise); the general fact is proved once in `HendersonMoments`",
     "add": "different objects: `Core.UnbiasedMean.add` is linearity of unbiasedness for the Core's quadratic forms; `IsLinForm.add` / `IsQuadForm.add` (CrossedPoolWeights) are sums of the weight-vector forms of the crossed pool, a different predicate",
     "const_mul": "different objects: `Core.UnbiasedMean.const_mul` is linearity of unbiasedness for the Core's quadratic forms; `IsLinForm.const_mul` / `IsQuadForm.const_mul` (CrossedPoolWeights) are scalar multiples of the weight-vector forms of the crossed pool, a different predicate",
     "lambdaHat_unbiased": "different estimators: `LayerEstimation.Cells.lambdaHat_unbiased` is B&G (4.26) with coverage weights `vⱼ/v` and one volume per cell; `SliceEstimation.Slices.lambdaHat_unbiased` is Finding 83's `Λ̂` with any weights `π` and a volume per slice (`CoreVector.correctedLambda`), each the `integral_eq` of its own Core instance",

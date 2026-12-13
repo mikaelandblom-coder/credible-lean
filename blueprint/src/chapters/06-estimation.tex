@@ -483,6 +483,59 @@ proved once for any symmetric $C$.
   asymptotic one agree to leading order (derivation in \texttt{FINDINGS.md}).
 \end{remark}
 
+\begin{definition}[Year shocks: cells, sources and target]\label{def:ys_model}
+  \lean{Credibility.YearShock.V, Credibility.YearShock.par, Credibility.YearShock.K,
+        Credibility.YearShock.row, Credibility.YearShock.dir,
+        Credibility.YearShock.load, Credibility.YearShock.c4}
+  \leanok
+  \uses{def:Shock_core_table}
+  Cells $y_{jt} = x_{jt}^\top\beta + u_j + \eta_t + e_{jt}$: cohort levels ($\tau^2$), one year shock per
+  period shared by all cohorts ($c$), cell noise ($s^2/w_{jt}$), all uncorrelated, so
+  $K = c[t = t'] + \tau^2[j = j'] + s^2\operatorname{diag}(1/w)$, the shock table of
+  Definition~\ref{def:Shock_core_table} with $C = c\mathbf 1\mathbf 1^\top$. The target is cohort
+  $i$'s level $x_0^\top\beta + u_i$, $\ell = \tau^2[j = i]$. Independent sources $u_j$, $\eta_t$, $e_{jt}$
+  with fourth cumulants $c_{4u}$, $c_{4\eta}$, $c_{4e,jt}$.
+\end{definition}
+
+\begin{lemma}[Year shocks: the fourth-cumulant sum]\label{lem:ys_kappa4}
+  \lean{Credibility.YearShock.kappaSum, Credibility.YearShock.kappa4_sum_eq,
+        Credibility.YearShock.K_apply}
+  \leanok
+  \uses{def:ys_model, def:Shock_core_table}
+  For $a = (d, -1)$, $\sum Q_{ab}a_og_c\kappa_4(a, b, o, c) =
+  c_{4u}\sum_jQ_{[j][j]}(d_{j\cdot} - [j = i])g_{j\cdot} + c_{4\eta}\sum_tQ_{[t][t]}d_{\cdot t}g_{\cdot t}
+  + \sum_{jt}c_{4e,jt}Q_{jt,jt}d_{jt}g_{jt}$, where $Q_{[j][j]}$ sums $Q$ over the cells of cohort $j$,
+  $Q_{[t][t]}$ over those of period $t$, and $d_{j\cdot}$, $d_{\cdot t}$ are cohort and period sums.
+  ($K$ is the table of Definition~\ref{def:Shock_core_table} at $C = c\mathbf 1\mathbf 1^\top$, one $s^2$.)
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:quadProdCov}
+  The sources form of Lemma~\ref{lem:quadProdCov}: a level loads on its cohort's cells and the
+  target, a shock on its period's cells, a noise on its cell.
+\end{proof}
+
+\begin{theorem}[The year-shock plug-in's cross term]\label{thm:ys_crossTerm}
+  \lean{Credibility.YearShock.crossTerm_yearShock}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:ys_kappa4, def:ys_model}
+  $(c, \tau^2, s^2)$ fitted by any symmetric Henderson forms $Q_k$ with $Q_kX = 0$ and $H$
+  invertible; $d^*$ the BLUP weights, $g_l = \partial d^*/\partial\theta_l$. Then, exactly and for any
+  design, $2\mathrm E[AB] = 2\sum_{l,k}(H^{-1})_{lk}\,S(Q_k, d^*, g_l)$ with $S$ the sum of
+  Lemma~\ref{lem:ys_kappa4}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:crossTerm_blup, lem:ys_kappa4}
+  Theorem~\ref{thm:crossTerm_blup} with three parameters and no known part.
+\end{proof}
+
+\begin{remark}[Finding 109: year shocks]
+  The shock enters only through the period sums $Q_{[t][t]}$ of the forms and $d_{\cdot t}$, $g_{\cdot t}$
+  of the weights: forms blind to year effects drop $c_{4\eta}$ (but then $c$ is not fitted).
+  Skewness of any source does not enter.
+\end{remark}
+
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
   \lean{Credibility.Model.unbiased_mul}
   \leanok

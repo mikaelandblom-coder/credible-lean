@@ -75,6 +75,7 @@ import Credibility.Fitting.GroupPoolWeights
 import Credibility.Fitting.HendersonMoments
 import Credibility.Fitting.BlupCrossTerm
 import Credibility.Fitting.FayHerriotCrossTerm
+import Credibility.Fitting.YearShockCrossTerm
 import Credibility.Core.KMeans
 import Credibility.Core.KMeansBridge
 import Credibility.Models.Kalman
