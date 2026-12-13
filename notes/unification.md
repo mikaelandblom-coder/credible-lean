@@ -80,6 +80,9 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 - **U4. The cross term beyond Bühlmann–Straub**: parked 2026-12-13 (research, not cleanup; reopen if
   the journal paper needs a general estimation-cost row). U4a: does `FitCrossTerm`'s first-order
   `2E[AB]` lift to `Core.Target` with any `K` and a quadratic unbiased `K̂`? needs `Cumulants`.
+  Input in place 2026-12-13 (Finding 108, `Cumulants.covariance_henderson`): `Cov(K̂)` for any `K` linear in
+  its parameters, `H⁻¹ΓH⁻ᵀ`. Still missing for U4a: `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's error
+  vectors (a non-invariant second form, so its mean and `κ₃` terms stay), then the `2E[AB]` assembly.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).

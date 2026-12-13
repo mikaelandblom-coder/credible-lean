@@ -740,6 +740,10 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   shape) our table is **linear** in the remaining parameters, so this is exactly the route to
   unbiased estimators; the repo's `Core.UnbiasedMean` is the Henderson-III criterion and
   `Shock.CHat`, `s2Hat`, `tauHat` are instances.
+  Used 2026-12-13 (Finding 108): the covariance of `θ̂` for any data with four moments,
+  `H⁻¹ΓH⁻ᵀ`; the Gaussian form `2 tr(QₖCQₖ'C)` is Rao's (1971). The general fourth-moment form is
+  expected in Rao & Kleffe (1988), *Estimation of Variance Components and Applications* (from memory,
+  not read; a Default chat should check what they state and whether invariance removing `κ₃` is there).
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
   Used: the same fix-up for `γλλᵀ`, `C` (or damping, `OffDiagonal.lean`), which breaks

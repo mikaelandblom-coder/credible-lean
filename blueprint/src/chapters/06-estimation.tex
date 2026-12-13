@@ -181,6 +181,52 @@ proved once for any symmetric $C$.
   $\sum_k(H^{-1})_{lk}(H\theta)_k = \theta_l$.
 \end{proof}
 
+\begin{lemma}[Invariance removes the mean and the third cumulants]\label{lem:covQuad_of_mulVec_eq_zero}
+  \lean{Credibility.Cumulants.covQuad_of_mulVec_eq_zero, Credibility.Cumulants.invQuadCov,
+        Credibility.Cumulants.invQuadCov_gaussian, Credibility.Cumulants.invQuadCov_sources}
+  \leanok
+  \uses{def:covQuad}
+  If $Am = Bm = 0$, the covariance of $Z^\top AZ$ and $Z^\top BZ$ (Definition~\ref{def:covQuad})
+  is $2\operatorname{tr}(ACBC) + \sum A_{ij}B_{ab}\kappa_{4,ijab}$: neither the means nor the
+  third cumulants enter. For invariant forms $Q_k$ write
+  $\Gamma_{kk'} = 2\operatorname{tr}(Q_kCQ_{k'}C) + \sum (Q_k)_{ij}(Q_{k'})_{ab}\kappa_{4,ijab}$.
+  With $\kappa_4 = 0$ it is the Gaussian $2\operatorname{tr}(Q_kCQ_{k'}C)$; for cells built from
+  independent sources, $\kappa_{4,ijab} = \sum_s c_{4s}B_{is}B_{js}B_{as}B_{bs}$, the excess is
+  $\sum_s c_{4s}(B^\top Q_kB)_{ss}(B^\top Q_{k'}B)_{ss}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The mean and third-cumulant terms of Definition~\ref{def:covQuad} carry $Am$ or $Bm$; the
+  sources form exchanges finite sums.
+\end{proof}
+
+\begin{theorem}[The covariance of Henderson III / MINQUE, distribution-free]\label{thm:covariance_henderson}
+  \lean{Credibility.Cumulants.covariance_henderson}
+  \leanok
+  \uses{def:core_unbiased_mean, lem:covQuad_of_mulVec_eq_zero}
+  Let the cells be in $L^4$ with means $X\beta$, covariance $C$, third cumulants $\kappa_3$ and
+  fourth cumulants $\kappa_4$, and let the forms $Q_k$ be symmetric with $Q_kX = 0$. Then
+  $\operatorname{Cov}(\hat\theta) = H^{-1}\Gamma H^{-\top}$, whatever $\beta$ and $\kappa_3$.
+  With $C = \sum_l\theta_lV_l$ the estimator is moreover unbiased
+  (Theorem~\ref{thm:core_henderson_unbiased}); with $\kappa_4 = 0$ this is the Gaussian
+  $H^{-1}(2\operatorname{tr}(Q_kCQ_{k'}C))H^{-\top}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_quad_of_cumulants, lem:covQuad_of_mulVec_eq_zero,
+        lem:Cumulants_memLp_quadForm}
+  $\hat\theta_l = \sum_k(H^{-1})_{lk}\,y^\top Q_ky$; covariance is bilinear, and each
+  $\operatorname{cov}(y^\top Q_ky, y^\top Q_{k'}y)$ is $\Gamma_{kk'}$ by
+  Theorem~\ref{thm:covariance_quad_of_cumulants} and Lemma~\ref{lem:covQuad_of_mulVec_eq_zero},
+  since $Q_kX\beta = 0$.
+\end{proof}
+
+\begin{remark}[Finding 108]
+  The variance of a fitted $K$ needs only one table beyond the second moments, $\kappa_4$, and
+  only through $\sum (Q_k)_{ij}(Q_{k'})_{ab}\kappa_{4,ijab}$: invariance removes the fixed
+  effects and all skewness. With independent sources it is one fourth cumulant per source.
+\end{remark}
+
 \begin{lemma}[Linearity]\label{lem:unbiased_linear}
   \lean{Credibility.Model.unbiased_mul}
   \leanok

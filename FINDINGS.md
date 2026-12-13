@@ -70,6 +70,7 @@ simulation, not in Lean), **remark** (modelling or discussion). "→ n": read to
 | 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved |
 | 60 | F | Held-out years rarely choose between two good fits | proved |
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
+| 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved |
 | 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
 | 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
 | 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
@@ -2719,3 +2720,24 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (a) for credibility premiums under heavy-tailed levels, and the fitted comparison. **Not claimed:** a feasible
    premium optimal under lognormal levels with fitted parameters; finiteness for fitted rules (`τ̂²`, `μ̂` random);
    (a) without independence of noise and level. **Lean:** done ((a) `LinexMgf`; (b) `LinexGammaPoisson`, premium, posterior loss and Bayes risk).
+
+108. **The covariance of Henderson III / MINQUE, distribution-free: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ` with
+   `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σᵢⱼₐ_b (Qₖ)ᵢⱼ(Qₖ')ₐ_b κ₄ᵢⱼₐ_b`; the fixed effects and the third cumulants never
+   enter (Lean `Cumulants.covariance_henderson`)** (2026-12-13; part D with G; → 38, U4 in
+   `notes/unification.md`). Setting: data `y` (any finite index) in `L⁴` with mean `Xβ`, covariance `C`, third
+   cumulants `κ₃`, fourth cumulants `κ₄`; symmetric invariant forms (`QₖX = 0`), `Hₖₗ = Σ (Qₖ)ₚ_q(Vₗ)ₚ_q`,
+   `θ̂ = H⁻¹(yᵀQₖy)ₖ` (`Core.henderson`). Joins `Core.henderson_unbiased` (mean) and `Cumulants.covQuad` (the
+   covariance of two quadratic forms). **Why so little enters:** `covQuad` has five terms; the mean term and
+   both third-cumulant terms carry `Qₖm`, and `Qₖ Xβ = 0` (`covQuad_of_mulVec_eq_zero`). So **skewed claims do
+   not change the precision of a fitted `K`**, only their kurtosis does, and the result holds for every `β`.
+   `C` is arbitrary here; with `C = Σ θₗVₗ` the same `θ̂` is also unbiased. **Gaussian case:** `κ₄ = 0` gives
+   `H⁻¹(2 tr(QₖCQₖ'C))H⁻ᵀ` (`invQuadCov_gaussian`), the classical MINQUE variance under normality (Rao 1971;
+   from memory, see literature). **Independent sources** (`y = Xβ + Bξ`, independent `ξₛ` with fourth
+   cumulants `c₄ₛ`, e.g. level, year shock, cell noise): the excess is `Σₛ c₄ₛ (BᵀQₖB)ₛₛ(BᵀQₖ'B)ₛₛ`
+   (`invQuadCov_sources`), one number per source. **Practice:** a standard error of a fitted `τ̂²`, `Ĉ`, `ρ̂` that
+   is valid for skewed, heavy-tailed claims, needing only an estimate of the excess kurtosis per source; the
+   Gaussian `2 tr` form understates it whenever `c₄ₛ > 0` and `(BᵀQₖB)ₛₛ ≠ 0`. **For U4 (argued, not in Lean):**
+   the plug-in's first-order excess has a `g₃`-type term `∇wᵀCov(θ̂)∇w`, which is now available for any `K`
+   linear in its parameters; the cross term `2E[AB]` needs instead `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's
+   error vectors `u, v`, again `covQuad`, but the second form is not invariant, so its mean and `κ₃` terms stay.
+   **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself; a fitted `κ₄`.

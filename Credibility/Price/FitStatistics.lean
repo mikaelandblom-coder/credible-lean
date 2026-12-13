@@ -10,8 +10,8 @@ variance) depend on the data only through three quadratic statistics
 `P`, the cross-region residual products `Qn` and the volume-weighted spread of the region means
 `B`. Their first-order price (Prasad–Rao `g₃`) needs their variances and covariances. Here:
 
-* `covQuad`, `covariance_quad_of_cumulants`: the covariance of two quadratic forms from moments up
-  to order four, by polarization of `variance_quad_of_cumulants`;
+* the covariance of two quadratic forms, `covQuad` and `covariance_quad_of_cumulants`, is in
+  `Cumulants`;
 * `symQuad`: the matrix of a statistic `Σₖ cₖ (uₖ·x)(vₖ·x)`, and `statP`, `statQn`, `statB`
   as such statistics, so their variances and covariances are `covQuad` of their matrices;
 * `covariance_meanStat_resStat`: a statistic of the region means and one of the residuals
@@ -33,90 +33,7 @@ open MeasureTheory ProbabilityTheory Finset Matrix
 namespace Credibility.Cumulants
 
 variable {ι : Type*} [Fintype ι]
-
-/-! ### The covariance of two quadratic forms -/
-
-/-- The covariance of `xᵀAx` and `xᵀBx` from the mean `m`, covariance `C`, third cumulants `κ₃`
-and fourth cumulants `κ₄` of the cells:
-`2 tr(ACBC) + 4 (Am)ᵀC(Bm) + 2 Σ Aᵢⱼ (Bm)ₖ κ₃ᵢⱼₖ + 2 Σ Bᵢⱼ (Am)ₖ κ₃ᵢⱼₖ + Σ Aᵢⱼ Bₖₗ κ₄ᵢⱼₖₗ`. -/
-noncomputable def covQuad (A B C : Matrix ι ι ℝ) (m : ι → ℝ) (κ₃ : ι → ι → ι → ℝ)
-    (κ₄ : ι → ι → ι → ι → ℝ) : ℝ :=
-  2 * trace (A * C * B * C) + 4 * (A *ᵥ m) ⬝ᵥ (C *ᵥ (B *ᵥ m))
-    + 2 * ∑ i, ∑ j, ∑ k, A i j * (B *ᵥ m) k * κ₃ i j k
-    + 2 * ∑ i, ∑ j, ∑ k, B i j * (A *ᵥ m) k * κ₃ i j k
-    + ∑ i, ∑ j, ∑ k, ∑ l, A i j * B k l * κ₄ i j k l
-
-/-- `covQuad A A = varQuad A`. -/
-lemma covQuad_self (A C : Matrix ι ι ℝ) (m : ι → ℝ) (κ₃ : ι → ι → ι → ℝ)
-    (κ₄ : ι → ι → ι → ι → ℝ) : covQuad A A C m κ₃ κ₄ = varQuad A C m κ₃ κ₄ := by
-  unfold covQuad varQuad; ring
-
-/-- Polarization: `varQuad (A + B) = varQuad A + 2 covQuad A B + varQuad B` for a symmetric `C`
-and `κ₄` symmetric under swapping its two pairs. -/
-lemma varQuad_add (A B C : Matrix ι ι ℝ) (m : ι → ℝ) (κ₃ : ι → ι → ι → ℝ)
-    (κ₄ : ι → ι → ι → ι → ℝ) (hC : ∀ i j, C j i = C i j)
-    (h4 : ∀ i j k l, κ₄ k l i j = κ₄ i j k l) :
-    varQuad (A + B) C m κ₃ κ₄ = varQuad A C m κ₃ κ₄ + 2 * covQuad A B C m κ₃ κ₄
-      + varQuad B C m κ₃ κ₄ := by
-  have htr : trace (B * C * A * C) = trace (A * C * B * C) := by
-    rw [show B * C * A * C = (B * C) * (A * C) by simp [Matrix.mul_assoc],
-      show A * C * B * C = (A * C) * (B * C) by simp [Matrix.mul_assoc], trace_mul_comm]
-  have hCt : Cᵀ = C := by ext i j; exact hC i j
-  have hdot : (B *ᵥ m) ⬝ᵥ (C *ᵥ (A *ᵥ m)) = (A *ᵥ m) ⬝ᵥ (C *ᵥ (B *ᵥ m)) := by
-    rw [dotProduct_mulVec, ← mulVec_transpose, hCt, dotProduct_comm]
-  have hk : ∑ i, ∑ j, ∑ k, ∑ l, B i j * A k l * κ₄ i j k l
-      = ∑ i, ∑ j, ∑ k, ∑ l, A i j * B k l * κ₄ i j k l := by
-    have : ∀ f : ι → ι → ι → ι → ℝ,
-        ∑ i, ∑ j, ∑ k, ∑ l, f i j k l = ∑ k, ∑ l, ∑ i, ∑ j, f i j k l := by
-      intro f
-      calc ∑ i, ∑ j, ∑ k, ∑ l, f i j k l = ∑ p : ι × ι, ∑ q : ι × ι, f p.1 p.2 q.1 q.2 := by
-            simp only [Fintype.sum_prod_type]
-        _ = ∑ q : ι × ι, ∑ p : ι × ι, f p.1 p.2 q.1 q.2 := sum_comm
-        _ = _ := by simp only [Fintype.sum_prod_type]
-    rw [this]
-    exact sum_congr rfl fun k _ => sum_congr rfl fun l _ => sum_congr rfl fun i _ =>
-      sum_congr rfl fun j _ => by rw [h4]; ring
-  simp only [varQuad, covQuad, add_mul, mul_add, trace_add, add_mulVec, mulVec_add, dotProduct_add,
-    add_dotProduct, Matrix.add_apply, Pi.add_apply, sum_add_distrib, htr, hdot, hk]
-  ring
-
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-
-/-- **Covariance of two quadratic estimators** from moments up to order four. For random cells
-`Zᵢ` in `L⁴` with means `m`, covariances `C`, third central moments `κ₃` and fourth central
-moments `κ₄ᵢⱼₖₗ + CᵢⱼCₖₗ + CᵢₖCⱼₗ + CᵢₗCⱼₖ`, and symmetric `A`, `B`,
-`cov(Σᵢⱼ Aᵢⱼ ZᵢZⱼ, Σᵢⱼ Bᵢⱼ ZᵢZⱼ) = covQuad A B C m κ₃ κ₄`. No distribution is assumed.
-A corollary of `variance_quad_of_cumulants` (polarization). -/
-theorem covariance_quad_of_cumulants (Z : ι → Ω → ℝ) (A B C : Matrix ι ι ℝ) (m : ι → ℝ)
-    (κ₃ : ι → ι → ι → ℝ) (κ₄ : ι → ι → ι → ι → ℝ) (hA : ∀ i j, A j i = A i j)
-    (hB : ∀ i j, B j i = B i j)
-    (hZ : ∀ i, MemLp (Z i) 4 P) (hm : ∀ i, ∫ ω, Z i ω ∂P = m i)
-    (hc : ∀ i j, covariance (Z i) (Z j) P = C i j)
-    (h3 : ∀ i j k, ∫ ω, (Z i ω - m i) * (Z j ω - m j) * (Z k ω - m k) ∂P = κ₃ i j k)
-    (h4 : HasFourthCumulant Z m C κ₄ P) :
-    covariance (fun ω => ∑ i, ∑ j, A i j * Z i ω * Z j ω)
-      (fun ω => ∑ i, ∑ j, B i j * Z i ω * Z j ω) P = covQuad A B C m κ₃ κ₄ := by
-  have hCs : ∀ i j, C j i = C i j := fun i j => by rw [← hc, ← hc, covariance_comm]
-  have h4s : ∀ i j k l, κ₄ k l i j = κ₄ i j k l := fun i j k l => by
-    have e1 := h4 i j k l
-    have e2 := h4 k l i j
-    have : ∫ ω, (Z k ω - m k) * (Z l ω - m l) * (Z i ω - m i) * (Z j ω - m j) ∂P
-        = ∫ ω, (Z i ω - m i) * (Z j ω - m j) * (Z k ω - m k) * (Z l ω - m l) ∂P :=
-      integral_congr_ae (Filter.Eventually.of_forall fun ω => by ring)
-    rw [this, e1] at e2
-    rw [hCs k i, hCs l i, hCs k j, hCs l j] at e2
-    linarith
-  have hsum : (fun ω => ∑ i, ∑ j, (A + B) i j * Z i ω * Z j ω)
-      = (fun ω => ∑ i, ∑ j, A i j * Z i ω * Z j ω) + fun ω => ∑ i, ∑ j, B i j * Z i ω * Z j ω := by
-    funext ω
-    simp only [Matrix.add_apply, add_mul, sum_add_distrib, Pi.add_apply]
-  have hv := variance_add (memLp_quadForm hZ A) (memLp_quadForm hZ B)
-  rw [← hsum, variance_quad_of_cumulants Z (A + B) C m κ₃ κ₄
-      (fun i j => by simp [hA, hB]) hZ hm hc h3 h4,
-    variance_quad_of_cumulants Z A C m κ₃ κ₄ hA hZ hm hc h3 h4,
-    variance_quad_of_cumulants Z B C m κ₃ κ₄ hB hZ hm hc h3 h4,
-    varQuad_add A B C m κ₃ κ₄ hCs h4s] at hv
-  linarith
 
 /-! ### Statistics that are sums of products of linear statistics -/
 
