@@ -84,7 +84,10 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
   (`Fitting/BlupCrossTerm.lean`): `Core.Target.crossTerm_blup` proves the three conditions for
   `Core.blup` on the joint data–target vector, any `K = Σθₗ Vₗ`; `Core.hasDerivAt_blup` gives
   `gₗ = ∂d*/∂θₗ = blup K X (wₗ − Vₗd*) 0`. Open (U4c): a model instance (e.g. year shocks) with its
-  closed form; check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case.
+  closed form; check Chen, Lahiri & Rao's (2025) `g₄` as the one-parameter case. Noted 2026-12-13
+  (not checked in Lean): their Fay–Herriot `K = ψI + D` has a *known* part `D`, and Prasad–Rao's `ψ̂`
+  is `(yᵀQy − tr(QD))/tr(Q)`, an affine Henderson estimator; `crossTerm_henderson` covers only
+  `θ̂ = H⁻¹(yᵀQₖy)` with every component estimated, so the comparison first needs a known offset.
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).
