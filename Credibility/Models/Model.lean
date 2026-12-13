@@ -175,12 +175,11 @@ theorem b_eq_of_equalCov [Nonempty T] (hK : M.K.PosDef) (c : ℝ)
   Core.b_eq_of_equalCov hK M.τ2_pos.ne' c (fun _ _ => M.K_of_equalCov hc) M.K_self hd j
 
 /-- …and the proposed credibility factor is then `zⱼ = τ²/(τ² + σ²ⱼⱼ - c)`,
-eq. (32) with `σ₁σ₂ρ` replaced by `c`. `bⱼ ≠ 1` rules out the `0/0` case. -/
-theorem bestZ_of_equalCov [Nonempty T] (hK : M.K.PosDef) (c : ℝ)
-    (hc : ∀ i j, i ≠ j → M.σ2 i j * M.ρ i j = c) (hd : ∀ j, M.τ2 + M.σ2 j j ≠ c) (j : J)
-    (hb : M.b j ≠ 1) :
+eq. (32) with `σ₁σ₂ρ` replaced by `c`. `J ≥ 2` rules out the `0/0` case. -/
+theorem bestZ_of_equalCov [Nonempty T] [Nontrivial J] (hK : M.K.PosDef) (c : ℝ)
+    (hc : ∀ i j, i ≠ j → M.σ2 i j * M.ρ i j = c) (hd : ∀ j, M.τ2 + M.σ2 j j ≠ c) (j : J) :
     (M.moments j).bestZ = M.τ2 / (M.τ2 + M.σ2 j j - c) :=
-  Core.bestZ_of_equalCov hK M.τ2_pos.ne' c (fun _ _ => M.K_of_equalCov hc) M.K_self hd j hb
+  Core.bestZ_of_equalCov hK M.τ2_pos.ne' c (fun _ _ => M.K_of_equalCov hc) M.K_self hd j
 
 /-- Finding 5, the converse for three cohorts: if the portfolio weights are the
 credibility factors rescaled, `bⱼ = zⱼ/z*` for every `j`, and no weight is zero,

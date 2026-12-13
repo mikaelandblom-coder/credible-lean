@@ -68,7 +68,8 @@ which Appendix A does not list for §§3–8.
 - Not stated: `E(z*) = E(0) − g z*²` (it is `errVar_eq` at `z = 0`, one line) and the case
   `g = 0 ⇒ E(z) = E(0)`, which needs Cauchy–Schwarz on actual covariances and is false for
   arbitrary numbers. No listed declaration covers the `g = 0` sentence.
-- *Closed 2026-12-13:* `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²`). The `g = 0` case is still open.
+- *Closed 2026-12-13:* `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²`);
+  `variance_blend_sub_of_variance_sub_eq_zero` (`CoreMoments.lean`, the `g = 0` case, for random variables).
 
 ### 5. Thm 4.2 best factor — article-stronger
 - `Core.gap_eq` (`Core/Core.lean:76`): `g = τ² + vⱼ − s²`; `Core.bestZ_eq` (`:81`): eq. (26);
@@ -82,7 +83,9 @@ which Appendix A does not list for §§3–8.
   Suggest listing `blendWeight_bestZ_optimal` and `CoreMoments.mse_blend`.
 - *Closed 2026-12-13:* `Core.gap_nonneg`, `Core.gap_eq_zero_iff` (i, with `Kⱼⱼ = τ² + vⱼ`),
   `Core.errVar_bestZ_eq` (ii, the error value; holds also at `g = 0` by Lean's `x/0 = 0`),
-  `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²` of Lemma 4.1). Still open: (iii).
+  `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²` of Lemma 4.1);
+  `Core.portEst_of_glsWeight_eq_single`, `Core.blend_of_glsWeight_eq_single` (iii; `CoreMoments.lean`,
+  pointwise, so a fortiori a.s.).
 
 ### 6. Cor 4.3 equal covariances; Prop 4.4 converse — article-stronger (Cor), same (Prop)
 - `Core.b_eq_of_equalCov` (`Core.lean:274`) has the extra hypothesis `τ² ≠ 0` (it states
@@ -91,7 +94,8 @@ which Appendix A does not list for §§3–8.
   `b ≠ eⱼ` from `J ≥ 2`. No Lean statement of "`J ≥ 2 ⇒ b ≠ eⱼ`" here, nor of
   `s² = c + (Σ1/dᵢ)⁻¹`.
 - *Closed 2026-12-13:* `Core.invTotal_inv_of_equalCov` (`s² = c + (Σ1/dᵢ)⁻¹`, any `τ²`).
-  Still open: `J ≥ 2 ⇒ b ≠ eⱼ` (the `bⱼ ≠ 1` hypothesis).
+  `Core.glsWeight_ne_single_of_equalCov` (`J ≥ 2 ⇒ b ≠ eⱼ` and `bⱼ ≠ 1`); `Core.bestZ_of_equalCov` and
+  `Model.bestZ_of_equalCov` now take `[Nontrivial J]` instead of `bⱼ ≠ 1`.
 - Diagonal case: `b_of_diag` (`:203`), `bestZ_of_diag` (`:208`, with `J ≥ 2`): same.
 - Two-cohort bullet: `TwoCohorts.b1_eq_z` (`Core/TwoCohorts.lean:84`) needs both
   `Aⱼ ≠ 0` (= article's "neither at its singularity") and `ρ ≤ 1`; same.

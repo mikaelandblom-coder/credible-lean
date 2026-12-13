@@ -2928,15 +2928,18 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `paper/journal/statement-check.md`) compared each result of `paper/journal/article.tex` with its Lean
    declarations. No contradiction was found; every difference is a part of the article's statement that no
    listed declaration covers, or a hypothesis that differs in form. Theorem statements are unchanged.
-   (a) *Extra or different hypotheses in Lean:* `Core.bestZ_of_equalCov` assumes `bⱼ ≠ 1` (the article derives it
-   from `J ≥ 2`); `TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`; Thm 8.1 assumes a
+   (a) *Extra or different hypotheses in Lean:* ~~`Core.bestZ_of_equalCov` assumes `bⱼ ≠ 1` (the article derives it
+   from `J ≥ 2`)~~ (now `[Nontrivial J]`, via `Core.glsWeight_ne_single_of_equalCov`; 2026-12-13); `TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`; Thm 8.1 assumes a
    nonvanishing denominator instead of `J ≥ 2`; `Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
    weights while Prop 2.1 allows any `aⱼₜ` summing to 1; `BlendMoments.errVar_eq` is about six given numbers.
    (b) *Parts of an article statement not in Lean:* ~~the equality cases of Lemma 3.1 and Thm 3.2 and the
    identity `cᵀKc = s² + (c−b)ᵀK(c−b)`~~ (now `invVarWeight_unique`, `glsWeight_unique`, `glsWeight_excess`,
    with `invVarWeight_excess` for the identity in Lemma 3.1's proof; 2026-12-13); ~~`g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
    Cor 4.3~~ (now `Core.gap_nonneg`, `Core.gap_eq_zero_iff`, `Core.errVar_bestZ_eq` with `BlendMoments.errVar_bestZ`,
-   `Core.invTotal_inv_of_equalCov`; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; still `|ρ| < 1` in Lean for the `c₁` part, the limit at `ρ*` is paper only); the identity
+   `Core.invTotal_inv_of_equalCov`; 2026-12-13); ~~Thm 4.2(iii), "`J ≥ 2 ⇒ b ≠ eⱼ`" of Cor 4.3 and the `g = 0` case
+   of Lemma 4.1~~ (now `Core.portEst_of_glsWeight_eq_single`, `Core.blend_of_glsWeight_eq_single`,
+   `Core.glsWeight_ne_single_of_equalCov`, `variance_blend_sub_of_variance_sub_eq_zero`; the last for random
+   variables, since for six given numbers it is false; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; still `|ρ| < 1` in Lean for the `c₁` part, the limit at `ρ*` is paper only); the identity
    and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess, not formalized); the
    "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2.
    (c) *Different quantity, same value:* Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,

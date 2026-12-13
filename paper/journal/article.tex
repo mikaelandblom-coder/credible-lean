@@ -1526,15 +1526,17 @@ Theorem~\ref{thm:gls} (GLS weights) &
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:factor}: the best factor}}\\
 Lemma~\ref{lem:vertex} (vertex form) &
-  \ld{BlendMoments.errVar_eq}, \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique} \\
+  \ld{BlendMoments.errVar_eq}, \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique},
+  \ld{variance_blend_sub_of_variance_sub_eq_zero} (the case $g = 0$, for random variables) \\
 Theorem~\ref{thm:z} (the best factor) &
   \ld{Core.gap_eq}, \ld{Core.bestZ_eq}, \ld{Core.levelMoments_bestZ_eq} (a level covariance $L$, Remark~\ref{rem:zreg}),
   \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$), \ld{Core.gap_nonneg}, \ld{Core.gap_eq_zero_iff} ($g_j = 0 \Leftrightarrow b = e_j$),
-  \ld{Core.errVar_bestZ_eq} (the error at $z_j$, via \ld{BlendMoments.errVar_bestZ}); the optimality of $z_j$ is \ld{BlendMoments.bestZ_optimal} and \ld{BlendMoments.bestZ_unique} \\
+  \ld{Core.errVar_bestZ_eq} (the error at $z_j$, via \ld{BlendMoments.errVar_bestZ}); the optimality of $z_j$ is \ld{BlendMoments.bestZ_optimal} and \ld{BlendMoments.bestZ_unique};
+  (iii) \ld{Core.portEst_of_glsWeight_eq_single}, \ld{Core.blend_of_glsWeight_eq_single} \\
 Corollary~\ref{cor:special}, no correlation &
   \ld{Core.Kinv_one_of_diag}, \ld{Core.b_of_diag}, \ld{Core.bestZ_of_diag} \\
 Corollary~\ref{cor:special}, equal covariances &
-  \ld{Core.b_eq_of_equalCov}, \ld{Core.bestZ_of_equalCov} (assumes $b_j \ne 1$; the article derives it from $J \ge 2$),
+  \ld{Core.b_eq_of_equalCov}, \ld{Core.bestZ_of_equalCov}, \ld{Core.glsWeight_ne_single_of_equalCov} ($J \ge 2 \Rightarrow b \ne e_j$),
   \ld{Core.invTotal_inv_of_equalCov} (the formula for $s^2$) \\
 Corollary~\ref{cor:special}, two cohorts &
   \ld{TwoCohorts.gls_two}, \ld{TwoCohorts.z1_eq}, \ld{TwoCohorts.bestZ_eq}, \ld{TwoCohorts.b1_eq_z} \\

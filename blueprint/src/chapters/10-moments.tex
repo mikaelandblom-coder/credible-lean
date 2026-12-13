@@ -401,6 +401,30 @@ these two covariances.
   its mean square is its variance; expand it bilinearly.
 \end{proof}
 
+\begin{lemma}[Lemma 4.1 of the article at $g = 0$]\label{lem:variance_blend_sub_of_variance_sub_eq_zero}
+  \lean{Credibility.variance_blend_sub_of_variance_sub_eq_zero}
+  \leanok
+  Let $A$, $B$ be square integrable and $Y$ measurable. If $\Var(A - B) = 0$, then
+  $\Var(zA + (1 - z)B - Y) = \Var(B - Y)$ for every $z$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $A - B$ is almost surely constant, so the blend error is $B - Y$ plus a constant almost surely.
+  (For six arbitrary numbers in place of the moments the statement is false: it needs the
+  Cauchy--Schwarz inequality that actual covariances satisfy.)
+\end{proof}
+
+\begin{theorem}[All weight on one cohort]\label{thm:portEst_of_glsWeight_eq_single}
+  \lean{Credibility.Core.portEst_of_glsWeight_eq_single, Credibility.Core.blend_of_glsWeight_eq_single}
+  \leanok
+  If $b = e_j$ (by Theorem~\ref{thm:Core_gap_eq_zero_iff} the case $g_j = 0$), then
+  $\hmu = \hmu_j$ and $z\hmu_j + (1 - z)\hmu = \hmu_j$ for every $z$, for any estimates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\hmu = \sum_i b_i\hmu_i = \hmu_j$.
+\end{proof}
+
 \begin{lemma}[The blend's error as a quadratic in $z$]\label{lem:errVar_eq_quad}
   \lean{Credibility.BlendMoments.errVar_eq_quad}
   \leanok

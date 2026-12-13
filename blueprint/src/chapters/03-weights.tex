@@ -309,15 +309,17 @@ $K \succ 0$, and takes the results of this section as corollaries.
   A review of the journal article against its Lean declarations (AI, 2026-12-13; statement
   review in \texttt{paper/journal/statement-check.md}) found no contradiction, but parts of the
   article's statements that no listed declaration covers; the theorem statements are unchanged.
-  Differences of form: \texttt{Core.bestZ\_of\_equalCov} assumes $b_j \ne 1$ (the article derives it from
-  $J \ge 2$); \texttt{TwoCohorts} assumes $|\rho| < 1$ where the article says $\rho \in [-1,1]$;
+  Differences of form: \texttt{TwoCohorts} assumes $|\rho| < 1$ where the article says $\rho \in [-1,1]$;
   \texttt{Model.K\_apply} and \texttt{K\_posDef} fix the inverse-variance weights, while the article allows any
   weights summing to one (the proof uses only that sum). Parts stated only in the article, each argued in
   its text (the equality cases of Lemma 3.1 and Theorem 3.2 and the identity $c^\top Kc = s^2 + (c-b)^\top K(c-b)$,
-  $g = 0 \Leftrightarrow b = e_j$ and the error value of Theorem 4.2, and the $s^2$ formula of Corollary 4.3
+  $g = 0 \Leftrightarrow b = e_j$, the error value and part (iii) of Theorem 4.2, the case $g = 0$ of Lemma 4.1,
+  and the $s^2$ formula and ``$J \ge 2 \Rightarrow b \ne e_j$'' of Corollary 4.3
   have since been added: Theorems~\ref{thm:invVarWeight_unique}, \ref{thm:glsWeight_unique},
-  \ref{thm:Core_gap_eq_zero_iff}, \ref{thm:Core_errVar_bestZ_eq} and
-  Lemmas~\ref{lem:glsWeight_excess}, \ref{lem:Core_invTotal_inv_of_equalCov}; likewise $b = e_1 \Leftrightarrow \rho = \rho^*$,
+  \ref{thm:Core_gap_eq_zero_iff}, \ref{thm:Core_errVar_bestZ_eq}, \ref{thm:portEst_of_glsWeight_eq_single} and
+  Lemmas~\ref{lem:glsWeight_excess}, \ref{lem:Core_invTotal_inv_of_equalCov},
+  \ref{lem:Core_glsWeight_ne_single_of_equalCov}, \ref{lem:variance_blend_sub_of_variance_sub_eq_zero}
+  (\texttt{Core.bestZ\_of\_equalCov} now assumes $J \ge 2$, as the article does); likewise $b = e_1 \Leftrightarrow \rho = \rho^*$,
   the error variance $s^2$, $z_1 \in (0,1]$, the $c_1$ formulas and $c_1 > 1$ of the two-cohort chapter:
   Theorems~\ref{thm:two_b1_eq_one_iff}, \ref{thm:two_s2_eq}, \ref{thm:z1_mem_Ioc_iff}, \ref{thm:two_blendWeight_eq}); the identity and uniqueness of the best correction and the ``only if'' half of the
   common-shift corollary (it needs the exact excess); the ``iff $J \ge 2$'' and $T = 1 \Rightarrow D = 0$ claims of the
@@ -402,15 +404,31 @@ the rank-one part lies along $u$.
   $s^2 = (1 + c\,w_*)/w_*$.
 \end{proof}
 
+\begin{lemma}[$J \ge 2$ keeps the weight spread]\label{lem:Core_glsWeight_ne_single_of_equalCov}
+  \lean{Credibility.Core.glsWeight_ne_single_of_equalCov}
+  \leanok
+  \uses{lem:Core_Kinv_one_of_equalCov}
+  Under the same hypotheses and $J \ge 2$, $b \ne e_j$ and $b_j \ne 1$ for every $j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_Kinv_one_of_equalCov, thm:Core_gap_eq_zero_iff, lem:Core_gap_eq,
+        lem:Core_invTotal_inv_of_equalCov}
+  $b_i = w_i/w_*$ with $w_i \ne 0$; a cohort $i \ne j$ has $b_i \ne 0$, so $b \ne e_j$. By
+  Theorem~\ref{thm:Core_gap_eq_zero_iff} the gap $d_j - 1/w_*$ is then nonzero, so $w_* \ne w_j$ and
+  $b_j = w_j/w_* \ne 1$.
+\end{proof}
+
 \begin{theorem}\label{thm:Core_bestZ_of_equalCov}
   \lean{Credibility.Core.bestZ_of_equalCov}
   \leanok
   \uses{lem:Core_Kinv_one_of_equalCov, def:Core.moments}
-  If moreover $b_j \ne 1$, then $z_j = \tau^2/(\tau^2 + v_j - c)$.
+  If moreover $J \ge 2$, then $z_j = \tau^2/(\tau^2 + v_j - c)$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Core_Kinv_one_of_equalCov, thm:Core_bestZ_eq}
+  \uses{lem:Core_Kinv_one_of_equalCov, thm:Core_bestZ_eq, lem:Core_glsWeight_ne_single_of_equalCov}
+  $b_j \ne 1$ by Lemma~\ref{lem:Core_glsWeight_ne_single_of_equalCov}.
   $s^2 = (1 + c\,w_*)/w_* = c + 1/w_*$, so
   $\tau^2 + v_j - s^2 = d_j - 1/w_* = (w_* - w_j)/(w_j w_*)$ and
   $1 - b_j = (w_* - w_j)/w_*$. Cancel $w_* - w_j \ne 0$.

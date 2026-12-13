@@ -335,12 +335,48 @@ theorem invTotal_inv_of_equalCov [Nonempty J] (hK : K.PosDef) (c : ℝ)
   field_simp
   ring
 
-/-- …and then `zⱼ = τ²/(τ² + vⱼ - c)`, eq. (32) with `σ₁σ₂ρ` replaced by `c`.
-`bⱼ ≠ 1` rules out the `0/0` case. -/
-theorem bestZ_of_equalCov (hK : K.PosDef) (hτ : τ2 ≠ 0) (c : ℝ)
+/-- With at least two cohorts (`J ≥ 2`, Cor 4.3 of the article), equal covariances never put all
+the weight on one cohort: `b ≠ eⱼ`, since every `bᵢ = (1/dᵢ)/Σ1/dₖ` is nonzero; and then also
+`bⱼ ≠ 1`, because Thm 4.2(i) makes the gap `dⱼ - (Σ1/dₖ)⁻¹` nonzero. -/
+theorem glsWeight_ne_single_of_equalCov [Nontrivial J] (hK : K.PosDef) (c : ℝ)
     (hc : ∀ i j, i ≠ j → K i j = c) (hdiag : ∀ j, K j j = τ2 + v j)
-    (hd : ∀ j, τ2 + v j ≠ c) (j : J) (hb : glsWeight K j ≠ 1) :
+    (hd : ∀ j, τ2 + v j ≠ c) (j : J) :
+    glsWeight K ≠ Pi.single j 1 ∧ glsWeight K j ≠ 1 := by
+  obtain ⟨hne, hinv⟩ := Kinv_one_of_equalCov hK c hc hdiag hd
+  set V := ∑ i, (τ2 + v i - c)⁻¹
+  have htot : invTotal K = (1 + c * V)⁻¹ * V := by
+    rw [invTotal, hinv, dotProduct_smul, one_dotProduct, smul_eq_mul]
+  have hb : ∀ i, glsWeight K i = (τ2 + v i - c)⁻¹ / V := fun i => by
+    rw [glsWeight, htot, hinv, Pi.smul_apply, smul_eq_mul,
+      mul_div_mul_left _ _ (inv_ne_zero hne)]
+  have hV : V ≠ 0 := by
+    intro h0; have := invTotal_pos hK; rw [htot, h0, mul_zero] at this; exact lt_irrefl _ this
+  -- `J ≥ 2`: some other cohort `i` has weight `wᵢ/V ≠ 0`, so `b ≠ eⱼ`.
+  have hsingle : glsWeight K ≠ Pi.single j 1 := by
+    obtain ⟨i, hij⟩ := exists_ne j
+    intro h
+    have := congrFun h i
+    rw [hb i, Pi.single_eq_of_ne hij] at this
+    exact div_ne_zero (inv_ne_zero (sub_ne_zero.mpr (hd i))) hV this
+  refine ⟨hsingle, fun h1 => ?_⟩
+  -- Thm 4.2(i): `b ≠ eⱼ` makes the gap `dⱼ - 1/V` nonzero, so `V ≠ wⱼ` and `bⱼ = wⱼ/V ≠ 1`.
+  have hgap : (moments K τ2 v j).gap ≠ 0 := fun h0 =>
+    hsingle ((gap_eq_zero_iff hK j (hdiag j)).mp h0)
+  have : Nonempty J := ⟨j⟩
+  rw [gap_eq hK, invTotal_inv_of_equalCov hK c hc hdiag hd] at hgap
+  rw [hb j, div_eq_one_iff_eq hV] at h1
+  apply hgap
+  change τ2 + v j - (c + V⁻¹) = 0
+  rw [← h1, inv_inv]
+  ring
+
+/-- …and then `zⱼ = τ²/(τ² + vⱼ - c)`, eq. (32) with `σ₁σ₂ρ` replaced by `c`.
+`J ≥ 2` rules out the `0/0` case (`glsWeight_ne_single_of_equalCov`). -/
+theorem bestZ_of_equalCov [Nontrivial J] (hK : K.PosDef) (hτ : τ2 ≠ 0) (c : ℝ)
+    (hc : ∀ i j, i ≠ j → K i j = c) (hdiag : ∀ j, K j j = τ2 + v j)
+    (hd : ∀ j, τ2 + v j ≠ c) (j : J) :
     (moments K τ2 v j).bestZ = τ2 / (τ2 + v j - c) := by
+  have hb := (glsWeight_ne_single_of_equalCov hK c hc hdiag hd j).2
   obtain ⟨hne, hinv⟩ := Kinv_one_of_equalCov hK c hc hdiag hd
   have : Nonempty J := ⟨j⟩
   set V := ∑ i, (τ2 + v i - c)⁻¹

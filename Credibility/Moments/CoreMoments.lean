@@ -75,6 +75,24 @@ theorem BlendMoments.integral_sq_blend_sub {P : Measure Ω} [IsProbabilityMeasur
   simp only [BlendMoments.errVar]
   ring
 
+/-- Lemma 4.1 of the article, the case `g = 0`: if `Var(A - B) = 0`, every blend has the same
+error, `Var(zA + (1 - z)B - Y) = Var(B - Y)` for all `z`. `A - B` is then almost surely a
+constant, so the blend moves only by a constant. Unlike the rest of the lemma this needs actual
+random variables: for six arbitrary numbers (`BlendMoments`) it is false. -/
+theorem variance_blend_sub_of_variance_sub_eq_zero {P : Measure Ω} [IsProbabilityMeasure P]
+    {A B Y : Ω → ℝ} (hA : MemLp A 2 P) (hB : MemLp B 2 P) (hY : AEStronglyMeasurable Y P)
+    (hg : Var[A - B; P] = 0) (z : ℝ) :
+    Var[fun ω => z * A ω + (1 - z) * B ω - Y ω; P] = Var[fun ω => B ω - Y ω; P] := by
+  have hc := ae_eq_integral_of_variance_eq_zero (hA.sub hB) hg
+  set c := P[A - B]
+  have hcongr : (fun ω => z * A ω + (1 - z) * B ω - Y ω)
+      =ᵐ[P] fun ω => (B - Y) ω + z * c := by
+    filter_upwards [hc] with ω hω
+    simp only [Pi.sub_apply] at hω ⊢
+    rw [← hω]; ring
+  rw [variance_congr hcongr, variance_add_const (hB.aestronglyMeasurable.sub hY)]
+  rfl
+
 namespace Core
 
 variable {J : Type*}
@@ -88,6 +106,23 @@ noncomputable def portEst [Fintype J] [DecidableEq J] (K : Matrix J J ℝ) (est 
 noncomputable def blend [Fintype J] [DecidableEq J] (K : Matrix J J ℝ) (est : J → Ω → ℝ)
     (j : J) (z : ℝ) : Ω → ℝ :=
   fun ω => z * est j ω + (1 - z) * portEst K est ω
+
+omit [MeasurableSpace Ω] in
+/-- Thm 4.2(iii) of the article: if the GLS weights put everything on cohort `j` (`b = eⱼ`, the
+case `g = 0` by `gap_eq_zero_iff`), the portfolio estimate is the cohort's own, `μ̂ = μ̂ⱼ`
+(pointwise, hence almost surely). -/
+theorem portEst_of_glsWeight_eq_single [Fintype J] [DecidableEq J] {K : Matrix J J ℝ} {j : J}
+    (hb : glsWeight K = Pi.single j 1) (est : J → Ω → ℝ) : portEst K est = est j := by
+  funext ω
+  simp [portEst, portLin, hb, Pi.single_apply]
+
+omit [MeasurableSpace Ω] in
+/-- …and then every blend is the cohort's own estimate: `z μ̂ⱼ + (1 - z) μ̂ = μ̂ⱼ` for all `z`. -/
+theorem blend_of_glsWeight_eq_single [Fintype J] [DecidableEq J] {K : Matrix J J ℝ} {j : J}
+    (hb : glsWeight K = Pi.single j 1) (est : J → Ω → ℝ) (z : ℝ) : blend K est j z = est j := by
+  funext ω
+  simp only [blend, portEst_of_glsWeight_eq_single hb]
+  ring
 
 /-- Cohort estimates `μ̂ⱼ` (`est`) and cohort levels `μⱼ` (`level`) under `P`:
 square integrable, with common mean `μ`, `cov(μ̂ᵢ, μ̂ⱼ) = Kᵢⱼ` and
