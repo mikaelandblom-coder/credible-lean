@@ -336,6 +336,26 @@ tr.hl td { background: var(--grid); }
     </div>
   </section>
 
+  <section class="card" aria-labelledby="h-sm">
+    <h2 id="h-sm">Smoothed ultimates <span class="sub">when a region’s level drifts from year to year</span></h2>
+    <label class="check"><input type="checkbox" id="sm-on"> Smooth each region’s chain-ladder ultimates over the years <span class="sub">(the BLUP of every year’s level, next to the raw ultimate)</span></label>
+    <div id="sm-body" hidden>
+      <label class="seed" for="sm-theta">Pattern <select id="sm-theta"><option value="6">fast (incurred-like, θ = 6 months)</option><option value="18" selected>medium (θ = 18 months)</option><option value="40">slow (paid-like, θ = 40 months)</option></select></label>
+      <label class="seed" for="sm-drift">Level drift <select id="sm-drift"><option value="0.03">3% a year</option><option value="0.05" selected>5% a year</option><option value="0.08">8% a year</option></select></label>
+      <label class="seed" for="sm-region">Region <select id="sm-region"></select></label>
+      <p class="sub" id="sm-lede" style="margin:8px 0 0"></p>
+      <div class="tablewrap" id="sm-table"></div>
+      <p class="sub" id="sm-many-lede" style="margin:10px 0 0"></p>
+      <div class="tablewrap" id="sm-many"></div>
+      <details class="more"><summary>How it’s computed</summary>
+        <p class="sub" style="margin:8px 0 0"><b>The world.</b> Here each region’s level is not fixed: it takes a random step every year (the drift chosen above), so this year’s level is last year’s plus a shock. The fit never sees the drift. <b>Raw</b> is the year’s chain-ladder ultimate loss ratio. Its noise is σ²/(w·p̂), large for a young year (p̂ its fitted maturity), not constant over the years.</p>
+        <p class="sub" style="margin:8px 0 0"><b>Smoothed</b> is the best linear predictor (BLUP, unknown common mean) of each year’s level from the whole series of raw ultimates, with covariance q·(min(i, j) + 1) + ĉ·R: a random walk of step variance q for the level plus the noise R of the readings. R comes from the triangle itself (the Development tab’s fitted column variances on the diagonal, and its delta covariance for the pattern error shared by the years). Nothing is set by hand: q̂ (the yearly step) and ĉ (a correction of R’s scale, 1 if the triangle’s own noise estimate is right) come from how far apart the raw ultimates of years 1, 2, … steps apart lie: drift grows with the gap and noise does not, pooled over the regions (one q for all). The ± is the BLUP’s own standard error. <span class="badge open">estimator not proved yet</span> (the BLUP itself is, Models/KalmanMean, Finding 104; moments only, no distribution is used).</p>
+        <p class="sub" style="margin:8px 0 0"><b>Why not fixed weights.</b> Smoothing with weights that fall off geometrically with the distance in years (Gluck’s Generalized Cape Cod) is the best smoother only if every year is equally noisy. Here a young year is much noisier than an old one, and the BLUP weighs each year by its own noise. In S162 the fixed weights lost 6–17% of the squared error at a half-developed current year and 23–56% at a quarter developed, and at most 2% when the noise was equal. The table compares the BLUP only with the raw ultimate; the reference row uses the world’s true q and R as the triangle reads them.</p>
+        <p class="sub" style="margin:8px 0 0">Regions are independent here (each fits its own triangle; the shared market factor is off), the pattern error is first order and taken as independent of the level, and the table is one world with three pattern speeds and three drifts: a ranking in the worlds it visits, not a statement for every world. With the default small volumes the noise of one year is much larger than the drift, so q̂ is rough and the smoother mostly pools the years; raise the volume to see the drift.</p>
+      </details>
+    </div>
+  </section>
+
   <section class="card" aria-labelledby="h-price">
     <h2 id="h-price">Decide <span class="sub">which fit, from the data alone</span></h2>
     <div id="ho-regions"></div>
@@ -1465,6 +1485,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     job++; // cancel a running many-draws job now: it would finish with the new state's fits missing
     clearTimeout(pending); pending = setTimeout(renderMany, 120);
     clearTimeout(upending); upending = setTimeout(renderUlt, 400);
+    clearTimeout(smpending); smpending = setTimeout(renderSmooth, 700);
   }
 
   // ---------- Estimated ultimates (PLAN-ultimates U5; app/ultimates.js): the young years' loss ratios are chain-ladder ultimates
@@ -1485,6 +1506,39 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   }
   let ujob = 0;
   $('u-on').addEventListener('change', renderUlt); $('u-theta').addEventListener('change', renderUlt);
+
+  // ---------- Smoothed ultimates (S162; app/ultimates.js smoothOne / smoothCompare): the BLUP of the drifting level over the years, next to the raw CL ultimate
+  let smpending = null, smjob = 0;
+  function renderSmooth() {
+    const on = $('sm-on').checked; $('sm-body').hidden = !on;
+    if (!on || !world) return;
+    // the region list is rebuilt when the number of regions changes; the largest region (the least noisy readings) is the one shown first
+    const reg = $('sm-region');
+    if (reg.options.length !== world.J) {
+      const vol = world.w.map((row) => row.reduce((a, b) => a + b, 0)), big = vol.indexOf(Math.max(...vol));
+      reg.innerHTML = Array.from({ length: world.J }, (_, j) => `<option value="${j}"${j === big ? ' selected' : ''}>${j + 1}${j === big ? ' (largest)' : ''}</option>`).join('');
+    }
+    const theta = +$('sm-theta').value, drift = +$('sm-drift').value, region = Math.min(+reg.value || 0, world.J - 1), my = ++smjob;
+    $('sm-table').style.opacity = 0.5; $('sm-many').style.opacity = 0.5;
+    setTimeout(() => {
+      if (my !== smjob) return;
+      const U = window.Ultimates, o = U.smoothOne(world, { seed: state.seed, theta, drift, region }), f = (x) => x.toFixed(3);
+      $('sm-lede').innerHTML = `This draw, region ${region + 1}: the loss ratio of each accident year as the raw chain-ladder ultimate and as the smoothed level, with the world’s true level (the fit never sees it). Fitted from the triangles: yearly step ${pct(Math.sqrt(o.q), 1)} (the world’s is ${pct(drift, 0)}), noise scale ĉ = ${o.c.toFixed(2)}.`;
+      $('sm-table').innerHTML = '<table><thead><tr><th>Year</th><th class="num">Developed p̂</th><th class="num">Raw ultimate</th><th class="num">Smoothed ± SE</th><th class="num">True level</th></tr></thead><tbody>' +
+        o.rows.map((r) => `<tr><td>${r.year}</td><td class="num">${pct(r.p, 0)}</td><td class="num">${f(r.raw)}</td><td class="num">${f(r.smooth)} ± ${f(r.se)}</td><td class="num">${f(r.truth)}</td></tr>`).join('') + '</tbody></table>';
+      $('sm-table').style.opacity = 1;
+      setTimeout(() => {
+        if (my !== smjob) return;
+        const c = U.smoothCompare(world, { n: 60, seed: state.seed, theta, drift }), nm = ['Current year', 'One year before', 'Two years before'];
+        $('sm-many-lede').innerHTML = `Error of the level (rms against the world’s true level), ${c.n} draws, all regions. Mean fitted yearly step ${pct(Math.sqrt(c.qHat), 1)} against the world’s ${pct(drift, 0)}.`;
+        $('sm-many').innerHTML = '<table><thead><tr><th>Year</th><th class="num">Developed</th><th class="num">Raw</th><th class="num">Smoothed</th><th class="num">Reference</th></tr></thead><tbody>' +
+          c.lags.map((g, a) => `<tr><td>${nm[a]}</td><td class="num">${pct(c.p[a], 0)}</td><td class="num">${pct(c.raw[a], 1)}</td><td class="num">${pct(c.fitted[a], 1)} <span class="sub">(${(100 * (c.fitted[a] / c.raw[a] - 1)).toFixed(0)}%)</span></td><td class="num">${pct(c.known[a], 1)}</td></tr>`).join('') +
+          '</tbody></table><p class="sub" style="margin:4px 0 0">Smoothed: q and noise scale fitted from the triangles, in brackets the change in rms against raw. Reference: the world’s true q, the triangle’s own noise as read.</p>';
+        $('sm-many').style.opacity = 1;
+      }, 0);
+    }, 0);
+  }
+  for (const id of ['sm-on', 'sm-theta', 'sm-drift', 'sm-region']) $(id).addEventListener('change', () => { clearTimeout(smpending); smpending = setTimeout(renderSmooth, 50); });
 
   // ---------- Decide: two fits compared on held-out years (app/holdout.js), one panel per yearly world.
   // The practitioner's question "which fit on my data?"; the score's fairness is CrossFit.integral_heldOutScore_sub.

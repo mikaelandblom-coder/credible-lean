@@ -77,3 +77,59 @@ test('compare is reproducible from the seed; a slow pattern makes "as exact" cos
   assert.ok(slow.costEstimated < slow.costExact, `estimated ${slow.costEstimated} < exact ${slow.costExact}`);
   assert.ok(slow.young > fast.young && slow.maturity < fast.maturity);
 });
+
+// ---------------------------------------------------------------------------------------------- smoothing the series (S162, "Smoothed ultimates" card)
+test('drawTriangles: drift 0 keeps the old random stream and the level path is the constant level; drift > 0 moves the path', () => {
+  const w = world({ J: 4, T: 8 }), pat = U.annualPattern(18, 8), d = U.drawTriangles(w, pat, E.rng(7));
+  close(sum(d.full.flat()), 32.35205619428252, 1e-9, 'checksum of the stream before the drift option existed');
+  d.path.forEach((row, j) => row.forEach((v) => assert.equal(v, d.levels[j])));
+  const e = U.drawTriangles(w, pat, E.rng(7), { drift: 0.05 });
+  assert.ok(e.path[0].some((v) => v !== e.levels[0]));
+});
+
+test('smoothSeries: weights sum to 1, q = 0 is the GLS mean, and a tiny noise returns the readings', () => {
+  const T = 6, R = Array.from({ length: T }, (_, i) => Array.from({ length: T }, (_, j) => (i === j ? 0.01 * (i + 1) : 0.002))), y = [1.1, 0.9, 1.3, 1.0, 0.8, 1.2];
+  const g = U.smoothSeries(y, R, 0), Ri = y.map((_, i) => E.solve(R, y.map((_, j) => (i === j ? 1 : 0)))), one = E.solve(R, y.map(() => 1)), gls = sum(one.map((x, i) => x * y[i])) / sum(one);
+  g.W.forEach((d) => close(sum(d), 1, 1e-9, 'unbiased')); g.est.forEach((v) => close(v, gls, 1e-9, 'GLS mean')); assert.ok(Ri.length === T);
+  const h = U.smoothSeries(y, R.map((row, i) => row.map((v, j) => (i === j ? 1e-9 : 0))), 0.1);
+  h.est.forEach((v, k) => close(v, y[k], 1e-4, 'noise-free readings'));
+});
+
+test('smoothSeries: its standard error matches the simulated error (random-walk level, heteroscedastic noise, correlated pattern error)', () => {
+  const T = 8, q = 0.003, r = E.rng(21), n = 6000, sd = [0.02, 0.03, 0.04, 0.06, 0.08, 0.12, 0.2, 0.3];
+  const R = sd.map((a, i) => sd.map((b, j) => (i === j ? a * a : 0.2 * a * b * (i > 0 && j > 0 ? 1 : 0))));
+  // draw the noise as a common factor (the shared pattern error) plus independent parts so that its covariance is R
+  const load = sd.map((a, i) => (i > 0 ? Math.sqrt(0.2) * a : 0)), ind = sd.map((a, i) => Math.sqrt(Math.max(a * a - load[i] * load[i], 0)));
+  const emp = new Array(T).fill(0); let se = null;
+  for (let it = 0; it < n; it++) {
+    const L = []; let m = 1.0; for (let t = 0; t < T; t++) { m += Math.sqrt(q) * r.normal(); L.push(m); }
+    const f = r.normal(), y = L.map((l, t) => l + load[t] * f + ind[t] * r.normal()), s = U.smoothSeries(y, R, q);
+    s.est.forEach((v, t) => { emp[t] += (v - L[t]) ** 2 / n; }); se = s.se;
+  }
+  se.forEach((v, t) => assert.ok(Math.abs(v * v / emp[t] - 1) < 0.15, `year ${t}: ${v * v} vs ${emp[t]}`));
+});
+
+test('estimateDrift: recovers the step variance and the noise scale from simulated series (pooled over regions)', () => {
+  const T = 10, J = 12, q = 0.0025, c = 1.5, r = E.rng(33), sd = Array.from({ length: T }, (_, t) => 0.04 * (1 + 0.3 * t));
+  const R = sd.map((a, i) => sd.map((b, j) => (i === j ? a * a : 0)));
+  let qs = 0, cs = 0, q0 = 0; const reps = 60;
+  for (let it = 0; it < reps; it++) {
+    const series = [], null0 = [];
+    for (let j = 0; j < J; j++) {
+      const L = []; let m = 1; for (let t = 0; t < T; t++) { m += Math.sqrt(q) * r.normal(); L.push(m); }
+      series.push({ y: L.map((l, t) => l + Math.sqrt(c) * sd[t] * r.normal()), R });
+      null0.push({ y: L.map((l, t) => 1 + Math.sqrt(c) * sd[t] * r.normal()), R });
+    }
+    const e = U.estimateDrift(series); qs += e.q / reps; cs += e.c / reps; q0 += U.estimateDrift(null0).q / reps;
+  }
+  assert.ok(Math.abs(qs / q - 1) < 0.25, `q̂ ${qs} vs ${q}`); assert.ok(Math.abs(cs / c - 1) < 0.2, `ĉ ${cs} vs ${c}`);
+  assert.ok(q0 < 0.15 * q, `no drift: q̂ ${q0}`);
+});
+
+test('smoothCompare / smoothOne: with drift the fitted smoother beats the raw chain-ladder ultimate at the young years, and sits near the true-q reference', () => {
+  const w = world({ J: 8, T: 10, volume: 5000 }), c = U.smoothCompare(w, { n: 40, seed: 2, theta: 18, drift: 0.05 });
+  for (let a = 0; a < 3; a++) { assert.ok(c.fitted[a] < c.raw[a], `lag ${a}: ${c.fitted[a]} vs ${c.raw[a]}`); assert.ok(c.fitted[a] < 1.3 * c.known[a], `lag ${a} near the reference`); }
+  assert.ok(c.p[0] < c.p[1] && c.p[1] < c.p[2], 'older years are more developed');
+  const o = U.smoothOne(w, { seed: 2, theta: 18, drift: 0.05, region: 3 });
+  assert.equal(o.rows.length, 10); o.rows.forEach((r) => { assert.ok(r.se > 0 && Number.isFinite(r.smooth)); });
+});

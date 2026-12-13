@@ -119,3 +119,10 @@ test('page: Trend lines offers the hosted Hachemeister data and keeps the Decide
   const ui = fs.readFileSync(path.join(__dirname, 'ui-lines.js'), 'utf8');
   assert.match(ui, /DSets\.hachemeister\(\)/); assert.match(ui, /fmt: \(x\) => \(tr\.on \? '\$'/);
 });
+
+test('regions tab: the "Smoothed ultimates" card is wired to Ultimates.smoothOne / smoothCompare and carries its "How it\'s computed" text (S162)', () => {
+  for (const id of ['sm-on', 'sm-theta', 'sm-drift', 'sm-region', 'sm-table', 'sm-many']) assert.ok(html.includes(`id="${id}"`), id);
+  assert.match(html, /U\.smoothOne\(world/); assert.match(html, /U\.smoothCompare\(world/);
+  assert.match(html, /<summary>How it’s computed<\/summary>[^]*Why not fixed weights[^]*Gluck/);
+  assert.match(html, /clearTimeout\(smpending\); smpending = setTimeout\(renderSmooth, 700\)/);
+});
