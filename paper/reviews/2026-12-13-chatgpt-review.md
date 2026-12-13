@@ -50,26 +50,31 @@ from the 94-page paper; the risk is that a reader has to work to see what is new
 - **How many papers.** Not four. Plan: `paper.tex` stays the comprehensive document (arXiv
   preprint, cited by the article as the full account); **one** journal article. A second
   article (estimation, reserving or the formalization) only later and only if wanted.
-- **Human verification.** The owner has steered the work but not yet checked results by
-  hand. Proposed: before submission, the owner checks the *statements* (definitions and
+- **Human verification.** The owner wrote nothing in the repo beyond the 2023 thesis and its
+  defence; the owner directed the work and has skimmed parts of it several times, but has not
+  checked results by hand. Proposed: before submission, the owner checks the *statements* (definitions and
   theorem statements in Lean and their wording in the article) for the article's results,
   and re-derives its few key formulas by hand; the future master thesis may add a further
   human check. Until then the article (and arXiv version) carries an honest author statement
   on AI use and on what was and was not checked by hand. Draft text: see D.
+- **Order (owner, 2026-12-13, later in the same chat):** arXiv first, with `paper.tex` as
+  is plus the author statement; no hand check required for that. The journal article and the
+  owner's statement check come later, and are optional.
 
 ## D. Draft author statement (for the article; owner to edit)
 
-> The author designed and directed this work. The derivations, Lean proofs, simulations
-> and much of the text were produced with an AI assistant (Claude, Anthropic) under the
+> The author wrote the 2023 thesis this work starts from, and designed and directed what
+> followed. The derivations, Lean proofs, simulations and all of the text since were produced with an AI assistant (Claude, Anthropic) under the
 > author's direction. Every result stated as proved is machine-checked in Lean 4 with
 > Mathlib (release vX, DOI ...): Lean guarantees that each proof is correct for its formal
 > statement. The author has checked that the formal statements of Theorems ... say what
 > the article claims [only once done]. The proofs in the appendix have [not] been checked
 > by hand line by line. Numerical results were reproduced by simulation, and the paper was
-> read by several independent AI reviewers; neither replaces peer review.
+> reviewed by AI systems from other vendors (ChatGPT, Google); neither replaces peer review.
 
 What each check covers: Lean covers the proof given the statement; it does not cover
 whether a definition models what the words say. Simulations check formulas numerically in
-the worlds visited. AI reviews are not independent of each other or of the AI that wrote
-the work, and are not peer review. The remaining human check is the statements, which is
+the worlds visited. AI reviews from other vendors are independent of the AI that wrote the
+work and do catch real errors (the 2026-12-08 review found a wrong abstract claim), but they
+read the prose, not the Lean, share some blind spots, and are not peer review. The remaining human check is the statements, which is
 small (a few definitions and theorem statements per result).
