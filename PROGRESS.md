@@ -144,26 +144,10 @@ Blueprint theorems whose Lean proofs are all under 4 lines, not counted as
 main results: mostly thesis-facing statements proved from a general result
 (CLAUDE.md, Architecture); relabel as corollary where the statement is not the point.
 
-- `thm:bestZ_optimal` (3 lines): Eq.\ (7) is optimal
 - `thm:bestZ_linear` (2 lines): Credibility for linear estimators
-- `thm:glsWeight_value` (2 lines): Minimal portfolio variance
-- `thm:Core_levelMoments_bestZ_eq` (3 lines): Eq.\ (26) for a level covariance
-- `thm:bestZ_eq` (1 lines): The proposed credibility factor
-- `thm:b_eq_of_equalCov` (1 lines): Weights from credibility factors, any $J$
-- `thm:bestZ_of_equalCov` (1 lines): 
-- `thm:equalCov_of_b_eq_z` (3 lines): Finding 5: the converse for three cohorts
 - `thm:U_K_posDef` (2 lines): $K$ stays positive definite
 - `thm:U_bestZ_eq` (1 lines): The credibility factor
 - `thm:U_equalCov` (3 lines): Equal covariances with a disjoint pair
-- `thm:integral_quad` (3 lines): The expectation of §2.8 is the actual one
-- `thm:moments_eq` (3 lines): The blend moments are the actual ones
-- `thm:bestZ_mse` (3 lines): $z_j$ minimises the true mean squared error
-- `thm:U_integral_quad` (3 lines): The expectation of §2.8 is the actual one
-- `thm:U_bestZ_mse` (2 lines): $z_j$ minimises the true MSE with unequal lengths
-- `thm:Blup_aggregate` (2 lines): Aggregation never helps with known covariances
-- `thm:Season_bias` (2 lines): The bias of ignoring the season
-- `thm:Core_blend_price` (2 lines): The price of the blend
-- `thm:Core_ignoreCorr` (3 lines): The price of ignoring correlation
 - `thm:U_detrend` (1 lines): Trend first, then blend
 - `thm:Shock_Cells_bestZ_mse` (2 lines): $z_j$ minimises the true MSE
 - `thm:Factor_K` (1 lines): $K \succ 0$
@@ -172,13 +156,6 @@ main results: mostly thesis-facing statements proved from a general result
 - `thm:Factor_rescale` (3 lines): (I1) The scale of loadings and factor
 - `thm:Factor_lagged` (1 lines): (I3) Lags $\ge 1$ across cohorts see only the factor
 - `thm:henderson_unbiased` (2 lines): Henderson III and MINQUE are unbiased
-- `thm:CV_hachemeister` (2 lines): Hachemeister with correlated cohorts
-- `thm:CV_blend_price` (2 lines): The price of the matrix blend
-- `thm:layers_matrix_le` (1 lines): The matrix blend beats split and unsplit (Finding 52)
-- `thm:hadamard_corr` (2 lines): Tapering keeps a covariance matrix
-- `thm:shrinkOffDiag_posDef` (3 lines): Damping keeps positive (semi)definiteness
-- `thm:bestTheta` (3 lines): The optimal damping
-- `thm:distTaper` (2 lines): The distance taper keeps a covariance matrix
 - `thm:glsWeight_Kphi` (3 lines): Weights and portfolio variance with a shared level
 - `thm:KG_posDef` (2 lines): $K_G$ is positive definite
 - `thm:bestZ_G_eq` (2 lines): Eq.\ (26) with group levels
@@ -189,8 +166,31 @@ main results: mostly thesis-facing statements proved from a general result
 - `thm:crossed_henderson` (2 lines): Crossed credibility by Henderson's equations
 - `thm:quadPool_gls_optimal` (3 lines): The minimum-variance unbiased combination is GLS
 - `thm:noiseX_blup` (2 lines): The crossed predictor in true mean squared error
+- `thm:bestZ_optimal` (3 lines): Eq.\ (7) is optimal
+- `thm:glsWeight_value` (2 lines): Minimal portfolio variance
+- `thm:Core_levelMoments_bestZ_eq` (3 lines): Eq.\ (26) for a level covariance
+- `thm:bestZ_eq` (1 lines): The proposed credibility factor
+- `thm:b_eq_of_equalCov` (1 lines): Weights from credibility factors, any $J$
+- `thm:bestZ_of_equalCov` (1 lines): 
+- `thm:equalCov_of_b_eq_z` (3 lines): Finding 5: the converse for three cohorts
+- `thm:CV_hachemeister` (2 lines): Hachemeister with correlated cohorts
+- `thm:CV_blend_price` (2 lines): The price of the matrix blend
+- `thm:layers_matrix_le` (1 lines): The matrix blend beats split and unsplit (Finding 52)
 - `thm:pool_mse_eq_kmeansCost` (2 lines): Pooling is weighted k-means
 - `thm:sizeZ_optimal` (1 lines): $z_n$ is the best credibility factor
+- `thm:integral_quad` (3 lines): The expectation of §2.8 is the actual one
+- `thm:moments_eq` (3 lines): The blend moments are the actual ones
+- `thm:bestZ_mse` (3 lines): $z_j$ minimises the true mean squared error
+- `thm:U_integral_quad` (3 lines): The expectation of §2.8 is the actual one
+- `thm:U_bestZ_mse` (2 lines): $z_j$ minimises the true MSE with unequal lengths
+- `thm:Blup_aggregate` (2 lines): Aggregation never helps with known covariances
+- `thm:Season_bias` (2 lines): The bias of ignoring the season
+- `thm:Core_blend_price` (2 lines): The price of the blend
+- `thm:Core_ignoreCorr` (3 lines): The price of ignoring correlation
+- `thm:hadamard_corr` (2 lines): Tapering keeps a covariance matrix
+- `thm:shrinkOffDiag_posDef` (3 lines): Damping keeps positive (semi)definiteness
+- `thm:bestTheta` (3 lines): The optimal damping
+- `thm:distTaper` (2 lines): The distance taper keeps a covariance matrix
 - `thm:Core_total_gate` (3 lines): The gate for a total
 - `thm:integral_sigHat_sq` (3 lines): Moments of $\hat\sigma^2$
 - `thm:integral_sigHat` (2 lines): Mean of $\hat\sigma^2$
