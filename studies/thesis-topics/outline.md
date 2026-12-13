@@ -10,5 +10,4 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- Finding 101 (2026-12-09, S157): topic A3 "Which cards to pool": a candidate remedy, group credibility with the grouped fit's degrees of freedom (`E B* = signal + σ²(df − 1)`); proving its large-`n` excess and studying unequal volumes / estimated `σ²` would fit the topic.
-- Finding 99 (2026-12-09, S155): topic A3 "Which cards to pool": its question "How large is the curse for many cohorts" is now answered at the null (a data-chosen cut gains at least the squared mean absolute deviation, about `(2/π)(n − 1)` noise units with no groups, any noise law; fitted group credibility near 1); what stays open is a uniform selection-adjusted risk away from the null and soft membership as the remedy.
+- None open (catch-up 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).

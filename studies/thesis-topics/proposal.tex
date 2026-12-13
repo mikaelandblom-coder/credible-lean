@@ -37,7 +37,7 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97}
+\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105}
 \deftags{D}{23,88,94}
 \deftags{N}{35,41,83,84,85,86,87}
 \makeatother
@@ -165,7 +165,10 @@ factor can then explode; a volume ratio up to $1/\rho$ is safe (Finding \F{56}).
 \end{enumerate}
 Every extension below keeps steps 3--4. It changes \emph{how $K$ is built} (step 2), and sometimes
 what is predicted. So each extension asks for the same work: build its $K$, show that it is
-positive definite, and find estimators for the new parameters. \Handbook: the model and the recipe
+positive definite, and find estimators for the new parameters. The estimators are one result for
+any $K = \sum_l\theta_lV_l$ at a mean $X\beta$ (Henderson III, or MINQUE with a prior guess:
+$\hat\theta = H^{-1}(y^{\mathsf T}Q_ky)_k$, unbiased when $Q_kX = 0$ and $H$ is nonsingular, Result
+\hb{res:factor_est}), so a new extension needs its $V_l$ and a nonsingular $H$. \Handbook: the model and the recipe
 in Section~1, steps 1--5 in Results \hb{res:invVar}, \hb{res:gls}, \hb{res:z},
 \hb{res:estimation}.
 
@@ -266,12 +269,14 @@ means $Ex = X\beta$, $EY = x_0^{\mathsf T}\beta$.}
  \item The best such $d^*$ (Lagrange multipliers) and its error. Which part of the error is the
    price of estimating $\beta$?
  \item Any other unbiased $d$ loses exactly $(d - d^*)^{\mathsf T}K(d - d^*)$. When is the 2023
-   blend the best predictor?
+   blend the best predictor? For any restricted class (the blend, the balanced blend, chain ladder
+   against Bornhuetter--Ferguson) the loss is its distance from $d^*$ plus the distance within the
+   class (Result \hb{res:affineClass}).
  \item Next year's outcome instead of the level: why $z$ stays the same.}
 {On the data, how much does the best predictor gain over the blend? On a fitted $\hat K$ its
 weights pay a price that can exceed the gain where noise variances differ (Finding \F{45}): does the
 gain survive estimation?}
-{Results \hb{res:blup}, \hb{res:forecast}, \hb{res:blupPrice}}{small to medium}
+{Results \hb{res:blup}, \hb{res:forecast}, \hb{res:blupPrice}, \hb{res:affineClass}}{small to medium}
 
 \ext{E4. Monthly data and the season}
 {Monthly data have a season. The usual shortcut is to add up whole years and hope the season drops
@@ -293,14 +298,19 @@ pandemic it broke. Then past months say something about future ones, through the
 months, e.g.\ AR(1), $\Gamma_{ts} = \gamma\phi^{|t-s|}$, or a block $\Gamma$ with a break at known
 dates.}
 {\item $K$ and $\ell$ for the next 12 months, and $K \succ 0$ for any observed cells.
- \item A small example where a best weight is negative although $\phi > 0$. Why is it not an error?
+ \item A small example where a best weight is negative although $\phi > 0$: two cohorts, AR(1) with
+   $\phi = \tfrac12$, where the other cohort's first month gets $-\tfrac1{30}$ (Finding \F{25}). Why is it
+   not an error? For one persistent shock on one series the best weights are the Kalman recursion's,
+   $k_s\Phi(s,N)\prod_{s<u<N}(1 - k_u)$, and are $\ge 0$ whenever $\phi_t \ge 0$, random walk included, also
+   with an unknown mean (Findings \F{103}, \F{104}, Results \hb{res:kalman}, \hb{res:kalmanMean}): which
+   ingredient (a second cohort, a second state) makes a weight negative?
  \item Products of two cohorts' 12-month changes at lag $\ge 1$: unbiased for the factor, and free
    of the shock and the season?
  \item Why loadings need three cohorts. When do relative prices between cohorts not depend on the
    factor?}
 {Are lagged products between cards different from zero? Does the factor model predict better than
 the shock model? Which treatment of the pandemic predicts the later years best?}
-{Results \hb{res:factor}, \hb{res:factor_est}, \hb{res:factor_extra}, \hb{res:relativity_factor}}{large}
+{Results \hb{res:factor}, \hb{res:factor_est}, \hb{res:factor_extra}, \hb{res:relativity_factor}, \hb{res:kalman}, \hb{res:kalmanMean}}{large}
 
 \ext{E6. Frequency and severity}
 {A ratio is frequency times severity, and the two may need different credibility. The levels become
@@ -414,7 +424,7 @@ $K$ as before, a pooled pattern or one per cover. The weight of chain ladder aga
 (Bornhuetter--Ferguson) is $Z^\ast = p\,\cov(V,R)/((1-p)\Var R)$ (Finding \F{76}), read off the
 fitted covariances, not set by hand.}
 {\item Chain ladder, Bornhuetter--Ferguson and Benktander as one credibility blend, and the best
-   weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}).
+   weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}); each is a restricted class of weights, with an exact price (Result \hb{res:affineClass}).
  \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle when the newest year has
    parameters of its own (it is seen in one cell; Finding \F{77}), but has one when the parameters are shared across accident years (one shock
    covariance, one noise variance, a known pattern), and is then unbiased moment by moment
@@ -424,7 +434,10 @@ fitted covariances, not set by hand.}
  \item The error of the blend (Result \hb{res:ultErr}).
  \item Why a pricing step on estimated ultimates is a predictor from aggregated data, and what a
    chain-ladder or BF ultimate is as an observation (Results \hb{res:ultPricing},
-   \hb{res:ultCL}, \hb{res:ultBF}). Treating the ultimates as exact is the costly mistake.
+   \hb{res:ultCL}, \hb{res:ultBF}). Treating the ultimates as exact is the costly mistake. For the
+   whole triangle it is a theorem: with $K = G + \mathrm{diag}(s^2/(wp))$ for \emph{any} level covariance
+   $G \succeq 0$ (AR(1), a market level), the best predictor from all cells is the lift of the one from the
+   chain-ladder loss ratios, with the same error, for past and current years (Result \hb{res:ultCL}, Finding \F{89}).
  \item That a pattern pooled over cards is a factor common to them: an exact error
    (Result \hb{res:patternExact}, Finding \F{91}).}
 {Does the pattern differ by cover, by layer or by country? With monthly development the early
@@ -444,7 +457,7 @@ the fourth moments only. Reading the noise from the data (Findings \F{84}--\F{87
 to check.}
 {Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPlugIn}, \hb{res:bfclPooled},
 \hb{res:bfclMinque}, \hb{res:ultErr}, \hb{res:ultSE}, \hb{res:ultPricing}, \hb{res:ultCL},
-\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}; Findings \F{76}--\F{79}, \F{83}, \F{84}, \F{85}, \F{86}, \F{87}, \F{88}, \F{89}, \F{91}, \F{96}; Gisler and
+\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}, \hb{res:affineClass}; Findings \F{76}--\F{79}, \F{83}, \F{84}, \F{85}, \F{86}, \F{87}, \F{88}, \F{89}, \F{91}, \F{96}; Gisler and
 W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
 \tocheck{\item The standard error of an ultimate with parameter error: one delta method, exact for affine
    estimators in Lean (its last term is $\cov(T_s, T_t)$, zero only for uncorrelated years: Finding \F{97}),
@@ -459,7 +472,7 @@ W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
    (E2): simulation, study S143 (Finding \F[N]{91}).
  \item The chain ladder as a Bühlmann--Straub mean over development months, split against joint
    fits and its break-even number of cards, and the noise read across development months
-   (Findings \F{83}, \F{84}, \F{85}--\F{87}): exact computation and simulation, no proof; only the slice
+   (Findings \F{83}, \F{84}, \F{85}--\F{87}, Result \hb{res:sliceNoise}): exact computation and simulation, no proof; only the slice
    estimators' unbiasedness for a known pattern is proved (Finding \F[P]{83}, Result \hb{res:sliceEstimation}).}
 
 \section{Other approaches worth considering}\label{sec:other}
@@ -505,23 +518,44 @@ looks small loses to both fixed rules for every threshold (Finding \F{43}, under
 Held-out years do not rescue data-chosen cuts: choosing the cut on held-out years lost to one group
 in 56 of 72 simulated worlds, and won only with clusters at least $3\tau$ apart, because with many
 candidate cuts the lowest held-out score is nearly always a split (study S96). Nor can a few
-held-out years tell two good fits apart (Finding \F{60}, Section~\ref{sec:method}).}
-{How large is the curse for many cohorts and data-chosen cuts, and is there a correction, as the
-price of estimation corrects a fitted model's error? Held-out choice is not the answer, and a
-correction is open (Section~\ref{sec:open}).}
+held-out years tell two good fits apart (Finding \F{60}, Section~\ref{sec:method}).
+How large the curse is at the null is now known, for any noise law (Finding \F{99}, Result
+\hb{res:cutFloor}): the best two-group cut gains at least $(\sum_jw_j|x_j - \bar x|)^2/W$ in every
+data set, about $(2/\pi)(n - 1)$ noise units with no groups, against $1$ for a cut fixed in advance;
+neither the explained share nor the group credibility fitted on the chosen groups is evidence that
+groups exist. A remedy is identified (Finding \F{101}, Result \hb{res:cutDf}): the between sum of
+squares of any data-chosen grouping has mean signal $+\,\sigma^2(\mathrm{df} - 1)$, $\mathrm{df}$ the grouped
+fit's degrees of freedom (Efron; $2$ for a fixed cut), so $B^\ast - \sigma^2(\mathrm{df} - 1)$ is unbiased for the
+signal. Its ratio form, a group credibility $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^\ast$, is low on average by Jensen and
+has no mean for a fixed cut under normal noise; with $\mathrm{df}$ by bootstrap it came within 0.11 of the best of
+Bühlmann--Straub, the best cut and the hierarchical blend in every simulated world, and a held-out year
+choosing between step and spread within 0.02--0.04 noise units (simulation\tg{N}, study S157). Neither the soft nor
+the hard rule wins in every world (Finding \F{100}).}
+{For normal levels, equal volumes and known $\sigma^2$ the adjusted group credibility's excess over
+Bühlmann--Straub is $(2/\pi)Z^2(1 - Z)\sigma^2$ per cohort at large $n$ (at most $0.09\sigma^2$; derived, not
+proved): does it hold with unequal volumes and an estimated $\sigma^2$? Is there a selection-adjusted risk that
+is uniform away from the null, and does soft membership do better than any hard cut
+(Section~\ref{sec:open})?}
 {Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals},
-\hb{res:bsPrice}, \hb{res:heldout}; Findings \F{14}, \F{41}, \F{43}, \F{60}.}
+\hb{res:bsPrice}, \hb{res:heldout}, \hb{res:cutFloor}, \hb{res:cutDf}; Findings \F{14}, \F{41}, \F{43}, \F{60},
+\F{99}--\F{101}; literature notes \S10bp.}
 
 \other{A4. Baselines for the persistent factor}
 {A practitioner weights a card's own years by $\lambda^{\text{age}}$ (exponential smoothing; Morris
-2026, with $\lambda$ depending on account size). The factor of E5 has a state-space form, so the
-best predictor can be computed by a Kalman filter on long histories (Gerber and Jones 1975;
-Zehnwirth 1985), and Pinquet (2020) gives sufficient conditions (nonnegative generalized partial autocorrelations) for nonnegative weights. In the repository's
+2026, with $\lambda$ depending on account size). For one persistent shock (AR(1) or a random walk, time-varying parameters) the best predictor is a
+Kalman recursion (Gerber and Jones 1975; Zehnwirth 1985), proved here to equal the closed form, also
+with an unknown mean, with weights that are discounted credibilities and $\ge 0$ when $\phi \ge 0$
+(Findings \F{103}, \F{104}); several cohorts and a vector state are open. Pinquet (2020) gives sufficient
+conditions (nonnegative generalized partial autocorrelations) beyond one state. A fixed-weight
+smoother is a price against it: Gluck's Generalized Cape Cod (weights $\lambda^{|i-k|}$) on chain-ladder
+ultimates loses exactly $(d - d^\ast)^{\mathsf T}K(d - d^\ast)$ to the best predictor, 2--7\% at the current year
+when 70\% of it has developed, 23--56\% at 25\% (study S162; the noise $v/p$ is the cause: with equal noise at most 2\%).
+In the repository's
 simulated monthly world, recency weighting lost 6--31\% against the best predictor when the factor
 persists, because the best predictor reads the factor from the \emph{other} cards.}
 {Is that the case on the data? Does the best $\lambda$ fall with a card's volume, as the model
 predicts? Is a restriction to nonnegative weights worth its cost?}
-{Handbook Result \hb{res:blup} (the exact loss of any aggregate predictor), Results \hb{res:factor}, \hb{res:factor_est}.}
+{Handbook Result \hb{res:blup} (the exact loss of any aggregate predictor), Results \hb{res:factor}, \hb{res:factor_est}, \hb{res:kalman}, \hb{res:kalmanMean}.}
 
 \other{A5. The pandemic as an outlier}
 {E5 handles it as a break in the factor's covariance at known dates. Alternatives: drop the months,
@@ -535,10 +569,14 @@ second, so they leave the distribution-free core.}
 {The mean squared errors in the handbook average over the cards' levels. For one card whose level
 lies far from the portfolio, the shrunk estimate is biased towards the portfolio, and an interval
 built from the average error can cover far less than it claims (2--4\% in a small-area study).
-The error given the card's level, and its unbiased estimate, are known.}
+The error given the card's level, and its unbiased estimate, are known; relative to the average error it
+is $z + (1 - z)\xi^2$ with $\xi = (\theta_j - \mu)/\tau$ (Finding \F{105}, Result \hb{res:givenLevelRatio}). In simulation
+the naive interval covered central cards at 96\% and cards more than 1.5 level standard deviations out at
+50--56\%; a bootstrap moved the average by a point and the extreme cards not at all, and split-conformal
+reached 95\% on average at twice the width (study S159; literature notes \S10bt).}
 {Back-test interval coverage per card, not only squared error: does the average-error interval
 under-cover the outlying cards, and does the given-level one repair it?}
-{Handbook Result \hb{res:givenLevel}; Result \hb{res:plugIn} (quote a fitted error as typical).}
+{Handbook Results \hb{res:givenLevel}, \hb{res:givenLevelRatio}; Result \hb{res:plugIn} (quote a fitted error as typical).}
 
 \other{A7. Claim-size layers and covers, given with one volume}
 {The card data come already cut: per card and month, the paid amounts by cover and in a few fixed
@@ -594,13 +632,16 @@ distance-structured correlation fitted to it gains nothing on next year's county
 own rule (Bühlmann--Straub with the neighbouring counties as complement) loses to the state
 complement (studies S106--S108). For a county and its six or so neighbours, though, next year's
 dollar error has three times the squared error that independence predicts, five times with the
-state's year effect, and the fitted correlation predicts only 2.5 (study S113). On the cards: the
+state's year effect, and the fitted correlation predicts only 2.5 (study S113). A total predicted from fitted weights has its own
+price: the plug-in excess is exactly $\hat g^{\mathsf T}Q\hat g \le \hat g^{\mathsf T}K^{-1}\hat g$, a bound that
+needs the gate on the \emph{fitted} weights, or a floor on $\hat K$ (Finding \F{102}, Results \hb{res:totalGate},
+\hb{res:totalGateTrue}). On the cards: the
 total of one country's cards, which share its demand shocks (E2, E5).}
 {Model the correlation for the variance of totals, not the rates: does a fitted structure (by
 distance for the crop data, a common factor for the cards) give totals' prediction intervals that
 cover held out, where independence under-covers? Note that a pooled $\hat\rho$ after removing a year effect is forced near $-1/(J - 1)$
 whatever the local structure (Finding \F{64}): look by distance or by group.}
-{Handbook Results \hb{res:totalVar}, \hb{res:heldout}, \hb{res:shock}; Findings \F{64}, \F{65}, \F{67};
+{Handbook Results \hb{res:totalVar}, \hb{res:totalGate}, \hb{res:heldout}, \hb{res:shock}; Findings \F{64}, \F{65}, \F{67}, \F{102};
 Schnapp et al.\ (2000); Poon and Lu (2015); Miranda and Glauber (1997); Coble et al.\ (2010) for
 RMA's rule (repository, \texttt{studies/literature.md} §10ai).}
 
@@ -610,7 +651,12 @@ Not expected, and not part of the core: take one only if the card data make it m
 \begin{itemize}\setlength{\itemsep}{1pt}
   \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
     unequal covariances (Section~2; Findings \F{49}, \F{50}).
-  \item A correction for the winner's curse when cohorts are grouped from their own estimates (A3).
+  \item The winner's curse when cohorts are grouped from their own estimates (A3): the null floor
+    (Finding \F{99}) and an unbiased adjusted between sum of squares (Finding \F{101}) are known; open are
+    a selection-adjusted risk that is uniform away from the null, the large-$n$ excess of the adjusted
+    group credibility with unequal volumes and an estimated $\sigma^2$, and soft membership as the remedy.
+  \item The persistent factor (E5, A4) with several cohorts: the sign of the weights and a Kalman form for a
+    vector state (Finding \F{103} covers one shock on one series).
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
@@ -636,8 +682,9 @@ other items that are numerical, are collected after the list as ``to prove or ch
     Result \hb{res:season}): one cohort, two years of two months and twice the volume in the
     first month give weights $\tfrac43$, $\tfrac23$ and a bias $(\beta_1 - \beta_2)/3$.
   \item \textbf{Positive autocorrelation does not keep the best weights positive} (Finding \F{25},
-    Result \hb{res:factor}): with an AR(1) factor and $\phi = \tfrac12$ a weight of $-\tfrac1{30}$
-    is optimal.
+    Result \hb{res:factor}): with two cohorts and an AR(1) factor with $\phi = \tfrac12$ the other cohort's
+    first month gets the optimal weight $-\tfrac1{30}$. For one cohort's own series the weights are the
+    Kalman recursion's and are $\ge 0$ for $\phi \ge 0$ (Finding \F{103}), so the sign is a cross-cohort effect.
   \item\label{rv:skew} \textbf{Estimated weights under-price skewed portfolios} (Finding \F{35}, Result
     \hb{res:randomWeights}): the bias is exactly $\sum_i\cov(\hat d_i, \hmu_i)$, negative when a
     high draw also raises the cohort's estimated variance; balancing on exposure removes it for
@@ -684,13 +731,21 @@ other items that are numerical, are collected after the list as ``to prove or ch
   \item \textbf{Split frequency and severity beats Bühlmann--Straub on the totals under
     conjugate counts} (Findings \F{72}, \F{73}, Results \hb{res:splitTotals}, \hb{res:splitLoss}); for
     mixed Poisson counts beyond the gamma law no ranking holds.
+  \item \textbf{A data-chosen cut has a floor} (Finding \F{99}, Result \hb{res:cutFloor}): the best two-group
+    cut of $n$ pure-noise cohorts gains at least the squared mean absolute deviation, about $(2/\pi)(n - 1)$
+    noise units, for any noise law, so a cut's explained share is no evidence of groups (Finding \F{101}
+    adjusts for it). Compare with selective inference after clustering.
+  \item \textbf{A cohort's own error is not the average error} (Finding \F{105}, Result
+    \hb{res:givenLevelRatio}): given its level the blend's error is $z + (1 - z)\xi^2$ times the average,
+    so an interval from the average error covers the outlying cohorts at about 50\%, and a bootstrap
+    does not repair it.
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
     Lu 2015). Checked against it and the common-effect papers (repository,
     \texttt{studies/literature.md} §10q), the blend's factor and its range, the price of the blend
-    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--16
+    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--18
     were checked less thoroughly (item 11 was searched in the repository's literature notes,
-    \S10bd; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
+    \S10bd, item 17 in \S10bp and item 18 in \S10bt; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
 
