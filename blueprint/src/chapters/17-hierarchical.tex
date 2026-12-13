@@ -1,6 +1,6 @@
 \chapter{Extension: a shared group level}\label{ch:hierarchical}
 % Not in the thesis: first bridge to two-level credibility (Finding 6).
-% Lean: Credibility/Hierarchical.lean; rank-one and block-diagonal K in Core.lean,
+% Lean: Credibility/Models/Hierarchical.lean; rank-one and block-diagonal K in Core.lean,
 % BlendMoments.shift in Blend.lean, group weights in GroupWeights.lean
 
 Not in the thesis. A first step towards hierarchical credibility
@@ -776,7 +776,7 @@ itself, evaluated on noise-free data.
 \end{remark}
 
 \section{The moments with group levels are real}\label{sec:hier_moments}
-% Lean: Credibility/HierarchicalMoments.lean
+% Lean: Credibility/Moments/HierarchicalMoments.lean
 
 Sections~\ref{sec:hier_bridge4} and~\ref{sec:hier_bridge5} take the level
 covariance $L_G$ as given numbers. Here it is the covariance of actual random
@@ -892,7 +892,7 @@ for $K_G$ and $L_G$.
 \end{proof}
 
 \subsection*{Group levels with unequal lengths}
-% Lean: Credibility/Hierarchical.lean (namespace Unequal), Credibility/HierarchicalMoments.lean (start)
+% Lean: Credibility/Models/Hierarchical.lean (namespace Unequal), Credibility/Moments/HierarchicalMoments.lean (start)
 
 Group levels combine with cohort-dependent lengths (Chapter~\ref{ch:unequal}):
 only the error covariance $\Sigma$ changes (shared periods only), so $K_G$

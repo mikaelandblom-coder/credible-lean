@@ -165,7 +165,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
 "points of the floor" are percent of it. *Law (a)*: the first-order price of Bühlmann–Straub's fitted
 `ẑ = 1 − v̂/S²` in the balanced world (`Cumulants.bsPrice_of_balanced`, S56). *S1, S2, …*: studies in
 `studies/LOG.md`. *G1, G3, G7*: items of the app plan, `studies/PLAN.md`. *Bridge 3*: a section of
-`Credibility/Hierarchical.lean` (the §2.8 estimators with a shared level).
+`Credibility/Models/Hierarchical.lean` (the §2.8 estimators with a shared level).
 
 1. **Positive-definiteness of `K`.** After eq. (20) the thesis says "since
    `K` is a covariance matrix it is positive definite". A covariance matrix
@@ -226,7 +226,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Natural setting: two-level (hierarchical) credibility, cohorts nested in
    groups (Bühlmann & Gisler, ch. 6). See `notes/roadmap.md` §3.
    *Partly answered (`notes/merging-cohorts.md`; the pair-alone result is
-   proved in `Credibility/Merging.lean`, `merge_iff`).* With
+   proved in `Credibility/Core/Merging.lean`, `merge_iff`).* With
    `d = E(μ₁-μ₂)²` and `V = Var(μ̂₁-μ̂₂) = σ₁² + σ₂² - 2σ₁σ₂ρ`, for a pair
    on its own (§2.7, `μ` estimated) merging lowers the total MSE iff
    `d < Vτ²/(V+τ²)`, i.e. `1/d > 1/V + 1/τ²`. Correlation enters only via
@@ -576,7 +576,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    (`C ⪰ 0` plus a positive diagonal) and unbiased estimators of `C` and `s²` are the work;
    the expectation layer (`Ecov`, `Core.UnbiasedMean` for a general table) already applies.
    Econometrics names it a common factor with loadings (`studies/literature.md` §9).
-   **In Lean (2026-11-19, `Credibility/Shock.lean`).** For any cohort weights summing to one,
+   **In Lean (2026-11-19, `Credibility/Models/Shock.lean`).** For any cohort weights summing to one,
    `Kᵢⱼ = (Σₜ aᵢₜaⱼₜ)Cᵢⱼ + δᵢⱼ(sᵢ²Σₜ aᵢₜ²/wᵢₜ + τ²)` and `K ≻ 0` (`Shock.K_apply`,
    `Shock.K_posDef`); `bestZ` is the Core formula (`Shock.bestZ_eq`). Same-period residual
    cross products estimate `Cᵢⱼ`, `i ≠ j`, without bias (`Shock.crossHat_unbiasedMean`). On the
@@ -589,7 +589,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `T ≥ 3` and the volumes vary (`Shock.det_expo_neg`, 2026-11-20): `Δⱼwⱼ*² = -F`, and
    `2F = Σᵢₖ (wᵢ-wₖ)²/(wᵢwₖ)((W-wᵢ-wₖ)² + Q-wᵢ²-wₖ²)` is a sum of nonnegative terms
    (`two_mul_detGap_eq`, `detGap_pos`); comparing pair by pair fails, the identity does not.
-   Moment layer (`Credibility/ShockMoments.lean`): for any random cells with this table, `K` is
+   Moment layer (`Credibility/Moments/ShockMoments.lean`): for any random cells with this table, `K` is
    the actual covariance, `zⱼ` minimises the true MSE and `E K̂ = K` (`Shock.Cells.toEstimates`,
    `Shock.Cells.bestZ_mse_optimal`, `Shock.Cells.integral_KHat`).
 
@@ -611,7 +611,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
 
 25. **Positive autocorrelation does not keep the weights positive (new; `notes/card-data.md`
    Step 3).** Common factor model `cov(Xᵢₜ, Xⱼₛ) = λᵢλⱼΓₜₛ + δₜₛCᵢⱼ + δₜₛδᵢⱼsᵢ²/wᵢₜ + τ²δᵢⱼ`
-   (`Credibility/Factor.lean`, `K ≻ 0` for any observed cells: `Factor.K_posDef`). Expected:
+   (`Credibility/Models/Factor.lean`, `K ≻ 0` for any observed cells: `Factor.K_posDef`). Expected:
    per-month weights can be negative under an AR(1) factor. True, and already with positive
    autocorrelation and a balanced panel (`Factor.blup_neg_of_ar1`): two cohorts observed in
    months `0, 1`, AR(1) `Γₜₛ = φ^|t-s|` with `φ = 1/2`, loadings `1`, `C = 0`, `s²/w = 1/2`,
@@ -1176,7 +1176,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
 
 55. **Tariff first, then experience, is the joint BLUP; Copas' shrinkage is its moment estimator; a tariff cell
    that shares year shocks needs the year-to-year spread (combination of known pieces, new here: the last part;
-   checked exactly in `runs/two-level-exact.js`; proved in `Credibility/TariffBlend.lean`, (A)–(C) as corollaries of
+   checked exactly in `runs/two-level-exact.js`; proved in `Credibility/Core/TariffBlend.lean`, (A)–(C) as corollaries of
    `Matrix.hendersonMME`: `Core.blup_eq_tariff_add(_z)`, `Core.ridgeTariff_zellner`, `Core.integral_glsSlope_quad`
    (any fixed design `F`, not only the intercept); (D): `Core.integral_yearSpread`,
    `Core.integral_yearChi2_eq_signal_add`, for any linear per-year statistic and metric).** From S97–S99 (owner, 2026-11-30: is "shrink the tariff, then blend the experience"
@@ -1203,7 +1203,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    held-out optimum near 0.3. The year-to-year spread is the thesis' correlated noise one level up (Finding 49's
    `c̄` for a cell mean).
 
-56. **One common covariance needs nearly equal volumes (proved in `Credibility/CommonCov.lean`:
+56. **One common covariance needs nearly equal volumes (proved in `Credibility/Core/CommonCov.lean`:
    `CommonCov.avgCov_gt_iff`, `avgCov_le_of_ratio_le`, `avgCov_gt_of_dominant`, `avgCov_gt_iff_two`,
    `exists_bigZ`).** From S4 (2026-11-30). Noise `vⱼ = σ²/wⱼ`, one correlation `ρ`, so the true covariances are
    `ρσ²/√(wᵢwₖ)`; the equal-covariance fit (`res:equalcov`, `zⱼ = τ²/(τ² + vⱼ − c)`) uses their average `c̄`
@@ -1216,7 +1216,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    are the right one-parameter model only with equal volumes; one correlation is (`res:pooled`, S5).
 
 57. **Fitting a correlation that is zero costs one part in `JT − 1` of Bühlmann–Straub's price (first order,
-   balanced world; proved in `Credibility/CorrPrice.lean`: `Cumulants.corrPrice_of_balanced`,
+   balanced world; proved in `Credibility/Price/CorrPrice.lean`: `Cumulants.corrPrice_of_balanced`,
    `corrPrice_sub_bsPrice`, `corrPrice_sub_bsPrice_pos`).** From S6, S50 (2026-11-30: "is it safe to fit a
    correlation when there is none?"). Equal volumes, `J` regions, `T` years, true `ρ = 0`, normal-theory
    moments. corrBS with one pooled variance and one pooled `ρ̂` fits `ẑ = 1 − (v̂ − ĉ)/S²` (equal covariances,
@@ -1438,7 +1438,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    predictive distribution (quantiles) of a total.
 
 68. **A cohort's variance gains precision from volume only through its mean (proved; Lean
-   `Credibility/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
+   `Credibility/Distribution/VarianceBlend.lean`; `notes/variance-blend.md`, literature §10an).** Owner's direction 2026-11-29: the σ blend should use the
    exposures, should agree with the mean blend, and should need no floors. Compound-Poisson moment profile
    (cell cumulants `σ²/w`, `κ₃/w²`, `κ₄/w³`), any volumes `wₜ`, `W = Σwₜ`. (i) The noise of
    `(X̄ⱼ, σ̂ⱼ²)` given the cohort is `Var X̄ = σ²/W`, `Cov = κ₃/W` (exact for any volumes, from
@@ -1557,7 +1557,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    and COM-Poisson with `ν` known (Kadane et al. 2006). Sweeps: worst ratio 0.99994 (NB–beta) and 0.9994
    (binomial–beta) in the first sweep; S116 (exact sums, 630 conjugate worlds) never above 1, reaching 1.00000 at
    equality-type points. The 1.003 counterexample used a **non-conjugate** gamma prior on the NB mean (S116: 1.0024,
-   2 of 162 worlds). Conjugacy: Poisson–gamma proved (2026-12-08, distribution layer `Credibility/FreqSevPoissonGamma.lean`: from the joint law `P(N = k, φ ∈ A) = ∫_A gammaPDF(α, β, x) Po(Wx){k} dx`, `E[φ | σ(N)] = (α + N)/(β + W)` a.s., `FreqSev.condExp_rate_eq_poissonGamma`; `hpost` form `condExp_rate_eq_affine_poissonGamma`; Bühlmann–Straub frequency `integral_sq_sub_le_affine_of_poissonGamma`); binomial–beta and NB–beta proved (2026-12-08, `Credibility/FreqSevConjugatePriors.lean`: `p ~ Beta(a, b)`, `N | p ~ Bin(m, p)`, `E[p | σ(N)] = (a + N)/(a + b + m)`, `FreqSev.condExp_eq_binomialBeta`; `N | p` negative binomial with size `rW`, rate `φ = r(1 - p)/p`, `E[φ | σ(N)] = r(b + N)/(a + rW - 1)` for `a > 1` (`a ≤ 1` gives `E φ = ∞`), `FreqSev.condExp_eq_negBinomialBeta`; the step from atoms to `E[· | N]` is the shared distribution-free `condExp_comap_nat_eq_of_setIntegral`); COM-Poisson still enters as the hypothesis `hpost`. Two-statistic families (zero-modified
+   2 of 162 worlds). Conjugacy: Poisson–gamma proved (2026-12-08, distribution layer `Credibility/Distribution/FreqSevPoissonGamma.lean`: from the joint law `P(N = k, φ ∈ A) = ∫_A gammaPDF(α, β, x) Po(Wx){k} dx`, `E[φ | σ(N)] = (α + N)/(β + W)` a.s., `FreqSev.condExp_rate_eq_poissonGamma`; `hpost` form `condExp_rate_eq_affine_poissonGamma`; Bühlmann–Straub frequency `integral_sq_sub_le_affine_of_poissonGamma`); binomial–beta and NB–beta proved (2026-12-08, `Credibility/Distribution/FreqSevConjugatePriors.lean`: `p ~ Beta(a, b)`, `N | p ~ Bin(m, p)`, `E[p | σ(N)] = (a + N)/(a + b + m)`, `FreqSev.condExp_eq_binomialBeta`; `N | p` negative binomial with size `rW`, rate `φ = r(1 - p)/p`, `E[φ | σ(N)] = r(b + N)/(a + rW - 1)` for `a > 1` (`a ≤ 1` gives `E φ = ∞`), `FreqSev.condExp_eq_negBinomialBeta`; the step from atoms to `E[· | N]` is the shared distribution-free `condExp_comap_nat_eq_of_setIntegral`); COM-Poisson still enters as the hypothesis `hpost`. Two-statistic families (zero-modified
    counts, COM-Poisson with uncertain `ν`) fall outside. S117 (exploration, zero-inflated Poisson, π known, gamma λ):
    split with two-statistic credibility on (N, claim-free policies) never lost (432 worlds); BS on N alone lost once
    by 0.0001; the two-statistic credibility is within 1% of E[φ | N, Z] at λ̄ ≤ 0.2 but up to 118% worse at λ̄ = 2
@@ -1594,7 +1594,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    identity for these is in `studies/literature.md` §10ar). Proved in Lean: `E[Tψ̂ | N] = N μ₂` (`condExp_mul_bsSev`), `E[ψ̂ | N] = m_Y` (`condExp_bsSev`) and
    `E[ψ̂² | N] = a(N)` (`condExp_sq_bsSev`), from the first two conditional moments of `T`; the entries with `ψ` itself
    (`E[ψ̂ψ | N]`, `E[Tψ | N]`) are not formalized: `FreqSevConjugate.lean` has no `ψ`.
-   **Under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption), (N, Z) is sufficient (2026-12-05; proved in Lean for finite priors, `Credibility/FreqSevSufficiency.lean`: factorization `prod_zmPmf_eq`, sufficiency `postMean_eq_postMeanNZ` / `postMean_eq_of_stats_eq`, Poisson/NB/binomial as instances, and the uncertain-shape counterexample `postMean_ne_of_uncertain_shape`: NB, θ = 1/2, r ∈ {1, 2}, counts (1, 3) vs (2, 2), posterior means of r 5/3 vs 22/13).** Bridged to Mathlib's conditional expectation (`condExp_eq_postMean`: for a finite prior, `E[φ | counts] = postMean(counts)` a.s.), and so (`split_le_affine_of_zeroModified`) **under zero-modified counts of fixed shape, the split pricer with the Bayes frequency of (N, Z) never loses to Bühlmann–Straub on the totals, without conjugacy**; the losses above (S118) are of the best *affine* frequency. The span theorem itself is distribution-free; this only says why its statistics lose no information for that family. A cohort of
+   **Under zero-modified (a, b, 1) counts of fixed shape (a distributional assumption), (N, Z) is sufficient (2026-12-05; proved in Lean for finite priors, `Credibility/Distribution/FreqSevSufficiency.lean`: factorization `prod_zmPmf_eq`, sufficiency `postMean_eq_postMeanNZ` / `postMean_eq_of_stats_eq`, Poisson/NB/binomial as instances, and the uncertain-shape counterexample `postMean_ne_of_uncertain_shape`: NB, θ = 1/2, r ∈ {1, 2}, counts (1, 3) vs (2, 2), posterior means of r 5/3 vs 22/13).** Bridged to Mathlib's conditional expectation (`condExp_eq_postMean`: for a finite prior, `E[φ | counts] = postMean(counts)` a.s.), and so (`split_le_affine_of_zeroModified`) **under zero-modified counts of fixed shape, the split pricer with the Bayes frequency of (N, Z) never loses to Bühlmann–Straub on the totals, without conjugacy**; the losses above (S118) are of the best *affine* frequency. The span theorem itself is distribution-free; this only says why its statistics lose no information for that family. A cohort of
    `W` policies with iid counts from a zero-modified (a, b, 1) law: `P(0) = p₀ᴹ`, `P(k) = (1 − p₀ᴹ)p_k/(1 − p₀)` for
    `k ≥ 1`, with `p_k/p_{k−1} = a + b/k`. With the shape `b/a` fixed (NB and ETNB size `r = 1 + b/a`, binomial `m`) or
    `a = 0` (Poisson), `p_k ∝ c(k)θᵏ` on `k ≥ 1` (θ = a, resp. b), so the likelihood is
@@ -2246,7 +2246,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    moments stay derivations. `Core.blup_add_const_one` (`blup(K, 1, ℓ + t1, x₀) = blup(K, 1, ℓ, x₀)`, `cor:Blup_const_one`) and `Core.blup_sub_smul_add_const_one` / `blup_sub_smul_eq_centered_one` (`cor:Blup_tilt_one`) give the claim "only `φ − φ̄1` moves the weights": the weights see `u` only through `u − ū1`. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
    a cohort's years; not in Lean.
 
-92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/CohortMeans.lean`; → 18).
+92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/Core/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
    predictor from all `J·T` cells, covariance `K̄` of eq. (16), hedge the period's correlated noise better?
    *Proved (distribution-free):* (i) any unbiased rule `c` on the cohort means predicts `μₖ` with the cell-level BLUP's error plus exactly `(Ac − d*)ᵀK̄(Ac − d*)`,
@@ -2266,7 +2266,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Claim tested* (reviewer): with `b ≥ 0`, `zⱼ < 0` cannot occur. *Result:* false as stated, true for the kept cohorts. Let `b` minimise `bᵀKb` over `b ≥ 0`, `Σb = 1`, so `Kb = s²1 + λ`, `λ ≥ 0`, `λⱼbⱼ = 0`, and let `zⱼ` be the best `z` for these `b` (`L = τ²I`: `zⱼ = (B−C)/(A+B−2C)` of eq. (7)). Then `B − C = τ²(1 − bⱼ) − λⱼ` and `zⱼ = (τ²(1−bⱼ) − λⱼ)/Var(μ̂ⱼ − μ̂)`. So `zⱼ ≥ 0` whenever `bⱼ > 0`, and `zⱼ < 0` iff `bⱼ = 0` and `λⱼ = (Kb)ⱼ − bᵀKb > τ²`. With unconstrained GLS (`λ = 0`) it is `zⱼ ∝ (1 − bⱼ)τ²`, negative iff `bⱼ > 1` (Core's `bestZ_eq`).
    *Numbers:* identity to 1e−10 in 16000 random `K`; in short fits (T = 3–5, J = 5–20, ρ .3–.9) `b ≥ 0` gives some `z < 0` in 14–52% of draws against ≤ 2% for GLS on the same `K̂`, and costs 0–161 MSE points (% of the oracle BLUP) against GLS on the same damped `K̂` (most at ρ .9, J ≥ 10, T = 3); it does cure the near-singular case (J = 5, T = 4–5, undamped: GLS 475–20992%, `b ≥ 0` 127–203%). Damping `K̂` (θ = ½ or θ̂) beats it almost everywhere and has no sign problem; the BLUP on damped `K̂` is best.
    *For practice:* use damping, not `b ≥ 0`, against near-singular `K̂`; if a hard sign rule is wanted, clip `z` to [0,1] (S145: never raised the MSE of the `b ≥ 0` fits).
-   **Lean (proved 2026-12-08, `Credibility/NonnegWeights.lean`):** `Core.bestZ_nonneg_of_nnGLS`: for `K ≻ 0`, `τ² ≥ 0`, `b` a minimiser of `bᵀKb` on `{b ≥ 0, Σb = 1}`, `zⱼ ≥ 0` whenever `bⱼ > 0`; `bestZ_neg_iff_of_nnGLS`: `zⱼ < 0` iff `bⱼ = 0` and `λⱼ > τ²`; `portMoments_bestZ_eq`: `zⱼ = (τ²(1−bⱼ) − λⱼ)/g`; KKT (`dotProduct_mulVec_le_of_isMinOn`, `mulVec_eq_of_isMinOn`) from the variational inequality along `b → eᵢ`; existence `exists_isMinOn_nnSimplex`. The statement holds as written.
+   **Lean (proved 2026-12-08, `Credibility/Core/NonnegWeights.lean`):** `Core.bestZ_nonneg_of_nnGLS`: for `K ≻ 0`, `τ² ≥ 0`, `b` a minimiser of `bᵀKb` on `{b ≥ 0, Σb = 1}`, `zⱼ ≥ 0` whenever `bⱼ > 0`; `bestZ_neg_iff_of_nnGLS`: `zⱼ < 0` iff `bⱼ = 0` and `λⱼ > τ²`; `portMoments_bestZ_eq`: `zⱼ = (τ²(1−bⱼ) − λⱼ)/g`; KKT (`dotProduct_mulVec_le_of_isMinOn`, `mulVec_eq_of_isMinOn`) from the variational inequality along `b → eᵢ`; existence `exists_isMinOn_nnSimplex`. The statement holds as written.
 
 94. **In-sample shock cancellation (H4) is false for equal volumes: the common shock never enters the plug-in cross term, which is negative for every damping θ; with unequal volumes a non-normal shock enters, in H4's direction but small** (2026-12-08, S146, S147 (`studies/runs/shock-cross-unequal.js`), Deep Review lead 4, `paper/reviews/2026-12-07-deep-review.md`; `studies/runs/shock-cross-term.js`; algebra and first-order derivation, not in Lean; → S13, 19–20).
    *Hypothesis tested* (S13, H4): a `Σ̂` fitted on the same years as the means covaries with this history's common shock, and GLS uses that, so damping towards the population `K` throws information away. *Setting:* J cohorts, equal volumes and σ, noise `√ρ·shock + √(1−ρ)·idiosyncratic`, mean variance `v`, `v' = (1−ρ)v`, pooled fit `ẑ(θ) = τ̂²/(τ̂² + v̂' + (1−θ)ĉ)`, rates `m̄ + ẑ(mⱼ − m̄)`; `A` = oracle − μⱼ, `B` = fit − oracle, as in `Core.Target.integral_sq_plugIn`.
@@ -2295,7 +2295,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 
 96. **Pooling cards whose sums insured differ: the layer estimators read the spread of the cards' means
    as level variance; the matrix blend itself is unit-free (amounts or shares)** (2026-12-08,
-   `notes/sums-insured.md`, proposal A7/E10; `Credibility/LayerLimits.lean`; proved: unit-freeness
+   `notes/sums-insured.md`, proposal A7/E10; `Credibility/Fitting/LayerLimits.lean`; proved: unit-freeness
    (`VecBlendMoments.bestZ_conj`, `errVar_conj`) and the estimators
    (`LayerEstimation.Hetero.withinS_integral`, `lambdaHat_integral`: the Core statements
    `withinSI_unbiased`, `lambdaHatI_unbiased` with a `Λⱼ`, `Sⱼ` per card, plus `Λ̂` at the cards' means by
@@ -2318,7 +2318,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `E Λ̂` 2.405 against the formula's 2.402 (s.e. 0.003).
 
 97. **The delta-method covariance of ultimates (handbook `res:ultSE`) needs uncorrelated targets across accident years**
-   (2026-12-08, Lean: `Credibility/UltimateSE.lean`; → 88, 90, 91). *Statement checked:* for estimators `g_s(D)` of
+   (2026-12-08, Lean: `Credibility/Reserving/UltimateSE.lean`; → 88, 90, 91). *Statement checked:* for estimators `g_s(D)` of
    the targets `T_s`, to first order `cov(e_s, e_t) = g_sᵀΣg_t − g_sᵀc_t − g_tᵀc_s + [s = t]Var T_s`, exact for linear
    `g`. *Result:* for affine estimators the exact covariance is `g_sᵀΣg_t − g_sᵀc_t − g_tᵀc_s + cov(T_s, T_t)`
    (`UltimateSE.cov_err_affine`, moments only); the handbook's last term is right only when the targets of different
@@ -2540,7 +2540,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    needs `τ²1ᵀK⁻¹v = 1`, which fails, so the `…_smul_one` bound may be loose there by a factor not computed.
 
 103. **The Kalman form of the predictor for a persistent common shock is the closed-form best linear predictor;
-   with one state dimension and `φ ≥ 0` its per-year weights are never negative (proved, `Credibility/Kalman.lean`).**
+   with one state dimension and `φ ≥ 0` its per-year weights are never negative (proved, `Credibility/Models/Kalman.lean`).**
    Review lead L3 (`paper/reviews/2026-12-08-chatgpt-review.md` part D), first step. One series `x_t = θ_t + ε_t`,
    `θ_{t+1} = φ_tθ_t + η_{t+1}`, `Var θ₀ = p₀`, `Var η_{t+1} = q_t ≥ 0`, noise `r_t = s²/w_t > 0`, all uncorrelated,
    mean known; only second moments. Instances: AR(1) in its stationary law (`φ_t = φ`, `q_t = p₀(1 − φ²)`) is `Factor`'s
@@ -2567,7 +2567,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (2026) external prior on a calendar-year effect, estimation of `φ̂`, `q̂` with guarantees, and a reserving study.
 
 104. **With an unknown mean the Kalman form is still the closed-form predictor: run the known-mean filter on the data
-   and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/KalmanMean.lean`).**
+   and on the constant series, and put the leftover weight on the GLS mean (proved, `Credibility/Models/KalmanMean.lean`).**
    Review lead L3, step 2; the setting of Finding 103 with `x_t = μ + θ_t + ε_t`, `μ` unknown, target `μ + θ_N`,
    predictor unbiased for every `μ`: `Core.blup (K N) (replicateCol Unit 1) (ell N) 1`. **Innovations:** the
    known-mean filter's one-step errors `e_t(y) = y_t − Σ_{s<t} g_t(s)y_s` (`e = Ay`, `A` unit lower triangular) are
@@ -2617,7 +2617,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
 106. **The LINEX premium of the blend given the cohort's level: the best loading is the cohort's own bias plus
    `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear premium on average, and
    its excess at a given level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))` (proved under normal noise,
-   `Credibility/LinexNormal.lean`); a loading that grows with `|x̄ⱼ − μ̂|` pays only when the levels are skewed (S160,
+   `Credibility/Distribution/LinexNormal.lean`); a loading that grows with `|x̄ⱼ − μ̂|` pays only when the levels are skewed (S160,
    numerical)** (2026-12-12, review lead L4, second step; → 105, 95; literature §10bt). **Setting.** As in Finding 105:
    `x̄ ~ N(θ, D)`, a fixed collective mean `μ` (`m` in Lean), a linear premium `w x̄ + (1 − w)μ + ℓ` with any weight `w`
    (the blend is `w = z = τ²/(τ² + D)`) and loading `ℓ`, and the LINEX loss `linex_a(e) = e^{ae} − ae − 1` on the

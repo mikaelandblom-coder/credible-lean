@@ -1,4 +1,4 @@
-// S75. Purpose: check and size the cost-of-balancing identity (Credibility/BalanceCost.lean,
+// S75. Purpose: check and size the cost-of-balancing identity (Credibility/Core/BalanceCost.lean,
 // integral_sum_sq_shift): balanced − raw exposure-weighted MSE = E(T − μ̄)² − E(r̄ − μ̄)², for corrBS
 // balanced to the cross-fitted level (the app's switch) and to the exposure average Σ uⱼμ̂ⱼ.
 // Worlds as S72/S74: regime app / thesis / thesisShape, ρ ∈ {0, 0.3, 0.6, 0.9}, σⱼ spread 0–2, T ∈ {5, 10}.

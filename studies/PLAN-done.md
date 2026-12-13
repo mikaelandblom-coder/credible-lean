@@ -3,7 +3,7 @@
 Moved from the "Pending" list of `studies/PLAN.md` (2026-11-27) once done; kept as the record of
 what was built, studied and proved. Order as they stood in the plan.
 
-- [x] Crossed levels (2026-11-26, `Credibility/Crossed.lean`): a "crossed" switch for a table of
+- [x] Crossed levels (2026-11-26, `Credibility/Models/Crossed.lean`): a "crossed" switch for a table of
   cells with a row and a column (country × car type). World: `L = α²[same row] + β²[same column]
   + γ²I`. Show the three-factor predictor (`Crossed.blup_balanced`, general `K` via `Core.blup`)
   against the blend, the blend's excess per layer (`Crossed.sum_linMse_blend`) and a cell without
@@ -36,7 +36,7 @@ what was built, studied and proved. Order as they stood in the plan.
   Var((μ̂ᵢ − μ̂ⱼ)²) = 2(E(μ̂ᵢ − μ̂ⱼ)²)², so inverse variance is GLS's diagonal; the limits signal ≫ noise (equal
   weights) and noise ≫ signal (large cells favoured) explain the regime split; (3) balanced table: equal
   weights exactly optimal (symmetry). Then the app tries full GLS pool weights.
-  *Proved 2026-11-26* (`Credibility/CrossedPoolWeights.lean`, `CrossedPoolNormal.lean`): (1)
+  *Proved 2026-11-26* (`Credibility/Fitting/CrossedPoolWeights.lean`, `CrossedPoolNormal.lean`): (1)
   `Model.pairPool_gls_optimal` (any moments to order four; `variance_pairPool`: Var = aᵀVa with
   `V = pairCovTable` from `Cumulants.covQuad`); (2) `Model.variance_sq_muHat_sub_of_normal` (normal
   layer), `sqIVWeight_div`/`_anti`, `tendsto_sqIVWeight_atTop` (θ → ∞: equal weights; θ = 0: ∝ nₚ⁻²);
@@ -85,7 +85,7 @@ what was built, studied and proved. Order as they stood in the plan.
   balance there, S28), the pooled σ̂² leaves the `ρ̂` channel (−0.5%). Tried and dropped: shifting the
   BLUP to the pooled BLUP's portfolio level (no better than the shift, worse under ρ). Open: a
   remedy for the `ρ̂` channel (hypothesis and cross-fitting candidate: Pending, "Finding 35: the ρ̂ channel"). *Owner, 2026-11-22: balance by default* (below). Lean done (2026-11-22,
-  `Credibility/RandomWeights.lean`): (a) `Core.Estimates.integral_randomLin_sub`, (b)
+  `Credibility/Moments/RandomWeights.lean`): (a) `Core.Estimates.integral_randomLin_sub`, (b)
   `Core.Estimates.integral_portfolio_sub_of_balanced` (the balanced BLUP is such a fit). *Done 2026-11-22:*
   `simulate` returns `covDiag` (sample `Σᵢ cov(d̂ᵢ, μ̂ᵢ)` over draws, own weight vs other regions,
   per region and exposure-weighted; `weightsOf` for the BLUPs and blends), shown under Bias; test.
@@ -296,7 +296,7 @@ what was built, studied and proved. Order as they stood in the plan.
 - Finding 23 (2026-11-19): the world model's period shock should be `C + s²/w` (does not
   shrink with volume), not `σ²ρ/w`. Check what `engine.js` simulates; with growing volumes
   the thesis fit is then misspecified, which the app could show. Now proved
-  (`Credibility/Shock.lean`): a fit switch "shock + process noise" with `K` from
+  (`Credibility/Models/Shock.lean`): a fit switch "shock + process noise" with `K` from
   `Shock.K_apply` and `Ĉ`, `ŝ²` from `Shock.CHat`, `Shock.s2Hat` (exposure weights, weightings
   `1` and `w`; works whenever `T ≥ 3` and the volumes vary (`Shock.det_expo_neg`), else fall back to the thesis fit), and `τ̂²`, `K̂` from `Shock.tauHat`,
   `Shock.KHat` (portfolio weights `x = w_{j*}/w_{**}`; proved 2026-11-20).
@@ -372,7 +372,7 @@ what was built, studied and proved. Order as they stood in the plan.
   collective mean is the `(1 − zⱼ)²`-weighted mean (SURE of the MSE given the levels). Possible study: a
   world switch "levels trend with volume" (the collective mean is misspecified), comparing BS, BS with the OBP mean,
   and grouping (KMeansBridge). Expect OBP to lose in the exchangeable worlds (`studies/runs/sure.js` (B)). Not a
-  fit to recommend before that study. *Proved 2026-11-25* (`Credibility/ObservedBest.lean`): the error
+  fit to recommend before that study. *Proved 2026-11-25* (`Credibility/Core/ObservedBest.lean`): the error
   given the level, its SURE, and that `Core.obpMean` minimises both the total error given the levels and
   its observed estimate. App: the study's "OBP mean" fit would use `obpMean` on the `x̄ⱼ`.
   *Studied 2026-11-25 (`studies/runs/obp-mean.js`, S59–S62 in `LOG.md`):* no. Fitted, it is ±1–5% of BS
@@ -744,13 +744,13 @@ what was built, studied and proved. Order as they stood in the plan.
   ρσ²/√(wᵢwⱼ); state when their average c exceeds the largest cohort's noise variance vⱼ = σ²/wⱼ (then
   `res:equalcov`'s denominator τ² + vⱼ − c can vanish), as a condition on the volume spread. Typical data
   (unequal volumes); supports "use one correlation, not one covariance" (`res:pooled`).
-  *Done 2026-11-30:* Finding 56, `Credibility/CommonCov.lean`; handbook caveat at res:equalcov, paper §"One correlation".
+  *Done 2026-11-30:* Finding 56, `Credibility/Core/CommonCov.lean`; handbook caveat at res:equalcov, paper §"One correlation".
 - [x] *Lean target from the studies ledger (2026-11-30, paper App. D):* **the price of fitting a correlation
   that is zero** (S6, S50: at ρ = 0 Bühlmann–Straub beats corrBS by 2–10 points of the floor). Extend
   `Cumulants.bsPrice_of_balanced` (balanced world, first order) to corrBS's one pooled ρ̂: the extra first-order
   price over BS at ρ = 0, its sign and size in J, T, z. Answers "is it safe to fit a correlation when there is
   none?"; balanced world first (a corner), then unequal volumes. App: the gain-against-price card could quote it.
-  *Done 2026-11-30 (balanced world):* Finding 57, `Credibility/CorrPrice.lean`; unequal volumes kept above as a new item.
+  *Done 2026-11-30 (balanced world):* Finding 57, `Credibility/Price/CorrPrice.lean`; unequal volumes kept above as a new item.
 - [x] *Lean target (2026-11-30, follow-up of Finding 57):* the price of a zero correlation **with unequal volumes
   and per-region variances σ̃ⱼ²**. Finding 57 shows the pooled ρ̂ costs only law (a)/(JT − 1) with equal volumes
   (and the clipped ρ̂ even helps), so S6/S50's 2–10 points come from σ̃ⱼ² or the volume spread: find which, then

@@ -91,14 +91,14 @@ log scale, heuristic shrinkage. Step 1 is Goldberger (1962) / Harville (1976) / 
 kriging. Step 3b is mostly in the repo already (see there).
 
 ### Step 1. Core: general target and fixed effects (Lean, Core level)
-**Status (2026-11-20):** done in `Credibility/Blup.lean`: `Core.unbiased_iff`,
+**Status (2026-11-20):** done in `Credibility/Core/Blup.lean`: `Core.unbiased_iff`,
 `Core.blup_optimal` (with `predMse_eq_blup_add`, `blup_unique`), `Core.predMse_blup`;
 `Core.blupWeight_optimal` and `CoreVector.blupW_optimal` are now corollaries
 (`blupWeight_eq_blup`, `blupW_mulVec_eq_blup`). Restricted predictors: aggregated data
 (`predMse_blup_le_aggregate`, exact loss `predMse_aggregate_eq_blup_add`), nested designs
 (`blup_eq_blup_iff_of_nested`: the Kruskal-type iff for Step 2; `predMse_blup_nested`: the
 price of a finer design when the coarse one is right); the thesis blend was already
-`Core.errVar_eq_blupWeight_add`. Moment layer: `Credibility/BlupMoments.lean`
+`Core.errVar_eq_blupWeight_add`. Moment layer: `Credibility/Moments/BlupMoments.lean`
 (`Core.Target`, `Target.mse_portLin`, `blup_mse_optimal`, `mse_blup`); `Core.Estimates` is its
 case `X = 1` (`Estimates.toTarget`). **Step 1 done.**
 A generalization of `Core.linMse` and `Core.blupWeight`, with the data
@@ -125,7 +125,7 @@ indexed by observed cells.
   with these moments.
 
 ### Step 2. The season and the 12-month target (Lean)
-**Status (2026-11-20): done** in `Credibility/Season.lean`, additive season on the rate.
+**Status (2026-11-20): done** in `Credibility/Models/Season.lean`, additive season on the rate.
 `Season.blup_eq_iff` (the iff), `Season.blup_eq_of_interchangeable` (sufficient: months
 interchangeable, via `Core.blup_comp_equiv`), `Season.blup_ne_of_volume` (Finding 24: whole
 years and independent noise, but seasonal volume; the season matters),
@@ -150,14 +150,14 @@ rate is linear; multiplicative needs a plug-in or a log scale, so say which.
   claims `cₜwⱼₜ`, not exposures.
 
 ### Step 3. The common factor model (Lean, main step; maybe two chats)
-**Status (2026-11-20): done** in `Credibility/Factor.lean` (cells: any injective
+**Status (2026-11-20): done** in `Credibility/Models/Factor.lean` (cells: any injective
 `c : n → J × T`). `Factor.K_posDef`; instances `obsCov_eq_shock` (`Γ = 0`),
 `obsCov_eq_shock_loadings` (`C = 0`, `Γ = I`), `ar1_posSemidef` (via `Γ = LDLᵀ`),
 `block_posSemidef`, `regime_posSemidef`; target `ell`, `var` with `ell_apply_of_future`,
 `var_eq`; Step 1/2 as corollaries `blup_optimal`, `predMse_blup`, `blup_season_optimal`.
 Finding 25 (`blup_neg_of_ar1`): a negative weight with `φ = 1/2`, balanced panel. Per-card
 dynamics (`δᵢⱼGᵢ`, e.g. per-card AR(1)): `Factor.KG_posDef`, `ellG_eq`, `varG_eq`,
-`blupG_optimal`. Moment layer `Credibility/FactorMoments.lean`: `Factor.Cells` (any random
+`blupG_optimal`. Moment layer `Credibility/Moments/FactorMoments.lean`: `Factor.Cells` (any random
 cells with a covariance table and means `Dβ`), `Cells.toTarget`, true MSE
 `Cells.blup_mse_optimal`, `Cells.mse_blup`, `Cells.blupG_mse_optimal`. Open: the Kalman form (one series with a scalar shock done: `Kalman`, Finding 103; vector state open)
 (app only) and the estimation of `Γ`, `λ` (Step 4).

@@ -1,5 +1,5 @@
 \chapter{Extension: vector levels and a credibility matrix}\label{ch:corevector}
-% Not in the thesis. Lean: Credibility/CoreVector.lean (notes/time-trends.md §3 item 4)
+% Not in the thesis. Lean: Credibility/Core/CoreVector.lean (notes/time-trends.md §3 item 4)
 
 Not in the thesis. Each cohort has a level vector $\mu_j \in \mathbb{R}^P$
 (level and slope, Hachemeister 1975; frequency and severity, Jewell 1973),
@@ -592,7 +592,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{proof}
 
 \section*{The moment layer: real random vectors}
-% Lean: Credibility/CoreVectorMoments.lean
+% Lean: Credibility/Moments/CoreVectorMoments.lean
 
 \begin{lemma}[Errors of two linear predictors]\label{lem:CV_moments_lin}
   \lean{Credibility.Core.Estimates.transpose_L,
@@ -835,7 +835,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{remark}
 
 \section*{Residuals of the cohort lines: estimating the noise covariance}
-% Lean: Credibility/LineResiduals.lean
+% Lean: Credibility/Fitting/LineResiduals.lean
 
 \begin{definition}[Per-cohort weighted lines]\label{def:LR_fit}
   \lean{Credibility.LineResiduals.blockDesign,
@@ -933,7 +933,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{proof}
 
 \subsection*{The moment layer: random lines, and the corrected $\hat\Lambda$}
-% Lean: Credibility/LineResidualsMoments.lean
+% Lean: Credibility/Moments/LineResidualsMoments.lean
 
 \begin{definition}[Cohort lines with random coefficients]\label{def:LRM_data}
   \lean{Credibility.LineResiduals.levelM, Credibility.LineResiduals.lineLevelCov,
@@ -1735,7 +1735,7 @@ severity) are such predictors, and so is the matrix blend.
 
 
 \section*{Estimating the layer moments $S$ and $\Lambda$}
-% Lean: Credibility/LayerEstimation.lean
+% Lean: Credibility/Fitting/LayerEstimation.lean
 
 \begin{definition}[Cards with their own moments]\label{def:LL_hetero}
   \lean{Credibility.LayerEstimation.Hetero}
@@ -1864,7 +1864,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{remark}
 
 \section*{Sums insured: units of the layers, and cards whose limits differ}
-% Lean: Credibility/LayerLimits.lean; notes/sums-insured.md
+% Lean: Credibility/Fitting/LayerLimits.lean; notes/sums-insured.md
 
 \begin{definition}[The layers in other units]\label{def:LL_conj}
   \lean{Credibility.VecBlendMoments.conj}
@@ -1923,7 +1923,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{remark}
 
 \section*{The price of fitted layer moments: matrix blend against split}
-% Lean: Credibility/LayerPlugIn.lean
+% Lean: Credibility/Price/LayerPlugIn.lean
 
 \begin{lemma}[The fitted matrix blend's weight error]\label{lem:LP_sub}
   \lean{Credibility.Layers.bestZ_layer, Credibility.Layers.gap_layer,
@@ -2290,7 +2290,7 @@ severity) are such predictors, and so is the matrix blend.
 \end{remark}
 
 \subsection*{The cut of a large-loss cap}
-% Lean: Credibility/LayerCut.lean
+% Lean: Credibility/Core/LayerCut.lean
 
 \begin{definition}[Capped loss, count above the cut, Gisler's MSE]\label{def:LC_capped}
   \lean{Credibility.LayerCut.cappedSum, Credibility.LayerCut.countAbove,

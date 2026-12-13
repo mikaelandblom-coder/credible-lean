@@ -1,5 +1,5 @@
 // Exact size of the winner's curse for merging two cohorts (paper §Open directions; notes/merging-cohorts.md
-// §4 "Winner's curse"; Credibility/PreTestNormal.lean; Finding 43).
+// §4 "Winner's curse"; Credibility/Distribution/PreTestNormal.lean; Finding 43).
 // Purpose: decide. Is there a threshold c for "merge iff (X₁ − X₂)² < c" that never loses to both
 // always-merging and never-merging?
 //

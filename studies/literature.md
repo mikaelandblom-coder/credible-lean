@@ -127,17 +127,17 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   mixed linear models*, Comm. Stat. A 10: the plug-in predictor is unbiased when the variance
   estimator is even and translation invariant and the noise symmetric (from memory). Used
   (2026-11-21): `Core.Target.plugIn_unbiased_of_symmetric`, `blup_plugIn_unbiased_of_symmetric`
-  (distribution layer, `Credibility/PlugInSymmetric.lean`).
+  (distribution layer, `Credibility/Distribution/PlugInSymmetric.lean`).
 - Kackar & Harville (1984), JASA 79: the MSE identity MSE(EBLUP) = MSE(BLUP) + E(EBLUP − BLUP)²
   under normality for translation-invariant estimators (from memory). Used (2026-11-22): the
   distribution-free identity with the cross term (`Core.Target.integral_sq_plugIn`) and the normal
-  case (`plugIn_mse_of_normal`, `plugIn_mse_ge_of_normal`, `Credibility/PlugInNormal.lean`).
+  case (`plugIn_mse_of_normal`, `plugIn_mse_ge_of_normal`, `Credibility/Distribution/PlugInNormal.lean`).
   Evenness is not needed for the MSE identity, only for unbiasedness.
 - Prasad & Rao (1990), Das, Jiang & Rao (2004): MSEP ≈ g₁ + g₂ + g₃ with g₃ from the covariance of
   the variance-parameter estimates; second-order unbiased MSEP estimator g₁(θ̂) + g₂(θ̂) + 2g₃(θ̂).
   Used 2026-11-24 (`studies/runs/price-formula.js`, S53–S55): g₃ as the first-order price of a fitted
   model against its oracle; reliable from about T = 10, overshooting with short histories.
-  Used 2026-11-27 (`Credibility/BlupPrice.lean`, Finding 45): Das, Jiang & Rao's general form (their
+  Used 2026-11-27 (`Credibility/Price/BlupPrice.lean`, Finding 45): Das, Jiang & Rao's general form (their
   eq. (3.4), arXiv math/0406455) `g₃ = tr{(∂d)ᵀΣ(∂d)·Var θ̂}` for two families on the same `K̂`: the BLUP's
   weight derivative `Q(Δℓ − ΔK d*)` and the blend's. No comparison of `g₃` across predictor families found.
 - Butar & Lahiri (2003, JSPI) parametric bootstrap for `g₃` (no derivatives); Hall & Maiti (2006, JRSS-B)
@@ -145,7 +145,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   (`studies/runs/blup-verdict.js`, S74): bootstrapped weight price of the BLUP over the blend on corrBS's `K̂`
   as a choice rule; it adds nothing, because the cross term (not in `g₃`) is large under skewed noise.
 - Benchmarking costs efficiency (Wang, Fuller & Qu 2008; Pfeffermann & Barnard 1991, §2 above): used 2026-11-27
-  (`Credibility/BalanceCost.lean`, Finding 46) in the exact form for a common shift, any target and distribution:
+  (`Credibility/Core/BalanceCost.lean`, Finding 46) in the exact form for a common shift, any target and distribution:
   cost `E(T − μ̄)² − E(r̄ − μ̄)²`; for the BLUP of `μ̄` it is a Pythagoras term (the aggregate BLUP of a linear
   target is the same combination of the BLUPs).
 - Mack (1993), *Distribution-free calculation of the standard error of chain ladder reserve
@@ -247,7 +247,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
 - Not yet checked: Gerber & Jones (1975) evolving levels; Werner & Modlin, *Basic Ratemaking*
   (separate frequency and severity trends).
 
-### 7a. Vector levels, for `Credibility/CoreVector.lean` (2026-11-19)
+### 7a. Vector levels, for `Credibility/Core/CoreVector.lean` (2026-11-19)
 Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except where marked.
 - Hachemeister (1975), *Credibility for regression models with application to trend*, in Kahn
   (ed.), *Credibility: Theory and Applications*, 129–163; CAS Forum Spring 1992 reprint, 307ff
@@ -402,7 +402,7 @@ credibility texts assume independence across risks. "No references" is too stron
   record only, no PDF; 2026-11-26: `papers.tinbergen.nl`, now allowlisted in **lean**, serves
   TI papers only from 1996 on, so 95-64 is not there either); Dannenburg, Kaas & Goovaerts (1996),
   ch. 6 (a book, no open copy); Goulet (2001). Not read in full. **Used in
-  `Credibility/Crossed.lean` (2026-11-26):** only the model shape (two crossed risk
+  `Credibility/Models/Crossed.lean` (2026-11-26):** only the model shape (two crossed risk
   classifications plus an interaction, all permanent). What we built instead of reusing their
   derivation: their model's level covariance is our `L = α²[same row] + β²[same column] + γ²I`;
   the predictor is our general BLUP (`Core.blup`, Goldberger 1962) with `K = L + Σ` for any noise
@@ -508,7 +508,7 @@ not re-checked online.
 - Separating a common component from sampling noise of known relative size `1/wⱼₜ` is the
   method-of-moments step of variance-component estimation (Henderson's method III; in small-area
   estimation the Fay–Herriot model takes the sampling variances as known). From memory.
-  `Credibility/Shock.lean` uses it on the diagonal: the volumes must vary for `Cⱼⱼ` and `sⱼ²`
+  `Credibility/Models/Shock.lean` uses it on the diagonal: the volumes must vary for `Cⱼⱼ` and `sⱼ²`
   to be identified.
 Used: the interpretation (thesis model = SUR error structure inside a credibility model) and
 the warning on full `K̂`. New here: the combination with random levels and the blend.
@@ -678,7 +678,7 @@ same-period cross-product estimators is new here, as in §8.
    credibility: Ledolter, Klugman & Lee (1991), independent groups, heuristic shrinkage".
 
 ### 10h. Estimating the factor model (card-data Steps 4–5, 2026-11-20)
-For the table of `Credibility/Factor.lean`,
+For the table of `Credibility/Models/Factor.lean`,
 `cov(Xᵢₜ, Xⱼₛ) = λᵢλⱼΓₜₛ + δₜₛCᵢⱼ + δₜₛδᵢⱼsᵢ²/wᵢₜ + τ²δᵢⱼ` (+ `δᵢⱼGᵢ,ₜₛ` per-card dynamics),
 `Γ` AR(1) `γφ^|t−s|` or a block per regime, cards entering and leaving, monthly rates, and no
 hand-set hyperparameters (`studies/PLAN.md` §1). Web search (abstracts, listings, package
@@ -885,7 +885,7 @@ spending abroad (Riksbank/SCB) not verified.
 - (I5) AR(1) given its cross-moments: `φ ≠ 0` and `λᵢλⱼγ ≠ 0` determine `φ`, `γλᵢλⱼ` and then
   `Cᵢⱼ`; `φ = 0` refutes separability (factor = shock with `C + γλλᵀ`, `obsCov_eq_shock`
   pattern).
-- *Status (2026-11-21):* I1–I5 and plan item 1 proved in `Credibility/FactorEstimation.lean`
+- *Status (2026-11-21):* I1–I5 and plan item 1 proved in `Credibility/Fitting/FactorEstimation.lean`
   (`Core.UnbiasedMean`, then `Model.UnbiasedMean` in `Expectation.lean`); item 3 for `Shock.crossHat` (Finding 26:
   `C + (1 - φ)γλλᵀ` with two months) and the between-cohort spread
   (`Factor.between_factor_unbiased`: `+Σⱼxⱼ(λⱼ - λ̄)²αᵀΓα` with equal weights); item 3 in full
@@ -1117,7 +1117,7 @@ was seen there, but nothing was built and the files they import were not checked
 Used: not as a dependency, because the toolchains differ and its measure-based `covMatrix` does not fit
 our moment tables (`Core.Target`). **Ported** (2026-11-24, attribution comment, any finite index
 types instead of `Fin n`, `X`, `Z` instead of `LMMDesign`): `pushThrough`, `hendersonMME` and the
-binomial inverse (`inv_mul_mul_transpose_add`, made public) in `Credibility/Henderson.lean`. They
+binomial inverse (`inv_mul_mul_transpose_add`, made public) in `Credibility/Core/Henderson.lean`. They
 give the small form of `K_G⁻¹` (`Unequal.KG_inv_eq`, also with errors correlated across groups). They
 do not shorten the existing hierarchical proofs: those use a rank-one term along `1` with `c ≥ 0`
 (`φ = 0` allowed, where `G = φτ²I` is not invertible) and block-diagonal `K`, both already short.
@@ -1133,7 +1133,7 @@ which is not in Mathlib. **It does not shorten `PlugInNormal.lean`**: that proof
 "jointly normal and uncorrelated ⇒ independent", which Mathlib already has
 (`HasGaussianLaw.indepFun_of_covariance_eval`); the rest is our residual algebra. Not ported.
 `blupRisk_eq_add` is our `predMse_eq_blup_add` + `Target.mse_portLin` (distribution-free).
-*Done 2026-11-25* (`Credibility/BlupNormal.lean`, `Target.condExp_eq_knownMeanPred_of_normal`,
+*Done 2026-11-25* (`Credibility/Distribution/BlupNormal.lean`, `Target.condExp_eq_knownMeanPred_of_normal`,
 `Target.knownMeanPred_mse_le_of_normal`). Was: possible later distribution-layer result: under normal noise with known `β`, the
 BLUP is `E[Y | x]`, so best among *all* predictors; it would need conditional expectation, which
 Mathlib can give from independence of `Y − ℓᵀK⁻¹x` and `x` without porting the kernel. Its Gaussian
@@ -2587,8 +2587,8 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     is reused from `FreqSevSufficiency.condExp_eq_postMean`. Degenne et al. (2025, arXiv 2510.04070, Markov kernels in
     Mathlib) would allow a kernel formulation (`gammaMeasure ⊗ₘ Po(W·)`); not used, the joint law is stated on sets.
   - No prior formalization of a credibility conjugacy found. Verdict: textbook result, **new in Lean** here
-    (`Credibility/FreqSevPoissonGamma.lean`).
-  - Extension (2026-12-08, binomial–beta and negative binomial–beta, `Credibility/FreqSevConjugatePriors.lean`): Mathlib
+    (`Credibility/Distribution/FreqSevPoissonGamma.lean`).
+  - Extension (2026-12-08, binomial–beta and negative binomial–beta, `Credibility/Distribution/FreqSevConjugatePriors.lean`): Mathlib
     supplies `betaPDF`, `betaPDFReal`, `lintegral_betaPDF_eq_one`, `beta` (as `Γ(a)Γ(b)/Γ(a+b)`), `binomial` with
     `binomial_singleton`, and the real binomial series `Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero`
     (`Σ (ρ+k−1 choose k) yᵏ = (1−y)^{−ρ}`, used for the negative binomial law, which Mathlib lacks with real size), all
@@ -2603,7 +2603,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
     Carriquiry (1992): second-order MSE of the empirical predictor, where the plug-in cost is `E gap·(ẑ − z)²` to first
     order. Longford (2013, S. Afr. Statist. J.): variance estimates under asymmetric losses (aversion to understating).
   - Not found: the exact two-sided statement for `z = τ²/(τ² + s)` on additive and multiplicative scales, with the
-    `z = 1/2` switch. Proved here (`Credibility/NoiseMisstated.lean`, Finding 95); it is elementary, the literature
+    `z = 1/2` switch. Proved here (`Credibility/Price/NoiseMisstated.lean`, Finding 95); it is elementary, the literature
     works at second order in the estimator's distribution.
   - Shift vs best balanced correction: Wang, Fuller & Qu (2008) (already §G7b); no world-free relative bound in the
     literature either; the counterexample of Finding 16's 2026-12-08 note is new.
@@ -3086,7 +3086,7 @@ Task: read the three index entries that were "abstract only", cited in 3+ sectio
   - **Statements.** (§2.2) Necessary for nonnegative weights at every exposure: `γ_U ≥ 0` (λ → 0) and nonnegative *filtering coefficients* `φ = V_U⁻¹γ` (λ → ∞, the weights of `U_{T+1}` on `U_T, …`). Example (eq. 7, App. A.1 region II): AR(2) with `φ = (x₁ + x₂, −x₁x₂)`, `1 > x₂ ≥ x₁ > 0`: autocovariances positive and decreasing, yet `φ₂ < 0`, so the weight on the second-last year is negative at large λ. (Prop. 1, 3) If the precision matrix `P = V_U⁻¹` has nonpositive off-diagonal entries (nonnegative generalized partial autocorrelations; *level S*) then all weights are `≥ 0` for **every** positive `λ₁…λ_T`; proof: `P` and `Λ⁻¹ + V` are M-matrices, inverse nonnegative (Perron–Frobenius, Berman–Plemmons); strict if `P_{h,h±1} < 0`. (Prop. 5) Hereditary: holds for every shorter history. (Prop. 6) Stationary AR(p) has nonnegative filtering coefficients (*level N2*) iff `φ_h ≥ 0` and `Σφ_h < 1`. (Prop. 7) Level S iff additionally `φ_h ≥ Σ_τ φ_τφ_{τ+h}` (eq. 24); for `p = 2` levels N2 and S coincide; (24) follows from `φ` decreasing. AR(1) with `ρ₁ ∈ ]0,1[`: level S, positive weights. (§3.5, Prop. 8, 9) ARFIMA(0,d,0), `d ∈ ]0, ½[`, level S **verified numerically** (`T = 100`), not proved. (§4) Compatibility with positive (log-Gaussian) effects by the Levinson–Durbin recursion, p ≤ 3, numerically. (§5, Prop. 8) `U = P·Q`, `P` time-invariant (`σ_P² ≥ 0`), `Q` dynamic, uncorrelated, `E P = E Q_t = 1`; `γ_U(h) = σ_P² + (1 + σ_P²)γ_Q(h)`, i.e. **a level plus a stationary dynamic part in the covariance**; `U` is level S if `Q` is level S and `V_Q⁻¹ 1 ≥ 0` for every `T` (eq. 31; holds for AR(p), per the text, proof in the online appendix; verified numerically for ARFIMA). (§6) Total credibility `1 − Π(1 − pac_h) < 1`, increasing in `T`; limit `< 1` for short memory (Prop. 10, eq. 34: `1 − t_∞ = γ_{I}(0)/(1/λ + ‖γ_Q‖₁)`), `= 1` for `σ_P² > 0` (Prop. 11) and numerically for long memory. (§7) Case study: GMM fit of the autocovariances of Pinquet, Guillén & Bolancé (2001) with AR(1)/ARFIMA × time-invariant.
   - **Assumes.** Stationarity (so no random walk, no time-varying `φ_t`, `q_t`), known mean 1, one series per policyholder, known (or plugged-in) covariances. No Kalman recursion, no state space, no unknown-mean predictor.
   - **Against Finding 103 (checked).** (i) *Sign result:* for a stationary scalar AR(1) with `φ ≥ 0` and any unequal volumes, `weight_nonneg` is **Pinquet's Prop. 1/3 (AR(1) case)**; the contribution of Finding 103 is the time-varying `φ_t`, `q_t` (non-stationary, random walk `φ = 1`) and the closed product `g_T(s) = k_sΦ(s,T)Π(1 − k_u)`, not the sign itself. Negative `φ`: his necessary condition `φ_h ≥ 0` agrees. (ii) *AR(p):* "negative weights need a second state dimension (AR(p), Pinquet's case)" is **right but incomplete**: Pinquet gives the exact condition for `p = 2` (all `φ_h ≥ 0`, then nonnegative at every exposure; a negative `φ_h` gives a negative weight at large λ) and a sufficient condition for `p ≥ 3` (eq. 24). (iii) *Level plus AR(1) on one series (Finding 103: 20 000 random worlds, "not proved"):* **covered by Pinquet's Prop. 8** for the stationary law (level variance `σ_P²`, AR(1) `Q` with `ρ ∈ ]0,1[`; `V_Q⁻¹1 ≥ 0` holds for AR(p)); note the proof is in an online appendix I did not see, and his product model has `γ_U = σ_P² + (1 + σ_P²)γ_Q`, which matches `τ² + γ_AR` up to a positive rescaling of `γ_Q`. So "not proved" should read "proved by Pinquet (2020, Prop. 8) in the stationary case with known mean; not in Lean". (iv) *Several cohorts / a vector state:* **not covered**: one series, no cross-series dependence, no common factor; the multivariate paper he cites (Denuit, Guillén & Trufin 2019) is only an application reference. Finding 25's cross-cohort negative weight and the vector-state step stay open in the literature as far as this paper goes. (v) *"What is new":* the Kalman equivalence with the closed-form BLUP and the machine check, time-varying `φ_t`, `q_t`, the product formula, and (Finding 104) the unknown-mean predictor remain unmatched in this paper. The sign statement for AR(1)/AR(p)/level-plus-dynamic is **not new**.
-  - **Wording elsewhere that this changes:** `proposal.tex:519` says Pinquet "restricts the weights to be nonnegative": he gives *sufficient conditions* (level S) for nonnegativity, he does not impose it. `FINDINGS.md` 603-606 (Finding 25) is right that his condition is for per-risk effects. `Credibility/Kalman.lean:36` docstring and `notes/card-data.md:181` need the same rewording (Lean file: for a *lean* chat).
+  - **Wording elsewhere that this changes:** `proposal.tex:519` says Pinquet "restricts the weights to be nonnegative": he gives *sufficient conditions* (level S) for nonnegativity, he does not impose it. `FINDINGS.md` 603-606 (Finding 25) is right that his condition is for per-risk effects. `Credibility/Models/Kalman.lean:36` docstring and `notes/card-data.md:181` need the same rewording (Lean file: for a *lean* chat).
 - **Wen & Liu (2026)**, *A new credibility estimation of process variance with applications*, ASTIN Bull. 56(3), 1036-1065, doi 10.1017/asb.2026.10094. **Second attempt (same method): not open access; stopped.** Page found by title search on `cambridge.org`; "Get access ... Article purchase", login needed for the full text. Abstract and references only (references start with Bailey 1945): constrained linear projection estimators of the process variance, known and unknown hypothetical mean, optimal among affine transformations, conditional unbiasedness, consistency, MSE convergence, asymptotic normality; applied to variance-related premium principles (expected value, variance, standard deviation, modified variance); only mild moment conditions, no distribution. A static estimator of a second moment: **does not cover Findings 103-104 or the several-cohorts step**; it concerns the variance-component side only.
 - **Which to cite in the paper:** none of the three should enter `references.tex` on this evidence. If one, **Pinquet (2020)**, once read: it is the only one on the same question as Finding 103 (sign of per-period weights) and is already named in Finding 103. Swamy and Wen & Liu stay in the notes (estimation side).
 

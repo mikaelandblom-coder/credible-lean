@@ -3,7 +3,7 @@ Absorbed into paper §12 on 2026-11-17; kept as the working record.
 # The k-means bridge: when are MSE-optimal cohorts intervals?
 
 On paper, 2026-11-11 (roadmap, now §3 "Choosing cohorts from the data"). The aim is to use `kmeans_contiguous`
-(`Credibility/KMeans.lean`) for choosing cohorts. Numbers are checked by
+(`Credibility/Core/KMeans.lean`) for choosing cohorts. Numbers are checked by
 [`kmeans_bridge.py`](kmeans_bridge.py).
 
 **Short answer.** Pooling with an exposure-weighted MSE is *exactly* weighted
@@ -163,7 +163,7 @@ common `τ²`, and more groups never hurt at the oracle, so the result only says
 fixed number of groups. It does not contradict the counterexample above (blend towards a known
 `μ` with unequal variances): there the cohorts are pooled and `μ` is fixed.
 
-## For Lean (done 2026-11-11: `Credibility/KMeansBridge.lean`)
+## For Lean (done 2026-11-11: `Credibility/Core/KMeansBridge.lean`)
 
 1. `pool_mse_eq_kmeansCost`: the Proposition, for `Fintype ι`, labels `κ`,
    `w > 0`, the pooled mean `x̄`. Purely algebraic (the levels are fixed; the

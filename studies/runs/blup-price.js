@@ -1,4 +1,4 @@
-// S73. Purpose: size the price of the BLUP over the blend on the same K̂ (Credibility/BlupPrice.lean),
+// S73. Purpose: size the price of the BLUP over the blend on the same K̂ (Credibility/Price/BlupPrice.lean),
 // which Engine.gainPrice treats as "none extra". Part 1: Monte Carlo of the squared weight errors
 // (d̂ − d)ᵀK(d̂ − d) of each family on corrBS's K̂ against its own true-K weights — by
 // Core.predMse_eq_blupWeight_add this is each fit's extra MSE over its oracle when the weights are held

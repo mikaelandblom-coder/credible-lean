@@ -3,7 +3,7 @@
 Planning note, 2026-11-19 (owner's question). Not in the thesis. Expands
 `notes/roadmap.md` §2e ("Deterministic trend") and answers how to blend when
 frequency and severity are observed separately. Steps 1–2 are proved in
-`Credibility/Trend.lean` (2026-11-19); step 2's claim holds only for the true
+`Credibility/Models/Trend.lean` (2026-11-19); step 2's claim holds only for the true
 `g` (Finding 21).
 
 ## 1. Trends: four steps, simplest first
@@ -25,7 +25,7 @@ If instead the noise does *not* grow with the trend (additive noise), the
 detrended cell variance is `(1+g)^(2(T+1−t)) σⱼₜ²`: still a per-cell
 variance, so `Unequal` covers it (older years get a smaller weight).
 
-Lean (small, one file `Credibility/Trend.lean`): `Unequal.detrend`, the
+Lean (small, one file `Credibility/Models/Trend.lean`): `Unequal.detrend`, the
 rescaled data, and a theorem that its `K` is the old `K` times `(1+g)^(2(T+1))`
 (constant-CV case), so `bestZ`, `b`, GLS weights are *unchanged* and the
 premium just scales. One-line corollaries of `Unequal`. Handbook: one entry
@@ -62,7 +62,7 @@ becomes a block matrix over (cohort × {level, slope}). This needs a
 **matrix Blend** in Core: vector-valued `μⱼ ∈ ℝᵖ`, covariance of the levels
 `Λ` (`p × p`) instead of `τ²`, best predictor
 `μ̂ⱼ = m + Z (μ̂ⱼ^data − m)` with `Z` a matrix. Rule of three: §2 below
-needs the same generalisation, so build it once (`Credibility/CoreVector.lean`).
+needs the same generalisation, so build it once (`Credibility/Core/CoreVector.lean`).
 Target changes from `μⱼ` to next year's value `aⱼ + bⱼ (T+1 − t̄ⱼ)`.
 
 ### Step 4: evolving levels (later).

@@ -3,7 +3,7 @@ Absorbed into paper §10 on 2026-11-16; kept as the working record.
 # Cohort-dependent series lengths
 
 README "Later goals → Cohort-dependent series length". Lean (all proved):
-[`Credibility/Unequal.lean`](../Credibility/Unequal.lean). Not in the thesis.
+[`Credibility/Models/Unequal.lean`](../Credibility/Models/Unequal.lean). Not in the thesis.
 
 **Short answer.** Everything carries over with sums restricted to the periods
 a cohort (or a pair of cohorts) is observed in. `Kᵢⱼ = σ²ᵢⱼρᵢⱼ + τ²δᵢⱼ` still

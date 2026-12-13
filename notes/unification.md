@@ -80,7 +80,7 @@ From 2026-12-12 the refactor steps follow §5 (health over compatibility): repla
   corollary. Then, one per chat (Sonnet once the general statement exists): `Shock.CdiagHat`,
   `Shock.s2Hat`; `CrossedEstimation`; `LayerEstimation`, `SliceEstimation`;
   `UnequalEstimation`. A file whose estimator is not of that form gets a line saying why.
-  *Status 2026-12-12:* the generic statement is done: `Credibility/CoreHenderson.lean`
+  *Status 2026-12-12:* the generic statement is done: `Credibility/Core/CoreHenderson.lean`
   (`Core.quad`, `Core.EcovMean`, `Core.UnbiasedMean`, `Core.linCov`, `Core.henderson_unbiased`,
   any finite index `n`); `Model.henderson_unbiased` is its `n = J × T` case, and
   `Model.UnbiasedMean` is `Core.UnbiasedMean` by `Iff.rfl` (`Model.unbiasedMean_iff_core`).

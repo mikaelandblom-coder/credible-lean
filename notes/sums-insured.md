@@ -1,9 +1,9 @@
 # Sums insured: a cover × layer grid with empty layers and claims stopping inside a layer
 
-Question (2026-12-08): do the unequal-observation results (`Credibility/Unequal.lean`, handbook
+Question (2026-12-08): do the unequal-observation results (`Credibility/Models/Unequal.lean`, handbook
 `res:unequal`, `res:unequal_est`) cover the card data's grid, where each cover's sum insured `L`
 makes the layers above `L` structurally empty and a claim stops inside the layer that holds `L`?
-Lean: `Credibility/LayerLimits.lean`. Finding 96. Proposal: A7, E10.
+Lean: `Credibility/Fitting/LayerLimits.lean`. Finding 96. Proposal: A7, E10.
 
 ## Verdict in one paragraph
 

@@ -18,6 +18,12 @@ Every file is one of seven parts, tagged `[A]`–`[G]` below:
 | F. Choosing from the data | selection, held-out scores |
 | G. Beyond second moments | cumulants, variance functions, and the optional distribution layer (every `*Normal`, `Linex*`, `FreqSev…` conjugate file, whatever its question) |
 
+**Folders** (U5, 2026-12-13). `Credibility/` has one folder per part: `Models/` (A), `Core/` (B, plus
+`CoreHenderson`), `Moments/` (C), `Fitting/` (D), `Price/` (E), `Selection/` (F), `Distribution/` (G, the
+optional distribution layer), `Reserving/` (`Benktander*`, `UltimateSE`, whatever their tag) and
+`ForMathlib/`. The module of `Blend` is `Credibility.Core.Blend`; declaration names did not change.
+`Credibility.lean` imports every file. The tag after a name below says the folder.
+
 A new extension names its part and the general result it instantiates. Files that fit no part
 or two are listed at the end.
 

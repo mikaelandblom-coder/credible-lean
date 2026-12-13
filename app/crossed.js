@@ -1,7 +1,7 @@
 /*
  * Crossed levels: a table of cells with a row and a column (country × car type), the thesis noise
  * on top, and the fit from the data alone (notes/crossed-2x2.md; studies/PLAN-done.md: crossed levels;
- * Lean: Credibility/Crossed.lean, CrossedEstimation.lean, CrossedMoments.lean).
+ * Lean: Credibility/Models/Crossed.lean, CrossedEstimation.lean, CrossedMoments.lean).
  *
  * One file, run by the page and by the tests under Node (app/crossed.test.js). Uses engine.js for
  * the thesis noise (draw with τ = 0) and its noise table (vcEstimate). Kept apart as in engine.js

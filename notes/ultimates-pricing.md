@@ -7,7 +7,7 @@ numbers in §6 are closed-form evaluations of the formulas below, not a simulati
 ## 0. The answer in words
 
 A pricing step that weights accident years' ultimates is a linear predictor from the triangle's
-cells, so the Core (`Credibility/Blup.lean`) already covers it: the right second moments of the
+cells, so the Core (`Credibility/Core/Blup.lean`) already covers it: the right second moments of the
 ultimates are those of the cells pushed through the estimator, `G K_D Gᵀ`, not "true loss
 ratios + an independent SE²". Under the additive model with variance proportional to the pattern:
 

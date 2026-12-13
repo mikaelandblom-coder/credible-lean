@@ -1,4 +1,4 @@
-// Fitting the group variance φτ² (PLAN G4; Credibility/GroupPoolWeights.lean, `phiTauPool_blue_optimal`).
+// Fitting the group variance φτ² (PLAN G4; Credibility/Fitting/GroupPoolWeights.lean, `phiTauPool_blue_optimal`).
 // Purpose: decide. Which fit of φτ² (and of the non-shared part λ = (1 − φ)τ²) should the app use?
 //
 // World: J = 12 cohorts in G groups of unequal size, T years, volumes wⱼ lognormal (sd 1, mean 1),

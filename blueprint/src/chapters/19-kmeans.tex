@@ -1,6 +1,6 @@
 \chapter{Extension: one-dimensional weighted k-means}\label{ch:kmeans}
 % Not in the thesis: README "Later goals -> Small lemmas" (a).
-% Lean: Credibility/KMeans.lean
+% Lean: Credibility/Core/KMeans.lean
 
 Not in the thesis. Grouping cohorts by a scalar (e.g.\ their estimated
 means) with weighted k-means: optimal groups are intervals of the sorted
@@ -59,7 +59,7 @@ Nielsen \& Nock, arXiv:1403.2485).
 \end{proof}
 
 \section{Choosing cohorts: pooling is weighted k-means}\label{sec:kmeans_bridge}
-% Lean: Credibility/KMeansBridge.lean; notes/kmeans-bridge.md
+% Lean: Credibility/Core/KMeansBridge.lean; notes/kmeans-bridge.md
 
 Units $i$ have fixed levels $x_i$ and unbiased, uncorrelated estimates
 $X_i$ with $\operatorname{Var} X_i = 1/w_i$ (exposure $w_i > 0$). Labels

@@ -19,7 +19,7 @@ are two estimates of it:
   with spread `τ²` across cedents.
 
 The blend `z μ̂_exp + (1 − z) μ̂_expo` is minimised by eq. (7),
-`BlendMoments.bestZ` (`Credibility/Blend.lean`), which is already proved for
+`BlendMoments.bestZ` (`Credibility/Core/Blend.lean`), which is already proved for
 any covariances. If the two estimates are independent, `z = τ² / (τ² + V)`.
 
 Their covariance `c` is nonzero when both share an exposure base or

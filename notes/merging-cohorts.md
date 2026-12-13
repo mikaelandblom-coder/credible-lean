@@ -4,7 +4,7 @@ Absorbed into paper §12 on 2026-11-17; kept as the working record.
 
 A note on the open question in FINDINGS item 6 and the roadmap
 (`notes/roadmap.md` §3, "Choosing cohorts from the data"; formerly in the README). Result A (excess-loss identity and
-`merge_iff`) is in [`Credibility/Merging.lean`](../Credibility/Merging.lean). Numbers are
+`merge_iff`) is in [`Credibility/Core/Merging.lean`](../Credibility/Core/Merging.lean). Numbers are
 checked by [`merging_cohorts.py`](merging_cohorts.py).
 
 **Short answer.** It depends on how far apart the pair's true levels are,
@@ -279,19 +279,19 @@ What the numbers show:
   gap, $(X_1-X_2)^2$ is very noisy (one degree of freedom under normality),
   and pairs that look close by chance get merged. Quantifying this is the
   next step for this roadmap goal.
-  *Answer (fixed levels, normal noise; `Credibility/PreTestNormal.lean`):* the
+  *Answer (fixed levels, normal noise; `Credibility/Distribution/PreTestNormal.lean`):* the
   error of each cohort's predictor is $u + a\,G(D)$, $D = X_1 - X_2$, so every
   rule is an estimate of the gap $\delta$: $0$ when merged, $(1-k)D$ when
   separate. The plug-in rule is hard thresholding of $D$. At the gap where the
   two fixed rules tie, $\delta^2(2-m) = mV$, it is worse than both for every
   threshold. With $\tau^2/V = 1$ and the threshold above, the excess there is
   $0.04\,a^2V$ (`studies/runs/pretest-merge.js`). Decide on a held-out year
-  instead (`Credibility/CrossFit.lean`).
+  instead (`Credibility/Selection/CrossFit.lean`).
 
 ## 5. Possible Lean targets later
 
 Result A is pure algebra over the reals and fits next to `TwoCohorts.lean`
-(e.g. a new `Credibility/Merging.lean`):
+(e.g. a new `Credibility/Core/Merging.lean`):
 
 - the excess-loss identity
   $\mathbb E(\tilde\mu_1-\mu_1)^2 - \min = (V+d)(\beta-\beta^\ast)^2$;

@@ -1,5 +1,5 @@
 \chapter{Extension: crossed levels}\label{ch:crossed}
-% Not in the thesis: notes/crossed-2x2.md, paper "Open directions". Lean: Credibility/Crossed.lean
+% Not in the thesis: notes/crossed-2x2.md, paper "Open directions". Lean: Credibility/Models/Crossed.lean
 
 Not in the thesis. The cells $j$ of a table carry a row $r(j)$ (a country) and a column
 $c(j)$ (a car type), and their levels are
@@ -249,7 +249,7 @@ All cells of $A \times T$ observed, $n_A$ rows, $n_T$ columns, $\Sigma = \sigma^
 \end{proof}
 
 \section{Estimating the three variances}\label{sec:crossed_estimation}
-% Lean: Credibility/CrossedEstimation.lean
+% Lean: Credibility/Fitting/CrossedEstimation.lean
 
 The cohorts of a thesis model (noise $\sigma_{jt}$, correlations $\rho_{ij}$ within a period)
 are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigma_{js}\rho_{ij}
@@ -445,7 +445,7 @@ are the cells, with crossed levels: $\cov(\mu_{it}, \mu_{js}) = \sigma_{it}\sigm
 \end{remark}
 
 \section{The best pool within a class}\label{sec:crossed_pool_weights}
-% Lean: Credibility/CrossedPoolWeights.lean
+% Lean: Credibility/Fitting/CrossedPoolWeights.lean
 Every pool with weights summing to one on a class is unbiased
 (Theorem~\ref{thm:crossed_identified}); which one has the least variance? The pair estimators
 are quadratic in the data, so their covariance table comes from moments up to order four
@@ -568,7 +568,7 @@ are quadratic in the data, so their covariance table comes from moments up to or
 \end{proof}
 
 \section{The pair pool under normal noise}\label{sec:crossed_pool_normal}
-% Lean: Credibility/CrossedPoolNormal.lean
+% Lean: Credibility/Distribution/CrossedPoolNormal.lean
 Distribution layer: here the cells are jointly normal.
 
 \begin{lemma}[The fourth moment of a centred normal]\label{lem:gauss_fourth}
@@ -623,7 +623,7 @@ Distribution layer: here the cells are jointly normal.
 \end{remark}
 
 \section{The crossed moments are real}\label{sec:crossed_moments}
-% Lean: Credibility/CrossedMoments.lean
+% Lean: Credibility/Moments/CrossedMoments.lean
 
 \begin{definition}[Random variables with crossed levels]\label{def:noiseX}
   \lean{Credibility.Model.NoiseX, Credibility.Model.NoiseX.common, Credibility.Model.NoiseX.trueMean,

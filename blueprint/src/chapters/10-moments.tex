@@ -1,5 +1,5 @@
 \chapter{Extension: the moment layer}\label{ch:moments}
-% Not in the thesis. Lean: Credibility/Moments.lean
+% Not in the thesis. Lean: Credibility/Moments/Moments.lean
 
 Elsewhere the second moments are given numbers and the covariances
 \eqth{16}, \eqth{21} are \emph{defined} from them. Here they become
@@ -173,7 +173,7 @@ moments matter'' a checked statement.
 \end{remark}
 
 \section{Unequal lengths}
-% Lean: Credibility/UnequalMoments.lean
+% Lean: Credibility/Moments/UnequalMoments.lean
 
 The same layer for Chapter~\ref{ch:unequal}: random variables are assumed
 only on observed cells $(j,t)$, $t \in T_j$.
@@ -342,7 +342,7 @@ only on observed cells $(j,t)$, $t \in T_j$.
 \end{remark}
 
 \section{At the level of $K$ and $L$}\label{sec:core_moments}
-% Lean: Credibility/CoreMoments.lean
+% Lean: Credibility/Moments/CoreMoments.lean
 
 The blend only sees the cohort estimates $\hmu_j$ and the levels $\mu_j$, so
 its moment layer is proved once, for any covariance $K$ of the estimates and
@@ -590,7 +590,7 @@ estimates they weight. Two exact facts, for every distribution with the moments 
 Definition~\ref{def:Core_Estimates}.
 
 \begin{theorem}[The bias of random weights]\label{thm:Core_randomLin_bias}
-  % Lean: Credibility/RandomWeights.lean
+  % Lean: Credibility/Moments/RandomWeights.lean
   \lean{Credibility.Core.Estimates.randomLin,
         Credibility.Core.Estimates.integral_randomLin_sub}
   \leanok
@@ -788,7 +788,7 @@ $\theta_j$ are fixed: only $\mathbb E\bar x_j = \theta_j$ and $\mathrm{Var}\,\ba
 are assumed, and the collective mean $m$ is a fixed number.
 
 \begin{theorem}[The blend's error given the level, and its unbiased estimate]\label{thm:Core_blend_given_level}
-  % Lean: Credibility/ObservedBest.lean
+  % Lean: Credibility/Core/ObservedBest.lean
   \lean{Credibility.Core.integral_quad_centred, Credibility.Core.integral_sq_blend_given_level,
         Credibility.Core.integral_sure_given_level}
   \leanok
@@ -810,7 +810,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{theorem}[Finding 105: the error given a cohort's level against the average error]\label{thm:Core_blend_given_level_ratio}
-  % Lean: Credibility/ObservedBest.lean
+  % Lean: Credibility/Core/ObservedBest.lean
   \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
   \leanok
   \uses{thm:Core_blend_given_level}
@@ -837,7 +837,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{remark}
 
 \begin{theorem}[Finding 105: the coverage given the level, under normal noise]\label{thm:ObservedBestNormal_coverage}
-  % Lean: Credibility/ObservedBestNormal.lean (distribution layer)
+  % Lean: Credibility/Distribution/ObservedBestNormal.lean (distribution layer)
   \lean{Credibility.ObservedBestNormal.gaussianReal_singleton, Credibility.ObservedBestNormal.cdf_gaussianReal_neg,
         Credibility.ObservedBestNormal.measureReal_Icc, Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
   \leanok
@@ -859,7 +859,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{theorem}[Finding 106: the LINEX premium given the level, under normal noise]\label{thm:LinexNormal_given_level}
-  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  % Lean: Credibility/Distribution/LinexNormal.lean (distribution layer)
   \lean{Credibility.LinexNormal.linex, Credibility.LinexNormal.linex_nonneg, Credibility.LinexNormal.linex_pos,
         Credibility.LinexNormal.integral_exp_affine_gaussianReal,
         Credibility.LinexNormal.integral_linex_given_level, Credibility.LinexNormal.linex_given_level_le}
@@ -881,7 +881,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{theorem}[Finding 106: the LINEX premium averaged over levels, under normal noise and levels]\label{thm:LinexNormal_average}
-  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  % Lean: Credibility/Distribution/LinexNormal.lean (distribution layer)
   \lean{Credibility.LinexNormal.integral_linex_average, Credibility.LinexNormal.linex_average_le}
   \leanok
   \uses{thm:LinexNormal_given_level, def:bsZ}
@@ -898,7 +898,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{proof}
 
 \begin{theorem}[Finding 106: the cost of the average-case loading at a given level]\label{thm:LinexNormal_excess}
-  % Lean: Credibility/LinexNormal.lean (distribution layer)
+  % Lean: Credibility/Distribution/LinexNormal.lean (distribution layer)
   \lean{Credibility.LinexNormal.linex_excess_average_loading}
   \leanok
   \uses{thm:LinexNormal_given_level}
@@ -925,7 +925,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{remark}
 
 \begin{theorem}[Finding 107 (a): the LINEX loss of a linear premium for any level law]\label{thm:LinexMgf_factor}
-  % Lean: Credibility/LinexMgf.lean (distribution layer: uses the levels' law, no noise family)
+  % Lean: Credibility/Distribution/LinexMgf.lean (distribution layer: uses the levels' law, no noise family)
   \lean{Credibility.LinexMgf.exp_shortfall, Credibility.LinexMgf.two_mul_le_exp,
         Credibility.LinexMgf.exp_le_two_mul_linex_add_two,
         Credibility.LinexMgf.integrable_exp_shortfall_iff, Credibility.LinexMgf.integral_exp_shortfall,
@@ -964,7 +964,7 @@ are assumed, and the collective mean $m$ is a fixed number.
 \end{remark}
 
 \begin{theorem}[Gamma laws: moment generating function and LINEX premium]\label{thm:LinexGammaPoisson_mgf}
-  % Lean: Credibility/LinexGammaPoisson.lean (distribution layer: gamma levels)
+  % Lean: Credibility/Distribution/LinexGammaPoisson.lean (distribution layer: gamma levels)
   \lean{Credibility.LinexGammaPoisson.integral_gammaMeasure,
         Credibility.LinexGammaPoisson.integral_gammaPDFReal_mul,
         Credibility.LinexGammaPoisson.integral_exp_mul_gammaMeasure,
@@ -2330,7 +2330,7 @@ This section assumes symmetric noise; nothing else depends on it.
 \end{proof}
 
 \begin{theorem}[Under normal noise the best linear predictor is $\mathbb E(Y\mid x)$]\label{thm:Blup_condExp_normal}
-  % Lean: Credibility/BlupNormal.lean
+  % Lean: Credibility/Distribution/BlupNormal.lean
   \lean{Credibility.Core.Target.knownMeanPred, Credibility.Core.Target.knownMeanPred_eq,
         Credibility.Core.Target.memLp_knownMeanPred,
         Credibility.Core.Target.measurable_knownMeanPred_fun,

@@ -1,19 +1,19 @@
 # A fourth-moment layer (2026-11-22; approved, being built)
 
-Status: approved (owner, 2026-11-22), with option (b) below. Built so far in `Credibility/Cumulants.lean`:
+Status: approved (owner, 2026-11-22), with option (b) below. Built so far in `Credibility/Distribution/Cumulants.lean`:
 the general lemma (`variance_quad_of_cumulants`) and the algebra of the independent-sources corollary
 (`varQuad_sources`: given the source form of the tables), and the third-moment pieces
 (`integral_cubic_of_cumulants`, `covariance_quad_lin_of_cumulants`, `L³` only). This settles the
 third-moment question: it is the first half of this layer. Independent sources: `variance_quad_of_sources`
 (cells `m + Bξ`, one `κ₃`, `κ₄` per source). The conditional version (b) (2026-11-23,
-`Credibility/VarianceFunction.lean`): levels `a ~ μ`, noise given the levels with law `κ a`
+`Credibility/Distribution/VarianceFunction.lean`): levels `a ~ μ`, noise given the levels with law `κ a`
 (independent sources, cumulants functions of `a`); `variance_quad_of_conditional_sources` is
 `E_a[conditional variance] + Var_a[conditional mean]` on `μ ⊗ₘ κ`, and
 `variance_quad_of_powerVariance` puts in the cumulants of `μᵖ`. `κ̂ⱼ` unbiased:
 `kappaHat_unbiased` (2026-11-23). G2 `V`, balanced case: `variance_sampleCov` (2026-11-23,
 `(VᵢᵢVⱼⱼ + Vᵢⱼ²)/(T−1) + κ₄ᵢⱼᵢⱼ/T`, a corollary of the weighted one); weighted `Shock.crossHat`: `variance_crossResid`
 (2026-11-23), via `variance_sum_mul_lin` (`Var Σₜ (uₜ·e)(vₜ·e)`). Finding 35 (c) ingredient:
-`covariance_resVar_mean` (`cov(σ̂², μ̂)` under skew). Next: G4 weights. G1a (2026-11-28, `Credibility/VcW.lean`): `E Wⱼ` exactly, its corrected form and `β̂²` (Finding 47).
+`covariance_resVar_mean` (`cov(σ̂², μ̂)` under skew). Next: G4 weights. G1a (2026-11-28, `Credibility/Fitting/VcW.lean`): `E Wⱼ` exactly, its corrected form and `β̂²` (Finding 47).
 
 ## Why
 
@@ -110,7 +110,7 @@ fourth-moment one. A separate third-moment layer would only be its first half.
 
 ## Proposed placement (if approved)
 
-- `Credibility/Cumulants.lean` (moment layer, distribution-free: the cumulants are *defined* from
+- `Credibility/Distribution/Cumulants.lean` (moment layer, distribution-free: the cumulants are *defined* from
   the moments, nothing assumed about the family): the tensor statement as "`Vquad` is the actual
   variance of any random vector with `L⁴` cells", in the style of `integral_quad_of_mean`, then
   the independent-sources corollary, the `Cov` and cubic `E` pieces.

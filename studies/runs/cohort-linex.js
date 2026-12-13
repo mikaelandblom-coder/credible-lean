@@ -1,5 +1,5 @@
 // S160: the LINEX premium of the blend given the cohort's level (review lead L4, second step; Finding 106,
-// Credibility/LinexNormal.lean). Same worlds as S159 (studies/runs/cohort-intervals.js): J = 30 cohorts, volumes
+// Credibility/Distribution/LinexNormal.lean). Same worlds as S159 (studies/runs/cohort-intervals.js): J = 30 cohorts, volumes
 // w_j = exp(N(0,1) - 1/2), levels theta_j lognormal with mean 1 and variance tau² = 0.5, T years, X_jt = theta_j + e_jt,
 // Var e_jt = sigma²/w_j, sigma² = 2; normal, lognormal (skewness ~ 6) and compound Poisson-gamma noise.
 // The fit never sees the true parameters: Bühlmann-Straub with sigma², tau² estimated (tau² truncated at 0).
