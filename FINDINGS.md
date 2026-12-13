@@ -2034,7 +2034,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (derivation `notes/ultimates-pricing.md`; exact under the additive model with a known pattern, first order with an
    estimated one; Core results already proved, `Core.predMse_aggregate_eq_blup_add`, `Core.blup_congr`; T5
    `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; T6 `Benktander.cov_clErr_level`,
-   `cov_clErr_ult`, `cov_bfErr_level`).** 2026-12-07, PLAN-ultimates U5. **Setting:** a pricing step that weights accident years' ultimates
+   `cov_clErr_ult`, `cov_bfErr_level`; T8 `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`,
+   `predMse_blup_clRatios_eq_cells`).** 2026-12-07, PLAN-ultimates U5. **Setting:** a pricing step that weights accident years' ultimates
    is a linear predictor from the triangle's cells (`x = GD`), so the Core covers it. Its right moments are `G K_D Gᵀ`, not
    "true loss ratio + independent SE²", and it loses exactly `(Gᵀc − d*)ᵀK_D(Gᵀc − d*)` against the BLUP from the cells.
    **Exact (additive model `E[X_{s,k} | U] = U_s y_k`, variance `w_s s² y_k` proportional to the pattern, known pattern):**
@@ -2042,7 +2043,12 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `K_D A`, `ℓ` and `X` lie in "proportional to `y` within a year", so the aggregated BLUP lifts (T5). (ii) The CL loss
    ratio is the level plus noise of variance `s²/(w p)`, uncorrelated with every level: a credibility observation with
    volume `w·p`. Its error against the true ultimate has `Cov(e_CL, T) = ((1 − p)/p)σ² − σ_V² = 0`, so
-   `s²/w + SE²_CL = s²/(wp)` exactly (T6). (iii) BF with an external prior is `p·CL + (1 − p)ρ`, its error correlated with
+   `s²/w + SE²_CL = s²/(wp)` exactly (T6). **(i)+(ii) as one theorem (T8, 2026-12-13,
+   `Credibility/Reserving/UltimatesPricing.lean`):** for cells of any shape (annual or monthly, the current year's earned
+   months included), per-year noise `s²_s`, **any** covariance `G ⪰ 0` of the years' levels, and any target with
+   `cov(X_i, Y) = w y_i · l_{yr i}`, the cells' BLUP is the Core BLUP from the CL loss ratios with `K = G + diag(s²/(wp))`, `ℓ = l`,
+   lifted, with the same error; a past or the current year's *true* ratio in the target (weight `b_s`) gives
+   `l_s = Cov(level_s, Y) + b_s s²_s/w_s` (own noise at full volume in `ℓ`, at `w·p` in `K`). (iii) BF with an external prior is `p·CL + (1 − p)ρ`, its error correlated with
    the level (`−(1 − p)τ²`). Fed with its SE as an independent observation it shrinks twice: the data get weight `≈ Z·p`,
    NCCI's `Z·D` (Su, Stein & Robertson 2023). (iv) BF with the Cape Cod prior from the same triangle is `M·CL`,
    `M = diag(p) + (1 − p)πᵀ` invertible with `M1 = 1`, so with the right `K` it gives the CL answer (`blup_congr`): using the

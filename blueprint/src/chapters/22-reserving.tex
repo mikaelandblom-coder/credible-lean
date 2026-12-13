@@ -280,6 +280,43 @@ estimate.
   $\mathrm{BF} - (R+V) = -(1-p)U - \eta + (1-p)\mu$; apply Lemma~\ref{lem:cov_affine3}.
 \end{proof}
 
+\begin{theorem}[Finding 89: chain-ladder loss ratios enter with volume $wp$]\label{thm:cl_volume_rule}
+  \lean{Credibility.UltimatesPricing.cellCov, Credibility.UltimatesPricing.ratioCov,
+        Credibility.UltimatesPricing.cellCov_apply, Credibility.UltimatesPricing.devShare_pos,
+        Credibility.UltimatesPricing.clMat_transpose_mul_loadMat,
+        Credibility.UltimatesPricing.loadMat_transpose_mul_clMat,
+        Credibility.UltimatesPricing.diagonal_mul_clMat,
+        Credibility.UltimatesPricing.cellCov_mul_clMat,
+        Credibility.UltimatesPricing.cellTarget_eq, Credibility.UltimatesPricing.cellDesign_eq,
+        Credibility.UltimatesPricing.clMat_transpose_mul_cellCov_mul_clMat,
+        Credibility.UltimatesPricing.clMat_transpose_mulVec_cellTarget,
+        Credibility.UltimatesPricing.clMat_transpose_mul_cellDesign,
+        Credibility.UltimatesPricing.cellDesign_injective,
+        Credibility.UltimatesPricing.cellCov_posDef,
+        Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup,
+        Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}
+  \leanok
+  \uses{thm:Blup_aggregate_lift}
+  Cells $i$ of a development triangle (any shape) belong to accident years $s(i)$ with pattern
+  increments $y_i > 0$; $p_s = \sum_{s(i) = s} y_i$, volumes $w_s > 0$, noise $s^2_s > 0$, and every
+  year has a cell. Let
+  $\cov(X_i, X_j) = w_{s(i)}y_i\,G_{s(i)s(j)}\,w_{s(j)}y_j + [i = j]\,w_{s(i)}s^2_{s(i)}y_i$ with
+  $G \succeq 0$ the covariance of the years' levels (variance proportional to the pattern),
+  $\cov(X_i, Y) = w_{s(i)}y_i\,l_{s(i)}$ and design rows $w_{s(i)}y_i N_{s(i)}$, $N$ of full
+  column rank. Then the cells' covariance is positive definite, and the best linear unbiased
+  predictor from all the cells is the best one from the chain-ladder loss ratios
+  $\hat L_s = x_s/(w_sp_s)$ with $K = G + \operatorname{diag}(s^2/(wp))$, $\ell = l$, design $N$,
+  lifted, with the same mean squared error. For a target containing year $s$'s true loss ratio
+  with weight $b_s$ (a past or the current year), $l_s = \cov(\text{level}_s, Y) + b_s s^2_s/w_s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_aggregate_lift, lem:Blup_aggregate}
+  Take $A_{is} = [s(i) = s]/(w_sp_s)$ and $B_{is} = [s(i) = s]\,w_sy_i$. Then $A^TB = 1$,
+  $KA = B(G + \operatorname{diag}(s^2/(wp)))$, $\ell = Bl$, $X = BN$; apply
+  Theorem~\ref{thm:Blup_aggregate_lift}, and Lemma~\ref{lem:Blup_aggregate} for the error.
+\end{proof}
+
 \begin{theorem}[$Z^*$ minimises the true mean squared error]\label{thm:bf_mse_true}
   \lean{Credibility.Benktander.mse_blend, Credibility.Benktander.bestZ_mse_optimal,
         Credibility.Benktander.bestZ_mse_le_affine}
