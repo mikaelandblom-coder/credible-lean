@@ -140,6 +140,17 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
     cohorts but not under correlation; it loses at most the volume-weighted
     price of the blend form (Theorem~\ref{thm:shift}).
 \end{enumerate}
+Two further results serve the same practitioner. First, what plain
+B\"uhlmann--Straub costs when the cohorts are in fact correlated: with two
+cohorts its error is at most $1/(1 - \rho^2)$ times the best, and in general a
+bound follows from the extreme eigenvalues of the noise correlation table
+(Proposition~\ref{prop:ignore}); its own stated error is wrong to first order in
+the correlation. Second, pricing data whose youngest years are not fully
+developed (Section~\ref{sec:immature}): a chain-ladder ultimate enters the model
+as an observation with volume $w\,p$, $p$ the developed share, and loses
+nothing against the cells it summarizes, while a Bornhuetter--Ferguson ultimate
+fed in with its standard error as if independent shrinks twice, and a
+development pattern pooled over the cohorts is itself a shock they share.
 One page on estimation (Section~\ref{sec:estimation}) says where $K$ comes
 from: unbiased pair estimators, valid for any distribution, with a
 per-pair count that extends them to cohorts observed over different periods.
@@ -223,8 +234,8 @@ Section~\ref{sec:model} states the model and builds $K$.
 Section~\ref{sec:weights} gives the weights, Section~\ref{sec:factor} the best
 factor and its special cases, and Section~\ref{sec:range} what happens when it
 leaves $[0, 1]$. Section~\ref{sec:blup} compares the blend with the BLUP,
-Section~\ref{sec:balance} treats balance, and Section~\ref{sec:estimation}
-estimation. Section~\ref{sec:example} works through one example by hand, and
+Section~\ref{sec:balance} treats balance, Section~\ref{sec:estimation}
+estimation, and Section~\ref{sec:immature} immature years. Section~\ref{sec:example} works through one example by hand, and
 Section~\ref{sec:conclusion} concludes. Proofs not given in the text are in
 Appendix~\ref{app:proofs}.
 
@@ -241,6 +252,10 @@ Appendix~\ref{app:proofs}.
 \begin{theorem}[The best factor for any $K$]\label{thm:z}
   \todo{statement and proof (PLAN.md, Thm A).}
 \end{theorem}
+
+\begin{proposition}[The cost of ignoring correlation]\label{prop:ignore}
+  \todo{statement and proof (PLAN.md, section 4).}
+\end{proposition}
 
 \section{When the factor leaves \texorpdfstring{$[0,1]$}{[0,1]}}\label{sec:range}
 \todo{two cohorts: $z_1 > 1$, the singularity, the sign flip, the smooth blend; Theorem~\ref{thm:c}; three cohorts; clipping (PLAN.md, section 5).}
@@ -269,6 +284,9 @@ Appendix~\ref{app:proofs}.
 
 \section{Estimation}\label{sec:estimation}
 \todo{one page: pair estimators, $\tau^2$, unbiasedness for $T \ge 2$, $J \ge 2$; unequal histories; repairing $\hat K$ (PLAN.md, section 8).}
+
+\section{Immature years as pricing data}\label{sec:immature}
+\todo{ultimates as aggregated cells; chain-ladder ultimate with volume $w\,p$; Bornhuetter--Ferguson shrinks twice; a pooled pattern is a shared shock (PLAN.md, section 8b).}
 
 \section{A three-cohort example}\label{sec:example}
 \todo{$\tau^2 = 1$, $v = (0.25, 1, 4)$, $\rho = 0.8$: table of $b_j$, $z_j$, $c_j$, blend and BLUP errors (PLAN.md, section 9).}
