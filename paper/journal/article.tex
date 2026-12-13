@@ -12,6 +12,7 @@
 \usepackage{amssymb, amsmath, amsthm}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{array}
 \usepackage[hidelinks]{hyperref}
 
@@ -21,6 +22,7 @@
 \newcommand{\one}{\mathbf 1}
 \newcommand{\mse}{\operatorname{mse}}
 \newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ld}[1]{\nolinkurl{#1}}
 \newcommand{\todo}[1]{\par\noindent\textit{[To be written: #1]}\par}
 
 \theoremstyle{plain}
@@ -1133,16 +1135,304 @@ How much can the shift lose in general? By at most the volume-weighted price of 
 \end{remark}
 
 \section{Estimation}\label{sec:estimation}
-\todo{one page: pair estimators, $\tau^2$, unbiasedness for $T \ge 2$, $J \ge 2$; unequal histories; repairing $\hat K$ (PLAN.md, section 8).}
+
+The matrix $K$ is built from $\tau^2$ and the noise covariances $N_{ij}$, none of which is known.
+This section gives unbiased estimators of them, valid for any distribution, and the repair
+needed before they are plugged into $K$. As in B\"uhlmann--Straub the volumes $w_{jt} > 0$ are
+known and $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$ with $\sigma_j^2$ unknown, so that $a_{jt} = w_{jt}/w_{j*}$,
+$w_{j*} = \sum_tw_{jt}$, and $\hmu_j$ is the volume-weighted mean. In this section only, cohort $j$ may be
+observed in a subset $T_j$ of the periods; Proposition~\ref{prop:K} and everything after it
+hold unchanged with $a_{jt} = 0$ off $T_j$, the sums over periods running over
+$T_{ij} = T_i \cap T_j$. With $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$,
+\[
+  N_{ij} = \sigma_{ij}^2\rho_{ij} = \frac{S_{ij}}{w_{i*}w_{j*}}\,\sigma_i\sigma_j\rho_{ij}
+  \qquad(\text{thesis eq.~(37)}).
+\]
+Put $w_{**} = \sum_jw_{j*}$, $q_i = w_{i*}/w_{**}$, $\bar\mu = \sum_iq_i\hmu_i$ and
+\begin{align*}
+  Q_{ij} &= \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}\,(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j), \qquad
+  n_{ij} = |T_{ij}| - \sum_{t \in T_{ij}}\frac{w_{it}}{w_{i*}} - \sum_{t \in T_{ij}}\frac{w_{jt}}{w_{j*}},\\
+  \hat N_{ij} &= \frac{Q_{ij}}{D_{ij}}, \quad D_{ij} = S_{ij} + n_{ij}\,\frac{w_{i*}w_{j*}}{S_{ij}},
+  \qquad
+  \hat h_j = \sum_i(\delta_{ij} - q_i)\,\hat N_{ij}, \\
+  \hat\tau^2 &= \frac{\sum_jw_{j*}\bigl\{(\hmu_j - \bar\mu)^2 - \hat h_j\bigr\}}{w_{**} - \sum_iw_{i*}^2/w_{**}},
+  \qquad \hat K_{ij} = \hat N_{ij} + \hat\tau^2\delta_{ij},
+\end{align*}
+with $\hat N_{ij} = 0$ if $T_{ij} = \emptyset$. For equal histories, $T_j = \{1, \dots, T\}$, this is
+the estimator of the thesis (eqs.~(37)--(41)): $n_{ij} = T - 2$, and on the diagonal
+$\hat N_{jj} = \hat\sigma_j^2/w_{j*}$ with the B\"uhlmann--Straub
+$\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. The count $n_{ij}$ is the volume-weighted
+number of periods the two cohorts share, less the two cohorts' shares of their own volume in
+them; replacing it by $|T_{ij}| - 2$ biases the estimator unless $T_i = T_j$.
+
+\begin{theorem}[Unbiased estimators]\label{thm:est}
+  Assume (M1)--(M3) with $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$, nothing else, and $D_{ij} > 0$ whenever
+  $T_{ij} \ne \emptyset$. Then $\mathrm E\,\hat N_{ij} = N_{ij}$ for all $i, j$ (the diagonal included),
+  and if $J \ge 2$ then $\mathrm E\,\hat\tau^2 = \tau^2$ and $\mathrm E\,\hat K_{ij} = K_{ij}$.
+  For equal histories the condition on $D_{ij}$ is $T \ge 2$, and the denominator of $\hat\tau^2$ is
+  positive if and only if $J \ge 2$.
+\end{theorem}
+\begin{proof}
+  For $t \in T_{ij}$ the means cancel, because $\sum_sa_{is} = 1$: $\mu_{it} - \hmu_i = \sigma_{it}\varepsilon_{it}
+  - \sum_sa_{is}\sigma_{is}\varepsilon_{is}$. By (M2), writing out the four terms,
+  \[
+    \mathrm E\bigl[(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j)\bigr]
+    = (1 - a_{it} - a_{jt})\,\sigma_{it}\sigma_{jt}\rho_{ij} + N_{ij}
+  \]
+  Multiply by $\sqrt{w_{it}w_{jt}} = \sigma_i\sigma_j/(\sigma_{it}\sigma_{jt})$ and sum over $T_{ij}$:
+  $\mathrm E\,Q_{ij} = \sigma_i\sigma_j\rho_{ij}\,n_{ij} + S_{ij}N_{ij}$. Since
+  $\sigma_i\sigma_j\rho_{ij} = N_{ij}\,w_{i*}w_{j*}/S_{ij}$, this is $D_{ij}N_{ij}$, so $\mathrm E\,\hat N_{ij} = N_{ij}$,
+  and $\mathrm E\,\hat h_j = h_j = \sum_i(\delta_{ij} - q_i)N_{ij}$. Next,
+  $\mathrm E(\hmu_j - \bar\mu)^2 = \sum_{i,k}(\delta_{ij} - q_i)(\delta_{kj} - q_k)K_{ik}$ with
+  $K = N + \tau^2I$. Weighted by $w_{j*}$ and summed over $j$, the $N$ part is
+  $\sum_iw_{i*}N_{ii} - \sum_{i,k}w_{i*}w_{k*}N_{ik}/w_{**} = \sum_jw_{j*}h_j$, which the estimated $\hat h_j$ remove in
+  expectation, and the $\tau^2$ part is $\tau^2\sum_jw_{j*}\bigl(1 - 2q_j + \sum_iq_i^2\bigr)
+  = \tau^2\bigl(w_{**} - \sum_iw_{i*}^2/w_{**}\bigr)$. The last denominator is positive if and only
+  if at least two $w_{j*}$ are positive, i.e.\ $J \ge 2$. For equal histories
+  $D_{ij} = S_{ij} + (T - 2)w_{i*}w_{j*}/S_{ij}$, which is $0$ for $T = 1$ and positive for $T \ge 2$ since then $n_{ij} \ge 0$.
+\end{proof}
+
+The conditions $T \ge 2$ and $J \ge 2$ are needed, and the thesis does not state them: with one period the
+sample has no spread to measure, and with one cohort $\tau^2$ cannot be told apart from the noise.
+For cohorts observed over different periods $D_{ij} > 0$ holds if $|T_{ij}| \ge 2$; with a single shared
+period $t$ it holds exactly when both cohorts are observed in some other period too, since then
+$D_{ij}S_{ij}/(w_{i*}w_{j*}) = (1 - w_{it}/w_{i*})(1 - w_{jt}/w_{j*})$. An unbiased estimator is not yet a usable one:
+$\hat\tau^2$ is often negative, and a table estimated entry by entry need not be positive semidefinite, so $\hat K$
+may fail to be invertible. The standard repair truncates $\hat\tau^2$ at zero and damps the off-diagonal
+entries by a factor $\theta < 1$.
+
+\begin{proposition}[A damped plug-in $\hat K$ is positive definite]\label{prop:damped}
+  Let $\hat N$ be symmetric positive semidefinite with $\hat N_{jj} > 0$, let $0 \le \theta < 1$, and let
+  $\hat N^\theta$ be $\hat N$ with its off-diagonal entries multiplied by $\theta$. Then for every
+  $\hat\tau^2_+ \ge 0$ the matrix $\hat K^\theta = \hat N^\theta + \hat\tau^2_+I$ is positive definite,
+  so that $\hat b$, $\hat s^2$ and $\hat z_j$ are defined.
+\end{proposition}
+\begin{proof}
+  $\hat N^\theta = \theta\hat N + (1 - \theta)\diag(\hat N_{11}, \dots, \hat N_{JJ}) \succeq (1 - \theta)\diag(\hat N_{jj}) \succ 0$.
+\end{proof}
+
+The hypothesis is not automatic and damping does not supply it: three cohorts whose estimated correlations
+are all $-1$ stay indefinite for every $\theta > \tfrac12$, so an indefinite table must be repaired first (for
+instance by clipping its negative eigenvalues). Positive definite is also not the same as well conditioned: near
+a singular $\hat K$ the factors $\hat z_j$ swing, which is a further reason to report $\hat c_j$ (Section~\ref{sec:range}).
+What fitting costs beyond this, how to choose $\theta$, and a fit with no hand-set constant depend on the fourth moments of the
+data and are treated in the companion paper (Andblom 2026).
 
 \section{Immature years as pricing data}\label{sec:immature}
-\todo{ultimates as aggregated cells; chain-ladder ultimate with volume $w\,p$; Bornhuetter--Ferguson shrinks twice; a pooled pattern is a shared shock (PLAN.md, section 8b).}
+
+The youngest years of a pricing data set are not fully developed: the claims reported so far are
+a share $p < 1$ of what the year will cost. They are the latest evidence, and the noisiest. We ask what the model says about them, on the pricing side only: the
+target is a cohort's level $\mu_j$ or a year's realized loss ratio, and the incomplete years are
+data. Claims reserving proper (the blend of chain ladder and Bornhuetter--Ferguson as a
+predictor of unpaid claims, standard errors of reserves) is not treated here.
+
+\paragraph{Setting.}
+A \emph{row} $u$ is a cohort in an accident year, with volume $w_u > 0$ and a known development
+pattern: its observed cells $i \in u$ carry shares $y_i > 0$ of the ultimate claims, and
+$p_u = \sum_{i \in u}y_i \in (0, 1]$ is the developed share ($p_u = 1$ for a mature row). The loss ratio of
+cell $i \in u$, its claims over $w_uy_i$, is
+\[
+  r_i = L_u + e_i, \qquad \mathrm E\,L_u = \mu, \qquad \Var e_i = \frac{\nu_u}{w_uy_i},
+\]
+where the row levels $L = (L_u)$ have a covariance matrix $R \succeq 0$ and the cell noises $e_i$ are
+uncorrelated with each other and with $L$ (a variance proportional to the claims carried). The correlated part of the model, the cohort effects and the noise shared across
+cohorts, lives in $R$: in the model of Section~\ref{sec:model}, $L_u$ is the level $\mu_j$ of the row's cohort plus the
+noise of the row that its cells have in common.
+Immaturity only adds the independent cell noise $\nu_u/(w_up_u)$, which is larger the less is developed.
+The target $Y$ has $\ell_i = \cov(r_i, Y)$ depending on $i$ through its row only; this holds for a
+cohort's level, $\ell_i = \tau^2$ if $i$ lies in a row of that cohort and $0$ otherwise, and also for a year's own realized
+loss ratio (whose own cell noise adds the constant $\nu_u/w_u$ to every cell of the row). Let $\Sigma = \cov(r)$,
+which is positive definite since $\nu_u > 0$, and write $\mse(d) = d^\top\Sigma d - 2d^\top\ell + \Var Y$. Lemma~\ref{lem:blup}
+and Lemma~\ref{lem:constant} hold for any $\ell$ and $\Var Y$ with the same proofs: the best unbiased
+weights $d^*$ are the unique $d$ with $\sum_id_i = 1$ and $\Sigma d - \ell$ constant, and
+$\mse(d) = \mse(d^*) + (d - d^*)^\top\Sigma(d - d^*)$ whenever $\sum_id_i = 1$.
+
+The \emph{chain-ladder ultimate} of row $u$ is its claims so far, divided by the developed share
+and the volume:
+\[
+  \hat U_u = \frac{1}{p_u}\sum_{i \in u}y_ir_i = L_u + \bar e_u, \qquad \Var\bar e_u = \frac{\nu_u}{w_up_u}.
+\]
+By Lemma~\ref{lem:invvar}, applied to the cells of one row, $\hat U_u$ is the best unbiased average of its cells:
+the inverse-variance weights $\propto w_uy_i/\nu_u$ are proportional to $y_i$. It is an observation of the
+row level whose independent noise has the variance of a row of volume $w_up_u$.
+
+\begin{proposition}[Chain-ladder ultimates lose nothing]\label{prop:cl}
+  Let $A$ be the cells-by-rows matrix with $A_{iu} = y_i/p_u$ for $i \in u$ and $0$ otherwise, so that
+  $\hat U = A^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$.
+  \begin{enumerate}
+    \item[(i)] For every $c \in \mathbb R^U$, the predictor $c^\top\hat U$ of $Y$ has the error of the cell weights $Ac$,
+      $\mse(Ac) = c^\top K_xc - 2c^\top\ell_x + \Var Y$ with $\ell_x$ the row vector of the $\ell_u$,
+      so a pricing step that weights estimated ultimates must use the moments $K_x = A^\top\Sigma A$ and
+      $\ell_x = A^\top\ell$ of the ultimates themselves.
+      If $\sum_uc_u = 1$ it loses against the best predictor $d^*$ from all the cells exactly
+      $(Ac - d^*)^\top\Sigma(Ac - d^*)$.
+    \item[(ii)] $d^* = Ac^*$, where $c^*$ are the best unbiased weights for the covariance $K_x$ and
+      covariances $\ell_x$ of the ultimates. So the loss in (i) is $0$ for the best use of the ultimates,
+      and for every $c$ with $\sum_uc_u = 1$, $\mse(Ac) = \mse(d^*) + (c - c^*)^\top K_x(c - c^*)$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  Since $\sum_{i \in u}y_i/p_u = 1$, $A^\top H = I$ with $H_{iu} = [i \in u]$. Now $\Sigma = HRH^\top + \diag(n_i)$,
+  $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so $(\Sigma Ac)_i = (Rc)_{u(i)} + n_iy_ic_{u(i)}/p_{u(i)} = (K_xc)_{u(i)}$,
+  that is $\Sigma A = HK_x$, and $A^\top\Sigma A = K_x$. Also $\ell = H\ell_x$. (i) $\mse(Ac) = c^\top A^\top\Sigma Ac - 2c^\top A^\top\ell + \Var Y$, and $A^\top\ell = A^\top H\ell_x = \ell_x$;
+  the loss is the Pythagoras identity for $d = Ac$, since $\sum_i(Ac)_i = \sum_uc_u$. (ii) Let $c^*$ have $\sum_uc^*_u = 1$ and
+  $K_xc^* - \ell_x = m\one$ (Lemma~\ref{lem:blup}). Then $\sum_i(Ac^*)_i = 1$ and
+  $\Sigma Ac^* - \ell = H(K_xc^* - \ell_x) = m\one$ is constant, so $Ac^* = d^*$ by Lemma~\ref{lem:constant}.
+  The last identity is Lemma~\ref{lem:blup} for $K_x$ and $\ell_x$.
+\end{proof}
+
+Part (ii) says what to do: enter an immature year as its chain-ladder ultimate, as an observation of the row level
+with independent noise at volume $w_up_u$, and let the correlation structure $R$ stand; the weights and
+the error are those of the full cell data. In terms of the matrix of Section~\ref{sec:model}: only the diagonal of $N$ grows
+for an immature row, from $\nu_u/w_u$ to $\nu_u/(w_up_u)$, by the amount $\nu_u(1 - p_u)/(w_up_u)$ (it is
+cell noise, not shared). The proposition needs a variance proportional to the pattern and cells that carry no
+effect beyond the row (no calendar effect); where a year effect exists, it is part of $R$ and needs its own fit.
+
+\paragraph{Treating young years as mature.}
+If an immature row is entered with the noise of a mature one (understating its noise), $\nu_u/w_u$ in place of $\nu_u/(w_up_u)$,
+the weights are the best ones for a wrong matrix $\tilde K_x = K_x - \diag\bigl(\nu_u(1-p_u)/(w_up_u)\bigr)$,
+$\tilde c^* \ne c^*$ in general, and by Proposition~\ref{prop:cl}(ii) the price is exactly
+$(\tilde c^* - c^*)^\top K_x(\tilde c^* - c^*)$ with the true moments. It is zero exactly when the wrong noise leaves the
+weights unchanged.
+
+\begin{proposition}[Bornhuetter--Ferguson shrinks twice]\label{prop:bf}
+  Let $\hat U$ be the chain-ladder ultimate of one row, with mean $\mu_j$, error $\hat U - \mu_j$ of variance $v$ and uncorrelated with $\mu_j$,
+  and let the prior be the portfolio mean $\mu$, known. The Bornhuetter--Ferguson ultimate is
+  $\hat U^{\mathrm{BF}} = p\,\hat U + (1 - p)\mu$. Then:
+  \begin{enumerate}
+    \item[(i)] $\cov(\hat U^{\mathrm{BF}} - \mu_j,\ \mu_j) = -(1 - p)\tau^2$, and
+      $V_{\mathrm{BF}} = \Var(\hat U^{\mathrm{BF}} - \mu_j) = p^2v + (1 - p)^2\tau^2$.
+    \item[(ii)] Entering $\hat U^{\mathrm{BF}}$ as an observation of $\mu_j$ with independent noise $V_{\mathrm{BF}}$ puts on the
+      data weight $p\,\tau^2/(\tau^2 + V_{\mathrm{BF}})$ where the best weight is $z^* = \tau^2/(\tau^2 + v)$, and
+      \[
+        z^* - \frac{p\,\tau^2}{\tau^2 + V_{\mathrm{BF}}}
+        = \frac{\tau^2(1 - p)\bigl((2 - p)\tau^2 - p\,v\bigr)}{(\tau^2 + v)(\tau^2 + V_{\mathrm{BF}})} ,
+      \]
+      positive exactly when $p\,v < (2 - p)\tau^2$ (for $p < 1$), that is, unless the data are very noisy. The excess error of
+      the double shrinkage is $(\text{difference})^2(\tau^2 + v)$.
+    \item[(iii)] With the moments carried along, $\hat U^{\mathrm{BF}}$ is an invertible recode of $\hat U$ ($\hat U = (\hat U^{\mathrm{BF}} - (1 - p)\mu)/p$)
+      and costs nothing.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (i) $\hat U^{\mathrm{BF}} - \mu_j = p(\hat U - \mu_j) - (1 - p)(\mu_j - \mu)$, and $\cov(\mu_j - \mu, \mu_j) = \tau^2$.
+  (ii) The best blend of $\hat U$ and $\mu$ has the factor $z^* = \tau^2/(\tau^2 + v)$ by Lemma~\ref{lem:vertex} with
+  $A = \hat U$, $B = \mu$ and $Y = \mu_j$. Blending $\hat U^{\mathrm{BF}}$ with $\mu$ by the factor
+  $\tilde z = \tau^2/(\tau^2 + V_{\mathrm{BF}})$ gives $\tilde zp\,\hat U + (1 - \tilde zp)\mu$, a blend of $\hat U$ and $\mu$ with factor $p\tilde z$;
+  subtract and expand, using $\tau^2 + V_{\mathrm{BF}} - p(\tau^2 + v) = (1 - p)\bigl((2 - p)\tau^2 - pv\bigr)$.
+  The excess is the vertex form of Lemma~\ref{lem:vertex}, $g = \Var(\hat U - \mu) = \tau^2 + v$. (iii) is immediate.
+\end{proof}
+
+The first factor $p$ is the prior's own shrinkage: Bornhuetter--Ferguson already moves the data towards $\mu$ in proportion to what is undeveloped,
+and a credibility step then shrinks the result again towards the portfolio. With $\tau^2 = v = 1$, $p = \tfrac12$ the best weight on the data is $\tfrac12$, and the double shrinkage
+gives $\tfrac13$. The remedy is part (iii): subtract the offset, divide by $p$, and treat the chain-ladder ultimate with its own moments.
+The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assumes that the error of an
+observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
+
+\paragraph{A pooled development pattern is a shared shock.}
+The pattern is rarely known; it is fitted on the triangles of all cohorts and applied to each. Let
+$\rho_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
+so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = U_{jt}\rho_t$, $U_{jt}$ the ratio with the true pattern.
+
+\begin{proposition}[A pooled pattern correlates the cohorts]\label{prop:pattern}
+  Let $U_{it}$, $U_{jt}$, $\rho_t$ be independent, $i \ne j$ (a pattern fitted outside the pricing cells,
+  no market shock). Then
+  \[
+    \cov(\hat L_{it}, \hat L_{jt}) = \mathrm E\,U_{it}\;\mathrm E\,U_{jt}\;\Var\rho_t > 0 \quad\text{if }\Var\rho_t > 0 \text{ and the means are positive}.
+  \]
+\end{proposition}
+\begin{proof}
+  $\mathrm E[U_{it}U_{jt}\rho_t^2] - \mathrm E[U_{it}\rho_t]\,\mathrm E[U_{jt}\rho_t]
+  = \mathrm EU_{it}\,\mathrm EU_{jt}\bigl(\mathrm E\rho_t^2 - (\mathrm E\rho_t)^2\bigr)$.
+\end{proof}
+
+So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
+exists, of the one-factor form $\mathrm EU_{it}\,\mathrm EU_{jt}\Var\rho_t$ in $N$. Fitting the pattern on the very triangles being priced adds terms that depend
+on higher moments of the claims; we do not treat that case.
 
 \section{A three-cohort example}\label{sec:example}
-\todo{$\tau^2 = 1$, $v = (0.25, 1, 4)$, $\rho = 0.8$: table of $b_j$, $z_j$, $c_j$, blend and BLUP errors (PLAN.md, section 9).}
+
+Three cohorts with $\tau^2 = 1$, noise variances $v = (0.25,\ 1,\ 4)$ of the cohort estimates and every noise
+correlation $\rho = 0.8$ (one period, or noise levels proportional over time, so that $C_{ij} = \rho$). Then
+$N_{ij} = 0.8\sqrt{v_iv_j}$ off the diagonal, $N_{jj} = v_j$, and $K = \tau^2I + N$,
+\[
+  K = \begin{pmatrix} 1.25 & 0.4 & 0.8\\ 0.4 & 2 & 1.6\\ 0.8 & 1.6 & 5\end{pmatrix}, \qquad
+  K^{-1} \approx \begin{pmatrix} 0.9025 & -0.0873 & -0.1164\\ -0.0873 & 0.6805 & -0.2038\\ -0.1164 & -0.2038 & 0.2838\end{pmatrix}.
+\]
+Everything below is read off $K^{-1}$ with a calculator. The row sums of $K^{-1}$ add up to
+$\one^\top K^{-1}\one = 1.0517$, so $s^2 = 0.9509$, and by Theorems~\ref{thm:gls} and~\ref{thm:z}
+\begin{gather*}
+  K^{-1}\one = (0.6987,\ 0.3894,\ -0.0364), \qquad
+  b = s^2K^{-1}\one = (0.664,\ 0.370,\ -0.035), \\
+  g_j = K_{jj} - s^2 = (0.299,\ 1.049,\ 4.049).
+\end{gather*}
+Then $z_j = (1 - b_j)\tau^2/g_j$ and $c_j = b_j + z_j(1 - b_j)$.
+The error of any weights $w$ on the estimates of cohort $j$ is $w^\top Kw - 2\tau^2w_j + \tau^2$.
+We evaluate it at the blend $w = z_je_j + (1 - z_j)b$, at the BLUP $d^*$ of Lemma~\ref{lem:blup}, and at the
+B\"uhlmann--Straub rule, the best blend for the diagonal of $K$ alone, with factors $\tau^2/K_{jj} = 0.8,\ 0.5,\ 0.2$ and
+weights $\propto 1/K_{jj}$, scored with the true $K$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+cohort & $b_j$ & $z_j$ & $c_j$ & blend & BLUP & blend excess & B\"uhlmann--Straub \\
+\midrule
+1 & $0.664$ & $1.122$ & $1.041$ & $0.246$ & $0.184$ & $34\%$ & $0.319$ \\
+2 & $0.370$ & $0.600$ & $0.748$ & $0.832$ & $0.674$ & $23\%$ & $0.980$ \\
+3 & $-0.035$ & $0.256$ & $0.230$ & $1.756$ & $1.737$ & $1\%$ & $1.789$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The excess is the price of the blend form, $\pi_j = (w - d^*)^\top K(w - d^*) = 0.062,\ 0.158,\ 0.018$
+(Theorem~\ref{thm:price}) as a fraction of the BLUP's error. What the example shows:
+\begin{itemize}
+  \item \emph{The factor leaves $[0, 1]$, the blend does not misbehave.} $z_1 = 1.12 > 1$: cohort~1 is far more precise than
+    the others and strongly correlated with them (as in Theorem~\ref{thm:two}, $\sigma_1 = 0.5 < \rho\,\sigma_2 = 0.8$). The own-data
+    weight $c_1 = 1.041$ says the same without the odd coordinate, and lies in $[b_1, b_1 + \tau^2/\lambda_{\min}(K)] = [0.664, 1.601]$
+    with $\lambda_{\min}(K) = 1.068$ (Theorem~\ref{thm:c}). Clipping $z_1$ to $1$ would cost $g_1(z_1 - 1)^2 = 0.004$,
+    $1.8\%$ of the blend's error (Proposition~\ref{prop:clip}).
+  \item \emph{A negative portfolio weight.} $b_3 < 0$: the GLS estimate uses the noisy cohort~3 to cancel noise it shares
+    with cohorts 1 and 2.
+  \item \emph{The blend form is not free.} The price is $34\%$ of the BLUP's error for cohort~1 and $23\%$ for cohort~2, and almost
+    nothing for cohort~3. The BLUP puts $(1.103,\ 0.024,\ -0.127)$ on the three estimates for cohort~1, where the blend puts
+    $(1.041,\ -0.045,\ 0.004)$. Here $\rho$ is common, so by Proposition~\ref{prop:three} the BLUP is a three-term blend: with
+    $\delta_i = \tau^2 + (1 - \rho)v_i = (1.05,\ 1.2,\ 1.8)$ its weights for cohort~1 are $z_1 = \tau^2/\delta_1 = 0.952$ on its own estimate, $y_1 = -0.254$
+    on the mean with weights $(0.20,\ 0.34,\ 0.46) \propto \sigma_i/\delta_i$, and $0.301$ on the GLS mean $\hmu$. It trusts the
+    cohort's own data more than the factor $0.8$ of B\"uhlmann--Straub, and removes the shared noise by subtracting a share of
+    the noise-weighted mean.
+  \item \emph{The correlation matters.} B\"uhlmann--Straub, the best rule for independent cohorts, has errors $1.74$, $1.45$ and $1.03$ times
+    the BLUP's, within the bound $(\lambda_{\max} + \lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max}) = 3.77$ of
+    Proposition~\ref{prop:ignore} for the correlation table $C$ with eigenvalues $2.6,\ 0.2,\ 0.2$.
+\end{itemize}
+By contrast the price is zero for two cohorts or equal covariances and $2.8\%$ in the weakly correlated example of
+Remark~\ref{rem:pricezero}; the example shows that with strong correlation and unequal noise levels, as cohorts of very
+different size can show, it is far larger.
 
 \section{Conclusion}\label{sec:conclusion}
-\todo{PLAN.md, section 10.}
+
+Given the covariance matrix $K$ of the cohort estimates, the credibility blend of a cohort with the portfolio is
+completely described, with no distributional assumption and for any number of cohorts. The practical points are four.
+\begin{enumerate}
+  \item \emph{Compute the factor from $K$ and report the own-data weight.} The best factor is
+    $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one when the cohort is less noisy than the cohorts it is measured
+    against and the noise is correlated (for two cohorts, $\sigma_1 < \rho\,\sigma_2$), and is then right; it is negative when the portfolio estimate puts more than the whole weight on the cohort.
+    The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$, and $z_j$ should not be clipped unless it lies in $[0, 1]$.
+  \item \emph{Know the price of the blend form.} It is $(w - d^*)^\top K(w - d^*)$, zero exactly when the cohort covaries equally with every
+    other, and large for strongly correlated cohorts of unequal noise. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
+    $1 - (1 - \theta)^2$ of it.
+  \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
+    exposures for independent cohorts; if balance is demanded, the common shift is the correction to use, and its loss is bounded by the price.
+  \item \emph{Estimate with the unbiased estimators, repair, and treat immature years by their ultimates.} The estimators of $\tau^2$ and the noise
+    covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; truncate and damp before inverting. An
+    immature year enters as its chain-ladder ultimate with the noise of volume $w\,p$ and loses nothing; a Bornhuetter--Ferguson ultimate fed
+    in with its standard error shrinks twice, and a pattern pooled over cohorts creates a correlation that no market caused.
+\end{enumerate}
+The results are exact for known $K$. With estimated parameters the weights are random and the error is larger than these formulas state; what fitting costs is
+the subject of the companion paper (Andblom 2026), which also treats extensions of the same $K$, from shared group
+levels to several quantities per cohort, and claims reserving. On the four public data sets that paper uses, the correlation
+matters more for the risk of a portfolio total than for each cohort's rate: they do not show that modelling it improves the
+individual rates, and we do not claim it. Showing that on real data from a card portfolio, and the reserving side proper (the blend of
+chain ladder and Bornhuetter--Ferguson and the standard errors of ultimates), are left for later work.
 
 % ===========================================================================
 \section*{Statement on the use of AI}
@@ -1177,7 +1467,148 @@ and is asked to tell the author.
 \todo{hand proofs of Sections~\ref{sec:factor}--\ref{sec:estimation}, from the blueprint's informal proofs (PLAN.md, table ``Results and their sources'').}
 
 \section{Lean declarations}\label{app:lean}
-\todo{each numbered result with its Lean declaration(s) and the release tag.}
+
+Each numbered result of Sections~\ref{sec:model}--\ref{sec:immature} is listed with the Lean declarations
+that prove it. All names lie in the namespace \texttt{Credibility} (which is omitted), in the repository
+\url{https://github.com/mikaelandblom-coder/credible-lean}; the theorems of the table are checked there by the
+continuous-integration build to be free of unfinished proofs and of axioms beyond the standard three.
+Release: [tag to be fixed when the article is released]. The names were compared with the proof ledger of the repository (its
+blueprint) and checked to exist as completed declarations on 13~December 2026. That a Lean statement says
+what the article's wording says has been read by the AI assistant and not yet checked by the author (see the statement on the
+use of AI). The Lean statements are often more general than those of the article (a matrix $K$ with the
+properties used, any target covariances $\ell$, any weights); \texttt{Core} is the layer that needs only a positive
+definite matrix $K$, \texttt{Model} and \texttt{Unequal} the models that supply it.
+
+\begingroup
+\small
+\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\toprule
+Result & Lean declaration(s) \\
+\midrule
+\endhead
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:model}: the model}}\\
+Proposition~\ref{prop:K}, $K = L + N$, $K \succ 0$ &
+  \ld{Model.K_apply}, \ld{Model.K_posDef}; $\cov(\hmu_i,\mu_j)=\tau^2\delta_{ij}$ in \ld{Model.moments}; for histories of different length
+  \ld{Unequal.K_apply}, \ld{Unequal.K_posDef} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:weights}: weights}}\\
+Lemma~\ref{lem:invvar} (inverse-variance weights) &
+  \ld{invVarWeight_optimal}, \ld{invVarWeight_value} \\
+Theorem~\ref{thm:gls} (GLS weights) &
+  \ld{glsWeight_optimal}, \ld{glsWeight_value}, \ld{sum_glsWeight}, \ld{mulVec_glsWeight} ($Kb = s^2\one$) \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:factor}: the best factor}}\\
+Lemma~\ref{lem:vertex} (vertex form) &
+  \ld{BlendMoments.errVar_eq}, \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique} \\
+Theorem~\ref{thm:z} (the best factor) &
+  \ld{Core.gap_eq}, \ld{Core.bestZ_eq}, \ld{Core.levelMoments_bestZ_eq} (a level covariance $L$, Remark~\ref{rem:zreg}),
+  \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$) \\
+Corollary~\ref{cor:special}, no correlation &
+  \ld{Core.Kinv_one_of_diag}, \ld{Core.b_of_diag}, \ld{Core.bestZ_of_diag} \\
+Corollary~\ref{cor:special}, equal covariances &
+  \ld{Core.b_eq_of_equalCov}, \ld{Core.bestZ_of_equalCov} \\
+Corollary~\ref{cor:special}, two cohorts &
+  \ld{TwoCohorts.gls_two}, \ld{TwoCohorts.z1_eq}, \ld{TwoCohorts.bestZ_eq}, \ld{TwoCohorts.b1_eq_z} \\
+Proposition~\ref{prop:converse} (three cohorts) &
+  \ld{Core.exists_shift_of_b_eq_z}, \ld{Core.equalCov_of_b_eq_z} \\
+Lemma~\ref{lem:blup} (BLUP) &
+  \ld{Core.blupWeight_optimal}, \ld{Core.sum_blupWeight}, \ld{Core.mulVec_blupWeight}, \ld{Core.predMse_eq_blupWeight_add} (the identity \eqref{eq:pyth}) \\
+Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
+  (a) \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux}, in the form with $\lambda_{\min},\lambda_{\max}$, and
+  \ld{Core.linMse_ignoreCorr_le} for the factor $1/(1-\delta^2)$;
+  (b) \ld{Core.linMse_noiseWorking_stated}, \ld{Core.linMse_ignoreCorr_stated_two_sided};
+  (c) is arithmetic on (a): the eigenvalues of a $2\times 2$ correlation table are $1\pm|r|$ \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:range}: when the factor leaves $[0,1]$}}\\
+Theorem~\ref{thm:two} (two cohorts) &
+  (i) \ld{TwoCohorts.D_pos}, \ld{TwoCohorts.gls_two}; (ii) \ld{TwoCohorts.z1_eq};
+  (iii) \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff} \\
+Proposition~\ref{prop:smooth} (smooth blend) &
+  \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formula for $c_1$ follows with \ld{TwoCohorts.gls_two}). The last
+  sentence, the limit at $\rho^*$, uses continuity of $K \mapsto d^*$ and is proved on paper only \\
+Definition~\ref{def:own}, Theorem~\ref{thm:c} (own-data weight) &
+  \ld{Core.abs_bestZ_mul_norm_le}, \ld{Core.abs_bestZ_mul_one_sub_le}, and with eigenvalues
+  \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}.
+  The lower bound $c_j \ge b_j$ is not in these; see below \\
+Example~\ref{ex:neg} &
+  numerical; no declaration \\
+Proposition~\ref{prop:clip} (clipping) &
+  \ld{BlendMoments.errVar_clipZ_le_iff}, \ld{BlendMoments.errVar_clipZ_bestZ}, \ld{BlendMoments.errVar_clipZ_le};
+  the last sentence (a factor in $(1,2z_j-1)$) is the parabola \ld{BlendMoments.errVar_eq} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:blup}: the price of the blend form}}\\
+Lemma~\ref{lem:constant} (constant residual) &
+  \ld{Core.blupWeight_unique}, \ld{Core.mulVec_blupWeight} \\
+Theorem~\ref{thm:price} (price of the blend) &
+  \ld{Core.errVar_eq_blupWeight_add}, \ld{Core.blendWeight_eq_blupWeight_iff},
+  \ld{Core.exists_blendWeight_eq_blupWeight_iff}, \ld{Core.blendWeight_eq_blupWeight_of_equalCol} \\
+Corollary~\ref{cor:shrink} (towards the BLUP) &
+  \ld{Core.linMse_add_smul_blupWeight_sub} \\
+Proposition~\ref{prop:three} (three-term BLUP) &
+  \ld{Core.blupWeight_diag_add_rankOne}, \ld{Core.one_add_mul_pos_of_posDef}, \ld{Core.blupWeight_equicorr},
+  \ld{Core.loadWeight_eq_glsWeight_of_const} (equal $\sigma_i$) \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:balance}: balance}}\\
+Definition~\ref{def:balanced}, Theorem~\ref{thm:balance} &
+  \ld{Core.Balanced}, \ld{Core.sum_mul_sub_blend}, \ld{Core.balanced_iff} \\
+Corollary~\ref{cor:balance-diag} &
+  \ld{Core.balanced_iff_of_diag}; the classical balance of B\"uhlmann--Straub \ld{bs_balance} \\
+Theorem~\ref{thm:correction} (best correction) &
+  \ld{Core.imbalanceWeight}, \ld{Core.imbalanceCov}, \ld{Core.correctionLoss}, \ld{Core.bestCorrectionC},
+  \ld{Core.sum_imbalanceWeight}, \ld{Core.sum_mul_bestCorrectionC}, \ld{Core.bestCorrection_optimal} \\
+Corollary~\ref{cor:shift} (common shift) &
+  \ld{Core.commonShift_optimal} (shift optimal when $\psi_j$ constant), \ld{Core.imbalanceCov_of_diag} ($\psi_j = 0$ without correlation).
+  The exact excess is not in these; see below \\
+Theorem~\ref{thm:shift} (shift against the price) &
+  \ld{Core.commonShift_le_add}, \ld{Core.imbalanceCov_eq_blendPrice_cov}, \ld{Core.sq_dotProduct_mulVec_le},
+  \ld{Core.commonShift_le_add_blendPrice} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:estimation}: estimation}}\\
+Theorem~\ref{thm:est} (unbiased estimators) &
+  \ld{Unequal.unbiased_dev}, \ld{Unequal.sigRhoHat_unbiasedMean}, \ld{Unequal.cHat_unbiasedMean},
+  \ld{Unequal.tauHat_unbiasedMean}, \ld{Unequal.KHat_unbiasedMean}; the count and the denominators
+  \ld{Unequal.count_self}, \ld{Unequal.den_pos_of_two_le}, \ld{Unequal.den_of_overlap_singleton};
+  the diagonal \ld{Unequal.sigRhoHat_self}; equal histories \ld{Model.unbiased_dev}, \ld{Model.sigRhoHat_self} \\
+Proposition~\ref{prop:damped} (damping) &
+  \ld{posDef_shrinkOffDiag}, and for the plug-in model \ld{Unequal.dampedK_posDef} \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:immature}: immature years}}\\
+Proposition~\ref{prop:cl} (chain-ladder ultimates) &
+  \ld{Core.predMse_mulVec}, \ld{Core.predMse_aggregate_eq_blup_add} (part (i)); \ld{Core.blup_eq_mulVec_blup_aggregate},
+  \ld{Core.predMse_blup_aggregate_eq} (part (ii)); the cell model with any covariance of the row levels:
+  \ld{UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}, \ld{UltimatesPricing.predMse_blup_clRatios_eq_cells} \\
+Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
+  (i) \ld{Benktander.cov_bfErr_level}; (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
+  \ld{BlendMoments.errVar_eq} \\
+Proposition~\ref{prop:pattern} (pooled pattern) &
+  \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $U_{it}$ independent of $(\rho_t, U_{jt})$ and $U_{jt}$ of $\rho_t$, are
+  implied by the independence assumed here, and it needs no condition on $\mathrm E\rho_t$), and for the fitted correlation
+  \ld{Factor.integral_crossHat_pattern} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Two statements beyond the proof ledger.}
+Two statements of Sections~\ref{sec:range} and~\ref{sec:balance} are not stated as such in the ledger. Each is a two-line
+consequence of Lean declarations listed above, and has not been formalized separately.
+\begin{itemize}
+  \item \emph{The exact excess of the shift} (Corollary~\ref{cor:shift}),
+    $\mathcal L(\text{shift}) - \mathcal L(\gamma^*) = V^{-1}\sum_ju_j(\psi_j - \bar\psi)^2$. The proof of
+    \ld{Core.bestCorrection_optimal} is the identity $\mathcal L(\gamma) = \mathcal L(\gamma^*) + V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ for balanced $\gamma$
+    (Theorem~\ref{thm:correction}), through the Pythagoras lemma \ld{Core.predMse_eq_add_of_normal}; the corollary is that identity at
+    $\gamma_j = 1/U$ with $\varphi = u$. The ledger states the upper bound with $\bar\psi$ in place of $k$
+    (\ld{Core.commonShift_le_add}) and the cases of equality; the exact value is the substitution.
+  \item \emph{The lower bound $c_j \ge b_j$} (Theorem~\ref{thm:c}, with $c_j - b_j \le \tau^2/\lambda_{\min}$ from
+    \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}). By \ld{Core.bestZ_eq}, $c_j - b_j = z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$, and
+    $g_j \ge 0$ by \ld{Core.gap_eq} (its $g_j$ is a quadratic form in $K$, \ld{Core.quadForm_single_sub_glsWeight}), so the difference is nonnegative.
+\end{itemize}
+Other parts of the article that are arithmetic on a listed declaration, or paper-only, are marked in the table: part (c) of
+Proposition~\ref{prop:ignore}, the limit in Proposition~\ref{prop:smooth}, the last sentence of Proposition~\ref{prop:clip},
+and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
+formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
+$G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes
+$w_uy_i$ (\ld{Core.blup_congr}).
 
 % ===========================================================================
 \section*{References}
