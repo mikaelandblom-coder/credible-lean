@@ -2732,7 +2732,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    not change the precision of a fitted `K`**, only their kurtosis does, and the result holds for every `β`.
    `C` is arbitrary here; with `C = Σ θₗVₗ` the same `θ̂` is also unbiased. **Gaussian case:** `κ₄ = 0` gives
    `H⁻¹(2 tr(QₖCQₖ'C))H⁻ᵀ` (`invQuadCov_gaussian`), the classical MINQUE variance under normality (Rao 1971;
-   from memory, see literature). **Independent sources** (`y = Xβ + Bξ`, independent `ξₛ` with fourth
+   LaMotte 1973). **Independent sources** (`y = Xβ + Bξ`, independent `ξₛ` with fourth
    cumulants `c₄ₛ`, e.g. level, year shock, cell noise): the excess is `Σₛ c₄ₛ (BᵀQₖB)ₛₛ(BᵀQₖ'B)ₛₛ`
    (`invQuadCov_sources`), one number per source. **Practice:** a standard error of a fitted `τ̂²`, `Ĉ`, `ρ̂` that
    is valid for skewed, heavy-tailed claims, needing only an estimate of the excess kurtosis per source; the
@@ -2740,4 +2740,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    the plug-in's first-order excess has a `g₃`-type term `∇wᵀCov(θ̂)∇w`, which is now available for any `K`
    linear in its parameters; the cross term `2E[AB]` needs instead `cov(θ̂ₗ, (uᵀy)(vᵀy))` with the predictor's
    error vectors `u, v`, again `covQuad`, but the second form is not invariant, so its mean and `κ₃` terms stay.
+   **Known vs new (2026-12-13, abstracts only, see `studies/literature.md` "Variance components with time
+   correlation"):** known: the Gaussian form, the covariance of two quadratic forms with `κ₃`, `κ₄`, and that
+   locally best (MIVQUE) estimators need third and fourth moments (Rao & Kleffe 1988, probably ch. 11). Not
+   found in what was reachable: the assembled `H⁻¹ΓH⁻ᵀ` for MINQUE/Henderson III with `κ₃` and `β` removed by
+   invariance, and the per-source form; full texts not read, so call it "likely a corollary of Rao & Kleffe",
+   not "new".
    **Not claimed:** non-symmetric `Qₖ` (then `Qₖᵀ X ≠ 0` can let `β` in); the cross term itself; a fitted `κ₄`.

@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-409 papers: 80 full text, 213 abstract only, 85 not read, 31 not stated; 113 in references.tex.
+413 papers: 83 full text, 217 abstract only, 82 not read, 31 not stated; 113 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Afshartous & de Leeuw | 2005 | §10bi | abstract only | yes |
 | Ajne | 1994 | §10bd, §10bm | full text | no |
 | Alai, Merz & Wüthrich | 2009 | §10ba | abstract only | no |
+| Anderson, Henderson & Pukelsheim | 1984 | §10h | abstract only | no |
 | Andrews | 1993 | §10h | abstract only | no |
 | Angelica, Nurrohmah & Fithriani | 2021 | §10ao | abstract only | no |
 | Antonio & Beirlant | 2006 | §8 | full text | no |
@@ -49,11 +50,13 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Bloomfield & Watson | 1975 | §3 | abstract only | yes |
 | Bock | 1985 | §10bp | abstract only | no |
 | Bodnar, Parolya & Schmid | 2018 | §1 | abstract only | yes |
+| Bognárová, Kubáček & Volaufová | 1996 | §10h | abstract only | no |
 | Boratyńska | 2008 | §10bu | abstract only | no |
 | Boucher & Denuit | 2008 | §10aq | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | §10br | abstract only | no |
 | Braun | 2004 | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
 | Brehm | 2002 | §10bm | not read | no |
+| Brown | 1976 | §10h | abstract only | no |
 | Brydon & Verrall | 2009 | §10be, §10bn | full text | no |
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | §10bk | full text | yes |
 | Butar & Lahiri | 2003 | §4 | abstract only | no |
@@ -110,6 +113,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Donoho & Johnstone | 1994 | §10x | not read | no |
 | Dornheim & Brazauskas | 2011 | §10ag | abstract only | no |
 | Driscoll & Kraay | 1998 | §9 | not read | no |
+| Drygas | 1972 | §10h | abstract only | no |
 | Dutang et al. | 2016 | §10bo | abstract only | no |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2012 | §3, §10q | full text | yes |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2013 | §10q, §10ac, §10ao | full text | yes |
@@ -172,7 +176,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Harvey, Leybourne & Newbold | 1997 | §10i | not read | no |
 | Harville | 1976 | §8, §10a | abstract only | yes |
 | Harville | 1985 | §10be, §10bj | full text | yes |
-| Henderson | 1953 | §10h | not read | no |
+| Henderson | 1953 | §10h | full text | no |
 | Henderson | 1963 | Bibliography | not stated | yes |
 | Henderson | 1975 | §3 | abstract only | yes |
 | Hennig | 2010 | §10bq | abstract only | no |
@@ -227,7 +231,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Lahiri & Salvati | 2023 | §10p | not stated | no |
 | Lam, Yao & Bathia | 2011 | §10h | abstract only | no |
 | Lamm-Tennant, Starks & Stokes | 1992 | §10bc | abstract only | no |
-| LaMotte | 1973 | §10h | abstract only | no |
+| LaMotte | 1973 | §10h | full text | no |
 | Landsman & Makov | 1998 | §10ap, §10bu | abstract only | no |
 | le Cessie | 1990 | §10bi | abstract only | yes |
 | Le Courtois | 2016 | §10ap | abstract only | no |
@@ -319,8 +323,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Pukelsheim | 1981 | §10h | abstract only | no |
 | Purcaru & Denuit | 2003 | §10bm | full text | no |
 | Raknerud | 2002 | §10f | not stated | no |
-| Rao | 1971 | §10h, §10t | not read | no |
-| Rao & Kleffe | 1988 | §10h, §10l | not read | no |
+| Rao | 1971 | §10h, §10t | full text | no |
+| Rao & Kleffe | 1988 | §10h, §10l | abstract only | no |
 | Rao & Yu | 1994 | §10d, §10h | not read | no |
 | Rao-Yu | 1994 | §10av | not stated | no |
 | Reluga, Salvati, Ranjbar, Tzavidis & van der Laan | 2026 | §10p | not stated | yes |

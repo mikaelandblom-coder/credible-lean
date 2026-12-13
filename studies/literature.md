@@ -740,10 +740,36 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   shape) our table is **linear** in the remaining parameters, so this is exactly the route to
   unbiased estimators; the repo's `Core.UnbiasedMean` is the Henderson-III criterion and
   `Shock.CHat`, `s2Hat`, `tauHat` are instances.
-  Used 2026-12-13 (Finding 108): the covariance of `θ̂` for any data with four moments,
-  `H⁻¹ΓH⁻ᵀ`; the Gaussian form `2 tr(QₖCQₖ'C)` is Rao's (1971). The general fourth-moment form is
-  expected in Rao & Kleffe (1988), *Estimation of Variance Components and Applications* (from memory,
-  not read; a Default chat should check what they state and whether invariance removing `κ₃` is there).
+  Used 2026-12-13 (Finding 108); checked 2026-12-13 (Default chat, abstracts and table of contents
+  only; no full text reachable: `ecommons.cornell.edu`, Project Euclid, DTIC are off the allowlist,
+  the books are not open access). The covariance of `θ̂` for any data with four moments,
+  `H⁻¹ΓH⁻ᵀ`; the Gaussian form `2 tr(QₖCQₖ'C)` is Rao (1971) / LaMotte (1973, "normality is assumed
+  throughout", abstract). What the sources say about non-normality:
+  - Rao & Kleffe (1988), *Estimation of Variance Components and Applications*: the table of contents
+    (Bremer's review listing, SciSpace) has "Asymptotic Distribution of Quadratic Statistics" (ch. 2),
+    "Asymptotic Properties of Estimators" (ch. 10) and "Minimum Variance Quadratic Estimation"
+    (ch. 11). The earlier "ch. 5" pointer (MINQE) looks wrong; ch. 11 is where a variance with fourth
+    moments belongs (chapter numbers inferred from the listing order, not seen). The 1979 report
+    (Rao & Kleffe, "Estimation of Variance Components", abstract only) gives "locally minimum variance
+    unbiased estimators with and without invariance", MINQE, I-MINQE = ML, REML = invariant unbiased
+    I-MINQE. Bognárová, Kubáček & Volaufová (1996, abstract): LMVQUIE "requires the third and fourth
+    moments", MINQUE does not. So the *use* of `κ₃`, `κ₄` in the variance of invariant quadratic
+    estimators is classical (Rao & Kleffe's MIVQUE theory); whether they print the closed form
+    `H⁻¹ΓH⁻ᵀ` for a MINQUE-type `θ̂ = H⁻¹(yᵀQₖy)` with `κ₃` removed by `QₖX = 0` I could not verify.
+  - Kurtosis only, independent errors: Drygas (1972, abstract; residual variance in regression with
+    kurtosis `β − 3 ≠ 0`); Anderson, Henderson & Pukelsheim (1984, *Statistics*; Searle co-author;
+    BU-691-M, abstract): ANOVA estimators from balanced data remain uniformly minimum variance among
+    unbiased translation-invariant quadratic estimators for arbitrary kurtosis. That is optimality,
+    not our covariance formula, and balanced designs only.
+  - Asymptotics: Brown (1976, Ann. Statist. 4, abstract): limiting distributions of MINQUE and
+    I-MINQUE for iid replications with "modest assumptions on the sampled distribution".
+  - Textbook form of the fourth-moment variance of one or two quadratic forms: see the entry
+    "Variance of a quadratic form beyond normality" (§ below; Atiqullah 1962, Searle 1971).
+  Verdict (as far as abstracts go): the *ingredients* are classical (`Cov` of two forms with `κ₃`, `κ₄`;
+  `QX = 0` kills the mean terms; Gaussian MINQUE variance); the *assembled statement* (arbitrary
+  index set, `H⁻¹ΓH⁻ᵀ`, `κ₃` absent for invariant forms, per-source `c₄ₛ(BᵀQₖB)ₛₛ` for independent
+  sources, in Lean) is not found in what was reachable. To settle: a Default chat with the Rao & Kleffe
+  book or the 1979 report attached by the owner (ch. 11 / the MIVQUE section).
 - Swamy (1970), Econometrica 38, 311–323: unbiased estimator of the coefficient covariance;
   may be non-PSD in finite samples, Swamy sets it to zero then (Poi, Stata J.; Monash WP).
   Used: the same fix-up for `γλλᵀ`, `C` (or damping, `OffDiagonal.lean`), which breaks
@@ -1019,7 +1045,7 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   variance, `2 tr(ACBC) + 4 (Am)ᵀC(Bm) + κ₃ terms + ΣAᵢⱼBₖₗκ₄ᵢⱼₖₗ`; the normal case is Searle (1971),
   *Linear Models*, ch. 2; no new derivation.
   Gaussian case: Searle (1971) §2.5; Searle, Casella & McCulloch (1992), App. S. MINQUE variance
-  with kurtosis: Rao & Kleffe (1988), ch. 5. Products of forms via cumulants: Bao & Ullah
+  with kurtosis: Rao & Kleffe (1988), probably ch. 11 (see "Variance components with time correlation"; not read). Products of forms via cumulants: Bao & Ullah
   (https://eml.berkeley.edu/~webfac/bgraham/secnf/Ullah.pdf). Proposed use: `notes/fourth-moments.md`
   (one lemma for G1, G2, G4 and the `κ̂ⱼ` third-moment pieces), awaiting the owner.
 - Heavy tails (owner's question, 2026-11-22; from memory, standard). No variance function gives
