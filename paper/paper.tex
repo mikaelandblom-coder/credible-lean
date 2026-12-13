@@ -2063,6 +2063,10 @@ data; G: beyond second moments). The subsections below sit in these parts:
     with its moments (C) and fit (D).
   \item \ref{sec:totals}: a new $K$ fact about totals (A) and the limit of one
     common covariance (B).
+  \item \ref{sec:kalman}: a new $K$ for a persistent shock, built year by year
+    (A), with the recursive form of its best predictor (B).
+  \item \ref{sec:ratio}: a multiplicative tariff as a change of units, so the
+    cells are ratios with new volumes (A).
 \end{itemize}
 Only what is genuinely new is explained here.
 
@@ -2584,7 +2588,10 @@ because another cohort's change between two months tracks the factor, which pers
 \paragraph{Estimating it.} Lagged products of two cohorts' year-on-year differences
 see only the factor, whatever the means and seasons, so they separate it from the
 shock; at lag 0 only the sum is seen, which the predictor does not need to split.
-Given the factor's shape, Henderson's method III and MINQUE are unbiased for the rest.
+Given the factor's shape, Henderson's method III and MINQUE are unbiased for the rest;
+this is not specific to the factor model: for any covariance $\sum_\ell\theta_\ell V_\ell$ with
+known matrices $V_\ell$ and mean $X\beta$, Henderson III is unbiased for the $\theta_\ell$
+(concordance, Appendix~\ref{app:changes}).
 The traps are systematic (\hb{res:factor_est}{85}): constant volume confounds shock and
 process noise, independent months confound factor and shock, cohort-specific means
 hide the level variance (\finding{27}), a cohort season leaves only repeated calendar
@@ -3102,6 +3109,85 @@ One correlation $\rho$ avoids it (\hb{res:equalcov}{15}, \finding{56}).
 \see{\file{Credibility/Models/TotalRisk.lean}, \file{Credibility/Core/CommonCov.lean} ·
 \finding{56}, \finding{67} · \study{4}, \study{113}.}
 
+\subsection{A persistent shock over many years: the Kalman form}\label{sec:kalman}
+
+\oneline For one series whose common shock persists from year to year (a random
+walk, an AR(1)), the best predictor can be run year by year: blend last year's
+prediction with the new observation by a credibility factor, then roll it
+forward. It is the same predictor as the closed form, without inverting $K$.
+
+\paragraph{The model.} One series $x_t = \theta_t + \varepsilon_t$: a shock
+$\theta_t$ that evolves as $\theta_{t+1} = \varphi_t\theta_t + \eta_{t+1}$
+($\Var\theta_0 = p_0$, $\Var\eta_{t+1} = q_t$), and noise with variance $r_t =
+s^2/w_t$ for volume $w_t$, uncorrelated with the shock and across years. Only
+these second moments are assumed, and the mean is known (the collective
+premium). The data's covariance is $K = L + N$, the shock's part $L$ positive
+semidefinite plus the diagonal noise, so $K$ is positive definite and
+Sections~\ref{sec:blend}--\ref{sec:blup} apply. The AR(1) started in its
+stationary law is the factor model's $\Gamma$ (Section~\ref{sec:factor}), the
+random walk is $\varphi_t = 1$, and a constant level with a known collective
+mean ($\varphi_t = 1$, $q_t = 0$, $p_0 = \tau^2$) is Bühlmann--Straub.
+
+\paragraph{The recursion.} With $P_t$ the error variance of the prediction of
+$\theta_t$ from the years before it, the gain is a Bühlmann--Straub factor with
+$P_t$ in the place of $\tau^2$,
+\[
+  k_t = \frac{P_t}{P_t + r_t}, \qquad P_{t+1} = \varphi_t^2(1 - k_t)P_t + q_t .
+\]
+The weights follow $g_{t+1} = \varphi_t\bigl((1 - k_t)g_t + k_t e_t\bigr)$ (with
+$e_t$ the unit vector of year $t$): the prediction so far counts $1 - k_t$, the
+new year $k_t$, and everything is rolled forward by $\varphi_t$. The recursion
+itself is the evolutionary credibility of Gerber and Jones (1975); what is new
+is its proved equivalence with the closed form (\finding{103}): these weights
+are $K^{-1}\ell$, the best linear predictor of next year's shock from all $N$
+years, and its error is $P_N$. The weight on year $s$ is $k_s$ times the roll
+forward times $\prod_{s<u<T}(1 - k_u)$: geometric discounting of the past.
+With every $\varphi_t \ge 0$ the weights are nonnegative, for any volumes and
+for $\varphi_t$, $q_t$ that vary in time, so the random walk is covered; a negative
+weight needs $\varphi < 0$, a second state dimension or several cohorts
+(\finding{25}).
+
+\paragraph{An unknown mean.} When $\mu$ is unknown, run the same filter on the
+data and on the constant series $1$ (\finding{104}). The predictor is the
+known-mean one plus the leftover weight $1 - \sum_s g_N(s)$ on the GLS mean,
+and that mean is the regression of the data's one-step errors on the
+constant's, two running sums. Its error is $P_N + (1 - \sum_s g_N(s))^2/I$: the
+known-mean error plus the price of estimating $\mu$, with $I$ the information
+about the constant. No matrix inverse and no diffuse prior is needed. Open
+(Section~\ref{sec:open}): several cohorts or a vector state, and estimating
+$\varphi$ and $q$ with guarantees.
+
+\see{\file{Credibility/Models/Kalman.lean}, \file{Credibility/Models/KalmanMean.lean} ·
+\finding{103}, \finding{104}, \finding{25}.}
+
+\subsection{A multiplicative tariff as a change of units}\label{sec:ratio}
+
+\oneline A tariff (usually a GLM with log link) gives each cell an expected
+value $m$ and the entity's own level multiplies it; the ratio of actual to
+expected is then an ordinary additive cell, with volume $w\,m^{2-p}$, and
+everything in this paper applies to the ratios unchanged.
+
+\paragraph{The model.} The entity's level $U$ is a multiplicative random
+effect: $\mathbb E[X \mid U] = mU$, and with the Tweedie variance function
+$V(\mu) = \mu^p$ and dispersion $\phi/w$, $\Var(X \mid U) = \phi(mU)^p/w$
+(Poisson $p = 1$, compound Poisson $1 < p < 2$, gamma $p = 2$). Only these two
+conditional moments are assumed, not a distribution.
+
+\paragraph{The ratio is a Bühlmann--Straub cell.} For $R = X/m$ the mean is
+$\mathbb E U$, the covariance with the level is $\Var U$, and
+$\Var R = \Var U + \sigma^2/\tilde w$ with $\sigma^2 = \phi\,\mathbb E[U^p]$ and
+effective volume $\tilde w = w\,m^{2-p}$. So $R = U + \text{noise}$, the noise
+uncorrelated with the level, and the factor is $\sum\tilde w/(\sum\tilde w +
+\sigma^2/\tau^2)$ with $\tau^2 = \Var U$ (Ohlsson and Johansson 2006,
+\hb{res:ratioUnits}{33}). A large expected loss counts for more than its
+exposure when $p < 2$. Correlated noise across cohorts carries over, because
+the ratios sit in the same model. Two cautions: with the tariff taken as known,
+fitting it on the same data absorbs part of each level (open, Section~\ref{sec:open}),
+and after shrinking a tariff its level is reset in the volume $w\,m^{2-p}$, not
+in total losses (Section~\ref{sec:data}, the property fund).
+
+\see{\file{Credibility/Models/RatioUnits.lean} · \hb{res:ratioUnits}{33}.}
+
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
 
@@ -3283,7 +3369,7 @@ little that a new year confirms; the three steps are what keep it from
 costing. The steps are additive, while the fund's GLM multiplies. With its
 prices $m$ taken as known, the multiplicative step~3 is the same blend on the
 ratios of actual to expected losses, with volumes $w\,m^{2-p}$ for the
-GLM's Tweedie power $p$ (\hb{res:ratioUnits}{33}; Ohlsson and Johansson
+GLM's Tweedie power $p$ (Section~\ref{sec:ratio}, \hb{res:ratioUnits}{33}; Ohlsson and Johansson
 2006): a large expected loss counts for more than its exposure when $p < 2$.
 On the fund the choice of volume changes nothing once the level is balanced:
 $p = 1$ (volume $w\,m$, as in \study{98} and \study{99}), the fitted
@@ -3867,9 +3953,11 @@ trend and trend lines per cohort (forecast and fit, \hb{res:vecForecast}{91}) ar
   \item \emph{Evolutionary credibility.} Levels that drift as a random walk or
     an AR(1) (Gerber and Jones 1975; Bühlmann and Gisler 2005, ch.~9). With
     known covariances this is already a case of Section~\ref{sec:blup}: the
-    target's covariances with the data are free. Open are the recursive
-    (Kalman-filter) form for long histories and estimating the dynamics with
-    guarantees (the profile over the AR coefficient is only consistent).
+    target's covariances with the data are free, and for one series the
+    recursive (Kalman-filter) form, also with an unknown mean, is the same
+    predictor (Section~\ref{sec:kalman}). Open are several cohorts or a vector
+    state, and estimating the dynamics with guarantees (the profile over the AR
+    coefficient is only consistent).
   \item \emph{An estimated common trend}, which unlike a known one moves
     relativities (\finding{21}).
 \end{itemize}
@@ -3910,7 +3998,7 @@ coverage, which the average error cannot give
 Tariffs usually multiply relativities; the model is additive in the key ratio.
 With the tariff taken as known, a multiplicative level is a change of units:
 the ratios of actual to expected are cells of the additive model with volumes
-$w\,m^{2-p}$ under a Tweedie variance function (\hb{res:ratioUnits}{33}; Ohlsson and
+$w\,m^{2-p}$ under a Tweedie variance function (Section~\ref{sec:ratio}, \hb{res:ratioUnits}{33}; Ohlsson and
 Johansson 2006), so everything here, correlated noise included, applies to
 them. Open: fitting the tariff on the same data, which absorbs part of each
 level (Ohlsson 2008 iterates), and the log scale.
@@ -4427,6 +4515,26 @@ definitions or steps of a derivation.
     \hb{res:equalcov}{15} ·
     \lean{Credibility.CommonCov.avgCov_gt_iff},
     \lean{Credibility.CommonCov.exists_bigZ}.
+  \item[Beyond the thesis: Henderson III as one generic estimator (§\ref{sec:factor}).]
+    Unbiased for any $\Cov y = \sum_\ell\theta_\ell V_\ell$ with mean $X\beta$;
+    the $J\times T$ table is its case ·
+    \lean{Credibility.Core.henderson_unbiased},
+    \lean{Credibility.Model.henderson_unbiased}.
+  \item[Beyond the thesis: a persistent shock, Kalman form (§\ref{sec:kalman}).]
+    The recursion equals the closed-form best predictor (\finding{103}) ·
+    \lean{Credibility.Kalman.weight_eq_blup},
+    \lean{Credibility.Kalman.predMse_weight},
+    \lean{Credibility.Kalman.weight_eq_prod},
+    \lean{Credibility.Kalman.weight_nonneg}.
+    With an unknown mean (\finding{104}) ·
+    \lean{Credibility.Kalman.blup_one},
+    \lean{Credibility.Kalman.predMse_blup_one}.
+  \item[Beyond the thesis: a multiplicative tariff (§\ref{sec:ratio}).]
+    The ratio of actual to expected is a cell with volume $w\,m^{2-p}$:
+    \hb{res:ratioUnits}{33} ·
+    \lean{Credibility.RatioUnits.integral_ratio},
+    \lean{Credibility.RatioUnits.covariance_ratio_level},
+    \lean{Credibility.RatioUnits.variance_ratio}.
   \item[Beyond the thesis: reserving (§\ref{sec:reserving}).]
     The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{111} ·
     \lean{Credibility.Benktander.bestZ_eq},

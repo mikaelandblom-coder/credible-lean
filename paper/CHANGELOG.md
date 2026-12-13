@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-13
+- §8: new §8.8 "A persistent shock over many years: the Kalman form" (Findings 103, 104: the recursion is the closed-form predictor, also with an unknown mean) and §8.9 "A multiplicative tariff as a change of units"; §8 intro lists them. §10 "Time" no longer calls the Kalman form open; Henderson III is stated as one generic estimator (Appendix A entries).
 - §8 intro: no longer says every extension is a new $K$; lists each subsection's part of the Lean library (A--G). New §8.7 "Totals over correlated cohorts, and one common covariance" (Findings 67, 56) and a concordance entry.
 
 ## 2026-12-12
