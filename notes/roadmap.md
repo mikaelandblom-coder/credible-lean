@@ -37,8 +37,8 @@ One spine, seven parts A–G (`unification.md` §2): predict a target from data 
   BF / chain ladder / Benktander (`Reserving/`).
 - **Documents:** handbook, paper, blueprint (24 chapters), app (`/app/`), thesis proposal.
   Their queues are the "Pending" lists (`SessionStart` prints their state).
-- **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30); **v4.0.0 prepared**, notes in
-  [`release-v4.md`](release-v4.md) (module paths changed to folders, Mathlib `7a77fffb`).
+- **Releases:** v1.0.0, v2.0.0, v3.0.0 (2026-11-30); v4.0.0 drafted in
+  [`release-v4.md`](release-v4.md), released only after the journal paper's external review (2f).
 
 ## 2. Open threads
 
@@ -92,8 +92,10 @@ come from the weekly scan (`studies/weekly/`) and `studies/literature.md`; each 
 its part's folder and a blueprint chapter.
 
 ### 2f. Publication
-Plan: "Publication plan" in `paper/outline.md`. Before submitting: release v4.0.0
-(`release-v4.md`), the paper's §8 against parts A–G (its Pending list), `paper/CHANGELOG.md`.
+Plan: "Publication plan" in `paper/outline.md`. Order (owner, 2026-12-13): tie up loose ends →
+plan and draft the journal paper (the owner has structure suggestions) → external review (ChatGPT,
+Google Deep Review) → fix the feedback → release v4.0.0 (`release-v4.md`) → the journal cites that
+release, as the very last step.
 
 ## 3. Open problems (research questions)
 
@@ -126,9 +128,10 @@ Plan: "Publication plan" in `paper/outline.md`. Before submitting: release v4.0.
 
 ## 5. Suggested order
 
-1. Release v4.0.0 (owner: tag and GitHub release), then the paper's journal route (2f).
+1. Loose ends (thesis proposal catch-up; U1 leftovers, U4 parked), then the journal route (2f):
+   plan, draft, external review, fixes, release v4.0.0, citation last.
 2. The ultimates thread (2a): U1b–U1d and U8 are Sonnet-sized; U3 only if needed.
-3. **Unification U4** (Opus, Lean): the cross term beyond Bühlmann–Straub, the last open unification step.
+3. **Unification U4** (Opus, Lean, parked): the cross term beyond Bühlmann–Straub; reopen if the journal paper needs it.
 4. The short Core results of 2b, each with its blueprint entry.
 5. The R reference implementation and the handbook link for the app (2d, 2c).
 6. Research questions (3) when a study or the weekly scan gives a starting point.

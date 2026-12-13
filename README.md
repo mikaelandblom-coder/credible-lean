@@ -144,7 +144,7 @@ Add the package to your `lakefile.toml`, pinned to a release:
     [[require]]
     name = "credibility"
     git = "https://github.com/mikaelandblom-coder/credible-lean"
-    rev = "v4.0.0"
+    rev = "v3.0.0"
 
 A Lake project has one Mathlib. Ours is pinned in `lake-manifest.json`
 (Lean `lean-toolchain`); use the same Mathlib commit and toolchain, or expect

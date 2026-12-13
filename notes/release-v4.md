@@ -1,5 +1,12 @@
 # Release v4.0.0 (prepared 2026-12-13; tag and GitHub release not yet created)
 
+**Draft, not for now (owner, 2026-12-13).** Order: tie up loose ends → plan and draft the journal
+paper → external review (ChatGPT, Google Deep Review) → fix the feedback → *then* this release →
+the journal cites it, as the very last step. At release time: refresh the numbers and the
+since-v3 list below, then bump `CITATION.cff` (version, date, abstract sentence on v4, saved in
+git `6a899fe`) and the README's `require` snippet to the new tag in the same commit as the tag.
+Until then both stay at v3.0.0, so the README never names a tag that does not exist.
+
 Major version: **module paths changed** (every file moved into a folder by part). Declaration
 names did not, apart from the twins listed below. Previous release: v3.0.0 (2026-11-30).
 426 commits since; `git log v3.0.0..v4.0.0`.

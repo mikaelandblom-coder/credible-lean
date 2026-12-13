@@ -4,8 +4,8 @@ message: >-
   To cite the code itself, use this software entry or the Zenodo DOI.
 title: "credible-lean: a Lean 4 formalization of correlated credibility theory"
 type: software
-version: 4.0.0
-date-released: "2026-12-13"
+version: 3.0.0
+date-released: "2026-11-30"
 authors:
   - given-names: Mikael
     family-names: Andblom
@@ -24,10 +24,7 @@ abstract: >-
   fitting from the same data, claim-size layers and the matrix blend with
   fitted moments, choosing between fits on held-out years, a case study on
   the Wisconsin local government property fund, and a practitioner's paper,
-  handbook and app. Version 4 sorts the library into folders by part (a new
-  module layout), adds ultimates for pricing (chain-ladder loss ratios with
-  volume w·p lose nothing against all cells), Kalman forms, LINEX premiums,
-  and Findings 64–107. The Lean proofs, blueprint text and scripts were written
+  handbook and app. The Lean proofs, blueprint text and scripts were written
   by Claude Code (Anthropic) in conversation with the author, who chose the
   statements and directed the work; Lean checks every proof.
 keywords:
