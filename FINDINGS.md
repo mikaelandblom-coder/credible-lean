@@ -2815,5 +2815,23 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    year shocks the target here excludes next year's shock; an independent future shock loads only on the target,
    where every `Qₖ` is 0, so it would not enter either (not stated in Lean). Consistent with Finding 94 (a common
    shock with equal volumes never enters the pooled plug-in's cross term): there the forms are within-year
-   contrasts. **Not done:** an explicit balanced closed form (`d*`, `gₗ`, `H` in `J`, `T`, `z`); the app check
-   (PLAN Pending).
+   contrasts. App check: S164.
+   *Balanced closed form* (2026-12-13; derivation, not in Lean; checked to 10⁻¹⁵ against `yearshock-cross.js`'s
+   `formula` with `w` constant, (J, T) = (6, 4), (3, 7), two `θ`, two `w`). `wⱼₜ = w`, `X = 1`, `ν = s²/(wT)` (variance
+   of a cohort's mean noise), `z = τ²/(τ² + ν)`, excess kurtoses `κ_u = c₄u/τ⁴`, `κ_e = c₄e w²/s⁴`. `K`'s eigenspaces are
+   the two-way ANOVA ones (grand mean, cohort contrasts, period contrasts, interaction). Then
+   `d*ⱼₜ = (z[j = i] + (1 − z)/J)/T` (`c` does not enter: the shock sits in every cohort's mean alike);
+   `g_c = 0`, `g_τ² = (z(1 − z)/τ²)v`, `g_s² = −(z(1 − z)/s²)v`, `vⱼₜ = ([j = i] − 1/J)/T`;
+   for 'proj' (`Qₖ = PVₖP`: `Q_c = J·P_period`, `Q_τ² = T·P_cohort`, `Q_s² = P/w`)
+   `H = [[J²(T−1), 0, J(T−1)/w], [0, T²(J−1), T(J−1)/w], [J(T−1)/w, T(J−1)/w, (JT−1)/w²]]` (rows `c, τ², s²`), i.e. the
+   ANOVA estimators `ŝ² = w·SS_E/((J−1)(T−1))`, `τ̂² = (SS_A/(J−1) − ŝ²/w)/T`. Shock term of `S`: `v·ₜ = 0`, so 0; with
+   `g_c = 0`, **`c` and `c₄η` drop out entirely**. Level term `S_u(Qₖ) = −c₄u(1 − z)Qₖ[j,j](J − 1)/J`, noise term
+   `S_e(Qₖ) = c₄e diag(Qₖ) z(J − 1)/(JT)`. Summed against `H⁻¹`:
+   **`2E[AB] = −(2(J − 1)/J²) z²(1 − z) ν (κ_u + κ_e/T)`**, or, relative to the known-mean MSE `(1 − z)τ² = zν`,
+   `2E[AB]/((1 − z)τ²) = −(2(J − 1)/J²) z(1 − z)(κ_u + κ_e/T)`, at most `(κ_u + κ_e/T)(J − 1)/(2J²)` (at `z = ½`).
+   `κ_e/T` is the excess kurtosis of a cohort's mean noise: it is a one-way Bühlmann–Straub term on cohort means. Sign:
+   heavy tails in either source lower the MSE here (unlike Prasad–Rao with known `D`, where noise kurtosis raises it:
+   there `D` is known; here `s²` is fitted from the same cells). 'minque' gives the same value in every case checked
+   (the balanced MINQUE forms span the same ANOVA sums; not proved). Order `1/J`, not `1/(JT)`: more periods do not
+   remove the level part. **Not done:** a Lean statement (the ANOVA eigen-decomposition of `K`); the unbalanced case
+   beyond S164's numbers.
