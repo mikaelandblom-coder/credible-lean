@@ -5,30 +5,32 @@ import Credibility.FactorHenderson
 /-!
 # The moment layer for the cohort lines (extension, distribution-free)
 
-`LineResiduals.lean` takes the second moments of the cells as a given table. Here they are the
-covariances of actual random variables, and the pieces are composed. Cells `Xⱼₜ` (`LineData`)
-have mean `(Uⱼb)ₜ` and covariance `lineCov + D(I ⊗ Λ)Dᵀ`: each cohort's line varies around a
-common `b` with covariance `Λ` (`levelM`, `design_levelM_apply`), plus the year-correlated noise.
+`LineResiduals.lean` estimates the noise for every *fixed* line. Here the lines are random: the
+cell table is `lineCov + D(I ⊗ Λ)Dᵀ` (`lineLevelCov`), each cohort's line varying around a common
+`b` with covariance `Λ` (`levelM`, `design_levelM_apply`), means `Uⱼb` (the common-line design
+`D·stack`, `commonLine_apply`). Every estimator is a function of the data vector, and its
+expectation for actual random cells is `Core.UnbiasedMean.integral_eq`.
 
-* A form unbiased for every *fixed* line stays unbiased when the lines are random
+* A form unbiased for every fixed line stays unbiased when the lines are random
   (`Model.unbiasedMean_add_design` in `FactorHenderson`: adding `DMDᵀ` to the table, `M`
-  symmetric), so the residual
-  estimators of `LineResiduals.lean` keep their expectations.
-* The fitted lines `β̂ⱼ = GⱼXⱼ` (`fitW`, `LineData.coef`) have mean `b` and covariance
-  `δⱼᵢΛ + Nⱼᵢ` (`LineData.cov_coef`), `N` the noise passed through the fit (`noiseN`).
-* `N̂` (`noiseHat`) is `N` with `σ²`, `σ²ρ` replaced by residual estimates; so
-  `CoreVector.integral_correctedLambda` gives `E Λ̂ = Λ` (`integral_correctedLambda_lines`), and
-  with the pooled SUR estimators for any volumes (`integral_correctedLambda_pooled`). S67's fit
+  symmetric), so the residual estimators of `LineResiduals.lean` keep their expectations.
+* The fitted lines `β̂ⱼ = GⱼXⱼ` (`fitW`, `coef`) see the common line as `b` (`commonLine_transpose_fitW`)
+  and have covariance `δⱼᵢΛ + Nⱼᵢ` against the table (`bil_fitW`), `N` the noise passed through
+  the fit (`noiseN`).
+* `N̂` (`noiseHat`) is `N` with `σ²`, `σ²ρ` replaced by residual estimates, and the corrected
+  moment `Λ̂` (`lambdaHat`, `CoreVector.correctedLambda`) is unbiased for `Λ`
+  (`unbiasedMean_lambdaHat`; the spread is `Core.unbiasedMean_weighted_spread`), with the pooled
+  SUR estimators for any volumes (`unbiasedMean_lambdaHat_pooled`). S67's fit
   (`studies/runs/vector-lambda-shocks.js`) is this with divisor `T - 2`, exact for equal exposure
   shapes (`unbiasedMean_cross_of_shape`).
 -/
 
-open Finset Matrix MeasureTheory ProbabilityTheory
+open Finset Matrix
 
 namespace Credibility.LineResiduals
 open Credibility.Model
 
-variable {Ω : Type*} [MeasurableSpace Ω] {J T B : Type*} [Fintype J] [DecidableEq J]
+variable {J T B : Type*} [Fintype J] [DecidableEq J]
   [Fintype T] [DecidableEq T] [Fintype B] [DecidableEq B]
 
 /-- The covariance of the stacked coefficients when each cohort's line varies around the
@@ -64,54 +66,39 @@ lemma fitW_mul {j : J} (h : IsUnit ((white w U j)ᵀ * white w U j).det) :
   rw [fitW, Matrix.mul_assoc, ← white, Matrix.mul_assoc, nonsing_inv_mul _ h]
 
 variable (w U) in
-/-- Cohort lines with random coefficients, as moments only: square-integrable cells
-`Xⱼₜ` with mean `(Uⱼb)ₜ` (a common mean line `b`) and covariance `lineCov + D(I ⊗ Λ)Dᵀ`, i.e.
-`δₜₛσ²cᵢⱼ/√(wⱼₜwᵢₜ) + δᵢⱼ(UⱼΛUⱼᵀ)ₜₛ` (`design_levelM_apply`): each cohort's line varies around
-`b` with covariance `Λ`, independently across cohorts and of the noise. No distribution. -/
-structure LineData (σ2 ρ : ℝ) (Λ : Matrix B B ℝ) (b : B → ℝ) (Pr : Measure Ω) where
-  /-- The cell `Xⱼₜ`. -/
-  X : J × T → Ω → ℝ
-  memLp : ∀ p, MemLp (X p) 2 Pr
-  mean : ∀ p, Pr[X p] = (blockDesign U *ᵥ fun y => b y.2) p
-  cov : ∀ p q, cov[X p, X q; Pr]
-    = lineCov w σ2 ρ p q + (blockDesign U * levelM (J := J) Λ * (blockDesign U)ᵀ) p q
+/-- The cell table when each cohort's line varies around a common line `b` with covariance `Λ`,
+independently across cohorts and of the noise: `lineCov + D(I ⊗ Λ)Dᵀ`, i.e.
+`δₜₛσ²cᵢⱼ/√(wⱼₜwᵢₜ) + δᵢⱼ(UⱼΛUⱼᵀ)ₜₛ` (`design_levelM_apply`). The means are `Uⱼb`, the design
+`D·stack` (`commonLine_apply`). -/
+noncomputable def lineLevelCov (σ2 ρ : ℝ) (Λ : Matrix B B ℝ) : J × T → J × T → ℝ := fun p q =>
+  lineCov w σ2 ρ p q + (blockDesign U * levelM (J := J) Λ * (blockDesign U)ᵀ) p q
 
-namespace LineData
+omit [Fintype T] [DecidableEq T] in
+/-- The common-line design: cell `(j, t)` has mean `(Uⱼb)ₜ`. -/
+lemma commonLine_apply (q : J × T) (c : B) :
+    (blockDesign U * CoreVector.stack J B) q c = U q.1 q.2 c := by
+  simp [Matrix.mul_apply, blockDesign, CoreVector.stack, Fintype.sum_prod_type, eq_comm]
 
-variable {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} {b : B → ℝ} {Pr : Measure Ω}
-  (E : LineData w U σ2 ρ Λ b Pr)
+/-- Coefficient `p` of cohort `j`'s fit sees the common line as `bₚ`, whatever `j`. -/
+lemma commonLine_transpose_fitW {j : J} (h : IsUnit ((white w U j)ᵀ * white w U j).det) (p : B) :
+    (blockDesign U * CoreVector.stack J B)ᵀ *ᵥ Core.cohortForm j (fitW w U j p)
+      = fun c => (1 : Matrix B B ℝ) p c := by
+  ext c
+  rw [← fitW_mul h]
+  simp only [mulVec, dotProduct, transpose_apply, commonLine_apply]
+  rw [Matrix.mul_apply]
+  simp_rw [mul_comm (U _ _ c)]
+  exact Core.sum_cohortForm_mul j (fitW w U j p) (fun q => U q.1 q.2 c)
 
-/-- The fitted coefficients `β̂ⱼ = GⱼXⱼ`, indexed by `(j, p)`. -/
-noncomputable def coef (x : J × B) (ω : Ω) : ℝ := ∑ s, fitW w U x.1 x.2 s * E.X (x.1, s) ω
-
-lemma memLp_coef (x : J × B) : MemLp (E.coef x) 2 Pr :=
-  memLp_finsetSum _ fun _ _ => (E.memLp _).const_mul _
-
-variable [IsProbabilityMeasure Pr]
-
-/-- The fitted lines are unbiased for the mean line: `E β̂ⱼ = b`. -/
-lemma integral_coef (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (x : J × B) :
-    Pr[E.coef x] = b x.2 := by
-  unfold coef
-  rw [integral_finsetSum _ fun s _ => ((E.memLp _).const_mul _).integrable (by norm_num)]
-  simp only [integral_const_mul, E.mean]
-  have hU : ∀ j s, (blockDesign U *ᵥ fun y => b y.2) (j, s) = (U j *ᵥ b) s := fun j s => by
-    simp [blockDesign, mulVec, dotProduct, Fintype.sum_prod_type, ite_mul]
-  simp only [hU]
-  have e : ∑ s, fitW w U x.1 x.2 s * (U x.1 *ᵥ b) s = ((fitW w U x.1 * U x.1) *ᵥ b) x.2 := by
-    rw [← mulVec_mulVec]; rfl
-  rw [e, fitW_mul (h x.1), one_mulVec]
-
-/-- **The fitted coefficients have covariance `δⱼᵢΛ + Nⱼᵢ`**: the lines' own variation plus
-the noise passed through the fit (`noiseN`), for every distribution with these moments. -/
-theorem cov_coef (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (j i : J) (p r : B) :
-    cov[E.coef (j, p), E.coef (i, r); Pr]
+/-- The fitted coefficients against the cell table: `δⱼᵢΛ + Nⱼᵢ`, the lines' own variation plus
+the noise passed through the fit (`noiseN`). -/
+lemma bil_fitW {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det)
+    (j i : J) (p r : B) :
+    Core.bil (lineLevelCov w U σ2 ρ Λ) (Core.cohortForm j (fitW w U j p))
+      (Core.cohortForm i (fitW w U i r))
       = (if j = i then Λ p r else 0) + noiseN w U σ2 ρ j i p r := by
-  unfold coef
-  rw [covariance_fun_sum_fun_sum (fun _ => (E.memLp _).const_mul _)
-    (fun _ => (E.memLp _).const_mul _)]
-  simp only [covariance_const_mul_left, covariance_const_mul_right, E.cov, design_levelM_apply,
-    mul_add, sum_add_distrib]
+  rw [Core.bil, Core.sum_cohort_pair]
+  simp only [lineLevelCov, design_levelM_apply, mul_add, sum_add_distrib]
   rw [add_comm]
   congr 1
   · -- the lines' own variation
@@ -130,86 +117,112 @@ theorem cov_coef (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) (j i :
     simp only [lineCov, noiseN, mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true, mul_sum]
     exact sum_congr rfl fun s _ => by ring
 
-include E in
-/-- `Λ` is symmetric: it is the covariance of the fitted lines less a symmetric noise part. -/
-lemma transpose_levelM (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) :
-    (levelM (J := J) Λ)ᵀ = levelM Λ := by
-  ext x y
-  simp only [transpose_apply, levelM]
-  by_cases hxy : x.1 = y.1
-  · simp only [hxy, ↓reduceIte]
-    have e1 := E.cov_coef h x.1 x.1 y.2 x.2
-    have e2 := E.cov_coef h x.1 x.1 x.2 y.2
-    rw [covariance_comm] at e1
-    have hN : noiseN w U σ2 ρ x.1 x.1 y.2 x.2 = noiseN w U σ2 ρ x.1 x.1 x.2 y.2 := by
-      simp only [noiseN]
-      congr 1
-      exact sum_congr rfl fun _ _ => by ring
-    simp only [ite_true] at e1 e2
-    linarith
-  · simp only [hxy, Ne.symm hxy, ↓reduceIte]
+variable (w U) in
+/-- The fitted coefficients `β̂ⱼ = GⱼXⱼ` of the data, indexed by `(j, p)`. -/
+noncomputable def coef (X : J × T → ℝ) (x : J × B) : ℝ := ∑ s, fitW w U x.1 x.2 s * X (x.1, s)
 
-end LineData
-
+variable (w U) in
 /-- The noise estimate of the fitted lines: `N̂ⱼᵢ = ŝ²ⱼᵢ GⱼWⱼ^{-1/2}Wᵢ^{-1/2}Gᵢᵀ` with
 `ŝ²ⱼᵢ = s2f(X)` on the diagonal (an estimate of `σ²`) and `rf(X)` off it (of `σ²ρ`). -/
-noncomputable def noiseHat (w : J → T → ℝ) (U : J → Matrix T B ℝ) (s2f rf : (J × T → ℝ) → ℝ)
-    (X : J × T → Ω → ℝ) (ω : Ω) : J → J → Matrix B B ℝ := fun j i p r =>
-  (if j = i then s2f (fun q => X q ω) else rf (fun q => X q ω))
+noncomputable def noiseHat (s2f rf : (J × T → ℝ) → ℝ) (X : J × T → ℝ) : J → J → Matrix B B ℝ :=
+  fun j i p r => (if j = i then s2f X else rf X)
     * ∑ s, fitW w U j p s * fitW w U i r s / (√(w j s) * √(w i s))
 
-omit [DecidableEq J] [DecidableEq T] [DecidableEq B] in
-lemma integrable_of_unbiasedMean {Pr : Measure Ω} {C : J × T → J × T → ℝ} {D : Matrix (J × T) B ℝ}
-    {f : (J × T → ℝ) → ℝ} {θ : ℝ} (h : Core.UnbiasedMean C D f θ) {Z : J × T → Ω → ℝ}
-    (hZ : ∀ p, MemLp (Z p) 2 Pr) : Integrable (fun ω => f (fun p => Z p ω)) Pr := by
-  obtain ⟨Q, hQ, -⟩ := h
-  simp_rw [← hQ, Core.quad]
-  refine integrable_finsetSum _ fun p _ => integrable_finsetSum _ fun q _ => ?_
-  have := ((hZ p).integrable_mul (hZ q)).const_mul (Q p q)
-  simpa only [Pi.mul_apply, mul_assoc] using this
+variable (w U) in
+/-- The corrected moment `Λ̂` of the fitted lines (`CoreVector.correctedLambda`) with weights `v`
+and the noise estimate `N̂` (`noiseHat`). -/
+noncomputable def lambdaHat (v : J → ℝ) (s2f rf : (J × T → ℝ) → ℝ) (X : J × T → ℝ) :
+    Matrix B B ℝ :=
+  CoreVector.correctedLambda v (fun x (_ : Unit) => coef w U X x) (fun _ => noiseHat w U s2f rf X) ()
 
 /-- **The corrected `Λ̂` of the cohort lines is unbiased**: fit each cohort's line by weighted
 least squares, estimate `σ²` and `σ²ρ` by any forms in the residuals that are unbiased for
 every fixed line (e.g. `unbiasedMean_s2`, `unbiasedMean_cross`), build `N̂` from them, and the
-corrected moment `Λ̂` of the fitted lines (`CoreVector.correctedLambda`) has `E Λ̂ = Λ`, for
-every distribution with these moments. -/
-theorem integral_correctedLambda_lines {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} {b : B → ℝ}
-    {Pr : Measure Ω} [IsProbabilityMeasure Pr] (E : LineData w U σ2 ρ Λ b Pr)
+corrected moment `Λ̂` of the fitted lines is unbiased for `Λ` when the lines vary around a
+common line with covariance `Λ` (`lineLevelCov`). Distribution-free: `Core.UnbiasedMean.integral_eq`
+gives `E Λ̂ = Λ` for any random cells with these moments. -/
+theorem unbiasedMean_lambdaHat {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} (hΛ : Λᵀ = Λ)
     (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det) {s2f rf : (J × T → ℝ) → ℝ}
     (hs2 : Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) s2f σ2)
     (hr : Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) rf (σ2 * ρ))
-    (v : J → ℝ) (hv : ∑ j, v j = 1) (hv2 : ∑ j, v j ^ 2 ≠ 1) :
-    Matrix.of (fun p r =>
-      Pr[fun ω => CoreVector.correctedLambda v E.coef (noiseHat w U s2f rf E.X) ω p r]) = Λ := by
-  have hM := E.transpose_levelM h
-  have hE : ∀ {f θ}, Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) f θ →
-      Pr[fun ω => f (fun q => E.X q ω)] = θ := fun hf =>
-    (unbiasedMean_add_design hf hM).integral_eq E.X (fun y => b y.2) E.memLp E.mean E.cov
-  refine CoreVector.integral_correctedLambda E.coef b Λ (noiseN w U σ2 ρ) E.memLp_coef
-    (E.integral_coef h) (E.cov_coef h) v hv hv2 _ (fun j i p r => ?_) (fun j i p r => ?_)
-  · by_cases hji : j = i
-    · simpa only [noiseHat, hji, ite_true] using
-        (integrable_of_unbiasedMean hs2 E.memLp).mul_const _
-    · simpa only [noiseHat, hji, ite_false] using
-        (integrable_of_unbiasedMean hr E.memLp).mul_const _
-  · by_cases hji : j = i
-    · simp only [noiseHat, noiseN, hji, ite_true, integral_mul_const, hE hs2, mul_one]
-    · simp only [noiseHat, noiseN, hji, ite_false, integral_mul_const, hE hr]
+    (v : J → ℝ) (hv : ∑ j, v j = 1) (hv2 : ∑ j, v j ^ 2 ≠ 1) (p r : B) :
+    Core.UnbiasedMean (lineLevelCov w U σ2 ρ Λ) (blockDesign U * CoreVector.stack J B)
+      (fun X => lambdaHat w U v s2f rf X p r) (Λ p r) := by
+  have hM : (levelM (J := J) Λ)ᵀ = levelM Λ := by
+    ext x y
+    by_cases hxy : x.1 = y.1
+    · simp only [transpose_apply, levelM, hxy, ite_true]
+      rw [← transpose_apply Λ, hΛ]
+    · simp [transpose_apply, levelM, hxy, Ne.symm hxy]
+  have lift : ∀ {f θ}, Core.UnbiasedMean (lineCov w σ2 ρ) (blockDesign U) f θ →
+      Core.UnbiasedMean (lineLevelCov w U σ2 ρ Λ) (blockDesign U * CoreVector.stack J B) f θ :=
+    fun hf => (unbiasedMean_add_design hf hM).of_mul _
+  -- the noise estimates
+  have hN : ∀ j i, Core.UnbiasedMean (lineLevelCov w U σ2 ρ Λ)
+      (blockDesign U * CoreVector.stack J B) (fun X => noiseHat w U s2f rf X j i p r)
+      (noiseN w U σ2 ρ j i p r) := fun j i => by
+    by_cases hji : j = i
+    · refine ((lift hs2).const_mul
+        (∑ s, fitW w U j p s * fitW w U i r s / (√(w j s) * √(w i s)))).congr
+        (fun X => by simp only [noiseHat, hji, ite_true]; ring) ?_
+      simp only [noiseN, hji, ite_true, mul_one]; ring
+    · refine ((lift hr).const_mul
+        (∑ s, fitW w U j p s * fitW w U i r s / (√(w j s) * √(w i s)))).congr
+        (fun X => by simp only [noiseHat, hji, ite_false]; ring) ?_
+      simp only [noiseN, hji, ite_false]; ring
+  -- the spread of the fitted lines
+  have hS := Core.unbiasedMean_weighted_spread (lineLevelCov w U σ2 ρ Λ)
+    (blockDesign U * CoreVector.stack J B) v 1 hv one_ne_zero
+    (fun t => Core.cohortForm t (fitW w U t p)) (fun t => Core.cohortForm t (fitW w U t r))
+    (fun t s => by
+      rw [mulVec_sub, commonLine_transpose_fitW (h t), commonLine_transpose_fitW (h s), sub_self])
+  obtain ⟨A, hA⟩ : ∃ A : J → J → ℝ, ∀ t s, A t s = (if t = s then Λ p r else 0)
+      + noiseN w U σ2 ρ t s p r := ⟨_, fun _ _ => rfl⟩
+  have hb : ∀ t s, Core.bil (lineLevelCov w U σ2 ρ Λ) (Core.cohortForm t (fitW w U t p))
+      (Core.cohortForm s (fitW w U s r)) = A t s := fun t s => by rw [bil_fitW h, hA]
+  have hD : 1 - ∑ j, v j ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hv2)
+  refine (((hS.add ((Core.UnbiasedMean.sum univ fun j _ => (hN j j).const_mul (v j)).const_mul
+    (-1))).add (Core.UnbiasedMean.sum univ fun i _ => Core.UnbiasedMean.sum univ fun k _ =>
+      (hN i k).const_mul (v i * v k))).const_mul (1 - ∑ j, v j ^ 2)⁻¹).congr (fun X => ?_) ?_
+  · simp only [lambdaHat, CoreVector.correctedLambda, CoreVector.spread, Matrix.smul_apply,
+      Matrix.add_apply, Matrix.sub_apply, Matrix.sum_apply, smul_eq_mul, Matrix.of_apply,
+      Core.sum_cohortForm_mul, coef, div_one]
+    ring
+  · simp only [Core.bil_sub_sub, hb]
+    have e1 : ∑ t, ∑ s, v t * v s * (A t t - A t s - A s t + A s s)
+        = 2 * (∑ t, v t * A t t - ∑ t, ∑ s, v t * v s * A t s) := by
+      have a1 : ∑ t, ∑ s, v t * v s * A t t = ∑ t, v t * A t t := by
+        refine sum_congr rfl fun t _ => ?_
+        simp only [mul_comm (v t), mul_assoc, ← sum_mul, hv, one_mul]
+      have a2 : ∑ t, ∑ s, v t * v s * A s s = ∑ t, v t * A t t := by
+        rw [sum_comm]; simpa only [mul_comm (v _) (v _)] using a1
+      have a3 : ∑ t, ∑ s, v t * v s * A s t = ∑ t, ∑ s, v t * v s * A t s := by
+        rw [sum_comm]; simp only [mul_comm (v _) (v _)]
+      simp only [mul_add, mul_sub, sum_add_distrib, sum_sub_distrib, a1, a2, a3]
+      ring
+    have e2 : ∑ t, v t * A t t = Λ p r + ∑ j, v j * noiseN w U σ2 ρ j j p r := by
+      simp only [hA, ite_true, mul_add, sum_add_distrib, ← sum_mul, hv, one_mul]
+    have e3 : ∑ t, ∑ s, v t * v s * A t s = (∑ j, v j ^ 2) * Λ p r
+        + ∑ i, ∑ k, v i * v k * noiseN w U σ2 ρ i k p r := by
+      simp only [hA, mul_add, sum_add_distrib, mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true,
+        sum_mul, sq]
+    rw [e1, e2, e3]
+    field_simp
+    ring
 
 /-- **The pooled fit, end to end**: with the pooled `ŝ²` (`s2Pool`) and the pooled `ρ̂ŝ²` with
 SUR divisors (`rhoS2Pool`) in `N̂`, the corrected `Λ̂` of the cohort lines is unbiased for any
-volumes, designs and distribution with these moments (`p < T`, `J ≥ 2`, nonzero traces). -/
-theorem integral_correctedLambda_pooled {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} {b : B → ℝ}
-    {Pr : Measure Ω} [IsProbabilityMeasure Pr] (E : LineData w U σ2 ρ Λ b Pr)
+volumes and designs (`p < T`, `J ≥ 2`, nonzero traces). -/
+theorem unbiasedMean_lambdaHat_pooled {σ2 ρ : ℝ} {Λ : Matrix B B ℝ} (hΛ : Λᵀ = Λ)
     (hw : ∀ j t, 0 < w j t) (h : ∀ j, IsUnit ((white w U j)ᵀ * white w U j).det)
     (hT : Fintype.card B < Fintype.card T) (hJ : 1 < Fintype.card J)
     (htr : ∀ i j : J, i ≠ j →
       trace (((1 : Matrix T T ℝ) - hat w U i) * ((1 : Matrix T T ℝ) - hat w U j)) ≠ 0)
-    (v : J → ℝ) (hv : ∑ j, v j = 1) (hv2 : ∑ j, v j ^ 2 ≠ 1) :
-    Matrix.of (fun p r => Pr[fun ω => CoreVector.correctedLambda v E.coef
-      (noiseHat w U (s2Pool w U) (rhoS2Pool w U) E.X) ω p r]) = Λ := by
+    (v : J → ℝ) (hv : ∑ j, v j = 1) (hv2 : ∑ j, v j ^ 2 ≠ 1) (p r : B) :
+    Core.UnbiasedMean (lineLevelCov w U σ2 ρ Λ) (blockDesign U * CoreVector.stack J B)
+      (fun X => lambdaHat w U v (s2Pool w U) (rhoS2Pool w U) X p r) (Λ p r) := by
   have : Nonempty J := Fintype.card_pos_iff.1 (by omega)
-  exact integral_correctedLambda_lines E h (unbiasedMean_s2Pool σ2 ρ hw h hT)
-    (unbiasedMean_rhoS2Pool σ2 ρ hw h hJ htr) v hv hv2
+  exact unbiasedMean_lambdaHat hΛ h (unbiasedMean_s2Pool σ2 ρ hw h hT)
+    (unbiasedMean_rhoS2Pool σ2 ρ hw h hJ htr) v hv hv2 p r
 
 end Credibility.LineResiduals

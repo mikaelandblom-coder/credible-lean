@@ -937,68 +937,73 @@ severity) are such predictors, and so is the matrix blend.
 % Lean: Credibility/LineResidualsMoments.lean
 
 \begin{definition}[Cohort lines with random coefficients]\label{def:LRM_data}
-  \lean{Credibility.LineResiduals.levelM, Credibility.LineResiduals.LineData,
+  \lean{Credibility.LineResiduals.levelM, Credibility.LineResiduals.lineLevelCov,
         Credibility.LineResiduals.fitW, Credibility.LineResiduals.noiseN,
-        Credibility.LineResiduals.LineData.coef, Credibility.LineResiduals.noiseHat}
+        Credibility.LineResiduals.coef, Credibility.LineResiduals.noiseHat,
+        Credibility.LineResiduals.lambdaHat}
   \leanok
-  \uses{def:LR_fit}
-  On a probability space: square-integrable cells with $\mathbb EX_{jt} = (U_jb)_t$ and
-  $\cov(X_{jt}, X_{is}) = \delta_{ts}\sigma^2c_{ij}/\sqrt{w_{jt}w_{it}} + \delta_{ij}(U_j\Lambda U_j^\top)_{ts}$:
-  each line varies around a common $b$ with covariance $\Lambda$, independently across cohorts
-  and of the noise. No distribution is assumed. The fitted lines are $\hat\beta_j = G_jX_j$ with
+  \uses{def:LR_fit, def:CV_correctedLambda}
+  The cell table
+  $C_{(j,t),(i,s)} = \delta_{ts}\sigma^2c_{ij}/\sqrt{w_{jt}w_{it}} + \delta_{ij}(U_j\Lambda U_j^\top)_{ts}$,
+  i.e.\ $C = \text{lineCov} + D(I \otimes \Lambda)D^\top$, with means $\mathbb EX_{jt} = (U_jb)_t$
+  (the common-line design): each line varies around a common $b$ with covariance $\Lambda$,
+  independently across cohorts and of the noise. The fitted lines are $\hat\beta_j = G_jX_j$ with
   $G_j = (V_j^\top V_j)^{-1}V_j^\top W_j^{1/2}$; the noise covariance of the fit is
   $N_{ji} = \sigma^2c_{ji}G_jW_j^{-1/2}W_i^{-1/2}G_i^\top$, and $\hat N$ is $N$ with
-  $\sigma^2$, $\sigma^2\rho$ replaced by residual estimates.
+  $\sigma^2$, $\sigma^2\rho$ replaced by residual estimates. $\hat\Lambda$ is the corrected moment
+  (Definition~\ref{def:CV_correctedLambda}) of the $\hat\beta_j$ with $\hat N$, a function of the data.
 \end{definition}
 
 \begin{lemma}[The fit]\label{lem:LRM_basic}
   \lean{Credibility.LineResiduals.fitW_mul, Credibility.LineResiduals.design_levelM_apply,
-        Credibility.LineResiduals.LineData.memLp_coef,
-        Credibility.LineResiduals.integrable_of_unbiasedMean}
+        Credibility.LineResiduals.commonLine_apply,
+        Credibility.LineResiduals.commonLine_transpose_fitW}
   \leanok
-  \uses{def:LRM_data, def:core_unbiased_mean}
-  $G_jU_j = I$; the level part of the table is $D(I \otimes \Lambda)D^\top$; the fitted lines are
-  square integrable, and so is any quadratic form of the cells.
+  \uses{def:LRM_data, def:CV_glsW, thm:core_cohort_res}
+  $G_jU_j = I$; the level part of the table is $D(I \otimes \Lambda)D^\top$; the common-line design
+  is $(j, t) \mapsto U_j[t, \cdot]$, and coefficient $p$ of every cohort's fit sees it as $b_p$.
 \end{lemma}
 \begin{proof}
   \leanok
   $G_jU_j = (V_j^\top V_j)^{-1}V_j^\top V_j$.
 \end{proof}
 
-\begin{theorem}[Moments of the fitted lines]\label{thm:LRM_coef}
-  \lean{Credibility.LineResiduals.LineData.integral_coef,
-        Credibility.LineResiduals.LineData.cov_coef,
-        Credibility.LineResiduals.LineData.transpose_levelM}
+\begin{theorem}[Second moments of the fitted lines]\label{thm:LRM_coef}
+  \lean{Credibility.LineResiduals.bil_fitW}
   \leanok
-  \uses{def:LRM_data}
-  $\mathbb E\hat\beta_j = b$ and $\cov(\hat\beta_{jp}, \hat\beta_{ir}) = \delta_{ji}\Lambda_{pr} + (N_{ji})_{pr}$,
-  for every distribution with these moments; in particular $\Lambda$ is symmetric.
+  \uses{def:LRM_data, thm:core_weighted_spread}
+  Against the table $C$, coefficient $p$ of cohort $j$'s fit and coefficient $r$ of cohort $i$'s
+  have covariance $\delta_{ji}\Lambda_{pr} + (N_{ji})_{pr}$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:LRM_basic}
+  \uses{lem:LRM_basic, thm:core_cohort_res}
   Bilinearity; the noise part keeps the same period only, the level part is
   $G_jU_j\Lambda U_j^\top G_j^\top = \Lambda$ (Lemma~\ref{lem:LRM_basic}).
 \end{proof}
 
 \begin{theorem}[The corrected $\hat\Lambda$ of the cohort lines is unbiased]\label{thm:LRM_corrected}
-  \lean{Credibility.LineResiduals.integral_correctedLambda_lines,
-        Credibility.LineResiduals.integral_correctedLambda_pooled}
+  \lean{Credibility.LineResiduals.unbiasedMean_lambdaHat,
+        Credibility.LineResiduals.unbiasedMean_lambdaHat_pooled}
   \leanok
-  \uses{def:LRM_data, def:CV_correctedLambda}
+  \uses{def:LRM_data, def:core_unbiased_mean}
   With $\hat N$ built from any residual forms unbiased for $\sigma^2$ and $\sigma^2\rho$ for every
-  fixed line, the corrected moment $\hat\Lambda$ of the fitted lines
-  (Definition~\ref{def:CV_correctedLambda}) has $\mathbb E\hat\Lambda = \Lambda$; in particular with
-  the pooled estimators of Theorem~\ref{thm:LR_pool}, for any volumes, designs and distribution.
+  fixed line, and $\Lambda$ symmetric, each entry of the corrected moment $\hat\Lambda$ of the fitted
+  lines is an unbiased quadratic form for $\Lambda_{pr}$ under the table $C$ and the common-line
+  design; in particular with the pooled estimators of Theorem~\ref{thm:LR_pool}, for any volumes
+  and designs. By Theorem~\ref{thm:core_integral_quad_mean}, $\mathbb E\hat\Lambda = \Lambda$ for
+  every distribution with these moments.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:unbiased_add_design, thm:LRM_coef, lem:LRM_basic, thm:CV_correctedLambda,
-        thm:LR_pool, thm:core_integral_quad_mean}
+  \uses{thm:unbiased_add_design, thm:LRM_coef, lem:LRM_basic, thm:core_weighted_spread,
+        thm:core_unbiased_mean, thm:LR_pool}
   The random lines add $D(I \otimes \Lambda)D^\top$ to the table, which does not move a form
-  unbiased for every fixed line (Theorem~\ref{thm:unbiased_add_design}); so
-  $\mathbb E\hat N = N$. With Theorem~\ref{thm:LRM_coef} this is
-  Theorem~\ref{thm:CV_correctedLambda}.
+  unbiased for every fixed line (Theorem~\ref{thm:unbiased_add_design}), nor does the coarser
+  common-line design; so $\hat N$ is unbiased for $N$. The spread of the fitted lines is a weighted
+  sum of squares of linear estimates sharing the estimand $b$ (Theorem~\ref{thm:core_weighted_spread}),
+  with mean $(1 - \sum_j\omega_j^2)\Lambda + \sum_j\omega_jN_{jj} - \sum_{i,k}\omega_i\omega_kN_{ik}$
+  by Theorem~\ref{thm:LRM_coef}; the correction removes the $N$ terms.
 \end{proof}
 
 \section*{Frequency $\times$ severity with a factor table per component (card data, Step 6)}

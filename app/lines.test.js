@@ -32,7 +32,7 @@ test('ŝ², ρ̂ŝ² (SUR divisors) and the corrected Λ̂ are unbiased for uneq
   }
   close(s2, w.sigma2, 0.02, 'E ŝ² = σ² (unbiasedMean_s2Pool)');
   assert.ok(Math.abs(rs - w.rho * w.sigma2) < 0.02, `E ρ̂ŝ² = ρσ² (unbiasedMean_rhoS2Pool): ${rs}`);
-  assert.ok(Math.abs(Lc[0][0] / w.Lam[0][0] - 1) < 0.06, `level variance corrected ${Lc[0][0]} vs ${w.Lam[0][0]} (integral_correctedLambda_pooled)`);
+  assert.ok(Math.abs(Lc[0][0] / w.Lam[0][0] - 1) < 0.06, `level variance corrected ${Lc[0][0]} vs ${w.Lam[0][0]} (unbiasedMean_lambdaHat_pooled)`);
   assert.ok(Math.abs(Lc[1][1] / w.Lam[1][1] - 1) < 0.25, `slope variance corrected ${Lc[1][1]} vs ${w.Lam[1][1]}`);
   assert.ok(Lu[0][0] < Lc[0][0] && Lu[1][1] < 0.5 * w.Lam[1][1], `shocks ignored: Λ̂ biased down, most for the slope (S67): ${Lu[0][0]}, ${Lu[1][1]}`);
 });

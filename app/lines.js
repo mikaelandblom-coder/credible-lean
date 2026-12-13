@@ -52,7 +52,7 @@
   /** Lean declarations the card links to (a Node test checks that each is proved). */
   const LEAN = {
     s2Pool: 'LineResiduals.unbiasedMean_s2Pool', rhoPool: 'LineResiduals.unbiasedMean_rhoS2Pool',
-    lambda: 'LineResiduals.integral_correctedLambda_pooled', spread: 'CoreVector.integral_spread',
+    lambda: 'LineResiduals.unbiasedMean_lambdaHat_pooled', spread: 'CoreVector.integral_spread',
     forecast: 'CoreVector.VecEstimates.forecast_mse_optimal', forecastMse: 'CoreVector.VecEstimates.mse_forecast_blup',
     damping: 'Damping.bestTheta_optimal',
   };
@@ -150,7 +150,7 @@
   }
 
   /**
-   * The corrected moment Λ̂ (CoreVector.integral_spread, LineResiduals.integral_correctedLambda_pooled), exposure
+   * The corrected moment Λ̂ (CoreVector.integral_spread, LineResiduals.unbiasedMean_lambdaHat_pooled), exposure
    * weights ωⱼ = wⱼ* / w**: Λ̂ = (Σⱼ ωⱼeⱼeⱼᵀ − Σⱼ ωⱼN̂ⱼⱼ + Σᵢ Σₖ ωᵢωₖN̂ᵢₖ)/(1 − Σω²), eⱼ = β̂ⱼ − Σωβ̂; with N̂ block
    * diagonal it is S66's estimator. Cs = Σⱼ ωⱼeⱼeⱼᵀ/(1 − Σω²), the spread of the fitted lines.
    */

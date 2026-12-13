@@ -1052,7 +1052,7 @@ weighted lines of `p` coefficients, so `ŝ²` (divisor `T − p`) is unbiased fo
 `ρ̂ŝ²` (divisor `T − 2`) exactly when the hat matrices agree, as in S67's world (`wⱼₜ = wⱼ·1.05ᵗ`,
 `hat_eq_of_shape`). There `N̂` is linear in `ŝ²` and `ρ̂ŝ²`, so `E N̂ = N` and the corrected `Λ̂` is
 unbiased: composed with random lines in `LineResidualsMoments.lean`
-(`integral_correctedLambda_lines`; pooled SUR version `integral_correctedLambda_pooled`). With unequal shapes S67's `ρ̂` is biased towards 0; the
+(`unbiasedMean_lambdaHat`; pooled SUR version `unbiasedMean_lambdaHat_pooled`). With unequal shapes S67's `ρ̂` is biased towards 0; the
 divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`) fixes it.
 
 ### The winner's curse of merging a pair (2026-11-27, `studies/runs/pretest-merge.js`, Finding 43)

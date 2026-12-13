@@ -341,6 +341,18 @@ was read as "every existing theorem is frozen".
   own definition (`Qᵢⱼ/(Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ)` is eq. (39) as printed; the Core's has `nᵢⱼ`). Still
   twins, not in this step: `Model.quad` (`Expectation.lean`) beside `Core.quad`, and the `Unequal`
   estimators beside `Model`'s (`toUnequal_sigRhoHat`, `toUnequal_sqrtSum`).
+  *Status 2026-12-13, lines on data:* `LineResidualsMoments` has no random variables left. `coef`,
+  `noiseHat`, `lambdaHat` (`CoreVector.correctedLambda` at the data) are functions of the data
+  vector; `unbiasedMean_lambdaHat` / `_pooled` say each entry of `Λ̂` is `Core.UnbiasedMean` for
+  `Λₚᵣ` under `lineLevelCov = lineCov + D(I ⊗ Λ)Dᵀ` and the common-line design `D·stack` (not
+  `blockDesign U` alone: with a free line per cohort the spread is not unbiased for `Λ`); the spread
+  is `Core.unbiasedMean_weighted_spread`, its covariance `bil_fitW`. New hypothesis `Λᵀ = Λ` (the RV
+  form derived it from the covariances; needed by `unbiasedMean_add_design`). Deleted: `LineData`
+  and its `coef`, `memLp_coef`, `integral_coef`, `cov_coef`, `transpose_levelM`,
+  `integrable_of_unbiasedMean`, `integral_correctedLambda_lines` / `_pooled`. Kept:
+  `CoreVector.integral_correctedLambda` (any vector estimates, any `N̂`; handbook `res:vecSpread`),
+  now with no Lean caller. `LineResidualsMoments` 215 → 228 lines (the spread's mean is now computed
+  at table level, 2 theorems fewer). Twin left: `LineResiduals.cohortForm` beside `Core.cohortForm`.
 - **U2–U3** as in §3, with §5's rules: the per-file optimum proofs of the blend, balance,
   layers and Benktander are replaced by the general restricted-class theorem, not kept beside it.
 - **U5** (folders) can move earlier: once names and namespaces may change, it is one mechanical
