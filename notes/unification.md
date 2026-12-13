@@ -79,9 +79,8 @@ Full per-step paragraphs (file lists, measurements, dead ends) are in git histor
 - **U5. Folders by part**: done, `aa89030` (`Models/ Core/ Moments/ Fitting/ Price/ Selection/
   Distribution/ Reserving/ ForMathlib/`; module paths changed, declaration names did not; the next
   release is a major version; optional story-name renames, e.g. `CutCurse`, left to the owner).
-- **U6. Blueprint and documents by part**: open (Default, Sonnet): group the blueprint's chapters
-  under seven `\part`s in the order of §2; check the paper's §8 "Extensions" against parts A and B,
-  mismatches to `paper/outline.md` Pending.
+- **U6. Blueprint and documents by part**: done 2026-12-13 (Default): `content.tex` groups the chapters
+  under `\part` A–G (E has no chapter yet); the paper's §8 mismatches are in `paper/outline.md` Pending.
 
 
 ## 5. Review after U0–U1: health over compatibility (owner, 2026-12-12)

@@ -7,29 +7,66 @@
 % \leanok on a statement: stated in Lean. \leanok in a proof: proved,
 % no sorry. Keep in sync with PROGRESS.md (scripts/blueprint_check.py).
 %
-% One file per chapter in chapters/, in reading order.
+% One file per chapter in chapters/. Chapters are grouped under seven parts A--G
+% (notes/unification.md section 2; chapter -> part by its main Lean files, notes/layout.md);
+% file numbers are historical and do not follow the part order.
 
 \input{chapters/00-intro}
-\input{chapters/01-blend}
+
+\part{A. Models}
+
+Which covariance $K$ and target covariance $\ell$, and why $K \succ 0$.
+
 \input{chapters/02-model}
-\input{chapters/03-weights}
-\input{chapters/04-bs}
-\input{chapters/05-two}
-\input{chapters/06-estimation}
-\input{chapters/07-balance}
-\input{chapters/08-merging}
 \input{chapters/09-unequal}
-\input{chapters/10-moments}
 \input{chapters/11-trend}
 \input{chapters/12-shock}
 \input{chapters/13-factor}
-\input{chapters/14-corevector}
-\input{chapters/15-offdiag}
-\input{chapters/16-coneproj}
 \input{chapters/17-hierarchical}
 \input{chapters/18-crossed}
-\input{chapters/19-kmeans}
-\input{chapters/20-cumulants}
-\input{chapters/21-selection}
-\input{chapters/22-reserving}
 \input{chapters/23-kalman}
+
+\part{B. Best rule and restricted rules}
+
+The best unbiased weights $d^*$ and the price of a smaller class (blend, ignoring correlation, balance, merging).
+
+\input{chapters/01-blend}
+\input{chapters/03-weights}
+\input{chapters/04-bs}
+\input{chapters/05-two}
+\input{chapters/07-balance}
+\input{chapters/08-merging}
+\input{chapters/14-corevector}
+\input{chapters/19-kmeans}
+\input{chapters/22-reserving}
+
+\part{C. The moments are real}
+
+$K$ and $\ell$ are the true covariances of any random variables with those moments.
+
+\input{chapters/10-moments}
+
+\part{D. Fitting $K$}
+
+Unbiased quadratic estimators and valid (positive semidefinite) estimates.
+
+\input{chapters/06-estimation}
+\input{chapters/15-offdiag}
+\input{chapters/16-coneproj}
+
+\part{E. The price of fitting}
+
+Plug-in estimates against the true moments. No chapter yet: these results (\texttt{Credibility/Price/}) are in Lean and the paper, not yet in this ledger.
+
+
+\part{F. Choosing from the data}
+
+Selection of cohorts or cuts, and held-out scores.
+
+\input{chapters/21-selection}
+
+\part{G. Beyond second moments}
+
+Cumulants, variance functions and the optional distribution layer.
+
+\input{chapters/20-cumulants}
