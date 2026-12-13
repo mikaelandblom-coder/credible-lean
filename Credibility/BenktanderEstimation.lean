@@ -57,7 +57,7 @@ theorem henderson_plugIn_unbiased {ι : Type*} [Fintype ι] {Q V : L → Matrix 
       (henderson_unbiased hQ hH θ l).const_mul (a i * V l (x i) (y i)))).congr
     (fun X => ?_) ?_ <;>
   · refine sum_congr rfl fun i _ => ?_
-    simp only [linTable, mul_sum]
+    simp only [Core.linCov, mul_sum]
     exact sum_congr rfl fun l _ => by ring
 
 /-- **Henderson III reads only the cells its forms touch**: if every `Qₖ` vanishes outside the
@@ -73,7 +73,8 @@ theorem henderson_eq_of_support {Q V : L → Matrix (J × T) (J × T) ℝ} {obs 
     by_cases hxy : obs x ∧ obs y
     · rw [hX x hxy.1, hX y hxy.2]
     · simp [hQ k x y hxy]
-  simp only [henderson, h]
+  show (hendersonMat Q V)⁻¹ *ᵥ (fun k => quad (Q k) X) = (hendersonMat Q V)⁻¹ *ᵥ fun k => quad (Q k) X'
+  rw [h]
 
 /-- **A dependence on the observed cells makes every system on them singular**: if every `Qₖ`
 vanishes outside the observed cells and some `c ≠ 0` has `Σₗ cₗVₗ = 0` there, then `Hc = 0`.

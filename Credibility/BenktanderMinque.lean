@@ -58,7 +58,7 @@ lemma sum_smul_obsPoolBasis_apply (Γ₀ : Matrix T T ℝ) (ℓ : J → ℝ) (w 
     (θ : Fin 4 → ℝ) (x y : {x // obs x} × Unit) :
     (∑ k, θ k • obsPoolBasis obs Γ₀ ℓ w k) x y
       = Model.linTable (poolBasis Γ₀ ℓ w) θ x.1.1 y.1.1 := by
-  simp [Matrix.sum_apply, obsPoolBasis, obsTable, Model.linTable]
+  simp [Matrix.sum_apply, obsPoolBasis, obsTable, Core.linCov]
 
 omit [Fintype J] [Fintype T] [DecidablePred obs] in
 /-- The pooled basis is symmetric when the shape is. -/

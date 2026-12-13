@@ -70,18 +70,18 @@ section Henderson
 variable {J T L B : Type*} [Fintype J] [Fintype T] [Fintype L] [DecidableEq L] [Fintype B]
 
 /-- A covariance table linear in parameters `θ`: `Σₗ θₗVₗ`. -/
-def linTable (V : L → Matrix (J × T) (J × T) ℝ) (θ : L → ℝ) : J × T → J × T → ℝ :=
-  fun p q => ∑ l, θ l * V l p q
+abbrev linTable (V : L → Matrix (J × T) (J × T) ℝ) (θ : L → ℝ) : J × T → J × T → ℝ :=
+  Core.linCov V θ
 
 /-- The Henderson III system for forms `Qₖ`: `Hₖₗ = Σₚq (Qₖ)ₚq(Vₗ)ₚq`, so that
 `E quad Qₖ = (Hθ)ₖ` when the forms annihilate the design. -/
-def hendersonMat (Q V : L → Matrix (J × T) (J × T) ℝ) : Matrix L L ℝ :=
-  of fun k l => ∑ p, ∑ q, Q k p q * V l p q
+abbrev hendersonMat (Q V : L → Matrix (J × T) (J × T) ℝ) : Matrix L L ℝ :=
+  Core.hendersonMat Q V
 
 /-- **Henderson III**: equate the forms to their expectations and solve,
 `θ̂ = H⁻¹(quad Qₖ X)ₖ`. -/
-noncomputable def henderson (Q V : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) : L → ℝ :=
-  (hendersonMat Q V)⁻¹ *ᵥ fun k => quad (Q k) X
+noncomputable abbrev henderson (Q V : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) : L → ℝ :=
+  Core.henderson Q V X
 
 omit [DecidableEq L] in
 /-- A form is linear in its matrix: `quad (Σₖ cₖQₖ) = Σₖ cₖ quad Qₖ`. -/
@@ -106,26 +106,14 @@ lemma quad_design_eq_zero {D : Matrix (J × T) B ℝ} {Q : Matrix (J × T) (J ×
     (hQ : Q * D = 0) (β : B → ℝ) : quad Q (D *ᵥ β) = 0 :=
   Core.quad_design_eq_zero hQ β
 
-omit [Fintype J] [Fintype T] [DecidableEq L] in
-/-- The table `Σₗ θₗVₗ` is the Core's `Core.linCov`. -/
-lemma linTable_eq_linCov (V : L → Matrix (J × T) (J × T) ℝ) (θ : L → ℝ) :
-    linTable V θ = Core.linCov V θ :=
-  rfl
-
-/-- Henderson III on the table is the Core's `Core.henderson`. -/
-lemma henderson_eq_core (Q V : L → Matrix (J × T) (J × T) ℝ) (X : J × T → ℝ) :
-    henderson Q V X = Core.henderson Q V X :=
-  rfl
-
 /-- **Henderson III is unbiased** (Henderson 1953; Searle, Casella & McCulloch 1992, ch. 5):
 for a table linear in its parameters, invariant forms (`QₖD = 0`) and a nonsingular system
 `H`, every `θ̂ₗ` is unbiased for `θₗ`, for every `θ` and every fixed effect `β`. The
 estimator is a quadratic form, distribution-free; it need not be nonnegative. -/
 theorem henderson_unbiased {Q V : L → Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
     (hQ : ∀ k, Q k * D = 0) (hH : IsUnit (hendersonMat Q V).det) (θ : L → ℝ) (l : L) :
-    Core.UnbiasedMean (linTable V θ) D (fun X => henderson Q V X l) (θ l) := by
-  simpa [linTable_eq_linCov, henderson_eq_core] using
-    Core.henderson_unbiased hQ hH θ l
+    Core.UnbiasedMean (linTable V θ) D (fun X => henderson Q V X l) (θ l) :=
+  Core.henderson_unbiased hQ hH θ l
 
 
 /-! #### When is the system nonsingular? -/
@@ -135,7 +123,7 @@ omit [DecidableEq L] in
 lemma hendersonMat_mulVec (Q V : L → Matrix (J × T) (J × T) ℝ) (c : L → ℝ) :
     hendersonMat Q V *ᵥ c = fun k => ∑ p, ∑ q, Q k p q * linTable V c p q := by
   funext k
-  simp only [mulVec, dotProduct, hendersonMat, of_apply, linTable, mul_sum, sum_mul]
+  simp only [mulVec, dotProduct, Core.hendersonMat, of_apply, Core.linCov, mul_sum, sum_mul]
   rw [sum_comm]
   refine sum_congr rfl fun p _ => ?_
   rw [sum_comm]
@@ -160,7 +148,7 @@ omit [Fintype J] [Fintype T] in
 /-- `Σₖ (eₗ' - a eₗ)ₖVₖ = Vₗ' - aVₗ`, entry by entry. -/
 lemma linTable_single_sub (V : L → Matrix (J × T) (J × T) ℝ) (l l' : L) (a : ℝ) (p q : J × T) :
     linTable V (Pi.single l' 1 - Pi.single l a) p q = V l' p q - a * V l p q := by
-  simp only [linTable, Pi.sub_apply, sub_mul, sum_sub_distrib, Pi.single_apply, ite_mul,
+  simp only [Core.linCov, Pi.sub_apply, sub_mul, sum_sub_distrib, Pi.single_apply, ite_mul,
     one_mul, zero_mul, sum_ite_eq', mem_univ, ite_true]
 
 /-- **Two proportional basis tables make the system singular**: `V l' = a • V l`, `l ≠ l'`. -/
@@ -181,7 +169,7 @@ lemma dotProduct_hendersonMat (Q V : L → Matrix (J × T) (J × T) ℝ) (c : L 
   refine sum_congr rfl fun p _ => ?_
   rw [sum_comm]
   refine sum_congr rfl fun q _ => ?_
-  simp only [linTable, sum_mul]
+  simp only [Core.linCov, sum_mul]
   exact sum_congr rfl fun l _ => by ring
 
 omit [DecidableEq L] in
@@ -249,7 +237,7 @@ theorem hendersonMat_det_eq_zero_of_design {Q V : L → Matrix (J × T) (J × T)
     {D : Matrix (J × T) B ℝ} (hQ : ∀ k, Q k * D = 0) {l : L} (N : Matrix B B ℝ)
     (hV : V l = D * N * Dᵀ) : (hendersonMat Q V).det = 0 := by
   refine det_eq_zero_of_column_eq_zero l fun k => ?_
-  simp only [hendersonMat, of_apply]
+  simp only [Core.hendersonMat, of_apply]
   rw [hV]
   exact sum_mul_mul_transpose_eq_zero (hQ k) _
 
@@ -337,11 +325,11 @@ theorem minque_det_ne_zero_iff {W : Matrix (J × T) (J × T) ℝ} (hW : W.PosDef
   have hRt : Rᵀ = R := minqueR_transpose hWt D
   have hRWR : R * W * R = R := minqueR_mul_mul hWu hD
   have hlin : ∀ c : L → ℝ, linTable V c = ∑ k, c k • V k := fun c => by
-    funext p q; simp [linTable, Matrix.sum_apply]
+    funext p q; simp [Core.linCov, Matrix.sum_apply]
   have hlinQ : ∀ c : L → ℝ, linTable (minqueForms W D V) c = R * (∑ k, c k • V k) * R :=
     fun c => by
       funext p q
-      simp only [linTable, minqueForms, ← hR]
+      simp only [Core.linCov, minqueForms, ← hR]
       rw [Matrix.mul_sum, Matrix.sum_mul, Matrix.sum_apply]
       exact sum_congr rfl fun k _ => by
         rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul]
@@ -578,7 +566,9 @@ pointwise, so for every noise law. -/
 theorem henderson_add_mulVec {Q V : L → Matrix (J × T) (J × T) ℝ} {D : Matrix (J × T) B ℝ}
     (h1 : ∀ k, Q k * D = 0) (h2 : ∀ k, Dᵀ * Q k = 0) (X : J × T → ℝ) (β : B → ℝ) :
     henderson Q V (X + D *ᵥ β) = henderson Q V X := by
-  simp only [henderson, quad_add_mulVec_of_invariant (h1 _) (h2 _)]
+  show (hendersonMat Q V)⁻¹ *ᵥ (fun k => quad (Q k) (X + D *ᵥ β))
+    = (hendersonMat Q V)⁻¹ *ᵥ fun k => quad (Q k) X
+  simp only [quad_add_mulVec_of_invariant (h1 _) (h2 _)]
 
 /-- **MINQUE estimates do not depend on the fixed effects** (Finding 80, T1). -/
 theorem henderson_minque_add_mulVec {W : Matrix (J × T) (J × T) ℝ} (hWt : Wᵀ = W)
@@ -631,7 +621,7 @@ theorem shapeTable_eq_linTable (Γ₀ : Matrix T T ℝ) (w : J → T → ℝ) (A
     (s2 : J → ℝ) (τ2 : ℝ) :
     shapeTable Γ₀ w A C s2 τ2 = Model.linTable (shapeBasis Γ₀ w) (shapePar A C s2 τ2) := by
   funext p q
-  simp only [Model.linTable, Fintype.sum_sum_type, shapePar, Sum.elim_inl, Sum.elim_inr,
+  simp only [Core.linCov, Fintype.sum_sum_type, shapePar, Sum.elim_inl, Sum.elim_inr,
     shapeBasis, mul_ite, mul_zero, sum_ite_eq, mem_univ, ite_true, Fintype.sum_unique,
     shapeTable]
   by_cases ht : p.2 = q.2 <;> by_cases hj : p.1 = q.1 <;> simp [ht, hj, div_eq_mul_inv]
@@ -911,7 +901,7 @@ theorem exists_independent_singular :
     fun Q hQ => Model.hendersonMat_det_eq_zero_of_design (l := false) hQ 1 ?_⟩
   · have h0 := congrFun (congrFun hc ((), 0)) ((), 1)
     have h1 := congrFun (congrFun hc ((), 0)) ((), 0)
-    simp [Model.linTable] at h0 h1
+    simp [Core.linCov] at h0 h1
     funext b
     cases b
     · simpa using h0
@@ -1142,7 +1132,7 @@ theorem henderson_season_unbiased {Mo : Type*} [Fintype Mo] [DecidableEq Mo]
     funext p q
     have hl : Model.linTable (seasonBasis Γ₀ w) (Sum.elim A (Sum.elim C s2)) p q
         = (∑ k, Sum.elim A (Sum.elim C s2) k • seasonBasis Γ₀ w k) p q := by
-      simp [Model.linTable, Matrix.sum_apply]
+      simp [Core.linCov, Matrix.sum_apply]
     rw [hl, sum_smul_seasonBasis_apply]
     simp only [shapeTable, shapeBasis, Sum.elim_inl, Sum.elim_inr]
     change _ = _ + τ2 * (if p.1 = q.1 then 1 else 0)
@@ -1217,7 +1207,7 @@ theorem shapeTableG_eq_linTable (Γ₀ G₀ : Matrix T T ℝ) (w : J → T → �
       = Model.linTable (shapeBasisG Γ₀ G₀ w) (shapeParG A C s2 τ2 g) := by
   funext p q
   rw [shapeTableG, shapeTable_eq_linTable]
-  simp only [Model.linTable]
+  simp only [Core.linCov]
   conv_rhs => rw [Fintype.sum_sum_type]
   simp only [shapeBasisG, shapeParG, Sum.elim_inl, Sum.elim_inr]
   congr 1

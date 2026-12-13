@@ -52,7 +52,7 @@ lemma linTable_poolBasis [Fintype J] [Fintype T] (Γ₀ : Matrix T T ℝ) (ℓ :
     Model.linTable (poolBasis Γ₀ ℓ w) θ x y
       = θ 0 * (ℓ x.1 * ℓ y.1 * Γ₀ x.2 y.2) + θ 1 * (if x = y then 1 else 0)
         + θ 2 * (if x = y then 1 / w x.1 x.2 else 0) + θ 3 * (if x.1 = y.1 then 1 else 0) := by
-  simp only [Model.linTable, Fin.sum_univ_four, poolBasis]
+  simp only [Core.linCov, Fin.sum_univ_four, poolBasis]
   rfl
 
 variable [Fintype J] [Fintype T] (M : Factor J T)
