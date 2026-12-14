@@ -187,5 +187,48 @@ theorem cov_bfErr_level :
 
 end NoiseAdd
 
+section Level
+/-! ### Bornhuetter–Ferguson against the level (journal article, Prop 9.2)
+
+A chain-ladder ultimate `Û` of one row with level `μⱼ`, error `Û - μⱼ` of variance `v` and
+uncorrelated with `μⱼ`, `Var μⱼ = τ²`, prior `μ` known: `Û^BF = pÛ + (1 - p)μ`. -/
+variable {Uh L : Ω → ℝ} {p v τ2 : ℝ} (μ : ℝ) (hU : MemLp Uh 2 P) (hL : MemLp L 2 P)
+  (hv : Var[fun ω => Uh ω - L ω; P] = v) (hτ : Var[L; P] = τ2)
+  (hc : cov[fun ω => Uh ω - L ω, L; P] = 0)
+include hU hL hv hτ hc
+
+/-- The BF error as an affine combination of the chain-ladder error `Û - μⱼ` and the level. -/
+lemma bf_sub_level_eq :
+    (fun ω => p * Uh ω + (1 - p) * μ - L ω)
+      = fun ω => p * (Uh ω - L ω) + (-(1 - p)) * L ω + (1 - p) * μ := by
+  funext ω; ring
+
+/-- **The BF error is correlated with the level** (journal article, Prop 9.2(i)):
+`cov(Û^BF - μⱼ, μⱼ) = -(1 - p)τ²`. -/
+theorem cov_bf_sub_level :
+    cov[fun ω => p * Uh ω + (1 - p) * μ - L ω, L; P] = -(1 - p) * τ2 := by
+  have hE : MemLp (fun ω => Uh ω - L ω) 2 P := hU.sub hL
+  rw [bf_sub_level_eq μ hU hL hv hτ hc]
+  have key := covariance_affine_affine (P := P) hE hL p (-(1 - p)) ((1 - p) * μ) 0 1 0
+  beta_reduce at key
+  rw [show (fun ω => 0 * (Uh ω - L ω) + 1 * L ω + 0) = L by funext ω; ring] at key
+  rw [key, hc, hτ]; ring
+
+/-- **The variance of the BF error** (journal article, Prop 9.2(i)):
+`V_BF = Var(Û^BF - μⱼ) = p²v + (1 - p)²τ²`. -/
+theorem var_bf_sub_level :
+    Var[fun ω => p * Uh ω + (1 - p) * μ - L ω; P] = p ^ 2 * v + (1 - p) ^ 2 * τ2 := by
+  have hE : MemLp (fun ω => Uh ω - L ω) 2 P := hU.sub hL
+  rw [bf_sub_level_eq μ hU hL hv hτ hc]
+  have key := covariance_affine_affine (P := P) hE hL p (-(1 - p)) ((1 - p) * μ) p (-(1 - p))
+    ((1 - p) * μ)
+  beta_reduce at key
+  rw [← covariance_self (memLp_affine hE hL _ _ _).aestronglyMeasurable.aemeasurable]
+  beta_reduce
+  rw [key, hv, hc, hτ]
+  ring
+
+end Level
+
 end Benktander
 end Credibility

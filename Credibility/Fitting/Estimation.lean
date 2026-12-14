@@ -130,6 +130,42 @@ lemma toUnequal_den_ne [Nonempty T] (hw : ∀ j t, 0 < w j t) (hT : 2 ≤ Fintyp
     ∀ i j, (M.toUnequal.overlap i j).Nonempty → M.toUnequal.den w i j ≠ 0 := fun _ _ _ =>
   (M.toUnequal.den_pos_of_two_le w hw (by simpa [Unequal.overlap, toUnequal] using hT)).ne'
 
+variable {w} in
+omit [Fintype J] [DecidableEq J] in
+/-- **One period gives a zero denominator** (journal article, Thm 8.1): with equal histories and
+`T = 1`, `Dᵢⱼ = Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ = 0`, since `Dᵢⱼ Sᵢⱼ/(wᵢ*wⱼ*) = (1 - wᵢₜ/wᵢ*)(1 - wⱼₜ/wⱼ*)`
+(`Unequal.den_of_overlap_singleton`) and each cohort has all its volume in the one period. -/
+theorem toUnequal_den_eq_zero [Nonempty T] (hw : ∀ j t, 0 < w j t) (hT : Fintype.card T = 1)
+    (i j : J) : M.toUnequal.den w i j = 0 := by
+  obtain ⟨t, ht⟩ := Fintype.card_eq_one_iff.mp hT
+  have hu : (univ : Finset T) = {t} := eq_singleton_iff_unique_mem.2 ⟨mem_univ t, fun s _ => ht s⟩
+  have hO : M.toUnequal.overlap i j = {t} := by simp [Unequal.overlap, toUnequal, hu]
+  have h := M.toUnequal.den_of_overlap_singleton w hw hO
+  have hw1 : ∀ k, w k t / M.toUnequal.wtot w k = 1 := fun k => by
+    rw [div_eq_one_iff_eq (M.toUnequal.wtot_pos hw k).ne']
+    simp [Core.wtot, toUnequal, hu]
+  rw [hw1, hw1, sub_self, zero_mul, div_eq_zero_iff] at h
+  rcases h with h | h
+  · rcases mul_eq_zero.1 h with h | h
+    · exact h
+    · exact absurd h (by
+        simp only [Unequal.sqrtSum, Core.sqrtSum, toUnequal, inter_self, hu, sum_singleton]
+        exact (Real.sqrt_pos.mpr (mul_pos (hw i t) (hw j t))).ne')
+  · exact absurd h (mul_pos (M.toUnequal.wtot_pos hw i) (M.toUnequal.wtot_pos hw j)).ne'
+
+variable {w} in
+omit [Fintype J] [DecidableEq J] in
+/-- **For equal histories the condition on `Dᵢⱼ` is `T ≥ 2`** (journal article, Thm 8.1): the
+denominator `Sᵢⱼ + (T - 2)wᵢ*wⱼ*/Sᵢⱼ` is positive if and only if `T ≥ 2`. -/
+theorem toUnequal_den_pos_iff [Nonempty T] (hw : ∀ j t, 0 < w j t) (i j : J) :
+    0 < M.toUnequal.den w i j ↔ 2 ≤ Fintype.card T := by
+  refine ⟨fun h => ?_, fun hT =>
+    M.toUnequal.den_pos_of_two_le w hw (by simpa [Unequal.overlap, toUnequal] using hT)⟩
+  by_contra hT
+  have h1 : Fintype.card T = 1 := by have := Fintype.card_pos (α := T); omega
+  rw [M.toUnequal_den_eq_zero hw h1] at h
+  exact lt_irrefl 0 h
+
 variable {w} (sig : J → ℝ) (hw : ∀ j t, 0 < w j t) (hσ : ∀ j t, M.σ j t = sig j / √(w j t))
 include hw hσ
 

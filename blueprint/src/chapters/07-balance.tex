@@ -176,35 +176,38 @@ which is Bühlmann--Straub.
 \end{proof}
 
 \begin{theorem}[The best balanced correction (Wang--Fuller--Qu)]\label{thm:Core_bestCorrection}
-  \lean{Credibility.Core.sum_mul_bestCorrectionC, Credibility.Core.bestCorrection_optimal}
+  \lean{Credibility.Core.sum_mul_bestCorrectionC, Credibility.Core.correctionLoss_eq_bestCorrection_add,
+        Credibility.Core.bestCorrection_optimal, Credibility.Core.bestCorrection_unique}
   \leanok
-  \uses{def:Core_imbalance, lem:Blup_pythagoras}
+  \uses{def:Core_imbalance}
   Let $\varphi_j > 0$, $V > 0$ and some $u_j \ne 0$. Then
-  $\sum_j u_jc_j^* = 1$ (so $\theta^*$ is balanced), and among all balanced
-  corrections ($\sum_j u_jc_j = 1$) $c^*$ minimises the loss.
+  $\sum_j u_jc_j^* = 1$ (so $\theta^*$ is balanced), and for every balanced
+  correction ($\sum_j u_jc_j = 1$) the loss is $\mathcal L(c) = \mathcal L(c^*) + V\sum_j\varphi_j(c_j - c_j^*)^2$.
+  So $c^*$ is the unique best balanced correction.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Blup_pythagoras}
-  The loss is $\mathrm{mse}(c)$ for the metric $V\,\mathrm{diag}\,\varphi$ and target covariances
-  $-\varphi\kappa$, and the balance constraint is the design $X = u$. The first-order condition
-  $\varphi_j(\kappa_j + Vc_j^*) = \lambda u_j$ puts $Kc^* - \ell$ in the column space of $u$, so by
-  Lemma~\ref{lem:Blup_pythagoras} the loss of $c$ is the loss of $c^*$ plus
-  $V\sum_j\varphi_j(c_j - c_j^*)^2$.
+  The first-order condition $\varphi_j(\kappa_j + Vc_j^*) = \lambda u_j$ turns the cross term of
+  $\mathcal L(c) - \mathcal L(c^*)$ into $2\lambda\sum_ju_j(c_j - c_j^*) = 0$. (It is Pythagoras,
+  Lemma~\ref{lem:Blup_pythagoras}, for the metric $V\,\mathrm{diag}\,\varphi$, target covariances
+  $-\varphi\kappa$ and design $X = u$.)
 \end{proof}
 
 \begin{corollary}[The common shift]\label{cor:Core_commonShift}
-  \lean{Credibility.Core.commonShift_optimal}
+  \lean{Credibility.Core.commonShift_optimal, Credibility.Core.commonShift_excess,
+        Credibility.Core.commonShift_optimal_iff}
   \leanok
   \uses{thm:Core_bestCorrection}
-  If $\varphi = u$, $u_j > 0$, $V > 0$ and $\kappa_j = k$ for all $j$, the
-  common shift $c_j = 1/\sum_i u_i$, i.e.\ $\theta_j = \hmu_j^b + D/\sum_iu_i$, is
-  the best balanced correction.
+  Let $\varphi = u$, $u_j > 0$, $V > 0$ and $U = \sum_iu_i$. The common shift $c_j = 1/U$,
+  i.e.\ $\theta_j = \hmu_j^b + D/U$, loses against the best balanced correction exactly
+  $\frac1V\sum_ju_j(\kappa_j - \bar\kappa)^2$, $\bar\kappa = \sum_iu_i\kappa_i/U$. So it is the best
+  balanced correction if and only if $\kappa_j$ is the same for all $j$.
 \end{corollary}
 \begin{proof}
   \leanok
   \uses{thm:Core_bestCorrection}
-  Then $\lambda = (V + k\sum u)/\sum u$ and $c_j^* = (\lambda - k)/V = 1/\sum_i u_i$.
+  Then $\lambda = V/U + \bar\kappa$ and $c_j^* = (\lambda - \kappa_j)/V = 1/U + (\bar\kappa - \kappa_j)/V$;
+  apply the identity of Theorem~\ref{thm:Core_bestCorrection} to $c = 1/U$.
 \end{proof}
 
 \begin{lemma}[Independent cohorts: $\kappa = 0$]\label{lem:Core_imbalanceCov_diag}

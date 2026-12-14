@@ -1589,11 +1589,11 @@ Corollary~\ref{cor:balance-diag} &
   \ld{Core.balanced_iff_of_diag}; the classical balance of B\"uhlmann--Straub \ld{bs_balance} \\
 Theorem~\ref{thm:correction} (best correction) &
   \ld{Core.imbalanceWeight}, \ld{Core.imbalanceCov}, \ld{Core.correctionLoss}, \ld{Core.bestCorrectionC},
-  \ld{Core.sum_imbalanceWeight}, \ld{Core.sum_mul_bestCorrectionC}, \ld{Core.bestCorrection_optimal}. Paper only: the identity
-  $\mathcal L(\gamma) = \mathcal L(\gamma^*) + V\sum\varphi_j(\gamma_j - \gamma^*_j)^2$ and uniqueness (both inside the proof) \\
+  \ld{Core.sum_imbalanceWeight}, \ld{Core.sum_mul_bestCorrectionC}, \ld{Core.bestCorrection_optimal}; the identity
+  \ld{Core.correctionLoss_eq_bestCorrection_add}, uniqueness \ld{Core.bestCorrection_unique} \\
 Corollary~\ref{cor:shift} (common shift) &
-  \ld{Core.commonShift_optimal} (shift optimal when $\psi_j$ constant), \ld{Core.imbalanceCov_of_diag} ($\psi_j = 0$ without correlation).
-  The exact excess is not in these; see below. Paper only: the ``only if'' half (it needs the exact excess) \\
+  \ld{Core.commonShift_excess} (the exact excess), \ld{Core.commonShift_optimal_iff} (the ``if and only if''; the ``if'' half is
+  \ld{Core.commonShift_optimal}), \ld{Core.imbalanceCov_of_diag} ($\psi_j = 0$ without correlation) \\
 Theorem~\ref{thm:shift} (shift against the price) &
   \ld{Core.commonShift_le_add}, \ld{Core.imbalanceCov_eq_blendPrice_cov}, \ld{Core.sq_dotProduct_mulVec_le},
   \ld{Core.commonShift_le_add_blendPrice} \\
@@ -1604,7 +1604,9 @@ Theorem~\ref{thm:est} (unbiased estimators) &
   \ld{Unequal.tauHat_unbiasedMean}, \ld{Unequal.KHat_unbiasedMean}; the count and the denominators
   \ld{Unequal.count_self}, \ld{Unequal.den_pos_of_two_le}, \ld{Unequal.den_of_overlap_singleton};
   the diagonal \ld{Unequal.sigRhoHat_self}; equal histories \ld{Model.unbiased_dev}, \ld{Model.sigRhoHat_self}.
-  The Lean statements assume a nonvanishing denominator instead of $J \ge 2$. Paper only: ``iff $J \ge 2$'' and $T = 1 \Rightarrow D = 0$ \\
+  The Lean statements assume a nonvanishing denominator instead of $J \ge 2$; it is positive if and only if $J \ge 2$
+  (\ld{Unequal.wall_sub_pos_iff}). For equal histories $D_{ij} > 0$ if and only if $T \ge 2$ (\ld{Model.toUnequal_den_pos_iff}),
+  and $D_{ij} = 0$ for $T = 1$ (\ld{Model.toUnequal_den_eq_zero}) \\
 Proposition~\ref{prop:damped} (damping) &
   \ld{posDef_shrinkOffDiag}, and for the plug-in model \ld{Unequal.dampedK_posDef} \\
 \addlinespace
@@ -1614,8 +1616,8 @@ Proposition~\ref{prop:cl} (chain-ladder ultimates) &
   \ld{Core.predMse_blup_aggregate_eq} (part (ii)); the cell model with any covariance of the row levels:
   \ld{UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}, \ld{UltimatesPricing.predMse_blup_clRatios_eq_cells} \\
 Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
-  (i) \ld{Benktander.cov_bfErr_level} (the covariance of the error with the ultimate, which has the same value as with the level;
-  $V_{BF}$ is paper only); (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
+  (i) \ld{Benktander.cov_bf_sub_level}, $V_{BF}$ \ld{Benktander.var_bf_sub_level} (in the noise-adds model also
+  \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
   \ld{BlendMoments.errVar_eq} \\
 Proposition~\ref{prop:pattern} (pooled pattern) &
   \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $U_{it}$ independent of $(\rho_t, U_{jt})$ and $U_{jt}$ of $\rho_t$, are
@@ -1625,16 +1627,10 @@ Proposition~\ref{prop:pattern} (pooled pattern) &
 \end{longtable}
 \endgroup
 
-\paragraph{Two statements beyond the proof ledger.}
-Two statements of Sections~\ref{sec:range} and~\ref{sec:balance} are not stated as such in the ledger. Each is a two-line
+\paragraph{A statement beyond the proof ledger.}
+One statement of Section~\ref{sec:range} is not stated as such in the ledger. It is a two-line
 consequence of Lean declarations listed above, and has not been formalized separately.
 \begin{itemize}
-  \item \emph{The exact excess of the shift} (Corollary~\ref{cor:shift}),
-    $\mathcal L(\text{shift}) - \mathcal L(\gamma^*) = V^{-1}\sum_ju_j(\psi_j - \bar\psi)^2$. The proof of
-    \ld{Core.bestCorrection_optimal} is the identity $\mathcal L(\gamma) = \mathcal L(\gamma^*) + V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ for balanced $\gamma$
-    (Theorem~\ref{thm:correction}), through the Pythagoras lemma \ld{Core.predMse_eq_add_of_normal}; the corollary is that identity at
-    $\gamma_j = 1/U$ with $\varphi = u$. The ledger states the upper bound with $\bar\psi$ in place of $k$
-    (\ld{Core.commonShift_le_add}) and the cases of equality; the exact value is the substitution.
   \item \emph{The lower bound $c_j \ge b_j$} (Theorem~\ref{thm:c}, with $c_j - b_j \le \tau^2/\lambda_{\min}$ from
     \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}). By \ld{Core.bestZ_eq}, $c_j - b_j = z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$, and
     $g_j \ge 0$ by \ld{Core.gap_eq} (its $g_j$ is a quadratic form in $K$, \ld{Core.quadForm_single_sub_glsWeight}), so the difference is nonnegative.

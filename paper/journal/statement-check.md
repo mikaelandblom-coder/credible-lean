@@ -181,6 +181,9 @@ which Appendix A does not list for §§3–8.
   (`commonShift_optimal`, `:761`). "Only if" needs the exact excess, which Appendix A says is
   not formalized; so the converse of the iff is also unformalized (Appendix A mentions the
   excess but not that the iff depends on it). `imbalanceCov_of_diag` (`:686`, `J ≥ 2`): same.
+- *Closed 2026-12-14:* `Core.correctionLoss_eq_bestCorrection_add` (the identity of Thm 7.3; now also the proof
+  of `bestCorrection_optimal`), `Core.bestCorrection_unique`; `Core.commonShift_excess` (the exact excess of Cor 7.4),
+  `Core.commonShift_optimal_iff` (the iff, `J` nonempty).
 - Thm 7.5: `commonShift_le_add` (`Core/BalanceShift.lean:38`, any constant `k`, `u ≥ 0`) gives
   the first bound (`k = ψ̄`) and the second (`k = 0`); `commonShift_le_add_blendPrice` (`:116`)
   gives `L(shift) ≤ L(γ) + Σuⱼπⱼ`. The middle link `(1/V)Σuψ² ≤ Σuπ` is only inside that
@@ -196,6 +199,9 @@ which Appendix A does not list for §§3–8.
 - "For equal histories the condition on `Dᵢⱼ` is `T ≥ 2`": `den_pos_of_two_le` (`:141`) gives
   `T ≥ 2 ⇒ D > 0`; "`T = 1 ⇒ D = 0`" is not stated. `count_self` gives `n_jj = |Tⱼ| − 2` (diagonal
   only; the article's `nᵢⱼ = T−2` for all pairs under equal histories is not a listed statement).
+- *Closed 2026-12-14:* `Unequal.wall_sub_pos_iff` (denominator of `τ̂²` positive iff `J ≥ 2`, volumes `> 0`;
+  `wall_sub_ne_zero` now follows from it), `Model.toUnequal_den_pos_iff` (equal histories: `D > 0` iff `T ≥ 2`),
+  `Model.toUnequal_den_eq_zero` (`T = 1 ⇒ D = 0`).
 - `UnbiasedMean` is the repo's predicate "expectation of a quadratic form under this covariance
   table and a common mean"; distribution-free as claimed.
 - Prop 8.2: `posDef_shrinkOffDiag` (`Fitting/OffDiagonal.lean:104`): `N̂ ⪰ 0`, `N̂ⱼⱼ > 0`,
@@ -215,6 +221,9 @@ which Appendix A does not list for §§3–8.
   against the level `μⱼ` as in the article's `cov(Û^BF − μⱼ, μⱼ)`. Same number (since
   `R+V−U` is uncorrelated with `U`), different quantity. The second half of (i),
   `V_BF = p²v + (1−p)²τ²`, is not in any listed declaration. (ii) arithmetic, (iii) `blup_congr`: as disclosed.
+- *Closed 2026-12-14:* in the article's own setting (`Û`, `μⱼ` in L², `Var(Û−μⱼ) = v`, `Var μⱼ = τ²`,
+  `cov(Û−μⱼ, μⱼ) = 0`): `Benktander.cov_bf_sub_level` (`cov(Û^BF − μⱼ, μⱼ) = −(1−p)τ²`, the level, not the ultimate)
+  and `Benktander.var_bf_sub_level` (`V_BF`).
 - Prop 9.3: `Factor.cov_mul_mul_inSample_sameYear` (`Moments/PatternMoments.lean:283`) as described
   in Appendix A (weaker independence, measurability, `Uⱼ` integrable, `ρₜ ∈ L²`). The "`> 0` if
   `Var ρₜ > 0` and means positive" is arithmetic, not stated.

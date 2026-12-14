@@ -410,23 +410,40 @@ lemma tau_alg (x : J → ℝ) (hx : ∑ k, x k = 1) (A : J → J → ℝ) (τ2 :
   ring
 
 omit [DecidableEq J] [Fintype T] [DecidableEq T] in
-/-- With `J ≥ 2` cohorts (each with positive volume) the denominator `w** - Σ wⱼ*²/w**` of `τ̂²`
-is nonzero: the shares `xⱼ = wⱼ*/w**` are positive and sum to one, so `Σ xⱼ² < 1`
-(`Shock.sum_sq_lt_one`). -/
-lemma wall_sub_ne_zero (hw : ∀ j t, 0 < w j t) (hJ : 2 ≤ Fintype.card J) :
-    M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0 := by
+/-- **The denominator of `τ̂²` is positive if and only if `J ≥ 2`** (journal article, Thm 8.1),
+for positive volumes. With `J ≥ 2` the shares `xⱼ = wⱼ*/w**` are positive and sum to one, so
+`Σ xⱼ² < 1` (`Shock.sum_sq_lt_one`) and `w** - Σ wⱼ*²/w** = w**(1 - Σ xⱼ²) > 0`; with one cohort
+it is `w₁* - w₁*²/w₁* = 0`, with none `0`. -/
+theorem wall_sub_pos_iff (hw : ∀ j t, 0 < w j t) :
+    0 < M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ↔ 2 ≤ Fintype.card J := by
   have hW : ∀ k, 0 < M.wtot w k := M.wtot_pos hw
-  have : Nonempty J := Fintype.card_pos_iff.mp (by omega)
-  have hWall : 0 < M.wall w := sum_pos (fun k _ => hW k) univ_nonempty
-  set x : J → ℝ := fun k => M.wtot w k / M.wall w with hx_def
-  have hx : ∑ k, x k = 1 := by rw [hx_def, ← sum_div]; exact div_self hWall.ne'
-  have hxpos : ∀ k, 0 < x k := fun k => div_pos (hW k) hWall
-  have hQ : ∑ k, x k ^ 2 < 1 := Shock.sum_sq_lt_one hx hxpos hJ
-  have hdenom : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w = M.wall w * (1 - ∑ k, x k ^ 2) := by
-    simp only [hx_def, div_pow, ← sum_div, mul_sub, mul_one]
-    field_simp
-  rw [hdenom]
-  exact (mul_pos hWall (by linarith)).ne'
+  refine ⟨fun h => ?_, fun hJ => ?_⟩
+  · by_contra hJ
+    have : Subsingleton J := Fintype.card_le_one_iff_subsingleton.mp (by omega)
+    rcases isEmpty_or_nonempty J with hE | ⟨⟨j⟩⟩
+    · simp [Core.wall] at h
+    · have hs : ∀ f : J → ℝ, ∑ k, f k = f j := fun f => Fintype.sum_subsingleton f j
+      have hwall : M.wall w = M.wtot w j := hs _
+      rw [hs, hwall, sq, mul_div_assoc, div_self (hW j).ne', mul_one, sub_self] at h
+      exact lt_irrefl 0 h
+  · have : Nonempty J := Fintype.card_pos_iff.mp (by omega)
+    have hWall : 0 < M.wall w := sum_pos (fun k _ => hW k) univ_nonempty
+    set x : J → ℝ := fun k => M.wtot w k / M.wall w with hx_def
+    have hx : ∑ k, x k = 1 := by rw [hx_def, ← sum_div]; exact div_self hWall.ne'
+    have hxpos : ∀ k, 0 < x k := fun k => div_pos (hW k) hWall
+    have hQ : ∑ k, x k ^ 2 < 1 := Shock.sum_sq_lt_one hx hxpos hJ
+    have hdenom : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w = M.wall w * (1 - ∑ k, x k ^ 2) := by
+      simp only [hx_def, div_pow, ← sum_div, mul_sub, mul_one]
+      field_simp
+    rw [hdenom]
+    exact mul_pos hWall (by linarith)
+
+omit [DecidableEq J] [Fintype T] [DecidableEq T] in
+/-- With `J ≥ 2` cohorts (each with positive volume) the denominator `w** - Σ wⱼ*²/w**` of `τ̂²`
+is nonzero (`wall_sub_pos_iff`). -/
+lemma wall_sub_ne_zero (hw : ∀ j t, 0 < w j t) (hJ : 2 ≤ Fintype.card J) :
+    M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0 :=
+  ((M.wall_sub_pos_iff w hw).2 hJ).ne'
 
 /-- **`τ̂²`** (eq. (39)) for any noise table `N` and any `τ²`, whenever `w** - Σ wⱼ*²/w** ≠ 0`
 (`J ≥ 2`, see `wall_sub_ne_zero`). The between-cohort sum `Σⱼ wⱼ*(μ̂ⱼ - Σ xᵢμ̂ᵢ)²` is a product of two

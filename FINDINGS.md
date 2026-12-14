@@ -2940,14 +2940,17 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    of Lemma 4.1~~ (now `Core.portEst_of_glsWeight_eq_single`, `Core.blend_of_glsWeight_eq_single`,
    `Core.glsWeight_ne_single_of_equalCov`, `variance_blend_sub_of_variance_sub_eq_zero` with
    `BlendMoments.errVar_eq_of_gap_eq_zero`; the last two for random
-   variables, since for six given numbers it is false; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; still `|ρ| < 1` in Lean for the `c₁` part, the limit at `ρ*` is paper only); the identity
-   and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess, not formalized); the
-   "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2.
-   (c) *Different quantity, same value:* Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
-   with the level in the article; Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
+   variables, since for six given numbers it is false; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; still `|ρ| < 1` in Lean for the `c₁` part, the limit at `ρ*` is paper only); ~~the identity
+   and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess); the
+   "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2~~ (now
+   `Core.correctionLoss_eq_bestCorrection_add`, `Core.bestCorrection_unique`, `Core.commonShift_excess`,
+   `Core.commonShift_optimal_iff`, `Unequal.wall_sub_pos_iff`, `Model.toUnequal_den_pos_iff`,
+   `Model.toUnequal_den_eq_zero`, `Benktander.var_bf_sub_level`; 2026-12-14). Nothing of (b) is open.
+   (c) *Different quantity, same value:* ~~Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
+   with the level in the article~~ (now also with the level, `Benktander.cov_bf_sub_level`; 2026-12-14); Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
    bounds rather than eigenvalues.
    (d) Prop 2.1: `K ⪰ τ²I` is not stated (one step from `Unequal.errCov_posSemidef`, `K_eq_errCov`); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
-   consequence of listed declarations or still open for a Lean form. Follow-up: Appendix A states them as
-   "paper only" or Lean forms are added (a Lean chat, one result at a time).
+   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); open are the
+   differences of form in (a), (c) and (d) (`|ρ| = 1` and the limit of Prop 5.2, the weights of Prop 2.1, `K ⪰ τ²I`).

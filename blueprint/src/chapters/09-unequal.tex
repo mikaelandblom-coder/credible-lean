@@ -322,11 +322,12 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \end{proof}
 
 \begin{lemma}[Back to the thesis]\label{lem:U_estimators_full}
-  \lean{Credibility.Model.toUnequal_den_ne}
+  \lean{Credibility.Model.toUnequal_den_ne, Credibility.Model.toUnequal_den_eq_zero,
+        Credibility.Model.toUnequal_den_pos_iff}
   \leanok
   \uses{def:U_estimators, def:estimators, lem:U_full}
   With $T_j = T$ the estimators are those of \eqth{39} (by definition: both are the estimators on
-  observed sets at $T_j = T$), and $T \ge 2$ gives $D_{ij} > 0$.
+  observed sets at $T_j = T$), and $D_{ij} > 0$ if and only if $T \ge 2$; for $T = 1$, $D_{ij} = 0$.
 \end{lemma}
 \begin{proof}
   \leanok
@@ -452,6 +453,19 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
   $\mathrm{cov}(\hmu_i, \hmu_j) - \tau^2\delta_{ij} = \tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij}$.
 \end{definition}
 
+\begin{lemma}[The denominator of $\hat\tau^2$]\label{lem:U_wall_sub_pos}
+  \lean{Credibility.Unequal.wall_sub_pos_iff, Credibility.Unequal.wall_sub_ne_zero}
+  \leanok
+  \uses{def:U_estimators}
+  For volumes $w > 0$, $w_{**} - \sum_jw_{j*}^2/w_{**} > 0$ if and only if $J \ge 2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:Shock_tauHat}
+  With shares $x_j = w_{j*}/w_{**} > 0$ summing to one it is $w_{**}(1 - \sum_jx_j^2)$, and
+  $\sum_jx_j^2 < 1$ for $J \ge 2$ (Theorem~\ref{thm:Shock_tauHat}); with one cohort it is $w_{1*} - w_{1*} = 0$.
+\end{proof}
+
 \begin{theorem}[Every unequal-length estimator is an unbiased quadratic form, at the level of $K$]\label{thm:U_core}
   \lean{Credibility.Unequal.unequalCov_eq_linCov, Credibility.Unequal.muHat_eq_aw,
     Credibility.Unequal.sum_aw,
@@ -462,7 +476,7 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
     Credibility.Unequal.sigRhoHat_unbiasedMean, Credibility.Unequal.cHat_unbiasedMean,
     Credibility.Unequal.commonCovHat_unbiasedMean, Credibility.Unequal.rhoPooled_unbiasedMean,
     Credibility.Unequal.tau_alg,
-    Credibility.Unequal.wall_sub_ne_zero, Credibility.Unequal.tauHat_unbiasedMean,
+    Credibility.Unequal.tauHat_unbiasedMean,
     Credibility.Unequal.KHat_unbiasedMean, Credibility.Unequal.commonCovHat_unbiasedMean_of,
     Credibility.Unequal.sigCommon_unbiasedMean, Credibility.Unequal.cHatCommon_unbiasedMean,
     Credibility.Unequal.tauHatCommon_unbiasedMean, Credibility.Unequal.cov_eq_unequalCov,
@@ -494,7 +508,7 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:core_unbiased_mean, thm:core_cohort_res, thm:core_obs_res, thm:Shock_tauHat}
+  \uses{thm:core_unbiased_mean, thm:core_cohort_res, thm:core_obs_res}
   A residual $\mu_{it} - \hmu_i$ is a linear form on one cohort whose coefficients ($\delta_{st} -
   a_{is}$, zero outside $T_i$ except at $t$) sum to zero, so the levels and the mean drop out of a
   product of two of them (Theorem~\ref{thm:core_unbiased_mean}, the product of two linear forms, the
@@ -506,8 +520,8 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
   form $\hmu_j - \sum_i v_i\hmu_i$ ($v_i = w_{i*}/w_{**}$) has coefficients summing to zero too, with
   expectation $\sum_{k,l}(\delta_{kj} - v_k)(\delta_{lj} - v_l)(A_{kl} + \tau^2\delta_{kl})$,
   $A_{kl} = \tfrac{S_{kl}}{w_{k*}w_{l*}}N_{kl}$; weighting by $v_j$ and subtracting $\sum_i(\delta_{ij} -
-  v_i)A_{ij}$ leaves $\tau^2(1 - \sum v_k^2)$ with no symmetry of $A$, and $\sum v_k^2 < 1$ for $J \ge 2$
-  (Theorem~\ref{thm:Shock_tauHat}). The rest is linearity.
+  v_i)A_{ij}$ leaves $\tau^2(1 - \sum v_k^2)$ with no symmetry of $A$, divided by the denominator, positive for
+  $J \ge 2$ (Lemma~\ref{lem:U_wall_sub_pos}). The rest is linearity.
 \end{proof}
 
 \begin{lemma}\label{lem:U_observed}

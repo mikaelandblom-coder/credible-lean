@@ -805,10 +805,34 @@ theorem sum_mul_bestCorrectionC (φ u κ : J → ℝ) {V : ℝ} (hV : V ≠ 0)
   rw [div_mul_cancel₀ _ hS, add_sub_cancel_right, div_self hV]
 
 omit [DecidableEq J] in
+/-- **The exact excess of a balanced correction** (journal article, Thm 7.3). For `V ≠ 0`,
+`Σᵢuᵢ²/φᵢ ≠ 0` and every balanced `c` (`Σⱼ uⱼcⱼ = 1`),
+`L(c) = L(c*) + VΣⱼφⱼ(cⱼ - cⱼ*)²`, `c* = bestCorrectionC`: the first-order condition
+`φⱼ(κⱼ + cⱼ*V) = λuⱼ` kills the cross term on the constraint. -/
+theorem correctionLoss_eq_bestCorrection_add (φ u mse κ : J → ℝ) {V : ℝ} (hφ : ∀ j, φ j ≠ 0)
+    (hV : V ≠ 0) (hS : ∑ i, u i ^ 2 / φ i ≠ 0) (c : J → ℝ) (hc : ∑ j, u j * c j = 1) :
+    correctionLoss φ mse κ V c = correctionLoss φ mse κ V (bestCorrectionC φ u κ V)
+      + V * ∑ j, φ j * (c j - bestCorrectionC φ u κ V j) ^ 2 := by
+  set cs := bestCorrectionC φ u κ V
+  set l := (V + ∑ i, u i * κ i) / (∑ i, u i ^ 2 / φ i)
+  have hfoc : ∀ j, φ j * (κ j + cs j * V) = l * u j := fun j => by
+    have := hφ j
+    simp only [cs, l, bestCorrectionC]; field_simp; ring
+  have hδ : ∑ j, u j * (c j - cs j) = 0 := by
+    simp only [mul_sub, sum_sub_distrib, hc, cs, sum_mul_bestCorrectionC φ u κ hV hS, sub_self]
+  have hterm : ∀ j, φ j * (mse j + 2 * c j * κ j + c j ^ 2 * V)
+      = φ j * (mse j + 2 * cs j * κ j + cs j ^ 2 * V) + V * (φ j * (c j - cs j) ^ 2)
+        + 2 * l * (u j * (c j - cs j)) := fun j => by
+    have := hfoc j
+    linear_combination (2 * (c j - cs j)) * this
+  simp only [correctionLoss, hterm, sum_add_distrib, ← mul_sum, hδ, mul_zero, add_zero]
+
+omit [DecidableEq J] in
 /-- **The best balanced correction** (PLAN G7b, Wang–Fuller–Qu). Among the corrections
 `μ̂ⱼᵇ + cⱼD` of a blend by a multiple of its imbalance that are balanced (`Σⱼ uⱼcⱼ = 1`,
 some `uⱼ ≠ 0`), `c* = bestCorrectionC` minimises the loss `Σⱼ φⱼ(MSEⱼ + 2cⱼκⱼ + cⱼ²V)`
-(`φⱼ > 0`, `V > 0`). The excess loss of any other balanced `c` is `VΣⱼφⱼ(cⱼ - cⱼ*)²`. -/
+(`φⱼ > 0`, `V > 0`). The excess loss of any other balanced `c` is `VΣⱼφⱼ(cⱼ - cⱼ*)²`
+(`correctionLoss_eq_bestCorrection_add`). -/
 theorem bestCorrection_optimal (φ u mse κ : J → ℝ) (V : ℝ) (hφ : ∀ j, 0 < φ j) (hV : 0 < V)
     (hu : ∃ j, u j ≠ 0) :
     ∑ j, u j * bestCorrectionC φ u κ V j = 1 ∧
@@ -818,32 +842,34 @@ theorem bestCorrection_optimal (φ u mse κ : J → ℝ) (V : ℝ) (hφ : ∀ j,
     obtain ⟨j, hj⟩ := hu
     exact sum_pos' (fun i _ => div_nonneg (sq_nonneg _) (hφ i).le)
       ⟨j, mem_univ j, div_pos (by positivity) (hφ j)⟩
-  have h1 := sum_mul_bestCorrectionC φ u κ hV.ne' hS.ne'
-  refine ⟨h1, fun c hc => ?_⟩
-  classical
-  set cs := bestCorrectionC φ u κ V
-  -- The loss is `predMse` with metric `V diag φ` and target covariances `-φκ`.
-  have hL : ∀ c, correctionLoss φ mse κ V c = predMse (diagonal fun j => V * φ j)
-      (fun j => -(φ j * κ j)) (∑ j, φ j * mse j) c := fun c => by
-    simp only [correctionLoss, predMse, dotProduct, mulVec_diagonal, mul_sum, ← sum_sub_distrib,
-      ← sum_add_distrib]
-    exact sum_congr rfl fun j _ => by ring
-  -- First-order condition: `Vφⱼcⱼ* + φⱼκⱼ = λuⱼ`, `λ = (V + Σᵢuᵢκᵢ)/Σᵢ(uᵢ²/φᵢ)`.
-  have hfoc : (diagonal fun j => V * φ j) *ᵥ cs - (fun j => -(φ j * κ j))
-      = replicateCol Unit u *ᵥ fun _ => (V + ∑ i, u i * κ i) / (∑ i, u i ^ 2 / φ i) := by
-    funext j
-    have := (hφ j).ne'
-    rw [Pi.sub_apply, mulVec_diagonal]
-    simp only [cs, bestCorrectionC, mulVec, dotProduct, replicateCol_apply, univ_unique,
-      sum_singleton]
-    field_simp
-    ring
-  rw [hL, hL, predMse_eq_add_of_normal (isHermitian_diagonal _) _ _ _ hfoc (d := c)
-    (by funext _; simp only [mulVec, dotProduct, transpose_apply, replicateCol_apply]; rw [hc, h1])]
-  have : 0 ≤ (c - cs) ⬝ᵥ ((diagonal fun j => V * φ j) *ᵥ (c - cs)) := by
-    simp only [dotProduct, mulVec_diagonal]
-    exact sum_nonneg fun j _ => by nlinarith [mul_pos hV (hφ j), sq_nonneg ((c - cs) j)]
-  linarith
+  refine ⟨sum_mul_bestCorrectionC φ u κ hV.ne' hS.ne', fun c hc => ?_⟩
+  rw [correctionLoss_eq_bestCorrection_add φ u mse κ (fun j => (hφ j).ne') hV.ne' hS.ne' c hc]
+  have : 0 ≤ ∑ j, φ j * (c j - bestCorrectionC φ u κ V j) ^ 2 :=
+    sum_nonneg fun j _ => mul_nonneg (hφ j).le (sq_nonneg _)
+  nlinarith
+
+omit [DecidableEq J] in
+/-- **The best balanced correction is unique** (journal article, Thm 7.3): under the hypotheses
+of `bestCorrection_optimal`, a balanced `c` with `L(c) ≤ L(c*)` is `c*`. -/
+theorem bestCorrection_unique (φ u mse κ : J → ℝ) (V : ℝ) (hφ : ∀ j, 0 < φ j) (hV : 0 < V)
+    (hu : ∃ j, u j ≠ 0) (c : J → ℝ) (hc : ∑ j, u j * c j = 1)
+    (hle : correctionLoss φ mse κ V c ≤ correctionLoss φ mse κ V (bestCorrectionC φ u κ V)) :
+    c = bestCorrectionC φ u κ V := by
+  have hS : 0 < ∑ i, u i ^ 2 / φ i := by
+    obtain ⟨j, hj⟩ := hu
+    exact sum_pos' (fun i _ => div_nonneg (sq_nonneg _) (hφ i).le)
+      ⟨j, mem_univ j, div_pos (by positivity) (hφ j)⟩
+  rw [correctionLoss_eq_bestCorrection_add φ u mse κ (fun j => (hφ j).ne') hV.ne' hS.ne' c hc]
+    at hle
+  have hsum : ∑ j, φ j * (c j - bestCorrectionC φ u κ V j) ^ 2 = 0 := by
+    have : 0 ≤ ∑ j, φ j * (c j - bestCorrectionC φ u κ V j) ^ 2 :=
+      sum_nonneg fun j _ => mul_nonneg (hφ j).le (sq_nonneg _)
+    nlinarith
+  funext j
+  have := (sum_eq_zero_iff_of_nonneg fun j _ => mul_nonneg (hφ j).le (sq_nonneg _)).1 hsum j
+    (mem_univ j)
+  have := (mul_eq_zero.1 this).resolve_left (hφ j).ne'
+  linarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.1 this]
 
 omit [DecidableEq J] in
 /-- **The common shift is the best balanced correction** when the loss weights are the
@@ -863,6 +889,55 @@ theorem commonShift_optimal (u mse κ : J → ℝ) (V k : ℝ) (hu : ∀ j, 0 < 
     ring
   rw [← hshift]
   exact (bestCorrection_optimal u u mse κ V hu hV ⟨j, (hu j).ne'⟩).2 c hc
+
+omit [DecidableEq J] in
+/-- **The exact excess of the common shift** (journal article, Cor 7.4). With `φ = u > 0`,
+`V ≠ 0` and `J` nonempty, the shift `cⱼ = 1/U` (`U = Σᵢuᵢ`) loses against the best balanced
+correction exactly `Σⱼ uⱼ(κⱼ - κ̄)²/V`, `κ̄ = Σᵢuᵢκᵢ/U`: the best correction is the shift moved
+by `(κ̄ - κⱼ)/V`. -/
+theorem commonShift_excess [Nonempty J] (u mse κ : J → ℝ) {V : ℝ} (hu : ∀ j, 0 < u j)
+    (hV : V ≠ 0) :
+    correctionLoss u mse κ V (fun _ => (∑ i, u i)⁻¹)
+      = correctionLoss u mse κ V (bestCorrectionC u u κ V)
+        + (∑ j, u j * (κ j - (∑ i, u i * κ i) / ∑ i, u i) ^ 2) / V := by
+  have hU : 0 < ∑ i, u i := sum_pos (fun i _ => hu i) univ_nonempty
+  have hsq : ∑ i, u i ^ 2 / u i = ∑ i, u i :=
+    sum_congr rfl fun i _ => by rw [sq, mul_div_assoc, div_self (hu i).ne', mul_one]
+  have hc : ∑ j, u j * (∑ i, u i)⁻¹ = 1 := by rw [← sum_mul, mul_inv_cancel₀ hU.ne']
+  rw [correctionLoss_eq_bestCorrection_add u u mse κ (fun j => (hu j).ne') hV
+    (by rw [hsq]; exact hU.ne') _ hc]
+  congr 1
+  rw [mul_sum, sum_div]
+  refine sum_congr rfl fun j _ => ?_
+  simp only [bestCorrectionC, hsq, div_self (hu j).ne', mul_one]
+  field_simp
+  ring
+
+omit [DecidableEq J] in
+/-- **The common shift is best if and only if `κⱼ` is constant** (journal article, Cor 7.4). With
+`φ = u > 0`, `V > 0` and `J` nonempty, the shift `cⱼ = 1/Σᵢuᵢ` is a best balanced correction
+exactly when `κⱼ = cov(μ̂ⱼᵇ - μⱼ, D)` is the same for every cohort. The "if" half is
+`commonShift_optimal`; the "only if" half is the exact excess `commonShift_excess`. -/
+theorem commonShift_optimal_iff [Nonempty J] (u mse κ : J → ℝ) {V : ℝ} (hu : ∀ j, 0 < u j)
+    (hV : 0 < V) :
+    (∀ c, ∑ j, u j * c j = 1 →
+        correctionLoss u mse κ V (fun _ => (∑ i, u i)⁻¹) ≤ correctionLoss u mse κ V c)
+      ↔ ∃ k, ∀ j, κ j = k := by
+  refine ⟨fun h => ?_, fun ⟨k, hk⟩ c hc => commonShift_optimal u mse κ V k hu hV hk c hc⟩
+  obtain ⟨j₀⟩ := ‹Nonempty J›
+  have hb := (bestCorrection_optimal u u mse κ V hu hV ⟨j₀, (hu j₀).ne'⟩).1
+  have hle := h _ hb
+  rw [commonShift_excess u mse κ hu hV.ne'] at hle
+  set m := (∑ i, u i * κ i) / ∑ i, u i
+  have hnn : ∀ j ∈ univ, 0 ≤ u j * (κ j - m) ^ 2 := fun j _ => mul_nonneg (hu j).le (sq_nonneg _)
+  have h0 : ∑ j, u j * (κ j - m) ^ 2 = 0 := by
+    have : (∑ j, u j * (κ j - m) ^ 2) / V ≤ 0 := by linarith
+    rw [div_le_iff₀ hV, zero_mul] at this
+    exact le_antisymm this (sum_nonneg hnn)
+  refine ⟨m, fun j => ?_⟩
+  have := (mul_eq_zero.1 ((sum_eq_zero_iff_of_nonneg hnn).1 h0 j (mem_univ j))).resolve_left
+    (hu j).ne'
+  linarith [pow_eq_zero_iff (n := 2) two_ne_zero |>.1 this]
 
 end Balance
 

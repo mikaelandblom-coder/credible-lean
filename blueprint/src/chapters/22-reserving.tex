@@ -280,6 +280,22 @@ estimate.
   $\mathrm{BF} - (R+V) = -(1-p)U - \eta + (1-p)\mu$; apply Lemma~\ref{lem:cov_affine3}.
 \end{proof}
 
+\begin{lemma}[Bornhuetter--Ferguson against the level]\label{lem:bf_sub_level}
+  \lean{Credibility.Benktander.bf_sub_level_eq, Credibility.Benktander.cov_bf_sub_level,
+        Credibility.Benktander.var_bf_sub_level}
+  \leanok
+  \uses{lem:cov_affine}
+  Let $\hat U$, $\mu_j$ be square-integrable, $\Var(\hat U - \mu_j) = v$, $\Var\mu_j = \tau^2$ and
+  $\cov(\hat U - \mu_j, \mu_j) = 0$, and $\hat U^{BF} = p\hat U + (1-p)\mu$ with $\mu$ known. Then
+  $\cov(\hat U^{BF} - \mu_j, \mu_j) = -(1-p)\tau^2$ and
+  $V_{BF} = \Var(\hat U^{BF} - \mu_j) = p^2v + (1-p)^2\tau^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:cov_affine}
+  $\hat U^{BF} - \mu_j = p(\hat U - \mu_j) - (1-p)\mu_j + (1-p)\mu$; apply Lemma~\ref{lem:cov_affine}.
+\end{proof}
+
 \begin{theorem}[Finding 89: chain-ladder loss ratios enter with volume $wp$]\label{thm:cl_volume_rule}
   \lean{Credibility.UltimatesPricing.cellCov, Credibility.UltimatesPricing.ratioCov,
         Credibility.UltimatesPricing.cellCov_apply, Credibility.UltimatesPricing.devShare_pos,
