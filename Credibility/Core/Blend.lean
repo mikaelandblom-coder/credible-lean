@@ -140,6 +140,27 @@ theorem errVar_clipZ_le_iff (h : 0 < m.gap) :
   rw [← e]
   exact clipZ_mem _
 
+/-- Finding 36 (journal article, Prop 5.7, last sentence): for `z⋆ > 1`, clipping any factor
+`z ∈ (1, 2z⋆ - 1)` raises the error: `z` is closer to the best factor than its clip `1`. -/
+theorem errVar_lt_errVar_clipZ_of_one_lt (h : 0 < m.gap) {z : ℝ} (h1 : 1 < z)
+    (h2 : z < 2 * m.bestZ - 1) : m.errVar z < m.errVar (clipZ z) := by
+  have hc : clipZ z = 1 := by simp [clipZ, min_eq_right h1.le]
+  rw [m.errVar_eq h.ne' z, m.errVar_eq h.ne' (clipZ z), hc]
+  have h3 : (z - m.bestZ) ^ 2 < (1 - m.bestZ) ^ 2 := by
+    nlinarith [mul_pos (sub_pos.2 h1) (sub_pos.2 h2)]
+  have := mul_lt_mul_of_pos_left h3 h
+  linarith
+
+/-- …and symmetrically for `z⋆ < 0` and `z ∈ (2z⋆, 0)`. -/
+theorem errVar_lt_errVar_clipZ_of_lt_zero (h : 0 < m.gap) {z : ℝ} (h1 : z < 0)
+    (h2 : 2 * m.bestZ < z) : m.errVar z < m.errVar (clipZ z) := by
+  have hc : clipZ z = 0 := by simp [clipZ, min_eq_left (by linarith : z ≤ 1), max_eq_left h1.le]
+  rw [m.errVar_eq h.ne' z, m.errVar_eq h.ne' (clipZ z), hc]
+  have h3 : (z - m.bestZ) ^ 2 < (0 - m.bestZ) ^ 2 := by
+    nlinarith [mul_pos (neg_pos.2 h1) (sub_pos.2 h2)]
+  have := mul_lt_mul_of_pos_left h3 h
+  linarith
+
 /-! ### Shifting all moments of the blend by a constant -/
 
 /-- Add `c` to all six second moments of the blend: what a common component of

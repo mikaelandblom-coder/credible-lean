@@ -127,6 +127,22 @@ quadratic in $z$ whose coefficients are six second moments.
   at $z = z^*$ and use uniqueness (Theorem~\ref{thm:bestZ_unique}).
 \end{proof}
 
+\begin{theorem}[Clipping a factor beyond the best one]\label{thm:clipZ_lt}
+  \lean{Credibility.BlendMoments.errVar_lt_errVar_clipZ_of_one_lt,
+        Credibility.BlendMoments.errVar_lt_errVar_clipZ_of_lt_zero}
+  \leanok
+  \uses{def:clipZ, lem:errVar_eq}
+  Let $g > 0$. If $1 < z < 2z^* - 1$ (so $z^* > 1$) then $E(\operatorname{clip} z) > E(z)$; likewise
+  if $2z^* < z < 0$. (Proposition~5.7, last sentence, of the article.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_eq}
+  $\operatorname{clip} z = 1$ and $\lvert z - z^*\rvert < z^* - 1 = \lvert 1 - z^*\rvert$;
+  apply $E(z) = E(z^*) + g(z - z^*)^2$ (Lemma~\ref{lem:errVar_eq}). The case $z < 0$ is the same
+  with $0$.
+\end{proof}
+
 \begin{remark}[{Finding 36: clipping $z$ is harmless exactly when the true $z$ is in $[0,1]$}]\label{rem:clipZ}
   \uses{thm:clipZ, thm:z1_gt_one_iff}
   With known moments, eq.~\eqth{34} never hurts when $z^* \in [0, 1]$ and always hurts at

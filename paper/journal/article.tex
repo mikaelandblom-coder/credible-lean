@@ -1632,7 +1632,7 @@ Example~\ref{ex:neg} &
   numerical; no declaration \\
 Proposition~\ref{prop:clip} (clipping) &
   \ld{BlendMoments.errVar_clipZ_le_iff}, \ld{BlendMoments.errVar_clipZ_bestZ}, \ld{BlendMoments.errVar_clipZ_le};
-  the last sentence (a factor in $(1,2z_j-1)$) is the parabola \ld{BlendMoments.errVar_eq} \\
+  the last sentence (a factor in $(1,2z_j-1)$) is \ld{BlendMoments.errVar_lt_errVar_clipZ_of_one_lt}, and for $z_j<0$ \ld{BlendMoments.errVar_lt_errVar_clipZ_of_lt_zero} \\
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:blup}: the price of the blend form}}\\
 Lemma~\ref{lem:constant} (constant residual) &
@@ -1697,8 +1697,7 @@ Proposition~\ref{prop:pattern} (pooled pattern) &
 
 \paragraph{Statements beyond the proof ledger.}
 Some parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
-13~December 2026 found no declaration for them): the last sentence of Proposition~\ref{prop:clip}
-and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
+13~December 2026 found no declaration for them): part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
 formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
 $G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes
 $w_uy_i$ (\ld{Core.blup_congr}).
