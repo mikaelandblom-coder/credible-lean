@@ -333,6 +333,65 @@ estimate.
   Theorem~\ref{thm:Blup_aggregate_lift}, and Lemma~\ref{lem:Blup_aggregate} for the error.
 \end{proof}
 
+\begin{theorem}[Finding 113: a year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{thm:ult_bf}
+  \lean{Credibility.UltimatesPricing.reported, Credibility.UltimatesPricing.levelTarget,
+        Credibility.UltimatesPricing.trueTarget,
+        Credibility.UltimatesPricing.loadMat_transpose_mulVec_reported,
+        Credibility.UltimatesPricing.reported_dotProduct_cellTarget,
+        Credibility.UltimatesPricing.cellCov_mulVec_reported,
+        Credibility.UltimatesPricing.cellDesign_transpose_mulVec_reported,
+        Credibility.UltimatesPricing.blup_trueRatio_eq_bf,
+        Credibility.UltimatesPricing.predMse_trueRatio_bf}
+  \leanok
+  \uses{thm:cl_volume_rule, lem:Blup_known_add}
+  In the setting of Theorem~\ref{thm:cl_volume_rule}, let $Y_s$ be year $s$'s true loss ratio
+  ($\cov$ with the cells: $l = G_{\cdot s} + e_s s^2_s/w_s$, mean $N_s$, $\Var Y_s = G_{ss} + s^2_s/w_s$).
+  Its best linear unbiased predictor is the claims so far over $w_s$ ($= p_s\hat L_s$) plus
+  $(1 - p_s)$ times the best predictor of the level of year $s$. Every predictor
+  $\text{reported} + (1 - p_s)d$ has error $(1 - p_s)^2\,\mathrm{mse}_{\text{level}}(d) + (1 - p_s)s^2_s/w_s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_known_add}
+  $Y_s = c^Tx + (1 - p_s)\,\text{level}_s + F$ with $c_i = [s(i) = s]/w_s$ and $F$ the unseen
+  cells' noise; check $Kc + (1 - p_s)l_{\text{level}} = l$ and $X^Tc + (1 - p_s)N_s = N_s$, then
+  Lemma~\ref{lem:Blup_known_add} with $\Var F = (1 - p_s)s^2_s/w_s$.
+\end{proof}
+
+\begin{corollary}[Finding 113: Mack's credible reserve, exactly, and the price of plain BF]\label{cor:ult_mack}
+  \lean{Credibility.UltimatesPricing.ratioCov_posDef,
+        Credibility.UltimatesPricing.ratioCov_mulVec_single,
+        Credibility.UltimatesPricing.blup_level_eq_update,
+        Credibility.UltimatesPricing.blup_trueRatio_eq_mack,
+        Credibility.UltimatesPricing.predMse_level_clMat,
+        Credibility.UltimatesPricing.predMse_bf_sub_blup}
+  \leanok
+  \uses{thm:ult_bf, thm:Blup_update, thm:cl_volume_rule}
+  Let $a$ be the best predictor of year $s$'s level from the other years' chain-ladder ratios
+  ($K = G + \operatorname{diag}(s^2/(wp))$, any $G \succeq 0$), $m = a^T\hat L$, with error $V$, and
+  $Z = V/(V + s^2_s/(w_sp_s))$. Then the best predictor of $Y_s$ is
+  $p_s\hat L_s + (1 - p_s)(m + Z(\hat L_s - m)) = Z\cdot\mathrm{CL} + (1 - Z)\cdot\mathrm{BF}_m$, and
+  plain Bornhuetter--Ferguson with prior $m$ loses exactly $(1 - p_s)^2V^2/(V + s^2_s/(w_sp_s))$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:ult_bf, thm:Blup_update, thm:cl_volume_rule}
+  Theorem~\ref{thm:cl_volume_rule} reduces the level to the ratios, where year $s$'s ratio is its
+  level plus own noise $s^2_s/(w_sp_s)$; Theorem~\ref{thm:Blup_update} gives the update and the
+  loss on the level, and Theorem~\ref{thm:ult_bf} scales it by $(1 - p_s)^2$.
+\end{proof}
+
+\begin{remark}[Finding 113]
+  The circularity of using the running year both as prior evidence and as reported claims is
+  harmless: the reported part enters once as a known amount, the year's chain-ladder ratio once as
+  evidence of its level at volume $w_sp_s$. For one year with the prior mean known, the cell model is
+  Mack's (2000) noise model $R = pU + \varepsilon$, $\cov(U, \varepsilon) = 0$, with $\Var U = G_{ss} + s^2_s/w_s$ and
+  Mack's scaling $\sigma^2 = p(1-p)s^2_s/w_s$, and Mack's best factor (Theorem~\ref{thm:bf_mse_true}) is
+  $pG_{ss}/(pG_{ss} + s^2_s/w_s)$, the $Z$ above with $V = G_{ss}$. A prior from a
+  subset of the other years (e.g.\ developed years only, when a year effect is shared with the same
+  year's other cohorts) loses in addition its own distance to $a$ (Theorem~\ref{thm:Blup_optimal}).
+\end{remark}
+
 \begin{theorem}[$Z^*$ minimises the true mean squared error]\label{thm:bf_mse_true}
   \lean{Credibility.Benktander.mse_blend, Credibility.Benktander.bestZ_mse_optimal,
         Credibility.Benktander.bestZ_mse_le_affine}

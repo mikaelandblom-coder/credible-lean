@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 113 (2026-12-14): appendix "Findings" line and a formula next to `res:ultCurrent`: a year's true loss ratio is `p L̂ + (1 − p)(m + Z(L̂ − m))`, `Z = V/(V + s²/(wp))` (Mack's credible reserve, exactly, for any level covariance); plain BF with prior `m` loses `(1 − p)²V²/(V + s²/(wp))`. Links `UltimatesPricing.blup_trueRatio_eq_bf`, `blup_trueRatio_eq_mack`, `predMse_bf_sub_blup`; Core `Core.blup_known_add`, `Core.blup_eq_update` (the one-datum credibility update, a general formula).
 - Finding 112 (2026-12-13): appendix "Findings" line: where the journal article states more than its Lean declarations (equality cases and `g = 0 ⇔ b = eⱼ`, `bⱼ ≠ 1` in `bestZ_of_equalCov` (closed: it assumes `J ≥ 2`), `|ρ| < 1` in `TwoCohorts` and `Model.K_apply` fixed to inverse-variance weights (both closed 2026-12-14: `|ρ| ≤ 1`, `Model.Kw_apply` for any weights)); links `Core.bestZ_of_equalCov`, `TwoCohorts.gls_two`, `Model.Kw_apply`.
 - 2026-12-13: `Core.bestZ_of_equalCov` now assumes `J ≥ 2` (`[Nontrivial J]`) instead of `bⱼ ≠ 1` (`Core.glsWeight_ne_single_of_equalCov`): reword "if $b_j \ne 1$" at handbook.tex line 392 to "if $J \ge 2$".
 - 2026-12-13: `invVarWeight_unique`, `glsWeight_unique` (the optimal weights are the only minimisers) and `glsWeight_excess` (`cᵀKc = s² + (c−b)ᵀK(c−b)`): a "unique" clause or second `\lean{}` on the entries at handbook.tex lines 163 and 177.

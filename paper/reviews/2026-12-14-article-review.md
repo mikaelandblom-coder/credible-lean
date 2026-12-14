@@ -124,3 +124,8 @@ inform `L_u`, which only the full BLUP (Prop 9.1) uses. The handbook's monthly v
 Suggestion: one corollary after Prop 9.2 ("Where Bornhuetter–Ferguson belongs"), with the
 two-line proof above; Lean as a corollary of `Core.predMse_aggregate_eq_blup_add` /
 `UltimatesPricing`. Not verified in Lean yet; the loss formula above is a hand computation.
+
+*§6 checked (2026-12-14):* the claim holds for every `R` and is now Finding 113 (Lean `UltimatesPricing.blup_trueRatio_eq_bf`,
+`blup_trueRatio_eq_mack`, `predMse_bf_sub_blup`; Core `Core.blup_known_add`, `Core.blup_eq_update`), article Corollary `cor:bfult`.
+The loss formula is right with `V_m` the error of the best prior from *all* other rows; a prior from developed years only
+loses its distance to that one in addition. The relation to Mack (2000) is exact (his `t = (ν/w)/V`), not only a special case.

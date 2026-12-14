@@ -1274,6 +1274,45 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $e = K^{-1}(\ell + Xc)$, and $X^Te = x_0$ gives $c = (X^TK^{-1}X)^{-1}(x_0 - X^TK^{-1}\ell)$.
 \end{proof}
 
+\begin{lemma}[A known part of the target]\label{lem:Blup_known_add}
+  \lean{Credibility.Core.blup_mulVec_self, Credibility.Core.blup_known_add,
+        Credibility.Core.dotProduct_mulVec_comm, Credibility.Core.predMse_known_add}
+  \leanok
+  \uses{def:Blup, lem:Blup_linear}
+  Let the target be $Y = c^Tx + rT + F$ with $F$ uncorrelated with $x$ and $T$, so
+  $\cov(x, Y) = Kc + r\ell_T$, the mean of $Y$ is $X^Tc + rx_{0,T}$ and
+  $\Var Y = c^TKc + 2rc^T\ell_T + r^2\Var T + \Var F$. If $K$ is invertible,
+  $d^*_Y = c + r\,d^*_T$. For symmetric $K$ and every $d$,
+  $\mathrm{mse}_Y(c + rd) = r^2\,\mathrm{mse}_T(d) + \Var F$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_linear}
+  The weights for $(Kc, X^Tc)$ are $c$ (the correction term vanishes); add by
+  Lemma~\ref{lem:Blup_linear}. The error: expand, the cross terms cancel by symmetry.
+\end{proof}
+
+\begin{theorem}[One more datum: the credibility update]\label{thm:Blup_update}
+  \lean{Credibility.Core.update_alpha, Credibility.Core.update_gap,
+        Credibility.Core.blup_eq_update, Credibility.Core.predMse_sub_blup_update,
+        Credibility.Core.predMse_blup_update}
+  \leanok
+  \uses{def:Blup, cor:Blup_eq_of_normal, thm:Blup_optimal}
+  Let $K \succ 0$, $X$ of full column rank, and let the target be the signal of datum $u$:
+  $Ke_u = \ell + \delta e_u$, $X^Te_u = x_0$, $v = \ell_u$. Let $a$ be the best predictor from
+  the other data: $a_u = 0$, $X^Ta = x_0$, $Ka - \ell = Xc + \alpha e_u$, with error $V$. Then
+  $d^* = a + Z(e_u - a)$ with $Z = V/(V + \delta)$, $\mathrm{mse}(d^*) = V\delta/(V + \delta)$, and
+  $a$ loses $V^2/(V + \delta)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal, thm:Blup_optimal}
+  Reading the condition at $u$ gives $\alpha = -V$, and $(e_u - a)^TK(e_u - a) = V + \delta > 0$.
+  Then $K(a + Z(e_u - a)) - \ell = (1 - Z)Xc + (Z(V + \delta) - V)e_u = (1 - Z)Xc$ and the weights
+  are unbiased, so they are $d^*$ (Corollary~\ref{cor:Blup_eq_of_normal}). The loss of $a$ is
+  $Z^2(V + \delta)$ by Theorem~\ref{thm:Blup_optimal}.
+\end{proof}
+
 \begin{corollary}[A target confounded with the fixed effects gets zero weights]\label{cor:Blup_eqZero}
   \lean{Credibility.Core.blup_eq_zero_iff}
   \leanok

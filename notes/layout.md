@@ -29,7 +29,7 @@ or two are listed at the end.
 
 - Thesis §2: `Blend` [B] (§2.1.1, eq. 7), `Data` [A] (§2.3, eq. 16), `Model` [A] (§2.3–2.5,
   `K`, eqs. 21, 22, 26), `Weights` [B] (§2.5, eqs. 23–25), `Core` [B] (§2.5 at the `K`
-  level, eq. 26; balance §2.9), `BalanceShift` [B] (the common balance shift loses at most the
+  level, eq. 26; balance §2.9), `BlupUpdate` [B] (a known part of the target; one more datum as a credibility update; Finding 113), `BalanceShift` [B] (the common balance shift loses at most the
   blend's price against the BLUP), `BalanceCost` [B] (the cost of balancing by one common shift), `BuhlmannStraub` [B] (§2.6, eqs. 28–30),
   `TwoCohorts` [B] (§2.7, eq. 32), `CoreHenderson` [D] (Core level: unbiased quadratic estimators
   and Henderson III / MINQUE for any `Cov y = Σₗ θₗVₗ`, mean `Xβ`; U1), `Expectation` [D] (§2.8, expectation of quadratic
@@ -65,7 +65,7 @@ or two are listed at the end.
   estimates), `OffDiagonal` [D], `Damping` [D], `NonnegWeights` [B] (portfolio weights `b ≥ 0` and the sign of `z`, Finding 93), `ClipHeldOut` [F] (clipping a held-out `ẑ`).
 - Field-neutral lemmas (Mathlib-style names, no credibility; no part): `ForMathlib/`
   (`Matrix/Spectrum`, `Matrix/Hadamard`, `Probability/Covariance`, `Probability/VarianceSum`, `Probability/Integrable`, `Probability/LinearForms`, `Probability/Lyapunov`, `BigOperators/Pairs`, `BigOperators/Chebyshev`).
-- Reserving: `Benktander` [B] (BF, chain ladder and Benktander as one blend; best CL weight, Finding 76), `BenktanderMoments` [C] (its moment layer: true MSE), `BenktanderCells` [A] (seen/unseen as sums of cells of `Factor`'s `KL`), `BenktanderEstimation` [D] (plug-in `Z*` from a triangle: Henderson III on `sᵀKs`, `sᵀℓ`), `BenktanderPooled` [D] (pooled parameters: nonsingular on a paid triangle, Finding 78), `BenktanderPooledMoments` [C] (Finding 80, T2), `BenktanderMinque` [D] (pooled MINQUE on the triangle's cells, Finding 79), `UltimateSE` [C] (delta-method covariance of ultimates' errors, exact for affine estimators; needs uncorrelated targets, Finding 97), `UltimatesPricing` [B] (CL loss ratios with volume `w·p` lose nothing against all cells, any level covariance, past and current years; Finding 89, T8).
+- Reserving: `Benktander` [B] (BF, chain ladder and Benktander as one blend; best CL weight, Finding 76), `BenktanderMoments` [C] (its moment layer: true MSE), `BenktanderCells` [A] (seen/unseen as sums of cells of `Factor`'s `KL`), `BenktanderEstimation` [D] (plug-in `Z*` from a triangle: Henderson III on `sᵀKs`, `sᵀℓ`), `BenktanderPooled` [D] (pooled parameters: nonsingular on a paid triangle, Finding 78), `BenktanderPooledMoments` [C] (Finding 80, T2), `BenktanderMinque` [D] (pooled MINQUE on the triangle's cells, Finding 79), `UltimateSE` [C] (delta-method covariance of ultimates' errors, exact for affine estimators; needs uncorrelated targets, Finding 97), `UltimatesPricing` [B] (CL loss ratios with volume `w·p` lose nothing against all cells, any level covariance, past and current years; Finding 89, T8), `UltimateBF` [B] (a year's true loss ratio: BF with the credibility prior, Mack's credible reserve exactly, the price of plain BF; Finding 113).
 - Totals: `TotalRisk` [A] (the noise of a total over correlated cohorts, Finding 67).
 - Cohorts and grouping: `Merging` [B], `KMeans` [B], `KMeansBridge` [B], `CrossFit` [F] (held-out score of a
   chosen rule), `PreTestNormal` [G] (merge iff the gap looks small, under normal noise), `CutCurse` [F]

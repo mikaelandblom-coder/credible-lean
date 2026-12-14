@@ -2956,3 +2956,38 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
    consequence of listed declarations or has a Lean form since. Follow-up: (a), (b), (c) and (d) are done (2026-12-14), the limit of Prop 5.2 included; nothing is open.
+
+113. **A year's ultimate loss ratio: its best predictor is Bornhuetter–Ferguson with the credibility estimate of
+   the year's level as prior, which is Mack's (2000) credible reserve exactly, for any covariance of the years'
+   levels** (Lean `Core.blup_known_add`, `Core.predMse_known_add`, `Core.blup_eq_update`,
+   `Core.predMse_sub_blup_update` in `Core/BlupUpdate.lean`; `UltimatesPricing.blup_trueRatio_eq_bf`,
+   `predMse_trueRatio_bf`, `blup_level_eq_update`, `blup_trueRatio_eq_mack`, `predMse_bf_sub_blup` in
+   `Reserving/UltimateBF.lean`) (2026-12-14; part B; from the article review `paper/reviews/2026-12-14-article-review.md` §6; → 76, 89).
+   *Setting.* Finding 89's cell model (article §9, Prop 9.1): cells of accident years, variance proportional to
+   the pattern, any level covariance `G ⪰ 0` (`R` in the article), design `N`, the pattern known. Target: year
+   `s`'s true loss ratio `Y_s` (ultimate claims over `w_s`), past or running; `p_s` its developed share.
+   *(i) BF form (proved).* `Y_s = (claims so far)/w_s + (1 − p_s)·level_s + F`, `F` the unseen cells' noise,
+   uncorrelated with all data. A known part of the target passes through the BLUP (`Core.blup_known_add`), so
+   `Ŷ_s = p_s L̂_s + (1 − p_s)·L̃_s`, `L̃_s` the BLUP of the year's level from all cells (the year's own chain-ladder
+   ratio included, at volume `w p`). Unbiasedness holds: `p_s L̂_s` has mean `p_s μ_s`, the rest `(1 − p_s)μ_s`.
+   Every predictor `p_s L̂_s + (1 − p_s)d` errs by `(1 − p_s)² MSE_level(d) + (1 − p_s)s²/w_s` (`predMse_trueRatio_bf`).
+   *(ii) The level as an update (proved, any `K ≻ 0`).* If `a` is the BLUP of datum `u`'s signal from the other
+   data (error `V`) and the datum is that signal plus own noise `δ`, the BLUP from all data is `a + Z(e_u − a)`,
+   `Z = V/(V + δ)`, error `Vδ/(V + δ)`; `a` loses `V²/(V + δ)` (`Core.blup_eq_update`). Here `δ = s²_s/(w_s p_s)`.
+   *(iii) Mack exactly.* So `Ŷ_s = Z·CL + (1 − Z)·BF_m`, `m` the leave-this-year-out BLUP of the level, `Z = V/(V + s²/(wp))`:
+   Mack's Thm 2–3 `c* = p/(p + t)` with `t = (s²/w)/V`. Mack needs a prior independent of the year; here `m` may
+   correlate with the year's level through `G` (shared cohort level, AR(1), market), and `V = Var(level_s − m)`.
+   *(iv) Plain BF* with prior `m` (`Z = 0`; the owner's "rate from developed data, then BF") loses exactly
+   `(1 − p)² V²/(V + s²/(wp))` (`predMse_bf_sub_blup`), the review's formula with `V_m = V`, `ν = s²`: small near
+   `p = 0` and `p = 1`, largest in between. A prior from only some of the other years (developed years only)
+   loses in addition `(1 − p)²(a' − a)ᵀK(a' − a)` (`Core.predMse_eq_blup_add`): with a year effect shared across
+   cohorts, the same year's other immature cohorts inform the level and only the full BLUP uses them; then the
+   review's closed form holds with `V` of the full leave-one-out prior, not of the developed-years prior.
+   **Practice:** for the running year's loss ratio (monitoring, display, a year's own experience rating) compute
+   BF with the credibility rate as prior, entering the running year itself at volume `w p`; equivalently weight
+   CL by `Z = V/(V + s²/(wp))`. Plain BF from developed years is close only for very young or almost mature years.
+   **Known vs new:** the one-year, independent-prior case is Mack (2000) Thm 2–3 and 5 (`studies/literature.md` §10bk;
+   `Benktander.bestZ_mack`, `bestZ_randomPrior`); the update form (ii) is the standard sequential BLUP / kriging
+   update. New here: the exact identity in the cell model for any `G` with the prior a correlated BLUP, and the
+   loss of plain BF. **Not claimed:** anything about reserves' standard errors (article §9 keeps reserving out),
+   an estimated pattern (Prop 9.3), a calendar effect in the cells (it leaves Prop 9.1's setting).

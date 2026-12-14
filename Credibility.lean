@@ -11,6 +11,7 @@ import Credibility.Models.Data
 import Credibility.Core.Blend
 import Credibility.Core.Weights
 import Credibility.Core.Blup
+import Credibility.Core.BlupUpdate
 import Credibility.Moments.BlupMoments
 import Credibility.Distribution.PlugInSymmetric
 import Credibility.Price.PlugIn
@@ -50,6 +51,7 @@ import Credibility.Reserving.BenktanderPooledMoments
 import Credibility.Reserving.BenktanderMinque
 import Credibility.Reserving.UltimateSE
 import Credibility.Reserving.UltimatesPricing
+import Credibility.Reserving.UltimateBF
 import Credibility.Core.TwoCohorts
 import Credibility.Core.Merging
 import Credibility.Distribution.PreTestNormal

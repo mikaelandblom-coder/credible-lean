@@ -1371,6 +1371,43 @@ gives $\tfrac13$. The remedy is part (iii): subtract the offset, divide by $p$, 
 The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assumes that the error of an
 observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
 
+\paragraph{Where Bornhuetter--Ferguson belongs.}
+Bornhuetter--Ferguson is the right form for a different target: a year's own ultimate loss ratio. Let
+$Y_u = \sum_iy_ir_i$, summed over all cells of row $u$, those still to come included ($\sum_iy_i = 1$ over all of them),
+be row $u$'s realized ultimate loss ratio; the cells to come follow the same model and are not data.
+
+\begin{corollary}[A year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{cor:bfult}
+  In the setting of Proposition~\ref{prop:cl}, let $\delta_u = \nu_u/(w_up_u)$, let $a$ be the best unbiased weights for
+  $L_u$ on the ultimates of the other rows ($a_u = 0$), $m = a^\top\hat U$, with error $V$, and $Z = V/(V + \delta_u)$. Then:
+  \begin{enumerate}
+    \item[(i)] the best unbiased predictor of $Y_u$ is $p_u\hat U_u + (1 - p_u)\hat L_u$, with $\hat L_u$ the best unbiased predictor
+      of $L_u$ from all the cells, and every predictor $p_u\hat U_u + (1 - p_u)d^\top r$ ($\sum_id_i = 1$) has the error
+      $(1 - p_u)^2\mse_{L_u}(d) + (1 - p_u)\nu_u/w_u$;
+    \item[(ii)] $\hat L_u = m + Z(\hat U_u - m)$, so the predictor of (i) is $Z\hat U_u + (1 - Z)\bigl(p_u\hat U_u + (1 - p_u)m\bigr)$:
+      the credibility blend of chain ladder and Bornhuetter--Ferguson with prior $m$;
+    \item[(iii)] plain Bornhuetter--Ferguson, $p_u\hat U_u + (1 - p_u)m$, has exactly $(1 - p_u)^2V^2/(V + \delta_u)$ more error.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  (i) $Y_u = c^\top r + (1 - p_u)L_u + F$ with $c_i = y_i$ for $i \in u$ ($c^\top r = p_u\hat U_u$) and $F$ the noise of the cells to come,
+  uncorrelated with $r$ and $L$, $\Var F = (1 - p_u)\nu_u/w_u$. For $p_u < 1$, the unbiased weights for $Y_u$ are
+  $c + (1 - p_u)d$ with $\sum_id_i = 1$, and the error of $(c + (1 - p_u)d)^\top r - Y_u = (1 - p_u)(d^\top r - L_u) - F$ is
+  $(1 - p_u)^2\mse_{L_u}(d) + \Var F$; minimize over $d$ ($p_u = 1$ is trivial).
+  (ii) By Proposition~\ref{prop:cl}(ii) work with $\hat U$, covariance $K_x$ and $\ell_x = Re_u$; then $K_xe_u = \ell_x + \delta_ue_u$.
+  The weights $a$ satisfy $K_xa - \ell_x = \lambda\one + \alpha e_u$ (Lemma~\ref{lem:blup} on the other rows); reading row $u$
+  and expanding $\mse(a)$ gives $\alpha = -V$ and $(e_u - a)^\top K_x(e_u - a) = V + \delta_u$. So
+  $K_x(a + Z(e_u - a)) - \ell_x = (1 - Z)\lambda\one + (Z(V + \delta_u) - V)e_u$ is constant, and $a + Z(e_u - a)$ sums to one:
+  it is $a^*$ by Lemma~\ref{lem:constant}. (iii) By \eqref{eq:pyth} $a$ loses $Z^2(V + \delta_u) = V^2/(V + \delta_u)$ on $L_u$; scale by (i).
+\end{proof}
+
+So the running year's reported claims enter twice without double counting: once as a known amount, once, at volume
+$w_up_u$, as evidence of the year's level. For one row with an independent prior this is Mack's (2000) credible claims reserve, with
+his $t = (\nu_u/w_u)/V$; the corollary holds for every $R$, with a prior correlated with the year's level. Plain Bornhuetter--Ferguson
+with a rate from the other years loses little only for very young or almost mature years. A rate from the developed years alone
+loses in addition its distance to $a$, by \eqref{eq:pyth}: with a year effect shared by the cohorts (part of $R$),
+the same year's other immature rows inform $L_u$, and only the full predictor uses them. This is still pricing: the target is a
+year's loss ratio, not the standard error of a reserve.
+
 \paragraph{A pooled development pattern is a shared shock.}
 The pattern is rarely known; it is fitted on the triangles of all cohorts and applied to each. Let
 $f_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
@@ -1646,6 +1683,10 @@ Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
   (i) \ld{Benktander.cov_bf_sub_level}, $V_{BF}$ \ld{Benktander.var_bf_sub_level} (in the noise-adds model also
   \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
   \ld{BlendMoments.errVar_eq} \\
+Corollary~\ref{cor:bfult} (a year's ultimate) &
+  (i) \ld{UltimatesPricing.blup_trueRatio_eq_bf}, \ld{UltimatesPricing.predMse_trueRatio_bf} (from \ld{Core.blup_known_add},
+  \ld{Core.predMse_known_add}); (ii) \ld{UltimatesPricing.blup_level_eq_update}, \ld{UltimatesPricing.blup_trueRatio_eq_mack}
+  (from \ld{Core.blup_eq_update}); (iii) \ld{UltimatesPricing.predMse_bf_sub_blup} (from \ld{Core.predMse_sub_blup_update}) \\
 Proposition~\ref{prop:pattern} (pooled pattern) &
   \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $X_{jt}$ independent of $(f_t, X_{kt})$ and $X_{kt}$ of $f_t$, are
   implied by the independence assumed here, and it needs no condition on $\mathrm Ef_t$), and for the fitted correlation
@@ -1686,6 +1727,7 @@ $w_uy_i$ (\ld{Core.blup_congr}).
 \bib{Goldberger, A. S. (1962). Best linear unbiased prediction in the generalized linear regression model. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 369--375.}
 \bib{Harville, D. A. (1976). Extension of the Gauss--Markov theorem to include the estimation of random effects. \emph{Ann.\ Stat.} 4(2), 384--395.}
 \bib{Huang, W. and Wu, X. (2015). Credibility models with dependence structure over risks and time horizon. \emph{J. Ind.\ Manag.\ Optim.} 11(2), 365--380.}
+\bib{Mack, T. (2000). Credible claims reserves: the Benktander method. \emph{ASTIN Bull.} 30(2), 333--347.}
 \bib{Poon, J. (2013). Spatial cross-sectional credibility models with general dependence structure among risks. MSc project, Simon Fraser University.}
 \bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
 \bib{Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.} Springer.}
