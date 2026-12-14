@@ -1919,6 +1919,20 @@ lost by not using the best of them all?
   diagonal and $\tau^2 = z(K_{jj} - c)$; $z = 0$ would need $\tau^2 = 0$.
 \end{proof}
 
+\begin{proposition}[The price is positive when $b = e_j$]\label{prop:Core_price_pos_single}
+  \lean{Credibility.Core.blendWeight_ne_blupWeight_of_glsWeight_eq_single}
+  \leanok
+  \uses{thm:Core_blend_blup_iff}
+  Let $L = \tau^2 I$, $\tau^2 \ne 0$, $K$ positive definite, at least two cohorts, and
+  $b = e_j$. Then no blend of cohort $j$ is the best linear unbiased predictor of $\mu_j$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  Here $K_{ij} = K_{jj}$ for all $i$ (since $Kb$ is constant). If $w(z) = d^*$, the
+  constant of Theorem~\ref{thm:Core_blend_blup_iff} is $\tau^2 - zK_{jj}$ at $j$ and
+  $-zK_{jj}$ at some $i \ne j$, so $\tau^2 = 0$. With one cohort $e_j$ is the BLUP.
+\end{proof}
+
 \subsection*{One common correlation: the BLUP as a three-term blend}
 
 With one noise correlation $\rho$, $K_{ii} = \tau^2 + \sigma_i^2$ and

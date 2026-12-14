@@ -942,7 +942,7 @@ so its error is $E_j(z) = \mse_j(\omega(z))$. The BLUP is characterized by a fir
   and 2 (factor $\frac9{16}$) have best blends with error $0.7644$ against $0.7436$ for the BLUP, $2.8\%$ more. The price is an
   exact error, not an approximation, and is the same whatever the distribution.
 
-  The theorem excludes $b = e_j$, and there the price is always positive, even when row $j$ of $K$
+  The theorem excludes $b = e_j$, and there (with at least two cohorts) the price is always positive, even when row $j$ of $K$
   is constant off the diagonal. Indeed $b = e_j$ means $Ke_j \propto \one$, so $K_{ij} = K_{jj}$ for all $i$,
   and $\omega(z) = e_j$ for every $z$. The price is $0$ only if $e_j = d^*$, that is (Lemma~\ref{lem:blup})
   only if $Ke_j - \tau^2e_j$ is constant; its entries are $K_{jj}$ for $i \ne j$ and $K_{jj} - \tau^2$ for $i = j$,
@@ -1472,7 +1472,8 @@ Lemma~\ref{lem:constant} (constant residual) &
   \ld{Core.blupWeight_unique}, \ld{Core.mulVec_blupWeight} \\
 Theorem~\ref{thm:price} (price of the blend) &
   \ld{Core.errVar_eq_blupWeight_add}, \ld{Core.blendWeight_eq_blupWeight_iff},
-  \ld{Core.exists_blendWeight_eq_blupWeight_iff}, \ld{Core.blendWeight_eq_blupWeight_of_equalCol} \\
+  \ld{Core.exists_blendWeight_eq_blupWeight_iff}, \ld{Core.blendWeight_eq_blupWeight_of_equalCol},
+  \ld{Core.blendWeight_ne_blupWeight_of_glsWeight_eq_single} (Remark~\ref{rem:pricezero}: the price is positive at $b = e_j$) \\
 Corollary~\ref{cor:shrink} (towards the BLUP) &
   \ld{Core.linMse_add_smul_blupWeight_sub} \\
 Proposition~\ref{prop:three} (three-term BLUP) &

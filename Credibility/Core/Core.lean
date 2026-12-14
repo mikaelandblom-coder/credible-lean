@@ -1240,6 +1240,29 @@ theorem exists_blendWeight_eq_blupWeight_iff (hK : K.PosDef) (hτ : τ2 ≠ 0) (
   · rintro ⟨c, hne, hc⟩
     exact ⟨_, blendWeight_eq_blupWeight_of_equalCol hK j hc hne⟩
 
+/-- **The price is positive when the portfolio estimate is cohort `j`'s own** (`b = eⱼ`).
+For `L = τ²I`, `τ² ≠ 0` and at least two cohorts, if `glsWeight K = eⱼ` then no blend of
+cohort `j` is the best linear unbiased predictor: every blend is `eⱼ`, and `eⱼ` is the BLUP
+only when `τ² = 0`. (With one cohort `eⱼ` is the BLUP, so `J ≥ 2` is needed.) -/
+theorem blendWeight_ne_blupWeight_of_glsWeight_eq_single [Nontrivial J] (hK : K.PosDef)
+    (hτ : τ2 ≠ 0) (j : J) (hb : glsWeight K = Pi.single j 1) (z : ℝ) :
+    blendWeight K j z ≠ blupWeight K (τ2 • (1 : Matrix J J ℝ)) j := by
+  intro h
+  obtain ⟨i, hij⟩ := exists_ne j
+  obtain ⟨c, hc⟩ := (blendWeight_eq_blupWeight_iff hK _ j z).mp h
+  have hKij : K i j = K j j := by
+    have h1 := congrFun (mulVec_glsWeight hK) i
+    have h2 := congrFun (mulVec_glsWeight hK) j
+    rw [hb] at h1 h2
+    simp only [Matrix.mulVec_single_one, Matrix.col_apply] at h1 h2
+    rw [h1, h2]
+  have hj := hc j
+  have hi := hc i
+  simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
+    Matrix.one_apply_ne (Ne.symm hij), mul_zero, zero_sub] at hj hi
+  rw [hKij] at hi
+  exact hτ (by linarith)
+
 /-! #### The best predictor as GLS mean plus predicted residuals
 
 `d*ᵀμ̂ = μ̂ + (L K⁻¹)ⱼ (μ̂ - μ̂ 1)`: the portfolio mean plus the regression of `μⱼ` on the
