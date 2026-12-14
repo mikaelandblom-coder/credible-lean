@@ -6,6 +6,13 @@ Example 5.6, the §10 table and bullets): all agree to the digits printed.
 No mathematical error found. What follows: one inconsistency, readability, simplifications,
 small fixes, and the owner's two questions (BF in pricing; removing weaker Lean forms).
 
+**Status (2026-12-14):** §§1–4 applied to `paper/journal/article.tex`; §§5–6 open. Where applied differently:
+Thm 5.5 keeps both inequalities in its statement (the first is in Lean as `abs_bestZ_mul_norm_le`; a statement is
+not weakened), only the proof was shortened. The Prop 4.8 Wielandt step is proved inline as an unnumbered
+claim, so no theorem numbers shift. Letters renamed within each section: `w(z)`→`ω(z)`, imbalance `w_i`→`β_i`,
+generic weights `c`→`d`, equal covariance `c`→`γ` (and `d_j`→`f_j`), Prop 4.6 `λ,p,q,r`→`ξ,ξ_ik`, Prop 4.8 `A,a`→`M,m`,
+Prop 6.5 `z_j`→`ζ_j`, `a,g`→`x,x̄`, §9 `A`→`Γ`, `c`→`a`, `ρ_t`→`f_t`, `U_jt`→`X_jt`.
+
 ## 1. Inconsistency (fix before arXiv)
 
 - **The own-data weight jumps at the singularity.** Definition 5.4 sets `c_j = 1` when `b = e_j`,

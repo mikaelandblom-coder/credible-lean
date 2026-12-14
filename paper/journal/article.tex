@@ -103,7 +103,7 @@ lie in $[0, 1]$, and if not, what does a factor outside that interval mean?
 What does restricting the rate to the blend form cost, compared with the best
 linear predictor? And does the blend keep the classical balance property, that
 the credibility rates reproduce the portfolio's total claims? This article
-answers all four, exactly and for every covariance structure, from first and
+answers all four, exactly and for every noise covariance, from first and
 second moments only.
 
 \paragraph{An example.}
@@ -135,8 +135,8 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
     (Theorem~\ref{thm:z} and Corollary~\ref{cor:special}). With two cohorts and noise correlation $\rho$,
     $z_1 > 1$ exactly when $\sigma_1 < \rho\,\sigma_2$, below a singularity
     whose location we give; the condition does not involve $\tau^2$. Past the
-    singularity $z_1$ is negative, yet the blend itself varies smoothly through
-    it. The factor $z_j$ is awkward because the gap $\hmu_j - \hmu$ is
+    singularity $z_1$ is negative, yet the best blend extends continuously
+    through it. The factor $z_j$ is awkward because the gap $\hmu_j - \hmu$ is
     measured against a portfolio that contains cohort $j$. We propose to report
     next to it the \emph{own-data weight} $c_j = b_j + z_j(1 - b_j)$, the total
     weight of $\hmu_j$ in the blend, and prove that it never blows up:
@@ -145,7 +145,7 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
     practice, is harmless exactly when the best factor already lies in $[0, 1]$.
   \item \emph{The price of the blend form.} Against the best linear unbiased
     predictor (BLUP; Goldberger 1962) the blend loses exactly
-    $(w - d^*)^\top K (w - d^*)$, where $w$ and $d^*$ are the weights the
+    $(\omega - d^*)^\top K (\omega - d^*)$, where $\omega$ and $d^*$ are the weights the
     two rules put on the cohort estimates (Theorem~\ref{thm:price}). The
     price is zero if and only if cohort $j$ has the same covariance with every
     other cohort, which holds without correlation, for two cohorts, and when all
@@ -360,24 +360,24 @@ into a portfolio estimate $\hmu$. Any weights summing to one give an unbiased es
 the question is which give the most precise one.
 
 \paragraph{Within a cohort.}
-Within cohort $j$ the noise of different periods is uncorrelated, so for weights $c_t$ with
-$\sum_t c_t = 1$ the estimate $\sum_t c_t\mu_{jt}$ has error $\sum_t c_t\sigma_{jt}\varepsilon_{jt}$,
-of variance $\sum_t c_t^2\sigma_{jt}^2$.
+Within cohort $j$ the noise of different periods is uncorrelated, so for weights $d_t$ with
+$\sum_t d_t = 1$ the estimate $\sum_t d_t\mu_{jt}$ has error $\sum_t d_t\sigma_{jt}\varepsilon_{jt}$,
+of variance $\sum_t d_t^2\sigma_{jt}^2$.
 
 \begin{lemma}[Inverse-variance weights]\label{lem:invvar}
   Let $a_{jt} = \sigma_{jt}^{-2}\big/\sum_s\sigma_{js}^{-2}$ (thesis eq.~(23)). For every
-  $c$ with $\sum_t c_t = 1$,
-  $\sum_t c_t^2\sigma_{jt}^2 \ge \sum_t a_{jt}^2\sigma_{jt}^2 = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$,
-  with equality only for $c = a_{j\cdot}$.
+  $d$ with $\sum_t d_t = 1$,
+  $\sum_t d_t^2\sigma_{jt}^2 \ge \sum_t a_{jt}^2\sigma_{jt}^2 = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$,
+  with equality only for $d = a_{j\cdot}$.
 \end{lemma}
 \begin{proof}
   Put $S = \sum_s\sigma_{js}^{-2}$; then $a_{jt}\sigma_{jt}^2 = 1/S$ for every $t$. Hence
   \[
-    0 \le \sum_t (c_t - a_{jt})^2\sigma_{jt}^2
-      = \sum_t c_t^2\sigma_{jt}^2 - \frac{2}{S}\sum_t c_t + \sum_t a_{jt}^2\sigma_{jt}^2
-      = \sum_t c_t^2\sigma_{jt}^2 - \frac1S ,
+    0 \le \sum_t (d_t - a_{jt})^2\sigma_{jt}^2
+      = \sum_t d_t^2\sigma_{jt}^2 - \frac{2}{S}\sum_t d_t + \sum_t a_{jt}^2\sigma_{jt}^2
+      = \sum_t d_t^2\sigma_{jt}^2 - \frac1S ,
   \]
-  and $\sum_t a_{jt}^2\sigma_{jt}^2 = 1/S$. Equality forces $c_t = a_{jt}$ since $\sigma_{jt} > 0$.
+  and $\sum_t a_{jt}^2\sigma_{jt}^2 = 1/S$. Equality forces $d_t = a_{jt}$ since $\sigma_{jt} > 0$.
 \end{proof}
 
 From now on $a_{jt}$ are these weights, so $v_j = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$. A period
@@ -396,18 +396,18 @@ of ones and $e_j$ the $j$th unit vector.
     \qquad(\text{thesis eqs.~(24), (25)}).
   \end{equation}
   Then $\sum_j b_j = 1$ and $Kb = s^2\one$: every cohort estimate has the same covariance
-  with $\hmu$, namely $\cov(\hmu_i, \hmu) = s^2 = \Var(\hmu)$. For every $c \in \mathbb R^J$
-  with $\sum_j c_j = 1$,
+  with $\hmu$, namely $\cov(\hmu_i, \hmu) = s^2 = \Var(\hmu)$. For every $d \in \mathbb R^J$
+  with $\sum_j d_j = 1$,
   \[
-    \Var\Bigl(\sum_j c_j\hmu_j\Bigr) = c^\top K c = s^2 + (c - b)^\top K (c - b) \;\ge\; s^2 ,
+    \Var\Bigl(\sum_j d_j\hmu_j\Bigr) = d^\top K d = s^2 + (d - b)^\top K (d - b) \;\ge\; s^2 ,
   \]
-  with equality only for $c = b$.
+  with equality only for $d = b$.
 \end{theorem}
 \begin{proof}
   $K^{-1} \succ 0$ gives $\one^\top K^{-1}\one > 0$, so $s^2$ and $b$ are defined. Then
   $Kb = s^2\one$ and $\sum_j b_j = s^2\,\one^\top K^{-1}\one = 1$. Hence $b^\top Kb = s^2\sum_j b_j = s^2$
-  and, for $\sum_j c_j = 1$, $c^\top Kb = s^2$. Expanding,
-  $(c - b)^\top K(c - b) = c^\top Kc - 2s^2 + s^2$. The last claim holds because $K \succ 0$.
+  and, for $\sum_j d_j = 1$, $d^\top Kb = s^2$. Expanding,
+  $(d - b)^\top K(d - b) = d^\top Kd - 2s^2 + s^2$. The last claim holds because $K \succ 0$.
 \end{proof}
 
 The portfolio estimate $\hmu$ is thus the generalized least squares (GLS) estimate of the
@@ -504,28 +504,28 @@ When $K$ can be inverted by hand the factors have closed forms, and the portfoli
 are the factors rescaled to sum to one.
 
 \begin{corollary}[Equal covariances]\label{cor:special}
-  Let $J \ge 2$, $K \succ 0$, $K_{jj} = \tau^2 + v_j$ and $K_{ij} = c$ for all $i \ne j$. Put
-  $d_j = \tau^2 + v_j - c$ and assume $d_j \ne 0$ for all $j$. Then $b \ne e_j$ for every $j$,
+  Let $J \ge 2$, $K \succ 0$, $K_{jj} = \tau^2 + v_j$ and $K_{ij} = \gamma$ for all $i \ne j$. Put
+  $f_j = \tau^2 + v_j - \gamma$ and assume $f_j \ne 0$ for all $j$. Then $b \ne e_j$ for every $j$,
   \[
-    b_j = \frac{1/d_j}{\sum_i 1/d_i}, \qquad s^2 = c + \Bigl(\sum_i 1/d_i\Bigr)^{-1}, \qquad
-    z_j = \frac{\tau^2}{d_j} = \frac{\tau^2}{\tau^2 + v_j - c},
+    b_j = \frac{1/f_j}{\sum_i 1/f_i}, \qquad s^2 = \gamma + \Bigl(\sum_i 1/f_i\Bigr)^{-1}, \qquad
+    z_j = \frac{\tau^2}{f_j} = \frac{\tau^2}{\tau^2 + v_j - \gamma},
   \]
   and consequently $b_j = z_j/z_*$ with $z_* = \sum_i z_i$.
 \end{corollary}
 \begin{proof}
-  Put $w_i = 1/d_i$ and $w_* = \sum_i w_i$. Since $K = \diag(d) + c\,\one\one^\top$,
-  $(Kw)_i = d_iw_i + c\,w_* = 1 + c\,w_*$, that is $Kw = (1 + c\,w_*)\one$. If $1 + c\,w_*$ were
-  $0$ then $Kw = 0$, so $w = 0$, which is false. Hence $K^{-1}\one = w/(1 + c\,w_*)$ and
-  $\one^\top K^{-1}\one = w_*/(1 + c\,w_*) > 0$, so $w_* \ne 0$, $b = w/w_*$ and
-  $s^2 = (1 + c\,w_*)/w_* = c + 1/w_*$. As $J \ge 2$ and $w_i \ne 0$, $b \ne e_j$.
-  Then $g_j = \tau^2 + v_j - s^2 = d_j - 1/w_* = (w_* - w_j)/(w_jw_*) > 0$ by
-  Theorem~\ref{thm:z}(i), so $w_* \ne w_j$ and \eqref{eq:zj} gives
-  $z_j = \tau^2\,\frac{w_* - w_j}{w_*}\cdot\frac{w_jw_*}{w_* - w_j} = \tau^2 w_j$.
+  Put $n_i = 1/f_i$ and $n_* = \sum_i n_i$. Since $K = \diag(f) + \gamma\,\one\one^\top$,
+  $(Kn)_i = f_in_i + \gamma\,n_* = 1 + \gamma\,n_*$, that is $Kn = (1 + \gamma\,n_*)\one$. If $1 + \gamma\,n_*$ were
+  $0$ then $Kn = 0$, so $n = 0$, which is false. Hence $K^{-1}\one = n/(1 + \gamma\,n_*)$ and
+  $\one^\top K^{-1}\one = n_*/(1 + \gamma\,n_*) > 0$, so $n_* \ne 0$, $b = n/n_*$ and
+  $s^2 = (1 + \gamma\,n_*)/n_* = \gamma + 1/n_*$. As $J \ge 2$ and $n_i \ne 0$, $b \ne e_j$.
+  Then $g_j = \tau^2 + v_j - s^2 = f_j - 1/n_* = (n_* - n_j)/(n_jn_*) > 0$ by
+  Theorem~\ref{thm:z}(i), so $n_* \ne n_j$ and \eqref{eq:zj} gives
+  $z_j = \tau^2\,\frac{n_* - n_j}{n_*}\cdot\frac{n_jn_*}{n_* - n_j} = \tau^2 n_j$.
 \end{proof}
 
 Three cases are contained in this corollary.
 \begin{itemize}
-  \item \emph{No correlation} ($c = 0$, $K$ diagonal): $z_j = \tau^2/(\tau^2 + v_j)$ and
+  \item \emph{No correlation} ($\gamma = 0$, $K$ diagonal): $z_j = \tau^2/(\tau^2 + v_j)$ and
     $b_j \propto z_j$. With $\sigma_{jt}^2 = \sigma^2/w_{jt}$, $v_j = \sigma^2/w_{j*}$, and
     \[
       z_j = \frac{w_{j*}}{w_{j*} + \kappa}, \qquad \kappa = \frac{\sigma^2}{\tau^2},
@@ -533,19 +533,19 @@ Three cases are contained in this corollary.
     \]
     the factors and weights of B\"uhlmann and Straub (1970) (thesis eqs.~(28)--(30)),
     recovered exactly. It needs $J \ge 2$.
-  \item \emph{Two cohorts.} Write $v_j = \sigma_j^2$ and $c = K_{12}$. If
-    neither cohort is at its singularity, $\tau^2 + \sigma_j^2 \ne c$, then
-    $z_1 = \tau^2/(\tau^2 + \sigma_1^2 - c)$ and $b_1 = z_1/(z_1 + z_2)$. Here $c = \sigma_1\sigma_2\rho$ with $\rho = \rho_{12}$ whenever the noise
+  \item \emph{Two cohorts.} Write $v_j = \sigma_j^2$ and $\gamma = K_{12}$. If
+    neither cohort is at its singularity, $\tau^2 + \sigma_j^2 \ne \gamma$, then
+    $z_1 = \tau^2/(\tau^2 + \sigma_1^2 - \gamma)$ and $b_1 = z_1/(z_1 + z_2)$. Here $\gamma = \sigma_1\sigma_2\rho$ with $\rho = \rho_{12}$ whenever the noise
     levels of the two cohorts are proportional over time, for instance constant volumes
-    (thesis eq.~(32)); in general $c = \sigma_{12}^2\rho$ with $|\sigma_{12}^2| \le \sigma_1\sigma_2$ by
+    (thesis eq.~(32)); in general $\gamma = \sigma_{12}^2\rho$ with $|\sigma_{12}^2| \le \sigma_1\sigma_2$ by
     the Cauchy--Schwarz inequality. The factor is B\"uhlmann--Straub's with $\sigma_1^2$ replaced by
-    $\sigma_1^2 - c$: the noise cohort 1 shares with cohort 2 also sits in $\hmu$ and cancels in
+    $\sigma_1^2 - \gamma$: the noise cohort 1 shares with cohort 2 also sits in $\hmu$ and cancels in
     the gap. The identity $b_1 = z_1/(z_1 + z_2)$ is not in the thesis; it says that any split of a
     portfolio in two keeps the classical weight formula under correlation. For two cohorts the
-    excluded case $\tau^2 + \sigma_1^2 = c$ is exactly $b = e_1$, since
-    $K^{-1}\one \propto (K_{22} - c,\ K_{11} - c)$: there $\hmu = \hmu_1$ and the factor is singular
+    excluded case $\tau^2 + \sigma_1^2 = \gamma$ is exactly $b = e_1$, since
+    $K^{-1}\one \propto (K_{22} - \gamma,\ K_{11} - \gamma)$: there $\hmu = \hmu_1$ and the factor is singular
     (Section~\ref{sec:range}).
-  \item \emph{A common shock} ($c$ the same for all pairs, such as inflation): subtract $c$ from
+  \item \emph{A common shock} ($\gamma$ the same for all pairs, such as inflation): subtract $\gamma$ from
     each cohort's noise variance and use the classical formulas.
 \end{itemize}
 
@@ -560,22 +560,22 @@ Three cases are contained in this corollary.
 \begin{proposition}[Three cohorts: the converse]\label{prop:converse}
   Let $J = 3$, $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, and all $b_j \ne 0$. If
   $b_j = z_j/z_*$ for every $j$, where $z_* = \sum_i z_i$ and $z_j$ is given by \eqref{eq:zj},
-  then $K_{ij} = c$ for all $i \ne j$, for one $c$.
+  then $K_{ij} = \gamma$ for all $i \ne j$, for one $\gamma$.
 \end{proposition}
 \begin{proof}
   Since all $b_j \ne 0$ and $J = 3$, $b \ne e_j$ and \eqref{eq:zj} defines the $z_j$, with
-  $g_j > 0$. The hypothesis presupposes $z_* \ne 0$. Put $\lambda = \tau^2/z_* - s^2$.
+  $g_j > 0$. The hypothesis presupposes $z_* \ne 0$. Put $\xi = \tau^2/z_* - s^2$.
   The hypothesis $z_j = z_*b_j$ reads $(1 - b_j)\tau^2 = z_*b_j(K_{jj} - s^2)$, i.e.\
   $(1 - b_j)\tau^2/z_* = b_j(K_{jj} - s^2)$. From $Kb = s^2\one$,
   $\sum_{i \ne j}K_{ji}b_i = s^2 - K_{jj}b_j$, and $\sum_{i \ne j}b_i = 1 - b_j$, so
   \[
-    \sum_{i \ne j}(K_{ji} + \lambda)\,b_i = s^2 + \lambda - b_j(K_{jj} + \lambda)
+    \sum_{i \ne j}(K_{ji} + \xi)\,b_i = s^2 + \xi - b_j(K_{jj} + \xi)
     = \tau^2/z_* - b_j\bigl(K_{jj} - s^2 + \tau^2/z_*\bigr) = 0
   \]
-  by the preceding relation. For $j = 1, 2, 3$ and $p = K_{12} + \lambda$, $q = K_{13} + \lambda$,
-  $r = K_{23} + \lambda$ this is the system $p\,b_2 + q\,b_3 = 0$, $p\,b_1 + r\,b_3 = 0$,
-  $q\,b_1 + r\,b_2 = 0$, whose determinant is $-2b_1b_2b_3 \ne 0$. So $p = q = r = 0$ and every
-  off-diagonal $K_{ij}$ equals $-\lambda$.
+  by the preceding relation. For $j = 1, 2, 3$ and $\xi_{ik} = K_{ik} + \xi$ this is the system
+  $\xi_{12}\,b_2 + \xi_{13}\,b_3 = 0$, $\xi_{12}\,b_1 + \xi_{23}\,b_3 = 0$,
+  $\xi_{13}\,b_1 + \xi_{23}\,b_2 = 0$, whose determinant is $-2b_1b_2b_3 \ne 0$. So all $\xi_{ik} = 0$ and every
+  off-diagonal $K_{ij}$ equals $-\xi$.
 \end{proof}
 
 \subsection{What ignoring the correlation costs}
@@ -633,42 +633,49 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   \end{enumerate}
 \end{proposition}
 \begin{proof}
-  Write $a = \lambda_{\min}$, $A = \lambda_{\max}$. If $A = a$ then $C = I$ and $\tilde d = d^*$, so
-  assume $A > a$. For $(d, t) \in \mathbb R^J \times \mathbb R$ let
-  $Q(d, t) = \Var(\sum_i d_i\hmu_i - t\mu_j) = d^\top Kd - 2t\tau^2d_j + t^2\tau^2$, and $\tilde Q$ the
+  Write $m = \lambda_{\min}$, $M = \lambda_{\max}$. For $(d, \theta) \in \mathbb R^J \times \mathbb R$ let
+  $Q(d, \theta) = \Var(\sum_i d_i\hmu_i - \theta\mu_j) = d^\top Kd - 2\theta\tau^2d_j + \theta^2\tau^2$, and $\tilde Q$ the
   same with $\tilde K$. Then
   \[
-    Q(d, t) = \tau^2\bigl(\lVert d\rVert^2 - 2td_j + t^2\bigr) + d^\top Nd, \qquad
-    \tilde Q(d, t) = \tau^2\bigl(\lVert d\rVert^2 - 2td_j + t^2\bigr) + \sum_iv_id_i^2 ,
+    Q(d, \theta) = \tau^2\bigl(\lVert d\rVert^2 - 2\theta d_j + \theta^2\bigr) + d^\top Nd, \qquad
+    \tilde Q(d, \theta) = \tau^2\bigl(\lVert d\rVert^2 - 2\theta d_j + \theta^2\bigr) + \sum_iv_id_i^2 ,
   \]
-  and $\lVert d\rVert^2 - 2td_j + t^2 \ge (d_j - t)^2 \ge 0$. With $x_i = \sqrt{v_i}\,d_i$,
-  $d^\top Nd = x^\top Cx \in [a, A]\,\lVert x\rVert^2 = [a, A]\sum_iv_id_i^2$. As $a \le 1 \le A$,
+  and $\lVert d\rVert^2 - 2\theta d_j + \theta^2 \ge (d_j - \theta)^2 \ge 0$. With $\chi_i = \sqrt{v_i}\,d_i$,
+  $d^\top Nd = \chi^\top C\chi \in [m, M]\,\lVert\chi\rVert^2 = [m, M]\sum_iv_id_i^2$. As $m \le 1 \le M$,
   \begin{equation}\label{eq:sandwich}
-    a\,\tilde Q(d, t) \le Q(d, t) \le A\,\tilde Q(d, t)\quad\text{for all } d, t .
+    m\,\tilde Q(d, \theta) \le Q(d, \theta) \le M\,\tilde Q(d, \theta)\quad\text{for all } d, \theta .
   \end{equation}
-  Taking $t = 1$ gives (b).
+  Taking $\theta = 1$ gives (b).
 
-  (a) The first inequality is Lemma~\ref{lem:blup}. For the second, let $h = \tilde d - d^*$, so $\sum_ih_i = 0$,
-  and $q = h^\top Kh$; by \eqref{eq:pyth}, $\mse_j(\tilde d) = \mse_j(d^*) + q$. By Lemma~\ref{lem:blup} for $K$
-  and for $\tilde K$ (whose best predictor is $\tilde d$), $Kd^* - \ell$ and $\tilde K\tilde d - \ell$ are constant
-  vectors, so $h^\top(Kd^* - \ell) = 0 = h^\top(\tilde K\tilde d - \ell)$ and $h^\top(K\tilde d - \ell) = q$.
-  Expanding the quadratic forms at $s\tilde d + uh$ with $t = s$, for all real $s$, $u$,
+  (a) The first inequality is Lemma~\ref{lem:blup}. For the second we use Wielandt's inequality, proved here once.
+  \emph{Let $Q$, $\tilde Q$ be positive semidefinite quadratic forms on a real vector space, with polar forms
+  $Q(x, y)$, $\tilde Q(x, y)$, such that $m\tilde Q \le Q \le M\tilde Q$. If $\tilde Q(x, y) = 0$, then
+  $Q(x, y)^2 \le \bigl(\tfrac{M - m}{M + m}\bigr)^2Q(x)\,Q(y)$.}
+  If $Q(x)Q(y) = 0$ this is the Cauchy--Schwarz inequality for $Q$. Otherwise take real $\alpha$, $\beta$ and put
+  $W = \tilde Q(\alpha x \pm \beta y) = \alpha^2\tilde Q(x) + \beta^2\tilde Q(y)$ (the same for both signs, since $\tilde Q(x, y) = 0$),
+  $S = \alpha^2Q(x) + \beta^2Q(y)$ and $X = 2\alpha\beta\,Q(x, y)$. Then $Q(\alpha x + \beta y) = S + X \le MW$ and
+  $Q(\alpha x - \beta y) = S - X \ge mW$, so $m(S + X) \le mMW \le M(S - X)$, that is $(M + m)X \le (M - m)S$; with $\beta$
+  replaced by $-\beta$ this gives $(M + m)\,\lvert X\rvert \le (M - m)S$. Choosing $\alpha = \sqrt{Q(y)}$, $\beta = \sqrt{Q(x)}$
+  makes $S = 2Q(x)Q(y)$ and $\lvert X\rvert = 2\sqrt{Q(x)Q(y)}\,\lvert Q(x, y)\rvert$, which is the claim.
+
+  Now let $h = \tilde d - d^*$, so $\sum_ih_i = 0$, and $q = h^\top Kh$; by \eqref{eq:pyth},
+  $\mse_j(\tilde d) = \mse_j(d^*) + q$. By Lemma~\ref{lem:blup} for $K$ and for $\tilde K$ (whose best predictor is
+  $\tilde d$), $Kd^* - \ell$ and $\tilde K\tilde d - \ell$ are constant vectors, so
+  $h^\top(Kd^* - \ell) = 0 = h^\top(\tilde K\tilde d - \ell)$ and $h^\top(K\tilde d - \ell) = q$. Take
+  $x = (\tilde d, 1)$ and $y = (h, 0)$ in $\mathbb R^J \times \mathbb R$. The polar form of $Q$ is
+  $Q\bigl((d, \theta), (d', \theta')\bigr) = d^\top Kd' - \tau^2(\theta d'_j + \theta'd_j) + \theta\theta'\tau^2$, so
   \[
-    Q(s\tilde d + uh, s) = s^2P + 2suq + u^2q, \qquad
-    \tilde Q(s\tilde d + uh, s) = s^2\tilde P + u^2\tilde q ,
+    \tilde Q(x, y) = h^\top(\tilde K\tilde d - \ell) = 0, \qquad Q(x, y) = h^\top(K\tilde d - \ell) = q, \qquad
+    Q(x) = \mse_j(\tilde d), \quad Q(y) = q .
   \]
-  with $P = \mse_j(\tilde d)$, $\tilde P = \widetilde{\mse}_j(\tilde d)$ and $\tilde q = h^\top\tilde Kh$.
-  Put $X = 2suq$ and $S = s^2P + u^2q$. Then \eqref{eq:sandwich} at $(s, u)$ and at $(s, -u)$ gives
-  $S + X \le A\tilde Q$ and $a\tilde Q \le S - X$ (with $\tilde Q = s^2\tilde P + u^2\tilde q$), hence
-  $a(S + X) \le aA\tilde Q \le A(S - X)$, i.e.\ $(A + a)X \le (A - a)S$. Choose $s = A - a > 0$ and
-  $u = A + a$ and divide by $A - a$:
-  $2(A + a)^2q \le (A - a)^2P + (A + a)^2q$, that is $(A + a)^2q \le (A - a)^2P$. With
-  $P = \mse_j(d^*) + q$ this reads $4aA\,P \le (A + a)^2\mse_j(d^*)$, the second inequality.
-  The bound $1/(1 - \delta^2)$ follows because $(A + a)^2/(4aA) = (\kappa + 1)^2/(4\kappa)$ with
-  $\kappa = A/a$ increases in $\kappa \ge 1$, and $A/a \le (1 + \delta)/(1 - \delta)$, for which it equals $1/(1-\delta^2)$.
+  Wielandt's inequality, valid by \eqref{eq:sandwich}, gives $q^2 \le \bigl(\tfrac{M - m}{M + m}\bigr)^2\mse_j(\tilde d)\,q$, so
+  $q \le \bigl(\tfrac{M - m}{M + m}\bigr)^2\bigl(\mse_j(d^*) + q\bigr)$. This is trivial if $q = 0$. Since
+  $1 - \bigl(\tfrac{M - m}{M + m}\bigr)^2 = 4mM/(M + m)^2$, it gives $q \le \frac{(M - m)^2}{4mM}\mse_j(d^*)$, hence
+  $\mse_j(\tilde d) = \mse_j(d^*) + q \le \frac{(M + m)^2}{4mM}\mse_j(d^*)$, the second inequality. The bound $1/(1 - \delta^2)$ follows because $(M + m)^2/(4mM) = (R + 1)^2/(4R)$ with
+  $R = M/m$ increases in $R \ge 1$, and $R \le (1 + \delta)/(1 - \delta)$, for which it equals $1/(1-\delta^2)$.
 
   (c) The eigenvalues of $\bigl(\begin{smallmatrix}1 & r\\ r & 1\end{smallmatrix}\bigr)$ are $1 \pm |r|$, so
-  $(A + a)^2/(4aA) = 4/(4(1 - r^2))$.
+  $(M + m)^2/(4mM) = 4/(4(1 - r^2))$.
 \end{proof}
 
 \begin{remark}[Efficiency and stated precision]\label{rem:ignore}
@@ -683,7 +690,7 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   more error than the best, while the stated error is only guaranteed to be within the factors
   $0.5$ and $1.5$ of the truth. Both bounds are worst cases over $\tau^2$ and the $v_i$ and
   concern true parameters; with estimated ones the comparison can turn
-  (Section~\ref{sec:estimation}).
+  (see the companion paper, Andblom 2026).
 \end{remark}
 
 \section{When the factor leaves \texorpdfstring{$[0,1]$}{[0,1]}}\label{sec:range}
@@ -767,10 +774,10 @@ $A_1 = \sigma_1\sigma_2(\rho^* - \rho)$.
   thesis's example ($\sigma_1^2/\tau^2 = 1$, $\sigma_2^2/\tau^2 = 16$) it lies at $\rho^* = \frac12$.
 \end{remark}
 
-The factor blows up at $\rho^*$ and changes sign there, but the blend does not. Write the best
+The factor blows up at $\rho^*$ and changes sign there, but the best blend does not: $c_1$ has a finite limit. Write the best
 blend of cohort~1 as $\hmu_1^{\,b} = c_1\hmu_1 + (1 - c_1)\hmu_2$.
 
-\begin{proposition}[The blend is smooth through the singularity]\label{prop:smooth}
+\begin{proposition}[The own-data weight through the singularity]\label{prop:smooth}
   In the setting of Theorem~\ref{thm:two}, for $\rho \ne \rho^*$,
   \[
     z_1(1 - b_1) = \frac{\tau^2}{D}, \qquad
@@ -778,34 +785,39 @@ blend of cohort~1 as $\hmu_1^{\,b} = c_1\hmu_1 + (1 - c_1)\hmu_2$.
   \]
   Hence $c_1 > 1$ if and only if $\sigma_1 < \rho\,\sigma_2$, whether or not $\rho < \rho^*$, and $c_1$ is a
   rational function of $(\sigma_1, \sigma_2, \tau^2, \rho)$ with denominator $D \ge 2\tau^2$. At $\rho = \rho^*$
-  the estimate $\hmu$ equals $\hmu_1$, so every factor gives the same blend $\hmu_1$; the limit of the
-  best blend on either side, $(1 + \tau^2/D)\hmu_1 - (\tau^2/D)\hmu_2$, is the best linear unbiased
-  predictor of Section~\ref{sec:blup}, which is not of the blend form there.
+  the estimate $\hmu$ equals $\hmu_1$, so every factor gives the same blend $\hmu_1$ and the blend family
+  degenerates (Definition~\ref{def:own} puts $c_1 = 1$ there). The best blend nevertheless extends
+  continuously through $\rho^*$: its limit on either side, $(1 + \tau^2/D)\hmu_1 - (\tau^2/D)\hmu_2$ (so
+  $c_1 \to 1 + \tau^2/D$), is the best linear unbiased predictor of Section~\ref{sec:blup}, which is not of
+  the blend form there.
 \end{proposition}
 \begin{proof}
   $1 - b_1 = A_1/D$ and $z_1 = \tau^2/A_1$ give the first identity. Then
   $c_1 = A_2/D + \tau^2/D$, and $1 - c_1 = (D - A_2 - \tau^2)/D = (A_1 - \tau^2)/D
   = \sigma_1(\sigma_1 - \rho\sigma_2)/D$. For the limit: for $\rho \ne \rho^*$ the blend is the
-  BLUP (Theorem~\ref{thm:price} below, $J = 2$), the weights $d^*$ of Lemma~\ref{lem:blup} depend
+  BLUP (Theorem~\ref{thm:price}, proved in Section~\ref{sec:blup}, $J = 2$), the weights $d^*$ of Lemma~\ref{lem:blup} depend
   continuously on $K \succ 0$, and the formula for $c_1$ is continuous at $\rho^*$, where $A_2 = D$.
 \end{proof}
 
 So a reported $z_1$ of $-3$ or $40$ near $\rho^*$ is not a sign that the rate is extreme: the
 gap $\hmu_1 - \hmu$ it multiplies is small in the same proportion. It does mean that $z_1$ is the
-wrong number to look at: near $\rho^*$ it is very sensitive to the estimated parameters, while $c_1$ varies
-smoothly with them.
+wrong number to look at: near $\rho^*$ it is very sensitive to the estimated parameters, while $c_1$ stays bounded and
+extends continuously through $\rho^*$.
 
 \subsection{Any number of cohorts}
 
-For general $J$ the best blend of cohort $j$ is $\sum_iw_i\hmu_i$ with $w = z_je_j + (1 - z_j)b$, so
+For general $J$ the best blend of cohort $j$ is $\sum_i\omega_i\hmu_i$ with $\omega = z_je_j + (1 - z_j)b$, so
 the weight on the cohort's own estimate is $b_j + z_j(1 - b_j)$.
 
 \begin{definition}[Own-data weight]\label{def:own}
   The \emph{own-data weight} of cohort $j$ is $c_j = b_j + z_j(1 - b_j)$, the coefficient of $\hmu_j$ in
-  its best blend; if $b = e_j$, put $c_j = 1$ (the blend is $\hmu_j$ whatever $z$).
+  its best blend; if $b = e_j$, the factor is undefined and we put $c_j = 1$ \emph{by convention}
+  (the blend is $\hmu_j$ whatever $z$). This is not a limit: for two cohorts $c_1 \to 1 + \tau^2/D$ as
+  $\rho \to \rho^*$ (Proposition~\ref{prop:smooth}), and for $J \ge 3$ the limit of
+  $c_j - b_j = (1 - b_j)^2\tau^2/g_j$ as $b \to e_j$ can depend on the direction of approach.
 \end{definition}
 
-Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ and does not blow up.
+Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ (at $b = e_j$ by the convention) and bounded.
 
 \begin{theorem}[The own-data weight is bounded]\label{thm:c}
   Let $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, $\tau^2 > 0$, and let $\lambda_{\min}(K)$ be its
@@ -820,15 +832,15 @@ Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ and does not blow up.
 \end{theorem}
 \begin{proof}
   If $b = e_j$ both claims are trivial. Otherwise, by Theorem~\ref{thm:z},
-  $z_j = (1 - b_j)\tau^2/g_j$ with $g_j = (e_j - b)^\top K(e_j - b) \ge \lambda_{\min}(K)\lVert e_j - b\rVert^2$
-  (Rayleigh quotient), and $|1 - b_j| = |(e_j - b)_j| \le \lVert e_j - b\rVert$. Hence
+  $z_j = (1 - b_j)\tau^2/g_j$ with $g_j = (e_j - b)^\top K(e_j - b)$. Put $n = \lVert e_j - b\rVert > 0$. Two facts:
+  $g_j \ge \lambda_{\min}(K)\,n^2$ (Rayleigh quotient) and $|1 - b_j| = |(e_j - b)_j| \le n$. Hence
   \[
-    |z_j|\,\lVert e_j - b\rVert = \frac{|1 - b_j|\,\tau^2\,\lVert e_j - b\rVert}{g_j}
-      \le \frac{\tau^2\lVert e_j - b\rVert^2}{g_j} \le \frac{\tau^2}{\lambda_{\min}(K)},
+    c_j - b_j = z_j(1 - b_j) = \frac{(1 - b_j)^2\tau^2}{g_j} \in \Bigl[0,\ \frac{\tau^2n^2}{g_j}\Bigr]
+      \subseteq \Bigl[0,\ \frac{\tau^2}{\lambda_{\min}(K)}\Bigr],
+    \qquad
+    |z_j|\,n = \frac{|1 - b_j|\,\tau^2 n}{g_j} \le \frac{\tau^2n^2}{g_j} \le \frac{\tau^2}{\lambda_{\min}(K)} .
   \]
-  and $c_j - b_j = z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$ lies between $0$ and
-  $\tau^2\lVert e_j - b\rVert^2/g_j \le \tau^2/\lambda_{\min}(K)$. The last statement is
-  Proposition~\ref{prop:K}, $K \succeq \tau^2I$.
+  The last statement is Proposition~\ref{prop:K}, $K \succeq \tau^2I$.
 \end{proof}
 
 Two consequences. First, $c_j \ge b_j$ always: the rate of cohort $j$ puts at least as much weight on its
@@ -883,11 +895,11 @@ The blend uses one number $z_j$ and one portfolio estimate. The best linear unbi
 (BLUP) of Lemma~\ref{lem:blup} is free to weigh all $J$ estimates separately, so it is at least as
 accurate. This section computes the difference exactly and says when it vanishes. Fix a cohort $j$, write $\ell = \tau^2e_j$ and let $d^*$ be the vector of
 Lemma~\ref{lem:blup}; when several cohorts are involved we write $d^{(j)}$ for it. The blend with factor $z$ is
-$\sum_iw_i(z)\hmu_i$ with
+$\sum_i\omega_i(z)\hmu_i$ with
 \[
-  w(z) = z\,e_j + (1 - z)\,b , \qquad \sum_iw_i(z) = 1 ,
+  \omega(z) = z\,e_j + (1 - z)\,b , \qquad \sum_i\omega_i(z) = 1 ,
 \]
-so its error is $E_j(z) = \mse_j(w(z))$. The BLUP is characterized by a first-order condition.
+so its error is $E_j(z) = \mse_j(\omega(z))$. The BLUP is characterized by a first-order condition.
 
 \begin{lemma}[Constant residual]\label{lem:constant}
   Let $K \succ 0$. If $\sum_id_i = 1$ and $Kd - \ell$ is a constant vector, then $d = d^*$.
@@ -902,32 +914,32 @@ so its error is $E_j(z) = \mse_j(w(z))$. The BLUP is characterized by a first-or
   Let $K \succ 0$ and $J \ge 2$, fix a cohort $j$. For every factor $z$,
   \begin{equation}\label{eq:price}
     E_j(z) = \mse_j(d^*) + \pi_j(z), \qquad
-    \pi_j(z) = \bigl(w(z) - d^*\bigr)^\top K\,\bigl(w(z) - d^*\bigr) \ge 0 ,
+    \pi_j(z) = \bigl(\omega(z) - d^*\bigr)^\top K\,\bigl(\omega(z) - d^*\bigr) \ge 0 ,
   \end{equation}
   the \emph{price of the blend form}. If $b \ne e_j$, the best factor $z_j$ minimizes $\pi_j$, and the
-  price $\pi_j = \pi_j(z_j)$ is $0$ if and only if $K_{ij}$ takes the same value $c$ for all $i \ne j$.
-  In that case $c \ne K_{jj}$, $z_j = \tau^2/(K_{jj} - c)$ and the best blend is the BLUP.
+  price $\pi_j = \pi_j(z_j)$ is $0$ if and only if $K_{ij}$ takes the same value $\gamma$ for all $i \ne j$.
+  In that case $\gamma \ne K_{jj}$, $z_j = \tau^2/(K_{jj} - \gamma)$ and the best blend is the BLUP.
 \end{theorem}
 \begin{proof}
-  Since $\sum_iw_i(z) = 1$, \eqref{eq:price} is eq.~\eqref{eq:pyth} with $d = w(z)$. Since
+  Since $\sum_i\omega_i(z) = 1$, \eqref{eq:price} is eq.~\eqref{eq:pyth} with $d = \omega(z)$. Since
   $\mse_j(d^*)$ does not depend on $z$, the best factor minimizes $\pi_j$, and $\pi_j(z) = 0$ if and
-  only if $w(z) = d^*$.
+  only if $\omega(z) = d^*$.
 
-  ($\Rightarrow$) Let $\pi_j = 0$, so $w(z_j) = d^*$. As $Kw(z) = zKe_j + (1 - z)s^2\one$ and
+  ($\Rightarrow$) Let $\pi_j = 0$, so $\omega(z_j) = d^*$. As $K\omega(z) = zKe_j + (1 - z)s^2\one$ and
   $Kd^* - \ell$ is constant (Lemma~\ref{lem:blup}), $z_jKe_j - \tau^2e_j = m\one$ for a number $m$. Its
   $i$th entry is $z_jK_{ij}$ for $i \ne j$ and $z_jK_{jj} - \tau^2$ for $i = j$. If $z_j = 0$ then $m = 0$
   and $-\tau^2 = 0$, impossible; so $z_j \ne 0$ and $K_{ij} = m/z_j$ for all $i \ne j$.
 
-  ($\Leftarrow$) Let $K_{ij} = c$ for all $i \ne j$. Then $Ke_j = c\one + (K_{jj} - c)e_j$. If $K_{jj} = c$,
-  then $K^{-1}\one \propto e_j$, so $b = e_j$, excluded. So $K_{jj} \ne c$; put $z = \tau^2/(K_{jj} - c)$. Then
-  $zKe_j - \tau^2e_j = zc\,\one$, hence $Kw(z) - \ell$ is constant, and $w(z) = d^*$ by
+  ($\Leftarrow$) Let $K_{ij} = \gamma$ for all $i \ne j$. Then $Ke_j = \gamma\one + (K_{jj} - \gamma)e_j$. If $K_{jj} = \gamma$,
+  then $K^{-1}\one \propto e_j$, so $b = e_j$, excluded. So $K_{jj} \ne \gamma$; put $z = \tau^2/(K_{jj} - \gamma)$. Then
+  $zKe_j - \tau^2e_j = z\gamma\,\one$, hence $K\omega(z) - \ell$ is constant, and $\omega(z) = d^*$ by
   Lemma~\ref{lem:constant}. So $E_j(z) = \mse_j(d^*)$ is the least error of any weights summing to
   one, $z$ is a best factor, and $z = z_j$ by uniqueness (Theorem~\ref{thm:z}(ii)).
 \end{proof}
 
 \begin{remark}[When is the price zero?]\label{rem:pricezero}
   The condition concerns row $j$ of $K$ only: cohort $j$ must covary equally with every other cohort.
-  It holds (a)~without correlation ($K$ diagonal, $c = 0$), where the blend is the
+  It holds (a)~without correlation ($K$ diagonal, $\gamma = 0$), where the blend is the
   B\"uhlmann--Straub premium; (b)~for two cohorts, where there is only one other cohort, so that the
   best two-cohort blend of Section~\ref{sec:range} is the BLUP; (c)~when all covariances are equal, the
   common shock of Corollary~\ref{cor:special}. Otherwise the price is positive and can differ between
@@ -938,15 +950,15 @@ so its error is $E_j(z) = \mse_j(w(z))$. The BLUP is characterized by a first-or
 \end{remark}
 
 \begin{corollary}[Moving towards the BLUP]\label{cor:shrink}
-  Let $\sum_iw_i = 1$ and $\theta \in \mathbb R$. The weights $w + \theta(d^* - w)$ sum to one and
+  Let $\sum_i\omega_i = 1$ and $\theta \in \mathbb R$. The weights $\omega + \theta(d^* - \omega)$ sum to one and
   \[
-    \mse_j\bigl(w + \theta(d^* - w)\bigr) = \mse_j(d^*) + (1 - \theta)^2\,(w - d^*)^\top K(w - d^*) .
+    \mse_j\bigl(\omega + \theta(d^* - \omega)\bigr) = \mse_j(d^*) + (1 - \theta)^2\,(\omega - d^*)^\top K(\omega - d^*) .
   \]
   In particular a rate that moves a share $\theta$ of the way from the blend to the BLUP keeps the
   fraction $(1 - \theta)^2$ of the price: half way keeps a quarter.
 \end{corollary}
 \begin{proof}
-  Apply \eqref{eq:pyth} to $d = w + \theta(d^* - w)$, for which $d - d^* = (1 - \theta)(w - d^*)$.
+  Apply \eqref{eq:pyth} to $d = \omega + \theta(d^* - \omega)$, for which $d - d^* = (1 - \theta)(\omega - d^*)$.
 \end{proof}
 
 \paragraph{One common correlation.}
@@ -961,30 +973,30 @@ three means. We write $\sigma$ for the vector $(\sigma_i)$, $\sigma_i = \sqrt{v_
   $Q = \sum_i\sigma_i^2/\delta_i$ and $\bar\mu_\sigma = \sum_i(\sigma_i/\delta_i)\hmu_i/S$ (the
   $\sigma/\delta$-weighted mean). Then $1 + \rho Q > 0$ and the BLUP of $\mu_j$ is
   \[
-    \hat\mu_j^{\,\mathrm{BLUP}} = z_j\,\hmu_j + y_j\,\bar\mu_\sigma + (1 - z_j - y_j)\,\hmu, \qquad
-    z_j = \frac{\tau^2}{\delta_j}, \quad y_j = -\frac{z_j\,\rho\,\sigma_j\,S}{1 + \rho Q}.
+    \hat\mu_j^{\,\mathrm{BLUP}} = \zeta_j\,\hmu_j + y_j\,\bar\mu_\sigma + (1 - \zeta_j - y_j)\,\hmu, \qquad
+    \zeta_j = \frac{\tau^2}{\delta_j}, \quad y_j = -\frac{\zeta_j\,\rho\,\sigma_j\,S}{1 + \rho Q}.
   \]
   If all $\sigma_i$ are equal, $\bar\mu_\sigma = \hmu$ and the BLUP is the blend with
   $z = \tau^2/(\tau^2 + (1 - \rho)\sigma^2)$.
 \end{proposition}
 \begin{proof}
-  Put $a = (\sigma_i/\delta_i)_i \ne 0$. Then $a^\top Ka = \sum_i\delta_ia_i^2 + \rho(\sigma^\top a)^2
+  Put $x = (\sigma_i/\delta_i)_i \ne 0$. Then $x^\top Kx = \sum_i\delta_ix_i^2 + \rho(\sigma^\top x)^2
   = Q + \rho Q^2 = Q(1 + \rho Q)$, which is positive because $K \succ 0$ and $Q > 0$; so $1 + \rho Q > 0$.
-  Let $g = a/S$, so $\sum_ig_i = 1$ and $\bar\mu_\sigma = g^\top\hmu$, and let $d$ be the weights of the
-  displayed predictor; $\sum_id_i = z_j + y_j + (1 - z_j - y_j) = 1$. Now
-  $Ke_j = \delta_je_j + \rho\sigma_j\sigma$, $Kg = \sigma(1 + \rho Q)/S$ and $Kb = s^2\one$, so
+  Let $\bar x = x/S$, so $\sum_i\bar x_i = 1$ and $\bar\mu_\sigma = \bar x^\top\hmu$, and let $d$ be the weights of the
+  displayed predictor; $\sum_id_i = \zeta_j + y_j + (1 - \zeta_j - y_j) = 1$. Now
+  $Ke_j = \delta_je_j + \rho\sigma_j\sigma$, $K\bar x = \sigma(1 + \rho Q)/S$ and $Kb = s^2\one$, so
   \[
-    Kd - \tau^2e_j = (z_j\delta_j - \tau^2)\,e_j + \Bigl(z_j\rho\sigma_j + y_j\frac{1 + \rho Q}{S}\Bigr)\sigma
-    + (1 - z_j - y_j)\,s^2\one ,
+    Kd - \tau^2e_j = (\zeta_j\delta_j - \tau^2)\,e_j + \Bigl(\zeta_j\rho\sigma_j + y_j\frac{1 + \rho Q}{S}\Bigr)\sigma
+    + (1 - \zeta_j - y_j)\,s^2\one ,
   \]
-  and both brackets vanish by the choice of $z_j$ and $y_j$. Lemma~\ref{lem:constant} gives $d = d^*$.
-  If all $\sigma_i$ are equal, $g_i \propto 1/\delta_i = 1/\delta_1$ is constant, $g = \one/J$, and $b = \one/J$
+  and both brackets vanish by the choice of $\zeta_j$ and $y_j$. Lemma~\ref{lem:constant} gives $d = d^*$.
+  If all $\sigma_i$ are equal, $\bar x_i \propto 1/\delta_i = 1/\delta_1$ is constant, $\bar x = \one/J$, and $b = \one/J$
   too, since $K = \delta_1I + \rho\sigma_1^2\one\one^\top$ has $K\one \propto \one$; the terms merge.
 \end{proof}
 
 \begin{remark}\label{rem:three}
   For $\rho > 0$, $y_j < 0$: the BLUP subtracts part of the $\sigma$-weighted mean, in proportion to
-  $z_j\sigma_j$, the exposure of cohort $j$ to the shared noise. When all noise levels agree the
+  $\zeta_j\sigma_j$, the exposure of cohort $j$ to the shared noise. When all noise levels agree the
   shared noise moves every cohort alike, the GLS mean $\hmu$ already removes it, and the blend is best
   (Theorem~\ref{thm:price}). The proposition says what the blend leaves out otherwise, with three
   means and no matrix inverse.
@@ -1044,23 +1056,23 @@ still demanded in practice, for instance by benchmarking to a portfolio total. W
 
 \subsection{The best balanced correction}
 
-Let $K \succ 0$, $L = \tau^2 I$, $b$ the GLS weights, $z_j$ any factors (in practice the best ones of
+Let $K \succ 0$, $b$ the GLS weights, $z_j$ any factors (in practice the best ones of
 Theorem~\ref{thm:z}) and $u \in \mathbb R^J$.
 Put $\alpha_j = u_j(1 - z_j)$, $\alpha_* = \sum_j\alpha_j$ and write the \emph{imbalance} as
 \[
-  \Delta = \sum_ju_j(\hmu_j - \hmu_j^{\,b}) = \sum_iw_i\hmu_i , \qquad w_i = \alpha_i - \alpha_*b_i .
+  \Delta = \sum_ju_j(\hmu_j - \hmu_j^{\,b}) = \sum_i\beta_i\hmu_i , \qquad \beta_i = \alpha_i - \alpha_*b_i .
 \]
-Then $\sum_iw_i = 0$, so $\mathrm E\,\Delta = 0$, and by Theorem~\ref{thm:balance} $w \ne 0$ if and only if
-the blend is not balanced for $u$. We assume $V = \Var\Delta = w^\top Kw > 0$, that is $w \ne 0$. A
+Then $\sum_i\beta_i = 0$, so $\mathrm E\,\Delta = 0$, and by Theorem~\ref{thm:balance} $\beta \ne 0$ if and only if
+the blend is not balanced for $u$. We assume $V = \Var\Delta = \beta^\top K\beta > 0$, that is $\beta \ne 0$. A
 \emph{correction} adds a multiple of the imbalance to each rate,
 $\theta_j = \hmu_j^{\,b} + \gamma_j\Delta$. Since
 $\sum_ju_j(\hmu_j - \theta_j) = (1 - \sum_ju_j\gamma_j)\Delta$, the correction is balanced for all data
 if and only if $\sum_ju_j\gamma_j = 1$. Put
 \[
-  \psi_j = \cov\bigl(\hmu_j^{\,b} - \mu_j,\ \Delta\bigr) = z_j(Kw)_j - \tau^2w_j ,
+  \psi_j = \cov\bigl(\hmu_j^{\,b} - \mu_j,\ \Delta\bigr) = z_j(K\beta)_j - \tau^2\beta_j ,
 \]
-which follows from $\cov(\hmu_j^{\,b}, \Delta) = z_j(Kw)_j + (1 - z_j)\,b^\top Kw$,
-$b^\top Kw = s^2\sum_iw_i = 0$ and $\cov(\mu_j, \Delta) = \tau^2w_j$. All errors have mean zero, so for
+which follows from $\cov(\hmu_j^{\,b}, \Delta) = z_j(K\beta)_j + (1 - z_j)\,b^\top K\beta$,
+$b^\top K\beta = s^2\sum_i\beta_i = 0$ and $\cov(\mu_j, \Delta) = \tau^2\beta_j$. All errors have mean zero, so for
 loss weights $\varphi_j > 0$ the loss of the correction is
 \[
   \mathcal L(\gamma) = \sum_j\varphi_j\,\mathrm E(\theta_j - \mu_j)^2
@@ -1106,7 +1118,7 @@ to every rate, the \emph{common shift} $\gamma_j = 1/U$ with $U = \sum_iu_i$.
 \begin{proof}
   With $\varphi = u$, $\lambda = V/U + \bar\psi$ and $\gamma^*_j = (\lambda - \psi_j)/V$, so
   $\gamma_j^* - 1/U = (\bar\psi - \psi_j)/V$; apply Theorem~\ref{thm:correction}. For diagonal $K$,
-  $\psi_j = (z_j(\tau^2 + v_j) - \tau^2)\,w_j = 0$.
+  $\psi_j = (z_j(\tau^2 + v_j) - \tau^2)\,\beta_j = 0$.
 \end{proof}
 
 \begin{remark}[Under correlation the shift is not best]\label{rem:shiftnot}
@@ -1122,7 +1134,7 @@ How much can the shift lose in general? By at most the volume-weighted price of 
 
 \begin{theorem}[The shift costs at most the price of the blend form]\label{thm:shift}
   Let $K \succ 0$, $u_j > 0$, $\varphi = u$, $V > 0$, and let $z_j$ be any factors. Let
-  $\pi_j = \pi_j(z_j) = (w(z_j) - d^{(j)})^\top K(w(z_j) - d^{(j)})$ be the price of the blend of
+  $\pi_j = \pi_j(z_j) = (\omega(z_j) - d^{(j)})^\top K(\omega(z_j) - d^{(j)})$ be the price of the blend of
   cohort $j$ (Theorem~\ref{thm:price}). Then, for every balanced correction $\gamma$,
   \[
     \mathcal L(\text{shift}) - \mathcal L(\gamma) \;\le\;
@@ -1135,14 +1147,14 @@ How much can the shift lose in general? By at most the volume-weighted price of 
   The first inequality is Corollary~\ref{cor:shift}, since $\mathcal L(\gamma) \ge \mathcal L(\gamma^*)$
   by Theorem~\ref{thm:correction}. The second holds because
   $\sum_ju_j(\psi_j - \bar\psi)^2 = \sum_ju_j\psi_j^2 - U\bar\psi^2$. For the third, write
-  $\omega = w(z_j)$ and $d = d^{(j)}$. Then $K\omega - \ell = z_jKe_j - \tau^2e_j + (1 - z_j)s^2\one$ and
+  $\omega = \omega(z_j)$ and $d = d^{(j)}$. Then $K\omega - \ell = z_jKe_j - \tau^2e_j + (1 - z_j)s^2\one$ and
   $Kd - \ell$ is constant, so $K(\omega - d) = z_jKe_j - \tau^2e_j + m\one$ for a number $m$. As
-  $\sum_iw_i = 0$,
+  $\sum_i\beta_i = 0$,
   \[
-    (\omega - d)^\top Kw = \bigl(K(\omega - d)\bigr)^\top w = z_j(Kw)_j - \tau^2w_j = \psi_j .
+    (\omega - d)^\top K\beta = \bigl(K(\omega - d)\bigr)^\top\beta = z_j(K\beta)_j - \tau^2\beta_j = \psi_j .
   \]
   By the Cauchy--Schwarz inequality for the inner product $x^\top Ky$,
-  $\psi_j^2 \le \pi_j\,w^\top Kw = \pi_jV$. Multiply by $u_j/V$ and sum.
+  $\psi_j^2 \le \pi_j\,\beta^\top K\beta = \pi_jV$. Multiply by $u_j/V$ and sum.
 \end{proof}
 
 \begin{remark}
@@ -1193,19 +1205,29 @@ them; replacing it by $|T_{ij}| - 2$ biases the estimator unless $T_i = T_j$.
 \end{theorem}
 \begin{proof}
   For $t \in T_{ij}$ the means cancel, because $\sum_sa_{is} = 1$: $\mu_{it} - \hmu_i = \sigma_{it}\varepsilon_{it}
-  - \sum_sa_{is}\sigma_{is}\varepsilon_{is}$. By (M2), writing out the four terms,
-  \[
+  - \sum_sa_{is}\sigma_{is}\varepsilon_{is}$. By (M2) the four terms of the product give
+  \begin{align*}
     \mathrm E\bigl[(\mu_{it} - \hmu_i)(\mu_{jt} - \hmu_j)\bigr]
-    = (1 - a_{it} - a_{jt})\,\sigma_{it}\sigma_{jt}\rho_{ij} + N_{ij}
-  \]
+    &= \sigma_{it}\sigma_{jt}\rho_{ij}
+      - a_{jt}\,\sigma_{it}\sigma_{jt}\rho_{ij}
+      - a_{it}\,\sigma_{it}\sigma_{jt}\rho_{ij}
+      + \sum_s a_{is}a_{js}\,\sigma_{is}\sigma_{js}\rho_{ij} \\
+    &= (1 - a_{it} - a_{jt})\,\sigma_{it}\sigma_{jt}\rho_{ij} + N_{ij}\,.
+  \end{align*}
   Multiply by $\sqrt{w_{it}w_{jt}} = \sigma_i\sigma_j/(\sigma_{it}\sigma_{jt})$ and sum over $T_{ij}$:
   $\mathrm E\,Q_{ij} = \sigma_i\sigma_j\rho_{ij}\,n_{ij} + S_{ij}N_{ij}$. Since
   $\sigma_i\sigma_j\rho_{ij} = N_{ij}\,w_{i*}w_{j*}/S_{ij}$, this is $D_{ij}N_{ij}$, so $\mathrm E\,\hat N_{ij} = N_{ij}$,
   and $\mathrm E\,\hat h_j = h_j = \sum_i(\delta_{ij} - q_i)N_{ij}$. Next,
   $\mathrm E(\hmu_j - \bar\mu)^2 = \sum_{i,k}(\delta_{ij} - q_i)(\delta_{kj} - q_k)K_{ik}$ with
   $K = N + \tau^2I$. Weighted by $w_{j*}$ and summed over $j$, the $N$ part is
-  $\sum_iw_{i*}N_{ii} - \sum_{i,k}w_{i*}w_{k*}N_{ik}/w_{**} = \sum_jw_{j*}h_j$, which the estimated $\hat h_j$ remove in
-  expectation, and the $\tau^2$ part is $\tau^2\sum_jw_{j*}\bigl(1 - 2q_j + \sum_iq_i^2\bigr)
+  \[
+    \sum_jw_{j*}\sum_{i,k}(\delta_{ij} - q_i)(\delta_{kj} - q_k)N_{ik}
+    = \sum_iw_{i*}N_{ii} - \sum_{i,k}\frac{w_{i*}w_{k*}}{w_{**}}\,N_{ik}
+    = \sum_jw_{j*}h_j ,
+  \]
+  since $\sum_jw_{j*}\delta_{ij}\delta_{kj} = w_{i*}\delta_{ik}$ and $\sum_jw_{j*}q_i\delta_{kj} = w_{i*}w_{k*}/w_{**}
+  = \sum_jw_{j*}q_iq_k$, and the same expansion of $\sum_jw_{j*}\sum_i(\delta_{ij} - q_i)N_{ij}$ gives the last form.
+  The estimated $\hat h_j$ remove this in expectation. The $\tau^2$ part is $\tau^2\sum_jw_{j*}\bigl(1 - 2q_j + \sum_iq_i^2\bigr)
   = \tau^2\bigl(w_{**} - \sum_iw_{i*}^2/w_{**}\bigr)$. The last denominator is positive if and only
   if at least two $w_{j*}$ are positive, i.e.\ $J \ge 2$. For equal histories
   $D_{ij} = S_{ij} + (T - 2)w_{i*}w_{j*}/S_{ij}$, which is $0$ for $T = 1$ and positive for $T \ge 2$ since then $n_{ij} \ge 0$.
@@ -1257,7 +1279,8 @@ where the row levels $L = (L_u)$ have a covariance matrix $R \succeq 0$ and the 
 uncorrelated with each other and with $L$ (a variance proportional to the claims carried). The correlated part of the model, the cohort effects and the noise shared across
 cohorts, lives in $R$: in the model of Section~\ref{sec:model}, $L_u$ is the level $\mu_j$ of the row's cohort plus the
 noise of the row that its cells have in common.
-Immaturity only adds the independent cell noise $\nu_u/(w_up_u)$, which is larger the less is developed.
+Immaturity adds only independent cell noise: the ultimate of a row has noise $\nu_u/(w_up_u)$ against $\nu_u/w_u$ for a mature row,
+so the added noise is $\nu_u(1 - p_u)/(w_up_u)$, which is larger the less is developed.
 The target $Y$ has $\ell_i = \cov(r_i, Y)$ depending on $i$ through its row only; this holds for a
 cohort's level, $\ell_i = \tau^2$ if $i$ lies in a row of that cohort and $0$ otherwise, and also for a year's own realized
 loss ratio (whose own cell noise adds the constant $\nu_u/w_u$ to every cell of the row). Let $\Sigma = \cov(r)$,
@@ -1276,27 +1299,27 @@ the inverse-variance weights $\propto w_uy_i/\nu_u$ are proportional to $y_i$. I
 row level whose independent noise has the variance of a row of volume $w_up_u$.
 
 \begin{proposition}[Chain-ladder ultimates lose nothing]\label{prop:cl}
-  Let $A$ be the cells-by-rows matrix with $A_{iu} = y_i/p_u$ for $i \in u$ and $0$ otherwise, so that
-  $\hat U = A^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$.
+  Let $\Gamma$ be the cells-by-rows matrix with $\Gamma_{iu} = y_i/p_u$ for $i \in u$ and $0$ otherwise, so that
+  $\hat U = \Gamma^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$; $\mathcal U$ is the set of rows.
   \begin{enumerate}
-    \item[(i)] For every $c \in \mathbb R^U$, the predictor $c^\top\hat U$ of $Y$ has the error of the cell weights $Ac$,
-      $\mse(Ac) = c^\top K_xc - 2c^\top\ell_x + \Var Y$ with $\ell_x$ the row vector of the $\ell_u$,
-      so a pricing step that weights estimated ultimates must use the moments $K_x = A^\top\Sigma A$ and
-      $\ell_x = A^\top\ell$ of the ultimates themselves.
-      If $\sum_uc_u = 1$ it loses against the best predictor $d^*$ from all the cells exactly
-      $(Ac - d^*)^\top\Sigma(Ac - d^*)$.
-    \item[(ii)] $d^* = Ac^*$, where $c^*$ are the best unbiased weights for the covariance $K_x$ and
+    \item[(i)] For every $a \in \mathbb R^{\mathcal U}$, the predictor $a^\top\hat U$ of $Y$ has the error of the cell weights $\Gamma a$,
+      $\mse(\Gamma a) = a^\top K_xa - 2a^\top\ell_x + \Var Y$ with $\ell_x$ the row vector of the $\ell_u$,
+      so a pricing step that weights estimated ultimates must use the moments $K_x = \Gamma^\top\Sigma\Gamma$ and
+      $\ell_x = \Gamma^\top\ell$ of the ultimates themselves.
+      If $\sum_ua_u = 1$ it loses against the best predictor $d^*$ from all the cells exactly
+      $(\Gamma a - d^*)^\top\Sigma(\Gamma a - d^*)$.
+    \item[(ii)] $d^* = \Gamma a^*$, where $a^*$ are the best unbiased weights for the covariance $K_x$ and
       covariances $\ell_x$ of the ultimates. So the loss in (i) is $0$ for the best use of the ultimates,
-      and for every $c$ with $\sum_uc_u = 1$, $\mse(Ac) = \mse(d^*) + (c - c^*)^\top K_x(c - c^*)$.
+      and for every $a$ with $\sum_ua_u = 1$, $\mse(\Gamma a) = \mse(d^*) + (a - a^*)^\top K_x(a - a^*)$.
   \end{enumerate}
 \end{proposition}
 \begin{proof}
-  Since $\sum_{i \in u}y_i/p_u = 1$, $A^\top H = I$ with $H_{iu} = [i \in u]$. Now $\Sigma = HRH^\top + \diag(n_i)$,
-  $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so $(\Sigma Ac)_i = (Rc)_{u(i)} + n_iy_ic_{u(i)}/p_{u(i)} = (K_xc)_{u(i)}$,
-  that is $\Sigma A = HK_x$, and $A^\top\Sigma A = K_x$. Also $\ell = H\ell_x$. (i) $\mse(Ac) = c^\top A^\top\Sigma Ac - 2c^\top A^\top\ell + \Var Y$, and $A^\top\ell = A^\top H\ell_x = \ell_x$;
-  the loss is the Pythagoras identity for $d = Ac$, since $\sum_i(Ac)_i = \sum_uc_u$. (ii) Let $c^*$ have $\sum_uc^*_u = 1$ and
-  $K_xc^* - \ell_x = m\one$ (Lemma~\ref{lem:blup}). Then $\sum_i(Ac^*)_i = 1$ and
-  $\Sigma Ac^* - \ell = H(K_xc^* - \ell_x) = m\one$ is constant, so $Ac^* = d^*$ by Lemma~\ref{lem:constant}.
+  Since $\sum_{i \in u}y_i/p_u = 1$, $\Gamma^\top H = I$ with $H_{iu} = [i \in u]$. Now $\Sigma = HRH^\top + \diag(n_i)$,
+  $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so $(\Sigma\Gamma a)_i = (Ra)_{u(i)} + n_iy_ia_{u(i)}/p_{u(i)} = (K_xa)_{u(i)}$,
+  that is $\Sigma\Gamma = HK_x$, and $\Gamma^\top\Sigma\Gamma = K_x$. Also $\ell = H\ell_x$. (i) $\mse(\Gamma a) = a^\top\Gamma^\top\Sigma\Gamma a - 2a^\top\Gamma^\top\ell + \Var Y$, and $\Gamma^\top\ell = \Gamma^\top H\ell_x = \ell_x$;
+  the loss is the Pythagoras identity for $d = \Gamma a$, since $\sum_i(\Gamma a)_i = \sum_ua_u$. (ii) Let $a^*$ have $\sum_ua^*_u = 1$ and
+  $K_xa^* - \ell_x = m\one$ (Lemma~\ref{lem:blup}). Then $\sum_i(\Gamma a^*)_i = 1$ and
+  $\Sigma\Gamma a^* - \ell = H(K_xa^* - \ell_x) = m\one$ is constant, so $\Gamma a^* = d^*$ by Lemma~\ref{lem:constant}.
   The last identity is Lemma~\ref{lem:blup} for $K_x$ and $\ell_x$.
 \end{proof}
 
@@ -1310,12 +1333,12 @@ effect beyond the row (no calendar effect); where a year effect exists, it is pa
 \paragraph{Treating young years as mature.}
 If an immature row is entered with the noise of a mature one (understating its noise), $\nu_u/w_u$ in place of $\nu_u/(w_up_u)$,
 the weights are the best ones for a wrong matrix $\tilde K_x = K_x - \diag\bigl(\nu_u(1-p_u)/(w_up_u)\bigr)$,
-$\tilde c^* \ne c^*$ in general, and by Proposition~\ref{prop:cl}(ii) the price is exactly
-$(\tilde c^* - c^*)^\top K_x(\tilde c^* - c^*)$ with the true moments. It is zero exactly when the wrong noise leaves the
+$\tilde a^* \ne a^*$ in general, and by Proposition~\ref{prop:cl}(ii) the price is exactly
+$(\tilde a^* - a^*)^\top K_x(\tilde a^* - a^*)$ with the true moments. It is zero exactly when the wrong noise leaves the
 weights unchanged.
 
 \begin{proposition}[Bornhuetter--Ferguson shrinks twice]\label{prop:bf}
-  Let $\hat U$ be the chain-ladder ultimate of one row, with mean $\mu_j$, error $\hat U - \mu_j$ of variance $v$ and uncorrelated with $\mu_j$,
+  Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
   and let the prior be the portfolio mean $\mu$, known. The Bornhuetter--Ferguson ultimate is
   $\hat U^{\mathrm{BF}} = p\,\hat U + (1 - p)\mu$. Then:
   \begin{enumerate}
@@ -1350,23 +1373,23 @@ observation is uncorrelated with the level, and the Bornhuetter--Ferguson error 
 
 \paragraph{A pooled development pattern is a shared shock.}
 The pattern is rarely known; it is fitted on the triangles of all cohorts and applied to each. Let
-$\rho_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
-so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = U_{jt}\rho_t$, $U_{jt}$ the ratio with the true pattern.
+$f_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
+so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = X_{jt}f_t$, $X_{jt}$ the ratio with the true pattern.
 
 \begin{proposition}[A pooled pattern correlates the cohorts]\label{prop:pattern}
-  Let $U_{it}$, $U_{jt}$, $\rho_t$ be independent, $i \ne j$ (a pattern fitted outside the pricing cells,
+  Let $X_{jt}$, $X_{kt}$, $f_t$ be independent, $j \ne k$ (a pattern fitted outside the pricing cells,
   no market shock). Then
   \[
-    \cov(\hat L_{it}, \hat L_{jt}) = \mathrm E\,U_{it}\;\mathrm E\,U_{jt}\;\Var\rho_t > 0 \quad\text{if }\Var\rho_t > 0 \text{ and the means are positive}.
+    \cov(\hat L_{jt}, \hat L_{kt}) = \mathrm E\,X_{jt}\;\mathrm E\,X_{kt}\;\Var f_t > 0 \quad\text{if }\Var f_t > 0 \text{ and the means are positive}.
   \]
 \end{proposition}
 \begin{proof}
-  $\mathrm E[U_{it}U_{jt}\rho_t^2] - \mathrm E[U_{it}\rho_t]\,\mathrm E[U_{jt}\rho_t]
-  = \mathrm EU_{it}\,\mathrm EU_{jt}\bigl(\mathrm E\rho_t^2 - (\mathrm E\rho_t)^2\bigr)$.
+  $\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
+  = \mathrm EX_{jt}\,\mathrm EX_{kt}\bigl(\mathrm Ef_t^2 - (\mathrm Ef_t)^2\bigr)$.
 \end{proof}
 
 So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
-exists, of the one-factor form $\mathrm EU_{it}\,\mathrm EU_{jt}\Var\rho_t$ in $N$. Fitting the pattern on the very triangles being priced adds terms that depend
+exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in $N$. Fitting the pattern on the very triangles being priced adds terms that depend
 on higher moments of the claims; we do not treat that case.
 
 \section{A three-cohort example}\label{sec:example}
@@ -1386,8 +1409,8 @@ $\one^\top K^{-1}\one = 1.0517$, so $s^2 = 0.9509$, and by Theorems~\ref{thm:gls
   g_j = K_{jj} - s^2 = (0.299,\ 1.049,\ 4.049).
 \end{gather*}
 Then $z_j = (1 - b_j)\tau^2/g_j$ and $c_j = b_j + z_j(1 - b_j)$.
-The error of any weights $w$ on the estimates of cohort $j$ is $w^\top Kw - 2\tau^2w_j + \tau^2$.
-We evaluate it at the blend $w = z_je_j + (1 - z_j)b$, at the BLUP $d^*$ of Lemma~\ref{lem:blup}, and at the
+The error of any weights $\omega$ on the estimates of cohort $j$ is $\omega^\top K\omega - 2\tau^2\omega_j + \tau^2$.
+We evaluate it at the blend $\omega = z_je_j + (1 - z_j)b$, at the BLUP $d^*$ of Lemma~\ref{lem:blup}, and at the
 B\"uhlmann--Straub rule, the best blend for the diagonal of $K$ alone, with factors $\tau^2/K_{jj} = 0.8,\ 0.5,\ 0.2$ and
 weights $\propto 1/K_{jj}$, scored with the true $K$.
 \begin{center}
@@ -1402,7 +1425,7 @@ cohort & $b_j$ & $z_j$ & $c_j$ & blend & BLUP & blend excess & B\"uhlmann--Strau
 \bottomrule
 \end{tabular}
 \end{center}
-The excess is the price of the blend form, $\pi_j = (w - d^*)^\top K(w - d^*) = 0.062,\ 0.158,\ 0.018$
+The excess is the price of the blend form, $\pi_j = (\omega - d^*)^\top K(\omega - d^*) = 0.062,\ 0.158,\ 0.018$
 (Theorem~\ref{thm:price}) as a fraction of the BLUP's error. What the example shows:
 \begin{itemize}
   \item \emph{The factor leaves $[0, 1]$, the blend does not misbehave.} $z_1 = 1.12 > 1$: cohort~1 is far more precise than
@@ -1415,7 +1438,7 @@ The excess is the price of the blend form, $\pi_j = (w - d^*)^\top K(w - d^*) = 
   \item \emph{The blend form is not free.} The price is $34\%$ of the BLUP's error for cohort~1 and $23\%$ for cohort~2, and almost
     nothing for cohort~3. The BLUP puts $(1.103,\ 0.024,\ -0.127)$ on the three estimates for cohort~1, where the blend puts
     $(1.041,\ -0.045,\ 0.004)$. Here $\rho$ is common, so by Proposition~\ref{prop:three} the BLUP is a three-term blend: with
-    $\delta_i = \tau^2 + (1 - \rho)v_i = (1.05,\ 1.2,\ 1.8)$ its weights for cohort~1 are $z_1 = \tau^2/\delta_1 = 0.952$ on its own estimate, $y_1 = -0.254$
+    $\delta_i = \tau^2 + (1 - \rho)v_i = (1.05,\ 1.2,\ 1.8)$ its weights for cohort~1 are $\zeta_1 = \tau^2/\delta_1 = 0.952$ on its own estimate, $y_1 = -0.254$
     on the mean with weights $(0.20,\ 0.34,\ 0.46) \propto \sigma_i/\delta_i$, and $0.301$ on the GLS mean $\hmu$. It trusts the
     cohort's own data more than the factor $0.8$ of B\"uhlmann--Straub, and removes the shared noise by subtracting a share of
     the noise-weighted mean.
@@ -1436,7 +1459,7 @@ completely described, with no distributional assumption and for any number of co
     $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one when the cohort is less noisy than the cohorts it is measured
     against and the noise is correlated (for two cohorts, $\sigma_1 < \rho\,\sigma_2$), and is then right; it is negative when the portfolio estimate puts more than the whole weight on the cohort.
     The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$, and $z_j$ should not be clipped unless it lies in $[0, 1]$.
-  \item \emph{Know the price of the blend form.} It is $(w - d^*)^\top K(w - d^*)$, zero exactly when the cohort covaries equally with every
+  \item \emph{Know the price of the blend form.} It is $(\omega - d^*)^\top K(\omega - d^*)$, zero exactly when the cohort covaries equally with every
     other, and large for strongly correlated cohorts of unequal noise. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
   \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
@@ -1519,11 +1542,11 @@ Proposition~\ref{prop:K}, $K = L + N$, $K \succ 0$ &
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:weights}: weights}}\\
 Lemma~\ref{lem:invvar} (inverse-variance weights) &
-  \ld{invVarWeight_optimal}, \ld{invVarWeight_value}, \ld{invVarWeight_unique} (equality only for $c = a$),
+  \ld{invVarWeight_optimal}, \ld{invVarWeight_value}, \ld{invVarWeight_unique} (equality only for $d = a$),
   \ld{invVarWeight_excess} (the identity in the proof) \\
 Theorem~\ref{thm:gls} (GLS weights) &
-  \ld{glsWeight_optimal}, \ld{glsWeight_value}, \ld{sum_glsWeight}, \ld{mulVec_glsWeight} ($Kb = s^2\one$), \ld{glsWeight_excess} ($c^\top Kc = s^2 + (c-b)^\top K(c-b)$),
-  \ld{glsWeight_unique} (equality only for $c = b$) \\
+  \ld{glsWeight_optimal}, \ld{glsWeight_value}, \ld{sum_glsWeight}, \ld{mulVec_glsWeight} ($Kb = s^2\one$), \ld{glsWeight_excess} ($d^\top Kd = s^2 + (d-b)^\top K(d-b)$),
+  \ld{glsWeight_unique} (equality only for $d = b$) \\
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:factor}: the best factor}}\\
 Lemma~\ref{lem:vertex} (vertex form) &
@@ -1546,7 +1569,7 @@ Proposition~\ref{prop:converse} (three cohorts) &
 Lemma~\ref{lem:blup} (BLUP) &
   \ld{Core.blupWeight_optimal}, \ld{Core.sum_blupWeight}, \ld{Core.mulVec_blupWeight}, \ld{Core.predMse_eq_blupWeight_add} (the identity \eqref{eq:pyth}) \\
 Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
-  (a) \ld{Core.linMse_ignoreCorr_le_two_sided} (the factor $(\lambda_{\max}+\lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max})$, with $\lambda_{\min} = 1-\delta_-$ and $\lambda_{\max} = 1+\delta_+$ given as quadratic-form bounds on the noise correlation, equivalent to the eigenvalues by Rayleigh), \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux}, and
+  (a) \ld{Core.linMse_ignoreCorr_le_two_sided} (the factor $(\lambda_{\max}+\lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max})$, with $\lambda_{\min} = 1-\delta_-$ and $\lambda_{\max} = 1+\delta_+$ given as quadratic-form bounds on the noise correlation, equivalent to the eigenvalues by Rayleigh), \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux} (the Wielandt step of the proof, stated for the two directions used there), and
   \ld{Core.linMse_ignoreCorr_le} for the factor $1/(1-\delta^2)$;
   (b) \ld{Core.linMse_noiseWorking_stated}, \ld{Core.linMse_ignoreCorr_stated_two_sided};
   (c) is arithmetic on (a): the eigenvalues of a $2\times 2$ correlation table are $1\pm|r|$ \\
@@ -1557,7 +1580,7 @@ Theorem~\ref{thm:two} (two cohorts) &
   also \ld{TwoCohorts.b1_eq_one_iff} ($b = e_1 \Leftrightarrow \rho = \rho^*$), \ld{TwoCohorts.s2_eq}, \ld{TwoCohorts.s2_le}, \ld{TwoCohorts.s2_eq_iff};
   (iii) \ld{TwoCohorts.z1_mem_Ioc_iff}, \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff}.
   The Lean statements hold on $|\rho| \le 1$, as in the article (where needed; (iii) needs $\rho \le 1$ only) \\
-Proposition~\ref{prop:smooth} (smooth blend) &
+Proposition~\ref{prop:smooth} (own-data weight through the singularity) &
   \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formulas for $c_1$ and $c_1 > 1$:
   \ld{TwoCohorts.blendWeight_eq}, \ld{TwoCohorts.one_lt_blendWeight_iff}). The last
   sentence: \ld{TwoCohorts.blupWeight_eq} (the BLUP weights $(c_1, 1 - c_1)$ for all $|\rho| \le 1$, $\rho^*$ included),
@@ -1624,8 +1647,8 @@ Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
   \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
   \ld{BlendMoments.errVar_eq} \\
 Proposition~\ref{prop:pattern} (pooled pattern) &
-  \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $U_{it}$ independent of $(\rho_t, U_{jt})$ and $U_{jt}$ of $\rho_t$, are
-  implied by the independence assumed here, and it needs no condition on $\mathrm E\rho_t$), and for the fitted correlation
+  \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $X_{jt}$ independent of $(f_t, X_{kt})$ and $X_{kt}$ of $f_t$, are
+  implied by the independence assumed here, and it needs no condition on $\mathrm Ef_t$), and for the fitted correlation
   \ld{Factor.integral_crossHat_pattern} \\
 \bottomrule
 \end{longtable}
@@ -1639,8 +1662,8 @@ consequence of Lean declarations listed above, and has not been formalized separ
     \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}). By \ld{Core.bestZ_eq}, $c_j - b_j = z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$, and
     $g_j \ge 0$ by \ld{Core.gap_eq} (its $g_j$ is a quadratic form in $K$, \ld{Core.quadForm_single_sub_glsWeight}), so the difference is nonnegative.
 \end{itemize}
-Other parts of the article that are arithmetic on a listed declaration, or paper-only, are marked in the table (``paper only'' there
-means that the review of 13~December 2026 found no declaration for it; each is argued in the text): part (c) of
+Other parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
+13~December 2026 found no declaration for them): part (c) of
 Proposition~\ref{prop:ignore}, the last sentence of Proposition~\ref{prop:clip},
 and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
 formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
