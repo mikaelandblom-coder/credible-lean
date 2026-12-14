@@ -225,7 +225,7 @@ full.
 Nearly every theorem, proposition, lemma and corollary in this article is also
 proved in the proof assistant Lean~4 (de Moura and Ullrich 2021) with the Mathlib
 library (The mathlib Community 2020); Appendix~\ref{app:lean} names the Lean
-declarations of each and lists the few statements that go beyond them. Lean accepts a proof only if every step follows from the
+declarations of each and says what is not in Lean (remarks and examples). Lean accepts a proof only if every step follows from the
 previous ones and the axioms, and a continuous-integration build rechecks all
 proofs on every change, including that no result counted as proved depends on
 an unfinished proof or on an axiom beyond Lean's standard three (propositional
@@ -1681,8 +1681,8 @@ Proposition~\ref{prop:cl} (chain-ladder ultimates) &
   \ld{UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}, \ld{UltimatesPricing.predMse_blup_clRatios_eq_cells} \\
 Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
   (i) \ld{Benktander.cov_bf_sub_level}, $V_{BF}$ \ld{Benktander.var_bf_sub_level} (in the noise-adds model also
-  \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) is arithmetic on the vertex form
-  \ld{BlendMoments.errVar_eq} \\
+  \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) \ld{Benktander.bestZ_sub_bfObsWeight}, \ld{Benktander.bestZ_sub_bfObsWeight_pos_iff} and the excess
+  \ld{Benktander.errVar_bfObsWeight} (from the vertex form \ld{BlendMoments.errVar_eq}) \\
 Corollary~\ref{cor:bfult} (a year's ultimate) &
   (i) \ld{UltimatesPricing.blup_trueRatio_eq_bf}, \ld{UltimatesPricing.predMse_trueRatio_bf} (from \ld{Core.blup_known_add},
   \ld{Core.predMse_known_add}); (ii) \ld{UltimatesPricing.blup_level_eq_update}, \ld{UltimatesPricing.blup_trueRatio_eq_mack}
@@ -1695,9 +1695,8 @@ Proposition~\ref{prop:pattern} (pooled pattern) &
 \end{longtable}
 \endgroup
 
-\paragraph{Statements beyond the proof ledger.}
-Some parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
-13~December 2026 found no declaration for them): part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
+\paragraph{What is not in the ledger.}
+Remarks and examples (numbers recomputed from the formulas) are not
 formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
 $G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes
 $w_uy_i$ (\ld{Core.blup_congr}).

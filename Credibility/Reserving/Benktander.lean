@@ -240,5 +240,61 @@ theorem bestZ_randomPrior {p r : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hr : 0 < r
       (r * (moments p r c v).bestZ + p ^ 2 * v₀) / (r + p ^ 2 * v₀) := by
   rw [randomPrior_eq_biased p r c v hv, bestZ_biased hp hp1 hr, Real.sq_sqrt hv, mul_one]
 
+/-! ### Entering BF as an observation of the level (journal article, Prop 9.2(ii)) -/
+
+/-- The moments of the blend `z Û + (1 - z) μ` as an estimator of the level `μⱼ`, with `μ`
+known: `Û = μⱼ + e`, `e` uncorrelated with `μⱼ`, `Var μⱼ = τ²`, `Var e = v`. The blend of the
+chain-ladder ultimate and the prior mean, `Var Û = τ² + v`, `Var μ = 0`. -/
+def levelPrior (τ2 v : ℝ) : BlendMoments where
+  varCohort := τ2 + v
+  varPortfolio := 0
+  varTarget := τ2
+  covEst := 0
+  covCohortTarget := τ2
+  covPortfolioTarget := 0
+
+/-- The variance of the BF error, `V_BF = p²v + (1 - p)²τ²` (`var_bf_sub_level`). -/
+def vBF (p τ2 v : ℝ) : ℝ := p ^ 2 * v + (1 - p) ^ 2 * τ2
+
+/-- The weight on the data when `Û^BF` is entered as an observation of `μⱼ` with independent
+noise `V_BF`: the factor `τ²/(τ² + V_BF)` on `Û^BF = p Û + (1 - p) μ`, so `p τ²/(τ² + V_BF)`
+on `Û`. -/
+noncomputable def bfObsWeight (p τ2 v : ℝ) : ℝ := p * τ2 / (τ2 + vBF p τ2 v)
+
+/-- The best weight of the data is `z* = τ²/(τ² + v)`. -/
+theorem bestZ_levelPrior {τ2 v : ℝ} (h : τ2 + v ≠ 0) :
+    (levelPrior τ2 v).bestZ = τ2 / (τ2 + v) := by
+  simp only [BlendMoments.bestZ, BlendMoments.gap, levelPrior]
+  congr 1 <;> ring
+
+theorem gap_levelPrior (τ2 v : ℝ) : (levelPrior τ2 v).gap = τ2 + v := by
+  simp only [BlendMoments.gap, levelPrior]; ring
+
+/-- **BF shrinks twice** (journal article, Prop 9.2(ii)):
+`z* - p τ²/(τ² + V_BF) = τ²(1 - p)((2 - p)τ² - p v) / ((τ² + v)(τ² + V_BF))`. -/
+theorem bestZ_sub_bfObsWeight {p τ2 v : ℝ} (h : τ2 + v ≠ 0) (hV : τ2 + vBF p τ2 v ≠ 0) :
+    (levelPrior τ2 v).bestZ - bfObsWeight p τ2 v =
+      τ2 * (1 - p) * ((2 - p) * τ2 - p * v) / ((τ2 + v) * (τ2 + vBF p τ2 v)) := by
+  rw [bestZ_levelPrior h, bfObsWeight, div_sub_div _ _ h hV]
+  congr 1
+  unfold vBF
+  ring
+
+/-- …positive exactly when `p v < (2 - p) τ²`, that is, unless the data are very noisy. -/
+theorem bestZ_sub_bfObsWeight_pos_iff {p τ2 v : ℝ} (hτ : 0 < τ2) (hv : 0 ≤ v) (hp : p < 1) :
+    0 < (levelPrior τ2 v).bestZ - bfObsWeight p τ2 v ↔ p * v < (2 - p) * τ2 := by
+  have h : τ2 + v ≠ 0 := by positivity
+  have hVp : 0 < τ2 + vBF p τ2 v := by unfold vBF; positivity
+  rw [bestZ_sub_bfObsWeight h hVp.ne', div_pos_iff_of_pos_right (mul_pos (by positivity) hVp),
+    mul_assoc, mul_pos_iff_of_pos_left hτ, mul_pos_iff_of_pos_left (by linarith), sub_pos]
+
+/-- The excess error of the double shrinkage is `(difference)²(τ² + v)`. -/
+theorem errVar_bfObsWeight {p τ2 v : ℝ} (h : τ2 + v ≠ 0) :
+    (levelPrior τ2 v).errVar (bfObsWeight p τ2 v) =
+      (levelPrior τ2 v).errVar (levelPrior τ2 v).bestZ
+        + ((levelPrior τ2 v).bestZ - bfObsWeight p τ2 v) ^ 2 * (τ2 + v) := by
+  rw [(levelPrior τ2 v).errVar_eq (by rw [gap_levelPrior]; exact h), gap_levelPrior]
+  ring
+
 end Benktander
 end Credibility

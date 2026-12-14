@@ -296,6 +296,28 @@ estimate.
   $\hat U^{BF} - \mu_j = p(\hat U - \mu_j) - (1-p)\mu_j + (1-p)\mu$; apply Lemma~\ref{lem:cov_affine}.
 \end{proof}
 
+\begin{theorem}[BF entered as an observation shrinks twice]\label{thm:bf_twice}
+  \lean{Credibility.Benktander.levelPrior, Credibility.Benktander.vBF,
+        Credibility.Benktander.bfObsWeight, Credibility.Benktander.bestZ_levelPrior,
+        Credibility.Benktander.gap_levelPrior, Credibility.Benktander.bestZ_sub_bfObsWeight,
+        Credibility.Benktander.bestZ_sub_bfObsWeight_pos_iff, Credibility.Benktander.errVar_bfObsWeight}
+  \leanok
+  \uses{lem:bf_sub_level, lem:errVar_eq}
+  Let $\hat U = \mu_j + e$ with $\operatorname{Var}\mu_j = \tau^2$, $\operatorname{Var}e = v$, $e \perp \mu_j$, and
+  the prior mean $\mu$ known. The best weight on $\hat U$ is $z^* = \tau^2/(\tau^2 + v)$. Entering
+  $\hat U^{BF}$ as an observation of $\mu_j$ with independent noise $V_{BF} = p^2v + (1-p)^2\tau^2$ puts
+  the weight $p\tau^2/(\tau^2 + V_{BF})$ on $\hat U$, and
+  $z^* - \frac{p\tau^2}{\tau^2 + V_{BF}} = \frac{\tau^2(1-p)\bigl((2-p)\tau^2 - pv\bigr)}{(\tau^2 + v)(\tau^2 + V_{BF})}$,
+  positive exactly when $pv < (2-p)\tau^2$ ($\tau^2 > 0$, $v \ge 0$, $p < 1$). The excess error is
+  $(\text{difference})^2(\tau^2 + v)$. (Proposition~9.2(ii) of the article.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_eq}
+  Clear denominators; the numerator is $\tau^2(\tau^2 + V_{BF}) - p\tau^2(\tau^2 + v)$. The excess is the vertex
+  form of Lemma~\ref{lem:errVar_eq} with gap $\operatorname{Var}(\hat U - \mu) = \tau^2 + v$.
+\end{proof}
+
 \begin{theorem}[Finding 89: chain-ladder loss ratios enter with volume $wp$]\label{thm:cl_volume_rule}
   \lean{Credibility.UltimatesPricing.cellCov, Credibility.UltimatesPricing.ratioCov,
         Credibility.UltimatesPricing.cellCov_apply, Credibility.UltimatesPricing.devShare_pos,
