@@ -75,6 +75,51 @@ theorem BlendMoments.integral_sq_blend_sub {P : Measure Ω} [IsProbabilityMeasur
   simp only [BlendMoments.errVar]
   ring
 
+/-- Lemma 4.1 of the article in its stated form, for random variables with **no** common mean:
+`E(z) = Var(zA + (1 - z)B - Y)` is `m.errVar z` whenever `A`, `B`, `Y` have the six second
+moments `m`. Together with `BlendMoments.errVar_eq` (the vertex form of `m.errVar`) this is
+Lemma 4.1 for `g ≠ 0`. It is `BlendMoments.integral_sq_blend_sub` applied to the centred
+variables. -/
+theorem BlendMoments.variance_blend_sub {P : Measure Ω} [IsProbabilityMeasure P]
+    (m : BlendMoments) {X Y Z : Ω → ℝ} (hX : MemLp X 2 P) (hY : MemLp Y 2 P) (hZ : MemLp Z 2 P)
+    (h1 : Var[X; P] = m.varCohort) (h2 : Var[Y; P] = m.varPortfolio)
+    (h3 : Var[Z; P] = m.varTarget) (h4 : cov[X, Y; P] = m.covEst)
+    (h5 : cov[X, Z; P] = m.covCohortTarget) (h6 : cov[Y, Z; P] = m.covPortfolioTarget) (z : ℝ) :
+    Var[fun ω => z * X ω + (1 - z) * Y ω - Z ω; P] = m.errVar z := by
+  set a := P[X]
+  set b := P[Y]
+  set c := P[Z]
+  have hXi : Integrable X P := hX.integrable one_le_two
+  have hYi : Integrable Y P := hY.integrable one_le_two
+  have hZi : Integrable Z P := hZ.integrable one_le_two
+  have hX' : MemLp (fun ω => X ω - a) 2 P := hX.sub (memLp_const a)
+  have hY' : MemLp (fun ω => Y ω - b) 2 P := hY.sub (memLp_const b)
+  have hZ' : MemLp (fun ω => Z ω - c) 2 P := hZ.sub (memLp_const c)
+  have hm : ∀ {W : Ω → ℝ} (hW : Integrable W P), P[fun ω => W ω - P[W]] = 0 := fun hW => by
+    rw [integral_sub hW (integrable_const _)]; simp
+  have key := m.integral_sq_blend_sub hX' hY' hZ' (μ := 0) (hm hXi) (hm hYi) (hm hZi)
+    (by rw [variance_sub_const hX.aestronglyMeasurable, h1])
+    (by rw [variance_sub_const hY.aestronglyMeasurable, h2])
+    (by rw [variance_sub_const hZ.aestronglyMeasurable, h3])
+    (by rw [covariance_sub_const_left hXi, covariance_sub_const_right hYi, h4])
+    (by rw [covariance_sub_const_left hXi, covariance_sub_const_right hZi, h5])
+    (by rw [covariance_sub_const_left hYi, covariance_sub_const_right hZi, h6]) z
+  have hcen : (fun ω => z * X ω + (1 - z) * Y ω - Z ω)
+      = fun ω => (z * (X ω - a) + (1 - z) * (Y ω - b) - (Z ω - c))
+        + (z * a + (1 - z) * b - c) := by
+    funext ω; ring
+  have hD : AEMeasurable (fun ω => z * (X ω - a) + (1 - z) * (Y ω - b) - (Z ω - c)) P :=
+    ((hX'.aemeasurable.const_mul z).add (hY'.aemeasurable.const_mul (1 - z))).sub hZ'.aemeasurable
+  have hint : P[fun ω => z * (X ω - a) + (1 - z) * (Y ω - b) - (Z ω - c)] = 0 := by
+    have hXc := (hX'.integrable one_le_two).const_mul z
+    have hYc := (hY'.integrable one_le_two).const_mul (1 - z)
+    rw [integral_sub (f := fun ω => z * (X ω - a) + (1 - z) * (Y ω - b)) (hXc.add hYc)
+        (hZ'.integrable one_le_two), integral_add hXc hYc,
+      integral_const_mul, integral_const_mul, hm hXi, hm hYi, hm hZi]
+    ring
+  rw [hcen, variance_add_const hD.aestronglyMeasurable, variance_of_integral_eq_zero hD hint]
+  exact key
+
 /-- Lemma 4.1 of the article, the case `g = 0`: if `Var(A - B) = 0`, every blend has the same
 error, `Var(zA + (1 - z)B - Y) = Var(B - Y)` for all `z`. `A - B` is then almost surely a
 constant, so the blend moves only by a constant. Unlike the rest of the lemma this needs actual

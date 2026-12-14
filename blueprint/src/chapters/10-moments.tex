@@ -401,6 +401,20 @@ these two covariances.
   its mean square is its variance; expand it bilinearly.
 \end{proof}
 
+\begin{lemma}[Lemma 4.1 of the article, without a common mean]\label{lem:BlendMoments_variance_blend_sub}
+  \lean{Credibility.BlendMoments.variance_blend_sub}
+  \leanok
+  \uses{thm:blend_mse}
+  Let $X$, $Y$, $Z$ be square integrable with the six second moments of Definition~\ref{def:errVar}
+  (no assumption on their means). Then $\Var(zX + (1-z)Y - Z)$ is the error variance \eqth{6}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:blend_mse}
+  Centre $X$, $Y$, $Z$: variances and covariances are unchanged, the blend moves by a constant, and
+  Theorem~\ref{thm:blend_mse} applies to the centred variables.
+\end{proof}
+
 \begin{lemma}[Lemma 4.1 of the article at $g = 0$]\label{lem:variance_blend_sub_of_variance_sub_eq_zero}
   \lean{Credibility.variance_blend_sub_of_variance_sub_eq_zero}
   \leanok

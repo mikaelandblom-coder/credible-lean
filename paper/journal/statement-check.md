@@ -68,6 +68,7 @@ which Appendix A does not list for §§3–8.
 - Not stated: `E(z*) = E(0) − g z*²` (it is `errVar_eq` at `z = 0`, one line) and the case
   `g = 0 ⇒ E(z) = E(0)`, which needs Cauchy–Schwarz on actual covariances and is false for
   arbitrary numbers. No listed declaration covers the `g = 0` sentence.
+- *Closed 2026-12-14:* the six-numbers point. `BlendMoments.variance_blend_sub` (`CoreMoments.lean`): for random variables with the six moments and *any* means, `Var(zA + (1−z)B − Y) = errVar z`; with `errVar_eq` this is Lemma 4.1 for `g ≠ 0`. (`BlendMoments.integral_sq_blend_sub` alone needed a common mean, the article's `Var` form does not.)
 - *Closed 2026-12-13:* `BlendMoments.errVar_bestZ` (`E(z*) = E(0) − g z*²`);
   `variance_blend_sub_of_variance_sub_eq_zero`, `BlendMoments.errVar_eq_of_gap_eq_zero` (`CoreMoments.lean`,
   the `g = 0` case, for random variables).
@@ -116,6 +117,7 @@ which Appendix A does not list for §§3–8.
   not eigenvalues of `C`; equivalent by Rayleigh, but that step is not a declaration.
   `linMse_ignoreCorr_le` (`:1529`) gives the `1/(1−δ²)` bound with `δ` the same way (one `δ`
   for both sides; article's `δ = max(...)` — same). Lean needs `vᵢ ≥ 0` (article `vᵢ > 0`).
+- *Closed 2026-12-14:* `Core.linMse_ignoreCorr_le_two_sided` is now listed in the Appendix A row of Prop 4.6 (a), with the note that `δ±` are quadratic-form bounds, equivalent to the eigenvalues by Rayleigh (Finding 112 (c)).
 - (b): `linMse_noiseWorking_stated` (`:1544`) for every `d`, with `a ≤ 1 ≤ A` as hypotheses
   and quadratic-form bounds in place of eigenvalues: same up to Rayleigh.
 - (c): paper only (as disclosed). Note "the factor in (a) is exactly `1/(1−r²)`" means the
@@ -233,7 +235,7 @@ which Appendix A does not list for §§3–8.
   `Var ρₜ > 0` and means positive" is arithmetic, not stated.
 
 ### 1. (Opus) Prop 2.1 the matrix K — article-stronger (weights), same otherwise
-**Update 2026-12-14:** both differences of form below are closed: `Model.Kw` (any weights) with `Kw_eq_errCovW`, `Kw_apply`, `errCovW_posSemidef`, `Kw_sub_posSemidef` (`K ⪰ τ²I`), `Kw_posDef` (`Models/Model.lean`); `K_apply`/`K_posDef` remain the inverse-variance case.
+**Update 2026-12-14:** the pointer for `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` is fixed in Appendix A (`Unequal.Noise.cov_cohortLin_trueMean`, any weights; Finding 112 (d)). Both differences of form below are closed: `Model.Kw` (any weights) with `Kw_eq_errCovW`, `Kw_apply`, `errCovW_posSemidef`, `Kw_sub_posSemidef` (`K ⪰ τ²I`), `Kw_posDef` (`Models/Model.lean`); `K_apply`/`K_posDef` remain the inverse-variance case.
 Checks the earlier notes in "### 1." above.
 - **Weights: the earlier note (a) is right.** `Model.a` (`Models/Model.lean:21`) is
   `invVarWeight` (eq. 23), `Unequal.a` (`Models/Unequal.lean:36`) inverse-variance on `Tⱼ`;

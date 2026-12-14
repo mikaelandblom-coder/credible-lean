@@ -1527,7 +1527,7 @@ Theorem~\ref{thm:gls} (GLS weights) &
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:factor}: the best factor}}\\
 Lemma~\ref{lem:vertex} (vertex form) &
-  \ld{BlendMoments.errVar_eq}, \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique},
+  \ld{BlendMoments.variance_blend_sub} ($E(z) = \Var(zA + (1-z)B - Y)$ is the error variance $\mathtt{errVar}$ of six moments, for random variables with any means), \ld{BlendMoments.errVar_eq} (its vertex form), \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique},
   \ld{variance_blend_sub_of_variance_sub_eq_zero}, \ld{BlendMoments.errVar_eq_of_gap_eq_zero} (the case $g = 0$, for random variables) \\
 Theorem~\ref{thm:z} (the best factor) &
   \ld{Core.gap_eq}, \ld{Core.bestZ_eq}, \ld{Core.levelMoments_bestZ_eq} (a level covariance $L$, Remark~\ref{rem:zreg}),
@@ -1546,7 +1546,7 @@ Proposition~\ref{prop:converse} (three cohorts) &
 Lemma~\ref{lem:blup} (BLUP) &
   \ld{Core.blupWeight_optimal}, \ld{Core.sum_blupWeight}, \ld{Core.mulVec_blupWeight}, \ld{Core.predMse_eq_blupWeight_add} (the identity \eqref{eq:pyth}) \\
 Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
-  (a) \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux}, in the form with $\lambda_{\min},\lambda_{\max}$, and
+  (a) \ld{Core.linMse_ignoreCorr_le_two_sided} (the factor $(\lambda_{\max}+\lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max})$, with $\lambda_{\min} = 1-\delta_-$ and $\lambda_{\max} = 1+\delta_+$ given as quadratic-form bounds on the noise correlation, equivalent to the eigenvalues by Rayleigh), \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux}, and
   \ld{Core.linMse_ignoreCorr_le} for the factor $1/(1-\delta^2)$;
   (b) \ld{Core.linMse_noiseWorking_stated}, \ld{Core.linMse_ignoreCorr_stated_two_sided};
   (c) is arithmetic on (a): the eigenvalues of a $2\times 2$ correlation table are $1\pm|r|$ \\

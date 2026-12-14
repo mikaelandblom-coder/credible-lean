@@ -2934,7 +2934,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `tauHatCommon_unbiasedMean` take `J ≥ 2` and derive the denominator by `wall_sub_ne_zero`; the two
    hypotheses are equivalent for positive volumes, so no counterexample and the claim is unchanged; the
    per-pair `Dᵢⱼ ≠ 0` stays a hypothesis, as in the article; 2026-12-14); ~~`Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
-   weights while Prop 2.1 allows any `aⱼₜ` summing to 1~~ (now `Model.Kw`, `Kw_eq_errCovW`, `Kw_apply`, `Kw_posDef`; 2026-12-14); `BlendMoments.errVar_eq` is about six given numbers.
+   weights while Prop 2.1 allows any `aⱼₜ` summing to 1~~ (now `Model.Kw`, `Kw_eq_errCovW`, `Kw_apply`, `Kw_posDef`; 2026-12-14); ~~`BlendMoments.errVar_eq` is about six given numbers~~ (the random-variable form is now `BlendMoments.variance_blend_sub`, `Var(zA + (1−z)B − Y) = errVar z` with no common mean, in `CoreMoments.lean`; with `errVar_eq` it is Lemma 4.1 for `g ≠ 0`, and the `g = 0` case was already `variance_blend_sub_of_variance_sub_eq_zero`; `Core.errVar_bestZ_eq` covers the error value of Thm 4.2 through `BlendMoments.errVar_bestZ`; 2026-12-14).
    (b) *Parts of an article statement not in Lean:* ~~the equality cases of Lemma 3.1 and Thm 3.2 and the
    identity `cᵀKc = s² + (c−b)ᵀK(c−b)`~~ (now `invVarWeight_unique`, `glsWeight_unique`, `glsWeight_excess`,
    with `invVarWeight_excess` for the identity in Lemma 3.1's proof; 2026-12-13); ~~`g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
@@ -2950,10 +2950,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Core.commonShift_optimal_iff`, `Unequal.wall_sub_pos_iff`, `Model.toUnequal_den_pos_iff`,
    `Model.toUnequal_den_eq_zero`, `Benktander.var_bf_sub_level`; 2026-12-14). Nothing of (b) is open.
    (c) *Different quantity, same value:* ~~Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
-   with the level in the article~~ (now also with the level, `Benktander.cov_bf_sub_level`; 2026-12-14); Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
-   bounds rather than eigenvalues.
-   (d) Prop 2.1: ~~`K ⪰ τ²I` is not stated~~ (now `Model.Kw_sub_posSemidef`, any weights summing to 1; 2026-12-14); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
+   with the level in the article~~ (now also with the level, `Benktander.cov_bf_sub_level`; 2026-12-14); ~~Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`~~ (now listed in Appendix A; it is in quadratic-form
+   bounds rather than eigenvalues, equivalent by Rayleigh; 2026-12-14).
+   (d) Prop 2.1: ~~`K ⪰ τ²I` is not stated~~ (now `Model.Kw_sub_posSemidef`, any weights summing to 1; 2026-12-14); ~~the pointer for `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ`~~ (Appendix A now names `Unequal.Noise.cov_cohortLin_trueMean`, any weights, not `Model.moments`; 2026-12-14).
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
-   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); (a) except `BlendMoments.errVar_eq` and the Prop 2.1 part of (d) are done (2026-12-14); open are
-   `BlendMoments.errVar_eq` in (a), the limit of Prop 5.2 (paper only), Prop 4.6 in (c) and the pointer for `cov(μ̂ᵢ, μⱼ)` in (d).
+   consequence of listed declarations or has a Lean form since. Follow-up: (a), (b), (c) and (d) are done (2026-12-14); the only open item is the limit of Prop 5.2 at `ρ*` (paper only).
