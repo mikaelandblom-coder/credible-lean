@@ -1560,7 +1560,10 @@ Theorem~\ref{thm:two} (two cohorts) &
 Proposition~\ref{prop:smooth} (smooth blend) &
   \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formulas for $c_1$ and $c_1 > 1$:
   \ld{TwoCohorts.blendWeight_eq}, \ld{TwoCohorts.one_lt_blendWeight_iff}). The last
-  sentence, the limit at $\rho^*$, uses continuity of $K \mapsto d^*$ and is proved on paper only \\
+  sentence: \ld{TwoCohorts.blupWeight_eq} (the BLUP weights $(c_1, 1 - c_1)$ for all $|\rho| \le 1$, $\rho^*$ included),
+  \ld{TwoCohorts.blendWeight_bestZ_eq_blupWeight} (the best blend is the BLUP for $\rho \ne \rho^*$),
+  \ld{TwoCohorts.not_exists_blendWeight_eq_blupWeight} (no blend is at $\rho^*$), and the limit,
+  \ld{TwoCohorts.tendsto_blendWeight_bestZ} \\
 Definition~\ref{def:own}, Theorem~\ref{thm:c} (own-data weight) &
   \ld{Core.abs_bestZ_mul_norm_le}, \ld{Core.abs_bestZ_mul_one_sub_le}, and with eigenvalues
   \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}.
@@ -1638,7 +1641,7 @@ consequence of Lean declarations listed above, and has not been formalized separ
 \end{itemize}
 Other parts of the article that are arithmetic on a listed declaration, or paper-only, are marked in the table (``paper only'' there
 means that the review of 13~December 2026 found no declaration for it; each is argued in the text): part (c) of
-Proposition~\ref{prop:ignore}, the limit in Proposition~\ref{prop:smooth}, the last sentence of Proposition~\ref{prop:clip},
+Proposition~\ref{prop:ignore}, the last sentence of Proposition~\ref{prop:clip},
 and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
 formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
 $G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes

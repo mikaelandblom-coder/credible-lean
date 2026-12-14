@@ -423,6 +423,30 @@ can occur, but not when. The following answers that.
   $z_1(1 - b_1) = \tau^2/D$ and $b_1 = A_2/D$; then $1 - c_1 = (A_1 - \tau^2)/D = \sigma_1(\sigma_1 - \rho\sigma_2)/D$ with $D > 0$.
 \end{proof}
 
+\begin{theorem}[Two cohorts: the limit of the blend at $\rho^*$]\label{thm:two_blend_limit}
+  \lean{Credibility.TwoCohorts.blupWeight_eq, Credibility.TwoCohorts.blendWeight_bestZ_eq_blupWeight,
+        Credibility.TwoCohorts.not_exists_blendWeight_eq_blupWeight,
+        Credibility.TwoCohorts.tendsto_blendWeight_bestZ}
+  \leanok
+  \uses{def:two, thm:two_bestZ_eq, cor:Core_blend_blup_equalCol}
+  Let $\sigma_1, \sigma_2, \tau^2 > 0$ and uncorrelated levels ($L = \tau^2 I$). For every $|\rho| \le 1$,
+  $\rho^*$ included, the best linear unbiased predictor of $\mu_1$ has weights $(c_1, 1 - c_1)$ with
+  $c_1 = (\tau^2 + A_2)/D$. For $\rho \ne \rho^*$ the best blend is this predictor; at $\rho = \rho^*$
+  no blend is. Hence at every $\rho_0 \in [-1, 1]$ the weights of the best blend tend, as
+  $\rho \to \rho_0$ with $\rho \ne \rho^*$, to those of the predictor at $\rho_0$; at $\rho_0 = \rho^*$
+  the limit is $(1 + \tau^2/D, -\tau^2/D)$ (Proposition~5.2 of the article, last sentence).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:two_bestZ_eq, lem:D_pos, lem:eq_blupWeight_of_mulVec, cor:Core_blend_blup_equalCol}
+  The weights $(c_1, 1 - c_1)$ sum to one and satisfy the first-order condition
+  (Lemma~\ref{lem:eq_blupWeight_of_mulVec}), with $D > 0$. Cohort~1 has the single covariance
+  $\sigma_1\sigma_2\rho$ with the other estimate, which differs from $K_{11}$ exactly when
+  $\rho \ne \rho^*$ (Corollary~\ref{cor:Core_blend_blup_equalCol}). The limit: off $\rho^*$ the
+  best blend equals the predictor, whose weights are a rational function of $\rho$ with
+  denominator $D > 0$.
+\end{proof}
+
 \begin{lemma}[The gap variance as a quadratic form]\label{lem:Core_quadForm_gap}
   \lean{Credibility.Core.quadForm_single_sub_glsWeight}
   \leanok

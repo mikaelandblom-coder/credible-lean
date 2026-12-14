@@ -2943,7 +2943,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    of Lemma 4.1~~ (now `Core.portEst_of_glsWeight_eq_single`, `Core.blend_of_glsWeight_eq_single`,
    `Core.glsWeight_ne_single_of_equalCov`, `variance_blend_sub_of_variance_sub_eq_zero` with
    `BlendMoments.errVar_eq_of_gap_eq_zero`; the last two for random
-   variables, since for six given numbers it is false; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; still `|ρ| < 1` in Lean for the `c₁` part, the limit at `ρ*` is paper only); ~~the identity
+   variables, since for six given numbers it is false; 2026-12-13); ~~the `b = e₁ ⇔ ρ = ρ*`, `s²` form, `z₁ ∈ (0,1]`, `c₁` formulas and `c₁ > 1` of Thm 5.1/Prop 5.2~~ (now `TwoCohorts.b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff`, `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-13; on `|ρ| ≤ 1` since 2026-12-14); ~~the limit of Prop 5.2 at `ρ*`~~ (now `TwoCohorts.blupWeight_eq`, the BLUP weights `(c₁, 1 − c₁)` on all of `|ρ| ≤ 1`, `ρ*` included; `blendWeight_bestZ_eq_blupWeight`, the best blend is the BLUP off `ρ*`; `not_exists_blendWeight_eq_blupWeight`, no blend is at `ρ*`; `tendsto_blendWeight_bestZ`, the limit at every `ρ₀ ∈ [−1, 1]`; 2026-12-14); ~~the identity
    and uniqueness of Thm 7.3; the "only if" half of Cor 7.4 (it needs the exact excess); the
    "iff `J ≥ 2`" and `T = 1 ⇒ D = 0` claims of Thm 8.1; `V_BF` of Prop 9.2~~ (now
    `Core.correctionLoss_eq_bestCorrection_add`, `Core.bestCorrection_unique`, `Core.commonShift_excess`,
@@ -2955,4 +2955,4 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (d) Prop 2.1: ~~`K ⪰ τ²I` is not stated~~ (now `Model.Kw_sub_posSemidef`, any weights summing to 1; 2026-12-14); ~~the pointer for `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ`~~ (Appendix A now names `Unequal.Noise.cov_cohortLin_trueMean`, any weights, not `Model.moments`; 2026-12-14).
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
-   consequence of listed declarations or has a Lean form since. Follow-up: (a), (b), (c) and (d) are done (2026-12-14); the only open item is the limit of Prop 5.2 at `ρ*` (paper only).
+   consequence of listed declarations or has a Lean form since. Follow-up: (a), (b), (c) and (d) are done (2026-12-14), the limit of Prop 5.2 included; nothing is open.

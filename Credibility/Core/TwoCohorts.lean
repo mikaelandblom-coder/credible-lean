@@ -286,6 +286,90 @@ theorem one_lt_blendWeight_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (h�
     have := this.2 (by nlinarith)
     linarith
 
+/-- Prop 5.2, the best linear unbiased predictor of `μ₁` (uncorrelated levels, `L = τ²I`)
+for every `|ρ| ≤ 1`, the singularity `ρ = ρ*` included: its weights are
+`(c₁, 1 - c₁)` with `c₁ = (τ² + A₂)/D`, `A₂ = τ² + σ₂² - σ₁σ₂ρ`, the weight of
+`blendWeight_eq`. A rational function of `ρ` with denominator `D > 0`. -/
+theorem blupWeight_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1) :
+    Core.blupWeight (K σ1 σ2 τ2 ρ) (τ2 • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 0
+      = ![(τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ,
+          1 - (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ] := by
+  have hK := K_posDef (σ1 := σ1) (σ2 := σ2) hτ hρ
+  have hD := (D_pos h1 h2 hτ (abs_le.1 hρ).2).ne'
+  -- Characterize by the first-order condition: `K w - τ²e₁` constant, `Σ w = 1`.
+  symm
+  refine Core.eq_blupWeight_of_mulVec hK _ 0
+    (c := (σ1 ^ 2 + τ2) * ((τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ)
+      + σ1 * σ2 * ρ * (1 - (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ) - τ2)
+    (fun i => ?_) ?_
+  · fin_cases i
+    · simp [K, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    · simp [K, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+      field_simp
+      unfold D; ring
+  · simp [Fin.sum_univ_two]
+
+/-- Prop 5.2: away from `ρ*` the best blend `z₁μ̂₁ + (1 - z₁)μ̂` is the best linear unbiased
+predictor of `μ₁` (uncorrelated levels, `L = τ²I`): cohort 1 has one covariance `σ₁σ₂ρ ≠ K₁₁` with
+the other estimate (`Core.blendWeight_eq_blupWeight_of_equalCol`). -/
+theorem blendWeight_bestZ_eq_blupWeight (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2)
+    (hρ : |ρ| ≤ 1) (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
+    Core.blendWeight (K σ1 σ2 τ2 ρ) 0 (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
+      = Core.blupWeight (K σ1 σ2 τ2 ρ) (τ2 • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 0 := by
+  have h := Core.blendWeight_eq_blupWeight_of_equalCol (τ2 := τ2)
+    (K_posDef (σ1 := σ1) (σ2 := σ2) hτ hρ) 0
+    (c := σ1 * σ2 * ρ) (fun i hi => by fin_cases i <;> simp_all [K])
+    (by simp only [K, of_apply, cons_val', cons_val_zero, empty_val', cons_val_fin_one]
+        intro h; apply hsing; linarith)
+  rw [bestZ_eq h1 h2 hτ hρ hsing]
+  convert h using 3
+  simp only [K, of_apply, cons_val', cons_val_zero, empty_val', cons_val_fin_one]
+  ring
+
+/-- Prop 5.2, at `ρ = ρ*` (`A₁ = 0`): no blend `zμ̂₁ + (1 - z)μ̂` is the best linear unbiased
+predictor of `μ₁`, since there `μ̂ = μ̂₁` and every blend is `μ̂₁`
+(`Core.exists_blendWeight_eq_blupWeight_iff`). -/
+theorem not_exists_blendWeight_eq_blupWeight (hτ : 0 < τ2) (hρ : |ρ| ≤ 1)
+    (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ = 0) :
+    ¬ ∃ z, Core.blendWeight (K σ1 σ2 τ2 ρ) 0 z
+      = Core.blupWeight (K σ1 σ2 τ2 ρ) (τ2 • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 0 := by
+  rw [Core.exists_blendWeight_eq_blupWeight_iff (K_posDef hτ hρ) hτ.ne']
+  rintro ⟨c, hne, hc⟩
+  have h := hc 1 (by decide)
+  simp only [K, of_apply, cons_val', cons_val_one, cons_val_zero, empty_val',
+    cons_val_fin_one] at h hne
+  apply hne
+  linarith
+
+/-- Prop 5.2, the limit: the weights of the best blend of cohort 1, defined for
+`ρ ≠ ρ*`, tend at every `ρ₀ ∈ [-1, 1]` to the weights of the best linear unbiased predictor
+there. At `ρ₀ = ρ*` that is the limit through the singularity, `((1 + τ²/D), -τ²/D)`,
+which by `not_exists_blendWeight_eq_blupWeight` is not a blend. -/
+theorem tendsto_blendWeight_bestZ (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) {ρ₀ : ℝ}
+    (hρ₀ : |ρ₀| ≤ 1) :
+    Filter.Tendsto
+      (fun r => Core.blendWeight (K σ1 σ2 τ2 r) 0
+        (Core.moments (K σ1 σ2 τ2 r) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ)
+      (nhdsWithin ρ₀ {r | |r| ≤ 1 ∧ τ2 + σ1 ^ 2 - σ1 * σ2 * r ≠ 0})
+      (nhds (Core.blupWeight (K σ1 σ2 τ2 ρ₀) (τ2 • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 0)) := by
+  set f : ℝ → ℝ := fun r => (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * r)) / D σ1 σ2 τ2 r with hf
+  have hcont : ContinuousAt f ρ₀ := by
+    have hD := (D_pos h1 h2 hτ (abs_le.1 hρ₀).2).ne'
+    simp only [hf, D] at hD ⊢
+    fun_prop (disch := exact hD)
+  have hlim : Filter.Tendsto (fun r => ![f r, 1 - f r])
+      (nhdsWithin ρ₀ {r | |r| ≤ 1 ∧ τ2 + σ1 ^ 2 - σ1 * σ2 * r ≠ 0}) (nhds ![f ρ₀, 1 - f ρ₀]) := by
+    have hf' := tendsto_nhdsWithin_of_tendsto_nhds
+      (s := {r | |r| ≤ 1 ∧ τ2 + σ1 ^ 2 - σ1 * σ2 * r ≠ 0}) hcont.tendsto
+    rw [tendsto_pi_nhds]
+    intro i; fin_cases i
+    · simpa using hf'
+    · simpa using (tendsto_const_nhds (x := (1 : ℝ))).sub hf'
+  rw [blupWeight_eq h1 h2 hτ hρ₀]
+  refine hlim.congr' (eventually_nhdsWithin_of_forall fun r hr => ?_)
+  dsimp only
+  rw [blendWeight_bestZ_eq_blupWeight h1 h2 hτ hr.1 hr.2, blupWeight_eq h1 h2 hτ hr.1]
+
 /-! ### Bühlmann–Straub fitted on two correlated cohorts (Finding 49) -/
 
 /-- The algebra behind `linMse_pseudoTrue_le`, for target cohort 1 (`u = d*₂`,
