@@ -218,6 +218,17 @@ theorem abs_bestZ_mul_one_sub_le_eigenvalues [Nonempty J] (hK : K.PosDef) (hτ :
   abs_bestZ_mul_one_sub_le hK hτ ((lt_inf'_iff _).2 fun i _ => hK.eigenvalues_pos i)
     (hK.isHermitian.mul_dotProduct_le_dotProduct_mulVec fun i => inf'_le _ (mem_univ i)) j hKjj
 
+/-- Thm 5.5 of the article, lower bound: the own-data weight `cⱼ = bⱼ + zⱼ(1 - bⱼ)` is at least
+the GLS weight `bⱼ`. By `bestZ_eq`, `zⱼ(1 - bⱼ) = (1 - bⱼ)²τ²/gⱼ`, and `gⱼ ≥ 0`
+(`gap_nonneg`). -/
+theorem bestZ_mul_one_sub_nonneg (hK : K.PosDef) (hτ : 0 ≤ τ2) (j : J)
+    (hKjj : K j j = τ2 + v j) :
+    0 ≤ (moments K τ2 v j).bestZ * (1 - glsWeight K j) := by
+  have hg := gap_nonneg hK j hKjj
+  rw [gap_eq hK] at hg
+  rw [bestZ_eq hK, div_mul_eq_mul_div]
+  exact div_nonneg (by nlinarith [mul_nonneg hτ (sq_nonneg (1 - glsWeight K j))]) hg
+
 /-! ### Solving `K x = 1` -/
 
 /-- If `K` is invertible and `K w = c·1` with `c ≠ 0`, then `K⁻¹1 = c⁻¹ w`. Every

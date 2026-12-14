@@ -507,4 +507,21 @@ can occur, but not when. The following answers that.
   Lemma~\ref{lem:rayleigh_eigenvalues}.
 \end{proof}
 
+\begin{theorem}[The own-data weight is at least the GLS weight]\label{thm:Core_bestZ_mul_nonneg}
+  \lean{Credibility.Core.bestZ_mul_one_sub_nonneg}
+  \leanok
+  \uses{thm:Core_bestZ_eq, thm:Core_gap_eq_zero_iff}
+  Let $K$ be positive definite with $K_{jj} = \tau^2 + v_j$ and $\tau^2 \ge 0$. Then
+  $c_j - b_j = z_j(1 - b_j) \ge 0$: cohort $j$'s own estimate gets at least the GLS weight,
+  even where $z_j < 0$ (then $b_j > 1$ and $c_j > 1$). Together with
+  Corollary~\ref{cor:Core_bestZ_bounded_eig}: $0 \le c_j - b_j \le \tau^2/\lambda_{\min}(K)$
+  (Theorem~5.5 of the article).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_bestZ_eq, thm:Core_gap_eq_zero_iff}
+  By Theorem~\ref{thm:Core_bestZ_eq}, $z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$, and
+  $g_j = \operatorname{Var}(\hat\mu_j - \hat\mu) \ge 0$ (Theorem~\ref{thm:Core_gap_eq_zero_iff}).
+\end{proof}
+
 % ---------------------------------------------------------------------------

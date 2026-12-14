@@ -1626,8 +1626,8 @@ Proposition~\ref{prop:smooth} (own-data weight through the singularity) &
   \ld{TwoCohorts.tendsto_blendWeight_bestZ} \\
 Definition~\ref{def:own}, Theorem~\ref{thm:c} (own-data weight) &
   \ld{Core.abs_bestZ_mul_norm_le}, \ld{Core.abs_bestZ_mul_one_sub_le}, and with eigenvalues
-  \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}.
-  The lower bound $c_j \ge b_j$ is not in these; see below \\
+  \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}; the lower bound
+  $c_j \ge b_j$ is \ld{Core.bestZ_mul_one_sub_nonneg} (from \ld{Core.bestZ_eq} and \ld{Core.gap_nonneg}) \\
 Example~\ref{ex:neg} &
   numerical; no declaration \\
 Proposition~\ref{prop:clip} (clipping) &
@@ -1695,15 +1695,8 @@ Proposition~\ref{prop:pattern} (pooled pattern) &
 \end{longtable}
 \endgroup
 
-\paragraph{A statement beyond the proof ledger.}
-One statement of Section~\ref{sec:range} is not stated as such in the ledger. It is a two-line
-consequence of Lean declarations listed above, and has not been formalized separately.
-\begin{itemize}
-  \item \emph{The lower bound $c_j \ge b_j$} (Theorem~\ref{thm:c}, with $c_j - b_j \le \tau^2/\lambda_{\min}$ from
-    \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}). By \ld{Core.bestZ_eq}, $c_j - b_j = z_j(1 - b_j) = (1 - b_j)^2\tau^2/g_j$, and
-    $g_j \ge 0$ by \ld{Core.gap_eq} (its $g_j$ is a quadratic form in $K$, \ld{Core.quadForm_single_sub_glsWeight}), so the difference is nonnegative.
-\end{itemize}
-Other parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
+\paragraph{Statements beyond the proof ledger.}
+Some parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
 13~December 2026 found no declaration for them): part (c) of
 Proposition~\ref{prop:ignore}, the last sentence of Proposition~\ref{prop:clip},
 and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
