@@ -106,14 +106,15 @@ second moments only.
 
 \paragraph{An example.}
 An insurer sells travel insurance through a dozen payment cards and prices the
-risk premium per cardholder for each card. A small card has three years of data
+risk premium per cardholder for each card. A card has three years of data
 and a loss cost of $1.8$ per cardholder against $1.0$ for the portfolio. With
 independent cards the B\"uhlmann--Straub factor says how much of the gap of $0.8$
 to believe. But a year with heavy travel raises the claims on every card, and
 the portfolio figure carries the same year's noise as the card. A gap between
 card and portfolio is then partly real difference, partly the card's own noise,
 and partly noise that both share and that cancels in the gap. Section~\ref{sec:range}
-shows that this cancellation can make the best factor exceed one, and that this
+shows that for a card that is less noisy than the cards it is compared with (a large card, say)
+this cancellation can make the best factor exceed one, and that this
 is the right answer and not an estimation error.
 
 \paragraph{Contributions.}
@@ -125,7 +126,7 @@ Write $\tau^2$ for the variance of the cohort levels and $v_j$ for the noise
 variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
 \begin{enumerate}
   \item \emph{The factor, and when it leaves $[0, 1]$.} For every positive
-    definite $K$ the best factor is
+    definite $K$, away from the singularity $b = e_j$, the best factor is
     \begin{equation}\label{eq:z}
       z_j = \frac{(1 - b_j)\,\tau^2}{\tau^2 + v_j - s^2},
     \end{equation}
@@ -340,10 +341,13 @@ cohort estimates,
   covariance matrix. A covariance matrix is only positive semidefinite; here strictness
   comes from $\tau^2 > 0$ together with $\rho \succeq 0$, the hypothesis of
   Proposition~\ref{prop:K}.
-  (ii) The sections below use only that the $\hmu_i$ have the common mean $\mu$,
+  (ii) Sections~\ref{sec:factor}--\ref{sec:balance} use only that the levels have mean $\mu$ and variance
+  $\tau^2$, that the $\hmu_i$ have the common mean $\mu$,
   a covariance matrix $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, and
-  $\cov(\hmu_i, \mu_j) = \tau^2\delta_{ij}$. Other models (cohorts observed in different periods,
-  shared group levels) change $N$ or $L$ but give a matrix of the same kind.
+  $\cov(\hmu_i, \mu_j) = \tau^2\delta_{ij}$; results that also use $N \succeq 0$ say so. Cohorts observed in
+  different periods change $N$ and give a matrix of the same kind. Shared group levels make $L$
+  non-diagonal, so $\cov(\hmu_i, \mu_j)$ is no longer $\tau^2\delta_{ij}$ and $\tau^2 e_j$ is replaced by $Le_j$
+  in the factor and the BLUP (Remark~\ref{rem:zreg}).
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -377,7 +381,16 @@ of variance $\sum_t d_t^2\sigma_{jt}^2$.
 From now on $a_{jt}$ are these weights, so $v_j = \bigl(\sum_s\sigma_{js}^{-2}\bigr)^{-1}$. A period
 with twice the volume counts twice; for $\sigma_{jt}^2 = \sigma^2/w_{jt}$ the estimate is the
 volume-weighted mean and $v_j = \sigma^2/w_{j*}$ with $w_{j*} = \sum_t w_{jt}$, as in
-B\"uhlmann--Straub. Correlation between cohorts does not change the within-cohort weights.
+B\"uhlmann--Straub. These are the best weights for each cohort's own estimate $\hmu_j$ taken alone,
+and correlation between cohorts does not change them. They are not in general the weights the
+period data would get in a predictor from all $\mu_{it}$ jointly: when the noise of different
+cohorts is correlated and their volumes do not move in proportion over time, the cohort means are
+not sufficient, and the best predictor from the period data weights a cohort's periods
+differently. All optimality statements below (GLS, the best factor, the BLUP) are among linear
+functions of $(\hmu_1, \dots, \hmu_J)$. The excess of this two-stage predictor over the one from
+the period data is again an exact quadratic form; it vanishes when the volume shares are constant
+over time or the cohorts uncorrelated, and is small for moderate drift in the shares (companion
+paper, Andblom 2026).
 
 \paragraph{Across cohorts.}
 The estimates $\hmu_j$ are correlated, so their weights come from $K$. Let $\one$ be the vector
@@ -443,7 +456,7 @@ random variables and is the quadratic that governs the choice of $z$.
 \end{lemma}
 \begin{proof}
   $E(z) = \Var\bigl((B - Y) + z(A - B)\bigr) = \Var(B - Y) - 2z\,\cov(A - B, Y - B) + z^2 g
-  = E(0) - g z^{*2} + g(z - z^*)^2$. At $z = 0$ this reads $E(0) = E(z^*) + g z^{*2}$.
+  = E(0) - g z^{*2} + g(z - z^*)^2$. At $z = z^*$ this reads $E(z^*) = E(0) - g z^{*2}$, so $E(z) = E(z^*) + g(z - z^*)^2$.
   If $g = 0$ the covariance term vanishes too (Cauchy--Schwarz) and $E(z) = E(0)$.
 \end{proof}
 
@@ -677,12 +690,13 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   (Kantorovich's inequality; Bloomfield and Watson 1975). With
   $\epsilon = \lambda_{\max}/\lambda_{\min} - 1$, the spread of the correlation table, the loss is of order
   $\epsilon^2$. Part (b)
-  says that the precision B\"uhlmann--Straub quotes for itself is wrong by up to
-  $\lambda_{\max} - 1$ or $1 - \lambda_{\min}$, which is of order $\epsilon$, first order in the correlation
+  says that the true error of the B\"uhlmann--Straub premium can exceed the precision it quotes for itself by
+  the factor $\lambda_{\max}$ or fall short of it by the factor $\lambda_{\min}$, a relative discrepancy of order
+  $\epsilon$, first order in the correlation
   (Stein 1999, Section~3.2). So with true parameters the premium survives the misspecification
-  better than its quoted standard error: at $r = 0.5$ the premium of two cohorts has at most $33\%$
-  more error than the best, while the stated error is only guaranteed to be within the factors
-  $0.5$ and $1.5$ of the truth. Both bounds are worst cases over $\tau^2$ and the $v_i$ and
+  better than its quoted standard error: at $r = 0.5$ the premium of two cohorts has at most a third
+  more error than the best, while its true error is only guaranteed to lie between $0.5$ and $1.5$ times
+  the error it states (equivalently, the stated error lies between $2/3$ and $2$ times the true error). Both bounds are worst cases over $\tau^2$ and the $v_i$ and
   concern true parameters; with estimated ones the comparison can turn
   (see the companion paper, Andblom 2026).
 \end{remark}
@@ -825,7 +839,7 @@ Unlike $z_j$, $c_j$ is defined for every $K \succ 0$ (at $b = e_j$ by the conven
   $b_j \le c_j \le b_j + 1$.
 \end{theorem}
 \begin{proof}
-  If $b = e_j$ both claims are trivial. Otherwise, by Theorem~\ref{thm:z},
+  If $b = e_j$ the factor is undefined, the first claim is void and the second reads $0 \le 0$. Otherwise, by Theorem~\ref{thm:z},
   $z_j = (1 - b_j)\tau^2/g_j$ with $g_j = (e_j - b)^\top K(e_j - b)$. Put $n = \lVert e_j - b\rVert > 0$. Two facts:
   $g_j \ge \lambda_{\min}(K)\,n^2$ (Rayleigh quotient) and $|1 - b_j| = |(e_j - b)_j| \le n$. Hence
   \[
@@ -1177,7 +1191,7 @@ This section gives unbiased estimators of them, valid for any distribution, and 
 needed before they are plugged into $K$. As in B\"uhlmann--Straub the volumes $w_{jt} > 0$ are
 known and $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$ with $\sigma_j^2$ unknown, so that $a_{jt} = w_{jt}/w_{j*}$,
 $w_{j*} = \sum_tw_{jt}$, and $\hmu_j$ is the volume-weighted mean. In this section only, cohort $j$ may be
-observed in a subset $T_j$ of the periods; Proposition~\ref{prop:K} and everything after it
+observed in a nonempty subset $T_j$ of the periods; Proposition~\ref{prop:K} and everything after it
 hold unchanged with $a_{jt} = 0$ off $T_j$, the sums over periods running over
 $T_{ij} = T_i \cap T_j$. With $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$,
 \[
@@ -1197,7 +1211,7 @@ Put $w_{**} = \sum_jw_{j*}$, $q_i = w_{i*}/w_{**}$, $\bar\mu = \sum_iq_i\hmu_i$ 
 with $\hat N_{ij} = 0$ if $T_{ij} = \emptyset$. For equal histories, $T_j = \{1, \dots, T\}$, this is
 the estimator of the thesis (eqs.~(37)--(41)): $n_{ij} = T - 2$, and on the diagonal
 $\hat N_{jj} = \hat\sigma_j^2/w_{j*}$ with the B\"uhlmann--Straub
-$\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. The count $n_{ij}$ is the volume-weighted
+$\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. The count $n_{ij}$ is the
 number of periods the two cohorts share, less the two cohorts' shares of their own volume in
 them; replacing it by $|T_{ij}| - 2$ biases the estimator unless $T_i = T_j$.
 
@@ -1251,7 +1265,8 @@ entries by a factor $\theta < 1$.
   Let $\hat N$ be symmetric positive semidefinite with $\hat N_{jj} > 0$, let $0 \le \theta < 1$, and let
   $\hat N^\theta$ be $\hat N$ with its off-diagonal entries multiplied by $\theta$. Then for every
   $\hat\tau^2_+ \ge 0$ the matrix $\hat K^\theta = \hat N^\theta + \hat\tau^2_+I$ is positive definite,
-  so that $\hat b$, $\hat s^2$ and $\hat z_j$ are defined.
+  so that $\hat b$, $\hat s^2$, the BLUP weights and $\hat c_j$ are defined, and $\hat z_j$ is defined whenever
+  $\hat b \ne e_j$.
 \end{proposition}
 \begin{proof}
   $\hat N^\theta = \theta\hat N + (1 - \theta)\diag(\hat N_{11}, \dots, \hat N_{JJ}) \succeq (1 - \theta)\diag(\hat N_{jj}) \succ 0$.
@@ -1259,8 +1274,11 @@ entries by a factor $\theta < 1$.
 
 The hypothesis is not automatic and damping does not supply it: three cohorts whose estimated correlations
 are all $-1$ stay indefinite for every $\theta > \tfrac12$, so an indefinite table must be repaired first (for
-instance by clipping its negative eigenvalues). Positive definite is also not the same as well conditioned: near
-a singular $\hat K$ the factors $\hat z_j$ swing, which is a further reason to report $\hat c_j$ (Section~\ref{sec:range}).
+instance by clipping its negative eigenvalues). Two instabilities remain. Near the factor singularity $\hat b = e_j$, which a well-conditioned $\hat K$ can reach
+(for $J = 2$, $\hat N$ with rows $(1, 4)$ and $(4, 17)$, $\theta = \tfrac12$ and $\hat\tau^2_+ = 1$ give $\hat b = e_1$), $\hat z_j$ blows up
+while $\hat b_j$ and $\hat c_j$ stay bounded: a further reason to report $\hat c_j$ (Section~\ref{sec:range}). Near a singular
+$\hat K$, by contrast, $\hat K^{-1}$ and with it $\hat b$ and $\hat c_j$ swing too; that calls for stronger damping, not a
+different summary. And if $\hat\tau^2$ is truncated to $0$, every $\hat z_j$ is $0$.
 What fitting costs beyond this, how to choose $\theta$, and a fit with no hand-set constant depend on the fourth moments of the
 data and are treated in the companion paper (Andblom 2026).
 
@@ -1330,14 +1348,16 @@ completely described, with no distributional assumption and for any number of co
   \item \emph{Compute the factor from $K$ and report the own-data weight.} The best factor is
     $z_j = (1 - b_j)\tau^2/(\tau^2 + v_j - s^2)$. It can exceed one when the cohort is less noisy than the cohorts it is measured
     against and the noise is correlated (for two cohorts, $\sigma_1 < \rho\,\sigma_2$), and is then right; it is negative when the portfolio estimate puts more than the whole weight on the cohort.
-    The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$, and $z_j$ should not be clipped unless it lies in $[0, 1]$.
+    The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$, and a factor outside $[0, 1]$ should not be clipped: clipping an estimated factor is guaranteed not to hurt exactly when the
+    best factor lies in $[0, 1]$.
   \item \emph{Know the price of the blend form.} It is $(\omega - d^*)^\top K(\omega - d^*)$, zero exactly when the cohort covaries equally with every
     other (away from the singularity $b = e_j$), and large for strongly correlated cohorts of unequal noise. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
   \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
-    exposures for independent cohorts; if balance is demanded, the common shift is the correction to use, and its loss is bounded by the price.
+    exposures for independent cohorts; if balance is demanded, the common shift is the correction to use: its excess loss over the best balanced correction is at most the
+    volume-weighted price of the blend form (the loss of balancing itself can be larger).
   \item \emph{Estimate with the unbiased estimators, and repair.} The estimators of $\tau^2$ and the noise
-    covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; truncate and damp before inverting.
+    covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; before inverting, repair an indefinite noise table (clip negative eigenvalues), truncate $\hat\tau^2$ at zero and damp.
 \end{enumerate}
 The results are exact for known $K$. With estimated parameters the weights are random and the error is larger than these formulas state; what fitting costs is
 the subject of the companion paper (Andblom 2026), which also treats extensions of the same $K$, from shared group
@@ -1370,8 +1390,9 @@ different.
 The wording of each numbered result was compared with its Lean statement by an
 AI reviewer (Claude Opus, 13~December 2026); the statements added afterwards
 (Theorem~\ref{thm:c} and Propositions~\ref{prop:ignore}(c) and \ref{prop:clip}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
-14~December 2026). Neither found a contradiction, but both found parts of the article's statements that no
-listed Lean declaration covers (Appendix~\ref{app:lean}). The author did not check the statements by hand,
+14~December 2026). Neither found a contradiction. Both found parts of the article's statements (equality and
+uniqueness clauses, converses, edge values of $\rho$) that no Lean declaration then covered; these were
+added to Lean on 13 and 14~December 2026 and are listed in Appendix~\ref{app:lean}. The author did not check the statements by hand,
 and has not checked the proofs line by line; no human has checked that the
 formal Lean statements say what the article claims. A reader who
 finds that a Lean statement and the article's wording differ should trust Lean,
@@ -1388,8 +1409,8 @@ continuous-integration build to be free of unfinished proofs and of axioms beyon
 Release: \texttt{v4.0.0} (Zenodo concept DOI 10.5281/zenodo.24054631). The names were compared with the proof ledger of the repository (its
 blueprint) and checked to exist as completed declarations on 13~December 2026 (those added later, on 14~December). That a Lean statement says
 what the article's wording says has been compared by AI reviewers (the assistant that wrote the article, and a second pass by Claude Opus on 13~December 2026, and a pass over the later additions by Claude Sonnet on 14~December, which
-found parts of statements that no listed declaration covers, for instance equality cases and the
-converse of Corollary~\ref{cor:shift}) and not checked by the author (see the statement on the
+found parts of statements that no declaration then covered, such as equality cases and the
+converse of Corollary~\ref{cor:shift}; these have since been added and are listed below) and not checked by the author (see the statement on the
 use of AI). The Lean statements are often more general than those of the article (a matrix $K$ with the
 properties used, any target covariances $\ell$, any weights); \texttt{Core} is the layer that needs only a positive
 definite matrix $K$, \texttt{Model} and \texttt{Unequal} the models that supply it.
@@ -1525,7 +1546,7 @@ formalized.
 \bib{Bloomfield, P. and Watson, G. S. (1975). The inefficiency of least squares. \emph{Biometrika} 62(1), 121--128.}
 \bib{B\"uhlmann, H. (1967). Experience rating and credibility. \emph{ASTIN Bull.} 4(3), 199--207.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
-\bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70.}
+\bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
 \bib{Datta, G. S., Ghosh, M., Steorts, R. and Maples, J. (2011). Bayesian benchmarking with applications to small area estimation. \emph{Test} 20(3), 574--588.}
 \bib{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer.}
 \bib{Frees, E. W., Young, V. R. and Luo, Y. (1999). A longitudinal data analysis interpretation of credibility models. \emph{Insur.\ Math.\ Econ.} 24, 229--247.}
