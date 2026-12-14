@@ -1841,6 +1841,19 @@ theorem linMse_ignoreCorr_le_of_offDiag {τ2 r : ℝ} {V : Matrix J J ℝ} (hτ 
   exact linMse_ignoreCorr_le hτ hV hv (mul_nonneg (by linarith) hr) hJ
     (corrBound_of_offDiag hv hr hρ) j
 
+/-- Thm 4.8(c) of the article: **for two cohorts** with noise correlation at most `r < 1` in
+absolute value (`V₀₁² ≤ r² v₀ v₁`), the estimate that ignores the correlation has mean squared
+error at most `1/(1 - r²)` times the smallest (`(J - 1)r = r` for `J = 2`). -/
+theorem linMse_ignoreCorr_le_two_cohorts (hJ : Fintype.card J = 2) {τ2 r : ℝ} {V : Matrix J J ℝ}
+    (hτ : 0 < τ2) (hV : V.IsHermitian) (hv : ∀ i, 0 ≤ V i i) (hr : 0 ≤ r) (hr1 : r < 1)
+    (hρ : ∀ i k, i ≠ k → V i k ^ 2 ≤ r ^ 2 * V i i * V k k) (j : J) :
+    (1 - r ^ 2) * predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j)
+        (blupWeight (diagonal fun i => τ2 + V i i) (τ2 • 1) j)
+      ≤ predMse (τ2 • 1 + V) ((τ2 • 1 : Matrix _ _ ℝ) j) ((τ2 • 1 : Matrix _ _ ℝ) j j) (blupWeight (τ2 • 1 + V) (τ2 • 1) j) := by
+  have h := linMse_ignoreCorr_le_of_offDiag hτ hV hv hr hρ (by rw [hJ]; norm_num; exact hr1) j
+  rw [hJ, Nat.cast_ofNat, show (2 : ℝ) - 1 = 1 by norm_num, one_mul] at h
+  exact h
+
 /-- An equicorrelated noise covariance, `Vᵢᵢ = vᵢ` and `Vᵢₖ = r√(vᵢvₖ)` (`i ≠ k`), has
 `yᵀVy - Σᵢ vᵢyᵢ² = r((Σᵢ √vᵢ yᵢ)² - Σᵢ vᵢyᵢ²)`: correlation between `-r` and `(J - 1)r`. -/
 lemma equicorr_bounds {v : J → ℝ} (hv : ∀ i, 0 ≤ v i) {r : ℝ} (hr : 0 ≤ r) (y : J → ℝ) :

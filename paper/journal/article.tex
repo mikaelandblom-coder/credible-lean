@@ -1609,7 +1609,7 @@ Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
   (a) \ld{Core.linMse_ignoreCorr_le_two_sided} (the factor $(\lambda_{\max}+\lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max})$, with $\lambda_{\min} = 1-\delta_-$ and $\lambda_{\max} = 1+\delta_+$ given as quadratic-form bounds on the noise correlation, equivalent to the eigenvalues by Rayleigh), \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux} (the Wielandt step of the proof, stated for the two directions used there), and
   \ld{Core.linMse_ignoreCorr_le} for the factor $1/(1-\delta^2)$;
   (b) \ld{Core.linMse_noiseWorking_stated}, \ld{Core.linMse_ignoreCorr_stated_two_sided};
-  (c) is arithmetic on (a): the eigenvalues of a $2\times 2$ correlation table are $1\pm|r|$ \\
+  (c) \ld{Core.linMse_ignoreCorr_le_two_cohorts} (the case $J = 2$ of \ld{Core.linMse_ignoreCorr_le_of_offDiag}: the factor is $1/(1-r^2)$) \\
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:range}: when the factor leaves $[0,1]$}}\\
 Theorem~\ref{thm:two} (two cohorts) &
@@ -1697,8 +1697,7 @@ Proposition~\ref{prop:pattern} (pooled pattern) &
 
 \paragraph{Statements beyond the proof ledger.}
 Some parts of the article are arithmetic on a listed declaration, or are argued in the text only (the review of
-13~December 2026 found no declaration for them): part (c) of
-Proposition~\ref{prop:ignore}, the last sentence of Proposition~\ref{prop:clip},
+13~December 2026 found no declaration for them): the last sentence of Proposition~\ref{prop:clip}
 and part (ii) of Proposition~\ref{prop:bf}. Remarks and examples (numbers recomputed from the formulas) are not
 formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
 $G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes

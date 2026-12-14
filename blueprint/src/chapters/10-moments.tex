@@ -2873,6 +2873,21 @@ example ignoring the correlation between cohorts. How much can that cost?
   Theorem~\ref{thm:Core_ignoreCorr} with $\delta = (J-1)r$ (Lemma~\ref{lem:Core_corrBound_offDiag}).
 \end{proof}
 
+\begin{corollary}[Two cohorts: ignoring a correlation $r$ costs exactly the factor $1/(1-r^2)$]\label{cor:Core_ignoreCorr_two}
+  \lean{Credibility.Core.linMse_ignoreCorr_le_two_cohorts}
+  \leanok
+  \uses{cor:Core_ignoreCorr_offDiag}
+  For $J = 2$, $|r| < 1$ and noise correlation $r$ ($V_{01}^2 \le r^2v_0v_1$),
+  $(1 - r^2)\,\mathrm{mse}_j(\tilde d^*) \le \mathrm{mse}_j(d^*)$
+  (Proposition~4.8(c) of the article: the factor $(M+m)^2/(4mM)$ with eigenvalues
+  $1 \pm |r|$ of the correlation table is $1/(1-r^2)$).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{cor:Core_ignoreCorr_offDiag}
+  Corollary~\ref{cor:Core_ignoreCorr_offDiag} with $(J-1)r = r$.
+\end{proof}
+
 \begin{lemma}[Equal correlations]\label{lem:Core_equicorr}
   \lean{Credibility.Core.equicorr_bounds}
   \leanok
