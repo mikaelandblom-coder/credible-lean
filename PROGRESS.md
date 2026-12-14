@@ -1618,7 +1618,7 @@ main results: mostly thesis-facing statements proved from a general result
 | ✅ | `Credibility.Unequal.tau_alg` |  | The algebra of `τ̂²`: for shares `xₖ` summing to one, `Σⱼ xⱼ (E[dⱼ²] - cⱼ) = τ²(1 - Σ xₖ²)` whatever the noise covariances `Aₖₗ` (no symmetry is used), where `dⱼ = μ̂ⱼ - Σ xᵢμ̂ᵢ` |
 | ✅ | `Credibility.Unequal.wall_sub_pos_iff` |  | **The denominator of `τ̂²` is positive if and only if `J ≥ 2`** (journal article, Thm 8.1), for positive volumes |
 | ✅ | `Credibility.Unequal.wall_sub_ne_zero` |  | With `J ≥ 2` cohorts (each with positive volume) the denominator `w** - Σ wⱼ*²/w**` of `τ̂²` is nonzero (`wall_sub_pos_iff`) |
-| ✅ | `Credibility.Unequal.tauHat_unbiasedMean` | (39) | **`τ̂²`** (eq. (39)) for any noise table `N` and any `τ²`, whenever `w** - Σ wⱼ*²/w** ≠ 0` (`J ≥ 2`, see `wall_sub_ne_zero`) |
+| ✅ | `Credibility.Unequal.tauHat_unbiasedMean` | (39) | **`τ̂²`** (eq. (39)) for any noise table `N` and any `τ²`, whenever `J ≥ 2` (journal article, Thm 8.1; then `w** - Σ wⱼ*²/w** > 0`, `wall_sub_pos_iff`, and the division is by a nonzero number) |
 | ✅ | `Credibility.Unequal.KHat_unbiasedMean` | (39) | **`K̂ᵢⱼ`** (eq. (39), last line): unbiased for `Nᵢⱼ Sᵢⱼ/(wᵢ*wⱼ*) + τ²δᵢⱼ` (the thesis `Kᵢⱼ`) |
 | ✅ | `Credibility.Unequal.commonCovHat_unbiasedMean_of` |  | Under a common noise covariance `Sᵢⱼ/(wᵢ*wⱼ*) Nᵢⱼ = c` (`i ≠ j`, `J ≥ 2`) the average of the pair estimators is unbiased for `c` |
 | ✅ | `Credibility.Unequal.sigCommon_unbiasedMean` |  | Under a common noise covariance, every entry of the common table `sigCommon` is unbiased for the entry of the true table |

@@ -445,14 +445,14 @@ lemma wall_sub_ne_zero (hw : ∀ j t, 0 < w j t) (hJ : 2 ≤ Fintype.card J) :
     M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0 :=
   ((M.wall_sub_pos_iff w hw).2 hJ).ne'
 
-/-- **`τ̂²`** (eq. (39)) for any noise table `N` and any `τ²`, whenever `w** - Σ wⱼ*²/w** ≠ 0`
-(`J ≥ 2`, see `wall_sub_ne_zero`). The between-cohort sum `Σⱼ wⱼ*(μ̂ⱼ - Σ xᵢμ̂ᵢ)²` is a product of two
+/-- **`τ̂²`** (eq. (39)) for any noise table `N` and any `τ²`, whenever `J ≥ 2` (journal article,
+Thm 8.1; then `w** - Σ wⱼ*²/w** > 0`, `wall_sub_pos_iff`, and the division is by a nonzero number). The between-cohort sum `Σⱼ wⱼ*(μ̂ⱼ - Σ xᵢμ̂ᵢ)²` is a product of two
 forms with coefficients summing to zero (the mean drops out), with expectation
 `ΣΣ yₖyₗ(Nₖₗ Sₖₗ/(wₖ*wₗ*) + τ²δₖₗ)`; the `ĉⱼ` remove exactly the noise part. -/
 theorem tauHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ)
-    (hden : ∀ i j, (M.overlap i j).Nonempty → M.den w i j ≠ 0)
-    (hD : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0) :
+    (hden : ∀ i j, (M.overlap i j).Nonempty → M.den w i j ≠ 0) (hJ : 2 ≤ Fintype.card J) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T) (M.tauHat w) τ2 := by
+  have hD := M.wall_sub_ne_zero w hw hJ
   have hW : ∀ k, 0 < M.wtot w k := M.wtot_pos hw
   have hwall : M.wall w ≠ 0 := fun h => hD (by simp [h])
   -- Cohort shares `xₖ = wₖ*/w**`, summing to one.
@@ -524,11 +524,11 @@ theorem tauHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 
 /-- **`K̂ᵢⱼ`** (eq. (39), last line): unbiased for `Nᵢⱼ Sᵢⱼ/(wᵢ*wⱼ*) + τ²δᵢⱼ` (the thesis `Kᵢⱼ`). -/
 theorem KHat_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ)
     (hden : ∀ i j, (M.overlap i j).Nonempty → M.den w i j ≠ 0)
-    (hD : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0) (i j : J) :
+    (hJ : 2 ≤ Fintype.card J) (i j : J) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T) (fun X => M.KHat w X i j)
       (M.muCov w N i j + τ2 * (if i = j then 1 else 0)) :=
   ((M.sigRhoHat_unbiasedMean w hw N τ2 i j (hden i j)).add
-    ((M.tauHat_unbiasedMean w hw N τ2 hden hD).const_mul (if i = j then 1 else 0))).congr
+    ((M.tauHat_unbiasedMean w hw N τ2 hden hJ).const_mul (if i = j then 1 else 0))).congr
     (fun X => by simp only [Core.KHat]; ring) (by ring)
 
 /-- Under a common noise covariance `Sᵢⱼ/(wᵢ*wⱼ*) Nᵢⱼ = c` (`i ≠ j`, `J ≥ 2`) the average of the
@@ -572,10 +572,9 @@ theorem cHatCommon_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (
 `Σⱼ wⱼ*(ĉⱼ - ĉⱼ^common)/D`, which has expectation `0`. -/
 theorem tauHatCommon_unbiasedMean (hw : ∀ j t, 0 < w j t) (N : Matrix J J ℝ) (τ2 : ℝ)
     (hden : ∀ i j, (M.overlap i j).Nonempty → M.den w i j ≠ 0) (hJ : 2 ≤ Fintype.card J)
-    (hD : M.wall w - ∑ i, M.wtot w i ^ 2 / M.wall w ≠ 0)
     {c : ℝ} (hc : ∀ i j, i ≠ j → M.muCov w N i j = c) :
     Core.UnbiasedMean (unequalCov w N τ2) (oneMean J T) (M.tauHatCommon w) τ2 := by
-  refine ((M.tauHat_unbiasedMean w hw N τ2 hden hD).add
+  refine ((M.tauHat_unbiasedMean w hw N τ2 hden hJ).add
     ((Core.UnbiasedMean.sum univ fun j _ =>
       ((M.cHat_unbiasedMean w hw N τ2 hden j).add
         ((M.cHatCommon_unbiasedMean w hw N τ2 hden hJ hc j).const_mul (-1))).const_mul

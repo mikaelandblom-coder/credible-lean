@@ -811,8 +811,7 @@ theorem tauHat_unbiasedG (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintype.card J)
     funext fun p => funext fun q => M.toUnequal.cov_eq_unequalCov sig hw hσ p q
   have h0 : Core.UnbiasedMean M.cov (oneMean J T) (tauHat w) M.τ2 := by
     rw [hcov]
-    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT)
-      (M.toUnequal.wall_sub_ne_zero w hw hJ)
+    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ (M.toUnequal_den_ne hw hT) hJ
   have h := M.unbiasedG_of grp h0 φ
   convert h using 1
   rw [← sum_tauHat_grpData grp hJ hw]

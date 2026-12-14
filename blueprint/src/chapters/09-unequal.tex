@@ -493,8 +493,8 @@ and $S_{ij} = \sum_{t \in T_{ij}}\sqrt{w_{it}w_{jt}}$. An estimator is
     \item $\hat c_j$, $\hat c$ (the average over $i \ne j$) and the pooled $\hat\rho$ with its given
       denominator are sums and multiples of these, hence unbiased for the corresponding sums;
     \item $\widehat{\tau^2}$ is unbiased for $\tau^2$ and $\hat K_{ij}$ for
-      $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} + \tau^2\delta_{ij}$, whenever $w_{**} - \sum_i w_{i*}^2/w_{**}
-      \ne 0$ (true for $J \ge 2$);
+      $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} + \tau^2\delta_{ij}$, whenever $J \ge 2$
+      (then $w_{**} - \sum_i w_{i*}^2/w_{**} > 0$, Lemma~\ref{lem:U_wall_sub_pos}: the denominator is derived, not assumed);
     \item under a common noise covariance $\tfrac{S_{ij}}{w_{i*}w_{j*}}N_{ij} = c$ for $i \ne j$ the
       common table, $\hat c_j^{\mathrm{com}}$ and $\widehat{\tau^2}^{\mathrm{com}}$ are unbiased as in
       Theorem~\ref{thm:U_pooled}.

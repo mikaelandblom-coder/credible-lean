@@ -2929,8 +2929,11 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    declarations. No contradiction was found; every difference is a part of the article's statement that no
    listed declaration covers, or a hypothesis that differs in form. Theorem statements are unchanged.
    (a) *Extra or different hypotheses in Lean:* ~~`Core.bestZ_of_equalCov` assumes `bⱼ ≠ 1` (the article derives it
-   from `J ≥ 2`)~~ (now `[Nontrivial J]`, via `Core.glsWeight_ne_single_of_equalCov`; 2026-12-13); ~~`TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`~~ (now `|ρ| ≤ 1` in `gls_two`, `K_posDef`, `bestZ_eq`, `bestZ_mul_one_sub_b1`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-14); Thm 8.1 assumes a
-   nonvanishing denominator instead of `J ≥ 2`; ~~`Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
+   from `J ≥ 2`)~~ (now `[Nontrivial J]`, via `Core.glsWeight_ne_single_of_equalCov`; 2026-12-13); ~~`TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`~~ (now `|ρ| ≤ 1` in `gls_two`, `K_posDef`, `bestZ_eq`, `bestZ_mul_one_sub_b1`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-14); ~~Thm 8.1 assumes a
+   nonvanishing denominator instead of `J ≥ 2`~~ (now `Unequal.tauHat_unbiasedMean`, `KHat_unbiasedMean`,
+   `tauHatCommon_unbiasedMean` take `J ≥ 2` and derive the denominator by `wall_sub_ne_zero`; the two
+   hypotheses are equivalent for positive volumes, so no counterexample and the claim is unchanged; the
+   per-pair `Dᵢⱼ ≠ 0` stays a hypothesis, as in the article; 2026-12-14); ~~`Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
    weights while Prop 2.1 allows any `aⱼₜ` summing to 1~~ (now `Model.Kw`, `Kw_eq_errCovW`, `Kw_apply`, `Kw_posDef`; 2026-12-14); `BlendMoments.errVar_eq` is about six given numbers.
    (b) *Parts of an article statement not in Lean:* ~~the equality cases of Lemma 3.1 and Thm 3.2 and the
    identity `cᵀKc = s² + (c−b)ᵀK(c−b)`~~ (now `invVarWeight_unique`, `glsWeight_unique`, `glsWeight_excess`,
@@ -2952,5 +2955,5 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (d) Prop 2.1: ~~`K ⪰ τ²I` is not stated~~ (now `Model.Kw_sub_posSemidef`, any weights summing to 1; 2026-12-14); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
-   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); (a) and the Prop 2.1 part of (d) are done (2026-12-14); open are
-   Thm 8.1's denominator hypothesis and `BlendMoments.errVar_eq` in (a), the limit of Prop 5.2 (paper only), Prop 4.6 in (c) and the pointer for `cov(μ̂ᵢ, μⱼ)` in (d).
+   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); (a) except `BlendMoments.errVar_eq` and the Prop 2.1 part of (d) are done (2026-12-14); open are
+   `BlendMoments.errVar_eq` in (a), the limit of Prop 5.2 (paper only), Prop 4.6 in (c) and the pointer for `cov(μ̂ᵢ, μⱼ)` in (d).

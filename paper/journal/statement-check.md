@@ -195,8 +195,11 @@ which Appendix A does not list for §§3–8.
   (`Fitting/UnequalEstimation.lean:320, 328, 435, 508`) hold for **any** noise table `N` and
   `τ²` (article: `Nᵢⱼ = σᵢσⱼρᵢⱼ`-form); Lean's `Nᵢⱼ` is the article's `σᵢσⱼρᵢⱼ`, and the target
   `muCov = Sᵢⱼ/(wᵢ*wⱼ*)·N` is the article's `Nᵢⱼ`. Lean asks `Dᵢⱼ ≠ 0` (article `> 0`).
-- `τ̂²`, `K̂`: Lean hypothesis is `w** − Σw²/w** ≠ 0`, not `J ≥ 2`. The bridge `J ≥ 2 ⇒ ≠ 0`
-  is the unlisted `wall_sub_ne_zero` (`:416`); the converse ("positive **iff** `J ≥ 2`") is not stated.
+- `τ̂²`, `K̂`: ~~Lean hypothesis is `w** − Σw²/w** ≠ 0`, not `J ≥ 2`~~ (2026-12-14: `tauHat_`, `KHat_`,
+  `tauHatCommon_unbiasedMean` now take `J ≥ 2` and derive the denominator by `wall_sub_ne_zero`; for
+  `w > 0` the two hypotheses are equivalent, `wall_sub_pos_iff`, so the claim is the article's).
+  The per-pair hypothesis stays `Dᵢⱼ ≠ 0` (article `> 0`). On paper they agree for nonempty `Tᵢⱼ`
+  (`|Tᵢⱼ| ≥ 2` gives `> 0`, `|Tᵢⱼ| = 1` gives `(1−ωᵢ)(1−ωⱼ) ≥ 0`); that `Dᵢⱼ ≥ 0` is not a Lean statement.
 - "For equal histories the condition on `Dᵢⱼ` is `T ≥ 2`": `den_pos_of_two_le` (`:141`) gives
   `T ≥ 2 ⇒ D > 0`; "`T = 1 ⇒ D = 0`" is not stated. `count_self` gives `n_jj = |Tⱼ| − 2` (diagonal
   only; the article's `nᵢⱼ = T−2` for all pairs under equal histories is not a listed statement).

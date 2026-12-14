@@ -10,8 +10,9 @@ The thesis observes every cohort in every period: this is `Unequal` with `Tⱼ =
 (`toUnequal`). Every estimator has one unbiasedness theorem, the `Core.UnbiasedMean` form at the
 thesis noise table in `UnequalEstimation.lean` (`Unequal.sigRhoHat_unbiasedMean`, `cHat_`,
 `tauHat_`, `KHat_`, `qHat_`, `commonCovHat_`, `rhoPooled_`, `cHatCommon_`, `tauHatCommon_`): with
-`Tⱼ = T` and `T ≥ 2` every denominator is nonzero (`toUnequal_den_ne`), and `J ≥ 2` makes
-`w** - Σⱼ wⱼ*²/w**` nonzero (`Unequal.wall_sub_ne_zero`). The statements here (`unbiased_dev`,
+`Tⱼ = T` and `T ≥ 2` every denominator is nonzero (`toUnequal_den_ne`), and `J ≥ 2` is the hypothesis of
+`tauHat_`, `KHat_` and `tauHatCommon_unbiasedMean` (`w** - Σⱼ wⱼ*²/w**` is then positive,
+`Unequal.wall_sub_pos_iff`). The statements here (`unbiased_dev`,
 `tauHatBS_unbiased_*`) and in `Hierarchical.lean` are `Core.UnbiasedMean M.cov (oneMean J T)` too:
 `M.cov` is `unequalCov` at the thesis noise table (`Unequal.cov_eq_unequalCov`), so a Core form
 there is one `rw` away.
@@ -247,7 +248,7 @@ theorem tauHatBS_unbiased_general (hT : 2 ≤ Fintype.card T) (hJ : 2 ≤ Fintyp
         (sum_congr rfl fun i _ => by rw [hμ]; rfl)
   have hτ : Core.UnbiasedMean M.cov (oneMean J T) (tauHat w) M.τ2 := by
     rw [hcov]
-    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ hden (M.toUnequal.wall_sub_ne_zero w hw hJ)
+    exact M.toUnequal.tauHat_unbiasedMean w hw _ _ hden hJ
   exact (hτ.add
     (((Core.UnbiasedMean.sum univ fun j _ => (hc j).const_mul (wtot w j)).add
       ((Core.UnbiasedMean.sum univ fun j _ =>
