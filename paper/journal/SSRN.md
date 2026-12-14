@@ -45,8 +45,9 @@ except the `\url`s to the repository.
   and how-tos, abstract-only, non-scholarly articles "with no references", published papers in
   some disciplines. Keep the abstract about theorems, not "a framework".
 - **Full-text PDF** in English that **displays the title and all authors with their
-  affiliations**: the title page does (M. Andblom, Independent researcher). Whether SSRN accepts
-  "Independent researcher" as a current affiliation: still unknown (the form may want one).
+  affiliations**: the title page does (M. Andblom, Independent researcher). "Independent
+  researcher" as affiliation: the owner saw many SSRN authors use it (2026-12-14), so it is
+  taken as fine; not confirmed by an SSRN rule.
 - **Valid email address** of each author; an SSRN account with a **complete author profile**.
 - **AI disclosure statement "if using AI", and it "must be included with the abstract and
   display on the PDF".** The PDF has the statement at the end and the abstract's last sentence
@@ -65,8 +66,7 @@ except the `\url`s to the repository.
 Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Title:** Optimal credibility blending under correlated cohort noise: factor, efficiency and balance
 - **Author:** M. Andblom; the form wants name, affiliation and **email address** of every author
-  *(flyer)*: use an address that stays valid. Affiliation "Independent researcher" (*whether SSRN
-  accepts that, and whether it wants a full first name: to check*). No AI as author.
+  *(flyer)*: use an address that stays valid. Affiliation "Independent researcher" (see §2b; *whether it wants a full first name: to check*). No AI as author.
 - **Needed, all in English** *(flyer)*: title, date the paper was written, abstract; plus
   "copyright holder's permission (if applicable)": the author holds the copyright, nothing to
   clear. A free SSRN account is required *(flyer)*.
