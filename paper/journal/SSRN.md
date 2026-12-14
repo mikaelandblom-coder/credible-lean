@@ -6,10 +6,11 @@ groups 5, 8, 10, 11, 12 (`paper/journal/PLAN.md` step 8, arXiv checklist `paper/
 Why SSRN first: `paper/ARXIV.md` §4, "SSRN instead of arXiv?".
 
 **Sources (2026-12-14).** The live site cannot be fetched from sessions (Cloudflare bot
-challenge, HTTP 403 even with SSRN on the allowlist). Read instead, from PDFs the owner
-attached: SSRN's one-page flyer "Your paper's journey" (submission checklist, five steps)
+challenge, HTTP 403 even with SSRN on the allowlist). Read instead, from files the owner
+attached: SSRN Support Center, "What are SSRN's submission guidelines?" (last updated
+12 Nov 2026; marked *(guidelines)* below), SSRN's one-page flyer "Your paper's journey" (submission checklist, five steps)
 and the AEA's "JEL Classification System Guide" (code names below). Not read: SSRN's
-"Detailed Submission Instructions", FAQ and terms of use, nor the form itself. Items
+terms of use, copyright policy page, the form itself. Items
 marked *to check on ssrn.com* are not covered by the flyer and must be looked at in the form
 before submitting. Items marked *(flyer)* or *(JEL guide)* were read in those documents.
 
@@ -37,6 +38,28 @@ Check: `grep -n 'paper/\|PLAN\|ARXIV\|SSRN\|Finding' article.tex` prints nothing
 except the `\url`s to the repository.
 (The old line numbers of `ARXIV.md` §2 are out of date: the file changed on 2026-12-14.)
 
+## 2b. What SSRN requires and rejects *(guidelines)*
+
+- **Eligible:** research with rigorous methodology and original findings; working papers and
+  preprints. The article fits (theorems, proofs, references). Outside scope: frameworks, guides
+  and how-tos, abstract-only, non-scholarly articles "with no references", published papers in
+  some disciplines. Keep the abstract about theorems, not "a framework".
+- **Full-text PDF** in English that **displays the title and all authors with their
+  affiliations**: the title page does (M. Andblom, Independent researcher). Whether SSRN accepts
+  "Independent researcher" as a current affiliation: still unknown (the form may want one).
+- **Valid email address** of each author; an SSRN account with a **complete author profile**.
+- **AI disclosure statement "if using AI", and it "must be included with the abstract and
+  display on the PDF".** The PDF has the statement at the end and the abstract's last sentence
+  names it; for the form, paste the statement's first paragraph (who did what, which checks) into
+  the abstract field after the abstract, not only the one-sentence pointer. "Undisclosed
+  substantial AI use ... may lead to rejections and account closure": do not shorten the
+  statement.
+- **Rejection is final, no reasons given, no appeals.** So submit once, polished: stripped copy,
+  PDF checked, abstract and AI statement ready. Do not submit twice with different claims.
+- Other fields it mentions: manuscript identification, working paper series (optional), citation
+  if published (none).
+- Revisions: SSRN has a "How do I revise a submission?" page (not read).
+
 ## 3. Metadata for the form
 
 Field names as SSRN's form is remembered; *each to check on ssrn.com*.
@@ -54,7 +77,8 @@ Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Document type / series:** working paper (*SSRN's wording and any subject-network
   ("eJournal") choice: to check*). Suitable networks to look for: insurance, actuarial science,
   risk management.
-- **Abstract** (plain text, 1720 characters; *SSRN's limit: to check*):
+- **Abstract** (plain text, 1720 characters; *SSRN's limit: to check*); the AI disclosure goes
+  with it, see §2b:
 
 > Credibility theory prices a cohort by blending its own experience with that of the whole portfolio. Bühlmann-Straub theory assumes independent cohorts, but a storm, a hard winter or a burst of claims inflation moves all cohorts in the same period, so their estimates are correlated through their noise. We study the blend under such correlation from first and second moments only, through the covariance matrix K of the cohort estimates, and make three contributions. (1) For every positive definite K we give the best credibility factor, with Bühlmann-Straub as the diagonal case. It can exceed one or be negative and is then still right: for two cohorts it exceeds one when sigma_1 < rho*sigma_2, below a singularity past which it is negative. The total weight of a cohort's own estimate in its blend stays within tau^2/lambda_min(K) of its portfolio weight, and is the number to report. (2) Against the best linear unbiased predictor the blend form loses exactly a quadratic form in K, zero if and only if the cohort has the same covariance with every other cohort (outside the singularity); in a three-cohort example the blend of the most precise cohort has a third more error. (3) A blend balances total claims for given volumes if and only if a simple proportionality holds; under correlation the best blend need not be balanced by any positive volume measure, and the common shift used for benchmarking loses at most the volume-weighted price of the blend form. We also bound the cost of ignoring the correlation and give unbiased estimators of K. Every theorem, proposition, lemma and corollary is proved in Lean 4 (Appendix A). Written with an AI assistant under the author's direction (statement at the end).
 
