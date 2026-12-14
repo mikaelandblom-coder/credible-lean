@@ -37,6 +37,17 @@ main `.tex` at the top level, plus its figures and any `\input` files. With refe
 by hand (as `paper/references.tex` is) no `.bbl` is needed; with BibTeX, include the `.bbl`.
 Leave out anything only the repo's build uses (plasTeX config, check scripts).
 
+**Strip before the upload** (`paper/journal/article.tex`, found 2026-12-14; arXiv keeps comments
+in the source, so none may name repo files or planning). Upload `article.tex` alone, not the
+folder: `PLAN.md` and `statement-check.md` name Findings and logs.
+- Lines 1–6, the header comment (names `PLAN.md`, `ARXIV.md`, `paper/paper.tex`).
+- Line 37, `% Title: owner to choose (paper/journal/PLAN.md …)`; delete once the owner has chosen.
+- Line 41, `% Fixed version line …`; and set `\date{…}` to the final version line.
+- Lines 1522–1524, the comment above the AI statement (names `paper/paper.tex` and
+  `paper/reviews/…`); also drop "Update once the owner's statement check is done".
+- The `% ===` and `% ---` rule lines carry no names and may stay.
+`grep -n 'paper/\|PLAN\|ARXIV\|Finding' article.tex` must then print nothing.
+
 ## 3. Metadata for the form
 
 - **Title:** the article's own (not the paper's; independent titles, no "Part I", triage F).
