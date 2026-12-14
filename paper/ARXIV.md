@@ -92,6 +92,37 @@ First-time submitters to a category normally need an **endorsement** for it. Ste
 5. Then submit; moderation follows (below). Do not post the same text to other servers
    with different claims.
 
+**If no endorser is found** (options listed 2026-12-14, Default chat; arXiv's live rules not
+re-read, see §5):
+- *Other endorsers.* Anyone who has posted recently in the archive can endorse: other
+  actuarial or statistics staff at Stockholm University, or an author the article cites who
+  posts on arXiv (credibility, reserving, small-area estimation; `studies/literature.md`).
+  A short email with the PDF and the note below is normal practice.
+- *Another primary category* (`stat.ME` or `stat.AP`): a different pool of endorsers;
+  moderators can reclassify.
+- *Elsewhere first, no endorsement needed:* SSRN (read in insurance and risk); CAS E-Forum
+  (actuarial, not peer-reviewed); OSF Preprints or Research Square; the article as its own
+  Zenodo record (dates it at once, beside the paper's DOI).
+- *Journal first* (ASTIN Bulletin, Scand. Actuar. J.): an accepted paper makes the
+  endorsement easy; against the 2026-12-13 decision "no journal for now".
+
+**SSRN instead of arXiv? (under consideration, owner, 2026-12-14; not decided).** Motive: the
+owner cannot hand-check every result before posting, and SSRN reads as a working-paper
+server, so feedback can be folded into revisions. Facts to weigh:
+- Both servers allow revisions. arXiv keeps every version public (v1, v2, ...) with its
+  date; SSRN replaces the PDF on the same abstract page, which keeps the first posting date.
+  So "frozen" in §1 is this repo's choice, not arXiv's rule; on either server an error
+  can be corrected, but on arXiv the earlier version stays readable.
+- SSRN: no endorsement, a light screening, readership in finance, insurance and
+  economics; less read by statisticians and mathematicians. Indexed by Google Scholar, as
+  arXiv is.
+- The two do not exclude each other: SSRN (or Zenodo) now as a working paper, labelled as
+  such ("working paper, comments welcome"; the AI statement says what was checked), and
+  arXiv later, once the hand check of statement groups 5, 8, 10, 11, 12
+  (`paper/journal/PLAN.md` step 8) is done and feedback is in.
+If chosen, §1's "Frozen" becomes "versioned": each revision gets a version line and a line
+in the article's own changelog, and §6's order changes accordingly.
+
 Note for the endorser (short): "The paper continues my 2023 master thesis. It develops
 credibility theory for correlated cohorts and checks every result called proved in Lean.
 It was written with AI assistance under my direction (statement in the article); I take full

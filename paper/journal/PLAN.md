@@ -112,6 +112,16 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 
 1. ~~**arXiv primary category**~~ Decided (owner, 2026-12-13): **q-fin.RM** primary, **math.ST** as cross-list.
 2. **A credibility expert to check the novelty claims** (review A4), if one can be found.
+3. **Groundwork for later articles** (Default chat, 2026-12-14; candidate, not decided). The
+   series (`SERIES.md`) builds on this article; three places where later articles would
+   otherwise rebuild: (i) the factor with a general level covariance `L` is only the
+   remark `rem:zreg` after the factor theorem: promote it to a numbered result so article 4 (extensions) can
+   cite it (cheap; Lean already has it, `Core.levelMoments_bestZ_eq`); (ii) the BLUP is
+   over cohort averages only, while article 3 needs the predictor from period cells
+   (leave to article 3, as it would grow this one); (iii) §8 fixes no notation for `K̂`
+   and the per-pair counts that article 2 will use (optional, a few lines).
+4. **Server** (owner, 2026-12-14, open): SSRN as a working paper instead of, or before,
+   arXiv; facts and options in `paper/ARXIV.md` §4.
 
 ## Steps
 
