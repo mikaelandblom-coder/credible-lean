@@ -275,3 +275,47 @@ quoted; `Core.blup`, `eq_blup_of_normal`, `predMse_eq_add_of_normal` statements;
 `UltimatesPricing.predMse_blup_clRatios_eq_cells` hypotheses in detail; `Unequal.unbiased_dev`
 beyond its statement; `Model.unbiased_dev`, `Model.sigRhoHat_self`, `bs_balance`;
 `linMse_damped_le`. Example §10 and all remarks not checked.
+
+## Statements added after the Opus pass (AI, Claude Sonnet, 2026-12-14)
+Covers what the 2026-12-13 Opus review above could not see: the Lean declarations added in commits
+`4dd0783..21a63e0` and Corollary 9.3 (Finding 113, `4648063`). Method: the article's wording read next to the
+Lean statement (signature, hypotheses, docstring), same as above. Default chat: **not built** (no `lake`);
+existence checked by `grep` (all are `theorem`, no `sorry` in the two files). Not checked by the owner, not
+a proof check. No contradiction found; the differences are listed.
+
+- **Thm 5.5, lower bound `c_j ≥ b_j`** (`Core.bestZ_mul_one_sub_nonneg`, `Core/Core.lean:224`): same.
+  Lean states `0 ≤ z_j(1 − b_j)` (for `c_j = b_j + z_j(1 − b_j)`), hypotheses `K ≻ 0`, `0 ≤ τ²`,
+  `K_jj = τ² + v_j` (weaker than the article's `τ² > 0`). At `b = e_j` it reads `0 ≤ 0`, consistent with
+  the convention `c_j = 1`. Not stated: the sentence "in the model `K ⪰ τ²I`, so `b_j ≤ c_j ≤ b_j + 1`"
+  (`Model.Kw_sub_posSemidef` gives `K ⪰ τ²I`; `τ²/λ_min ≤ 1` is arithmetic). The upper bound is
+  `Core.abs_bestZ_mul_one_sub_le_eigenvalues`, unchanged.
+- **Prop 4.8(c), two cohorts, factor `1/(1 − r²)`** (`Core.linMse_ignoreCorr_le_two_cohorts`, `Core/Core.lean:1847`):
+  same consequence, stated directly: `(1 − r²)·mse(ignoring correlation) ≤ mse(BLUP)`, i.e. the first is at
+  most `1/(1 − r²)` times the second, for `V` Hermitian with `V₀₁² ≤ r² v₀ v₁` and `0 ≤ r < 1`. Differences:
+  (a) Lean takes `r` as a bound on `|corr|`; the article's `r = C₁₂` is covered with `|r|`; (b) the article says
+  "the factor in (a) is *exactly* `1/(1 − r²)`": that is the arithmetic `(λ_max+λ_min)²/(4λ_minλ_max)` with
+  eigenvalues `1 ± |r|` of the `2×2` correlation matrix, not a declaration; Lean does not state (a) for `J = 2`
+  through the eigenvalue form. No tightness claim is in Lean.
+- **Prop 5.7, last sentence** (`BlendMoments.errVar_lt_errVar_clipZ_of_one_lt`, `_of_lt_zero`, `Core/Blend.lean:145,155`):
+  same. For `0 < gap`, `1 < z < 2z* − 1` gives `errVar z < errVar (clipZ z)`; symmetric for `z* < 0`,
+  `2z* < z < 0`. The case `z_j > 1` is implied by the hypotheses. Stated on the six-moment record, so `g_j > 0`
+  comes from `Core.gap_eq_zero_iff`, `Core.gap_nonneg` as for the rest of Prop 5.7.
+- **Prop 9.2(ii), BF shrinks twice** (`Benktander.bestZ_sub_bfObsWeight`, `_pos_iff`, `errVar_bfObsWeight`,
+  `Reserving/Benktander.lean:275–292`): same formulas (the identity, "positive iff `pv < (2 − p)τ²`" for `p < 1`,
+  excess `(difference)²(τ² + v)`). It is a statement about numbers: `levelPrior τ² v` encodes `Û = μ_j + e`,
+  `e ⟂ μ_j`, `Var μ_j = τ²`, `Var e = v`, `μ` known. Not in Lean: the modelling step that entering
+  `Û^BF` with independent noise `V_BF` puts weight `p τ²/(τ² + V_BF)` on `Û` is the *definition* `bfObsWeight`
+  (the algebra "a blend of `Û^BF` and `μ` with factor `z̃` is a blend of `Û` and `μ` with factor `p z̃`" is in the
+  article's proof only). `V_BF` is `vBF`, tied to `Var(Û^BF − μ_j)` by `var_bf_sub_level` (Prop 9.2(i)).
+- **Cor 9.3** (`UltimatesPricing.blup_trueRatio_eq_bf`, `predMse_trueRatio_bf`, `blup_level_eq_update`,
+  `blup_trueRatio_eq_mack`, `predMse_bf_sub_blup`, `Reserving/UltimateBF.lean:115–222`): same content, more
+  general: any `G ⪰ 0` for the covariance of the year levels and any injective design `N` (the article's single
+  common mean is `N = 1`); claims scale (`reported` is claims so far over `w_s`, which is `p_s Û_s` after the
+  recode in Appendix A); predictors `reported + (1 − p_s)d` for *every* `d`, not only `Σd = 1`. Differences:
+  (a) the article defines `a` as the best unbiased weights from the other rows; Lean takes `a` through
+  hypotheses (`a_s = 0`, `Nᵀa = N_s`, first-order condition off `s`), equivalent by uniqueness (the constant-residual lemma, `lem:constant`) but
+  that equivalence is not a declaration; (b) (ii)'s displayed form `ZÛ + (1 − Z)(pÛ + (1 − p)m)` is algebra from
+  `blup_trueRatio_eq_mack` (`reported + (1 − p)(m + Z(Û − m))`), not stated; (c) `V` is `predMse` of `a` on the
+  ratios (`ratioCov`), as in the article; (d) Lean assumes every year has a cell (`hcell`), `w, s², y > 0`.
+
+Still not covered after this pass: the proofs line by line, the owner's hand check of any statement.

@@ -6,7 +6,7 @@ Example 5.6, the §10 table and bullets): all agree to the digits printed.
 No mathematical error found. What follows: one inconsistency, readability, simplifications,
 small fixes, and the owner's two questions (BF in pricing; removing weaker Lean forms).
 
-**Status (2026-12-14):** §§1–5 applied to `paper/journal/article.tex` (§5: the four statements are now in Lean, Appendix A updated); §6 open. Where applied differently:
+**Status (2026-12-14):** §§1–6 applied to `paper/journal/article.tex` (§5: the four statements are now in Lean, Appendix A updated; §6: Finding 113, Corollary 9.3, `cor:bfult`; the abstract, introduction and conclusion now say that a year's own ultimate is best predicted by BF with the credibility prior). Where applied differently:
 Thm 5.5 keeps both inequalities in its statement (the first is in Lean as `abs_bestZ_mul_norm_le`; a statement is
 not weakened), only the proof was shortened. The Prop 4.8 Wielandt step is proved inline as an unnumbered
 claim, so no theorem numbers shift. Letters renamed within each section: `w(z)`→`ω(z)`, imbalance `w_i`→`β_i`,

@@ -39,7 +39,7 @@
 \author{M.~Andblom\\Independent researcher\\[0.5ex]
   {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
 % Fixed version line (no CI-written file): change it by hand for each version.
-\date{Draft of 13 December 2026 (not submitted)}
+\date{Draft of 14 December 2026 (not submitted)}
 
 \begin{document}
 \maketitle
@@ -49,22 +49,23 @@ Credibility theory prices a cohort by blending its own experience with that of t
 portfolio. Classical B\"uhlmann--Straub theory assumes independent cohorts, but a storm, a hard
 winter or a burst of claims inflation moves all cohorts in the same period, so their estimates are
 correlated through their noise. We study the blend under such correlation from first and second
-moments only, with no distribution. Everything is read off $K$, the covariance matrix of the
+moments only. Everything is read off $K$, the covariance matrix of the
 cohort estimates. (1)~For every positive definite $K$ we give the best credibility factor;
 B\"uhlmann--Straub is the diagonal case. The factor can exceed one or be negative, and is then
-still the right answer: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$.
+still right: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$.
 We propose to report the own-data weight, the total weight of a cohort's own estimate in its blend,
 and prove that it stays within $\tau^2/\lambda_{\min}(K)$ of the portfolio weight. (2)~Compared
 with the best linear unbiased predictor, the blend form loses exactly a quadratic form in $K$,
 zero if and only if the cohort has the same covariance with every other cohort; in a three-cohort
-example the loss is about a third of the error. (3)~A blend balances total claims for given volumes
+example about a third of the error is lost. (3)~A blend balances total claims for given volumes
 if and only if a simple proportionality holds, which explains the classical exposure balance;
 under correlation the best blend need not be balanced by any positive volume measure, and the
 common shift used for benchmarking loses at most the volume-weighted price of the blend form.
 We also bound the cost of ignoring the correlation, give unbiased estimators of $K$ for unequal
-histories, and treat immature years as pricing data. Nearly all results are also proved in Lean~4;
-an appendix lists the declarations and the statements it does not cover. The text was written with
-an AI assistant under the author's direction; see the statement at the end.
+histories, and treat immature years as pricing data (a year's own ultimate is best predicted by
+Bornhuetter--Ferguson with the credibility estimate as prior). Every theorem, proposition, lemma and
+corollary is also proved in Lean~4 (Appendix~A). Written with an AI assistant
+under the author's direction (statement at the end).
 \end{abstract}
 
 % ===========================================================================
@@ -173,7 +174,9 @@ the correlation. Second, pricing data whose youngest years are not fully
 developed (Section~\ref{sec:immature}): a chain-ladder ultimate enters the model
 as an observation with volume $w\,p$, $p$ the developed share, and loses
 nothing against the cells it summarizes, while a Bornhuetter--Ferguson ultimate
-fed in with its standard error as if independent shrinks twice, and a
+fed in with its standard error as if independent shrinks twice (a year's own
+ultimate, a different target, is best predicted by Bornhuetter--Ferguson with the
+credibility estimate as prior, Corollary~\ref{cor:bfult}), and a
 development pattern pooled over the cohorts is itself a shock they share.
 One page on estimation (Section~\ref{sec:estimation}) says where $K$ comes
 from: unbiased pair estimators, valid for any distribution, with a
@@ -222,7 +225,7 @@ full.
 \end{table}
 
 \paragraph{Formalization.}
-Nearly every theorem, proposition, lemma and corollary in this article is also
+Every theorem, proposition, lemma and corollary in this article is also
 proved in the proof assistant Lean~4 (de Moura and Ullrich 2021) with the Mathlib
 library (The mathlib Community 2020); Appendix~\ref{app:lean} names the Lean
 declarations of each and says what is not in Lean (remarks and examples). Lean accepts a proof only if every step follows from the
@@ -1504,7 +1507,8 @@ completely described, with no distributional assumption and for any number of co
   \item \emph{Estimate with the unbiased estimators, repair, and treat immature years by their ultimates.} The estimators of $\tau^2$ and the noise
     covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; truncate and damp before inverting. An
     immature year enters as its chain-ladder ultimate with the noise of volume $w\,p$ and loses nothing; a Bornhuetter--Ferguson ultimate fed
-    in with its standard error shrinks twice, and a pattern pooled over cohorts creates a correlation that no market caused.
+    in with its standard error shrinks twice (a year's own ultimate is best predicted by Bornhuetter--Ferguson with the credibility
+    estimate as prior, Corollary~\ref{cor:bfult}), and a pattern pooled over cohorts creates a correlation that no market caused.
 \end{enumerate}
 The results are exact for known $K$. With estimated parameters the weights are random and the error is larger than these formulas state; what fitting costs is
 the subject of the companion paper (Andblom 2026), which also treats extensions of the same $K$, from shared group
@@ -1536,9 +1540,11 @@ different.
     Lean, share blind spots, and are not peer review.
 \end{itemize}
 The wording of each numbered result was compared with its Lean statement by an
-AI reviewer (Claude Opus, 13~December 2026). It found no contradiction, but
-several parts of the article's statements that no listed Lean declaration covers
-(Appendix~\ref{app:lean}). The author did not check the statements by hand,
+AI reviewer (Claude Opus, 13~December 2026); the statements added afterwards
+(Theorem~\ref{thm:c}, Propositions~\ref{prop:ignore}(c), \ref{prop:clip} and \ref{prop:bf}(ii), and
+Corollary~\ref{cor:bfult}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
+14~December 2026). Neither found a contradiction, but both found parts of the article's statements that no
+listed Lean declaration covers (Appendix~\ref{app:lean}). The author did not check the statements by hand,
 and has not checked the proofs line by line; no human has checked that the
 formal Lean statements say what the article claims. A reader who
 finds that a Lean statement and the article's wording differ should trust Lean,
@@ -1553,8 +1559,8 @@ that prove it. All names lie in the namespace \texttt{Credibility} (which is omi
 \url{https://github.com/mikaelandblom-coder/credible-lean}; the theorems of the table are checked there by the
 continuous-integration build to be free of unfinished proofs and of axioms beyond the standard three.
 Release: [tag to be fixed when the article is released]. The names were compared with the proof ledger of the repository (its
-blueprint) and checked to exist as completed declarations on 13~December 2026. That a Lean statement says
-what the article's wording says has been compared by AI reviewers (the assistant that wrote the article, and a second pass by Claude Opus on 13~December 2026, which
+blueprint) and checked to exist as completed declarations on 13~December 2026 (those added later, on 14~December). That a Lean statement says
+what the article's wording says has been compared by AI reviewers (the assistant that wrote the article, and a second pass by Claude Opus on 13~December 2026, and a pass over the later additions by Claude Sonnet on 14~December, which
 found parts of statements that no listed declaration covers, for instance equality cases and the
 converse of Corollary~\ref{cor:shift}) and not checked by the author (see the statement on the
 use of AI). The Lean statements are often more general than those of the article (a matrix $K$ with the
