@@ -5,13 +5,17 @@
 groups 5, 8, 10, 11, 12 (`paper/journal/PLAN.md` step 8, arXiv checklist `paper/ARXIV.md`).
 Why SSRN first: `paper/ARXIV.md` §4, "SSRN instead of arXiv?".
 
-**Not read:** `ssrn.com` is not on this environment's network allowlist, so nothing below about
-SSRN's form or rules was read there. Items marked *to check on ssrn.com* must be looked at in
-the form (or SSRN's help pages) before submitting.
+**Sources (2026-12-14).** The live site cannot be fetched from sessions (Cloudflare bot
+challenge, HTTP 403 even with SSRN on the allowlist). Read instead, from PDFs the owner
+attached: SSRN's one-page flyer "Your paper's journey" (submission checklist, five steps)
+and the AEA's "JEL Classification System Guide" (code names below). Not read: SSRN's
+"Detailed Submission Instructions", FAQ and terms of use, nor the form itself. Items
+marked *to check on ssrn.com* are not covered by the flyer and must be looked at in the form
+before submitting. Items marked *(flyer)* or *(JEL guide)* were read in those documents.
 
 ## 1. What to upload
 
-- **One PDF** built from `article.tex`: the CI step "Build the journal article" builds it with
+- **One PDF** *(flyer: the paper, if uploaded, must be in PDF format)* built from `article.tex`: the CI step "Build the journal article" builds it with
   pdfLaTeX (`/latest/?article`); build it from the stripped copy (§2) so the PDF carries the
   final version line. SSRN takes the PDF, not the source. *File size and format limits: to
   check on ssrn.com.*
@@ -37,8 +41,16 @@ except the `\url`s to the repository.
 
 Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Title:** Optimal credibility blending under correlated cohort noise: factor, efficiency and balance
-- **Author:** M. Andblom; affiliation "Independent researcher" (*whether SSRN accepts that, and
-  whether it wants a full first name: to check*). No AI as author.
+- **Author:** M. Andblom; the form wants name, affiliation and **email address** of every author
+  *(flyer)*: use an address that stays valid. Affiliation "Independent researcher" (*whether SSRN
+  accepts that, and whether it wants a full first name: to check*). No AI as author.
+- **Needed, all in English** *(flyer)*: title, date the paper was written, abstract; plus
+  "copyright holder's permission (if applicable)": the author holds the copyright, nothing to
+  clear. A free SSRN account is required *(flyer)*.
+- **Process** *(flyer)*: submit, then SSRN processors check completeness and relevance,
+  subject experts classify the paper into topic areas, and when appropriate it is announced to
+  subscribers. So expect a delay before it appears; the Network and subject choice at
+  submission is only a start. (*Document type / series:*)
 - **Document type / series:** working paper (*SSRN's wording and any subject-network
   ("eJournal") choice: to check*). Suitable networks to look for: insurance, actuarial science,
   risk management.
@@ -52,16 +64,19 @@ Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Keywords** (SSRN asks for a few, comma-separated; *the count limit: to check*):
   credibility theory; Bühlmann-Straub; correlated risks; best linear unbiased predictor;
   generalized least squares; insurance pricing; experience rating; Lean 4.
-- **JEL codes** (*SSRN asks for them; the code list is from memory, check each on the JEL
-  classification page*): G22 (insurance, actuarial studies; the main one), C11 (Bayesian
-  analysis, general; credibility is empirical Bayes), C13 (estimation, general), optionally
-  C02 (mathematical methods).
+- **JEL codes** (*whether SSRN's form asks for them: to check; the flyer does not mention
+  keywords or JEL*). Code names confirmed in the AEA guide *(JEL guide)*: **G22** Insurance;
+  Insurance Companies (the main one); **C11** Bayesian Analysis: General (credibility is
+  empirical Bayes); **C13** Estimation: General; optionally **C02** Mathematical Methods.
+  (Corrected 2026-12-14: G22's name is not "Actuarial Studies".) Keep the codes in the abstract
+  page's keywords or the PDF's first page only if the form has no JEL field.
 - **Date written:** 14 December 2026 (version 1).
 - **Note / comments field**, if there is one: "Working paper, comments welcome. Every theorem,
   proposition, lemma and corollary is proved in Lean 4; written with AI assistance, see the
   statement at the end."
 - **Licence / copyright:** the owner's choice (CC BY 4.0 is the usual one for arXiv, see
-  `paper/ARXIV.md` §3); SSRN's own terms: *to check on ssrn.com*.
+  `paper/ARXIV.md` §3); SSRN's terms of use and what licence the upload grants: *to check on
+  ssrn.com* (terms not read).
 
 ## 4. Revisions
 
