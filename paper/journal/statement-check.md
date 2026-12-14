@@ -25,7 +25,7 @@ same, `differs` logged in `FINDINGS.md`, `skipped` owner chose not to check.
 | 11 | Thm balance; Cor | `Core.balanced_iff`, `Core.balanced_iff_of_diag` | skipped (owner); Opus reviewed |
 | 12 | Thm best correction; Cor shift; Thm shift vs price | `Core.bestCorrection_optimal`, `Core.commonShift_le_add_blendPrice` | skipped (owner); Opus reviewed |
 | 13 | Thm unbiased estimators; Prop damping | `Unequal.KHat_unbiasedMean`, `Unequal.dampedK_posDef` | skipped (owner); Opus reviewed |
-| 14 | §9 immature years: CL, BF, pooled pattern | `Core.predMse_aggregate_eq_blup_add`, `Benktander.cov_bfErr_level`, `Factor.cov_mul_mul_inSample_sameYear` | skipped (owner); Opus reviewed |
+| 14 | (moved out 2026-12-14 to `next/immature-years.tex`) §9 immature years: CL, BF, pooled pattern | `Core.predMse_aggregate_eq_blup_add`, `Benktander.cov_bfErr_level`, `Factor.cov_mul_mul_inSample_sameYear` | skipped (owner); Opus reviewed |
 
 Not checked by hand regardless: proofs line by line; the example's numbers beyond the
 recomputation; remarks.

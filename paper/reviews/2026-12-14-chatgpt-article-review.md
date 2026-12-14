@@ -30,13 +30,13 @@ human check the statements against Lean, move §9 out and shorten the abstract.
 ## B. Scope
 
 4. **§9 (immature years)** belongs in the companion paper or its own note: new notation, new
-   problem, outside the title. Triage: agree. **Owner to decide.**
+   problem, outside the title. Triage: agree. **Done:** owner agreed; moved to `paper/journal/next/immature-years.tex`, kept as written for a later article.
 5. **§8 (estimation):** keep the recipe, move the unequal-history derivation to an appendix.
    Optional. **Owner to decide.**
 6. **Abstract:** too long, advertises everything; three contributions and one Lean sentence.
    Partly done (it had to shrink to stay under 1920 characters after fixes 1–2: dropped "which
-   explains the classical exposure balance" and shortened the own-data sentence). A real
-   rewrite waits for the §9 decision.
+   explains the classical exposure balance" and shortened the own-data sentence). **Done:** rewritten
+   around the three contributions after §9 moved out (1745 characters).
 
 ## C. AI disclosure (the reviewer's most important point)
 
@@ -46,7 +46,7 @@ human check the statements against Lean, move §9 out and shorten the abstract.
    (hypotheses, conclusion, boundary cases, the example), not of the Lean proof code, and a
    shorter disclosure. Triage: agree. The cheap version is the owner checking the central
    groups of `paper/journal/statement-check.md` (5, 8, 10, 11, 12); the disclosure must stay
-   truthful either way. **Owner to decide.**
+   truthful either way. **Owner:** will check groups 5, 8, 10, 11, 12 before publishing.
 
 ## D. Taste
 

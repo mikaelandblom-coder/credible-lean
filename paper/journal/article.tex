@@ -46,28 +46,23 @@
 
 \begin{abstract}
 Credibility theory prices a cohort by blending its own experience with that of the whole
-portfolio. Classical B\"uhlmann--Straub theory assumes independent cohorts, but a storm, a hard
-winter or a burst of claims inflation moves all cohorts in the same period, so their estimates are
-correlated through their noise. We study the blend under such correlation from first and second
-moments only. Everything is read off $K$, the covariance matrix of the
-cohort estimates. (1)~For every positive definite $K$ we give the best credibility factor;
-B\"uhlmann--Straub is the diagonal case. The factor can exceed one or be negative, and is then
-still right: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$, below a
-singularity past which it is negative.
-The own-data weight, the total weight of a cohort's own estimate in its blend,
-stays within $\tau^2/\lambda_{\min}(K)$ of the portfolio weight. (2)~Compared
-with the best linear unbiased predictor, the blend form loses exactly a quadratic form in $K$,
-zero if and only if the cohort has the same covariance with every other cohort (outside a
-singularity); in a three-cohort
-example about a third of the error is lost. (3)~A blend balances total claims for given volumes
-if and only if a simple proportionality holds;
-under correlation the best blend need not be balanced by any positive volume measure, and the
-common shift used for benchmarking loses at most the volume-weighted price of the blend form.
-We also bound the cost of ignoring the correlation, give unbiased estimators of $K$ for unequal
-histories, and treat immature years as pricing data (a year's own ultimate is best predicted by
-Bornhuetter--Ferguson with the credibility estimate as prior). Every theorem, proposition, lemma and
-corollary is also proved in Lean~4 (Appendix~A). Written with an AI assistant
-under the author's direction (statement at the end).
+portfolio. B\"uhlmann--Straub theory assumes independent cohorts, but a storm, a hard winter or a
+burst of claims inflation moves all cohorts in the same period, so their estimates are correlated
+through their noise. We study the blend under such correlation from first and second moments
+only, through the covariance matrix $K$ of the cohort estimates, and make three contributions.
+(1)~For every positive definite $K$ we give the best credibility factor, with B\"uhlmann--Straub as
+the diagonal case. It can exceed one or be negative and is then still right: for two cohorts it
+exceeds one when $\sigma_1 < \rho\,\sigma_2$, below a singularity past which it is negative. The
+total weight of a cohort's own estimate in its blend stays within $\tau^2/\lambda_{\min}(K)$ of its
+portfolio weight, and is the number to report. (2)~Against the best linear unbiased predictor
+the blend form loses exactly a quadratic form in $K$, zero if and only if the cohort has the same
+covariance with every other cohort (outside the singularity); in a three-cohort example the
+blend of the most precise cohort has a third more error. (3)~A blend balances total claims for given volumes if and only if a
+simple proportionality holds; under correlation the best blend need not be balanced by any
+positive volume measure, and the common shift used for benchmarking loses at most the volume-weighted
+price of the blend form. We also bound the cost of ignoring the correlation and give unbiased estimators of
+$K$. Every theorem, proposition, lemma and corollary is proved in Lean~4 (Appendix~A). Written
+with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
 
 % ===========================================================================
@@ -168,19 +163,12 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
     cohorts but not under correlation; it loses at most the volume-weighted
     price of the blend form (Theorem~\ref{thm:shift}).
 \end{enumerate}
-Two further results serve the same practitioner. First, what plain
+One further result serves the same practitioner: what plain
 B\"uhlmann--Straub costs when the cohorts are in fact correlated: with two
 cohorts its error is at most $1/(1 - \rho^2)$ times the best, and in general a
 bound follows from the extreme eigenvalues of the noise correlation table
 (Proposition~\ref{prop:ignore}); its own stated error is wrong to first order in
-the correlation. Second, pricing data whose youngest years are not fully
-developed (Section~\ref{sec:immature}): a chain-ladder ultimate enters the model
-as an observation with volume $w\,p$, $p$ the developed share, and loses
-nothing against the cells it summarizes, while a Bornhuetter--Ferguson ultimate
-fed in with its standard error as if independent shrinks twice (a year's own
-ultimate, a different target, is best predicted by Bornhuetter--Ferguson with the
-credibility estimate as prior, Corollary~\ref{cor:bfult}), and a
-development pattern pooled over the cohorts is itself a shock they share.
+the correlation.
 One page on estimation (Section~\ref{sec:estimation}) says where $K$ comes
 from: unbiased pair estimators, valid for any distribution, with a
 per-pair count that extends them to cohorts observed over different periods.
@@ -264,8 +252,8 @@ Section~\ref{sec:model} states the model and builds $K$.
 Section~\ref{sec:weights} gives the weights, Section~\ref{sec:factor} the best
 factor and its special cases, and Section~\ref{sec:range} what happens when it
 leaves $[0, 1]$. Section~\ref{sec:blup} compares the blend with the BLUP,
-Section~\ref{sec:balance} treats balance, Section~\ref{sec:estimation}
-estimation, and Section~\ref{sec:immature} immature years. Section~\ref{sec:example} works through one example by hand, and
+Section~\ref{sec:balance} treats balance, and Section~\ref{sec:estimation}
+estimation. Section~\ref{sec:example} works through one example by hand, and
 Section~\ref{sec:conclusion} concludes. All proofs are in the text; Appendix~\ref{app:lean} lists the Lean declarations.
 
 % ===========================================================================
@@ -1276,176 +1264,6 @@ a singular $\hat K$ the factors $\hat z_j$ swing, which is a further reason to r
 What fitting costs beyond this, how to choose $\theta$, and a fit with no hand-set constant depend on the fourth moments of the
 data and are treated in the companion paper (Andblom 2026).
 
-\section{Immature years as pricing data}\label{sec:immature}
-
-The youngest years of a pricing data set are not fully developed: the claims reported so far are
-a share $p < 1$ of what the year will cost. They are the latest evidence, and the noisiest. We ask what the model says about them, on the pricing side only: the
-target is a cohort's level $\mu_j$ or a year's realized loss ratio, and the incomplete years are
-data. Claims reserving proper (the blend of chain ladder and Bornhuetter--Ferguson as a
-predictor of unpaid claims, standard errors of reserves) is not treated here.
-
-\paragraph{Setting.}
-A \emph{row} $u$ is a cohort in an accident year, with volume $w_u > 0$ and a known development
-pattern: its observed cells $i \in u$ carry shares $y_i > 0$ of the ultimate claims, and
-$p_u = \sum_{i \in u}y_i \in (0, 1]$ is the developed share ($p_u = 1$ for a mature row). The loss ratio of
-cell $i \in u$, its claims over $w_uy_i$, is
-\[
-  r_i = L_u + e_i, \qquad \mathrm E\,L_u = \mu, \qquad \Var e_i = \frac{\nu_u}{w_uy_i},
-\]
-where the row levels $L = (L_u)$ have a covariance matrix $R \succeq 0$ and the cell noises $e_i$ are
-uncorrelated with each other and with $L$ (a variance proportional to the claims carried). The correlated part of the model, the cohort effects and the noise shared across
-cohorts, lives in $R$: in the model of Section~\ref{sec:model}, $L_u$ is the level $\mu_j$ of the row's cohort plus the
-noise of the row that its cells have in common.
-Immaturity adds only independent cell noise: the ultimate of a row has noise $\nu_u/(w_up_u)$ against $\nu_u/w_u$ for a mature row,
-so the added noise is $\nu_u(1 - p_u)/(w_up_u)$, which is larger the less is developed.
-The target $Y$ has $\ell_i = \cov(r_i, Y)$ depending on $i$ through its row only; this holds for a
-cohort's level, $\ell_i = \tau^2$ if $i$ lies in a row of that cohort and $0$ otherwise, and also for a year's own realized
-loss ratio (whose own cell noise adds the constant $\nu_u/w_u$ to every cell of the row). Let $\Sigma = \cov(r)$,
-which is positive definite since $\nu_u > 0$, and write $\mse(d) = d^\top\Sigma d - 2d^\top\ell + \Var Y$. Lemma~\ref{lem:blup}
-and Lemma~\ref{lem:constant} hold for any $\ell$ and $\Var Y$ with the same proofs: the best unbiased
-weights $d^*$ are the unique $d$ with $\sum_id_i = 1$ and $\Sigma d - \ell$ constant, and
-$\mse(d) = \mse(d^*) + (d - d^*)^\top\Sigma(d - d^*)$ whenever $\sum_id_i = 1$.
-
-The \emph{chain-ladder ultimate} of row $u$ is its claims so far, divided by the developed share
-and the volume:
-\[
-  \hat U_u = \frac{1}{p_u}\sum_{i \in u}y_ir_i = L_u + \bar e_u, \qquad \Var\bar e_u = \frac{\nu_u}{w_up_u}.
-\]
-By Lemma~\ref{lem:invvar}, applied to the cells of one row, $\hat U_u$ is the best unbiased average of its cells:
-the inverse-variance weights $\propto w_uy_i/\nu_u$ are proportional to $y_i$. It is an observation of the
-row level whose independent noise has the variance of a row of volume $w_up_u$.
-
-\begin{proposition}[Chain-ladder ultimates lose nothing]\label{prop:cl}
-  Let $\Gamma$ be the cells-by-rows matrix with $\Gamma_{iu} = y_i/p_u$ for $i \in u$ and $0$ otherwise, so that
-  $\hat U = \Gamma^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$; $\mathcal U$ is the set of rows.
-  \begin{enumerate}
-    \item[(i)] For every $a \in \mathbb R^{\mathcal U}$, the predictor $a^\top\hat U$ of $Y$ has the error of the cell weights $\Gamma a$,
-      $\mse(\Gamma a) = a^\top K_xa - 2a^\top\ell_x + \Var Y$ with $\ell_x$ the row vector of the $\ell_u$,
-      so a pricing step that weights estimated ultimates must use the moments $K_x = \Gamma^\top\Sigma\Gamma$ and
-      $\ell_x = \Gamma^\top\ell$ of the ultimates themselves.
-      If $\sum_ua_u = 1$ it loses against the best predictor $d^*$ from all the cells exactly
-      $(\Gamma a - d^*)^\top\Sigma(\Gamma a - d^*)$.
-    \item[(ii)] $d^* = \Gamma a^*$, where $a^*$ are the best unbiased weights for the covariance $K_x$ and
-      covariances $\ell_x$ of the ultimates. So the loss in (i) is $0$ for the best use of the ultimates,
-      and for every $a$ with $\sum_ua_u = 1$, $\mse(\Gamma a) = \mse(d^*) + (a - a^*)^\top K_x(a - a^*)$.
-  \end{enumerate}
-\end{proposition}
-\begin{proof}
-  Since $\sum_{i \in u}y_i/p_u = 1$, $\Gamma^\top H = I$ with $H_{iu} = [i \in u]$. Now $\Sigma = HRH^\top + \diag(n_i)$,
-  $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so $(\Sigma\Gamma a)_i = (Ra)_{u(i)} + n_iy_ia_{u(i)}/p_{u(i)} = (K_xa)_{u(i)}$,
-  that is $\Sigma\Gamma = HK_x$, and $\Gamma^\top\Sigma\Gamma = K_x$. Also $\ell = H\ell_x$. (i) $\mse(\Gamma a) = a^\top\Gamma^\top\Sigma\Gamma a - 2a^\top\Gamma^\top\ell + \Var Y$, and $\Gamma^\top\ell = \Gamma^\top H\ell_x = \ell_x$;
-  the loss is the Pythagoras identity for $d = \Gamma a$, since $\sum_i(\Gamma a)_i = \sum_ua_u$. (ii) Let $a^*$ have $\sum_ua^*_u = 1$ and
-  $K_xa^* - \ell_x = m\one$ (Lemma~\ref{lem:blup}). Then $\sum_i(\Gamma a^*)_i = 1$ and
-  $\Sigma\Gamma a^* - \ell = H(K_xa^* - \ell_x) = m\one$ is constant, so $\Gamma a^* = d^*$ by Lemma~\ref{lem:constant}.
-  The last identity is Lemma~\ref{lem:blup} for $K_x$ and $\ell_x$.
-\end{proof}
-
-Part (ii) says what to do: enter an immature year as its chain-ladder ultimate, as an observation of the row level
-with independent noise at volume $w_up_u$, and let the correlation structure $R$ stand; the weights and
-the error are those of the full cell data. In terms of the matrix of Section~\ref{sec:model}: only the diagonal of $N$ grows
-for an immature row, from $\nu_u/w_u$ to $\nu_u/(w_up_u)$, by the amount $\nu_u(1 - p_u)/(w_up_u)$ (it is
-cell noise, not shared). The proposition needs a variance proportional to the pattern and cells that carry no
-effect beyond the row (no calendar effect); where a year effect exists, it is part of $R$ and needs its own fit.
-
-\paragraph{Treating young years as mature.}
-If an immature row is entered with the noise of a mature one (understating its noise), $\nu_u/w_u$ in place of $\nu_u/(w_up_u)$,
-the weights are the best ones for a wrong matrix $\tilde K_x = K_x - \diag\bigl(\nu_u(1-p_u)/(w_up_u)\bigr)$,
-$\tilde a^* \ne a^*$ in general, and by Proposition~\ref{prop:cl}(ii) the price is exactly
-$(\tilde a^* - a^*)^\top K_x(\tilde a^* - a^*)$ with the true moments. It is zero exactly when the wrong noise leaves the
-weights unchanged.
-
-\begin{proposition}[Bornhuetter--Ferguson shrinks twice]\label{prop:bf}
-  Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
-  and let the prior be the portfolio mean $\mu$, known. The Bornhuetter--Ferguson ultimate is
-  $\hat U^{\mathrm{BF}} = p\,\hat U + (1 - p)\mu$. Then:
-  \begin{enumerate}
-    \item[(i)] $\cov(\hat U^{\mathrm{BF}} - \mu_j,\ \mu_j) = -(1 - p)\tau^2$, and
-      $V_{\mathrm{BF}} = \Var(\hat U^{\mathrm{BF}} - \mu_j) = p^2v + (1 - p)^2\tau^2$.
-    \item[(ii)] Entering $\hat U^{\mathrm{BF}}$ as an observation of $\mu_j$ with independent noise $V_{\mathrm{BF}}$ puts on the
-      data weight $p\,\tau^2/(\tau^2 + V_{\mathrm{BF}})$ where the best weight is $z^* = \tau^2/(\tau^2 + v)$, and
-      \[
-        z^* - \frac{p\,\tau^2}{\tau^2 + V_{\mathrm{BF}}}
-        = \frac{\tau^2(1 - p)\bigl((2 - p)\tau^2 - p\,v\bigr)}{(\tau^2 + v)(\tau^2 + V_{\mathrm{BF}})} ,
-      \]
-      positive exactly when $p\,v < (2 - p)\tau^2$ (for $p < 1$), that is, unless the data are very noisy. The excess error of
-      the double shrinkage is $(\text{difference})^2(\tau^2 + v)$.
-    \item[(iii)] With the moments carried along, $\hat U^{\mathrm{BF}}$ is an invertible recode of $\hat U$ ($\hat U = (\hat U^{\mathrm{BF}} - (1 - p)\mu)/p$)
-      and costs nothing.
-  \end{enumerate}
-\end{proposition}
-\begin{proof}
-  (i) $\hat U^{\mathrm{BF}} - \mu_j = p(\hat U - \mu_j) - (1 - p)(\mu_j - \mu)$, and $\cov(\mu_j - \mu, \mu_j) = \tau^2$.
-  (ii) The best blend of $\hat U$ and $\mu$ has the factor $z^* = \tau^2/(\tau^2 + v)$ by Lemma~\ref{lem:vertex} with
-  $A = \hat U$, $B = \mu$ and $Y = \mu_j$. Blending $\hat U^{\mathrm{BF}}$ with $\mu$ by the factor
-  $\tilde z = \tau^2/(\tau^2 + V_{\mathrm{BF}})$ gives $\tilde zp\,\hat U + (1 - \tilde zp)\mu$, a blend of $\hat U$ and $\mu$ with factor $p\tilde z$;
-  subtract and expand, using $\tau^2 + V_{\mathrm{BF}} - p(\tau^2 + v) = (1 - p)\bigl((2 - p)\tau^2 - pv\bigr)$.
-  The excess is the vertex form of Lemma~\ref{lem:vertex}, $g = \Var(\hat U - \mu) = \tau^2 + v$. (iii) is immediate.
-\end{proof}
-
-The first factor $p$ is the prior's own shrinkage: Bornhuetter--Ferguson already moves the data towards $\mu$ in proportion to what is undeveloped,
-and a credibility step then shrinks the result again towards the portfolio. With $\tau^2 = v = 1$, $p = \tfrac12$ the best weight on the data is $\tfrac12$, and the double shrinkage
-gives $\tfrac13$. The remedy is part (iii): subtract the offset, divide by $p$, and treat the chain-ladder ultimate with its own moments.
-The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assumes that the error of an
-observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
-
-\paragraph{Where Bornhuetter--Ferguson belongs.}
-Bornhuetter--Ferguson is the right form for a different target: a year's own ultimate loss ratio. Let
-$Y_u = \sum_iy_ir_i$, summed over all cells of row $u$, those still to come included ($\sum_iy_i = 1$ over all of them),
-be row $u$'s realized ultimate loss ratio; the cells to come follow the same model and are not data.
-
-\begin{corollary}[A year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{cor:bfult}
-  In the setting of Proposition~\ref{prop:cl}, let $\delta_u = \nu_u/(w_up_u)$, let $a$ be the best unbiased weights for
-  $L_u$ on the ultimates of the other rows ($a_u = 0$), $m = a^\top\hat U$, with error $V$, and $Z = V/(V + \delta_u)$. Then:
-  \begin{enumerate}
-    \item[(i)] the best unbiased predictor of $Y_u$ is $p_u\hat U_u + (1 - p_u)\hat L_u$, with $\hat L_u$ the best unbiased predictor
-      of $L_u$ from all the cells, and every predictor $p_u\hat U_u + (1 - p_u)d^\top r$ ($\sum_id_i = 1$) has the error
-      $(1 - p_u)^2\mse_{L_u}(d) + (1 - p_u)\nu_u/w_u$;
-    \item[(ii)] $\hat L_u = m + Z(\hat U_u - m)$, so the predictor of (i) is $Z\hat U_u + (1 - Z)\bigl(p_u\hat U_u + (1 - p_u)m\bigr)$:
-      the credibility blend of chain ladder and Bornhuetter--Ferguson with prior $m$;
-    \item[(iii)] plain Bornhuetter--Ferguson, $p_u\hat U_u + (1 - p_u)m$, has exactly $(1 - p_u)^2V^2/(V + \delta_u)$ more error.
-  \end{enumerate}
-\end{corollary}
-\begin{proof}
-  (i) $Y_u = c^\top r + (1 - p_u)L_u + F$ with $c_i = y_i$ for $i \in u$ ($c^\top r = p_u\hat U_u$) and $F$ the noise of the cells to come,
-  uncorrelated with $r$ and $L$, $\Var F = (1 - p_u)\nu_u/w_u$. For $p_u < 1$, the unbiased weights for $Y_u$ are
-  $c + (1 - p_u)d$ with $\sum_id_i = 1$, and the error of $(c + (1 - p_u)d)^\top r - Y_u = (1 - p_u)(d^\top r - L_u) - F$ is
-  $(1 - p_u)^2\mse_{L_u}(d) + \Var F$; minimize over $d$ ($p_u = 1$ is trivial).
-  (ii) By Proposition~\ref{prop:cl}(ii) work with $\hat U$, covariance $K_x$ and $\ell_x = Re_u$; then $K_xe_u = \ell_x + \delta_ue_u$.
-  The weights $a$ satisfy $K_xa - \ell_x = \lambda\one + \alpha e_u$ (Lemma~\ref{lem:blup} on the other rows); reading row $u$
-  and expanding $\mse(a)$ gives $\alpha = -V$ and $(e_u - a)^\top K_x(e_u - a) = V + \delta_u$. So
-  $K_x(a + Z(e_u - a)) - \ell_x = (1 - Z)\lambda\one + (Z(V + \delta_u) - V)e_u$ is constant, and $a + Z(e_u - a)$ sums to one:
-  it is $a^*$ by Lemma~\ref{lem:constant}. (iii) By \eqref{eq:pyth} $a$ loses $Z^2(V + \delta_u) = V^2/(V + \delta_u)$ on $L_u$; scale by (i).
-\end{proof}
-
-So the running year's reported claims enter twice without double counting: once as a known amount, once, at volume
-$w_up_u$, as evidence of the year's level. For one row with an independent prior this is Mack's (2000) credible claims reserve, with
-his $t = (\nu_u/w_u)/V$; the corollary holds for every $R$, with a prior correlated with the year's level. Plain Bornhuetter--Ferguson
-with a rate from the other years loses little only for very young or almost mature years. A rate from the developed years alone
-loses in addition its distance to $a$, by \eqref{eq:pyth}: with a year effect shared by the cohorts (part of $R$),
-the same year's other immature rows inform $L_u$, and only the full predictor uses them. This is still pricing: the target is a
-year's loss ratio, not the standard error of a reserve.
-
-\paragraph{A pooled development pattern is a shared shock.}
-The pattern is rarely known; it is fitted on the triangles of all cohorts and applied to each. Let
-$f_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
-so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = X_{jt}f_t$, $X_{jt}$ the ratio with the true pattern.
-
-\begin{proposition}[A pooled pattern correlates the cohorts]\label{prop:pattern}
-  Let $X_{jt}$, $X_{kt}$, $f_t$ be independent, $j \ne k$ (a pattern fitted outside the pricing cells,
-  no market shock). Then
-  \[
-    \cov(\hat L_{jt}, \hat L_{kt}) = \mathrm E\,X_{jt}\;\mathrm E\,X_{kt}\;\Var f_t > 0 \quad\text{if }\Var f_t > 0 \text{ and the means are positive}.
-  \]
-\end{proposition}
-\begin{proof}
-  $\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
-  = \mathrm EX_{jt}\,\mathrm EX_{kt}\bigl(\mathrm Ef_t^2 - (\mathrm Ef_t)^2\bigr)$.
-\end{proof}
-
-So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
-exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in $N$. Fitting the pattern on the very triangles being priced adds terms that depend
-on higher moments of the claims; we do not treat that case.
-
 \section{A three-cohort example}\label{sec:example}
 
 Three cohorts with $\tau^2 = 1$, noise variances $v = (0.25,\ 1,\ 4)$ of the cohort estimates and every noise
@@ -1518,18 +1336,14 @@ completely described, with no distributional assumption and for any number of co
     $1 - (1 - \theta)^2$ of it.
   \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
     exposures for independent cohorts; if balance is demanded, the common shift is the correction to use, and its loss is bounded by the price.
-  \item \emph{Estimate with the unbiased estimators, repair, and treat immature years by their ultimates.} The estimators of $\tau^2$ and the noise
-    covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; truncate and damp before inverting. An
-    immature year enters as its chain-ladder ultimate with the noise of volume $w\,p$ and loses nothing; a Bornhuetter--Ferguson ultimate fed
-    in with its standard error shrinks twice (a year's own ultimate is best predicted by Bornhuetter--Ferguson with the credibility
-    estimate as prior, Corollary~\ref{cor:bfult}), and a pattern pooled over cohorts creates a correlation that no market caused.
+  \item \emph{Estimate with the unbiased estimators, and repair.} The estimators of $\tau^2$ and the noise
+    covariances are unbiased for $T \ge 2$ and $J \ge 2$, with a per-pair count for unequal histories; truncate and damp before inverting.
 \end{enumerate}
 The results are exact for known $K$. With estimated parameters the weights are random and the error is larger than these formulas state; what fitting costs is
 the subject of the companion paper (Andblom 2026), which also treats extensions of the same $K$, from shared group
 levels to several quantities per cohort, and claims reserving. On the four public data sets that paper uses, the correlation
 matters more for the risk of a portfolio total than for each cohort's rate: they do not show that modelling it improves the
-individual rates, and we do not claim it. Showing that on real data from a card portfolio, and the reserving side proper (the blend of
-chain ladder and Bornhuetter--Ferguson and the standard errors of ultimates), are left for later work.
+individual rates, and we do not claim it. Showing that on real data from a card portfolio, and immature years as pricing data, are left for later work.
 
 % ===========================================================================
 \section*{Statement on the use of AI}
@@ -1555,8 +1369,7 @@ different.
 \end{itemize}
 The wording of each numbered result was compared with its Lean statement by an
 AI reviewer (Claude Opus, 13~December 2026); the statements added afterwards
-(Theorem~\ref{thm:c}, Propositions~\ref{prop:ignore}(c), \ref{prop:clip} and \ref{prop:bf}(ii), and
-Corollary~\ref{cor:bfult}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
+(Theorem~\ref{thm:c} and Propositions~\ref{prop:ignore}(c) and \ref{prop:clip}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
 14~December 2026). Neither found a contradiction, but both found parts of the article's statements that no
 listed Lean declaration covers (Appendix~\ref{app:lean}). The author did not check the statements by hand,
 and has not checked the proofs line by line; no human has checked that the
@@ -1568,7 +1381,7 @@ and is asked to tell the author.
 \appendix
 \section{Lean declarations}\label{app:lean}
 
-Each numbered result of Sections~\ref{sec:model}--\ref{sec:immature} is listed with the Lean declarations
+Each numbered result of Sections~\ref{sec:model}--\ref{sec:estimation} is listed with the Lean declarations
 that prove it. All names lie in the namespace \texttt{Credibility} (which is omitted), in the repository
 \url{https://github.com/mikaelandblom-coder/credible-lean}; the theorems of the table are checked there by the
 continuous-integration build to be free of unfinished proofs and of axioms beyond the standard three.
@@ -1694,32 +1507,13 @@ Theorem~\ref{thm:est} (unbiased estimators) &
 Proposition~\ref{prop:damped} (damping) &
   \ld{posDef_shrinkOffDiag}, and for the plug-in model \ld{Unequal.dampedK_posDef} \\
 \addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:immature}: immature years}}\\
-Proposition~\ref{prop:cl} (chain-ladder ultimates) &
-  \ld{Core.predMse_mulVec}, \ld{Core.predMse_aggregate_eq_blup_add} (part (i)); \ld{Core.blup_eq_mulVec_blup_aggregate},
-  \ld{Core.predMse_blup_aggregate_eq} (part (ii)); the cell model with any covariance of the row levels:
-  \ld{UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}, \ld{UltimatesPricing.predMse_blup_clRatios_eq_cells} \\
-Proposition~\ref{prop:bf} (Bornhuetter--Ferguson) &
-  (i) \ld{Benktander.cov_bf_sub_level}, $V_{BF}$ \ld{Benktander.var_bf_sub_level} (in the noise-adds model also
-  \ld{Benktander.cov_bfErr_level}, against the ultimate); (iii) \ld{Core.blup_congr}; (ii) \ld{Benktander.bestZ_sub_bfObsWeight}, \ld{Benktander.bestZ_sub_bfObsWeight_pos_iff} and the excess
-  \ld{Benktander.errVar_bfObsWeight} (from the vertex form \ld{BlendMoments.errVar_eq}) \\
-Corollary~\ref{cor:bfult} (a year's ultimate) &
-  (i) \ld{UltimatesPricing.blup_trueRatio_eq_bf}, \ld{UltimatesPricing.predMse_trueRatio_bf} (from \ld{Core.blup_known_add},
-  \ld{Core.predMse_known_add}); (ii) \ld{UltimatesPricing.blup_level_eq_update}, \ld{UltimatesPricing.blup_trueRatio_eq_mack}
-  (from \ld{Core.blup_eq_update}); (iii) \ld{UltimatesPricing.predMse_bf_sub_blup} (from \ld{Core.predMse_sub_blup_update}) \\
-Proposition~\ref{prop:pattern} (pooled pattern) &
-  \ld{Factor.cov_mul_mul_inSample_sameYear} (its hypotheses, $X_{jt}$ independent of $(f_t, X_{kt})$ and $X_{kt}$ of $f_t$, are
-  implied by the independence assumed here, and it needs no condition on $\mathrm Ef_t$), and for the fitted correlation
-  \ld{Factor.integral_crossHat_pattern} \\
 \bottomrule
 \end{longtable}
 \endgroup
 
 \paragraph{What is not in the ledger.}
 Remarks and examples (numbers recomputed from the formulas) are not
-formalized. In Section~\ref{sec:immature} the Lean cell model is stated in claims rather than loss ratios, with
-$G \succeq 0$ any covariance of the row levels; the statements of the article are its instances after the recode by the volumes
-$w_uy_i$ (\ld{Core.blup_congr}).
+formalized.
 
 % ===========================================================================
 \section*{References}
@@ -1737,7 +1531,6 @@ $w_uy_i$ (\ld{Core.blup_congr}).
 \bib{Goldberger, A. S. (1962). Best linear unbiased prediction in the generalized linear regression model. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 369--375.}
 \bib{Harville, D. A. (1976). Extension of the Gauss--Markov theorem to include the estimation of random effects. \emph{Ann.\ Stat.} 4(2), 384--395.}
 \bib{Huang, W. and Wu, X. (2015). Credibility models with dependence structure over risks and time horizon. \emph{J. Ind.\ Manag.\ Optim.} 11(2), 365--380.}
-\bib{Mack, T. (2000). Credible claims reserves: the Benktander method. \emph{ASTIN Bull.} 30(2), 333--347.}
 \bib{Poon, J. (2013). Spatial cross-sectional credibility models with general dependence structure among risks. MSc project, Simon Fraser University.}
 \bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
 \bib{Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.} Springer.}
