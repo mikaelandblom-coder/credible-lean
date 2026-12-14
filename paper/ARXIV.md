@@ -1,10 +1,16 @@
 # Putting the journal article on arXiv
 
+**Decision (owner, 2026-12-14): SSRN first, arXiv later.** The article is posted on SSRN as
+"Working paper, comments welcome" (checklist: `paper/journal/SSRN.md`); arXiv follows after
+the owner's hand check of statement groups 5, 8, 10, 11, 12 (`paper/journal/PLAN.md` step 8).
+The article is therefore **versioned**, not frozen (§1); the rest of this file is the arXiv
+step, kept for later.
+
 **Decision (owner, 2026-12-13):** arXiv gets the **journal article**, not `paper/paper.tex`.
 The paper is a living document: it keeps its repo navigation ("See" lines, links into
 handbook, blueprint and app), gets new versions, and is cited through its Zenodo DOI
 (concept DOI 10.5281/zenodo.24054631). A journal article never changes once published, so
-it is its own frozen, self-contained file (triage B and C in
+it is its own versioned, self-contained file (triage B and C in
 `paper/reviews/2026-12-13-chatgpt-review.md`), and that file is what goes to arXiv. The
 article is in progress: `paper/journal/article.tex`, plan in `paper/journal/PLAN.md` (CI builds it
 alone with pdfLaTeX, draft PDF at `/latest/?article`). An earlier version of this
@@ -19,8 +25,10 @@ file, the same day, targeted `paper.tex` (commit 82e4ab9); that plan is supersed
 - **Author statement on AI use.** Take the paragraph "Who did what, and what was checked by
   hand" from the paper's Section 1.1 (it is there too, since 2026-12-13), and update it once
   the owner's statement check is done (triage C).
-- **Frozen.** The article's version line is fixed text (date and commit), not written by CI.
-  A correction after publication is a new arXiv version or an erratum, never a silent edit.
+- **Versioned** (owner, 2026-12-14; was "frozen"). The article's version line is fixed text
+  (version number, date and commit), not written by CI. Each revision gets a new version
+  line and an entry in `paper/journal/CHANGELOG.md` (newest first). A correction after posting
+  is a new version (SSRN: a replaced PDF; arXiv: v2, v3, ...), never a silent edit.
 - **Links** are plain absolute `https://` URLs (repository, the paper, the Lean release);
   no relative links and no macros that point into the repo's moving files.
 - **Builds alone.** All macros in its own preamble (no `.sty` shared with the paper), no
@@ -39,12 +47,14 @@ Leave out anything only the repo's build uses (plasTeX config, check scripts).
 
 **Strip before the upload** (`paper/journal/article.tex`, found 2026-12-14; arXiv keeps comments
 in the source, so none may name repo files or planning). Upload `article.tex` alone, not the
-folder: `PLAN.md` and `statement-check.md` name Findings and logs.
-- Lines 1–6, the header comment (names `PLAN.md`, `ARXIV.md`, `paper/paper.tex`).
-- Line 37, `% Title: owner to choose (paper/journal/PLAN.md …)`; delete once the owner has chosen.
-- Line 41, `% Fixed version line …`; and set `\date{…}` to the final version line.
-- Lines 1522–1524, the comment above the AI statement (names `paper/paper.tex` and
-  `paper/reviews/…`); also drop "Update once the owner's statement check is done".
+folder: `PLAN.md`, `statement-check.md` and `CHANGELOG.md` name Findings and logs. By text,
+since line numbers move (SSRN takes a PDF; the same list is in `paper/journal/SSRN.md` §2):
+- The header comment at the top (names `PLAN.md`, `ARXIV.md`, `SSRN.md`, `paper/paper.tex`).
+- The comment above `\date{…}` ("Fixed version line …"); and replace `COMMIT` in `\date{…}`
+  by the source commit if still the placeholder. (The `% Title: owner to choose` comment was
+  deleted 2026-12-14, the title being chosen.)
+- The comment above the AI statement (names `paper/paper.tex` and `paper/reviews/…`); also
+  drop "Update once the owner's statement check is done".
 - The `% ===` and `% ---` rule lines carry no names and may stay.
 `grep -n 'paper/\|PLAN\|ARXIV\|Finding' article.tex` must then print nothing.
 
@@ -106,7 +116,7 @@ re-read, see §5):
 - *Journal first* (ASTIN Bulletin, Scand. Actuar. J.): an accepted paper makes the
   endorsement easy; against the 2026-12-13 decision "no journal for now".
 
-**SSRN instead of arXiv? (under consideration, owner, 2026-12-14; not decided).** Motive: the
+**SSRN instead of arXiv? (decided, owner, 2026-12-14: SSRN first, arXiv later; checklist `paper/journal/SSRN.md`).** Motive: the
 owner cannot hand-check every result before posting, and SSRN reads as a working-paper
 server, so feedback can be folded into revisions. Facts to weigh:
 - Both servers allow revisions. arXiv keeps every version public (v1, v2, ...) with its
@@ -120,8 +130,8 @@ server, so feedback can be folded into revisions. Facts to weigh:
   such ("working paper, comments welcome"; the AI statement says what was checked), and
   arXiv later, once the hand check of statement groups 5, 8, 10, 11, 12
   (`paper/journal/PLAN.md` step 8) is done and feedback is in.
-If chosen, §1's "Frozen" becomes "versioned": each revision gets a version line and a line
-in the article's own changelog, and §6's order changes accordingly.
+Chosen: §1's "Frozen" became "versioned" (each revision gets a version line and a line in
+`paper/journal/CHANGELOG.md`), and §6's order changed accordingly.
 
 Note for the endorser (short): "The paper continues my 2023 master thesis. It develops
 credibility theory for correlated cohorts and checks every result called proved in Lean.
@@ -167,11 +177,21 @@ be self-contained (section 1).
 
 ## 6. Order of work
 
-1. Write the article (triage B: one focused theory article, its own frozen file, hand-written
-   proofs from the blueprint's informal proofs; owner's optional statement check, triage C).
-2. Read the live arXiv policy pages (section 5) and re-check this file.
-3. Add the pdfLaTeX package check to CI for the article's folder; check it on `main`.
-4. Account, endorsement (section 4), submission with arXiv's "Preview", then a release tag
+SSRN first, arXiv later (owner, 2026-12-14).
+
+1. Write the article (triage B: one focused theory article, its own file, hand-written
+   proofs from the blueprint's informal proofs). **Done**; it is versioned (§1).
+2. **SSRN, working paper** (`paper/journal/SSRN.md`): working-paper label, version line and
+   invitation to comment on the title page (done 2026-12-14); strip a copy, build the PDF,
+   upload with the metadata of that file; then collect comments (issue tracker), fold them into
+   new versions with a `paper/journal/CHANGELOG.md` line each.
+3. Owner's hand check of statement groups 5, 8, 10, 11, 12 (`paper/journal/PLAN.md` step 8;
+   triage C); update the AI statement and version line.
+4. *The arXiv step, later:* read the live arXiv policy pages (section 5) and re-check this file.
+5. The pdfLaTeX package check for the article's folder is in CI (step "Build the journal
+   article"); check it on `main`.
+6. Account, endorsement (section 4), submission with arXiv's "Preview", then a release tag
    so the Zenodo record matches the posted version.
-5. After it is announced: put the arXiv identifier in `CITATION.cff`, the README and the
-   paper's references.
+7. After it is announced: put the arXiv identifier in `CITATION.cff`, the README and the
+   paper's references; say in the arXiv comments field that an earlier version is on SSRN
+   (no different claims on the two servers).

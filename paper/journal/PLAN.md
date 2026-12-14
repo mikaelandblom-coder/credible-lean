@@ -6,8 +6,8 @@ paper `paper/paper.tex` (sections named below). Source: `paper/journal/article.t
 
 ## What the article is
 
-- **One focused theory article**, about 20 pages plus appendix proofs, frozen once
-  submitted (no syncing with `paper.tex`). It goes to arXiv (owner, 2026-12-13: no journal submission planned for now).
+- **One focused theory article**, about 20 pages plus appendix proofs, versioned (owner, 2026-12-14; was
+  "frozen once submitted"; changes in `paper/journal/CHANGELOG.md`), no syncing with `paper.tex`. It goes to SSRN first as a working paper, then arXiv (owner, 2026-12-14; 2026-12-13: no journal submission planned for now).
 - **Self-contained** (`paper/ARXIV.md` §1): every result it uses is stated in it; every
   theorem and proposition has a hand-written proof (main text if short, else Appendix A),
   taken from the blueprint's informal proofs. No "Finding n", "S n" or "Handbook (n)"
@@ -95,9 +95,16 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
 ## Decisions (owner, 2026-12-13)
 
 - **arXiv only, for now.** No journal submission planned (hobby project, no time for a
-  referee process). The article stays frozen and self-contained, as arXiv asks; journal
+  referee process). The article stays self-contained, as arXiv asks; journal
   formatting, page limits and the "citation of the release last" step are dropped. A
   journal can still be tried later from the same file.
+  *Superseded in part by the decision of 2026-12-14 below: SSRN first, arXiv later; the article
+  is versioned, not frozen.*
+- **SSRN first, arXiv later; versioned (owner, 2026-12-14).** The article is posted on SSRN as
+  "Working paper, comments welcome" (`paper/journal/SSRN.md`); arXiv after the owner's hand check
+  of statement groups 5, 8, 10, 11, 12 (step 8). "Frozen" became "versioned": each revision gets
+  a fixed version line (version, date, commit) and an entry in `paper/journal/CHANGELOG.md`
+  (newest first). Order of work: `paper/ARXIV.md` §6.
 - **Title:** option 2 above, unless the content changes significantly.
 - **Data:** none. A later version may add real card data from the future master thesis.
 
@@ -120,8 +127,8 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
    over cohort averages only, while article 3 needs the predictor from period cells
    (leave to article 3, as it would grow this one); (iii) §8 fixes no notation for `K̂`
    and the per-pair counts that article 2 will use (optional, a few lines).
-4. **Server** (owner, 2026-12-14, open): SSRN as a working paper instead of, or before,
-   arXiv; facts and options in `paper/ARXIV.md` §4.
+4. ~~**Server**~~ Decided (owner, 2026-12-14): SSRN first as a working paper, arXiv later; facts in
+   `paper/ARXIV.md` §4, checklist `paper/journal/SSRN.md`.
 
 ## Steps
 
@@ -139,3 +146,4 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
    *2026-12-14, external review 1 (ChatGPT):* triage in `paper/reviews/2026-12-14-chatgpt-article-review.md`. Fixed: abstract's `z_1 > 1` condition, the two-cohort zero price outside the singularity (five places; Remark 6.3 proves the price is positive at `b = e_j`), Remark 6.6 on `ρ ≥ −1/(J−1)`. Pending: (a) ~~Lean lemma for the positive price at `b = e_j`, cited in Appendix A~~ **done 2026-12-14** (`Core.blendWeight_ne_blupWeight_of_glsWeight_eq_single`; needs `J ≥ 2`, since with one cohort `e_j` is the BLUP, so Remark 6.3 now says "with at least two cohorts"); (b) owner: move §9 out? (c) owner: hand-check statement groups 5, 8, 10, 11, 12 and update the AI statement; (d) abstract rewrite after (b); (e) title. Review 2 still to come.
    *2026-12-14, owner's decisions on review 1:* (b) §9 moved out, kept as written in `paper/journal/next/immature-years.tex` for a later article (intro, outline, conclusion, Appendix A, AI statement and the Mack reference updated; the article now has §9 Example, §10 Conclusion); (d) abstract rewritten around three contributions (1745 characters); (c) the owner will hand-check statement groups 5, 8, 10, 11, 12 before publishing; (a) the Lean lemma is the owner's separate chat; (e) title: the reviewer's, chosen by the owner. Ready for review 2.
    *2026-12-14, review 2 (Google Deep Review) triaged and applied:* `paper/reviews/2026-12-14-deep-review-article.md` (two-stage scope after Lemma 3.1, Remark 4.9 direction, Prop 8.2 `ẑ_j` defined iff `b̂ ≠ e_j`, takeaways, stale AI-statement text). Still open: the owner's hand check of groups 5, 8, 10, 11, 12; Bühlmann–Straub page numbers to confirm; tag `v4.0.0`; arXiv.
+   *2026-12-14, SSRN decision applied (Default chat, docs only):* title page of `article.tex` carries the working-paper label, version line (version 1; commit named after the commit) and the invitation to comment (issue tracker); the AI statement says no statement is yet checked by hand and names the five groups to be checked first; `paper/journal/SSRN.md` and `paper/journal/CHANGELOG.md` new; "frozen" changed to "versioned" here and in `paper/ARXIV.md`. Open: build check on `main` (CI), the owner's SSRN account, upload and the form items marked "to check on ssrn.com".

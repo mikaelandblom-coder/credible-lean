@@ -1,9 +1,11 @@
-% The journal article: a frozen, self-contained extract of the credibility results.
-% Plan, outline and open questions: paper/journal/PLAN.md. arXiv checklist: paper/ARXIV.md.
+% The journal article: a versioned, self-contained extract of the credibility results.
+% Plan, outline and open questions: paper/journal/PLAN.md. Posting checklists:
+% paper/ARXIV.md (arXiv), paper/journal/SSRN.md (SSRN). Changes: paper/journal/CHANGELOG.md.
 % Rules (paper/ARXIV.md, section 1): builds alone with pdfLaTeX (own preamble, standard
 % packages, references typed by hand), no citations into repository logs (no Finding,
-% study or handbook numbers), plain absolute URLs, a fixed version line. It cites the
-% living paper by its Zenodo DOI as the full account. Not synced with paper/paper.tex.
+% study or handbook numbers), plain absolute URLs, a fixed version line (date, commit),
+% changed by hand for each version. It cites the living paper by its Zenodo DOI as the
+% full account. Not synced with paper/paper.tex.
 \documentclass[11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -34,12 +36,15 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
-% Title: owner to choose (paper/journal/PLAN.md, "Title").
 \title{Optimal credibility blending under correlated cohort noise:\\ factor, efficiency and balance}
 \author{M.~Andblom\\Independent researcher\\[0.5ex]
   {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
-% Fixed version line (no CI-written file): change it by hand for each version.
-\date{Draft of 14 December 2026 (not submitted)}
+% Fixed version line (no CI-written file): change it by hand for each version, and add
+% an entry to paper/journal/CHANGELOG.md.
+\date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
+  Version 1, 14 December 2026 (source commit \texttt{COMMIT}).\\[0.5ex]
+  Comments and corrections:
+  \url{https://github.com/mikaelandblom-coder/credible-lean/issues}}
 
 \begin{document}
 \maketitle
@@ -1392,9 +1397,18 @@ AI reviewer (Claude Opus, 13~December 2026); the statements added afterwards
 (Theorem~\ref{thm:c} and Propositions~\ref{prop:ignore}(c) and \ref{prop:clip}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
 14~December 2026). Neither found a contradiction. Both found parts of the article's statements (equality and
 uniqueness clauses, converses, edge values of $\rho$) that no Lean declaration then covered; these were
-added to Lean on 13 and 14~December 2026 and are listed in Appendix~\ref{app:lean}. The author did not check the statements by hand,
-and has not checked the proofs line by line; no human has checked that the
-formal Lean statements say what the article claims. A reader who
+added to Lean on 13 and 14~December 2026 and are listed in Appendix~\ref{app:lean}. No human has yet checked by hand that any of the
+formal Lean statements say what the article claims, and the author has not
+checked the proofs line by line. The author intends to check the following
+statements by hand first, and to update this statement and the version line when
+done: the best factor (Theorem~\ref{thm:z}); the two-cohort results
+(Theorem~\ref{thm:two}, Proposition~\ref{prop:smooth}); the price of the blend form
+(Lemma~\ref{lem:constant}, Theorem~\ref{thm:price}, Corollary~\ref{cor:shrink},
+Proposition~\ref{prop:three}); balance (Theorem~\ref{thm:balance},
+Corollary~\ref{cor:balance-diag}); and the best correction and the common shift
+(Theorem~\ref{thm:correction}, Corollary~\ref{cor:shift}, Theorem~\ref{thm:shift}).
+This is a working paper: comments are welcome through the issue tracker named on
+the title page. A reader who
 finds that a Lean statement and the article's wording differ should trust Lean,
 and is asked to tell the author.
 
