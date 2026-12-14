@@ -2236,6 +2236,10 @@ abstracts and search listings only.
   Also Kim, Jeong & Dey (2022, Risks; variational Bayes for the ZIP premium), Yip & Yau (2005, IME; ZIP/ZINB fits to
   claim counts), Lee, Kim & So (2026; zero-excess counts with stochastic monotonicity of the premium).
 
+### 10bw. Bühlmann and Straub (1970): page numbers for the journal article (2026-12-14, Default)
+- **Question.** The article `paper/journal/article.tex` cites Bühlmann, H. and Straub, E. (1970), *Glaubwürdigkeit für Schadensätze*, Mitt. Ver. Schweiz. Vers.-Math. 70, 111–133 (also `paper/paper.tex`). Open copy of the original: none found (`e-periodica.ch` is not on the allowlist; OpenAlex and Semantic Scholar do not index the 1970 paper itself).
+- **Confirmed by two independent reference lists** in open arXiv papers: Morris (2026, arXiv 2606.08692, reference list: "Mitteilungen der Vereinigung Schweizerischer Versicherungsmathematiker, 70:111–133, 1970") and arXiv 2611.07110 (Credibility Clustering for Experience Rating, "pages 111–133, 1970"). Both agree with the article's volume 70 and pages 111–133. This is a check of citation data, not a reading of the paper; the equation numbers cited from it come through the thesis.
+
 ## Bibliography pass (third review, 2026-12-01)
 Volume, issue, pages and initials of `paper/references.tex` completed from OpenAlex records (title, authors,
 venue, volume, issue, pages, DOI) for about 45 entries, and by web search for: Hachemeister (1975) in Kahn (ed.),

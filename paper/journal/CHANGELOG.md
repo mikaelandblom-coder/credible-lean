@@ -10,6 +10,11 @@ number, date, source commit; written by hand, not by CI) and an entry here. Post
 One line per change a reader would notice (a corrected claim, a new result, a changed
 statement on checks); typo fixes are not listed.
 
+## Unreleased (after version 1)
+- New Proposition 4.4: the best factor for correlated levels, $z_j = (L_{jj} - (Lb)_j)/(K_{jj} - s^2)$,
+  promoted from a remark so that later articles can cite it; Appendix A lists its Lean declarations.
+- §8: a paragraph fixing the notation of the fitted model (raw and repaired $\hat K$, per-pair counts).
+
 ## Version 1, 14 December 2026
 - First version, for posting on SSRN as a working paper ("comments welcome"; contact: the
   repository's issue tracker). Title page carries the working-paper label and version line.

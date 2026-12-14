@@ -352,7 +352,7 @@ cohort estimates,
   $\cov(\hmu_i, \mu_j) = \tau^2\delta_{ij}$; results that also use $N \succeq 0$ say so. Cohorts observed in
   different periods change $N$ and give a matrix of the same kind. Shared group levels make $L$
   non-diagonal, so $\cov(\hmu_i, \mu_j)$ is no longer $\tau^2\delta_{ij}$ and $\tau^2 e_j$ is replaced by $Le_j$
-  in the factor and the BLUP (Remark~\ref{rem:zreg}).
+  in the factor and the BLUP (Proposition~\ref{prop:zL}).
 \end{remark}
 
 % ---------------------------------------------------------------------------
@@ -504,11 +504,32 @@ random variables and is the quadratic that governs the choice of $z$.
   Its numerator is the real part of the gap, the cohort's own effect minus the share $b_j$ of it
   already inside $\hmu$, and its denominator is everything the gap varies by; that it is this
   simple is the equal-covariance property of Theorem~\ref{thm:gls}. The proof uses about the target
-  only $\ell_i = \cov(\mu_j, \hmu_i)$ and gives $z_j = (\ell_j - b^\top\ell)/(K_{jj} - s^2)$; with
-  correlated levels, $\cov(\mu_i, \mu_j) = L_{ij}$, this is $(L_{jj} - (Lb)_j)/(K_{jj} - s^2)$.
+  only $\ell_i = \cov(\mu_j, \hmu_i)$; Proposition~\ref{prop:zL} states the result for correlated levels.
   The denominator vanishes exactly when $b = e_j$, a singularity taken up in
   Section~\ref{sec:range}. With a single cohort $b = e_1$, so the factor needs $J \ge 2$.
 \end{remark}
+
+\begin{proposition}[The best factor for correlated levels]\label{prop:zL}
+  Keep the hypotheses of Theorem~\ref{thm:z} except that the levels may be correlated: let
+  $\Var\mu_j = L_{jj}$, $\cov(\mu_i, \mu_j) = L_{ij}$ and $\cov(\hmu_i, \mu_j) = L_{ij}$ for all $i, j$ (so $L = \tau^2 I$
+  is Theorem~\ref{thm:z}), where $\hmu_i$ have common mean $\mu = \mathrm E\,\mu_j$ and covariance $K \succ 0$. With $b$, $s^2$ the GLS weights and variance of \eqref{eq:gls} and
+  $g_j = K_{jj} - s^2$, we have $g_j = (e_j - b)^\top K(e_j - b)$ and, if $b \ne e_j$,
+  \[
+    E_j(z) = E_j(z_j) + g_j(z - z_j)^2, \qquad
+    z_j = \frac{L_{jj} - (Lb)_j}{K_{jj} - s^2}, \qquad
+    E_j(z_j) = s^2 + L_{jj} - 2(Lb)_j - \frac{(L_{jj} - (Lb)_j)^2}{g_j}.
+  \]
+\end{proposition}
+\begin{proof}
+  As in Theorem~\ref{thm:z}, $\Var\hmu_j = K_{jj}$, $\Var\hmu = s^2$ and $\cov(\hmu_j, \hmu) = (Kb)_j = s^2$, so
+  $\Var(\hmu_j - \hmu) = K_{jj} - s^2 = g_j$ and $\cov(\hmu_j - \hmu, \hmu) = 0$. Now $\cov(\hmu_j, \mu_j) = L_{jj}$ and
+  $\cov(\hmu, \mu_j) = \sum_ib_iL_{ij} = (Lb)_j$ ($L$ is symmetric), so Lemma~\ref{lem:vertex} with $A = \hmu_j$, $B = \hmu$,
+  $Y = \mu_j$ gives $z_j = (L_{jj} - (Lb)_j)/g_j$. Finally
+  $E_j(0) = \Var(\hmu - \mu_j) = s^2 - 2(Lb)_j + L_{jj}$ and $E_j(z_j) = E_j(0) - g_jz_j^2$.
+\end{proof}
+
+Correlated levels arise when cohorts share a group level or are crossed with another factor;
+the extensions that use this form change only $L$ and $K$.
 
 \subsection{Special cases}
 
@@ -1220,6 +1241,14 @@ $\hat\sigma_j^2 = \frac1{T-1}\sum_tw_{jt}(\mu_{jt} - \hmu_j)^2$. The count $n_{i
 number of periods the two cohorts share, less the two cohorts' shares of their own volume in
 them; replacing it by $|T_{ij}| - 2$ biases the estimator unless $T_i = T_j$.
 
+\emph{Notation for fitted models.} A hat marks an estimate computed from the data; the plug-in
+$\hat K = \hat N + \hat\tau^2I$ above is the raw one, and $\hat K^\theta = \hat N^\theta + \hat\tau^2_+I$
+(Proposition~\ref{prop:damped}) the repaired one that is used in place of $K$, giving
+$\hat b$, $\hat s^2$, $\hat z_j$ and $\hat c_j$ by the formulas of Sections~\ref{sec:weights}--\ref{sec:range}.
+Per pair $(i, j)$ there are three counts: the shared periods $T_{ij}$ (with $|T_{ij}|$ of them), the
+volume $S_{ij}$ they carry, and the effective count $n_{ij}$ that removes the bias; for equal histories
+these are $T$, $\sum_t\sqrt{w_{it}w_{jt}}$ and $T - 2$.
+
 \begin{theorem}[Unbiased estimators]\label{thm:est}
   Assume (M1)--(M3) with $\sigma_{jt}^2 = \sigma_j^2/w_{jt}$, nothing else, and $D_{ij} > 0$ whenever
   $T_{ij} \ne \emptyset$. Then $\mathrm E\,\hat N_{ij} = N_{ij}$ for all $i, j$ (the diagonal included),
@@ -1458,10 +1487,13 @@ Lemma~\ref{lem:vertex} (vertex form) &
   \ld{BlendMoments.variance_blend_sub} ($E(z) = \Var(zA + (1-z)B - Y)$ is the error variance $\mathtt{errVar}$ of six moments, for random variables with any means), \ld{BlendMoments.errVar_eq} (its vertex form), \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique},
   \ld{variance_blend_sub_of_variance_sub_eq_zero}, \ld{BlendMoments.errVar_eq_of_gap_eq_zero} (the case $g = 0$, for random variables) \\
 Theorem~\ref{thm:z} (the best factor) &
-  \ld{Core.gap_eq}, \ld{Core.bestZ_eq}, \ld{Core.levelMoments_bestZ_eq} (a level covariance $L$, Remark~\ref{rem:zreg}),
+  \ld{Core.gap_eq}, \ld{Core.bestZ_eq},
   \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$), \ld{Core.gap_nonneg}, \ld{Core.gap_eq_zero_iff} ($g_j = 0 \Leftrightarrow b = e_j$),
   \ld{Core.errVar_bestZ_eq} (the error at $z_j$, via \ld{BlendMoments.errVar_bestZ}); the optimality of $z_j$ is \ld{BlendMoments.bestZ_optimal} and \ld{BlendMoments.bestZ_unique};
   (iii) \ld{Core.portEst_of_glsWeight_eq_single}, \ld{Core.blend_of_glsWeight_eq_single} \\
+Proposition~\ref{prop:zL} (correlated levels) &
+  \ld{Core.levelMoments_gap_eq} ($g_j = K_{jj} - s^2$), \ld{Core.levelMoments_bestZ_eq} ($z_j$ for a level covariance $L$; the theorem is the case $L = \tau^2I$, \ld{Core.moments_eq_levelMoments}),
+  \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$), \ld{BlendMoments.errVar_bestZ} (the error at $z_j$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique} \\
 Corollary~\ref{cor:special}, no correlation &
   \ld{Core.Kinv_one_of_diag}, \ld{Core.b_of_diag}, \ld{Core.bestZ_of_diag} \\
 Corollary~\ref{cor:special}, equal covariances &
