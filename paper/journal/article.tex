@@ -1511,10 +1511,11 @@ Result & Lean declaration(s) \\
 \endhead
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:model}: the model}}\\
 Proposition~\ref{prop:K}, $K = L + N$, $K \succ 0$ &
-  \ld{Model.K_apply}, \ld{Model.K_posDef} (for the inverse-variance weights; the article allows any weights summing to one, and the proof uses only the sum);
-  for histories of different length \ld{Unequal.K_apply}, \ld{Unequal.K_posDef}.
-  $\cov(\hmu_i,\mu_j)=\tau^2\delta_{ij}$ for any weights is \ld{Unequal.Noise.cov_cohortLin_trueMean}.
-  $K \succeq \tau^2 I$ is paper only: it follows from \ld{Unequal.errCov_posSemidef} and \ld{Unequal.K_eq_errCov} ($K = N + \tau^2 I$) \\
+  for any weights summing to one: \ld{Model.Kw_eq_errCovW} ($K = N + \tau^2 I$), \ld{Model.Kw_apply},
+  \ld{Model.errCovW_posSemidef} ($N \succeq 0$), \ld{Model.Kw_sub_posSemidef} ($K \succeq \tau^2 I$), \ld{Model.Kw_posDef};
+  for the inverse-variance weights \ld{Model.K_apply}, \ld{Model.K_posDef}, and for histories of different length
+  \ld{Unequal.K_apply}, \ld{Unequal.K_posDef}.
+  $\cov(\hmu_i,\mu_j)=\tau^2\delta_{ij}$ for any weights is \ld{Unequal.Noise.cov_cohortLin_trueMean} \\
 \addlinespace
 \multicolumn{2}{@{}l}{\textit{Section~\ref{sec:weights}: weights}}\\
 Lemma~\ref{lem:invvar} (inverse-variance weights) &
@@ -1555,7 +1556,7 @@ Theorem~\ref{thm:two} (two cohorts) &
   (i) \ld{TwoCohorts.D_pos}, \ld{TwoCohorts.gls_two}; (ii) \ld{TwoCohorts.z1_eq};
   also \ld{TwoCohorts.b1_eq_one_iff} ($b = e_1 \Leftrightarrow \rho = \rho^*$), \ld{TwoCohorts.s2_eq}, \ld{TwoCohorts.s2_le}, \ld{TwoCohorts.s2_eq_iff};
   (iii) \ld{TwoCohorts.z1_mem_Ioc_iff}, \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff}.
-  The Lean statements of (ii) and (iii) assume $|\rho| < 1$ where needed (the article: $\rho \in [-1,1]$) \\
+  The Lean statements hold on $|\rho| \le 1$, as in the article (where needed; (iii) needs $\rho \le 1$ only) \\
 Proposition~\ref{prop:smooth} (smooth blend) &
   \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formulas for $c_1$ and $c_1 > 1$:
   \ld{TwoCohorts.blendWeight_eq}, \ld{TwoCohorts.one_lt_blendWeight_iff}). The last

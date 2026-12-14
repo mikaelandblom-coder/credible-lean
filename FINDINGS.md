@@ -2929,9 +2929,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    declarations. No contradiction was found; every difference is a part of the article's statement that no
    listed declaration covers, or a hypothesis that differs in form. Theorem statements are unchanged.
    (a) *Extra or different hypotheses in Lean:* ~~`Core.bestZ_of_equalCov` assumes `bⱼ ≠ 1` (the article derives it
-   from `J ≥ 2`)~~ (now `[Nontrivial J]`, via `Core.glsWeight_ne_single_of_equalCov`; 2026-12-13); `TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`; Thm 8.1 assumes a
-   nonvanishing denominator instead of `J ≥ 2`; `Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
-   weights while Prop 2.1 allows any `aⱼₜ` summing to 1; `BlendMoments.errVar_eq` is about six given numbers.
+   from `J ≥ 2`)~~ (now `[Nontrivial J]`, via `Core.glsWeight_ne_single_of_equalCov`; 2026-12-13); ~~`TwoCohorts` assumes `|ρ| < 1` where the article says `ρ ∈ [−1, 1]`~~ (now `|ρ| ≤ 1` in `gls_two`, `K_posDef`, `bestZ_eq`, `bestZ_mul_one_sub_b1`, `blendWeight_eq`, `one_lt_blendWeight_iff`; 2026-12-14); Thm 8.1 assumes a
+   nonvanishing denominator instead of `J ≥ 2`; ~~`Model.K_apply`/`K_posDef` fix the weights to the inverse-variance
+   weights while Prop 2.1 allows any `aⱼₜ` summing to 1~~ (now `Model.Kw`, `Kw_eq_errCovW`, `Kw_apply`, `Kw_posDef`; 2026-12-14); `BlendMoments.errVar_eq` is about six given numbers.
    (b) *Parts of an article statement not in Lean:* ~~the equality cases of Lemma 3.1 and Thm 3.2 and the
    identity `cᵀKc = s² + (c−b)ᵀK(c−b)`~~ (now `invVarWeight_unique`, `glsWeight_unique`, `glsWeight_excess`,
    with `invVarWeight_excess` for the identity in Lemma 3.1's proof; 2026-12-13); ~~`g = 0 ⇔ b = eⱼ` and the error value in Thm 4.2; the `s²` formula of
@@ -2949,8 +2949,8 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (c) *Different quantity, same value:* ~~Prop 9.2(i) is the covariance of the BF error with the ultimate in Lean,
    with the level in the article~~ (now also with the level, `Benktander.cov_bf_sub_level`; 2026-12-14); Prop 4.6 is the unlisted `Core.linMse_ignoreCorr_le_two_sided`, in quadratic-form
    bounds rather than eigenvalues.
-   (d) Prop 2.1: `K ⪰ τ²I` is not stated (one step from `Unequal.errCov_posSemidef`, `K_eq_errCov`); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
+   (d) Prop 2.1: ~~`K ⪰ τ²I` is not stated~~ (now `Model.Kw_sub_posSemidef`, any weights summing to 1; 2026-12-14); `cov(μ̂ᵢ, μⱼ) = τ²δᵢⱼ` for any weights is `Unequal.Noise.cov_cohortLin_trueMean`, not `Model.moments`.
    **Practice:** none; this concerns what the article may call machine-checked. **Known vs new:** n/a.
    **Not claimed:** that any of these statements is false; each is argued in the text and is a two-line
-   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); open are the
-   differences of form in (a), (c) and (d) (`|ρ| = 1` and the limit of Prop 5.2, the weights of Prop 2.1, `K ⪰ τ²I`).
+   consequence of listed declarations or has a Lean form since. Follow-up: (b) is done (2026-12-14); (a) and the Prop 2.1 part of (d) are done (2026-12-14); open are
+   Thm 8.1's denominator hypothesis and `BlendMoments.errVar_eq` in (a), the limit of Prop 5.2 (paper only), Prop 4.6 in (c) and the pointer for `cov(μ̂ᵢ, μⱼ)` in (d).

@@ -309,9 +309,8 @@ $K \succ 0$, and takes the results of this section as corollaries.
   A review of the journal article against its Lean declarations (AI, 2026-12-13; statement
   review in \texttt{paper/journal/statement-check.md}) found no contradiction, but parts of the
   article's statements that no listed declaration covers; the theorem statements are unchanged.
-  Differences of form: \texttt{TwoCohorts} assumes $|\rho| < 1$ where the article says $\rho \in [-1,1]$;
-  \texttt{Model.K\_apply} and \texttt{K\_posDef} fix the inverse-variance weights, while the article allows any
-  weights summing to one (the proof uses only that sum). Parts stated only in the article, each argued in
+  Differences of form: \texttt{TwoCohorts} now holds on $|\rho| \le 1$ as in the article, and Proposition 2.1 is stated for any
+  weights summing to one, with $K \succeq \tau^2 I$ (Lemma~\ref{lem:Kw_apply}, Theorem~\ref{thm:Kw_posDef}). Parts stated only in the article, each argued in
   its text (the equality cases of Lemma 3.1 and Theorem 3.2 and the identity $c^\top Kc = s^2 + (c-b)^\top K(c-b)$,
   $g = 0 \Leftrightarrow b = e_j$, the error value and part (iii) of Theorem 4.2, the case $g = 0$ of Lemma 4.1,
   and the $s^2$ formula and ``$J \ge 2 \Rightarrow b \ne e_j$'' of Corollary 4.3

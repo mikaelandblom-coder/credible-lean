@@ -12,6 +12,29 @@ open Finset Matrix
 
 namespace Credibility
 
+/-- Weighted sums of positive semidefinite matrices: if every `Nₜ ⪰ 0`, then
+`(Σₜ aᵢₜ aⱼₜ (Nₜ)ᵢⱼ)ᵢⱼ ⪰ 0` for any weights `a` (a sum of `DₜNₜDₜ`, `Dₜ = diag(a·ₜ)`). -/
+theorem posSemidef_weightedSum {J T : Type*} [Fintype J] [Fintype T]
+    (N : T → Matrix J J ℝ) (hN : ∀ t, (N t).PosSemidef) (a : J → T → ℝ) :
+    (of fun i j => ∑ t, a i t * a j t * N t i j).PosSemidef := by
+  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_
+  · ext i j
+    simp only [conjTranspose_apply, of_apply, star_trivial]
+    refine sum_congr rfl fun t _ => ?_
+    have := (hN t).1.apply i j
+    simp only [star_trivial] at this
+    rw [this]; ring
+  · have key : star x ⬝ᵥ ((of fun i j => ∑ t, a i t * a j t * N t i j) *ᵥ x)
+        = ∑ t, star (fun j => a j t * x j) ⬝ᵥ (N t *ᵥ fun j => a j t * x j) := by
+      simp only [dotProduct, mulVec, star_trivial, of_apply, mul_sum, sum_mul]
+      symm
+      rw [sum_comm]
+      refine sum_congr rfl fun i _ => ?_
+      rw [sum_comm]
+      exact sum_congr rfl fun j _ => sum_congr rfl fun t _ => by ring
+    rw [key]
+    exact sum_nonneg fun t _ => (hN t).dotProduct_mulVec_nonneg _
+
 namespace Model
 
 variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
@@ -26,6 +49,75 @@ noncomputable def σ2 (i j : J) : ℝ := ∑ t, M.a i t * M.a j t * M.σ i t * M
 /-- `Kᵢⱼ = cov(μ̂ᵢ, μ̂ⱼ) = Σₜₛ aᵢₜ aⱼₛ K̄ᵢⱼᵗˢ`, eq. (21). -/
 noncomputable def K : Matrix J J ℝ :=
   fun i j => ∑ t, ∑ s, M.a i t * M.a j s * M.obsCov i j t s
+
+
+/-- Prop 2.1 for any cohort weights: `Kᵢⱼ = cov(μ̂ᵢ, μ̂ⱼ)` for `μ̂ⱼ = Σₜ aⱼₜμⱼₜ`. -/
+noncomputable def Kw (a : J → T → ℝ) : Matrix J J ℝ :=
+  of fun i j => ∑ t, ∑ s, a i t * a j s * M.obsCov i j t s
+
+/-- Prop 2.1: `Nᵢⱼ = (Σₜ aᵢₜaⱼₜσᵢₜσⱼₜ) ρᵢⱼ`, `K` without the level variance. -/
+noncomputable def errCovW (a : J → T → ℝ) : Matrix J J ℝ :=
+  of fun i j => (∑ t, a i t * a j t * M.σ i t * M.σ j t) * M.ρ i j
+
+omit [Fintype J] in
+/-- `K = N + τ²I` for any cohort weights summing to one (Prop 2.1). -/
+theorem Kw_eq_errCovW {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) :
+    M.Kw a = M.errCovW a + M.τ2 • (1 : Matrix J J ℝ) := by
+  ext i j
+  simp only [Kw, errCovW, obsCov, of_apply, Matrix.add_apply, Matrix.smul_apply,
+    Matrix.one_apply, smul_eq_mul, mul_add, sum_add_distrib]
+  congr 1
+  · simp only [mul_ite, mul_one, mul_zero, sum_ite_eq, mem_univ, ite_true, sum_mul]
+    exact sum_congr rfl fun t _ => by ring
+  · split_ifs with h
+    · subst h
+      calc ∑ x, ∑ y, a i x * a i y * (M.τ2 * 1)
+          = (∑ x, a i x) * (∑ y, a i y) * M.τ2 := by
+            rw [sum_mul_sum, sum_mul]; simp_rw [sum_mul, mul_one]
+        _ = M.τ2 * 1 := by rw [ha i]; ring
+    · simp
+
+omit [Fintype J] in
+/-- Prop 2.1: `Kᵢⱼ = σ²ᵢⱼρᵢⱼ + τ²δᵢⱼ` with `σ²ᵢⱼ = Σₜ aᵢₜaⱼₜσᵢₜσⱼₜ`, any weights summing to one. -/
+theorem Kw_apply {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) (i j : J) :
+    M.Kw a i j = (∑ t, a i t * a j t * M.σ i t * M.σ j t) * M.ρ i j
+      + M.τ2 * (if i = j then 1 else 0) := by
+  rw [M.Kw_eq_errCovW ha]
+  simp [errCovW, Matrix.one_apply]
+
+/-- Prop 2.1: `N ⪰ 0` when `ρ ⪰ 0`, for any weights. -/
+theorem errCovW_posSemidef (a : J → T → ℝ) (hρ : (Matrix.of M.ρ).PosSemidef) :
+    (M.errCovW a).PosSemidef := by
+  have hN : ∀ t, (Matrix.of fun i j => M.σ i t * M.σ j t * M.ρ i j).PosSemidef := fun t => by
+    refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_
+    · ext i j
+      have := hρ.1.apply i j
+      simp only [conjTranspose_apply, of_apply, star_trivial] at this ⊢
+      rw [this]; ring
+    · convert hρ.dotProduct_mulVec_nonneg (fun j => M.σ j t * x j) using 1
+      simp only [dotProduct, mulVec, star_trivial, of_apply, mul_sum]
+      refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
+  have h := posSemidef_weightedSum _ hN a
+  convert h using 1
+  ext i j
+  simp only [errCovW, of_apply, sum_mul]
+  exact sum_congr rfl fun t _ => by ring
+
+/-- Prop 2.1: `K ⪰ τ²I`, for any weights summing to one, if `ρ ⪰ 0`. -/
+theorem Kw_sub_posSemidef {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
+    (hρ : (Matrix.of M.ρ).PosSemidef) : (M.Kw a - M.τ2 • (1 : Matrix J J ℝ)).PosSemidef := by
+  rw [M.Kw_eq_errCovW ha, add_sub_cancel_right]
+  exact M.errCovW_posSemidef a hρ
+
+/-- Prop 2.1: `K ≻ 0` for any weights summing to one, if `ρ ⪰ 0`. -/
+theorem Kw_posDef {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
+    (hρ : (Matrix.of M.ρ).PosSemidef) : (M.Kw a).PosDef := by
+  rw [M.Kw_eq_errCovW ha, add_comm]
+  exact (PosDef.one.smul M.τ2_pos).add_posSemidef (M.errCovW_posSemidef a hρ)
+
+omit [Fintype J] in
+/-- The thesis's `K` is `Kw` at the inverse-variance weights. -/
+theorem K_eq_Kw : M.K = M.Kw M.a := rfl
 
 end Model
 

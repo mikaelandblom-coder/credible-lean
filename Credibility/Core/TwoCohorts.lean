@@ -34,17 +34,17 @@ theorem D_pos (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1) :
   nlinarith [sq_nonneg (σ1 - σ2), mul_pos h1 h2, mul_nonneg (mul_pos h1 h2).le (sub_nonneg.2 hρ)]
 
 /-- The general GLS weights specialise to (31) and the `s²` display before it. -/
-theorem gls_two (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1) :
+theorem gls_two (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1) :
     glsWeight (K σ1 σ2 τ2 ρ) 0 = b1 σ1 σ2 τ2 ρ
       ∧ (invTotal (K σ1 σ2 τ2 ρ))⁻¹ = s2 σ1 σ2 τ2 ρ := by
-  have hD := (D_pos h1 h2 hτ (abs_lt.1 hρ).2.le).ne'
-  -- det K = (σ₁² + τ²)(σ₂² + τ²) - σ₁²σ₂²ρ² > 0 since ρ² < 1.
-  have hc : (σ1 * σ2 * ρ) ^ 2 < (σ1 * σ2) ^ 2 := by
-    have : ρ ^ 2 < 1 := by nlinarith [abs_lt.1 hρ]
-    rw [mul_pow]; exact mul_lt_of_lt_one_right (by positivity) this
+  have hD := (D_pos h1 h2 hτ (abs_le.1 hρ).2).ne'
+  -- det K = (σ₁² + τ²)(σ₂² + τ²) - σ₁²σ₂²ρ² > 0 since ρ² ≤ 1 and τ² > 0.
+  have hρ2 : ρ ^ 2 ≤ 1 := by nlinarith [abs_le.1 hρ]
   set det := (σ1 ^ 2 + τ2) * (σ2 ^ 2 + τ2) - σ1 ^ 2 * σ2 ^ 2 * ρ ^ 2 with hdet_def
   have hdet : det ≠ 0 := by
-    apply ne_of_gt; rw [hdet_def]; nlinarith [mul_pos h1 h2, sq_nonneg σ1, sq_nonneg σ2]
+    apply ne_of_gt; rw [hdet_def]
+    nlinarith [mul_pos h1 h2, mul_nonneg (sq_nonneg (σ1 * σ2)) (sub_nonneg.2 hρ2), mul_pos hτ hτ,
+      mul_pos hτ (pow_pos h1 2), mul_pos hτ (pow_pos h2 2)]
   have hinv : (K σ1 σ2 τ2 ρ)⁻¹ = det⁻¹ • !![σ2 ^ 2 + τ2, -(σ1 * σ2 * ρ); -(σ1 * σ2 * ρ), σ1 ^ 2 + τ2] := by
     rw [Matrix.inv_def, K, adjugate_fin_two_of, Matrix.det_fin_two_of, Ring.inverse_eq_inv]
     congr 2; rw [hdet_def]; ring
@@ -57,7 +57,7 @@ theorem gls_two (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1) :
   · rw [glsWeight, htot, hv, b1]; simp; field_simp
   · rw [htot, s2, ← hdet_def]; field_simp
 
-/-- Eq. (32) and the display before it. For `|ρ| < 1` this is the case `J = 2`
+/-- Eq. (32) and the display before it. For `|ρ| ≤ 1` this is the case `J = 2`
 of `Core.bestZ_of_equalCov` with `c = σ₁σ₂ρ`; it is proved directly since it is an
 algebraic identity that needs only `ρ ≤ 1`, not `K ≻ 0` (e.g. `ρ = -3`). -/
 theorem z1_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1)
@@ -98,10 +98,10 @@ theorem b1_eq_z (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : ρ ≤ 1)
   field_simp
   ring
 
-/-- For `|ρ| < 1` the two-cohort `K` is positive definite:
+/-- For `|ρ| ≤ 1` the two-cohort `K` is positive definite:
 `xᵀKx = τ²‖x‖² + a² + b² + 2ρab` with `a = σ₁x₁`, `b = σ₂x₂`. -/
-theorem K_posDef (hτ : 0 < τ2) (hρ : |ρ| < 1) : (K σ1 σ2 τ2 ρ).PosDef := by
-  obtain ⟨hρ1, hρ2⟩ := abs_lt.1 hρ
+theorem K_posDef (hτ : 0 < τ2) (hρ : |ρ| ≤ 1) : (K σ1 σ2 τ2 ρ).PosDef := by
+  obtain ⟨hρ1, hρ2⟩ := abs_le.1 hρ
   refine PosDef.of_dotProduct_mulVec_pos ?_ fun x hx => ?_
   · ext i j; fin_cases i <;> fin_cases j <;> simp [K, mul_comm]
   have hx' : 0 < x 0 ^ 2 + x 1 ^ 2 := by
@@ -116,25 +116,25 @@ theorem K_posDef (hτ : 0 < τ2) (hρ : |ρ| < 1) : (K σ1 σ2 τ2 ρ).PosDef :=
 
 /-- Eq. (32) is the general credibility factor (26) of `Core` for the two-cohort
 `K`, with `vᵢ = σᵢ²`: `Core.bestZ_eq`, `gls_two` and `z1_eq`. -/
-theorem bestZ_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+theorem bestZ_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1)
     (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
     (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
       = τ2 / (τ2 + σ1 ^ 2 - σ1 * σ2 * ρ) := by
   obtain ⟨hb, hs⟩ := gls_two h1 h2 hτ hρ
   rw [Core.bestZ_eq (K_posDef hτ hρ), hb, hs]
-  exact z1_eq h1 h2 hτ (abs_lt.1 hρ).2.le hsing
+  exact z1_eq h1 h2 hτ (abs_le.1 hρ).2 hsing
 
 /-- Finding 17: the blend is continuous through the singularity. Away from
 `ρ* = (τ² + σ₁²)/(σ₁σ₂)`, `z₁ (1 - b₁) = τ²/D`, so with the gap
 `μ̂₁ - μ̂ = (1 - b₁)(μ̂₁ - μ̂₂)` the best blend is
-`(b₁ + τ²/D) μ̂₁ + (b₂ - τ²/D) μ̂₂`, smooth in `ρ` on `|ρ| < 1`: the sign flip of
+`(b₁ + τ²/D) μ̂₁ + (b₂ - τ²/D) μ̂₂`, smooth in `ρ` on `|ρ| ≤ 1`: the sign flip of
 `z₁` at `ρ*` is matched by the sign flip of `1 - b₁`. -/
-theorem bestZ_mul_one_sub_b1 (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+theorem bestZ_mul_one_sub_b1 (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1)
     (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
     (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ * (1 - b1 σ1 σ2 τ2 ρ)
       = τ2 / D σ1 σ2 τ2 ρ := by
   -- `z₁ = τ²/A` and `1 - b₁ = A/D` with `A = τ² + σ₁² - σ₁σ₂ρ`.
-  have hD := (D_pos h1 h2 hτ (abs_lt.1 hρ).2.le).ne'
+  have hD := (D_pos h1 h2 hτ (abs_le.1 hρ).2).ne'
   rw [bestZ_eq h1 h2 hτ hρ hsing, b1]
   field_simp
   rw [D]; ring
@@ -254,14 +254,14 @@ theorem z1_mem_Ioc_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2)
 
 /-- Prop 5.2, the two formulas for `c₁ = b₁ + z₁(1 - b₁)`, the weight of `μ̂₁` in the
 best blend: `c₁ = (τ² + A₂)/D = 1 - σ₁(σ₁ - ρσ₂)/D`, `A₂ = τ² + σ₂² - σ₁σ₂ρ`. -/
-theorem blendWeight_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+theorem blendWeight_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1)
     (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
     b1 σ1 σ2 τ2 ρ + (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
         * (1 - b1 σ1 σ2 τ2 ρ)
       = (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ
     ∧ (τ2 + (τ2 + σ2 ^ 2 - σ1 * σ2 * ρ)) / D σ1 σ2 τ2 ρ
       = 1 - σ1 * (σ1 - ρ * σ2) / D σ1 σ2 τ2 ρ := by
-  have hD := (D_pos h1 h2 hτ (abs_lt.1 hρ).2.le).ne'
+  have hD := (D_pos h1 h2 hτ (abs_le.1 hρ).2).ne'
   refine ⟨?_, ?_⟩
   · rw [add_comm, bestZ_mul_one_sub_b1 h1 h2 hτ hρ hsing, b1]
     field_simp
@@ -270,11 +270,11 @@ theorem blendWeight_eq (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ|
     unfold D; ring
 
 /-- Prop 5.2, "`c₁ > 1` iff `σ₁ < ρσ₂`", whether or not `ρ < ρ*`. -/
-theorem one_lt_blendWeight_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| < 1)
+theorem one_lt_blendWeight_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (hτ : 0 < τ2) (hρ : |ρ| ≤ 1)
     (hsing : τ2 + σ1 ^ 2 - σ1 * σ2 * ρ ≠ 0) :
     1 < b1 σ1 σ2 τ2 ρ + (Core.moments (K σ1 σ2 τ2 ρ) τ2 ![σ1 ^ 2, σ2 ^ 2] 0).bestZ
         * (1 - b1 σ1 σ2 τ2 ρ) ↔ σ1 < ρ * σ2 := by
-  have hDpos := D_pos h1 h2 hτ (abs_lt.1 hρ).2.le
+  have hDpos := D_pos h1 h2 hτ (abs_le.1 hρ).2
   rw [(blendWeight_eq h1 h2 hτ hρ hsing).1.trans (blendWeight_eq h1 h2 hτ hρ hsing).2]
   have : σ1 * (σ1 - ρ * σ2) / D σ1 σ2 τ2 ρ < 0 ↔ σ1 * (σ1 - ρ * σ2) < 0 := by
     rw [div_lt_iff₀ hDpos, zero_mul]
@@ -341,7 +341,7 @@ theorem linMse_pseudoTrue_le (hτ : 0 < τ2) (hρ : |ρ| < 1)
           (Core.blupWeight (K σ1 σ2 τ2 ρ) (τ2 • 1) j) := by
   set c := σ1 * σ2 * ρ
   set K' : Matrix (Fin 2) (Fin 2) ℝ := diagonal fun i => (τ2 - c) + ![σ1 ^ 2, σ2 ^ 2] i
-  have hK := K_posDef (σ1 := σ1) (σ2 := σ2) hτ hρ
+  have hK := K_posDef (σ1 := σ1) (σ2 := σ2) hτ hρ.le
   have hK' : K'.PosDef := by
     rw [posDef_diagonal_iff]; intro i; fin_cases i
     · simpa [add_comm] using hk1

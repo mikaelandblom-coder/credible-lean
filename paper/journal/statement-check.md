@@ -134,6 +134,7 @@ which Appendix A does not list for §§3–8.
 - (iv): `singularity_reachable_iff` (`:160`) states `ρ* ≤ 1 ⇔ (1+κ₁)²/κ₁ ≤ κ₂` (`κ = σ²/τ²`),
   equivalent to the article's `τ²+σ₁² ≤ σ₁σ₂` (comment in the proof, not a declaration).
   "`z₁ > 1` needs `σ₁ < σ₂`": not stated (trivial).
+- **Update 2026-12-14:** `gls_two`, `K_posDef`, `bestZ_eq`, `bestZ_mul_one_sub_b1`, `blendWeight_eq`, `one_lt_blendWeight_iff` now assume `|ρ| ≤ 1`: `|ρ| = 1` is covered (the limit at `ρ*` stays paper only).
 - **Update 2026-12-13:** added `b1_eq_one_iff`, `s2_eq`, `s2_le`, `s2_eq_iff` (all `ρ ≤ 1`), `z1_mem_Ioc_iff`, `blendWeight_eq`, `one_lt_blendWeight_iff` (`|ρ| < 1`); `g₁ = A₁²/D` itself is only via `s2_eq`. Open: `|ρ| = 1`, the limit.
 - Prop 5.2 (before the update): only `z₁(1−b₁) = τ²/D` was in Lean. Not stated: `c₁ = (τ²+A₂)/D = 1 − σ₁(σ₁−ρσ₂)/D`,
   "`c₁ > 1 ⇔ σ₁ < ρσ₂`", and the limit (disclosed as paper only).
@@ -229,6 +230,7 @@ which Appendix A does not list for §§3–8.
   `Var ρₜ > 0` and means positive" is arithmetic, not stated.
 
 ### 1. (Opus) Prop 2.1 the matrix K — article-stronger (weights), same otherwise
+**Update 2026-12-14:** both differences of form below are closed: `Model.Kw` (any weights) with `Kw_eq_errCovW`, `Kw_apply`, `errCovW_posSemidef`, `Kw_sub_posSemidef` (`K ⪰ τ²I`), `Kw_posDef` (`Models/Model.lean`); `K_apply`/`K_posDef` remain the inverse-variance case.
 Checks the earlier notes in "### 1." above.
 - **Weights: the earlier note (a) is right.** `Model.a` (`Models/Model.lean:21`) is
   `invVarWeight` (eq. 23), `Unequal.a` (`Models/Unequal.lean:36`) inverse-variance on `Tⱼ`;

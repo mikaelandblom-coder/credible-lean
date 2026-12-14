@@ -43,29 +43,6 @@ open Finset Matrix
 
 namespace Credibility
 
-/-- Weighted sums of positive semidefinite matrices: if every `Nₜ ⪰ 0`, then
-`(Σₜ aᵢₜ aⱼₜ (Nₜ)ᵢⱼ)ᵢⱼ ⪰ 0` for any weights `a` (a sum of `DₜNₜDₜ`, `Dₜ = diag(a·ₜ)`). -/
-theorem posSemidef_weightedSum {J T : Type*} [Fintype J] [Fintype T]
-    (N : T → Matrix J J ℝ) (hN : ∀ t, (N t).PosSemidef) (a : J → T → ℝ) :
-    (of fun i j => ∑ t, a i t * a j t * N t i j).PosSemidef := by
-  refine PosSemidef.of_dotProduct_mulVec_nonneg ?_ fun x => ?_
-  · ext i j
-    simp only [conjTranspose_apply, of_apply, star_trivial]
-    refine sum_congr rfl fun t _ => ?_
-    have := (hN t).1.apply i j
-    simp only [star_trivial] at this
-    rw [this]; ring
-  · have key : star x ⬝ᵥ ((of fun i j => ∑ t, a i t * a j t * N t i j) *ᵥ x)
-        = ∑ t, star (fun j => a j t * x j) ⬝ᵥ (N t *ᵥ fun j => a j t * x j) := by
-      simp only [dotProduct, mulVec, star_trivial, of_apply, mul_sum, sum_mul]
-      symm
-      rw [sum_comm]
-      refine sum_congr rfl fun i _ => ?_
-      rw [sum_comm]
-      exact sum_congr rfl fun j _ => sum_congr rfl fun t _ => by ring
-    rw [key]
-    exact sum_nonneg fun t _ => (hN t).dotProduct_mulVec_nonneg _
-
 /-- One shock with loadings `λⱼ`: `C = λλᵀ ⪰ 0`. -/
 theorem posSemidef_loadings {J : Type*} [Fintype J] (l : J → ℝ) :
     (vecMulVec l l).PosSemidef := by

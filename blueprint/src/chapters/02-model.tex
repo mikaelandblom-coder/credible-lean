@@ -125,6 +125,43 @@ $\sigma_{jj}^2$ \eqth{19}, a special case of the following.
   $\ge 0$ and the second is $> 0$ for $x \ne 0$.
 \end{proof}
 
+\begin{definition}[$K$ for any cohort weights]\label{def:Kw}
+  \lean{Credibility.Model.Kw, Credibility.Model.errCovW, Credibility.Model.K_eq_Kw}
+  \leanok
+  \uses{def:K, def:obsCov}
+  For weights $a = (a_{jt})$, $K^a_{ij} = \sum_{t,s} a_{it}a_{js}\bar K_{ij}^{ts}$ is the covariance of
+  $\hmu_j = \sum_t a_{jt}\mu_{jt}$, and $N^a_{ij} = (\sum_t a_{it}a_{jt}\sigma_{it}\sigma_{jt})\rho_{ij}$.
+  The thesis's $K$ is $K^a$ at the inverse-variance weights.
+\end{definition}
+
+\begin{lemma}[Proposition 2.1 of the article: $K = N + \tau^2 I$ for any weights]\label{lem:Kw_apply}
+  \lean{Credibility.Model.Kw_eq_errCovW, Credibility.Model.Kw_apply}
+  \leanok
+  \uses{def:Kw}
+  If $\sum_t a_{jt} = 1$ for every $j$, then $K^a = N^a + \tau^2 I$, that is
+  $K^a_{ij} = (\sum_t a_{it}a_{jt}\sigma_{it}\sigma_{jt})\rho_{ij} + \tau^2\delta_{ij}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Split the double sum as in Lemma~\ref{lem:K_apply}; only $\sum_t a_{jt} = 1$ is used, not the
+  inverse-variance form of the weights.
+\end{proof}
+
+\begin{theorem}[Proposition 2.1 of the article: $K \succeq \tau^2 I$ for any weights]\label{thm:Kw_posDef}
+  \lean{Credibility.Model.errCovW_posSemidef, Credibility.Model.Kw_sub_posSemidef,
+    Credibility.Model.Kw_posDef}
+  \leanok
+  \uses{lem:Kw_apply, lem:posSemidef_weightedSum}
+  If $(\rho_{ij})$ is positive semidefinite, then $N^a \succeq 0$ for every $a$; if the weights of each
+  cohort sum to one, $K^a - \tau^2 I \succeq 0$, in particular $K^a$ is positive definite.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Kw_apply, lem:posSemidef_weightedSum}
+  $N^a = \sum_t D_t R_t D_t$ with $R_t = (\sigma_{it}\sigma_{jt}\rho_{ij})_{ij} \succeq 0$
+  (Lemma~\ref{lem:posSemidef_weightedSum}); then $K^a = N^a + \tau^2 I$ (Lemma~\ref{lem:Kw_apply}).
+\end{proof}
+
 \begin{remark}[Finding 1: positive \emph{semi}definite is not enough]\label{rem:posdef}
   \uses{lem:K_posDef}
   After \eqth{20} the thesis says ``since $K$ is a covariance matrix it is
