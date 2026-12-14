@@ -60,7 +60,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Brydon & Verrall | 2009 | §10be, §10bn | full text | no |
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | §10bk | full text | yes |
 | Butar & Lahiri | 2003 | §4 | abstract only | no |
-| Bühlmann and Straub | 1970 | §10ab, Bibliography | not read | yes |
+| Bühlmann, H. and Straub, E. | 1970 | §10ab, §10bw, Bibliography | not read | yes |
 | Bühlmann | 1974 | §7a, §10ao | full text | yes |
 | Bühlmann & Gisler | 1997 | §7, §7a, §10e | full text | no |
 | Bühlmann and Gisler | 2005 | §3, §7a, §8, §10c, §10h, §10q, §10y, §10ab, §10an, §10bf | full text | yes |
@@ -282,7 +282,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Moro | 2024 | §10ay | abstract only | no |
 | Morris | 1982 | §10l | not read | no |
 | Morris | 1983 | §10l | not read | no |
-| Morris | 2026 | §10l, §10au | abstract only | yes |
+| Morris | 2026 | §10l, §10bw, §10au | abstract only | yes |
 | Murphy | 1994 | §10bk, §10bm | full text | yes |
 | Najafabadi | 2025 | §10bp | abstract only | no |
 | Nelder & Verrall | 1997 | §10r | not read | yes |
