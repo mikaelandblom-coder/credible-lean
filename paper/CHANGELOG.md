@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-14
+- §1 table and §11 list: the price of the blend form is zero for two cohorts only away from the singularity $b = e_j$, where it is positive.
+
 ## 2026-12-13
 - §1.1: new paragraph "Who did what, and what was checked by hand": a statement on the use of AI (the author wrote the 2023 thesis and directed the rest; derivations, proofs, simulations and text since were produced with an AI assistant) and on what Lean, simulation and AI review each cover; formal statements and proofs not yet checked by hand. "What machine-checked means" now says Lean vouches for the Lean statement, not for its paraphrase.
 - §8.3: new paragraph "What the fit costs, and which fit to use" (Findings 108--111, S165, S166): a distribution-free standard error of a fitted $K$ (only the excess kurtosis enters); the plug-in's cross term for any linear covariance model, its Fay--Herriot case (Chen, Lahiri and Rao's $2g_4$) and the balanced year-shock closed form; the cross term belongs to the fit (ANOVA against REML, up to a factor of three at small cohorts); MINQUE at the true $K$ is best with zero fourth cumulants, no fit ranks first with heavy tails. Appendix A entry; two references.

@@ -4162,7 +4162,7 @@ is not a cost of the rates but of ignoring correlation in a total's risk.
   Ignoring correlation & Bühlmann--Straub against the best blend; at most
     $1/(1 - \rho^2)$ for two cohorts & \S\ref{sec:special}, \hb{res:ignoreCorr}{16} \\
   The blend form & The best blend against the best linear predictor;
-    zero for two cohorts & \S\ref{sec:blup}, \hb{res:blup}{27} \\
+    zero for two cohorts (away from the singularity) & \S\ref{sec:blup}, \hb{res:blup}{27} \\
   Balance & A common shift to the required level against no shift
     & \S\ref{sec:balance}, \hb{res:balanceCost}{42} \\
   Balancing by a shift & The common shift against the best balanced
@@ -4800,7 +4800,7 @@ Each term with a one-line meaning and the section that explains it.
     cohorts; a sharp bound for equal correlations and for damping.
     \S\ref{sec:special}.
   \item[Price of the blend.] The exact excess of the blend over the BLUP;
-    zero for two cohorts. \S\ref{sec:blup}.
+    zero for two cohorts away from the singularity, where it is positive. \S\ref{sec:blup}.
   \item[Recency weighting.] Weighting a cohort's own years by
     $\lambda^{\text{age}}$; a restricted predictor with an exact excess.
     \S\ref{sec:blup}.

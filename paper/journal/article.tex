@@ -52,13 +52,15 @@ correlated through their noise. We study the blend under such correlation from f
 moments only. Everything is read off $K$, the covariance matrix of the
 cohort estimates. (1)~For every positive definite $K$ we give the best credibility factor;
 B\"uhlmann--Straub is the diagonal case. The factor can exceed one or be negative, and is then
-still right: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$.
-We propose to report the own-data weight, the total weight of a cohort's own estimate in its blend,
-and prove that it stays within $\tau^2/\lambda_{\min}(K)$ of the portfolio weight. (2)~Compared
+still right: for two cohorts it exceeds one exactly when $\sigma_1 < \rho\,\sigma_2$, below a
+singularity past which it is negative.
+The own-data weight, the total weight of a cohort's own estimate in its blend,
+stays within $\tau^2/\lambda_{\min}(K)$ of the portfolio weight. (2)~Compared
 with the best linear unbiased predictor, the blend form loses exactly a quadratic form in $K$,
-zero if and only if the cohort has the same covariance with every other cohort; in a three-cohort
+zero if and only if the cohort has the same covariance with every other cohort (outside a
+singularity); in a three-cohort
 example about a third of the error is lost. (3)~A blend balances total claims for given volumes
-if and only if a simple proportionality holds, which explains the classical exposure balance;
+if and only if a simple proportionality holds;
 under correlation the best blend need not be balanced by any positive volume measure, and the
 common shift used for benchmarking loses at most the volume-weighted price of the blend form.
 We also bound the cost of ignoring the correlation, give unbiased estimators of $K$ for unequal
@@ -150,7 +152,8 @@ variance of $\hmu_j$, so that $K_{jj} = \tau^2 + v_j$.
     two rules put on the cohort estimates (Theorem~\ref{thm:price}). The
     price is zero if and only if cohort $j$ has the same covariance with every
     other cohort, which holds without correlation, for two cohorts, and when all
-    covariances are equal. Otherwise it can be large: in a three-cohort example
+    covariances are equal; at the singularity $b = e_j$, where every factor gives
+    the same blend, it is positive. Otherwise it can be large: in a three-cohort example
     with strong correlation and unequal noise the blend has $34\%$ more error
     than the BLUP for the most precise cohort (Section~\ref{sec:example}).
   \item \emph{Balance.} A blend reproduces total claims for the volumes $u$ if
@@ -943,13 +946,21 @@ so its error is $E_j(z) = \mse_j(\omega(z))$. The BLUP is characterized by a fir
 \begin{remark}[When is the price zero?]\label{rem:pricezero}
   The condition concerns row $j$ of $K$ only: cohort $j$ must covary equally with every other cohort.
   It holds (a)~without correlation ($K$ diagonal, $\gamma = 0$), where the blend is the
-  B\"uhlmann--Straub premium; (b)~for two cohorts, where there is only one other cohort, so that the
-  best two-cohort blend of Section~\ref{sec:range} is the BLUP; (c)~when all covariances are equal, the
+  B\"uhlmann--Straub premium; (b)~for two cohorts, where there is only one other cohort, so that for
+  $\rho \ne \rho^*$ the best two-cohort blend of Section~\ref{sec:range} is the BLUP; (c)~when all covariances are equal, the
   common shock of Corollary~\ref{cor:special}. Otherwise the price is positive and can differ between
   cohorts. Take $\tau^2 = 1$, $K = \bigl(\begin{smallmatrix} 2 & \frac12 & 0\\ \frac12 & 2 & 0\\ 0 & 0 & 2\end{smallmatrix}\bigr)$
   (Remark~\ref{rem:bz}): cohort~3 is uncorrelated with the others, its price is $0$, while cohorts 1
   and 2 (factor $\frac9{16}$) have best blends with error $0.7644$ against $0.7436$ for the BLUP, $2.8\%$ more. The price is an
   exact error, not an approximation, and is the same whatever the distribution.
+
+  The theorem excludes $b = e_j$, and there the price is always positive, even when row $j$ of $K$
+  is constant off the diagonal. Indeed $b = e_j$ means $Ke_j \propto \one$, so $K_{ij} = K_{jj}$ for all $i$,
+  and $\omega(z) = e_j$ for every $z$. The price is $0$ only if $e_j = d^*$, that is (Lemma~\ref{lem:blup})
+  only if $Ke_j - \tau^2e_j$ is constant; its entries are $K_{jj}$ for $i \ne j$ and $K_{jj} - \tau^2$ for $i = j$,
+  so this needs $\tau^2 = 0$. For two cohorts this is $\rho = \rho^*$, where the blend is $\hmu_1$ while the
+  BLUP still uses $\hmu_2$ (Proposition~\ref{prop:smooth}): with $\tau^2 = 0.1$, $\sigma_1^2 = 0.25$,
+  $\sigma_2^2 = 4$ and $K_{12} = 0.35$, $d^* \approx (1.027, -0.027)$.
 \end{remark}
 
 \begin{corollary}[Moving towards the BLUP]\label{cor:shrink}
@@ -998,7 +1009,10 @@ three means. We write $\sigma$ for the vector $(\sigma_i)$, $\sigma_i = \sqrt{v_
 \end{proof}
 
 \begin{remark}\label{rem:three}
-  For $\rho > 0$, $y_j < 0$: the BLUP subtracts part of the $\sigma$-weighted mean, in proportion to
+  The proposition assumes only $K \succ 0$. Within the model (Remark~\ref{rem:rhopsd}) the noise
+  correlation table must also be positive semidefinite, which for a common correlation means
+  $\rho \ge -1/(J - 1)$; since $K = \tau^2I + N$, $K$ can be positive definite for smaller $\rho$ too, and the
+  formula holds there as algebra. For $\rho > 0$, $y_j < 0$: the BLUP subtracts part of the $\sigma$-weighted mean, in proportion to
   $\zeta_j\sigma_j$, the exposure of cohort $j$ to the shared noise. When all noise levels agree the
   shared noise moves every cohort alike, the GLS mean $\hmu$ already removes it, and the blend is best
   (Theorem~\ref{thm:price}). The proposition says what the blend leaves out otherwise, with three
@@ -1486,7 +1500,7 @@ The excess is the price of the blend form, $\pi_j = (\omega - d^*)^\top K(\omega
     the BLUP's, within the bound $(\lambda_{\max} + \lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max}) = 3.77$ of
     Proposition~\ref{prop:ignore} for the correlation table $C$ with eigenvalues $2.6,\ 0.2,\ 0.2$.
 \end{itemize}
-By contrast the price is zero for two cohorts or equal covariances and $2.8\%$ in the weakly correlated example of
+By contrast the price is zero for two cohorts (away from $\rho^*$) or equal covariances and $2.8\%$ in the weakly correlated example of
 Remark~\ref{rem:pricezero}; the example shows that with strong correlation and unequal noise levels, as cohorts of very
 different size can show, it is far larger.
 
@@ -1500,7 +1514,7 @@ completely described, with no distributional assumption and for any number of co
     against and the noise is correlated (for two cohorts, $\sigma_1 < \rho\,\sigma_2$), and is then right; it is negative when the portfolio estimate puts more than the whole weight on the cohort.
     The own-data weight $c_j = b_j + z_j(1 - b_j)$ stays within $\tau^2/\lambda_{\min}(K)$ of $b_j$, and $z_j$ should not be clipped unless it lies in $[0, 1]$.
   \item \emph{Know the price of the blend form.} It is $(\omega - d^*)^\top K(\omega - d^*)$, zero exactly when the cohort covaries equally with every
-    other, and large for strongly correlated cohorts of unequal noise. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
+    other (away from the singularity $b = e_j$), and large for strongly correlated cohorts of unequal noise. Where it matters, a share $\theta$ of the way to the BLUP removes the fraction
     $1 - (1 - \theta)^2$ of it.
   \item \emph{Balance is a choice, not a property.} A blend balances for the volumes $u_j \propto b_j/(1 - z_j)$, which are the
     exposures for independent cohorts; if balance is demanded, the common shift is the correction to use, and its loss is bounded by the price.
