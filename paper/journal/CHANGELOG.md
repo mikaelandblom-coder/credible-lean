@@ -1,7 +1,7 @@
 # Changelog of the journal article
 
-What changed in `paper/journal/article.tex` (*Optimal credibility blending under correlated
-cohort noise: factor, efficiency and balance*), newest first. The article is **versioned**
+What changed in `paper/journal/article.tex` (*Bühlmann–Straub credibility with correlated
+cohorts: factor, efficiency and balance*), newest first. The article is **versioned**
 (owner, 2026-12-14): each posted revision has a fixed version line on its title page (version
 number, date, source commit; written by hand, not by CI) and an entry here. Posted copies
 (SSRN, later arXiv) are replaced or versioned from the same file; exact differences:
@@ -11,6 +11,13 @@ One line per change a reader would notice (a corrected claim, a new result, a ch
 statement on checks); typo fixes are not listed.
 
 ## Unreleased (after version 1)
+- Owner's decisions of 2026-12-15: new title (*Bühlmann–Straub credibility with correlated cohorts:
+  factor, efficiency and balance*); abstract rewritten for a plain-text read (practical hook first,
+  one formula, same three contributions); Appendix B (Lean declarations) moved to
+  `paper/journal/concordance.md`, linked from the introduction; the formalization paragraph cut
+  to two sentences; the AI statement keeps its disclosure and drops Lean detail; the conclusion
+  names the planned companion articles. Not yet built in a session (no TeX); CI step "Build the
+  journal article" checks it.
 - New Proposition 4.4: the best factor for correlated levels, $z_j = (L_{jj} - (Lb)_j)/(K_{jj} - s^2)$,
   promoted from a remark so that later articles can cite it; Appendix A lists its Lean declarations.
 - §8: a paragraph fixing the notation of the fitted model (raw and repaired $\hat K$, per-pair counts).

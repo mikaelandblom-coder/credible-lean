@@ -36,7 +36,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{example}[theorem]{Example}
 
-\title{Optimal credibility blending under correlated cohort noise:\\ factor, efficiency and balance}
+\title{B\"uhlmann--Straub credibility with correlated cohorts:\\ factor, efficiency and balance}
 \author{M.~Andblom\\Independent researcher\\[0.5ex]
   {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
 % Fixed version line (no CI-written file): change it by hand for each version, and add
@@ -50,24 +50,24 @@
 \maketitle
 
 \begin{abstract}
-Credibility theory prices a cohort by blending its own experience with that of the whole
-portfolio. B\"uhlmann--Straub theory assumes independent cohorts, but a storm, a hard winter or a
-burst of claims inflation moves all cohorts in the same period, so their estimates are correlated
-through their noise. We study the blend under such correlation from first and second moments
-only, through the covariance matrix $K$ of the cohort estimates, and make three contributions.
-(1)~For every positive definite $K$ we give the best credibility factor, with B\"uhlmann--Straub as
+A storm, a hard winter or a burst of claims inflation hits every cohort of a portfolio in the
+same period, so the estimates of the cohorts' risk levels are correlated. The classical
+B\"uhlmann--Straub blend of a cohort's own experience with the portfolio's assumes independent
+cohorts, and is then no longer the best one. We study the blend from first and second moments
+only, through the covariance matrix $K$ of the cohort estimates, and find three things.
+(1)~For every positive definite $K$ there is a best credibility factor, with B\"uhlmann--Straub as
 the diagonal case. It can exceed one or be negative and is then still right: for two cohorts it
 exceeds one when $\sigma_1 < \rho\,\sigma_2$, below a singularity past which it is negative. The
-total weight of a cohort's own estimate in its blend stays within $\tau^2/\lambda_{\min}(K)$ of its
-portfolio weight, and is the number to report. (2)~Against the best linear unbiased predictor
-the blend form loses exactly a quadratic form in $K$, zero if and only if the cohort has the same
-covariance with every other cohort (outside the singularity); in a three-cohort example the
-blend of the most precise cohort has a third more error. (3)~A blend balances total claims for given volumes if and only if a
-simple proportionality holds; under correlation the best blend need not be balanced by any
-positive volume measure, and the common shift used for benchmarking loses at most the volume-weighted
-price of the blend form. We also bound the cost of ignoring the correlation and give unbiased estimators of
-$K$. Every theorem, proposition, lemma and corollary is proved in Lean~4 (Appendix~A). Written
-with an AI assistant under the author's direction (statement at the end).
+number to report is the total weight of a cohort's own estimate in its blend, which stays close to
+its portfolio weight, within a bound set by the smallest eigenvalue of $K$. (2)~Against the best
+linear unbiased predictor the blend form loses exactly a quadratic form in $K$, zero if and only
+if the cohort has the same covariance with every other cohort; in a three-cohort example the
+blend of the most precise cohort has a third more error. (3)~A blend balances total claims for
+given volumes if and only if a simple proportionality holds; under correlation the best blend
+need not be balanced by any positive volume measure, and the common shift used for benchmarking
+loses at most the volume-weighted price of the blend form. We also bound the cost of ignoring the
+correlation and give unbiased estimators of $K$. Every result is also machine-checked in Lean~4.
+Written with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
 
 % ===========================================================================
@@ -222,21 +222,11 @@ full.
 \end{table}
 
 \paragraph{Formalization.}
-Every theorem, proposition, lemma and corollary in this article is also
-proved in the proof assistant Lean~4 (de Moura and Ullrich 2021) with the Mathlib
-library (The mathlib Community 2020); Appendix~\ref{app:lean} names the Lean
-declarations of each and says what is not in Lean (remarks and examples). Lean accepts a proof only if every step follows from the
-previous ones and the axioms, and a continuous-integration build rechecks all
-proofs on every change, including that no result counted as proved depends on
-an unfinished proof or on an axiom beyond Lean's standard three (propositional
-extensionality, choice and quotient soundness). The proofs written out in this
-article are informal versions of the Lean proofs. Lean guarantees that each
-proof is correct for its formal statement; whether a formal statement says what
-the text says is a separate check, discussed in the statement on the use of AI
-at the end. The source is public at
-\url{https://github.com/mikaelandblom-coder/credible-lean}, and the release
-cited here is archived at Zenodo (concept DOI 10.5281/zenodo.24054631). General
-lemmas the proofs needed are kept in that repository, stated as in Mathlib.
+Every theorem, proposition, lemma and corollary is also proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib
+(The mathlib Community 2020); the declarations are listed in the concordance at
+\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/concordance.md}.
+Lean guarantees each proof only for its formal statement; whether that statement says what the text says is a separate
+check, discussed in the statement on the use of AI at the end.
 
 \paragraph{Relation to earlier work by the author.}
 The model and the factor \eqref{eq:z} for one cohort structure come from the
@@ -260,7 +250,7 @@ factor and its special cases, and Section~\ref{sec:range} what happens when it
 leaves $[0, 1]$. Section~\ref{sec:blup} compares the blend with the BLUP,
 Section~\ref{sec:balance} treats balance, and Section~\ref{sec:estimation}
 estimation. Section~\ref{sec:example} works through one example by hand, and
-Section~\ref{sec:conclusion} concludes. All proofs are in the text; Appendix~\ref{app:lean} lists the Lean declarations.
+Section~\ref{sec:conclusion} concludes. All proofs are in the text; the Lean declarations are in the concordance named above.
 
 % ===========================================================================
 \section{The model and the matrix \texorpdfstring{$K$}{K}}\label{sec:model}
@@ -1398,6 +1388,7 @@ the subject of the companion paper (Andblom 2026), which also treats extensions 
 levels to several quantities per cohort, and claims reserving. On the four public data sets that paper uses, the correlation
 matters more for the risk of a portfolio total than for each cohort's rate: they do not show that modelling it improves the
 individual rates, and we do not claim it. Showing that on real data from a card portfolio, and immature years as pricing data, are left for later work.
+Two companion articles are planned: one on fitting correlated credibility (unbiased estimators for unequal histories, a repaired plug-in, and the exact excess error of fitting), and one on what aggregation costs (credibility from cells, and immature years as pricing data).
 
 % ===========================================================================
 \section*{Statement on the use of AI}
@@ -1412,9 +1403,8 @@ author's direction. The author takes full responsibility for the contents.
 Three kinds of check stand behind the article, and each covers something
 different.
 \begin{itemize}
-  \item \emph{Lean} checks that each proof is correct for its formal statement
-    (Lean~4 with Mathlib; the exact versions are in the cited release). It does
-    not check that a definition models what the words say.
+  \item \emph{Lean} checks that each proof is correct for its formal statement.
+    It does not check that a definition models what the words say.
   \item \emph{Computation}: the numbers of the example were recomputed from
     the formulas.
   \item \emph{AI review} by systems from other vendors (ChatGPT, Google) read
@@ -1426,7 +1416,7 @@ AI reviewer (Claude Opus, 13~December 2026); the statements added afterwards
 (Theorem~\ref{thm:c} and Propositions~\ref{prop:ignore}(c) and \ref{prop:clip}) were compared with their Lean declarations by a second AI pass (Claude Sonnet,
 14~December 2026). Neither found a contradiction. Both found parts of the article's statements (equality and
 uniqueness clauses, converses, edge values of $\rho$) that no Lean declaration then covered; these were
-added to Lean on 13 and 14~December 2026 and are listed in Appendix~\ref{app:lean}. No human has yet checked by hand that any of the
+added to Lean on 13 and 14~December 2026 and are listed in the concordance. No human has yet checked by hand that any of the
 formal Lean statements say what the article claims, and the author has not
 checked the proofs line by line. The author intends to check the following
 statements by hand first, and to update this statement and the version line when
@@ -1442,147 +1432,6 @@ finds that a Lean statement and the article's wording differ should trust Lean,
 and is asked to tell the author.
 
 % ===========================================================================
-\appendix
-\section{Lean declarations}\label{app:lean}
-
-Each numbered result of Sections~\ref{sec:model}--\ref{sec:estimation} is listed with the Lean declarations
-that prove it. All names lie in the namespace \texttt{Credibility} (which is omitted), in the repository
-\url{https://github.com/mikaelandblom-coder/credible-lean}; the theorems of the table are checked there by the
-continuous-integration build to be free of unfinished proofs and of axioms beyond the standard three.
-Release: \texttt{v4.0.0} (Zenodo concept DOI 10.5281/zenodo.24054631). The names were compared with the proof ledger of the repository (its
-blueprint) and checked to exist as completed declarations on 13~December 2026 (those added later, on 14~December). That a Lean statement says
-what the article's wording says has been compared by AI reviewers (the assistant that wrote the article, and a second pass by Claude Opus on 13~December 2026, and a pass over the later additions by Claude Sonnet on 14~December, which
-found parts of statements that no declaration then covered, such as equality cases and the
-converse of Corollary~\ref{cor:shift}; these have since been added and are listed below) and not checked by the author (see the statement on the
-use of AI). The Lean statements are often more general than those of the article (a matrix $K$ with the
-properties used, any target covariances $\ell$, any weights); \texttt{Core} is the layer that needs only a positive
-definite matrix $K$, \texttt{Model} and \texttt{Unequal} the models that supply it.
-
-\begingroup
-\small
-\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
-\toprule
-Result & Lean declaration(s) \\
-\midrule
-\endhead
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:model}: the model}}\\
-Proposition~\ref{prop:K}, $K = L + N$, $K \succ 0$ &
-  for any weights summing to one: \ld{Model.Kw_eq_errCovW} ($K = N + \tau^2 I$), \ld{Model.Kw_apply},
-  \ld{Model.errCovW_posSemidef} ($N \succeq 0$), \ld{Model.Kw_sub_posSemidef} ($K \succeq \tau^2 I$), \ld{Model.Kw_posDef};
-  for the inverse-variance weights \ld{Model.K_apply}, \ld{Model.K_posDef}, and for histories of different length
-  \ld{Unequal.K_apply}, \ld{Unequal.K_posDef}.
-  $\cov(\hmu_i,\mu_j)=\tau^2\delta_{ij}$ for any weights is \ld{Unequal.Noise.cov_cohortLin_trueMean} \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:weights}: weights}}\\
-Lemma~\ref{lem:invvar} (inverse-variance weights) &
-  \ld{invVarWeight_optimal}, \ld{invVarWeight_value}, \ld{invVarWeight_unique} (equality only for $d = a$),
-  \ld{invVarWeight_excess} (the identity in the proof) \\
-Theorem~\ref{thm:gls} (GLS weights) &
-  \ld{glsWeight_optimal}, \ld{glsWeight_value}, \ld{sum_glsWeight}, \ld{mulVec_glsWeight} ($Kb = s^2\one$), \ld{glsWeight_excess} ($d^\top Kd = s^2 + (d-b)^\top K(d-b)$),
-  \ld{glsWeight_unique} (equality only for $d = b$) \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:factor}: the best factor}}\\
-Lemma~\ref{lem:vertex} (vertex form) &
-  \ld{BlendMoments.variance_blend_sub} ($E(z) = \Var(zA + (1-z)B - Y)$ is the error variance $\mathtt{errVar}$ of six moments, for random variables with any means), \ld{BlendMoments.errVar_eq} (its vertex form), \ld{BlendMoments.errVar_bestZ} ($E(z^*) = E(0) - g z^{*2}$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique},
-  \ld{variance_blend_sub_of_variance_sub_eq_zero}, \ld{BlendMoments.errVar_eq_of_gap_eq_zero} (the case $g = 0$, for random variables) \\
-Theorem~\ref{thm:z} (the best factor) &
-  \ld{Core.gap_eq}, \ld{Core.bestZ_eq},
-  \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$), \ld{Core.gap_nonneg}, \ld{Core.gap_eq_zero_iff} ($g_j = 0 \Leftrightarrow b = e_j$),
-  \ld{Core.errVar_bestZ_eq} (the error at $z_j$, via \ld{BlendMoments.errVar_bestZ}); the optimality of $z_j$ is \ld{BlendMoments.bestZ_optimal} and \ld{BlendMoments.bestZ_unique};
-  (iii) \ld{Core.portEst_of_glsWeight_eq_single}, \ld{Core.blend_of_glsWeight_eq_single} \\
-Proposition~\ref{prop:zL} (correlated levels) &
-  \ld{Core.levelMoments_gap_eq} ($g_j = K_{jj} - s^2$), \ld{Core.levelMoments_bestZ_eq} ($z_j$ for a level covariance $L$; the theorem is the case $L = \tau^2I$, \ld{Core.moments_eq_levelMoments}),
-  \ld{Core.quadForm_single_sub_glsWeight} ($g_j = (e_j - b)^\top K(e_j - b)$), \ld{BlendMoments.errVar_bestZ} (the error at $z_j$), \ld{BlendMoments.bestZ_optimal}, \ld{BlendMoments.bestZ_unique} \\
-Corollary~\ref{cor:special}, no correlation &
-  \ld{Core.Kinv_one_of_diag}, \ld{Core.b_of_diag}, \ld{Core.bestZ_of_diag} \\
-Corollary~\ref{cor:special}, equal covariances &
-  \ld{Core.b_eq_of_equalCov}, \ld{Core.bestZ_of_equalCov}, \ld{Core.glsWeight_ne_single_of_equalCov} ($J \ge 2 \Rightarrow b \ne e_j$),
-  \ld{Core.invTotal_inv_of_equalCov} (the formula for $s^2$) \\
-Corollary~\ref{cor:special}, two cohorts &
-  \ld{TwoCohorts.gls_two}, \ld{TwoCohorts.z1_eq}, \ld{TwoCohorts.bestZ_eq}, \ld{TwoCohorts.b1_eq_z} \\
-Proposition~\ref{prop:converse} (three cohorts) &
-  \ld{Core.exists_shift_of_b_eq_z}, \ld{Core.equalCov_of_b_eq_z} \\
-Lemma~\ref{lem:blup} (BLUP) &
-  \ld{Core.blupWeight_optimal}, \ld{Core.sum_blupWeight}, \ld{Core.mulVec_blupWeight}, \ld{Core.predMse_eq_blupWeight_add} (the identity \eqref{eq:pyth}) \\
-Proposition~\ref{prop:ignore} (cost of ignoring correlation) &
-  (a) \ld{Core.linMse_ignoreCorr_le_two_sided} (the factor $(\lambda_{\max}+\lambda_{\min})^2/(4\lambda_{\min}\lambda_{\max})$, with $\lambda_{\min} = 1-\delta_-$ and $\lambda_{\max} = 1+\delta_+$ given as quadratic-form bounds on the noise correlation, equivalent to the eigenvalues by Rayleigh), \ld{Core.linMse_blupWeight_working_le} with \ld{Core.wielandt_aux} (the Wielandt step of the proof, stated for the two directions used there), and
-  \ld{Core.linMse_ignoreCorr_le} for the factor $1/(1-\delta^2)$;
-  (b) \ld{Core.linMse_noiseWorking_stated}, \ld{Core.linMse_ignoreCorr_stated_two_sided};
-  (c) \ld{Core.linMse_ignoreCorr_le_two_cohorts} (the case $J = 2$ of \ld{Core.linMse_ignoreCorr_le_of_offDiag}: the factor is $1/(1-r^2)$) \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:range}: when the factor leaves $[0,1]$}}\\
-Theorem~\ref{thm:two} (two cohorts) &
-  (i) \ld{TwoCohorts.D_pos}, \ld{TwoCohorts.gls_two}; (ii) \ld{TwoCohorts.z1_eq};
-  also \ld{TwoCohorts.b1_eq_one_iff} ($b = e_1 \Leftrightarrow \rho = \rho^*$), \ld{TwoCohorts.s2_eq}, \ld{TwoCohorts.s2_le}, \ld{TwoCohorts.s2_eq_iff};
-  (iii) \ld{TwoCohorts.z1_mem_Ioc_iff}, \ld{TwoCohorts.z1_gt_one_iff}, \ld{TwoCohorts.z1_neg_iff}; (iv) \ld{TwoCohorts.singularity_reachable_iff}.
-  The Lean statements hold on $|\rho| \le 1$, as in the article (where needed; (iii) needs $\rho \le 1$ only) \\
-Proposition~\ref{prop:smooth} (own-data weight through the singularity) &
-  \ld{TwoCohorts.bestZ_mul_one_sub_b1} ($z_1(1-b_1) = \tau^2/D$; the formulas for $c_1$ and $c_1 > 1$:
-  \ld{TwoCohorts.blendWeight_eq}, \ld{TwoCohorts.one_lt_blendWeight_iff}). The last
-  sentence: \ld{TwoCohorts.blupWeight_eq} (the BLUP weights $(c_1, 1 - c_1)$ for all $|\rho| \le 1$, $\rho^*$ included),
-  \ld{TwoCohorts.blendWeight_bestZ_eq_blupWeight} (the best blend is the BLUP for $\rho \ne \rho^*$),
-  \ld{TwoCohorts.not_exists_blendWeight_eq_blupWeight} (no blend is at $\rho^*$), and the limit,
-  \ld{TwoCohorts.tendsto_blendWeight_bestZ} \\
-Definition~\ref{def:own}, Theorem~\ref{thm:c} (own-data weight) &
-  \ld{Core.abs_bestZ_mul_norm_le}, \ld{Core.abs_bestZ_mul_one_sub_le}, and with eigenvalues
-  \ld{Core.abs_bestZ_mul_norm_le_eigenvalues}, \ld{Core.abs_bestZ_mul_one_sub_le_eigenvalues}; the lower bound
-  $c_j \ge b_j$ is \ld{Core.bestZ_mul_one_sub_nonneg} (from \ld{Core.bestZ_eq} and \ld{Core.gap_nonneg}) \\
-Example~\ref{ex:neg} &
-  numerical; no declaration \\
-Proposition~\ref{prop:clip} (clipping) &
-  \ld{BlendMoments.errVar_clipZ_le_iff}, \ld{BlendMoments.errVar_clipZ_bestZ}, \ld{BlendMoments.errVar_clipZ_le};
-  the last sentence (a factor in $(1,2z_j-1)$) is \ld{BlendMoments.errVar_lt_errVar_clipZ_of_one_lt}, and for $z_j<0$ \ld{BlendMoments.errVar_lt_errVar_clipZ_of_lt_zero} \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:blup}: the price of the blend form}}\\
-Lemma~\ref{lem:constant} (constant residual) &
-  \ld{Core.blupWeight_unique}, \ld{Core.mulVec_blupWeight} \\
-Theorem~\ref{thm:price} (price of the blend) &
-  \ld{Core.errVar_eq_blupWeight_add}, \ld{Core.blendWeight_eq_blupWeight_iff},
-  \ld{Core.exists_blendWeight_eq_blupWeight_iff}, \ld{Core.blendWeight_eq_blupWeight_of_equalCol},
-  \ld{Core.blendWeight_ne_blupWeight_of_glsWeight_eq_single} (Remark~\ref{rem:pricezero}: the price is positive at $b = e_j$) \\
-Corollary~\ref{cor:shrink} (towards the BLUP) &
-  \ld{Core.linMse_add_smul_blupWeight_sub} \\
-Proposition~\ref{prop:three} (three-term BLUP) &
-  \ld{Core.blupWeight_diag_add_rankOne}, \ld{Core.one_add_mul_pos_of_posDef}, \ld{Core.blupWeight_equicorr},
-  \ld{Core.loadWeight_eq_glsWeight_of_const} (equal $\sigma_i$) \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:balance}: balance}}\\
-Definition~\ref{def:balanced}, Theorem~\ref{thm:balance} &
-  \ld{Core.Balanced}, \ld{Core.sum_mul_sub_blend}, \ld{Core.balanced_iff} \\
-Corollary~\ref{cor:balance-diag} &
-  \ld{Core.balanced_iff_of_diag}; the classical balance of B\"uhlmann--Straub \ld{bs_balance} \\
-Theorem~\ref{thm:correction} (best correction) &
-  \ld{Core.imbalanceWeight}, \ld{Core.imbalanceCov}, \ld{Core.correctionLoss}, \ld{Core.bestCorrectionC},
-  \ld{Core.sum_imbalanceWeight}, \ld{Core.sum_mul_bestCorrectionC}, \ld{Core.bestCorrection_optimal}; the identity
-  \ld{Core.correctionLoss_eq_bestCorrection_add}, uniqueness \ld{Core.bestCorrection_unique} \\
-Corollary~\ref{cor:shift} (common shift) &
-  \ld{Core.commonShift_excess} (the exact excess), \ld{Core.commonShift_optimal_iff} (the ``if and only if''; the ``if'' half is
-  \ld{Core.commonShift_optimal}), \ld{Core.imbalanceCov_of_diag} ($\psi_j = 0$ without correlation) \\
-Theorem~\ref{thm:shift} (shift against the price) &
-  \ld{Core.commonShift_le_add}, \ld{Core.imbalanceCov_eq_blendPrice_cov}, \ld{Core.sq_dotProduct_mulVec_le},
-  \ld{Core.commonShift_le_add_blendPrice} \\
-\addlinespace
-\multicolumn{2}{@{}l}{\textit{Section~\ref{sec:estimation}: estimation}}\\
-Theorem~\ref{thm:est} (unbiased estimators) &
-  \ld{Unequal.unbiased_dev}, \ld{Unequal.sigRhoHat_unbiasedMean}, \ld{Unequal.cHat_unbiasedMean},
-  \ld{Unequal.tauHat_unbiasedMean}, \ld{Unequal.KHat_unbiasedMean}; the count and the denominators
-  \ld{Unequal.count_self}, \ld{Unequal.den_pos_of_two_le}, \ld{Unequal.den_of_overlap_singleton};
-  the diagonal \ld{Unequal.sigRhoHat_self}; equal histories \ld{Model.unbiased_dev}, \ld{Model.sigRhoHat_self}.
-  The Lean statements for $\hat\tau^2$ and $\hat K$ take $J \ge 2$; the denominator is positive if and only if $J \ge 2$
-  (\ld{Unequal.wall_sub_pos_iff}). For equal histories $D_{ij} > 0$ if and only if $T \ge 2$ (\ld{Model.toUnequal_den_pos_iff}),
-  and $D_{ij} = 0$ for $T = 1$ (\ld{Model.toUnequal_den_eq_zero}) \\
-Proposition~\ref{prop:damped} (damping) &
-  \ld{posDef_shrinkOffDiag}, and for the plug-in model \ld{Unequal.dampedK_posDef} \\
-\addlinespace
-\bottomrule
-\end{longtable}
-\endgroup
-
-\paragraph{What is not in the ledger.}
-Remarks and examples (numbers recomputed from the formulas) are not
-formalized.
-
 % ===========================================================================
 \section*{References}
 \begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}

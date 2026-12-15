@@ -25,14 +25,10 @@ paper `paper/paper.tex` (sections named below). Source: `paper/journal/article.t
 
 ## Title
 
-Chosen (owner, 2026-12-14, after review 1): *Optimal credibility blending under correlated cohort noise: factor, efficiency and balance.* Earlier candidates:
+Chosen (owner, 2026-12-15): *Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance.* It replaces the title of 2026-12-14 (*Optimal credibility blending under correlated cohort noise: factor, efficiency and balance*): the Bühlmann–Straub name is what an actuary searches for. Later articles in the series share the prefix (`paper/journal/SERIES.md`). Earlier candidates:
 
 1. *Optimal credibility blending under correlated cohort errors* (the reviewer's).
 2. *The credibility factor under correlated noise: range, price and balance.*
-3. *Bühlmann–Straub credibility with correlated cohorts.*
-
-Recommendation: 2 (names the three contributions; "cohort errors" in 1 reads as
-model misspecification). The draft uses 2 until the owner decides.
 
 ## Outline (pages approximate)
 
@@ -147,3 +143,4 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
    *2026-12-14, owner's decisions on review 1:* (b) §9 moved out, kept as written in `paper/journal/next/immature-years.tex` for a later article (intro, outline, conclusion, Appendix A, AI statement and the Mack reference updated; the article now has §9 Example, §10 Conclusion); (d) abstract rewritten around three contributions (1745 characters); (c) the owner will hand-check statement groups 5, 8, 10, 11, 12 before publishing; (a) the Lean lemma is the owner's separate chat; (e) title: the reviewer's, chosen by the owner. Ready for review 2.
    *2026-12-14, review 2 (Google Deep Review) triaged and applied:* `paper/reviews/2026-12-14-deep-review-article.md` (two-stage scope after Lemma 3.1, Remark 4.9 direction, Prop 8.2 `ẑ_j` defined iff `b̂ ≠ e_j`, takeaways, stale AI-statement text). Still open: the owner's hand check of groups 5, 8, 10, 11, 12; ~~Bühlmann–Straub page numbers to confirm~~ **confirmed 2026-12-14** (vol. 70, pp. 111–133, from two open reference lists; `studies/literature.md` §10bw); tag `v4.0.0`; arXiv.
    *2026-12-14, SSRN decision applied (Default chat, docs only):* title page of `article.tex` carries the working-paper label, version line (version 1; commit named after the commit) and the invitation to comment (issue tracker); the AI statement says no statement is yet checked by hand and names the five groups to be checked first; `paper/journal/SSRN.md` and `paper/journal/CHANGELOG.md` new; "frozen" changed to "versioned" here and in `paper/ARXIV.md`. Open: build check on `main` (CI), the owner's SSRN account, upload and the form items marked "to check on ssrn.com".
+   *2026-12-15, owner's decisions applied (Default chat):* new title; abstract rewritten for a plain-text read; Appendix B (Lean table) moved to `paper/journal/concordance.md`; formalization paragraph cut; conclusion names the planned articles; citing and cadence in `SSRN.md` §3b. Not built in the session (no TeX): check the CI step "Build the journal article" after the push, and the section numbers in `concordance.md` against the PDF.

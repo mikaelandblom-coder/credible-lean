@@ -64,7 +64,7 @@ except the `\url`s to the repository.
 ## 3. Metadata for the form
 
 Field names as SSRN's form is remembered; *each to check on ssrn.com*.
-- **Title:** Optimal credibility blending under correlated cohort noise: factor, efficiency and balance
+- **Title:** Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance (owner, 2026-12-15)
 - **Author:** M. Andblom; the form wants name, affiliation and **email address** of every author
   *(flyer)*: use an address that stays valid. Affiliation "Independent researcher" (see §2b; *whether it wants a full first name: to check*). No AI as author.
 - **Needed, all in English** *(flyer)*: title, date the paper was written, abstract; plus
@@ -77,17 +77,17 @@ Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Document type / series:** working paper (*SSRN's wording and any subject-network
   ("eJournal") choice: to check*). Suitable networks to look for: insurance, actuarial science,
   risk management.
-- **Abstract** (plain text, 1720 characters; *SSRN's limit: to check*); the AI disclosure goes
+- **Abstract** (plain text, 1676 characters; *SSRN's limit: to check*); the AI disclosure goes
   with it, see §2b:
 
-> Credibility theory prices a cohort by blending its own experience with that of the whole portfolio. Bühlmann-Straub theory assumes independent cohorts, but a storm, a hard winter or a burst of claims inflation moves all cohorts in the same period, so their estimates are correlated through their noise. We study the blend under such correlation from first and second moments only, through the covariance matrix K of the cohort estimates, and make three contributions. (1) For every positive definite K we give the best credibility factor, with Bühlmann-Straub as the diagonal case. It can exceed one or be negative and is then still right: for two cohorts it exceeds one when sigma_1 < rho*sigma_2, below a singularity past which it is negative. The total weight of a cohort's own estimate in its blend stays within tau^2/lambda_min(K) of its portfolio weight, and is the number to report. (2) Against the best linear unbiased predictor the blend form loses exactly a quadratic form in K, zero if and only if the cohort has the same covariance with every other cohort (outside the singularity); in a three-cohort example the blend of the most precise cohort has a third more error. (3) A blend balances total claims for given volumes if and only if a simple proportionality holds; under correlation the best blend need not be balanced by any positive volume measure, and the common shift used for benchmarking loses at most the volume-weighted price of the blend form. We also bound the cost of ignoring the correlation and give unbiased estimators of K. Every theorem, proposition, lemma and corollary is proved in Lean 4 (Appendix A). Written with an AI assistant under the author's direction (statement at the end).
+> A storm, a hard winter or a burst of claims inflation hits every cohort of a portfolio in the same period, so the estimates of the cohorts' risk levels are correlated. The classical Bühlmann-Straub blend of a cohort's own experience with the portfolio's assumes independent cohorts, and is then no longer the best one. We study the blend from first and second moments only, through the covariance matrix K of the cohort estimates, and find three things. (1) For every positive definite K there is a best credibility factor, with Bühlmann-Straub as the diagonal case. It can exceed one or be negative and is then still right: for two cohorts it exceeds one when sigma_1 < rho*sigma_2, below a singularity past which it is negative. The number to report is the total weight of a cohort's own estimate in its blend, which stays close to its portfolio weight, within a bound set by the smallest eigenvalue of K. (2) Against the best linear unbiased predictor the blend form loses exactly a quadratic form in K, zero if and only if the cohort has the same covariance with every other cohort; in a three-cohort example the blend of the most precise cohort has a third more error. (3) A blend balances total claims for given volumes if and only if a simple proportionality holds; under correlation the best blend need not be balanced by any positive volume measure, and the common shift used for benchmarking loses at most the volume-weighted price of the blend form. We also bound the cost of ignoring the correlation and give unbiased estimators of K. Every result is also machine-checked in Lean 4. Written with an AI assistant under the author's direction (statement at the end).
 
-  (Derived from the article's abstract on 2026-12-14; regenerate it if the abstract changes. For
+  (Derived from the article's abstract on 2026-12-15 (rewritten for an emailed plain-text read: practical hook first, one formula); regenerate it if the abstract changes. For
   a working paper, consider adding "Working paper, comments welcome; the statements are not yet
   checked by hand (see the statement on the use of AI)." as a last sentence, if the length allows.)
 - **Keywords** (SSRN asks for a few, comma-separated; *the count limit: to check*):
   credibility theory; Bühlmann-Straub; correlated risks; best linear unbiased predictor;
-  generalized least squares; insurance pricing; experience rating; Lean 4.
+  generalized least squares; insurance pricing; experience rating.
 - **JEL codes** (*whether SSRN's form asks for them: to check; the flyer does not mention
   keywords or JEL*). Code names confirmed in the AEA guide *(JEL guide)*: **G22** Insurance;
   Insurance Companies (the main one); **C11** Bayesian Analysis: General (credibility is
@@ -101,6 +101,17 @@ Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - **Licence / copyright:** the owner's choice (CC BY 4.0 is the usual one for arXiv, see
   `paper/ARXIV.md` §3); SSRN's terms of use and what licence the upload grants: *to check on
   ssrn.com* (terms not read).
+
+## 3b. How the article and the paper are cited, and the cadence (owner, 2026-12-15)
+
+- The **article** is cited by its **SSRN DOI** (assigned when the abstract page goes live; put it
+  in `CHANGELOG.md` and the README then, see §5). The **paper** (`paper/paper.tex`) is cited by
+  its **Zenodo concept DOI** 10.5281/zenodo.24054631, as the article's reference list does.
+- **No separate Zenodo record for the article**: one DOI per document, and the article's
+  versions are replaced on SSRN (§4).
+- **Cadence:** one article per one to two months (series plan: `paper/journal/SERIES.md`).
+- The Lean concordance that used to be the article's Appendix A is `paper/journal/concordance.md`,
+  linked from the article by its URL on `main`; it is not uploaded to SSRN.
 
 ## 4. Revisions
 
