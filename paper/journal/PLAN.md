@@ -101,6 +101,9 @@ choosing cohorts; the four data sets (one sentence with the caveat); studies and
   of statement groups 5, 8, 10, 11, 12 (step 8). "Frozen" became "versioned": each revision gets
   a fixed version line (version, date, commit) and an entry in `paper/journal/CHANGELOG.md`
   (newest first). Order of work: `paper/ARXIV.md` §6.
+- **No hand-check promise (owner, 2026-12-16).** The owner read the whole article and annotated it
+  (`paper/reviews/2026-12-16-owner-article-review.md`) but does not promise a line-by-line hand
+  check; the AI statement no longer names one. Whether arXiv still waits for one (step 8) is open.
 - **Title:** option 2 above, unless the content changes significantly.
 - **Data:** none. A later version may add real card data from the future master thesis.
 

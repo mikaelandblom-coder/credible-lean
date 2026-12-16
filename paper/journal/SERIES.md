@@ -19,6 +19,27 @@ is still to be done; the lines below are from the paper's section list and the e
 | 5 | Correlated credibility on four public data sets | What correlation changes on Hachemeister, workers' compensation, Wisconsin, US crop: portfolio-total risk more than individual rates | §9 "Four public data sets" | Not started; the honest negative result (paper §9) is the message |
 | 6 | (optional) A formalized credibility theory in Lean 4 | How the theory was formalized, what Lean caught (thesis gaps, Findings) | Blueprint, `FINDINGS.md`, paper §1.1 | Optional; venue would be a formalization or CS audience |
 
+## Lessons from the owner's read of article 1 (2026-12-16)
+
+Gaps the owner found in article 1 (`paper/reviews/2026-12-16-owner-article-review.md`); later
+articles must not bring them back.
+
+- **Say which noise model.** Article 1 states its estimators under (M2), fixed `ρᵢⱼ` with `σ²/w`,
+  where the noise covariance falls with volume. A common shock does not (Finding 23). Article 2 is
+  about estimators, so it must either use the shock model's estimators (`Shock.lean`,
+  Finding 23) or say plainly that (M2) is assumed and that with changing volumes it misweights
+  the periods. Never read a result as "a large cohort does X" unless it holds under both models.
+- **Compare like with like.** A cost of Bühlmann–Straub must say whether its parameters are true
+  or fitted with its own estimators (Findings 49, 50); a fitted model against a true-parameter one
+  is not a fair comparison.
+- **Name both sides of every comparison.** "Loses", "costs", "price": against which rule, in
+  which error (excess MSE). Define them once, in words, in the introduction.
+- **Best vs simple.** When a theorem gives the best rule and the text recommends a simpler one,
+  say both, and why the simple one (robust, needs less of `K`, bounded excess).
+- **Readable before the article.** Abstract and contributions in words; no symbol before it is
+  defined; no jargon from a neighbouring field (benchmarking) without a gloss.
+- **No promises of hand checks**, and keep the AI statement short.
+
 ## Suggested order
 
 1 now. Then 3 (it closes the most visible scope gap of 1, and half of it exists). Then 2 (the
