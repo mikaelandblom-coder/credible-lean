@@ -88,3 +88,21 @@ they were computed by hand from the source on 2026-12-15, so check them against 
 |---|---|
 | Theorem 8.1 (unbiased estimators) | `Unequal.unbiased_dev`, `Unequal.sigRhoHat_unbiasedMean`, `Unequal.cHat_unbiasedMean`, `Unequal.tauHat_unbiasedMean`, `Unequal.KHat_unbiasedMean`; the count and the denominators `Unequal.count_self`, `Unequal.den_pos_of_two_le`, `Unequal.den_of_overlap_singleton`; the diagonal `Unequal.sigRhoHat_self`; equal histories `Model.unbiased_dev`, `Model.sigRhoHat_self`. The Lean statements for $\hat\tau^2$ and $\hat K$ take $J ≥ 2$; the denominator is positive if and only if $J ≥ 2$ (`Unequal.wall_sub_pos_iff`). For equal histories $D_{ij} > 0$ if and only if $T ≥ 2$ (`Model.toUnequal_den_pos_iff`), and $D_{ij} = 0$ for $T = 1$ (`Model.toUnequal_den_eq_zero`) |
 | Proposition 8.2 (damping) | `posDef_shrinkOffDiag`, and for the plug-in model `Unequal.dampedK_posDef` |
+
+## Remarks and paragraphs with Lean support
+
+Remarks are not numbered results, so the article does not claim Lean for them. Where a remark rests
+on a proved declaration, it is listed here (added 2026-12-16, after the owner's read,
+`paper/reviews/2026-12-16-owner-article-review.md`). "Not in Lean" marks what is derivation or
+numerics only.
+
+| Place in the article | Lean declaration(s), or what is not in Lean |
+|---|---|
+| Contributions: errors are averages over cohorts | `Core.integral_sq_blend_given_level`, `Core.integral_sq_blend_given_level_ratio` (ratio `z + (1 − z)ξ²`, Bühlmann–Straub base model) |
+| Remark 2.4: a common shock gives a `K` of the same kind | `Shock.K_apply`, `Shock.K_posDef`, `Shock.bestZ_eq`, `Shock.crossHat_unbiasedMean`; equal covariances then fall under Corollary 4.5 |
+| Remark 2.4: equal covariances need nearly equal volumes under (M2) | `CommonCov.avgCov_gt_iff`, `CommonCov.avgCov_le_of_ratio_le`, `CommonCov.avgCov_gt_of_dominant`, `CommonCov.exists_bigZ` |
+| Remark 2.4: two cohorts under a shock with loadings, condition for `z₁ > 1` | Not in Lean (derivation in the review file); queued |
+| Remark 4.10: fitted Bühlmann–Straub | `Model.tauHatBS_unbiased_corr` (bias of `τ̂²`), `TwoCohorts.linMse_pseudoTrue_le` (two cohorts, `1/(1 − ρ²)`), `Core.blupWeight_shift_self_le`, `Core.linMse_shift_diagonal_le` (equal covariances); three or more cohorts exceeding part (a): numerical only |
+| §5.2: the rate as `cⱼ` against the rest of the portfolio | Not in Lean (one line of algebra); queued |
+| After Proposition 5.7: weights `b ≥ 0` do not remove negative factors | `Core.bestZ_nonneg_of_nnGLS`, `Core.bestZ_neg_iff_of_nnGLS` |
+| After Corollary 6.4: the plug-in BLUP can lose to the plug-in blend | `Core.blupWeight_sub_eq`, `Core.blendWeight_sub_eq` (exact weight errors on a fitted `K`); that neither ordering holds is numerical (companion paper) |
