@@ -2991,3 +2991,27 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    update. New here: the exact identity in the cell model for any `G` with the prior a correlated BLUP, and the
    loss of plain BF. **Not claimed:** anything about reserves' standard errors (article §9 keeps reserving out),
    an estimated pattern (Prop 9.3), a calendar effect in the cells (it leaves Prop 9.1's setting).
+
+114. **Two cohorts under a shock with loadings: the factor exceeds one exactly when the shared noise is above the
+   cohort's own noise, which needs the cohort hit less by the shock than the other; equal loadings keep every
+   factor in `(0, 1)` (article Remark 2.4; sharpens Finding 23).** Lean: `TwoCohorts.one_lt_bestZ_iff`
+   (any positive definite `2 × 2` `K`), `Shock.one_lt_bestZ_iff`, `Shock.errCov_lt_K_iff_loadings`,
+   `Shock.bestZ_mem_Ioo_of_equal_loadings`, `Shock.errCov_unif`; and `Core.blend_eq_ownWeight` (the article's §5.2 rate as
+   `cⱼ` against the rest of the portfolio) (2026-12-16; part A; from the owner's read of the article,
+   `paper/reviews/2026-12-16-owner-article-review.md` item 1; → 23, 3).
+   *Setting.* Finding 23's model: shock `C = λλᵀc`, process noise `sⱼ²/Wⱼ` with constant volumes `Wⱼ`, period weights
+   `1/n`. Then `Kᵢⱼ = λᵢλⱼc/n` for `i ≠ j` and `vⱼ = Σⱼⱼ = (λⱼ²c + sⱼ²/Wⱼ)/n` (`Shock.errCov_unif`).
+   *(i) Any `K ≻ 0`, two cohorts (proved).* `z₁ > 1` iff `v₁ < K₁₂ < τ² + v₁`: the covariance of the two estimates
+   exceeds the cohort's own noise, below the singularity `K₁₂ = τ² + v₁`. Proof: `b₁ = (K₂₂ − K₁₂)/D`,
+   `s² = det K/D`, so `z₁ = τ²/(K₁₁ − K₁₂)` away from the singularity. It is Thm 5.1 / `z1_gt_one_iff` without square
+   roots or a correlation, so it applies to the shock `K` as it stands.
+   *(ii) Loadings (proved).* The lower condition `v₁ < K₁₂` reads `λ₁(λ₂ − λ₁)c > s₁²/W₁`, free of `n`: the cohort must be
+   hit *less* by the shock than the other (`λ₂ > λ₁`), by enough to beat its own process noise. A large cohort
+   (`W₁` big) meets it more easily, a noisy small one does not. The upper condition is the singularity.
+   *(iii) Equal loadings (proved).* `Cᵢⱼ = λ²c` gives equal covariances `K_{ij} = λ²c/n` (`i ≠ j`), and
+   `zⱼ = τ²/(τ² + sⱼ²/(nWⱼ)) ∈ (0, 1)` for every cohort, any number of cohorts (`Core.bestZ_of_equalCov`): a shock that hits
+   all cohorts alike never lifts a factor above one when volumes are constant.
+   *(iv) The rate against the rest (proved, any `z`).* With `cⱼ = bⱼ + z(1 − bⱼ)` and `bⱼ ≠ 1`,
+   `Σᵢ dᵢμ̂ᵢ = cⱼμ̂ⱼ + (1 − cⱼ)Σ_{i≠j} bᵢμ̂ᵢ/(1 − bⱼ)` for the blend weights `d`.
+   **Known vs new:** (i) is Finding 3 in a form that needs no `ρ`; (ii)–(iii) are new and only restate Finding 23's
+   model for two cohorts. **Not claimed:** anything for three or more cohorts with loadings, or for varying volumes.

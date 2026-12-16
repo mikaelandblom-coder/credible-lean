@@ -326,6 +326,21 @@ can occur, but not when. The following answers that.
   $\sigma_1 < \sigma_2\rho$.
 \end{proof}
 
+\begin{theorem}[Credibility above one, for any $K$]\label{thm:two_one_lt_bestZ_iff}
+  \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}
+  \leanok
+  \uses{thm:Core_bestZ_eq, lem:mulVec_glsWeight}
+  Let $K \succ 0$ be $2\times 2$ with $K_{11} = \tau^2 + v_1$ and $\tau^2 > 0$. Then $z_1 > 1$ iff
+  $v_1 < K_{12} < \tau^2 + v_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_bestZ_eq}
+  With $D = K_{11} + K_{22} - 2K_{12} > 0$ and $\det K > 0$: $b_1 = (K_{22} - K_{12})/D$ and $s^2 = \det K/D$, so
+  $1 - b_1 = (K_{11} - K_{12})/D$ and $\tau^2 + v_1 - s^2 = (K_{11} - K_{12})^2/D$. Hence $z_1 = \tau^2/(K_{11} - K_{12})$
+  away from $K_{12} = K_{11}$, and $z_1 > 1$ iff $0 < K_{11} - K_{12} < \tau^2$; at the singularity $z_1 = 0$ in Lean.
+\end{proof}
+
 \begin{remark}[Finding 3: when $z_1 > 1$]\label{rem:gt_one}
   \uses{thm:z1_gt_one_iff}
   This sharpens §2.7. In terms of $\kappa$: $z_1 > 1$ iff
@@ -477,6 +492,18 @@ can occur, but not when. The following answers that.
   $z_j = (1 - b_j)\tau^2/q$ with $q = (e_j - b)^TK(e_j - b) \ge m\lVert e_j - b\rVert^2$,
   and $\lvert 1 - b_j\rvert \le \lVert e_j - b\rVert$. If $b = e_j$ both sides
   are trivial.
+\end{proof}
+
+\begin{theorem}[The rate as $c_j$ against the rest of the portfolio]\label{thm:Core_blend_ownWeight}
+  \lean{Credibility.Core.blend_eq_ownWeight}
+  \leanok
+  \uses{def:Core.moments}
+  Let $b_j \ne 1$, $c_j = b_j + z(1 - b_j)$ and $d = z e_j + (1 - z)b$ the weights of the blend. Then for
+  any estimates $x$, $\sum_i d_i x_i = c_j x_j + (1 - c_j)\sum_{i \ne j} b_i x_i/(1 - b_j)$. In particular for $z = z_j$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Split off $i = j$: $d_j = z + (1 - z)b_j = c_j$, $d_i = (1 - z)b_i$ for $i \ne j$, and $1 - c_j = (1 - z)(1 - b_j)$.
 \end{proof}
 
 \begin{lemma}[Rayleigh bound]\label{lem:rayleigh_eigenvalues}

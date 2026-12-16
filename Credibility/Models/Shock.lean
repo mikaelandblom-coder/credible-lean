@@ -1,4 +1,5 @@
 import Credibility.Core.Core
+import Credibility.Core.TwoCohorts
 import Credibility.Fitting.Expectation
 /-!
 # Shock plus process noise (extension, Finding 23)
@@ -793,6 +794,100 @@ theorem KHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s
     simpa [KHat] using (M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i i).add
       (M.tauHat_unbiasedMean ha C s2 τ2 hd hdet hx hx2)
   · simpa [KHat, hij] using M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i j
+
+end Shock
+
+/-! ### Two cohorts: when is the factor above one? (article Remark 2.4, Finding 23)
+
+With constant volumes and period weights `1/n`, `K` and the cohort noise are explicit. One shock
+with loadings `λ` is `Cᵢⱼ = λᵢλⱼc`; the cohorts are indexed `0, 1` here (`1, 2` in the article). -/
+
+namespace Shock
+
+variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
+
+/-- Thm 5.1 under shock plus process noise, for any cohort weights summing to one: for two
+cohorts the best factor of cohort `0` exceeds one iff `v₀ < K₀₁ < τ² + v₀`, where
+`v₀ = Σ₀₀` is the cohort's own noise (the shared noise exceeds it, below the singularity). -/
+theorem one_lt_bestZ_iff (M : Shock (Fin 2) T) {a : Fin 2 → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) :
+    1 < (M.moments a 0).bestZ ↔
+      M.errCov a 0 0 < M.K a 0 1 ∧ M.K a 0 1 < M.τ2 + M.errCov a 0 0 := by
+  have h0 : M.K a 0 0 = M.τ2 + M.errCov a 0 0 := by
+    rw [M.K_eq_errCov ha]; simp [add_comm]
+  exact TwoCohorts.one_lt_bestZ_iff (M.K_posDef ha) M.τ2_pos h0
+
+omit [DecidableEq T] in
+/-- Period weights `1/n` sum to one. -/
+lemma sum_unif [Nonempty T] : ∑ _t : T, (Fintype.card T : ℝ)⁻¹ = 1 := by
+  have : (Fintype.card T : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  simp [this]
+
+omit [Fintype J] in
+/-- With period weights `1/n` and a constant volume `Wⱼ`, the cohort noise is
+`Σⱼⱼ = (Cⱼⱼ + sⱼ²/Wⱼ)/n` and `Kᵢⱼ = Cᵢⱼ/n` for `i ≠ j`. -/
+lemma errCov_unif [Nonempty T] (M : Shock J T) (W : J → ℝ) (hw : ∀ j t, M.w j t = W j)
+    (j : J) :
+    M.errCov (fun _ _ => (Fintype.card T : ℝ)⁻¹) j j
+      = (M.C j j + M.s2 j / W j) / Fintype.card T := by
+  have hn : (Fintype.card T : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr Fintype.card_ne_zero
+  have := M.K_apply (a := fun _ _ => (Fintype.card T : ℝ)⁻¹) (fun _ => sum_unif) j j
+  rw [M.K_eq_errCov (fun _ => sum_unif)] at this
+  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one,
+    hw, ite_true, sum_const, card_univ, nsmul_eq_mul] at this
+  field_simp at this ⊢
+  linarith
+
+/-- Remark 2.4, the lower condition: for one shock with loadings `λ` (`Cᵢⱼ = λᵢλⱼc`), constant
+volumes `Wⱼ` and period weights `1/n`, the shared noise exceeds cohort `0`'s own noise
+(`v₀ < K₀₁`) iff `λ₀(λ₁ - λ₀)c > s₀²/W₀`: the cohort must be hit less by the shock than the
+other, and by more than its own process noise. -/
+theorem errCov_lt_K_iff_loadings [Nonempty T] (M : Shock (Fin 2) T) (W l : Fin 2 → ℝ) (c : ℝ)
+    (hC : ∀ i j, M.C i j = l i * l j * c) (hw : ∀ j t, M.w j t = W j) :
+    M.errCov (fun _ _ => (Fintype.card T : ℝ)⁻¹) 0 0 < M.K (fun _ _ => (Fintype.card T : ℝ)⁻¹) 0 1
+      ↔ M.s2 0 / W 0 < l 0 * (l 1 - l 0) * c := by
+  have hn : (0 : ℝ) < Fintype.card T := Nat.cast_pos.mpr Fintype.card_pos
+  have hK := M.K_apply (a := fun _ _ => (Fintype.card T : ℝ)⁻¹) (fun _ => sum_unif) 0 1
+  simp only [sum_const, card_univ, nsmul_eq_mul, show (0 : Fin 2) ≠ 1 by decide, ite_false,
+    add_zero] at hK
+  rw [errCov_unif M W hw 0, hK, hC, hC]
+  have e : (Fintype.card T : ℝ) * ((Fintype.card T : ℝ)⁻¹ * (Fintype.card T : ℝ)⁻¹)
+      * (l 0 * l 1 * c) = (l 0 * l 1 * c) / Fintype.card T := by field_simp
+  rw [e, div_lt_div_iff_of_pos_right hn]
+  constructor <;> intro h <;> nlinarith [h]
+
+/-- Remark 2.4, equal loadings: if the shock hits every cohort alike (`Cᵢⱼ = λ²c`) and each
+volume is constant, the cohort estimates have equal covariances, `Kᵢⱼ = λ²c/n` for `i ≠ j`
+(Corollary 4.5), and every factor lies in `(0, 1)`: `zⱼ = τ²/(τ² + sⱼ²/(nWⱼ))`. -/
+theorem bestZ_mem_Ioo_of_equal_loadings [Nontrivial J] [Nonempty T] (M : Shock J T) (W : J → ℝ)
+    (lam c : ℝ) (hC : ∀ i j, M.C i j = lam * lam * c) (hw : ∀ j t, M.w j t = W j) (j : J) :
+    0 < (M.moments (fun _ _ => (Fintype.card T : ℝ)⁻¹) j).bestZ
+      ∧ (M.moments (fun _ _ => (Fintype.card T : ℝ)⁻¹) j).bestZ < 1 := by
+  have hn : (0 : ℝ) < Fintype.card T := Nat.cast_pos.mpr Fintype.card_pos
+  have hKpd := M.K_posDef (a := fun _ _ => (Fintype.card T : ℝ)⁻¹) (fun _ => sum_unif)
+  have hWj : ∀ i, 0 < W i := fun i => by
+    obtain ⟨t⟩ := ‹Nonempty T›; rw [← hw i t]; exact M.w_pos i t
+  have hoff : ∀ i k : J, i ≠ k →
+      M.K (fun _ _ => (Fintype.card T : ℝ)⁻¹) i k = lam * lam * c / Fintype.card T := by
+    intro i k hik
+    rw [M.K_apply (fun _ => sum_unif)]
+    simp only [hik, ite_false, add_zero, sum_const, card_univ, nsmul_eq_mul, hC]
+    field_simp
+  have hdiag : ∀ i, M.K (fun _ _ => (Fintype.card T : ℝ)⁻¹) i i
+      = M.τ2 + M.errCov (fun _ _ => (Fintype.card T : ℝ)⁻¹) i i := by
+    intro i; rw [M.K_eq_errCov (fun _ => sum_unif)]; simp [add_comm]
+  have hf : ∀ i, M.τ2 + M.errCov (fun _ _ => (Fintype.card T : ℝ)⁻¹) i i
+      - lam * lam * c / Fintype.card T = M.τ2 + M.s2 i / W i / Fintype.card T := by
+    intro i; rw [errCov_unif M W hw i, hC]; ring
+  have hfpos : ∀ i, 0 < M.τ2 + M.s2 i / W i / Fintype.card T := fun i => by
+    have := div_pos (div_pos (M.s2_pos i) (hWj i)) hn
+    linarith [M.τ2_pos]
+  have hz := Core.bestZ_of_equalCov hKpd M.τ2_pos.ne' (lam * lam * c / Fintype.card T) hoff hdiag
+    (fun i h => by have := hfpos i; rw [← hf i] at this; linarith) j
+  have hz' : (M.moments (fun _ _ => (Fintype.card T : ℝ)⁻¹) j).bestZ
+      = M.τ2 / (M.τ2 + M.s2 j / W j / Fintype.card T) := by rw [← hf j]; exact hz
+  rw [hz']
+  have := div_pos (div_pos (M.s2_pos j) (hWj j)) hn
+  exact ⟨div_pos M.τ2_pos (hfpos j), (div_lt_one (hfpos j)).mpr (by linarith)⟩
 
 end Shock
 

@@ -1045,6 +1045,28 @@ estimates. -/
 noncomputable def blendWeight (K : Matrix J J ℝ) (j : J) (z : ℝ) : J → ℝ :=
   z • Pi.single j 1 + (1 - z) • glsWeight K
 
+/-- Article §5.2: the blend of cohort `j` is a classical blend against the rest of the
+portfolio. With the own-data weight `cⱼ = bⱼ + z(1 - bⱼ)` and `bⱼ ≠ 1`,
+`Σᵢ dᵢ μ̂ᵢ = cⱼ μ̂ⱼ + (1 - cⱼ) Σ_{i≠j} bᵢ μ̂ᵢ/(1 - bⱼ)`, `d = blendWeight K j z`. It holds for
+every `z`, in particular for the best factor `z = zⱼ`. -/
+theorem blend_eq_ownWeight (K : Matrix J J ℝ) (j : J) (z : ℝ) (hb : glsWeight K j ≠ 1)
+    (x : J → ℝ) :
+    ∑ i, blendWeight K j z i * x i
+      = (glsWeight K j + z * (1 - glsWeight K j)) * x j
+        + (1 - (glsWeight K j + z * (1 - glsWeight K j)))
+          * ((∑ i ∈ univ.erase j, glsWeight K i * x i) / (1 - glsWeight K j)) := by
+  have h1 : 1 - glsWeight K j ≠ 0 := sub_ne_zero.mpr hb.symm
+  have key : ∀ i, blendWeight K j z i * x i
+      = (if i = j then z * x i else 0) + (1 - z) * (glsWeight K i * x i) := by
+    intro i
+    by_cases h : i = j <;> simp [blendWeight, h] <;> ring
+  simp only [key, sum_add_distrib, sum_ite_eq', mem_univ, ite_true, ← mul_sum]
+  rw [← add_sum_erase _ _ (mem_univ j)]
+  have : 1 - (glsWeight K j + z * (1 - glsWeight K j)) = (1 - z) * (1 - glsWeight K j) := by ring
+  rw [this]
+  field_simp
+  ring
+
 omit [DecidableEq J] in
 /-- For symmetric `K`, `xᵀKy = yᵀKx`. -/
 lemma dotProduct_mulVec_comm_of_isHermitian (hK : K.IsHermitian) (x y : J → ℝ) :

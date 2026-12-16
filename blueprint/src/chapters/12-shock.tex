@@ -73,6 +73,43 @@ $\tau^2$. Only these second moments are assumed.
   Theorem~\ref{thm:Core_bestZ_eq} with $K \succ 0$ (Theorem~\ref{thm:Shock_K}).
 \end{proof}
 
+\begin{theorem}[Two cohorts: when the factor exceeds one]\label{thm:Shock_one_lt_bestZ}
+  \lean{Credibility.Shock.one_lt_bestZ_iff, Credibility.Shock.errCov_unif, Credibility.Shock.sum_unif,
+        Credibility.Shock.errCov_lt_K_iff_loadings}
+  \leanok
+  \uses{thm:Shock_K, thm:two_one_lt_bestZ_iff}
+  Two cohorts, weights summing to one: $z_1 > 1$ iff $\Sigma_{11} < K_{12} < \tau^2 + \Sigma_{11}$. For a shock with loadings
+  ($C_{ij} = \lambda_i\lambda_j c$), constant volumes $W_j$ and period weights $1/n$, the lower condition is
+  $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Shock_K, thm:two_one_lt_bestZ_iff}
+  Theorem~\ref{thm:two_one_lt_bestZ_iff} for $K$ (Theorem~\ref{thm:Shock_K}) with $K_{11} = \tau^2 + \Sigma_{11}$. Then
+  $\Sigma_{11} = (\lambda_1^2c + s_1^2/W_1)/n$ and $K_{12} = \lambda_1\lambda_2c/n$.
+\end{proof}
+
+\begin{theorem}[Equal loadings keep every factor in $(0, 1)$]\label{thm:Shock_equal_loadings}
+  \lean{Credibility.Shock.bestZ_mem_Ioo_of_equal_loadings}
+  \leanok
+  \uses{thm:Shock_K, thm:Core_bestZ_of_equalCov}
+  If $C_{ij} = \lambda^2c$ for all $i, j$ ($J \ge 2$), volumes are constant and period weights are $1/n$, then
+  $K_{ij} = \lambda^2c/n$ for $i \ne j$ and $z_j = \tau^2/(\tau^2 + s_j^2/(nW_j)) \in (0, 1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_bestZ_of_equalCov}
+  Corollary~\ref{thm:Core_bestZ_of_equalCov} with $\gamma = \lambda^2c/n$: $\tau^2 + \Sigma_{jj} - \gamma = \tau^2 + s_j^2/(nW_j) > \tau^2$.
+\end{proof}
+
+\begin{remark}[Finding 114: a factor above one under a shock needs unequal loadings]\label{rem:shock_loadings}
+  \uses{thm:Shock_one_lt_bestZ, thm:Shock_equal_loadings, rem:shock_volume}
+  Sharpens Finding~23 (Remark~\ref{rem:shock_volume}). For two cohorts the factor of cohort 1 exceeds one iff the shared
+  noise is above its own noise; under one shock with loadings and constant volumes that is
+  $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$ (below the singularity). Equal loadings give equal covariances and every factor
+  in $(0, 1)$ (Theorem~\ref{thm:Shock_equal_loadings}); article Remark~2.4.
+\end{remark}
+
 \section*{Estimation (\S2.8)}
 
 With residuals $r_{jt} = \mu_{jt} - \hmu_j$ the level and the mean cancel within a cohort.

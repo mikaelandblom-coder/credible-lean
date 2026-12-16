@@ -101,8 +101,8 @@ numerics only.
 | Contributions: errors are averages over cohorts | `Core.integral_sq_blend_given_level`, `Core.integral_sq_blend_given_level_ratio` (ratio `z + (1 − z)ξ²`, Bühlmann–Straub base model) |
 | Remark 2.4: a common shock gives a `K` of the same kind | `Shock.K_apply`, `Shock.K_posDef`, `Shock.bestZ_eq`, `Shock.crossHat_unbiasedMean`; equal covariances then fall under Corollary 4.5 |
 | Remark 2.4: equal covariances need nearly equal volumes under (M2) | `CommonCov.avgCov_gt_iff`, `CommonCov.avgCov_le_of_ratio_le`, `CommonCov.avgCov_gt_of_dominant`, `CommonCov.exists_bigZ` |
-| Remark 2.4: two cohorts under a shock with loadings, condition for `z₁ > 1` | Not in Lean (derivation in the review file); queued |
+| Remark 2.4: two cohorts under a shock with loadings, condition for `z₁ > 1` | `Shock.one_lt_bestZ_iff` (`v₁ < K₁₂ < τ² + v₁`), `TwoCohorts.one_lt_bestZ_iff` (any `K`), `Shock.errCov_lt_K_iff_loadings` (`λ₁(λ₂ − λ₁)c > s₁²/W₁`), `Shock.bestZ_mem_Ioo_of_equal_loadings` (equal loadings: every `z ∈ (0, 1)`); Finding 114 |
 | Remark 4.10: fitted Bühlmann–Straub | `Model.tauHatBS_unbiased_corr` (bias of `τ̂²`), `TwoCohorts.linMse_pseudoTrue_le` (two cohorts, `1/(1 − ρ²)`), `Core.blupWeight_shift_self_le`, `Core.linMse_shift_diagonal_le` (equal covariances); three or more cohorts exceeding part (a): numerical only |
-| §5.2: the rate as `cⱼ` against the rest of the portfolio | Not in Lean (one line of algebra); queued |
+| §5.2: the rate as `cⱼ` against the rest of the portfolio | `Core.blend_eq_ownWeight` (any `z`, `bⱼ ≠ 1`) |
 | After Proposition 5.7: weights `b ≥ 0` do not remove negative factors | `Core.bestZ_nonneg_of_nnGLS`, `Core.bestZ_neg_iff_of_nnGLS` |
 | After Corollary 6.4: the plug-in BLUP can lose to the plug-in blend | `Core.blupWeight_sub_eq`, `Core.blendWeight_sub_eq` (exact weight errors on a fitted `K`); that neither ordering holds is numerical (companion paper) |
