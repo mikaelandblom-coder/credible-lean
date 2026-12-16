@@ -75,6 +75,59 @@ them back to our second article." Triage (Default chat). **Fixed** = changed in 
 - p. 21 "could clipping be valid if the data are in fact uncorrelated but we assumed
   correlation?": yes. If the truth has `z ∈ [0, 1]` (independent cohorts, or a shock hitting all
   alike), clipping an estimate can only help (Prop. 5.7). The conclusion now says so.
-- p. 22 "is 'recomputed from the formulas' enough; simulations?": for exact theorems Lean is the
-  check. A simulation could add evidence on what Lean cannot see, that the model's moments match
-  data; none is cited in the article. Not added.
+- p. 22 "is 'recomputed from the formulas' enough; simulations?": owner's follow-up (agreed):
+  Lean is exact only for its formal statement, so a simulation is independent evidence that the
+  statements say what we mean. Planned as a study (`studies/PLAN.md` Pending): simulate the
+  article's examples from raw period data, non-normal noise, under (M2) and under a common shock,
+  and compare the simulated MSE of each rule with the article's formulas.
+
+## Follow-up 1: Findings the article did not account for
+
+Owner: "What if we are missing other Findings?" Pass over all 111 Findings (index of `FINDINGS.md`),
+keeping those that bear on article 1's claims (model, factor, range, price, balance, cost of
+ignoring correlation, estimation).
+
+Already covered: 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 20, 36, 67, 92, 112; now also 23,
+49, 50 (above).
+
+**Added to the article now:**
+- **56**: equal covariances need nearly equal volumes under (M2); one common covariance fitted to
+  spread volumes can make the largest cohort's factor unbounded. Remark 2.4.
+- **45**: with an estimated `K` the plug-in BLUP can lose to the plug-in blend; neither ordering
+  holds. New paragraph after Corollary 6.4: the price is a gain on offer, not one guaranteed.
+- **105**: the errors are averages over cohorts; a cohort far from the portfolio errs more.
+  Contributions, where cost is defined.
+- **93**: forcing `b ≥ 0` does not remove negative factors. One paragraph after Proposition 5.7.
+
+**For article 2 (fitting), not article 1** (listed in `paper/journal/SERIES.md`): 13 (`τ̂²` with
+group levels), 35 and 46 (skewed claims: plug-in rates under-price, balance removes it), 45, 57
+and 58 (fitting a correlation that is zero: cheap with equal volumes, up to 15 times more with
+spread volumes; clipped `ρ̂` safe), 64 (removing a year effect forces pooled `ρ̂ ≈ −1/(J − 1)`),
+95 (misstating the noise variance costs asymmetrically), 37–40, 94 and 108–110 (the plug-in's
+cross term and kurtosis terms).
+
+Out of scope for both (other model parts, or the app): 6, 14, 21, 22, 24–34, 41–44, 47, 48, 51–55,
+59–63, 65, 66, 68–91, 96–104, 106, 107, 113.
+
+Paper gap: Findings 93 and 105 are not cited in `paper/paper.tex` (Pending in `paper/outline.md`).
+
+To keep this from recurring: each later article's plan lists the Findings in its scope with where
+each is used or why not (rule added to `SERIES.md`).
+
+## Follow-up 2: how to read a cost
+
+Owner: is "10% more cost" a lot? The cost is mean squared error, in squared units of the rate, so
+it is more than a ranking. Three yardsticks (derivations here, first order, for a
+Bühlmann–Straub rate with factor `z`):
+- **Typical error:** take the square root. +10% MSE is +4.9% on the typical error of the rate;
+  +34% is +16%.
+- **Data:** the blend's MSE is `τ²v/(τ² + v)`; its elasticity in the noise variance `v` is `z`. So
+  +10% MSE is what losing about `0.1/(z + 0.1)` of the cohort's data does: 11% of the data at
+  `z = 0.8` (half a year of five), 17% at `z = 0.5`, 33% at `z = 0.2`.
+- **Credibility gain:** credibility lowers the MSE from `τ²` (portfolio rate only) to `(1 − z)τ²`;
+  +10% gives back `0.1(1 − z)/z` of that gain: 2.5% at `z = 0.8`, 10% at `z = 0.5`.
+And two cautions: the figures are averages over cohorts (Finding 105), and with estimated
+parameters fitting itself adds errors of a few to tens of percent (Findings 45, 57, 58), so a
+true-parameter difference under about 10% may not survive estimation; 34% likely does.
+Handbook: a "reading a cost" line is in `handbook/outline.md` Pending.
+

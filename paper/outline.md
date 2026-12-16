@@ -130,6 +130,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 
 ## Pending
 (Results, findings or changed statements since the last paper update that
+- Findings 93 (`b ≥ 0` does not remove negative `z`) and 105 (per-cohort error `z + (1 − z)ξ²` times the average) are not cited in the paper (found 2026-12-16, `paper/reviews/2026-12-16-owner-article-review.md`).
 may need a paragraph.)
 - Finding 113 (2026-12-14): a year's ultimate loss ratio is BF with the credibility rate as prior and equals Mack's credible reserve for any level covariance; plain BF loses `(1 − p)²V²/(V + s²/(wp))`. §8 "Ultimates as pricing data" and the reserving part can cite it, with the concordance (`UltimateBF.lean`, `Core/BlupUpdate.lean`). The journal article has it as Corollary `cor:bfult` (§9).
 - Finding 112 (2026-12-13): the journal article's Appendix A lists, per result, what its Lean declarations cover; the main paper's concordance (Appendix A) should mark the same parts as paper-only and cite the proving declarations (`paper/journal/statement-check.md`; the equality cases of §3–4, `g = 0 ⇔ b = eⱼ`, the `c₁` formulas and the limit at `ρ*` (`TwoCohorts.tendsto_blendWeight_bestZ`, 2026-12-14), the identity and uniqueness of the best correction, `V_BF`).

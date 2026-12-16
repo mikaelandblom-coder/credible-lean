@@ -39,6 +39,12 @@ articles must not bring them back.
 - **Readable before the article.** Abstract and contributions in words; no symbol before it is
   defined; no jargon from a neighbouring field (benchmarking) without a gloss.
 - **No promises of hand checks**, and keep the AI statement short.
+- **Account for every Finding in scope.** Before drafting, list the Findings that bear on the
+  article's claims, each with where it is used or why not; article 1 missed 23, 45, 49, 50, 56,
+  93, 105 until the owner's read. For article 2 the review file names the candidates: 13, 35, 37–40,
+  45, 46, 57, 58, 64, 94, 95, 108–110, and 23 (its estimators must fit the shock model).
+- **Say how to read a cost:** square root for the typical error, and a data-equivalent yardstick
+  (review file, follow-up 2).
 
 ## Suggested order
 
