@@ -207,10 +207,11 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.Core.bestZ_eq}
   \lean{Credibility.Core.abs_bestZ_mul_one_sub_le}
   \lean{Credibility.Core.abs_bestZ_mul_one_sub_le_eigenvalues}
+  \lean{Credibility.Core.blend_eq_ownWeight}
   \lean{Credibility.Model.bestZ_eq}
   \lean{Credibility.Model.gap_eq}
 \end{result}
-\use The formula to implement (thesis eq.~(26)): invert $K$ once. Report $c_j$ next to $z_j$: it stays bounded where $z_j$ blows up.
+\use The formula to implement (thesis eq.~(26)): invert $K$ once. Report $c_j$ next to $z_j$: it stays bounded where $z_j$ blows up. For any $z$ and $b_j \ne 1$ the blend is $c_j\hmu_j + (1 - c_j)\sum_{i\ne j}b_i\hmu_i/(1 - b_j)$: the rate is $c_j$ against the rest of the portfolio.
 \begin{caveat}
   $J \ge 2$: with one cohort $z$ reads $0/0$.
 \end{caveat}
@@ -364,10 +365,16 @@ $\rho = \rho_{12}$.
   \lean{Credibility.TwoCohorts.z1_gt_one_iff}
   \lean{Credibility.TwoCohorts.z1_neg_iff}
   \lean{Credibility.TwoCohorts.singularity_reachable_iff}
+  \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}
+  \lean{Credibility.Shock.errCov_lt_K_iff_loadings}
+  \lean{Credibility.Shock.bestZ_mem_Ioo_of_equal_loadings}
 \end{result}
-\use $z_1 > 1$ cancels cohort~2's noise: not an error. A negative $z$ is still the best blend with true parameters.
+\use $z_1 > 1$ cancels cohort~2's noise: not an error. A negative $z$ is still the best blend with true parameters. For any positive definite $K$ with $K_{11} = \tau^2 + v_1$ (no $\rho$ needed): $z_1 > 1$ iff $v_1 < K_{12} < \tau^2 + v_1$, i.e.\ the covariance of the two estimates exceeds cohort~1's own noise and stays below the singularity.
 \begin{caveat}
   In a fitted model, check $\hat\rho$ and $\hat\tau^2$ first: a near-singular $\hat K$ is the likelier cause.
+\end{caveat}
+\begin{caveat}
+  Under a shock with loadings $\lambda_j$ (shock variance $c$, constant volumes $W_j$, process noise $s_j^2$) the lower condition reads $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$: cohort~1 must be hit \emph{less} by the shock than cohort~2, by enough to beat its own noise. Equal loadings keep every $z_j$ in $(0, 1)$ (Finding~114).
 \end{caveat}
 
 \begin{result}[When clipping is harmless]\label{res:clipZ}
@@ -3315,6 +3322,11 @@ which has the details. The paper explains each where it belongs.
   \item[{111. With zero fourth cumulants MINQUE at the true $K$ minimizes the plug-in's variance term; with heavy tails no fit ranks first everywhere.}] $\operatorname{Cov}(\hat\theta) \succeq \operatorname{Cov}(\hat\theta_{\mathrm{MINQUE}})$ for every invariant unbiased fit, hence $g_3$ smallest for every target. At noise kurtosis $6$ (year shocks, mild volume spread) the smallest cohort has ANOVA $7.0\%$ against MINQUE $15.6\%$ of the BLUP's MSE, the largest $18.2\%$ against $10.2\%$ (S166; Result~\ref{res:minqueBest}).
   \lean{Credibility.Core.minque_hendersonEst_g3_min}
   \lean{Credibility.Core.minque_loewner_min}
+  \item[{114. Two cohorts under a shock with loadings: the factor exceeds one exactly when the shared noise is above the cohort's own, which needs the cohort hit less by the shock than the other.}] For any positive definite $2\times2$ $K$, $z_1 > 1$ iff $v_1 < K_{12} < \tau^2 + v_1$ (Result~\ref{res:z1_range} without $\rho$); with shock $\lambda\lambda^{\mathsf T}c$ and process noise $s_j^2/W_j$ the lower condition is $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$, free of $n$. Equal loadings keep every $z_j \in (0,1)$, any $J$. Also, for any $z$ and $b_j \ne 1$, the blend is $c_j\hmu_j$ plus $(1 - c_j)$ times the other cohorts' GLS-weighted mean (Result~\ref{res:z}). Not claimed: three or more cohorts with loadings, varying volumes.
+  \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}
+  \lean{Credibility.Shock.errCov_lt_K_iff_loadings}
+  \lean{Credibility.Shock.bestZ_mem_Ioo_of_equal_loadings}
+  \lean{Credibility.Core.blend_eq_ownWeight}
 \end{description}
 
 \end{document}
