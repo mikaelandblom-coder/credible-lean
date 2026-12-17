@@ -191,7 +191,9 @@ Commit each closed `sorry` separately, with a short message, after:
    entry; update `\uses{}` when a proof changes (`scripts/CheckUses.lean`
    checks each edge is a direct reference). `scripts/blueprint_check.py` must
    pass.
-3. A finding: entry in `FINDINGS.md` and a `remark` in the blueprint next to
+3. A finding: entry in `FINDINGS.md`, its index row with an **Evidence** cell (Lean link to
+   the main proved declaration, `Sn` link to the study script, or a note/test file;
+   `scripts/findings_check.py` must pass), and a `remark` in the blueprint next to
    the result it concerns, in the same commit; its line in the handbook's
    appendix "Findings" (statement or counterexample, Lean links) goes under
    "Pending" in `handbook/outline.md`.

@@ -7,162 +7,170 @@ handbook, the blueprint and the app, so they never change. This index groups the
 paper's sections). Status: **proved** (Lean, the whole claim), **partly** (Lean for the main
 statement, the rest numerical or argued, as the entry says), **numerical** (exact computation or
 simulation, not in Lean), **remark** (modelling or discussion). "→ n": read together with Finding n.
+**Evidence**: where to check the claim. A Lean name opens the statement at its source line (CI
+checks that it is proved, with no `sorry` and no extra axioms); `Sn` links the study script (run
+command and output in the index of `studies/LOG.md`); a note or app test is linked as a file.
+Each row cites the main result; the entry lists the rest. `scripts/findings_check.py` (CI) checks
+that every Finding has a row and its links resolve.
 
 **Thesis gaps and the model**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 1 | A | `K ≻ 0` needs `τ² > 0` and `ρ ⪰ 0`, not "covariance matrix" | proved |
-| 2 | B | The thesis needs `J ≥ 2` (eq. (26) is `0/0` at `J = 1`) | proved |
-| 3 | B | Below the singularity, `z₁ > 1` iff `σ₁ < σ₂ρ` | proved |
-| 7 | D | Estimators need `T ≥ 2`, `J ≥ 2`; eq. (13) has `1/T` for `1/J` | proved |
-| 11 | C | Results are distribution-free; `ρ ⪰ 0` holds whenever the model is consistent | proved |
-| 12 | A | The same for unequal lengths, with the per-period condition of Finding 8 | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 1 | A | `K ≻ 0` needs `τ² > 0` and `ρ ⪰ 0`, not "covariance matrix" | proved | [`Model.K_posDef`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.K_posDef) |
+| 2 | B | The thesis needs `J ≥ 2` (eq. (26) is `0/0` at `J = 1`) | proved | [`bs_z`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.bs_z) |
+| 3 | B | Below the singularity, `z₁ > 1` iff `σ₁ < σ₂ρ` | proved | [`TwoCohorts.z1_gt_one_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.TwoCohorts.z1_gt_one_iff) |
+| 7 | D | Estimators need `T ≥ 2`, `J ≥ 2`; eq. (13) has `1/T` for `1/J` | proved | [`Unequal.sigRhoHat_unbiasedMean`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.sigRhoHat_unbiasedMean) |
+| 11 | C | Results are distribution-free; `ρ ⪰ 0` holds whenever the model is consistent | proved | [`Model.Noise.mse_blend`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.Noise.mse_blend) |
+| 12 | A | The same for unequal lengths, with the per-period condition of Finding 8 | proved | [`Unequal.Noise.mse_blend`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.Noise.mse_blend) |
 
 **Weights, the factor and the blend**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 4 | B | `b₁ = z₁/(z₁ + z₂)` for two cohorts; fails from three | proved |
-| 5 | B | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly |
-| 17 | B | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved |
-| 36 | B | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved |
-| 18 | B | Exact price of the blend against the BLUP; when they coincide | proved |
-| 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved |
-| 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 4 | B | `b₁ = z₁/(z₁ + z₂)` for two cohorts; fails from three | proved | [`TwoCohorts.b1_eq_z`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.TwoCohorts.b1_eq_z) |
+| 5 | B | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly | [`Model.b_eq_of_equalCov`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.b_eq_of_equalCov) |
+| 17 | B | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved | [`TwoCohorts.bestZ_mul_one_sub_b1`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.TwoCohorts.bestZ_mul_one_sub_b1) |
+| 36 | B | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved | [`BlendMoments.errVar_clipZ_le_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.BlendMoments.errVar_clipZ_le_iff) |
+| 18 | B | Exact price of the blend against the BLUP; when they coincide | proved | [`Core.blupWeight_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_optimal) |
+| 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved | [`Core.blupWeight_sub_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_sub_eq) |
+| 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly | [`Model.predMse_cohortMeans_eq_cells_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.predMse_cohortMeans_eq_cells_add) |
 
 **Ignoring or fitting correlation**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 19 | B | Ignoring correlation costs at most `1/(1 − δ²)`; the stated MSE is off at first order | proved |
-| 20 | B | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved |
-| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly |
-| 50 | E | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved |
-| 56 | B | One common covariance needs nearly equal volumes | proved |
-| 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved |
-| 58 | E | With a volume spread that share can be 9–15 times larger | numerical |
-| 67 | A | A noise correlation too weak to move any rate still adds up in a total over the cohorts: variance `Σσ²(1 + r(n_eff − 1))` for one common `r` → 65 | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 19 | B | Ignoring correlation costs at most `1/(1 − δ²)`; the stated MSE is off at first order | proved | [`Core.linMse_blupWeight_working_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_blupWeight_working_le) |
+| 20 | B | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved | [`Core.linMse_damped_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_damped_le) |
+| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly | [`Model.tauHatBS_unbiased_corr`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHatBS_unbiased_corr) · [S94](studies/runs/bs-tau-bias.js) |
+| 50 | E | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved | [`Core.blupWeight_shift_self_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_shift_self_le) |
+| 56 | B | One common covariance needs nearly equal volumes | proved | [`CommonCov.avgCov_gt_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CommonCov.avgCov_gt_iff) |
+| 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved | [`Cumulants.corrPrice_of_balanced`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.corrPrice_of_balanced) |
+| 58 | E | With a volume spread that share can be 9–15 times larger | numerical | [S102](studies/runs/zero-corr-unequal.py) |
+| 67 | A | A noise correlation too weak to move any rate still adds up in a total over the cohorts: variance `Σσ²(1 + r(n_eff − 1))` for one common `r` → 65 | proved | [`ProbabilityTheory.variance_sum_ge_of_correlation_ge`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/ProbabilityTheory.variance_sum_ge_of_correlation_ge) |
 
 **Balance and portfolio level**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 15 | B | Best balanced blend: closed form, poor way to balance | proved |
-| 16 | B | The common shift is the best balanced correction only without correlation | proved |
-| 35 | G | Under skewed claims, estimated variances under-price; balance removes it | partly |
-| 46 | B | Balancing swaps the fit's portfolio level for the target's | proved |
-| 93 | B | Constraining the portfolio weights to `b ≥ 0` does not remove negative `z`; it confines it to the excluded cohorts | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 15 | B | Best balanced blend: closed form, poor way to balance | proved | [`Core.bestBalanced_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestBalanced_optimal) |
+| 16 | B | The common shift is the best balanced correction only without correlation | proved | [`Core.bestCorrection_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestCorrection_optimal) |
+| 35 | G | Under skewed claims, estimated variances under-price; balance removes it | partly | [`Core.Target.blup_plugIn_unbiased_of_symmetric`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.Target.blup_plugIn_unbiased_of_symmetric) · [S92](studies/runs/variance-credibility.js) |
+| 46 | B | Balancing swaps the fit's portfolio level for the target's | proved | [`integral_sum_sq_shift`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.integral_sum_sq_shift) |
+| 93 | B | Constraining the portfolio weights to `b ≥ 0` does not remove negative `z`; it confines it to the excluded cohorts | proved | [`Core.bestZ_nonneg_of_nnGLS`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestZ_nonneg_of_nnGLS) |
 
 **Fitting the second moments**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 37 | E | `B` is uncorrelated with `P`, `Qn` only under three conditions | proved |
-| 38 | E | Estimating the noise variance flips the sign of its kurtosis term → 39 | proved |
-| 39 | E | Heavy-tailed noise can raise BS's plug-in MSE (volume in one year) | proved |
-| 40 | E | The level part of the cross term has no sign for the BLUP | numerical |
-| 47 | D | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved |
-| 48 | D | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved |
-| 51 | D | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved |
-| 68 | G | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved |
-| 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved |
-| 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved |
-| 60 | F | Held-out years rarely choose between two good fits | proved |
-| 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved |
-| 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved |
-| 109 | E | The plug-in's first-order cross term `2E[AB]` for any `K` linear in its parameters, fitted by Henderson III / MINQUE; for the BLUP only `κ₄` enters (no skewness, zero when Gaussian) → 38, 108 | partly |
-| 110 | E | The cross term depends on the fit, not only the model: `2E[AB] = 2Σₗ⟨𝒬ₗ, Fₗ⟩` in the estimator matrices; unbiased invariant fits reach every value unless `Fₗ` lies in the model's span; year shocks, unequal volumes: ANOVA forms and MINQUE differ up to 3× → 109 | partly |
-| 112 | A | Where the journal article states more than its listed Lean declarations (statement review, 2026-12-13) | remark |
-| 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved |
-| 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical |
-| 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly |
-| 95 | E | Misstating the noise variance costs the rates asymmetrically; which side is worse depends on `z` → 47 | proved |
-| 102 | E | The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights (S158) | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 37 | E | `B` is uncorrelated with `P`, `Qn` only under three conditions | proved | [`Cumulants.covariance_statB_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_statB_eq) |
+| 38 | E | Estimating the noise variance flips the sign of its kurtosis term → 39 | proved | [`Cumulants.crossTerm_of_balanced_cumulants`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.crossTerm_of_balanced_cumulants) |
+| 39 | E | Heavy-tailed noise can raise BS's plug-in MSE (volume in one year) | proved | [`Cumulants.crossTerm_bs_pos_example`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.crossTerm_bs_pos_example) |
+| 40 | E | The level part of the cross term has no sign for the BLUP | numerical | [blup-level-sign.py](studies/runs/blup-level-sign.py) |
+| 47 | D | The app's `Wⱼ` underestimates `Var σ̂ⱼ²`; correcting it worsens the rates | proved | [`VcW.integral_vcW`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VcW.integral_vcW) |
+| 48 | D | corrBS's `ρ̂` is biased up by the `σ̃ⱼ²`; fixing it changes nothing for the rates | proved | [`VcW.sum_shrink_le_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VcW.sum_shrink_le_iff) |
+| 51 | D | Volume-based variance credibility caps `ζⱼ` at `(Tⱼ − 1)/(Tⱼ + 1)` | proved | [`VcKappa.coefA_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VcKappa.coefA_eq) |
+| 68 | G | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved | [`Cumulants.covariance_resVar_mean`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_resVar_mean) |
+| 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved | [`VarianceBlend.mse_affine_of_levelNoise`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.mse_affine_of_levelNoise) |
+| 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved | [`VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub) |
+| 60 | F | Held-out years rarely choose between two good fits | proved | [`CrossFit.integral_heldOutScore_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossFit.integral_heldOutScore_sub) |
+| 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved | [`YearEffect.removed_cov_weighted`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.YearEffect.removed_cov_weighted) |
+| 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved | [`Cumulants.covariance_henderson`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_henderson) |
+| 109 | E | The plug-in's first-order cross term `2E[AB]` for any `K` linear in its parameters, fitted by Henderson III / MINQUE; for the BLUP only `κ₄` enters (no skewness, zero when Gaussian) → 38, 108 | partly | [`Cumulants.crossTerm_henderson`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.crossTerm_henderson) · [S164](studies/runs/yearshock-cross.js) |
+| 110 | E | The cross term depends on the fit, not only the model: `2E[AB] = 2Σₗ⟨𝒬ₗ, Fₗ⟩` in the estimator matrices; unbiased invariant fits reach every value unless `Fₗ` lies in the model's span; year shocks, unequal volumes: ANOVA forms and MINQUE differ up to 3× → 109 | partly | [`Core.Target.crossTerm_fit_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.Target.crossTerm_fit_eq) · [S165](studies/runs/yearshock-forms.js) |
+| 111 | E | Which fit minimizes the plug-in's first-order excess: MINQUE at the true `K` when the fourth cumulants vanish; with heavy tails no fit ranks first everywhere (S166) → 108, 109, 110 | partly | [`Core.minque_hendersonEst_g3_min`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.minque_hendersonEst_g3_min) · [S166](studies/runs/yearshock-excess.js) |
+| 112 | A | Where the journal article states more than its listed Lean declarations (statement review, 2026-12-13) | remark | [`Core.bestZ_of_equalCov`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.bestZ_of_equalCov) |
+| 65 | F | A fit's held-out gain is at most its level-MSE gain times the level share; correlation: `δ²` of it (S107) → 19, 60 | proved | [`CrossFit.heldOut_gain_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossFit.heldOut_gain_le) |
+| 82 | D | The joint blend's `γ̂` is not stable at typical `J` (`sd/mean` above 1 at `J ≤ 20`; S135) → 68 | numerical | [S135](studies/runs/gamma-stability.js) |
+| 94 | E | In-sample shock cancellation is false for equal volumes: the common shock never enters the plug-in cross term, negative for every damping `θ` (S146, S147) | partly | [`Core.Target.integral_sq_plugIn`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.Target.integral_sq_plugIn) · [S147](studies/runs/shock-cross-unequal.js) |
+| 95 | E | Misstating the noise variance costs the rates asymmetrically; which side is worse depends on `z` → 47 | proved | [`NoiseMisstated.sq_zOf_sub_lt_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.NoiseMisstated.sq_zOf_sub_lt_add) |
+| 102 | E | The plug-in BLUP of a total: exact excess, exact weight error, and a gate that must use the plug-in weights (S158) | proved | [`Core.totalWeight_eq_blup`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.totalWeight_eq_blup) |
 
 **Cohorts observed over different periods**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 8 | A | `K ≻ 0` for any overlap pattern under a per-period condition | proved |
-| 9 | D | Eq. (39)'s `T − 2` becomes a volume-weighted per-pair count | proved |
-| 10 | B | Balance survives unequal lengths | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 8 | A | `K ≻ 0` for any overlap pattern under a per-period condition | proved | [`Unequal.K_posDef`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.K_posDef) |
+| 9 | D | Eq. (39)'s `T − 2` becomes a volume-weighted per-pair count | proved | [`Unequal.den_of_overlap_singleton`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.den_of_overlap_singleton) |
+| 10 | B | Balance survives unequal lengths | proved | [`Unequal.balance`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.balance) |
 
 **Groups, crossed levels and choosing the cohorts**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 13 | D | With group levels, `τ̂²` is biased by the within-group pairs | proved |
-| 42 | D | Crossed ANOVA estimators are biased under correlated noise | proved |
-| 44 | D | A 2×2 crossed table cannot estimate its variances | proved |
-| 6 | B | Equal credibility is not grouping; when merging pays → 43 | partly |
-| 14 | B | Optimal cohorts are intervals for pooling and a common variance, not in general | partly |
-| 41 | B | With its own `τ²` per group, optimal groups need not be intervals | partly |
-| 43 | G | Merging when the gap looks small loses to both fixed rules (normal noise) | proved |
-| 99 | F | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved |
-| 100 | F | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical |
-| 101 | F | Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within 0.01–0.04 noise units of the oracle; a selection-adjusted hierarchical blend needs no choice (S157) → 100 | partly |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 13 | D | With group levels, `τ̂²` is biased by the within-group pairs | proved | [`Model.tauHat_unbiasedG`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHat_unbiasedG) |
+| 42 | D | Crossed ANOVA estimators are biased under correlated noise | proved | [`Model.anovaStat_row_unbiasedMean`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.anovaStat_row_unbiasedMean) |
+| 44 | D | A 2×2 crossed table cannot estimate its variances | proved | [`CrossedSmall.sq_le_trace_row`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossedSmall.sq_le_trace_row) |
+| 6 | B | Equal credibility is not grouping; when merging pays → 43 | partly | [`Merging.merge_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Merging.merge_iff) · [note](notes/merging-cohorts.md) |
+| 14 | B | Optimal cohorts are intervals for pooling and a common variance, not in general | partly | [`pool_optimal_contiguous`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.pool_optimal_contiguous) · [note](notes/kmeans-bridge.md) |
+| 41 | B | With its own `τ²` per group, optimal groups need not be intervals | partly | [`kmeans_contiguous`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.kmeans_contiguous) · [S61](studies/runs/obp-mean.js) |
+| 43 | G | Merging when the gap looks small loses to both fixed rules (normal noise) | proved | [`PreTest.integral_sq_pretest`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.PreTest.integral_sq_pretest) |
+| 99 | F | A data-chosen cut gains at least the squared mean absolute deviation; with no groups about `(2/π)(n − 1)` noise units, against 1 (S155) → 43, 60 | proved | [`CutCurse.sq_sum_abs_le_cutGain`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CutCurse.sq_sum_abs_le_cutGain) |
+| 100 | F | Neither soft (Bühlmann–Straub) nor a data-chosen hard cut wins in every world; the cut costs ≥ `0.23(τ² + σ²)` per cohort at normal levels, BS ≈ `σ²` against `≈ 0` for clusters far apart (S156) → 99 | numerical | [S156](studies/runs/soft-vs-cut.js) |
+| 101 | F | Step or spread, chosen from the data: a held-out year, a covariance penalty or the Engelman–Hartigan test come within 0.01–0.04 noise units of the oracle; a selection-adjusted hierarchical blend needs no choice (S157) → 100 | partly | [`CutCurse.cutGain_eq_sum_mul`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CutCurse.cutGain_eq_sum_mul) · [S157](studies/runs/cut-select.js) |
 
 **Monthly data: shocks, season, common factor**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 23 | A | A common shock does not shrink with volume; fixed `ρᵢⱼ` makes it | remark |
-| 24 | A | The season does not drop out of the 12-month predictor | proved |
-| 25 | B | Positive autocorrelation does not keep the weights positive | proved |
-| 26 | E | The shock fit absorbs only part of a persistent factor | proved |
-| 27 | D | Cohort-specific means hide the cohort level from invariant estimators | proved |
-| 28 | D | Under a cohort season the covariance is seen only through repeated months | proved |
-| 29 | D | With two years, `s²` needs volumes that vary over the calendar | proved |
-| 30 | D | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved |
-| 31 | B | The factor drops out of relativities only with matching month weights | proved |
-| 34 | D | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved |
-| 103 | B | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved |
-| 104 | B | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved |
-| 105 | B | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly |
-| 106 | G | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly |
-| 107 | G | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c`, Bayes risk `aμ(g − 1)` (S161) → 106 | proved |
-| 90 | E | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical |
-| 91 | C | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly |
-| 74 | B | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved |
-| 75 | B | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved |
-| 76 | B | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved |
-| 77 | D | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved |
-| 78 | D | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved |
-| 79 | D | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved |
-| 80 | D | Study S132 (T1 proved, `Factor.benktanderZHatPool_add_mulVec`): Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean target T2 (level growth) | numerical |
-| 81 | E | Study S134: shrinking the pooled plug-in `Ẑ` towards `p` along `Z_k = p + k(Ẑ − p)`: best `k` is 0 or 1, not in between; no single `k` serves both `Z* ≈ p` and `Z* ≥ 1`; Lean target T3 (`k_opt`) | numerical |
-| 88 | E | A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid data (S136) → 97 | partly |
-| 89 | B | Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it → 76 | partly |
-| 97 | C | The delta-method covariance of ultimates needs uncorrelated targets across accident years; exact for affine estimators → 88 | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 23 | A | A common shock does not shrink with volume; fixed `ρᵢⱼ` makes it | remark | [`Shock.K_apply`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Shock.K_apply) |
+| 114 | A | Two cohorts under a shock with loadings: `z > 1` iff the shared noise exceeds the cohort's own, which needs unequal loadings; equal loadings keep every `z` in `(0, 1)` → 23, 3 | proved | [`TwoCohorts.one_lt_bestZ_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.TwoCohorts.one_lt_bestZ_iff) |
+| 24 | A | The season does not drop out of the 12-month predictor | proved | [`Season.blup_eq_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Season.blup_eq_iff) |
+| 25 | B | Positive autocorrelation does not keep the weights positive | proved | [`Factor.K_posDef`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.K_posDef) |
+| 26 | E | The shock fit absorbs only part of a persistent factor | proved | [`Factor.res_unbiased`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.res_unbiased) |
+| 27 | D | Cohort-specific means hide the cohort level from invariant estimators | proved | [`Factor.henderson_factor_unbiased`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.henderson_factor_unbiased) |
+| 28 | D | Under a cohort season the covariance is seen only through repeated months | proved | [`Model.hendersonMat_det_eq_zero_of_mod_design`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.hendersonMat_det_eq_zero_of_mod_design) |
+| 29 | D | With two years, `s²` needs volumes that vary over the calendar | proved | [`Factor.minque_cohortSeason_det_ne_zero`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.minque_cohortSeason_det_ne_zero) |
+| 30 | D | Valid fitted tables need `ŝ² > 0` for `K̂ ≻ 0` | proved | [`Factor.K_posDef`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.K_posDef) |
+| 31 | B | The factor drops out of relativities only with matching month weights | proved | [`Factor.quadTab_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.quadTab_eq) |
+| 34 | D | `K̂ ≻ 0` iff `(Â + Ĉ)_ZZ ≻ 0` needs `Φ ≻ 0` and a common month | proved | [`Factor.tableK_posDef_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.tableK_posDef_iff) |
+| 103 | B | The Kalman recursion for a one-dimensional persistent shock (AR(1), random walk) is the closed-form BLP with error `P_N`; weights `k_sΦ(s,T)Π(1 − k_u)`, `≥ 0` when `φ ≥ 0` → 25 | proved | [`Kalman.stateCovMat_eq_ar1`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Kalman.stateCovMat_eq_ar1) |
+| 104 | B | With an unknown mean the Kalman form still gives the closed-form predictor (`X = 1`): the known-mean filter run on the data and on the constant 1, leftover weight `1 − Σg_N` on the GLS mean `Σe_t(1)e_t(x)/F_t / Σe_t(1)²/F_t`; no extra hypothesis; its error is `P_N + (1 − Σg_N)²/I` → 103 | proved | [`Kalman.innovMat_mul_K_mul_transpose`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Kalman.innovMat_mul_K_mul_transpose) |
+| 105 | B | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly | [`Core.integral_sq_blend_given_level`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.integral_sq_blend_given_level) · [S159](studies/runs/cohort-intervals.js) |
+| 106 | G | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly | [`LinexNormal.integral_linex_given_level`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LinexNormal.integral_linex_given_level) · [S160](studies/runs/cohort-linex.js) |
+| 107 | G | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c`, Bayes risk `aμ(g − 1)` (S161) → 106 | proved | [`LinexMgf.integral_exp_shortfall`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LinexMgf.integral_exp_shortfall) |
+| 90 | E | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical | [S138](studies/runs/ultimates-persist.js) · [S139](studies/runs/ultimates-market.js) |
+| 91 | C | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly | [`Factor.crossHat_factor_unbiased`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.crossHat_factor_unbiased) · [S152](studies/runs/pattern-shock-mult.js) |
+| 74 | B | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved | [`Factor.blupL_ne_smul_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.blupL_ne_smul_add) |
+| 75 | B | Ignoring the lag loadings costs at most `Σ (w/s²) g²`, `g` the covariance misfit on the naive weights; not bounded by `max |aₚ − 1|` alone | proved | [`Factor.predMseL_naive_sub_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.predMseL_naive_sub_le) |
+| 76 | B | BF, chain ladder and Benktander are one blend; the BLUP's CL weight is `Z* = p Cov(V,R)/((1−p) Var R)`, `≤ 1` under uncorrelated noise; a prior bias pulls it to CL | proved | [`Benktander.bestZ_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Benktander.bestZ_eq) |
+| 77 | D | On a paid triangle Henderson III given the shape is singular: the newest year's one cell hides `C`, `s²` (and `γλ²`); `Z*` for that year is not identified | proved | [`Factor.hendersonMat_triangle_det_eq_zero`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.hendersonMat_triangle_det_eq_zero) |
+| 78 | D | Pooled (`λ` given, `C = cI`, common `s²`, `τ²`), Henderson III on a paid triangle is nonsingular for `N ≥ 2` under level × pattern means; the plug-in `Z*` reads only the triangle | proved | [`Factor.hendersonMat_pool_triangle_det_ne_zero`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero) |
+| 79 | D | Pooled MINQUE on a paid triangle is nonsingular for any prior, but never reads the newest cell: `γ` needs the oldest year's loading; Finding 78's conditions alone fail (`λ = (0,1,1)`) | proved | [`Factor.minque_pool_obs_det_ne_zero`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.minque_pool_obs_det_ne_zero) |
+| 80 | D | Study S132 (T1 proved, `Factor.benktanderZHatPool_add_mulVec`): Finding 78's rank-one forms against pooled MINQUE: the rank-one estimates' variance grows with the level, MINQUE's does not; in the worlds visited the plug-in `Ẑ` never beats `Z = p`; Lean target T2 (level growth) | numerical | [S132](studies/runs/pooled-minque.js) |
+| 81 | E | Study S134: shrinking the pooled plug-in `Ẑ` towards `p` along `Z_k = p + k(Ẑ − p)`: best `k` is 0 or 1, not in between; no single `k` serves both `Z* ≈ p` and `Z* ≥ 1`; Lean target T3 (`k_opt`) | numerical | [S134](studies/runs/pooled-zhat-shrink.js) |
+| 88 | E | A standard error for every ultimate: calibrated within one segment, too small on a mixed slice and on real paid data (S136) → 97 | partly | [`Benktander.errVar_noise_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Benktander.errVar_noise_add) · [S136](studies/runs/ultimate-se.js) |
+| 89 | B | Estimated ultimates as pricing data: chain ladder enters with volume `w·p`; BF and Benktander are recodes of it → 76 | partly | [`Core.predMse_aggregate_eq_blup_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.predMse_aggregate_eq_blup_add) · [S138](studies/runs/ultimates-persist.js) |
+| 97 | C | The delta-method covariance of ultimates needs uncorrelated targets across accident years; exact for affine estimators → 88 | proved | [`UltimateSE.cov_err_affine`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.UltimateSE.cov_err_affine) |
+| 113 | B | A year's ultimate: the best predictor is Bornhuetter–Ferguson with the credibility estimate of the year's level as prior, Mack's (2000) credible reserve exactly, for any level covariance → 76, 89 | proved | [`UltimatesPricing.blup_trueRatio_eq_bf`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.UltimatesPricing.blup_trueRatio_eq_bf) |
 
 **Several quantities: trend, frequency × severity, layers, tariff**
 
-| # | Part | Claim | Status |
-|---|---|---|---|
-| 21 | A | A known trend moves no weight; an estimated one moves relativities | proved |
-| 22 | B | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved |
-| 32 | B | Separate equals joint frequency × severity without block diagonality | proved |
-| 33 | B | The bias of the pure premium `φ̂ψ̂` is exact | proved |
-| 71 | B | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly |
-| 72 | G | Split frequency × severity never loses to BS on the totals under conjugate frequency, Poisson–gamma and any one-statistic exponential family → 71, 73 | partly |
-| 73 | G | Split loses to BS on totals by at most τ_Y² E[z_Y(φ̂ − E[φ|N])²], any count law; mixed Poisson: ranking only for gamma, Poisson–lognormal counterexample → 72 | partly |
-| 52 | B | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved |
-| 53 | C | Size bands of one cell are uncorrelated iff the count is equidispersed | proved |
-| 54 | C | With a claim stream per band, only shared shocks correlate bands | proved |
-| 59 | D | Layer moments are unbiased only with one volume per cell | partly |
-| 61 | E | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved |
-| 62 | E | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved |
-| 63 | E | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly |
-| 83 | B | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical |
-| 84 | D | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical |
-| 85 | D | A noise estimate that sees claim noise persisting across development months (app `slices.js`, no Lean) → 84 | numerical |
-| 86 | E | The price of the across-month noise fit (app, no Lean) → 85 | numerical |
-| 87 | D | A noise shape fitted over maturity for the across-month noise: a power law (app, no Lean) → 86 | numerical |
-| 96 | D | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved |
-| 98 | G | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family (rank-1/2 `Λ`) gains at most a point at `P = 3` and costs 5–200 × when frequency or tail shape also vary (S153); `P ≥ 6` open → 52, 63, 72 | numerical |
-| 66 | B | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly |
-| 55 | B | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved |
+| # | Part | Claim | Status | Evidence |
+|---|---|---|---|---|
+| 21 | A | A known trend moves no weight; an estimated one moves relativities | proved | [`Unequal.K_detrend`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Unequal.K_detrend) |
+| 22 | B | Vector beats separate credibility only as a predictor, not as a blend → 52 | proved | [`CoreVector.blupW_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CoreVector.blupW_optimal) |
+| 32 | B | Separate equals joint frequency × severity without block diagonality | proved | [`CoreVector.blupW_eq_sepW_of_componentBlockDiag`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CoreVector.blupW_eq_sepW_of_componentBlockDiag) |
+| 33 | B | The bias of the pure premium `φ̂ψ̂` is exact | proved | [`CoreVector.VecEstimates.integral_mul_pred_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CoreVector.VecEstimates.integral_mul_pred_sub) |
+| 71 | B | The MSE of `φ̂ψ̂` needs only the severity's second moments given the counts; against BS on totals it never lost in a Poisson–gamma sweep → 33, 70 | partly | [`FreqSev.mse_purePremium`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.FreqSev.mse_purePremium) |
+| 72 | G | Split frequency × severity never loses to BS on the totals under conjugate frequency, Poisson–gamma and any one-statistic exponential family → 71, 73 | partly | [`FreqSev.integral_sq_sub_eq_add_of_condMean`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean) · [S121](studies/runs/span-fitted.js) |
+| 73 | G | Split loses to BS on totals by at most τ_Y² E[z_Y(φ̂ − E[φ|N])²], any count law; mixed Poisson: ranking only for gamma, Poisson–lognormal counterexample → 72 | partly | [`FreqSev.split_le_totals_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.FreqSev.split_le_totals_add) · [S122](studies/runs/freqsev-mixed-poisson.py) |
+| 52 | B | Layers: the matrix blend beats split and unsplit (common collective) → 22 | proved | [`Layers.matrix_le_split`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Layers.matrix_le_split) |
+| 53 | C | Size bands of one cell are uncorrelated iff the count is equidispersed | proved | [`LayerMoments.covariance_csum`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LayerMoments.covariance_csum) |
+| 54 | C | With a claim stream per band, only shared shocks correlate bands | proved | [`LayerMoments.covariance_csum_streams`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LayerMoments.covariance_csum_streams) |
+| 59 | D | Layer moments are unbiased only with one volume per cell | partly | [`LayerEstimation.Cells.withinS_unbiased`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LayerEstimation.Cells.withinS_unbiased) · [S93](studies/runs/lgpif-layers.js) |
+| 61 | E | At a diagonal truth, fitting cross-layer moments costs the matrix blend | proved | [`Layers.tendsto_plugInPrice`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Layers.tendsto_plugInPrice) |
+| 62 | E | Finding 61's cross term: zero for independent bands; layer slices are never diagonal → 61 | proved | [`Layers.integral_matrixPrice_sub_splitPrice`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Layers.integral_matrixPrice_sub_splitPrice) |
+| 63 | E | The fitted matrix blend's price in closed form; it beats split once `J − 1 > (P + 1)q/β` → 62 | partly | [`Layers.plugInPrice_moment`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Layers.plugInPrice_moment) · [S105](studies/runs/layer-breakeven.js) |
+| 83 | B | Slices of a run-off triangle: the chain ladder is a BS mean over development months; split, per cover or joint, and the break-even `J*` → 63 | numerical | [slices.test.js](app/slices.test.js) |
+| 84 | D | Noise shared by a cover's layers: estimate its covariance with Finding 59's per-pair count, or per cover loses up to 35%; on claim-count (coupled) data the within-month noise is 17–180 × too small → 83 | numerical | [slices.test.js](app/slices.test.js) |
+| 85 | D | A noise estimate that sees claim noise persisting across development months (app `slices.js`, no Lean) → 84 | numerical | [slices.test.js](app/slices.test.js) |
+| 86 | E | The price of the across-month noise fit (app, no Lean) → 85 | numerical | [slices.test.js](app/slices.test.js) |
+| 87 | D | A noise shape fitted over maturity for the across-month noise: a power law (app, no Lean) → 86 | numerical | [slices.test.js](app/slices.test.js) |
+| 96 | D | Cards whose sums insured differ: pooled `Λ̂` reads the spread of their layer means as level variance; the matrix blend is unit-free (amounts or shares) → 52, 59 | proved | [`VecBlendMoments.bestZ_conj`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VecBlendMoments.bestZ_conj) |
+| 98 | G | A severity family does not help the layer blend's mean when it is an exponential family of known shape (`(N, T)` sufficient); layers matter only for uncertain or heavy tails; a scale family (rank-1/2 `Λ`) gains at most a point at `P = 3` and costs 5–200 × when frequency or tail shape also vary (S153); `P ≥ 6` open → 52, 63, 72 | numerical | [S153](studies/runs/layers-lowrank.js) |
+| 66 | B | Where to put a large-loss cap: the count above the cut decides (first-order condition; S112) → 52, 60 | partly | [`Layers.mse_diagonal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Layers.mse_diagonal) · [S112](studies/runs/lgpif-cap.js) |
+| 55 | B | Tariff then experience is the joint BLUP; Copas' shrinkage; year spread | proved | [`Matrix.hendersonMME`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Matrix.hendersonMME) |
 
 **Terms used below.** *corrBS*: the app's correlated fit (the thesis blend on `K̂`, with blended
 cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the best blend with known parameters;

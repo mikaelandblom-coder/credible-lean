@@ -114,6 +114,7 @@ jobs:
           python3 scripts/blueprint_check.py --decls > "$RUNNER_TEMP/decls.txt"
           lake env lean --run scripts/CheckDecls.lean "$RUNNER_TEMP/decls.txt"
           python3 scripts/handbook_check.py
+          python3 scripts/findings_check.py
           python3 scripts/paper_check.py
           python3 scripts/paper_figures.py --check
           python3 scripts/paper_studies.py --check
