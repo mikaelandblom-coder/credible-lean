@@ -1922,14 +1922,22 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   Theorem~\ref{thm:mse_affine_of_levelNoise} for both, then Lemma~\ref{lem:bs_le_affineMse}.
 \end{proof}
 
-\begin{remark}[Finding 116: zero-heavy cohorts judged by their own variance]\label{rem:zeroHeavyT}
+\begin{lemma}[Finding 116: zero-heavy cohorts judged by their own variance]\label{rem:zeroHeavyT}
+  \lean{Finset.card_mul_sum_sq_sub_sq_sum, Fin.sums_on_support, Fin.lagrange_support,
+        Fin.n_sub_one_mul_var, Fin.ratio_eq, Fin.sq_mean_div_sampleVar_le,
+        Fin.sq_mean_div_sampleVar_eq_iff}
+  \leanok
   For $x_1,\dots,x_n \ge 0$ with exactly $k$ nonzero values ($1 \le k < n$),
-  $n\bar x^2/s^2 \le k(n-1)/(n-k)$, with equality iff the nonzero values are equal (Cauchy--Schwarz; not yet in
-  Lean). So a cohort with few loss years is within $\sqrt{k(n-1)/(n-k)}$ of its own standard errors of every
+  $n\bar x^2/s^2 \le k(n-1)/(n-k)$, with equality iff the nonzero values are equal (Cauchy--Schwarz; nonnegativity is not needed). So a cohort with few loss years is within $\sqrt{k(n-1)/(n-k)}$ of its own standard errors of every
   collective mean in $[0,\bar x]$, and per-cohort variances read level differences as noise ($\hat\tau^2 \to 0$, S173).
   By Theorem~\ref{thm:mse_affine_of_levelNoise} the best linear weights need only $\operatorname{E}\sigma_j^2$; a
   per-cohort variance helps only as a signal for the level, e.g.\ through an a priori level in ratio units (S174).
-\end{remark}
+\end{lemma}
+\begin{proof}
+  \leanok
+  With $A = \sum x_i$, $B = \sum x_i^2$ the claim is $A^2 \le kB$, Lagrange's identity over the $k$ nonzero values,
+  whose remainder $\tfrac12\sum\sum(x_i - x_l)^2$ vanishes iff they are equal.
+\end{proof}
 
 \begin{lemma}[Portfolio with level-dependent variances: the weighted mean is level plus noise]\label{lem:levelNoise_basic}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.vol_pos,

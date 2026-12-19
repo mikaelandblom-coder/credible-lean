@@ -7,6 +7,7 @@ import Credibility.ForMathlib.Probability.LinearForms
 import Credibility.ForMathlib.Probability.Lyapunov
 import Credibility.ForMathlib.BigOperators.Pairs
 import Credibility.ForMathlib.BigOperators.Chebyshev
+import Credibility.ForMathlib.BigOperators.SampleVariance
 import Credibility.Models.Data
 import Credibility.Core.Blend
 import Credibility.Core.Weights

@@ -73,7 +73,7 @@ that every Finding has a row and its links resolve.
 | 68 | G | A cohort's variance gains precision from volume only through its mean: blend `(μⱼ, σⱼ²)` jointly; `ζⱼ < Zⱼ` under a common severity → 51 | proved | [`Cumulants.covariance_resVar_mean`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_resVar_mean) |
 | 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved | [`VarianceBlend.mse_affine_of_levelNoise`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.mse_affine_of_levelNoise) |
 | 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved | [`VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub) |
-| 116 | D | Judged by its own variance a zero-heavy cohort is never far above the portfolio: a nonnegative series with `k` nonzero values of `n` has `n x̄²/s² ≤ k(n − 1)/(n − k)`, so per-cohort variances read level differences as noise (`τ̂² → 0`); a level index from uncensored data keeps them as level (S173, S174) → 69, 35 | numerical | [S174](studies/runs/uzb-levelz.js) |
+| 116 | D | Judged by its own variance a zero-heavy cohort is never far above the portfolio: a nonnegative series with `k` nonzero values of `n` has `n x̄²/s² ≤ k(n − 1)/(n − k)`, so per-cohort variances read level differences as noise (`τ̂² → 0`); a level index from uncensored data keeps them as level (S173, S174) → 69, 35 | partly | [`Fin.sq_mean_div_sampleVar_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Fin.sq_mean_div_sampleVar_le) |
 | 60 | F | Held-out years rarely choose between two good fits | proved | [`CrossFit.integral_heldOutScore_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossFit.integral_heldOutScore_sub) |
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved | [`YearEffect.removed_cov_weighted`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.YearEffect.removed_cov_weighted) |
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved | [`Cumulants.covariance_henderson`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_henderson) |
@@ -3068,7 +3068,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Not claimed:** that the (b) results fail for every non-Gaussian law; a Lean bridge "jointly Gaussian ⇒
    `HasFourthCumulant` with `κ₄ = 0`" (Isserlis) is not proved.
 116. **A zero-heavy cohort judged by its own variance is never far above the portfolio, so per-cohort variances read
-   level differences as noise (candidate; on paper and checked numerically, not in Lean; S173, S174; → 69, 35).**
+   level differences as noise (the inequality in Lean, `Fin.sq_mean_div_sampleVar_le` and `…_eq_iff`; the consequence for `τ̂²` and the remedy numerical; S173, S174; → 69, 35).**
    Exploration, 2026-12-19 (Uzbek crop loss costs, `L = max(0, θ − y/ŷ)/θ`). **Statement (every world, no law):** for
    `x₁, …, xₙ ≥ 0` with exactly `k` nonzero values, `1 ≤ k < n`, mean `x̄` and sample variance `s²` (divisor `n − 1`),
    `n x̄²/s² ≤ k(n − 1)/(n − k)`, with equality iff the nonzero values are equal. *Proof:* with `A = Σxᵢ`, `B = Σxᵢ²`,
@@ -3082,7 +3082,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    signal for the level and must enter as one, through an a priori level `mⱼ` (Ohlsson–Johansson ratio units with
    volumes `mⱼ^(2−p)`, the variance function evaluated at `mⱼ`). With `mⱼ` from the uncensored yield-ratio sd the
    Uzbek rates spread with risk (cotton 0.6–8.3 %) and the leftover relative spread is 0 (Z = 0 on the loss cost).
-   **Lean target:** the inequality and its equality case (finite sums, Cauchy–Schwarz), stated for `Fin n → ℝ`.
+   **In Lean** (`ForMathlib/BigOperators/SampleVariance`): the inequality and its equality case, via Lagrange's identity over the support; nonnegativity of the `xᵢ` is not needed. The numerical parts (S173, S174) stay as studies.
    **Not claimed:** that `τ̂² = 0` follows for every portfolio (it depends on how many cohorts lie below the mean and on
    their variances); that the level-index estimator beats one pooled Z in general (S174 is one data pair; held-out years
    do not separate them).
