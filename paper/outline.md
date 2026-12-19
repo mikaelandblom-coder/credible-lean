@@ -131,7 +131,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- Finding 118 (2026-12-19): next to the two-estimator blend (Parodi & Bonche's client-in-the-market factor): with the client inside the market `Z` can be negative with true moments (down to `−s/(1 − s)`); the market without the client gives the same premium with `Z₋ = s + (1 − s)Z ∈ [0, 1)`. Cite Parodi & Bonche (2010, *Variance* 4(1)); concordance `BlendMoments.bestZ_reanchor`, `bestZ_clientMarket_neg_iff`.
+- (Cleared 2026-12-19: Finding 118 in §3 "Above one", the Parodi and Bonche mention and concordance (14).)
 - (Cleared 2026-12-13: Findings 101 (S163), 108–111 in §8.3 "What the fit costs, and which fit to use" and the concordance; Rao (1971), Teunissen & Amiri-Simkooei (2008) added to the references.)
 - (Cleared 2026-12-13: U6b `Kalman`, `KalmanMean`, `RatioUnits` now §8.8 "A persistent shock over many years: the Kalman form" and §8.9 "A multiplicative tariff as a change of units", both listed in the §8 intro; U1 (Henderson III as one generic estimator, in §8.3 "Estimating it" and the concordance); Findings 103, 104, also removed from the open list in §10 "Time".)
 - (Cleared 2026-12-13: U6 items 1, `TotalRisk` and `CommonCov`: §8 intro now says most extensions, not all, are a new `K` and lists each subsection's part (A–G); new §8.7 "Totals over correlated cohorts, and one common covariance" (Findings 67, 56) and a concordance entry.)

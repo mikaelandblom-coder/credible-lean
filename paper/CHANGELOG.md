@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-19
+- §3 "Above one" (negative factors): a client inside its market has a best factor in $[-s/(1-s), 1)$, negative with true moments; use the market without the client, $Z_- \in [0,1)$, never clip (Finding 118, Parodi and Bonche 2010); concordance entry (14) now has Lean names.
 - §10 novelty table, Finding 35 row: Hamman et al. (2018) read in full; their bias of inverse-variance weights arises under normal data too (Hedges' $d$ has its own estimate in its variance formula, none at zero effect), so no skew is needed there either and the skew channel is still not theirs; Wang and Fuller stay abstract only.
 - §10 novelty table, Finding 35 row: Doncaster and Spake (2018) read in full; under normal data their own-variance weights leave a mean unbiased and understate its variance, so the skew channel is not in their paper.
 - §3 "Above one": a factor above one is about shared noise exceeding the cohort's own, not size; under a shock with loadings it needs unequal loadings, equal loadings keep every factor in $(0, 1)$ (Finding 114); same point in §8 "Shocks that do not shrink", the clipping row of the thesis comparison and the concordance. §5: the best balanced correction is named, the shift is the simple alternative with a bounded excess; new paragraph "How to read a cost" (root, data and caution yardsticks). §10 novelty table: three abstract-only rows annotated or softened (no open full text reachable).

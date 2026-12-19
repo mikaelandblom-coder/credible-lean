@@ -861,6 +861,14 @@ which happens smoothly with three or more cohorts (e.g.\ $\tau^2 = 1$, noise sd 
 $\rho_{12} = 0.75$, cohort~3 independent: $b \approx (1.17, -0.18, 0.01)$ and
 $z_1 \approx -0.47$), and $z_j$ can be large near the singularity.
 
+A negative factor also arises with no correlation between cohorts: a client blended with a
+market that contains it. If the client has share $s$ of the market, the true best factor lies in
+$[-s/(1-s),\,1)$ and is negative exactly when the client's own error is large next to the
+market's other noise, so a premium that moves \emph{away} from the market is right there. Clipping
+it at $0$ is wrong; the market without the client gives the same premium with
+$Z_- = s + (1-s)Z \in [0, 1)$, which needs no clipping (Parodi and Bonche's setting;
+\finding{118}, \hb{res:bestZ}{1}).
+
 \watch
 \begin{itemize}
   \item \emph{In a fitted model, look twice at extreme factors.} With the
@@ -3760,8 +3768,8 @@ on the same data is open (Section~\ref{sec:open}). Gisler's (1980) one
 portfolio cap became contract-dependent trimming in robust credibility
 (Künsch 1992; Gisler and Reinhard 1993); \finding{66} prices only the single
 cap. The thesis
-also discusses the credibility factor of Parodi and Bonche, which is not
-formalized here. Wen and Wu (2011) allow any covariance matrix between
+also discusses the credibility factor of Parodi and Bonche, a two-estimator
+blend with the client inside the market (Section~\ref{sec:z}, \finding{118}). Wen and Wu (2011) allow any covariance matrix between
 the risk levels, with noise still independent across risks: in this
 paper's terms a level covariance $L$, not correlated noise. Zhang, Cui and
 Chen (2017) add a permanent common effect and a correlation of each risk's
@@ -4533,7 +4541,10 @@ definitions or steps of a derivation.
     \hb{res:bs}{8}, \hb{res:bs_tau}{38} ·
     \lean{Credibility.bs_z},
     \lean{Credibility.Model.tauHatBS_unbiased} (eq.~(13) with $1/J$).
-  \item[(14)] The Parodi--Bonche factor: literature, not formalized.
+  \item[(14)] The Parodi--Bonche factor (client inside the market).
+    \hb{res:bestZ}{1} ·
+    \lean{Credibility.BlendMoments.bestZ_reanchor},
+    \lean{Credibility.BlendMoments.bestZ_clientMarket_neg_iff}.
   \item[(15)--(16)] The data model and the covariance of observations.
     \hbsec{sec:setting}{1}, \hb{res:exists}{21} ·
     \lean{Credibility.Model.exists_noise_iff},
