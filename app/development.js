@@ -651,5 +651,43 @@
     return out;
   }
 
-  return { disagree, levelRatio, rescale, productYears, COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
+  /**
+   * "Check your data" (Venter 2006, studies/literature.md §10bl; distribution-free, no fit beyond the chain-ladder factors): two checks of the
+   * assumptions the ultimates lean on, on a cumulative triangle `tri[s][a]` (null where not yet seen).
+   *  `corr`: for each pair of adjacent development steps a → a+1 and a+1 → a+2, the correlation r of the age-to-age factors over the accident
+   *    months that have both (n ≥ 4), with t = r√((n − 2)/(1 − r²)); `flag` when |t| exceeds the two-sided 5% point of t(n − 2). Chain ladder assumes uncorrelated factors.
+   *  `diag`: the standardised one-step residuals eₛₐ = (X[s][a+1] − f̂ₐ X[s][a]) / √X[s][a] by calendar diagonal k = s + a + 1: n, their mean, t = mean / (sd/√n)
+   *    (n ≥ 3) and the share positive; `flag` when |t| exceeds the 5% point of t(n − 1). A diagonal whose residuals lean one way is a calendar-year effect (inflation, a change in
+   *    claims handling), which accident-month independence rules out.
+   * `corrFlagged`/`corrPairs`, `diagFlagged`/`diagCount`: how many were flagged of how many tested (about 5% by chance alone).
+   */
+  const tCrit = (df) => 1.96 + (1.96 ** 3 + 1.96) / (4 * df) + (5 * 1.96 ** 5 + 16 * 1.96 ** 3 + 3 * 1.96) / (96 * df * df); // two-sided 5% point of t(df), Cornish–Fisher
+  function triangleChecks(tri) {
+    const S = tri.length, { f } = fitPattern(tri), seen = (s, a) => a <= S - 1 - s && tri[s][a] != null;
+    const fac = (s, a) => (seen(s, a + 1) && tri[s][a] > 0 ? tri[s][a + 1] / tri[s][a] : null);
+    const corr = [];
+    for (let a = 0; a + 2 < S; a++) {
+      const xs = [], ys = [];
+      for (let s = 0; s < S; s++) { const u = fac(s, a), v = fac(s, a + 1); if (u !== null && v !== null) { xs.push(u); ys.push(v); } }
+      const n = xs.length; if (n < 4) continue;
+      const mx = xs.reduce((p, q) => p + q, 0) / n, my = ys.reduce((p, q) => p + q, 0) / n;
+      let sxy = 0, sxx = 0, syy = 0;
+      for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2; }
+      if (!(sxx > 0 && syy > 0)) continue;
+      const r = sxy / Math.sqrt(sxx * syy), t = r * Math.sqrt((n - 2) / Math.max(1 - r * r, 1e-12));
+      corr.push({ a, r, n, t, flag: Math.abs(t) > tCrit(n - 2) });
+    }
+    const diag = [];
+    for (let k = 1; k < S; k++) {
+      const e = [];
+      for (let s = 0; s < S; s++) { const a = k - s - 1; if (a >= 0 && a + 1 < S && seen(s, a + 1) && tri[s][a] > 0) e.push((tri[s][a + 1] - f[a] * tri[s][a]) / Math.sqrt(tri[s][a])); }
+      const n = e.length; if (n < 3) continue;
+      const m = e.reduce((p, q) => p + q, 0) / n, sd = Math.sqrt(e.reduce((p, q) => p + (q - m) ** 2, 0) / (n - 1));
+      const t = sd > 0 ? m / (sd / Math.sqrt(n)) : 0;
+      diag.push({ k, n, mean: m, share: e.filter((x) => x > 0).length / n, t, flag: Math.abs(t) > tCrit(n - 1) });
+    }
+    return { corr, diag, corrPairs: corr.length, corrFlagged: corr.filter((c) => c.flag).length, diagCount: diag.length, diagFlagged: diag.filter((d) => d.flag).length };
+  }
+
+  return { disagree, levelRatio, rescale, productYears, COVERS, LAYERS, RATE, THETA, THETA_N, FREQ, SEV, COUNT_SPEED, DEFAULTS, PHI, makeWorld, expected, expectedN, draw, bsFit, fitProduct, collectProduct, summarizeProduct, aggregate, toCSV, members, truth, fitPattern, triangleChecks, minque, zHat, estimate, collect, summarize, yearView, additiveFit, deltaCov, ultimateSE, ultimateSEParts, ultimateSESlice, yearSE, totalSE, SE_CAS };
 });

@@ -48,6 +48,16 @@
       $('dv-table').innerHTML = `<table><thead><tr><th>Accident ${un}</th>${cols.map((a) => `<th>${a + 1}</th>`).join('')}</tr></thead><tbody>` +
         tri.map((row, s) => `<tr><td>${dvLab(s)}${s === S - 1 ? (R ? ' (latest)' : ' (today)') : ''}</td>${cols.map((a) => `<td>${row[a] == null ? '' : fmtv(row[a])}</td>`).join('')}</tr>`).join('') +
         `</tbody></table><p class="sub" style="margin:4px 0 0">Columns are development ${R ? 'years' : 'months'}${step > 1 ? ` (every ${step}th shown)` : ''}; ${R ? 'cell (s, a) was reported in calendar year s + a.' : 'cell (s, a) was reported in calendar month s + a.'}</p>`;
+      // Check your data (Venter 2006): the two assumptions the chain-ladder ultimates lean on, tested on the triangle shown.
+      { const ck = DV.triangleChecks(tri), lab = (a) => `${a + 1}→${a + 2}`, sg = (x, d) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d);
+        const cr = ck.corr.filter((c) => c.flag), dg = ck.diag.filter((d) => d.flag), last = ck.diag.slice(-6);
+        $('dv-checks').innerHTML = ck.corrPairs + ck.diagCount === 0 ? '<p class="sub">Too few observed cells to check.</p>' :
+          `<p class="sub" style="margin:4px 0">Two cheap checks of what chain ladder and the accident-${un} independence behind the ultimates assume (distribution-free; about 1 test in 20 flags by chance alone).</p>` +
+          `<p class="sub" style="margin:4px 0"><b>Consecutive factors</b> should be uncorrelated: ${ck.corrFlagged} of ${ck.corrPairs} adjacent pairs of age-to-age factors flagged${cr.length ? ' (' + cr.slice(0, 6).map((c) => `${lab(c.a)} with ${lab(c.a + 1)}: r = ${sg(c.r, 2)}, n = ${c.n}`).join('; ') + (cr.length > 6 ? '; …' : '') + ')' : ''}. A run of flags of one sign says the next step is predictable from the last (negative: a high factor is followed by a low one, the case Venter finds in the BBMW triangle).</p>` +
+          `<p class="sub" style="margin:4px 0"><b>Calendar diagonals</b> should not lean one way: ${ck.diagFlagged} of ${ck.diagCount} flagged. Latest diagonals (mean standardised residual of the step, share positive, t):</p>` +
+          '<div class="tablewrap"><table><thead><tr><th>Diagonal</th><th class="num">Cells</th><th class="num">Mean residual</th><th class="num">Share positive</th><th class="num">t</th></tr></thead><tbody>' +
+          last.map((d) => `<tr><td>${dvLab(d.k)}${d.flag ? ' ⚑' : ''}</td><td class="num">${d.n}</td><td class="num">${sg(d.mean, 2)}</td><td class="num">${(100 * d.share).toFixed(0)}%</td><td class="num">${sg(d.t, 1)}</td></tr>`).join('') + '</tbody></table></div>' +
+          `<p class="sub" style="margin:4px 0 0">A flagged diagonal with the same sign in its recent neighbours is a calendar-year effect (inflation, a change in claims handling): accident ${un}s are then not independent and the factors drift with the calendar, which the Benktander family and its standard errors do not model.${dg.length ? '' : ' None here.'}</p>`; }
       // Chart: one line per accident month, older months darker; the dot at the end of each line is its latest value (today).
       const C = cssVar('--fit'), svg = $('dv-chart'); svg.innerHTML = '';
       legend($('dv-legend'), [[`${sl.name}: cumulative incurred${dvs.perVol ? ' per unit of volume' : ''}, one line per accident ${un} (darker = older); dots = ${R ? 'the latest diagonal' : 'today'}`, C]]);

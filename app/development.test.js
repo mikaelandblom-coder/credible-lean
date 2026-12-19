@@ -388,3 +388,32 @@ test('SE_CAS: the coverage numbers shown on the page are the ones in the S136 ou
     assert.ok(part.includes(`${D.SE_CAS[meas].n} companies`));
   }
 });
+
+test('triangleChecks (Venter 2006): independent factors rarely flag; a calendar-year shock flags its diagonal with a positive mean; alternating factors flag the correlation', () => {
+  const S = 12, f0 = Array.from({ length: S - 1 }, (_, a) => 1 + 1.5 / (a + 1) ** 1.3);
+  const build = (r, opts) => {
+    const o = opts || {}, tri = [];
+    for (let s = 0; s < S; s++) {
+      const row = [100 * (1 + 0.1 * r.unit(1, true))]; let prev = 0;
+      for (let a = 0; a < S - 1 - s; a++) {
+        const z = r.unit(1, true), g = o.anti ? -0.6 * prev + 0.8 * z : z; prev = g;
+        let f = 1 + (f0[a] - 1) * (1 + 0.08 * g);
+        if (o.shock && s + a + 1 === S - 1) f = 1 + (f - 1) * 1.5;
+        row.push(row[a] * f);
+      }
+      tri.push(row.concat(Array(s).fill(null)));
+    }
+    return tri;
+  };
+  const r = E.rng(11); let cf = 0, cp = 0, df = 0, dc = 0;
+  for (let i = 0; i < 200; i++) { const c = D.triangleChecks(build(r)); cf += c.corrFlagged; cp += c.corrPairs; df += c.diagFlagged; dc += c.diagCount; }
+  assert.ok(cp > 1000 && cf / cp < 0.12, `correlation flags by chance ${cf}/${cp}`);
+  assert.ok(df / dc < 0.12, `diagonal flags by chance ${df}/${dc}`);
+  let hit = 0; const N = 100;
+  for (let i = 0; i < N; i++) { const c = D.triangleChecks(build(r, { shock: true })), d = c.diag.find((x) => x.k === S - 1); if (d && d.flag && d.mean > 0 && d.share > 0.7) hit++; }
+  assert.ok(hit > 0.8 * N, `shock found in ${hit}/${N}`);
+  let anti = 0, wrong = 0, tot = 0; for (let i = 0; i < N; i++) { const c = D.triangleChecks(build(r, { anti: true })); anti += c.corr.filter((x) => x.flag && x.r < 0).length; wrong += c.corr.filter((x) => x.flag && x.r > 0).length; tot += c.corrPairs; }
+  assert.ok(anti / tot > 0.2 && wrong / tot < 0.04, `negative correlation found ${anti}/${tot}, positive ${wrong}`);
+  const c = D.triangleChecks(build(E.rng(3)));
+  c.corr.forEach((x) => { assert.ok(x.r >= -1 && x.r <= 1 && x.n >= 4); }); c.diag.forEach((x) => { assert.ok(x.share >= 0 && x.share <= 1 && x.n >= 3); });
+});
