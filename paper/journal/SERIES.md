@@ -63,8 +63,10 @@ easily a reader can follow the proofs:
   one-line reason.
 - **No forward references in proofs.** If one is unavoidable, say why it is not circular.
 - **A proof by substitution says where the formula comes from** (one sentence, e.g. Sherman–Morrison).
-- **Reviewers see only the PDF.** The concordance is a GitHub link, so an AI reviewer cannot
-  audit the Lean. Give it `concordance.md` together with the PDF.
+- **Reviews are of the PDF only** (owner, 2026-12-19: attaching several files is impractical).
+  A reviewer checks the math and the prose; whether the Lean statements match the wording is
+  covered by the owner's statement check (`statement-check.md`), not by external review. A
+  reviewer's remark that it could not audit the Lean is expected and needs no action.
 
 ## Suggested order
 
