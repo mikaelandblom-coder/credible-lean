@@ -58,7 +58,10 @@ tactics.
   (e.g. Opus: the Lean statement; Sonnet: the app step after it), each with its own
   environment and model line.
 - Handoff by buttons (owner, 2026-12-19): after writing the prompt block and the
-  lines below it, ask with `AskUserQuestion` (not a typed "yes"). Options:
+  lines below it, ask with `AskUserQuestion` (not a typed "yes"). The dialog
+  covers the chat on the phone, so it must stand alone: the question text holds
+  one line on what this chat did, then the direction lines (Who uses it, How
+  common, Does it generalize, Environment, Model), a few words each. Options:
   **Start next session** (label names environment and model, e.g. "lean · Opus";
   preview shows the prompt), **Continue here**, **Just the prompt**. The built-in
   free-text "Other" is the owner's way to steer: treat its text as the instruction
