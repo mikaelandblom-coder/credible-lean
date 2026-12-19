@@ -264,6 +264,10 @@ and the blueprint; the others point to it. Don't restate across them.
   stale claims (e.g. a direction called open that is now done).
 - A catch-up chat takes one section or theme, ticks items off as it goes, and
   deletes the "*Done*" notes it leaves (the commit log keeps them).
+- Feedback (owner, 2026-12-19): a review of a document (AI or human) is applied
+  to the document directly, with no triage file. What it teaches beyond that
+  document goes to a lessons list (articles: "Lessons from feedback" in
+  `paper/journal/SERIES.md`). Say which points were not applied, and why.
 
 ## Studies
 Simulation scripts `studies/runs/*.js`, outputs `studies/runs/*.out.txt`. Numbered observations

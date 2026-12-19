@@ -19,10 +19,14 @@ is still to be done; the lines below are from the paper's section list and the e
 | 5 | Correlated credibility on four public data sets | What correlation changes on Hachemeister, workers' compensation, Wisconsin, US crop: portfolio-total risk more than individual rates | §9 "Four public data sets" | Not started; the honest negative result (paper §9) is the message |
 | 6 | (optional) A formalized credibility theory in Lean 4 | How the theory was formalized, what Lean caught (thesis gaps, Findings) | Blueprint, `FINDINGS.md`, paper §1.1 | Optional; venue would be a formalization or CS audience |
 
-## Lessons from the owner's read of article 1 (2026-12-16)
+## Lessons from feedback
 
-Gaps the owner found in article 1 (`paper/reviews/2026-12-16-owner-article-review.md`); later
-articles must not bring them back.
+Every review an article receives (owner, AI, later referees) is applied to the article directly;
+what generalizes lands here, and later articles must not bring it back.
+
+### The owner's read of article 1 (2026-12-16)
+
+Gaps the owner found in article 1 (`paper/reviews/2026-12-16-owner-article-review.md`).
 
 - **Say which noise model.** Article 1 states its estimators under (M2), fixed `ρᵢⱼ` with `σ²/w`,
   where the noise covariance falls with volume. A common shock does not (Finding 23). Article 2 is
@@ -45,6 +49,22 @@ articles must not bring them back.
   45, 46, 57, 58, 64, 94, 95, 108–110, and 23 (its estimators must fit the shock model).
 - **Say how to read a cost:** square root for the typical error, and a data-equivalent yardstick
   (review file, follow-up 2).
+
+### Gemini's review of article 1, version 1 (2026-12-19)
+
+It found no mathematical error and recomputed every example. Its points were about how
+easily a reader can follow the proofs:
+- **A remark that changes an assumption shows the changed formula.** The `b ≥ 0` remark stated
+  its conclusion, and a reader who checked it with the displayed eq. (7), which assumes GLS
+  weights, saw a contradiction. When a remark leaves the setting of a displayed formula, it
+  gives the formula that holds instead, or at least says that the displayed one does not apply.
+- **A classical inequality used inside a proof is its own named step**, with a one-line plan
+  before a lifted or auxiliary construction, and every "increases" or "clearly" gets its
+  one-line reason.
+- **No forward references in proofs.** If one is unavoidable, say why it is not circular.
+- **A proof by substitution says where the formula comes from** (one sentence, e.g. Sherman–Morrison).
+- **Reviewers see only the PDF.** The concordance is a GitHub link, so an AI reviewer cannot
+  audit the Lean. Give it `concordance.md` together with the PDF.
 
 ## Suggested order
 

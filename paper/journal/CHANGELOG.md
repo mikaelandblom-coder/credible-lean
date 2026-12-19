@@ -11,6 +11,7 @@ One line per change a reader would notice (a corrected claim, a new result, a ch
 statement on checks); typo fixes are not listed.
 
 ## Unreleased (after version 1)
+- Gemini review of version 1 (2026-12-19): the remark after Proposition 5.7 gives the factor for weights `b ≥ 0`, `zⱼ = (τ²(1−bⱼ) − λⱼ)/Var(μ̂ⱼ − μ̂)`, with an example of a negative factor; Proposition 4.9's proof has a plan and Wielandt's inequality as a separate step; Proposition 6.5 says where its formula comes from; small steps written out in Theorem 3.2, Proposition 5.3 (no circularity), Theorem 6.2 and Theorem 8.1.
 - Findings pass (2026-12-16): Remark 2.4 adds that equal covariances need nearly equal volumes under (M2); after Corollary 6.4, the plug-in BLUP can lose to the plug-in blend; errors are averages over cohorts; forcing `b ≥ 0` does not remove negative factors (after Proposition 5.7).
 - Owner's read of 2026-12-16 (`paper/reviews/2026-12-16-owner-article-review.md`): new Remark 2.4 on
   fixed correlation (M2) against a common shock, so that a factor above one is no longer tied to a

@@ -448,7 +448,7 @@ of ones and $e_j$ the $j$th unit vector.
 \begin{proof}
   $K^{-1} \succ 0$ gives $\one^\top K^{-1}\one > 0$, so $s^2$ and $b$ are defined. Then
   $Kb = s^2\one$ and $\sum_j b_j = s^2\,\one^\top K^{-1}\one = 1$. Hence $b^\top Kb = s^2\sum_j b_j = s^2$
-  and, for $\sum_j d_j = 1$, $d^\top Kb = s^2$. Expanding,
+  and, for $\sum_j d_j = 1$, $d^\top Kb = s^2\sum_jd_j = s^2$, and $b^\top Kd = s^2$ too since $K$ is symmetric. Expanding,
   $(d - b)^\top K(d - b) = d^\top Kd - 2s^2 + s^2$. The last claim holds because $K \succ 0$.
 \end{proof}
 
@@ -696,9 +696,13 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   \end{enumerate}
 \end{proposition}
 \begin{proof}
+  \emph{Plan.} Part (b) compares the two errors for fixed weights. For (a) we add the target as one more
+  coordinate, so that the error of any weights and the price $q$ of using the wrong ones are values of a single
+  quadratic form, and apply Wielandt's inequality (a sharpened Cauchy--Schwarz inequality) to that form once.
+
   Write $m = \lambda_{\min}$, $M = \lambda_{\max}$. For $(d, \theta) \in \mathbb R^J \times \mathbb R$ let
   $Q(d, \theta) = \Var(\sum_i d_i\hmu_i - \theta\mu_j) = d^\top Kd - 2\theta\tau^2d_j + \theta^2\tau^2$, and $\tilde Q$ the
-  same with $\tilde K$. Then
+  same with $\tilde K$; both are positive semidefinite, being variances of linear combinations. Then
   \[
     Q(d, \theta) = \tau^2\bigl(\lVert d\rVert^2 - 2\theta d_j + \theta^2\bigr) + d^\top Nd, \qquad
     \tilde Q(d, \theta) = \tau^2\bigl(\lVert d\rVert^2 - 2\theta d_j + \theta^2\bigr) + \sum_iv_id_i^2 ,
@@ -710,8 +714,9 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   \end{equation}
   Taking $\theta = 1$ gives (b).
 
-  (a) The first inequality is Lemma~\ref{lem:blup}. For the second we use Wielandt's inequality, proved here once.
-  \emph{Let $Q$, $\tilde Q$ be positive semidefinite quadratic forms on a real vector space, with polar forms
+  (a) The first inequality is Lemma~\ref{lem:blup}. For the second we use the following inequality.
+
+  \emph{Step 1 (Wielandt's inequality). Let $Q$, $\tilde Q$ be positive semidefinite quadratic forms on a real vector space, with polar forms
   $Q(x, y)$, $\tilde Q(x, y)$, such that $m\tilde Q \le Q \le M\tilde Q$. If $\tilde Q(x, y) = 0$, then
   $Q(x, y)^2 \le \bigl(\tfrac{M - m}{M + m}\bigr)^2Q(x)\,Q(y)$.}
   If $Q(x)Q(y) = 0$ this is the Cauchy--Schwarz inequality for $Q$. Otherwise take real $\alpha$, $\beta$ and put
@@ -721,7 +726,7 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   replaced by $-\beta$ this gives $(M + m)\,\lvert X\rvert \le (M - m)S$. Choosing $\alpha = \sqrt{Q(y)}$, $\beta = \sqrt{Q(x)}$
   makes $S = 2Q(x)Q(y)$ and $\lvert X\rvert = 2\sqrt{Q(x)Q(y)}\,\lvert Q(x, y)\rvert$, which is the claim.
 
-  Now let $h = \tilde d - d^*$, so $\sum_ih_i = 0$, and $q = h^\top Kh$; by \eqref{eq:pyth},
+  \emph{Step 2 (the price of the wrong weights).} Let $h = \tilde d - d^*$, so $\sum_ih_i = 0$, and $q = h^\top Kh$; by \eqref{eq:pyth},
   $\mse_j(\tilde d) = \mse_j(d^*) + q$. By Lemma~\ref{lem:blup} for $K$ and for $\tilde K$ (whose best predictor is
   $\tilde d$), $Kd^* - \ell$ and $\tilde K\tilde d - \ell$ are constant vectors, so
   $h^\top(Kd^* - \ell) = 0 = h^\top(\tilde K\tilde d - \ell)$ and $h^\top(K\tilde d - \ell) = q$. Take
@@ -735,7 +740,7 @@ $\lambda_{\min}$, $\lambda_{\max}$ be its extreme eigenvalues, so $0 \le \lambda
   $q \le \bigl(\tfrac{M - m}{M + m}\bigr)^2\bigl(\mse_j(d^*) + q\bigr)$. This is trivial if $q = 0$. Since
   $1 - \bigl(\tfrac{M - m}{M + m}\bigr)^2 = 4mM/(M + m)^2$, it gives $q \le \frac{(M - m)^2}{4mM}\mse_j(d^*)$, hence
   $\mse_j(\tilde d) = \mse_j(d^*) + q \le \frac{(M + m)^2}{4mM}\mse_j(d^*)$, the second inequality. The bound $1/(1 - \delta^2)$ follows because $(M + m)^2/(4mM) = (R + 1)^2/(4R)$ with
-  $R = M/m$ increases in $R \ge 1$, and $R \le (1 + \delta)/(1 - \delta)$, for which it equals $1/(1-\delta^2)$.
+  $R = M/m$ increases in $R \ge 1$ (its derivative is $(R^2 - 1)/(4R^2) \ge 0$), and $R \le (1 + \delta)/(1 - \delta)$, for which it equals $1/(1-\delta^2)$.
 
   (c) The eigenvalues of $\bigl(\begin{smallmatrix}1 & r\\ r & 1\end{smallmatrix}\bigr)$ are $1 \pm |r|$, so
   $(M + m)^2/(4mM) = 4/(4(1 - r^2))$.
@@ -863,8 +868,10 @@ blend of cohort~1 as $\hmu_1^{\,b} = c_1\hmu_1 + (1 - c_1)\hmu_2$.
   $1 - b_1 = A_1/D$ and $z_1 = \tau^2/A_1$ give the first identity. Then
   $c_1 = A_2/D + \tau^2/D$, and $1 - c_1 = (D - A_2 - \tau^2)/D = (A_1 - \tau^2)/D
   = \sigma_1(\sigma_1 - \rho\sigma_2)/D$. For the limit: for $\rho \ne \rho^*$ the blend is the
-  BLUP (Theorem~\ref{thm:price}, proved in Section~\ref{sec:blup}, $J = 2$), the weights $d^*$ of Lemma~\ref{lem:blup} depend
-  continuously on $K \succ 0$, and the formula for $c_1$ is continuous at $\rho^*$, where $A_2 = D$.
+  BLUP (Theorem~\ref{thm:price} with $J = 2$; it is proved in Section~\ref{sec:blup} without this section, so
+  the argument is not circular), the weights $d^*$ of Lemma~\ref{lem:blup} depend
+  continuously on $K \succ 0$, and the formula for $c_1$ is continuous at $\rho^*$, where $A_1 = 0$ (since $b = e_1$ there, so
+  $1 - b_1 = A_1/D = 0$) and hence $A_2 = D$.
 \end{proof}
 
 So a reported $z_1$ of $-3$ or $40$ near $\rho^*$ is not a sign that the rate is extreme: the
@@ -966,8 +973,14 @@ effect of clipping exact.
 \end{proof}
 
 Forcing the portfolio weights to be nonnegative, a tempting cure for negative factors, does not remove
-them: with $b$ the minimum-variance weights subject to $b \ge 0$, the factor is nonnegative for every
-cohort that keeps a positive weight and can be negative only for the cohorts set to zero. Against a nearly
+them. Let $b$ be the minimum-variance weights subject to $b \ge 0$. Formula \eqref{eq:zj} no longer
+applies, since it rests on $Kb = s^2\one$; the optimality (Karush--Kuhn--Tucker) conditions give instead
+$Kb = s^2\one + \lambda$ with $\lambda \ge 0$ and $\lambda_jb_j = 0$. So $\cov(\hmu_j - \hmu, \hmu) = \lambda_j$, and
+Lemma~\ref{lem:vertex} gives $z_j = \bigl(\tau^2(1 - b_j) - \lambda_j\bigr)/\Var(\hmu_j - \hmu)$. The factor is therefore
+nonnegative for every cohort that keeps a positive weight, and negative exactly for a cohort set to zero
+with $\lambda_j > \tau^2$. For example, $\tau^2 = 1$ and
+$K = \bigl(\begin{smallmatrix} 2 & 0 & 5\\ 0 & 2 & 5\\ 5 & 5 & 30\end{smallmatrix}\bigr)$ give $b = (\frac12, \frac12, 0)$,
+$Kb = (1, 1, 5)$, $\lambda_3 = 4$ and $z_3 = (1 - 4)/21 = -\frac17$. Against a nearly
 singular estimated $K$, damping (Section~\ref{sec:estimation}) is the better tool; if a sign rule is required,
 clipping $z_j$ is.
 
@@ -1013,7 +1026,7 @@ so its error is $E_j(z) = \mse_j(\omega(z))$. The BLUP is characterized by a fir
   and $-\tau^2 = 0$, impossible; so $z_j \ne 0$ and $K_{ij} = m/z_j$ for all $i \ne j$.
 
   ($\Leftarrow$) Let $K_{ij} = \gamma$ for all $i \ne j$. Then $Ke_j = \gamma\one + (K_{jj} - \gamma)e_j$. If $K_{jj} = \gamma$,
-  then $K^{-1}\one \propto e_j$, so $b = e_j$, excluded. So $K_{jj} \ne \gamma$; put $z = \tau^2/(K_{jj} - \gamma)$. Then
+  then $Ke_j = \gamma\one$ with $\gamma = K_{jj} > 0$, so $K^{-1}\one = e_j/\gamma$ and $b = e_j$, excluded. So $K_{jj} \ne \gamma$; put $z = \tau^2/(K_{jj} - \gamma)$. Then
   $zKe_j - \tau^2e_j = z\gamma\,\one$, hence $K\omega(z) - \ell$ is constant, and $\omega(z) = d^*$ by
   Lemma~\ref{lem:constant}. So $E_j(z) = \mse_j(d^*)$ is the least error of any weights summing to
   one, $z$ is a best factor, and $z = z_j$ by uniqueness (Theorem~\ref{thm:z}(ii)).
@@ -1076,6 +1089,12 @@ three means. We write $\sigma$ for the vector $(\sigma_i)$, $\sigma_i = \sqrt{v_
   $z = \tau^2/(\tau^2 + (1 - \rho)\sigma^2)$.
 \end{proposition}
 \begin{proof}
+  \emph{Where the formula comes from.} By Lemma~\ref{lem:blup}, $d^* = K^{-1}(\tau^2e_j + m\one)$ for a number $m$.
+  Here $K = \operatorname{diag}(\delta) + \rho\,\sigma\sigma^\top$ is diagonal plus rank one, so by the
+  Sherman--Morrison formula $K^{-1}e_j$ is a combination of $e_j$ and $\operatorname{diag}(\delta)^{-1}\sigma$, and
+  $K^{-1}\one \propto b$. So $d^*$ combines $\hmu_j$, the $\sigma/\delta$-weighted mean and $\hmu$; the proof checks the
+  coefficients.
+
   Put $x = (\sigma_i/\delta_i)_i \ne 0$. Then $x^\top Kx = \sum_i\delta_ix_i^2 + \rho(\sigma^\top x)^2
   = Q + \rho Q^2 = Q(1 + \rho Q)$, which is positive because $K \succ 0$ and $Q > 0$; so $1 + \rho Q > 0$.
   Let $\bar x = x/S$, so $\sum_i\bar x_i = 1$ and $\bar\mu_\sigma = \bar x^\top\hmu$, and let $d$ be the weights of the
@@ -1337,12 +1356,14 @@ these are $T$, $\sum_t\sqrt{w_{it}w_{jt}}$ and $T - 2$.
   The estimated $\hat h_j$ remove this in expectation. The $\tau^2$ part is $\tau^2\sum_jw_{j*}\bigl(1 - 2q_j + \sum_iq_i^2\bigr)
   = \tau^2\bigl(w_{**} - \sum_iw_{i*}^2/w_{**}\bigr)$. The last denominator is positive if and only
   if at least two $w_{j*}$ are positive, i.e.\ $J \ge 2$. For equal histories
-  $D_{ij} = S_{ij} + (T - 2)w_{i*}w_{j*}/S_{ij}$, which is $0$ for $T = 1$ and positive for $T \ge 2$ since then $n_{ij} \ge 0$.
+  $D_{ij} = S_{ij} + (T - 2)w_{i*}w_{j*}/S_{ij}$. For $T = 1$, $S_{ij}^2 = w_{i1}w_{j1} = w_{i*}w_{j*}$, so $D_{ij} = 0$;
+  for $T \ge 2$, $n_{ij} \ge 0$ and $D_{ij} \ge S_{ij} > 0$.
 \end{proof}
 
 The conditions $T \ge 2$ and $J \ge 2$ are needed, and the thesis does not state them: with one period the
 sample has no spread to measure, and with one cohort $\tau^2$ cannot be told apart from the noise.
-For cohorts observed over different periods $D_{ij} > 0$ holds if $|T_{ij}| \ge 2$; with a single shared
+For cohorts observed over different periods $D_{ij} > 0$ holds if $|T_{ij}| \ge 2$, since each cohort's volume
+shares sum to at most one, so $n_{ij} \ge 2 - 1 - 1 = 0$ and $D_{ij} \ge S_{ij} > 0$; with a single shared
 period $t$ it holds exactly when both cohorts are observed in some other period too, since then
 $D_{ij}S_{ij}/(w_{i*}w_{j*}) = (1 - w_{it}/w_{i*})(1 - w_{jt}/w_{j*})$. An unbiased estimator is not yet a usable one:
 $\hat\tau^2$ is often negative, and a table estimated entry by entry need not be positive semidefinite, so $\hat K$
