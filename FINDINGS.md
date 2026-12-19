@@ -798,8 +798,10 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    and a high `σ̂ⱼ²` together, so less weight (`∂dᵢ/∂σᵢ² < 0`; in the app mostly through the GLS
    portfolio weights `bᵢ`, i.e. the other regions' terms of `Σᵢ cov`, not the own weight): under-pricing of order
    skewness × `σⱼ/√(T wⱼ*)` × the shrinkage `ζⱼ`. A common `σ̂²` dilutes this by `1/J`. Same
-   mechanism as inverse-variance weighting with estimated variances in meta-analysis
-   (Hamman et al. 2018; Doncaster et al. 2017; `studies/literature.md` §10j). The core (two moments) cannot exclude it: it
+   kind of bias as inverse-variance weighting with estimated variances in meta-analysis: a weight correlated with the
+   estimate it weights. There the correlation comes from the effect measure's variance formula containing the estimate
+   (Hedges' `d`), under normal data and with no skew (Hamman et al. 2018; Doncaster and Spake 2018;
+   `studies/literature.md` §10j, §10bz); the skew channel above is not theirs. The core (two moments) cannot exclude it: it
    promises unbiasedness for known `K` only. Remedies in the app (`blupPool`, the balance switch, on by default;
    `studies/PLAN.md`): without correlation the common shift to exposure balance removes the bias at
    no MSE cost, and the pooled `σ̂²` also removes it but gives up real variance differences; under
