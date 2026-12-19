@@ -774,6 +774,7 @@ Definition~\ref{def:Core_Estimates}.
 \end{proof}
 
 \begin{remark}[Finding 117: weights that see the level are not blind]\label{rem:crossFit_levelNoise}
+  \uses{thm:Core_tilt_bias, rem:zeroHeavyT}
   The hypothesis $\cov(\hat d^{(s)}_i, \mu_i) = 0$ of Corollary~\ref{cor:Core_crossFit_unbiased} fails when the noise
   variance grows with the level ($\sigma_j^2 = \varphi\mu_j^p$) and the weights use per-cohort variances: a high-level
   cohort gets a large $\hat\sigma_j^2$ and a small weight. Theorem~\ref{thm:Core_tilt_bias} is the general statement:
@@ -782,7 +783,8 @@ Definition~\ref{def:Core_Estimates}.
   $p = 1, 1.5, 2$ in S175's world, matching the oracle GLS there. Estimated variances shrink the tilt by their
   credibility, so corrBS sits between ($-8$ to $-18\,\%$), and cross-fitting over years (fewer years per variance) only
   shrinks it further. To first order the bias is $-p\,\zeta\,\mathbb E[\sum_j a_j(1 - z_j)]\cov(\ln\mu, \mu)$, $\zeta$ the
-  credibility of the variances (not proved; it overshoots for $p \ge 1.5$).
+  credibility of the variances (not proved; it overshoots for $p \ge 1.5$). Zero-heavy cohorts are the extreme case
+  (Lemma~\ref{rem:zeroHeavyT}): their own variance hides the level altogether.
 \end{remark}
 
 \begin{remark}[Region-specific year weights]\label{rem:crossFit_region_weights}

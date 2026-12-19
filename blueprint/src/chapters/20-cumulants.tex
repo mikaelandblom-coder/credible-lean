@@ -1927,6 +1927,7 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
         Fin.n_sub_one_mul_var, Fin.ratio_eq, Fin.sq_mean_div_sampleVar_le,
         Fin.sq_mean_div_sampleVar_eq_iff}
   \leanok
+  \uses{thm:mse_affine_of_levelNoise}
   For $x_1,\dots,x_n \ge 0$ with exactly $k$ nonzero values ($1 \le k < n$),
   $n\bar x^2/s^2 \le k(n-1)/(n-k)$, with equality iff the nonzero values are equal (Cauchy--Schwarz; nonnegativity is not needed). So a cohort with few loss years is within $\sqrt{k(n-1)/(n-k)}$ of its own standard errors of every
   collective mean in $[0,\bar x]$, and per-cohort variances read level differences as noise ($\hat\tau^2 \to 0$, S173).
