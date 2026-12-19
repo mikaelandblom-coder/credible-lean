@@ -3351,3 +3351,46 @@ which returns 500/502 intermittently, retry). Note: the journal issue is 2018 (v
   correlation named for each. Wang & Fuller stays "abstract". Finding 35's text (FINDINGS.md) still says "same mechanism";
   true for the weight-estimate correlation, not for its source (not edited here).
 
+
+### 10ca. Clark, *Credibility for a Tower of Excess Layers*, and Garrido & Zhou (2006), GLM limited-fluctuation credibility (2026-12-19; owner uploaded both PDFs, not stored in the repo; environment *Default*)
+Clark read in full (13 pp.). Garrido & Zhou: pp. 1–9 of 20 read (GLM set-up, Props 3.1–3.3); the GLMM part of §3, §4 (link choice) and §5 (SAS examples) not read.
+
+- **Clark, D. R., *Credibility for a Tower of Excess Layers*, Variance 5(1), 32–44 (CAS; open at casact.org).** The PDF pages
+  carry no year; it cites work up to 2010, so about 2011. Problem: price one excess layer (e.g. 1M xs 1M) from three unbiased
+  estimates of the same expected loss: exposure rate `μ̂_expos` (industry severity curve times a prior claim count),
+  burn-cost `μ̂_bc` (the cedent's own layer losses, exposure-adjusted) and a relativity estimate `μ̂_rel` (lower-layer
+  burn-cost times the exposure-curve ratio of the two layers).
+  - *Maths.* Minimum-variance weights `W = (1ᵀΣ⁻¹1)⁻¹ Σ⁻¹ 1` for the covariance matrix `Σ` of the estimators (eq. 2.11);
+    independent case: inverse-variance weights (2.12; cites Bühlmann & Gisler 2005, Thm A.3); the three-estimator case
+    rewritten as a recursion of two-estimator blends (2.13, 3.27). Two-estimator weight `w = E(N)/(E(N)+k)` (3.14).
+    Variances by the delta method in the Pareto `α` and Poisson counts. Covariances come from the layer structure (3.17–3.20),
+    not an extra correlation assumption; `Cov(μ̂_expos, μ̂_bc) = 0`; the exposure rate and the relativity estimate share the
+    severity curve (treated as perfectly correlated there). Worked example: weights 32.2 % / 19.6 % / 48.2 %, variance
+    6.9e10 against 8.2e10 for the two-estimator blend.
+  - *Reading against our framework.* It is our Core result (optimal weights from a positive definite `K`; here `Σ` plays `K`)
+    in a new setting, estimators of one common `μ` rather than risks with random levels; no new theorem. Three gaps he
+    leaves, and we have results on each: (1) `Σ` is taken as given, with hand-set `Var(α₀)` (0.05) and count CV (30 %), which
+    conflicts with "fitted models never need hand-set hyperparameters"; (2) nothing on `Σ` being positive definite or on
+    its estimation error flowing into the weights (our plug-in results); (3) the weights `Σ⁻¹1` can leave `[0, 1]`
+    (his inverse has negative entries; the final weights happen to be positive), which is the territory of our factor-outside-`[0,1]`
+    findings (reading, not checked in Lean). His open questions: better uncertainty for the exposure curve, other
+    uncertainty sources (trend, development, on-level), optimal layer division.
+  - *Cited and open at casact.org, worth a Default chat:* Marcus (2010), *Credibility for Experience Rating, A Minimum
+    Variance Approach* (CAS E-Forum, Summer 2010; he assumes exposure and experience independent, Clark does not);
+    Parodi & Bonche (2008), uncertainty-based credibility for excess-of-loss reinsurance (E-Forum, Winter 2008); Cockroft
+    (2004, GIRO); Mashitz & Patrik (1990); Boor (1992); Venter (2003). Goulet, Forgues & Lu (2006) is NAAJ, not found open.
+  - *Verdict:* **COMPARE / application.** A practitioner case (reinsurance layers, short histories, large claims) that the
+    Core optimal-weights result covers once `Σ` is supplied; the new content for us would be a moment-layer derivation of
+    `Σ` between layers' burn-costs and its plug-in error. Who uses it: a reinsurance pricer. Exploration until then.
+- **Garrido, J. & Zhou, J., *Credibility Theory for Generalized Linear and Mixed Models*, Concordia tech. report 05/06 (Dec 2006).**
+  Limited-fluctuation (classical, "full credibility") credibility for GLM estimators: a cell is credible if
+  `P{|μ̂ᵢ − mᵢ| ≤ r mᵢ} ≥ π`. Prop 3.1 moves the condition to the linear predictor through the link `g`; Prop 3.2: the bounds do
+  not depend on `mᵢ` **iff** the link is a log link `g(x) = c ln x + τ`; for a Poisson log-link GLM the criterion is
+  `s ≤ (ln(1−r)/z)²` with `s² = Xᵢ'ΣXᵢ`, `Σ = (X'WX)⁻¹φ`, using the MLE's asymptotic normality (Lemma 2.1, Prop 3.3).
+  Same question as Schmitter (2004), "how many claims before a tariff cell is credible". Not read: the GLMM extension and
+  the link-choice section.
+  - *Reading against our framework.* A different notion of credibility (confidence-interval width, not least-squares blend);
+    exponential family and asymptotic normality, so it belongs at most to the optional distribution layer. No shrinkage
+    towards a collective, no correlation across cells. It answers a question our blend does not: when is a cell's own MLE
+    precise enough to stand alone; ours says how much weight it gets at any precision.
+  - *Verdict:* **WATCH.** One comparison line if the paper or handbook discusses "full credibility" standards; nothing for Lean.
