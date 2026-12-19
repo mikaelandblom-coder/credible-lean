@@ -117,6 +117,19 @@ Field names as SSRN's form is remembered; *each to check on ssrn.com*.
 - The Lean concordance that used to be the article's Appendix A is `paper/journal/concordance.md`,
   linked from the article by its URL on `main`; it is not uploaded to SSRN.
 
+## 3c. Submitted (owner, 2026-12-19)
+
+Version 1 (source commit ff0f100, release v4.0.0) submitted on 19 December 2026; waiting for SSRN's
+review email. Form answers, to reuse for later articles and arXiv:
+- **Publication details / DOI:** left empty (not published elsewhere; SSRN assigns its own DOI; the
+  Zenodo DOI belongs to the code and paper release, not the article).
+- **Declaration of interest:** no competing interests; work done independently, outside any
+  employment, not commissioned or reviewed by any organization; the AI assistant (Claude, Anthropic)
+  used as a paid tool, no other relationship.
+- **Funder:** none; carried out independently by the author.
+- **Licence:** CC BY (matches the repository's Apache-2.0 for the source and `paper/ARXIV.md` §3;
+  practitioners at commercial insurers may reuse it).
+
 ## 4. Revisions
 
 SSRN replaces the PDF on the same abstract page and keeps the first posting date (stated in
