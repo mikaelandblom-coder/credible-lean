@@ -1,0 +1,72 @@
+
+=== cotton: J = 13, n = 15, theta = 0.9 ===
+level fit Lbar = c s^a: a = 2.10; variance power p^ = 1.99 (used 1.99); rank corr s_j ~ Lbar_j 0.98
+pooled: rho 0.466 tau2 2.64e-4 Z 0.580 | own var: tau2 0.00e+0 | ratio units: rho 0.694 tau2 (Var U) 0.00e+0
+region        k  t2   bound | Lbar%  s_R   m%    | Z pooled  Z level | rate% pooled  level
+Karakalpakstan 2  1.68 2.15  | 1.54  0.114 1.51 | 0.58      0.00    | 1.99  1.47
+Andijan       2  1.20 2.15  | 0.65  0.082 0.76 | 0.58      0.00    | 1.48  0.74
+Bukhara       3  2.10 3.50  | 0.20  0.072 0.58 | 0.58      0.00    | 1.22  0.57
+Jizzakh       4  4.25 5.09  | 4.25  0.186 4.27 | 0.58      0.00    | 3.56  4.16
+Kashkadarya   2  2.14 2.15  | 3.87  0.157 2.98 | 0.58      0.00    | 3.34  2.91
+Navoi         2  2.10 2.15  | 0.85  0.102 1.21 | 0.58      0.00    | 1.59  1.18
+Namangan      4  4.08 5.09  | 2.36  0.131 2.04 | 0.58      0.00    | 2.46  1.99
+Samarkand     2  1.63 2.15  | 3.08  0.150 2.72 | 0.58      0.00    | 2.88  2.65
+Surkhandarya  4  3.91 5.09  | 7.94  0.259 8.53 | 0.58      0.00    | 5.70  8.31
+Syrdarya      5  3.82 7.00  | 2.45  0.159 3.07 | 0.58      0.00    | 2.52  2.99
+Tashkent      4  2.75 5.09  | 4.35  0.187 4.30 | 0.58      0.00    | 3.62  4.19
+Fergana       4  3.34 5.09  | 1.87  0.108 1.36 | 0.58      0.00    | 2.18  1.32
+Khorezm       1  1.00 1.00  | 0.56  0.075 0.63 | 0.58      0.00    | 1.42  0.61
+leave-one-year-out MSE x 1e4: grand 66.537, own 64.865, pooled 65.183, ownvar 72.819, synth 64.996, level 65.283; level with p = 1: 65.273, p = 2: 65.036
+  relative to pooled = 100: grand 102.1, own 99.5, pooled 100.0, ownvar 111.7, synth 99.7, level 100.2
+year bootstrap (1000): tau2 > 0 in 99% (pooled), 30% (ratio units); a 5/50/95 1.82/2.15/2.88; p^ raw 5/50/95 1.43/1.92/2.60
+resampling world (truth = the full-data region means Lbar_j, histories = the bootstrap draws): rate MSE x 1e4 grand 5.028, own 1.833, pooled 2.249, ownvar 10.328, synth 1.904, level 2.118; pooled = 100: grand 224, own 82, pooled 100, ownvar 459, synth 85, level 94
+region        Z pooled 5/50/95   Z level 5/50/95
+Karakalpakstan 0.26/0.62/0.80    0.00/0.00/0.52
+Andijan       0.26/0.62/0.80    0.00/0.00/0.50
+Bukhara       0.26/0.62/0.80    0.00/0.00/0.50
+Jizzakh       0.26/0.62/0.80    0.00/0.00/0.54
+Kashkadarya   0.26/0.62/0.80    0.00/0.00/0.52
+Navoi         0.26/0.62/0.80    0.00/0.00/0.50
+Namangan      0.26/0.62/0.80    0.00/0.00/0.52
+Samarkand     0.26/0.62/0.80    0.00/0.00/0.52
+Surkhandarya  0.26/0.62/0.80    0.00/0.00/0.55
+Syrdarya      0.26/0.62/0.80    0.00/0.00/0.52
+Tashkent      0.26/0.62/0.80    0.00/0.00/0.54
+Fergana       0.26/0.62/0.80    0.00/0.00/0.51
+Khorezm       0.26/0.62/0.80    0.00/0.00/0.50
+
+=== grain: J = 13, n = 15, theta = 0.9 ===
+level fit Lbar = c s^a: a = 2.43; variance power p^ = 2.72 (used 2.00); rank corr s_j ~ Lbar_j 0.86
+pooled: rho 0.360 tau2 7.44e-6 Z 0.187 | own var: tau2 0.00e+0 | ratio units: rho 0.421 tau2 (Var U) 0.00e+0
+region        k  t2   bound | Lbar%  s_R   m%    | Z pooled  Z level | rate% pooled  level
+Karakalpakstan 4  3.58 5.09  | 1.33  0.121 1.60 | 0.19      0.00    | 0.98  1.58
+Andijan       1  1.00 1.00  | 0.01  0.050 0.19 | 0.19      0.00    | 0.73  0.18
+Bukhara       2  2.10 2.15  | 0.26  0.071 0.44 | 0.19      0.00    | 0.78  0.43
+Jizzakh       1  1.00 1.00  | 0.46  0.084 0.67 | 0.19      0.00    | 0.82  0.66
+Kashkadarya   3  3.07 3.50  | 0.63  0.091 0.79 | 0.19      0.00    | 0.85  0.78
+Navoi         1  1.00 1.00  | 0.44  0.066 0.36 | 0.19      0.00    | 0.81  0.36
+Namangan      3  2.69 3.50  | 0.89  0.083 0.64 | 0.19      0.00    | 0.89  0.63
+Samarkand     1  1.00 1.00  | 0.97  0.083 0.64 | 0.19      0.00    | 0.91  0.63
+Surkhandarya  1  1.00 1.00  | 0.66  0.066 0.37 | 0.19      0.00    | 0.85  0.36
+Syrdarya      3  2.70 3.50  | 1.12  0.111 1.30 | 0.19      0.00    | 0.94  1.28
+Tashkent      3  2.60 3.50  | 1.43  0.112 1.34 | 0.19      0.00    | 1.00  1.32
+Fergana       3  2.97 3.50  | 2.49  0.128 1.83 | 0.19      0.00    | 1.19  1.80
+Khorezm       3  1.81 3.50  | 0.98  0.117 1.48 | 0.19      0.00    | 0.91  1.45
+leave-one-year-out MSE x 1e4: grand 10.713, own 10.737, pooled 10.728, ownvar 11.650, synth 10.725, level 10.753; level with p = 1: 10.721, p = 2: 10.761
+  relative to pooled = 100: grand 99.9, own 100.1, pooled 100.0, ownvar 108.6, synth 100.0, level 100.2
+year bootstrap (1000): tau2 > 0 in 91% (pooled), 27% (ratio units); a 5/50/95 1.62/2.78/4.56; p^ raw 5/50/95 0.55/1.50/2.75
+resampling world (truth = the full-data region means Lbar_j, histories = the bootstrap draws): rate MSE x 1e4 grand 0.465, own 0.298, pooled 0.312, ownvar 1.160, synth 0.304, level 0.312; pooled = 100: grand 149, own 95, pooled 100, ownvar 372, synth 97, level 100
+region        Z pooled 5/50/95   Z level 5/50/95
+Karakalpakstan 0.00/0.42/0.71    0.00/0.00/0.54
+Andijan       0.00/0.42/0.71    0.00/0.00/0.39
+Bukhara       0.00/0.42/0.71    0.00/0.00/0.42
+Jizzakh       0.00/0.42/0.71    0.00/0.00/0.50
+Kashkadarya   0.00/0.42/0.71    0.00/0.00/0.46
+Navoi         0.00/0.42/0.71    0.00/0.00/0.42
+Namangan      0.00/0.42/0.71    0.00/0.00/0.46
+Samarkand     0.00/0.42/0.71    0.00/0.00/0.52
+Surkhandarya  0.00/0.42/0.71    0.00/0.00/0.45
+Syrdarya      0.00/0.42/0.71    0.00/0.00/0.54
+Tashkent      0.00/0.42/0.71    0.00/0.00/0.54
+Fergana       0.00/0.42/0.71    0.00/0.00/0.59
+Khorezm       0.00/0.42/0.71    0.00/0.00/0.56
