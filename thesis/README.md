@@ -23,6 +23,8 @@ statements:
   §2.7 and `simulation_study.R` covers §3. They are renamed from
   `2d example v2.R` and `sim study 2 less heavy.R`, with unchanged content.
 
+`formalized/` holds the frozen companion *The 2023 thesis, formalized* (LaTeX source and its check script `scripts/formalized_check.py`): the corrections the formalization made to the thesis and the concordance thesis equation → handbook → Lean. Its PDF is at `/latest/?formalized`.
+
 `presentation/main.tex` is the Beamer source of the thesis defence slides,
 kept as text (it no longer compiles: the style file, logos and figures were
 removed). It is a compact summary of §2 and leads with the two-cohort results in their

@@ -116,6 +116,7 @@ jobs:
           python3 scripts/handbook_check.py
           python3 scripts/findings_check.py
           python3 scripts/paper_check.py
+          python3 scripts/formalized_check.py
           python3 scripts/paper_figures.py --check
           python3 scripts/paper_studies.py --check
           python3 scripts/lit_refs.py --check
@@ -234,6 +235,17 @@ jobs:
           latexmk -xelatex -interaction=nonstopmode -halt-on-error proposal.tex
           if grep -q "Reference .* undefined" proposal.log; then echo "undefined handbook reference"; exit 1; fi
           cp proposal.pdf ../../blueprint/web/thesis-proposal.pdf
+
+      # The companion "The 2023 thesis, formalized" (thesis/formalized/): after the handbook and the
+      # paper, whose .aux files give its handbook numbers and paper section numbers (xr).
+      - name: Build the companion
+        working-directory: thesis/formalized
+        run: |
+          v=$(git log -1 --format='%cs, commit %h' -- formalized.tex)
+          printf '\\newcommand{\\docversion}{%s}\n' "$v" > version.tex
+          latexmk -xelatex -interaction=nonstopmode -halt-on-error formalized.tex
+          if grep -q "Reference .* undefined" formalized.log; then echo "undefined reference"; exit 1; fi
+          cp formalized.pdf ../../blueprint/web/formalized.pdf
 
       # The journal article (paper/journal/PLAN.md): built alone, in an empty folder,
       # with pdfLaTeX as arXiv does (paper/ARXIV.md, section 1). Draft PDF at /latest/?article.

@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-19
+- Appendix A ("Changes from the thesis") moved out of the paper into a frozen companion, *The 2023 thesis, formalized* (`thesis/formalized/`, `/latest/?formalized`): the corrections list and the concordance (thesis equation, handbook, Lean). §1 has one paragraph linking it; the "Beyond the thesis" list is dropped (it repeated the sections and their See lines); the paper now carries no Lean names; appendices renumbered (A Concept index, B Notation, C The simulation studies).
 - §3 "Above one" (negative factors): a client inside its market has a best factor in $[-s/(1-s), 1)$, negative with true moments; use the market without the client, $Z_- \in [0,1)$, never clip (Finding 118, Parodi and Bonche 2010); concordance entry (14) now has Lean names.
 - §10 novelty table, Finding 35 row: Hamman et al. (2018) read in full; their bias of inverse-variance weights arises under normal data too (Hedges' $d$ has its own estimate in its variance formula, none at zero effect), so no skew is needed there either and the skew channel is still not theirs; Wang and Fuller stay abstract only.
 - §10 novelty table, Finding 35 row: Doncaster and Spake (2018) read in full; under normal data their own-variance weights leave a mean unbiased and understate its variance, so the skew channel is not in their paper.

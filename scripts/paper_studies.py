@@ -3,7 +3,7 @@ r"""Write the paper's ledger of study results (paper/studies.tex) from
 studies/LOG.md and the paper's own study citations.
 
 The paper cites a study observation as \study{n} (printed "Sn", linked to
-studies/LOG.md). This script lists every cited observation in Appendix D,
+studies/LOG.md). This script lists every cited observation in Appendix C,
 grouped by its trust label in the log (exact, theory, numerical,
 hypothesis) and with the sections that cite it, so what is proved and what
 is numerical stay apart:
@@ -252,7 +252,7 @@ def main():
     errors = bare_numbers(tex)
     cites = citations(strip_comments(tex))
     # a listed study that names another one in its headline or General line pulls it in
-    # (one step), so no entry of Appendix D points at a study the appendix lacks
+    # (one step), so no entry of Appendix C points at a study the appendix lacks
     for n in sorted(cites):
         _, head, _, gen = entries.get(n, ("", "", "", None))
         for m in sorted({int(x) for x in re.findall(r"\bS(\d+)\b", head + " " + (gen or ""))}):

@@ -2,7 +2,8 @@
 """Check every citation in paper/paper.tex, so the paper never points at a
 renamed, unfinished or renumbered result.
 
-- \\lean{Name}: a proved declaration (no sorry), as in handbook_check.py.
+- \\lean{Name}: not allowed (Lean names live in the companion,
+  thesis/formalized/, checked by formalized_check.py); none may remain.
 - \\hb{label}{n}: `label` is a result in handbook/handbook.tex and is
   currently Result n; \\hbsec{label}{n}: a handbook section, currently n.
 - \\finding{n}: item n exists in FINDINGS.md.
@@ -95,15 +96,11 @@ def main():
     names = re.findall(r"\\lean\{([^}]+)\}", body)
     bad += [f"\\lean{{{n}}} is not a proved declaration"
             for n in names if n not in proved]
-    # Lean names only in the concordance (Appendix A); elsewhere cite the
-    # handbook entry, which links the proof.
-    conc = re.search(r"\\subsection\*\{Concordance\}(.*?)\\section\{", body, re.S)
-    outside = re.sub(r"\\subsection\*\{Concordance\}.*?(?=\\section\{)", "", body,
-                     flags=re.S)
-    bad += [f"\\lean{{{n}}} outside the concordance: cite its handbook entry"
-            for n in re.findall(r"\\lean\{([^}]+)\}", outside)]
-    if conc is None:
-        bad.append("no Concordance subsection found")
+    # Lean names only in the companion (thesis/formalized/formalized.tex,
+    # checked by scripts/formalized_check.py); here cite the handbook entry,
+    # which links the proof.
+    bad += [f"\\lean{{{n}}} in the paper: cite its handbook entry "
+            "(Lean names live in the companion)" for n in names]
 
     nums = handbook_numbers()
     stale = {}

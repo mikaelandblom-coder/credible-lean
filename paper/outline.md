@@ -12,7 +12,7 @@ the concepts; it does not carry the formulas or the proofs.
 
 | Content | Home | The paper does |
 |---|---|---|
-| Statement and proof | Lean + blueprint | cites the handbook entry, which links Lean (Lean names only in the concordance, App. A; `paper_check.py` enforces) |
+| Statement and proof | Lean + blueprint | cites the handbook entry, which links Lean (no Lean names in the paper: they live in the companion `thesis/formalized/`; `paper_check.py` enforces) |
 | Formula | handbook (all); the ~10 key ones also displayed in the paper | cites the handbook number |
 | Explanation, intuition, when to use, what can go wrong | **paper** | — |
 | Demonstration | app | names the step or switch to try |
@@ -32,7 +32,7 @@ Rules that keep this cheap to maintain:
 - Every topic ends with a **See** line: handbook numbers (not Lean names), app
   step, and the working note it came from.
 - Numbers from simulations cite the study as `\study{n}` (printed in sans
-  serif, linked to `studies/LOG.md`), never a bare "S12". Appendix D holds the
+  serif, linked to `studies/LOG.md`), never a bare "S12". Appendix C holds the
   simulated worlds and a ledger of every cited study by trust label, written
   by `scripts/paper_studies.py` into `paper/studies.tex` (CI: `--check`; rerun
   it after citing a new study or editing a cited headline in the log). The
@@ -82,10 +82,9 @@ the shock model moved from §9 into §8.4; appendix A "Beyond the thesis" covers
 | 10 | Related work | what is used from where | §14 | draft |
 | 11 | Open directions | where to look first; fitting crossed levels, winner's curse, fits, time, short classical extensions, XoL, distribution layer, multiplicative tariffs | §13 | draft |
 | 12 | Conclusion | what the framework establishes, what changes against BS, the costs at a glance, from data to a model, what is not settled | new (2026-11-25, external review; path and table 2026-12-02) | draft |
-| A | Changes from the thesis | corrections, beyond the thesis, concordance | A | draft |
-| B | Concept index | term → meaning → section | B | draft |
-| C | Notation | symbols, Bühlmann–Straub translation | C | draft |
-| D | The simulation studies | the simulated worlds (from §5), ledger of cited studies by trust label (generated) | new (2026-11-30) | draft |
+| A | Concept index | term → meaning → section | B | draft |
+| B | Notation | symbols, Bühlmann–Straub translation | C | draft |
+| C | The simulation studies | the simulated worlds (from §5), ledger of cited studies by trust label (generated) | new (2026-11-30) | draft |
 
 Old section numbers in dated notes ("Absorbed into paper §n") use the old
 numbering; the "Was" column translates them.
@@ -152,7 +151,7 @@ may need a paragraph.)
   in §8; the general target, season, factor model, its estimation, valid tables and choosing
   between fits on data in §10.4; known trend and serial correlation in §12. The items below are
   standing notes.)
-- Appendix C: Bühlmann–Gisler notation checked against pp. 89–90 (Theorem 4.4)
+- Appendix B (Notation): Bühlmann–Gisler notation checked against pp. 89–90 (Theorem 4.4)
   and 145–147 (owner's photos, 2026-11-17): all symbols match, after fixing the
   collective premium `μ_0` (was `m`; also in §3 and the handbook), `τ²` (was `a`),
   and the double hats of the homogeneous estimators. Only `κ` is unseen (the
@@ -167,9 +166,8 @@ may need a paragraph.)
 - §14: the "new here" claims stand until a precedent turns up.
 - §12: when the app gets a step for choosing cohorts (`studies/PLAN.md`, G5),
   add it to the See line. (The BLUP fit is in: §5 and §13 cite it, 2026-11-17.)
-- B: regenerate when sections change; the list is written by hand.
-- Appendix A: the concordance lists the Lean names at drafting time
-  (2026-11-16); add new thesis-facing theorems there as they come.
+- Appendix A (Concept index): regenerate when sections change; the list is written by hand.
+- The companion `thesis/formalized/formalized.tex` (2026-12-19; frozen) holds the corrections list and the concordance (formerly Appendix A, "Changes from the thesis"). It is not extended: new results are linked from the handbook, and Lean renames are followed by `scripts/formalized_check.py`. The paper's old "Beyond the thesis" list was dropped (it repeated the paper's own sections and their See lines).
 
 ## Order of work
 

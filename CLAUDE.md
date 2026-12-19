@@ -226,12 +226,13 @@ CI also runs `scripts/CheckAxioms.lean`: open `sorry`s are fine, but a theorem
 counted as proved must not depend on one (even through a lemma), and no axioms
 beyond `propext`, `Classical.choice`, `Quot.sound`.
 
-## Four documents, one home per kind of content (owner, 2026-11-16)
+## Five documents, one home per kind of content (owner, 2026-11-16; companion added 2026-12-19)
 Words (owner, 2026-11-27): **thesis** means only the original 2023 thesis
 (`thesis/original/`); **thesis proposal** is the draft for upcoming thesis work
 (`studies/thesis-topics/proposal.tex`); **paper** is the main repo document
 below. The paper grew out of the thesis but is not "the thesis", and the
-proposal is not "the thesis" either.
+proposal is not "the thesis" either; **companion** is "The 2023 thesis, formalized"
+(`thesis/formalized/`), the frozen record of what the formalization changed in it.
 A formula lives in the handbook, an explanation in the paper, a proof in Lean
 and the blueprint; the others point to it. Don't restate across them.
 - **App** (`app/`, plan in `studies/PLAN.md`): an interactive app for
@@ -249,16 +250,31 @@ and the blueprint; the others point to it. Don't restate across them.
   document of the project: concepts and key formulas, from the 2023 thesis
   on, and the first complete source for a reader. Explains concepts,
   organized for lookup; shows the ~10 formulas that carry the story and cites
-  handbook numbers for the rest; no proofs, and Lean names only in the
-  concordance (Appendix A). `scripts/paper_check.py` (CI) checks citations; run
+  handbook numbers for the rest; no proofs and no Lean names (the handbook
+  links them; the thesis equations' Lean names are in the companion below).
+  `scripts/paper_check.py` (CI) checks citations; run
   it with `--fix` after renumbering the handbook. Study figures (pgfplots) live in
   `paper/figures/`, written by `scripts/paper_figures.py` from the `.out.txt`
   files; CI fails if they drift (`--check`). Study results are cited as
-  `\study{n}`; `scripts/paper_studies.py` writes the ledger of Appendix D
+  `\study{n}`; `scripts/paper_studies.py` writes the ledger of Appendix C
   (`paper/studies.tex`) from `studies/LOG.md` (CI: `--check`). Built to `/paper/`.
+- **Companion: "The 2023 thesis, formalized"** (`thesis/formalized/formalized.tex`,
+  owner, 2026-12-19): what the thesis claims, the corrections and sharpenings
+  the formalization made (each with its Finding number and the paper section that
+  explains it) and the concordance thesis equation → handbook result → Lean
+  declaration. Frozen: it records what the formalization did to the 2023 thesis and
+  is not extended with new results (those go to the handbook, paper and
+  blueprint). Edit it only when a correction turns out wrong: add a dated addendum
+  below the list, keep the original entry, and log the error as a Finding.
+  Renamed or moved Lean declarations and renumbered handbook results are followed
+  as in the paper. `scripts/formalized_check.py` (CI; `--fix` rewrites stale
+  handbook numbers) fails if a Lean name is not a proved declaration, a handbook
+  or paper label is gone, or a correction lacks a Finding or paper section.
+  Built after the handbook and the paper (their `.aux` files give the numbers) to
+  `formalized.pdf`, with a version line; `/latest/?formalized`.
 - PDF links (README, app, between documents) go through `/latest/?<name>`
   (`blueprint/latest/index.html`), which adds the deployed commit to the URL so
-  no cache serves an old copy; handbook, paper and proposal carry a version line.
+  no cache serves an old copy; handbook, paper, companion and proposal carry a version line.
 - **Blueprint** (`leanblueprint`): the proof ledger (statements, proofs,
   dependency graph, findings as remarks), a condensed §2 of the thesis. One
   file per chapter in `blueprint/src/chapters/` (`NN-topic.tex`, in reading

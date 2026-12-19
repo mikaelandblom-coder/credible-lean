@@ -68,6 +68,7 @@ in **[FINDINGS.md](FINDINGS.md)**.
 |---|---|---|
 | **[Paper](https://mikaelandblom-coder.github.io/credible-lean/paper/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?paper)) | understanding: the main document, concepts and key formulas, from the 2023 thesis on (draft; [changelog](paper/CHANGELOG.md)) | `paper/` |
 | **[Handbook](https://mikaelandblom-coder.github.io/credible-lean/latest/?handbook)** | using: the formulas, with notes on when to use them (draft) | `handbook/` |
+| **[The 2023 thesis, formalized](https://mikaelandblom-coder.github.io/credible-lean/latest/?formalized)** | the original thesis against Lean: corrections and sharpenings, and each thesis equation mapped to its handbook result and Lean name (frozen companion to the paper) | `thesis/formalized/` |
 | **[App](https://mikaelandblom-coder.github.io/credible-lean/app/)** | seeing: pick a world, draw data, compare fitted models with the best blend (preview) | `app/` |
 | **[Thesis proposal](https://mikaelandblom-coder.github.io/credible-lean/latest/?thesis-proposal)** | a master thesis: extensions of the 2023 thesis to derive, review and test on card data (draft for discussion) | `studies/thesis-topics/` |
 | **[Blueprint](https://mikaelandblom-coder.github.io/credible-lean/)** ([pdf](https://mikaelandblom-coder.github.io/credible-lean/latest/?blueprint)) | checking: every statement linked to its Lean proof, with a dependency graph | `blueprint/` |
