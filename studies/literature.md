@@ -3401,7 +3401,7 @@ text conversion, so formulas are read from the prose and Appendix A, not checked
 the open casact.org PDF holds is the *Variance* 4(1), 18–29 article, "Uncertainty-Based Credibility and its Applications"
 (read in full), which cites the E-Forum Winter 2008 paper as a separate application paper. That one (the layer-by-layer reinsurance
 study, behaviour of `Z` against the layer) is on `forum.casact.org`, blocked in *Default*, so it was not read.** The *Variance*
-article's volume/pages also fill the gap noted at §10aq ("pages of Parodi & Bonche (2010) not found").
+article's volume/pages also fill the gap noted at §10bw (pages of Parodi & Bonche (2010) not found in an open record).
 
 - **Marcus, L. F., *Credibility for Experience Rating, A Minimum Variance Approach*, CAS E-Forum Summer 2010, 1–18.** Large-account
   pricing. Working layer: experience rate vs manual (class) rate, `w` = relative variance (inverse-variance rule, independent
@@ -3446,7 +3446,7 @@ article's volume/pages also fill the gap noted at §10aq ("pages of Parodi & Bon
   covariance `ρσ_mσ_c`, this is the 2×2 case of `Σ⁻¹1/(1ᵀΣ⁻¹1)`, i.e. our Core optimal weights with the estimators' error matrix
   as `K`; it is also Boor's accuracy credibility with the heterogeneity term added.
   - *(a) Covariances.* **Derived**, from the model, not judged: aggregate losses of different clients are independent given the
-    parameters, `φ̂_m = Σ w_c φ̂_c / w_m` (exposure-weighted), so `Cov(φ̂_m, φ̂_c) = w_c² σ_c²/(w_m ·…)` and
+    parameters, `φ̂_m = Σ w_c φ̂_c / w_m` (exposure-weighted), so `Cov(φ̂_m, φ̂_c) = w_c σ_c²/w_m` and
     `ρ = w_c σ_c/(w_m σ_m)` (3.11); `σ_c²` from the compound Poisson variance `E(N)E(X²)/w²` (3.9), `σ_m²` from the sum (3.10). `σ_h²` is
     **estimated** from the dispersion of the clients' premiums with a bias correction (3.12).
   - *(b) Positive definiteness.* Not discussed (2×2).
