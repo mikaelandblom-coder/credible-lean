@@ -178,6 +178,11 @@ noise; nothing else depends on them. Field-neutral lemmas (matrix spectra,
 covariance of sums, sums over pairs) live in `Credibility/ForMathlib/` under
 Mathlib-style names (`Matrix.…`, `Finset.…`, `ProbabilityTheory.…`).
 
+Before building your own model on a structure (`Model`, `Unequal`, `Shock`, `Factor`,
+`Kalman`, `FreqSev`): [`notes/definitions-audit.md`](notes/definitions-audit.md) lists which of
+its fields are assumptions, which thesis equation each comes from, and which `Core` theorems
+take `K.PosDef` as a hypothesis.
+
 ## Contributing
 
 Contributions, AI-assisted ones included, are welcome as pull requests from a fork,
