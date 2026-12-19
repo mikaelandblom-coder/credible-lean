@@ -2,7 +2,9 @@
 """Print how far each document lags behind the Lean results (CLAUDE.md, "Keeping
 the documents current"). Run by the SessionStart hook, so every chat sees it.
 
-For each document: the open items (`- [ ]`) under its "## Pending" heading, the
+For each document: the open items under its "## Pending" heading (a `- [ ]` item, or a
+plain `- ` bullet that is not a "(Cleared …)", "*Done" or "- [x]" note, not marked
+"owner's decision", and above any bullet saying "standing notes"), the
 date of the oldest one, and how many commits changed `Credibility/` since the
 document itself last changed. A document is flagged "catch-up due" when it has
 more than MAX_OPEN open items or its oldest is older than MAX_DAYS.
@@ -41,7 +43,14 @@ def pending(path):
             continue
         if on:
             section.append(line)
-    opened = [l for l in section if l.startswith("- [ ]")]
+    opened = []
+    for l in section:
+        if "standing notes" in l:
+            break  # bullets below are standing notes, not a queue
+        if not l.startswith("- ") or l.startswith(("- [x]", "- (", "- *Done")):
+            continue
+        if l.startswith("- [ ]") or "owner's decision" not in l:
+            opened.append(l)
     done = [l for l in section if l.startswith("- [x]") or l.startswith("- *Done")]
     dates = [dt.date.fromisoformat(m.group()) for l in opened if (m := DATE.search(l))]
     return len(opened), len(done), min(dates) if dates else None

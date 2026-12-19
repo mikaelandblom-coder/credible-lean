@@ -703,7 +703,7 @@ Three separate questions. \emph{Optimal?} Yes: for squared error and the true $K
 GLS weights are the best linear unbiased ones, negative entries included, and no
 constrained weights do better. \emph{Stable?} Not guaranteed: with an estimated
 $\hat K$ negative or large weights amplify its errors, and constraining $b \ge 0$ does
-not stop $z < 0$ in fits (\study{145}); what helps is a $\hat K$ with few parameters
+not stop $z < 0$ in fits (\study{145}): with $b \ge 0$ imposed, $z_j \ge 0$ on every cohort with $b_j > 0$, and $z_j < 0$ only on an excluded cohort ($b_j = 0$) whose multiplier exceeds $\tau^2$ (\finding{93}); what helps is a $\hat K$ with few parameters
 (one $\hat\rho$, Section~\ref{sec:estimation}) and a look at the spread of $b$ (Section~\ref{sec:conclusion}).
 \emph{Acceptable in practice?} A cohort's premium can fall when another cohort's
 experience rises, which is hard to explain to an underwriter or a regulator; if that
@@ -1587,7 +1587,19 @@ gets there by giving the covariances fewer parameters:
     \hb{res:levelNoise}{64}); weights built on a region's own $\sigma_j^2$ are not
     linear and lost by 7--48 points. A common $\sigma^2$ fails when regions really
     differ, and a separate $\hat\sigma_j^2$ per region is fragile with short histories
-    (\study{16}).
+    (\study{16}). When the variance grows with the level ($\sigma_j^2 \propto \mu_j^p$), such
+    weights also bias the portfolio level: it comes out below $E\mu$ by
+    $\sum_j\Cov(b_j,\mu_j)$, the expected weighted pair sum of the tilt
+    against the pooled weights, negative unless the tilt is flat
+    (\finding{117}). In simulation the default fit was 8--18\% low at
+    $p \ge 1$ (not shrinking with the number of cohorts), one pooled variance and
+    Bühlmann--Straub within $\pm 2\%$, and cross-fitting over years removed
+    only part of it (\study{175}, \study{176}). With zero-heavy loss costs the
+    per-cohort variance is worse still: a nonnegative series with $k$ loss years of
+    $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, so a cohort above the portfolio
+    never looks more than a few of its own standard errors above it, and
+    the per-cohort fit reads level differences as noise and sets
+    $\hat\tau^2 = 0$ (\finding{116}, \study{174}).
   \item \emph{Every parameter by a moment equation}, nothing chosen by hand.
 \end{itemize}
 Over 45 simulated worlds it is the most robust of the fits tried: best or
@@ -1633,6 +1645,7 @@ for each data situation. ``S'' numbers are study findings
   Recent years not fully developed & chain-ladder ratios with volume $w\cdot p$, never BF ultimates as independent observations (Section~\ref{sec:reserving}) & \finding{89}, \hb{res:ultCL}{128} \\
   Exposure balance required & the fit, then a common shift of all rates; its cost is exact (\hb{res:balanceCost}{42}) & \finding{16}, \finding{46} \\
   Skewed claims & a pooled noise variance, or balance & \finding{35} \\
+  Noise variance grows with the level, or zero-heavy loss costs & one pooled variance, with the level carried by an a priori level in ratio units & \finding{116}, \finding{117}, \study{174}, \study{175} \\
   Several correlated quantities & the matrix best predictor, not the matrix blend & \finding{22} \\
   Monthly data, persistent demand & the predictor on a constrained factor table, $\phi$ from a long index & Section~\ref{sec:factor} \\
   Crossed groupings (row $\times$ column) & REML on the cell means, started from the inverse-variance pools of pair estimators clipped at $0$ & \study{70}, \study{71}, \hb{res:crossed_pool}{77} \\
@@ -1744,7 +1757,10 @@ weight. With independent years and year weights common to all regions, its bias 
 through the levels, and is zero when the weights come from residuals alone
 and the noise does not depend on the level (\hb{res:randomWeights}{41}); it is not
 zero when residual size tracks the level (Tweedie noise) or when $\hat\tau^2$, which sees the
-levels, enters the weights, and neither case has been simulated; the level chooses those common year weights itself, so this holds
+levels, enters the weights. The hypothesis is then not independence but that the held-out noise
+is centred given what the weights see, and the bias is the tilt formula of \finding{117}; in
+simulation, cross-fitting removed only part of the 8--18\% (\study{175}). The
+level chooses those common year weights itself, so this holds
 for any volumes, also when they vary by year, and its cost is then priced on the yearly cells
 (\hb{res:balanceCost}{42}). With volumes varying by year it removed the under-pricing
 (from up to $-166$ basis points to within simulation noise). In the app's
@@ -1893,7 +1909,7 @@ the tariff carries a size factor), model the trend directly, as an offset in the
 (\hb{res:blup}{27}): it gains far more when the trend is there and has a visible price when it is
 not (\study{59}--\study{62}).
 
-The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{23}). An interval from the average error therefore covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%, whatever the noise law (\study{159}; under normal noise the coverage is a formula, in Lean). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) repair the average coverage, not the cohort's; no distribution-free interval given the level exists in general. Report the given-level error next to each cohort.
+The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{23}, \finding{105}). An interval from the average error therefore covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%, whatever the noise law (\study{159}; under normal noise the coverage is a formula, in Lean). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) repair the average coverage, not the cohort's; no distribution-free interval given the level exists in general. Report the given-level error next to each cohort.
 
 \paragraph{One-sided loss.}
 When underpricing costs more than overpricing, second moments no longer settle the premium, but the blend still carries it. Under the exponential (LINEX) loss $e^{ae} - ae - 1$ on the shortfall (Varian 1975; Zellner 1986) and normal noise, the best loading for one cohort is its own bias $(1-w)(\theta_j - \mu)$ plus $\tfrac a2 w^2 D$, an oracle that needs $\theta_j$; averaged over normal levels the best linear premium is the blend plus $\tfrac a2$ times the average error $zD$, so an outlying cohort's underpricing is the price of not knowing its level and needs no level-dependent loading (\hb{res:linex}{24}, \study{160}). A loading that grows with the distance from the collective pays only when the levels are skewed. There the upper tail of the level law decides (\hb{res:linexTail}{25}): the expected loss of a premium with weight $w < 1$ on the cohort's mean is finite iff the levels have an exponential moment at $a(1-w)$, so with lognormal or Pareto levels every shrunk premium has infinite expected loss and no loading repairs it. Check the tail before using an exponential loss. With gamma levels and count data the loading is multiplicative: the Bayes premium is $\text{blend}\cdot g(a zD/\mu)$ with $g(c) = -\log(1-c)/c$ (the gamma--Poisson LINEX rule is classical; the credibility form and the heavy-tail criterion are new here; \study{161}).
@@ -3123,10 +3139,15 @@ full run-off for long-tailed lines), so a solvency question asks for that one, n
 volume $w\cdot p$: not as exact, and not as a Bornhuetter--Ferguson ultimate with its standard
 error taken as independent. A pricing step that weights accident years' estimated
 ultimates is a predictor from the triangle's cells, so the right moments are those of the aggregate,
-not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{127}). A chain-ladder
+not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{127}), and the volume rule $w\cdot p$ holds for any covariance of the
+years' levels and for past and current years alike; the current year's own noise enters at full
+volume in the target covariance (\finding{89}). A chain-ladder
 ultimate then enters as an observation with volume $w\cdot p$ (\hb{res:ultCL}{128}), and Bornhuetter--Ferguson and
 Benktander are recodes of it, so feeding them with their SE as if independent shrinks twice
-(\hb{res:ultBF}{129}). Treating young years as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best
+(\hb{res:ultBF}{129}). A year's ultimate loss ratio is predicted best by Bornhuetter--Ferguson
+with the credibility estimate of the year's level as prior; this is Mack's (2000) credible reserve
+exactly, for any covariance of the levels, whereas plain Bornhuetter--Ferguson (the prior
+as given) loses $(1-p)^2V^2/(V + s^2/(wp))$, with $V$ the error variance of that prior, the other years' estimate of the level (\finding{113}). Treating young years as exact costs 5--13\% (incurred) to 61--99\% (paid) of the best
 MSE with known parameters and exchangeable years, but fitted the order is lost at three-year
 histories, and on CAS paid ``as exact'' is 1--2\% better than $w\cdot p$ (persistent year effects)
 and BF 17--21\% worse (\finding{89}). A market factor common to companies, fitted as a
@@ -3217,6 +3238,12 @@ weight needs $\varphi < 0$, a second state dimension or several cohorts
 exposures, one stationary effect and a known mean. What \finding{103} adds is
 the time-varying $\varphi_t$, $q_t$ (the random walk) and the product form of the
 weights.
+
+Taylor (2026) puts chain ladder, Bornhuetter--Ferguson, Cape Cod and Gluck's (1997) generalized
+Cape Cod in one state-space model of the accident years' ultimates. Gluck's geometric weights are the
+doubly-infinite, constant-noise case of the random-walk filter above; the finite-series form
+here is exact at the newest years, where a renormalized two-sided kernel is not the best predictor,
+and takes a different noise per year.
 
 \paragraph{An unknown mean.} When $\mu$ is unknown, run the same filter on the
 data and on the constant series $1$ (\finding{104}). The predictor is the
@@ -3598,6 +3625,18 @@ spatial credibility with the same two kinds of dependence as below
     farms.
 \end{itemize}
 
+\paragraph{A short, zero-heavy record: Uzbek cotton and grain.} Thirteen Uzbek regions, fifteen years
+(2010--24) of loss costs on a $\theta = 90\%$ yield guarantee, are a practitioner's baseline, not an
+insurance portfolio. The plain Bühlmann--Straub $Z$ is 0.21 for cotton and 0 for grain
+(negative between-region variance). The regions' errors share a year shock (mean pair correlation
+0.75 for cotton and 0.50 for grain), and with that correlation $Z$ is 0.80 and 0.36
+(\study{171}, \study{172}). A $Z$ per region with its own variance fails the other way: a
+region's loss cost is mostly zeros, so \finding{116} bounds how far its mean can sit above the
+portfolio in its own standard errors, and $\hat\tau^2 = 0$ (\study{173}). The region information
+sits in the yield volatility, carried by an a priori level in ratio units; after that the
+leftover spread is zero and one pooled $Z$ remains (\study{174}). The sample is two crops of one
+country, and in every region the squared distance to the portfolio, in its own standard errors, is at most 4.3.
+
 \paragraph{What the four agree on.}
 \begin{itemize}
   \item \emph{A fitted correlation between cohorts is mostly a common
@@ -3811,7 +3850,13 @@ Mack (1993) splits the error
 of a chain-ladder reserve into process variance and estimation error,
 distribution-free; Gisler and Wüthrich (2008) and Happ, Maier and Merz
 (2014) do the same for credibility and for correlated triangles. They are
-the actuarial counterpart of the small-area decomposition.
+the actuarial counterpart of the small-area decomposition. Taylor (2026) shows chain ladder,
+Bornhuetter--Ferguson, Cape Cod and Gluck's generalized Cape Cod to be one state-space (ARIMA-signal)
+model of the row ultimates, smoothed with a doubly-infinite kernel under normal noise with constant
+variances. \emph{Used:} as the map of those methods; \emph{different here:} the finite-series
+predictor, exact at the newest years and distribution-free, with a noise per year
+(Section~\ref{sec:kalman}), and the chain-ladder rows' own noise and correlation
+(Section~\ref{sec:reserving}).
 
 \paragraph{Grouping on a line.}
 
@@ -4472,18 +4517,25 @@ definitions or steps of a derivation.
     \hb{res:invVar}{2} ·
     \lean{Credibility.invVarWeight_optimal},
     \lean{Credibility.invVarWeight_value},
-    \lean{Credibility.Model.Noise.cohortEst_optimal}.
+    \lean{Credibility.Model.Noise.cohortEst_optimal}; the equality case (``only for these weights'') and the exact excess of any other weights,
+    \lean{Credibility.invVarWeight_excess},
+    \lean{Credibility.invVarWeight_unique}.
   \item[(24)--(25)] GLS weights across cohorts and their variance $s^2$.
     \hb{res:gls}{3}, \hb{res:upsilon}{4} ·
     \lean{Credibility.glsWeight_optimal},
     \lean{Credibility.glsWeight_value},
     \lean{Credibility.mulVec_glsWeight},
-    \lean{Credibility.Core.Estimates.portEst_optimal}.
+    \lean{Credibility.Core.Estimates.portEst_optimal}; the excess of other weights and uniqueness,
+    \lean{Credibility.glsWeight_excess},
+    \lean{Credibility.glsWeight_unique}.
   \item[(26)] The proposed credibility factor. \hb{res:z}{5} ·
     \lean{Credibility.Core.bestZ_eq},
     \lean{Credibility.Model.bestZ_eq},
     \lean{Credibility.Model.gap_eq},
-    \lean{Credibility.Core.Estimates.bestZ_mse_optimal}.
+    \lean{Credibility.Core.Estimates.bestZ_mse_optimal}; the error value, $g \ge 0$ and
+    $g = 0 \Leftrightarrow b = e_j$ (the last, for actual covariances, is paper only; \finding{112}),
+    \lean{Credibility.Core.errVar_bestZ_eq},
+    \lean{Credibility.BlendMoments.bestZ_unique}.
   \item[(27)] The recipe in one display; $K_{ij} = \sigma_{ij}^2\rho_{ij} +
     \tau^2\delta_{ij}$ and it is positive definite. \hb{res:posdef}{7} ·
     \lean{Credibility.Model.K_apply},
@@ -4505,7 +4557,11 @@ definitions or steps of a derivation.
     \hb{res:two}{12} ·
     \lean{Credibility.TwoCohorts.gls_two},
     \lean{Credibility.TwoCohorts.z1_eq},
-    \lean{Credibility.TwoCohorts.b1_eq_z}.
+    \lean{Credibility.TwoCohorts.b1_eq_z}; the $c_1$ formulas, the BLUP weights for all $|\rho| \le 1$ and
+    the limit of the blend's weight at $\rho^*$ (\finding{112}),
+    \lean{Credibility.TwoCohorts.blupWeight_eq},
+    \lean{Credibility.TwoCohorts.blendWeight_bestZ_eq_blupWeight},
+    \lean{Credibility.TwoCohorts.tendsto_blendWeight_bestZ}.
   \item[(33)--(36)] The singularity, clipping and the numerical example.
     \hb{res:z1_range}{13} ·
     \lean{Credibility.TwoCohorts.z1_gt_one_iff},
@@ -4531,7 +4587,10 @@ definitions or steps of a derivation.
     a common shift (\finding{46}): \hb{res:balanceCost}{42} ·
     \lean{Credibility.integral_sum_sq_shift},
     \lean{Credibility.Core.Estimates.balance_cost_portLin},
-    \lean{Credibility.Core.Estimates.balance_blup_cost}.
+    \lean{Credibility.Core.Estimates.balance_blup_cost}. The best correction is unique and a
+    common shift's excess is exact (\finding{112}):
+    \lean{Credibility.Core.bestCorrection_unique},
+    \lean{Credibility.Core.commonShift_excess}.
   \item[Beyond the thesis: the variance blend (§\ref{sec:estimation}).]
     A variance's noise from the volumes, the joint blend of mean and variance
     (\finding{68}): \hb{res:jointBlend}{62} ·
@@ -4652,6 +4711,19 @@ definitions or steps of a derivation.
     \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle};
     MINQUE (\finding{79}): \hb{res:bfclMinque}{124} ·
     \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}.
+    A year's ultimate is Bornhuetter--Ferguson with the credibility estimate
+    of the level as prior, Mack's credible reserve (\finding{113}) ·
+    \lean{Credibility.Core.blup_known_add},
+    \lean{Credibility.Core.blup_eq_update},
+    \lean{Credibility.Core.predMse_sub_blup_update},
+    \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_bf},
+    \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_mack},
+    \lean{Credibility.UltimatesPricing.predMse_bf_sub_blup}; the volume rule $w\cdot p$
+    for any level covariance, past and current years (\finding{89}, T8),
+    \hb{res:ultPricing}{127} ·
+    \lean{Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup},
+    \lean{Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}; $V_{\mathrm{BF}}$ of the blend ·
+    \lean{Credibility.Benktander.var_bf_sub_level}.
     Hand-picked rank-one forms get worse with the level, forms invariant on
     both sides do not (\finding{80}) ·
     \lean{Credibility.Model.quad_add_mulVec_of_invariant},

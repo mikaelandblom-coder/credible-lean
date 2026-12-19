@@ -12,6 +12,10 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-19
+- §5 "Which fit to use" (new row), the variance-step bullet and the cross-fit paragraph: a variance that grows with the level makes weights built on a cohort's own variance put the portfolio level low by $\sum_j\operatorname{Cov}(b_j,\mu_j)$ (8--18 % in simulation), cross-fitting removes only part (Finding 117, S175, S176); zero-heavy loss costs make per-cohort variances read level differences as noise (Finding 116, S174).
+- §9: new paragraph "A short, zero-heavy record: Uzbek cotton and grain" (S171--S174).
+- §8.2 "Ultimates as pricing data": a year's ultimate is BF with the credibility estimate of the level as prior, Mack's credible reserve exactly (Finding 113); the volume rule $w\cdot p$ for any level covariance (T8, Finding 89). §8.8 and §10 "Error of a fitted model in reserving": Taylor (2026) as one state-space model of CL, BF, Cape Cod and Gluck's weights.
+- §3 "Are negative weights acceptable?": the nonnegative-weights result (Finding 93). Appendix A concordance: equality cases, excess and uniqueness, the two-cohort limit, best correction, BF ultimate (Finding 112, 113). References: Taylor (2026), Gluck (1997).
 - §"Beyond second moments", "What normal means here": says which normal-noise results are cumulant results (only the crossed pool's $\operatorname{Var}(D^2)$, with $+\kappa_4$ in general) and which need the whole law (Findings 43, 105, 106, 101); concordance entry for Finding 115.
 
 ## 2026-12-14
