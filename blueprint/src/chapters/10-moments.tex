@@ -714,6 +714,15 @@ Definition~\ref{def:Core_Estimates}.
   Every term of Theorem~\ref{thm:Core_crossFit_bias}'s sum is $0$; the residual identity is algebra.
 \end{proof}
 
+\begin{remark}[Finding 117: weights that see the level are not blind]\label{rem:crossFit_levelNoise}
+  The hypothesis $\cov(\hat d^{(s)}_i, \mu_i) = 0$ of Corollary~\ref{cor:Core_crossFit_unbiased} fails when the noise
+  variance grows with the level ($\sigma_j^2 \propto \mu_j^p$) and the weights use per-cohort variances: a high-level
+  cohort gets a large $\hat\sigma_j^2$ and a small weight, and the level falls below $E\mu$ by $\sum_j\cov(b_j, \mu_j)$.
+  In simulation (S175, $T = 6$, $J = 10$--$30$, skewed levels) the app's default corrBS is 8--18\,\% low for $p \ge 1$,
+  and cross-fitting over years halves but does not remove it; one pooled variance (Finding 69) is within $\pm 2$\,\%.
+  The general statement is open.
+\end{remark}
+
 \begin{remark}[Region-specific year weights]\label{rem:crossFit_region_weights}
   With year weights $a_{is}$ that depend on the region, $\sum_s\sum_i a_{is}\hat d^{(s)}_i \ne 1$ in
   general: the rate is not translation equivariant, the mean $\mu$ enters the bias, and the identity

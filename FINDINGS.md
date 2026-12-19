@@ -74,6 +74,7 @@ that every Finding has a row and its links resolve.
 | 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved | [`VarianceBlend.mse_affine_of_levelNoise`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.mse_affine_of_levelNoise) |
 | 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved | [`VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub) |
 | 116 | D | Judged by its own variance a zero-heavy cohort is never far above the portfolio: a nonnegative series with `k` nonzero values of `n` has `n x̄²/s² ≤ k(n − 1)/(n − k)`, so per-cohort variances read level differences as noise (`τ̂² → 0`); a level index from uncensored data keeps them as level (S173, S174) → 69, 35 | partly | [`Fin.sq_mean_div_sampleVar_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Fin.sq_mean_div_sampleVar_le) |
+| 117 | D | With a noise variance that grows with the level (`σⱼ² ∝ μⱼ^p`, p ≥ 1), weights that see the cohort's own variance put the portfolio level below `E μ` by `Σⱼ Cov(bⱼ, μⱼ)`: the app's default corrBS is 8–18 % low, one pooled variance is unbiased; τ̂² is only a minor channel (S175) → 69, 116 | numerical | [S175](studies/runs/levelnoise-bias.js) |
 | 60 | F | Held-out years rarely choose between two good fits | proved | [`CrossFit.integral_heldOutScore_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossFit.integral_heldOutScore_sub) |
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved | [`YearEffect.removed_cov_weighted`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.YearEffect.removed_cov_weighted) |
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved | [`Cumulants.covariance_henderson`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_henderson) |
@@ -3086,4 +3087,20 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Not claimed:** that `τ̂² = 0` follows for every portfolio (it depends on how many cohorts lie below the mean and on
    their variances); that the level-index estimator beats one pooled Z in general (S174 is one data pair; held-out years
    do not separate them).
-
+117. **With a noise variance that grows with the level, weights built from per-cohort variances put the portfolio level below `E μ`; pooled variance does not (S175; review B2; → 69, 116).**
+   Numerical, 2026-12-19. **Counterexample world:** `μⱼ` lognormal (CV 0.8, mean 1), `σⱼ² = φ μⱼ^p`, `p ∈ {1, 1.5, 2}`, volumes lognormal CV 1,
+   `T = 6`, `J = 10` or `30`, noise independent across cohorts, gamma(4) shape. The app's corrBS (`E.fitVC` default, credibility-weighted
+   per-cohort variances) gives a level `μ̂` that is 8–11 % (p = 1), 12–16 % (p = 1.5), 12–18 % (p = 2) below `E μ = 1` (s.e. 0.4–0.8; gamma levels
+   the same; not shrinking with `J`, larger at `T = 12`), an aggregate premium 5–15 % low, and the top third of cohorts under-priced by 50–75 % of
+   the level. `Core.Estimates.integral_crossFit_sub_eq_zero`'s hypothesis `cov(d̂, level) = 0` is what fails: a high-level cohort has a high `σ̂ⱼ²`, so a small weight.
+   **Which channel:** (1) level-dependent variance, yes. (2) `τ̂²` in the weights, only a little: the true `τ²` removes 1.5–4 points of the 8–18 (nothing with pooled variance, ≤ 1 point). The oracle
+   GLS with the *true* per-cohort `σⱼ²` has the same bias (−15 to −24 %); the oracle with the true pooled `E σⱼ²/wⱼ*` and the app's `{pooled: true}`
+   fit and plain BS are within ±2 % in every cell. Two-fold cross-fitting over years halves the bias of the per-cohort fit (−4 to −11 %) but does not remove it:
+   `b̂` from other years still tracks the level through `σ̂ⱼ²`, so the hypothesis is about `b̂` against `μⱼ`, not about data reuse.
+   **Cost in MSE (per cohort, units of `τ²`, J = 30 lognormal, p = 1 / 1.5 / 2):** per-cohort variances 0.54 / 0.65 / 0.74, pooled 0.46 / 0.49 / 0.51,
+   pooled variance plus a prior level `mⱼ` (S174's ratio units, noisy index) 0.22 / 0.26 / 0.30: the fit that wins is the pooled one with a level covariate.
+   **At p = 0** (variance unrelated to the level) all fits are within ±3 % (except the ratio-unit fit at J = 10 with gamma levels, unstable).
+   **General target (open):** for weights summing to one and noise independent of `(bⱼ, μⱼ)`, `E μ̂ − E μ = Σⱼ Cov(bⱼ, μⱼ)`; the best weights that do not see the level
+   use only the pooled `E σⱼ²` (Finding 69); how much of an estimated `b̂` is this covariance, as a function of `T`, `p` and the credibility of the variances, is not derived.
+   **Not claimed:** the sizes outside this family of worlds (`ρ = 0`, volumes independent of the level, `T ∈ {6, 12}`); that the app's default is wrong for data
+   with no variance–level link (p = 0: −1.4 to −2.6 %).
