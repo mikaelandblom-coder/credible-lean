@@ -1,23 +1,16 @@
-# Release v4.0.0 (prepared 2026-12-13; tag and GitHub release not yet created)
-
-**Draft, not for now (owner, 2026-12-13).** Order: tie up loose ends → plan and draft the journal
-paper → external review (ChatGPT, Google Deep Review) → fix the feedback → *then* this release →
-the journal cites it, as the very last step. At release time: refresh the numbers and the
-since-v3 list below, then bump `CITATION.cff` (version, date, abstract sentence on v4, saved in
-git `6a899fe`) and the README's `require` snippet to the new tag in the same commit as the tag.
-Until then both stay at v3.0.0, so the README never names a tag that does not exist.
+# Release v4.0.0 (2026-12-19)
 
 Major version: **module paths changed** (every file moved into a folder by part). Declaration
 names did not, apart from the twins listed below. Previous release: v3.0.0 (2026-11-30).
-426 commits since; `git log v3.0.0..v4.0.0`.
+524 commits since; `git log v3.0.0..v4.0.0`.
 
 | | v3.0.0 | v4.0.0 |
 |---|---|---|
-| Lean files in `Credibility/` | 73 | 122 |
-| Lean lines | 30,628 | 44,332 |
-| Theorems (`PROGRESS.md`), all proved, no `sorry` | 1,568 | 2,173 |
-| Findings (`FINDINGS.md`) | 1–63 | 1–107 |
-| Studies (`studies/LOG.md`) | S1–S105 | S1–S162 |
+| Lean files in `Credibility/` | 73 | 131 |
+| Lean lines | 30,628 | 48,275 |
+| Theorems (`PROGRESS.md`), all proved, no `sorry` | 1,568 | 2,403 |
+| Findings (`FINDINGS.md`) | 1–63 | 1–114 |
+| Studies (`studies/LOG.md`) | S1–S105 | S1–S170 |
 | Mathlib / Lean | `e293c420` / v4.36.0-rc2 | `7a77fffb` (master) / v4.37.0-rc2 |
 | Blueprint chapters | 22 | 24, grouped under parts A–G |
 
@@ -78,6 +71,18 @@ where to put a large-loss cap (`LayerCut`, 66); a cohort's error given its level
 `ρ̂ ≈ −1/(J−1)` (`YearEffect`, 64); the plug-in BLUP of a total (`CoreTotal`, 102); misstated noise
 costs asymmetrically (`NoiseMisstated`, 95); in-sample shock cancellation is false for equal volumes (94).
 
+**Plug-in fits beyond Gaussian** (D, E, G). Covariance of the Henderson III / MINQUE estimators for
+any data with four moments (`Cumulants.covariance_henderson`, 108); the plug-in BLUP's first-order
+cross term for any `K` linear in its parameters, only `κ₄` entering (`Cumulants.crossTerm_henderson`,
+`YearShock`, 109); it depends on the fit, not only the model (`Core.Target.crossTerm_fit_eq`, 110);
+MINQUE at the true `K` is the best fit when the fourth cumulants vanish, with no ranking under heavy
+tails (`Core.minque_hendersonEst_g3_min`, 111).
+
+**Ultimates and two cohorts.** A year's ultimate is best predicted by Bornhuetter–Ferguson with the
+credibility estimate as prior, Mack's credible reserve exactly, for any level covariance
+(`UltimatesPricing.blup_trueRatio_eq_bf`, 113); two cohorts under a shock with loadings: `z > 1`
+iff the shared noise exceeds the cohort's own (`TwoCohorts.one_lt_bestZ_iff`, 114).
+
 **Selection** (F). A fit's held-out gain is at most its level-MSE gain times the level share (65);
 the floor of a data-chosen cut `(2/π)(n − 1)` noise units, the choice between step and spread (`CutCurse`, 99–101).
 
@@ -90,15 +95,17 @@ gamma–Poisson Bayes premium (`LinexNormal`, `LinexMgf`, `LinexGammaPoisson`, 1
 linear forms, Lyapunov, Chebyshev sums), stated as if in Mathlib; no upstream contribution
 (`CLAUDE.md`).
 
-**Documents.** Paper (`paper/CHANGELOG.md`), handbook (every formula linked to a proved declaration),
+**Documents.** Journal article 1, *Bühlmann–Straub credibility with correlated cohorts: factor,
+efficiency and balance* (`paper/journal/article.tex`, working paper for SSRN; Finding 112 lists where
+it states more than its Lean declarations). Paper (`paper/CHANGELOG.md`), handbook (every formula linked to a proved declaration),
 blueprint (24 chapters, dependency graph), the app (`/app/`: Development, Monthly, Layers, Crossed
 and Trend-lines worlds, estimated and smoothed ultimates, public data sets), thesis proposal,
 weekly literature scan (`studies/weekly/`).
 
-## Before tagging (owner)
+## Tagging
 
-1. `main` builds (`lake build`, CI green: blueprint, docs, app, `CheckAxioms`).
-2. `git tag v4.0.0 && git push origin v4.0.0`; GitHub release with this file as text. Zenodo
-   archives the release (concept DOI 10.5281/zenodo.24054631).
-3. After the tag exists, update `notes/reuse.md` ("Releases v1.0.0–v3.0.0 exist") and the
-   publication plan in `paper/outline.md` (item 1).
+1. `main` builds (CI green: blueprint, docs, app, `CheckAxioms`).
+2. Tag `v4.0.0` on the release commit; GitHub release with this file as text. Zenodo
+   archives the release (concept DOI 10.5281/zenodo.24054631) and gives it a version DOI.
+3. After the tag exists: `notes/reuse.md` ("Releases v1.0.0–v4.0.0 exist"), `paper/outline.md`
+   item 1, and the article's version line (date and source commit).

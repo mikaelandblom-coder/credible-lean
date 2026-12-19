@@ -4,8 +4,8 @@ message: >-
   To cite the code itself, use this software entry or the Zenodo DOI.
 title: "credible-lean: a Lean 4 formalization of correlated credibility theory"
 type: software
-version: 3.0.0
-date-released: "2026-11-30"
+version: 4.0.0
+date-released: "2026-12-19"
 authors:
   - given-names: Mikael
     family-names: Andblom
@@ -17,14 +17,15 @@ abstract: >-
   Credibility theory for data correlated across cohorts, from first and
   second moments only, machine-checked in Lean 4 + Mathlib: the formalized
   2023 master thesis, its extensions, a leanblueprint proof ledger, and a
-  dated list of gaps and new results found while formalizing. Version 3 adds
-  best linear unbiased prediction of any target with fixed effects (a tariff
-  first, then experience), monthly card data (season, factor model, its
-  estimation, frequency × severity), the exact and first-order price of
-  fitting from the same data, claim-size layers and the matrix blend with
-  fitted moments, choosing between fits on held-out years, a case study on
-  the Wisconsin local government property fund, and a practitioner's paper,
-  handbook and app. The Lean proofs, blueprint text and scripts were written
+  dated list of gaps and new results found while formalizing. Version 4
+  sorts the library into parts A-G (module paths changed), adds ultimates
+  for pricing (Bornhuetter-Ferguson, chain ladder and Benktander as one
+  blend), the plug-in price of fitted moments beyond Gaussian data, and the
+  first journal article (Bühlmann-Straub credibility with correlated
+  cohorts). Version 3 added best linear unbiased prediction with fixed
+  effects, monthly card data, frequency x severity, claim-size layers, a
+  case study on the Wisconsin local government property fund, and a
+  practitioner's paper, handbook and app. The Lean proofs, blueprint text and scripts were written
   by Claude Code (Anthropic) in conversation with the author, who chose the
   statements and directed the work; Lean checks every proof.
 keywords:
@@ -37,13 +38,14 @@ keywords:
   - formal verification
 preferred-citation:
   type: report
-  title: "Credibility from second moments: a guide"
+  title: "Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean"
   authors:
     - given-names: Mikael
       family-names: Andblom
   year: 2026
   url: "https://mikaelandblom-coder.github.io/credible-lean/paper.pdf"
   repository-code: "https://github.com/mikaelandblom-coder/credible-lean"
+  doi: 10.5281/zenodo.24054631
   notes: "Living document; the title page gives the version (date and commit)."
 references:
   - type: thesis
