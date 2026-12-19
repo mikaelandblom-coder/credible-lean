@@ -150,6 +150,13 @@ A Lake project has one Mathlib. Ours is pinned in `lake-manifest.json`
 (Lean `lean-toolchain`); use the same Mathlib commit and toolchain, or expect
 to fix breakage after a Mathlib bump. Then `lake exe cache get && lake build`.
 
+Declaration names are not frozen: the project favours one general statement
+over old forms, so a theorem may be renamed, moved or merged between releases
+(each thesis result keeps its equation number in the docstring). Pin a tag and
+expect to update names when you move to the next one. The steadiest entry
+points are the `Core` results below and the Mathlib-style lemmas in
+`Credibility/ForMathlib/`.
+
 The general results need only a positive definite covariance matrix and are
 not specific to insurance (they hold for any finite set of correlated
 estimates, e.g. small-area estimation):
@@ -199,4 +206,5 @@ that: Lean checks every proof, and CI checks that no proof depends on
 
 Apache-2.0 (see [LICENSE](LICENSE)), the same as Mathlib. This covers the
 Lean code, blueprint, notes and scripts. The thesis source and slides in
-`thesis/` are © Mikael Andblom and not covered by it.
+`thesis/` are © Mikael Andblom and not covered by it (see
+[`thesis/LICENSE`](thesis/LICENSE)).

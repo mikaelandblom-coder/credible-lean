@@ -1,0 +1,7 @@
+The contents of this folder (the 2023 master thesis source, its figures,
+R code and defence slides) are © Mikael Andblom, except the Stockholm
+University logos in presentation/Logos/, which belong to the university.
+
+They are not covered by the Apache-2.0 license in the repository root,
+which applies to the rest of the repository (Lean code, blueprint, notes,
+scripts, app). The published thesis is linked in thesis/README.md.
