@@ -1494,11 +1494,14 @@ different.
 \begin{itemize}
   \item \emph{Lean} checks that each proof is correct for its formal statement.
     It does not check that a definition models what the words say.
-  \item \emph{Computation}: the numbers of the examples were recomputed from
-    the formulas.
-  \item \emph{AI review} by systems from other vendors (ChatGPT, Google) read
-    the companion paper and found real errors. They read the prose, not the
-    Lean, share blind spots, and are not peer review.
+  \item \emph{Simulation}: simulation studies, in code written separately
+    from the Lean proofs, reproduce values the theorems predict within Monte
+    Carlo error (for instance the bias of the classical between-cohort
+    variance estimator when noise is shared), and the numbers of the examples were recomputed independently.
+  \item \emph{AI review} by systems from other vendors (ChatGPT from OpenAI;
+    Gemini and Deep Review from Google) read this article and the companion
+    paper and found real errors. They read the prose, not the Lean, share
+    blind spots, and are not peer review.
 \end{itemize}
 AI reviewers also compared the wording of each numbered result with its Lean
 statement and found no contradiction. No human has checked by hand that the
