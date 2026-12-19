@@ -380,7 +380,6 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
-- Article 1 by simulation (owner, 2026-12-16; `paper/reviews/2026-12-16-owner-article-review.md`): simulate the article's examples (§9 three cohorts, Example 5.6) from raw period data with skewed noise, under (M2) and under a common shock (Finding 23), and compare the simulated MSE of the blend, the BLUP, Bühlmann–Straub and the shift with the article's formulas; then the same with fitted parameters. Evidence that the statements say what we mean, which Lean cannot give.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
