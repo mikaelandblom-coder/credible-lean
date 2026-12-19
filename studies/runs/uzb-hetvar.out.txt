@@ -1,0 +1,46 @@
+
+=== cotton: J = 13, n = 15, theta = 0.9; plain Z 0.214 ===
+pooled : rho 0.466 tau2 2.64e-4  Z (all regions) 0.580
+credib : rho 0.466 tau2 2.64e-4  beta2 0  Z range 0.580-0.580
+own    : rho 0.713 tau2 0.00e+0  sigma^2 range 2.95e-5-2.42e-2 (818x)
+region | sigma^2 | Z pooled | Z credib | Z own  (year bootstrap 5/50/95) | own - pooled
+Republic of Karakalpakstan 2.1e-3  0.58  0.58 (0.00/0.45/0.82)  0.00 (0.00/0.14/0.95)  -0.58
+Andijan        5.3e-4  0.58  0.58 (0.00/0.53/0.86)  0.00 (0.00/0.41/1.00)  -0.58
+Bukhara        3.0e-5  0.58  0.58 (0.00/0.55/0.88)  0.00 (0.00/0.91/1.01)  -0.58
+Jizzakh        6.4e-3  0.58  0.58 (0.00/0.32/0.79)  0.00 (0.00/0.04/0.45)  -0.58
+Kashkadarya    1.1e-2  0.58  0.58 (0.00/0.26/0.78)  0.00 (0.00/0.03/0.91)  -0.58
+Navoi          5.2e-4  0.58  0.58 (0.00/0.52/0.86)  0.00 (0.00/0.33/0.98)  -0.58
+Namangan       2.0e-3  0.58  0.58 (0.00/0.44/0.82)  0.00 (0.00/0.12/0.70)  -0.58
+Samarkand      8.8e-3  0.58  0.58 (0.00/0.31/0.79)  0.00 (0.00/0.05/0.91)  -0.58
+Surkhandarya   2.4e-2  0.58  0.58 (0.00/0.13/0.78)  0.00 (0.00/0.01/0.16)  -0.58
+Syrdarya       2.4e-3  0.58  0.58 (0.00/0.43/0.81)  0.00 (0.00/0.12/0.71)  -0.58
+Tashkent       1.0e-2  0.58  0.58 (0.00/0.26/0.78)  0.00 (0.00/0.03/0.36)  -0.58
+Fergana        1.6e-3  0.58  0.58 (0.00/0.46/0.83)  0.00 (0.00/0.15/0.78)  -0.58
+Khorezm        4.7e-4  0.58  0.58 (0.00/0.53/0.86)  0.00 (0.00/0.44/1.00)  -0.58
+own z: min 0.00 max 0.00; regions with z > 1: 0, z < 0: 0; mean |own - pooled| 0.58; mean own 0.00
+bootstrap sd of own z across regions, averaged over draws 0.20; share of draws where own z leaves [0,1] somewhere 29%
+
+=== grain: J = 13, n = 15, theta = 0.9; plain Z 0.000 ===
+pooled : rho 0.360 tau2 7.44e-6  Z (all regions) 0.187
+credib : rho 0.413 tau2 0.00e+0  beta2 4.77e-7  Z range 0.000-0.000
+own    : rho 0.487 tau2 0.00e+0  sigma^2 range 1.16e-7-3.13e-3 (27029x)
+region | sigma^2 | Z pooled | Z credib | Z own  (year bootstrap 5/50/95) | own - pooled
+Republic of Karakalpakstan 7.4e-4  0.19  0.00 (0.00/0.15/0.73)  0.00 (0.00/0.00/0.60)  -0.19
+Andijan        1.2e-7  0.19  0.00 (0.00/0.31/0.81)  0.00 (0.00/0.00/1.01)  -0.19
+Bukhara        4.8e-5  0.19  0.00 (0.00/0.28/0.80)  0.00 (0.00/0.00/0.98)  -0.19
+Jizzakh        3.2e-4  0.19  0.00 (0.00/0.24/0.77)  0.00 (0.00/0.00/1.00)  -0.19
+Kashkadarya    1.9e-4  0.19  0.00 (0.00/0.25/0.78)  0.00 (0.00/0.00/0.86)  -0.19
+Navoi          2.9e-4  0.19  0.00 (0.00/0.25/0.77)  0.00 (0.00/0.00/1.00)  -0.19
+Namangan       4.4e-4  0.19  0.00 (0.00/0.20/0.72)  0.00 (0.00/0.00/0.60)  -0.19
+Samarkand      1.4e-3  0.19  0.00 (0.00/0.16/0.73)  0.00 (0.00/0.00/1.00)  -0.19
+Surkhandarya   6.5e-4  0.19  0.00 (0.00/0.20/0.73)  0.00 (0.00/0.00/1.00)  -0.19
+Syrdarya       6.9e-4  0.19  0.00 (0.00/0.17/0.70)  0.00 (0.00/0.00/0.47)  -0.19
+Tashkent       1.2e-3  0.19  0.00 (0.00/0.13/0.68)  0.00 (0.00/0.00/0.34)  -0.19
+Fergana        3.1e-3  0.19  0.00 (0.00/0.06/0.67)  0.00 (0.00/0.00/0.14)  -0.19
+Khorezm        8.0e-4  0.19  0.00 (0.00/0.16/0.75)  0.00 (0.00/0.00/0.90)  -0.19
+own z: min 0.00 max 0.00; regions with z > 1: 0, z < 0: 0; mean |own - pooled| 0.19; mean own 0.00
+bootstrap sd of own z across regions, averaged over draws 0.15; share of draws where own z leaves [0,1] somewhere 20%
+
+cotton: rank correlation of region variance with region mean loss cost 0.95
+
+grain: rank correlation of region variance with region mean loss cost 0.91

@@ -2165,12 +2165,17 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
     `T_r = 5.40` after `T₀ 7.94 → 3.75`). Also `t_{14}` on `s_L` assumes normal, symmetric losses; `L_t` is a censored,
     right-skewed variable.
   - *Other gaps relative to the repo's framework:* pooled `EPV`, no per-region `σᵢ²` or exposure weights (S86: per-cohort variances were all of the gain on real data); `Z = 0` clipping when `VHM ≤ 0` (our fitted models never clip by hand, `studies/PLAN.md` §1); `Z` is reported per coverage level separately, so the same region gets different `Z` for the same 15 years at 80/85/90% (not a concern for the claims, but `k` is estimated from the same data each time).
+  - *Unequal region variances (S173, 2026-12-19; the repo's corrBS fitted to both crops at θ = 90 %).* Per-region `σⱼ²` do not
+    give a spread of `Z` over regions. Cotton: the app's credibility step for the variances finds `β̂² = 0` (the raw `σ̂ⱼ²`
+    range 818×, but 15 zero-heavy years cannot support it), so every region keeps the pooled correlated `Z = 0.58`; raw
+    `σ̂ⱼ²` give `τ̂² = 0`, `Z = 0`. Grain: credibility `Z = 0` (pooled 0.19), raw 0. Region variance and region mean rank-correlate
+    0.95 / 0.91 (censored loss cost), so unequal variances read the differences in means as noise. The single `Z` of S171/S172
+    (0.80 / 0.36 with the correlation) is the upper end; only the pooled values (0.58 / 0.19) are stable under the year bootstrap.
 - **For us.** Used: a short-record, few-cohort, real-data case of plain Bühlmann in a fresh market; worth quoting
   as the practitioner baseline (`Z = 0.21`, 15 years, 13 regions). It strengthens the S106 / Finding 50 point: the
   naive `EPV`/`VHM` pair is biased both ways under a common year shock, and nobody in the crop-rating papers read so far
-  (§10ai) corrects it. Not used: the loading, the censored `L_t`. **Open (goal for a Lean-free study, not a claim):**
-  size of `r` for Uzbek cotton from the siat.stat.uz series (needs the host on the allowlist), then the correlated
-  `Z` against the plain one, and whether the conclusions "Z falls with coverage" and "grain: `Z = 0`" survive (both
+  (§10ai) corrects it. Not used: the loading, the censored `L_t`. **Done in S171–S173 (Lean-free; correlated
+  `Z` 0.58–0.80 cotton, 0.19–0.36 grain; per-region `Z` not estimable); open (not a claim):** whether the conclusions "Z falls with coverage" and "grain: `Z = 0`" survive (both
   could be the same artefact: at high coverage the loss years are the common drought years, i.e. `r` rises with θ).
 
 ### 10aj. One common correlation: diagonal plus rank one (2026-12-02, for `Equicorr.lean`; web search, abstracts only)
