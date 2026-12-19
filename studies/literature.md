@@ -3394,3 +3394,77 @@ Clark read in full (13 pp.). Garrido & Zhou: pp. 1–9 of 20 read (GLM set-up, P
     towards a collective, no correlation across cells. It answers a question our blend does not: when is a cell's own MLE
     precise enough to stand alone; ours says how much weight it gets at any precision.
   - *Verdict:* **WATCH.** One comparison line if the paper or handbook discusses "full credibility" standards; nothing for Lean.
+
+### 10cb. Marcus (2010) and Parodi & Bonche, minimum-variance credibility for experience against exposure/market (2026-12-19; casact.org PDFs fetched to `.papers/`, not committed; environment *Default*)
+Follow-up to §10ca (Clark cites both). Marcus read in full (18 pp.; the displayed equations are images and did not survive
+text conversion, so formulas are read from the prose and Appendix A, not checked symbol by symbol). **Parodi & Bonche: what
+the open casact.org PDF holds is the *Variance* 4(1), 18–29 article, "Uncertainty-Based Credibility and its Applications"
+(read in full), which cites the E-Forum Winter 2008 paper as a separate application paper. That one (the layer-by-layer reinsurance
+study, behaviour of `Z` against the layer) is on `forum.casact.org`, blocked in *Default*, so it was not read.** The *Variance*
+article's volume/pages also fill the gap noted at §10aq ("pages of Parodi & Bonche (2010) not found").
+
+- **Marcus, L. F., *Credibility for Experience Rating, A Minimum Variance Approach*, CAS E-Forum Summer 2010, 1–18.** Large-account
+  pricing. Working layer: experience rate vs manual (class) rate, `w` = relative variance (inverse-variance rule, independent
+  errors); `Var(exper) = EPV/n` with EPV taken from the manual rate's implied frequency (Poisson) and limited severity, because
+  the account's own sample variance is "too unstable"; `Var(manual)` = VHM, widened by judgment. Excess layer: experience vs the
+  ILF method (working-layer pick × estimated ILF), two correlated estimators, `w = (V_ILF − C)/(V_exp + V_ILF − 2C)` (his Eq. 5, a
+  restatement of Boor 1992); three-way blend with an excess manual rate, assumed uncorrelated with the other two, giving an
+  "inverse product rule" when the first two are uncorrelated. Second half: test the null "manual rate valid" (t-test, or gamma/lognormal
+  on the aggregate); if rejected, self-rate (credibility 1), optionally at an assumed 10th-percentile luck margin, with a
+  limited-fluctuation full-credibility standard as the complement.
+  - *(a) Covariances.* Mixed. The excess-experience vs ILF-method covariance is **derived** from the model: it equals the
+    working-layer pick's credibility times the aggregate working-layer/excess covariance, itself computed in Appendix A from a
+    compound Poisson with iid ground-up severities (`Cov(Sev_WL, Sev_XS) = Limit·E[Sev_XS] − E[Sev_WL]E[Sev_XS]`, Eq. 6). The
+    estimator-level independences (manual vs experience, ILF error vs actual experience, excess manual vs the others) are
+    **assumed**, with the argument "separate calculations". The variances of the manual rate, the ILF method (half the distance
+    between two ILF tables) and of the excess manual rate are **judgmental**; he says so ("will generally require a decent amount
+    of subjective judgment").
+  - *(b) Positive definiteness.* Not discussed; no matrix, only 2×2 and 3×3 closed forms.
+  - *(c) Estimation error of the variances.* Not propagated. The variances are inputs; stability is handled by replacing the
+    sample variance with a model-implied one, and the actuary's judgment is the stated safeguard. His stance (no
+    distribution needed, "only variances, covariances and correlations") is our core's.
+  - *(d) Weights outside `[0,1]`.* The correlated two-estimator weight leaves `[0,1]` when the covariance exceeds the smaller
+    variance; he never says so (he only says correlation moves the weight "towards the lower-variance estimate"). His handling of
+    "experience should get full credibility for huge accounts" is different: minimum variance never gives weight 1 (variance of
+    manual stays positive, experience variance never 0), so he adds a **pre-test**: reject the manual rate, then `Z = 1`. That
+    is a test-then-switch estimator.
+  - *(e) Against our results.* Nothing pre-empts a Finding. The pre-test is the estimator of Finding 43 (`PreTest.integral_sq_pretest`,
+    normal noise: merging when the gap looks small loses to both fixed rules), run in the other direction (reject → self-rate);
+    his weights are then discontinuous at the test boundary, the property Finding 43 charges. His "never full credibility" remark
+    is the large-volume limit of our `z < 1` for a fixed `τ²` (reading, not a Finding). His claim that the minimum-variance
+    blend does as well as Bayes without a distribution is Bühlmann's, our Core.
+  - *Verdict:* **COMPARE.** A practitioner statement of the Core result for two or three estimators, with a worked-out model
+    covariance (Appendix A) that is the right size for a moment-layer lemma on layers; Clark's drop of the independence
+    assumption is the natural general form.
+
+- **Parodi, P. & Bonche, S., *Uncertainty-Based Credibility and its Applications*, Variance 4(1), 18–29 (CAS, open at casact.org;
+  the E-Forum Winter 2008 application paper is cited, not read).** Client premium estimate `φ̂_c` against market estimate `φ̂_m`
+  (market includes the client). Model: `φ̂_m = φ_m + σ_m ε_m`, true client premium `φ_c = φ_m + σ_h ε_h` (market heterogeneity),
+  `φ̂_c = φ_c + σ_c ε_c`, `ε_h` uncorrelated with the others, `corr(ε_m, ε_c) = ρ`. Proposition 1: the MSE-minimizing
+  `Z = (σ_h² + σ_m² − ρσ_mσ_c)/(σ_h² + σ_m² + σ_c² − 2ρσ_mσ_c)` (3.5). Only first and second moments (no distribution; "no other
+  assumption on the distribution of ε"). Because `φ̂_c − φ_c` and `φ̂_m − φ_c` have variances `σ_c²` and `σ_h² + σ_m²` with
+  covariance `ρσ_mσ_c`, this is the 2×2 case of `Σ⁻¹1/(1ᵀΣ⁻¹1)`, i.e. our Core optimal weights with the estimators' error matrix
+  as `K`; it is also Boor's accuracy credibility with the heterogeneity term added.
+  - *(a) Covariances.* **Derived**, from the model, not judged: aggregate losses of different clients are independent given the
+    parameters, `φ̂_m = Σ w_c φ̂_c / w_m` (exposure-weighted), so `Cov(φ̂_m, φ̂_c) = w_c² σ_c²/(w_m ·…)` and
+    `ρ = w_c σ_c/(w_m σ_m)` (3.11); `σ_c²` from the compound Poisson variance `E(N)E(X²)/w²` (3.9), `σ_m²` from the sum (3.10). `σ_h²` is
+    **estimated** from the dispersion of the clients' premiums with a bias correction (3.12).
+  - *(b) Positive definiteness.* Not discussed (2×2).
+  - *(c) Estimation error.* Acknowledged, not propagated. 3.3.5 simulates five clients and shows the estimated `σ_h²` (6.08
+    true; 3.86 to 11.50 over five runs, "the most unstable variable") moves `Z` for client 1 between 0.47 and 0.89; `Z` is
+    computed by plugging in the estimates (3.7). Limitations list (§4) says the method "relies on second-order statistics only".
+  - *(d) Weights outside `[0,1]`.* They state `Z ∈ [0,1]` and handle the one case they see: the bias-corrected `ŝ_h²` can come out
+    negative (as in Bühlmann–Gisler), then "set `Z = 0`". **Checked by hand (not Lean): `Z ≤ 1` always** (`Z > 1` ⇔ `ρσ_m > σ_c`, but
+    `ρσ_m = (w_c/w_m)σ_c < σ_c`), **but `Z < 0` is possible with true parameters**, not only through estimation error: the numerator
+    `σ_h² + σ_m² − (w_c/w_m)σ_c²` is negative when a dominant client's own error exceeds the heterogeneity plus the market error. Example: two clients,
+    `σ_h = 0`, `σ_c = σ_{c'} = 1`, exposure shares 0.9/0.1: `σ_m² = 0.82`, numerator `−0.08`, denominator `0.02`, `Z = −4`
+    (the optimal blend subtracts the client's own estimate, i.e. uses the market without the client). They clamp only the estimated-`σ_h²` case.
+  - *(e) Against our results.* Nothing in `FINDINGS.md` or the "new here" claims (`paper/outline.md` §14) is pre-empted:
+    their client-in-the-market correlation is a special case of a fixed `K`; the `Z < 0` corner above is the same phenomenon
+    as Findings 15/18/25 (blend vs BLUP, negative weights are a feature of the optimum) but in a two-estimator setting, and
+    their "set `Z = 0`" for a negative variance estimate is the truncation we use for `τ̂²` (Findings 49, 109). The Lean-side
+    gap that remains theirs: no plug-in error. Our Finding 35 family prices exactly the effect their Table 4 shows.
+  - *Verdict:* **COMPARE.** Closest practitioner precedent for "estimate the client and market errors from the same loss data,
+    including the dependence caused by the client being in the market", with the covariance derived. Possible exploration:
+    the leave-one-out market (market without the client) removes `ρ` and the `Z < 0` corner; whether that is already our
+    cohort-vs-others weighting is for a Lean chat to say (not checked).
