@@ -148,7 +148,15 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.BlendMoments.errVar_eq}
   \lean{Credibility.Model.bestZ_linear}
 \end{result}
-\use Any two unbiased estimates: plug in the six second moments. If $g = 0$ every $z$ is equally good.
+\use Any two unbiased estimates: plug in the six second moments. If $g = 0$ every $z$ is equally good. With the market $\hmu$ containing the client with share $s$, $Z_- = s + (1-s)Z$ is the factor for the market \emph{without} the client, and lies in $[0, 1)$ (Finding 118).
+\begin{caveat}
+  A client blended with a market that contains it (share $s$) has $-s/(1-s) \le Z < 1$, and $Z < 0$ iff $\sigma_h^2 + (1-s)^2\sigma_-^2 < s(1-s)\sigma_c^2$ (example $Z = -4$). Don't clip the market-anchored $Z$ at $0$: re-anchor to the leave-one-out market (Finding 118).
+  \lean{Credibility.BlendMoments.bestZ_clientMarket_neg_iff}
+  \lean{Credibility.BlendMoments.neg_div_le_bestZ_clientMarket}
+  \lean{Credibility.BlendMoments.bestZ_clientMarket_lt_one}
+  \lean{Credibility.BlendMoments.bestZ_reanchor}
+  \lean{Credibility.BlendMoments.bestZ_reanchor_clientMarket_mem}
+\end{caveat}
 
 \subsection*{The best weights}
 
@@ -161,6 +169,7 @@ formalization, counterexamples included, with its Lean proof.
     \Bigl(\sum_s \sigma_{js}^{-2}\Bigr)^{-1}.
   \]
   \lean{Credibility.invVarWeight_optimal}
+  \lean{Credibility.invVarWeight_unique}
   \lean{Credibility.invVarWeight_value}
   \lean{Credibility.Model.Noise.cohortEst_optimal}
 \end{result}
@@ -175,9 +184,11 @@ formalization, counterexamples included, with its Lean proof.
     s^2 = \frac{1}{\bu^\top K^{-1}\bu}.
   \]
   \lean{Credibility.glsWeight_optimal}
+  \lean{Credibility.glsWeight_unique}
+  \lean{Credibility.glsWeight_excess}
   \lean{Credibility.glsWeight_value}
 \end{result}
-\use $\hmu = \sum_j b_j\hmu_j$. Without correlation $b_j \propto 1/K_{jj}$; with it, weights can turn negative.
+\use $\hmu = \sum_j b_j\hmu_j$. Without correlation $b_j \propto 1/K_{jj}$; with it, weights can turn negative. They are the only minimiser, and any other $c$ with $\sum c_j = 1$ has $c^{\top}Kc = s^2 + (c-b)^{\top}K(c-b)$.
 \begin{caveat}
   Constraining $b \ge 0$ (minimise $b^{\mathsf T}Kb$ on $b \ge 0$, $\sum b = 1$) does not remove a negative $z_j$: $z_j \ge 0$ only on cohorts with $b_j > 0$, and $z_j < 0$ iff $b_j = 0$ and its multiplier $\lambda_j > \tau^2$ (Finding 93). Against a near-singular $\hat K$ damp it instead; to forbid negative $z$, clip to $[0,1]$.
   \lean{Credibility.Core.bestZ_nonneg_of_nnGLS}
@@ -208,10 +219,12 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.Core.abs_bestZ_mul_one_sub_le}
   \lean{Credibility.Core.abs_bestZ_mul_one_sub_le_eigenvalues}
   \lean{Credibility.Core.blend_eq_ownWeight}
+  \lean{Credibility.Core.errVar_bestZ_eq}
+  \lean{Credibility.Core.gap_eq_zero_iff}
   \lean{Credibility.Model.bestZ_eq}
   \lean{Credibility.Model.gap_eq}
 \end{result}
-\use The formula to implement (thesis eq.~(26)): invert $K$ once. Report $c_j$ next to $z_j$: it stays bounded where $z_j$ blows up. For any $z$ and $b_j \ne 1$ the blend is $c_j\hmu_j + (1 - c_j)\sum_{i\ne j}b_i\hmu_i/(1 - b_j)$: the rate is $c_j$ against the rest of the portfolio.
+\use The formula to implement (thesis eq.~(26)): invert $K$ once. Report $c_j$ next to $z_j$: it stays bounded where $z_j$ blows up. For any $z$ and $b_j \ne 1$ the blend is $c_j\hmu_j + (1 - c_j)\sum_{i\ne j}b_i\hmu_i/(1 - b_j)$: the rate is $c_j$ against the rest of the portfolio. At the best factor the error is $s^2 + \tau^2 - 2b_j\tau^2 - (1-b_j)^2\tau^4/g$, $g = \tau^2 + v_j - s^2$; $g = 0$ iff $b = e_j$.
 \begin{caveat}
   $J \ge 2$: with one cohort $z$ reads $0/0$.
 \end{caveat}
@@ -325,11 +338,15 @@ formalization, counterexamples included, with its Lean proof.
   for every balanced correction $\theta^c$.
   \lean{Credibility.Core.Estimates.commonShift_mse_optimal_of_diag}
   \lean{Credibility.Core.bestCorrection_optimal}
+  \lean{Credibility.Core.bestCorrection_unique}
+  \lean{Credibility.Core.correctionLoss_eq_bestCorrection_add}
+  \lean{Credibility.Core.commonShift_excess}
+  \lean{Credibility.Core.commonShift_optimal_iff}
   \lean{Credibility.Core.imbalanceCov_of_diag}
   \lean{Credibility.Core.Estimates.commonShift_mse_le_add}
   \lean{Credibility.Core.commonShift_le_add}
 \end{result}
-\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction in 2000 random worlds; the bound says why. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
+\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction in 2000 random worlds; the bound says why. Any correction $\gamma$ loses exactly $V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ against the best one, and the common shift loses $\sum_j u_j(\kappa_j - \bar\kappa)^2/V$, the spread of the $\kappa_j$ about their $u$-mean. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
 
 \subsection*{Two cohorts}
 
@@ -396,10 +413,12 @@ $\rho = \rho_{12}$.
   \[
     z_j = \frac{\tau^2}{\tau^2 + v_j - c}
   \]
-  the GLS weights are $b_j = z_j/z_*$, and if $b_j \ne 1$ this $z_j$ is the
-  factor of Result~\ref{res:z}.
+  the GLS weights are $b_j = z_j/z_*$, and if $J \ge 2$ this $z_j$ is the
+  factor of Result~\ref{res:z}; then $s^2 = c + \bigl(\sum_i (\tau^2 + v_i - c)^{-1}\bigr)^{-1}$.
   \lean{Credibility.Core.b_eq_of_equalCov}
   \lean{Credibility.Core.bestZ_of_equalCov}
+  \lean{Credibility.Core.glsWeight_ne_single_of_equalCov}
+  \lean{Credibility.Core.invTotal_inv_of_equalCov}
   \lean{Credibility.Model.bestZ_of_equalCov}
   \lean{Credibility.Model.exists_b_ne_z}
 \end{result}
@@ -493,7 +512,7 @@ and mean squared errors, for any random variables with those moments.
   \lean{Credibility.Core.Estimates.bestZ_mse_optimal}
   \lean{Credibility.Model.Noise.mse_blend}
 \end{result}
-\use Any unbiased estimates with known covariances. The model of Section~\ref{sec:setting} is $L = \tau^2 I$.
+\use Any unbiased estimates with known covariances. The model of Section~\ref{sec:setting} is $L = \tau^2 I$. Reading a cost: $+x\%$ MSE is about $+x/2\%$ on the typical error, and for a factor $z$ it equals losing about $x/(x + z)$ of the cohort's data ($x$ as a fraction), since the elasticity of $\tau^2v/(\tau^2 + v)$ in $v$ is $z$.
 \lean{Credibility.Model.Noise.bestZ_mse_optimal}
 
 \begin{result}[Next year's premium: the same $z$]\label{res:forecast}
@@ -885,6 +904,8 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
   \lean{Credibility.Unequal.sigRhoHat_unbiasedMean}
   \lean{Credibility.Unequal.tauHat_unbiasedMean}
   \lean{Credibility.Unequal.KHat_unbiasedMean}
+  \lean{Credibility.Unequal.wall_sub_pos_iff}
+  \lean{Credibility.Model.toUnequal_den_pos_iff}
   \lean{Credibility.Model.sigRhoHat_self}
   \lean{Credibility.Model.unbiased_dev}
 \end{result}
@@ -893,7 +914,7 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
 \lean{Credibility.Model.minque_unbiased}
 \begin{caveat}
   With equal $\sigma_j$ the smallest cohorts lose 3--4 points of it while the large ones gain (S167); simulation, not a theorem.
-  $T \ge 2$, $J \ge 2$. $\widehat{\tau^2}$ can be negative and the table indefinite: truncate and repair (Result~\ref{res:damped}).
+  $T \ge 2$, $J \ge 2$: exactly when the estimators' denominators are positive. $\widehat{\tau^2}$ can be negative and the table indefinite: truncate and repair (Result~\ref{res:damped}).
   With volumes of different shapes over the years and $T = 3 < J$ even the noise table $\hat\Sigma$ is not positive semidefinite: build $\hat K$ on its nearest PSD table $\hat\Sigma^+$ (negative eigenvalues set to 0, never further from the true $\Sigma$; Result~\ref{res:valid_tables}) and keep $\hat\Sigma$ for $\widehat{\tau^2}$ (study S78).
 \end{caveat}
 
@@ -997,14 +1018,19 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   noise), year weights $\pi_s$ common to all regions, $\sum_s\pi_s = 1$: the rate
   $\sum_s\pi_s\hat d^{(s)\top}X_{\cdot s}$ has bias $\sum_s\pi_s\sum_i\cov(\hat d^{(s)}_i, \mu_i)$,
   $0$ for fixed levels, and $0$ whenever the weights are uncorrelated with the levels, e.g.\ built
-  from within-region residuals only ($\hat\rho$, $\hat\sigma^2$: residuals do not contain the level), provided the noise does not depend on the level (not so for Tweedie noise) and $\hat\tau^2$, which sees the levels, is not among them.
+  from within-region residuals only ($\hat\rho$, $\hat\sigma^2$: residuals do not contain the level), provided the held-out noise is centred given the weights (conditional centring, not independence; so a noise variance that grows with the level is allowed) and $\hat\tau^2$, which sees the levels, is not among them.
+  \lean{Credibility.Core.Estimates.integral_randomLin_sub_of_condExp}
   \lean{Credibility.Core.Estimates.integral_crossFit_sub}
   \lean{Credibility.Core.Estimates.integral_crossFit_sub_eq_zero}
   \lean{Credibility.Core.Estimates.residual_eq_noise}
 \end{result}
 \use Fixed weights never bias; to protect the total, shift all rates to the cross-fitted level (S63: far cheaper than exposure balance under correlation), or to exposure balance (Result~\ref{res:commonShift}) when year shares differ by region, which breaks exactness.
 \begin{caveat}
-  Skewed claims with region-specific variances price the portfolio 0.4--2.4\% too low; a pooled $\hat\sigma^2$ or the shift removes it.
+  Skewed claims with region-specific variances price the portfolio 0.4--2.4\% too low; a pooled $\hat\sigma^2$ or the shift removes it. With $\sigma_j^2 \propto \mu_j^p$ in the weights the portfolio level sits below $E\mu$ by $\sum_j\cov(b_j, \mu_j)$ (8--18\% at $p \ge 1$, S175): use one pooled variance (plus a prior level $m_j$) when claim size tracks the level. In zero-heavy loss costs per-cohort variances read the level as noise: a nonnegative series with $k$ nonzero values of $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, so $\hat\tau^2 \to 0$; pool the variance (Finding 69) or use a level index (S174).
+  \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_nonpos}
+  \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_eq_zero_iff}
+  \lean{Fin.sq_mean_div_sampleVar_le}
+  \lean{Fin.sq_mean_div_sampleVar_eq_iff}
 \end{caveat}
 
 \begin{result}[The cost of a common shift]\label{res:balanceCost}
@@ -2855,9 +2881,11 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
   \[
     \mathrm{MSE}(Z) = (1-Z)^2(1-p)^2\tau^2 + Z^2\Bigl(\frac{1-p}{p}\Bigr)^2\sigma^2 + \sigma_V^2,
   \]
-  and Benktander's $Z = p$ gives $(1-p)^4\tau^2 + (1-p)^2\sigma^2 + \sigma_V^2$.
+  and Benktander's $Z = p$ gives $(1-p)^4\tau^2 + (1-p)^2\sigma^2 + \sigma_V^2$. The BF estimate has $V_{\mathrm{BF}} = p^2v + (1-p)^2\tau^2$ about the level.
   \lean{Credibility.Benktander.errVar_noise_add}
   \lean{Credibility.Benktander.errVar_noise_add_benktander}
+  \lean{Credibility.Benktander.var_bf_sub_level}
+  \lean{Credibility.Benktander.cov_bf_sub_level}
 \end{result}
 \use BF pays the prior error, CL the seen noise times $(1-p)/p$, both the unseen noise; the standard error is the square root, computed per homogeneous segment and then added.
 \begin{caveat}
@@ -2936,8 +2964,14 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
   \lean{Credibility.Core.predMse_eq_blup_add}
 \end{result}
 \use With two years of monthly data price the unearned months at the season mean and use the earned months' CL ratios; condition on the factor (BLUP) when $\varphi$ is pinned by an index, three years, or late in the year.
+The year's true loss ratio is $p\hat L + (1-p)(m + Z(\hat L - m))$ with $Z = V/(V + s^2/(wp))$: Mack's credible reserve exactly, for any level covariance; plain BF with prior $m$ loses $(1-p)^2V^2/(V + s^2/(wp))$ against it (Finding 113).
+\lean{Credibility.UltimatesPricing.blup_trueRatio_eq_bf}
+\lean{Credibility.UltimatesPricing.blup_trueRatio_eq_mack}
+\lean{Credibility.UltimatesPricing.predMse_bf_sub_blup}
+\lean{Credibility.Core.blup_known_add}
+\lean{Credibility.Core.blup_eq_update}
 \begin{caveat}
-  The gap is $\ge 0$ in every world, but with $\hat\varphi$ fitted from two years the BLUP lost to the unconditional predictor at $k \le 4$ (+14\% to +44\%; S140, default world only); the pattern error is first order, not proved.
+  The gap is $\ge 0$ in every world, but with $\hat\varphi fitted from two years the BLUP lost to the unconditional predictor at $k \le 4$ (+14\% to +44\%; S140, default world only); the pattern error is first order, not proved.
 \end{caveat}
 
 % ===========================================================================
@@ -3322,6 +3356,16 @@ which has the details. The paper explains each where it belongs.
   \item[{111. With zero fourth cumulants MINQUE at the true $K$ minimizes the plug-in's variance term; with heavy tails no fit ranks first everywhere.}] $\operatorname{Cov}(\hat\theta) \succeq \operatorname{Cov}(\hat\theta_{\mathrm{MINQUE}})$ for every invariant unbiased fit, hence $g_3$ smallest for every target. At noise kurtosis $6$ (year shocks, mild volume spread) the smallest cohort has ANOVA $7.0\%$ against MINQUE $15.6\%$ of the BLUP's MSE, the largest $18.2\%$ against $10.2\%$ (S166; Result~\ref{res:minqueBest}).
   \lean{Credibility.Core.minque_hendersonEst_g3_min}
   \lean{Credibility.Core.minque_loewner_min}
+  \item[{112. Where the journal article states more than its Lean declarations.}] Equality cases and $g = 0 \Leftrightarrow b = e_j$ were missing; $b_j \ne 1$ in the equal-covariance factor is now $J \ge 2$, $|\rho| \le 1$ suffices for two cohorts, and the weighted $K$ holds for any weights.
+  \lean{Credibility.Core.bestZ_of_equalCov}
+  \lean{Credibility.TwoCohorts.gls_two}
+  \lean{Credibility.Model.Kw_apply}
+  \item[{113. A year's true loss ratio given its chain-ladder ratio is Mack's credible reserve.}] $p\hat L + (1-p)(m + Z(\hat L - m))$, $Z = V/(V + s^2/(wp))$, for any level covariance; plain BF with prior $m$ loses $(1-p)^2V^2/(V + s^2/(wp))$ (Result~\ref{res:ultCurrent}).
+  \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_bf}
+  \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_mack}
+  \lean{Credibility.UltimatesPricing.predMse_bf_sub_blup}
+  \lean{Credibility.Core.blup_known_add}
+  \lean{Credibility.Core.blup_eq_update}
   \item[{114. Two cohorts under a shock with loadings: the factor exceeds one exactly when the shared noise is above the cohort's own, which needs the cohort hit less by the shock than the other.}] For any positive definite $2\times2$ $K$, $z_1 > 1$ iff $v_1 < K_{12} < \tau^2 + v_1$ (Result~\ref{res:z1_range} without $\rho$); with shock $\lambda\lambda^{\mathsf T}c$ and process noise $s_j^2/W_j$ the lower condition is $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$, free of $n$. Equal loadings keep every $z_j \in (0,1)$, any $J$. Also, for any $z$ and $b_j \ne 1$, the blend is $c_j\hmu_j$ plus $(1 - c_j)$ times the other cohorts' GLS-weighted mean (Result~\ref{res:z}). Not claimed: three or more cohorts with loadings, varying volumes.
   \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}
   \lean{Credibility.Shock.errCov_lt_K_iff_loadings}
@@ -3330,6 +3374,19 @@ which has the details. The paper explains each where it belongs.
   \item[{115. ``Normal noise'' is more than zero third and fourth cumulants: only the crossed pool's $\Var(D^2)$ needs no more.}] For a contrast $D = a^{\mathsf T}Z$ with $a^{\mathsf T}m = 0$, $\Var(D^2) = 2(ED^2)^2 + \kappa_4(D)$, so $\kappa_4 = 0$ gives the pool's weights for any such cells. The other normal-noise results need the law: BLUP $= E[Y\mid x]$, the plug-in's zero cross term, Finding 43's loss at the tie, the LINEX loading, the interval's coverage and $E[1/B^*] = \infty$. Counterexample generator: a three-point law with the moments of $N(0,1)$ up to order five, and a four-point law up to order four with no mass near $0$ (FINDINGS.md, entry 115).
   \lean{Credibility.Cumulants.variance_sq_lin_of_cumulants}
   \lean{Credibility.Model.variance_sq_muHat_sub}
+  \item[{116. Zero-heavy series make per-cohort variances read the level as noise.}] A nonnegative series with $k$ nonzero values of $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, equality in the stated case: $\hat\tau^2 \to 0$. Use one pooled variance (Finding 69) or a level index (S174).
+  \lean{Fin.sq_mean_div_sampleVar_le}
+  \lean{Fin.sq_mean_div_sampleVar_eq_iff}
+  \item[{117. Per-cohort variances growing with the level put the portfolio level below $E\mu$; pooled variance does not.}] With $\sigma_j^2 \propto \mu_j^p$ the gap is $\sum_j\cov(b_j, \mu_j)$, the expected pair sum $\sum_{i,l}a_ia_l(g_i - g_l)(\mu_i - \mu_l)/(2\sum ag)$ of the tilt against the pooled weights; $0$ iff the tilt is flat (8--18\% at $p \ge 1$, S175). The cross-fit formula needs conditional centring, not independence.
+  \lean{Credibility.Core.Estimates.integral_randomLin_sub_of_condExp}
+  \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_nonpos}
+  \lean{Credibility.Core.Estimates.integral_randomLin_tilt_sub_eq_zero_iff}
+  \item[{118. A client blended with a market that contains it can get a negative factor.}] With share $s$, $-s/(1-s) \le Z < 1$ and $Z < 0$ iff $\sigma_h^2 + (1-s)^2\sigma_-^2 < s(1-s)\sigma_c^2$ (example $Z = -4$); the factor for the market without the client is $Z_- = s + (1-s)Z \in [0, 1)$.
+  \lean{Credibility.BlendMoments.bestZ_clientMarket_neg_iff}
+  \lean{Credibility.BlendMoments.neg_div_le_bestZ_clientMarket}
+  \lean{Credibility.BlendMoments.bestZ_clientMarket_lt_one}
+  \lean{Credibility.BlendMoments.bestZ_reanchor}
+  \lean{Credibility.BlendMoments.bestZ_reanchor_clientMarket_mem}
 \end{description}
 
 \end{document}
