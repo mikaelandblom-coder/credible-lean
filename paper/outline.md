@@ -237,3 +237,4 @@ may need a paragraph.)
     proofs.
   - *A unified credibility framework: concepts and practice*: matches the
     handbook's "one unified framework".
+- §3.2 "One example with everything, by hand" (2026-12-19): the closing sentence "not yet an app preset" is stale: the app's Regions World card "Thesis example: three cohorts, by hand" now reproduces the table.

@@ -578,3 +578,63 @@ test('toCSV writes the data the fit sees, one row per region and year', () => {
   const [j, t, v, x] = lines[5].split(',').map(Number);
   assert.ok(Math.abs(v - data.w[j - 1][t - 1]) < 1e-6 * v && Math.abs(x - data.X[j - 1][t - 1]) < 1e-9, 'values round-trip');
 });
+
+// ---------------------------------------------------------------- app catch-up 2026-12-19 (Regions world teaches the theorems)
+
+test('Thesis example (paper §3.2): K, b, z, c, errors and the excess reproduce the paper\'s table', () => {
+  const t = E.thesisExample();
+  const near = (x, y, tol, what) => assert.ok(Math.abs(x - y) < tol, `${what}: ${x} vs ${y}`);
+  const K = [[1.25, 0.4, 0.8], [0.4, 2, 1.6], [0.8, 1.6, 5]];
+  K.forEach((row, i) => row.forEach((x, j) => near(t.K[i][j], x, 1e-12, `K${i}${j}`)));
+  near(t.s2, 0.951, 5e-4, 's²');
+  const want = { b: [0.664, 0.370, -0.035], z: [1.122, 0.600, 0.256], c: [1.041, 0.748, 0.230], blend: [0.246, 0.832, 1.756], blup: [0.184, 0.674, 1.737], indep: [0.319, 0.980, 1.789] };
+  for (const k of Object.keys(want)) want[k].forEach((x, j) => near(t.rows[j][k], x, 5.1e-4, `${k}${j + 1}`));
+  [0.34, 0.23, 0.010].forEach((x, j) => near(t.rows[j].excess, x, 6e-3, `excess${j + 1}`));
+  // the BLUP puts (1.103, 0.024, −0.127) on the three estimates for cohort 1, the blend (1.041, −0.045, 0.004)
+  [1.103, 0.024, -0.127].forEach((x, i) => near(t.rows[0].blupW[i], x, 5.1e-4, `blup weight ${i}`));
+  [1.041, -0.045, 0.004].forEach((x, i) => near(t.rows[0].blendW[i], x, 5.1e-4, `blend weight ${i}`));
+});
+
+test('Thesis example is also a world: volumes 4:1:¼ with σ² = 1, T = 1 equivalent, the world\'s true K is the paper\'s K', () => {
+  // noise variance of a cohort mean σ²/(T·w): σ = 1, T = 5, volumes 1/(5v) = 0.8, 0.2, 0.05; levels τ = 1
+  const world = E.makeWorld({ J: 3, T: 5, tau: 1, sigma: 1, rho: 0.8, volume: 0.2, spread: -Math.log(4) / 0.9674215661017014, growth: 0, volNoise: 0, volTrend: 0 });
+  const K = E.trueK(world), want = E.thesisExample().K;
+  K.forEach((row, i) => row.forEach((x, j) => assert.ok(Math.abs(x - want[i][j]) < 2e-6, `K${i}${j}: ${x} vs ${want[i][j]}`)));
+});
+
+test('Plug-in steps are flagged (formula proved for true parameters, plug-in not covered); estimator steps are not', () => {
+  const world = E.makeWorld({}), { data } = E.draw(world, E.rng(7));
+  const steps = E.fitBS(data).steps, by = (n) => steps.find((s) => s.name === n);
+  for (const n of ['z', 'b', 'rates']) assert.ok(E.isPlugIn(by(n)), `${n} is a plug-in`);
+  for (const n of ['cohort means', 'σ̂²', 'τ̂²']) assert.ok(!E.isPlugIn(by(n)), `${n} is an estimator with its own theorem`);
+  assert.ok(!E.isPlugIn({ name: 'z', badge: 'not proved yet' }), 'a heuristic step keeps its own badge');
+  assert.ok(E.isPlugIn(E.premium(E.fitBS(data), data, data.w.map((r) => sum(r) / r.length)).step), 'the premium step');
+});
+
+test('Hypothesis checks: the default world meets G0, correlation / unequal σ / groups break it, with the reason', () => {
+  const ok = E.hypothesisCheck(E.makeWorld({}), 'G0');
+  assert.ok(ok.ok && ok.text.startsWith('✓'));
+  const cor = E.hypothesisCheck(E.makeWorld({ rho: 0.5 }), 'G0');
+  assert.ok(!cor.ok && cor.text.startsWith('✗') && /ρ = 0\.5/.test(cor.text));
+  const sp = E.hypothesisCheck(E.makeWorld({ noiseSpread: 1 }), 'G0');
+  assert.ok(!sp.ok && /unequal σⱼ/.test(sp.text));
+  const gr = E.hypothesisCheck(E.makeWorld({ groups: 2 }), 'G0');
+  assert.ok(!gr.ok && /group levels/.test(gr.text));
+  // common covariance: one ρ with equal volumes and σ is common; unequal volumes or distance decay are not
+  assert.ok(E.hypothesisCheck(E.makeWorld({ rho: 0.4, spread: 0, growth: 0, volNoise: 0, volTrend: 0 }), 'commonCov').ok);
+  assert.ok(!E.hypothesisCheck(E.makeWorld({ rho: 0.4, spread: 1 }), 'commonCov').ok);
+  assert.ok(!E.hypothesisCheck(E.makeWorld({ rho: 0.4, ordered: true }), 'commonRho').ok);
+  assert.ok(E.hypothesisCheck(E.makeWorld({ rho: 0.4 }), 'commonRho').ok);
+  assert.equal(E.hypothesisCheck(E.makeWorld({}), 'nonsense'), null);
+  // the steps that name a hypothesis carry its key
+  const { data } = E.draw(E.makeWorld({}), E.rng(1));
+  assert.equal(E.fitBS(data).steps.find((s) => s.name === 'τ̂²').hyp, 'G0');
+});
+
+test('The floor\'s exact rate MSE (rtheory) and premium MSE (ftheory) agree with the simulation within 3 SE', () => {
+  const world = E.makeWorld({ J: 5, T: 6, rho: 0.3 }), res = E.simulate(world, ['bs'], 3000, 11, 1);
+  const f = res.floor;
+  assert.ok(Number.isFinite(f.rtheory) && f.rtheory > 0);
+  assert.ok(Math.abs(f.mse - f.rtheory) < 3 * f.se, `rates: simulated ${f.mse} vs exact ${f.rtheory} (SE ${f.se})`);
+  assert.ok(Math.abs(f.fmse - f.ftheory) < 3 * f.fse, `premium: simulated ${f.fmse} vs exact ${f.ftheory} (SE ${f.fse})`);
+});

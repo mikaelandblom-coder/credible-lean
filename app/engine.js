@@ -749,7 +749,7 @@
       steps: [
         { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
         { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
+        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', hyp: 'G0', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
         { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
         { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.bs_b' },
         { name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.bs_balance' },
@@ -1491,11 +1491,11 @@
       { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; J(J−1)/2 pairs' },
     ];
     if (o.common) {
-      steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', note: 'unbiased when every off-diagonal covariance is the same c' });
+      steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', hyp: 'commonCov', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', note: 'unbiased when every off-diagonal covariance is the same c' });
     }
     steps.push(
-      { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', lean: o.common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
-      { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', lean: o.common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
+      { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
+      { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
     );
     if (proj) steps.push(projStep(proj));
     const dampProved = psd && diagPos && theta < 1, sigK = proj ? 'Σ̂⁺' : 'Σ̂';
@@ -1742,7 +1742,7 @@
       { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ², and ζⱼ ≤ (T − 1)/(T + 1) for any data`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
       { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
       ]),
-      { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
+      { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', hyp: 'commonRho', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
       { name: 'τ̂²', formula: tauKind === 'thesis' ? F.vcTau39 : tauKind === 'other' ? 'τ̂² set by the option tau (a control for studies)' : F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}. ${tauKind === 'thesis' ? 'Eq. (39), selected with tau: \'thesis\'; the default is the one-step MINQUE (' + TAU_MINQUE_NOTE + ').' : tauKind === 'minque' ? TAU_MINQUE_NOTE + '.' : 'Not the default τ̂² (the default is the one-step MINQUE).'}` },
       { name: 'K̂', formula: F.vcK, values: [p.rho], badge: 'proved', lean: 'Credibility.Model.K_posDef', note: `K̂ ≻ 0 for any ρ̂ ∈ [0, 1): no damping, no θ; ρ̂ = ${p.rho.toFixed(3)}` },
       { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
@@ -2340,7 +2340,7 @@
    * (the fit's `notes`, e.g. negative b under correlation), so not a warning.
    * `fmse`, `fse`: the same for the premium against the world's next-year outcome Yⱼ (G6), with
    * next year's volumes wⱼ* / T × `nextFactor` (default 1); `floor.ftheory`: the floor's true
-   * forecast MSE, weighted alike. Next year is drawn from its own stream, so the rest is
+   * forecast MSE, weighted alike; `floor.rtheory`: its exact rate MSE (the level part). Next year is drawn from its own stream, so the rest is
    * unchanged draw for draw.
    * `split` (each fit): its excess over the oracle (the BLUP with true K, `floorBlup`) split as in
    * Core.Target.integral_sq_plugIn: with A = oracle rate − μⱼ and B = fit rate − oracle rate,
@@ -2362,7 +2362,8 @@
     const Dstar = fl.K.map((_, j) => (hasGroups(world) ? blupWeightL(fl.K, world.truth.L, j) : blupWeight(fl.K, world.truth.tau2, j)));
     const wt = world.w.map(sum), wall = sum(wt);
     const nObs = histLen(world).n, wNext = wt.map((x, j) => (nextFactor == null ? 1 : nextFactor) * x / nObs[j]);
-    const ftheory = sum(floorForecast(world, wNext).mse.map((m, j) => wt[j] * m)) / wall;
+    const ffc = floorForecast(world, wNext), ftheory = sum(ffc.mse.map((m, j) => wt[j] * m)) / wall;
+    const rtheory = sum(ffc.level.map((m, j) => wt[j] * m)) / wall;   // the floor's exact rate MSE (exposure-weighted level MSE)
     const acc = {};
     for (const id of ids.concat(['floor', 'floorBlup'])) acc[id] = { s: 0, ss: 0, f: 0, ff: 0, b: 0, bb: 0, c: 0, cc: 0, rs: 0, rss: 0, m: 0, mm: 0, rm: wt.map(() => 0), rmm: wt.map(() => 0), warn: 0, flags: {}, expected: {} };
     const addBias = (a, rates, levels) => {
@@ -2427,6 +2428,7 @@
       out[id].covDiag = { own, other, ownW: wsum(own), otherW: wsum(other) };
     }
     out.floor.ftheory = ftheory;
+    out.floor.rtheory = rtheory;
     return out;
   }
 
@@ -2770,8 +2772,69 @@
     return lines.join('\n') + '\n';
   }
 
+  // ---------------------------------------------------------------- what a theorem covers (the app's teaching badges)
+
+  /**
+   * Steps whose values are computed from estimated parameters (z, b, rates, the BLUP weights, the premium's error).
+   * Their formulas are theorems for the true parameters; no theorem says the plug-in is optimal, so the page shows
+   * "formula proved (true parameters)" next to "plug-in: not covered" instead of a bare "proved".
+   */
+  const PLUGIN_STEPS = new Set(['z', 'b', 'rates', 'b (groups)', 'rates (groups)', 'BLUP weights', 'BLUP weights (groups)', 'premium']);
+  const isPlugIn = (step) => step.badge === 'proved' && PLUGIN_STEPS.has(step.name);
+
+  /**
+   * Does this world meet the hypothesis a step's note names? The app knows the truth (the fit never does).
+   * Keys: 'G0' (regions uncorrelated, one σ, independent levels: the classical τ̂²), 'commonCov' (every off-diagonal
+   * noise covariance of the region means equal), 'commonRho' (one noise correlation for every pair).
+   * Returns { ok, text } with the reason, or null for an unknown key.
+   */
+  function hypothesisCheck(world, key) {
+    const { J, truth, params } = world;
+    const off = (f) => { for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) if (i !== j && !f(i, j)) return false; return true; };
+    const rhoText = params.ordered ? `ρ^|i−j| decays with distance (ρ = ${params.rho})` : `ρ = ${params.rho} between regions`;
+    if (key === 'commonRho') {
+      const ok = off((i, j) => Math.abs(truth.rho[i][j] - truth.rho[0][J > 1 ? 1 : 0]) < 1e-12);
+      return { ok, text: ok ? `✓ this world: one noise correlation for every pair (ρ = ${truth.rho[0][1]})` : `✗ this world: ${rhoText}, not one ρ for every pair` };
+    }
+    if (key === 'commonCov') {
+      const K = trueK(world), N = K.map((row, i) => row.map((x, j) => x - truth.L[i][j]));
+      const c0 = N[0][1], scale = Math.max(...N.flat().map(Math.abs)) || 1;
+      const ok = off((i, j) => Math.abs(N[i][j] - c0) < 1e-9 * scale);
+      return { ok, text: ok ? `✓ this world: every off-diagonal noise covariance is the same, c = ${c0.toPrecision(3)}` : `✗ this world: the off-diagonal noise covariances differ (${params.ordered ? 'ρ decays with distance' : params.noiseSpread > 0 ? 'unequal σⱼ' : 'unequal volumes'}), so a common ĉ is a compromise` };
+    }
+    if (key === 'G0') {
+      const uncorr = off((i, j) => truth.rho[i][j] === 0), commonSigma = truth.sigmaj2.every((x) => Math.abs(x - truth.sigmaj2[0]) < 1e-12), indLevels = !truth.grp;
+      const ok = uncorr && commonSigma && indLevels;
+      const bad = [];
+      if (!uncorr) bad.push(rhoText);
+      if (!commonSigma) bad.push('unequal σⱼ');
+      if (!indLevels) bad.push('group levels (φ > 0)');
+      return { ok, text: ok ? '✓ this world: regions uncorrelated, one σ, independent levels, so τ̂² is unbiased' : `✗ this world: ${bad.join('; ')}, so τ̂² is biased (it estimates ${uncorr ? 'something else' : 'τ² − c̄'})` };
+    }
+    return null;
+  }
+
+  /**
+   * The thesis example by hand (paper §3.2, FINDINGS 16's setting made strong): three cohorts, τ² = 1, noise
+   * variances 0.25, 1, 4, every noise correlation 0.8, so K = τ²I + N. Everything is exact from K:
+   * b, z, cⱼ = bⱼ + zⱼ(1 − bⱼ), the blend's and the BLUP's error for each cohort, and the Bühlmann–Straub rule
+   * built on the diagonal of K scored with the true K.
+   */
+  function thesisExample() {
+    const v = [0.25, 1, 4], rho = 0.8, tau2 = 1;
+    const K = v.map((a, i) => v.map((c, j) => (i === j ? a + tau2 : rho * Math.sqrt(a * c))));
+    const { b, z, s2 } = bestBlendWeights(K, tau2);
+    const Kd = K.map((row, i) => row.map((x, j) => (i === j ? x : 0))), bd = bestBlendWeights(Kd, tau2);
+    const rows = v.map((_, j) => {
+      const blendW = blendWeight(z[j], b, j), blupW = blupWeight(K, tau2, j);
+      const blend = linMse(K, tau2, j, blendW), blup = linMse(K, tau2, j, blupW);
+      return { b: b[j], z: z[j], c: b[j] + z[j] * (1 - b[j]), blendW, blupW, blend, blup, excess: blend / blup - 1, indep: linMse(K, tau2, j, blendWeight(bd.z[j], bd.b, j)) };
+    });
+    return { v, rho, tau2, K, s2, rows };
+  }
+
   return {
-    taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape, noiseCumulants,
+    isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape, noiseCumulants,
     DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
