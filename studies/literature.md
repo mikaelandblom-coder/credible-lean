@@ -3468,3 +3468,6 @@ article's volume/pages also fill the gap noted at §10bw (pages of Parodi & Bonc
     including the dependence caused by the client being in the market", with the covariance derived. Possible exploration:
     the leave-one-out market (market without the client) removes `ρ` and the `Z < 0` corner; whether that is already our
     cohort-vs-others weighting is for a Lean chat to say (not checked).
+  - *Follow-up (2026-12-19, Lean chat):* the `Z < 0` corner is now **Finding 118** (`Credibility/Core/ClientMarket.lean`):
+    `−s/(1 − s) ≤ Z < 1` for any shares, `Z < 0` iff `σ_h² + (1 − s)²σ₋² < s(1 − s)σ_c²`; the leave-one-out market gives the same
+    premium with `Z₋ = s + (1 − s)Z ∈ [0, 1)` (`BlendMoments.bestZ_reanchor`). Not covered by earlier Findings (3, 18, 25, 36, 114).

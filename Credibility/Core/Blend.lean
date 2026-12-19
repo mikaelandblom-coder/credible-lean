@@ -214,5 +214,47 @@ theorem bestZ_smul (m : BlendMoments) {c : ℝ} (hc : c ≠ 0) : (m.smul c).best
       = c * (m.varPortfolio - m.covEst + m.covCohortTarget - m.covPortfolioTarget) by ring,
     mul_div_mul_left _ _ hc]
 
+/-! ### Re-anchoring the portfolio estimate (Finding 118) -/
+
+/-- The moments of the pair `(μ̂ⱼ, μ̂')` with `μ̂' = (μ̂ - s μ̂ⱼ)/(1 - s)`: when the portfolio
+estimate is `μ̂ = s μ̂ⱼ + (1 - s) μ̂'` (e.g. a market average in which the cohort has exposure
+share `s`), `μ̂'` is the portfolio without the cohort. -/
+noncomputable def reanchor (m : BlendMoments) (s : ℝ) : BlendMoments where
+  varCohort := m.varCohort
+  varPortfolio := (m.varPortfolio - 2 * s * m.covEst + s ^ 2 * m.varCohort) / (1 - s) ^ 2
+  varTarget := m.varTarget
+  covEst := (m.covEst - s * m.varCohort) / (1 - s)
+  covCohortTarget := m.covCohortTarget
+  covPortfolioTarget := (m.covPortfolioTarget - s * m.covCohortTarget) / (1 - s)
+
+/-- The blends against `μ̂'` are the blends against `μ̂`: weight `s + (1 - s) z` on `μ̂ⱼ`
+against `μ̂'` is weight `z` against `μ̂`. -/
+theorem errVar_reanchor (m : BlendMoments) {s : ℝ} (hs : s ≠ 1) (z : ℝ) :
+    (m.reanchor s).errVar (s + (1 - s) * z) = m.errVar z := by
+  have h : (1 - s) ≠ 0 := sub_ne_zero.mpr (Ne.symm hs)
+  simp only [errVar, reanchor]
+  field_simp
+  ring
+
+/-- `Var(μ̂ⱼ - μ̂') = Var(μ̂ⱼ - μ̂)/(1 - s)²`. -/
+theorem gap_reanchor (m : BlendMoments) {s : ℝ} (hs : s ≠ 1) :
+    (m.reanchor s).gap = m.gap / (1 - s) ^ 2 := by
+  have h : (1 - s) ≠ 0 := sub_ne_zero.mpr (Ne.symm hs)
+  simp only [gap, reanchor]
+  field_simp
+  ring
+
+/-- **The optimal blend does not depend on the anchor.** The best factor against `μ̂'` is
+`s + (1 - s) z*`, with `z*` the best factor against `μ̂ = s μ̂ⱼ + (1 - s) μ̂'`; so
+`z* = (z*' - s)/(1 - s)`, and `z* < 0` iff `z*' < s`. -/
+theorem bestZ_reanchor (m : BlendMoments) {s : ℝ} (hs : s ≠ 1) (hg : m.gap ≠ 0) :
+    (m.reanchor s).bestZ = s + (1 - s) * m.bestZ := by
+  have h : (1 - s) ≠ 0 := sub_ne_zero.mpr (Ne.symm hs)
+  rw [bestZ, gap_reanchor m hs, bestZ]
+  simp only [reanchor]
+  field_simp
+  unfold gap
+  ring
+
 end BlendMoments
 end Credibility

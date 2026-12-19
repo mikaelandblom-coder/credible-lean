@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- Finding 118 (2026-12-19): if the app ever blends a cohort with a portfolio level that includes it, show the leave-one-out factor `Z₋` (in `[0, 1)`) or the conversion `Z = (Z₋ − s)/(1 − s)`; never clip the inclusive `Z` at 0. No app change needed now (the app's collective is the GLS mean, Finding 18's setting).
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

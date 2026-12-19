@@ -153,3 +153,97 @@ quadratic in $z$ whose coefficients are six second moments.
 \end{remark}
 
 % ---------------------------------------------------------------------------
+
+\subsection*{The portfolio estimate re-anchored; a client inside its market}
+
+\begin{definition}[Re-anchoring the portfolio estimate]\label{def:reanchor}
+  \lean{Credibility.BlendMoments.reanchor}
+  \leanok
+  \uses{def:bestZ}
+  For $s \neq 1$ let $\hat\mu' = (\hat\mu - s\hat\mu_j)/(1 - s)$, so that
+  $\hat\mu = s\hat\mu_j + (1 - s)\hat\mu'$: when $\hat\mu$ is an average in which cohort $j$ has
+  share $s$, $\hat\mu'$ is the average without it. The six moments of $(\hat\mu_j, \hat\mu', \mu_j)$
+  follow from those of $(\hat\mu_j, \hat\mu, \mu_j)$.
+\end{definition}
+
+\begin{theorem}[The best blend does not depend on the anchor]\label{thm:bestZ_reanchor}
+  \lean{Credibility.BlendMoments.errVar_reanchor, Credibility.BlendMoments.gap_reanchor,
+        Credibility.BlendMoments.bestZ_reanchor}
+  \leanok
+  \uses{def:reanchor}
+  $E'(s + (1 - s)z) = E(z)$ and $g' = g/(1 - s)^2$; if $g \neq 0$ then
+  $z'^* = s + (1 - s)z^*$, so $z^* < 0$ iff $z'^* < s$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Weight $s + (1 - s)z$ on $\hat\mu_j$ against $\hat\mu'$ is weight $z$ against $\hat\mu$; expand.
+\end{proof}
+
+\begin{definition}[A client against a market that contains it]\label{def:clientMarket}
+  \lean{Credibility.BlendMoments.clientMarket}
+  \leanok
+  \uses{def:bestZ}
+  Parodi \& Bonche (2010): client estimate $\hat\varphi_c = \varphi_c + e_c$, true premium
+  $\varphi_c = \varphi_m + h$, market $\hat\varphi_m = \varphi_m + s e_c + (1 - s)e_-$ (exposure share
+  $s$, $e_-$ the error of the market without the client), $h, e_c, e_-$ uncorrelated with variances
+  $\sigma_h^2, \sigma_c^2, \sigma_-^2$. So $\sigma_m^2 = s^2\sigma_c^2 + (1 - s)^2\sigma_-^2$ and
+  $\operatorname{cov}(e_c, e_m) = s\sigma_c^2$.
+\end{definition}
+
+\begin{lemma}[Their eq.~(3.5); the curvature]\label{lem:clientMarket_gap}
+  \lean{Credibility.BlendMoments.bestZ_clientMarket, Credibility.BlendMoments.gap_clientMarket,
+        Credibility.BlendMoments.bestZ_clientMarket_eq, Credibility.BlendMoments.gap_clientMarket_ge,
+        Credibility.BlendMoments.gap_clientMarket_pos}
+  \leanok
+  \uses{def:clientMarket}
+  $z^*$ is eq.~(3.5) of Parodi \& Bonche; $g = (1 - s)^2(\sigma_c^2 + \sigma_-^2) + \sigma_h^2
+  \ge (1 - s)^2\sigma_c^2$ and $z^* = 1 - (1 - s)\sigma_c^2/g$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand.
+\end{proof}
+
+\begin{theorem}[The range of the client's credibility]\label{thm:clientMarket_range}
+  \lean{Credibility.BlendMoments.bestZ_clientMarket_lt_one,
+        Credibility.BlendMoments.neg_div_le_bestZ_clientMarket,
+        Credibility.BlendMoments.bestZ_clientMarket_of_zero,
+        Credibility.BlendMoments.bestZ_clientMarket_neg_iff,
+        Credibility.BlendMoments.bestZ_clientMarket_ex}
+  \leanok
+  \uses{def:clientMarket}
+  Let $\sigma_h^2, \sigma_-^2 \ge 0$, $\sigma_c^2 > 0$, $s < 1$. Then
+  $-s/(1 - s) \le z^* < 1$, with equality on the left when $\sigma_h^2 = \sigma_-^2 = 0$, and
+  $z^* < 0$ iff $\sigma_h^2 + (1 - s)^2\sigma_-^2 < s(1 - s)\sigma_c^2$. Example: $\sigma_h^2 = 0$,
+  two clients with $\sigma_c^2 = 1$, shares $0.9/0.1$: $z^* = -4$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:clientMarket_gap}
+  From $z^* = 1 - (1 - s)\sigma_c^2/g$ and $(1 - s)^2\sigma_c^2 \le g$.
+\end{proof}
+
+\begin{theorem}[The market without the client]\label{thm:clientMarket_loo}
+  \lean{Credibility.BlendMoments.bestZ_reanchor_clientMarket_mem,
+        Credibility.BlendMoments.bestZ_clientMarket_neg_iff_reanchor,
+        Credibility.BlendMoments.bestZ_reanchor_clientMarket_of_vh_zero}
+  \leanok
+  \uses{def:clientMarket, def:reanchor}
+  Under the hypotheses of Theorem~\ref{thm:clientMarket_range}, the factor against the market
+  without the client, $z'^* = s + (1 - s)z^*$, lies in $[0, 1)$; $z^* < 0$ iff $z'^* < s$; and with
+  $\sigma_h^2 = 0$, $z'^* = \sigma_-^2/(\sigma_c^2 + \sigma_-^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:bestZ_reanchor, thm:clientMarket_range, lem:clientMarket_gap}
+  Theorem~\ref{thm:bestZ_reanchor} with the range of Theorem~\ref{thm:clientMarket_range}.
+\end{proof}
+
+\begin{remark}[{Finding 118: a client inside its market can get negative credibility}]\label{rem:clientMarket}
+  \uses{thm:clientMarket_range, thm:clientMarket_loo}
+  Parodi \& Bonche state $Z \in [0, 1]$ and set $Z = 0$ only for a negative estimate of
+  $\sigma_h^2$. With true moments $Z < 1$ always, but $Z$ goes down to $-s/(1 - s)$: a client with a
+  large share and a noisy own estimate gets $Z < 0$, i.e.\ the best blend is the market without the
+  client. Blending against that leave-one-out market gives the same premium with a factor in
+  $[0, 1)$; $Z < 0$ exactly when that factor is below the client's share.
+\end{remark}

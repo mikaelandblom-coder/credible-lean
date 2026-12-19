@@ -10,6 +10,7 @@ import Credibility.ForMathlib.BigOperators.Chebyshev
 import Credibility.ForMathlib.BigOperators.SampleVariance
 import Credibility.Models.Data
 import Credibility.Core.Blend
+import Credibility.Core.ClientMarket
 import Credibility.Core.Weights
 import Credibility.Core.Blup
 import Credibility.Core.BlupUpdate

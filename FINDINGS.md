@@ -32,6 +32,7 @@ that every Finding has a row and its links resolve.
 | 5 | B | Equal covariances give `bⱼ = zⱼ/z_*` for any `J`; converse for `J = 3` | partly | [`Model.b_eq_of_equalCov`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.b_eq_of_equalCov), [S168](studies/runs/equalcov-converse.js) |
 | 17 | B | The blend is smooth through the singularity; report `cⱼ = bⱼ + zⱼ(1 − bⱼ)` | proved | [`TwoCohorts.bestZ_mul_one_sub_b1`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.TwoCohorts.bestZ_mul_one_sub_b1) |
 | 36 | B | Clipping `z` is harmless iff the best `z` is in `[0, 1]` | proved | [`BlendMoments.errVar_clipZ_le_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.BlendMoments.errVar_clipZ_le_iff) |
+| 118 | B | A client blended with a market that contains it (Parodi & Bonche): with true moments `−s/(1 − s) ≤ Z < 1` for exposure share `s`, and `Z < 0` iff `σ_h² + (1 − s)²σ₋² < s(1 − s)σ_c²`; against the market without the client `Z₋ = s + (1 − s)Z ∈ [0, 1)`, same premium → 36, 3 | proved | [`BlendMoments.bestZ_clientMarket_neg_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.BlendMoments.bestZ_clientMarket_neg_iff) |
 | 18 | B | Exact price of the blend against the BLUP; when they coincide | proved | [`Core.blupWeight_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_optimal) |
 | 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved | [`Core.blupWeight_sub_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_sub_eq) |
 | 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly | [`Model.predMse_cohortMeans_eq_cells_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.predMse_cohortMeans_eq_cells_add), [S170](studies/runs/cohortmeans-cost.js) |
@@ -3133,3 +3134,38 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    shrinks but cannot remove it. A proof of the first-order term with a remainder bound is parked (`studies/PLAN.md`).
    **Not claimed:** the sizes outside this family of worlds (`ρ = 0`, volumes independent of the level, `T ∈ {6, 12}`); that the app's default is wrong for data
    with no variance–level link (p = 0: −1.4 to −2.6 %).
+
+118. **A client blended with a market that contains it can get negative credibility with true moments; the
+   leave-one-out market gives the same premium with a factor in `[0, 1)` (new; Lean `Core/ClientMarket.lean`:
+   `BlendMoments.bestZ_clientMarket_lt_one`, `neg_div_le_bestZ_clientMarket`, `bestZ_clientMarket_neg_iff`,
+   `bestZ_clientMarket_ex`, `bestZ_reanchor_clientMarket_mem`, `bestZ_clientMarket_neg_iff_reanchor`; general step
+   `BlendMoments.bestZ_reanchor` in `Core/Blend.lean`; source `studies/literature.md` §10cb; → 36, 3).**
+   Parodi & Bonche (*Variance* 4(1), 2010) blend a client estimate `φ̂_c` with a market estimate `φ̂_m` that
+   includes the client: Prop. 1, `Z = (σ_h² + σ_m² − ρσ_mσ_c)/(σ_h² + σ_m² + σ_c² − 2ρσ_mσ_c)`, with the market the
+   exposure-weighted average of independent client estimates, `ρσ_mσ_c = sσ_c²` (`s = w_c/w_m`) and
+   `σ_m² = s²σ_c² + (1 − s)²σ₋²` (`σ₋²` the error variance of the market without the client; any number of
+   clients, any shares). They state `Z ∈ [0, 1]` and set `Z = 0` only when the bias-corrected `σ̂_h²` is negative.
+   **Claim** (`σ_h², σ₋² ≥ 0`, `σ_c² > 0`, `s < 1`): `Z = 1 − (1 − s)σ_c²/g` with
+   `g = Var(φ̂_c − φ̂_m) = (1 − s)²(σ_c² + σ₋²) + σ_h²`, so `−s/(1 − s) ≤ Z < 1`; the lower end is reached when
+   `σ_h² = σ₋² = 0`; and `Z < 0` iff `σ_h² + (1 − s)²σ₋² < s(1 − s)σ_c²` (a client with a large share whose own
+   error exceeds heterogeneity plus the rest of the market's error). This is a property of the optimum, not of
+   estimation error. **Counterexample to `Z ≥ 0`:** `σ_h² = 0`, two clients with `σ_c² = 1`, shares 0.9/0.1:
+   `σ_m² = 0.82`, numerator −0.08, denominator 0.02, `Z = −4` (lower bound −9).
+   **Why, and the leave-one-out market.** `φ̂_m = sφ̂_c + (1 − s)φ̂₋`, so blends of `(φ̂_c, φ̂_m)` and of
+   `(φ̂_c, φ̂₋)` are the same family: weight `z` against the market is weight `s + (1 − s)z` against the market
+   without the client (`BlendMoments.reanchor`, general for any six moments). The optimum is the same premium,
+   and `Z₋ = s + (1 − s)Z`. In this model `φ̂₋`'s error is uncorrelated with the client's (`ρ = 0`), `Z₋ ∈ [0, 1)`,
+   and with `σ_h² = 0` it is the inverse-variance rule `σ₋²/(σ_c² + σ₋²)`. So `Z < 0` iff `Z₋ < s`: the client's
+   credibility against the rest of the market is below its share of the market. In the example `Z₋ = 1/2 < 0.9`.
+   (With `σ_h² > 0` this model's `φ̂₋` carries `−sh/(1 − s)` because `φ_m` is held fixed while `φ_c` varies, so
+   `Z₋ = (σ₋² + σ_h²/(1 − s)²)/(σ_c² + σ₋² + σ_h²/(1 − s)²)`; a model with `φ_m` the average of the true premiums
+   changes that term, not the identity `Z₋ = s + (1 − s)Z`.)
+   **Against earlier Findings.** Not covered before: Finding 3 / 114 (`z > 1`, two cohorts) and 36 (clipping) are
+   about the cohort-vs-collective factor of the thesis model; Finding 18's BLUP weights and 25's negative weights
+   come from cross-cohort correlation or a shared factor. Here the correlation is the client's own share of the
+   market, and it drives `Z` below 0, never above 1. Finding 36 applies: clipping `Z` to 0 costs `g Z²`.
+   **Practice:** with a market that contains the client, compute the credibility against the market without the
+   client (it is in `[0, 1)` and means what an underwriter expects), or convert by `Z = (Z₋ − s)/(1 − s)`; never
+   clip the market-anchored `Z` at 0, which for a dominant client discards the rest of the market's information.
+   **Not claimed:** the plug-in behaviour (their Table 4 instability of `σ̂_h²`), or a model in which `φ_m` is the
+   exposure-weighted average of the true client premiums.
