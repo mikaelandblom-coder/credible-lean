@@ -192,3 +192,45 @@ test('Finding 47 (VcW.integral_vcWCorr_equal, integral_vcWCorr): the corrected W
   const v = s2 / N - (s1 / N) ** 2;
   assert.ok(Math.abs(sW / N / v - 1) < 0.06, `E W̃ / Var σ̂² = ${sW / N / v}`);
 });
+
+// Finding 109's check for the BS fit the app runs: the closed form `crossTermBS` against the cross term computed from the moment tables
+// with no closed form (the plug-in's weights linearised in the statistics θ = (P, B) of the fit, `studies/runs/cross-term.js` style):
+// 2E[AⱼBⱼ] = 2 Σₖ Σₘ cₘ [2(aᵀC uₘ)(gₖᵀC uₘ) + Σₚ aₚ gₖₚ uₘₚ² κₚ], primitives (levels, cells), a = the plug-in rate's weights minus the target.
+function crossNumeric(w, s2, t2, gL, gN, j) {
+  const J = w.length, T = w[0].length, W = w.map(sum), Wall = sum(W), a = w.map((r, i) => r.map((x) => x / W[i])), n = J + J * T, cell = (i, t) => J + i * T + t;
+  const Cd = new Float64Array(n), kap = new Float64Array(n);
+  for (let i = 0; i < J; i++) { Cd[i] = t2; kap[i] = gL * t2 * t2; for (let t = 0; t < T; t++) { Cd[cell(i, t)] = s2 / w[i][t]; kap[cell(i, t)] = gN * s2 * s2 / (w[i][t] ** 2); } }
+  const pull = (beta) => { const v = new Float64Array(n); for (let i = 0; i < J; i++) { v[i] = beta[i]; for (let t = 0; t < T; t++) v[cell(i, t)] = beta[i] * a[i][t]; } return v; };
+  const stats = [[], []];
+  for (let i = 0; i < J; i++) for (let t = 0; t < T; t++) { const u = new Float64Array(n); for (let s = 0; s < T; s++) u[cell(i, s)] = (s === t ? 1 : 0) - a[i][s]; stats[0].push({ c: w[i][t] / (J * (T - 1)), u }); }
+  for (let i = 0; i < J; i++) stats[1].push({ c: W[i], u: pull(W.map((x, l) => (l === i ? 1 : 0) - x / Wall)) });
+  const EQ = stats.map((S) => S.reduce((acc, { c, u }) => { let q = 0; for (let p = 0; p < n; p++) q += u[p] * u[p] * Cd[p]; return acc + c * q; }, 0));
+  const cc = Wall - sum(W.map((x) => x * x)) / Wall;
+  const weights = (th) => {
+    const z = W.map((x) => x / (x + th[0] / ((th[1] - (J - 1) * th[0]) / cc))), zs = sum(z), b = z.map((x) => x / zs);
+    return z.map((zj, r) => b.map((bi, i) => (i === r ? zj : 0) + (1 - zj) * bi));
+  };
+  const D = weights(EQ), av = pull(D[j]); av[j] -= 1;
+  let cross = 0;
+  for (let k = 0; k < 2; k++) {
+    const h = 1e-6 * EQ[k], tp = EQ.slice(), tm = EQ.slice(); tp[k] += h; tm[k] -= h;
+    const Dp = weights(tp)[j], Dm = weights(tm)[j], g = pull(Dp.map((x, i) => (x - Dm[i]) / (2 * h)));
+    for (const { c, u } of stats[k]) {
+      let aCu = 0, gCu = 0, kk = 0;
+      for (let p = 0; p < n; p++) if (u[p] !== 0) { aCu += av[p] * Cd[p] * u[p]; gCu += g[p] * Cd[p] * u[p]; kk += av[p] * g[p] * u[p] * u[p] * kap[p]; }
+      cross += 2 * c * (2 * aCu * gCu + kk);
+    }
+  }
+  return cross;
+}
+test('Cross term of the BS plug-in, any volumes: the closed form equals the moment-table computation (level and noise parts) for the fit the app runs', () => {
+  const unbalanced = Array.from({ length: 5 }, (_, j) => Array.from({ length: 4 }, (_, t) => 30 * Math.pow(16, j / 4 - 0.5) * (1 + 0.5 * ((j + t) % 3))));
+  for (const [w, s2, t2] of [[unbalanced, 36, 0.02], [unbalanced, 4, 0.5], [[[1000, 1, 1, 1], [50, 50, 50, 50], [50, 50, 50, 50]], 36, 0.01]]) {
+    for (let j = 0; j < w.length; j++) {
+      const c = E.crossTermBS(w, s2, t2, j);
+      const L = crossNumeric(w, s2, t2, 1, 0, j), N = crossNumeric(w, s2, t2, 0, 1, j);
+      close(c.level * t2 * t2, L, 1e-5 * (Math.abs(L) + 1e-9), `level part, region ${j}`);
+      close(c.noise * s2 * s2, N, 1e-5 * (Math.abs(N) + 1e-9), `noise part, region ${j}`);
+    }
+  }
+});
