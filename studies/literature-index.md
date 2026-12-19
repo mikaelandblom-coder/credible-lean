@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-416 papers: 85 full text, 217 abstract only, 83 not read, 31 not stated; 115 in references.tex.
+420 papers: 86 full text, 217 abstract only, 85 not read, 32 not stated; 115 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -214,6 +214,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Katzfuss | 2013 | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | §6 | not stated | no |
 | Ker & Goodwin | 2000 | §10ai | not read | no |
+| Khaitan et al. | 2026 | §10bx | full text | no |
 | Kim, Jeong & Dey | 2022 | §10aq | abstract only | no |
 | Kirschner et al. | 2002 | §10bm | not read | no |
 | Klotz, Milton & Zacks | 1969 | §10z | not read | no |
@@ -272,12 +273,14 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Marcus | 2010 | §10af | not stated | no |
 | Mashitz & Patrik | 1990 | §10af | not stated | no |
 | Mehra | 1975 | §10h | abstract only | no |
+| Mei & Douglas | 2026 | §10bx | not read | no |
 | Merz & Wüthrich | 2007 | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
 | Merz & Wüthrich | 2008 | §10bl | full text | yes |
 | Merz, Wüthrich & Hashorva | 2013 | §10bn | full text | no |
 | Metiri et al., Zhao & Poudyal | 2025 | §10ap | abstract only | no |
 | Milla | 2017 | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | §10am | abstract only | yes |
+| Mohammad & Sheikh | 2026 | §10bx | not read | no |
 | Moretti, Shlomo & Sakshaug | 2020 | §10ao | abstract only | no |
 | Moro | 2024 | §10ay | abstract only | no |
 | Morris | 1982 | §10l | not read | no |
@@ -352,6 +355,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Searle, Casella & McCulloch | 1992 | §10l | not read | no |
 | Searle | 1995 | §10h | full text | no |
 | Seber & Lee | 2003 | §10l | not read | no |
+| SemantEq, Li et al. | 2026 | §10bx | not stated | no |
 | Senneret, Malevergne & Abry | 2016 | §10br | abstract only | no |
 | Shao | 1993 | §10ah | not read | no |
 | Shao | 1997 | §10ah | not read | no |
@@ -428,5 +432,5 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Zhang, Wang & Duan | 2019 | §10bu | abstract only | no |
 | Zhang & Wen | 2020 | §10ax | abstract only | no |
 | Zhang & Jiang | 2025 | §10p | not stated | no |
-| Zhang & Tuoto | 2026 | §10bt | full text | yes |
+| Zhang & Tuoto | 2026 | §10bt, §10bx | full text | yes |
 | Zhao & Poudyal | 2026 | §10l | abstract only | no |
