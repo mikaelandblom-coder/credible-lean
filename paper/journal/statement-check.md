@@ -319,3 +319,29 @@ a proof check. No contradiction found; the differences are listed.
   ratios (`ratioCov`), as in the article; (d) Lean assumes every year has a cell (`hcell`), `w, s², y > 0`.
 
 Still not covered after this pass: the proofs line by line, the owner's hand check of any statement.
+
+## Proposal: back-translation pass (Sonnet draft, 2026-12-19; for the owner to accept or drop)
+Source: `studies/literature.md` §10bx. Not run yet; nothing below changes a row's status.
+- **Why.** The Opus review above reads the article *next to* the Lean, so it sees what the article says and tends to
+  read the Lean as agreeing. 2026 work (Beyond Compilation, Khaitan et al.) measures exactly that blind spot: compiling
+  is not faithful, and a judge that sees the source is lenient on added hypotheses and changed scope.
+- **The pass.** Per row of the table: (1) a *translator* gets only the Lean declarations of the row plus the
+  definitions they unfold (`K`, `bestZ`, `blupWeight`, ...), docstrings and equation numbers stripped, and writes the
+  claim in plain actuarial language with explicit lines `HYPOTHESES`, `CONCLUSION`, `QUANTIFIERS`, `TYPES`. (2) A second
+  chat, which sees the article's wording, lists every difference between the two texts. Different chats, so the
+  translator cannot copy the article. Output per row: a few lines appended under "Notes per result" as
+  "BT: same" or "BT: differs (what)". A new column `BT` in the table (`-` / `same` / `differs`).
+- **Calibrate first, once.** The 14 Opus notes already name real differences (row 1: Lean fixes `a_jt`; row 8, 13, 14).
+  Run the pass on those rows and count how many it rediscovers; also seed 5 errors (drop `K ≻ 0`, flip `≤`, swap
+  `∀ ∃`, `ℝ → ℚ`, weaken `τ² > 0` to `≥ 0`) and count detections. If it finds fewer than the Opus review, it is a
+  second opinion, not a replacement. Literature rates (58.9% for back-translation vs 89.6% for proof-backed probes on one
+  self-made benchmark) say expect misses on type coercions and vacuity.
+- **What it cannot see, so keep apart.** Vacuous or unsatisfiable hypotheses: pair each row with one instance (the two-cohort
+  numbers of article Example §10 or a `Fin 2` case) that satisfies every hypothesis, a *lean* chat job. Consequence checks
+  (our known special cases `Core.b_of_diag`, `Core.b_eq_of_equalCov` follow from the general row) are the proof-backed
+  complement and also belong in lean.
+- **Refactor guard (later).** After a refactor that renames or regeneralizes a theorem, store the elaborated pre-refactor
+  statement and check the new form against it (ProofPatch's fingerprint idea; SemantEq for equivalence); fits "claim frozen,
+  Lean form free" in `CLAUDE.md`. Needs a lean chat; not proposed for now.
+- **Cost.** Default environment (reading `.lean` by `grep`, no build), Sonnet for translation, Opus only for the
+  differences it flags. About one chat per 4 to 5 rows.
