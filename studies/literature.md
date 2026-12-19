@@ -3274,3 +3274,26 @@ Searched first in the repo: §10al (Ohlsson & Johansson 2006, ratio units), §10
 - **Borman, Goodwin & Coble (2013)**, *Accounting for short samples and heterogeneous experience in rating crop insurance*, Agric. Finance Rev.; **Porth, Zhu & Tan (2014)**, credibility-based Erlang mixture for crop reinsurance; Ker, Tolhurst & Liu (2016), Liu & Ker (2020) (abstracts): short records handled by parametric loss-cost densities or Bayesian model averaging of yield densities, i.e. through the **yield** distribution rather than the loss cost. Not used (distributional), but they support S174's move: the region information is in the yield series.
 - **Used:** Ohlsson & Johansson (2006) ratio units with volumes `m^(2−p)` (§10al), with the variance function evaluated at an a priori level as in their GLM-plus-credibility setting; Taylor/Tweedie power fitted by moment regression (§10k). **New here:** the prior level from the uncensored yield-ratio sd by log-link moment equations, and the bound `n x̄²/s² ≤ k(n − 1)/(n − k)` explaining why per-region variances find no between-region variance in zero-heavy series.
 
+
+### 10bt. Novelty-table rows read from abstracts: full-text search (2026-12-19, before the external review)
+Rows of paper §10 "Novelty, claim by claim" with "abstracts" in the Read column: §10j (Finding 35), §10ah/§10bi (Finding 55),
+§10af (Finding 63). Searched SciSpace (search, fetch) and alphaXiv (all four are journal papers, none on arXiv).
+- **§10j row.** Hamman et al. (2018), Ecosphere 9, doi 10.1002/ecs2.2419, and Doncaster & Spake (2017), MEE, doi
+  10.1111/2041-210X.12927: SciSpace gives full abstracts and marks both open access (Wiley `pdfdirect` links), but
+  `*.onlinelibrary.wiley.com` and `eprints.soton.ac.uk` are not on the Default allowlist (403), so no full text was read.
+  Abstracts confirm the row: Hamman: weight correlated with the estimated effect, inverse-variance biased, sample-size
+  weights nearly unbiased; Doncaster & Spake: replace the study-specific error variance by its cross-study mean. Related
+  found, not used: Van Den Noortgate & Onghena (2003, BRMIC), same mechanism for the standardized mean difference, with
+  empirical-Bayes weights. Wang & Fuller (2003): JASA, closed; no open copy found; whether it treats skew stays unchecked.
+- **§10ah/§10bi row (Copas 1983; Jones & Copas 1986; van Houwelingen & le Cessie 1990; Bühlmann & Gisler ch. 8).** JRSS B
+  and Stat. Med. are closed; SciSpace lists van Houwelingen & le Cessie under a wrong venue (Quality Engineering 1991) with
+  the abstract only. No open full text. The claim "two-level K with the year-to-year spread was not found" rests on
+  abstracts; the table now says "abstracts only".
+- **§10af row (Prasad & Rao 1990; Fay 1987; Datta, Day & Basawa 1999; Benavent & Morales 2016).** All closed or book
+  chapters; SciSpace shows only abstracts. Open and related, not read in full: Ito & Kubokawa (2018, arXiv), second-order
+  MSEM of the EBLUP in the multivariate Fay-Herriot model with a fully unknown covariance; Santamaría, Morales & Molina
+  (2005, RePEc), Prasad-Rao extension to the multiparameter case. Candidates for a Default chat with arXiv access: Ito &
+  Kubokawa, to check whether their MSEM has our fourth-cumulant terms (they assume normality, so probably not). The claim
+  is softened from "is new" to "was not found".
+- **Result.** No row moved to "full"; three rows softened or annotated. To finish: allow `esajournals.onlinelibrary.wiley.com`,
+  `besjournals.onlinelibrary.wiley.com` (two OA papers) in Default, or have the owner attach the PDFs.

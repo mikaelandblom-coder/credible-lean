@@ -791,6 +791,15 @@ $\sigma_1 < \sigma_2\rho$, that is,
 when cohort~1 is the precise one and the noise is correlated enough
 (\finding{3}, \hb{res:z1_range}{13}). The condition does not involve $\tau^2$
 (where the singularity sits does).
+Read ``precise'' with care: it is about size only in the thesis model, where
+the correlation is fixed and the noise is $\sigma_j^2/w$, so a large cohort
+gets there by volume alone. In general, for any positive definite $K$ of two
+cohorts, $z_1 > 1$ exactly when the shared noise $K_{12}$ exceeds the cohort's own
+noise $v_1$ (and stays below $\tau^2 + v_1$, where the singularity is;
+\finding{114}, \hb{res:z1_range}{13}). Under a common shock that does not shrink
+(\finding{23}) that needs the shock to hit cohort~1 \emph{less} than cohort~2,
+that is, unequal loadings; with equal loadings and constant volumes all
+covariances are equal and every $z_j$ stays in $(0, 1)$, whatever the size.
 What happens is noise cancellation. The gap $\hmu_1 - \hmu$ is then mostly
 cohort~2's noise with its sign flipped, and the best blend corrects for it
 by moving \emph{past} $\hmu_1$, away from $\hmu$. Clipping throws that
@@ -948,6 +957,17 @@ $\delta$ measures how far the noise correlation table is from the identity,
 whatever $\tau^2$ and the noise variances. For two cohorts it is
 $1/(1 - \rho^2)$, at most $33\%$ more error at $\rho = 0.5$, and that worst
 case is nearly reached.
+
+\paragraph{How to read a cost.}
+A cost here is mean squared error, in squared units of the rate, so it is more
+than a ranking. Its square root is the typical error: $+10\%$ in the squared
+error is $+4.9\%$ in the typical error, $+34\%$ is $+16\%$. In data: to first
+order the blend's error moves with the noise variance at elasticity $z$, so
+$+10\%$ is what losing about $0.1/(z + 0.1)$ of the cohort's data does
+($11\%$ at $z = 0.8$, $33\%$ at $z = 0.2$). Two cautions: these are averages
+over cohorts (\finding{105}), and a fitted model adds errors of a few to tens of
+percent of its own (\finding{45}, \finding{57}, \finding{58}), so a difference
+under about $10\%$ between true-parameter rules may not survive estimation.
 
 With many cohorts the single $\delta$ is crude, and the sharp bound uses the
 smallest and largest eigenvalues of the correlation table separately
@@ -1418,7 +1438,10 @@ imbalance, so only the blend's distance from the BLUP can tilt the best shares.
 In 2000 random worlds the shift was never more than 2.2\% worse than
 the best shares, which would need the fitted covariances of the errors with
 $D$; but that holds for moderate correlation and volume spread only: with one
-large cohort among seven and $\rho = 0.95$ it is 12.8\% worse. So the shift is the one to use.
+large cohort among seven and $\rho = 0.95$ it is 12.8\% worse. So the best correction is the one from the theorem, the
+shares that minimise the volume-weighted error (\hb{res:commonShift}{11},
+\finding{112}); the common shift is the simple alternative, with an excess
+that is bounded as above and small for moderate correlation and spread.
 
 \watch
 \begin{itemize}
@@ -2609,7 +2632,9 @@ rather than exposure.
 \paragraph{Shocks that do not shrink.} The thesis model writes a period's
 noise as $\sigma_j^2/w_{jt}$ with a fixed correlation, so the shared part shrinks
 as volumes grow, while a storm or a demand swing hits a cohort's rate whatever
-its size (\finding{23}). The fix is a shock $C$ that does not shrink plus
+its size (\finding{23}). Then a factor above one is no longer about size: with
+two cohorts it needs the shared noise to exceed the cohort's own, which takes
+unequal loadings (\finding{114}; equal loadings keep every factor in $(0, 1)$). The fix is a shock $C$ that does not shrink plus
 process noise $s_j^2/w_{jt}$ that does. In claims reserving, Bühlmann and Moriconi
 (2015) have the special case: a calendar-year effect common to all accident years,
 equal loading and variance $\chi^2$ whatever the volume, on a run-off triangle with
@@ -3910,7 +3935,7 @@ was read in full or only from an abstract or summary.
   Skewed claims make fits with a variance per region under-price; a pooled variance removes it (\finding{35}) &
   Hamman et al.\ (2018); Doncaster and Spake (2018); Wang and Fuller (2003) &
   Same mechanism, an estimated weight correlated with what it weights (meta-analysis); Wang and Fuller
-  give the MSE with estimated area variances, and whether they treat skew was not checked & abstracts (§10j) \\
+  give the MSE with estimated area variances, and whether they treat skew was not checked; Hamman et al.\ and Doncaster and Spake have open full texts that could not be fetched from here & abstracts, rechecked (§10j) \\
   Sign of the noise-kurtosis term in the plug-in's cross term with estimated noise variances; it can be positive for
   Bühlmann--Straub; no sign for the level part on the BLUP (\finding{38}--\finding{40}) &
   Chen, Lahiri and Rao (2025); Lahiri and Rao (1995); Kackar and Harville (1984) &
@@ -3919,11 +3944,11 @@ was read in full or only from an abstract or summary.
   Tariff first, then experience, is one two-level BLUP; Copas' shrinkage is its moment estimator (\finding{55}) &
   Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
   They shrink the tariff, or regress with credibility weights; the two-level $K$ and the year-to-year
-  spread for cells that share shocks were not found & abstracts (§10ah, §10bi) \\
+  spread for cells that share shocks were not found in the abstracts; no open full text exists for these sources & abstracts only (§10ah, §10bi) \\
   Closed-form price of the fitted matrix blend against split slices (\finding{63}) &
   Prasad and Rao (1990); Fay (1987); Datta, Day and Basawa (1999); Benavent and Morales (2016) &
   They give the first-order price of fitting (multivariate Fay--Herriot); the closed form with
-  fourth-cumulant terms for matrix blend against split is new & abstracts and classical texts (§10af) \\
+  fourth-cumulant terms for matrix blend against split was not found in the abstracts or classical texts consulted; no open full text of these four & abstracts and classical texts, not in full (§10af) \\
   Split frequency $\times$ severity never loses to the totals under conjugate frequency, and loses by at most a
   product of two misses otherwise (\finding{71}--\finding{73}) &
   Diaconis and Ylvisaker (1979); Consonni and Veronese (1992); Johnson (1957); Hudson (1978) &
@@ -4367,7 +4392,9 @@ numbers refer to the published thesis.
   \item[Credibility above one (§2.7).] The thesis observes that $z_1 > 1$
     can happen. Now: below the singularity, exactly when
     $\sigma_1 < \sigma_2\rho$, whatever $\tau^2$ (\finding{3};
-    Section~\ref{sec:z}).
+    Section~\ref{sec:z}). The condition is on the shared noise exceeding the
+    cohort's own, not on size: under a shock with unequal loadings it can fail
+    for a large cohort and hold for a small one (\finding{114}).
   \item[Clipping is not needed (§2.7, eq.~(34)).] The thesis treats the
     sign flip of $z_1$ as a breakdown and clips $z_1$ to $[0, 1]$. With the
     true parameters the blend is smooth through the singularity, and a
@@ -4453,7 +4480,8 @@ New results, each explained in its own section.
     looks small loses to both fixed rules (\finding{43}); held-out years rarely decide
     between two good fits (\finding{60}).
   \item[Monthly data (§\ref{sec:factor}).] Shocks that do not shrink with
-    volume (\finding{23}); the season (\finding{24}); a persistent common
+    volume (\finding{23}; with loadings, a factor above one needs the cohort hit
+    less than the other, \finding{114}); the season (\finding{24}); a persistent common
     factor, its estimation and its traps (\finding{25}--\finding{30},
     \finding{34}); relativities under the factor (\finding{31}).
   \item[Several quantities (§\ref{sec:vector}).] The matrix blend and
@@ -4591,6 +4619,10 @@ definitions or steps of a derivation.
     common shift's excess is exact (\finding{112}):
     \lean{Credibility.Core.bestCorrection_unique},
     \lean{Credibility.Core.commonShift_excess}.
+  \item[Credibility above one under a shock with loadings (Finding 114).]
+    Two cohorts, any positive definite $K$: $z_1 > 1$ iff $v_1 < K_{12} < \tau^2 + v_1$;
+    equal loadings keep every $z$ in $(0, 1)$ (\finding{114}; Section~\ref{sec:z}):
+    \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}.
   \item[Beyond the thesis: the variance blend (§\ref{sec:estimation}).]
     A variance's noise from the volumes, the joint blend of mean and variance
     (\finding{68}): \hb{res:jointBlend}{62} ·
