@@ -57,6 +57,17 @@ tactics.
   Sonnet), never both. A task that needs both is split into two prompts, in order
   (e.g. Opus: the Lean statement; Sonnet: the app step after it), each with its own
   environment and model line.
+- Handoff by buttons (owner, 2026-12-19): after writing the prompt block and the
+  lines below it, ask with `AskUserQuestion` (not a typed "yes"). Options:
+  **Start next session** (label names environment and model, e.g. "lean · Opus";
+  preview shows the prompt), **Continue here**, **Just the prompt**. The built-in
+  free-text "Other" is the owner's way to steer: treat its text as the instruction
+  (e.g. a narrower task here, or an edited prompt for the new session). On
+  "Start next session", call `create_session` with that prompt, the environment's
+  id (`list_environments`, by name) and the model, then reply with one line: the
+  new session's title. With a split task (two prompts), offer only the first; the
+  second goes into the repo or the first prompt's text. Don't spawn a subagent for
+  a handoff: it can't switch environment and the owner can't follow it.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results
   useful to a pricing actuary with real portfolio data, under assumptions such
   data typically meet. Exploring is welcome when it is labelled as such. So
