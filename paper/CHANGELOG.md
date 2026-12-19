@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-19
+- §10 novelty table, Finding 35 row: Doncaster and Spake (2018) read in full; under normal data their own-variance weights leave a mean unbiased and understate its variance, so the skew channel is not in their paper.
 - §3 "Above one": a factor above one is about shared noise exceeding the cohort's own, not size; under a shock with loadings it needs unequal loadings, equal loadings keep every factor in $(0, 1)$ (Finding 114); same point in §8 "Shocks that do not shrink", the clipping row of the thesis comparison and the concordance. §5: the best balanced correction is named, the shift is the simple alternative with a bounded excess; new paragraph "How to read a cost" (root, data and caution yardsticks). §10 novelty table: three abstract-only rows annotated or softened (no open full text reachable).
 - §5 "Which fit to use" (new row), the variance-step bullet and the cross-fit paragraph: a variance that grows with the level makes weights built on a cohort's own variance put the portfolio level low by $\sum_j\operatorname{Cov}(b_j,\mu_j)$ (8--18 % in simulation), cross-fitting removes only part (Finding 117, S175, S176); zero-heavy loss costs make per-cohort variances read level differences as noise (Finding 116, S174).
 - §9: new paragraph "A short, zero-heavy record: Uzbek cotton and grain" (S171--S174).

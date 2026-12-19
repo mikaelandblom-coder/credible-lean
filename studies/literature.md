@@ -1002,8 +1002,8 @@ Web search (abstracts and listings); nothing read in full.
   10342/8371; journal not checked): inverse-variance weighting is biased because the
   estimated effect and its weight are correlated; sample-size weights are nearly unbiased.
   Used: the mechanism of Finding 35; exposure weights (BS) play the role of sample-size weights.
-- Doncaster et al. (2017), Methods in Ecology and Evolution (Southampton eprint 416153; title not
-  checked): weight by an adjusted (pooled)
+- Doncaster & Spake (2018), *Correction for bias in meta-analysis of little-replicated studies*, Methods
+  Ecol. Evol. 9, 634–644 (read in full, §10bz): weight by an adjusted (pooled)
   variance. Used: the pooled-`σ̂²` remedy, which removes the bias in the app (Finding 35).
 - Wang & Fuller (2003), *The MSE of small area predictors constructed with estimated area
   variances*, JASA 98, 716–723 (abstract): EBLUP with each area's own direct variance; MSE term
@@ -3297,3 +3297,27 @@ Rows of paper §10 "Novelty, claim by claim" with "abstracts" in the Read column
   is softened from "is new" to "was not found".
 - **Result.** No row moved to "full"; three rows softened or annotated. To finish: allow `esajournals.onlinelibrary.wiley.com`,
   `besjournals.onlinelibrary.wiley.com` (two OA papers) in Default, or have the owner attach the PDFs.
+
+### 10bz. Doncaster & Spake (2018) read in full; Hamman et al. (2018) still abstract only (2026-12-19, finishing §10bt's §10j row; environment *Default*)
+Wiley (`*.onlinelibrary.wiley.com`) answers automated fetches with a Cloudflare challenge even when allowed, and ECU ScholarShip
+(`thescholarship.ecu.edu`, Hamman's manuscript, hdl 10342/8371) with "Request Blocked"; OSTI (1473748 and two twins) only links
+to Wiley. Doncaster & Spake was read from Europe PMC (PMC5993351, published version, CC-BY; REST `fullTextXML` on `www.ebi.ac.uk`,
+which returns 500/502 intermittently, retry). Note: the journal issue is 2018 (vol. 9), online 2017.
+- **Doncaster & Spake (2018)**, Methods Ecol. Evol. 9, 634–644 (read in full). Setting: k studies, study i has n_i **normal**
+  observations; weights 1/(v̂_i + T²) with v̂_i = s_i²/n_i. Results: (i) the estimated meta-variance 1/Σ1/v̂_i is too small,
+  because the harmonic mean of unbiased v̂_i lies below their mean (Jensen); about −21 % for k = 20, n = 10; (ii) for a one-sample
+  mean and for lnR the **meta-effect is unbiased** (Table 3a: ratio 1.00); the meta-effect is biased (about −10 %) only for
+  Hedges' g, where v̂_i contains d_i², so weight and estimate are correlated (Hedges 1982); (iii) remedy: replace the part of
+  v̂_i prone to sampling error by its cross-study mean, ṽ_i = (Σ_j s_j²/k)/n_i; removes (i) and (ii); n-weighting gives the
+  same accuracy of the effect but no meta-variance; (iv) for random effects, estimate τ² with conventional weights, then use
+  adjusted weights for the effect (SMD with little replication). Simulations only; no theorem; normal data throughout.
+- **What it means for Finding 35.** Their (ii) is our symmetric case: under normal noise, Ȳ_i and s_i² are independent, so
+  own-variance weights leave the level unbiased (`Core.Target.blup_plugIn_unbiased_of_symmetric` proves this distribution-free
+  under symmetry). The **skew channel** (Cov(Ȳ_i, s_i²) = κ₃/n_i ≠ 0 makes own-variance weights under-price) is **not** in
+  their paper: their only mean bias comes from an effect measure whose variance formula contains the effect. Their remedy is our
+  pooled σ̂² (Finding 35's balance/pooling), and their n-weighting is our exposure weighting. Their (i) (meta-variance too
+  small) is the MSE side, closest to Findings 38–40 (plug-in MSE terms), not to Finding 35.
+- **Hamman et al. (2018)**, Ecosphere 9(9), e02419: still abstract only (see §10j, §10bt). Owner can attach the PDF.
+- **Result.** §10j row: Doncaster & Spake now "full"; the claim "the skew channel was not found" is confirmed for them.
+  Hamman stays "abstract".
+

@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-427 papers: 90 full text, 221 abstract only, 85 not read, 31 not stated; 115 in references.tex.
+428 papers: 91 full text, 221 abstract only, 85 not read, 31 not stated; 116 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -113,7 +113,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Diao, Smith & Datta | 2014 | §10bt | abstract only | no |
 | Diao & Weng | 2019 | §10x | not read | no |
 | Diebold & Mariano | 1995 | §10i | not read | no |
-| Doncaster & Spake | 2017 | §10j, §10bi, §10bt | full text | no |
+| Doncaster & Spake | 2017 | §10bi, §10bt | full text | no |
+| Doncaster & Spake | 2018 | §10j, §10bz | full text | yes |
 | Donoho & Johnstone | 1994 | §10x | not read | no |
 | Dornheim & Brazauskas | 2011 | §10ag | abstract only | no |
 | Driscoll & Kraay | 1998 | §9 | not read | no |
@@ -172,7 +173,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | §10bu | abstract only | no |
 | Hachemeister | 1975 | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | §4, §10bt | abstract only | no |
-| Hamman et al. | 2018 | §10j, §10bi, §10bt | full text | yes |
+| Hamman et al. | 2018 | §10j, §10bi, §10bt, §10bz | full text | yes |
 | Happ, Maier & Merz | 2014 | §4, §7b | abstract only | yes |
 | Hardy & Panjer | 1998 | §10bm | full text | no |
 | Hartigan | 1978 | §10bp | abstract only | no |
