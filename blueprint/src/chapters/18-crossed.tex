@@ -567,34 +567,36 @@ are quadratic in the data, so their covariance table comes from moments up to or
   Theorem~\ref{thm:equalWeight_optimal}.
 \end{proof}
 
-\section{The pair pool under normal noise}\label{sec:crossed_pool_normal}
-% Lean: Credibility/Distribution/CrossedPoolNormal.lean
-Distribution layer: here the cells are jointly normal.
+\section{The pair pool with zero fourth cumulants}\label{sec:crossed_pool_normal}
+% Lean: Credibility/Fitting/CrossedPoolWeights.lean
+Moment layer: only moments up to order four. Joint normality is one case of zero fourth cumulants.
 
-\begin{lemma}[The fourth moment of a centred normal]\label{lem:gauss_fourth}
-  \lean{Credibility.iteratedDeriv_four_exp_sq, Credibility.integral_pow_four_gaussianReal}
+\begin{theorem}[Variance of a squared centred combination]\label{thm:variance_sq_gaussian}
+  \lean{Credibility.Cumulants.variance_sq_lin_of_cumulants, Credibility.Model.muHatDiff,
+    Credibility.Model.variance_sq_muHat_sub}
   \leanok
-  $\int x^4\,d\mathcal N(0, v) = 3v^2$.
-\end{lemma}
-\begin{proof}
-  \leanok
-  The fourth derivative of the moment generating function $e^{vt^2/2}$ at $0$.
-\end{proof}
-
-\begin{theorem}[Variance of a squared normal difference]\label{thm:variance_sq_gaussian}
-  \lean{Credibility.variance_sq_of_hasGaussianLaw, Credibility.Model.muHatDiff,
-    Credibility.Model.variance_sq_muHat_sub_of_normal}
-  \leanok
-  \uses{lem:gauss_fourth}
-  If $D$ is normal with mean $0$, $\Var(D^2) = 2(ED^2)^2$. So with jointly normal cells of a
-  common mean, $\Var\bigl((\hmu_i - \hmu_j)^2\bigr) = 2\bigl(E(\hmu_i - \hmu_j)^2\bigr)^2$.
+  \uses{thm:variance_quad_of_cumulants, thm:core_integral_quad_mean}
+  For cells in $L^4$ with means $m$, covariances $C$ and fourth cumulants $\kappa_4$, and
+  $D = a^TZ$ with $a^Tm = 0$: $\Var(D^2) = 2(ED^2)^2 + \sum a_ia_ja_ka_l\kappa_{4,ijkl}$. So with
+  cells of a common mean and zero fourth cumulants,
+  $\Var\bigl((\hmu_i - \hmu_j)^2\bigr) = 2\bigl(E(\hmu_i - \hmu_j)^2\bigr)^2$.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:gauss_fourth}
-  $\Var(D^2) = ED^4 - (ED^2)^2 = 3v^2 - v^2$; $\hmu_i - \hmu_j$ is a linear map of a normal vector,
-  hence normal, with mean $\mu - \mu = 0$.
+  \uses{thm:variance_quad_of_cumulants, thm:core_integral_quad_mean}
+  $D^2 = Z^T(aa^T)Z$ and $aa^Tm = 0$, so Theorem~\ref{thm:variance_quad_of_cumulants} leaves
+  $2\operatorname{tr}(aa^TCaa^TC) = 2(a^TCa)^2$ and the $\kappa_4$ term; $ED^2 = a^TCa$. The
+  difference $\hmu_i - \hmu_j$ is linear in the cells with coefficients summing to $0$.
 \end{proof}
+
+\begin{remark}[Which normal-noise results need only zero cumulants (Finding~115)]\label{rem:normal_vs_cumulants}
+  Of the distribution layer's main results, only Theorem~\ref{thm:variance_sq_gaussian} holds with
+  zero third and fourth cumulants alone. The others need the law: laws with Gaussian moments up to
+  order four (linear mixtures of independent components such as the three-point law
+  $\{0, \pm\sqrt3\}$ with weights $\tfrac23, \tfrac16, \tfrac16$) break $E[Y\mid x] = $ BLUP, the plug-in's zero
+  cross term, the pre-test result (Finding~43), the LINEX formulas, the interval coverage, and the
+  non-integrability of $1/B^*$. Counterexamples in \texttt{FINDINGS.md}, Finding~115.
+\end{remark}
 
 \begin{theorem}[Inverse-variance weights of squared differences]\label{thm:sqIVWeight}
   \lean{Credibility.sqIVWeight, Credibility.sqIVWeight_div, Credibility.sqIVWeight_anti,

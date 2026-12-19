@@ -129,6 +129,7 @@ that every Finding has a row and its links resolve.
 | 105 | B | Per cohort, the blend's error given its level is `z + (1 − z)ξ²` times the average error (second moments); the naive interval covers central cohorts at 96% and cohorts above 1.5 level-sd at 50–56%, bootstrap and conformal fix only the average (S159) → 95 | partly | [`Core.integral_sq_blend_given_level`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.integral_sq_blend_given_level) · [S159](studies/runs/cohort-intervals.js) |
 | 106 | G | Under normal noise the best LINEX loading for one cohort is its own bias `(1 − z)(θ − μ)` plus `(a/2)z²D`; with normal levels the average-case premium `blend + (a/2)zD` is the best linear one on average, its excess at a level is `linex₁(a(1 − z)(θ − μ − (a/2)zD))`; a loading that grows with `|x̄ − μ̂|` pays only under skewed levels (S160) → 105 | partly | [`LinexNormal.integral_linex_given_level`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LinexNormal.integral_linex_given_level) · [S160](studies/runs/cohort-linex.js) |
 | 107 | G | Under LINEX loss a linear premium has finite expected loss iff the levels have an exponential moment at `a(1 − w)`: with lognormal or Pareto levels every shrunk premium's is infinite; with gamma levels and Poisson-type noise the Bayes LINEX premium is `blend·g(a zD/μ)`, `g(c) = −log(1 − c)/c`, Bayes risk `aμ(g − 1)` (S161) → 106 | proved | [`LinexMgf.integral_exp_shortfall`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.LinexMgf.integral_exp_shortfall) |
+| 115 | G | "Normal noise" is more than zero third and fourth cumulants: only the crossed pool's `Var(D²) = 2(ED²)²` follows from moments to order four; BLUP = `E[Y|x]`, the plug-in's zero cross term, the pre-test result (43), the LINEX formulas (106), interval coverage (105) and `E[1/B*] = ∞` (101) fail for laws with Gaussian moments to order four → 43, 105, 106 | partly | [`Model.variance_sq_muHat_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.variance_sq_muHat_sub) |
 | 90 | E | A fitted market factor in the pricing BLUP: the local level gains where the market drifts and loses in a cycle; no ranking for every world (counterexample), a fitted trend is a bet → 89 | numerical | [S138](studies/runs/ultimates-persist.js) · [S139](studies/runs/ultimates-market.js) |
 | 91 | C | A pattern pooled over cohorts is a common factor in their CL loss ratios (loadings = levels, nested `Γ`, largest in the newest years); the shock fit reads part of it as `Ĉ > 0` with no shock (additive increments; `Ĉ < 0` under the chain-ladder mean, (v)), the BLUP's weights do not see it under equal loadings; a price's MSE carries `m²aᵀΓ^CLa` under the chain-ladder mean (vi) → 23, 26, 89 | partly | [`Factor.crossHat_factor_unbiased`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.crossHat_factor_unbiased) · [S152](studies/runs/pattern-shock-mult.js) |
 | 74 | B | With past cells at two loadings the `b'/a` split fails; the rescaled form survives | proved | [`Factor.blupL_ne_smul_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Factor.blupL_ne_smul_add) |
@@ -3023,3 +3024,45 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `Σᵢ dᵢμ̂ᵢ = cⱼμ̂ⱼ + (1 − cⱼ)Σ_{i≠j} bᵢμ̂ᵢ/(1 − bⱼ)` for the blend weights `d`.
    **Known vs new:** (i) is Finding 3 in a form that needs no `ρ`; (ii)–(iii) are new and only restate Finding 23's
    model for two cohorts. **Not claimed:** anything for three or more cohorts with loadings, or for varying volumes.
+
+115. **"Normal noise" is more than zero third and fourth cumulants: of the distribution layer's main results only
+   the crossed pool's `Var(D²) = 2(ED²)²` follows from moments up to order four; the other six need the law
+   (2026-12-19; part G; audit of `Credibility/Distribution/*Normal.lean` against the paper's "What normal means
+   here"; → 43, 105, 106, 101).** Lean: `Cumulants.variance_sq_lin_of_cumulants`, `Model.variance_sq_muHat_sub`
+   (`CrossedPoolWeights.lean`); the Gaussian twins in `CrossedPoolNormal.lean` were deleted.
+   *Counterexample generator.* The three-point law `U ∈ {0, ±√3}` with weights `2/3, 1/6, 1/6` has the moments of
+   `N(0, 1)` up to order five; the four-point law `±1/2` (prob. `16/41` each), `±√(11/3)` (`9/82` each) has them up
+   to order four and no mass near `0`. Cumulants of independent sums add, so linear maps of independent components
+   with these laws (or normal ones) have the means, covariances and zero joint third and fourth cumulants of a
+   Gaussian vector.
+   *(a) Holds with zero fourth cumulants (proved).* For `D = aᵀZ` with `aᵀm = 0`,
+   `Var(D²) = 2(ED²)² + Σ aᵢaⱼaₖaₗκ₄ᵢⱼₖₗ`, so `κ₄ = 0` gives the crossed pool's diagonal `2(θ + nₚ)²` and
+   `sqIVWeight` for any such cells. `PreTestNormal.gapRisk_merge` and `gapRisk_never` are second-moment facts too.
+   *(b) Needs the law (counterexamples, exact or numerical, not in Lean).*
+   - `BlupNormal` (`E[Y | x]` = known-mean BLUP; BLUP best among all measurable predictors): `Y = U`,
+     `x = U + V`, `V ~ N(0, 1)` independent. The BLUP is `x/2`, unbounded; `E[Y | x]` is bounded by `√3`
+     (`1.70` at `x = 4`), so the BLUP is not `E[Y | x]` and has strictly larger MSE.
+   - `PlugInNormal` (the cross term vanishes; plug-in never beats the best predictor): two cells `xᵢ = β + Uᵢ`,
+     `U₁` three-point, `U₂ ~ N(0, 1)`, `K = I`, target `Y = β`, `d* = (½, ½)`, mse `½`. The weights
+     `d̂ = (½ + cg, ½ − cg)`, `g = 1{|x₁ − x₂| > 1}`, are translation invariant and unbiased;
+     `mse(d̂) − mse(d*) = c²E[g r²] + c·E[(U₁² − U₂²)g]` with `r = x₁ − x₂`, `E[(U₁² − U₂²)g] ≈ 0.0458`,
+     `E[g r²] ≈ 1.838`; at `c = −0.0125` the plug-in is better by `2.8·10⁻⁴`: estimating the weights can help.
+   - `PreTestNormal`, Finding 43 (at the tie the pre-test rule loses to both fixed rules for every threshold):
+     own estimates (`m = 1`), `δ = V = 1` (the tie `δ²(2 − m) = mV`), `D = δ + U`, `u` independent of `D`. With
+     `c = 3/4` the rule merges only at `D = 1 − √3`: `R = (1/6)·1 + (2/3)·0 + (1/6)·3 = 2/3 < 1 = δ²`, so it beats
+     both. Any `m ∈ (6/7, 3/2)` works the same way.
+   - `LinexNormal`, Finding 106 (closed forms via `E e^{sX} = e^{s²D/2}`): with `x̄ = θ + √D·U`,
+     `E e^{s(x̄ − θ)} = 2/3 + (1/3)cosh(s√(3D))`, `1.638` against `e^{1/2} = 1.649` at `s²D = 1` (its `s⁶` term is
+     `s⁶D³/80`, not `/48`); a symmetric law with Gaussian moments to order four and a Student-`t₅` part has no
+     exponential moment, so every LINEX loss is infinite (as Finding 107 for the levels).
+   - `ObservedBestNormal`, Finding 105's coverage formula: at `ξ = 0`, `x̄ = θ + √D·U`, the interval
+     `blend ± 1.96√(zD)` covers with probability `P(|U| ≤ 1.96/√z) = 1`, not `2Φ(1.96/√z) − 1`.
+   - `CutCurseNormal` (`1/B*` not integrable, `Ẑ_G` has no mean): two cells, cut `{1} | {2}`, equal means,
+     noises `(E ± D)/√2` with `E ~ N(0, σ²)` and `D` `σ` times the four-point law: uncorrelated, variance `σ²`,
+     zero joint third and fourth cumulants, but `x₁ − x₂ = √2 D` has `|x₁ − x₂| ≥ σ/√2`, so `1/B*` is bounded and
+     `Ẑ_G` has a mean. (The three-point law goes the other way: an atom at `0` makes `E[1/B*] = ∞` outright.)
+   **Practice:** the second-moment core and the cumulant layer (variances of fitted moments) need no normality;
+   statements about conditional means, tails, coverage and nonlinear rules do. The paper's "What normal means here"
+   should say which normal-noise results are cumulant results (only the crossed pool) and which use the law.
+   **Not claimed:** that the (b) results fail for every non-Gaussian law; a Lean bridge "jointly Gaussian ⇒
+   `HasFourthCumulant` with `κ₄ = 0`" (Isserlis) is not proved.

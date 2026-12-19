@@ -1790,10 +1790,10 @@ centred, of unit variance. So $\cov(\mu_i, \mu_j) = \alpha^2[\text{same row}] +
   Balanced full table, moments invariant under permuting rows and columns: equal weights
   $1/|S|$ are exactly optimal.
   \lean{Credibility.Model.pairPool_equal_optimal_of_balanced}
-  Normal cells with a common mean: $\Var((\hmu_i - \hmu_j)^2) = 2(E(\hmu_i - \hmu_j)^2)^2$, so
+  Cells with a common mean and zero fourth cumulants (e.g.\ normal): $\Var((\hmu_i - \hmu_j)^2) = 2(E(\hmu_i - \hmu_j)^2)^2$, so
   inverse-variance weights are $\propto (\theta + n_p)^{-2}$ ($\theta$ the class value, $n_p$ the
   noise variance of the difference): equal as $\theta \to \infty$, $\propto n_p^{-2}$ at $\theta = 0$.
-  \lean{Credibility.Model.variance_sq_muHat_sub_of_normal}
+  \lean{Credibility.Model.variance_sq_muHat_sub}
   \lean{Credibility.tendsto_sqIVWeight_atTop}
   \lean{Credibility.sqIVWeight_div}
 \end{result}

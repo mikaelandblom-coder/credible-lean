@@ -50,7 +50,7 @@ or two are listed at the end.
 - Hierarchical (groups): `Hierarchical` [A], `GroupWeights` [D], `HierarchicalMoments` [C], `GroupPoolWeights` [D]
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed` [A], `CrossedEstimation` [D], `CrossedMoments` [C],
-  `CrossedPoolWeights` [D], `CrossedPoolNormal` [G], `CrossedSmall` [D] (a 2×2 table cannot estimate its variances, Finding 44).
+  `CrossedPoolWeights` [D], `CrossedSmall` [D] (a 2×2 table cannot estimate its variances, Finding 44).
 - `HendersonMoments` [D, with G]: the covariance of Henderson III / MINQUE from four moments, `H⁻¹ΓH⁻ᵀ` (Finding 108); `covQuad` itself is in `Cumulants`.
 - `BlupCrossTerm` [E, with D and G]: the BLUP's plug-in cross term `2E[AB]` is a pure `κ₄` sum for any `K` linear in its parameters (Finding 109, U4b); the derivative of `Core.blup` in a covariance parameter (`hasDerivAt_blup`).
 - `FayHerriotCrossTerm` [E, with D and G]: the Fay–Herriot instance (known sampling variances, Prasad–Rao `ψ̂` via `Core.hendersonKnown`): the cross term in closed form; with a known mean exactly Chen, Lahiri & Rao's `2g₄` (Finding 109, U4c).
@@ -86,7 +86,7 @@ Tag shown above is the one the file is filed under; the other reading is given h
 - `CrossedSmall`, `CrossedPoolWeights` [D]: named as moment layers, but their question is fitting (identifiability, best pool).
 - `LineResidualsMoments` [C]: also D (composes the corrected `Λ̂`).
 - `Cumulants` [G, `HigherMoments/`]: also C (moment tables of order three and four); filed under G as it goes beyond second moments. `VcKappa`, `VarianceBlend` likewise.
-- `PlugInSymmetric`, `PlugInNormal`, `PreTestNormal`, `CutCurseNormal`, `CrossedPoolNormal`, `BlupNormal`, `ObservedBestNormal` [G]: distribution layer; their question is E, E, F, F, D, B, B.
+- `PlugInSymmetric`, `PlugInNormal`, `PreTestNormal`, `CutCurseNormal`, `BlupNormal`, `ObservedBestNormal` [G]: distribution layer; their question is E, E, F, F, B, B (which of them need the full law: Finding 115).
 - `RatioUnits` [G, `Distribution/`]: also A (a multiplicative tariff as a change of units; its cells need a power variance function, so it sits in the distribution layer).
 
 ## The app (`app/`, not Lean)

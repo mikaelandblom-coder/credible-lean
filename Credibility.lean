@@ -124,7 +124,6 @@ import Credibility.Models.Crossed
 import Credibility.Fitting.CrossedEstimation
 import Credibility.Moments.CrossedMoments
 import Credibility.Fitting.CrossedPoolWeights
-import Credibility.Distribution.CrossedPoolNormal
 import Credibility.Fitting.CrossedSmall
 import Credibility.Fitting.YearEffect
 import Credibility.Core.CohortMeans

@@ -18,7 +18,16 @@ unbiased (`pairPool_unbiasedMean`); which has the least variance?
 * `pairPool_equal_optimal_of_balanced`: **in a balanced table equal weights are exactly optimal**
   when the moment tables are invariant under permuting rows and columns.
 
-Only moments up to order four are assumed; the normal case is `CrossedPoolNormal.lean`.
+* `Cumulants.variance_sq_lin_of_cumulants`, `Model.variance_sq_muHat_sub`: for a centred linear
+  combination `D`, `Var(D²) = 2(E D²)² + κ₄(D)`; with zero fourth cumulants (e.g. jointly normal
+  cells) `Var((μ̂ᵢ - μ̂ⱼ)²) = 2(E(μ̂ᵢ - μ̂ⱼ)²)²`, so the diagonal of the pair table is `2(θ + nₚ)²`,
+  `θ` the class value and `nₚ` the noise variance of the difference (Finding 115);
+* `sqIVWeight`: inverse variance on that diagonal gives weights `∝ (θ + nₚ)⁻²`, ratios
+  `((θ + n_q)/(θ + nₚ))²` (`sqIVWeight_div`), more weight to precise pairs (`sqIVWeight_anti`),
+  equal weights when signal ≫ noise (`tendsto_sqIVWeight_atTop`), `∝ nₚ⁻²` at `θ = 0`. The full
+  GLS also uses the off-diagonal covariances (pairs sharing a cell).
+
+Only moments up to order four are assumed.
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix
@@ -76,6 +85,54 @@ theorem quadPool_gls_optimal (Z : ι → Ω → ℝ) (A : I → Matrix ι ι ℝ
     variance_sum_quad Z A C m κ₃ κ₄ hA hZ hm hc h3 h4]
   exact glsWeight_optimal hV b hb
 
+/-- **The square of a centred linear combination: `Var(D²) = 2(E D²)² + κ₄(D)`.** For random
+cells in `L⁴` with means `m`, covariances `C` and fourth cumulants `κ₄`, and `D = Σ aᵢZᵢ` with
+`E D = aᵀm = 0`, the excess of `Var(D²)` over `2(E D²)²` is the fourth cumulant of `D`,
+`Σ aᵢaⱼaₖaₗκ₄ᵢⱼₖₗ`. No distribution is assumed: zero fourth cumulants suffice for the "normal"
+value `2(E D²)²` (Finding 115). -/
+theorem variance_sq_lin_of_cumulants (Z : ι → Ω → ℝ) (a : ι → ℝ) (C : Matrix ι ι ℝ)
+    (m : ι → ℝ) (κ₄ : ι → ι → ι → ι → ℝ) (hZ : ∀ i, MemLp (Z i) 4 P)
+    (hm : ∀ i, ∫ ω, Z i ω ∂P = m i) (hc : ∀ i j, covariance (Z i) (Z j) P = C i j)
+    (h4 : HasFourthCumulant Z m C κ₄ P) (ha : a ⬝ᵥ m = 0) :
+    Var[fun ω => (∑ i, a i * Z i ω) ^ 2; P]
+      = 2 * (∫ ω, (∑ i, a i * Z i ω) ^ 2 ∂P) ^ 2
+        + ∑ i, ∑ j, ∑ k, ∑ l, a i * a j * a k * a l * κ₄ i j k l := by
+  have hsq : ∀ ω, (∑ i, a i * Z i ω) ^ 2 = ∑ i, ∑ j, vecMulVec a a i j * Z i ω * Z j ω := by
+    intro ω
+    simp only [sq, Finset.sum_mul, Finset.mul_sum, vecMulVec_apply]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  have hAm : vecMulVec a a *ᵥ m = 0 := by
+    ext i; simp [mulVec, dotProduct, vecMulVec_apply, mul_assoc, ← Finset.mul_sum,
+      show ∑ j, a j * m j = 0 from ha]
+  have hE : ∫ ω, (∑ i, a i * Z i ω) ^ 2 ∂P = a ⬝ᵥ (C *ᵥ a) := by
+    simp_rw [hsq]
+    have := Core.integral_quad_of_mean (P := P) Z C m (vecMulVec a a) (fun _ => True)
+      (fun _ _ _ => ⟨trivial, trivial⟩) (fun p _ => (hZ p).mono_exponent (by norm_num))
+      (fun p _ => hm p) (fun p q _ _ => hc p q)
+    simp only [Core.quad] at this
+    rw [this]
+    simp only [Core.EcovMean, vecMulVec_apply, dotProduct, mulVec, mul_add, Finset.sum_add_distrib,
+      Finset.mul_sum]
+    have h0 : ∑ x, ∑ x_1, a x * a x_1 * (m x * m x_1) = (∑ i, a i * m i) ^ 2 := by
+      rw [sq, Finset.sum_mul]; simp only [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    rw [h0, show ∑ i, a i * m i = 0 from ha]
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero]
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  simp_rw [hsq]
+  rw [variance_quad_of_cumulants Z (vecMulVec a a) C m
+    (fun i j k => ∫ ω, (Z i ω - m i) * (Z j ω - m j) * (Z k ω - m k) ∂P) κ₄
+    (fun i j => by simp [vecMulVec_apply, mul_comm]) hZ hm hc (fun _ _ _ => rfl) h4]
+  simp_rw [← hsq]
+  rw [hE, varQuad, hAm]
+  simp only [mul_zero, Pi.zero_apply, zero_mul, Finset.sum_const_zero, add_zero]
+  rw [vecMulVec_mul, vecMulVec_mul_vecMulVec, vecMulVec_mul, trace_vecMulVec, smul_vecMul,
+    dotProduct_smul, smul_eq_mul, ← dotProduct_mulVec, dotProduct_comm a (a ᵥ* C),
+    ← dotProduct_mulVec]
+  simp only [vecMulVec_apply, mulVec_zero, dotProduct_zero, mul_zero, add_zero]
+  congr 1
+  · ring
+  · simp only [mul_assoc]
 end Cumulants
 
 section EqualWeights
@@ -351,6 +408,48 @@ lemma pairHat_comp_perm {w : J → T → ℝ} (π : Equiv.Perm J) (hw : ∀ j t,
   simp only [pairHat, sigRhoHat, Core.sigRhoHat, Core.den, Core.count, Finset.inter_self,
     Core.qHat_univ, Core.muHat, Core.wtot, Core.sqrtSum_univ, Finset.mem_univ, hw]
 
+/-- The difference of two cohort estimates `X ↦ μ̂ᵢ - μ̂ⱼ` as a linear map. -/
+noncomputable def muHatDiff (w : J → T → ℝ) (i j : J) : (J × T → ℝ) →ₗ[ℝ] ℝ where
+  toFun X := muHat w X i - muHat w X j
+  map_add' X Y := by
+    simp only [Core.muHat, Pi.add_apply, mul_add, Finset.sum_add_distrib]; ring
+  map_smul' c X := by
+    simp only [Core.muHat, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+    rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun t _ => by ring
+
+/-- **The squared difference of two cohort estimates has variance twice its squared mean** when
+the cells have a common mean `μ` and zero fourth cumulants:
+`Var((μ̂ᵢ - μ̂ⱼ)²) = 2(E(μ̂ᵢ - μ̂ⱼ)²)²`. Moments up to order four only; joint normality is one
+case (Finding 115). -/
+theorem variance_sq_muHat_sub {w : J → T → ℝ} (hw : ∀ j t, 0 < w j t)
+    (Z : J × T → Ω → ℝ) (C : Matrix (J × T) (J × T) ℝ) {μ : ℝ} (hZ : ∀ q, MemLp (Z q) 4 P)
+    (hm : ∀ q, ∫ ω, Z q ω ∂P = μ) (hc : ∀ p q, covariance (Z p) (Z q) P = C p q)
+    (h4 : Cumulants.HasFourthCumulant Z (fun _ => μ) C 0 P) (i j : J) :
+    Var[fun ω => (muHat w (Z · ω) i - muHat w (Z · ω) j) ^ 2; P]
+      = 2 * (∫ ω, (muHat w (Z · ω) i - muHat w (Z · ω) j) ^ 2 ∂P) ^ 2 := by
+  classical
+  set f := muHatDiff w i j
+  set a : J × T → ℝ := fun q => f (Pi.single q 1)
+  have hf : ∀ X, f X = ∑ q, a q * X q := fun X => by
+    conv_lhs => rw [show X = ∑ q, X q • Pi.single q (1 : ℝ) from by
+      ext p; simp [Finset.sum_apply, Pi.single_apply]]
+    simp [a, map_sum, map_smul, mul_comm]
+  have hD : ∀ ω, muHat w (Z · ω) i - muHat w (Z · ω) j = ∑ q, a q * Z q ω := fun ω => hf _
+  have ha : a ⬝ᵥ (fun _ => μ) = 0 := by
+    by_cases hT : IsEmpty T
+    · simp [dotProduct]
+    rw [not_isEmpty_iff] at hT
+    have h1 : ∀ k, muHat w (fun _ => μ) k = μ := fun k => by
+      simp only [Core.muHat]
+      rw [← Finset.sum_mul, ← Finset.sum_div, show ∑ t, w k t = wtot w k from rfl,
+        div_self (wtot_pos hw k).ne', one_mul]
+    have := hf (fun _ => μ)
+    simp only [f, muHatDiff, LinearMap.coe_mk, AddHom.coe_mk, h1, sub_self] at this
+    rw [dotProduct]; simpa [mul_comm] using this.symm
+  simp_rw [hD]
+  rw [Cumulants.variance_sq_lin_of_cumulants Z a C _ 0 hZ hm hc h4 ha]
+  simp
 end Model
 
 /-- Two points can be carried to any two points with the same coincidence pattern. -/
@@ -496,5 +595,74 @@ theorem pairPool_equal_optimal_of_balanced {w : A × B → T → ℝ} (hw : ∀ 
   simpa [Fintype.card_coe, one_div] using key
 
 end Model
+
+section InverseVariance
+
+open Filter Topology
+
+variable {I : Type*} [Fintype I]
+
+/-- The inverse-variance weights of squared differences with means `θ + nₚ` and zero fourth
+cumulant, whose variances are `2(θ + nₚ)²` (`Model.variance_sq_muHat_sub`). -/
+noncomputable def sqIVWeight (θ : ℝ) (n : I → ℝ) : I → ℝ :=
+  invVarWeight fun r => 2 * (θ + n r) ^ 2
+
+/-- The ratio of two weights is `((θ + n_q)/(θ + n_p))²`. -/
+theorem sqIVWeight_div (θ : ℝ) (n : I → ℝ) (hn : ∀ r, θ + n r ≠ 0) (p q : I) :
+    sqIVWeight θ n p / sqIVWeight θ n q = ((θ + n q) / (θ + n p)) ^ 2 := by
+  have : Nonempty I := ⟨p⟩
+  have hS : 0 < ∑ r, (2 * (θ + n r) ^ 2)⁻¹ :=
+    sum_inv_pos _ fun r => by have := hn r; positivity
+  have hp := hn p
+  have hq := hn q
+  simp only [sqIVWeight, invVarWeight]
+  rw [div_div_div_cancel_right₀ hS.ne']
+  field_simp
+
+/-- More precise pairs get more weight: `n_p ≤ n_q` and `θ ≥ 0` give `b_q ≤ b_p`. -/
+theorem sqIVWeight_anti {θ : ℝ} (hθ : 0 ≤ θ) {n : I → ℝ} (hn : ∀ r, 0 < n r) {p q : I}
+    (h : n p ≤ n q) : sqIVWeight θ n q ≤ sqIVWeight θ n p := by
+  have : Nonempty I := ⟨p⟩
+  have hS : 0 < ∑ r, (2 * (θ + n r) ^ 2)⁻¹ :=
+    sum_inv_pos _ fun r => by have := hn r; positivity
+  simp only [sqIVWeight, invVarWeight]
+  refine div_le_div_of_nonneg_right ?_ hS.le
+  have := hn p
+  exact inv_anti₀ (by positivity) (by nlinarith)
+
+/-- **Signal ≫ noise: equal weights.** As `θ → ∞` the weights tend to `1/|I|`. -/
+theorem tendsto_sqIVWeight_atTop (n : I → ℝ) (p : I) :
+    Tendsto (fun θ => sqIVWeight θ n p) atTop (𝓝 (1 / Fintype.card I)) := by
+  have hratio : ∀ r, Tendsto (fun θ : ℝ => (θ + n p) / (θ + n r)) atTop (𝓝 1) := fun r => by
+    have h1 : Tendsto (fun θ : ℝ => θ + n r) atTop atTop :=
+      tendsto_atTop_add_const_right _ _ tendsto_id
+    have h2 := (tendsto_const_nhds (x := n p - n r)).div_atTop h1
+    have h3 : Tendsto (fun θ : ℝ => 1 + (n p - n r) / (θ + n r)) atTop (𝓝 1) := by
+      simpa using h2.const_add 1
+    refine h3.congr' ?_
+    filter_upwards [h1.eventually_gt_atTop 0] with θ hθ
+    field_simp; ring
+  have hsum : Tendsto (fun θ : ℝ => ∑ r, ((θ + n p) / (θ + n r)) ^ 2) atTop
+      (𝓝 (Fintype.card I)) := by
+    have := tendsto_finsetSum (Finset.univ : Finset I) fun r _ => (hratio r).pow 2
+    simpa using this
+  have hinv := hsum.inv₀ (by have : Nonempty I := ⟨p⟩; exact_mod_cast Fintype.card_ne_zero)
+  rw [one_div]
+  refine hinv.congr' ?_
+  have hev : ∀ᶠ θ : ℝ in atTop, ∀ r, 0 < θ + n r :=
+    eventually_all.2 fun r => (tendsto_atTop_add_const_right _ _ tendsto_id).eventually_gt_atTop 0
+  filter_upwards [hev] with θ hθ
+  have : Nonempty I := ⟨p⟩
+  have hS : 0 < ∑ r, (2 * (θ + n r) ^ 2)⁻¹ :=
+    sum_inv_pos _ fun r => by have := hθ r; positivity
+  have hp := (hθ p).ne'
+  have e : ∑ r, ((θ + n p) / (θ + n r)) ^ 2
+      = 2 * (θ + n p) ^ 2 * ∑ r, (2 * (θ + n r) ^ 2)⁻¹ := by
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun r _ => by have := (hθ r).ne'; field_simp
+  simp only [sqIVWeight, invVarWeight, e]
+  field_simp
+
+end InverseVariance
 
 end Credibility
