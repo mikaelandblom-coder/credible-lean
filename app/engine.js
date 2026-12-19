@@ -747,7 +747,7 @@
       means: m, z, b, mu: res.mu, rates: res.rates, warnings, flags: { tauNeg: tauRaw <= 0 }, theta: 0,
       sigma2, tau2, K: wt.map((x, i) => wt.map((_, j) => (i === j ? sigma2 / x + tau2 : 0))),
       steps: [
-        { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
+        { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
         { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
         { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', hyp: 'G0', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
         { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
@@ -1486,7 +1486,7 @@
     const offs = [];
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) offs.push(Sig[i][j]);
     const steps = [
-      { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
+      { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'Σ̂ diagonal', formula: F.sigDiag, values: v, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
       { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; J(J−1)/2 pairs' },
     ];
@@ -1734,7 +1734,7 @@
       if (expected[k]) notes.push(`${why[0].toUpperCase()}${why.slice(1)}: ${msg[k]}`); else warnings.push(msg[k]);
     }
     const steps = [
-      { name: 'cohort means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
+      { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'σ̂ⱼ²', formula: F.vcSigma, values: p.own, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self', note: `pooled σ̂² = ${p.pooled.toPrecision(4)}` },
       ...(pooled ? [
         { name: 'σ̃ⱼ²', formula: F.vcPooled, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'one noise variance for all regions: a region with high draws does not get less weight for its high σ̂ⱼ²' },
@@ -2113,7 +2113,7 @@
     bs: {
       intro: 'Bühlmann–Straub: regions uncorrelated, one common noise variance σ².',
       steps: [
-        { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.bs_a' },
+        { name: 'region means', formula: F.means, badge: 'proved', lean: 'Credibility.bs_a' },
         { name: 'σ̂²', formula: F.bsSigma, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
         { name: 'τ̂²', formula: F.bsTau, badge: 'proved', lean: 'Credibility.Model.tauHatBS_unbiased', rule: 'if τ̂² ≤ 0, set τ̂² = 0: then z = 0 and b = wⱼ*/w**, every region gets μ̄', note: 'unbiased when the regions are uncorrelated with a common σ' },
         { name: 'z', formula: F.bsZ, badge: 'proved', lean: 'Credibility.bs_z' },
@@ -2125,7 +2125,7 @@
     vc: {
       intro: 'Correlated Bühlmann–Straub: one correlation ρ between regions within a year, region variances shrunk towards the pooled one by their own credibility. Nothing to tune.',
       steps: [
-        { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
+        { name: 'region means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
         { name: 'σ̂ⱼ²', formula: F.vcSigma, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
         { name: 'Wⱼ, β²', formula: F.vcW, badge: 'not proved yet', gap: 'G1', lean: 'Credibility.VcKappa.variance_sigHat_kappa', rule: 'if β² ≤ 0, set β² = 0 (then every σ̃ⱼ² below is the pooled σ̂²)', note: 'Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), from the volumes, with β² (between-region variance of the σⱼ²) and κ̄ (mean fourth cumulant per unit volume) by a moment regression; it replaced Wⱼ from the region’s own yearly terms, which gave a loss-free or few-year region ζⱼ = 1' },
         { name: 'σ̃ⱼ²', formula: F.vcTilde, badge: 'not proved yet', gap: 'G1', rule: 'ζⱼ = 0 when β² = 0' },
@@ -2187,7 +2187,7 @@
   const BALANCE_CF_STEP = { name: 'balance', formula: F.balanceCf, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_crossFit_sub_eq_zero', note: 'one common shift to the cross-fitted portfolio level: each year priced with weights fitted without it, so its noise cannot steer its own weight. With year shares common to the regions the level\'s bias is only the levels\' channel, any distribution (Core.Estimates.integral_crossFit_sub), 0 when the weights are uncorrelated with the levels (ρ̂, σ̂² from residuals); τ̂² from the means keeps a small part. In simulation: unbiased in ten worlds, at most 1 MSE point dearer than exposure balance without correlation and 2–46 points cheaper under ρ = 0.6. Not balanced on exposures; plug-in MSE first order (year weights averaged)' };
 
   {
-    const shared = RECIPES.vc.steps.filter((x) => ['cohort means', 'σ̂ⱼ²', 'Wⱼ, β²', 'σ̃ⱼ²', 'ρ̂'].includes(x.name));
+    const shared = RECIPES.vc.steps.filter((x) => ['region means', 'σ̂ⱼ²', 'Wⱼ, β²', 'σ̃ⱼ²', 'ρ̂'].includes(x.name));
     const none = RECIPES.blup.steps.filter((x) => ['τ̂²', 'K̂'].includes(x.name)).concat(BLUP_TAIL.filter((x) => x.name !== 'premium')).map((x) => Object.assign({}, x, { branch: 'none' }));
     const g = (name, formula, lean, note) => Object.assign({ name, formula, badge: 'proved', lean, branch: 'groups' }, note ? { note } : {});
     RECIPES.grp = {
@@ -2218,7 +2218,7 @@
   }
   function corrSteps(common, taper) {
     const steps = [
-      { name: 'cohort means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
+      { name: 'region means', formula: F.means, badge: 'proved', lean: 'Credibility.Model.a_special' },
       { name: 'Σ̂ diagonal', formula: F.sigDiag, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
       { name: 'Σ̂ off-diagonal', formula: F.sigOff, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; one value per pair of regions' },
     ];
@@ -2289,6 +2289,57 @@
     };
   }
 
+
+  /**
+   * Per step: the thesis equation it implements (eq: '(29)', or null when the step goes beyond the thesis; numbers
+   * checked against thesis/original/main.tex) and one plain sentence on what it does (what). Beside, not instead
+   * of, badge / lean / formula. Bühlmann–Straub's own steps cite its equations (12)–(13).
+   */
+  const STEP_INFO = {
+    'region means': { eq: '(29)', what: 'Averages each region’s claim cost over the years, weighted by exposure.' },
+    'σ̂²': { eq: '(13)', what: 'Estimates the year-to-year noise of one vehicle-year, pooled over all regions.' },
+    'σ̂ⱼ²': { eq: '(41)', what: 'Estimates each region’s own year-to-year noise from how its yearly figures scatter around its mean.' },
+    'Wⱼ, β²': { eq: null, what: 'Measures how uncertain each region’s noise estimate is, to decide how far to trust it.' },
+    'σ̃ⱼ²': { eq: null, what: 'Pulls each region’s noise estimate towards the pooled one, more the less reliable it is.' },
+    'ρ̂': { eq: null, what: 'Estimates the one correlation that links the regions’ noise within a year.' },
+    'τ̂²': { eq: '(39)', what: 'Estimates how much the regions’ true levels really differ, after removing what noise explains.' },
+    'Σ̂ diagonal': { eq: '(41)', what: 'Fills in each region’s own noise on the diagonal of the table of noise covariances.' },
+    'Σ̂ off-diagonal': { eq: '(39)', what: 'Estimates how the noise of each pair of regions moves together.' },
+    'common covariance': { eq: null, what: 'Replaces every pair’s covariance by their single average.' },
+    'ĉⱼ': { eq: '(39)', what: 'Totals the noise covariance that sits in region j’s distance from the portfolio mean, so τ̂² can remove it.' },
+    'Σ̂⁺ (nearest PSD)': { eq: null, what: 'Replaces the noise table by the closest valid (positive semidefinite) covariance table.' },
+    'K̂': { eq: '(27)', what: 'Builds the covariance table of the region means: noise plus the level variance on the diagonal.' },
+    'damped K̂': { eq: null, what: 'Shrinks the estimated correlations towards zero by the amount that suits their sampling error.' },
+    'tapered K̂': { eq: null, what: 'Lets the estimated correlation fade with the distance between regions that have an order.' },
+    'b': { eq: '(25)', what: 'Finds the portfolio mean as the weighted average of the region means that has least error.' },
+    'z': { eq: '(26)', what: 'Sets how much each region’s own mean is trusted against the portfolio mean.' },
+    'BLUP weights': { eq: null, what: 'Finds, for each region, the weights on all regions’ means that give the best linear forecast.' },
+    'rates': { eq: '(1)', what: 'Blends each region’s own mean with the portfolio mean into the rate to charge.' },
+    'premium': { eq: null, what: 'Turns the rate into next year’s premium and its expected error.' },
+    'balance': { eq: null, what: 'Shifts every rate by one common amount so the portfolio level is right on average.' },
+    'balance (auto)': { eq: null, what: 'Applies the balancing shift only when it lowers the expected error.' },
+    'taper signal': { eq: null, what: 'Reads whether the estimated correlation falls with distance between regions.' },
+    'variances: gain against price': { eq: null, what: 'Compares what region-specific noise variances gain with what estimating them costs, and keeps the better.' },
+    'pairs P̂ᵢⱼ': { eq: null, what: 'Estimates, for every pair of regions, the part of the gap between them that noise does not explain.' },
+    'first pass': { eq: null, what: 'Gets first estimates of the shared and regional level variances from the pairs.' },
+    'λ̂, φτ²^': { eq: null, what: 'Re-estimates the regional and shared level variances with the weights that suit the pairs best.' },
+    'K̂ (groups)': { eq: null, what: 'Builds the covariance table of the region means with a level shared inside each group.' },
+    'b (groups)': { eq: '(25)', what: 'Finds the portfolio mean with the group table.' },
+    'BLUP weights (groups)': { eq: null, what: 'Finds each region’s best linear weights, with group levels included.' },
+    'rates (groups)': { eq: null, what: 'Gives each region its best linear rate, with group levels included.' },
+    'groups or none': { eq: null, what: 'Uses the group table only if it scores better on held-out years.' },
+  };
+  const BS_INFO = {
+    'region means': { eq: '(12)' }, 'τ̂²': { eq: '(13)' }, 'z': { eq: '(12)' }, 'b': { eq: '(12)' },
+  };
+  /** { eq, what } of a step of model `id` (a suffix like “ (pooled)” is ignored); null for an unknown name. */
+  function stepMeta(id, name) {
+    const base = STEP_INFO[name] || STEP_INFO[name.replace(/ \((pooled|groups)\)$/, '')] || (/^balance/.test(name) ? STEP_INFO.balance : null);
+    return base ? Object.assign({}, base, id === 'bs' ? BS_INFO[name] : null) : null;
+  }
+  for (const id of Object.keys(RECIPES)) for (const s of RECIPES[id].steps) Object.assign(s, stepMeta(id, s.name));
+  for (const s of [BALANCE_STEP, BALANCE_AUTO_STEP, BALANCE_CF_STEP]) Object.assign(s, stepMeta('', s.name));
+
   /** The notation a recipe needs: entries marked always, and those its text mentions. */
   function recipeNotation(id) {
     const text = RECIPES[id].steps.map((s) => [s.formula, s.rule || '', s.note || ''].join(' ')).join(' ');
@@ -2302,6 +2353,8 @@
     out.push('', 'Steps');
     recipeSteps(id, opts).forEach((s, k) => {
       out.push(`${k + 1}. ${s.name}${s.branch && r.branches ? ` (only if ${r.branches[s.branch]})` : ''}: ${s.formula}`);
+      if (s.what) out.push(`   what: ${s.what}`);
+      out.push(`   thesis: ${s.eq ? 'eq. ' + s.eq : 'not in the thesis'}`);
       if (s.rule) out.push(`   rule: ${s.rule}`);
       if (s.note) out.push(`   note: ${s.note}`);
       out.push(`   ${s.badge === 'proved' ? 'proved: ' + s.lean.replace(/^Credibility\./, '') : 'not proved yet' + (s.gap ? ' (' + s.gap + ')' : '')}`);
@@ -2835,7 +2888,7 @@
 
   return {
     isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape, noiseCumulants,
-    DEFAULTS, MODELS, F, NOTATION, RECIPES, recipeNotation, recipeText,
+    DEFAULTS, MODELS, F, NOTATION, RECIPES, stepMeta, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,

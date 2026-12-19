@@ -208,7 +208,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Regions ===================== -->
   <div class="world" data-world="regions">
-  <p class="world-lede">Motor insurance: claim cost per vehicle-year by region, relative to the tariff (1.00). The thesis world.</p>
+  <p class="world-lede">Motor insurance: claim cost per vehicle-year by region, relative to the tariff (1.00). The thesis world. Illustrates the best credibility factor, thesis eq. (26), and what fitting its parameters costs against knowing them.</p>
 
   <section class="card" aria-labelledby="h-world">
     <h2 id="h-world">World <span class="sub">the truth</span></h2>
@@ -390,7 +390,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Monthly ===================== -->
   <div class="world" data-world="monthly" hidden>
-  <p class="world-lede">Cohorts observed monthly, with a season per cohort and a common factor that persists from month to month (travel demand, say).</p>
+  <p class="world-lede">Cohorts observed monthly, with a season per cohort and a common factor that persists from month to month (travel demand, say). Illustrates Findings 103–104: for a shock that persists, the best linear predictor is a closed-form recursion (Kalman), with an unknown mean.</p>
 
   <section class="card" aria-labelledby="h-monthly">
     <h2 id="h-monthly">World <span class="sub">the truth</span></h2>
@@ -483,7 +483,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Crossed ===================== -->
   <div class="world" data-world="crossed" hidden>
-  <p class="world-lede">A table of cells: each cell has a row (country) and a column (car type), and shares part of its level with its row and its column.</p>
+  <p class="world-lede">A table of cells: each cell has a row (country) and a column (car type), and shares part of its level with its row and its column. Illustrates Finding 42: the classical crossed-table ANOVA estimators are biased when the noise is correlated.</p>
 
   <section class="card" aria-labelledby="h-crossed">
     <h2 id="h-crossed">World <span class="sub">the truth</span></h2>
@@ -543,7 +543,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Layers ===================== -->
   <div class="world" data-world="layers" hidden>
-  <p class="world-lede">Claim-size layers: price a cohort’s pure premium with one z, one z per layer (primary/excess), or the joint blend of the layer vector.</p>
+  <p class="world-lede">Claim-size layers: price a cohort’s pure premium with one z, one z per layer (primary/excess), or the joint blend of the layer vector. Illustrates Finding 52: the joint (matrix) blend of the layers beats both one z and one z per layer.</p>
 
   <section class="card" aria-labelledby="h-layers">
     <h2 id="h-layers">World <span class="sub">the truth</span></h2>
@@ -592,7 +592,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Trend lines ===================== -->
   <div class="world" data-world="lines" hidden>
-  <p class="world-lede">Each cohort’s loss rate follows its own line; the target is next year’s level, the rate a premium needs.</p>
+  <p class="world-lede">Each cohort’s loss rate follows its own line; the target is next year’s level, the rate a premium needs. Illustrates study S65: with known level and slope variances every correlation pays; fitted from the data, the diagonal wins almost everywhere (not a theorem).</p>
 
   <section class="card" id="tl-world-card" aria-labelledby="h-lines">
     <h2 id="h-lines">World <span class="sub">the truth</span></h2>
@@ -626,7 +626,7 @@ tr.hl td { background: var(--grid); }
 
   <!-- ===================== Development ===================== -->
   <div class="world" data-world="development" hidden>
-  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer; each cell also carries the number of reported claims. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate.</p>
+  <p class="world-lede">Incurred at every development month up to today: the newest accident month has one data point, the one before it two (now and a month ago), and so on. Show it in total, by cover, or by cover and layer; each cell also carries the number of reported claims. Below the data, for the slice picked in Granularity: the Benktander family (Bornhuetter–Ferguson, Benktander, chain ladder), each from the triangle alone and judged against the true ultimate. Illustrates Finding 76: Bornhuetter–Ferguson, chain ladder and Benktander are one blend of the data and a prior, with a credibility weight Z.</p>
 
   <section class="card" id="dv-world-card" aria-labelledby="h-development">
     <h2 id="h-development">World <span class="sub">the truth</span></h2>
@@ -1268,6 +1268,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     : E.isPlugIn(s)
       ? `<span class="badges"><span class="badge proved" title="The formula is a theorem for the true parameters">formula proved (true parameters)</span><span class="badge open" title="No theorem covers this formula with estimated parameters plugged in">plug-in: not covered</span></span>`
       : `<span class="badge proved">proved</span>`;
+  const stepMetaLine = (id, s) => { const m = E.stepMeta(id, s.name) || s; return `${m.what ? `<div class="sub">${esc(m.what)}</div>` : ''}<div class="sub">Thesis ${m.eq ? 'eq. ' + esc(m.eq) : 'not in the thesis (extension)'}</div>`; };
   /** ✓ / ✗ line: does this draw's world meet the hypothesis the step's note names? (The app knows the truth; the fit never does.) */
   const hypLine = (s) => {
     const h = s.hyp && world ? E.hypothesisCheck(world, s.hyp) : null;
@@ -1290,6 +1291,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       const badge = stepBadge(s);
       const link = s.lean ? `<a href="../find/#doc/${esc(s.lean)}" target="_blank" rel="noopener">${esc(s.lean.replace(/^Credibility\./, ''))}</a>` : '';
       return `<div class="step"><div class="step-head"><span class="step-name">${esc(s.name)}</span>${badge}</div>
+        ${stepMetaLine(state[state.stepsOf], s)}
         ${s.branch && rb ? `<div class="rule"><b>Taken because</b> ${esc(rb[s.branch])}</div>` : ''}
         <div class="formula">${esc(s.formula)}</div><div class="vals">${vals}</div>
         ${s.note || link ? `<div class="sub">${s.note ? esc(s.note) : ''}${s.note && link ? ' · ' : ''}${link}</div>` : ''}${hypLine(s)}</div>`;
@@ -1306,6 +1308,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       const badge = stepBadge(s);
       const link = s.lean ? `<a href="../find/#doc/${esc(s.lean)}" target="_blank" rel="noopener">${esc(s.lean.replace(/^Credibility\./, ''))}</a>` : '';
       return `<li><div class="step-head"><span class="step-name">${esc(s.name)}</span>${badge}</div>
+        ${stepMetaLine(id, s)}
         ${s.branch && r.branches ? `<div class="rule"><b>Only if</b> ${esc(r.branches[s.branch])}</div>` : ''}
         <div class="formula">${esc(s.formula)}</div>
         ${s.rule ? `<div class="rule"><b>Rule:</b> ${esc(s.rule)}</div>` : ''}

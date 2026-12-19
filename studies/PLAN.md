@@ -534,4 +534,3 @@ by moving it back above as `- [ ]`.)
   *2026-11-29 (S91, `runs/workerscomp-varfn.js`):* a variance function σⱼ² = φ̂·(BS rate)ᵖ̂ (p̂ = 1.75) is no
   substitute: small classes' rates are near the collective, so their σⱼ² is near the pooled one; held out it is
   ≥ BS (small classes 104.7 [100.5, 109.2]). No app change.
-- App catch-up, rest of the 2026-12-19 review of the Regions world (items 1–4 done, see PLAN-done): (5) each recipe step shows its thesis equation number (check `thesis/original/main.tex`) and keeps the Lean link; (6) one plain sentence per step saying what it does, and "cohort means" renamed "region means" in Regions; (7) one line in each world's lede naming the result it illustrates.

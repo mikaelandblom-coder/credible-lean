@@ -606,7 +606,7 @@ test('Plug-in steps are flagged (formula proved for true parameters, plug-in not
   const world = E.makeWorld({}), { data } = E.draw(world, E.rng(7));
   const steps = E.fitBS(data).steps, by = (n) => steps.find((s) => s.name === n);
   for (const n of ['z', 'b', 'rates']) assert.ok(E.isPlugIn(by(n)), `${n} is a plug-in`);
-  for (const n of ['cohort means', 'σ̂²', 'τ̂²']) assert.ok(!E.isPlugIn(by(n)), `${n} is an estimator with its own theorem`);
+  for (const n of ['region means', 'σ̂²', 'τ̂²']) assert.ok(!E.isPlugIn(by(n)), `${n} is an estimator with its own theorem`);
   assert.ok(!E.isPlugIn({ name: 'z', badge: 'not proved yet' }), 'a heuristic step keeps its own badge');
   assert.ok(E.isPlugIn(E.premium(E.fitBS(data), data, data.w.map((r) => sum(r) / r.length)).step), 'the premium step');
 });
@@ -637,4 +637,16 @@ test('The floor\'s exact rate MSE (rtheory) and premium MSE (ftheory) agree with
   assert.ok(Number.isFinite(f.rtheory) && f.rtheory > 0);
   assert.ok(Math.abs(f.mse - f.rtheory) < 3 * f.se, `rates: simulated ${f.mse} vs exact ${f.rtheory} (SE ${f.se})`);
   assert.ok(Math.abs(f.fmse - f.ftheory) < 3 * f.fse, `premium: simulated ${f.fmse} vs exact ${f.ftheory} (SE ${f.fse})`);
+});
+
+test('Recipe steps carry a thesis equation (or null: beyond the thesis) and a one-sentence description', () => {
+  for (const [id, r] of Object.entries(E.RECIPES)) for (const s of r.steps) {
+    assert.ok(typeof s.what === 'string' && /\.$/.test(s.what), `${id}/${s.name}: what`);
+    assert.ok(s.eq === null || /^\(\d+\)$/.test(s.eq), `${id}/${s.name}: eq`);
+    assert.ok('eq' in s, `${id}/${s.name}: eq field present`);
+  }
+  assert.equal(E.stepMeta('bs', 'z').eq, '(12)');
+  assert.equal(E.stepMeta('vc', 'z').eq, '(26)');
+  assert.equal(E.stepMeta('corr', 'region means').eq, '(29)');
+  assert.ok(E.recipeText('bs').includes('thesis: eq. (13)'));
 });
