@@ -87,6 +87,34 @@
     };
   }
 
+  /**
+   * Finding 113 (exact, true tables, pattern known, volume w·p on the earned months): the current-year BLUP as "reported + (1 − P)·level",
+   * and plain Bornhuetter–Ferguson beside it. Per cohort j, with bᵤ the year's volume shares and pᵤ the maturity of earned month u (0 for the
+   * unearned): reported weights bᵤpᵤ on the earned months' ratios (volume w·p: pᵤ·X̂ᵤ = reported/w); `level` = the BLUP weights of
+   * Σ bᵤ(1 − pᵤ)·levelᵤ from all cells (the target without its unseen noise: wTarget = ∞), so `blup` = rep + level exactly
+   * (`Core.blup_known_add`). Plain BF: the same reported part plus a prior from the earlier years' cells only (`prior`). Returns per cohort
+   * { P (developed share Σ bᵤpᵤ), blup (MSE), bf (MSE), excess = bf − blup ≥ 0, rep, level, prior (weights over the J·(12Y+k) cells) }, and the cohort means.
+   */
+  function currentYearBF(world, k, theta) {
+    const { J, Y, truth } = world, T0 = 12 * Y, Tn = T0 + k, pat = monthlyPattern(theta, Tn), b = yearWeights(world.wFuture);
+    const tab = { phi: truth.phi, A: truth.A, C: truth.C, s2: truth.s2 }, pOf = (u) => (u < k ? pat.P[Tn - 1 - (T0 + u)] : 0);
+    const wObs = world.w.map((row, j) => row.concat(world.wFuture[j].slice(0, k)).map((x, t) => (t >= T0 ? x * pat.P[Tn - 1 - t] : x)));
+    const bl = b.map((row) => row.map((x, u) => x * (1 - pOf(u)))), inf = world.wFuture.map((r) => r.map(() => Infinity));
+    const mom = yearMoments(J, wObs, tab, { start: T0, b, wTarget: world.wFuture });
+    const lvl = yearBlup(yearMoments(J, wObs, tab, { start: T0, b: bl, wTarget: inf }));
+    const pri = yearBlup(yearMoments(J, world.w, tab, { start: T0, b: bl, wTarget: inf }));
+    const rows = Array.from({ length: J }, (_, j) => {
+      const rep = new Array(J * Tn).fill(0), prior = new Array(J * Tn).fill(0);
+      for (let u = 0; u < k; u++) rep[j * Tn + T0 + u] = b[j][u] * pOf(u);
+      pri.weights[j].forEach((x, p) => { prior[Math.floor(p / T0) * Tn + (p % T0)] = x; });
+      const bf = rep.map((x, p) => x + prior[p]), blup = rep.map((x, p) => x + lvl.weights[j][p]);
+      const mB = M.predMse(mom, j, blup), mF = M.predMse(mom, j, bf);
+      return { P: sum(b[j].map((x, u) => x * pOf(u))), blup: mB, bf: mF, excess: mF - mB, rep, level: lvl.weights[j], prior };
+    });
+    const mean = (key) => sum(rows.map((r) => r[key])) / J;
+    return { rows, P: mean('P'), blup: mean('blup'), bf: mean('bf'), excess: mean('excess') };
+  }
+
   /** Raw sums over `n` draws (chunks of one run merge with `merge`): squared errors of the three predictions, fallbacks, maturity of the latest 12 months. */
   function collect(world, opts) {
     const o = Object.assign({ n: 10, seed: 1, theta: 6, phiMethod: 'profile' }, opts || {}), { J, Y } = world, T = 12 * Y;
@@ -396,6 +424,6 @@
   function compareYear(world, opts) { return summarizeYear(world, collectYear(world, opts)); }
 
   return { monthlyPattern, drawMonthlyTriangles, estimatedData, predict, fitTreatments, collect, merge, summarize, compare, KEYS,
-    CY_KEYS, CY_EXTRA, CY_ALL, yearWeights, drawCurrentYear, yearMoments, yearBlup, unconditionalWeights, applyWeights, middleWeights, predictYear, predictMiddle, fitCurrentYear, currentYearExact,
+    CY_KEYS, CY_EXTRA, CY_ALL, yearWeights, drawCurrentYear, yearMoments, yearBlup, unconditionalWeights, applyWeights, middleWeights, predictYear, predictMiddle, fitCurrentYear, currentYearExact, currentYearBF,
     collectYear, mergeYear, summarizeYear, compareYear };
 });

@@ -392,7 +392,7 @@
       done += CH;
       if (done < N) { $('mu-lede').textContent = `Computing… ${done} of ${N} draws`; setTimeout(step, 0); return; }
       if (kEarned) {
-        const MU = window.MonthlyUltimates, c = MU.summarizeYear(world, MU.mergeYear(parts)), ex = c.exact.full, hasIx = !!world.index;
+        const MU = window.MonthlyUltimates, c = MU.summarizeYear(world, MU.mergeYear(parts)), ex = c.exact.full, hasIx = !!world.index; const bf = MU.currentYearBF(world, kEarned, theta);
         const rows = [['Unconditional: earned months’ CL ratios + earlier years’ season mean', c.uncond, ex.uncondMean], ['BLUP, φ̂ fitted from the data', c.estimated, null],
           ['Middle predictor (no φ)', c.middle, ex.middleMean]];
         if (hasIx) rows.splice(2, 0, ['BLUP, φ̂ from the index', c.estimatedIndex, null]);
@@ -402,7 +402,8 @@
         $('mu-table').innerHTML = '<table><thead><tr><th>Predictor</th><th class="num">Typical error</th><th class="num">Squared error vs unconditional</th></tr></thead><tbody>' +
           rows.map(([n, v]) => `<tr><td>${n}</td><td class="num">${pct(Math.sqrt(v), 1)}</td><td class="num">${v === c.uncond ? '–' : (sq(v) > 0 ? '+' : '') + sq(v).toFixed(0) + '%'}</td></tr>`).join('') +
           `<tr><td>Ideal (all months developed): unconditional / BLUP</td><td class="num">${pct(Math.sqrt(c.uncondIdeal), 1)} / ${pct(Math.sqrt(c.ideal), 1)}</td><td class="num">–</td></tr></tbody></table>` +
-          `<p class="sub" style="margin:8px 0 0">Exact, true tables, no simulation (gain of conditioning on the earned months = unconditional minus BLUP, as % of the unconditional squared error): developed data ${(100 * c.gap.exactFull / ex.uncondMean).toFixed(0)}%, chain-ladder data with the pattern known ${(100 * c.gap.exactKnownPattern / c.exact.knownPattern.uncondMean).toFixed(0)}%. A fitted φ̂ gives some of that back; with two years of data the unconditional predictor is the safer default.</p>`;
+          `<p class="sub" style="margin:8px 0 0">Exact, true tables, no simulation (gain of conditioning on the earned months = unconditional minus BLUP, as % of the unconditional squared error): developed data ${(100 * c.gap.exactFull / ex.uncondMean).toFixed(0)}%, chain-ladder data with the pattern known ${(100 * c.gap.exactKnownPattern / c.exact.knownPattern.uncondMean).toFixed(0)}%. A fitted φ̂ gives some of that back; with two years of data the unconditional predictor is the safer default.</p>` +
+          `<p class="sub" style="margin:8px 0 0">The BLUP reads as <b>reported + (1 − P)·credibility level</b>: the earned months’ reported claims count with weight P = ${pct(bf.P, 0)} of the year, the rest of the year at the level the BLUP infers from all cells (the year’s own chain-ladder ratios included). Plain Bornhuetter–Ferguson, the same reported part with the level taken from the earlier years only, has squared error ${(100 * bf.excess / bf.blup).toFixed(0)}% above the BLUP (exact, chain-ladder data with the pattern known; Finding 113).</p>`;
         $('mu-table').style.opacity = 1; return;
       }
       const c = window.MonthlyUltimates.summarize(world, window.MonthlyUltimates.merge(parts)), fb = c.fallback;

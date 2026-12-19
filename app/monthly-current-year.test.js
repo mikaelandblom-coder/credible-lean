@@ -188,3 +188,19 @@ test('collectYear / summarizeYear carry the two new predictors; the exact gap of
   close(s.gap.middle, s.uncond - s.middle, 1e-12, 'gap middle'); close(s.gap.estimatedIndex, s.uncond - s.estimatedIndex, 1e-12, 'gap index');
   assert.ok(s.gap.exactMiddleKnownPattern <= s.gap.exactKnownPattern + 1e-12 && s.gap.exactMiddleFull >= -1e-12);
 });
+
+test('currentYearBF (Finding 113): the BLUP is reported + level exactly; plain BF from earlier years loses a non-negative excess; equals the exact BLUP MSE', () => {
+  const w = world({ J: 3 }), theta = 6;
+  for (const k of [2, 5, 9]) {
+    const Tn = 24 + k, pat = MU.monthlyPattern(theta, Tn), r = MU.currentYearBF(w, k, theta);
+    const wObs = w.w.map((row, j) => row.concat(w.wFuture[j].slice(0, k)).map((x, t) => (t >= 24 ? x * pat.P[Tn - 1 - t] : x)));
+    const spec = { start: 24, b: MU.yearWeights(w.wFuture), wTarget: w.wFuture }, B = MU.yearBlup(MU.yearMoments(w.J, wObs, trueTab(w), spec));
+    r.rows.forEach((row, j) => {
+      row.rep.forEach((x, p) => close(x + row.level[p], B.weights[j][p], 1e-8, `k ${k} cohort ${j} cell ${p}: BLUP = reported + level`));
+      close(row.blup, B.mse[j], 1e-9, 'blup MSE');
+      assert.ok(row.excess >= -1e-12, `excess ≥ 0 (k ${k}, ${j})`);
+      assert.ok(row.P > 0 && row.P < 1);
+    });
+    assert.ok(r.excess > 0, `plain BF is strictly worse (k ${k})`);
+  }
+});
