@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-428 papers: 91 full text, 221 abstract only, 85 not read, 31 not stated; 116 in references.tex.
+429 papers: 92 full text, 221 abstract only, 85 not read, 31 not stated; 116 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -182,6 +182,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Harvey, Leybourne & Newbold | 1997 | §10i | not read | no |
 | Harville | 1976 | §8, §10a | abstract only | yes |
 | Harville | 1985 | §10be, §10bj | full text | yes |
+| Hedges' | 1982 | §10bz | full text | no |
 | Henderson | 1953 | §10h | full text | no |
 | Henderson | 1963 | Bibliography | not stated | yes |
 | Henderson | 1975 | §3 | abstract only | yes |

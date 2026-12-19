@@ -998,10 +998,11 @@ Web search (abstracts and listings); nothing read in full.
   jackknife MSEP of one fit (Jiang, Lahiri & Wan 2002; S19–S23).
 
 ### 10j. Bias of weights estimated from the same data (Finding 35, 2026-11-22)
-- Hamman et al. (2018), *Bias in meta-analyses using Hedges' d* (abstract only, ECU ScholarShip
-  10342/8371; journal not checked): inverse-variance weighting is biased because the
-  estimated effect and its weight are correlated; sample-size weights are nearly unbiased.
-  Used: the mechanism of Finding 35; exposure weights (BS) play the role of sample-size weights.
+- Hamman et al. (2018), *Bias in meta-analyses using Hedges' d*, Ecosphere 9(9), e02419 (read in full, §10bz;
+  owner-attached PDF): inverse-variance weighting is biased because the estimated effect and its weight are
+  correlated; sample-size weights are nearly unbiased. **Under normal data**, and with no skew: the correlation
+  comes from Hedges' `v̂ᵢ`, which contains `dᵢ²`, not from a third moment. Used: the weight-correlated-with-estimate
+  idea of Finding 35, and exposure weights (BS) as the sample-size weights; the skew channel itself is not theirs.
 - Doncaster & Spake (2018), *Correction for bias in meta-analysis of little-replicated studies*, Methods
   Ecol. Evol. 9, 634–644 (read in full, §10bz): weight by an adjusted (pooled)
   variance. Used: the pooled-`σ̂²` remedy, which removes the bias in the app (Finding 35).
@@ -3298,7 +3299,7 @@ Rows of paper §10 "Novelty, claim by claim" with "abstracts" in the Read column
 - **Result.** No row moved to "full"; three rows softened or annotated. To finish: allow `esajournals.onlinelibrary.wiley.com`,
   `besjournals.onlinelibrary.wiley.com` (two OA papers) in Default, or have the owner attach the PDFs.
 
-### 10bz. Doncaster & Spake (2018) read in full; Hamman et al. (2018) still abstract only (2026-12-19, finishing §10bt's §10j row; environment *Default*)
+### 10bz. Doncaster & Spake (2018) and Hamman et al. (2018) read in full (2026-12-19, finishing §10bt's §10j row; environment *Default*)
 Wiley (`*.onlinelibrary.wiley.com`) answers automated fetches with a Cloudflare challenge even when allowed, and ECU ScholarShip
 (`thescholarship.ecu.edu`, Hamman's manuscript, hdl 10342/8371) with "Request Blocked"; OSTI (1473748 and two twins) only links
 to Wiley. Doncaster & Spake was read from Europe PMC (PMC5993351, published version, CC-BY; REST `fullTextXML` on `www.ebi.ac.uk`,
@@ -3317,7 +3318,36 @@ which returns 500/502 intermittently, retry). Note: the journal issue is 2018 (v
   their paper: their only mean bias comes from an effect measure whose variance formula contains the effect. Their remedy is our
   pooled σ̂² (Finding 35's balance/pooling), and their n-weighting is our exposure weighting. Their (i) (meta-variance too
   small) is the MSE side, closest to Findings 38–40 (plug-in MSE terms), not to Finding 35.
-- **Hamman et al. (2018)**, Ecosphere 9(9), e02419: still abstract only (see §10j, §10bt). Owner can attach the PDF.
-- **Result.** §10j row: Doncaster & Spake now "full"; the claim "the skew channel was not found" is confirmed for them.
-  Hamman stays "abstract".
+- **Hamman et al. (2018)**, Ecosphere 9(9), e02419 (read in full, 9 pages, owner-attached PDF; Wiley and ECU stayed blocked;
+  the supporting information, Appendices S1–S3 with the code and the extra figures, is online only and not read).
+  Setting: k studies, treatment and control means `N(μ, σ²)` and `N(μ + δσ + ηᵢ, σ²)`, `ηᵢ ~ N(0, τ²)`, so **normal
+  data throughout**; study size nᵢ negative binomial (mean 4–25, sizes of 1 or 2 raised to 3); effect Hedges' `d` with `v̂ᵢ = (nT+nC)/(nT nC)
+  + dᵢ²/(2(nT+nC))`; random effects (REML, Knapp–Hartung); 10 000 datasets per cell. Compared: inverse-variance weights
+  `1/(v̂ᵢ + τ̂²)`, Hedges' (1982) sample-size weights (a `v̂ᵢ` that uses nᵢ only, derived at δ = 0) and unweighted.
+  Results: (i) inverse-variance is biased towards zero, in the base case (δ = 1, n̄ = 8, k = 55, τ² = 1) by about 10 % of the
+  effect (−0.095 read off Fig. 1A), up to −0.4 (16 %) in the worst case, with coverage of the 95 % interval down to 3 %; the
+  other two are unbiased with nominal coverage; (ii) bias is 0 at δ = 0, grows with δ, falls with nᵢ (coverage 94 % → 85 % when
+  n̄ goes from 25 to 4 at δ = 1) and is nearly flat in k; (iii) it does **not** fall as τ² grows (−0.06 at τ² = 0, about −0.1 at
+  τ² ≥ 1), because τ² also spreads the `v̂ᵢ` through `dᵢ`; (iv) efficiency (RMSE): inverse-variance wins at small δ, large n
+  and large τ², sample-size weights at large δ or small n, the differences small otherwise; (v) mechanism: sampling
+  error in `dᵢ` enters `v̂ᵢ` through the `dᵢ²` term, so studies that underestimate |δ| get too much weight; at δ = 0 the errors are
+  symmetric and cancel. Remedies: Hedges' sample-size weights, unweighted, or (named, not tested) a first-pass pooled `d` (sample-size or unweighted) plugged into `v̂ᵢ` in place of `dᵢ`, which cuts bias but loses efficiency; empirical-Bayes `v̂` (Böhning et al. 2002) is cited as reducing, not removing, it.
+  Simulation only; no theorem; they flag that the same happens for the correlation `r`, and for weighted regression (Fletcher
+  & Dixon 2011).
+- **Does their bias need skew? No.** It arises under normal data, where the sample mean and variance are independent. The
+  weight is correlated with the estimate only because the effect measure's own variance formula contains the estimate
+  (`d²`), which is Doncaster & Spake's (ii) again. The two papers agree: for a plain mean or lnR, normal data give no
+  bias; the bias is specific to Hedges' `d`/`g`. This is not Finding 35's skew channel (`Cov(Ȳᵢ, s_i²) = κ₃/nᵢ`, 0 under
+  symmetry, `Core.Target.blup_plugIn_unbiased_of_symmetric`). Their bias at δ = 0 (none) is exactly our symmetric case.
+- **Where their channel lives in our repo (reading, not checked in Lean).** Closest in kind is Finding 117: a variance
+  that grows with the level makes weights built on the cohort's own variance put the level low. `v̂ᵢ` grows with |dᵢ|, so
+  weight falls as the estimate rises, the same sign. Differences: Finding 117 has the true variance a function of the level,
+  Hamman's is a plug-in function of the estimate (a standardized mean difference puts a mean into its own variance, which
+  rate estimation does not). Their remedies match ours: sample-size weights are exposure weights (BS), and their
+  weights-from-n-only is the "weights blind to the levels" case of `Core.Estimates.integral_crossFit_sub_eq_zero`.
+- **Result.** §10j row: Doncaster & Spake and Hamman now "full". The claim "the skew channel was not found" is confirmed for
+  both; Hamman is a second, independent normal-data case whose mean bias comes from the variance formula, not from skew.
+  The row's "same mechanism" now reads "an estimated weight correlated with what it weights", with the source of the
+  correlation named for each. Wang & Fuller stays "abstract". Finding 35's text (FINDINGS.md) still says "same mechanism";
+  true for the weight-estimate correlation, not for its source (not edited here).
 
