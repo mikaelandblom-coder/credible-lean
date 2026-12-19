@@ -1975,10 +1975,15 @@ Where a formula for the variance of an estimator or for the price of fitting say
 the third and fourth cumulants vanish: no skewness and no excess kurtosis. Such a formula
 holds for any distribution with those moments, and the general versions carry the extra
 terms when they do not vanish (\hb{res:varQuad}{59},
-\hb{res:bsPrice}{53}). Two results need more, joint normality of data and target,
-levels included: the zero cross term of a fitted predictor (\hb{res:plugIn}{43}) and
-linearity costing nothing (below); vanishing cumulants up to order four do not give
-the independence they use. The condition enters in two places. The
+\hb{res:bsPrice}{53}). Of the results proved under normal noise, one is of this kind: the
+crossed pool's $\operatorname{Var}(D^2) = 2(ED^2)^2$ for a contrast $D$ of the cells,
+which in general is $2(ED^2)^2 + \kappa_4(D)$. The others need the whole law, and
+vanishing cumulants up to order four do not give it: the zero cross term of a fitted predictor
+(\hb{res:plugIn}{43}), the pre-test rule's loss at the tie, the coverage of the interval
+from the average error and the LINEX loading (\finding{105}, \finding{106}), the
+infinite $E[1/B^*]$ of the cut (\finding{101}), and linearity costing nothing (below).
+Each has a distribution with the Gaussian moments up to order four for which it fails;
+the counterexamples are in \finding{115}. The condition enters in two places. The
 \emph{noise} within a cohort decides how precise the variance estimate is. The
 \emph{cohort means}, level plus averaged noise, decide how precise their spread, and so
 $\hat\tau^2$, is. For example, a sample variance over $T$ years has its normal-theory
@@ -4597,6 +4602,11 @@ definitions or steps of a derivation.
     The covariance of Henderson III / MINQUE with fourth cumulants only (\finding{108}) ·
     \lean{Credibility.Cumulants.covariance_henderson},
     \lean{Credibility.Cumulants.invQuadCov_sources}.
+  \item[Beyond the thesis: the crossed pool's $\operatorname{Var}(D^2)$ needs only the fourth cumulant (§\ref{sec:beyond}).]
+    $\operatorname{Var}(D^2) = 2(ED^2)^2 + \kappa_4(D)$ for a contrast $D$; normal noise is the case $\kappa_4 = 0$ (\finding{115}) ·
+    \lean{Credibility.Cumulants.variance_sq_lin_of_cumulants},
+    \lean{Credibility.Model.variance_sq_muHat_sub}
+    (file \texttt{CrossedPoolWeights.lean}).
     The cross term for any $K$ linear in its parameters (\finding{109}) ·
     \lean{Credibility.Cumulants.crossTerm_henderson},
     \lean{Credibility.Core.Target.crossTerm_blup}.

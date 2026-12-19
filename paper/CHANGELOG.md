@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-19
+- §"Beyond second moments", "What normal means here": says which normal-noise results are cumulant results (only the crossed pool's $\operatorname{Var}(D^2)$, with $+\kappa_4$ in general) and which need the whole law (Findings 43, 105, 106, 101); concordance entry for Finding 115.
+
 ## 2026-12-14
 - §1 table and §11 list: the price of the blend form is zero for two cohorts only away from the singularity $b = e_j$, where it is positive.
 

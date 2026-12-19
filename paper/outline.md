@@ -130,7 +130,6 @@ paper §n on <date>; kept as the working record" and is not updated again.
 
 ## Pending
 (Results, findings or changed statements since the last paper update that
-- Finding 115 (2026-12-19): §"Beyond second moments", paragraph "What normal means here": say that of the normal-noise results only the crossed pool's `Var(D²) = 2(ED²)²` is a cumulant result (`Var(D²) = 2(ED²)² + κ₄(D)`, now in `CrossedPoolWeights.lean`; `CrossedPoolNormal.lean` deleted); the pre-test result (Finding 43), LINEX (106), interval coverage (105) and `E[1/B*] = ∞` (101) need the law, besides the two the paper already names. Concordance: `Cumulants.variance_sq_lin_of_cumulants`, `Model.variance_sq_muHat_sub`.
 - Findings 93 (`b ≥ 0` does not remove negative `z`) and 105 (per-cohort error `z + (1 − z)ξ²` times the average) are not cited in the paper (found 2026-12-16, `paper/reviews/2026-12-16-owner-article-review.md`).
 may need a paragraph.)
 - Finding 113 (2026-12-14): a year's ultimate loss ratio is BF with the credibility rate as prior and equals Mack's credible reserve for any level covariance; plain BF loses `(1 − p)²V²/(V + s²/(wp))`. §8 "Ultimates as pricing data" and the reserving part can cite it, with the concordance (`UltimateBF.lean`, `Core/BlupUpdate.lean`). The journal article has it as Corollary `cor:bfult` (§9).

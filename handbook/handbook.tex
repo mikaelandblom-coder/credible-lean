@@ -3327,6 +3327,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Shock.errCov_lt_K_iff_loadings}
   \lean{Credibility.Shock.bestZ_mem_Ioo_of_equal_loadings}
   \lean{Credibility.Core.blend_eq_ownWeight}
+  \item[{115. ``Normal noise'' is more than zero third and fourth cumulants: only the crossed pool's $\Var(D^2)$ needs no more.}] For a contrast $D = a^{\mathsf T}Z$ with $a^{\mathsf T}m = 0$, $\Var(D^2) = 2(ED^2)^2 + \kappa_4(D)$, so $\kappa_4 = 0$ gives the pool's weights for any such cells. The other normal-noise results need the law: BLUP $= E[Y\mid x]$, the plug-in's zero cross term, Finding 43's loss at the tie, the LINEX loading, the interval's coverage and $E[1/B^*] = \infty$. Counterexample generator: a three-point law with the moments of $N(0,1)$ up to order five, and a four-point law up to order four with no mass near $0$ (FINDINGS.md, entry 115).
+  \lean{Credibility.Cumulants.variance_sq_lin_of_cumulants}
+  \lean{Credibility.Model.variance_sq_muHat_sub}
 \end{description}
 
 \end{document}
