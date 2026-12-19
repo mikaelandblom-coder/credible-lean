@@ -201,7 +201,7 @@ may need a paragraph.)
 
 ## Publication plan (moved from the README, 2026-11-17)
 
-1. **Citable repo** (done, v2.0.0; v3.0.0 2026-11-30 cites the paper first): `CITATION.cff`; Zenodo archives each
+1. **Citable repo** (done, v2.0.0; v3.0.0 2026-11-30 cites the paper first; v4.0.0 2026-12-19, cited by journal article 1): `CITATION.cff`; Zenodo archives each
    tagged release (concept DOI 10.5281/zenodo.24054631); GitHub topics
    `credibility-theory`, `actuarial-science`, `lean4`, `formalization`.
 2. **Preprint on arXiv** (owner, 2026-12-13): the **journal article**, not this paper.

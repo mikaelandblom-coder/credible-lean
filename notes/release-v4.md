@@ -102,7 +102,7 @@ blueprint (24 chapters, dependency graph), the app (`/app/`: Development, Monthl
 and Trend-lines worlds, estimated and smoothed ultimates, public data sets), thesis proposal,
 weekly literature scan (`studies/weekly/`).
 
-## Tagging
+## Tagging (done 2026-12-19: GitHub release and Zenodo by the owner)
 
 1. `main` builds (CI green: blueprint, docs, app, `CheckAxioms`).
 2. Tag `v4.0.0` on the release commit; GitHub release with this file as text. Zenodo

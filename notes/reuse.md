@@ -34,7 +34,7 @@ Done
   release, one-Mathlib caveat, entry points.
 - CI (`scripts/handbook_check.py`) checks the README's `#check` names are
   proved declarations.
-- Releases v1.0.0–v3.0.0 exist (GitHub + Zenodo) and serve as pinnable tags.
+- Releases v1.0.0–v4.0.0 exist (GitHub + Zenodo) and serve as pinnable tags.
 
 Open (Lean chats, one step each, `lake build` after each)
 4. API docs with doc-gen4 in CI, published next to the blueprint. Needs a

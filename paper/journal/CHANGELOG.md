@@ -10,7 +10,8 @@ number, date, source commit; written by hand, not by CI) and an entry here. Post
 One line per change a reader would notice (a corrected claim, a new result, a changed
 statement on checks); typo fixes are not listed.
 
-## Unreleased (after version 1)
+## Version 1, 19 December 2026 (source commit ff0f100, release v4.0.0; first posted on SSRN)
+Changes since the draft of 14 December, which was not posted:
 - AI statement (owner, 2026-12-19): the "Computation" check is now "Simulation" (simulation studies reproduce predicted values within Monte Carlo error; example numbers recomputed); the AI reviewers are named as three tools, ChatGPT (OpenAI), Gemini and Deep Review (Google), and they read the article as well as the paper.
 - Gemini review of version 1 (2026-12-19): the remark after Proposition 5.7 gives the factor for weights `b ≥ 0`, `zⱼ = (τ²(1−bⱼ) − λⱼ)/Var(μ̂ⱼ − μ̂)`, with an example of a negative factor; Proposition 4.9's proof has a plan and Wielandt's inequality as a separate step; Proposition 6.5 says where its formula comes from; small steps written out in Theorem 3.2, Proposition 5.3 (no circularity), Theorem 6.2 and Theorem 8.1.
 - Findings pass (2026-12-16): Remark 2.4 adds that equal covariances need nearly equal volumes under (M2); after Corollary 6.4, the plug-in BLUP can lose to the plug-in blend; errors are averages over cohorts; forcing `b ≥ 0` does not remove negative factors (after Proposition 5.7).
@@ -33,8 +34,8 @@ statement on checks); typo fixes are not listed.
   promoted from a remark so that later articles can cite it; Appendix A lists its Lean declarations.
 - §8: a paragraph fixing the notation of the fitted model (raw and repaired $\hat K$, per-pair counts).
 
-## Version 1, 14 December 2026
-- First version, for posting on SSRN as a working paper ("comments welcome"; contact: the
+## Draft of 14 December 2026 (not posted)
+- First draft, for posting on SSRN as a working paper ("comments welcome"; contact: the
   repository's issue tracker). Title page carries the working-paper label and version line.
 - AI statement says plainly that no statement has yet been checked by hand, and names the five
   groups the author will check first (best factor, two cohorts, price of the blend form,
