@@ -1,0 +1,24 @@
+Uzbek raw cotton, J = 13 regions, years 2010-2024 (n = 15)
+
+theta = 0.9: share of region-years with no loss 80%, regions with a constant-zero series 0
+  EPV 0.00537  VHM 9.733e-5  k 55.2  plain Z 0.214  mean T0 2.61%
+  pair estimator: mean rho 0.746 over 78 pairs (0 skipped); mean cov / EPV 0.466
+  correlated Z: a = 3.644e-4, v0 = 0.00136, Z = 0.800 (with gamma = mean cov: 0.580)
+  T0 by region (%): Republic of Karakalpakstan 1.54, Andijan 0.65, Bukhara 0.20, Jizzakh 4.25, Kashkadarya 3.87, Navoi 0.85, Namangan 2.36, Samarkand 3.08, Surkhandarya 7.94, Syrdarya 2.45, Tashkent 4.35, Fergana 1.87, Khorezm 0.56
+  years with a loss at 90%, regions per year: 10:0 11:0 12:0 13:0 14:0 15:0 16:5 17:8 18:13 19:6 20:3 21:0 22:0 23:0 24:4
+  year bootstrap (4000): rho 5/50/95% 0.25 / 0.75 / 0.93; correlated Z 5/50/95% 0.42 / 0.83 / 0.95; plain Z 5/50/95% 0.00 / 0.37 / 0.73
+  permutation null of the mean rho: mean 0.001, sd 0.030 (observed 0.746 = 24.5 sd)
+
+theta = 0.85: share of region-years with no loss 86%, regions with a constant-zero series 1
+  EPV 0.00379  VHM 1.318e-4  k 28.8  plain Z 0.343  mean T0 1.78%
+  pair estimator: mean rho 0.836 over 66 pairs (12 skipped); mean cov / EPV 0.446
+  correlated Z: a = 3.432e-4, v0 = 0.00062, Z = 0.892 (with gamma = mean cov: 0.636)
+  year bootstrap (4000): rho 5/50/95% 0.26 / 0.84 / 0.98; correlated Z 5/50/95% 0.47 / 0.91 / 0.98; plain Z 5/50/95% 0.00 / 0.46 / 0.77
+  permutation null of the mean rho: mean -0.001, sd 0.032 (observed 0.836 = 26.2 sd)
+
+theta = 0.8: share of region-years with no loss 92%, regions with a constant-zero series 4
+  EPV 0.00261  VHM 1.224e-4  k 21.3  plain Z 0.413  mean T0 1.21%
+  pair estimator: mean rho 0.842 over 36 pairs (42 skipped); mean cov / EPV 0.609
+  correlated Z: a = 2.688e-4, v0 = 0.00041, Z = 0.907 (with gamma = mean cov: 0.770)
+  year bootstrap (4000): rho 5/50/95% -0.00 / 0.84 / 0.99; correlated Z 5/50/95% 0.02 / 0.91 / 0.99; plain Z 5/50/95% 0.00 / 0.47 / 0.79
+  permutation null of the mean rho: mean 0.000, sd 0.044 (observed 0.842 = 19.2 sd)
