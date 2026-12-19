@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-19
+- Worked numbers corrected after an AI review: §3.2's three-cohort negative-factor example now prints $b \approx (1.06, -0.08, 0.02)$, $z_1 \approx -0.50$ (was $(1.17, -0.18, 0.01)$, $-0.47$); §3.4's three-mean split of cohort 1's BLUP weights is $0.80 / -0.255 / 0.455$ (was "exactly" $0.80 / -0.25 / 0.45$); §4's benchmarking shares say what they are shares of.
 - Appendix A ("Changes from the thesis") moved out of the paper into a frozen companion, *The 2023 thesis, formalized* (`thesis/formalized/`, `/latest/?formalized`): the corrections list and the concordance (thesis equation, handbook, Lean). §1 has one paragraph linking it; the "Beyond the thesis" list is dropped (it repeated the sections and their See lines); the paper now carries no Lean names; appendices renumbered (A Concept index, B Notation, C The simulation studies).
 - §3 "Above one" (negative factors): a client inside its market has a best factor in $[-s/(1-s), 1)$, negative with true moments; use the market without the client, $Z_- \in [0,1)$, never clip (Finding 118, Parodi and Bonche 2010); concordance entry (14) now has Lean names.
 - §10 novelty table, Finding 35 row: Hamman et al. (2018) read in full; their bias of inverse-variance weights arises under normal data too (Hedges' $d$ has its own estimate in its variance formula, none at zero effect), so no skew is needed there either and the skew channel is still not theirs; Wang and Fuller stay abstract only.

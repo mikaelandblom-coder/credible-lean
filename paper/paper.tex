@@ -864,8 +864,8 @@ true $z_1 = 1.74$ costs $30\%$ (\finding{36}, \study{83}). So
 don't clip by default. With three or more cohorts $z_j$ is singular only when every
 other weight is zero, so the singularity needs $b = e_j$; a negative $z_j$ needs only $b_j > 1$,
 which happens smoothly with three or more cohorts (e.g.\ $\tau^2 = 1$, noise sd $(1, 4, 10)$,
-$\rho_{12} = 0.75$, cohort~3 independent: $b \approx (1.17, -0.18, 0.01)$ and
-$z_1 \approx -0.47$), and $z_j$ can be large near the singularity.
+$\rho_{12} = 0.75$, cohort~3 independent: $b \approx (1.06, -0.08, 0.02)$ and
+$z_1 \approx -0.50$), and $z_j$ can be large near the singularity.
 
 A negative factor also arises with no correlation between cohorts: a client blended with a
 market that contains it. If the client has share $s$ of the market, the true best factor lies in
@@ -1168,8 +1168,8 @@ $y_j < 0$ when $\rho > 0$. Against Bühlmann--Straub's factor $\tau^2/(\tau^2 + 
 the predictor trusts the cohort's own data more, because the shared part $\rho v_j$ of its noise is not held against it,
 and it removes that shared part by subtracting a share of the noise-weighted mean,
 which carries it. In the example above, cohort~1's weights
-$(0.974, 0.079, -0.052)$ are exactly $0.80$ on its own estimate, $-0.25$ on the
-noise-weighted mean and $0.45$ on the GLS mean. With equal $v_j$ the noise-weighted
+$(0.974, 0.079, -0.052)$ are $0.80$ on its own estimate, $-0.255$ on the
+noise-weighted mean and $0.455$ on the GLS mean. With equal $v_j$ the noise-weighted
 mean is the GLS mean and the predictor is the blend. So:
 \begin{itemize}
   \item \emph{It is cheap.} Three weighted means from $\hat\tau^2$, $\hat\rho$ and the
@@ -1443,8 +1443,8 @@ the best linear unbiased predictor (it still is for two cohorts and for
 equal covariances; Section~\ref{sec:z}, \finding{18}), and the claim as
 stated is false (\finding{16}). In a three-cohort counterexample ($\tau^2 = 1$, noise variances
 $(0.5, 1, 3)$, correlation $0.5$, volumes $u = (3, 2, 1)$) the best $c$ is
-$(1.06, 0.73, 1.36)$ instead of $1$ each (as shares of the total imbalance
-$\sum_j u_jD$: $(0.177, 0.121, 0.227)$ instead of $1/6$ each). But the difference is small,
+$(1.06, 0.73, 1.36)$ instead of $1$ each (each blend's correction $c_jD$ as a share of the total imbalance
+$\sum_k u_kD$: $(0.177, 0.121, 0.227)$ instead of $1/6$ each; weighted by the volumes, these add up to one). But the difference is small,
 and provably so: the shift loses at most what the blends themselves lose
 against the BLUP, volume-weighted, for any blend and any correlation
 (\hb{res:commonShift}{11}). The BLUP's error is uncorrelated with every

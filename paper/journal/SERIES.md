@@ -24,6 +24,14 @@ is still to be done; the lines below are from the paper's section list and the e
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### Gemini's review of the paper (2026-12-19)
+
+- **Recompute every printed number from a script.** Two hand-worked examples in the paper were
+  stale (a parameter change not carried into the printed `b`, `z`) and one rounding was called
+  "exact". An article prints a worked number only if a script in `studies/runs/` reproduces it.
+- **Say what a share is a share of.** Numbers called "shares" that do not add to one read as an
+  error even when they are right.
+
 ### The owner's read of article 1 (2026-12-16)
 
 Gaps the owner found in article 1 (`paper/reviews/2026-12-16-owner-article-review.md`).
