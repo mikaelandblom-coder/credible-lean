@@ -234,3 +234,26 @@ test('Cross term of the BS plug-in, any volumes: the closed form equals the mome
     }
   }
 });
+
+test('bsSE (Finding 108): Gaussian σ̂² has variance 2σ⁴/(J(T−1)) with equal volumes; kurtosis raises it; Monte Carlo of fitBS with skewed noise and levels agrees', () => {
+  const J = 6, T = 5, s2 = 4, t2 = 0.5, w = Array.from({ length: J }, () => Array(T).fill(10));
+  const g = E.bsSE(w, s2, t2, 0, 0);
+  close(g.sigma2 ** 2, 2 * s2 * s2 / (J * (T - 1)), 1e-10, 'Var σ̂² Gaussian');
+  assert.deepEqual(g.gaussian, { sigma2: g.sigma2, tau2: g.tau2 });
+  const k = E.bsSE(w, s2, t2, 2, 3);
+  assert.ok(k.sigma2 > g.sigma2 && k.tau2 > g.tau2);
+  // Monte Carlo, unequal volumes, centred gamma noise (excess kurtosis 6/shape) and gamma levels
+  const wu = Array.from({ length: J }, (_, j) => Array.from({ length: T }, (_, t) => 6 + 5 * ((j + 2 * t) % 4)));
+  const r = E.rng(5), shN = 2, shL = 3, gN = 6 / shN, gL = 6 / shL, N = 6000, pred = E.bsSE(wu, s2, t2, gL, gN);
+  const draw = (sh) => (r.unit(sh, false));
+  const sg = [], tu = [];
+  for (let i = 0; i < N; i++) {
+    const L = wu.map(() => Math.sqrt(t2) * draw(shL)), X = wu.map((row, j) => row.map((x) => 1 + L[j] + Math.sqrt(s2 / x) * draw(shN)));
+    const f = E.fitBS({ X, w: wu }); sg.push(f.sigma2); tu.push(f.tau2 === 0 ? NaN : f.tau2);
+  }
+  const sd = (v) => { const m = sum(v) / v.length; return Math.sqrt(sum(v.map((x) => (x - m) ** 2)) / (v.length - 1)); };
+  assert.ok(Math.abs(sd(sg) / pred.sigma2 - 1) < 0.1, `σ̂²: MC ${sd(sg)} vs ${pred.sigma2}`);
+  const ok = tu.filter(Number.isFinite);
+  assert.ok(ok.length > 0.97 * N, 'τ̂² rarely truncated here');
+  assert.ok(Math.abs(sd(ok) / pred.tau2 - 1) < 0.12, `τ̂²: MC ${sd(ok)} vs ${pred.tau2}`);
+});

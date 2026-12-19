@@ -381,7 +381,6 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 - Article 1 by simulation (owner, 2026-12-16; `paper/reviews/2026-12-16-owner-article-review.md`): simulate the article's examples (§9 three cohorts, Example 5.6) from raw period data with skewed noise, under (M2) and under a common shock (Finding 23), and compare the simulated MSE of the blend, the BLUP, Bühlmann–Straub and the shift with the article's formulas; then the same with fitted parameters. Evidence that the statements say what we mean, which Lean cannot give.
-- Finding 108 (2026-12-13): a standard error for the fitted `τ̂²` (and `Ĉ`, `ρ̂`) is now one formula, `H⁻¹ΓH⁻ᵀ`, from the noise kurtosis the app already estimates per source; optional, if the fitted-parameter panel ever shows uncertainty. Not started.
 - Venter (2006) triangle checks (2026-12-09, `studies/literature.md` §10bl): a "check your data" panel on the triangle cards could show the correlation of consecutive age-to-age factors and the average residual / share positive by diagonal (calendar-year effect). Cheap, distribution-free; not started.
 
 ## Parked

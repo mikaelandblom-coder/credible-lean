@@ -949,6 +949,46 @@
   }
 
   /**
+   * Standard errors of the BS fit's variance components (Finding 108, Cumulants.covariance_henderson): σ̂² = P and τ̂² = (B − (J − 1)P)/c are
+   * Henderson-type quadratic forms Q = Σₘ cₘ(uₘ·X)² in the independent primitives (levels with variance τ², cells with σ²/wⱼₜ), so
+   * Cov(Q, Q') = Σₘₘ' cₘcₘ' [2(uₘᵀC uₘ')² + Σₚ κₚ uₘₚ²u'ₘ'ₚ²] (fourth cumulants κ: γLτ⁴ for a level, γNσ⁴/wⱼₜ² for a cell; no third
+   * cumulants, no fixed effects). Any volumes, before τ̂²'s truncation at 0. Returns { sigma2, tau2 } (standard deviations) and `gaussian`
+   * (the same with γL = γN = 0, the usual normal-theory error that skewed or heavy-tailed claims push up).
+   */
+  function bsSE(w, sigma2, tau2, gammaL, gammaN) {
+    const J = w.length, T = w[0].length, W = w.map(sum), Wall = sum(W), n = J + J * T, cell = (i, t) => J + i * T + t, c = Wall - sum(W.map((x) => x * x)) / Wall;
+    const a = w.map((r, i) => r.map((x) => x / W[i])), Cd = new Float64Array(n);
+    for (let i = 0; i < J; i++) { Cd[i] = tau2; for (let t = 0; t < T; t++) Cd[cell(i, t)] = sigma2 / w[i][t]; }
+    const forms = [[], []];
+    for (let i = 0; i < J; i++) for (let t = 0; t < T; t++) { const u = new Float64Array(n); for (let s = 0; s < T; s++) u[cell(i, s)] = (s === t ? 1 : 0) - a[i][s]; forms[0].push({ c: w[i][t] / (J * (T - 1)), u }); }
+    for (let i = 0; i < J; i++) {
+      const u = new Float64Array(n), beta = W.map((x, l) => (l === i ? 1 : 0) - x / Wall);
+      for (let l = 0; l < J; l++) { u[l] = beta[l]; for (let t = 0; t < T; t++) u[cell(l, t)] = beta[l] * a[l][t]; }
+      forms[1].push({ c: W[i], u });
+    }
+    const cov = (A, B, gL, gN) => {
+      let tot = 0;
+      for (const f of A) for (const g of B) {
+        let cr = 0, k4 = 0;
+        for (let p = 0; p < n; p++) {
+          const x = f.u[p], y = g.u[p];
+          if (!x || !y) continue;
+          cr += x * Cd[p] * y;
+          const kp = p < J ? gL * tau2 * tau2 : gN * Cd[p] * Cd[p];
+          k4 += kp * x * x * y * y;
+        }
+        tot += f.c * g.c * (2 * cr * cr + k4);
+      }
+      return tot;
+    };
+    const se = (gL, gN) => {
+      const v00 = cov(forms[0], forms[0], gL, gN), v01 = cov(forms[0], forms[1], gL, gN), v11 = cov(forms[1], forms[1], gL, gN);
+      return { sigma2: Math.sqrt(Math.max(v00, 0)), tau2: Math.sqrt(Math.max(v11 - 2 * (J - 1) * v01 + (J - 1) ** 2 * v00, 0)) / c };
+    };
+    return Object.assign(se(gammaL || 0, gammaN || 0), { gaussian: se(0, 0) });
+  }
+
+  /**
    * Noise shape from the pooled within-region residuals scaled by √w: rⱼₜ = √wⱼₜ(Xⱼₜ − μ̂ⱼ) = (Mε)ₜ with
    * εₜ = √wⱼₜ·noise (variance σⱼ², third and fourth cumulants κ₃ⱼ, κ₄ⱼ) and M = I − vvᵀ, vₜ = √aₜ,
    * aₜ = wⱼₜ/wⱼ*. For independent years (Cumulants: moments of quadratic forms)
@@ -1063,8 +1103,10 @@
       const perGN = agg('noise', s2BS * s2BS), perGL = agg('level', t2BS * t2BS);
       cross = { perGammaN: perGN, perGammaL: perGL, noise: gN * perGN, total: gN * perGN + gammaL * perGL };
     }
+    // Standard errors of BS's σ̂² and τ̂² at those limits (Finding 108): from γ̂N and the sensitivity γL, against the normal-theory ones.
+    const se = t2BS > 0 ? Object.assign(bsSE(data.w, s2BS, t2BS, gammaL, gN), { s2: s2BS, t2: t2BS }) : null;
     return {
-      cross,
+      cross, se,
       floor, gain: { corrBSoverBS: (bs - floor) / floor, blupOverBlend: (floor - blup) / floor, regionVariances: gainVar },
       price: { fitBS: priceFit, fitBSNormal: priceNormal, fitBSNoiseKurt: priceFit - priceNormal - gammaL * perGammaL, fitBSPerGammaL: perGammaL, gammaL, regionVariances: priceVar },
       noiseShape: shape,
@@ -2904,7 +2946,7 @@
   }
 
   return {
-    isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, noiseShape, noiseCumulants,
+    isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, bsSE, noiseShape, noiseCumulants,
     DEFAULTS, MODELS, F, NOTATION, RECIPES, stepMeta, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
