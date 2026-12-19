@@ -39,7 +39,7 @@ namespace Fin
 
 variable {n : ℕ} (x : Fin n → ℝ)
 
-private lemma sums_on_support :
+lemma sums_on_support :
     ∑ i, x i = ∑ i ∈ Finset.univ.filter (fun i => x i ≠ 0), x i
     ∧ ∑ i, x i ^ 2 = ∑ i ∈ Finset.univ.filter (fun i => x i ≠ 0), x i ^ 2 := by
   constructor
@@ -50,7 +50,7 @@ private lemma sums_on_support :
 
 /-- With `A = Σ x`, `B = Σ x²` and `k` nonzero values, `k B − A²` is half the sum of squared
 differences over the support. -/
-private lemma lagrange_support :
+lemma lagrange_support :
     ((Finset.univ.filter (fun i => x i ≠ 0)).card : ℝ) * ∑ i, x i ^ 2 - (∑ i, x i) ^ 2
       = (1 / 2) * ∑ i ∈ Finset.univ.filter (fun i => x i ≠ 0),
           ∑ l ∈ Finset.univ.filter (fun i => x i ≠ 0), (x i - x l) ^ 2 := by
@@ -58,7 +58,7 @@ private lemma lagrange_support :
   exact Finset.card_mul_sum_sq_sub_sq_sum _ x
 
 /-- The sample variance `s²` (divisor `n − 1`) times `n − 1`, times `n`, is `n B − A²`. -/
-private lemma n_sub_one_mul_var (hn : 1 < n) :
+lemma n_sub_one_mul_var (hn : 1 < n) :
     (n : ℝ) * (∑ i, (x i - (∑ j, x j) / n) ^ 2) = n * ∑ i, x i ^ 2 - (∑ i, x i) ^ 2 := by
   have hn0 : (n : ℝ) ≠ 0 := by positivity
   have : ∀ i, (x i - (∑ j, x j) / n) ^ 2
@@ -70,7 +70,7 @@ private lemma n_sub_one_mul_var (hn : 1 < n) :
 
 /-- Cross-multiplied form of the ratio: with `A = Σ x`, `B = Σ x²`, `D = Σ (x − x̄)²`,
 `n x̄² / (D/(n−1)) = (n−1) A² / (n D)`, and `n D = n B − A² > 0`. -/
-private lemma ratio_eq {k : ℕ} (hk1 : 1 ≤ k) (hkn : k < n)
+lemma ratio_eq {k : ℕ} (hk1 : 1 ≤ k) (hkn : k < n)
     (hk : (Finset.univ.filter (fun i => x i ≠ 0)).card = k) :
     0 < (n : ℝ) * (∑ i, (x i - (∑ j, x j) / n) ^ 2) ∧
     (n : ℝ) * ((∑ i, x i) / n) ^ 2 / ((∑ i, (x i - (∑ j, x j) / n) ^ 2) / ((n : ℝ) - 1))
