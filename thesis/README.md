@@ -5,8 +5,12 @@ theory for correlated data*, Master Thesis in Actuarial Mathematics 2023:2,
 Stockholm University, February 2023. Permanent link (DiVA):
 <https://urn.kb.se/resolve?urn=urn:nbn:se:su:diva-219872>
 
-`original/` holds the final LaTeX source, kept unchanged as the reference for
-the Lean statements:
+The thesis PDF and its figures live on DiVA (link above). The repo keeps only
+what the Lean work needs, unchanged (figures, logos and slide styling were
+removed on 2026-12-19; they are in git history before that date).
+
+`original/` holds the final LaTeX source, kept as the reference for the Lean
+statements:
 
 - `main.tex`: the full thesis (single file, inline bibliography). Its text
   matches the published PDF in text, notation and equation numbering, with
@@ -15,14 +19,13 @@ the Lean statements:
   against the PDF on 2026-11-07 (prose word by word, the draft-to-final
   math changes and the §2.2.2, §2.4 and §2.7.1 pages visually). The cover
   is added by the department.
-- `*.pdf`: figures (§2.7 numerical example, §3 simulation study)
-- `code/`: the R scripts behind the figures. `two_cohorts_example.R` covers
+- `code/`: the R scripts behind the thesis figures (now only in the DiVA PDF). `two_cohorts_example.R` covers
   §2.7 and `simulation_study.R` covers §3. They are renamed from
   `2d example v2.R` and `sim study 2 less heavy.R`, with unchanged content.
 
-`presentation/` holds the Beamer slides from the thesis defence
-(`main.tex`, `mystyle.sty`, logos; `Figures` links to `original/`). They are a
-compact summary of §2. They lead with the two-cohort results in their
+`presentation/main.tex` is the Beamer source of the thesis defence slides,
+kept as text (it no longer compiles: the style file, logos and figures were
+removed). It is a compact summary of §2 and leads with the two-cohort results in their
 simplest form, `z₁ = 1/(1 + κ₁ − √(κ₁κ₂)ρ)` and `b₁ = z₁/(z₁ + z₂)`. The
 first is the last line of (32) in the published thesis. The second is not
 in the published thesis; it first appears in the slides and was then added

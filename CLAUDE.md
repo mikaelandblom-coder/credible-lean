@@ -325,7 +325,8 @@ the owner bypasses it, so the workflow above still works).
 - Environments for contributors: `notes/contributor-environments.md`.
 
 ## Thesis source
-`thesis/original/` (never edit it), with the R code and defence slides.
+`thesis/original/` (never edit it), with the R code; `thesis/presentation/main.tex`
+is the defence slide source (text only). The PDF is on DiVA (`thesis/README.md`).
 `main.tex` is the final version: the published PDF (link in
 `thesis/README.md`) plus one later addition, `b₁ = z₁/(z₁+z₂)` in §2.7.1. No
 need to look for other versions. Equation numbers in docstrings must match it.

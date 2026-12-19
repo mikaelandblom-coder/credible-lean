@@ -104,7 +104,8 @@ matrix `K` (`Core`), and each model (the thesis model, unequal lengths,
 group levels) supplies only its `K`. The thesis statements are kept as
 corollaries with their equation numbers.
 
-**Thesis source.** `thesis/original/` is the final version: it matches the
+**Thesis source.** The published PDF is on DiVA (link in `thesis/README.md`);
+`thesis/original/main.tex` is the final LaTeX source: it matches the
 published PDF in text and equation numbering, and adds one identity from the
 defence slides, `b₁ = z₁/(z₁ + z₂)` (§2.7.1). All equation numbers here refer
 to it. One change of notation: the cohort effect in eq. (15) is written `ηⱼ`
