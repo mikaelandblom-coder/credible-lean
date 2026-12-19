@@ -1,0 +1,16 @@
+Cost of cohort means against the cell-level BLUP (% of the cell-level MSE), τ² = s² = 1, target cohort 1.
+world                         ρ        cost %   (difference of MSEs)   cell MSE
+crossing (1,4;4,1)            0.3       3.397        3.397   0.18373
+crossing (1,4;4,1)            0.6      19.784       19.784   0.16288
+crossing (1,4;4,1)            0.9     152.356      152.356   0.07866
+crossing (1,9;9,1)            0.3       6.142        6.142   0.09129
+crossing (1,9;9,1)            0.6      35.329       35.329   0.07247
+crossing (1,9;9,1)            0.9     270.108      270.108   0.02675
+proportional (1,2;2,4)        0.3       0.000        0.000   0.30409
+proportional (1,2;2,4)        0.6       0.000        0.000   0.31672
+proportional (1,2;2,4)        0.9       0.000        0.000   0.32626
+crossing (1,4;4,1), ρ = 0     0         0.000        0.000   0.18333
+20% growth vs flat, 5 years   0.3       0.157        0.157   0.13090
+20% growth vs flat, 5 years   0.6       0.912        0.912   0.13254
+(1,1.5;1.5,1)                 0.3       0.370        0.370   0.36754
+(1,1.5;1.5,1)                 0.6       2.192        2.192   0.38001

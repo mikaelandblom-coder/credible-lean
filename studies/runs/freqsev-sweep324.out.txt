@@ -1,0 +1,10 @@
+Split (BS frequency × BS severity) against BS on the totals, known collectives, Poisson counts, gamma prior on φ.
+Grid (m_Y = 1): λ̄ 0.05,0.2,0.5,1; CV(φ) 0.05,0.3,1; W 1,50,2000; CV(ψ) 0.05,0.3,1; per-claim CV 0.3,1,3.
+Worlds: 324.  Exact-sum checks: max |Σ P(N) − 1| = 9.0e-13, max |E φ̂/λ̄ − 1| = 9.0e-13
+MSE ratio split/totals: min 0.0864 at (λ̄ 0.2, CV φ 0.05, W 50, CV ψ 1, σ 0.3)
+                        max 1.00000 at (λ̄ 0.5, CV φ 0.05, W 2000, CV ψ 0.05, σ 1)
+Worlds above 1 (beyond 1e-9): 0
+  CV(φ) 0.05: ratio 0.0864 – 1.00000 over 108 worlds
+  CV(φ) 0.3: ratio 0.2419 – 1.00000 over 108 worlds
+  CV(φ) 1: ratio 0.1463 – 1.00000 over 108 worlds
+Edge case CV(φ) = 1 and σ = CV(ψ) (equality, Finding 72): 24 worlds (σ ∈ {0.3, 1}), ratios 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000 1.000000
