@@ -10,7 +10,7 @@ the source was read; not a claim that it was not read). *In refs* means
 an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting
 words can pass for authors, and a note about one paper in a bullet can colour its neighbour.
 
-429 papers: 92 full text, 221 abstract only, 85 not read, 31 not stated; 116 in references.tex.
+433 papers: 98 full text, 221 abstract only, 86 not read, 28 not stated; 116 in references.tex.
 
 | Authors (as cited) | Year | Sections | Read | In refs |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Bock | 1985 | §10bp | abstract only | no |
 | Bodnar, Parolya & Schmid | 2018 | §1 | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | §10h | abstract only | no |
+| Boor | 1992 | §10ca | full text | no |
 | Boratyńska | 2008 | §10bu | abstract only | no |
 | Borman, Goodwin & Coble | 2013 | §10by | abstract only | no |
 | Boucher & Denuit | 2008 | §10aq | abstract only | no |
@@ -167,7 +168,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Goldberger | 1962 | §3, §8, §10a, §10be | abstract only | yes |
 | Goulet | 1998 | §8, §10ao | full text | no |
 | Goulet | 2001 | §8 | abstract only | no |
-| Goulet, Forgues & Lu | 2006 | §7 | full text | no |
+| Goulet, Forgues & Lu | 2006 | §7, §10ca | full text | no |
 | Grace | 2023 | §10bc | abstract only | no |
 | Granger & Ramanathan | 1984 | §10u | not read | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | §10bu | abstract only | no |
@@ -278,8 +279,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Maiti, Ren & Sinha | 2014 | §10an | full text | no |
 | Maples, Bell & Huang | 2009 | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | §10p | not stated | no |
-| Marcus | 2010 | §10af | not stated | no |
-| Mashitz & Patrik | 1990 | §10af | not stated | no |
+| Marcus | 2010 | §10af, §10ca | full text | no |
+| Mashitz & Patrik | 1990 | §10af, §10ca | full text | no |
 | Mehra | 1975 | §10h | abstract only | no |
 | Mei & Douglas | 2026 | §10bx | not read | no |
 | Merz & Wüthrich | 2007 | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
@@ -308,7 +309,8 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Panjer & Li | 1995 | §10ao | abstract only | no |
 | Park, Brorsen & Harri | 2019 | §10ai | not read | no |
 | Parks | 1967 | §9 | not read | no |
-| Parodi & Bonche | 2010 | Bibliography | not stated | yes |
+| Parodi & Bonche | 2008 | §10ca | full text | no |
+| Parodi & Bonche | 2010 | Bibliography, §10cb | full text | yes |
 | Parodi | 2020 | §10bh, §10bo | abstract only | no |
 | Pazdernik, Maitra & Nychka | 2018 | §10br | abstract only | no |
 | Pazdernik & Maitra | 2021 | §10br | abstract only | no |
@@ -355,6 +357,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Saluz, Bühlmann & Gisler | 2014 | §10bb | not read | no |
 | Salzmann & Wüthrich | 2012 | §10be | full text | no |
 | Schmidt & Schnaus | 1996 | §10bm | full text | no |
+| Schmitter | 2004 | §10ca | not read | no |
 | Schnapp, Driscoll, Zacharias & Josephson | 2000 | §10q, §10q2, §10ac, §10ai | full text | yes |
 | Schnieper | 1995 | §10ao | abstract only | no |
 | Schur | 1911 | §6 | not stated | no |
@@ -405,6 +408,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 | Venezian | 1985 | §10bc | abstract only | no |
 | Venter | 1989 | §10ax, §10bi | abstract only | yes |
 | Venter | 1998 | §10bm | not read | no |
+| Venter | 2003 | §10ca | full text | no |
 | Venter | 2006 | §10bk, §10bl | full text | no |
 | Wacek | 2007 | §10bb | abstract only | no |
 | Wang & Fuller | 2003 | §10j, §10by, §10bt | full text | yes |
