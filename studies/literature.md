@@ -2108,6 +2108,71 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   correlated with the county's own noise (the circle's mean shares the county's weather), which is exactly the
   thesis's `cov(μ̂ⱼ, μ̂)` term; a held-out test of whether a distance-structured noise covariance gains.
 
+### 10ai-2. A short-record crop rating with plain Bühlmann: Nosurullaev (2026) (2026-12-19; PDF fetched and read in full, open access CC BY 4.0)
+- **What it does.** K. A. Nosurullaev, *Credibility-weighted premium rating for subsidised crop insurance with short
+  regional records*, Sustainable Agriculture 31(3), 13–18, doi 10.35938/SA-2026-3-00024 (susagr.uz, fetched). 13 Uzbek
+  regions × 15 years (2010–24) of **production** (not yield) for raw cotton and grain, linear trend per region,
+  `L_t = max(0, θ − y_t/ŷ_t)/θ`, burning cost `T₀ = mean L_t`, loading `T_r = t_{0.90;14} s_L/√n`, gross rate
+  `(T₀ + T_r)/0.75`, subsidy 50%. Credibility: `T₀ᶜʳ = Z L̄ᵢ + (1−Z) L̄`, `Z = n/(n + EPV/VHM)`, `EPV` the average
+  within-region variance of annual loss costs, `VHM = var_i(L̄ᵢ) − EPV/n` (set `Z = 0` if ≤ 0). Cotton at 90%:
+  `EPV = 0.00537`, `VHM = 0.0000973`, `k = 55.2`, `Z = 0.21`; 0.34 at 85%, 0.41 at 80%; grain at 90%: `VHM < 0`, `Z = 0`.
+- **The four things asked.** (1) `v` is one pooled `EPV` (every region equal weight, no exposure weights; our `σⱼ²`
+  per cohort, S86, is absent); `a` is the Bühlmann–Pearson unbiased `VHM`. (2) The complement is **not** the national
+  rate: it is the unweighted mean of the 13 regional means (2.61% for cotton against 1.72% national: the paper's own
+  "aggregation effect"), and it **contains the region's own data** with no `(1 − 1/J)` correction. (3) Years: a linear
+  detrend per region; **no common year effect**, although the 13 regions share weather, water supply and policy years;
+  the annual loss costs are treated as independent across regions (never stated, never tested). (4) **Data not
+  published**: the series come from siat.stat.uz (indicator codes 1.03.03.0073 and 1.03.03.0009), "calculation files on
+  request". Table 3 gives only the 13 regional `T₀` (cotton, 90%), `q` (share of years with a loss) and the rates. So
+  no refit with a correlated `K` is possible from the paper; rebuilding the series from siat.stat.uz would be our
+  own study (host not on the allowlist).
+- **Checks that the numbers are internally consistent** (done here): `var_i(T₀)` over the 13 values of Table 3 is
+  `4.555e-4` (fractions of liability), minus `EPV/15 = 3.58e-4` gives `9.75e-5`, the printed `VHM`; `15/(15 + 55.2) =
+  0.2137`; each `T₀ᶜʳ` in Table 3 reproduces from `0.2137·T₀ + 0.7863·2.61`; `T_bᶜʳ = (T₀ᶜʳ + T_r)/0.75` with the
+  **unshrunk** `T_r` (Karakalpakstan: `(2.38 + 1.60)/0.75 = 5.31`). `EPV` itself cannot be checked.
+- **Comparison with the repo.**
+  - *Finding 50 applies to the paper's estimator.* If all regions share a year shock of variance `γ`
+    (`L_it = μᵢ + c_t + e_it`), then `L̄ᵢ = μᵢ + c̄ + ēᵢ`: `c̄` is common to all regions, so it **cancels in the across-region
+    variance** of the means (the sample variance of `L̄ᵢ` is `a + v₀/n`, no `γ`), while the within-region sample variance
+    **contains** `γ` (`EPV = v₀ + γ`). Hence `VHM = a − γ/n` (too small) and `k̂ = (v₀ + γ)/(a − γ/n)` (too large):
+    `Z` is understated twice over. This is Finding 50's "BS estimates `τ² − c` and under-weights own data", with the
+    shock in the noise (here also in the within-variance). The target `μᵢ − μ̄` also does not contain `c̄`, so the right
+    weight is `Z = n/(n + v₀/a)` (the thesis's `cov(μ̂ⱼ, μ̂)` term: the complement shares the region's weather and the
+    shared part cancels). Finding 50's bound `vⱼ/(vⱼ − c)` caps the **MSE loss** of using the plain `Z`; it does
+    not cap how far the plain `Z` is from the right one.
+  - *How much, with the paper's own numbers* (hand computation, not a study; additive year effect, equal variance,
+    independent `e`; `r = γ/EPV` the share of within-region variance that is common): `a = VHM + rEPV/n`, `v₀ = (1 − r)EPV`.
+    `r = 0` → `Z = 0.21`; `r = 0.1` → 0.29; `0.2` → 0.37; `0.3` → 0.45; `0.5` → 0.61. The sign is the unverified idea
+    of the prompt, **confirmed as a direction**; the size needs `r`, which the published numbers cannot give: it is the
+    mean cross-region correlation of the annual loss costs (the pair estimator of S106, thesis §2.8). For regions that
+    share cotton's irrigation and weather it is unlikely to be near 0, but loss costs are a censored `max(0, ·)` of
+    output, so the additive model is only a first look, and 15 years of one's own series give a noisy `r̂`.
+  - *Finding 23 (common shock does not shrink with volume):* not tested; the paper has no exposure volumes, so `Z`
+    depends on `n` only. Its message carries over as: the `c̄` part of the **level** error cannot be bought down by
+    more regions, only the contrasts `μᵢ − μ̄` benefit from the shrinkage. The national rate's error is then dominated
+    by `c̄` (15 years of the same shock), which the loading `T_r` (computed per region) does not address.
+  - *S106 (US corn counties):* the same crop-rating setting; the paper has neither the spatial structure (nothing on
+    distance; 13 large regions, not 977 counties) nor a year-effect step, so S106's lesson (a year effect plus local
+    correlation; removing the year effect from the same data forces `ρ̂ ≈ −1/(J−1)`, Finding 64) is exactly what it is
+    missing before estimating `v` and `a`. Its Z at ~0.2 with `J = 13` is in the range where S106 found BS hard to beat
+    held out.
+  - *Finding 106 (loadings under normal noise):* the paper's loading `t·s_L/√n` is the half-width of a confidence
+    interval for the **unshrunk** mean and is added unchanged after shrinking (Table 3). Finding 106's LINEX loading
+    for the blend is its own bias `(1 − z)(θ − μ)` plus a variance term in `z²D` (`D` the noise variance of the cohort
+    mean): it **falls with `z`**. Different loss function (LINEX under normal noise against a one-sided bound), so
+    this is a pointer, not a refutation; but the paper's credibility-weighted rate carries the loading of an
+    estimator that no longer prices it, and its `T_r` is large exactly where `T₀` was shrunk most (Surkhandarya
+    `T_r = 5.40` after `T₀ 7.94 → 3.75`). Also `t_{14}` on `s_L` assumes normal, symmetric losses; `L_t` is a censored,
+    right-skewed variable.
+  - *Other gaps relative to the repo's framework:* pooled `EPV`, no per-region `σᵢ²` or exposure weights (S86: per-cohort variances were all of the gain on real data); `Z = 0` clipping when `VHM ≤ 0` (our fitted models never clip by hand, `studies/PLAN.md` §1); `Z` is reported per coverage level separately, so the same region gets different `Z` for the same 15 years at 80/85/90% (not a concern for the claims, but `k` is estimated from the same data each time).
+- **For us.** Used: a short-record, few-cohort, real-data case of plain Bühlmann in a fresh market; worth quoting
+  as the practitioner baseline (`Z = 0.21`, 15 years, 13 regions). It strengthens the S106 / Finding 50 point: the
+  naive `EPV`/`VHM` pair is biased both ways under a common year shock, and nobody in the crop-rating papers read so far
+  (§10ai) corrects it. Not used: the loading, the censored `L_t`. **Open (goal for a Lean-free study, not a claim):**
+  size of `r` for Uzbek cotton from the siat.stat.uz series (needs the host on the allowlist), then the correlated
+  `Z` against the plain one, and whether the conclusions "Z falls with coverage" and "grain: `Z = 0`" survive (both
+  could be the same artefact: at high coverage the loss years are the common drought years, i.e. `r` rises with θ).
+
 ### 10aj. One common correlation: diagonal plus rank one (2026-12-02, for `Equicorr.lean`; web search, abstracts only)
 Lead 3 of the external review (PLAN "Parked"): with `Kᵢᵢ = τ² + σᵢ²`, `Kᵢₖ = ρσᵢσₖ`, `K = diag(τ² + (1 − ρ)σ²) + ρσσᵀ`.
 - **Elton & Gruber (1973)**, constant-correlation model; **Ledoit & Wolf (2004)**, *Honey, I shrunk the sample
