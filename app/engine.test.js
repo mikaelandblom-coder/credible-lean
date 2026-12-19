@@ -319,11 +319,12 @@ test('corrBS: flags the true-K optimum shows too are notes, not warnings (studie
   let noted = 0;
   for (let k = 0; k < 200; k++) {
     const f = E.fitVC(E.draw(world, r).data), on = Object.keys(f.flags).filter((x) => f.flags[x]);
-    assert.equal(f.warnings.length + f.notes.length, on.length);
-    assert.equal(f.notes.length, on.filter((x) => f.expected[x]).length);
+    const notes = f.notes.filter((n) => !n.includes('Finding 117'));   // the level-noise note is not a flag (levelnoise.test.js)
+    assert.equal(f.warnings.length + notes.length, on.length);
+    assert.equal(notes.length, on.filter((x) => f.expected[x]).length);
     if (f.rho > 0) for (const x of ['bNeg', 'zOver1', 'offBalance']) assert.ok(f.expected[x]);
     assert.ok(!f.expected.tauNeg);
-    noted += f.notes.length;
+    noted += notes.length;
   }
   assert.ok(noted > 0, 'some notes seen');
   const res = E.simulate(world, ['vc'], 300, 33).vc;

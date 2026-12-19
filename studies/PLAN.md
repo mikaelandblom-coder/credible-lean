@@ -379,7 +379,6 @@ One chat per step; none needs Lean except step 5.
 
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
-- Finding 117 / S175 (2026-12-19): the default corrBS (per-cohort credibility-weighted variances) is 8–18 % low on the level when the variance tracks the level (p ≥ 1); the pooled variance is not (the app's `vcP`, S174's level-covariate fit better still on MSE). Decide whether the default variance step, the note on step σ̃ⱼ² or the "expected" flags should say so (the engine's pooled note already says "premium too low on average"); no change made.
 Finished items are in `studies/PLAN-done.md`.
 - Article 1 by simulation (owner, 2026-12-16; `paper/reviews/2026-12-16-owner-article-review.md`): simulate the article's examples (§9 three cohorts, Example 5.6) from raw period data with skewed noise, under (M2) and under a common shock (Finding 23), and compare the simulated MSE of the blend, the BLUP, Bühlmann–Straub and the shift with the article's formulas; then the same with fitted parameters. Evidence that the statements say what we mean, which Lean cannot give.
 - Finding 113 (2026-12-14): the Monthly current-year card (`app/monthly-ultimates.js`, `yearBlup`) could show the BLUP split as "reported + (1 − p)·(credibility level)" and plain BF (prior from developed years) beside it, with its exact excess `(1 − p)²V²/(V + s²/(wp))`.

@@ -1708,6 +1708,18 @@
     return { K, b, z, s2, mu: res.mu, rates: res.rates, g };
   }
 
+  /** Spearman rank correlation of the region variances σ̂ⱼ² with the region means (average ranks for ties). */
+  function levelNoiseLink(own, m) {
+    const J = m.length;
+    if (J < 8 || own.some((x) => !Number.isFinite(x))) return null;
+    const rank = (a) => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = []; for (let i = 0, k; i < o.length; i = k + 1) { k = i; while (k + 1 < o.length && o[k + 1][0] === o[i][0]) k++; for (let q = i; q <= k; q++) r[o[q][1]] = (i + k) / 2; } return r; };
+    const a = rank(own), b = rank(m), ma = sum(a) / J, mb = sum(b) / J;
+    let c = 0, da = 0, db = 0;
+    for (let i = 0; i < J; i++) { c += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+    const r = da > 0 && db > 0 ? c / Math.sqrt(da * db) : 0;
+    return { r, flag: r >= 0.6 };
+  }
+
   function fitVC(data, opts) {
     const pooled = !!(opts && opts.pooled), p = vcEstimate(data, opts), { m, wt, S } = p, J = m.length;
     const tauKind = opts && opts.tau === 'thesis' ? 'thesis' : opts && (opts.tau === 'fh' || typeof opts.tau === 'number') ? 'other' : 'minque';
@@ -1733,6 +1745,11 @@
     for (const k in flags) if (flags[k]) {
       if (expected[k]) notes.push(`${why[0].toUpperCase()}${why.slice(1)}: ${msg[k]}`); else warnings.push(msg[k]);
     }
+    // Data check (Finding 117, S175): per-cohort variances that track the level pull the portfolio level low.
+    // Spearman correlation of σ̂ⱼ² with μ̂ⱼ; a note, not a warning: skewed noise alone gives a median of about 0.36
+    // (S175 worlds, J = 10), so ≥ 0.6 also shows in about 20% of the draws where the variance is flat.
+    const levelNoise = !pooled ? levelNoiseLink(p.own, m) : null;
+    if (levelNoise && levelNoise.flag) notes.push(`σ̂ⱼ² rises with μ̂ⱼ across the ${J} regions (rank correlation ${levelNoise.r.toFixed(2)}): region variances then give high-level regions less weight and the portfolio level μ̂ reads low (Finding 117, Core.Estimates.integral_randomLin_tilt_sub_nonpos; S175: 8–18% low when the variance grows like the level, about 2% when it is flat). One pooled σ̂² removes it (the pooled variants).`);
     const steps = [
       { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'σ̂ⱼ²', formula: F.vcSigma, values: p.own, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self', note: `pooled σ̂² = ${p.pooled.toPrecision(4)}` },
@@ -1740,7 +1757,7 @@
         { name: 'σ̃ⱼ²', formula: F.vcPooled, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'one noise variance for all regions: a region with high draws does not get less weight for its high σ̂ⱼ²' },
       ] : [
       { name: 'Wⱼ, β²', formula: F.vcW, values: [p.betweenRaw], badge: 'not proved yet', gap: 'G1', note: `β² (between-region variance of the σⱼ²)${p.betweenRaw <= 0 ? ': ≤ 0, set to 0, so every σ̃ⱼ² is the pooled σ̂²' : ''}; κ̄ = ${p.kappa == null ? '–' : p.kappa.toPrecision(3)} (fourth cumulant per unit volume${p.kappa === 0 ? ', truncated at 0' : ''}). Wⱼ is the exact Var(σ̂ⱼ²) for cells with variance σⱼ²/w and fourth cumulant κⱼ/w³ (compound Poisson), from the volumes: a small or few-year region gets a small ζⱼ whatever its own σ̂ⱼ², and ζⱼ ≤ (T − 1)/(T + 1) for any data`, lean: 'Credibility.VcKappa.variance_sigHat_kappa' },
-      { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄)' },
+      { name: 'σ̃ⱼ²', formula: F.vcTilde, values: p.s2, badge: 'not proved yet', gap: 'G1', note: 'credibility for the variances (Bühlmann one level up: VcKappa.zeta_eq, with estimated β², κ̄). Watch out: if the claim size grows with the level (σⱼ² rising with μⱼ), region variances tilt the weights against high-level regions and the level reads low, 8–18% in S175; the pooled variance is not tilted (Finding 117, proved: only a flat tilt is unbiased)' },
       ]),
       { name: 'ρ̂', formula: F.vcRho, values: [p.rhoRaw], badge: 'proved', hyp: 'commonRho', lean: 'Credibility.Unequal.rhoPooled_unbiasedMean', note: `one common correlation by a moment equation, E Qᵢⱼ = σᵢσⱼρ((T−2) + Sᵢⱼ²/(wᵢ*wⱼ*)); unbiased with the true σⱼ in the denominator, not with σ̃ⱼ plugged in (a ratio)${p.rhoRaw < 0 ? '; negative, set to 0' : p.rhoRaw >= 1 ? '; ≥ 1, set just below 1' : ''}` },
       { name: 'τ̂²', formula: tauKind === 'thesis' ? F.vcTau39 : tauKind === 'other' ? 'τ̂² set by the option tau (a control for studies)' : F.vcTau, values: [p.tauRaw], badge: 'not proved yet', gap: 'G1', note: `on the common-ρ Σ̂: unbiased if Σ̂ is${p.tauRaw <= 0 ? '; negative: truncated to 0 (eq. (40))' : ''}. ${tauKind === 'thesis' ? 'Eq. (39), selected with tau: \'thesis\'; the default is the one-step MINQUE (' + TAU_MINQUE_NOTE + ').' : tauKind === 'minque' ? TAU_MINQUE_NOTE + '.' : 'Not the default τ̂² (the default is the one-step MINQUE).'}` },
@@ -1749,7 +1766,7 @@
       { name: 'z', formula: F.z26, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },
       { name: 'rates', formula: F.rates, values: rates, badge: 'proved', lean: 'Credibility.BlendMoments.bestZ_optimal', note: `the parameters are plugged in: the formulas are optimal for the true K, τ²; off-balance ${(100 * offBal).toFixed(2)}%` },
     ];
-    return { means: m, z, b, mu, rates, warnings, notes, flags, expected, K, tauRaw: p.tauRaw, tau2: p.t2, rho: p.rho, rhoRaw: p.rhoRaw, sigma2: p.s2, between: p.between, theta: 1, steps };
+    return { means: m, z, b, mu, rates, warnings, notes, flags, expected, levelNoise, K, tauRaw: p.tauRaw, tau2: p.t2, rho: p.rho, rhoRaw: p.rhoRaw, sigma2: p.s2, between: p.between, theta: 1, steps };
   }
 
   /**
