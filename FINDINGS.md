@@ -74,7 +74,7 @@ that every Finding has a row and its links resolve.
 | 69 | G | A variance that depends on the level (`σⱼ² = f(μⱼ)`) leaves BS's weights the best linear ones: only `E σⱼ²` enters (S115) → 35, 68 | proved | [`VarianceBlend.mse_affine_of_levelNoise`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.mse_affine_of_levelNoise) |
 | 70 | G | The variance helps the mean only where the total is not sufficient (the joint blend of 68; frequency and counts) → 68 | proved | [`VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub) |
 | 116 | D | Judged by its own variance a zero-heavy cohort is never far above the portfolio: a nonnegative series with `k` nonzero values of `n` has `n x̄²/s² ≤ k(n − 1)/(n − k)`, so per-cohort variances read level differences as noise (`τ̂² → 0`); a level index from uncensored data keeps them as level (S173, S174) → 69, 35 | partly | [`Fin.sq_mean_div_sampleVar_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Fin.sq_mean_div_sampleVar_le) |
-| 117 | D | With a noise variance that grows with the level (`σⱼ² ∝ μⱼ^p`, p ≥ 1), weights that see the cohort's own variance put the portfolio level below `E μ` by `Σⱼ Cov(bⱼ, μⱼ)`: the app's default corrBS is 8–18 % low, one pooled variance is unbiased; τ̂² is only a minor channel (S175) → 69, 116 | numerical | [S175](studies/runs/levelnoise-bias.js) |
+| 117 | D | With a noise variance that grows with the level (`σⱼ² ∝ μⱼ^p`), weights that see the cohort's own variance put the portfolio level below `E μ`: with noise centred given what the weights see, the bias is `Σⱼ Cov(bⱼ, μⱼ)` = the expected Chebyshev pair sum of the tilt against the pooled weights, `< 0` unless the tilt is flat (Finding 69's case); corrBS is 8–18 % low (S175) → 69, 116 | partly | [`Core.Estimates.integral_randomLin_tilt_sub_nonpos`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.Estimates.integral_randomLin_tilt_sub_nonpos) |
 | 60 | F | Held-out years rarely choose between two good fits | proved | [`CrossFit.integral_heldOutScore_sub`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CrossFit.integral_heldOutScore_sub) |
 | 64 | D | Removing a year effect forces the pooled `ρ̂` to about `−1/(J − 1)`, whatever `Σ` (S106) | proved | [`YearEffect.removed_cov_weighted`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.YearEffect.removed_cov_weighted) |
 | 108 | D | Henderson III / MINQUE: `Cov(θ̂) = H⁻¹ΓH⁻ᵀ`, `Γₖₖ' = 2 tr(QₖCQₖ'C) + Σ QₖQₖ'κ₄`, for any data with four moments; no `β`, no skewness → 38 | proved | [`Cumulants.covariance_henderson`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.covariance_henderson) |
@@ -3087,7 +3087,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Not claimed:** that `τ̂² = 0` follows for every portfolio (it depends on how many cohorts lie below the mean and on
    their variances); that the level-index estimator beats one pooled Z in general (S174 is one data pair; held-out years
    do not separate them).
-117. **With a noise variance that grows with the level, weights built from per-cohort variances put the portfolio level below `E μ`; pooled variance does not (S175; review B2; → 69, 116).**
+117. **With a noise variance that grows with the level, weights built from per-cohort variances put the portfolio level below `E μ`; pooled variance does not (general statement proved: Lean `Core.Estimates.integral_randomLin_sub_of_condExp`, `integral_randomLin_tilt_sub_nonpos`, `integral_randomLin_tilt_sub_eq_zero_iff`; sizes numerical, S175, S176; review B2; → 69, 116).**
    Numerical, 2026-12-19. **Counterexample world:** `μⱼ` lognormal (CV 0.8, mean 1), `σⱼ² = φ μⱼ^p`, `p ∈ {1, 1.5, 2}`, volumes lognormal CV 1,
    `T = 6`, `J = 10` or `30`, noise independent across cohorts, gamma(4) shape. The app's corrBS (`E.fitVC` default, credibility-weighted
    per-cohort variances) gives a level `μ̂` that is 8–11 % (p = 1), 12–16 % (p = 1.5), 12–18 % (p = 2) below `E μ = 1` (s.e. 0.4–0.8; gamma levels
@@ -3100,7 +3100,34 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    **Cost in MSE (per cohort, units of `τ²`, J = 30 lognormal, p = 1 / 1.5 / 2):** per-cohort variances 0.54 / 0.65 / 0.74, pooled 0.46 / 0.49 / 0.51,
    pooled variance plus a prior level `mⱼ` (S174's ratio units, noisy index) 0.22 / 0.26 / 0.30: the fit that wins is the pooled one with a level covariate.
    **At p = 0** (variance unrelated to the level) all fits are within ±3 % (except the ratio-unit fit at J = 10 with gamma levels, unstable).
-   **General target (open):** for weights summing to one and noise independent of `(bⱼ, μⱼ)`, `E μ̂ − E μ = Σⱼ Cov(bⱼ, μⱼ)`; the best weights that do not see the level
-   use only the pooled `E σⱼ²` (Finding 69); how much of an estimated `b̂` is this covariance, as a function of `T`, `p` and the credibility of the variances, is not derived.
+   **General statement (proved 2026-12-19, every world, no law; `Credibility/Moments/RandomWeights.lean`).**
+   (i) *Bias.* Weights `bⱼ` summing to one, each known to a σ-algebra `𝒢ⱼ` given which cohort `j`'s noise is centred,
+   `E[μ̂ⱼ − μⱼ | 𝒢ⱼ] = 0` (`𝒢ⱼ` = the levels plus data other than `μ̂ⱼ`'s). Then `E μ̂ − μ = Σⱼ Cov(bⱼ, μⱼ)`
+   = `E(Σⱼ bⱼμⱼ − Σⱼ aⱼμⱼ)` for any fixed `a` summing to one (`integral_randomLin_sub_of_condExp(_eq)`). *Independence of
+   the noise from `(bⱼ, μⱼ)` is the wrong hypothesis:* with `σⱼ² = φμⱼ^p` the noise's scale depends on `μⱼ`, so it is never
+   independent of weights that see the level; conditional centring holds and is all that is used. The cross-fit theorem
+   `integral_crossFit_sub(_eq_zero)` now assumes this instead of `IndepFun`, which S175's worlds violate.
+   (ii) *Size and sign.* Write the weights as a tilt of fixed weights `a ≥ 0` (volumes, or Finding 69's pooled-variance
+   weights): `bⱼ = aⱼgⱼ/Σₗ aₗgₗ`, `gⱼ > 0`. Then `E μ̂ − μ = E[Σᵢ Σₗ aᵢaₗ(gᵢ − gₗ)(μᵢ − μₗ) / (2Σₗ aₗgₗ)]` (a weighted
+   Chebyshev pair identity, `Finset.sum_sum_mul_mul_sub_mul_sub`). If the tilt is oppositely ordered to the levels in
+   every draw (`gⱼ` decreasing in `σⱼ²`, `σⱼ²` increasing in `μⱼ`) the bias is `≤ 0` (`integral_randomLin_tilt_sub_nonpos`).
+   (iii) *When it vanishes.* With all `aⱼ > 0`: bias `= 0` iff almost surely `(gᵢ − gₗ)(μᵢ − μₗ) = 0` for all pairs
+   (`integral_randomLin_tilt_sub_eq_zero_iff`): the tilt must be flat across cohorts of different level. Finding 69
+   (one pooled `E σⱼ²`, `g` constant) is that case; per-cohort `σⱼ² = φμⱼ^p`, `p > 0`, levels not all equal, is
+   strictly biased low, oracle or estimated.
+   **What the cross-fit corollary needs, checkable for a weight rule:** (1) `Σ bⱼ = 1` in every draw; (2) year `s`'s noise
+   centred given the levels and the data `b⁽ˢ⁾` is built from (holds when years are conditionally independent given the
+   levels); (3) for zero bias, `Cov(bⱼ⁽ˢ⁾, μⱼ) = 0`; for a tilt rule, (iii) says this fails exactly when the tilt
+   separates cohorts of different level.
+   **Sizes (numerical, S176):** the formula in (ii) evaluated with *no noise* (true `σⱼ²`, S175's lognormal world) gives
+   −14.7 / −18.8 / −20.5 % (J = 10) and −15.4 / −19.5 / −21.2 % (J = 30) at p = 1 / 1.5 / 2, against S175's simulated
+   oracle −15.3 / −19.6 / −20.3 %: the oracle bias is the theorem, exactly. **First order (argued, not proved):** with
+   GLS weights `gⱼ ∝ (τ² + σ̄²/wⱼ)/(τ² + σⱼ²/wⱼ)`, `d ln gⱼ / d ln σⱼ² = −(1 − zⱼ)`, so with `ln σⱼ² = p ln μⱼ`
+   and variances estimated with credibility `ζ` (the weight of a cohort's own `s²ⱼ` in `σ̂ⱼ²`),
+   `E μ̂ − μ ≈ −p ζ E[Σⱼ aⱼ(1 − zⱼ)] Cov(ln μ, μ)`: linear in `p` and in the credibility of the variances, not
+   shrinking with `J`. S176: right at p = 0.5 (−9.3 against −8.2 %), overshooting at p ≥ 1.5 (−28 / −37 against
+   −19 / −21 %; the weights saturate). It explains S175's pattern: corrBS (`ζ < 1`) sits between pooled (0) and oracle
+   (`ζ = 1`), is larger at T = 12 (larger `ζ`), and two-fold cross-fitting (half the years per variance, smaller `ζ`)
+   shrinks but cannot remove it. A proof of the first-order term with a remainder bound is parked (`studies/PLAN.md`).
    **Not claimed:** the sizes outside this family of worlds (`ρ = 0`, volumes independent of the level, `T ∈ {6, 12}`); that the app's default is wrong for data
    with no variance–level link (p = 0: −1.4 to −2.6 %).

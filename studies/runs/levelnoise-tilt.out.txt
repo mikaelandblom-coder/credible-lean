@@ -1,0 +1,11 @@
+S176 levelnoise-tilt: 20000 draws, T = 6, lognormal levels CV 0.8; bias of the level in % of E mu = 1
+J   p     exact tilt (= oracle bias)   first order
+10  0.5       -8.2                      -9.3
+10  1        -14.7                     -18.5
+10  1.5      -18.8                     -27.8
+10  2        -20.5                     -37.1
+30  0.5       -8.6                      -9.2
+30  1        -15.4                     -18.4
+30  1.5      -19.5                     -27.6
+30  2        -21.2                     -36.7
+S175 simulated oracle orS, lognormal (s.e. 0.3-0.6): J = 10: -15.3 / -19.6 / -20.3; J = 30: -16.0 / -19.2 / -20.8 (p = 1 / 1.5 / 2)
