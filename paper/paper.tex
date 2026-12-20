@@ -3182,6 +3182,19 @@ above is a first-order one. For a horizon, Merz and W\"uthrich (2008) give the o
 claims-development error, Mack's with only the next diagonal fully kept (about two thirds of the
 full run-off for long-tailed lines), so a solvency question asks for that one, not Mack's.
 
+\paragraph{Size belongs in the factor, and drift moves the best factor.} A company's size enters
+through its credibility factor $z$, not through its year weights: the year weights should follow
+the volumes, and a rule that bends them towards size pays for it, at a price that grows like $z^2$
+(\hb{res:sizeInZ}{9}, \finding{121}). Scored on the years it was fitted on, the best factor is
+$z^\ast$. Scored on years \emph{after} a level that has drifted, it is not: if the later level
+correlates with the fitted one by $\rho<1$, the best held-out factor is $\rho z^\ast$, and every factor
+is judged against that lower target. A size-aware factor $z_1$ then loses to the volume rule's
+$z^\ast$ held out exactly when $z_1>(2\rho-1)z^\ast$, that is, when it lies closer to $z^\ast$ than
+to $\rho z^\ast$ is. So a held-out loss for size in $z$ is not yet evidence against it: it appears
+in the middle sizes, where the two factors are close (the CAS split of \study{190}), and
+it is a statement about the scale of the factor. Check the held-out scale of the factor
+before reading the loss (\hb{res:sizeInZ}{9}, \finding{122}).
+
 \paragraph{Ultimates as pricing data.} Enter an immature year as its chain-ladder ultimate with
 volume $w\cdot p$: not as exact, and not as a Bornhuetter--Ferguson ultimate with its standard
 error taken as independent. A pricing step that weights accident years' estimated
