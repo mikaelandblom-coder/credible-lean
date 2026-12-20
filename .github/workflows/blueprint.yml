@@ -96,6 +96,11 @@ jobs:
           python3 scripts/progress.py --proved > "$RUNNER_TEMP/proved.txt"
           lake env lean --run scripts/CheckAxioms.lean "$RUNNER_TEMP/proved.txt"
 
+      # A proved theorem must not take its conclusion as a hypothesis (or as a
+      # field of one), nor have a proof that is just such a hypothesis.
+      - name: Check for theorems that assume their conclusion
+        run: lake env lean --run scripts/CheckTrivial.lean
+
       # A blueprint proof that \uses a result must refer to it in Lean, so a
       # special case marked as a corollary of a general result really is one.
       - name: Check blueprint \uses against the Lean proofs
