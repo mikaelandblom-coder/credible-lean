@@ -286,6 +286,20 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff}
 \end{caveat}
 
+\begin{result}[Size belongs in the factor, not in the year weights]\label{res:sizeInZ}
+  One company with known collective mean $\mu$, years $t$ with volumes $w_t$, noise $\sigma^2/w_t$ for any given $\sigma^2$ (it may grow with size), and $N^\ast = \sigma^2/\sum_t w_t$, $z^\ast = \tau^2/(\tau^2 + N^\ast)$. The rule $\mu + z(\sum_t v_t X_t/\sum_t v_t - \mu)$ with year weights $v$ and factor $z$ has mean squared error
+  \[
+    \frac{\tau^2N^\ast}{\tau^2 + N^\ast} + (\tau^2 + N^\ast)(z - z^\ast)^2 + z^2(N^v - N^\ast),
+  \]
+  the best error, the price of a wrong factor, and the price of wrong year weights, where $N^v = \sigma^2\sum_t v_t^2/w_t/(\sum_t v_t)^2 \ge N^\ast$ with equality iff $v \propto w$.
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV}
+\end{result}
+\use Keep the year weights $w_t$ inside each company and let company size enter the noise only through $z$.
+\begin{caveat}
+  The wrong-weights term grows like $z^2$: it costs most where credibility is high.
+\end{caveat}
+
 \begin{result}[Which weights balance the blend]\label{res:balance}
   For any factors $z_j$ and weights $b_j$ with $\sum_j b_j = 1$, the blend
   $\hmu_j^b = z_j\hmu_j + (1 - z_j)\sum_i b_i\hmu_i$ satisfies
@@ -3387,6 +3401,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.BlendMoments.bestZ_clientMarket_lt_one}
   \lean{Credibility.BlendMoments.bestZ_reanchor}
   \lean{Credibility.BlendMoments.bestZ_reanchor_clientMarket_mem}
+  \item[{121. Size belongs in $z$, not in the within-company weights.}] With noise $\sigma_j^2/w_{jt}$ (any given $\sigma_j^2$), a rule with year weights $v$ and factor $z$ errs by the best error plus $(\tau^2 + N^\ast)(z - z^\ast)^2 + z^2(N^v - N^\ast)$, and $N^v \ge N^\ast$ with equality iff $v \propto w$ (Result~\ref{res:sizeInZ}).
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV}
 \end{description}
 
 \end{document}
