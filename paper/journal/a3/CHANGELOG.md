@@ -2,4 +2,5 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-20: proof pass (not posted). Corrected: under a common shock, uncorrelated cohorts with volume-weighted means are *not* lossless (abstract, contribution 2, Corollary 3.2(b), Remark 3.3); the singular-`K̄` example needs three periods; 19.78 % is 9.4 % more typical error. Every proof rewritten in named steps with each identity's reason (Lemma 2.1, 2.2, Theorem 3.1, Corollary 3.2, Propositions 5.1, 5.2, Corollary 5.3, Proposition 5.4); new paragraph "A price in data" (Section 4).
 - 2026-12-20: first complete draft (not posted): the price of a restricted rule (Theorem 3.1), cohort means under fixed correlation and under a common shock (Corollary 3.2, Example 3.4), immature years (Section 5, from `paper/journal/next/immature-years.tex`).

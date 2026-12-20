@@ -8,8 +8,13 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 - All names lie in the namespace `Credibility` (omitted), in <https://github.com/mikaelandblom-coder/credible-lean>.
 - The CI build checks that every theorem listed is free of unfinished proofs and of axioms beyond `propext`,
   `Classical.choice`, `Quot.sound`.
-- Names checked to exist as declarations on 2026-12-20. **Not yet compared with the article's wording** by the
-  owner's statement check (`paper/journal/statement-check.md`, group 14, still to do).
+- Names checked to exist as declarations on 2026-12-20, and **compared with the article's wording** by an AI pass
+  (Claude Opus, 2026-12-20; the owner skips the hand check, as for article 1): every Lean statement below is the
+  article's claim or a more general form of it (a general design matrix `X` in place of the common mean `1`; no
+  full-rank or sum-to-one hypothesis on `A` in Theorem 3.1(i)–(ii); claims instead of loss ratios in Section 5).
+  Differences: Corollary 3.2(a) is in Lean as the sufficient direction for the predictor (`hσ`: σᵢₜσⱼₛ = σᵢₛσⱼₜ when
+  ρᵢⱼ ≠ 0); the "if and only if" for `K̄A` is hand algebra. Proposition 5.4: Lean has the covariance identity under the
+  independence the article assumes; the sign (`> 0`) is a hand remark.
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
   `article3-numbers.out.txt`, log entry S179), and the items marked *hand proof* below.
 
@@ -30,7 +35,8 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Theorem 3.1 (iii) exact test for one target | *hand proof* (Lemma 2.1 twice); not in Lean. The sufficient direction for every target is the lifting lemma below |
 | Corollary 3.2 (free aggregation) | `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq` (any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
 | Corollary 3.2 (b) common shock | *hand algebra* from the entries of `K̄A`; not in Lean |
-| Remark 3.3, Example 3.4 | not in Lean (S179) |
+| Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
+| Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
 ## Section 5: immature years
 
@@ -70,4 +76,5 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
 Open follow-ups the draft creates: Lean statements for Theorem 3.1(iii) and Corollary 3.2(b); a Finding for the
-shock-model condition (S179) and the corrected summary of Finding 92 (`paper/outline.md` Pending).
+shock-model condition (S179: proportional volumes, and also uncorrelated cohorts with an own shock, are not enough
+for volume-weighted means under (S)) and the corrected summary of Finding 92 (`paper/outline.md` Pending).

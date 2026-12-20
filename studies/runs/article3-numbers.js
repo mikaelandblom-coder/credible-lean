@@ -119,6 +119,24 @@ for (let it = 0; it < 300; it++) {
 P(`${nz} random worlds: zero price where Corollary 3.2 says so (proportional volumes under (M2); constant volumes under either model); ` +
   `${nl} random proportional-volume worlds under the shock model all had a positive price.`);
 
+// Remark 3.3: uncorrelated cohorts with an own shock (C = c I, no shared part) and volume-weighted means are not lossless under (S)
+{
+  const wd = cellsWorld('M2', [[1, 4], [4, 1]], 0); // rho = 0: tau^2 + s^2/w on the diagonal
+  for (let j = 0; j < wd.J; j++) for (let t = 0; t < wd.T; t++) wd.K[wd.id(j, t)][wd.id(j, t)] += 0.3;
+  const r = price(wd);
+  P(`\nRemark 3.3: uncorrelated cohorts with an own shock C = 0.3 I, crossing shares (1,4;4,1), volume-weighted means: price ${f(r.pct, 2)} %` +
+    ' (zero only with inverse-variance weights, Corollary 3.2(b)).');
+}
+// Section 4, "A price in data": a price r is the error of discarding the share f = r/((1+r)z) of one cohort's data (Bühlmann–Straub rate, factor z)
+{
+  const share = (r, z) => r / ((1 + r) * z);
+  for (const z of [0.8, 0.5]) { // check the closed form against the error ratio x/(z + (1-z)x), x = 1/(1-f)
+    for (const r of [0.1, 0.01]) { const x = 1 / (1 - share(r, z)); chk('data yardstick', Math.abs(x / (z + (1 - z) * x) - (1 + r))); }
+  }
+  P(`Section 4 yardstick: price 10% = discarding ${f(100 * share(0.1, 0.8), 0)} % of the data at z = 0.8, ${f(100 * share(0.1, 0.5), 0)} % at z = 0.5; ` +
+    `price 1% = ${f(100 * share(0.01, 0.8), 1)} % at z = 0.8, ${f(100 * share(0.01, 0.5), 1)} % at z = 0.5.`);
+}
+
 // ---------- Part B ----------
 P('\nArticle 3, Part B: immature years.');
 // random cell model: rows u with cells i in u, shares y_i, observed share p_u, volumes w_u, noise nu_u, row-level covariance R.

@@ -60,8 +60,9 @@ true risk level, against a named rule that uses all the data with the same, know
 (1)~Any rule that uses less than the full data (cohort means, annual totals, a cohort's own years
 only) is the best predictor of a smaller data set, and its extra error is an exact quadratic form in
 the difference between its weights and the best weights. For cohort means the extra error is
-zero when the cohorts are uncorrelated, and also when volume shares move in proportion over time if
-the correlation of the noise is fixed, but under a common shock only when volumes are constant. In
+zero when each cohort's volume is constant over time, and, if the correlation of the noise is fixed, also
+when the cohorts are uncorrelated or their volumes move in proportion; under a common shock neither of the
+last two is enough. In
 examples it ranges from $0.16\%$ to $270\%$ of the full-data error; the example table says where.
 (2)~An immature year belongs in the data as its chain-ladder ultimate, with the noise of a volume
 equal to its exposure times its developed share. This loses nothing against using every cell; entering
@@ -114,10 +115,10 @@ uses the common-shock form throughout.
     only a linear compression of the cells, such as cohort means, annual totals, a cohort's own years
     or group averages, is the best predictor of the compressed data, and loses against the full-data
     predictor exactly a quadratic form in the difference of the weights.
-  \item \emph{When cohort means are enough.} The price of cohort means is zero when the cohorts are
-    uncorrelated and when each cohort's volume is constant over time; with fixed correlation (M2) it is also
-    zero when volumes move in proportion, but under a common shock it is not (Corollary~\ref{cor:free},
-    Remark~\ref{rem:shock}). There is an exact criterion for a given target (Theorem~\ref{thm:price}(iii)),
+  \item \emph{When cohort means are enough.} The price of cohort means is zero when each cohort's volume is
+    constant over time; with fixed correlation (M2) it is also zero when the cohorts are uncorrelated or their
+    volumes move in proportion, but under a common shock, with the usual volume-weighted means, neither
+    is enough (Corollary~\ref{cor:free}, Remark~\ref{rem:shock}). There is an exact criterion for a given target (Theorem~\ref{thm:price}(iii)),
     and examples (Example~\ref{ex:table}) from $0.16\%$ to $270\%$ of the full-data error.
   \item \emph{Immature years.} Entering a year as its chain-ladder ultimate with the noise of volume
     $wp$ loses nothing against using all its cells (Proposition~\ref{prop:cl}); understating
@@ -158,7 +159,9 @@ uncorrelated across periods. Two models for its covariance within a period are u
 Write $x$ for the vector of the $n = JT$ cells and $\Kc = \cov(x)$: its entries are
 $\Kc_{(i,s),(j,t)} = \tau^2\delta_{ij} + \cov(e_{is}, e_{jt})$. Under (S), $\Kc\succ 0$ always; under (M2)
 it needs $\rho\succ 0$ (positive semidefinite $\rho$, enough for the $J\times J$ matrix $K$ of article~1,
-is not enough for the cells: two perfectly correlated cohorts observed in two periods give a singular $\Kc$).
+is not enough for the cells: two perfectly correlated cohorts observed in three periods give a singular $\Kc$: a cell weight vector that sums to zero
+within each cohort and cancels the common noise in each period meets $J+T=5$ linear conditions with $JT=6$ unknowns, so a
+nonzero one exists, and its variance is $0$).
 We assume $\Kc \succ 0$ and write $\one$ for the vector of ones.
 
 The target is the level $\mu_k$ of a cohort $k$. Its covariances with the cells are $\ell_{(j,t)} =
@@ -180,7 +183,7 @@ rules on $A^\top x$ are exactly the unbiased cell rules of the form $Ac$.
 
 \subsection{The best predictor, for any target}
 The best linear unbiased predictor (BLUP; Goldberger 1962) is described by the next lemma, which article~1 proves for the target $\mu_k$ (its BLUP lemma and constant-residual lemma). Section~\ref{sec:immature} needs it for other
-targets, and the proof takes three lines.
+targets, so we prove it here.
 
 \begin{lemma}[Best unbiased weights, any target]\label{lem:blup}
   Let $y$ be a data vector with $\cov(y)=\Sigma\succ 0$ and common mean, $Y$ a target with the same mean, $\ell=\cov(y,Y)$ and
@@ -196,11 +199,14 @@ targets, and the proof takes three lines.
   so $d^*$ is the unique best unbiased linear predictor.
 \end{lemma}
 \begin{proof}
-  $\Sigma b = \one/(\one^\top\Sigma^{-1}\one)$ is constant and $\one^\top b=1$, so $\one^\top d^*=1$ and
-  $\Sigma d^*-\ell=(1-\one^\top\Sigma^{-1}\ell)\Sigma b$ is constant. If $\Sigma d-\ell$ is also constant, $\Sigma(d-d^*)=m\one$, so $d-d^*=m\Sigma^{-1}\one$,
-  and $0=\one^\top(d-d^*)=m\,\one^\top\Sigma^{-1}\one$ gives $m=0$. For $h=d-d^*$ with $\one^\top h=0$,
-  $\err_y(d^*+h)=\err_y(d^*)+2h^\top(\Sigma d^*-\ell)+h^\top\Sigma h$, and the middle term vanishes because
-  $\Sigma d^*-\ell$ is constant.
+  \emph{$d^*$ is unbiased and has a constant residual.} $\one^\top b=1$ and $\Sigma b = \one/(\one^\top\Sigma^{-1}\one)$ is constant.
+  Hence $\one^\top d^*=\one^\top\Sigma^{-1}\ell+(1-\one^\top\Sigma^{-1}\ell)=1$, and
+  $\Sigma d^*-\ell=(1-\one^\top\Sigma^{-1}\ell)\,\Sigma b$ is constant.
+  \emph{Uniqueness.} If $\one^\top d=1$ and $\Sigma d-\ell$ is constant too, then $\Sigma(d-d^*)=m\one$ for a number $m$, so $d-d^*=m\Sigma^{-1}\one$,
+  and $0=\one^\top(d-d^*)=m\,\one^\top\Sigma^{-1}\one$ gives $m=0$, because $\one^\top\Sigma^{-1}\one>0$.
+  \emph{The identity.} Put $h=d-d^*$, so $\one^\top h=0$. Expanding the quadratic,
+  $\err_y(d^*+h)=\err_y(d^*)+2h^\top(\Sigma d^*-\ell)+h^\top\Sigma h$. The middle term is $2c\,\one^\top h=0$, where $c$ is the constant value of
+  $\Sigma d^*-\ell$. Since $\Sigma\succ0$, the last term is positive for $h\ne0$, so $d^*$ is the unique minimizer.
 \end{proof}
 
 We also use the vertex form of article~1, for the error of a blend of two predictors.
@@ -210,7 +216,8 @@ We also use the vertex form of article~1, for the error of a blend of two predic
   $E(z)=E(z^*)+g\,(z-z^*)^2$ for all $z$, with $z^*=\cov(A-B,\,Y-B)/g$.
 \end{lemma}
 \begin{proof}
-  $E(z)=\Var\bigl((B-Y)+z(A-B)\bigr)=E(0)-2z\,\cov(A-B,Y-B)+z^2g$, a quadratic in $z$ with vertex at $z^*$.
+  $E(z)=\Var\bigl((B-Y)+z(A-B)\bigr)=E(0)-2z\,\cov(A-B,Y-B)+z^2g=E(0)-2zgz^*+z^2g$. Completing the square,
+  $E(z)=E(0)-g{z^*}^2+g(z-z^*)^2$, and putting $z=z^*$ shows $E(0)-g{z^*}^2=E(z^*)$.
 \end{proof}
 
 % ===========================================================================
@@ -240,9 +247,12 @@ loses nothing.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
-  (i) $c^\top K_Ac-2c^\top\ell_A+\tau^2=(Ac)^\top\Kc(Ac)-2(Ac)^\top\ell+\tau^2$. (ii) $\one^\top Ac=\one^\top c=1$, so
-  \eqref{eq:pyth} for $y=x$ with $d=Ac$ is the identity; it is zero iff $Ac=d^*$ because $\Kc\succ0$.
-  (iii) Write $g=\Kc Ac^*$. The target covariances $\ell_{(i,t)}=\tau^2\delta_{ik}$ do not depend on $t$, and
+  (i) $\cov(A^\top x)=A^\top\Kc A=K_A$ and $\cov(A^\top x,\mu_k)=A^\top\ell=\ell_A$, so
+  $\err_{A^\top x}(c)=c^\top K_Ac-2c^\top\ell_A+\tau^2=(Ac)^\top\Kc(Ac)-2(Ac)^\top\ell+\tau^2=\err_x(Ac)$.
+  (ii) $\one^\top Ac=\one^\top c=1$, so
+  \eqref{eq:pyth} for $y=x$ with $d=Ac$ is the identity; the quadratic form is zero iff $Ac=d^*$ because $\Kc\succ0$.
+  (iii) \emph{Plan:} both directions use the constant-residual characterization of Lemma~\ref{lem:blup}, once on the cells and once on
+  the means. Write $g=\Kc Ac^*$. The target covariances $\ell_{(i,t)}=\tau^2\delta_{ik}$ do not depend on $t$, and
   $\ell_A=A^\top\ell$ has entries $\tau^2\delta_{ik}$ too, because $\sum_ta_{it}=1$.
   If the price is zero, $Ac^*=d^*$ and $g-\ell=\Kc d^*-\ell$ is constant (Lemma~\ref{lem:blup}); as $\ell$ is constant over each cohort's
   periods, so is $g$. Conversely let $g_{(i,t)}=g_i$ for all $t$. Then $(A^\top g)_i=\sum_ta_{it}g_i=g_i$, and
@@ -268,14 +278,22 @@ of using the means rather than the cells.
       cell variance $a_{jt}\bigl(C_{jj}+\sigma^2/w_{jt}\bigr)$ does not depend on $t$, and, for every $j$ with $C_{ij}\ne0$ for some $i\ne j$,
       the weight $a_{jt}$ does not depend on $t$. In particular it holds when each cohort's volume is constant over time and $a_{jt}=1/T$,
       or when the cohorts' shocks are uncorrelated and the weights are inverse-variance. With volume shares
-      $a_{jt}\propto w_{jt}$ and $C_{ij}\ne 0$, it needs the volume of cohort $j$ to be constant over time.
+      $a_{jt}\propto w_{jt}$ and $C_{ij}\ne 0$, it needs the volume of cohort $j$ to be constant over time; with volume shares and an
+      own shock $C_{jj}>0$, even uncorrelated cohorts need it (then $a_{jt}(C_{jj}+\sigma^2/w_{jt})=(C_{jj}w_{jt}+\sigma^2)/w_{j*}$).
   \end{enumerate}
 \end{corollary}
 \begin{proof}
   If $\Kc A$ is constant over periods, so is $\Kc Ac^*$, and Theorem~\ref{thm:price}(iii) gives the price zero; the targets are arbitrary.
-  (a) By (M2), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+\rho_{ij}\sigma_{is}\sigma_{js}a_{js}$, and for inverse-variance weights
-  $a_{js}\sigma_{js}^2=v_j:=\bigl(\sum_t\sigma_{jt}^{-2}\bigr)^{-1}$, so the entry is $\tau^2\delta_{ij}+\rho_{ij}v_j\,\sigma_{is}/\sigma_{js}$.
-  (b) By (S), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+a_{js}\bigl(C_{ij}+\delta_{ij}\sigma^2/w_{js}\bigr)$; read off $i=j$ and $i\ne j$.
+  For the two models, compute the entries: $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
+  contributes $\tau^2\delta_{ij}\sum_ta_{jt}=\tau^2\delta_{ij}$, the same in every period; the noise contributes only through $t=s$, because the noise is
+  uncorrelated across periods.
+  (a) By (M2), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+\rho_{ij}\sigma_{is}\sigma_{js}a_{js}$. Inverse-variance weights are
+  $a_{js}=v_j\sigma_{js}^{-2}$ with $v_j=\bigl(\sum_t\sigma_{jt}^{-2}\bigr)^{-1}>0$, so the entry is $\tau^2\delta_{ij}+\rho_{ij}v_j\,\sigma_{is}/\sigma_{js}$.
+  For $i=j$ it is $\tau^2+v_j$ in every period; for $i\ne j$ it is constant in $s$ exactly when $\rho_{ij}=0$ or $\sigma_{is}/\sigma_{js}$ is.
+  (b) By (S), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+a_{js}\bigl(C_{ij}+\delta_{ij}\sigma^2/w_{js}\bigr)$. For $i=j$ this is constant in $s$ exactly when
+  $a_{js}(C_{jj}+\sigma^2/w_{js})$ is; for $i\ne j$ exactly when $C_{ij}=0$ or $a_{js}$ is. With constant volumes and $a_{jt}=1/T$ both hold;
+  with $C_{ij}=0$ for $i\ne j$ and $a_{js}\propto(C_{jj}+\sigma^2/w_{js})^{-1}$ the first holds and the second is void; with $a_{jt}=w_{jt}/w_{j*}$ and $C_{ij}\ne0$
+  the second says that $w_{jt}$ does not depend on $t$.
 \end{proof}
 
 \begin{remark}[Which noise model: proportional volumes are not enough under a common shock]\label{rem:shock}
@@ -283,8 +301,10 @@ of using the means rather than the cells.
   volumes of all cohorts move together, every period has the same share in every cohort, so the cohort means carry a period's noise to
   all cohorts in the same proportion and nothing is lost. Under (S) the shared part $C_{ij}$ does not fall with volume at all, while a cohort's own variance $C_{jj}+\sigma^2/w_{jt}$ falls less than in proportion to its volume;
   volume shares, which weight a period by $w_{jt}$, cannot be the right weights for both (Corollary~\ref{cor:free}(b)), and the cell predictor can use the difference.
-  With proportional but changing volumes it therefore beats the cohort means under (S)
-  and not under (M2) (Example~\ref{ex:table}, row~3). Constant volumes are lossless under both (row~4). The
+  With proportional but changing volumes the condition of Corollary~\ref{cor:free} therefore holds under (M2) and fails under (S), and
+  in Example~\ref{ex:table}, row~3, the cell predictor does beat the cohort means under (S) and not under (M2). The same holds for
+  uncorrelated cohorts that carry an own shock $C_{jj}>0$: with volume-weighted means and changing volumes they lose under (S)
+  (in row~1 with $C=0.3\,I$, $3.99\%$). Constant volumes are lossless under both (row~4). The
   conditions of Corollary~\ref{cor:free} are sufficient; we do not claim that they are necessary for every target, and
   Theorem~\ref{thm:price}(iii) is the exact test for a given target.
 \end{remark}
@@ -313,10 +333,10 @@ of using the means rather than the cells.
   \end{tabular}
   \end{center}
   In the (M2) panel with $\rho=0$ every entry is $0$ (the cohorts are uncorrelated). Reading the price as a typical error:
-  $19.78\%$ is $9.5\%$ more typical error, $152\%$ is $59\%$ more, $0.91\%$ is $0.5\%$ more. The pattern of Corollary~\ref{cor:free} is visible:
+  $19.78\%$ is $9.4\%$ more typical error, $152\%$ is $59\%$ more, $0.91\%$ is $0.5\%$ more. The pattern of Corollary~\ref{cor:free} is visible:
   rows 3 and 4 differ only under (S); row~5, one cohort growing $20\%$ a year against a flat one, is cheap unless the correlation is strong; row~1
   and~2, where the two cohorts' volume shares cross, are expensive as soon as $\rho\ge0.6$. The table is for the target cohort~1; for the other
-  cohort the price differs, except in the symmetric rows 1, 2 and 6. Every entry also satisfies the test of Theorem~\ref{thm:price}(iii) (zero price exactly when
+  cohort the price can differ, but not in the symmetric rows 1, 2 and 6 (exchange the cohorts and reverse the periods). Every entry also satisfies the test of Theorem~\ref{thm:price}(iii) (zero price exactly when
   $\Kc Ac^*$ is constant over each cohort's periods).
 \end{example}
 
@@ -348,6 +368,16 @@ matrix), group averages, and exponential smoothing of a cohort's own years with 
 one. Each is the best predictor of its smaller data set, and its price against the full-data predictor is $(Ac^*-d^*)^\top\Kc(Ac^*-d^*)$.
 The price of one restricted rule against another is the difference of their prices, because both are measured from the same $d^*$.
 
+\paragraph{A price in data.}
+A second yardstick is data. For one cohort with a B\"uhlmann--Straub rate of factor $z=\tau^2/(\tau^2+v)$, the error is $\tau^2v/(\tau^2+v)$,
+$v$ the noise variance of the cohort's estimate. Keeping a share $1-f$ of its volume multiplies $v$ by $x=1/(1-f)$ and the error by
+$x/(z+(1-z)x)$; setting this ratio to $1+r$ and solving gives
+\[
+  f=\frac{r}{(1+r)\,z}\qquad(\text{when }r< z(1+r)).
+\]
+So a price of $r=10\%$ is the error of discarding $11\%$ of the cohort's data at $z=0.8$ and $18\%$ at $z=0.5$; a price of $1\%$ is
+about $1\%$ to $2\%$ of the data. This is a yardstick for size, not a statement that the two rules are related by a loss of data.
+
 \paragraph{What the price is for.}
 It is the error in predicting one cohort's level, so it differs between cohorts (the table is for cohort~1), and it is an
 average over the distribution of the data, not a statement about one year's outcome.
@@ -370,7 +400,8 @@ cell $i \in u$, its claims over $w_uy_i$, is
   r_i = L_u + e_i, \qquad \mathrm E\,L_u = \mu, \qquad \Var e_i = \frac{\nu_u}{w_uy_i},
 \]
 where the row levels $L = (L_u)$ have a covariance matrix $R \succeq 0$ and the cell noises $e_i$ are
-uncorrelated with each other and with $L$ (a variance proportional to the claims carried). This is the common-shock form (S):
+uncorrelated with each other and with $L$ (the claims of a cell have a variance proportional to their expected amount, so its loss ratio
+has a variance inversely proportional to the volume $w_uy_i$ it carries). This is the common-shock form (S):
 whatever correlates rows, such as the cohort effects of Section~\ref{sec:setting} and a noise shared across
 cohorts in the same year, lives in $R$ and does not shrink with volume, while the independent cell noise falls with the volume carried.
 Fixed-correlation noise (M2), whose covariance between rows falls with volume, is not of this form and the results of this section
@@ -409,13 +440,19 @@ row level whose independent noise has the variance of a row of volume $w_up_u$.
 \end{proposition}
 \begin{proof}
   \emph{Plan.} The compression $\Gamma$ has $\Sigma\Gamma$ constant over the cells of each row, the condition of Corollary~\ref{cor:free} transplanted to rows, so that
-  the best use of the ultimates is the best use of the cells. Since $\sum_{i \in u}y_i/p_u = 1$, $\Gamma^\top H = I$ with $H_{iu} = [i \in u]$. Now $\Sigma = HRH^\top + \diag(n_i)$,
-  $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so $(\Sigma\Gamma a)_i = (Ra)_{u(i)} + n_iy_ia_{u(i)}/p_{u(i)} = (K_xa)_{u(i)}$,
-  that is $\Sigma\Gamma = HK_x$, and $\Gamma^\top\Sigma\Gamma = K_x$. Also $\ell = H\ell_x$. (i) $\err_r(\Gamma a) = a^\top\Gamma^\top\Sigma\Gamma a - 2a^\top\Gamma^\top\ell + \Var Y$, and $\Gamma^\top\ell = \Gamma^\top H\ell_x = \ell_x$;
-  the loss is \eqref{eq:pyth} for $d = \Gamma a$, since $\sum_i(\Gamma a)_i = \sum_ua_u$. (ii) Let $a^*$ have $\sum_ua^*_u = 1$ and
-  $K_xa^* - \ell_x = m\one$ (Lemma~\ref{lem:blup}). Then $\sum_i(\Gamma a^*)_i = 1$ and
-  $\Sigma\Gamma a^* - \ell = H(K_xa^* - \ell_x) = m\one$ is constant, so $\Gamma a^* = d^*$ by Lemma~\ref{lem:blup}.
-  The last identity is \eqref{eq:pyth} for $K_x$ and $\ell_x$.
+  the best use of the ultimates is the best use of the cells.
+  \emph{Step 1: two identities.} Let $H$ be the cells-by-rows indicator, $H_{iu} = [i \in u]$, and $u(i)$ the row of cell $i$. Since $\sum_{i \in u}y_i/p_u = 1$,
+  $\Gamma^\top H = I$. The cell covariance is $\Sigma = HRH^\top + \diag(n_i)$ with $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so
+  \[
+    (\Sigma\Gamma a)_i = (RH^\top\Gamma a)_{u(i)} + n_i\,\frac{y_ia_{u(i)}}{p_{u(i)}} = (Ra)_{u(i)} + \frac{\nu_{u(i)}}{w_{u(i)}p_{u(i)}}\,a_{u(i)} = (K_xa)_{u(i)} ,
+  \]
+  that is $\Sigma\Gamma = HK_x$, and hence $\Gamma^\top\Sigma\Gamma = \Gamma^\top HK_x = K_x$. By assumption $\ell_i$ depends on $i$ through $u(i)$ only, so $\ell = H\ell_x$ and
+  $\Gamma^\top\ell = \ell_x$.
+  \emph{Step 2: (i).} $\err_r(\Gamma a) = a^\top\Gamma^\top\Sigma\Gamma a - 2a^\top\Gamma^\top\ell + \Var Y = a^\top K_xa - 2a^\top\ell_x + \Var Y$. Since
+  $\sum_i(\Gamma a)_i = \sum_ua_u$, the weights $\Gamma a$ are unbiased when $\sum_ua_u=1$, and the loss is \eqref{eq:pyth} for $d = \Gamma a$.
+  \emph{Step 3: (ii).} By Lemma~\ref{lem:blup} for the ultimates, $\sum_ua^*_u = 1$ and $K_xa^* - \ell_x = m\one$ for a number $m$. Then $\sum_i(\Gamma a^*)_i = 1$ and
+  $\Sigma\Gamma a^* - \ell = H(K_xa^* - \ell_x) = mH\one = m\one$ is constant, so $\Gamma a^* = d^*$ by the uniqueness part of Lemma~\ref{lem:blup}.
+  Finally, by (i) and \eqref{eq:pyth} for the ultimates, $\err_r(\Gamma a)=\err_r(\Gamma a^*)+(a-a^*)^\top K_x(a-a^*)$, and $\err_r(\Gamma a^*)=\err_r(d^*)$.
 \end{proof}
 
 Part (ii) says what to do: enter an immature year as its chain-ladder ultimate, as an observation of the
@@ -455,12 +492,22 @@ $(0.4242,\,0.3636,\,0.2121)$; treating the young years as mature gives equal wei
   \end{enumerate}
 \end{proposition}
 \begin{proof}
-  (i) $\hat U^{\mathrm{BF}} - \mu_j = p(\hat U - \mu_j) - (1 - p)(\mu_j - \mu)$, and $\cov(\mu_j - \mu, \mu_j) = \tau^2$.
-  (ii) The best blend of $\hat U$ and $\mu$ has the factor $z^* = \tau^2/(\tau^2 + v)$ by Lemma~\ref{lem:vertex} with
-  $A = \hat U$, $B = \mu$ and $Y = \mu_j$. Blending $\hat U^{\mathrm{BF}}$ with $\mu$ by the factor
-  $\tilde z = \tau^2/(\tau^2 + V_{\mathrm{BF}})$ gives $\tilde zp\,\hat U + (1 - \tilde zp)\mu$, a blend of $\hat U$ and $\mu$ with factor $p\tilde z$;
-  subtract and expand, using $\tau^2 + V_{\mathrm{BF}} - p(\tau^2 + v) = (1 - p)\bigl((2 - p)\tau^2 - pv\bigr)$.
-  The excess is the vertex form of Lemma~\ref{lem:vertex}, $g = \Var(\hat U - \mu) = \tau^2 + v$. (iii) is immediate.
+  (i) $\hat U^{\mathrm{BF}} - \mu_j = p(\hat U - \mu_j) - (1 - p)(\mu_j - \mu) = p\,e-(1-p)(\mu_j-\mu)$. Since $e$ is uncorrelated with $\mu_j$ and
+  $\Var(\mu_j-\mu)=\cov(\mu_j - \mu, \mu_j) = \tau^2$, the covariance with $\mu_j$ is $-(1-p)\tau^2$ and the variance is $p^2v+(1-p)^2\tau^2$
+  (the cross term vanishes).
+  (ii) \emph{The best weight.} Lemma~\ref{lem:vertex} with $A = \hat U$, $B = \mu$ and $Y = \mu_j$ has $g=\Var(\hat U-\mu)=\tau^2+v$ and
+  $\cov(\hat U-\mu,\mu_j-\mu)=\tau^2$, so $z^* = \tau^2/(\tau^2 + v)$.
+  \emph{The double shrinkage.} Blending $\hat U^{\mathrm{BF}}$ with $\mu$ by the factor $\tilde z = \tau^2/(\tau^2 + V_{\mathrm{BF}})$ gives
+  $\tilde z\bigl(p\hat U+(1-p)\mu\bigr) + (1 - \tilde z)\mu=p\tilde z\,\hat U + (1 - p\tilde z)\mu$, a blend of $\hat U$ and $\mu$ with factor $p\tilde z$. Then
+  \[
+    z^*-p\tilde z=\frac{\tau^2\bigl[(\tau^2+V_{\mathrm{BF}})-p(\tau^2+v)\bigr]}{(\tau^2+v)(\tau^2+V_{\mathrm{BF}})},\qquad
+    (\tau^2+V_{\mathrm{BF}})-p(\tau^2+v)=(1-p)\bigl((2-p)\tau^2-pv\bigr),
+  \]
+  the second by inserting $V_{\mathrm{BF}}=p^2v+(1-p)^2\tau^2$: the $v$ terms give $p^2v-pv=-(1-p)pv$ and the $\tau^2$ terms give
+  $\tau^2\bigl(1-p+(1-p)^2\bigr)=(1-p)(2-p)\tau^2$. For $p<1$ the sign is that of $(2-p)\tau^2-pv$.
+  \emph{The excess.} By Lemma~\ref{lem:vertex}, the blend with factor $p\tilde z$ has the error of the best blend plus $g(p\tilde z-z^*)^2$, with $g=\tau^2+v$.
+  (iii) The map $\hat U\mapsto p\hat U+(1-p)\mu$ is invertible for $p>0$, so a predictor linear in $\hat U^{\mathrm{BF}}$ is a predictor linear in $\hat U$ and
+  conversely; with the moments of $\hat U^{\mathrm{BF}}$ computed correctly (part (i)), the best of the one is the best of the other.
 \end{proof}
 
 The first factor $p$ is the prior's own shrinkage: Bornhuetter--Ferguson already moves the data towards $\mu$ in proportion to what is undeveloped,
@@ -492,14 +539,27 @@ be row $u$'s realized ultimate loss ratio; the cells to come follow the same mod
   uncorrelated with $r$ and $L$, $\Var F = (1 - p_u)\nu_u/w_u$. For $p_u < 1$, the unbiased weights for $Y_u$ are
   $c + (1 - p_u)d$ with $\sum_id_i = 1$, and the error of $(c + (1 - p_u)d)^\top r - Y_u = (1 - p_u)(d^\top r - L_u) - F$ is
   $(1 - p_u)^2\err_{L_u}(d) + \Var F$; minimize over $d$ ($p_u = 1$ is trivial).
-  (ii) \emph{Plan:} write the best weights on the ultimates (Proposition~\ref{prop:cl}(ii)) as $a+Z(e_u-a)$ and check the constant-residual condition of Lemma~\ref{lem:blup}.
-  Work with the ultimates, covariance $K_x$ and $\ell_x = Re_u$; then $K_xe_u = \ell_x + \delta_ue_u$.
-  The weights $a$ satisfy $K_xa - \ell_x = \lambda\one + \alpha e_u$ (Lemma~\ref{lem:blup} on the other rows; the row $u$ has no weight, so its residual is free).
-  With $E = m - L_u$ (variance $V$), $\cov(E,\hat U_u)=\cov(E,L_u+\bar e_u)=\cov(m,L_u)-\Var L_u=\lambda+\alpha$ by the row-$u$ entry,
-  and $\cov(E,m)=\lambda$ by the other rows (the weights sum to one), so $V=\Var E=\cov(E,m)-\cov(E,L_u)=\lambda-(\lambda+\alpha)$, that is $\alpha=-V$;
-  and $\Var(\hat U_u-m)=\Var(L_u-m)+\delta_u=V+\delta_u$, because $\bar e_u$ is uncorrelated with the rest. Then
-  $K_x\bigl(a + Z(e_u-a)\bigr) - \ell_x = (1-Z)\lambda\one + \bigl(Z(V+\delta_u) - V\bigr)e_u = (1-Z)\lambda\one$ is constant, and $a+Z(e_u-a)$ sums to one,
-  so it is $a^*$ by Lemma~\ref{lem:blup}. (iii) By \eqref{eq:pyth} $a$ loses $Z^2(V + \delta_u) = V^2/(V + \delta_u)$ on $L_u$; scale by (i).
+  (ii) \emph{Plan.} By Proposition~\ref{prop:cl}(ii) (the target $L_u$ has $\ell_i$ depending on the row only) the best predictor of $L_u$ from the cells is the
+  best one from the ultimates, so we work with the ultimates: covariance $K_x$, and $\ell_x=\cov(\hat U,L_u)=Re_u$, with $e_u$ the unit vector of row $u$.
+  The candidate is the one-step credibility update of $m$ by $\hat U_u$: by Lemma~\ref{lem:vertex} with $A=\hat U_u$, $B=m$, $Y=L_u$, the best blend of
+  $\hat U_u$ and $m$ has the factor $\cov(\hat U_u-m,L_u-m)/\Var(\hat U_u-m)$, which Step~1 shows is $Z$. Step~2 shows that the update is best among
+  \emph{all} unbiased weights on the ultimates, by the constant-residual test of Lemma~\ref{lem:blup}.
+  \emph{Step 1: covariances of the prior's error.} Put $E=m-L_u$, so $V=\Var E$. For every row $v$, $\cov(E,\hat U_v)=(K_xa)_v-(\ell_x)_v$. The
+  weights $a$ are best on the rows other than $u$, so by Lemma~\ref{lem:blup} there $(K_xa-\ell_x)_v=\lambda$, one number; in row $u$ the value is
+  free, so $K_xa-\ell_x=\lambda\one+\alpha e_u$ for some $\alpha$. Now $\cov(E,m)=\sum_va_v\cov(E,\hat U_v)=\lambda$, because $a$ sums to one and
+  $a_u=0$; and $\cov(E,L_u)=\cov(E,\hat U_u)-\cov(E,\bar e_u)=\lambda+\alpha$, because $\bar e_u$ is uncorrelated with $L_u$ and with the other rows'
+  ultimates. Hence $V=\cov(E,m)-\cov(E,L_u)=-\alpha$. Also $\hat U_u-m=\bar e_u-E$, so $\Var(\hat U_u-m)=V+\delta_u$ and
+  $\cov(\hat U_u-m,L_u-m)=\cov(\bar e_u-E,-E)=V$: the factor of the plan is $V/(V+\delta_u)=Z$.
+  \emph{Step 2: the constant residual.} $K_xe_u=Re_u+\delta_ue_u=\ell_x+\delta_ue_u$. Therefore
+  \[
+    K_x\bigl((1-Z)a+Ze_u\bigr)-\ell_x=(1-Z)(\lambda\one-Ve_u)+Z\delta_ue_u=(1-Z)\lambda\one+\bigl(Z(V+\delta_u)-V\bigr)e_u=(1-Z)\lambda\one,
+  \]
+  which is constant, and $(1-Z)a+Ze_u$ sums to one. By Lemma~\ref{lem:blup} these are the best weights, and the predictor is
+  $(1-Z)m+Z\hat U_u=m+Z(\hat U_u-m)$. Inserting it in (i) gives $p_u\hat U_u+(1-p_u)\bigl(m+Z(\hat U_u-m)\bigr)
+  =Z\hat U_u+(1-Z)\bigl(p_u\hat U_u+(1-p_u)m\bigr)$ (compare the coefficients of $\hat U_u$: $p_u+(1-p_u)Z=Z+(1-Z)p_u$).
+  (iii) Plain Bornhuetter--Ferguson is the predictor of (i) with $m$, that is the weights $a$, in place of $\hat L_u$. By \eqref{eq:pyth} for the ultimates, $a$ loses
+  against $a^*=(1-Z)a+Ze_u$ the amount $(a-a^*)^\top K_x(a-a^*)=Z^2(e_u-a)^\top K_x(e_u-a)=Z^2\Var(\hat U_u-m)=Z^2(V+\delta_u)=V^2/(V+\delta_u)$ on $L_u$;
+  by (i) the loss on $Y_u$ is this times $(1-p_u)^2$.
 \end{proof}
 
 So the running year's reported claims enter twice without double counting: once as a known amount, once, at volume
@@ -523,7 +583,8 @@ so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = X_{jt}f_t$, $X_{j
   \]
 \end{proposition}
 \begin{proof}
-  $\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
+  By independence, $\mathrm E[X_{jt}X_{kt}f_t^2]=\mathrm EX_{jt}\,\mathrm EX_{kt}\,\mathrm Ef_t^2$ and $\mathrm E[X_{jt}f_t]=\mathrm EX_{jt}\,\mathrm Ef_t$, so
+  $\cov(\hat L_{jt},\hat L_{kt})=\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
   = \mathrm EX_{jt}\,\mathrm EX_{kt}\bigl(\mathrm Ef_t^2 - (\mathrm Ef_t)^2\bigr)$.
 \end{proof}
 
@@ -535,8 +596,8 @@ on higher moments of the claims; we do not treat that case.
 \section{Conclusion}\label{sec:conclusion}
 
 Using less than all the data has an exact price, Theorem~\ref{thm:price}, for every compression, and for cohort means the price is
-zero or positive according to a test on one vector. What the noise model decides is whether proportional volumes suffice:
-they do under fixed correlation and do not under a common shock. An immature year enters a pricing predictor as its chain-ladder ultimate
+zero or positive according to a test on one vector. What the noise model decides is whether proportional volumes, or uncorrelated cohorts, suffice for volume-weighted means:
+they do under fixed correlation and do not under a common shock; constant volumes suffice under both. An immature year enters a pricing predictor as its chain-ladder ultimate
 with noise at volume $w\,p$, without loss; the Bornhuetter--Ferguson form is the right predictor of the year's own ultimate, not
 an observation of its level.
 
