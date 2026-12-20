@@ -1621,6 +1621,35 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $Ad^*_K = d^*$ since $\bar K \succ 0$; then Theorem~\ref{thm:cohortMeans_test}.
 \end{proof}
 
+\begin{theorem}[Free for every target only under the condition]\label{thm:cohortMeans_forall}
+  \lean{Credibility.Core.mul_eq_of_blup_eq_mulVec_blup_aggregate,
+        Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff,
+        Credibility.Model.cellCov_mul_aggMat_const_iff,
+        Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff}
+  \leanok
+  \uses{thm:cohortMeans_test}
+  For any $\bar K \succ 0$, weights summing to one in each cohort and $\tau^2 \ne 0$: $Ac^*_k = d^*_k$
+  for \emph{every} target $\mu_k$ iff $\bar KA$ is constant over each cohort's periods. In the thesis's
+  model this holds iff $\sigma_{it}\sigma_{js} = \sigma_{is}\sigma_{jt}$ whenever $\rho_{ij} \ne 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, lem:cellCov_aggregate, lem:cellCov_mul_aggMat}
+  If $Ac^*_k = d^*_k$, the cells' first-order condition gives $\bar KAc^*_k = B(\tau^2e_k + \delta_k1)$,
+  and applying $A^T$ ($A^TB = I$) shows this is $B(A^T\bar KA)c^*_k$. The $c^*_k = M^{-1}(\tau^2e_k + \delta_k1)$,
+  $M = A^T\bar KA$, span: summing $1^Tc^*_k = 1$ gives $m = (\tau^2 + \sum_k\delta_k)\,1^TM^{-1}1$, so
+  $\tau^2 + \sum_k\delta_k \ne 0$. Hence $\bar KA = B(A^T\bar KA)$. The converse is Theorem~\ref{thm:cohortMeans_test};
+  the model's case reads the entries of Lemma~\ref{lem:cellCov_mul_aggMat}.
+\end{proof}
+
+\begin{remark}[Finding 120: one target is not enough]\label{rem:cohortMeans_forall}
+  With two cohorts of two periods, $a_{jt} = 1/2$, $\tau^2 = 1/8$ and
+  $\bar K = \begin{psmallmatrix}2&0&0&0\\0&1&1/2&1/2\\0&1/2&2&0\\0&1/2&0&2\end{psmallmatrix}$, the price is zero for
+  target $\mu_2$ ($c^* = (1/2, 1/2)$, $\bar KAc^* = (1/2, 1/2, 5/8, 5/8)$) but positive for $\mu_1$, and $\bar KA$ is not constant
+  over cohort 1's periods. Its noise $\bar K - \tau^2BB^T \succ 0$ is correlated across periods, outside the thesis's model; there,
+  with two correlated cohorts, one target already forces the condition (hand argument in Finding~120).
+\end{remark}
+
 \begin{theorem}[Cohort means lose nothing when the noise keeps its shape]\label{thm:cohortMeans_lossless}
   \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight,
         Credibility.Model.predMse_blupWeight_eq_cells}
@@ -1644,8 +1673,8 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Theorem~\ref{thm:cohortMeans_lossless} the price is positive in the examples computed: crossing
   shares $w = (1, 4; 4, 1)$ cost $3\%$, $20\%$, $152\%$ of the cells' error at $\rho = 0.3, 0.6, 0.9$;
   a cohort growing $20\%$ a year against a flat one over five years costs under $1\%$ at
-  $\rho \le 0.6$. For one target the converse is exact: Corollary~\ref{cor:cohortMeans_price_zero}.
-  Open: the price with fitted moments.
+  $\rho \le 0.6$. For one target the converse is exact: Corollary~\ref{cor:cohortMeans_price_zero}; for every target, the condition
+  itself is necessary (Theorem~\ref{thm:cohortMeans_forall}, Finding 120). Open: the price with fitted moments.
 \end{remark}
 
 \begin{remark}[Finding 89: estimated ultimates as pricing data]\label{rem:ultimates_pricing}

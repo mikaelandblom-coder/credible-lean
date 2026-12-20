@@ -94,18 +94,20 @@ $\tau^2$. Only these second moments are assumed.
 \begin{theorem}[When cohort means are free under a common shock]\label{thm:Shock_cohortMeans_free}
   \lean{Credibility.Shock.cellCov_mul_cohortAgg_apply, Credibility.Shock.cellCov_mul_cohortAgg_const_iff,
         Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight,
-        Credibility.Shock.predMse_blupWeight_eq_cells}
+        Credibility.Shock.predMse_blupWeight_eq_cells,
+        Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff}
   \leanok
   \uses{lem:Shock_cellCov}
   For weights summing to one in each cohort,
   $(\bar KA)_{(i,s),j} = \tau^2\delta_{ij} + a_{js}(C_{ij} + \delta_{ij}s_j^2/w_{js})$. It is
   constant over periods iff every $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is constant in $t$, and $a_{jt}$ is
   constant in $t$ whenever $C_{ij} \ne 0$ for some $i \ne j$. Then the best predictor of every
-  $\mu_k$ from the cells is the best one on the cohort means, lifted, with the same error.
+  $\mu_k$ from the cells is the best one on the cohort means, lifted, with the same error; and only
+  then, if this is to hold for every $\mu_k$ (Finding~120).
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:cohortMeans_test, lem:cellCov_aggregate, thm:Shock_K, lem:Core_blupWeight_eq_blup}
+  \uses{thm:cohortMeans_test, thm:cohortMeans_forall, lem:cellCov_aggregate, thm:Shock_K, lem:Core_blupWeight_eq_blup}
   The entry: the noise enters only through $t = s$, and $\sum_t a_{jt} = 1$. Then
   Theorem~\ref{thm:cohortMeans_test} with Lemma~\ref{lem:Shock_cellCov}.
 \end{proof}

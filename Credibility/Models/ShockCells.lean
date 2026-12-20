@@ -13,6 +13,8 @@ covariance `Shock.K a` (`cohortAgg_transpose_mul_cellCov_mul_cohortAgg`).
   cell variance `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ)` is, and `aⱼₜ` is whenever some `Cᵢⱼ ≠ 0`, `i ≠ j`.
 * `blup_cells_eq_cohortAgg_mulVec_blupWeight`, `predMse_blupWeight_eq_cells`: then the best
   predictor on the cohort means is the best one from the cells (`Core.blup_cells_eq_cohortAgg_mulVec`).
+* `blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`: and only then, if it is to hold for every
+  target (Finding 120).
 
 With volume shares `aⱼₜ = wⱼₜ/wⱼ*` the conditions need constant volumes as soon as `Cⱼⱼ > 0`:
 proportional volumes, enough under the thesis's model (`Model.blup_cells_eq_aggMat_mulVec_blupWeight`),
@@ -134,6 +136,24 @@ theorem blup_cells_eq_cohortAgg_mulVec_blupWeight [Nonempty T] {a : J → T → 
   rw [Core.blupWeight_eq_blup (M.K_posDef ha), ← M.cohortAgg_transpose_mul_cellCov_mul_cohortAgg]
   exact Core.blup_cells_eq_cohortAgg_mulVec M.cellCov_posDef ha
     ((M.cellCov_mul_cohortAgg_const_iff ha).2 ⟨hvar, hshare⟩) M.τ2 k
+
+/-- **Under a common shock, cohort means lose nothing for every target iff the weighted cell
+variances are flat** (Finding 120): the best predictor of every `μₖ` from the cells is the best
+one on the cohort means, lifted, iff the conditions of `cellCov_mul_cohortAgg_const_iff` hold
+(`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`). -/
+theorem blup_cells_eq_cohortAgg_mulVec_blupWeight_iff [Nonempty T] [Nonempty J] {a : J → T → ℝ}
+    (ha : ∀ j, ∑ t, a j t = 1) :
+    (∀ k, Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (Core.cohortTarget M.τ2 k) 1
+        = Core.cohortAgg a *ᵥ Core.blupWeight (M.K a) (M.τ2 • 1) k)
+      ↔ (∀ j t s, a j t * (M.C j j + M.s2 j / M.w j t) = a j s * (M.C j j + M.s2 j / M.w j s))
+        ∧ ∀ i j, i ≠ j → M.C i j ≠ 0 → ∀ t s, a j t = a j s := by
+  have e : ∀ k, Core.blupWeight (M.K a) (M.τ2 • 1) k
+      = Core.blup ((Core.cohortAgg a)ᵀ * M.cellCov * Core.cohortAgg a)
+          (replicateCol Unit (1 : J → ℝ)) ((M.τ2 • (1 : Matrix J J ℝ)) k) 1 := fun k => by
+    rw [Core.blupWeight_eq_blup (M.K_posDef ha), M.cohortAgg_transpose_mul_cellCov_mul_cohortAgg]
+  simp only [e]
+  rw [Core.blup_cells_eq_cohortAgg_mulVec_forall_iff M.cellCov_posDef ha M.τ2_pos.ne',
+    M.cellCov_mul_cohortAgg_const_iff ha]
 
 /-- …so then the best predictor on the cohort means has the error of the best one from the
 cells. -/

@@ -28,11 +28,118 @@ indicator, as do the target covariances `τ²δⱼₖ` and the design `1`.
   over each cohort's periods; `Core.blup_cells_eq_cohortAgg_mulVec` the sufficient condition for
   every target (`K̄A` constant over periods). `predMse_blupWeight_eq_cells_iff` is the test for
   the thesis's model, stated as a price. The common-shock model is `Models/ShockCells.lean`.
+* The converse for every target (Finding 120): `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`
+  (any aggregation with `AᵀB = 1`), `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`: lossless for
+  every `μₖ` iff `K̄A` is constant over periods; for the thesis's model
+  `blup_cells_eq_aggMat_mulVec_blupWeight_iff` (iff `σᵢₜ/σⱼₜ` is flat for correlated pairs,
+  `cellCov_mul_aggMat_const_iff`). One target is not enough in general (Finding 120).
 -/
 
 open Finset Matrix
 
 namespace Credibility.Core
+
+/-! ### Lossless for every target: the converse
+
+For any `K̄ ≻ 0`: if aggregation loses nothing for every target level, the covariance `KA` lies in
+the range of `B`. -/
+
+section Converse
+
+variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
+
+/-- **Lossless for every target forces `KA = B(AᵀKA)`** (Finding 120). Take aggregated data `Aᵀx`
+with `AᵀB = 1` and one common mean `1 = B1`, and targets with covariances `ℓₖ = B(τ²eₖ)`,
+`τ² ≠ 0` (a cohort level `μₖ`: cells `B`, cohort means `A`). If the best predictor from `x` is
+the lifted best one from `Aᵀx` for *every* `k`, then `KA` lies in the range of `B`, the hypothesis
+of the lifting lemma `blup_eq_mulVec_blup_aggregate`. Proof: `KAcₖ = BMcₖ` (`M = AᵀKA`) for
+each best aggregated `cₖ`, and the `cₖ = M⁻¹(τ²eₖ + δₖ1)` span, since summing their
+unbiasedness constraints gives `|m| = (τ² + Σδₖ)·1ᵀM⁻¹1`. -/
+theorem mul_eq_of_blup_eq_mulVec_blup_aggregate [Nonempty m] {K : Matrix n n ℝ} (hK : K.PosDef) {A B : Matrix n m ℝ}
+    (hAB : Aᵀ * B = 1) (hB : B *ᵥ 1 = 1) {τ2 : ℝ} (hτ : τ2 ≠ 0)
+    (h : ∀ k, blup K (replicateCol Unit (1 : n → ℝ)) (B *ᵥ (τ2 • (1 : Matrix m m ℝ)) k) 1
+      = A *ᵥ blup (Aᵀ * K * A) (replicateCol Unit (1 : m → ℝ)) ((τ2 • (1 : Matrix m m ℝ)) k) 1) :
+    K * A = B * (Aᵀ * K * A) := by
+  have hn : Nonempty n := by
+    by_contra hne
+    rw [not_nonempty_iff] at hne
+    have := congrFun (congrFun hAB (Classical.arbitrary m)) (Classical.arbitrary m)
+    simp [Matrix.mul_apply] at this
+  have hA : Function.Injective A.mulVec := by
+    intro u w huw
+    have e : ∀ x, x = (Aᵀ * B)ᵀ *ᵥ x := fun x => by rw [hAB, transpose_one, one_mulVec]
+    rw [e u, e w, transpose_mul, transpose_transpose, ← mulVec_mulVec, ← mulVec_mulVec, huw]
+  set M := Aᵀ * K * A with hMdef
+  have hM : M.PosDef := by
+    simpa [conjTranspose_eq_transpose_of_trivial] using hK.conjTranspose_mul_mul_same hA
+  have hMu : IsUnit M.det := isUnit_iff_ne_zero.2 hM.det_pos.ne'
+  set e : m → m → ℝ := fun k => (τ2 • (1 : Matrix m m ℝ)) k with he
+  set c : m → m → ℝ := fun k => blup M (replicateCol Unit (1 : m → ℝ)) (e k) 1 with hc
+  have hcol : ∀ {p : Type _} [Fintype p] (γ : Unit → ℝ),
+      replicateCol Unit (1 : p → ℝ) *ᵥ γ = γ () • (1 : p → ℝ) := by
+    intro p _ γ; funext i; simp [mulVec, dotProduct, replicateCol]
+  -- the cells' first-order condition, with `d* = Ac*`: `KAcₖ = B(τ²eₖ + δₖ1)`
+  have hfoc : ∀ k, ∃ δ : ℝ, K *ᵥ (A *ᵥ c k) = B *ᵥ (e k + δ • 1) := by
+    intro k
+    obtain ⟨γ, hγ⟩ : ∃ γ : Unit → ℝ, K *ᵥ blup K (replicateCol Unit (1 : n → ℝ)) (B *ᵥ e k) 1
+        - B *ᵥ e k = replicateCol Unit (1 : n → ℝ) *ᵥ γ := ⟨_, mulVec_blup hK _ _ _⟩
+    refine ⟨γ (), ?_⟩
+    rw [h k, hcol, ← hB, ← mulVec_smul] at hγ
+    rw [mulVec_add, ← hγ, add_sub_cancel]
+  choose δ hδ using hfoc
+  -- applying `Aᵀ`: `Mcₖ = τ²eₖ + δₖ1`, so `KAcₖ = BMcₖ`
+  have hMc : ∀ k, M *ᵥ c k = e k + δ k • 1 := by
+    intro k
+    rw [hMdef, ← mulVec_mulVec, ← mulVec_mulVec, hδ k, mulVec_mulVec, hAB, one_mulVec]
+  have hKc : ∀ k, (K * A - B * M) *ᵥ c k = 0 := by
+    intro k
+    rw [sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hδ k, hMc k, sub_self]
+  -- unbiasedness: `1ᵀcₖ = 1`
+  have hsum : ∀ k, ∑ i, c k i = 1 := by
+    intro k
+    have := transpose_mulVec_blup hM replicateCol_one_mulVec_injective (e k) (1 : Unit → ℝ)
+    rw [replicateCol_one_transpose_mulVec] at this
+    exact congrFun this ()
+  -- `cₖ = M⁻¹(τ²eₖ + δₖ1)`
+  have hcinv : ∀ k, c k = M⁻¹ *ᵥ (e k + δ k • 1) := by
+    intro k
+    rw [← hMc k, mulVec_mulVec, nonsing_inv_mul _ hMu, one_mulVec]
+  set G := (K * A - B * M) * M⁻¹ with hG
+  have hGv : ∀ k, G *ᵥ (e k + δ k • 1) = 0 := by
+    intro k; rw [hG, ← mulVec_mulVec, ← hcinv k, hKc k]
+  -- `τ² + Σδ ≠ 0`, from summing the unbiasedness constraints
+  have hsumv : ∑ k, (e k + δ k • (1 : m → ℝ)) = (τ2 + ∑ k, δ k) • (1 : m → ℝ) := by
+    funext i
+    simp [he, Finset.sum_apply, Finset.sum_add_distrib, Matrix.one_apply]
+  have hS : τ2 + ∑ k, δ k ≠ 0 := by
+    intro h0
+    have h1 : ∑ k, ∑ i, c k i = (Fintype.card m : ℝ) := by simp [hsum]
+    have h2 : ∑ k, ∑ i, c k i = ∑ i, (M⁻¹ *ᵥ ∑ k, (e k + δ k • (1 : m → ℝ))) i := by
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [mulVec_sum, Finset.sum_apply]
+      exact Finset.sum_congr rfl fun k _ => by rw [hcinv k]
+    rw [hsumv, h0, zero_smul, mulVec_zero] at h2
+    simp only [Pi.zero_apply, Finset.sum_const_zero] at h2
+    rw [h2] at h1
+    exact (Nat.cast_ne_zero.2 Fintype.card_ne_zero) h1.symm
+  -- so `G1 = 0`, then every column of `G` is `0`
+  have hG1 : G *ᵥ 1 = 0 := by
+    have : ∑ k, G *ᵥ (e k + δ k • 1) = (τ2 + ∑ k, δ k) • (G *ᵥ 1) := by
+      rw [← mulVec_sum, hsumv, mulVec_smul]
+    rw [Finset.sum_eq_zero fun k _ => hGv k] at this
+    exact (smul_eq_zero.1 this.symm).resolve_left hS
+  have hG0 : G = 0 := by
+    ext i k
+    have := congrFun (hGv k) i
+    rw [mulVec_add, mulVec_smul, hG1, smul_zero, add_zero, he] at this
+    simpa [mulVec, dotProduct, Matrix.one_apply, hτ] using this
+  have : K * A - B * M = G * M := by
+    rw [hG, Matrix.mul_assoc, nonsing_inv_mul _ hMu, Matrix.mul_one]
+  rw [hG0, Matrix.zero_mul] at this
+  exact sub_eq_zero.1 this
+
+end Converse
 
 /-! ### Cohort means of a `J × T` grid of cells, for any cell covariance -/
 
@@ -161,6 +268,25 @@ theorem blup_cells_eq_cohortAgg_mulVec [Nonempty T] {K : Matrix (J × T) (J × T
   rw [mulVec_mulVec]
   simp only [mulVec, dotProduct, hconst i t s]
 
+/-- **Cohort means are free for every target iff `K̄A` is constant over periods** (Finding 120;
+article 3, Corollary 3.2 and its converse): for any cell covariance `K̄ ≻ 0`, cohort weights
+summing to one and `τ² ≠ 0`, the best predictor on the cohort means loses nothing for every
+target level `μₖ` iff `(K̄A)₍ᵢ,ₜ₎ⱼ` does not depend on `t`. One target is not enough (Finding 120). -/
+theorem blup_cells_eq_cohortAgg_mulVec_forall_iff [Nonempty T] [Nonempty J]
+    {K : Matrix (J × T) (J × T) ℝ} (hK : K.PosDef) {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
+    {τ2 : ℝ} (hτ : τ2 ≠ 0) :
+    (∀ k, blup K (replicateCol Unit (1 : J × T → ℝ)) (cohortTarget τ2 k) 1
+        = cohortAgg a *ᵥ blup ((cohortAgg a)ᵀ * K * cohortAgg a) (replicateCol Unit (1 : J → ℝ))
+          ((τ2 • (1 : Matrix J J ℝ)) k) 1)
+      ↔ ∀ i t s j, (K * cohortAgg a) (i, t) j = (K * cohortAgg a) (i, s) j := by
+  refine ⟨fun h i t s j => ?_, fun h k => blup_cells_eq_cohortAgg_mulVec hK ha h τ2 k⟩
+  have hB : (cohortInd : Matrix (J × T) J ℝ) *ᵥ 1 = 1 := funext fun x => by
+    rw [cohortInd_mulVec_apply]; rfl
+  have hKA := mul_eq_of_blup_eq_mulVec_blup_aggregate hK (cohortAgg_transpose_mul_cohortInd ha)
+    hB hτ fun k => by rw [← cohortTarget_eq]; exact h k
+  rw [hKA, Matrix.mul_apply, Matrix.mul_apply]
+  simp [cohortInd]
+
 end CohortAgg
 
 end Credibility.Core
@@ -285,6 +411,41 @@ theorem predMse_blupWeight_eq_cells [Nonempty T] (hK : M.cellCov.PosDef)
   rw [M.blup_cells_eq_aggMat_mulVec_blupWeight hK hσ k, ← Core.predMse_mulVec,
     M.aggMat_transpose_mul_cellCov_mul_aggMat, aggMat, cellTarget,
     Core.cohortAgg_transpose_mulVec_cohortTarget M.sum_a]
+
+/-- `K̄A` is constant over the periods of each cohort **iff** `σᵢₜ/σⱼₜ` does not depend on `t`
+for every pair with `ρᵢⱼ ≠ 0` (article 3, Corollary 3.2(a)). -/
+lemma cellCov_mul_aggMat_const_iff [Nonempty T] :
+    (∀ i j t s, (M.cellCov * M.aggMat) (i, t) j = (M.cellCov * M.aggMat) (i, s) j)
+      ↔ ∀ i j t s, M.ρ i j ≠ 0 → M.σ i t * M.σ j s = M.σ i s * M.σ j t := by
+  refine ⟨fun h i j t s hρ => ?_, fun hσ i j t s => M.cellCov_mul_aggMat_apply_eq hσ i t s j⟩
+  have e : ∀ u, M.σ i u * M.σ j u * M.ρ i j * M.a j u
+      = M.ρ i j * (M.σ i u / M.σ j u) * (∑ x, (M.σ j x ^ 2)⁻¹)⁻¹ := by
+    intro u
+    have := (M.σ_pos j u).ne'
+    simp only [a, invVarWeight]
+    field_simp
+  have hv : (∑ x, (M.σ j x ^ 2)⁻¹)⁻¹ ≠ 0 :=
+    inv_ne_zero (Finset.sum_pos (fun x _ => inv_pos.2 (pow_pos (M.σ_pos j x) 2))
+      Finset.univ_nonempty).ne'
+  have h1 := h i j t s
+  rw [M.cellCov_mul_aggMat_apply, M.cellCov_mul_aggMat_apply, e t, e s, add_left_inj,
+    mul_left_inj' hv, mul_right_inj' hρ, div_eq_div_iff (M.σ_pos j t).ne' (M.σ_pos j s).ne'] at h1
+  linarith
+
+/-- **Cohort means lose nothing for every target iff the noise keeps its shape** (Finding 120,
+the converse left open by Finding 92): under the thesis's model with inverse-variance weights, the
+best predictor of every level `μₖ` from the cells is the thesis's best predictor on the cohort
+means, lifted, iff `σᵢₜ/σⱼₜ` does not depend on `t` for every pair with `ρᵢⱼ ≠ 0`. -/
+theorem blup_cells_eq_aggMat_mulVec_blupWeight_iff [Nonempty T] [Nonempty J]
+    (hK : M.cellCov.PosDef) :
+    (∀ k, Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (M.cellTarget k) 1
+      = M.aggMat *ᵥ Core.blupWeight M.K (M.τ2 • 1) k)
+      ↔ ∀ i j t s, M.ρ i j ≠ 0 → M.σ i t * M.σ j s = M.σ i s * M.σ j t := by
+  simp only [M.blupWeight_K_eq_blup_aggregate hK]
+  rw [← M.cellCov_mul_aggMat_const_iff]
+  simp only [aggMat, cellTarget]
+  rw [Core.blup_cells_eq_cohortAgg_mulVec_forall_iff hK M.sum_a M.τ2_pos.ne']
+  exact ⟨fun h i j t s => h i t s j, fun h i t s j => h i j t s⟩
 
 /-- **The exact test for one target** (article 3, Theorem 3.1(iii)): the thesis's best predictor
 on the cohort means has the error of the best predictor from the cells iff `K̄(Ac*)` is constant

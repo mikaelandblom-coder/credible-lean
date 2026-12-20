@@ -37,6 +37,7 @@ that every Finding has a row and its links resolve.
 | 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved | [`Core.blupWeight_sub_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_sub_eq) |
 | 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly | [`Model.predMse_cohortMeans_eq_cells_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.predMse_cohortMeans_eq_cells_add), [S170](studies/runs/cohortmeans-cost.js) |
 | 119 | B | Under a common shock the cohort means are lossless iff each cohort's weighted cell variance `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ)` is flat in `t` and shared-shock cohorts have flat weights; with volume shares that needs constant volumes, so proportional volumes (lossless under fixed `ρ`) are not enough → 92, 23 | proved | [`Shock.cellCov_mul_cohortAgg_const_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Shock.cellCov_mul_cohortAgg_const_iff), [S179](studies/runs/article3-numbers.js) |
+| 120 | B | Cohort means lose nothing for **every** target iff `K̄A` is constant over each cohort's periods, for any `K̄ ≻ 0`: the sufficient condition of 92/119 is necessary; so under fixed `ρ` (inverse-variance weights) iff `σᵢₜ/σⱼₜ` is flat for correlated pairs, under a common shock iff 119's conditions. One target is not enough in general (4-cell counterexample) → 92, 119 | partly | [`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff) |
 
 **Ignoring or fitting correlation**
 
@@ -3190,3 +3191,30 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    Theorem 3.1(ii)); a shock with loadings beyond the stated `C`.
    **Practice:** under a shock that does not shrink with volume, keep the cohort means only with constant volumes (or weights that make
    each cohort's cell variance flat); proportional growth is not a license.
+
+120. **Cohort means are free for every target only when `K̄A` is constant over each cohort's periods** (2026-12-20, article 3
+   draft, Corollary 3.2's converse; Lean `Core/CohortMeans.lean`: `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`,
+   `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`, `Model.cellCov_mul_aggMat_const_iff`,
+   `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`; `Models/ShockCells.lean`: `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`; → 92, 119).
+   *Question:* Finding 92 (and article 3, Corollary 3.2) give a sufficient condition for lossless cohort means: `K̄A` constant over
+   each cohort's periods. Remark 3.3 of the draft left necessity open ("open: the converse" in Finding 92's remark).
+   **Claim** (distribution-free; any cell covariance `K̄ ≻ 0`, cohort weights summing to one, one common mean, targets the cohort
+   levels with `cov(cell (i,t), μₖ) = τ²δᵢₖ`, `τ² ≠ 0`): the best rule on the cohort means loses nothing for **every** target
+   `k = 1..m` iff `K̄A` is constant over each cohort's periods. *Why:* if the price is zero for target `k`, the cells' first-order
+   condition gives `K̄Acₖ = B(τ²eₖ + δₖ1)` (`B` the cohort indicator), and applying `Aᵀ` (`AᵀB = I`) shows this is `B(AᵀK̄A)cₖ`.
+   So `K̄A - B(AᵀK̄A)` kills every best weight vector `cₖ = M⁻¹(τ²eₖ + δₖ1)`, `M = AᵀK̄A`. These span: summing the unbiasedness
+   constraints `1ᵀcₖ = 1` gives `m = (τ² + Σδₖ)·1ᵀM⁻¹1`, so `τ² + Σδₖ ≠ 0`, hence `M⁻¹1` and then every `M⁻¹eₖ` lie in their span.
+   So `K̄A = B(AᵀK̄A)`. **In the models:** under fixed correlation with inverse-variance weights (Model (M2) of article 3), lossless for every target iff
+   `σᵢₜσⱼₛ = σᵢₛσⱼₜ` whenever `ρᵢⱼ ≠ 0` (Lean now has the "if and only if" of Corollary 3.2(a)); under a common shock,
+   iff Finding 119's conditions. Volume-share weights under (M2) are covered by the general statement (no own Lean model).
+   **One target is not enough** (numerical, exact rationals): two cohorts × two periods, `aⱼₜ = 1/2`,
+   `K̄ = [[2,0,0,0],[0,1,½,½],[0,½,2,0],[0,½,0,2]]` (cells (1,1),(1,2),(2,1),(2,2)), `τ² = 1/8`. Target `μ₂`: `c* = (½, ½)`,
+   `K̄Ac* = (½, ½, ⅝, ⅝)` is flat in each cohort, price 0; target `μ₁`: `c* = (0.7, 0.3)`, price 0.0182; `K̄A`'s first column is
+   `(1, ½, ¼, ¼)`, not flat in cohort 1. `K̄ − τ²BBᵀ ≻ 0`, so this is a valid noise covariance, but its noise is correlated across periods
+   within a cohort, outside (M2) and (S). *Hand argument, (M2) with inverse-variance weights and two cohorts, `ρ₁₂ ≠ 0`:* one target
+   already forces the condition: within cohort 1, `K̄Ac` varies only through `c₂ρ₁₂v₂σ₁ₛ/σ₂ₛ`, within cohort 2 only through
+   `c₁ρ₁₂v₁σ₂ₛ/σ₁ₛ` (`vⱼ = (Σₜσⱼₜ⁻²)⁻¹`), and `c₁ + c₂ = 1`. **Not claimed / parked:** whether fewer than `m` targets suffice under (M2)
+   with three or more cohorts or under (S); several fixed effects (a design `X` with `q > 1` columns), where the spanning step fails (the best weights
+   of the `m` targets span at most `m − q + 1` directions), so the proof does not carry over.
+   **Practice:** "are cohort means enough to price every cohort?" is one check on `K̄A`, not one per target; if it fails, at least one
+   cohort's premium is strictly better from the cells.

@@ -34,6 +34,7 @@ page target is dropped: it is a reference, not a read.
 - (2026-12-20) Cohort means vs cells: the exact test "price zero iff `K̄(Ac*)` constant over each cohort's
   periods" (`Core.blup_cells_eq_cohortAgg_mulVec_iff`, `Model.predMse_blupWeight_eq_cells_iff`) as a
   watch-out next to the `res:blup` aggregation entry (article 3, Theorem 3.1(iii)).
+- Finding 120 (2026-12-20): appendix "Findings" line, and extend the cohort-means watch-out: lossless for *every* target iff `K̄A` is constant over each cohort's periods (any `K̄ ≻ 0`; one target is not enough, 4-cell counterexample in the Finding); Lean `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`, `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`, `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`.
 
 The numbered list below is the drafting record (old numbering), kept for history.
 
