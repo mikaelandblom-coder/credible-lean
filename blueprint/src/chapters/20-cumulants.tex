@@ -2112,6 +2112,18 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   square in $z$. For the noise, $\sum v^2/w - V^2/W = \sum (v - (V/W)w)^2/w \ge 0$.
 \end{proof}
 
+\begin{lemma}[Factor price of a misjudged noise level]\label{lem:factorPrice_misjudged}
+  \lean{Credibility.VarianceBlend.factorPrice_misjudged}
+  \leanok
+  For $z = \tau^2/(\tau^2 + aN^*)$ the wrong-factor term of Theorem~\ref{thm:mse_vRule} is
+  $(\tau^2+N^*)(z-z^*)^2 = \tau^4{N^*}^2(1-a)^2/\bigl((\tau^2+aN^*)^2(\tau^2+N^*)\bigr)$, for $\tau^2 + aN^*\ne0\ne\tau^2+N^*$.
+  (After Proposition~5.5 of article~3.)
+\end{lemma}
+\begin{proof}
+  \leanok
+  Common denominator; $\tau^2(\tau^2+N^*) - \tau^2(\tau^2+aN^*) = \tau^2N^*(1-a)$.
+\end{proof}
+
 \begin{remark}[Finding 121: where the three terms matter]
   The wrong-$z$ price is about $\tau^2 z^*(1-z^*)^2\Delta^2$, $\Delta$ the log error of the noise-to-signal ratio: largest at $z^*=1/3$, gone as
   $z^*\to1$. The wrong-weights price relative to the best error $z^*N^*$ is about $z(\rho-1)$, $\rho = N^v/N^*$: it grows with $z$. A single exponent

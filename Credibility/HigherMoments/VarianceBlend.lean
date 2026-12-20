@@ -1237,6 +1237,16 @@ theorem mse_vRule (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑ t, v t �
 
 end LevelNoisePortfolio
 
+/-- **The factor price of a misjudged noise level** (article 3, after Prop 5.5): the rule
+`z = τ²/(τ² + a N*)` (noise level taken as `a` times the true one) pays the factor-price term of
+`mse_vRule`, `(τ² + N*)(z − z*)²`, which equals `τ⁴ N*² (1 − a)² / ((τ² + a N*)² (τ² + N*))`. -/
+theorem factorPrice_misjudged {τ2 N a : ℝ} (h1 : τ2 + a * N ≠ 0) (h2 : τ2 + N ≠ 0) :
+    (τ2 + N) * (τ2 / (τ2 + a * N) - τ2 / (τ2 + N)) ^ 2
+      = τ2 ^ 2 * N ^ 2 * (1 - a) ^ 2 / ((τ2 + a * N) ^ 2 * (τ2 + N)) := by
+  have h1' : τ2 + N * a ≠ 0 := by rwa [mul_comm N a]
+  field_simp
+  ring
+
 end Portfolio
 
 end Credibility.VarianceBlend
