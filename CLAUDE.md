@@ -67,8 +67,11 @@ tactics.
   free-text "Other" is the owner's way to steer: treat its text as the instruction
   (e.g. a narrower task here, or an edited prompt for the new session). On
   "Start next session", call `create_session` with that prompt, the environment's
-  id (`list_environments`, by name) and the model, then reply with one line: the
-  new session's title. With a split task (two prompts), offer only the first; the
+  id (`list_environments`, by name), the model, and always
+  `source_url: https://github.com/mikaelandblom-coder/credible-lean`,
+  `source_revision: main`, `outcome_branch: main` (without `outcome_branch` the
+  child can clone but not push, and asks the owner to attach the repo; owner,
+  2026-12-20), then reply with one line: the new session's title. With a split task (two prompts), offer only the first; the
   second goes into the repo or the first prompt's text. Don't spawn a subagent for
   a handoff: it can't switch environment and the owner can't follow it.
 - Direction (owner, 2026-11-27): no fixed goal, but move towards results
