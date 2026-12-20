@@ -1752,7 +1752,7 @@ For `CrossFit.lean`, `PreTestNormal.lean` (Finding 43), paper §Open directions 
   Tibshirani (2023, "Cross-validation: what does it estimate and how well does it do it?", JASA):
   the CV score estimates the error of the rule fitted on the training folds, not the final fit;
   Tibshirani & Tibshirani (2009, Ann. Appl. Stat.) and Varma & Simon (2006, BMC Bioinf.): the
-  minimum of CV scores is optimistic, nested CV fixes it. Chernozhukov et al. (2018, double/debiased
+  minimum of CV scores is optimistic, nested CV fixes it. Chernozhukov et al. (2018, *Double/debiased machine learning for treatment and structural parameters*, double/debiased
   ML): cross-fitting for nuisance parts. Used: held-out years as the folds (noise independent
   across years, eq. 16's `δₜₛ` strengthened to independence, no distribution), the exact statement
   `integral_heldOutScore` (selection cannot inflate the held-out score), both caveats as stated
@@ -1766,18 +1766,18 @@ For `CrossFit.lean`, `PreTestNormal.lean` (Finding 43), paper §Open directions 
   data, conditional on the choice (normal model). The exact analogue of "merge iff the gap looks
   small"; a candidate for a selection-aware merge test. Not used yet.
 - **Pre-test estimators.** Bancroft (1944); Judge & Bock (1978, *The Statistical Implications of
-  Pre-Test and Stein-Rule Estimators in Econometrics*); Giles & Giles (1993, J. Econ. Surveys,
+  Pre-Test and Stein-Rule Estimators in Econometrics*); Giles & Giles (1993, *Pre-test estimation and testing in econometrics: recent developments*, J. Econ. Surveys,
   review): estimating after a significance test of a restriction is never uniformly better than
   both the restricted and the unrestricted estimator, and is worse than both near the boundary.
-  **Donoho & Johnstone (1994, Biometrika)**: hard thresholding's risk and its peak near the
+  **Donoho & Johnstone (1994, *Ideal spatial adaptation by wavelet shrinkage*, Biometrika)**: hard thresholding's risk and its peak near the
   threshold. Used: the reduction of the merge to hard thresholding of the gap
   (`PreTest.integral_sq_pretest`) and the exact claim at the tie (Finding 43, every threshold).
   New here: the tie point `δ²(2 − m) = mV` with shrinkage `m = 1 − k` above the threshold, and the
   statement for the credibility predictor of each cohort (the factor `a²` is common, so all
   cohorts agree on the ranking).
-- **Grouping papers of `notes/roadmap.md` §3.** Diao & Weng (2019, NAAJ 23(2), regression-tree
+- **Grouping papers of `notes/roadmap.md` §3.** Diao & Weng (2019, *Regression tree credibility model*, NAAJ 23(2), regression-tree
   credibility): grow by a credibility-adjusted loss, prune by cross-validation, i.e. they already
-  use held-out error for the selection step. Campo & Antonio (2024, AAS 18(3), arXiv:2304.09046):
+  use held-out error for the selection step. Campo & Antonio (2024, *On clustering levels of a hierarchical categorical risk factor*, AAS 18(3), arXiv:2304.09046):
   cluster the levels of a hierarchical factor from embeddings / credibility estimates and choose
   the number of clusters by information criteria fitted on the same data; no selection correction.
   Used: Diao & Weng's pruning is the precedent for the app's criterion (cross-fitted score).

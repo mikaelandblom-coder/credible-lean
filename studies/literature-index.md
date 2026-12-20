@@ -75,7 +75,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson reserving method with repricing | §10ax | abstract only | no |
 | Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be | full text | yes |
 | Campo & Antonio, Henderson et al. | 2020 |  | §10ao | full text | no |
-| Campo & Antonio | 2024 |  | §10x | not read | no |
+| Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x | not read | no |
 | Cantet | 1997 |  | §3 | abstract only | no |
 | Carriquiry | 1992 |  | §10bg | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 |  | §10br | abstract only | no |
@@ -84,7 +84,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
-| Chernozhukov et al. | 2018 |  | §10x | not read | no |
+| Chernozhukov et al. | 2018 | Double/debiased machine learning for treatment and structural parameters | §10x | not read | no |
 | Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |
 | Cheung, Yam & Zhang | 2022 | Satisficing credibility for heterogeneous risks | §10ag | abstract only | yes |
 | Chou | 2001 | , discrete NEFs (power series with bounded parameter space, e.g. negative binomial): the same characterization under weaker regularity. | §10aq | abstract only | no |
@@ -118,11 +118,11 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dharamshi, Neufeld, Motwani, Gao, Witten & Bien | 2025 | Generalized data thinning using sufficient statistics | §10cc | abstract only | no |
 | Diaconis & Ylvisaker | 1979 | , Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate prior on the natural parameter is characterized by `E[E(X\|θ) \| X] = aX + b`. | §10ap, §10aq, §10bi | abstract only | yes |
 | Diao, Smith & Datta | 2014 | Accurate Confidence Interval Estimation of Small Area Parameters Under the Fay–Herriot Model | §10bt | abstract only | no |
-| Diao & Weng | 2019 |  | §10x | not read | no |
+| Diao & Weng | 2019 | Regression tree credibility model | §10x | not read | no |
 | Diebold & Mariano | 1995 |  | §10i | not read | no |
 | Doncaster & Spake | 2017 | Correction for bias in meta-analysis of little-replicated studies | §10bi, §10bt2 | full text | no |
 | Doncaster & Spake | 2018 | Correction for bias in meta-analysis of little-replicated studies | §10j, §10bz | full text | yes |
-| Donoho & Johnstone | 1994 |  | §10x | not read | no |
+| Donoho & Johnstone | 1994 | Ideal spatial adaptation by wavelet shrinkage | §10x | not read | no |
 | Dornheim & Brazauskas | 2011 | Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective | §10ag | abstract only | no |
 | Driscoll & Kraay | 1998 | Consistent covariance matrix estimation with spatially dependent panel data | §9 | not read | no |
 | Drygas | 1972 |  | §10h | abstract only | no |
@@ -162,7 +162,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Giannone & Reichlin | 2011 |  | §10h | not read | no |
 | Gibbs, Cherian & Candès | 2025 | Conformal prediction with conditional guarantees | §10cc | abstract only | no |
 | Gigante, Picech & Sigalotti | 2013 |  | §10ax | abstract only | no |
-| Giles & Giles | 1993 |  | §10x | not read | no |
+| Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
 | Gillam | 1989 |  | §10af | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10l | full text | yes |
