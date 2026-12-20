@@ -393,17 +393,25 @@ theorem predMse_aggregate_eq_blup_add {m : Type*} [Fintype m] {K : Matrix n n �
   rw [predMse_mulVec]
   exact predMse_eq_blup_add hK hX ℓ v x₀ (by rw [← transpose_mul_mulVec]; exact hc)
 
-/-- **Lossless aggregation**: if `KA = BM`, `ℓ = Bl` and `X = BN` (covariances, target and
-design lie in the range of `B`) and `AᵀB` is invertible, the best predictor from the aggregated
-data `Aᵀx` lifts to the best predictor from `x`: `d* = A c*`. E.g. development-triangle cells
-with variance proportional to the pattern reduce to the years' chain-ladder ultimates
-(`notes/ultimates-pricing.md` §3). -/
-theorem blup_eq_mulVec_blup_aggregate {m : Type*} [Fintype m] [DecidableEq m]
+/-- **An exact test for lossless aggregation** (article 3, Theorem 3.1(iii)): if the target and
+the design lie in the range of `B` (`ℓ = Bl`, `X = BN`) and `AᵀB` is invertible, the best
+predictor from the aggregated data `Aᵀx`, lifted to `x` as `Ac*`, is the best predictor from `x`
+iff `K(Ac*)` lies in the range of `B` too. For cohort means (`B` the cohort indicator) this says:
+`K(Ac*)` is constant over each cohort's periods. -/
+theorem blup_eq_mulVec_blup_aggregate_iff {m : Type*} [Fintype m] [DecidableEq m]
     {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec)
-    (ℓ : n → ℝ) (x₀ : q → ℝ) {A B : Matrix n m ℝ} {M : Matrix m m ℝ} {l : m → ℝ}
-    {N : Matrix m q ℝ} (hKA : K * A = B * M) (hℓ : ℓ = B *ᵥ l) (hXB : X = B * N)
-    (hAB : IsUnit (Aᵀ * B)) :
-    blup K X ℓ x₀ = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀ := by
+    (ℓ : n → ℝ) (x₀ : q → ℝ) {A B : Matrix n m ℝ} {l : m → ℝ} {N : Matrix m q ℝ}
+    (hℓ : ℓ = B *ᵥ l) (hXB : X = B * N) (hAB : IsUnit (Aᵀ * B)) :
+    blup K X ℓ x₀ = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
+      ↔ ∃ g, K *ᵥ (A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀) = B *ᵥ g := by
+  set c := blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
+  constructor
+  · -- the cell first-order condition: `Kd* = ℓ + Xλ = B(l + Nλ)`
+    intro h
+    refine ⟨l + N *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))), ?_⟩
+    rw [← h, mulVec_add, mulVec_mulVec, ← hXB, ← hℓ, ← sub_eq_iff_eq_add']
+    exact mulVec_blup hK X ℓ x₀
+  rintro ⟨g, hg⟩
   have hABinj : Function.Injective (Aᵀ * B).mulVec :=
     (Matrix.mulVec_injective_iff_isUnit).2 hAB
   -- `A` has full column rank, so `AᵀKA ≻ 0`
@@ -425,24 +433,38 @@ theorem blup_eq_mulVec_blup_aggregate {m : Type*} [Fintype m] [DecidableEq m]
     intro u w h
     apply hN; apply hABinj
     simpa only [hXB, ← Matrix.mul_assoc, ← mulVec_mulVec] using h
-  set c := blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
   set γ := ((Aᵀ * X)ᵀ * (Aᵀ * K * A)⁻¹ * (Aᵀ * X))⁻¹ *ᵥ
     (x₀ - (Aᵀ * X)ᵀ *ᵥ ((Aᵀ * K * A)⁻¹ *ᵥ (Aᵀ *ᵥ ℓ)))
   have hfoc : (Aᵀ * K * A) *ᵥ c - Aᵀ *ᵥ ℓ = (Aᵀ * X) *ᵥ γ :=
     mulVec_blup hK' (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀
   clear_value γ
-  -- the aggregated first-order condition is `AᵀB(Mc - l - Nγ) = 0`
-  have hMc : M *ᵥ c - l = N *ᵥ γ := by
-    have e1 : (Aᵀ * K * A) *ᵥ c = (Aᵀ * B) *ᵥ (M *ᵥ c) := by
-      rw [Matrix.mul_assoc, hKA, mulVec_mulVec, Matrix.mul_assoc]
+  -- the aggregated first-order condition is `AᵀB(g - l - Nγ) = 0`
+  have hgl : g - l = N *ᵥ γ := by
+    have e1 : (Aᵀ * K * A) *ᵥ c = (Aᵀ * B) *ᵥ g := by
+      rw [← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hg, mulVec_mulVec]
     have e2 : Aᵀ *ᵥ ℓ = (Aᵀ * B) *ᵥ l := by rw [hℓ, mulVec_mulVec]
     have e3 : (Aᵀ * X) *ᵥ γ = (Aᵀ * B) *ᵥ (N *ᵥ γ) := by
       rw [hXB, mulVec_mulVec, Matrix.mul_assoc]
     rw [e1, e2, e3, ← mulVec_sub] at hfoc
     exact hABinj hfoc
   refine (eq_blup_of_normal hK hX ℓ x₀ (c := γ) ?_ ?_).symm
-  · rw [mulVec_mulVec, hKA, ← mulVec_mulVec, hℓ, ← mulVec_sub, hMc, hXB, mulVec_mulVec]
+  · rw [hg, hℓ, ← mulVec_sub, hgl, hXB, mulVec_mulVec]
   · rw [← transpose_mul_mulVec]; exact transpose_mulVec_blup hK' hX' _ x₀
+
+/-- **Lossless aggregation**: if `KA = BM`, `ℓ = Bl` and `X = BN` (covariances, target and
+design lie in the range of `B`) and `AᵀB` is invertible, the best predictor from the aggregated
+data `Aᵀx` lifts to the best predictor from `x`: `d* = A c*`. E.g. development-triangle cells
+with variance proportional to the pattern reduce to the years' chain-ladder ultimates
+(`notes/ultimates-pricing.md` §3). The case `K(Ac*) = B(Mc*)` of
+`blup_eq_mulVec_blup_aggregate_iff`. -/
+theorem blup_eq_mulVec_blup_aggregate {m : Type*} [Fintype m] [DecidableEq m]
+    {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec)
+    (ℓ : n → ℝ) (x₀ : q → ℝ) {A B : Matrix n m ℝ} {M : Matrix m m ℝ} {l : m → ℝ}
+    {N : Matrix m q ℝ} (hKA : K * A = B * M) (hℓ : ℓ = B *ᵥ l) (hXB : X = B * N)
+    (hAB : IsUnit (Aᵀ * B)) :
+    blup K X ℓ x₀ = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ ℓ) x₀ :=
+  (blup_eq_mulVec_blup_aggregate_iff hK hX ℓ x₀ hℓ hXB hAB).2
+    ⟨M *ᵥ _, by rw [mulVec_mulVec, hKA, ← mulVec_mulVec]⟩
 
 /-- …so under the same conditions the aggregated best predictor loses nothing: the excess
 `(Ac* - d*)ᵀK(Ac* - d*)` of `predMse_aggregate_eq_blup_add` is `0`. -/

@@ -21,9 +21,149 @@ weight each period differently in each cohort and so hedge the period's correlat
 The proof is the lifting lemma `Core.blup_eq_mulVec_blup_aggregate`: under the condition,
 `K̄A` is constant over the periods of each cohort, so it lies in the range of the cohort
 indicator, as do the target covariances `τ²δⱼₖ` and the design `1`.
+
+* For any cell covariance and any cohort weights (`Core.cohortAgg`, `Core.cohortTarget`):
+  `Core.blup_cells_eq_cohortAgg_mulVec_iff` is the exact test for one target (article 3,
+  Theorem 3.1(iii)): the best rule on the cohort means `c*` loses nothing iff `K̄(Ac*)` is constant
+  over each cohort's periods; `Core.blup_cells_eq_cohortAgg_mulVec` the sufficient condition for
+  every target (`K̄A` constant over periods). `predMse_blupWeight_eq_cells_iff` is the test for
+  the thesis's model, stated as a price. The common-shock model is `Models/ShockCells.lean`.
 -/
 
 open Finset Matrix
+
+namespace Credibility.Core
+
+/-! ### Cohort means of a `J × T` grid of cells, for any cell covariance -/
+
+section CohortAgg
+
+variable {J T : Type*} [Fintype J] [DecidableEq J] [Fintype T] [DecidableEq T]
+
+/-- The aggregation to cohort means with weights `a`: `μ̂ⱼ = Σₜ aⱼₜ μⱼₜ = (Aᵀμ)ⱼ`, eq. (22). -/
+def cohortAgg (a : J → T → ℝ) : Matrix (J × T) J ℝ := fun x j => if x.1 = j then a j x.2 else 0
+
+/-- The cohort indicator: cell `(i, t)` belongs to cohort `i`. -/
+def cohortInd : Matrix (J × T) J ℝ := fun x j => if x.1 = j then 1 else 0
+
+/-- `cov(μⱼₜ, μₖ) = τ²δⱼₖ`: the covariances of the cells with the target level `μₖ`. -/
+def cohortTarget (τ2 : ℝ) (k : J) : J × T → ℝ := fun x => τ2 * if x.1 = k then 1 else 0
+
+omit [Fintype T] [DecidableEq T] in
+lemma cohortInd_mulVec_apply (g : J → ℝ) (x : J × T) :
+    ((cohortInd : Matrix (J × T) J ℝ) *ᵥ g) x = g x.1 := by
+  rw [mulVec, dotProduct, Finset.sum_eq_single x.1
+    (fun b _ hb => by simp [cohortInd, Ne.symm hb]) (by simp)]
+  simp [cohortInd]
+
+omit [Fintype T] [DecidableEq T] in
+/-- A cell vector lies in the range of the cohort indicator iff it is constant over each
+cohort's periods. -/
+lemma exists_eq_cohortInd_mulVec_iff [Nonempty T] (v : J × T → ℝ) :
+    (∃ g, v = (cohortInd : Matrix (J × T) J ℝ) *ᵥ g) ↔ ∀ i t s, v (i, t) = v (i, s) := by
+  constructor
+  · rintro ⟨g, rfl⟩ i t s
+    simp [cohortInd_mulVec_apply]
+  · intro h
+    refine ⟨fun i => v (i, Classical.arbitrary T), funext fun x => ?_⟩
+    rw [cohortInd_mulVec_apply]
+    exact h x.1 x.2 _
+
+omit [DecidableEq T] in
+/-- `AᵀB = 1` when the weights of each cohort sum to one. -/
+lemma cohortAgg_transpose_mul_cohortInd {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) :
+    (cohortAgg a)ᵀ * (cohortInd : Matrix (J × T) J ℝ) = 1 := by
+  ext i j
+  simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, cohortAgg, cohortInd,
+    mul_ite, mul_one, mul_zero]
+  by_cases h : i = j
+  · subst h; simp [ha]
+  · simp [Matrix.one_apply_ne h]
+    intro h'; exact absurd h'.symm h
+
+omit [Fintype T] [DecidableEq T] in
+lemma cohortTarget_eq (τ2 : ℝ) (k : J) :
+    (cohortTarget τ2 k : J × T → ℝ)
+      = (cohortInd : Matrix (J × T) J ℝ) *ᵥ (τ2 • (1 : Matrix J J ℝ)) k := by
+  funext x
+  rw [cohortInd_mulVec_apply]
+  by_cases h : x.1 = k
+  · simp [cohortTarget, h]
+  · simp [cohortTarget, h, Matrix.one_apply_ne (Ne.symm h)]
+
+omit [Fintype T] [DecidableEq T] in
+lemma replicateCol_one_eq_cohortInd_mul :
+    replicateCol Unit (1 : J × T → ℝ)
+      = (cohortInd : Matrix (J × T) J ℝ) * replicateCol Unit (1 : J → ℝ) := by
+  refine Matrix.ext fun x u => ?_
+  rw [Matrix.mul_apply, Finset.sum_eq_single x.1 (fun b _ hb => by simp [cohortInd, Ne.symm hb])
+    (by simp)]
+  simp [cohortInd, replicateCol]
+
+omit [DecidableEq T] in
+/-- `Aᵀℓ = τ²eₖ`: the cohort means covary with `μₖ` as in the thesis, `L = τ²I`. -/
+lemma cohortAgg_transpose_mulVec_cohortTarget {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
+    (τ2 : ℝ) (k : J) :
+    (cohortAgg a)ᵀ *ᵥ cohortTarget τ2 k = (τ2 • (1 : Matrix J J ℝ)) k := by
+  rw [cohortTarget_eq, mulVec_mulVec, cohortAgg_transpose_mul_cohortInd ha, one_mulVec]
+
+omit [DecidableEq T] in
+/-- `Aᵀ1 = 1`. -/
+lemma cohortAgg_transpose_mul_replicateCol {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) :
+    (cohortAgg a)ᵀ * replicateCol Unit (1 : J × T → ℝ) = replicateCol Unit (1 : J → ℝ) := by
+  rw [replicateCol_one_eq_cohortInd_mul, ← Matrix.mul_assoc, cohortAgg_transpose_mul_cohortInd ha,
+    Matrix.one_mul]
+
+omit [DecidableEq T] in
+/-- The aggregation `A` is injective (`AᵀB = 1`). -/
+lemma cohortAgg_mulVec_injective {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) :
+    Function.Injective (cohortAgg a).mulVec := by
+  intro u v h
+  have e : ∀ w, ((cohortAgg a)ᵀ * (cohortInd : Matrix (J × T) J ℝ))ᵀ *ᵥ w
+      = (cohortInd : Matrix (J × T) J ℝ)ᵀ *ᵥ (cohortAgg a *ᵥ w) := fun w => by
+    rw [transpose_mul, transpose_transpose, mulVec_mulVec]
+  have hu := e u
+  have hv := e v
+  rw [cohortAgg_transpose_mul_cohortInd ha, transpose_one, one_mulVec] at hu hv
+  rw [hu, hv, h]
+
+/-- **The exact test for cohort means** (article 3, Theorem 3.1(iii)): for any cell covariance
+`K̄ ≻ 0` and cohort weights summing to one, the best predictor of `μₖ` on the cohort means `c*`,
+spread over the cells as `Ac*`, is the best predictor from the cells iff `K̄(Ac*)` is constant
+over each cohort's periods. -/
+theorem blup_cells_eq_cohortAgg_mulVec_iff [Nonempty T] {K : Matrix (J × T) (J × T) ℝ}
+    (hK : K.PosDef) {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1) (τ2 : ℝ) (k : J) :
+    blup K (replicateCol Unit (1 : J × T → ℝ)) (cohortTarget τ2 k) 1
+        = cohortAgg a *ᵥ blup ((cohortAgg a)ᵀ * K * cohortAgg a) (replicateCol Unit (1 : J → ℝ))
+          ((τ2 • (1 : Matrix J J ℝ)) k) 1
+      ↔ ∀ i t s, (K *ᵥ (cohortAgg a *ᵥ blup ((cohortAgg a)ᵀ * K * cohortAgg a)
+            (replicateCol Unit (1 : J → ℝ)) ((τ2 • (1 : Matrix J J ℝ)) k) 1)) (i, t)
+          = (K *ᵥ (cohortAgg a *ᵥ blup ((cohortAgg a)ᵀ * K * cohortAgg a)
+            (replicateCol Unit (1 : J → ℝ)) ((τ2 • (1 : Matrix J J ℝ)) k) 1)) (i, s) := by
+  have : Nonempty J := ⟨k⟩
+  have h := blup_eq_mulVec_blup_aggregate_iff hK replicateCol_one_mulVec_injective
+    (cohortTarget τ2 k) 1 (cohortTarget_eq τ2 k) replicateCol_one_eq_cohortInd_mul
+    (A := cohortAgg a) (by rw [cohortAgg_transpose_mul_cohortInd ha]; exact isUnit_one)
+  rw [cohortAgg_transpose_mul_replicateCol ha, cohortAgg_transpose_mulVec_cohortTarget ha] at h
+  rw [h, exists_eq_cohortInd_mulVec_iff]
+
+/-- **Cohort means are free when `K̄A` is constant over periods** (article 3, Corollary 3.2):
+then the best predictor of every `μₖ` from the cells is the best one on the cohort means,
+lifted. -/
+theorem blup_cells_eq_cohortAgg_mulVec [Nonempty T] {K : Matrix (J × T) (J × T) ℝ}
+    (hK : K.PosDef) {a : J → T → ℝ} (ha : ∀ j, ∑ t, a j t = 1)
+    (hconst : ∀ i t s j, (K * cohortAgg a) (i, t) j = (K * cohortAgg a) (i, s) j)
+    (τ2 : ℝ) (k : J) :
+    blup K (replicateCol Unit (1 : J × T → ℝ)) (cohortTarget τ2 k) 1
+      = cohortAgg a *ᵥ blup ((cohortAgg a)ᵀ * K * cohortAgg a) (replicateCol Unit (1 : J → ℝ))
+          ((τ2 • (1 : Matrix J J ℝ)) k) 1 := by
+  refine (blup_cells_eq_cohortAgg_mulVec_iff hK ha τ2 k).2 fun i t s => ?_
+  rw [mulVec_mulVec]
+  simp only [mulVec, dotProduct, hconst i t s]
+
+end CohortAgg
+
+end Credibility.Core
 
 namespace Credibility.Model
 
@@ -33,14 +173,11 @@ variable (M : Model J T)
 /-- The covariance `K̄` of the cells `μⱼₜ`, eq. (16), as a matrix over `J × T`. -/
 def cellCov : Matrix (J × T) (J × T) ℝ := fun x y => M.obsCov x.1 y.1 x.2 y.2
 
-/-- The aggregation to cohort means: `μ̂ⱼ = Σₜ aⱼₜ μⱼₜ = (Aᵀμ)ⱼ`, eq. (22). -/
-noncomputable def aggMat : Matrix (J × T) J ℝ := fun x j => if x.1 = j then M.a j x.2 else 0
-
-/-- The cohort indicator: cell `(i, t)` belongs to cohort `i`. -/
-def cohortInd : Matrix (J × T) J ℝ := fun x j => if x.1 = j then 1 else 0
+/-- The aggregation to cohort means with the thesis's weights, eq. (22)-(23). -/
+noncomputable def aggMat : Matrix (J × T) J ℝ := Core.cohortAgg M.a
 
 /-- `cov(μⱼₜ, μₖ) = τ²δⱼₖ`: the covariances of the cells with the target level `μₖ`. -/
-def cellTarget (k : J) : J × T → ℝ := fun x => M.τ2 * if x.1 = k then 1 else 0
+def cellTarget (k : J) : J × T → ℝ := Core.cohortTarget M.τ2 k
 
 omit [Fintype J] [DecidableEq J] [DecidableEq T] in
 /-- The weights of a cohort sum to one: the case `Tⱼ = T` of `Unequal.sum_a`. -/
@@ -53,8 +190,8 @@ lemma sum_a [Nonempty T] (j : J) : ∑ t, M.a j t = 1 := by
 /-- The cohort means have covariance `AᵀK̄A = K`, eq. (21). -/
 theorem aggMat_transpose_mul_cellCov_mul_aggMat : M.aggMatᵀ * M.cellCov * M.aggMat = M.K := by
   refine Matrix.ext fun i j => ?_
-  simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, aggMat, cellCov, K, ite_mul,
-    zero_mul, mul_ite, mul_zero]
+  simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, aggMat, Core.cohortAgg,
+    cellCov, K, ite_mul, zero_mul, mul_ite, mul_zero]
   rw [Finset.sum_eq_single j (fun b _ hb => by simp [hb]) (by simp)]
   simp only [ite_true, Finset.sum_mul]
   rw [Finset.sum_comm]
@@ -63,23 +200,12 @@ theorem aggMat_transpose_mul_cellCov_mul_aggMat : M.aggMatᵀ * M.cellCov * M.ag
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun t _ => Finset.sum_congr rfl fun s _ => by ring
 
-omit [DecidableEq T] in
-/-- `AᵀB = 1`: the weights of each cohort sum to one. -/
-theorem aggMat_transpose_mul_cohortInd [Nonempty T] :
-    M.aggMatᵀ * (cohortInd : Matrix (J × T) J ℝ) = 1 := by
-  ext i j
-  simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, aggMat, cohortInd, mul_ite,
-    mul_one, mul_zero]
-  by_cases h : i = j
-  · subst h; simp [M.sum_a]
-  · simp [Matrix.one_apply_ne h]
-    intro h'; exact absurd h'.symm h
-
 /-- `K̄A`, entry `((i, t), j)`: `σᵢₜσⱼₜρᵢⱼaⱼₜ + τ²δᵢⱼ`. -/
 lemma cellCov_mul_aggMat_apply [Nonempty T] (i : J) (t : T) (j : J) :
     (M.cellCov * M.aggMat) (i, t) j
       = M.σ i t * M.σ j t * M.ρ i j * M.a j t + M.τ2 * if i = j then 1 else 0 := by
-  simp only [Matrix.mul_apply, Fintype.sum_prod_type, cellCov, aggMat, obsCov, mul_ite, mul_zero]
+  simp only [Matrix.mul_apply, Fintype.sum_prod_type, cellCov, aggMat, Core.cohortAgg, obsCov,
+    mul_ite, mul_zero]
   rw [Finset.sum_eq_single j (fun k _ hk => by simp [hk]) (by simp)]
   simp only [ite_true, add_mul, Finset.sum_add_distrib, ite_mul, zero_mul, Finset.sum_ite_eq,
     mem_univ, mul_one]
@@ -102,45 +228,11 @@ lemma cellCov_mul_aggMat_apply_eq [Nonempty T]
   · simp [hρ]
   rw [e t, e s, (div_eq_div_iff (M.σ_pos j t).ne' (M.σ_pos j s).ne').2 (hσ i j t s hρ)]
 
-omit [DecidableEq T] in
-/-- `Aᵀℓ = τ²eₖ`: the cohort means covary with `μₖ` as in the thesis, `L = τ²I`. -/
-lemma aggMat_transpose_mulVec_cellTarget [Nonempty T] (k : J) :
-    M.aggMatᵀ *ᵥ M.cellTarget k = (M.τ2 • (1 : Matrix J J ℝ)) k := by
-  funext i
-  simp only [mulVec, dotProduct, transpose_apply, Fintype.sum_prod_type, aggMat, cellTarget,
-    ite_mul, zero_mul]
-  simp only [mul_ite, mul_one, mul_zero]
-  by_cases h : i = k
-  · subst h; simp [← Finset.sum_mul, M.sum_a]
-  · simp [h, Matrix.one_apply_ne (Ne.symm h)]
-
-omit [DecidableEq T] in
-/-- The aggregation `A` is injective (`AᵀB = 1`). -/
-lemma aggMat_mulVec_injective [Nonempty T] : Function.Injective M.aggMat.mulVec := by
-  intro u v h
-  have e : ∀ w, (M.aggMatᵀ * (cohortInd : Matrix (J × T) J ℝ))ᵀ *ᵥ w
-      = (cohortInd : Matrix (J × T) J ℝ)ᵀ *ᵥ (M.aggMat *ᵥ w) := fun w => by
-    rw [transpose_mul, transpose_transpose, mulVec_mulVec]
-  have hu := e u
-  have hv := e v
-  rw [M.aggMat_transpose_mul_cohortInd, transpose_one, one_mulVec] at hu hv
-  rw [hu, hv, h]
-
 /-- The cells determine `K`: if `K̄ ≻ 0` then `K = AᵀK̄A ≻ 0`. -/
 theorem K_posDef_of_cellCov [Nonempty T] (hK : M.cellCov.PosDef) : M.K.PosDef := by
   rw [← M.aggMat_transpose_mul_cellCov_mul_aggMat]
-  simpa [conjTranspose_eq_transpose_of_trivial] using
-    hK.conjTranspose_mul_mul_same M.aggMat_mulVec_injective
-
-omit [DecidableEq T] in
-/-- `Aᵀ1 = 1`. -/
-lemma aggMat_transpose_mul_replicateCol [Nonempty T] :
-    M.aggMatᵀ * replicateCol Unit (1 : J × T → ℝ) = replicateCol Unit (1 : J → ℝ) := by
-  refine Matrix.ext fun i u => ?_
-  simp only [Matrix.mul_apply, transpose_apply, Fintype.sum_prod_type, aggMat, replicateCol,
-    of_apply, Pi.one_apply, mul_one]
-  rw [Finset.sum_eq_single i (fun b _ hb => by simp [hb]) (by simp)]
-  simp [M.sum_a]
+  simpa [conjTranspose_eq_transpose_of_trivial, aggMat] using
+    hK.conjTranspose_mul_mul_same (Core.cohortAgg_mulVec_injective M.sum_a)
 
 /-- **Aggregating to cohort means has an exact price** (Handbook `res:blup`): any unbiased
 rule `Σⱼ cⱼμ̂ⱼ` (`Σⱼ cⱼ = 1`) on the cohort means predicts `μₖ` with the error of the best
@@ -156,15 +248,20 @@ theorem predMse_cohortMeans_eq_cells_add [Nonempty T] (hK : M.cellCov.PosDef) (k
   have : Nonempty J := ⟨k⟩
   have hX : Function.Injective (replicateCol Unit (1 : J × T → ℝ)).mulVec :=
     Core.replicateCol_one_mulVec_injective
-  have hℓ := M.aggMat_transpose_mulVec_cellTarget k
   have hc' : (M.aggMatᵀ * replicateCol Unit (1 : J × T → ℝ))ᵀ *ᵥ c = 1 := by
-    rw [Core.transpose_mul_mulVec, Core.replicateCol_one_transpose_mulVec]
-    funext u
-    simp only [Pi.one_apply, mulVec, dotProduct, aggMat, Fintype.sum_prod_type, ite_mul, zero_mul,
-      Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-    simp only [← Finset.sum_mul, M.sum_a, one_mul, hc]
+    rw [aggMat, Core.cohortAgg_transpose_mul_replicateCol M.sum_a,
+      Core.replicateCol_one_transpose_mulVec, hc]
+    rfl
   have h := Core.predMse_aggregate_eq_blup_add hK hX (M.cellTarget k) M.τ2 1 M.aggMat hc'
-  rwa [M.aggMat_transpose_mul_cellCov_mul_aggMat, hℓ] at h
+  rwa [M.aggMat_transpose_mul_cellCov_mul_aggMat, aggMat, cellTarget,
+    Core.cohortAgg_transpose_mulVec_cohortTarget M.sum_a] at h
+
+/-- The best predictor on the cohort means is the general one on the aggregated data. -/
+lemma blupWeight_K_eq_blup_aggregate [Nonempty T] (hK : M.cellCov.PosDef) (k : J) :
+    Core.blupWeight M.K (M.τ2 • 1) k
+      = Core.blup (M.aggMatᵀ * M.cellCov * M.aggMat) (replicateCol Unit (1 : J → ℝ))
+          ((M.τ2 • (1 : Matrix J J ℝ)) k) 1 := by
+  rw [M.aggMat_transpose_mul_cellCov_mul_aggMat, Core.blupWeight_eq_blup (M.K_posDef_of_cellCov hK)]
 
 /-- **Cohort means lose nothing when the noise keeps its shape across correlated cohorts**:
 if `σᵢₜ/σⱼₜ` does not depend on `t` whenever `ρᵢⱼ ≠ 0` (uncorrelated cohorts, or proportional
@@ -174,36 +271,9 @@ theorem blup_cells_eq_aggMat_mulVec_blupWeight [Nonempty T] (hK : M.cellCov.PosD
     (hσ : ∀ i j t s, M.ρ i j ≠ 0 → M.σ i t * M.σ j s = M.σ i s * M.σ j t) (k : J) :
     Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (M.cellTarget k) 1
       = M.aggMat *ᵥ Core.blupWeight M.K (M.τ2 • 1) k := by
-  have : Nonempty J := ⟨k⟩
-  let t₀ := Classical.arbitrary T
-  let N : Matrix J J ℝ := fun i j => (M.cellCov * M.aggMat) (i, t₀) j
-  have hKA : M.cellCov * M.aggMat = (cohortInd : Matrix (J × T) J ℝ) * N := by
-    refine Matrix.ext fun x j => ?_
-    have e : ((cohortInd : Matrix (J × T) J ℝ) * N) x j = N x.1 j := by
-      rw [Matrix.mul_apply, Finset.sum_eq_single x.1
-        (fun b _ hb => by simp [cohortInd, Ne.symm hb]) (by simp)]
-      simp [cohortInd]
-    rw [e]
-    exact M.cellCov_mul_aggMat_apply_eq hσ x.1 x.2 t₀ j
-  have hℓ : M.cellTarget k
-      = (cohortInd : Matrix (J × T) J ℝ) *ᵥ (M.τ2 • (1 : Matrix J J ℝ)) k := by
-    funext x
-    rw [mulVec, dotProduct, Finset.sum_eq_single x.1 (fun b _ hb => by simp [cohortInd, Ne.symm hb])
-      (by simp)]
-    by_cases h : x.1 = k
-    · simp [cohortInd, cellTarget, h]
-    · simp [cohortInd, cellTarget, h, Matrix.one_apply_ne (Ne.symm h)]
-  have hXB : replicateCol Unit (1 : J × T → ℝ)
-      = (cohortInd : Matrix (J × T) J ℝ) * replicateCol Unit (1 : J → ℝ) := by
-    refine Matrix.ext fun x u => ?_
-    rw [Matrix.mul_apply, Finset.sum_eq_single x.1 (fun b _ hb => by simp [cohortInd, Ne.symm hb])
-      (by simp)]
-    simp [cohortInd, replicateCol]
-  have hAB : IsUnit (M.aggMatᵀ * (cohortInd : Matrix (J × T) J ℝ)) := by
-    rw [M.aggMat_transpose_mul_cohortInd]; exact isUnit_one
-  rw [Core.blup_eq_mulVec_blup_aggregate hK Core.replicateCol_one_mulVec_injective _ _ hKA hℓ hXB
-    hAB, M.aggMat_transpose_mul_cellCov_mul_aggMat, M.aggMat_transpose_mul_replicateCol,
-    M.aggMat_transpose_mulVec_cellTarget, Core.blupWeight_eq_blup (M.K_posDef_of_cellCov hK)]
+  rw [M.blupWeight_K_eq_blup_aggregate hK]
+  exact Core.blup_cells_eq_cohortAgg_mulVec hK M.sum_a
+    (fun i t s j => M.cellCov_mul_aggMat_apply_eq hσ i t s j) M.τ2 k
 
 /-- …so then the thesis's best predictor on the cohort means has the error of the best
 predictor from the cells. -/
@@ -213,7 +283,28 @@ theorem predMse_blupWeight_eq_cells [Nonempty T] (hK : M.cellCov.PosDef)
       = Core.predMse M.cellCov (M.cellTarget k) M.τ2
           (Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (M.cellTarget k) 1) := by
   rw [M.blup_cells_eq_aggMat_mulVec_blupWeight hK hσ k, ← Core.predMse_mulVec,
-    M.aggMat_transpose_mul_cellCov_mul_aggMat, M.aggMat_transpose_mulVec_cellTarget]
+    M.aggMat_transpose_mul_cellCov_mul_aggMat, aggMat, cellTarget,
+    Core.cohortAgg_transpose_mulVec_cohortTarget M.sum_a]
+
+/-- **The exact test for one target** (article 3, Theorem 3.1(iii)): the thesis's best predictor
+on the cohort means has the error of the best predictor from the cells iff `K̄(Ac*)` is constant
+over each cohort's periods (`c*` its weights, `A` the aggregation). -/
+theorem predMse_blupWeight_eq_cells_iff [Nonempty T] (hK : M.cellCov.PosDef) (k : J) :
+    Core.predMse M.K ((M.τ2 • (1 : Matrix J J ℝ)) k) M.τ2 (Core.blupWeight M.K (M.τ2 • 1) k)
+        = Core.predMse M.cellCov (M.cellTarget k) M.τ2
+          (Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (M.cellTarget k) 1)
+      ↔ ∀ i t s, (M.cellCov *ᵥ (M.aggMat *ᵥ Core.blupWeight M.K (M.τ2 • 1) k)) (i, t)
+          = (M.cellCov *ᵥ (M.aggMat *ᵥ Core.blupWeight M.K (M.τ2 • 1) k)) (i, s) := by
+  have : Nonempty J := ⟨k⟩
+  rw [M.predMse_cohortMeans_eq_cells_add hK k
+    (Core.sum_blupWeight (M.K_posDef_of_cellCov hK) _ k), add_eq_left]
+  have hq : ∀ x : J × T → ℝ, x ⬝ᵥ (M.cellCov *ᵥ x) = 0 ↔ x = 0 := fun x => by
+    refine ⟨fun h => by_contra fun hx => ?_, fun h => by simp [h]⟩
+    have := hK.dotProduct_mulVec_pos hx
+    simp only [star_trivial] at this
+    linarith
+  rw [hq, sub_eq_zero, eq_comm, M.blupWeight_K_eq_blup_aggregate hK]
+  exact Core.blup_cells_eq_cohortAgg_mulVec_iff hK M.sum_a M.τ2 k
 
 /-- The quadratic form of `K̄`: one `ρ`-form per period plus `τ²` times the squared cohort sums. -/
 lemma dotProduct_cellCov_mulVec (x : J × T → ℝ) :

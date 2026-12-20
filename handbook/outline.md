@@ -30,6 +30,9 @@ page target is dropped: it is a reference, not a read.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
+- (2026-12-20) Cohort means vs cells: the exact test "price zero iff `K̄(Ac*)` constant over each cohort's
+  periods" (`Core.blup_cells_eq_cohortAgg_mulVec_iff`, `Model.predMse_blupWeight_eq_cells_iff`) as a
+  watch-out next to the `res:blup` aggregation entry (article 3, Theorem 3.1(iii)).
 
 The numbered list below is the drafting record (old numbering), kept for history.
 

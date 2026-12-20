@@ -1443,6 +1443,23 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Theorem~\ref{thm:Blup_optimal} with $d = Ac$ (Lemma~\ref{lem:Blup_aggregate}).
 \end{proof}
 
+\begin{theorem}[An exact test for lossless aggregation]\label{thm:Blup_aggregate_iff}
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate_iff}
+  \leanok
+  \uses{def:Blup}
+  If $\ell = Bl$, $X = BN$ and $A^TB$ is invertible, then $d^* = A\,c^*$ ($c^*$ the best predictor
+  for $(A^TKA, A^TX, A^T\ell)$) if and only if $K(Ac^*)$ lies in the range of $B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal, lem:Blup_aggregate}
+  If $d^* = Ac^*$, then $Kd^* = \ell + X\lambda = B(l + N\lambda)$ (Lemma~\ref{lem:Blup_foc}).
+  Conversely let $K(Ac^*) = Bg$. $A$ and $N$ have full column rank, so the aggregated problem is
+  well posed; its first-order condition reads $A^TB(g - l - N\gamma) = 0$, so $g - l = N\gamma$ and
+  $K(Ac^*) - \ell = X\gamma$; $X^T(Ac^*) = x_0$ by Lemma~\ref{lem:Blup_aggregate}.
+  Corollary~\ref{cor:Blup_eq_of_normal} gives $Ac^* = d^*$.
+\end{proof}
+
 \begin{theorem}[Lossless aggregation]\label{thm:Blup_aggregate_lift}
   \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate,
         Credibility.Core.predMse_blup_aggregate_eq}
@@ -1454,10 +1471,8 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Blup_foc, cor:Blup_eq_of_normal, lem:Blup_aggregate}
-  $A$ and $N$ have full column rank, so the aggregated problem is well posed. Its first-order
-  condition reads $A^TB(Mc^* - l - Ng) = 0$, so $Mc^* - l = Ng$ and $K(Ac^*) - \ell = Xg$;
-  $X^T(Ac^*) = x_0$ by Lemma~\ref{lem:Blup_aggregate}. Corollary~\ref{cor:Blup_eq_of_normal} gives $Ac^* = d^*$.
+  \uses{thm:Blup_aggregate_iff}
+  $K(Ac^*) = B(Mc^*)$; Theorem~\ref{thm:Blup_aggregate_iff}.
 \end{proof}
 
 \begin{theorem}[Restricted classes]\label{thm:Blup_affine}
@@ -1502,28 +1517,37 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{proof}
 
 \begin{definition}[Cells and their aggregation to cohort means]\label{def:cellCov}
-  \lean{Credibility.Model.cellCov, Credibility.Model.aggMat, Credibility.Model.cohortInd,
-        Credibility.Model.cellTarget}
+  \lean{Credibility.Core.cohortAgg, Credibility.Core.cohortInd, Credibility.Core.cohortTarget,
+        Credibility.Model.cellCov, Credibility.Model.aggMat, Credibility.Model.cellTarget}
   \leanok
   \uses{def:obsCov}
   The cells $\mu_{jt}$ have covariance $\bar K$ (Definition~\ref{def:obsCov}), indexed by $J \times T$,
   and covariances $\tau^2\delta_{jk}$ with the level $\mu_k$. The cohort means are $A^T\mu$ with
   $A_{(j,t),k} = a_{jt}\delta_{jk}$ (eq.~(22)); $B_{(j,t),k} = \delta_{jk}$ is the cohort indicator.
+  $A$, $B$ and $\ell_k$ are defined for any weights $a$ (and any cell covariance); the thesis's
+  are the inverse-variance ones.
 \end{definition}
 
 \begin{lemma}[Aggregating the cells gives the thesis's moments]\label{lem:cellCov_aggregate}
-  \lean{Credibility.Model.sum_a, Credibility.Model.aggMat_transpose_mul_cellCov_mul_aggMat,
-        Credibility.Model.aggMat_transpose_mul_cohortInd,
-        Credibility.Model.aggMat_transpose_mulVec_cellTarget,
-        Credibility.Model.aggMat_transpose_mul_replicateCol,
-        Credibility.Model.aggMat_mulVec_injective, Credibility.Model.K_posDef_of_cellCov}
+  \lean{Credibility.Core.cohortInd_mulVec_apply, Credibility.Core.exists_eq_cohortInd_mulVec_iff,
+        Credibility.Core.cohortAgg_transpose_mul_cohortInd, Credibility.Core.cohortTarget_eq,
+        Credibility.Core.replicateCol_one_eq_cohortInd_mul,
+        Credibility.Core.cohortAgg_transpose_mulVec_cohortTarget,
+        Credibility.Core.cohortAgg_transpose_mul_replicateCol,
+        Credibility.Core.cohortAgg_mulVec_injective,
+        Credibility.Model.sum_a, Credibility.Model.aggMat_transpose_mul_cellCov_mul_aggMat,
+        Credibility.Model.K_posDef_of_cellCov, Credibility.Model.blupWeight_K_eq_blup_aggregate}
   \leanok
   \uses{def:cellCov, def:K}
-  $A^T\bar KA = K$ (eq.~(21)), $A^TB = I$, $A^T\ell_k = \tau^2e_k$, $A^T1 = 1$; so $A$ is injective and
-  $\bar K \succ 0$ implies $K \succ 0$.
+  For weights summing to one in each cohort: $A^TB = I$, $A^T\ell_k = \tau^2e_k$, $A^T1 = 1$,
+  $\ell_k = B(\tau^2e_k)$, $1 = B1$, so $A$ is injective; a cell vector lies in the range of $B$
+  iff it is constant over each cohort's periods. For the thesis's weights, $A^T\bar KA = K$
+  (eq.~(21)), so $\bar K \succ 0$ implies $K \succ 0$, and the best predictor on the cohort
+  means is the general one for $(A^T\bar KA, 1, \tau^2e_k)$.
 \end{lemma}
 \begin{proof}
   \leanok
+  \uses{lem:Core_blupWeight_eq_blup}
   The weights of each cohort sum to one; the rest is expanding the sums.
 \end{proof}
 
@@ -1566,6 +1590,37 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $a_{jt} = \sigma_{jt}^{-2}/\sum_s\sigma_{js}^{-2}$.
 \end{proof}
 
+\begin{theorem}[The exact test for cohort means]\label{thm:cohortMeans_test}
+  \lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_iff,
+        Credibility.Core.blup_cells_eq_cohortAgg_mulVec}
+  \leanok
+  \uses{def:cellCov}
+  For any cell covariance $\bar K \succ 0$ and weights summing to one in each cohort, let $c^*$ be
+  the best predictor of $\mu_k$ on the cohort means. Then $Ac^* = d^*$, the best predictor from the
+  cells, if and only if $\bar K(Ac^*)$ is constant over each cohort's periods. In particular
+  $Ac^* = d^*$ for every target when $\bar KA$ is constant over each cohort's periods.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_aggregate_iff, lem:cellCov_aggregate}
+  Theorem~\ref{thm:Blup_aggregate_iff} with $B$ the cohort indicator, and Lemma~\ref{lem:cellCov_aggregate}
+  for the range of $B$. If $\bar KA$ is constant over periods, so is $\bar KAc^*$.
+\end{proof}
+
+\begin{corollary}[The price is zero exactly under the test]\label{cor:cohortMeans_price_zero}
+  \lean{Credibility.Model.predMse_blupWeight_eq_cells_iff}
+  \leanok
+  \uses{def:cellCov}
+  The thesis's best predictor on the cohort means has the error of the best predictor from the
+  cells iff $\bar K(Ad^*_K)$ is constant over each cohort's periods.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:cohortMeans_price, thm:cohortMeans_test, lem:cellCov_aggregate, lem:Core_blup_foc}
+  By Theorem~\ref{thm:cohortMeans_price} the price is $(Ad^*_K - d^*)^T\bar K(Ad^*_K - d^*)$, zero iff
+  $Ad^*_K = d^*$ since $\bar K \succ 0$; then Theorem~\ref{thm:cohortMeans_test}.
+\end{proof}
+
 \begin{theorem}[Cohort means lose nothing when the noise keeps its shape]\label{thm:cohortMeans_lossless}
   \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight,
         Credibility.Model.predMse_blupWeight_eq_cells}
@@ -1578,12 +1633,10 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Blup_aggregate_lift, lem:cellCov_mul_aggMat, lem:cellCov_aggregate,
-    lem:Core_blupWeight_eq_blup}
-  By Lemma~\ref{lem:cellCov_mul_aggMat}, $\bar KA = BN$; also $\ell_k = B(\tau^2e_k)$, $1 = B1$ and
-  $A^TB = I$, so Theorem~\ref{thm:Blup_aggregate_lift} applies; Lemma~\ref{lem:cellCov_aggregate}
-  identifies the aggregated problem with $(K, 1, \tau^2e_k)$, whose solution is the one of
-  Lemma~\ref{lem:Core_blupWeight_eq_blup}.
+  \uses{thm:cohortMeans_test, lem:cellCov_mul_aggMat, lem:cellCov_aggregate}
+  By Lemma~\ref{lem:cellCov_mul_aggMat}, $\bar KA$ is constant over periods, so
+  Theorem~\ref{thm:cohortMeans_test} applies; Lemma~\ref{lem:cellCov_aggregate}
+  identifies the aggregated problem with $(K, 1, \tau^2e_k)$.
 \end{proof}
 
 \begin{remark}[Finding 92: the cost of aggregating cells to cohort means]\label{rem:cohortMeans}
@@ -1591,7 +1644,8 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   Theorem~\ref{thm:cohortMeans_lossless} the price is positive in the examples computed: crossing
   shares $w = (1, 4; 4, 1)$ cost $3\%$, $20\%$, $152\%$ of the cells' error at $\rho = 0.3, 0.6, 0.9$;
   a cohort growing $20\%$ a year against a flat one over five years costs under $1\%$ at
-  $\rho \le 0.6$. Open: the converse, and the price with fitted moments.
+  $\rho \le 0.6$. For one target the converse is exact: Corollary~\ref{cor:cohortMeans_price_zero}.
+  Open: the price with fitted moments.
 \end{remark}
 
 \begin{remark}[Finding 89: estimated ultimates as pricing data]\label{rem:ultimates_pricing}

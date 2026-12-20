@@ -32,8 +32,8 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 |--------|------|
 | Theorem 3.1 (i) error from the compressed moments | `Core.predMse_mulVec` |
 | Theorem 3.1 (ii) exact price | `Core.predMse_aggregate_eq_blup_add`; cohort means under (M2): `Model.predMse_cohortMeans_eq_cells_add` |
-| Theorem 3.1 (iii) exact test for one target | *hand proof* (Lemma 2.1 twice); not in Lean. The sufficient direction for every target is the lifting lemma below |
-| Corollary 3.2 (free aggregation) | `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq` (any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
+| Theorem 3.1 (iii) exact test for one target | `Core.blup_cells_eq_cohortAgg_mulVec_iff` (any `K̄ ≻ 0`, any cohort weights summing to one; from the general `Core.blup_eq_mulVec_blup_aggregate_iff`: `d* = Ac*` iff `K̄Ac*` lies in the range of the cohort indicator); as a price under (M2): `Model.predMse_blupWeight_eq_cells_iff` |
+| Corollary 3.2 (free aggregation) | `Core.blup_cells_eq_cohortAgg_mulVec` (cohort means; from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`: any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
 | Corollary 3.2 (b) common shock | *hand algebra* from the entries of `K̄A`; not in Lean |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
