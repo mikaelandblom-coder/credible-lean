@@ -1247,6 +1247,24 @@ theorem factorPrice_misjudged {τ2 N a : ℝ} (h1 : τ2 + a * N ≠ 0) (h2 : τ2
   field_simp
   ring
 
+namespace LevelNoisePortfolio
+
+variable {μ τ2 : ℝ} {w : ∀ j, ι j → ℝ} (N : LevelNoisePortfolio m P μ τ2 w)
+
+/-- The error of the `v`-rule with the factor `z = τ²/(τ² + a N*)` of a misjudged noise level:
+`mse_vRule` with its factor-price term written by `factorPrice_misjudged`. -/
+theorem mse_vRule_misjudged (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0) {a : ℝ}
+    (h1 : τ2 + a * N.estVar j ≠ 0) :
+    P[fun ω => (N.vRule j v (τ2 / (τ2 + a * N.estVar j)) ω - N.L j ω) ^ 2]
+      = τ2 * N.estVar j / (τ2 + N.estVar j)
+        + τ2 ^ 2 * N.estVar j ^ 2 * (1 - a) ^ 2 / ((τ2 + a * N.estVar j) ^ 2 * (τ2 + N.estVar j))
+        + (τ2 / (τ2 + a * N.estVar j)) ^ 2 * (N.noiseV j v - N.estVar j) := by
+  have hN : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  have hd : τ2 + N.estVar j ≠ 0 := by positivity
+  rw [N.mse_vRule hτ j v hV, factorPrice_misjudged h1 hd]
+
+end LevelNoisePortfolio
+
 end Portfolio
 
 end Credibility.VarianceBlend

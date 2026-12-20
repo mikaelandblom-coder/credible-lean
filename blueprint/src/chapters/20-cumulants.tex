@@ -2124,6 +2124,18 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   Common denominator; $\tau^2(\tau^2+N^*) - \tau^2(\tau^2+aN^*) = \tau^2N^*(1-a)$.
 \end{proof}
 
+\begin{corollary}[Error of the rule with a misjudged noise level]\label{cor:mse_vRule_misjudged}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_misjudged}
+  \leanok
+  \uses{thm:mse_vRule, lem:factorPrice_misjudged}
+  Theorem~\ref{thm:mse_vRule} for $z = \tau^2/(\tau^2+aN^*)$, with its wrong-factor term written by Lemma~\ref{lem:factorPrice_misjudged}.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:mse_vRule, lem:factorPrice_misjudged}
+  Rewrite with the two.
+\end{proof}
+
 \begin{remark}[Finding 121: where the three terms matter]
   The wrong-$z$ price is about $\tau^2 z^*(1-z^*)^2\Delta^2$, $\Delta$ the log error of the noise-to-signal ratio: largest at $z^*=1/3$, gone as
   $z^*\to1$. The wrong-weights price relative to the best error $z^*N^*$ is about $z(\rho-1)$, $\rho = N^v/N^*$: it grows with $z$. A single exponent
