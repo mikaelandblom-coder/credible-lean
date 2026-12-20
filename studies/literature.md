@@ -461,8 +461,8 @@ credibility texts assume independence across risks. "No references" is too stron
   Variance 2(1), 66–80 (read in full, casact.org). ML/REML for Hachemeister and Dannenburg
   under normality. Their correlated errors (MA(1), AR(1), exchangeable) are **within one risk
   over time**; risks stay independent ("yᵢ and yⱼ are statistically independent for i ≠ j").
-  They survey the actuarial correlated-error work the same way: Cossette & Luong (2003,
-  weighted least squares) and Lo, Fung & Zhu (2006, 2007, GEE), all within-panel; Frees et
+  They survey the actuarial correlated-error work the same way: Cossette & Luong (2003, *Generalized least squares estimators for covariance parameters for credibility regression models with moving average errors*,
+  weighted least squares) and Lo, Fung & Zhu (2006, *Generalized estimating equations for variance and covariance parameters in regression credibility models*; 2007, GEE), all within-panel; Frees et
   al. (1999) and Antonio & Beirlant (2006) "only independent error structure". So the
   actuarial mixed-model line supports the thesis's finding: correlation *across* risks in the
   same period is not treated there.
@@ -514,9 +514,9 @@ not re-checked online.
   than the number of units; they recommend OLS with panel-corrected standard errors. Same
   lesson as the thesis's over-parametrization worry and our studies S6, S11–S13 (restrict or
   damp `K̂`).
-- Driscoll & Kraay (1998), Rev. Econ. Stat. 80, 549–560; Pesaran (2006), *common correlated
-  effects*, Econometrica 74, 967–1012; Bai (2009), interactive fixed effects, Econometrica
-  77, 1229–1279: cross-sectional dependence as common factors with unit-specific loadings, the
+- Driscoll & Kraay (1998, *Consistent covariance matrix estimation with spatially dependent panel data*, Rev. Econ. Stat. 80, 549–560); Pesaran (2006), *common correlated
+  effects*, Econometrica 74, 967–1012; Bai (2009, *Panel data models with interactive fixed effects*, Econometrica
+  77, 1229–1279): cross-sectional dependence as common factors with unit-specific loadings, the
   rank-one / low-rank `K` of Core (old roadmap "period shocks are already in"; now `notes/roadmap.md` §2b, `Shock`).
 - Separating a common component from sampling noise of known relative size `1/wⱼₜ` is the
   method-of-moments step of variance-component estimation (Henderson's method III; in small-area
@@ -584,17 +584,17 @@ same-period cross-product estimators is new here, as in §8.
 ### 10c. Evolutionary and state-space credibility (Step 3, time dimension)
 - Gerber & Jones (1975), *Credibility formulas of the updating type*, TSA 27 (also in Kahn,
   ed., *Credibility*): recursive (exponential-smoothing) credibility holds iff the covariances
-  have a specific form. Sundt (1981, Scand. Act. J.; 1983) generalizes; Jewell (1975) names the
-  class "evolutionary"; Kremer (1982) links to exponential smoothing.
+  have a specific form. Sundt (1981, *Recursive credibility estimation*, Scand. Act. J.; 1983) generalizes; Jewell (1975) names the
+  class "evolutionary"; Kremer (1982, *IBNR-claims and the two-way model of ANOVA*) links to exponential smoothing.
 - Zehnwirth (1985), *Linear filtering and recursive credibility estimation*, ASTIN Bull.
   15(1), 19–36 (**read**, intro): projection/innovation proof, Kalman-type filters valid
-  without normality (linear least squares only). De Jong & Zehnwirth (1983): credibility as a
+  without normality (linear least squares only). De Jong & Zehnwirth (1983, *Credibility theory and the Kalman filter*): credibility as a
   Kalman filter. Used: a common AR(1) factor has a state-space form, so the app can compute the
   Step 3 predictor by a Kalman filter instead of inverting `K` over all cells; the Lean
   statement stays the closed form.
 - Bühlmann & Gisler (2005): evolutionary models are **chapter 9** ("Evolutionary credibility
   models and recursive calculation", §9.5 Kalman filter), not chapter 10 (table of contents).
-- Pinquet, Guillén & Bolancé (2001), ASTIN Bull. 31(2), 337–348; Bolancé, Guillén & Pinquet
+- Pinquet, Guillén & Bolancé (2001, *Allowance for the age of claims in bonus-malus systems*, ASTIN Bull. 31(2), 337–348); Bolancé, Guillén & Pinquet
   (2003), IME; Pinquet (2020), *Poisson models with dynamic random effects and nonnegative
   credibilities per period*, ASTIN Bull. 50(2), 585–618; Ahn et al. (arXiv 2109.07956). Per-risk
   stationary random effects; the weight on old claims falls with their age. Pinquet (2020): an
@@ -610,7 +610,7 @@ same-period cross-product estimators is new here, as in §8.
   Danish commercial lines. Not read.
 
 ### 10d. Common factors (Step 3, cross-section)
-- Stock & Watson (2002), JASA 97, 1167–1179 and JBES 20, 147–162: approximate dynamic factor
+- Stock & Watson (2002, *Forecasting using principal components from a large number of predictors*, JASA 97, 1167–1179) and JBES 20, 147–162: approximate dynamic factor
   model `Xᵢₜ = λᵢ(L)fₜ + uᵢₜ`, factors by principal components, consistent for many series.
   Asymptotics need many series and periods; our card count is small, so PCA estimates of `λ`
   are noisy. Used: the model form of Step 3 (`λᵢλⱼΓₜₛ`); §9's Pesaran (2006) and Bai (2009)
@@ -620,7 +620,7 @@ same-period cross-product estimators is new here, as in §8.
   known covariance; EBLUP (R package `sae2`, also a "dynamic" variant without stationarity).
   The AR(1) is *per area*, areas independent. Datta, Lahiri, Maiti & Lu (1999), JASA 94,
   1074–1082: random-walk area effects (hierarchical Bayes). Pfeffermann & Burck (1990), Survey
-  Methodology 16; Pfeffermann & Tiller (2006), JASA: state-space SAE with benchmarking. A Census
+  Methodology 16; Pfeffermann & Tiller (2006, *Small-area estimation with state-space models subject to benchmark constraints*, JASA): state-space SAE with benchmarking. A Census
   working paper (2024, RRS2024-08) finds AR(1), random-walk and Rao–Yu models often beaten in
   short series. Used: Rao–Yu's per-unit AR(1) is the Pinquet-type alternative to a common
   factor (a `diag` block in time per card); worth a switch value "per-card AR(1)" if the
@@ -645,7 +645,7 @@ same-period cross-product estimators is new here, as in §8.
   months' lag). Note the lag: `Dₜ` for recent months arrives late, like reporting delay.
 
 ### 10f. Panels with entry and exit (Q5)
-- Frees, Young & Luo (1999), IME 24, 229–247; Frees, Young & Luo (2001), NAAJ 5(4), 24–42
+- Frees, Young & Luo (1999), IME 24, 229–247; Frees, Young & Luo (2001, *Case studies using panel data models*, NAAJ 5(4), 24–42)
   (case studies); Frees (2004), *Longitudinal and Panel Data*, CUP: unbalanced panels are
   handled by the mixed model directly (each unit its own `Tᵢ`), as our `Unequal` (`obs j`).
   Exited units stay in the data: their past cells inform the collective mean, the season,
@@ -707,10 +707,10 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   *covariance parameters* are as `T` grows, and that is all the predictor needs.
 - Bai & Ng (2002), *Determining the number of factors in approximate factor models*,
   Econometrica 70(1), 191–221: information criteria for the number of factors, large `N` and
-  `T`; reported to overestimate in small samples. Bai (2003), Econometrica 71 (from memory):
+  `T`; reported to overestimate in small samples. Bai (2003, *Inferential theory for factor models of large dimensions*, Econometrica 71; from memory):
   inferential theory for PCA factors. Used: the student's "one factor or several" question;
   with few cards prefer the lag-moment checks below.
-- Forni, Hallin, Lippi & Reichlin (2000, REStat) generalized dynamic factor model and Doz,
+- Forni, Hallin, Lippi & Reichlin (2000, *The generalized dynamic-factor model: identification and estimation*, REStat) generalized dynamic factor model and Doz,
   Giannone & Reichlin (2011, J. Econometrics; 2012, REStat): PCA first, then a Kalman
   smoother; Gaussian quasi-ML is consistent under misspecification and non-normality for
   large `N` (from memory; not found in this search). Used: the two-step idea (moments, then
@@ -728,7 +728,7 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
   (arXiv 2610.00766) adds the lag-0 covariance back. Used: the same idea answers our lag-0
   confounding (below): lagged cross-moments contain no `C`, no `s²/w`, and for `i ≠ j` no
   `τ²` and no `Gᵢ`.
-- Identification and normalisation. Bai & Wang (2015, JBES; Columbia discussion paper):
+- Identification and normalisation. Bai & Wang (2015, *Identification and Bayesian estimation of dynamic factor models*, JBES; Columbia discussion paper):
   identification of dynamic factor models with lower-triangular loadings (positive diagonal)
   or unit factor-innovation variance; treating a dynamic model as static needs more
   restrictions than necessary. A scalar normalisation (arXiv 2412.01367) identifies loadings
@@ -774,7 +774,7 @@ Step 4 is "when does the factor cancel"; the normalisation result below serves b
     BU-691-M, abstract): ANOVA estimators from balanced data remain uniformly minimum variance among
     unbiased translation-invariant quadratic estimators for arbitrary kurtosis. That is optimality,
     not our covariance formula, and balanced designs only.
-  - Asymptotics: Brown (1976, Ann. Statist. 4, abstract): limiting distributions of MINQUE and
+  - Asymptotics: Brown (1976, *Asymptotic behavior of MINQUE-type estimators of variance components*, Ann. Statist. 4, abstract): limiting distributions of MINQUE and
     I-MINQUE for iid replications with "modest assumptions on the sampled distribution".
   - Textbook form of the fourth-moment variance of one or two quadratic forms: see the entry
     "Variance of a quadratic form beyond normality" (§ below; Atiqullah 1962, Searle 1971).
@@ -891,9 +891,9 @@ Write `Σ_h(i, j)` for the covariance of cards `i, j` at months `t, t + h`.
 **Estimating φ in short series (app, 2026-11-21).** Web search (abstracts); nothing read in full.
 - Andrews (1993), *Exactly median-unbiased estimation of first order autoregressive/unit root
   models*, Econometrica 61(1), 139–165: median-unbiased AR(1) by inverting the median of the LS
-  estimator, by simulation, under i.i.d. normal errors. Sørbye, Nicolau & Rue (2022), Stat.
-  Inference Stoch. Process. (arXiv 2010.05870): model-based bias correction for AR(1)/AR(2)
-  with 10–50 points. Krone, Albers & Timmerman (2017, PMC5227053): short-series AR(1) estimators
+  estimator, by simulation, under i.i.d. normal errors. Sørbye, Nicolau & Rue (2022, *Finite-sample properties of estimators for first and second order autoregressive processes*, Stat.
+  Inference Stoch. Process.; arXiv 2010.05870): model-based bias correction for AR(1)/AR(2)
+  with 10–50 points. Krone, Albers & Timmerman (2017, *A comparative simulation study of AR(1) estimators in short time series*, PMC5227053): short-series AR(1) estimators
   compared; exact ML usually best. Not used yet: both corrections need a distribution (optional
   layer) and simulation in every fit.
 - Used: Gaussian quasi-likelihood (Kalman filter) for an AR(1) observed with noise, as an
