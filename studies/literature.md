@@ -1347,7 +1347,7 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     confirmed: the collective-mean weights that minimise the MSE conditional on the levels, and when they
     differ from `b ∝ z`. Also noted: Stefan & Rao (2026) split each sample, fit on one half and predict
     from the other, which gives a design-unbiased EB and its MSE (the cross-fitting remedy again, cf. Finding 35).
-    Lahiri & Salvati (2023) let model parameters vary by area, with pooled estimating equations,
+    Lahiri & Salvati (2023, *A nested error regression model with high-dimensional parameter for small area estimation*, JRSS B) let model parameters vary by area, with pooled estimating equations,
     next to our own-against-pooled variances (law (b)).
 - *Settled 2026-11-25 without the 2011 PDF* (owner's upload, next item): the BPE criterion and weights.
 - **Zhang & Jiang (2025)**, "Modified observed best prediction strategies for small area estimation with
@@ -1398,8 +1398,8 @@ ZCC17: 4), abstracts read for every credibility paper among them. Semantic Schol
 - Yeo & Valdez (2006): CiteSeerX record 10.1.1.585.8698 (PDF availability not checked).
 - Ebrahimzadeh et al. (2013), *Claim dependence with common effects in credibility models with error
   uniform dependence*, World Appl. Sci. J. 27(12), 1551–1560: `www.idosi.org/wasj/wasj27(12)13/5.pdf`.
-- Poon (2013), SFU MSc project, *Spatial cross-sectional credibility models with general dependence
-  structure among risks*: `summit.sfu.ca` etd7657 (the basis of Poon & Lu 2015, *A spatial cross-sectional credibility model with dependence among risks*, below).
+- Poon (2013, *Spatial cross-sectional credibility models with general dependence
+  structure among risks*, SFU MSc project): `summit.sfu.ca` etd7657 (the basis of Poon & Lu 2015, *A spatial cross-sectional credibility model with dependence among risks*, below).
 - (2019) JIMO, *Multidimensional balanced credibility model with time effect
   and two level random common effects* (DOI 10.3934/jimo.2019004) and (2020) *Quantile
   credibility models with common effects*, Risks 8(4) 100: open access (publisher sites not allowed).
@@ -1423,14 +1423,14 @@ ZCC17: 4), abstracts read for every credibility paper among them. Semantic Schol
   and the estimators from same-period cross products (and those must be compared with theirs).
 - *Unbiased structural-parameter estimators (paper §9: EIJK12 "probably the closest prior art").*
   Unchanged: EIJK12 not read; the 2019 JIMO paper also give "unbiased estimators of structural
-  parameters" for two-level common effects; Yang & Wang (2022, CSTM, DOI 10.1080/03610926.2022.2150057)
+  parameters" for two-level common effects; Yang & Wang (2022, *Estimation of structural parameters in balanced Bühlmann credibility model with correlation risk*, CSTM, DOI 10.1080/03610926.2022.2150057)
   REML and linear Bayes for the balanced Bühlmann model with correlation risk. All are for permanent
   common effects, so they estimate a level covariance, not `C` from same-period cross products.
 - *Factor outside `[0, 1]`, what to report (Findings 3, 17).* No abstract in the citing set mentions
   it. Huang & Wu (2015, read) say the premium leaves the classical form; nothing on `z ∉ [0, 1]`.
 - *Price of the blend form (Finding 18).* Huang & Wu (2015) note the gap qualitatively (§8); no citing
   abstract quantifies it.
-- *Hierarchical with correlated noise and pair estimators (Finding 13).* EIJK (2013, CSTM 42(18))
+- *Hierarchical with correlated noise and pair estimators (Finding 13).* EIJK (2013, *Claim dependence induced by common effects in hierarchical credibility models*, CSTM 42(18))
   "three-level common effects model ... across portfolios, across individuals and simultaneously
   across time within individuals", premiums by projection; again permanent effects, noise
   independent across risks as far as the abstract says. **Settled 2026-11-29** from EIJK12 §2.2 (owner's
@@ -1842,7 +1842,7 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
   may not have been pursued: after a common trend, the cross-state correlation is ≈ 0 on these data.
 - *Workers' compensation (S86).* Klugman (1992) gives 121 occupation classes × 7 years of payroll and
   permanent partial disability losses (NCCI); R's `insuranceData` ships them as `WorkersComp`, with Frees,
-  Young and Luo (2001, NAAJ 5(4), "Case studies using panel data models") as the panel-data reference, and
+  Young and Luo (2001, *Case studies using panel data models*, NAAJ 5(4)) as the panel-data reference, and
   CASdatasets has them as `usworkcomp`. (Earlier note "fit years 1–6, predict year 7": not so for Frees et
   al., below; Klugman's own split unchecked.)
 - *Frees, Young & Luo (2001), NAAJ 5(4), 24–42, §4, pp. 33–35 read (owner's library copy, 2026-11-29; Table 4,
@@ -1873,7 +1873,7 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
 `paper/references.tex` marked eleven entries "title not checked"; nine are now confirmed from publisher,
 RePEc, CAS or IIASA listings: Cossette & Luong (2003, IME 32(2), 281–293: *GLS estimators for covariance
 parameters for credibility regression models with moving average errors*; secondary sources describe it as
-WLS), Datta, Ghosh, Steorts & Maples (2011, Test 20(3)), Fung & Xu (*Estimation and robustness of linear
+WLS), Datta, Ghosh, Steorts & Maples (2011, *Bayesian benchmarking with applications to small area estimation*, Test 20(3)), Fung & Xu (*Estimation and robustness of linear
 mixed models in credibility context*, Variance 4(1), dated 2009 by the journal, 2010 elsewhere), Happ, Maier &
 Merz (**2014**, not 2011 as cited before; Variance 8(1)), Jewell (1973, ORC Report 73-7, Berkeley), Jewell (1975,
 IIASA Research Memorandum; no Giornale version found), Lo, Fung & Zhu (2006, IME 39(1), 99–113; their ASTIN
@@ -1975,8 +1975,8 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   from a Pareto curve, and the lower layer's experience times a curve relativity as a third estimator of the
   next layer; minimum-variance weights `∝ Σ⁻¹1` (his 2.11), written recursively up the tower. Parametric
   (single-parameter Pareto, delta method for the curve's uncertainty); "vertical" borrowing, no cohorts.
-- *Robbin (2013), "The Theory of Split Credibility", Variance 7(1), 29–… (open copy; abstract, intro and
-  conclusion read).* Primary/excess split as in the NCCI experience-rating plan, collective risk model. Asks why
+- Robbin (2013, *The Theory of Split Credibility*, Variance 7(1), 29–…; open copy; abstract, intro and
+  conclusion read). Primary/excess split as in the NCCI experience-rating plan, collective risk model. Asks why
   a split should beat unsplit credibility; finds that with optimal split credibilities it may or may not do
   appreciably better, and that optimal split values can be negative, above 1, or inverted (excess above primary);
   calls for a stronger justification. His split is one weight per layer, each layer's own data only.
@@ -2019,7 +2019,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   scored by ordered Lorenz curves and Gini indices with a constant base (segmentation) and with one score as base
   for the other (ratemaking). Alarm credit not predictive, coverage strongly. The same group: Shi & Yang (2018,
   JASA 113, pair copulas for experience rating), Lee & Shi (2019, IME 87, dependent frequency–severity, longitudinal),
-  Frees, Lee & Yang (2016, Risks 4(1):4, multivariate frequency–severity; MDPI copy blocked, not read).
+  Frees, Lee & Yang (2016, *Multivariate frequency-severity regression models in insurance*, Risks 4(1):4; MDPI copy blocked, not read).
 - *Wüthrich, "Model selection with Gini indices under auto-calibration"* (arXiv 2207.14372; Eur. Actuar. J. 2023;
   read §1–2, abstract): the Gini index is rank-based, not a consistent score in general; it is strictly consistent
   only within auto-calibrated models. So a Gini comparison needs a calibration check beside it.
@@ -2044,7 +2044,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   Large claims: Gisler (1980) truncates all claims at one portfolio level chosen to minimise MSE (semi-linear
   credibility, after De Vylder 1976); an explicit asymptotic optimal truncation point, EJOR 298 (2022) 752–768;
   contract-dependent trimming, Künsch (1992) and Gisler & Reinhard (1993, robust credibility); excess claims treated
-  apart, Dornheim & Brazauskas (2011). Used: `v^α` with α fitted per coverage, and Gisler's portfolio cap chosen by
+  apart, Dornheim & Brazauskas (2011, *Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective*, IME). Used: `v^α` with α fitted per coverage, and Gisler's portfolio cap chosen by
   inner cross-validation rather than his MSE formula (cell totals only, no claim sizes outside BC).
   *Added for S112 / Finding 66 (search abstract only, not fetched):* the EJOR paper is Cheung, Yam & Zhang (2022),
   *Satisficing credibility for heterogeneous risks*, EJOR 298(2), 752–768: an explicit optimal truncation point, up
@@ -2070,14 +2070,14 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
 - *Added for S99 / Finding 55 (from memory, not fetched).* Zellner (1986), the g-prior `Γ = g(XᵀX)⁻¹`, in *Bayesian
   Inference and Decision Techniques* (eds. Goel & Zellner): the posterior mean is `g/(1 + g)` times least squares.
   George & Foster (2000), *Calibration and empirical Bayes variable selection*, Biometrika 87(4), 731–747: `g` by
-  empirical Bayes. DerSimonian & Laird (1986), Control. Clin. Trials 7, 177–188: the heterogeneity statistic `Q`
+  empirical Bayes. DerSimonian & Laird (1986, *Meta-analysis in clinical trials*, Control. Clin. Trials 7, 177–188): the heterogeneity statistic `Q`
   and the moment estimator `(Q − df)/…` of a between-study variance, here with years as the studies. Copas (1986,
   above): shrinkage when the future differs from the past, the case `γ_Q` covers. B&G (2005) ch. 8: Hachemeister's
   collective regression estimated with the credibility weights, the `Γ⁻¹ = 0` case of Finding 55 (A).
 - *Added for S103 / Finding 60 (searched 2026-11-30).* Shao (1993), *Linear model selection by cross-validation*,
-  JASA 88, 486–494, and Shao (1997, Statistica Sinica 7): leave-one-out CV is inconsistent between nearly equal
+  JASA 88, 486–494, and Shao (1997, *An asymptotic theory for linear model selection*, Statistica Sinica 7): leave-one-out CV is inconsistent between nearly equal
   models; the usual explanation is that the held-out noise in the loss difference is of the same order as the
-  true difference. Arlot & Celisse (2010, Statistics Surveys; arXiv 0907.4728) survey it. Forecast comparison:
+  true difference. Arlot & Celisse (2010, *A survey of cross-validation procedures for model selection*, Statistics Surveys; arXiv 0907.4728) survey it. Forecast comparison:
   small-sample size and power of Diebold–Mariano (Harvey, Leybourne & Newbold 1997; Coroneo & Iacone 2020,
   J. Appl. Econometrics). Not seen: the bound of one year's effect size by √(M̄W/(cσ²)) for credibility fits, the
   first-order-noise against second-order-signal argument made explicit (Finding 60).
@@ -3240,7 +3240,7 @@ Task: read the three index entries that were "abstract only", cited in 3+ sectio
 ### 10bt. Per-cohort intervals for shrinkage estimators: conditional versus unconditional error, bootstrap, conformal, asymmetric loss (2026-12-12, for S159, Finding 105 and review lead L4; SciSpace and alphaXiv; Zhang & Tuoto and Xie read as alphaXiv reports, both OA; the rest abstracts only; environment *Default*)
 - **Three meanings of "conditional".** (i) *Given the data* `y` (posterior, Bayes credible interval, the conditional MSE `cMSE` of Sugasawa & Kubokawa 2014, CIRJE F-series, abstract: for non-normal families `cMSE` and the usual MSE differ at **first** order, in normal theory at second). (ii) *Given the area's own level* `θⱼ` (the frequentist per-area question; Reluga et al. 2026, §10bs above; ours, `Core.integral_sq_blend_given_level`). (iii) *Unconditional*: averaged over both (Prasad–Rao; every MSE in `Core.Estimates`). The EBLUP literature below targets (iii) or (i); a per-cohort frequentist interval is (ii) and is what the practitioner asks when one cohort's price is challenged.
 - **MSE and intervals for the EBLUP, all (iii).** Prasad & Rao (1990, JASA; secondary: `g₁ + g₂ + 2g₃`), Datta & Lahiri (2000, Stat. Sinica; "unified measure", second-order MSE for REML/ML, abstract), Kubokawa (2009/2010, CIRJE; third-order MSE and confidence interval), Diao, Smith & Datta (2014, SJS; second-order-correct CI for Fay–Herriot, abstract), Shiferaw & Galpin (2016, J. Iranian Stat. Soc.; "area specific" CI from an area-specific MSE; abstract only, whether it is conditional on `θⱼ` not checked). **Chatterjee, Lahiri & Li (2008, Ann. Statist.; arXiv)**: parametric bootstrap of the centred and scaled EBLUP, coverage error `O(m⁻³/²)`, MSPE-based intervals "under- or over-cover"; Hall & Maiti (2006, JRSS-B; §10 above); **Chen, Hirose & Lahiri (2025, JASA)**: a double bootstrap and a suitable pivot keep `O(m⁻³/²)` even when the effects are non-normal with a known law. All are *marginal over the areas*: the guarantee is averaged over the `m` areas' levels. None of the abstracts states coverage by an area's own level.
-- **Asymmetric loss, SAE.** **Ma, Nguyen & Jiang (2025, JASA)**, "Developing a practical measure: an asymmetric mean squared prediction error for SAE": an AMSPE weights over- and under-prediction differently; abstract only (a related best predictor under asymmetric loss; not read). Longford (2014, S. African Stat. J., "Policy-related small-area estimation", abstract): composite and EB estimators are inefficient for a wide range of asymmetric utilities; no single estimator suits all purposes. (Longford 2013, cited at `FINDINGS.md` Finding 95, is on variance estimates: a different paper.)
+- **Asymmetric loss, SAE.** **Ma, Nguyen & Jiang (2025, *Developing a practical measure: an asymmetric mean squared prediction error for small area estimation*, JASA)**: an AMSPE weights over- and under-prediction differently; abstract only (a related best predictor under asymmetric loss; not read). Longford (2014, S. African Stat. J., "Policy-related small-area estimation", abstract): composite and EB estimators are inefficient for a wide range of asymmetric utilities; no single estimator suits all purposes. (Longford 2013, cited at `FINDINGS.md` Finding 95, is on variance estimates: a different paper.)
 - **Asymmetric loss, credibility.** Zellner (1986, JASA, LINEX; Bayes estimates differ from the posterior mean by a shift of order the posterior variance), Wen, Wu & Zhao (2009, JIMO; the generalized weighted loss gives a premium with a positive safety loading; the credibility premiums are convex combinations of collective premium and a function of the claims), Li et al. (credibility under LINEX with dependence, time-varying effects; Chinese-journal abstracts). One theme: the asymmetric-loss premium is the BLUP plus a loading of order the *error variance*, which is what the conditional MSE `z²D + (1 − z)²(θⱼ − μ)²` makes cohort-specific. Not read in full.
 - **Conformal, in-sample.** **Zhang & Tuoto (2026), "Conformal confidence intervals with an application to small area estimation", arXiv:2608.02766** (read in full; OA). Target: the unknown expectations `θᵢ` of the in-sample outcomes, coverage `(1/m)Σ Pr(θᵢ ∈ Cᵢ) = α` over a split-sampling design, no IID assumption on the sample. *Conformal shrinkage interval* (CSI): split the areas into a training set (fits `μ(x)`) and a calibration set, score `bᵢ = ½(yᵢ − μᵢ)`, interval `½(yⱼ + μⱼ) ± |b|₍ₙ₋ₖ₊₁₎`. Exact coverage of `θⱼ` iff `μⱼ = θⱼ` or the noise `yᵢ − θᵢ` is symmetric; otherwise a miscoverage term (their eq. 7). The asymmetric version (ACSI) loses coverage fast under skew (84% for Exp(1) at nominal 95%). In their Italian commuting data, simulations: split-CSI covers 95.1% at every `w`, EBLUP intervals "erratic" (86–99%), direct intervals collapse to 64–69% when the sampling variance is the IID one. They state the limit (Barber, Candès, Ramdas & Tibshirani 2021): conformal validity is marginal, "no conformal method can guarantee the prediction coverage of any particular out-of-sample outcome". *Heteroskedastic `Dᵢ` is not treated*; S159's `csi` standardizes the scores by `√Dᵢ`: an adaptation, not theirs.
 - **Empirical-Bayes intervals, economics.** **Xie (2026), "Nonparametric empirical Bayes confidence intervals", arXiv:2605.08551** (read as alphaXiv report; OA). Heteroskedastic normal means `Yᵢ | θᵢ ~ N(θᵢ, σᵢ²)`, `θᵢ ~ G` unknown; interval = posterior quantiles of `θᵢ | Yᵢ` with `G` estimated by deconvolution. Exact **conditional on `Yᵢ`** (meaning (i)), asymptotically; the minimax rate of posterior quantiles and of the conditional coverage error is *logarithmic* in `n` (a posterior mean can be nearly parametric, a quantile cannot). Cox–Morris (parametric, normal prior) intervals undercover under a non-normal `G` (0.85 at `n = 100`, low signal-to-noise); the robust EBCI of Armstrong, Kolesár & Plagborg-Møller (2022, Econometrica; via Xie) calibrates a worst-case critical value over priors with given moments and is conservative; both guarantee *average* coverage. S159's `cond` is a crude relative of the robust EBCI (noncentral critical value from an estimated bias) with the same average-only guarantee. Not read: arXiv:2608.03607 (conformal for latent distributional parameters, abstract only), arXiv:2605.08069 (empirical-Bayes rebiasing, calibrated intervals, abstract only), Rao & Rao (2026, §10bs; the repo's earlier note stands, not re-read).
