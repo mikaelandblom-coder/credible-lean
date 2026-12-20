@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-20: the +10 % middle-third loss of the size-aware rule (Section 5, after Proposition 5.5) is explained (Gemini review point B; S190, Finding 122): weak persistence of the 1988–90 company deviations; a drifting level moves the best factor to `ρz*`, which penalises raising a factor already close to it. The over-crediting of the largest companies is named as the same drift.
 - 2026-12-20: Neuhaus (2026), *The Benktander Golden Stairs*, read and cited: the one-cohort factor with volume times developed share (after Proposition 5.1), Benktander's factor and its iterations against the double shrinkage (after Proposition 5.2), a random pattern lowers the factor (after Proposition 5.4).
 
 - 2026-12-20: ChatGPT's review applied (`paper/reviews/2026-12-20-chatgpt-article3-review.md`): Section 5 says per result what is classical and what is added (after Propositions 5.1, 5.2, 5.4 and Corollary 5.3), citing Hesselager and Witting (1988), Neuhaus (2019) and Hürlimann (2009); Proposition 5.2 is renamed "A Bornhuetter–Ferguson ultimate used as independent data shrinks twice"; AI statement names the review.

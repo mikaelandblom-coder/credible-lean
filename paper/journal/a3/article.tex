@@ -750,11 +750,14 @@ $12$, $18$, $29\%$) and the large-company loss entirely in the year weights (yea
 $6.8\%$): the two excess terms of the proposition. The rule with both parts right keeps the year weights $w_{jt}p_t$ and lets size enter only
 $\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Against volume $w\,p$ it gains $7.0$, $1.1$ and $21.5\%$ per company, ties premium-weighted
 ($-0.2$, $+1.6$, $-0.6\%$, bootstrap intervals containing $0$) and does not lose in the largest third ($-0.8$, $-1.3$, $-0.4\%$); it loses only in the
-middle third of the split with three training years ($+10\%$). In practice: keep the year weights proportional to volume inside each company, and let
+middle third of the split with three training years ($+10\%$). There the companies' deviations in $1988$--$90$ hardly carry over to the later years
+(held-out scale of the factor $0.40$ over all companies, about $0$ in the middle third, against $0.92$ and $1.57$ in the longer splits). A level that
+moves between the fitted and the scored years keeps the split of Proposition~\ref{prop:size} but moves the best factor from $z^*_j$ to $\rho z^*_j$,
+with $\rho\tau^2$ the covariance of the two levels; raising the factor to $z^*_j$ then loses against a smaller one that is already close to it,
+as in the middle third. Under the fitted model a loss this large is a $5\%$ event without drift and a $26\%$ event with the split's own. In practice: keep the year weights proportional to volume inside each company, and let
 the noise level depend on company size through the credibility factor alone, one extra parameter fitted across companies.
-Again one triangle and fitted moments. Both rules give the largest companies too much credibility on the held-out years, which a level that drifts
-over time would explain and the model does not contain; and with an estimated overall mean the proposition gains terms of order $1/J$ that are
-not written out. (Scripts \texttt{studies/runs/article3-sizenoise.js}, \texttt{article3-sizeheldout.js}, \texttt{article3-sizecurve.js}; the
+Again one triangle and fitted moments. Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain; and with an estimated overall mean the proposition gains terms of order $1/J$ that are
+not written out. (Scripts \texttt{studies/runs/article3-sizenoise.js}, \texttt{article3-sizeheldout.js}, \texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}; the
 proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
 
 % ===========================================================================
