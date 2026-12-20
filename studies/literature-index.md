@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-451 papers: 104 full text, 236 abstract only, 85 not read, 26 not stated; 117 in references.tex.
+455 papers: 104 full text, 239 abstract only, 86 not read, 26 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -200,6 +200,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Henderson et al. | 2020 | Improved small area estimation via compromise regression weights | §10ao | full text | no |
 | Hennig | 2010 | Methods for merging Gaussian mixture components | §10bq | abstract only | no |
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
+| Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch | not read | no |
 | Hewitt | 1971 | Credibility for severity | §7 | not stated | no |
 | Hindmarsh & Steel | 2021 | Estimating the RMSE of small area estimates without the tears | §10ao | abstract only | no |
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
@@ -318,6 +319,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
 | Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r | not read | yes |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
+| Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch | abstract only | no |
+| Neuhaus | 2023 | Consistent development patterns | §10ch | abstract only | no |
+| Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | abstract only | no |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al | not read | no |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10bf | abstract only | yes |

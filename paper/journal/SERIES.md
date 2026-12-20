@@ -17,7 +17,7 @@ is still to be done; the lines below are from the paper's section list and the e
 |---|---------------|--------------------|--------------|--------|
 | 1 | Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance | The best factor, its range, the price of the blend form and balance, for any positive definite `K` | §§2–4, §6 (estimation, one page) | `article.tex`; **posted on SSRN, version 1 (2026-12-19), frozen** (`README.md`); arXiv later after the owner's hand check |
 | 2 | Bühlmann–Straub credibility with correlated cohorts: unbiased estimators, repair and the price of fitting | Unbiased estimators for unequal histories under both noise models (fixed correlation and common shock), a repaired plug-in, and the exact excess error of fitting (error split, cross term) | §5 "Estimating the parameters", §7 "Beyond second moments" (heavy tails, cumulants), §6 moments | **Planned 2026-12-20**: `PLAN-2.md` (outline, results → Lean table, every Finding in scope used or excluded); owner to approve; next a simulation study, then drafting |
-| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | **Proof pass done 2026-12-20** (`a3/article.tex`; every hand proof checked and rewritten in steps, two claims corrected, see `a3/CHANGELOG.md`; statement check by AI in `a3/concordance.md`); external review: Gemini 2026-12-20, applied (`paper/reviews/2026-12-20-gemini-article3-review.md`; open: bridge or split out §5.5); then posting around 2027-01-19; answers review 2's scope point on article 1 |
+| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | **Proof pass done 2026-12-20** (`a3/article.tex`; every hand proof checked and rewritten in steps, two claims corrected, see `a3/CHANGELOG.md`; statement check by AI in `a3/concordance.md`); external review: Gemini 2026-12-20, applied (`paper/reviews/2026-12-20-gemini-article3-review.md`; §5.5 bridged); ChatGPT 2026-12-20, applied (`paper/reviews/2026-12-20-chatgpt-article3-review.md`; open: read Neuhaus 2026 *Benktander Golden Stairs* before posting); then posting around 2027-01-19; answers review 2's scope point on article 1 |
 | 4 | One covariance matrix for credibility extensions | Shared group levels, crossed levels, a common monthly factor, several quantities per cohort, totals, the Kalman form, multiplicative tariffs: each is a `K`, and article 1 applies | §8 "Extensions" (nine subsections) | Not started; likely too broad for one article: split by practitioner question (groups and tariffs; monthly factor and Kalman; several quantities) |
 | 5 | Correlated credibility on four public data sets | What correlation changes on Hachemeister, workers' compensation, Wisconsin, US crop: portfolio-total risk more than individual rates | §9 "Four public data sets" | Not started; the honest negative result (paper §9) is the message |
 | 6 | (optional) A formalized credibility theory in Lean 4 | How the theory was formalized, what Lean caught (thesis gaps, Findings) | Blueprint, `FINDINGS.md`, paper §1.1 | Optional; venue would be a formalization or CS audience |
@@ -88,6 +88,15 @@ easily a reader can follow the proofs:
   elementary form is the point: a referee from statistics will otherwise read it as a rediscovery.
 - **Don't call a held-out result "the same" when only its sign agrees.** Give the size against the model's, and say
   what the data can and cannot separate.
+
+### ChatGPT's review of article 3 (2026-12-20)
+
+- **Say per result what is classical and what is added**, with the reference, next to the result (not only in the
+  introduction). A referee from reserving otherwise reads a correlated extension as a rediscovery of the single-row case.
+- **A proposition's title names the use it is about.** "BF shrinks twice" read as a claim about BF as a reserve; the result is
+  about a BF ultimate reused as independent data.
+- **Verify every reference an AI review names before citing it.** Of five new references in this review, two had the wrong
+  year and one conflated two papers; only abstract-checked ones (SciSpace) were cited.
 
 ### Found while drafting article 3 (2026-12-20)
 
