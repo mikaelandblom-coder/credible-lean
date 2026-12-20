@@ -1840,7 +1840,7 @@ From search results and earlier reads; the 1969 and 1992 texts not read in full.
 - *Not found (to check from full texts).* A fit with errors correlated *across* states in the same
   quarter. Frees et al. correlate within a state over time, the opposite direction. S85 suggests why it
   may not have been pursued: after a common trend, the cross-state correlation is ≈ 0 on these data.
-- *Workers' compensation (S86).* Klugman (1992) gives 121 occupation classes × 7 years of payroll and
+- *Workers' compensation (S86).* Klugman (1992, *Bayesian Statistics in Actuarial Science: with Emphasis on Credibility*) gives 121 occupation classes × 7 years of payroll and
   permanent partial disability losses (NCCI); R's `insuranceData` ships them as `WorkersComp`, with Frees,
   Young and Luo (2001, *Case studies using panel data models*, NAAJ 5(4)) as the panel-data reference, and
   CASdatasets has them as `usworkcomp`. (Earlier note "fit years 1–6, predict year 7": not so for Frees et
@@ -2017,8 +2017,8 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   peril (water, fire, other), 1,019 entities, 2006–2010 to fit, **2011 held out**; count GLMs (zero-one inflated NB)
   with entity type, alarm credit, coverage; temporal dependence by D-vine copulas (the experience-rating part);
   scored by ordered Lorenz curves and Gini indices with a constant base (segmentation) and with one score as base
-  for the other (ratemaking). Alarm credit not predictive, coverage strongly. The same group: Shi & Yang (2018,
-  JASA 113, pair copulas for experience rating), Lee & Shi (2019, IME 87, dependent frequency–severity, longitudinal),
+  for the other (ratemaking). Alarm credit not predictive, coverage strongly. The same group: Shi & Yang (2018, *Pair Copula Constructions for Insurance Experience Rating*,
+  JASA 113, pair copulas for experience rating), Lee & Shi (2019, *A dependent frequency–severity approach to modeling longitudinal insurance claims*, IME 87, dependent frequency–severity, longitudinal),
   Frees, Lee & Yang (2016, *Multivariate frequency-severity regression models in insurance*, Risks 4(1):4; MDPI copy blocked, not read).
 - *Wüthrich, "Model selection with Gini indices under auto-calibration"* (arXiv 2207.14372; Eur. Actuar. J. 2023;
   read §1–2, abstract): the Gini index is rank-based, not a consistent score in general; it is strictly consistent
@@ -2027,7 +2027,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   and §6 skimmed): Bühlmann credibility on winsorized losses, illustrated on 2010 LGPIF claims by entity type
   (parametric scale-shape families). The robust route of §10l for the large claims that dominate MSE here.
 - *GLM + credibility:* Ohlsson (2008, §10r) and B&G ch. 8: a GLM for the tariff, credibility for the entity's
-  residual relativity with volume = expected loss; Ohlsson & Johansson (2010) ch. 4 (from memory, not fetched).
+  residual relativity with volume = expected loss; Ohlsson & Johansson (2010, *Non-Life Insurance Pricing with Generalized Linear Models*) ch. 4 (from memory, not fetched).
 - **For us (S97).** Used: Frees' ordered Lorenz/Gini (within held-out year; bases coverage, GLM, fund premium),
   Shi & Zhao's covariate set and two Gini readings, Ohlsson's relativity blend, Wüthrich's caveat (quintile
   pred/act beside Gini). Added: the Poisson deviance as a consistent score, since MAE's minimizer on zero-heavy
@@ -2106,8 +2106,8 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
 - Poon (2013) and **Poon & Lu (2015)** (§10q): the same model with estimators (pair estimators pooled by distance
   class = S106's binned ρ̂) and a parametric covariogram fitted by WLS; motivated by crop insurance but no
   held-out score on real data that we have seen.
-- **Spatial smoothing in agricultural economics** (search results, not read): Ker & Goodwin (2000, AJAE),
-  empirical Bayes weights for borrowing yield data from neighbouring counties; Park, Brorsen & Harri (2019, AJAE
+- **Spatial smoothing in agricultural economics** (search results, not read): Ker & Goodwin (2000, *Nonparametric Estimation of Crop Insurance Rates Revisited*, AJAE),
+  empirical Bayes weights for borrowing yield data from neighbouring counties; Park, Brorsen & Harri (2019, *Using Bayesian Kriging for Spatial Smoothing in Crop Insurance Rating*, AJAE
   101(1), 330–351), Bayesian kriging of county yield densities; Woodard, Sherrick & Schnitkey (around 2011),
   *A spatial econometric analysis of loss experience in the U.S. crop insurance program* (J. Risk Insur.):
   positive spatial correlation of county loss ratios in 12 corn states, cross-subsidies up to 26% of premium;
@@ -2196,7 +2196,7 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
 Lead 3 of the external review (PLAN "Parked"): with `Kᵢᵢ = τ² + σᵢ²`, `Kᵢₖ = ρσᵢσₖ`, `K = diag(τ² + (1 − ρ)σ²) + ρσσᵀ`.
 - **Elton & Gruber (1973)**, constant-correlation model; **Ledoit & Wolf (2004)**, *Honey, I shrunk the sample
   covariance matrix* (J. Portfolio Mgmt), use it as a shrinkage target: sample variances, one average
-  correlation. Same `diag + rank one` as our noise table without `τ²`. **Ledoit & Wolf (2003)**, J. Empirical
+  correlation. Same `diag + rank one` as our noise table without `τ²`. **Ledoit & Wolf (2003)**, *Improved estimation of the covariance matrix of stock returns with an application to portfolio selection*, J. Empirical
   Finance: Sharpe's single-index target `σ²_m ββᵀ + Δ`, the general `diag(d) + c·uuᵀ`.
 - Minimum-variance portfolios under a single-index covariance have closed forms by Sherman–Morrison (standard;
   e.g. the long-only treatment of Kercheval et al., arXiv 2604.09986). Our GLS weights are the minimum-variance
@@ -2269,8 +2269,8 @@ abstracts and search listings only.
   check before calling it new. Our additions, if theirs lacks them: volumes and the compound-Poisson cumulant
   profile (`C ≥ 1/W`, `Cov = κ₃/W`), the ordering `ζ < Z`, the large-volume limit (the share `ρ²`).
   Wen & Liu (2026, §10l): the process variance alone.
-- **Small-area estimation shrinking means and variances**: Dass, Maiti, Ren & Sinha (2012, Survey Methodology
-  38); Maiti, Ren & Sinha (2014, Scand. J. Stat. 41, 775–790); Sugasawa, Tamae & Kubokawa (2017, arXiv
+- **Small-area estimation shrinking means and variances**: Dass, Maiti, Ren & Sinha (2012, *Confidence interval estimation of small area parameters shrinking both means and variances*, Survey Methodology
+  38); Maiti, Ren & Sinha (2014, *Prediction Error of Small Area Predictors Shrinking Both Means and Variances*, Scand. J. Stat. 41, 775–790); Sugasawa, Tamae & Kubokawa (2017, *Bayesian Estimators for Small Area Models Shrinking Both Means and Variances*, arXiv
   1507.05179); You & Chapman (2006, Survey Methodology 32), sampling variances with `n − 1` degrees of freedom.
   Joint hierarchical models (EM or Bayes) for normal data. The variance is shrunk as a separate parameter, not
   through a mean–variance covariance. Not used beyond the framing.
@@ -2295,7 +2295,7 @@ abstracts and search listings only.
   q-credibility (squares enter only through `σ̂²`). Their Poisson-gamma example is conjugate, so its gain must be zero in
   the weighted-mean form; Hong & Martin's discussion (2021) makes the conjugacy point. **Used:** framing; our addition is
   the closed gain `(γs − τ²k)²/((τ² + s)D)` with the moment-layer noise and the sufficiency criterion.
-- **Jewell & Schnieper (1985)**, ASTIN Bull. 15; Jewell (1989), IME: joint credibility of first and second moments
+- **Jewell & Schnieper (1985)**, *Credibility Approximations for Bayesian Prediction of Second Moments*, ASTIN Bull. 15; Jewell (1989, *A general framework for credibility prediction of multidimensional first and second moments*, IME): joint credibility of first and second moments
   from the mean and two second-moment statistics (3×3 system). Closest classical prior art for the joint blend.
 
 ### 10aq. Conjugate counts beyond Poisson; zero-modified counts (2026-12-04, for Finding 72 and S-study zero-modified; SciSpace abstracts only)
@@ -2317,8 +2317,8 @@ abstracts and search listings only.
   avec réclamations* (Assurances et gestion des risques): bivariate linear credibility on those two statistics
   approximates the ZIP Bayes premium well, hurdle models less so. **Used:** the study's two-statistic credibility on
   `(N, claim-free policies)` is their bivariate credibility; what is new here is the split-versus-totals comparison.
-  Also Kim, Jeong & Dey (2022, Risks; variational Bayes for the ZIP premium), Yip & Yau (2005, IME; ZIP/ZINB fits to
-  claim counts), Lee, Kim & So (2026; zero-excess counts with stochastic monotonicity of the premium).
+  Also Kim, Jeong & Dey (2022, *Approximation of Zero-Inflated Poisson Credibility Premium via Variational Bayes Approach*, Risks; variational Bayes for the ZIP premium), Yip & Yau (2005, *On modeling claim frequency data in general insurance with extra zeros*, IME; ZIP/ZINB fits to
+  claim counts), Lee, Kim & So (2026, *Counting models with excessive zeros ensuring stochastic monotonicity*; zero-excess counts with stochastic monotonicity of the premium).
 
 ### 10bw. Bühlmann and Straub (1970): page numbers for the journal article (2026-12-14, Default)
 - **Question.** The article `paper/journal/article.tex` cites Bühlmann, H. and Straub, E. (1970), *Glaubwürdigkeit für Schadensätze*, Mitt. Ver. Schweiz. Vers.-Math. 70, 111–133 (also `paper/paper.tex`). Open copy of the original: none found (`e-periodica.ch` is not on the allowlist; OpenAlex and Semantic Scholar do not index the 1970 paper itself).
@@ -2344,9 +2344,9 @@ functions of the counts. Can they be written as moments of observables alone (no
   a power series family `p(n | θ) = c(n)θⁿ/B(θ)`: `E[θ g(N)] = E[(c(N − 1)/c(N)) g(N − 1)]` (term 0 at `N = 0`). Covers
   binomial and negative binomial with known size (`θ = p/(1 − p)`, resp. `p`), logarithmic. The identity is for the
   natural parameter θ; the mean `θB'(θ)/B(θ)` is linear in θ only for Poisson.
-- **Banerjee, Liu & Mukherjee (2019, arXiv)**, *A general framework for empirical Bayes estimation in discrete linear
-  exponential family*: the "generalized Robbins' formula" for that family, the shrinkage factor fitted by a convex
-  program (Stein discrepancy). Also Jana, Polyanskiy & Wu (2022–25), Shen & Wu (2026, Ann. Stat.): Robbins is
+- **Banerjee, Liu & Mukherjee (2019, *A general framework for empirical Bayes estimation in discrete linear
+  exponential family*, arXiv)**: the "generalized Robbins' formula" for that family, the shrinkage factor fitted by a convex
+  program (Stein discrepancy). Also Jana, Polyanskiy & Wu (2022, *Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods*), Shen & Wu (2026, *Poisson empirical Bayes estimation: When does g-modeling beat f-modeling in theory (and in practice)?*, Ann. Stat.): Robbins is
   minimax but unstable at rare counts; NPMLE ("g-modeling") behaves better. **Used:** none of these is linear
   credibility; they matter only for estimating `h` without a prior.
 - **(a, b, 1) analogue: nothing found** (searches on zero-inflated / zero-modified empirical Bayes found only
@@ -2363,9 +2363,8 @@ functions of the counts. Can they be written as moments of observables alone (no
 
 ### 10as. Linear posterior mean of a Poisson rate characterizes the gamma prior (2026-12-06, for Finding 73; SciSpace, abstracts only)
 
-- Johnson, N. L. (1957), "Uniqueness of a result in the theory of accident proneness", *Biometrika* 44: for a
-  mixed Poisson count, `E[λ | N]` linear in `N` holds only for a gamma mixing law. Johnson (1967), "Note on a
-  uniqueness relation in certain accident proneness models", *JASA* 62 (https://scispace.com/papers/note-on-a-uniqueness-relation-in-certain-accident-proneness-13jk3ppz4a):
+- Johnson, N. L. (1957), *Uniqueness of a result in the theory of accident proneness*, Biometrika 44: for a
+  mixed Poisson count, `E[λ | N]` linear in `N` holds only for a gamma mixing law. Johnson (1967), *Note on a Uniqueness Relation in Certain Accident Proneness Models*, JASA 62 (https://scispace.com/papers/note-on-a-uniqueness-relation-in-certain-accident-proneness-13jk3ppz4a):
   the regression function determines the prior in general. Ong (1995, *Biometrical Journal*) characterizes the
   negative binomial and gamma by a linear regression.
 - Used: Finding 72's ranking (affine posterior mean) covers exactly Poisson–gamma among mixed Poisson laws, so
@@ -2533,14 +2532,14 @@ a calendar-year shock common to all accident years is typical. *Generality:* mod
 - Morris (2026), §10l, is the only credibility use of Schedule P found (logistic weights, EWMA); not across-company correlation.
 - Avanzi, Taylor, Wong (2016), *Correlations between insurance lines of business: an illusion or a real phenomenon?*, ASTIN Bulletin: Meyers-Shi data,
   correlation between lines can be illusory (common drivers, small samples). Consistent with S126: pooled ρ̂ ≈ 0 once the year effect is divided out.
-- Shi and Frees (2011), Abdallah-Boucher-Cossette (2015), Côté-Genest-Abdallah (2016): copulas across run-off triangles (lines of one company).
-- Nieto-Barajas and Targino (2019, arXiv): hierarchical priors borrow strength across companies' triangles (a credibility-like step, no BS weights).
+- Shi and Frees (2011, *Dependent Loss Reserving using Copulas*), Abdallah-Boucher-Cossette (2015, *Modeling dependence between loss triangles with hierarchical Archimedean copulas*), Côté-Genest-Abdallah (2016, *Rank-based methods for modeling dependence between loss triangles*): copulas across run-off triangles (lines of one company).
+- Nieto-Barajas and Targino (2019, *Modelling dependence within and across run-off triangles for claims reserving*, arXiv): hierarchical priors borrow strength across companies' triangles (a credibility-like step, no BS weights).
 Nothing found on Bühlmann-Straub z across companies on Schedule P.
 
 ### 10av. AR(1) or trend in a *common* year effect (2026-12-06, for S128; repo search only, no new fetch)
 Searched §10b, §10c, §10d and §8 first (see the answer at the top of §10): credibility with a *common* AR(1) or trend factor across risks is not
 in the literature found. Per-risk dynamic effects: Gerber-Jones, Sundt, Pinquet (2020; negative per-period weights possible), Chen-Cheung-Choi-Yam
-(2020). Per-area AR(1) in small-area estimation: Rao-Yu (1994). A common trend across states: named as future work by Ledolter-Klugman-Lee (1991).
+(2020). Per-area AR(1) in small-area estimation: Rao-Yu (1994, *Small-area estimation by combining time-series and cross-sectional data*). A common trend across states: named as future work by Ledolter-Klugman-Lee (1991, *Credibility Models with Time-Varying Trend Components*).
 Dynamic factor models: Stock-Watson (2002). Used in S128: Goldberger's BLUP over all cells with cov(eₛ, eₜ) = c φ^|s-t| (the common shock enters the
 target), the pair-product fit by year lag as a variogram (a constant shock drops out of any centered statistic, which is why φ → 1 is identified
 only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
@@ -2564,7 +2563,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   IME: an approximate credibility weight that needs no exact second moments. Not used (our `Z*` is exact given `K`).
 - Hürlimann (2009), *Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited*, ASTIN
   Bulletin 39(1): a simple optimal weight between individual (CL) and collective (BF) loss-ratio reserves. Closest to
-  Finding 76; not read in full. Venter (1989, IME), three-way credibility (loss-based, exposure-based, BF); Robbin (1986).
+  Finding 76; not read in full. Venter (1989, IME), three-way credibility (loss-based, exposure-based, BF); Robbin (1986, *A Bayesian Credibility Formula for IBNR Counts*).
 - Gisler (2006), *The estimation error in the chain-ladder reserving method: a Bayesian approach*, ASTIN Bulletin
   36(2): estimation error of the CL factors (Mack vs BBMW), **not** the BF/CL weight; the owner's "Gisler 2006" is
   probably this one or Gisler & Wüthrich (2008), *Credibility for the chain ladder reserving method* (§ above:
@@ -2582,8 +2581,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   table (`Factor.benktander_bestZ_plugIn`), the step Mack (2000) does with his own estimators of `t` (not read).
 
 ### 10ay. Noise that persists across development months: Mack-type variance, Fay–Herriot with a variance scale (2026-12-06, for Finding 85; SciSpace and alphaXiv, abstracts only)
-- Mack (1993, ASTIN Bulletin 23(2)), as revisited by Gisler (2019, ASTIN Bulletin, *The reserve uncertainties in the
-  chain ladder model of Mack revisited*) and Röhr (2016, *Chain ladder and error propagation*): `σₖ²` is estimated per
+- Mack (1993, ASTIN Bulletin 23(2)), as revisited by Gisler (2019, *The reserve uncertainties in the chain ladder model of Mack revisited*, ASTIN Bulletin) and Röhr (2016, *Chain ladder and error propagation*): `σₖ²` is estimated per
   development age from the spread of link ratios **across accident years**, and the process variance is conditional on
   the current cumulative, so claim noise that persists inside a year never enters a within-year residual. Our
   across-month fit is the same move for the BS view: estimate the noise from the spread across accident months.
@@ -2605,8 +2603,8 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   American Community Survey* (JSM proceedings): sampling variances smoothed by a GVF log-linear in the sample size, fitted
   with the small-area model. **Used**: the form, in the maturity instead of the sample size: `S̄ⱼₖ ∝ p^γ/(wp)`, `γ`
   profiled in the moment regression (no distribution).
-- Milla (2017, AJTAS), GVF-smoothed sampling variances with a Prasad–Rao MSE plus a term for their uncertainty; Watakajaturaphon
-  & Fúquene-Patiño (2026), global-local priors with a GVF; Sugasawa, Tamae & Kubokawa (2017, Scand. J. Stat.), shrinking
+- Milla (2017, *Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function*, AJTAS), GVF-smoothed sampling variances with a Prasad–Rao MSE plus a term for their uncertainty; Watakajaturaphon
+  & Fúquene-Patiño (2026, *On improving the estimates of the sampling variances via Global-Local priors in Small Area Estimation*), global-local priors with a GVF; Sugasawa, Tamae & Kubokawa (2017, Scand. J. Stat.), shrinking
   means and variances. Not used: they need direct variance estimates per area, which a within-month estimate cannot give
   when the noise persists. The MSE term for the GVF's own parameters is what `risk` lacks (Finding 87, "not covered").
 
@@ -2619,8 +2617,8 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   memory, checked against the structure of the abstracts below; nothing fetched.
 - Mack (2008), *The prediction error of Bornhuetter/Ferguson*, ASTIN Bulletin 38(1): an additive model for BF
   (incremental mean `U_i y_k`, variance proportional to `U_i`), prediction error of BF with process, parameter and
-  prior error. Alai, Merz & Wüthrich (2009, 2011, Annals of Actuarial Science): BF MSEP in the ODP/GLM model;
-  Saluz, Gisler & Wüthrich (2011, ASTIN Bulletin 41(2)): which pattern BF should use, and its MSEP. **Used**: Mack
+  prior error. Alai, Merz & Wüthrich (2009, *Mean Square Error of Prediction in the Bornhuetter–Ferguson Claims Reserving Method*, 2011, Annals of Actuarial Science): BF MSEP in the ODP/GLM model;
+  Saluz, Gisler & Wüthrich (2011, *Development Pattern and Prediction Error for the Stochastic Bornhuetter-Ferguson Claims Reserving Method*, ASTIN Bulletin 41(2)): which pattern BF should use, and its MSEP. **Used**: Mack
   (2008)'s additive model with a random level `U_s` (variance `ν²w²`, the year's level the BF prior does not see)
   as the covariance model of the delta method; variance proportional to the pattern (`s_k² = σ²|y_k|`). Not used:
   the ODP/GLM route (distribution layer).
@@ -2632,7 +2630,7 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
   parts these give the cross terms (Finding 88, not covered).
 - Merz & Wüthrich (2008/2015, *Claims run-off uncertainty: the full picture*): one-year vs total view. Not used: the
   pricing question is the total (ultimate) view.
-- Lindholm, Lindskog & Wahl (2020, AAS): estimating conditional MSEP without out-of-sample data. Not used.
+- Lindholm, Lindskog & Wahl (2020, *Estimation of conditional mean squared error of prediction for claims reserving*, AAS): estimating conditional MSEP without out-of-sample data. Not used.
 - Nothing found on calibrating these SEs on many real triangles (coverage of ±1, ±2 SE against later diagonals);
   S136's CAS table is, as far as this search goes, the repo's own check. Open access not checked; nothing fetched.
 
@@ -2644,12 +2642,12 @@ only through c(1 − φ): the random-walk limit). Not searched beyond the repo.
 - Riegel (2015), *A quantitative study of chain ladder based pricing approaches for long-tail quota shares*, ASTIN
   Bulletin: pricing from CL-developed accident years; the CL prediction error is part of the pricing uncertainty, with
   first-year volatility and restated premiums added. **Used**: support for feeding the CL error into pricing; not read.
-- Saluz, Bühlmann & Gisler (2014, SSRN), *BF reserving with repricing*: credibility for the a-priori (pricing) ultimate
+- Saluz, Bühlmann & Gisler (2014, *Bornhuetter-Ferguson Reserving Method with Repricing*, SSRN): credibility for the a-priori (pricing) ultimate
   from claims experience, a CL/BF weighted average in a special case (§10ax): the same bridge seen from reserving.
-  De Vylder (1982) and Mack (1990, IME), *(Improved) estimation of IBNR claims by credibility theory*: the accident-year
+  De Vylder (1982, *Estimation of IBNR claims by credibility theory*) and Mack (1990, *Improved estimation of IBNR claims by credibility theory*, IME): the accident-year
   factor credibility-weighted; Mack's model is a special case of Bühlmann–Straub. Our "CL at volume `w·p`" is that BS
   reading applied to pricing. Not read in full.
-- Wacek (2007, CAS), *The path of the ultimate loss ratio estimate*: CL and BF ultimate loss ratios over time, uncertainty
+- Wacek (2007, *The Path of the Ultimate Loss Ratio Estimate*, CAS): CL and BF ultimate loss ratios over time, uncertainty
   for reserving and pricing (lognormal model, distribution layer). Not used.
 - Bühlmann & Moriconi (2015, ASTIN Bulletin), *Credibility claims reserving with stochastic diagonal effects*: calendar
   (diagonal) effects in a BS reserving model; the route for the common factor of Finding 88 that also hits next year's
@@ -3241,7 +3239,7 @@ Task: read the three index entries that were "abstract only", cited in 3+ sectio
 - **Three meanings of "conditional".** (i) *Given the data* `y` (posterior, Bayes credible interval, the conditional MSE `cMSE` of Sugasawa & Kubokawa 2014, CIRJE F-series, abstract: for non-normal families `cMSE` and the usual MSE differ at **first** order, in normal theory at second). (ii) *Given the area's own level* `θⱼ` (the frequentist per-area question; Reluga et al. 2026, §10bs above; ours, `Core.integral_sq_blend_given_level`). (iii) *Unconditional*: averaged over both (Prasad–Rao; every MSE in `Core.Estimates`). The EBLUP literature below targets (iii) or (i); a per-cohort frequentist interval is (ii) and is what the practitioner asks when one cohort's price is challenged.
 - **MSE and intervals for the EBLUP, all (iii).** Prasad & Rao (1990, JASA; secondary: `g₁ + g₂ + 2g₃`), Datta & Lahiri (2000, Stat. Sinica; "unified measure", second-order MSE for REML/ML, abstract), Kubokawa (2009/2010, CIRJE; third-order MSE and confidence interval), Diao, Smith & Datta (2014, SJS; second-order-correct CI for Fay–Herriot, abstract), Shiferaw & Galpin (2016, J. Iranian Stat. Soc.; "area specific" CI from an area-specific MSE; abstract only, whether it is conditional on `θⱼ` not checked). **Chatterjee, Lahiri & Li (2008, Ann. Statist.; arXiv)**: parametric bootstrap of the centred and scaled EBLUP, coverage error `O(m⁻³/²)`, MSPE-based intervals "under- or over-cover"; Hall & Maiti (2006, JRSS-B; §10 above); **Chen, Hirose & Lahiri (2025, JASA)**: a double bootstrap and a suitable pivot keep `O(m⁻³/²)` even when the effects are non-normal with a known law. All are *marginal over the areas*: the guarantee is averaged over the `m` areas' levels. None of the abstracts states coverage by an area's own level.
 - **Asymmetric loss, SAE.** **Ma, Nguyen & Jiang (2025, *Developing a practical measure: an asymmetric mean squared prediction error for small area estimation*, JASA)**: an AMSPE weights over- and under-prediction differently; abstract only (a related best predictor under asymmetric loss; not read). Longford (2014, S. African Stat. J., "Policy-related small-area estimation", abstract): composite and EB estimators are inefficient for a wide range of asymmetric utilities; no single estimator suits all purposes. (Longford 2013, cited at `FINDINGS.md` Finding 95, is on variance estimates: a different paper.)
-- **Asymmetric loss, credibility.** Zellner (1986, JASA, LINEX; Bayes estimates differ from the posterior mean by a shift of order the posterior variance), Wen, Wu & Zhao (2009, JIMO; the generalized weighted loss gives a premium with a positive safety loading; the credibility premiums are convex combinations of collective premium and a function of the claims), Li et al. (credibility under LINEX with dependence, time-varying effects; Chinese-journal abstracts). One theme: the asymmetric-loss premium is the BLUP plus a loading of order the *error variance*, which is what the conditional MSE `z²D + (1 − z)²(θⱼ − μ)²` makes cohort-specific. Not read in full.
+- **Asymmetric loss, credibility.** Zellner (1986, *Bayesian Estimation and Prediction Using Asymmetric Loss Functions*, JASA, LINEX; Bayes estimates differ from the posterior mean by a shift of order the posterior variance), Wen, Wu & Zhao (2009, JIMO; the generalized weighted loss gives a premium with a positive safety loading; the credibility premiums are convex combinations of collective premium and a function of the claims), Li et al. (credibility under LINEX with dependence, time-varying effects; Chinese-journal abstracts). One theme: the asymmetric-loss premium is the BLUP plus a loading of order the *error variance*, which is what the conditional MSE `z²D + (1 − z)²(θⱼ − μ)²` makes cohort-specific. Not read in full.
 - **Conformal, in-sample.** **Zhang & Tuoto (2026), "Conformal confidence intervals with an application to small area estimation", arXiv:2608.02766** (read in full; OA). Target: the unknown expectations `θᵢ` of the in-sample outcomes, coverage `(1/m)Σ Pr(θᵢ ∈ Cᵢ) = α` over a split-sampling design, no IID assumption on the sample. *Conformal shrinkage interval* (CSI): split the areas into a training set (fits `μ(x)`) and a calibration set, score `bᵢ = ½(yᵢ − μᵢ)`, interval `½(yⱼ + μⱼ) ± |b|₍ₙ₋ₖ₊₁₎`. Exact coverage of `θⱼ` iff `μⱼ = θⱼ` or the noise `yᵢ − θᵢ` is symmetric; otherwise a miscoverage term (their eq. 7). The asymmetric version (ACSI) loses coverage fast under skew (84% for Exp(1) at nominal 95%). In their Italian commuting data, simulations: split-CSI covers 95.1% at every `w`, EBLUP intervals "erratic" (86–99%), direct intervals collapse to 64–69% when the sampling variance is the IID one. They state the limit (Barber, Candès, Ramdas & Tibshirani 2021): conformal validity is marginal, "no conformal method can guarantee the prediction coverage of any particular out-of-sample outcome". *Heteroskedastic `Dᵢ` is not treated*; S159's `csi` standardizes the scores by `√Dᵢ`: an adaptation, not theirs.
 - **Empirical-Bayes intervals, economics.** **Xie (2026), "Nonparametric empirical Bayes confidence intervals", arXiv:2605.08551** (read as alphaXiv report; OA). Heteroskedastic normal means `Yᵢ | θᵢ ~ N(θᵢ, σᵢ²)`, `θᵢ ~ G` unknown; interval = posterior quantiles of `θᵢ | Yᵢ` with `G` estimated by deconvolution. Exact **conditional on `Yᵢ`** (meaning (i)), asymptotically; the minimax rate of posterior quantiles and of the conditional coverage error is *logarithmic* in `n` (a posterior mean can be nearly parametric, a quantile cannot). Cox–Morris (parametric, normal prior) intervals undercover under a non-normal `G` (0.85 at `n = 100`, low signal-to-noise); the robust EBCI of Armstrong, Kolesár & Plagborg-Møller (2022, Econometrica; via Xie) calibrates a worst-case critical value over priors with given moments and is conservative; both guarantee *average* coverage. S159's `cond` is a crude relative of the robust EBCI (noncentral critical value from an estimated bias) with the same average-only guarantee. Not read: arXiv:2608.03607 (conformal for latent distributional parameters, abstract only), arXiv:2605.08069 (empirical-Bayes rebiasing, calibrated intervals, abstract only), Rao & Rao (2026, §10bs; the repo's earlier note stands, not re-read).
 - **For us (S159, Finding 105).** (1) The target is (ii). No paper in this list gives a *distribution-free* interval conditional on `θⱼ` for the shrunk estimate; Barber et al. say none exists in general. What can be stated is (a) the exact ratio of the conditional to the unconditional MSE in the second moments (Finding 105, `z + (1 − z)ξ²`), and (b) under normal noise, the exact conditional coverage of the naive interval (a normal-layer statement). (2) The bootstrap line (CLL, Chen–Hirose–Lahiri) fixes the *marginal* undercoverage from estimated variance components, which the study confirms is present at `J = 30`, `T ≤ 5`; it does not repair per-level coverage. (3) Conformal CSI reaches 95% marginally under skewed noise and prices it with intervals about twice as wide. (4) For one-sided risk the Bayes premium under asymmetric loss is the BLUP plus a loading `∝` the *conditional* error variance; a distribution-layer statement ("under normal noise", own file) would be the LINEX premium of the blend, not started. *Paper:* nothing new beyond Finding 105's sentence at the MSE explanation; *app:* a per-cohort interval card should say "on average over cohorts" or show the conditional width.
