@@ -35,7 +35,8 @@ finite-sample estimation comparison or separate the uncorrelated company-size st
 12. **Common-effect literature for (S).** Yeo and Valdez (2006) and Wen, Wu and Zhou (2009) (both in `studies/literature.md` §3, read)
     **cited** after the model definitions, with the boundary: their common effect is permanent (correlates levels); (S) is per period
     (correlates noise). Reverses ChatGPT review point C ("article 1 material"): (S) is introduced here.
-13. **Minor:** `σ² > 0` stated; "rows 1 and 2"; "annual (volume-weighted) means" (key ratios, columns sum to one); "the best rule on
+13. **Reference pages** (Hesselager and Witting 1988, Hürlimann 2009, Neuhaus 2019, Yeo and Valdez 2006): **added** from OpenAlex.
+14. **Minor:** `σ² > 0` stated; "rows 1 and 2"; "annual (volume-weighted) means" (key ratios, columns sum to one); "the best rule on
     each is the best predictor"; `ℓ_x` "indexed by rows"; Corollary 5.3 "with at least two rows"; `m` → `J` in "What is not settled";
     AI statement names this review.
 
@@ -44,9 +45,6 @@ finite-sample estimation comparison or separate the uncorrelated company-size st
 - **0.19 vs 0.44, "mostly company size"** (CAS paragraph, Section 5). Under `ν₀/(wᵏp)`, rescaling by `wp` gives `ν₀w^{1−κ}`: `p` cancels, so
   size alone needs the lag-1 fit to weight companies differently from the all-years fit (or noise scaling with `p` other than `1/p`,
   which would bear on Proposition 5.1's constant `ν_u`). Not settled; needs a study (split the lag-1 and all-years fits by company tercile).
-- **Reference pages**: Hesselager and Witting (1988), Hürlimann (2009), Neuhaus (2019) lack pages; Yeo and Valdez (2006) lacks pages
-  and DOI. SciSpace gives no pages; Crossref is not on the Default allowlist. Add when verified, not from memory.
-
 ## C. Not applied
 
 - **Length vs novelty; demote Proposition 5.4; move the company-size study out** (all three reviews): left to the owner (chat of 2026-12-20).
