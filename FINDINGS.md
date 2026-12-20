@@ -36,6 +36,7 @@ that every Finding has a row and its links resolve.
 | 18 | B | Exact price of the blend against the BLUP; when they coincide | proved | [`Core.blupWeight_optimal`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_optimal) |
 | 45 | E | On a fitted `K̂`, the BLUP's extra price has no sign against the blend's | proved | [`Core.blupWeight_sub_eq`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_sub_eq) |
 | 92 | B | Cohort means lose nothing against the `J·T` cells when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs (proportional volumes, or `ρᵢⱼ = 0`); otherwise an exact quadratic price, under 1% for realistic share drift | partly | [`Model.predMse_cohortMeans_eq_cells_add`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.predMse_cohortMeans_eq_cells_add), [S170](studies/runs/cohortmeans-cost.js) |
+| 119 | B | Under a common shock the cohort means are lossless iff each cohort's weighted cell variance `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ)` is flat in `t` and shared-shock cohorts have flat weights; with volume shares that needs constant volumes, so proportional volumes (lossless under fixed `ρ`) are not enough → 92, 23 | proved | [`Shock.cellCov_mul_cohortAgg_const_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Shock.cellCov_mul_cohortAgg_const_iff), [S179](studies/runs/article3-numbers.js) |
 
 **Ignoring or fitting correlation**
 
@@ -3171,3 +3172,21 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    clip the market-anchored `Z` at 0, which for a dominant client discards the rest of the market's information.
    **Not claimed:** the plug-in behaviour (their Table 4 instability of `σ̂_h²`), or a model in which `φ_m` is the
    exposure-weighted average of the true client premiums.
+
+119. **Under a common shock the cohort means are lossless only when each cohort's weighted cell variance is flat in time;
+   proportional volumes are not enough** (2026-12-20, article 3 draft, S179; Lean `Models/ShockCells.lean`:
+   `Shock.cellCov_mul_cohortAgg_apply`, `cellCov_mul_cohortAgg_const_iff`, `blup_cells_eq_cohortAgg_mulVec_blupWeight`,
+   `predMse_blupWeight_eq_cells`; general step `Core.blup_cells_eq_cohortAgg_mulVec`; → 92, 23).
+   *Question:* Finding 92 says cohort means lose nothing when `σᵢₜ/σⱼₜ` is constant in `t`, e.g. proportional volumes. Does that
+   survive a common shock (Finding 23), whose cell covariance is `K̄_{(i,s),(j,t)} = δₛₜ(Cᵢⱼ + δᵢⱼsⱼ²/wⱼₜ) + τ²δᵢⱼ`?
+   **Claim** (distribution-free; cohort weights `aⱼₜ` summing to one in each cohort; `C ⪰ 0`): `(K̄A)_{(i,s),j} = τ²δᵢⱼ + aⱼₛ(Cᵢⱼ + δᵢⱼsⱼ²/wⱼₛ)`.
+   This is constant over each cohort's periods, the condition of Finding 92 (and Theorem 3.1(iii) of article 3), iff
+   (a) every `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ)` is constant in `t` and (b) `aⱼₜ` is constant in `t` whenever cohort `j` shares a shock with
+   another (`Cᵢⱼ ≠ 0`, `i ≠ j`). Then the best predictor of every `μₖ` from the cells is the best one on the cohort means, lifted, with the same error.
+   **Volume shares.** With `aⱼₜ = wⱼₜ/wⱼ*`, `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ) = (Cⱼⱼwⱼₜ + sⱼ²)/wⱼ*` is flat only for constant volumes once `Cⱼⱼ > 0`.
+   So proportional volumes, lossless under fixed correlation (Finding 92 (ii)), are not under a common shock, and neither are
+   uncorrelated cohorts with an own shock. **Numbers (S179):** volumes `(1, 2; 2, 4)` at shock variance 0.3–0.6 cost 2.0–3.9% of the cell-level MSE;
+   uncorrelated cohorts with an own shock, 3.99%. **Not claimed:** the cost for other weights (the price itself is Finding 92 (i),
+   Theorem 3.1(ii)); a shock with loadings beyond the stated `C`.
+   **Practice:** under a shock that does not shrink with volume, keep the cohort means only with constant volumes (or weights that make
+   each cohort's cell variance flat); proportional growth is not a license.

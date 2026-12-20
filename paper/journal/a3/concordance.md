@@ -58,6 +58,7 @@ The article cites no Finding number (arXiv rule); this is the account.
 | Finding | Where used, or why not |
 |---------|------------------------|
 | **92** cost of aggregating cells to cohort means | Section 3 core: Theorem 3.1, Corollary 3.2(a), Example 3.4 numbers (S170, recomputed in S179). Two corrections found while checking (S179): proportional volumes are lossless under (M2) only (Corollary 3.2(b)), and "under 1% for realistic drift" holds for ρ ≤ 0.6 only |
+| **119** cohort means under a common shock need flat weighted cell variances | Corollary 3.2(b) and its remark (proportional volumes are not enough); Lean `Shock.cellCov_mul_cohortAgg_const_iff` |
 | 18 price of the blend against the BLUP | cited as article 1's result; Theorem 3.1(ii) is its analogue for a compression of the data |
 | 23 a common shock does not shrink with volume | the noise-model split (M2)/(S) of Sections 1–3 and 5 |
 | 56 one common covariance needs nearly equal volumes | same lesson in another form (volume decides which model's conditions hold); not used |
@@ -75,7 +76,5 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
-Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20 (the article's sentence "not in Lean" in its
-note on the formalization is now stale). Open follow-ups the draft creates: a Finding for the
-shock-model condition (S179: proportional volumes, and also uncorrelated cohorts with an own shock, are not enough
-for volume-weighted means under (S)) and the corrected summary of Finding 92 (`paper/outline.md` Pending).
+Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20; the shock-model condition is Finding 119.
+Open follow-up: the corrected summary of Finding 92 (`paper/outline.md` Pending).
