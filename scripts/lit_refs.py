@@ -5,7 +5,10 @@
     python3 scripts/lit_refs.py --min 2    # only papers mentioned in 2+ places
     python3 scripts/lit_refs.py --stats    # counts only
     python3 scripts/lit_refs.py --index    # write studies/literature-index.md
-    python3 scripts/lit_refs.py --check    # CI: fail if that file is out of date
+    python3 scripts/lit_refs.py --check    # CI: fail if that file is out of date, a section
+                                           # number repeats, or a section is not in the topic map
+    python3 scripts/lit_refs.py --find tweedie common shock
+                                           # papers whose authors, title or notes hold all words
 
 Heuristic and informational (not a CI check, except --check): literature.md is prose, so a
 citation is any "Surname (year)" / "A, B & C (year)" / "Surname et al. (year)".
@@ -231,8 +234,15 @@ def mentions():
                     st = classify(t, WIDE)
                     if st:
                         break
-            out.append({"names": names, "chain": chain, "year": m.group(1), "sec": sec, "status": st})
+            a, b = block_of(lines, i)
+            tail = " ".join(lines[i:min(i + 3, len(lines))])[m.end():]
+            t = TITLE.match(tail)
+            out.append({"names": names, "chain": chain, "year": m.group(1), "sec": sec, "status": st,
+                        "title": " ".join(t.group(1).split()) if t else "", "block": " ".join(lines[a:b])})
     return out
+
+
+TITLE = re.compile(r"^[\s*,:;]{0,8}\*(?!\*)([^*]{8,220}?)\*")
 
 
 def collect():
@@ -242,10 +252,15 @@ def collect():
     for m in mentions():
         yr = m["year"]
         p = papers.setdefault((m["names"][0].split("–")[0], yr),
-                              {"text": "", "secs": [], "status": None, "covered": False, "names": set()})
+                              {"text": "", "secs": [], "status": None, "covered": False, "names": set(),
+                               "title": "", "blocks": []})
         txt = chain_text(m["chain"])
         if len(txt) > len(p["text"]):
             p["text"] = txt
+        if m["title"] and not p["title"]:
+            p["title"] = m["title"]
+        if m["block"] not in p["blocks"]:
+            p["blocks"].append(m["block"])
         if m["sec"] not in p["secs"]:
             p["secs"].append(m["sec"])
         if RANK[m["status"]] > RANK[p["status"]]:
@@ -260,6 +275,8 @@ def collect():
             q["secs"] += [x for x in p["secs"] if x not in q["secs"]]
             if RANK[p["status"]] > RANK[q["status"]]:
                 q["status"] = p["status"]
+            q["blocks"] += [x for x in p["blocks"] if x not in q["blocks"]]
+            q["title"] = q["title"] or p["title"]
             del papers[(n, yr)]
     for (n, yr), p in papers.items():
         p["covered"] = any((w, yr) in keys for w in p["names"])
@@ -287,28 +304,104 @@ def build_index():
         "the source was read; not a claim that it was not read). *In refs* means",
         "an entry of `paper/references.tex` has a matching surname and year. Heuristic: sentence-starting",
         "words can pass for authors, and a note about one paper in a bullet can colour its neighbour.",
+        "*Title* is the first italic text right after a citation (empty when the log gives none).",
+        "To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.",
         "",
         f"{len(rows)} papers: " + ", ".join(f"{cnt[k]} {LABEL[k]}" for k in LABEL)
         + f"; {n_ref} in references.tex.",
         "",
-        "| Authors (as cited) | Year | Sections | Read | In refs |",
-        "|---|---|---|---|---|",
+        "| Authors (as cited) | Year | Title | Sections | Read | In refs |",
+        "|---|---|---|---|---|---|",
     ]
     for (n, yr), p in rows:
-        out.append(f"| {p['text']} | {yr} | {', '.join(sec_label(s) for s in p['secs'])} | "
+        title = p["title"].replace("|", "\\|")
+        out.append(f"| {p['text']} | {yr} | {title} | {', '.join(sec_label(s) for s in p['secs'])} | "
                    f"{LABEL[p['status']]} | {'yes' if p['covered'] else 'no'} |")
     return "\n".join(out) + "\n"
 
 
+def headings():
+    """[(line number, section number, heading text)] of literature.md."""
+    out = []
+    for i, line in enumerate(LIT.read_text().splitlines()):
+        h = HEAD.match(line)
+        if h:
+            out.append((i + 1, h.group(2).rstrip("."), line.lstrip("# ")))
+    return out
+
+
+def sec_order(s):
+    """Sort key of a section number: 10bk -> (10, 'bk'); 'Bibliography' sorts last."""
+    m = re.match(r"(\d+)([a-z]*)", s)
+    return (int(m.group(1)), len(m.group(2)), m.group(2)) if m else (999, 0, s)
+
+
+def structure_errors():
+    """Duplicate section numbers, and sections the topic map at the top does not list."""
+    heads = headings()
+    errs, seen = [], {}
+    for ln, s, _ in heads:
+        if s in seen:
+            errs.append(f"section {s} appears twice (lines {seen[s]} and {ln}): renumber one")
+        seen[s] = ln
+    first = heads[0][0] if heads else 0
+    lines = LIT.read_text().splitlines()
+    mapped = set()
+    top = " ".join(l for l in lines[:next(ln for ln, _, _ in heads[1:])])
+    for a, b in re.findall(r"§(\w[\w-]*) to §(\w[\w-]*)", top):
+        lo, hi = sec_order(a), sec_order(b)
+        mapped |= {s for s in seen if lo <= sec_order(s) <= hi}
+    mapped |= set(re.findall(r"§(\w[\w-]*\w|\w)", top))
+    mapped |= set(re.findall(r"\b(Bibliography) pass", top))
+    for ln, s, _ in heads[1:]:
+        if s not in mapped:
+            errs.append(f"section {s} (line {ln}) is not in the topic map at the top of literature.md")
+    return errs
+
+
+def find(terms):
+    """Papers and sections whose text holds every term (case-insensitive)."""
+    terms = [t.casefold() for t in terms]
+    hits = []
+    for (n, yr), p in collect().items():
+        hay = " ".join([p["text"], yr, p["title"]] + p["blocks"]).casefold()
+        if all(t in hay for t in terms):
+            score = sum(hay.count(t) for t in terms)
+            hits.append((-score, n, yr, p))
+    hits.sort(key=lambda h: (h[0], h[1]))
+    for _, n, yr, p in hits[:25]:
+        t = f" *{p['title']}*" if p["title"] else ""
+        print(f"{p['text']} ({yr}){t}  [{', '.join(sec_label(s) for s in p['secs'])}; "
+              f"{LABEL[p['status']]}]")
+    if len(hits) > 25:
+        print(f"... {len(hits) - 25} more papers; add a word to narrow")
+    secs = [(ln, h) for ln, s, h in headings() if all(t in h.casefold() for t in terms)]
+    if secs:
+        print("\nsections whose heading matches:")
+        for ln, h in secs:
+            print(f"  l.{ln}: {h[:150]}")
+    if not hits and not secs:
+        print("nothing found; try fewer or shorter words, then grep studies/literature.md, FINDINGS.md "
+              "and studies/weekly/")
+
+
 def main():
+    if "--find" in sys.argv:
+        find(sys.argv[sys.argv.index("--find") + 1:])
+        return
     if "--index" in sys.argv:
         INDEX.write_text(build_index())
         print(f"wrote {INDEX.relative_to(ROOT)}")
         return
     if "--check" in sys.argv:
+        errs = structure_errors()
+        for e in errs:
+            print(e)
         if not INDEX.exists() or INDEX.read_text() != build_index():
             print("studies/literature-index.md is out of date: run "
                   "python3 scripts/lit_refs.py --index and commit it")
+            sys.exit(1)
+        if errs:
             sys.exit(1)
         print("literature-index.md is current")
         return
