@@ -1,0 +1,73 @@
+S192: S181's prices with a year effect in the true model, by size tercile (CAS paid WC, cutoff 1997, 83 companies; terciles by mean premium, cuts 2.04 / 16.46 $M)
+developed shares p_a, a = 1..5: 0.243, 0.536, 0.705, 0.811, 0.877
+
+fits by the S191 moment method (deviance of y = v (U-m)^2/(1-a) over the scored rows; smaller is better):
+  M0 nu/(w p)  [S181]                                                              deviance 3273.6
+  M2 c + phi/(w p)  [S191: c .0233, phi .041]                                      deviance 2111.6
+  M3 c + nu0/(w^k p)  [S191: c .0133, nu0 .053, k .58]                             deviance 2070.9
+  M4 (a + phi/p)/w, a 0.3984, phi 0.1181 [A ~ 1/w]                                 deviance 3250.4
+  M5 a/w^kA + phi/(w p), kA 0.24, a 0.0523, phi 0.0203                             deviance 2078.0
+  M6 a wbar^(1-kA)/w + phi/(w p) [A ~ 1/w within company], kA 0.22, a 0.0484, phi 0.0116 deviance 2025.3
+
+best weight of a year seen at p = 0.243 relative to a mature year's (same premium w), (A + B)/(A + B/p) where s2 = A + B/p: at the median mean premium of each tercile (0.9 / 5.6 / 34.7 $M)
+  M2 c + phi/(w p)  [S191: c .0233, phi .041]    0.327 / 0.574 / 0.870   (p = 0.243 if no year part)
+  M3 c + nu0/(w^k p)  [S191: c .0133, nu0 .053   0.284 / 0.351 / 0.488   (p = 0.243 if no year part)
+  M4 (a + phi/p)/w, a 0.3984, phi 0.1181 [A ~    0.585 / 0.585 / 0.585   (p = 0.243 if no year part)
+  M5 a/w^kA + phi/(w p), kA 0.24, a 0.0523, ph   0.520 / 0.773 / 0.927   (p = 0.243 if no year part)
+  M6 a wbar^(1-kA)/w + phi/(w p) [A ~ 1/w with   0.609 / 0.846 / 0.956   (p = 0.243 if no year part)
+
+(check: M0 = S181 reproduces drop 1/2/3/5 = 2.27 / 8.15 / 17.92 / 51.22 %, as mature 14.85 % in the "all" column; the constant-nu rule is the best rule there)
+
+-- true model M0 nu/(w p)  [S181]: tau^2 = 0.0057; best-rule error 0.1573 tau^2 (terciles 0.911 / 0.588 / 0.112)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  2.27     0.41     1.44     2.82
+  drop the latest 2                  8.15     1.36     5.20    10.08
+  drop the latest 3                 17.92     2.59    10.32    22.70
+  drop the latest 5                 51.22     6.18    24.42    67.26
+  young years as mature             14.85     4.14    11.71    17.24
+  constant-nu rule w p (nu-hat 0.438)     0.00     0.00     0.00     0.00
+
+-- true model M2 c + phi/(w p)  [S191: c .0233, phi .041]: tau^2 = 0.0101; best-rule error 0.2039 tau^2 (terciles 0.448 / 0.267 / 0.196)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  7.41     2.38     5.39     7.77
+  drop the latest 2                 17.35     7.23    13.93    18.01
+  drop the latest 3                 29.60    13.67    24.25    30.63
+  drop the latest 5                 64.70    33.35    53.94    66.76
+  young years as mature              0.55     5.69     2.13     0.24
+  constant-nu rule w p (nu-hat 0.438)    27.48    58.49    27.05    26.71
+
+-- true model M3 c + nu0/(w^k p)  [S191: c .0133, nu0 .053, k .58]: tau^2 = 0.0095; best-rule error 0.1807 tau^2 (terciles 0.476 / 0.299 / 0.167)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  4.94     1.83     3.30     5.29
+  drop the latest 2                 13.75     5.92    10.12    14.55
+  drop the latest 3                 25.61    11.63    19.13    27.04
+  drop the latest 5                 61.56    29.32    45.95    64.96
+  young years as mature              3.52     8.47     7.52     2.76
+  constant-nu rule w p (nu-hat 0.438)    17.61    52.55    19.96    16.11
+
+-- true model M4 (a + phi/p)/w, a 0.3984, phi 0.1181 [A ~ 1/w]: tau^2 = 0.0060; best-rule error 0.1525 tau^2 (terciles 0.907 / 0.578 / 0.108)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  4.68     0.86     3.00     5.81
+  drop the latest 2                 13.03     2.18     8.26    16.23
+  drop the latest 3                 25.17     3.64    14.41    32.10
+  drop the latest 5                 63.13     7.40    29.60    83.62
+  young years as mature              1.80     0.44     1.33     2.14
+  constant-nu rule w p (nu-hat 0.438)     2.18     0.43     1.45     2.68
+
+-- true model M5 a/w^kA + phi/(w p), kA 0.24, a 0.0523, phi 0.0203: tau^2 = 0.0099; best-rule error 0.1679 tau^2 (terciles 0.469 / 0.298 / 0.154)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  7.87     3.23     6.33     8.28
+  drop the latest 2                 18.41     8.51    15.15    19.29
+  drop the latest 3                 31.85    15.07    25.57    33.47
+  drop the latest 5                 71.58    33.92    54.18    75.75
+  young years as mature              0.15     1.74     0.46     0.04
+  constant-nu rule w p (nu-hat 0.438)    18.26    53.33    21.32    16.52
+
+-- true model M6 a wbar^(1-kA)/w + phi/(w p) [A ~ 1/w within company], kA 0.22, a 0.0484, phi 0.0116: tau^2 = 0.0104; best-rule error 0.1563 tau^2 (terciles 0.400 / 0.259 / 0.145)
+rule                                                       price % : all / small / middle / large tercile
+  drop the latest 1                  8.62     4.52     8.15     8.82
+  drop the latest 2                 20.73    11.77    20.25    21.08
+  drop the latest 3                 37.67    20.57    33.88    38.79
+  drop the latest 5                 91.53    46.58    74.84    95.47
+  young years as mature              0.06     1.24     0.15     0.01
+  constant-nu rule w p (nu-hat 0.438)    16.52    75.06    24.30    13.48
