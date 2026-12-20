@@ -1,0 +1,32 @@
+Article 3, Hachemeister held-out illustration (S182). AT FITTED MOMENTS: the fit on the first k quarters is taken as the truth for the model-based errors;
+this is an illustration, not a test (article 3 Conclusion, "Fitted moments"). Target: claim-weighted mean of the held-out quarters, per state.
+
+== first 4 quarters fitted, quarters 5-12 held out: rho 0.218, tau2 36585, sigma_j^2/1e6 147.6 50.2 52.8 45.6 63.0 ==
+state  cell pred   means rule(fitVC)  model err cell   model err fitVC   price % fitVC rule (held-out target)  price % fitVC rule (level)  realized err^2 cell   means   (heldout mean)
+  1       1793       1788         6.358e+3       6.379e+3       0.3206           0.4955 (S181 0.077; best rule on means: 0.0209)      1.61e+5    1.66e+5   2195
+  2       1479       1467         1.084e+4       1.088e+4       0.3604           0.5485 (S181 0.092; best rule on means: 0.0182)      3.70e+3    5.28e+3   1540
+  3       1661       1648         1.522e+4       1.527e+4       0.3089           0.5136 (S181 0.1; best rule on means: 0.0221)      5.09e+4    5.68e+4   1887
+  4       1340       1337         3.734e+4       3.735e+4       0.0369           0.0682 (S181 0.092; best rule on means: 0.0225)      1.47e+4    1.54e+4   1461
+  5       1586       1577         7.529e+3       7.554e+3       0.3425           0.5269 (S181 0.082; best rule on means: 0.0189)      6.57e+2    1.21e+3   1611
+  all states: model error means/cell - 1 = 0.1890 % ; realized squared error means/cell - 1 = 5.84 %  (sum over 5 states; cell 2.313e+5, means 2.448e+5)
+  (fitVC rates reproduced from z, b and the means to 1.7e-16 relative.)
+
+== first 6 quarters fitted, quarters 7-12 held out: rho 0.304, tau2 50943, sigma_j^2/1e6 313.3 65.1 76.4 55.3 67.8 ==
+state  cell pred   means rule(fitVC)  model err cell   model err fitVC   price % fitVC rule (held-out target)  price % fitVC rule (level)  realized err^2 cell   means   (heldout mean)
+  1       1900       1896         1.225e+4       1.230e+4       0.3652           0.7541 (S181 0.077; best rule on means: 0.0493)      9.42e+4    9.70e+4   2207
+  2       1488       1481         1.277e+4       1.282e+4       0.3894           0.7728 (S181 0.092; best rule on means: 0.0574)      3.84e+3    4.87e+3   1550
+  3       1728       1717         2.135e+4       2.142e+4       0.3351           0.7292 (S181 0.1; best rule on means: 0.0584)      2.44e+4    2.79e+4   1884
+  4       1363       1363         4.761e+4       4.763e+4       0.0614           0.1448 (S181 0.092; best rule on means: 0.0537)      8.49e+3    8.39e+3   1455
+  5       1570       1564         7.436e+3       7.459e+3       0.3125           0.6222 (S181 0.082; best rule on means: 0.0463)      4.49e+3    5.33e+3   1637
+  all states: model error means/cell - 1 = 0.2155 % ; realized squared error means/cell - 1 = 5.95 %  (sum over 5 states; cell 1.354e+5, means 1.435e+5)
+  (fitVC rates reproduced from z, b and the means to 4.0e-16 relative.)
+
+== first 8 quarters fitted, quarters 9-12 held out: rho 0.252, tau2 47568, sigma_j^2/1e6 261.3 47.0 62.0 54.2 55.8 ==
+state  cell pred   means rule(fitVC)  model err cell   model err fitVC   price % fitVC rule (held-out target)  price % fitVC rule (level)  realized err^2 cell   means   (heldout mean)
+  1       1932       1930         1.185e+4       1.187e+4       0.1613           0.5148 (S181 0.077; best rule on means: 0.0320)      1.37e+5    1.38e+5   2302
+  2       1478       1474         1.040e+4       1.042e+4       0.1735           0.5190 (S181 0.092; best rule on means: 0.0421)      1.40e+4    1.49e+4   1596
+  3       1687       1682         2.105e+4       2.108e+4       0.1481           0.5161 (S181 0.1; best rule on means: 0.0401)      1.53e+5    1.58e+5   2079
+  4       1404       1405         5.605e+4       5.607e+4       0.0225           0.0820 (S181 0.092; best rule on means: 0.0383)      2.40e+0    2.83e-1   1406
+  5       1591       1589         6.825e+3       6.835e+3       0.1515           0.4481 (S181 0.082; best rule on means: 0.0310)      1.02e+3    1.21e+3   1623
+  all states: model error means/cell - 1 = 0.0860 % ; realized squared error means/cell - 1 = 2.17 %  (sum over 5 states; cell 3.051e+5, means 3.117e+5)
+  (fitVC rates reproduced from z, b and the means to 2.9e-16 relative.)
