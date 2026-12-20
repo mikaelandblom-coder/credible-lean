@@ -1,0 +1,68 @@
+
+######## split 1988-92 -> 1993-97 (NTR = 5)
+fit on 1988-92: 83 companies, 75 scored; kappa (all) = 0.486; kS (small half, n = 42, size <= median 4.45 $M) = 0.341; large half exponent 1
+rule                                   prem-weighted   vs R1     vs R2     per company   vs R1     vs R2
+  R1   constant nu, w p (S181)           0.03890     0.00 %    -1.69 %     0.06709     0.00 %     5.67 %
+  R2   kappa-hat: w^k p                  0.03957     1.72 %     0.00 %     0.06349    -5.37 %     0.00 %
+  R5   two classes: kS then 1            0.03882    -0.21 %    -1.90 %     0.06438    -4.04 %     1.40 %
+by size tercile (per-company MSE of the level, % change):
+  tercile 1: R2 vs R1 -12.4 %   R5 vs R1 -7.3 %   R5 vs R2 5.9 %
+  tercile 2: R2 vs R1 -1.3 %   R5 vs R1 -1.6 %   R5 vs R2 -0.4 %
+  tercile 3: R2 vs R1 3.8 %   R5 vs R1 -0.6 %   R5 vs R2 -4.2 %
+
+== Company bootstrap, B = 1000, seed 20261221 (resample companies, refit everything on 1988-92, score on 1993-97); median [95 % interval], share R5 better ==
+kS: median 0.341, 95 % 0.077..0.643
+  R5 vs R1 prem-weighted -0.19 % [-1.73, 1.41] (64 %)   per company -3.79 % [-9.69, 0.80] (95 %)
+  R5 vs R2 prem-weighted -1.76 % [-7.09, 1.60] (86 %)   per company 1.29 % [-3.64, 10.78] (34 %)
+  (R2 vs R1 prem-weighted 1.66 % [-2.08, 8.34] (23 %)   per company -5.45 % [-15.51, 3.29] (89 %))
+  tercile 1: R5 vs R1 -6.29 % [-17.55, 2.07] (93 %)   R5 vs R2 4.60 % [-4.16, 25.19] (15 %)
+  tercile 2: R5 vs R1 -1.55 % [-7.72, 4.60] (74 %)   R5 vs R2 -0.58 % [-13.37, 15.23] (55 %)
+  tercile 3: R5 vs R1 -0.51 % [-2.14, 0.79] (81 %)   R5 vs R2 -3.67 % [-10.54, 0.53] (96 %)
+  largest tercile, premium-weighted within: R5 vs R1 -0.30 % [-1.23, 0.36] (85 %)   R5 vs R2 -1.07 % [-6.36, 1.99] (77 %)
+
+######## split 1988-90 -> 1991-97 (NTR = 3)
+fit on 1988-90: 73 companies, 72 scored; kappa (all) = 0.369; kS (small half, n = 37, size <= median 6.22 $M) = -0.017; large half exponent 1
+rule                                   prem-weighted   vs R1     vs R2     per company   vs R1     vs R2
+  R1   constant nu, w p (S181)           0.03110     0.00 %    -5.78 %     0.05462     0.00 %    -0.59 %
+  R2   kappa-hat: w^k p                  0.03301     6.14 %     0.00 %     0.05494     0.59 %     0.00 %
+  R5   two classes: kS then 1            0.03074    -1.17 %    -6.88 %     0.05062    -7.33 %    -7.87 %
+by size tercile (per-company MSE of the level, % change):
+  tercile 1: R2 vs R1 -12.9 %   R5 vs R1 -13.2 %   R5 vs R2 -0.3 %
+  tercile 2: R2 vs R1 7.1 %   R5 vs R1 -5.7 %   R5 vs R2 -12.0 %
+  tercile 3: R2 vs R1 6.8 %   R5 vs R1 -2.4 %   R5 vs R2 -8.6 %
+
+== Company bootstrap, B = 1000, seed 20261221 (resample companies, refit everything on 1988-90, score on 1991-97); median [95 % interval], share R5 better ==
+kS: median 0.054, 95 % -0.365..0.528
+  R5 vs R1 prem-weighted -1.14 % [-4.24, 3.92] (78 %)   per company -6.27 % [-16.86, 9.83] (86 %)
+  R5 vs R2 prem-weighted -5.79 % [-17.51, 0.97] (96 %)   per company -6.37 % [-16.04, 5.19] (91 %)
+  (R2 vs R1 prem-weighted 4.86 % [-1.61, 20.17] (10 %)   per company 0.17 % [-13.90, 18.89] (49 %))
+  tercile 1: R5 vs R1 -12.37 % [-34.92, 43.78] (80 %)   R5 vs R2 2.30 % [-17.52, 41.74] (40 %)
+  tercile 2: R5 vs R1 -3.91 % [-12.77, 12.42] (81 %)   R5 vs R2 -10.03 % [-26.44, 1.20] (97 %)
+  tercile 3: R5 vs R1 -2.11 % [-5.77, 0.43] (94 %)   R5 vs R2 -7.93 % [-21.90, -0.13] (98 %)
+  largest tercile, premium-weighted within: R5 vs R1 -1.19 % [-3.64, 0.33] (94 %)   R5 vs R2 -4.22 % [-16.56, 1.39] (89 %)
+
+######## split 1988-94 -> 1995-97 (NTR = 7)
+fit on 1988-94: 91 companies, 76 scored; kappa (all) = 0.340; kS (small half, n = 46, size <= median 4.25 $M) = 0.296; large half exponent 1
+rule                                   prem-weighted   vs R1     vs R2     per company   vs R1     vs R2
+  R1   constant nu, w p (S181)           0.02833     0.00 %    -7.66 %     0.07198     0.00 %    24.10 %
+  R2   kappa-hat: w^k p                  0.03069     8.30 %     0.00 %     0.05800   -19.42 %     0.00 %
+  R5   two classes: kS then 1            0.02828    -0.19 %    -7.84 %     0.06775    -5.87 %    16.81 %
+by size tercile (per-company MSE of the level, % change):
+  tercile 1: R2 vs R1 -29.8 %   R5 vs R1 -9.1 %   R5 vs R2 29.5 %
+  tercile 2: R2 vs R1 -11.7 %   R5 vs R1 -2.3 %   R5 vs R2 10.6 %
+  tercile 3: R2 vs R1 7.6 %   R5 vs R1 -0.6 %   R5 vs R2 -7.6 %
+
+== Company bootstrap, B = 1000, seed 20261221 (resample companies, refit everything on 1988-94, score on 1995-97); median [95 % interval], share R5 better ==
+kS: median 0.288, 95 % 0.031..0.571
+  R5 vs R1 prem-weighted -0.23 % [-2.18, 1.20] (64 %)   per company -5.43 % [-14.66, -1.24] (100 %)
+  R5 vs R2 prem-weighted -7.61 % [-13.02, -1.78] (99 %)   per company 16.28 % [2.25, 44.41] (1 %)
+  (R2 vs R1 prem-weighted 7.87 % [1.15, 14.91] (1 %)   per company -19.21 % [-35.55, -5.57] (100 %))
+  tercile 1: R5 vs R1 -8.13 % [-20.93, -1.90] (100 %)   R5 vs R2 27.87 % [5.64, 78.17] (0 %)
+  tercile 2: R5 vs R1 -2.16 % [-9.80, 1.47] (89 %)   R5 vs R2 10.42 % [-8.21, 46.12] (14 %)
+  tercile 3: R5 vs R1 -0.47 % [-3.80, 1.40] (73 %)   R5 vs R2 -6.52 % [-18.40, 0.14] (97 %)
+  largest tercile, premium-weighted within: R5 vs R1 -0.12 % [-1.74, 1.21] (62 %)   R5 vs R2 -8.91 % [-15.18, -2.44] (99 %)
+
+######## summary: R5 (two-class exponent) against R1 (w p) and R2 (w^k p); negative = R5 better
+  train 1988-92 score 1993-97: kS 0.34; prem-weighted vs R1 -0.2 % vs R2 -1.9 %; per company vs R1 -4.0 % vs R2 1.4 %; boot prem-w vs R1 -0.19 % [-1.73, 1.41] (64 %)
+  train 1988-90 score 1991-97: kS -0.02; prem-weighted vs R1 -1.2 % vs R2 -6.9 %; per company vs R1 -7.3 % vs R2 -7.9 %; boot prem-w vs R1 -1.14 % [-4.24, 3.92] (78 %)
+  train 1988-94 score 1995-97: kS 0.30; prem-weighted vs R1 -0.2 % vs R2 -7.8 %; per company vs R1 -5.9 % vs R2 16.8 %; boot prem-w vs R1 -0.23 % [-2.18, 1.20] (64 %)
