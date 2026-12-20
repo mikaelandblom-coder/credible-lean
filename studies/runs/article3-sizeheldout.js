@@ -1,5 +1,7 @@
-// S185: does the size-dependent noise nu0/(w^kappa p) (S184) beat the constant-nu weights w p on HELD-OUT ultimates, and is part of the size effect in tau^2?
+// S185/S186: does the size-dependent noise nu0/(w^kappa p) (S184) beat the constant-nu weights w p on HELD-OUT ultimates, and is part of the size effect in tau^2?
 // Run: node studies/runs/article3-sizeheldout.js [B] (default 1000; output article3-sizeheldout.out.txt). Illustrative, one triangle, one split.
+// S186 repeats the split with NTR = 3 (train 1988-90, score 1991-97) and NTR = 7 (train 1988-94, score 1995-97); NTR = 5 reproduces S185.
+// Link ratios: F0 uses all years, but training year s has lag 10-s and its factors fl[b], b >= 10-s, use accident years s' <= 9-b <= NTR-2 only (asserted below).
 // Split: everything is FITTED on accident years 1988-92 (s = 0..4: lags 10..6, link ratios of lags >= 6 use only these years), SCORED on 1993-97 (s = 5..9)
 // against the chain-ladder ultimates U of those years (as S181; the realised final payments are not in the data). Rules, all fitted on the training years only:
 //  R1 constant nu, constant tau^2, weights w p (S181);  R2 weights w^k p with k = kappa-hat fitted on the training years, constant tau^2 (S184);
@@ -13,6 +15,8 @@ const dot = (x, y) => x.reduce((s, v, i) => s + v * y[i], 0);
 const mv = (K, x) => K.map((r) => r.reduce((s, v, j) => s + v * x[j], 0));
 const out = []; const P = (s = '') => { out.push(s); console.log(s); };
 const B = +process.argv[2] || 1000;
+let NTR = 5; // training years s = 0..NTR-1, set per split
+const SPLITS = (process.argv[3] || '5,3,7').split(',').map(Number);
 const rowsAll = fs.readFileSync(path.join(__dirname, '../data/cas-wkcomp-lags.csv'), 'utf8').split('\n')
   .filter((l) => l && !l.startsWith('#') && !l.startsWith('GR')).map((l) => l.split(',').map(Number));
 const cos = [...new Set(rowsAll.map((r) => r[0]))], cidx = new Map(cos.map((g, j) => [g, j])), JJ = cos.length, TT = 10, T0 = 1988, FLOOR = 0.1, COL = 5;
@@ -27,9 +31,9 @@ function linkF(list) {
   for (let a = 9; a >= 1; a--) F[a] = F[a + 1] * fl[a];
   return F;
 }
-const eligible = (j) => [0, 1, 2, 3, 4].filter((s) => Wl[lagOf(s)][j][s] > 0).length >= 3;
+const eligible = (j) => [...Array(NTR).keys()].filter((s) => Wl[lagOf(s)][j][s] > 0).length >= 3;
 const meanPrem = (j) => { const v = []; for (let s = 0; s < TT; s++) if (Wl[lagOf(s)][j][s] > 0) v.push(Wl[lagOf(s)][j][s]); return sum(v) / v.length; };
-const F0 = linkF([...Array(JJ).keys()]), ids0 = [...Array(JJ).keys()].filter(eligible);
+const F0 = linkF([...Array(JJ).keys()]); let ids0 = [];
 
 // data of a list of companies (repeats allowed) under link ratios F
 function dataOf(list, F) {
@@ -75,11 +79,10 @@ const cellSize = (D) => (i, s) => D.Wm[i][s];
 const coSize = (D) => (i) => meanPrem(D.list[i]);
 // seeded generator
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const rnd = mulberry32(20261221);
+let rnd = mulberry32(20261221);
 const pick = (arr) => Array.from({ length: arr.length }, () => arr[Math.floor(rnd() * arr.length)]);
 const pct = (a, p) => { const x = [...a].filter(Number.isFinite).sort((u, v) => u - v); return x[Math.min(x.length - 1, Math.floor(p * x.length))]; };
 
-const NTR = 5; // training years s = 0..4
 function trainData(list, F) { const D = dataOf(list, F);
   D.Wm = D.Wm.map((r) => r.map((w, s) => (s < NTR ? w : 0))); D.X = D.X.map((r, i) => r.map((x, s) => (s < NTR ? x : 0))); return D; }
 const compMean = (D) => D.Wm.map((r) => { const v = r.filter((w) => w > 0); return sum(v) / v.length; }); // training mean premium
@@ -124,11 +127,18 @@ function score(D, fr) {
 }
 const dp = (a, b) => 100 * (a / b - 1);
 
-P('S185: held-out ultimates, fit on accident years 1988-92, score on 1993-97: weights w^k p against constant-nu weights w p, and size in tau^2 (CAS Schedule P workers\' comp, paid)');
+const SUMM = [];
+const runSplit = () => {
+const TR = `${T0}-${String(T0 + NTR - 1).slice(2)}`, TE = `${T0 + NTR}-${String(T0 + TT - 1).slice(2)}`;
+ids0 = [...Array(JJ).keys()].filter(eligible); rnd = mulberry32(20261221);
+// assert: training ultimates use link ratios from training years only
+for (let b = 10 - NTR + 1; b <= 9; b++) if (TT - 1 - b > NTR - 2) throw new Error('link ratio leaks');
+P(`\n######## split ${TR} -> ${TE} (NTR = ${NTR})`);
+P(`S186/S185: held-out ultimates, fit on ${TR}, score on ${TE}: weights w^k p against constant-nu weights w p, and size in tau^2 (CAS Schedule P workers' comp, paid)`);
 const D0 = trainData(ids0, F0), Dfull = dataOf(ids0, F0);
 // scoring needs the full data (U of the later years): score on Dfull cells
 const fr0 = fitRules(D0), sc0 = score(Dfull, fr0);
-P(`\n== Fit on 1988-92 (${D0.list.length} companies, ${sum(D0.Wm.map((r) => r.filter((w) => w > 0).length))} company-years; ${sc0.n} companies with a 1993-97 cell) ==`);
+P(`\n== Fit on ${TR} (${D0.list.length} companies, ${sum(D0.Wm.map((r) => r.filter((w) => w > 0).length))} company-years; ${sc0.n} companies with a ${TE} cell) ==`);
 P(`kappa-hat (training years only) = ${fr0.kap.toFixed(3)}   (S184, all ten years: 0.339)`);
 const show = (nm, p, r) => P(`  ${nm}: nu = ${p.bs.sigma2.toFixed(4)}, tau^2 = ${p.bs.tau2.toFixed(4)} (E.fitBS); mean z = ${(sum(r.z) / r.z.length).toFixed(3)}`);
 show('w p (k=1)', fr0.p1, fr0.R1); show('w^kappa p', fr0.p2, fr0.R2);
@@ -140,24 +150,35 @@ P(`  with weights w^k p:    lam-hat = ${fr0.lam4.toFixed(2)}, t0 = ${fr0.tau4.to
   P('descriptive: mean of (xbar_j - mu)^2 - nu/pi_j (an estimate of tau_j^2; weights w^k p) by terciles of company size:');
   for (let g = 0; g < 3; g++) { const ii = idx.slice(Math.floor(g * n / 3), Math.floor((g + 1) * n / 3)); P(`  tercile ${g + 1}: mean premium ${(sum(ii.map((i) => fr0.cs[i] * fr0.cref)) / ii.length).toFixed(2)} $M, n=${ii.length}: tau_j^2-hat ${(sum(ii.map((i) => (p.xb[i] - mu) ** 2 - p.bs.sigma2 / p.pi[i])) / ii.length).toFixed(4)}, mean noise part nu/pi ${(sum(ii.map((i) => p.bs.sigma2 / p.pi[i])) / ii.length).toFixed(4)}`); } }
 
-P('\n== Held-out error on the later years (1993-97), mean squared error of the predicted company level ==');
-P('target = the company\'s premium-weighted mean chain-ladder ultimate over its 1993-97 cells; "prem-weighted" weights companies by held-out premium, "per company" equally; "cell" = squared error of each cell\'s ultimate, premium-weighted (includes the cell\'s own noise)');
+P(`\n== Held-out error on the later years (${TE}), mean squared error of the predicted company level ==`);
+P('target = the company\'s premium-weighted mean chain-ladder ultimate over its held-out cells; "prem-weighted" weights companies by held-out premium, "per company" equally; "cell" = squared error of each cell\'s ultimate, premium-weighted (includes the cell\'s own noise)');
 P('rule                                   prem-weighted   vs R1     per company   vs R1     cell (incl. noise)   vs R1');
 for (const [r, nm] of RULES) P(`  ${r.padEnd(4)} ${nm.padEnd(30)} ${sc0[r].prem.toFixed(5).padStart(10)} ${dp(sc0[r].prem, sc0.R1.prem).toFixed(2).padStart(8)} % ${sc0[r].unw.toFixed(5).padStart(11)} ${dp(sc0[r].unw, sc0.R1.unw).toFixed(2).padStart(8)} % ${sc0[r].cell.toFixed(5).padStart(12)} ${dp(sc0[r].cell, sc0.R1.cell).toFixed(2).padStart(8)} %`);
 P('\nby accident year (cell-level, premium-weighted, % vs R1):  ' + RULES.slice(1, 4).map(([r]) => r).join('   '));
-for (let s = NTR; s < TT; s++) P(`  ${T0 + s}: R1 ${sc0.R1.byY[s].toFixed(5)}   ` + ['R2', 'R3', 'R4'].map((r) => `${r} ${dp(sc0[r].byY[s], sc0.R1.byY[s]).toFixed(2)} %`).join('   '));
+for (let s = NTR; s < TT; s++) if (Number.isFinite(sc0.R1.byY[s])) P(`  ${T0 + s}: R1 ${sc0.R1.byY[s].toFixed(5)}   ` + ['R2', 'R3', 'R4'].map((r) => `${r} ${dp(sc0[r].byY[s], sc0.R1.byY[s]).toFixed(2)} %`).join('   '));
 { const idx = sc0.size.map((_, i) => i).sort((a, b) => sc0.size[a] - sc0.size[b]), n = idx.length;
   P('\nby size tercile of the company (per-company mean squared error of the level; % vs R1):');
   for (let g = 0; g < 3; g++) { const ii = idx.slice(Math.floor(g * n / 3), Math.floor((g + 1) * n / 3)); const m = (r) => sum(ii.map((i) => sc0[r].perCo[i])) / ii.length;
     P(`  tercile ${g + 1} (n=${ii.length}): R1 ${m('R1').toFixed(5)}   ` + ['R2', 'R3', 'R4', 'R0', 'Rz1'].map((r) => `${r} ${dp(m(r), m('R1')).toFixed(1)} %`).join('   ')); } }
 
 // bootstrap: resample companies, refit everything on the training years, score on the later years
-P(`\n== Company bootstrap, B = ${B}, seed 20261221 (resample the 83 companies, refit kappa, nu, tau^2, lam on 1988-92, score on 1993-97) ==`);
+P(`\n== Company bootstrap, B = ${B}, seed 20261221 (resample the ${ids0.length} companies, refit kappa, nu, tau^2, lam on ${TR}, score on ${TE}) ==`);
+const terc = [[], [], []], tercP = [[], [], []];
 const acc = { R2: [], R3: [], R4: [], R0: [], Rz1: [] }, accU = { R2: [], R3: [], R4: [], R0: [], Rz1: [] }, accC = { R2: [], R4: [] }, kb = [], lb = [];
 for (let b = 0; b < B; b++) { const list = pick(ids0), Dt = trainData(list, F0), Df = dataOf(list, F0), fr = fitRules(Dt), sc = score(Df, fr); kb.push(fr.kap); lb.push(fr.lam4);
-  for (const r of Object.keys(acc)) { acc[r].push(dp(sc[r].prem, sc.R1.prem)); accU[r].push(dp(sc[r].unw, sc.R1.unw)); } for (const r of ['R2', 'R4']) accC[r].push(dp(sc[r].cell, sc.R1.cell)); }
+  for (const r of Object.keys(acc)) { acc[r].push(dp(sc[r].prem, sc.R1.prem)); accU[r].push(dp(sc[r].unw, sc.R1.unw)); } for (const r of ['R2', 'R4']) accC[r].push(dp(sc[r].cell, sc.R1.cell));
+  { const idx = sc.size.map((_, i) => i).sort((a, b) => sc.size[a] - sc.size[b]), n = idx.length;
+    for (let g = 0; g < 3; g++) { const ii = idx.slice(Math.floor(g * n / 3), Math.floor((g + 1) * n / 3)); terc[g].push(dp(sum(ii.map((i) => sc.R2.perCo[i])), sum(ii.map((i) => sc.R1.perCo[i]))));
+      tercP[g].push(dp(sum(ii.map((i) => sc.Wt[i] * sc.R2.perCo[i])), sum(ii.map((i) => sc.Wt[i] * sc.R1.perCo[i])))); } } }
 const ci = (a) => `${pct(a, 0.5).toFixed(2)} % [${pct(a, 0.025).toFixed(2)}, ${pct(a, 0.975).toFixed(2)}]`;
-P(`kappa-hat on 1988-92: median ${pct(kb, 0.5).toFixed(3)}, 95% ${pct(kb, 0.025).toFixed(3)}..${pct(kb, 0.975).toFixed(3)};  lam-hat (weights w^k p): median ${pct(lb, 0.5).toFixed(2)}, 95% ${pct(lb, 0.025).toFixed(2)}..${pct(lb, 0.975).toFixed(2)}`);
+P(`kappa-hat on ${TR}: median ${pct(kb, 0.5).toFixed(3)}, 95% ${pct(kb, 0.025).toFixed(3)}..${pct(kb, 0.975).toFixed(3)};  lam-hat (weights w^k p): median ${pct(lb, 0.5).toFixed(2)}, 95% ${pct(lb, 0.025).toFixed(2)}..${pct(lb, 0.975).toFixed(2)}`);
 P('change in held-out error against R1, median [95 % interval] over replicates; (negative = better than R1); share of replicates where the rule beats R1:');
 for (const r of ['R2', 'R3', 'R4', 'R0', 'Rz1']) P(`  ${r.padEnd(4)} prem-weighted ${ci(acc[r]).padEnd(28)} (beats R1 in ${(100 * acc[r].filter((x) => x < 0).length / B).toFixed(0)} %)   per company ${ci(accU[r]).padEnd(28)} (${(100 * accU[r].filter((x) => x < 0).length / B).toFixed(0)} %)` + (accC[r] ? `   cell ${ci(accC[r])}` : ''));
+P('R2 against R1 by size tercile of the company (terciles of each replicate; per-company MSE of the level; median [95 % interval], share where R2 better):');
+for (let g = 0; g < 3; g++) P(`  tercile ${g + 1}: per company ${ci(terc[g])} (${(100 * terc[g].filter((x) => x < 0).length / B).toFixed(0)} %)   premium-weighted within tercile ${ci(tercP[g])} (${(100 * tercP[g].filter((x) => x < 0).length / B).toFixed(0)} %)`);
+SUMM.push({ TR, TE, kap: fr0.kap, pc: dp(sc0.R2.unw, sc0.R1.unw), pw: dp(sc0.R2.prem, sc0.R1.prem), ter: [0, 1, 2].map((g) => { const idx = sc0.size.map((_, i) => i).sort((a, b) => sc0.size[a] - sc0.size[b]), n = idx.length, ii = idx.slice(Math.floor(g * n / 3), Math.floor((g + 1) * n / 3)); return dp(sum(ii.map((i) => sc0.R2.perCo[i])), sum(ii.map((i) => sc0.R1.perCo[i]))); }), bpc: ci(accU.R2), bpw: ci(acc.R2), bt: [0, 1, 2].map((g) => ci(terc[g])) });
+};
+for (const n of SPLITS) { NTR = n; runSplit(); }
+P('\n######## summary: R2 (w^k p) against R1 (w p); negative = R2 better; per company, premium-weighted, size terciles (point estimate; bootstrap median [95 % interval] in parentheses)');
+for (const x of SUMM) P(`  train ${x.TR} score ${x.TE}: kappa ${x.kap.toFixed(2)}; per company ${x.pc.toFixed(1)} % ${x.bpc}; prem-weighted ${x.pw.toFixed(1)} % ${x.bpw}; terciles small/mid/large ${x.ter.map((v) => v.toFixed(1) + ' %').join(' / ')}`);
 fs.writeFileSync(path.join(__dirname, 'article3-sizeheldout.out.txt'), out.join('\n') + '\n');
