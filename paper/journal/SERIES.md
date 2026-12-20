@@ -17,7 +17,7 @@ is still to be done; the lines below are from the paper's section list and the e
 |---|---------------|--------------------|--------------|--------|
 | 1 | Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance | The best factor, its range, the price of the blend form and balance, for any positive definite `K` | §§2–4, §6 (estimation, one page) | `article.tex`; **posted on SSRN, version 1 (2026-12-19), frozen** (`README.md`); arXiv later after the owner's hand check |
 | 2 | Bühlmann–Straub credibility with correlated cohorts: unbiased estimators, repair and the price of fitting | Unbiased estimators for unequal histories, a repaired plug-in, a fit with no hand-set constant, and the exact excess error of fitting | §5 "Estimating the parameters" (all paragraphs), §6 moments | Not started. Needs: what the article must prove anew vs cite; Lean coverage of "the error of a fitted model" |
-| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | Section drafted (`next/immature-years.tex`); answers review 2's scope point on article 1 |
+| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | **First draft 2026-12-20** (`a3/article.tex`, built from `next/immature-years.tex`; numbers by `studies/runs/article3-numbers.js`); statement check (group 14) and external review to do; answers review 2's scope point on article 1 |
 | 4 | One covariance matrix for credibility extensions | Shared group levels, crossed levels, a common monthly factor, several quantities per cohort, totals, the Kalman form, multiplicative tariffs: each is a `K`, and article 1 applies | §8 "Extensions" (nine subsections) | Not started; likely too broad for one article: split by practitioner question (groups and tariffs; monthly factor and Kalman; several quantities) |
 | 5 | Correlated credibility on four public data sets | What correlation changes on Hachemeister, workers' compensation, Wisconsin, US crop: portfolio-total risk more than individual rates | §9 "Four public data sets" | Not started; the honest negative result (paper §9) is the message |
 | 6 | (optional) A formalized credibility theory in Lean 4 | How the theory was formalized, what Lean caught (thesis gaps, Findings) | Blueprint, `FINDINGS.md`, paper §1.1 | Optional; venue would be a formalization or CS audience |
@@ -78,6 +78,16 @@ easily a reader can follow the proofs:
   A reviewer checks the math and the prose; whether the Lean statements match the wording is
   covered by the owner's statement check (`statement-check.md`), not by external review. A
   reviewer's remark that it could not audit the Lean is expected and needs no action.
+
+### Found while drafting article 3 (2026-12-20)
+
+- **Proportional volumes are lossless for cohort means under (M2) only.** Under a common shock the cohort
+  means need constant volumes (article 3, Corollary 3.2; S179). Article 1's sentence that the two-stage predictor's excess
+  "vanishes when the volume shares are constant over time or the cohorts uncorrelated" is true for (M2); with a common
+  shock and changing volumes it does not vanish even when shares are constant. Article 1 is frozen: this waits for a version
+  or for article 3 to be read first.
+- **"Under 1% for realistic drift" needs its correlation.** True for 20% growth at ρ ≤ 0.6; at ρ = 0.9 the same worlds cost 6.9% and 17%.
+- Statements of an article that cite a Finding's sentence must be re-derived from the script, not copied: two summary sentences of Finding 92 were too strong.
 
 ## Suggested order
 

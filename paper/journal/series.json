@@ -16,6 +16,15 @@
           "sha256": "48516a29afe2f3174033f9dc688052db60278db39ca79e6cbfdc606402e4c978"
         }
       ]
+    },
+    {
+      "n": 3,
+      "slug": "aggregation-immature",
+      "title": "What aggregation costs, and immature years as pricing data",
+      "tex": "paper/journal/a3/article.tex",
+      "status": "draft",
+      "ssrn": null,
+      "versions": []
     }
   ]
 }

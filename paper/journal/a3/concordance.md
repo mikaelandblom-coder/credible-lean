@@ -1,0 +1,73 @@
+# Article 3: statement concordance
+
+Companion to `paper/journal/a3/article.tex` (*Bühlmann–Straub credibility with correlated cohorts: what
+aggregation costs, and immature years as pricing data*), draft of 2026-12-20. For each numbered result of the
+article, the Lean declarations that prove it. The numbers are the article's own (Section.item, checked against the
+build of the draft). Create-before-posting rule: the posted PDF links to this file on `main`, so it must never move.
+
+- All names lie in the namespace `Credibility` (omitted), in <https://github.com/mikaelandblom-coder/credible-lean>.
+- The CI build checks that every theorem listed is free of unfinished proofs and of axioms beyond `propext`,
+  `Classical.choice`, `Quot.sound`.
+- Names checked to exist as declarations on 2026-12-20. **Not yet compared with the article's wording** by the
+  owner's statement check (`paper/journal/statement-check.md`, group 14, still to do).
+- Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
+  `article3-numbers.out.txt`, log entry S179), and the items marked *hand proof* below.
+
+## Section 2: setting
+
+| Result | Lean |
+|--------|------|
+| Lemma 2.1 (best unbiased weights, any target) | `Core.mulVec_blup`, `Core.eq_blup_of_normal`, `Core.predMse_eq_blup_add` (`Core/Blup.lean`) |
+| Lemma 2.2 (vertex form) | `BlendMoments.errVar_eq` (article 1's lemma) |
+| the cell covariance `K̄` of the (M2) model | `Model.cellCov`, `Model.cellCov_posDef` (needs `ρ ≻ 0`) |
+
+## Section 3: what aggregation costs
+
+| Result | Lean |
+|--------|------|
+| Theorem 3.1 (i) error from the compressed moments | `Core.predMse_mulVec` |
+| Theorem 3.1 (ii) exact price | `Core.predMse_aggregate_eq_blup_add`; cohort means under (M2): `Model.predMse_cohortMeans_eq_cells_add` |
+| Theorem 3.1 (iii) exact test for one target | *hand proof* (Lemma 2.1 twice); not in Lean. The sufficient direction for every target is the lifting lemma below |
+| Corollary 3.2 (free aggregation) | `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq` (any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
+| Corollary 3.2 (b) common shock | *hand algebra* from the entries of `K̄A`; not in Lean |
+| Remark 3.3, Example 3.4 | not in Lean (S179) |
+
+## Section 5: immature years
+
+The Lean cell model is stated in claims rather than loss ratios, with `G ⪰ 0` any covariance of the row levels; the
+statements of the article are its instances after the recode by the volumes `w_u y_i` (`Core.blup_congr`).
+
+| Result | Lean |
+|--------|------|
+| Proposition 5.1 (chain-ladder ultimates lose nothing) | (i) `Core.predMse_mulVec`, `Core.predMse_aggregate_eq_blup_add`; (ii) `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the cell model: `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`, `UltimatesPricing.predMse_blup_clRatios_eq_cells` |
+| Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Core.blup_congr`; (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
+| Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
+| Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`; the fitted correlation: `Factor.integral_crossHat_pattern` |
+| the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |
+
+## Findings in scope (SERIES.md lesson: account for every Finding before drafting)
+
+The article cites no Finding number (arXiv rule); this is the account.
+
+| Finding | Where used, or why not |
+|---------|------------------------|
+| **92** cost of aggregating cells to cohort means | Section 3 core: Theorem 3.1, Corollary 3.2(a), Example 3.4 numbers (S170, recomputed in S179). Two corrections found while checking (S179): proportional volumes are lossless under (M2) only (Corollary 3.2(b)), and "under 1% for realistic drift" holds for ρ ≤ 0.6 only |
+| 18 price of the blend against the BLUP | cited as article 1's result; Theorem 3.1(ii) is its analogue for a compression of the data |
+| 23 a common shock does not shrink with volume | the noise-model split (M2)/(S) of Sections 1–3 and 5 |
+| 56 one common covariance needs nearly equal volumes | same lesson in another form (volume decides which model's conditions hold); not used |
+| 89 estimated ultimates as pricing data (`w·p`) | Proposition 5.1 and the paragraph on mature-noise weights; its numerical part (CAS paid, fitted order lost at three-year histories) is **not** reproduced: fitted moments are outside the article |
+| 76 BF, chain ladder, Benktander are one blend | Proposition 5.2 (BF as a recode); the Benktander `Z* = pCov(V,R)/((1−p)Var R)` form is not stated (reserving) |
+| 113 a year's ultimate: BF with the credibility prior (Mack) | Corollary 5.3 |
+| 91 a pooled pattern is a common factor | Proposition 5.4 (exact case, pattern fitted outside the pricing cells); the in-sample first-order case and the sign under the chain-ladder mean are not stated |
+| 90 a fitted market factor in the pricing BLUP | not used: numerical, no ranking for every world, needs fitting |
+| 88, 97 standard error of ultimates; delta-method covariance | not used: reserving, out of scope (stated in Section 5 and the conclusion) |
+| 77–80 fitting `Z*` on a triangle | not used: estimation (article 2) |
+| 45 the fitted BLUP's extra price has no sign; 49, 50 fitted BS; 57, 58 fitting a zero correlation | Section 4 and the conclusion: every price is with true moments on both sides; none of these is claimed |
+| 105 a cost is an average over cohorts | Section 4 "What the price is for"; Example 3.4 says its target |
+| 19 the cost of ignoring correlation | article 1 |
+| 114 two cohorts under a shock with loadings | not used (factor range, article 1) |
+| 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
+| 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
+
+Open follow-ups the draft creates: Lean statements for Theorem 3.1(iii) and Corollary 3.2(b); a Finding for the
+shock-model condition (S179) and the corrected summary of Finding 92 (`paper/outline.md` Pending).

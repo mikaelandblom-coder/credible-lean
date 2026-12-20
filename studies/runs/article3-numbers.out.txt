@@ -1,0 +1,65 @@
+Article 3, Part A: the price of aggregating cells to cohort means (target: cohort 1; tau^2 = s^2 = 1).
+price = excess MSE of the best rule on the cohort means over the best rule on the cells, in % of the cells-rule MSE;
+typical error = % more typical error (square root of the MSE ratio).
+
+(M2): noise correlation rho fixed, noise variance s^2/w
+world                            rho   price %   typical error %   cells MSE   means MSE
+crossing shares (1,4;4,1)        0        0.00         0.00         0.1833     0.1833
+crossing shares (1,4;4,1)        0.3      3.40         1.68         0.1837     0.1900
+crossing shares (1,4;4,1)        0.6     19.78         9.45         0.1629     0.1951
+crossing shares (1,4;4,1)        0.9    152.36        58.86         0.0787     0.1985
+crossing shares (1,9;9,1)        0        0.00         0.00         0.0955     0.0955
+crossing shares (1,9;9,1)        0.3      6.14         3.03         0.0913     0.0969
+crossing shares (1,9;9,1)        0.6     35.33        16.33         0.0725     0.0981
+crossing shares (1,9;9,1)        0.9    270.11        92.38         0.0267     0.0990
+proportional volumes (1,2;2,4)   0        0.00         0.00         0.2889     0.2889
+proportional volumes (1,2;2,4)   0.3      0.00        -0.00         0.3041     0.3041
+proportional volumes (1,2;2,4)   0.6      0.00         0.00         0.3167     0.3167
+proportional volumes (1,2;2,4)   0.9      0.00         0.00         0.3263     0.3263
+constant volumes (1,1;4,4)       0        0.00         0.00         0.4048     0.4048
+constant volumes (1,1;4,4)       0.3      0.00         0.00         0.4270     0.4270
+constant volumes (1,1;4,4)       0.6      0.00        -0.00         0.4473     0.4473
+constant volumes (1,1;4,4)       0.9      0.00         0.00         0.4652     0.4652
+20% growth vs flat, 5 years      0        0.00         0.00         0.1266     0.1266
+20% growth vs flat, 5 years      0.3      0.16         0.08         0.1309     0.1311
+20% growth vs flat, 5 years      0.6      0.91         0.45         0.1325     0.1337
+20% growth vs flat, 5 years      0.9      6.94         3.41         0.1256     0.1343
+mild drift (1,1.5;1.5,1)         0        0.00         0.00         0.3429     0.3429
+mild drift (1,1.5;1.5,1)         0.3      0.37         0.18         0.3675     0.3689
+mild drift (1,1.5;1.5,1)         0.6      2.19         1.09         0.3800     0.3883
+mild drift (1,1.5;1.5,1)         0.9     17.01         8.17         0.3409     0.3989
+
+(shock): common shock of variance c in every period, noise variance s^2/w on top; c = 0.3, 0.6 (cohort means = volume-weighted means)
+world                            c     price %   typical error %   cells MSE   means MSE
+crossing shares (1,4;4,1)        0        0.00         0.00         0.1833     0.1833
+crossing shares (1,4;4,1)        0.3      4.58         2.27         0.3516     0.3677
+crossing shares (1,4;4,1)        0.6      7.76         3.81         0.5075     0.5469
+crossing shares (1,9;9,1)        0        0.00         0.00         0.0955     0.0955
+crossing shares (1,9;9,1)        0.3     11.53         5.61         0.2806     0.3130
+crossing shares (1,9;9,1)        0.6     16.43         7.90         0.4407     0.5131
+proportional volumes (1,2;2,4)   0        0.00         0.00         0.2889     0.2889
+proportional volumes (1,2;2,4)   0.3      2.04         1.01         0.4465     0.4556
+proportional volumes (1,2;2,4)   0.6      3.93         1.95         0.5987     0.6222
+constant volumes (1,1;4,4)       0        0.00         0.00         0.4048     0.4048
+constant volumes (1,1;4,4)       0.3      0.00         0.00         0.5548     0.5548
+constant volumes (1,1;4,4)       0.6      0.00         0.00         0.7048     0.7048
+20% growth vs flat, 5 years      0        0.00         0.00         0.1266     0.1266
+20% growth vs flat, 5 years      0.3      0.78         0.39         0.1886     0.1901
+20% growth vs flat, 5 years      0.6      1.66         0.83         0.2494     0.2536
+mild drift (1,1.5;1.5,1)         0        0.00         0.00         0.3429     0.3429
+mild drift (1,1.5;1.5,1)         0.3      0.26         0.13         0.4946     0.4959
+mild drift (1,1.5;1.5,1)         0.6      0.55         0.27         0.6453     0.6489
+
+Theorem 3.1(iii) held (price zero iff K A c* constant over each cohort's periods) in every world above.
+200 random worlds: zero price where Corollary 3.2 says so (proportional volumes under (M2); constant volumes under either model); 100 random proportional-volume worlds under the shock model all had a positive price.
+
+Article 3, Part B: immature years.
+200 random cell models (2-4 accident years, 1-3 cells each, random level covariance R): Propositions 5.1 and Corollary 5.3 hold to 1e-8.
+
+Proposition 5.2, tau^2 = v = 1, p = 1/2: V_BF = 0.5000, best weight on the data 0.5000, weight after double shrinkage 0.3333, difference 0.1667 (= 1/6), excess error 0.0556 (= 1/18) = 11.1% of the best blend's error 0.50; typical error +5.4%.
+
+Worked example (one cohort, 3 accident years, p = (1, 0.8, 0.4), tau^2 = 1, year effect 0.5, nu/w = 1, target mu_j):
+  best weights on the ultimates 0.4242, 0.3636, 0.2121; weights treating the young years as mature 0.3333, 0.3333, 0.3333
+  best error 0.6364; error of the mature-noise weights 0.6944; price 0.0581 = 9.13% of the best error; typical error +4.46%
+
+largest deviation in any identity checked: 3.55e-15
