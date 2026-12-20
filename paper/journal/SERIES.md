@@ -110,6 +110,27 @@ and cite. The paper is already book-length and organized for lookup; if a publis
 monograph series in actuarial science) asks later, the paper plus the published articles are the
 manuscript. Revisit after articles 1–3.
 
+## Parked candidates
+
+Ideas for an episode, set aside by the owner; not in the order above. Return to one by giving it a
+row in the table.
+
+- *Parked (owner, 2026-12-20).* **A dictionary across four literatures.** The question was whether
+  `studies/literature.md` is a research contribution in its own right. Answer: not as it stands. It
+  is a working log in the order it was written, it holds housekeeping sections, and its reading base
+  is thin for a survey (`literature-index.md`, 2026-12-20: 442 papers, 103 read in full, 228 from the
+  abstract only, 85 not read). The asset in it is the
+  bridge: one weighting problem appears as credibility weights `b`, as the global minimum-variance
+  portfolio (§1), as EBLUP / Fay–Herriot in small-area estimation (§2, §4, §10l–§10q; the
+  Chen–Lahiri–Rao link of Finding 109) and as covariance shrinkage (Ledoit–Wolf, Schäfer–Strimmer;
+  §1, §6). A short article would give the dictionary: objects, estimators and known results mapped
+  across the four fields, with the Lean results as anchors. `literature.md` stays the log. To
+  resume: (1) a novelty search (SciSpace, alphaXiv) for an existing survey linking credibility with
+  GMV or EBLUP, logged in `literature.md`; (2) a one-page outline here; (3) read the 20–30 papers
+  it would cite in full. Who uses it: an actuary who meets these estimators under other names
+  (portfolio, small-area) and wants to borrow their results; *exploration* until (1) shows a gap.
+  Environment: Default; model: Sonnet.
+
 ## Open questions for the owner
 
 - Is article 4 one article or two or three?
