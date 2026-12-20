@@ -594,6 +594,9 @@ same-period cross-product estimators is new here, as in §8.
   statement stays the closed form.
 - Bühlmann & Gisler (2005): evolutionary models are **chapter 9** ("Evolutionary credibility
   models and recursive calculation", §9.5 Kalman filter), not chapter 10 (table of contents).
+  For us (2026-12-20, Finding 122, S190): compare. That an evolving level shrinks the best factor for a later
+  period by its autocorrelation `ρ` is this chapter's starting point; Finding 122 only places `ρz*` in Finding 121's
+  three-term split and derives when the right size factor loses (`z₁ > (2ρ − 1)z*`).
 - Pinquet, Guillén & Bolancé (2001, *Allowance for the age of claims in bonus-malus systems*, ASTIN Bull. 31(2), 337–348); Bolancé, Guillén & Pinquet
   (2003), IME; Pinquet (2020), *Poisson models with dynamic random effects and nonnegative
   credibilities per period*, ASTIN Bull. 50(2), 585–618; Ahn et al. (arXiv 2109.07956). Per-risk

@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- (2026-12-20) Finding 122 (numerical, not yet Lean): under a drifting level (`Cov(Y, μ_j) = ρτ²`) the factor's vertex moves to `ρz*`; watch-out next to the three-term split (Finding 121): a held-out loss of a size-aware factor in one size band needs the held-out scale of the factor checked first. Findings appendix line once it has a Lean link.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

@@ -1,0 +1,102 @@
+
+######## split 1988-90 -> 1991-97: 73 companies; kB = 0.324; R1 nu 1.98e-1 tau2 1.06e-2; R6 nu 3.54e-2 tau2 2.12e-2
+held-out scale of R6's z over all companies (empirical rho if R6's z is right): 0.400;  by tercile 0.764 / -0.123 / 0.291
+per tercile: mean z of R1 / R6; slope b of held-out deviation (T - mu) on training deviation (xbar - mu), pooled held-out years (the empirical vertex rho z*, 1 = no drift and z* = 1);
+  MSE R6 vs R1; the excess decomposed per company: largest contributions, share of the excess from the largest one, R6 vs R1 with that company left out
+  tercile 1 (n 24): z R1 0.127, R6 0.610;  slope b 0.497;  MSE R6 vs R1 -16.7 %;  excess -8.76e-3 (R1 MSE 5.25e-2);  largest share -52 %, without it -26.9 %, without the two largest -37.9 %;  companies with R6 worse 8 of 24
+  tercile 2 (n 24): z R1 0.479, R6 0.756;  slope b -0.031;  MSE R6 vs R1 10.2 %;  excess 7.45e-3 (R1 MSE 7.28e-2);  largest share 33 %, without it 7.1 %, without the two largest 5.4 %;  companies with R6 worse 16 of 24
+    middle tercile, companies by contribution (GRCODE, training mean premium $M, z R1, z R6, training dev, held-out dev, contribution / tercile excess):
+      14508: c 5.42, z 0.462 / 0.753, train 0.345, held-out -0.100, share 33 %
+      37370: c 6.72, z 0.516 / 0.766, train 0.228, held-out -0.171, share 19 %
+      4839: c 5.05, z 0.447 / 0.750, train 0.078, held-out -0.743, share 18 %
+      30589: c 2.62, z 0.294 / 0.707, train -0.127, held-out 0.179, share 16 %
+      34576: c 3.98, z 0.387 / 0.734, train 0.250, held-out 0.041, share 9 %
+      11126: c 11.24, z 0.640 / 0.794, train 0.231, held-out -0.082, share 9 %
+      11703: c 6.83, z 0.521 / 0.767, train -0.159, held-out -0.252, share -7 %
+      3240: c 6.22, z 0.497 / 0.762, train -0.123, held-out -0.300, share -9 %
+      8168: c 2.85, z 0.312 / 0.713, train -0.054, held-out -0.406, share -11 %
+    per held-out year: slope b of that year's deviation on the training deviation, and R6 vs R1 scored on that year alone
+      1991: n 23, slope 0.467, R6 vs R1 1.8 %
+      1992: n 24, slope -0.293, R6 vs R1 12.0 %
+      1993: n 20, slope -0.160, R6 vs R1 10.5 %
+      1994: n 20, slope -0.311, R6 vs R1 13.6 %
+      1995: n 20, slope -0.143, R6 vs R1 8.4 %
+      1996: n 20, slope 0.187, R6 vs R1 2.3 %
+      1997: n 20, slope 0.262, R6 vs R1 3.3 %
+  tercile 3 (n 24): z R1 0.824, R6 0.848;  slope b 0.414;  MSE R6 vs R1 -1.3 %;  excess -5.21e-4 (R1 MSE 3.86e-2);  largest share -17 %, without it -1.6 %, without the two largest -1.8 %;  companies with R6 worse 9 of 24
+  slope b per held-out year, terciles 1 / 2 / 3: 1991 0.552/0.467/0.546;  1992 0.432/-0.293/0.628;  1993 0.634/-0.160/0.500;  1994 0.535/-0.311/0.524;  1995 0.623/-0.143/0.332;  1996 0.483/0.187/0.219;  1997 0.681/0.262/-0.007
+  simulated under fitted R6 (normal, no drift, B = 2000): R6 vs R1 by tercile median -25.0 [-51.3, 8.1] (>= observed -16.7 %: 31 %) / median -2.4 [-23.5, 10.5] (>= observed 10.2 %: 5 %) / median -1.7 [-10.3, 6.7] (>= observed -1.3 %: 46 %);  some tercile >= +10 %: 12 %;  middle-tercile slope b 0.753 [0.327, 1.157] (<= observed -0.031: 1 %)
+  simulated under fitted R6 (gamma(2), no drift, B = 2000): R6 vs R1 by tercile median -26.5 [-51.8, 8.1] (>= observed -16.7 %: 29 %) / median -3.1 [-23.3, 10.4] (>= observed 10.2 %: 5 %) / median -1.4 [-11.4, 7.3] (>= observed -1.3 %: 49 %);  some tercile >= +10 %: 11 %;  middle-tercile slope b 0.761 [0.369, 1.143] (<= observed -0.031: 0 %)
+  simulated under fitted R6 (normal, drift rho 0.7, B = 2000): R6 vs R1 by tercile median -4.8 [-33.0, 34.8] (>= observed -16.7 %: 75 %) / median 1.7 [-9.5, 18.4] (>= observed 10.2 %: 14 %) / median -2.6 [-8.8, 4.3] (>= observed -1.3 %: 34 %);  some tercile >= +10 %: 36 %;  middle-tercile slope b 0.524 [0.039, 0.974] (<= observed -0.031: 3 %)
+  simulated under fitted R6 (normal, drift rho = empirical 0.400, B = 2000): R6 vs R1 by tercile median 12.4 [-17.6, 56.5] (>= observed -16.7 %: 94 %) / median 4.9 [-3.4, 23.8] (>= observed 10.2 %: 26 %) / median -3.0 [-8.5, 4.7] (>= observed -1.3 %: 31 %);  some tercile >= +10 %: 67 %;  middle-tercile slope b 0.297 [-0.203, 0.770] (<= observed -0.031: 13 %)
+
+######## split 1988-92 -> 1993-97: 83 companies; kB = 0.435; R1 nu 2.23e-1 tau2 7.39e-3; R6 nu 5.46e-2 tau2 1.10e-2
+held-out scale of R6's z over all companies (empirical rho if R6's z is right): 0.922;  by tercile 1.602 / 0.372 / 0.443
+per tercile: mean z of R1 / R6; slope b of held-out deviation (T - mu) on training deviation (xbar - mu), pooled held-out years (the empirical vertex rho z*, 1 = no drift and z* = 1);
+  MSE R6 vs R1; the excess decomposed per company: largest contributions, share of the excess from the largest one, R6 vs R1 with that company left out
+  tercile 1 (n 25): z R1 0.117, R6 0.434;  slope b 0.660;  MSE R6 vs R1 -14.1 %;  excess -1.32e-2 (R1 MSE 9.40e-2);  largest share -27 %, without it -18.9 %, without the two largest -23.1 %;  companies with R6 worse 9 of 25
+  tercile 2 (n 25): z R1 0.471, R6 0.659;  slope b 0.372;  MSE R6 vs R1 -0.7 %;  excess -4.70e-4 (R1 MSE 6.32e-2);  largest share -285 %, without it -3.0 %, without the two largest -5.7 %;  companies with R6 worse 15 of 25
+    middle tercile, companies by contribution (GRCODE, training mean premium $M, z R1, z R6, training dev, held-out dev, contribution / tercile excess):
+      1252: c 2.70, z 0.300 / 0.597, train 0.208, held-out -0.183, share -285 %
+      32875: c 7.84, z 0.559 / 0.706, train 0.089, held-out -0.611, share -139 %
+      14508: c 6.88, z 0.521 / 0.690, train 0.178, held-out -0.089, share -97 %
+      37370: c 6.73, z 0.517 / 0.689, train 0.137, held-out -0.164, share -95 %
+      30589: c 3.53, z 0.358 / 0.624, train -0.037, held-out 0.239, share -48 %
+      15911: c 3.01, z 0.272 / 0.549, train 0.085, held-out -0.087, share -45 %
+      3240: c 6.79, z 0.519 / 0.690, train -0.068, held-out -0.324, share 60 %
+      33499: c 2.66, z 0.298 / 0.597, train -0.152, held-out -0.388, share 254 %
+      33111: c 2.64, z 0.199 / 0.465, train -0.118, held-out -0.709, share 375 %
+    per held-out year: slope b of that year's deviation on the training deviation, and R6 vs R1 scored on that year alone
+      1993: n 24, slope 0.170, R6 vs R1 2.5 %
+      1994: n 25, slope 0.082, R6 vs R1 2.3 %
+      1995: n 24, slope 0.371, R6 vs R1 -0.8 %
+      1996: n 24, slope 0.626, R6 vs R1 -2.4 %
+      1997: n 24, slope 0.447, R6 vs R1 -0.4 %
+  tercile 3 (n 25): z R1 0.835, R6 0.821;  slope b 0.411;  MSE R6 vs R1 -0.8 %;  excess -3.55e-4 (R1 MSE 4.41e-2);  largest share -29 %, without it -1.0 %, without the two largest -1.3 %;  companies with R6 worse 8 of 25
+  slope b per held-out year, terciles 1 / 2 / 3: 1993 0.770/0.170/0.438;  1994 0.490/0.082/0.411;  1995 1.056/0.371/0.239;  1996 0.736/0.626/0.335;  1997 0.771/0.447/0.199
+  simulated under fitted R6 (normal, no drift, B = 2000): R6 vs R1 by tercile median -6.1 [-22.1, 12.3] (>= observed -14.1 %: 81 %) / median -1.7 [-15.3, 9.8] (>= observed -0.7 %: 44 %) / median -0.3 [-5.1, 3.6] (>= observed -0.8 %: 59 %);  some tercile >= +10 %: 12 %;  middle-tercile slope b 0.653 [0.135, 1.170] (<= observed 0.372: 16 %)
+  simulated under fitted R6 (gamma(2), no drift, B = 2000): R6 vs R1 by tercile median -6.3 [-22.3, 9.9] (>= observed -14.1 %: 81 %) / median -2.0 [-15.9, 9.0] (>= observed -0.7 %: 43 %) / median -0.4 [-5.1, 4.1] (>= observed -0.8 %: 57 %);  some tercile >= +10 %: 8 %;  middle-tercile slope b 0.664 [0.170, 1.096] (<= observed 0.372: 14 %)
+  simulated under fitted R6 (normal, drift rho 0.7, B = 2000): R6 vs R1 by tercile median -0.9 [-16.8, 19.3] (>= observed -14.1 %: 92 %) / median 0.9 [-9.5, 13.5] (>= observed -0.7 %: 62 %) / median -1.6 [-6.4, 1.9] (>= observed -0.8 %: 34 %);  some tercile >= +10 %: 23 %;  middle-tercile slope b 0.461 [-0.088, 1.002] (<= observed 0.372: 38 %)
+  simulated under fitted R6 (normal, drift rho = empirical 0.922, B = 2000): R6 vs R1 by tercile median -4.5 [-20.3, 13.9] (>= observed -14.1 %: 85 %) / median -0.9 [-13.4, 10.6] (>= observed -0.7 %: 49 %) / median -0.7 [-5.5, 2.8] (>= observed -0.8 %: 52 %);  some tercile >= +10 %: 14 %;  middle-tercile slope b 0.608 [0.071, 1.120] (<= observed 0.372: 21 %)
+
+######## split 1988-94 -> 1995-97: 91 companies; kB = 0.285; R1 nu 4.00e-1 tau2 4.74e-3; R6 nu 4.86e-2 tau2 1.13e-2
+held-out scale of R6's z over all companies (empirical rho if R6's z is right): 1.565;  by tercile 2.124 / 1.159 / 0.546
+per tercile: mean z of R1 / R6; slope b of held-out deviation (T - mu) on training deviation (xbar - mu), pooled held-out years (the empirical vertex rho z*, 1 = no drift and z* = 1);
+  MSE R6 vs R1; the excess decomposed per company: largest contributions, share of the excess from the largest one, R6 vs R1 with that company left out
+  tercile 1 (n 25): z R1 0.052, R6 0.520;  slope b 1.069;  MSE R6 vs R1 -33.9 %;  excess -4.15e-2 (R1 MSE 1.23e-1);  largest share -7 %, without it -40.5 %, without the two largest -43.8 %;  companies with R6 worse 10 of 25
+  tercile 2 (n 25): z R1 0.315, R6 0.697;  slope b 0.935;  MSE R6 vs R1 -7.9 %;  excess -5.46e-3 (R1 MSE 6.92e-2);  largest share -26 %, without it -13.5 %, without the two largest -16.3 %;  companies with R6 worse 10 of 25
+    middle tercile, companies by contribution (GRCODE, training mean premium $M, z R1, z R6, training dev, held-out dev, contribution / tercile excess):
+      32875: c 6.35, z 0.336 / 0.726, train 0.074, held-out -0.653, share -26 %
+      1252: c 3.15, z 0.193 / 0.674, train 0.137, held-out -0.172, share -21 %
+      38687: c 12.09, z 0.485 / 0.757, train -0.116, held-out 0.085, share -8 %
+      14508: c 7.61, z 0.366 / 0.727, train 0.140, held-out -0.036, share -8 %
+      671: c 13.93, z 0.512 / 0.758, train 0.054, held-out -0.210, share -4 %
+      37370: c 7.30, z 0.358 / 0.726, train 0.068, held-out -0.048, share -3 %
+      34576: c 4.62, z 0.260 / 0.699, train 0.117, held-out 0.461, share 28 %
+      27529: c 2.09, z 0.136 / 0.647, train -0.213, held-out -0.327, share 40 %
+      33499: c 2.55, z 0.164 / 0.664, train -0.128, held-out -0.525, share 47 %
+    per held-out year: slope b of that year's deviation on the training deviation, and R6 vs R1 scored on that year alone
+      1995: n 25, slope 0.693, R6 vs R1 -5.9 %
+      1996: n 25, slope 1.148, R6 vs R1 -8.2 %
+      1997: n 25, slope 1.237, R6 vs R1 -4.7 %
+  tercile 3 (n 26): z R1 0.725, R6 0.807;  slope b 0.544;  MSE R6 vs R1 -0.4 %;  excess -1.16e-4 (R1 MSE 2.61e-2);  largest share -287 %, without it -1.8 %, without the two largest -2.5 %;  companies with R6 worse 12 of 26
+  slope b per held-out year, terciles 1 / 2 / 3: 1995 1.207/0.693/0.516;  1996 1.036/1.148/0.662;  1997 1.339/1.237/0.270
+  simulated under fitted R6 (normal, no drift, B = 2000): R6 vs R1 by tercile median -6.0 [-20.9, 10.6] (>= observed -33.9 %: 100 %) / median -2.5 [-16.0, 9.0] (>= observed -7.9 %: 78 %) / median -0.3 [-5.0, 4.2] (>= observed -0.4 %: 52 %);  some tercile >= +10 %: 10 %;  middle-tercile slope b 0.695 [0.202, 1.186] (<= observed 0.935: 81 %)
+  simulated under fitted R6 (gamma(2), no drift, B = 2000): R6 vs R1 by tercile median -5.8 [-22.1, 11.6] (>= observed -33.9 %: 99 %) / median -2.4 [-16.9, 8.5] (>= observed -7.9 %: 77 %) / median -0.4 [-4.9, 4.0] (>= observed -0.4 %: 51 %);  some tercile >= +10 %: 9 %;  middle-tercile slope b 0.705 [0.215, 1.186] (<= observed 0.935: 80 %)
+  simulated under fitted R6 (normal, drift rho 0.7, B = 2000): R6 vs R1 by tercile median -1.9 [-16.4, 15.7] (>= observed -33.9 %: 100 %) / median 0.9 [-10.1, 13.5] (>= observed -7.9 %: 92 %) / median -1.2 [-5.6, 3.2] (>= observed -0.4 %: 37 %);  some tercile >= +10 %: 21 %;  middle-tercile slope b 0.482 [-0.045, 1.009] (<= observed 0.935: 92 %)
+  simulated under fitted R6 (normal, drift rho = empirical 1.000, B = 2000): R6 vs R1 by tercile median -6.0 [-20.9, 10.6] (>= observed -33.9 %: 100 %) / median -2.5 [-16.0, 9.0] (>= observed -7.9 %: 78 %) / median -0.3 [-5.0, 4.2] (>= observed -0.4 %: 52 %);  some tercile >= +10 %: 10 %;  middle-tercile slope b 0.695 [0.202, 1.186] (<= observed 0.935: 81 %)
+
+summary: simulated worlds under the fitted R6 model (R6 the right rule up to fitting noise; with drift, the level moves between training and held-out years):
+  median R6 vs R1 in the middle tercile; share where the middle tercile loses at least as much as observed; where some tercile loses >= 10 %; where the middle-tercile slope is at most the observed one
+  NTR 3, normal, no drift: median -2.4 %, middle >= observed 5 %, any tercile >= 10 % 12 %, slope <= observed 1 %
+  NTR 3, gamma(2), no drift: median -3.1 %, middle >= observed 5 %, any tercile >= 10 % 11 %, slope <= observed 0 %
+  NTR 3, normal, drift rho 0.7: median 1.7 %, middle >= observed 14 %, any tercile >= 10 % 36 %, slope <= observed 3 %
+  NTR 3, normal, drift rho = empirical 0.400: median 4.9 %, middle >= observed 26 %, any tercile >= 10 % 67 %, slope <= observed 13 %
+  NTR 5, normal, no drift: median -1.7 %, middle >= observed 44 %, any tercile >= 10 % 12 %, slope <= observed 16 %
+  NTR 5, gamma(2), no drift: median -2.0 %, middle >= observed 43 %, any tercile >= 10 % 8 %, slope <= observed 14 %
+  NTR 5, normal, drift rho 0.7: median 0.9 %, middle >= observed 62 %, any tercile >= 10 % 23 %, slope <= observed 38 %
+  NTR 5, normal, drift rho = empirical 0.922: median -0.9 %, middle >= observed 49 %, any tercile >= 10 % 14 %, slope <= observed 21 %
+  NTR 7, normal, no drift: median -2.5 %, middle >= observed 78 %, any tercile >= 10 % 10 %, slope <= observed 81 %
+  NTR 7, gamma(2), no drift: median -2.4 %, middle >= observed 77 %, any tercile >= 10 % 9 %, slope <= observed 80 %
+  NTR 7, normal, drift rho 0.7: median 0.9 %, middle >= observed 92 %, any tercile >= 10 % 21 %, slope <= observed 92 %
+  NTR 7, normal, drift rho = empirical 1.000: median -2.5 %, middle >= observed 78 %, any tercile >= 10 % 10 %, slope <= observed 81 %

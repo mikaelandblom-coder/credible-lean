@@ -2144,6 +2144,14 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   claim (S189); see \texttt{notes/size-exponent.md} \S3.
 \end{remark}
 
+\begin{remark}[Finding 122: a drifting level moves the vertex]
+  Score the rule against a level $Y_j$ of other years with $\cov(Y_j,\mu_j)=\rho\tau^2$, uncorrelated with the noise. The same
+  computation gives $\mathrm E(Y_j-\mu)^2-\rho^2\tau^4/(\tau^2+N^*)+(\tau^2+N^*)(z-\rho z^*)^2+z^2(N^v-N^*)$: only the factor's vertex moves,
+  to $\rho z^*$. So the right factor $z^*$ loses against a smaller $z_1$ iff $z_1>(2\rho-1)z^*$: under drift a size-aware factor is
+  exposed where the volume rule's factor is already moderately close (middle sizes). On the CAS triangle this is R6's $+10\%$ in the
+  middle tercile of the three-year split, where the held-out scale of the factor is $0.40$ (S190). Not yet in Lean.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok

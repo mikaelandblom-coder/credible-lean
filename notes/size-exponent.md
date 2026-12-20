@@ -152,6 +152,13 @@ Swapping the two parts between R1 and R2 shows the split at work:
    this, and the BS model has no such term. Morris (2026, §10cf) reports a size gradient in temporal decay on
    commercial auto data. Not chased here.
 3. R6's middle tercile loses +10 % in 88–90, the split with three training years.
+   **Explained by S190 (Finding 122), together with item 2:** a level that moves between the fitted and the scored years
+   (`Cov(Y_j, μ_j) = ρτ²`) leaves the split of §2 intact except that the factor's vertex moves from `z*` to `ρz*`. The
+   right factor then loses against a smaller `z₁` iff `z₁ > (2ρ − 1)z*`, which happens first where `z₁` is moderately
+   close to `z*`: the middle tercile. In 88–90 the held-out scale of R6's `z` is 0.40 over all companies (0.92, 1.57 in
+   the longer windows) and about 0 in the middle tercile (1992–95 reverse the 1988–90 deviations); the loss is spread
+   over 16 of 24 companies. Without drift the +10 % is a 5 % event under the fitted model; with `ρ = 0.40` it is a 26 %
+   event (median +4.9 %). Drift plus tercile noise, not a fault of size in `z`.
 
 ## 5. Fit to the existing framework (question 3)
 
