@@ -1106,6 +1106,135 @@ theorem bs_blend_optimal_cells_of_levelNoise (hτ : 0 < τ2) (j : J) (c : ∀ j,
   have : 0 ≤ P[fun ω => N.cellResid c ω ^ 2] := integral_nonneg fun ω => sq_nonneg _
   linarith
 
+
+/-! #### Size in the noise: three-term split (Finding 121) -/
+
+/-- The cohort-`j` rule with within-class weights `v` and factor `z`, centred on the known collective
+mean: `μ + z (x̄ᵛⱼ − μ)`, `x̄ᵛⱼ = Σₜ (vₜ/V) Xⱼₜ`. -/
+noncomputable def vRule (j : J) (v : ι j → ℝ) (z : ℝ) : Ω → ℝ :=
+  fun ω => (1 - z) * μ + z * ∑ t, v t / (∑ r, v r) * (N.L j ω + N.e j t ω)
+
+/-- The noise of the within-class weights `v`: `Nᵛⱼ = σ̄ⱼ² Σₜ vₜ²/wⱼₜ / (Σₜ vₜ)²`. -/
+noncomputable def noiseV (j : J) (v : ι j → ℝ) : ℝ :=
+  (∫ ω, N.S j ω ∂P) * (∑ t, v t ^ 2 / w j t) / (∑ t, v t) ^ 2
+
+include N in
+/-- `Σₜ vₜ²/wₜ − V²/W = Σₜ (vₜ − (V/W) wₜ)²/wₜ`: Cauchy–Schwarz with its remainder. -/
+lemma sum_sq_div_sub (j : J) (v : ι j → ℝ) :
+    ∑ t, v t ^ 2 / w j t - (∑ t, v t) ^ 2 / vol w j
+      = ∑ t, (v t - (∑ r, v r) / vol w j * w j t) ^ 2 / w j t := by
+  have hW := (N.vol_pos j).ne'
+  have hw := fun t => (N.w_pos j t).ne'
+  set V := ∑ r, v r
+  have e : ∀ t, (v t - V / vol w j * w j t) ^ 2 / w j t
+      = v t ^ 2 / w j t - 2 * V / vol w j * v t + V ^ 2 / vol w j ^ 2 * w j t := fun t => by
+    field_simp [hw t]
+    ring
+  simp only [e, sum_add_distrib, sum_sub_distrib, ← mul_sum]
+  have : ∑ t, w j t = vol w j := rfl
+  rw [this]
+  field_simp
+  ring
+
+/-- **Noise of the within weights** (Finding 121): `Nᵛⱼ ≥ N*ⱼ = σ̄ⱼ²/Wⱼ`, with equality iff `v ∝ w`. -/
+theorem estVar_le_noiseV (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0) :
+    N.estVar j ≤ N.noiseV j v := by
+  have h0 : 0 ≤ ∫ ω, N.S j ω ∂P := by
+    have := N.mean_S_nonneg j; exact this
+  have hs := N.sum_sq_div_sub j v
+  have hnn : 0 ≤ ∑ t, v t ^ 2 / w j t - (∑ t, v t) ^ 2 / vol w j := by
+    rw [hs]; exact sum_nonneg fun t _ => div_nonneg (sq_nonneg _) (N.w_pos j t).le
+  have hV2 : 0 < (∑ t, v t) ^ 2 := by positivity
+  unfold noiseV estVar
+  rw [div_le_div_iff₀ (N.vol_pos j) hV2]
+  have : (∑ t, v t) ^ 2 ≤ (∑ t, v t ^ 2 / w j t) * vol w j := by
+    exact (div_le_iff₀ (N.vol_pos j)).mp
+      (by linarith : (∑ t, v t) ^ 2 / vol w j ≤ ∑ t, v t ^ 2 / w j t)
+  nlinarith [mul_le_mul_of_nonneg_left this h0]
+
+/-- Equality case: `Nᵛⱼ = N*ⱼ` iff `v ∝ w` (when the class noise `σ̄ⱼ²` is positive). -/
+theorem noiseV_eq_estVar_iff (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0)
+    (hS : 0 < ∫ ω, N.S j ω ∂P) :
+    N.noiseV j v = N.estVar j ↔ ∀ t, v t = (∑ r, v r) / vol w j * w j t := by
+  have hs := N.sum_sq_div_sub j v
+  have hV2 : 0 < (∑ t, v t) ^ 2 := by positivity
+  have hiff : N.noiseV j v = N.estVar j
+      ↔ ∑ t, v t ^ 2 / w j t - (∑ t, v t) ^ 2 / vol w j = 0 := by
+    unfold noiseV estVar
+    rw [div_eq_div_iff hV2.ne' (N.vol_pos j).ne']
+    constructor
+    · intro h
+      have hk : (∑ t, v t ^ 2 / w j t - (∑ t, v t) ^ 2 / vol w j) * vol w j
+          = (∑ t, v t ^ 2 / w j t) * vol w j - (∑ t, v t) ^ 2 := by
+        rw [sub_mul, div_mul_cancel₀ _ (N.vol_pos j).ne']
+      have : (∫ ω, N.S j ω ∂P) * ((∑ t, v t ^ 2 / w j t) * vol w j - (∑ t, v t) ^ 2) = 0 := by
+        linarith
+      rcases mul_eq_zero.mp this with h | h
+      · exact absurd h hS.ne'
+      · have : (∑ t, v t ^ 2 / w j t - (∑ t, v t) ^ 2 / vol w j) * vol w j = 0 := by
+          rw [hk]; exact h
+        rcases mul_eq_zero.mp this with h | h
+        · exact h
+        · exact absurd h (N.vol_pos j).ne'
+    · intro h
+      have : ∑ t, v t ^ 2 / w j t = (∑ t, v t) ^ 2 / vol w j := by linarith
+      rw [this, mul_assoc, div_mul_cancel₀ _ (N.vol_pos j).ne']
+  rw [hiff, hs]
+  constructor
+  · intro h t
+    have := (sum_eq_zero_iff_of_nonneg fun t _ =>
+      div_nonneg (sq_nonneg _) (N.w_pos j t).le).mp h t (mem_univ t)
+    have h2 : (v t - (∑ r, v r) / vol w j * w j t) ^ 2 = 0 := by
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact h
+      · exact absurd h (N.w_pos j t).ne'
+    have := pow_eq_zero_iff two_ne_zero |>.mp h2
+    linarith
+  · intro h
+    exact sum_eq_zero fun t _ => by rw [h t]; simp
+
+/-- **Size belongs in `z`, not in the within-class weights** (Finding 121). With known collective mean
+`μ`, the rule `μ + z(x̄ᵛⱼ − μ)` has mean squared error
+
+  `τ²N*/(τ² + N*) + (τ² + N*)(z − z*)² + z²(Nᵛ − N*)`,
+
+`N* = σ̄ⱼ²/Wⱼ`, `z* = τ²/(τ² + N*)`: the best (BLUP) error, the price of a wrong factor, and the price
+of wrong within-class weights (`Nᵛ ≥ N*`, equality iff `v ∝ w`, `estVar_le_noiseV`). It is
+`mse_affine_of_levelNoise` for the one class, completed in `z`. -/
+theorem mse_vRule (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0) (z : ℝ) :
+    P[fun ω => (N.vRule j v z ω - N.L j ω) ^ 2]
+      = τ2 * N.estVar j / (τ2 + N.estVar j)
+        + (τ2 + N.estVar j) * (z - τ2 / (τ2 + N.estVar j)) ^ 2
+        + z ^ 2 * (N.noiseV j v - N.estVar j) := by
+  have hN : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  have hd : τ2 + N.estVar j ≠ 0 := by positivity
+  have hm := mse_affine_of_levelNoise N.hm (w j) (N.L_meas j) (N.L_memLp j) (N.e_memLp j)
+    (N.cond1 j) (N.cond2 j) ((1 - z) * μ) (fun t => z * (v t / ∑ r, v r))
+  have hrule : (fun ω => (N.vRule j v z ω - N.L j ω) ^ 2) = fun ω =>
+      ((1 - z) * μ + ∑ t, z * (v t / ∑ r, v r) * (N.L j ω + N.e j t ω) - N.L j ω) ^ 2 := by
+    funext ω
+    simp only [vRule, mul_sum, mul_assoc]
+  have hsum : ∑ t, z * (v t / ∑ r, v r) = z := by
+    rw [← mul_sum, ← sum_div, div_self hV, mul_one]
+  have hvar : Var[N.L j; P] = τ2 := by
+    rw [← covariance_self (N.L_memLp j).aemeasurable]
+    simpa using N.cov_L j j
+  have hq : ∑ t, (z * (v t / ∑ r, v r)) ^ 2 * ((∫ ω, N.S j ω ∂P) / w j t)
+      = z ^ 2 * N.noiseV j v := by
+    have hw := fun t => (N.w_pos j t).ne'
+    have e : ∀ t, (z * (v t / ∑ r, v r)) ^ 2 * ((∫ ω, N.S j ω ∂P) / w j t)
+        = (z ^ 2 * (∫ ω, N.S j ω ∂P) / (∑ r, v r) ^ 2) * (v t ^ 2 / w j t) := fun t => by
+      field_simp [hw t]
+    simp_rw [e]
+    rw [← mul_sum]
+    unfold noiseV
+    field_simp
+  rw [hrule, hm, hsum, N.L_mean j, hvar, hq]
+  have h1 : (1 - z) * μ + (z - 1) * μ = 0 := by ring
+  rw [h1]
+  field_simp
+  ring
+
 end LevelNoisePortfolio
 
 end Portfolio

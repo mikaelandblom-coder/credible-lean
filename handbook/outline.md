@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 121 (2026-12-20): the three-term split `τ²N*/(τ²+N*) + (τ²+N*)(z−z*)² + z²(Nᵛ−N*)` (Lean `LevelNoisePortfolio.mse_vRule`) as a formula in the BS section, with `Nᵛ ≥ N*`, equality iff `v ∝ w`; watch-out: let company size enter the noise through `z`, keep the year weights `w p` (appendix "Findings" line too)
 - Finding 119 (2026-12-20): appendix "Findings" line and, if wanted, a watch-out under the cohort-means entry: under a common shock cohort means are lossless iff `aⱼₜ(Cⱼⱼ + sⱼ²/wⱼₜ)` is flat in `t` (proportional volumes are not enough); Lean `Shock.cellCov_mul_cohortAgg_const_iff`.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

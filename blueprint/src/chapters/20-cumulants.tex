@@ -2090,6 +2090,36 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   either (Theorem~\ref{thm:bs_blend_optimal_cells_of_levelNoise}): departing from the weighted means within a class only adds noise.
 \end{remark}
 
+\begin{theorem}[Size belongs in $z$, not in the within-class weights (Finding 121)]\label{thm:mse_vRule}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule,
+        Credibility.VarianceBlend.LevelNoisePortfolio.sum_sq_div_sub,
+        Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV,
+        Credibility.VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff}
+  \leanok
+  \uses{thm:mse_affine_of_levelNoise}
+  Known collective mean $\mu$, class noise $\bar\sigma_j^2$, $N^* = \bar\sigma_j^2/W_j$, $z^* = \tau^2/(\tau^2+N^*)$. For
+  year weights $v_t>0$ with $\sum v\neq 0$ and a factor $z$, the rule $\mu + z(\bar x^v_j - \mu)$ has
+  \[
+    \operatorname{MSE} = \frac{\tau^2N^*}{\tau^2+N^*} + (\tau^2+N^*)(z-z^*)^2 + z^2(N^v - N^*),
+    \qquad N^v = \bar\sigma_j^2\,\frac{\sum_t v_t^2/w_{jt}}{(\sum_t v_t)^2},
+  \]
+  with $N^v \ge N^*$, and equality iff $v \propto w$ (when $\bar\sigma_j^2>0$).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:mse_affine_of_levelNoise}
+  Theorem~\ref{thm:mse_affine_of_levelNoise} gives $\operatorname{MSE} = z^2N^v + (1-z)^2\tau^2$; write $N^v = N^* + (N^v-N^*)$ and complete the
+  square in $z$. For the noise, $\sum v^2/w - V^2/W = \sum (v - (V/W)w)^2/w \ge 0$.
+\end{proof}
+
+\begin{remark}[Finding 121: where the three terms matter]
+  The wrong-$z$ price is about $\tau^2 z^*(1-z^*)^2\Delta^2$, $\Delta$ the log error of the noise-to-signal ratio: largest at $z^*=1/3$, gone as
+  $z^*\to1$. The wrong-weights price relative to the best error $z^*N^*$ is about $z(\rho-1)$, $\rho = N^v/N^*$: it grows with $z$. A single exponent
+  on the cell's premium ($w^\kappa p$) fixes the first and pays the second, so it wins for small and loses for large companies (S185, S186, S189);
+  weights $c_j^{\kappa_B-1}w_{jt}p_t$ remove both. Whether a fitted exponent pays its estimation variance is a second-order rule, not part of the
+  claim (S189); see \texttt{notes/size-exponent.md} \S3.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok
