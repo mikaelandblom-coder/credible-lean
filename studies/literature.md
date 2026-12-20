@@ -69,7 +69,7 @@ G6 (forecasting next year) would move us to their setting.
 ## 2. Plug-in parameters in BLUP (small-area estimation)
 Credibility is a BLUP; with estimated variances it is an EBLUP.
 - Kackar & Harville (1984) *Approximations for standard errors of estimators of fixed and random effects in mixed linear models*: MSE of the EBLUP = MSE of the BLUP + a term from estimating the
-  variance parameters. Prasad & Rao (1990): second-order approximation (the `g₃` term, from
+  variance parameters. Prasad & Rao (1990) *The estimation of the mean squared error of small-area estimators*: second-order approximation (the `g₃` term, from
   the covariance of the variance estimates); Das, Jiang & Rao (2004) *Mean squared error of empirical predictor*, Ann. Stat. (arXiv
   math/0406455), general version. That is "the price of estimation" (fit − floor) in formulas.
 - Fay–Herriot with correlated sampling errors (Statistics Canada LFS work, Verret & Walker 2025):
@@ -153,7 +153,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   Used 2026-11-27 (`Credibility/Price/BlupPrice.lean`, Finding 45): Das, Jiang & Rao's general form (their
   eq. (3.4), arXiv math/0406455) `g₃ = tr{(∂d)ᵀΣ(∂d)·Var θ̂}` for two families on the same `K̂`: the BLUP's
   weight derivative `Q(Δℓ − ΔK d*)` and the blend's. No comparison of `g₃` across predictor families found.
-- Butar & Lahiri (2003, JSPI) parametric bootstrap for `g₃` (no derivatives); Hall & Maiti (2006, JRSS-B)
+- Butar & Lahiri (2003, JSPI) parametric bootstrap for `g₃` (no derivatives); Hall & Maiti (2006, *On parametric bootstrap methods for small area prediction*, JRSS-B)
   bias-corrected bootstrap MSE (from secondary sources: abstracts and citing papers). Used 2026-11-27
   (`studies/runs/blup-verdict.js`, S74): bootstrapped weight price of the BLUP over the blend on corrBS's `K̂`
   as a choice rule; it adds nothing, because the cross term (not in `g₃`) is large under skewed noise.
@@ -167,12 +167,12 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   conditional MSEP of a credibility estimator (formula 4.10). Happ, Maier & Merz (2014; *Variance* 8(1), 23–42, title checked 2026-11-29),
   multivariate Bühlmann–Straub for correlated triangles: conditional MSEP estimator.
 - Benchmarking in small-area estimation (forcing the estimates to add up to a direct total, our
-  exposure balance): Pfeffermann & Barnard (1991), Wang, Fuller & Qu (2008, Survey Methodology 34):
+  exposure balance): Pfeffermann & Barnard (1991) *Some new estimators for small-area means with application to the assessment of farmland values*, Wang, Fuller & Qu (2008, Survey Methodology 34):
   the best linear benchmarked predictor adds a share of the discrepancy to each estimate (a common
   shift for our loss weights); benchmarking costs efficiency. Used in `studies/runs/vc-balance.js`.
   Their optimum ranges over *all* linear predictors; within the credibility class (`b` fixed,
   only `z` free) the best balanced blend is `Core.bestBalanced_optimal` (G7), much worse in our
-  worlds (Finding 15), so the WFQ shift is the one to use. Bell, Datta & Ghosh (2013) extend
+  worlds (Finding 15), so the WFQ shift is the one to use. Bell, Datta & Ghosh (2013) *Benchmarking small area estimators*, Biometrika, extend
   WFQ to several benchmark constraints. Their "add a share of the discrepancy" optimum
   needs the base predictor's error uncorrelated with the discrepancy (true for a BLUP).
   Within "blend + `cⱼD`" this is `Core.bestCorrection_optimal` (G7b). The shift is optimal

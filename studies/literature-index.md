@@ -43,7 +43,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 |  | §10by | abstract only | no |
-| Bell, Datta & Ghosh | 2013 |  | §4, §10ak | abstract only | yes |
+| Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak | abstract only | yes |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
 | Berg & Fuller | 2018 |  | §10ak | not read | no |
 | Bergmeir, Hyndman & Koo | 2018 | A note on the validity of cross-validation for evaluating autoregressive time series prediction | §10i | abstract only | no |
@@ -179,7 +179,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Granger & Ramanathan | 1984 |  | §10u | not read | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 |  | §10bu | abstract only | no |
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
-| Hall & Maiti | 2006 |  | §4, §10bt | abstract only | no |
+| Hall & Maiti | 2006 | On parametric bootstrap methods for small area prediction | §4, §10bt | abstract only | no |
 | Hamman et al. | 2018 | Bias in meta-analyses using Hedges' d | §10j, §10bi, §10bt2, §10bz | full text | yes |
 | Happ, Maier & Merz | 2014 | Variance | §4, §7b | abstract only | yes |
 | Hardy & Panjer | 1998 | A credibility approach to mortality risk | §10bm | full text | no |
@@ -330,7 +330,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
 | Petrucci, Pratesi & Salvati | 2005 |  | §10br | abstract only | no |
 | Pfeffermann & Burck | 1990 |  | §10d | not stated | no |
-| Pfeffermann & Barnard | 1991 |  | §4 | abstract only | yes |
+| Pfeffermann & Barnard | 1991 | Some new estimators for small-area means with application to the assessment of farmland values | §4 | abstract only | yes |
 | Pfeffermann & Tiller | 2006 |  | §10d | not stated | no |
 | Pfeffermann | 2013 | New important developments in small area estimation | §10q2 | abstract only | yes |
 | Pinquet, Guillén & Bolancé | 2001 |  | §10c, §10h, §10bs | full text | no |
@@ -340,7 +340,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Porter, Wikle & Holan | 2014 |  | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | A credibility-based Erlang mixture model for pricing crop reinsurance | §10s, §10by | abstract only | no |
 | Portugal | 2023 |  | §10bd | abstract only | no |
-| Prasad & Rao | 1990 |  | §2, §4, §10bt | abstract only | yes |
+| Prasad & Rao | 1990 | The estimation of the mean squared error of small-area estimators | §2, §4, §10bt | abstract only | yes |
 | Pratesi, Salvati & Molina | 2007 |  | §10br | abstract only | no |
 | Pratesi & Salvati | 2008 | Stat. Methods Appl. | §10br | abstract only | no |
 | Pratesi & Salvati | 2009 | J. Official Stat. | §10br | abstract only | no |
