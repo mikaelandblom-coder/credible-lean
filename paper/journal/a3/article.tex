@@ -138,8 +138,10 @@ uses the common-shock form throughout.
     the company's size, a rule with year weights $v$ and factor $z$ has the best error plus a factor price and a year-weight price
     (Proposition~\ref{prop:size}); size belongs in $\sigma_j^2$, hence in $z$, while the year weights stay proportional to volume.
 \end{enumerate}
-The living paper (Andblom 2026b) gives the full account, the other extensions, and the simulation studies; this
-article cites article~1 for what it proves there and proves what is new.
+The living paper (Andblom 2026b) gives the full account, the other extensions, and the simulation studies. This
+article builds on article~1 and cites its results by number (``article~1, Lemma~4.8''); where it needs one of them it
+states it, and it proves only what is new. Article~1 and its Lean concordance are open in the repository (see the references), so
+every inherited step can be checked there.
 
 \paragraph{Organization.}
 Section~\ref{sec:setting} fixes the setting and one lemma. Section~\ref{sec:cost} proves the price of a
@@ -162,9 +164,10 @@ uncorrelated across periods. Two models for its covariance within a period are u
 \begin{description}
   \item[(M2) fixed correlation.] $\cov(e_{it}, e_{js}) = \delta_{ts}\,\rho_{ij}\,\sigma_{it}\sigma_{jt}$ with
     $\rho_{jj}=1$, $\rho$ positive definite, and $\sigma_{jt}^2 = \sigma^2/w_{jt}$. This is article~1's
-    model; the noise covariance of two cohorts falls with their volumes.
+    model (its Section~2 and Proposition~2.2); the noise covariance of two cohorts falls with their volumes.
   \item[(S) common shock.] $\cov(e_{it}, e_{js}) = \delta_{ts}\bigl(C_{ij} + \delta_{ij}\,\sigma^2/w_{jt}\bigr)$ with
-    $C \succeq 0$ fixed. The shared part $C$ does not depend on volume; the cohort's own part does.
+    $C \succeq 0$ fixed. The shared part $C$ does not depend on volume; the cohort's own part does. This is the
+    common shock of article~1, Remark~2.4.
 \end{description}
 Write $x$ for the vector of the $n = JT$ cells and $\Kc = \cov(x)$: its entries are
 $\Kc_{(i,s),(j,t)} = \tau^2\delta_{ij} + \cov(e_{is}, e_{jt})$. Under (S), $\Kc\succ 0$ always; under (M2)
@@ -183,17 +186,20 @@ with $\one^\top d = 1$ (so that $d^\top x$ is unbiased for $\mu$, the mean of $\
 
 \subsection{Cohort means and restricted rules}
 Cohort $j$'s \emph{mean} is $\hmu_j = \sum_t a_{jt}\mu_{jt}$ with fixed weights $\sum_ta_{jt}=1$. Article~1 uses the
-inverse-variance weights $a_{jt}\propto\sigma_{jt}^{-2}$, which under (M2) are the volume shares
+inverse-variance weights (its Lemma~3.1: they minimize the noise of $\hmu_j$) $a_{jt}\propto\sigma_{jt}^{-2}$, which under (M2) are the volume shares
 $w_{jt}/w_{j*}$, $w_{j*}=\sum_tw_{jt}$; practitioners use volume shares under any model, and so do the examples below.
-Put $A$ for the $n\times J$ matrix with $A_{(j,t),i}=a_{jt}\delta_{ij}$, so that $\hmu = A^\top x$. The blend and the
+Put $A$ for the $n\times J$ matrix with $A_{(j,t),i}=a_{jt}\delta_{ij}$, so that $\hmu = A^\top x$. The covariance matrix of the means, $A^\top\Kc A$, is
+the matrix $K$ of article~1 (its Proposition~2.2 under (M2), Remark~2.4 under (S)). The blend and the
 best linear predictor of article~1 are rules on $\hmu$, that is cell rules with weights $Ac$ for a vector $c$
 with $\one^\top c = 1$. More generally, a \emph{restricted rule} is a rule on $A^\top x$ for an $n\times m$ matrix $A$
 of full column rank whose columns sum to one ($\one^\top A=\one^\top$); then $\one^\top(Ac)=\one^\top c$, and the unbiased
 rules on $A^\top x$ are exactly the unbiased cell rules of the form $Ac$.
 
 \subsection{The best predictor, for any target}
-The best linear unbiased predictor (BLUP; Goldberger 1962) is described by the next lemma, which article~1 proves for the target $\mu_k$ (its BLUP lemma and constant-residual lemma). Section~\ref{sec:immature} needs it for other
-targets, so we prove it here.
+The best linear unbiased predictor (BLUP; Goldberger 1962) is described by the next lemma. Article~1 proves it for the
+target $\mu_k$ (its Lemma~4.8, the BLUP and its Pythagorean identity, and Lemma~6.1, the constant residual). Its proofs use only
+$\Sigma\succ0$ and the unbiasedness constraint, never the form of $\ell$; Section~\ref{sec:immature} needs other targets, so we
+state the lemma for any target and repeat the short proof.
 
 \begin{lemma}[Best unbiased weights, any target]\label{lem:blup}
   Let $y$ be a data vector with $\cov(y)=\Sigma\succ 0$ and common mean, $Y$ a target with the same mean, $\ell=\cov(y,Y)$ and
@@ -219,16 +225,18 @@ targets, so we prove it here.
   $\Sigma d^*-\ell$. Since $\Sigma\succ0$, the last term is positive for $h\ne0$, so $d^*$ is the unique minimizer.
 \end{proof}
 
-We also use the vertex form of article~1, for the error of a blend of two predictors.
+We also use article~1's vertex form for the error of a blend of two predictors, and its inverse-variance lemma; we state both
+and refer to article~1 for the proofs (two lines each).
 
-\begin{lemma}[Vertex form]\label{lem:vertex}
+\begin{lemma}[Vertex form; article~1, Lemma~4.1]\label{lem:vertex}
   Let $A,B,Y$ have finite second moments, $E(z)=\Var(zA+(1-z)B-Y)$ and $g=\Var(A-B)>0$. Then
   $E(z)=E(z^*)+g\,(z-z^*)^2$ for all $z$, with $z^*=\cov(A-B,\,Y-B)/g$.
 \end{lemma}
-\begin{proof}
-  $E(z)=\Var\bigl((B-Y)+z(A-B)\bigr)=E(0)-2z\,\cov(A-B,Y-B)+z^2g=E(0)-2zgz^*+z^2g$. Completing the square,
-  $E(z)=E(0)-g{z^*}^2+g(z-z^*)^2$, and putting $z=z^*$ shows $E(0)-g{z^*}^2=E(z^*)$.
-\end{proof}
+
+\begin{lemma}[Inverse-variance weights; article~1, Lemma~3.1]\label{lem:invvar}
+  Let $s_t^2>0$, $t=1,\dots,n$, and $a_t=s_t^{-2}/\sum_rs_r^{-2}$. For every $d$ with $\sum_td_t=1$,
+  $\sum_td_t^2s_t^2\ge\sum_ta_t^2s_t^2=\bigl(\sum_rs_r^{-2}\bigr)^{-1}$, with equality only for $d=a$.
+\end{lemma}
 
 % ===========================================================================
 \section{What aggregation costs}\label{sec:cost}
@@ -274,8 +282,9 @@ loses nothing.
 In words, a compressed data set can only do worse, by a squared distance between its weights and the best ones, measured with
 the covariance of the cells. Part (iii) turns ``is the compression lossless'' into a check on one vector: apply the cell
 covariance to the best cohort-mean weights spread over the periods, and ask whether each cohort sees the same value in
-every period. When the compression is exactly a rule of article~1 (a blend, the best linear predictor on the means), (ii) is the price
-of using the means rather than the cells.
+every period. Part (ii) is the analogue, one level down, of article~1's price of the blend form (its Theorem~6.2): there the
+blend is priced against the best rule on the means, here a rule on the means is priced against the best rule on the cells.
+Section~\ref{sec:reading} adds the two.
 
 \begin{corollary}[When cohort means are free]\label{cor:free}
   The best rule on the cohort means is the best rule on the cells, $Ac^*=d^*$, with the same error, for every target level $\mu_k$,
@@ -392,6 +401,18 @@ both with the true moments of the model. The simple rule is the one of article~1
 cohort estimates. The best rule needs the $JT\times JT$ matrix $\Kc$. The price says what is lost by simplifying; it does not include what
 estimating $\Kc$ would add.
 
+\paragraph{Article~1's blend against the cells: two prices that add.}
+Let $\omega$ be any unbiased weights on the means, for instance article~1's blend $\omega(z)=ze_k+(1-z)b$ with its GLS weights $b$.
+By Theorem~\ref{thm:price}(i) and Lemma~\ref{lem:blup} on the means ($\Sigma=K_A$), $\err_x(A\omega)=\err_x(Ac^*)+(\omega-c^*)^\top K_A(\omega-c^*)$,
+and by Theorem~\ref{thm:price}(ii), $\err_x(Ac^*)=\err_x(d^*)+(Ac^*-d^*)^\top\Kc(Ac^*-d^*)$. So
+\[
+  \err_x(A\omega)-\err_x(d^*)=\underbrace{(Ac^*-d^*)^\top\Kc(Ac^*-d^*)}_{\text{price of the means}}
+  +\underbrace{(\omega-c^*)^\top K_A(\omega-c^*)}_{\text{price of the blend form}} ,
+\]
+and for $\omega=\omega(z)$ the second term is exactly article~1's price $\pi_k(z)$ of Theorem~6.2, computed with its $K=K_A$. A blend on the
+means thus pays the two prices one after the other, and each can be read off its own theorem; Example~\ref{ex:table} prices the first,
+article~1's Section~6 the second.
+
 \paragraph{Best versus simple.}
 When the price is small the simple rule is the right one, because $K$ is a smaller object to estimate, and its estimators are
 the subject of article~2; the cell rule needs a model for the within-period correlation of the cells that must hold in every period.
@@ -456,7 +477,7 @@ and the volume:
   \hat U_u = \frac{1}{p_u}\sum_{i \in u}y_ir_i = L_u + \bar e_u, \qquad \Var\bar e_u = \frac{\nu_u}{w_up_u}.
 \]
 Within one row the noises are uncorrelated and have variance $\nu_u/(w_uy_i)$, so $\hat U_u$ is the inverse-variance average of its cells
-(article~1's inverse-variance lemma: the weights $\propto w_uy_i/\nu_u$ are proportional to $y_i$). It is an observation of the
+(Lemma~\ref{lem:invvar}, article~1's Lemma~3.1: the weights $\propto w_uy_i/\nu_u$ are proportional to $y_i$). It is an observation of the
 row level whose independent noise has the variance of a row of volume $w_up_u$.
 
 \begin{proposition}[Chain-ladder ultimates lose nothing]\label{prop:cl}
@@ -654,8 +675,9 @@ mean $\mu$ known.
 
 \begin{proposition}[Size belongs in the factor, not in the year weights]\label{prop:size}
   Let company $j$ have observations $X_{jt}=\mu_j+e_{jt}$, $t=1,\dots,n$, with volumes $w_{jt}>0$ (the developed share folded in),
-  $W_j=\sum_tw_{jt}$, $\mathrm E\mu_j=\mu$ and $\Var\mu_j=\tau^2>0$; the $e_{jt}$ have mean $0$, are uncorrelated with each other and with $\mu_j$, and
-  $\Var e_{jt}=\sigma_j^2/w_{jt}$, where $\sigma_j^2>0$ is any given number, for instance one that grows with the company's size. Put
+  $W_j=\sum_tw_{jt}$, $\mathrm E\mu_j=\mu$ and $\Var\mu_j=\tau^2>0$. Given the level $\mu_j$ (and whatever else sets the noise),
+  the $e_{jt}$ have mean $0$, are uncorrelated, and have variance $S_j/w_{jt}$, as in B\"uhlmann and Straub (1970); $S_j\ge0$ may be random,
+  for instance a function of $\mu_j$, and $\sigma_j^2=\mathrm ES_j>0$ is any number, for instance one that grows with the company's size. Put
   $N^*_j=\sigma_j^2/W_j$ and $z^*_j=\tau^2/(\tau^2+N^*_j)$. For year weights $v_{jt}$ with $V_j=\sum_tv_{jt}\ne0$ and a factor $z$, the rule
   $\hat\mu_j=\mu+z(\bar X^v_j-\mu)$, $\bar X^v_j=\sum_tv_{jt}X_{jt}/V_j$, has
   \[
@@ -667,18 +689,21 @@ mean $\mu$ known.
   and $N^v_j\ge N^*_j$, with equality if and only if $v_{jt}$ is proportional to $w_{jt}$.
 \end{proposition}
 \begin{proof}
-  \emph{Step 1: the error.} $\hat\mu_j-\mu_j=z(\bar X^v_j-\mu_j)-(1-z)(\mu_j-\mu)$, and $\bar X^v_j-\mu_j=\sum_tv_{jt}e_{jt}/V_j$ has mean $0$, variance
-  $\sum_tv_{jt}^2\sigma_j^2/(w_{jt}V_j^2)=N^v_j$, and is uncorrelated with $\mu_j$. So $\mathrm E(\hat\mu_j-\mu_j)^2=z^2N^v_j+(1-z)^2\tau^2$.
-  \emph{Step 2: complete the square.} Write $z^2N^v_j=z^2N^*_j+z^2(N^v_j-N^*_j)$. The quadratic $f(z)=z^2N^*_j+(1-z)^2\tau^2$ has leading
-  coefficient $\tau^2+N^*_j$ and its minimum at $z^*_j$, where $f(z^*_j)=\bigl(\tau^4N^*_j+{N^*_j}^2\tau^2\bigr)/(\tau^2+N^*_j)^2=\tau^2N^*_j/(\tau^2+N^*_j)$;
-  hence $f(z)=f(z^*_j)+(\tau^2+N^*_j)(z-z^*_j)^2$ (the vertex form of Lemma~\ref{lem:vertex}).
-  \emph{Step 3: Cauchy--Schwarz with its remainder.} Expanding the square,
-  $\sum_t\bigl(v_{jt}-(V_j/W_j)w_{jt}\bigr)^2/w_{jt}=\sum_tv_{jt}^2/w_{jt}-2V_j^2/W_j+V_j^2/W_j=\sum_tv_{jt}^2/w_{jt}-V_j^2/W_j$.
-  Multiplying by $\sigma_j^2/V_j^2>0$ gives $N^v_j-N^*_j=\frac{\sigma_j^2}{V_j^2}\sum_t\bigl(v_{jt}-(V_j/W_j)w_{jt}\bigr)^2/w_{jt}\ge0$, which is zero exactly when
-  $v_{jt}=(V_j/W_j)w_{jt}$ for every $t$.
+  \emph{Step 1: unconditional moments.} Taking expectations of the conditional ones, $e_{jt}$ has mean $0$, $\cov(e_{jt},e_{js})=\delta_{ts}\sigma_j^2/w_{jt}$,
+  and $\mathrm E[\mu_je_{jt}]=\mathrm E\bigl[\mu_j\,\mathrm E(e_{jt}\mid\mu_j,\dots)\bigr]=0$, so the noise is uncorrelated with the level.
+  \emph{Step 2: the error.} $\hat\mu_j-\mu_j=z(\bar X^v_j-\mu_j)-(1-z)(\mu_j-\mu)$, and $\bar X^v_j-\mu_j=\sum_tv_{jt}e_{jt}/V_j$ has mean $0$, variance
+  $\sum_tv_{jt}^2\sigma_j^2/(w_{jt}V_j^2)=N^v_j$, and is uncorrelated with $\mu_j$ (Step~1). So $\mathrm E(\hat\mu_j-\mu_j)^2=z^2N^v_j+(1-z)^2\tau^2$.
+  \emph{Step 3: the factor.} Write $z^2N^v_j=z^2N^*_j+z^2(N^v_j-N^*_j)$. The rest, $f(z)=z^2N^*_j+(1-z)^2\tau^2$, is the error of the B\"uhlmann--Straub blend
+  of $A=\sum_tw_{jt}X_{jt}/W_j$ and $B=\mu$ for $Y=\mu_j$: by Step~2 with $v=w$, $\Var(A-\mu_j)=N^*_j$. Lemma~\ref{lem:vertex} applies with
+  $g=\Var(A-B)=\tau^2+N^*_j$ and $\cov(A-B,Y-B)=\tau^2$, so $z^*=z^*_j$ and $f(z)=f(z^*_j)+(\tau^2+N^*_j)(z-z^*_j)^2$, where
+  $f(z^*_j)=\bigl(\tau^4N^*_j+{N^*_j}^2\tau^2\bigr)/(\tau^2+N^*_j)^2=\tau^2N^*_j/(\tau^2+N^*_j)$.
+  \emph{Step 4: the year weights.} Apply Lemma~\ref{lem:invvar} with $s_t^2=\sigma_j^2/w_{jt}$ and $d_t=v_{jt}/V_j$, which sum to one: then
+  $\sum_td_t^2s_t^2=N^v_j$, the inverse-variance weights are $a_t=w_{jt}/W_j$, and $\bigl(\sum_rs_r^{-2}\bigr)^{-1}=\sigma_j^2/W_j=N^*_j$. So $N^v_j\ge N^*_j$,
+  with equality only for $v_{jt}/V_j=w_{jt}/W_j$ for every $t$, that is, $v$ proportional to $w$.
 \end{proof}
 
-The factor price vanishes as $z^*_j\to1$ (and as $z^*_j\to0$); it matters at moderate credibility. The year-weight price grows like
+The best rule, $v\propto w$ and $z=z^*_j$, is the B\"uhlmann--Straub premium with the company's own noise level $\sigma_j^2$; the
+proposition prices each way of departing from it. The factor price vanishes as $z^*_j\to1$ (and as $z^*_j\to0$); it matters at moderate credibility. The year-weight price grows like
 $z^2$, so the largest, most credible companies pay it in full. Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies,
 get the factor about right for every size but weight a company's own years wrongly whenever its premium moves over the years.
 The proposition predicts that such a rule wins for small companies and loses for large ones. On held-out years of the triangle it does:
@@ -756,7 +781,10 @@ Issues of the repository named on the title page.
 \section*{References}
 \begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
 \newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
-\bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. SSRN working paper.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. Working paper,
+  version~1 of 19~December 2026, submitted to SSRN. PDF: \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-1};
+  source (frozen): \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/article.tex}; Lean concordance:
+  \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/concordance.md}.} % TODO: add the SSRN DOI once assigned
 \bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
 \bib{Bornhuetter, R. L. and Ferguson, R. E. (1972). The actuary and IBNR. \emph{Proc.\ Casualty Actuarial Society} 59, 181--195.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}

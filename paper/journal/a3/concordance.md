@@ -16,6 +16,14 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   (`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`) and for both models; the remark's one-target counterexample (Finding 120)
   is a numerical check, not in Lean. Proposition 5.4: Lean has the covariance identity under the
   independence the article assumes; the sign (`> 0`) is a hand remark.
+- **Second statement pass** (Claude Opus, 2026-12-20, after the owner asked whether every proof has a Lean proof that says the same):
+  every declaration in the tables was read in the source (`Credibility/`) and set against the article's wording. Three
+  differences, all resolved: Proposition 5.5 assumed unconditional moments, Lean assumes conditional ones (the article now uses
+  Lean's, which also allow level-dependent noise); Proposition 5.2(iii) is an affine recode, which `Core.blup_congr` (linear) covers
+  only in part (marked hand argument); Proposition 5.1 now lists the model-specific identities, not only the generic lemmas. Hand
+  steps that remain: "zero iff `Ac = d*`" in Theorem 3.1(ii) (from `K̄ ≻ 0`), the sign in Proposition 5.4, the "in particular" cases
+  of Corollary 3.2, and the sum of two prices in Section 4 (composed from three declarations). No `lake build` in this pass (docs
+  environment); CI builds every listed declaration and checks it for `sorry` and axioms.
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
   `article3-numbers.out.txt`, log entry S179), and the items marked *hand algebra* below.
 
@@ -24,7 +32,8 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Result | Lean |
 |--------|------|
 | Lemma 2.1 (best unbiased weights, any target) | `Core.mulVec_blup`, `Core.eq_blup_of_normal`, `Core.predMse_eq_blup_add` (`Core/Blup.lean`) |
-| Lemma 2.2 (vertex form) | `BlendMoments.errVar_eq` (article 1's lemma) |
+| Lemma 2.2 (vertex form; article 1, Lemma 4.1, cited without proof) | article 1's: `BlendMoments.variance_blend_sub` (the error of the blend is `errVar` of six moments), `BlendMoments.errVar_eq` (its vertex form) |
+| Lemma 2.3 (inverse-variance weights; article 1, Lemma 3.1, cited without proof) | article 1's: `invVarWeight_optimal`, `invVarWeight_value`, `invVarWeight_unique` |
 | the cell covariance `K̄` of the (M2) model | `Model.cellCov`, `Model.cellCov_posDef` (needs `ρ ≻ 0`) |
 
 ## Section 3: what aggregation costs
@@ -38,6 +47,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Corollary 3.2 (b) common shock | Lean: `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (the predictor), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
 | Example 3.5 (Hachemeister, at fitted moments) | not in Lean: script `studies/runs/article3-realdata.js` (Part 1), output `article3-realdata.out.txt`, log entry S181; held-out quarters `article3-heldout.js` (S182); uses `E.fitVC`, `E.fitBS` of `app/engine.js` |
+| Section 4, "Article 1's blend against the cells: two prices that add" | composed from `Core.predMse_mulVec` (Theorem 3.1(i)), `Core.predMse_eq_blup_add` on the means and `Core.predMse_aggregate_eq_blup_add`; the second term is article 1's `Core.errVar_eq_blupWeight_add` (its Theorem 6.2). No single declaration states the sum |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
 ## Section 5: immature years
@@ -47,12 +57,12 @@ statements of the article are its instances after the recode by the volumes `w_u
 
 | Result | Lean |
 |--------|------|
-| Proposition 5.1 (chain-ladder ultimates lose nothing) | (i) `Core.predMse_mulVec`, `Core.predMse_aggregate_eq_blup_add`; (ii) `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the cell model: `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`, `UltimatesPricing.predMse_blup_clRatios_eq_cells` |
+| Proposition 5.1 (chain-ladder ultimates lose nothing) | Step 1's identities: `UltimatesPricing.cellCov_mul_clMat` (`ΣΓ = HK_x`), `UltimatesPricing.clMat_transpose_mul_cellCov_mul_clMat` (`ΓᵀΣΓ = K_x`), `UltimatesPricing.clMat_transpose_mulVec_cellTarget` (`Γᵀℓ = ℓ_x`); (i) `Core.predMse_mulVec`, `Core.predMse_aggregate_eq_blup_add`; (ii) `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the cell model: `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`, `UltimatesPricing.predMse_blup_clRatios_eq_cells` |
 | Section 5, paragraph "On a real triangle" (CAS workers' compensation, paid) | not in Lean: script `studies/runs/article3-realdata.js` (Part 2), log entry S181; link ratios and ultimates as in `cas-bf.js` (S131) |
-| Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Core.blup_congr`; (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
+| Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) hand argument (an affine recode with a known offset; `Core.blup_congr` is the linear part); (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
 | Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
 | Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`; the fitted correlation: `Factor.integral_crossHat_pattern` |
-| Proposition 5.5 (size belongs in the factor, not in the year weights) | `VarianceBlend.LevelNoisePortfolio.mse_vRule` (the three-term split), `VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV` (`Nᵛ ≥ N*`), `VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff` (equality iff `v ∝ w`). Lean is more general: the class noise may depend on the level (Finding 69's model, `σⱼ²` its mean) and the year weights need only `Σ v ≠ 0` |
+| Proposition 5.5 (size belongs in the factor, not in the year weights) | `VarianceBlend.LevelNoisePortfolio.mse_vRule` (the three-term split), `VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV` (`Nᵛ ≥ N*`), `VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff` (equality iff `v = (V/W)w`, i.e. `v ∝ w`). Model `LevelNoisePortfolio`: conditional moments given a σ-algebra containing the levels, `E[e|·] = 0`, `E[eₜeₛ|·] = δₜₛSⱼ/wⱼₜ`, `Sⱼ` any random variable, `σⱼ² = E Sⱼ`; the article's hypotheses were aligned to it on 2026-12-20 (they had been unconditional, which Lean did not cover). Lean allows any real year weights with `Σ v ≠ 0` and needs `σⱼ² > 0` only for the equality case. The article's proof uses article 1's Lemmas 4.1 and 3.1 in place of Lean's direct algebra |
 | Section 5, paragraph "Company size in the noise" (CAS, `w^κ p`, two exponents, held-out splits) | not in Lean: scripts `article3-bootstrap.js` (S183), `article3-sizenoise.js` (S184), `article3-sizeheldout.js` (S185, S186), `article3-sizecurve.js` (S188); Proposition 5.5 against Monte Carlo: `sizeexp-theory.js` (S189); note `notes/size-exponent.md` |
 | the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |
 
