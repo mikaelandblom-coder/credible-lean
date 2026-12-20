@@ -1,0 +1,136 @@
+Article 2 evidence (S180): J = 6 cohorts, T = 6 periods (24 in 'long'), 100000 draws per world, damping θ = 0.5, τ² = 1.
+Cohort sizes 0.4, 0.8, 1.5, 2.5, 4, 6; period factors 1, 1.3, 0.7, 1.6, 0.9, 1.2; unequal histories start at periods 0, 0, 1, 1, 2, 2 ('long': ×3; balanced: all start at 0).
+Laws (levels, common factor and cell noise all from one law); excess kurtosis: normal 0.0, gamma2 3.0, t5 6.0, lomax5 70.8.
+Smallest estimator denominators over all designs and pairs (must be > 0): pair denominator 3.000, |2x2 determinant| 0.5854.
+
+CHECK 1. Unbiasedness of the raw (untruncated, undamped) estimators: bias in standard errors of the mean over the draws.
+  K̂ = Σ̂ + τ̂²I has 21 distinct entries and τ̂² one more; Ĉ (M2: ĉ_ij, shock: Ĉ_ij) 21 entries; ŝ² (shock) 6.
+world                    | max|z| K̂,τ̂² (22) | max|z| Ĉ (21) | max|z| ŝ² | #|z|>3 of 49 | max |bias|/truth, K̂
+M2    normal balanced |       2.22        |     2.86      |      -    |    0         | 0.59%
+M2    gamma2 balanced |       1.40        |     2.90      |      -    |    0         | 0.60%
+M2    t5     balanced |       1.60        |     1.60      |      -    |    0         | 0.82%
+M2    lomax5 balanced |       2.54        |     2.54      |      -    |    0         | 2.37%
+shock normal balanced |       1.62        |     1.62      |   1.39    |    0         | 2.79%
+shock gamma2 balanced |       2.94        |     2.94      |   1.15    |    0         | 3.14%
+shock t5     balanced |       1.89        |     1.88      |   1.55    |    0         | 2.38%
+shock lomax5 balanced |       1.19        |     1.14      |   1.16    |    0         | 2.59%
+M2    normal unequal  |       1.21        |     1.21      |      -    |    0         | 0.49%
+M2    gamma2 unequal  |       1.70        |     1.62      |      -    |    0         | 0.71%
+M2    t5     unequal  |       1.89        |     2.30      |      -    |    0         | 0.96%
+M2    lomax5 unequal  |       2.33        |     2.42      |      -    |    0         | 2.44%
+shock normal unequal  |       2.16        |     1.61      |   1.49    |    0         | 4.49%
+shock gamma2 unequal  |       2.05        |     2.05      |   0.86    |    0         | 2.72%
+shock t5     unequal  |       1.58        |     1.58      |   1.00    |    0         | 2.86%
+shock lomax5 unequal  |       2.82        |     2.82      |   2.78    |    0         | 5.69%
+M2    normal long     |       1.50        |     1.50      |      -    |    0         | 0.32%
+M2    gamma2 long     |       2.42        |     2.79      |      -    |    0         | 0.47%
+M2    t5     long     |       1.14        |     1.17      |      -    |    0         | 0.37%
+M2    lomax5 long     |       2.16        |     2.16      |      -    |    0         | 1.08%
+shock normal long     |       1.64        |     1.64      |   1.00    |    0         | 2.14%
+shock gamma2 long     |       1.57        |     1.63      |   1.65    |    0         | 1.34%
+shock t5     long     |       2.09        |     2.09      |   1.10    |    0         | 1.33%
+shock lomax5 long     |       1.83        |     1.83      |   1.35    |    0         | 1.89%
+
+CHECK 2. Damping and positive definiteness (Handbook res:damped): shares of draws.
+  "raw": K̂ = Σ̂ + τ̂²I as it comes; "repaired": τ̂², ŝ², Ĉ_jj truncated at 0 and off-diagonal correlations of Ĉ times θ.
+  repaired K̂ PD by damping factor θ (θ = 1: truncation only; θ = 0: correlation ignored).
+  "R̂ PSD": the hypothesis of res:damped (table of truncated Ĉ, all noise variances > 0); "λ>−1": the sharper condition λ_min(R̂) > −(1−θ)/θ at θ = 0.5.
+world                    | τ̂²<0  | some Ĉ_jj ≤ 0 | raw K̂ PD | PD θ=1 | θ=0.8 | θ=0.5 | θ=0 | R̂ PSD | PD given PSD | λ>−1  | PD given λ>−1 | min λ(R̂)
+M2    normal balanced |   0.6% |        0.0%   |    99.4% |  99.7% | 100.0% | 100.0% | 100.0% | 100.0% |   100.00%    | 100.0% |   100.00%     |  -0.00
+M2    gamma2 balanced |   1.2% |        0.0%   |    98.8% |  99.3% | 100.0% | 100.0% | 100.0% | 100.0% |   100.00%    | 100.0% |   100.00%     |  -0.00
+M2    t5     balanced |   1.1% |        0.0%   |    98.9% |  99.4% | 100.0% | 100.0% | 100.0% | 100.0% |   100.00%    | 100.0% |   100.00%     |  -0.00
+M2    lomax5 balanced |   4.6% |        0.0%   |    95.4% |  97.3% | 100.0% | 100.0% | 100.0% | 100.0% |   100.00%    | 100.0% |   100.00%     |  -0.00
+shock normal balanced |   2.1% |       96.2%   |    95.5% |  99.9% | 100.0% | 100.0% | 100.0% |  71.6% |   100.00%    |  88.7% |   100.00%     | -455.73
+shock gamma2 balanced |   3.6% |       95.6%   |    93.0% |  99.9% | 100.0% | 100.0% | 100.0% |  72.4% |   100.00%    |  88.7% |   100.00%     | -417.79
+shock t5     balanced |   3.2% |       95.5%   |    93.5% |  99.9% | 100.0% | 100.0% | 100.0% |  72.6% |   100.00%    |  89.0% |   100.00%     | -533.33
+shock lomax5 balanced |   9.0% |       94.1%   |    85.4% |  99.7% | 100.0% | 100.0% | 100.0% |  74.3% |   100.00%    |  89.2% |   100.00%     | -713.59
+M2    normal unequal  |   1.0% |        0.0%   |    98.9% |  98.9% | 100.0% | 100.0% | 100.0% |   0.0% |       n/a    | 100.0% |   100.00%     |  -0.56
+M2    gamma2 unequal  |   1.9% |        0.0%   |    98.0% |  98.0% | 100.0% | 100.0% | 100.0% |   0.0% |       n/a    | 100.0% |   100.00%     |  -0.57
+M2    t5     unequal  |   1.7% |        0.0%   |    98.1% |  98.1% | 100.0% | 100.0% | 100.0% |   0.0% |       n/a    | 100.0% |   100.00%     |  -0.58
+M2    lomax5 unequal  |   5.9% |        0.0%   |    93.7% |  93.7% | 100.0% | 100.0% | 100.0% |   0.0% |       n/a    | 100.0% |   100.00%     |  -0.58
+shock normal unequal  |   3.3% |       96.7%   |    92.6% |  99.9% | 100.0% | 100.0% | 100.0% |  69.2% |   100.00%    |  86.6% |   100.00%     | -1087.61
+shock gamma2 unequal  |   5.2% |       96.2%   |    89.2% |  99.8% | 100.0% | 100.0% | 100.0% |  69.6% |   100.00%    |  87.0% |   100.00%     | -1920.61
+shock t5     unequal  |   4.9% |       96.2%   |    89.8% |  99.8% | 100.0% | 100.0% | 100.0% |  70.2% |   100.00%    |  87.1% |   100.00%     | -1195.31
+shock lomax5 unequal  |  10.9% |       94.9%   |    81.1% |  99.6% | 100.0% | 100.0% | 100.0% |  72.6% |   100.00%    |  88.5% |   100.00%     | -973.98
+M2    normal long     |   0.0% |        0.0%   |   100.0% | 100.0% | 100.0% | 100.0% | 100.0% |  95.6% |   100.00%    | 100.0% |   100.00%     |  -0.15
+M2    gamma2 long     |   0.1% |        0.0%   |    99.9% | 100.0% | 100.0% | 100.0% | 100.0% |  91.7% |   100.00%    | 100.0% |   100.00%     |  -0.19
+M2    t5     long     |   0.1% |        0.0%   |   100.0% | 100.0% | 100.0% | 100.0% | 100.0% |  91.9% |   100.00%    | 100.0% |   100.00%     |  -0.28
+M2    lomax5 long     |   1.0% |        0.0%   |    99.2% | 100.0% | 100.0% | 100.0% | 100.0% |  80.7% |   100.00%    | 100.0% |   100.00%     |  -0.30
+shock normal long     |   0.2% |       95.4%   |    99.9% | 100.0% | 100.0% | 100.0% | 100.0% |  64.3% |   100.00%    |  85.2% |   100.00%     | -651.86
+shock gamma2 long     |   0.4% |       94.6%   |    99.8% | 100.0% | 100.0% | 100.0% | 100.0% |  68.4% |   100.00%    |  87.4% |   100.00%     | -801.71
+shock t5     long     |   0.3% |       94.9%   |    99.8% | 100.0% | 100.0% | 100.0% | 100.0% |  69.2% |   100.00%    |  87.5% |   100.00%     | -1206.59
+shock lomax5 long     |   2.7% |       93.5%   |    97.8% | 100.0% | 100.0% | 100.0% | 100.0% |  77.4% |   100.00%    |  91.2% |   100.00%     | -372.82
+
+CHECKS 3 and 4. Error split of the fitted BLUP on the cohort means (repaired K̂, θ = 0.5), target = level of cohort j.
+  Everything in % of the known-parameter MSE (d*ᵀKd* − 2τ²d*_j + τ²), ± 2 SE.  EA²: should be 100;  excess = E(A+B)² − EA²;
+  split = EB² + 2E[AB]  (price of estimating + cross term; |excess − split| is the largest per-draw gap, in units of the MSE);
+  g₃ = ΣG_lm E[δ_lδ_m] (first-order price), EB_lin² and 2E[A B_lin] (first-order forms of the same two terms).
+target cohort 0 (smallest):
+world                    | known MSE | EA² (z)       | excess         | EB²           | 2E[AB]         (z)   | g₃    | EB_lin²       | 2E[A B_lin]    | fail
+M2    normal balanced |    0.4084 |  100.2 ( 0.3) |       17.0±0.6 |      16.9±0.2 |        0.1±0.5 (  0.3) |  20.3 |      21.1±0.5 |       -0.1±0.6 | 0
+M2    gamma2 balanced |    0.4084 |  100.1 ( 0.2) |       12.6±0.7 |      23.0±0.4 |      -10.4±0.7 (-29.2) |  38.2 |      64.4±5.2 |      -20.3±1.3 | 0
+M2    t5     balanced |    0.4084 |  100.5 ( 1.1) |        8.0±0.7 |      22.1±0.4 |      -14.1±0.9 (-31.7) |  52.6 |   351.6±303.3 |     -40.1±13.3 | 0
+M2    lomax5 balanced |    0.4084 |   98.3 (-2.3) |      -10.5±1.3 |      40.2±1.2 |      -50.7±2.2 (-45.8) | 283.2 | 5781.4±3113.4 |    -304.0±61.1 | 0
+shock normal balanced |    0.3934 |   99.8 (-0.4) |       40.1±1.0 |      39.8±0.5 |        0.3±0.8 (  0.8) | 180.0 |     172.1±5.9 |        0.9±1.7 | 0
+shock gamma2 balanced |    0.3934 |  100.6 ( 1.2) |       36.0±1.2 |      48.4±0.8 |      -12.3±1.1 (-22.7) | 395.1 |    520.6±38.9 |      -55.7±4.7 | 0
+shock t5     balanced |    0.3934 |  100.4 ( 0.8) |       28.8±1.2 |      47.6±0.8 |      -18.8±1.4 (-26.9) | 567.0 | 6375.5±8787.4 |   -170.3±105.9 | 0
+shock lomax5 balanced |    0.3934 |   99.9 (-0.1) |        7.2±2.1 |      67.4±1.8 |      -60.2±3.1 (-39.0) | 3145.9 | 65377.4±35323.4 |  -1179.2±269.3 | 0
+M2    normal unequal  |    0.4095 |   99.9 (-0.2) |       16.3±0.6 |      16.3±0.2 |       -0.1±0.5 ( -0.2) |  19.7 |      20.7±0.5 |        0.1±0.6 | 0
+M2    gamma2 unequal  |    0.4095 |   99.9 (-0.2) |       11.0±0.7 |      22.3±0.3 |      -11.3±0.7 (-31.8) |  37.0 |      61.0±3.7 |      -20.9±1.3 | 0
+M2    t5     unequal  |    0.4095 |  100.3 ( 0.6) |        7.1±0.7 |      21.1±0.4 |      -14.0±0.8 (-33.1) |  47.3 |    140.1±45.3 |      -34.8±5.0 | 0
+M2    lomax5 unequal  |    0.4095 |   99.7 (-0.3) |      -12.6±1.7 |      40.1±1.5 |      -52.6±3.0 (-35.0) | 319.6 | 17475.3±20405.0 |   -426.3±201.8 | 0
+shock normal unequal  |    0.3947 |   99.5 (-1.1) |       38.4±0.9 |      38.7±0.5 |       -0.3±0.8 ( -0.8) | 179.5 |     165.1±4.8 |       -0.2±1.6 | 0
+shock gamma2 unequal  |    0.3947 |   99.7 (-0.7) |       35.0±1.2 |      47.5±0.7 |      -12.5±1.1 (-23.3) | 389.8 |    548.7±64.2 |      -54.0±5.1 | 0
+shock t5     unequal  |    0.3947 |  100.4 ( 0.7) |       27.2±1.2 |      46.4±0.8 |      -19.2±1.3 (-30.2) | 609.9 | 2812.7±1288.5 |    -146.8±33.4 | 0
+shock lomax5 unequal  |    0.3947 |   97.9 (-2.6) |        7.4±1.9 |      67.2±1.7 |      -59.8±2.7 (-44.7) | 3343.5 | 45210.5±25349.7 |   -990.0±203.4 | 0
+M2    normal long     |    0.1218 |   99.2 (-1.9) |        9.5±0.4 |       9.6±0.2 |       -0.2±0.4 ( -0.9) |   4.4 |       4.6±0.1 |       -0.0±0.3 | 0
+M2    gamma2 long     |    0.1218 |  100.1 ( 0.1) |        8.1±0.5 |      14.0±0.3 |       -5.9±0.5 (-23.3) |   9.1 |      16.4±1.8 |       -4.4±0.6 | 0
+M2    t5     long     |    0.1218 |  100.3 ( 0.7) |        8.5±0.6 |      13.5±0.3 |       -5.0±0.6 (-16.7) |  12.3 |     46.1±19.9 |       -7.9±1.8 | 0
+M2    lomax5 long     |    0.1218 |   99.0 (-1.7) |       -2.9±1.0 |      29.9±0.8 |      -32.9±1.5 (-43.0) |  90.2 | 4201.3±6764.3 |     -71.0±20.7 | 0
+shock normal long     |    0.1237 |  100.1 ( 0.2) |       25.1±0.8 |      25.4±0.5 |       -0.3±0.6 ( -0.9) |  14.9 |      14.0±0.3 |       -0.2±0.5 | 0
+shock gamma2 long     |    0.1237 |  100.3 ( 0.7) |       30.1±1.0 |      38.5±0.8 |       -8.4±0.8 (-19.9) |  38.4 |      40.8±3.3 |       -6.7±0.9 | 0
+shock t5     long     |    0.1237 |  100.2 ( 0.4) |       29.7±1.1 |      38.9±0.8 |       -9.3±1.0 (-19.4) |  58.1 |    124.8±56.3 |      -17.4±3.8 | 0
+shock lomax5 long     |    0.1237 |  100.0 (-0.1) |       24.9±1.8 |      72.2±2.3 |      -47.4±2.6 (-36.9) | 577.8 | 17342.1±21110.1 |   -276.9±197.5 | 0
+target cohort 5 (largest):
+world                    | known MSE | EA² (z)       | excess         | EB²           | 2E[AB]         (z)   | g₃    | EB_lin²       | 2E[A B_lin]    | fail
+M2    normal balanced |    0.0585 |   99.4 (-1.4) |        7.1±0.4 |       7.5±0.1 |       -0.4±0.3 ( -2.1) |   6.4 |       7.7±0.1 |       -0.5±0.4 | 0
+M2    gamma2 balanced |    0.0585 |   99.9 (-0.2) |        8.3±0.4 |       8.6±0.1 |       -0.2±0.4 ( -1.0) |   8.1 |      18.9±3.3 |       -2.3±0.7 | 0
+M2    t5     balanced |    0.0585 |   99.2 (-1.6) |        7.3±0.5 |       8.8±0.1 |       -1.5±0.5 ( -6.3) |   8.9 |     46.1±35.6 |       -4.9±1.3 | 0
+M2    lomax5 balanced |    0.0585 |   98.3 (-2.2) |        3.8±0.9 |      12.6±0.4 |       -8.7±1.1 (-16.5) |  30.3 |   814.1±429.9 |      -35.9±8.7 | 0
+shock normal balanced |    0.1096 |   99.1 (-2.0) |       27.2±0.8 |      26.9±0.4 |        0.3±0.7 (  1.0) |  61.9 |      53.1±1.6 |        0.0±0.9 | 0
+shock gamma2 balanced |    0.1096 |   99.7 (-0.6) |       24.3±0.9 |      32.1±0.5 |       -7.8±0.8 (-18.8) | 100.8 |    105.5±12.9 |      -12.7±1.8 | 0
+shock t5     balanced |    0.1096 |  100.1 ( 0.2) |       24.5±1.0 |      32.8±0.6 |       -8.2±1.0 (-17.1) | 135.7 |    202.3±44.5 |      -22.9±4.7 | 0
+shock lomax5 balanced |    0.1096 |  100.3 ( 0.4) |        9.4±1.4 |      47.6±1.2 |      -38.2±2.2 (-35.2) | 1088.3 | 14189.8±11831.1 |   -288.0±133.2 | 0
+M2    normal unequal  |    0.0901 |  101.0 ( 2.3) |        8.4±0.4 |       8.4±0.1 |        0.0±0.4 (  0.2) |   7.1 |       7.1±0.1 |       -0.0±0.3 | 0
+M2    gamma2 unequal  |    0.0901 |  100.1 ( 0.2) |        9.6±0.5 |      10.2±0.2 |       -0.5±0.5 ( -2.1) |   8.8 |      12.9±0.9 |       -1.5±0.6 | 0
+M2    t5     unequal  |    0.0901 |   99.4 (-1.0) |        8.7±0.6 |      10.2±0.2 |       -1.5±0.5 ( -5.4) |   9.7 |     27.3±10.2 |       -3.2±0.9 | 0
+M2    lomax5 unequal  |    0.0901 |   98.2 (-1.8) |        6.1±1.0 |      14.5±0.5 |       -8.3±1.2 (-14.2) |  33.3 | 2774.0±4943.4 |     -31.1±18.6 | 0
+shock normal unequal  |    0.1623 |  100.6 ( 1.4) |       34.4±0.9 |      34.7±0.5 |       -0.3±0.8 ( -0.9) | 137.8 |     121.3±4.0 |       -0.5±1.4 | 0
+shock gamma2 unequal  |    0.1623 |  100.2 ( 0.4) |       27.8±0.9 |      39.0±0.6 |      -11.1±1.0 (-23.0) | 206.7 |    226.7±24.4 |      -26.3±3.2 | 0
+shock t5     unequal  |    0.1623 |  100.4 ( 0.8) |       26.7±1.0 |      38.6±0.6 |      -11.9±1.0 (-22.9) | 233.2 |   522.7±369.7 |      -44.6±9.3 | 0
+shock lomax5 unequal  |    0.1623 |   99.5 (-0.5) |        0.5±1.6 |      51.3±1.3 |      -50.8±2.5 (-40.4) | 1051.2 | 16121.1±12670.6 |   -470.5±144.0 | 0
+M2    normal long     |    0.0198 |   99.9 (-0.2) |        1.2±0.1 |       1.2±0.0 |        0.0±0.1 (  0.2) |   0.8 |       0.9±0.0 |        0.0±0.1 | 0
+M2    gamma2 long     |    0.0198 |   99.6 (-0.8) |        1.7±0.2 |       1.6±0.0 |        0.0±0.2 (  0.5) |   1.1 |       2.2±0.3 |       -0.4±0.2 | 0
+M2    t5     long     |    0.0198 |  100.3 ( 0.7) |        1.5±0.2 |       1.6±0.0 |       -0.1±0.2 ( -0.6) |   1.2 |       4.7±1.3 |       -0.3±0.3 | 0
+M2    lomax5 long     |    0.0198 |   98.7 (-2.0) |        2.1±0.6 |       4.2±0.2 |       -2.1±0.7 ( -5.6) |   5.4 | 1245.6±2240.5 |     -11.8±13.3 | 0
+shock normal long     |    0.0373 |   99.9 (-0.1) |        6.5±0.3 |       6.6±0.1 |       -0.1±0.3 ( -0.3) |   5.6 |       4.6±0.1 |       -0.2±0.3 | 0
+shock gamma2 long     |    0.0373 |  100.1 ( 0.3) |        9.6±0.5 |      11.2±0.2 |       -1.6±0.5 ( -7.0) |  10.8 |     22.1±11.6 |       -3.0±0.7 | 0
+shock t5     long     |    0.0373 |   99.2 (-1.7) |        9.3±0.5 |      11.8±0.3 |       -2.5±0.5 ( -9.3) |  13.5 |     42.4±19.6 |       -5.7±1.6 | 0
+shock lomax5 long     |    0.0373 |  100.0 (-0.1) |       10.7±1.0 |      28.6±0.8 |      -17.9±1.3 (-27.1) | 101.9 | 8137.8±11347.3 |     -72.3±42.2 | 0
+
+Largest per-draw gap |(A+B)² − A² − (B² + 2AB)| over all worlds and draws: 2.8e-14 (rounding).
+
+SUMMARY (every figure below is computed from the rows above).
+1. Unbiasedness: 1104 estimator entries over 24 worlds; max |z| 2.94; entries with |z| > 3: 0; with |z| > 2: 60 (expected about 50 if exactly unbiased).
+2. Positive definiteness: raw K̂ is not PD in 0.0–18.9% of draws (worst world: shock lomax5 unequal); repaired with θ = 1 in 0.00–6.3%; with θ = 0.8, 0.5, 0 in 0.00% at most.
+   With unequal histories under (M2) the estimated correlation table is PSD in 0.0% of draws (min λ -0.58), so res:damped's hypothesis is never met there, but λ_min > −(1−θ)/θ is: PD given that condition in 100.00% of draws in every world.
+   Under the shock model Ĉ_jj ≤ 0 for some cohort in 93.5–96.7% of draws (the shock variance is weakly identified next to s²/w); the truncation is what makes the repair work.
+3. Error split: EA² against the formula: 48 comparisons, max |z| 2.56, |z| > 2 in 5, mean z -0.29; split adds up per draw to 2.8e-14.
+   First-order price g₃ / simulated EB²: (M2), normal law: 0.46–1.20; (M2), all laws: 0.46–7.98; shock, normal law: 0.59–4.63; shock, all laws: 0.59–49.75.
+4. Cross term 2E[AB] (% of known MSE) by law, unequal histories; excess kurtosis 0 / 3 / 6 / 70.8:
+   M2    cohort 0: cross   -0.1 /  -11.3 /  -14.0 /  -52.6;  EB²  16.3 /  22.3 /  21.1 /  40.1;  excess   16.3 /   11.0 /    7.1 /  -12.6;  cross/EB² -0.00 / -0.51 / -0.66 / -1.31
+   M2    cohort 5: cross    0.0 /   -0.5 /   -1.5 /   -8.3;  EB²   8.4 /  10.2 /  10.2 /  14.5;  excess    8.4 /    9.6 /    8.7 /    6.1;  cross/EB²  0.00 / -0.05 / -0.14 / -0.58
+   shock cohort 0: cross   -0.3 /  -12.5 /  -19.2 /  -59.8;  EB²  38.7 /  47.5 /  46.4 /  67.2;  excess   38.4 /   35.0 /   27.2 /    7.4;  cross/EB² -0.01 / -0.26 / -0.41 / -0.89
+   shock cohort 5: cross   -0.3 /  -11.1 /  -11.9 /  -50.8;  EB²  34.7 /  39.0 /  38.6 /  51.3;  excess   34.4 /   27.8 /   26.7 /    0.5;  cross/EB² -0.01 / -0.29 / -0.31 / -0.99
+   Excess below zero (fitted rule beats the known-parameter linear BLUP, beyond 2 SE) in 3 of 12 Lomax(5) rows.
+   Skewness against kurtosis: M2 c0: gamma(2) -11.3 (skew 1.4, kurt 3) vs t5 -14.0 (skew 0, kurt 6); shock c0: gamma(2) -12.5 (skew 1.4, kurt 3) vs t5 -19.2 (skew 0, kurt 6); M2 c5: gamma(2) -0.5 (skew 1.4, kurt 3) vs t5 -1.5 (skew 0, kurt 6); shock c5: gamma(2) -11.1 (skew 1.4, kurt 3) vs t5 -11.9 (skew 0, kurt 6).

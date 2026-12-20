@@ -381,6 +381,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 - (Cleared 2026-12-19: Finding 118 needs no app change; if the app ever blends a cohort with a portfolio level that includes it, show the leave-one-out `Z₋` or convert, never clip `Z`.)
+- [ ] (2026-12-20, S180, evidence for article 2; docs/studies only.) Paper §5 "Estimating the parameters" and Handbook res:damped: (a) say that with ragged histories the estimated correlation table is almost never PSD, so damping's guarantee is `λ_min(R̂) > −(1−θ)/θ`, not "if the table is PSD" (S180: 0.0 % PSD, min eigenvalue −0.58, θ ≤ 0.8 PD in every draw); (b) the "price of estimation estimated from the data" is first-order and S180 finds the first-order price 0.5–50 × the simulated one for the repaired fit, so qualify it; (c) the cross term is ≈ 0 for normal laws and −11 to −60 % of the known-parameter MSE for gamma, t, Lomax at the smallest cohort (paper's heavy-tail paragraph, Findings 38, 109). Check S180's design (J = 6) before quoting a size. Also: `paper/journal/PLAN-2.md` is cited as the plan for article 2 but does not exist; the article-2 plan is still only row 2 of `SERIES.md`.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one
