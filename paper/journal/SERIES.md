@@ -7,12 +7,15 @@ entry point to one claim, on arXiv, citing the paper for the rest. Cadence: one 
 of `paper/journal/PLAN.md` ("What the article is"): self-contained, journal voice, the paper's
 notation, hand proofs plus a Lean concordance, builds alone.
 
+Structure (2026-12-20): the registry is `series.json`, how to add an episode and the freeze rule are in
+`README.md`; a new episode starts with `scripts/journal_new.py`.
+
 A deeper pass (each article's claim checked against the literature, Lean coverage per result)
 is still to be done; the lines below are from the paper's section list and the existing drafts.
 
 | # | Working title | One-sentence claim | Paper source | Status |
 |---|---------------|--------------------|--------------|--------|
-| 1 | Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance | The best factor, its range, the price of the blend form and balance, for any positive definite `K` | §§2–4, §6 (estimation, one page) | `article.tex`, two external reviews applied; owner's hand check, then arXiv |
+| 1 | Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance | The best factor, its range, the price of the blend form and balance, for any positive definite `K` | §§2–4, §6 (estimation, one page) | `article.tex`; **posted on SSRN, version 1 (2026-12-19), frozen** (`README.md`); arXiv later after the owner's hand check |
 | 2 | Bühlmann–Straub credibility with correlated cohorts: unbiased estimators, repair and the price of fitting | Unbiased estimators for unequal histories, a repaired plug-in, a fit with no hand-set constant, and the exact excess error of fitting | §5 "Estimating the parameters" (all paragraphs), §6 moments | Not started. Needs: what the article must prove anew vs cite; Lean coverage of "the error of a fitted model" |
 | 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | Section drafted (`next/immature-years.tex`); answers review 2's scope point on article 1 |
 | 4 | One covariance matrix for credibility extensions | Shared group levels, crossed levels, a common monthly factor, several quantities per cohort, totals, the Kalman form, multiplicative tariffs: each is a `K`, and article 1 applies | §8 "Extensions" (nine subsections) | Not started; likely too broad for one article: split by practitioner question (groups and tariffs; monthly factor and Kalman; several quantities) |

@@ -1,0 +1,21 @@
+{
+  "_note": "Registry of the article series (plan: paper/journal/SERIES.md, how to add one: paper/journal/README.md). Read by scripts/journal_check.py (CI), the CI build step and /latest/. A posted version is frozen: its sha256 is recorded here and CI fails if the file differs. A new version is a deliberate edit of this file (scripts/journal_check.py --refreeze N).",
+  "articles": [
+    {
+      "n": 1,
+      "slug": "factor-efficiency-balance",
+      "title": "Factor, efficiency and balance",
+      "tex": "paper/journal/article.tex",
+      "status": "posted",
+      "ssrn": null,
+      "versions": [
+        {
+          "v": 1,
+          "date": "2026-12-19",
+          "commit": "ff0f100",
+          "sha256": "48516a29afe2f3174033f9dc688052db60278db39ca79e6cbfdc606402e4c978"
+        }
+      ]
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 What changed in `paper/journal/article.tex` (*Bühlmann–Straub credibility with correlated
 cohorts: factor, efficiency and balance*), newest first. The article is **versioned**
 (owner, 2026-12-14): each posted revision has a fixed version line on its title page (version
-number, date, source commit; written by hand, not by CI) and an entry here. Posted copies
-(SSRN, later arXiv) are replaced or versioned from the same file; exact differences:
+number, date, source commit; written by hand, not by CI) and an entry here. A posted version is **frozen** (owner, 2026-12-20): `scripts/journal_check.py` fails CI if `article.tex` changes
+without a new version (`paper/journal/README.md`). Exact differences:
 `git log -p -- paper/journal/article.tex`.
 
 One line per change a reader would notice (a corrected claim, a new result, a changed

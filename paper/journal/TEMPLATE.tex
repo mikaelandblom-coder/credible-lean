@@ -1,0 +1,103 @@
+% Article N of the series (plan: paper/journal/SERIES.md; how to add one: paper/journal/README.md).
+% Template: scripts/journal_new.py copies it to paper/journal/aN/article.tex.
+% Rules (paper/ARXIV.md, section 1): builds alone with pdfLaTeX (own preamble, standard
+% packages, references typed by hand), no citations into repository logs (no Finding,
+% study or handbook numbers), plain absolute URLs, a fixed version line (date, commit),
+% changed by hand for each version. It cites the living paper by its Zenodo DOI as the
+% full account and article 1 by its SSRN DOI. Not synced with paper/paper.tex.
+% Once posted, the file is frozen (scripts/journal_check.py): a new version is a new entry
+% in paper/journal/series.json and in this article's CHANGELOG.md.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hmu}{\hat\mu}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ld}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\title{B\"uhlmann--Straub credibility with correlated cohorts:\\ @TITLE@}
+\author{M.~Andblom\\Independent researcher\\[0.5ex]
+  {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
+% Fixed version line (no CI-written file): change it by hand for each version.
+\date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
+  Draft, not yet posted.\\[0.5ex]
+  Comments and corrections are welcome in the Discussions or Issues of the repository above.}
+\maketitle
+
+\begin{abstract}
+% Plain-text read, practical hook first, one formula at most, the claims in words (SERIES.md lessons).
+TODO
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+% Say which noise model (M2 or common shock), name both sides of every comparison,
+% define error, cost and price once in words (SERIES.md, "Lessons from feedback").
+
+\section{Setting}\label{sec:setting}
+% Restate only what this article uses, in the paper's notation; cite article 1 for the rest.
+
+\section{Conclusion}\label{sec:conclusion}
+
+\section*{Statement on the use of AI}
+% From paper/paper.tex, section 1.1 ("Who did what, and what was checked by hand"),
+% adapted to the article. The owner promises no hand check (owner, 2026-12-16; review
+% paper/reviews/2026-12-16-owner-article-review.md).
+The author wrote the 2023 thesis this work starts from, and designed and
+directed what followed: which questions to ask, which results to aim for, and
+what to keep. The derivations, the Lean proofs and all of the text since the
+thesis were produced with an AI assistant (Claude, Anthropic) under the
+author's direction. The author takes full responsibility for the contents.
+Three kinds of check stand behind the article, and each covers something
+different.
+\begin{itemize}
+  \item \emph{Lean} checks that each proof is correct for its formal statement.
+    It does not check that a definition models what the words say.
+  \item \emph{Simulation}: simulation studies, in code written separately
+    from the Lean proofs, reproduce values the theorems predict within Monte
+    Carlo error (for instance the bias of the classical between-cohort
+    variance estimator when noise is shared), and the numbers of the examples were recomputed independently.
+  \item \emph{AI review} by systems from other vendors (ChatGPT from OpenAI;
+    Gemini and Deep Review from Google) read this article and the companion
+    paper and found real errors. They read the prose, not the Lean, share
+    blind spots, and are not peer review.
+\end{itemize}
+AI reviewers also compared the wording of each numbered result with its Lean
+statement and found no contradiction. No human has checked by hand that the
+formal Lean statements say what the article claims, and the author has not
+checked the proofs line by line. A reader who finds that a Lean statement and
+the article's wording differ is asked to tell the author, in the Discussions or
+Issues of the repository named on the title page.
+
+% ===========================================================================
+% ===========================================================================
+\section*{References}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+\bib{Andblom, M. (2026). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. SSRN working paper.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\endgroup
+
+\end{document}

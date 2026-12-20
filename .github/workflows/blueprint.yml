@@ -116,6 +116,7 @@ jobs:
           python3 scripts/handbook_check.py
           python3 scripts/findings_check.py
           python3 scripts/paper_check.py
+          python3 scripts/journal_check.py
           python3 scripts/formalized_check.py
           python3 scripts/paper_figures.py --check
           python3 scripts/paper_studies.py --check
@@ -247,14 +248,19 @@ jobs:
           if grep -q "Reference .* undefined" formalized.log; then echo "undefined reference"; exit 1; fi
           cp formalized.pdf ../../blueprint/web/formalized.pdf
 
-      # The journal article (paper/journal/PLAN.md): built alone, in an empty folder,
-      # with pdfLaTeX as arXiv does (paper/ARXIV.md, section 1). Draft PDF at /latest/?article.
-      - name: Build the journal article
+      # The journal articles (paper/journal/README.md, registry series.json): each built alone,
+      # in an empty folder, with pdfLaTeX as arXiv does (paper/ARXIV.md, section 1).
+      # PDFs at /article-<n>.pdf (article.pdf = article 1), listed at /latest/.
+      - name: Build the journal articles
         run: |
-          d=$(mktemp -d)
-          cp paper/journal/article.tex "$d"/
-          (cd "$d" && latexmk -pdf -interaction=nonstopmode -halt-on-error article.tex)
-          cp "$d"/article.pdf blueprint/web/article.pdf
+          while IFS=$'\t' read -r n tex; do
+            d=$(mktemp -d)
+            cp "$tex" "$d"/article.tex
+            (cd "$d" && latexmk -pdf -interaction=nonstopmode -halt-on-error article.tex)
+            cp "$d"/article.pdf "blueprint/web/article-$n.pdf"
+            if [ "$n" = 1 ]; then cp "$d"/article.pdf blueprint/web/article.pdf; fi
+          done < <(python3 scripts/journal_check.py --list)
+          cp paper/journal/series.json blueprint/web/series.json
 
       # /latest/ (blueprint/latest/index.html): opens each PDF under a URL that
       # changes with every deploy (?v=<commit>, read from version.txt), so no

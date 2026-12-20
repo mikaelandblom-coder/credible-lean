@@ -3,8 +3,9 @@
      file for 10 minutes, and phone PDF viewers keep old copies longer. This page reads
      the deployed commit (version.txt, written by CI) without cache and opens the PDF
      under a URL that changes with every deploy: ../handbook.pdf?v=<commit>.
-     /latest/?handbook opens the handbook (also paper, formalized, article, thesis-proposal, blueprint);
-     a #fragment (e.g. #nameddest=result.12) is passed on. Without a name: a list. -->
+     /latest/?handbook opens the handbook (also paper, formalized, thesis-proposal, blueprint);
+     /latest/?article-2 opens article 2 of the series (paper/journal/series.json, written by CI to
+     ../series.json; ?article is article 1); a #fragment (e.g. #nameddest=result.12) is passed on. Without a name: a list. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,6 +18,7 @@
   body { background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 34rem; padding: 1.5rem 16px; }
   a { color: var(--link); }
   li { margin: .5rem 0; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 0; }
   .muted { color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -26,30 +28,61 @@
   <li><a data-doc="paper" href="../paper.pdf">Paper</a> (<a href="../paper/">web</a>)</li>
   <li><a data-doc="handbook" href="../handbook.pdf">Handbook</a></li>
   <li><a data-doc="formalized" href="../formalized.pdf">The 2023 thesis, formalized</a></li>
-  <li><a data-doc="article" href="../article.pdf">Journal article (draft)</a></li>
   <li><a data-doc="thesis-proposal" href="../thesis-proposal.pdf">Thesis proposal</a></li>
   <li><a data-doc="blueprint" href="../blueprint.pdf">Blueprint</a> (<a href="../">web</a>)</li>
 </ul>
+<h2>Article series</h2>
+<ul id="series"><li class="muted">Loading the list…</li></ul>
 <p class="muted" id="ver">Bookmark this page, not the PDFs: its links change with every update, so no
 browser or viewer can show an old copy.</p>
 <script>
 (function () {
-  var docs = ['paper', 'article', 'handbook', 'formalized', 'thesis-proposal', 'blueprint'];
+  var docs = ['paper', 'handbook', 'formalized', 'thesis-proposal', 'blueprint'];
   var want = location.search.slice(1).split('&')[0];
+  var series = [];
+  function pdf(name, q) { return '../' + name + '.pdf' + q; }
+  function target(name) {
+    if (name === 'article') return 'article-1';
+    if (docs.indexOf(name) >= 0) return name;
+    for (var i = 0; i < series.length; i++) if (name === 'article-' + series[i].n) return name;
+    return null;
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function render(q) {
+    var as = document.querySelectorAll('a[data-doc]');
+    for (var i = 0; i < as.length; i++) as[i].href = pdf(as[i].dataset.doc, q);
+    var ul = document.getElementById('series');
+    if (!series.length) { ul.innerHTML = '<li class="muted">No list available.</li>'; return; }
+    ul.innerHTML = series.map(function (a) {
+      var last = (a.versions || []).slice(-1)[0];
+      var state = a.status === 'posted'
+        ? 'posted' + (last ? ', version ' + last.v : '') + (a.ssrn ? ' · <a href="' + esc(a.ssrn) + '">SSRN</a>' : '')
+        : 'draft, not posted';
+      return '<li><a href="' + pdf('article-' + a.n, q) + '">Article ' + a.n + ': ' + esc(a.title) + '</a>' +
+             '<br><span class="muted">' + state + '</span></li>';
+    }).join('');
+  }
   function go(v) {
     var q = '?v=' + encodeURIComponent(v);
-    if (docs.indexOf(want) >= 0) { location.replace('../' + want + '.pdf' + q + location.hash); return; }
-    var as = document.querySelectorAll('a[data-doc]');
-    for (var i = 0; i < as.length; i++) as[i].href = '../' + as[i].dataset.doc + '.pdf' + q;
+    var t = target(want);
+    if (t) { location.replace(pdf(t, q) + location.hash); return; }
+    render(q);
   }
-  fetch('../version.txt?t=' + Date.now(), { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw r; return r.text(); })
-    .then(function (t) {
-      var v = t.trim();
+  function version() {
+    return fetch('../version.txt?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw r; return r.text(); })
+      .then(function (t) { return t.trim(); })
+      .catch(function () { return String(Date.now()); });
+  }
+  fetch('../series.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw r; return r.json(); })
+    .then(function (j) { series = j.articles || []; })
+    .catch(function () { series = []; })
+    .then(version)
+    .then(function (v) {
       go(v);
-      document.getElementById('ver').insertAdjacentText('beforeend', ' Version: commit ' + v.slice(0, 7) + '.');
-    })
-    .catch(function () { go(String(Date.now())); });
+      if (/^[0-9a-f]{40}$/.test(v)) document.getElementById('ver').insertAdjacentText('beforeend', ' Version: commit ' + v.slice(0, 7) + '.');
+    });
 })();
 </script>
 </body>

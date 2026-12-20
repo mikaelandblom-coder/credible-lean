@@ -1,5 +1,7 @@
 # Posting the journal article on SSRN
 
+**Posted (version 1, 2026-12-19); the file is frozen since 2026-12-20, see `README.md`.**
+
 **Decision (owner, 2026-12-14):** `paper/journal/article.tex` goes on SSRN first, as
 "Working paper, comments welcome"; arXiv later, after the owner's hand check of statement
 groups 5, 8, 10, 11, 12 (`paper/journal/PLAN.md` step 8, arXiv checklist `paper/ARXIV.md`).

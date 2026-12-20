@@ -275,6 +275,12 @@ and the blueprint; the others point to it. Don't restate across them.
 - PDF links (README, app, between documents) go through `/latest/?<name>`
   (`blueprint/latest/index.html`), which adds the deployed commit to the URL so
   no cache serves an old copy; handbook, paper, companion and proposal carry a version line.
+- **Article series** (`paper/journal/`, registry `series.json`, how-to `README.md`, plan
+  `SERIES.md`; owner, 2026-12-20): short self-contained articles, each posted on SSRN. A
+  **posted article is frozen**: don't edit `article.tex` (article 1) or any later posted
+  one; `scripts/journal_check.py` (CI) fails on a changed hash. A new version is deliberate
+  (`--refreeze`). The posted PDFs link to `concordance.md` on `main`: never move it. A new
+  episode: `scripts/journal_new.py`. Draft PDFs at `/latest/?article-<n>`.
 - **Blueprint** (`leanblueprint`): the proof ledger (statements, proofs,
   dependency graph, findings as remarks), a condensed §2 of the thesis. One
   file per chapter in `blueprint/src/chapters/` (`NN-topic.tex`, in reading
