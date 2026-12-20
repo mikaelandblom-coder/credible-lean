@@ -64,9 +64,11 @@ browser or viewer can show an old copy.</p>
   }
   function go(v) {
     var q = '?v=' + encodeURIComponent(v);
-    var t = target(want);
-    if (t) { location.replace(pdf(t, q) + location.hash); return; }
+    // Draw the list first: a phone that downloads the PDF instead of showing it
+    // stays on this page, which must then be complete, not "Loading the list…".
     render(q);
+    var t = target(want);
+    if (t) location.replace(pdf(t, q) + location.hash);
   }
   function version() {
     return fetch('../version.txt?t=' + Date.now(), { cache: 'no-store' })
