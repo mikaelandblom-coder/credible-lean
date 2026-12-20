@@ -2,6 +2,8 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-20: title: "what the cohort mean costs" replaces "what aggregation costs", to point back to article 1's object (the cohort means); series prefix unchanged. Article 1 (frozen) still calls this article "what aggregation costs" in its outlook sentence.
+
 - 2026-12-20: the +10 % middle-third loss of the size-aware rule (Section 5, after Proposition 5.5) is explained (Gemini review point B; S190, Finding 122): weak persistence of the 1988–90 company deviations; a drifting level moves the best factor to `ρz*`, which penalises raising a factor already close to it. The over-crediting of the largest companies is named as the same drift.
 - 2026-12-20: Neuhaus (2026), *The Benktander Golden Stairs*, read and cited: the one-cohort factor with volume times developed share (after Proposition 5.1), Benktander's factor and its iterations against the double shrinkage (after Proposition 5.2), a random pattern lowers the factor (after Proposition 5.4).
 
