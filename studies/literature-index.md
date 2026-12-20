@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-442 papers: 100 full text, 228 abstract only, 86 not read, 28 not stated; 117 in references.tex.
+444 papers: 102 full text, 228 abstract only, 86 not read, 28 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -60,6 +60,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Borman, Goodwin & Coble | 2013 | Accounting for short samples and heterogeneous experience in rating crop insurance | §10by | abstract only | no |
 | Boucher & Denuit | 2008 | Credibility premiums for the zero-inflated Poisson model and new hunger for bonus interpretation | §10aq | abstract only | no |
 | Bradley, Cressie & Shi | 2011 |  | §10br | abstract only | no |
+| Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
 | Braun | 2004 | The prediction error of the chain ladder method applied to correlated run-off triangles | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
 | Brehm | 2002 |  | §10bm | not read | no |
 | Brown | 1976 |  | §10h | abstract only | no |
@@ -381,6 +382,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Senneret, Malevergne & Abry | 2016 |  | §10br | abstract only | no |
 | Shao | 1993 | Linear model selection by cross-validation | §10ah | not read | no |
 | Shao | 1997 |  | §10ah | not read | no |
+| She & Wang | 2026 | KAPPA: Checking the Proofs in Statistics Papers with Lean 4 and Language Model Agents | §10ce | full text | no |
 | Shen & Wu | 2026 |  | §10ar | abstract only | no |
 | Shi and Frees | 2011 |  | §10au | abstract only | no |
 | Shi & Hartman | 2016 |  | §10bc | abstract only | no |
