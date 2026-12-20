@@ -1,0 +1,50 @@
+S189: price of a wrong noise exponent by size. J = 75 companies, n = 5 years, tau2 = 0.01, sizes lognormal quantiles (median 5, sd of log 1.6), k = N/tau2 = 0.6 at the median.
+
+==== World A pure power law, exponent 0.4 ====
+k = N/tau2 by tercile: 1.28 / 0.61 / 0.31;  best z: 0.46 / 0.62 / 0.76
+  fitted (normal noise, R = 2000): kappa-hat mean 0.401, sd 0.051 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.051)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -24.4 % / -10.1 % / -3.4 %;  per company -16.4 %;  size-weighted -6.8 %
+  fitted (gamma(2) noise, R = 2000): kappa-hat mean 0.399, sd 0.077 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.081)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -24.0 % / -10.3 % / -3.4 %;  per company -16.2 %;  size-weighted -6.9 %
+  exact (expected fit, known mean), exponent 1.000: excess over the best rule, % of its MSE, terciles 31.7 / 7.1 / 3.1 %;  per company 17.9 %, size-weighted 6.9 %;  second-order form: worst relative error 423 %
+  exact (expected fit, known mean), exponent 0.401: excess over the best rule, % of its MSE, terciles 0.0 / 0.0 / 0.0 %;  per company 0.0 %, size-weighted 0.0 %;  second-order form: worst relative error 0 %
+
+==== World B curved: exponent 0.34 below the median size, 1 above ====
+k = N/tau2 by tercile: 1.13 / 0.56 / 0.14;  best z: 0.48 / 0.65 / 0.88
+  fitted (normal noise, R = 2000): kappa-hat mean 0.670, sd 0.055 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.051)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -12.1 % / -0.2 % / -0.1 %;  per company -6.9 %;  size-weighted -0.8 %
+  fitted (gamma(2) noise, R = 2000): kappa-hat mean 0.672, sd 0.078 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.081)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -12.2 % / -0.4 % / -0.3 %;  per company -7.1 %;  size-weighted -0.9 %
+  exact (expected fit, known mean), exponent 1.000: excess over the best rule, % of its MSE, terciles 16.1 / 0.9 / 0.8 %;  per company 8.9 %, size-weighted 1.7 %;  second-order form: worst relative error 252 %
+  exact (expected fit, known mean), exponent 0.670: excess over the best rule, % of its MSE, terciles 2.5 / 1.6 / 0.3 %;  per company 1.9 %, size-weighted 1.0 %;  second-order form: worst relative error 62 %
+
+==== World C pure power law, exponent 0.9 ====
+k = N/tau2 by tercile: 4.01 / 0.64 / 0.16;  best z: 0.28 / 0.62 / 0.87
+  fitted (normal noise, R = 2000): kappa-hat mean 0.903, sd 0.051 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.051)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -0.5 % / -0.5 % / -0.0 %;  per company -0.4 %;  size-weighted -0.2 %
+  fitted (gamma(2) noise, R = 2000): kappa-hat mean 0.900, sd 0.074 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.081)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -0.8 % / -0.6 % / -0.1 %;  per company -0.7 %;  size-weighted -0.3 %
+  exact (expected fit, known mean), exponent 1.000: excess over the best rule, % of its MSE, terciles 0.5 / 0.0 / 0.2 %;  per company 0.3 %, size-weighted 0.2 %;  second-order form: worst relative error 44 %
+  exact (expected fit, known mean), exponent 0.903: excess over the best rule, % of its MSE, terciles 0.0 / 0.0 / 0.0 %;  per company 0.0 %, size-weighted 0.0 %;  second-order form: worst relative error 1 %
+
+==== World D pure power law, exponent 0.97 ====
+k = N/tau2 by tercile: 4.80 / 0.64 / 0.14;  best z: 0.26 / 0.62 / 0.88
+  fitted (normal noise, R = 2000): kappa-hat mean 0.970, sd 0.053 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.051)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large 0.2 % / -0.1 % / 0.0 %;  per company 0.1 %;  size-weighted 0.0 %
+  fitted (gamma(2) noise, R = 2000): kappa-hat mean 0.971, sd 0.074 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.081)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -0.0 % / -0.1 % / -0.0 %;  per company -0.1 %;  size-weighted -0.1 %
+  exact (expected fit, known mean), exponent 1.000: excess over the best rule, % of its MSE, terciles 0.0 / 0.0 / 0.0 %;  per company 0.0 %, size-weighted 0.0 %;  second-order form: worst relative error 12 %
+  exact (expected fit, known mean), exponent 0.970: excess over the best rule, % of its MSE, terciles 0.0 / 0.0 / 0.0 %;  per company 0.0 %, size-weighted 0.0 %;  second-order form: worst relative error 0 %
+
+==== World E company dispersion: 1/w within a company, c^-0.4 between companies; premiums vary over years (log sd 0.4) ====
+k = N/tau2 by tercile: 1.28 / 0.61 / 0.31;  best z: 0.46 / 0.62 / 0.76
+  fitted (normal noise, R = 2000): kappa-hat mean 0.421, sd 0.052 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.051)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -22.4 % / -7.5 % / -0.3 %;  per company -14.0 %;  size-weighted -4.0 %
+    R6 (w within, kB fitted: mean 0.400, sd 0.053) vs R1: terciles -23.9 % / -10.0 % / -3.6 %;  per company -16.1 %;  size-weighted -6.8 %
+  fitted (gamma(2) noise, R = 2000): kappa-hat mean 0.420, sd 0.074 (approximation sqrt((2+g2)/(J(n-1)s_l^2)) = 0.081)
+    R2 (fitted exponent) vs R1 (w) MSE of the level: terciles small / mid / large -22.3 % / -7.6 % / 0.0 %;  per company -13.9 %;  size-weighted -3.9 %
+    R6 (w within, kB fitted: mean 0.398, sd 0.074) vs R1: terciles -24.0 % / -10.1 % / -3.6 %;  per company -16.2 %;  size-weighted -7.1 %
+
+second-order form, world A with exponent 0.5 (truth 0.4): approx/exact over companies 0.991..1.349
+
+Part 3, world E, fixed rule (w^0.4 within, z = 0.5, known mean): Monte Carlo (40000 draws per company) against MSE* + (tau2 + N*)(z - z*)^2 + z^2 (N^v - N*): worst relative gap over 75 companies 2.07 %

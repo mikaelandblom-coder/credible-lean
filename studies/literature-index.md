@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-442 papers: 103 full text, 228 abstract only, 85 not read, 26 not stated; 117 in references.tex.
+445 papers: 104 full text, 230 abstract only, 85 not read, 26 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -114,6 +114,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
 | Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn | not read | no |
 | Denuit, Guillén & Purcaru | 2004 | Linear credibility models based on time series for claim counts | §10ao | abstract only | no |
+| Denuit, Hainaut & Trufin | 2019 |  | §10cf | abstract only | no |
 | DerSimonian & Laird | 1986 | Meta-analysis in clinical trials | §10ah | not read | no |
 | Dharamshi, Neufeld, Motwani, Gao, Witten & Bien | 2025 | Generalized data thinning using sufficient statistics | §10cc | abstract only | no |
 | Diaconis & Ylvisaker | 1979 | , Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate prior on the natural parameter is characterized by `E[E(X\|θ) \| X] = aX + b`. | §10ap, §10aq, §10bi | abstract only | yes |
@@ -239,6 +240,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Klugman | 1990 | Credibility for increased limits | §10bh | abstract only | no |
 | Klugman | 1992 | Bayesian Statistics in Actuarial Science: with Emphasis on Credibility | §10ab | not read | yes |
 | Koenker & Mizera | 2014 | Convex Optimization, Shape Constraints, Compound Decisions, and Empirical Bayes Rules | §10bq | abstract only | no |
+| Kou & Yang | 2015 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10cf | abstract only | no |
 | Kourtis, Dotsis & Markellos | 2011 | Parameter uncertainty in portfolio selection: shrinking the inverse covariance matrix | §10br | abstract only | no |
 | Kremer | 1982 | IBNR-claims and the two-way model of ANOVA | §10c | not stated | no |
 | Kremer | 1983 | A remark on parameter-estimation of autoregressive credibility-models | §10h | not read | no |
@@ -305,14 +307,14 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris | 1982 | Natural exponential families with quadratic variance functions | §10l | not read | no |
 | Morris | 1983 | Natural exponential families with quadratic variance functions: statistical theory | §10l | not read | no |
-| Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au | abstract only | yes |
+| Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au, §10cf | full text | yes |
 | Murphy | 1994 | Unbiased loss development factors | §10bk, §10bm | full text | yes |
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
 | Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r | not read | yes |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al | not read | no |
-| Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10bf | abstract only | yes |
+| Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10bf | abstract only | yes |
 | Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al | not read | yes |
 | Ohlsson & Johansson | 2010 | Non-Life Insurance Pricing with Generalized Linear Models | §10ag | not read | no |
 | Ong | 1995 | Biometrical Journal | §10as | abstract only | no |
@@ -389,6 +391,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Shiferaw & Galpin | 2016 | Area specific confidence intervals for a small area mean under the Fay-Herriot model | §10bt | abstract only | no |
 | Shumway & Stoffer | 1982 | An approach to time series smoothing and forecasting using the EM algorithm | §10h | abstract only | no |
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
+| Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
