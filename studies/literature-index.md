@@ -105,7 +105,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dass, Maiti, Ren & Sinha | 2012 |  | §10an | full text | no |
 | Datta, Day & Maiti | 1998 |  | §10bi | full text | no |
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
-| Datta & Lahiri | 2000 |  | §10o, §10bt | full text | no |
+| Datta & Lahiri | 2000 | A unified measure of uncertainty of estimated best linear unbiased predictors in small area estimation problems | §10o, §10bt | full text | no |
 | Datta, Ghosh, Steorts & Maples | 2011 |  | §10ac, §10ak | not read | yes |
 | Davidian & Carroll | 1986 |  | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
@@ -214,8 +214,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jewell | 1989 |  | §10ap | abstract only | no |
 | Jiang, Lahiri & Wan | 2002 | A unified jackknife theory for empirical best prediction with M-estimation | §4 | abstract only | yes |
 | Jiang & Zhang | 2009 |  | §10bq | abstract only | no |
-| Jiang, Nguyen & Rao | 2011 |  | §10o, §10p | abstract only | yes |
-| Jiang, Nguyen & Rao | 2015 | Survey Methodology | §10o | abstract only | no |
+| Jiang, Nguyen & Rao | 2011 | Best predictive small area estimation | §10o, §10p | abstract only | yes |
+| Jiang, Nguyen & Rao | 2015 | Observed best prediction via nested-error regression with potentially misspecified mean and variance | §10o | abstract only | no |
 | Johnson, N. L. | 1957 |  | §10as | abstract only | yes |
 | Johnson | 1967 |  | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
@@ -304,7 +304,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris | 1982 | Natural exponential families with quadratic variance functions | §10l | not read | no |
-| Morris | 1983 |  | §10l | not read | no |
+| Morris | 1983 | Natural exponential families with quadratic variance functions: statistical theory | §10l | not read | no |
 | Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au | abstract only | yes |
 | Murphy | 1994 |  | §10bk, §10bm | full text | yes |
 | Najafabadi | 2025 |  | §10bp | abstract only | no |
@@ -337,7 +337,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pinquet, Guillén & Bolancé | 2001 | Allowance for the age of claims in bonus-malus systems | §10c, §10h, §10bs | full text | no |
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
 | Poon | 2013 |  | §10q, §10q2, §10ai | full text | yes |
-| Poon & Lu | 2015 |  | §10q, §10s, §10ai, §10bi | full text | yes |
+| Poon & Lu | 2015 | A spatial cross-sectional credibility model with dependence among risks | §10q, §10s, §10ai, §10bi | full text | yes |
 | Porter, Wikle & Holan | 2014 |  | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | A credibility-based Erlang mixture model for pricing crop reinsurance | §10s, §10by | abstract only | no |
 | Portugal | 2023 |  | §10bd | abstract only | no |

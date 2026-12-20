@@ -1074,7 +1074,7 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   `κₙ₊₁ = (φ/w) V(μ) dκₙ/dμ` (Jørgensen 1997, *The Theory of Dispersion Models*). Morris (1982),
   *Natural exponential families with quadratic variance functions*, Ann. Stat. 10, finds exactly
   six families with `V = v₀ + v₁μ + v₂μ²`: normal, Poisson, gamma, binomial, negative binomial
-  and generalized hyperbolic secant. Their cumulants are polynomials in `μ`, and Morris (1983,
+  and generalized hyperbolic secant. Their cumulants are polynomials in `μ`, and Morris (1983, *Natural exponential families with quadratic variance functions: statistical theory*,
   Ann. Stat. 11) builds the moment theory from them. Tweedie `V = μᵖ` gives `κ₃ = (φ/w)² p μ^(2p−1)`,
   skewness `p √(φ/w) μ^(p/2−1)` (gamma: `2·CV`; Poisson: `1/√μ`), and `κₙ ∝ w^−(n−1)`, the
   `q = 2` scaling of §10k. Conjugate priors make linear credibility exact in these families
@@ -1233,8 +1233,8 @@ AI4SLT (arXiv 2602.02285), FormalSLT.
   variance-inflated Fay–Herriot for non-probability samples. Unconfirmed: "Double-robust SAE", JASA (2026 DOI).
 
 ### 10o. The variance-component estimator and the mean model (owner's pointers, 2026-11-24)
-- Datta & Lahiri (2000), "A unified measure of uncertainty of estimated best linear unbiased
-  predictors in small area estimation problems", *Statistica Sinica* 10, 613–627. *Read in full
+- Datta & Lahiri (2000, *A unified measure of uncertainty of estimated best linear unbiased
+  predictors in small area estimation problems*), *Statistica Sinica* 10, 613–627. *Read in full
   (PDF text) 2026-11-24.* General mixed linear **normal** model; ψ̂ by ML or REML.
   - MSE = g₁ + g₂ + g₃ + o(m⁻¹), the same for ML and REML (their (5)). The MSE estimator is
     `g₁(ψ̂) + g₂(ψ̂) + 2g₃(ψ̂) − b_ψ̂(ψ̂)·∇g₁(ψ̂)` (§5). REML's bias is o(m⁻¹), so the last term drops.
@@ -1254,13 +1254,13 @@ AI4SLT (arXiv 2602.02285), FormalSLT.
     *Tested 2026-11-30 (S100, `runs/fh-tau.js`):* better with few large cohorts (z ≥ 0.6), worse with many small
     ones and spread volumes (estimated vⱼ inside 1/(τ² + v̂ⱼ) push τ̂² up); eq. (39) stays the default, FH is
     `fitVC(data, { tau: 'fh' })`.
-- Jiang, Nguyen & Rao (2011), "Best predictive small area estimation", *JASA* 106(494), 732–745,
+- Jiang, Nguyen & Rao (2011, *Best predictive small area estimation*), *JASA* 106(494), 732–745,
   doi 10.1198/jasa.2011.tm10221. *Not read*: paywalled. The NSF PAR copy found
   (par.nsf.gov/servlets/purl/10095079) is a different paper (Sun, Jiang, Nguyen & Luan 2018, BLAP).
   From the abstract: estimate the fixed effects (our collective mean `μ̂`) and `A` by minimising an
   estimate of the MSPE itself (best predictive estimator, BPE), giving the observed best predictor
   (OBP). It beats the EBLUP when the mean model is misspecified and matches it with many areas when
-  the model is right. Follow-up: Jiang, Nguyen & Rao (2015), *Survey Methodology* 41(1), 37–55 (unit
+  the model is right. Follow-up: Jiang, Nguyen & Rao (2015, *Observed best prediction via nested-error regression with potentially misspecified mean and variance*), *Survey Methodology* 41(1), 37–55 (unit
   level, misspecified mean and variance).
   - **For us** (to verify against the full text): with `x = 1`, OBP replaces the GLS weights
     `bⱼ ∝ zⱼ` by weights that favour the regions whose prediction leans most on the mean (from memory:
@@ -1399,7 +1399,7 @@ ZCC17: 4), abstracts read for every credibility paper among them. Semantic Schol
 - Ebrahimzadeh et al. (2013), *Claim dependence with common effects in credibility models with error
   uniform dependence*, World Appl. Sci. J. 27(12), 1551–1560: `www.idosi.org/wasj/wasj27(12)13/5.pdf`.
 - Poon (2013), SFU MSc project, *Spatial cross-sectional credibility models with general dependence
-  structure among risks*: `summit.sfu.ca` etd7657 (the basis of Poon & Lu 2015 below).
+  structure among risks*: `summit.sfu.ca` etd7657 (the basis of Poon & Lu 2015, *A spatial cross-sectional credibility model with dependence among risks*, below).
 - (2019) JIMO, *Multidimensional balanced credibility model with time effect
   and two level random common effects* (DOI 10.3934/jimo.2019004) and (2020) *Quantile
   credibility models with common effects*, Risks 8(4) 100: open access (publisher sites not allowed).
@@ -1410,8 +1410,8 @@ ZCC17: 4), abstracts read for every credibility paper among them. Semantic Schol
   quantile versions 2019–2024, Yang & Wang 2022/2024 "correlation risk") all use a common effect
   shared by risks over **all** periods, plus dependence within one risk over time ("error uniform
   dependence", Chinese 2009 and WASJ 2013 abstracts: "uniform conditional dependence for claim
-  amounts for each individual risk"). Same picture as §8. **One candidate precedent:** Poon & Lu
-  (2015), *A spatial cross-sectional credibility model with dependence among risks*, NAAJ 19(4)
+  amounts for each individual risk"). Same picture as §8. **One candidate precedent:** Poon & Lu (2015),
+  *A spatial cross-sectional credibility model with dependence among risks*, NAAJ 19(4)
   (DOI 10.1080/10920277.2015.1063441), and Poon (2013): "a Bühlmann–Straub type credibility model
   with dependence structure among risk parameters **and conditional spatial cross-sectional
   dependence**", predictors by minimizing quadratic loss, nonparametric structural-parameter
