@@ -66,7 +66,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Brown | 1976 | Asymptotic behavior of MINQUE-type estimators of variance components | §10h | abstract only | no |
 | Brydon & Verrall | 2009 | Calendar year effects, claims inflation and the chain-ladder technique | §10be, §10bn | full text | no |
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | The mean square error of prediction in the chain ladder reserving method (Mack and Murphy revisited) | §10bk | full text | yes |
-| Butar & Lahiri | 2003 |  | §4 | abstract only | no |
+| Butar & Lahiri | 2003 | On measures of uncertainty of empirical Bayes small-area estimators | §4 | abstract only | no |
 | Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
 | Bühlmann & Gisler | 1997 | Credibility in the regression case revisited | §7, §7a, §10e | full text | no |
@@ -191,9 +191,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Harville | 1985 | Decomposition of prediction error | §10be, §10bj | full text | yes |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
 | Henderson | 1953 | Estimation of variance and covariance components | §10h | full text | no |
-| Henderson | 1963 |  | Bibliography | not stated | yes |
+| Henderson | 1963 | Selection index and expected genetic advance | Bibliography | not stated | yes |
 | Henderson | 1975 | Best linear unbiased estimation and prediction under a selection model | §3 | abstract only | yes |
-| Henderson et al. | 2020 |  | §10ao | full text | no |
+| Henderson et al. | 2020 | Improved small area estimation via compromise regression weights | §10ao | full text | no |
 | Hennig | 2010 | Methods for merging Gaussian mixture components | §10bq | abstract only | no |
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
 | Hewitt | 1971 | Credibility for severity | §7 | not stated | no |
@@ -338,7 +338,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pinquet | 2020 | Poisson models with dynamic random effects and nonnegative credibilities per period | §3, §10c, §10h, §10av, §10bs | full text | yes |
 | Poon | 2013 | Spatial cross-sectional credibility models with general dependence structure among risks | §10q, §10q2, §10ai | full text | yes |
 | Poon & Lu | 2015 | A spatial cross-sectional credibility model with dependence among risks | §10q, §10s, §10ai, §10bi | full text | yes |
-| Porter, Wikle & Holan | 2014 |  | §10br | abstract only | no |
+| Porter, Wikle & Holan | 2014 | Small area estimation via multivariate Fay–Herriot models with latent spatial dependence | §10br | abstract only | no |
 | Porth, Zhu & Tan | 2014 | A credibility-based Erlang mixture model for pricing crop reinsurance | §10s, §10by | abstract only | no |
 | Portugal | 2023 | Portfolio Claims Reserving with Univariate and Multivariate Generalized Link Ratios | §10bd | abstract only | no |
 | Prasad & Rao | 1990 | The estimation of the mean squared error of small-area estimators | §2, §4, §10bt | abstract only | yes |
