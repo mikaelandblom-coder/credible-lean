@@ -3572,7 +3572,13 @@ Searched first in the repo: Finding 69 (class noise `σ̄ⱼ²` per class: BS wi
   doi:10.1080/03461238.2019.1586757 (an ASTIN 2016 colloquium paper is its earlier version). One-year uncertainty of credibility-based
   reserving when claim development follows Bühlmann–Straub(-type) models; per ChatGPT also Hesselager–Witting models and CL, BF and
   Benktander as credibility estimators (not checked: abstract truncated). For us: cited in article 3 after Proposition 5.1.
-- Not verified: Neuhaus (2026), *The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving*, Scand.
-  Actuar. J. 2026(4), 392–411, doi:10.1080/03461238.2025.2536811 (given by ChatGPT; not in SciSpace; publisher host not on the allowlist).
-  Nearest prior art for BF/Benktander iteration; read before citing. Neuhaus (2023), *Consistent development patterns*, Scand. Actuar. J.
-  933–945: accident- vs contract-year patterns; not relevant to our results.
+- **Neuhaus (2026)**, *The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving*, Scand. Actuar. J.
+  2026(4), 392–411, doi:10.1080/03461238.2025.2536811 (open access; owner supplied the PDF, read in full 2026-12-20, not stored). One claim
+  cohort, prior rate `β` and pattern `π` known; predictor `z·b* + (1 − z)β` with `b*` the chain-ladder rate; under Bühlmann–Straub the best
+  factor is `ζ = pπλ/(pπλ + ϕ)` (eq. 8: volume times developed share, our Proposition 5.1 for one row). Benktander is `z = π`; Mack's
+  iterations `1 − (1 − π)^m`; also `(πδ) ∧ 1` and `πδ/(πδ + 1)`. Relative efficiency `ρ` (eq. 11) averaged over `(ζ, π)` with a weight:
+  Benktander is near the best parameter-free choice; more iterations add little. §7: a Hesselager–Witting random pattern gives smaller
+  optimal factors. §11: parameter error in `β` and the pattern, numerically. No correlation between years, no prior from other rows.
+  For us: cited in article 3 after Propositions 5.1, 5.2 and 5.4. Compare: its question (which `z` without `λ, ϕ`) is the fitting side of
+  our known-moment results (article 2). Neuhaus (2023), *Consistent development patterns*, Scand. Actuar. J. 933–945: accident- vs
+  contract-year patterns; not relevant to our results.

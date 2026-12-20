@@ -527,7 +527,8 @@ cell noise, not shared). The proposition needs a variance proportional to the pa
 effect beyond the row (no calendar effect); where a year effect exists, it is part of $R$ and needs its own fit.
 \emph{What is known and what is added.} For one accident year, weighting the claims reported so far by the developed share is
 classical credibility reserving: Hesselager and Witting (1988) give the credibility predictor of IBNR claims, with random delay
-probabilities, and Neuhaus (2019) studies credibility reserving when claim development follows a B\"uhlmann--Straub model.
+probabilities, and Neuhaus (2019) studies credibility reserving when claim development follows a B\"uhlmann--Straub model,
+whose factor for one cohort has the volume times the developed share (Neuhaus 2026, eq.~(8)).
 Proposition~\ref{prop:cl} states the compression for a whole portfolio: the ultimates lose nothing for every row covariance $R$,
 so correlated cohorts and a year effect they share can be priced on ultimates rather than on cells.
 
@@ -600,7 +601,9 @@ The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assume
 observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
 The proposition is about a second use of the ultimate, as data for a credibility step, and not about Bornhuetter--Ferguson as a
 reserve, which it leaves as it is. The step in the other direction, moving the Bornhuetter--Ferguson prior towards the data
-(Benktander's method, Mack 2000), is the subject of the next corollary.
+(Benktander's method, Mack 2000), is the subject of the next corollary. Benktander's factor on the chain-ladder rate is $p$, and
+Mack's iterations raise it towards $1$, as $1-(1-p)^m$; Neuhaus (2026) shows that $p$ is close to the best factor over a wide range of
+B\"uhlmann--Straub models when their moments are unknown. The double shrinkage moves the other way, down to $p$ times a credibility factor.
 
 \paragraph{Where Bornhuetter--Ferguson belongs.}
 Bornhuetter--Ferguson is the right form for a different target: a year's own ultimate loss ratio. Let
@@ -678,7 +681,7 @@ So a fitted noise correlation on immature data is partly pattern error: it is po
 exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance. Fitting the pattern on the very triangles being priced adds terms that depend
 on higher moments of the claims; we do not treat that case.
 Hesselager and Witting (1988) model random delay probabilities within one accident year: the fluctuations always lower the
-credibility of the claims reported so far, and large ones make it negative. Proposition~\ref{prop:pattern} is the same source of
+credibility of the claims reported so far, and large ones make it negative (Neuhaus 2026, Section~7). Proposition~\ref{prop:pattern} is the same source of
 uncertainty seen across cohorts: an error in the pattern that all cohorts share is a common shock in their noise.
 
 \paragraph{Company size in the noise.}
@@ -831,6 +834,7 @@ Issues of the repository named on the title page.
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \bib{Murphy, D. M. (1994). Unbiased loss development factors. \emph{Proc.\ Casualty Actuarial Society} 81, 154--222.}
 \bib{Neuhaus, W. (2019). One-year estimation uncertainty in some claim development models. \emph{Scand.\ Actuar.\ J.}, doi:10.1080/03461238.2019.1586757.}
+\bib{Neuhaus, W. (2026). The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving. \emph{Scand.\ Actuar.\ J.} 2026(4), 392--411.}
 \endgroup
 
 \end{document}

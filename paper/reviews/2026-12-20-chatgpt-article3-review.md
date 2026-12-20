@@ -36,6 +36,14 @@ reserving literature, and centre Corollary 3.2, Proposition 5.1 and Proposition 
    ultimate used as independent data shrinks twice", plus a sentence that the proposition leaves BF as a reserve alone.
    Concordance row renamed.
 
+4. **Neuhaus (2026)**, *The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving*,
+   Scand. Actuar. J. 2026(4), 392–411 (ChatGPT's second answer; first answer had conflated it with Neuhaus 2019). The owner
+   supplied the open-access PDF (not stored); read in full 2026-12-20. One cohort, known prior and pattern; the factor has
+   volume `pπ` (eq. 8); Benktander `z = π`, iterations `1 − (1 − π)^m`; parameter-free `z` judged by weighted relative
+   efficiency; §7: a random (Hesselager–Witting) pattern lowers the optimal factor. No correlated years, no prior from other
+   rows: Corollary 5.3 (any `R`) and Proposition 5.4 (shared pattern across cohorts) are not in it. **Applied:** cited after
+   Propositions 5.1, 5.2 and 5.4.
+
 ## B. Already in the draft (no action)
 
 - Isotalo and Puntanen (2006), Baksalary and Kala (1981): cited after Corollary 3.2.
@@ -46,10 +54,6 @@ reserving literature, and centre Corollary 3.2, Proposition 5.1 and Proposition 
 
 ## C. Not applied
 
-- **Neuhaus (2026), *The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving*,
-  Scand. Actuar. J. 2026(4), 392–411, doi:10.1080/03461238.2025.2536811** (ChatGPT's second answer): not found in SciSpace;
-  tandfonline, RePEc and Crossref are not on the Default allowlist. Read it (open access, per ChatGPT) before citing; it
-  is the nearest prior art for BF/Benktander iteration. ChatGPT's first answer had conflated it with Neuhaus (2019).
 - **Mack (2015)** on BF prediction error: the repo has Mack (2008), same topic; probably a wrong year. Not cited (BF as a
   reserve is outside the article).
 - **Frees (2003), Wen, Wu and Zhou (2009), Englund et al. (2008)** on correlated credibility in general: belong to article 1's
