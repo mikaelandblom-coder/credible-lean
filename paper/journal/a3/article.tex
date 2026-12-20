@@ -78,9 +78,20 @@ Written with an AI assistant under the author's direction (statement at the end)
 % ===========================================================================
 \section{Introduction}\label{sec:intro}
 
+\paragraph{An example.}
+The insurer of article~1's example prices travel insurance on a dozen payment cards. Its data hold each card's claims and
+cardholders month by month for three years, and the last accident year is only half reported. Before any credibility factor is
+computed, two routine steps have been taken: each card's months are collapsed to one loss cost per card, and the half-reported year
+is grossed up to an ultimate, by chain ladder or by Bornhuetter--Ferguson, and entered like the others. Neither step is free in general.
+A heavy-travel month hits every card, and when one card grows while another shrinks, the card means discard the information
+needed to cancel that shared noise: in two-card examples with crossing volumes the best rule on the means has $5\%$ to $16\%$ more error than the best
+rule on the months (Example~\ref{ex:table}). On Hachemeister's (1975) five states, whose volume shares hardly move, the price is at most
+$0.1\%$ (Example~\ref{ex:hach}). The half-reported year, entered as its chain-ladder ultimate with the noise of half its volume, loses nothing;
+entered as a Bornhuetter--Ferguson ultimate, it is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
+
 Article~1 of this series (Andblom 2026a) takes the covariance matrix $K$ of the cohorts' estimates as
 given and studies the blend of B\"uhlmann and Straub (1970), its best factor, its price against the best linear predictor,
-and balance. It leaves two questions that a practitioner meets before any blend is computed.
+and balance. The example raises two questions it leaves open, both met before any blend is computed.
 
 \paragraph{Question 1: which data does the predictor use?}
 The cohorts' estimates $\hmu_j$ are weighted means of their periods. The best predictor of a
@@ -135,7 +146,37 @@ article builds on article~1 and cites its results by number (``article~1, Lemma~
 states it, and it proves only what is new. Article~1 and its Lean concordance are open in the repository (see the references), so
 every inherited step can be checked there.
 
-\paragraph{Organization.}
+\paragraph{Related work.}
+Table~\ref{tab:novelty} sets each contribution against the closest work we know of.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+  \toprule
+  Work & What it has & What is added here \\
+  \midrule
+  Goldberger (1962); Baksalary and Kala (1981); Isotalo and Puntanen (2006) &
+  The BLUP under any covariance; when a linear transformation of the data keeps it (linear sufficiency) &
+  The exact price when it does not, for every compression; the test read on cohorts and periods, under both noise models \\
+  Hesselager and Witting (1988); Neuhaus (2019, 2026) &
+  Credibility for one accident year with claims weighted by the developed share &
+  Chain-ladder ultimates at volume $wp$ lose nothing for a whole portfolio, for any covariance of the rows \\
+  Mack (2000); H\"urlimann (2009) &
+  Credible reserve: a blend of chain ladder and Bornhuetter--Ferguson, independent prior &
+  The same form with the credibility estimate as prior, correlated with the year's level; the double shrinkage of a
+  Bornhuetter--Ferguson ultimate used as data \\
+  \bottomrule
+\end{tabular}
+\caption{The contributions against the closest prior work.}
+\label{tab:novelty}
+\end{table}
+
+\paragraph{Formalization.}
+Every theorem, proposition and corollary is also proved in Lean~4 with Mathlib; the declarations, and the few hand steps that are not
+in Lean, are listed in the concordance at
+\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a3/concordance.md}.
+
+\paragraph{Outline.}
 Section~\ref{sec:setting} fixes the setting and one lemma. Section~\ref{sec:cost} proves the price of a
 restricted rule and applies it to cohort means. Section~\ref{sec:reading} says how to read it. Section~\ref{sec:immature} treats
 immature years. Section~\ref{sec:conclusion} lists what is not settled.
@@ -515,11 +556,9 @@ the error are those of the full cell data. In the language of Section~\ref{sec:s
 for an immature row, from $\nu_u/w_u$ to $\nu_u/(w_up_u)$, by the amount $\nu_u(1 - p_u)/(w_up_u)$ (it is
 cell noise, not shared). The proposition needs a variance proportional to the pattern and cells that carry no
 effect beyond the row (no calendar effect); where a year effect exists, it is part of $R$ and needs its own fit.
-\emph{What is known and what is added.} For one accident year, weighting the claims reported so far by the developed share is
-classical credibility reserving: Hesselager and Witting (1988) give the credibility predictor of IBNR claims, with random delay
-probabilities, and Neuhaus (2019) studies credibility reserving when claim development follows a B\"uhlmann--Straub model,
-whose factor for one cohort has the volume times the developed share (Neuhaus 2026, eq.~(8)).
-Proposition~\ref{prop:cl} states the compression for a whole portfolio: the ultimates lose nothing for every row covariance $R$,
+For one accident year, weighting the claims reported so far by the developed share is classical credibility reserving
+(Table~\ref{tab:novelty}; the factor for one cohort has the volume times the developed share, Neuhaus 2026, eq.~(8)).
+Proposition~\ref{prop:cl} states the compression for a whole portfolio, for every row covariance $R$,
 so correlated cohorts and a year effect they share can be priced on ultimates rather than on cells.
 
 \paragraph{Treating young years as mature.}
@@ -681,11 +720,16 @@ uncertainty seen across cohorts: an error in the pattern that all cohorts share 
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
 
-Using less than all the data has an exact price, Theorem~\ref{thm:price}, for every compression, and for cohort means the price is
-zero or positive according to a test on one vector. What the noise model decides is whether proportional volumes, or uncorrelated cohorts, suffice for volume-weighted means:
-they do under fixed correlation and do not under a common shock; constant volumes suffice under both. An immature year enters a pricing predictor as its chain-ladder ultimate
-with noise at volume $w\,p$, without loss; the Bornhuetter--Ferguson form is the right predictor of the year's own ultimate, not
-an observation of its level.
+Using less than all the data has an exact price, Theorem~\ref{thm:price}, for every compression. The practical points are three.
+\begin{enumerate}
+  \item \emph{Check the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.
+    Under fixed correlation, uncorrelated cohorts or proportional volumes are also enough; under a common shock they are not. Where volume
+    shares cross or drift and the cohorts are strongly correlated, the price can be large; Theorem~\ref{thm:price}(iii) is the exact test.
+  \item \emph{Enter an immature year as its chain-ladder ultimate, with the noise of volume $w\,p$.} This loses nothing against all its cells;
+    entering it with the noise of a mature year has an exact price, and a Bornhuetter--Ferguson ultimate used as data is shrunk twice.
+  \item \emph{Use Bornhuetter--Ferguson for the year's own ultimate, with the credibility estimate as prior.} That is the best predictor of the
+    year's loss ratio, not an observation of its level.
+\end{enumerate}
 
 \paragraph{What is not settled.}
 \begin{itemize}
@@ -704,7 +748,7 @@ Article~2 of the series is planned to treat the estimators and the price of fitt
 \section*{Statement on the use of AI}
 % From paper/paper.tex, section 1.1 ("Who did what, and what was checked by hand"),
 % adapted to the article. The owner promises no hand check (owner, 2026-12-16; review
-% paper/reviews/2026-12-16-owner-article-review.md). Update the review bullet once this article has been reviewed.
+% paper/reviews/2026-12-16-owner-article-review.md).
 The author wrote the 2023 thesis this work starts from, and designed and
 directed what followed: which questions to ask, which results to aim for, and
 what to keep. The derivations, the Lean proofs and all of the text since the
@@ -720,13 +764,12 @@ different.
   \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number in the examples from the
     model or the data, check the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
     and Corollary~\ref{cor:bfult} on random instances.
-  \item \emph{AI review} by systems from other vendors read article~1 and found real errors there. Gemini (Google) read a draft of this
-    article on 20 December 2026: it recomputed the examples, found one inexact sentence and two missing links to the literature, now corrected.
-    ChatGPT (OpenAI) read it the same day and pointed to reserving literature on Section~\ref{sec:immature}, now cited. Google's Deep Review
-    read it the same day too: it found a garbled step in a proof, two summary sentences stronger than their theorems and several unclear
-    statements, now corrected.
+  \item \emph{AI review} by systems from other vendors (Gemini and Deep Review from Google; ChatGPT from OpenAI) read this
+    article and found real errors: a garbled step in a proof, summary sentences stronger than their theorems, and missing links
+    to the literature, all now corrected. They read the prose, not the Lean, share blind spots, and are not peer review.
 \end{itemize}
-No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
+An AI pass also compared the wording of each numbered result with its Lean statement; the differences it found are resolved
+and listed in the concordance. No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
 checked the proofs line by line. A reader who finds that a Lean statement and
 the article's wording differ is asked to tell the author, in the Discussions or
 Issues of the repository named on the title page.

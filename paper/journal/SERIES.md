@@ -24,6 +24,17 @@ is still to be done; the lines below are from the paper's section list and the e
 | 8 | Bühlmann–Straub credibility with correlated cohorts: company size belongs in the factor, not in the year weights | For uncorrelated companies and a known mean, the error of a rule with year weights `v` and factor `z` is the best error plus a factor price and a year-weight price (exact, any law with these moments), so size goes in `z` and the year weights stay proportional to volume; on CAS Schedule P one exponent on the premium wins for small and loses for large companies, and a drifting level moves the best factor to `ρz*` | Split out of article 3 (2026-12-20): its former Proposition 5.5 and CAS size paragraph; Finding 121, 122, S183–S190, `notes/size-exponent.md` | **Draft 2026-12-20** (`a8/article.tex`, 284 lines; statement and proof moved unchanged). Open: the lag-1 rescaled noise 0.19 against 0.44 is not explained by size alone (the share `p` cancels under `ν₀/(w^κ p)`); needs a study splitting both fits by company tercile. Not reviewed externally; number 8 is the next free one, renumber as you like |
 | 7 (candidate, owner to decide) | Bühlmann–Straub credibility with correlated cohorts: choosing the cohorts | Equal credibility is not grouping; merging two cohorts pays only when the true gap is small against the noise in the observed gap and the spread of levels (correlation makes merging harder); the best cohorts cut from many small units are intervals of the sorted levels for pooling and the blend with common noise, but not in general | §8.3 "Choosing the cohorts" (`sec:cohorts`; handbook `res:merge`, Finding 6) | Proposal only; answers a practitioner question (how to cut rating classes) and is nearly independent of 2–3. Needs: blueprint chapter 08-merging and 21-selection checked for Lean coverage of the interval result; whether it is one article or a section of article 4 |
 
+## Common structure (owner, 2026-12-20)
+
+Every article follows the frame of article 1, so the series reads as one framework: abstract with numbered
+claims; introduction with *An example* (a concrete portfolio case first, article 1's travel cards where it
+fits), the questions and the words error/cost/price, *Contributions*, *Related work* (a "Work / What it has /
+What is added here" table), *Formalization* (link to the article's concordance), *Outline*; numbered results
+with hand proofs; a *Conclusion* of numbered practical points plus *What is not settled*; the AI statement
+with three bullets (Lean, computation or simulation, AI review: who reviewed, what kind of error they found,
+their limits; no dated diary of reviews, the CHANGELOG keeps that). `TEMPLATE.tex` carries the skeleton.
+Article 3 aligned 2026-12-20; article 8 still to align.
+
 ## Lessons from feedback
 
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
