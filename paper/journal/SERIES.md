@@ -3,7 +3,7 @@
 Draft of 2026-12-14 (Default chat, for the owner to approve or reshape). Goal (owner): make the
 theory accessible to others, and keep credit. The paper (`paper/paper.tex`, Zenodo concept DOI
 10.5281/zenodo.24054631) is the complete, dated record; each article is a short, self-contained
-entry point to one claim, on arXiv, citing the paper for the rest. Cadence: one article per one to two months; each is cited by its SSRN DOI, the paper by its Zenodo DOI (`paper/journal/SSRN.md` §3b). Titles share the prefix "Bühlmann–Straub credibility with correlated cohorts:" (owner, 2026-12-15). Rules for every article: those
+entry point to one claim, on arXiv, citing the paper for the rest. Cadence: about one month between SSRN postings (owner, 2026-12-20); drafting is not paced by it: the whole series may be drafted in the repo ahead of time and polished (statement check, reviews, feedback lessons) until its posting date; each is cited by its SSRN DOI, the paper by its Zenodo DOI (`paper/journal/SSRN.md` §3b). Titles share the prefix "Bühlmann–Straub credibility with correlated cohorts:" (owner, 2026-12-15). Rules for every article: those
 of `paper/journal/PLAN.md` ("What the article is"): self-contained, journal voice, the paper's
 notation, hand proofs plus a Lean concordance, builds alone.
 
@@ -94,6 +94,10 @@ easily a reader can follow the proofs:
 
 1 now. Then 3 (it closes the most visible scope gap of 1, and half of it exists). Then 2 (the
 practitioner can't use 1 or 3 without fitting). 5 and 4 after; 6 only if the owner wants it.
+
+Posting vs drafting (owner, 2026-12-20): post about one a month, in the order above (article 1
+posted 2026-12-19, so the next around 2026-01-19). Drafts of all remaining articles may move ahead
+in parallel; the one due next gets the polishing first.
 
 ## A book?
 
