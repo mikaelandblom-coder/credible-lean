@@ -134,7 +134,7 @@ uses the common-shock form throughout.
     credibility estimate of its level as prior (Corollary~\ref{cor:bfult}); and a development pattern
     pooled over cohorts correlates their ultimates although no market shock exists
     (Proposition~\ref{prop:pattern}).
-  \item \emph{Company size in the noise.} With company noise $\sigma_j^2/w_{jt}$ and any $\sigma_j^2$, for instance growing with
+  \item \emph{Company size in the noise.} This is the same compression question for one company's years, asked where the noise level differs between companies; to isolate it, it drops cohort correlation and the unknown mean, which the rest keeps (Section~\ref{sec:immature}, last paragraph). With company noise $\sigma_j^2/w_{jt}$ and any $\sigma_j^2$, for instance growing with
     the company's size, a rule with year weights $v$ and factor $z$ has the best error plus a factor price and a year-weight price
     (Proposition~\ref{prop:size}); size belongs in $\sigma_j^2$, hence in $z$, while the year weights stay proportional to volume.
 \end{enumerate}
@@ -670,6 +670,16 @@ exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the
 on higher moments of the claims; we do not treat that case.
 
 \paragraph{Company size in the noise.}
+\emph{Why this belongs here, and what it drops.} The results above ask what is lost when a company's cells are compressed (to cohort
+means, to a chain-ladder ultimate); this paragraph asks the same of the compression to a \emph{year-weighted mean} $\bar X^v_j$ of one company's years. Its
+year-weight price is the quadratic form of Theorem~\ref{thm:price}(ii) for that compression (Lemma~\ref{lem:invvar} is its
+one-company, uncorrelated form: $N^v_j-N^*_j=\sum_t(d_t-a_t)^2s_t^2$), and the volume-proportional weights of Proposition~\ref{prop:cl} are its minimizer. What is new is the
+other term, the factor price, and the question the CAS triangle asks: the noise level $\sigma_j^2$ differs between companies, so the factor,
+not the weights, must carry it. The year-weight price is Theorem~\ref{thm:price}'s; the factor price is the new part. To isolate that, the proposition drops two assumptions of the earlier results, deliberately: companies are uncorrelated ($R=\tau^2I$, where (M2)
+and (S) agree) and the overall mean $\mu$ is known. With correlated companies the cells of one company are no longer sufficient for it and the split into a
+factor and a year-weight price is not written out; with $\mu$ estimated the proposition gains terms of order $1/J$ (see the end of this paragraph). It is a
+one-company statement in the framework of Sections~\ref{sec:setting}--\ref{sec:cost}, not a separate model, and it does not claim the compression result for correlated companies.
+
 The volume rule gives a row of volume $w$ the noise $\nu/w$, with one $\nu$ for every company. On the triangle above this fails between
 companies. Fitted as $\nu_0/(w^\kappa p)$, the exponent is $\hat\kappa=0.34$ (95\% company-bootstrap interval $0.26$--$0.43$): the noise of
 an ultimate falls only like $w^{0.34}$. With that fit taken as true, the prices of the triangle paragraph barely move (dropping the latest

@@ -31,7 +31,7 @@ but about a third of the review is advice on journals and packaging.
 
 ## B. Not applied
 
-- **Split out or bridge §5.5** (structure: it drops correlation and the unknown mean). Owner's decision.
+- **Split out or bridge §5.5**: bridged, not split (2026-12-20; see `paper/journal/a3/CHANGELOG.md`). A lead-in and contribution 4 say it is the compression question for one company, with correlation and the unknown mean dropped to isolate the factor price.
 - **A simulation with estimated moments.** Belongs to article 2 (estimation) and the article's own
   "What is not settled".
 - **Explain the +10 % middle-third loss** (three-year split). Needs a study; not done here.
