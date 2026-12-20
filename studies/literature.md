@@ -68,9 +68,9 @@ G6 (forecasting next year) would move us to their setting.
 
 ## 2. Plug-in parameters in BLUP (small-area estimation)
 Credibility is a BLUP; with estimated variances it is an EBLUP.
-- Kackar & Harville (1984): MSE of the EBLUP = MSE of the BLUP + a term from estimating the
+- Kackar & Harville (1984) *Approximations for standard errors of estimators of fixed and random effects in mixed linear models*: MSE of the EBLUP = MSE of the BLUP + a term from estimating the
   variance parameters. Prasad & Rao (1990): second-order approximation (the `g₃` term, from
-  the covariance of the variance estimates); Das, Jiang & Rao (2004), Ann. Stat. (arXiv
+  the covariance of the variance estimates); Das, Jiang & Rao (2004) *Mean squared error of empirical predictor*, Ann. Stat. (arXiv
   math/0406455), general version. That is "the price of estimation" (fit − floor) in formulas.
 - Fay–Herriot with correlated sampling errors (Statistics Canada LFS work, Verret & Walker 2025):
   estimated covariances are smoothed / restricted to a working structure before use.
@@ -1121,7 +1121,7 @@ Checked to exist; read from abstracts and listings only, not the full texts.
   Neither volume nor years move it. In law (a) (`Cumulants.bsPrice_of_balanced_cumulants`) its term
   `γL z²/J` has the same order `1/J` as the normal part `2/(J − 1)`, so it never becomes negligible
   relative to it. The noise term `γN z²/(JT)` is smaller by `1/T` even at fixed `γN`.
-- Lahiri & Rao (1995), "Robust estimation of mean squared error of small area estimators",
+- Lahiri & Rao (1995) *Robust estimation of mean squared error of small area estimators*,
   *JASA* 90(430), 758–766 (doi 10.1080/01621459.1995.10476570): the Prasad–Rao MSE estimator of
   the EBLUP (Fay–Herriot model) is robust to non-normal area (random) effects; the sampling errors
   are kept normal. Checked from abstracts only (the exact moment conditions, finite eighth moments
