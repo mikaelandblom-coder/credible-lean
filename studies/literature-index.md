@@ -100,7 +100,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Côté-Genest-Abdallah | 2016 |  | §10au | abstract only | no |
 | Dannenburg | 1995 | Crossed classification credibility models | §8, §10t | abstract only | no |
 | Dannenburg, Kaas & Goovaerts | 1996 | Practical actuarial credibility models | §5, §8, §10ab | abstract only | yes |
-| Das, Jiang & Rao | 2004 |  | §2, §4, §7b, §10bg | abstract only | yes |
+| Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg | abstract only | yes |
 | Dass, Maiti, Ren & Sinha | 2012 |  | §10an | full text | no |
 | Datta, Day & Maiti | 1998 |  | §10bi | full text | no |
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
@@ -223,7 +223,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | On the eigenvalues of certain Hermitian forms | §6 | not stated | no |
 | Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4 | abstract only | yes |
-| Kackar & Harville | 1984 |  | §2, §4 | abstract only | yes |
+| Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4 | abstract only | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Karimnezhad & Parsian | 2014 |  | §10bu | abstract only | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
@@ -245,7 +245,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kuang, Nielsen & Nielsen | 2011 |  | §10be | full text | no |
 | Kudryavtsev | 2010 | Credibility and other shrinkage estimators | §10ao | abstract only | no |
 | Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an | full text | yes |
-| Lahiri & Rao | 1995 |  | §10m, §10n | abstract only | yes |
+| Lahiri & Rao | 1995 | Robust estimation of mean squared error of small area estimators | §10m, §10n | abstract only | yes |
 | Lahiri & Salvati | 2023 |  | §10p | not stated | no |
 | Lam, Yao & Bathia | 2011 |  | §10h | abstract only | no |
 | Lamm-Tennant, Starks & Stokes | 1992 |  | §10bc | abstract only | no |

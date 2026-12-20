@@ -308,8 +308,9 @@ finished items move to `studies/PLAN-done.md`.
 ## Literature and upstream
 - Look up before asking (owner, 2026-12-20): before asking the owner for a reference, or
   saying the repo has nothing on a topic, run `python3 scripts/lit_refs.py --find <words>`
-  (authors, title words or topic; all words must match) and, if that is empty, grep
-  `studies/weekly/` and `FINDINGS.md`. The owner remembers papers by topic or title, not number.
+  (authors, title words or topic; all words must match). It searches `literature.md`, the
+  weekly digests (candidates not yet used) and `FINDINGS.md`. The owner remembers papers by
+  topic or title, not number.
 - Writing an entry in `studies/literature.md`: cite as `**Authors (year)**, *Title*, venue/arXiv id`
   (the index takes the title from the italics right after the year), add a "For us:" line
   (used, compare, or not used, and why), and put the new section in the topic map at the top;

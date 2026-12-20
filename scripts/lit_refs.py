@@ -8,7 +8,8 @@
     python3 scripts/lit_refs.py --check    # CI: fail if that file is out of date, a section
                                            # number repeats, or a section is not in the topic map
     python3 scripts/lit_refs.py --find tweedie common shock
-                                           # papers whose authors, title or notes hold all words
+                                           # papers whose authors, title or notes hold all words,
+                                           # then matching items of the weekly digests and FINDINGS.md
 
 Heuristic and informational (not a CI check, except --check): literature.md is prose, so a
 citation is any "Surname (year)" / "A, B & C (year)" / "Surname et al. (year)".
@@ -46,6 +47,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LIT = ROOT / "studies" / "literature.md"
 REFS = ROOT / "paper" / "references.tex"
 INDEX = ROOT / "studies" / "literature-index.md"
+FINDINGS = ROOT / "FINDINGS.md"
+DIGESTS = ROOT / "studies" / "weekly"
 
 NAME = re.compile(r"^[A-ZÄÖÜÅÉ][\w'’\-–äöüåéèíóúñç]+$")
 SKIP = {"Finding", "Findings", "Section", "Step", "Steps", "Study", "Table", "Handbook",
@@ -359,6 +362,42 @@ def structure_errors():
     return errs
 
 
+def items(path):
+    """[(line number, text)] of a Markdown file's top-level items: a line that starts at
+    column 0 plus the indented lines under it (a numbered digest pick, a Finding, a table row)."""
+    out, cur, start = [], [], 0
+    for i, line in enumerate(path.read_text().splitlines()):
+        if line.strip() and not line[0].isspace():
+            if cur:
+                out.append((start, " ".join(cur)))
+            cur, start = [line.strip()], i + 1
+        elif line.strip() and cur:
+            cur.append(line.strip())
+        elif not line.strip() and cur:
+            out.append((start, " ".join(cur)))
+            cur = []
+    if cur:
+        out.append((start, " ".join(cur)))
+    return out
+
+
+def find_in(paths, terms, label, limit=10):
+    hits = []
+    for path in paths:
+        for ln, text in items(path):
+            low = text.casefold()
+            if all(t in low for t in terms):
+                hits.append((-sum(low.count(t) for t in terms), str(path.relative_to(ROOT)), ln, text))
+    hits.sort(key=lambda h: (h[0], h[1], h[2]))
+    if hits:
+        print(f"\n{label}:")
+        for _, f, ln, text in hits[:limit]:
+            print(f"  {f}:{ln}: {text[:160]}")
+        if len(hits) > limit:
+            print(f"  ... {len(hits) - limit} more; add a word to narrow")
+    return bool(hits)
+
+
 def find(terms):
     """Papers and sections whose text holds every term (case-insensitive)."""
     terms = [t.casefold() for t in terms]
@@ -380,9 +419,11 @@ def find(terms):
         print("\nsections whose heading matches:")
         for ln, h in secs:
             print(f"  l.{ln}: {h[:150]}")
-    if not hits and not secs:
-        print("nothing found; try fewer or shorter words, then grep studies/literature.md, FINDINGS.md "
-              "and studies/weekly/")
+    digests = sorted(p for p in DIGESTS.glob("*.md") if p.name != "SCAN.md")
+    more = find_in(digests, terms, "weekly digests (candidates; in literature.md only once used)")
+    more |= find_in([FINDINGS], terms, "FINDINGS.md")
+    if not hits and not secs and not more:
+        print("nothing found; try fewer or shorter words, or grep studies/literature.md")
 
 
 def main():
