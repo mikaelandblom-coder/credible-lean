@@ -12,8 +12,9 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   (Claude Opus, 2026-12-20; the owner skips the hand check, as for article 1): every Lean statement below is the
   article's claim or a more general form of it (a general design matrix `X` in place of the common mean `1`; no
   full-rank or sum-to-one hypothesis on `A` in Theorem 3.1(i)–(ii); claims instead of loss ratios in Section 5).
-  Differences: Corollary 3.2(a) is in Lean as the sufficient direction for the predictor (`hσ`: σᵢₜσⱼₛ = σᵢₛσⱼₜ when
-  ρᵢⱼ ≠ 0); the "if and only if" for `K̄A` is hand algebra. Proposition 5.4: Lean has the covariance identity under the
+  Differences: Corollary 3.2 is an "if and only if" for every target, in Lean for the cohort means
+  (`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`) and for both models; the remark's one-target counterexample (Finding 120)
+  is a numerical check, not in Lean. Proposition 5.4: Lean has the covariance identity under the
   independence the article assumes; the sign (`> 0`) is a hand remark.
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
   `article3-numbers.out.txt`, log entry S179), and the items marked *hand algebra* below.
@@ -32,9 +33,9 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 |--------|------|
 | Theorem 3.1 (i) error from the compressed moments | `Core.predMse_mulVec` |
 | Theorem 3.1 (ii) exact price | `Core.predMse_aggregate_eq_blup_add`; cohort means under (M2): `Model.predMse_cohortMeans_eq_cells_add` |
-| Theorem 3.1 (iii) exact test for one target | `Core.blup_cells_eq_cohortAgg_mulVec_iff` (any `K̄ ≻ 0`, any cohort weights summing to one; from the general `Core.blup_eq_mulVec_blup_aggregate_iff`: `d* = Ac*` iff `K̄Ac*` lies in the range of the cohort indicator); as a price under (M2): `Model.predMse_blupWeight_eq_cells_iff` |
-| Corollary 3.2 (free aggregation) | `Core.blup_cells_eq_cohortAgg_mulVec` (cohort means; from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`: any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
-| Corollary 3.2 (b) common shock | `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
+| Theorem 3.1 (iii) exact test for one target | Lean, `Core.blup_cells_eq_cohortAgg_mulVec_iff` (any `K̄ ≻ 0`, any cohort weights summing to one; from the general `Core.blup_eq_mulVec_blup_aggregate_iff`: `d* = Ac*` iff `K̄Ac*` lies in the range of the cohort indicator); as a price under (M2): `Model.predMse_blupWeight_eq_cells_iff` |
+| Corollary 3.2 (free aggregation, iff for every target) | `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff` (any `K̄ ≻ 0`; the "if" part is `Core.blup_cells_eq_cohortAgg_mulVec`, from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the "only if" part is `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`, `Core/CohortMeans.lean`); (a) under (M2): `Model.cellCov_mul_aggMat_const_iff` (the "if and only if" for `K̄A`), `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`, `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
+| Corollary 3.2 (b) common shock | Lean: `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (the predictor), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
@@ -76,5 +77,5 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
-Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20; the shock-model condition is Finding 119.
+Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20; the shock-model condition is Finding 119, the converse of Corollary 3.2 is Finding 120.
 Open follow-up: the corrected summary of Finding 92 (`paper/outline.md` Pending).

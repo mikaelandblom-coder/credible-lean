@@ -268,13 +268,13 @@ every period. When the compression is exactly a rule of article~1 (a blend, the 
 of using the means rather than the cells.
 
 \begin{corollary}[When cohort means are free]\label{cor:free}
-  If $\Kc A$ is constant over each cohort's periods, that is $(\Kc A)_{(i,s),j}=(\Kc A)_{(i,t),j}$ for all $i,j,s,t$, then
-  for every target level $\mu_k$ the best rule on the cohort means is the best rule on the cells, $Ac^*=d^*$, with the same error.
+  The best rule on the cohort means is the best rule on the cells, $Ac^*=d^*$, with the same error, for every target level $\mu_k$,
+  if and only if $\Kc A$ is constant over each cohort's periods, that is $(\Kc A)_{(i,s),j}=(\Kc A)_{(i,t),j}$ for all $i,j,s,t$.
   \begin{enumerate}
-    \item[(a)] \emph{Model (M2), inverse-variance weights.} $\Kc A$ is constant over periods if and only if, for
+    \item[(a)] \emph{Model (M2), inverse-variance weights.} The cohort means are lossless for every target if and only if, for
       every pair $i\ne j$ with $\rho_{ij}\ne0$, the ratio $\sigma_{it}/\sigma_{jt}$ does not depend on $t$. This holds when the cohorts are
       uncorrelated ($\rho_{ij}=0$), and when volumes are proportional, $w_{jt}=u_jp_t$ (then $\sigma_{it}/\sigma_{jt}=\sqrt{u_j/u_i}$).
-    \item[(b)] \emph{Model (S), any weights.} $\Kc A$ is constant over periods if and only if, for every cohort $j$, the weighted
+    \item[(b)] \emph{Model (S), any weights.} The cohort means are lossless for every target if and only if, for every cohort $j$, the weighted
       cell variance $a_{jt}\bigl(C_{jj}+\sigma^2/w_{jt}\bigr)$ does not depend on $t$, and, for every $j$ with $C_{ij}\ne0$ for some $i\ne j$,
       the weight $a_{jt}$ does not depend on $t$. In particular it holds when each cohort's volume is constant over time and $a_{jt}=1/T$,
       or when the cohorts' shocks are uncorrelated and the weights are inverse-variance. With volume shares
@@ -283,7 +283,14 @@ of using the means rather than the cells.
   \end{enumerate}
 \end{corollary}
 \begin{proof}
-  If $\Kc A$ is constant over periods, so is $\Kc Ac^*$, and Theorem~\ref{thm:price}(iii) gives the price zero; the targets are arbitrary.
+  \emph{If.} If $\Kc A$ is constant over periods, so is $\Kc Ac^*$, and Theorem~\ref{thm:price}(iii) gives the price zero; the targets are arbitrary.
+  \emph{Only if.} Suppose the price is zero for target $\mu_k$. The first-order condition of the cell predictor then says that $\Kc Ac^*_k$
+  is the cohort indicator applied to a vector of one number per cohort, namely $\tau^2$ on cohort $k$ plus a multiplier for unbiasedness; applying
+  $A^{\top}$, which turns a cohort's periods into their weighted mean, shows that this vector is $(A^{\top}\Kc A)c^*_k$. So
+  $\Kc A-B(A^{\top}\Kc A)$, with $B$ the cohort indicator, kills the best cohort-mean weights $c^*_k$ of every target. These vectors span all cohorts:
+  the $m$ unbiasedness constraints, each weight vector summing to one, add up to a nonzero multiple of $\mathbf 1^{\top}(A^{\top}\Kc A)^{-1}\mathbf 1$,
+  so $(A^{\top}\Kc A)^{-1}\mathbf 1$ is in their span, and then so is every $(A^{\top}\Kc A)^{-1}e_k$. A matrix that kills a spanning set is zero, so
+  $\Kc A=B(A^{\top}\Kc A)$, which is constant over each cohort's periods. For the two models, the entries are computed below.
   For the two models, compute the entries: $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
   contributes $\tau^2\delta_{ij}\sum_ta_{jt}=\tau^2\delta_{ij}$, the same in every period; the noise contributes only through $t=s$, because the noise is
   uncorrelated across periods.
@@ -305,8 +312,10 @@ of using the means rather than the cells.
   in Example~\ref{ex:table}, row~3, the cell predictor does beat the cohort means under (S) and not under (M2). The same holds for
   uncorrelated cohorts that carry an own shock $C_{jj}>0$: with volume-weighted means and changing volumes they lose under (S)
   (in row~1 with $C=0.3\,I$, $3.99\%$). Constant volumes are lossless under both (row~4). The
-  conditions of Corollary~\ref{cor:free} are sufficient; we do not claim that they are necessary for every target, and
-  Theorem~\ref{thm:price}(iii) is the exact test for a given target.
+  conditions of Corollary~\ref{cor:free} are necessary for every target, but not for one: with noise correlated across periods inside a cohort,
+  two cohorts of two periods can have a flat $\Kc Ac^*$ for one target and not for the other (a four-cell example with exact rational covariance exists),
+  and Theorem~\ref{thm:price}(iii) is the exact test for a given target. Under (M2) with two correlated cohorts one target is already enough
+  to force the condition.
 \end{remark}
 
 \begin{example}[What the price is in numbers]\label{ex:table}
@@ -605,8 +614,9 @@ an observation of its level.
 \begin{itemize}
   \item \emph{Fitted moments.} Every price here uses true moments on both sides. Whether the cell rule keeps its advantage
     after fitting the cell covariance, and whether chain-ladder ultimates with fitted patterns keep the volume rule $wp$, is not covered (Proposition~\ref{prop:pattern} is one piece).
-  \item \emph{Necessity.} Corollary~\ref{cor:free} gives sufficient conditions, and Theorem~\ref{thm:price}(iii) an exact test for a given target; that
-    the conditions of the corollary are also necessary for every target is not proved.
+  \item \emph{Necessity for one target.} Corollary~\ref{cor:free} is an equivalence for every target at once: its conditions are necessary as well as sufficient.
+    For a single target they are not necessary in general (noise correlated across periods inside a cohort gives a counterexample), and Theorem~\ref{thm:price}(iii) is the exact test.
+    Whether fewer than $m$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
   \item \emph{Reserving.} Standard errors of ultimates, and the use of a fitted market factor in the pricing predictor, are not treated. A year effect
     must be in $R$ and fitted; Proposition~\ref{prop:cl} assumes cells that carry no effect beyond the row.
   \item \emph{Noise model for immature years.} Section~\ref{sec:immature} uses the common-shock form; with noise whose covariance between rows falls with volume
