@@ -696,7 +696,9 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \begin{caveat}
   Aggregates $c^\top(A^\top x)$ (annual totals, recency weighting of own years) lose exactly $(Ac - d^*)^\top K(Ac - d^*)$; an unneeded design column costs $(d_2^* - d_1^*)^\top K(d_2^* - d_1^*)$.
   The cohort means of the thesis lose nothing against all $J\cdot T$ cells when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs (proportional volumes, or $\rho_{ij} = 0$); otherwise price the loss above, and $\bar K \succ 0$ needs $\rho \succ 0$ (Finding 92).
+  Under a common shock they are lossless iff $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is flat in $t$ (and $a_{jt}$ flat if cohort $j$ shares a shock): proportional volumes are not enough (Finding 119).
 \end{caveat}
+\lean{Credibility.Shock.cellCov_mul_cohortAgg_const_iff}
 \lean{Credibility.Core.Target.knownMeanPred_mse_le_of_normal}
 \lean{Credibility.Core.predMse_blup_le_aggregate}
 \lean{Credibility.Core.predMse_aggregate_eq_blup_add}
@@ -3401,6 +3403,11 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.BlendMoments.bestZ_clientMarket_lt_one}
   \lean{Credibility.BlendMoments.bestZ_reanchor}
   \lean{Credibility.BlendMoments.bestZ_reanchor_clientMarket_mem}
+  \item[{119. Under a common shock cohort means are lossless only when each cohort's weighted cell variance is flat in time.}] With cell covariance $\delta_{st}(C_{ij} + \delta_{ij}s_j^2/w_{jt}) + \tau^2\delta_{ij}$ and cohort weights $a_{jt}$, the means lose nothing iff every $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is constant in $t$ and $a_{jt}$ is constant in $t$ whenever $C_{ij} \ne 0$ for some $i \ne j$. Volume shares $a_{jt} = w_{jt}/w_{j\ast}$ give $(C_{jj}w_{jt} + s_j^2)/w_{j\ast}$, flat only for constant volumes once $C_{jj} > 0$: proportional volumes, lossless under fixed correlation (Finding 92), are not (volumes $(1,2;2,4)$ cost $2.0$--$3.9\%$ of the cell MSE, S179).
+  \lean{Credibility.Shock.cellCov_mul_cohortAgg_apply}
+  \lean{Credibility.Shock.cellCov_mul_cohortAgg_const_iff}
+  \lean{Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight}
+  \lean{Credibility.Shock.predMse_blupWeight_eq_cells}
   \item[{121. Size belongs in $z$, not in the within-company weights.}] With noise $\sigma_j^2/w_{jt}$ (any given $\sigma_j^2$), a rule with year weights $v$ and factor $z$ errs by the best error plus $(\tau^2 + N^\ast)(z - z^\ast)^2 + z^2(N^v - N^\ast)$, and $N^v \ge N^\ast$ with equality iff $v \propto w$ (Result~\ref{res:sizeInZ}).
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV}
