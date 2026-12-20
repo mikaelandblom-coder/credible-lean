@@ -318,6 +318,22 @@ estimate.
   form of Lemma~\ref{lem:errVar_eq} with gap $\operatorname{Var}(\hat U - \mu) = \tau^2 + v$.
 \end{proof}
 
+\begin{theorem}[The recoded BF ultimate costs nothing]\label{thm:bf_recode}
+  \lean{Credibility.Benktander.bfLevelPrior, Credibility.Benktander.errVar_bfLevelPrior,
+        Credibility.Benktander.bestZ_bfLevelPrior, Credibility.Benktander.errVar_bfLevelPrior_best}
+  \leanok
+  \uses{thm:bf_twice}
+  With the moments of $\hat U^{BF} = p\hat U + (1-p)\mu$ carried along ($\Var\hat U^{BF} = p^2(\tau^2+v)$,
+  $\cov(\hat U^{BF},\mu_j) = p\tau^2$) and $p \ne 0$, the blend of $\hat U^{BF}$ with factor $z$ is the blend of
+  $\hat U$ with factor $pz$ and has its error; the best factor on $\hat U^{BF}$ is $z^*/p$, so the best
+  predictor and its error are those of $\hat U$. (Proposition~5.2(iii) of article~3.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:bf_twice}
+  Both are polynomial identities in the moments: expand the error of a blend.
+\end{proof}
+
 \begin{theorem}[Finding 89: chain-ladder loss ratios enter with volume $wp$]\label{thm:cl_volume_rule}
   \lean{Credibility.UltimatesPricing.cellCov, Credibility.UltimatesPricing.ratioCov,
         Credibility.UltimatesPricing.cellCov_apply, Credibility.UltimatesPricing.devShare_pos,

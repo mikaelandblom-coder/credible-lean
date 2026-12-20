@@ -296,5 +296,38 @@ theorem errVar_bfObsWeight {p τ2 v : ℝ} (h : τ2 + v ≠ 0) :
   rw [(levelPrior τ2 v).errVar_eq (by rw [gap_levelPrior]; exact h), gap_levelPrior]
   ring
 
+
+/-- The moments of the blend `z Û^BF + (1 - z) μ` as an estimator of `μⱼ`, with the moments of
+`Û^BF = p Û + (1 - p) μ` *carried along*: `Var Û^BF = p²(τ² + v)`, `Cov(Û^BF, μⱼ) = p τ²`. -/
+def bfLevelPrior (p τ2 v : ℝ) : BlendMoments where
+  varCohort := p ^ 2 * (τ2 + v)
+  varPortfolio := 0
+  varTarget := τ2
+  covEst := 0
+  covCohortTarget := p * τ2
+  covPortfolioTarget := 0
+
+/-- **The recode costs nothing** (article 3, Prop 5.2(iii)): the blend of `Û^BF` with factor `z`
+is the blend of `Û` with factor `p z`, so it has that error. -/
+theorem errVar_bfLevelPrior (p τ2 v z : ℝ) :
+    (bfLevelPrior p τ2 v).errVar z = (levelPrior τ2 v).errVar (p * z) := by
+  simp only [BlendMoments.errVar, bfLevelPrior, levelPrior]
+  ring
+
+/-- …and the best factor on `Û^BF` is `z*/p`, so the best predictor is the same one
+(`p · bestZ' = z*`; for `p ≠ 0`, `p²(τ² + v) ≠ 0`). -/
+theorem bestZ_bfLevelPrior {p τ2 v : ℝ} (hp : p ≠ 0) (h : τ2 + v ≠ 0) :
+    p * (bfLevelPrior p τ2 v).bestZ = (levelPrior τ2 v).bestZ := by
+  rw [bestZ_levelPrior h]
+  simp only [BlendMoments.bestZ, BlendMoments.gap, bfLevelPrior]
+  field_simp
+  ring
+
+/-- The best error is unchanged: `errVar'(z*/p) = errVar(z*)`. -/
+theorem errVar_bfLevelPrior_best {p τ2 v : ℝ} (hp : p ≠ 0) (h : τ2 + v ≠ 0) :
+    (bfLevelPrior p τ2 v).errVar (bfLevelPrior p τ2 v).bestZ
+      = (levelPrior τ2 v).errVar (levelPrior τ2 v).bestZ := by
+  rw [errVar_bfLevelPrior, bestZ_bfLevelPrior hp h]
+
 end Benktander
 end Credibility
