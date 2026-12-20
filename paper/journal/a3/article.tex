@@ -322,6 +322,11 @@ Section~\ref{sec:reading} adds the two.
   the second says that $w_{jt}$ does not depend on $t$.
 \end{proof}
 
+In the language of linear models, Corollary~\ref{cor:free} says when the cohort means $A^{\top}x$ are \emph{linearly prediction sufficient}:
+when the best linear unbiased predictor of every target is a linear function of them. Linear sufficiency for estimators goes back to
+Baksalary and Kala (1981); Isotalo and Puntanen (2006) extend it to predictors and characterize it through column spaces. The corollary is
+that criterion read at the level of cohorts and periods, where it becomes a check an actuary can make on $\Kc A$.
+
 \begin{remark}[Which noise model: proportional volumes are not enough under a common shock]\label{rem:shock}
   Under (M2) the noise covariance of two cohorts in a period, $\rho_{ij}\sigma_{it}\sigma_{jt}$, follows the volumes. If the
   volumes of all cohorts move together, every period has the same share in every cohort, so the cohort means carry a period's noise to
@@ -377,10 +382,11 @@ Section~\ref{sec:reading} adds the two.
   ($\Kc Ac^*$ is not constant over the quarters), and negligible. With Bühlmann--Straub fitted instead ($\rho=0$) the price is exactly $0$ for every state
   (Corollary~\ref{cor:free}(a)). The volume pattern explains it: the states' shares move within $3.3$ percentage points over the twelve
   quarters and never change order, and each state's own volume varies by $8$ to $12\%$ around its mean, close to proportional volumes
-  (rows 3 and~6 of the table, not the crossing shares of rows 1 and~2). On held-out quarters the picture is the same: with the model
+  (rows 3 and~6 of the table, not the crossing shares of rows 1 and~2). On held-out quarters the model still calls the price negligible, but the realized errors differ by more: with the model
   fitted on the first $4$, $6$ or $8$ quarters and each state's claim-weighted mean of the remaining quarters as the target, the fitted
   correlated rule on the state means has $0.19$, $0.22$ and $0.09\%$ more model error than the cell predictor, and against the
-  realized held-out means its squared error, summed over the five states, is $5.8$, $6.0$ and $2.2\%$ larger. This is an illustration at fitted
+  realized held-out means its squared error, summed over the five states, is $5.8$, $6.0$ and $2.2\%$ larger. The sign agrees with the
+  model; the size is about $25$ to $30$ times the model's, which five realized errors per split cannot separate from chance or from a model the data do not follow. This is an illustration at fitted
   moments, not a test: five states, one sequence of splits, and the moments are the fitted ones on both sides; whether the cell predictor keeps
   its advantage after fitting a $60\times60$ covariance from five states is the first item of Section~\ref{sec:conclusion}, ``What is not settled''.
   (Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-heldout.js}.)
@@ -703,13 +709,16 @@ mean $\mu$ known.
 \end{proof}
 
 The best rule, $v\propto w$ and $z=z^*_j$, is the B\"uhlmann--Straub premium with the company's own noise level $\sigma_j^2$; the
-proposition prices each way of departing from it. The factor price vanishes as $z^*_j\to1$ (and as $z^*_j\to0$); it matters at moderate credibility. The year-weight price grows like
+proposition prices each way of departing from it. For a fixed factor $z$ the factor price does not vanish as $z^*_j\to1$: it tends to $\tau^2(1-z)^2$. A rule that misjudges only the
+noise level, $z=\tau^2/(\tau^2+aN^*_j)$ with a fixed $a>0$, has factor price $\tau^4{N^*_j}^2(1-a)^2/\bigl((\tau^2+aN^*_j)^2(\tau^2+N^*_j)\bigr)$,
+which vanishes as $z^*_j\to1$ ($N^*_j\to0$) and as $z^*_j\to0$ ($N^*_j\to\infty$); such a rule pays at moderate credibility. The year-weight price grows like
 $z^2$, so the largest, most credible companies pay it in full. Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies,
 get the factor about right for every size but weight a company's own years wrongly whenever its premium moves over the years.
 The proposition predicts that such a rule wins for small companies and loses for large ones. On held-out years of the triangle it does:
 fitted on accident years $1988$--$92$, $1988$--$90$ or $1988$--$94$ and scored on the later ones, it beats volume $w\,p$ by $12$, $13$ and
 $30\%$ of the level error in the smallest third of the companies by premium, and loses $3.8$, $6.8$ and $7.6\%$ in the largest third.
-Fitting two exponents shows why. Within a company the noise follows $1/w$ (exponents $1.05$, $0.87$, $0.95$, bootstrap intervals containing $1$);
+Fitting two exponents shows why. Within a company the noise follows $1/w$ (exponents $1.05$, $0.87$, $0.95$, bootstrap intervals containing $1$), the power that chain-ladder
+reserving assumes for link ratios (Mack 1993, variance of the next cumulative amount proportional to the current one; Murphy 1994 compares other powers);
 between companies it falls only like $c^{-\kappa_B}$, $\kappa_B$ between $0.29$ and $0.44$, with the company's mean premium $c$.
 Exchanging the two parts of the rules puts the small-company gain entirely in the factor (volume $w\,p$ with the size-aware factor gains
 $12$, $18$, $29\%$) and the large-company loss entirely in the year weights (year weights $w^\kappa p$ with the factor of $w\,p$ lose $4.4$, $7.3$,
@@ -768,8 +777,8 @@ different.
   \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number in the examples from the
     model or the data, check the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
     and Corollary~\ref{cor:bfult} on random instances, and check Proposition~\ref{prop:size} against simulation.
-  \item \emph{AI review} by systems from other vendors read article~1 and found real errors there. This article has not
-    yet been reviewed in that way.
+  \item \emph{AI review} by systems from other vendors read article~1 and found real errors there. Gemini (Google) read a draft of this
+    article on 20 December 2026: it recomputed the examples, found one inexact sentence and two missing links to the literature, now corrected.
 \end{itemize}
 No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
 checked the proofs line by line. A reader who finds that a Lean statement and
@@ -786,12 +795,16 @@ Issues of the repository named on the title page.
   source (frozen): \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/article.tex}; Lean concordance:
   \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/concordance.md}.} % TODO: add the SSRN DOI once assigned
 \bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Baksalary, J. K. and Kala, R. (1981). Linear transformations preserving best linear unbiased estimators in a general Gauss--Markoff model. \emph{Ann.\ Statist.} 9(4), 913--916.}
 \bib{Bornhuetter, R. L. and Ferguson, R. E. (1972). The actuary and IBNR. \emph{Proc.\ Casualty Actuarial Society} 59, 181--195.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
 \bib{Goldberger, A. S. (1962). Best linear unbiased prediction in the generalized linear regression model. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 369--375.}
 \bib{Hachemeister, C. A. (1975). Credibility for regression models with application to trend. In P. M. Kahn (ed.), \emph{Credibility: Theory and Applications}, Academic Press, 129--163.}
+\bib{Isotalo, J. and Puntanen, S. (2006). Linear prediction sufficiency for new observations in the general Gauss--Markov model. \emph{Comm.\ Statist.\ Theory Methods} 35(6), 1011--1023.}
+\bib{Mack, T. (1993). Distribution-free calculation of the standard error of chain ladder reserve estimates. \emph{ASTIN Bull.} 23(2), 213--225.}
 \bib{Mack, T. (2000). Credible claims reserves: the Benktander method. \emph{ASTIN Bull.} 30(2), 333--347.}
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
+\bib{Murphy, D. M. (1994). Unbiased loss development factors. \emph{Proc.\ Casualty Actuarial Society} 81, 154--222.}
 \endgroup
 
 \end{document}

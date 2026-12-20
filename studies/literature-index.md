@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-445 papers: 104 full text, 230 abstract only, 85 not read, 26 not stated; 117 in references.tex.
+451 papers: 104 full text, 236 abstract only, 85 not read, 26 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -37,6 +37,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bai | 2003 | Inferential theory for factor models of large dimensions | §10h | not read | no |
 | Bai | 2009 | Panel data models with interactive fixed effects | §9, §10d | not read | no |
 | Bai & Wang | 2015 | Identification and Bayesian estimation of dynamic factor models | §10h | not read | no |
+| Baksalary & Kala | 1981 | Linear transformations preserving best linear unbiased estimators in a general Gauss–Markoff model | §10cg | abstract only | no |
 | Bancroft | 1944 | On biases in estimation due to the use of preliminary tests of significance | §10x | not read | no |
 | Banerjee, Liu & Mukherjee | 2019 | A general framework for empirical Bayes estimation in discrete linear exponential family | §10ar | abstract only | no |
 | Barnhard | 2026 | Assumption-lean shrinkage and model averaging for spatial parameters | §10ao | abstract only | no |
@@ -191,6 +192,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Harvey, Leybourne & Newbold | 1997 | Testing the equality of prediction mean squared errors | §10i | not read | no |
 | Harville | 1976 | Extension of the Gauss–Markov theorem to include the estimation of random effects | §8, §10a | abstract only | yes |
 | Harville | 1985 | Decomposition of prediction error | §10be, §10bj | full text | yes |
+| Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
 | Henderson | 1953 | Estimation of variance and covariance components | §10h | full text | no |
 | Henderson | 1963 | Selection index and expected genetic advance | Bibliography | not stated | yes |
@@ -207,6 +209,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Huang & Wu | 2015 | Credibility models with dependence structure over risks and time horizon | §8, §10q, §10q2 | full text | yes |
 | Hudson | 1978 | A natural identity for exponential families with applications in multiparameter estimation | §5, §10ar | abstract only | yes |
 | Hürlimann | 2009 | Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited | §10ax, §10bi | abstract only | yes |
+| Isotalo & Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg | abstract only | no |
+| Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
 | Jana, Polyanskiy & Wu | 2022 | Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods | §10ar | abstract only | no |
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
@@ -228,6 +232,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4 | abstract only | yes |
 | Kackar & Harville | 1984 | Approximations for standard errors of estimators of fixed and random effects in mixed linear models | §2, §4 | abstract only | yes |
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
+| Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
@@ -294,6 +299,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Maples, Bell & Huang | 2009 | Small area variance modeling with application to county poverty estimates from the American Community Survey | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | , "Small area estimation under spatial regimes: spatially clustered Fay–Herriot models for agricultural indicators", arXiv:2608.13638 (v1, 2026-08-13). - | §10p | not stated | no |
 | Marcus | 2010 | Credibility for Experience Rating, A Minimum Variance Approach | §10af, §10ca | full text | no |
+| Markiewicz & Puntanen | 2021 |  | §10cg | abstract only | no |
 | Mashitz & Patrik | 1990 | Credibility for treaty reinsurance excess pricing | §10af, §10ca | full text | no |
 | Mehra | 1975 | Credibility theory and the Kalman filter | §10h | abstract only | no |
 | Mei & Douglas | 2026 | Beyond LLM judge: mechanical verification for agentic autoformalization | §10bx | not read | no |

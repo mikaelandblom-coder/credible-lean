@@ -17,7 +17,7 @@ is still to be done; the lines below are from the paper's section list and the e
 |---|---------------|--------------------|--------------|--------|
 | 1 | Bühlmann–Straub credibility with correlated cohorts: factor, efficiency and balance | The best factor, its range, the price of the blend form and balance, for any positive definite `K` | §§2–4, §6 (estimation, one page) | `article.tex`; **posted on SSRN, version 1 (2026-12-19), frozen** (`README.md`); arXiv later after the owner's hand check |
 | 2 | Bühlmann–Straub credibility with correlated cohorts: unbiased estimators, repair and the price of fitting | Unbiased estimators for unequal histories under both noise models (fixed correlation and common shock), a repaired plug-in, and the exact excess error of fitting (error split, cross term) | §5 "Estimating the parameters", §7 "Beyond second moments" (heavy tails, cumulants), §6 moments | **Planned 2026-12-20**: `PLAN-2.md` (outline, results → Lean table, every Finding in scope used or excluded); owner to approve; next a simulation study, then drafting |
-| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | **Proof pass done 2026-12-20** (`a3/article.tex`; every hand proof checked and rewritten in steps, two claims corrected, see `a3/CHANGELOG.md`; statement check by AI in `a3/concordance.md`); external review of the PDF to do, then posting around 2027-01-19; answers review 2's scope point on article 1 |
+| 3 | Bühlmann–Straub credibility with correlated cohorts: what aggregation costs, and immature years as pricing data | The predictor from all period data; the exact quadratic price of aggregating to cohort means (zero for stable shares or uncorrelated cohorts, Finding 92); immature years, chain ladder and Bornhuetter–Ferguson ultimates as data | §3 "Beyond the blend", "Restricted rules have an exact price"; `next/immature-years.tex`; §8 "Reserving" | **Proof pass done 2026-12-20** (`a3/article.tex`; every hand proof checked and rewritten in steps, two claims corrected, see `a3/CHANGELOG.md`; statement check by AI in `a3/concordance.md`); external review: Gemini 2026-12-20, applied (`paper/reviews/2026-12-20-gemini-article3-review.md`; open: bridge or split out §5.5); then posting around 2027-01-19; answers review 2's scope point on article 1 |
 | 4 | One covariance matrix for credibility extensions | Shared group levels, crossed levels, a common monthly factor, several quantities per cohort, totals, the Kalman form, multiplicative tariffs: each is a `K`, and article 1 applies | §8 "Extensions" (nine subsections) | Not started; likely too broad for one article: split by practitioner question (groups and tariffs; monthly factor and Kalman; several quantities) |
 | 5 | Correlated credibility on four public data sets | What correlation changes on Hachemeister, workers' compensation, Wisconsin, US crop: portfolio-total risk more than individual rates | §9 "Four public data sets" | Not started; the honest negative result (paper §9) is the message |
 | 6 | (optional) A formalized credibility theory in Lean 4 | How the theory was formalized, what Lean caught (thesis gaps, Findings) | Blueprint, `FINDINGS.md`, paper §1.1 | Optional; venue would be a formalization or CS audience |
@@ -79,6 +79,15 @@ easily a reader can follow the proofs:
   A reviewer checks the math and the prose; whether the Lean statements match the wording is
   covered by the owner's statement check (`statement-check.md`), not by external review. A
   reviewer's remark that it could not audit the Lean is expected and needs no action.
+
+### Gemini's review of article 3 (2026-12-20)
+
+- **A limit says what is held fixed.** "The factor price vanishes as `z*→1`" was false for a fixed factor and true only for a
+  rule that mis-scales the noise. Every "vanishes as", "grows like" names the rule or quantity kept fixed.
+- **Name the general theory a criterion specializes** (here linear prediction sufficiency), even when the article's
+  elementary form is the point: a referee from statistics will otherwise read it as a rediscovery.
+- **Don't call a held-out result "the same" when only its sign agrees.** Give the size against the model's, and say
+  what the data can and cannot separate.
 
 ### Found while drafting article 3 (2026-12-20)
 
