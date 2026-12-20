@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-20: Google Deep Review applied (`paper/reviews/2026-12-20-deepreview-article3-review.md`): abstract and contribution 1 distinguish the best restricted rule from any unbiased one; abstract adds "with volume-weighted means" to the common-shock claim; Corollary 3.2's spanning step rewritten; the year-weight price after Proposition 5.5 is stated relative to the best error; Proposition 5.2's crossover read as a mature credibility factor above `1/(3 − p)`; one sign convention and the held-out protocol in the CAS size paragraph; the cell model in Example 3.5 has seven parameters, not a 60×60 matrix; Hachemeister's trend named; common-effect literature (Yeo and Valdez 2006; Wen, Wu and Zhou 2009) cited at model (S); link to this article's concordance; small fixes.
 - 2026-12-20: title: "what the cohort mean costs" replaces "what aggregation costs", to point back to article 1's object (the cohort means); series prefix unchanged. Article 1 (frozen) still calls this article "what aggregation costs" in its outlook sentence.
 
 - 2026-12-20: the +10 % middle-third loss of the size-aware rule (Section 5, after Proposition 5.5) is explained (Gemini review point B; S190, Finding 122): weak persistence of the 1988–90 company deviations; a drifting level moves the best factor to `ρz*`, which penalises raising a factor already close to it. The over-crediting of the largest companies is named as the same drift.

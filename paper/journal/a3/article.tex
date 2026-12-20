@@ -60,12 +60,12 @@ yet fully developed, are entered as if they were mature or as Bornhuetter--Fergu
 We ask what these shortcuts cost, using only means and covariances and allowing the cohorts'
 noise to be correlated. Cost always means the extra mean squared error in predicting a cohort's
 true risk level, against a named rule that uses all the data with the same, known parameters.
-(1)~Any rule that uses less than the full data (cohort means, annual totals, a cohort's own years
-only) is the best predictor of a smaller data set, and its extra error is an exact quadratic form in
-the difference between its weights and the best weights. For cohort means the extra error is
+(1)~A rule that uses less than the full data (cohort means, annual means, a cohort's own years
+only) is a rule on a smaller data set; the best such rule is the best predictor of that data set, and the extra error
+of any unbiased one is an exact quadratic form in the difference between its weights and the best full-data weights. For cohort means the extra error is
 zero when each cohort's volume is constant over time, and, if the correlation of the noise is fixed, also
-when the cohorts are uncorrelated or their volumes move in proportion; under a common shock neither of the
-last two is enough. In
+when the cohorts are uncorrelated or their volumes move in proportion; under a common shock, with volume-weighted
+means, neither of the last two is enough. In
 examples it ranges from $0.16\%$ to $270\%$ of the full-data error; the example table says where.
 (2)~An immature year belongs in the data as its chain-ladder ultimate, with the noise of a volume
 equal to its exposure times its developed share. This loses nothing against using every cell; entering
@@ -118,10 +118,10 @@ uses the common-shock form throughout.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item \emph{Every restricted rule has an exact price} (Theorem~\ref{thm:price}). A rule that uses
-    only a linear compression of the cells, such as cohort means, annual totals, a cohort's own years
-    or group averages, is the best predictor of the compressed data, and loses against the full-data
-    predictor exactly a quadratic form in the difference of the weights.
+  \item \emph{Every restricted rule has an exact price} (Theorem~\ref{thm:price}). The best rule on a
+    linear compression of the cells, such as cohort means, annual means, a cohort's own years
+    or group averages, is the best predictor of the compressed data; every unbiased rule on it loses against the full-data
+    predictor exactly a quadratic form in the difference of the weights, which adds its own suboptimality to the price of compressing.
   \item \emph{When cohort means are enough.} The price of cohort means is zero when each cohort's volume is
     constant over time; with fixed correlation (M2) it is also zero when the cohorts are uncorrelated or their
     volumes move in proportion, but under a common shock, with the usual volume-weighted means, neither
@@ -169,6 +169,9 @@ uncorrelated across periods. Two models for its covariance within a period are u
     $C \succeq 0$ fixed. The shared part $C$ does not depend on volume; the cohort's own part does. This is the
     common shock of article~1, Remark~2.4.
 \end{description}
+In both, $\sigma^2>0$. The common-effect credibility models (Yeo and Valdez 2006; Wen, Wu and Zhou 2009) also link risks through a
+shared random term, but theirs is permanent, the same in every period, and so correlates the levels; the shock of (S) is new in each period
+and correlates the noise of the same period.
 Write $x$ for the vector of the $n = JT$ cells and $\Kc = \cov(x)$: its entries are
 $\Kc_{(i,s),(j,t)} = \tau^2\delta_{ij} + \cov(e_{is}, e_{jt})$. Under (S), $\Kc\succ 0$ always; under (M2)
 it needs $\rho\succ 0$ (positive semidefinite $\rho$, enough for the $J\times J$ matrix $K$ of article~1,
@@ -307,10 +310,10 @@ Section~\ref{sec:reading} adds the two.
   is the cohort indicator applied to a vector of one number per cohort, namely $\tau^2$ on cohort $k$ plus a multiplier for unbiasedness; applying
   $A^{\top}$, which turns a cohort's periods into their weighted mean, shows that this vector is $(A^{\top}\Kc A)c^*_k$. So
   $\Kc A-B(A^{\top}\Kc A)$, with $B$ the cohort indicator, kills the best cohort-mean weights $c^*_k$ of every target. These vectors span all cohorts:
-  the $m$ unbiasedness constraints, each weight vector summing to one, add up to a nonzero multiple of $\mathbf 1^{\top}(A^{\top}\Kc A)^{-1}\mathbf 1$,
-  so $(A^{\top}\Kc A)^{-1}\mathbf 1$ is in their span, and then so is every $(A^{\top}\Kc A)^{-1}e_k$. A matrix that kills a spanning set is zero, so
-  $\Kc A=B(A^{\top}\Kc A)$, which is constant over each cohort's periods. For the two models, the entries are computed below.
-  For the two models, compute the entries: $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
+  with $K_A=A^{\top}\Kc A$ and target covariance $\tau^2e_k$, Lemma~\ref{lem:blup} gives
+  $c^*_k=\tau^2K_A^{-1}e_k+(1-\tau^2\mathbf 1^{\top}K_A^{-1}e_k)\,K_A^{-1}\mathbf 1/(\mathbf 1^{\top}K_A^{-1}\mathbf 1)$, and summing over the $J$ targets,
+  $\sum_kc^*_k=J\,K_A^{-1}\mathbf 1/(\mathbf 1^{\top}K_A^{-1}\mathbf 1)$. So $K_A^{-1}\mathbf 1$ is in their span, and then, as $\tau^2>0$, so is every $K_A^{-1}e_k$. A matrix that kills a spanning set is zero, so
+  $\Kc A=B(A^{\top}\Kc A)$, which is constant over each cohort's periods. For the two models, the entries are $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
   contributes $\tau^2\delta_{ij}\sum_ta_{jt}=\tau^2\delta_{ij}$, the same in every period; the noise contributes only through $t=s$, because the noise is
   uncorrelated across periods.
   (a) By (M2), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+\rho_{ij}\sigma_{is}\sigma_{js}a_{js}$. Inverse-variance weights are
@@ -367,7 +370,7 @@ that criterion read at the level of cohorts and periods, where it becomes a chec
   \end{center}
   In the (M2) panel with $\rho=0$ every entry is $0$ (the cohorts are uncorrelated). Reading the price as a typical error:
   $19.78\%$ is $9.4\%$ more typical error, $152\%$ is $59\%$ more, $0.91\%$ is $0.5\%$ more. The pattern of Corollary~\ref{cor:free} is visible:
-  rows 3 and 4 differ only under (S); row~5, one cohort growing $20\%$ a year against a flat one, is cheap unless the correlation is strong; row~1
+  rows 3 and 4 differ only under (S); row~5, one cohort growing $20\%$ a year against a flat one, is cheap unless the correlation is strong; rows~1
   and~2, where the two cohorts' volume shares cross, are expensive as soon as $\rho\ge0.6$. The table is for the target cohort~1; for the other
   cohort the price can differ, but not in the symmetric rows 1, 2 and 6 (exchange the cohorts and reverse the periods). Every entry also satisfies the test of Theorem~\ref{thm:price}(iii) (zero price exactly when
   $\Kc Ac^*$ is constant over each cohort's periods).
@@ -386,9 +389,12 @@ that criterion read at the level of cohorts and periods, where it becomes a chec
   fitted on the first $4$, $6$ or $8$ quarters and each state's claim-weighted mean of the remaining quarters as the target, the fitted
   correlated rule on the state means has $0.19$, $0.22$ and $0.09\%$ more model error than the cell predictor, and against the
   realized held-out means its squared error, summed over the five states, is $5.8$, $6.0$ and $2.2\%$ larger. The sign agrees with the
-  model; the size is about $25$ to $30$ times the model's, which five realized errors per split cannot separate from chance or from a model the data do not follow. This is an illustration at fitted
+  model; the size is about $25$ to $30$ times the model's, which five realized errors per split cannot separate from chance or from a model the data do not follow. One such departure is
+  known: Hachemeister's quarters trend upwards (the reason for his regression model), and a stationary model scored on later quarters
+  can favour whichever rule weights the later quarters more. This is an illustration at fitted
   moments, not a test: five states, one sequence of splits, and the moments are the fitted ones on both sides; whether the cell predictor keeps
-  its advantage after fitting a $60\times60$ covariance from five states is the first item of Section~\ref{sec:conclusion}, ``What is not settled''.
+  its advantage after fitting the cell model from five states (the same seven parameters as article~1's $K$, but a within-period
+  correlation assumed to hold in every quarter) is the first item of Section~\ref{sec:conclusion}, ``What is not settled''.
   (Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-heldout.js}.)
 \end{example}
 
@@ -420,16 +426,17 @@ means thus pays the two prices one after the other, and each can be read off its
 article~1's Section~6 the second.
 
 \paragraph{Best versus simple.}
-When the price is small the simple rule is the right one, because $K$ is a smaller object to estimate, and its estimators are
-the subject of article~2; the cell rule needs a model for the within-period correlation of the cells that must hold in every period.
+When the price is small the simple rule is the right one, and its estimators are
+the subject of article~2. A parametric cell model such as (M2) has no more parameters than $K$, so the cell rule's risk is less the number of
+entries than the model: a within-period correlation of the cells that must hold in every period, propagated through a larger inverse.
 With known moments the cells never lose (Theorem~\ref{thm:price}); with estimated moments we have no general result here, and a price of a
 few percent should not be expected to survive estimation. The table says where the price is large: cohorts that are strongly correlated whose volume shares
 cross or drift, under either noise model. Where it is zero, there is nothing to gain from the cells.
 
 \paragraph{Other restricted rules.}
-Theorem~\ref{thm:price} does not use the structure of cohort means. Annual totals instead of months, a cohort's own years only (a selection
+Theorem~\ref{thm:price} does not use the structure of cohort means. Annual (volume-weighted) means instead of months, a cohort's own years only (a selection
 matrix), group averages, and exponential smoothing of a cohort's own years with a fixed decay are rules on $A^\top x$ for some $A$ of full column rank whose columns sum to
-one. Each is the best predictor of its smaller data set, and its price against the full-data predictor is $(Ac^*-d^*)^\top\Kc(Ac^*-d^*)$.
+one. The best rule on each is the best predictor of its smaller data set, and its price against the full-data predictor is $(Ac^*-d^*)^\top\Kc(Ac^*-d^*)$.
 The price of one restricted rule against another is the difference of their prices, because both are measured from the same $d^*$.
 
 \paragraph{A price in data.}
@@ -488,8 +495,8 @@ row level whose independent noise has the variance of a row of volume $w_up_u$.
 
 \begin{proposition}[Chain-ladder ultimates lose nothing]\label{prop:cl}
   Let $\Gamma$ be the cells-by-rows matrix with $\Gamma_{iu} = y_i/p_u$ for $i \in u$ and $0$ otherwise, so that
-  $\hat U = \Gamma^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$. Let $\ell_x$ be the row vector of
-  the $\ell_u$. (Here $\Gamma$ is the matrix $A$ of Theorem~\ref{thm:price}.)
+  $\hat U = \Gamma^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$. Let $\ell_x$ be the vector of
+  the $\ell_u$, indexed by rows. (Here $\Gamma$ is the matrix $A$ of Theorem~\ref{thm:price}.)
   \begin{enumerate}
     \item[(i)] For every $a \in \mathbb R^{\mathcal U}$ ($\mathcal U$ the set of rows), the predictor $a^\top\hat U$ of $Y$ has the error of the cell weights $\Gamma a$,
       $\err_r(\Gamma a) = a^\top K_xa - 2a^\top\ell_x + \Var Y$,
@@ -546,7 +553,7 @@ $(0.4242,\,0.3636,\,0.2121)$; treating the young years as mature gives equal wei
 with the accident year $1997$ seen at lag~1: the pooled chain-ladder developed shares are $p_a = 0.24,\,0.54,\,0.71,\,0.81,\,0.88$ at the seen lags
 $a=1,\dots,5$. Fit Bühlmann--Straub to the chain-ladder ultimates with volume $w\,p$ (Proposition~\ref{prop:cl}), take it as true, and estimate each company's level
 with the credibility blend. Against entering all ten years as ultimates with volume $w\,p$ (the best rule), dropping the latest $1$, $2$, $3$, $5$ years
-costs $2.3,\ 8.2,\ 17.9,\ 51\%$ of the level error ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$,
+costs $2.3,\ 8.2,\ 17.9,\ 51\%$ of the level error (premium-weighted over the $83$ companies) ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$,
 costs $14.9\%$ ($7.2\%$ more typical error). An accident year seen at $p=0.24$ carries a quarter of a mature year's weight and is still worth keeping.
 Two limits, both at fitted moments and not a test. The model has no year effect. And the volume rule holds within a company but not
 between companies: rescaled by $w\,p$, the noise of the youngest ultimates is $0.19$ (95\% company-bootstrap interval $0.09$--$0.29$) against
@@ -568,7 +575,7 @@ Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.j
         z^* - \frac{p\,\tau^2}{\tau^2 + V_{\mathrm{BF}}}
         = \frac{\tau^2(1 - p)\bigl((2 - p)\tau^2 - p\,v\bigr)}{(\tau^2 + v)(\tau^2 + V_{\mathrm{BF}})} ,
       \]
-      positive exactly when $p\,v < (2 - p)\tau^2$ (for $p < 1$), that is, unless the data are very noisy. The excess error of
+      positive exactly when $p\,v < (2 - p)\tau^2$ (for $p < 1$). The excess error of
       the double shrinkage is $(\text{difference})^2(\tau^2 + v)$.
     \item[(iii)] With the moments carried along, $\hat U^{\mathrm{BF}}$ is an invertible recode of $\hat U$ ($\hat U = (\hat U^{\mathrm{BF}} - (1 - p)\mu)/p$)
       and costs nothing.
@@ -593,6 +600,9 @@ Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.j
   conversely; with the moments of $\hat U^{\mathrm{BF}}$ computed correctly (part (i)), the best of the one is the best of the other.
 \end{proof}
 
+Under the volume rule of Proposition~\ref{prop:cl}, $v=\nu/(wp)$, so $p\,v=\nu/w$ is the noise of the same year when mature, and the
+condition of (ii) reads: the mature credibility factor $\tau^2/(\tau^2+\nu/w)$ exceeds $1/(3-p)$, between $\tfrac13$ and $\tfrac12$. Below that,
+common for small cohorts, the naive rule puts too much weight on the data, not too little.
 The first factor $p$ is the prior's own shrinkage: Bornhuetter--Ferguson already moves the data towards $\mu$ in proportion to what is undeveloped,
 and a credibility step then shrinks the result again towards the portfolio. With $\tau^2 = v = 1$ and $p = \tfrac12$ the best weight on the data is $\tfrac12$ and the double shrinkage
 gives $\tfrac13$; the difference $\tfrac16$ costs $\tfrac1{18}$, which is $11.1\%$ of the best blend's error $\tfrac12$ ($5.4\%$ more typical error).
@@ -611,7 +621,7 @@ $Y_u = \sum_iy_ir_i$, summed over all cells of row $u$, those still to come incl
 be row $u$'s realized ultimate loss ratio; the cells to come follow the same model and are not data.
 
 \begin{corollary}[A year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{cor:bfult}
-  In the setting of Proposition~\ref{prop:cl}, let $\delta_u = \nu_u/(w_up_u)$, let $a$ be the best unbiased weights for
+  In the setting of Proposition~\ref{prop:cl}, with at least two rows, let $\delta_u = \nu_u/(w_up_u)$, let $a$ be the best unbiased weights for
   $L_u$ on the ultimates of the other rows ($a_u = 0$), $m = a^\top\hat U$, with error $V$, and $Z = V/(V + \delta_u)$. Then:
   \begin{enumerate}
     \item[(i)] the best unbiased predictor of $Y_u$ is $p_u\hat U_u + (1 - p_u)\hat L_u$, with $\hat L_u$ the best unbiased predictor
@@ -736,11 +746,14 @@ mean $\mu$ known.
 The best rule, $v\propto w$ and $z=z^*_j$, is the B\"uhlmann--Straub premium with the company's own noise level $\sigma_j^2$; the
 proposition prices each way of departing from it. For a fixed factor $z$ the factor price does not vanish as $z^*_j\to1$: it tends to $\tau^2(1-z)^2$. A rule that misjudges only the
 noise level, $z=\tau^2/(\tau^2+aN^*_j)$ with a fixed $a>0$, has factor price $\tau^4{N^*_j}^2(1-a)^2/\bigl((\tau^2+aN^*_j)^2(\tau^2+N^*_j)\bigr)$,
-which vanishes as $z^*_j\to1$ ($N^*_j\to0$) and as $z^*_j\to0$ ($N^*_j\to\infty$); such a rule pays at moderate credibility. The year-weight price grows like
-$z^2$, so the largest, most credible companies pay it in full. Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies,
+which vanishes as $z^*_j\to1$ ($N^*_j\to0$) and as $z^*_j\to0$ ($N^*_j\to\infty$); such a rule pays at moderate credibility. The year-weight price $z^2(N^v_j-N^*_j)$ is, as a share of the best error $z^*_jN^*_j$,
+$(z^2/z^*_j)(N^v_j/N^*_j-1)$, which tends to $N^v_j/N^*_j-1$ as $z$ and $z^*_j$ tend to $1$: relative to their error, the largest, most credible
+companies pay it in full. Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies,
 get the factor about right for every size but weight a company's own years wrongly whenever its premium moves over the years.
 The proposition predicts that such a rule wins for small companies and loses for large ones. On held-out years of the triangle it does:
-fitted on accident years $1988$--$92$, $1988$--$90$ or $1988$--$94$ and scored on the later ones, it beats volume $w\,p$ by $12$, $13$ and
+fitted on accident years $1988$--$92$, $1988$--$90$ or $1988$--$94$ and scored on the later ones (the target is each company's
+premium-weighted mean chain-ladder ultimate over its held-out cells, and the level error is the squared error against it, averaged per
+company within a third or weighted by held-out premium where so stated), it beats volume $w\,p$ by $12$, $13$ and
 $30\%$ of the level error in the smallest third of the companies by premium, and loses $3.8$, $6.8$ and $7.6\%$ in the largest third.
 Fitting two exponents shows why. Within a company the noise follows $1/w$ (exponents $1.05$, $0.87$, $0.95$, bootstrap intervals containing $1$), the power that chain-ladder
 reserving assumes for link ratios (Mack 1993, variance of the next cumulative amount proportional to the current one; Murphy 1994 compares other powers);
@@ -748,9 +761,9 @@ between companies it falls only like $c^{-\kappa_B}$, $\kappa_B$ between $0.29$ 
 Exchanging the two parts of the rules puts the small-company gain entirely in the factor (volume $w\,p$ with the size-aware factor gains
 $12$, $18$, $29\%$) and the large-company loss entirely in the year weights (year weights $w^\kappa p$ with the factor of $w\,p$ lose $4.4$, $7.3$,
 $6.8\%$): the two excess terms of the proposition. The rule with both parts right keeps the year weights $w_{jt}p_t$ and lets size enter only
-$\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Against volume $w\,p$ it gains $7.0$, $1.1$ and $21.5\%$ per company, ties premium-weighted
-($-0.2$, $+1.6$, $-0.6\%$, bootstrap intervals containing $0$) and does not lose in the largest third ($-0.8$, $-1.3$, $-0.4\%$); it loses only in the
-middle third of the split with three training years ($+10\%$). There the companies' deviations in $1988$--$90$ hardly carry over to the later years
+$\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Its change in held-out error against volume $w\,p$ (negative is better; three splits) is $-7.0$, $-1.1$ and $-21.5\%$ per company,
+$-0.2$, $+1.6$, $-0.6\%$ premium-weighted (a tie: bootstrap intervals containing $0$) and $-0.8$, $-1.3$, $-0.4\%$ in the largest third; the only
+loss is $+10\%$, in the middle third of the split with three training years. There the companies' deviations in $1988$--$90$ hardly carry over to the later years
 (held-out scale of the factor $0.40$ over all companies, about $0$ in the middle third, against $0.92$ and $1.57$ in the longer splits). A level that
 moves between the fitted and the scored years keeps the split of Proposition~\ref{prop:size} but moves the best factor from $z^*_j$ to $\rho z^*_j$,
 with $\rho\tau^2$ the covariance of the two levels; raising the factor to $z^*_j$ then loses against a smaller one that is already close to it,
@@ -776,12 +789,12 @@ proportional to volume; a rule that does otherwise pays an exact, separate price
     after fitting the cell covariance, and whether chain-ladder ultimates with fitted patterns keep the volume rule $wp$, is not covered (Proposition~\ref{prop:pattern} is one piece). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests of this.
   \item \emph{Necessity for one target.} Corollary~\ref{cor:free} is an equivalence for every target at once: its conditions are necessary as well as sufficient.
     For a single target they are not necessary in general (noise correlated across periods inside a cohort gives a counterexample), and Theorem~\ref{thm:price}(iii) is the exact test.
-    Whether fewer than $m$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
+    Whether fewer than $J$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
   \item \emph{Reserving.} Standard errors of ultimates, and the use of a fitted market factor in the pricing predictor, are not treated. A year effect
     must be in $R$ and fitted; Proposition~\ref{prop:cl} assumes cells that carry no effect beyond the row.
   \item \emph{Company size.} Proposition~\ref{prop:size} takes $\mu$ known and the companies uncorrelated; with an estimated $\mu$ it gains
     terms of order $1/J$, and with correlated companies it is not claimed. When a fitted size exponent pays for its estimation variance is
-    answered here only to second order (not stated), and the over-crediting of the largest companies on held-out years is not explained.
+    not answered here, and the over-crediting of the largest companies on held-out years is not explained.
   \item \emph{Noise model for immature years.} Section~\ref{sec:immature} uses the common-shock form; with noise whose covariance between rows falls with volume
     the compression property of Proposition~\ref{prop:cl} is not claimed.
 \end{itemize}
@@ -801,13 +814,16 @@ different.
 \begin{itemize}
   \item \emph{Lean} checks that each proof is correct for its formal statement.
     It does not check that a definition models what the words say. Every theorem, proposition and corollary is in Lean; a few
-    steps of hand algebra, the remarks and the examples are not, and the concordance lists which.
+    steps of hand algebra, the remarks and the examples are not, and the concordance lists which:
+    \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a3/concordance.md}.
   \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number in the examples from the
     model or the data, check the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
     and Corollary~\ref{cor:bfult} on random instances, and check Proposition~\ref{prop:size} against simulation.
   \item \emph{AI review} by systems from other vendors read article~1 and found real errors there. Gemini (Google) read a draft of this
     article on 20 December 2026: it recomputed the examples, found one inexact sentence and two missing links to the literature, now corrected.
-    ChatGPT (OpenAI) read it the same day and pointed to reserving literature on Section~\ref{sec:immature}, now cited.
+    ChatGPT (OpenAI) read it the same day and pointed to reserving literature on Section~\ref{sec:immature}, now cited. Google's Deep Review
+    read it the same day too: it found a garbled step in a proof, two summary sentences stronger than their theorems and several unclear
+    statements, now corrected.
 \end{itemize}
 No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
 checked the proofs line by line. A reader who finds that a Lean statement and
@@ -838,6 +854,8 @@ Issues of the repository named on the title page.
 \bib{Murphy, D. M. (1994). Unbiased loss development factors. \emph{Proc.\ Casualty Actuarial Society} 81, 154--222.}
 \bib{Neuhaus, W. (2019). One-year estimation uncertainty in some claim development models. \emph{Scand.\ Actuar.\ J.}, doi:10.1080/03461238.2019.1586757.}
 \bib{Neuhaus, W. (2026). The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving. \emph{Scand.\ Actuar.\ J.} 2026(4), 392--411.}
+\bib{Wen, L., Wu, X. and Zhou, X. (2009). The credibility premiums for models with dependence induced by common effects. \emph{Insur.\ Math.\ Econ.} 44(1), 19--25.}
+\bib{Yeo, K. L. and Valdez, E. A. (2006). Claim dependence with common effects in credibility models. \emph{Insur.\ Math.\ Econ.} 38(3).}
 \endgroup
 
 \end{document}
