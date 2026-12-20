@@ -2144,12 +2144,43 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   claim (S189); see \texttt{notes/size-exponent.md} \S3.
 \end{remark}
 
+\begin{theorem}[A drifting level moves the vertex (Finding 122)]\label{thm:mse_vRule_drift}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
+  \leanok
+  \uses{thm:mse_vRule}
+  In the setting of Theorem~\ref{thm:mse_vRule}, score the rule against a target $Y$ (a level of other years) with
+  $\cov(Y,\mu_j)=\rho\tau^2$ and $\cov(Y,e_{jt})=0$, any real $\rho$. Then
+  \[
+    \mathrm E\bigl(Y-\mu-z(\bar x^v_j-\mu)\bigr)^2 = \mathrm E(Y-\mu)^2 - \frac{\rho^2\tau^4}{\tau^2+N^*} + (\tau^2+N^*)(z-\rho z^*)^2 + z^2(N^v-N^*).
+  \]
+  With $Y=\mu_j$, $\rho=1$ it is Theorem~\ref{thm:mse_vRule}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:mse_vRule}
+  $\mathrm E(\ldots)^2 = \mathrm E(Y-\mu)^2 - 2z\,\mathrm E(Y-\mu)(\bar x^v_j-\mu) + z^2\,\mathrm E(\bar x^v_j-\mu)^2$. The cross moment is
+  $\cov(Y,\bar x^v_j)=\rho\tau^2$; Theorem~\ref{thm:mse_vRule} at $z=\pm1$ gives $\mathrm E(\bar x^v_j-\mu)^2=\tau^2+N^v$. Complete the square.
+\end{proof}
+
+\begin{corollary}[Two factors under drift]\label{cor:mse_vRule_drift_lt_iff}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift_lt_iff,
+        Credibility.VarianceBlend.abs_sub_vertex_lt_iff}
+  \leanok
+  \uses{thm:mse_vRule_drift}
+  With year weights of the right noise ($N^v=N^*$, i.e.\ $v\propto w$), a factor $z_1$ beats $z^*$ against $Y$ iff
+  $|z_1-\rho z^*|<|z^*-\rho z^*|$; for $z_1<z^*$ this is $z_1>(2\rho-1)z^*$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:mse_vRule_drift}
+  The other terms of Theorem~\ref{thm:mse_vRule_drift} agree; $(z^*-\rho z^*)^2-(z_1-\rho z^*)^2=(z^*-z_1)(z_1-(2\rho-1)z^*)$.
+\end{proof}
+
 \begin{remark}[Finding 122: a drifting level moves the vertex]
-  Score the rule against a level $Y_j$ of other years with $\cov(Y_j,\mu_j)=\rho\tau^2$, uncorrelated with the noise. The same
-  computation gives $\mathrm E(Y_j-\mu)^2-\rho^2\tau^4/(\tau^2+N^*)+(\tau^2+N^*)(z-\rho z^*)^2+z^2(N^v-N^*)$: only the factor's vertex moves,
-  to $\rho z^*$. So the right factor $z^*$ loses against a smaller $z_1$ iff $z_1>(2\rho-1)z^*$: under drift a size-aware factor is
-  exposed where the volume rule's factor is already moderately close (middle sizes). On the CAS triangle this is R6's $+10\%$ in the
-  middle tercile of the three-year split, where the held-out scale of the factor is $0.40$ (S190). Not yet in Lean.
+  Only the factor's vertex moves, to $\rho z^*$ (Theorem~\ref{thm:mse_vRule_drift}), so the right factor $z^*$ loses against a smaller $z_1$
+  iff $z_1>(2\rho-1)z^*$ (Corollary~\ref{cor:mse_vRule_drift_lt_iff}): under drift a size-aware factor is exposed where the volume rule's factor is
+  already moderately close (middle sizes). On the CAS triangle this is R6's $+10\%$ in the middle tercile of the three-year split, where the
+  held-out scale of the factor is $0.40$ (S190). With year weights $v\not\propto w$ the term $(z^{*2}-z_1^2)(N^v-N^*)$ enters the comparison too.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

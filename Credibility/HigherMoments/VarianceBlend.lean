@@ -67,7 +67,10 @@ across classes; `LevelNoisePortfolio`):
 * `bs_blend_optimal_of_levelNoise`: Bühlmann–Straub's blend (`zⱼ = τ²/(τ² + σ̄ⱼ²/Wⱼ)`,
   `credFactor_eq`) is the best linear unbiased predictor of `μⱼ` from all classes' estimates;
 * `mse_cellLin`, `bs_blend_optimal_cells_of_levelNoise`: and from all classes' individual cells: a
-  cell predictor is the cohort predictor plus uncorrelated within-class noise contrasts.
+  cell predictor is the cohort predictor plus uncorrelated within-class noise contrasts;
+* `mse_vRule`: size belongs in the factor, not in the within-class weights (Finding 121);
+  `mse_vRule_drift`, `mse_vRule_drift_lt_iff`: against a drifting level the factor's vertex moves to
+  `ρz*` (Finding 122).
 -/
 
 open MeasureTheory ProbabilityTheory Finset Matrix Filter Topology
@@ -1247,6 +1250,15 @@ theorem factorPrice_misjudged {τ2 N a : ℝ} (h1 : τ2 + a * N ≠ 0) (h2 : τ2
   field_simp
   ring
 
+/-- **Where the right factor loses under drift** (Finding 122): with the vertex at `ρz`, a smaller
+factor `z₁ < z` is closer to it than `z` iff `z₁ > (2ρ − 1)z`. -/
+theorem abs_sub_vertex_lt_iff {z₁ z ρ : ℝ} (h : z₁ < z) :
+    |z₁ - ρ * z| < |z - ρ * z| ↔ (2 * ρ - 1) * z < z₁ := by
+  rw [← sq_lt_sq, ← sub_pos, ← sub_pos (b := (2 * ρ - 1) * z)]
+  have e : (z - ρ * z) ^ 2 - (z₁ - ρ * z) ^ 2 = (z - z₁) * (z₁ - (2 * ρ - 1) * z) := by ring
+  rw [e]
+  exact mul_pos_iff_of_pos_left (sub_pos.mpr h)
+
 namespace LevelNoisePortfolio
 
 variable {μ τ2 : ℝ} {w : ∀ j, ι j → ℝ} (N : LevelNoisePortfolio m P μ τ2 w)
@@ -1262,6 +1274,121 @@ theorem mse_vRule_misjudged (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑
   have hN : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
   have hd : τ2 + N.estVar j ≠ 0 := by positivity
   rw [N.mse_vRule hτ j v hV, factorPrice_misjudged h1 hd]
+
+/-! #### A drifting level (Finding 122) -/
+
+/-- **A drifting level moves the vertex to `ρz*`** (Finding 122). Score the rule `μ + z(x̄ᵛⱼ − μ)`
+against a target `Y` (a level of other years) with `Cov(Y, μⱼ) = ρτ²` and `Cov(Y, eⱼₜ) = 0`, any
+real `ρ`, any mean: its mean squared error is
+
+  `E(Y − μ)² − ρ²τ⁴/(τ² + N*) + (τ² + N*)(z − ρz*)² + z²(Nᵛ − N*)`:
+
+the price of the within-class weights is that of `mse_vRule` (the case `Y = μⱼ`, `ρ = 1`), and only
+the factor's vertex moves, from `z*` to `ρz*`. Only second moments of `Y` are used. -/
+theorem mse_vRule_drift (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0) (z ρ : ℝ)
+    {Y : Ω → ℝ} (hY : MemLp Y 2 P) (hYL : cov[Y, N.L j; P] = ρ * τ2)
+    (hYe : ∀ t, cov[Y, N.e j t; P] = 0) :
+    P[fun ω => (Y ω - N.vRule j v z ω) ^ 2]
+      = P[fun ω => (Y ω - μ) ^ 2] - ρ ^ 2 * τ2 ^ 2 / (τ2 + N.estVar j)
+        + (τ2 + N.estVar j) * (z - ρ * (τ2 / (τ2 + N.estVar j))) ^ 2
+        + z ^ 2 * (N.noiseV j v - N.estVar j) := by
+  have hN : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  have hd : τ2 + N.estVar j ≠ 0 := by positivity
+  set V := ∑ r, v r with hVdef
+  set X : Ω → ℝ := fun ω => ∑ t, v t / V * (N.L j ω + N.e j t ω) with hXdef
+  have hXt : ∀ t, MemLp (fun ω => v t / V * (N.L j ω + N.e j t ω)) 2 P := fun t =>
+    ((N.L_memLp j).add (N.e_memLp j t)).const_mul _
+  have hXm : MemLp X 2 P := memLp_finsetSum _ fun t _ => hXt t
+  have hc : ∑ t, v t / V = 1 := by rw [← sum_div, div_self hV]
+  have hrule : ∀ z, ∀ ω, N.vRule j v z ω = μ + z * (X ω - μ) := fun z ω => by
+    simp only [vRule, X]; ring
+  have hEX : ∫ ω, X ω ∂P = μ := by
+    rw [integral_finsetSum _ fun t _ => (hXt t).integrable one_le_two]
+    have : ∀ t, ∫ ω, v t / V * (N.L j ω + N.e j t ω) ∂P = v t / V * μ := fun t => by
+      rw [integral_const_mul, integral_add ((N.L_memLp j).integrable one_le_two)
+        ((N.e_memLp j t).integrable one_le_two), N.L_mean, N.integral_e, add_zero]
+    simp_rw [this]; rw [← sum_mul, hc, one_mul]
+  have hXc : MemLp (fun ω => X ω - μ) 2 P := hXm.sub (memLp_const μ)
+  have hLc : MemLp (fun ω => N.L j ω - μ) 2 P := (N.L_memLp j).sub (memLp_const μ)
+  have hYc : MemLp (fun ω => Y ω - μ) 2 P := hY.sub (memLp_const μ)
+  -- `E(x̄ᵛ − μ)² = τ² + Nᵛ`, from `mse_vRule` at `z = ±1`
+  have hA : ∫ ω, (N.L j ω - μ) ^ 2 ∂P = τ2 := by
+    have h := N.cov_L j j
+    simp only [↓reduceIte] at h
+    rw [covariance, N.L_mean] at h
+    simp_rw [sq]; exact h
+  have hD : ∫ ω, (X ω - μ) ^ 2 ∂P = τ2 + N.noiseV j v := by
+    have h1 := N.mse_vRule hτ j v hV 1
+    have h2 := N.mse_vRule hτ j v hV (-1)
+    have hR : ∀ z : ℝ, (fun ω => (N.vRule j v z ω - N.L j ω) ^ 2)
+        = fun ω => z ^ 2 * (X ω - μ) ^ 2 - 2 * z * ((X ω - μ) * (N.L j ω - μ))
+          + (N.L j ω - μ) ^ 2 := fun z => funext fun ω => by rw [hrule]; ring
+    have hI : ∀ z : ℝ, ∫ ω, (N.vRule j v z ω - N.L j ω) ^ 2 ∂P
+        = z ^ 2 * ∫ ω, (X ω - μ) ^ 2 ∂P - 2 * z * ∫ ω, (X ω - μ) * (N.L j ω - μ) ∂P
+          + ∫ ω, (N.L j ω - μ) ^ 2 ∂P := fun z => by
+      have i1 : Integrable (fun ω => z ^ 2 * (X ω - μ) ^ 2) P := hXc.integrable_sq.const_mul _
+      have i2 : Integrable (fun ω => 2 * z * ((X ω - μ) * (N.L j ω - μ))) P :=
+        (hXc.integrable_mul hLc).const_mul _
+      rw [hR, integral_add (f := fun ω => z ^ 2 * (X ω - μ) ^ 2
+          - 2 * z * ((X ω - μ) * (N.L j ω - μ))) (i1.sub i2) hLc.integrable_sq, integral_sub i1 i2,
+        integral_const_mul, integral_const_mul]
+    rw [hI, hA] at h1 h2
+    set s := τ2 + N.estVar j with hs
+    have e : ∫ ω, (X ω - μ) ^ 2 ∂P
+        = ((τ2 * N.estVar j / s + s * (1 - τ2 / s) ^ 2 + 1 ^ 2 * (N.noiseV j v - N.estVar j))
+          + (τ2 * N.estVar j / s + s * (-1 - τ2 / s) ^ 2 + (-1) ^ 2 * (N.noiseV j v - N.estVar j)))
+            / 2 - τ2 := by
+      linarith
+    rw [e]; field_simp; ring
+  -- `E(Y − μ)(x̄ᵛ − μ) = ρτ²`
+  have hCov : cov[Y, X; P] = ρ * τ2 := by
+    rw [hXdef, covariance_fun_sum_right hXt hY]
+    have : ∀ t, cov[Y, fun ω => v t / V * (N.L j ω + N.e j t ω); P] = v t / V * (ρ * τ2) :=
+      fun t => by
+        rw [covariance_const_mul_right]
+        show v t / V * cov[Y, N.L j + N.e j t; P] = _
+        rw [covariance_add_right hY (N.L_memLp j) (N.e_memLp j t), hYL, hYe, add_zero]
+    simp_rw [this]; rw [← sum_mul, hc, one_mul]
+  have hC : ∫ ω, (Y ω - μ) * (X ω - μ) ∂P = ρ * τ2 := by
+    rw [← hCov, covariance, hEX]
+    have hf : (fun ω => (Y ω - μ) * (X ω - μ))
+        = fun ω => (Y ω - P[Y]) * (X ω - μ) + (P[Y] - μ) * (X ω - μ) := funext fun ω => by ring
+    have i1 : Integrable (fun ω => (Y ω - P[Y]) * (X ω - μ)) P :=
+      (hY.sub (memLp_const _)).integrable_mul hXc
+    have i2 : Integrable (fun ω => (P[Y] - μ) * (X ω - μ)) P :=
+      (hXc.integrable one_le_two).const_mul _
+    rw [hf, integral_add i1 i2, integral_const_mul,
+      integral_sub (hXm.integrable one_le_two) (integrable_const μ), hEX]
+    simp
+  have hf : (fun ω => (Y ω - N.vRule j v z ω) ^ 2) = fun ω =>
+      (Y ω - μ) ^ 2 - 2 * z * ((Y ω - μ) * (X ω - μ)) + z ^ 2 * (X ω - μ) ^ 2 :=
+    funext fun ω => by rw [hrule]; ring
+  have i1 : Integrable (fun ω => (Y ω - μ) ^ 2) P := hYc.integrable_sq
+  have i2 : Integrable (fun ω => 2 * z * ((Y ω - μ) * (X ω - μ))) P :=
+    (hYc.integrable_mul hXc).const_mul _
+  have i3 : Integrable (fun ω => z ^ 2 * (X ω - μ) ^ 2) P := hXc.integrable_sq.const_mul _
+  rw [hf, integral_add (f := fun ω => (Y ω - μ) ^ 2 - 2 * z * ((Y ω - μ) * (X ω - μ)))
+      (i1.sub i2) i3, integral_sub i1 i2,
+    integral_const_mul, integral_const_mul, hC, hD]
+  field_simp
+  ring
+
+/-- **Two factors under drift** (Finding 122): with within-class weights of the right noise
+(`Nᵛ = N*`, i.e. `v ∝ w`, `noiseV_eq_estVar_iff`), a factor `z₁` beats the right `z*` held out
+iff it is closer to the drifted vertex `ρz*` (`abs_sub_vertex_lt_iff`: for `z₁ < z*`, iff
+`z₁ > (2ρ − 1)z*`). With other weights the term `(z*² − z₁²)(Nᵛ − N*)` enters as well. -/
+theorem mse_vRule_drift_lt_iff (hτ : 0 < τ2) (j : J) (v : ι j → ℝ) (hV : ∑ t, v t ≠ 0)
+    (hv : N.noiseV j v = N.estVar j) (z₁ ρ : ℝ) {Y : Ω → ℝ} (hY : MemLp Y 2 P)
+    (hYL : cov[Y, N.L j; P] = ρ * τ2) (hYe : ∀ t, cov[Y, N.e j t; P] = 0) :
+    P[fun ω => (Y ω - N.vRule j v z₁ ω) ^ 2]
+        < P[fun ω => (Y ω - N.vRule j v (τ2 / (τ2 + N.estVar j)) ω) ^ 2]
+      ↔ |z₁ - ρ * (τ2 / (τ2 + N.estVar j))|
+        < |τ2 / (τ2 + N.estVar j) - ρ * (τ2 / (τ2 + N.estVar j))| := by
+  have hN : 0 ≤ N.estVar j := div_nonneg (N.mean_S_nonneg j) (N.vol_pos j).le
+  have hd : 0 < τ2 + N.estVar j := by positivity
+  rw [N.mse_vRule_drift hτ j v hV z₁ ρ hY hYL hYe,
+    N.mse_vRule_drift hτ j v hV _ ρ hY hYL hYe, hv, sub_self, mul_zero, mul_zero, add_zero,
+    add_zero, add_lt_add_iff_left, mul_lt_mul_iff_right₀ hd, sq_lt_sq]
 
 end LevelNoisePortfolio
 
