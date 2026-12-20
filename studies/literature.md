@@ -226,7 +226,7 @@ Credibility is a BLUP; with estimated variances it is an EBLUP.
   datasets*, J. Comput. Graph. Stat. 15(3), 502–523 (checked by web search): kriging (the
   BLUP) with the covariance multiplied entrywise by a compactly supported correlation function,
   to make it sparse; tapered matrix stays positive definite by the Schur product theorem.
-  Kaufman, Schervish & Nychka (2008, JASA) extend it to likelihood estimation. Used: the idea
+  Kaufman, Schervish & Nychka (2008, *Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets*, JASA) extend it to likelihood estimation. Used: the idea
   that any correlation matrix is a valid taper; our damping `θ` is the taper
   `θ11ᵀ + (1-θ)I`, and `ρ^|tᵢ-tⱼ|` the exponential taper on ordered cohorts.
 - Schur (1911): the Hadamard product of PSD matrices is PSD (Mathlib
@@ -320,7 +320,7 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   `vecBalanced_buhlmannGisler`, both from `vecBalanced_of_mul_noise` (`UⱼSⱼ` constant).
   Check of §7.3 against the book done (2026-11-19). Bühlmann,
   Gisler & Kollöffel (2003), multidimensional credibility: cited by Englund et al., not read.
-- Frequency–severity with dependent risk profiles, Bayesian: Cheung, Ni, Oh & Woo (2021), IME
+- Frequency–severity with dependent risk profiles, Bayesian: Cheung, Ni, Oh & Woo (2021), *Bayesian credibility under a bivariate prior on the frequency and the severity of claims*, IME
   100, 274–295; Q-credibility (ARCH 2025 abstract, Tang): factors chosen to minimise the MSE of
   the *pure premium*, as Bühlmann (1974). Not read.
 - New here: in all of the above, risks/cohorts are independent (`K` block diagonal) and the
@@ -329,7 +329,7 @@ Read in full from casact.org (allowlisted in **lean** on 2026-11-19), except whe
   `μ̂ = (UᵀK⁻¹U)⁻¹UᵀK⁻¹x`; the best `Zⱼ` is `(Lⱼⱼ - EⱼᵀLW)(Kⱼⱼ - (UᵀK⁻¹U)⁻¹)⁻¹`.
 
 ### 7b. Estimating the structure matrix `Λ` (2026-11-27, for S65; from search results, not read)
-- De Vylder (1981), ASTIN Bull. 12(2), 115–131, and *Parameter estimation in credibility theory*
+- De Vylder (1981), *Practical credibility theory with emphasis on optimal parameter estimation*, ASTIN Bull. 12(2), 115–131, and *Parameter estimation in credibility theory*
   (ASTIN Bull.): Hachemeister's estimate of the covariance matrix is unsymmetric (symmetrised in
   practice), and no unbiased estimator of it is PSD in every sample. Used: why S65 projects onto
   the PSD cone (`ConeProjection.lean`).

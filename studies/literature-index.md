@@ -84,7 +84,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
 | Chernozhukov et al. | 2018 |  | §10x | not read | no |
-| Cheung, Ni, Oh & Woo | 2021 |  | §7a | abstract only | no |
+| Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |
 | Cheung, Yam & Zhang | 2022 | Satisficing credibility for heterogeneous risks | §10ag | abstract only | yes |
 | Chou | 2001 | , discrete NEFs (power series with bounded parameter space, e.g. negative binomial): the same characterization under weaker regularity. | §10aq | abstract only | no |
 | Chung & Kim | 1994 |  | §10bu | abstract only | no |
@@ -108,7 +108,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Datta, Ghosh, Steorts & Maples | 2011 |  | §10ac, §10ak | not read | yes |
 | Davidian & Carroll | 1986 |  | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 |  | §10c, §10h | abstract only | no |
-| De Vylder | 1981 |  | §7b | not read | no |
+| De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
 | De Vylder | 1982 |  | §10bb | not read | no |
 | Degenne et al. | 2025 |  | §10bf | abstract only | no |
 | Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn | not read | no |
@@ -227,7 +227,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Karimnezhad & Parsian | 2014 |  | §10bu | abstract only | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
-| Kaufman, Schervish & Nychka | 2008 |  | §6 | not stated | no |
+| Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
 | Ker & Goodwin | 2000 |  | §10ai | not read | no |
 | Ker, Tolhurst & Liu | 2016 |  | §10by | abstract only | no |
 | Khaitan et al. | 2026 |  | §10bx | full text | no |
