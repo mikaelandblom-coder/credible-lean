@@ -37,7 +37,7 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105}
+\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109}
 \deftags{D}{23,88,94}
 \deftags{N}{35,41,83,84,85,86,87}
 \makeatother
@@ -718,7 +718,10 @@ other items that are numerical, are collected after the list as ``to prove or ch
   \item\label{rv:cross} \textbf{The common shock does not enter the plug-in cross term} (Finding \F{94}): with equal
     volumes the in-sample cancellation expected from a common shock is false: the term is zero
     under normal noise and levels, and not positive otherwise, for every damping; with unequal volumes a non-normal shock enters, in the expected
-    direction but small.
+    direction but small. The general form is now proved (Finding \F{109}, Result \hb{res:crossTermFit}): for any $K$ linear in
+    its parameters and fitted by Henderson~III or MINQUE the first-order cross term involves only fourth cumulants (none
+    for Gaussian noise, no skewness), and for a known part of $K$ it is exactly the $g_4$ term of the Fay--Herriot MSE
+    estimator of Chen, Lahiri and Rao (2025): the bridge from small-area estimation to credibility.
   \item \textbf{Misstating the noise variance costs asymmetrically} (Finding \F{95}): the rate's
     error is the best one plus a square of the credibility's miss, so (Bühlmann--Straub, any
     distribution) an additive error that understates the noise costs more than the same
@@ -759,7 +762,8 @@ other items that are numerical, are collected after the list as ``to prove or ch
  \item Item~\ref{rv:three}: the cost for three cohorts with unequal covariances is a numerical
    example (Result \hb{res:pseudoTrue}); a sharp bound is open (Section~\ref{sec:open}).
  \item Item~\ref{rv:cross} (Finding \F{94}): the exact expression for the cross term is derived
-   on paper; the first-order formula, the unequal-volume case and the Monte Carlo are not proved.
+   on paper; the unequal-volume case and the Monte Carlo are not proved. The first-order formula for any $K$
+   linear in its parameters is proved (Finding \F{109}, Result \hb{res:crossTermFit}).
  \item Item~\ref{rv:bpos} (Finding \F{93}): the identity for the constrained weights is proved in Lean
    (Result \hb{res:gls}); that damping costs less than the constraint in short fits is
    simulation\tg{N}.}
@@ -904,6 +908,8 @@ series basics, simulation, R or Python.
     \emph{Credibility: Theory and Applications}, Academic Press.
   \item Frees, E. W. (2004). \emph{Longitudinal and Panel Data}. Cambridge University Press.
   \item Rao, J. N. K. and Molina, I. (2015). \emph{Small Area Estimation}, 2nd ed. Wiley.
+  \item Chen, S., Lahiri, P. and Rao, J. N. K. (2025). Mean squared prediction error estimators of EBLUP of a
+    small area mean under a semi-parametric Fay--Herriot model. \emph{Survey Methodology} 51(1), 233--250.
   \item Diebold, F. X. and Mariano, R. S. (1995). Comparing predictive accuracy. \emph{JBES} 13,
     253--263.
   \item Poon, J. (2013). \emph{Spatial cross-sectional credibility models with general dependence
