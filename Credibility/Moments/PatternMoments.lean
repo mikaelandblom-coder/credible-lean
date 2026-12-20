@@ -305,6 +305,19 @@ theorem cov_mul_mul_inSample_sameYear [IsProbabilityMeasure P] (Ui Uj ρt : Ω �
   rw [h0]
   ring
 
+/-- **The sign** (article 3, Prop 5.4): under the independence of `cov_mul_mul_inSample_sameYear`,
+positive means and a pattern factor with positive variance make the same-year cross-cohort
+covariance strictly positive. -/
+theorem cov_mul_mul_inSample_sameYear_pos [IsProbabilityMeasure P] (Ui Uj ρt : Ω → ℝ)
+    (hUi : Measurable Ui) (hUj : Measurable Uj) (hρt : Measurable ρt)
+    (hUjI : Integrable Uj P) (hρ2 : MemLp ρt 2 P)
+    (hi : IndepFun Ui (fun ω => (ρt ω, Uj ω)) P) (hj : IndepFun Uj ρt P)
+    (hmi : 0 < ∫ ω, Ui ω ∂P) (hmj : 0 < ∫ ω, Uj ω ∂P)
+    (hvar : 0 < (∫ ω, ρt ω * ρt ω ∂P) - (∫ ω, ρt ω ∂P) ^ 2) :
+    0 < ∫ ω, Ui ω * ρt ω * (Uj ω * ρt ω) ∂P - (∫ ω, Ui ω * ρt ω ∂P) * ∫ ω, Uj ω * ρt ω ∂P := by
+  rw [cov_mul_mul_inSample_sameYear Ui Uj ρt hUi hUj hρt hUjI hρ2 hi hj]
+  positivity
+
 end InSample
 
 /-! ### The shock fit with an in-sample pooled pattern -/

@@ -14,14 +14,13 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   full-rank or sum-to-one hypothesis on `A` in Theorem 3.1(i)–(ii); claims instead of loss ratios in Section 5).
   Differences: Corollary 3.2 is an "if and only if" for every target, in Lean for the cohort means
   (`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`) and for both models; the remark's one-target counterexample (Finding 120)
-  is a numerical check, not in Lean. Proposition 5.4: Lean has the covariance identity under the
-  independence the article assumes; the sign (`> 0`) is a hand remark.
+  is a numerical check, not in Lean. Proposition 5.4: Lean has the covariance identity and the sign under the
+  independence the article assumes.
 - **Second statement pass** (Claude Opus, 2026-12-20, after the owner asked whether every proof has a Lean proof that says the same):
   every declaration in the tables was read in the source (`Credibility/`) and set against the article's wording. Three
   differences, all resolved: Proposition 5.5 assumed unconditional moments, Lean assumes conditional ones (the article now uses
-  Lean's, which also allow level-dependent noise); Proposition 5.2(iii) is an affine recode, which `Core.blup_congr` (linear) covers
-  only in part (marked hand argument); Proposition 5.1 now lists the model-specific identities, not only the generic lemmas. Hand
-  steps that remain: "zero iff `Ac = d*`" in Theorem 3.1(ii) (from `K̄ ≻ 0`), the sign in Proposition 5.4, the "in particular" cases
+  Lean's, which also allow level-dependent noise); Proposition 5.2(iii) is an affine recode, now in Lean (`Benktander.errVar_bfLevelPrior`; `Core.blup_congr` is its linear part); Proposition 5.1 now lists the model-specific identities, not only the generic lemmas. Hand
+  steps that remain: "zero iff `Ac = d*`" in Theorem 3.1(ii) (from `K̄ ≻ 0`), the "in particular" cases
   of Corollary 3.2, and the sum of two prices in Section 4 (composed from three declarations). No `lake build` in this pass (docs
   environment); CI builds every listed declaration and checks it for `sorry` and axioms.
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
@@ -61,7 +60,7 @@ statements of the article are its instances after the recode by the volumes `w_u
 | Section 5, paragraph "On a real triangle" (CAS workers' compensation, paid) | not in Lean: script `studies/runs/article3-realdata.js` (Part 2), log entry S181; link ratios and ultimates as in `cas-bf.js` (S131) |
 | Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Benktander.errVar_bfLevelPrior`, `Benktander.bestZ_bfLevelPrior`, `Benktander.errVar_bfLevelPrior_best` (linear part in general: `Core.blup_congr`); (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
 | Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
-| Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`; the fitted correlation: `Factor.integral_crossHat_pattern` |
+| Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`, the sign `Factor.cov_mul_mul_inSample_sameYear_pos` (positive means, `Var ρ > 0`); the fitted correlation: `Factor.integral_crossHat_pattern` |
 | Proposition 5.5 (size belongs in the factor, not in the year weights) | `VarianceBlend.LevelNoisePortfolio.mse_vRule` (the three-term split), `VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV` (`Nᵛ ≥ N*`), `VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff` (equality iff `v = (V/W)w`, i.e. `v ∝ w`). Model `LevelNoisePortfolio`: conditional moments given a σ-algebra containing the levels, `E[e|·] = 0`, `E[eₜeₛ|·] = δₜₛSⱼ/wⱼₜ`, `Sⱼ` any random variable, `σⱼ² = E Sⱼ`; the article's hypotheses were aligned to it on 2026-12-20 (they had been unconditional, which Lean did not cover). Lean allows any real year weights with `Σ v ≠ 0` and needs `σⱼ² > 0` only for the equality case. The article's proof uses article 1's Lemmas 4.1 and 3.1 in place of Lean's direct algebra |
 | Section 5, paragraph "Company size in the noise" (CAS, `w^κ p`, two exponents, held-out splits) | not in Lean: scripts `article3-bootstrap.js` (S183), `article3-sizenoise.js` (S184), `article3-sizeheldout.js` (S185, S186), `article3-sizecurve.js` (S188); Proposition 5.5 against Monte Carlo: `sizeexp-theory.js` (S189); note `notes/size-exponent.md` |
 | the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |

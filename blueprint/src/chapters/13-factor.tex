@@ -884,7 +884,8 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
 \end{proof}
 
 \begin{theorem}[Finding 91, exact: a pattern fitted in sample]\label{thm:crossHat_inSample}
-  \lean{Credibility.Factor.cov_mul_mul_inSample, Credibility.Factor.cov_mul_mul_inSample_sameYear}
+  \lean{Credibility.Factor.cov_mul_mul_inSample, Credibility.Factor.cov_mul_mul_inSample_sameYear,
+        Credibility.Factor.cov_mul_mul_inSample_sameYear_pos}
   \leanok
   \uses{lem:mul_mul_indep}
   Let the pattern be fitted on the pricing triangles themselves, cohorts $i \ne j$, year $t$ newer
@@ -896,7 +897,8 @@ cohorts at lag $h \ge 1$ only the factor is left; at lag $0$ the factor and the 
         + \mathbb EU_{it}\,\mathbb E\bigl[\rho_t\rho_s(U_{js} - \mathbb EU_{js})\bigr].
   \]
   For the same year ($s = t$, with $U_{jt}$ independent of $\rho_t$) the last term vanishes:
-  $\operatorname{Cov}(U_{it}\rho_t, U_{jt}\rho_t) = \mathbb EU_{it}\,\mathbb EU_{jt}\operatorname{Var}\rho_t$, exactly.
+  $\operatorname{Cov}(U_{it}\rho_t, U_{jt}\rho_t) = \mathbb EU_{it}\,\mathbb EU_{jt}\operatorname{Var}\rho_t$, exactly,
+  which is strictly positive for positive means and $\operatorname{Var}\rho_t > 0$ (Proposition~5.4 of article~3).
 \end{theorem}
 \begin{proof}
   \leanok
