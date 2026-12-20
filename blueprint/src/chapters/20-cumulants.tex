@@ -2183,6 +2183,14 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   held-out scale of the factor is $0.40$ (S190). With year weights $v\not\propto w$ the term $(z^{*2}-z_1^2)(N^v-N^*)$ enters the comparison too.
 \end{remark}
 
+\begin{remark}[Finding 123: a year part of the noise, and the youngest ultimates]
+  The model above gives a row the noise $\sigma_j^2/w_{jt}$. For a chain-ladder ultimate the noise about the company level splits as $A+B/p$: a deviation of
+  the accident year's own level ($A$), carried whole by the projection, and the undeveloped cells ($B/p$). Rescaled by $w\,p$ it is $w(Ap+B)$, so a young row's
+  rescaled noise over a mature one's is $(Ap+B)/(A+B)\in[p,1]$, and its best weight relative to a mature row is $1/(s+(1-s)/p)$, $s=A/(A+B)$: $p$ only when $A=0$.
+  A size law in $w$ alone leaves the ratio at $1$. On the CAS triangle the ratio is $0.25\approx p$ in the largest third of the companies and near $1$ in the others
+  (S191): the gap of the youngest ultimates is the year part of large companies. Not yet in Lean.
+\end{remark}
+
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}
   \lean{Credibility.VcW.sum_sq_dev}
   \leanok

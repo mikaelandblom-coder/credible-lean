@@ -130,6 +130,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- Finding 123 (2026-12-20; S191): immature years as data: a year deviation carried whole by the chain-ladder projection makes a young year of a large company worth nearly a mature one (noise `A + B/p`); one sentence where the paper gives young years the volume `w p`.
 - Finding 121 (2026-12-20; article 8, Proposition 2.3 (split out of article 3, formerly its Proposition 5.5)): size belongs in the credibility factor, not in a company's year weights; the three-term split (best + factor price + year-weight price) and the CAS evidence (S183–S189, `notes/size-exponent.md`). Probably §5 near the immature-years / volume rule, or §9 data sets.
 - Finding 120 (2026-12-20): §3 "Restricted rules have an exact price": the sufficient condition for lossless cohort means (`K̄A` constant over periods) is also necessary when every cohort's level is to be priced; one target alone is not enough (counterexample with noise correlated across periods). Under fixed correlation now an "if and only if" in Lean.
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)

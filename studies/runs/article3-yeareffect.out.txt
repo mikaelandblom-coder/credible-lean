@@ -1,0 +1,54 @@
+S191: lag-1 against all-years rescaled noise, by company size, and three noise models (CAS paid WC, cutoff 1997, 83 companies)
+developed shares p_a = 0.243, 0.536, 0.705, 0.811, 0.877 (a = 1..5); tercile cuts by mean premium 2.04 / 16.46 $M
+
+fits on all scored rows (a < 0.9):
+  M0 constant nu:            nu = 0.437   (E.fitBS's all-years nu: 0.438); gamma deviance 3273.6
+  M1 nu0 / (w^kappa p):      kappa = 0.36, nu0 = 0.064; deviance 2102.2
+  M2 c + phi / (w p):        phi = 0.041, c = 0.0233 (loss ratio^2; sd of a year deviation 0.152); deviance 2111.6
+  M3 c + nu0 / (w^kappa p): kappa = 0.58, nu0 = 0.053, c = 0.0133; deviance 2070.9
+
+mean rescaled noise y by size tercile and seen-lag group: observed | M0 | M1 | M2 | M3 (model means over the same rows), n rows
+  t1 a=1       0.027 |  0.437 |  0.065 |  0.048 |  0.056   (19)
+  t1 a=2-3     0.028 |  0.437 |  0.064 |  0.057 |  0.061   (39)
+  t1 a=4-6     0.038 |  0.437 |  0.062 |  0.062 |  0.062   (69)
+  t1 a=7-10    0.037 |  0.437 |  0.053 |  0.060 |  0.056   (98)
+  t1 all       0.035 |  0.437 |  0.059 |  0.059 |  0.058   (225)
+  t2 a=1       0.222 |  0.437 |  0.213 |  0.084 |  0.138   (23)
+  t2 a=2-3     0.146 |  0.437 |  0.220 |  0.152 |  0.178   (46)
+  t2 a=4-6     0.165 |  0.437 |  0.201 |  0.170 |  0.182   (72)
+  t2 a=7-10    0.233 |  0.437 |  0.191 |  0.180 |  0.184   (103)
+  t2 all       0.195 |  0.437 |  0.202 |  0.163 |  0.178   (244)
+  t3 a=1       0.266 |  0.437 |  0.834 |  0.448 |  0.503   (27)
+  t3 a=2-3     1.318 |  0.437 |  0.934 |  1.204 |  0.958   (54)
+  t3 a=4-6     0.874 |  0.437 |  0.916 |  1.584 |  1.170   (84)
+  t3 a=7-10    1.060 |  0.437 |  0.760 |  1.398 |  1.027   (112)
+  t3 all       0.976 |  0.437 |  0.848 |  1.324 |  1.006   (277)
+  all a=1      0.185 |  0.437 |  0.415 |  0.217 |  0.258   (69)
+  all a=2-3    0.568 |  0.437 |  0.454 |  0.534 |  0.448   (139)
+  all a=4-6    0.391 |  0.437 |  0.425 |  0.665 |  0.514   (225)
+  all a=7-10   0.467 |  0.437 |  0.352 |  0.578 |  0.445   (313)
+  all all      0.437 |  0.437 |  0.399 |  0.563 |  0.449   (746)
+
+within-tercile gap, mean y at a = 1 over mean y at a = 7-10 (observed | M0 | M1 | M2 | M3):
+  t1   0.722 | 1.000 | 1.228 | 0.803 | 1.000
+  t2   0.953 | 1.000 | 1.113 | 0.469 | 0.751
+  t3   0.251 | 1.000 | 1.098 | 0.321 | 0.490
+  all  0.396 | 1.000 | 1.181 | 0.375 | 0.580
+
+composition: tercile shares of the a = 1 rows 0.28 / 0.33 / 0.39, of all rows 0.30 / 0.33 / 0.37;
+  a = 1 mean re-weighted to the all-rows mix: 0.179 (unweighted 0.185); all-rows mean 0.437
+
+mean premium w and volume v = w p of the scored rows, largest tercile: a=1 w 66.9, v 16.3; a=2-3 w 78.9, v 49.3; a=4-6 w 77.8, v 67.4; a=7-10 w 59.9, v 58.4
+
+company bootstrap, B = 1000: statistic  2.5% / 50% / 97.5%
+  M2 phi             0.022 / 0.041 / 0.075
+  M2 c               0.016 / 0.023 / 0.032
+  M1 kappa           0.280 / 0.360 / 0.450
+  deviance M1 - M2   -79.734 / -4.376 / 69.092
+  gap t1 (obs)       0.273 / 0.715 / 1.623
+  gap t2 (obs)       0.239 / 0.939 / 2.356
+  gap t3 (obs)       0.099 / 0.249 / 0.456
+  gap all (obs)      0.207 / 0.395 / 0.701
+  gap t3 (M2)        0.202 / 0.327 / 0.470
+  gap all (M2)       0.256 / 0.382 / 0.540
+  share c > 0: 1.000;  share M2 deviance below M1: 0.451;  share gap t3 < 1: 1.000

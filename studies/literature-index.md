@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-455 papers: 106 full text, 237 abstract only, 86 not read, 26 not stated; 117 in references.tex.
+459 papers: 106 full text, 241 abstract only, 86 not read, 26 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -57,6 +57,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bock | 1985 | On some significance tests in cluster analysis | §10bp | abstract only | no |
 | Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1 | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | Comparison of MINQUE and LMVQUIE by simulation | §10h | abstract only | no |
+| Bolancé, Guillén & Pinquet | 2008 |  | §10ci | abstract only | no |
 | Boor | 1992 | Credibility based on accuracy | §10ca | full text | no |
 | Boratyńska | 2008 | Posterior Regret Γ-Minimax Estimation of Insurance Premium in Collective Risk Model | §10bu | abstract only | no |
 | Borman, Goodwin & Coble | 2013 | Accounting for short samples and heterogeneous experience in rating crop insurance | §10by | abstract only | no |
@@ -75,7 +76,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann and Gisler | 2005 | A Course in Credibility Theory | §3, §7a, §8, §10c, §10h, §10q, §10y, §10ab, §10an, §10bf | full text | yes |
 | Bühlmann–Merz–Wüthrich et al. | 2006 | Final remark | §10bm | full text | yes |
 | Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson reserving method with repricing | §10ax | abstract only | no |
-| Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be | full text | yes |
+| Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be, §10ci | full text | yes |
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
 | Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3 | abstract only | no |
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
@@ -134,6 +135,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
+| El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci | abstract only | no |
 | El-Bassiouni | 1993 | A mixed model for loss ratio analysis | §10bc | not read | no |
 | Elton & Gruber | 1973 | , constant-correlation model; | §10aj | abstract only | no |
 | Engelman & Hartigan | 1969 | Percentage Points of a Test for Clusters | §10bp, §10bq | abstract only | no |
@@ -367,6 +369,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Rao-Yu | 1994 | Small-area estimation by combining time-series and cross-sectional data | §10av | not stated | no |
 | Reluga, Salvati, Ranjbar, Tzavidis & van der Laan | 2026 | , "Small area learning", arXiv:2610.15953 (v2, 2026-11-11). - | §10p | not stated | yes |
 | Riegel | 2015 | A quantitative study of chain ladder based pricing approaches for long-tail quota shares | §10bb | not read | no |
+| Riegel | 2018 | A generalized loss ratio method dealing with uncertain volume measures | §10ci | abstract only | no |
 | Riegel | 2022 | An incremental loss ratio method using prior information on calendar year effects | §10be | full text | no |
 | Riegel | 2026 | A chain ladder method using prior information on calendar year effects | §10be, §10bi | full text | yes |
 | Robbin | 1986 | A Bayesian Credibility Formula for IBNR Counts | §10ax | not read | no |
@@ -434,6 +437,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Venter | 1998 | Testing the assumptions of age-to-age factors | §10bm | not read | no |
 | Venter | 2003 | Credibility theory for dummies | §10ca | full text | no |
 | Venter | 2006 | Discussion of The mean square error of prediction in the chain ladder reserving method | §10bk, §10bl | full text | no |
+| Venter & Sahasrabuddhe | 2015 | A Note on Parameter Risk | §10ci | abstract only | no |
 | Wacek | 2007 | The Path of the Ultimate Loss Ratio Estimate | §10bb | abstract only | no |
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2 | full text | yes |
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg | abstract only | yes |

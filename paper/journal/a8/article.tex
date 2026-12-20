@@ -216,7 +216,7 @@ added is its place in the split of Proposition~\ref{prop:size}.
 Keep the year weights proportional to volume inside each company, and let the noise level depend on company size through the credibility factor alone: one extra parameter,
 fitted across companies. Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain.
 This is one triangle and fitted moments, an illustration and not a test. (Scripts \texttt{studies/runs/article3-bootstrap.js}, \texttt{article3-sizenoise.js}, \texttt{article3-sizeheldout.js},
-\texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
+\texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}, \texttt{article3-yeareffect.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
 
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
@@ -232,9 +232,12 @@ year-weight price on the largest. On a public triangle this is what held-out yea
     terms of order $1/J$, and with correlated companies it is not claimed.
   \item \emph{The drift.} The over-crediting of the largest companies on held-out years is named as the drift of the level, not explained: why the deviations of $1988$--$90$ persist weakly is open.
   \item \emph{The youngest ultimates.} At lag~1 the noise of an ultimate, rescaled by $w\,p$, is $0.19$ (95\% company-bootstrap interval $0.09$--$0.29$) against $0.44$ fitted over all
-    years. Under $\nu_0/(w^\kappa p)$ the rescaled noise is $\nu_0w^{1-\kappa}$, in which the developed share $p$ cancels, so company size alone does not obviously
-    explain the gap. Either the lag-1 fit weights the companies differently from the all-years fit, or the noise of a young ultimate scales with $p$ otherwise than as $1/p$,
-    which would bear on the constant noise ratio $\nu_u$ of article~3's Proposition~5.1. Splitting both fits by company size would separate the two; this is not done.
+    years. It is not company size in the sense of this article: under $\nu_0/(w^\kappa p)$ the rescaled noise is $\nu_0w^{1-\kappa}$, in which $p$ cancels, and the size mix of the
+    lag-1 rows is that of all rows. Split by size, the gap is in the largest third only (lag~1 over the mature lags $0.25$, interval $0.10$--$0.46$; $0.72$ and $0.95$ in the
+    other thirds, intervals containing $1$). It is the signature of a deviation of the accident year's own level, which a chain-ladder projection carries whole: if the
+    ultimate's noise is $A+B/p$, the year part $A$ and the undeveloped cells $B/p$, the ratio is $(Ap+B)/(A+B)$, between $p$ and $1$, and in the largest companies it is
+    close to $p=0.24$. Article~3's Proposition~5.1 holds (the year deviation belongs to the row's level); what is missing is a year effect in the fitted model, and with it a young
+    year of a large company deserves nearly a mature year's weight, not a quarter of it. How $A$ scales with the premium is open.
 \end{itemize}
 
 \section*{Statement on the use of AI}
