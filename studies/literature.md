@@ -1338,13 +1338,13 @@ Read from arXiv (HTML or PDF text). Where only a tool summary of a passage was s
     orthogonal projections onto the model space, in different inner products, and that the excess
     prediction risk is the squared distance to the truth in the BPE metric. Henderson, Varadhan & Louis
     (2023) give a compromise (CBP) that keeps the OBP's robustness and the EBLUP's efficiency under the
-    right model. Liu, Ma & Jiang (2022): the PR MSE estimator with the BPE variance is first-order robust
+    right model. Liu, Ma & Jiang (2022, *That Prasad–Rao is robust: estimation of mean squared prediction error of observed best predictor under potential model misspecification*, Statistica Sinica 32, 2217–2240): the PR MSE estimator with the BPE variance is first-order robust
     to misspecification. Open problem: the MSE conditional on the covariates.
   - **For us.** This confirms the direction of §10o's item. Under a correct (exchangeable) model, `b ∝ z` is MSE-optimal
     (`Core.blupWeight_optimal`) and gives exposure balance (§2.9). The BPE gives up both, for robustness when
     the collective mean is misspecified, e.g. levels trending with volume. A candidate result, once the formula is
     confirmed: the collective-mean weights that minimise the MSE conditional on the levels, and when they
-    differ from `b ∝ z`. Also noted: Stefan & Rao (2026) split each sample, fit on one half and predict
+    differ from `b ∝ z`. Also noted: Stefan & Rao (2026, *Design mean square error estimation for small area means under unit-level models*, submitted; title from the survey's reference list) split each sample, fit on one half and predict
     from the other, which gives a design-unbiased EB and its MSE (the cross-fitting remedy again, cf. Finding 35).
     Lahiri & Salvati (2023, *A nested error regression model with high-dimensional parameter for small area estimation*, JRSS B) let model parameters vary by area, with pooled estimating equations,
     next to our own-against-pooled variances (law (b)).
@@ -1984,8 +1984,9 @@ asymptotic (equivalence of Gaussian measures); the earlier "ch. 4" citation was 
   but distribution-free and across cohorts) is optimal for every premium `aᵀμⱼ` in the Loewner order
   (`CoreVector.bestZ_optimal_dotProduct`), so it dominates both and cannot misbehave in Robbin's sense of losing
   to unsplit. Layer moments from claims (`ΣY_ℓY_m/Σw`, capped fourth moments) are distribution-free. Not yet
-  checked: B&G ch. 5 (semi-linear credibility with truncation) and ch. 7 examples; Gillam (1989, 1992) on the
-  NCCI split; Mashitz & Patrik (1990, *Credibility for treaty reinsurance excess pricing*), Cockroft (2004, *Bayesian credibility for excess of loss reinsurance rating*, GIRO), Marcus (2010).
+  checked: B&G ch. 5 (semi-linear credibility with truncation) and ch. 7 examples; Gillam (1992, *Parametrizing the Workers
+  Compensation Experience Rating Plan*, PCAS 79, 21–56; Robbin's list dates it 1989, PCAS 76, which is wrong) and Gillam (1992,
+  *Workers Compensation Experience Rating: What Every Actuary Should Know*, PCAS 79, 215–239) on the NCCI split; Mashitz & Patrik (1990, *Credibility for treaty reinsurance excess pricing*), Cockroft (2004, *Bayesian credibility for excess of loss reinsurance rating*, GIRO), Marcus (2010).
 - *Lindskog & McNeil (2003), "Common Poisson shock models: applications to insurance and credit risk
   modelling", ASTIN Bulletin 33(2), 209–238 (open copy at casact.org; abstract only).* Counts of several loss
   types driven by shared Poisson shocks (dependent counts), optionally dependent severities. **For us**
@@ -2289,7 +2290,7 @@ abstracts and search listings only.
   prior, BS is the exact Bayes premium for Tweedie models (Poisson, gamma, compound Poisson–gamma), volumes included.
   **Used:** the counterexample of Finding 70 (no predictor beats BS there, so neither does the joint blend).
   Diaconis & Ylvisaker (1979) characterize conjugacy by posterior linearity; Landsman & Makov (1998, 1999) for the EDF.
-- **Le Courtois (2021, *q-Credibility*, Variance; first written here as 2016, NAAJ, unverified)**, Metiri et al. (2024, quantile credibility), Zhao & Poudyal (2025, *Robust quadratic credibility*,
+- **Le Courtois (2021, *q-Credibility*, Variance; first written here as 2016, NAAJ, unverified)**, Arafa, Metiri, Saadoun & Remita (2024, *On quantile credibility estimators under an equal correlation structure over risks*, Stat. Optim. Inf. Comput. 12(5), 1325–1341; cited here earlier as "Metiri et al."), Zhao & Poudyal (2025, *Robust quadratic credibility*,
   Ann. Actuar. Sci.): the best predictor linear in `Xₜ` and `Xₜ²`. The joint blend's `μ` coordinate is a constrained
   q-credibility (squares enter only through `σ̂²`). Their Poisson-gamma example is conjugate, so its gain must be zero in
   the weighted-mean form; Hong & Martin's discussion (2021) makes the conjugacy point. **Used:** framing; our addition is
@@ -2841,7 +2842,7 @@ Goal: verify every `paper/references.tex` entry that was marked unchecked, and s
     **Thm 4.2** under `E[C/U | U] = p`, `Var[C/U | U] = p q β²(U)` (Mack's scaling, our `σ² = p(1−p)s²`): `Z* = p/(p + t)`,
     `t = Eα²/(Var U^BC + Var U − Eα²)`. With `Var U^BC = 0` (prior exact) this is our `Benktander.bestZ_mack`; the extra term is the
     prior's own estimation variance. Thm 4.3 gives the three MSEs. **Agrees with Finding 76; no contradiction.**
-  - §5–6 estimate it "pragmatically": `Var U^BC` from Mack (1997); `Var U = f·Var U^BC`, `f ≥ 1`; `β` constant (Beta ratio). Choosing
+  - §5–6 estimate it "pragmatically": `Var U^BC` from Mack (1997, *Schadenversicherungsmathematik*, Verlag Versicherungswirtschaft, §3.2.2); `Var U = f·Var U^BC`, `f ≥ 1`; `β` constant (Beta ratio). Choosing
     the parameters to minimise the variance of `R^c` gives `t* = (f − 1 + q + √((f+1)² + q²))/2`, parameter-free; with **`f = 1`**
     `t* = (q + √(q²+4))/2 ≥ 1`, so **`Z* ≤ 1/2`**. `f` and `β` are not estimated from the data (set by a variance-minimising
     argument), so this is not the Henderson-III plug-in of `Factor.benktander_bestZ_plugIn`; `Z* ≤ 1/2` holds only in the `f = 1` corner.

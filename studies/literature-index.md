@@ -25,6 +25,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Andrews | 1993 | Exactly median-unbiased estimation of first order autoregressive/unit root models | §10h | abstract only | no |
 | Angelica, Nurrohmah & Fithriani | 2021 | Bühlmann credibility model with correlated risk parameters | §10ao | abstract only | no |
 | Antonio & Beirlant | 2006 | Actuarial statistics with generalized linear mixed models | §8 | full text | no |
+| Arafa, Metiri, Saadoun & Remita | 2024 | On quantile credibility estimators under an equal correlation structure over risks | §10ap | abstract only | no |
 | Arlot & Celisse | 2010 | A survey of cross-validation procedures for model selection | §10ah | not read | no |
 | Armstrong, Kolesár & Plagborg-Møller | 2022 | Robust Empirical Bayes Confidence Intervals | §10bt | abstract only | no |
 | Atanasiu | 2007 | Insurance problems obtained using the software package CRAC 2.0 | §10ao | abstract only | no |
@@ -162,7 +163,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gibbs, Cherian & Candès | 2025 | Conformal prediction with conditional guarantees | §10cc | abstract only | no |
 | Gigante, Picech & Sigalotti | 2013 | Prediction error for credible claims reserves: an h-likelihood approach | §10ax | abstract only | no |
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
-| Gillam | 1989 |  | §10af | not stated | no |
+| Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
@@ -270,7 +271,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Lindskog & McNeil | 2003 | Common Poisson shock models | §10af, §10bm | abstract only | yes |
 | Liu | 2014 | Portfolio selection via shrinkage by cross validation | §10br | abstract only | no |
 | Liu & Ker | 2020 | Rating Crop Insurance Contracts with Nonparametric Bayesian Model Averaging | §10by | abstract only | no |
-| Liu, Ma & Jiang | 2022 |  | §10p | not stated | no |
+| Liu, Ma & Jiang | 2022 | That Prasad–Rao is robust: estimation of mean squared prediction error of observed best predictor under potential model misspecification | §10p | not stated | no |
 | Liu & Ramsey | 2023 | Incorporating historical weather information in crop insurance rating | §10ai | not read | no |
 | Lo, Fung & Zhu | 2006 | Generalized estimating equations for variance and covariance parameters in regression credibility models | §8, §10ac | full text | yes |
 | Longford | 2013 | Assessment of precision with aversity to overstatement | §10bg | abstract only | no |
@@ -281,7 +282,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack | 1990 | Improved estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Mack | 1993 | Distribution-free calculation of the standard error of chain ladder reserve estimates | §4, §7b, §10ay, §10ba, §10bk, §10bl, §10bm | full text | yes |
 | Mack | 1994 | Measuring the variability of chain ladder reserve estimates | §10bm | not read | no |
-| Mack | 1997 |  | §10bj | full text | no |
+| Mack | 1997 | Schadenversicherungsmathematik | §10bj | full text | no |
 | Mack | 1999 | The standard error of chain ladder reserve estimates: recursive calculation and inclusion of a tail factor | §10bm | full text | no |
 | Mack | 2000 | Credible claims reserves: the Benktander method | §10ax, §10bk | full text | yes |
 | Mack & Fackler | 2003 | Exposure-rating in liability reinsurance | §10bh, §10bo | abstract only | no |
@@ -297,7 +298,6 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Merz & Wüthrich | 2007 | Prediction error of the chain ladder reserving method applied to correlated run-off triangles | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
 | Merz & Wüthrich | 2008 | Modelling the claims development result for solvency purposes | §10bl | full text | yes |
 | Merz, Wüthrich & Hashorva | 2013 | Dependence modelling in multivariate claims run-off triangles | §10bn | full text | no |
-| Metiri et al. | 2024 |  | §10ap | abstract only | no |
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
@@ -390,7 +390,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Shumway & Stoffer | 1982 | An approach to time series smoothing and forecasting using the EM algorithm | §10h | abstract only | no |
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
-| Stefan & Rao | 2026 |  | §10p, §10bt | abstract only | no |
+| Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2 | full text | yes |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
