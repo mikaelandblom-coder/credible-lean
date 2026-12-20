@@ -96,7 +96,7 @@ easily a reader can follow the proofs:
 practitioner can't use 1 or 3 without fitting). 5 and 4 after; 6 only if the owner wants it.
 
 Posting vs drafting (owner, 2026-12-20): post about one a month, in the order above (article 1
-posted 2026-12-19, so the next around 2026-01-19). Drafts of all remaining articles may move ahead
+posted 2026-12-19, so the next around 2027-01-19). Drafts of all remaining articles may move ahead
 in parallel; the one due next gets the polishing first.
 
 ## A book?
