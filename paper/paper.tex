@@ -1259,8 +1259,16 @@ excess error over the full predictor is again an exact quadratic form in the
 weights (\hb{res:blup}{27}). So aggregated data
 never beat the cells when the covariances are known, and the cost of
 aggregating is a formula, not a simulation. Aggregating the cells to cohort means is free
-when volume shares are stable or the cohorts uncorrelated, and costs under 1\% for realistic share
-drift (more only when shares cross and $\rho$ is high; \finding{92}).
+exactly when the cell covariance, applied to the best cohort-mean weights, is constant over each
+cohort's periods (\finding{92}): a test on the covariance, not a simulation. Two cases pass it
+under fixed correlation: uncorrelated cohorts, and volumes that grow in proportion. Otherwise
+the price is the exact quadratic form above. With a correlation of $0.6$ or less and one
+cohort growing 20\% a year against a flat one, it is under 1\% (0.16\% at $0.3$, 0.91\% at
+$0.6$); at $0.9$ the same growth costs 6.9\%, and shares that mildly cross
+($(1,1.5;\,1.5,1)$) 17\% (\study{179}). A common shock changes the test (\finding{119}): proportional volumes then
+lose, because the shock does not shrink with volume, and the cohort means are lossless only when each cohort's weighted cell variance is flat
+over time, which with volume shares means constant volumes. For volumes $(1,2;\,2,4)$ and shock variance
+$0.3$--$0.6$ the loss is 2.0--3.9\%; uncorrelated cohorts with an own shock lose 4.0\%.
 
 One rule practitioners use is worth spelling out: weighting a cohort's own
 years by recency, $\lambda^{\text{age}}$ (exponential smoothing; Morris
