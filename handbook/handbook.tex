@@ -297,7 +297,8 @@ formalization, counterexamples included, with its Lean proof.
 \end{result}
 \use Keep the year weights $w_t$ inside each company and let company size enter the noise only through $z$.
 \begin{caveat}
-  The wrong-weights term grows like $z^2$: it costs most where credibility is high.
+  The wrong-weights term grows like $z^2$: it costs most where credibility is high. Scored against a level $Y$ of other years with $\cov(Y, \mu_j) = \rho\tau^2$, the factor term becomes $(\tau^2 + N^\ast)(z - \rho z^\ast)^2$: under drift the best held-out factor is $\rho z^\ast$, so check the held-out scale of the factor before reading a held-out loss as evidence against size in $z$ (Finding 122).
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
 \end{caveat}
 
 \begin{result}[Which weights balance the blend]\label{res:balance}
@@ -3411,6 +3412,10 @@ which has the details. The paper explains each where it belongs.
   \item[{121. Size belongs in $z$, not in the within-company weights.}] With noise $\sigma_j^2/w_{jt}$ (any given $\sigma_j^2$), a rule with year weights $v$ and factor $z$ errs by the best error plus $(\tau^2 + N^\ast)(z - z^\ast)^2 + z^2(N^v - N^\ast)$, and $N^v \ge N^\ast$ with equality iff $v \propto w$ (Result~\ref{res:sizeInZ}).
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV}
+  \item[{122. A drifting level moves the best factor to $\rho z^\ast$.}] Scored against a level $Y$ with $\cov(Y, \mu_j) = \rho\tau^2$ and uncorrelated with the noise, the rule of Result~\ref{res:sizeInZ} errs by $\mathbb E(Y - \mu)^2 - \rho^2\tau^4/(\tau^2 + N^\ast) + (\tau^2 + N^\ast)(z - \rho z^\ast)^2 + z^2(N^v - N^\ast)$. With $v \propto w$ the right factor $z^\ast$ loses against a smaller $z_1$ iff $z_1 > (2\rho - 1)z^\ast$: a size-aware factor is exposed where the volume rule's factor is already close (the CAS middle third, S190).
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
+  \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift_lt_iff}
+  \lean{Credibility.VarianceBlend.abs_sub_vertex_lt_iff}
 \end{description}
 
 \end{document}
