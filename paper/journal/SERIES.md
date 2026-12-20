@@ -82,7 +82,7 @@ easily a reader can follow the proofs:
 
 ### Found while drafting article 3 (2026-12-20)
 
-- **Size in the noise (Finding 121, S188, S189; `notes/size-exponent.md`).** Candidate for article 3 (or a later episode): the three-term split `MSE = best + (τ²+N*)(z−z*)² + z²(Nᵛ−N*)` (Lean `mse_vRule`) says a single noise exponent on the cell's premium fixes `z` and pays in the within-company weights, so it wins for small and loses for large companies. Not drafted; the selection rule for the fitted exponent (note §3) stays second order and out of the claim.
+- **Size in the noise (Finding 121, S188, S189; `notes/size-exponent.md`).** Drafted into article 3 (2026-12-20) as Proposition 5.5 with the CAS evidence: the three-term split `MSE = best + (τ²+N*)(z−z*)² + z²(Nᵛ−N*)` (Lean `mse_vRule`) says a single noise exponent on the cell's premium fixes `z` and pays in the within-company weights, so it wins for small and loses for large companies. The selection rule for the fitted exponent (note §3) stays second order and out of the claim.
 
 - **Proportional volumes are lossless for cohort means under (M2) only.** Under a common shock the cohort
   means need constant volumes (article 3, Corollary 3.2; S179). Article 1's sentence that the two-stage predictor's excess

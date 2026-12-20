@@ -37,7 +37,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Corollary 3.2 (free aggregation, iff for every target) | `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff` (any `K̄ ≻ 0`; the "if" part is `Core.blup_cells_eq_cohortAgg_mulVec`, from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the "only if" part is `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`, `Core/CohortMeans.lean`); (a) under (M2): `Model.cellCov_mul_aggMat_const_iff` (the "if and only if" for `K̄A`), `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`, `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
 | Corollary 3.2 (b) common shock | Lean: `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (the predictor), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
-| Example 3.5 (Hachemeister, at fitted moments) | not in Lean: script `studies/runs/article3-realdata.js` (Part 1), output `article3-realdata.out.txt`, log entry S181; uses `E.fitVC`, `E.fitBS` of `app/engine.js` |
+| Example 3.5 (Hachemeister, at fitted moments) | not in Lean: script `studies/runs/article3-realdata.js` (Part 1), output `article3-realdata.out.txt`, log entry S181; held-out quarters `article3-heldout.js` (S182); uses `E.fitVC`, `E.fitBS` of `app/engine.js` |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
 ## Section 5: immature years
@@ -52,6 +52,8 @@ statements of the article are its instances after the recode by the volumes `w_u
 | Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Core.blup_congr`; (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
 | Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
 | Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`; the fitted correlation: `Factor.integral_crossHat_pattern` |
+| Proposition 5.5 (size belongs in the factor, not in the year weights) | `VarianceBlend.LevelNoisePortfolio.mse_vRule` (the three-term split), `VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV` (`Nᵛ ≥ N*`), `VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff` (equality iff `v ∝ w`). Lean is more general: the class noise may depend on the level (Finding 69's model, `σⱼ²` its mean) and the year weights need only `Σ v ≠ 0` |
+| Section 5, paragraph "Company size in the noise" (CAS, `w^κ p`, two exponents, held-out splits) | not in Lean: scripts `article3-bootstrap.js` (S183), `article3-sizenoise.js` (S184), `article3-sizeheldout.js` (S185, S186), `article3-sizecurve.js` (S188); Proposition 5.5 against Monte Carlo: `sizeexp-theory.js` (S189); note `notes/size-exponent.md` |
 | the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |
 
 ## Findings in scope (SERIES.md lesson: account for every Finding before drafting)
@@ -77,6 +79,10 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 19 the cost of ignoring correlation | article 1 |
 | 114 two cohorts under a shock with loadings | not used (factor range, article 1) |
 | 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
+| **121** size belongs in `z`, not in the within-company weights | Proposition 5.5 and the paragraph after it (S183–S189); the second-order selection rule for the fitted exponent (`notes/size-exponent.md` §3) is not stated, as in the Finding |
+| 69 class noise: premium weights with `z` from the class noise are the BLUP | the model of Proposition 5.5 (uncorrelated companies, class noise `σⱼ²`); its BLUP statement is the case `v ∝ w`, `z = z*` |
+| 116, 117 zero-heavy cohorts; noise growing with the level biases the fitted mean | not used: estimation (article 2) |
+| 118 a client blended with a market that contains it | not used: factor range (article 1's territory) |
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
 Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20; the shock-model condition is Finding 119, the converse of Corollary 3.2 is Finding 120.

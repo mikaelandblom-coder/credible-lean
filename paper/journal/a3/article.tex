@@ -7,7 +7,10 @@
 % full account and article 1 by its SSRN DOI. Not synced with paper/paper.tex.
 % Once posted, the file is frozen (scripts/journal_check.py): a new version is a new entry
 % in paper/journal/series.json and in this article's CHANGELOG.md.
-% Every printed number is recomputed by studies/runs/article3-numbers.js (output article3-numbers.out.txt).
+% Every printed number is recomputed by a script in studies/runs/: article3-numbers.js (Sections 3-5, the
+% invented examples), article3-realdata.js and article3-heldout.js (Hachemeister, CAS triangle),
+% article3-bootstrap.js, article3-sizenoise.js and article3-sizecurve.js (company size in the noise);
+% Proposition 5.5 is checked against Monte Carlo by sizeexp-theory.js.
 \documentclass[11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -69,6 +72,10 @@ equal to its exposure times its developed share. This loses nothing against usin
 it as if it were mature has an exact price, and a Bornhuetter--Ferguson ultimate used as data is
 shrunk twice. A year's own ultimate loss ratio is predicted best by Bornhuetter--Ferguson with the
 credibility estimate of its level as prior (Mack's credible reserve).
+(3)~When a company's noise depends on its size, size belongs in the credibility factor, not in the weights of
+the company's own years: the error splits exactly into the best error, the price of a wrong factor and the price of
+wrong year weights, and on a public reserving triangle this split explains why one noise exponent on the
+premium helps small companies and hurts large ones.
 Every result is also machine-checked in Lean~4, except those the concordance lists.
 Written with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
@@ -127,6 +134,9 @@ uses the common-shock form throughout.
     credibility estimate of its level as prior (Corollary~\ref{cor:bfult}); and a development pattern
     pooled over cohorts correlates their ultimates although no market shock exists
     (Proposition~\ref{prop:pattern}).
+  \item \emph{Company size in the noise.} With company noise $\sigma_j^2/w_{jt}$ and any $\sigma_j^2$, for instance growing with
+    the company's size, a rule with year weights $v$ and factor $z$ has the best error plus a factor price and a year-weight price
+    (Proposition~\ref{prop:size}); size belongs in $\sigma_j^2$, hence in $z$, while the year weights stay proportional to volume.
 \end{enumerate}
 The living paper (Andblom 2026b) gives the full account, the other extensions, and the simulation studies; this
 article cites article~1 for what it proves there and proves what is new.
@@ -134,7 +144,7 @@ article cites article~1 for what it proves there and proves what is new.
 \paragraph{Organization.}
 Section~\ref{sec:setting} fixes the setting and one lemma. Section~\ref{sec:cost} proves the price of a
 restricted rule and applies it to cohort means. Section~\ref{sec:reading} says how to read it. Section~\ref{sec:immature} treats
-immature years. Section~\ref{sec:conclusion} lists what is not settled.
+immature years and, at its end, company size in the noise. Section~\ref{sec:conclusion} lists what is not settled.
 
 % ===========================================================================
 \section{Setting and tools}\label{sec:setting}
@@ -358,9 +368,13 @@ of using the means rather than the cells.
   ($\Kc Ac^*$ is not constant over the quarters), and negligible. With Bühlmann--Straub fitted instead ($\rho=0$) the price is exactly $0$ for every state
   (Corollary~\ref{cor:free}(a)). The volume pattern explains it: the states' shares move within $3.3$ percentage points over the twelve
   quarters and never change order, and each state's own volume varies by $8$ to $12\%$ around its mean, close to proportional volumes
-  (rows 3 and~6 of the table, not the crossing shares of rows 1 and~2). This is an illustration at fitted moments, not a test: the
-  moments are the fitted ones on both sides, and whether the cell predictor keeps its advantage after fitting a $60\times60$ covariance
-  from five states is the first item of Section~\ref{sec:conclusion}, ``What is not settled''. (Script \texttt{studies/runs/article3-realdata.js}.)
+  (rows 3 and~6 of the table, not the crossing shares of rows 1 and~2). On held-out quarters the picture is the same: with the model
+  fitted on the first $4$, $6$ or $8$ quarters and each state's claim-weighted mean of the remaining quarters as the target, the fitted
+  correlated rule on the state means has $0.19$, $0.22$ and $0.09\%$ more model error than the cell predictor, and against the
+  realized held-out means its squared error, summed over the five states, is $5.8$, $6.0$ and $2.2\%$ larger. This is an illustration at fitted
+  moments, not a test: five states, one sequence of splits, and the moments are the fitted ones on both sides; whether the cell predictor keeps
+  its advantage after fitting a $60\times60$ covariance from five states is the first item of Section~\ref{sec:conclusion}, ``What is not settled''.
+  (Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-heldout.js}.)
 \end{example}
 
 \paragraph{Why cohort means can lose.}
@@ -501,10 +515,12 @@ $a=1,\dots,5$. Fit Bühlmann--Straub to the chain-ladder ultimates with volume $
 with the credibility blend. Against entering all ten years as ultimates with volume $w\,p$ (the best rule), dropping the latest $1$, $2$, $3$, $5$ years
 costs $2.3,\ 8.2,\ 17.9,\ 51\%$ of the level error ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$,
 costs $14.9\%$ ($7.2\%$ more typical error). An accident year seen at $p=0.24$ carries a quarter of a mature year's weight and is still worth keeping.
-Two limits, both at fitted moments and not a test. The model has no year effect. And the check of the volume rule only partly holds: rescaled by $w\,p$ the
-noise of the ultimates is $0.19$ for the youngest year against $0.44$ fitted over all years ($0.57$, $0.39$, $0.47$ for lags $2$--$3$, $4$--$6$, $7$--$10$), so the youngest ultimates are less noisy
-than the volume rule says. (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.
-Script \texttt{studies/runs/article3-realdata.js}.)
+Two limits, both at fitted moments and not a test. The model has no year effect. And the volume rule holds within a company but not
+between companies: rescaled by $w\,p$, the noise of the youngest ultimates is $0.19$ (95\% company-bootstrap interval $0.09$--$0.29$) against
+$0.44$ fitted over all years, and the reason is mostly company size. The rescaled noise grows with the premium ($0.05$, $0.22$, $1.04$ in the
+thirds of the cells by premium), so a large company's year is less noisy than a small one's, but by less than its premium says.
+The end of this section treats this. (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.
+Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.js}.)
 
 \begin{proposition}[Bornhuetter--Ferguson shrinks twice]\label{prop:bf}
   Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
@@ -626,6 +642,62 @@ So a fitted noise correlation on immature data is partly pattern error: it is po
 exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance. Fitting the pattern on the very triangles being priced adds terms that depend
 on higher moments of the claims; we do not treat that case.
 
+\paragraph{Company size in the noise.}
+The volume rule gives a row of volume $w$ the noise $\nu/w$, with one $\nu$ for every company. On the triangle above this fails between
+companies. Fitted as $\nu_0/(w^\kappa p)$, the exponent is $\hat\kappa=0.34$ (95\% company-bootstrap interval $0.26$--$0.43$): the noise of
+an ultimate falls only like $w^{0.34}$. With that fit taken as true, the prices of the triangle paragraph barely move (dropping the latest
+$1$, $2$, $3$, $5$ years costs $2.5$, $8.8$, $18.8$, $52.9\%$; young years entered as mature $17.0\%$), and the new cost is ignoring size:
+volume $w\,p$ with one $\nu$ costs $22.0\%$. But one exponent on the cell's premium does two things at once. It changes how much
+credibility a company gets, and it changes how a company's own years are weighted against each other. The next proposition
+separates the two. It is stated for uncorrelated companies ($R=\tau^2I$, no year effect), where (M2) and (S) agree, and with the overall
+mean $\mu$ known.
+
+\begin{proposition}[Size belongs in the factor, not in the year weights]\label{prop:size}
+  Let company $j$ have observations $X_{jt}=\mu_j+e_{jt}$, $t=1,\dots,n$, with volumes $w_{jt}>0$ (the developed share folded in),
+  $W_j=\sum_tw_{jt}$, $\mathrm E\mu_j=\mu$ and $\Var\mu_j=\tau^2>0$; the $e_{jt}$ have mean $0$, are uncorrelated with each other and with $\mu_j$, and
+  $\Var e_{jt}=\sigma_j^2/w_{jt}$, where $\sigma_j^2>0$ is any given number, for instance one that grows with the company's size. Put
+  $N^*_j=\sigma_j^2/W_j$ and $z^*_j=\tau^2/(\tau^2+N^*_j)$. For year weights $v_{jt}$ with $V_j=\sum_tv_{jt}\ne0$ and a factor $z$, the rule
+  $\hat\mu_j=\mu+z(\bar X^v_j-\mu)$, $\bar X^v_j=\sum_tv_{jt}X_{jt}/V_j$, has
+  \[
+    \mathrm E(\hat\mu_j-\mu_j)^2=\underbrace{\frac{\tau^2N^*_j}{\tau^2+N^*_j}}_{\text{best}}
+      +\underbrace{(\tau^2+N^*_j)(z-z^*_j)^2}_{\text{wrong factor}}
+      +\underbrace{z^2\,(N^v_j-N^*_j)}_{\text{wrong year weights}},\qquad
+    N^v_j=\frac{\sigma_j^2}{V_j^2}\sum_t\frac{v_{jt}^2}{w_{jt}} ,
+  \]
+  and $N^v_j\ge N^*_j$, with equality if and only if $v_{jt}$ is proportional to $w_{jt}$.
+\end{proposition}
+\begin{proof}
+  \emph{Step 1: the error.} $\hat\mu_j-\mu_j=z(\bar X^v_j-\mu_j)-(1-z)(\mu_j-\mu)$, and $\bar X^v_j-\mu_j=\sum_tv_{jt}e_{jt}/V_j$ has mean $0$, variance
+  $\sum_tv_{jt}^2\sigma_j^2/(w_{jt}V_j^2)=N^v_j$, and is uncorrelated with $\mu_j$. So $\mathrm E(\hat\mu_j-\mu_j)^2=z^2N^v_j+(1-z)^2\tau^2$.
+  \emph{Step 2: complete the square.} Write $z^2N^v_j=z^2N^*_j+z^2(N^v_j-N^*_j)$. The quadratic $f(z)=z^2N^*_j+(1-z)^2\tau^2$ has leading
+  coefficient $\tau^2+N^*_j$ and its minimum at $z^*_j$, where $f(z^*_j)=\bigl(\tau^4N^*_j+{N^*_j}^2\tau^2\bigr)/(\tau^2+N^*_j)^2=\tau^2N^*_j/(\tau^2+N^*_j)$;
+  hence $f(z)=f(z^*_j)+(\tau^2+N^*_j)(z-z^*_j)^2$ (the vertex form of Lemma~\ref{lem:vertex}).
+  \emph{Step 3: Cauchy--Schwarz with its remainder.} Expanding the square,
+  $\sum_t\bigl(v_{jt}-(V_j/W_j)w_{jt}\bigr)^2/w_{jt}=\sum_tv_{jt}^2/w_{jt}-2V_j^2/W_j+V_j^2/W_j=\sum_tv_{jt}^2/w_{jt}-V_j^2/W_j$.
+  Multiplying by $\sigma_j^2/V_j^2>0$ gives $N^v_j-N^*_j=\frac{\sigma_j^2}{V_j^2}\sum_t\bigl(v_{jt}-(V_j/W_j)w_{jt}\bigr)^2/w_{jt}\ge0$, which is zero exactly when
+  $v_{jt}=(V_j/W_j)w_{jt}$ for every $t$.
+\end{proof}
+
+The factor price vanishes as $z^*_j\to1$ (and as $z^*_j\to0$); it matters at moderate credibility. The year-weight price grows like
+$z^2$, so the largest, most credible companies pay it in full. Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies,
+get the factor about right for every size but weight a company's own years wrongly whenever its premium moves over the years.
+The proposition predicts that such a rule wins for small companies and loses for large ones. On held-out years of the triangle it does:
+fitted on accident years $1988$--$92$, $1988$--$90$ or $1988$--$94$ and scored on the later ones, it beats volume $w\,p$ by $12$, $13$ and
+$30\%$ of the level error in the smallest third of the companies by premium, and loses $3.8$, $6.8$ and $7.6\%$ in the largest third.
+Fitting two exponents shows why. Within a company the noise follows $1/w$ (exponents $1.05$, $0.87$, $0.95$, bootstrap intervals containing $1$);
+between companies it falls only like $c^{-\kappa_B}$, $\kappa_B$ between $0.29$ and $0.44$, with the company's mean premium $c$.
+Exchanging the two parts of the rules puts the small-company gain entirely in the factor (volume $w\,p$ with the size-aware factor gains
+$12$, $18$, $29\%$) and the large-company loss entirely in the year weights (year weights $w^\kappa p$ with the factor of $w\,p$ lose $4.4$, $7.3$,
+$6.8\%$): the two excess terms of the proposition. The rule with both parts right keeps the year weights $w_{jt}p_t$ and lets size enter only
+$\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Against volume $w\,p$ it gains $7.0$, $1.1$ and $21.5\%$ per company, ties premium-weighted
+($-0.2$, $+1.6$, $-0.6\%$, bootstrap intervals containing $0$) and does not lose in the largest third ($-0.8$, $-1.3$, $-0.4\%$); it loses only in the
+middle third of the split with three training years ($+10\%$). In practice: keep the year weights proportional to volume inside each company, and let
+the noise level depend on company size through the credibility factor alone, one extra parameter fitted across companies.
+Again one triangle and fitted moments. Both rules give the largest companies too much credibility on the held-out years, which a level that drifts
+over time would explain and the model does not contain; and with an estimated overall mean the proposition gains terms of order $1/J$ that are
+not written out. (Scripts \texttt{studies/runs/article3-sizenoise.js}, \texttt{article3-sizeheldout.js}, \texttt{article3-sizecurve.js}; the
+proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
+
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
 
@@ -633,7 +705,8 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
 zero or positive according to a test on one vector. What the noise model decides is whether proportional volumes, or uncorrelated cohorts, suffice for volume-weighted means:
 they do under fixed correlation and do not under a common shock; constant volumes suffice under both. An immature year enters a pricing predictor as its chain-ladder ultimate
 with noise at volume $w\,p$, without loss; the Bornhuetter--Ferguson form is the right predictor of the year's own ultimate, not
-an observation of its level.
+an observation of its level. Where a company's noise depends on its size, the size goes into the factor and the year weights stay
+proportional to volume; a rule that does otherwise pays an exact, separate price for each.
 
 \paragraph{What is not settled.}
 \begin{itemize}
@@ -644,6 +717,9 @@ an observation of its level.
     Whether fewer than $m$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
   \item \emph{Reserving.} Standard errors of ultimates, and the use of a fitted market factor in the pricing predictor, are not treated. A year effect
     must be in $R$ and fitted; Proposition~\ref{prop:cl} assumes cells that carry no effect beyond the row.
+  \item \emph{Company size.} Proposition~\ref{prop:size} takes $\mu$ known and the companies uncorrelated; with an estimated $\mu$ it gains
+    terms of order $1/J$, and with correlated companies it is not claimed. When a fitted size exponent pays for its estimation variance is
+    answered here only to second order (not stated), and the over-crediting of the largest companies on held-out years is not explained.
   \item \emph{Noise model for immature years.} Section~\ref{sec:immature} uses the common-shock form; with noise whose covariance between rows falls with volume
     the compression property of Proposition~\ref{prop:cl} is not claimed.
 \end{itemize}
@@ -664,9 +740,9 @@ different.
   \item \emph{Lean} checks that each proof is correct for its formal statement.
     It does not check that a definition models what the words say. Every theorem, proposition and corollary is in Lean; a few
     steps of hand algebra, the remarks and the examples are not, and the concordance lists which.
-  \item \emph{Computation}: a script, written separately from the Lean proofs, recomputes every number in the examples from the
-    model, and checks the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
-    and Corollary~\ref{cor:bfult} on random instances.
+  \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number in the examples from the
+    model or the data, check the identities of Theorem~\ref{thm:price}, Corollary~\ref{cor:free}, Propositions~\ref{prop:cl} and~\ref{prop:bf}
+    and Corollary~\ref{cor:bfult} on random instances, and check Proposition~\ref{prop:size} against simulation.
   \item \emph{AI review} by systems from other vendors read article~1 and found real errors there. This article has not
     yet been reviewed in that way.
 \end{itemize}
