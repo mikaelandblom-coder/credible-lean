@@ -1,0 +1,48 @@
+S183: bootstrap over companies of the by-seen-lag noise check (S181), B = 2000, seed 20261220
+
+point estimate (as S181): 83 companies, fitted nu = 0.4375
+  a=1: 0.185 (n=69)   a=2-3: 0.568 (n=139)   a=4-6: 0.391 (n=225)   a=7-10: 0.467 (n=313)
+a = 1 by company size (mean premium per valid year, $M; median 5.61, tercile cuts 2.04 / 16.46):
+  halves: small 0.100 (n=28), large 0.244 (n=41); terciles: 0.027 (n=19) / 0.222 (n=23) / 0.266 (n=27)
+point estimate of nu_hat by size tercile (rows) and seen-lag group (columns), n in brackets (is the low value specific to a = 1, or to small companies?):
+  t1: a=1 0.027 (19)   a=2-3 0.028 (39)   a=4-6 0.038 (69)   a=7-10 0.037 (98)
+  t2: a=1 0.222 (23)   a=2-3 0.146 (46)   a=4-6 0.165 (72)   a=7-10 0.233 (103)
+  t3: a=1 0.266 (27)   a=2-3 1.318 (54)   a=4-6 0.874 (84)   a=7-10 1.060 (112)
+
+== A: the 83 companies resampled, link ratios fixed ==
+statistic                 mean    2.5%    50%   97.5%   | share of replicates with it >= the replicate's own fitted nu | >= original 0.4375
+fitted nu                0.434   0.263  0.427   0.632   |     -  |  0.454
+nu_hat a=1               0.184   0.093  0.181   0.292   |  0.000  |  0.000
+nu_hat a=2-3             0.560   0.284  0.551   0.884   |  0.943  |  0.788
+nu_hat a=4-6             0.388   0.209  0.381   0.604   |  0.178  |  0.295
+nu_hat a=7-10            0.464   0.284  0.458   0.666   |  0.892  |  0.586
+ratio a=1 / fitted       0.437   0.219  0.426   0.727   |     -  |  0.458
+size small, a=1          0.099   0.030  0.096   0.223   |  0.000  |  0.000
+size large, a=1          0.243   0.110  0.236   0.421   |  0.034  |  0.017
+tercile 1, a=1           0.027   0.011  0.026   0.048   |  0.000  |  0.000
+tercile 2, a=1           0.223   0.053  0.213   0.465   |  0.068  |  0.040
+tercile 3, a=1           0.263   0.111  0.254   0.473   |  0.059  |  0.045
+large - small, a=1       0.144  -0.039  0.139   0.334   |     -  |  0.003
+a=1 minus a=2-3         -0.376  -0.680 -0.372  -0.104   |     -  |  0.000
+min over a>=2 groups     0.382   0.209  0.375   0.582   |     -  |  0.274
+share of replicates with nu_hat(a=1) below every other group: 0.991
+share with nu_hat(a=1) <= 0.185 (point estimate): 0.532  (bootstrap is centred near the estimate, so ~0.5 is expected; the interval above is the spread)
+
+== B: all 132 resampled, link ratios re-estimated, filter applied ==
+statistic                 mean    2.5%    50%   97.5%   | share of replicates with it >= the replicate's own fitted nu | >= original 0.4375
+fitted nu                0.437   0.274  0.434   0.625   |     -  |  0.483
+nu_hat a=1               0.185   0.092  0.181   0.299   |  0.001  |  0.000
+nu_hat a=2-3             0.567   0.302  0.557   0.895   |  0.947  |  0.794
+nu_hat a=4-6             0.390   0.220  0.386   0.608   |  0.172  |  0.303
+nu_hat a=7-10            0.468   0.300  0.462   0.667   |  0.881  |  0.611
+ratio a=1 / fitted       0.433   0.227  0.419   0.705   |     -  |  0.441
+size small, a=1          0.101   0.030  0.096   0.229   |  0.000  |  0.000
+size large, a=1          0.242   0.109  0.238   0.421   |  0.022  |  0.018
+tercile 1, a=1           0.027   0.011  0.025   0.050   |  0.000  |  0.000
+tercile 2, a=1           0.226   0.056  0.215   0.470   |  0.059  |  0.036
+tercile 3, a=1           0.262   0.113  0.257   0.460   |  0.052  |  0.045
+large - small, a=1       0.141  -0.046  0.137   0.345   |     -  |  0.004
+a=1 minus a=2-3         -0.381  -0.680 -0.374  -0.123   |     -  |  0.000
+min over a>=2 groups     0.384   0.219  0.380   0.583   |     -  |  0.282
+share of replicates with nu_hat(a=1) below every other group: 0.991
+share with nu_hat(a=1) <= 0.185 (point estimate): 0.532  (bootstrap is centred near the estimate, so ~0.5 is expected; the interval above is the spread)
