@@ -1,7 +1,7 @@
 # Article 3: statement concordance
 
 Companion to `paper/journal/a3/article.tex` (*Bühlmann–Straub credibility with correlated cohorts: what
-aggregation costs, and immature years as pricing data*), draft of 2026-12-20. For each numbered result of the
+the cohort mean costs, and immature years as pricing data*), draft of 2026-12-20. For each numbered result of the
 article, the Lean declarations that prove it. The numbers are the article's own (Section.item, checked against the
 build of the draft). Create-before-posting rule: the posted PDF links to this file on `main`, so it must never move.
 
@@ -14,7 +14,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   full-rank or sum-to-one hypothesis on `A` in Theorem 3.1(i)–(ii); claims instead of loss ratios in Section 5).
   Differences: Corollary 3.2 is an "if and only if" for every target, in Lean for the cohort means
   (`Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`) and for both models; the remark's one-target counterexample (Finding 120)
-  is a numerical check, not in Lean. Proposition 5.4: Lean has the covariance identity and the sign under the
+  is a numerical check, not in Lean. Remark 5.4 (pooled pattern): Lean has the covariance identity and the sign under the
   independence the article assumes.
 - **Second statement pass** (Claude Opus, 2026-12-20, after the owner asked whether every proof has a Lean proof that says the same):
   every declaration in the tables was read in the source (`Credibility/`) and set against the article's wording. Three
@@ -23,6 +23,8 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   steps that remain: "zero iff `Ac = d*`" in Theorem 3.1(ii) (from `K̄ ≻ 0`), the "in particular" cases
   of Corollary 3.2, and the sum of two prices in Section 4 (composed from three declarations). No `lake build` in this pass (docs
   environment); CI builds every listed declaration and checks it for `sorry` and axioms.
+- **Split, 2026-12-20:** Proposition 5.5 (size belongs in the factor), its CAS evidence and the drift sentence moved to article 8
+  (`paper/journal/a8/concordance.md`); this file keeps the numbering of the article after the split (Section 5 now ends with Remark 5.4).
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
   `article3-numbers.out.txt`, log entry S179), and the items marked *hand algebra* below.
 
@@ -60,10 +62,7 @@ statements of the article are its instances after the recode by the volumes `w_u
 | Section 5, paragraph "On a real triangle" (CAS workers' compensation, paid) | not in Lean: script `studies/runs/article3-realdata.js` (Part 2), log entry S181; link ratios and ultimates as in `cas-bf.js` (S131) |
 | Proposition 5.2 (BF used as independent data shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Benktander.errVar_bfLevelPrior`, `Benktander.bestZ_bfLevelPrior`, `Benktander.errVar_bfLevelPrior_best` (linear part in general: `Core.blup_congr`); (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
 | Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
-| Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`, the sign `Factor.cov_mul_mul_inSample_sameYear_pos` (positive means, `Var ρ > 0`); the fitted correlation: `Factor.integral_crossHat_pattern` |
-| Proposition 5.5 (size belongs in the factor, not in the year weights) | `VarianceBlend.LevelNoisePortfolio.mse_vRule` (the three-term split), `VarianceBlend.factorPrice_misjudged` (the factor price of `z = τ²/(τ²+aN*)` in the text after it), `VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV` (`Nᵛ ≥ N*`), `VarianceBlend.LevelNoisePortfolio.noiseV_eq_estVar_iff` (equality iff `v = (V/W)w`, i.e. `v ∝ w`). Model `LevelNoisePortfolio`: conditional moments given a σ-algebra containing the levels, `E[e|·] = 0`, `E[eₜeₛ|·] = δₜₛSⱼ/wⱼₜ`, `Sⱼ` any random variable, `σⱼ² = E Sⱼ`; the article's hypotheses were aligned to it on 2026-12-20 (they had been unconditional, which Lean did not cover). Lean allows any real year weights with `Σ v ≠ 0` and needs `σⱼ² > 0` only for the equality case. The article's proof uses article 1's Lemmas 4.1 and 3.1 in place of Lean's direct algebra |
-| Section 5, paragraph "Company size in the noise" (CAS, `w^κ p`, two exponents, held-out splits) | not in Lean: scripts `article3-bootstrap.js` (S183), `article3-sizenoise.js` (S184), `article3-sizeheldout.js` (S185, S186), `article3-sizecurve.js` (S188); Proposition 5.5 against Monte Carlo: `sizeexp-theory.js` (S189); note `notes/size-exponent.md` |
-| Section 5, same paragraph, the drift sentence ("moves the best factor from `z*_j` to `ρz*_j`"; the middle-third loss) | `VarianceBlend.LevelNoisePortfolio.mse_vRule_drift` (Proposition 5.5's split scored against a level `Y` of other years with `Cov(Y, μ_j) = ρτ²`, `Cov(Y, e_jt) = 0`: the factor term becomes `(τ²+N*)(z − ρz*)²`, the year-weight term is unchanged); "raising the factor to `z*_j` then loses against a smaller one already close to it": `VarianceBlend.LevelNoisePortfolio.mse_vRule_drift_lt_iff` with `VarianceBlend.abs_sub_vertex_lt_iff` (`z₁ < z*` loses-to iff `z₁ > (2ρ − 1)z*`), exact for year weights `v ∝ w` (`Nᵛ = N*`), which both rules compared there use. The `0.40`, the `5 %` and `26 %`: script `article3-midtercile.js` (S190) |
+| Remark 5.4 (pooled pattern; was Proposition 5.4, made a remark 2026-12-20, its proof kept in the remark) | `Factor.cov_mul_mul_inSample_sameYear`, the sign `Factor.cov_mul_mul_inSample_sameYear_pos` (positive means, `Var ρ > 0`); the fitted correlation: `Factor.integral_crossHat_pattern` |
 | the "treating young years as mature" price and its example | Proposition 5.1(ii) with a wrong `K_x` (no declaration of its own); example by script |
 
 ## Findings in scope (SERIES.md lesson: account for every Finding before drafting)
@@ -85,13 +84,13 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 88, 97 standard error of ultimates; delta-method covariance | not used: reserving, out of scope (stated in Section 5 and the conclusion) |
 | 77–80 fitting `Z*` on a triangle | not used: estimation (article 2) |
 | 45 the fitted BLUP's extra price has no sign; 49, 50 fitted BS; 57, 58 fitting a zero correlation | Section 4 and the conclusion: every price is with true moments on both sides; none of these is claimed |
-| 105 a cost is an average over cohorts | Section 4 "What the price is for"; Example 3.4 says its target |
+| 105 a cost is an average over cohorts | Section 4 "What is compared" (an average, not one outcome); Example 3.4 says its target |
 | 19 the cost of ignoring correlation | article 1 |
 | 114 two cohorts under a shock with loadings | not used (factor range, article 1) |
 | 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
-| **121** size belongs in `z`, not in the within-company weights | Proposition 5.5 and the paragraph after it (S183–S189); the second-order selection rule for the fitted exponent (`notes/size-exponent.md` §3) is not stated, as in the Finding |
-| **122** a drifting level moves the best factor to `ρz*` | Section 5, the drift sentence after the `+10 %` (S190); the estimated `ρ` and why 1988–90 persists weakly stay open, as in the Finding |
-| 69 class noise: premium weights with `z` from the class noise are the BLUP | the model of Proposition 5.5 (uncorrelated companies, class noise `σⱼ²`); its BLUP statement is the case `v ∝ w`, `z = z*` |
+| **121** size belongs in `z`, not in the within-company weights | moved to article 8 (Proposition 2.3 there); article 3 points to it in one sentence (Section 5, "On a real triangle") |
+| **122** a drifting level moves the best factor to `ρz*` | moved to article 8 (end of its Section 3) |
+| 69 class noise: premium weights with `z` from the class noise are the BLUP | moved to article 8 (the model of its Proposition 2.3) |
 | 116, 117 zero-heavy cohorts; noise growing with the level biases the fitted mean | not used: estimation (article 2) |
 | 118 a client blended with a market that contains it | not used: factor range (article 1's territory) |
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |

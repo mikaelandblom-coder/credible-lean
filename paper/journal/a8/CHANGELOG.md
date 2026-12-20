@@ -1,0 +1,5 @@
+# Changelog of article 8
+
+Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
+
+- 2026-12-20: first draft (not posted): split out of article 3 after three AI reviews found article 3 long for its new content (`paper/reviews/2026-12-20-{gemini,chatgpt,deepreview}-article3-review.md`, section C). Carries article 3's former Proposition 5.5 (now Proposition 2.3, statement and proof unchanged), its lead-in, the CAS Schedule P size evidence and held-out results, the drift sentence and the "Company size" item of "What is not settled". New: its own setting (uncorrelated companies, known mean, Bühlmann–Straub conditional moments), a reference to article 3's Theorem 3.1(ii), and the open question that the lag-1 rescaled noise (0.19 against 0.44) is not explained by company size alone, since the developed share cancels under `ν₀/(w^κ p)` (Deep Review, section B). Article 3 had said the gap is "mostly company size"; that claim is withdrawn there.

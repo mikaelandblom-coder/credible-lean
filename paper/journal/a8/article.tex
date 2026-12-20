@@ -1,0 +1,284 @@
+% Article N of the series (plan: paper/journal/SERIES.md; how to add one: paper/journal/README.md).
+% Template: scripts/journal_new.py copies it to paper/journal/aN/article.tex.
+% Rules (paper/ARXIV.md, section 1): builds alone with pdfLaTeX (own preamble, standard
+% packages, references typed by hand), no citations into repository logs (no Finding,
+% study or handbook numbers), plain absolute URLs, a fixed version line (date, commit),
+% changed by hand for each version. It cites the living paper by its Zenodo DOI as the
+% full account and article 1 by its SSRN DOI. Not synced with paper/paper.tex.
+% Once posted, the file is frozen (scripts/journal_check.py): a new version is a new entry
+% in paper/journal/series.json and in this article's CHANGELOG.md.
+% Every printed number is recomputed by a script in studies/runs/: article3-bootstrap.js, article3-sizenoise.js,
+% article3-sizeheldout.js, article3-sizecurve.js and article3-midtercile.js (CAS triangle); Proposition 2.3 is checked
+% against Monte Carlo by sizeexp-theory.js. Split out of article 3 (a3/CHANGELOG.md, 2026-12-20).
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hmu}{\hat\mu}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ld}[1]{\nolinkurl{#1}}
+\newcommand{\Kc}{\bar K}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\title{B\"uhlmann--Straub credibility with correlated cohorts:\\ company size belongs in the factor, not in the year weights}
+\author{M.~Andblom\\Independent researcher\\[0.5ex]
+  {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
+% Fixed version line (no CI-written file): change it by hand for each version.
+\date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
+  Draft, not yet posted.\\[0.5ex]
+  Comments and corrections are welcome in the Discussions or Issues of the repository above.}
+\maketitle
+
+\begin{abstract}
+A large company's claims are less noisy than a small company's, but how much less is not obvious. On a public reserving
+triangle (workers' compensation, $83$ companies) the noise of a company's yearly figure falls only like its premium to the
+power one third from one company to the next, and like one over its premium from one year to the next of the same company.
+A credibility rule that puts one exponent on the premium sets both at once. We ask where size belongs, using only means and
+covariances, for uncorrelated companies and a known collective mean. A rule with year weights $v$ and credibility factor $z$
+has an error that splits exactly into the best error, a price for a wrong factor and a price for wrong year weights, for every
+law with these moments. Size belongs in the factor; the year weights stay proportional to volume. The split predicts that one exponent
+on the premium helps small companies, which need the right factor, and hurts large ones, whose credibility is high and who pay the wrong year
+weights in full; on held-out years of the triangle it does, and the rule with size in the factor alone keeps the gain without the loss, except in
+one split that the same algebra explains by a drifting level.
+Every result is also machine-checked in Lean~4, except those the concordance lists.
+Written with an AI assistant under the author's direction (statement at the end).
+\end{abstract}
+
+% ===========================================================================
+\section{Introduction}\label{sec:intro}
+
+A pricing actuary who credibility-weights companies of different size meets the question of where size enters. A company with ten
+times the premium is less noisy, but by how much? And inside one company, should a year with twice the premium count twice? The
+classical answer to both is the same: the noise of a figure falls like $1/w$ with the volume $w$ it carries (B\"uhlmann and Straub 1970), so
+that the credibility factor grows with the company's total volume and its years are weighted by their volumes. On a public triangle
+the two parts disagree, and a single fitted exponent on the premium compromises between them.
+
+\paragraph{What is meant by error, cost and price.}
+The \emph{error} of a rule is its mean squared error in predicting a company's true level $\mu_j$. All rules are unbiased linear
+functions of the company's own years. A \emph{cost} is an excess error against a named rule: here against the best rule of the
+model, with the \emph{true} second moments. A rule's cost is a property of the rule and the model, not of an estimation procedure; what
+fitting adds is not covered (Section~\ref{sec:conclusion}). We call the cost the \emph{price} when it is an exact formula rather than a bound or a
+simulation. To read a number, take the square root of the ratio of errors: $+20\%$ error is $+9.5\%$ in the typical error of the rate.
+
+\paragraph{Setting, and which noise model.}
+Companies are uncorrelated and the collective mean is known. For uncorrelated companies the two noise models of article~1 (fixed
+correlation, and a common shock) agree, so the question of which holds does not arise. Both assumptions are dropped on purpose and the
+results are not claimed without them: they isolate the new part, the \emph{factor price}. With correlated companies the cells of one company are no
+longer sufficient for it, and with an estimated mean the results gain terms of order $1/J$ (Section~\ref{sec:conclusion}).
+
+\paragraph{How this relates to article~3.}
+Article~3 of the series (Andblom 2026c) asks what is lost when a cohort's cells are compressed: to cohort means (its Theorem~3.1), to a
+chain-ladder ultimate. This article asks the same of the compression of one company's years to a \emph{year-weighted mean}
+$\bar X^v_j$. The year-weight price below is the quadratic form of article~3's Theorem~3.1(ii) for that compression (Lemma~\ref{lem:invvar}
+is its one-company, uncorrelated form), and the volume-proportional weights are its minimizer. What is new is the other term, the factor price, and
+the question that a real triangle asks: the noise level $\sigma_j^2$ differs between companies, so the factor, not the weights, has to carry it.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \emph{An exact split} (Proposition~\ref{prop:size}). With company noise $\sigma_j^2/w_{jt}$ and any $\sigma_j^2$, for instance growing with
+    the company's size, the error of a rule with year weights $v$ and factor $z$ is the best error plus a factor price and a year-weight
+    price. Size belongs in $\sigma_j^2$, hence in $z$; the year weights stay proportional to volume.
+  \item \emph{Evidence on a public triangle} (Section~\ref{sec:cas}). Within a company the noise follows $1/w$; between companies it falls only like
+    $c^{-\kappa_B}$ with $\kappa_B$ about one third. One exponent on the premium therefore wins for small companies and loses for large ones on
+    held-out years, as the split says, and the rule with size in the factor alone keeps the gain.
+  \item \emph{A level that drifts} (end of Section~\ref{sec:cas}). If the level scored differs from the level fitted, the split keeps its form and
+    the best factor moves from $z^*_j$ to $\rho z^*_j$; this explains the one split in which the size-aware rule loses.
+\end{enumerate}
+This article builds on article~1 (Andblom 2026a) and article~3 and cites their results by number; it proves only what is new. The living
+paper (Andblom 2026b) gives the full account and the simulation studies.
+
+\paragraph{Organization.}
+Section~\ref{sec:setting} fixes the setting and proves the split. Section~\ref{sec:cas} is the evidence on the triangle.
+Section~\ref{sec:conclusion} lists what is not settled.
+
+% ===========================================================================
+\section{Setting and the split}\label{sec:setting}
+
+Company $j=1,\dots,J$ has observations $X_{jt}=\mu_j+e_{jt}$ in years $t=1,\dots,n$, with volumes $w_{jt}>0$ (the developed share folded in,
+as in article~3, Section~5), $W_j=\sum_tw_{jt}$, $\mathrm E\mu_j=\mu$ and $\Var\mu_j=\tau^2>0$. Given the level $\mu_j$ (and whatever else sets the noise),
+the $e_{jt}$ have mean $0$, are uncorrelated, and have variance $S_j/w_{jt}$, as in B\"uhlmann and Straub (1970); $S_j\ge0$ may be random,
+for instance a function of $\mu_j$, and $\sigma_j^2=\mathrm ES_j>0$ is any number, for instance one that grows with the company's size.
+Put $N^*_j=\sigma_j^2/W_j$ and $z^*_j=\tau^2/(\tau^2+N^*_j)$. The two tools are those of article~1.
+
+\begin{lemma}[Vertex form; article~1, Lemma~4.1]\label{lem:vertex}
+  Let $A,B,Y$ have finite second moments, $E(z)=\Var(zA+(1-z)B-Y)$ and $g=\Var(A-B)>0$. Then
+  $E(z)=E(z^*)+g\,(z-z^*)^2$ for all $z$, with $z^*=\cov(A-B,\,Y-B)/g$.
+\end{lemma}
+
+\begin{lemma}[Inverse-variance weights; article~1, Lemma~3.1]\label{lem:invvar}
+  Let $s_t^2>0$, $t=1,\dots,n$, and $a_t=s_t^{-2}/\sum_rs_r^{-2}$. For every $d$ with $\sum_td_t=1$,
+  $\sum_td_t^2s_t^2\ge\sum_ta_t^2s_t^2=\bigl(\sum_rs_r^{-2}\bigr)^{-1}$, with equality only for $d=a$.
+\end{lemma}
+
+\begin{proposition}[Size belongs in the factor, not in the year weights]\label{prop:size}
+  For year weights $v_{jt}$ with $V_j=\sum_tv_{jt}\ne0$ and a factor $z$, the rule
+  $\hat\mu_j=\mu+z(\bar X^v_j-\mu)$, $\bar X^v_j=\sum_tv_{jt}X_{jt}/V_j$, has
+  \[
+    \mathrm E(\hat\mu_j-\mu_j)^2=\underbrace{\frac{\tau^2N^*_j}{\tau^2+N^*_j}}_{\text{best}}
+      +\underbrace{(\tau^2+N^*_j)(z-z^*_j)^2}_{\text{wrong factor}}
+      +\underbrace{z^2\,(N^v_j-N^*_j)}_{\text{wrong year weights}},\qquad
+    N^v_j=\frac{\sigma_j^2}{V_j^2}\sum_t\frac{v_{jt}^2}{w_{jt}} ,
+  \]
+  and $N^v_j\ge N^*_j$, with equality if and only if $v_{jt}$ is proportional to $w_{jt}$.
+\end{proposition}
+\begin{proof}
+  \emph{Step 1: unconditional moments.} Taking expectations of the conditional ones, $e_{jt}$ has mean $0$, $\cov(e_{jt},e_{js})=\delta_{ts}\sigma_j^2/w_{jt}$,
+  and $\mathrm E[\mu_je_{jt}]=\mathrm E\bigl[\mu_j\,\mathrm E(e_{jt}\mid\mu_j,\dots)\bigr]=0$, so the noise is uncorrelated with the level.
+  \emph{Step 2: the error.} $\hat\mu_j-\mu_j=z(\bar X^v_j-\mu_j)-(1-z)(\mu_j-\mu)$, and $\bar X^v_j-\mu_j=\sum_tv_{jt}e_{jt}/V_j$ has mean $0$, variance
+  $\sum_tv_{jt}^2\sigma_j^2/(w_{jt}V_j^2)=N^v_j$, and is uncorrelated with $\mu_j$ (Step~1). So $\mathrm E(\hat\mu_j-\mu_j)^2=z^2N^v_j+(1-z)^2\tau^2$.
+  \emph{Step 3: the factor.} Write $z^2N^v_j=z^2N^*_j+z^2(N^v_j-N^*_j)$. The rest, $f(z)=z^2N^*_j+(1-z)^2\tau^2$, is the error of the B\"uhlmann--Straub blend
+  of $A=\sum_tw_{jt}X_{jt}/W_j$ and $B=\mu$ for $Y=\mu_j$: by Step~2 with $v=w$, $\Var(A-\mu_j)=N^*_j$. Lemma~\ref{lem:vertex} applies with
+  $g=\Var(A-B)=\tau^2+N^*_j$ and $\cov(A-B,Y-B)=\tau^2$, so $z^*=z^*_j$ and $f(z)=f(z^*_j)+(\tau^2+N^*_j)(z-z^*_j)^2$, where
+  $f(z^*_j)=\bigl(\tau^4N^*_j+{N^*_j}^2\tau^2\bigr)/(\tau^2+N^*_j)^2=\tau^2N^*_j/(\tau^2+N^*_j)$.
+  \emph{Step 4: the year weights.} Apply Lemma~\ref{lem:invvar} with $s_t^2=\sigma_j^2/w_{jt}$ and $d_t=v_{jt}/V_j$, which sum to one: then
+  $\sum_td_t^2s_t^2=N^v_j$, the inverse-variance weights are $a_t=w_{jt}/W_j$, and $\bigl(\sum_rs_r^{-2}\bigr)^{-1}=\sigma_j^2/W_j=N^*_j$. So $N^v_j\ge N^*_j$,
+  with equality only for $v_{jt}/V_j=w_{jt}/W_j$ for every $t$, that is, $v$ proportional to $w$.
+\end{proof}
+
+The best rule, $v\propto w$ and $z=z^*_j$, is the B\"uhlmann--Straub premium with the company's own noise level $\sigma_j^2$; the
+proposition prices each way of departing from it. For a fixed factor $z$ the factor price does not vanish as $z^*_j\to1$: it tends to $\tau^2(1-z)^2$. A rule that misjudges only the
+noise level, $z=\tau^2/(\tau^2+aN^*_j)$ with a fixed $a>0$, has factor price $\tau^4{N^*_j}^2(1-a)^2/\bigl((\tau^2+aN^*_j)^2(\tau^2+N^*_j)\bigr)$,
+which vanishes as $z^*_j\to1$ ($N^*_j\to0$) and as $z^*_j\to0$ ($N^*_j\to\infty$); such a rule pays at moderate credibility. The year-weight price $z^2(N^v_j-N^*_j)$ is, as a share of the best error $z^*_jN^*_j$,
+$(z^2/z^*_j)(N^v_j/N^*_j-1)$, which tends to $N^v_j/N^*_j-1$ as $z$ and $z^*_j$ tend to $1$: relative to their error, the largest, most credible
+companies pay it in full. A rule whose year weights are $w_{jt}^{\kappa}$ with one $\kappa<1$, fitted across companies so as to get the factor about right for every size,
+weights a company's own years wrongly whenever its premium moves over the years. The proposition predicts that such a rule wins for small
+companies, where the factor price dominates, and loses for large ones, where the year-weight price does.
+
+% ===========================================================================
+\section{Evidence: a public reserving triangle}\label{sec:cas}
+
+\paragraph{Data, and the volume rule.}
+The paid workers' compensation triangle of the CAS Schedule P data (Meyers and Shi 2011), cutoff $1997$, has $83$ companies and accident years
+$1988$--$97$, the latest seen at lag~1. The years are entered as chain-ladder ultimates with volume $w\,p$, $p$ the pooled developed share (article~3,
+Proposition~5.1); the model has no year effect. The volume rule gives a row of volume $w$ the noise $\nu/w$, with one $\nu$ for every company. Fitted as
+$\nu_0/(w^\kappa p)$, the exponent is $\hat\kappa=0.34$ (95\% company-bootstrap interval $0.26$--$0.43$): the noise of
+an ultimate falls only like $w^{0.34}$. With that fit taken as true, the prices that article~3 reports for this triangle barely move (dropping the latest
+$1$, $2$, $3$, $5$ years costs $2.5$, $8.8$, $18.8$, $52.9\%$; young years entered as mature $17.0\%$), and the new cost is ignoring size:
+volume $w\,p$ with one $\nu$ costs $22.0\%$. Rescaled by $w\,p$, the noise grows with the premium, as $\nu_0w^{1-\kappa}$ (the thirds of the cells by premium
+have $0.05$, $0.22$, $1.04$): a large company's year is less noisy than a small one's, but by less than its premium says.
+But one exponent on the cell's premium does two things at once. It changes how much credibility a company gets, and it changes how a company's own years are
+weighted against each other. Proposition~\ref{prop:size} separates the two.
+
+\paragraph{Held-out years.}
+Year weights $w_{jt}^{\kappa}p_t$ with one $\kappa<1$, fitted across companies, get the factor about right for every size but weight a company's own years
+wrongly whenever its premium moves over the years. On held-out years of the triangle the rule wins for small companies and loses for large ones:
+fitted on accident years $1988$--$92$, $1988$--$90$ or $1988$--$94$ and scored on the later ones (the target is each company's
+premium-weighted mean chain-ladder ultimate over its held-out cells, and the level error is the squared error against it, averaged per
+company within a third or weighted by held-out premium where so stated), it beats volume $w\,p$ by $12$, $13$ and
+$30\%$ of the level error in the smallest third of the companies by premium, and loses $3.8$, $6.8$ and $7.6\%$ in the largest third.
+
+\paragraph{Two exponents.}
+Fitting two exponents shows why. Within a company the noise follows $1/w$ (exponents $1.05$, $0.87$, $0.95$, bootstrap intervals containing $1$), the power that chain-ladder
+reserving assumes for link ratios (Mack 1993, variance of the next cumulative amount proportional to the current one; Murphy 1994 compares other powers);
+between companies it falls only like $c^{-\kappa_B}$, $\kappa_B$ between $0.29$ and $0.44$, with the company's mean premium $c$.
+Exchanging the two parts of the rules puts the small-company gain entirely in the factor (volume $w\,p$ with the size-aware factor gains
+$12$, $18$, $29\%$) and the large-company loss entirely in the year weights (year weights $w^\kappa p$ with the factor of $w\,p$ lose $4.4$, $7.3$,
+$6.8\%$): the two excess terms of the proposition.
+
+\paragraph{Size in the factor alone.}
+The rule with both parts right keeps the year weights $w_{jt}p_t$ and lets size enter only
+$\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Its change in held-out error against volume $w\,p$ (negative is better; three splits) is $-7.0$, $-1.1$ and $-21.5\%$ per company,
+$-0.2$, $+1.6$, $-0.6\%$ premium-weighted (a tie: bootstrap intervals containing $0$) and $-0.8$, $-1.3$, $-0.4\%$ in the largest third; the only
+loss is $+10\%$, in the middle third of the split with three training years.
+
+\paragraph{A level that drifts.}
+In that split the companies' deviations in $1988$--$90$ hardly carry over to the later years
+(held-out scale of the factor $0.40$ over all companies, about $0$ in the middle third, against $0.92$ and $1.57$ in the longer splits). A level that
+moves between the fitted and the scored years keeps the split of Proposition~\ref{prop:size} but moves the best factor from $z^*_j$ to $\rho z^*_j$,
+with $\rho\tau^2$ the covariance of the two levels; raising the factor to $z^*_j$ then loses against a smaller one that is already close to it,
+as in the middle third. Under the fitted model a loss this large is a $5\%$ event without drift and a $26\%$ event with the split's own.
+That an evolving level shrinks the best factor by its autocorrelation is classical evolutionary credibility (B\"uhlmann and Gisler 2005, Chapter~9); what is
+added is its place in the split of Proposition~\ref{prop:size}.
+
+\paragraph{In practice.}
+Keep the year weights proportional to volume inside each company, and let the noise level depend on company size through the credibility factor alone: one extra parameter,
+fitted across companies. Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain.
+This is one triangle and fitted moments, an illustration and not a test. (Scripts \texttt{studies/runs/article3-bootstrap.js}, \texttt{article3-sizenoise.js}, \texttt{article3-sizeheldout.js},
+\texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
+
+% ===========================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Where a company's noise depends on its size, the size goes into the credibility factor and the year weights stay proportional to volume; a rule
+that does otherwise pays an exact, separate price for each, and the split says who pays which: the factor price falls on small and middle companies, the
+year-weight price on the largest. On a public triangle this is what held-out years show.
+
+\paragraph{What is not settled.}
+\begin{itemize}
+  \item \emph{Fitted moments.} Every price here uses true moments. When a fitted size exponent pays for its estimation variance is not answered.
+  \item \emph{Correlated companies, estimated mean.} Proposition~\ref{prop:size} takes $\mu$ known and the companies uncorrelated; with an estimated $\mu$ it gains
+    terms of order $1/J$, and with correlated companies it is not claimed.
+  \item \emph{The drift.} The over-crediting of the largest companies on held-out years is named as the drift of the level, not explained: why the deviations of $1988$--$90$ persist weakly is open.
+  \item \emph{The youngest ultimates.} At lag~1 the noise of an ultimate, rescaled by $w\,p$, is $0.19$ (95\% company-bootstrap interval $0.09$--$0.29$) against $0.44$ fitted over all
+    years. Under $\nu_0/(w^\kappa p)$ the rescaled noise is $\nu_0w^{1-\kappa}$, in which the developed share $p$ cancels, so company size alone does not obviously
+    explain the gap. Either the lag-1 fit weights the companies differently from the all-years fit, or the noise of a young ultimate scales with $p$ otherwise than as $1/p$,
+    which would bear on the constant noise ratio $\nu_u$ of article~3's Proposition~5.1. Splitting both fits by company size would separate the two; this is not done.
+\end{itemize}
+
+\section*{Statement on the use of AI}
+The author wrote the 2023 thesis this work starts from, and designed and
+directed what followed: which questions to ask, which results to aim for, and
+what to keep. The derivations, the Lean proofs and all of the text since the
+thesis were produced with an AI assistant (Claude, Anthropic) under the
+author's direction. The author takes full responsibility for the contents.
+Three kinds of check stand behind the article, and each covers something
+different.
+\begin{itemize}
+  \item \emph{Lean} checks that each proof is correct for its formal statement.
+    It does not check that a definition models what the words say. Proposition~\ref{prop:size} is in Lean; the examples and the data analysis are not, and the
+    concordance lists which:
+    \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a8/concordance.md}.
+  \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number from the data and check
+    Proposition~\ref{prop:size} against simulation.
+  \item \emph{AI review} by systems from other vendors read article~1 and found real errors there, and read the draft of article~3 from which this
+    article was split (Gemini, ChatGPT and Google's Deep Review, 20 December 2026). Their points on the material of this article, including the open question on the
+    youngest ultimates, are applied. They read the prose, not the Lean, share blind spots, and are not peer review.
+\end{itemize}
+No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
+checked the proofs line by line. A reader who finds that a Lean statement and
+the article's wording differ is asked to tell the author, in the Discussions or
+Issues of the repository named on the title page.
+
+% ===========================================================================
+% ===========================================================================
+\section*{References}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+\bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. Working paper,
+  version~1 of 19~December 2026, submitted to SSRN. PDF: \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-1};
+  source (frozen): \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/article.tex}; Lean concordance:
+  \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/concordance.md}.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Andblom, M. (2026c). B\"uhlmann--Straub credibility with correlated cohorts: what the cohort mean costs, and immature years as pricing data. Draft. PDF:
+  \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-3}; Lean concordance:
+  \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a3/concordance.md}.} % TODO: add the SSRN DOI once assigned
+\bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
+\bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
+\bib{Mack, T. (1993). Distribution-free calculation of the standard error of chain ladder reserve estimates. \emph{ASTIN Bull.} 23(2), 213--225.}
+\bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
+\bib{Murphy, D. M. (1994). Unbiased loss development factors. \emph{Proc.\ Casualty Actuarial Society} 81, 154--222.}
+\endgroup
+
+\end{document}

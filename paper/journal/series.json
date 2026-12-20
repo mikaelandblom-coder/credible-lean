@@ -25,6 +25,15 @@
       "status": "draft",
       "ssrn": null,
       "versions": []
+    },
+    {
+      "n": 8,
+      "slug": "company-size",
+      "title": "Company size belongs in the factor, not in the year weights",
+      "tex": "paper/journal/a8/article.tex",
+      "status": "draft",
+      "ssrn": null,
+      "versions": []
     }
   ]
 }
