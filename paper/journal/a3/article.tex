@@ -349,6 +349,20 @@ of using the means rather than the cells.
   $\Kc Ac^*$ is constant over each cohort's periods).
 \end{example}
 
+\begin{example}[Hachemeister's states, at fitted moments]\label{ex:hach}
+  The table above uses invented volumes. Hachemeister's (1975) bodily-injury data have $J=5$ states observed in $T=12$ quarters, with
+  claim counts as volumes (state shares of a quarter's claims $57.5,\ 11.4,\ 7.9,\ 2.4,\ 20.7\%$ over the whole period). We fit article~1's correlated
+  Bühlmann--Straub model ($\hat\rho=0.33$, one $\hat\sigma_j^2$ per state, $\hat\tau^2$), read it as the cell model (M2), take it as
+  \emph{true}, and price the cohort means (claim-weighted state means) with each state in turn as the target. The price is $0.08$ to $0.10\%$ of the
+  cell predictor's error ($0.04$ to $0.05\%$ more typical error): positive for every state, as the test of Theorem~\ref{thm:price}(iii) says
+  ($\Kc Ac^*$ is not constant over the quarters), and negligible. With Bühlmann--Straub fitted instead ($\rho=0$) the price is exactly $0$ for every state
+  (Corollary~\ref{cor:free}(a)). The volume pattern explains it: the states' shares move within $3.3$ percentage points over the twelve
+  quarters and never change order, and each state's own volume varies by $8$ to $12\%$ around its mean, close to proportional volumes
+  (rows 3 and~6 of the table, not the crossing shares of rows 1 and~2). This is an illustration at fitted moments, not a test: the
+  moments are the fitted ones on both sides, and whether the cell predictor keeps its advantage after fitting a $60\times60$ covariance
+  from five states is the first item of Section~\ref{sec:conclusion}, ``What is not settled''. (Script \texttt{studies/runs/article3-realdata.js}.)
+\end{example}
+
 \paragraph{Why cohort means can lose.}
 With correlated noise and changing shares, the cell predictor can use two cohorts' cells of the same period to cancel the noise they share,
 and it can give a period a different weight for each cohort. The cohort mean fixes one set of period weights per cohort, whatever the target.
@@ -480,6 +494,17 @@ of all the cells). It is zero exactly when the wrong noise leaves the weights un
 \emph{Example.} One cohort in three accident years with $p=(1,0.8,0.4)$, $\tau^2=1$, a year effect of variance $0.5$ in each row level
 (so $R=\one\one^\top+0.5I$), $\nu_u/w_u=1$, and the target $\mu_j$ (the single cohort's history is its only data). The best weights on the three ultimates are
 $(0.4242,\,0.3636,\,0.2121)$; treating the young years as mature gives equal weights $\tfrac13$. The best error is $0.6364$ and the equal weights have $0.6944$: a price of $0.0581$, that is $9.13\%$ of the best error, or $4.5\%$ more typical error.
+
+\emph{On a real triangle.} The paid workers' compensation triangle of the CAS Schedule P data (Meyers and Shi 2011), cutoff $1997$, $83$ companies
+with the accident year $1997$ seen at lag~1: the pooled chain-ladder developed shares are $p_a = 0.24,\,0.54,\,0.71,\,0.81,\,0.88$ at the seen lags
+$a=1,\dots,5$. Fit Bühlmann--Straub to the chain-ladder ultimates with volume $w\,p$ (Proposition~\ref{prop:cl}), take it as true, and estimate each company's level
+with the credibility blend. Against entering all ten years as ultimates with volume $w\,p$ (the best rule), dropping the latest $1$, $2$, $3$, $5$ years
+costs $2.3,\ 8.2,\ 17.9,\ 51\%$ of the level error ($1.1,\ 4.0,\ 8.6,\ 23\%$ more typical error), and entering the young years as if mature, with volume $w$ in place of $w\,p$,
+costs $14.9\%$ ($7.2\%$ more typical error). An accident year seen at $p=0.24$ carries a quarter of a mature year's weight and is still worth keeping.
+Two limits, both at fitted moments and not a test. The model has no year effect. And the check of the volume rule only partly holds: rescaled by $w\,p$ the
+noise of the ultimates is $0.19$ for the youngest year against $0.44$ fitted over all years ($0.57$, $0.39$, $0.47$ for lags $2$--$3$, $4$--$6$, $7$--$10$), so the youngest ultimates are less noisy
+than the volume rule says. (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.
+Script \texttt{studies/runs/article3-realdata.js}.)
 
 \begin{proposition}[Bornhuetter--Ferguson shrinks twice]\label{prop:bf}
   Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
@@ -613,7 +638,7 @@ an observation of its level.
 \paragraph{What is not settled.}
 \begin{itemize}
   \item \emph{Fitted moments.} Every price here uses true moments on both sides. Whether the cell rule keeps its advantage
-    after fitting the cell covariance, and whether chain-ladder ultimates with fitted patterns keep the volume rule $wp$, is not covered (Proposition~\ref{prop:pattern} is one piece).
+    after fitting the cell covariance, and whether chain-ladder ultimates with fitted patterns keep the volume rule $wp$, is not covered (Proposition~\ref{prop:pattern} is one piece). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests of this.
   \item \emph{Necessity for one target.} Corollary~\ref{cor:free} is an equivalence for every target at once: its conditions are necessary as well as sufficient.
     For a single target they are not necessary in general (noise correlated across periods inside a cohort gives a counterexample), and Theorem~\ref{thm:price}(iii) is the exact test.
     Whether fewer than $m$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
@@ -660,7 +685,9 @@ Issues of the repository named on the title page.
 \bib{Bornhuetter, R. L. and Ferguson, R. E. (1972). The actuary and IBNR. \emph{Proc.\ Casualty Actuarial Society} 59, 181--195.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
 \bib{Goldberger, A. S. (1962). Best linear unbiased prediction in the generalized linear regression model. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 369--375.}
+\bib{Hachemeister, C. A. (1975). Credibility for regression models with application to trend. In P. M. Kahn (ed.), \emph{Credibility: Theory and Applications}, Academic Press, 129--163.}
 \bib{Mack, T. (2000). Credible claims reserves: the Benktander method. \emph{ASTIN Bull.} 30(2), 333--347.}
+\bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \endgroup
 
 \end{document}

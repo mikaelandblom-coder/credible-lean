@@ -37,6 +37,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Corollary 3.2 (free aggregation, iff for every target) | `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff` (any `K̄ ≻ 0`; the "if" part is `Core.blup_cells_eq_cohortAgg_mulVec`, from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the "only if" part is `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`, `Core/CohortMeans.lean`); (a) under (M2): `Model.cellCov_mul_aggMat_const_iff` (the "if and only if" for `K̄A`), `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`, `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
 | Corollary 3.2 (b) common shock | Lean: `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff` (the predictor), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
+| Example 3.5 (Hachemeister, at fitted moments) | not in Lean: script `studies/runs/article3-realdata.js` (Part 1), output `article3-realdata.out.txt`, log entry S181; uses `E.fitVC`, `E.fitBS` of `app/engine.js` |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
 ## Section 5: immature years
@@ -47,6 +48,7 @@ statements of the article are its instances after the recode by the volumes `w_u
 | Result | Lean |
 |--------|------|
 | Proposition 5.1 (chain-ladder ultimates lose nothing) | (i) `Core.predMse_mulVec`, `Core.predMse_aggregate_eq_blup_add`; (ii) `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`; the cell model: `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`, `UltimatesPricing.predMse_blup_clRatios_eq_cells` |
+| Section 5, paragraph "On a real triangle" (CAS workers' compensation, paid) | not in Lean: script `studies/runs/article3-realdata.js` (Part 2), log entry S181; link ratios and ultimates as in `cas-bf.js` (S131) |
 | Proposition 5.2 (BF shrinks twice) | (i) `Benktander.cov_bf_sub_level`, `Benktander.var_bf_sub_level`; (iii) `Core.blup_congr`; (ii) `Benktander.bestZ_sub_bfObsWeight`, `Benktander.bestZ_sub_bfObsWeight_pos_iff`, excess `Benktander.errVar_bfObsWeight` |
 | Corollary 5.3 (a year's ultimate) | (i) `UltimatesPricing.blup_trueRatio_eq_bf`, `UltimatesPricing.predMse_trueRatio_bf`; (ii) `UltimatesPricing.blup_level_eq_update`, `UltimatesPricing.blup_trueRatio_eq_mack`; (iii) `UltimatesPricing.predMse_bf_sub_blup` |
 | Proposition 5.4 (pooled pattern) | `Factor.cov_mul_mul_inSample_sameYear`; the fitted correlation: `Factor.integral_crossHat_pattern` |
