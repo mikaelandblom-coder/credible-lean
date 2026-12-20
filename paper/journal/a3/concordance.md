@@ -16,7 +16,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
   ρᵢⱼ ≠ 0); the "if and only if" for `K̄A` is hand algebra. Proposition 5.4: Lean has the covariance identity under the
   independence the article assumes; the sign (`> 0`) is a hand remark.
 - Not in Lean: remarks, examples (numbers recomputed by `studies/runs/article3-numbers.js`, output
-  `article3-numbers.out.txt`, log entry S179), and the items marked *hand proof* below.
+  `article3-numbers.out.txt`, log entry S179), and the items marked *hand algebra* below.
 
 ## Section 2: setting
 
@@ -34,7 +34,7 @@ build of the draft). Create-before-posting rule: the posted PDF links to this fi
 | Theorem 3.1 (ii) exact price | `Core.predMse_aggregate_eq_blup_add`; cohort means under (M2): `Model.predMse_cohortMeans_eq_cells_add` |
 | Theorem 3.1 (iii) exact test for one target | `Core.blup_cells_eq_cohortAgg_mulVec_iff` (any `K̄ ≻ 0`, any cohort weights summing to one; from the general `Core.blup_eq_mulVec_blup_aggregate_iff`: `d* = Ac*` iff `K̄Ac*` lies in the range of the cohort indicator); as a price under (M2): `Model.predMse_blupWeight_eq_cells_iff` |
 | Corollary 3.2 (free aggregation) | `Core.blup_cells_eq_cohortAgg_mulVec` (cohort means; from `Core.blup_eq_mulVec_blup_aggregate`, `Core.predMse_blup_aggregate_eq`: any `K̄ ≻ 0` with `K̄A` constant over blocks); (a) under (M2): `Model.blup_cells_eq_aggMat_mulVec_blupWeight`, `Model.predMse_blupWeight_eq_cells` |
-| Corollary 3.2 (b) common shock | *hand algebra* from the entries of `K̄A`; not in Lean |
+| Corollary 3.2 (b) common shock | `Shock.cellCov_mul_cohortAgg_const_iff` (the "if and only if" for `K̄A`, any weights summing to one), `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight`, `Shock.predMse_blupWeight_eq_cells` (then lossless); `K̄ ≻ 0` for every `C ⪰ 0`: `Shock.cellCov_posDef` (`Models/ShockCells.lean`; Lean allows a noise level `sⱼ²` per cohort, the article's common `σ²` is the case `sⱼ² = σ²`). The "in particular" cases are hand algebra |
 | Remark 3.3, Example 3.4 | not in Lean (S179; the 3.99 % for uncorrelated cohorts with an own shock is in the same script) |
 | Section 4, "A price in data" (`f = r/((1+r)z)`) | hand algebra, checked by the script (S179) |
 
@@ -75,6 +75,7 @@ The article cites no Finding number (arXiv rule); this is the account.
 | 24, 26, 103 season, persistent factor, Kalman | not used: monthly factor models, article 4 |
 | 8–10, 12 unequal observation periods | not used: the cells here are a full `J × T` grid |
 
-Open follow-ups the draft creates: Lean statements for Theorem 3.1(iii) and Corollary 3.2(b); a Finding for the
+Lean statements for Theorem 3.1(iii) and Corollary 3.2(b) added 2026-12-20 (the article's sentence "not in Lean" in its
+note on the formalization is now stale). Open follow-ups the draft creates: a Finding for the
 shock-model condition (S179: proportional volumes, and also uncorrelated cohorts with an own shock, are not enough
 for volume-weighted means under (S)) and the corrected summary of Finding 92 (`paper/outline.md` Pending).

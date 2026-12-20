@@ -73,6 +73,50 @@ $\tau^2$. Only these second moments are assumed.
   Theorem~\ref{thm:Core_bestZ_eq} with $K \succ 0$ (Theorem~\ref{thm:Shock_K}).
 \end{proof}
 
+\begin{lemma}[The cells under a common shock]\label{lem:Shock_cellCov}
+  \lean{Credibility.Shock.cellCov, Credibility.Shock.dotProduct_cellCov_mulVec,
+        Credibility.Shock.cellCov_posDef,
+        Credibility.Shock.cohortAgg_transpose_mul_cellCov_mul_cohortAgg}
+  \leanok
+  \uses{def:Shock, def:cellCov}
+  The cells $\mu_{jt}$ have covariance $\bar K_{(i,s),(j,t)} = \cov(\mu_{is}, \mu_{jt})$, with
+  $x^T\bar Kx = \sum_t x_{\cdot t}^T\bigl(C + \mathrm{diag}(s^2/w_{\cdot t})\bigr)x_{\cdot t}
+  + \tau^2\sum_j(\sum_t x_{jt})^2$; so $\bar K \succ 0$ for every $C \succeq 0$. For any cohort
+  weights $a$, the cohort means have covariance $A^T\bar KA = K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:Shock_K}
+  Each period's noise is $C \succeq 0$ plus a positive diagonal, so positive definite; a nonzero
+  $x$ has a period with $x_{\cdot t} \ne 0$.
+\end{proof}
+
+\begin{theorem}[When cohort means are free under a common shock]\label{thm:Shock_cohortMeans_free}
+  \lean{Credibility.Shock.cellCov_mul_cohortAgg_apply, Credibility.Shock.cellCov_mul_cohortAgg_const_iff,
+        Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight,
+        Credibility.Shock.predMse_blupWeight_eq_cells}
+  \leanok
+  \uses{lem:Shock_cellCov}
+  For weights summing to one in each cohort,
+  $(\bar KA)_{(i,s),j} = \tau^2\delta_{ij} + a_{js}(C_{ij} + \delta_{ij}s_j^2/w_{js})$. It is
+  constant over periods iff every $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is constant in $t$, and $a_{jt}$ is
+  constant in $t$ whenever $C_{ij} \ne 0$ for some $i \ne j$. Then the best predictor of every
+  $\mu_k$ from the cells is the best one on the cohort means, lifted, with the same error.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:cohortMeans_test, lem:cellCov_aggregate, thm:Shock_K, lem:Core_blupWeight_eq_blup}
+  The entry: the noise enters only through $t = s$, and $\sum_t a_{jt} = 1$. Then
+  Theorem~\ref{thm:cohortMeans_test} with Lemma~\ref{lem:Shock_cellCov}.
+\end{proof}
+
+\begin{remark}[Proportional volumes are not enough under a common shock]\label{rem:Shock_cohortMeans}
+  With volume shares $a_{jt} = w_{jt}/w_{j*}$, $a_{jt}(C_{jj} + s_j^2/w_{jt}) = (C_{jj}w_{jt} + s_j^2)/w_{j*}$
+  is constant only for constant volumes once $C_{jj} > 0$: proportional volumes, lossless in the
+  thesis's model (Theorem~\ref{thm:cohortMeans_lossless}), are not under a common shock, and neither
+  are uncorrelated cohorts with an own shock (article 3, Corollary 3.2(b) and its remark; S179).
+\end{remark}
+
 \begin{theorem}[Two cohorts: when the factor exceeds one]\label{thm:Shock_one_lt_bestZ}
   \lean{Credibility.Shock.one_lt_bestZ_iff, Credibility.Shock.errCov_unif, Credibility.Shock.sum_unif,
         Credibility.Shock.errCov_lt_K_iff_loadings}

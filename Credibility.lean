@@ -105,6 +105,7 @@ import Credibility.Distribution.FreqSevPoissonGamma
 import Credibility.Distribution.FreqSevConjugatePriors
 import Credibility.Distribution.FreqSevLoss
 import Credibility.Models.Shock
+import Credibility.Models.ShockCells
 import Credibility.Moments.ShockMoments
 import Credibility.HigherMoments.Cumulants
 import Credibility.Fitting.VcW
