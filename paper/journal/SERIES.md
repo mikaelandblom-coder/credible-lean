@@ -54,8 +54,11 @@ posting, by the chat and against the external reviews' novelty verdicts. Five cr
 |---|---|---|---|---|---|---|---|
 | 1 | 4 | 4 | 5 | 5 | 3 | **21** | no error in a numbered result; "promising" |
 | 3 (2026-12-21) | 3 | 4 | 4 | 3 | 3 | **17** | "strong on practice, light on mathematical depth"; "methods paper, not a new theory"; "modest as theory for its length" |
+| 3 (2026-12-21, young years lead) | 3 | 4 | 4 | 4 | 3 | **18** | same reviews (not re-reviewed). S 3→4: the headline is now "do not drop the young years" (8–51 % of level error for 2–5 years dropped on the CAS triangle, S181; with a year effect dropping costs more and entering as mature costs little, S192) and the (M2)/(S) contrast, instead of 0.1 % prices. N, P, G, F unchanged: no new result; length and the three-part structure are as before |
 
-Article 3 sits one point under the gate. Its new pieces are Corollary 3.2 (the (M2)/(S) contrast), Proposition 5.1 for
+Article 3 was one point under the gate; after the 2026-12-21 rewrite of its lead it sits exactly on it (18, N = 3), with no margin:
+the S lift is a change of emphasis on numbers already in the article, resting on one real triangle at fitted moments, so the
+external reviews' novelty grades decide whether it stands. If they keep N at 3 and P/S at 4 it passes; a grade of 2 on Proposition 5.1 would not. Its new pieces are Corollary 3.2 (the (M2)/(S) contrast), Proposition 5.1 for
 correlated rows and the double shrinkage; Theorem 3.1 is known BLUP geometry with an exact price attached. Its S is low
 because the real-data prices of cohort means are at most 0.1 % (Example 3.5); its strongest practical numbers are the CAS
 young-year prices (Section 5). Lifts to try before posting: lead the abstract and example with the young years and the

@@ -53,24 +53,26 @@
 \maketitle
 
 \begin{abstract}
-A pricing actuary rarely feeds the credibility formula with the raw data. Each cohort's monthly or
-yearly figures are first collapsed to one number, and the youngest accident years, which are not
-yet fully developed, are entered as if they were mature or as Bornhuetter--Ferguson ultimates.
-We ask what these shortcuts cost, using only means and covariances and allowing the cohorts'
-noise to be correlated. Cost always means the extra mean squared error in predicting a cohort's
-true risk level, against a named rule that uses all the data with the same, known parameters.
-(1)~A rule that uses less than the full data (cohort means, annual means, a cohort's own years
+A pricing actuary rarely feeds the credibility formula with the raw data. The youngest accident years, which are not
+yet fully developed, are often dropped, or entered as if they were mature; and each cohort's figures are collapsed to one number.
+We ask what these habits cost, using only means and covariances and allowing the cohorts' noise to be correlated.
+Cost always means the extra mean squared error in predicting a cohort's true risk level, against a named rule that uses all
+the data with the same, known parameters.
+(1)~\emph{Do not drop the young years; enter each as its chain-ladder ultimate, with the noise of a volume equal to its exposure
+times its developed share.} This loses nothing against using every cell. On the paid workers' compensation triangle of the CAS
+Schedule P data ($83$ companies, fitted model taken as true), dropping the latest $1$, $2$, $3$ or $5$ years costs $2.3$, $8.2$, $17.9$ or $51\%$ of the level error
+against entering them so, and entering them as if mature costs $14.9\%$. These figures assume no year effect. With a year
+effect shared by the cohorts, a large company's young year deserves nearly a mature year's weight rather than its developed share
+of it: dropping it then costs more (about $5$--$9\%$ for the latest year instead of $2.8\%$, largest third of the companies), and entering it as mature costs little ($0$--$3\%$).
+A Bornhuetter--Ferguson ultimate used as data is shrunk twice, and a year's own ultimate loss ratio is predicted best by
+Bornhuetter--Ferguson with the credibility estimate of its level as prior (Mack's credible reserve).
+(2)~\emph{Whether cohort means are enough depends on the noise model.} The extra error of collapsing to cohort means is zero when each cohort's volume is constant over time.
+If the correlation of the noise is fixed, it is also zero when the cohorts are uncorrelated or their volumes move in proportion;
+under a common shock, with volume-weighted means, neither is enough. In invented examples it ranges from $0.16\%$ to $270\%$ of the full-data
+error, and on Hachemeister's five states it is at most $0.1\%$.
+(3)~\emph{Every restricted rule has an exact price.} A rule that uses less than the full data (cohort means, annual means, a cohort's own years
 only) is a rule on a smaller data set; the best such rule is the best predictor of that data set, and the extra error
-of any unbiased one is an exact quadratic form in the difference between its weights and the best full-data weights. For cohort means the extra error is
-zero when each cohort's volume is constant over time, and, if the correlation of the noise is fixed, also
-when the cohorts are uncorrelated or their volumes move in proportion; under a common shock, with volume-weighted
-means, neither of the last two is enough. In
-examples it ranges from $0.16\%$ to $270\%$ of the full-data error; the example table says where.
-(2)~An immature year belongs in the data as its chain-ladder ultimate, with the noise of a volume
-equal to its exposure times its developed share. This loses nothing against using every cell; entering
-it as if it were mature has an exact price, and a Bornhuetter--Ferguson ultimate used as data is
-shrunk twice. A year's own ultimate loss ratio is predicted best by Bornhuetter--Ferguson with the
-credibility estimate of its level as prior (Mack's credible reserve).
+of any unbiased one is an exact quadratic form in the difference between its weights and the best full-data weights.
 Every result is also machine-checked in Lean~4, except those the concordance lists.
 Written with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
@@ -81,13 +83,18 @@ Written with an AI assistant under the author's direction (statement at the end)
 \paragraph{An example.}
 The insurer of article~1's example prices travel insurance on a dozen payment cards. Its data hold each card's claims and
 cardholders month by month for three years, and the last accident year is only half reported. Before any credibility factor is
-computed, two routine steps have been taken: each card's months are collapsed to one loss cost per card, and the half-reported year
-is grossed up to an ultimate, by chain ladder or by Bornhuetter--Ferguson, and entered like the others. Neither step is free in general.
-A heavy-travel month hits every card, and when one card grows while another shrinks, the card means discard the information
-needed to cancel that shared noise: in two-card examples with crossing volumes the best rule on the means has $5\%$ to $16\%$ more error than the best
+computed, two routine steps are taken: the half-reported year is dropped, or grossed up to an ultimate, by chain ladder or by Bornhuetter--Ferguson, and entered like the others;
+and each card's months are collapsed to one loss cost per card.
+\emph{Dropping the young year is not free.} Entered as its chain-ladder ultimate with the noise of half its volume, the half-reported year loses nothing
+against using every cell. On the paid workers' compensation triangle of the CAS Schedule P data ($83$ companies), dropping the latest $1$, $2$, $3$, $5$ accident years costs
+$2.3$, $8.2$, $17.9$, $51\%$ of the level error against entering them as chain-ladder ultimates (Section~\ref{sec:immature}); entering them as if mature costs $14.9\%$. With a year effect shared by the cohorts, a large
+company's young year deserves nearly a mature year's weight, so dropping it costs more and entering it as mature costs little.
+Entered as a Bornhuetter--Ferguson ultimate, the half-reported year is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
+\emph{Collapsing to cohort means is free in one noise model and not in the other.} A heavy-travel month hits every card; under a common shock, proportional card volumes no longer make
+the card means lossless, as they do when the noise correlation is fixed whatever the volume (article~1's model). When one card grows while another shrinks, the card means discard the information
+needed to cancel the shared noise: in two-card examples with crossing volumes the best rule on the means has $5\%$ to $16\%$ more error than the best
 rule on the months (Example~\ref{ex:table}). On Hachemeister's (1975) five states, whose volume shares hardly move, the price is at most
-$0.1\%$ (Example~\ref{ex:hach}). The half-reported year, entered as its chain-ladder ultimate with the noise of half its volume, loses nothing;
-entered as a Bornhuetter--Ferguson ultimate, it is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
+$0.1\%$ (Example~\ref{ex:hach}).
 
 Article~1 of this series (Andblom 2026a) takes the covariance matrix $K$ of the cohorts' estimates as
 given and studies the blend of B\"uhlmann and Straub (1970), its best factor, its price against the best linear predictor,
@@ -124,22 +131,24 @@ uses the common-shock form throughout.
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item \emph{Every restricted rule has an exact price} (Theorem~\ref{thm:price}). The best rule on a
-    linear compression of the cells, such as cohort means, annual means, a cohort's own years
-    or group averages, is the best predictor of the compressed data; every unbiased rule on it loses against the full-data
-    predictor exactly a quadratic form in the difference of the weights, which adds its own suboptimality to the price of compressing.
-  \item \emph{When cohort means are enough.} The price of cohort means is zero when each cohort's volume is
-    constant over time; with fixed correlation (M2) it is also zero when the cohorts are uncorrelated or their
-    volumes move in proportion, but under a common shock, with the usual volume-weighted means, neither
-    is enough (Corollary~\ref{cor:free}, Remark~\ref{rem:shock}). There is an exact criterion for a given target (Theorem~\ref{thm:price}(iii)),
-    and examples (Example~\ref{ex:table}) from $0.16\%$ to $270\%$ of the full-data error.
-  \item \emph{Immature years.} Entering a year as its chain-ladder ultimate with the noise of volume
-    $wp$ loses nothing against using all its cells (Proposition~\ref{prop:cl}); understating
-    its noise has an exact price; a Bornhuetter--Ferguson ultimate used as an observation shrinks twice
+  \item \emph{Do not drop immature years; enter them as chain-ladder ultimates.} Entering a year as its chain-ladder ultimate with the noise of volume
+    $wp$ loses nothing against using all its cells (Proposition~\ref{prop:cl}). On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ years costs
+    $2.3$, $8.2$, $17.9$, $51\%$ of the level error, and entering them as mature $14.9\%$, with no year effect in the model; with a year effect, a large company's young year
+    deserves nearly a mature year's weight (dropping it costs $5$--$9\%$ for the latest year, entering it as mature $0$--$3\%$). Understating
+    the noise has an exact price; a Bornhuetter--Ferguson ultimate used as an observation shrinks twice
     (Proposition~\ref{prop:bf}); a year's own ultimate is predicted best by Bornhuetter--Ferguson with the
     credibility estimate of its level as prior (Corollary~\ref{cor:bfult}); and a development pattern
     pooled over cohorts correlates their ultimates although no market shock exists
     (Remark~\ref{rem:pattern}).
+  \item \emph{When cohort means are enough depends on the noise model.} The price of cohort means is zero when each cohort's volume is
+    constant over time; with fixed correlation (M2) it is also zero when the cohorts are uncorrelated or their
+    volumes move in proportion, but under a common shock, with the usual volume-weighted means, neither
+    is enough (Corollary~\ref{cor:free}, Remark~\ref{rem:shock}). There is an exact criterion for a given target (Theorem~\ref{thm:price}(iii)),
+    and examples (Example~\ref{ex:table}) from $0.16\%$ to $270\%$ of the full-data error.
+  \item \emph{Every restricted rule has an exact price} (Theorem~\ref{thm:price}). The best rule on a
+    linear compression of the cells, such as cohort means, annual means, a cohort's own years
+    or group averages, is the best predictor of the compressed data; every unbiased rule on it loses against the full-data
+    predictor exactly a quadratic form in the difference of the weights, which adds its own suboptimality to the price of compressing.
 \end{enumerate}
 The living paper (Andblom 2026b) gives the full account, the other extensions, and the simulation studies. This
 article builds on article~1 and cites its results by number (``article~1, Lemma~4.8''); where it needs one of them it
@@ -722,11 +731,14 @@ uncertainty seen across cohorts: an error in the pattern that all cohorts share 
 
 Using less than all the data has an exact price, Theorem~\ref{thm:price}, for every compression. The practical points are three.
 \begin{enumerate}
-  \item \emph{Check the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.
+  \item \emph{Do not drop the young years; enter each as its chain-ladder ultimate, with the noise of volume $w\,p$.} This loses nothing against all its cells.
+    On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ accident years costs $2.3$, $8.2$, $17.9$, $51\%$ of the level error against this rule,
+    and entering them with the noise of a mature year $14.9\%$. The qualifier: these prices assume no year effect. Where a year effect is shared by the cohorts, a large company's
+    young year deserves nearly a mature year's weight, not $p$ of it: dropping it then costs more ($5$--$9\%$ for the latest year, largest third) and entering it as mature costs little ($0$--$3\%$); a small company's is closer to $p$ of it.
+    A Bornhuetter--Ferguson ultimate used as data is shrunk twice.
+  \item \emph{Check the noise model and the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.
     Under fixed correlation, uncorrelated cohorts or proportional volumes are also enough; under a common shock they are not. Where volume
-    shares cross or drift and the cohorts are strongly correlated, the price can be large; Theorem~\ref{thm:price}(iii) is the exact test.
-  \item \emph{Enter an immature year as its chain-ladder ultimate, with the noise of volume $w\,p$.} This loses nothing against all its cells;
-    entering it with the noise of a mature year has an exact price, and a Bornhuetter--Ferguson ultimate used as data is shrunk twice.
+    shares cross or drift and the cohorts are strongly correlated, the price can be large; Theorem~\ref{thm:price}(iii) is the exact test. On Hachemeister's five states it is at most $0.1\%$.
   \item \emph{Use Bornhuetter--Ferguson for the year's own ultimate, with the credibility estimate as prior.} That is the best predictor of the
     year's loss ratio, not an observation of its level.
 \end{enumerate}
