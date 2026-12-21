@@ -35,6 +35,7 @@ page target is dropped: it is a reference, not a read.
   periods" (`Core.blup_cells_eq_cohortAgg_mulVec_iff`, `Model.predMse_blupWeight_eq_cells_iff`) as a
   watch-out next to the `res:blup` aggregation entry (article 3, Theorem 3.1(iii)).
 - Finding 123 (2026-12-20): appendix "Findings" line (a young ultimate's noise `A + B/p`; lag ratio `(Ap+B)/(A+B)`; young-year weight `1/(s+(1−s)/p)`, `p` only when `A = 0`; S191); a watch-out at the immature-years (volume `w p`) entry: the `p` discount assumes no year effect. No Lean link yet.
+- Finding 125 (2026-12-21): a result next to `res:heldout`: `√L(p̂) ≤ √L(p*) + 2|P(X − m)|` and its mean (own noise `r s²/(Wn)`, shock `c|P1|²/n`, change `|P(μ − m)|²`); use it: balance the rules to one volume-weighted mean before comparing; watch out: an upper bound, rules fixed before the scored periods. Lean `ModelChoice.sqrt_wdist_le`, `ModelChoice.integral_wdist_choice_le_periods`, `ModelChoice.forall_wdist_le_add_const_iff`, `ModelChoice.integral_wdist_choice_le_of_balanced`. Also the appendix "Findings" line.
 - Finding 120 (2026-12-20): appendix "Findings" line, and extend the cohort-means watch-out: lossless for *every* target iff `K̄A` is constant over each cohort's periods (any `K̄ ≻ 0`; one target is not enough, 4-cell counterexample in the Finding); Lean `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`, `Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff`, `Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`.
 
 The numbered list below is the drafting record (old numbering), kept for history.

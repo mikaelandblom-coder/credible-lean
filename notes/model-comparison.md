@@ -56,7 +56,7 @@ Five fits, 5–80 cards, 5–12 years, eight worlds; `studies/runs/nested-select
   at their mean.
 - **The bound of §2 holds and is useless here**: at most 8 % of it was used, and it does not cover the next year.
 
-## 5. A general statement: choosing costs only the noise the rules disagree on (derived, not in Lean)
+## 5. A general statement: choosing costs only the noise the rules disagree on (proved: Finding 125, `Credibility/Selection/ModelChoice.lean`)
 
 **Setting.** Any set `A` of rules (a list, or a whole curve such as mix weights), each a vector of predictions `p ∈ ℝᴶ`. Norm
 `|x|² = Σ vⱼxⱼ²`, `v` the volume shares. `X` is whatever the rules are scored on (an average of held-out periods); `m` is what
@@ -98,4 +98,5 @@ holds within Monte Carlo error, no balanced choice moved by a common shift.
 
 **Known pieces.** The argument is the standard one for least squares over a set; oracle inequalities for lists of estimators usually assume Gaussian or
 bounded noise and get `log #A` (literature §10cl). Not found in this form in one short search: covariance with a common
-shock, change included, and balance as the remedy. Next: Lean (Claim 1 is one inner-product lemma), then a Finding.
+shock, change included, and balance as the remedy. In Lean since 2026-12-21: Claim 1
+`ModelChoice.sqrt_wdist_le`, Claim 2 `integral_wdist_choice_le_periods`, balance `forall_wdist_le_add_const_iff`. Open: rules refitted at each origin.

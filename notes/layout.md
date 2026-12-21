@@ -70,6 +70,7 @@ or two are listed at the end.
 - Cohorts and grouping: `Merging` [B], `KMeans` [B], `KMeansBridge` [B], `CrossFit` [F] (held-out score of a
   chosen rule), `PreTestNormal` [G] (merge iff the gap looks small, under normal noise), `CutCurse` [F]
   (the floor of a data-chosen cut, Finding 99; mean gain and adjusted group credibility, Finding 101),
+  `ModelChoice` [F] (what choosing between any set of rules can cost; balanced rules, Finding 125),
   `CutCurseNormal` [G] (under normal noise: a fixed cut's `Ẑ_G` has no mean, Finding 101).
 
 

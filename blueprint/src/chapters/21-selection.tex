@@ -1,6 +1,6 @@
 \chapter{Extension: choosing cohorts from the data}\label{ch:selection}
 % Not in the thesis: paper, Open directions, first item (the winner's curse).
-% Lean: Credibility/Selection/CrossFit.lean, Credibility/Distribution/PreTestNormal.lean
+% Lean: Credibility/Selection/CrossFit.lean, Credibility/Selection/ModelChoice.lean, Credibility/Distribution/PreTestNormal.lean
 
 Not in the thesis. A tariff groups its cohorts, or merges a pair, from the
 same estimates it then blends. A risk estimate for fixed groups does not see
@@ -217,6 +217,182 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   \leanok
   The minimum lies below each score pointwise.
 \end{proof}
+
+\section{The cost of choosing}\label{sec:cost_choosing}
+% Lean: Credibility/Selection/ModelChoice.lean
+
+\begin{definition}[Rules and the directions they disagree on]\label{def:model_choice}
+  \lean{Credibility.ModelChoice.wdist, Credibility.ModelChoice.emb,
+        Credibility.ModelChoice.dirs, Credibility.ModelChoice.disagree}
+  \leanok
+  For weights $v_j \ge 0$ let $|x|^2 = \sum_j v_jx_j^2$. For a set $A$ of rules, each a
+  vector of predictions $p$, let $P$ be the projection (in these weights) on the span of
+  the differences of rules in $A$, and $r$ the dimension of that span. For a target $m$ the loss is
+  $L(p) = |p - m|^2$; on held-out averages $X$ the score is $|p - X|^2$.
+\end{definition}
+
+\begin{lemma}[Basic facts]\label{lem:model_choice_basic}
+  \lean{Credibility.ModelChoice.finrank_dirs_le_card, Credibility.ModelChoice.finrank_dirs_range_le,
+        Credibility.ModelChoice.disagree_le, Credibility.ModelChoice.sum_wdist_periods,
+        Credibility.ModelChoice.score_eq_wdist, Credibility.ModelChoice.sqrt_wdist,
+        Credibility.ModelChoice.norm_emb_sub_sq, Credibility.ModelChoice.emb_sub,
+        Credibility.ModelChoice.emb_add, Credibility.ModelChoice.wdist_nonneg,
+        Credibility.ModelChoice.disagree_nonneg}
+  \leanok
+  \uses{def:model_choice, def:cv_score}
+  $r \le J$, and $r \le k$ for a list of $k + 1$ rules; $|Px|^2 \le |x|^2$. Over $n$ periods
+  $\sum_t |p - x_t|^2 = n|p - \bar x|^2 + \sum_t |\bar x - x_t|^2$, so choosing by the total score is
+  choosing by the distance to the average. At each outcome $|p - x|^2$ is the score of
+  Definition~\ref{def:cv_score}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Dimension of the span of the differences of $k + 1$ points; a projection does not lengthen;
+  expand the squares.
+\end{proof}
+
+\begin{lemma}[Projection lemma]\label{lem:closer_proj}
+  \lean{Credibility.ModelChoice.norm_sub_le_add_two_mul_norm_starProjection}
+  \leanok
+  In an inner product space, if $\|p - x\| \le \|q - x\|$ and $p - q \in U$, then
+  $\|p - m\| \le \|q - m\| + 2\|P_U(x - m)\|$ for every $m$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand around $m$: $\|p - m\|^2 - \|q - m\|^2 \le 2\langle p - q, P_U(x - m)\rangle
+  \le 2(\|p - m\| + \|q - m\|)\|P_U(x - m)\|$, and divide.
+\end{proof}
+
+\begin{theorem}[Finding 125: the cost of choosing, in every data set]\label{thm:choice_pathwise}
+  \lean{Credibility.ModelChoice.sqrt_wdist_le}
+  \leanok
+  \uses{def:model_choice}
+  Let $\hat p, p^* \in A$ with $|\hat p - X| \le |p^* - X|$. Then for every target $m$
+  \[
+    \sqrt{L(\hat p)} \le \sqrt{L(p^*)} + 2\,|P(X - m)| .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:closer_proj}
+  Lemma~\ref{lem:closer_proj} in the coordinates $\sqrt{v_j}\,x_j$.
+\end{proof}
+
+\begin{proposition}[The factor 2 is sharp]\label{prop:choice_sharp}
+  \lean{Credibility.ModelChoice.sqrt_wdist_le_sharp}
+  \leanok
+  \uses{thm:choice_pathwise}
+  For all $b, N \ge 0$ there are two rules on one cohort with $\sqrt{L(p^*)} = b$ the smaller loss,
+  $|P(X - m)| = N$ and equality in Theorem~\ref{thm:choice_pathwise}.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:choice_pathwise, lem:model_choice_basic}
+  $m = 0$, $p^* = b$, $X = -N$, $\hat p = -(b + 2N)$: a tie in the score.
+\end{proof}
+
+\begin{theorem}[What the rules disagree on, in mean]\label{thm:choice_disagree}
+  \lean{Credibility.ModelChoice.integral_disagree_le, Credibility.ModelChoice.disagree_eq_sum,
+        Credibility.ModelChoice.integrable_disagree}
+  \leanok
+  \uses{def:model_choice}
+  Let $v_j > 0$ and let $\eta$ have mean $0$, second moments, and
+  $u^\top\mathrm{Cov}(\eta)u \le a\sum_j u_j^2/v_j + c(\sum_j u_j)^2$ for all $u$. Then for every fixed $d$
+  \[
+    \mathbb E|P(\eta + d)|^2 \le r a + c|P\mathbf 1|^2 + |Pd|^2 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  Sum over an orthonormal basis of the span; each direction contributes at most
+  $a + c\langle b_i, \mathbf 1\rangle^2 + \langle b_i, d\rangle^2$, the cross term has mean $0$.
+\end{proof}
+
+\begin{theorem}[From every data set to the mean]\label{thm:choice_mean}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le}
+  \leanok
+  \uses{def:model_choice}
+  For fixed rules $A$ and any random $X$ with second moments,
+  $\mathbb E L(\hat p) \le \bigl(\sqrt{L(p^*)} + 2(\mathbb E|P(X - m)|^2)^{1/2}\bigr)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:choice_pathwise}
+  Square Theorem~\ref{thm:choice_pathwise}, take means, and
+  $\mathbb E|P(X - m)| \le (\mathbb E|P(X - m)|^2)^{1/2}$.
+\end{proof}
+
+\begin{theorem}[Own noise, common shock, change]\label{thm:choice_periods}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le_periods, Credibility.ModelChoice.avg_cov_le}
+  \leanok
+  \uses{def:model_choice}
+  Let $X = \mu + \bar\varepsilon$ over $n$ periods, the noise with mean $0$, uncorrelated between
+  periods, with covariance $\mathrm{diag}(s_j^2/(v_jW)) + c\mathbf 1\mathbf 1^\top$ in each, $s_j^2 \le s^2$. For
+  every distribution with these moments
+  \[
+    \mathbb E L(\hat p) \le \Bigl(\sqrt{L(p^*)} + 2\Bigl(\frac{r s^2}{Wn} + \frac cn|P\mathbf 1|^2
+    + |P(\mu - m)|^2\Bigr)^{1/2}\Bigr)^2 .
+  \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:choice_disagree, thm:choice_mean}
+  Theorems~\ref{thm:choice_mean} and~\ref{thm:choice_disagree} with $a = s^2/(Wn)$, shock variance
+  $c/n$ and $d = \mu - m$.
+\end{proof}
+
+\begin{theorem}[Balanced rules ignore a common shift]\label{thm:choice_balance}
+  \lean{Credibility.ModelChoice.forall_wdist_le_add_const_iff, Credibility.ModelChoice.wdist_add_const_le_iff,
+        Credibility.ModelChoice.wdist_add_const}
+  \leanok
+  \uses{def:model_choice}
+  If all rules in $A$ have the same weighted mean $\sum_j v_jp_j$, then for every $X$ and every number $a$
+  a rule is best in $A$ on $X + a\mathbf 1$ iff it is best on $X$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $|p - X - a\mathbf 1|^2 = |p - X|^2 - 2a\sum_j v_jp_j + $ a term without $p$.
+\end{proof}
+
+\begin{proposition}[Without balance the shift decides]\label{prop:choice_unbalanced}
+  \lean{Credibility.ModelChoice.exists_shift_wdist_lt}
+  \leanok
+  \uses{def:model_choice}
+  If the weighted means of $p$ and $q$ differ, then for every $X$ some $a$ gives
+  $|p - X - a\mathbf 1| < |q - X - a\mathbf 1|$.
+\end{proposition}
+\begin{proof}
+  \leanok
+  \uses{thm:choice_balance}
+  The identity of Theorem~\ref{thm:choice_balance} is linear in $a$ with slope
+  $-2(\sum_j v_jp_j - \sum_j v_jq_j) \ne 0$ for the difference of the scores.
+\end{proof}
+
+\begin{corollary}[The bound for balanced rules]\label{cor:choice_balanced}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le_of_balanced,
+        Credibility.ModelChoice.disagree_add_const, Credibility.ModelChoice.disagree_const,
+        Credibility.ModelChoice.starProjection_emb_const}
+  \leanok
+  \uses{thm:choice_periods}
+  With equal weighted means $P\mathbf 1 = 0$. In Theorem~\ref{thm:choice_periods} with
+  $\mu - m = d + a\mathbf 1$ the shock and $a$ then drop out of what is added to $\sqrt{L(p^*)}$:
+  $\mathbb E L(\hat p) \le \bigl(\sqrt{L(p^*)} + 2(r s^2/(Wn) + |Pd|^2)^{1/2}\bigr)^2$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:choice_periods}
+  $\langle p - q, \mathbf 1\rangle = \sum_j v_j(p_j - q_j) = 0$ for all rules, so $P\mathbf 1 = 0$.
+\end{proof}
+
+\begin{remark}[Finding 125]\label{rem:model_choice}
+  \uses{thm:choice_periods, cor:choice_balanced}
+  What choosing can cost is set by the number of directions in which the rules differ, not by their
+  number or by how bad the worst are. More volume shrinks the own-noise part only; a common shock
+  shrinks only with the number of periods, a change not at all. Balancing the rules first removes the
+  common part of both. The bound is an upper bound, far above the actual cost in simulated worlds
+  (\texttt{notes/model-comparison.md}, \S5). The rules are fixed before the scored periods; rules refitted
+  at each origin are not covered.
+\end{remark}
 
 \section{The floor of a data-chosen cut}
 % Lean: Credibility/Selection/CutCurse.lean (Finding 99)
