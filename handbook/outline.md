@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- Finding 91 (vii) (2026-12-21): the price of ignoring a shared term `AGAᵀ`: `MSE_{K'}(d*) − MSE_{K'}(d'*) = max_{Bᵀα=0} 2αᵀGa* − αᵀ(G + (AᵀK⁻¹A)⁻¹)α` (`Core.isGreatest_predMse_sub_blup_add_sandwich`; 0 in the range of the design, `Core.blup_add_of_mem_range`), and the shape `d'* = (wp/ν)(κ_k − δ_t)` with one tilt for all companies (`PooledPattern.blup_pooledPattern`); next to the rank-one pattern entry (Result citing `blup_add_rankOne_of_mem_range`). Watch-out: no per-company bound for the price (S194).
 - (Cleared 2026-12-21: the "iff" form of lossless aggregation, in Result 129 with cohort means and chain-ladder ultimates as readings.)
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

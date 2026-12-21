@@ -371,6 +371,28 @@ estimate.
   Theorem~\ref{thm:Blup_aggregate_lift}, and Lemma~\ref{lem:Blup_aggregate} for the error.
 \end{proof}
 
+\begin{theorem}[Finding 91 (vii): a pooled pattern only tilts the volume rule]\label{thm:pooled_pattern_tilt}
+  \lean{Credibility.PooledPattern.bsCov, Credibility.PooledPattern.perMat,
+        Credibility.PooledPattern.oneDesign, Credibility.PooledPattern.perMat_mulVec,
+        Credibility.PooledPattern.blup_pooledPattern}
+  \leanok
+  \uses{lem:Blup_foc}
+  Cells $i$ (any subset of companies $\times$ periods) belong to company $k(i)$ and period $t(i)$;
+  $K_{ij} = \tau^2[k(i) = k(j)] + [i = j]\,\nu/W_i$ (Bühlmann--Straub blocks, $W = wp$), $A_{it} =
+  [t(i) = t]$, one common mean, and a target with $\cov(X_i, Y) = L_{k(i)}$. For any $G$ with
+  $K' = K + AGA^T \succ 0$ there are company constants $\kappa$ with
+  \[ d'^*_i = \frac{W_i}{\nu}\,\big(\kappa_{k(i)} - \delta_{t(i)}\big), \qquad \delta = GA^Td'^*, \]
+  one tilt $\delta$ for every company: the pattern multiplies the volume rule period by period
+  and cannot otherwise break it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc}
+  Lemma~\ref{lem:Blup_foc} for $K'$: $K'd'^* - \ell = \lambda\mathbf 1$. Row $i$ reads
+  $\tau^2 S_{k(i)} + (\nu/W_i)d'^*_i + \delta_{t(i)} - L_{k(i)} = \lambda$ with $S_k$ company $k$'s
+  total weight; take $\kappa_k = L_k + \lambda - \tau^2S_k$.
+\end{proof}
+
 \begin{theorem}[Finding 113: a year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{thm:ult_bf}
   \lean{Credibility.UltimatesPricing.reported, Credibility.UltimatesPricing.levelTarget,
         Credibility.UltimatesPricing.trueTarget,

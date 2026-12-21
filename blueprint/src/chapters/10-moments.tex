@@ -1742,12 +1742,27 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $X_1^Td_2^* = M^Tx_{02} = X_1^Td_1^*$.
 \end{proof}
 
+\begin{theorem}[A shared term in the range of the design]\label{thm:Blup_add_range}
+  \lean{Credibility.Core.blup_add_of_mem_range}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  Let $K \succ 0$, $X$ of full column rank and $G_0$ any square matrix (no sign condition) with
+  $K + XG_0X^T \succ 0$. Then $K + XG_0X^T$ has the same best weights as $K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
+  $(K + XG_0X^T)d^* - \ell = X(b + G_0x_0)$ by Lemma~\ref{lem:Blup_foc} and $X^Td^* = x_0$, still in
+  the column space of $X$; Corollary~\ref{cor:Blup_eq_of_normal}.
+\end{proof}
+
 \begin{theorem}[A rank-one term in the range of the design]\label{thm:Blup_rankOne}
   \lean{Credibility.Core.blup_add_rankOne_of_mem_range,
         Credibility.Core.predMse_blup_add_rankOne_of_mem_range,
         Credibility.Core.predMse_add_rankOne,
         Credibility.Core.dotProduct_blup_mem_range,
-        Credibility.Core.posDef_add_rankOne}
+        Credibility.Core.posDef_add_rankOne,
+        Credibility.Core.smul_vecMulVec_mulVec_eq}
   \leanok
   \uses{def:Blup}
   Let $K \succ 0$, $X$ of full column rank, $u = X\gamma$ and $c \ge 0$; keep $(\ell, v, x_0)$.
@@ -1758,9 +1773,8 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
-  $(K + cuu^T)d^* - \ell = X\big(b + c(u^Td^*)\gamma\big)$ by Lemma~\ref{lem:Blup_foc}, still in
-  the column space of $X$, so Corollary~\ref{cor:Blup_eq_of_normal} gives the same weights. The
+  \uses{thm:Blup_add_range}
+  $c\,uu^T = X(c\gamma\gamma^T)X^T$, so Theorem~\ref{thm:Blup_add_range} gives the same weights. The
   error changes by $c(u^Td^*)^2$ by expanding the quadratic form, and $u^Td^* = \gamma^TX^Td^* =
   \gamma^Tx_0$ by unbiasedness.
 \end{proof}
@@ -1798,6 +1812,46 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   (u^Td^* + cx_0)\mathbf 1$, a multiple of $\mathbf 1$ by Lemma~\ref{lem:Blup_foc}; Corollary~\ref{cor:Blup_eq_of_normal}
   gives the weights. The error follows by expanding the quadratic form with $\mathbf 1^Td^* = x_0$.
 \end{proof}
+
+\begin{theorem}[The price of ignoring a shared term]\label{thm:Blup_shared_price}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich,
+        Credibility.Core.predMse_add_sandwich,
+        Credibility.Core.predMse_sub_predMse_sub,
+        Credibility.Core.dotProduct_mulVec_eq_transpose_mulVec}
+  \leanok
+  \uses{lem:Blup_foc, thm:Blup_optimal}
+  Let $K \succ 0$, $A$ of full column rank, $G$ any square matrix with $K' = K + AGA^T \succ 0$ (no
+  sign condition on $G$), and a design in the range of $A$: $X = AB$, of full column rank. For any
+  weights, $\mathrm{mse}_{K'}(d) = \mathrm{mse}_K(d) + a^TGa$ with $a = A^Td$. With $d^*$, $d'^*$ the
+  best weights for $K$ and $K'$, $a^* = A^Td^*$ and $M = A^TK^{-1}A$,
+  \[
+    \mathrm{mse}_{K'}(d^*) - \mathrm{mse}_{K'}(d'^*)
+      = \max_{B^T\alpha = 0}\; 2\alpha^TGa^* - \alpha^T(G + M^{-1})\alpha,
+  \]
+  attained at $\alpha = A^T(d^* - d'^*)$. With $G = BG_0B^T$ the maximum is $0$
+  (Theorem~\ref{thm:Blup_add_range}).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, thm:Blup_optimal}
+  For a step $e$ with $X^Te = 0$, $\mathrm{mse}_{K'}(d^*) - \mathrm{mse}_{K'}(d^* - e) =
+  2e^T(K'd^* - \ell) - e^TK'e = 2\alpha^TGa^* - \alpha^TG\alpha - e^TKe$ with $\alpha = A^Te$, since
+  $K'd^* - \ell = X\lambda + AGa^*$ (Lemma~\ref{lem:Blup_foc}). Given $\alpha$ with $B^T\alpha = 0$,
+  the step $e = K^{-1}AM^{-1}\alpha$ has $A^Te = \alpha$ and $e^TKe = \alpha^TM^{-1}\alpha$, and
+  $d^* - e$ is unbiased, so Theorem~\ref{thm:Blup_optimal} under $K'$ bounds its gain by the price.
+  For $e = d^* - d'^*$, the two first-order conditions give $Ke = A\beta$, so $e$ is of that form
+  and the bound is attained.
+\end{proof}
+
+\begin{remark}[Finding 91 (vii): a fitted pooled pattern and the volume rule]\label{rem:Blup_shared_pattern}
+  A pattern pooled over cohorts and fitted adds $E = AGA^T$ to the covariance ($A$ cell $\to$
+  period, $G = m^2\Gamma$, Finding~91 (i)). Theorem~\ref{thm:Blup_shared_price} turns the price
+  of keeping the known-pattern weights $wp$ into a problem in the number of periods, for every
+  $G$ that keeps $K'$ positive definite, so also under the chain-ladder mean, where $E \not\succeq 0$
+  (Finding~91 (v)). On CAS paid it is at most $0.2\,\%$ of the error under additive increments and
+  $3\,\%$ under the chain-ladder mean (study S194). The weights themselves keep the volume form,
+  with one period tilt for all companies (Theorem~\ref{thm:pooled_pattern_tilt}).
+\end{remark}
 
 \begin{corollary}[Adding the design to the target; one common mean: a constant shift]\label{cor:Blup_const_one}
   \lean{Credibility.Core.blup_add_mulVec, Credibility.Core.blup_add_const_one}
