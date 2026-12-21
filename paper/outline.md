@@ -130,8 +130,6 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- Finding 124 (2026-12-21; S195; `notes/shared-term-price.md`): next to the shared-term price (Finding 91 (vii)): its other instances (shock, factor, crossed, groups), the balanced-crossed and mean-per-column zero cases, and the common accident-year effect on CAS (El-Bassiouni's random time effects) as a practical check.
-- Finding 124 refit (2026-12-21; S196): quote S196 for the CAS sizes (refitted, iid and AR(1), with and without a size-independent company-year part), not S195's 1.3 / 20 %; the message is the mean per accident year and what it costs.
 - Finding 123 (2026-12-20; S191): immature years as data: a year deviation carried whole by the chain-ladder projection makes a young year of a large company worth nearly a mature one (noise `A + B/p`); one sentence where the paper gives young years the volume `w p`.
 - Finding 121 (2026-12-20; article 8, Proposition 2.3 (split out of article 3, formerly its Proposition 5.5)): size belongs in the credibility factor, not in a company's year weights; the three-term split (best + factor price + year-weight price) and the CAS evidence (S183–S189, `notes/size-exponent.md`). Probably §5 near the immature-years / volume rule, or §9 data sets.
 - Finding 120 (2026-12-20): §3 "Restricted rules have an exact price": the sufficient condition for lossless cohort means (`K̄A` constant over periods) is also necessary when every cohort's level is to be priced; one target alone is not enough (counterexample with noise correlated across periods). Under fixed correlation now an "if and only if" in Lean.

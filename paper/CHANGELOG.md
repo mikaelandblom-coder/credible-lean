@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-21
+- §3 "Beyond the blend": new paragraphs on the exact price of a term the model leaves out, the mean per column that removes it, and the common accident-year effect on CAS paid (median 1–10 %, max 3–24 % of the MSE); a sentence each on the pooled pattern's tilt and on accident years in the checklist (Findings 91, 124; S194–S196).
+
 ## 2026-12-20
 - Reserving section (before "Ultimates as pricing data"): new paragraph "Size belongs in the factor, and drift moves the best factor": a level that drifts between fitted and scored years moves the best held-out factor to $\rho z^\ast$, so a size-aware factor loses held out when $z_1>(2\rho-1)z^\ast$ (Findings 121, 122; S190).
 - §3 "Restricted rules have an exact price" rewritten: the exact test for when cohort means lose nothing (Finding 92), corrected claim ("under 1%" holds only for ρ ≤ 0.6; 6.9% and 17% at ρ = 0.9), and the common-shock case where proportional volumes are no longer lossless (Finding 119).

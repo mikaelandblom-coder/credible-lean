@@ -865,6 +865,52 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   It does not average out over cohorts: the extra error $c$ shrinks only with the pooled volume. Unequal loadings tilt the weights by a term of order $\operatorname{Var}(m_j)$ (not computed). The stated MSE of a pooled-pattern price adds $m^2a^\top\Gamma a$ with the loss ratios' own $\Gamma$ ($v_{\max}$ under the chain-ladder mean), not the reserving parameter error ($v_{\min}$): $3.5\times$ larger on the paid pattern (S152). Unequal sizes under constant-CV noise give the known-pattern weights for the target $\ell - m^2B\varphi$.
 \end{caveat}
 
+\begin{result}[The price of ignoring a shared term]\label{res:sharedPrice}
+  Let $K \succ 0$ be the working covariance and $K' = K + AGA^\top \succ 0$ the true one: the cells
+  share a term through the columns of $A$ (periods, accident years, groups), and the target may load
+  it, $\operatorname{cov}(x, Y) = \ell + AGg$. Let $d^\ast$ be the best weights on $(K, \ell)$,
+  $d'^\ast$ those on the truth, $a^\ast = A^\top d^\ast$. When $g = 0$ any weights pay the term only
+  through their column totals, $\mathrm{mse}_{K'}(d) = \mathrm{mse}_K(d) + a^\top Ga$, $a = A^\top d$.
+  If $A$ has full column rank and $X = AB$, keeping $d^\ast$ costs exactly
+  \[
+    \mathrm{mse}_{K'}(d^\ast) - \mathrm{mse}_{K'}(d'^\ast)
+    = \max_{B^\top\alpha = 0}\Bigl\{2\,\alpha^\top G(a^\ast - g)
+      - \alpha^\top\bigl(G + (A^\top K^{-1}A)^{-1}\bigr)\alpha\Bigr\}.
+  \]
+  If instead $[A\;X]$ has full column rank, the maximum is over all $\alpha$, with
+  $(A^\top RA)^{-1}$ for $(A^\top K^{-1}A)^{-1}$,
+  $R = K^{-1} - K^{-1}X(X^\top K^{-1}X)^{-1}X^\top K^{-1}$.
+  \lean{Credibility.Core.predMse_add_sandwich}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich_fromCols}
+\end{result}
+\use The price of a period, calendar or group effect the model leaves out is a problem in the number of its columns, not of cells. With one common mean and $g = 0$, only the differences between the totals $a^\ast$ cost.
+\begin{caveat}
+  It needs the term's covariance $G$. On CAS paid a common accident-year effect costs a median 1--10\% and at most 3--24\% of the error, by noise model and autocorrelation, which ten years do not pin down (S196).
+\end{caveat}
+
+\begin{result}[When a shared term leaves the weights alone, and a pooled pattern]\label{res:sharedFree}
+  A term along the design, $K' = K + XG_0X^\top \succ 0$ with $X$ of full column rank and any $G_0$,
+  has the same best weights and raises the error by $x_0^\top G_0x_0$. So with a mean per period (each
+  period observed) no common period term, autocorrelated or not, moves a weight.
+  With Bühlmann--Straub blocks, one common mean, a target covariance constant over each company's
+  cells and any shared period term, the best weights have one tilt $\delta$ for all companies:
+  \[
+    d'^\ast_i = \frac{w_i}{\nu}\bigl(\kappa_{\mathrm{co}(i)} - \delta_{\mathrm{per}(i)}\bigr),
+    \qquad \delta = G A^\top d'^\ast,
+  \]
+  with $\kappa$ one number per company, $w_i$ the cell's volume and $A$ the cell-to-period indicator.
+  \lean{Credibility.Core.blup_add_of_mem_range}
+  \lean{Credibility.Core.predMse_blup_add_of_mem_range}
+  \lean{Credibility.PooledPattern.blup_add_perMat}
+  \lean{Credibility.Shock.blup_cellCov_add_perDesign}
+  \lean{Credibility.PooledPattern.blup_pooledPattern}
+\end{result}
+\use Give the fit a mean per accident year (or a trend) when companies move together: no estimate of the effect is needed. For a pooled pattern, enter $w\cdot p$ (Result~\ref{res:ultCL}) and expect a period tilt.
+\begin{caveat}
+  The error $x_0^\top G_0x_0$ stays, and a mean per year needs the target's mean to be a combination of observed years. The price of the tilt does not vanish for small companies (S194).
+\end{caveat}
+
 % ===========================================================================
 \section{Estimating the parameters}\label{sec:estimation}
 
@@ -3419,6 +3465,9 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift_lt_iff}
   \lean{Credibility.VarianceBlend.abs_sub_vertex_lt_iff}
+  \item[{124. An omitted shared term costs the weights a problem in the number of its columns.}] The price of keeping the weights of a model that leaves out a term $AGA^{\mathsf T}$ is an exact quadratic maximum in as many unknowns as $A$ has columns, for any non-overlapping design or a design in the range of $A$, and a target that loads the term (Result~\ref{res:sharedPrice}); a mean per column makes the weights right for every $G$ (Result~\ref{res:sharedFree}). CAS paid has a common accident-year effect (as large as $\tau^2$ or larger); ignoring it, with $\nu$, $\tau^2$ refitted, costs a median 1--10\% and at most 3--24\% of the error across noise models and autocorrelation (S195, S196; one triangle).
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich}
+  \lean{Credibility.PooledPattern.blup_add_perMat}
 \end{description}
 
 \end{document}
