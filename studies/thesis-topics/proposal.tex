@@ -714,7 +714,9 @@ Not expected, and not part of the core: take one only if the card data make it m
     (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
     the data, layer slopes shrunk towards a common one, and worlds with common shocks, covers as well as layers,
     or delays that depend on claim size.
-  \item How well nested selection works at the size of the card data (Section~\ref{sec:method}): not simulated in the repository.
+  \item Choosing between models at the size of the card data (Section~\ref{sec:method}): simulated (study S198\tg{N}). Open are how to
+    weight or cut off old origins after a change, what to add to young windows that are not yet developed, the power of a model
+    confidence set, and the same run on a world built from the card data.
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
@@ -854,7 +856,8 @@ take the best'' as one model.
     the model the theory recommends without any choosing.
 \end{enumerate}
 Everything decided from the data belongs in the inner loop: groups (A3), trend or no trend (E11), the treatment of the pandemic. Nesting makes the \emph{reported number} fair. It does
-not make the choice better, and with few years the inner choice is mostly noise.
+not make the choice better, and with few years the inner choice is mostly noise. Read the number as the score of \emph{the procedure over
+those years}, not as the error of today's model: the early choices used shorter histories.
 
 \textbf{3. Believing a small difference.} Years are few and share their shocks, so many cards do not make many
 observations. In the app's world with 6--8 years, a test found a true 30\% gap in only 15--23\% of draws. Compare
@@ -878,7 +881,20 @@ corrected for overlapping windows (HAC, lag 11; Harvey--Leybourne--Newbold). Wit
     $k^*$ the best one, $v_j$ the volume shares, $\hat p_{kj}$ the predictions\tg{D}. So the cost of choosing grows with the
     number of alternatives and with how much their predictions \emph{differ}. Keep the list short, fixed in advance, and made of really different models. Derive it: it takes three lines.
     For independent data, sharper versions grow only with the logarithm of the number of alternatives (van der Vaart, Dudoit and van der Laan 2006).
+    It is a worst case: in simulation the cost used under a tenth of it (study S198\tg{N}), and it speaks of the scored periods, not of next year.
   \item \emph{No procedure finds the true model} from a few years. The aim is a model that predicts well and is not beaten by a simpler one.
+\end{itemize}
+
+\textbf{What a simulation at the size of the data showed} (study S198\tg{N}; 5--80 cards, 5--12 years, five fits, worlds with a
+trend, yearly shocks, breaks and simulated from the fitted rivals).
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item With two years before the first forecast and only fully developed windows, a nested score needs about six years of data.
+    Where it existed it showed no optimism from choosing, but it typically overstated the error of the model finally used, often by half or more.
+  \item The winner's own score was too good by at most a quarter of its level error in the median, much less with many cards: small against the noise in a score.
+  \item Choosing is insurance. When the full model was right, choosing cost accuracy; when its structure was wrong, choosing
+    usually did better than always taking the full model.
+  \item A change newer than the newest developed window is invisible to any rolling origin, and an old change can be outvoted by the
+    years before it. Plot the scores over time; do not only average them.
 \end{itemize}
 
 \textbf{What simulation is for.} Simulating from your own model and finding that your model wins proves

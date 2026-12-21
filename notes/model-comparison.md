@@ -14,8 +14,7 @@ general result, is simulation cheating?). The student's version is the section "
 | Does choosing on held-out years pay? | Groups: usually not (S96); mix weight: not on one year (S64) |
 | Rolling origin with tests on monthly data | `app/monthly.js` (`rollingOrigin`, `dmTest`, `compareFits`), `notes/card-data.md` Step 7b |
 
-Not done: *nested* selection over several models (the choice repeated at every origin), a model confidence set,
-simulating from each fitted rival.
+Nested selection and simulating from each fitted rival: simulated in S198 (§4). Not done: a model confidence set.
 
 ## 2. The cost of choosing (derived, not in Lean)
 
@@ -41,3 +40,19 @@ and by Jensen `E L_k̂ − L_k* ≤ (Σ_{k≠k*} Var(ξ_k − ξ_k*))^{1/2}`, wi
 
 A world built from one model favours that model, S197 included. Use simulation for the power of the procedure, for the regret of
 each candidate in the worlds of its rivals, and for worlds none of them describes; never as evidence for which model fits the cards.
+
+## 4. What a simulation at the card size showed (S198)
+
+Five fits, 5–80 cards, 5–12 years, eight worlds; `studies/runs/nested-selection.js`, numbers in `studies/LOG.md`.
+
+- **The nested score is honest about the procedure, not about today.** No optimism from choosing, but it averages
+  choices made with shorter histories: typically well above the deployed fit's true error, and further from it than
+  the winner's own score. With fully developed 12-month windows it does not exist before about 6 years.
+- **The winner's optimism is small** against the noise in a score: at most a quarter of the level error in the median
+  (5 cards), near zero at 80 cards and 8 years.
+- **Choosing is insurance.** It costs when the full fit is right and saves when the full fit's structure is wrong
+  (median 28 % above the best fit, against 0 % for the full fit; worst 1380 % against 419 %).
+- **It cannot see a recent change**, and a long history outvotes an old one. Look at the origins over time, not only
+  at their mean.
+- **The bound of §2 holds and is useless here**: at most 8 % of it was used, and it does not cover the next year.
+
