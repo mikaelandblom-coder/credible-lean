@@ -38,10 +38,11 @@ Articles 3 and 8 aligned (2026-12-20, 2026-12-21).
 ## Contribution score (owner asked, 2026-12-21)
 
 A gate on the claim, not the prose: scored once when the row's claim is written (before drafting) and again before
-posting, by the chat and against the external reviews' novelty verdicts. Five criteria, 1–5 each:
+posting, against the external reviews' novelty verdicts. **Scored by Opus only** (owner, 2026-12-21): it is judgement, and one
+model keeps the scale consistent; a Sonnet chat leaves the score to an Opus chat. Five criteria, 1–5 each:
 
 - **N Novelty.** What a referee from the nearest field (credibility, reserving, linear models) would not find in print.
-  Score per result, as ChatGPT's grading of article 3 did; a correlated extension of a known one-row result is a 3.
+  Score per result; a correlated extension of a known one-row result is a 3.
 - **P Practice.** Answers a question a pricing actuary asks, on typical data (unequal volumes, short histories).
 - **G Generality.** A statement for every positive definite `K` (5) down to a ranking in a study's worlds (1).
 - **S Change.** Does it change what a practitioner does, or overturn a habit? "The usual shortcut is fine" is worth less
@@ -50,20 +51,36 @@ posting, by the chat and against the external reviews' novelty verdicts. Five cr
 
 **Gate:** total ≥ 18 and N ≥ 3 to post. Below that, sharpen the claim or merge the article into a neighbour.
 
-| Article | N | P | G | S | F | Total | Reviewers' one-line verdicts |
+| Article | N | P | G | S | F | Total | Note |
 |---|---|---|---|---|---|---|---|
-| 1 | 4 | 4 | 5 | 5 | 3 | **21** | no error in a numbered result; "promising" |
-| 3 (2026-12-21) | 3 | 4 | 4 | 3 | 3 | **17** | "strong on practice, light on mathematical depth"; "methods paper, not a new theory"; "modest as theory for its length" |
-| 3 (2026-12-21, young years lead) | 3 | 4 | 4 | 4 | 3 | **18** | same reviews (not re-reviewed). S 3→4: the headline is now "do not drop the young years" (8–51 % of level error for 2–5 years dropped on the CAS triangle, S181; with a year effect dropping costs more and entering as mature costs little, S192) and the (M2)/(S) contrast, instead of 0.1 % prices. N, P, G, F unchanged: no new result; length and the three-part structure are as before |
+| 1 | 4 | 4 | 5 | 5 | 3 | **21** | reviews: no error in a numbered result; "promising" |
+| 3, before 2026-12-21 | 3 | 4 | 4 | 3 | 3 | **17** | reviews: "strong on practice, light on mathematical depth"; "methods paper, not a new theory"; "modest as theory for its length" |
+| 3, young years lead (e0b5626) | 3 | 4 | 4 | 4 | 3 | **18** | S 3→4: headline is "do not drop the young years" (CAS, S181, S192) instead of 0.1 % prices. Opus check 2026-12-21: agrees; no margin, and the abstract grew, so F is at risk |
 
-Article 3 was one point under the gate; after the 2026-12-21 rewrite of its lead it sits exactly on it (18, N = 3), with no margin:
-the S lift is a change of emphasis on numbers already in the article, resting on one real triangle at fitted moments, so the
-external reviews' novelty grades decide whether it stands. If they keep N at 3 and P/S at 4 it passes; a grade of 2 on Proposition 5.1 would not. Its new pieces are Corollary 3.2 (the (M2)/(S) contrast), Proposition 5.1 for
-correlated rows and the double shrinkage; Theorem 3.1 is known BLUP geometry with an exact price attached. Its S is low
-because the real-data prices of cohort means are at most 0.1 % (Example 3.5); its strongest practical numbers are the CAS
-young-year prices (Section 5). Lifts to try before posting: lead the abstract and example with the young years and the
-(M2)/(S) contrast instead of the invented 270 %; keep conclusion point 2 consistent with S192 (with a year effect, a large
-company's young year deserves near-mature weight, not `p` of it).
+**Article 3, a lift in G and F without length (Opus, 2026-12-21; to do in *lean*).** Corollary 3.2 (cohort means) and
+Proposition 5.1 (chain-ladder ultimates) are the same fact proved twice: a compression is free for a family of targets.
+Goal: one general statement of when a compression `Aᵀx` keeps the best predictor for every target in a family, with
+Corollary 3.2's criterion and Proposition 5.1 as instances, and dropping or mis-weighting young years read as Theorem 3.1(ii)
+prices; length neutral or shorter. Open: the exact hypothesis on the family (Corollary 3.2's spanning step suggests the targets'
+covariance vectors must span a space containing `1`), whether it is in the linear-sufficiency literature (Isotalo and Puntanen
+2006 treat one target), and whether the Lean general form replaces `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`.
+Suggested approach (unverified, approach is the next chat's): if `span L ∋ 1` and `dim span L = rank A`, lossless for all of `L`
+iff `Σ · col(A) = span L`; for block means `span L` is the block-constant vectors, which is Corollary 3.2's "`K̄A` constant over each
+cohort's periods".
+
+### Prompt for external reviewers
+
+Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per article:
+
+> Review this working paper as a referee for an actuarial journal (ASTIN Bulletin, Insurance: Mathematics and Economics).
+> 1. For each numbered result, grade its novelty against the literature: known (give the reference), known in a special case
+> (which, and what is added), or new as far as you know. Give references only if you are sure they exist.
+> 2. Which result would a pricing actuary use, and on what data? Which is a corner case?
+> 3. Check every proof and every printed number you can; name each error with its location.
+> 4. Is any claim in the abstract, contributions or conclusion stronger than the theorem it summarizes?
+> 5. One paragraph: is the new content worth the length? What would you cut, and what single addition would most raise the
+> contribution?
+> Do not comment on the Lean code; the formal statements are checked separately.
 
 ## Lessons from feedback
 
@@ -117,7 +134,7 @@ easily a reader can follow the proofs:
   one-line reason.
 - **No forward references in proofs.** If one is unavoidable, say why it is not circular.
 - **A proof by substitution says where the formula comes from** (one sentence, e.g. Sherman–Morrison).
-- **Reviews are of the PDF only** (owner, 2026-12-19: attaching several files is impractical).
+- **Reviews are of the PDF only** (owner, 2026-12-19: attaching several files is impractical), with the reviewer prompt above (2026-12-21).
   A reviewer checks the math and the prose; whether the Lean statements match the wording is
   covered by the owner's statement check (`statement-check.md`), not by external review. A
   reviewer's remark that it could not audit the Lean is expected and needs no action.
