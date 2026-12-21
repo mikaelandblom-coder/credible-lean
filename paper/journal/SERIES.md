@@ -33,7 +33,7 @@ What is added here" table), *Formalization* (link to the article's concordance),
 with hand proofs; a *Conclusion* of numbered practical points plus *What is not settled*; the AI statement
 with three bullets (Lean, computation or simulation, AI review: who reviewed, what kind of error they found,
 their limits; no dated diary of reviews, the CHANGELOG keeps that). `TEMPLATE.tex` carries the skeleton.
-Article 3 aligned 2026-12-20; article 8 still to align.
+Articles 3 and 8 aligned (2026-12-20, 2026-12-21).
 
 ## Lessons from feedback
 

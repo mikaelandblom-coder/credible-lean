@@ -69,6 +69,16 @@ Written with an AI assistant under the author's direction (statement at the end)
 % ===========================================================================
 \section{Introduction}\label{sec:intro}
 
+\paragraph{An example.}
+A reserving actuary has the paid workers' compensation triangle of $83$ companies from the CAS Schedule P data, accident years
+$1988$--$97$, and credibility-weights each company against the rest. The companies range from small to very large, so the question is where
+size enters. Fitted with one exponent on the premium, the noise of a company's yearly figure falls only like the premium to the power $0.34$
+from one company to the next, yet like one over the premium from one year to the next of the same company. A rule with one exponent on the premium
+sets both at once. Fitted on the early years and scored on the later ones, it beats the classical volume rule by $12$, $13$ and $30\%$ of the
+level error in the smallest third of the companies and loses $3.8$, $6.8$ and $7.6\%$ in the largest third. Letting size enter the credibility
+factor alone, with the year weights kept proportional to volume, keeps the gain for small companies and, in the largest third, is better than the volume
+rule by $0.8$, $1.3$ and $0.4\%$ (Section~\ref{sec:cas}).
+
 A pricing actuary who credibility-weights companies of different size meets the question of where size enters. A company with ten
 times the premium is less noisy, but by how much? And inside one company, should a year with twice the premium count twice? The
 classical answer to both is the same: the noise of a figure falls like $1/w$ with the volume $w$ it carries (B\"uhlmann and Straub 1970), so
@@ -109,9 +119,38 @@ the question that a real triangle asks: the noise level $\sigma_j^2$ differs bet
 This article builds on article~1 (Andblom 2026a) and article~3 and cites their results by number; it proves only what is new. The living
 paper (Andblom 2026b) gives the full account and the simulation studies.
 
-\paragraph{Organization.}
+\paragraph{Related work.}
+Table~\ref{tab:novelty} sets each contribution against the closest work we know of.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.24\textwidth}>{\raggedright}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+  \toprule
+  Work & What it has & What is added here \\
+  \midrule
+  B\"uhlmann and Straub (1970) &
+  Noise of a figure falling like $1/w$ with its volume; credibility factor growing with the company's total volume, years weighted by volume &
+  An exact split of the error when the noise level depends on size: size goes in the factor, the year weights stay proportional to volume \\
+  Mack (1993); Murphy (1994) &
+  The power of the current amount in the variance of the next one in chain-ladder reserving &
+  The same power inside a company ($1/w$), a different one between companies (about $c^{-1/3}$), on a public triangle \\
+  B\"uhlmann and Gisler (2005, Chapter~9) &
+  Evolutionary credibility: a moving level shrinks the best factor by its autocorrelation &
+  The place of that shrinkage in the split, and the held-out split in which it explains a loss \\
+  \bottomrule
+\end{tabular}
+\caption{The contributions against the closest prior work.}
+\label{tab:novelty}
+\end{table}
+
+\paragraph{Formalization.}
+Proposition~\ref{prop:size} and its drift form are also proved in Lean~4 with Mathlib; the declarations, and the data analysis that is not in Lean, are
+listed in the concordance at
+\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a8/concordance.md}.
+
+\paragraph{Outline.}
 Section~\ref{sec:setting} fixes the setting and proves the split. Section~\ref{sec:cas} is the evidence on the triangle.
-Section~\ref{sec:conclusion} lists what is not settled.
+Section~\ref{sec:conclusion} gives the practical points and lists what is not settled.
 
 % ===========================================================================
 \section{Setting and the split}\label{sec:setting}
@@ -212,9 +251,8 @@ as in the middle third. Under the fitted model a loss this large is a $5\%$ even
 That an evolving level shrinks the best factor by its autocorrelation is classical evolutionary credibility (B\"uhlmann and Gisler 2005, Chapter~9); what is
 added is its place in the split of Proposition~\ref{prop:size}.
 
-\paragraph{In practice.}
-Keep the year weights proportional to volume inside each company, and let the noise level depend on company size through the credibility factor alone: one extra parameter,
-fitted across companies. Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain.
+\paragraph{Caveat.}
+Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain.
 This is one triangle and fitted moments, an illustration and not a test. (Scripts \texttt{studies/runs/article3-bootstrap.js}, \texttt{article3-sizenoise.js}, \texttt{article3-sizeheldout.js},
 \texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}, \texttt{article3-yeareffect.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
 
@@ -223,7 +261,15 @@ This is one triangle and fitted moments, an illustration and not a test. (Script
 
 Where a company's noise depends on its size, the size goes into the credibility factor and the year weights stay proportional to volume; a rule
 that does otherwise pays an exact, separate price for each, and the split says who pays which: the factor price falls on small and middle companies, the
-year-weight price on the largest. On a public triangle this is what held-out years show.
+year-weight price on the largest. On a public triangle this is what held-out years show. The practical points are three.
+\begin{enumerate}
+  \item \emph{Keep the year weights proportional to volume inside each company.} Any other weights cost the year-weight price, which the largest, most credible
+    companies pay in full.
+  \item \emph{Let size enter through the credibility factor alone.} The noise level $\sigma_j^2$ depends on the company's size: one extra parameter, fitted across
+    companies.
+  \item \emph{Do not put one exponent on the premium to set both.} It helps small companies, which need the right factor, and hurts large ones; on the
+    triangle the rule with size in the factor alone keeps the gain.
+\end{enumerate}
 
 \paragraph{What is not settled.}
 \begin{itemize}
@@ -255,9 +301,9 @@ different.
     \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a8/concordance.md}.
   \item \emph{Computation}: scripts, written separately from the Lean proofs, recompute every number from the data and check
     Proposition~\ref{prop:size} against simulation.
-  \item \emph{AI review} by systems from other vendors read article~1 and found real errors there, and read the draft of article~3 from which this
-    article was split (Gemini, ChatGPT and Google's Deep Review, 20 December 2026). Their points on the material of this article, including the open question on the
-    youngest ultimates, are applied. They read the prose, not the Lean, share blind spots, and are not peer review.
+  \item \emph{AI review} by systems from other vendors (ChatGPT from OpenAI; Gemini and Deep Review from Google) read article~1 and found real errors there.
+    This article has had no external review of its own yet; its material was read in the draft of article~3 from which it was split. AI reviewers read
+    the prose, not the Lean, share blind spots, and are not peer review.
 \end{itemize}
 No human has checked by hand that the formal Lean statements say what the article claims, and the author has not
 checked the proofs line by line. A reader who finds that a Lean statement and
