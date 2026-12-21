@@ -535,7 +535,7 @@ cover or layer, add the covariance terms (level, shock, factor, noise), and E3 g
 predictor for the sum, whatever the terms, as long as the sum is positive definite. What does not follow is that a \emph{fitted} combination predicts better:
 each term adds parameters, and their estimation has a price (E8).
 
-\textbf{What has been examined} is pairs, not the whole:
+\textbf{What has been examined} is mostly pairs; the whole has one simulation (study S197\tg{N}, below):
 \begin{center}\small
 \begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{11.2cm}}
   \toprule
@@ -550,11 +550,42 @@ each term adds parameters, and their estimation has a price (E8).
   Trend $\times$ development & A market level common to companies, simulated and on public triangles (Finding \F{90}). \\ \rowsep
   Frequency $\times$ severity against layers & Compared as \emph{alternatives} on the Wisconsin data: frequency
     $\times$ severity gained nothing on held-out squared error and was slightly worse than the total (study S123\tg{N}). \\ \rowsep
-  Trend $\times$ layers & Not examined. \\ \rowsep
-  All at once: trend, frequency $\times$ severity, layers, development & Not examined: no result, no simulation. \\
+  Trend $\times$ layers & Simulated (study S197\tg{N}): a slope fitted per layer lost to one common slope and broke down
+    where the top layer is sparse. \\ \rowsep
+  All at once: trend, frequency $\times$ severity, layers, development & Simulated only (study S197\tg{N}); no result
+    proved for the fitted combination. \\
   \bottomrule
 \end{tabular}
 \end{center}
+
+\textbf{What a simulation of all four says} (study S197\tg{N}). A simulated card world with 5, 20 or 80 cards,
+2, 3 or 5 years of months, unequal volumes, levels in frequency and claim size, claims inflation, three fixed
+layers and reporting delays of up to 11 months; every combination of the four features, fitted without any hand-set
+number, against the best linear predictor with the true moments. Median loss above that predictor:
+\begin{center}\small
+\begin{tabular}{lrrr}
+  \toprule
+  \textbf{Fit} & \textbf{5 cards} & \textbf{20} & \textbf{80} \\
+  \midrule
+  Total per card, fully developed months & 244\% & 227\% & 220\% \\
+  Young months added & 151\% & 137\% & 136\% \\
+  Layers and young months & 126\% & 102\% & 84\% \\
+  The same, with frequency $\times$ severity & 112\% & 109\% & 79\% \\
+  All four & 196\% & 46\% & 13\% \\
+  \bottomrule
+\end{tabular}
+\end{center}
+\noindent (Layers as the matrix blend of Result \hb{res:layers}.) Three readings, for these worlds only.
+\emph{Young months, layers and counts} only let the predictor read more of the data, so with known moments they
+cannot hurt, and fitted they rarely did; how much they add depends on the world, and the young months are favoured
+here (delay independent of claim size, stable pattern, no re-estimation of reported claims, and the simpler rule
+drops eleven months). \emph{The trend} is a term of the mean: it paid about when the yearly rate $\gamma$ exceeded
+the standard deviation of its estimate (never below half of it, always above twice), the classical mean-square
+criterion for keeping a regressor (Toro-Vizcarrondo and Wallace 1968). With five cards or two years that usually
+fails. It describes the world, not a test to run on the data. \emph{Together} they add more than one at a time:
+at 80 cards the trend alone took the median loss from 220\% to 145\%, the other three without it to 79\%, and all four to
+13\%. So judge a step with the others in place: frequency $\times$ severity was worth little on the total (220\% to
+216\%) and much more, relatively, in the full fit.
 
 \textbf{Where the parts interact.} Four things to think through before adding topics together:
 \begin{enumerate}\setlength{\itemsep}{1pt}
@@ -562,7 +593,8 @@ each term adds parameters, and their estimation has a price (E8).
     trend. Example: lognormal claims with mean 10\,000 and $\sigma = 1.5$, inflation 5\%: the layer up to 10\,000 grows by
     2.4\%, the layer 10\,000--100\,000 by 6.3\% and the layer above by 10.6\%. Claims at a fixed sum
     insured do not grow at all. So estimate a trend per layer, or restate the single claims before cutting them, if they are available.
-    Verify the example.
+    Verify the example. In study S197\tg{N} a slope per layer, each fitted alone, did worse than one common slope;
+    shrinking the layer slopes towards the common one has not been tried.
   \item \emph{Trend and development.} Calendar month is accident month plus development month, so a constant
     calendar trend, $e^{\gamma(s+a)} = e^{\gamma s}e^{\gamma a}$, cannot be told apart from an accident-month trend together with a
     different pattern. Decide which of the two you model, and do not correct for the same inflation twice.
@@ -578,8 +610,8 @@ each term adds parameters, and their estimation has a price (E8).
 \textbf{A way to work.} Start with the total per card on developed months and add one topic at a time, in the order the
 data checks suggest. Before each step, simulate a world with that feature, at the size of the card data, and see whether the fitted richer model
 beats the simpler one there; then compare them on the data (Section~\ref{sec:method}). Stop when a step no
-longer pays. Finding out \emph{how many} of these features a portfolio of this size can support is a thesis question in itself,
-and one the repository has not answered.
+longer pays. Finding out \emph{how many} of these features a portfolio of this size can support is a thesis question in itself;
+the repository has one simulated answer (study S197\tg{N}) and no general one.
 
 \section{Other approaches worth considering}\label{sec:other}
 
@@ -768,8 +800,10 @@ Not expected, and not part of the core: take one only if the card data make it m
     from the null, and soft membership as the remedy.
   \item The persistent factor (E5, A4) with several cohorts: the sign of the weights and a Kalman form for a
     vector state (Finding \F{103} covers one shock on one series).
-  \item Trend, frequency $\times$ severity, layers and development in one fit (Section~\ref{sec:combine}): which
-    features are worth fitting together at a given number of cards and years.
+  \item Trend, frequency $\times$ severity, layers and development in one fit (Section~\ref{sec:combine}): simulated
+    (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
+    the data, layer slopes shrunk towards a common one, and worlds with common shocks, covers as well as layers,
+    or delays that depend on claim size.
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
