@@ -37,7 +37,7 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,21,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,119,120,124}
+\deftags{P}{14,17,21,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,119,120,124,125}
 \deftags{D}{23,88,94}
 \deftags{N}{35,41,83,84,85,86,87,90,100}
 \makeatother
@@ -717,8 +717,8 @@ Not expected, and not part of the core: take one only if the card data make it m
     (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
     the data, better shrinkage of layer slopes (one variance per layer), and worlds with common shocks, covers as well as layers,
     or delays that depend on claim size.
-  \item Choosing on balanced models (Section~\ref{sec:method}): how much it gains on real or simulated data, and the bound for models
-    refitted at each origin, where the derivation gives the number of cards in place of the number of directions.
+  \item Choosing on balanced models (Section~\ref{sec:method}): how much it gains on real or simulated data, and a useful bound for models
+    refitted at each origin: Finding \F{125} covers fixed ones only.
   \item Choosing between models at the size of the card data (Section~\ref{sec:method}): simulated (study S198\tg{N}). Open are how to
     weight or cut off old origins after a change, what to add to young windows that are not yet developed, the power of a model
     confidence set, and the same run on a world built from the card data.
@@ -877,7 +877,7 @@ corrected for overlapping windows (HAC, lag 11; Harvey--Leybourne--Newbold). Wit
     measures the forecast, not the level.
   \item \emph{It rarely separates two good models} (Finding \F{60}), and no model can gain more on held-out rates than the
     level share $M/(M + N)$: its level error against a year's noise (Finding \F{65}). Compute that share first.
-  \item \emph{Choosing costs only the noise the models disagree on}\tg{D}. Take any set of models, fixed before the scored periods, with predictions $p$ and error
+  \item \emph{Choosing costs only the noise the models disagree on} (Finding \F{125}). Take any set of models, fixed before the scored periods, with predictions $p$ and error
     $L(p) = \sum_j v_j(p_j - m_j)^2$ for a target $m$ (next year's levels, say), $v_j$ the volume shares. Let $\hat p$ be the one closest to the
     held-out averages $X$, $p^*$ the best one, and $P$ the projection (in the same weights) on the span of the differences
     $p - p^*$. In every data set
@@ -886,13 +886,13 @@ corrected for overlapping windows (HAC, lag 11; Harvey--Leybourne--Newbold). Wit
     \]
     With $r$ the dimension of that span, $n$ periods, noise variance at most $s^2/w_j$, a common shock of variance $c$, total volume $W$ and true levels $\mu$ in the scored periods,
     $E\lVert P(X - m)\rVert^2 \le r s^2/(Wn) + c\lVert P\bu\rVert^2/n + \lVert P(\mu - m)\rVert^2$: own noise, common shock, and change. Derive it (four lines;
-    \texttt{notes/model-comparison.md}, \S5). It is an upper bound, usually far above the actual cost; its use is what it says matters:
+    \texttt{notes/model-comparison.md}, \S5). It does not cover models refitted at each origin. It is an upper bound, usually far above the actual cost; its use is what it says matters:
     \begin{itemize}\setlength{\itemsep}{0pt}
       \item It is the number of independent \emph{directions} that costs, not how bad the rivals are. More cards make choosing cheaper; more
         cards do not help against a common shock.
       \item A change after the scored periods enters whole, and no amount of older data reduces it. Scoring recent periods only trades noise against change.
       \item \emph{Balance the models first.} Scale or shift them to the same volume-weighted mean. With equal means $P\bu = 0$: a common shock or a common additive
-        change then cannot affect the choice. Choose the cards' relativities that way, and treat the
+        change then cannot affect the choice; with unequal means, some common shift reverses the order of any two models. Choose the cards' relativities that way, and treat the
         portfolio's level (and a common trend) as a separate question, with one data point a year.
     \end{itemize}
     For independent data and many models, sharper versions grow only with the logarithm of their number (van der Vaart, Dudoit and van der Laan 2006).

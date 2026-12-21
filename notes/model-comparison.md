@@ -89,8 +89,10 @@ uncorrelated across periods, with mean zero given the rules, one period's covari
   relativities on balanced rules, and the portfolio's level as a separate question with its own few data points (one per year).
 
 **Limits.** An upper bound, not a prediction of the cost: in the check below the allowed excess is about half of §2's in the median, still
-some fifty times the actual one. `r` is replaced by `J` if the rules are refitted at each origin or have seen the noise (then use
-`|P x| ≤ |x|`). Noise that persists adds its covariances over periods. A change proportional to the level (a frequency break) is common only up
+some fifty times the actual one. If fixed rules have seen the scored noise, `r` is replaced by `J` (`|P x| ≤ |x|`).
+**Rules refitted at each origin are not covered** (corrected 2026-12-21: this note first said `J` replaces `r` there too). Their
+predictions differ by period, so Claim 1 applies to the periods stacked, and `|P x| ≤ |x|` then leaves
+`J s²/W + c`, which does not fall with the number of periods `n`. Noise that persists adds its covariances over periods. A change proportional to the level (a frequency break) is common only up
 to the spread of the levels. The balance point needs the same weights in the score and in the mean.
 
 **Check:** `notes/model_comparison.py`: 1500 random worlds, 600 000 draws, skewed noise, shocks and changes: Claim 1 never violated, Claim 2
