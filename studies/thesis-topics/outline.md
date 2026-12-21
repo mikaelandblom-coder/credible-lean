@@ -10,4 +10,5 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- None open (catch-up 2026-12-21: Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).
+- Finding 124 (2026-12-21, S195/S196): for a student on portfolio data, check for a common accident-year effect (cross-company residual product) before a one-mean Bühlmann–Straub fit; a mean per accident year is the remedy. Next year's level under an autocorrelated effect is open.
+- None open before that (catch-up 2026-12-21: Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).

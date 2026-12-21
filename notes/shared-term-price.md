@@ -2,7 +2,7 @@
 
 Exploration, 2026-12-21 (Default environment, no Lean). Question: does the Core identity proved for
 Finding 91 (vii) apply elsewhere in the framework? Outcome: Finding 124, study S195
-(`studies/runs/shared-term-price.js`), literature `studies/literature.md` §10cj.
+(`studies/runs/shared-term-price.js`), refit S196 (`studies/runs/shared-term-refit.js`, §5), literature `studies/literature.md` §10cj.
 
 ## 1. The result, in words
 
@@ -111,10 +111,34 @@ Same 83 companies, 746 cells, fitted `ν`, `τ²`, `m` as S181/S194; target the 
   same sd, because the young years, where the predictor's totals are uneven, load only the latest
   calendar years and the old ones spread over many.
 - **The remedy is the range case**: a mean per accident year (or a trend fitted across them) makes
-  the weights immune to any common accident-year term, whatever its covariance. S181/S194's fitted
-  `ν`, `τ²` were fitted without the effect, so these sizes are a first look, not a fit of the full model.
-- A possible link to Finding 123 (not checked): part of the "year part" of the largest companies may
-  be this common term, which they weigh most in the collective mean.
+  the weights immune to any common accident-year term, whatever its covariance. The sizes above use
+  `ν`, `τ²` fitted without the effect; the refit follows.
+
+### Refitted (S196, `studies/runs/shared-term-refit.js`)
+
+`Var ε = δ + ν/w`, `Cov a = c·AR(1)(φ)`; moments (any law) or Gaussian REML as a quasi-likelihood.
+Price of ignoring the effect, share of the MSE, target the company's long-run level `m + θ_k`:
+
+| Fit | `c` (×10⁻³) | `φ` | `ν` | median | max |
+|---|---|---|---|---|---|
+| moments, iid | 8.2 | 0 | 0.26 | 2.3 % | 23.5 % |
+| REML, iid | 8.8 | 0 | 0.23 | 2.7 % | 24.0 % |
+| moments, AR(1) | 35 | 0.88 | 0.19 | 10.2 % | 18.4 % |
+| REML, AR(1) | 26 | 0.95 | 0.23 | 5.8 % | 9.6 % |
+| REML + `δ`, iid | 7.7 | 0 | 0.048 | 0.9 % | 10.8 % |
+| REML + `δ`, AR(1) | 71 | 0.98 | 0.048 | 1.8 % | 2.8 % |
+
+- `δ` (a company-year part that does not shrink with volume, Finding 123) fits far better, and with it
+  the largest company pays at most 1.6 %. With `δ`, about 40 % of that part turns out to be common
+  to all companies.
+- **A mean per accident year**: with no effect present it costs median 0.1 % (max 0.7 % with `δ`, 8 %
+  without). For the level over the observed years, `θ_k` + the ten years' average effect, it is within
+  0.3 % of the best rule that knows the effect, in all six fits. For `m + θ_k` under AR(1) it is 1.5–7 %
+  off (median): equal year weights are not the best ones for an autocorrelated effect.
+- **Ten years are few**: a normal parametric bootstrap gives `φ̂` anywhere from −0.8 to 0.8 when the
+  truth is iid, and near `φ = 1` the variance is confounded with the common level. The cycle shows
+  (`φ̂` = 0.88 is above the iid 95 % point); its size does not.
+- **Not done**: next year's level (the target loads `a₁₁`), size-dependent noise (S184), another line.
 
 ## 6. Lean targets (goals, not proofs)
 

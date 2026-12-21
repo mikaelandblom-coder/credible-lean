@@ -1,0 +1,91 @@
+S196: the common accident-year term fitted with nu and tau^2 (CAS wkcomp paid; 83 companies, 746 cells; Finding 124)
+check, c = 0: moments give nu = 0.4375, tau^2 = 0.00567; Engine.fitBS 0.4375, 0.00567
+
+== fits ==
+moments, no term       nu 0.4375  delta 0.00e+0  tau^2 5.67e-3  c 0.00e+0 (sd 0.000)  phi 0.000
+REML, no term          nu 0.4258  delta 0.00e+0  tau^2 4.61e-3  c 0.00e+0 (sd 0.000)  phi 0.000
+REML + delta, no term  nu 0.0414  delta 2.27e-2  tau^2 1.13e-2  c 0.00e+0 (sd 0.000)  phi 0.000
+moments, iid           nu 0.2555  delta 0.00e+0  tau^2 6.53e-3  c 8.17e-3 (sd 0.090)  phi 0.000  [nu raw 0.256: G explains 0.182 of 0.438]
+moments, AR(1)         nu 0.1921  delta 0.00e+0  tau^2 6.44e-3  c 3.52e-2 (sd 0.188)  phi 0.879  [nu raw 0.192: G explains 0.245 of 0.438]
+REML, iid              nu 0.2304  delta 0.00e+0  tau^2 6.61e-3  c 8.82e-3 (sd 0.094)  phi 0.000
+REML, AR(1)            nu 0.2303  delta 0.00e+0  tau^2 6.62e-3  c 2.63e-2 (sd 0.162)  phi 0.945
+REML + delta, iid      nu 0.0482  delta 1.32e-2  tau^2 1.17e-2  c 7.68e-3 (sd 0.088)  phi 0.000
+REML + delta, AR(1)    nu 0.0481  delta 1.31e-2  tau^2 1.18e-2  c 7.09e-2 (sd 0.266)  phi 0.984
+Gaussian restricted -2 log-likelihood, drop from adding the term: nu only: iid 385.2, AR(1) 397.3; with delta: iid 139.4, AR(1) 152.4; delta itself (no term) 530.9
+
+== price of ignoring the term, per company (share of the MSE of the rule that ignores it, all under the joint fit) ==
+(a) same nu, tau^2 (the Lean formula); (b) the rule actually used without the term (nu, tau^2 fitted without it)
+moments, iid
+  (a) median 2.31 %, 90th pct 8.89 %, max 23.5 %, largest company 9.92 %, premium-weighted 8.62 %
+  (b) median 8.13 %, 90th pct 10.6 %, max 23.1 %, largest company 9.97 %, premium-weighted 10.1 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 2.87 %, 90th pct 18.4 %, max 68.7 %, largest company 47.7 %, premium-weighted 28.3 %
+      the term's own part a*'Ga*/MSE: median 22.8 %, max 90.1 %
+moments, AR(1)
+  (a) median 10.2 %, 90th pct 12.8 %, max 18.4 %, largest company 12.3 %, premium-weighted 11.7 %
+  (b) median 11.1 %, 90th pct 12.9 %, max 15.7 %, largest company 12.3 %, premium-weighted 11.8 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 14.1 %, 90th pct 60.4 %, max 95.3 %, largest company 77.1 %, premium-weighted 55.4 %
+      the term's own part a*'Ga*/MSE: median 90.8 %, max 99.7 %
+REML, iid
+  (a) median 2.68 %, 90th pct 9.34 %, max 24.0 %, largest company 10.2 %, premium-weighted 9.04 %
+  (b) median 11.8 %, 90th pct 16.9 %, max 23.8 %, largest company 10.3 %, premium-weighted 12.1 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 3.41 %, 90th pct 21.4 %, max 72.6 %, largest company 52.3 %, premium-weighted 31.4 %
+      the term's own part a*'Ga*/MSE: median 25.3 %, max 91.6 %
+REML, AR(1)
+  (a) median 5.75 %, 90th pct 7.04 %, max 9.55 %, largest company 7.04 %, premium-weighted 6.65 %
+  (b) median 7.03 %, 90th pct 8.07 %, max 9.02 %, largest company 7.03 %, premium-weighted 6.93 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 5.03 %, 90th pct 31.8 %, max 87.7 %, largest company 49.8 %, premium-weighted 34.3 %
+      the term's own part a*'Ga*/MSE: median 88.5 %, max 99.6 %
+REML + delta, iid
+  (a) median 0.92 %, 90th pct 4.64 %, max 10.8 %, largest company 0.0295 %, premium-weighted 0.58 %
+  (b) median 2.51 %, 90th pct 5.28 %, max 10.8 %, largest company 2.84 %, premium-weighted 2.99 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 1.18 %, 90th pct 5.88 %, max 13.6 %, largest company 0.0482 %, premium-weighted 0.83 %
+      the term's own part a*'Ga*/MSE: median 27.8 %, max 38.9 %
+REML + delta, AR(1)
+  (a) median 1.82 %, 90th pct 2.35 %, max 2.83 %, largest company 1.55 %, premium-weighted 1.65 %
+  (b) median 1.79 %, 90th pct 2.29 %, max 2.73 %, largest company 1.63 %, premium-weighted 1.70 %
+  (a) for the window level theta_k + mean of the ten a_s (no unseen common level in the error): median 1.59 %, 90th pct 10.3 %, max 25.2 %, largest company 0.07 %, premium-weighted 1.22 %
+      the term's own part a*'Ga*/MSE: median 96.8 %, max 98.2 %
+dense-solve check (REML AR(1), 3 companies): max rel. gap 5.2e-14
+
+== (c) a mean per accident year (weights 1/10 on the years), against the best common-mean rule that knows the term ==
+long-run level m + theta_k: the years' own mean x0'a stays (x0'Gx0); window level theta_k + x0'(m + a): no term left in the per-year rule
+moments, iid
+  term absent, extra MSE of estimating 10 means: median 0.12 %, 90th pct 0.93 %, max 8.09 %, largest company 3.65 %, premium-weighted 2.27 %
+  long-run: per-year over best: median 0.0038 %, 90th pct 0.0130 %, max 0.0427 %, largest company 0.0198 %, premium-weighted 0.0165 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -2.3075 %, min -23.4370 %, max -0.5523 %
+  window: per-year over best: median 0.0046 %, 90th pct 0.0305 %, max 0.31 %, largest company 0.16 %, premium-weighted 0.10 %
+  window: per-year over the term-ignoring common mean: median -2.8624 %, min -68.6330 %, max -0.6427 %
+moments, AR(1)
+  term absent, extra MSE of estimating 10 means: median 0.11 %, 90th pct 0.96 %, max 8.11 %, largest company 3.64 %, premium-weighted 2.27 %
+  long-run: per-year over best: median 6.85 %, 90th pct 7.49 %, max 7.62 %, largest company 7.60 %, premium-weighted 7.47 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -4.2083 %, min -12.5352 %, max -0.4659 %
+  window: per-year over best: median 0.0023 %, 90th pct 0.0166 %, max 0.11 %, largest company 0.09 %, premium-weighted 0.0479 %
+  window: per-year over the term-ignoring common mean: median -14.0564 %, min -95.2695 %, max -1.5355 %
+REML, iid
+  term absent, extra MSE of estimating 10 means: median 0.11 %, 90th pct 0.94 %, max 8.10 %, largest company 3.65 %, premium-weighted 2.27 %
+  long-run: per-year over best: median 0.0034 %, 90th pct 0.0109 %, max 0.0309 %, largest company 0.0142 %, premium-weighted 0.0122 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -2.6814 %, min -24.0141 %, max -0.6831 %
+  window: per-year over best: median 0.0043 %, 90th pct 0.0257 %, max 0.26 %, largest company 0.14 %, premium-weighted 0.08 %
+  window: per-year over the term-ignoring common mean: median -3.4080 %, min -72.5030 %, max -0.7963 %
+REML, AR(1)
+  term absent, extra MSE of estimating 10 means: median 0.11 %, 90th pct 0.94 %, max 8.10 %, largest company 3.65 %, premium-weighted 2.27 %
+  long-run: per-year over best: median 4.05 %, 90th pct 4.49 %, max 4.60 %, largest company 4.57 %, premium-weighted 4.49 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -1.9856 %, min -5.6634 %, max -0.2324 %
+  window: per-year over best: median 0.0078 %, 90th pct 0.05 %, max 0.32 %, largest company 0.27 %, premium-weighted 0.15 %
+  window: per-year over the term-ignoring common mean: median -5.0170 %, min -87.6774 %, max -0.5337 %
+REML + delta, iid
+  term absent, extra MSE of estimating 10 means: median 0.07 %, 90th pct 0.32 %, max 0.73 %, largest company 0.0032 %, premium-weighted 0.05 %
+  long-run: per-year over best: median 0.0036 %, 90th pct 0.0128 %, max 0.0265 %, largest company 0.0003 %, premium-weighted 0.0020 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -0.9170 %, min -10.8053 %, max -0.0196 %
+  window: per-year over best: median 0.0043 %, 90th pct 0.0163 %, max 0.0322 %, largest company 0.0004 %, premium-weighted 0.0030 %
+  window: per-year over the term-ignoring common mean: median -1.1776 %, min -13.5274 %, max -0.0320 %
+REML + delta, AR(1)
+  term absent, extra MSE of estimating 10 means: median 0.07 %, 90th pct 0.32 %, max 0.73 %, largest company 0.0029 %, premium-weighted 0.05 %
+  long-run: per-year over best: median 1.49 %, 90th pct 1.52 %, max 1.53 %, largest company 1.53 %, premium-weighted 1.52 %
+  long-run: per-year over the term-ignoring common mean (negative = better): median -0.3572 %, min -1.4872 %, max -0.0352 %
+  window: per-year over best: median 0.0064 %, 90th pct 0.0243 %, max 0.0430 %, largest company 0.0003 %, premium-weighted 0.0052 %
+  window: per-year over the term-ignoring common mean: median -1.5801 %, min -25.1981 %, max -0.0368 %
+
+== sampling spread of the moment fit: parametric bootstrap, normal draws, B = 300, truth = the REML AR(1) fit ==
+truth REML AR(1) (c 2.63e-2, phi 0.95): 5 % / median / 95 % of c_hat iid 6.87e-4 / 3.21e-3 / 9.85e-3; AR c_hat 8.41e-4 / 9.84e-3 / 3.63e+0; phi_hat -0.07 / 0.78 / 1.00; median window-level price: iid estimate 0.22 % / 1.22 % / 3.80 %, AR(1) estimate 0.26 % / 2.83 % / 13.9 %
+truth REML iid (c 8.82e-3, phi 0.00): 5 % / median / 95 % of c_hat iid 3.34e-3 / 8.49e-3 / 1.69e-2; AR c_hat 3.13e-3 / 8.61e-3 / 2.67e-2; phi_hat -0.79 / 0.01 / 0.78; median window-level price: iid estimate 1.27 % / 3.28 % / 6.42 %, AR(1) estimate 0.74 % / 3.15 % / 8.19 %
