@@ -344,32 +344,21 @@ the shock model? Which treatment of the pandemic predicts the later years best?}
 {Results \hb{res:factor}, \hb{res:factor_est}, \hb{res:factor_extra}, \hb{res:relativity_factor}, \hb{res:kalman}, \hb{res:kalmanMean}}{large}
 
 \ext{E6. Frequency and severity}
-{A ratio is frequency times severity, and the two may need different credibility. The levels become
-vectors and $z$ becomes a matrix.}
-{A level vector (frequency, severity) per cohort, a joint $K$ over cohorts $\times$ components,
+{A ratio is frequency times severity, and the two may deserve different credibility: claim counts are
+usually far less noisy than claim sizes. The levels become vectors and $z$ becomes a matrix.}
+{A level vector (frequency, severity) per cohort and a joint $K$ over cohorts $\times$ components,
 frequency weighted by volume and severity by claim counts.}
-{\item The best credibility matrix $Z_j$ (a matrix parabola).
- \item Joint and separate prediction coincide when the components do not covary. Is the converse
-   true?
- \item The bias of the pure premium as a product of two predictions,
-   $E[\hat f\hat s] - E[fs]$.
- \item Split pricing (frequency predicted from the counts, severity from the claims given the
-   counts) against Bühlmann--Straub on the totals: with a frequency that is Bayes (conjugate counts:
-   Poisson--gamma, binomial--beta, negative binomial--beta) split never loses (Result
-   \hb{res:splitTotals}, Finding \F{72}); for any count law it loses by at most the severity's
-   heterogeneity times the frequency fit's miss of the Bayes frequency (Result
-   \hb{res:splitLoss}, Finding \F{73}).
- \item Fitting the joint $K$: the spread of the cohort estimates, corrected for their noise within
-   and between cohorts, is unbiased for the level covariance under any distribution (Results
-   \hb{res:vecSpread}, \hb{res:lineResid}).}
-{Do frequency and severity residuals covary, and does a joint fit predict better? In simulation a
-joint fit pays when the years carry common shocks and is nearly free otherwise. Is the split worth
-it on the cards' counts: is their frequency close to a conjugate (gamma-like) heterogeneity, or
-is it a few bad cards among many good ones, where the totals can be a few percent better
-(Finding \F{72})? Open: how large the loss can be for a non-conjugate mixing law, with a frequency
-that is fitted, not known.}
-{Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread},
-\hb{res:purePremiumMse}, \hb{res:splitTotals}, \hb{res:splitMiss}, \hb{res:splitLoss}, \hb{res:splitZM}}{medium}
+{\item The best credibility matrix $Z_j$.
+ \item Joint and separate prediction coincide when the components do not covary. Is the converse true?
+ \item The bias of the pure premium as a product of two predictions, $E[\hat f\hat s] - E[fs]$.
+ \item Frequency and severity priced apart (split) against Bühlmann--Straub on the totals: split never loses when the frequency
+   prediction is the Bayes one, as for Poisson counts with gamma levels (Finding \F{72}); otherwise its loss is bounded
+   (Finding \F{73}).
+ \item An unbiased estimator of the level covariance (Result \hb{res:vecSpread}).}
+{Do frequency and severity residuals covary? Is the split worth it, or do a few bad cards among many good
+ones favour the totals?}
+{Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:purePremiumMse},
+\hb{res:splitTotals}, \hb{res:splitLoss}, \hb{res:vecSpread}}{medium}
 
 \ext{E7. A known demand index}
 {If a public series (passenger statistics) tracks demand, use it as a covariate with a
@@ -439,68 +428,30 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {Results \hb{res:phi}--\hb{res:est_groups}}{medium}
 
 \ext{E10. Development months: estimate the pattern as part of the pricing}
-{A claim is seen at every development month, so a card's recent months are immature: their paid
-amounts are the part of the ultimate that has developed. Pricing from developed months only
-throws these away. Instead, estimate the development pattern $p_a$ (the share paid by month $a$)
-from the same data and use the young months at their volume $w\cdot p$ (Finding \F{89}): a
-chain-ladder ultimate of a month with maturity $p$ is an observation of the level with volume
-$w\,p$, so less volume where less has developed.}
-{Per card (or cover, or layer) an accident month $s$ with development months $a$, increments
-with variance proportional to the volume and the pattern (Findings \F{83}, \F{89}), a level per card with
-$K$ as before, a pooled pattern or one per cover. The weight of chain ladder against a prior
-(Bornhuetter--Ferguson) is $Z^\ast = p\,\cov(V,R)/((1-p)\Var R)$ (Finding \F{76}), read off the
-fitted covariances, not set by hand.}
-{\item Chain ladder, Bornhuetter--Ferguson and Benktander as one credibility blend, and the best
-   weight $Z^\ast$ (Results \hb{res:bfcl}, \hb{res:bfclCells}); each is a restricted class of weights, with an exact price (Result \hb{res:affineClass}).
- \item That the plug-in $Z^\ast$ has no nonsingular system on a triangle when the newest year has
-   parameters of its own (it is seen in one cell; Finding \F{77}), but has one when the parameters are shared across accident years (one shock
-   covariance, one noise variance, a known pattern), and is then unbiased moment by moment
-   (Finding \F{78}, Results \hb{res:bfclPlugIn}, \hb{res:bfclPooled}); the same for MINQUE on other
-   conditions (Finding \F{79}, Result \hb{res:bfclMinque}). The pattern is known there: an estimated
-   pattern is what this topic adds.
- \item The error of the blend (Result \hb{res:ultErr}).
- \item Why a pricing step on estimated ultimates is a predictor from aggregated data, and what a
-   chain-ladder or BF ultimate is as an observation (Results \hb{res:ultPricing},
-   \hb{res:ultCL}, \hb{res:ultBF}). Treating the ultimates as exact is the costly mistake. For the
-   whole triangle it is a theorem: with $K = G + \mathrm{diag}(s^2/(wp))$ for \emph{any} level covariance
-   $G \succeq 0$ (AR(1), a market level), the best predictor from all cells is the lift of the one from the
-   chain-ladder loss ratios, with the same error, for past and current years (Result \hb{res:ultCL}, Finding \F{89}).
- \item That a pattern pooled over cards is a factor common to them: an exact error
-   (Result \hb{res:patternExact}, Finding \F{91}).}
-{Does the pattern differ by cover, by layer or by country? With monthly development the early
-lags have many rows, but the late lags need old accident months, so how far out is the pattern
-identified? Where the sums insured differ between covers, do the claims of a low limit finish
-sooner than those of a high one? A claim that stops inside a layer does not develop into the
-layers above it: the layers of a cover with a low sum insured are empty, so a pattern
-fitted per layer pools only the covers that reach it. Then check: is a layer defined by
-amounts, or as a share of the cover's sum insured? The first mixes covers within a layer and gives
-claims at the limit (the same amount for many claims), the second gives every cover the same
-layers. With known moments the choice does not change the premium; it decides which moments are
-common across cards, and a pattern or $\hat\Lambda$ pooled over cards whose limits fall inside a
-layer mixes them (Finding \F{96}; \texttt{notes/sums-insured.md}). The full-limit claims are a mass
-point, but it does not break the variance proportional to volume: a layer's noise is a compound sum
-of band pieces, proportional to volume whatever the size law (Result \hb{res:bandCov}); it changes
-the fourth moments only. Reading the noise from the data (Findings \F{84}--\F{87}) is still the first thing
-to check.}
-{Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPlugIn}, \hb{res:bfclPooled},
-\hb{res:bfclMinque}, \hb{res:ultErr}, \hb{res:ultSE}, \hb{res:ultPricing}, \hb{res:ultCL},
-\hb{res:ultBF}, \hb{res:ultCurrent}, \hb{res:patternExact}, \hb{res:affineClass}; Findings \F{76}--\F{79}, \F{83}, \F{84}, \F{85}, \F{86}, \F{87}, \F{88}, \F{89}, \F{91}, \F{96}; Gisler and
-W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
-\tocheck{\item The standard error of an ultimate with parameter error: one delta method, exact for affine
-   estimators in Lean (its last term is $\cov(T_s, T_t)$, zero only for uncorrelated years: Finding \F{97}),
-   first order and not proved for the nonlinear estimators (Result \hb{res:ultSE}); its calibration is numerical, right within one cover and
-   too small on a mixed slice and on real paid data (Finding \F{88}).
- \item An estimated development pattern: the results above are exact for a known pattern; for a
-   pattern fitted on the pricing triangles the error of the blend is first order across years, and
-   Finding \F{91} leaves an extra term for older years (derived, not proved). With a pattern
-   fitted from two years the BLUP lost to the unconditional predictor at small $k$ (Result
-   \hb{res:ultCurrent}, study S140, default world only\tg{N}).
- \item That a fitted correlation or shock covariance reads part of a pooled pattern's error as shock
-   (E2): simulation, study S143 (Finding \F[N]{91}).
- \item The chain ladder as a Bühlmann--Straub mean over development months, split against joint
-   fits and its break-even number of cards, and the noise read across development months
-   (Findings \F{83}, \F{84}, \F{85}--\F{87}, Result \hb{res:sliceNoise}): exact computation and simulation, no proof; only the slice
-   estimators' unbiasedness for a known pattern is proved (Finding \F[P]{83}, Result \hb{res:sliceEstimation}).}
+{A card's recent months are immature: only a share $p$ of the final amount has been paid. Pricing from
+developed months only throws them away. Instead, estimate the development pattern from the same data and
+use a young month for what it is worth: its chain-ladder ultimate is an observation of the level with
+volume $w\,p$ in place of $w$ (Finding \F{89}).}
+{Per card (or cover, or layer) a triangle of accident months by development months, increments with variance
+proportional to volume times pattern, a level per card with $K$ as before, and one pattern pooled over cards or
+one per cover.}
+{\item Chain ladder and Bornhuetter--Ferguson as one credibility blend, and its best weight (Results
+   \hb{res:bfcl}, \hb{res:bfclCells}).
+ \item For a known pattern: the best predictor from the whole triangle equals the best predictor from the
+   chain-ladder ultimates with volumes $w\,p$ (Result \hb{res:ultCL}). Treating the ultimates as exact is the
+   costly mistake.
+ \item The weight can be estimated from one triangle only if accident months share their variance parameters
+   (Findings \F{77}, \F{78}).
+ \item The error of a pattern pooled over cards hits them all alike, so it looks like a common shock (Finding \F{91}).}
+{Does the pattern differ by cover, layer or country, and how far out is it identified? Are the layers cut in amounts, or
+as shares of each cover's sum insured? With amounts, a cover with a low limit has empty top layers and many claims at
+exactly its limit, so check which covers a pooled pattern mixes (Finding \F{96}).}
+{Results \hb{res:bfcl}, \hb{res:bfclCells}, \hb{res:bfclPooled}, \hb{res:ultErr}, \hb{res:ultCL}, \hb{res:ultCurrent},
+\hb{res:patternExact}; Mack (1993), Gisler and W\"uthrich (2008)}{large}
+\tocheck{\item An \emph{estimated} pattern: the results above hold for a known one. The extra error is known to first order only
+   (Result \hb{res:ultSE}, Finding \F{88}).
+ \item The noise of a triangle whose claims stay open over several development months: estimated from one month's increments
+   it can be far too small (Findings \F{84}, \F{85}, Result \hb{res:sliceNoise}).}
 
 \ext{E11. Trends}
 {Claims inflation, changing claim frequency and growing cards move the level over time. The price is for next
@@ -645,38 +596,16 @@ distribution is fine if it says so.}
 {Handbook Result \hb{res:varQuad} (what skewness and kurtosis change); Result \hb{res:randomWeights}.}
 
 \other{A3. Which cards to pool}
-{Merge cards that are alike. With known levels the best groups are intervals of the sorted levels
-(weighted $k$-means on a line), found by dynamic programming. In practice the levels are estimated
-from the data you then fit, so groups look more different than they are: a winner's curse. Cutting
-the sorted estimates where an estimated risk is smallest was 2--74\% worse than one group in our
-simulations, and with a separate $\tau^2$ per group the optimal groups are not intervals.
-What is known: scoring the chosen rule on held-out years is unbiased for any distribution, and
-choosing groups or none that way had small regret in simulation; merging two cohorts when their gap
-looks small loses to both fixed rules for every threshold (Finding \F{43}, under normal noise).
-Held-out years do not rescue data-chosen cuts: choosing the cut on held-out years lost to one group
-in 56 of 72 simulated worlds, and won only with clusters at least $3\tau$ apart, because with many
-candidate cuts the lowest held-out score is nearly always a split (study S96). Nor can a few
-held-out years tell two good fits apart (Finding \F{60}, Section~\ref{sec:method}).
-How large the curse is at the null is now known, for any noise law (Finding \F{99}, Result
-\hb{res:cutFloor}): the best two-group cut gains at least $(\sum_jw_j|x_j - \bar x|)^2/W$ in every
-data set, about $(2/\pi)(n - 1)$ noise units with no groups, against $1$ for a cut fixed in advance;
-neither the explained share nor the group credibility fitted on the chosen groups is evidence that
-groups exist. A remedy is identified (Finding \F{101}, Result \hb{res:cutDf}): the between sum of
-squares of any data-chosen grouping has mean signal $+\,\sigma^2(\mathrm{df} - 1)$, $\mathrm{df}$ the grouped
-fit's degrees of freedom (Efron; $2$ for a fixed cut), so $B^\ast - \sigma^2(\mathrm{df} - 1)$ is unbiased for the
-signal. Its ratio form, a group credibility $\hat Z_G = 1 - \sigma^2(\mathrm{df} - 1)/B^\ast$, is low on average by Jensen and
-has no mean for a fixed cut under normal noise; with $\mathrm{df}$ by bootstrap it came within 0.08 of the best of
-Bühlmann--Straub, the best cut and the hierarchical blend in every simulated world, and a held-out year
-choosing between step and spread within 0.01--0.04 noise units (simulation\tg{N}, study S157). Neither the soft nor
-the hard rule wins in every world (Finding \F{100}).}
-{For normal levels, equal volumes and known $\sigma^2$ the adjusted group credibility's excess over
-Bühlmann--Straub is $(2/\pi)Z^2(1 - Z)\sigma^2$ per cohort at large $n$ (at most $0.09\sigma^2$; derived, not
-proved): does it hold with unequal volumes and an estimated $\sigma^2$? Is there a selection-adjusted risk that
-is uniform away from the null, and does soft membership do better than any hard cut
-(Section~\ref{sec:open})?}
-{Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals},
-\hb{res:bsPrice}, \hb{res:heldout}, \hb{res:cutFloor}, \hb{res:cutDf}; Findings \F{14}, \F{41}, \F{43}, \F{60},
-\F{99}--\F{101}; literature notes \S10bp.}
+{Merge cards that are alike. With known levels the best groups are intervals of the sorted levels. In practice the
+levels are estimated from the same data, so groups look more different than they are: a \emph{winner's curse}. Even with no groups
+at all, the best cut of the sorted cards seems to explain a lot (Finding \F{99}), so a good fit on the chosen groups is no
+evidence that they exist. In simulation, cutting the sorted estimates usually lost to one group unless the
+clusters were far apart. The curse can be corrected by counting the cut's
+effective degrees of freedom (Finding \F{101}). The safe default is to take groups from known labels, such as country (E9).}
+{Is there a grouping by label that predicts better than one group? If you choose groups from the data, does the gain survive when the
+choice itself is repeated inside every training window (Section~\ref{sec:method})?}
+{Handbook Results \hb{res:merge}, \hb{res:pool_intervals}, \hb{res:blend_intervals}, \hb{res:heldout}, \hb{res:cutFloor},
+\hb{res:cutDf}; Findings \F{14}, \F{43}, \F{99}--\F{101}.}
 
 \other{A4. Baselines for the persistent factor}
 {A practitioner weights a card's own years by $\lambda^{\text{age}}$ (exponential smoothing; Morris
@@ -717,44 +646,25 @@ under-cover the outlying cards, and does the given-level one repair it?}
 {Handbook Results \hb{res:givenLevel}, \hb{res:givenLevelRatio}; Result \hb{res:plugIn} (quote a fitted error as typical).}
 
 \other{A7. Claim-size layers and covers, given with one volume}
-{The card data come already cut: per card and month, the paid amounts by cover and in a few fixed
-layers (say up to 10k, 10k--100k and above), with one volume for all of them, the cards in force.
-Below, ``layer'' stands for either cut, or for cover $\times$ layer. A card's
-level is then a vector, one risk premium per layer. Three ways to price the total: one factor on
-the total (unsplit), one factor per layer (split), or the matrix blend
-$Z^* = \Lambda(\Lambda + S)^{-1}$, in which each layer's blend also reads the other layers. With
-known moments the matrix blend is at least as good for the total as both, in every world; between
-split and unsplit there is no fixed order (Finding \F{52}). Because the layers of a cell share one
-volume, the level covariance $\Lambda$ and the noise $S$ are estimated without bias from the
-portfolio itself, with unequal volumes and history lengths (Finding \F{59}); a volume per layer (say
-its claim count) would bias $\hat S$. Fitting the cross-layer moments has a price that split does
-not pay (Finding \F{61}), but split is biased: slices of the same claims are never uncorrelated
-(Finding \F{62}). The matrix blend's price falls like $(P + 1)q/(J - 1)$ with $P$ layers and $J$ cards,
-so it wins once $J - 1 > (P + 1)q/\beta$, with $q$ and split's bias $\beta$ computed from the
-fitted moments (Finding \F{63}; from about 15--25 cohorts in simulation, study S105). On the public
-Wisconsin property data, layers given at \$25k and \$250k, the fitted matrix blend beat split in
-92\% of bootstrap refits, a tie on average (study S104). By coverage on the same fund, the matrix
-blend had nothing to gain for an entity's total, because one coverage carried 83\% of the losses and
-the coverages' noise barely correlated; what paid was per-coverage credibility with a large-loss cap
-per coverage, chosen by cross-validation (studies S109--S111). Check the level share first
-(Finding \F{65}): if one cover dominates the cards' claims, the total gains little from the split, but
-a small cover priced on its own may. The covers have their own sums insured, so the layers are
-not alike across covers: a claim stops inside a layer, a layer above a cover's limit is empty,
-and the claims at the limit pile up at one amount. An empty layer is not missing data but a level
-that is zero, so the matrix blend runs on the layers a cover reaches (a smaller $P$ per cover; on the
-full grid $\Lambda + S$ is singular); the partial layer and the mass at the limit change the size of
-$S$, not its scaling with volume. With known moments shares and amounts give the same premium (the
-blend is unit-free); they differ in which moments are common across cards. Pooling cards whose sums
-insured differ, with a layer that holds some of their limits, reads the spread of the cards' means
-as level variance: $\hat\Lambda$ too large, every $\hat z$ on that layer too high (Finding \F{96};
-\texttt{notes/sums-insured.md}). So cut at the limits (each card reaches a prefix of full layers,
-each entry of $\hat\Lambda$ estimated on the cards that reach both) or put the tier in the tariff;
-E10 for the development of those layers.}
-{With the card data's covers and layers as given: how many cards against the break-even, and
-does the fitted matrix blend beat split held out? Is the cards in force really the volume of every
-cover and layer? (If the cuts can be chosen: where?)}
+{Per card and month the paid amounts come by cover and in a few fixed layers, all with the same volume, the cards in
+force. A card's level is then a vector, one risk premium per part (``layer'' below means either cut). The total can be priced in three ways:
+one factor on the total (unsplit), one factor per layer (split), or the matrix blend $Z^* = \Lambda(\Lambda + S)^{-1}$, where each layer also reads the
+others. What is known:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item With known moments the matrix blend is never worse than the other two; between split and unsplit there is no
+    fixed order (Finding \F{52}).
+  \item The level covariance $\Lambda$ and the noise $S$ can be estimated without bias because the layers share one volume
+    (Finding \F{59}).
+  \item Fitting them has a price that falls with the number of cards $J$. With $P$ layers the matrix blend beats split once
+    $J - 1 > (P + 1)q/\beta$, with $q$ and split's bias $\beta$ computed from the fitted moments (Finding \F{63}); in simulation that took 15--25 cards.
+  \item If the cards' sums insured fall inside a layer, pooling them reads the difference in limits as a difference
+    in level, and every $\hat z$ on that layer is too high (Finding \F{96}). Cut the layers at the limits, or put the
+    tier in the tariff.
+\end{itemize}}
+{How many cards are there against the break-even? Does one cover carry most of the claims (then the total gains little,
+but a small cover may)? Is the number of cards in force really the volume of every cover and layer?}
 {Handbook Results \hb{res:layers}, \hb{res:layerEstimation}, \hb{res:layerPrice},
-\hb{res:layerBreakEven}; Findings \F{52}, \F{59}, \F{61}--\F{63}; Bühlmann--Gisler ch.~7.}
+\hb{res:layerBreakEven}; Findings \F{52}, \F{59}, \F{61}--\F{63}, \F{96}; Bühlmann--Gisler ch.~7.}
 
 \other{A8. The risk of a total over correlated cohorts}
 {The extensions price each cohort's rate. A reinsurer, a fund or a country manager also needs the
@@ -804,6 +714,7 @@ Not expected, and not part of the core: take one only if the card data make it m
     (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
     the data, layer slopes shrunk towards a common one, and worlds with common shocks, covers as well as layers,
     or delays that depend on claim size.
+  \item How well nested selection works at the size of the card data (Section~\ref{sec:method}): not simulated in the repository.
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
@@ -924,37 +835,71 @@ price are known (Rao's class; Haslett and Puntanen) and the closest work on the 
 
 \section{Comparing models on data}\label{sec:method}
 
-The theory says what is best \emph{if} a model holds, not which model holds. Decide on the data by
-out-of-sample prediction. Use a rolling origin with no look-ahead: at each month, refit every
-alternative on the past only, predict each cohort's next 12 months, and score the squared error.
-Compare two alternatives by their \emph{paired} loss differences, so the target year's common
-shock cancels, with a Diebold--Mariano test, a HAC variance with lag 11 and the
-Harvey--Leybourne--Newbold correction. Do not use shuffled $K$-fold: the common factor correlates
-held-out months with the training months.
+The theory says what is best \emph{if} a model holds, not which model holds. That has to be decided on the
+card data, and there are three ways to fool yourself.
 
-First check the power in simulation: in a world the size of the data, how often does the test find
-a real difference? (The app's first answer: with 6--8 years a 30\% gap is found in only 15--23\% of
-draws.) ``No evidence of a difference'' is then a result in itself, and so is finding that a
-statement in the handbook is wrong or of little practical use. Score squared error and also interval
-coverage per card (A6). If a few large claims dominate a period, add the Poisson deviance, which is
-also consistent for the mean but less driven by single claims; not absolute error, whose best
-constant is the median (on the public Wisconsin property data squared error separated nothing and
-absolute error rewarded pricing at zero). With so little power, \emph{combining} fits may beat choosing one
-(forecast combination): two predictors' best blend is the credibility factor itself, with
-correlated errors. Choosing that blend on held-out data has the same power problem, and it is
-exact here: the error of a mix of the fitted blend and the fitted best predictor is a parabola in
-the mix (Result \hb{res:plugIn_mix}); one held-out year adds a price that does not shrink with
-the data (Result \hb{res:heldOut_price}), and a common factor linking the held-out month to the
-fitted ones biases the choice (Result \hb{res:heldOut_bias}). Hold out several periods, or keep
-the theory's full weight on the best predictor.
-How many periods is proved, for every distribution (Finding \F{60}): two good fits differ in error
-only at second order in their distance, while a held-out period's noise moves the score at first
-order, so one period's effect size is at most $\sqrt{\bar M W/(c\sigma^2)}$ (Result
-\hb{res:heldout}). In the app's worlds 80\% power would take 37 to over 2000 years. So take the
-fit the theory recommends, and use held-out scores only for big, structural choices.
-Before fitting a richer model at all, compute the level share $M/(M + N)$ from a first fit (its
-level error against a year's noise): no fit can gain more than that share on held-out rates
-(Finding \F{65}, Result \hb{res:heldout}).
+\textbf{1. Training on the future.} Ordinary $K$-fold cross-validation fits on months after the one it predicts, and a common
+factor links the two, so models that lean on that factor look better than they are. Use a \emph{rolling origin} instead: at each origin month, fit on what was known then, predict each card's next 12 months, score the
+squared error weighted by volume. For the forecast itself this score is right by definition, whatever the dependence. ``Known then'' includes
+development: use the amounts as they stood at the origin, not today's, and score only 12-month windows that have since developed.
+
+\textbf{2. Choosing and reporting on the same scores.} Each model's score is fair, but the lowest of several is
+too low: it was partly lucky ($E\min \le \min E$, Result \hb{res:heldout}). The remedy is \emph{nesting}: treat ``try all the alternatives and
+take the best'' as one model.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item Outer loop: go through the origins $t$, leaving enough earlier months for step 2.
+  \item Inner loop: at $t$, score every alternative on the earlier origins whose 12-month windows have
+    ended, and developed, by $t$. Pick the best, refit it on all data up to $t$, and predict the next 12 months.
+  \item The outer scores measure the whole procedure, choice included. Report them beside those of the simplest model and of
+    the model the theory recommends without any choosing.
+\end{enumerate}
+Everything decided from the data belongs in the inner loop: groups (A3), trend or no trend (E11), the treatment of the pandemic. Nesting makes the \emph{reported number} fair. It does
+not make the choice better, and with few years the inner choice is mostly noise.
+
+\textbf{3. Believing a small difference.} Years are few and share their shocks, so many cards do not make many
+observations. In the app's world with 6--8 years, a test found a true 30\% gap in only 15--23\% of draws. Compare
+models by \emph{paired} differences on the same targets, which cancels much of the common shock, with a Diebold--Mariano test
+corrected for overlapping windows (HAC, lag 11; Harvey--Leybourne--Newbold). With several alternatives, report a \emph{model confidence set}
+(Hansen, Lunde and Nason 2011): all models the data cannot rule out. If the set is large, that is the finding.
+
+\textbf{What holds in general.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{A held-out period is unbiased} for a rule's error on the level, up to a constant equal for all rules, for every distribution, provided the
+    period's noise is independent of the fits (Result \hb{res:heldout}). A persistent factor breaks this (Result \hb{res:heldOut_bias}); the score then still
+    measures the forecast, not the level.
+  \item \emph{It rarely separates two good models} (Finding \F{60}), and no model can gain more on held-out rates than the
+    level share $M/(M + N)$: its level error against a year's noise (Finding \F{65}). Compute that share first.
+  \item \emph{Choosing wrongly is cheap when models are alike.} For any fixed alternatives $1, \dots, m$ with level errors $L_k$ and scores on one
+    held-out period with such noise, the chosen one $\hat k$ satisfies, given the fits,
+    \[
+      E L_{\hat k} - \min_k L_k \;\le\; \Bigl(\sum_{k \ne k^*}\Var(S_k - S_{k^*})\Bigr)^{1/2},
+      \qquad S_k - S_l = L_k - L_l - 2\textstyle\sum_j v_j(\hat p_{kj} - \hat p_{lj})\varepsilon_j,
+    \]
+    $k^*$ the best one, $v_j$ the volume shares, $\hat p_{kj}$ the predictions\tg{D}. So the cost of choosing grows with the
+    number of alternatives and with how much their predictions \emph{differ}. Keep the list short, fixed in advance, and made of really different models. Derive it: it takes three lines.
+    For independent data, sharper versions grow only with the logarithm of the number of alternatives (van der Vaart, Dudoit and van der Laan 2006).
+  \item \emph{No procedure finds the true model} from a few years. The aim is a model that predicts well and is not beaten by a simpler one.
+\end{itemize}
+
+\textbf{What simulation is for.} Simulating from your own model and finding that your model wins proves
+little: the world was built to suit it. No simulation says which model fits the cards. It answers other questions:
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{Can the comparison work?} Run the whole procedure above, choice included, on worlds the size of the data. How often does it
+    find a real difference, and how often a false one?
+  \item \emph{What if I am wrong?} Fit every alternative to the cards, simulate from each fitted model in turn, and score all of them in every
+    world. A good choice loses little in the worlds built for its rivals. Add worlds that none of them describes, such as heavier tails or a break.
+  \item \emph{Less invented worlds.} Resample the data instead, e.g.\ whole years or whole cards. This keeps the real claim sizes and shocks, but
+    a few years give few distinct worlds.
+\end{itemize}
+
+\textbf{Check each model against its own claims.} A fitted model states its forecast error, so test it on the real data: over the
+origins, is the average squared error close to what the model said? Is a large card's error as much smaller as it claims, and do the
+intervals cover, per card (A6)? A model can fail this without any rival, and needs no simulated truth to do so.
+
+\textbf{In practice.} Take the model the theory recommends for the features the data checks show, use the comparison for a few large
+choices, and prefer the simpler model when the data cannot separate two. Averaging two good models is often safer than choosing between them; but keep fixed weights, since
+weights tuned on one held-out year cost more than they gained in simulation (Results \hb{res:plugIn_mix}, \hb{res:heldOut_price}). If a few large claims dominate, add the Poisson
+deviance as a second score. Do not use absolute error: it rewards the median, which for claims can be near zero.
 
 \section{Warm-up: public data sets}\label{sec:warmup}
 
@@ -1065,7 +1010,11 @@ series basics, simulation, R or Python.
   \item Chen, S., Lahiri, P. and Rao, J. N. K. (2025). Mean squared prediction error estimators of EBLUP of a
     small area mean under a semi-parametric Fay--Herriot model. \emph{Survey Methodology} 51(1), 233--250.
   \item Diebold, F. X. and Mariano, R. S. (1995). Comparing predictive accuracy. \emph{JBES} 13,
-    253--263.
+    253--263. Hansen, P. R., Lunde, A. and Nason, J. M. (2011). The model confidence set. \emph{Econometrica} 79(2), 453--497.
+  \item Varma, S. and Simon, R. (2006). Bias in error estimation when using cross-validation for model selection.
+    \emph{BMC Bioinformatics} 7, 91. Cawley, G. C. and Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent
+    selection bias in performance evaluation. \emph{JMLR} 11, 2079--2107. van der Vaart, A. W., Dudoit, S. and van der Laan, M. J. (2006). Oracle inequalities
+    for multi-fold cross validation. \emph{Statistics \& Decisions} 24.
   \item Poon, J. (2013). \emph{Spatial cross-sectional credibility models with general dependence
     structure among risks}. MSc project, Simon Fraser University. Poon, J. and Lu, Y. (2015). A
     spatial cross-sectional credibility model with dependence among risks. \emph{North American
