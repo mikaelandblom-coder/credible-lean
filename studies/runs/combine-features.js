@@ -319,17 +319,20 @@ const SCEN = [
   ['g0', { gamma: 0 }], ['g1', { gamma: 0.01 }], ['g2', { gamma: 0.02 }], ['base', {}], ['g10', { gamma: 0.10 }],
   ['small', { claims: 2 }], ['sevsame', { cvS: 0.05 }], ['sevspread', { cvS: 0.5 }],
 ];
+if (require.main === module) main();
+function main() {
 const draws = L.args({ N: 200 });
 for (const [name, over] of SCEN) for (const J of J_) for (const Y of Y_) worlds.push(Object.assign({}, base, over, { name, J, Y, N: draws.N }));
 
 L.mapWorlds(__filename, worlds, run, draws.jobs, (q) => q.J * q.Y * q.claims).then((res) => report(res));
+}
 
 function report(res) {
   const pct = (a) => 100 * (sum(a) / a.length - 1);
   const med = (a) => { const b = a.slice().sort((x, y) => x - y), n = b.length; return (b[(n - 1) >> 1] + b[n >> 1]) / 2; };
   const gain = (r, without, with_) => L.paired(r.loss[without], r.loss[with_]); // MSE removed by the feature, units of oracle MSE
   const show = (g) => `${(100 * g.m).toFixed(0)}±${(200 * g.se).toFixed(0)}`.padStart(10);
-  console.log(`combine-features: draws=${draws.N} per world; loss = % above the oracle's exact MSE (card mean of (fit - mu)^2)`);
+  console.log(`combine-features: draws=${res[0].q.N} per world; loss = % above the oracle's exact MSE (card mean of (fit - mu)^2)`);
   console.log('fit id = trend(0 none, 1 common, 2 per layer) fs(0/1) layers(t/s/m) dev(0/1)\n');
   console.log('## Exact ceilings: % above the full oracle when only these statistics are read (known moments)');
   console.log('world      J  Y | ' + Object.keys(res[0].ceil).join('  ') + ' | oracle simulated/exact');
@@ -382,3 +385,5 @@ function report(res) {
     console.log(id.padEnd(6) + J_.map((J) => med(per.filter((_, i) => res[i].q.J === J)).toFixed(0).padStart(10)).join('') + Math.max(...per).toFixed(0).padStart(10));
   }
 }
+
+module.exports = { D, F, THETA, ALPHA, CUTS, makeWorld, pattern, slope, mbs, fit };
