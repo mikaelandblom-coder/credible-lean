@@ -59,12 +59,12 @@ We ask what these habits cost, using only means and covariances and allowing the
 Cost always means the extra mean squared error in predicting a cohort's true risk level, against a named rule that uses all
 the data with the same, known parameters.
 (1)~\emph{Do not drop the young years; enter each as its chain-ladder ultimate, with the noise of a volume equal to its exposure
-times its developed share.} This loses nothing against using every cell. On the paid workers' compensation triangle of the CAS
+times its developed share.} For a known development pattern, cell noise proportional to the expected claims and no calendar-year effect, this loses nothing against using every cell. On the paid workers' compensation triangle of the CAS
 Schedule P data ($83$ companies, fitted model taken as true), dropping the latest $1$, $2$, $3$ or $5$ years costs $2.3$, $8.2$, $17.9$ or $51\%$ of the level error
 against entering them so, and entering them as if mature costs $14.9\%$. These figures assume no year effect. With a year
 effect shared by the cohorts, a large company's young year deserves nearly a mature year's weight rather than its developed share
 of it: dropping it then costs more (about $5$--$9\%$ for the latest year instead of $2.8\%$, largest third of the companies), and entering it as mature costs little ($0$--$3\%$).
-A Bornhuetter--Ferguson ultimate used as data is shrunk twice, and a year's own ultimate loss ratio is predicted best by
+A Bornhuetter--Ferguson ultimate used as data with the noise of a mature year is shrunk twice (with its exact variance it can instead get too much weight in small cohorts), and a year's own ultimate loss ratio is predicted best by
 Bornhuetter--Ferguson with the credibility estimate of its level as prior (Mack's credible reserve).
 (2)~\emph{Whether cohort means are enough depends on the noise model.} The extra error of collapsing to cohort means is zero when each cohort's volume is constant over time.
 If the correlation of the noise is fixed, it is also zero when the cohorts are uncorrelated or their volumes move in proportion;
@@ -89,7 +89,7 @@ and each card's months are collapsed to one loss cost per card.
 against using every cell. On the paid workers' compensation triangle of the CAS Schedule P data ($83$ companies), dropping the latest $1$, $2$, $3$, $5$ accident years costs
 $2.3$, $8.2$, $17.9$, $51\%$ of the level error against entering them as chain-ladder ultimates (Section~\ref{sec:immature}); entering them as if mature costs $14.9\%$. With a year effect shared by the cohorts, a large
 company's young year deserves nearly a mature year's weight, so dropping it costs more and entering it as mature costs little.
-Entered as a Bornhuetter--Ferguson ultimate, the half-reported year is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
+Entered as a Bornhuetter--Ferguson ultimate with the noise of a mature year, the half-reported year is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
 \emph{Collapsing to cohort means is free in one noise model and not in the other.} A heavy-travel month hits every card; under a common shock, proportional card volumes no longer make
 the card means lossless, as they do when the noise correlation is fixed whatever the volume (article~1's model). When one card grows while another shrinks, the card means discard the information
 needed to cancel the shared noise: in two-card examples with crossing volumes the best rule on the means has $5\%$ to $16\%$ more error than the best
@@ -132,10 +132,10 @@ uses the common-shock form throughout.
 \paragraph{Contributions.}
 \begin{enumerate}
   \item \emph{Do not drop immature years; enter them as chain-ladder ultimates.} Entering a year as its chain-ladder ultimate with the noise of volume
-    $wp$ loses nothing against using all its cells (Proposition~\ref{prop:cl}). On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ years costs
+    $wp$ loses nothing against using all its cells, for a known development pattern with positive increments, cell noise proportional to the expected claims and no calendar-year effect (Proposition~\ref{prop:cl}). On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ years costs
     $2.3$, $8.2$, $17.9$, $51\%$ of the level error, and entering them as mature $14.9\%$, with no year effect in the model; with a year effect, a large company's young year
     deserves nearly a mature year's weight (dropping it costs $5$--$9\%$ for the latest year, entering it as mature $0$--$3\%$). Understating
-    the noise has an exact price; a Bornhuetter--Ferguson ultimate used as an observation shrinks twice
+    the noise has an exact price; a Bornhuetter--Ferguson ultimate used as an observation is mis-weighted, shrunk twice with mature noise and above a credibility threshold
     (Proposition~\ref{prop:bf}); a year's own ultimate is predicted best by Bornhuetter--Ferguson with the
     credibility estimate of its level as prior (Corollary~\ref{cor:bfult}); and a development pattern
     pooled over cohorts correlates their ultimates although no market shock exists
@@ -215,7 +215,8 @@ uncorrelated across periods. Two models for its covariance within a period are u
 \end{description}
 In both, $\sigma^2>0$. The common-effect credibility models (Yeo and Valdez 2006; Wen, Wu and Zhou 2009) also link risks through a
 shared random term, but theirs is permanent, the same in every period, and so correlates the levels; the shock of (S) is new in each period
-and correlates the noise of the same period.
+and correlates the noise of the same period. Model (S) is a crossed random-effects (mixed) linear model, the frame in which
+Frees, Young and Luo (1999) read B\"uhlmann--Straub and Hachemeister credibility as best linear unbiased prediction.
 Write $x$ for the vector of the $n = JT$ cells and $\Kc = \cov(x)$: its entries are
 $\Kc_{(i,s),(j,t)} = \tau^2\delta_{ij} + \cov(e_{is}, e_{jt})$. Under (S), $\Kc\succ 0$ always; under (M2)
 it needs $\rho\succ 0$ (positive semidefinite $\rho$, enough for the $J\times J$ matrix $K$ of article~1,
@@ -330,7 +331,7 @@ loses nothing, for one target and for a family of targets.
   the columns of $\Kc A$ lie in $V$ iff $\Kc A$ spans $V$, that is iff $\Kc^{-1}V\subseteq\operatorname{col}A$.
   \emph{If:} for $\ell\in V$ both terms of $d^*$ lie in $\operatorname{col}A$, so $d^*=Ac$ with $\one^\top c=\one^\top d^*=1$; as $c^*$ is best on $A^\top x$, (i) gives
   $\err_x(Ac^*)\le\err_x(Ac)=\err_x(d^*)$, and (ii) gives $Ac^*=d^*$. \emph{Only if:} the target $\ell=0\in V$ puts
-  $\Kc^{-1}\one$ in $\operatorname{col}A$, and then every $\ell\in V$ puts $\Kc^{-1}\ell=d^*-(1-\one^\top\Kc^{-1}\ell)\Kc^{-1}\one$ there.
+  $\Kc^{-1}\one$ in $\operatorname{col}A$, and then every $\ell\in V$ puts $\Kc^{-1}\ell=d^*-(1-\one^\top\Kc^{-1}\ell)\Kc^{-1}\one/\one^\top\Kc^{-1}\one$ there.
 \end{proof}
 
 In words, a compressed data set can only do worse, by a squared distance between its weights and the best ones, measured with
@@ -536,11 +537,11 @@ row level whose independent noise has the variance of a row of volume $w_up_u$.
   $\hat U = \Gamma^\top r$, and let $K_x = \cov(\hat U) = R + \diag\bigl(\nu_u/(w_up_u)\bigr)$. Let $\ell_x$ be the vector of
   the $\ell_u$, indexed by rows. (Here $\Gamma$ is the matrix $A$ of Theorem~\ref{thm:price}.)
   \begin{enumerate}
-    \item[(i)] For every $a \in \mathbb R^{\mathcal U}$ ($\mathcal U$ the set of rows), the predictor $a^\top\hat U$ of $Y$ has the error of the cell weights $\Gamma a$,
+    \item[(i)] For every $a \in \mathbb R^{\mathcal U}$ with $\sum_ua_u=1$ ($\mathcal U$ the set of rows), the predictor $a^\top\hat U$ of $Y$ is unbiased and has the error of the cell weights $\Gamma a$,
       $\err_r(\Gamma a) = a^\top K_xa - 2a^\top\ell_x + \Var Y$,
       so a pricing step that weights estimated ultimates must use the moments $K_x$ and
       $\ell_x = \Gamma^\top\ell$ of the ultimates themselves.
-      If $\sum_ua_u = 1$ it loses against the best predictor $d^*$ from all the cells exactly
+      It loses against the best predictor $d^*$ from all the cells exactly
       $(\Gamma a - d^*)^\top\Sigma(\Gamma a - d^*)$.
     \item[(ii)] $d^* = \Gamma a^*$, where $a^*$ are the best unbiased weights for the covariance $K_x$ and
       covariances $\ell_x$ of the ultimates. So the loss in (i) is $0$ for the best use of the ultimates,
@@ -595,7 +596,7 @@ explains why this belongs in the credibility factor rather than in the year weig
 (The incurred triangle is not used: its development factors are below one at the early lags, outside the model.
 Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.js}, \texttt{article3-yeareffect.js}.)
 
-\begin{proposition}[A Bornhuetter--Ferguson ultimate used as independent data shrinks twice]\label{prop:bf}
+\begin{proposition}[A Bornhuetter--Ferguson ultimate used as independent data is mis-weighted]\label{prop:bf}
   Let $\hat U = \mu_j + e$ be the chain-ladder ultimate of one row, with $e$ of mean $0$ and variance $v$ and uncorrelated with $\mu_j$,
   and let the prior be the portfolio mean $\mu$, known. The Bornhuetter--Ferguson ultimate (Bornhuetter and Ferguson 1972) is
   $\hat U^{\mathrm{BF}} = p\,\hat U + (1 - p)\mu$. Then:
@@ -636,6 +637,9 @@ Scripts \texttt{studies/runs/article3-realdata.js}, \texttt{article3-bootstrap.j
 Under the volume rule of Proposition~\ref{prop:cl}, $v=\nu/(wp)$, so $p\,v=\nu/w$ is the noise of the same year when mature, and the
 condition of (ii) reads: the mature credibility factor $\tau^2/(\tau^2+\nu/w)$ exceeds $1/(3-p)$, between $\tfrac13$ and $\tfrac12$. Below that,
 common for small cohorts, the naive rule puts too much weight on the data, not too little.
+The more common naive rule enters $\hat U^{\mathrm{BF}}$ with the noise of a mature year, $p\,v$; its weight on $\hat U$ is then
+$p\tau^2/(\tau^2+pv)$, and $z^*-p\tau^2/(\tau^2+pv)=\tau^4(1-p)/\bigl((\tau^2+v)(\tau^2+pv)\bigr)>0$ for every $p<1$: with mature noise the
+shrinkage is always double.
 The first factor $p$ is the prior's own shrinkage: Bornhuetter--Ferguson already moves the data towards $\mu$ in proportion to what is undeveloped,
 and a credibility step then shrinks the result again towards the portfolio. With $\tau^2 = v = 1$ and $p = \tfrac12$ the best weight on the data is $\tfrac12$ and the double shrinkage
 gives $\tfrac13$; the difference $\tfrac16$ costs $\tfrac1{18}$, which is $11.1\%$ of the best blend's error $\tfrac12$ ($5.4\%$ more typical error).
@@ -644,7 +648,7 @@ The covariance $-(1 - p)\tau^2$ in (i) is the reason: a credibility model assume
 observation is uncorrelated with the level, and the Bornhuetter--Ferguson error is not.
 The proposition is about a second use of the ultimate, as data for a credibility step, and not about Bornhuetter--Ferguson as a
 reserve, which it leaves as it is. The step in the other direction, moving the Bornhuetter--Ferguson prior towards the data
-(Benktander's method, Mack 2000), is the subject of the next corollary. Benktander's factor on the chain-ladder rate is $p$, and
+(Benktander's method, Benktander 1976; Mack 2000), is the subject of the next corollary. Benktander's factor on the chain-ladder rate is $p$, and
 Mack's iterations raise it towards $1$, as $1-(1-p)^m$; Neuhaus (2026) shows that $p$ is close to the best factor over a wide range of
 B\"uhlmann--Straub models when their moments are unknown. The double shrinkage moves the other way, down to $p$ times a credibility factor.
 
@@ -653,7 +657,7 @@ Bornhuetter--Ferguson is the right form for a different target: a year's own ult
 $Y_u = \sum_iy_ir_i$, summed over all cells of row $u$, those still to come included ($\sum_iy_i = 1$ over all of them),
 be row $u$'s realized ultimate loss ratio; the cells to come follow the same model and are not data.
 
-\begin{corollary}[A year's ultimate is Bornhuetter--Ferguson with the credibility prior]\label{cor:bfult}
+\begin{corollary}[A year's ultimate is Bornhuetter--Ferguson with the credibility estimate as prior]\label{cor:bfult}
   In the setting of Proposition~\ref{prop:cl}, with at least two rows, let $\delta_u = \nu_u/(w_up_u)$, let $a$ be the best unbiased weights for
   $L_u$ on the ultimates of the other rows ($a_u = 0$), $m = a^\top\hat U$, with error $V$, and $Z = V/(V + \delta_u)$. Then:
   \begin{enumerate}
@@ -705,22 +709,24 @@ year's loss ratio, not the standard error of a reserve.
 \paragraph{A pooled development pattern is a shared shock.}
 The pattern is rarely known; it is fitted on the triangles of all cohorts and applied to each. Let
 $f_t = p_t/\hat p_t$ be the relative error of the fitted pattern at the age of year $t$, the same for every cohort,
-so that the chain-ladder ratio of cohort $j$ is $\hat L_{jt} = X_{jt}f_t$, $X_{jt}$ the ratio with the true pattern.
+so that the chain-ladder ratio of cohort $j$ is $\hat C_{jt} = X_{jt}f_t$, $X_{jt}$ the ratio with the true pattern.
 
 \begin{remark}[A pooled pattern correlates the cohorts]\label{rem:pattern}
   Let $X_{jt}$, $X_{kt}$, $f_t$ be independent, $j \ne k$ (a pattern fitted outside the pricing cells,
   no market shock). Then
   \[
-    \cov(\hat L_{jt}, \hat L_{kt}) = \mathrm E\,X_{jt}\;\mathrm E\,X_{kt}\;\Var f_t > 0 \quad\text{if }\Var f_t > 0 \text{ and the means are positive}.
+    \cov(\hat C_{jt}, \hat C_{kt}) = \mathrm E\,X_{jt}\;\mathrm E\,X_{kt}\;\Var f_t > 0 \quad\text{if }\Var f_t > 0 \text{ and the means are positive}.
   \]
   \emph{Proof.} By independence, $\mathrm E[X_{jt}X_{kt}f_t^2]=\mathrm EX_{jt}\,\mathrm EX_{kt}\,\mathrm Ef_t^2$ and $\mathrm E[X_{jt}f_t]=\mathrm EX_{jt}\,\mathrm Ef_t$, so
-  $\cov(\hat L_{jt},\hat L_{kt})=\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
+  $\cov(\hat C_{jt},\hat C_{kt})=\mathrm E[X_{jt}X_{kt}f_t^2] - \mathrm E[X_{jt}f_t]\,\mathrm E[X_{kt}f_t]
   = \mathrm EX_{jt}\,\mathrm EX_{kt}\bigl(\mathrm Ef_t^2 - (\mathrm Ef_t)^2\bigr)$.
 \end{remark}
 
 So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
 exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance. Fitting the pattern on the very triangles being priced adds terms that depend
-on higher moments of the claims; we do not treat that case.
+on higher moments of the claims; we do not treat that case. A fitted pattern also biases the young years: if $\hat p_t$ is unbiased with
+$\Var\hat p_t>0$, then $\mathrm Ef_t=\mathrm E[p_t/\hat p_t]>1$ by Jensen's inequality, so $\mathrm E\hat C_{jt}\ne\mu$ for an immature year while
+a mature one keeps mean $\mu$, and the common mean that Lemma~\ref{lem:blup} and Proposition~\ref{prop:cl} need fails by the order of $\Var\hat p_t/p_t^2$.
 Hesselager and Witting (1988) model random delay probabilities within one accident year: the fluctuations always lower the
 credibility of the claims reported so far, and large ones make it negative (Neuhaus 2026, Section~7). Remark~\ref{rem:pattern} is the same source of
 uncertainty seen across cohorts: an error in the pattern that all cohorts share is a common shock in their noise.
@@ -734,11 +740,12 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
     On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ accident years costs $2.3$, $8.2$, $17.9$, $51\%$ of the level error against this rule,
     and entering them with the noise of a mature year $14.9\%$. The qualifier: these prices assume no year effect. Where a year effect is shared by the cohorts, a large company's
     young year deserves nearly a mature year's weight, not $p$ of it: dropping it then costs more ($5$--$9\%$ for the latest year, largest third) and entering it as mature costs little ($0$--$3\%$); a small company's is closer to $p$ of it.
-    A Bornhuetter--Ferguson ultimate used as data is shrunk twice.
+    A Bornhuetter--Ferguson ultimate used as data with the noise of a mature year is shrunk twice; with its exact variance, but no covariance with the level, it is shrunk twice only where the mature credibility factor exceeds $1/(3-p)$ and gets too much weight below.
   \item \emph{Check the noise model and the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.
-    Under fixed correlation, uncorrelated cohorts or proportional volumes are also enough; under a common shock they are not. Where volume
+    Under fixed correlation, uncorrelated cohorts or proportional volumes are also enough; under a common shock, with volume-weighted means, they are not. Where volume
     shares cross or drift and the cohorts are strongly correlated, the price can be large; Theorem~\ref{thm:price}(iii) is the exact test. On Hachemeister's five states it is at most $0.1\%$.
-  \item \emph{Use Bornhuetter--Ferguson for the year's own ultimate, with the credibility estimate as prior.} That is the best predictor of the
+  \item \emph{Use Bornhuetter--Ferguson for the year's own ultimate, with the full-data credibility estimate of the year's level as prior}
+    (it uses the year's own reported claims; a prior from the other rows alone loses, Corollary~\ref{cor:bfult}(iii)). That is the best predictor of the
     year's loss ratio, not an observation of its level.
 \end{enumerate}
 
@@ -754,7 +761,7 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
   \item \emph{Noise model for immature years.} Section~\ref{sec:immature} uses the common-shock form; with noise whose covariance between rows falls with volume
     the compression property of Proposition~\ref{prop:cl} is not claimed.
 \end{itemize}
-Article~2 of the series is planned to treat the estimators and the price of fitting.
+Article~2 of the series (Andblom, in preparation) is planned to treat the estimators and the price of fitting.
 
 \section*{Statement on the use of AI}
 % From paper/paper.tex, section 1.1 ("Who did what, and what was checked by hand"),
@@ -797,9 +804,12 @@ Issues of the repository named on the title page.
 \bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
 \bib{Andblom, M. (2026c). B\"uhlmann--Straub credibility with correlated cohorts: company size belongs in the factor, not in the year weights. Draft. PDF:
   \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-8}.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (in preparation). B\"uhlmann--Straub credibility with correlated cohorts: unbiased estimators, repair and the price of fitting. Article~2 of the series.}
 \bib{Baksalary, J. K. and Kala, R. (1981). Linear transformations preserving best linear unbiased estimators in a general Gauss--Markoff model. \emph{Ann.\ Statist.} 9(4), 913--916.}
+\bib{Benktander, G. (1976). An approach to credibility in calculating IBNR for casualty excess reinsurance. \emph{The Actuarial Review}, April 1976, 7.}
 \bib{Bornhuetter, R. L. and Ferguson, R. E. (1972). The actuary and IBNR. \emph{Proc.\ Casualty Actuarial Society} 59, 181--195.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
+\bib{Frees, E. W., Young, V. R. and Luo, Y. (1999). A longitudinal data analysis interpretation of credibility models. \emph{Insur.\ Math.\ Econ.} 24(3), 229--247.}
 \bib{Goldberger, A. S. (1962). Best linear unbiased prediction in the generalized linear regression model. \emph{J. Am.\ Stat.\ Assoc.} 57(298), 369--375.}
 \bib{Hachemeister, C. A. (1975). Credibility for regression models with application to trend. In P. M. Kahn (ed.), \emph{Credibility: Theory and Applications}, Academic Press, 129--163.}
 \bib{Hesselager, O. and Witting, T. (1988). A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims. \emph{ASTIN Bull.} 18(1), 79--90, doi:10.2143/AST.18.1.2014962.}
