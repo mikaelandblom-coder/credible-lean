@@ -16,7 +16,7 @@ general result, is simulation cheating?). The student's version is the section "
 
 Nested selection and simulating from each fitted rival: simulated in S198 (§4). Not done: a model confidence set.
 
-## 2. The cost of choosing (derived, not in Lean)
+## 2. The cost of choosing: first, crude bound (derived, not in Lean; superseded by §5)
 
 Rules `k = 1..m`, fixed before the held-out period. Level error `L_k = Σ vⱼ(p_kj − μⱼ)²`, score
 `S_k = Σ vⱼ(p_kj − μⱼ − εⱼ)²`, `ε` mean zero given the fits, any distribution, any covariance `Σ` across cohorts.
@@ -56,3 +56,46 @@ Five fits, 5–80 cards, 5–12 years, eight worlds; `studies/runs/nested-select
   at their mean.
 - **The bound of §2 holds and is useless here**: at most 8 % of it was used, and it does not cover the next year.
 
+## 5. A general statement: choosing costs only the noise the rules disagree on (derived, not in Lean)
+
+**Setting.** Any set `A` of rules (a list, or a whole curve such as mix weights), each a vector of predictions `p ∈ ℝᴶ`. Norm
+`|x|² = Σ vⱼxⱼ²`, `v` the volume shares. `X` is whatever the rules are scored on (an average of held-out periods); `m` is what
+we want to predict (next year's levels, say). `L(p) = |p − m|²`. The chosen `p̂` minimizes `|p − X|²` over `A`; `p*` minimizes `L`.
+`U` is the span of the differences `p − p*`, `P` the projection on `U`, `r = dim U ≤ min(#A − 1, J)`.
+
+**Claim 1 (every data set, no probability).** `√L(p̂) ≤ √L(p*) + 2|P(X − m)|`.
+
+*Proof.* `|p̂ − X|² ≤ |p* − X|²`; expand around `m`: `L(p̂) − L(p*) ≤ 2⟨p̂ − p*, X − m⟩ ≤ 2|p̂ − p*|·|P(X − m)|
+≤ 2(√L(p̂) + √L(p*))|P(X − m)|`. Divide by `√L(p̂) + √L(p*)`. Sharp: on a line put `m = 0`, `p* = b`, `X = −N`,
+`p̂ = −(b + 2N)`, a tie.
+
+**Claim 2 (second moments, any distribution).** Rules fixed given the past, `X = μ + ε̄`, `ε̄` the mean of `n` periods' noise,
+uncorrelated across periods, with mean zero given the rules, one period's covariance `diag(sⱼ²/wⱼ) + c11ᵀ`, `wⱼ = vⱼW`, `sⱼ² ≤ s²`. Then
+
+`E|P(X − m)|² ≤ r s²/(W n) + c|P1|²/n + |P(μ − m)|²`, and `E L(p̂) ≤ (√L(p*) + 2(E|P(X − m)|²)^{1/2})²`.
+
+(In the norm's coordinates the noise is `s²/W` in every direction and the shock has one direction, `|P1| ≤ 1`.)
+
+**What it says.**
+- *Bad candidates cost nothing in themselves.* Only the number of independent directions `r` counts, not how bad the rivals are, nor how
+  many rules lie on one curve. §2's bound grew with both.
+- *Many cards make choosing cheap.* Estimating the cards' own means from `T` periods costs `J s²/(W T)`; choosing costs of
+  the order `r s²/(W n)`: the ratio is about `(r/J)(T/n)`. This agrees with S198's 70 / 21 / 8 % at 5 / 20 / 80 cards.
+- *A common shock does not diversify* over cards, only over periods: `c/n`.
+- *A change enters whole*, `|P(μ − m)|²`, and neither cards nor periods shrink it. Scoring on the last `h` periods trades `r s²/(W h) + c/h`
+  against the change since then: the choice between old and recent years.
+- **Balance the rules before comparing them.** If all rules have the same volume-weighted mean (`Σ vⱼpⱼ` equal), then
+  `P1 = 0`: a common shock and a common additive change drop out, and the choice does not depend on them at all, in any data set. So choose the cards'
+  relativities on balanced rules, and the portfolio's level as a separate question with its own few data points (one per year).
+
+**Limits.** An upper bound, not a prediction of the cost: in the check below the allowed excess is about half of §2's in the median, still
+some fifty times the actual one. `r` is replaced by `J` if the rules are refitted at each origin or have seen the noise (then use
+`|P x| ≤ |x|`). Noise that persists adds its covariances over periods. A change proportional to the level (a frequency break) is common only up
+to the spread of the levels. The balance point needs the same weights in the score and in the mean.
+
+**Check:** `notes/model_comparison.py`: 1500 random worlds, 600 000 draws, skewed noise, shocks and changes: Claim 1 never violated, Claim 2
+holds within Monte Carlo error, no balanced choice moved by a common shift.
+
+**Known pieces.** The argument is the standard one for least squares over a set; oracle inequalities for lists of estimators usually assume Gaussian or
+bounded noise and get `log #A` (literature §10cl). Not found in this form in one short search: covariance with a common
+shock, change included, and balance as the remedy. Next: Lean (Claim 1 is one inner-product lemma), then a Finding.

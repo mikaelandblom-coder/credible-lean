@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-479 papers: 106 full text, 261 abstract only, 86 not read, 26 not stated; 118 in references.tex.
+482 papers: 106 full text, 264 abstract only, 86 not read, 26 not stated; 119 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -104,6 +104,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cressie | 1990 | The origins of kriging | §10a | not stated | no |
 | Cressie & Johannesson | 2008 | Fixed rank kriging for very large spatial data sets | §10br | abstract only | no |
 | Côté-Genest-Abdallah | 2016 | Rank-based methods for modeling dependence between loss triangles | §10au | abstract only | no |
+| Dai, Rigollet & Zhang | 2012 | Deviation optimal learning using greedy Q-aggregation | §10cl | abstract only | no |
+| Dalalyan & Salmon | 2012 | Sharp oracle inequalities for aggregation of affine estimators | §10cl | abstract only | no |
 | Dannenburg | 1995 | Crossed classification credibility models | §8, §10t | abstract only | no |
 | Dannenburg, Kaas & Goovaerts | 1996 | Practical actuarial credibility models | §5, §8, §10ab | abstract only | yes |
 | Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg | abstract only | yes |
@@ -190,6 +192,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | On parametric bootstrap methods for small area prediction | §4, §10bt | abstract only | no |
 | Hamman et al. | 2018 | Bias in meta-analyses using Hedges' d | §10j, §10bi, §10bt2, §10bz | full text | yes |
+| Han, Huang & Wang | 2024 | Model Assessment and Selection under Temporal Distribution Shift | §10cl | abstract only | yes |
 | Hansen | 2005 | A test for superior predictive ability | §10cl | abstract only | no |
 | Hansen, Lunde & Nason | 2011 | The model confidence set | §10cl | abstract only | no |
 | Happ, Maier & Merz | 2014 | Variance | §4, §7b | abstract only | yes |

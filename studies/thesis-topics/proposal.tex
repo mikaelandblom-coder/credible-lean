@@ -714,6 +714,8 @@ Not expected, and not part of the core: take one only if the card data make it m
     (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
     the data, layer slopes shrunk towards a common one, and worlds with common shocks, covers as well as layers,
     or delays that depend on claim size.
+  \item Choosing on balanced models (Section~\ref{sec:method}): how much it gains on real or simulated data, and the bound for models
+    refitted at each origin, where the derivation gives the number of cards in place of the number of directions.
   \item Choosing between models at the size of the card data (Section~\ref{sec:method}): simulated (study S198\tg{N}). Open are how to
     weight or cut off old origins after a change, what to add to young windows that are not yet developed, the power of a model
     confidence set, and the same run on a world built from the card data.
@@ -872,16 +874,25 @@ corrected for overlapping windows (HAC, lag 11; Harvey--Leybourne--Newbold). Wit
     measures the forecast, not the level.
   \item \emph{It rarely separates two good models} (Finding \F{60}), and no model can gain more on held-out rates than the
     level share $M/(M + N)$: its level error against a year's noise (Finding \F{65}). Compute that share first.
-  \item \emph{Choosing wrongly is cheap when models are alike.} For any fixed alternatives $1, \dots, m$ with level errors $L_k$ and scores on one
-    held-out period with such noise, the chosen one $\hat k$ satisfies, given the fits,
+  \item \emph{Choosing costs only the noise the models disagree on}\tg{D}. Take any set of models, fixed before the scored periods, with predictions $p$ and error
+    $L(p) = \sum_j v_j(p_j - m_j)^2$ for a target $m$ (next year's levels, say), $v_j$ the volume shares. Let $\hat p$ be the one closest to the
+    held-out averages $X$, $p^*$ the best one, and $P$ the projection (in the same weights) on the span of the differences
+    $p - p^*$. In every data set
     \[
-      E L_{\hat k} - \min_k L_k \;\le\; \Bigl(\sum_{k \ne k^*}\Var(S_k - S_{k^*})\Bigr)^{1/2},
-      \qquad S_k - S_l = L_k - L_l - 2\textstyle\sum_j v_j(\hat p_{kj} - \hat p_{lj})\varepsilon_j,
+      \sqrt{L(\hat p)} \;\le\; \sqrt{L(p^*)} + 2\,\lVert P(X - m)\rVert .
     \]
-    $k^*$ the best one, $v_j$ the volume shares, $\hat p_{kj}$ the predictions\tg{D}. So the cost of choosing grows with the
-    number of alternatives and with how much their predictions \emph{differ}. Keep the list short, fixed in advance, and made of really different models. Derive it: it takes three lines.
-    For independent data, sharper versions grow only with the logarithm of the number of alternatives (van der Vaart, Dudoit and van der Laan 2006).
-    It is a worst case: in simulation the cost used under a tenth of it (study S198\tg{N}), and it speaks of the scored periods, not of next year.
+    With $r$ the dimension of that span, $n$ periods, noise variance at most $s^2/w_j$, a common shock of variance $c$, total volume $W$ and true levels $\mu$ in the scored periods,
+    $E\lVert P(X - m)\rVert^2 \le r s^2/(Wn) + c\lVert P\bu\rVert^2/n + \lVert P(\mu - m)\rVert^2$: own noise, common shock, and change. Derive it (four lines;
+    \texttt{notes/model-comparison.md}, \S5). It is an upper bound, usually far above the actual cost; its use is what it says matters:
+    \begin{itemize}\setlength{\itemsep}{0pt}
+      \item It is the number of independent \emph{directions} that costs, not how bad the rivals are. More cards make choosing cheaper; more
+        cards do not help against a common shock.
+      \item A change after the scored periods enters whole, and no amount of older data reduces it. Scoring recent periods only trades noise against change.
+      \item \emph{Balance the models first.} Scale or shift them to the same volume-weighted mean. With equal means $P\bu = 0$: a common shock or a common additive
+        change then cannot affect the choice. Choose the cards' relativities that way, and treat the
+        portfolio's level (and a common trend) as a separate question, with one data point a year.
+    \end{itemize}
+    For independent data and many models, sharper versions grow only with the logarithm of their number (van der Vaart, Dudoit and van der Laan 2006).
   \item \emph{No procedure finds the true model} from a few years. The aim is a model that predicts well and is not beaten by a simpler one.
 \end{itemize}
 
