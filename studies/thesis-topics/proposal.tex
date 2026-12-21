@@ -730,7 +730,9 @@ other items that are numerical, are collected after the list as ``to prove or ch
     Unbiased inputs are not the best inputs (Finding \F{47}).
   \item \textbf{Aggregating cells to cohort means costs exactly a quadratic form} (Finding \F{92}):
     nothing when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs, otherwise
-    the cell-level best predictor hedges the period's noise better.
+    the cell-level best predictor hedges the period's noise better. The condition is also necessary
+    if the means must serve every target (Finding \F{120}); under a common shock proportional
+    volumes are not enough: the weighted cell variances must be flat in $t$ (Finding \F{119}).
   \item\label{rv:bpos} \textbf{Constraining the weights to $b \ge 0$ leaves negative $z$} (Finding \F{93}): it
     confines them to the excluded cohorts; in short fits damping costs less than the constraint.
   \item \textbf{Split frequency and severity beats Bühlmann--Straub on the totals under
