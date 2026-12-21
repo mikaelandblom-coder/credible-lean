@@ -91,6 +91,49 @@ for (const [label, s2, rho, t2] of fits) {
 }
 P('\nTheorem 3.1(iii) held for every state and both fits (price zero iff K A c* is constant over each state\'s quarters).');
 
+// ---------- Part 1b: the same prices under the common-shock model (S) at moment-fitted parameters (review 2026-12-21, item B1) ----------
+// (S): cov of the noise of cells (i,s), (j,t) = delta_st (c + delta_ij sigma_j^2 / w_jt), the shared part c the same for every pair of states
+// (C = c 11', as in Example 3.4's (S) columns). Moment fit, no tuning (the engine has no fitter for (S)):
+//   r_jt = X_jt - m_j (residuals from the claim-weighted state mean): c-hat = mean over state pairs of sum_t r_it r_jt / (T-1), truncated at 0;
+//   sigma_j^2-hat = mean_t w_jt (r_jt^2 T/(T-1) - c-hat), floored at 1e-9 (state 5 hits the floor); tau^2-hat from the spread of
+//   the state means, E sum_j (m_j - mbar)^2 = (J-1) tau^2 + tr(Q Sigma_m), Q = I - 11'/J, Sigma_m the noise covariance of the means.
+function fitShock() {
+  const m = X.map((r, j) => sum(r.map((x, t) => x * W[j][t])) / sum(W[j]));
+  const r = X.map((row, j) => row.map((x) => x - m[j]));
+  let cs = 0, np = 0;
+  for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { cs += sum(r[i].map((v, t) => v * r[j][t])) / (T - 1); np++; }
+  const c = Math.max(0, cs / np);
+  const s2 = r.map((row, j) => Math.max(1e-9, sum(row.map((v, t) => W[j][t] * (v * v * T / (T - 1) - c))) / T));
+  // noise covariance of the claim-weighted means under (S)
+  const Sm = Array.from({ length: J }, () => Array(J).fill(0));
+  for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) for (let t = 0; t < T; t++)
+    Sm[i][j] += (W[i][t] / sum(W[i])) * (W[j][t] / sum(W[j])) * (c + (i === j ? s2[i] / W[i][t] : 0));
+  const mbar = sum(m) / J, ss = sum(m.map((v) => (v - mbar) ** 2));
+  const trQS = sum(Sm.map((row, i) => row[i])) - sum(Sm.map((row) => sum(row))) / J;
+  const tau2 = Math.max(0, (ss - trQS) / (J - 1));
+  return { c, s2, tau2 };
+}
+function cellCovShock(s2, c, tau2) {
+  const K = Array.from({ length: N }, () => Array(N).fill(0));
+  for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) for (let t = 0; t < T; t++) {
+    K[id(i, t)][id(j, t)] += c + (i === j ? s2[i] / W[i][t] : 0);
+    for (let s = 0; s < T; s++) if (i === j) K[id(i, s)][id(j, t)] += tau2;
+  }
+  return K;
+}
+const sh = fitShock();
+P(`\nPart 1b. Common shock (S), moment-fitted: shared shock variance c ${f(sh.c, 0)} (the same for every pair of states), tau2 ${f(sh.tau2, 0)}, sigma_j^2/1e6 ${sh.s2.map((x) => f(x / 1e6, 1)).join(' ')}`);
+P(`(for comparison the (M2) fit has rho ${f(vc.rho, 3)}, tau2 ${f(vc.tau2, 0)}; the shock c is an unmodelled calendar effect of the data, and Hachemeister's upward trend is part of it)`);
+P('target state   price %   typical error %   cell error   means error   K A c* spread   zero by test?');
+const Ks = cellCovShock(sh.s2, sh.c, sh.tau2), pricesS = [];
+for (let k = 0; k < J; k++) {
+  const r = priceFor(Ks, sh.tau2, k), zero = r.pct < 1e-9, flat = r.relSpread < 1e-9;
+  if (zero !== flat) throw new Error(`Theorem 3.1(iii) fails under (S): state ${k + 1}, price ${r.pct}%, spread ${r.relSpread}`);
+  pricesS.push(r.pct);
+  P(`  ${k + 1}            ${f(r.pct, 3).padStart(8)} ${f(r.typ, 3).padStart(12)} ${r.mC.toExponential(3).padStart(14)} ${r.mM.toExponential(3).padStart(12)} ${r.relSpread.toExponential(2).padStart(12)}      ${zero ? 'yes' : 'no'}`);
+}
+P(`price under (S), range over the five target states: ${f(Math.min(...pricesS), 3)} to ${f(Math.max(...pricesS), 3)} % of the cell predictor's error (under (M2): ${f(Math.min(...prices.slice(0, J)), 3)} to ${f(Math.max(...prices.slice(0, J)), 3)} %)`);
+
 // the volume pattern: shares of each state in the quarter's claims; do they drift or cross?
 P('\nVolume pattern: each state\'s share of the quarter\'s claim count, in %, by quarter.');
 P('quarter  ' + Array.from({ length: T }, (_, t) => String(t + 1).padStart(5)).join(''));

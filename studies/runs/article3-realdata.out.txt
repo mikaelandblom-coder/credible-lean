@@ -24,6 +24,16 @@ target state   price %   typical error %   cell error   means error   K A c* spr
 
 Theorem 3.1(iii) held for every state and both fits (price zero iff K A c* is constant over each state's quarters).
 
+Part 1b. Common shock (S), moment-fitted: shared shock variance c 13650 (the same for every pair of states), tau2 72609, sigma_j^2/1e6 421.3 11.2 60.3 21.0 0.0
+(for comparison the (M2) fit has rho 0.327, tau2 70368; the shock c is an unmodelled calendar effect of the data, and Hachemeister's upward trend is part of it)
+target state   price %   typical error %   cell error   means error   K A c* spread   zero by test?
+  1               0.124        0.062       5.159e+3     5.165e+3      3.81e-3      no
+  2               0.468        0.234       1.699e+3     1.707e+3      4.14e-3      no
+  3               0.275        0.137       5.324e+3     5.339e+3      5.99e-3      no
+  4               0.167        0.083       5.940e+3     5.950e+3      5.07e-3      no
+  5               0.615        0.307       1.138e+3     1.144e+3      3.90e-3      no
+price under (S), range over the five target states: 0.124 to 0.615 % of the cell predictor's error (under (M2): 0.077 to 0.100 %)
+
 Volume pattern: each state's share of the quarter's claim count, in %, by quarter.
 quarter      1    2    3    4    5    6    7    8    9   10   11   12
 state 1  56.4 58.1 58.2 58.3 58.4 58.3 57.9 58.1 57.8 56.0 55.4 57.4
@@ -59,4 +69,4 @@ rule                                         price %   % more typical error   pe
   (b) drop the latest 5 years (p_a <= 0.88)              51.22      22.97 %      1.164, 1.813
   (c) all years, young ones entered as mature (volume w)   14.85       7.17 %      1.094, 1.196
 
-largest deviation in any identity checked: 2.12e-14
+largest deviation in any identity checked: 3.84e-14

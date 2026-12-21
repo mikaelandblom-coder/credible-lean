@@ -26,10 +26,10 @@ are headlines that claim more than their theorem, one proof typo and one missed 
 
 ## B. Open (need a script run)
 
-- **Model (S) on Hachemeister** (Example 3.5): the 0.08–0.10 % price is computed under (M2) only; row 3 of Example 3.4 has a
-  positive price under (S), and Hachemeister's upward trend makes (S) the natural comparison.
-- **Year effect, shared or company-specific** (CAS 5–9 %, 0–3 %): state which, and describe the four year-effect models in a few
-  lines (now only in article 8, Section 4).
+- [x] **Model (S) on Hachemeister** (Example 3.5): the 0.08–0.10 % price is computed under (M2) only; row 3 of Example 3.4 has a
+  positive price under (S), and Hachemeister's upward trend makes (S) the natural comparison. **Done 2026-12-21:** 0.12–0.62 % under (S) at moment-fitted c, τ², σⱼ² (script Part 1b, S181); sentence in Example 3.5.
+- [x] **Year effect, shared or company-specific** (CAS 5–9 %, 0–3 %): state which, and describe the four year-effect models in a few
+  lines (now only in article 8, Section 4). **Done 2026-12-21:** company-specific, nothing shared across companies; four forms named in Section 5.
 - **Pattern estimation:** whether the `wp` rule survives a fitted pattern (Remark 5.4, the Jensen bias, pooled pattern error behind
   the CAS numbers). Not planned in any article (article 2 excludes immature years, `PLAN-2.md`, Finding 91 row).
 
