@@ -1,5 +1,7 @@
 // S197. Which features are worth fitting together on a card portfolio? (exploration / decide)
-// node studies/runs/combine-features.js [draws] [--jobs=k]
+// node studies/runs/combine-features.js [draws] [--jobs=k]                  (S197)
+// node studies/runs/combine-features.js [draws] [--jobs=k] --layer-trend   (S199: layer slopes shrunk to the common one;
+//   adds trend 3 = shrunk and 4 = the same one-step slopes unshrunk, layers split/matrix only, and its own report)
 //
 // World: J cards, Y years of months, unequal volumes. Card levels A (frequency), B (claim scale), independent gamma, mean 1.
 // Month s: claims Poisson(lambda A w_{js}), sizes Lomax(alpha, theta B e^{gamma s/12}) (claims inflation on sizes);
@@ -74,6 +76,12 @@ function claimMoments(th) {
   return { e: pi.concat(m), M };
 }
 
+/** Expected layer-l amount per unit volume of card j next year, for claim-scale levels B (and A = 1). */
+function layerMean(world, j, Bs, l) {
+  const { T, wf, g } = world, W = sum(wf[j]);
+  return Bs.map((b) => sum(wf[j].map((v, t) => v * claimMoments(THETA * b * g[T + t]).e[3 + l])) / W);
+}
+
 /** Exact moments of one card's data cells (month s, component 0..5) and of mu; returns per card weights and MSE. */
 function oracle(world, views) {
   const { J, T, w, wf, g, cvF, cvS } = world, G = gammaGrid(cvS), EA2 = 1 + cvF * cvF, n = 6 * T;
@@ -115,6 +123,14 @@ function oracle(world, views) {
         const d = z.slice();
         for (let i = d.length - 1; i >= 0; i--) { for (let k = i + 1; k < d.length; k++) d[i] -= Ch[k][i] * d[k]; d[i] /= Ch[i][i]; }
         out[id].b = d.map((x, i) => x * scale[i]);
+        if (LAYER_TREND) out.layer = [0, 1, 2].map((l) => { // target: the card's expected layer-l amount next year
+          const kl = layerMean(world, j, G.x, l), Ek = sum(kl.map((x, q) => x * G.p[q]));
+          const zl = h.map((v, i) => scale[i] * expo[i] * (EA2 * sum(v.map((x, q) => x * G.p[q] * kl[q])) - Eh[i] * Ek));
+          for (let i = 0; i < zl.length; i++) { for (let k = 0; k < i; k++) zl[i] -= Ch[i][k] * zl[k]; zl[i] /= Ch[i][i]; }
+          const mse = EA2 * sum(kl.map((x, q) => x * x * G.p[q])) - Ek * Ek - sum(zl.map((x) => x * x));
+          for (let i = zl.length - 1; i >= 0; i--) { for (let k = i + 1; k < zl.length; k++) zl[i] -= Ch[k][i] * zl[k]; zl[i] /= Ch[i][i]; }
+          return { mse, m0: Ek, b: zl.map((x, i) => x * scale[i]) };
+        });
       }
     }
     return { out, mean, m0: kap, rows: views.full(T) };
@@ -135,7 +151,7 @@ for (const [k, g] of Object.entries(STATS)) for (const dev of [0, 1]) VIEWS[`${k
 
 /** cells[j][s] = [n0, n1, n2, a0, a1, a2] reported by now; tri[s][d] = pooled claim counts reported at delay d. */
 function draw(world, r, th) {
-  const { J, T, w, g } = world, tri = zeros(T, D), cells = [], mu = [];
+  const { J, T, w, g } = world, tri = zeros(T, D), cells = [], mu = [], muL = [];
   for (let j = 0; j < J; j++) {
     const A = gam(r, world.cvF), B = gam(r, world.cvS), row = [];
     for (let s = 0; s < T; s++) {
@@ -151,8 +167,9 @@ function draw(world, r, th) {
     }
     cells.push(row);
     mu.push(A * B * th[j]);
+    if (LAYER_TREND) muL.push([0, 1, 2].map((l) => A * layerMean(world, j, [B], l)[0]));
   }
-  return { cells, tri, mu };
+  return { cells, tri, mu, muL };
 }
 const gam = (r, cv) => r.gamma(1 / (cv * cv)) * cv * cv; // shape >= 4 in every world
 
@@ -190,6 +207,42 @@ function slope(S, v) {
     if (Math.abs(step) < 1e-9) break;
   }
   return gam;
+}
+
+/**
+ * Layer slopes around the common slope gc, shrunk (S199). One Fisher-scoring step per layer from gc (so a sparse layer
+ * cannot diverge in the iteration): d_l = U_l / H_l; contrast to the common series' step, with its sandwich covariance V
+ * over cells (card-month); moment estimate tau^2 = max(0, (|d|^2 - tr V) / K); d* = tau^2 (tau^2 I + V)^-1 d
+ * (empirical Bayes for near-parallel slopes: Morris 1983; Robert & Saleh 1991). No hand-set number.
+ */
+function layerSlopes(layerS, commonS, v, gc, shrink) {
+  const J = v.length, T = v[0].length, e = Array.from({ length: T }, (_, s) => Math.exp((gc * s) / 12));
+  const score = (S) => {
+    let U = 0, H = 0;
+    const phi = new Array(J * T).fill(0);
+    for (let j = 0; j < J; j++) {
+      let m0 = 0, m1 = 0, a = 0;
+      for (let s = 0; s < T; s++) { m0 += v[j][s] * e[s]; m1 += v[j][s] * e[s] * (s / 12); a += S[j][s]; }
+      if (!(m0 > 0) || !(a > 0)) continue;
+      const tbar = m1 / m0, aj = a / m0;
+      for (let s = 0; s < T; s++) {
+        const m = aj * v[j][s] * e[s], dt = s / 12 - tbar;
+        U += dt * S[j][s]; H += m * dt * dt; phi[j * T + s] = dt * (S[j][s] - m);
+      }
+    }
+    return H > 0 ? { d: U / H, phi: phi.map((x) => x / H) } : null;
+  };
+  const c = score(commonS), per = layerS.map(score), out = layerS.map(() => gc);
+  const ok = per.map((x, l) => (x && c ? l : -1)).filter((l) => l >= 0), K = ok.length;
+  if (!K) return out;
+  const d = ok.map((l) => per[l].d - c.d), psi = ok.map((l) => per[l].phi.map((x, i) => x - c.phi[i]));
+  if (!shrink) { ok.forEach((l, k) => { out[l] = gc + d[k]; }); return out; }
+  const V = psi.map((a) => psi.map((b) => { let t = 0; for (let i = 0; i < a.length; i++) t += a[i] * b[i]; return t; }));
+  const tau2 = Math.max(0, (sum(d.map((x) => x * x)) - sum(V.map((r, k) => r[k]))) / K);
+  if (!(tau2 > 0)) return out;
+  const y = E.solve(V.map((r, a) => r.map((x, b) => x + (a === b ? tau2 : 0))), d);
+  ok.forEach((l, k) => { out[l] = gc + tau2 * y[k]; });
+  return out;
 }
 
 /** Multivariate Buhlmann-Straub: series[k][j][s] per unit v[j][s]. Returns per card means, W and moments. */
@@ -263,22 +316,26 @@ function fit(data, world, p, o, out) {
   const factor = (g, j) => sum(wf[j].map((x, t) => x * Math.exp((g * (T + t)) / 12))) / sum(wf[j]);
   const deflate = (S, expo, g) => S.map((row, j) => row.map((x, s) => (expo[j][s] > 0 ? x / (expo[j][s] * Math.exp((g * s) / 12)) : 0)));
   if (!o.fs) {
-    const common = o.trend === 1 ? slope(series('t'), v) : 0;
-    const g = amounts.map((S) => (o.trend === 2 ? slope(S, v) : common));
+    const common = o.trend === 1 || o.trend >= 3 ? slope(series('t'), v) : 0;
+    const g = o.trend >= 3 ? layerSlopes(amounts, series('t'), v, common, o.trend === 3) : amounts.map((S) => (o.trend === 2 ? slope(S, v) : common));
     if (out) out.g = common;
     const b = blend(amounts.map((S, a) => deflate(S, v, g[a])), v, o.layers === 'matrix');
+    if (out && o.layers !== 'total') out.per = b.map((row, j) => row.map((x, a) => x * factor(g[a], j)));
     return Array.from({ length: J }, (_, j) => sum(b[j].map((x, a) => x * factor(g[a], j))));
   }
   const n = series('n'), gN = o.trend ? slope(n, v) : 0;
   const freq = blend([deflate(n, v, gN)], v, false);
-  const common = o.trend === 1 ? slope(series('t'), n) : 0;
-  const g = amounts.map((S) => (o.trend === 2 ? slope(S, n) : common));
+  const common = o.trend === 1 || o.trend >= 3 ? slope(series('t'), n) : 0;
+  const g = o.trend >= 3 ? layerSlopes(amounts, series('t'), n, common, o.trend === 3) : amounts.map((S) => (o.trend === 2 ? slope(S, n) : common));
   const sev = blend(amounts.map((S, a) => deflate(S, n, g[a])), n, o.layers === 'matrix');
+  if (out && o.layers !== 'total') out.per = sev.map((row, j) => row.map((x, a) => freq[j][0] * factor(gN, j) * x * factor(g[a], j)));
   return Array.from({ length: J }, (_, j) => freq[j][0] * factor(gN, j) * sum(sev[j].map((x, a) => x * factor(g[a], j))));
 }
 
 const FITS = [];
 for (const trend of [0, 1, 2]) for (const fs of [0, 1]) for (const layers of ['total', 'split', 'matrix']) for (const dev of [0, 1]) if (trend < 2 || layers !== 'total') FITS.push({ trend, fs, layers, dev });
+const LAYER_TREND = process.argv.includes('--layer-trend');
+if (LAYER_TREND) for (const trend of [3, 4]) for (const fs of [0, 1]) for (const layers of ['split', 'matrix']) for (const dev of [0, 1]) FITS.push({ trend, fs, layers, dev });
 const idOf = (o) => `${o.trend}${o.fs}${o.layers[0]}${o.dev}`;
 
 // ---------------------------------------------------------------- run one world
@@ -291,6 +348,8 @@ function run(q) {
   const loss = {}, gs = [];
   for (const f of FITS) loss[idOf(f)] = new Array(N);
   const orcSim = new Array(N);
+  const mseL = LAYER_TREND ? [0, 1, 2].map((l) => sum(orc.map((o) => o.out.layer[l].mse)) / J) : null;
+  const lossL = {}; // per layer: mean over draws and cards of the squared error / mean oracle MSE
   const r = E.rng(77 + 13 * J + q.Y + Math.round(1000 * q.gamma));
   for (let d = 0; d < N; d++) {
     const data = draw(world, r, th), p = pattern(data.tri);
@@ -303,11 +362,15 @@ function run(q) {
     for (const f of FITS) {
       const out = {};
       loss[idOf(f)][d] = sq(fit(data, world, p, f, out));
+      if (LAYER_TREND && f.layers !== 'total') {
+        const a = lossL[idOf(f)] || (lossL[idOf(f)] = [0, 0, 0]);
+        for (let l = 0; l < 3; l++) a[l] += sum(out.per.map((row, j) => (row[l] - data.muL[j][l]) ** 2)) / J / mseL[l] / N;
+      }
       if (idOf(f) === '10t1') gs.push(out.g);
     }
   }
   const g = L.meanSE(gs), sd = g.se * Math.sqrt(N);
-  return { q, mse0, ceil, loss, orcSim: L.meanSE(orcSim), ghat: { m: g.m, sd } };
+  return { q, mse0, ceil, loss, lossL, orcSim: L.meanSE(orcSim), ghat: { m: g.m, sd } };
 }
 
 // ---------------------------------------------------------------- design and report
@@ -324,7 +387,7 @@ function main() {
 const draws = L.args({ N: 200 });
 for (const [name, over] of SCEN) for (const J of J_) for (const Y of Y_) worlds.push(Object.assign({}, base, over, { name, J, Y, N: draws.N }));
 
-L.mapWorlds(__filename, worlds, run, draws.jobs, (q) => q.J * q.Y * q.claims).then((res) => report(res));
+L.mapWorlds(__filename, worlds, run, draws.jobs, (q) => q.J * q.Y * q.claims).then((res) => (LAYER_TREND ? reportLayerTrend(res) : report(res)));
 }
 
 function report(res) {
@@ -384,6 +447,44 @@ function report(res) {
     const id = idOf(f), per = res.map((r) => pct(r.loss[id]));
     console.log(id.padEnd(6) + J_.map((J) => med(per.filter((_, i) => res[i].q.J === J)).toFixed(0).padStart(10)).join('') + Math.max(...per).toFixed(0).padStart(10));
   }
+}
+
+function reportLayerTrend(res) {
+  const pct = (a) => 100 * (sum(a) / a.length - 1);
+  const med = (a) => { const b = a.slice().sort((x, y) => x - y), n = b.length; return (b[(n - 1) >> 1] + b[n >> 1]) / 2; };
+  const NAMES = { 0: 'none', 1: 'common', 2: 'per layer', 3: 'shrunk', 4: 'one-step' };
+  const SETS = ['0s0', '0s1', '0m0', '0m1', '1s0', '1s1', '1m0', '1m1']; // fs, layers, dev
+  console.log(`combine-features --layer-trend: draws=${res[0].q.N} per world; loss = % above the oracle's exact MSE`);
+  console.log('\n## Loss (%) with fs on, layers matrix, young months on, by layer trend (trend id x1m1)');
+  console.log('world      J  Y |' + [0, 1, 2, 3, 4].map((t) => NAMES[t].padStart(11)).join('') + ' | shrunk - common (±2SE, neg = better)');
+  for (const r of res) {
+    const g = L.paired(r.loss['31m1'], r.loss['11m1']);
+    console.log(`${r.q.name.padEnd(10)}${String(r.q.J).padStart(2)} ${r.q.Y} |${[0, 1, 2, 3, 4].map((t) => { const x = pct(r.loss[t + '1m1']); return (x > 1e5 ? '>1e5' : x.toFixed(0)).padStart(11); }).join('')} | ${(100 * g.m).toFixed(1)} ± ${(200 * g.se).toFixed(1)}`);
+  }
+  console.log('\n## Pairs (world, fs / layers / dev): shrunk slopes against each rival; better / worse beyond 2 SE, median gain (% of oracle MSE)');
+  for (const rival of [1, 2, 4, 0]) {
+    const line = J_.map((J) => {
+      const g = [];
+      for (const r of res) if (r.q.J === J) for (const id of SETS) g.push(L.paired(r.loss[rival + id], r.loss['3' + id]));
+      const n = g.length;
+      return `J=${J}: better ${(100 * g.filter((x) => x.m > 2 * x.se).length / n).toFixed(0)}%, worse ${(100 * g.filter((x) => x.m < -2 * x.se).length / n).toFixed(0)}%, median ${(100 * med(g.map((x) => x.m))).toFixed(1)}`;
+    });
+    console.log(`vs ${NAMES[rival].padEnd(10)}` + line.join(' | '));
+  }
+  console.log('\n## Median and worst loss (%) over all worlds and fs / layers / dev settings with young months');
+  for (const t of [0, 1, 2, 3, 4]) {
+    const all = (J) => res.filter((r) => r.q.J === J).flatMap((r) => ['0s1', '0m1', '1s1', '1m1'].map((id) => pct(r.loss[t + id])));
+    console.log(NAMES[t].padEnd(10) + J_.map((J) => `J=${J}: median ${med(all(J)).toFixed(0)}, worst ${Math.max(...all(J)).toExponential(1)}`).join(' | '));
+  }
+  console.log('\n## One layer as the target (fs on, matrix, young months on): median loss (%) over worlds with gamma > 0, by J');
+  console.log('layer        J |' + [0, 1, 2, 3, 4].map((t) => NAMES[t].padStart(11)).join(''));
+  const LN = ['bottom 0-2', 'middle 2-8', 'top 8+'];
+  for (let l = 0; l < 3; l++) for (const J of J_) {
+    const rs = res.filter((r) => r.q.J === J && r.q.gamma > 0);
+    console.log(`${LN[l].padEnd(11)}${String(J).padStart(3)} |${[0, 1, 2, 3, 4].map((t) => { const x = med(rs.map((r) => 100 * (r.lossL[t + '1m1'][l] - 1))); return (x > 1e5 ? '>1e5' : x.toFixed(0)).padStart(11); }).join('')}`);
+  }
+  console.log('\n## One layer as the target, J = 80: none / common / shrunk / per layer (%), by world');
+  for (const r of res) if (r.q.J === 80) console.log(`${r.q.name.padEnd(10)}Y=${r.q.Y} | ` + [0, 1, 2].map((l) => `${LN[l]}: ` + [0, 1, 3, 2].map((t) => (100 * (r.lossL[t + '1m1'][l] - 1)).toFixed(0)).join(' / ')).join(' | '));
 }
 
 module.exports = { D, F, THETA, ALPHA, CUTS, makeWorld, pattern, slope, mbs, fit };

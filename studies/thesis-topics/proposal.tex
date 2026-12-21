@@ -501,8 +501,8 @@ each term adds parameters, and their estimation has a price (E8).
   Trend $\times$ development & A market level common to companies, simulated and on public triangles (Finding \F{90}). \\ \rowsep
   Frequency $\times$ severity against layers & Compared as \emph{alternatives} on the Wisconsin data: frequency
     $\times$ severity gained nothing on held-out squared error and was slightly worse than the total (study S123\tg{N}). \\ \rowsep
-  Trend $\times$ layers & Simulated (study S197\tg{N}): a slope fitted per layer lost to one common slope and broke down
-    where the top layer is sparse. \\ \rowsep
+  Trend $\times$ layers & Simulated (studies S197, S199\tg{N}): for the card total one common slope; for a single layer its own
+    slope, except on a sparse top layer. \\ \rowsep
   All at once: trend, frequency $\times$ severity, layers, development & Simulated only (study S197\tg{N}); no result
     proved for the fitted combination. \\
   \bottomrule
@@ -544,8 +544,11 @@ at 80 cards the trend alone took the median loss from 220\% to 145\%, the other 
     trend. Example: lognormal claims with mean 10\,000 and $\sigma = 1.5$, inflation 5\%: the layer up to 10\,000 grows by
     2.4\%, the layer 10\,000--100\,000 by 6.3\% and the layer above by 10.6\%. Claims at a fixed sum
     insured do not grow at all. So estimate a trend per layer, or restate the single claims before cutting them, if they are available.
-    Verify the example. In study S197\tg{N} a slope per layer, each fitted alone, did worse than one common slope;
-    shrinking the layer slopes towards the common one has not been tried.
+    Verify the example. For the card \emph{total} with an unlimited top layer, one common slope is exactly right and beat slopes per
+    layer (studies S197, S199\tg{N}). For pricing \emph{one layer} it is biased: slopes per layer were then best for the
+    bottom and middle layers. On a sparse top layer a slope fitted alone can be useless; shrinking it towards the
+    common slope (empirical Bayes) removes the worst cases but did not beat the better of the two in the median
+    (S199\tg{N}).
   \item \emph{Trend and development.} Calendar month is accident month plus development month, so a constant
     calendar trend, $e^{\gamma(s+a)} = e^{\gamma s}e^{\gamma a}$, cannot be told apart from an accident-month trend together with a
     different pattern. Decide which of the two you model, and do not correct for the same inflation twice.
@@ -712,7 +715,7 @@ Not expected, and not part of the core: take one only if the card data make it m
     vector state (Finding \F{103} covers one shock on one series).
   \item Trend, frequency $\times$ severity, layers and development in one fit (Section~\ref{sec:combine}): simulated
     (study S197\tg{N}), not proved. Open are the trend criterion for the fitted blend and a rule that decides from
-    the data, layer slopes shrunk towards a common one, and worlds with common shocks, covers as well as layers,
+    the data, better shrinkage of layer slopes (one variance per layer), and worlds with common shocks, covers as well as layers,
     or delays that depend on claim size.
   \item Choosing on balanced models (Section~\ref{sec:method}): how much it gains on real or simulated data, and the bound for models
     refitted at each origin, where the derivation gives the number of cards in place of the number of directions.
