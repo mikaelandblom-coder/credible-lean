@@ -1,0 +1,52 @@
+S194: exact price of keeping the volume rule w p under a pooled fitted pattern (Finding 91 (vii) (b)-(d)); CAS paid, 83 companies, 746 cells.
+fitted nu = 0.4375, tau^2 = 0.00567, m = 0.641 (S181/S193)
+
+== Gamma^add, shared part only ==  K' positive definite: yes
+price / MSE_K'(d*)                      min / median / max: 6.21e-5 / 1.02e-4 / 2.21e-3
+price / d*'E d* (pattern's own cost)    min / median / max: 4.17e-2 / 6.03e-2 / 7.33e-2   (S193 bound eps/(1+eps) = 0.247, additive only)
+d*'E d* / MSE_K'(d*)                    min / median / max: 1.07e-3 / 1.68e-3 / 3.74e-2
+identity h'E d* vs price, max rel. gap: 5.0e-11;  T-dim formula vs price, max rel. gap: 5.0e-11
+own-year proportions (volume rule), total variation d* vs d'*: min / median / max: 5.52e-5 / 3.08e-4 / 6.87e-3
+own total weight z: d* vs d'*, max |change|: 3.12e-4
+shape form d'*_kt = (w_kt p_t/nu)(kappa'_k - (G a')_t): max rel. spread of kappa'_k over a company's years 1.4e-14 (exact if ~1e-10)
+own-year shape error max_t |pi'_kt/pi_kt - 1|  min / median / max: 3.16e-4 / 1.67e-3 / 3.66e-2
+  bound spread(G a') W_k/(nu s'_k):              min / median / max: 4.43e-4 / 2.98e-3 / 6.40e-2; holds for all: true
+  first-order bound m^2 v_1 (1/tau^2 + W_k/nu):  min / median / max: 1.45e-2 / 2.26e-2 / 4.45e-1; holds for all: true
+  period totals a' of d'*: min entry -8.81e-5, max |a'|_1 1.0002
+largest three companies (volume share, price/MSE, TV): 13.8% 2.21e-3 6.7e-3; 12.8% 2.11e-3 6.9e-3; 12.2% 7.86e-4 4.6e-3
+smallest three companies (volume share, price/MSE, TV): 0.005% 7.00e-5 1.0e-4; 0.009% 7.06e-5 1.8e-4; 0.009% 7.02e-5 1.4e-4
+
+== Gamma^add, shared + Hadamard parts ==  K' positive definite: yes
+price / MSE_K'(d*)                      min / median / max: 6.22e-5 / 1.02e-4 / 2.21e-3
+price / d*'E d* (pattern's own cost)    min / median / max: 4.14e-2 / 6.02e-2 / 7.24e-2   (S193 bound eps/(1+eps) = 0.247, additive only)
+d*'E d* / MSE_K'(d*)                    min / median / max: 1.07e-3 / 1.69e-3 / 3.79e-2
+identity h'E d* vs price, max rel. gap: 8.5e-11
+own-year proportions (volume rule), total variation d* vs d'*: min / median / max: 5.66e-5 / 3.30e-4 / 6.98e-3
+own total weight z: d* vs d'*, max |change|: 3.37e-4
+largest three companies (volume share, price/MSE, TV): 13.8% 2.21e-3 6.8e-3; 12.8% 2.12e-3 7.0e-3; 12.2% 7.89e-4 4.7e-3
+smallest three companies (volume share, price/MSE, TV): 0.005% 7.00e-5 1.0e-4; 0.009% 7.06e-5 1.9e-4; 0.009% 7.03e-5 1.4e-4
+
+== Gamma^CL, shared part only ==  K' positive definite: yes
+price / MSE_K'(d*)                      min / median / max: 1.01e-3 / 1.54e-3 / 3.25e-2
+price / d*'E d* (pattern's own cost)    min / median / max: 1.64e-1 / 3.01e-1 / 6.40e-1   (S193 bound eps/(1+eps) = 0.247, additive only)
+d*'E d* / MSE_K'(d*)                    min / median / max: 3.39e-3 / 5.34e-3 / 9.28e-2
+identity h'E d* vs price, max rel. gap: 3.1e-12;  T-dim formula vs price, max rel. gap: 3.1e-12
+own-year proportions (volume rule), total variation d* vs d'*: min / median / max: 2.81e-5 / 1.10e-3 / 1.95e-2
+own total weight z: d* vs d'*, max |change|: 9.45e-4
+shape form d'*_kt = (w_kt p_t/nu)(kappa'_k - (G a')_t): max rel. spread of kappa'_k over a company's years 1.8e-14 (exact if ~1e-10)
+own-year shape error max_t |pi'_kt/pi_kt - 1|  min / median / max: 8.34e-5 / 1.74e-2 / 3.75e-1
+  bound spread(G a') W_k/(nu s'_k):              min / median / max: 1.60e-4 / 2.02e-2 / 4.12e-1; holds for all: true
+  first-order bound m^2 v_1 (1/tau^2 + W_k/nu):  min / median / max: 1.45e-2 / 2.26e-2 / 4.45e-1; holds for all: true
+  period totals a' of d'*: min entry -7.69e-2, max |a'|_1 1.1992
+largest three companies (volume share, price/MSE, TV): 13.8% 2.96e-2 1.8e-2; 12.8% 2.70e-2 1.9e-2; 12.2% 3.25e-2 9.2e-3
+smallest three companies (volume share, price/MSE, TV): 0.005% 1.02e-3 2.8e-5; 0.009% 1.03e-3 1.1e-4; 0.009% 1.03e-3 5.9e-5
+
+== Gamma^CL, shared + Hadamard parts ==  K' positive definite: yes
+price / MSE_K'(d*)                      min / median / max: 1.01e-3 / 1.54e-3 / 3.25e-2
+price / d*'E d* (pattern's own cost)    min / median / max: 1.62e-1 / 3.00e-1 / 6.32e-1   (S193 bound eps/(1+eps) = 0.247, additive only)
+d*'E d* / MSE_K'(d*)                    min / median / max: 3.39e-3 / 5.36e-3 / 9.39e-2
+identity h'E d* vs price, max rel. gap: 2.9e-12
+own-year proportions (volume rule), total variation d* vs d'*: min / median / max: 3.00e-5 / 1.11e-3 / 1.98e-2
+own total weight z: d* vs d'*, max |change|: 9.21e-4
+largest three companies (volume share, price/MSE, TV): 13.8% 2.97e-2 1.9e-2; 12.8% 2.70e-2 1.9e-2; 12.2% 3.25e-2 9.3e-3
+smallest three companies (volume share, price/MSE, TV): 0.005% 1.02e-3 3.0e-5; 0.009% 1.03e-3 1.2e-4; 0.009% 1.03e-3 6.2e-5
