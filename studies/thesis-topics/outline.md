@@ -10,4 +10,6 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
-- None open (catch-up 2026-12-21: Finding 124 (E2, checks table, open problem, result to review); Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).
+- Earlier catch-ups, none open (catch-up 2026-12-21: Finding 124 (E2, checks table, open problem, result to review); Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).
+- Readability (review 2026-12-21; not done): E6, E10, A3 and A7 read as research logs. Shorten each to idea, what is known in three
+  or four sentences, and question; move study-by-study numbers to the handbook or paper if they are not already there.

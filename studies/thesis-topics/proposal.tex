@@ -37,9 +37,9 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,124}
+\deftags{P}{14,17,21,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,124}
 \deftags{D}{23,88,94}
-\deftags{N}{35,41,83,84,85,86,87}
+\deftags{N}{35,41,83,84,85,86,87,90}
 \makeatother
 % \tocheck{items}: the D or N claims of a topic, kept out of its re-derive list.
 \newcommand{\tocheck}[1]{{\small\textit{To prove or check} (tagged D or N: not for re-derivation).
@@ -112,6 +112,24 @@ or check'' list for its topic.
 the data and your interests suggest. The formulation itself is part of the work: review it, and
 propose changes where the models, the questions or the scope can be better. The repository behind it is still developing. When the thesis starts, its state will be
 frozen as a release, and the thesis will cite that release.
+
+\textbf{How to read this.} It is a menu, not a syllabus: nobody is expected to use all of it.
+\begin{itemize}\setlength{\itemsep}{1pt}
+  \item \emph{First reading:} Sections~2--\ref{sec:assumptions}, then only the \textit{Idea} and
+    \textit{Data question} of each extension. Return to the details of the ones the data call for.
+  \item \emph{A sufficient thesis:} the data checks, a base model for the total per card (E1--E3, with a trend, E11,
+    or a season, E4, where the data show one), \emph{one} of frequency $\times$ severity (E6),
+    layers and covers (A7) or development (E10), and the comparison of Section~\ref{sec:method}.
+    Section~\ref{sec:combine} says how to combine topics and what is not known about doing so.
+  \item \emph{Optional:} Sections~\ref{sec:other}--\ref{sec:review}. They are dense, and are for looking things up.
+  \item \emph{Words.} The \emph{blend} is $z_j\hmu_j + (1 - z_j)\hmu$; the \emph{best predictor} (BLUP) is the best
+    linear unbiased predictor from all the data; a \emph{plug-in} uses estimated covariances; the
+    \emph{price} of a choice is the mean squared error it adds; \emph{split} means one credibility factor per
+    part (layer, or frequency and severity), \emph{unsplit} one factor on the total; a \emph{pattern} is the share of the
+    final amount seen after each development month; Henderson~III and MINQUE are two moment methods for variance components.
+  \item \emph{Labels.} E and A are the topics below, Result and Finding numbers refer to the handbook, and
+    S-numbers are simulation studies in the repository. None is needed to follow the ideas.
+\end{itemize}
 
 \section{The starting point: credibility for correlated cohorts (2023)}
 
@@ -209,8 +227,10 @@ too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
   \midrule
   All cohorts observed in all periods & Cards observed for fewer than all months, and their share of the volume & E1 \\ \rowsep
   Correlation between cohorts falls with volume & Pair covariances of monthly ratios ($\hat C_{ij}$, Result \hb{res:shock_est}) against $1/\sqrt{\bar w_i\bar w_j}$: proportional is the 2023 model, flat is a shock & E2 \\ \rowsep
-  The target is a cohort's level & The price is for next year's claims, so the target changes anyway & E3, the base of E4--E9 \\ \rowsep
+  The target is a cohort's level & The price is for next year's claims, so the target changes anyway & E3, the base of E4--E11 \\ \rowsep
   One portfolio level in all years & Volume-weighted mean residual by year; the mean cross-product of different cards' residuals in the same year (a common year effect) against $\hat\tau^2$ & E2: a mean per year \\ \rowsep
+  Levels do not drift & Slope of the portfolio's yearly rate, for frequency and severity apart and per layer; the spread of the cards' own slopes against its noise (Result \hb{res:lineResid}) & E11 \\ \rowsep
+  Every period is fully developed & Paid to date by development month: the share of the final amount still missing in the newest months & drop them, or E10 \\ \rowsep
   One level per cohort and period & Volume-weighted mean ratio by calendar month; each card's share of its volume by month (if the shares differ, whole years do not remove the season) & E4 \\ \rowsep
   Periods are independent & Cross-products of two cards' year-on-year differences at lags $h \ge 1$ (Result \hb{res:factor_est}), against a baseline with the months permuted; the pandemic months apart & E5; A4, A5 \\ \rowsep
   One ratio per cohort & Correlation of a card's monthly frequency and severity residuals (claim-count weighted); the two components' $\hat z_j$ & E6 \\ \rowsep
@@ -231,7 +251,7 @@ the same cards, the pooled $\hat\rho$ is forced near $-1/(J - 1)$ whatever the s
 (Finding \F{64}): look for correlation by country or by lag, not in the pooled value.
 
 Each model below is a \emph{suggestion}: change it if the data or the literature call for
-something else. E3 is the common base of E4--E9. Whatever the choice, it needs the method of
+something else. E3 is the common base of E4--E11. Whatever the choice, it needs the method of
 Section~\ref{sec:method}.
 
 \section{The extensions}\label{sec:extensions}
@@ -349,7 +369,7 @@ is it a few bad cards among many good ones, where the totals can be a few percen
 (Finding \F{72})? Open: how large the loss can be for a non-conjugate mixing law, with a frequency
 that is fitted, not known.}
 {Results \hb{res:vector}, \hb{res:freqsev_joint}, \hb{res:prodBias}, \hb{res:vecSpread},
-\hb{res:splitTotals}, \hb{res:splitMiss}, \hb{res:splitLoss}, \hb{res:splitZM}}{medium}
+\hb{res:purePremiumMse}, \hb{res:splitTotals}, \hb{res:splitMiss}, \hb{res:splitLoss}, \hb{res:splitZM}}{medium}
 
 \ext{E7. A known demand index}
 {If a public series (passenger statistics) tracks demand, use it as a covariate with a
@@ -418,10 +438,6 @@ $\cov(\mu_i, \mu_j) = \sigma_a^2[c(i) = c(j)] + \tau^2\delta_{ij}$; noise as in 
 {Do cards of one country resemble each other beyond their own experience?}
 {Results \hb{res:phi}--\hb{res:est_groups}}{medium}
 
-\medskip
-\textit{Other directions in the handbook, not needed for the card data:} when to merge cohorts and how to choose them (Results \hb{res:merge},
-\hb{res:pool_intervals}, \hb{res:blend_intervals}), and balance (Results \hb{res:balance}--\hb{res:commonShift}).
-
 \ext{E10. Development months: estimate the pattern as part of the pricing}
 {A claim is seen at every development month, so a card's recent months are immature: their paid
 amounts are the part of the ultimate that has developed. Pricing from developed months only
@@ -485,6 +501,85 @@ W\"uthrich (2008), H\"urlimann (2009), Mack (1993, 2000)}{large}
    fits and its break-even number of cards, and the noise read across development months
    (Findings \F{83}, \F{84}, \F{85}--\F{87}, Result \hb{res:sliceNoise}): exact computation and simulation, no proof; only the slice
    estimators' unbiasedness for a known pattern is proved (Finding \F[P]{83}, Result \hb{res:sliceEstimation}).}
+
+\ext{E11. Trends}
+{Claims inflation, changing claim frequency and growing cards move the level over time. The price is for next
+year, so a trend left out biases it, and a trend common to the cards looks like correlation between them.}
+{Three steps, simplest first. (i) One trend common to all cards: restate every year to the target year,
+$\tilde X_{jt} = (1+g)^{T+1-t}X_{jt}$, then run the recipe. (ii) The same with $g$ estimated, apart for
+frequency and severity if their trends differ. (iii) A line per card, $\mu_{jt} = \alpha_j + \beta_j(t - \bar t)$, with
+$(\alpha_j, \beta_j)$ random: Hachemeister's model, and E7 with time in place of demand.}
+{\item With a known $g$, and noise that grows with the level, $\tilde K = (1+g)^{2(T+1)}K$: no weight
+   and no $z_j$ changes, only the premium's level.
+ \item With an estimated $\hat g \ne g$ the relativities between cards do move (Finding \F{21}): find a small example.
+ \item For a line per card: the credibility matrix, and the best forecast of next year's level
+   from the same fit.
+ \item The moment estimators of the covariance of $(\alpha_j, \beta_j)$ from the residuals of the cards' lines.}
+{Is there a trend, is it in frequency or in severity, and do the cards' slopes differ by more than
+their noise? With few years, does a fitted trend predict better than none? In simulated ultimates with a market level common to
+all companies, a drifting level gained where the market drifted and lost where it turned, and a fitted linear
+trend gained where the trend went on but lost up to 84\% where it did not (Finding \F{90}, study S139): a fitted trend is a bet that it continues.}
+{Results \hb{res:trend}, \hb{res:vector}, \hb{res:vecForecast}, \hb{res:lineResid}, \hb{res:vecSpread}; Hachemeister (1975)}{small for (i)--(ii), medium for (iii)}
+\tocheck{\item The error that estimating $g$ adds to the premium, and what the common shocks of E2 do to it: not
+   worked out in the repository.}
+
+\medskip
+\textit{Other directions in the handbook, not needed for the card data:} when to merge cohorts and how to choose them (Results \hb{res:merge},
+\hb{res:pool_intervals}, \hb{res:blend_intervals}), and balance (Results \hb{res:balance}--\hb{res:commonShift}).
+
+\section{Combining extensions}\label{sec:combine}
+
+The card data will probably break several assumptions at once. The theory allows
+any combination that can be written as one covariance matrix: index the data by card, month and
+cover or layer, add the covariance terms (level, shock, factor, noise), and E3 gives the best
+predictor for the sum, whatever the terms, as long as the sum is positive definite. What does not follow is that a \emph{fitted} combination predicts better:
+each term adds parameters, and their estimation has a price (E8).
+
+\textbf{What has been examined} is pairs, not the whole:
+\begin{center}\small
+\begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{11.2cm}}
+  \toprule
+  \textbf{Combination} & \textbf{Status} \\
+  \midrule
+  Frequency $\times$ severity with shocks and a factor & Joint $K$ and best predictor for each component (Result
+    \hb{res:freqsev_joint}); the bias of their product is exact (Result \hb{res:prodBias}). \\ \rowsep
+  Layers and covers $\times$ development & Moment estimators for a known pattern (Result \hb{res:sliceEstimation}); split
+    against joint numerically (Finding \F{83}). One portfolio with accident months as the cohorts, not several cards. \\ \rowsep
+  Factor, shock and season $\times$ development & Best predictor on chain-ladder ultimates (Result \hb{res:ultCurrent});
+    with two years of data the fitted version can lose to a simpler one (study S140\tg{N}). \\ \rowsep
+  Trend $\times$ development & A market level common to companies, simulated and on public triangles (Finding \F{90}). \\ \rowsep
+  Frequency $\times$ severity against layers & Compared as \emph{alternatives} on the Wisconsin data: frequency
+    $\times$ severity gained nothing on held-out squared error and was slightly worse than the total (study S123\tg{N}). \\ \rowsep
+  Trend $\times$ layers & Not examined. \\ \rowsep
+  All at once: trend, frequency $\times$ severity, layers, development & Not examined: no result, no simulation. \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Where the parts interact.} Four things to think through before adding topics together:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+  \item \emph{Trend and layers.} With fixed layer bounds, one claims inflation gives every layer its own
+    trend. Example: lognormal claims with mean 10\,000 and $\sigma = 1.5$, inflation 5\%: the layer up to 10\,000 grows by
+    2.4\%, the layer 10\,000--100\,000 by 6.3\% and the layer above by 10.6\%. Claims at a fixed sum
+    insured do not grow at all. So estimate a trend per layer, or restate the single claims before cutting them, if they are available.
+    Verify the example.
+  \item \emph{Trend and development.} Calendar month is accident month plus development month, so a constant
+    calendar trend, $e^{\gamma(s+a)} = e^{\gamma s}e^{\gamma a}$, cannot be told apart from an accident-month trend together with a
+    different pattern. Decide which of the two you model, and do not correct for the same inflation twice.
+  \item \emph{Frequency $\times$ severity and layers} are two ways to split the same total. Use one of them, or
+    frequency times a severity per layer. A product of two predictions is not linear in the data, so
+    E3 covers each factor, not the product: that needs Results \hb{res:prodBias} and \hb{res:purePremiumMse}.
+    Counts and amounts also develop at different speeds, so each needs its own pattern.
+  \item \emph{The number of parameters.} Three covers by three layers already give a $9 \times 9$ level covariance with 45
+    entries, estimated from the spread between cards. The break-even of A7, $J - 1 > (P + 1)q/\beta$ with
+    $P = 9$, says whether the number of cards can carry that; if not, use fewer parts or one factor per part.
+\end{enumerate}
+
+\textbf{A way to work.} Start with the total per card on developed months and add one topic at a time, in the order the
+data checks suggest. Before each step, simulate a world with that feature, at the size of the card data, and see whether the fitted richer model
+beats the simpler one there; then compare them on the data (Section~\ref{sec:method}). Stop when a step no
+longer pays. Finding out \emph{how many} of these features a portfolio of this size can support is a thesis question in itself,
+and one the repository has not answered.
 
 \section{Other approaches worth considering}\label{sec:other}
 
@@ -673,6 +768,8 @@ Not expected, and not part of the core: take one only if the card data make it m
     from the null, and soft membership as the remedy.
   \item The persistent factor (E5, A4) with several cohorts: the sign of the weights and a Kalman form for a
     vector state (Finding \F{103} covers one shock on one series).
+  \item Trend, frequency $\times$ severity, layers and development in one fit (Section~\ref{sec:combine}): which
+    features are worth fitting together at a given number of cards and years.
   \item Fitting a correlation when there is none: second order and unequal volumes (E8, Finding \F{57}).
   \item The estimation error of a fitted correlation in the variance of a total, and why the
     fitted correlation understated the crop totals' realized variance (A8, Finding \F{67}).
