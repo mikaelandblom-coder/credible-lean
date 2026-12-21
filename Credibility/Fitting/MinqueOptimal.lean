@@ -10,7 +10,7 @@ fit (Finding 110). Here: the fit that minimizes it when the cells' **fourth cumu
 (e.g. normal data). Then `2E[AB] = 0` (Finding 109) and `Cov(θ̂) = [2 tr(𝒬ₗK𝒬ₘK)]`
 (`Cumulants.invQuadCov_gaussian`), so only `g₃` is left.
 
-* `residK K X`: the residual maker `R = K⁻¹ − K⁻¹X(XᵀK⁻¹X)⁻¹XᵀK⁻¹`; MINQUE at the true `K` uses
+* `residK K X` (`Core/Blup.lean`): the residual maker `R = K⁻¹ − K⁻¹X(XᵀK⁻¹X)⁻¹XᵀK⁻¹`; MINQUE at the true `K` uses
   the forms `RVₖR`.
 * `trace_mul_residK_eq`: for an invariant symmetric `Δ` (`ΔX = 0`),
   `tr(ΔK(RVR)K) = ⟨Δ, V⟩`: in the `K`-inner product `tr(AKBK)` the forms `RVR` see an invariant
@@ -37,10 +37,6 @@ namespace Core
 
 variable {n q L : Type*} [Fintype n] [Fintype q] [DecidableEq n] [DecidableEq q]
   [Fintype L] [DecidableEq L]
-
-/-- The **residual maker at `K`**: `R = K⁻¹ − K⁻¹X(XᵀK⁻¹X)⁻¹XᵀK⁻¹` (MINQUE's forms are `RVₖR`). -/
-noncomputable def residK (K : Matrix n n ℝ) (X : Matrix n q ℝ) : Matrix n n ℝ :=
-  K⁻¹ - K⁻¹ * X * (Xᵀ * K⁻¹ * X)⁻¹ * Xᵀ * K⁻¹
 
 /-- `RK` fixes every matrix with `XᵀΔ = 0`. -/
 lemma residK_mul_mul_eq {K : Matrix n n ℝ} (hK : IsUnit K.det) (X : Matrix n q ℝ)
@@ -196,24 +192,6 @@ theorem minque_g3_min {K : Matrix n n ℝ} (hK : K.PosDef) (X : Matrix n q ℝ)
     (minque_loewner_min hK X V hEs hEX hMs hMX c hM hH)
   simp only [Matrix.sub_apply, mul_sub, Finset.sum_sub_distrib] at this
   linarith
-
-/-- `RX = 0`. -/
-lemma residK_mul_X {K : Matrix n n ℝ} (X : Matrix n q ℝ) (hW : IsUnit (Xᵀ * K⁻¹ * X).det) :
-    residK K X * X = 0 := by
-  rw [residK, Matrix.sub_mul]
-  have : K⁻¹ * X * (Xᵀ * K⁻¹ * X)⁻¹ * Xᵀ * K⁻¹ * X
-      = K⁻¹ * X * ((Xᵀ * K⁻¹ * X)⁻¹ * (Xᵀ * K⁻¹ * X)) := by simp only [Matrix.mul_assoc]
-  rw [this, nonsing_inv_mul _ hW, Matrix.mul_one, sub_self]
-
-/-- `R` is symmetric when `K` is. -/
-lemma residK_transpose {K : Matrix n n ℝ} (hKs : Kᵀ = K) (X : Matrix n q ℝ) :
-    (residK K X)ᵀ = residK K X := by
-  have hKi : (K⁻¹)ᵀ = K⁻¹ := by rw [Matrix.transpose_nonsing_inv, hKs]
-  have hW : ((Xᵀ * (K⁻¹ * X))⁻¹)ᵀ = (Xᵀ * (K⁻¹ * X))⁻¹ := by
-    rw [Matrix.transpose_nonsing_inv, Matrix.transpose_mul, Matrix.transpose_mul, hKi,
-      Matrix.transpose_transpose, Matrix.mul_assoc]
-  rw [residK, Matrix.transpose_sub, hKi]
-  simp only [Matrix.transpose_mul, hKi, hW, Matrix.transpose_transpose, Matrix.mul_assoc]
 
 /-- **MINQUE at the true `K` minimizes the first-order variance term among all invariant
 unbiased quadratic fits** (zero fourth cumulants): `𝓜 = hendersonEst (RVₖR)`, the estimator

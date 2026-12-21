@@ -11,7 +11,8 @@ Its price is the Core identity `Core.isGreatest_predMse_sub_blup_add_sandwich`; 
 the weights: the best weights keep the form "volume times (company constant − period tilt)", with
 one tilt `δ` shared by every company (`blup_pooledPattern`). So the pattern cannot break the
 volume rule `w p`, only multiply it, period by period. Cells need not form a full grid (a
-triangle is fine). Second moments are given numbers; nothing distributional.
+triangle is fine). With a mean per period instead of one common mean, the term does not move the
+weights at all (`blup_add_perMat`, Finding 124). Second moments are given numbers; nothing distributional.
 -/
 
 open Matrix
@@ -35,6 +36,29 @@ omit [Fintype n] [DecidableEq n] in
 /-- `(Aδ)_i = δ_{per i}`. -/
 theorem perMat_mulVec (per : n → m) (u : m → ℝ) (i : n) : (perMat per *ᵥ u) i = u (per i) := by
   simp [perMat, mulVec, dotProduct]
+
+omit [Fintype n] [DecidableEq n] in
+/-- With every period observed, a mean per period is a design of full column rank. -/
+theorem perMat_mulVec_injective {per : n → m} (hper : Function.Surjective per) :
+    Function.Injective (perMat per).mulVec := fun x y h => funext fun s => by
+  obtain ⟨i, rfl⟩ := hper s
+  simpa only [perMat_mulVec] using congrFun h i
+
+/-- **A mean per period makes any shared period term harmless to the weights** (Finding 124):
+with one mean per (observed) period, a term `perMat·G·perMatᵀ` common to the cells of a period (a
+common accident-year effect, a market cycle; any `G` with `K' ≻ 0`, autocorrelated or not) leaves
+the best predictor unchanged, whatever `K` and the cells, and raises its error by `x₀ᵀGx₀`. The
+target mean `x₀ᵀβ` is a combination of the observed periods' means. -/
+theorem blup_add_perMat {per : n → m} (hper : Function.Surjective per) {K : Matrix n n ℝ}
+    (hK : K.PosDef) {G : Matrix m m ℝ} (hK' : (K + perMat per * G * (perMat per)ᵀ).PosDef)
+    (ℓ : n → ℝ) (v : ℝ) (x₀ : m → ℝ) :
+    Core.blup (K + perMat per * G * (perMat per)ᵀ) (perMat per) ℓ x₀
+        = Core.blup K (perMat per) ℓ x₀ ∧
+      Core.predMse (K + perMat per * G * (perMat per)ᵀ) ℓ v
+          (Core.blup (K + perMat per * G * (perMat per)ᵀ) (perMat per) ℓ x₀)
+        = Core.predMse K ℓ v (Core.blup K (perMat per) ℓ x₀) + x₀ ⬝ᵥ (G *ᵥ x₀) :=
+  ⟨Core.blup_add_of_mem_range hK (perMat_mulVec_injective hper) hK' ℓ x₀,
+    Core.predMse_blup_add_of_mem_range hK (perMat_mulVec_injective hper) hK' ℓ v x₀⟩
 
 /-- **A pooled pattern only tilts the volume rule** (Finding 91 (vii), Lean target (2)): with
 Bühlmann–Straub blocks, a target whose covariance with the cells is constant on each company's

@@ -702,6 +702,15 @@ theorem blup_add_of_mem_range {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n
     mulVec_add, ← mulVec_blup hK X ℓ x₀]
   abel
 
+/-- **…and raises its error by `x₀ᵀG₀x₀`**, the target's own exposure to the term, which no
+unbiased weighting removes (`Xᵀd = x₀` fixes the totals). -/
+theorem predMse_blup_add_of_mem_range {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) {G₀ : Matrix q q ℝ} (hK' : (K + X * G₀ * Xᵀ).PosDef)
+    (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) :
+    predMse (K + X * G₀ * Xᵀ) ℓ v (blup (K + X * G₀ * Xᵀ) X ℓ x₀)
+      = predMse K ℓ v (blup K X ℓ x₀) + x₀ ⬝ᵥ (G₀ *ᵥ x₀) := by
+  rw [blup_add_of_mem_range hK hX hK', predMse_add_sandwich, transpose_mulVec_blup hK hX]
+
 omit [Fintype n] [DecidableEq n] [DecidableEq q] in
 /-- `c·(Xγ)(Xγ)ᵀ = X(c·γγᵀ)Xᵀ`. -/
 theorem smul_vecMulVec_mulVec_eq (X : Matrix n q ℝ) (γ : q → ℝ) (c : ℝ) :
@@ -890,94 +899,248 @@ section SharedPrice
 
 variable {m : Type*} [Fintype m] [DecidableEq m]
 
-/-- **The price of ignoring a shared term** (Finding 91 (vii)): for `K` and `K' = K + AGAᵀ` both
-positive definite (no sign condition on `G`), `A` of full column rank and a design in its range
-(`X = AB`), the best weights `d*` for `K`, used where `K'` holds, lose against the best weights
-for `K'` exactly
+/-- The **residual maker at `K`**: `R = K⁻¹ − K⁻¹X(XᵀK⁻¹X)⁻¹XᵀK⁻¹`. The price of a shared term
+sees the cells through `AᵀRA`; MINQUE's forms are `RVₖR`. -/
+noncomputable def residK (K : Matrix n n ℝ) (X : Matrix n q ℝ) : Matrix n n ℝ :=
+  K⁻¹ - K⁻¹ * X * (Xᵀ * K⁻¹ * X)⁻¹ * Xᵀ * K⁻¹
 
-  `max over Bᵀα = 0 of 2αᵀGa* - αᵀ(G + (AᵀK⁻¹A)⁻¹)α`,   `a* = Aᵀd*`:
+/-- `RX = 0`. -/
+lemma residK_mul_X {K : Matrix n n ℝ} (X : Matrix n q ℝ) (hW : IsUnit (Xᵀ * K⁻¹ * X).det) :
+    residK K X * X = 0 := by
+  rw [residK, Matrix.sub_mul]
+  have : K⁻¹ * X * (Xᵀ * K⁻¹ * X)⁻¹ * Xᵀ * K⁻¹ * X
+      = K⁻¹ * X * ((Xᵀ * K⁻¹ * X)⁻¹ * (Xᵀ * K⁻¹ * X)) := by simp only [Matrix.mul_assoc]
+  rw [this, nonsing_inv_mul _ hW, Matrix.mul_one, sub_self]
 
-a problem in the dimension of `A`'s columns (e.g. the periods), not of the cells. The maximum is
-attained at the totals `Aᵀ(d* - d'*)` of the change of weights. With `G = BG₀Bᵀ` (the range of
-the design) `Gα = 0` on the constraint and the price is `0` (`blup_add_of_mem_range`). -/
+/-- `R` is symmetric when `K` is. -/
+lemma residK_transpose {K : Matrix n n ℝ} (hKs : Kᵀ = K) (X : Matrix n q ℝ) :
+    (residK K X)ᵀ = residK K X := by
+  have hKi : (K⁻¹)ᵀ = K⁻¹ := by rw [Matrix.transpose_nonsing_inv, hKs]
+  have hW : ((Xᵀ * (K⁻¹ * X))⁻¹)ᵀ = (Xᵀ * (K⁻¹ * X))⁻¹ := by
+    rw [Matrix.transpose_nonsing_inv, Matrix.transpose_mul, Matrix.transpose_mul, hKi,
+      Matrix.transpose_transpose, Matrix.mul_assoc]
+  rw [residK, Matrix.transpose_sub, hKi]
+  simp only [Matrix.transpose_mul, hKi, hW, Matrix.transpose_transpose, Matrix.mul_assoc]
+
+/-- `R` maps every `y` to a step the design does not see: `XᵀRy = 0`. -/
+theorem transpose_mulVec_residK {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (y : n → ℝ) : Xᵀ *ᵥ (residK K X *ᵥ y) = 0 := by
+  have hKs : Kᵀ = K := by rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.isHermitian
+  rw [mulVec_mulVec, ← residK_transpose hKs, ← transpose_mul,
+    residK_mul_X X (isUnit_iff_ne_zero.2 (info_posDef hK hX).det_pos.ne'), transpose_zero,
+    zero_mulVec]
+
+/-- `KRy = y - Xc`: `R` solves `Ke = y` up to the design. -/
+theorem mulVec_residK {K : Matrix n n ℝ} (hK : K.PosDef) (X : Matrix n q ℝ) (y : n → ℝ) :
+    K *ᵥ (residK K X *ᵥ y) = y - X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ y))) := by
+  have hKi := mul_nonsing_inv K (isUnit_iff_ne_zero.2 hK.det_pos.ne')
+  rw [mulVec_mulVec, residK, Matrix.mul_sub, sub_mulVec]
+  simp only [mulVec_mulVec, ← Matrix.mul_assoc, hKi, Matrix.one_mul, one_mulVec]
+
+/-- **The steps the design does not see**: if `Xᵀh = 0` and `Kh = y + Xc`, then `h = Ry`. -/
+theorem eq_residK_mulVec {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) {h y : n → ℝ} {c : q → ℝ} (hh : Xᵀ *ᵥ h = 0)
+    (hKh : K *ᵥ h = y + X *ᵥ c) : h = residK K X *ᵥ y := by
+  -- the difference `f` has `Xᵀf = 0` and `Kf` in the range of `X`, so `fᵀKf = 0`
+  set f := h - residK K X *ᵥ y with hf
+  have hXf : Xᵀ *ᵥ f = 0 := by rw [hf, mulVec_sub, hh, transpose_mulVec_residK hK hX, sub_zero]
+  have hKf : K *ᵥ f = X *ᵥ (c + (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ y))) := by
+    rw [hf, mulVec_sub, hKh, mulVec_residK hK, mulVec_add]; abel
+  have h0 : f ⬝ᵥ (K *ᵥ f) = 0 := by
+    rw [hKf, dotProduct_mulVec_eq_transpose_mulVec, hXf, zero_dotProduct]
+  by_contra hne
+  have := hK.dotProduct_mulVec_pos (x := f) (sub_ne_zero.2 hne)
+  rw [star_trivial, h0] at this
+  exact lt_irrefl _ this
+
+omit [DecidableEq m] in
+/-- **The price of ignoring a shared term: any design, any columns, a target that may load the
+term** (Findings 91 (vii), 124). The cells and the target share a term: `K' = K + AGAᵀ`,
+`Cov(x, Y) = ℓ + AGg` with `g` the target's own loading (`g = 0`: the target does not load it), and
+any `Var Y`, e.g. `v + gᵀGg` (it cancels). `K, K' ≻ 0`, `X` of full column rank; **no condition on
+`A` or `G`** (a column without cells is allowed, and `A` may overlap with the design). The best
+weights `d*` for `(K, ℓ)`, used where `(K', ℓ + AGg)` holds, lose against the best weights there
+exactly
+
+  `max over β of 2αᵀG(Aᵀd* - g) - αᵀGα - βᵀα`,   `α = (AᵀRA)β`,
+
+`R = residK K X`: a problem in the number of columns of `A`. When `AᵀRA` is invertible `β` is
+`(AᵀRA)⁻¹α` and `α` is free (`isGreatest_predMse_sub_blup_add_sandwich_fromCols`); when the design
+lies in the range of `A` it is `(AᵀK⁻¹A)⁻¹α` on `Bᵀα = 0`
+(`isGreatest_predMse_sub_blup_add_sandwich`). -/
+theorem isGreatest_predMse_sub_blup_add_sandwich_residK {K : Matrix n n ℝ} (hK : K.PosDef)
+    (A : Matrix n m ℝ) {G : Matrix m m ℝ} (hK' : (K + A * G * Aᵀ).PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) (g : m → ℝ) :
+    IsGreatest {y | ∃ α β : m → ℝ, α = (Aᵀ * residK K X * A) *ᵥ β ∧
+        y = 2 * (α ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ blup K X ℓ x₀ - g))) - α ⬝ᵥ (G *ᵥ α) - β ⬝ᵥ α}
+      (predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v (blup K X ℓ x₀)
+        - predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v
+            (blup (K + A * G * Aᵀ) X (ℓ + A *ᵥ (G *ᵥ g)) x₀)) := by
+  set K' := K + A * G * Aᵀ with hK'def
+  set ℓ' := ℓ + A *ᵥ (G *ᵥ g) with hℓ'
+  set d := blup K X ℓ x₀
+  have hK'v : ∀ e, K' *ᵥ e = K *ᵥ e + A *ᵥ (G *ᵥ (Aᵀ *ᵥ e)) := fun e => by
+    rw [hK'def, add_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
+  -- the gain of the step `e = RAβ` away from `d`, whose totals are `α = (AᵀRA)β`
+  have step : ∀ β : m → ℝ, predMse K' ℓ' v d - predMse K' ℓ' v (d - residK K X *ᵥ (A *ᵥ β))
+      = 2 * (((Aᵀ * residK K X * A) *ᵥ β) ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ d - g)))
+        - ((Aᵀ * residK K X * A) *ᵥ β) ⬝ᵥ (G *ᵥ ((Aᵀ * residK K X * A) *ᵥ β))
+        - β ⬝ᵥ ((Aᵀ * residK K X * A) *ᵥ β) := by
+    intro β
+    set e := residK K X *ᵥ (A *ᵥ β) with he
+    have hXe : Xᵀ *ᵥ e = 0 := transpose_mulVec_residK hK hX _
+    have hAe : (Aᵀ * residK K X * A) *ᵥ β = Aᵀ *ᵥ e := by
+      rw [he, ← mulVec_mulVec, ← mulVec_mulVec]
+    have h1 : K' *ᵥ d - ℓ' = X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)))
+        + A *ᵥ (G *ᵥ (Aᵀ *ᵥ d - g)) := by
+      rw [← mulVec_blup hK X ℓ x₀, hK'v, hℓ', mulVec_sub G, mulVec_sub A]
+      abel
+    have h2 : e ⬝ᵥ (K *ᵥ e) = β ⬝ᵥ (Aᵀ *ᵥ e) := by
+      rw [he, mulVec_residK hK, ← he, dotProduct_sub, dotProduct_mulVec_eq_transpose_mulVec X e,
+        hXe, zero_dotProduct, sub_zero, dotProduct_mulVec_eq_transpose_mulVec A e, dotProduct_comm]
+    rw [predMse_sub_predMse_sub hK'.isHermitian, h1, hK'v, dotProduct_add, dotProduct_add, h2,
+      dotProduct_mulVec_eq_transpose_mulVec X e, hXe, zero_dotProduct,
+      dotProduct_mulVec_eq_transpose_mulVec A e, dotProduct_mulVec_eq_transpose_mulVec A e, hAe]
+    ring
+  constructor
+  · -- attained at `β = G(Aᵀd' - g)`: the two first-order conditions give `d - d' = RAβ`
+    set d' := blup K' X ℓ' x₀
+    have hh : Xᵀ *ᵥ (d - d') = 0 := by
+      rw [mulVec_sub, transpose_mulVec_blup hK hX, transpose_mulVec_blup hK' hX, sub_self]
+    have hKh : K *ᵥ (d - d') = A *ᵥ (G *ᵥ (Aᵀ *ᵥ d' - g))
+        + X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))
+          - (Xᵀ * K'⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K'⁻¹ *ᵥ ℓ'))) := by
+      have e2 := mulVec_blup hK' X ℓ' x₀
+      rw [hK'v] at e2
+      rw [mulVec_sub X, ← mulVec_blup hK X ℓ x₀, ← e2, hℓ', mulVec_sub K, mulVec_sub G,
+        mulVec_sub A]
+      abel
+    have hs := step (G *ᵥ (Aᵀ *ᵥ d' - g))
+    rw [← eq_residK_mulVec hK hX hh hKh, sub_sub_cancel] at hs
+    exact ⟨_, _, rfl, hs⟩
+  · rintro y ⟨α, β, rfl, rfl⟩
+    have hopt := blup_optimal hK' hX ℓ' v x₀ (d := d - residK K X *ᵥ (A *ᵥ β))
+      (by rw [mulVec_sub, transpose_mulVec_residK hK hX, sub_zero, transpose_mulVec_blup hK hX])
+    have hs := step β
+    linarith
+
+/-- **…with a design in the range of `A`** (Findings 91 (vii), 124): for `A` of full column rank
+and `X = AB`, the price of `isGreatest_predMse_sub_blup_add_sandwich_residK` is
+
+  `max over Bᵀα = 0 of 2αᵀG(a* - g) - αᵀ(G + (AᵀK⁻¹A)⁻¹)α`,   `a* = Aᵀd*`:
+
+with `g = 0` (the target does not load the term) only the contrasts of the totals `a*` count. The
+maximum is attained at the totals `Aᵀ(d* - d'*)` of the change of weights. With `G = BG₀Bᵀ` (the
+range of the design) `Gα = 0` on the constraint and the price is `0` (`blup_add_of_mem_range`). -/
 theorem isGreatest_predMse_sub_blup_add_sandwich {K : Matrix n n ℝ} (hK : K.PosDef)
     {A : Matrix n m ℝ} (hA : Function.Injective A.mulVec) {G : Matrix m m ℝ}
     (hK' : (K + A * G * Aᵀ).PosDef) {X : Matrix n q ℝ} {B : Matrix m q ℝ} (hXB : X = A * B)
-    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) :
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) (g : m → ℝ) :
     IsGreatest {y | ∃ α : m → ℝ, Bᵀ *ᵥ α = 0 ∧
-        y = 2 * (α ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ blup K X ℓ x₀)))
+        y = 2 * (α ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ blup K X ℓ x₀ - g)))
           - α ⬝ᵥ ((G + (Aᵀ * K⁻¹ * A)⁻¹) *ᵥ α)}
-      (predMse (K + A * G * Aᵀ) ℓ v (blup K X ℓ x₀)
-        - predMse (K + A * G * Aᵀ) ℓ v (blup (K + A * G * Aᵀ) X ℓ x₀)) := by
-  set K' := K + A * G * Aᵀ with hK'def
-  set d := blup K X ℓ x₀
-  set M := Aᵀ * K⁻¹ * A with hMdef
-  have hM : IsUnit M.det := isUnit_iff_ne_zero.2 (info_posDef hK hA).det_pos.ne'
-  have hKu : IsUnit K.det := isUnit_iff_ne_zero.2 hK.det_pos.ne'
-  -- the price of a step `e` away from `d`, for any unbiased step
-  have step : ∀ e : n → ℝ, Xᵀ *ᵥ e = 0 →
-      predMse K' ℓ v d - predMse K' ℓ v (d - e)
-        = 2 * ((Aᵀ *ᵥ e) ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ d))) - (Aᵀ *ᵥ e) ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ e))
-          - e ⬝ᵥ (K *ᵥ e) := by
-    intro e he
-    rw [predMse_sub_predMse_sub hK'.isHermitian]
-    have h1 : K' *ᵥ d - ℓ = X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)))
-        + A *ᵥ (G *ᵥ (Aᵀ *ᵥ d)) := by
-      rw [← mulVec_blup hK X ℓ x₀, hK'def, add_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
-      abel
-    rw [h1, dotProduct_add, dotProduct_mulVec_eq_transpose_mulVec X e, he, zero_dotProduct,
-      dotProduct_mulVec_eq_transpose_mulVec A e, hK'def, add_mulVec, dotProduct_add, ← mulVec_mulVec,
-      ← mulVec_mulVec, dotProduct_mulVec_eq_transpose_mulVec A e]
-    ring
-  -- the step `K⁻¹AM⁻¹α` has totals `α` and costs `αᵀM⁻¹α` under `K`
-  have hAe : ∀ α : m → ℝ, Aᵀ *ᵥ (K⁻¹ *ᵥ (A *ᵥ (M⁻¹ *ᵥ α))) = α := by
-    intro α
-    rw [mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, ← hMdef, mul_nonsing_inv _ hM, one_mulVec]
-  have hKe : ∀ β : m → ℝ, K *ᵥ (K⁻¹ *ᵥ (A *ᵥ β)) = A *ᵥ β := by
-    intro β; rw [mulVec_mulVec, mul_nonsing_inv _ hKu, one_mulVec]
+      (predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v (blup K X ℓ x₀)
+        - predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v
+            (blup (K + A * G * Aᵀ) X (ℓ + A *ᵥ (G *ᵥ g)) x₀)) := by
+  convert isGreatest_predMse_sub_blup_add_sandwich_residK hK A hK' hX ℓ v x₀ g using 1
+  set M := Aᵀ * K⁻¹ * A with hM
+  have hMu : IsUnit M.det := isUnit_iff_ne_zero.2 (info_posDef hK hA).det_pos.ne'
+  -- `AᵀRA` inverts `M⁻¹` on the constraint, and maps into it
+  have hQ : ∀ α : m → ℝ, Bᵀ *ᵥ α = 0 → (Aᵀ * residK K X * A) *ᵥ (M⁻¹ *ᵥ α) = α := by
+    intro α hα
+    have h1 : M *ᵥ (M⁻¹ *ᵥ α) = α := by rw [mulVec_mulVec, mul_nonsing_inv _ hMu, one_mulVec]
+    have h2 : Aᵀ * residK K X * A = M - Aᵀ * K⁻¹ * X * (Xᵀ * K⁻¹ * X)⁻¹ * (Bᵀ * M) := by
+      rw [residK, Matrix.mul_sub, Matrix.sub_mul, hM, hXB, transpose_mul]
+      simp only [Matrix.mul_assoc]
+    rw [h2, sub_mulVec, h1, ← mulVec_mulVec, ← mulVec_mulVec (M := Bᵀ), h1, hα, mulVec_zero,
+      sub_zero]
+  have hB : ∀ β : m → ℝ, Bᵀ *ᵥ ((Aᵀ * residK K X * A) *ᵥ β) = 0 := by
+    intro β
+    rw [← transpose_mulVec_residK hK hX (A *ᵥ β), hXB, transpose_mul]
+    simp only [mulVec_mulVec, Matrix.mul_assoc]
+  have hKs : Kᵀ = K := by rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.isHermitian
+  have hsymm : (Aᵀ * residK K X * A)ᵀ = Aᵀ * residK K X * A := by
+    simp only [transpose_mul, transpose_transpose, residK_transpose hKs, Matrix.mul_assoc]
+  ext y
   constructor
-  · -- attained at the totals of `h = d - d'`
-    set d' := blup K' X ℓ x₀
-    set h := d - d'
-    have hh : Xᵀ *ᵥ h = 0 := by
-      rw [mulVec_sub, transpose_mulVec_blup hK hX, transpose_mulVec_blup hK' hX, sub_self]
-    -- `Kh = Aβ`
-    set β := B *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))
-        - (Xᵀ * K'⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K'⁻¹ *ᵥ ℓ))) + G *ᵥ (Aᵀ *ᵥ d')
-    have hKh : K *ᵥ h = A *ᵥ β := by
-      have e1 := mulVec_blup hK X ℓ x₀
-      have e2 := mulVec_blup hK' X ℓ x₀
-      rw [hK'def, add_mulVec, ← mulVec_mulVec, ← mulVec_mulVec] at e2
-      have e1' : K *ᵥ d = ℓ + X *ᵥ ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) := by
-        rw [← e1]; abel
-      have e2' : K *ᵥ d' = ℓ + X *ᵥ ((Xᵀ * K'⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K'⁻¹ *ᵥ ℓ)))
-          - A *ᵥ (G *ᵥ (Aᵀ *ᵥ d')) := by
-        rw [← e2]; abel
-      rw [mulVec_sub, e1', e2', mulVec_add, mulVec_mulVec (M := A) (N := B), ← hXB, mulVec_sub X]
-      abel
-    have hhK : h = K⁻¹ *ᵥ (A *ᵥ β) := by
-      rw [← hKh, mulVec_mulVec, nonsing_inv_mul _ hKu, one_mulVec]
-    have hα : Aᵀ *ᵥ h = M *ᵥ β := by rw [hhK, mulVec_mulVec, mulVec_mulVec, hMdef]
-    have hβ : M⁻¹ *ᵥ (Aᵀ *ᵥ h) = β := by
-      rw [hα, mulVec_mulVec, nonsing_inv_mul _ hM, one_mulVec]
-    refine ⟨Aᵀ *ᵥ h, ?_, ?_⟩
-    · rw [mulVec_mulVec, ← transpose_mul, ← hXB, hh]
-    · have hs := step h hh
-      have hdd : d - h = d' := sub_sub_cancel d d'
-      rw [hdd] at hs
-      rw [hs, add_mulVec, dotProduct_add, hβ, hKh, dotProduct_mulVec_eq_transpose_mulVec A h]
+  · rintro ⟨α, hα, rfl⟩
+    refine ⟨α, M⁻¹ *ᵥ α, (hQ α hα).symm, ?_⟩
+    rw [add_mulVec, dotProduct_add, dotProduct_comm (M⁻¹ *ᵥ α)]
+    ring
+  · rintro ⟨α, β, rfl, rfl⟩
+    refine ⟨_, hB β, ?_⟩
+    have h := hQ _ (hB β)
+    set α := (Aᵀ * residK K X * A) *ᵥ β with hα
+    have h3 : α ⬝ᵥ (M⁻¹ *ᵥ α) = β ⬝ᵥ α := by
+      conv_rhs => rw [← h, dotProduct_mulVec_eq_transpose_mulVec, hsymm, ← hα]
+    rw [add_mulVec, dotProduct_add, h3]
+    ring
+
+/-- `[A X]` of full column rank makes `AᵀRA` invertible (positive definite, in fact). -/
+theorem isUnit_det_transpose_mul_residK_mul {K : Matrix n n ℝ} (hK : K.PosDef)
+    {A : Matrix n m ℝ} {X : Matrix n q ℝ} (hAX : Function.Injective (fromCols A X).mulVec)
+    (hX : Function.Injective X.mulVec) : IsUnit (Aᵀ * residK K X * A).det := by
+  rw [← isUnit_iff_isUnit_det, ← mulVec_injective_iff_isUnit]
+  refine (injective_iff_map_eq_zero (Aᵀ * residK K X * A).mulVecLin).2 fun β hβ => ?_
+  rw [mulVecLin_apply] at hβ
+  -- `e = RAβ` has `Aᵀe = 0`, `Xᵀe = 0` and `Ke` in the range of `[A X]`, so `e = 0`, `Aβ ∈ range X`
+  set e := residK K X *ᵥ (A *ᵥ β) with he
+  have hAe : Aᵀ *ᵥ e = 0 := by rw [← hβ, he, ← mulVec_mulVec, ← mulVec_mulVec]
+  have hKe := mulVec_residK hK X (A *ᵥ β)
+  rw [← he] at hKe
+  have h0 : e ⬝ᵥ (K *ᵥ e) = 0 := by
+    rw [hKe, dotProduct_sub, dotProduct_mulVec_eq_transpose_mulVec, hAe,
+      dotProduct_mulVec_eq_transpose_mulVec, transpose_mulVec_residK hK hX, zero_dotProduct,
+      zero_dotProduct, sub_zero]
+  have hez : e = 0 := by
+    by_contra hne
+    have := hK.dotProduct_mulVec_pos hne
+    rw [star_trivial, h0] at this
+    exact lt_irrefl _ this
+  rw [hez, mulVec_zero] at hKe
+  set c := (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (Xᵀ *ᵥ (K⁻¹ *ᵥ (A *ᵥ β)))
+  have h1 : fromCols A X *ᵥ Sum.elim β (-c) = fromCols A X *ᵥ 0 := by
+    rw [fromCols_mulVec_sumElim, mulVec_neg, ← sub_eq_add_neg, ← hKe, mulVec_zero]
+  funext t
+  simpa using congrFun (hAX h1) (Sum.inl t)
+
+/-- **…with any design that does not overlap with the shared columns** (Finding 124): if `[A X]`
+has full column rank, the price of `isGreatest_predMse_sub_blup_add_sandwich_residK` is, without
+any constraint,
+
+  `max over α of 2αᵀG(a* - g) - αᵀ(G + (AᵀRA)⁻¹)α`,   `a* = Aᵀd*`,  `R = residK K X`:
+
+unequal loadings on a shock, say, with one common mean. The totals count themselves, not only
+their contrasts. -/
+theorem isGreatest_predMse_sub_blup_add_sandwich_fromCols {K : Matrix n n ℝ} (hK : K.PosDef)
+    {A : Matrix n m ℝ} {G : Matrix m m ℝ} (hK' : (K + A * G * Aᵀ).PosDef) {X : Matrix n q ℝ}
+    (hAX : Function.Injective (fromCols A X).mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ)
+    (g : m → ℝ) :
+    IsGreatest {y | ∃ α : m → ℝ, y = 2 * (α ⬝ᵥ (G *ᵥ (Aᵀ *ᵥ blup K X ℓ x₀ - g)))
+          - α ⬝ᵥ ((G + (Aᵀ * residK K X * A)⁻¹) *ᵥ α)}
+      (predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v (blup K X ℓ x₀)
+        - predMse (K + A * G * Aᵀ) (ℓ + A *ᵥ (G *ᵥ g)) v
+            (blup (K + A * G * Aᵀ) X (ℓ + A *ᵥ (G *ᵥ g)) x₀)) := by
+  have hX : Function.Injective X.mulVec := fun a b h => by
+    have h1 : fromCols A X *ᵥ Sum.elim 0 a = fromCols A X *ᵥ Sum.elim 0 b := by
+      simp only [fromCols_mulVec_sumElim, h]
+    funext i
+    simpa using congrFun (hAX h1) (Sum.inr i)
+  have hQ := isUnit_det_transpose_mul_residK_mul hK hAX hX
+  convert isGreatest_predMse_sub_blup_add_sandwich_residK hK A hK' hX ℓ v x₀ g using 1
+  ext y
+  constructor
+  · rintro ⟨α, rfl⟩
+    refine ⟨α, (Aᵀ * residK K X * A)⁻¹ *ᵥ α, ?_, ?_⟩
+    · rw [mulVec_mulVec, mul_nonsing_inv _ hQ, one_mulVec]
+    · rw [add_mulVec, dotProduct_add, dotProduct_comm (_ *ᵥ α) α]
       ring
-  · -- no other contrast does better
-    rintro y ⟨α, hα0, rfl⟩
-    set e := K⁻¹ *ᵥ (A *ᵥ (M⁻¹ *ᵥ α))
-    have he : Xᵀ *ᵥ e = 0 := by
-      rw [hXB, transpose_mul, ← mulVec_mulVec, hAe, hα0]
-    have hs := step e he
-    have hopt := blup_optimal hK' hX ℓ v x₀ (d := d - e)
-      (by rw [mulVec_sub, he, sub_zero, transpose_mulVec_blup hK hX])
-    rw [hKe, dotProduct_mulVec_eq_transpose_mulVec A e, hAe] at hs
-    rw [add_mulVec, dotProduct_add]
-    linarith
+  · rintro ⟨α, β, hα, rfl⟩
+    refine ⟨α, ?_⟩
+    have : (Aᵀ * residK K X * A)⁻¹ *ᵥ α = β := by
+      rw [hα, mulVec_mulVec, nonsing_inv_mul _ hQ, one_mulVec]
+    rw [add_mulVec, dotProduct_add, this, dotProduct_comm α β]
+    ring
 
 end SharedPrice
 

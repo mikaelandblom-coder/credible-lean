@@ -22,7 +22,7 @@ depends on `d*` only through the column totals `a*` *after the design's constrai
 common mean (`B = 1`) only the contrasts of `a*` matter. If `d*` spreads its weight evenly over the
 columns (`Ga*` constant on contrasts, e.g. `G = cI` and `a*` flat), the price is `0`.
 
-## 2. Two extensions (derived here, checked on 329 random worlds in S195 Part A to 10⁻¹¹, not in Lean)
+## 2. Two extensions (derived here, checked on 329 random worlds in S195 Part A to 10⁻¹¹, proved since: §6)
 
 **(A1) Any design.** If `X` is not in the range of `A`, augment: `A' = [A X]`, `G' = diag(G, 0)`,
 `B' = [0; I]`. Then `A'G'A'ᵀ = AGAᵀ`, `X = A'B'`, and the Lean statement applies whenever `[A X]` has
@@ -61,7 +61,7 @@ loading. The Lean form is the case `g = 0`. (A1) and (A2) combine (checked).
 | Finding 123's year part (per company-year) | `I` | — | — | — | formally yes with `A = I`, but no reduction: not useful |
 
 Where the condition fails:
-- **Full column rank** of `A` needs every column to be seen: a period with no cell (or only cells of
+- **Full column rank** of `A` (not needed by the general form `…_residK`) needs every column to be seen: a period with no cell (or only cells of
   loading `0`), a crossed column or a group with no data. Drop such columns: they do not enter `K'`.
 - **A general shock matrix `C`** (Shock with `C` of rank `r`) gives `A` cell → (period, factor), of
   dimension `T·r`; it needs, per period, the observed cohorts' rows of `Λ` (`C = ΛΛᵀ`) to have rank
@@ -118,15 +118,14 @@ Same 83 companies, 746 cells, fitted `ν`, `τ²`, `m` as S181/S194; target the 
 
 ## 6. Lean targets (goals, not proofs)
 
-1. **Any design** (A1): for `K, K + AGAᵀ ≻ 0`, `[A X]` of full column rank, the price equals
-   `max over α of 2αᵀGAᵀd* − αᵀ(G + (AᵀPA)⁻¹)α`, `P` the projection above; or, more simply, state the
-   augmentation as a corollary of `isGreatest_predMse_sub_blup_add_sandwich` with `A' = [A X]`
-   (`Matrix.fromCols`), `G' = fromBlocks G 0 0 0`.
-2. **A target that loads the term** (A2): the same `IsGreatest` with `ℓ' = ℓ + AGg`, `v' = v + gᵀGg`
-   and `a*` replaced by `Aᵀd* − g`. Needed for Factor, Crossed (cell targets), Hierarchical.
-3. **Per-period means make any shared period term harmless** (Shock/ShockCells, cell level): with
-   `X = perMat` the BLUP for `K + perMat·G·perMatᵀ` is the BLUP for `K`, any `G` with `K' ≻ 0`, and its
-   error rises by `x₀ᵀGx₀`. Probably a one-line corollary of `blup_add_of_mem_range`.
+1. **Any design** (A1): *proved* (2026-12-21), `Core.isGreatest_predMse_sub_blup_add_sandwich_fromCols`
+   (`P` is `Core.residK K X`).
+2. **A target that loads the term** (A2): *proved*; every price theorem now carries the loading `g`
+   (`g = 0`: the target does not load the term). Both follow from
+   `Core.isGreatest_predMse_sub_blup_add_sandwich_residK`, which has no rank condition on `A` and any
+   design, so it also covers the mixed designs of §2 and columns without cells.
+3. **Per-period means make any shared period term harmless**: *proved*, `PooledPattern.blup_add_perMat`
+   (any cells, any `K`), `Shock.blup_cellCov_add_perDesign`.
 4. **Crossed, balanced, row target**: the one-way BLUP is the crossed BLUP (price 0), from target 1 of
    this list or the Lean form with flat column totals.
 5. **Factor ignored**: `Factor`'s exact price via target 2, replacing the bound

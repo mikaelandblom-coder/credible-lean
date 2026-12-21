@@ -1,5 +1,6 @@
 import Credibility.Core.CohortMeans
 import Credibility.Models.Shock
+import Credibility.Reserving.PooledPattern
 /-!
 # Cohort means under a common shock: when they lose nothing (article 3, Corollary 3.2(b))
 
@@ -15,6 +16,8 @@ covariance `Shock.K a` (`cohortAgg_transpose_mul_cellCov_mul_cohortAgg`).
   predictor on the cohort means is the best one from the cells (`Core.blup_cells_eq_cohortAgg_mulVec`).
 * `blup_cells_eq_cohortAgg_mulVec_blupWeight_iff`: and only then, if it is to hold for every
   target (Finding 120).
+* `blup_cellCov_add_perDesign`: with one mean per period, a further shared period term (any `G`) moves
+  no weight (Finding 124).
 
 With volume shares `aⱼₜ = wⱼₜ/wⱼ*` the conditions need constant volumes as soon as `Cⱼⱼ > 0`:
 proportional volumes, enough under the thesis's model (`Model.blup_cells_eq_aggMat_mulVec_blupWeight`),
@@ -166,5 +169,23 @@ theorem predMse_blupWeight_eq_cells [Nonempty T] {a : J → T → ℝ} (ha : ∀
           (Core.blup M.cellCov (replicateCol Unit (1 : J × T → ℝ)) (Core.cohortTarget M.τ2 k) 1) := by
   rw [M.blup_cells_eq_cohortAgg_mulVec_blupWeight ha hvar hshare k, ← Core.predMse_mulVec,
     M.cohortAgg_transpose_mul_cellCov_mul_cohortAgg, Core.cohortAgg_transpose_mulVec_cohortTarget ha]
+
+/-- One mean per period for the cells `μⱼₜ`: `(j, t) ↦ t`. -/
+abbrev perDesign (J T : Type*) [DecidableEq T] : Matrix (J × T) T ℝ :=
+  PooledPattern.perMat fun x : J × T => x.2
+
+/-- **With one mean per period, a shared period term on top of the shock model moves no weight**
+and raises every error by `x₀ᵀGx₀` (Finding 124): `PooledPattern.blup_add_perMat` for the cells
+`μⱼₜ`, any `G` that keeps the covariance positive definite. -/
+theorem blup_cellCov_add_perDesign [Nonempty J] {G : Matrix T T ℝ}
+    (hK' : (M.cellCov + perDesign J T * G * (perDesign J T)ᵀ).PosDef)
+    (ℓ : J × T → ℝ) (v : ℝ) (x₀ : T → ℝ) :
+    Core.blup (M.cellCov + perDesign J T * G * (perDesign J T)ᵀ) (perDesign J T) ℓ x₀
+        = Core.blup M.cellCov (perDesign J T) ℓ x₀ ∧
+      Core.predMse (M.cellCov + perDesign J T * G * (perDesign J T)ᵀ) ℓ v
+          (Core.blup (M.cellCov + perDesign J T * G * (perDesign J T)ᵀ) (perDesign J T) ℓ x₀)
+        = Core.predMse M.cellCov ℓ v (Core.blup M.cellCov (perDesign J T) ℓ x₀)
+          + x₀ ⬝ᵥ (G *ᵥ x₀) :=
+  PooledPattern.blup_add_perMat Prod.snd_surjective M.cellCov_posDef hK' ℓ v x₀
 
 end Credibility.Shock

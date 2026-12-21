@@ -112,6 +112,19 @@ $\tau^2$. Only these second moments are assumed.
   Theorem~\ref{thm:cohortMeans_test} with Lemma~\ref{lem:Shock_cellCov}.
 \end{proof}
 
+\begin{corollary}[A mean per period absorbs a further shared term]\label{cor:Shock_per_period}
+  \lean{Credibility.Shock.blup_cellCov_add_perDesign, Credibility.Shock.perDesign}
+  \leanok
+  \uses{lem:Shock_cellCov, cor:Blup_per_period}
+  With one mean per period, a period term $XGX^T$ common to all cohorts, added to $\bar K$ (any $G$ that
+  keeps it positive definite), moves no weight and raises every error by $x_0^TGx_0$ (Finding~124).
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{lem:Shock_cellCov, cor:Blup_per_period}
+  Corollary~\ref{cor:Blup_per_period} with $\bar K \succ 0$ (Lemma~\ref{lem:Shock_cellCov}).
+\end{proof}
+
 \begin{remark}[Proportional volumes are not enough under a common shock]\label{rem:Shock_cohortMeans}
   With volume shares $a_{jt} = w_{jt}/w_{j*}$, $a_{jt}(C_{jj} + s_j^2/w_{jt}) = (C_{jj}w_{jt} + s_j^2)/w_{j*}$
   is constant only for constant volumes once $C_{jj} > 0$: proportional volumes, lossless in the

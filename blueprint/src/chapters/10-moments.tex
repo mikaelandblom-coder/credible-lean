@@ -1743,17 +1743,19 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{proof}
 
 \begin{theorem}[A shared term in the range of the design]\label{thm:Blup_add_range}
-  \lean{Credibility.Core.blup_add_of_mem_range}
+  \lean{Credibility.Core.blup_add_of_mem_range, Credibility.Core.predMse_blup_add_of_mem_range}
   \leanok
   \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
   Let $K \succ 0$, $X$ of full column rank and $G_0$ any square matrix (no sign condition) with
-  $K + XG_0X^T \succ 0$. Then $K + XG_0X^T$ has the same best weights as $K$.
+  $K + XG_0X^T \succ 0$. Then $K + XG_0X^T$ has the same best weights as $K$, and their error rises
+  by $x_0^TG_0x_0$.
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
   $(K + XG_0X^T)d^* - \ell = X(b + G_0x_0)$ by Lemma~\ref{lem:Blup_foc} and $X^Td^* = x_0$, still in
-  the column space of $X$; Corollary~\ref{cor:Blup_eq_of_normal}.
+  the column space of $X$; Corollary~\ref{cor:Blup_eq_of_normal}. The error gains
+  $(X^Td^*)^TG_0(X^Td^*) = x_0^TG_0x_0$.
 \end{proof}
 
 \begin{theorem}[A rank-one term in the range of the design]\label{thm:Blup_rankOne}
@@ -1813,34 +1815,88 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   gives the weights. The error follows by expanding the quadratic form with $\mathbf 1^Td^* = x_0$.
 \end{proof}
 
-\begin{theorem}[The price of ignoring a shared term]\label{thm:Blup_shared_price}
-  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich,
+\begin{theorem}[The price of ignoring a shared term, any design]\label{thm:Blup_shared_price_any}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich_residK,
         Credibility.Core.predMse_add_sandwich,
         Credibility.Core.predMse_sub_predMse_sub,
-        Credibility.Core.dotProduct_mulVec_eq_transpose_mulVec}
+        Credibility.Core.dotProduct_mulVec_eq_transpose_mulVec,
+        Credibility.Core.transpose_mulVec_residK,
+        Credibility.Core.mulVec_residK,
+        Credibility.Core.eq_residK_mulVec}
   \leanok
-  \uses{lem:Blup_foc, thm:Blup_optimal}
-  Let $K \succ 0$, $A$ of full column rank, $G$ any square matrix with $K' = K + AGA^T \succ 0$ (no
-  sign condition on $G$), and a design in the range of $A$: $X = AB$, of full column rank. For any
-  weights, $\mathrm{mse}_{K'}(d) = \mathrm{mse}_K(d) + a^TGa$ with $a = A^Td$. With $d^*$, $d'^*$ the
-  best weights for $K$ and $K'$, $a^* = A^Td^*$ and $M = A^TK^{-1}A$,
+  \uses{lem:Blup_foc, thm:Blup_optimal, lem:residK_orth}
+  Let $K \succ 0$, $A$ any matrix (cells $\times$ columns), $G$ any square matrix with
+  $K' = K + AGA^T \succ 0$ (no sign condition on $G$, no rank condition on $A$), and $X$ any design
+  of full column rank. For any weights, $\mathrm{mse}_{K'}(d) = \mathrm{mse}_K(d) + a^TGa$ with
+  $a = A^Td$. The target may load the term: $\ell' = \ell + AGg$ (any variance, e.g.\ $v + g^TGg$;
+  $g = 0$ if it does not). With $d^*$ the best weights for $(K, \ell)$, $d'^*$ those for
+  $(K', \ell')$, $a^* = A^Td^*$ and $R = K^{-1} - K^{-1}X(X^TK^{-1}X)^{-1}X^TK^{-1}$,
   \[
-    \mathrm{mse}_{K'}(d^*) - \mathrm{mse}_{K'}(d'^*)
-      = \max_{B^T\alpha = 0}\; 2\alpha^TGa^* - \alpha^T(G + M^{-1})\alpha,
+    \mathrm{mse}_{K',\ell'}(d^*) - \mathrm{mse}_{K',\ell'}(d'^*)
+      = \max_\beta\; 2\alpha^TG(a^* - g) - \alpha^TG\alpha - \beta^T\alpha,
+    \qquad \alpha = A^TRA\,\beta .
   \]
-  attained at $\alpha = A^T(d^* - d'^*)$. With $G = BG_0B^T$ the maximum is $0$
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, thm:Blup_optimal, lem:residK_orth}
+  The step $e = RA\beta$ has $X^Te = 0$, totals $A^Te = \alpha$ and $e^TKe = \beta^T\alpha$, since
+  $Ke = A\beta - Xc$. As $K'd^* - \ell' = X\lambda + AG(a^* - g)$ (Lemma~\ref{lem:Blup_foc}),
+  $\mathrm{mse}_{K',\ell'}(d^*) - \mathrm{mse}_{K',\ell'}(d^* - e)$ is the expression maximized, and
+  $d^* - e$ is unbiased, so Theorem~\ref{thm:Blup_optimal} under $K'$ bounds it by the price.
+  For $h = d^* - d'^*$ the two first-order conditions give $Kh = A\beta + Xc$ with
+  $\beta = G(A^Td'^* - g)$ and $X^Th = 0$, so $h = RA\beta$ and the bound is attained.
+\end{proof}
+
+\begin{theorem}[The price of ignoring a shared term]\label{thm:Blup_shared_price}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich}
+  \leanok
+  \uses{thm:Blup_shared_price_any}
+  In Theorem~\ref{thm:Blup_shared_price_any} let $A$ have full column rank and the design lie in its
+  range, $X = AB$. With $M = A^TK^{-1}A$ the price is
+  \[
+      \max_{B^T\alpha = 0}\; 2\alpha^TG(a^* - g) - \alpha^T(G + M^{-1})\alpha,
+  \]
+  attained at $\alpha = A^T(d^* - d'^*)$. With $g = 0$ and $G = BG_0B^T$ the maximum is $0$
   (Theorem~\ref{thm:Blup_add_range}).
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Blup_foc, thm:Blup_optimal}
-  For a step $e$ with $X^Te = 0$, $\mathrm{mse}_{K'}(d^*) - \mathrm{mse}_{K'}(d^* - e) =
-  2e^T(K'd^* - \ell) - e^TK'e = 2\alpha^TGa^* - \alpha^TG\alpha - e^TKe$ with $\alpha = A^Te$, since
-  $K'd^* - \ell = X\lambda + AGa^*$ (Lemma~\ref{lem:Blup_foc}). Given $\alpha$ with $B^T\alpha = 0$,
-  the step $e = K^{-1}AM^{-1}\alpha$ has $A^Te = \alpha$ and $e^TKe = \alpha^TM^{-1}\alpha$, and
-  $d^* - e$ is unbiased, so Theorem~\ref{thm:Blup_optimal} under $K'$ bounds its gain by the price.
-  For $e = d^* - d'^*$, the two first-order conditions give $Ke = A\beta$, so $e$ is of that form
-  and the bound is attained.
+  \uses{thm:Blup_shared_price_any, lem:residK_orth}
+  $A^TRA = M - A^TK^{-1}X(X^TK^{-1}X)^{-1}B^TM$, so $A^TRA\,M^{-1}\alpha = \alpha$ when
+  $B^T\alpha = 0$, and $B^TA^TRA = X^TRA = 0$. Hence the $\alpha = A^TRA\beta$ are the $\alpha$ with
+  $B^T\alpha = 0$, and $\beta^T\alpha = \alpha^TM^{-1}\alpha$ because $A^TRA$ is symmetric.
+\end{proof}
+
+\begin{corollary}[A design that does not overlap with the shared columns]\label{cor:Blup_shared_price_fromCols}
+  \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich_fromCols,
+        Credibility.Core.isUnit_det_transpose_mul_residK_mul}
+  \leanok
+  \uses{thm:Blup_shared_price_any}
+  If $[A\;X]$ has full column rank, $A^TRA$ is invertible and the price in
+  Theorem~\ref{thm:Blup_shared_price_any} is, without any constraint,
+  $\max_\alpha 2\alpha^TG(a^* - g) - \alpha^T(G + (A^TRA)^{-1})\alpha$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_shared_price_any}
+  If $A^TRA\beta = 0$, then $e = RA\beta$ has $e^TKe = \beta^TA^Te = 0$, so $e = 0$ and
+  $A\beta = Xc$; full column rank gives $\beta = 0$. Then $\beta = (A^TRA)^{-1}\alpha$.
+\end{proof}
+
+\begin{corollary}[A mean per period]\label{cor:Blup_per_period}
+  \lean{Credibility.PooledPattern.blup_add_perMat,
+        Credibility.PooledPattern.perMat_mulVec_injective}
+  \leanok
+  \uses{thm:Blup_add_range}
+  Let every period have a cell, $X$ the cell $\to$ period indicators (one mean per period) and
+  $K \succ 0$ any covariance of the cells. For any $G$ with $K + XGX^T \succ 0$, the shared period term
+  $XGX^T$ leaves the best weights unchanged and raises their error by $x_0^TGx_0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_add_range}
+  Theorem~\ref{thm:Blup_add_range}: the indicators have full column rank.
 \end{proof}
 
 \begin{remark}[Finding 91 (vii): a fitted pooled pattern and the volume rule]\label{rem:Blup_shared_pattern}
@@ -1857,11 +1913,11 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   The same theorem prices any term the cells share through a few columns: a period shock with
   equal loadings, a demand factor, the column term of a crossed table used with a one-way model,
   group levels. With one common mean only the contrasts of the column totals $a^*$ count, so a
-  one-way model in a balanced crossed table loses nothing for row targets, and a mean per column
-  makes the price $0$ for every $G$. Two extensions are derived but not proved here: any design
-  (augment $A$ by $X$; the price becomes $\max_\alpha 2\alpha^TGa^* - \alpha^T(G + (A^TPA)^{-1})\alpha$,
-  $P$ the projection orthogonal to the design), and a target that loads the term (replace $a^*$ by
-  $a^* - g$). On CAS paid a common accident-year effect is about as large as $\tau^2$, and ignoring
+  one-way model in a balanced crossed table loses nothing for row targets (not proved here). With a
+  mean per period the weights do not move for any $G$ (Corollary~\ref{cor:Blup_per_period}). Unequal
+  loadings, which put $\mathbf 1$ outside the range of $A$, are
+  Corollary~\ref{cor:Blup_shared_price_fromCols}; a target that loads the term itself (a cell of the
+  same column, a future month of a factor) replaces $a^*$ by $a^* - g$. On CAS paid a common accident-year effect is about as large as $\tau^2$, and ignoring
   it costs up to $20\,\%$ of the error (study S195).
 \end{remark}
 
