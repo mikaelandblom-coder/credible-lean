@@ -1,0 +1,34 @@
+S195: the shared-term price at its other instances (Core.isGreatest_predMse_sub_blup_add_sandwich; notes/shared-term-price.md).
+
+Part A (random K, A, G with no sign condition, K' > 0; 329 worlds): max rel. gap formula vs exact price:
+  (A1) any design, H = G + (A'PA)^{-1}, unconstrained:        8.3e-12   (H not PD in 0 worlds)
+  (A2) design X = AB, target loading g, a* -> a* - g:        1.5e-11
+  (A1+A2) any design and target loading g:                    3.2e-12
+
+Part B: CAS paid, 83 companies, 746 cells; fitted nu = 0.4375, tau^2 = 0.00567, m = 0.641 (S181/S194). Target: company level, design 1.
+moment estimate of a common accident-year shock variance (cross-company residual products, unbiased for any noise law under the shock model): c = 6.647e-3 (sd 0.0815); it also absorbs the pooled-pattern error (Finding 91)
+  subsets: top 20 companies 7.87e-3, the rest 6.11e-3, unit pair weights 6.98e-3
+  volume-weighted mean residual by accident year 1988..1997: 0.078 0.081 0.119 0.079 0.020 -0.092 -0.104 -0.114 -0.071 -0.004
+
+== accident-year shock, G = c I ==
+sd 0.0100: shock's own cost a*'Ga*/MSE 1.85e-3 / 2.97e-3 / 6.16e-2; price/MSE min/median/max 8.21e-6 / 4.48e-5 / 3.40e-3; largest company 1.34e-3
+sd 0.0200: shock's own cost a*'Ga*/MSE 7.34e-3 / 1.18e-2 / 2.08e-1; price/MSE min/median/max 7.21e-5 / 4.37e-4 / 2.73e-2; largest company 1.08e-2
+sd 0.0500: shock's own cost a*'Ga*/MSE 4.42e-2 / 6.94e-2 / 6.21e-1; price/MSE min/median/max 6.70e-4 / 4.61e-3 / 1.39e-1; largest company 5.77e-2
+sd 0.1000: shock's own cost a*'Ga*/MSE 1.56e-1 / 2.30e-1 / 8.68e-1; price/MSE min/median/max 2.55e-3 / 1.82e-2 / 2.19e-1; largest company 9.33e-2
+sd 0.0815: shock's own cost a*'Ga*/MSE 1.09e-1 / 1.65e-1 / 8.13e-1; price/MSE min/median/max 1.77e-3 / 1.26e-2 / 2.01e-1; largest company 8.51e-2
+dense-solve check at sd 0.05 (3 companies): max rel. gap 1.0e-13
+
+== calendar-year shock, G = c L L' ==
+sd 0.0100: shock's own cost a*'Ga*/MSE 8.08e-4 / 1.30e-3 / 2.58e-2; price/MSE min/median/max 1.30e-6 / 8.20e-6 / 2.15e-4; largest company 2.15e-4
+sd 0.0200: shock's own cost a*'Ga*/MSE 3.23e-3 / 5.18e-3 / 9.58e-2; price/MSE min/median/max 1.89e-5 / 1.06e-4 / 2.64e-3; largest company 2.64e-3
+sd 0.0500: shock's own cost a*'Ga*/MSE 1.98e-2 / 3.15e-2 / 3.98e-1; price/MSE min/median/max 4.05e-4 / 1.92e-3 / 3.37e-2; largest company 3.24e-2
+sd 0.1000: shock's own cost a*'Ga*/MSE 7.48e-2 / 1.15e-1 / 7.26e-1; price/MSE min/median/max 2.65e-3 / 1.00e-2 / 1.10e-1; largest company 8.66e-2
+dense-solve check at sd 0.05 (3 companies): max rel. gap 1.8e-13
+
+period totals a* of d* (AY 1988..1997), median company: 0.092 0.102 0.119 0.121 0.117 0.121 0.117 0.103 0.075 0.033
+largest company:                                       0.077 0.087 0.104 0.117 0.134 0.158 0.128 0.103 0.067 0.026
+calendar loadings L/m, row AY 1997 / 1993 / 1988: 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 0.00 1.00 | 0.00 0.00 0.00 0.00 0.00 0.28 0.33 0.19 0.12 0.08 | 0.24 0.29 0.17 0.11 0.07 0.04 0.03 0.02 0.02 0.01
+
+Part C: crossed table 4 rows x 3 columns, alpha^2 = 1, beta^2 = 0.5, gamma^2 = 0.2, noise sigma^2/w; working model drops the column term.
+balanced, w = 1: row targets price/MSE max 0.00e+0 (formula gap 4.5e-16); cell targets price/MSE min/max 0.235 / 0.235 (formula rel. gap 1.0e-14)
+unbalanced, w in (0.2, 5): row targets price/MSE max 7.04e-2 (formula gap 5.6e-16); cell targets price/MSE min/max 0.125 / 0.369 (formula rel. gap 9.5e-15)

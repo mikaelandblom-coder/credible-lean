@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-459 papers: 106 full text, 241 abstract only, 86 not read, 26 not stated; 117 in references.tex.
+466 papers: 106 full text, 248 abstract only, 86 not read, 26 not stated; 117 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson reserving method with repricing | §10ax | abstract only | no |
 | Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be, §10ci | full text | yes |
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
-| Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3 | abstract only | no |
+| Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3, §10cj | abstract only | no |
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 | Small area estimation for spatially correlated populations: a comparison of direct and indirect model-based methods | §10br | abstract only | no |
 | Chatterjee, Lahiri & Li | 2008 | Parametric bootstrap approximation to the distribution of EBLUP and related prediction intervals in linear mixed models | §10bt | abstract only | yes |
@@ -135,7 +135,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
-| El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci | abstract only | no |
+| El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci, §10cj | abstract only | no |
 | El-Bassiouni | 1993 | A mixed model for loss ratio analysis | §10bc | not read | no |
 | Elton & Gruber | 1973 | , constant-correlation model; | §10aj | abstract only | no |
 | Engelman & Hartigan | 1969 | Percentage Points of a Test for Clusters | §10bp, §10bq | abstract only | no |
@@ -194,7 +194,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Harvey, Leybourne & Newbold | 1997 | Testing the equality of prediction mean squared errors | §10i | not read | no |
 | Harville | 1976 | Extension of the Gauss–Markov theorem to include the estimation of random effects | §8, §10a | abstract only | yes |
 | Harville | 1985 | Decomposition of prediction error | §10be, §10bj | full text | yes |
+| Haslett & Puntanen | 2010 | Equality of BLUEs or BLUPs under two linear models using stochastic restrictions | §10cj | abstract only | no |
 | Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
+| Haslett, Isotalo & Markiewicz | 2025 | How data or error covariance can change and still retain BLUEs … | §10cj | abstract only | no |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
 | Henderson | 1953 | Estimation of variance and covariance components | §10h | full text | no |
 | Henderson | 1963 | Selection index and expected genetic advance | Bibliography | not stated | yes |
@@ -202,6 +204,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Henderson et al. | 2020 | Improved small area estimation via compromise regression weights | §10ao | full text | no |
 | Hennig | 2010 | Methods for merging Gaussian mixture components | §10bq | abstract only | no |
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
+| Herrendörfer, Tuchscherer & Dietl | 1999 | Die Robustheit von BLUP und EBLUP | §10cj | abstract only | no |
 | Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch | not read | no |
 | Hewitt | 1971 | Credibility for severity | §7 | not stated | no |
 | Hindmarsh & Steel | 2021 | Estimating the RMSE of small area estimates without the tears | §10ao | abstract only | no |
@@ -333,6 +336,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ong & Wang | 2010 | The Bühlmann credibility models with dependent risk structure | §10ao | abstract only | no |
 | Oppenheim | 1930 | Inequalities connected with definite Hermitian forms | §6 | not stated | no |
 | Panjer & Li | 1995 | Credibility models: an estimating function approach | §10ao | abstract only | no |
+| Papers | 2011 | On the equality of the BLUPs under two linear mixed models | §10cj | abstract only | no |
 | Park, Brorsen & Harri | 2019 | Using Bayesian Kriging for Spatial Smoothing in Crop Insurance Rating | §10ai | not read | no |
 | Parks | 1967 | Efficient estimation of a system of regression equations when disturbances are both serially and contemporaneously correlated | §9 | not read | no |
 | Parodi & Bonche | 2008 | Uncertainty-based credibility and its applications | §10ca | full text | no |
@@ -363,6 +367,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pukelsheim | 1981 | Linear models and convex geometry: aspects of non-negative variance estimation | §10h | abstract only | no |
 | Purcaru & Denuit | 2003 | Dependence in dynamic claim frequency credibility models | §10bm | full text | no |
 | Raknerud | 2002 | Identification, estimation and testing in panel data models with attrition: the role of the missing at random assumption | §10f | not stated | no |
+| Rao | 1967 |  | §10cj | abstract only | no |
 | Rao | 1971 | Estimation of variance and covariance components: MINQUE theory | §10h, §10t | full text | yes |
 | Rao & Kleffe | 1988 | Estimation of Variance Components and Applications | §10h, §10l | abstract only | no |
 | Rao & Yu | 1994 | Small area estimation by combining time series and cross-sectional data | §10d, §10h | not read | no |
@@ -431,6 +436,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van Houwelingen & le Cessie | 1990 | Predictive value of statistical models | §10ah | not read | yes |
 | van Rijn, Weber & Merz | 2026 | Credibility Clustering for Experience Rating: An Automated Approach to Risk Group Allocation in Group Life Insurance | §5, §10bp, §10q2 | full text | yes |
+| Van Vleck | 1993 | Variance of prediction error with mixed model equations when relationships are ignored | §10cj | abstract only | no |
 | Varma & Simon | 2006 | Bias in error estimation when using cross-validation for model selection | §10x | not read | no |
 | Venezian | 1985 | Ratemaking methods and profit cycles in property and liability insurance | §10bc | abstract only | no |
 | Venter | 1989 | A three-way credibility approach to loss reserving | §10ax, §10bi | abstract only | yes |
@@ -442,6 +448,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2 | full text | yes |
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg | abstract only | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
+| Wang & Liu | 2013 | The equalities of BLUPs for linear combinations under two general linear mixed models | §10cj | abstract only | no |
 | Wang, Wen & Yang | 2020 | Quantile credibility models with common effects | §10ao | abstract only | no |
 | Watson & Engle | 1983 | Alternative algorithms for the estimation of dynamic factor, MIMIC and varying coefficient regression models | §10h | abstract only | no |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10q | full text | yes |

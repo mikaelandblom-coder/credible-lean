@@ -1853,6 +1853,18 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   with one period tilt for all companies (Theorem~\ref{thm:pooled_pattern_tilt}).
 \end{remark}
 
+\begin{remark}[Finding 124: other shared terms; a common accident-year effect]\label{rem:Blup_shared_other}
+  The same theorem prices any term the cells share through a few columns: a period shock with
+  equal loadings, a demand factor, the column term of a crossed table used with a one-way model,
+  group levels. With one common mean only the contrasts of the column totals $a^*$ count, so a
+  one-way model in a balanced crossed table loses nothing for row targets, and a mean per column
+  makes the price $0$ for every $G$. Two extensions are derived but not proved here: any design
+  (augment $A$ by $X$; the price becomes $\max_\alpha 2\alpha^TGa^* - \alpha^T(G + (A^TPA)^{-1})\alpha$,
+  $P$ the projection orthogonal to the design), and a target that loads the term (replace $a^*$ by
+  $a^* - g$). On CAS paid a common accident-year effect is about as large as $\tau^2$, and ignoring
+  it costs up to $20\,\%$ of the error (study S195).
+\end{remark}
+
 \begin{corollary}[Adding the design to the target; one common mean: a constant shift]\label{cor:Blup_const_one}
   \lean{Credibility.Core.blup_add_mulVec, Credibility.Core.blup_add_const_one}
   \leanok
