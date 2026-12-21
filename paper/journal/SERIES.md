@@ -35,6 +35,33 @@ with three bullets (Lean, computation or simulation, AI review: who reviewed, wh
 their limits; no dated diary of reviews, the CHANGELOG keeps that). `TEMPLATE.tex` carries the skeleton.
 Articles 3 and 8 aligned (2026-12-20, 2026-12-21).
 
+## Contribution score (owner asked, 2026-12-21)
+
+A gate on the claim, not the prose: scored once when the row's claim is written (before drafting) and again before
+posting, by the chat and against the external reviews' novelty verdicts. Five criteria, 1–5 each:
+
+- **N Novelty.** What a referee from the nearest field (credibility, reserving, linear models) would not find in print.
+  Score per result, as ChatGPT's grading of article 3 did; a correlated extension of a known one-row result is a 3.
+- **P Practice.** Answers a question a pricing actuary asks, on typical data (unequal volumes, short histories).
+- **G Generality.** A statement for every positive definite `K` (5) down to a ranking in a study's worlds (1).
+- **S Change.** Does it change what a practitioner does, or overturn a habit? "The usual shortcut is fine" is worth less
+  than "the usual factor is wrong", unless the data say the shortcut is often not fine.
+- **F Focus.** One question, length matched to the new content.
+
+**Gate:** total ≥ 18 and N ≥ 3 to post. Below that, sharpen the claim or merge the article into a neighbour.
+
+| Article | N | P | G | S | F | Total | Reviewers' one-line verdicts |
+|---|---|---|---|---|---|---|---|
+| 1 | 4 | 4 | 5 | 5 | 3 | **21** | no error in a numbered result; "promising" |
+| 3 (2026-12-21) | 3 | 4 | 4 | 3 | 3 | **17** | "strong on practice, light on mathematical depth"; "methods paper, not a new theory"; "modest as theory for its length" |
+
+Article 3 sits one point under the gate. Its new pieces are Corollary 3.2 (the (M2)/(S) contrast), Proposition 5.1 for
+correlated rows and the double shrinkage; Theorem 3.1 is known BLUP geometry with an exact price attached. Its S is low
+because the real-data prices of cohort means are at most 0.1 % (Example 3.5); its strongest practical numbers are the CAS
+young-year prices (Section 5). Lifts to try before posting: lead the abstract and example with the young years and the
+(M2)/(S) contrast instead of the invented 270 %; keep conclusion point 2 consistent with S192 (with a year effect, a large
+company's young year deserves near-mature weight, not `p` of it).
+
 ## Lessons from feedback
 
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
