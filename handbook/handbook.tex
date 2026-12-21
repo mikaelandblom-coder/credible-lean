@@ -2945,9 +2945,12 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
   \]
   Moreover the BLUP from all the cells depends on each year only through its chain-ladder ultimate: if $KA = BM$, $\ell = Bl$, $X = BN$ and $A^{\mathsf T}B$ is invertible, the BLUP from the aggregated data $A^{\mathsf T}x$ lifts to the BLUP from $x$ and loses nothing.
   For the cells themselves: with $K = G + \mathrm{diag}(s^2/(wp))$ for \emph{any} covariance $G \succeq 0$ of the years' levels (AR(1), a market level), the BLUP from all the cells is the lift of the BLUP from the chain-ladder loss ratios, with the same error.
+  The condition is also necessary when it must hold for every target $\ell \in \operatorname{col}B$ (every year's level, say): the compression $A^{\mathsf T}x$ is lossless for all of them \emph{iff} $KA = BM$ for some $M$, i.e.\ $K^{-1}B = AC$. Two readings of $B$: cohort means ($B$ the cohort indicator: $KA$ constant over each cohort's periods) and chain-ladder ultimates ($B$ the year indicator scaled by volume and pattern).
   \lean{Credibility.Benktander.cov_clErr_level}
   \lean{Credibility.Benktander.cov_clErr_ult}
   \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate}
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate_forall_iff}
+  \lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff}
   \lean{Credibility.Core.predMse_blup_aggregate_eq}
   \lean{Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup}
   \lean{Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}
