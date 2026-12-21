@@ -37,7 +37,7 @@
 \expandafter\def\csname htag@res:ultSE\endcsname{D}
 \makeatletter
 \newcommand{\deftags}[2]{\@for\fnum:=#2\do{\defftag{#1}{\fnum}}}
-\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109}
+\deftags{P}{14,17,24,25,43,44,45,46,47,48,49,50,51,52,55,56,57,59,60,61,62,63,64,65,67,72,73,76,77,78,79,89,91,92,93,95,96,97,99,101,102,103,104,105,109,124}
 \deftags{D}{23,88,94}
 \deftags{N}{35,41,83,84,85,86,87}
 \makeatother
@@ -210,6 +210,7 @@ too: that part of the 2023 model, or of Bühlmann--Straub, is enough.
   All cohorts observed in all periods & Cards observed for fewer than all months, and their share of the volume & E1 \\ \rowsep
   Correlation between cohorts falls with volume & Pair covariances of monthly ratios ($\hat C_{ij}$, Result \hb{res:shock_est}) against $1/\sqrt{\bar w_i\bar w_j}$: proportional is the 2023 model, flat is a shock & E2 \\ \rowsep
   The target is a cohort's level & The price is for next year's claims, so the target changes anyway & E3, the base of E4--E9 \\ \rowsep
+  One portfolio level in all years & Volume-weighted mean residual by year; the mean cross-product of different cards' residuals in the same year (a common year effect) against $\hat\tau^2$ & E2: a mean per year \\ \rowsep
   One level per cohort and period & Volume-weighted mean ratio by calendar month; each card's share of its volume by month (if the shares differ, whole years do not remove the season) & E4 \\ \rowsep
   Periods are independent & Cross-products of two cards' year-on-year differences at lags $h \ge 1$ (Result \hb{res:factor_est}), against a baseline with the months permuted; the pandemic months apart & E5; A4, A5 \\ \rowsep
   One ratio per cohort & Correlation of a card's monthly frequency and severity residuals (claim-count weighted); the two components' $\hat z_j$ & E6 \\ \rowsep
@@ -256,9 +257,19 @@ whatever its size.}
 {\item $K$ for volume-weighted means, and $K \succ 0$.
  \item Unbiased estimators of $C$ and $s^2$.
  \item Why $s^2$ is identified only when volumes vary over time, and when this model and the 2023
-   model coincide.}
-{Does the covariance between cards' monthly ratios shrink with volume?}
-{Results \hb{res:shock}, \hb{res:shock_est}}{medium}
+   model coincide.
+ \item What leaving such a term out costs: any term shared through a few columns (periods, years,
+   groups) costs the best weights an exact quadratic maximum with one unknown per column, and a mean
+   per column removes it for every covariance of the term, autocorrelated or not (Finding \F{124},
+   Results \hb{res:sharedPrice}, \hb{res:sharedFree}). Why does this not give next year's price
+   without a trend?}
+{Does the covariance between cards' monthly ratios shrink with volume? Do the cards' ratios move
+together by year? On one public triangle (CAS workers' compensation paid) a common accident-year
+effect is real, and leaving it out costs a median 1--10\% and at most 3--24\% of the mean squared
+error, depending on the noise model and on autocorrelation, which ten years do not pin down; a mean
+per accident year costs a median 0.1\% when there is no effect, at most 0.7--8\% (study S196\tg{N}).
+These are sizes for one triangle, not for the cards.}
+{Results \hb{res:shock}, \hb{res:shock_est}, \hb{res:sharedPrice}, \hb{res:sharedFree}}{medium}
 
 \ext{E3. The best linear predictor of any target}
 {The blend is one linear predictor among many, and it targets the level $\mu_j$. A price is for
@@ -651,6 +662,9 @@ Not expected, and not part of the core: take one only if the card data make it m
 \begin{itemize}\setlength{\itemsep}{1pt}
   \item A sharp bound on the cost of ignoring the correlation for three or more cohorts with
     unequal covariances (Section~2; Findings \F{49}, \F{50}).
+  \item Next year's level under an autocorrelated common year effect (E2): the target loads the
+    effect's next value, so there the autocorrelation is something to use, not only to remove
+    (Finding \F{124}).
   \item The winner's curse when cohorts are grouped from their own estimates (A3): the null floor
     (Finding \F{99}) and an unbiased adjusted between sum of squares (Finding \F{101}) are known, and so,
     numerically, is the large-$n$ excess of the adjusted group credibility: $(2/\pi)Z^2(1 - Z)\sigma^2$ per cohort
@@ -746,13 +760,20 @@ other items that are numerical, are collected after the list as ``to prove or ch
     \hb{res:givenLevelRatio}): given its level the blend's error is $z + (1 - z)\xi^2$ times the average,
     so an interval from the average error covers the outlying cohorts at about 50\%, and a bootstrap
     does not repair it.
+  \item \textbf{A shared term left out costs a problem in its columns} (Finding \F{124}, Results
+    \hb{res:sharedPrice}, \hb{res:sharedFree}): when the cells share a term through a few columns,
+    keeping the weights of the model without it costs an exact quadratic maximum with one unknown per
+    column, and a mean per column makes the price zero. A first check is one line: average the
+    cross-products of different cohorts' residuals in the same year.
   \item \textbf{Which of these are new?} The prior art of Section~2 contains the model, its best
     predictor, its pair estimators and the regression version (Poon 2013, read in full; Poon and
     Lu 2015). Checked against it and the common-effect papers (repository,
     \texttt{studies/literature.md} §10q), the blend's factor and its range, the price of the blend
-    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--18
+    form, balance, unequal histories and items 1--6 have no precedent found; items 7--10 and 11--19
     were checked less thoroughly (item 11 was searched in the repository's literature notes,
-    \S10bd, item 17 in \S10bp and item 18 in \S10bt; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
+    \S10bd, item 17 in \S10bp, item 18 in \S10bt and item 19 in \S10cj, where conditions for a zero
+price are known (Rao's class; Haslett and Puntanen) and the closest work on the size of the loss
+(Cantet 1997) was read in abstract only; the others are not yet placed in the literature). Finding \F{55} (tariff first, then experience; A1) combines known pieces. A reader with the
     NAAJ article or Stein (1999) should confirm.
 \end{enumerate}
 
@@ -923,6 +944,9 @@ series basics, simulation, R or Python.
     credibility models in practice. \emph{Scand.\ Actuar.\ J.} 2008(4). Nelder, J. A. and Verrall, R. J.
     (1997). Credibility theory and generalized linear models. \emph{ASTIN Bull.} 27(1). Copas, J. B.
     (1983). Regression, prediction and shrinkage. \emph{J. R. Stat.\ Soc.\ B} 45(3), 311--354.
+  \item El-Bassiouni, M. Y. (1991). A mixed model for loss ratio analysis. \emph{ASTIN Bull.} 21(2),
+    231--238 (random time effects common to all companies). Haslett, S. J. and Puntanen, S. (2011). On the
+    equality of the BLUPs under two linear mixed models. \emph{Metrika} 74.
   \item Stein, M. L. (1999). \emph{Interpolation of Spatial Data: Some Theory for Kriging.}
     Springer.
   \item Jewell, W. S. (1974). Credible means are exact Bayesian for exponential families.
