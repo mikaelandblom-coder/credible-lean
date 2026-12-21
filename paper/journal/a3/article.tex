@@ -727,9 +727,12 @@ so that the chain-ladder ratio of cohort $j$ is $\hat C_{jt} = X_{jt}f_t$, $X_{j
 
 So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
 exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance. Fitting the pattern on the very triangles being priced adds terms that depend
-on higher moments of the claims; we do not treat that case. A fitted pattern also biases the young years: if $\hat p_t$ is unbiased with
-$\Var\hat p_t>0$, then $\mathrm Ef_t=\mathrm E[p_t/\hat p_t]>1$ by Jensen's inequality, so $\mathrm E\hat C_{jt}\ne\mu$ for an immature year while
-a mature one keeps mean $\mu$, and the common mean that Lemma~\ref{lem:blup} and Proposition~\ref{prop:cl} need fails by the order of $\Var\hat p_t/p_t^2$.
+on higher moments of the claims; we do not treat that case. Chain ladder keeps the young years' mean: it estimates $1/p_t$ by a product of
+link ratios, which is unbiased under Mack's (1993) model, so $\mathrm Ef_t=1$ and the common mean that Lemma~\ref{lem:blup} and Proposition~\ref{prop:cl}
+need holds (Taylor 2003). An estimator unbiased for $p_t$ itself would bias them, $\mathrm E[p_t/\hat p_t]>1$ by Jensen's inequality, and so does chain ladder
+when increments are independent (Taylor 2003), by the order of $\Var\hat p_t/p_t^2$. Whether the weights of the volume rule $wp$ stay best is then a question
+about the covariance alone. The pattern's error is small against one company's noise (on the CAS paid triangle used above, at most $1.5\%$ of
+the youngest year's) but not against a whole accident year of the portfolio; we leave it open.
 Hesselager and Witting (1988) model random delay probabilities within one accident year: the fluctuations always lower the
 credibility of the claims reported so far, and large ones make it negative (Neuhaus 2026, Section~7). Remark~\ref{rem:pattern} is the same source of
 uncertainty seen across cohorts: an error in the pattern that all cohorts share is a common shock in their noise.
@@ -818,10 +821,12 @@ Issues of the repository named on the title page.
 \bib{Hesselager, O. and Witting, T. (1988). A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims. \emph{ASTIN Bull.} 18(1), 79--90, doi:10.2143/AST.18.1.2014962.}
 \bib{H\"urlimann, W. (2009). Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited. \emph{ASTIN Bull.} 39(1), 81--99, doi:10.2143/AST.39.1.2038057.}
 \bib{Isotalo, J. and Puntanen, S. (2006). Linear prediction sufficiency for new observations in the general Gauss--Markov model. \emph{Comm.\ Statist.\ Theory Methods} 35(6), 1011--1023.}
+\bib{Mack, T. (1993). Distribution-free calculation of the standard error of chain ladder reserve estimates. \emph{ASTIN Bull.} 23(2), 213--225.}
 \bib{Mack, T. (2000). Credible claims reserves: the Benktander method. \emph{ASTIN Bull.} 30(2), 333--347.}
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \bib{Neuhaus, W. (2019). One-year estimation uncertainty in some claim development models. \emph{Scand.\ Actuar.\ J.} 2019(7), 621--635, doi:10.1080/03461238.2019.1586757.}
 \bib{Neuhaus, W. (2026). The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving. \emph{Scand.\ Actuar.\ J.} 2026(4), 392--411.}
+\bib{Taylor, G. (2003). Chain ladder bias. \emph{ASTIN Bull.} 33(2), 313--330.}
 \bib{Wen, L., Wu, X. and Zhou, X. (2009). The credibility premiums for models with dependence induced by common effects. \emph{Insur.\ Math.\ Econ.} 44(1), 19--25.}
 \bib{Yeo, K. L. and Valdez, E. A. (2006). Claim dependence with common effects in credibility models. \emph{Insur.\ Math.\ Econ.} 38(3), 609--629, doi:10.1016/j.insmatheco.2005.12.006.}
 \endgroup

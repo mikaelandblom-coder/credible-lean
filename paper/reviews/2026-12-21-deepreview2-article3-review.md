@@ -30,8 +30,10 @@ are headlines that claim more than their theorem, one proof typo and one missed 
   positive price under (S), and Hachemeister's upward trend makes (S) the natural comparison. **Done 2026-12-21:** 0.12–0.62 % under (S) at moment-fitted c, τ², σⱼ² (script Part 1b, S181); sentence in Example 3.5.
 - [x] **Year effect, shared or company-specific** (CAS 5–9 %, 0–3 %): state which, and describe the four year-effect models in a few
   lines (now only in article 8, Section 4). **Done 2026-12-21:** company-specific, nothing shared across companies; four forms named in Section 5.
-- **Pattern estimation:** whether the `wp` rule survives a fitted pattern (Remark 5.4, the Jensen bias, pooled pattern error behind
-  the CAS numbers). Not planned in any article (article 2 excludes immature years, `PLAN-2.md`, Finding 91 row).
+- [x] **Pattern estimation:** whether the `wp` rule survives a fitted pattern (Remark 5.4, the Jensen bias, pooled pattern error behind
+  the CAS numbers). Not planned in any article (article 2 excludes immature years, `PLAN-2.md`, Finding 91 row). **Decided 2026-12-21:** the Jensen
+  point is answered and the article sentence corrected (chain ladder is unbiased for `1/p` under Mack's model; Taylor 2003); the weights question is
+  a general statement, not a simulation: Finding 91 (vii) (exact identity for the price, a bound, open steps), sizes on CAS in S193. Article 3 leaves it open.
 
 ## C. Not applied
 

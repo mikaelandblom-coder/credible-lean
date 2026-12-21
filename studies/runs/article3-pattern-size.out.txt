@@ -1,0 +1,13 @@
+S193: size of a pooled pattern's error against the volume rule w p (article 3, Remark 5.4; Finding 91 (vii)).
+
+== paid triangle (83 companies, cutoff 1997) ==
+developed share p by accident year 1997..1989: 0.243 0.536 0.705 0.811 0.877 0.917 0.947 0.971 0.990
+premium entering link k = 1..9 ($M): 19754 17328 14712 12116 9622 7433 5369 3489 1691 0
+fitted nu = 0.4375, tau^2 = 0.00567, portfolio mean m = 0.641
+g_t = m^2 v_t / nu (1/$M), accident year 1997..1989: 1.86e-4 7.24e-5 4.66e-5 3.41e-5 2.64e-5 2.12e-5 1.66e-5 1.18e-5 6.02e-6
+shared part, spectral radius eps: Gamma^add 0.3272, Gamma^CL 0.9314
+  (the whole youngest year against the pattern's volume: (1 - p_1) sum_j w_j,1997 / W_1 = 0.0764)
+per company, max_t g_t w_jt p_t (largest five): 0.0152 0.0122 0.0111 0.0070 0.0049; median 3.26e-4
+Hadamard parts: noise (Gamma_tt) 1.98e-4, level block (tau^2 Gamma) 9.44e-4
+eps (additive increments, all parts) = 0.3284: price of keeping w p <= eps/(1 + eps) = 0.247 of the pattern's own cost d*'Ed*
+  (Kantorovich on the whole error would allow 12.1 %: too loose; under the chain-ladder mean E is not >= 0, bound open)

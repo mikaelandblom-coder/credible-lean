@@ -2274,6 +2274,33 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `blup(K', 1, ℓ, x₀) = blup(K, 1, ℓ − x₀u, x₀)` and `predMse_{K'}(ℓ) = predMse_K(ℓ) + c·x₀² + 2x₀·uᵀd*` at it (`K'` PosDef is a hypothesis); the
    moments stay derivations. `Core.blup_add_const_one` (`blup(K, 1, ℓ + t1, x₀) = blup(K, 1, ℓ, x₀)`, `cor:Blup_const_one`) and `Core.blup_sub_smul_add_const_one` / `blup_sub_smul_eq_centered_one` (`cor:Blup_tilt_one`) give the claim "only `φ − φ̄1` moves the weights": the weights see `u` only through `u − ū1`. *General:* first order, every world with additive increments or the chain-ladder mean, the same period weights for every cohort, `φ` constant over
    a cohort's years; not in Lean.
+   **(vii) Does the volume rule `w p` survive a fitted pooled pattern? (open; question and design 2026-12-21, from the article 3 review `paper/reviews/2026-12-21-deepreview2-article3-review.md` B; sizes S193, `studies/runs/article3-pattern-size.js`.)**
+   *Question.* Article 3 (Proposition 5.1) enters each young year as its chain-ladder ultimate with the noise of volume `w p`, a known pattern. With the pattern pooled over the
+   cohorts and fitted, are the known-pattern weights still (nearly) best, for a cohort's level as target? (i)–(vi) treat the cohort means with given period weights `a`; the
+   weights *across a cohort's years* (the volume rule itself) are not covered.
+   *The mean (settles the review's Jensen point).* Chain ladder estimates `1/p_t = Π_{k≥a_t} f_k` by `Π f̂_k`. Under Mack's model (`f̂_k` unbiased and uncorrelated, Mack 1993
+   Thm 2) `π_t = E[p_t/p̂_t] = 1` for a pattern from independent data, and the chain-ladder forecast is unbiased in-sample (Taylor 2003, Thm 1; `studies/literature.md`).
+   The Jensen bias `E[p/p̂] > 1` of the article belongs to an estimator unbiased for `p` itself (a fitted curve), and to chain ladder under independent increments
+   (Taylor 2003, Thm 3: upward, from the convex `Π f̂`), where it is second order in the pattern's error. So the common mean of Proposition 5.1 holds exactly in Mack's
+   world and up to `O(Var f̂/f²)` in the additive one; the target covariance `ℓ` scales by `π` ((iv)), so it is unchanged in Mack's world.
+   *An exact identity (derivation, every world, not in Lean).* Let `K' = K + E` with the same design `X`, target and `ℓ`; `d*` the BLUP for `K`, `d'*` for `K'`, `h = d* − d'*`
+   (`Xᵀh = 0`). By the two normal equations, the price of keeping `d*` under `K'` is **`hᵀK'h = hᵀE d*`** (`hᵀK'd* = hᵀKd* + hᵀEd* = hᵀℓ + hᵀEd*`, `hᵀK'd'* = hᵀℓ`).
+   If `E = XGXᵀ` (a term in the range of the design, e.g. a pooled-pattern factor with a mean per age), `hᵀX = 0` and the price is `0`: this generalizes
+   `Core.blup_add_rankOne_of_mem_range` from rank one to any `G` (third instance, with `blup_add_rankOne_one`, `blup_add_rankTwo_one`).
+   *A bound (derivation, `E ⪰ 0`, i.e. additive increments).* With `ε = sup{hᵀEh / hᵀKh : Xᵀh = 0}`, `hᵀEh ≤ ε/(1 + ε)·hᵀK'h`, and Cauchy–Schwarz on `hᵀEd*` gives
+   **price `≤ ε/(1 + ε) · d*ᵀE d*`**: keeping the known-pattern weights costs at most a fraction `ε/(1+ε)` of what the pattern error already costs the rule (`d*ᵀEd* =
+   m²aᵀΓa` for the shared part, `a_t = Σ_j d*_jt`: (iii)'s `c`, which no weighting removes). A product of two small numbers when both are small. Kantorovich
+   (`Core.linMse_blupWeight_working_le`, `a = 1 − ε`, `A = 1 + ε`) bounds the same price by `ε²/(1 − ε²)` of the best error, which is useless at the `ε` below.
+   *Sizes on the CAS paid triangle (S193, first-order `Γ` of (i), fitted `ν`, `τ²`, `m` of S181).* The shared part's `ε` (taken over all `h`, an upper bound) is 0.33 under
+   additive increments (0.93 with (v)'s `Γ^CL`): **not small**, because the shared error is commensurate with a whole accident year of the portfolio (`(1 − p_1)Σ_j w_j/W_1`
+   = 0.076 for the youngest year alone). Per company it is small: the youngest year's pattern variance is at most 1.5 % of its own noise `ν/(wp)` (largest company; median
+   0.03 %), and the Hadamard parts (`Γ_tt` on the noise, `τ²Γ` on the level block) are below 0.1 %. So the bound gives price `≤ 0.25·d*ᵀEd*`; whether the true price is
+   near `0` (the per-company scale) or near the bound is not yet computed. Incurred: not applicable (the incurred pattern is above 1 at every lag).
+   *Open.* (a) The Lean form of the identity and the bound (Core, any `K`, `E`, design); the range case as the general `blup_add_of_mem_range`. (b) A sharper `ε` for the
+   cohort-level target: the shared factor's worst `h` spreads over all companies (an age contrast of the collective mean), while a cohort's `h` is concentrated on its
+   own years; a bound in the per-company scale (`(1 − p_t)w_jt/W_t`) would make the rule's survival a statement for every world. (c) Under the chain-ladder mean `E` is not
+   `⪰ 0` ((v): `Γ^CL` is a max-kernel), so the bound needs `|hᵀEd*|` against `hᵀK'h` with `K' ⪰ (1 − ε)K`; open. (d) The exact price on CAS at fitted moments
+   (one linear solve per company, 83 × 10 cells): a check of (b), not a substitute.
 
 92. **The cost of aggregating cells to cohort means** (2026-12-08, Deep Review lead 2, `paper/reviews/2026-12-07-deep-review.md`; `Credibility/Core/CohortMeans.lean`; → 18).
    *Question:* the thesis blends the cohort means `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` (eq. (22)). With volume shares `wⱼₜ/w_{*t}` moving over time, can the best linear unbiased
