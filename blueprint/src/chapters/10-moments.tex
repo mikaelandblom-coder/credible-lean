@@ -1475,6 +1475,23 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   $K(Ac^*) = B(Mc^*)$; Theorem~\ref{thm:Blup_aggregate_iff}.
 \end{proof}
 
+\begin{theorem}[Free for a whole family of targets]\label{thm:Blup_aggregate_forall}
+  \lean{Credibility.Core.blup_eq_mulVec_blup_aggregate_forall_iff}
+  \leanok
+  \uses{def:Blup}
+  Let $X = BN$ and $A^TB$ be invertible. Then $d^* = A\,c^*$ for every target with $\ell = Bl$ and every mean $x_0$
+  if and only if $KA = BM$ for some $M$ (equivalently $K^{-1}B = AC$: $K^{-1}$ maps the targets' span into the
+  columns of $A$). Article~3, Theorem~3.1(iv); cohort means (Theorem~\ref{thm:cohortMeans_forall}) and chain-ladder
+  ultimates are its instances.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_aggregate_lift}
+  If: Theorem~\ref{thm:Blup_aggregate_lift}. Only if: the target $\ell = Be_j$ with mean $x_0 = X^TK^{-1}Be_j$ has
+  $d^* = K^{-1}Be_j$, so $K^{-1}B = AC$ with $C$ the matrix of the lifted weights; then $B = KAC$, $A^TB = (A^TKA)C$
+  makes $C$ invertible, and $KA = BC^{-1}$.
+\end{proof}
+
 \begin{theorem}[Restricted classes]\label{thm:Blup_affine}
   \lean{Credibility.Core.predMse_affine_eq_add, Credibility.Core.predMse_affine_le,
         Credibility.Core.affineBest, Credibility.Core.affineBest_normal,
@@ -1634,11 +1651,11 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Blup_foc, lem:cellCov_aggregate, lem:cellCov_mul_aggMat}
-  If $Ac^*_k = d^*_k$, the cells' first-order condition gives $\bar KAc^*_k = B(\tau^2e_k + \delta_k1)$,
-  and applying $A^T$ ($A^TB = I$) shows this is $B(A^T\bar KA)c^*_k$. The $c^*_k = M^{-1}(\tau^2e_k + \delta_k1)$,
-  $M = A^T\bar KA$, span: summing $1^Tc^*_k = 1$ gives $m = (\tau^2 + \sum_k\delta_k)\,1^TM^{-1}1$, so
-  $\tau^2 + \sum_k\delta_k \ne 0$. Hence $\bar KA = B(A^T\bar KA)$. The converse is Theorem~\ref{thm:cohortMeans_test};
+  \uses{thm:Blup_aggregate_forall, cor:Blup_const_one, lem:cellCov_aggregate, lem:cellCov_mul_aggMat}
+  The gap $d^*(\ell, x_0) - Ac^*(A^T\ell, x_0)$ is linear in $(\ell, x_0)$ and unchanged when a multiple of $1$ is
+  added to $\ell$ (Corollary~\ref{cor:Blup_const_one}). The $J$ targets sum to $(\tau^21, J)$, so the mean alone
+  $(0, 1)$ is lossless, then each $(Be_k, 0)$ ($\tau^2 \ne 0$), then every $(Bl, x_0)$; Theorem~\ref{thm:Blup_aggregate_forall}
+  gives $\bar KA = BM$, and $M = A^T\bar KA$ as $A^TB = I$. The converse is Theorem~\ref{thm:cohortMeans_test};
   the model's case reads the entries of Lemma~\ref{lem:cellCov_mul_aggMat}.
 \end{proof}
 
@@ -1782,19 +1799,19 @@ $\ell = L_{j\cdot}$) and the matrix one of the vector Blend ($X = U$) are specia
   gives the weights. The error follows by expanding the quadratic form with $\mathbf 1^Td^* = x_0$.
 \end{proof}
 
-\begin{corollary}[One common mean: a constant shift of the target]\label{cor:Blup_const_one}
-  \lean{Credibility.Core.blup_add_const_one}
+\begin{corollary}[Adding the design to the target; one common mean: a constant shift]\label{cor:Blup_const_one}
+  \lean{Credibility.Core.blup_add_mulVec, Credibility.Core.blup_add_const_one}
   \leanok
   \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
-  Let $K \succ 0$, $X = \mathbf 1$ and $t \in \mathbb R$. Then $d^*_K(\ell + t\mathbf 1) = d^*_K(\ell)$:
+  Let $K \succ 0$ and $X$ of full column rank. Then $d^*_K(\ell + Xw) = d^*_K(\ell)$ for every $w$; for $X = \mathbf 1$,
   adding a constant to every cell's covariance with the target does not move the weights.
 \end{corollary}
 \begin{proof}
   \leanok
   \uses{lem:Blup_foc, cor:Blup_eq_of_normal}
-  By Lemma~\ref{lem:Blup_foc}, $Kd^*_K(\ell) - \ell = \gamma\mathbf 1$, so
-  $Kd^*_K(\ell) - (\ell + t\mathbf 1) = (\gamma - t)\mathbf 1$ is again a multiple of $\mathbf 1$, and
-  $\mathbf 1^Td^* = x_0$ is unchanged; Corollary~\ref{cor:Blup_eq_of_normal} gives the weights.
+  By Lemma~\ref{lem:Blup_foc}, $Kd^*_K(\ell) - \ell = X\gamma$, so
+  $Kd^*_K(\ell) - (\ell + Xw) = X(\gamma - w)$ is again in the range of $X$, and
+  $X^Td^* = x_0$ is unchanged; Corollary~\ref{cor:Blup_eq_of_normal} gives the weights.
 \end{proof}
 
 \begin{corollary}[One common mean: only the tilt's deviation moves the weights]\label{cor:Blup_tilt_one}

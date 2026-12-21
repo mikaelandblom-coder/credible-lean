@@ -3221,6 +3221,10 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    of the `m` targets span at most `m − q + 1` directions), so the proof does not carry over.
    **Practice:** "are cohort means enough to price every cohort?" is one check on `K̄A`, not one per target; if it fails, at least one
    cohort's premium is strictly better from the cells.
+   **General form (2026-12-21):** for any compression `Aᵀx` with `AᵀB` invertible and design `X = BN`, lossless for every target
+   with `ℓ = Bl` and every target mean iff `KA = BM` (equivalently `K⁻¹B = AC`); Lean `Core.blup_eq_mulVec_blup_aggregate_forall_iff`,
+   article 3, Theorem 3.1(iv). The converse above now goes through it (the `m` targets, with `X = 1`, reach every `(Bl, x₀)` by
+   linearity); chain-ladder ultimates (Finding 89) are its other instance. With `q > 1` it needs every mean `x₀`, as parked above.
 
 121. **Size belongs in `z`, not in the within-company year weights: a wrong noise exponent on the cell's premium fixes the factor and pays in the weights** (2026-12-20; Lean `VarianceBlend.LevelNoisePortfolio.mse_vRule`, `estVar_le_noiseV`, `noiseV_eq_estVar_iff`; evidence S188, S189; note `notes/size-exponent.md` §2, §6; → 69, 66).
    *Question:* with a company noise that depends on size, `σⱼ² = σ²(cⱼ/c*)^{1−κ_B}`, where should size enter: in the year weights or in the credibility factor?

@@ -56,8 +56,13 @@ model keeps the scale consistent; a Sonnet chat leaves the score to an Opus chat
 | 1 | 4 | 4 | 5 | 5 | 3 | **21** | reviews: no error in a numbered result; "promising" |
 | 3, before 2026-12-21 | 3 | 4 | 4 | 3 | 3 | **17** | reviews: "strong on practice, light on mathematical depth"; "methods paper, not a new theory"; "modest as theory for its length" |
 | 3, young years lead (e0b5626) | 3 | 4 | 4 | 4 | 3 | **18** | S 3→4: headline is "do not drop the young years" (CAS, S181, S192) instead of 0.1 % prices. Opus check 2026-12-21: agrees; no margin, and the abstract grew, so F is at risk |
+| 3, one compression criterion (2026-12-21) | 3 | 4 | 5 | 4 | 4 | **20** | G 4→5: Theorem 3.1(iv) holds for every `K̄ ≻ 0`, every compression and every target subspace `V ∋ 1`, and Corollary 3.2 and Proposition 5.1 are its instances (Lean `Core.blup_eq_mulVec_blup_aggregate_forall_iff`). F 3→4: the two halves now share one criterion and the article is slightly shorter. N stays 3: the family form is a short step from Isotalo and Puntanen (2006), and the article says so. Opus, before external re-review |
 
-**Article 3, a lift in G and F without length (Opus, 2026-12-21; to do in *lean*).** Corollary 3.2 (cohort means) and
+**Article 3, a lift in G and F without length (Opus, 2026-12-21; done 2026-12-21, see the table and `a3/CHANGELOG.md`).** Answers to the open
+questions: the hypothesis is "`V ∋ 1` of dimension `m`, targets `ℓ ∈ V`", and the criterion is `K̄⁻¹V ⊆ col A`, i.e. the columns of
+`K̄A` lie in `V`; for a finite family (the `J` levels) it suffices that their affine hull plus multiples of `1` is `V`. The Lean general
+form (`Core.blup_eq_mulVec_blup_aggregate_forall_iff`) does not replace `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`, which stays as
+the cohort instance (it reads as Corollary 3.2); its converse now goes through the general form. Original plan: Corollary 3.2 (cohort means) and
 Proposition 5.1 (chain-ladder ultimates) are the same fact proved twice: a compression is free for a family of targets.
 Goal: one general statement of when a compression `Aᵀx` keeps the best predictor for every target in a family, with
 Corollary 3.2's criterion and Proposition 5.1 as instances, and dropping or mis-weighting young years read as Theorem 3.1(ii)

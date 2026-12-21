@@ -29,7 +29,9 @@ indicator, as do the target covariances `τ²δⱼₖ` and the design `1`.
   every target (`K̄A` constant over periods). `predMse_blupWeight_eq_cells_iff` is the test for
   the thesis's model, stated as a price. The common-shock model is `Models/ShockCells.lean`.
 * The converse for every target (Finding 120): `Core.mul_eq_of_blup_eq_mulVec_blup_aggregate`
-  (any aggregation with `AᵀB = 1`), `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`: lossless for
+  (any aggregation with `AᵀB = 1`; the `J` levels span every target in the range of `B`, then the
+  general `Core.blup_eq_mulVec_blup_aggregate_forall_iff`, article 3, Theorem 3.1(iv)),
+  `Core.blup_cells_eq_cohortAgg_mulVec_forall_iff`: lossless for
   every `μₖ` iff `K̄A` is constant over periods; for the thesis's model
   `blup_cells_eq_aggMat_mulVec_blupWeight_iff` (iff `σᵢₜ/σⱼₜ` is flat for correlated pairs,
   `cellCov_mul_aggMat_const_iff`). One target is not enough in general (Finding 120).
@@ -51,10 +53,11 @@ variable {n m : Type*} [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]
 /-- **Lossless for every target forces `KA = B(AᵀKA)`** (Finding 120). Take aggregated data `Aᵀx`
 with `AᵀB = 1` and one common mean `1 = B1`, and targets with covariances `ℓₖ = B(τ²eₖ)`,
 `τ² ≠ 0` (a cohort level `μₖ`: cells `B`, cohort means `A`). If the best predictor from `x` is
-the lifted best one from `Aᵀx` for *every* `k`, then `KA` lies in the range of `B`, the hypothesis
-of the lifting lemma `blup_eq_mulVec_blup_aggregate`. Proof: `KAcₖ = BMcₖ` (`M = AᵀKA`) for
-each best aggregated `cₖ`, and the `cₖ = M⁻¹(τ²eₖ + δₖ1)` span, since summing their
-unbiasedness constraints gives `|m| = (τ² + Σδₖ)·1ᵀM⁻¹1`. -/
+the lifted best one from `Aᵀx` for *every* `k`, then `KA` lies in the range of `B`. Proof: the gap
+between the two predictors is linear in the target and its mean and ignores a multiple of `1`
+added to the target (`blup_add_mulVec`); the `k` targets sum to `τ²1` with mean `|m|`, so the mean
+alone is lossless, then every `eₖ`, then every target in the range of `B`, and
+`blup_eq_mulVec_blup_aggregate_forall_iff` gives `KA = BM`. -/
 theorem mul_eq_of_blup_eq_mulVec_blup_aggregate [Nonempty m] {K : Matrix n n ℝ} (hK : K.PosDef) {A B : Matrix n m ℝ}
     (hAB : Aᵀ * B = 1) (hB : B *ᵥ 1 = 1) {τ2 : ℝ} (hτ : τ2 ≠ 0)
     (h : ∀ k, blup K (replicateCol Unit (1 : n → ℝ)) (B *ᵥ (τ2 • (1 : Matrix m m ℝ)) k) 1
@@ -69,75 +72,86 @@ theorem mul_eq_of_blup_eq_mulVec_blup_aggregate [Nonempty m] {K : Matrix n n ℝ
     intro u w huw
     have e : ∀ x, x = (Aᵀ * B)ᵀ *ᵥ x := fun x => by rw [hAB, transpose_one, one_mulVec]
     rw [e u, e w, transpose_mul, transpose_transpose, ← mulVec_mulVec, ← mulVec_mulVec, huw]
+  set X := replicateCol Unit (1 : n → ℝ) with hX
+  set X' := replicateCol Unit (1 : m → ℝ) with hX'
   set M := Aᵀ * K * A with hMdef
   have hM : M.PosDef := by
     simpa [conjTranspose_eq_transpose_of_trivial] using hK.conjTranspose_mul_mul_same hA
-  have hMu : IsUnit M.det := isUnit_iff_ne_zero.2 hM.det_pos.ne'
-  set e : m → m → ℝ := fun k => (τ2 • (1 : Matrix m m ℝ)) k with he
-  set c : m → m → ℝ := fun k => blup M (replicateCol Unit (1 : m → ℝ)) (e k) 1 with hc
-  have hcol : ∀ {p : Type _} [Fintype p] (γ : Unit → ℝ),
-      replicateCol Unit (1 : p → ℝ) *ᵥ γ = γ () • (1 : p → ℝ) := by
-    intro p _ γ; funext i; simp [mulVec, dotProduct, replicateCol]
-  -- the cells' first-order condition, with `d* = Ac*`: `KAcₖ = B(τ²eₖ + δₖ1)`
-  have hfoc : ∀ k, ∃ δ : ℝ, K *ᵥ (A *ᵥ c k) = B *ᵥ (e k + δ • 1) := by
-    intro k
-    obtain ⟨γ, hγ⟩ : ∃ γ : Unit → ℝ, K *ᵥ blup K (replicateCol Unit (1 : n → ℝ)) (B *ᵥ e k) 1
-        - B *ᵥ e k = replicateCol Unit (1 : n → ℝ) *ᵥ γ := ⟨_, mulVec_blup hK _ _ _⟩
-    refine ⟨γ (), ?_⟩
-    rw [h k, hcol, ← hB, ← mulVec_smul] at hγ
-    rw [mulVec_add, ← hγ, add_sub_cancel]
-  choose δ hδ using hfoc
-  -- applying `Aᵀ`: `Mcₖ = τ²eₖ + δₖ1`, so `KAcₖ = BMcₖ`
-  have hMc : ∀ k, M *ᵥ c k = e k + δ k • 1 := by
-    intro k
-    rw [hMdef, ← mulVec_mulVec, ← mulVec_mulVec, hδ k, mulVec_mulVec, hAB, one_mulVec]
-  have hKc : ∀ k, (K * A - B * M) *ᵥ c k = 0 := by
-    intro k
-    rw [sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hδ k, hMc k, sub_self]
-  -- unbiasedness: `1ᵀcₖ = 1`
-  have hsum : ∀ k, ∑ i, c k i = 1 := by
-    intro k
-    have := transpose_mulVec_blup hM replicateCol_one_mulVec_injective (e k) (1 : Unit → ℝ)
-    rw [replicateCol_one_transpose_mulVec] at this
-    exact congrFun this ()
-  -- `cₖ = M⁻¹(τ²eₖ + δₖ1)`
-  have hcinv : ∀ k, c k = M⁻¹ *ᵥ (e k + δ k • 1) := by
-    intro k
-    rw [← hMc k, mulVec_mulVec, nonsing_inv_mul _ hMu, one_mulVec]
-  set G := (K * A - B * M) * M⁻¹ with hG
-  have hGv : ∀ k, G *ᵥ (e k + δ k • 1) = 0 := by
-    intro k; rw [hG, ← mulVec_mulVec, ← hcinv k, hKc k]
-  -- `τ² + Σδ ≠ 0`, from summing the unbiasedness constraints
-  have hsumv : ∑ k, (e k + δ k • (1 : m → ℝ)) = (τ2 + ∑ k, δ k) • (1 : m → ℝ) := by
-    funext i
-    simp [he, Finset.sum_apply, Finset.sum_add_distrib, Matrix.one_apply]
-  have hS : τ2 + ∑ k, δ k ≠ 0 := by
-    intro h0
-    have h1 : ∑ k, ∑ i, c k i = (Fintype.card m : ℝ) := by simp [hsum]
-    have h2 : ∑ k, ∑ i, c k i = ∑ i, (M⁻¹ *ᵥ ∑ k, (e k + δ k • (1 : m → ℝ))) i := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [mulVec_sum, Finset.sum_apply]
-      exact Finset.sum_congr rfl fun k _ => by rw [hcinv k]
-    rw [hsumv, h0, zero_smul, mulVec_zero] at h2
-    simp only [Pi.zero_apply, Finset.sum_const_zero] at h2
-    rw [h2] at h1
-    exact (Nat.cast_ne_zero.2 Fintype.card_ne_zero) h1.symm
-  -- so `G1 = 0`, then every column of `G` is `0`
-  have hG1 : G *ᵥ 1 = 0 := by
-    have : ∑ k, G *ᵥ (e k + δ k • 1) = (τ2 + ∑ k, δ k) • (G *ᵥ 1) := by
-      rw [← mulVec_sum, hsumv, mulVec_smul]
-    rw [Finset.sum_eq_zero fun k _ => hGv k] at this
-    exact (smul_eq_zero.1 this.symm).resolve_left hS
-  have hG0 : G = 0 := by
-    ext i k
-    have := congrFun (hGv k) i
-    rw [mulVec_add, mulVec_smul, hG1, smul_zero, add_zero, he] at this
-    simpa [mulVec, dotProduct, Matrix.one_apply, hτ] using this
-  have : K * A - B * M = G * M := by
-    rw [hG, Matrix.mul_assoc, nonsing_inv_mul _ hMu, Matrix.mul_one]
-  rw [hG0, Matrix.zero_mul] at this
-  exact sub_eq_zero.1 this
+  have hXB : X = B * X' := by
+    ext x u
+    simpa [hX, hX', replicateCol, Matrix.mul_apply, mulVec, dotProduct] using (congrFun hB x).symm
+  have hAX : Aᵀ * X = X' := by rw [hXB, ← Matrix.mul_assoc, hAB, Matrix.one_mul]
+  -- the gap between the two predictors is linear in the target and its mean
+  let D : (m → ℝ) × (Unit → ℝ) →ₗ[ℝ] (n → ℝ) :=
+    { toFun := fun p => blup K X (B *ᵥ p.1) p.2 - A *ᵥ blup M X' p.1 p.2
+      map_add' := fun p p' => by
+        have h1 := blup_smul_add K X 1 (B *ᵥ p.1) (B *ᵥ p'.1) p.2 p'.2
+        have h2 := blup_smul_add M X' 1 p.1 p'.1 p.2 p'.2
+        simp only [one_smul] at h1 h2
+        simp only [Prod.fst_add, Prod.snd_add, mulVec_add, h1, h2]
+        abel
+      map_smul' := fun r p => by
+        have h1 := blup_smul_add K X r (B *ᵥ p.1) 0 p.2 0
+        have h2 := blup_smul_add M X' r p.1 0 p.2 0
+        have z1 : blup K X 0 0 = 0 := by simp [blup]
+        have z2 : blup M X' 0 0 = 0 := by simp [blup]
+        simp only [add_zero, z1, z2] at h1 h2
+        simp only [Prod.smul_fst, Prod.smul_snd, mulVec_smul, h1, h2, RingHom.id_apply,
+          smul_sub] }
+  have hD : ∀ l x, D (l, x) = blup K X (B *ᵥ l) x - A *ᵥ blup M X' l x := fun _ _ => rfl
+  -- adding the design to the target changes neither predictor
+  have hinv : ∀ w x, D (X' *ᵥ w, x) = D (0, x) := by
+    intro w x
+    have hBX : B *ᵥ (X' *ᵥ w) = 0 + X *ᵥ w := by rw [zero_add, hXB, mulVec_mulVec]
+    rw [hD, hD, hBX, blup_add_mulVec hK (hX ▸ replicateCol_one_mulVec_injective),
+      ← zero_add (X' *ᵥ w), blup_add_mulVec hM (hX' ▸ replicateCol_one_mulVec_injective),
+      mulVec_zero]
+  have hk : ∀ k, D ((τ2 • (1 : Matrix m m ℝ)) k, 1) = 0 := fun k => by rw [hD, h k, sub_self]
+  -- summing the targets: the mean alone (`ℓ = 0`, `x₀ = 1`) is lossless
+  have h01 : D (0, 1) = 0 := by
+    have hs : ∑ k, ((τ2 • (1 : Matrix m m ℝ)) k, (1 : Unit → ℝ))
+        = (X' *ᵥ fun _ => τ2, (Fintype.card m : ℝ) • (1 : Unit → ℝ)) := by
+      ext i
+      · simp only [Prod.fst_sum]
+        change (∑ k : m, (fun j => (τ2 • (1 : Matrix m m ℝ)) k j)) i = _
+        rw [Finset.sum_apply]
+        simp [Matrix.one_apply, hX', replicateCol, mulVec, dotProduct]
+      · simp [Prod.snd_sum, Finset.sum_apply]
+    have := map_sum D (fun k => ((τ2 • (1 : Matrix m m ℝ)) k, (1 : Unit → ℝ))) univ
+    rw [hs, hinv, Finset.sum_eq_zero fun k _ => hk k] at this
+    have e : ((0 : m → ℝ), (Fintype.card m : ℝ) • (1 : Unit → ℝ))
+        = (Fintype.card m : ℝ) • ((0 : m → ℝ), (1 : Unit → ℝ)) := by simp
+    rw [e, map_smul] at this
+    exact (smul_eq_zero.1 this).resolve_left (Nat.cast_ne_zero.2 Fintype.card_ne_zero)
+  -- then each `ℓ = eₖ` with mean `0`, and by linearity every target
+  have hD0 : D = 0 := by
+    apply LinearMap.prod_ext
+    · refine LinearMap.pi_ext fun k r => ?_
+      have e : ((τ2 • (1 : Matrix m m ℝ)) k, (1 : Unit → ℝ))
+          = τ2 • (Pi.single k 1, 0) + ((0 : m → ℝ), (1 : Unit → ℝ)) := by
+        ext i <;> simp [Matrix.one_apply, Pi.single_apply, eq_comm]
+      have h1 := hk k
+      rw [e, map_add, h01, add_zero, map_smul] at h1
+      have h2 := (smul_eq_zero.1 h1).resolve_left hτ
+      have e2 : ((Pi.single k r : m → ℝ), (0 : Unit → ℝ)) = r • (Pi.single k 1, 0) := by
+        ext i <;> simp [Pi.single_apply]
+      simp only [LinearMap.coe_comp, LinearMap.coe_inl, Function.comp_apply, LinearMap.zero_apply]
+      rw [e2, map_smul, h2, smul_zero]
+    · refine LinearMap.pi_ext fun u r => ?_
+      have e2 : ((0 : m → ℝ), (Pi.single u r : Unit → ℝ)) = r • ((0 : m → ℝ), (1 : Unit → ℝ)) := by
+        ext i
+        · simp
+        · simp [Subsingleton.elim i u]
+      simp only [LinearMap.coe_comp, LinearMap.coe_inr, Function.comp_apply, LinearMap.zero_apply]
+      rw [e2, map_smul, h01, smul_zero]
+  have hall : ∀ (l : m → ℝ) (x₀ : Unit → ℝ), blup K X (B *ᵥ l) x₀
+      = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ (B *ᵥ l)) x₀ := by
+    intro l x₀
+    rw [hAX, mulVec_mulVec, hAB, one_mulVec, ← sub_eq_zero, ← hD, hD0, LinearMap.zero_apply]
+  obtain ⟨M', hKA⟩ := (blup_eq_mulVec_blup_aggregate_forall_iff hK
+    (hX ▸ replicateCol_one_mulVec_injective) hXB (by rw [hAB]; exact isUnit_one)).1 hall
+  have : M = M' := by rw [hMdef, Matrix.mul_assoc, hKA, ← Matrix.mul_assoc, hAB, Matrix.one_mul]
+  rw [this, hKA]
 
 end Converse
 

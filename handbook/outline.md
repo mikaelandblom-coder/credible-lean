@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- (2026-12-21) Lossless compression for a family of targets: `Core.blup_eq_mulVec_blup_aggregate_forall_iff` (free for every `ℓ ∈ col B` iff `KA = BM`); could join the lossless-aggregation entries that link `Core.blup_eq_mulVec_blup_aggregate` as their "iff" form, with cohort means and chain-ladder ultimates as the two readings (article 3, Theorem 3.1(iv)).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

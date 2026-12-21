@@ -202,6 +202,17 @@ theorem eq_blup_of_normal {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q �
   eq_blup_of_isUnit (isUnit_iff_ne_zero.2 hK.det_pos.ne')
     (isUnit_iff_ne_zero.2 (info_posDef hK hX).det_pos.ne') (by rw [← he, add_sub_cancel]) hex
 
+/-- **Adding the design to the target does not move the weights**: `Cov(x, Y)` and
+`Cov(x, Y) + Xw` give the same best weights, since the first-order condition `Kd - ℓ = Xγ`
+absorbs `Xw` into `γ` (for `X = 1`, `blup_add_const_one`). -/
+theorem blup_add_mulVec {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ}
+    (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (w x₀ : q → ℝ) :
+    blup K X (ℓ + X *ᵥ w) x₀ = blup K X ℓ x₀ := by
+  refine (eq_blup_of_normal hK hX _ x₀ (c := (Xᵀ * K⁻¹ * X)⁻¹ *ᵥ (x₀ - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ)) - w)
+    ?_ (transpose_mulVec_blup hK hX ℓ x₀)).symm
+  rw [mulVec_sub, ← mulVec_blup hK X ℓ x₀]
+  abel
+
 /-- **A target confounded with the fixed effects gets zero weights**: with target mean `0`,
 the predictor is `0` iff `ℓ = Xu` for some `u`, i.e. `Cov(x, Y)` lies in the column space of the
 design (e.g. the same covariance with every cell when `X = 1`). -/
@@ -478,6 +489,51 @@ theorem predMse_blup_aggregate_eq {m : Type*} [Fintype m] [DecidableEq m]
   have h := blup_eq_mulVec_blup_aggregate hK hX ℓ x₀ hKA hℓ hXB hAB
   rw [predMse_mulVec, ← h]
 
+/-- **When a compression keeps the best predictor of every target** (article 3, Theorem 3.1(iv)):
+let the design lie in the range of `B` (`X = BN`) and `AᵀB` be invertible. The best predictor
+from the compressed data `Aᵀx`, lifted to `x` as `Ac*`, is the best predictor from `x` for every
+target whose covariances with `x` lie in the range of `B` (`ℓ = Bl`), and every target mean
+`x₀`, iff `KA` lies in the range of `B` (`KA = BM`). Equivalently `K⁻¹B = AC`: `K⁻¹` maps the
+targets' span into the compression's columns, the column-space form of linear prediction
+sufficiency (Isotalo and Puntanen 2006), here for a whole family at once. Instances: cohort
+means (`B` the cohort indicator: `KA` constant over each cohort's periods,
+`blup_cells_eq_cohortAgg_mulVec_forall_iff`) and chain-ladder ultimates (`B` the year
+indicator scaled by volume and pattern, `UltimatesPricing.blup_cells_eq_clMat_mulVec_blup`).
+The "if" part is `blup_eq_mulVec_blup_aggregate`; for "only if", the target `ℓ = Bl` with mean
+`XᵀK⁻¹ℓ` has best weights `K⁻¹ℓ`, which must lie in the range of `A`. -/
+theorem blup_eq_mulVec_blup_aggregate_forall_iff {m : Type*} [Fintype m] [DecidableEq m]
+    {K : Matrix n n ℝ} (hK : K.PosDef) {X : Matrix n q ℝ} (hX : Function.Injective X.mulVec)
+    {A B : Matrix n m ℝ} {N : Matrix m q ℝ} (hXB : X = B * N) (hAB : IsUnit (Aᵀ * B)) :
+    (∀ (l : m → ℝ) (x₀ : q → ℝ), blup K X (B *ᵥ l) x₀
+        = A *ᵥ blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ (B *ᵥ l)) x₀)
+      ↔ ∃ M : Matrix m m ℝ, K * A = B * M := by
+  refine ⟨fun h => ?_, fun ⟨M, hKA⟩ l x₀ =>
+    blup_eq_mulVec_blup_aggregate hK hX (B *ᵥ l) x₀ hKA rfl hXB hAB⟩
+  have hKu : IsUnit K.det := isUnit_iff_ne_zero.2 hK.det_pos.ne'
+  -- the target `Beⱼ` with mean `XᵀK⁻¹Beⱼ` has best weights `K⁻¹Beⱼ`; they lie in the range of `A`
+  set c : m → m → ℝ := fun j => blup (Aᵀ * K * A) (Aᵀ * X) (Aᵀ *ᵥ (B *ᵥ Pi.single j 1))
+    (Xᵀ *ᵥ (K⁻¹ *ᵥ (B *ᵥ Pi.single j 1))) with hc
+  have hcol : ∀ j, K⁻¹ *ᵥ (B *ᵥ Pi.single j 1) = A *ᵥ c j := by
+    intro j
+    rw [hc, ← h, blup, sub_self, mulVec_zero, mulVec_zero, add_zero]
+  set C : Matrix m m ℝ := Matrix.of fun i j => c j i with hC
+  have hKB : K⁻¹ * B = A * C := by
+    ext i j
+    have := congrFun (hcol j) i
+    rw [mulVec_mulVec, mulVec_single_one, Matrix.col_apply] at this
+    rw [this]
+    simp [hC, Matrix.mul_apply, mulVec, dotProduct]
+  -- so `B = KAC`, and `AᵀB = (AᵀKA)C` invertible makes `C` invertible
+  have hB : B = K * A * C := by
+    rw [Matrix.mul_assoc, ← hKB, ← Matrix.mul_assoc, mul_nonsing_inv _ hKu, Matrix.one_mul]
+  have hCu : IsUnit C := by
+    have : Aᵀ * B = (Aᵀ * K * A) * C := by rw [hB]; simp only [Matrix.mul_assoc]
+    rw [this] at hAB
+    exact isUnit_of_mul_isUnit_right hAB
+  refine ⟨C⁻¹, ?_⟩
+  rw [hB, Matrix.mul_assoc, mul_nonsing_inv _ ((Matrix.isUnit_iff_isUnit_det C).1 hCu),
+    Matrix.mul_one]
+
 /-- **Nested designs** (a Kruskal-type condition): if the coarse design is `X₁ = X₂M` with
 `x₀₁ = Mᵀx₀₂`, the fine predictor equals the coarse one iff the coarse `d*` meets the fine
 constraints `X₂ᵀd = x₀₂`. -/
@@ -742,22 +798,9 @@ theorem blup_add_const_one [Nonempty n] {K : Matrix n n ℝ} (hK : K.PosDef) (�
     funext s
     have := congrFun h i
     simpa [mulVec, dotProduct, Subsingleton.elim s ()] using this
-  set X : Matrix n Unit ℝ := Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ) with hXdef
-  have key := mulVec_blup hK X ℓ (fun _ => x₀)
-  set b := ((Xᵀ * K⁻¹ * X)⁻¹ *ᵥ ((fun _ => x₀) - Xᵀ *ᵥ (K⁻¹ *ᵥ ℓ))) with hb
-  have hs : ∀ a : ℝ, X *ᵥ (fun _ : Unit => a) = a • (1 : n → ℝ) := by
-    intro a; funext i; simp [hXdef, mulVec, dotProduct]
-  have hone : X *ᵥ b = (b ()) • (1 : n → ℝ) := by
-    funext i; simp [hXdef, mulVec, dotProduct]
-  symm
-  refine eq_blup_of_normal hK hX _ _ (c := fun _ => b () - t) ?_
-    (transpose_mulVec_blup hK hX _ _)
-  rw [hs, mulVec_sub] at *
-  rw [hone] at key
-  have : K *ᵥ blup K X ℓ (fun _ => x₀) = ℓ + (b ()) • (1 : n → ℝ) := by
-    rw [← key]; abel
-  rw [this]
-  module
+  have e : t • (1 : n → ℝ) = (Matrix.of fun (_ : n) (_ : Unit) => (1 : ℝ)) *ᵥ fun _ => t := by
+    funext i; simp [mulVec, dotProduct]
+  rw [e, blup_add_mulVec hK hX]
 
 /-- **Only the deviation of the tilt moves the weights** (Finding 91 (vi): "only `φ - φ̄1`
 moves the weights"): in `blup_add_rankTwo_one` the shifted target `ℓ - x₀u` can be replaced by

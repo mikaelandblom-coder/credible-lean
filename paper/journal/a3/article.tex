@@ -149,6 +149,8 @@ uses the common-shock form throughout.
     linear compression of the cells, such as cohort means, annual means, a cohort's own years
     or group averages, is the best predictor of the compressed data; every unbiased rule on it loses against the full-data
     predictor exactly a quadratic form in the difference of the weights, which adds its own suboptimality to the price of compressing.
+    One criterion says when a compression is free for a whole family of targets (Theorem~\ref{thm:price}(iv)); cohort means and chain-ladder
+    ultimates are its two instances.
 \end{enumerate}
 The living paper (Andblom 2026b) gives the full account, the other extensions, and the simulation studies. This
 article builds on article~1 and cites its results by number (``article~1, Lemma~4.8''); where it needs one of them it
@@ -166,7 +168,7 @@ Table~\ref{tab:novelty} sets each contribution against the closest work we know 
   \midrule
   Goldberger (1962); Baksalary and Kala (1981); Isotalo and Puntanen (2006) &
   The BLUP under any covariance; when a linear transformation of the data keeps it (linear sufficiency) &
-  The exact price when it does not, for every compression; the test read on cohorts and periods, under both noise models \\
+  The exact price when it does not, for every compression; the criterion for a family of targets, read on cohorts and periods (both noise models) and on development rows \\
   Hesselager and Witting (1988); Neuhaus (2019, 2026) &
   Credibility for one accident year with claims weighted by the developed share &
   Chain-ladder ultimates at volume $wp$ lose nothing for a whole portfolio, for any covariance of the rows \\
@@ -288,7 +290,7 @@ and refer to article~1 for the proofs (two lines each).
 
 The cell predictor $d^*$ of Lemma~\ref{lem:blup} (with $y=x$, $\Sigma=\Kc$ and $\ell$ as above) is the best
 unbiased rule on the cells. The next theorem prices every rule that uses less, and says when the best of them
-loses nothing.
+loses nothing, for one target and for a family of targets.
 
 \begin{theorem}[The price of a restricted rule]\label{thm:price}
   Let $\Kc\succ 0$, let $A$ be an $n\times m$ matrix of full column rank with $\one^\top A=\one^\top$, and put
@@ -307,6 +309,8 @@ loses nothing.
     \item[(iii)] Let $A$ be the cohort-mean matrix of Section~\ref{sec:setting}, and the target a cohort's level. The
       price of the best rule on the cohort means is zero if and only if, for every cohort $i$, the number
       $(\Kc Ac^*)_{(i,t)}$ is the same for all periods $t$.
+    \item[(iv)] Let $V\subseteq\mathbb R^n$ be a subspace of dimension $m$ that contains $\one$. The best compressed rule loses nothing,
+      $Ac^*=d^*$, for every target whose covariance vector $\ell$ lies in $V$, if and only if the columns of $\Kc A$ lie in $V$.
   \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -322,12 +326,18 @@ loses nothing.
   $K_Ac^*-\ell_A=A^\top g-\ell_A$ is constant by Lemma~\ref{lem:blup} applied to the compressed data, so
   $g_i-\tau^2\delta_{ik}=m$ for all $i$, that is $g-\ell=m\one$ on every cell. Since $\one^\top Ac^*=1$,
   the second part of Lemma~\ref{lem:blup} gives $Ac^*=d^*$.
+  (iv) By Lemma~\ref{lem:blup}, $d^*=\Kc^{-1}\ell+(1-\one^\top\Kc^{-1}\ell)\,\Kc^{-1}\one/\one^\top\Kc^{-1}\one$. As $\Kc A$ and $A$ have rank $m$,
+  the columns of $\Kc A$ lie in $V$ iff $\Kc A$ spans $V$, that is iff $\Kc^{-1}V\subseteq\operatorname{col}A$.
+  \emph{If:} for $\ell\in V$ both terms of $d^*$ lie in $\operatorname{col}A$, so $d^*=Ac$ with $\one^\top c=\one^\top d^*=1$; as $c^*$ is best on $A^\top x$, (i) gives
+  $\err_x(Ac^*)\le\err_x(Ac)=\err_x(d^*)$, and (ii) gives $Ac^*=d^*$. \emph{Only if:} the target $\ell=0\in V$ puts
+  $\Kc^{-1}\one$ in $\operatorname{col}A$, and then every $\ell\in V$ puts $\Kc^{-1}\ell=d^*-(1-\one^\top\Kc^{-1}\ell)\Kc^{-1}\one$ there.
 \end{proof}
 
 In words, a compressed data set can only do worse, by a squared distance between its weights and the best ones, measured with
 the covariance of the cells. Part (iii) turns ``is the compression lossless'' into a check on one vector: apply the cell
 covariance to the best cohort-mean weights spread over the periods, and ask whether each cohort sees the same value in
-every period. Part (ii) is the analogue, one level down, of article~1's price of the blend form (its Theorem~6.2): there the
+every period. Part (iv) does it for all targets at once: free for every target whose covariances have the shape $V$ exactly when $\Kc A$ has it.
+Part (ii) is the analogue, one level down, of article~1's price of the blend form (its Theorem~6.2): there the
 blend is priced against the best rule on the means, here a rule on the means is priced against the best rule on the cells.
 Section~\ref{sec:reading} adds the two.
 
@@ -347,15 +357,11 @@ Section~\ref{sec:reading} adds the two.
   \end{enumerate}
 \end{corollary}
 \begin{proof}
-  \emph{If.} If $\Kc A$ is constant over periods, so is $\Kc Ac^*$, and Theorem~\ref{thm:price}(iii) gives the price zero; the targets are arbitrary.
-  \emph{Only if.} Suppose the price is zero for target $\mu_k$. The first-order condition of the cell predictor then says that $\Kc Ac^*_k$
-  is the cohort indicator applied to a vector of one number per cohort, namely $\tau^2$ on cohort $k$ plus a multiplier for unbiasedness; applying
-  $A^{\top}$, which turns a cohort's periods into their weighted mean, shows that this vector is $(A^{\top}\Kc A)c^*_k$. So
-  $\Kc A-B(A^{\top}\Kc A)$, with $B$ the cohort indicator, kills the best cohort-mean weights $c^*_k$ of every target. These vectors span all cohorts:
-  with $K_A=A^{\top}\Kc A$ and target covariance $\tau^2e_k$, Lemma~\ref{lem:blup} gives
-  $c^*_k=\tau^2K_A^{-1}e_k+(1-\tau^2\mathbf 1^{\top}K_A^{-1}e_k)\,K_A^{-1}\mathbf 1/(\mathbf 1^{\top}K_A^{-1}\mathbf 1)$, and summing over the $J$ targets,
-  $\sum_kc^*_k=J\,K_A^{-1}\mathbf 1/(\mathbf 1^{\top}K_A^{-1}\mathbf 1)$. So $K_A^{-1}\mathbf 1$ is in their span, and then, as $\tau^2>0$, so is every $K_A^{-1}e_k$. A matrix that kills a spanning set is zero, so
-  $\Kc A=B(A^{\top}\Kc A)$, which is constant over each cohort's periods. For the two models, the entries are $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
+  Take $V$ the vectors constant over each cohort's periods, of dimension $J$; it contains $\one$ and the target covariances $\tau^2\delta_{jk}$.
+  \emph{If} is Theorem~\ref{thm:price}(iv). \emph{Only if:} by the formula of Lemma~\ref{lem:blup}, $d^*$ is affine in $\ell$, and adding $s\one$ to $\ell$ leaves it unchanged (its two terms move by
+  $\pm s\Kc^{-1}\one$); the same holds for $c^*$, as $A^\top\one=\one$. So the targets for which $Ac^*=d^*$ form an affine set closed under adding multiples of $\one$.
+  It contains the $J$ cohort levels, whose affine combinations with weights $\lambda_k$ give the covariances $\tau^2\lambda_k$ on cohort $k$ with $\sum_k\lambda_k=1$;
+  adding $s\one$ reaches every vector of $V$. So the price is zero for every $\ell\in V$, and Theorem~\ref{thm:price}(iv) gives the condition. For the two models, the entries are $(\Kc A)_{(i,s),j}=\sum_t\Kc_{(i,s),(j,t)}a_{jt}$. The part $\tau^2\delta_{ij}$ of $\Kc$
   contributes $\tau^2\delta_{ij}\sum_ta_{jt}=\tau^2\delta_{ij}$, the same in every period; the noise contributes only through $t=s$, because the noise is
   uncorrelated across periods.
   (a) By (M2), $(\Kc A)_{(i,s),j}=\tau^2\delta_{ij}+\rho_{ij}\sigma_{is}\sigma_{js}a_{js}$. Inverse-variance weights are
@@ -367,15 +373,14 @@ Section~\ref{sec:reading} adds the two.
   the second says that $w_{jt}$ does not depend on $t$.
 \end{proof}
 
-In the language of linear models, Corollary~\ref{cor:free} says when the cohort means $A^{\top}x$ are \emph{linearly prediction sufficient}:
-when the best linear unbiased predictor of every target is a linear function of them. Linear sufficiency for estimators goes back to
-Baksalary and Kala (1981); Isotalo and Puntanen (2006) extend it to predictors and characterize it through column spaces. The corollary is
-that criterion read at the level of cohorts and periods, where it becomes a check an actuary can make on $\Kc A$.
+In the language of linear models, Theorem~\ref{thm:price}(iv) says when the compressed data $A^{\top}x$ are \emph{linearly prediction sufficient}
+for a family of targets. Linear sufficiency goes back to Baksalary and Kala (1981) for estimators (here the step $\Kc^{-1}\one\in\operatorname{col}A$);
+Isotalo and Puntanen (2006) characterize it for predicting one new observation, as (iii) does. Part (iv), for a subspace of targets, is a short
+step from theirs that we have not found stated; what we claim is that form and its two readings, on cohorts here and on development rows in Section~\ref{sec:immature}.
 
 \begin{remark}[Which noise model: proportional volumes are not enough under a common shock]\label{rem:shock}
   \emph{Why cohort means can lose.} With correlated noise and changing shares, the cell predictor can use two cohorts' cells of the same period to cancel the noise they share,
-  and it can give a period a different weight for each cohort; the cohort mean fixes one set of period weights per cohort, whatever the target. The price is the squared distance, in the metric $\Kc$,
-  between what the cohort-mean rule does and what the cell rule does (Theorem~\ref{thm:price}). Whether the best period weights agree across cohorts depends on the noise model.
+  and it can give a period a different weight for each cohort; the cohort mean fixes one set of period weights per cohort, whatever the target. Whether the best period weights agree across cohorts depends on the noise model.
   Under (M2) the noise covariance of two cohorts in a period, $\rho_{ij}\sigma_{it}\sigma_{jt}$, follows the volumes. If the
   volumes of all cohorts move together, every period has the same share in every cohort, so the cohort means carry a period's noise to
   all cohorts in the same proportion and nothing is lost. Under (S) the shared part $C_{ij}$ does not fall with volume at all, while a cohort's own variance $C_{jj}+\sigma^2/w_{jt}$ falls less than in proportion to its volume;
@@ -543,20 +548,14 @@ row level whose independent noise has the variance of a row of volume $w_up_u$.
   \end{enumerate}
 \end{proposition}
 \begin{proof}
-  \emph{Plan.} The compression $\Gamma$ has $\Sigma\Gamma$ constant over the cells of each row, the condition of Corollary~\ref{cor:free} transplanted to rows, so that
-  the best use of the ultimates is the best use of the cells.
-  \emph{Step 1: two identities.} Let $H$ be the cells-by-rows indicator, $H_{iu} = [i \in u]$, and $u(i)$ the row of cell $i$. Since $\sum_{i \in u}y_i/p_u = 1$,
-  $\Gamma^\top H = I$. The cell covariance is $\Sigma = HRH^\top + \diag(n_i)$ with $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so
+  Let $H$ be the cells-by-rows indicator, $H_{iu} = [i \in u]$, and $u(i)$ the row of cell $i$. Since $\sum_{i \in u}y_i/p_u = 1$,
+  $\Gamma^\top H = I$ and $\one^\top\Gamma=\one^\top$. The cell covariance is $\Sigma = HRH^\top + \diag(n_i)$ with $n_i = \nu_{u(i)}/(w_{u(i)}y_i)$, so
   \[
     (\Sigma\Gamma a)_i = (RH^\top\Gamma a)_{u(i)} + n_i\,\frac{y_ia_{u(i)}}{p_{u(i)}} = (Ra)_{u(i)} + \frac{\nu_{u(i)}}{w_{u(i)}p_{u(i)}}\,a_{u(i)} = (K_xa)_{u(i)} ,
   \]
-  that is $\Sigma\Gamma = HK_x$, and hence $\Gamma^\top\Sigma\Gamma = \Gamma^\top HK_x = K_x$. By assumption $\ell_i$ depends on $i$ through $u(i)$ only, so $\ell = H\ell_x$ and
-  $\Gamma^\top\ell = \ell_x$.
-  \emph{Step 2: (i).} $\err_r(\Gamma a) = a^\top\Gamma^\top\Sigma\Gamma a - 2a^\top\Gamma^\top\ell + \Var Y = a^\top K_xa - 2a^\top\ell_x + \Var Y$. Since
-  $\sum_i(\Gamma a)_i = \sum_ua_u$, the weights $\Gamma a$ are unbiased when $\sum_ua_u=1$, and the loss is \eqref{eq:pyth} for $d = \Gamma a$.
-  \emph{Step 3: (ii).} By Lemma~\ref{lem:blup} for the ultimates, $\sum_ua^*_u = 1$ and $K_xa^* - \ell_x = m\one$ for a number $m$. Then $\sum_i(\Gamma a^*)_i = 1$ and
-  $\Sigma\Gamma a^* - \ell = H(K_xa^* - \ell_x) = mH\one = m\one$ is constant, so $\Gamma a^* = d^*$ by the uniqueness part of Lemma~\ref{lem:blup}.
-  Finally, by (i) and \eqref{eq:pyth} for the ultimates, $\err_r(\Gamma a)=\err_r(\Gamma a^*)+(a-a^*)^\top K_x(a-a^*)$, and $\err_r(\Gamma a^*)=\err_r(d^*)$.
+  that is $\Sigma\Gamma = HK_x$, and hence $\Gamma^\top\Sigma\Gamma = K_x$; as $\ell=H\ell_x$, $\Gamma^\top\ell = \ell_x$.
+  (i) is Theorem~\ref{thm:price}(i)--(ii) with $A=\Gamma$. (ii) is Theorem~\ref{thm:price}(iv) with $V$ the vectors constant over each row's cells:
+  it contains $\one$ and $\ell$, and the columns of $\Sigma\Gamma=HK_x$ lie in it. The last identity is \eqref{eq:pyth} for the ultimates.
 \end{proof}
 
 Part (ii) says what to do: enter an immature year as its chain-ladder ultimate, as an observation of the
