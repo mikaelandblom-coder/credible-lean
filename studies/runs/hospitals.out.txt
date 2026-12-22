@@ -1,0 +1,9 @@
+MSE_S reproduced, max diff 4.716868562437519e-05 median increase % 327.14285714285717
+size of test 0.1999585
+tau2 | mean MSE over hospitals: synthetic, always fit (truncated), test at 20% then drop | P(not rejected)
+0 | 0.0105 0.0128 0.0124 | 0.80
+0.005 | 0.0148 0.0166 0.0165 | 0.71
+0.01 | 0.0190 0.0201 0.0203 | 0.62
+0.0177 | 0.0256 0.0246 0.0250 | 0.48
+0.03 | 0.0360 0.0303 0.0308 | 0.31
+0.06 | 0.0615 0.0390 0.0393 | 0.10

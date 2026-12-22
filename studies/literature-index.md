@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-500 papers: 110 full text, 276 abstract only, 88 not read, 26 not stated; 120 in references.tex.
+500 papers: 111 full text, 275 abstract only, 88 not read, 26 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -333,7 +333,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
-| Molina, Rao & Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | abstract only | no |
+| Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | no |
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris | 1982 | Natural exponential families with quadratic variance functions | §10l | not read | no |

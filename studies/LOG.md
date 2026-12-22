@@ -71,6 +71,7 @@ continue the numbering here; the full text and its trust label are below.
 | S201 | `runs/article2-worth.py` | Evidence for article 2 §7 (Finding 128), **when the fitted rate beats the portfolio average**: closed-form threshold in `z` (T = 5, untruncated 0.47 / 0.37 / 0.23 for J = 6 / 10 / 30; truncated 0.30 / 0.25 / 0.18), unchanged by equal correlation or a common shock; with unequal volumes a fit that models the correlation never crossed above it (48 worlds), the classical fit did in 3 |
 | S202 | `runs/worth-any-k.py` | Exploration, **one threshold for any portfolio (conjecture)**: near `τ² = 0` price/gain of the truncated fit tends to a function of `h = τ²/sd(τ̂²)` only, equal to 1 at `h = 0.84`; unequal volumes, common and regional shocks, skewed claims (J = 30–300) approach it from below on average over cohorts |
 | S203 | `runs/worth-limit.py` | Finding 129, **the threshold proved, and testing for it does not pay**: ratios of single cohorts close in on `R(h)` as `κ → 0` (normal, volumes 1:30, shocks); a skewed counterexample for one cohort, visible at `J = 100 000`; switching to the average on an estimated `h` beats always fitting only for very small `h` |
+| S204 | `runs/hospitals.py` | **Test first or always fit, on the 23 hospitals of Datta, Hall & Mandal (2011)**: compared on one footing, always fitting loses little at `τ² = 0` (0.0128 against 0.0105) and wins at their own estimate; their 20 % test is within 3 % of always fitting |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3197,3 +3198,10 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **limit** (closed form): switching at `h`-estimate 0.84 / 1.645 / 2.48 beats always fitting only for `h < 0.28 / 0.51 / 0.70`; largest price 1.14 / 1.95 / 3.59 against 1.00.
   **rule** (independent, volumes 1:10, `J = 30, 100, 300`): always fitting cost at most 0.46 `sd²` units more than the average; for `h ≥ 0.5` switching at 0.84 was never better than always fitting. Skewed claims: the robust standard error is too small (median 0.3–0.6 of the sd at `J = 30`, 0.8 at 300).
   *Watch out:* skewed, `J = 30`, `h ≥ 1` means `τ²` as large as the noise, far from the limit; those rows only say the fit wins.
+
+- S204. *[simulation; published data]* **Test for heterogeneity first, or always fit? A published example** (2026-12-22; Finding 129, `studies/literature.md` §10co).
+  `runs/hospitals.py <csv>` (numpy, about 5 s), output `hospitals.out.txt`. The table is not in the repo; the script says which columns to type in.
+  **Question.** Datta, Hall and Mandal (2011) report a 325 % higher error with hospital effects than without. What is it if both rules are judged in the same world?
+  **Result.** Their two error columns are reproduced (median increase 327 % from the rounded table), but one assumes `τ² = 0` and the other `τ² = 0.0177`. Mean squared error over the hospitals, normal data, 200 000 data sets per `τ²`: no effects / always fit / test at 20 % is 0.0105 / 0.0128 / 0.0124 at `τ² = 0`, 0.0256 / 0.0246 / 0.0250 at 0.0177, 0.0615 / 0.0390 / 0.0393 at 0.06.
+  **Reading.** Dropping the effects gains little if there are none and costs much if there are. A mild test is nearly the same as always fitting.
+  *General:* one design (23 units, four regression parameters), `τ²` on a grid; the general statement is Finding 129 (d).
