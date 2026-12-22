@@ -1,0 +1,14 @@
+    h  average  truncated    Katz
+ 0.00   0.0000     0.5000  1.0000
+ 0.25   0.0625     0.5271  0.8098
+ 0.50   0.2500     0.5926  0.6843
+ 0.84   0.7056     0.7055  0.5985
+ 1.00   1.0000     0.7580  0.5853
+ 1.50   2.2500     0.8892  0.6198
+ 2.00   4.0000     0.9603  0.7143
+ 3.00   9.0000     0.9975  0.8967
+ 4.00  16.0000     0.9999  0.9780
+largest gap to Katz's two formulas: 3.3e-08
+beats the average for h above: truncated 0.8399, Katz 0.7795
+Katz below truncated for h above 0.6409; sign changes on the grid 0..6: 1
+largest saving 0.272 at h = 1.60; largest price on the grid: truncated 1.000, Katz 1.000; lowest Katz 0.584 at h = 1.05

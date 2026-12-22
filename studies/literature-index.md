@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-516 papers: 114 full text, 285 abstract only, 89 not read, 28 not stated; 120 in references.tex.
+516 papers: 115 full text, 285 abstract only, 88 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -261,7 +261,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
-| Katz | 1961 | (not read), | §10co | not read | no |
+| Katz | 1961 | Admissible and minimax estimates of parameters in truncated spaces | §10co | full text | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
 | Ker & Goodwin | 2000 | Nonparametric Estimation of Crop Insurance Rates Revisited | §10ai | not read | no |

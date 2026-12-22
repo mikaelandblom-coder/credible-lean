@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S203, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S209, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -76,6 +76,7 @@ continue the numbering here; the full text and its trust label are below.
 | S206 | `runs/test-first.py` | **Test first or always fit with few cohorts** (balanced, normal, T = 5, exact by quadrature): a 5 % F test is better only for `z` below 0.22 / 0.19 / 0.12 (J = 6 / 10 / 30) and up to 27 / 22 / 14 % worse above; a 20 % test is at most 6 % worse |
 | S207 | `runs/worth-table.py` | **Is the fitted rate worth it when the whole noise table is estimated?** Exact moments confirmed; with many cohorts it needs 3.4 periods per cohort, or a true `z` above 1/3 at one period per cohort; in typical worlds halfway damping beats the whole table in 103 of 108 cases |
 | S208 | `runs/worth-damped.py` | **A damped estimated noise table: when does the fit beat the average, and which damping is best?** Halfway never loses for independent cohorts with known variances; best `θ` from 0.2 to 0.9 at the same `J/n` and size of correlations; choosing by leaving out one period is within 0.7 % of the best fixed `θ` on average, the app's rule 6 % off with mixed signs |
+| S209 | `runs/katz-rule.py` | Exploration, **Katz's smooth rule against the truncated fit, limit problem of Finding 129**: better for `h > 0.64`, twice as costly at `h = 0`, same largest price |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3235,3 +3236,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   Fitted portfolios (144): MSE above the best fixed `θ`, by noise world (independent, equal, factor, mixed signs): app's rule 0.0, 2.3, 1.5, 6.0 %; leave-one-period-out 0.3, 0.7, 0.7, 0.7 %; halfway 4.3, 1.9, 1.5, 1.4 %.
   **Caution.** 80 to 400 portfolios per case; the best fixed `θ` is picked on the same portfolios. The rate is the BLUP form, not the app's blend; its cells are normal with proportional volumes.
   *General:* the identity, the condition and the bound for every world; the best `θ` from a large-portfolio formula; the comparison of rules is a ranking in the worlds visited.
+- S209. *[exploration; numerical evaluation of closed forms, limit problem only]* **Does a smoother fit of `τ²` than truncation do better?** (2026-12-22; follows Finding 129 and the reading of Katz 1961, `literature.md` §10co.)
+  `runs/katz-rule.py` (seconds), output `katz-rule.out.txt`. `h` is `τ²` in standard errors of `τ̂²`; Katz's rule puts `ĥ + φ(ĥ)/Φ(ĥ)` in place of `h`.
+  **Result.** Katz's rule is cheaper than the truncated fit for `h > 0.64`, by up to 0.27 units (at `h = 1.6`), and dearer below: 1 against 0.5 at `h = 0`. It beats the portfolio average for `h > 0.78` (truncated: 0.84). Both have the largest price 1, which no rule based on `ĥ` can lower (Katz).
+  **Caution.** Many cohorts, normal data, known standard error of `τ̂²`; no portfolio simulated. Unlike truncation it needs that standard error, the weak point of testing first (S203).
+  *General:* the minimax statement for every rule in the limit problem; the comparison of the two rules is numerical.

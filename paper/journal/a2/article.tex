@@ -100,7 +100,7 @@ period effects; the condition for beating the average is a short step from their
 Testing first has been studied in small-area estimation, where the regression without area effects plays the part of our portfolio average. Datta, Hall and Mandal (2011) recommend it, with a test at the $20\%$ level. Molina, Rao
 and Datta (2015) and Marhuenda, Morales and Pardo (2016) simulate the resulting predictor. The former find it practically equal to always fitting for tests at $20\%$ and above, for $15$ areas, and conclude that one might always fit. So
 the advice of this article is not new there. What we have not found, there or in the credibility literature, is a theorem: the threshold, that it is the same for all volumes, correlations and cohorts, and the comparison of the two rules. The regime we use, a variance of the size of its own standard error, is that of
-Stern and Welsh (2000), who credit it to Moran (1971). They give the limit law of the truncated likelihood estimate, a normal law with its negative part moved to zero, and use it for confidence intervals and tests. They do not consider prediction. The limit problem, estimating a normal mean known to be nonnegative from one observation, is classical (Katz 1961). We have not read Moran's article, and of Katz's and that of Marhuenda et al.\ we have read abstracts and excerpts at most.
+Stern and Welsh (2000), who credit it to Moran (1971). They give the limit law of the truncated likelihood estimate, a normal law with its negative part moved to zero, and use it for confidence intervals and tests. They do not consider prediction. The limit problem, estimating a normal mean known to be nonnegative from one observation, is classical: Katz (1961) gives the error of the truncated estimate and shows that its largest value cannot be improved on. He does not compare it with using zero, nor with testing first. We have not read Moran's article, and of that of Marhuenda et al.\ we have read the abstract and excerpts only.
 
 \paragraph{Formalization.}
 Some results are also proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib
@@ -320,6 +320,7 @@ The unit $s^2v_j^2$ depends on $\tau^2$, and so on $h$, but in the limit it does
 \end{theorem}
 
 The proof is in Appendix~\ref{app:limit}. Part (c) says that switching at $c$ pays only if the true ratio is less than half of the cut-off, and by Table~\ref{tab:switch} about a third of it. No cut-off dominates always fitting. The reverse is also true: if the cohorts hardly differ, any test helps.
+The first bound in (b) is Katz's (1961), and he shows more: the truncated estimate is minimax. So in the limit problem no rule $a(\hat h)$ at all, smooth or not, has a largest price below that of always fitting.
 What decides between them is the size of the two mistakes.
 
 \begin{table}[ht]
@@ -671,7 +672,7 @@ Credibility always pays when the variances are known. When they are fitted it pa
   \item \emph{Do not report a first-order figure as the price of a fit with few cohorts.} It can be several times too high. With heavy tails the cross term can be large and negative, and it depends on the estimator.
 \end{enumerate}
 Not settled: when a fit with a whole estimated noise table, damped or not, beats the average if $\tau^2$ and the noise variances are estimated too; a proof for few cohorts of unequal size; skewed and correlated claims, for which we have neither the full price, nor a comparison with testing first, nor a good standard error; and rules between the average and the fit. The truncated fit is known to be inadmissible in the
-limit problem, so a smoother rule can do better somewhere. Not covered: group levels and other hierarchies, immature accident years, and the bias that skewed claims can give a fitted rule (for symmetric laws there is none; Kackar and Harville 1981). The companion paper (Andblom 2026b) says where each stands.
+limit problem, so a smoother rule can do better somewhere. One is Katz's (1961), which puts $\hat h + \varphi(\hat h)/\Phi(\hat h)$ in place of $h$, with $\varphi$ and $\Phi$ the standard normal density and distribution function. It has the same largest price, $1$. By numerical evaluation it is better than the truncated fit for $h > 0.64$, by up to $0.27$ units, and worse below, with the price $1$ against $\frac12$ at $h = 0$. We have not tried it on portfolios. Not covered: group levels and other hierarchies, immature accident years, and the bias that skewed claims can give a fitted rule (for symmetric laws there is none; Kackar and Harville 1981). The companion paper (Andblom 2026b) says where each stands.
 
 \section*{Statement on the use of AI}
 % As article 1 and article 3 (owner, 2026-12-16: no hand check promised). The third bullet is the internal check of
