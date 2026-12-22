@@ -74,6 +74,7 @@ continue the numbering here; the full text and its trust label are below.
 | S204 | `runs/hospitals.py` | **Test first or always fit, on the 23 hospitals of Datta, Hall & Mandal (2011)**: compared on one footing, always fitting loses little at `τ² = 0` (0.0128 against 0.0105) and wins at their own estimate; their 20 % test is within 3 % of always fitting |
 | S205 | `runs/worth-proof-check.py` | Separate check of the hand proofs of Finding 129 (Theorems A and C): identities, inequalities and the cut-off table reproduced |
 | S206 | `runs/test-first.py` | **Test first or always fit with few cohorts** (balanced, normal, T = 5, exact by quadrature): a 5 % F test is better only for `z` below 0.22 / 0.19 / 0.12 (J = 6 / 10 / 30) and up to 27 / 22 / 14 % worse above; a 20 % test is at most 6 % worse |
+| S207 | `runs/worth-table.py` | **Is the fitted rate worth it when the whole noise table is estimated?** Exact moments confirmed; with many cohorts it needs 3.4 periods per cohort, or a true `z` above 1/3 at one period per cohort; in typical worlds halfway damping beats the whole table in 103 of 108 cases |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3218,3 +3219,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** The 5 % test is better than always fitting only for `z < 0.22, 0.19, 0.12, 0.07` (`J = 6, 10, 30, 100`); above that its error is up to 27, 22, 14, 8 % larger, near `z = 0` up to 23 % smaller. The 20 % test: better below `0.13, 0.11, 0.07, 0.04`, never more than 6 % worse.
   **Check.** The borders against the average (0.30, 0.25, 0.18, 0.11) and the price at `J = 6`, `z = 0.2` (0.41) are those of S201 and S200.
   *General:* exact for these `J`, `T`; the general statement for many cohorts is Finding 129 (d).
+- S207. *[closed forms and simulation, evidence for Finding 131]* **Is the fitted rate worth it when the whole noise table is estimated?** (2026-12-22; `notes/worth-estimated-table.md`.)
+  `runs/worth-table.py moments|fixed|limit|typical0|typical3|factor` (numpy, a minute at most each), output `worth-table.out.txt`. Normal data, `nΣ̂ ~ Wishart(n, Σ)`, `n = T − 1`.
+  **Result.** The exact slope, bias and price of the table average hold for three random `Σ`; the many-cohorts formula agrees with simulation at `J = 400` in nine worlds. The border in `z` with infinitely many cohorts: 0 from 3.4 periods per cohort, 0.18 at 2, 1/3 at 1, 0.43 at 0.5.
+  Typical worlds (108): whole table beats the volume average at `z ≤ 0.3` only at `T = 60`; halfway to the diagonal beats the whole table in 103.
+  **Caution.** Near `T = J + 1` the errors have no finite mean, so those numbers (10 to 150) are only "very large". The small-differences limit is slow: at `J = 50, 200` the fit does better than it says.
+  *General:* moments for every `Σ`; the border for equal independent cohorts; the typical worlds are rankings in the worlds visited.

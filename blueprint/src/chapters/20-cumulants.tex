@@ -591,6 +591,13 @@ price needs their covariances.
   to the average when an estimated $h$ is small never dominates always fitting. By hand, not in Lean. See \texttt{notes/worth-any-k.md}.
 \end{remark}
 
+\begin{remark}[Finding 131: a whole estimated covariance table]\label{rem:bsPrice_worthTable}
+  For normal data and an unstructured table $\hat\Sigma$ with $n\hat\Sigma \sim \mathrm{Wishart}(n, \Sigma)$ independent of the $J$ cohort means, the correction of the
+  portfolio average per unit of $\tau^2$, computed with $\hat\Sigma$, has slope exactly $n/(n - J)$ on the correct one, for every $\Sigma \succ 0$ and cohort. For equal
+  independent cohorts, $J \to \infty$ and $J/n \to \gamma$, the fitted rate beats the average for every $\tau^2$ when $\gamma < 1 - 1/\sqrt 2$, and only for $z > 1/3$ when
+  $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
+\end{remark}
+
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}
   \lean{Credibility.Cumulants.zHatVarCorr}
   \leanok

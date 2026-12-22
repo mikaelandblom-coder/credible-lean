@@ -119,7 +119,7 @@ run: compare `τ²` with the standard error of its estimate. Conjecture and firs
 **Steps 1–3 done 2026-12-22** (Finding 129, `notes/worth-any-k.md`, S203, `studies/literature.md` §10co).
 1. *Literature: passed.* No threshold and no limit found; Datta, Hall and Mandal (2011) read in full 2026-12-22: neither is there, and it advises the opposite (test at 20 %, then drop). Closest unread: Molina, Rao and Datta (2015, Survey Methodology 41(1), free).
 2. *Proof: holds for normal data* for every noise covariance and every cohort, under `‖P‖²/tr P² → 0` (no direction dominates); a big cohort needs no extra condition. Any claims law: true for the
-   portfolio (squared distances) and for independent cohorts; **false** as "every cohort, any correlation, any law" (counterexample, a corner). A whole estimated covariance table: open.
+   portfolio (squared distances) and for independent cohorts; **false** as "every cohort, any correlation, any law" (counterexample, a corner). A whole estimated covariance table: Finding 131.
 3. *Usable version: yes, but it is not a test.* Always fit and truncate: at most `½ sd(τ̂²)²` (times the cohort's scale) worse than the average. Every rule that switches to the average on an estimated `h` loses to it over most of the range.
    So the goal's "test an actuary can run" is answered in the negative, and that is the message.
 

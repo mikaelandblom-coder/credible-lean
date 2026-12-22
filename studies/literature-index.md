@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-500 papers: 111 full text, 275 abstract only, 88 not read, 26 not stated; 120 in references.tex.
+505 papers: 111 full text, 280 abstract only, 88 not read, 26 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -55,7 +55,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bickel & Levina | 2008 | Regularized estimation of large covariance matrices | §6 | not read | no |
 | Bloomfield & Watson | 1975 | The inefficiency of least squares | §3 | abstract only | yes |
 | Bock | 1985 | On some significance tests in cluster analysis | §10bp | abstract only | no |
-| Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1 | abstract only | yes |
+| Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1, §10cp | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | Comparison of MINQUE and LMVQUIE by simulation | §10h | abstract only | no |
 | Bolancé, Guillén & Pinquet | 2008 |  | §10ci | abstract only | no |
 | Boor | 1992 | Credibility based on accuracy | §10ca | full text | no |
@@ -87,6 +87,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chandra, Salvati & Chambers | 2007 | Small area estimation for spatially correlated populations: a comparison of direct and indirect model-based methods | §10br | abstract only | no |
 | Chatterjee, Lahiri & Li | 2008 | Parametric bootstrap approximation to the distribution of EBLUP and related prediction intervals in linear mixed models | §10bt | abstract only | yes |
 | Chen & Lahiri | 2008 | On mean squared prediction error estimation in small area estimation problems | §10cc | abstract only | yes |
+| Chen, Lin & Reed | 2010 | A Monte Carlo evaluation of the efficiency of the PCSE estimator | §10cp | abstract only | no |
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
@@ -95,6 +96,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cheung, Yam & Zhang | 2022 | Satisficing credibility for heterogeneous risks | §10ag | abstract only | yes |
 | Chou | 2001 | , discrete NEFs (power series with bounded parameter space, e.g. negative binomial): the same characterization under weaker regularity. | §10aq | abstract only | no |
 | Chung & Kim | 1994 | A Study on Bayes and Empirical Bayes Estimates of Poisson Means under Asymmetric Loss Functions | §10bu | abstract only | no |
+| Chételat & Wells | 2013 | Improved multivariate normal mean estimation with unknown covariance when p is greater than n | §10cp | abstract only | no |
 | Clark | 2011 | Credibility for a tower of excess layers | §10af, §10bh, §10cm | full text | no |
 | Cleveland | 1971 | Projection with the wrong inner product and its application to regression with correlated errors and linear filtering of time series | §10ae | not stated | yes |
 | Coble, Knight, Goodwin, Miller & Rejesus | 2010 | A Comprehensive Review of the RMA APH and COMBO Rating Methodology | §10ai | not stated | yes |
@@ -139,6 +141,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dutang et al. | 2016 | Exposure rating, destruction rate models and the mbbefd package | §10bo | abstract only | no |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2012 | Unbiased estimation of structural parameters in credibility models with dependence induced by common effects | §3, §10q | full text | yes |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2013 | Claim dependence with common effects in credibility models with error uniform dependence | §10q, §10ac, §10ao | full text | yes |
+| Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp | abstract only | no |
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
@@ -183,6 +186,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gisler | 2006 | The estimation error in the chain-ladder reserving method: a Bayesian approach | §10ax, §10bk, §10bl | full text | yes |
 | Gisler & Wüthrich | 2008 | Credibility for the chain ladder reserving method | §4, §7b, §10ax | abstract only | yes |
 | Gisler | 2019 | The reserve uncertainties in the chain ladder model of Mack revisited | §10ay, §10ba | abstract only | no |
+| Gleser | 1979 | Minimax estimation of a normal mean vector when the covariance matrix is unknown | §10cp | abstract only | no |
+| Gleser | 1986 | Minimax estimators of a normal mean vector for arbitrary quadratic loss and unknown covariance matrix | §10cp | abstract only | no |
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
