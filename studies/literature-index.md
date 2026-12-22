@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-491 papers: 109 full text, 268 abstract only, 88 not read, 26 not stated; 119 in references.tex.
+500 papers: 110 full text, 276 abstract only, 88 not read, 26 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -81,6 +81,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
 | Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3, §10cj | abstract only | no |
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
+| Casella & Strawderman | 1981 | Estimating a bounded normal mean | §10co | abstract only | no |
 | Cawley & Talbot | 2010 | On over-fitting in model selection and subsequent selection bias in performance evaluation | §10cl | abstract only | no |
 | Cerqueira, Torgo & Mozetič | 2020 | Evaluating time series forecasting models: an empirical study on performance estimation methods | §10cl | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 | Small area estimation for spatially correlated populations: a comparison of direct and indirect model-based methods | §10br | abstract only | no |
@@ -113,7 +114,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Datta, Day & Maiti | 1998 | Multivariate Bayesian small area estimation: an application to survey and satellite data | §10bi | full text | no |
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
 | Datta & Lahiri | 2000 | A unified measure of uncertainty of estimated best linear unbiased predictors in small area estimation problems | §10o, §10bt | full text | no |
-| Datta, Ghosh, Steorts & Maples | 2011 | Bayesian benchmarking with applications to small area estimation | §10ac, §10ak | not read | yes |
+| Datta, Ghosh, Steorts & Maples | 2011 | Bayesian benchmarking with applications to small area estimation | §10ac, §10ak, §10co | full text | yes |
+| Datta & Mandal | 2015 | Small area estimation with uncertain random effects | §10co | abstract only | no |
 | Davidian & Carroll | 1986 | Variance function estimation | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
 | De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
@@ -140,6 +142,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
 | EIJK | 2013 | Claim dependence induced by common effects in hierarchical credibility models | §10q | abstract only | no |
+| Ekvall & Bottai | 2025 | Uniform inference in linear mixed models | §10co | abstract only | no |
 | El-Bassiouni | 1991 | A Mixed Model for Loss Ratio Analysis | §10ci, §10cj | abstract only | yes |
 | El-Bassiouni | 1993 | A mixed model for loss ratio analysis | §10bc | not read | no |
 | Elton & Gruber | 1973 | , constant-correlation model; | §10aj | abstract only | no |
@@ -240,6 +243,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
+| Ju, Wahlberg & Hjalmarsson | 2025 | Excess mean squared error of empirical Bayes estimators | §10co | abstract only | no |
 | Ju, Wang, He, Wahlberg & Hjalmarsson | 2026 | Improved local performance robustness of the XMSE-matching Bayes estimator over the empirical Bayes estimator | §10cd | full text | no |
 | Judge & Bock | 1978 | The Statistical Implications of Pre-Test and Stein-Rule Estimators in Econometrics | §10x | not read | no |
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
@@ -249,6 +253,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kadane, Shmueli, Minka, Borle & Boatwright | 2006 | Conjugate analysis of the Conway–Maxwell–Poisson distribution | §10aq | abstract only | no |
 | Kala, Puntanen & Tian | 2017 | Some notes on linear sufficiency | §10cg | abstract only | no |
 | Karimnezhad & Parsian | 2014 | Robust Bayesian methodology with applications in credibility premium derivation and future claim size prediction | §10bu | abstract only | no |
+| Katz | 1961 | (not read), | §10co | not read | no |
 | Katzfuss | 2013 | Environmetrics | §10br | abstract only | no |
 | Kaufman, Schervish & Nychka | 2008 | Covariance Tapering for Likelihood-Based Estimation in Large Spatial Data Sets | §6 | not stated | no |
 | Ker & Goodwin | 2000 | Nonparametric Estimation of Crop Insurance Rates Revisited | §10ai | not read | no |
@@ -317,6 +322,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Maples, Bell & Huang | 2009 | Small area variance modeling with application to county poverty estimates from the American Community Survey | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | , "Small area estimation under spatial regimes: spatially clustered Fay–Herriot models for agricultural indicators", arXiv:2608.13638 (v1, 2026-08-13). - | §10p | not stated | no |
 | Marcus | 2010 | Credibility for Experience Rating, A Minimum Variance Approach | §10af, §10ca | full text | no |
+| Marhuenda, Morales & Pardo | 2016 | Tests for the variance parameter in the Fay–Herriot model | §10co | abstract only | yes |
 | Markiewicz & Puntanen | 2021 |  | §10cg | abstract only | no |
 | Mashitz & Patrik | 1990 | Credibility for treaty reinsurance excess pricing | §10af, §10ca | full text | no |
 | Mehra | 1975 | Credibility theory and the Kalman filter | §10h | abstract only | no |
@@ -327,6 +333,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
+| Molina, Rao & Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | abstract only | no |
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris | 1982 | Natural exponential families with quadratic variance functions | §10l | not read | no |
@@ -431,9 +438,10 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
-| Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt | abstract only | no |
+| Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2 | full text | yes |
+| Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | abstract only | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
 | Styan | 1983 | On some inequalities associated with ordinary least squares and the Kantorovich inequality | §3, §10ac | abstract only | yes |
@@ -454,6 +462,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | Cross-validation: what does it estimate and how well does it do it? | §10x | not read | no |
 | Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck | not read | no |
+| Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van der Vaart, Dudoit & van der Laan | 2006 | Oracle inequalities for multi-fold cross validation | §10cl | abstract only | no |
 | van Houwelingen & le Cessie | 1990 | Predictive value of statistical models | §10ah | not read | yes |

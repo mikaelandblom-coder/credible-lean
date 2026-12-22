@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S200, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S203, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -70,6 +70,7 @@ continue the numbering here; the full text and its trust label are below.
 | S200 | `runs/article2-price.py` | Evidence for article 2 §6 (Findings 37–40, 45, 49, 94, 108–110, 115; new 126, 127), **the price of fitting recomputed**: closed forms against the general fourth-moment formula; exact against first-order price of balanced BS on normal data (factor `(J−1)/(J−3)`; truncated far below it at small `z`); normal data with a rule on cohort means can have a nonzero cross term |
 | S201 | `runs/article2-worth.py` | Evidence for article 2 §7 (Finding 128), **when the fitted rate beats the portfolio average**: closed-form threshold in `z` (T = 5, untruncated 0.47 / 0.37 / 0.23 for J = 6 / 10 / 30; truncated 0.30 / 0.25 / 0.18), unchanged by equal correlation or a common shock; with unequal volumes a fit that models the correlation never crossed above it (48 worlds), the classical fit did in 3 |
 | S202 | `runs/worth-any-k.py` | Exploration, **one threshold for any portfolio (conjecture)**: near `τ² = 0` price/gain of the truncated fit tends to a function of `h = τ²/sd(τ̂²)` only, equal to 1 at `h = 0.84`; unequal volumes, common and regional shocks, skewed claims (J = 30–300) approach it from below on average over cohorts |
+| S203 | `runs/worth-limit.py` | Finding 129, **the threshold proved, and testing for it does not pay**: ratios of single cohorts close in on `R(h)` as `κ → 0` (normal, volumes 1:30, shocks); a skewed counterexample for one cohort, visible at `J = 100 000`; switching to the average on an estimated `h` beats always fitting only for very small `h` |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3189,3 +3190,10 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** Equal volumes, volumes up to 1:30, and a common shock plus five regional shocks; normal and gamma (skewness 2.8) laws; `J = 30, 100, 300`; `h` from 0.6 to 1.9. Averaged over cohorts, price/gain was below `R(h)` in all 54 rows and rose towards it with `J` (normal, `h = 0.6`: about 1.0, 1.3, 1.45 against 1.74). Convergence is slow; the limit errs on the safe side here. Single cohorts scatter around it, the noisiest highest, up to 1.3 times the limit; with `J = 300` these are noisy.
   **Watch out.** `sd(τ̂²)` must be the real one: with the skewed law, putting the normal-theory value in `h` gave price/gain up to 4.0 at an apparent `h = 0.84` (a first run, not kept).
   *General:* nothing proved yet. Not tried: estimated noise covariance, `J < 30` with the actual `sd`, `τ²` replaced by its estimate (what the actuary has).
+- S203. *[closed forms and simulation, evidence for Finding 129]* **The threshold of S202: proof checks, a counterexample, the rule with an estimated `h`** (2026-12-22; S202, Finding 128; proofs in `notes/worth-any-k.md`).
+  `runs/worth-limit.py limit|uniform|driver|rule` (numpy, each about a minute or less), output `worth-limit.out.txt`.
+  **uniform** (normal, volumes 1:30, with and without an unequal common shock and five regions; 12 cohorts from the most to the least precise): at `h = 0.84` (limit 1.00) the cohorts' ratios ran 0.47–1.03 at `J = 100`, 0.69–1.07 at 400, 0.81–1.07 at 1600; mean 0.76–0.81, 0.90–0.93, 0.96–0.98. So S202's scatter between cohorts shrinks with `κ`; convergence is slow.
+  **driver** (skewed errors in half the cohorts, one cohort driving a shared term): correlation 0.42 between `τ̂²` and that cohort's correction, limit 1.28; simulated 0.68, 0.94, 1.10 at `J = 2500, 20 000, 100 000` (normal errors 0.74, 0.92, 0.95). A first version, driver loading all others equally, showed nothing: estimating the mean removes it.
+  **limit** (closed form): switching at `h`-estimate 0.84 / 1.645 / 2.48 beats always fitting only for `h < 0.28 / 0.51 / 0.70`; largest price 1.14 / 1.95 / 3.59 against 1.00.
+  **rule** (independent, volumes 1:10, `J = 30, 100, 300`): always fitting cost at most 0.46 `sd²` units more than the average; for `h ≥ 0.5` switching at 0.84 was never better than always fitting. Skewed claims: the robust standard error is too small (median 0.3–0.6 of the sd at `J = 30`, 0.8 at 300).
+  *Watch out:* skewed, `J = 30`, `h ≥ 1` means `τ²` as large as the noise, far from the limit; those rows only say the fit wins.

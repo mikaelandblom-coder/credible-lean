@@ -132,6 +132,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] (2026-12-22) Finding 127: the first-order price of BS against the exact one on normal data (`(J−1)/(J−3)`; truncated far lower at small `z`), one sentence where the first-order price is discussed.
 - [ ] (2026-12-22) Finding 128: when the fitted rate beats the portfolio average, a short paragraph where the price of fitting is discussed (article 2 §7).
+- [ ] (2026-12-22) Finding 129: why testing `τ² = 0` before using credibility does not pay, with the threshold in standard errors of `τ̂²`; same paragraph as Finding 128 (`notes/worth-any-k.md`).
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)
 - (Cleared 2026-12-19: Finding 118 in §3 "Above one", the Parodi and Bonche mention and concordance (14).)
 - (Cleared 2026-12-13: Findings 101 (S163), 108–111 in §8.3 "What the fit costs, and which fit to use" and the concordance; Rao (1971), Teunissen & Amiri-Simkooei (2008) added to the references.)
