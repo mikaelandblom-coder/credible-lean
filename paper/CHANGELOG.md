@@ -11,6 +11,9 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-22
+- Monthly data: new paragraph "What choosing can cost": picking the best-scoring fit costs at most the noise in the directions the fits differ; balance the fits to one volume-weighted mean first; what a simulation at card-portfolio size showed about nested selection (Finding 125, S198).
+
 ## 2026-12-21
 - §3 "Beyond the blend": new paragraphs on the exact price of a term the model leaves out, the mean per column that removes it, and the common accident-year effect on CAS paid (median 1–10 %, max 3–24 % of the MSE); a sentence each on the pooled pattern's tilt and on accident years in the checklist (Findings 91, 124; S194–S196).
 

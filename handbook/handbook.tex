@@ -1980,6 +1980,34 @@ $W_a = \sum_{i \in a} w_i$. Which grouping has the smallest total MSE?
 \lean{Credibility.CrossFit.integral_heldOutScore_sub}
 \lean{Credibility.CrossFit.abs_integral_heldOutDiff_le}
 
+\begin{result}[The cost of choosing]\label{res:choiceCost}
+  Rules $p$ in a set $A$; volume shares $v_j > 0$, $\lVert x\rVert^2 = \sum_j v_j x_j^2$; held-out averages
+  $X$, any target $m$, $L(p) = \lVert p - m\rVert^2$; $P$ the projection (same weights) on the span of the
+  differences of the rules, $r$ its dimension. If $\hat p, p^* \in A$ and
+  $\lVert\hat p - X\rVert \le \lVert p^* - X\rVert$, then in every data set
+  \[
+    \sqrt{L(\hat p)} \le \sqrt{L(p^*)} + 2\,\lVert P(X - m)\rVert .
+  \]
+  Now fix the rules before $n$ scored periods, $X = \mu + \bar\varepsilon$, with mean-zero noise, uncorrelated
+  between periods, of covariance $\operatorname{diag}\bigl(s_j^2/(v_jW)\bigr) + c\,\bu\bu^{\mathsf T}$
+  within one, $s_j^2 \le s^2$. For every such distribution, if $\hat p$ scores no worse than $p^*$,
+  \[
+    E\,L(\hat p) \le \Bigl(\sqrt{L(p^*)} + 2\sqrt{\frac{r s^2}{Wn} + \frac{c\,\lVert P\bu\rVert^2}{n}
+    + \lVert P(\mu - m)\rVert^2}\Bigr)^2 .
+  \]
+  If all rules have the same $\sum_j v_j p_j$, then $P\bu = 0$ and a common shift of the held-out data
+  changes no choice.
+  \lean{Credibility.ModelChoice.sqrt_wdist_le}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le_periods}
+  \lean{Credibility.ModelChoice.forall_wdist_le_add_const_iff}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le_of_balanced}
+\end{result}
+\use Balance the rules to one volume-weighted mean before comparing them, and choose the level separately.
+\begin{caveat}
+  An upper bound, usually far above the actual cost, for rules fixed before the scored periods; rules refitted at each origin are not covered. With two different means, some common shift puts either rule first (Finding 125).
+  \lean{Credibility.ModelChoice.exists_shift_wdist_lt}
+\end{caveat}
+
 \begin{result}[Floor of a data-chosen cut]\label{res:cutFloor}
   Cohort estimates $x_j$ with volumes $w_j$, $W = \sum_j w_j$, $\bar x = \sum_j w_jx_j/W$. The
   gain of a two-group cut, $\sum_j w_j(x_j - \bar x)^2 - \sum_j w_j(x_j - g_j)^2$ with $g_j$ the
@@ -3468,6 +3496,9 @@ which has the details. The paper explains each where it belongs.
   \item[{124. An omitted shared term costs the weights a problem in the number of its columns.}] The price of keeping the weights of a model that leaves out a term $AGA^{\mathsf T}$ is an exact quadratic maximum in as many unknowns as $A$ has columns, for any non-overlapping design or a design in the range of $A$, and a target that loads the term (Result~\ref{res:sharedPrice}); a mean per column makes the weights right for every $G$ (Result~\ref{res:sharedFree}). CAS paid has a common accident-year effect (as large as $\tau^2$ or larger); ignoring it, with $\nu$, $\tau^2$ refitted, costs a median 1--10\% and at most 3--24\% of the error across noise models and autocorrelation (S195, S196; one triangle).
   \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich}
   \lean{Credibility.PooledPattern.blup_add_perMat}
+  \item[{125. Choosing between rules costs only the noise they disagree on.}] The rule that scores best on held-out data is at most $2\lVert P(X - m)\rVert$ worse, in root error, than the best one, $P$ the directions in which the rules differ: own noise, common shock and change. Balanced rules do not see a common shift (Result~\ref{res:choiceCost}).
+  \lean{Credibility.ModelChoice.sqrt_wdist_le}
+  \lean{Credibility.ModelChoice.integral_wdist_choice_le_periods}
 \end{description}
 
 \end{document}
