@@ -1260,7 +1260,9 @@ weights (\hb{res:blup}{28}). So aggregated data
 never beat the cells when the covariances are known, and the cost of
 aggregating is a formula, not a simulation. Aggregating the cells to cohort means is free
 exactly when the cell covariance, applied to the best cohort-mean weights, is constant over each
-cohort's periods (\finding{92}): a test on the covariance, not a simulation. The same test, $KA = BM$ with $B$ the cohort indicator, is the \emph{only if} as well when every cohort's level is to be priced, and with $B$ the years' volume-and-pattern scales it is the chain-ladder-ultimates case (\hb{res:ultCL}{132}). Two cases pass it
+cohort's periods (\finding{92}): a test on the covariance, not a simulation. The same test, $KA = BM$ with $B$ the cohort indicator, is the \emph{only if} as well when every cohort's level is to be priced, and with $B$ the years' volume-and-pattern scales it is the chain-ladder-ultimates case (\hb{res:ultCL}{132}). One target alone does not
+force the test: with noise correlated across a cohort's periods, one cohort's level can be priced
+from the means for free while the other's cannot (\finding{120}). Two cases pass it
 under fixed correlation: uncorrelated cohorts, and volumes that grow in proportion. Otherwise
 the price is the exact quadratic form above. With a correlation of $0.6$ or less and one
 cohort growing 20\% a year against a flat one, it is under 1\% (0.16\% at $0.3$, 0.91\% at
@@ -3229,7 +3231,10 @@ full run-off for long-tailed lines), so a solvency question asks for that one, n
 \paragraph{Size belongs in the factor, and drift moves the best factor.} A company's size enters
 through its credibility factor $z$, not through its year weights: the year weights should follow
 the volumes, and a rule that bends them towards size pays for it, at a price that grows like $z^2$
-(\hb{res:sizeInZ}{9}, \finding{121}). Scored on the years it was fitted on, the best factor is
+(\hb{res:sizeInZ}{9}, \finding{121}). The error splits into the best error, the price of a wrong
+factor and the price of wrong year weights. One exponent on each cell's premium, the usual shortcut,
+fixes the first price and pays the second: on the CAS triangle it wins for small companies and loses
+for large ones. Scored on the years it was fitted on, the best factor is
 $z^\ast$. Scored on years \emph{after} a level that has drifted, it is not: if the later level
 correlates with the fitted one by $\rho<1$, the best held-out factor is $\rho z^\ast$, and every factor
 is judged against that lower target. A size-aware factor $z_1$ then loses to the volume rule's
@@ -3245,7 +3250,9 @@ error taken as independent. A pricing step that weights accident years' estimate
 ultimates is a predictor from the triangle's cells, so the right moments are those of the aggregate,
 not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{131}), and the volume rule $w\cdot p$ holds for any covariance of the
 years' levels and for past and current years alike; the current year's own noise enters at full
-volume in the target covariance (\finding{89}). A chain-ladder
+volume in the target covariance (\finding{89}). The discount to $p$ assumes no year effect: a
+deviation of the accident year's own level is carried whole by the projection, so for a large company
+a young year can deserve nearly a mature year's weight (\finding{123}). A chain-ladder
 ultimate then enters as an observation with volume $w\cdot p$ (\hb{res:ultCL}{132}), and Bornhuetter--Ferguson and
 Benktander are recodes of it, so feeding them with their SE as if independent shrinks twice
 (\hb{res:ultBF}{133}). A year's ultimate loss ratio is predicted best by Bornhuetter--Ferguson

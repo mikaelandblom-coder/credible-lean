@@ -698,7 +698,11 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   Aggregates $c^\top(A^\top x)$ (annual totals, recency weighting of own years) lose exactly $(Ac - d^*)^\top K(Ac - d^*)$; an unneeded design column costs $(d_2^* - d_1^*)^\top K(d_2^* - d_1^*)$.
   The cohort means of the thesis lose nothing against all $J\cdot T$ cells when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs (proportional volumes, or $\rho_{ij} = 0$); otherwise price the loss above, and $\bar K \succ 0$ needs $\rho \succ 0$ (Finding 92).
   Under a common shock they are lossless iff $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is flat in $t$ (and $a_{jt}$ flat if cohort $j$ shares a shock): proportional volumes are not enough (Finding 119).
+  For any $\bar K \succ 0$, nothing is lost for \emph{every} cohort's level iff $\bar KA$ is constant over each cohort's periods; one target alone does not force it (Finding 120).
 \end{caveat}
+\lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff}
+\lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff}
+\lean{Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff}
 \lean{Credibility.Shock.cellCov_mul_cohortAgg_const_iff}
 \lean{Credibility.Core.Target.knownMeanPred_mse_le_of_normal}
 \lean{Credibility.Core.predMse_blup_le_aggregate}
@@ -3032,6 +3036,7 @@ $R = pU + \varepsilon$, $V = (1-p)U + \eta$, $T = R + V$ the target, $\Var U = \
 \use Feed the pricing step chain-ladder loss ratios with volume $w\times$(share developed) and the pattern error's covariance; never full volume. For a year's \emph{true} ratio as target (the current year included), add its own noise at full volume, $b\,s^2/w$, to $\ell$; in $K$ the noise stays at $w\cdot p$.
 \begin{caveat}
   Needs variance proportional to the pattern and no calendar effect. The volume is exact for the noise only; the year-effect covariance still needs its own fit. Fitted $\hat\kappa$ at ten years costs 1.03--1.30 of the oracle MSE, 1.4--2.1 at three; with persistent year effects treating ultimates as exact can even win (Findings 89, S137--S138).
+  The $p$ discount assumes no year effect: with one, a young year weighs between $p$ and $1$ of a mature year (Finding 123).
 \end{caveat}
 
 \begin{result}[Bornhuetter--Ferguson as pricing data]\label{res:ultBF}
@@ -3486,6 +3491,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Shock.cellCov_mul_cohortAgg_const_iff}
   \lean{Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight}
   \lean{Credibility.Shock.predMse_blupWeight_eq_cells}
+  \item[{120. Cohort means are free for every target only when $\bar KA$ is constant over each cohort's periods.}] The sufficient condition of Finding 92 is also necessary when every cohort's level is to be priced, for any cell covariance $\bar K \succ 0$. One target is not enough: two cohorts, two periods, noise correlated across periods, one target's price $0$ and the other's $0.0182$.
+  \lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff}
+  \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff}
+  \lean{Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff}
   \item[{121. Size belongs in $z$, not in the within-company weights.}] With noise $\sigma_j^2/w_{jt}$ (any given $\sigma_j^2$), a rule with year weights $v$ and factor $z$ errs by the best error plus $(\tau^2 + N^\ast)(z - z^\ast)^2 + z^2(N^v - N^\ast)$, and $N^v \ge N^\ast$ with equality iff $v \propto w$ (Result~\ref{res:sizeInZ}).
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.estVar_le_noiseV}
@@ -3493,6 +3502,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift_lt_iff}
   \lean{Credibility.VarianceBlend.abs_sub_vertex_lt_iff}
+  \item[{123. A young year's noise has a year part and a development part.}] For an accident year with developed share $p$ and chain-ladder ultimate, noise $A + B/p$ ($A$ the year's own deviation, $B/p$ the undeveloped cells). Rescaled by volume, young over mature is $(Ap + B)/(A + B) \in [p, 1]$, and the young year's best weight relative to the mature one is $1/(s + (1 - s)/p)$, $s = A/(A+B)$: $p$ only when $A = 0$. On CAS the largest companies have $s$ near $1$ (S191; one triangle). Not in Lean.
   \item[{124. An omitted shared term costs the weights a problem in the number of its columns.}] The price of keeping the weights of a model that leaves out a term $AGA^{\mathsf T}$ is an exact quadratic maximum in as many unknowns as $A$ has columns, for any non-overlapping design or a design in the range of $A$, and a target that loads the term (Result~\ref{res:sharedPrice}); a mean per column makes the weights right for every $G$ (Result~\ref{res:sharedFree}). CAS paid has a common accident-year effect (as large as $\tau^2$ or larger); ignoring it, with $\nu$, $\tau^2$ refitted, costs a median 1--10\% and at most 3--24\% of the error across noise models and autocorrelation (S195, S196; one triangle).
   \lean{Credibility.Core.isGreatest_predMse_sub_blup_add_sandwich}
   \lean{Credibility.PooledPattern.blup_add_perMat}

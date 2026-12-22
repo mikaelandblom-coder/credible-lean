@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-22
+- One sentence or two each: cohort means priced for one target only need not pass the test (Finding 120); the split of the error into factor and year-weight prices with the CAS evidence (Finding 121); the `w p` discount for young years assumes no year effect (Finding 123).
 - Monthly data: new paragraph "What choosing can cost": picking the best-scoring fit costs at most the noise in the directions the fits differ; balance the fits to one volume-weighted mean first; what a simulation at card-portfolio size showed about nested selection (Finding 125, S198).
 
 ## 2026-12-21
