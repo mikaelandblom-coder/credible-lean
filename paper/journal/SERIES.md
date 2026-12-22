@@ -172,6 +172,16 @@ Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### Deep Review of article 2 (2026-12-22)
+
+- **Round once, from the full number.** Four table entries were rounded from a script's three decimals (0.9048 → 0.905 → 0.91). Scripts print
+  at least two decimals more than the article does.
+- **Benchmark like the theorem.** A simulation that extends a theorem uses the theorem's reference rule; a second, practical reference is added
+  beside it, not instead of it (GLS average against volume-weighted average).
+- **An extension stated in a remark carries all its conditions there**, not only in the appendix, and later theorems say whether they cover it.
+- **Designs go in an appendix table** (parameters, estimators, repair, data sets) when the simulation is run, not after a review.
+- **Heavy tails: check the standard error between independent blocks.** One run understates it when the eighth moment is infinite.
+
 ### Statement check of article 2 (2026-12-22)
 
 - **"Not identified" needs its class of estimators.** A limit of one cohort's own residuals was written as a limit of the data. Before

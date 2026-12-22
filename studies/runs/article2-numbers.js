@@ -14,9 +14,12 @@
 //      2E[A B_lin], B_lin = Σ δ_l g_l·μ̂, are compared with EB² and 2E[AB] (δ = repaired table − truth, g_l = ∂d*/∂table_l);
 //   4  the cross term 2E[AB] under heavy tails: normal, gamma(2), t(5), Lomax(5) noise and levels.
 // Run: node studies/runs/article2-numbers.js [draws] > studies/runs/article2-numbers.out.txt   (default 100000; --jobs=k)
+//      node studies/runs/article2-numbers.js 100000 --blocks=10 > studies/runs/article2-blocks.out.txt   (about a minute: the two heavy-tailed
+//      laws, unequal histories, ten independent blocks; the spread between blocks checks the standard errors of one block)
 'use strict';
 const L = require('./lib.js');
 const { N, jobs } = L.args({ N: 100000 });
+const BLOCKS = +((process.argv.find((x) => x.startsWith('--blocks=')) || '').slice(9) || 0);
 
 // ---------- random numbers ----------
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -207,7 +210,7 @@ const iu = []; for (let i = 0; i < J; i++) for (let j = i; j < J; j++) iu.push([
 // ---------- one world ----------
 const TH = 0.5; // damping
 function runWorld(wd, idx) {
-  const { model, law, hist } = wd, D = design(hist), C = coefs(model, D), R = makeRng(20261220 + 1000 * idx);
+  const { model, law, hist } = wd, D = design(hist), C = coefs(model, D), R = makeRng(20261220 + 1000 * idx + (wd.block === undefined ? 0 : 7000003 * (wd.block + 1)));
   const Ktrue = trueK(model, D), Str = trueNoise(model, D), p0 = iu.map(([i, j]) => Ktrue[i][j]).concat([tau2]);
   // truth for the table estimators
   const Ctrue = Array.from({ length: J }, (_, i) => Array.from({ length: J }, (_, j) => (model === 'M2' ? (i === j ? sig2[i] : Math.sqrt(sig2[i] * sig2[j]) * lo[i] * lo[j]) : lam[i] * lam[j])));
@@ -287,11 +290,24 @@ function runWorld(wd, idx) {
 
 // ---------- worlds and report ----------
 const worlds = []; for (const hist of ['balanced', 'unequal', 'long']) for (const model of ['M2', 'shock']) for (const law of Object.keys(LAWS)) worlds.push({ model, law, hist });
+if (BLOCKS) {
+  worlds.length = 0;
+  for (const model of ['M2', 'shock']) for (const law of ['t5', 'lomax5']) for (let block = 0; block < BLOCKS; block++) worlds.push({ model, law, hist: 'unequal', block });
+}
 const f = (x, d = 1) => (Number.isFinite(x) ? x.toFixed(d) : 'NaN');
 const label = (w) => `${w.model.padEnd(5)} ${w.law.padEnd(6)} ${w.hist.padEnd(8)}`;
 
 L.mapWorlds(__filename, worlds, runWorld, jobs, () => 1).then((rows) => {
   const P = console.log;
+  if (BLOCKS) {
+    P(`Heavy tails, unequal histories: ${BLOCKS} independent blocks of ${N} data sets, seeds separate from the main run. In % of the known-parameter MSE.`);
+    P('world          target   | term  | mean of blocks | smallest, largest block | 2 SE of one block: from the spread between blocks | as estimated inside a block (median, smallest, largest)');
+    for (const model of ['M2', 'shock']) for (const law of ['t5', 'lomax5']) for (const k of [0, 1]) for (const [nm, key] of [['EB2', 'B2'], ['2EAB', 'AB'], ['price', 'ex']]) {
+      const v = rows.filter((r) => r.wd.model === model && r.wd.law === law).map((r) => r.tg[k][key]), m = v.map((x) => x.m), s = v.map((x) => x.se2).sort((a, b) => a - b), q = L.meanSE(m);
+      P(`${model.padEnd(5)} ${law.padEnd(6)} ${k ? 'largest ' : 'smallest'} | ${nm.padEnd(5)} | ${f(q.m).padStart(6)} | ${f(Math.min(...m))}, ${f(Math.max(...m))} | ${f(2 * q.se * Math.sqrt(BLOCKS), 2)} | ${f(s[BLOCKS >> 1], 2)}, ${f(s[0], 2)}, ${f(s[BLOCKS - 1], 2)}`);
+    }
+    return;
+  }
   P(`Article 2 evidence (S180): J = ${J} cohorts, T = 6 periods (24 in 'long'), ${N} draws per world, damping θ = ${TH}, τ² = ${tau2}.`);
   P(`Cohort sizes ${size.join(', ')}; period factors ${per.join(', ')}; unequal histories start at periods ${start.join(', ')} ('long': ×3; balanced: all start at 0).`);
   P(`Laws (levels, common factor and cell noise all from one law); excess kurtosis: ${Object.entries(LAWS).map(([k, v]) => `${k} ${f(v.kurt, 1)}`).join(', ')}.`);

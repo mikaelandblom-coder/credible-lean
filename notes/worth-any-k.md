@@ -49,7 +49,7 @@ For many independent cohorts `1/κ ≈ Σw²/max w²`: an **effective number of 
 5. *One condition.* For `A = P²/tr P²`: `‖B‖` is the top eigenvalue of `P(I + τ²P)/tr P²`, and `2/tr P² ≤ s² ≤ 2(1 + τ²‖P‖)²/tr P²`. With `x = s‖P‖`, `x ≤ √(2κ)(1 + Hx)`, so `x = O(√κ)`; and
    `‖B‖/‖B‖_F ≤ (1 + Hx)√κ`. ∎
 
-**Estimated noise scale.** If `Σ = σ²D` with `D` known and `σ̂²` independent of `y`, `nσ̂²/σ² ~ χ²_n`, the theorem holds with `s` the sd including `σ̂²`, if also `n → ∞` and `s‖P‖ → 0`: the weights of the average do not depend on `σ̂²`, and the
+**Estimated noise scale.** If `Σ = σ²D` with `D` known and `σ̂²` independent of `y`, `nσ̂²/σ² ~ χ²_n`, the theorem holds with `s` the sd including `σ̂²`, if also `n → ∞` and `s‖P‖ → 0` (follows from `(J − 1)κ/n → 0`; `σ̂²` must be independent of the levels too; written out in article 2, Appendix A): the weights of the average do not depend on `σ̂²`, and the
 relative error `O(n^{−1/2})` of `σ̂²` in `X` is of lower order. This covers Theorem 7.2 of article 2: there the truncated border in units of the actual sd is about `h = 0.45, 0.64, 0.71` for `J = 6, 30, 100` (from its rounded table), below `0.84`.
 **A whole estimated covariance table** is not covered here: see [`worth-estimated-table.md`](worth-estimated-table.md) (Finding 131).
 

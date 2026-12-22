@@ -38,3 +38,17 @@ print("cut-off c | better than always fit for h < | sign changes | largest price
 for c in(.84,1.12,1.2816,1.6449,2.48):
     R=np.array([risk(h,c) for h in hs]); d=R-R0; ch=int((np.diff(np.sign(np.where(abs(d)<1e-6,1e-6,d)))!=0).sum())
     print(c,"|",round(bis(lambda h:risk(h,0)-risk(h,c),0,c/2),3),"|",ch,"|",round(R.max(),2),"|",round((R-np.minimum(R0,hs**2)).max(),2))
+# Added 2026-12-22 (review of article 2, Appendix A): an estimated scale, sigma^2^ = al sigma^2, and the units at tau^2 = 0.
+w2=dict.fromkeys(("scaled step","v0"),0.); r2=dict.fromkeys(("s^/s, Q = P^2","s^/s, Q = P","scale part of s|P|"),0.); rg=np.random.default_rng(2205)
+for _ in range(400):
+    J=int(rg.integers(3,25)); L=rg.standard_normal((J,J+2))*np.exp(rg.normal(0,.7,(J,1))); S=L@L.T/J; I=np.eye(J); o=np.ones(J)
+    def cp(M): Mi=np.linalg.inv(M); a=Mi@o; return Mi-np.outer(a,a)/(o@a)
+    P=cp(S); al=math.exp(rg.normal(0,.5)); t2,th=np.exp(rg.normal(-1,1.5,2)); K=S+t2*I; n=int(rg.integers(2,200)); p=np.linalg.eigvalsh(P)[-1]
+    g=lambda t:S@P@P@np.linalg.inv(I+t*P); f=lambda M,t:I-M@cp(M+t*I)
+    w2["scaled step"]=max(w2["scaled step"],abs(f(al*S,th)-f(al*S,0)-th*g(th/al)/al).max()/abs(f(al*S,th)).max())
+    w2["v0"]=max(w2["v0"],abs(np.diag(S@P@P@S@P@P@S)-np.diag(S@P@P@P@S)).max()/abs(np.diag(S@P@P@P@S)).max())
+    for nm,Q in (("s^/s, Q = P^2",P@P/np.trace(P@P)),("s^/s, Q = P",P/np.trace(P))):
+        sd=lambda M,a:math.sqrt(2*np.trace(Q@M@Q@M)+2/n*(a*np.trace(Q@S))**2)
+        r2[nm]=max(r2[nm],abs(sd(al*S+th*I,al)/sd(K,1)-1)/(abs(al-1)+abs(th-t2)*p))
+    r2["scale part of s|P|"]=max(r2["scale part of s|P|"],(p*np.trace(P)/np.trace(P@P))**2/((J-1)*p*p/np.trace(P@P)))
+print("estimated scale, 400 random worlds. Errors (should be ~0):",{k:float("%.1e"%v) for k,v in w2.items()},"| ratios (should be <= 1):",{k:round(float(v),4) for k,v in r2.items()})

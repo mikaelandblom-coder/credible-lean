@@ -36,7 +36,7 @@
   {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
 % Fixed version line (no CI-written file): change it by hand for each version.
 % Plan: SERIES.md, "Article 2: a more ambitious lead". Statement check by AI: a2/statement-check.md. External review comes before posting.
-% Numbers: Section 4 S203 (worth-limit.py), Section 5 S203, S204 (hospitals.py), Section 6 S201 (article2-worth.py), S206 (test-first.py).
+% Numbers: Section 4 S203 (worth-limit.py), Section 5 S203, S204 (hospitals.py), Section 6 S201 (article2-worth.py), S206 (test-first.py), Section 7 S180 (article2-numbers.js, --blocks).
 \date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
   Draft, not yet posted.\\[0.5ex]
   Comments and corrections are welcome in the Discussions or Issues of the repository above.}
@@ -47,10 +47,10 @@ A credibility factor is estimated from the same few years of data that are being
 rate still better than charging every cohort the portfolio average, and should one test for differences between the cohorts before using it?
 (1)~For normal data we show that one number decides when there are many cohorts and none dominates: the variance $\tau^2$ between the cohorts' true levels, divided by
 the standard error of its estimate. The fitted rate, with negative variance estimates set to zero, beats the average when this ratio is above $0.84$. The number is the same for every
-cohort, for any volumes and for any correlation between the cohorts, if the noise covariances are known, or known up to one estimated scale.
-(2)~The ratio is not known, and testing for it does not help much. A rule that falls back on the average when the estimated ratio is
-small beats always fitting only when the true ratio is well below its own cut-off. Always fitting never costs more than the average by more than a fixed small amount, and a strict test can cost far more.
-(3)~For a balanced portfolio the comparison is computed for any number of cohorts. With six cohorts and five periods, testing at the $5\%$ level first makes the mean squared error up to $27\%$
+cohort, for any volumes and for any correlation between the cohorts, if the noise covariances are known, or known up to one scale that is estimated independently of the cohort means.
+(2)~The ratio is not known, and testing for it does not help much. In the same limit, a rule that falls back on the average when the estimated ratio is
+small beats always fitting only when the true ratio is well below its own cut-off. There always fitting never costs more than the average by more than a fixed small amount, and a strict test can cost far more.
+(3)~For a balanced portfolio with normal data the comparison is computed for any number of cohorts. With six independent cohorts and five periods, testing at the $5\%$ level first makes the mean squared error up to $27\%$
 larger than always fitting, and is better only for true factors below $0.22$; a mild test at the $20\%$ level is nearly the same as always fitting. (4)~Without normality the price has a second part, a cross term that
 depends on which unbiased estimators are used. The advice to always fit is known from simulations in small-area estimation; the threshold and the comparison of rules are, as far as we know, new.
 Part of the results is machine-checked in Lean~4; (1) to (3) are proved by hand. Written with an AI assistant under the author's direction (statement at the end).
@@ -63,17 +63,17 @@ always beats the portfolio average. They are never known. They are fitted from t
 handful of periods and a handful or a few dozen cohorts. The fitted rate pays for that, and with few cohorts that differ little it pays more than it gains.
 
 \paragraph{An example.}
-Ten cohorts of equal size have five years of data, and the true credibility factor is $z = 0.2$: a cohort's own mean is
+Ten independent cohorts of equal size have five years of normal data, and the true credibility factor is $z = 0.2$: a cohort's own mean is
 mostly noise. The rate with the true parameters gains $0.18$ over the portfolio average, in units of the variance
-$\tau^2$ between the cohorts' levels. Fitting the factor costs $0.30$. The portfolio average is the better rate.
+$\tau^2$ between the cohorts' levels. Fitting the factor, with a negative $\hat\tau^2$ set to zero, costs $0.30$. The portfolio average is the better rate.
 At $z = 0.5$ the gain is $0.45$ and the cost $0.09$, and the fitted rate is clearly better. The border is at $z = 0.25$ (Table~\ref{tab:worth}).
 
 That suggests a habit many of us have: test first whether the cohorts differ, and use credibility only if they do. The habit looks prudent, but
 the test is made on the same few data as the fit. This article asks two questions. \emph{When is the fitted rate better than the average?} And, since the answer depends on a number that is not known,
-\emph{should the data be used to choose between the two?} The answer to the second is, in short, no: fit, set a negative variance estimate to zero, and quote the result. A mild test does little harm. A strict one does.
+\emph{should the data be used to choose between the two?} For normal data, and noise covariances that are known up to a scale or a balanced portfolio, the answer to the second is, in short, no: fit, set a negative variance estimate to zero, and quote the result. A mild test does little harm. A strict one does.
 
 Cohorts can be correlated within a period, through a storm, a hard winter or a burst of claims inflation. The first article of this series
-(Andblom 2026a; ``article~1'') derives the best rates for a known covariance matrix $K$ of the cohorts' own estimates. It leaves open what fitting costs. The answers here hold for correlated cohorts too, and correlation
+(Andblom 2026a; ``article~1'') derives the best rates for a known covariance matrix $K$ of the cohorts' own estimates. It leaves open what fitting costs. The answers here hold for correlated cohorts too. With many cohorts and known noise covariances, correlation
 enters them only through the standard error of $\hat\tau^2$.
 
 \paragraph{Words.}
@@ -83,10 +83,10 @@ minus the error of \emph{the same rule} with the true ones. The \emph{gain} is w
 
 \paragraph{Contributions.}
 \begin{enumerate}
-  \item \emph{One threshold} (Section~\ref{sec:many}). For normal data and many cohorts, price and gain of every cohort are two fixed functions of $h = \tau^2/\mathrm{sd}(\hat\tau^2)$, times one common factor. The truncated fit wins for $h > 0.84$. One condition is needed: no
-    cohort, and no combination of cohorts, dominates the estimate of $\tau^2$.
+  \item \emph{One threshold} (Section~\ref{sec:many}). For normal data, many cohorts and a noise covariance matrix that is known, or known up to one independently estimated scale, price and gain of every cohort are two fixed functions of $h = \tau^2/\mathrm{sd}(\hat\tau^2)$, times one common factor. The truncated fit wins for $h > 0.84$. The estimate $\hat\tau^2$ is a quadratic one, locally best or classical, and no
+    cohort, and no combination of cohorts, may dominate it.
   \item \emph{Always fit, or test first} (Section~\ref{sec:test}). In the same limit no cut-off on the estimated $h$ gives a rule that dominates always fitting. We give the range where each cut-off helps, and what it costs outside it.
-  \item \emph{Few cohorts} (Section~\ref{sec:few}). For balanced portfolios the condition is in closed form for the untruncated fit, the same for independent and for equally correlated cohorts, and the test-first rules are computed exactly. Unequal volumes are simulated.
+  \item \emph{Few cohorts} (Section~\ref{sec:few}). For balanced portfolios and normal data the condition is in closed form for the untruncated fit, the same for independent and for equally correlated cohorts, and the test-first rules are computed exactly. Unequal volumes are simulated.
   \item \emph{Beyond normal data} (Section~\ref{sec:price}). The error of a fitted rule splits exactly into three terms for every distribution. We give the cross term to first order for any quadratic unbiased fit and show
     that with heavy tails it belongs to the estimator and not to the model.
 \end{enumerate}
@@ -118,17 +118,17 @@ ratio $\mu_{jt}$, $t \in T_j$, with volume $w_{jt} > 0$, is
 \[
   \mu_{jt} = \mu_j + e_{jt},
 \]
-where the cohort levels $\mu_j$ have mean $\mu$ and variance $\tau^2 > 0$ and are uncorrelated
+where the cohort levels $\mu_j$ have mean $\mu$ and variance $\tau^2 \ge 0$ and are uncorrelated
 with one another and with the noise, and the noise $e_{jt}$ has mean $0$, is uncorrelated between
 periods and has within period $t$ the covariance $R_{ij,t} = \cov(e_{it}, e_{jt})$. No distribution
-is assumed. All cohorts share the one level variance $\tau^2$ and the one portfolio mean $\mu$:
+is assumed. We take $J \ge 2$, and $\tau^2 > 0$ except in Sections~\ref{sec:many} and~\ref{sec:test}, where $\tau^2 = 0$, no differences at all, is a case of interest. All cohorts share the one level variance $\tau^2$ and the one portfolio mean $\mu$:
 levels grouped in a hierarchy, where cohorts of a group share part of their level, are outside
 this article.
 
 The noise covariances $R_{ij,t}$ need a form, or they cannot be estimated. We use two.
 \begin{description}
   \item[(M2), fixed correlation.] $R_{ij,t} = c_{ij}/\sqrt{w_{it}w_{jt}}$ with
-    $c_{ij} = \sigma_i\sigma_j\rho_{ij}$ and $\rho = (\rho_{ij})$ a correlation matrix (positive
+    $c_{ij} = \sigma_i\sigma_j\rho_{ij}$, $\sigma_j > 0$, and $\rho = (\rho_{ij})$ a correlation matrix (positive
     semidefinite, unit diagonal). This is the model of article 1 (Andblom 2026a), and of
     Poon and Lu (2015): the noise of a large cohort is small, and so is what it shares with others.
   \item[(S), a common period shock.] $R_{ij,t} = C_{ij} + \delta_{ij}s_j^2/w_{jt}$ with $C$ positive
@@ -144,7 +144,7 @@ Under (S) they need not be, and any fixed weights may be used. Let $\Sigma$ be t
 of the noise of the estimates $\hmu_j$, the \emph{noise table},
 $\Sigma_{ij} = \sum_{t\in T_{ij}} a_{it}a_{jt}R_{ij,t}$, and let $K = \Sigma + \tau^2 I$, the covariance matrix
 of the $\hmu_j$. (Article 1 writes $N$ for $\Sigma$.)
-Under either model $\Sigma$ is positive semidefinite, so $K$ is positive definite, and everything article 1 says about the best factor and its range holds for this $K$ (article 1, Remark~2.3).
+Under either model $\Sigma$ is positive semidefinite, so $K$ is positive definite when $\tau^2 > 0$ (and when $\tau^2 = 0$ if $\Sigma$ is), and everything article 1 says about the best factor and its range holds for this $K$ (article 1, Remark~2.3).
 
 % ===========================================================================
 \section{The error of a fitted rule}\label{sec:split}
@@ -216,8 +216,9 @@ Part (b) is Kackar and Harville's result. Part (c) is a condition that is easy t
 independent cohorts under (M2) nothing is required. For correlated cohorts whose volumes shift against each
 other the cross term is in general not zero, even for normal data.
 
-For example, two cohorts under (M2) with volumes $(1, 4, 1, 4)$ and $(4, 1, 4, 1)$, $\tau^2 = 1$, $\sigma_1^2 = \sigma_2^2 = 4$ and $\rho = 0.9$ have a first-order cross term of $2.7\%$ of the
-known-parameter error, and $2.2 \pm 0.2\%$ in a simulation of a repaired fit. In $3000$ random portfolios of two to four cohorts with very uneven volumes the median was $0.25\%$.
+For example, take two cohorts under (M2) with volumes $(1, 4, 1, 4)$ and $(4, 1, 4, 1)$, $\tau^2 = 1$, $\sigma_1^2 = \sigma_2^2 = 4$ and $\rho = 0.9$, and the unbiased estimators of $\tau^2$ and the $c_{ij}$ in Appendix~\ref{app:designs}. The
+cross term is to first order, by \eqref{eq:crossfit} below, $2.7\%$ of the known-parameter error. It was $2.2 \pm 0.2\%$ in a simulation where $\hat\tau^2$ was truncated at zero and the estimated correlation kept within $\pm0.95$. In $3000$ random portfolios of two to four cohorts with very uneven volumes
+(Appendix~\ref{app:designs}) the first-order term was between $-3.7\%$ and $30\%$, with median $0.25\%$.
 
 \begin{remark}[Blend or best predictor, fitted]\label{rem:blendblup}
   Theorem~\ref{thm:normal}(a) holds for \emph{every} invariant rule, the fitted blend included. So for normal data
@@ -269,42 +270,50 @@ where $Z$ is standard normal with density $\varphi$ and distribution function $\
 independent cohorts of different volumes $w_{j*} = \sum_tw_{jt}$ with one $\sigma^2$, and small if one cohort dominates.
 
 \begin{theorem}[One threshold]\label{thm:limit}
-  Let levels and noise be normal. For every $H > 0$ there is a function $\varepsilon_H$ with $\varepsilon_H(\kappa) \to 0$ as $\kappa \to 0$, such that for every number of cohorts, every $\Sigma$, every $\tau^2 \geq 0$ with $h \le H$, and every cohort $j$,
+  Let levels and noise be normal. For every $H > 0$ there is a function $\varepsilon_H$ with $\varepsilon_H(\kappa) \to 0$ as $\kappa \to 0$, such that for every number of cohorts $J \ge 2$, every $\Sigma$, every $\tau^2 \geq 0$ with $h \le H$, and every cohort $j$,
   \[
     \bigl|\mathrm{price}_j - \rho(h)\,s^2v_j^2\bigr| \le \varepsilon_H(\kappa)\,s^2v_j^2, \qquad
     \bigl|\mathrm{gain}_j - h^2\,s^2v_j^2\bigr| \le \varepsilon_H(\kappa)\,s^2v_j^2,
   \]
-  where $v_j^2$ is the variance of $(\Sigma P^2\hmu)_j$. So $\mathrm{price}_j/\mathrm{gain}_j \to \rho(h)/h^2$, uniformly over cohorts, for $h$ in any closed interval in $(0, \infty)$. The limit is below one if and only if $h > h^*$, where $h^* = 0.8399\ldots$ solves $\rho(h) = h^2$.
+  where $v_j^2$ is the variance of $(\Sigma P^2\hmu)_j$. So $\mathrm{price}_j/\mathrm{gain}_j \to \rho(h)/h^2$, uniformly over cohorts with $v_j > 0$, for $h$ in any closed interval in $(0, \infty)$. The limit is below one if and only if $h > h^*$, where $h^* = 0.8399\ldots$ solves $\rho(h) = h^2$.
 \end{theorem}
 
-The proof is in Appendix~\ref{app:limit}. In words: the fitted rate beats the average when $\tau^2$ is more than $0.84$ standard errors of its own estimate. Four remarks.
+The proof is in Appendix~\ref{app:limit}. In words: the fitted rate beats the average when $\tau^2$ is more than $0.84$ standard errors of its own estimate. If $v_j = 0$ the fit does not move cohort $j$ at all, and price and gain are both zero. Five remarks.
 
 \emph{Correlation and volumes} enter only through $s$ and $\kappa$. A shock that hits all cohorts alike cancels: $P$ does not change when a multiple of $\one\one^\top$ is added to $\Sigma$. Other shared noise makes the differences between cohorts, and so $\hat\tau^2$, more or less precise, and $h$ records that.
 
 \emph{A large cohort} needs no condition of its own beyond small $\kappa$, and has the same threshold as a small one.
 
-\emph{An estimated scale.} The theorem also holds if $\Sigma = \sigma^2D$ with $D$ known and $\hat\sigma^2$ is an independent estimate with $n\hat\sigma^2/\sigma^2$ chi-square, when $n \to \infty$ as well; $s$ is then the standard deviation of $\hat\tau^2$ with $\hat\sigma^2$ inserted (Appendix~\ref{app:limit}). This is the classical
-situation of B\"uhlmann and Straub (1970; see B\"uhlmann and Gisler 2005). A whole estimated table $\hat\Sigma$ is not covered: the average is then itself fitted.
+\emph{An estimated scale.} The theorem also holds if $\Sigma = \sigma^2D$ with $D$ known and $\hat\sigma^2$ is an estimate with $n\hat\sigma^2/\sigma^2$ chi-square that is independent of the cohort means and of the true levels, when $n \to \infty$ and $s\|P\| \to 0$ as well; $s$ is then the standard deviation of $\hat\tau^2$ with $\hat\sigma^2$ inserted (Appendix~\ref{app:limit}).
+With $\kappa \to 0$ the second condition follows from $(J-1)\kappa/n \to 0$, so it holds if $n$ grows at least in proportion to $J$. This is the classical
+situation of B\"uhlmann and Straub (1970; see B\"uhlmann and Gisler 2005), where $n = J(T-1)$. An estimate from the residuals $r_{jt}$ is independent of the cohort means for independent cohorts under (M2), and for correlated ones under the conditions of Theorem~\ref{thm:normal}(c); with volumes that shift against each other it is not.
 
-\emph{The limit is slow, and errs on the safe side in our simulations.} With volumes spread $1:30$, with and without shared shocks, the price at $h = 0.84$ was on average over $12$ cohorts $0.76$ to $0.81$ of the gain with $100$ cohorts, $0.90$ to $0.93$ with $400$, and $0.96$ to $0.98$ with $1600$, where the limit is one. Single cohorts ranged from $0.47$ to
+\emph{A whole estimated table} $\hat\Sigma$ is not covered, and it changes the answer. If $n\hat\Sigma$ has a Wishart distribution with $n = T - 1 > J$ degrees of freedom, independent of the cohort means, for small $\tau^2$ the fitted step per unit of $\tau^2$ has $n/(n-J)$ times the right length on average, for every $\Sigma$: the fit overshoots, and more cohorts make it
+worse (proof in the repository, \ld{notes/worth-estimated-table.md}). So the threshold is not one for a plugged-in full table. Damping, that is, multiplying the estimated covariances between cohorts by a factor $\theta < 1$, repairs much of this: for independent cohorts with known $\tau^2$ and noise variances, a positive semidefinite $\hat\Sigma$ that is independent of the cohort means, and $\theta \le \frac12$, the mean squared error summed over the cohorts is never above that of the average (\ld{notes/worth-damped-table.md}). Section~\ref{sec:few} simulates fits with one or two noise parameters instead.
+
+\emph{The limit is slow, and errs on the safe side in our simulations.} With volumes spread $1:30$, with and without shared shocks, we computed the ratio of price to gain at $h = 0.84$ for $12$ cohorts of each portfolio, from the least to the most noisy (Appendix~\ref{app:designs}). The limit is one. The mean of the $12$ ratios was $0.76$ to $0.81$ in portfolios of $100$ cohorts, $0.90$ to $0.93$ with $400$, and $0.96$ to $0.98$ with $1600$. Single cohorts ranged from $0.47$ to
 $1.07$. So with a realistic number of cohorts the fitted rate tends to win somewhat below $0.84$; Section~\ref{sec:few} gives the numbers for few cohorts.
 
 \begin{remark}[Skewed claims]\label{rem:skewed}
-  Without normality a weaker statement holds. If the data are linear in independent sources with enough bounded moments, the mean squared \emph{distances} to the best rule, $\sum_j\mathrm E(f_j(\hat\tau^2_+) - f_j(\tau^2))^2$ and $\sum_j\mathrm E(f_j(0) - f_j(\tau^2))^2$, still have the ratio $\rho(h)/h^2$ in the limit, if no direction dominates these sums and $s$ is the actual standard deviation (proof
-  in the repository, \ld{notes/worth-any-k.md}). It is not true for each cohort: one can construct a cohort whose correction is correlated with $\hat\tau^2$, and for which the limit at $h = 0.84$ is $1.28$ and not $1$. And the distance is not the whole price, because of the cross term (Section~\ref{sec:price}).
+  Without normality a weaker statement holds. Let $\hmu - \mu\one = G\zeta$ with $GG^\top = K$ and independent standardized $\zeta_i$ whose moments up to order $18$ are bounded by one constant, let $B = G^\top QG$, let $s$ be the actual standard deviation of $\hat\tau^2$, and suppose that $s \ge c\|B\|_F$ for a fixed $c > 0$. Let $M$ be the covariance matrix of $\Sigma P^2\hmu$. If
+  $s\|P\|$, $\|B\|/\|B\|_F$ and $\|M\|/\tr M$ tend to zero, the summed mean squared \emph{distances} to the best rule, $\sum_j\mathrm E(f_j(\hat\tau^2_+) - f_j(\tau^2))^2$ and $\sum_j\mathrm E(f_j(0) - f_j(\tau^2))^2$, still have the ratio $\rho(h)/h^2$ in the limit (Appendix~\ref{app:limit}).
+
+  It is not true for each cohort, because $X_j = (\Sigma P^2\hmu)_j$ can be correlated with $\hat\tau^2$ when claims are skewed. If the correlation tends to $r$, the limit for cohort $j$ is $\rho(h)/h^2 + r^2\,\mathrm E[(\max(h + Z, 0) - h)^2(Z^2 - 1)]/h^2$. For an example, let the noise of cohort $0$ be $\zeta_0$ and that of each other cohort $\zeta_i - \sqrt{12/J}\,\zeta_0$, with
+  normal levels, and $\zeta_i$ from a gamma law with skewness $2.8$ for half of the cohorts and normal for the rest. Then $\kappa \to 0$, $r = 0.42$, and the limit at $h = 0.84$ is $1.28$ and not $1$. It takes very many cohorts to see it: the simulated ratio passed $1$ only between $20\,000$ and $100\,000$ cohorts. And the distance is not the whole price, because of the cross term (Section~\ref{sec:price}).
 \end{remark}
 
 % ===========================================================================
 \section{Always fit, or test first?}\label{sec:test}
 
-Theorem~\ref{thm:limit} describes a portfolio. It is not yet a rule, because $h$ is unknown. What is known is $\hat h = \hat\tau^2/\hat s$, with $\hat s^2 = 2\tr(Q\hat KQ\hat K)$, $\hat K = \Sigma + \hat\tau^2_+I$, the estimated standard error. The natural rule is to
+Theorem~\ref{thm:limit} describes a portfolio. It is not yet a rule, because $h$ is unknown. What is known is $\hat h = \hat\tau^2/\hat s$, with $\hat s^2 = 2\tr(Q\hat KQ\hat K)$, $\hat K = \Sigma + \hat\tau^2_+I$, the estimated standard error; with an estimated scale, $\hat K = \hat\sigma^2D + \hat\tau^2_+I$ and $\hat s^2 = 2\tr(Q\hat KQ\hat K) + \frac2n(\hat\sigma^2\tr(QD))^2$. The natural rule is to
 \emph{switch}: use the fitted rate if $\hat h > c$, and the portfolio average otherwise. Always fitting is $c = 0$. A one-sided test of $\tau^2 = 0$ at the level $5\%$ is $c = 1.645$, and at $20\%$ it is $c = 0.842$. (That the latter agrees with $h^*$ to two decimals is a coincidence.)
 
 In the limit of Theorem~\ref{thm:limit} the choice becomes a problem about one number: $\hat h$ is normal with mean $h \ge 0$ and variance one, and a rule that puts $a(\hat h)$ in place of $h$ has the price $\mathrm E(a(\hat h) - h)^2$, in units of $s^2v_j^2$. Let $\rho_c(h) = \mathrm E(\hat h\,1\{\hat h > c\} - h)^2$, so $\rho_0 = \rho$. The average has the price $h^2$.
+The unit $s^2v_j^2$ depends on $\tau^2$, and so on $h$, but in the limit it does not: it is $1 + O(\sqrt\kappa)$ times its value at $\tau^2 = 0$, uniformly for $h \le H$ (Appendix~\ref{app:limit}). So prices at different $h$ can be compared.
 
 \begin{theorem}[Switching against always fitting]\label{thm:switch}
   \begin{enumerate}
-    \item[(a)] Let levels and noise be normal and $c \ge 0$. As $\kappa \to 0$, the price of switching at $c$, divided by $s^2v_j^2$, tends to $\rho_c(h)$, uniformly over $\Sigma$, cohorts and $0 \le h \le H$.
+    \item[(a)] Let levels and noise be normal and $c \ge 0$. As $\kappa \to 0$, the price of switching at $c$, divided by $s^2v_j^2$, tends to $\rho_c(h)$, uniformly over $\Sigma$, cohorts with $v_j > 0$ and $0 \le h \le H$. The same holds for the classical estimator $Q = P/\tr P$ and for an estimated scale, under the conditions that Theorem~\ref{thm:limit} needs for them.
     \item[(b)] $\rho(h) \le 1$ and $\rho(h) \le h^2 + \frac12$ for all $h \ge 0$: in the limit, always fitting costs at most half a unit more than the average.
     \item[(c)] For every $c > 0$ there is exactly one $h_c$, and $0 < h_c < c/2$, such that $\rho_c(h) < \rho(h)$ for $0 \le h < h_c$ and $\rho_c(h) > \rho(h)$ for $h > h_c$.
   \end{enumerate}
@@ -335,8 +344,9 @@ A mild test, at $10$ to $20\%$, is close to always fitting: the smallest largest
 the average has a price without bound when the cohorts do differ.
 
 \paragraph{The standard error is the weak point.}
-Always fitting does not need $\hat s$, and switching does. With skewed claims (gamma noise and levels, skewness $2.8$, independent cohorts, volumes $1:10$) a standard error that does not assume normality was in the median $0.8$ of the actual one with $300$ cohorts and about $0.6$ with $100$; with $30$ it was between $0.3$ and $0.6$. A test with such a
-standard error is not the test it claims to be.
+Always fitting does not need $\hat s$, and switching does. For independent cohorts with known noise variances $\Sigma_{jj}$, a standard error that does not assume normality is the root of $\sum_jQ_{jj}^2\bigl((\hmu_j - f_j(0))^2 - \Sigma_{jj} - \hat\tau^2_+\bigr)^2$, the sum of the squared contributions of the cohorts. We simulated it for volumes $1:10$ and $h$ from $0$ to $2$ (Appendix~\ref{app:designs}).
+With skewed claims (gamma noise and levels, skewness $2.8$) its median was about $0.8$ of the actual standard error with $300$ cohorts and about $0.6$ with $100$; with $30$ it was between $0.3$ and $0.6$. For normal data the same formula gave about $0.95$, $0.9$ and $0.7$, so most of the shortfall comes from the skewness and some from the small number of cohorts. Other
+estimators, such as a bootstrap, were not tried. A test with such a standard error is not the test it claims to be.
 
 \paragraph{A published example.}
 Datta, Hall and Mandal (2011) take failure rates of kidney transplants in $23$ hospitals, with known noise variances and a cubic regression on a severity index. The regression without hospital effects is their counterpart of the portfolio average. Their test does not reject at $20\%$, they drop the
@@ -366,6 +376,7 @@ If there are no hospital effects, always fitting costs $0.23$ of these units. If
 \section{Few cohorts}\label{sec:few}
 
 With six or ten cohorts the limit is only a guide. In a balanced portfolio with normal data everything can be computed. Keep equal histories and constant equal volumes $w$, with $a_{jt} = 1/T$ and $J, T \ge 2$, let $r_{jt} = \mu_{jt} - \hmu_j$, and consider two cases.
+Here $\tau^2 > 0$.
 \begin{itemize}
   \item[(I)] \emph{Independent cohorts}, classical fit: $\hat D = \frac1{JT(T-1)}\sum_{j,t}r_{jt}^2$. Put $v' = \sigma^2/(wT)$ and $n = J(T-1)$.
   \item[(C)] \emph{Equally correlated cohorts}: (M2) with one $\sigma^2$ and one correlation $\rho$, $-\frac1{J-1} < \rho < 1$, or (S) with
@@ -452,13 +463,13 @@ The usual test in case (I) is the $F$ test of the one-way analysis of variance o
     & & \multicolumn{5}{c}{error in units of $\tau^2$} \\
     $J$ & $z$ & true parameters & average & always fit & test at $20\%$ & test at $5\%$ \\
     \midrule
-    6 & 0.1 & 2.25 & 2.33 & 3.21 & 3.18 & 2.82 \\
+    6 & 0.1 & 2.25 & 2.33 & 3.20 & 3.17 & 2.82 \\
     6 & 0.3 & 0.97 & 1.22 & 1.21 & 1.26 & 1.30 \\
     6 & 0.5 & 0.58 & 1.00 & 0.70 & 0.74 & 0.85 \\
-    6 & 0.7 & 0.32 & 0.91 & 0.37 & 0.39 & 0.47 \\
+    6 & 0.7 & 0.32 & 0.90 & 0.37 & 0.39 & 0.47 \\
     \addlinespace
     30 & 0.1 & 1.17 & 1.27 & 1.46 & 1.48 & 1.42 \\
-    30 & 0.3 & 0.75 & 1.04 & 0.86 & 0.89 & 0.97 \\
+    30 & 0.3 & 0.75 & 1.04 & 0.85 & 0.89 & 0.97 \\
     30 & 0.5 & 0.52 & 1.00 & 0.56 & 0.57 & 0.61 \\
     30 & 0.7 & 0.30 & 0.98 & 0.32 & 0.32 & 0.32 \\
     \bottomrule
@@ -475,18 +486,21 @@ The other simple rate, the cohort's own mean, is $q = 1$ in the proof of Theorem
 (Peixoto and Harville 1986, for independent cohorts). For independent cohorts that holds from six cohorts and three periods, or seven cohorts and two periods.
 
 \paragraph{Unequal volumes.}
-For few cohorts of unequal size we have no theorem, and simulated instead: $J = 6$, $10$ and $30$ cohorts over $T = 5$ periods with equal histories, one $\sigma^2$, volumes from equal to a spread of $1:100$ with some variation over time, four
-noise models (correlation $0$, $0.3$ and $0.6$ under (M2), and a common shock), normal data, and for the spread $1:10$ also gamma data with excess kurtosis $3$; $48$ portfolios with
-$12\,000$ data sets each. The average is the volume-weighted one. For each portfolio we located the $\tau^2$ at which the truncated fitted rate and the average have the same error, averaged over the
-cohorts, and compared it with \eqref{eq:worth}, case (C), for $v'$ taken as the mean noise variance of the cohort means less their mean noise covariance.
+For few cohorts of unequal size we have no theorem, and simulated instead: $48$ portfolios of $J = 6$, $10$ and $30$ cohorts over $T = 5$ periods with equal histories and one $\sigma^2$, volumes from equal to a spread of $1:100$ with some variation over time, four
+noise models (correlation $0$, $0.3$ and $0.6$ under (M2), and a common shock), normal data, and for the spread $1:10$ also gamma data with excess kurtosis $3$. Appendix~\ref{app:designs} gives the design and the estimators. For each portfolio we located the $\tau^2$ at which the truncated fitted rate and an average have the same error, the plain mean over the
+cohorts, and compared it with \eqref{eq:worth}, case (C), for $v'$ taken as the mean noise variance of the cohort means less the mean of their $J(J-1)$ noise covariances.
+
+There are two averages to compare with. One is the volume-weighted average, which is what a tariff would use. With correlated cohorts of unequal size a fit that models the correlation beats it for a reason that is not credibility: it has a better estimate of the portfolio mean. The other is the average that the same fit gives with $\hat\tau^2$ set to zero, that is, generalized
+least squares with the fitted noise table. It isolates what the credibility factor adds, and it is the average of Theorem~\ref{thm:limit} with $\hat\Sigma$ for $\Sigma$.
 \begin{itemize}
-  \item \emph{A fit that models the correlation} (one correlation, or one shock covariance, and the best linear unbiased predictor) crossed below \eqref{eq:worth} in all $48$ portfolios, at $0.69$ times it or less, and at most $3\%$ above
-    the truncated border of the balanced case. With unequal volumes it often crossed far below. Part of that cannot be credibility, since the fit then wins even for $\tau^2$ near zero: with correlated cohorts of unequal size it uses a better estimate of the portfolio mean
-    than the volume-weighted average.
-  \item \emph{The classical fit} crossed above \eqref{eq:worth} in three portfolios, all with $30$ cohorts, correlation $0.6$ and unequal volumes, by up to $46\%$. There it estimates the wrong $\tau^2$
+  \item \emph{A fit that models the correlation} (one correlation, or one shock covariance, and the best linear unbiased predictor), \emph{against its own average}, crossed below \eqref{eq:worth} in all $48$ portfolios, at $0.71$ times it or less, and at most $2\%$ above
+    the truncated border of the balanced case. With unequal volumes it often crossed far below.
+  \item \emph{The same fit against the volume-weighted average} crossed at $0.69$ times \eqref{eq:worth} or less. In $14$ portfolios, all with correlation $0.3$ or $0.6$, it won even at the smallest $\tau^2$ tried. That is the better portfolio mean: near $\tau^2 = 0$ the fit's own average had down to $0.16$ times the error of the volume-weighted one ($30$ cohorts, volumes $1:100$, correlation $0.6$).
+  \item \emph{The classical fit against the volume-weighted average} crossed above \eqref{eq:worth} in three portfolios, all with $30$ cohorts, correlation $0.6$ and unequal volumes, by up to $46\%$. There it estimates the wrong $\tau^2$
     (Section~\ref{sec:reference}), and more cohorts do not cure that.
 \end{itemize}
-So \eqref{eq:worth} was a safe rule in these portfolios for a fit that models the correlation. That is a finding about the portfolios simulated.
+With errors weighted by volume instead, the crossings of the first two comparisons were at most about $0.7$ times \eqref{eq:worth}.
+So \eqref{eq:worth} was a safe rule in these portfolios for a fit that models the correlation, whichever average it is compared with. That is a finding about the portfolios simulated.
 
 % ===========================================================================
 \section{Beyond normal data, and repaired fits}\label{sec:price}
@@ -536,6 +550,14 @@ $V_1 = \sum_{l,m}(g_l^\top\mathcal Cg_m)\cov(\hat\vartheta_l, \hat\vartheta_m)$,
 Das, Jiang and Rao (2004). It is an approximation to $\mathrm E\,B_1^2$, which contains moments up to order six, and so
 a second step away from $\mathrm E\,B^2$.
 
+\paragraph{What the first order leaves out.}
+Suppose that the number of parameters is fixed, that the data and the target have at least six moments, and that the errors $\hat\vartheta_l - \vartheta_l$ are of order $n^{-1/2}$, where $n$ measures the amount of data (in Section~\ref{sec:bsprice}, the number of cohorts at a fixed $z$). Then $V_1$ and $2\,\mathrm E[AB_1]$ are of order $1/n$. The next term of $B$ is $B_2 = \frac12\sum_{l,m}(\hat\vartheta_l - \vartheta_l)(\hat\vartheta_m - \vartheta_m)g_{lm}^\top y$, with
+$g_{lm} = \partial^2d/\partial\vartheta_l\partial\vartheta_m$, and
+\[
+  2\,\mathrm E[AB_2] = \sum_{l,m}\mathrm E[A\,g_{lm}^\top y]\,\cov(\hat\vartheta_l, \hat\vartheta_m) + O(n^{-2}) .
+\]
+If $A$ is uncorrelated with every contrast, the sum is zero, and $V_1 + 2\,\mathrm E[AB_1]$ is the whole price to order $1/n$. If it is not, as in the example after Theorem~\ref{thm:normal}, the sum is itself of order $1/n$, and $2\,\mathrm E[AB_1]$ is only a part of the leading cross term. This is a count of orders and not a proof with a bound, and it does not cover truncation.
+
 \begin{corollary}[The cross term belongs to the fit]\label{cor:fit}
   Let the first sum in \eqref{eq:crossfit} vanish. Two unbiased fits $\mathcal Q$ and $\mathcal Q'$ of the same model have first-order cross terms that differ by
   $2\sum_l\sum_{p,q}(\mathcal Q_l - \mathcal Q'_l)_{pq}F_l(p,q)$, where $F_l$ does not depend on the fit. If there are symmetric
@@ -547,10 +569,12 @@ a second step away from $\mathrm E\,B^2$.
   again unbiased with $(\mathcal Q_l + t\Delta_l)\one = 0$, and its cross term is an affine function of $t$ that is not constant.
 \end{proof}
 
+This is a statement about the first-order formula, and no recipe for a small error. A large $|t|$ makes the covariances \eqref{eq:covfit} grow as $t^2$, and with them the estimation term, and $B_1$ no longer approximates $B$. The true cross term is bounded by $2(\mathrm E\,A^2\,\mathrm E\,B^2)^{1/2}$.
+
 So with heavy tails there is no cross term of ``the model''. For example, take six cohorts and four periods under a common shock with equal
-loadings ($C_{ij} = 0.5$), $\tau^2 = 1$, one process variance $s_j^2 = 2$, volumes with mean one that differ between cohorts by a factor of $15$ but not over time, every source with excess kurtosis $6$, and
+loadings ($C_{ij} = 0.5$), $\tau^2 = 1$, one process variance $s_j^2 = 2$, volumes proportional to $0.4$, $0.8$, $1.5$, $2.5$, $4$ and $6$, with mean one and constant over time, every source with excess kurtosis $6$, and
 the best rule on the period data. By \eqref{eq:sources}, the smallest cohort's first-order cross term is $-79\%$ of the known-parameter error with
-the analysis-of-variance fit and $-24\%$ with MINQUE at the true parameters. The sizes depend on the parameters, and percentages this large also
+the analysis-of-variance fit and $-24\%$ with MINQUE at the true parameters. (The former equates three sums of squares of the data, centred at their unweighted mean, to their expectations: of the period totals, of the cohort totals, and of the cells weighted by $1/w_{jt}$. MINQUE does the same after multiplying the generalized least squares residuals by the inverse of the covariance matrix of the data.) The sizes depend on the parameters, and percentages this large also
 say that the first order is being used outside its range. A
 published correction for non-normal data is therefore a correction for one estimator.
 
@@ -561,7 +585,7 @@ rule with a known portfolio mean; with estimated mean the known-parameter error 
 $(1-z)\tau^2\bigl(1 + \frac{1-z}{Jz}\bigr)$.
 
 \begin{theorem}[The first-order price of fitting B\"uhlmann--Straub]\label{thm:bs}
-  In this balanced portfolio let levels and noise be independent, with four moments and excess kurtoses $\gamma_L$ (levels) and $\gamma_N$ (noise).
+  In this balanced portfolio let all levels $\mu_j$ and all noises $e_{jt}$ be mutually independent, with four moments and excess kurtoses $\gamma_L$ (levels) and $\gamma_N$ (noise).
   Relative to $(1 - z)\tau^2$, the first-order estimation term and cross term are
   \begin{gather*}
     \frac2J\Bigl(1 + \frac{J-1}{J(T-1)}\Bigr)\frac{1-z}z
@@ -573,7 +597,8 @@ $(1-z)\tau^2\bigl(1 + \frac{1-z}{Jz}\bigr)$.
 \end{theorem}
 
 The proof is in Appendix~\ref{app:proofs}. The first part of the estimation term is at most $\frac2J\frac T{T-1}\frac{1-z}z$: for a given $z$
-and normal data the first-order price falls about as $1/J$ with the number of cohorts, while more periods at most halve it (from $T = 2$ on). Kurtosis raises the estimation term and lowers the cross term by twice as much, so an estimate of
+and normal data the first-order price falls about as $1/J$ with the number of cohorts, while more periods at most halve it (from $T = 2$ on). The formulas are exact for $V_1$ and $2\,\mathrm E[AB_1]$ and need four moments; as an approximation to the price of the untruncated fit they are meant for many cohorts, a fixed $z$ strictly between $0$ and $1$, and at least six moments (Section~\ref{sec:firstorder}).
+In that regime positive excess kurtosis, $\gamma_L + \gamma_N/T > 0$, raises the estimation term and lowers the cross term by twice as much, so an estimate of
 the price that corrects only the former for kurtosis moves in the wrong direction. When the noise variance is known, noise kurtosis raises the
 cross term (Chen, Lahiri and Rao 2025); here the variance is estimated from the same data, and the sign turns.
 
@@ -585,8 +610,8 @@ kurtosis of the noise can raise it, for example for a cohort with most of its vo
 With correlated cohorts the estimated $\hat K$ need not be invertible. The usual repair truncates $\hat\tau^2$ and the variances at zero and \emph{damps} the estimated noise covariances, multiplying them by a factor $\theta < 1$ (article~1, Section~8; Andblom 2026b). The
 first-order formulas do not cover that: truncation is not smooth, and damping moves the
 centre of $\hat K$. The split \eqref{eq:split} covers it, and we computed its terms by simulation from raw period data, for six cohorts of different
-size over six periods with unequal histories, with unbiased estimators of the noise table for each model (Andblom 2026b), truncated and damped
-with $\theta = \frac12$, and the best predictor on the cohort means. Table~\ref{tab:repaired} gives the result.
+size over six periods with unequal histories, with unbiased estimators of the noise table for each model, truncated and damped
+with $\theta = \frac12$, and the best predictor on the cohort means. Appendix~\ref{app:designs} gives the parameters and the estimators. Table~\ref{tab:repaired} gives the result.
 
 \begin{table}[ht]
   \centering
@@ -614,12 +639,12 @@ with $\theta = \frac12$, and the best predictor on the cohort means. Table~\ref{
   \end{tabular}
   \caption{The price of a repaired fit, in $\%$ of the known-parameter error of the same rule. Simulation with $100\,000$ data sets per
     column and model; levels, shocks and noise all follow the law named in the column. Two standard errors of the price are at
-    most $1.2$ points for the first three laws and $1.9$ for the Lomax law. Terms may not add up because of rounding.}
+    most $1.2$ points for the first three laws. For the Lomax law, which has no fifth moment, the usual estimate gives at most $1.9$, but ten further blocks of $100\,000$ data sets spread as if it were up to $2.7$. Terms may not add up because of rounding.}
   \label{tab:repaired}
 \end{table}
 
 Three readings, about one design and not theorems. First, the first-order estimation term $V_1$ does not describe these prices. Computed with the
-simulated second moments of the error of the repaired table, it was between $0.46$ and $4.63$ times the simulated $\mathrm E\,B^2$ for normal data, over both models and three designs, and
+simulated second moments of the error of the repaired table, it was between $0.46$ and $4.63$ times the simulated $\mathrm E\,B^2$ for normal data, over both models and three designs (the one of the table, the same with equal histories, and one with $24$ periods), and
 up to $50$ times as large with heavy tails. Second, the cross term is about zero for normal data, although the volumes and histories here do not
 satisfy Theorem~\ref{thm:normal}(c), and it was negative for each of the heavy-tailed laws (for the gamma law and the largest cohort under (M2) barely
 more than the simulation error). Third, a negative price is not a gain over the best
@@ -636,16 +661,16 @@ Estimation error comes on top of it.
 
 \section{Conclusion}\label{sec:conclusion}
 
-Credibility always pays when the variances are known. When they are fitted it pays if $\tau^2$ is large enough against the standard error of its own estimate. The practical points are these.
+Credibility always pays when the variances are known. When they are fitted it pays if $\tau^2$ is large enough against the standard error of its own estimate. The practical points are these. The first two are proved for normal data and a noise covariance matrix known up to a scale, in the limit of many cohorts, and computed for balanced portfolios; beyond that they rest on simulation or are open, as said below.
 \begin{enumerate}
-  \item \emph{Fit, set a negative $\hat\tau^2$ to zero, and quote the fitted rate.} Do not make it conditional on a test of whether the cohorts differ. A test at $20\%$ changes little. A test at $5\%$ can make the error more than a quarter larger in a small portfolio, and it helps only if the cohorts are nearly equal.
-  \item \emph{Know when the average would be better.} With many cohorts it is when $\tau^2$ is below $0.84$ standard errors of its estimate; with five periods and six, ten or thirty cohorts, when the true factor is below $0.30$, $0.25$ or $0.18$. These are facts about portfolios. They can support a decision made from
+  \item \emph{Fit, set a negative $\hat\tau^2$ to zero, and quote the fitted rate.} Within that scope, do not make it conditional on a test of whether the cohorts differ. A test at $20\%$ changes little. A test at $5\%$ can make the error more than a quarter larger in a small balanced portfolio, and it helps only if the cohorts are nearly equal. We have not compared the two for heavy-tailed claims, or for a fit with a whole estimated and repaired noise table.
+  \item \emph{Know when the average would be better.} For normal data, many cohorts and noise covariances known up to a scale it is when $\tau^2$ is below $0.84$ standard errors of its estimate; for a balanced portfolio of six, ten or thirty independent cohorts with normal data and five periods, when the true factor is below $0.30$, $0.25$ or $0.18$. With skewed claims a single cohort can need more. These are facts about portfolios of that kind. They can support a decision made from
     knowledge outside the data, such as factors that are usual in the line. One portfolio's own data cannot settle it.
   \item \emph{With correlated cohorts, count only the noise they do not share, and fit accordingly.} A fit that ignores the correlation estimates the wrong $\tau^2$.
   \item \emph{Compare errors in the same world.} An error computed as if the cohorts were equal is not comparable with one computed as if they differ.
   \item \emph{Do not report a first-order figure as the price of a fit with few cohorts.} It can be several times too high. With heavy tails the cross term can be large and negative, and it depends on the estimator.
 \end{enumerate}
-Not settled: the threshold when a whole noise table is estimated; a proof for few cohorts of unequal size; skewed and correlated claims, for which we have neither the full price nor a good standard error; and rules between the average and the fit. The truncated fit is known to be inadmissible in the
+Not settled: when a fit with a whole estimated noise table, damped or not, beats the average if $\tau^2$ and the noise variances are estimated too; a proof for few cohorts of unequal size; skewed and correlated claims, for which we have neither the full price, nor a comparison with testing first, nor a good standard error; and rules between the average and the fit. The truncated fit is known to be inadmissible in the
 limit problem, so a smoother rule can do better somewhere. Not covered: group levels and other hierarchies, immature accident years, and the bias that skewed claims can give a fitted rule (for symmetric laws there is none; Kackar and Harville 1981). The companion paper (Andblom 2026b) says where each stands.
 
 \section*{Statement on the use of AI}
@@ -702,7 +727,7 @@ $\|\cdot\|$ is the spectral norm and $\|\cdot\|_F$ the Frobenius norm. $C$ denot
   where $E_1$ and $E_2$ have $L^2$ norms at most $Csv_j\cdot s\|P\|$.
 
   \emph{Step 3: length and direction are nearly independent.} Write $\hmu = \mu\one + K^{1/2}\zeta$ with $\zeta$ standard normal. Then $\hat\tau^2 - \tau^2 = \zeta^\top B\zeta - \tr B$ with $B = K^{1/2}QK^{1/2}$, $s^2 = 2\|B\|_F^2$, and $X_j = v_ju^\top\zeta$ with $|u| = 1$. Let $\zeta' = \zeta - (u^\top\zeta)u$, which is independent of $X_j$. The forms
-  $\zeta^\top B\zeta$ and $\zeta'^\top B\zeta'$ differ by $2(u^\top\zeta)u^\top B\zeta' + (u^\top\zeta)^2u^\top Bu$, whose $L^4$ norm is at most $C\|B\|$. The map $x \mapsto (\max(\tau^2 + x, 0) - \tau^2)^2$ is Lipschitz with a constant at most $2|x|$ locally, so
+  $\zeta^\top B\zeta$ and $\zeta'^\top B\zeta'$ differ by $2(u^\top\zeta)u^\top B\zeta' + (u^\top\zeta)^2u^\top Bu$, whose $L^4$ norm is at most $C\|B\|$. The map $x \mapsto (\max(\tau^2 + x, 0) - \tau^2)^2$ has a derivative of size at most $2|x|$, so its values at $x$ and $y$ differ by at most $2\max(|x|, |y|)|x - y|$, and
   \[
     \mathrm E\bigl[(\hat\tau^2_+ - \tau^2)^2X_j^2\bigr] = v_j^2\,\mathrm E(\hat\tau^2_+ - \tau^2)^2 + O(s\|B\|)v_j^2 .
   \]
@@ -710,18 +735,32 @@ $\|\cdot\|$ is the spectral norm and $\|\cdot\|_F$ the Frobenius norm. $C$ denot
   \emph{Step 4: one normal variable.} $(\hat\tau^2 - \tau^2)/s = \sum_i\lambda_i(\zeta_i^2 - 1)/s$ in the eigenvalues $\lambda_i$ of $B$. If $\|B\|/\|B\|_F \to 0$ it tends to a standard normal variable (Lindeberg), with all moments bounded, so $\mathrm E(\hat\tau^2_+ - \tau^2)^2/s^2 - \rho(h) \to 0$ uniformly in $h \le H$.
 
   \emph{Step 5: one condition.} It remains that $s\|P\|$ and $\|B\|/\|B\|_F$ tend to zero with $\kappa$. The nonzero eigenvalues of $B$ are those of $PKP/\tr P^2 = (P + \tau^2P^2)/\tr P^2$, that is, $p(1 + \tau^2p)/\tr P^2$ for the positive eigenvalues $p$ of $P$. So
-  $s^2 \le 2(1 + \tau^2\|P\|)^2/\tr P^2$, and $x = s\|P\|$ satisfies $x \le \sqrt{2\kappa}\,(1 + Hx)$, which gives $x \le C\sqrt\kappa$ for small $\kappa$. Further, $\|B\|/\|B\|_F \le \|P\|(1 + \tau^2\|P\|)/\sqrt{\tr P^2} = (1 + hx)\sqrt\kappa$.
+  $s^2 \le 2(1 + \tau^2\|P\|)^2/\tr P^2$, and $x = s\|P\|$ satisfies $x \le \sqrt{2\kappa}\,(1 + Hx)$, which gives $x \le C\sqrt\kappa$ for small $\kappa$. In particular $\tau^2\|P\| = hx = O(\sqrt\kappa)$. So $s^2$ is $1 + O(\sqrt\kappa)$ times $2/\tr P^2$, and $v_j^2 = b^\top(P + \tau^2P^2)b$ is $1 + O(\sqrt\kappa)$ times $b^\top Pb = (\Sigma P^3\Sigma)_{jj}$, their values at $\tau^2 = 0$. Further, $\|B\|/\|B\|_F \le \|P\|(1 + \tau^2\|P\|)/\sqrt{\tr P^2} = (1 + hx)\sqrt\kappa$.
 
   \emph{The threshold.} Differentiating, $\rho'(h) = 2h\Phi(-h)$, so $\rho(h) - h^2$ has derivative $-2h\Phi(h) < 0$ for $h > 0$. It is $\frac12$ at $h = 0$ and tends to $-\infty$, so it has one zero.
 \end{proof}
 
-\emph{Other estimators.} Steps 0 to 4 use of $Q$ only that $Q\one = 0$, $\tr Q = 1$, $s\|P\| \to 0$ and $\|B\|/\|B\|_F \to 0$. For $Q = P/\tr P$ the last two hold when $J \to \infty$ and the largest eigenvalue of $P$ is small against $\sqrt J$ times its average eigenvalue.
+\emph{Other estimators.} Steps 0 to 4 use of $Q$ only that $Q\one = 0$, $\tr Q = 1$, $s\|P\| \to 0$ and $\|B\|/\|B\|_F \to 0$. For $Q = P/\tr P$ the last two hold when $J \to \infty$ and the largest eigenvalue of $P$ is small against $\sqrt J$ times its average positive eigenvalue $\tr P/(J-1)$.
 
-\emph{An estimated scale.} Let $\Sigma = \sigma^2D$ and $\hat\sigma^2$ be as in Section~\ref{sec:many}. The matrix $Q$ and the portfolio average do not depend on $\sigma^2$. Replacing $\Sigma$ by $\hat\sigma^2D$ in \eqref{eq:step} multiplies $X$ by $\sigma^2/\hat\sigma^2$, which has a relative error of order $n^{-1/2}$ in $L^p$ for large $n$. The estimate $\hat\tau^2 = \hmu^\top Q\hmu - \hat\sigma^2\tr(QD)$ gains an independent
-term, normal in the limit as $n \to \infty$, and $s$ includes it. The rule is still a function of contrasts and of a variable independent of $\hmu$, so step 1 holds, and the other steps are unchanged; $s$ is now at least $\sqrt2\|B\|_F$, so the condition $s\|P\| \to 0$ is required in addition.
+\emph{An estimated scale.} Let $\Sigma = \sigma^2D$ and $\hat\sigma^2$ be as in Section~\ref{sec:many}, and $\alpha = \hat\sigma^2/\sigma^2$. The matrix $Q$ and the portfolio average do not depend on $\sigma^2$. With $\alpha\Sigma$ for $\Sigma$, $P$ becomes $\alpha^{-1}P$, so the function $g$ in \eqref{eq:step} becomes
+\[
+  \hat g(t) = \alpha^{-1}g(t/\alpha), \qquad \hat g'(t) = \alpha^{-2}g'(t/\alpha) .
+\]
+As $\alpha$ is independent of $\hmu$, and $\alpha^{-1}$ has bounded moments of any given order once $n$ is large, $\hat g_j(t) - X_j$ is bounded in $L^p$ by the bound of step 2 plus $\|\alpha^{-1} - 1\|_{L^p}\|X_j\|_{L^p} = O(n^{-1/2})v_j$, and step 2 goes through.
+Step 1 does too: the rule is a function of contrasts and of $\hat\sigma^2$, and $\hat\sigma^2$ is independent of the means and the levels together, so the error of the best rule is independent of the pair. The estimate $\hat\tau^2 = \hmu^\top Q\hmu - \hat\sigma^2\tr(QD)$ gains an independent
+term, normal in the limit as $n \to \infty$, and $s^2 = 2\|B\|_F^2 + \frac2n(\tr(Q\Sigma))^2$ includes it. The other steps are unchanged, but $s\|P\| \to 0$ must be required. For $Q = P^2/\tr P^2$ we have $\tr(Q\Sigma) = \tr P/\tr P^2$, and the new part of $s^2\|P\|^2$ is
+\[
+  \frac2n\Bigl(\frac{\|P\|\tr P}{\tr P^2}\Bigr)^2 = \frac{2\kappa}n\cdot\frac{(\tr P)^2}{\tr P^2} \le \frac{2(J-1)\kappa}n
+\]
+by the Cauchy--Schwarz inequality, as $P$ has $J - 1$ positive eigenvalues. The condition can fail when $n$ grows slowly: with $m$ eigenvalues $W$ and $mW^2$ eigenvalues $1$, $\kappa = 1/(2m)$, but the left side is about $W^2/(2n)$.
+
+\emph{Remark~\ref{rem:skewed}.} In step 2 the $L^p$ norms of linear and quadratic forms in $\zeta$ are bounded by Rosenthal's inequality instead of normality, which is where the moments are used. For the limit of $(\hat\tau^2 - \tau^2)/s$, note that the form $\zeta^\top B\zeta - \tr B$ is linear in each pair $(\zeta_i, \zeta_i^2 - 1)$. Replace the pairs one at a time by normal pairs with the same covariance matrix. A smooth test function
+of the form changes by at most $C\sum_i(\sum_kB_{ik}^2/s^2)^{3/2} \le C\|B\|/s \to 0$ in all. What is left is a normal quadratic form with zero diagonal plus a linear normal term, whose cumulants of order three and more vanish in the limit after division by $s$, so it is normal. Finally $\sum_jX_j^2$ divided by its mean has a variance of at most $C\|M\|/\tr M \to 0$, so it can be replaced by one. No
+independence of $X_j$ and $\hat\tau^2$ is needed for the sum, and it is what fails for a single cohort. (Details: \ld{notes/worth-any-k.md} in the repository.)
 
 \begin{proof}[Proof of Theorem~\ref{thm:switch}]
-  (a) The eigenvalue bound of step 5 gives $|\hat s/s - 1| \le C|\hat\tau^2_+ - \tau^2|\,\|P\|$, which is of order $s\|P\|$. So $\hat h$ has the same limit as $\hat\tau^2/s$, which is normal with mean $h$ and variance one, and the event that $\hat h$ and $\hat\tau^2/s$ lie on different sides of $c$ has a probability that tends to zero.
+  (a) With a known $\Sigma$ put $\alpha = 1$; in general $\hat K - K = (\alpha - 1)\Sigma + (\hat\tau^2_+ - \tau^2)I$. For $Q = P^2/\tr P^2$ and for $Q = P/\tr P$ the identity $P\Sigma P = P$ gives $\|Q\|_F \le \|P\|\,\|Q^{1/2}\Sigma Q^{1/2}\|_F$, and $\|Q^{1/2}\Sigma Q^{1/2}\|_F \le \|Q^{1/2}KQ^{1/2}\|_F$.
+  As $\hat s^2$ is $2\|Q^{1/2}\hat KQ^{1/2}\|_F^2$, plus $\alpha^2$ times the scale term of $s^2$ if the scale is estimated, $|\hat s/s - 1| \le |\alpha - 1| + |\hat\tau^2_+ - \tau^2|\,\|P\|$, which is of order $n^{-1/2} + s\|P\|$. So $\hat h$ has the same limit as $\hat\tau^2/s$, which is normal with mean $h$ and variance one, and the event that $\hat h$ and $\hat\tau^2/s$ lie on different sides of $c$ has a probability that tends to zero.
   Steps 1 to 4 apply with $\hat\tau^2_+$ replaced by $\hat\tau^2_+1\{\hat h > c\}$. In step 3 the indicator changes only on an event of vanishing probability when $\zeta$ is replaced by $\zeta'$, and all moments are bounded.
 
   (b) $\rho$ is increasing with limit $1$, and $\rho(h) - h^2$ is decreasing from $\frac12$; both by the derivative above.
@@ -800,6 +839,53 @@ $\gamma_N(\Var e_{pt})^2$.
   $v/s = 1-z$, $\tau^2/s = z$ gives the stated term.
 \end{proof}
 
+\section{Designs of the simulations}\label{app:designs}
+
+The programs and their output are in the repository, in \ld{studies/runs}. All fits set a negative $\hat\tau^2$ to zero, and ``gamma'' stands for a centred and scaled gamma law.
+
+\paragraph{Estimators.} Let $x_j = w_{j*}/\sum_iw_{i*}$ and $\bar\mu_x = \sum_jx_j\hmu_j$. Given a table $\hat\Sigma$,
+\[
+  \hat\tau^2 = \frac{\sum_jx_j(\hmu_j - \bar\mu_x)^2 - \sum_jx_j\hat\Sigma_{jj} + x^\top\hat\Sigma x}{1 - \sum_jx_j^2} .
+\]
+Under (M2), with sums over $t \in T_{ij}$, $S_{ij} = \sum_t\sqrt{w_{it}w_{jt}}$ and $\omega_{ij} = \sum_tw_{it}/w_{i*}$,
+\[
+  \hat c_{ij} = \frac{\sum_t\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}}{|T_{ij}| - \omega_{ij} - \omega_{ji} + S_{ij}^2/(w_{i*}w_{j*})} .
+\]
+Under (S), $\hat C_{ij} = \sum_tr_{it}r_{jt}/\sum_t\bigl(1 - a_{it} - a_{jt} + \sum_{u \in T_{ij}}a_{iu}a_{ju}\bigr)$ for $i \ne j$, and $\hat C_{jj}$ and $\hat s_j^2$ solve the two equations that set $\sum_tr_{jt}^2$ and $\sum_tw_{jt}r_{jt}^2$ equal to their expectations. All of these are unbiased.
+
+\paragraph{Section~\ref{sec:split}, the cross term.} The example has $400\,000$ data sets and the target is the first cohort. The $3000$ random portfolios have $\tau^2 = 1$, $J$ from $2$ to $4$, $T$ from $3$ to $6$, volumes $e^{N(0,1)}$ independently for each cell, one variance $\sigma^2 = e^{N(0,1)}$ for all cohorts, and random correlation matrices.
+
+\paragraph{Section~\ref{sec:many}, the speed of the limit.} Volumes $w_j$ are $30^U$, $U$ uniform on $(0, 1)$, scaled to mean one; the noise variance of $\hmu_j$ is $1/w_j$. With shocks, $\Sigma_{ij}$ is increased by $0.3\,\lambda_i\lambda_j$, with $\lambda_j$ uniform on $(0.3, 1)$, and by $0.3$ if $i$ and $j$ are in the same of five random regions. $\Sigma$ is known. One portfolio for each size and kind, with $60\,000$, $16\,000$ and $4000$
+data sets for $J = 100$, $400$ and $1600$. The $12$ cohorts are evenly spaced in the order of their noise variance, the two extremes included.
+
+\paragraph{Section~\ref{sec:test}, the standard error.} Volumes $10^U$, scaled to mean one, noise variance $1/w_j$ known, $Q = P^2/\tr P^2$, and $h = 0$, $0.5$, $1$ and $2$. Levels and noise of the cohort means are normal, or gamma with shape $\frac12$. There are $40\,000$, $20\,000$ and $8000$ data sets for $J = 30$, $100$ and $300$.
+
+\paragraph{Section~\ref{sec:few}, unequal volumes.} Volumes are $R^{(j-1)/(J-1)}e^{0.3N(0,1)}$, independently for each cell and scaled to mean one, with $R = 1$, $10$ or $100$ and one table of volumes for each $J$ and $R$; $\sigma^2 = 5$, or $s_j^2 = 5$ and $C = \one\one^\top$ under (S), so that the shock adds $1$ to every noise variance and covariance within a period, against $5/w_{jt}$ for the cohort's own noise.
+The $48$ portfolios are the $36$ combinations of $J$, $R$ and noise model with normal data, and the $12$ with $R = 10$ and gamma data of shape $2$, with $12\,000$ data sets each. The crossing is interpolated on a grid of $15$ values of $\tau^2$, from $0.02$ to $4$ times \eqref{eq:worth}, with the same random numbers for every $\tau^2$; two standard errors of a crossing are at most $0.05\,v'$.
+
+The classical fit is that of B\"uhlmann and Straub with the pooled variance. The fit that models the correlation has one $\sigma^2$, pooled, and either one correlation, the pooled product of residuals divided by its expectation and limited to $[0, 0.99]$, or one shock covariance, the mean of $\hat C_{ij}$ over the pairs, not below zero. Under (S) the variance of the own noise is then found from the pooled weighted sum of squares and kept above $2\%$ of the pooled variance. No
+further damping is used.
+
+\paragraph{Section~\ref{sec:repaired}, repaired fits.} Table~\ref{tab:design} has the parameters. Here $\tau^2 = 1$ and $w_{jt}$ is the size of cohort $j$ times a period factor, $1$, $1.3$, $0.7$, $1.6$, $0.9$, $1.2$ for $t = 1, \dots, 6$. Under (M2) $\rho_{ij} = l_il_j$; under (S) $C_{ij} = \lambda_i\lambda_j$. The gamma law has shape $2$ and the Lomax law shape $5$. The estimates are those above. The repair sets negative
+$\hat C_{jj}$ and $\hat s_j^2$ to zero, and with them the covariances of such a cohort, and multiplies the other covariances between cohorts by $\theta = \frac12$; $\hat K$ was then positive definite in every data set. The other two designs give every cohort all six periods, or have $24$ periods, with the period factors repeated and first periods $1$, $1$, $4$, $4$, $7$ and $7$.
+
+\begin{table}[ht]
+  \centering
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    cohort & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    size & 0.4 & 0.8 & 1.5 & 2.5 & 4 & 6 \\
+    first period & 1 & 1 & 2 & 2 & 3 & 3 \\
+    $\sigma_j^2$ under (M2), $s_j^2$ under (S) & 1.4 & 2 & 2.6 & 2 & 1.6 & 2.4 \\
+    $l_j$ & 0.5 & 0.6 & 0.7 & 0.8 & 0.7 & 0.9 \\
+    $\lambda_j$ & 0.35 & 0.45 & 0.4 & 0.5 & 0.45 & 0.55 \\
+    \bottomrule
+  \end{tabular}
+  \caption{The design of Table~\ref{tab:repaired}. Every cohort is observed from its first period to period $6$.}
+  \label{tab:design}
+\end{table}
+
 % ===========================================================================
 \section*{References}
 \begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
@@ -810,7 +896,7 @@ $\gamma_N(\Var e_{pt})^2$.
 \bib{Brascamp, H. J. and Lieb, E. H. (1976). On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation. \emph{J. Funct.\ Anal.} 22(4), 366--389.}
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
-\bib{Chen, Lahiri and Rao (2025). Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay--Herriot model. \emph{Survey Methodology} 51(1).}
+\bib{Chen, S., Lahiri, P. and Rao, J. N. K. (2025). Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay--Herriot model. \emph{Survey Methodology} 51(1), 233--250.}
 \bib{Das, K., Jiang, J. and Rao, J. N. K. (2004). Mean squared error of empirical predictor. \emph{Ann.\ Stat.} 32(2), 818--840.}
 \bib{Datta, G. S., Hall, P. and Mandal, A. (2011). Model selection by testing for the presence of small-area effects, and application to area-level data. \emph{J. Am.\ Stat.\ Assoc.} 106(493), 362--374.}
 \bib{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer.}
@@ -819,7 +905,7 @@ $\gamma_N(\Var e_{pt})^2$.
 \bib{Kackar, R. N. and Harville, D. A. (1981). Unbiasedness of two-stage estimation and prediction procedures for mixed linear models. \emph{Comm.\ Stat.\ Theory Methods} 10(13), 1249--1261.}
 \bib{Kackar, R. N. and Harville, D. A. (1984). Approximations for standard errors of estimators of fixed and random effects in mixed linear models. \emph{J. Am.\ Stat.\ Assoc.} 79(388), 853--862.}
 \bib{Katz, M. W. (1961). Admissible and minimax estimates of parameters in truncated spaces. \emph{Ann.\ Math.\ Stat.} 32(1), 136--142.}
-\bib{Marhuenda, Y., Morales, D. and Pardo, M. C. (2016). Tests for the variance parameter in the Fay--Herriot model. \emph{Statistics}, doi 10.1080/02331888.2015.1016026.}
+\bib{Marhuenda, Y., Morales, D. and Pardo, M. C. (2016). Tests for the variance parameter in the Fay--Herriot model. \emph{Statistics} 50(1), 27--42.}
 \bib{Molina, I., Rao, J. N. K. and Datta, G. S. (2015). Small area estimation under a Fay--Herriot model with preliminary testing for the presence of random area effects. \emph{Survey Methodology} 41(1), 1--19.}
 \bib{Peixoto, J. L. (1988). Prediction in a class of mixed models with two variance components. \emph{J. Stat.\ Plan.\ Inference} 19(1), 81--94.}
 \bib{Peixoto, J. L. and Harville, D. A. (1986). Comparisons of alternative predictors under the balanced one-way random model. \emph{J. Am.\ Stat.\ Assoc.} 81(394), 431--436.}

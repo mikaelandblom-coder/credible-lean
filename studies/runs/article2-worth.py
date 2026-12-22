@@ -9,6 +9,8 @@ that is tau^2/v' > sqrt(2c/(J-3)).
   2  Balanced, simulated from raw period data under both noise models: at the untruncated threshold, average = fit.
   3  Unequal volumes, with and without correlation: the crossing point tau^2 of the simulated errors (truncated
      fits; normal, and gamma data with excess kurtosis 3), in units of D = mean noise variance - mean noise covariance of the cohort means, against part 1.
+  4  The same runs, the common-part fit against the portfolio average of its own fitted noise table (generalized least
+     squares, the fit with tau^2^ set to 0) instead of the volume-weighted mean: what is left is credibility alone.
 Run: python3 studies/runs/article2-worth.py [data sets in part 3, default 12000]   (numpy; output article2-worth.out.txt)
 """
 import math, os, sys
@@ -147,7 +149,8 @@ def world(args):
     den = 1 - (x * x).sum()
     scale = snr_cut(J, (J - 1) * (T - 1)) * D
     grid = np.array([0.02, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.3, 1.7, 2.2, 3.0, 4.0])
-    res = np.zeros((len(grid), 3, 2, 10))
+    res = np.zeros((len(grid), 4, 2, 10))
+    s0 = np.linalg.inv(Sh).sum(2)                                  # Sh^-1 1: weights of the fitted table's own average
     for k, f in enumerate(grid):
         lev = L * math.sqrt(f * scale)
         m = lev + ebar
@@ -162,7 +165,8 @@ def world(args):
         sol = np.linalg.solve(K, np.stack([m, np.ones_like(m)], 2))
         mu = sol[:, :, 0].sum(1) / sol[:, :, 1].sum(1)
         bl = mu[:, None] + t1[:, None] * (sol[:, :, 0] - mu[:, None] * sol[:, :, 1])
-        for i, p in enumerate((avg, cl, bl)):
+        gls = ((m * s0).sum(1) / s0.sum(1))[:, None]
+        for i, p in enumerate((avg, cl, bl, gls)):
             err = (p - lev) ** 2
             for h, wt in enumerate((np.full(J, 1 / J), x)):
                 res[k, i, h] = (err @ wt).reshape(10, -1).mean(1)
@@ -185,10 +189,18 @@ def world(args):
             c0 = cross(d.mean(1))
             txt.append(f" <{-c0:4.2f}       " if c0 < 0 else f"{c0:5.2f} +-{2 * b.std(ddof=1) / math.sqrt(10):4.2f}")
             val.append(abs(c0))
+    own = []
+    for h in (0, 1):
+        d = res[:, 2, h] - res[:, 3, h]
+        b, c0 = np.array([cross(d[:, j]) for j in range(10)]), cross(d.mean(1))
+        own.append((c0, 2 * b.std(ddof=1) / math.sqrt(10)))
+    ratio0 = res[0, 3, 0].mean() / res[0, 0, 0].mean()             # its error against the volume-weighted mean, smallest tau^2
     cut = snr_cut(J, (J - 1) * (T - 1))
     line = (f"   {model:5s} {par:3.1f} {law:6s} J={J:2d} R={R:3d} | {txt[0]} | {txt[1]} || {txt[2]} | {txt[3]} || {cut:.2f} {CT[J]:.2f}"
             f"{'  * classical above untruncated' if max(val[:2]) > cut else ''}{'  ** common part above' if max(val[2:]) > cut else ''}")
-    return line, val[0] / cut, val[2] / cut, max(val[2:]) / CT[J]
+    line4 = (f"   {model:5s} {par:3.1f} {law:6s} J={J:2d} R={R:3d} | {own[0][0]:5.2f} +-{own[0][1]:4.2f} | {own[1][0]:5.2f} +-{own[1][1]:4.2f} || {cut:.2f} {CT[J]:.2f}"
+             f" | {ratio0:5.2f}{'  * above untruncated' if max(own[0][0], own[1][0]) > cut else ''}")
+    return line, val[0] / cut, val[2] / cut, max(val[2:]) / CT[J], line4, own[0][0] / cut, own[0][0] / CT[J], own[1][0] / cut
 
 
 CT = {}
@@ -209,3 +221,9 @@ if __name__ == "__main__":
     print(f"   Worlds: {len(res)}. Largest crossing (cohort average) over the untruncated balanced threshold:"
           f" classical {max(a[1] for a in res):.2f}, common part {max(a[2] for a in res):.2f}")
     print(f"   Largest crossing of the common-part fit over the truncated balanced threshold: {max(a[3] for a in res):.2f}")
+    print("\n4. The common-part fit against the average with its own fitted noise table (tau^2^ = 0 in the same fit); same data as part 3.")
+    print("   model            volumes  | crossing: cohorts | volume      || balanced: untr. trunc. | error of that average / volume-weighted mean, smallest tau^2")
+    for a in res:
+        print(a[4])
+    print(f"   Largest crossing over the untruncated balanced threshold: cohort average {max(a[5] for a in res):.2f}, volume-weighted {max(a[7] for a in res):.2f};"
+          f" over the truncated one, cohort average {max(a[6] for a in res):.2f}")

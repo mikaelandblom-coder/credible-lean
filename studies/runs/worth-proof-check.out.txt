@@ -8,3 +8,4 @@ cut-off c | better than always fit for h < | sign changes | largest price | larg
 1.2816 | 0.411 | 1 | 1.5 | 0.56
 1.6449 | 0.514 | 1 | 1.95 | 0.99
 2.48 | 0.703 | 1 | 3.58 | 2.59
+estimated scale, 400 random worlds. Errors (should be ~0): {'scaled step': 3.7e-12, 'v0': 1.9e-13} | ratios (should be <= 1): {'s^/s, Q = P^2': 0.9491, 's^/s, Q = P': 0.9294, 'scale part of s|P|': 0.992}

@@ -26,7 +26,7 @@ print("J  z | known | average | always fit | test 20% | test 5%")
 for J in(6,10,30):
     ex,crit=table(J)
     for z in(.1,.2,.3,.5,.7):
-        b=base(z,J); print(f"{J:2d} {z} | {b:.3f} | "+" | ".join(f"{b+ex(z,a):.3f}" for a in(None,0,.2,.05)))
+        b=base(z,J); print(f"{J:2d} {z} | {b:.5f} | "+" | ".join(f"{b+ex(z,a):.5f}" for a in(None,0,.2,.05)))
 def cross(g,lo=.005,hi=.95):
     for _ in range(40):
         m=(lo+hi)/2; lo,hi=(m,hi) if g(m)<0 else (lo,m)

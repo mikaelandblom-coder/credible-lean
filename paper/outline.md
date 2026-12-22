@@ -134,7 +134,7 @@ may need a paragraph.)
 - [ ] (2026-12-22) Finding 127: the first-order price of BS against the exact one on normal data (`(J−1)/(J−3)`; truncated far lower at small `z`), one sentence where the first-order price is discussed.
 - [ ] (2026-12-22) Finding 128: when the fitted rate beats the portfolio average, a short paragraph where the price of fitting is discussed (article 2 §7).
 - [ ] (2026-12-22) Finding 129: why testing `τ² = 0` before using credibility does not pay, with the threshold in standard errors of `τ̂²`; same paragraph as Finding 128 (`notes/worth-any-k.md`).
-- [ ] (2026-12-22) Finding 131: why not to plug in a full estimated covariance table (3.4 periods per cohort, or `z` above 1/3 at one), next to damping and to Findings 128, 129. Article 2 (draft) says at "A whole estimated table is not covered" that this is open: add one sentence and the reference.
+- [ ] (2026-12-22) Finding 131: why not to plug in a full estimated covariance table (3.4 periods per cohort, or `z` above 1/3 at one), next to damping and to Findings 128, 129. (Article 2 has it, §4, 2026-12-22.)
 - [ ] (2026-12-22) Finding 132: next to 131, the one-sentence condition (no difference between cohorts may have more than twice the variance the table gives it), why halfway damping is safe, and choosing the damping by leaving out one period.
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)
 - (Cleared 2026-12-19: Finding 118 in §3 "Above one", the Parodi and Bonche mention and concordance (14).)
