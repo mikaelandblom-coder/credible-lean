@@ -49,6 +49,11 @@ model keeps the scale consistent; a Sonnet chat leaves the score to an Opus chat
   than "the usual factor is wrong", unless the data say the shortcut is often not fine.
 - **F Focus.** One question, length matched to the new content.
 
+**Our own articles count as prior art (owner, 2026-12-22).** Each result is credited in one article of the series only, the one posted
+first (for drafts: the one due first in "Suggested order"); elsewhere it is a cited reference like any other. This includes indirect overlap: a special
+case, or the same argument with new names, earns only what it adds. N, P, G and S are scored on what is left, and restating costs F. The
+2023 thesis counts as prior art; the living paper (Zenodo) does not, since it is the full record that the articles are drawn from.
+
 **Gate:** total ≥ 18 and N ≥ 3 to post. Below that, sharpen the claim or merge the article into a neighbour.
 
 | Article | N | P | G | S | F | Total | Note |
@@ -96,6 +101,16 @@ Goal: S 3→4 and F 2→3 (total 18), before external review. No new theory beyo
    anything of it survives correlation and unequal volumes (by simulation at least), which is the typical case.
 3. **Cut side results** (candidates): Section 5.2–5.4 (common covariance, misstated variance, year effect) to one paragraph with pointers;
    "Any volumes" and "Fitting a correlation that is not there" in 6.3; Proposition 6.12 and its proof; most of 6.5. Target about 11 000 words.
+
+### Overlap between the articles (Opus, 2026-12-22; from the theorem lists and contributions, not a line-by-line comparison)
+
+- **2 against 1 (real, to fix in article 2).** Article 1's Theorem 8.1 (posted) already has the unbiased estimators under fixed correlation with unequal
+  histories, with the same conditions on shared periods: article 2's Theorem 3.2 and the fixed-correlation part of Theorem 3.6. Its Proposition 8.2 is the simple
+  case of article 2's Proposition 4.1. Article 2 lists these as contributions without citing them, and its introduction says that article 1 "treats a known `K`".
+  New in article 2: the shock estimators, the damping condition on the estimated correlations, the cross-term results, and when fitting pays.
+- **3 against 1 (disclosed).** Article 3's price of a restricted rule is article 1's Theorem 6.2 one level down, and says so. Its lead (young years) is not in article 1.
+- **8 against 3 and 1 (disclosed, indirect).** Proposition on company size = article 1's vertex form plus article 3's Theorem 3.1(ii); its novelty must rest on the
+  reading and the CAS evidence. Article 8 has no score yet.
 
 ### Article 3: content closed, pre-posting pass (owner, 2026-12-22)
 
