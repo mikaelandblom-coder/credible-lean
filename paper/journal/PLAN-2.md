@@ -154,8 +154,10 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
 1. **Shock-model estimators in the main text, or in an appendix?** The review asks that estimators work
    under both models. The plan puts both in §3 (four of the ten pages of main text). The alternative is
    (M2) in the text and the shock model in a section of its own.
+   **Decided (owner, 2026-12-22): both in the main text.**
 2. **Is skewed claims (Findings 35, 46) in or out?** The plan says out (a pointer). It is the most
    practical topic omitted: right-skewed claims under-price with per-cohort variances.
+   **Decided (owner, 2026-12-22): out, with a pointer.**
 3. **Thm I (Henderson/MINQUE) in the article or only the statement that the cross term depends on the fit?**
    The closed form is long and mostly the paper's. The plan keeps the statement and cites the paper.
 4. **Before drafting: the independent simulation** (owner's follow-up in the review file) as a study.
@@ -165,7 +167,7 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
 ## Steps
 
 1. Plan (this file): owner approves or edits.
-2. Study: raw-data simulation under (M2) and a common shock (Sonnet, Default); `article2-numbers.js`.
+2. Study: raw-data simulation under (M2) and a common shock (Sonnet, Default); `article2-numbers.js`. **Done: S180.**
 3. Check in Lean (lean environment, Sonnet): whether `Shock.KHat` needs `C_jj`, `s_j²` separately;
    the missing Lean lemma, if any, for the pooled estimator under the shock.
 4. `scripts/journal_new.py 2 fitting "..."`; §§2–5 from blueprint (Sonnet).
