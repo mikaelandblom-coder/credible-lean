@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-22) Finding 133: next to the damped-table result: the condition for every target, the rule "`k̂/k` in `[1/2, 2]`: never worse than tariff or own experience", the bound on the stated error; watch out: one cohort against a *fitted* average, and `k̂` from the same data (`Price/SafeFit.lean`). Appendix "Findings" line with the counterexample.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.

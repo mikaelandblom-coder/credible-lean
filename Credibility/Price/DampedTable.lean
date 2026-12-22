@@ -1,11 +1,12 @@
-import Credibility.Price.BlupPrice
+import Credibility.Core.Core
+import Credibility.Price.SafeFit
 /-!
 # When a fitted covariance table beats the average (Finding 132; extension, distribution-free)
 
 `y` are the cohort estimates, `Cov y = K`, and the levels have variance `τ²` and are uncorrelated
 (`Cov(y, μ) = τ²I`). A rate is fitted on a *working* covariance `K̂` and a working `τ̂²`: it moves
 some average `aᵀy` towards the cohorts' own estimates, `f = (aᵀy)1 + τ̂² P̂y`, with the contrast
-matrix `P̂ = K̂⁻¹ - K̂⁻¹11ᵀK̂⁻¹/(1ᵀK̂⁻¹1)` (`contrastMat`). With the GLS weights of `K̂` for `a` it
+matrix `P̂ = K̂⁻¹ - K̂⁻¹11ᵀK̂⁻¹/(1ᵀK̂⁻¹1)` (`contrastMat`, the case `X = 1` of `residK`). With the GLS weights of `K̂` for `a` it
 is the plug-in BLUP (`blupWeight_eq_contrastFit`). Is it better than not fitting, i.e. than `aᵀy`
 for every cohort?
 
@@ -14,7 +15,9 @@ for every cohort?
   cohorts drops out (`sumMse_contrastFit_sub_add_const`).
 * **The condition** (`sumMse_contrastFit_le`): the fit is no worse if no contrast `c`
   (`Σcⱼ = 0`) has more than `2τ²/τ̂²` times its working variance, `cᵀKc ≤ 2(τ²/τ̂²) cᵀK̂c`; it is
-  worse if every contrast `c ≠ 0` has more (`lt_sumMse_contrastFit`).
+  worse if every contrast `c ≠ 0` has more (`lt_sumMse_contrastFit`). Each cohort's own-data part is
+  the factor two of `SafeFit` (`quad_residK_le`); what is special to the sum is that the average drops
+  out, so any average will do.
 * **Damping** (`dampedCov`, `K̂ = θΣ̂ + (1 - θ)diag Σ + τ²I`, `Σ̂ ⪰ 0` arbitrary, `τ²` and the
   variances known): `sumMse_damped_le` for any `Σ`; independent cohorts,
   `sumMse_damped_indep_le_of_half` (`θ ≤ 1/2`: never worse) and
@@ -39,35 +42,29 @@ variable {J : Type*} [Fintype J] [DecidableEq J]
 
 /-! ### The contrast matrix -/
 
-/-- The contrast matrix `P = K⁻¹ - K⁻¹11ᵀK⁻¹/(1ᵀK⁻¹1)` of `K`: row `j` is the zero-sum vector `p`
-with `Kp - eⱼ` constant (`zeroSumSolve`). Closed form: `contrastMat_eq`. -/
+/-- The contrast matrix `P = K⁻¹ - K⁻¹1(1ᵀK⁻¹1)⁻¹1ᵀK⁻¹` of `K`: the residual maker `residK` for one
+common mean. Row `j` is the zero-sum vector `p` with `Kp - eⱼ` constant. -/
 noncomputable def contrastMat (K : Matrix J J ℝ) : Matrix J J ℝ :=
-  of fun j => zeroSumSolve K (Pi.single j 1)
+  residK K (replicateCol Unit (1 : J → ℝ))
 
 variable {K K' : Matrix J J ℝ}
 
-/-- `P = K⁻¹ - (K⁻¹1)(K⁻¹1)ᵀ/(1ᵀK⁻¹1)`. -/
-theorem contrastMat_eq (hK : K.IsHermitian) :
-    contrastMat K = K⁻¹ - (invTotal K)⁻¹ • vecMulVec (K⁻¹ *ᵥ 1) (K⁻¹ *ᵥ 1) := by
-  ext i j
-  have h1 : (1 : J → ℝ) ⬝ᵥ (K⁻¹ *ᵥ Pi.single i 1) = (K⁻¹ *ᵥ 1) i := by
-    rw [dotProduct_mulVec_comm_of_isHermitian hK.inv, single_dotProduct, one_mul]
-  have h2 : K⁻¹ j i = K⁻¹ i j := by simpa using hK.inv.apply i j
-  simp only [contrastMat, of_apply, zeroSumSolve, h1, glsWeight_eq_smul, Pi.sub_apply,
-    Pi.smul_apply, smul_eq_mul, Matrix.sub_apply, Matrix.smul_apply, vecMulVec_apply]
-  rw [mulVec_single_one, col_apply, h2]
-  ring
-
 /-- `P` is symmetric. -/
-theorem contrastMat_transpose (hK : K.IsHermitian) : (contrastMat K)ᵀ = contrastMat K := by
-  have h : (K⁻¹)ᵀ = K⁻¹ := by
-    rw [← conjTranspose_eq_transpose_of_trivial]; exact hK.inv
-  rw [contrastMat_eq hK, transpose_sub, transpose_smul, transpose_vecMulVec, h]
+theorem contrastMat_transpose (hK : K.IsHermitian) : (contrastMat K)ᵀ = contrastMat K :=
+  residK_transpose (by rw [← conjTranspose_eq_transpose_of_trivial]; exact hK) _
+
+/-- Row `j` of `P` is `Peⱼ`, the own-data part of cohort `j`'s level. -/
+theorem contrastMat_row (hK : K.IsHermitian) (j : J) :
+    contrastMat K j = residK K (replicateCol Unit (1 : J → ℝ)) *ᵥ Pi.single j 1 := by
+  rw [mulVec_single_one]
+  exact (congrFun (contrastMat_transpose hK) j).symm
 
 /-- The rows of `P` are contrasts: `P1 = 0`. -/
-theorem sum_contrastMat_row (hK : K.PosDef) (j : J) : ∑ i, contrastMat K j i = 0 :=
+theorem sum_contrastMat_row (hK : K.PosDef) (j : J) : ∑ i, contrastMat K j i = 0 := by
   have : Nonempty J := ⟨j⟩
-  sum_zeroSumSolve hK _
+  have h := transpose_mulVec_residK hK replicateCol_one_mulVec_injective (Pi.single j 1)
+  rw [← contrastMat_row hK.isHermitian, replicateCol_one_transpose_mulVec] at h
+  exact congrFun h ()
 
 /-- The columns of `P` sum to zero: `1ᵀP = 0`. -/
 theorem sum_contrastMat_col (hK : K.PosDef) (i : J) : ∑ j, contrastMat K j i = 0 := by
@@ -85,16 +82,6 @@ theorem trace_contrastMat_mul_mul (hK : K.IsHermitian) (M : Matrix J J ℝ) :
   change (contrastMat K * M) j ⬝ᵥ (fun i => contrastMat K i j) = _
   rw [h, mul_apply_eq_vecMul]
 
-/-- `tr(PKP) = tr P`. -/
-theorem trace_contrastMat_mul_self (hK : K.PosDef) :
-    (contrastMat K * K * contrastMat K).trace = (contrastMat K).trace := by
-  rw [trace_contrastMat_mul_mul hK.isHermitian]
-  refine sum_congr rfl fun j _ => ?_
-  have : Nonempty J := ⟨j⟩
-  have := zeroSumSolve_quad hK (Pi.single j 1)
-  rw [single_dotProduct, one_mul] at this
-  exact this
-
 /-! ### The fitted rate against the average -/
 
 /-- The mean squared error summed over the cohorts (equal weight), when cohort `j` is given the
@@ -108,14 +95,18 @@ noncomputable def contrastFit (K : Matrix J J ℝ) (t : ℝ) (a : J → ℝ) (j 
   a + t • contrastMat K j
 
 /-- The plug-in BLUP is the fitted rate around the GLS mean. -/
-theorem blupWeight_eq_contrastFit (K : Matrix J J ℝ) (t : ℝ) (j : J) :
+theorem blupWeight_eq_contrastFit (hK : K.PosDef) (t : ℝ) (j : J) :
     blupWeight K (t • 1) j = contrastFit K t (glsWeight K) j := by
   have h : (t • (1 : Matrix J J ℝ)) j = t • Pi.single j 1 := by
     ext i; simp [Matrix.one_apply, Pi.single_apply, eq_comm]
-  rw [blupWeight, h, mulVec_smul, dotProduct_smul]
-  ext i
-  simp [contrastFit, contrastMat, zeroSumSolve]
-  ring
+  have h0 : glsWeight K = blup K (replicateCol Unit (1 : J → ℝ)) 0 1 := by
+    have := blupWeight_eq_blup hK 0 j
+    have h00 : (0 : Matrix J J ℝ) j = 0 := rfl
+    rw [h00] at this
+    rw [← this]
+    ext i; simp [blupWeight, h00]
+  rw [blupWeight_eq_blup hK, blup_eq_add_residK, h, mulVec_smul, ← contrastMat_row hK.isHermitian,
+    ← h0, contrastFit]
 
 /-- **Finding 132(a), Theorem 1(a).** `Cov y = K`, levels with variance `τ²`; `K̂ ≻ 0` any working
 covariance, `t̂` any working `τ²`, `a` any average. Summed over the cohorts,
@@ -165,6 +156,23 @@ theorem sumMse_contrastFit_sub_add_const (hK' : K'.PosDef) (K : Matrix J J ℝ) 
     simp only [of_apply, ← sum_mul, sum_contrastMat_row hK' i, zero_mul, Matrix.zero_apply]
   rw [sumMse_contrastFit_sub hK', sumMse_contrastFit_sub hK', mul_add, h, add_zero]
 
+/-- The same, cohort by cohort: the sum of `cⱼᵀKcⱼ - 2cⱼᵀℓⱼ` over the own-data parts
+`cⱼ = P̂(t̂eⱼ)`, `ℓⱼ = τ²eⱼ`, as in `predMse_add_sub_of_range`. -/
+theorem sumMse_contrastFit_sub_eq_sum (hK' : K'.PosDef) (K : Matrix J J ℝ) (τ2 t : ℝ)
+    (a : J → ℝ) :
+    sumMse K τ2 (contrastFit K' t a) - sumMse K τ2 (fun _ => a)
+      = ∑ j, ((contrastMat K' *ᵥ (t • Pi.single j 1)) ⬝ᵥ
+            (K *ᵥ (contrastMat K' *ᵥ (t • Pi.single j 1)))
+          - 2 * ((contrastMat K' *ᵥ (t • Pi.single j 1)) ⬝ᵥ (τ2 • Pi.single j 1))) := by
+  rw [sumMse_contrastFit_sub hK', trace_contrastMat_mul_mul hK'.isHermitian, trace, mul_sum,
+    mul_sum, ← sum_sub_distrib]
+  refine sum_congr rfl fun j _ => ?_
+  have h : contrastMat K' *ᵥ Pi.single j 1 = contrastMat K' j :=
+    (contrastMat_row hK'.isHermitian j).symm
+  simp only [mulVec_smul, h, smul_dotProduct, dotProduct_smul, smul_eq_mul, dotProduct_single,
+    Pi.smul_apply, diag_apply]
+  ring
+
 /-- **Finding 132(a), Theorem 1(b).** If no contrast has more than `2τ²/t̂` times the variance the
 working covariance gives it, the fitted rate is no worse than the average (MSE summed over the
 cohorts). With `t̂ = τ²`: no difference may have more than twice its working variance. -/
@@ -172,16 +180,12 @@ theorem sumMse_contrastFit_le (hK' : K'.PosDef) {τ2 t : ℝ} (ht : 0 < t)
     (h : ∀ c : J → ℝ, ∑ i, c i = 0 → c ⬝ᵥ (K *ᵥ c) ≤ 2 * (τ2 / t) * (c ⬝ᵥ (K' *ᵥ c)))
     (a : J → ℝ) :
     sumMse K τ2 (contrastFit K' t a) ≤ sumMse K τ2 (fun _ => a) := by
-  have hle : (contrastMat K' * K * contrastMat K').trace
-      ≤ 2 * (τ2 / t) * (contrastMat K').trace := by
-    rw [← trace_contrastMat_mul_self hK', trace_contrastMat_mul_mul hK'.isHermitian,
-      trace_contrastMat_mul_mul hK'.isHermitian, mul_sum]
-    exact sum_le_sum fun j _ => h _ (sum_contrastMat_row hK' j)
-  have e : t ^ 2 * (2 * (τ2 / t) * (contrastMat K').trace)
-      = 2 * t * τ2 * (contrastMat K').trace := by field_simp
-  have := mul_le_mul_of_nonneg_left hle (sq_nonneg t)
-  rw [← sub_nonpos, sumMse_contrastFit_sub hK']
-  linarith
+  rw [← sub_nonpos, sumMse_contrastFit_sub_eq_sum hK']
+  refine sum_nonpos fun j _ => sub_nonpos.2 ?_
+  have : Nonempty J := ⟨j⟩
+  refine quad_residK_le hK' replicateCol_one_mulVec_injective _ ht fun c hc => h c ?_
+  rw [replicateCol_one_transpose_mulVec] at hc
+  exact congrFun hc ()
 
 /-- **Theorem 1(b), the other side.** With at least two cohorts, if every contrast `c ≠ 0` has
 more than `2τ²/t̂` times its working variance, the fitted rate is worse than the average. -/
@@ -189,28 +193,21 @@ theorem lt_sumMse_contrastFit [Nontrivial J] (hK' : K'.PosDef) {τ2 t : ℝ} (ht
     (h : ∀ c : J → ℝ, ∑ i, c i = 0 → c ≠ 0 →
       2 * (τ2 / t) * (c ⬝ᵥ (K' *ᵥ c)) < c ⬝ᵥ (K *ᵥ c)) (a : J → ℝ) :
     sumMse K τ2 (fun _ => a) < sumMse K τ2 (contrastFit K' t a) := by
-  -- No row of `P̂` is zero: `K̂pⱼ - eⱼ` is constant and `eⱼ` is not.
-  have hne : ∀ j, contrastMat K' j ≠ 0 := by
-    intro j hj
+  rw [← sub_pos, sumMse_contrastFit_sub_eq_sum hK']
+  refine sum_pos (fun j _ => sub_pos.2 (lt_quad_residK hK' replicateCol_one_mulVec_injective _ ht
+    (fun c hc => h c ?_) fun h0 => ?_)) univ_nonempty
+  · rw [replicateCol_one_transpose_mulVec] at hc
+    exact congrFun hc ()
+  · -- `P̂(t̂eⱼ) = 0` would make `eⱼ` constant.
     obtain ⟨i, hi⟩ := exists_ne j
-    have hz : zeroSumSolve K' (Pi.single j 1) = 0 := hj
-    have h1 := mulVec_zeroSumSolve hK' (Pi.single j 1) j
-    have h2 := mulVec_zeroSumSolve hK' (Pi.single j 1) i
-    rw [hz, mulVec_zero, Pi.zero_apply] at h1 h2
-    rw [Pi.single_eq_same] at h1
-    rw [Pi.single_eq_of_ne hi] at h2
+    have h1 := mulVec_residK hK' (replicateCol Unit (1 : J → ℝ)) (t • Pi.single j 1)
+    rw [h0, mulVec_zero] at h1
+    have hj := congrFun h1 j
+    have hi' := congrFun h1 i
+    simp only [Pi.zero_apply, Pi.sub_apply, Pi.smul_apply, Pi.single_eq_same,
+      Pi.single_eq_of_ne hi, mulVec, dotProduct, replicateCol_apply, Pi.one_apply, smul_eq_mul]
+      at hj hi'
     linarith
-  have hlt : 2 * (τ2 / t) * (contrastMat K').trace
-      < (contrastMat K' * K * contrastMat K').trace := by
-    rw [← trace_contrastMat_mul_self hK', trace_contrastMat_mul_mul hK'.isHermitian,
-      trace_contrastMat_mul_mul hK'.isHermitian, mul_sum]
-    exact sum_lt_sum_of_nonempty univ_nonempty fun j _ =>
-      h _ (sum_contrastMat_row hK' j) (hne j)
-  have e : t ^ 2 * (2 * (τ2 / t) * (contrastMat K').trace)
-      = 2 * t * τ2 * (contrastMat K').trace := by field_simp
-  have := mul_lt_mul_of_pos_left hlt (pow_pos ht 2)
-  rw [← sub_pos, sumMse_contrastFit_sub hK']
-  linarith
 
 /-! ### Damping an estimated table, variances and `τ²` known -/
 

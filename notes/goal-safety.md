@@ -4,7 +4,7 @@
 second moments is still no worse than the tariff or the portfolio average, and how far its stated error can be off.
 
 Extends Finding 132 (a), which is the equal-weight sum over cohorts, one shared level variance. Part of the spine: E
-(`unification.md` §2). Nothing below is in Lean; 1–4 have short proofs by hand and were checked numerically (S210 for 1 and 2), not yet reviewed.
+(`unification.md` §2). Points 1, 2 and 3 are in Lean (`Credibility/Price/SafeFit.lean`, Finding 133); 4 has a short proof by hand, not yet reviewed.
 
 **The sentence for an actuary (2 below).** If your `k` is within a factor two of the right one, credibility is never worse than the tariff
 and never worse than own experience, for any cohort, any total and any correlations.
@@ -36,7 +36,7 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 
 ## Where it stops being easy (the ambitious part)
 - **Estimated average, one cohort, against that average.** 1 and 2 fail for a single cohort when the average uses `K̂`'s weights: `τ² = 1`, `v = (39.8, 11.1)`, `v̂ = (20, 31.6)`
-  has `K ⪯ 2K̂`, yet one cohort loses 0.73 (the other gains 0.77). With only `k` wrong: `v = (18.7, 6.9, 0.16)`, `r = 0.5`, two of three cohorts lose (S210). True in the sum (132 (a)). What is the right per-cohort condition?
+  has `K ⪯ 2K̂`, yet one cohort loses 0.73 (the other gains 0.77). With only `k` wrong, two cohorts are enough: `v = (6, 2)`, `r = 0.5`, cohort 1 has 5/2 against 22/9 (in Lean, `lt_predMse_blup_fitted_average`); by hand, for two cohorts at `r = 0.5`, `τ² = 1`, cohort 1 loses iff `v₁ − v₂ > 2`. Three: `v = (18.7, 6.9, 0.16)`, two of three lose (S210). True in the sum (132 (a)). What is the right per-cohort condition?
 - **Wrong shape of the levels.** With `L̂` not a multiple of `L`, `L̂ ⪯ L` and `V̂ ⪰ V` do not make the fit safe, not even in the sum (random search).
   This is the case of a fitted `φ`, group effect or factor. Which condition replaces `ℓ̂ = λℓ`?
 - **Same data, correlated cohorts, any claims law.** 4 uses independence. Finding 129 has the normal limit. Does leaving out cohorts or periods carry it over?
@@ -46,11 +46,21 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 | | Step | Where | Done when |
 |---|---|---|---|
 | S0 | Prior art | Default | **done 2026-12-22**, `literature.md` §10cs. Left: the closed papers of Trenkler and Wei (1995–97), needed before an article claims the own-experience half as new |
-| S1 | 1, 2 and 3 at the level of `Core.blup`; Finding 132 (a) next to it, shared lemmas stated once | lean | in Lean, new Finding |
+| S1 | 1, 2 and 3 at the level of `Core.blup`; Finding 132 (a) next to it, shared lemmas stated once | lean | **done 2026-12-22**, `Price/SafeFit.lean`, Finding 133 |
 | S2 | Instances: tariff, groups, crossed, Kalman, shock, matrix credibility, BF against chain ladder. Corollaries only where `ℓ̂ = λℓ` holds, else 3 | lean | one line each, or the reason it fails |
 | S3 | 4, then correlated cohorts | lean | excess and border in Lean; counterexample or proof for the correlated case |
 | S4 | The two hard points: per-cohort condition, wrong shape | lean | a theorem or a counterexample for each |
 | S5 | One rule for the actuary: handbook, paper, app; whether article 2 builds on it | Default | published |
+
+### Next: S2 (Opus, lean)
+**Goal.** For each model in the repo, say which form of Finding 133 it gets: `k` within a factor two (both benchmarks), the general condition only, or the stated error only; one line each, or the reason it fails.
+**Open questions.**
+- What does "`ℓ̂ = λℓ`" mean when a model has several level variances (groups `φ`, crossed effects, a factor)? One common factor on all of them is covered; errors in their *ratio* are the "wrong shape" of S4.
+- Is a Kalman random-walk level a case with `L` known up to one factor, or does the drift variance count as shape?
+- Common shock: the shock is noise for the level but part of the target in a forecast. Which side of `K = L + V` is it on for each target?
+- BF against chain ladder: is chain ladder "own experience" (`wᵀy`, unbiased) and BF the tariff in the sense of `SafeFit`, given that the pattern is known?
+- Matrix credibility: does the scalar-target form cover it (every premium is a scalar target, `lem:CV_blupW_eq_blup`), so that nothing new is needed?
+**Suggested approach** (not checked). `SafeFit` takes any `L`, `V`, `X` and `wᵀθ`; for data cells `L = ZGZᵀ` and any `w` with `Zᵀw` the target's loading. So first try to state one lemma for `K = ZGZᵀ + V` and see how many models are instances by their existing `K = …` lemma; write a corollary only where a reader would look for that model by name, else a table row in this note. Known tariff: a design without columns (`residK_of_isEmpty`).
 
 **Stop rule.** S1–S2 are useful alone. If S4 has nothing after three chats, log the counterexamples and go to S5.
 

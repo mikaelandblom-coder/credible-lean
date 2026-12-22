@@ -598,35 +598,152 @@ price needs their covariances.
   $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
 \end{remark}
 
+\begin{lemma}[Fixed part and own-data part]\label{lem:Safe_ownPart}
+  \lean{Credibility.Core.blup_eq_add_residK, Credibility.Core.residK_quad,
+        Credibility.Core.residK_mulVec_mulVec, Credibility.Core.mulVec_blup_zero,
+        Credibility.Core.residK_of_isEmpty,
+        Credibility.Core.predMse_add_sub, Credibility.Core.predMse_add_sub_of_range}
+  \leanok
+  \uses{def:Blup, lem:residK_orth}
+  Let $R = K^{-1} - K^{-1}X(X^\top K^{-1}X)^{-1}X^\top K^{-1}$. The weights of the best linear unbiased predictor of a target with
+  covariances $\ell$ are the GLS weights of its mean plus the own-data part $c = R\ell$. It is a contrast, $X^\top c = 0$, with
+  $c^\top Kc = c^\top\ell$, and every contrast is the own-data part of some target. With no columns in $X$ (known mean), $R = K^{-1}$.
+  If $Ka$ lies in the range of $X$ (the true GLS weights, or $a = 0$ for a known tariff), then for every contrast $c$
+  \[ \mathrm{mse}(a + c) - \mathrm{mse}(a) = c^\top Kc - 2c^\top\ell . \]
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, thm:Blup_shared_price_any}
+  $KR\ell = \ell - X\gamma$ and $X^\top R = 0$. The cross term is $2c^\top Ka = 2c^\top X\gamma = 0$.
+\end{proof}
+
+\begin{theorem}[Factor two, every target at once]\label{thm:Safe_factorTwo}
+  \lean{Credibility.Core.forall_predMse_add_residK_le_iff, Credibility.Core.lt_predMse_add_residK,
+        Credibility.Core.quad_residK_le, Credibility.Core.lt_quad_residK}
+  \leanok
+  \uses{def:Blup, lem:Safe_ownPart}
+  Any $K$, working $\hat K \succ 0$, any design of full column rank, $Ka$ in the range of $X$, $\hat\ell = \lambda\ell$ with
+  $\lambda > 0$. The rule $a + \hat R\hat\ell$ is no worse than $a$ for \emph{every} target $\ell$ if and only if
+  \[ c^\top Kc \le \tfrac{2}{\lambda}\, c^\top\hat Kc \quad\text{for every } c \text{ with } X^\top c = 0 . \]
+  If $>$ holds for every such $c \ne 0$, the rule is worse than $a$ for every target with $\hat R\hat\ell \ne 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart}
+  $c^\top Kc \le (2/\lambda)c^\top\hat Kc = (2/\lambda)c^\top\hat\ell = 2c^\top\ell$. Conversely take $\ell = \hat Kc/\lambda$, whose
+  own-data part is $c$.
+\end{proof}
+
+\begin{lemma}[Own experience is the noise as target]\label{lem:Safe_own}
+  \lean{Credibility.Core.predMse_level_eq, Credibility.Core.predMse_own, Credibility.Core.predMse_own_sub,
+        Credibility.Core.blup_eq_own_sub}
+  \leanok
+  \uses{def:Blup, lem:residK_orth}
+  Let $y = \theta + \varepsilon$ with $\cov\theta = L$, $\cov\varepsilon = V$, $K = L + V$, and let the target be $w^\top\theta$. Then
+  $\mathrm{mse}(d) = (d-w)^\top L(d-w) + d^\top Vd$, so own experience $w^\top y$ has error $w^\top Vw$, and the error of $w - e$ for the level is the
+  error of $e$ for the noise $w^\top\varepsilon$. The best predictor on working moments, its estimated average included, is
+  $w - \hat R\hat r$ with $\hat r$ the working covariance of $y$ and $w^\top\varepsilon$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal, thm:Blup_shared_price_any}
+  Expand; $w - \hat R\hat r$ is unbiased and satisfies the first-order condition.
+\end{proof}
+
+\begin{theorem}[$k$ within a factor two]\label{thm:Safe_k}
+  \lean{Credibility.Core.forall_predMse_tariff_le_iff, Credibility.Core.forall_predMse_blup_le_own_iff,
+        Credibility.Core.predMse_tariff_le, Credibility.Core.predMse_blup_le_own,
+        Credibility.Core.predMse_blup_le_own_of_le, Credibility.Core.smul_level,
+        Credibility.Core.quad_add_smul, Credibility.Core.quad_le_two_div,
+        Credibility.Core.residK_smul_ne_zero, Credibility.Core.two_div_lt_quad}
+  \leanok
+  \uses{def:Blup, lem:Safe_ownPart, lem:Safe_own}
+  $K = L + V$, $\hat K = \lambda L + \nu V$, $\lambda, \nu > 0$, so that $\hat k/k = \nu/\lambda$; a design that leaves a contrast.
+  \begin{itemize}
+    \item The rule is no worse than the tariff (known mean, or the true GLS average) for all $L, V \succ 0$ and all targets
+      $w^\top\theta$ if and only if $\hat k \ge k/2$.
+    \item The rule, with its average estimated on $\hat K$, is no worse than own experience $w^\top y$ for all $L, V \succ 0$ and all $w$
+      if and only if $\hat k \le 2k$.
+  \end{itemize}
+  The \emph{if} parts hold for $L, V \succeq 0$ with $\hat K \succ 0$; the second also for any working levels when no contrast has more than
+  $2/\nu$ times its working variance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_factorTwo, lem:Safe_own}
+  $L + V \preceq (2/\lambda)(\lambda L + \nu V)$ when $\lambda \le 2\nu$: Theorem~\ref{thm:Safe_factorTwo}. The second half is the first with the noise as
+  target (Lemma~\ref{lem:Safe_own}). Sharpness: $V = I$ and $L = sI$ with $s$ small, respectively $L = I$ and $V = sI$.
+\end{proof}
+
+\begin{theorem}[One cohort against a fitted average can lose]\label{thm:Safe_counterexample}
+  \lean{Credibility.Core.lt_predMse_blup_fitted_average}
+  \leanok
+  \uses{def:Blup}
+  Two independent cohorts, $\tau^2 = 1$, noise variances $(6, 2)$, $\hat k = k/2$. For cohort 1 the plug-in predictor has error $5/2$ and the
+  average with the same working weights $22/9$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal}
+  The weights are $(1/2, 1/2)$ and $(1/3, 2/3)$.
+\end{proof}
+
+\begin{theorem}[The stated error]\label{thm:Safe_stated}
+  \lean{Credibility.Core.predMse_blup_le_stated, Credibility.Core.stated_le_predMse_blup,
+        Credibility.Core.predMse_blup_le_stated_level, Credibility.Core.padVec_dotProduct_jointCov}
+  \leanok
+  \uses{def:Blup, def:blup_joint}
+  Working moments $(\hat K, \hat\ell, \hat v)$, any shape. If no combination $d^\top y + s\theta$ of data and target that is free of $\beta$ has more
+  than $\kappa$ times its working variance, the true error of the plug-in predictor is at most $\kappa$ times the stated one. If none has a
+  working variance above $\kappa$ times the true one, the stated error is at most $\kappa$ times the smallest error of any unbiased rule. For
+  $\hat K = \lambda L + \nu V$ and a target $w^\top\theta$ the first $\kappa$ is $\max(1/\lambda, 1/\nu)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Blup_foc, thm:Blup_optimal}
+  The prediction error is such a combination, since the predictor is unbiased. For the second, the plug-in predictor has the smallest
+  stated error, in particular no larger than the best rule's.
+\end{proof}
+
+\begin{remark}[Finding 133: $k$ within a factor two is never worse than the tariff or own experience]\label{rem:Safe_factorTwo}
+  \uses{thm:Safe_factorTwo, thm:Safe_k, thm:Safe_counterexample, thm:Safe_stated}
+  With the right pattern of levels and noise, the safe range over all portfolios is exactly $\hat k/k \in [1/2, 2]$ (Theorem~\ref{thm:Safe_k}), for
+  every cohort, total and correlation. The reference in the first half must be a known tariff or the true GLS average: against an average with the
+  working weights a single cohort can lose (Theorem~\ref{thm:Safe_counterexample}), though not the sum over the cohorts
+  (Theorem~\ref{thm:Core_contrastFit}). The moments used must not come from the same data $y$. The own-experience half is of the kind of Theobald (1974) for ridge
+  regression, the stated error with known means is Stein (1999, \S3.2). See \texttt{notes/goal-safety.md}.
+\end{remark}
+
 \begin{definition}[Contrast matrix and fitted rate]\label{def:Core_contrastFit}
   \lean{Credibility.Core.contrastMat, Credibility.Core.contrastFit, Credibility.Core.sumMse}
   \leanok
-  \uses{def:Core_zeroSumSolve, def:Core_blup}
-  The contrast matrix of $K \succ 0$ is $P = K^{-1} - K^{-1}\mathbf 1\mathbf 1^\top K^{-1}/(\mathbf 1^\top K^{-1}\mathbf 1)$; its
-  row $j$ is $Qe_j$ (Definition~\ref{def:Core_zeroSumSolve}). The rate fitted on a working $\hat K$ and $\hat\tau^2$ around an
+  \uses{def:Core_blup, lem:residK_orth}
+  The contrast matrix of $K \succ 0$ is $P = K^{-1} - K^{-1}\mathbf 1\mathbf 1^\top K^{-1}/(\mathbf 1^\top K^{-1}\mathbf 1)$,
+  the matrix $R$ of Lemma~\ref{lem:Safe_ownPart} for one common mean. The rate fitted on a working $\hat K$ and $\hat\tau^2$ around an
   average $a^\top y$ is $f = (a^\top y)\mathbf 1 + \hat\tau^2\hat Py$. $\mathrm{MSE}$ is summed over the cohorts, with
   $\cov y = K$ and $\cov(y, \mu) = \tau^2 I$.
 \end{definition}
 
 \begin{lemma}[The contrast matrix]\label{lem:Core_contrastMat}
-  \lean{Credibility.Core.contrastMat_eq, Credibility.Core.contrastMat_transpose,
+  \lean{Credibility.Core.contrastMat_transpose, Credibility.Core.contrastMat_row,
         Credibility.Core.sum_contrastMat_row, Credibility.Core.sum_contrastMat_col,
-        Credibility.Core.trace_contrastMat_mul_mul, Credibility.Core.trace_contrastMat_mul_self,
+        Credibility.Core.trace_contrastMat_mul_mul,
         Credibility.Core.blupWeight_eq_contrastFit}
   \leanok
   \uses{def:Core_contrastFit}
-  $P$ is symmetric with the closed form above, $P\mathbf 1 = 0$ and $\mathbf 1^\top P = 0$;
-  $\operatorname{tr}(PMP) = \sum_j p_j^\top Mp_j$ over its rows, and $\operatorname{tr}(PKP) = \operatorname{tr}P$. With the
+  $P$ is symmetric, its row $j$ is $Pe_j$, $P\mathbf 1 = 0$ and $\mathbf 1^\top P = 0$;
+  $\operatorname{tr}(PMP) = \sum_j p_j^\top Mp_j$ over its rows. With the
   GLS weights for $a$ the fitted rate is the plug-in BLUP.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:Core_zeroSumSolve}
-  The rows are $Qe_j$: zero sum and $p_j^\top Kp_j = e_j^\top p_j$ (Lemma~\ref{lem:Core_zeroSumSolve}).
+  \uses{lem:Safe_ownPart, lem:Core_blupWeight_eq_blup, lem:residK_orth}
+  $P$ is $R$ at $X = \mathbf 1$; the fitted rate is the fixed part plus the own-data part (Lemma~\ref{lem:Safe_ownPart}).
 \end{proof}
 
 \begin{theorem}[Fitted rate against the average]\label{thm:Core_contrastFit}
-  \lean{Credibility.Core.sumMse_contrastFit_sub, Credibility.Core.sumMse_contrastFit_sub_add_const,
+  \lean{Credibility.Core.sumMse_contrastFit_sub, Credibility.Core.sumMse_contrastFit_sub_eq_sum,
+        Credibility.Core.sumMse_contrastFit_sub_add_const,
         Credibility.Core.sumMse_contrastFit_le, Credibility.Core.lt_sumMse_contrastFit}
   \leanok
   \uses{def:Core_contrastFit}
@@ -639,10 +756,10 @@ price needs their covariances.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Core_contrastMat, lem:Core_zeroSumSolve}
+  \uses{lem:Core_contrastMat, thm:Safe_factorTwo}
   The cross terms with the average are $\sum_j a^\top K\hat p_j = 0$, since $\mathbf 1^\top\hat P = 0$. The rows $\hat p_j$ are
-  contrasts, so the condition gives
-  $\operatorname{tr}(\hat PK\hat P) \le 2(\tau^2/\hat\tau^2)\operatorname{tr}(\hat P\hat K\hat P) = 2(\tau^2/\hat\tau^2)\operatorname{tr}\hat P$.
+  contrasts, so what is left is the sum over the cohorts of $c^\top Kc - 2c^\top\ell$ for their own-data parts, and
+  the inequality of Theorem~\ref{thm:Safe_factorTwo} applies to each.
   For the strict version no $\hat p_j$ is zero, because $\hat K\hat p_j - e_j$ is constant and $e_j$ is not.
 \end{proof}
 

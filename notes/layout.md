@@ -40,13 +40,13 @@ or two are listed at the end.
 - Moment layer: `CoreMoments` [C], `Moments` [C], `RandomWeights` [C], `Cumulants` [G]
   (variance of quadratic estimators, order four), `VcW` [D] (the app's `Wⱼ`, `β̂²`), `NoiseMisstated` [E] (plugging a wrong noise variance into `z`: the loss is asymmetric, Finding 95), `VcKappa` [G] (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` [G] (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).
-- BLUP of a general target: `Blup` [B], `BlupMoments` [C], `BlupNormal` [G], `Henderson` [B]
+- BLUP of a general target: `Blup` [B], `JointCov` [B] (data and target as one vector), `BlupMoments` [C], `BlupNormal` [G], `Henderson` [B]
   (mixed-model equations), `ObservedBest` [B] (collective mean given the levels), `ObservedBestNormal` [G] (coverage of the blend's interval given the level, under normal noise, Finding 105), `LinexNormal` [G] (LINEX premium of the blend given the level and on average, under normal noise, Finding 106), `LinexMgf` [G] (LINEX loss of a linear premium for any level law: mgf factorization, no exponential moment means infinite loss, Finding 107 (a)), `LinexGammaPoisson` [G] (gamma mgf, gamma–Poisson conjugacy, Bayes LINEX premium `blend·g(azD/μ)`, under gamma levels and Poisson-type noise, Finding 107 (b)), `Equicorr` [A] (one common correlation: the BLUP is a
   three-term blend, Sherman–Morrison), `EquicorrModel` [A] (the thesis model with stable volume shares has that `K`), `TariffBlend` [B] (ridge GLS tariff
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric` [G], `PlugIn` [E] (exact MSE),
   `PlugInNormal` [G], `PlugInMix` [E] (part way from blend to BLUP), `BlupPrice` [E] (first-order
-  price of the BLUP's weights against the blend's on the same `K̂`), `DampedTable` [E] (when a rate fitted on any working `K̂` beats the plain average; damping an estimated table; Finding 132), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
+  price of the BLUP's weights against the blend's on the same `K̂`), `SafeFit` [E] (when a rate on wrong second moments is still no worse than the tariff or own experience, any design; the stated error; Finding 133), `DampedTable` [E] (when a rate fitted on any working `K̂` beats the plain average; damping an estimated table; Finding 132), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
 - Hierarchical (groups): `Hierarchical` [A], `GroupWeights` [D], `HierarchicalMoments` [C], `GroupPoolWeights` [D]
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed` [A], `CrossedEstimation` [D], `CrossedMoments` [C],

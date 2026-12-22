@@ -112,7 +112,7 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
 
 ### 2h. Main goal: when is a fitted rate safe? (owner, 2026-12-22)
 One theorem for every model: wrong or estimated second moments against the tariff or the average. Would take in 2g (c) and (d)
-in part. Sketch, first results, open points and steps: [`goal-safety.md`](goal-safety.md).
+in part. Factor two and the stated error are in Lean (Finding 133). Open points and steps: [`goal-safety.md`](goal-safety.md).
 
 ## 3. Open problems (research questions)
 

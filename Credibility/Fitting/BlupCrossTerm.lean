@@ -1,5 +1,6 @@
 import Credibility.Fitting.HendersonMoments
 import Credibility.Moments.BlupMoments
+import Credibility.Core.JointCov
 /-!
 # The BLUP's plug-in cross term (parts E with D and G; U4b, Finding 109)
 
@@ -12,7 +13,7 @@ any design `X`; `θ̂ = Core.hendersonKnown`, `D = 0` for every component estima
   `blupDeriv K Kₗ X ℓ ℓₗ x₀ = blup K X (ℓₗ - Kₗd*) 0`: a BLUP itself, with target covariance
   `ℓₗ - Kₗd*` and target mean `0` (so `Xᵀgₗ = 0`); only invertibility of `K` and `XᵀK⁻¹X` is
   used. `hasDerivAt_blup_param`: the partial derivative in `θₗ` when `K`, `ℓ` are linear in `θ`;
-* `padVec`, `padMat`, `jointCov`, `jointMean`, `Target.joint`: the joint data–target vector
+* `padMat`, `jointMean`, `Target.joint` (with `padVec`, `jointCov` of `Core/JointCov`): the joint data–target vector
   (`Option n`, target at `none`) of a `Core.Target`, the forms `Qₖ` and the known part `D`
   extended by zero;
 * `Target.crossTerm_blup`: **for the BLUP only fourth cumulants enter the cross term**, for any
@@ -132,35 +133,18 @@ theorem hasDerivAt_blup_param {L : Type*} [Fintype L] [DecidableEq L] (V : L →
 
 /-! ### The joint data–target vector -/
 
-/-- A data vector `u` with the target entry `c` appended (index `none`). -/
-def padVec (u : n → ℝ) (c : ℝ) : Option n → ℝ := fun o => o.elim c u
-
 /-- A matrix on the data cells, extended by zero on the target's row and column. -/
 def padMat (A : Matrix n n ℝ) : Matrix (Option n) (Option n) ℝ :=
   fun o o' => o.elim 0 fun i => o'.elim 0 fun j => A i j
-
-/-- The joint covariance of data and target: `K` on the data, `ℓ` across, `v` on the target. -/
-def jointCov (K : Matrix n n ℝ) (ℓ : n → ℝ) (v : ℝ) : Matrix (Option n) (Option n) ℝ :=
-  fun o o' => o.elim (o'.elim v ℓ) fun i => o'.elim (ℓ i) (K i)
 
 /-- The joint mean of data and target: `Xβ` on the data, `x₀ᵀβ` on the target. -/
 def jointMean (X : Matrix n q ℝ) (x₀ β : q → ℝ) : Option n → ℝ :=
   padVec (X *ᵥ β) (x₀ ⬝ᵥ β)
 
 omit [DecidableEq n] in
-lemma padVec_dotProduct (u : n → ℝ) (c : ℝ) (w : Option n → ℝ) :
-    padVec u c ⬝ᵥ w = c * w none + u ⬝ᵥ fun i => w (some i) := by
-  simp [dotProduct, Fintype.sum_option, padVec]
-
-omit [DecidableEq n] in
 lemma padMat_mulVec (A : Matrix n n ℝ) (w : Option n → ℝ) :
     padMat A *ᵥ w = padVec (A *ᵥ fun i => w (some i)) 0 := by
   funext o; cases o <;> simp [mulVec, dotProduct, Fintype.sum_option, padMat, padVec]
-
-omit [DecidableEq n] in
-lemma jointCov_mulVec_some (K : Matrix n n ℝ) (ℓ : n → ℝ) (v : ℝ) (u : n → ℝ) (c : ℝ) (i : n) :
-    (jointCov K ℓ v *ᵥ padVec u c) (some i) = ℓ i * c + (K *ᵥ u) i := by
-  simp [mulVec, dotProduct, Fintype.sum_option, jointCov, padVec]
 
 omit [DecidableEq n] in
 lemma quad_padMat (A : Matrix n n ℝ) (w : Option n → ℝ) :
