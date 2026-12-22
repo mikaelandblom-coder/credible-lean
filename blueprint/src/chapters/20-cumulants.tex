@@ -772,6 +772,103 @@ price needs their covariances.
   in $\sigma^2/\tau^2$ (Corollary~\ref{cor:bf_safe}). All models: the table in \texttt{notes/goal-safety.md}.
 \end{remark}
 
+\begin{theorem}[A fitted factor: the border]\label{thm:FittedZ_border}
+  \lean{Credibility.FittedZ.mse_blend_sub_ref, Credibility.FittedZ.mse_blend_le_ref_iff,
+        Credibility.FittedZ.mse_blend_le_ref_iff_mean, Credibility.FittedZ.mse_blend_le_own_iff,
+        Credibility.FittedZ.integral_sub_sq, Credibility.FittedZ.quad_excess_eq, Credibility.FittedZ.integral_sub_sq_eq_variance}
+  \leanok
+  $X$ a cohort's own estimate, $R$ a reference, $T$ the level, $c \in L^2$ independent of $(X, R, T)$, any claims law;
+  $a = \mathbb E(X-R)^2 > 0$, $t = \mathbb E(X-R)(T-R)$, $z^* = t/a$. The error of $cX + (1-c)R$ exceeds that of $R$ by
+  $a\,\mathbb Ec^2 - 2t\,\mathbb Ec$. It is no worse than $R$ iff $\mathbb E(c - z^*)^2 \le z^{*2}$, for $\mathbb Ec > 0$ iff
+  $\mathbb Ec + \operatorname{Var}c/\mathbb Ec \le 2z^*$, and no worse than $X$ iff $\mathbb E(c - z^*)^2 \le (1 - z^*)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:indepWeights}
+  Theorem~\ref{thm:indepWeights}, and $a\,\mathbb Ec^2 - 2t\,\mathbb Ec = a(\mathbb E(c - z^*)^2 - z^{*2})$.
+\end{proof}
+
+\begin{theorem}[A fitted factor against an average of the others]\label{thm:FittedZ_others}
+  \lean{Credibility.FittedZ.mse_blend_others, Credibility.FittedZ.mse_blend_le_others,
+        Credibility.FittedZ.memLp_mul_of_le}
+  \leanok
+  $(b, c, R)$ jointly independent of $(X, T)$, $0 \le b \le c \le 1$, $\mathbb EX = \mathbb ET = \mu$,
+  $a = \mathbb E(X-\mu)^2 > 0$, $z^* = \mathbb E(X-\mu)(T-\mu)/a$. If $\mathbb E(c - z^*)^2 \le \mathbb E(b - z^*)^2$, then
+  $cX + (1-c)R$ is no worse than $bX + (1-b)R$, whatever the weights of $R$ and its dependence on $b$, $c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:indepWeights}
+  Theorem~\ref{thm:indepWeights} with $S = (1-c)(R-\mu)$: the error is $a\,\mathbb Ec^2 - 2t\,\mathbb Ec$ plus
+  $\mathbb E(1-c)^2(R-\mu)^2$ plus a constant, and the middle term falls in $c$.
+\end{proof}
+
+\begin{theorem}[The factor sees the noise, or the level]\label{thm:FittedZ_seen}
+  \lean{Credibility.FittedZ.mse_noise_seen_sub, Credibility.FittedZ.mse_noise_seen_sub_le,
+        Credibility.FittedZ.mse_level_seen_sub, Credibility.FittedZ.mse_split}
+  \leanok
+  $X = T + \varepsilon$ measured from the tariff, rule $cX$, $c$ bounded. If $T$ is centred and independent of $(c, \varepsilon)$, the
+  excess over the tariff is that of Theorem~\ref{thm:FittedZ_border} plus $\operatorname{cov}(c^2, \varepsilon^2)$, and at most
+  $M^2\,\mathbb E\varepsilon^2$ for $0 \le c \le M \le 2$. If $\varepsilon$ is centred and independent of $(c, T)$, it is that of
+  Theorem~\ref{thm:FittedZ_border} minus $\operatorname{cov}(c(2-c), T^2)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:indepWeights}
+  The error is $c\varepsilon + (c-1)T$. Theorem~\ref{thm:indepWeights} with $S$ the part that depends on $c$.
+\end{proof}
+
+\begin{theorem}[Two cohorts and a common shock: the formula has the wrong sign]\label{thm:FittedZ_shock}
+  \lean{Credibility.FittedZ.exists_shock_lt, Credibility.FittedZ.exists_shock_gt, Credibility.FittedZ.rareLaw,
+        Credibility.FittedZ.shockWorld, Credibility.FittedZ.rareLaw_prob, Credibility.FittedZ.integrable_rareLaw,
+        Credibility.FittedZ.integral_rareLaw, Credibility.FittedZ.shockWorld_prob, Credibility.FittedZ.shockWorld_moments,
+        Credibility.FittedZ.shockWorld_excess}
+  \leanok
+  $y_i = T_i + C$, $T_1$, $T_2$, $C$ independent and centred, variances $\tau^2, \tau^2, v > 0$ (any). For
+  $0 < M < 2\tau^2/(\tau^2+v)$ there is a law such that $c = M\mathbf 1\{|y_2| > \tau\}$ has
+  $(\tau^2+v)\,\mathbb Ec^2 - 2\tau^2\,\mathbb Ec < 0$ and yet $cy_1$ is worse than the tariff. For $2\tau^2/(\tau^2+v) < M < 2$ there is one such
+  that $c = M\mathbf 1\{|y_2| \le \tau\}$ has a positive value there and yet $cy_1$ is better.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:FittedZ_seen}
+  Levels $\pm\tau$, shock $\pm\sqrt{v/p}$ with probability $p$, else $0$, $p$ small. Then $|y_2| > \tau$ exactly in a shock year, and
+  Theorem~\ref{thm:FittedZ_seen} gives the excess in closed form.
+\end{proof}
+
+\begin{theorem}[The repair: contrasts free of the shocks]\label{thm:FittedZ_contrast}
+  \lean{Credibility.FittedZ.indepFun_of_contrast}
+  \leanok
+  $y = u + BC$ with own parts $u_i$ and common shocks $C$. Let $c$ be a function of $Hy$ with $HB = 0$ and column $j$ of $H$ zero. If
+  $(u_i)_{i \ne j}$ is independent of $(u_j, T_j, C)$, then $c$ is independent of $(y_j, T_j)$, so Theorem~\ref{thm:FittedZ_border} applies.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $Hy = Hu$, which does not contain $u_j$.
+\end{proof}
+
+\begin{theorem}[From fixed weights to weights fitted on other data]\label{thm:FittedZ_lin}
+  \lean{Credibility.FittedZ.mse_lin_le_of_forall}
+  \leanok
+  \uses{def:Blup}
+  $C$ independent of $(\theta, y)$. If the fixed-weight error at $C(\omega)$ is at most that of $a$ for almost every $\omega$, then $C^\top y$
+  is no worse than $a^\top y$. So Theorems~\ref{thm:Safe_k} and~\ref{thm:Safe_average} hold for $k$ fitted on another portfolio, centred data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:indepWeights, thm:Blup_span}
+  Theorem~\ref{thm:indepWeights} with $S = 0$, and monotonicity of the expectation.
+\end{proof}
+
+\begin{remark}[Finding 135: a factor fitted on the same portfolio]\label{rem:FittedZ}
+  \uses{thm:FittedZ_border, thm:FittedZ_others, thm:FittedZ_seen, thm:FittedZ_shock, thm:FittedZ_contrast}
+  Fitted without the cohort itself, the factor is safe against the tariff iff its root mean square error about the right factor is at most that
+  factor (Theorem~\ref{thm:FittedZ_border}); the same condition is enough against an average of the others
+  (Theorem~\ref{thm:FittedZ_others}). With correlated cohorts no condition on second moments and the law of the factor decides
+  (Theorem~\ref{thm:FittedZ_shock}): a shock year makes the others look far from the tariff exactly when the cohort's own noise is large.
+  Fitting on differences between the others removes a shock shared equally (Theorem~\ref{thm:FittedZ_contrast}).
+\end{remark}
+
 \begin{definition}[Contrast matrix and fitted rate]\label{def:Core_contrastFit}
   \lean{Credibility.Core.contrastMat, Credibility.Core.contrastFit, Credibility.Core.sumMse}
   \leanok

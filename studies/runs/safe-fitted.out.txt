@@ -1,0 +1,30 @@
+normal claims, tau2 = 0.05, J = 20: cohorts losing to the benchmark (excess formula), and the smallest, the largest cohort
+  cohort 0: right z 0.12, mean z 0.19, sd 0.23 | tariff              simulated  0.3832 (se 0.0048)  formula  0.3783
+  cohort 0 | average of the others (formula: upper bound)            simulated -0.0161 (se 0.0058)  formula  0.3783
+  cohort 19: right z 0.02, mean z 0.04, sd 0.06 | tariff             simulated  0.2279 (se 0.0034)  formula  0.2246
+  cohort 19 | average of the others (formula: upper bound)           simulated  0.1183 (se 0.0042)  formula  0.2246
+  cohorts losing: to the tariff 20, to own experience 0
+normal claims, tau2 = 0.3, J = 20: cohorts losing to the benchmark (excess formula), and the smallest, the largest cohort
+  cohort 0: right z 0.44, mean z 0.36, sd 0.26 | tariff              simulated -0.2709 (se 0.0025)  formula -0.2686
+  cohort 0 | average of the others (formula: upper bound)            simulated -0.4128 (se 0.0030)  formula -0.2686
+  cohort 19: right z 0.10, mean z 0.10, sd 0.09 | tariff             simulated -0.0204 (se 0.0018)  formula -0.0219
+  cohort 19 | average of the others (formula: upper bound)           simulated -0.0692 (se 0.0021)  formula -0.0219
+  cohorts losing: to the tariff 0, to own experience 0
+skewed claims, tau2 = 0.05, J = 20: cohorts losing to the benchmark (excess formula), and the smallest, the largest cohort
+  cohort 0: right z 0.12, mean z 0.10, sd 0.25 | tariff              simulated  0.3812 (se 0.0619)  formula  0.4445
+  cohort 0 | average of the others (formula: upper bound)            simulated -0.3677 (se 0.0884)  formula  0.4445
+  cohort 19: right z 0.02, mean z 0.05, sd 0.15 | tariff             simulated  1.0873 (se 0.1688)  formula  1.2285
+  cohort 19 | average of the others (formula: upper bound)           simulated  0.4578 (se 0.1789)  formula  1.2285
+  cohorts losing: to the tariff 20, to own experience 0
+skewed claims, tau2 = 0.3, J = 20: cohorts losing to the benchmark (excess formula), and the smallest, the largest cohort
+  cohort 0: right z 0.44, mean z 0.13, sd 0.28 | tariff              simulated -0.0805 (se 0.0397)  formula -0.0374
+  cohort 0 | average of the others (formula: upper bound)            simulated -0.2676 (se 0.0504)  formula -0.0374
+  cohort 19: right z 0.10, mean z 0.06, sd 0.17 | tariff             simulated  0.2128 (se 0.0661)  formula  0.1909
+  cohort 19 | average of the others (formula: upper bound)           simulated  0.0574 (se 0.0712)  formula  0.1909
+  cohorts losing: to the tariff 16, to own experience 0
+common shock C of variance .5 on every cohort, normal, tau2 = .3; cohort 0, tariff; v includes the shock
+  factor from squares about the tariff                               simulated  0.7095 (se 0.0068)  formula  0.3458
+  factor from differences between the others                         simulated  0.0647 (se 0.0036)  formula  0.0646
+two cohorts, tau2 = 1, shock 0 or +-3 with P(shock) = 1/9 (variance 1), right z = 1/2; z_1 = 1/2 if |y_2| > 1, else 0 (exact enumeration)
+  z_1 = 1/2 if |y_2| > 1, else 0     true excess  0.1667  formula -0.0556
+  z_1 = 3/2 if |y_2| <= 1, else 0    true excess -0.6667  formula  1.3333

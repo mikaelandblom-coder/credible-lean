@@ -1,4 +1,5 @@
 import Credibility.Moments.CoreMoments
+import Credibility.Moments.IndependentWeights
 /-!
 # Clipping an estimated credibility factor that does not see the cohort's data (G3b)
 
@@ -58,41 +59,15 @@ theorem integral_sq_blend_indep (m : BlendMoments) {X Y Z zh : Ω → ℝ} (hX :
     (h5 : cov[X, Z; P] = m.covCohortTarget) (h6 : cov[Y, Z; P] = m.covPortfolioTarget)
     (hind : IndepFun zh (fun ω => (X ω, Y ω, Z ω)) P) :
     P[fun ω => (zh ω * X ω + (1 - zh ω) * Y ω - Z ω) ^ 2] = P[fun ω => m.errVar (zh ω)] := by
-  have hA := hX.sub hY
-  have hB := hY.sub hZ
-  set a := P[fun ω => (X ω - Y ω) ^ 2]
-  set b := P[fun ω => (X ω - Y ω) * (Y ω - Z ω)]
-  set c := P[fun ω => (Y ω - Z ω) ^ 2]
-  have iA : Integrable (fun ω => (X ω - Y ω) ^ 2) P := hA.integrable_sq
-  have iB : Integrable (fun ω => (Y ω - Z ω) ^ 2) P := hB.integrable_sq
-  have iAB : Integrable (fun ω => (X ω - Y ω) * (Y ω - Z ω)) P := hA.integrable_mul hB
-  have iz2 : Integrable (fun ω => zh ω ^ 2) P := hz.integrable_sq
-  have iz : Integrable zh P := hz.integrable (by norm_num)
-  -- functions of ẑ are independent of functions of (X, Y, Z)
-  have hmA : Measurable fun p : ℝ × ℝ × ℝ => (p.1 - p.2.1) ^ 2 := by fun_prop
-  have hmAB : Measurable fun p : ℝ × ℝ × ℝ => (p.1 - p.2.1) * (p.2.1 - p.2.2) := by fun_prop
-  have hI1 : IndepFun (fun ω => zh ω ^ 2) (fun ω => (X ω - Y ω) ^ 2) P :=
-    hind.comp (φ := fun x : ℝ => x ^ 2) (by fun_prop) hmA
-  have hI2 : IndepFun zh (fun ω => (X ω - Y ω) * (Y ω - Z ω)) P :=
-    hind.comp (φ := id) measurable_id hmAB
-  have j1 : Integrable (fun ω => zh ω ^ 2 * (X ω - Y ω) ^ 2) P := hI1.integrable_mul iz2 iA
-  have j2 : Integrable (fun ω => zh ω * ((X ω - Y ω) * (Y ω - Z ω))) P := hI2.integrable_mul iz iAB
-  have e1 : P[fun ω => zh ω ^ 2 * (X ω - Y ω) ^ 2] = P[fun ω => zh ω ^ 2] * a :=
-    hI1.integral_fun_mul_eq_mul_integral iz2.aestronglyMeasurable iA.aestronglyMeasurable
-  have e2 : P[fun ω => zh ω * ((X ω - Y ω) * (Y ω - Z ω))] = P[zh] * b :=
-    hI2.integral_fun_mul_eq_mul_integral iz.aestronglyMeasurable iAB.aestronglyMeasurable
-  have lhs : (fun ω => (zh ω * X ω + (1 - zh ω) * Y ω - Z ω) ^ 2)
-      = fun ω => zh ω ^ 2 * (X ω - Y ω) ^ 2 + 2 * (zh ω * ((X ω - Y ω) * (Y ω - Z ω)))
-        + (Y ω - Z ω) ^ 2 := funext fun ω => by ring
-  have rhs : (fun ω => m.errVar (zh ω))
-      = fun ω => a * zh ω ^ 2 + 2 * b * zh ω + c := funext fun ω => by
-    rw [m.errVar_eq_quad hX hY hZ hXm hYm hZm h1 h2 h3 h4 h5 h6]; ring
-  rw [lhs, rhs, integral_add (j1.fun_add (j2.const_mul 2)) iB, integral_add j1 (j2.const_mul 2),
-    integral_const_mul, e1, e2,
-    integral_add ((iz2.const_mul a).fun_add (iz.const_mul (2 * b))) (integrable_const c),
-    integral_add (iz2.const_mul a) (iz.const_mul (2 * b)), integral_const_mul,
-    integral_const_mul, integral_const]
-  simp only [probReal_univ, smul_eq_mul, one_mul]
+  have iz2 := (hz.integrable_sq).mul_const P[fun ω => (X ω - Y ω) ^ 2]
+  have iz := ((hz.integrable one_le_two).const_mul 2).mul_const
+    P[fun ω => (X ω - Y ω) * (Y ω - Z ω)]
+  have e : P[fun ω => (X ω - Y ω) * (Z ω - Y ω)] = -P[fun ω => (X ω - Y ω) * (Y ω - Z ω)] := by
+    rw [← integral_neg]; congr 1; funext ω; ring
+  rw [Core.integral_sq_blend_sub_of_indep hX hY hZ hz hind, e,
+    funext fun ω => m.errVar_eq_quad hX hY hZ hXm hYm hZm h1 h2 h3 h4 h5 h6 (zh ω),
+    integral_add (iz2.fun_add iz) (integrable_const _), integral_add iz2 iz, integral_mul_const,
+    integral_mul_const, integral_const_mul, integral_const, probReal_univ, one_smul]
   ring
 
 /-- **Clipping a held-out `ẑ` never hurts when the best `z` is in `[0, 1]`** (G3b). With `ẑ`

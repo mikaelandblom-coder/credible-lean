@@ -138,6 +138,7 @@ may need a paragraph.)
 - [ ] (2026-12-22) Finding 132: next to 131, the one-sentence condition (no difference between cohorts may have more than twice the variance the table gives it), why halfway damping is safe, and choosing the damping by leaving out one period.
 - [ ] (2026-12-22) Finding 133: where errors in `k` are discussed: `k` within a factor two is never worse than the tariff or own experience, exactly that range over all portfolios; own experience as predicting the noise; Mahler (1986) as the actuary's reference, Theobald (1974) and Stein (1999) credited.
 - [ ] (2026-12-22) Finding 134: next to 133: which benchmark needs which pattern (levels for the tariff and the volume-weighted average, noise for own experience); chain ladder as own experience and BF as the tariff.
+- [ ] (2026-12-22) Finding 135: after 133, 134: what fitting `k` on the same portfolio costs: a factor right on average is safe against the tariff iff its standard deviation is at most its mean (link to the 0.84 of Finding 129); why a shock year fools the fit, and why differences between cohorts do not.
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)
 - (Cleared 2026-12-19: Finding 118 in §3 "Above one", the Parodi and Bonche mention and concordance (14).)
 - (Cleared 2026-12-13: Findings 101 (S163), 108–111 in §8.3 "What the fit costs, and which fit to use" and the concordance; Rao (1971), Teunissen & Amiri-Simkooei (2008) added to the references.)

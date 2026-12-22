@@ -15,6 +15,7 @@ import Credibility.Core.Weights
 import Credibility.Core.Blup
 import Credibility.Core.BlupUpdate
 import Credibility.Moments.BlupMoments
+import Credibility.Moments.IndependentWeights
 import Credibility.Distribution.PlugInSymmetric
 import Credibility.Price.PlugIn
 import Credibility.Price.PlugInMix
@@ -121,6 +122,7 @@ import Credibility.Price.BlupPrice
 import Credibility.Core.JointCov
 import Credibility.Price.SafeFit
 import Credibility.Price.SafeFitModels
+import Credibility.Price.SafeFitFitted
 import Credibility.Price.DampedTable
 import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost

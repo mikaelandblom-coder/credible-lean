@@ -37,7 +37,7 @@ or two are listed at the end.
 - One common covariance against unequal volumes: `CommonCov` [B] (Finding 56).
 - Unequal lengths `Tⱼ`: `Unequal` [A], `UnequalEstimation` [D], `UnequalMoments` [C].
 - Cells vs cohort means: `CohortMeans` [B] (the cell covariance `K̄` over `J × T`, `K̄ ≻ 0` from `ρ ≻ 0`; the exact price of aggregating to cohort means; lossless when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs; Finding 92).
-- Moment layer: `CoreMoments` [C], `Moments` [C], `RandomWeights` [C], `Cumulants` [G]
+- Moment layer: `CoreMoments` [C], `Moments` [C], `RandomWeights` [C], `IndependentWeights` [C] (weights independent of the data they multiply), `Cumulants` [G]
   (variance of quadratic estimators, order four), `VcW` [D] (the app's `Wⱼ`, `β̂²`), `NoiseMisstated` [E] (plugging a wrong noise variance into `z`: the loss is asymmetric, Finding 95), `VcKappa` [G] (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` [G] (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).
 - BLUP of a general target: `Blup` [B], `JointCov` [B] (data and target as one vector), `BlupMoments` [C], `BlupNormal` [G], `Henderson` [B]
@@ -46,7 +46,7 @@ or two are listed at the end.
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric` [G], `PlugIn` [E] (exact MSE),
   `PlugInNormal` [G], `PlugInMix` [E] (part way from blend to BLUP), `BlupPrice` [E] (first-order
-  price of the BLUP's weights against the blend's on the same `K̂`), `SafeFit` [E] (when a rate on wrong second moments is still no worse than the tariff or own experience, any design; the stated error; Finding 133), `SafeFitModels` [E] (the same for groups, crossed levels, Kalman and matrix credibility; Finding 134), `DampedTable` [E] (when a rate fitted on any working `K̂` beats the plain average; damping an estimated table; Finding 132), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
+  price of the BLUP's weights against the blend's on the same `K̂`), `SafeFit` [E] (when a rate on wrong second moments is still no worse than the tariff or own experience, any design; the stated error; Finding 133), `SafeFitModels` [E] (the same for groups, crossed levels, Kalman and matrix credibility; Finding 134), `SafeFitFitted` [E] (the factor fitted on the same portfolio without the cohort itself: the border, averages of the others, a common shock and its repair; Finding 135), `DampedTable` [E] (when a rate fitted on any working `K̂` beats the plain average; damping an estimated table; Finding 132), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
 - Hierarchical (groups): `Hierarchical` [A], `GroupWeights` [D], `HierarchicalMoments` [C], `GroupPoolWeights` [D]
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed` [A], `CrossedEstimation` [D], `CrossedMoments` [C],

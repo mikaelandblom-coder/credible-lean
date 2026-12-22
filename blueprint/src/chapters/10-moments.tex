@@ -464,6 +464,24 @@ these two covariances.
   Theorem~\ref{thm:blend_mse} and $zX + (1-z)Y - Z = zA + B$.
 \end{proof}
 
+\begin{theorem}[Weights independent of the data they multiply]\label{thm:indepWeights}
+  \lean{Credibility.Core.integral_sq_add_lin_sub, Credibility.Core.integral_sq_add_mul_sub,
+        Credibility.Core.integral_sq_blend_sub_of_indep}
+  \leanok
+  \uses{def:Blup, thm:Blup_span}
+  Let $(S, C)$ be jointly independent of $(\theta, y)$, all square integrable; $S$ and $C$ may depend on each other. With
+  $G = \mathbb E[yy^\top]$, $h = \mathbb E[y\theta]$:
+  \[ \mathbb E(S + C^\top y - \theta)^2 = \mathbb ES^2 + \mathbb E\bigl[C^\top GC - 2C^\top h + \mathbb E\theta^2\bigr]
+     + 2\Bigl(\sum_i\mathbb E[SC_i]\,\mathbb Ey_i - \mathbb ES\,\mathbb E\theta\Bigr). \]
+  For one estimate $X$, a reference $R$ and a factor $c$ independent of $(X, R, T)$:
+  $\mathbb E(cX + (1-c)R - T)^2 = a\,\mathbb Ec^2 - 2t\,\mathbb Ec + \mathbb E(R - T)^2$ with $a = \mathbb E(X-R)^2$,
+  $t = \mathbb E(X-R)(T-R)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the square; each term is a function of $(S, C)$ times a function of $(\theta, y)$. The blend is $c(X-R) - (T-R)$.
+\end{proof}
+
 \begin{theorem}[The blend with a held-out $\hat z$ (G3b)]\label{thm:integral_sq_blend_indep}
   \lean{Credibility.BlendMoments.integral_sq_blend_indep}
   \leanok
@@ -472,9 +490,8 @@ these two covariances.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:errVar_eq_quad}
-  Square $\hat zA + B$; independence splits $\mathbb E[\hat z^2A^2]$ and $\mathbb E[\hat zAB]$; compare with
-  Lemma~\ref{lem:errVar_eq_quad} at $z = \hat z$.
+  \uses{lem:errVar_eq_quad, thm:indepWeights}
+  Theorem~\ref{thm:indepWeights} for the blend; compare with Lemma~\ref{lem:errVar_eq_quad} at $z = \hat z$.
 \end{proof}
 
 \begin{theorem}[Clipping a held-out $\hat z$]\label{thm:integral_sq_blend_clip_le}

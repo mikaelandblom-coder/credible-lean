@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-525 papers: 115 full text, 291 abstract only, 91 not read, 28 not stated; 120 in references.tex.
+529 papers: 115 full text, 295 abstract only, 91 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -111,6 +111,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Côté-Genest-Abdallah | 2016 | Rank-based methods for modeling dependence between loss triangles | §10au | abstract only | no |
 | Dai, Rigollet & Zhang | 2012 | Deviation optimal learning using greedy Q-aggregation | §10cl | abstract only | no |
 | Dalalyan & Salmon | 2012 | Sharp oracle inequalities for aggregation of affine estimators | §10cl | abstract only | no |
+| Dannenburg | 1994 | Some results on the estimation of the credibility factor in the classical Bühlmann model | §10ct | abstract only | no |
 | Dannenburg | 1995 | Crossed classification credibility models | §8, §10t | abstract only | no |
 | Dannenburg, Kaas & Goovaerts | 1996 | Practical actuarial credibility models | §5, §8, §10ab | abstract only | yes |
 | Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg | abstract only | yes |
@@ -200,6 +201,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Goulet, Forgues & Lu | 2006 | Credibility for severity revisited | §7, §10ca | full text | no |
 | Grace | 2023 | Loss ratio dynamics | §10bc | abstract only | no |
 | Granger & Ramanathan | 1984 | Improved methods of combining forecasts | §10u | not read | no |
+| Greenshtein, Mantzura & Ritov | 2019 | Nonparametric empirical Bayes improvement of shrinkage estimators with applications to time series | §10ct | abstract only | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | On the use of posterior regret Γ-minimax actions to obtain credibility premiums | §10bu | abstract only | no |
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | On parametric bootstrap methods for small area prediction | §4, §10bt | abstract only | no |
@@ -252,6 +254,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
+| Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct | abstract only | no |
 | Ju, Wahlberg & Hjalmarsson | 2025 | Excess mean squared error of empirical Bayes estimators | §10co | abstract only | no |
 | Ju, Wang, He, Wahlberg & Hjalmarsson | 2026 | Improved local performance robustness of the XMSE-matching Bayes estimator over the empirical Bayes estimator | §10cd | full text | no |
 | Judge & Bock | 1978 | The Statistical Implications of Pre-Test and Stein-Rule Estimators in Econometrics | §10x | not read | no |
@@ -363,6 +366,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | no |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
+| Norberg | 1980 | Empirical Bayes credibility | §10ct | abstract only | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al | not read | no |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10bf | abstract only | yes |
 | Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al | not read | yes |

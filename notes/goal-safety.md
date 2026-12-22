@@ -4,11 +4,11 @@
 second moments is still no worse than the tariff or the portfolio average, and how far its stated error can be off.
 
 Extends Finding 132 (a), which is the equal-weight sum over cohorts, one shared level variance. Part of the spine: E
-(`unification.md` §2). Points 1, 2 and 3 are in Lean (`Credibility/Price/SafeFit.lean`, Finding 133), and by model (S2 below, Finding 134); 4 has a short proof by hand, not yet reviewed.
+(`unification.md` §2). Points 1, 2 and 3 are in Lean (`Credibility/Price/SafeFit.lean`, Finding 133), by model (S2 below, Finding 134), and 4 (`SafeFitFitted.lean`, Finding 135).
 
 **The sentence for an actuary (2 below).** If your `k` is within a factor two of the right one, credibility is never worse than the tariff
 and never worse than own experience, for any cohort, any total and any correlations. The same against the volume-weighted average (Finding 134).
-Proviso: the *pattern* of the noise (volumes, correlations) and of the levels is right, and `k` is not fitted from the same data (4 and the hard points).
+Proviso: the *pattern* of the noise (volumes, correlations) and of the levels is right, and `k` is not fitted from the same data; if it is, without the cohort itself, the border is in 4.
 
 ## Setting
 Data `y`, `Cov y = K ≻ 0`, target `θ` with `Cov(y, θ) = ℓ`, `E y = Xβ`. The rule is the BLUP on working moments `K̂ ≻ 0`, `ℓ̂`, first taken
@@ -30,16 +30,16 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 3. **The stated error, any shape.** If no combination of data and target has more than `κ` times its working variance (among combinations
    free of `β`), the true MSE is at most `κ` times the stated one. Covers a wrong `ℓ̂`, an estimated average, any model.
    *Proof:* the prediction error is such a combination. ∎ Known with known means (Stein 1999, §3.2 (4); `literature.md` §10ae); ours to state: with an estimated `β`.
-4. **`τ̂²` from the same portfolio.** Known tariff, independent cohorts, `ẑⱼ` computed without cohort `j`: the excess is exactly
-   `E[ẑⱼ²](τ² + vⱼ) − 2E[ẑⱼ]τ²`, any claims law, any number of cohorts. So the border is explicit; it is not "always safe": with `J = 20`,
-   volumes over a factor 7, every cohort lost at `τ² = 0.05`, none (normal) or 13 (skewed) at `τ² = 0.3` (100 000 simulated portfolios).
+4. **`τ̂²` from the same portfolio** (in Lean, Finding 135). `ẑⱼ` computed without cohort `j`, independent cohorts, any claims law: the excess over a known tariff is exactly
+   `E[ẑⱼ²](τ² + vⱼ) − 2E[ẑⱼ]τ²`, so the rule is safe iff the root mean square error of `ẑⱼ` about the right `zⱼ` is at most `zⱼ`. Not "always safe": with `J = 20`,
+   volumes over a factor 7, every cohort lost at `τ² = 0.05`, none (normal) or 16 (skewed) at `τ² = 0.3` (S212). Details: "S3, result".
 
 ## Where it stops being easy (the ambitious part)
 - **Estimated average, one cohort, against that average.** 1 and 2 fail for a single cohort when the average uses `K̂`'s weights: `τ² = 1`, `v = (39.8, 11.1)`, `v̂ = (20, 31.6)`
   has `K ⪯ 2K̂`, yet one cohort loses 0.73 (the other gains 0.77). With only `k` wrong, two cohorts are enough: `v = (6, 2)`, `r = 0.5`, cohort 1 has 5/2 against 22/9 (in Lean, `lt_predMse_blup_fitted_average`); by hand, for two cohorts at `r = 0.5`, `τ² = 1`, cohort 1 loses iff `v₁ − v₂ > 2`. Three: `v = (18.7, 6.9, 0.16)`, two of three lose (S210). True in the sum (132 (a)). **Settled for the average weighted by the noise alone** (volume weights): safe for every single cohort (S2, Finding 134 (c)). Left: against the average with `K̂`'s weights, which is a weaker rule nobody has to use.
 - **Wrong shape of the levels.** With `L̂` not a multiple of `L`, `L̂ ⪯ L` and `V̂ ⪰ V` do not make the fit safe, not even in the sum (random search).
   This is the case of a fitted `φ`, group effect or factor. Which condition replaces `ℓ̂ = λℓ`? Only the tariff half is affected: own experience allows any shape of `L̂` (S2).
-- **Same data, correlated cohorts, any claims law.** 4 uses independence. Finding 129 has the normal limit. Does leaving out cohorts or periods carry it over?
+- **Same data, correlated cohorts, any claims law.** **Settled** (S3): no condition on second moments is enough (counterexample with one common shock); leaving out cohorts *and* fitting on combinations in which the shocks cancel is. Left: shocks with unknown loadings, and `ẑ` fitted with the cohort itself included.
 - **A check on real data.** `K ⪯ 2K̂` is about the unknown `K`. Can the data support it, or does it only give a direction in which to err?
 
 ## Steps (each one chat)
@@ -48,7 +48,7 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 | S0 | Prior art | Default | **done 2026-12-22**, `literature.md` §10cs. Left: the closed papers of Trenkler and Wei (1995–97), needed before an article claims the own-experience half as new |
 | S1 | 1, 2 and 3 at the level of `Core.blup`; Finding 132 (a) next to it, shared lemmas stated once | lean | **done 2026-12-22**, `Price/SafeFit.lean`, Finding 133 |
 | S2 | Instances: tariff, groups, crossed, Kalman, shock, matrix credibility, BF against chain ladder. Corollaries only where `ℓ̂ = λℓ` holds, else 3 | lean | **done 2026-12-22**, table below, `Price/SafeFitModels.lean`, Finding 134 |
-| S3 | 4, then correlated cohorts | lean | excess and border in Lean; counterexample or proof for the correlated case |
+| S3 | 4, then correlated cohorts | lean | **done 2026-12-22**, `Price/SafeFitFitted.lean`, `Moments/IndependentWeights.lean`, Finding 135 |
 | S4 | The two hard points: per-cohort condition, wrong shape | lean | a theorem or a counterexample for each |
 | S5 | One rule for the actuary: handbook, paper, app; whether article 2 builds on it | Default | published |
 
@@ -84,20 +84,36 @@ every `K`. For a target `w` with parts `wₖ`, the excess over the tariff or the
 **Leads for S4** (random search only, 2 to 4 cohorts, not proved). Each level variance within two, noise right: *independent* noise never lost in the sum over cohorts, for groups and crossed; correlated
 noise did (excess 0.13 to 0.25). If every level variance is right or overstated by at most two, no single cohort lost (two cohorts in a group, random walk), but a difference of cohorts did.
 
-### Next: S3 (Opus, lean)
-**Goal.** Point 4 in Lean: known tariff, `τ̂²` (or `k̂`) from the same portfolio, `ẑⱼ` computed without cohort `j`: the excess over the tariff is `E[ẑⱼ²](τ² + vⱼ) − 2E[ẑⱼ]τ²`, for any claims law,
-and the border that follows. Then settle correlated cohorts: a statement or a counterexample.
+### S3, result: `ẑⱼ` fitted on the same portfolio (Finding 135, S212)
+One identity (`Core.integral_sq_add_lin_sub`): for a rule `S + Cᵀy` with `(S, C)` independent of `(y, θ)`, the error is the fixed-weight error averaged over `C`, plus `E S²`. `S` and `C` may depend on each other, so
+everything `ẑ` may depend on goes into `S`. The readings:
+
+| Question of S3 | Answer |
+|---|---|
+| Is the identity true, and for which `ẑⱼ`? | Yes, square integrable is enough; `[0, 1]` is needed only against an average |
+| Cleanest border | tariff: `E(ẑ − z*)² ≤ z*²`, i.e. `E ẑ + Var ẑ/E ẑ ≤ 2z*`; right on average: safe iff `sd(ẑ) ≤ E ẑ`. Own experience: `E(ẑ − z*)² ≤ (1 − z*)²` |
+| Against an average | of the *other* cohorts, any weights: the tariff's condition is enough. With own weight `b` in the average: `E(c − z*)² ≤ E(b − z*)²`, `c` the rule's total own weight |
+| Correlated noise | excess = formula `+ cov(ẑ², ε²)`, at most `M² Var ε`; the sign can be wrong both ways, for any `τ²`, `v` |
+| Repair | fit `ẑ` where the shocks cancel (differences between the others): independent again. By hand: a shock shared equally then adds its variance to both sides against the average of the others |
+| Leaving out periods | excess = formula `− cov(ẑ(2 − ẑ), θ²)`: usually helps |
+| Is uncorrelated enough? | Yes, but with the *products*: `ẑ²` with `y²` and `ẑ` with `yθ`. Second moments of `y` do not give that |
+
+By hand, normal data, one other cohort: `E[ε₁² | y₂]` grows with `y₂²`, so a `ẑ₁` that grows with `|y₂|` always costs more than the formula says.
+
+### Next: S4 (Opus, lean)
+**Goal.** The two hard points that are left, for given working moments: (i) one cohort against the average with `K̂`'s own weights, (ii) levels of the wrong shape against the tariff. A theorem or a counterexample for each.
 **Open questions.**
-- Is the identity true as stated for every bounded `ẑⱼ` independent of `(yⱼ, θⱼ)`? What does it need of `ẑⱼ`: square integrable, or in `[0, 1]`?
-- What is the cleanest border? "Safe iff `E[ẑⱼ²]/E[ẑⱼ] ≤ 2zⱼ`" is the random version of `z ≤ 2z*`. Is there a bound in terms of the mean and spread of `ẑⱼ` that an actuary can judge?
-- Own experience and the volume-weighted average: does the same hold with `ẑⱼ` without cohort `j`? The average contains cohort `j` and its weights, if `ẑ` enters them, are no longer fixed.
-- Correlated noise: `ẑⱼ` without cohort `j` is no longer independent of `yⱼ`. How bad can it be: is there a law, two or three cohorts, where the excess has the other sign than the formula?
-- Leaving out *periods* instead: the level `θⱼ` is shared by all periods, so independence fails there too. Does it hold given the levels, and is that enough?
-- Is it enough that `ẑⱼ` is *uncorrelated* with the products it meets (`yⱼ²`, `yⱼθⱼ`)? Then second moments of `y` do not suffice, and the statement belongs in `HigherMoments/` or as a hypothesis.
-**Suggested approach** (not checked). Start with the identity as a moment-layer lemma: `Z` independent of the pair `(Y, θ)`, all centred at the tariff, `E(ZY − θ)² − Eθ² = E[Z²]EY² − 2E[Z]E[Yθ]`; Mathlib's
-`IndepFun.integral_mul_eq_mul_integral` does the work and `Moments/RandomWeights.lean` has the closest setting (weights independent of the data). It holds for a vector `y` with random weights `C` independent of `(y, θ)`
-as well: `E[CᵀKC] − 2E[C]ᵀℓ`, which gives given-`C` versions of all of Finding 133 by integrating them; so perhaps state that first. For the correlated case look for a two-point law on
-two cohorts with `ẑ₁` a function of `y₂` alone, where the excess has free third and fourth moments; if it can take any sign, that is the answer. Finding 129 has the normal limit to compare with.
+- (i) For which cohorts does the rule lose to the average with the same working weights? A condition an actuary can check, in `vⱼ`, `τ²`, `r = k̂/k`; does it say "only cohorts with more noise than …"?
+- (i) Correlated cohorts: the rule and the average then no longer weight the *others* in the same proportion. Is there still one condition per cohort?
+- (ii) Which condition on `(L, L̂)` replaces `ℓ̂ = λℓ`? For one target, for the sum over cohorts, for every target?
+- (ii) Is "each level variance within a factor two, *independent* noise: safe in the sum over cohorts" true (groups, crossed)? And "every level variance right or overstated by at most two: no single cohort loses"?
+**Suggested approach** (not checked in Lean).
+- (i) Independent cohorts: the rule is `cX + (1 − c)R` and the average `bX + (1 − b)R` with the *same* `R` (the others in the same proportion), so eq. (6) as a parabola gives: no worse iff `(b + c)/2 ≤ c*`,
+  `c* = (τ² + r²)/(τ² + vⱼ + r²)`, `r² = Var R` (`BlendMoments.errVar_eq`). By hand it reproduces the counterexample of 133: `b = 1/3`, `c = 1/2`, `c* = 2/5`, loss `1/18`. Put `b`, `c` in terms of `k̂` and look for the
+  simplest sufficient condition, first with many cohorts (`r² → 0`, `b → 0`: then it is `z ≤ 2z*`, safe).
+- (ii) Exact excess: `cᵀKc − 2cᵀℓ`, `c = R̂ℓ̂` (`Core.predMse_add_sub_of_range`). For every target at once it is a matrix inequality in `L̂`, `L`; the excess is linear in `(L, V)`, so for given `L̂` it is enough to check the extreme points of the allowed set of level variances.
+  The sum over cohorts is a trace, linear in the same way. Start with two groups of two cohorts and diagonal noise; use the leads and the random search below "S2, result" (`studies/runs/safe-models.py`) to look for a counterexample before proving.
+**What S3 adds.** Any fixed-weight result of S4 holds at once for weights fitted on other data (`FittedZ.mse_lin_le_of_forall`).
 
 **Stop rule.** S1–S2 are useful alone. If S4 has nothing after three chats, log the counterexamples and go to S5.
 
