@@ -104,6 +104,24 @@ Goal: S 3→4 and F 2→3 (total 18), before external review. No new theory beyo
 3. **Cut side results** (candidates): Section 5.2–5.4 (common covariance, misstated variance, year effect) to one paragraph with pointers;
    "Any volumes" and "Fitting a correlation that is not there" in 6.3; Proposition 6.12 and its proof; most of 6.5. Target about 11 000 words.
 
+### Article 2: a more ambitious lead (Opus, 2026-12-22; proposal, owner to decide)
+
+Why: the lead (Theorem 7.2) needs equal volumes and normal data, and is a short step from Peixoto and Harville (1986). The owner does not want article
+quality to fall from one article to the next (21, then 18 and 19).
+
+Goal: one theorem for "is the fitted rate worth it?" that holds for unequal volumes, any correlation and any claims law, with a test an actuary can
+run: compare `τ²` with the standard error of its estimate. Conjecture and first evidence: `studies/LOG.md` S202. If it holds, N and G could rise
+(N 4, G 5: total 20, a guess before the literature is read), and the balanced theorem becomes the exact example.
+
+Steps, stop after any that fails:
+1. **Literature.** Datta, Hall and Mandal (2011, JASA, testing for small-area effects), Datta and Mandal (2015, JASA, uncertain random effects), Stern and Welsh
+   (2000, Canad. J. Statist., small variance components): is the limit or the constant there? Abstracts only seen so far, none in `literature.md` as read.
+2. **Proof.** Which conditions on the covariance matrices, the estimator and the claims law give the limit, per cohort and averaged? Open: a cohort with a large share of the
+   estimate (big volume), estimated noise covariance, uniform integrability of the truncated fit. A counterexample is as useful as a proof.
+3. **The usable version.** The actuary has `τ̂²` and an estimated standard error, not `τ²`. What does the rule promise then, and is switching to the average on it better than always fitting?
+   Without an answer the theorem describes portfolios but does not give a rule. The standard error must hold for skewed claims (S202, "Watch out").
+4. **Article.** New lead, Theorems 6.9 and 7.2 as the exact balanced case, cut other results to stay at or below the present 11 950 words; rescore.
+
 ### Overlap between the articles (Opus, 2026-12-22; from the theorem lists and contributions, not a line-by-line comparison)
 
 - **2 against 1 (disclosed since 2026-12-22).** Article 1's Theorem 8.1 (posted) has the unbiased estimators under fixed correlation with unequal
