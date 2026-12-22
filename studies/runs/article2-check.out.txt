@@ -1,0 +1,17 @@
+1. Delta_j W^2 = -F on 2000 random volume vectors (2 to 7 periods): largest relative gap 5.2e-13
+2. Common shock, volume weights: which quantities of cohort j are identified?
+   volumes (1, 4), other cohort (2, 3): own residuals: s_j2 no , C_jj no , Sigma_jj no  | with the other cohort: s_j2 yes, C_jj yes, Sigma_jj yes
+   volumes (2, 2), other cohort (2, 3): own residuals: s_j2 no , C_jj no , Sigma_jj yes | with the other cohort: s_j2 no , C_jj no , Sigma_jj yes
+3. E[(y_j1 - m_i)^2 - (y_j2 - m_i)^2] = s_j^2 (1/w_j1 - 1/w_j2) - 2 C_ij (a_i1 - a_i2): largest gap 7.1e-15
+4. Truncated price against the gain (1 - 1/J) z, units of tau^2, T = 5, 10^6 draws
+   J= 6 z=0.2: gain 0.167 | price 0.409 +- 0.002
+   J= 6 z=0.5: gain 0.417 | price 0.113 +- 0.000
+   J= 6 z=0.8: gain 0.667 | price 0.024 +- 0.000
+   J=10 z=0.2: gain 0.180 | price 0.303 +- 0.001
+   J=10 z=0.5: gain 0.450 | price 0.091 +- 0.000
+   J=10 z=0.8: gain 0.720 | price 0.015 +- 0.000
+   J=30 z=0.2: gain 0.193 | price 0.150 +- 0.000
+   J=30 z=0.5: gain 0.483 | price 0.042 +- 0.000
+   J=30 z=0.8: gain 0.773 | price 0.004 +- 0.000
+5. Two cohorts, r = 0.5, tau^2 = 1, sigma^2/w = 4 per period: classical fit at its expected values over the best rule
+   T=2: 1.1429, T=5: 1.0769, T=20: 1.0233, T=200: 1.0025

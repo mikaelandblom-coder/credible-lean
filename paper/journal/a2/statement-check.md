@@ -1,0 +1,65 @@
+# Statement check of article 2 (PLAN-2 step 6)
+
+**Who:** an AI, Claude Opus, in a separate session (2026-12-22), at the owner's request instead of the owner. It is the
+same assistant family that helped write the article: **not a human check and not an independent external review.**
+**How:** each numbered result of `article.tex` read next to the Lean statements of `concordance.md` (files read, not
+built); every hand proof reworked; quoted numbers compared with the script outputs; abstract, §§1, 7, 8 compared with
+the results they summarize; cross-references to article 1 checked against its numbering. Precedent: `../statement-check.md`. Computations: `studies/runs/article2-check.py`.
+
+Verdicts: **same**; **article wider** (the article claims more than the Lean statement; the hand proof was checked);
+**hand** (no Lean declaration; proof checked). No Lean statement contradicts the article.
+
+## Result by result
+
+| Result | Verdict | Remark |
+|---|---|---|
+| §2 `K ≻ 0` | article wider | (S) Lean: full period table; the sum over periods covers unequal histories |
+| Lemma 3.1 | article wider | `Shock.unbiasedMean_res`: full table; `Unequal.unbiased_dev`: any histories |
+| Thm 3.2 | same | Lean assumes the denominator nonzero; `den_pos_of_two_le`, `den_of_overlap_singleton` give the article's condition |
+| Thms 3.3, 3.4 | article wider | unequal histories by hand; the identity for `2F` recomputed (part 1) |
+| Prop 3.5 | same | (a) Lean excludes any function of the data, the article only quadratic ones |
+| §3.2 two periods | **corrected** | see 1 below |
+| Thm 3.6 | article wider | (M2) Lean fixes `xⱼ = wⱼ*/w**` and its own table; (S) Lean: any `x`, any unbiased table, full period table. The proof in the text covers both |
+| Cor 3.7 | same | |
+| Prop 4.1 | article wider | eigenvalue condition and (S) by hand |
+| Prop 4.2, §4.1 bound | same | |
+| Prop 5.1 | hand | |
+| Prop 5.2, Rem 5.3, Prop 5.4 | same | 5.2: the Lean statements take `ρ > 0` where the article does |
+| Thm 6.1 | same | |
+| Thm 6.2 | (a) same; (b), (c) hand | (c): the covariance condition recomputed for `t` outside `Tᵢ` too |
+| Rem 6.4, 6.5 | hand | 6.5: moments of the three-point law agree to order 5, not 6 |
+| Prop 6.6 | same | |
+| Thm 6.7, Cor 6.8, eq. (9) | same | Lean writes an unbiased fit as `H⁻¹` times forms; any unbiased `𝒬` is the case `H = I`. General `a` (first sum not zero): `crossTerm_henderson` |
+| Thm 6.9 | same | estimation term: Lean assumes zero third cumulants, not needed; cross term: no such assumption |
+| Thm 6.10 | hand | expectation algebra redone; truncated column reproduced by separate code (part 4) |
+| Prop 6.11 | same | `λ` rederived; (b)'s size `0.46` is numerical, its sign is in Lean |
+| Eq. (10) | same | variance of `ĉ` rederived |
+| Prop 6.12 | hand | (a), (b) reworked; `θ = 1` gives Thm 6.9's cross term |
+| Prop 6.13 | article wider | Lean: the bound; the exact ratio by hand |
+| §7 yardstick, gain against price | hand | Finding 127. Average's error, gain `(1 − 1/J)zτ²` and the criterion rederived: correct, for the balanced, independent, normal case |
+
+## Corrected in the article
+
+1. **§3.2, false as written:** with two periods, volume weights and unequal volumes the text said that the data "identify
+   neither the two variances nor `Σⱼⱼ`". Only the cohort's *own residuals* do not. Contrasts with another cohort observed in both
+   periods identify all three (parts 2, 3). The article now gives the identity. Same slip corrected in Finding 23, the
+   handbook's caveat and `rem:Shock_two_periods`.
+2. **§6.2, wrong order:** `E B₁²` contains moments up to order six (quadratic times linear, squared), not eight.
+3. **§§1, 6.5, false as written:** the classical fit's shortfall "is not removed by more data". It is not removed by more
+   cohorts; longer histories do remove it when noise is independent between periods (the ratio of Prop 6.13 tends to 1; part 5).
+4. **§6.5:** "with three or more cohorts" the bound fails: shown for three only.
+5. **§8, opening:** "fitting … without bias" is true of the noise table, `τ²` and `K`, not of the repaired matrix or the rate.
+6. **Prop 6.12, §6.1:** the reference rule under damping was not named. It is the undamped rule with true parameters.
+7. **§6.2 example:** the percentages were given without the parameters they depend on; added, with a second parameter set.
+8. **§6.3:** the largest positive level part found (`+0.38 %`, `ρ = 0.9`, Finding 40) was left out next to the `+0.12 %` case.
+9. **§5.1:** "nothing is set by hand" ignored that `ρ̂ ≥ 1` is replaced by a value just below one.
+10. **Conditions restored in summaries:** no truncation and `J > 3` (§§1, 8); fixed correlation for the downward bias (§8);
+    independent cohorts in the balanced case (Table 3, §§7, 8); unknown inputs of the optimal damping (§1); narrower Lean (abstract).
+11. **Smaller:** `r ≤ z/(1 − z)` for the data yardstick; `|Tᵢⱼ| − 2` biases only if `cᵢⱼ ≠ 0`; periods do matter for the first-order
+    price when few (a factor up to 2); `ρ̂ ≈ 0` after detrending needs `σ̂ⱼ` of similar size; damping was simulated at `θ = 0.8`
+    and `0.5`, not at every `θ ≤ 0.8`; the gamma, largest-cohort (M2) cross term is barely beyond simulation error.
+
+## Not checked
+
+The Lean build and proofs (Default environment); the simulations S180 and S200 were read, not rerun (`article2-check.py`
+recomputes only what it lists); what the cited literature says and whether the exact price (Theorem 6.10) is new; the PDF's layout.

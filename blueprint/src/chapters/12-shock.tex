@@ -236,13 +236,15 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   halves $s_j^2$; an estimator has one expectation (Theorem~\ref{thm:core_unbiased_mean}).
 \end{proof}
 
-\begin{remark}[Two periods never separate them]\label{rem:Shock_two_periods}
+\begin{remark}[Two periods: a cohort's own residuals never separate them]\label{rem:Shock_two_periods}
   With $T = 2$ the residuals of a cohort are proportional,
   $r_{j1} = a_{j2}(\mu_{j1} - \mu_{j2})$ and $r_{j2} = -a_{j1}(\mu_{j1} - \mu_{j2})$, so every
   $Q_j(u)$ is a multiple of one square and $\Delta_j = 0$. With exposure weights,
   $u = 1$ and $v = w$, three periods and varying volumes suffice
   (Theorem~\ref{thm:Shock_det_expo_neg}). The sum $\Sigma_{jj}$ may still be identified
   (Theorem~\ref{thm:Shock_errVar}): with $a_{jt} = 1/2$ one weighting gives it for any volumes.
+  Contrasts with another cohort observed in both periods do separate them when the volumes
+  differ (by hand, Finding 23).
 \end{remark}
 
 \begin{corollary}[Exposure weights]\label{cor:Shock_expo}

@@ -40,9 +40,10 @@ fit, not only on the model. The known-parameter error formulas of article 1 unde
    With varying volumes use the two weightings (three periods under exposure weights,
    `rem:Shock_two_periods`), or any one weighting matching both coefficients of `Σ_jj`
    (`Shock.errVar_unbiasedMean`). So the article states no stronger requirement for constant
-   volumes. The one gap: two periods, exposure weights and *unequal* volumes identify neither
+   volumes. The one gap: with two periods, exposure weights and *unequal* volumes a cohort's own residuals identify neither
    (hand derivation, not in Lean: one residual square `∝ 2C_jj + s_j²(1/w_1 + 1/w_2)`, not
-   proportional to `Σ_jj`; period weights `1/2` do identify it).
+   proportional to `Σ_jj`; period weights `1/2` do identify it). Contrasts with another cohort seen in both
+   periods do identify them (`studies/runs/article2-check.py`).
    The shock-model estimators are in the main text (owner, 2026-12-22).
    No sentence of the form "a large cohort does X" unless it holds under both models.
 2. **True or fitted parameters.** Every cost in the article names whether parameters are true or fitted,
@@ -200,5 +201,7 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    (Schäfer–Strimmer, Ledoit–Wolf, Henderson, Efron–Morris); Ledoit–Wolf's *Honey* shrinks towards constant
    correlation, corrected in §4. Both targets were then checked in the authors' free PDFs
    (Schäfer–Strimmer's target D leaves the variances and shrinks the covariances to zero).
-   *Remaining:* owner's statement check; external review (then add the AI-review bullet to the statement); post on
+   *Statement check done 2026-12-22* by an AI (Opus), at the owner's request instead of the owner: `a2/statement-check.md`; eleven
+   corrections, two of them false sentences (§3.2 identification, §6.5 "more data"); no Lean statement contradicts the article.
+   *Remaining:* external review (then add the AI-review bullet to the statement); post on
    SSRN (`SSRN.md`), after filling article 1's SSRN DOI in the references.

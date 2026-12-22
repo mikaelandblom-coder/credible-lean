@@ -623,6 +623,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `K̂`, unbiased for any entrywise unbiased `Σ̂` (`Shock.tauHat_unbiasedMean`,
    `Shock.KHat_unbiasedMean`), need only `T ≥ 2` there, like (M2). One common shock covariance
    `Cᵢⱼ = c mᵢⱼ` (`i ≠ j`) is pooled by `Shock.pooledShock_unbiasedMean`.
+   **Two periods: a limit of own residuals, not of the data (2026-12-22, by hand; `studies/runs/article2-check.py`).** With `T = 2`
+   and unequal volumes a cohort's own residuals do not separate `Cⱼⱼ` from `sⱼ²`, but another cohort `i` seen in both periods does:
+   `E[(μⱼ₁ − μ̂ᵢ)² − (μⱼ₂ − μ̂ᵢ)²] = sⱼ²(1/wⱼ₁ − 1/wⱼ₂) − 2Cᵢⱼ(aᵢ₁ − aᵢ₂)`, and `Cᵢⱼ` is estimable. At a constant volume nothing does.
 
 24. **The season does not drop out of the 12-month predictor, even with whole years (new;
    `notes/card-data.md` Step 2).** Expected at first: for a 12-month target and cohorts observed
