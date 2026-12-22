@@ -326,6 +326,19 @@ can occur, but not when. The following answers that.
   $\sigma_1 < \sigma_2\rho$.
 \end{proof}
 
+\begin{lemma}[Any weights and the GLS weights]\label{lem:Core_portMoments_gls}
+  \lean{Credibility.Core.portMoments_glsWeight, Credibility.Core.ownWeight_glsWeight}
+  \leanok
+  \uses{def:Core.portMoments, def:Core.moments, def:Core.ownWeight}
+  For $K \succ 0$ with $K_{jj} = \tau^2 + v_j$ and the GLS weights, the moments of Definition~\ref{def:Core.portMoments} are those of
+  Definition~\ref{def:Core.moments}, so $c_j = b_j + z_j(1 - b_j)$ with $z_j$ of \eqth{26}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:mulVec_glsWeight}
+  $K\bb = s^2 u$ and $\sum_j b_j = 1$ give $\bb^\top K\bb = s^2$.
+\end{proof}
+
 \begin{theorem}[Credibility above one, for any $K$]\label{thm:two_one_lt_bestZ_iff}
   \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}
   \leanok
@@ -335,10 +348,10 @@ can occur, but not when. The following answers that.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:Core_bestZ_eq}
-  With $D = K_{11} + K_{22} - 2K_{12} > 0$ and $\det K > 0$: $b_1 = (K_{22} - K_{12})/D$ and $s^2 = \det K/D$, so
-  $1 - b_1 = (K_{11} - K_{12})/D$ and $\tau^2 + v_1 - s^2 = (K_{11} - K_{12})^2/D$. Hence $z_1 = \tau^2/(K_{11} - K_{12})$
-  away from $K_{12} = K_{11}$, and $z_1 > 1$ iff $0 < K_{11} - K_{12} < \tau^2$; at the singularity $z_1 = 0$ in Lean.
+  \uses{thm:Core_one_lt_portMoments_bestZ, lem:Core_portMoments_gls, lem:Core_restWeight, thm:Core_bestZ_eq, lem:mulVec_glsWeight}
+  Theorem~\ref{thm:Core_one_lt_portMoments_bestZ} with $R = \hmu_2$, so $\cov(\varepsilon_1, R) = K_{12}$. With
+  $D = K_{11} + K_{22} - 2K_{12} > 0$, $(1 - b_1)D = K_{11} - K_{12}$, so $b_1 < 1$ iff $K_{12} < \tau^2 + v_1$, and the second
+  case is empty. At $b_1 = 1$, $z_1 = 0$ in Lean.
 \end{proof}
 
 \begin{remark}[Finding 3: when $z_1 > 1$]\label{rem:gt_one}

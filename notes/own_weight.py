@@ -1,4 +1,4 @@
-"""Check of notes/roadmap.md section 2g (a): when the own-data weight leaves [0, 1], any number of cohorts.
+"""Check of Finding 130 (Credibility/Core/OwnWeight.lean): when the own-data weight leaves [0, 1], any number of cohorts.
 
 K = tau2 I + V, any weights b with sum one and b_j != 1, R = sum_{i != j} b_i m_i / (1 - b_j), c the best weight
 on m_j against R. Claim: 1 - c = (V_jj - cov(e_j, R)) / Var(m_j - R), so c > 1 iff cov(e_j, R) > V_jj, and

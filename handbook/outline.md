@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-22) Finding 130: when the own-data weight `cⱼ` leaves `[0, 1]`, any `J` (`Core.one_lt_ownWeight_iff`, `Core.ownWeight_neg_iff`): next to the two-cohort result linking `TwoCohorts.one_lt_bestZ_iff`, "use it": compare `cov(εⱼ, R)` with `vⱼ` instead of clipping; and in the appendix "Findings" (3, 114, 118 partly contained in it).
 - [ ] (2026-12-22) Finding 127: exact balanced BS price on normal data, `(J−1)/(J−3)` times the first order, at res:bsPrice; and both Findings 126 (caveat at res:plugIn done) and 127 in the appendix "Findings".
 - [ ] (2026-12-22) Finding 128: when the fitted rate beats the portfolio average (`τ²/v' > √(2c/(J−3))`), at res:bsPrice next to 127, and in the appendix "Findings". Cite Peixoto & Harville (1986) at both: closed form of the truncated price (their eq. 3.12), the fit against the cohort's own mean (Finding 128 (d)), and the watch-out not to put the `J − 3` correction into a truncated fit (`studies/literature.md` §10cn).
 - [ ] (2026-12-22) Finding 129: next to 128, the threshold `h = τ²/sd(τ̂²) > 0.84` for any noise covariance (limit, normal data, known covariance), "use it": always fit and truncate, do not test `τ² = 0` first; "watch out": the limit is slow, and the sd must be the real one for skewed claims. Also in the appendix "Findings". A mild test (20 %) is nearly a tie, a 5 % test is costly: say so.

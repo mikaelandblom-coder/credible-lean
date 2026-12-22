@@ -637,6 +637,67 @@ $i \ne k$.
   everywhere. Against a near-singular $\hat K$, damp; if a sign rule is wanted, clip $z$ to $[0, 1]$.
 \end{remark}
 
+\begin{definition}[The rest of the portfolio and the own-data weight]\label{def:Core.ownWeight}
+  \lean{Credibility.Core.restWeight, Credibility.Core.ownWeight}
+  \leanok
+  \uses{def:Core.portMoments, def:bestZ}
+  For portfolio weights $\bb$ with $b_j \ne 1$ let $R = \sum_{i \ne j} b_i\hmu_i/(1 - b_j)$, with weights $r$ ($r_j = 0$), and
+  $c_j = b_j + z_j(1 - b_j)$, the weight of $\hmu_j$ in the best blend with $\hmu = \sum_i b_i\hmu_i$.
+\end{definition}
+
+\begin{lemma}[The blend against the rest]\label{lem:Core_restWeight}
+  \lean{Credibility.Core.restWeight_self, Credibility.Core.mulVec_restWeight,
+        Credibility.Core.portMoments_reanchor, Credibility.Core.portMoments_restWeight_gap_pos}
+  \leanok
+  \uses{def:Core.ownWeight, def:reanchor}
+  $(Kr)_j = \cov(\hmu_j, R) = \sum_{i \ne j} K_{ji}b_i/(1 - b_j)$. For symmetric $K$ the moments of $(\hmu_j, R)$ are those of
+  $(\hmu_j, \hmu)$ re-anchored at $s = b_j$. If $K \succ 0$ then $\Var(\hmu_j - R) > 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_portMoments_bestZ}
+  Expand; $e_j - r \ne 0$ since $r_j = 0$.
+\end{proof}
+
+\begin{theorem}[Finding 130: when the own-data weight leaves the unit interval]\label{thm:Core_ownWeight}
+  \lean{Credibility.Core.ownWeight_eq_bestZ, Credibility.Core.one_sub_ownWeight,
+        Credibility.Core.one_lt_ownWeight_iff, Credibility.Core.ownWeight_neg_iff}
+  \leanok
+  \uses{def:Core.ownWeight}
+  Let $K \succ 0$, $K_{jj} = \tau^2 + v_j$ and $b_j \ne 1$; any number of cohorts. Then $c_j$ is the best factor of $\hmu_j$
+  against $R$, and with $\varepsilon_j = \hmu_j - \mu_j$, $\cov(\varepsilon_j, R) = (Kr)_j$,
+  \[ 1 - c_j = \frac{v_j - \cov(\varepsilon_j, R)}{\Var(\hmu_j - R)}. \]
+  So $c_j > 1$ iff $\cov(\varepsilon_j, R) > v_j$, and $c_j < 0$ iff
+  $\cov(\varepsilon_j, R) > \tau^2 + \Var R = \mathrm{E}(R - \mu_j)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_restWeight, thm:bestZ_reanchor, thm:bestZ_leaves, thm:Core_portMoments_bestZ}
+  $c_j$ is the best factor against $R$ by Theorem~\ref{thm:bestZ_reanchor} with $s = b_j$; then
+  Theorem~\ref{thm:bestZ_leaves} with $\cov(R, \mu_j) = 0$.
+\end{proof}
+
+\begin{theorem}[The factor $z_j$ has a second switch]\label{thm:Core_one_lt_portMoments_bestZ}
+  \lean{Credibility.Core.one_lt_portMoments_bestZ_iff}
+  \leanok
+  \uses{def:Core.ownWeight}
+  Under the same hypotheses $z_j > 1$ iff either $\cov(\varepsilon_j, R) > v_j$ and $b_j < 1$, or
+  $\cov(\varepsilon_j, R) < v_j$ and $b_j > 1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_ownWeight, lem:Core_restWeight, thm:bestZ_leaves}
+  $1 - c_j = (1 - b_j)(1 - z_j)$ and Theorem~\ref{thm:Core_ownWeight}.
+\end{proof}
+
+\begin{remark}[Finding 130: shared noise against own noise]\label{rem:ownWeight}
+  \uses{thm:Core_ownWeight, thm:Core_one_lt_portMoments_bestZ}
+  One comparison per cohort tells whether a weight outside $[0, 1]$ belongs to the optimum. The singularity belongs to $z_j$,
+  not to the rate. For two cohorts this contains Findings 3 and 114~(i); its six-moment form
+  (Theorem~\ref{thm:bestZ_leaves}) contains $Z < 1$ and the condition for $Z < 0$ of Finding 118. The case $b_j = 1$ is
+  excluded, so Finding 17 (continuity there) is not contained. With an estimated $K$ the condition describes the fitted optimum.
+\end{remark}
+
 \section{The proposed credibility factor}
 
 \begin{definition}[Portfolio weights of the model]\label{def:Model.b}

@@ -380,6 +380,7 @@ One chat per step; none needs Lean except step 5.
 ## Pending
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
+- [ ] (2026-12-22) Finding 130: where the app shows a factor or own-data weight outside `[0, 1]`, say why per cohort: shared noise `cov(εⱼ, R)` against own noise `vⱼ`, from the fitted `K̂`.
 - [ ] (2026-12-22) Finding 128: show next to the fitted factor whether the fitted rate beats the portfolio average (the threshold in `z` for the user's `J`, `T`), with the caveat that the true `z` is unknown.
 - [ ] (2026-12-22) Finding 129: if the app shows Finding 128's threshold, show it as information (`τ̂²` in standard errors), never as a switch to the average.
 - [ ] (2026-12-22, Finding 126; docs only.) `app/index.html` (the cross-term message citing `plugIn_mse_of_normal`) and two comments in `app/engine.js` say the cross term is 0 under normal noise: true for the best rule on all the data the fit reads; for the rule on cohort means only with proportional volumes for correlated cohorts. Reword.

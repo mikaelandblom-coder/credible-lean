@@ -1,4 +1,4 @@
-import Credibility.Core.Core
+import Credibility.Core.OwnWeight
 /-!
 # Two cohorts with time-constant weights (thesis §2.7, eqs. (31)–(32))
 
@@ -7,7 +7,7 @@ Eq. (32), `z₁ = 1 / (1 + κ₁ - √(κ₁κ₂) ρ)`, is stated here without 
 `z₁ = τ² / (τ² + σ₁² - σ₁σ₂ρ)`.
 -/
 
-open Matrix
+open Finset Matrix
 
 namespace Credibility.TwoCohorts
 
@@ -207,67 +207,40 @@ theorem z1_gt_one_iff (h1 : 0 < σ1) (h2 : 0 < σ2) (_hτ : 0 < τ2)
 /-- Thm 5.1 for any positive definite `2 × 2` matrix `K` with `K₀₀ = τ² + v₀` (no square
 roots, no correlation): the best factor of cohort `0` exceeds one iff `v₀ < K₀₁ < τ² + v₀`,
 i.e. the covariance of the two estimates exceeds cohort `0`'s own noise `v₀` and stays below
-the singularity `τ² + v₀` (where the denominator `τ² + v₀ - K₀₁` vanishes). The proof computes
-`b₀ = (K₁₁ - K₀₁)/D` and `s² = det K/D` with `D = K₀₀ + K₁₁ - 2K₀₁`, so that
-`z₀ = τ²/(K₀₀ - K₀₁)` away from the singularity. -/
+the singularity `τ² + v₀`. The case `J = 2` of `Core.one_lt_portMoments_bestZ_iff`: the rest of the
+portfolio is cohort `1`, and `(1 - b₀)D = K₀₀ - K₀₁` with `D = K₀₀ + K₁₁ - 2K₀₁ > 0`, so the
+second condition is `b₀ < 1`. -/
 theorem one_lt_bestZ_iff {K : Matrix (Fin 2) (Fin 2) ℝ} {τ2 : ℝ} {v : Fin 2 → ℝ}
     (hK : K.PosDef) (hτ : 0 < τ2) (h0 : K 0 0 = τ2 + v 0) :
     1 < (Core.moments K τ2 v 0).bestZ ↔ v 0 < K 0 1 ∧ K 0 1 < τ2 + v 0 := by
-  have hsymm : K 1 0 = K 0 1 := by
-    have := hK.isHermitian.apply 1 0
-    simpa [eq_comm] using this
-  have hdet : 0 < K.det := hK.det_pos
-  rw [Matrix.det_fin_two, hsymm] at hdet
+  have hsymm : K 1 0 = K 0 1 := by simpa using hK.isHermitian.apply 0 1
   have hD : 0 < K 0 0 + K 1 1 - 2 * K 0 1 := by
     have := hK.dotProduct_mulVec_pos (x := ![1, -1]) (by
       intro h; have := congrFun h 0; simp at this)
     simp [dotProduct, Fin.sum_univ_two, mulVec, hsymm] at this
-    nlinarith
-  set A := K 0 0
-  set B := K 1 1
-  set c := K 0 1
-  set Dd := A + B - 2 * c with hDd
-  -- the GLS solve
-  have hx : K *ᵥ ![B - c, A - c] = (A * B - c * c) • (1 : Fin 2 → ℝ) := by
-    ext i
-    fin_cases i <;> simp [mulVec, dotProduct, Fin.sum_univ_two, hsymm, A, B, c] <;> ring
-  have hKinv : K⁻¹ *ᵥ 1 = (A * B - c * c)⁻¹ • ![B - c, A - c] :=
-    Core.Kinv_one_eq_of_mulVec ((Matrix.isUnit_iff_isUnit_det K).mp hK.isUnit) hdet.ne' hx
-  have hDne : Dd ≠ 0 := hD.ne'
-  have htot : invTotal K = Dd / (A * B - c * c) := by
-    rw [invTotal, hKinv]
-    simp [dotProduct, Fin.sum_univ_two, hDd]
-    field_simp; ring
-  have hb0 : glsWeight K 0 = (B - c) / Dd := by
-    rw [glsWeight, htot, hKinv]
-    simp
-    have : A * B - c ^ 2 ≠ 0 := by nlinarith
-    field_simp
-  have hg : τ2 + v 0 - (invTotal K)⁻¹ = (A - c) ^ 2 / Dd := by
-    rw [htot, ← h0]
-    field_simp
-    simp only [hDd]; ring
-  have h1b : 1 - glsWeight K 0 = (A - c) / Dd := by
-    rw [hb0]; field_simp; simp only [hDd]; ring
-  rw [Core.bestZ_eq hK, hg, h1b]
-  rcases eq_or_ne (A - c) 0 with he | he
-  · rw [he]
-    simp only [zero_pow two_ne_zero, zero_div, div_zero]
-    constructor
-    · intro h; linarith
-    · intro h; linarith [h.2]
-  · have : (A - c) / Dd * τ2 / ((A - c) ^ 2 / Dd) = τ2 / (A - c) := by
-      field_simp
-    rw [this]
-    rcases lt_or_gt_of_ne he with hn | hp
-    · have : τ2 / (A - c) < 0 := div_neg_of_pos_of_neg hτ hn
-      constructor
-      · intro h; linarith
-      · intro h; linarith [h.2]
-    · rw [lt_div_iff₀ hp]
-      constructor
-      · intro h; constructor <;> linarith
-      · intro h; linarith [h.1]
+    linarith
+  have hsum := sum_glsWeight hK
+  have e0 := congrFun (mulVec_glsWeight hK) 0
+  have e1 := congrFun (mulVec_glsWeight hK) 1
+  simp only [mulVec, dotProduct, Fin.sum_univ_two, hsymm] at hsum e0 e1
+  have hb1 : glsWeight K 1 = 1 - glsWeight K 0 := by linarith
+  rw [hb1] at e0 e1
+  have key : (1 - glsWeight K 0) * (K 0 0 + K 1 1 - 2 * K 0 1) = τ2 + v 0 - K 0 1 := by
+    rw [← h0]; linarith
+  by_cases hb : glsWeight K 0 = 1
+  · rw [Core.bestZ_eq hK, hb]
+    rw [hb] at key
+    simp only [sub_self, zero_mul, zero_div]
+    exact ⟨fun h => by linarith, fun h => by linarith [h.2]⟩
+  have hr : (K *ᵥ Core.restWeight (glsWeight K) 0) 0 = K 0 1 := by
+    rw [Core.mulVec_restWeight, show (univ : Finset (Fin 2)).erase 0 = {1} by decide,
+      sum_singleton, hb1, mul_div_cancel_right₀ _ (sub_ne_zero.mpr (Ne.symm hb))]
+  have hlt : glsWeight K 0 < 1 ↔ K 0 1 < τ2 + v 0 := by
+    rw [← sub_pos, ← mul_pos_iff_of_pos_right hD, key, sub_pos]
+  rw [← Core.portMoments_glsWeight hK h0, Core.one_lt_portMoments_bestZ_iff hK hb h0, hr, hlt]
+  refine or_iff_left fun h => ?_
+  have := hlt.2 (by linarith [h.1])
+  linarith [h.2]
 
 /-- Thm 5.1(i): `s² = τ² + σ₁² - A₁²/D`, so `s² ≤ τ² + σ₁²` with equality iff `ρ = ρ*`
 (equivalently `b = e₁`, `b1_eq_one_iff`). -/

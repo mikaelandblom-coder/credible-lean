@@ -74,11 +74,9 @@ lemma gap_clientMarket_pos (hs : s < 1) (hh : 0 ≤ vh) (ho : 0 ≤ vo) (hc : 0 
 /-- **`Z < 1`**: the client in the market never gets full or more than full credibility. -/
 theorem bestZ_clientMarket_lt_one (hs : s < 1) (hh : 0 ≤ vh) (ho : 0 ≤ vo) (hc : 0 < vc) :
     (clientMarket s vh vc vo).bestZ < 1 := by
-  have hg := gap_clientMarket_pos hs hh ho hc
-  rw [bestZ_clientMarket_eq s vh vc vo hg.ne']
-  have : 0 < (1 - s) * vc / (clientMarket s vh vc vo).gap :=
-    div_pos (mul_pos (sub_pos.2 hs) hc) hg
-  linarith
+  rw [bestZ_lt_one_iff _ (gap_clientMarket_pos hs hh ho hc)]
+  simp only [clientMarket]
+  nlinarith
 
 /-- **`Z ≥ -s/(1 - s)`**, the bound of the market's own share of the client. -/
 theorem neg_div_le_bestZ_clientMarket (hs : s < 1) (hh : 0 ≤ vh) (ho : 0 ≤ vo) (hc : 0 < vc) :
@@ -107,15 +105,9 @@ error exceeds the heterogeneity and the rest of the market's error gets negative
 with the true moments. -/
 theorem bestZ_clientMarket_neg_iff (hs : s < 1) (hh : 0 ≤ vh) (ho : 0 ≤ vo) (hc : 0 < vc) :
     (clientMarket s vh vc vo).bestZ < 0 ↔ vh + (1 - s) ^ 2 * vo < s * (1 - s) * vc := by
-  have hg := gap_clientMarket_pos hs hh ho hc
-  rw [bestZ, div_neg_iff]
-  simp only [gap, clientMarket] at hg ⊢
-  constructor
-  · rintro (⟨-, h⟩ | ⟨h, -⟩)
-    · linarith
-    · nlinarith
-  · intro h
-    right; constructor <;> nlinarith
+  rw [bestZ_neg_iff _ (gap_clientMarket_pos hs hh ho hc)]
+  simp only [errVar, clientMarket]
+  constructor <;> intro h <;> linarith
 
 /-- Parodi–Bonche example: no heterogeneity, two clients with unit error variance and exposure
 shares `0.9` and `0.1` (`σ_m² = 0.82`): `Z = -0.08/0.02 = -4`. -/

@@ -161,6 +161,35 @@ theorem errVar_lt_errVar_clipZ_of_lt_zero (h : 0 < m.gap) {z : ℝ} (h1 : z < 0)
   have := mul_lt_mul_of_pos_left h3 h
   linarith
 
+/-! ### When the best factor leaves `[0, 1]` (Finding 130) -/
+
+/-- `1 - z* = (cov(ε, μ̂ⱼ) - cov(ε, μ̂))/Var(μ̂ⱼ - μ̂)`, with the cohort's own error
+`ε = μ̂ⱼ - μⱼ`: `cov(ε, μ̂ⱼ) = Var μ̂ⱼ - cov(μ̂ⱼ, μⱼ)`, `cov(ε, μ̂) = cov(μ̂ⱼ, μ̂) - cov(μ̂, μⱼ)`. -/
+theorem one_sub_bestZ (h : m.gap ≠ 0) :
+    1 - m.bestZ = ((m.varCohort - m.covCohortTarget) - (m.covEst - m.covPortfolioTarget))
+      / m.gap := by
+  rw [bestZ, eq_div_iff h, sub_mul, div_mul_cancel₀ _ h, gap]
+  ring
+
+/-- **The best factor exceeds one iff the cohort's error has a larger covariance with the other
+estimate than with its own**: `z* > 1` iff `cov(ε, μ̂ⱼ) < cov(ε, μ̂)`, `ε = μ̂ⱼ - μⱼ`. -/
+theorem one_lt_bestZ_iff (h : 0 < m.gap) :
+    1 < m.bestZ ↔ m.varCohort - m.covCohortTarget < m.covEst - m.covPortfolioTarget := by
+  rw [← sub_neg, m.one_sub_bestZ h.ne', div_lt_iff₀ h, zero_mul, sub_neg]
+
+/-- …and `z* < 1` iff `cov(ε, μ̂) < cov(ε, μ̂ⱼ)`. -/
+theorem bestZ_lt_one_iff (h : 0 < m.gap) :
+    m.bestZ < 1 ↔ m.covEst - m.covPortfolioTarget < m.varCohort - m.covCohortTarget := by
+  rw [← sub_pos, m.one_sub_bestZ h.ne', div_pos_iff_of_pos_right h, sub_pos]
+
+/-- **The best factor is negative iff `E(μ̂ - μⱼ)² < cov(ε, μ̂ - μⱼ)`**, `ε = μ̂ⱼ - μⱼ`
+(`errVar 0 = E(μ̂ - μⱼ)²`). In the usual case `cov(ε, μⱼ) = 0` the right side is `cov(ε, μ̂)`. -/
+theorem bestZ_neg_iff (h : 0 < m.gap) :
+    m.bestZ < 0 ↔ m.errVar 0
+      < (m.covEst - m.covPortfolioTarget) - (m.covCohortTarget - m.varTarget) := by
+  rw [bestZ, div_lt_iff₀ h, zero_mul, errVar]
+  constructor <;> intro h <;> linarith
+
 /-! ### Shifting all moments of the blend by a constant -/
 
 /-- Add `c` to all six second moments of the blend: what a common component of

@@ -152,6 +152,22 @@ quadratic in $z$ whose coefficients are six second moments.
   error in a draw.
 \end{remark}
 
+\begin{theorem}[When the best factor leaves the unit interval]\label{thm:bestZ_leaves}
+  \lean{Credibility.BlendMoments.one_sub_bestZ, Credibility.BlendMoments.one_lt_bestZ_iff,
+        Credibility.BlendMoments.bestZ_lt_one_iff, Credibility.BlendMoments.bestZ_neg_iff}
+  \leanok
+  \uses{def:bestZ}
+  Let $\varepsilon = \hat\mu_j - \mu_j$ and $g > 0$. Then
+  $1 - z^* = (\operatorname{cov}(\varepsilon, \hat\mu_j) - \operatorname{cov}(\varepsilon, \hat\mu))/g$, so
+  $z^* > 1$ iff $\operatorname{cov}(\varepsilon, \hat\mu) > \operatorname{cov}(\varepsilon, \hat\mu_j)$, and $z^* < 1$ iff
+  the reverse strict inequality holds; and $z^* < 0$ iff
+  $\operatorname{cov}(\varepsilon, \hat\mu - \mu_j) > E(0) = \mathrm{E}(\hat\mu - \mu_j)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Subtract \eqth{7} from one; the signs are those of the numerators.
+\end{proof}
+
 % ---------------------------------------------------------------------------
 
 \subsection*{The portfolio estimate re-anchored; a client inside its market}
@@ -219,8 +235,9 @@ quadratic in $z$ whose coefficients are six second moments.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:clientMarket_gap}
-  From $z^* = 1 - (1 - s)\sigma_c^2/g$ and $(1 - s)^2\sigma_c^2 \le g$.
+  \uses{lem:clientMarket_gap, thm:bestZ_leaves}
+  $z^* < 1$ and the condition for $z^* < 0$ are Theorem~\ref{thm:bestZ_leaves} for these moments. The lower bound:
+  $z^* = 1 - (1 - s)\sigma_c^2/g$ and $(1 - s)^2\sigma_c^2 \le g$.
 \end{proof}
 
 \begin{theorem}[The market without the client]\label{thm:clientMarket_loo}

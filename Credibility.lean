@@ -33,6 +33,7 @@ import Credibility.Fitting.FactorHenderson
 import Credibility.Moments.PatternMoments
 import Credibility.Core.Core
 import Credibility.Core.NonnegWeights
+import Credibility.Core.OwnWeight
 import Credibility.Models.Equicorr
 import Credibility.Models.EquicorrModel
 import Credibility.Moments.CoreMoments
