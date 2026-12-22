@@ -9,7 +9,7 @@
 % in paper/journal/series.json and in this article's CHANGELOG.md.
 % Every printed number is recomputed by a script in studies/runs/: article3-numbers.js (Sections 3-5, the
 % invented examples), article3-realdata.js and article3-heldout.js (Hachemeister, CAS triangle),
-% article3-bootstrap.js (the lag-1 noise in Section 5). The company-size material is article 8 (a8/article.tex).
+% article3-bootstrap.js (the lag-1 noise in Section 5), article3-pattern-price.js (the fitted pattern, after Remark 5.4). The company-size material is article 8 (a8/article.tex).
 \documentclass[11pt]{article}
 
 \usepackage[utf8]{inputenc}
@@ -86,9 +86,9 @@ cardholders month by month for three years, and the last accident year is only h
 computed, two routine steps are taken: the half-reported year is dropped, or grossed up to an ultimate, by chain ladder or by Bornhuetter--Ferguson, and entered like the others;
 and each card's months are collapsed to one loss cost per card.
 \emph{Dropping the young year is not free.} Entered as its chain-ladder ultimate with the noise of half its volume, the half-reported year loses nothing
-against using every cell. On the paid workers' compensation triangle of the CAS Schedule P data ($83$ companies), dropping the latest $1$, $2$, $3$, $5$ accident years costs
-$2.3$, $8.2$, $17.9$, $51\%$ of the level error against entering them as chain-ladder ultimates (Section~\ref{sec:immature}); entering them as if mature costs $14.9\%$. With a year effect specific to each company, a large
-company's young year deserves nearly a mature year's weight, so dropping it costs more and entering it as mature costs little.
+against using every cell. On the paid workers' compensation triangle of the CAS Schedule P data, dropping the latest two accident years costs $8.2\%$ of the level error against entering them so
+(Section~\ref{sec:immature}). That price assumes no year effect; with one specific to each company, a large company's young year deserves nearly a mature year's weight,
+so dropping it costs more and entering it as mature costs little.
 Entered as a Bornhuetter--Ferguson ultimate with the noise of a mature year, the half-reported year is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
 \emph{Collapsing to cohort means is free in one noise model and not in the other.} A heavy-travel month hits every card; under a common shock, proportional card volumes no longer make
 the card means lossless, as they do when the noise correlation is fixed whatever the volume (article~1's model). When one card grows while another shrinks, the card means discard the information
@@ -132,9 +132,8 @@ uses the common-shock form throughout.
 \paragraph{Contributions.}
 \begin{enumerate}
   \item \emph{Do not drop immature years; enter them as chain-ladder ultimates.} Entering a year as its chain-ladder ultimate with the noise of volume
-    $wp$ loses nothing against using all its cells, for a known development pattern with positive increments, cell noise proportional to the expected claims and no calendar-year effect (Proposition~\ref{prop:cl}). On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ years costs
-    $2.3$, $8.2$, $17.9$, $51\%$ of the level error, and entering them as mature $14.9\%$, with no year effect in the model; with a year effect, a large company's young year
-    deserves nearly a mature year's weight (dropping it costs $5$--$9\%$ for the latest year, entering it as mature $0$--$3\%$). Understating
+    $wp$ loses nothing against using all its cells, for a known development pattern with positive increments, cell noise proportional to the expected claims and no calendar-year effect (Proposition~\ref{prop:cl}). Section~\ref{sec:immature} prices dropping
+    young years, and entering them as mature, on the CAS workers' compensation triangle, without a year effect and with one specific to each company. Understating
     the noise has an exact price; a Bornhuetter--Ferguson ultimate used as an observation is mis-weighted, shrunk twice with mature noise and above a credibility threshold
     (Proposition~\ref{prop:bf}); a year's own ultimate is predicted best by Bornhuetter--Ferguson with the
     credibility estimate of its level as prior (Corollary~\ref{cor:bfult}); and a development pattern
@@ -726,17 +725,30 @@ so that the chain-ladder ratio of cohort $j$ is $\hat C_{jt} = X_{jt}f_t$, $X_{j
 \end{remark}
 
 So a fitted noise correlation on immature data is partly pattern error: it is positive although no market shock
-exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance. Fitting the pattern on the very triangles being priced adds terms that depend
-on higher moments of the claims; we do not treat that case. Chain ladder keeps the young years' mean: it estimates $1/p_t$ by a product of
-link ratios, which is unbiased under Mack's (1993) model, so $\mathrm Ef_t=1$ and the common mean that Lemma~\ref{lem:blup} and Proposition~\ref{prop:cl}
-need holds (Taylor 2003). An estimator unbiased for $p_t$ itself would bias them, $\mathrm E[p_t/\hat p_t]>1$ by Jensen's inequality, and so does chain ladder
-when increments are independent (Taylor 2003), by the order of $\Var\hat p_t/p_t^2$. Whether the weights of the volume rule $wp$ stay best is then a question
-about the covariance alone, and it has an exact answer. Let the error of a pattern shared by all companies add a term $AG\!A^{\top}$ to the covariance $K$ of the cells, with $A$ the map from cells to accident periods and $G$ the covariance of the pattern factors by period (no sign condition on $G$, so also the chain-ladder mean of Remark~\ref{rem:pattern}). Keeping the weights $d^*$ that are best for the known pattern then costs, in mean squared error of the cohort level,
+exists, of the one-factor form $\mathrm EX_{jt}\,\mathrm EX_{kt}\Var f_t$ in the noise covariance.
+
+\paragraph{Does the volume rule survive a fitted pattern?}
+\emph{The mean} does. Chain ladder estimates $1/p_t$ by a product of link ratios, which is unbiased under Mack's (1993) model, so the common mean that
+Proposition~\ref{prop:cl} needs still holds; when increments are independent the bias is of the order of $\Var\hat p_t/p_t^2$ (Taylor 2003).
+
+\emph{The weights} change little. Let the pattern error add a term shared by all companies to the covariance of the ultimates,
+$K_x'=K_x+DGD^\top\succ0$, where $D$ is the rows-by-years indicator and the symmetric matrix $G$ holds the added covariance of two accident years. For a company's level as target, keeping the
+known-pattern weights $a^*$ of Proposition~\ref{prop:cl} costs exactly
 \[
-  \max_{\mathbf 1^{\top}\alpha=0}\; 2\,\alpha^{\top}G\,a^{*}\;-\;\alpha^{\top}\bigl(G+M^{-1}\bigr)\alpha,\qquad a^{*}=A^{\top}d^{*},\quad M=A^{\top}K^{-1}A,
+  \max_{\one^{\top}\alpha=0}\; 2\,\alpha^{\top}G\,D^\top a^{*}-\alpha^{\top}\bigl(G+(D^{\top}K_x^{-1}D)^{-1}\bigr)\alpha ,
 \]
-a maximum over contrasts of the $T$ periods, whatever the number of cells. The best weights for the pooled pattern keep the form of the volume rule: in Bühlmann--Straub blocks they are $d_{kt}=\frac{w_{kt}p_t}{\nu}(\kappa_k-\delta_t)$, with a level term $\kappa_k$ per company and one tilt $\delta_t$ by period \emph{common to all companies}. So the pattern error cannot break the rule within a company; it multiplies it by a period factor, and the factor is the same for everyone. On the CAS paid triangle, with the moments fitted as above, keeping $wp$ costs at most $0.2\,\%$ of the mean squared error under additive increments and at most $3.3\,\%$ under the chain-ladder mean (median $0.01\,\%$ and $0.15\,\%$), the largest companies paying most. The price does not shrink with company size: the smallest companies pay about as much of their error as the median, because it sits in the period totals of the collective mean, which every target shares. For practice, keep $wp$; under the chain-ladder mean the youngest year of a large company is the one to damp by the tilt. The price formula and the tilt are proved in Lean in the project behind the living paper (Andblom 2026b), under these conditions: the covariance with the shared term added stays positive definite, the map $A$ from cells to periods has full column rank (and so does the design), and, for the tilt, the cells form Bühlmann--Straub blocks with one common mean and a target that is constant on each company's cells. The sizes above are computed on one triangle, not proved. The pattern's error is small against one company's noise (on the CAS paid triangle used above, at most $1.5\%$ of
-the youngest year's) but not against a whole accident year of the portfolio, which is why the tilt is not nil. Fitting the pattern on the very triangles being priced is not covered.
+a maximum over contrasts $\alpha$ of the accident years, whatever the number of companies. With Bühlmann--Straub companies (uncorrelated, one $\tau^2$ and one $\nu$) the new best weights are
+\[
+  a'_{jt}=\frac{w_{jt}p_t}{\nu}\,(\kappa_j-\theta_t),\qquad \theta=G\,D^\top a' ,
+\]
+with one number $\kappa_j$ per company and one tilt $\theta_t$ per accident year, \emph{the same for all companies}: the volume rule is tilted by year, not replaced.
+Both statements are proved in Lean (see the concordance).
+
+\emph{On the CAS paid triangle}, at the fitted moments above and with the first-order covariance $G$ of a pattern fitted on these same triangles, keeping $wp$ costs at most
+$0.2\%$ of the mean squared error if increments are independent (median $0.01\%$), and at most $3.3\%$ (median $0.15\%$) if the expected next claims are proportional to the claims so far, as chain ladder assumes.
+The largest companies pay most. For practice, keep $wp$. These sizes are computed on one triangle, not proved, and higher-order terms of fitting and pricing on the same data are not covered.
+(Script \texttt{studies/runs/article3-pattern-price.js}.)
+
 Hesselager and Witting (1988) model random delay probabilities within one accident year: the fluctuations always lower the
 credibility of the claims reported so far, and large ones make it negative (Neuhaus 2026, Section~7). Remark~\ref{rem:pattern} is the same source of
 uncertainty seen across cohorts: an error in the pattern that all cohorts share is a common shock in their noise.
@@ -747,9 +759,8 @@ uncertainty seen across cohorts: an error in the pattern that all cohorts share 
 Using less than all the data has an exact price, Theorem~\ref{thm:price}, for every compression. The practical points are three.
 \begin{enumerate}
   \item \emph{Do not drop the young years; enter each as its chain-ladder ultimate, with the noise of volume $w\,p$.} This loses nothing against all its cells.
-    On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ accident years costs $2.3$, $8.2$, $17.9$, $51\%$ of the level error against this rule,
-    and entering them with the noise of a mature year $14.9\%$. The qualifier: these prices assume no year effect. Where each company has its own year effect, a large company's
-    young year deserves nearly a mature year's weight, not $p$ of it: dropping it then costs more ($5$--$9\%$ for the latest year, largest third) and entering it as mature costs little ($0$--$3\%$); a small company's is closer to $p$ of it.
+    On the CAS workers' compensation triangle, dropping young years costs from $2.3\%$ (the latest year) to $51\%$ (the latest five) of the level error against this rule. The qualifier: these prices assume no year effect.
+    Where each company has its own year effect, a large company's young year deserves nearly a mature year's weight, not $p$ of it: dropping it then costs more and entering it as mature costs little; a small company's is closer to $p$ of it.
     A Bornhuetter--Ferguson ultimate used as data with the noise of a mature year is shrunk twice; with its exact variance, but no covariance with the level, it is shrunk twice only where the mature credibility factor exceeds $1/(3-p)$ and gets too much weight below.
   \item \emph{Check the noise model and the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.
     Under fixed correlation, uncorrelated cohorts or proportional volumes are also enough; under a common shock, with volume-weighted means, they are not. Where volume
@@ -762,7 +773,7 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
 \paragraph{What is not settled.}
 \begin{itemize}
   \item \emph{Fitted moments.} Every price here uses true moments on both sides. Whether the cell rule keeps its advantage
-    after fitting the cell covariance, and whether chain-ladder ultimates keep the volume rule $wp$ when the pattern is fitted on the very triangles being priced, is not covered (a pattern fitted outside them is, Section~\ref{sec:immature}). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests of this. How the noise depends on company size is the subject of article~8 (Andblom 2026c).
+    after fitting the cell covariance, and what fitting the development pattern on the very triangles being priced costs beyond first order, is not covered (Section~\ref{sec:immature} has the first order). Example~\ref{ex:hach} and the real triangle of Section~\ref{sec:immature} are illustrations at fitted moments, not tests of this. How the noise depends on company size is the subject of article~8 (Andblom 2026c).
   \item \emph{Necessity for one target.} Corollary~\ref{cor:free} is an equivalence for every target at once: its conditions are necessary as well as sufficient.
     For a single target they are not necessary in general (noise correlated across periods inside a cohort gives a counterexample), and Theorem~\ref{thm:price}(iii) is the exact test.
     Whether fewer than $J$ targets suffice under (M2) with three or more cohorts, or under (S), and the case of several fixed effects, are not settled.
