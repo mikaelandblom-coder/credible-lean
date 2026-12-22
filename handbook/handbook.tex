@@ -409,6 +409,23 @@ $\rho = \rho_{12}$.
   Under a shock with loadings $\lambda_j$ (shock variance $c$, constant volumes $W_j$, process noise $s_j^2$) the lower condition reads $\lambda_1(\lambda_2 - \lambda_1)c > s_1^2/W_1$: cohort~1 must be hit \emph{less} by the shock than cohort~2, by enough to beat its own noise. Equal loadings keep every $z_j$ in $(0, 1)$ (Finding~114).
 \end{caveat}
 
+\begin{result}[The own-data weight outside $[0, 1]$, any number of cohorts]\label{res:ownWeight}
+  Let $K \succ 0$ with $K_{jj} = \tau^2 + v_j$, $b$ any portfolio weights with $b_j \ne 1$,
+  $R = \sum_{i \ne j} b_i\hmu_i/(1 - b_j)$ the rest of the portfolio, $\varepsilon_j = \hmu_j - \mu_j$,
+  and $c_j = b_j + z_j(1 - b_j)$ the weight of the cohort's own data at the best $z_j$. Then
+  \[
+    c_j > 1 \iff \cov(\varepsilon_j, R) > v_j, \qquad
+    c_j < 0 \iff \cov(\varepsilon_j, R) > \mathbb E(R - \mu_j)^2 = \tau^2 + \Var R,
+  \]
+  and $z_j$ flips once more where $b_j$ passes $1$, since $1 - c_j = (1 - b_j)(1 - z_j)$.
+  \lean{Credibility.Core.one_lt_ownWeight_iff}
+  \lean{Credibility.Core.ownWeight_neg_iff}
+\end{result}
+\use Before clipping $z_j$, compare $\cov(\varepsilon_j, R)$ with $v_j$: it says whether a weight outside $[0, 1]$ belongs to the optimum (Finding~130).
+\begin{caveat}
+  A statement about the true $K$; on a fitted $\hat K$ it describes the fitted optimum only.
+\end{caveat}
+
 \begin{result}[When clipping is harmless]\label{res:clipZ}
   Let $g = \operatorname{Var}(\hmu_j - \hmu) > 0$ and $z^*$ the best factor. Clipping any $z$ to
   $[0, 1]$ never increases the error variance if and only if $z^* \in [0, 1]$. Clipping $z^*$
@@ -699,7 +716,10 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   The cohort means of the thesis lose nothing against all $J\cdot T$ cells when $\sigma_{it}/\sigma_{jt}$ is constant in $t$ for correlated pairs (proportional volumes, or $\rho_{ij} = 0$); otherwise price the loss above, and $\bar K \succ 0$ needs $\rho \succ 0$ (Finding 92).
   Under a common shock they are lossless iff $a_{jt}(C_{jj} + s_j^2/w_{jt})$ is flat in $t$ (and $a_{jt}$ flat if cohort $j$ shares a shock): proportional volumes are not enough (Finding 119).
   For any $\bar K \succ 0$, nothing is lost for \emph{every} cohort's level iff $\bar KA$ is constant over each cohort's periods; one target alone does not force it (Finding 120).
+  For one target the test is exact: the best predictor on the cohort means (weights $c^\ast$) loses nothing iff $\bar K(Ac^\ast)$ is constant over each cohort's periods.
 \end{caveat}
+\lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_iff}
+\lean{Credibility.Model.predMse_blupWeight_eq_cells_iff}
 \lean{Credibility.Core.blup_cells_eq_cohortAgg_mulVec_forall_iff}
 \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight_iff}
 \lean{Credibility.Shock.blup_cells_eq_cohortAgg_mulVec_blupWeight_iff}
@@ -1062,6 +1082,40 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   The rates want less damping than the table. Keep $V$ on the correlation scale at its normal-theory value: the exact covariance variance damps too much.
 \end{caveat}
 
+\begin{result}[When a fitted table beats the average]\label{res:tableWorth}
+  Cohort means $y$ with $\cov y = K = \Sigma + \tau^2 I$; any average $m = a^{\mathsf T}y$, $\sum a_j = 1$;
+  any working $\hat K \succ 0$, $\hat\tau^2 > 0$, both independent of $y$, with contrast matrix
+  $\hat P = \hat K^{-1} - \hat K^{-1}\bu\bu^{\mathsf T}\hat K^{-1}/\bu^{\mathsf T}\hat K^{-1}\bu$. The fit
+  $m\bu + \hat\tau^2\hat Py$, with error summed over the cohorts, has
+  \[
+    \mathrm{MSE}(\text{fit}) - \mathrm{MSE}(m) = \hat\tau^4\operatorname{tr}(\hat PK\hat P)
+      - 2\hat\tau^2\tau^2\operatorname{tr}\hat P,
+  \]
+  so it is no worse than the average if $\Var(c^{\mathsf T}y) \le 2(\tau^2/\hat\tau^2)\,c^{\mathsf T}\hat Kc$
+  for every contrast $c$ ($\sum c_j = 0$). For $\hat K = \theta\hat\Sigma + (1-\theta)D + \tau^2 I$
+  ($\tau^2$ and $D = \operatorname{diag}\Sigma$ known, $\hat\Sigma \succeq 0$ any estimate) it never loses
+  \begin{itemize}
+    \item for independent cohorts, any volumes, if $\theta \le 1/2$, and for $\theta > 1/2$ if every
+      $z_j \ge 1 - 1/(2\theta)$;
+    \item for equal variances and correlation $\rho$, if $\theta \le (1+\rho)/2$, and above that if
+      $z \ge 1 - 1/(2\theta - \rho)$. Below this border it can lose.
+  \end{itemize}
+  \lean{Credibility.Core.sumMse_contrastFit_sub}
+  \lean{Credibility.Core.sumMse_contrastFit_le}
+  \lean{Credibility.Core.sumMse_damped_indep_le_of_half}
+  \lean{Credibility.Core.sumMse_damped_indep_le}
+  \lean{Credibility.Core.sumMse_damped_equicorr_le_of_half}
+  \lean{Credibility.Core.sumMse_damped_equicorr_le}
+  \lean{Credibility.Core.lt_sumMse_damped_equicorr}
+\end{result}
+\use Damp at least halfway, or choose $\theta$ by leaving out one period at a time (by hand, normal data; Finding~132).
+\begin{caveat}
+  The best $\theta$ is not a function of $J/(T-1)$ and the size of the correlations, and with fewer than ten periods the variances need pooling too (Finding~132; by hand and numerical, not in Lean).
+\end{caveat}
+\begin{caveat}
+  A full estimated table ($n = T - 1$ degrees of freedom, normal data) makes the correction $n/(n-J)$ times too steep and its average $(J-1)/(n-J)$ dearer: never plug it in, and weight $\hat\tau^2$ by volume, never by the inverse of the estimated table (Finding~131; by hand, not in Lean).
+\end{caveat}
+
 \subsection*{What fitting costs}
 
 \begin{result}[Estimated weights: the bias, and what balance protects]\label{res:randomWeights}
@@ -1335,6 +1389,37 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   The cross term's sign is not guaranteed (Findings 39, 40). Treat $\gamma_L$ as a sensitivity.
 \end{caveat}
 \lean{Credibility.Cumulants.crossTerm_bs_pos_example}
+
+\begin{result}[The fitted rate against the portfolio average]\label{res:fitWorth}
+  Normal data, balanced, $J > 3$, $c = 1 + (J-1)/(J(T-1))$. Relative to $(1-z)\tau^2$, the exact price of
+  the fit with $\hat z = 1 - \hat v/S^2$ not truncated is
+  \[
+    \frac{J-1}{J-3}\cdot\frac{2c}{J}\cdot\frac{1-z}{z},
+  \]
+  $(J-1)/(J-3)$ times the first order of Result~\ref{res:bsPrice}; truncating $\hat\tau^2$ at $0$ only lowers it.
+  The untruncated fitted rate beats the portfolio average iff
+  \[
+    \tau^2/v > \sqrt{2c/(J-3)}, \qquad v = \sigma^2/(wT),
+  \]
+  and this suffices for the truncated one. Proved by hand, not in Lean (Findings~127, 128). Peixoto and
+  Harville (1986) have the exact price, truncated too (eq.~3.12), and compare the fit with the cohort's own
+  mean: it wins for every $z$ iff $J(T-1)(J-5) > 2(J-1)$.
+\end{result}
+\use With few cohorts and a small $z$ known from outside these data, quote the average. Do not put the unbiased $J-3$ correction into a truncated fit (6 cohorts, $z = 0.2$: it doubles the price).
+\begin{caveat}
+  One correlation or a common shock changes nothing only if the fit removes the shared part ($v$ is then the noise cohorts do not share). With unequal volumes the classical fit can lose well above the threshold.
+\end{caveat}
+
+\begin{result}[Always fit: one threshold for any noise covariance]\label{res:alwaysFit}
+  Normal data, noise covariance $\Sigma$ known or known up to scale, $h = \tau^2/\mathrm{sd}(\hat\tau^2)$. In the
+  limit of many cohorts with no dominating direction, the truncated fit beats the average iff $h > 0.84$
+  (untruncated: $h > 1$), for every cohort, volume and correlation. Switching to the average when an
+  estimated $h$ is small never dominates always fitting. By hand and numerical, not in Lean (Finding~129).
+\end{result}
+\use Always fit and truncate; do not test $\tau^2 = 0$ first. A 20\% test is nearly a tie; a 5\% test is costly: with $T = 5$ it wins only for $z$ below $0.22$, $0.19$, $0.12$ (6, 10, 30 cohorts) and is up to 27\%, 22\%, 14\% worse above (S206).
+\begin{caveat}
+  The limit is slow, and $\mathrm{sd}(\hat\tau^2)$ must be the true one, which skewed claims enlarge.
+\end{caveat}
 
 \begin{result}[The covariance of a fitted $K$ (Henderson III, MINQUE)]\label{res:hendersonCov}
   Let $K = \sum_\ell\theta_\ell V_\ell$ and fit $\hat\theta = H^{-1}(y^\top Q_ky)_k$ with symmetric forms
@@ -2114,6 +2199,8 @@ process noise that does shrink:
   \lean{Credibility.Shock.s2Hat_unbiasedMean}
   \lean{Credibility.Shock.tauHat_unbiasedMean}
   \lean{Credibility.Shock.KHat_unbiasedMean}
+  \lean{Credibility.Shock.errVar_unbiasedMean_of_const}
+  \lean{Credibility.Shock.pooledShock_unbiasedMean}
   \lean{Credibility.Shock.det_expo_neg}
   \lean{Credibility.Shock.Cells.bestZ_mse_optimal}
   \lean{Credibility.Shock.Cells.integral_KHat}
@@ -2127,6 +2214,7 @@ process noise that does shrink:
 \end{align*}
 \begin{caveat}
   Only volume that changes over time separates shock and process noise: at constant volume $s_j^2$ is unidentifiable, and with $T = 2$ the cohort's own residuals do not identify it.
+  At constant volume $\Sigma_{jj}$ itself is still identified, and $\hat\tau^2$, $\hat K$ take any unbiased $\hat\Sigma$, so $T \ge 2$ is enough; one common covariance $C_{ij} = c\,m_{ij}$ can be pooled over pairs.
 \end{caveat}
 \lean{Credibility.Shock.dSum_expo_one}
 \lean{Credibility.Shock.hSum_expo_one}
@@ -3185,9 +3273,10 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Unequal.Noise.relativity_detrend}
   \item[{22. The matrix blend need not beat separate blends.}] Frequency error 0.9768 against 0.9726 for separate blends; the matrix best predictor does beat them.
   \lean{Credibility.CoreVector.trace_linMse_blupW_le_separate}
-  \item[{23. A common shock does not shrink with volume.}] A fixed $\rho_{ij}$ with $\sigma_j^2/w_{jt}$ halves the shared covariance when volumes double; shock plus process noise does not, and needs varying volume to be identified.
+  \item[{23. A common shock does not shrink with volume.}] A fixed $\rho_{ij}$ with $\sigma_j^2/w_{jt}$ halves the shared covariance when volumes double; shock plus process noise does not, and needs varying volume to separate the two ($\Sigma_{jj}$ itself is identified without it).
   \lean{Credibility.Shock.K_posDef}
   \lean{Credibility.Shock.not_unbiased_s2_of_const}
+  \lean{Credibility.Shock.errVar_unbiasedMean_of_const}
   \item[{24. The season does not drop out, even with whole years.}] One cohort, two years of two months, twice the volume in the first: weights $\tfrac43$, $\tfrac23$, bias $(\beta_1 - \beta_2)/3$.
   \lean{Credibility.Season.blup_eq_iff}
   \lean{Credibility.Season.blup_ne_of_volume}
@@ -3511,6 +3600,20 @@ which has the details. The paper explains each where it belongs.
   \item[{125. Choosing between rules costs only the noise they disagree on.}] The rule that scores best on held-out data is at most $2\lVert P(X - m)\rVert$ worse, in root error, than the best one, $P$ the directions in which the rules differ: own noise, common shock and change. Balanced rules do not see a common shift (Result~\ref{res:choiceCost}).
   \lean{Credibility.ModelChoice.sqrt_wdist_le}
   \lean{Credibility.ModelChoice.integral_wdist_choice_le_periods}
+  \item[{126. ``Estimating can only cost'' is about the best rule on all the data the fit reads.}] For the best rule on cohort means with a fit on the cells, the cross term vanishes for independent cohorts, and for correlated ones only with the same periods and proportional volumes (under a shock: constant volumes); otherwise it is usually small, either sign (by hand; Result~\ref{res:plugIn}).
+  \lean{Credibility.Core.Target.plugIn_mse_of_normal}
+  \item[{127. The exact balanced price on normal data is $(J-1)/(J-3)$ times the first order.}] Truncating makes it smaller, so the first order can over- or understate the price of the fit in use (Result~\ref{res:fitWorth}; prior art Peixoto and Harville 1986). By hand, not in Lean.
+  \item[{128. When the fitted rate beats the portfolio average.}] Iff its squared distance to the best predictor is below the average's; balanced and untruncated, iff $\tau^2/v > \sqrt{2c/(J-3)}$ (Result~\ref{res:fitWorth}). The second part is by hand.
+  \lean{Credibility.Core.Target.plugIn_mse_of_normal}
+  \item[{129. One threshold for any noise covariance, and why not to test for it.}] The truncated fit beats the average iff $\tau^2 > 0.84\,\mathrm{sd}(\hat\tau^2)$ in the limit (Result~\ref{res:alwaysFit}); it need not hold for every cohort under skewed, correlated claims. By hand, not in Lean.
+  \item[{130. The own-data weight leaves $[0,1]$ by shared noise against own noise.}] Any number of cohorts and any weights with $b_j \ne 1$ (Result~\ref{res:ownWeight}); contains Finding~3 and the two-cohort case of Finding~114, and in Finding~118 the bound $Z < 1$ and the sign condition.
+  \lean{Credibility.Core.one_lt_ownWeight_iff}
+  \lean{Credibility.Core.ownWeight_neg_iff}
+  \item[{131. A whole estimated covariance table: the fitted rate overshoots, and more cohorts do not help.}] Slope $n/(n-J)$, average dearer by $(J-1)/(n-J)$; with many equal independent cohorts the fit loses to the average for small differences below $3.4$ periods per cohort (Result~\ref{res:tableWorth}). By hand and numerical, not in Lean.
+  \item[{132. A damped table is safe when no difference has more than twice the variance the table gives it.}] Halfway is safe for independent cohorts with known variances; the best damping needs the data, not a formula (Result~\ref{res:tableWorth}). The identity and the damping borders are proved; the few-periods case, the best $\theta$ and the leave-one-period-out rule are by hand.
+  \lean{Credibility.Core.sumMse_contrastFit_le}
+  \lean{Credibility.Core.sumMse_damped_indep_le_of_half}
+  \lean{Credibility.Core.lt_sumMse_damped_equicorr}
 \end{description}
 
 \end{document}
