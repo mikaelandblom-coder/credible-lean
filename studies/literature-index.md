@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-529 papers: 115 full text, 295 abstract only, 91 not read, 28 not stated; 120 in references.tex.
+532 papers: 117 full text, 296 abstract only, 91 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -80,6 +80,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bühlmann–Merz–Wüthrich et al. | 2006 | Final remark | §10bm | full text | yes |
 | Bühlmann & Gisler | 2014 | Bornhuetter-Ferguson reserving method with repricing | §10ax | abstract only | no |
 | Bühlmann & Moriconi | 2015 | Credibility claims reserving with stochastic diagonal effects | §10ao, §10bb, §10be, §10ci | full text | yes |
+| Campo & Antonio | 2022 | Insurance pricing with hierarchically structured data: an illustration with a workers' compensation insurance portfolio | §10cu | not read | no |
 | Campo & Antonio | 2024 | On clustering levels of a hierarchical categorical risk factor | §10x, §10ao | full text | no |
 | Cantet | 1997 | Effects of excluding a set of random effects on prediction error variance of breeding value | §3, §10cj | abstract only | no |
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
@@ -97,6 +98,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |
 | Cheung, Yam & Zhang | 2022 | Satisficing credibility for heterogeneous risks | §10ag | abstract only | yes |
 | Chou | 2001 | , discrete NEFs (power series with bounded parameter space, e.g. negative binomial): the same characterization under weaker regularity. | §10aq | abstract only | no |
+| Christiansen & Schinzinger | 2016 | A credibility approach for combining likelihoods of generalized linear models | §10cu | abstract only | no |
 | Chung & Kim | 1994 | A Study on Bayes and Empirical Bayes Estimates of Poisson Means under Asymmetric Loss Functions | §10bu | abstract only | no |
 | Chételat & Wells | 2013 | Improved multivariate normal mean estimation with unknown covariance when p is greater than n | §10cp | abstract only | no |
 | Clark | 2011 | Credibility for a tower of excess layers | §10af, §10bh, §10cm | full text | no |
@@ -367,9 +369,10 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Norberg | 1980 | Empirical Bayes credibility | §10ct | abstract only | no |
-| Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al | not read | no |
-| Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10bf | abstract only | yes |
-| Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al | not read | yes |
+| Ohlsson & Johansson | 2003 |  | §10cu | full text | no |
+| Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | no |
+| Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10cu, §10bf | abstract only | yes |
+| Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al, §10cu | not read | yes |
 | Ohlsson & Johansson | 2010 | Non-Life Insurance Pricing with Generalized Linear Models | §10ag | not read | no |
 | Ong | 1995 | Biometrical Journal | §10as | abstract only | no |
 | Ong & Wang | 2010 | The Bühlmann credibility models with dependent risk structure | §10ao | abstract only | no |

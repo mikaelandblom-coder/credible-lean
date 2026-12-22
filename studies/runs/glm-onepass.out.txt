@@ -1,0 +1,631 @@
+S214. 1000 replications per world; base: {"C":20,"n":5,"T":5,"z":0.5,"s":1,"tau2":0.25} (20 cells, a parameter each); z = credibility of a median entity with T = 5.
+
+=================== p = 1 ===================
+
+--- entities per cell × z
+
+n=2 z=0.2   (known-tariff MSE 0.2048)
+  MSE, known = 100: oracle 90.4  known 100.0  one 354.4  one-zc 354.9  iter 354.4  iter08 354.3  corr 355.5  corr-iter 373.2  glm 355.7  one* 343.3  iter* 346.2
+  paired (points): one−iter -0.1±0.1  one−corr -1.1±1.5  corr−corr-iter -17.7±2.5  iter−corr-iter -18.7±3.6  one−iter08 0.1±0.1  iter08−corr-iter -18.9±3.6  weights channel (one*−iter*) -2.9±1.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (11%), -0.031 | one 0.03 (92%), -0.243 | iter 0.02 (94%), -0.245 | corr 0.95 (28%), -0.070
+  balance Σw·price/Σw·true: known 1.016  one 1.002  one-zc 1.002  iter 1.002  iter08 1.002  corr 1.000  corr-iter 1.002  glm 1.002
+  volume-weighted MSE, known = 100: one 251  iter 251  iter08 251  corr 250  corr-iter 253  glm 252
+  replications with MSE above 10 × the known-tariff mean: one 13, iter 13, iter08 13, corr 15, corr-iter 20 of 1000
+  iter: rounds mean 3, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.2   (known-tariff MSE 0.1966)
+  MSE, known = 100: oracle 95.3  known 100.0  one 191.8  one-zc 191.6  iter 190.7  iter08 190.0  corr 183.9  corr-iter 184.2  glm 203.8  one* 179.1  iter* 178.2
+  paired (points): one−iter 1.1±0.2  one−corr 7.9±0.5  corr−corr-iter -0.3±0.4  iter−corr-iter 6.5±0.7  one−iter08 1.8±0.2  iter08−corr-iter 5.9±0.7  weights channel (one*−iter*) 1.0±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (3%), -0.013 | one 0.25 (36%), -0.176 | iter 0.22 (38%), -0.180 | corr 0.89 (7%), -0.046
+  balance Σw·price/Σw·true: known 1.008  one 1.001  one-zc 1.001  iter 1.001  iter08 1.001  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 172  iter 171  iter08 170  corr 163  corr-iter 161  glm 189
+  iter: rounds mean 17, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.2   (known-tariff MSE 0.1941)
+  MSE, known = 100: oracle 96.9  known 100.0  one 145.1  one-zc 144.8  iter 142.7  iter08 142.5  corr 141.6  corr-iter 140.1  glm 168.0  one* 138.6  iter* 136.8
+  paired (points): one−iter 2.3±0.2  one−corr 3.5±0.2  corr−corr-iter 1.5±0.2  iter−corr-iter 2.6±0.2  one−iter08 2.6±0.2  iter08−corr-iter 2.4±0.2  weights channel (one*−iter*) 1.7±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.011 | one 0.53 (6%), -0.101 | iter 0.53 (6%), -0.099 | corr 0.92 (1%), -0.030
+  balance Σw·price/Σw·true: known 1.002  one 1.001  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 138  iter 136  iter08 136  corr 133  corr-iter 132  glm 176
+  iter: rounds mean 29, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.2   (known-tariff MSE 0.1894)
+  MSE, known = 100: oracle 99.0  known 100.0  one 114.6  one-zc 114.5  iter 112.9  iter08 112.8  corr 114.0  corr-iter 112.5  glm 145.5  one* 113.1  iter* 111.5
+  paired (points): one−iter 1.7±0.1  one−corr 0.5±0.1  corr−corr-iter 1.5±0.1  iter−corr-iter 0.4±0.1  one−iter08 1.7±0.1  iter08−corr-iter 0.3±0.1  weights channel (one*−iter*) 1.5±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.003 | one 0.82 (0%), -0.035 | iter 0.84 (0%), -0.031 | corr 0.96 (0%), -0.012
+  balance Σw·price/Σw·true: known 1.002  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 112  iter 111  iter08 111  corr 112  corr-iter 110  glm 174
+  iter: rounds mean 32, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.2   (known-tariff MSE 0.2125)
+  MSE, known = 100: oracle 88.0  known 100.0  one 528.9  one-zc 529.1  iter 529.0  iter08 528.9  corr 539.9  corr-iter 568.4  glm 529.3  one* 522.2  iter* 525.6
+  paired (points): one−iter -0.1±0.0  one−corr -11.0±4.1  corr−corr-iter -28.5±8.7  iter−corr-iter -39.4±12.5  one−iter08 -0.0±0.0  iter08−corr-iter -39.5±12.5  weights channel (one*−iter*) -3.4±1.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.04 (17%), -0.031 | one 0.01 (98%), -0.247 | iter 0.00 (98%), -0.248 | corr 1.22 (30%), -0.051
+  balance Σw·price/Σw·true: known 1.010  one 0.997  one-zc 0.998  iter 0.998  iter08 0.998  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 294  iter 294  iter08 294  corr 296  corr-iter 300  glm 295
+  replications with MSE above 10 × the known-tariff mean: one 78, iter 78, iter08 78, corr 83, corr-iter 93 of 1000
+  iter: rounds mean 2, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=2 z=0.5   (known-tariff MSE 0.1283)
+  MSE, known = 100: oracle 95.2  known 100.0  one 218.9  one-zc 219.1  iter 217.8  iter08 216.1  corr 188.8  corr-iter 192.5  glm 239.1  one* 182.6  iter* 183.6
+  paired (points): one−iter 1.1±0.2  one−corr 30.1±1.1  corr−corr-iter -3.7±1.1  iter−corr-iter 25.4±1.8  one−iter08 2.9±0.2  iter08−corr-iter 23.6±1.8  weights channel (one*−iter*) -1.0±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.03 (0%), -0.018 | one 0.11 (49%), -0.409 | iter 0.10 (52%), -0.417 | corr 0.92 (4%), -0.093
+  balance Σw·price/Σw·true: known 1.006  one 1.000  one-zc 1.001  iter 1.001  iter08 1.001  corr 1.000  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 181  iter 181  iter08 179  corr 154  corr-iter 153  glm 208
+  replications with MSE above 10 × the known-tariff mean: corr-iter 1 of 1000
+  iter: rounds mean 22, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.5   (known-tariff MSE 0.1260)
+  MSE, known = 100: oracle 98.0  known 100.0  one 143.5  one-zc 143.3  iter 135.9  iter08 135.4  corr 134.2  corr-iter 131.2  glm 220.2  one* 132.1  iter* 129.4
+  paired (points): one−iter 7.6±0.3  one−corr 9.3±0.3  corr−corr-iter 3.0±0.3  iter−corr-iter 4.7±0.3  one−iter08 8.1±0.3  iter08−corr-iter 4.2±0.3  weights channel (one*−iter*) 2.7±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.012 | one 0.51 (0%), -0.158 | iter 0.55 (0%), -0.142 | corr 0.94 (0%), -0.040
+  balance Σw·price/Σw·true: known 1.001  one 0.999  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.998  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 132  iter 127  iter08 126  corr 124  corr-iter 121  glm 248
+  iter: rounds mean 85, needing over 500 3/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.5   (known-tariff MSE 0.1256)
+  MSE, known = 100: oracle 98.7  known 100.0  one 120.3  one-zc 120.1  iter 115.4  iter08 115.3  corr 117.3  corr-iter 114.3  glm 213.6  one* 116.2  iter* 113.4
+  paired (points): one−iter 4.9±0.2  one−corr 3.0±0.1  corr−corr-iter 3.0±0.2  iter−corr-iter 1.1±0.1  one−iter08 5.0±0.2  iter08−corr-iter 1.0±0.1  weights channel (one*−iter*) 2.8±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.008 | one 0.72 (0%), -0.080 | iter 0.77 (0%), -0.063 | corr 0.96 (0%), -0.023
+  balance Σw·price/Σw·true: known 1.002  one 0.999  one-zc 1.001  iter 1.001  iter08 1.001  corr 0.999  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 115  iter 112  iter08 111  corr 113  corr-iter 110  glm 276
+  iter: rounds mean 85, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.5   (known-tariff MSE 0.1244)
+  MSE, known = 100: oracle 99.5  known 100.0  one 107.0  one-zc 106.9  iter 104.9  iter08 104.9  corr 106.5  corr-iter 104.7  glm 208.4  one* 106.1  iter* 104.4
+  paired (points): one−iter 2.1±0.1  one−corr 0.5±0.0  corr−corr-iter 1.8±0.1  iter−corr-iter 0.2±0.0  one−iter08 2.1±0.1  iter08−corr-iter 0.2±0.0  weights channel (one*−iter*) 1.7±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.003 | one 0.89 (0%), -0.030 | iter 0.92 (0%), -0.021 | corr 0.98 (0%), -0.010
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 105  iter 104  iter08 104  corr 105  corr-iter 104  glm 309
+  iter: rounds mean 79, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.5   (known-tariff MSE 0.1295)
+  MSE, known = 100: oracle 94.0  known 100.0  one 262.2  one-zc 262.4  iter 262.1  iter08 261.4  corr 240.8  corr-iter 246.2  glm 270.5  one* 234.7  iter* 236.4
+  paired (points): one−iter 0.0±0.2  one−corr 21.4±1.2  corr−corr-iter -5.3±1.1  iter−corr-iter 16.0±1.9  one−iter08 0.8±0.2  iter08−corr-iter 15.3±1.9  weights channel (one*−iter*) -1.6±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.031 | one 0.05 (79%), -0.464 | iter 0.04 (80%), -0.470 | corr 1.01 (11%), -0.119
+  balance Σw·price/Σw·true: known 1.010  one 1.001  one-zc 1.002  iter 1.002  iter08 1.002  corr 1.001  corr-iter 1.002  glm 1.002
+  volume-weighted MSE, known = 100: one 196  iter 196  iter08 195  corr 173  corr-iter 174  glm 208
+  replications with MSE above 10 × the known-tariff mean: one 4, iter 4, iter08 4, corr 4, corr-iter 5 of 1000
+  iter: rounds mean 9, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=2 z=0.8   (known-tariff MSE 0.0641)
+  MSE, known = 100: oracle 96.4  known 100.0  one 173.0  one-zc 172.4  iter 157.7  iter08 155.2  corr 135.3  corr-iter 133.8  glm 307.9  one* 130.5  iter* 129.6
+  paired (points): one−iter 15.2±0.6  one−corr 37.6±1.0  corr−corr-iter 1.5±0.9  iter−corr-iter 23.9±1.3  one−iter08 17.8±0.6  iter08−corr-iter 21.4±1.2  weights channel (one*−iter*) 0.9±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.020 | one 0.26 (2%), -0.317 | iter 0.28 (2%), -0.299 | corr 0.93 (0%), -0.065
+  balance Σw·price/Σw·true: known 1.002  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 146  iter 138  iter08 135  corr 119  corr-iter 117  glm 325
+  iter: rounds mean 163, needing over 500 45/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.8   (known-tariff MSE 0.0612)
+  MSE, known = 100: oracle 98.4  known 100.0  one 125.8  one-zc 125.5  iter 113.8  iter08 113.5  corr 116.0  corr-iter 111.4  glm 398.3  one* 113.9  iter* 110.1
+  paired (points): one−iter 12.0±0.4  one−corr 9.8±0.3  corr−corr-iter 4.7±0.3  iter−corr-iter 2.5±0.2  one−iter08 12.3±0.4  iter08−corr-iter 2.2±0.2  weights channel (one*−iter*) 3.9±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.009 | one 0.61 (0%), -0.105 | iter 0.70 (0%), -0.075 | corr 0.96 (0%), -0.027
+  balance Σw·price/Σw·true: known 1.001  one 0.998  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.998  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 116  iter 109  iter08 109  corr 110  corr-iter 107  glm 562
+  iter: rounds mean 263, needing over 500 59/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.8   (known-tariff MSE 0.0608)
+  MSE, known = 100: oracle 98.9  known 100.0  one 112.2  one-zc 112.1  iter 106.4  iter08 106.3  corr 109.0  corr-iter 105.6  glm 419.4  one* 107.9  iter* 104.9
+  paired (points): one−iter 5.8±0.2  one−corr 3.2±0.1  corr−corr-iter 3.4±0.2  iter−corr-iter 0.8±0.1  one−iter08 5.9±0.2  iter08−corr-iter 0.7±0.1  weights channel (one*−iter*) 3.1±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.004 | one 0.77 (0%), -0.054 | iter 0.86 (0%), -0.034 | corr 0.98 (0%), -0.016
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 108  iter 104  iter08 104  corr 105  corr-iter 103  glm 676
+  iter: rounds mean 267, needing over 500 48/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.8   (known-tariff MSE 0.0603)
+  MSE, known = 100: oracle 99.7  known 100.0  one 104.0  one-zc 103.9  iter 101.9  iter08 101.9  corr 103.5  corr-iter 101.8  glm 422.4  one* 103.3  iter* 101.6
+  paired (points): one−iter 2.1±0.1  one−corr 0.5±0.0  corr−corr-iter 1.7±0.1  iter−corr-iter 0.1±0.0  one−iter08 2.1±0.1  iter08−corr-iter 0.1±0.0  weights channel (one*−iter*) 1.7±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.002 | one 0.91 (0%), -0.021 | iter 0.95 (0%), -0.012 | corr 0.99 (0%), -0.007
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 103  iter 101  iter08 101  corr 102  corr-iter 101  glm 777
+  iter: rounds mean 226, needing over 500 5/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.8   (known-tariff MSE 0.0622)
+  MSE, known = 100: oracle 95.5  known 100.0  one 196.9  one-zc 196.5  iter 190.4  iter08 187.3  corr 150.6  corr-iter 150.2  glm 268.4  one* 146.3  iter* 145.9
+  paired (points): one−iter 6.5±0.5  one−corr 46.3±1.5  corr−corr-iter 0.4±0.6  iter−corr-iter 40.2±1.7  one−iter08 9.5±0.6  iter08−corr-iter 37.1±1.6  weights channel (one*−iter*) 0.4±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.023 | one 0.14 (22%), -0.480 | iter 0.14 (23%), -0.482 | corr 0.96 (1%), -0.090
+  balance Σw·price/Σw·true: known 1.002  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 165  iter 162  iter08 159  corr 126  corr-iter 125  glm 267
+  iter: rounds mean 70, needing over 500 9/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- years
+
+T=2 n=2   (known-tariff MSE 0.1918)
+  MSE, known = 100: oracle 89.0  known 100.0  one 279.4  one-zc 279.6  iter 279.8  iter08 279.5  corr 271.4  corr-iter 280.9  glm 282.5  one* 261.7  iter* 263.3
+  paired (points): one−iter -0.4±0.2  one−corr 8.0±1.2  corr−corr-iter -9.5±1.7  iter−corr-iter -1.1±2.5  one−iter08 -0.1±0.2  iter08−corr-iter -1.4±2.5  weights channel (one*−iter*) -1.6±0.7
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (7%), -0.022 | one 0.04 (84%), -0.306 | iter 0.03 (85%), -0.310 | corr 0.87 (19%), -0.087
+  balance Σw·price/Σw·true: known 1.008  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 205  iter 205  iter08 205  corr 196  corr-iter 197  glm 210
+  replications with MSE above 10 × the known-tariff mean: one 8, iter 8, iter08 8, corr 9, corr-iter 12 of 1000
+  iter: rounds mean 6, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 1, corr-iter 0
+
+T=2 n=5   (known-tariff MSE 0.1761)
+  MSE, known = 100: oracle 94.7  known 100.0  one 167.0  one-zc 166.7  iter 164.9  iter08 164.2  corr 157.9  corr-iter 158.2  glm 191.2  one* 152.5  iter* 151.1
+  paired (points): one−iter 2.1±0.3  one−corr 9.1±0.5  corr−corr-iter -0.3±0.6  iter−corr-iter 6.7±0.7  one−iter08 2.8±0.4  iter08−corr-iter 6.0±0.7  weights channel (one*−iter*) 1.4±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (1%), -0.014 | one 0.35 (17%), -0.180 | iter 0.35 (18%), -0.179 | corr 0.91 (3%), -0.046
+  balance Σw·price/Σw·true: known 1.004  one 1.001  one-zc 1.001  iter 1.001  iter08 1.001  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 153  iter 152  iter08 151  corr 143  corr-iter 141  glm 189
+  iter: rounds mean 34, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=2 n=30   (known-tariff MSE 0.1699)
+  MSE, known = 100: oracle 99.0  known 100.0  one 111.3  one-zc 111.3  iter 109.3  iter08 109.2  corr 110.8  corr-iter 108.9  glm 157.7  one* 109.9  iter* 108.0
+  paired (points): one−iter 2.1±0.1  one−corr 0.6±0.0  corr−corr-iter 1.8±0.1  iter−corr-iter 0.3±0.0  one−iter08 2.1±0.1  iter08−corr-iter 0.3±0.0  weights channel (one*−iter*) 1.8±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.007 | one 0.84 (0%), -0.037 | iter 0.86 (0%), -0.031 | corr 0.95 (0%), -0.014
+  balance Σw·price/Σw·true: known 1.001  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 109  iter 108  iter08 108  corr 109  corr-iter 107  glm 202
+  iter: rounds mean 42, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=2   (known-tariff MSE 0.0952)
+  MSE, known = 100: oracle 96.5  known 100.0  one 186.0  one-zc 185.8  iter 178.8  iter08 176.1  corr 150.0  corr-iter 150.2  glm 245.2  one* 145.6  iter* 145.5
+  paired (points): one−iter 7.2±0.4  one−corr 36.0±1.0  corr−corr-iter -0.2±0.6  iter−corr-iter 28.6±1.3  one−iter08 9.9±0.4  iter08−corr-iter 25.9±1.2  weights channel (one*−iter*) 0.1±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.024 | one 0.20 (13%), -0.383 | iter 0.19 (15%), -0.383 | corr 0.95 (1%), -0.073
+  balance Σw·price/Σw·true: known 1.001  one 0.997  one-zc 0.998  iter 0.998  iter08 0.998  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 159  iter 156  iter08 154  corr 130  corr-iter 129  glm 236
+  iter: rounds mean 70, needing over 500 7/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=5   (known-tariff MSE 0.0915)
+  MSE, known = 100: oracle 98.2  known 100.0  one 130.7  one-zc 130.4  iter 120.7  iter08 120.3  corr 121.2  corr-iter 117.2  glm 273.5  one* 119.0  iter* 115.9
+  paired (points): one−iter 10.0±0.3  one−corr 9.5±0.3  corr−corr-iter 4.0±0.3  iter−corr-iter 3.5±0.2  one−iter08 10.4±0.4  iter08−corr-iter 3.1±0.2  weights channel (one*−iter*) 3.1±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.014 | one 0.57 (0%), -0.136 | iter 0.63 (0%), -0.110 | corr 0.93 (0%), -0.037
+  balance Σw·price/Σw·true: known 1.001  one 0.998  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 121  iter 115  iter08 114  corr 114  corr-iter 111  glm 343
+  iter: rounds mean 145, needing over 500 15/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=30   (known-tariff MSE 0.0894)
+  MSE, known = 100: oracle 99.6  known 100.0  one 105.4  one-zc 105.2  iter 103.1  iter08 103.1  corr 104.8  corr-iter 102.9  glm 284.4  one* 104.5  iter* 102.7
+  paired (points): one−iter 2.3±0.1  one−corr 0.5±0.0  corr−corr-iter 1.9±0.1  iter−corr-iter 0.2±0.0  one−iter08 2.3±0.1  iter08−corr-iter 0.1±0.0  weights channel (one*−iter*) 1.8±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.005 | one 0.89 (0%), -0.028 | iter 0.93 (0%), -0.018 | corr 0.97 (0%), -0.011
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 104  iter 102  iter08 102  corr 103  corr-iter 102  glm 470
+  iter: rounds mean 130, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- volume spread (lognormal log-sd s)
+
+s=0 n=2   (known-tariff MSE 0.1299)
+  MSE, known = 100: oracle 93.6  known 100.0  one 182.6  one-zc 182.6  iter 183.8  iter08 182.5  corr 157.7  corr-iter 157.7  glm 200.0  one* 153.7  iter* 153.7
+  paired (points): one−iter -1.2±0.1  one−corr 24.9±0.9  corr−corr-iter 0.0±0.0  iter−corr-iter 26.2±0.9  one−iter08 0.1±0.0  iter08−corr-iter 24.8±0.9  weights channel (one*−iter*) -0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (1%), -0.032 | one 0.10 (57%), -0.430 | iter 0.09 (59%), -0.438 | corr 0.80 (3%), -0.115
+  balance Σw·price/Σw·true: known 1.006  one 0.997  one-zc 0.997  iter 0.997  iter08 0.997  corr 0.997  corr-iter 0.997  glm 0.997
+  volume-weighted MSE, known = 100: one 182  iter 183  iter08 182  corr 157  corr-iter 157  glm 199
+  iter: rounds mean 7, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=0 n=5   (known-tariff MSE 0.1271)
+  MSE, known = 100: oracle 97.4  known 100.0  one 128.9  one-zc 128.9  iter 129.4  iter08 128.9  corr 124.5  corr-iter 124.5  glm 200.7  one* 122.7  iter* 122.7
+  paired (points): one−iter -0.4±0.0  one−corr 4.4±0.3  corr−corr-iter -0.0±0.0  iter−corr-iter 4.9±0.3  one−iter08 0.0±0.0  iter08−corr-iter 4.4±0.3  weights channel (one*−iter*) -0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.010 | one 0.57 (0%), -0.154 | iter 0.55 (0%), -0.160 | corr 0.91 (0%), -0.045
+  balance Σw·price/Σw·true: known 1.001  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 129  iter 129  iter08 129  corr 124  corr-iter 124  glm 201
+  iter: rounds mean 24, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=0 n=30   (known-tariff MSE 0.1238)
+  MSE, known = 100: oracle 99.5  known 100.0  one 104.3  one-zc 104.3  iter 104.3  iter08 104.3  corr 104.2  corr-iter 104.2  glm 203.6  one* 103.8  iter* 103.8
+  paired (points): one−iter -0.0±0.0  one−corr 0.1±0.0  corr−corr-iter 0.0±0.0  iter−corr-iter 0.1±0.0  one−iter08 0.0±0.0  iter08−corr-iter 0.1±0.0  weights channel (one*−iter*) 0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.002 | one 0.93 (0%), -0.021 | iter 0.93 (0%), -0.022 | corr 0.99 (0%), -0.007
+  balance Σw·price/Σw·true: known 1.000  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 104  iter 104  iter08 104  corr 104  corr-iter 104  glm 204
+  iter: rounds mean 29, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=2 n=2   (known-tariff MSE 0.1328)
+  MSE, known = 100: oracle 93.8  known 100.0  one 309.8  one-zc 310.3  iter 306.6  iter08 304.5  corr 284.2  corr-iter 297.2  glm 328.0  one* 276.3  iter* 279.3
+  paired (points): one−iter 3.2±0.4  one−corr 25.7±1.3  corr−corr-iter -13.0±2.7  iter−corr-iter 9.4±3.3  one−iter08 5.4±0.4  iter08−corr-iter 7.3±3.4  weights channel (one*−iter*) -3.0±1.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.032 | one 0.11 (37%), -0.372 | iter 0.12 (39%), -0.370 | corr 1.12 (3%), -0.069
+  balance Σw·price/Σw·true: known 1.003  one 0.999  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 175  iter 172  iter08 169  corr 143  corr-iter 143  glm 242
+  replications with MSE above 10 × the known-tariff mean: one 15, iter 15, iter08 15, corr 14, corr-iter 18 of 1000
+  iter: rounds mean 204, needing over 500 88/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=2 n=5   (known-tariff MSE 0.1276)
+  MSE, known = 100: oracle 96.7  known 100.0  one 169.0  one-zc 169.6  iter 144.7  iter08 143.4  corr 148.3  corr-iter 137.9  glm 244.5  one* 144.9  iter* 135.0
+  paired (points): one−iter 24.2±0.7  one−corr 20.7±0.5  corr−corr-iter 10.4±0.6  iter−corr-iter 6.8±0.5  one−iter08 25.6±0.7  iter08−corr-iter 5.5±0.5  weights channel (one*−iter*) 9.9±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.97 (0%), -0.020 | one 0.38 (0%), -0.175 | iter 0.55 (0%), -0.119 | corr 1.04 (0%), -0.030
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 143  iter 123  iter08 121  corr 120  corr-iter 115  glm 444
+  iter: rounds mean 832, needing over 500 433/1000; no convergence in 20000: iter 3, iter08 1, corr-iter 0
+
+s=2 n=30   (known-tariff MSE 0.1271)
+  MSE, known = 100: oracle 98.6  known 100.0  one 121.9  one-zc 121.9  iter 105.2  iter08 105.0  corr 117.1  corr-iter 104.3  glm 234.5  one* 116.2  iter* 103.6
+  paired (points): one−iter 16.7±0.5  one−corr 4.7±0.2  corr−corr-iter 12.8±0.4  iter−corr-iter 0.9±0.2  one−iter08 16.9±0.5  iter08−corr-iter 0.7±0.1  weights channel (one*−iter*) 12.5±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.008 | one 0.71 (0%), -0.066 | iter 0.92 (0%), -0.021 | corr 1.00 (0%), -0.014
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.998  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 114  iter 103  iter08 103  corr 108  corr-iter 102  glm 926
+  iter: rounds mean 794, needing over 500 294/500; no convergence in 20000: iter 1, iter08 0, corr-iter 0
+
+--- one dominant entity in cell 1 (volume ×50)
+
+dominant n=2   (known-tariff MSE 0.1325)
+  MSE, known = 100: oracle 90.6  known 100.0  one 208.3  one-zc 208.2  iter 206.6  iter08 202.8  corr 177.5  corr-iter 180.4  glm 228.5  one* 172.4  iter* 173.8
+  paired (points): one−iter 1.7±0.4  one−corr 30.8±1.1  corr−corr-iter -3.0±0.8  iter−corr-iter 26.2±1.6  one−iter08 5.5±0.4  iter08−corr-iter 22.4±1.6  weights channel (one*−iter*) -1.4±0.7
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.05 (0%), -0.051 | one 0.10 (40%), -0.412 | iter 0.12 (44%), -0.413 | corr 0.97 (3%), -0.081
+  balance Σw·price/Σw·true: known 1.001  one 0.999  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.999  corr-iter 1.000  glm 1.000
+  dominant entity, MSE known = 100: oracle 100  known 100  one 147  one-zc 148  iter 152  iter08 150  corr 104  corr-iter 104  glm 198  one* 103  iter* 103
+  volume-weighted MSE, known = 100: one 170  iter 170  iter08 167  corr 143  corr-iter 143  glm 201
+  iter: rounds mean 201, needing over 500 79/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+dominant n=5   (known-tariff MSE 0.1273)
+  MSE, known = 100: oracle 95.5  known 100.0  one 145.0  one-zc 144.8  iter 135.8  iter08 133.0  corr 131.4  corr-iter 127.8  glm 220.0  one* 128.8  iter* 125.3
+  paired (points): one−iter 9.2±0.5  one−corr 13.5±0.4  corr−corr-iter 3.7±0.3  iter−corr-iter 8.0±0.5  one−iter08 11.9±0.4  iter08−corr-iter 5.3±0.4  weights channel (one*−iter*) 3.6±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.029 | one 0.45 (0%), -0.183 | iter 0.57 (0%), -0.151 | corr 0.97 (0%), -0.038
+  balance Σw·price/Σw·true: known 1.002  one 0.999  one-zc 1.001  iter 1.001  iter08 1.001  corr 0.999  corr-iter 1.001  glm 1.001
+  dominant entity, MSE known = 100: oracle 99  known 100  one 105  one-zc 105  iter 106  iter08 106  corr 105  corr-iter 104  glm 365  one* 105  iter* 104
+  volume-weighted MSE, known = 100: one 133  iter 126  iter08 124  corr 121  corr-iter 119  glm 252
+  iter: rounds mean 413, needing over 500 163/1000; no convergence in 20000: iter 1, iter08 0, corr-iter 0
+
+dominant n=30   (known-tariff MSE 0.1242)
+  MSE, known = 100: oracle 99.1  known 100.0  one 107.7  one-zc 107.7  iter 104.8  iter08 104.6  corr 106.7  corr-iter 104.2  glm 211.3  one* 106.3  iter* 103.8
+  paired (points): one−iter 3.0±0.1  one−corr 1.0±0.1  corr−corr-iter 2.6±0.1  iter−corr-iter 0.6±0.1  one−iter08 3.1±0.1  iter08−corr-iter 0.5±0.1  weights channel (one*−iter*) 2.5±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.004 | one 0.86 (0%), -0.038 | iter 0.93 (0%), -0.021 | corr 0.99 (0%), -0.009
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.000  iter 1.000  iter08 1.000  corr 0.998  corr-iter 1.000  glm 1.000
+  dominant entity, MSE known = 100: oracle 101  known 100  one 100  one-zc 100  iter 100  iter08 101  corr 101  corr-iter 101  glm 1720  one* 101  iter* 101
+  volume-weighted MSE, known = 100: one 106  iter 104  iter08 103  corr 105  corr-iter 103  glm 318
+  iter: rounds mean 156, needing over 500 13/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- small τ² (0.05), z = 0.2
+
+tau2=0.05 n=2   (known-tariff MSE 0.0417)
+  MSE, known = 100: oracle 91.1  known 100.0  one 348.5  one-zc 348.5  iter 348.5  iter08 348.4  corr 344.8  corr-iter 352.5  glm 349.6  one* 336.0  iter* 335.7
+  paired (points): one−iter -0.1±0.1  one−corr 3.7±0.8  corr−corr-iter -7.7±1.5  iter−corr-iter -4.0±2.1  one−iter08 0.1±0.1  iter08−corr-iter -4.1±2.1  weights channel (one*−iter*) 0.3±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.04 (9%), -0.021 | one 0.03 (92%), -0.242 | iter 0.02 (93%), -0.244 | corr 1.13 (26%), -0.044
+  balance Σw·price/Σw·true: known 1.005  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 251  iter 251  iter08 251  corr 247  corr-iter 248  glm 253
+  replications with MSE above 10 × the known-tariff mean: one 9, iter 9, iter08 9, corr 10, corr-iter 11 of 1000
+  iter: rounds mean 3, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+tau2=0.05 n=5   (known-tariff MSE 0.0393)
+  MSE, known = 100: oracle 96.2  known 100.0  one 192.3  one-zc 192.2  iter 190.8  iter08 190.2  corr 184.8  corr-iter 183.7  glm 204.6  one* 179.9  iter* 177.3
+  paired (points): one−iter 1.5±0.2  one−corr 7.5±0.4  corr−corr-iter 1.1±0.3  iter−corr-iter 7.1±0.5  one−iter08 2.1±0.2  iter08−corr-iter 6.5±0.5  weights channel (one*−iter*) 2.6±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (1%), -0.011 | one 0.30 (33%), -0.161 | iter 0.29 (35%), -0.164 | corr 0.98 (5%), -0.026
+  balance Σw·price/Σw·true: known 1.001  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 172  iter 172  iter08 171  corr 163  corr-iter 162  glm 190
+  iter: rounds mean 17, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+tau2=0.05 n=30   (known-tariff MSE 0.0379)
+  MSE, known = 100: oracle 99.3  known 100.0  one 113.9  one-zc 113.9  iter 112.3  iter08 112.3  corr 113.5  corr-iter 112.1  glm 145.6  one* 112.8  iter* 111.3
+  paired (points): one−iter 1.6±0.1  one−corr 0.4±0.0  corr−corr-iter 1.4±0.1  iter−corr-iter 0.2±0.0  one−iter08 1.6±0.1  iter08−corr-iter 0.2±0.0  weights channel (one*−iter*) 1.5±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.001 | one 0.86 (0%), -0.026 | iter 0.88 (0%), -0.023 | corr 1.01 (0%), -0.002
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 0.999  iter 0.999  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 112  iter 111  iter08 110  corr 111  corr-iter 110  glm 175
+  iter: rounds mean 30, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- two additive factors, 5 × 4 cells, 8 parameters
+
+5x4 n=1   (known-tariff MSE 0.1323)
+  MSE, known = 100: oracle 92.3  known 100.0  one 189.2  one-zc 188.6  iter 184.5  iter08 181.0  corr 166.5  corr-iter 166.6  glm 226.9  one* 157.0  iter* 152.7
+  paired (points): one−iter 4.6±0.9  one−corr 22.7±1.3  corr−corr-iter -0.1±1.3  iter−corr-iter 18.0±1.9  one−iter08 8.2±1.0  iter08−corr-iter 14.4±1.7  weights channel (one*−iter*) 4.3±1.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (2%), -0.043 | one 0.24 (35%), -0.334 | iter 0.23 (39%), -0.342 | corr 1.03 (8%), -0.096
+  balance Σw·price/Σw·true: known 1.007  one 0.998  one-zc 0.998  iter 0.998  iter08 0.998  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 158  iter 157  iter08 153  corr 141  corr-iter 140  glm 197
+  replications with MSE above 10 × the known-tariff mean: one 2, iter 2, iter08 2, corr 2, corr-iter 2 of 1000
+  iter: rounds mean 39, needing over 500 6/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+5x4 n=2   (known-tariff MSE 0.1296)
+  MSE, known = 100: oracle 94.3  known 100.0  one 143.0  one-zc 142.1  iter 135.6  iter08 134.3  corr 133.4  corr-iter 129.7  glm 216.1  one* 127.9  iter* 123.4
+  paired (points): one−iter 7.4±0.6  one−corr 9.6±0.4  corr−corr-iter 3.7±0.6  iter−corr-iter 5.9±0.6  one−iter08 8.7±0.6  iter08−corr-iter 4.6±0.5  weights channel (one*−iter*) 4.5±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.027 | one 0.53 (3%), -0.172 | iter 0.55 (4%), -0.164 | corr 0.96 (1%), -0.056
+  balance Σw·price/Σw·true: known 1.003  one 0.997  one-zc 0.998  iter 0.998  iter08 0.998  corr 0.996  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 132  iter 127  iter08 126  corr 123  corr-iter 120  glm 236
+  iter: rounds mean 64, needing over 500 2/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+5x4 n=5   (known-tariff MSE 0.1255)
+  MSE, known = 100: oracle 97.4  known 100.0  one 115.6  one-zc 115.4  iter 111.0  iter08 110.8  corr 113.3  corr-iter 109.7  glm 211.0  one* 111.0  iter* 107.5
+  paired (points): one−iter 4.5±0.3  one−corr 2.3±0.1  corr−corr-iter 3.6±0.2  iter−corr-iter 1.3±0.1  one−iter08 4.8±0.3  iter08−corr-iter 1.1±0.1  weights channel (one*−iter*) 3.5±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.013 | one 0.77 (0%), -0.070 | iter 0.82 (0%), -0.058 | corr 0.97 (0%), -0.026
+  balance Σw·price/Σw·true: known 1.001  one 0.997  one-zc 0.998  iter 0.998  iter08 0.998  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 112  iter 109  iter08 108  corr 110  corr-iter 107  glm 283
+  iter: rounds mean 73, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+=================== p = 1.5 ===================
+
+--- entities per cell × z
+
+n=2 z=0.2   (known-tariff MSE 0.2173)
+  MSE, known = 100: oracle 88.3  known 100.0  one 322.1  one-zc 322.5  iter 321.9  iter08 322.3  corr 322.9  corr-iter 335.9  glm 322.7  one* 310.5  iter* 311.5
+  paired (points): one−iter 0.1±0.1  one−corr -0.8±1.4  corr−corr-iter -13.0±3.3  iter−corr-iter -13.9±4.5  one−iter08 -0.2±0.1  iter08−corr-iter -13.6±4.4  weights channel (one*−iter*) -0.9±0.8
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.03 (12%), -0.027 | one 0.02 (95%), -0.240 | iter 0.01 (96%), -0.241 | corr 0.82 (30%), -0.068
+  balance Σw·price/Σw·true: known 1.009  one 0.995  one-zc 0.995  iter 0.994  iter08 0.995  corr 0.994  corr-iter 0.995  glm 0.995
+  volume-weighted MSE, known = 100: one 225  iter 225  iter08 225  corr 222  corr-iter 224  glm 226
+  replications with MSE above 10 × the known-tariff mean: one 16, iter 16, iter08 16, corr 16, corr-iter 21 of 1000
+  iter: rounds mean 2, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.2   (known-tariff MSE 0.2034)
+  MSE, known = 100: oracle 92.3  known 100.0  one 183.0  one-zc 183.3  iter 177.8  iter08 180.2  corr 174.8  corr-iter 175.0  glm 192.7  one* 168.6  iter* 167.2
+  paired (points): one−iter 5.2±0.4  one−corr 8.2±0.5  corr−corr-iter -0.2±0.5  iter−corr-iter 2.8±1.0  one−iter08 2.7±0.3  iter08−corr-iter 5.2±0.8  weights channel (one*−iter*) 1.4±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.04 (4%), -0.014 | one 0.22 (43%), -0.180 | iter 0.36 (46%), -0.168 | corr 0.85 (7%), -0.047
+  balance Σw·price/Σw·true: known 1.007  one 1.001  one-zc 1.002  iter 0.984  iter08 1.001  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 162  iter 159  iter08 160  corr 152  corr-iter 151  glm 176
+  iter: rounds mean 30, needing over 500 2/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.2   (known-tariff MSE 0.1988)
+  MSE, known = 100: oracle 95.7  known 100.0  one 141.6  one-zc 141.6  iter 135.8  iter08 138.3  corr 137.2  corr-iter 135.0  glm 161.8  one* 133.3  iter* 130.7
+  paired (points): one−iter 5.8±0.4  one−corr 4.4±0.2  corr−corr-iter 2.2±0.2  iter−corr-iter 0.8±0.3  one−iter08 3.3±0.3  iter08−corr-iter 3.3±0.3  weights channel (one*−iter*) 2.6±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (1%), -0.009 | one 0.49 (8%), -0.106 | iter 0.74 (9%), -0.086 | corr 0.88 (1%), -0.031
+  balance Σw·price/Σw·true: known 1.004  one 1.003  one-zc 1.004  iter 0.965  iter08 1.003  corr 1.002  corr-iter 1.002  glm 1.002
+  volume-weighted MSE, known = 100: one 134  iter 130  iter08 132  corr 128  corr-iter 126  glm 169
+  iter: rounds mean 33, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.2   (known-tariff MSE 0.1909)
+  MSE, known = 100: oracle 98.6  known 100.0  one 114.0  one-zc 113.9  iter 113.0  iter08 112.1  corr 113.2  corr-iter 111.7  glm 143.3  one* 111.8  iter* 110.3
+  paired (points): one−iter 0.9±0.2  one−corr 0.7±0.1  corr−corr-iter 1.5±0.1  iter−corr-iter 1.4±0.2  one−iter08 1.8±0.1  iter08−corr-iter 0.4±0.1  weights channel (one*−iter*) 1.5±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.004 | one 0.79 (0%), -0.040 | iter 1.11 (0%), -0.022 | corr 0.94 (0%), -0.015
+  balance Σw·price/Σw·true: known 1.002  one 1.002  one-zc 1.003  iter 0.947  iter08 1.003  corr 1.002  corr-iter 1.002  glm 1.002
+  volume-weighted MSE, known = 100: one 112  iter 111  iter08 110  corr 111  corr-iter 109  glm 171
+  iter: rounds mean 34, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.2   (known-tariff MSE 0.2258)
+  MSE, known = 100: oracle 84.7  known 100.0  one 454.4  one-zc 455.3  iter 454.4  iter08 454.9  corr 475.4  corr-iter 500.2  glm 454.4  one* 446.9  iter* 448.6
+  paired (points): one−iter 0.0±0.1  one−corr -21.0±7.3  corr−corr-iter -24.8±7.8  iter−corr-iter -45.8±14.7  one−iter08 -0.5±0.2  iter08−corr-iter -45.3±14.5  weights channel (one*−iter*) -1.7±1.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.05 (16%), -0.026 | one 0.01 (98%), -0.244 | iter 0.01 (98%), -0.245 | corr 1.14 (33%), -0.041
+  balance Σw·price/Σw·true: known 1.016  one 0.998  one-zc 0.999  iter 0.998  iter08 0.998  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 259  iter 260  iter08 260  corr 264  corr-iter 268  glm 260
+  replications with MSE above 10 × the known-tariff mean: one 57, iter 57, iter08 58, corr 66, corr-iter 71 of 1000
+  iter: rounds mean 1, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=2 z=0.5   (known-tariff MSE 0.1347)
+  MSE, known = 100: oracle 94.3  known 100.0  one 204.7  one-zc 205.1  iter 201.4  iter08 201.7  corr 174.0  corr-iter 175.2  glm 219.3  one* 168.0  iter* 167.8
+  paired (points): one−iter 3.2±0.3  one−corr 30.7±1.0  corr−corr-iter -1.3±0.7  iter−corr-iter 26.2±1.5  one−iter08 2.9±0.3  iter08−corr-iter 26.5±1.5  weights channel (one*−iter*) 0.2±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.026 | one 0.09 (54%), -0.418 | iter 0.11 (57%), -0.417 | corr 0.89 (4%), -0.080
+  balance Σw·price/Σw·true: known 1.002  one 0.997  one-zc 0.998  iter 0.992  iter08 0.998  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 172  iter 170  iter08 170  corr 142  corr-iter 142  glm 191
+  iter: rounds mean 21, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.5   (known-tariff MSE 0.1270)
+  MSE, known = 100: oracle 97.0  known 100.0  one 140.7  one-zc 140.8  iter 129.0  iter08 131.3  corr 130.0  corr-iter 126.4  glm 215.8  one* 127.2  iter* 123.6
+  paired (points): one−iter 11.7±0.4  one−corr 10.7±0.3  corr−corr-iter 3.6±0.3  iter−corr-iter 2.6±0.4  one−iter08 9.4±0.4  iter08−corr-iter 4.9±0.4  weights channel (one*−iter*) 3.5±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.02 (0%), -0.005 | one 0.52 (0%), -0.154 | iter 0.77 (1%), -0.109 | corr 0.96 (0%), -0.028
+  balance Σw·price/Σw·true: known 1.002  one 0.999  one-zc 1.002  iter 0.975  iter08 1.000  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 130  iter 121  iter08 123  corr 120  corr-iter 118  glm 246
+  iter: rounds mean 88, needing over 500 4/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.5   (known-tariff MSE 0.1267)
+  MSE, known = 100: oracle 98.5  known 100.0  one 119.6  one-zc 119.6  iter 113.7  iter08 114.1  corr 116.0  corr-iter 112.4  glm 211.5  one* 114.5  iter* 111.2
+  paired (points): one−iter 5.9±0.2  one−corr 3.6±0.1  corr−corr-iter 3.6±0.2  iter−corr-iter 1.3±0.2  one−iter08 5.5±0.2  iter08−corr-iter 1.7±0.1  weights channel (one*−iter*) 3.3±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.004 | one 0.71 (0%), -0.081 | iter 1.06 (0%), -0.041 | corr 0.96 (0%), -0.020
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.000  iter 0.970  iter08 0.999  corr 0.997  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 114  iter 110  iter08 110  corr 111  corr-iter 109  glm 278
+  iter: rounds mean 88, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.5   (known-tariff MSE 0.1248)
+  MSE, known = 100: oracle 99.3  known 100.0  one 106.3  one-zc 106.3  iter 106.3  iter08 104.5  corr 105.9  corr-iter 104.1  glm 207.3  one* 105.3  iter* 103.5
+  paired (points): one−iter 0.0±0.2  one−corr 0.5±0.0  corr−corr-iter 1.8±0.1  iter−corr-iter 2.3±0.2  one−iter08 1.9±0.1  iter08−corr-iter 0.4±0.1  weights channel (one*−iter*) 1.8±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.02 (0%), 0.000 | one 0.89 (0%), -0.028 | iter 1.28 (0%), -0.002 | corr 0.99 (0%), -0.008
+  balance Σw·price/Σw·true: known 1.001  one 1.000  one-zc 1.002  iter 0.970  iter08 1.002  corr 1.000  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 105  iter 104  iter08 103  corr 104  corr-iter 103  glm 312
+  iter: rounds mean 78, needing over 500 1/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.5   (known-tariff MSE 0.1335)
+  MSE, known = 100: oracle 93.0  known 100.0  one 235.9  one-zc 236.4  iter 235.3  iter08 235.0  corr 212.2  corr-iter 214.0  glm 240.9  one* 206.2  iter* 205.3
+  paired (points): one−iter 0.6±0.2  one−corr 23.7±1.1  corr−corr-iter -1.8±0.6  iter−corr-iter 21.2±1.5  one−iter08 0.8±0.2  iter08−corr-iter 21.0±1.5  weights channel (one*−iter*) 0.9±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (1%), -0.031 | one 0.04 (80%), -0.471 | iter 0.05 (83%), -0.471 | corr 0.94 (11%), -0.100
+  balance Σw·price/Σw·true: known 1.005  one 0.998  one-zc 0.999  iter 0.997  iter08 0.999  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 182  iter 181  iter08 181  corr 158  corr-iter 158  glm 189
+  replications with MSE above 10 × the known-tariff mean: one 6, iter 6, iter08 6, corr 6, corr-iter 6 of 1000
+  iter: rounds mean 11, needing over 500 4/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=2 z=0.8   (known-tariff MSE 0.0603)
+  MSE, known = 100: oracle 96.7  known 100.0  one 171.6  one-zc 172.0  iter 149.2  iter08 151.3  corr 129.6  corr-iter 127.2  glm 316.8  one* 125.6  iter* 124.2
+  paired (points): one−iter 22.4±0.8  one−corr 42.0±1.1  corr−corr-iter 2.4±0.5  iter−corr-iter 22.0±1.2  one−iter08 20.3±0.7  iter08−corr-iter 24.1±1.1  weights channel (one*−iter*) 1.4±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.017 | one 0.28 (1%), -0.296 | iter 0.42 (1%), -0.248 | corr 1.02 (0%), -0.036
+  balance Σw·price/Σw·true: known 1.001  one 0.999  one-zc 1.002  iter 0.991  iter08 1.001  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 145  iter 132  iter08 133  corr 116  corr-iter 115  glm 336
+  iter: rounds mean 200, needing over 500 57/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=5 z=0.8   (known-tariff MSE 0.0610)
+  MSE, known = 100: oracle 98.4  known 100.0  one 126.0  one-zc 126.1  iter 112.8  iter08 114.2  corr 114.9  corr-iter 110.2  glm 401.4  one* 112.7  iter* 108.9
+  paired (points): one−iter 13.2±0.5  one−corr 11.0±0.3  corr−corr-iter 4.7±0.3  iter−corr-iter 2.5±0.3  one−iter08 11.8±0.4  iter08−corr-iter 4.0±0.3  weights channel (one*−iter*) 3.9±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.010 | one 0.62 (0%), -0.101 | iter 0.96 (0%), -0.052 | corr 0.98 (0%), -0.020
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.001  iter 0.988  iter08 1.000  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 116  iter 108  iter08 109  corr 108  corr-iter 106  glm 560
+  iter: rounds mean 250, needing over 500 49/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=10 z=0.8   (known-tariff MSE 0.0595)
+  MSE, known = 100: oracle 99.2  known 100.0  one 111.5  one-zc 111.4  iter 106.3  iter08 106.2  corr 108.1  corr-iter 104.9  glm 426.1  one* 107.1  iter* 104.3
+  paired (points): one−iter 5.2±0.2  one−corr 3.4±0.1  corr−corr-iter 3.2±0.1  iter−corr-iter 1.3±0.1  one−iter08 5.2±0.2  iter08−corr-iter 1.3±0.1  weights channel (one*−iter*) 2.8±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.004 | one 0.78 (0%), -0.052 | iter 1.18 (0%), -0.016 | corr 0.99 (0%), -0.013
+  balance Σw·price/Σw·true: known 1.001  one 1.000  one-zc 1.002  iter 0.989  iter08 1.001  corr 1.000  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 107  iter 104  iter08 104  corr 105  corr-iter 103  glm 701
+  iter: rounds mean 245, needing over 500 24/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=30 z=0.8   (known-tariff MSE 0.0596)
+  MSE, known = 100: oracle 99.7  known 100.0  one 103.7  one-zc 103.6  iter 103.3  iter08 102.0  corr 103.2  corr-iter 101.7  glm 428.9  one* 102.9  iter* 101.4
+  paired (points): one−iter 0.4±0.1  one−corr 0.5±0.0  corr−corr-iter 1.5±0.1  iter−corr-iter 1.6±0.1  one−iter08 1.7±0.1  iter08−corr-iter 0.3±0.0  weights channel (one*−iter*) 1.4±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.001 | one 0.91 (0%), -0.019 | iter 1.31 (0%), 0.001 | corr 0.99 (0%), -0.005
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 1.000  iter 0.988  iter08 1.000  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 102  iter 102  iter08 101  corr 102  corr-iter 101  glm 808
+  iter: rounds mean 208, needing over 500 2/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+n=1 and 2 alternating, z=0.8   (known-tariff MSE 0.0599)
+  MSE, known = 100: oracle 95.9  known 100.0  one 196.7  one-zc 196.9  iter 186.0  iter08 185.2  corr 148.1  corr-iter 147.0  glm 270.7  one* 144.1  iter* 142.5
+  paired (points): one−iter 10.7±0.6  one−corr 48.7±1.5  corr−corr-iter 1.1±0.5  iter−corr-iter 39.1±1.7  one−iter08 11.5±0.6  iter08−corr-iter 38.3±1.6  weights channel (one*−iter*) 1.5±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.023 | one 0.15 (20%), -0.460 | iter 0.22 (22%), -0.435 | corr 1.02 (1%), -0.059
+  balance Σw·price/Σw·true: known 1.004  one 1.001  one-zc 1.003  iter 0.997  iter08 1.002  corr 1.002  corr-iter 1.002  glm 1.002
+  volume-weighted MSE, known = 100: one 161  iter 154  iter08 153  corr 122  corr-iter 121  glm 266
+  replications with MSE above 10 × the known-tariff mean: one 2, iter 2, iter08 2, corr 2, corr-iter 2 of 1000
+  iter: rounds mean 92, needing over 500 24/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- years
+
+T=2 n=2   (known-tariff MSE 0.1918)
+  MSE, known = 100: oracle 87.3  known 100.0  one 252.8  one-zc 253.3  iter 252.2  iter08 253.0  corr 245.6  corr-iter 252.4  glm 255.1  one* 235.7  iter* 236.4
+  paired (points): one−iter 0.7±0.2  one−corr 7.2±1.2  corr−corr-iter -6.8±1.2  iter−corr-iter -0.2±2.2  one−iter08 -0.2±0.2  iter08−corr-iter 0.7±2.2  weights channel (one*−iter*) -0.7±0.7
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (8%), -0.020 | one 0.04 (86%), -0.302 | iter 0.04 (88%), -0.302 | corr 0.87 (20%), -0.076
+  balance Σw·price/Σw·true: known 1.008  one 0.996  one-zc 0.997  iter 0.994  iter08 0.997  corr 0.995  corr-iter 0.997  glm 0.997
+  volume-weighted MSE, known = 100: one 188  iter 188  iter08 188  corr 179  corr-iter 180  glm 191
+  replications with MSE above 10 × the known-tariff mean: one 5, iter 5, iter08 5, corr 5, corr-iter 7 of 1000
+  iter: rounds mean 8, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=2 n=5   (known-tariff MSE 0.1806)
+  MSE, known = 100: oracle 92.6  known 100.0  one 165.5  one-zc 165.6  iter 159.1  iter08 161.5  corr 154.6  corr-iter 153.0  glm 185.3  one* 147.5  iter* 144.4
+  paired (points): one−iter 6.4±0.4  one−corr 10.9±0.5  corr−corr-iter 1.6±0.5  iter−corr-iter 6.1±0.9  one−iter08 4.0±0.4  iter08−corr-iter 8.5±0.8  weights channel (one*−iter*) 3.1±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (1%), -0.013 | one 0.31 (24%), -0.192 | iter 0.49 (26%), -0.170 | corr 0.84 (4%), -0.052
+  balance Σw·price/Σw·true: known 1.005  one 1.001  one-zc 1.002  iter 0.979  iter08 1.001  corr 1.001  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 150  iter 145  iter08 146  corr 136  corr-iter 134  glm 180
+  iter: rounds mean 40, needing over 500 1/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=2 n=30   (known-tariff MSE 0.1711)
+  MSE, known = 100: oracle 98.7  known 100.0  one 110.4  one-zc 110.3  iter 109.7  iter08 108.4  corr 109.8  corr-iter 108.0  glm 155.4  one* 108.4  iter* 106.7
+  paired (points): one−iter 0.6±0.2  one−corr 0.6±0.1  corr−corr-iter 1.8±0.1  iter−corr-iter 1.8±0.1  one−iter08 2.0±0.1  iter08−corr-iter 0.4±0.1  weights channel (one*−iter*) 1.8±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.003 | one 0.84 (0%), -0.036 | iter 1.18 (0%), -0.014 | corr 0.96 (0%), -0.013
+  balance Σw·price/Σw·true: known 1.001  one 1.000  one-zc 1.001  iter 0.953  iter08 1.001  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 108  iter 108  iter08 107  corr 108  corr-iter 106  glm 199
+  iter: rounds mean 44, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=2   (known-tariff MSE 0.0937)
+  MSE, known = 100: oracle 95.8  known 100.0  one 186.6  one-zc 187.0  iter 175.3  iter08 176.1  corr 148.8  corr-iter 148.4  glm 242.7  one* 144.0  iter* 143.0
+  paired (points): one−iter 11.3±0.6  one−corr 37.8±1.1  corr−corr-iter 0.4±0.7  iter−corr-iter 26.9±1.5  one−iter08 10.5±0.5  iter08−corr-iter 27.7±1.5  weights channel (one*−iter*) 0.9±0.6
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.019 | one 0.20 (16%), -0.382 | iter 0.29 (17%), -0.359 | corr 0.98 (0%), -0.054
+  balance Σw·price/Σw·true: known 1.002  one 0.998  one-zc 1.000  iter 0.989  iter08 0.999  corr 0.998  corr-iter 0.998  glm 0.998
+  volume-weighted MSE, known = 100: one 158  iter 151  iter08 151  corr 127  corr-iter 126  glm 235
+  iter: rounds mean 90, needing over 500 17/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=5   (known-tariff MSE 0.0908)
+  MSE, known = 100: oracle 97.9  known 100.0  one 130.5  one-zc 130.5  iter 117.9  iter08 119.8  corr 120.3  corr-iter 116.1  glm 278.5  one* 118.1  iter* 114.3
+  paired (points): one−iter 12.6±0.4  one−corr 10.2±0.3  corr−corr-iter 4.2±0.3  iter−corr-iter 1.8±0.3  one−iter08 10.7±0.4  iter08−corr-iter 3.6±0.3  weights channel (one*−iter*) 3.8±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.02 (0%), -0.006 | one 0.58 (0%), -0.127 | iter 0.90 (0%), -0.074 | corr 0.98 (0%), -0.024
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.001  iter 0.981  iter08 1.000  corr 0.998  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 120  iter 112  iter08 113  corr 113  corr-iter 110  glm 353
+  iter: rounds mean 147, needing over 500 12/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+T=10 n=30   (known-tariff MSE 0.0895)
+  MSE, known = 100: oracle 99.7  known 100.0  one 104.9  one-zc 104.9  iter 104.7  iter08 103.2  corr 104.4  corr-iter 102.7  glm 285.1  one* 104.0  iter* 102.4
+  paired (points): one−iter 0.2±0.1  one−corr 0.5±0.0  corr−corr-iter 1.7±0.1  iter−corr-iter 2.0±0.1  one−iter08 1.8±0.1  iter08−corr-iter 0.5±0.0  weights channel (one*−iter*) 1.6±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.002 | one 0.91 (0%), -0.024 | iter 1.28 (0%), -0.001 | corr 0.99 (0%), -0.007
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 1.000  iter 0.980  iter08 1.001  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 103  iter 103  iter08 102  corr 103  corr-iter 102  glm 482
+  iter: rounds mean 123, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- volume spread (lognormal log-sd s)
+
+s=0 n=2   (known-tariff MSE 0.1336)
+  MSE, known = 100: oracle 92.1  known 100.0  one 174.9  one-zc 174.9  iter 173.2  iter08 173.0  corr 145.3  corr-iter 145.3  glm 187.2  one* 141.5  iter* 141.5
+  paired (points): one−iter 1.8±0.2  one−corr 29.6±0.8  corr−corr-iter 0.0±0.0  iter−corr-iter 27.9±0.9  one−iter08 1.9±0.1  iter08−corr-iter 27.8±0.9  weights channel (one*−iter*) 0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (1%), -0.031 | one 0.06 (62%), -0.450 | iter 0.08 (66%), -0.446 | corr 0.72 (3%), -0.101
+  balance Σw·price/Σw·true: known 1.007  one 1.001  one-zc 1.001  iter 0.995  iter08 1.001  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 175  iter 173  iter08 173  corr 145  corr-iter 145  glm 187
+  iter: rounds mean 8, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=0 n=5   (known-tariff MSE 0.1290)
+  MSE, known = 100: oracle 96.3  known 100.0  one 127.1  one-zc 127.1  iter 123.9  iter08 125.4  corr 120.2  corr-iter 120.2  glm 195.9  one* 117.7  iter* 117.6
+  paired (points): one−iter 3.2±0.2  one−corr 7.0±0.3  corr−corr-iter 0.0±0.0  iter−corr-iter 3.8±0.4  one−iter08 1.8±0.1  iter08−corr-iter 5.2±0.3  weights channel (one*−iter*) 0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.017 | one 0.51 (1%), -0.170 | iter 0.71 (1%), -0.142 | corr 0.85 (0%), -0.047
+  balance Σw·price/Σw·true: known 1.002  one 0.999  one-zc 0.999  iter 0.962  iter08 1.000  corr 0.999  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 127  iter 124  iter08 125  corr 120  corr-iter 120  glm 196
+  iter: rounds mean 26, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=0 n=30   (known-tariff MSE 0.1236)
+  MSE, known = 100: oracle 99.4  known 100.0  one 103.7  one-zc 103.7  iter 105.2  iter08 103.7  corr 103.6  corr-iter 103.6  glm 203.0  one* 103.0  iter* 103.0
+  paired (points): one−iter -1.5±0.1  one−corr 0.1±0.0  corr−corr-iter -0.0±0.0  iter−corr-iter 1.6±0.1  one−iter08 0.0±0.0  iter08−corr-iter 0.1±0.0  weights channel (one*−iter*) -0.0±0.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), 0.001 | one 0.93 (0%), -0.021 | iter 1.26 (0%), -0.004 | corr 0.99 (0%), -0.005
+  balance Σw·price/Σw·true: known 1.002  one 1.001  one-zc 1.001  iter 0.951  iter08 1.002  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 104  iter 105  iter08 104  corr 104  corr-iter 104  glm 204
+  iter: rounds mean 34, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+s=2 n=2   (known-tariff MSE 0.1344)
+  MSE, known = 100: oracle 94.0  known 100.0  one 274.6  one-zc 277.7  iter 268.8  iter08 289.4  corr 249.6  corr-iter 258.2  glm 293.0  one* 242.2  iter* 241.6
+  paired (points): one−iter 5.7±0.5  one−corr 25.0±1.2  corr−corr-iter -8.7±2.6  iter−corr-iter 10.6±3.4  one−iter08 -14.8±18.7  iter08−corr-iter 31.2±19.0  weights channel (one*−iter*) 0.7±1.0
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.02 (0%), -0.024 | one 0.13 (35%), -0.360 | iter 0.20 (38%), -0.349 | corr 1.28 (3%), -0.050
+  balance Σw·price/Σw·true: known 1.002  one 1.000  one-zc 1.002  iter 0.998  iter08 1.001  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 173  iter 169  iter08 167  corr 141  corr-iter 141  glm 241
+  replications with MSE above 10 × the known-tariff mean: one 18, iter 17, iter08 19, corr 17, corr-iter 22 of 1000
+  iter: rounds mean 253, needing over 500 101/1000; no convergence in 20000: iter 2, iter08 0, corr-iter 0
+
+s=2 n=5   (known-tariff MSE 0.1292)
+  MSE, known = 100: oracle 95.9  known 100.0  one 166.6  one-zc 168.2  iter 139.5  iter08 649.5  corr 144.1  corr-iter 134.3  glm 237.3  one* 140.5  iter* 130.7
+  paired (points): one−iter 27.1±0.8  one−corr 22.5±0.5  corr−corr-iter 9.8±0.6  iter−corr-iter 5.2±0.6  one−iter08 -482.9±324.8  iter08−corr-iter 515.2±324.8  weights channel (one*−iter*) 9.8±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.019 | one 0.37 (0%), -0.177 | iter 0.83 (0%), -0.097 | corr 1.08 (0%), -0.023
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 1.002  iter 0.993  iter08 1.001  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 142  iter 120  iter08 123  corr 117  corr-iter 112  glm 432
+  replications with MSE above 10 × the known-tariff mean: iter08 7 of 1000
+  iter: rounds mean 1061, needing over 500 488/1000; no convergence in 20000: iter 7, iter08 0, corr-iter 0
+
+s=2 n=30   (known-tariff MSE 0.1272)
+  MSE, known = 100: oracle 98.3  known 100.0  one 121.1  one-zc 121.7  iter 108.3  iter08 117.8  corr 116.1  corr-iter 103.9  glm 231.8  one* 114.8  iter* 103.1
+  paired (points): one−iter 12.8±0.5  one−corr 5.0±0.2  corr−corr-iter 12.1±0.3  iter−corr-iter 4.4±0.3  one−iter08 3.2±4.3  iter08−corr-iter 13.9±4.3  weights channel (one*−iter*) 11.7±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.00 (0%), -0.008 | one 0.72 (0%), -0.068 | iter 1.29 (0%), -0.010 | corr 1.04 (0%), -0.014
+  balance Σw·price/Σw·true: known 1.000  one 0.999  one-zc 1.002  iter 0.992  iter08 1.001  corr 0.999  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 113  iter 104  iter08 104  corr 107  corr-iter 102  glm 947
+  replications with MSE above 10 × the known-tariff mean: iter08 2 of 500
+  iter: rounds mean 866, needing over 500 304/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- one dominant entity in cell 1 (volume ×50)
+
+dominant n=2   (known-tariff MSE 0.1325)
+  MSE, known = 100: oracle 90.5  known 100.0  one 205.6  one-zc 206.7  iter 202.7  iter08 207.5  corr 173.2  corr-iter 175.1  glm 221.9  one* 167.1  iter* 167.1
+  paired (points): one−iter 2.9±0.5  one−corr 32.5±1.1  corr−corr-iter -1.9±0.9  iter−corr-iter 27.7±1.8  one−iter08 -1.9±3.3  iter08−corr-iter 32.5±3.6  weights channel (one*−iter*) 0.1±0.7
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.97 (0%), -0.054 | one 0.10 (46%), -0.419 | iter 0.20 (49%), -0.417 | corr 1.00 (3%), -0.068
+  balance Σw·price/Σw·true: known 1.000  one 0.997  one-zc 0.999  iter 0.995  iter08 0.999  corr 0.998  corr-iter 0.998  glm 0.998
+  dominant entity, MSE known = 100: oracle 93  known 100  one 106  one-zc 106  iter 107  iter08 107  corr 106  corr-iter 102  glm 137  one* 105  iter* 102
+  volume-weighted MSE, known = 100: one 170  iter 168  iter08 167  corr 139  corr-iter 138  glm 197
+  replications with MSE above 10 × the known-tariff mean: one 1, iter 1, iter08 4, corr 1, corr-iter 1 of 1000
+  iter: rounds mean 250, needing over 500 66/1000; no convergence in 20000: iter 2, iter08 0, corr-iter 0
+
+dominant n=5   (known-tariff MSE 0.1289)
+  MSE, known = 100: oracle 94.7  known 100.0  one 143.8  one-zc 144.1  iter 130.8  iter08 152.5  corr 128.6  corr-iter 124.3  glm 215.8  one* 125.3  iter* 121.2
+  paired (points): one−iter 13.0±0.6  one−corr 15.2±0.4  corr−corr-iter 4.3±0.3  iter−corr-iter 6.5±0.6  one−iter08 -8.8±5.4  iter08−corr-iter 28.2±5.5  weights channel (one*−iter*) 4.1±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.04 (0%), -0.024 | one 0.45 (0%), -0.185 | iter 1.04 (0%), -0.127 | corr 0.99 (0%), -0.030
+  balance Σw·price/Σw·true: known 1.002  one 1.000  one-zc 1.003  iter 0.984  iter08 1.003  corr 1.000  corr-iter 1.001  glm 1.001
+  dominant entity, MSE known = 100: oracle 100  known 100  one 103  one-zc 103  iter 104  iter08 105  corr 101  corr-iter 102  glm 282  one* 101  iter* 101
+  volume-weighted MSE, known = 100: one 132  iter 122  iter08 125  corr 119  corr-iter 116  glm 249
+  replications with MSE above 10 × the known-tariff mean: iter08 6 of 1000
+  iter: rounds mean 532, needing over 500 194/1000; no convergence in 20000: iter 3, iter08 0, corr-iter 0
+
+dominant n=30   (known-tariff MSE 0.1251)
+  MSE, known = 100: oracle 99.2  known 100.0  one 107.4  one-zc 107.4  iter 106.3  iter08 105.2  corr 106.4  corr-iter 104.0  glm 209.4  one* 105.8  iter* 103.3
+  paired (points): one−iter 1.1±0.2  one−corr 1.0±0.1  corr−corr-iter 2.5±0.1  iter−corr-iter 2.4±0.1  one−iter08 2.2±0.2  iter08−corr-iter 1.2±0.2  weights channel (one*−iter*) 2.5±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.99 (0%), -0.004 | one 0.87 (0%), -0.037 | iter 1.24 (0%), -0.008 | corr 1.00 (0%), -0.008
+  balance Σw·price/Σw·true: known 1.000  one 0.998  one-zc 1.000  iter 0.971  iter08 1.001  corr 0.998  corr-iter 0.999  glm 0.999
+  dominant entity, MSE known = 100: oracle 99  known 100  one 100  one-zc 100  iter 101  iter08 101  corr 100  corr-iter 100  glm 1219  one* 100  iter* 100
+  volume-weighted MSE, known = 100: one 105  iter 105  iter08 103  corr 104  corr-iter 103  glm 316
+  iter: rounds mean 139, needing over 500 8/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- small τ² (0.05), z = 0.2
+
+tau2=0.05 n=2   (known-tariff MSE 0.0416)
+  MSE, known = 100: oracle 90.4  known 100.0  one 333.8  one-zc 333.9  iter 333.6  iter08 333.6  corr 329.5  corr-iter 333.0  glm 334.5  one* 321.6  iter* 320.0
+  paired (points): one−iter 0.1±0.1  one−corr 4.3±0.7  corr−corr-iter -3.5±0.7  iter−corr-iter 0.7±1.4  one−iter08 0.2±0.1  iter08−corr-iter 0.6±1.4  weights channel (one*−iter*) 1.6±0.4
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (13%), -0.028 | one 0.02 (94%), -0.240 | iter 0.01 (95%), -0.241 | corr 1.06 (28%), -0.045
+  balance Σw·price/Σw·true: known 1.001  one 1.000  one-zc 1.000  iter 1.000  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 232  iter 232  iter08 232  corr 228  corr-iter 228  glm 233
+  replications with MSE above 10 × the known-tariff mean: one 6, iter 6, iter08 6, corr 7, corr-iter 7 of 1000
+  iter: rounds mean 2, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+tau2=0.05 n=5   (known-tariff MSE 0.0396)
+  MSE, known = 100: oracle 95.1  known 100.0  one 187.4  one-zc 187.4  iter 184.7  iter08 185.0  corr 179.3  corr-iter 178.1  glm 198.8  one* 174.4  iter* 171.8
+  paired (points): one−iter 2.7±0.2  one−corr 8.1±0.4  corr−corr-iter 1.2±0.3  iter−corr-iter 6.6±0.6  one−iter08 2.4±0.2  iter08−corr-iter 6.9±0.5  weights channel (one*−iter*) 2.6±0.3
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (3%), -0.012 | one 0.28 (36%), -0.162 | iter 0.30 (38%), -0.161 | corr 0.97 (8%), -0.024
+  balance Σw·price/Σw·true: known 1.001  one 1.001  one-zc 1.001  iter 0.997  iter08 1.001  corr 1.001  corr-iter 1.001  glm 1.001
+  volume-weighted MSE, known = 100: one 166  iter 165  iter08 165  corr 157  corr-iter 155  glm 183
+  iter: rounds mean 17, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+tau2=0.05 n=30   (known-tariff MSE 0.0383)
+  MSE, known = 100: oracle 99.1  known 100.0  one 113.3  one-zc 113.2  iter 112.1  iter08 111.8  corr 112.8  corr-iter 111.5  glm 143.7  one* 111.9  iter* 110.5
+  paired (points): one−iter 1.2±0.1  one−corr 0.5±0.1  corr−corr-iter 1.3±0.1  iter−corr-iter 0.6±0.1  one−iter08 1.5±0.1  iter08−corr-iter 0.3±0.1  weights channel (one*−iter*) 1.4±0.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.02 (0%), 0.001 | one 0.86 (0%), -0.026 | iter 0.94 (0%), -0.020 | corr 1.01 (0%), -0.001
+  balance Σw·price/Σw·true: known 1.000  one 1.000  one-zc 1.000  iter 0.988  iter08 1.000  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 111  iter 110  iter08 110  corr 110  corr-iter 109  glm 174
+  iter: rounds mean 28, needing over 500 0/500; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+--- two additive factors, 5 × 4 cells, 8 parameters
+
+5x4 n=1   (known-tariff MSE 0.1364)
+  MSE, known = 100: oracle 90.8  known 100.0  one 191.9  one-zc 192.2  iter 182.0  iter08 181.3  corr 167.8  corr-iter 166.2  glm 229.2  one* 158.3  iter* 152.6
+  paired (points): one−iter 9.9±1.0  one−corr 24.1±1.6  corr−corr-iter 1.6±1.3  iter−corr-iter 15.8±2.4  one−iter08 10.6±1.0  iter08−corr-iter 15.2±2.2  weights channel (one*−iter*) 5.6±1.1
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (2%), -0.047 | one 0.24 (32%), -0.328 | iter 0.36 (36%), -0.323 | corr 1.00 (8%), -0.081
+  balance Σw·price/Σw·true: known 1.007  one 1.000  one-zc 1.002  iter 0.989  iter08 1.001  corr 1.000  corr-iter 1.000  glm 1.000
+  volume-weighted MSE, known = 100: one 151  iter 148  iter08 146  corr 133  corr-iter 132  glm 191
+  replications with MSE above 10 × the known-tariff mean: one 3, iter 2, iter08 2, corr 3, corr-iter 2 of 1000
+  iter: rounds mean 46, needing over 500 9/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+5x4 n=2   (known-tariff MSE 0.1307)
+  MSE, known = 100: oracle 94.2  known 100.0  one 139.2  one-zc 138.7  iter 130.0  iter08 130.8  corr 129.4  corr-iter 126.0  glm 211.8  one* 123.6  iter* 119.6
+  paired (points): one−iter 9.1±0.7  one−corr 9.8±0.5  corr−corr-iter 3.4±0.5  iter−corr-iter 4.0±0.7  one−iter08 8.3±0.6  iter08−corr-iter 4.8±0.6  weights channel (one*−iter*) 3.9±0.5
+  τ̂²/τ² (share zero), mean ẑ − z: known 1.01 (0%), -0.026 | one 0.54 (3%), -0.164 | iter 0.82 (4%), -0.133 | corr 0.97 (1%), -0.045
+  balance Σw·price/Σw·true: known 1.004  one 0.998  one-zc 1.001  iter 0.975  iter08 1.000  corr 0.998  corr-iter 0.999  glm 0.998
+  volume-weighted MSE, known = 100: one 127  iter 122  iter08 122  corr 119  corr-iter 117  glm 234
+  iter: rounds mean 73, needing over 500 9/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0
+
+5x4 n=5   (known-tariff MSE 0.1269)
+  MSE, known = 100: oracle 97.3  known 100.0  one 115.5  one-zc 115.3  iter 111.9  iter08 111.4  corr 113.2  corr-iter 110.0  glm 206.9  one* 110.5  iter* 107.4
+  paired (points): one−iter 3.6±0.3  one−corr 2.4±0.1  corr−corr-iter 3.2±0.2  iter−corr-iter 2.0±0.2  one−iter08 4.1±0.3  iter08−corr-iter 1.4±0.1  weights channel (one*−iter*) 3.1±0.2
+  τ̂²/τ² (share zero), mean ẑ − z: known 0.98 (0%), -0.016 | one 0.76 (0%), -0.073 | iter 1.09 (0%), -0.045 | corr 0.95 (0%), -0.028
+  balance Σw·price/Σw·true: known 1.002  one 0.997  one-zc 1.001  iter 0.970  iter08 1.000  corr 0.997  corr-iter 0.999  glm 0.999
+  volume-weighted MSE, known = 100: one 111  iter 109  iter08 108  corr 109  corr-iter 107  glm 277
+  iter: rounds mean 72, needing over 500 0/1000; no convergence in 20000: iter 0, iter08 0, corr-iter 0

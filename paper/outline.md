@@ -130,6 +130,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 ## Pending
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
+- [ ] (2026-12-22) S214: sec:ratio and sec:open call a tariff fitted on the same data open; a paragraph on what one pass loses (and when), and the recipe (items in `studies/PLAN.md` Pending).
 - [ ] (2026-12-22) Finding 130: §3 "Above one": the condition for any number of cohorts (shared noise with the rest of the portfolio above own noise), the two-cohort and Parodi–Bonche cases as readings; the singularity belongs to `zⱼ`, not to the rate.
 - [ ] (2026-12-22) Finding 127: the first-order price of BS against the exact one on normal data (`(J−1)/(J−3)`; truncated far lower at small `z`), one sentence where the first-order price is discussed.
 - [ ] (2026-12-22) Finding 128: when the fitted rate beats the portfolio average, a short paragraph where the price of fitting is discussed (article 2 §7).
