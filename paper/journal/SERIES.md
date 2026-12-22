@@ -65,6 +65,7 @@ case, or the same argument with new names, earns only what it adds. N, P, G and 
 | 3, after the second Deep Review and the pooled-pattern price (2026-12-22) | 3 | 4 | 5 | 4 | 3 | **19** | F 4→3: the source grew from 10 386 to 11 368 words, much of it in the paragraph after Remark 5.4. Passes the gate; N is the ceiling and polishing does not move it. Opus, full read |
 | 2, first full draft (2026-12-22, 029d36b) | 3 | 4 | 4 | 3 | 2 | **16** | Below the gate. N: the split, the first-order term and very likely the exact balanced price have precedents; Theorem 6.2(c), the fit-dependent cross term and the estimators for unequal histories under both noise models carry the 3. S: the headline is a list, the one habit-changing result (the fitted rate can lose to the portfolio average) comes last. F: 14 194 source words (article 3: 11 071), three topics, a dozen side results. Opus, full read; no external review yet |
 | 2, "when is the fitted rate worth it?" leads (2026-12-22) | 3 | 4 | 4 | 4 | 3 | **18** | At the gate, no margin. S 3→4: the lead is a condition for *not* quoting the fitted rate, in closed form (Theorem 7.2). G stays 4 only because the comparison itself is exact for every `K` and every invariant fit (Proposition 7.1); the closed form is balanced and normal, unequal volumes by simulation. F 2→3: one question, 11,730 source words (from 14 194; target 11 000 not reached), a dozen side results cut. N stays 3 and is at risk: exact errors in the balanced independent case are in print (Peixoto 1988, abstract); if Peixoto and Harville (1986) also compare with the overall mean, Theorem 7.2 is new only for correlated cohorts. Scored by the session that made the changes |
+| 2, net of article 1 (2026-12-22) | 3 | 4 | 4 | 4 | 3 | **18** | First score under the prior-art rule. Not credited: fixed-correlation estimators, the simple repair, the downward bias of the classical `τ̂²` (all article 1). N 3 rests on the fitted-against-average condition under correlation, the common-shock estimators, Theorem 6.2(c) and the fit-dependent cross term; a 2 if Peixoto and Harville (1986) have the condition for independent cohorts *and* a referee finds the step to equal correlation immediate, which would put the total at 17. F 3: 11,776 source words, over the 11 000 target. Scored by the session that made the changes |
 
 **Article 3, a lift in G and F without length (Opus, 2026-12-21; done 2026-12-21, see the table and `a3/CHANGELOG.md`).** Answers to the open
 questions: the hypothesis is "`V ∋ 1` of dimension `m`, targets `ℓ ∈ V`", and the criterion is `K̄⁻¹V ⊆ col A`, i.e. the columns of
@@ -104,10 +105,9 @@ Goal: S 3→4 and F 2→3 (total 18), before external review. No new theory beyo
 
 ### Overlap between the articles (Opus, 2026-12-22; from the theorem lists and contributions, not a line-by-line comparison)
 
-- **2 against 1 (real, to fix in article 2).** Article 1's Theorem 8.1 (posted) already has the unbiased estimators under fixed correlation with unequal
-  histories, with the same conditions on shared periods: article 2's Theorem 3.2 and the fixed-correlation part of Theorem 3.6. Its Proposition 8.2 is the simple
-  case of article 2's Proposition 4.1. Article 2 lists these as contributions without citing them, and its introduction says that article 1 "treats a known `K`".
-  New in article 2: the shock estimators, the damping condition on the estimated correlations, the cross-term results, and when fitting pays.
+- **2 against 1 (disclosed since 2026-12-22).** Article 1's Theorem 8.1 (posted) has the unbiased estimators under fixed correlation with unequal
+  histories (article 2's Theorem 3.2, part of 3.6), its Proposition 8.2 the simple case of Proposition 4.1, and its Remark 4.10 states Corollary 3.7. Article 2 now cites
+  each and claims none. New in article 2: the shock estimators, the damping condition for indefinite tables, the cross-term results, and when fitting pays.
 - **3 against 1 (disclosed).** Article 3's price of a restricted rule is article 1's Theorem 6.2 one level down, and says so. Its lead (young years) is not in article 1.
 - **8 against 3 and 1 (disclosed, indirect).** Proposition on company size = article 1's vertex form plus article 3's Theorem 3.1(ii); its novelty must rest on the
   reading and the CAS evidence. Article 8 has no score yet.

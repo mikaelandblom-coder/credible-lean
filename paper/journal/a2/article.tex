@@ -55,9 +55,8 @@ correlated cohorts, a truncated fit that models the correlation never needed mor
 which ignores it, needed more in three. (3)~Behind the condition is an exact split of the error of a fitted rule,
 for every distribution with second moments, into the error with known parameters, the mean squared change that fitting
 makes and a cross term. We say when the cross term is zero; with heavy tails it depends on which unbiased
-estimators are used. (4)~The fit itself: unbiased estimators of the covariance matrix for unequal volumes and
-histories under two noise models, a fixed correlation and a common period shock, with no distributional
-assumption, and a repair that makes the estimated matrix invertible. Most results on the estimators and the split are also
+estimators are used. (4)~The fit itself: unbiased estimators under a common period shock, with no distributional assumption, next to those
+known for a fixed correlation, and a condition under which the repaired matrix is invertible. Most results on the estimators and the split are also
 machine-checked in Lean~4, some under narrower assumptions than stated here; the condition in (1) and (2) is
 proved by hand. Written with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
@@ -80,7 +79,8 @@ border is at $z = 0.25$ for the fit that sets a negative $\hat\tau^2$ to zero, a
 So the first question of this article is \emph{when the fitted rate is worth it}. The second is what
 correlation does to the answer. Cohorts can be correlated within a period, through a storm, a hard winter or
 a burst of claims inflation, and the best weights are then read off the covariance matrix $K$ of the
-cohorts' own estimates. The first article of this series (Andblom 2026a; ``article~1'') treats a known $K$.
+cohorts' own estimates. The first article of this series (Andblom 2026a; ``article~1'') derives the
+best rates for a known $K$ and gives unbiased estimators of $K$, with a simple repair, under a fixed correlation. It leaves open what fitting costs.
 Here $K$ is fitted, for two ways in which noise can be correlated: a fixed correlation, so that the noise a
 large cohort shares with others shrinks with its volume, and a common period shock, which hits large and small
 cohorts alike and does not. That takes estimators that allow for correlation, an estimated matrix that can
@@ -106,12 +106,13 @@ here in per cent of the error with true parameters.
     give it to first order for any quadratic unbiased fit before repair, and give the price of fitting
     B\"uhlmann--Straub in a balanced portfolio: to first order with kurtosis, and exactly for normal
     data when nothing is truncated.
-  \item \emph{Unbiased estimators for unequal histories} (Section~\ref{sec:estimators}). For both
-    noise models we give estimators of the noise covariances, of $\tau^2$ and of $K$, unbiased for every distribution with two moments, with an
-    explicit condition on the periods that each cohort and each pair must have.
-  \item \emph{A usable matrix} (Sections~\ref{sec:repair} and~\ref{sec:fit}). Truncating negative
-    variances and damping the covariances gives a positive definite matrix
-    under an explicit condition on the estimated correlations. Under the fixed-correlation model, a fit with one common correlation needs no
+  \item \emph{Unbiased estimators under a common shock} (Section~\ref{sec:estimators}), for unequal histories and every distribution with two moments:
+    of the shock covariances, of the cohorts' own noise, of $\tau^2$ and of $K$, with
+    explicit conditions on the periods and volumes. When a cohort's volume is constant its shock and its own noise cannot be told apart, and $K$ does not need them apart.
+    The estimators under a fixed correlation are those of article~1 (Theorem~8.1) and are only restated.
+  \item \emph{A usable matrix} (Sections~\ref{sec:repair} and~\ref{sec:fit}). Article~1 (Proposition~8.2) shows that damping a positive semidefinite
+    noise table makes $\hat K$ positive definite. Estimated tables are often not semidefinite; we give a condition on the
+    estimated correlations that covers them, and the shock model. Under the fixed-correlation model, a fit with one common correlation needs no
     damping constant.
 \end{enumerate}
 
@@ -127,7 +128,7 @@ repaired fit: with six cohorts the two differ, in the worst designs we simulated
 \paragraph{What is classical.}
 Unbiased variance components from quadratic forms go back to Henderson (1953) and Rao (1971), and
 B\"uhlmann and Straub (1970) use them in credibility (B\"uhlmann and Gisler 2005). Poon and Lu (2015)
-and Andblom (2023) give cross-product estimators of correlated noise. The split
+and Andblom (2023) give cross-product estimators of correlated noise, and article~1 extends the latter to unequal histories. The split
 of the error of a fitted predictor and its vanishing cross term under normality are due to Kackar
 and Harville (1984); the first-order estimation term is that of Prasad and Rao (1990) and Das, Jiang
 and Rao (2004); Chen, Lahiri and Rao (2025) study the cross term without normality when the noise
@@ -136,8 +137,8 @@ errors of fitted predictors there are in print: Peixoto and Harville (1986) comp
 (1988) gives exact errors for a class of models that contains it. We have read only the abstracts of these two papers, and we
 claim no novelty for the exact price with independent cohorts (Theorem~\ref{thm:bsexact}); its factor $(J-1)/(J-3)$ is the one of Efron and Morris (1973). What
 we have not found in print is the resulting condition for the fitted rate to beat the portfolio average, and that it is
-unchanged by equal correlation or a common shock. Also added are the treatment of correlated cohorts with unequal histories under both noise models,
-the conditions for a positive definite repair, the condition under which a rule on cohort means
+unchanged by equal correlation or a common shock. Also added are the estimators under a common shock,
+the condition for a positive definite repair of an indefinite table, the condition under which a rule on cohort means
 keeps a zero cross term, the closed forms of the cross term when the noise variance is estimated
 from the same data, and the dependence of that term on the estimator.
 
@@ -230,7 +231,7 @@ after it.
 
 \subsection{Fixed correlation (M2)}
 
-Put $Q_{ij} = \sum_{t\in T_{ij}}\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}$ and
+This case is article~1's, restated in the present notation because the rest of the article uses it. Put $Q_{ij} = \sum_{t\in T_{ij}}\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}$ and
 \[
   n_{ij} = |T_{ij}| - \sum_{t\in T_{ij}}\frac{w_{it}}{w_{i*}} - \sum_{t\in T_{ij}}\frac{w_{jt}}{w_{j*}}, \qquad
   \hat c_{ij} = \frac{Q_{ij}}{n_{ij} + S_{ij}^2/(w_{i*}w_{j*})}, \qquad
@@ -239,27 +240,20 @@ Put $Q_{ij} = \sum_{t\in T_{ij}}\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}$ and
 with $\hat c_{ij} = \hat\Sigma_{ij} = 0$ when $T_{ij}$ is empty. The count $n_{ij}$ is the number of shared
 periods less the two cohorts' shares of their own volume in them.
 
-\begin{theorem}[Unbiased noise table, fixed correlation]\label{thm:m2}
+\begin{theorem}[Unbiased noise table, fixed correlation; article~1, Theorem~8.1]\label{thm:m2}
   Assume (M2). If $T_{ij}$ has at least two periods, or has one period and both cohorts are observed in
-  some other period too, then $\mathrm E\,\hat c_{ij} = c_{ij}$ and $\mathrm E\,\hat\Sigma_{ij} = \Sigma_{ij}$.
+  some other period too, then $n_{ij} + S_{ij}^2/(w_{i*}w_{j*}) > 0$,
+  \[
+    \mathrm E\,Q_{ij} = c_{ij}\Bigl(n_{ij} + \frac{S_{ij}^2}{w_{i*}w_{j*}}\Bigr), \qquad
+    \mathrm E\,\hat c_{ij} = c_{ij}, \qquad \mathrm E\,\hat\Sigma_{ij} = \Sigma_{ij} .
+  \]
   If $T_{ij}$ is empty, then $\hat\Sigma_{ij} = 0 = \Sigma_{ij}$.
 \end{theorem}
-\begin{proof}
-  Multiply Lemma~\ref{lem:res} by $\sqrt{w_{it}w_{jt}}$. Since $\sqrt{w_{it}w_{jt}}\,R_{ij,t} = c_{ij}$ and
-  $\sum_s a_{is}a_{js}R_{ij,s} = c_{ij}S_{ij}/(w_{i*}w_{j*})$, summing over $T_{ij}$ gives
-  \[
-    \mathrm E\,Q_{ij} = c_{ij}\Bigl(n_{ij} + \frac{S_{ij}^2}{w_{i*}w_{j*}}\Bigr).
-  \]
-  The factor is positive under the condition: with two or more shared periods each share sum is at most one,
-  so $n_{ij} \ge 0$, and $S_{ij} > 0$; with one shared period $t$ the factor is
-  $(1 - w_{it}/w_{i*})(1 - w_{jt}/w_{j*}) > 0$. An empty $T_{ij}$ gives $g_{ij} = 0$.
-\end{proof}
 
-On the diagonal the factor is $|T_j| - 1$, so $\hat c_{jj}$ is the B\"uhlmann--Straub
+It follows from Lemma~\ref{lem:res}, multiplied by $\sqrt{w_{it}w_{jt}}$ and summed over $T_{ij}$. Article~1 writes $\hat N_{ij}$ for $\hat\Sigma_{ij}$.
+On the diagonal $\hat c_{jj}$ is the B\"uhlmann--Straub
 $\hat\sigma_j^2 = \frac1{|T_j| - 1}\sum_{t\in T_j}w_{jt}r_{jt}^2$, needing $|T_j| \ge 2$. For equal
-histories $n_{ij} = T - 2$ and $\hat\Sigma_{ij} = Q_{ij}/\bigl(S_{ij} + (T-2)w_{i*}w_{j*}/S_{ij}\bigr)$,
-the estimator of Andblom (2023), eqs.~(37)--(41). Replacing $n_{ij}$ by $|T_{ij}| - 2$
-biases it for every pair with $c_{ij} \ne 0$ and $T_i \ne T_j$.
+histories the estimator is that of Andblom (2023), eqs.~(37)--(41).
 
 \subsection{A common shock (S)}
 
@@ -372,11 +366,12 @@ with $J \ge 2$), put $\bar\mu = \sum_ix_i\hmu_i$ and $B = \sum_jx_j(\hmu_j - \ba
   $\Sigma_{ij}$ remove the first two terms in expectation.
 \end{proof}
 
-One statement covers both models and unequal histories: whatever unbiased noise table is at hand
+Under (M2), with the table of Theorem~\ref{thm:m2} and volume weights $x_j$, this is part of article~1's Theorem~8.1. What is added is that the same formula serves any noise model and any weights $x$: whatever unbiased noise table is at hand
 (Theorems~\ref{thm:m2}--\ref{thm:shockdiag}, Proposition~\ref{prop:const}), $\tau^2$ and $K$ follow.
-The natural weights are $x_j = w_{j*}/w_{**}$, $w_{**} = \sum_jw_{j*}$, which under (M2) and equal
-histories give eq.~(39) of Andblom (2023). The conditions are $J \ge 2$ and, per pair and per cohort,
+The natural weights are $x_j = w_{j*}/w_{**}$, $w_{**} = \sum_jw_{j*}$. The conditions are $J \ge 2$ and, per pair and per cohort,
 enough periods as stated above.
+
+Article~1 (Remark~4.10) states the next result without proof.
 
 \begin{corollary}[The classical estimator on correlated cohorts]\label{cor:classical}
   Assume (M2), equal histories with $T \ge 2$ and $J \ge 2$, and $\sigma_j = \sigma$ for all $j$. The
@@ -422,6 +417,8 @@ $\hat\Sigma^\theta_{ij} = g_{ij}\hat M^\theta_{ij} + \delta_{ij}\hat d_j$ and
 $\hat K^\theta = \hat\Sigma^\theta + \hat\tau^2_+I$. The truncation and the damping give up unbiasedness;
 what they buy is an inverse.
 
+Article~1 (Proposition~8.2) proves that $\hat K^\theta$ is positive definite when the estimated table is positive semidefinite. The next result weakens that hypothesis and covers the shock model.
+
 \begin{proposition}[When the damped $\hat K$ is positive definite]\label{prop:damped}
   Let $\hat M$ be symmetric with $\hat M_{jj} \ge 0$ and $\hat M_{ij} = 0$ whenever $\hat M_{ii}\hat M_{jj} = 0$,
   let $\hat d_j \ge 0$ and $g_{jj}\hat M_{jj} + \hat d_j > 0$ for every $j$. Let $\hat R$ be the correlation table
@@ -446,8 +443,7 @@ what they buy is an inverse.
 
 The condition \eqref{eq:lmin} is exact for the damped table $\hat M^\theta$ when all its variances are
 positive; for $\hat K^\theta$ it is sufficient, not necessary, since $\hat d$ and $\hat\tau^2_+$ add to the
-diagonal. It can fail: three cohorts whose estimated correlations are all $-1$ have $\lambda_{\min} = -1$
-and stay indefinite for every $\theta > 1/2$. In our simulation under (M2) with unequal histories of up to six periods $\hat R$ was positive semidefinite in no data set,
+diagonal. It can fail: in article~1's example of three cohorts whose estimated correlations are all $-1$, $\lambda_{\min} = -1$ and \eqref{eq:lmin} holds only for $\theta < 1/2$. In our simulation under (M2) with unequal histories of up to six periods $\hat R$ was positive semidefinite in no data set,
 while \eqref{eq:lmin} with $\theta = 1/2$ held in every one. Under both noise models, damping with
 $\theta = 0.8$, and with $\theta = 0.5$, gave a positive definite $\hat K^\theta$ in every data set; truncation alone ($\theta = 1$) failed in up to
 $6.3\%$. These are findings about the worlds simulated. If \eqref{eq:lmin} fails, the
@@ -485,9 +481,7 @@ Two limits apply. The loss is on the table, not on the rates, and $s_k$ and $V_k
 depends on fourth moments, so a plug-in $\hat\theta$ needs a further model and has no theorem here. In our
 simulations the rates want less damping than the table does (Andblom 2026b).
 
-Two instabilities remain after the repair. The factor $\hat z_j$ is defined only when $\hat b \ne e_j$, and
-blows up near that point while the own-data weight stays bounded (article 1, Section~5); and
-$\hat\tau^2_+ = 0$ makes every $\hat z_j$ zero.
+The instabilities that remain after the repair are described in article~1, Section~8.
 
 % ===========================================================================
 \section{A fit with no hand-set constant}\label{sec:fit}
@@ -501,7 +495,7 @@ Under (M2) let $\rho_{ij} = \rho$ for all $i \ne j$. With the true $\sigma_j$ th
   \hat\rho = \frac{\sum_{i\ne j}Q_{ij}}
     {\sum_{i\ne j}\sigma_i\sigma_j\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)}
 \]
-is unbiased for $\rho$ whenever the denominator is not zero: by the proof of Theorem~\ref{thm:m2},
+is unbiased for $\rho$ whenever the denominator is not zero: by Theorem~\ref{thm:m2},
 $\mathrm E\,Q_{ij} = \rho\,\sigma_i\sigma_j\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)$. The fit that is
 used replaces $\sigma_j$ by estimates $\tilde\sigma_j > 0$ and takes $\hat c_{ij} = \hat\rho\,\tilde\sigma_i\tilde\sigma_j$
 off the diagonal, $\hat c_{jj} = \tilde\sigma_j^2$, with $\hat\rho$ clipped to $[0, 1)$. The variances
@@ -870,7 +864,7 @@ rule, which is not linear in the data, can do better.
 All prices above compare a rule with itself. A fitted rule built on a \emph{wrong} model also has an error that is not estimation error: it remains however many cohorts the fit has to learn from.
 The classical fit on correlated cohorts is the main case: it estimates
 $\tau^2 - \bar c$, not $\tau^2$ (Corollary~\ref{cor:classical}). With this expected value in place of the estimate, two cohorts whose means have noise correlation $r$, and $\tau^2 - \bar c$ plus either noise variance positive,
-the error is up to $1/(1-r^2)$ times that of the best rule (in Lean, see the concordance). Longer histories remove this shortfall when the noise is independent between periods; more cohorts do not.
+the error is up to $1/(1-r^2)$ times that of the best rule (article~1, Remark~4.10; in Lean, see the concordance). Longer histories remove this shortfall when the noise is independent between periods; more cohorts do not.
 Estimation error comes on top of it.
 
 \section{When is the fitted rate worth it?}\label{sec:reading}
@@ -889,7 +883,7 @@ rate with factor zero: it has nothing to fit and ignores the cohort's own experi
   Theorem~\ref{thm:normal}(a) holds for $\hat d$ and for the constant weights $x$, with the same first term. The weights $x - d^\circ$ sum to zero, so $(x - d^\circ)^\top y$ has mean zero.
 \end{proof}
 
-The right side is what the best predictor with true parameters gains over $x^\top y$, a quadratic form in the known covariances; the left side is what fitting loses. Volumes,
+The right side is what the best predictor with true parameters gains over $x^\top y$, a quadratic form in the known covariances (for rules on the cohort means, article~1, Lemma~4.8); the left side is what fitting loses. Volumes,
 histories and the matrix $K$ are arbitrary, and the fit may be truncated, damped or pooled. Without normality the cross terms of \eqref{eq:split} are added. The left side has a closed form in the balanced case.
 
 \begin{theorem}[The fitted rate against the portfolio average]\label{thm:worth}
@@ -973,8 +967,7 @@ practical points are these.
     $0.23$ for thirty, and somewhat less if $\hat\tau^2$ is truncated at zero (Table~\ref{tab:worth}). Below that, quote the portfolio average.
   \item \emph{With correlated cohorts, count only the noise they do not share, and fit accordingly.} The condition is the same under equal correlation or a common shock if the fit removes the shared part. In our
     simulations with unequal volumes it was safe for such a fit, and not always for the classical one.
-  \item \emph{Estimate the noise table first, then $\tau^2$.} Both noise models have unbiased estimators
-    for unequal histories, if every cohort, and every pair that shares any period, has enough of them
+  \item \emph{Estimate the noise table first, then $\tau^2$.} The common shock now has unbiased estimators for unequal histories, as the fixed correlation had in article~1, if every cohort, and every pair that shares any period, has enough periods
     (Theorems~\ref{thm:m2}--\ref{thm:tau}). Under a common shock with constant volumes,
     estimate the combination $\Sigma_{jj}$ that $K$ needs, not the two variances.
   \item \emph{Repair before inverting.} Truncate negative variances, damp the covariances, and check the

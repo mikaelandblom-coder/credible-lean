@@ -10,14 +10,14 @@ that added Proposition 7.1, Theorem 7.2 and case (C) of Theorem 6.9 and renumber
 |---------|------|------|
 | §2 `K ≻ 0` | `Unequal.K_posDef`, `Shock.K_posDef` | (S) Lean statements are for a full period table |
 | Lemma 3.1 residual products | `Unequal.unbiased_dev`, `Shock.unbiasedMean_res` | (S) Lean: full period table |
-| Theorem 3.2 (M2) noise table | `Unequal.sigRhoHat_unbiasedMean`, `Unequal.sigRhoHat_self`, `Unequal.den_pos_of_two_le`, `Unequal.den_of_overlap_singleton` | |
+| Theorem 3.2 (M2) noise table | `Unequal.sigRhoHat_unbiasedMean`, `Unequal.sigRhoHat_self`, `Unequal.den_pos_of_two_le`, `Unequal.den_of_overlap_singleton` | Article 1's Theorem 8.1, restated without proof |
 | Theorem 3.3 shock covariances | `Shock.crossHat_unbiasedMean`, `Shock.sum_d_pos` | Lean: full period table. Unequal histories (sums over shared periods, the positivity condition) are by hand; checked by simulation |
 | Theorem 3.4 shock and process variances | `Shock.CdiagHat_unbiasedMean`, `Shock.s2Hat_unbiasedMean`, `Shock.det_expo_neg`, `Shock.errCovHat_unbiasedMean` | per cohort over its own periods |
 | Proposition 3.5 constant volume | `Shock.not_unbiased_s2_of_const`, `Shock.errVar_unbiasedMean_of_const` | |
 | §3.2 any weighting matching `Σⱼⱼ` | `Shock.errVar_unbiasedMean` | two periods, volume weights, unequal volumes: by hand, `studies/runs/article2-check.py` parts 2 and 3 (own residuals do not identify `Σⱼⱼ`, contrasts with another cohort do) |
-| Theorem 3.6 `τ̂²`, `K̂` | `Shock.tauHat_unbiasedMean`, `Shock.KHat_unbiasedMean`, `Unequal.tauHat_unbiasedMean`, `Unequal.KHat_unbiasedMean` | (S) Lean: any `x` and any unbiased table, full period table. (M2) Lean: unequal histories, `xⱼ = wⱼ*/w**`, the table of Theorem 3.2. The general statement is the proof in the text |
-| Corollary 3.7 classical estimator | `Model.tauHatBS_unbiased_corr`, `Model.tauHatBS_unbiased` | |
-| Proposition 4.1 damped `K̂` | `Unequal.dampedK_posDef`, `posDef_shrinkOffDiag` | Lean: `R̂ ⪰ 0`. The eigenvalue condition (2) and the shock form are by hand. The three-cohort example: `posSemidef_shrinkOffDiag_negOne_iff` |
+| Theorem 3.6 `τ̂²`, `K̂` | `Shock.tauHat_unbiasedMean`, `Shock.KHat_unbiasedMean`, `Unequal.tauHat_unbiasedMean`, `Unequal.KHat_unbiasedMean` | (S) Lean: any `x` and any unbiased table, full period table. (M2) Lean: unequal histories, `xⱼ = wⱼ*/w**`, the table of Theorem 3.2. The general statement is the proof in the text. The (M2) case is in article 1's Theorem 8.1 |
+| Corollary 3.7 classical estimator | `Model.tauHatBS_unbiased_corr`, `Model.tauHatBS_unbiased` | Stated without proof in article 1, Remark 4.10 |
+| Proposition 4.1 damped `K̂` | `Unequal.dampedK_posDef`, `posDef_shrinkOffDiag` | Lean: `R̂ ⪰ 0`. The eigenvalue condition (2) and the shock form are by hand. The three-cohort example: `posSemidef_shrinkOffDiag_negOne_iff`. Article 1's Proposition 8.2 is the case of a semidefinite table |
 | Proposition 4.2 optimal damping | `Damping.loss_eq`, `Damping.bestTheta_optimal`, `Damping.safe_iff`, `Damping.posDef_shrinkOffDiag_bestTheta` | |
 | §5.1 pooled `ρ̂`, one shock covariance | `Unequal.rhoPooled_unbiasedMean`, `Shock.pooledShock_unbiasedMean`, `VcW.rhoPooled_smul` | |
 | Proposition 5.1 one correlation | — | the Schur-product step of Proposition 4.1 (`posDef_hadamard_of_corr`); no declaration states it for this fit |
