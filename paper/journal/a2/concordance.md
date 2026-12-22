@@ -16,7 +16,8 @@ The estimators, the repair of `K̂` and the one-correlation fit left the article
 | Proposition 3.4 price against gain | `Core.Target.plugIn_mse_of_normal` | Theorem 3.2(a), applied twice; the comparison itself is by hand |
 | Theorem 4.1 one threshold | — | Finding 129 (a); by hand; proof re-derived and its identities and inequalities tested with separate code, S205. Numbers in the remarks: S203 `uniform` |
 | Remark 4.2 skewed claims | — | Finding 129 (b), (c); proof in `notes/worth-any-k.md`, counterexample S203 `driver` |
-| §4 a whole estimated table; damping | — | Findings 131 (a), 132 (b); by hand, `notes/worth-estimated-table.md`, `notes/worth-damped-table.md`; S207, S208 |
+| §4 a whole estimated table: slope `n/(n − J)` | — | Finding 131 (a); by hand, `notes/worth-estimated-table.md`; S207 |
+| §4 a damped table; the "twice the variance" condition | `Core.sumMse_damped_indep_le_of_half`, `Core.sumMse_contrastFit_le` | Finding 132 (a), (b); Lean takes the table as given, which covers an estimate independent of the cohort means; `notes/worth-damped-table.md`; S208 |
 | Theorem 5.1 switching against always fitting | — | Finding 129 (d); by hand; the bound 1 in (b) and the minimax remark: Katz (1961), S209; classical estimator and estimated scale: S205, last line; proof re-derived and its identities and inequalities tested with separate code, S205 |
 | Table 1 | — | S203 `limit`, S205 |
 | §5 standard errors for skewed claims | — | S203 `rule` |
