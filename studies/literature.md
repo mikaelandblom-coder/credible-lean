@@ -59,10 +59,14 @@ the loss you care about.**
 - Schäfer & Strimmer (2005), *A shrinkage approach to large-scale covariance matrix estimation*,
   SAGMB 4(1): the zero-target ("target D") intensity `Σ Var(ŝᵢⱼ)/Σ ŝᵢⱼ²` form. Used 2026-11-22 for
   G2: `Damping.bestTheta = Σs²/(Σs² + ΣV)` is the exact finite-sample version with given moments.
+  Target section checked in the authors' PDF (2026-12-22, strimmerlab.github.io): target D, "diagonal,
+  unequal variance", shrinks the off-diagonals to zero and leaves the variances.
 - Ledoit & Wolf (2004), *Honey, I shrunk the sample covariance matrix*, JPM 30(4): the
   **constant-correlation target** (average sample correlation × sample variances), from Elton &
   Gruber's constant-correlation model. This is our H1 model; linear shrinkage intensity there is
   Frobenius-optimal (our stand-in loss, which finding S12 shows is the wrong one for rates).
+  Target checked in the working-paper PDF (2026-12-22, econ-papers.upf.edu 691): constant correlation,
+  not zero.
 
 Difference to note: their target is *out-of-sample* variance (new data); our error compares the
 rates with the levels of the *same* history, so the in-sample effect of finding S13 is ours.

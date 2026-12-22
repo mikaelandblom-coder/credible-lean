@@ -198,6 +198,7 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    §7 adds one hand result (balanced, normal: the fitted rate beats the portfolio average iff `P(1−z) < (1−1/J)z`,
    Finding 127); its numbers are in `studies/runs/article2-reading.py`. References checked against OpenAlex
    (Schäfer–Strimmer, Ledoit–Wolf, Henderson, Efron–Morris); Ledoit–Wolf's *Honey* shrinks towards constant
-   correlation, corrected in §4. The content of Schäfer–Strimmer's target rests on the abstract and `literature.md`.
+   correlation, corrected in §4. Both targets were then checked in the authors' free PDFs
+   (Schäfer–Strimmer's target D leaves the variances and shrinks the covariances to zero).
    *Remaining:* owner's statement check; external review (then add the AI-review bullet to the statement); post on
    SSRN (`SSRN.md`), after filling article 1's SSRN DOI in the references.
