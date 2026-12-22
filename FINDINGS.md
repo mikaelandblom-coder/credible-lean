@@ -1243,7 +1243,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    cohort more than `1/ρ²` times every other forces it, and for two cohorts `ρ²w₁ > w₂` is exact. Once
    `c̄ > vⱼ`, the denominator vanishes at `τ² = c̄ − vⱼ` and `zⱼ` is unbounded near it. Counterexample to "one
    common covariance is a harmless one-parameter model": `ρ = 0.6`, volumes 3 and 1 (`3 > 1/ρ² = 2.78`), so
-   `c̄ = 0.6σ²/√3 = 0.35σ² > v₁ = 0.33σ²`; `τ² = 0.02σ²` makes the large cohort's `z` infinite. Equal covariances
+   `c̄ = 0.6σ²/√3 = 0.35σ² > v₁ = 0.33σ²`; `z = τ²/(τ² + v₁ − c̄)` is unbounded near `τ² = c̄ − v₁ ≈ 0.013σ²`. Equal covariances
    are the right one-parameter model only with equal volumes; one correlation is (`res:pooled`, S5).
 
 57. **Fitting a correlation that is zero costs one part in `JT − 1` of Bühlmann–Straub's price (first order,
@@ -2378,8 +2378,9 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    `σ̂² ∼ σ²χ²/df`): understating (`σ²/c`) costs more iff `τ² < σ²`, i.e. iff `z < 1/2`; overstating (`cσ²`) costs
    more iff `z > 1/2`; equal at `z = 1/2`. Example: `τ² = 1`, `σ² = 4` (`z = 0.2`), `c = 2`: understating moves `z` by
    0.133, overstating by 0.089. Consequence for Finding 47: the rates' target for `ζⱼ` is not the
-   `σ̃ⱼ²`-MSE optimum `β²/(β² + Var σ̂²)`; a noise variance biased low pays for low-`z` (small, noisy) cohorts and
-   costs for high-`z` ones, consistent with S80 (the downward-biased raw `Wⱼ` helps with spread-out `σⱼ`). Not
+   `σ̃ⱼ²`-MSE optimum `β²/(β² + Var σ̂²)`; for a multiplicative error the safer side is upwards for
+   low-`z` (small, noisy) cohorts and downwards for high-`z` ones (corrected 2026-12-22: this said the reverse
+   and cited S80 as support, which the theorem does not give). Not
    claimed: a closed-form best `ζⱼ` (it needs the distribution of `σ̂ⱼ²`, beyond second moments). Literature:
    Hirose–Lahiri (2018) on the over-shrinkage of EBLUP from low `τ̂²`; Longford (2013) on asymmetric loss for
    variance estimates (`studies/literature.md` §10bg).

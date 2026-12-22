@@ -180,7 +180,12 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    unknown shock SDs nothing is claimed). Positive definiteness of a truncated pooled fit needs
    no new lemma: it is `Shock.K_posDef` at fitted `(C̃, s̃², τ̃²)` with `C̃ ⪰ 0`, `s̃² > 0`,
    `τ̃² > 0`.
-4. `scripts/journal_new.py 2 fitting "..."`; §§2–5 from blueprint (Sonnet).
+4. *Done 2026-12-22.* `scripts/journal_new.py 2 fitting "..."`; §§2–5 drafted in `a2/article.tex`, concordance rows in
+   `a2/concordance.md`. Left as stubs: abstract, §1, §§6–8, AI statement, appendix. Proofs of §§3–5 are in the
+   text. Corrections to this plan found in drafting: `K̂^θ ≻ 0` is stated by `θR̂ + (1−θ)I ≻ 0` (PSD `R̂` is
+   only sufficient; S180); hand-only, not in Lean: that condition, the shock estimators with unequal histories, the
+   two-period gap. For step 6: verify the Schäfer–Strimmer and Ledoit–Wolf references; §4 cites article 1's
+   Proposition 4.9 proof for the damped bound.
 5. §6 and Appendix A (Opus for the cross-term proofs if re-derivation is needed; otherwise Sonnet).
 6. Abstract, concordance, AI statement, read-through; owner's statement check; external review;
    post on SSRN (`SSRN.md`).

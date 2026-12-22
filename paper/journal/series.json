@@ -34,6 +34,15 @@
       "status": "draft",
       "ssrn": null,
       "versions": []
+    },
+    {
+      "n": 2,
+      "slug": "fitting",
+      "title": "Unbiased estimators, repair and the price of fitting",
+      "tex": "paper/journal/a2/article.tex",
+      "status": "draft",
+      "ssrn": null,
+      "versions": []
     }
   ]
 }

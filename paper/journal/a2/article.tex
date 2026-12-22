@@ -1,0 +1,572 @@
+% Article N of the series (plan: paper/journal/SERIES.md; how to add one: paper/journal/README.md).
+% Template: scripts/journal_new.py copies it to paper/journal/aN/article.tex.
+% Rules (paper/ARXIV.md, section 1): builds alone with pdfLaTeX (own preamble, standard
+% packages, references typed by hand), no citations into repository logs (no Finding,
+% study or handbook numbers), plain absolute URLs, a fixed version line (date, commit),
+% changed by hand for each version. It cites the living paper by its Zenodo DOI as the
+% full account and article 1 by its SSRN DOI. Not synced with paper/paper.tex.
+% Once posted, the file is frozen (scripts/journal_check.py): a new version is a new entry
+% in paper/journal/series.json and in this article's CHANGELOG.md.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hmu}{\hat\mu}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ld}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\title{B\"uhlmann--Straub credibility with correlated cohorts:\\ unbiased estimators, repair and the price of fitting}
+\author{M.~Andblom\\Independent researcher\\[0.5ex]
+  {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
+% Fixed version line (no CI-written file): change it by hand for each version.
+% Plan: paper/journal/PLAN-2.md. Drafted so far: sections 2-5 (step 4). Sections 1, 6-8,
+% the abstract, the appendix and the AI statement are later steps.
+\date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
+  Draft, not yet posted.\\[0.5ex]
+  Comments and corrections are welcome in the Discussions or Issues of the repository above.}
+\maketitle
+
+\begin{abstract}
+\emph{Draft: the abstract is not yet written.}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\emph{Draft: not yet written.}
+
+% ===========================================================================
+\section{Data, the matrix \texorpdfstring{$K$}{K} and two noise models}\label{sec:setting}
+
+A portfolio has $J$ cohorts. Cohort $j$ is observed in the periods of a nonempty set
+$T_j \subseteq \{1, \dots, T\}$; the sets may differ (new products, closed books, unequal
+histories). Write $T_{ij} = T_i \cap T_j$ for the periods two cohorts share. The observed key
+ratio $\mu_{jt}$, $t \in T_j$, with volume $w_{jt} > 0$, is
+\[
+  \mu_{jt} = \mu_j + e_{jt},
+\]
+where the cohort levels $\mu_j$ have mean $\mu$ and variance $\tau^2 > 0$ and are uncorrelated
+with one another and with the noise, and the noise $e_{jt}$ has mean $0$, is uncorrelated between
+periods and has within period $t$ the covariance $R_{ij,t} = \cov(e_{it}, e_{jt})$. No distribution
+is assumed. All cohorts share the one level variance $\tau^2$ and the one portfolio mean $\mu$:
+levels grouped in a hierarchy, where cohorts of a group share part of their level, are outside
+this article.
+
+The noise covariances $R_{ij,t}$ need a form, or they cannot be estimated. We use two.
+\begin{description}
+  \item[(M2), fixed correlation.] $R_{ij,t} = c_{ij}/\sqrt{w_{it}w_{jt}}$ with
+    $c_{ij} = \sigma_i\sigma_j\rho_{ij}$ and $\rho = (\rho_{ij})$ a correlation matrix (positive
+    semidefinite, unit diagonal). This is the model of article 1 (Andblom 2026a), and of
+    Poon and Lu (2015): the noise of a large cohort is small, and so is what it shares with others.
+  \item[(S), a common period shock.] $R_{ij,t} = C_{ij} + \delta_{ij}s_j^2/w_{jt}$ with $C$ positive
+    semidefinite and $s_j^2 > 0$. The first term is a shock that hits cohorts whatever their size,
+    such as inflation or a hard winter, and does not shrink with volume; the second is the cohort's
+    own noise (article 1, Remark~2.4). With one shock and loadings $\lambda_j$, $C_{ij} = \lambda_i\lambda_j$.
+\end{description}
+
+The cohort's own estimate is $\hmu_j = \sum_t a_{jt}\mu_{jt}$, with weights $a_{jt} > 0$ on $T_j$,
+$a_{jt} = 0$ elsewhere, and $\sum_t a_{jt} = 1$. Write $w_{j*} = \sum_{t\in T_j} w_{jt}$. Under (M2)
+we take the volume weights $a_{jt} = w_{jt}/w_{j*}$, which are the inverse-variance weights of article 1.
+Under (S) they need not be, and any fixed weights may be used. Let $\Sigma$ be the covariance matrix
+of the noise of the estimates $\hmu_j$, the \emph{noise table},
+$\Sigma_{ij} = \sum_{t\in T_{ij}} a_{it}a_{jt}R_{ij,t}$, and let $K = \Sigma + \tau^2 I$, the covariance matrix
+of the $\hmu_j$. (Article 1 writes $N$ for $\Sigma$.) In both models $\Sigma$ has the form
+\begin{equation}\label{eq:form}
+  \Sigma_{ij} = g_{ij}M_{ij} + \delta_{ij}d_j, \qquad g_{ij} = \sum_t v_{it}v_{jt},
+\end{equation}
+where $g$ depends on the volumes and weights only:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  & $v_{it}$ (on $T_i$, else $0$) & table $M$ & $d_j$ \\
+  \midrule
+  (M2) & $\sqrt{w_{it}}/w_{i*}$ & $c = (\sigma_i\sigma_j\rho_{ij})$ & $0$ \\
+  (S)  & $a_{it}$ & $C$ & $s_j^2\sum_t a_{jt}^2/w_{jt}$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Under (M2), $g_{ij} = S_{ij}/(w_{i*}w_{j*})$ with $S_{ij} = \sum_{t\in T_{ij}}\sqrt{w_{it}w_{jt}}$,
+and $g_{jj} = 1/w_{j*}$. Under either model $\Sigma$ is positive semidefinite, so $K \succeq \tau^2 I$ is
+positive definite: $x^\top\Sigma x$ is a sum over periods of the variance of
+$\sum_j a_{jt}x_je_{jt}$. Everything article 1 says about the best factor, its range, the price of
+the blend form and balance holds for this $K$ (article 1, Remark~2.3). Its parameters are what the
+present article fits.
+
+\begin{remark}[Fitted and true parameters]\label{rem:fitted}
+  In this article every statement about cost names whether the parameters are true or fitted. The
+  reference for the price of fitting a rule is the \emph{same} rule with the true parameters.
+  The reference matters: the classical B\"uhlmann--Straub estimator of $\tau^2$ fitted to
+  correlated cohorts does not estimate $\tau^2$ (Corollary~\ref{cor:classical}), so a fitted
+  classical rule is not the classical rule with true parameters.
+\end{remark}
+
+% ===========================================================================
+\section{Unbiased estimators}\label{sec:estimators}
+
+Everything in this section is a quadratic form in the data, and its expectation depends on the
+first two moments only. All estimators are built from the residuals
+$r_{jt} = \mu_{jt} - \hmu_j$, $t \in T_j$, and from the cohort means $\hmu_j$.
+
+\begin{lemma}[Residual products]\label{lem:res}
+  For every $i, j$ and $t \in T_{ij}$,
+  \[
+    \mathrm E\,[r_{it}r_{jt}] = (1 - a_{it} - a_{jt})R_{ij,t} + \sum_{s\in T_{ij}} a_{is}a_{js}R_{ij,s} .
+  \]
+\end{lemma}
+\begin{proof}
+  The weights of a cohort sum to one, so the mean $\mu$ and the level $\mu_i$ cancel:
+  $r_{it} = e_{it} - \sum_s a_{is}e_{is}$. Multiply out $\mathrm E[r_{it}r_{jt}]$ and use that noise of
+  different periods is uncorrelated: the four terms are $R_{ij,t}$, $-a_{jt}R_{ij,t}$, $-a_{it}R_{ij,t}$
+  and $\sum_s a_{is}a_{js}R_{ij,s}$.
+\end{proof}
+
+The level variance has dropped out, which is why the noise table can be estimated first and $\tau^2$
+after it.
+
+\subsection{Fixed correlation (M2)}
+
+Put $Q_{ij} = \sum_{t\in T_{ij}}\sqrt{w_{it}w_{jt}}\,r_{it}r_{jt}$ and
+\[
+  n_{ij} = |T_{ij}| - \sum_{t\in T_{ij}}\frac{w_{it}}{w_{i*}} - \sum_{t\in T_{ij}}\frac{w_{jt}}{w_{j*}}, \qquad
+  \hat c_{ij} = \frac{Q_{ij}}{n_{ij} + S_{ij}^2/(w_{i*}w_{j*})}, \qquad
+  \hat\Sigma_{ij} = g_{ij}\hat c_{ij},
+\]
+with $\hat c_{ij} = \hat\Sigma_{ij} = 0$ when $T_{ij}$ is empty. The count $n_{ij}$ is the number of shared
+periods less the two cohorts' shares of their own volume in them.
+
+\begin{theorem}[Unbiased noise table, fixed correlation]\label{thm:m2}
+  Assume (M2). If $T_{ij}$ has at least two periods, or has one period and both cohorts are observed in
+  some other period too, then $\mathrm E\,\hat c_{ij} = c_{ij}$ and $\mathrm E\,\hat\Sigma_{ij} = \Sigma_{ij}$.
+  If $T_{ij}$ is empty, then $\hat\Sigma_{ij} = 0 = \Sigma_{ij}$.
+\end{theorem}
+\begin{proof}
+  Multiply Lemma~\ref{lem:res} by $\sqrt{w_{it}w_{jt}}$. Since $\sqrt{w_{it}w_{jt}}\,R_{ij,t} = c_{ij}$ and
+  $\sum_s a_{is}a_{js}R_{ij,s} = c_{ij}S_{ij}/(w_{i*}w_{j*})$, summing over $T_{ij}$ gives
+  \[
+    \mathrm E\,Q_{ij} = c_{ij}\Bigl(n_{ij} + \frac{S_{ij}^2}{w_{i*}w_{j*}}\Bigr).
+  \]
+  The factor is positive under the condition: with two or more shared periods each share sum is at most one,
+  so $n_{ij} \ge 0$, and $S_{ij} > 0$; with one shared period $t$ the factor is
+  $(1 - w_{it}/w_{i*})(1 - w_{jt}/w_{j*}) > 0$. An empty $T_{ij}$ gives $g_{ij} = 0$.
+\end{proof}
+
+On the diagonal the factor is $|T_j| - 1$, so $\hat c_{jj}$ is the B\"uhlmann--Straub
+$\hat\sigma_j^2 = \frac1{|T_j| - 1}\sum_{t\in T_j}w_{jt}r_{jt}^2$, needing $|T_j| \ge 2$. For equal
+histories $n_{ij} = T - 2$ and $\hat\Sigma_{ij} = Q_{ij}/\bigl(S_{ij} + (T-2)w_{i*}w_{j*}/S_{ij}\bigr)$,
+the estimator of Andblom (2023), eqs.~(37)--(41). Replacing $n_{ij}$ by $|T_{ij}| - 2$ for unequal
+histories biases it unless $T_i = T_j$.
+
+\subsection{A common shock (S)}
+
+Put $d_{ijt} = 1 - a_{it} - a_{jt} + \sum_{s\in T_{ij}}a_{is}a_{js}$. For a shared-period pair $i \ne j$
+let
+\[
+  \hat C_{ij} = \frac{\sum_{t\in T_{ij}}r_{it}r_{jt}}{\sum_{t\in T_{ij}}d_{ijt}},
+\]
+and $\hat C_{ij} = 0$ (it enters nothing) when $T_{ij}$ is empty.
+
+\begin{theorem}[Unbiased shock covariances]\label{thm:shockcross}
+  Assume (S), $i \ne j$, and the condition of Theorem~\ref{thm:m2} on $T_{ij}$. Then
+  $\mathrm E\,\hat C_{ij} = C_{ij}$.
+\end{theorem}
+\begin{proof}
+  Here $R_{ij,t} = C_{ij}$ for every period, so Lemma~\ref{lem:res} says
+  $\mathrm E[r_{it}r_{jt}] = d_{ijt}C_{ij}$. The sum $\sum_{T_{ij}}d_{ijt}$ is
+  $n'_{ij} + |T_{ij}|\sum_s a_{is}a_{js}$ with $n'_{ij} = |T_{ij}| - \sum_{T_{ij}}a_{it} - \sum_{T_{ij}}a_{jt}$,
+  which is positive when $|T_{ij}| \ge 2$; with one shared period $t$ it is $(1 - a_{it})(1 - a_{jt}) > 0$.
+\end{proof}
+
+The diagonal holds two unknowns, the cohort's shock variance $C_{jj}$ and its own noise $s_j^2$. By
+Lemma~\ref{lem:res},
+\[
+  \mathrm E\,r_{jt}^2 = d_{jjt}\,C_{jj} + h_{jt}\,s_j^2, \qquad
+  h_{jt} = \frac{1 - 2a_{jt}}{w_{jt}} + \sum_s\frac{a_{js}^2}{w_{js}},
+\]
+so for any period weights $u_t$ the sum $Q_j(u) = \sum_{t\in T_j}u_tr_{jt}^2$ has expectation
+$\alpha_j(u)C_{jj} + \beta_j(u)s_j^2$ with $\alpha_j(u) = \sum_tu_td_{jjt}$ and
+$\beta_j(u) = \sum_tu_th_{jt}$. Two weightings give two equations.
+
+\begin{theorem}[Unbiased shock and process variances]\label{thm:shockdiag}
+  Assume (S). Let $u, v$ be two weightings with
+  $\Delta_j = \alpha_j(u)\beta_j(v) - \alpha_j(v)\beta_j(u) \ne 0$, and put
+  \[
+    \hat C_{jj} = \frac{\beta_j(v)Q_j(u) - \beta_j(u)Q_j(v)}{\Delta_j}, \qquad
+    \hat s_j^2 = \frac{\alpha_j(u)Q_j(v) - \alpha_j(v)Q_j(u)}{\Delta_j} .
+  \]
+  Then $\mathrm E\,\hat C_{jj} = C_{jj}$ and $\mathrm E\,\hat s_j^2 = s_j^2$. With volume weights
+  $a_{jt} = w_{jt}/w_{j*}$, $u_t = 1$ and $v_t = w_{jt}$, one has $\Delta_j < 0$ whenever $|T_j| \ge 3$ and
+  the volumes of the cohort are not all equal.
+\end{theorem}
+\begin{proof}
+  The first claim is Cramer's rule applied to the two expectations, which are linear. For the second,
+  write $n = |T_j|$, $W = w_{j*}$, $Q = \sum_tw_{jt}^2$, $R = \sum_t1/w_{jt}$. A direct computation gives
+  $\Delta_j W^2 = -F$ with $F = (W^2 - Q)(WR - n^2) - 2(n-1)(nQ - W^2)$ and
+  \[
+    2F = \sum_{s,t\in T_j}\frac{(w_{js} - w_{jt})^2}{w_{js}w_{jt}}
+      \Bigl((W - w_{js} - w_{jt})^2 + (Q - w_{js}^2 - w_{jt}^2)\Bigr).
+  \]
+  Every term is nonnegative, and for two unequal volumes a third period makes the bracket positive.
+\end{proof}
+
+The noise table is then $\hat\Sigma_{ij} = g_{ij}\hat C_{ij}$ for $i \ne j$ and
+$\hat\Sigma_{jj} = g_{jj}\hat C_{jj} + \hat s_j^2\sum_ta_{jt}^2/w_{jt}$, unbiased for $\Sigma$. The two
+variances, separately, need a cohort whose volume moves over time.
+
+\begin{proposition}[Constant volume]\label{prop:const}
+  Assume (S) and $w_{jt} = W$ for all $t \in T_j$.
+  \begin{enumerate}
+    \item[(a)] No quadratic function of the data is unbiased for $s_j^2$ in every model with these volumes.
+    \item[(b)] If $|T_j| \ge 2$,
+      $\hat\Sigma_{jj} = \dfrac{g_{jj}}{\sum_{T_j}d_{jjt}}\displaystyle\sum_{t\in T_j}r_{jt}^2$ is unbiased
+      for $\Sigma_{jj}$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (a) Replacing $(C_{jj}, s_j^2)$ by $(C_{jj} + s_j^2/(2W), s_j^2/2)$ changes no covariance of the data
+  but halves $s_j^2$; a quadratic function has one expectation in both models.
+  (b) At constant volume $h_{jt} = d_{jjt}/W$, so
+  $\mathrm E\sum r_{jt}^2 = (\sum d_{jjt})(C_{jj} + s_j^2/W)$, and $\Sigma_{jj} = g_{jj}(C_{jj} + s_j^2/W)$.
+  The sum $\sum d_{jjt} = |T_j| - 2 + |T_j|g_{jj}$ is positive.
+\end{proof}
+
+So $K$ does not need the two variances apart, and two periods are enough, as under (M2). With
+varying volumes one may use the two weightings of Theorem~\ref{thm:shockdiag} (three periods under volume
+weights), or any one weighting $u$ with $\alpha_j(u) = g_{jj}$ and
+$\beta_j(u) = \sum_ta_{jt}^2/w_{jt}$, which makes $Q_j(u)$ unbiased for $\Sigma_{jj}$. One case is left
+out: two periods, volume weights and unequal volumes identify neither the two variances nor $\Sigma_{jj}$. There the two residuals of a cohort are
+multiples of one difference, whose square has expectation $2C_{jj} + s_j^2(1/w_{j1} + 1/w_{j2})$, not a multiple
+of $\Sigma_{jj}$. Equal period weights $a_{jt} = 1/2$ identify $\Sigma_{jj}$ for any volumes.
+
+That the two variances are identified does not make them well estimated. In a simulation of ours with six
+cohorts of different size, a shock small next to the cohorts' own noise and six or 24 periods with varying
+volumes, at least one $\hat C_{jj}$ came out zero or negative in $93.5$ to $96.7\%$ of the data sets. The
+combination $\hat\Sigma_{jj}$ is what $K$ needs.
+
+\subsection{The level variance and \texorpdfstring{$\hat K$}{K-hat}}
+
+Choose fixed portfolio weights $x_j$ with $\sum_jx_j = 1$ and $\sum_jx_j^2 \ne 1$ (any positive weights
+with $J \ge 2$), put $\bar\mu = \sum_ix_i\hmu_i$ and $B = \sum_jx_j(\hmu_j - \bar\mu)^2$.
+
+\begin{theorem}[Unbiased $\hat\tau^2$ and $\hat K$]\label{thm:tau}
+  In either model, let $\hat\Sigma$ be any estimator with $\mathrm E\,\hat\Sigma_{ij} = \Sigma_{ij}$ for all
+  $i, j$, and put
+  \[
+    \hat\tau^2 = \frac{B - \sum_jx_j\hat\Sigma_{jj} + x^\top\hat\Sigma x}{1 - \sum_jx_j^2}, \qquad
+    \hat K = \hat\Sigma + \hat\tau^2I .
+  \]
+  Then $\mathrm E\,\hat\tau^2 = \tau^2$ and $\mathrm E\,\hat K_{ij} = K_{ij}$.
+\end{theorem}
+\begin{proof}
+  The deviation $\hmu_j - \bar\mu = \sum_i(\delta_{ij} - x_i)\hmu_i$ has coefficients summing to zero, so
+  its mean is zero and $\mathrm E(\hmu_j - \bar\mu)^2 = \sum_{i,k}(\delta_{ij} - x_i)(\delta_{kj} - x_k)K_{ik}$.
+  Weighting by $x_j$ and summing, for a symmetric matrix $A$ in place of $K$,
+  \[
+    \sum_jx_j\sum_{i,k}(\delta_{ij} - x_i)(\delta_{kj} - x_k)A_{ik} = \sum_jx_jA_{jj} - x^\top Ax .
+  \]
+  With $A = K = \Sigma + \tau^2I$ this gives
+  $\mathrm E\,B = \sum_jx_j\Sigma_{jj} - x^\top\Sigma x + \tau^2(1 - \sum_jx_j^2)$. The estimators of
+  $\Sigma_{ij}$ remove the first two terms in expectation.
+\end{proof}
+
+One statement covers both models and unequal histories: whatever unbiased noise table is at hand
+(Theorems~\ref{thm:m2}--\ref{thm:shockdiag}, Proposition~\ref{prop:const}), $\tau^2$ and $K$ follow.
+The natural weights are $x_j = w_{j*}/w_{**}$, $w_{**} = \sum_jw_{j*}$, which under (M2) and equal
+histories give eq.~(39) of Andblom (2023). The conditions are $J \ge 2$ and, per pair and per cohort,
+enough periods as stated above.
+
+\begin{corollary}[The classical estimator on correlated cohorts]\label{cor:classical}
+  Assume (M2), equal histories with $T \ge 2$ and $J \ge 2$, and $\sigma_j = \sigma$ for all $j$. The
+  classical B\"uhlmann--Straub estimator
+  \[
+    \hat\tau^2_{\mathrm{BS}} = \frac{\sum_jw_{j*}(\hmu_j - \bar\mu)^2 - (J-1)\hat\sigma^2}
+      {w_{**} - \sum_jw_{j*}^2/w_{**}}, \qquad \hat\sigma^2 = \frac1J\sum_j\hat\sigma_j^2,
+  \]
+  with $\bar\mu$ the volume-weighted mean of the $\hmu_j$, has expectation $\tau^2 - \bar c$, where
+  \[
+    \bar c = \frac{\sum_{i\ne k}w_{i*}w_{k*}\Sigma_{ik}}{\sum_{i\ne k}w_{i*}w_{k*}}
+  \]
+  is the volume-weighted average noise covariance between cohort means. In particular it is unbiased for
+  independent cohorts.
+\end{corollary}
+\begin{proof}
+  $\Sigma_{jj} = \sigma^2/w_{j*}$, so by the display in the proof of Theorem~\ref{thm:tau}, with
+  $x_j = w_{j*}/w_{**}$, $\mathrm E\sum_jw_{j*}(\hmu_j - \bar\mu)^2 = (J-1)\sigma^2
+  - \sum_{i \ne k}w_{i*}w_{k*}\Sigma_{ik}/w_{**} + \tau^2\bigl(w_{**} - \sum_jw_{j*}^2/w_{**}\bigr)$. The term
+  $\hat\sigma^2$ is unbiased for $\sigma^2$, and
+  $w_{**}(w_{**} - \sum_jw_{j*}^2/w_{**}) = \sum_{i\ne k}w_{i*}w_{k*}$.
+\end{proof}
+
+Positively correlated cohorts move together, so they look more alike than their levels are. (The
+average of the $\hat\sigma_j^2$ is taken with $1/J$; Andblom (2023), eq.~(13), has $1/T$, a misprint.)
+
+% ===========================================================================
+\section{From estimates to a usable \texorpdfstring{$\hat K$}{K-hat}}\label{sec:repair}
+
+Unbiased is not the same as usable. $\hat\tau^2$ is a difference and can be negative, and a noise table
+estimated entry by entry need not be positive semidefinite, so $\hat K$ need not be invertible. How often
+this happens depends on the portfolio. In a simulation of ours with six cohorts of different size and six or 24
+periods, under (M2) and under a common shock, with normal and heavy-tailed noise, the raw $\hat K$ was
+not positive definite in up to $18.9\%$ of the data sets, and a negative $\hat\tau^2$ alone accounts for up
+to $10.9\%$.
+
+The repair has three steps. Truncate $\hat\tau^2$ at zero, writing $\hat\tau^2_+ = \max(\hat\tau^2, 0)$.
+Truncate the variances: under (S), replace $\hat C_{jj}$ and $\hat s_j^2$ by their positive parts, and set
+to zero the off-diagonal entries of a cohort whose $\hat C_{jj}$ is then zero. Finally damp: multiply
+the off-diagonal entries of the table $\hat M$ (that is $\hat c$ under (M2), $\hat C$ under (S)) by a
+factor $\theta \in [0, 1)$. Write $\hat M^\theta$ for the result,
+$\hat\Sigma^\theta_{ij} = g_{ij}\hat M^\theta_{ij} + \delta_{ij}\hat d_j$ and
+$\hat K^\theta = \hat\Sigma^\theta + \hat\tau^2_+I$. The truncation and the damping give up unbiasedness;
+what they buy is an inverse.
+
+\begin{proposition}[When the damped $\hat K$ is positive definite]\label{prop:damped}
+  Let $\hat M$ be symmetric with $\hat M_{jj} \ge 0$ and $\hat M_{ij} = 0$ whenever $\hat M_{ii}\hat M_{jj} = 0$,
+  let $\hat d_j \ge 0$ and $g_{jj}\hat M_{jj} + \hat d_j > 0$ for every $j$. Let $\hat R$ be the correlation table
+  of $\hat M$, with $\hat R_{jj} = 1$ and zeros in the row of a cohort with $\hat M_{jj} = 0$. If
+  \begin{equation}\label{eq:lmin}
+    \theta\hat R + (1 - \theta)I \text{ is positive definite},
+    \quad\text{i.e.\ for } \theta > 0 : \ \lambda_{\min}(\hat R) > -\frac{1 - \theta}{\theta},
+  \end{equation}
+  then $\hat K^\theta$ is positive definite for every $\hat\tau^2_+ \ge 0$. In particular this holds for every
+  $\theta \in [0, 1)$ when $\hat R$ is positive semidefinite.
+\end{proposition}
+\begin{proof}
+  With $D = \diag(\hat M_{jj}^{1/2})$ one has $\hat M^\theta = D\,(\theta\hat R + (1-\theta)I)\,D$, which is
+  positive semidefinite. Using $g_{ij} = \sum_tv_{it}v_{jt}$,
+  \[
+    x^\top\hat\Sigma^\theta x = \sum_t(v_t\circ x)^\top\hat M^\theta(v_t\circ x) + \sum_j\hat d_jx_j^2,
+  \]
+  where $(v_t\circ x)_j = v_{jt}x_j$. Both sums are nonnegative. For $x \ne 0$ take $j$ with $x_j \ne 0$. If
+  $\hat M_{jj} > 0$, then $v_{jt} > 0$ for some $t$ and $D(v_t\circ x) \ne 0$, so that term is positive; if
+  $\hat M_{jj} = 0$, then $\hat d_j > 0$.
+\end{proof}
+
+The condition \eqref{eq:lmin} is exact for the damped table $\hat M^\theta$ when all its variances are
+positive; for $\hat K^\theta$ it is sufficient, not necessary, since $\hat d$ and $\hat\tau^2_+$ add to the
+diagonal. It can fail: three cohorts whose estimated correlations are all $-1$ have $\lambda_{\min} = -1$
+and stay indefinite for every $\theta > 1/2$. Do not rely on the estimated correlation table being positive
+semidefinite. In our simulation with unequal histories under (M2) it was so in no data set (smallest
+eigenvalue down to $-0.58$), while \eqref{eq:lmin} with $\theta = 1/2$ held in every one. Under the common
+shock, where tiny estimated shock variances make $\hat R$ wild, \eqref{eq:lmin} failed in part of the data
+sets and $\hat K^\theta$ was still positive definite. In every data set of every world, damping with
+$\theta \le 0.8$ gave a positive definite $\hat K^\theta$; truncation alone ($\theta = 1$) failed in up to
+$6.3\%$. These are findings about the worlds simulated, not a theorem. If \eqref{eq:lmin} fails, the
+negative eigenvalues of $\hat M$ can be clipped to zero first; then $\hat R$ is positive semidefinite.
+
+\subsection{How much to damp}
+
+For the table itself the best damping has a closed form, when each off-diagonal estimate $\hat s_k$ has
+mean $s_k$ and variance $V_k$.
+
+\begin{proposition}[The optimal damping of a table]\label{prop:theta}
+  Let $\mathcal L(\theta) = \mathrm E\sum_k(\theta\hat s_k - s_k)^2$, $\Sigma_s = \sum_ks_k^2$ and
+  $\Sigma_V = \sum_kV_k$ with $\Sigma_s + \Sigma_V > 0$, and $\theta^* = \Sigma_s/(\Sigma_s + \Sigma_V)$. Then
+  \[
+    \mathcal L(\theta) = \mathcal L(\theta^*) + (\Sigma_s + \Sigma_V)(\theta - \theta^*)^2 ,
+  \]
+  so $\theta^* \in [0, 1]$ is the best damping: signal over signal plus noise. A $\theta$ is no worse than
+  both no damping ($\theta = 1$) and dropping the correlations ($\theta = 0$) if and only if
+  $|\theta - \theta^*| \le \min(\theta^*, 1 - \theta^*)$. Damping a positive semidefinite table by $\theta^*$
+  keeps it positive semidefinite, and positive definite if its diagonal is positive and $\Sigma_V > 0$.
+\end{proposition}
+\begin{proof}
+  $\mathrm E(\theta\hat s_k - s_k)^2 = \theta^2(s_k^2 + V_k) - 2\theta s_k^2 + s_k^2$, so
+  $\mathcal L(\theta) = \theta^2(\Sigma_s + \Sigma_V) - 2\theta\Sigma_s + \Sigma_s$, a parabola with its minimum at $\theta^*$. Comparing
+  $\mathcal L(\theta)$ with $\mathcal L(1)$ gives $|\theta - \theta^*| \le 1 - \theta^*$, and with
+  $\mathcal L(0)$ gives $|\theta - \theta^*| \le \theta^*$. For the last claim, the damped
+  table is $\theta^*A + (1 - \theta^*)\diag(A)$ for the undamped table $A$, with $\theta^* \in [0, 1]$, and
+  $\theta^* < 1$ when $\Sigma_V > 0$.
+\end{proof}
+
+This is the zero-target shrinkage intensity of Ledoit and Wolf (2004) and Sch\"afer and Strimmer (2005).
+Two limits apply. The loss is on the table, not on the rates, and $s_k$ and $V_k$ are unknown: $V_k$
+depends on fourth moments, so a plug-in $\hat\theta$ needs a further model and has no theorem here. In our
+simulations the rates want less damping than the table does (Andblom 2026b).
+
+The rates themselves have a worst case. Suppose all noise correlations equal $r \in [0, 1)$ and the
+\emph{true} parameters are used, but with the off-diagonal noise covariances multiplied by
+$\theta \in [0, 1]$. Then the best linear unbiased predictor of this damped model has, for every cohort, at
+most $(A' + a')^2/(4a'A')$ times the mean squared error of the best, where
+\[
+  a' = \frac{1 - r}{1 - \theta r}, \qquad A' = \frac{1 + (J-1)r}{1 + \theta(J-1)r} .
+\]
+At $\theta = 0$ this is the bound for ignoring the correlation (article 1, Proposition~4.9), and at
+$\theta = 1$ it is one. The proof is that of Proposition~4.9 with the two-sided inequality
+$a'\tilde Q \le Q \le A'\tilde Q$ for the damped form $\tilde Q$ in place of
+$\lambda_{\min}\tilde Q \le Q \le \lambda_{\max}\tilde Q$. It concerns true parameters and says nothing
+about estimated ones.
+
+Two instabilities remain after the repair. The factor $\hat z_j$ is defined only when $\hat b \ne e_j$, and
+blows up near that point while the own-data weight stays bounded (article 1, Section~5); and
+$\hat\tau^2_+ = 0$ makes every $\hat z_j$ zero.
+
+% ===========================================================================
+\section{A fit with no hand-set constant}\label{sec:fit}
+
+A damping factor is a number somebody chooses. A fit with fewer covariance parameters needs none.
+
+\subsection{One correlation}
+
+Under (M2) let $\rho_{ij} = \rho$ for all $i \ne j$. With the true $\sigma_j$ the pooled moment estimator
+\[
+  \hat\rho = \frac{\sum_{i\ne j}Q_{ij}}
+    {\sum_{i\ne j}\sigma_i\sigma_j\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)}
+\]
+is unbiased for $\rho$ whenever the denominator is not zero: by the proof of Theorem~\ref{thm:m2},
+$\mathrm E\,Q_{ij} = \rho\,\sigma_i\sigma_j\bigl(n_{ij} + S_{ij}^2/(w_{i*}w_{j*})\bigr)$. The fit that is
+used replaces $\sigma_j$ by estimates $\tilde\sigma_j > 0$ and takes $\hat c_{ij} = \hat\rho\,\tilde\sigma_i\tilde\sigma_j$
+off the diagonal, $\hat c_{jj} = \tilde\sigma_j^2$, with $\hat\rho$ clipped to $[0, 1)$. The variances
+$\tilde\sigma_j^2$ come from each cohort's $\hat\sigma_j^2$ blended with the pooled variance by a
+credibility factor that is itself fitted by moment equations (B\"uhlmann--Straub one level up;
+Andblom 2026b), so nothing is set by hand.
+
+\begin{proposition}[No damping is needed]\label{prop:onecorr}
+  Let $\tilde\sigma_j > 0$, $0 \le \hat\rho < 1$ and $\hat\tau^2_+ \ge 0$. Then
+  $\hat K = \hat\Sigma + \hat\tau^2_+I$ with $\hat\Sigma_{ij} = g_{ij}\hat c_{ij}$ is positive definite.
+\end{proposition}
+\begin{proof}
+  The table is $\hat c = D\bigl((1 - \hat\rho)I + \hat\rho\,\one\one^\top\bigr)D$ with
+  $D = \diag(\tilde\sigma_j)$, and the middle factor is positive definite. The proof of
+  Proposition~\ref{prop:damped} applies with it in place of $\theta\hat R + (1 - \theta)I$ and $\hat d = 0$.
+\end{proof}
+
+What is proved for this fit is the model, $\hat K \succ 0$, the blend's weights given $\hat K$, and the
+unbiasedness of $\hat\rho$ with the true $\sigma_j$. It is \emph{not} proved that the fitted
+$\tilde\sigma_j^2$ are unbiased, and with $\tilde\sigma_j$ in place of $\sigma_j$ the pooled $\hat\rho$ is
+biased: the credibility-weighted variances sit below the raw ones in level in our simulations, and a lower
+level divides into $\hat\rho$. One exact fact limits what this matters: if every $\tilde\sigma_j$ is
+multiplied by $\lambda \ne 0$, then $\hat\rho$ is divided by $\lambda^2$ and every off-diagonal
+$\hat\rho\,\tilde\sigma_i\tilde\sigma_j$ is unchanged. The level error of the $\tilde\sigma_j$ goes into
+$\hat\rho$ and the diagonal, not into the off-diagonal of $\hat K$. Removing the bias of $\hat\rho$ did not
+improve the rates in our simulations (Andblom 2026b).
+
+Under a common shock the analogue is one shock covariance: if $C_{ij} = c$ for all $i \ne j$, the average
+$\frac1{J(J-1)}\sum_{i\ne j}\hat C_{ij}$ is unbiased for $c$, under the conditions of
+Theorem~\ref{thm:shockcross} and without any volume variation. More generally
+$\sum_{i\ne j}\hat C_{ij}/\sum_{i\ne j}m_{ij}$ is unbiased for $c$ when $C_{ij} = c\,m_{ij}$ with known
+$m_{ij}$ (for $m_{ij} = \sigma_i\sigma_j$, one shock correlation with given shock standard deviations).
+
+One common correlation is a modelling choice, and so is clipping at zero: the theory allows a negative
+$\rho$.
+
+\subsection{Why one correlation, and not one covariance}
+
+The other one-parameter model, one common noise covariance for every pair, fits (M2) badly. Let the noise
+variance of $\hmu_j$ be $v_j = \sigma^2/w_j$, with one correlation $\rho > 0$, so that
+$\Sigma_{ik} = \rho\sigma^2/\sqrt{w_iw_k}$, and let $\bar c$ be the average of $\Sigma_{ik}$ over $i \ne k$.
+
+\begin{proposition}[One common covariance needs nearly equal volumes]\label{prop:commoncov}
+  With $J \ge 2$ and $\rho \le 1$:
+  \begin{enumerate}
+    \item[(a)] $\bar c > v_j$ if and only if
+      $\rho\,\dfrac1{J(J-1)}\displaystyle\sum_{i\ne k}\frac{w_j}{\sqrt{w_iw_k}} > 1$.
+    \item[(b)] If $\max w/\min w \le 1/\rho$, then $\bar c \le v_j$ for every $j$. If
+      $w_k < \rho^2w_j$ for every $k \ne j$, then $\bar c > v_j$; for two cohorts $\rho^2w_1 > w_2$ is exact.
+    \item[(c)] If $\bar c > v_j$, the factor $\tau^2/(\tau^2 + v_j - \bar c)$ of the fitted model with common
+      covariance $\bar c$ is unbounded over $\tau^2 > 0$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (a) is the definition divided by $v_j > 0$. (b) Every term $w_j/\sqrt{w_iw_k}$ is at most
+  $\max w/\min w$, which gives the first claim. In the second, a term of a pair containing $j$ is
+  $\sqrt{w_j/w_k} > 1/\rho$ and a term of a pair without $j$ exceeds $1/\rho^2 \ge 1/\rho$. For two cohorts both
+  terms are $\sqrt{w_1/w_2}$. (c) The denominator vanishes at $\tau^2 = \bar c - v_j$.
+\end{proof}
+
+With $\rho = 0.6$, $\sigma^2 = 1$ and volumes $3$ and $1$: $\bar c = 0.346 > v_1 = 0.333$, and the large
+cohort's factor is unbounded as $\tau^2$ approaches $\bar c - v_1 \approx 0.013$. The formula
+$z_j = \tau^2/(\tau^2 + v_j - \bar c)$ is that of equal covariances (article 1, Corollary~4.5). The model is
+harmless with equal volumes and not with a spread of sizes.
+
+\subsection{Misstating the noise variance}
+
+A fit plugs an estimate of the noise variance into the factor, and the two directions of error do not cost
+the same.
+
+\begin{remark}\label{rem:misstate}
+  Let the best factor be $z^* = \tau^2/(\tau^2 + \sigma^2)$, as for independent cohorts, and let
+  $z(s) = \tau^2/(\tau^2 + s)$. The error of the blend grows with $(z(s) - z^*)^2$. Misstating $\sigma^2$
+  by a factor $c > 1$, understating it ($s = \sigma^2/c$) costs more than overstating it ($s = c\sigma^2$)
+  if and only if $z^* < 1/2$. Indeed, with $r = \sigma^2/\tau^2$,
+  \[
+    z(\sigma^2/c) - z^* = \frac{r(c-1)}{(c+r)(1+r)}, \qquad z^* - z(c\sigma^2) = \frac{r(c-1)}{(1+r)(1+cr)},
+  \]
+  and $c + r < 1 + cr$ if and only if $r > 1$. So for a small, noisy cohort ($z^* < 1/2$) it is safer to
+  err upwards in the noise variance, and for a large one downwards; the estimate of $\sigma_j^2$ that is
+  best for the rates need not be the one closest to $\sigma_j^2$.
+\end{remark}
+
+\subsection{Removing a year effect first}
+
+A common remedy for correlation is to subtract an average year effect, computed from the same cohorts, before
+fitting. Then a fitted correlation is no longer a measure of the market's.
+
+\begin{proposition}[A pooled $\hat\rho$ after removing a year effect]\label{prop:year}
+  Let the volumes be the same for all cohorts, $w_{jt} = u_t$, with equal histories and $T \ge 2$, and let the
+  data satisfy $\sum_j\mu_{jt} = \text{constant}$ in every period, as after subtracting each period's cohort
+  mean. Let $J \ge 2$ and $\hat\sigma_j > 0$ be the cohorts' own estimates. Then, whatever the true
+  covariances, the pooled $\hat\rho$ with $\hat\sigma_j$ in place of $\sigma_j$ is
+  \[
+    \hat\rho = -\frac{\sum_j\hat\sigma_j^2}{\sum_{i\ne j}\hat\sigma_i\hat\sigma_j} \le -\frac1{J-1},
+  \]
+  with equality when the $\hat\sigma_j$ agree.
+\end{proposition}
+\begin{proof}
+  The period sums of the data are constant, so the residuals sum to zero over cohorts in every period:
+  $\sum_ir_{it} = 0$. Hence $\sum_{i,j}Q_{ij} = \sum_tu_t(\sum_ir_{it})^2 = 0$, so
+  $\sum_{i\ne j}Q_{ij} = -\sum_jQ_{jj} = -(T-1)\sum_j\hat\sigma_j^2$. With equal volumes
+  $S_{ij}^2/(w_{i*}w_{j*}) = 1$ and $n_{ij} = T - 2$, so each term of the denominator is
+  $(T-1)\hat\sigma_i\hat\sigma_j$. The bound is the Cauchy--Schwarz inequality
+  $(\sum_j\hat\sigma_j)^2 \le J\sum_j\hat\sigma_j^2$.
+\end{proof}
+
+So after detrending, a pooled $\hat\rho$ near zero is what the arithmetic forces for large $J$, not
+evidence that the cohorts are independent. Read correlation by structure (distance, region) against a
+comparison baseline, not from the pooled $\hat\rho$.
+
+% ===========================================================================
+\section{The exact excess error of fitting}\label{sec:price}
+\emph{Draft: not yet written.}
+
+\section{Reading the price}\label{sec:reading}
+\emph{Draft: not yet written.}
+
+\section{Conclusion}\label{sec:conclusion}
+\emph{Draft: not yet written.}
+
+\section*{Statement on the use of AI}
+\emph{Draft: not yet written.}
+
+% ===========================================================================
+\section*{References}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+\bib{Andblom, M. (2023). Generalized B\"uhlmann--Straub credibility theory for correlated data. Master thesis 2023:2, Stockholm University.}
+\bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. SSRN working paper.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026b). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{Ledoit, O. and Wolf, M. (2004). Honey, I shrunk the sample covariance matrix. \emph{J. Portf.\ Manag.} 30(4), 110--119.}
+\bib{Poon, J. and Lu, Y. (2015). A spatial cross-sectional credibility model with dependence among risks. \emph{N. Am.\ Actuar.\ J.} 19(4), 289--310.}
+\bib{Sch\"afer, J. and Strimmer, K. (2005). A shrinkage approach to large-scale covariance matrix estimation and implications for functional genomics. \emph{Stat.\ Appl.\ Genet.\ Mol.\ Biol.} 4(1), article 32.}
+\endgroup
+
+\end{document}
