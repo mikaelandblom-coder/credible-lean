@@ -62,7 +62,7 @@ the data with the same, known parameters.
 times its developed share.} For a known development pattern, cell noise proportional to the expected claims and no calendar-year effect, this loses nothing against using every cell. On the paid workers' compensation triangle of the CAS
 Schedule P data ($83$ companies, fitted model taken as true), dropping the latest $1$, $2$, $3$ or $5$ years costs $2.3$, $8.2$, $17.9$ or $51\%$ of the level error
 against entering them so, and entering them as if mature costs $14.9\%$. These figures assume no year effect. With a year
-effect shared by the cohorts, a large company's young year deserves nearly a mature year's weight rather than its developed share
+effect specific to each company, a large company's young year deserves nearly a mature year's weight rather than its developed share
 of it: dropping it then costs more (about $5$--$9\%$ for the latest year instead of $2.8\%$, largest third of the companies), and entering it as mature costs little ($0$--$3\%$).
 A Bornhuetter--Ferguson ultimate used as data with the noise of a mature year is shrunk twice (with its exact variance it can instead get too much weight in small cohorts), and a year's own ultimate loss ratio is predicted best by
 Bornhuetter--Ferguson with the credibility estimate of its level as prior (Mack's credible reserve).
@@ -87,7 +87,7 @@ computed, two routine steps are taken: the half-reported year is dropped, or gro
 and each card's months are collapsed to one loss cost per card.
 \emph{Dropping the young year is not free.} Entered as its chain-ladder ultimate with the noise of half its volume, the half-reported year loses nothing
 against using every cell. On the paid workers' compensation triangle of the CAS Schedule P data ($83$ companies), dropping the latest $1$, $2$, $3$, $5$ accident years costs
-$2.3$, $8.2$, $17.9$, $51\%$ of the level error against entering them as chain-ladder ultimates (Section~\ref{sec:immature}); entering them as if mature costs $14.9\%$. With a year effect shared by the cohorts, a large
+$2.3$, $8.2$, $17.9$, $51\%$ of the level error against entering them as chain-ladder ultimates (Section~\ref{sec:immature}); entering them as if mature costs $14.9\%$. With a year effect specific to each company, a large
 company's young year deserves nearly a mature year's weight, so dropping it costs more and entering it as mature costs little.
 Entered as a Bornhuetter--Ferguson ultimate with the noise of a mature year, the half-reported year is shrunk twice, with $11\%$ more error in one example of Section~\ref{sec:immature}.
 \emph{Collapsing to cohort means is free in one noise model and not in the other.} A heavy-travel month hits every card; under a common shock, proportional card volumes no longer make
@@ -748,7 +748,7 @@ Using less than all the data has an exact price, Theorem~\ref{thm:price}, for ev
 \begin{enumerate}
   \item \emph{Do not drop the young years; enter each as its chain-ladder ultimate, with the noise of volume $w\,p$.} This loses nothing against all its cells.
     On the CAS workers' compensation triangle, dropping the latest $1$, $2$, $3$, $5$ accident years costs $2.3$, $8.2$, $17.9$, $51\%$ of the level error against this rule,
-    and entering them with the noise of a mature year $14.9\%$. The qualifier: these prices assume no year effect. Where a year effect is shared by the cohorts, a large company's
+    and entering them with the noise of a mature year $14.9\%$. The qualifier: these prices assume no year effect. Where each company has its own year effect, a large company's
     young year deserves nearly a mature year's weight, not $p$ of it: dropping it then costs more ($5$--$9\%$ for the latest year, largest third) and entering it as mature costs little ($0$--$3\%$); a small company's is closer to $p$ of it.
     A Bornhuetter--Ferguson ultimate used as data with the noise of a mature year is shrunk twice; with its exact variance, but no covariance with the level, it is shrunk twice only where the mature credibility factor exceeds $1/(3-p)$ and gets too much weight below.
   \item \emph{Check the noise model and the volumes before collapsing to cohort means.} If each cohort's volume is constant over time, the means cost nothing.

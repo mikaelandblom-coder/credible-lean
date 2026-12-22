@@ -92,6 +92,12 @@ Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### Found while placing Findings 124 and 125 (2026-12-22)
+
+- **A summary keeps what an effect belongs to.** Article 3's abstract, introduction and conclusion called the year effect "shared by the
+  cohorts" where Section 5 fits one specific to each company and year. The two need different remedies (more weight on young years;
+  a mean per accident year). Check every summary of a random effect against its index: company, year, or both.
+
 ### Second Deep Review of article 3 (2026-12-21)
 
 - **Every summary line repeats its theorem's qualifiers.** Abstract, contributions and conclusion restate results in short form;
@@ -203,6 +209,24 @@ easily a reader can follow the proofs:
   volume-weighted means (3.99 % in a crossing world, S179); only precision weights make them lossless. The proof pass found it in the abstract.
 - **A data yardstick can be exact.** For one Bühlmann–Straub rate with factor `z`, an error ratio `1 + r` is the error of discarding the share
   `r/((1 + r)z)` of the cohort's data (article 3, Section 4); prefer it to the first-order `r/(z + r)` of the owner's review.
+
+## Where recent results go (2026-12-22)
+
+Placements for the outlines, not claims; no result here is an article of its own.
+
+- **Finding 124, the price of a left-out shared term** (`notes/shared-term-price.md`).
+  - *Article 4, main home:* "what do I lose if I leave this term out?" is one theorem for groups, crossed levels and the
+    monthly factor, and could hold the article together. If it is used, the two open Lean corollaries
+    (note §6, targets 4 and 5: balanced crossed table, factor ignored) become worth doing.
+  - *Article 5:* the common accident-year effect on CAS Schedule P paid, with a mean per accident year as the remedy (S195, S196).
+    CAS is not among that article's four data sets (its workers' compensation data are Klugman's), so this would be a fifth.
+  - *Article 3:* already used for the pooled pattern (after Remark 5.4). At most one more sentence, on the common
+    accident-year effect; its length is at risk.
+- **Finding 125, the cost of choosing between rules** (`notes/model-comparison.md` §5).
+  - *Article 5, main home:* the method for comparing fits on held-out years: balance them to the same volume-weighted mean first.
+  - *Article 7, possible:* picking a grouping from data is choosing between rules; with many groupings the bound is weak.
+  - *Limits to state:* an upper bound, about fifty times the actual cost in the note's worlds; rules refitted at each origin
+    are not covered. Not measured: what balancing gains on realistic data (S198's worlds with and without it).
 
 ## Suggested order
 
