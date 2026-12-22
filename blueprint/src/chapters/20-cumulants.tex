@@ -598,6 +598,14 @@ price needs their covariances.
   $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
 \end{remark}
 
+\begin{remark}[Finding 132: a damped estimated covariance table]\label{rem:bsPrice_worthDamped}
+  Let the cohort means $y$ have covariance $K = \Sigma + \tau^2 I$, let $\hat K \succ 0$ be any working covariance independent of $y$, with contrast matrix $\hat P$, and let
+  $m$ be any weighted average of $y$. Summed over cohorts, the mean squared error of $m\mathbf 1 + \hat\tau^2\hat P y$ ($\hat\tau^2$ given) minus that of $m\mathbf 1$ is
+  $\hat\tau^4\operatorname{tr}(\hat P K\hat P) - 2\hat\tau^2\tau^2\operatorname{tr}\hat P$. So the fitted rate is no worse than the average if
+  $c^{\mathsf T}Kc \le 2(\tau^2/\hat\tau^2)\,c^{\mathsf T}\hat Kc$ for every contrast $c$. With $\tau^2$ and the variances known, a table damped by $\theta \le 1/2$ therefore never loses for independent cohorts.
+  The best $\theta$ is not determined by $J/n$, $z$ and the average squared correlation. By hand, not in Lean. See \texttt{notes/worth-damped-table.md}.
+\end{remark}
+
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}
   \lean{Credibility.Cumulants.zHatVarCorr}
   \leanok

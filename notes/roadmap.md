@@ -14,7 +14,7 @@ where possible, illustrated in the app.
 ## 1. Where the project stands
 
 The thesis model and everything built on it is proved, with no `sorry`
-(2,173 theorems, `PROGRESS.md`; 131 Findings, `FINDINGS.md`; 207 studies, `studies/LOG.md`).
+(2,173 theorems, `PROGRESS.md`; 132 Findings, `FINDINGS.md`; 208 studies, `studies/LOG.md`).
 One spine, seven parts A–G (`unification.md` §2): predict a target from data with
 `E x = Xβ`, `Cov x = K`; every rule costs its `K`-distance to the best one.
 - **Folders by part** (`layout.md`, done U5/U5b, 2026-12-13): `Credibility/` has `Models/` (A),
@@ -106,9 +106,9 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
 - **(c) The cost of a wrong covariance** (Findings 20, 45, 49, 50, 102). Finding 102 gives the exact excess
   `ĝᵀQĝ`, `ĝ = ΔK d̂ − Δℓ`, for any working model; the others bound it for particular `ΔK`. Open: a sharp bound for the
   *fitted* Bühlmann–Straub with three or more correlated cohorts (49: worst case found 1.635 at `r = 0.5`, above 20's 1.5625).
-- **(d) Is the fitted rate worth it?** (Findings 127, 128, 129, 131.) Exact for balanced data (127, 128), a limit for any
+- **(d) Is the fitted rate worth it?** (Findings 127, 128, 129, 131, 132.) Exact for balanced data (127, 128), a limit for any
   noise covariance (129, normal data). A whole estimated table: 131 (exact moments for any
-  `Σ`; the border for equal independent cohorts). Open: a *damped* table (`notes/worth-estimated-table.md`, "Open"); a bound for finite `J`.
+  `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). Open: 132 (a), (b) in Lean; the same for the blend; a bound for finite `J`.
 
 ## 3. Open problems (research questions)
 

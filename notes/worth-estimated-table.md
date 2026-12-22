@@ -69,4 +69,4 @@ These are rankings in the worlds visited, not theorems.
 
 **Rule for an actuary.** Never plug in a full estimated covariance table. Use a structure with few parameters, or damp the table towards its diagonal; estimate `τ²` with volume weights, not weights from the table.
 
-**Open.** (i) Claim 3 for general `Σ` and with shared noise. (ii) A *damped* table `θΣ̂ + (1 − θ)diag Σ̂`: the border as a function of `θ`, and the best `θ` from `J/n` alone (what the app's default would need). (iii) Skewed claims: `Σ̂` and `y` are then dependent.
+**Open.** (i) Claim 3 for general `Σ` and with shared noise: a formula in [`worth-damped-table.md`](worth-damped-table.md), Claim 4, limit not proved. (ii) A *damped* table: answered there (Finding 132). (iii) Skewed claims: `Σ̂` and `y` are then dependent.

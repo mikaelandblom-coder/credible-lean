@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-505 papers: 111 full text, 280 abstract only, 88 not read, 26 not stated; 120 in references.tex.
+512 papers: 112 full text, 286 abstract only, 88 not read, 26 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -22,6 +22,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ajne | 1994 | Additivity of chain-ladder projections | §10bd, §10bm | full text | no |
 | Alai, Merz & Wüthrich | 2009 | Mean Square Error of Prediction in the Bornhuetter–Ferguson Claims Reserving Method | §10ba | abstract only | no |
 | Anderson, Henderson & Pukelsheim | 1984 | Statistics | §10h | abstract only | no |
+| Ando | 2023 | High-dimensional covariance matrix estimation: shrinkage toward a diagonal target | §10cq | abstract only | no |
 | Andrews | 1993 | Exactly median-unbiased estimation of first order autoregressive/unit root models | §10h | abstract only | no |
 | Angelica, Nurrohmah & Fithriani | 2021 | Bühlmann credibility model with correlated risk parameters | §10ao | abstract only | no |
 | Antonio & Beirlant | 2006 | Actuarial statistics with generalized linear mixed models | §8 | full text | no |
@@ -55,6 +56,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bickel & Levina | 2008 | Regularized estimation of large covariance matrices | §6 | not read | no |
 | Bloomfield & Watson | 1975 | The inefficiency of least squares | §3 | abstract only | yes |
 | Bock | 1985 | On some significance tests in cluster analysis | §10bp | abstract only | no |
+| Bodnar, Gupta & Parolya | 2016 | Direct shrinkage estimation of large dimensional precision matrix | §10cq | abstract only | no |
 | Bodnar, Parolya & Schmid | 2018 | Estimation of the global minimum variance portfolio in high dimensions | §1, §10cp | abstract only | yes |
 | Bognárová, Kubáček & Volaufová | 1996 | Comparison of MINQUE and LMVQUIE by simulation | §10h | abstract only | no |
 | Bolancé, Guillén & Pinquet | 2008 |  | §10ci | abstract only | no |
@@ -132,6 +134,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Diao, Smith & Datta | 2014 | Accurate Confidence Interval Estimation of Small Area Parameters Under the Fay–Herriot Model | §10bt | abstract only | no |
 | Diao & Weng | 2019 | Regression tree credibility model | §10x | not read | no |
 | Diebold & Mariano | 1995 | Comparing predictive accuracy | §10i | not read | no |
+| Dobriban & Wager | 2018 | High-dimensional asymptotics of prediction: ridge regression and classification | §10cq | abstract only | no |
 | Doncaster & Spake | 2017 | Correction for bias in meta-analysis of little-replicated studies | §10bi, §10bt2 | full text | no |
 | Doncaster & Spake | 2018 | Correction for bias in meta-analysis of little-replicated studies | §10j, §10bz | full text | yes |
 | Donoho & Johnstone | 1994 | Ideal spatial adaptation by wavelet shrinkage | §10x | not read | no |
@@ -445,6 +448,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
+| Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2 | full text | yes |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | abstract only | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
@@ -486,8 +490,10 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg | abstract only | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
 | Wang & Liu | 2013 | The equalities of BLUPs for linear combinations under two general linear mixed models | §10cj | abstract only | no |
+| Wang, Pan, Tong & Zhu | 2015 | Shrinkage estimation of large dimensional precision matrix using random matrix theory | §10cq | abstract only | no |
 | Wang, Wen & Yang | 2020 | Quantile credibility models with common effects | §10ao | abstract only | no |
 | Watson & Engle | 1983 | Alternative algorithms for the estimation of dynamic factor, MIMIC and varying coefficient regression models | §10h | abstract only | no |
+| Wei & Trenkler | 1995 | Mean square error matrix superiority of empirical Bayes estimators under misspecification | §10cq | full text | no |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10q | full text | yes |
 | Wen & Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao | full text | yes |
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs | full text | no |
@@ -512,6 +518,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zellner | 1962 | An efficient method of estimating seemingly unrelated regressions and tests for aggregation bias | §9, §10h2 | not read | yes |
 | Zellner | 1986 | Bayesian Estimation and Prediction Using Asymmetric Loss Functions | §10ah, §10bt | abstract only | yes |
 | Zhang & Wen | 2010 | Multidimensional credibility models with random common effects | §10ao, §10bd | abstract only | no |
+| Zhang, Rubio & Palomar | 2012 | Calibration of high-dimensional precision matrices under quadratic loss | §10cq | abstract only | no |
 | Zhang, Cui & Chen | 2017 | Multidimensional credibility estimators with random common effects and time effects | §8, §10q | full text | yes |
 | Zhang & Chen | 2018 | Credibility estimators with dependence structure over risks and time under balanced loss function | §3 | abstract only | yes |
 | Zhang, Wang & Duan | 2019 | The empirical Bayes estimators of the parameter of the Poisson distribution with a conjugate gamma prior under Stein's loss function | §10bu | abstract only | no |

@@ -75,6 +75,7 @@ continue the numbering here; the full text and its trust label are below.
 | S205 | `runs/worth-proof-check.py` | Separate check of the hand proofs of Finding 129 (Theorems A and C): identities, inequalities and the cut-off table reproduced |
 | S206 | `runs/test-first.py` | **Test first or always fit with few cohorts** (balanced, normal, T = 5, exact by quadrature): a 5 % F test is better only for `z` below 0.22 / 0.19 / 0.12 (J = 6 / 10 / 30) and up to 27 / 22 / 14 % worse above; a 20 % test is at most 6 % worse |
 | S207 | `runs/worth-table.py` | **Is the fitted rate worth it when the whole noise table is estimated?** Exact moments confirmed; with many cohorts it needs 3.4 periods per cohort, or a true `z` above 1/3 at one period per cohort; in typical worlds halfway damping beats the whole table in 103 of 108 cases |
+| S208 | `runs/worth-damped.py` | **A damped estimated noise table: when does the fit beat the average, and which damping is best?** Halfway never loses for independent cohorts with known variances; best `θ` from 0.2 to 0.9 at the same `J/n` and size of correlations; choosing by leaving out one period is within 0.7 % of the best fixed `θ` on average, the app's rule 6 % off with mixed signs |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3225,3 +3226,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   Typical worlds (108): whole table beats the volume average at `z ≤ 0.3` only at `T = 60`; halfway to the diagonal beats the whole table in 103.
   **Caution.** Near `T = J + 1` the errors have no finite mean, so those numbers (10 to 150) are only "very large". The small-differences limit is slow: at `J = 50, 200` the fit does better than it says.
   *General:* moments for every `Σ`; the border for equal independent cohorts; the typical worlds are rankings in the worlds visited.
+- S208. *[closed forms and simulation, evidence for Finding 132]* **A damped estimated noise table: when does the fitted rate beat the average, and which damping is best?** (2026-12-22; `notes/worth-damped-table.md`.)
+  `runs/worth-damped.py check|loo|border|best|rules0|rules3|rulesf|ruless|summary` (numpy, under half a minute each), output `worth-damped.out.txt`. Setting of S207; the rate is the volume average plus `τ̂²P̂y`.
+  **Result.** The identity and the "twice the variance" condition hold in 4000 random worlds. Border in `z` by `θ` and `J/n`: 0 for `θ ≤ 1/2`, at most `1 − 1/(2θ)`. Best `θ` at `J = 30`, `T = 20`, average squared correlation 0.09: 0.22 (equal), 0.29 (mixed signs), 0.53 (blocks), 0.92 (no structure).
+  Fitted portfolios (144): MSE above the best fixed `θ`, by noise world (independent, equal, factor, mixed signs): app's rule 0.0, 2.3, 1.5, 6.0 %; leave-one-period-out 0.3, 0.7, 0.7, 0.7 %; halfway 4.3, 1.9, 1.5, 1.4 %.
+  **Caution.** 80 to 400 portfolios per case; the best fixed `θ` is picked on the same portfolios. The rate is the BLUP form, not the app's blend; its cells are normal with proportional volumes.
+  *General:* the identity, the condition and the bound for every world; the best `θ` from a large-portfolio formula; the comparison of rules is a ranking in the worlds visited.
