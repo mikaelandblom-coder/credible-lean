@@ -1,8 +1,8 @@
 # Article 2: statement concordance
 
 Each numbered result of `article.tex` with its Lean declaration (names in `Credibility.`). Filled for §§2–6
-and Appendix A (draft of 2026-12-22). The PDF links to this file on `main`, so it must never move.
-Numbers are those LaTeX assigns (one counter per section).
+and Appendix A, and §7 (draft of 2026-12-22). The PDF links to this file on `main`, so it must never move.
+Numbers are those LaTeX assigns (one counter per section). §§1 and 8 restate results below and add none.
 
 | Article | Lean | Note |
 |---------|------|------|
@@ -42,3 +42,6 @@ Numbers are those LaTeX assigns (one counter per section).
 | Proposition 6.12 common shock | — | by hand; checked in S200 part 5. Finding 94 |
 | Table 2 repaired fit | — | simulation, S180 |
 | Proposition 6.13 two cohorts, classical fit | `TwoCohorts.linMse_pseudoTrue_le` | Lean: the bound; the exact ratio is by hand, S200 part 7 |
+| §7 data yardstick `q = r/((1+r)z)` | — | by hand (two lines in the text) |
+| §7 fitted rate against the portfolio average | — | by hand, from Theorem 6.10; numbers: `studies/runs/article2-reading.py` |
+| Tables of §7 (price against gain; repaired fit) | — | `studies/runs/article2-reading.py`, from the outputs of S180 and S200 |

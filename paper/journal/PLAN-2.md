@@ -194,5 +194,10 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    fitting" = excess error = `E B² + 2E[AB]`, and `E B²` alone is "the estimation term"; (v) not used: Finding 39's
    +19 % / +7.5 % (no script reproduces it) and the 13–50 % of the paper (S18). For step 6: use the terms of (iv) in
    §§1 and 7; the shock proposition and the any-volumes formula are the first to cut if the article is too long.
-6. Abstract, concordance, AI statement, read-through; owner's statement check; external review;
-   post on SSRN (`SSRN.md`).
+6. *Drafted 2026-12-22:* abstract, §§1, 7, 8, AI statement, concordance and a read-through; 24 pages, no trimming needed.
+   §7 adds one hand result (balanced, normal: the fitted rate beats the portfolio average iff `P(1−z) < (1−1/J)z`,
+   Finding 127); its numbers are in `studies/runs/article2-reading.py`. References checked against OpenAlex
+   (Schäfer–Strimmer, Ledoit–Wolf, Henderson, Efron–Morris); Ledoit–Wolf's *Honey* shrinks towards constant
+   correlation, corrected in §4. The content of Schäfer–Strimmer's target rests on the abstract and `literature.md`.
+   *Remaining:* owner's statement check; external review (then add the AI-review bullet to the statement); post on
+   SSRN (`SSRN.md`), after filling article 1's SSRN DOI in the references.

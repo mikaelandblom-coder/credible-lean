@@ -1,0 +1,17 @@
+1. Repaired fit, normal data, unequal histories (tau^2 = 1)
+   M2    cohort 0: known 0.409, price 16.3 %, fitted 0.476, root MSE +7.8 %
+   shock cohort 0: known 0.395, price 38.4 %, fitted 0.546, root MSE +17.6 %
+   M2    cohort 5: known 0.090, price 8.4 %, fitted 0.098, root MSE +4.1 %
+   shock cohort 5: known 0.162, price 34.4 %, fitted 0.218, root MSE +15.9 %
+2. Balanced Buhlmann-Straub, normal data, truncated fit, T = 5: gain over the portfolio average | price (units of tau^2)
+   J= 6 z=0.2: gain 0.167 | price 0.410 | the average is better
+   J= 6 z=0.5: gain 0.417 | price 0.113 | fitted rate beats the average
+   J= 6 z=0.8: gain 0.667 | price 0.024 | fitted rate beats the average
+   J=10 z=0.2: gain 0.180 | price 0.302 | the average is better
+   J=10 z=0.5: gain 0.450 | price 0.091 | fitted rate beats the average
+   J=10 z=0.8: gain 0.720 | price 0.015 | fitted rate beats the average
+   J=30 z=0.2: gain 0.193 | price 0.150 | fitted rate beats the average
+   J=30 z=0.5: gain 0.483 | price 0.042 | fitted rate beats the average
+   J=30 z=0.8: gain 0.773 | price 0.004 | fitted rate beats the average
+3. Data yardstick (error of the rule with a known mean), J = 10, T = 5, z = 0.5
+   price 18.3 % of (1 - z) tau^2 = discarding 31 % of the data (1.5 of 5 periods), root MSE +8.8 %
