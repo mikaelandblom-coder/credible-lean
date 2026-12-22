@@ -1,6 +1,6 @@
 # A damped estimated covariance table: when it beats the average, and how much to damp (Finding 132)
 
-2026-12-22. Closes "Open" (ii) of [`worth-estimated-table.md`](worth-estimated-table.md) (Finding 131), and (i) in part. By hand, not in Lean.
+2026-12-22. Closes "Open" (ii) of [`worth-estimated-table.md`](worth-estimated-table.md) (Finding 131), and (i) in part. Theorem 1 and Corollary 2 are in Lean (`Credibility/Price/DampedTable.lean`); the rest by hand.
 Numbers: S208 (`studies/runs/worth-damped.py`). Literature: `studies/literature.md` §10cq.
 
 **In words.** The fitted rate moves the average towards the cohorts' own means. The move helps as long as the working table does not state the
@@ -33,7 +33,8 @@ For a single cohort the cross term `2t̂(P̂Ka)ⱼ` stays; it is zero when the l
 - *Equal variances and correlation `ρ`:* it wins if `z ≥ 1 − 1/(2θ − ρ)`; always for `θ ≤ (1 + ρ)/2`.
 - *Any `Σ`:* it wins if `cᵀΣc ≤ 2(1 − θ)cᵀDc + t|c|²` for all contrasts. A strong factor with unequal loadings can break this even at `θ = 1/2`.
 
-The first bound is sharp: it is the exact border when `J/n → ∞` (below). For fixed `J/n → γ`, equal independent cohorts, noise variance 1, the border solves `(1 + t)m₂(s) = 2θm₁(s)`, `s = (1 − θ + t)/θ`, with Finding 131's `m₁`, `m₂`.
+The bounds cannot be improved for all `Σ̂`: with `Σ̂ = v11ᵀ` (right variances, all correlations 1) the fit loses as soon as `z` is below them, for every `J ≥ 2` (Lean, `lt_sumMse_damped_equicorr`).
+The first is also the exact border for an estimated table when `J/n → ∞` (below). For fixed `J/n → γ`, equal independent cohorts, noise variance 1, the border solves `(1 + t)m₂(s) = 2θm₁(s)`, `s = (1 − θ + t)/θ`, with Finding 131's `m₁`, `m₂`.
 
 | border in `z` | `J/n` = 0.2 | 0.5 | 1 | 2 | 4 | bound, any `J/n` |
 |---|---|---|---|---|---|---|
@@ -95,4 +96,4 @@ These are rankings in the worlds visited, simulated with 80 to 400 portfolios pe
 
 **Rule for an actuary.** Never use the table undamped. Without computation: halfway is a good default (with five periods it still cost up to 22 % against the best), and the plain diagonal was as good when all cohorts rise and fall together. With computation: choose the damping by leaving out one period at a time. With fewer than ten periods also pool the variances.
 
-**Open.** (i) The same for the blend (one `zⱼ` per cohort), which is what the app shows. (ii) Skewed claims. (iii) Volume-weighted MSE. (iv) Lean: Theorem 1 and Corollary 2 need only matrices and second moments.
+**Open.** (i) The same for the blend (one `zⱼ` per cohort), which is what the app shows. (ii) Skewed claims. (iii) Volume-weighted MSE.

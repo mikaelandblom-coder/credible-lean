@@ -598,12 +598,107 @@ price needs their covariances.
   $\gamma = 1$. By hand, not in Lean. See \texttt{notes/worth-estimated-table.md}.
 \end{remark}
 
+\begin{definition}[Contrast matrix and fitted rate]\label{def:Core_contrastFit}
+  \lean{Credibility.Core.contrastMat, Credibility.Core.contrastFit, Credibility.Core.sumMse}
+  \leanok
+  \uses{def:Core_zeroSumSolve, def:Core_blup}
+  The contrast matrix of $K \succ 0$ is $P = K^{-1} - K^{-1}\mathbf 1\mathbf 1^\top K^{-1}/(\mathbf 1^\top K^{-1}\mathbf 1)$; its
+  row $j$ is $Qe_j$ (Definition~\ref{def:Core_zeroSumSolve}). The rate fitted on a working $\hat K$ and $\hat\tau^2$ around an
+  average $a^\top y$ is $f = (a^\top y)\mathbf 1 + \hat\tau^2\hat Py$. $\mathrm{MSE}$ is summed over the cohorts, with
+  $\Cov y = K$ and $\Cov(y, \mu) = \tau^2 I$.
+\end{definition}
+
+\begin{lemma}[The contrast matrix]\label{lem:Core_contrastMat}
+  \lean{Credibility.Core.contrastMat_eq, Credibility.Core.contrastMat_transpose,
+        Credibility.Core.sum_contrastMat_row, Credibility.Core.sum_contrastMat_col,
+        Credibility.Core.trace_contrastMat_mul_mul, Credibility.Core.trace_contrastMat_mul_self,
+        Credibility.Core.blupWeight_eq_contrastFit}
+  \leanok
+  \uses{def:Core_contrastFit}
+  $P$ is symmetric with the closed form above, $P\mathbf 1 = 0$ and $\mathbf 1^\top P = 0$;
+  $\operatorname{tr}(PMP) = \sum_j p_j^\top Mp_j$ over its rows, and $\operatorname{tr}(PKP) = \operatorname{tr}P$. With the
+  GLS weights for $a$ the fitted rate is the plug-in BLUP.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_zeroSumSolve}
+  The rows are $Qe_j$: zero sum and $p_j^\top Kp_j = e_j^\top p_j$ (Lemma~\ref{lem:Core_zeroSumSolve}).
+\end{proof}
+
+\begin{theorem}[Fitted rate against the average]\label{thm:Core_contrastFit}
+  \lean{Credibility.Core.sumMse_contrastFit_sub, Credibility.Core.sumMse_contrastFit_sub_add_const,
+        Credibility.Core.sumMse_contrastFit_le, Credibility.Core.lt_sumMse_contrastFit}
+  \leanok
+  \uses{def:Core_contrastFit}
+  For any working $\hat K \succ 0$, any $K$ and any average $a$,
+  \[ \mathrm{MSE}(f) - \mathrm{MSE}(a^\top y) = \hat\tau^4\operatorname{tr}(\hat PK\hat P)
+     - 2\hat\tau^2\tau^2\operatorname{tr}\hat P, \]
+  unchanged if $c\,\mathbf 1\mathbf 1^\top$ is added to $K$. If
+  $c^\top Kc \le 2(\tau^2/\hat\tau^2)\,c^\top\hat Kc$ for every contrast $c$ ($\sum_j c_j = 0$), the fitted rate is no worse
+  than the average. If $>$ holds for every contrast $c \ne 0$ and $J \ge 2$, it is worse.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_contrastMat, lem:Core_zeroSumSolve}
+  The cross terms with the average are $\sum_j a^\top K\hat p_j = 0$, since $\mathbf 1^\top\hat P = 0$. The rows $\hat p_j$ are
+  contrasts, so the condition gives
+  $\operatorname{tr}(\hat PK\hat P) \le 2(\tau^2/\hat\tau^2)\operatorname{tr}(\hat P\hat K\hat P) = 2(\tau^2/\hat\tau^2)\operatorname{tr}\hat P$.
+  For the strict version no $\hat p_j$ is zero, because $\hat K\hat p_j - e_j$ is constant and $e_j$ is not.
+\end{proof}
+
+\begin{definition}[Damped table]\label{def:Core_dampedCov}
+  \lean{Credibility.Core.dampedCov}
+  \leanok
+  $\hat K = \theta\hat\Sigma + (1-\theta)\operatorname{diag}\Sigma + \tau^2 I$: any estimate $\hat\Sigma \succeq 0$ of the noise covariance
+  $\Sigma$, with $\tau^2$ and the variances known.
+\end{definition}
+
+\begin{theorem}[A table damped halfway never loses]\label{thm:Core_dampedCov}
+  \lean{Credibility.Core.dotProduct_dampedCov_mulVec, Credibility.Core.posDef_dampedCov,
+        Credibility.Core.sumMse_damped_le, Credibility.Core.one_sub_inv_le_z_iff,
+        Credibility.Core.sumMse_damped_indep_le, Credibility.Core.sumMse_damped_indep_le_of_half,
+        Credibility.Core.dotProduct_equicorr_mulVec, Credibility.Core.sumMse_damped_equicorr_le,
+        Credibility.Core.sumMse_damped_equicorr_le_of_half}
+  \leanok
+  \uses{def:Core_dampedCov, def:Core_contrastFit, def:shrinkOffDiag}
+  Let $\tau^2 > 0$, $\theta \in [0,1]$ and $K = \Sigma + \tau^2 I$. Whatever $\hat\Sigma \succeq 0$ and the average are, the rate
+  fitted on the damped table is no worse than the average
+  \begin{itemize}
+    \item if $c^\top\Sigma c \le 2(1-\theta)\sum_i\Sigma_{ii}c_i^2 + \tau^2|c|^2$ for every contrast $c$ (any $\Sigma$);
+    \item for independent cohorts of any variances $v_j$: always if $\theta \le 1/2$, and for $\theta > 0$ if every
+      $z_j = \tau^2/(\tau^2+v_j) \ge 1 - 1/(2\theta)$;
+    \item for equal variances and correlation $\rho$: always if $\theta \le (1+\rho)/2$, and for $2\theta > \rho$ if
+      $z \ge 1 - 1/(2\theta-\rho)$.
+  \end{itemize}
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_contrastFit, lem:Core_shrinkOffDiag_form}
+  $c^\top\hat Kc \ge (1-\theta)\sum_i\Sigma_{ii}c_i^2 + \tau^2|c|^2$ since $\hat\Sigma \succeq 0$; Theorem~\ref{thm:Core_contrastFit}. On
+  contrasts the equal-correlation $\Sigma$ is $(1-\rho)vI$.
+\end{proof}
+
+\begin{theorem}[The border cannot be moved]\label{thm:Core_dampedCov_sharp}
+  \lean{Credibility.Core.lt_sumMse_damped_equicorr}
+  \leanok
+  \uses{def:Core_dampedCov, def:Core_contrastFit, def:shrinkOffDiag}
+  Equal variances $v$ and correlation $\rho$ ($\rho = 0$: independent), $J \ge 2$, $z < 1 - 1/(2\theta-\rho)$. With
+  $\hat\Sigma = v\mathbf 1\mathbf 1^\top$ (right variances, every correlation $1$) the fitted rate is worse than the average.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_contrastFit, thm:Core_dampedCov}
+  $\hat\Sigma c = 0$ on contrasts, so $c^\top\hat Kc$ sits on its floor; strict part of Theorem~\ref{thm:Core_contrastFit}.
+\end{proof}
+
 \begin{remark}[Finding 132: a damped estimated covariance table]\label{rem:bsPrice_worthDamped}
-  Let the cohort means $y$ have covariance $K = \Sigma + \tau^2 I$, let $\hat K \succ 0$ be any working covariance independent of $y$, with contrast matrix $\hat P$, and let
-  $m$ be any weighted average of $y$. Summed over cohorts, the mean squared error of $m\mathbf 1 + \hat\tau^2\hat P y$ ($\hat\tau^2$ given) minus that of $m\mathbf 1$ is
-  $\hat\tau^4\operatorname{tr}(\hat P K\hat P) - 2\hat\tau^2\tau^2\operatorname{tr}\hat P$. So the fitted rate is no worse than the average if
-  $c^{\mathsf T}Kc \le 2(\tau^2/\hat\tau^2)\,c^{\mathsf T}\hat Kc$ for every contrast $c$. With $\tau^2$ and the variances known, a table damped by $\theta \le 1/2$ therefore never loses for independent cohorts.
-  The best $\theta$ is not determined by $J/n$, $z$ and the average squared correlation. By hand, not in Lean. See \texttt{notes/worth-damped-table.md}.
+  \uses{thm:Core_contrastFit, thm:Core_dampedCov, thm:Core_dampedCov_sharp}
+  The fitted rate is safe when no difference between cohorts has more than twice the variance the working table gives it
+  (Theorem~\ref{thm:Core_contrastFit}, with the right $\tau^2$). With known variances a table damped by $\theta \le 1/2$ therefore never loses
+  for independent cohorts (Theorem~\ref{thm:Core_dampedCov}), and for $\theta > 1/2$ no border below $z = 1 - 1/(2\theta)$ holds for every
+  estimate $\hat\Sigma$ (Theorem~\ref{thm:Core_dampedCov_sharp}). The theorems take $\hat K$ as given, so they hold for any estimate
+  independent of $y$. By hand, not in Lean: with estimated variances few periods still hurt, and the best $\theta$ is not determined by
+  $J/n$, $z$ and the average squared correlation. See \texttt{notes/worth-damped-table.md}.
 \end{remark}
 
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}

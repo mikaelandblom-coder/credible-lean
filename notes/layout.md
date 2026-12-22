@@ -46,7 +46,7 @@ or two are listed at the end.
   in credibility weights, then `zⱼ`, is the BLUP; Zellner/Copas γ; Finding 55).
 - Plug-in BLUP (estimated moments): `PlugInSymmetric` [G], `PlugIn` [E] (exact MSE),
   `PlugInNormal` [G], `PlugInMix` [E] (part way from blend to BLUP), `BlupPrice` [E] (first-order
-  price of the BLUP's weights against the blend's on the same `K̂`), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
+  price of the BLUP's weights against the blend's on the same `K̂`), `DampedTable` [E] (when a rate fitted on any working `K̂` beats the plain average; damping an estimated table; Finding 132), `CorrPrice` [E] (the price of fitting a correlation that is zero, Finding 57), `CoreTotal` [E] (plug-in BLUP of a total `Σⱼ vⱼμⱼ`: exact excess, weight error, gate; Finding 102).
 - Hierarchical (groups): `Hierarchical` [A], `GroupWeights` [D], `HierarchicalMoments` [C], `GroupPoolWeights` [D]
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed` [A], `CrossedEstimation` [D], `CrossedMoments` [C],
