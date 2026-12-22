@@ -1,3 +1,5 @@
+> Superseded 2026-12-22: article 2 has a new lead and title (`SERIES.md`, `a2/CHANGELOG.md`). The estimators planned here are in `next/estimators-and-repair.tex`.
+
 # Article 2: plan (for the owner to approve)
 
 Draft of 2026-12-20 (Default chat, docs only). Mirrors `PLAN.md` (article 1). Inputs: `SERIES.md` (row 2,

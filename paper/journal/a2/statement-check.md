@@ -14,6 +14,10 @@ Verdicts: **same**; **article wider** (the article claims more than the Lean sta
 6.7→6.6, 6.8→6.7, 6.9→6.8, 6.10→6.9. **New and not covered by this check:** case (C) of Theorem 6.9, Proposition 7.1, Theorem 7.2 (proofs written
 and simulated in the same session, S201; no separate reader yet).
 
+**Restructured the same day (new lead).** The table below keeps the numbering of 029d36b. Moved out: all of §§3–5 (`../next/estimators-and-repair.tex`). New: Theorems 4.1 and 5.1,
+re-derived step by step and tested numerically by a session of the same AI that did not write them first (S205; `notes/worth-any-k.md`, "Independent check"), then written up in LaTeX by that session. Table 4 (S206) agrees with
+the earlier Table of borders and with S200's truncated prices. No other reader yet.
+
 ## Result by result
 
 | Result | Verdict | Remark |

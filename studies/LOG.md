@@ -73,6 +73,7 @@ continue the numbering here; the full text and its trust label are below.
 | S203 | `runs/worth-limit.py` | Finding 129, **the threshold proved, and testing for it does not pay**: ratios of single cohorts close in on `R(h)` as `κ → 0` (normal, volumes 1:30, shocks); a skewed counterexample for one cohort, visible at `J = 100 000`; switching to the average on an estimated `h` beats always fitting only for very small `h` |
 | S204 | `runs/hospitals.py` | **Test first or always fit, on the 23 hospitals of Datta, Hall & Mandal (2011)**: compared on one footing, always fitting loses little at `τ² = 0` (0.0128 against 0.0105) and wins at their own estimate; their 20 % test is within 3 % of always fitting |
 | S205 | `runs/worth-proof-check.py` | Separate check of the hand proofs of Finding 129 (Theorems A and C): identities, inequalities and the cut-off table reproduced |
+| S206 | `runs/test-first.py` | **Test first or always fit with few cohorts** (balanced, normal, T = 5, exact by quadrature): a 5 % F test is better only for `z` below 0.22 / 0.19 / 0.12 (J = 6 / 10 / 30) and up to 27 / 22 / 14 % worse above; a 20 % test is at most 6 % worse |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3211,3 +3212,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   `runs/worth-proof-check.py` (numpy, about 15 s), output `worth-proof-check.out.txt`, code written without that of S203.
   **Result.** 400 random worlds (3 to 24 cohorts, random noise covariance): the four identities hold to 1e−14, the four inequalities hold (largest ratio 0.9999). Threshold 0.8399; each of five cut-offs is better than always fitting on one interval `h < h_c` only; the table is reproduced.
   *General:* checks the algebra, not the limit argument, which was re-derived by hand.
+
+- S206. *[numerical integration]* **Test for heterogeneity first, or always fit, with few cohorts?** (2026-12-22; Findings 128, 129; article 2, Table 4.)
+  `runs/test-first.py` (numpy, seconds), output `test-first.out.txt`. Balanced Bühlmann–Straub, independent cohorts, normal data, `T = 5`, `τ̂²` truncated at 0; "test first" uses the average unless the F test rejects.
+  **Result.** The 5 % test is better than always fitting only for `z < 0.22, 0.19, 0.12, 0.07` (`J = 6, 10, 30, 100`); above that its error is up to 27, 22, 14, 8 % larger, near `z = 0` up to 23 % smaller. The 20 % test: better below `0.13, 0.11, 0.07, 0.04`, never more than 6 % worse.
+  **Check.** The borders against the average (0.30, 0.25, 0.18, 0.11) and the price at `J = 6`, `z = 0.2` (0.41) are those of S201 and S200.
+  *General:* exact for these `J`, `T`; the general statement for many cohorts is Finding 129 (d).
