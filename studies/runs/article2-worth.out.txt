@@ -1,0 +1,88 @@
+1. Balanced, normal: the fitted rate beats the portfolio average when z exceeds
+      J  T | classical fit (rho = 0): untruncated  truncated | one common part fitted too: untruncated  truncated
+      4  3 |  0.624  0.346  |  0.634  0.354
+      6  3 |  0.493  0.311  |  0.500  0.317
+     10  3 |  0.392  0.270  |  0.396  0.273
+     20  3 |  0.294  0.217  |  0.296  0.218
+     30  3 |  0.249  0.188  |  0.250  0.189
+    100  3 |  0.149  0.119  |  0.150  0.119
+      4  5 |  0.606  0.331  |  0.613  0.336
+      6  5 |  0.473  0.296  |  0.477  0.299
+     10  5 |  0.372  0.254  |  0.374  0.256
+     20  5 |  0.276  0.203  |  0.277  0.203
+     30  5 |  0.233  0.175  |  0.233  0.176
+    100  5 |  0.138  0.110  |  0.138  0.110
+      4 10 |  0.595  0.321  |  0.599  0.324
+      6 10 |  0.460  0.286  |  0.463  0.288
+     10 10 |  0.359  0.245  |  0.360  0.245
+     20 10 |  0.265  0.194  |  0.266  0.194
+     30 10 |  0.223  0.167  |  0.223  0.168
+    100 10 |  0.131  0.104  |  0.131  0.104
+   check of the quadrature: untruncated, J = 10, T = 5, z = 0.5: 0.08750, closed form 0.08750
+   three cohorts or two, T = 5 (untruncated infinite): truncated threshold J = 3: 0.357, J = 2: 0.396
+
+2. Balanced, simulated from raw data, T = 5, v = 1, 400000 data sets; tau^2 at the untruncated threshold with a common part fitted
+     model  J | error of: average, untruncated, truncated, best (+- 2 SE of average - untruncated)
+   M2 rho=0.6  6 | 0.9705 0.9705 0.8712 0.8254 (+-0.0018)
+   M2 rho=0.6 10 | 0.8543 0.8546 0.8088 0.7742 (+-0.0006)
+   shock c=2   6 | 1.3294 1.3272 1.0797 0.9651 (+-0.0043)
+   shock c=2  10 | 1.0391 1.0395 0.9248 0.8379 (+-0.0016)
+
+3. Unequal volumes, T = 5, normal, equal sigma, 12000 data sets, the same draws for every tau^2.
+   Volumes: geometric from 1 to R over the cohorts, times a period factor exp(0.3 N(0,1)); one volume table per J, R.
+   Average: volume-weighted mean. Classical: Buhlmann-Straub, pooled variance, truncated. Common part: best linear unbiased
+   predictor with one fitted correlation (M2) or one shock covariance (shock), clipped, tau^2 truncated.
+   Crossing: tau^2/D where the error equals the average's (averaged over cohorts | weighted by volume); +- 2 SE from 10 batches.
+   Last columns: the balanced thresholds in the same unit, untruncated and truncated (common part fitted).
+   ('<' : the fit already wins at the smallest tau^2 tried)
+   model            volumes  | classical: cohorts | volume    || common part: cohorts | volume    || balanced: untr. trunc.
+   M2    0.0 normal J= 6 R=  1 |  0.42 +-0.01 |  0.42 +-0.01 ||  0.44 +-0.01 |  0.44 +-0.01 || 0.91 0.43
+   M2    0.3 normal J= 6 R=  1 |  0.36 +-0.02 |  0.35 +-0.02 ||  0.43 +-0.02 |  0.42 +-0.02 || 0.91 0.43
+   M2    0.6 normal J= 6 R=  1 |  0.29 +-0.02 |  0.28 +-0.02 ||  0.40 +-0.02 |  0.38 +-0.02 || 0.91 0.43
+   shock 1.0 normal J= 6 R=  1 |  0.38 +-0.01 |  0.38 +-0.01 ||  0.43 +-0.01 |  0.43 +-0.01 || 0.91 0.43
+   M2    0.0 normal J= 6 R= 10 |  0.27 +-0.01 |  0.21 +-0.01 ||  0.28 +-0.01 |  0.22 +-0.01 || 0.91 0.43
+   M2    0.3 normal J= 6 R= 10 |  0.35 +-0.01 |  0.18 +-0.01 ||  0.36 +-0.02 |  0.16 +-0.02 || 0.91 0.43
+   M2    0.6 normal J= 6 R= 10 |  0.59 +-0.03 |  0.19 +-0.01 ||  <0.02        |  <0.02        || 0.91 0.43
+   shock 1.0 normal J= 6 R= 10 |  0.23 +-0.01 |  0.19 +-0.01 ||  0.30 +-0.01 |  0.23 +-0.01 || 0.91 0.43
+   M2    0.0 normal J= 6 R=100 |  0.07 +-0.00 |  0.04 +-0.00 ||  0.08 +-0.00 |  0.05 +-0.00 || 0.91 0.43
+   M2    0.3 normal J= 6 R=100 |  0.13 +-0.01 |  0.04 +-0.00 ||  0.10 +-0.01 |  <0.02        || 0.91 0.43
+   M2    0.6 normal J= 6 R=100 |  0.24 +-0.01 |  0.04 +-0.00 ||  <0.02        |  <0.02        || 0.91 0.43
+   shock 1.0 normal J= 6 R=100 |  0.06 +-0.00 |  0.04 +-0.00 ||  0.27 +-0.01 |  0.07 +-0.00 || 0.91 0.43
+   M2    0.0 normal J=10 R=  1 |  0.34 +-0.01 |  0.34 +-0.01 ||  0.35 +-0.01 |  0.35 +-0.01 || 0.60 0.34
+   M2    0.3 normal J=10 R=  1 |  0.27 +-0.01 |  0.27 +-0.01 ||  0.35 +-0.01 |  0.34 +-0.01 || 0.60 0.34
+   M2    0.6 normal J=10 R=  1 |  0.24 +-0.01 |  0.22 +-0.01 ||  0.29 +-0.05 |  0.26 +-0.05 || 0.60 0.34
+   shock 1.0 normal J=10 R=  1 |  0.30 +-0.01 |  0.30 +-0.01 ||  0.35 +-0.01 |  0.34 +-0.01 || 0.60 0.34
+   M2    0.0 normal J=10 R= 10 |  0.20 +-0.01 |  0.17 +-0.00 ||  0.21 +-0.01 |  0.17 +-0.00 || 0.60 0.34
+   M2    0.3 normal J=10 R= 10 |  0.26 +-0.01 |  0.14 +-0.00 ||  0.15 +-0.04 |  <0.01        || 0.60 0.34
+   M2    0.6 normal J=10 R= 10 |  0.48 +-0.03 |  0.13 +-0.01 ||  <0.01        |  <0.01        || 0.60 0.34
+   shock 1.0 normal J=10 R= 10 |  0.18 +-0.01 |  0.15 +-0.00 ||  0.22 +-0.01 |  0.18 +-0.00 || 0.60 0.34
+   M2    0.0 normal J=10 R=100 |  0.06 +-0.00 |  0.04 +-0.00 ||  0.06 +-0.00 |  0.04 +-0.00 || 0.60 0.34
+   M2    0.3 normal J=10 R=100 |  0.14 +-0.00 |  0.04 +-0.00 ||  0.07 +-0.01 |  <0.01        || 0.60 0.34
+   M2    0.6 normal J=10 R=100 |  0.30 +-0.01 |  0.05 +-0.00 ||  <0.01        |  <0.01        || 0.60 0.34
+   shock 1.0 normal J=10 R=100 |  0.05 +-0.00 |  0.04 +-0.00 ||  0.17 +-0.01 |  0.06 +-0.00 || 0.60 0.34
+   M2    0.0 normal J=30 R=  1 |  0.21 +-0.00 |  0.21 +-0.00 ||  0.21 +-0.00 |  0.21 +-0.00 || 0.30 0.21
+   M2    0.3 normal J=30 R=  1 |  0.16 +-0.00 |  0.15 +-0.00 ||  0.19 +-0.01 |  0.18 +-0.02 || 0.30 0.21
+   M2    0.6 normal J=30 R=  1 |  0.16 +-0.01 |  0.14 +-0.01 ||  <0.01        |  <0.01        || 0.30 0.21
+   shock 1.0 normal J=30 R=  1 |  0.17 +-0.00 |  0.17 +-0.00 ||  0.21 +-0.00 |  0.21 +-0.00 || 0.30 0.21
+   M2    0.0 normal J=30 R= 10 |  0.13 +-0.00 |  0.11 +-0.00 ||  0.13 +-0.00 |  0.11 +-0.00 || 0.30 0.21
+   M2    0.3 normal J=30 R= 10 |  0.19 +-0.01 |  0.09 +-0.00 ||  <0.01        |  <0.01        || 0.30 0.21
+   M2    0.6 normal J=30 R= 10 |  0.44 +-0.02 |  0.11 +-0.01 ||  <0.01        |  <0.01        || 0.30 0.21  * classical above untruncated
+   shock 1.0 normal J=30 R= 10 |  0.10 +-0.00 |  0.09 +-0.00 ||  0.13 +-0.00 |  0.12 +-0.00 || 0.30 0.21
+   M2    0.0 normal J=30 R=100 |  0.04 +-0.00 |  0.03 +-0.00 ||  0.04 +-0.00 |  0.03 +-0.00 || 0.30 0.21
+   M2    0.3 normal J=30 R=100 |  0.12 +-0.01 |  0.03 +-0.00 ||  <0.01        |  <0.01        || 0.30 0.21
+   M2    0.6 normal J=30 R=100 |  0.31 +-0.01 |  0.04 +-0.00 ||  <0.01        |  <0.01        || 0.30 0.21  * classical above untruncated
+   shock 1.0 normal J=30 R=100 |  0.03 +-0.00 |  0.02 +-0.00 ||  0.05 +-0.00 |  0.03 +-0.00 || 0.30 0.21
+   M2    0.0 gamma  J= 6 R= 10 |  0.25 +-0.01 |  0.19 +-0.00 ||  0.26 +-0.01 |  0.20 +-0.00 || 0.91 0.43
+   M2    0.3 gamma  J= 6 R= 10 |  0.33 +-0.02 |  0.17 +-0.01 ||  0.31 +-0.01 |  0.10 +-0.02 || 0.91 0.43
+   M2    0.6 gamma  J= 6 R= 10 |  0.53 +-0.02 |  0.16 +-0.01 ||  <0.02        |  <0.02        || 0.91 0.43
+   shock 1.0 gamma  J= 6 R= 10 |  0.22 +-0.01 |  0.17 +-0.01 ||  0.29 +-0.02 |  0.21 +-0.01 || 0.91 0.43
+   M2    0.0 gamma  J=10 R= 10 |  0.20 +-0.01 |  0.15 +-0.00 ||  0.20 +-0.01 |  0.16 +-0.00 || 0.60 0.34
+   M2    0.3 gamma  J=10 R= 10 |  0.24 +-0.01 |  0.13 +-0.00 ||  <0.01        |  <0.01        || 0.60 0.34
+   M2    0.6 gamma  J=10 R= 10 |  0.41 +-0.02 |  0.12 +-0.01 ||  <0.01        |  <0.01        || 0.60 0.34
+   shock 1.0 gamma  J=10 R= 10 |  0.17 +-0.01 |  0.14 +-0.00 ||  0.21 +-0.01 |  0.17 +-0.01 || 0.60 0.34
+   M2    0.0 gamma  J=30 R= 10 |  0.13 +-0.00 |  0.11 +-0.00 ||  0.13 +-0.00 |  0.11 +-0.00 || 0.30 0.21
+   M2    0.3 gamma  J=30 R= 10 |  0.18 +-0.01 |  0.09 +-0.00 ||  <0.01        |  <0.01        || 0.30 0.21
+   M2    0.6 gamma  J=30 R= 10 |  0.39 +-0.01 |  0.11 +-0.00 ||  <0.01        |  <0.01        || 0.30 0.21  * classical above untruncated
+   shock 1.0 gamma  J=30 R= 10 |  0.11 +-0.00 |  0.09 +-0.00 ||  0.13 +-0.00 |  0.11 +-0.00 || 0.30 0.21
+   Worlds: 48. Largest crossing (cohort average) over the untruncated balanced threshold: classical 1.46, common part 0.69
+   Largest crossing of the common-part fit over the truncated balanced threshold: 1.03

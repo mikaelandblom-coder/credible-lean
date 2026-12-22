@@ -203,5 +203,6 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    (Schäfer–Strimmer's target D leaves the variances and shrinks the covariances to zero).
    *Statement check done 2026-12-22* by an AI (Opus), at the owner's request instead of the owner: `a2/statement-check.md`; eleven
    corrections, two of them false sentences (§3.2 identification, §6.5 "more data"); no Lean statement contradicts the article.
+   *Revised 2026-12-22:* new lead and cuts, see `SERIES.md` "Article 2: what lifts it over the gate"; result numbers above are the old ones.
    *Remaining:* external review (then add the AI-review bullet to the statement); post on
    SSRN (`SSRN.md`), after filling article 1's SSRN DOI in the references.

@@ -9,6 +9,11 @@ the results they summarize; cross-references to article 1 checked against its nu
 Verdicts: **same**; **article wider** (the article claims more than the Lean statement; the hand proof was checked);
 **hand** (no Lean declaration; proof checked). No Lean statement contradicts the article.
 
+**Later revision (same day, after this check).** Numbers below are those of commit 029d36b. Cut since: §4.1's bound, Prop 5.2–Rem 5.3–Prop 5.4
+(now statements in §5.2), Rem 6.5, Prop 6.11, eq. (10), Prop 6.12, Prop 6.13 (text kept in `../next/article2-cuts.tex`). Renumbered: 6.6→6.5,
+6.7→6.6, 6.8→6.7, 6.9→6.8, 6.10→6.9. **New and not covered by this check:** case (C) of Theorem 6.9, Proposition 7.1, Theorem 7.2 (proofs written
+and simulated in the same session, S201; no separate reader yet).
+
 ## Result by result
 
 | Result | Verdict | Remark |

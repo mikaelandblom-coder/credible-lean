@@ -577,6 +577,13 @@ price needs their covariances.
   \texttt{FINDINGS.md}.
 \end{remark}
 
+\begin{remark}[Finding 128: when the fitted rate beats the portfolio average]\label{rem:bsPrice_worth}
+  Same balanced normal setting, untruncated fit: the fitted rate beats the portfolio average if and only if
+  $\tau^2/v > \sqrt{2c/(J - 3)}$ with $c = 1 + \frac{J - 1}{J(T - 1)}$; for the truncated fit this is sufficient. With one correlation $\rho$ and the
+  average covariance subtracted, the same holds with $(1 - \rho)v$ for $v$ and $c = T/(T - 1)$. By hand, not in Lean. See
+  \texttt{FINDINGS.md}.
+\end{remark}
+
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}
   \lean{Credibility.Cumulants.zHatVarCorr}
   \leanok

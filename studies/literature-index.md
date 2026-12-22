@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-486 papers: 106 full text, 268 abstract only, 86 not read, 26 not stated; 119 in references.tex.
+490 papers: 106 full text, 270 abstract only, 88 not read, 26 not stated; 119 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -257,6 +257,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kim, Jeong & Dey | 2022 | Approximation of Zero-Inflated Poisson Credibility Premium via Variational Bayes Approach | §10aq | abstract only | no |
 | Kirschner et al. | 2002 | Two approaches to calculating correlated reserve indications across multiple lines of business | §10bm | not read | no |
 | Klotz, Milton & Zacks | 1969 | Mean square efficiency of estimators of variance components | §10z | not read | no |
+| Klugman | 1985 | Distributional aspects and evaluation of some variance estimators in credibility models | §10cn | not read | no |
+| Klugman | 1987 | Credibility for classification ratemaking via the hierarchical normal linear model | §10cn | not read | no |
 | Klugman | 1990 | Credibility for increased limits | §10bh | abstract only | no |
 | Klugman | 1992 | Bayesian Statistics in Actuarial Science: with Emphasis on Credibility | §10ab | not read | yes |
 | Koenker & Mizera | 2014 | Convex Optimization, Shape Constraints, Compound Decisions, and Empirical Bayes Rules | §10bq | abstract only | no |
@@ -356,6 +358,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pazdernik, Maitra & Nychka | 2018 | Reduced basis kriging for big spatial fields | §10br | abstract only | no |
 | Pazdernik & Maitra | 2021 | Estimating basis functions in massive fields under the spatial mixed effects model | §10br | abstract only | no |
 | Pechon, Denuit & Trufin | 2021 | Home and Motor insurance joined at a household level using multivariate credibility | §10ao | abstract only | no |
+| Peixoto & Harville | 1986 | Comparisons of alternative predictors under the balanced one-way random model | §10cn | abstract only | no |
+| Peixoto | 1988 | Prediction in a class of mixed models with two variance components | §10cn | abstract only | no |
 | Pereira & Coelho | 2012 | Small area estimation using a spatio-temporal linear mixed model | §10br | abstract only | no |
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |
 | Petrucci, Pratesi & Salvati | 2005 | Geographic information in small area estimation: small area models and spatially correlated random area effects | §10br | abstract only | no |

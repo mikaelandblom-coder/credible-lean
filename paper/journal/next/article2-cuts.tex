@@ -1,0 +1,274 @@
+% Text cut from article 2 on 2026-12-22 (SERIES.md, "Article 2: what lifts it over the gate", item 3), moved unchanged.
+% Not built. The common-shock cross term (Finding 94) has its only written hand proof here. Labels refer to
+% paper/journal/a2/article.tex as of commit a21cd99.
+
+% --- Section 5.2-5.4 (common covariance, misstated noise variance, year effect)
+\subsection{Why one correlation, and not one covariance}
+
+The other one-parameter model, one common noise covariance for every pair, fits (M2) badly. Let the noise
+variance of $\hmu_j$ be $v_j = \sigma^2/w_j$, with one correlation $\rho > 0$, so that
+$\Sigma_{ik} = \rho\sigma^2/\sqrt{w_iw_k}$, and let $\bar c$ be the average of $\Sigma_{ik}$ over $i \ne k$.
+
+\begin{proposition}[One common covariance needs nearly equal volumes]\label{prop:commoncov}
+  With $J \ge 2$ and $\rho \le 1$:
+  \begin{enumerate}
+    \item[(a)] $\bar c > v_j$ if and only if
+      $\rho\,\dfrac1{J(J-1)}\displaystyle\sum_{i\ne k}\frac{w_j}{\sqrt{w_iw_k}} > 1$.
+    \item[(b)] If $\max w/\min w \le 1/\rho$, then $\bar c \le v_j$ for every $j$. If
+      $w_k < \rho^2w_j$ for every $k \ne j$, then $\bar c > v_j$; for two cohorts $\rho^2w_1 > w_2$ is exact.
+    \item[(c)] If $\bar c > v_j$, the factor $\tau^2/(\tau^2 + v_j - \bar c)$ of the fitted model with common
+      covariance $\bar c$ is unbounded over $\tau^2 > 0$.
+  \end{enumerate}
+\end{proposition}
+\begin{proof}
+  (a) is the definition divided by $v_j > 0$. (b) Every term $w_j/\sqrt{w_iw_k}$ is at most
+  $\max w/\min w$, which gives the first claim. In the second, a term of a pair containing $j$ is
+  $\sqrt{w_j/w_k} > 1/\rho$ and a term of a pair without $j$ exceeds $1/\rho^2 \ge 1/\rho$. For two cohorts both
+  terms are $\sqrt{w_1/w_2}$. (c) The denominator vanishes at $\tau^2 = \bar c - v_j$.
+\end{proof}
+
+With $\rho = 0.6$, $\sigma^2 = 1$ and volumes $3$ and $1$: $\bar c = 0.346 > v_1 = 0.333$, and the large
+cohort's factor is unbounded as $\tau^2$ approaches $\bar c - v_1 \approx 0.013$. The formula
+$z_j = \tau^2/(\tau^2 + v_j - \bar c)$ is that of equal covariances (article 1, Corollary~4.5). The model is
+harmless with equal volumes and not with a spread of sizes.
+
+\subsection{Misstating the noise variance}
+
+A fit plugs an estimate of the noise variance into the factor, and the two directions of error do not cost
+the same.
+
+\begin{remark}\label{rem:misstate}
+  Let the best factor be $z^* = \tau^2/(\tau^2 + \sigma^2)$, as for independent cohorts, and let
+  $z(s) = \tau^2/(\tau^2 + s)$. The error of the blend grows with $(z(s) - z^*)^2$. Misstating $\sigma^2$
+  by a factor $c > 1$, understating it ($s = \sigma^2/c$) costs more than overstating it ($s = c\sigma^2$)
+  if and only if $z^* < 1/2$. Indeed, with $r = \sigma^2/\tau^2$,
+  \[
+    z(\sigma^2/c) - z^* = \frac{r(c-1)}{(c+r)(1+r)}, \qquad z^* - z(c\sigma^2) = \frac{r(c-1)}{(1+r)(1+cr)},
+  \]
+  and $c + r < 1 + cr$ if and only if $r > 1$. So for a small, noisy cohort ($z^* < 1/2$) it is safer to
+  err upwards in the noise variance, and for a large one downwards; the estimate of $\sigma_j^2$ that is
+  best for the rates need not be the one closest to $\sigma_j^2$.
+\end{remark}
+
+\subsection{Removing a year effect first}
+
+A common remedy for correlation is to subtract an average year effect, computed from the same cohorts, before
+fitting. Then a fitted correlation is no longer a measure of the market's.
+
+\begin{proposition}[A pooled $\hat\rho$ after removing a year effect]\label{prop:year}
+  Let the volumes be the same for all cohorts, $w_{jt} = u_t$, with equal histories and $T \ge 2$, and let the
+  data satisfy $\sum_j\mu_{jt} = \text{constant}$ in every period, as after subtracting each period's cohort
+  mean. Let $J \ge 2$ and $\hat\sigma_j > 0$ be the cohorts' own estimates. Then, whatever the true
+  covariances, the pooled $\hat\rho$ with $\hat\sigma_j$ in place of $\sigma_j$ is
+  \[
+    \hat\rho = -\frac{\sum_j\hat\sigma_j^2}{\sum_{i\ne j}\hat\sigma_i\hat\sigma_j} \le -\frac1{J-1},
+  \]
+  with equality when the $\hat\sigma_j$ agree.
+\end{proposition}
+\begin{proof}
+  The period sums of the data are constant, so the residuals sum to zero over cohorts in every period:
+  $\sum_ir_{it} = 0$. Hence $\sum_{i,j}Q_{ij} = \sum_tu_t(\sum_ir_{it})^2 = 0$, so
+  $\sum_{i\ne j}Q_{ij} = -\sum_jQ_{jj} = -(T-1)\sum_j\hat\sigma_j^2$. With equal volumes
+  $S_{ij}^2/(w_{i*}w_{j*}) = 1$ and $n_{ij} = T - 2$, so each term of the denominator is
+  $(T-1)\hat\sigma_i\hat\sigma_j$. The bound is the Cauchy--Schwarz inequality
+  $(\sum_j\hat\sigma_j)^2 \le J\sum_j\hat\sigma_j^2$.
+\end{proof}
+
+So after detrending, the pooled $\hat\rho$ is negative whatever the truth. With many cohorts and $\hat\sigma_j$ of similar size it is
+forced close to zero, which is not
+evidence that the cohorts are independent. Read correlation by structure (distance, region) against a
+comparison baseline, not from the pooled $\hat\rho$.
+
+
+
+% --- Remark: normal means the whole law
+\begin{remark}[Normal means the whole law]\label{rem:law}
+  Moments that agree with the normal ones, even up to order five, are not enough in (b). Let $y_1 = \beta + U_1$ and $y_2 = \beta + U_2$
+  with independent $U_1 \in \{0, \pm\sqrt3\}$, with probabilities $\frac23, \frac16, \frac16$, and $U_2$ standard normal, and let the target be
+  $Y = \beta$. The best rule is the average, with error $\frac12$. The weights $\frac12 \pm cg$, where $g = 1$ if
+  $|y_1 - y_2| > 1$ and $g = 0$ otherwise, are invariant. Their excess error is $1.838\,c^2 + 0.0457\,c$, which is negative
+  for small negative $c$: at $c = -0.0124$ it is $-2.8\cdot10^{-4}$.
+\end{remark}
+
+
+
+% --- Section 6.3 (any volumes, zero correlation) and 6.4 (common shock)
+\paragraph{Any volumes.}
+With unequal volumes the cross term keeps a closed form, but not its sign.
+
+\begin{proposition}[The cross term for any volumes]\label{prop:anyvol}
+  Let the cohorts be independent with one $\sigma^2$ and equal histories, $J, T \ge 2$, and levels and noise independent with the kurtoses of Theorem~\ref{thm:bs}. Write
+  $W_i = w_{i*}$, $W = w_{**}$, $z_i = W_i/(W_i + \sigma^2/\tau^2)$, $Z = \sum_iz_i$, $h_i = \sum_ta_{it}^2$,
+  $c_W = W - \sum_iW_i^2/W$, let $\alpha_i = z_j\delta_{ij} + (1 - z_j)z_i/Z$ be the weights of the true rule for cohort $j$ and
+  \[
+    \lambda_i = -z_j(1-z_j)\Bigl(\delta_{ij} - \frac{z_i}Z\Bigr)
+      - \frac{1-z_j}Z\Bigl(z_i(1-z_i) - \frac{z_i}Z\sum_kz_k(1-z_k)\Bigr)
+  \]
+  their derivative in $\log(\sigma^2/\tau^2)$. For the classical fit,
+  \[
+    2\,\mathrm E[AB_1] = 2\Bigl(\frac1{\sigma^2} + \frac{J-1}{c_W\tau^2}\Bigr)T_P - \frac{2\,T_B}{c_W\tau^2}, \qquad
+    T_P = \frac{\gamma_N\sigma^4}{J(T-1)}\sum_i\frac{\alpha_i\lambda_i(1 - h_i)}{W_i},
+  \]
+  \[
+    T_B = \sum_i\lambda_i\Bigl(1 - \frac{W_i}W\Bigr)\Bigl(\gamma_L\tau^4W_i(\alpha_i - \delta_{ij}) + \gamma_N\sigma^4\frac{h_i\alpha_i}{W_i}\Bigr).
+  \]
+  \begin{enumerate}
+    \item[(a)] If $\gamma_L \ge 0$ and $\gamma_N = 0$, it is at most zero, for any volumes.
+    \item[(b)] The part from the noise has no fixed sign. With $J = T = 2$, volumes $(1, 8)$ and $(10, 10)$, $\tau^2 = 1$, $\sigma^2 = 20$ and
+      $\gamma_L = 0$, it is $+0.46\,\gamma_N(1 - z_1)\tau^2$ for cohort~1.
+  \end{enumerate}
+\end{proposition}
+
+The case in (b) is a cohort with most of its volume in one period. Its mean is then nearly one observation, whose kurtosis enters
+the spread of the means in full but the pooled $\hat\sigma^2$ hardly at all. It does not need extreme parameters: with eight cohorts of volume $1$ to $4$ in total, five periods, $\sigma^2 = \tau^2$,
+Laplace noise (excess kurtosis $3$), normal levels and $90\%$ of cohort~1's volume in one period, its cross term is $+6.7\%$ of
+$(1 - z_1)\tau^2$ to first order and $+4.7 \pm 0.3\%$ in simulation; with even periods it is $-3.5\%$ and $-3.1 \pm 0.3\%$.
+For the best predictor of correlated cohorts not even (a) holds: with three cohorts, one correlation $0.99$ and very unequal volumes we have computed a
+small positive level part ($+0.12\%$ of the known-parameter error per unit of $\gamma_L$). This is an exact evaluation of one case.
+In a numerical search the largest was $+0.38\%$, at correlation $0.9$, and with correlations up to $0.6$ it was never above $0.02\%$.
+
+\paragraph{Fitting a correlation that is not there.}
+In the balanced portfolio with normal data, let the fit also estimate one common covariance: $\hat z = 1 - (\hat v - \hat c)/S^2$, where $\hat c$ is the average of
+$\hat\Sigma_{ik}$ over the pairs. If the true correlation is zero, $\hat c$ is uncorrelated with $\hat v$ and $S^2$ and has variance $2v^2/(J(J-1)(T-1))$, which adds
+\begin{equation}\label{eq:zerocorr}
+  \frac2{J^2(T-1)}\cdot\frac{1-z}z
+\end{equation}
+to the first-order price: one part in $JT - 1$ of what fitting B\"uhlmann--Straub costs already. The small share needs equal volumes. With $20$ cohorts over five periods, three of them $100$ times the size of the others, we computed a
+first-order share of $9\%$ instead of $1\%$ (and $1.6$ against $18.3$ points of the known-parameter error in simulation). In the same
+portfolio the fit with $\hat\rho$ clipped at zero, as in Section~\ref{sec:fit}, cost nothing measurable ($0.0 \pm 0.1$ points).
+
+\subsection{A common shock}\label{sec:shockprice}
+
+A natural worry under (S) is that the shock of the observed periods sits both in the cohort means and in $\hat\Sigma$, so that the
+two errors are linked. When the shock hits all cohorts alike and volumes are constant and equal, the shock creates no such link.
+
+\begin{proposition}[The cross term under a common shock]\label{prop:shockcross}
+  Assume (S) with $C = c_0\one\one^\top$, one $s_j^2 = s_0^2$, equal histories, $J, T \ge 2$, $w_{jt} = w$ and $a_{jt} = 1/T$; levels, shocks and own noise
+  independent. Put $v = s_0^2/(wT)$, $z = \tau^2/(\tau^2 + v)$, and let $\hat v + \hat c$ and $\hat c$ be the averages of the unbiased
+  $\hat\Sigma_{jj}$ and $\hat\Sigma_{ij}$, $i \ne j$. For $\theta \in [0, 1]$ consider the damped fit
+  \[
+    \hat z_\theta = \frac{\hat\tau^2}{\hat\tau^2 + \hat v + (1-\theta)\hat c}, \qquad \hat\tau^2 = S^2 - \hat v ,
+  \]
+  or the same with $\hat\tau^2$ and $\hat c$ truncated at zero, provided $\mathrm E[(\hat z_\theta S)^2] < \infty$. The reference is the best rule on the
+  means, $\bar\mu + z(\hmu_j - \bar\mu)$, for every $\theta$. The cross terms below are averages over the cohorts.
+  \begin{enumerate}
+    \item[(a)] If levels and own noise are normal, the cross term is exactly zero, for every $\theta$ and every law of the shock with two moments.
+    \item[(b)] With excess kurtoses $\gamma_L$ of the levels and $\gamma_N$ of the own noise, and $h = (1 - \theta)c_0/T$, the
+      first-order cross term of the untruncated fit is
+      \[
+        -\frac{2(J-1)}{J^2}\cdot\frac{\tau^4v\bigl(\gamma_Nv/T + \gamma_L(v + h)\bigr)}{(\tau^2 + v)(\tau^2 + v + h)^2} .
+      \]
+      The kurtosis of the shock does not enter, and the term is at most zero for every $\theta$ if $\gamma_L, \gamma_N \ge 0$.
+  \end{enumerate}
+\end{proposition}
+
+For $\theta = 1$ this is the cross term of Theorem~\ref{thm:bs}. A damped fit has $B$ centred not at zero but at the bias that damping puts into $\hat z_\theta$, and that bias
+is paid in $\mathrm E\,B^2$. When volumes change over time, the shock does enter: in the example after
+Corollary~\ref{cor:fit}, with cohorts of equal size and period volumes in the proportions $0.5:1:2:4$ instead, its part is $-0.8\%$
+(analysis-of-variance fit) and $-1.6\%$ (MINQUE) of the known-parameter error per unit of the shock's excess kurtosis. By
+Theorem~\ref{thm:normal}(c) the best rule on the means can then have a cross term even for normal data.
+
+
+
+% --- Section 6.5 (which rule is the reference) and the status table
+All prices above compare a rule with itself. A fitted rule built on a \emph{wrong} model also has an error that is not estimation error: it remains however many cohorts the fit has to learn from. That error should
+not be read off article 1's comparison of true-parameter rules. The classical fit on correlated cohorts is the main case: it estimates
+$\tau^2 - \bar c$, not $\tau^2$ (Corollary~\ref{cor:classical}). Put these expected values in place of the estimates, so that no
+estimation error is left, and let $v_i = \sigma^2/w_{i*}$.
+
+\begin{proposition}[Two cohorts, classical fit]\label{prop:pseudo}
+  Let $J = 2$, let the noise correlation of the two means be $r$, $|r| < 1$, with $\bar c = r\sqrt{v_1v_2}$, and let
+  $\tau^2 - \bar c + v_i > 0$ for $i = 1, 2$. The classical rule with $\tau^2 - \bar c$ in place of $\tau^2$ has, for cohort~1,
+  \[
+    \frac{\text{its error}}{\text{error of the best rule}} = 1 + \frac{r^2v_2}{2\tau^2 + (1 - r^2)v_2} \le \frac1{1 - r^2} .
+  \]
+\end{proposition}
+\begin{proof}
+  With two cohorts a rule is its weight $x$ on $\hmu_2$, and its error is $q(x) = \mathrm E(\hmu_1 - \mu_1 + x(\hmu_2 - \hmu_1))^2
+  = v_1 - 2x(v_1 - \bar c) + x^2D$ with $D = 2\tau^2 + v_1 + v_2 - 2\bar c$. The best weight is $x^* = (v_1 - \bar c)/D$. The working
+  model has independent cohorts with level variance $\tau^2 - \bar c$, and the same $D$, so its weight is $\tilde x = v_1/D$. The excess is
+  $D(\tilde x - x^*)^2 = \bar c^2/D$, and $q(x^*) = (v_1D - (v_1 - \bar c)^2)/D$. The numerator is
+  $v_1(2\tau^2 + v_2) - \bar c^2 = v_1\bigl(2\tau^2 + (1 - r^2)v_2\bigr)$, and $\bar c^2 = r^2v_1v_2$.
+\end{proof}
+
+The ratio tends to one as $v_2 \to 0$, so longer histories do remove this shortfall when the noise is independent between periods; at the volumes one has, it stays.
+The bound is the one for ignoring the correlation with the true $\tau^2$ (article 1, Proposition~4.9). With three
+cohorts it can be exceeded: at a common correlation $0.5$, that proposition gives the bound $1.5625$, and a numerical search over the noise variances found
+$1.635$ for the classical rule with $\tau^2 - \bar c$. Estimation error comes on top of this.
+
+\begin{table}[ht]
+  \centering\small
+  \begin{tabular}{@{}p{0.31\textwidth}p{0.24\textwidth}p{0.36\textwidth}@{}}
+    \toprule
+    Statement & Kind & Assumptions \\
+    \midrule
+    Split of the error, Thm.~\ref{thm:split} & exact & second moments, $\mathrm E\,B^2 < \infty$ \\
+    No cross term, Thm.~\ref{thm:normal} & exact & joint normality; for a rule on the means, condition (c) \\
+    No bias, Prop.~\ref{prop:symmetric} & exact & symmetric law \\
+    $\cov(\hat\vartheta)$, \eqref{eq:covfit} & exact & four moments, unrepaired fit \\
+    Cross term, \eqref{eq:crossfit}, Cor.~\ref{cor:fit}, Prop.~\ref{prop:anyvol} & exact for $B_1$, first order for $B$ & four moments, unrepaired fit \\
+    Price of B\"uhlmann--Straub, Thm.~\ref{thm:bs}, \eqref{eq:zerocorr} & first order & balanced, independent cohorts; \eqref{eq:zerocorr}: normal data \\
+    The same, Thm.~\ref{thm:bsexact} & exact & balanced, independent cohorts, normal data; closed form without truncation, $J > 3$ \\
+    Common shock, Prop.~\ref{prop:shockcross} & (a) exact, (b) first order & equal constant volumes, equal loadings \\
+    Price of the repaired fit, Table~\ref{tab:repaired} & simulation & one design, $J = 6$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{What Section~\ref{sec:price} proves, and in what sense.}
+  \label{tab:status}
+\end{table}
+
+
+
+% --- Appendix A: proofs of the cut results
+\begin{proof}[Proof of Proposition~\ref{prop:anyvol}]
+  The weights depend on $(\hat\sigma^2, \hat\tau^2)$ through $k = \sigma^2/\tau^2$ only, and $\mathrm dz_i/\mathrm d\log k = -z_i(1-z_i)$, which gives
+  $\lambda$. So $B_1 = \hat\varepsilon\,\lambda^\top\hmu$ with $\hat\varepsilon = \hat\sigma^2/\sigma^2 - \hat\tau^2/\tau^2$. Further
+  $\hat\tau^2 = (S_B - (J-1)\hat\sigma^2)/c_W$ with $S_B = \sum_iW_i(\hmu_i - \bar\mu)^2$, so
+  $\hat\varepsilon = \bigl(\frac1{\sigma^2} + \frac{J-1}{c_W\tau^2}\bigr)\hat\sigma^2 - \frac{S_B}{c_W\tau^2}$. The true rule is the best rule on the means, and the cohorts are
+  independent, so the first sum in \eqref{eq:crossfit} is zero by Theorem~\ref{thm:normal}(c). The diagonal entries of $\hat\sigma^2$ are $0$ at $L_p$ and
+  $w_{pt}(1 - a_{pt})/(J(T-1))$ at $e_{pt}$; those of $S_B$ are $m_p = W_p(1 - W_p/W)$ and $a_{pt}^2m_p$. The coefficients of $A$ are
+  $\alpha_p - \delta_{pj}$ and $a_{pt}\alpha_p$, those of $\lambda^\top\hmu$ are $\lambda_p$ and $a_{pt}\lambda_p$. The fourth cumulant of $e_{pt}$ is
+  $\gamma_N\sigma^4/w_{pt}^2$, and $a_{pt}/w_{pt} = 1/W_p$. Summing \eqref{eq:sources} gives $T_P$ for $\hat\sigma^2$ and $T_B$ for $S_B$.
+
+  (a) With $\gamma_N = 0$ the term is $-\frac{2\gamma_L\tau^4}{c_W\tau^2}\sum_i\lambda_im_i(\alpha_i - \delta_{ij})$ and $c_W > 0$, so the sum has to be
+  nonnegative. Write $R = \sum_{i\ne j}z_i$ and $R_2 = \sum_{i\ne j}z_i^2$. Inserting $\alpha$ and $\lambda$, the sum is $(1-z_j)^2/Z^3$ times
+  \[
+    m_jz_jR(R^2 + R_2) + z_j\sum_{i\ne j}m_iz_i^2(R + z_i) + \Bigl(R\sum_{i\ne j}m_iz_i^3 - R_2\sum_{i\ne j}m_iz_i^2\Bigr).
+  \]
+  The first two terms are nonnegative. The bracket is Chebyshev's sum inequality with weights $z_i$ for the two sequences $z_i$ and $m_iz_i$, which are
+  ordered alike: if $W_i \le W_k$, $i \ne k$, then $z_i \le z_k$, and
+  $m_k - m_i = (W_k - W_i)(W - W_i - W_k)/W \ge 0$. (b) is an evaluation of the formula.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:zerocorr}]
+  For normal data the residuals are independent of the means, so $\hat c$ is independent of $S^2$. It is
+  $\hat c = \frac1{J(J-1)T(T-1)}\sum_{i\ne k}\sum_tr_{it}r_{kt}$. For independent cohorts the $J(J-1)/2$ pair sums $\sum_tr_{it}r_{kt}$ are uncorrelated with one another and with
+  $\sum_{j,t}r_{jt}^2$, and each has variance $(T-1)(Tv)^2$. So $\Var\hat c = 2v^2/(J(J-1)(T-1))$. The derivative of $\hat z$ in $\hat c$ is $1/s$, which adds
+  $(1 - \frac1J)s\cdot\Var\hat c/s^2$ to $V_1$. Divide by $(1-z)\tau^2 = v\tau^2/s$. The first-order price in Theorem~\ref{thm:bs} without kurtosis is $\frac{2(JT-1)}{J^2(T-1)}\frac{1-z}z$, which is
+  $JT - 1$ times \eqref{eq:zerocorr}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shockcross}]
+  Put $\Delta_j = \hmu_j - \bar\mu$. The noise covariances are equal, so with $\tilde\mu = \frac1J\sum_j\mu_j$ the true rule is $\bar\mu + z\Delta_j$ and $\sum_jA_jB_j = (\hat z_\theta - z)\,\mathcal S$ with
+  $\mathcal S = \sum_j\Delta_j\bigl(z\Delta_j - (\mu_j - \tilde\mu)\bigr)$, because $\sum_j\Delta_j = 0$ removes the parts of $A_j$ that are common
+  to all cohorts. The shock enters every $\hmu_j$ with the same amount, so $\Delta_j$ and $\mathcal S$ do not contain it.
+
+  (a) Condition on the shocks. Then $U_j = z\Delta_j - (\mu_j - \tilde\mu)$ is normal with mean zero and uncorrelated with all $\Delta_i$, since
+  $\cov(\Delta_i, \Delta_j) = s(\delta_{ij} - \frac1J)$ with $s = \tau^2 + v$, $\cov(\Delta_i, \mu_j - \tilde\mu) = \tau^2(\delta_{ij} - \frac1J)$ and $zs = \tau^2$. It is also uncorrelated with all
+  residuals, whose random part given the shocks is that of the own noise with constant volume. Hence the $U_j$ are independent of
+  the $\Delta_i$ and the residuals, so of $\hat z_\theta$ too, and $\mathrm E[(\hat z_\theta - z)\mathcal S] = 0$.
+
+  (b) Put $u = \tau^2 + v + h$. At the true values $\hat z_\theta$ equals $\tau^2/u$. This constant contributes nothing, because
+  $\mathrm E\,\mathcal S = (J-1)(zs - \tau^2) = 0$. With $\hat z_\theta = (S^2 - \hat v)/(S^2 + (1-\theta)\hat c)$ the linear part is
+  \[
+    \frac{(v + h)(S^2 - s) - u(\hat v - v) - (1-\theta)\tau^2(\hat c - c_0/T)}{u^2} .
+  \]
+  The first sum of \eqref{eq:crossfit} is zero, since the true rule satisfies Theorem~\ref{thm:normal}(c). In \eqref{eq:sources} the shock has coefficient zero in $\Delta_j$. The
+  form $\hat c$ contains only products over different cohorts, so its diagonal entries at levels and own noise are zero; $\hat v$ and $S^2$ have there
+  the entries of the proof of Theorem~\ref{thm:bs}. With the sums found there, $2\,\mathrm E[A_jB_j]$ is to first order
+  \[
+    \frac{2(J-1)}{J^2u^2}\Bigl((v + h)\Bigl(\frac{\gamma_Nv^2z}T - (1-z)\gamma_L\tau^4\Bigr) - u\,\frac{\gamma_Nv^2z}T\Bigr),
+  \]
+  and $v + h - u = -\tau^2$, $z = \tau^2/s$ and $1 - z = v/s$ give the formula.
+\end{proof}
+

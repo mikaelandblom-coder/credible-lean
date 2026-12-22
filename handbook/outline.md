@@ -28,6 +28,7 @@ page target is dropped: it is a reference, not a read.
 
 (Results proved since the last handbook update that may belong here.)
 - [ ] (2026-12-22) Finding 127: exact balanced BS price on normal data, `(J−1)/(J−3)` times the first order, at res:bsPrice; and both Findings 126 (caveat at res:plugIn done) and 127 in the appendix "Findings".
+- [ ] (2026-12-22) Finding 128: when the fitted rate beats the portfolio average (`τ²/v' > √(2c/(J−3))`), at res:bsPrice next to 127, and in the appendix "Findings".
 - (Cleared 2026-12-21: the "iff" form of lossless aggregation, in Result 129 with cohort means and chain-ladder ultimates as readings.)
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
