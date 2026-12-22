@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-512 papers: 112 full text, 286 abstract only, 88 not read, 26 not stated; 120 in references.tex.
+516 papers: 114 full text, 285 abstract only, 89 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -329,10 +329,12 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Maiti, Ren & Sinha | 2014 | Prediction Error of Small Area Predictors Shrinking Both Means and Variances | §10an | full text | no |
 | Maples, Bell & Huang | 2009 | Small area variance modeling with application to county poverty estimates from the American Community Survey | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | , "Small area estimation under spatial regimes: spatially clustered Fay–Herriot models for agricultural indicators", arXiv:2608.13638 (v1, 2026-08-13). - | §10p | not stated | no |
+| Marcis, Morales, Pagliarella & Salvatore | 2023 | Three-fold Fay–Herriot model for small area estimation and its diagnostics | §10cr | not stated | no |
 | Marcus | 2010 | Credibility for Experience Rating, A Minimum Variance Approach | §10af, §10ca | full text | no |
 | Marhuenda, Morales & Pardo | 2016 | Tests for the variance parameter in the Fay–Herriot model | §10co | abstract only | yes |
 | Markiewicz & Puntanen | 2021 |  | §10cg | abstract only | no |
 | Mashitz & Patrik | 1990 | Credibility for treaty reinsurance excess pricing | §10af, §10ca | full text | no |
+| McGovern, Fuglstad & Wakefield | 2026 | Sampling distributions for complex design variance estimators in a Fay–Herriot model | §10cr | not stated | no |
 | Mehra | 1975 | Credibility theory and the Kalman filter | §10h | abstract only | no |
 | Mei & Douglas | 2026 | Beyond LLM judge: mechanical verification for agentic autoformalization | §10bx | not read | no |
 | Merz & Wüthrich | 2007 | Prediction error of the chain ladder reserving method applied to correlated run-off triangles | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
@@ -342,6 +344,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
 | Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | no |
+| Moran | 1971 | Maximum-likelihood estimation in non-standard conditions | §10co | not read | no |
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
 | Morris | 1982 | Natural exponential families with quadratic variance functions | §10l | not read | no |
@@ -450,7 +453,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
 | Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
 | Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2 | full text | yes |
-| Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | abstract only | no |
+| Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
 | Styan | 1983 | On some inequalities associated with ordinary least squares and the Kantorovich inequality | §3, §10ac | abstract only | yes |
@@ -484,6 +487,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Venter | 2003 | Credibility theory for dummies | §10ca | full text | no |
 | Venter | 2006 | Discussion of The mean square error of prediction in the chain ladder reserving method | §10bk, §10bl | full text | no |
 | Venter & Sahasrabuddhe | 2015 | A Note on Parameter Risk | §10ci | abstract only | no |
+| Verret & Walker | 2025 | Application of the Fay–Herriot model with correlated design errors: the Labour Force Survey experience | §10cr | full text | no |
 | Wacek | 2007 | The Path of the Ultimate Loss Ratio Estimate | §10bb | abstract only | no |
 | Wainer & Cawley | 2021 | Nested cross-validation when selecting classifiers is overzealous for most practical applications | §10cl | abstract only | no |
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2 | full text | yes |
