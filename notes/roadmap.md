@@ -110,6 +110,10 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
   noise covariance (129, normal data). A whole estimated table: 131 (exact moments for any
   `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). Open: 132 (a), (b) in Lean; the same for the blend; a bound for finite `J`.
 
+### 2h. Proposed main goal: when is a fitted rate safe? (2026-12-22, owner to decide)
+One theorem for every model: wrong or estimated second moments against the tariff or the average. Would take in 2g (c) and (d)
+in part. Sketch, first results, open points and steps: [`goal-safety.md`](goal-safety.md).
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
