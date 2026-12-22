@@ -186,6 +186,13 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
    only sufficient; S180); hand-only, not in Lean: that condition, the shock estimators with unequal histories, the
    two-period gap. For step 6: verify the Schäfer–Strimmer and Ledoit–Wolf references; §4 cites article 1's
    Proposition 4.9 proof for the damped bound.
-5. §6 and Appendix A (Opus for the cross-term proofs if re-derivation is needed; otherwise Sonnet).
+5. *Done 2026-12-22.* §6 and Appendix A drafted; numbers from `studies/runs/article2-price.py` (S200), S180, S165
+   and the `zero-corr-unequal` runs. Corrections to this plan found in drafting: (i) the split needs two moments
+   and `E B² < ∞`, not four; (ii) joint normality gives `E[AB] = 0` only for the best rule on **all the data the
+   fit reads** (the cells); for the rule on cohort means Theorem 6.2(c) gives the condition (Finding 126);
+   (iii) new: the exact balanced Bühlmann–Straub price for normal data (Theorem 6.10, Finding 127); (iv) "price of
+   fitting" = excess error = `E B² + 2E[AB]`, and `E B²` alone is "the estimation term"; (v) not used: Finding 39's
+   +19 % / +7.5 % (no script reproduces it) and the 13–50 % of the paper (S18). For step 6: use the terms of (iv) in
+   §§1 and 7; the shock proposition and the any-volumes formula are the first to cut if the article is too long.
 6. Abstract, concordance, AI statement, read-through; owner's statement check; external review;
    post on SSRN (`SSRN.md`).

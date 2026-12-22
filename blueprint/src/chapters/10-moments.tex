@@ -2732,6 +2732,14 @@ This section assumes symmetric noise; nothing else depends on it.
   term of Theorem~\ref{thm:Blup_plugIn_mse} is $\mathbb E[d^{*T}x - Y]\cdot\mathbb E[\cdot] = 0$.
 \end{proof}
 
+\begin{remark}[Finding 126: $d^*$ must be best for the data the fit reads]\label{rem:Blup_plugIn_means}
+  Here $x$ is the vector that $\hat d$ reads. If the fit reads the cells but $d^*$ is the best rule on the
+  cohort means, the cross term is zero when the means are also uncorrelated with the within-cohort residuals: under
+  the pair model, same periods and proportional volumes for every correlated pair. With volumes $(1,4,1,4)$ and
+  $(4,1,4,1)$ and correlation $0.9$ it is about $+2.7\%$ of the known-parameter error to first order, for normal
+  data. By hand, not in Lean. See \texttt{FINDINGS.md}.
+\end{remark}
+
 \begin{theorem}[Under normal noise the best linear predictor is $\mathbb E(Y\mid x)$]\label{thm:Blup_condExp_normal}
   % Lean: Credibility/Distribution/BlupNormal.lean
   \lean{Credibility.Core.Target.knownMeanPred, Credibility.Core.Target.knownMeanPred_eq,

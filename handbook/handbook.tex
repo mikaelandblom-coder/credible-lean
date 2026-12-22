@@ -1136,6 +1136,7 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   \]
   for every distribution. If data and target are jointly normal (levels and noise), with a fit
   that is unbiased and translation invariant, $E[AB] = 0$: estimating can only cost, by $E B^2$.
+  Here $x$ is all the data the fit reads and $d^*$ is best for that $x$.
   If data and target are symmetric about their mean and the fit is on residuals (even,
   translation invariant), the plug-in predictor is unbiased.
   \lean{Credibility.Core.Target.integral_sq_plugIn}
@@ -1145,6 +1146,7 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
 \use Judge a fit by $E B^2$. Quote a fitted error as typical for data sets like yours, not as an interval for this one.
 \begin{caveat}
   Joint normality, not just zero third and fourth cumulants; with skewed claims the cross term has either sign.
+  For the best rule on cohort means with a fit on the cells, $E[AB] = 0$ also needs proportional volumes for correlated cohorts (Finding 126).
 \end{caveat}
 
 \begin{result}[The best predictor's price over the blend on the same fit]\label{res:blupPrice}

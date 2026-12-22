@@ -571,6 +571,12 @@ price needs their covariances.
   Lemma~\ref{lem:zHatVar}; $(1 - 1/J)\cdot 2/(J - 1) = 2/J$ and $(J - 1)/J \le 1$.
 \end{proof}
 
+\begin{remark}[Finding 127: the exact price for normal data]\label{rem:bsPrice_exact}
+  For normal data and $J > 3$ the untruncated fit costs exactly $(J - 1)/(J - 3)$ times this first-order price
+  (infinite for $J \le 3$); truncating $\hat\tau^2$ at zero makes it smaller. By hand, not in Lean. See
+  \texttt{FINDINGS.md}.
+\end{remark}
+
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}
   \lean{Credibility.Cumulants.zHatVarCorr}
   \leanok

@@ -1775,7 +1775,9 @@ distance from it,
 \]
 When data and target are jointly normal (levels as well as noise) and the fit is
 unbiased and translation invariant, the cross term is zero, so estimating can only cost
-(\hb{res:plugIn}{46}). When data and target are symmetric about their mean and the fit is
+(\hb{res:plugIn}{46}). This takes $d^*$ to be the best rule on all the data the fit reads. For the best rule on
+cohort means, with a fit that reads the period data, it also needs proportional volumes for correlated cohorts;
+otherwise the cross term is usually small but not zero (\finding{126}). When data and target are symmetric about their mean and the fit is
 on residuals, the plug-in predictor is also unbiased.
 
 \paragraph{Is a richer fit worth its price?}
