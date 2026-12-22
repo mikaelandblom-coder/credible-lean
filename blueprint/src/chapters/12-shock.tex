@@ -241,7 +241,8 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   $r_{j1} = a_{j2}(\mu_{j1} - \mu_{j2})$ and $r_{j2} = -a_{j1}(\mu_{j1} - \mu_{j2})$, so every
   $Q_j(u)$ is a multiple of one square and $\Delta_j = 0$. With exposure weights,
   $u = 1$ and $v = w$, three periods and varying volumes suffice
-  (Theorem~\ref{thm:Shock_det_expo_neg}).
+  (Theorem~\ref{thm:Shock_det_expo_neg}). The sum $\Sigma_{jj}$ may still be identified
+  (Theorem~\ref{thm:Shock_errVar}): with $a_{jt} = 1/2$ one weighting gives it for any volumes.
 \end{remark}
 
 \begin{corollary}[Exposure weights]\label{cor:Shock_expo}
@@ -298,8 +299,10 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
         Credibility.Shock.tauHat, Credibility.Shock.KHat}
   \leanok
   \uses{def:Shock_estimators}
-  For portfolio weights $x_j$ summing to one, $B = \sum_j x_j(\hmu_j - \sum_i x_i\hmu_i)^2$,
+  For portfolio weights $x_j$ summing to one, $B = \sum_j x_j(\hmu_j - \sum_i x_i\hmu_i)^2$.
+  For any estimate $\hat\Sigma$ of the error covariance, in particular
   $\hat\Sigma_{ij} = (\sum_t a_{it}a_{jt})\hat C_{ij} + \delta_{ij}\hat s_i^2\sum_t a_{it}^2/w_{it}$,
+  set
   \[
     \hat\tau^2 = \frac{B - \sum_j x_j\hat\Sigma_{jj} + x^\top\hat\Sigma x}{1 - \sum_j x_j^2},
     \qquad \hat K = \hat\Sigma + \hat\tau^2 I.
@@ -315,13 +318,49 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   \uses{def:Shock_tauHat, thm:Shock_K}
   If each cohort's weights sum to one and $\sum_j x_j = 1$,
   $\mathbb E B = \tau^2(1 - \sum_j x_j^2) + \sum_j x_j\Sigma_{jj} - x^\top\Sigma x$. Under the
-  conditions of Theorem~\ref{thm:Shock_unbiased} and $\sum_j x_j^2 \ne 1$ (e.g.\ positive $x$
-  and $J \ge 2$), $\hat\Sigma$, $\hat\tau^2$ and every entry of $\hat K$ are unbiased.
+  conditions of Theorem~\ref{thm:Shock_unbiased} the $\hat\Sigma$ built from $\hat C$, $\hat s^2$
+  is unbiased. If $\sum_j x_j^2 \ne 1$ (e.g.\ positive $x$ and $J \ge 2$), then for \emph{every}
+  entrywise unbiased $\hat\Sigma$, $\hat\tau^2$ and every entry of $\hat K$ are unbiased.
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{thm:core_unbiased_mean, thm:Shock_unbiased}
   The case of the parameters of the model of Theorem~\ref{thm:Shock_core}.
+\end{proof}
+
+\begin{theorem}[$\Sigma_{jj}$ alone needs no volume variation]\label{thm:Shock_errVar}
+  \lean{Credibility.Shock.errVar_unbiasedMean, Credibility.Shock.errVar_unbiasedMean_of_const}
+  \leanok
+  \uses{def:Shock_estimators, def:Shock_core_table}
+  Let each cohort's weights sum to one. If $u$ has $\sum_tu_{jt}d_{jjt} = \sum_ta_{jt}^2$ and
+  $\sum_tu_{jt}h_{jt} = \sum_ta_{jt}^2/w_{jt}$, then $\sum_tu_{jt}r_{jt}^2$ is unbiased for
+  $\Sigma_{jj}$. At a constant volume $w_{jt} = W$ this holds for the constant
+  $u = \sum_ta_{jt}^2/\sum_td_{jjt}$ (when $\sum_td_{jjt} \ne 0$): $\Sigma_{jj} =
+  (\sum_ta_{jt}^2)(C_{jj} + s_j^2/W)$ is identified although $s_j^2$ is not
+  (Theorem~\ref{thm:Shock_not_unbiased}). So with Theorem~\ref{thm:Shock_tauHat}, $\hat K$ exists
+  under constant volumes and $T \ge 2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_unbiased_mean, thm:Shock_unbiased}
+  $\mathbb E\sum_tu_{jt}r_{jt}^2 = (\sum_tu_{jt}d_{jjt})C_{jj} + (\sum_tu_{jt}h_{jt})s_j^2$. At a
+  constant volume $h_{jt} = d_{jjt}/W$.
+\end{proof}
+
+\begin{theorem}[One common shock covariance]\label{thm:Shock_pooled}
+  \lean{Credibility.Shock.pooledShock_unbiasedMean}
+  \leanok
+  \uses{def:Shock_estimators, def:Shock_core_table}
+  If $C_{ij} = c\,m_{ij}$ for $i \ne j$ with known $m$, $\sum_{i \ne j}m_{ij} \ne 0$, each
+  cohort's weights sum to one and $\sum_td_{ijt} \ne 0$, then
+  $\sum_{i \ne j}\hat C_{ij} / \sum_{i \ne j}m_{ij}$ is unbiased for $c$. No volume variation is
+  needed. ($m = 1$: every pair shares one covariance; $m_{ij} = \sigma_i\sigma_j$: one shock
+  correlation with given shock standard deviations.)
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:core_unbiased_mean, thm:Shock_unbiased}
+  A sum of the unbiased $\hat C_{ij}$.
 \end{proof}
 
 \begin{definition}[The shock table for any parameters]\label{def:Shock_core_table}
@@ -410,7 +449,7 @@ $h_{jt} = (1 - 2a_{jt})/w_{jt} + \sum_s a_{js}^2/w_{js}$.
   \leanok
   \uses{def:Shock_Cells, thm:core_integral_quad_mean, thm:Shock_tauHat}
   An estimator unbiased under the shock table has that expectation for any random cells of
-  Definition~\ref{def:Shock_Cells}; in particular $\mathbb E\hat K_{ij} = K_{ij}$.
+  Definition~\ref{def:Shock_Cells}; in particular $\mathbb E\hat K_{ij} = K_{ij}$ for the $\hat K$ built from $\hat C$, $\hat s^2$.
 \end{theorem}
 \begin{proof}
   \leanok

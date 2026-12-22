@@ -26,14 +26,18 @@ One shock with loadings `λⱼ` is `C = λλᵀ` (`posSemidef_loadings`).
   suffice: the determinant is negative (`det_expo_neg`).
 * Between cohorts: for portfolio weights `x` summing to one,
   `E Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² = τ²(1 - Σⱼ xⱼ²) + Σⱼ xⱼΣⱼⱼ - xᵀΣx` (`between_unbiasedMean`). With
-  `Σ̂` built from `Ĉ`, `ŝ²` this gives an unbiased `τ̂²` (`tauHat_unbiasedMean`) and `K̂ = Σ̂ + τ̂²I`
-  (`KHat_unbiasedMean`).
+  any entrywise unbiased `Σ̂` (from `Ĉ`, `ŝ²`: `errCovHat_unbiasedMean`) this gives an unbiased
+  `τ̂²` (`tauHat_unbiasedMean`) and `K̂ = Σ̂ + τ̂²I` (`KHat_unbiasedMean`). `K̂` needs only `Σⱼⱼ`,
+  which one weighting gives (`errVar_unbiasedMean`), also at a constant volume
+  (`errVar_unbiasedMean_of_const`); one common shock covariance is pooled over the pairs by
+  `pooledShock_unbiasedMean`.
 * **As `Core.UnbiasedMean`** (`notes/unification.md` §3 U1, part D). The covariance is linear in
   `(C, s², τ²)` once `w` is known (`shockCov_eq_linCov`) and the mean is one number (`oneMean`),
   so every estimator above is a quadratic form unbiased in the Core's sense, for *every* real
   `(C, s², τ²)` (no `C ⪰ 0`, no signs): `unbiasedMean_res`, `crossHat_unbiasedMean`,
   `sqSum_unbiasedMean`, `CdiagHat_unbiasedMean`, `s2Hat_unbiasedMean`, `CHat_unbiasedMean`,
-  `unbiasedMean_contrast`, `between_unbiasedMean`, `errCovHat_unbiasedMean`,
+  `unbiasedMean_contrast`, `between_unbiasedMean`, `errCovHat_unbiasedMean`, `errVar_unbiasedMean`,
+  `errVar_unbiasedMean_of_const`, `pooledShock_unbiasedMean`,
   `tauHat_unbiasedMean`, `KHat_unbiasedMean`, and that is their only statement: the model `M` is the
   case `(M.C, M.s2, M.τ2)` (`cov_eq`). None is a non-form; the one negative
   result, `not_unbiased_s2_of_const`, is about no unbiased form at all (the table is not
@@ -611,7 +615,9 @@ theorem det_expo_neg (hT : 3 ≤ Fintype.card T) (j : J) {t t' : T} (htt : M.w j
 
 With cohort estimates `μ̂ⱼ = Σₜ aⱼₜμⱼₜ` and portfolio weights `xⱼ` summing to one, the spread
 `Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)²` has expectation `Σⱼ xⱼKⱼⱼ - xᵀKx = τ²(1 - Σⱼ xⱼ²) + Σⱼ xⱼΣⱼⱼ - xᵀΣx`.
-Subtracting the error part estimated from `Ĉ`, `ŝ²` gives `τ̂²`, and then `K̂ = Σ̂ + τ̂²I`. -/
+Subtracting an estimate `Σ̂` of the error part gives `τ̂²`, and then `K̂ = Σ̂ + τ̂²I`: any
+entrywise unbiased `Σ̂` will do (`errCovHat` from `Ĉ`, `ŝ²`; `errVar_unbiasedMean_of_const` or
+`pooledShock_unbiasedMean` where those do not exist). -/
 
 variable (a) in
 /-- The cohort estimate `μ̂ⱼ = Σₜ aⱼₜμⱼₜ`. -/
@@ -740,24 +746,79 @@ theorem errCovHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J �
   · simpa [errCovHat, hij] using
       (M.CHat_unbiasedMean ha C s2 τ2 hd hdet i j).const_mul (∑ t, a i t * a j t)
 
-variable (a u v) in
-/-- `τ̂² = (Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² - Σⱼ xⱼΣ̂ⱼⱼ + xᵀΣ̂x) / (1 - Σⱼ xⱼ²)`. -/
-noncomputable def tauHat (x : J → ℝ) (X : J × T → ℝ) : ℝ :=
-  (between a x X - ∑ j, x j * M.errCovHat a u v X j j
-    + ∑ i, ∑ j, x i * x j * M.errCovHat a u v X i j) / (1 - ∑ j, x j ^ 2)
+/-! #### `Σⱼⱼ` alone: one weighting, and one common shock covariance
 
-/-- **`τ̂²` is unbiased** when `Σⱼ xⱼ = 1` and `Σⱼ xⱼ² ≠ 1` (`sum_sq_lt_one`), for any
-parameters (`Core.UnbiasedMean`). -/
+The blend needs `C` and `s²` only through `Σ`. On the diagonal one weighting of the squared
+residuals suffices when its two coefficients match those of `Σⱼⱼ`, which a constant volume gives
+for free: `Σⱼⱼ` is identified where `sⱼ²` is not (`not_unbiased_s2_of_const`). -/
+
+/-- **`Σⱼⱼ` from one weighting** (`Core.UnbiasedMean`): if `u` has shock coefficient
+`Σₜ aⱼₜ²` and process-noise coefficient `Σₜ aⱼₜ²/wⱼₜ`, then `Σₜ uⱼₜrⱼₜ²` is unbiased for `Σⱼⱼ`,
+for any parameters. -/
+theorem errVar_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2 : J → ℝ) (τ2 : ℝ)
+    {j : J} (h1 : dSum a u j = ∑ t, a j t * a j t)
+    (h2 : M.hSum a u j = ∑ t, a j t ^ 2 / M.w j t) :
+    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => sqSum a u X j)
+      (errCovOf a M.w C s2 j j) := by
+  refine (M.sqSum_unbiasedMean (u := u) ha C s2 τ2 j).congr (fun _ => rfl) ?_
+  rw [errCovOf, h1, h2, ite_eq_left rfl]; ring
+
+/-- **A constant volume identifies `Σⱼⱼ`**: `(Σₜ aⱼₜ²) Σₜ rⱼₜ² / Σₜ dⱼⱼₜ` is unbiased for it,
+for any parameters; `Σₜ dⱼⱼₜ > 0` for positive weights and `|T| ≥ 2` (`sum_d_pos`). -/
+theorem errVar_unbiasedMean_of_const (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2 : J → ℝ)
+    (τ2 : ℝ) {j : J} {W : ℝ} (hw : ∀ t, M.w j t = W) (hd : ∑ t, d a j j t ≠ 0) :
+    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T)
+      (fun X => (∑ t, a j t * a j t) / (∑ t, d a j j t) * sqSum a (fun _ _ => 1) X j)
+      (errCovOf a M.w C s2 j j) := by
+  set k := (∑ t, a j t * a j t) / ∑ t, d a j j t with hk
+  have hkd : k * ∑ t, d a j j t = ∑ t, a j t * a j t := div_mul_cancel₀ _ hd
+  have hh : ∀ t, M.h a j t = d a j j t / W := fun t => by
+    have e : ∑ s, a j s ^ 2 / M.w j s = (∑ s, a j s * a j s) / W := by
+      rw [sum_div]; exact sum_congr rfl fun s _ => by rw [hw, sq]
+    rw [h, d, e, hw]; ring
+  refine (M.errVar_unbiasedMean (u := fun _ _ => k) ha C s2 τ2 (j := j) ?_ ?_).congr
+    (fun X => by simp only [sqSum, one_mul, mul_sum]) rfl
+  · rw [dSum, ← mul_sum, hkd]
+  · simp only [hSum, hh, ← mul_sum, ← sum_div]
+    rw [← mul_div_assoc, hkd, sum_div]
+    exact sum_congr rfl fun t _ => by rw [hw, sq]
+
+/-- **One common shock covariance, pooled over the pairs** (`Core.UnbiasedMean`): if
+`Cᵢⱼ = c mᵢⱼ` for `i ≠ j` with known `m` (`m = 1`: every pair alike; `mᵢⱼ = σᵢσⱼ`: one shock
+correlation with given shock SDs), then `Σ_{i≠j} Ĉᵢⱼ / Σ_{i≠j} mᵢⱼ` is unbiased for `c`.
+No volume variation is needed. -/
+theorem pooledShock_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2 : J → ℝ)
+    (τ2 : ℝ) (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (m : J → J → ℝ) {c : ℝ}
+    (hC : ∀ i j, i ≠ j → C i j = c * m i j) (hm : ∑ p ∈ univ.offDiag, m p.1 p.2 ≠ 0) :
+    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T)
+      (fun X => (∑ p ∈ univ.offDiag, crossHat a X p.1 p.2) / ∑ p ∈ univ.offDiag, m p.1 p.2) c := by
+  refine (Core.UnbiasedMean.const_mul (∑ p ∈ univ.offDiag, m p.1 p.2)⁻¹
+    (Core.UnbiasedMean.sum univ.offDiag fun p hp =>
+      M.crossHat_unbiasedMean ha C s2 τ2 (mem_offDiag.mp hp).2.2
+        (hd _ _ (mem_offDiag.mp hp).2.2))).congr (fun X => by rw [div_eq_inv_mul]) ?_
+  rw [sum_congr rfl fun p hp => hC p.1 p.2 (mem_offDiag.mp hp).2.2, ← mul_sum, mul_comm c,
+    inv_mul_cancel_left₀ hm]
+
+variable (a) in
+/-- `τ̂² = (Σⱼ xⱼ(μ̂ⱼ - Σᵢ xᵢμ̂ᵢ)² - Σⱼ xⱼΣ̂ⱼⱼ + xᵀΣ̂x) / (1 - Σⱼ xⱼ²)`, for an estimate `S = Σ̂`
+of the error covariance. -/
+noncomputable def tauHat (S : (J × T → ℝ) → J → J → ℝ) (x : J → ℝ) (X : J × T → ℝ) : ℝ :=
+  (between a x X - ∑ j, x j * S X j j + ∑ i, ∑ j, x i * x j * S X i j) / (1 - ∑ j, x j ^ 2)
+
+/-- **`τ̂²` is unbiased** for every entrywise unbiased `Σ̂` (e.g. `errCovHat_unbiasedMean`) when
+`Σⱼ xⱼ = 1` and `Σⱼ xⱼ² ≠ 1` (`sum_sq_lt_one`), for any parameters (`Core.UnbiasedMean`). -/
 theorem tauHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2 : J → ℝ) (τ2 : ℝ)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
+    {S : (J × T → ℝ) → J → J → ℝ}
+    (hS : ∀ i j, Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => S X i j)
+      (errCovOf a M.w C s2 i j))
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) :
-    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => M.tauHat a u v x X) τ2 := by
+    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => tauHat a S x X) τ2 := by
   have hne : 1 - ∑ j, x j ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hx2)
   refine (Core.UnbiasedMean.const_mul (1 - ∑ j, x j ^ 2)⁻¹
     (((M.between_unbiasedMean ha C s2 τ2 hx).add ((Core.UnbiasedMean.sum univ fun j _ =>
-      (M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet j j).const_mul (x j)).const_mul (-1))).add
+      (hS j j).const_mul (x j)).const_mul (-1))).add
       (Core.UnbiasedMean.sum univ fun i _ => Core.UnbiasedMean.sum univ fun j _ =>
-        (M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i j).const_mul (x i * x j)))).congr
+        (hS i j).const_mul (x i * x j)))).congr
     (fun X => by rw [tauHat, div_eq_inv_mul]; ring) ?_
   rw [inv_mul_eq_iff_eq_mul₀ hne]
   ring
@@ -777,23 +838,25 @@ theorem sum_sq_lt_one [Fintype J] {x : J → ℝ} (hx : ∑ j, x j = 1) (hpos : 
   exact sum_lt_sum_of_nonempty (univ_nonempty_iff.mpr (Fintype.card_pos_iff.mp (by omega)))
     fun k _ => by nlinarith [hpos k, hx1 k]
 
-variable (a u v) in
+variable (a) in
 /-- `K̂ = Σ̂ + τ̂²I`. -/
-noncomputable def KHat (x : J → ℝ) (X : J × T → ℝ) (i j : J) : ℝ :=
-  M.errCovHat a u v X i j + (if i = j then M.tauHat a u v x X else 0)
+noncomputable def KHat (S : (J × T → ℝ) → J → J → ℝ) (x : J → ℝ) (X : J × T → ℝ) (i j : J) : ℝ :=
+  S X i j + (if i = j then tauHat a S x X else 0)
 
-/-- **Every entry of `K̂` is unbiased for `K`, for any parameters** (`Core.UnbiasedMean`). -/
+/-- **Every entry of `K̂` is unbiased for `K`** for every entrywise unbiased `Σ̂`, for any
+parameters (`Core.UnbiasedMean`). -/
 theorem KHat_unbiasedMean (ha : ∀ j, ∑ t, a j t = 1) (C : Matrix J J ℝ) (s2 : J → ℝ) (τ2 : ℝ)
-    (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
+    {S : (J × T → ℝ) → J → J → ℝ}
+    (hS : ∀ i j, Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => S X i j)
+      (errCovOf a M.w C s2 i j))
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) (i j : J) :
-    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => M.KHat a u v x X i j)
+    Core.UnbiasedMean (shockCov M.w C s2 τ2) (oneMean J T) (fun X => KHat a S x X i j)
       (covOf a M.w C s2 τ2 i j) := by
   rw [covOf_eq ha]
   by_cases hij : i = j
   · subst hij
-    simpa [KHat] using (M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i i).add
-      (M.tauHat_unbiasedMean ha C s2 τ2 hd hdet hx hx2)
-  · simpa [KHat, hij] using M.errCovHat_unbiasedMean ha C s2 τ2 hd hdet i j
+    simpa [KHat] using (hS i i).add (M.tauHat_unbiasedMean ha C s2 τ2 hS hx hx2)
+  · simpa [KHat, hij] using hS i j
 
 end Shock
 

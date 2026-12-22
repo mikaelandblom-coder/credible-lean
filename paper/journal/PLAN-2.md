@@ -33,11 +33,17 @@ fit, not only on the model. The known-parameter error formulas of article 1 unde
    table `Σ` of the cohort estimates, and (M2) and the shock model as two ways to give `Σ` a form.
    Under (M2): pair cross-product estimators with the per-pair count (`Unequal`). Under the shock model:
    `Ĉ`, `ŝ²`, `τ̂²`, `K̂` (`Shock.lean`). Result differing between the models is said so each time. The
-   shock model needs volume variation to separate `C_jj` from `s_j²` (`not_unbiased_s2_of_const`) and
-   three periods under exposure weights (Remark `rem:Shock_two_periods`). **To check while drafting
-   (not known now):** whether `K̂` needs `C_jj` and `s_j²` separately, or only the combination
-   `Σ_jj`, which constant volumes might still identify. If only the combination, say so; if not, the
-   shock-model estimator has a stronger requirement than (M2)'s and the article states it.
+   shock model needs volume variation to separate `C_jj` from `s_j²` (`not_unbiased_s2_of_const`).
+   **Checked (2026-12-22): `K̂` needs only the combination** `Σ_jj = (Σ_t a_jt²)C_jj +
+   s_j²Σ_t a_jt²/w_jt`, and constant volumes identify it: `(Σ_t a_jt²)·Σ_t r_jt²/Σ_t d_jjt` is
+   unbiased (`Shock.errVar_unbiasedMean_of_const`), so `T ≥ 2` is enough, as under (M2).
+   With varying volumes use the two weightings (three periods under exposure weights,
+   `rem:Shock_two_periods`), or any one weighting matching both coefficients of `Σ_jj`
+   (`Shock.errVar_unbiasedMean`). So the article states no stronger requirement for constant
+   volumes. The one gap: two periods, exposure weights and *unequal* volumes identify neither
+   (hand derivation, not in Lean: one residual square `∝ 2C_jj + s_j²(1/w_1 + 1/w_2)`, not
+   proportional to `Σ_jj`; period weights `1/2` do identify it).
+   The shock-model estimators are in the main text (owner, 2026-12-22).
    No sentence of the form "a large cohort does X" unless it holds under both models.
 2. **True or fitted parameters.** Every cost in the article names whether parameters are true or fitted,
    and which rule is the reference (Findings 49, 50). The reference for "price of fitting" is the same rule
@@ -59,7 +65,7 @@ fit, not only on the model. The known-parameter error formulas of article 1 unde
 |---|---------|-----------------------------------|--------|-----|
 | 1 | Introduction | Why fitting is the practitioner's problem; the three contributions in words; price and excess error defined once; relation to article 1 and the paper; the three Findings-driven warnings (see §6) | – | 2.5 |
 | 2 | Data, `K` and two noise models | Unequal histories (cohort `j` observed in periods `T_j`); `K = Σ + τ²I`; (M2) and the common shock, side by side; what each says about volume; the note that no group levels are assumed (Finding 13 excluded) | – | 2 |
-| 3 | Unbiased estimators | Pair estimators with the per-pair count; `τ̂²`; `K̂`; conditions (`T ≥ 2`, `J ≥ 2`, the per-pair denominator, `∑ x² ≠ 1`); the classical `τ̂²` as the special case (`1/J` for `1/T`, Finding 7); the shock model's `Ĉ`, `ŝ²`, `τ̂²`, `K̂` and why constant volumes cannot separate shock from process noise; proofs from one core statement (quadratic form unbiased at the level of `K`) | main text, short | 4 |
+| 3 | Unbiased estimators | Pair estimators with the per-pair count; `τ̂²`; `K̂`; conditions (`T ≥ 2`, `J ≥ 2`, the per-pair denominator, `∑ x² ≠ 1`); the classical `τ̂²` as the special case (`1/J` for `1/T`, Finding 7); the shock model's `Ĉ`, `ŝ²`, `τ̂²`, `K̂`; constant volumes cannot separate shock from process noise, but `K̂` does not need them apart; proofs from one core statement (quadratic form unbiased at the level of `K`) | main text, short | 4 |
 | 4 | From estimates to a usable `K̂` | Why unbiased is not enough (`τ̂² < 0`, indefinite table); truncate; damp (`K̂ ≻ 0` iff the table is PSD); exact optimal damping constant `θ = signal/(signal + noise)`; damping has a proved worst case between none and ignoring correlation (article 1, Prop. 4.9); `b̂ = e_j` caveat | main text and App. A | 3 |
 | 5 | A fit with no hand-set constant | One correlation for all pairs, `K̂ ≻ 0` for `ρ̂ ∈ [0,1)`; the pooled `ρ̂` unbiased when true `σ_j` used; what is **not** proved (credibility-weighted `σ̃_j`, `ρ̂` biased up, Finding 48); why one correlation and not one covariance (Finding 56); misstated noise variance costs asymmetrically (Finding 95); the year-effect remark (Finding 64) | main text | 2.5 |
 | 6 | The exact excess error of fitting | **Thm F**: `E(d̂ᵀx − Y)² = mse(d) + E B² + 2E[AB]` for every distribution; **Prop G**: joint normality and a fit that is unbiased and translation invariant give `E[AB] = 0`, so fitting can only cost; moment matching to order four is not enough (Finding 115); symmetric noise gives an unbiased plug-in; **Thm H**: first-order price of Bühlmann–Straub fitting in the balanced case, `(2/J)(T/(T−1))(1−z)/z` without excess kurtosis, and with kurtosis terms; the cross term flips the sign (Findings 37–39); **Thm I** (general): for `K` linear in its parameters fitted by Henderson III / MINQUE, `Cov(θ̂)` and `2E[AB]` in closed form; the cross term depends on the fit (Findings 108–110); the shock model's plug-in cross term (Finding 94); a zero correlation fitted costs `1/(JT−1)` of the price (Finding 57); the plug-in BLUP can lose to the plug-in blend (Finding 45) | App. A | 5 |
@@ -85,7 +91,7 @@ Lean). `scripts/handbook_check.py`-style verification of the blueprint ↔ Lean 
 |---------|---------------------------|------|----------------|
 | Thm 3.1 unbiased pair estimators, `τ̂²`, `K̂`, unequal histories (M2) | 09-unequal `thm:U_unbiased` | `Unequal.sigRhoHat_unbiasedMean`, `Unequal.tauHat_unbiasedMean`, `Unequal.KHat_unbiasedMean` (`Fitting/UnequalEstimation.lean`) | thesis §2.8; paper §5 |
 | Classical `τ̂²` and the thesis typo | 06-estimation `thm:bs_tauHat_general`, `cor:bs_tauHat` | `Model.tauHatBS_unbiased`, `Model.tauHatBS_unbiased_general` (`Fitting/Estimation.lean`) | thesis eq. (13) |
-| Shock model estimators | 12-shock `thm:Shock_unbiased`, `thm:Shock_tauHat` | `Shock.crossHat_unbiasedMean`, `Shock.s2Hat_unbiasedMean`, `Shock.CHat_unbiasedMean`, `Shock.tauHat_unbiasedMean`, `Shock.KHat_unbiasedMean` (`Models/Shock.lean`) | Finding 23 |
+| Shock model estimators | 12-shock `thm:Shock_unbiased`, `thm:Shock_tauHat` | `Shock.crossHat_unbiasedMean`, `Shock.s2Hat_unbiasedMean`, `Shock.CHat_unbiasedMean`, `Shock.tauHat_unbiasedMean`, `Shock.KHat_unbiasedMean`, `Shock.errVar_unbiasedMean_of_const`, `Shock.pooledShock_unbiasedMean` (`Models/Shock.lean`) | Finding 23 |
 | Constant volumes cannot separate shock from process noise | 12-shock `thm:Shock_not_unbiased`, `rem:Shock_two_periods` | `Shock.not_unbiased_s2_of_const` | Finding 23 |
 | Damping and `K̂ ≻ 0` | 06-estimation (damping) | `posDef_shrinkOffDiag` (`Fitting/OffDiagonal.lean`), `Unequal.dampedK_posDef` (`Models/Unequal.lean`) | thesis §2.8 (new in article 1 as Prop. 8.2) |
 | Optimal damping constant | `Fitting/Damping.lean` | `Damping.bestTheta_optimal`, `Damping.safe_iff`, `Damping.posDef_shrinkOffDiag_bestTheta` | handbook `res:bestTheta` |
@@ -151,10 +157,7 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
 
 ## Open questions for the owner
 
-1. **Shock-model estimators in the main text, or in an appendix?** The review asks that estimators work
-   under both models. The plan puts both in §3 (four of the ten pages of main text). The alternative is
-   (M2) in the text and the shock model in a section of its own.
-   **Decided (owner, 2026-12-22): both in the main text.**
+1. *Decided (owner, 2026-12-22):* the shock-model estimators are in the main text (§3).
 2. **Is skewed claims (Findings 35, 46) in or out?** The plan says out (a pointer). It is the most
    practical topic omitted: right-skewed claims under-price with per-cohort variances.
    **Decided (owner, 2026-12-22): out, with a pointer.**
@@ -168,8 +171,15 @@ jackknife and SURE estimates of the fitted error (one sentence); the four public
 
 1. Plan (this file): owner approves or edits.
 2. Study: raw-data simulation under (M2) and a common shock (Sonnet, Default); `article2-numbers.js`. **Done: S180.**
-3. Check in Lean (lean environment, Sonnet): whether `Shock.KHat` needs `C_jj`, `s_j²` separately;
-   the missing Lean lemma, if any, for the pooled estimator under the shock.
+3. *Done 2026-12-22.* `K̂` needs only `Σ_jj` (decision 1). `Shock.tauHat_unbiasedMean` and
+   `Shock.KHat_unbiasedMean` now take any entrywise unbiased `Σ̂`; added
+   `Shock.errVar_unbiasedMean`, `Shock.errVar_unbiasedMean_of_const` (blueprint
+   `thm:Shock_errVar`). The pooled estimator was missing:
+   `Shock.pooledShock_unbiasedMean` (`thm:Shock_pooled`), `C_ij = c m_ij` for `i ≠ j` with known
+   `m` (`m = 1` one covariance, `m_ij = σ_iσ_j` one correlation with given shock SDs; with
+   unknown shock SDs nothing is claimed). Positive definiteness of a truncated pooled fit needs
+   no new lemma: it is `Shock.K_posDef` at fitted `(C̃, s̃², τ̃²)` with `C̃ ⪰ 0`, `s̃² > 0`,
+   `τ̃² > 0`.
 4. `scripts/journal_new.py 2 fitting "..."`; §§2–5 from blueprint (Sonnet).
 5. §6 and Appendix A (Opus for the cross-term proofs if re-derivation is needed; otherwise Sonnet).
 6. Abstract, concordance, AI statement, read-through; owner's statement check; external review;

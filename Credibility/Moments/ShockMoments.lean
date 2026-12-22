@@ -124,8 +124,9 @@ table of shock plus process noise (`KHat_unbiasedMean`, `Core.UnbiasedMean.integ
 theorem integral_KHat (ha : ∀ j, ∑ t, a j t = 1) {u v : J → T → ℝ}
     (hd : ∀ i j, i ≠ j → ∑ t, d a i j t ≠ 0) (hdet : ∀ j, M.det a u v j ≠ 0)
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) (i j : J) :
-    P[fun ω => M.KHat a u v x (N.data ω) i j] = M.K a i j :=
-  (M.KHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet hx hx2 i j).integral_eq
+    P[fun ω => KHat a (M.errCovHat a u v) x (N.data ω) i j] = M.K a i j :=
+  (M.KHat_unbiasedMean ha M.C M.s2 M.τ2 (M.errCovHat_unbiasedMean ha M.C M.s2 M.τ2 hd hdet)
+    hx hx2 i j).integral_eq
     (fun p ω => N.cell p.1 p.2 ω) (fun _ => μ) (fun p => N.cell_memLp p.1 p.2)
     (fun p => by simp [oneMean, Matrix.mulVec, dotProduct, N.cell_mean])
     (fun p q => N.cov_cell p.1 q.1 p.2 q.2)

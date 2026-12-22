@@ -169,6 +169,7 @@ may need a paragraph.)
   add it to the See line. (The BLUP fit is in: §5 and §13 cite it, 2026-11-17.)
 - Appendix A (Concept index): regenerate when sections change; the list is written by hand.
 - The companion `thesis/formalized/formalized.tex` (2026-12-19; frozen) holds the corrections list and the concordance (formerly Appendix A, "Changes from the thesis"). It is not extended: new results are linked from the handbook, and Lean renames are followed by `scripts/formalized_check.py`. The paper's old "Beyond the thesis" list was dropped (it repeated the paper's own sections and their See lines).
+- (2026-12-22) Finding 23 addendum: under the shock model `K̂` needs only `Σⱼⱼ`, identified at constant volume (`T ≥ 2`); check the shock paragraphs of §5 ("constant volume confounds shock and …") so they do not read as if `K̂` were unavailable.
 
 ## Order of work
 

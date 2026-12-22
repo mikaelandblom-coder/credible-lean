@@ -777,7 +777,7 @@ dynamics enter both through the spread and through the plugged-in `Σ̂`. -/
 theorem tauHat_factor_unbiased (ha : ∀ j, ∑ t, a j t = 1)
     (hd : ∀ i j, i ≠ j → ∑ t, Shock.d a i j t ≠ 0) (hdet : ∀ j, M.toShock.det a u v j ≠ 0)
     {x : J → ℝ} (hx : ∑ j, x j = 1) (hx2 : ∑ j, x j ^ 2 ≠ 1) :
-    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => M.toShock.tauHat a u v x X)
+    Core.UnbiasedMean (M.covG G) (oneMean J T) (fun X => Shock.tauHat a (M.toShock.errCovHat a u v) x X)
       (M.τ2 + M.tauBias G a u v x) := by
   have hne : 1 - ∑ j, x j ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hx2)
   refine (Core.UnbiasedMean.const_mul (1 - ∑ j, x j ^ 2)⁻¹

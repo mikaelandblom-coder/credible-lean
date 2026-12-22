@@ -36,6 +36,7 @@ page target is dropped: it is a reference, not a read.
   watch-out next to the `res:blup` aggregation entry (article 3, Theorem 3.1(iii)).
 
 The numbered list below is the drafting record (old numbering), kept for history.
+- (2026-12-22) Shock estimators: `τ̂²`, `K̂` take any unbiased `Σ̂`; at a constant volume `Σⱼⱼ` (not `sⱼ²`) is identified (`Shock.errVar_unbiasedMean_of_const`), one pooled shock covariance (`Shock.pooledShock_unbiasedMean`): extend the shock-estimator entry and its watch-out; Finding 23 appendix line.
 
 ## 0. Setting and notation (1 page)
 - The model: `μⱼₜ = μ + τ ηⱼ + σⱼₜ εⱼₜ`, `cov(εᵢₜ, εⱼₛ) = ρᵢⱼ δₜₛ`.

@@ -615,6 +615,12 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Moment layer (`Credibility/Moments/ShockMoments.lean`): for any random cells with this table, `K` is
    the actual covariance, `zⱼ` minimises the true MSE and `E K̂ = K` (`Shock.Cells.toEstimates`,
    `Shock.Cells.bestZ_mse_optimal`, `Shock.Cells.integral_KHat`).
+   **The blend needs only `Σⱼⱼ` (2026-12-22).** `K̂` uses the diagonal only through
+   `Σⱼⱼ = (Σₜaⱼₜ²)Cⱼⱼ + sⱼ²Σₜaⱼₜ²/wⱼₜ`, which a constant volume identifies although `sⱼ²` is not:
+   `(Σₜaⱼₜ²)Σₜrⱼₜ²/Σₜdⱼⱼₜ` is unbiased for it (`Shock.errVar_unbiasedMean_of_const`), so `τ̂²` and
+   `K̂`, unbiased for any entrywise unbiased `Σ̂` (`Shock.tauHat_unbiasedMean`,
+   `Shock.KHat_unbiasedMean`), need only `T ≥ 2` there, like (M2). One common shock covariance
+   `Cᵢⱼ = c mᵢⱼ` (`i ≠ j`) is pooled by `Shock.pooledShock_unbiasedMean`.
 
 24. **The season does not drop out of the 12-month predictor, even with whole years (new;
    `notes/card-data.md` Step 2).** Expected at first: for a 12-month target and cohorts observed
