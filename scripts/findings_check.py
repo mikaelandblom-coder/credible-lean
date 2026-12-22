@@ -10,6 +10,8 @@ Each row of the index tables ends with an Evidence cell:
 A **proved** finding needs a Lean link, **partly** a Lean link (and, where the
 rest has one, a script, test or note: rows without it are listed as a warning),
 **numerical** a script or test. Every numbered entry needs exactly one row.
+A claim marked `~~...~~ ⊂ n (link)` is a special case of Finding n: n must have a row,
+and Lean links in a claim must be proved declarations too.
 
     python3 scripts/findings_check.py
 """
@@ -37,8 +39,15 @@ for m in re.finditer(r"^\| S(\d+) \| ([^|]*)\|", log, re.M):
 errors = []
 warnings = []
 rows = {}
-for m in re.finditer(r"^\| (\d+) \| \w \| .* \| (\w+) \| (.*) \|$", text, re.M):
-    n, status, cell = int(m.group(1)), m.group(2), m.group(3)
+contained = []
+for m in re.finditer(r"^\| (\d+) \| \w \| (.*) \| (\w+) \| (.*) \|$", text, re.M):
+    n, claim, status, cell = int(m.group(1)), m.group(2), m.group(3), m.group(4)
+    contained += [(n, int(k)) for k in re.findall(r"⊂ (\d+)", claim)]
+    if claim.count("~~") % 2 or claim.count("~~") // 2 != claim.count("⊂"):
+        errors.append(f"Finding {n}: each struck part needs one '⊂ n'")
+    for name in re.findall(re.escape(FIND) + r"([^)]+)\)", claim):
+        if name not in proved or name not in decls:
+            errors.append(f"Finding {n}: {name} (in the claim) is not a proved declaration")
     if n in rows:
         errors.append(f"Finding {n}: two index rows")
     rows[n] = status
@@ -67,6 +76,9 @@ for m in re.finditer(r"^\| (\d+) \| \w \| .* \| (\w+) \| (.*) \|$", text, re.M):
     elif not need:
         errors.append(f"Finding {n} ({status}): evidence missing")
 
+for n, k in contained:
+    if k not in rows or k == n:
+        errors.append(f"Finding {n}: contained in {k}, which has no row")
 entries = {int(k) for k in re.findall(r"^(\d+)\. \*\*", text, re.M)}
 for n in sorted(entries - rows.keys()):
     errors.append(f"Finding {n}: no index row")

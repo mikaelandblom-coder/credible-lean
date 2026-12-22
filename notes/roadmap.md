@@ -97,6 +97,28 @@ plan and draft the journal paper (plan and steps: `paper/journal/PLAN.md`, await
 Google Deep Review) → fix the feedback → release v4.0.0 (`release-v4.md`) → the journal cites that
 release, as the very last step.
 
+### 2g. General statements the Findings point to (2026-12-22)
+From a pass over the `FINDINGS.md` index: older Findings now contained in a newer one are struck there
+(`~~claim~~ ⊂ n`). These patterns have no general statement in Lean yet.
+- **(a) When credibility leaves `[0, 1]`, any number of cohorts** (Findings 3, 17, 114, 118; Lean, next).
+  Let `K = τ²I + V`, `b` any weights with sum one and `bⱼ ≠ 1` (GLS, or market shares), `R = Σ_{i≠j} bᵢμ̂ᵢ/(1 − bⱼ)` the
+  rest of the portfolio, `cⱼ = bⱼ + zⱼ(1 − bⱼ)` the own-data weight. Then
+  `1 − cⱼ = (Vⱼⱼ − cov(εⱼ, R))/Var(μ̂ⱼ − R)`. So **`cⱼ > 1` iff the noise the cohort shares with the rest exceeds
+  its own noise**, for every `J`, and `cⱼ < 0` iff it exceeds `E(R − μⱼ)²`. Why: `cⱼ` is the best weight on `μ̂ⱼ`
+  against `R` (`BlendMoments.bestZ_reanchor` with `s = bⱼ`), and `cov(εⱼ, μⱼ) = 0`. At `J = 2` it is Finding 114 without the
+  upper condition: the singularity belongs to `zⱼ`, since `1 − cⱼ = (1 − bⱼ)(1 − zⱼ)`, not to the rate. Checked in random
+  worlds, `J = 2..7` (`notes/own_weight.py`). The two-estimate weight is Bates & Granger's (1969,
+  `studies/literature.md` §10u, not read); new here would be only the reading for `bⱼ`, `zⱼ` and `J` cohorts.
+  *Use:* one comparison per cohort instead of clipping `zⱼ`.
+- **(b) One cross term** (Findings 38, 39, 94, 109, 110). Bühlmann–Straub's own `σ̂²`, `τ̂²` (untruncated) are unbiased
+  invariant quadratic forms, so on paper they are Finding 110's case with `H = 1`, and 38's balanced value is 109's
+  year-shock value. In Lean `Cumulants.crossTerm_bs_of_cumulants` still has its own proof. A consolidation: no new claim.
+- **(c) The cost of a wrong covariance** (Findings 20, 45, 49, 50, 102). Finding 102 gives the exact excess
+  `ĝᵀQĝ`, `ĝ = ΔK d̂ − Δℓ`, for any working model; the others bound it for particular `ΔK`. Open: a sharp bound for the
+  *fitted* Bühlmann–Straub with three or more correlated cohorts (49: worst case found 1.635 at `r = 0.5`, above 20's 1.5625).
+- **(d) Is the fitted rate worth it?** (Findings 127, 128, 129.) Exact for balanced data (127, 128), a limit for any
+  noise covariance (129, normal data). Open: a whole estimated covariance table; a bound for finite `J`.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
