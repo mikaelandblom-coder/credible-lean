@@ -72,6 +72,7 @@ continue the numbering here; the full text and its trust label are below.
 | S202 | `runs/worth-any-k.py` | Exploration, **one threshold for any portfolio (conjecture)**: near `τ² = 0` price/gain of the truncated fit tends to a function of `h = τ²/sd(τ̂²)` only, equal to 1 at `h = 0.84`; unequal volumes, common and regional shocks, skewed claims (J = 30–300) approach it from below on average over cohorts |
 | S203 | `runs/worth-limit.py` | Finding 129, **the threshold proved, and testing for it does not pay**: ratios of single cohorts close in on `R(h)` as `κ → 0` (normal, volumes 1:30, shocks); a skewed counterexample for one cohort, visible at `J = 100 000`; switching to the average on an estimated `h` beats always fitting only for very small `h` |
 | S204 | `runs/hospitals.py` | **Test first or always fit, on the 23 hospitals of Datta, Hall & Mandal (2011)**: compared on one footing, always fitting loses little at `τ² = 0` (0.0128 against 0.0105) and wins at their own estimate; their 20 % test is within 3 % of always fitting |
+| S205 | `runs/worth-proof-check.py` | Separate check of the hand proofs of Finding 129 (Theorems A and C): identities, inequalities and the cut-off table reproduced |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3205,3 +3206,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** Their two error columns are reproduced (median increase 327 % from the rounded table), but one assumes `τ² = 0` and the other `τ² = 0.0177`. Mean squared error over the hospitals, normal data, 200 000 data sets per `τ²`: no effects / always fit / test at 20 % is 0.0105 / 0.0128 / 0.0124 at `τ² = 0`, 0.0256 / 0.0246 / 0.0250 at 0.0177, 0.0615 / 0.0390 / 0.0393 at 0.06.
   **Reading.** Dropping the effects gains little if there are none and costs much if there are. A mild test is nearly the same as always fitting.
   *General:* one design (23 units, four regression parameters), `τ²` on a grid; the general statement is Finding 129 (d).
+
+- S205. *[check of hand proofs]* **Are the proofs of Finding 129 right?** (2026-12-22; `notes/worth-any-k.md`, "Independent check".)
+  `runs/worth-proof-check.py` (numpy, about 15 s), output `worth-proof-check.out.txt`, code written without that of S203.
+  **Result.** 400 random worlds (3 to 24 cohorts, random noise covariance): the four identities hold to 1e−14, the four inequalities hold (largest ratio 0.9999). Threshold 0.8399; each of five cut-offs is better than always fitting on one interval `h < h_c` only; the table is reproduced.
+  *General:* checks the algebra, not the limit argument, which was re-derived by hand.

@@ -58,7 +58,9 @@ relative error `O(n^{−1/2})` of `σ̂²` in `X` is of lower order. This covers
 `y − μ1 = Gζ` with `GGᵀ = K` and `ζ` independent, standardised, moments up to a high enough order (18 suffices for the bounds used) bounded by `M`; `s` the **actual** sd of `τ̂²`, `s ≥ c‖B‖_F`, `B = GᵀAG`.
 
 - *Portfolio, any `Σ`, squared distances.* For weights `qⱼ ≥ 0`: `Σqⱼ E(f(τ̂²₊) − f(τ²))ⱼ² / Σqⱼ E(f(0) − f(τ²))ⱼ² → R(h)` if `ε → 0` and `‖M_q‖/tr M_q → 0`, `M_q` the covariance of `(√qⱼ Xⱼ)`.
-  *Proof:* step 2 with Rosenthal bounds in place of normal ones; the central limit theorem for quadratic forms in independent variables (de Jong 1987: `max` row sum and top eigenvalue are at most `‖B‖ ≪ ‖B‖_F`; the diagonal is a Lindeberg sum); and
+  *Proof:* step 2 with Rosenthal bounds in place of normal ones; the central limit theorem for `ζᵀBζ − tr B`, diagonal and off-diagonal part *together* (added in the check of 2026-12-22; the earlier text cited de Jong 1987, which covers the off-diagonal part only):
+  replace the pairs `(ζᵢ, ζᵢ² − 1)` one by one by normal pairs with the same covariance. The form is linear in each pair, so each step changes a smooth test function by at most `C(Σₖbᵢₖ²/s²)^{3/2}`, in all `≤ C‖B‖/s → 0` (`Σₖbᵢₖ² ≤ ‖B‖²`).
+  What is left is a normal quadratic form with the zero-diagonal matrix `B°`, plus a linear form `dᵀg`, plus an independent normal variable; its cumulants of order `r ≥ 3` are at most `C_r‖B°‖^{r−2}(‖B°‖_F² + |d|²) ≪ s^r`, so it is normal in the limit. And
   `Y = ΣqⱼXⱼ²/EY`-normalised has `Var Y ≤ C‖M_q‖/tr M_q → 0`, so it can be replaced by 1. No independence of `Xⱼ` and `τ̂²` is needed.
 - *Independent cohorts, true MSE.* With volumes within a fixed ratio and `A = P²/tr P²`, also `priceⱼ/gainⱼ → R(h)` for every cohort as `J → ∞`. The cross term `2E(f(τ̂²₊) − f(τ²))ⱼ(f(τ²) − θ)ⱼ`, zero for normal data, is `O(s^{5/2})vⱼ²` against `s²vⱼ²`:
   leave out the one or two cohorts in each product; `τ̂²` moves by `O(1/J) = O(s²)`, and the kink at 0 is met with probability `O(s)`.
@@ -89,5 +91,10 @@ The best cut-off by the last column is 1.12, with 0.42: hardly better than 0.50.
 
 **With few cohorts** (S203, independent, volumes 1:10): always fitting cost at most 0.46 more than the average, at `h = 0`, for `J = 30, 100, 300`, normal and skewed. From `h = 0.5` up switching at 0.84 was no better than always fitting in any row.
 **The standard error is the weak point for skewed claims.** With skewness 2.8 the robust one (independent cohorts: the squared cohort contributions) had median 0.3–0.6, 0.6 and 0.8 times the real sd at `J = 30, 100, 300`. For correlated skewed data there is no standard error here at all. "Always fit" does not need one.
+
+## Independent check (2026-12-22, by another session of the same AI)
+
+Theorems A and C and the counterexample's limit formula: every step re-derived, no error. `studies/runs/worth-proof-check.py` (separate code): the identities and the inequalities of steps 2 and 5 in 400 random worlds, and Theorem C's table, reproduced.
+Theorem B, portfolio part: the central limit step was incomplete, repaired above. Theorem B, independent cohorts, true MSE: the proof is a sketch and was **not** verified in detail; do not cite it as proved.
 
 **Rule for an actuary.** Fit, truncate at zero, and do not test first. Report `τ̂²/ŝ` as information about how much the factor may be worth, not as a switch.

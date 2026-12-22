@@ -1,0 +1,10 @@
+400 random worlds. Errors (should be ~0): {'identity': 6.2e-15, 'PSP': 7.9e-15, 'cov': 3.7e-15, 'contrast': 2.9e-16}
+ratios (should be <= 1): {'deriv': 0.9831, 'x': 0.9999, 'ratio': 0.9989, 'sd': 0.9997}
+threshold of the truncated fit 0.8399
+fit: increasing True range 0.5 1.0 | fit - average decreasing True
+cut-off c | better than always fit for h < | sign changes | largest price | largest loss against the better of fit and average
+0.84 | 0.276 | 1 | 1.14 | 0.46
+1.12 | 0.363 | 1 | 1.34 | 0.42
+1.2816 | 0.411 | 1 | 1.5 | 0.56
+1.6449 | 0.514 | 1 | 1.95 | 0.99
+2.48 | 0.703 | 1 | 3.58 | 2.59
