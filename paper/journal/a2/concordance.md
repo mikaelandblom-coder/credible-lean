@@ -36,7 +36,7 @@ that added Proposition 7.1, Theorem 7.2 and case (C) of Theorem 6.9 and renumber
 | §6.2 example, two fits under a shock | `YearShock.crossTerm_yearShock`, `YearShock.crossTerm_yearShock_balanced`, `YearShock.crossTerm_yearShock_balanced_minque` | numbers: `studies/runs/yearshock-forms.out.txt` |
 | Theorem 6.8 price of Bühlmann–Straub | `Cumulants.bsPrice_of_balanced`, `Cumulants.bsPrice_le_of_balanced`, `Cumulants.bsPrice_of_balanced_cells`, `Cumulants.bsPrice_of_balanced_cumulants`, `Cumulants.crossTerm_of_balanced_cumulants` | the Lean versions of the estimation term assume zero third cumulants; the proof in the article does not need it |
 | Known noise variance (after Theorem 6.8) | `Cumulants.crossTerm_of_balanced_cumulants_known` | |
-| Theorem 6.9 exact price, normal data | — | by hand; case (I) by quadrature and simulation, S200 part 2; case (C) by quadrature and from raw data, S201 (`studies/runs/article2-worth.py`) parts 1, 2 |
+| Theorem 6.9 exact price, normal data | — | by hand; case (I) by quadrature and simulation, S200 part 2; case (C) by quadrature and from raw data, S201 (`studies/runs/article2-worth.py`) parts 1, 2; both cases against the formulas of Peixoto and Harville (1986) and Peixoto (1988), truncated fit included, in `studies/runs/peixoto-harville-check.py` |
 | §6.3 cross term for any volumes (statement only) | `Cumulants.crossTerm_bs_of_cumulants`, `Cumulants.crossTerm_bs_level_nonpos`, `Cumulants.crossTerm_bs_pos_example` | S200 part 3 |
 | Table 2 repaired fit | — | simulation, S180 |
 | §6.5 two cohorts, classical fit (bound only) | `TwoCohorts.linMse_pseudoTrue_le` | its limit for long histories: `article2-check.py` part 5 |

@@ -1,0 +1,47 @@
+1-2. J T case   z | untruncated: article 2, theirs | truncated: quadrature, theirs
+   6 5    I 0.2 | 0.51556 0.51556 | 0.09856 0.09856
+   6 5    I 0.5 | 0.20139 0.20139 | 0.06798 0.06798
+   6 5    I 0.8 | 0.03222 0.03222 | 0.02277 0.02277
+   6 5    C 0.2 | 0.53333 0.53333 | 0.10146 0.10146
+   6 5    C 0.5 | 0.20833 0.20833 | 0.06952 0.06952
+   6 5    C 0.8 | 0.03333 0.03333 | 0.02339 0.02339
+  10 5    I 0.2 | 0.22400 0.22400 | 0.06727 0.06727
+  10 5    I 0.5 | 0.08750 0.08750 | 0.05075 0.05075
+  10 5    I 0.8 | 0.01400 0.01400 | 0.01319 0.01319
+  10 5    C 0.2 | 0.22857 0.22857 | 0.06840 0.06840
+  10 5    C 0.5 | 0.08929 0.08929 | 0.05147 0.05147
+  10 5    C 0.8 | 0.01429 0.01429 | 0.01343 0.01343
+  30 5    I 0.2 | 0.05886 0.05886 | 0.03108 0.03108
+  30 5    I 0.5 | 0.02299 0.02299 | 0.02166 0.02166
+  30 5    I 0.8 | 0.00368 0.00368 | 0.00368 0.00368
+  30 5    C 0.2 | 0.05926 0.05926 | 0.03124 0.03124
+  30 5    C 0.5 | 0.02315 0.02315 | 0.02179 0.02179
+  30 5    C 0.8 | 0.00370 0.00370 | 0.00370 0.00370
+   4 4    I 0.2 | 1.60000 1.60000 | 0.14147 0.14147
+   4 4    I 0.5 | 0.62500 0.62500 | 0.08656 0.08656
+   4 4    I 0.8 | 0.10000 0.10000 | 0.03288 0.03288
+   4 4    C 0.2 | 1.70667 1.70667 | 0.14936 0.14936
+   4 4    C 0.5 | 0.66667 0.66667 | 0.09023 0.09023
+   4 4    C 0.8 | 0.10667 0.10667 | 0.03432 0.03432
+
+3. The untruncated ANOVA fit beats the cohort's own mean for every z iff n(J-5) > 2(J-1). Smallest T, by J:
+   J =  5: independent T >= None, common part fitted T >= None
+   J =  6: independent T >= 3, common part fitted T >= 4
+   J =  7: independent T >= 2, common part fitted T >= 3
+   J =  8: independent T >= 2, common part fitted T >= 2
+   J =  9: independent T >= 2, common part fitted T >= 2
+   J = 10: independent T >= 2, common part fitted T >= 2
+   J = 11: independent T >= 2, common part fitted T >= 2
+   J = 12: independent T >= 2, common part fitted T >= 2
+   check, truncated fit, max over z of excess(fit)/excess(own mean): J=4,T=5: 1.802, J=5,T=5: 1.132, J=6,T=3: 0.930, J=7,T=2: 0.924, J=10,T=5: 0.350
+
+4. Independent cohorts, T = 5, truncated fits. Excess error E(z^-z)^2 S2, and z above which the fit beats the average
+   J= 6 James-Stein  m=0.55 | z=0.1: 0.2661 z=0.2: 0.2125 z=0.3: 0.1657 z=0.5: 0.0898 z=0.8: 0.0165 | beats average from z = 0.37
+   J= 6 ANOVA        m=1.00 | z=0.1: 0.1145 z=0.2: 0.0986 z=0.3: 0.0872 z=0.5: 0.0680 z=0.8: 0.0228 | beats average from z = 0.30
+   J= 6 ML           m=1.20 | z=0.1: 0.0808 z=0.2: 0.0749 z=0.3: 0.0739 z=0.5: 0.0726 z=0.8: 0.0310 | beats average from z = 0.28
+   J=10 James-Stein  m=0.74 | z=0.1: 0.1422 z=0.2: 0.1160 z=0.3: 0.0935 z=0.5: 0.0545 z=0.8: 0.0102 | beats average from z = 0.30
+   J=10 ANOVA        m=1.00 | z=0.1: 0.0746 z=0.2: 0.0673 z=0.3: 0.0628 z=0.5: 0.0508 z=0.8: 0.0132 | beats average from z = 0.26
+   J=10 ML           m=1.11 | z=0.1: 0.0572 z=0.2: 0.0558 z=0.3: 0.0574 z=0.5: 0.0550 z=0.8: 0.0164 | beats average from z = 0.24
+   J=30 James-Stein  m=0.92 | z=0.1: 0.0429 z=0.2: 0.0386 z=0.3: 0.0340 z=0.5: 0.0205 z=0.8: 0.0034 | beats average from z = 0.20
+   J=30 ANOVA        m=1.00 | z=0.1: 0.0302 z=0.2: 0.0311 z=0.3: 0.0311 z=0.5: 0.0217 z=0.8: 0.0037 | beats average from z = 0.18
+   J=30 ML           m=1.03 | z=0.1: 0.0264 z=0.2: 0.0292 z=0.3: 0.0310 z=0.5: 0.0231 z=0.8: 0.0040 | beats average from z = 0.17

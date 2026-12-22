@@ -133,11 +133,11 @@ of the error of a fitted predictor and its vanishing cross term under normality 
 and Harville (1984); the first-order estimation term is that of Prasad and Rao (1990) and Das, Jiang
 and Rao (2004); Chen, Lahiri and Rao (2025) study the cross term without normality when the noise
 variance is known. The balanced B\"uhlmann--Straub model is the balanced one-way random model, and exact mean squared
-errors of fitted predictors there are in print: Peixoto and Harville (1986) compare such predictors, and Peixoto
-(1988) gives exact errors for a class of models that contains it. We have read only the abstracts of these two papers, and we
-claim no novelty for the exact price with independent cohorts (Theorem~\ref{thm:bsexact}); its factor $(J-1)/(J-3)$ is the one of Efron and Morris (1973). What
-we have not found in print is the resulting condition for the fitted rate to beat the portfolio average, and that it is
-unchanged by equal correlation or a common shock. Also added are the estimators under a common shock,
+errors of fitted predictors there are in print: Peixoto and Harville (1986) give them with and without truncation, and Peixoto
+(1988) extends them to models with fixed effects, among them period effects. So the exact price (Theorem~\ref{thm:bsexact}) is known for independent cohorts, and
+for a common shock, which period effects remove; its factor $(J-1)/(J-3)$ is the one of Efron and Morris (1973). These papers compare the fitted predictor with the cohort's own mean and not with the portfolio average.
+The condition for beating the average, which we have not found in print, is a short step from their formulas in the balanced case; what we add to it is its reading for correlated cohorts, the
+comparison for any covariance matrix, and the test with unequal volumes. Also added are the estimators under a common shock,
 the condition for a positive definite repair of an indefinite table, the condition under which a rule on cohort means
 keeps a zero cross term, the closed forms of the cross term when the noise variance is estimated
 from the same data, and the dependence of that term on the estimator.
@@ -751,7 +751,7 @@ equal histories and constant equal volumes $w$, with $a_{jt} = 1/T$, and conside
 In both cases the noise covariances of the means are equal, so the best rule is $\bar\mu + z(\hmu_j - \bar\mu)$ with $z = \tau^2/(\tau^2 + v')$ (article 1,
 Corollary~4.5), and the fitted rule has $\hat z = 1 - \hat D/S^2$ in place of $z$.
 
-\begin{theorem}[The exact price for normal data]\label{thm:bsexact}
+\begin{theorem}[The exact price for normal data; Peixoto and Harville 1986, Peixoto 1988]\label{thm:bsexact}
   In case (I) or (C) let levels, shocks and noise be normal, $J > 3$ and $c = 1 + \frac{J-1}n$. If $\hat\tau^2$ is \emph{not} truncated, the price of fitting is exactly
   \begin{equation}\label{eq:exact}
     \frac{J-1}{J-3}\cdot\frac{2c}J\cdot\frac{1-z}z\cdot(1-z)\tau^2 ;
@@ -780,7 +780,8 @@ Corollary~4.5), and the fitted rule has $\hat z = 1 - \hat D/S^2$ in place of $z
 \end{proof}
 
 Fitting the correlation as well costs little here: $c$ is $1 + \frac{J-1}{J(T-1)}$ in case (I) and $\frac T{T-1}$ in case (C), $1.225$ against $1.25$ for ten cohorts and five periods.
-A common shock cancels from the fit altogether, whatever its law.
+A common shock cancels from the fit altogether, whatever its law. The formula is eq.~(3.10) of Peixoto and Harville (1986) in case (I), and for a common shock eq.~(2.10) of
+Peixoto (1988) with period effects; we give the proof because it covers one correlation of either sign and the estimators used here.
 
 The factor is the one behind the $J - 3$ of Efron and Morris (1973). Table~\ref{tab:exact} compares the three prices. The first order
 is always too low for the untruncated fit. For the truncated fit, the one in use, it can be far too high (small $z$, few cohorts) or too low
@@ -807,7 +808,7 @@ is always too low for the untruncated fit. For the truncated fit, the one in use
   \end{tabular}
   \caption{The price of fitting B\"uhlmann--Straub in a balanced portfolio with normal data and $T = 5$ periods, in $\%$ of $(1-z)\tau^2$.
     First order: Theorem~\ref{thm:bs}. No truncation: \eqref{eq:exact}. Truncated: $\mathrm E\,B^2$ with $\hat z_+$, by
-    numerical integration over the two chi-square laws.}
+    numerical integration over the two chi-square laws, in agreement with the closed form of Peixoto and Harville (1986), eq.~(3.12).}
   \label{tab:exact}
 \end{table}
 
@@ -925,6 +926,10 @@ The number of cohorts decides: $c$ lies between $1$ and $T/(T-1)$, so more perio
 the levels do not differ at all, the variance ratio $S^2/\hat D$ that the fit is based on has mean about one and, with many cohorts, variance about $2c/(J-1)$. So the fitted rate pays, roughly, when
 $\tau^2/v'$, the true amount by which that ratio exceeds one, is more than one standard error of the ratio. The truncated fit, which quotes the
 portfolio average whenever $\hat\tau^2 \le 0$, needs about half of that with six cohorts and two thirds with thirty.
+
+\paragraph{Against the cohort's own mean.}
+The other simple rate, the cohort's own mean, is $q = 1$ in the proof of Theorem~\ref{thm:worth}, with excess $v'^2/s$. So the untruncated fitted rate beats it if and only if $2c < J - 3$, whatever $z$ is, and the truncated fit then does too
+(Peixoto and Harville 1986, for independent cohorts). For independent cohorts that holds from six cohorts and three periods, or seven cohorts and two periods. With that many cohorts the rate to compare with is the portfolio average.
 
 \paragraph{Correlated cohorts.}
 Correlation changes $v'$ and hardly anything else. Noise that all cohorts share moves every rate alike and cannot be removed by

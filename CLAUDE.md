@@ -338,7 +338,8 @@ finished items move to `studies/PLAN-done.md`.
   topic or title, not number.
 - Writing an entry in `studies/literature.md`: cite as `**Authors (year)**, *Title*, venue/arXiv id`
   (the index takes the title from the italics right after the year), add a "For us:" line
-  (used, compare, or not used, and why), and put the new section in the topic map at the top;
+  (used, compare, or not used, and why; for the whole repo, not only the task that led to the paper: articles, paper,
+  handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.
 - Weekly scan (owner, 2026-12-06): a scheduled task follows `studies/weekly/SCAN.md`
