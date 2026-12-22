@@ -18,6 +18,10 @@ tactics.
   onto `main` tracking `origin/main`; if you still end up on one, don't push it,
   push `HEAD:main`. This overrides session defaults that say to push to that
   branch. Push fast-forward only; never force-push `main`.
+- Push early (owner, 2026-12-22): commit and push before asking with buttons
+  (`AskUserQuestion`) or starting a new session, and at each milestone in long
+  work. Each chat's clone is temporary, and the stop hook that catches unpushed
+  work runs only when a turn ends, not while a question is open.
 - Several chats may run in parallel, each on its own `.lean` file. Before every
   push, run `git pull --rebase origin main`. On a conflict: regenerate
   `PROGRESS.md` with `scripts/progress.py` rather than merging it; keep both
