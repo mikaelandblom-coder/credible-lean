@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S209, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S210, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -77,6 +77,7 @@ continue the numbering here; the full text and its trust label are below.
 | S207 | `runs/worth-table.py` | **Is the fitted rate worth it when the whole noise table is estimated?** Exact moments confirmed; with many cohorts it needs 3.4 periods per cohort, or a true `z` above 1/3 at one period per cohort; in typical worlds halfway damping beats the whole table in 103 of 108 cases |
 | S208 | `runs/worth-damped.py` | **A damped estimated noise table: when does the fit beat the average, and which damping is best?** Halfway never loses for independent cohorts with known variances; best `θ` from 0.2 to 0.9 at the same `J/n` and size of correlations; choosing by leaving out one period is within 0.7 % of the best fixed `θ` on average, the app's rule 6 % off with mixed signs |
 | S209 | `runs/katz-rule.py` | Exploration, **Katz's smooth rule against the truncated fit, limit problem of Finding 129**: better for `h > 0.64`, twice as costly at `h = 0`, same largest price |
+| S210 | `runs/safe-factor-two.py` | **`k` wrong by at most a factor two: never worse than the tariff, nor than own experience**, any levels and noise; one cohort can lose to the *fitted* average |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3241,3 +3242,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** Katz's rule is cheaper than the truncated fit for `h > 0.64`, by up to 0.27 units (at `h = 1.6`), and dearer below: 1 against 0.5 at `h = 0`. It beats the portfolio average for `h > 0.78` (truncated: 0.84). Both have the largest price 1, which no rule based on `ĥ` can lower (Katz).
   **Caution.** Many cohorts, normal data, known standard error of `τ̂²`; no portfolio simulated. Unlike truncation it needs that standard error, the weak point of testing first (S203).
   *General:* the minimax statement for every rule in the limit problem; the comparison of the two rules is numerical.
+- S210. *[numerical check of short proofs; random matrices, no simulated claims]* **Is the rate ever worse than the tariff, the average or own experience when `k` is off by at most a factor two?** (2026-12-22; `notes/goal-safety.md`, literature §10cs.)
+  `runs/safe-factor-two.py` (seconds), output `safe-factor-two.out.txt`. The rule is the BLUP on levels `L` and noise `rV`, `1/2 ≤ r ≤ 2`, `L` and `V` any covariance matrices (2 to 5 cohorts).
+  **Result.** Never worse, in matrix order (every cohort and every total), than a known tariff, nor than own experience; the latter also when the average is estimated. Outside the factor two there are portfolios where it loses: to the tariff when `k` is too small, to own experience when too large. Against the *fitted* average (one shared `τ²`) the sum over cohorts never loses but one cohort can: `τ² = 1`, `v = (18.7, 6.9, 0.16)`, `r = 0.5`, two of three cohorts lose.
+  **Caution.** `L` and `V` right up to one factor each, and that factor not fitted from the same data.
+  *General:* all but the counterexamples have proofs by hand in the note.

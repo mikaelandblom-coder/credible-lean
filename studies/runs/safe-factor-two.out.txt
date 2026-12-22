@@ -1,0 +1,14 @@
+k wrong by at most a factor two, any L and V (20000 random cases)
+  against tariff                   worst -1.4e-08   never worse
+  against own                      worst -9.7e-09   never worse
+  against own, estimated average   worst  8.5e-12   never worse
+  against average, summed          worst -1.1e-07   never worse
+  against average, one cohort      worst  7.7e-02   CAN BE WORSE
+two is sharp, one cohort, known tariff (level variance t, noise v, k used = r k):
+  r=0.5   t=0.001  v=1      worse than tariff: False   worse than own: False
+  r=0.45  t=0.001  v=1      worse than tariff: True   worse than own: False
+  r=2     t=1      v=0.001  worse than tariff: False   worse than own: False
+  r=2.2   t=1      v=0.001  worse than tariff: False   worse than own: True
+counterexample, one cohort against the fitted average, independent cohorts, t=1:
+  r=0.50 v=[18.71  6.86  0.16] MSE(rule)-MSE(average) by cohort [ 0.083  0.118 -0.37 ], sum -0.169
+ridge regression, penalty < 2 s2/|b|^2, against least squares (L = b b'): worst -1.0e-11

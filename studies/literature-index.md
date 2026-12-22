@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-516 papers: 115 full text, 285 abstract only, 88 not read, 28 not stated; 120 in references.tex.
+525 papers: 115 full text, 291 abstract only, 91 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -155,6 +155,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Engelman & Hartigan | 1969 | Percentage Points of a Test for Clusters | §10bp, §10bq | abstract only | no |
 | Englund, Guillén, Gustafsson, Nielsen & Nielsen | 2008 | Multivariate latent risk: a credibility approach | §7a, §10bn | full text | no |
 | Englund, Gustafsson, Nielsen & Thuring | 2009 | Multidimensional credibility with time effects | §10c | not read | no |
+| Farebrother | 1976 |  | §10cs | not read | no |
 | Fay | 1987 | Application of multivariate regression to small domain estimation | §10bi | full text | yes |
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2 | abstract only | yes |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
@@ -254,6 +255,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ju, Wahlberg & Hjalmarsson | 2025 | Excess mean squared error of empirical Bayes estimators | §10co | abstract only | no |
 | Ju, Wang, He, Wahlberg & Hjalmarsson | 2026 | Improved local performance robustness of the XMSE-matching Bayes estimator over the empirical Bayes estimator | §10cd | full text | no |
 | Judge & Bock | 1978 | The Statistical Implications of Pre-Test and Stein-Rule Estimators in Econometrics | §10x | not read | no |
+| Julier & Uhlmann | 1997 | A non-divergent estimation algorithm in the presence of unknown correlations | §10cs | abstract only | no |
 | Kaas, Dannenburg & Goovaerts | 1997 | , ASTIN Bull. 27 (weighted, BS); | §10ap, §10bf | abstract only | no |
 | Kac, Murdock & Szegő | 1953 | On the eigenvalues of certain Hermitian forms | §6 | not stated | no |
 | Kackar & Harville | 1981 | Unbiasedness of two-stage estimation and prediction procedures for mixed linear models | §4 | abstract only | yes |
@@ -326,6 +328,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack & Fackler | 2003 | Exposure-rating in liability reinsurance | §10bh, §10bo | abstract only | no |
 | Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bk, §10bl | full text | yes |
 | Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
+| Mahler | 1986 | An actuarial note on credibility parameters | §10cs | full text | no |
 | Maiti, Ren & Sinha | 2014 | Prediction Error of Small Area Predictors Shrinking Both Means and Variances | §10an | full text | no |
 | Maples, Bell & Huang | 2009 | Small area variance modeling with application to county poverty estimates from the American Community Survey | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | , "Small area estimation under spatial regimes: spatially clustered Fay–Herriot models for agricultural indicators", arXiv:2608.13638 (v1, 2026-08-13). - | §10p | not stated | no |
@@ -351,6 +354,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Morris | 1983 | Natural exponential families with quadratic variance functions: statistical theory | §10l | not read | no |
 | Morris | 2026 | Logistic Credibility with Temporal Decay: Extending Bühlmann–Straub for Commercial Lines | §10l, §10bw, §10au, §10cf | full text | yes |
 | Murphy | 1994 | Unbiased loss development factors | §10bk, §10bm | full text | yes |
+| Nahi & Weiss | 1978 | Bounding filter: a simple solution to lack of exact a priori statistics | §10cs | abstract only | no |
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
 | Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r | not read | yes |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
@@ -358,6 +362,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Neuhaus | 2023 | Consistent development patterns | §10ch | full text | no |
 | Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | no |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
+| Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al | not read | no |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10bf | abstract only | yes |
 | Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al | not read | yes |
@@ -452,7 +457,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
 | Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
-| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2 | full text | yes |
+| Stein | 1999 | Interpolation of spatial data: some theory for kriging | §3, §10q2, §10cs | full text | yes |
 | Stern & Welsh | 2000 | Likelihood inference for small variance components | §10co | full text | no |
 | Stock & Watson | 2002 | Forecasting using principal components from a large number of predictors | §10d, §10h, §10av | not read | no |
 | Stone | 1974 | Cross-validatory choice and assessment of statistical predictions | §10x | not read | no |
@@ -463,6 +468,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |
 | Takada | 2001 | Bayes sequential estimation of Poisson mean under a LINEX loss function | §10bu | abstract only | no |
+| Tamaschke, Trenkler & Wei | 1997 | Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification | §10cs | abstract only | no |
 | Tashman | 2000 | Out-of-sample tests of forecasting accuracy: an analysis and review | §10i | abstract only | no |
 | Taylor | 1978 | Statistical models for claims run-off | §10bm | full text | no |
 | Taylor | 1979 | Credibility analysis of a general hierarchical model | §3 | abstract only | yes |
@@ -470,16 +476,19 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Taylor | 2007 | Credibility, hypothesis testing and regression software | §7a, §10ao | full text | no |
 | Taylor & Vu | 2021 | Auto-balanced common shock claim models | §10bn | full text | no |
 | Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | full text | yes |
+| Theobald | 1974 | Generalizations of mean square error applied to ridge regression | §10cs | not read | no |
 | Tibshirani & Tibshirani | 2009 | A bias correction for the minimum error rate in cross-validation | §10x | not read | no |
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | Cross-validation: what does it estimate and how well does it do it? | §10x | not read | no |
 | Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck | not read | no |
+| Trenkler & Wei | 1996 | The Bayes estimator in a misspecified linear regression model | §10cs | abstract only | no |
 | Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van der Vaart, Dudoit & van der Laan | 2006 | Oracle inequalities for multi-fold cross validation | §10cl | abstract only | no |
 | van Houwelingen & le Cessie | 1990 | Predictive value of statistical models | §10ah | not read | yes |
 | van Rijn, Weber & Merz | 2026 | Credibility Clustering for Experience Rating: An Automated Approach to Risk Group Allocation in Group Life Insurance | §5, §10bp, §10q2 | full text | yes |
 | Van Vleck | 1993 | Variance of prediction error with mixed model equations when relationships are ignored | §10cj | abstract only | no |
+| van Wieringen | 2015 | Lecture notes on ridge regression | §10cs | not read | no |
 | Varma & Simon | 2006 | Bias in error estimation when using cross-validation for model selection | §10x, §10cl | abstract only | no |
 | Venezian | 1985 | Ratemaking methods and profit cycles in property and liability insurance | §10bc | abstract only | no |
 | Venter | 1989 | A three-way credibility approach to loss reserving | §10ax, §10bi | abstract only | yes |
@@ -497,7 +506,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wang, Pan, Tong & Zhu | 2015 | Shrinkage estimation of large dimensional precision matrix using random matrix theory | §10cq | abstract only | no |
 | Wang, Wen & Yang | 2020 | Quantile credibility models with common effects | §10ao | abstract only | no |
 | Watson & Engle | 1983 | Alternative algorithms for the estimation of dynamic factor, MIMIC and varying coefficient regression models | §10h | abstract only | no |
-| Wei & Trenkler | 1995 | Mean square error matrix superiority of empirical Bayes estimators under misspecification | §10cq | full text | no |
+| Wei & Trenkler | 1995 | Mean square error matrix superiority of empirical Bayes estimators under misspecification | §10cq | abstract only | no |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10q | full text | yes |
 | Wen & Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao | full text | yes |
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs | full text | no |
