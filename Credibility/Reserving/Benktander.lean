@@ -191,6 +191,30 @@ theorem bestZ_mack {p τ2 s2 : ℝ} (hp : p ≠ 0) (hp1 : p ≠ 1) (hd : p * τ2
   rw [bestZ_eq hp hp1 hr]
   field_simp
 
+/-! ### A CL weight fitted on a wrong `k` (Finding 133) -/
+
+/-- **BF against chain ladder, Mack's `t` within a factor two.** Chain ladder is own experience and
+BF the tariff. If the best weight has Mack's form `p/(p + t)`, `t > 0` (`bestZ_mack`, or a level plus
+independent increments, `errVar_noise_add`), the weight `p/(p + t̂)` is never worse than BF if
+`t ≤ 2t̂` and never worse than chain ladder if `t̂ ≤ 2t`. -/
+theorem mack_factorTwo {p r c v t t' : ℝ} (hp : 0 < p) (hp1 : p ≠ 1) (hr : 0 < r) (ht : 0 < t)
+    (ht' : 0 < t') (hz : (moments p r c v).bestZ = p / (p + t)) :
+    (t ≤ 2 * t' → (moments p r c v).errVar (p / (p + t')) ≤ (moments p r c v).errVar 0) ∧
+      (t' ≤ 2 * t → (moments p r c v).errVar (p / (p + t')) ≤ (moments p r c v).errVar 1) :=
+  (moments p r c v).errVar_factorTwo (gap_pos hp.ne' hp1 hr c v) hp ht ht' hz
+
+/-- **No factor saves a positive CL weight when `Cov(R, V) ≤ 0`**: BF is then strictly better than
+every blend with `Z > 0`. In the noise model `R = pU + ε` (`bestZ_noise`) this is
+`σ² ≥ p(1 - p)τ²`, so there `σ²/τ²` within a factor two is not enough against BF. -/
+theorem errVar_bf_lt {p r c v z : ℝ} (hp : 0 < p) (hp1 : p < 1) (hr : 0 < r) (hc : c ≤ 0)
+    (hz : 0 < z) : (moments p r c v).errVar 0 < (moments p r c v).errVar z := by
+  rw [← not_le, (moments p r c v).errVar_le_zero_iff (gap_pos hp.ne' hp1.ne hr c v) hz,
+    bestZ_eq hp.ne' hp1.ne hr.ne', not_le]
+  have : p * c / ((1 - p) * r) ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonneg_of_nonpos hp.le hc)
+      (mul_pos (sub_pos.2 hp1) hr).le
+  linarith
+
 /-! ### A wrong prior -/
 
 /-- With the prior `μ̂ = μ + δ` the BF estimate carries the bias `(1 - p) δ`, and the

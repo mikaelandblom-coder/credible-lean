@@ -120,6 +120,7 @@ import Credibility.Price.FitCrossTerm
 import Credibility.Price.BlupPrice
 import Credibility.Core.JointCov
 import Credibility.Price.SafeFit
+import Credibility.Price.SafeFitModels
 import Credibility.Price.DampedTable
 import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost

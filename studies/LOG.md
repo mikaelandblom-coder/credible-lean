@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S210, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S211, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -78,6 +78,7 @@ continue the numbering here; the full text and its trust label are below.
 | S208 | `runs/worth-damped.py` | **A damped estimated noise table: when does the fit beat the average, and which damping is best?** Halfway never loses for independent cohorts with known variances; best `θ` from 0.2 to 0.9 at the same `J/n` and size of correlations; choosing by leaving out one period is within 0.7 % of the best fixed `θ` on average, the app's rule 6 % off with mixed signs |
 | S209 | `runs/katz-rule.py` | Exploration, **Katz's smooth rule against the truncated fit, limit problem of Finding 129**: better for `h > 0.64`, twice as costly at `h = 0`, same largest price |
 | S210 | `runs/safe-factor-two.py` | **`k` wrong by at most a factor two: never worse than the tariff, nor than own experience**, any levels and noise; one cohort can lose to the *fitted* average |
+| S211 | `runs/safe-models.py` | **Finding 133 by model**: never worse than the *volume-weighted* average cohort by cohort; one pattern per benchmark; groups, crossed, Kalman, shock, layers and BF, with the cases that lose |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3247,3 +3248,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** Never worse, in matrix order (every cohort and every total), than a known tariff, nor than own experience; the latter also when the average is estimated. Outside the factor two there are portfolios where it loses: to the tariff when `k` is too small, to own experience when too large. Against the *fitted* average (one shared `τ²`) the sum over cohorts never loses but one cohort can: `τ² = 1`, `v = (18.7, 6.9, 0.16)`, `r = 0.5`, two of three cohorts lose.
   **Caution.** `L` and `V` right up to one factor each, and that factor not fitted from the same data.
   *General:* all but the counterexamples have proofs by hand in the note.
+- S211. *[numerical check of proofs and counterexamples; random matrices and closed forms, no simulated claims]* **Which part of Finding 133 does each model get?** (2026-12-22; `notes/goal-safety.md`, S2; Finding 134.)
+  `runs/safe-models.py` (seconds), output `safe-models.out.txt`. 6000 random cases per row, 2 to 9 cells.
+  **Result.** Never worse, every cohort and total: than the volume-weighted average with `k` within two; than the tariff with noise of any shape at least half the right one; than own experience with levels of any shape at least half the right ones (groups, random walk). In a balanced crossed table each variance may be off by two on its own, against the tariff and the average. Can lose: the wrong pattern for the benchmark, a random walk with the drift overstated tenfold against the volume-weighted mean, an ignored common shock, split layers, BF with `σ²/τ²` halved.
+  **Caution.** Working moments not fitted from the same data. The groups row against the tariff loses rarely and little for a cohort with data; more for one without.
+  *General:* the never-worse rows are proved in Lean, except the balanced crossed table (by hand, in the note).

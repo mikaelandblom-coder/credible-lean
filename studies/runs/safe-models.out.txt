@@ -1,0 +1,28 @@
+rule | benchmark: worst relative excess (6000 random cases)
+  1 k within two | average with the working weights                                     3.5e-02  CAN BE WORSE
+  1 k within two | volume-weighted average, average fitted by the rule                  5.4e-15  never worse
+  2 noise any shape, V <= 2 Vh | known tariff                                          -1.0e-13  never worse
+  2 noise any shape, V <= 2 Vh | own experience                                         2.2e+00  CAN BE WORSE
+  3 levels any shape, L <= 2 Lh | known tariff                                          2.3e+00  CAN BE WORSE
+  3 levels any shape, L <= 2 Lh | own experience                                        4.3e-16  never worse
+  4 groups, each variance >= half | own experience                                      3.8e-16  never worse
+  4 groups, each variance within two | known tariff                                     1.5e-03  CAN BE WORSE
+  5 crossed, balanced, each variance within two | average                               1.5e-15  never worse
+  5 crossed, balanced, each variance within two | known tariff                         -1.6e-09  never worse
+  6 random walk, drift ten times the right one | volume-weighted mean of the years      2.0e-01  CAN BE WORSE
+  6 random walk, k within two, unknown mean | volume-weighted mean of the years        -1.3e-09  never worse
+  6 random walk, start and drift each >= half | last year                              -2.2e-09  never worse
+a cohort without data, one neighbour in its group (tau2 = 1, noise .5), group share phi used as ph:
+  phi=0.2 used=0.2: MSE(rule) - MSE(tariff) = -0.027
+  phi=0.2 used=0.4: MSE(rule) - MSE(tariff) = -0.000
+  phi=0.2 used=0.5: MSE(rule) - MSE(tariff) =  0.033
+a common shock c ignored (tau2 = 1, noise 1, J cohorts), excess over the tariff: one cohort, the total
+  J=2 c=1: -0.25   0.00
+  J=5 c=1: -0.25   3.75
+  J=2 c=3:  0.25   2.00
+layers split (tau2 = 1, noise 1 each, level correlation -1, true k): MSE of the total, split 0.5  tariff 0.0
+Bornhuetter-Ferguson, R = p U + e, p = 1/2, Var U = 1, Var e = s: CL weight with k halved, best CL weight, MSE(blend) - MSE(BF)
+  s=0.05:  0.82  0.67 -0.126
+  s=0.2:  0.43  0.11  0.040
+  s=0.25:  0.33  0.00  0.056
+  s=0.4:  0.11 -0.23  0.041

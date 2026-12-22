@@ -91,6 +91,20 @@ quadratic in $z$ whose coefficients are six second moments.
   Lemma~\ref{lem:errVar_eq} at $z = 0$.
 \end{proof}
 
+\begin{theorem}[Never worse than either estimate]\label{thm:errVar_factorTwo}
+  \lean{Credibility.BlendMoments.errVar_le_zero_iff, Credibility.BlendMoments.errVar_le_one_iff,
+        Credibility.BlendMoments.errVar_factorTwo}
+  \leanok
+  \uses{lem:errVar_eq}
+  Let $g > 0$. For $z > 0$, $E(z) \le E(0)$ if and only if $z \le 2z^*$; for $z < 1$, $E(z) \le E(1)$ if and only if $z \ge 2z^* - 1$. If
+  $z^* = w/(w + k)$, the factor $w/(w + \hat k)$ satisfies the first when $k \le 2\hat k$ and the second when $\hat k \le 2k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:errVar_eq}
+  The parabola is symmetric around $z^*$.
+\end{proof}
+
 \begin{definition}[Clipping, \eqth{34}]\label{def:clipZ}
   \lean{Credibility.BlendMoments.clipZ}
   \leanok

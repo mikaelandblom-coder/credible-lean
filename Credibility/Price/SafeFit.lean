@@ -18,8 +18,14 @@ weights (`mulVec_blup_zero`). Any design; no columns (`q` empty) is a known mean
   worse than own experience `wᵀy` iff `ν/λ ≤ 2` (`forall_predMse_blup_le_own_iff`), the latter also
   with the average estimated by `K̂`'s weights. Own experience is the first point with the *noise* as
   target (`blup_eq_own_sub`, `predMse_own_sub`).
-* **Not for one cohort against an average with `K̂`'s weights**
-  (`lt_predMse_blup_fitted_average`): two cohorts, `k` half the right one.
+* **Each half needs one pattern only**: against the tariff the levels' pattern, with noise of any
+  shape not understated by more than two (`predMse_tariff_le`); against own experience the noise's
+  pattern, with levels of any shape not understated by more than two
+  (`predMse_blup_le_own_of_level`). By model: `Price/SafeFitModels`.
+* **Against an average, one cohort at a time**: never worse than the average weighted by the noise
+  alone, e.g. by volume (`predMse_blup_le_average`, `predMse_blup_le_noise_gls`), but it can be worse
+  than an average with `K̂`'s weights (`lt_predMse_blup_fitted_average`: two cohorts, `k` halved).
+  Both, and own experience, instantiate `predMse_blup_le_of_ref` (any unbiased reference).
 * **The stated error** (`predMse_blup_le_stated`): if no combination of data and target free of `β`
   has more than `κ` times its working variance, the true MSE is at most `κ` times the stated one.
 
@@ -220,30 +226,103 @@ lemma smul_level (lam ν : ℝ) (L V : Matrix n n ℝ) (w : n → ℝ) :
   rw [add_mulVec, smul_mulVec, smul_mulVec, add_sub_cancel_right]
 
 omit [DecidableEq n] in
-/-- `cᵀ(aL + bV)c = a cᵀLc + b cᵀVc`. -/
-lemma quad_add_smul (a b : ℝ) (L V : Matrix n n ℝ) (c : n → ℝ) :
-    c ⬝ᵥ ((a • L + b • V) *ᵥ c) = a * (c ⬝ᵥ (L *ᵥ c)) + b * (c ⬝ᵥ (V *ᵥ c)) := by
+/-- Right level pattern, noise of any shape not understated by more than two
+(`λ cᵀVc ≤ 2 cᵀV̂c`): the combination `c` has at most `2/λ` times its working variance. -/
+lemma quad_le_two_div (hL : L.PosSemidef) {V' : Matrix n n ℝ} {lam : ℝ} (hl : 0 < lam)
+    {c : n → ℝ} (h : lam * (c ⬝ᵥ (V *ᵥ c)) ≤ 2 * (c ⬝ᵥ (V' *ᵥ c))) :
+    c ⬝ᵥ ((L + V) *ᵥ c) ≤ 2 / lam * (c ⬝ᵥ ((lam • L + V') *ᵥ c)) := by
+  have h1 : 0 ≤ c ⬝ᵥ (L *ᵥ c) := by simpa using hL.dotProduct_mulVec_nonneg c
   simp only [add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
+  rw [div_mul_eq_mul_div, le_div_iff₀ hl]
+  nlinarith [mul_nonneg hl.le h1]
 
 omit [DecidableEq n] in
-/-- `λ ≤ 2ν`: every combination has at most `2/λ` times its working variance. -/
-lemma quad_le_two_div (hL : L.PosSemidef) (hV : V.PosSemidef) {lam ν : ℝ} (hl : 0 < lam)
-    (h : lam ≤ 2 * ν) (c : n → ℝ) :
-    c ⬝ᵥ ((L + V) *ᵥ c) ≤ 2 / lam * (c ⬝ᵥ ((lam • L + ν • V) *ᵥ c)) := by
-  have h1 : 0 ≤ c ⬝ᵥ (L *ᵥ c) := by simpa using hL.dotProduct_mulVec_nonneg c
+/-- `V̂ = νV` with `λ ≤ 2ν` is noise not understated by more than two. -/
+lemma smul_quad_le (hV : V.PosSemidef) {lam ν : ℝ} (h : lam ≤ 2 * ν) (c : n → ℝ) :
+    lam * (c ⬝ᵥ (V *ᵥ c)) ≤ 2 * (c ⬝ᵥ ((ν • V) *ᵥ c)) := by
   have h2 : 0 ≤ c ⬝ᵥ (V *ᵥ c) := by simpa using hV.dotProduct_mulVec_nonneg c
-  rw [quad_add_smul, add_mulVec, dotProduct_add, div_mul_eq_mul_div, le_div_iff₀ hl]
-  nlinarith [mul_nonneg hl.le h1, mul_le_mul_of_nonneg_right h h2]
+  rw [smul_mulVec, dotProduct_smul, smul_eq_mul]
+  nlinarith [mul_le_mul_of_nonneg_right h h2]
 
-/-- **`k` not understated by more than two: never worse than the tariff.** `K̂ = λL + νV`,
-`λ ≤ 2ν` (`k̂ ≥ k/2`), any `L, V ⪰ 0`, any target `ℓ`, any reference without own data. -/
-theorem predMse_tariff_le (hL : L.PosSemidef) (hV : V.PosSemidef) {lam ν : ℝ} (hl : 0 < lam)
-    (h : lam ≤ 2 * ν) (hK' : (lam • L + ν • V).PosDef) (hX : Function.Injective X.mulVec)
+/-- **The tariff half needs only the level pattern.** `K̂ = λL + V̂`, noise `V̂` of *any* shape with
+`λ cᵀVc ≤ 2 cᵀV̂c` for every contrast (for `V̂ = νV`: `k̂ ≥ k/2`, `smul_quad_le`): never worse than a
+reference without own data, for any target `ℓ`, also one that is not in the data. -/
+theorem predMse_tariff_le (hL : L.PosSemidef) (hV : V.IsHermitian) {V' : Matrix n n ℝ} {lam : ℝ}
+    (hl : 0 < lam) (h : ∀ c, Xᵀ *ᵥ c = 0 → lam * (c ⬝ᵥ (V *ᵥ c)) ≤ 2 * (c ⬝ᵥ (V' *ᵥ c)))
+    (hK' : (lam • L + V').PosDef) (hX : Function.Injective X.mulVec)
     {a : n → ℝ} {γ : q → ℝ} (ha : (L + V) *ᵥ a = X *ᵥ γ) (ℓ : n → ℝ) (v : ℝ) :
-    predMse (L + V) ℓ v (a + residK (lam • L + ν • V) X *ᵥ (lam • ℓ))
-      ≤ predMse (L + V) ℓ v a :=
-  (forall_predMse_add_residK_le_iff (hL.1.add hV.1) hK' hX ha hl).2
-    (fun c _ => quad_le_two_div hL hV hl h c) ℓ v
+    predMse (L + V) ℓ v (a + residK (lam • L + V') X *ᵥ (lam • ℓ)) ≤ predMse (L + V) ℓ v a :=
+  (forall_predMse_add_residK_le_iff (hL.1.add hV) hK' hX ha hl).2
+    (fun c hc => quad_le_two_div hL hl (h c hc)) ℓ v
+
+/-- **The own-experience half needs only the noise pattern.** `K̂ = L̂ + νV`, levels `L̂` of *any*
+shape with `ν cᵀLc ≤ 2 cᵀL̂c` for every contrast (for `L̂ = λL`: `k̂ ≤ 2k`): never worse than `wᵀy`,
+any `w`, the average estimated with `K̂`'s weights. So several level variances may each be wrong,
+as long as none is understated by more than two against the noise. -/
+theorem predMse_blup_le_own_of_level (hL : L.IsHermitian) (hV : V.PosSemidef) {L' : Matrix n n ℝ}
+    {ν : ℝ} (hν : 0 < ν)
+    (h : ∀ c, Xᵀ *ᵥ c = 0 → ν * (c ⬝ᵥ (L *ᵥ c)) ≤ 2 * (c ⬝ᵥ (L' *ᵥ c)))
+    (hK' : (L' + ν • V).PosDef) (hX : Function.Injective X.mulVec) (w : n → ℝ) :
+    predMse (L + V) (L *ᵥ w) (w ⬝ᵥ (L *ᵥ w)) (blup (L' + ν • V) X (L' *ᵥ w) (Xᵀ *ᵥ w))
+      ≤ w ⬝ᵥ (V *ᵥ w) := by
+  have e : L' *ᵥ w = (L' + ν • V) *ᵥ w - ν • (V *ᵥ w) := by
+    rw [add_mulVec, smul_mulVec, add_sub_cancel_right]
+  rw [e]
+  refine predMse_blup_le_own hL hV.1 hK' hX hν (fun c hc => ?_) w
+  rw [add_comm L V, add_comm L']
+  exact quad_le_two_div hV hν (h c hc)
+
+/-- **Never worse than any unbiased reference `a`** for which the working moments get the reference's
+normal equations right up to one factor: `ℓ̂ - K̂a = λ(ℓ - Ka) + Xγ`. The plug-in BLUP has its own
+fitted average. `a = w` (own experience) and `a` the noise-weighted average
+(`predMse_blup_le_average`) are instances. -/
+theorem predMse_blup_le_of_ref (hK : K.IsHermitian) (hK' : K'.PosDef)
+    (hX : Function.Injective X.mulVec) {lam : ℝ} (hl : 0 < lam)
+    (h : ∀ c, Xᵀ *ᵥ c = 0 → c ⬝ᵥ (K *ᵥ c) ≤ 2 / lam * (c ⬝ᵥ (K' *ᵥ c))) {a ℓ ℓ' : n → ℝ}
+    {γ : q → ℝ} (ha : ℓ' - K' *ᵥ a = lam • (ℓ - K *ᵥ a) + X *ᵥ γ) (v : ℝ) :
+    predMse K ℓ v (blup K' X ℓ' (Xᵀ *ᵥ a)) ≤ predMse K ℓ v a := by
+  set c := residK K' X *ᵥ (ℓ' - K' *ᵥ a) with hc
+  have hXc : Xᵀ *ᵥ c = 0 := transpose_mulVec_residK hK' hX _
+  have e : blup K' X ℓ' (Xᵀ *ᵥ a) = a + c := by
+    have := blup_eq_own_sub hK' hX a (K' *ᵥ a - ℓ')
+    rw [sub_sub_cancel] at this
+    rw [this, hc, ← neg_sub (K' *ᵥ a) ℓ', mulVec_neg, sub_eq_add_neg]
+  have h1 := h c hXc
+  rw [hc, residK_quad hK' hX, ← hc, ha, dotProduct_add,
+    dotProduct_mulVec_eq_transpose_mulVec X, hXc, zero_dotProduct, add_zero, dotProduct_smul,
+    smul_eq_mul, dotProduct_sub, ← mul_assoc, div_mul_cancel₀ _ hl.ne'] at h1
+  rw [e, ← sub_nonpos, predMse_add_sub hK]
+  linarith
+
+/-- **Never worse, cohort by cohort, than the volume-weighted average.** The reference `a` is an
+average (a tariff `X`) weighted by the *noise* alone: `Va ∈ range X`, e.g. volume weights for
+independent cohorts, and also under the working noise. With `K̂ = λL + V̂` and noise not understated
+by more than two, the plug-in BLUP, its own average fitted with `K̂`'s weights, is no worse for
+*every* target `ℓ`: one cohort, a total, a cohort without data. Contrast
+`lt_predMse_blup_fitted_average`, where the reference is weighted by `K̂`. -/
+theorem predMse_blup_le_average (hL : L.PosSemidef) (hV : V.IsHermitian) {V' : Matrix n n ℝ}
+    {lam : ℝ} (hl : 0 < lam)
+    (h : ∀ c, Xᵀ *ᵥ c = 0 → lam * (c ⬝ᵥ (V *ᵥ c)) ≤ 2 * (c ⬝ᵥ (V' *ᵥ c)))
+    (hK' : (lam • L + V').PosDef) (hX : Function.Injective X.mulVec) {a : n → ℝ} {γ γ' : q → ℝ}
+    (ha : V *ᵥ a = X *ᵥ γ) (ha' : V' *ᵥ a = X *ᵥ γ') (ℓ : n → ℝ) (v : ℝ) :
+    predMse (L + V) ℓ v (blup (lam • L + V') X (lam • ℓ) (Xᵀ *ᵥ a)) ≤ predMse (L + V) ℓ v a := by
+  refine predMse_blup_le_of_ref (γ := lam • γ - γ') (hL.1.add hV) hK' hX hl
+    (fun c hc => quad_le_two_div hL hl (h c hc)) ?_ v
+  rw [add_mulVec, add_mulVec, smul_mulVec, ha, ha', mulVec_sub, mulVec_smul]
+  module
+
+/-- The same with the reference written out: the GLS average for the noise `V` alone, `V̂ = νV`,
+`λ ≤ 2ν` (`k̂ ≥ k/2`). -/
+theorem predMse_blup_le_noise_gls (hL : L.PosSemidef) (hV : V.PosDef) {lam ν : ℝ} (hl : 0 < lam)
+    (h : lam ≤ 2 * ν) (hX : Function.Injective X.mulVec) (ℓ : n → ℝ) (v : ℝ) (x₀ : q → ℝ) :
+    predMse (L + V) ℓ v (blup (lam • L + ν • V) X (lam • ℓ) x₀)
+      ≤ predMse (L + V) ℓ v (blup V X 0 x₀) := by
+  have hν : 0 < ν := by linarith
+  obtain ⟨γ, hγ⟩ := mulVec_blup_zero hV X x₀
+  have := predMse_blup_le_average hL hV.1 hl (fun c _ => smul_quad_le hV.posSemidef h c)
+    (PosDef.posSemidef_add (hL.smul hl.le) (hV.smul hν)) hX hγ (γ' := ν • γ)
+    (by rw [smul_mulVec, hγ, mulVec_smul]) ℓ v
+  rwa [transpose_mulVec_blup hV hX] at this
 
 /-- **`k` not overstated by more than two: never worse than own experience.** `K̂ = λL + νV`,
 `ν ≤ 2λ` (`k̂ ≤ 2k`), any `L, V ⪰ 0`, any `w` (each cohort, each total), the average estimated with
@@ -253,10 +332,8 @@ theorem predMse_blup_le_own_of_le (hL : L.PosSemidef) (hV : V.PosSemidef) {lam �
     (w : n → ℝ) :
     predMse (L + V) (L *ᵥ w) (w ⬝ᵥ (L *ᵥ w))
         (blup (lam • L + ν • V) X (lam • (L *ᵥ w)) (Xᵀ *ᵥ w)) ≤ w ⬝ᵥ (V *ᵥ w) := by
-  rw [smul_level lam ν L V w]
-  refine predMse_blup_le_own hL.1 hV.1 hK' hX hν (fun c _ => ?_) w
-  rw [add_comm L V, add_comm (lam • L)]
-  exact quad_le_two_div hV hL hν h c
+  rw [← smul_mulVec]
+  exact predMse_blup_le_own_of_level hL.1 hV hν (fun c _ => smul_quad_le hL h c) hK' hX w
 
 /-- With levels or noise `sI`: a contrast `w ≠ 0` has a nonzero own-data part. -/
 lemma residK_smul_ne_zero (hK' : K'.PosDef) {w : n → ℝ} (hw : Xᵀ *ᵥ w = 0) (hw0 : w ≠ 0)
@@ -311,8 +388,8 @@ theorem forall_predMse_tariff_le_iff (hX : Function.Injective X.mulVec)
       (residK_smul_ne_zero hK' hw hw0 hl hs0) _)
   · intro h L V hL hV w
     obtain ⟨γ, hγ⟩ := mulVec_blup_zero (hL.add hV) X (Xᵀ *ᵥ w)
-    exact predMse_tariff_le hL.posSemidef hV.posSemidef hl h ((hL.smul hl).add (hV.smul hν)) hX hγ
-      _ _
+    exact predMse_tariff_le hL.posSemidef hV.1 hl (fun c _ => smul_quad_le hV.posSemidef h c)
+      ((hL.smul hl).add (hV.smul hν)) hX hγ _ _
 
 /-- **The own-experience half is exactly `k̂ ≤ 2k`.** If the design leaves a contrast, the plug-in
 BLUP is no worse than own experience for all `L ≻ 0`, `V ≻ 0` and targets `wᵀθ` **iff** `ν ≤ 2λ`.

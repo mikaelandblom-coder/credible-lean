@@ -653,8 +653,8 @@ price needs their covariances.
 \begin{theorem}[$k$ within a factor two]\label{thm:Safe_k}
   \lean{Credibility.Core.forall_predMse_tariff_le_iff, Credibility.Core.forall_predMse_blup_le_own_iff,
         Credibility.Core.predMse_tariff_le, Credibility.Core.predMse_blup_le_own,
-        Credibility.Core.predMse_blup_le_own_of_le, Credibility.Core.smul_level,
-        Credibility.Core.quad_add_smul, Credibility.Core.quad_le_two_div,
+        Credibility.Core.predMse_blup_le_own_of_level, Credibility.Core.predMse_blup_le_own_of_le,
+        Credibility.Core.smul_level, Credibility.Core.quad_le_two_div, Credibility.Core.smul_quad_le,
         Credibility.Core.residK_smul_ne_zero, Credibility.Core.two_div_lt_quad}
   \leanok
   \uses{def:Blup, lem:Safe_ownPart, lem:Safe_own}
@@ -665,14 +665,63 @@ price needs their covariances.
     \item The rule, with its average estimated on $\hat K$, is no worse than own experience $w^\top y$ for all $L, V \succ 0$ and all $w$
       if and only if $\hat k \le 2k$.
   \end{itemize}
-  The \emph{if} parts hold for $L, V \succeq 0$ with $\hat K \succ 0$; the second also for any working levels when no contrast has more than
-  $2/\nu$ times its working variance.
+  The \emph{if} parts hold for $L, V \succeq 0$ with $\hat K \succ 0$, and each needs only one pattern: the first for working noise $\hat V$ of any
+  shape with $\lambda\,c^\top Vc \le 2c^\top\hat Vc$ for every contrast $c$, the second for working levels $\hat L$ of any shape with
+  $\nu\,c^\top Lc \le 2c^\top\hat Lc$.
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{thm:Safe_factorTwo, lem:Safe_own}
   $L + V \preceq (2/\lambda)(\lambda L + \nu V)$ when $\lambda \le 2\nu$: Theorem~\ref{thm:Safe_factorTwo}. The second half is the first with the noise as
   target (Lemma~\ref{lem:Safe_own}). Sharpness: $V = I$ and $L = sI$ with $s$ small, respectively $L = I$ and $V = sI$.
+\end{proof}
+
+\begin{theorem}[Never worse than the volume-weighted average, cohort by cohort]\label{thm:Safe_average}
+  \lean{Credibility.Core.predMse_blup_le_average, Credibility.Core.predMse_blup_le_noise_gls,
+        Credibility.Core.predMse_blup_le_of_ref}
+  \leanok
+  \uses{def:Blup, thm:Safe_k, lem:Safe_ownPart, lem:Safe_own}
+  $K = L + V$, $\hat K = \lambda L + \hat V \succ 0$ with $\lambda\,c^\top Vc \le 2c^\top\hat Vc$ for every contrast (for $\hat V = \nu V$:
+  $\hat k \ge k/2$). Let the reference $a$ be weighted by the noise alone: $Va$ and $\hat Va$ lie in the range of $X$ (independent cohorts, one
+  mean: volume weights). The plug-in predictor, its own average fitted with $\hat K$'s weights, is no worse than $a$ for \emph{every} target $\ell$:
+  one cohort, a total, a cohort without data. More generally it is no worse than any unbiased reference $a$ with
+  $\hat\ell - \hat Ka = \lambda(\ell - Ka) + X\gamma$ if no contrast has more than $2/\lambda$ times its working variance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart, lem:Safe_own, thm:Safe_k, lem:Blup_foc}
+  The predictor is $a + c$ with $c = \hat R(\hat\ell - \hat Ka)$, so $c^\top Kc \le (2/\lambda)c^\top\hat Kc = 2c^\top(\ell - Ka)$, which is the claim. For the
+  noise-weighted $a$, $\hat\ell - \hat Ka = \lambda(\ell - La) - \hat Va$ and $\ell - Ka = (\ell - La) - Va$.
+\end{proof}
+
+\begin{corollary}[Groups and crossed levels]\label{cor:Safe_groups}
+  \lean{Credibility.Crossed.predMse_blup_crossed_le_own, Credibility.Model.predMse_blup_groups_le_own,
+        Credibility.Model.predMse_neighbour_le_iff}
+  \leanok
+  \uses{def:Blup, thm:Safe_k, lem:sameGroup, lem:levelCovG_eq}
+  Working noise $\nu V$. If the row, column and cell variances (or the cohorts' own $(1-\varphi)\tau^2$ and the groups' $\varphi\tau^2$) are each at
+  least $\nu/2$ times the right ones, the plug-in predictor is never worse than own experience, whatever the errors in their ratios. Against
+  the tariff the ratio matters: a cohort without data, predicted from one neighbour of its group, with $\tau^2$ and the noise right and the
+  group share taken as $\hat\varphi > 0$, is no worse than the tariff if and only if $\hat\varphi \le 2\varphi$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_k, lem:sameGroup, lem:levelCovG_eq, cor:Blup_eq_of_normal}
+  Each part is positive semidefinite, so the contrast condition holds term by term. For the neighbour the excess is
+  $\hat\varphi\tau^4(\hat\varphi - 2\varphi)/(\tau^2 + s)$.
+\end{proof}
+
+\begin{corollary}[Matrix credibility]\label{cor:Safe_matrix}
+  \lean{Credibility.CoreVector.linMse_blupW_le_own}
+  \leanok
+  \uses{thm:Safe_k, lem:CV_blupW_eq_blup}
+  Working noise $\nu V$ and a working level matrix with $\nu L \preceq 2\hat L$. For every premium $a^\top\mu_j$ the plug-in matrix predictor is
+  never worse than the cohort's own $a^\top\hat\mu_j$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_k, lem:CV_blupW_eq_blup}
+  Every premium is a scalar target.
 \end{proof}
 
 \begin{theorem}[One cohort against a fitted average can lose]\label{thm:Safe_counterexample}
@@ -712,6 +761,15 @@ price needs their covariances.
   working weights a single cohort can lose (Theorem~\ref{thm:Safe_counterexample}), though not the sum over the cohorts
   (Theorem~\ref{thm:Core_contrastFit}). The moments used must not come from the same data $y$. The own-experience half is of the kind of Theobald (1974) for ridge
   regression, the stated error with known means is Stein (1999, \S3.2). See \texttt{notes/goal-safety.md}.
+\end{remark}
+
+\begin{remark}[Finding 134: one pattern per benchmark, and the volume-weighted average]\label{rem:Safe_models}
+  \uses{thm:Safe_average, cor:Safe_groups, cor:Safe_matrix, cor:Kalman_safe, cor:bf_safe}
+  Against the tariff or the volume-weighted average only the levels' pattern must be right, against own experience only the noise's. The
+  volume-weighted average is beaten cohort by cohort (Theorem~\ref{thm:Safe_average}), unlike the average with the working weights
+  (Theorem~\ref{thm:Safe_counterexample}). With several level variances (groups, crossed, drift) their ratio is the levels' pattern: harmless
+  against own experience, not against the tariff (Corollary~\ref{cor:Safe_groups}). BF against chain ladder has the factor two in Mack's $t$, not
+  in $\sigma^2/\tau^2$ (Corollary~\ref{cor:bf_safe}). All models: the table in \texttt{notes/goal-safety.md}.
 \end{remark}
 
 \begin{definition}[Contrast matrix and fitted rate]\label{def:Core_contrastFit}

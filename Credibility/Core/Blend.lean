@@ -87,6 +87,35 @@ theorem bestZ_unique (h : 0 < m.gap) {z : ℝ} (hz : m.errVar z ≤ m.errVar m.b
     exact (mul_eq_zero.mp h1).resolve_left h.ne'
   exact sub_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp hsq)
 
+/-- **Never worse than the portfolio estimate iff `z ≤ 2z*`** (`z > 0`), whatever that estimate is
+(Finding 133). -/
+theorem errVar_le_zero_iff (h : 0 < m.gap) {z : ℝ} (hz : 0 < z) :
+    m.errVar z ≤ m.errVar 0 ↔ z ≤ 2 * m.bestZ := by
+  rw [m.errVar_eq h.ne' z, m.errVar_eq h.ne' 0, add_le_add_iff_left, mul_le_mul_iff_right₀ h]
+  constructor <;> intro H <;> nlinarith
+
+/-- **Never worse than the cohort's own estimate iff `z ≥ 2z* - 1`** (`z < 1`). -/
+theorem errVar_le_one_iff (h : 0 < m.gap) {z : ℝ} (hz : z < 1) :
+    m.errVar z ≤ m.errVar 1 ↔ 2 * m.bestZ - 1 ≤ z := by
+  rw [m.errVar_eq h.ne' z, m.errVar_eq h.ne' 1, add_le_add_iff_left, mul_le_mul_iff_right₀ h]
+  constructor <;> intro H <;> nlinarith
+
+/-- **`k` within a factor two, one blend**: if the best factor is `w/(w + k)`, the factor
+`w/(w + k̂)` is never worse than the portfolio estimate if `k ≤ 2k̂`, nor than the cohort's own if
+`k̂ ≤ 2k`. -/
+theorem errVar_factorTwo (h : 0 < m.gap) {w k k' : ℝ} (hw : 0 < w) (hk : 0 < k) (hk' : 0 < k')
+    (hz : m.bestZ = w / (w + k)) :
+    (k ≤ 2 * k' → m.errVar (w / (w + k')) ≤ m.errVar 0) ∧
+      (k' ≤ 2 * k → m.errVar (w / (w + k')) ≤ m.errVar 1) := by
+  constructor <;> intro H
+  · rw [m.errVar_le_zero_iff h (by positivity), hz, ← mul_div_assoc,
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left H hw.le, mul_pos hw hw]
+  · rw [m.errVar_le_one_iff h ((div_lt_one (by positivity)).2 (by linarith)), hz,
+      show 2 * (w / (w + k)) - 1 = (w - k) / (w + k) by field_simp; ring,
+      div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_left H hw.le, mul_pos hk hk']
+
 /-- The error at the vertex: `E(z*) = E(0) - g z*²`. With `g = 0` both sides are `E(0)`
 (Lean's `x/0 = 0` makes `bestZ = 0`), so no hypothesis is needed. -/
 theorem errVar_bestZ : m.errVar m.bestZ = m.errVar 0 - m.gap * m.bestZ ^ 2 := by

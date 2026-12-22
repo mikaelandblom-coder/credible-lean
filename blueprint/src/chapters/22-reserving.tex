@@ -98,6 +98,19 @@ estimate.
   Theorem~\ref{thm:bf_bestZ} with $r = p^2\tau^2 + \sigma^2$, $c = p(1-p)\tau^2 - \sigma^2$.
 \end{proof}
 
+\begin{corollary}[A chain-ladder weight on a wrong $k$]\label{cor:bf_safe}
+  \lean{Credibility.Benktander.mack_factorTwo, Credibility.Benktander.errVar_bf_lt}
+  \leanok
+  \uses{thm:errVar_factorTwo, cor:bf_noise}
+  If the best weight is Mack's $p/(p + t)$, $t > 0$, the weight $p/(p + \hat t)$ is never worse than BF when $t \le 2\hat t$ and never worse than
+  chain ladder when $\hat t \le 2t$. If $\cov(R, V) \le 0$, BF is strictly better than every blend with $Z > 0$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:errVar_factorTwo}
+  BF is the blend at $0$, chain ladder at $1$. In the second case $Z^* \le 0$.
+\end{proof}
+
 \begin{definition}[A biased prior]\label{def:bf_biased}
   \lean{Credibility.Benktander.biased}
   \leanok

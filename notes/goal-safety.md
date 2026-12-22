@@ -4,10 +4,10 @@
 second moments is still no worse than the tariff or the portfolio average, and how far its stated error can be off.
 
 Extends Finding 132 (a), which is the equal-weight sum over cohorts, one shared level variance. Part of the spine: E
-(`unification.md` §2). Points 1, 2 and 3 are in Lean (`Credibility/Price/SafeFit.lean`, Finding 133); 4 has a short proof by hand, not yet reviewed.
+(`unification.md` §2). Points 1, 2 and 3 are in Lean (`Credibility/Price/SafeFit.lean`, Finding 133), and by model (S2 below, Finding 134); 4 has a short proof by hand, not yet reviewed.
 
 **The sentence for an actuary (2 below).** If your `k` is within a factor two of the right one, credibility is never worse than the tariff
-and never worse than own experience, for any cohort, any total and any correlations.
+and never worse than own experience, for any cohort, any total and any correlations. The same against the volume-weighted average (Finding 134).
 Proviso: the *pattern* of the noise (volumes, correlations) and of the levels is right, and `k` is not fitted from the same data (4 and the hard points).
 
 ## Setting
@@ -36,9 +36,9 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 
 ## Where it stops being easy (the ambitious part)
 - **Estimated average, one cohort, against that average.** 1 and 2 fail for a single cohort when the average uses `K̂`'s weights: `τ² = 1`, `v = (39.8, 11.1)`, `v̂ = (20, 31.6)`
-  has `K ⪯ 2K̂`, yet one cohort loses 0.73 (the other gains 0.77). With only `k` wrong, two cohorts are enough: `v = (6, 2)`, `r = 0.5`, cohort 1 has 5/2 against 22/9 (in Lean, `lt_predMse_blup_fitted_average`); by hand, for two cohorts at `r = 0.5`, `τ² = 1`, cohort 1 loses iff `v₁ − v₂ > 2`. Three: `v = (18.7, 6.9, 0.16)`, two of three lose (S210). True in the sum (132 (a)). What is the right per-cohort condition?
+  has `K ⪯ 2K̂`, yet one cohort loses 0.73 (the other gains 0.77). With only `k` wrong, two cohorts are enough: `v = (6, 2)`, `r = 0.5`, cohort 1 has 5/2 against 22/9 (in Lean, `lt_predMse_blup_fitted_average`); by hand, for two cohorts at `r = 0.5`, `τ² = 1`, cohort 1 loses iff `v₁ − v₂ > 2`. Three: `v = (18.7, 6.9, 0.16)`, two of three lose (S210). True in the sum (132 (a)). **Settled for the average weighted by the noise alone** (volume weights): safe for every single cohort (S2, Finding 134 (c)). Left: against the average with `K̂`'s weights, which is a weaker rule nobody has to use.
 - **Wrong shape of the levels.** With `L̂` not a multiple of `L`, `L̂ ⪯ L` and `V̂ ⪰ V` do not make the fit safe, not even in the sum (random search).
-  This is the case of a fitted `φ`, group effect or factor. Which condition replaces `ℓ̂ = λℓ`?
+  This is the case of a fitted `φ`, group effect or factor. Which condition replaces `ℓ̂ = λℓ`? Only the tariff half is affected: own experience allows any shape of `L̂` (S2).
 - **Same data, correlated cohorts, any claims law.** 4 uses independence. Finding 129 has the normal limit. Does leaving out cohorts or periods carry it over?
 - **A check on real data.** `K ⪯ 2K̂` is about the unknown `K`. Can the data support it, or does it only give a direction in which to err?
 
@@ -47,20 +47,57 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 |---|---|---|---|
 | S0 | Prior art | Default | **done 2026-12-22**, `literature.md` §10cs. Left: the closed papers of Trenkler and Wei (1995–97), needed before an article claims the own-experience half as new |
 | S1 | 1, 2 and 3 at the level of `Core.blup`; Finding 132 (a) next to it, shared lemmas stated once | lean | **done 2026-12-22**, `Price/SafeFit.lean`, Finding 133 |
-| S2 | Instances: tariff, groups, crossed, Kalman, shock, matrix credibility, BF against chain ladder. Corollaries only where `ℓ̂ = λℓ` holds, else 3 | lean | one line each, or the reason it fails |
+| S2 | Instances: tariff, groups, crossed, Kalman, shock, matrix credibility, BF against chain ladder. Corollaries only where `ℓ̂ = λℓ` holds, else 3 | lean | **done 2026-12-22**, table below, `Price/SafeFitModels.lean`, Finding 134 |
 | S3 | 4, then correlated cohorts | lean | excess and border in Lean; counterexample or proof for the correlated case |
 | S4 | The two hard points: per-cohort condition, wrong shape | lean | a theorem or a counterexample for each |
 | S5 | One rule for the actuary: handbook, paper, app; whether article 2 builds on it | Default | published |
 
-### Next: S2 (Opus, lean)
-**Goal.** For each model in the repo, say which form of Finding 133 it gets: `k` within a factor two (both benchmarks), the general condition only, or the stated error only; one line each, or the reason it fails.
+### S2, result: which model gets what (Finding 134, S211)
+**The rule.** What is part of the target goes into `L`, everything else into `V`. Then each benchmark needs *one* pattern:
+- **T, the tariff** (known), and **A, the average weighted by the noise alone** (volume weights; the rule's own average may be fitted with `K̂`):
+  `L̂ = λL`, noise of any shape with `λV ⪯ 2V̂`. In short: *level pattern right, noise not understated by more than two*. For A the reference must also be
+  the noise-weighted average under `V̂`, which holds for `V̂ = νV`.
+- **O, own experience** `wᵀy`: `V̂ = νV`, levels of any shape with `νL ⪯ 2L̂`. *Noise pattern right, no level understated by more than two.*
+
+Both hold when `k` is within a factor two and both patterns are right. The stated error (point 3) holds for every row, with `κ` from the patterns.
+
+| Model | `L` (in the target) | `V` | T and A | O | Lean, or why it fails |
+|---|---|---|---|---|---|
+| Tariff `Fβ` known or fitted, then `zⱼ` | `τ²I` | noise | `k̂ ≥ k/2`, noise correlations free (T) | `k̂ ≤ 2k` | `Core.predMse_tariff_le`, `predMse_blup_le_noise_gls`, `predMse_blup_le_own_of_level`, any design |
+| Ridge tariff (`TariffBlend`) | `XΓXᵀ + τ²I` | noise | only with `Γ/τ²` right | `Γ̂`, `τ̂²` each at least half | two level variances, as for groups |
+| Groups | `(1−φ)τ²I + φτ²·[same group]` | noise | only with `φ` right | `(1−φ̂)τ̂²`, `φ̂τ̂²` each at least half | O: `Model.predMse_blup_groups_le_own`. T fails: a cohort without data beside one neighbour is safe iff `φ̂ ≤ 2φ` (`Model.predMse_neighbour_le_iff`) |
+| Crossed | `α²`, `β²`, `γ²` parts | noise | only with the ratios right; balanced table: each within two | each at least half | O: `Crossed.predMse_blup_crossed_le_own`. Balanced: by hand, below |
+| Kalman (AR(1), random walk) | start and drift variance, `φₜ` | yearly noise | start and drift off by one common factor | each at least half; `φₜ` and noise pattern right | `Kalman.predMse_le_mean`, `Kalman.predMse_le_last_year`. Own experience is *last year's* value `φ_N x_N`. Against the volume-weighted mean of the years (unknown mean): `predMse_blup_le_noise_gls`; it loses with the drift overstated tenfold |
+| Common shock, target the level or a future period | `τ²I` (cells: same cohort) | shock `C` + process noise | shock may be misjudged while `λV ⪯ 2V̂`; ignored: safe for all totals only if `λ(C + D) ⪯ 2D`, `D` the process noise | only with the shock's share right | a future shock is uncorrelated with the data and adds the same to every rule's error. General lemmas on `Shock.K_eq_errCov`, no corollary |
+| Common shock, target a year already seen | `τ²I + C` | process noise | only with `C/τ²` right | `τ̂²`, `Ĉ` each at least half | the shock changes side with the target |
+| Persistent factor (`Factor`) | level + factor part, `Γ` with its future months | shock + process noise | one common factor on `τ²` and `Γ` | loses its meaning unless the target is `wᵀθ` on seen months | T needs only `ℓ̂ = λℓ`, so future months are covered (`Factor.ell_apply_of_future`) |
+| Matrix credibility | level matrix `L` | noise matrix `V` | `L̂ = λL` | `νL ⪯ 2L̂`, any shape | `CoreVector.linMse_blupW_le_own`; T through `CoreVector.blupW_mulVec_eq_blup`: every premium `aᵀμⱼ` is a scalar target |
+| Layers, one `z` each (split) | per layer | per layer | per layer yes; the *total* no | the same | not the best rule for the total: with level correlation −1 it loses to the tariff at the right `k` (S211) |
+| BF against chain ladder | see right | | BF is the tariff: `t̂ ≥ t/2` | chain ladder is own experience: `t̂ ≤ 2t` | `Benktander.mack_factorTwo`, `t = s²/(τ² − s²)` the `k` of Mack's `p/(p + t)`. With `σ²/τ²` instead it fails against BF: `Cov(seen, unseen) ≤ 0` makes every `Z > 0` lose (`Benktander.errVar_bf_lt`) |
+
+**Balanced crossed table, by hand** (S211 agrees; not in Lean). `L`, `V = σ²I` and `L̂` share the four layers (mean, rows, columns, rest), and the average is the same for
+every `K`. For a target `w` with parts `wₖ`, the excess over the tariff or the average is `Σₖ |wₖ|²(ẑₖ²(λₖ + σ²) − 2ẑₖλₖ)`, and each term is `≤ 0` iff `ẑₖ ≤ 2zₖ`.
+`λₖ` is a sum of the three variances with weights `≥ 0`, so if each variance over noise is within two, so is each layer. ∎ This works whenever the matrices commute.
+
+**One cohort's exact condition** for a blend around *any* given average: `z ≤ 2z*`, `z*` the best factor against that average; against own experience `z ≥ 2z* − 1` (`BlendMoments.errVar_le_zero_iff`, `errVar_le_one_iff`).
+
+**Leads for S4** (random search only, 2 to 4 cohorts, not proved). Each level variance within two, noise right: *independent* noise never lost in the sum over cohorts, for groups and crossed; correlated
+noise did (excess 0.13 to 0.25). If every level variance is right or overstated by at most two, no single cohort lost (two cohorts in a group, random walk), but a difference of cohorts did.
+
+### Next: S3 (Opus, lean)
+**Goal.** Point 4 in Lean: known tariff, `τ̂²` (or `k̂`) from the same portfolio, `ẑⱼ` computed without cohort `j`: the excess over the tariff is `E[ẑⱼ²](τ² + vⱼ) − 2E[ẑⱼ]τ²`, for any claims law,
+and the border that follows. Then settle correlated cohorts: a statement or a counterexample.
 **Open questions.**
-- What does "`ℓ̂ = λℓ`" mean when a model has several level variances (groups `φ`, crossed effects, a factor)? One common factor on all of them is covered; errors in their *ratio* are the "wrong shape" of S4.
-- Is a Kalman random-walk level a case with `L` known up to one factor, or does the drift variance count as shape?
-- Common shock: the shock is noise for the level but part of the target in a forecast. Which side of `K = L + V` is it on for each target?
-- BF against chain ladder: is chain ladder "own experience" (`wᵀy`, unbiased) and BF the tariff in the sense of `SafeFit`, given that the pattern is known?
-- Matrix credibility: does the scalar-target form cover it (every premium is a scalar target, `lem:CV_blupW_eq_blup`), so that nothing new is needed?
-**Suggested approach** (not checked). `SafeFit` takes any `L`, `V`, `X` and `wᵀθ`; for data cells `L = ZGZᵀ` and any `w` with `Zᵀw` the target's loading. So first try to state one lemma for `K = ZGZᵀ + V` and see how many models are instances by their existing `K = …` lemma; write a corollary only where a reader would look for that model by name, else a table row in this note. Known tariff: a design without columns (`residK_of_isEmpty`).
+- Is the identity true as stated for every bounded `ẑⱼ` independent of `(yⱼ, θⱼ)`? What does it need of `ẑⱼ`: square integrable, or in `[0, 1]`?
+- What is the cleanest border? "Safe iff `E[ẑⱼ²]/E[ẑⱼ] ≤ 2zⱼ`" is the random version of `z ≤ 2z*`. Is there a bound in terms of the mean and spread of `ẑⱼ` that an actuary can judge?
+- Own experience and the volume-weighted average: does the same hold with `ẑⱼ` without cohort `j`? The average contains cohort `j` and its weights, if `ẑ` enters them, are no longer fixed.
+- Correlated noise: `ẑⱼ` without cohort `j` is no longer independent of `yⱼ`. How bad can it be: is there a law, two or three cohorts, where the excess has the other sign than the formula?
+- Leaving out *periods* instead: the level `θⱼ` is shared by all periods, so independence fails there too. Does it hold given the levels, and is that enough?
+- Is it enough that `ẑⱼ` is *uncorrelated* with the products it meets (`yⱼ²`, `yⱼθⱼ`)? Then second moments of `y` do not suffice, and the statement belongs in `HigherMoments/` or as a hypothesis.
+**Suggested approach** (not checked). Start with the identity as a moment-layer lemma: `Z` independent of the pair `(Y, θ)`, all centred at the tariff, `E(ZY − θ)² − Eθ² = E[Z²]EY² − 2E[Z]E[Yθ]`; Mathlib's
+`IndepFun.integral_mul_eq_mul_integral` does the work and `Moments/RandomWeights.lean` has the closest setting (weights independent of the data). It holds for a vector `y` with random weights `C` independent of `(y, θ)`
+as well: `E[CᵀKC] − 2E[C]ᵀℓ`, which gives given-`C` versions of all of Finding 133 by integrating them; so perhaps state that first. For the correlated case look for a two-point law on
+two cohorts with `ẑ₁` a function of `y₂` alone, where the excess has free third and fourth moments; if it can take any sign, that is the answer. Finding 129 has the normal limit to compare with.
 
 **Stop rule.** S1–S2 are useful alone. If S4 has nothing after three chats, log the counterexamples and go to S5.
 
