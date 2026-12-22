@@ -772,6 +772,148 @@ price needs their covariances.
   in $\sigma^2/\tau^2$ (Corollary~\ref{cor:bf_safe}). All models: the table in \texttt{notes/goal-safety.md}.
 \end{remark}
 
+\begin{theorem}[The rule against its own fitted average]\label{thm:Safe_fittedAverage}
+  \lean{Credibility.Core.predMse_blup_sub_fitted_average}
+  \leanok
+  $K = L + V$, $\hat K = \lambda L + \nu V \succ 0$, any design and target $\ell$. Let $a$ be the average's (GLS) weights and $d$ the rule's, both
+  with $\hat K$. Then
+  \[ \nu\bigl(\mathrm{MSE}(d) - \mathrm{MSE}(a)\bigr) = (\lambda - 2\nu)(d-a)^\top\ell - (\lambda - \nu)(d^\top Ld - a^\top La). \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart}
+  $c = d - a$ is the own-data part, so $c^\top\hat Ka = 0$ and $c^\top\hat Kc = \lambda c^\top\ell$. Insert $\nu K = \hat K - (\lambda - \nu)L$ in
+  $\mathrm{MSE}(d) - \mathrm{MSE}(a) = c^\top Kc + 2c^\top Ka - 2c^\top\ell$.
+\end{proof}
+
+\begin{definition}[The average of the other cohorts]\label{def:Safe_others}
+  \lean{Credibility.Core.othersShare, Credibility.Core.othersConc, Credibility.Core.othersVar, Credibility.Core.ownRest}
+  \leanok
+  Independent cohorts, $r = \hat k/k$: $p_i \propto 1/(\tau^2 + rv_i)$ over $i \ne j$, $H = \sum_{i \ne j} p_i^2$,
+  $\rho = \sum_{i \ne j} p_i^2(\tau^2 + v_i)$.
+\end{definition}
+
+\begin{theorem}[Which cohorts lose to the fitted average]\label{thm:Safe_fittedAverage_iff}
+  \lean{Credibility.Core.predMse_blup_le_fitted_average_iff, Credibility.Core.blup_eq_ownRest,
+        Credibility.Core.predMse_ownRest, Credibility.Core.sum_ownRest, Credibility.Core.othersVar_working,
+        Credibility.Core.sum_othersShare, Credibility.Core.others_pos, Credibility.Core.one_col_injective}
+  \leanok
+  \uses{def:Safe_others}
+  $K = \tau^2I + \operatorname{diag}v$, $\hat K = \tau^2I + r\operatorname{diag}v$, one common mean, at least two cohorts. The rule for cohort $j$ is no
+  worse than the average with the weights of $\hat K$ iff
+  \[ v_j\bigl(1 - 2r + 2(1-r)H\bigr) \le \tau^2 + \rho. \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal}
+  Both are $xy_j + (1-x)\sum_{i \ne j} p_iy_i$, with $x = (t + A)/(\tau^2 + rv_j + A)$, $t = \tau^2$ for the rule and $0$ for the average,
+  $1/A = \sum_{i \ne j} 1/(\tau^2 + rv_i)$. The error $(1-x)^2(\tau^2 + \rho) + x^2v_j$ and $r\rho + (1-r)\tau^2H = A$ give the claim.
+\end{proof}
+
+\begin{theorem}[Three quarters]\label{thm:Safe_threeQuarters}
+  \lean{Credibility.Core.predMse_blup_le_fitted_average, Credibility.Core.predMse_blup_le_fitted_average_of_conc,
+        Credibility.Core.forall_predMse_blup_le_fitted_average_iff,
+        Credibility.Core.othersConc_le_one, Credibility.Core.othersVar_nonneg}
+  \leanok
+  \uses{def:Safe_others}
+  Independent cohorts. If $\hat k \ge \tfrac34k$, no cohort is worse off with the rule than with the average fitted with the same $\hat K$; a
+  shock shared equally, misjudged or not, changes nothing. For two cohorts, all $v$ and both $j$, the condition is also necessary. If
+  $\hat k \ge \tfrac12k$, it is enough that $v_jH \le \tau^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_fittedAverage_iff}
+  $H \le 1$ gives $1 - 2r + 2(1-r)H \le 3 - 4r$ for $r \le 1$, with equality for two cohorts, where $v_j$ can be taken large.
+\end{proof}
+
+\begin{theorem}[Correlated noise: overstating $k$ can lose]\label{thm:Safe_fittedAverage_corr}
+  \lean{Credibility.Core.lt_predMse_blup_fitted_average_of_corr}
+  \leanok
+  $L = I$, $V = \begin{pmatrix} 9 & 11 \\ 11 & 14 \end{pmatrix}$, $\hat K = I + 2V$: the rule for cohort 1 is worse than the average with the
+  weights of $\hat K$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal}
+  The weights are $(2, -1)$ and $(7/4, -3/4)$.
+\end{proof}
+
+\begin{remark}[Finding 136: one cohort against the fitted average]\label{rem:Safe_fittedAverage}
+  \uses{thm:Safe_fittedAverage, thm:Safe_fittedAverage_iff, thm:Safe_threeQuarters, thm:Safe_fittedAverage_corr}
+  The counterexample of Theorem~\ref{thm:Safe_counterexample} has $\hat k = \tfrac12k$ and one cohort with much noise; both are needed. For independent
+  cohorts $\hat k \ge \tfrac34k$ protects everyone (Theorem~\ref{thm:Safe_threeQuarters}). With correlated noise there is an exact formula
+  (Theorem~\ref{thm:Safe_fittedAverage}) but no such border.
+\end{remark}
+
+\begin{theorem}[One target, levels of any shape]\label{thm:Safe_oneTarget}
+  \lean{Credibility.Core.predMse_le_of_cov, Credibility.Core.predMse_add_residK_le_of_cov, Credibility.Core.mulVec_blup_known}
+  \leanok
+  \uses{def:Core_blup}
+  $\hat Kc = \hat\ell$, known mean. If $c^\top Kc \le 2\sigma\,c^\top\hat Kc$ and $\sigma\,c^\top\hat\ell \le c^\top\ell$, the rule $c^\top y$ is no
+  worse than the tariff. The same holds for the own-data part on top of a reference $a$ with $Ka \in \operatorname{range}X$, any design.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart}
+  $c^\top Kc \le 2\sigma\,c^\top\hat Kc = 2\sigma\,c^\top\hat\ell \le 2c^\top\ell$.
+\end{proof}
+
+\begin{theorem}[Several level variances against the tariff]\label{thm:Safe_layers}
+  \lean{Credibility.Model.predMse_blup_groups_le_tariff, Credibility.Crossed.predMse_blup_crossed_le_tariff,
+        Credibility.Kalman.predMse_le_mean_of_layers, Credibility.Model.weight_nonneg_of_groups,
+        Credibility.Crossed.row_layer_nonneg, Credibility.Core.own_weight_nonneg,
+        Credibility.Model.sameGroup_mulVec_apply, Credibility.Model.sameGroup_mulVec_single,
+        Credibility.Model.dotProduct_sameGroup_single}
+  \leanok
+  Known tariff, independent working noise $\hat V$, true noise with $V \preceq 2\sigma\hat V$. If every level variance, true over working, lies in
+  $[\sigma, 2\sigma]$, the rule is never worse than the tariff: in groups for every total with weights $\ge 0$; in crossed tables for every
+  single cell; in the Kalman model with $\varphi_t \ge 0$ for next year's shock.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_oneTarget}
+  $K \preceq 2\sigma\hat K$. For $\sigma\,c^\top\hat\ell \le c^\top\ell$ it is enough that each layer of $c^\top\hat\ell$ is $\ge 0$. Groups, Kalman: the
+  weights $c$ are $\ge 0$. Crossed: let $a_i = \hat\alpha(1\{i \in \text{row } j\} - \sum_{\text{row } i} c)$ and $b_i$ the same for columns, so
+  $(\hat v_i + \hat\gamma)c_i = \hat\gamma 1\{i = j\} + a_i + b_i$. Take the largest of all $a_i$ and $-b_i$. If it is some $a_i > 0$, that
+  row has weights $\ge 0$, so it is the row of $j$. If it is some $-b_i > 0$, that column has $c_m \le 1\{m = j\}$, so $b_i \ge 0$, a
+  contradiction. If none is positive, $a_j \le 0$. In each case $\hat\alpha\sum_{\text{row } j} c \ge 0$.
+\end{proof}
+
+\begin{theorem}[Every target at once]\label{thm:Safe_allTargets}
+  \lean{Credibility.Core.forall_predMse_level_le_iff}
+  \leanok
+  \uses{def:Core_blup}
+  Known mean, $\hat L \succ 0$, $\hat L + \hat V \succ 0$. The rule is no worse than the tariff for every target $w^\top\theta$ iff
+  $c^\top Vc \le c^\top Lc + 2c^\top L\hat L^{-1}\hat Vc$ for every $c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Safe_oneTarget, cor:Blup_eq_of_normal}
+  $w = c + \hat L^{-1}\hat Vc$ runs over all targets, and the excess is $c^\top Kc - 2c^\top Lw$.
+\end{proof}
+
+\begin{theorem}[Two conditions that are not enough]\label{thm:Safe_layers_counter}
+  \lean{Credibility.Core.lt_predMse_of_level_order, Credibility.Core.lt_sumMse_two_levels,
+        Credibility.Core.predMse_two_levels}
+  \leanok
+  \uses{def:Core_blup}
+  (i) $L = \operatorname{diag}(\tfrac32, 96)$, $\hat L = \begin{pmatrix} 1 & 2 \\ 2 & 64 \end{pmatrix}$, $V = \hat V = 100I$: $\hat L \preceq L \preceq 2\hat L$,
+  and the rule for cohort 1 is worse than the tariff.
+  (ii) 101 cohorts, $L = 2I + \tfrac12\mathbf 1\mathbf 1^\top$, $\hat L = I + \mathbf 1\mathbf 1^\top$, $V = \hat V$ diagonal with one $1$ and a hundred
+  $999$: the error summed over the cohorts is larger than the tariff's.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Solve the working equations and compute.
+\end{proof}
+
+\begin{remark}[Finding 137: levels of the wrong shape]\label{rem:Safe_layers}
+  \uses{thm:Safe_oneTarget, thm:Safe_layers, thm:Safe_allTargets, thm:Safe_layers_counter}
+  Against the tariff the level variances may be misjudged by any common factor, and by a factor two relative to each other
+  (Theorem~\ref{thm:Safe_layers}). Each within a factor two of the truth allows four relative to each other, and that can lose even in the sum over
+  the cohorts (Theorem~\ref{thm:Safe_layers_counter}).
+\end{remark}
+
 \begin{theorem}[A fitted factor: the border]\label{thm:FittedZ_border}
   \lean{Credibility.FittedZ.mse_blend_sub_ref, Credibility.FittedZ.mse_blend_le_ref_iff,
         Credibility.FittedZ.mse_blend_le_ref_iff_mean, Credibility.FittedZ.mse_blend_le_own_iff,

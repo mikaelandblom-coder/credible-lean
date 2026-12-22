@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S212, index below); scripts and outputs are in
+The log of all numbered simulation studies (S1–S213, index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -80,6 +80,7 @@ continue the numbering here; the full text and its trust label are below.
 | S210 | `runs/safe-factor-two.py` | **`k` wrong by at most a factor two: never worse than the tariff, nor than own experience**, any levels and noise; one cohort can lose to the *fitted* average |
 | S211 | `runs/safe-models.py` | **Finding 133 by model**: never worse than the *volume-weighted* average cohort by cohort; one pattern per benchmark; groups, crossed, Kalman, shock, layers and BF, with the cases that lose |
 | S212 | `runs/safe-fitted.py` | **`z` fitted on the same portfolio without the cohort itself**: safe iff its error about the right `z` is at most that `z`; a shared shock breaks the formula, fitting on differences between the others restores it |
+| S213 | `runs/safe-shapes.py` | **One cohort against the fitted average; level variances misjudged separately**: `k̂ ≥ ¾k` is enough for independent cohorts; level variances within two of *each other* are safe against the tariff, each within two of the truth is not |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -3259,3 +3260,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** The formulas hold within two standard errors. All 20 cohorts lose to the tariff at `τ² = 0.05`; at `0.3` none (normal), 16 (skewed). None loses to own experience. Against the average of the others the rule does better than the tariff formula, as proved. One shock of variance 0.5 shared by all (normal): true excess 0.71 `τ²`, formula 0.35; with `τ̂²` from differences between the others 0.06, formula 0.06. The two-cohort counterexample: `+1/6` against `−1/18`.
   **Caution.** The counts of losing cohorts are for these worlds; `vⱼ` is known.
   *General:* the identities, the borders and the counterexample are proved in Lean.
+- S213. *[numerical check of proofs and counterexamples; random matrices and closed forms, no simulated claims]* **Which cohorts lose to the average with the model's own weights, and which level errors are safe against the tariff?** (2026-12-22; `notes/goal-safety.md`, S4; Findings 136, 137.)
+  `runs/safe-shapes.py` (seconds), output `safe-shapes.out.txt`. 15 000 random cases, 2 to 9 cells.
+  **Result.** The condition of 136 (b) agrees with the sign of the excess in every case. Never worse: independent cohorts with `k̂ ≥ ¾k`; groups with each level variance and the noise right or understated by at most two, one cohort or a total with weights `≥ 0`, against the tariff; one cell of a crossed table; totals of a crossed table (not proved). Can lose: correlated noise against the fitted average for `k̂/k` in `[¾, 2]`; weights of both signs; groups with an estimated average, even one cohort. One large and `m` small cohorts with variances off by two in opposite directions: the summed loss appears from about 40 to 60 small cohorts.
+  **Caution.** 'Never worse' for crossed totals is a search only. Working moments not fitted from the same data.
+  *General:* the other never-worse rows and the counterexamples are proved in Lean.

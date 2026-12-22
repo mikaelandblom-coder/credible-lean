@@ -123,6 +123,8 @@ import Credibility.Core.JointCov
 import Credibility.Price.SafeFit
 import Credibility.Price.SafeFitModels
 import Credibility.Price.SafeFitFitted
+import Credibility.Price.SafeFitAverage
+import Credibility.Price.SafeFitLayers
 import Credibility.Price.DampedTable
 import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost

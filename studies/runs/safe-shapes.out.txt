@@ -1,0 +1,24 @@
+the condition of Finding 136 (b) disagrees with the sign of the excess in 0 of 15000 cases
+rule | target, reference: worst relative excess
+  1 one cohort, independent, k^/k >= 3/4 | average with the working weights                            -8.0e-10  never worse here
+  2 one cohort, correlated noise, k^/k in [0.75, 1], average's weights all >= 0 | that average          6.3e-06  CAN BE WORSE
+  2 one cohort, correlated noise, k^/k in [0.75, 1], average's weights some < 0 | that average          9.3e-03  CAN BE WORSE
+  2 one cohort, correlated noise, k^/k in [1, 2], average's weights all >= 0 | that average             9.1e-05  CAN BE WORSE
+  2 one cohort, correlated noise, k^/k in [1, 2], average's weights some < 0 | that average             5.4e-02  CAN BE WORSE
+  3 groups, true/working in {1, 2} each | any combination, tariff                                       5.2e-05  CAN BE WORSE
+  3 groups, true/working in {1, 2} each | one cohort, tariff                                           -9.7e-09  never worse here
+  3 groups, true/working in {1, 2} each | total, weights >= 0, tariff                                  -3.2e-08  never worse here
+  4 groups, the same, average estimated | any combination, true GLS average                             2.7e-02  CAN BE WORSE
+  4 groups, the same, average estimated | any combination, volume-weighted average                      1.4e-04  CAN BE WORSE
+  4 groups, the same, average estimated | one cohort, true GLS average                                  8.0e-03  CAN BE WORSE
+  4 groups, the same, average estimated | one cohort, volume-weighted average                           1.2e-04  CAN BE WORSE
+  4 groups, the same, average estimated | total, weights >= 0, true GLS average                         2.7e-02  CAN BE WORSE
+  4 groups, the same, average estimated | total, weights >= 0, volume-weighted average                  1.3e-04  CAN BE WORSE
+  5 crossed, the same | total, weights >= 0, tariff                                                    -1.4e-05  never worse here
+  5 crossed, true/working in {1, 2} each | one cell, tariff                                            -3.3e-06  never worse here
+one group, one large cohort (noise 1), m small ones; working variances own 1, shared 1; true 2 and 1/2. Summed excess over the tariff:
+  m= 20  noise 99: -2.75  noise 999: -0.89  noise 9999: -0.69
+  m= 40  noise 99: -5.41  noise 999: -0.23  noise 9999:  0.38
+  m= 60  noise 99: -9.37  noise 999:  0.20  noise 9999:  1.42
+  m=100  noise 99: -20.09  noise 999:  0.43  noise 9999:  3.43
+  m=400  noise 99: -146.58  noise 999: -20.88  noise 9999:  15.58
