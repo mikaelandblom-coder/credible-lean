@@ -1,7 +1,5 @@
 # Article 8: status
 
-Order (owner, 2026-12-23): stages 1 and 2, report, then 3 and 4 after the owner's go; article 10 after article 8 and a separate go.
-
 | Stage | State |
 |---|---|
 | 1 Claim, prior art, score | **done 2026-12-23: below the gate**, 15 as it stood, 16 after the one attempt (gate 18 with N ≥ 3) |
@@ -9,8 +7,7 @@ Order (owner, 2026-12-23): stages 1 and 2, report, then 3 and 4 after the owner'
 | 3 Independent checks | not started |
 | 4 Refutation, fixes, rescore | not started |
 
-**Next step:** the owner decides. (a) Recommended: fold into article 10 as its company-size section and retire number 8. (b) Park as it is. (c) Keep it alone, which needs a new result, not more algebra: for example
-the held-out comparison on more lines of business, or a fitted size rule with a guarantee.
+**Decided (owner, 2026-12-23):** fold into article 10 (`next/article10-brief.md`); number 8 is retired when article 10's draft holds the material. No further work here.
 
 ## Score (fresh Opus scorer, read this sheet and the criteria, not the author)
 
