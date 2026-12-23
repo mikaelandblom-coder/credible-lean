@@ -2803,10 +2803,11 @@ squared error (\hb{res:crossed}{91}).
     With two to four groups $\phi\tau^2$ stays noisy whatever the weights, so
     whether to use groups at all matters more: the app decides it on held-out
     years (\hb{res:heldout}{99}). That score is unbiased in every world, but one
-    portfolio's score is noisy: in simulation it picked groups in 38--54\% of
-    draws whatever the shared share. It still had the least regret against the
-    better fixed rule (at most 4 points of the floor, against 7 for always and 10
-    for never), because with eight regions little is at stake either way (\study{77}).
+    portfolio's score is noisy: in simulation it picked groups in 34--54\% of
+    draws whatever the shared share. Its regret against the better fixed rule was
+    at most 5 points of the floor, much as for always using groups (6), while never
+    using them cost up to 10; on average the three differ by 0.2 points, because
+    with eight regions little is at stake either way (\study{77}).
 \end{itemize}
 
 \see{\hbsec{sec:groups}{9}, \hb{res:blup}{29}, \hb{res:phi}{85}, \hb{res:groups}{86}, \hb{res:twostage}{87}, \hb{res:est_groups}{88}, \hb{res:groups_pool}{89}, \hb{res:groupEffect}{90}, \hb{res:crossed}{91}, \hb{res:crossed_balanced}{92}, \hb{res:crossed_missing}{93}, \hb{res:crossed_est}{94}, \hb{res:heldout}{99} · \finding{13}, \finding{42} · \app{Regions: World} ``Group levels'', fit ``BLUP groups'' (\study{69}, \study{77}) · \file{notes/crossed-2x2.md} · \file{studies/literature.md} §3, §10n · not in the thesis.}

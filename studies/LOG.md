@@ -250,7 +250,7 @@ continue the numbering here; the full text and its trust label are below.
 | S80 | `runs/vcw-corr.js` | The corrected Wⱼ (unbiased, Finding 47) fixes Var σ̂ⱼ² and β̂² but worsens corrBS's rates: +4 mean, up to +44 points (T = 3, σⱼ spread 2) |
 | S79 | `runs/volume-noise.js` | Volumes that vary by year: the fits and their ranking stand; the balance rule had silently always balanced (no cross-fitted level), up to +110 points; now prices the exposure-weighted level |
 | S78 | `runs/psd-projection.js` | K̂ on the nearest PSD Σ̂⁺: the error moves ≤ 0.5 points; Σ̂ is PSD whenever volumes share one shape over the years, and fails at T = 3 with J > T otherwise; the gain is that K̂ ≻ 0 is a theorem in every draw |
-| S77 | `runs/group-choice.js` | Groups or none on held-out years: regret 0.9 / max 4.0 though its picks barely follow φ; the stakes are small (−10 to +7 points) |
+| S77 | `runs/group-choice.js` | Groups or none on held-out years: regret 0.9 / max 4.0 (today 1.3 / 4.8, no better than always or θ̂ > 0) though its picks barely follow φ; the stakes are small (−10 to +7 points) |
 | S76 | `runs/balance-rule.js` | Balance iff the plug-in cost on K̂ is negative: regret 0.5 / max 6.9 (never 0.4 / 12.2, always 22.2 / 205.6, held-out 10.3 / 99.2) (rerun 2026-12-23, today's corrBS: 1.4 / 8.4, never 0.3 / 13.2, always 23.4 / 209.4) |
 | S75 | `runs/balance-cost.js` | Cost of balancing = E(T − μ̄)² − E(r̄ − μ̄)², exact per draw; cross-fitted level 1.2–2.2× corrBS's own error with σⱼ spread 2 |
 | S74 | `runs/blup-verdict.js` | The bootstrapped gain-against-price verdict for the BLUP adds nothing; S72's BLUP loss is the balance switch (corrBS itself +22 mean, up to +206 points balanced) |
@@ -1314,6 +1314,11 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     tuning. The stakes of the choice are small at J = 8 (at most 10 points of the floor either way), so a
     sharper rule is not worth chasing; parked. The general statement is the held-out score's unbiasedness
     (`CrossFit.integral_heldOutScore_sub`); its regret here holds only in these worlds.
+    **Updated 2026-12-23** (rerun on today's engine, 2000 draws): weaker. Regret, mean / max (worse in): held-out 1.3 / 4.8
+    (24 of 48), always 1.4 / 5.6 (23), never 1.5 / 10.3 (12), θ̂ > 0 1.4 / 4.3 (30). The held-out rule's lead in the mean is
+    0.1 to 0.2 points (was 0.4 to 0.5) and θ̂ > 0 now has the smaller maximum: no clear winner, except that never using groups can cost
+    10 points. Groups − none: −10.3 to +5.6; held-out picks groups in 34–54 % of draws. Keeping the app's rule is still
+    reasonable, as little is at stake; "lowest worst-case regret" no longer holds.
   *General:* partly: res:heldout.
 
 - S78. *[numerical]* **The nearest PSD `Σ̂⁺` costs nothing and makes `K̂ ≻ 0` a theorem** (G2a, `studies/PLAN.md` §5
