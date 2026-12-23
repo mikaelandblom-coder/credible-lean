@@ -132,7 +132,9 @@ function predict(world, fits) {
   return { out, Es, C };
 }
 
-const ENG = { bs: (d) => E.fitBS(d), vc: (d) => E.fitVC(d, { pooled: true }), blup: (d) => E.fitBLUP(d, { pooled: true }) };
+// tau: 'thesis' (2026-12-23): the formula above is eq. (39)'s τ̂², the engine's default until S167 made it one-step MINQUE; without naming
+// it the check below failed from then on.
+const ENG = { bs: (d) => E.fitBS(d), vc: (d) => E.fitVC(d, { pooled: true, tau: 'thesis' }), blup: (d) => E.fitBLUP(d, { pooled: true, tau: 'thesis' }) };
 const KEY = { bs: 'bs', vc: 'vc', blup: 'blup' };
 module.exports = { design, stats, weights, predict };
 if (require.main !== module) return;

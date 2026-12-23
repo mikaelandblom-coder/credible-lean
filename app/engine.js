@@ -412,6 +412,45 @@
     return { n, Teff: sum(n) / n.length, ragged: n.some((x) => x !== T) };
   }
 
+  /**
+   * Short histories, one rule for every fit. A region with a single observed year has a mean but no spread of its own:
+   * its noise variance is the pooled σ̂² (fitVC: ζⱼ = 0; sigmaHat: σ̂²/wⱼ* on the diagonal and 0 for its pairs, whose
+   * eq. (39) denominator is 0 = the Lean estimator's convention), and the regions with Tⱼ ≥ 2 alone estimate the
+   * variances. A region with no observed year cannot enter a fit: the fits refuse it (requireYears), and `onObserved`
+   * (used by fitWith) fits the others and gives it their portfolio level μ̂.
+   */
+  function requireYears(data) {
+    const n = histLen(data).n, empty = n.reduce((a, x, j) => (x < 1 ? a.concat(j + 1) : a), []);
+    if (empty.length) throw new Error(`region ${empty.join(', ')} has no observed year: leave it out of the fit (fitWith does, and gives it the portfolio level)`);
+    if (!n.some((x) => x > 1)) throw new Error('no region has two observed years, so the noise variance cannot be estimated');
+    return n;
+  }
+
+  /** The regions with at least one observed year: their indices and their data (the same object when that is every region). */
+  function observedPart(data) {
+    const n = histLen(data).n, keep = n.map((_, j) => j).filter((j) => n[j] > 0);
+    if (keep.length === n.length) return { keep, data };
+    const part = { w: keep.map((j) => data.w[j]), X: keep.map((j) => data.X[j]) };
+    if (data.grp) part.grp = keep.map((j) => data.grp[j]);
+    return { keep, data: part };
+  }
+
+  /**
+   * fit(data) when some regions have no observed year: the fit of the others, with the left-out regions at its portfolio
+   * level (z = 0, no weight; mean NaN). K and the steps stay those of the fitted regions (`fitted`: their indices).
+   */
+  function onObserved(data, fit) {
+    const part = observedPart(data), J = data.w.length;
+    if (part.data === data) return fit(data);
+    const f = fit(part.data), at = new Map(part.keep.map((j, k) => [j, k]));
+    const mu = f.mu != null ? f.mu + (f.shift || 0) : fitPool(part.data).mu;
+    const full = (a, fill) => (Array.isArray(a) ? Array.from({ length: J }, (_, j) => (at.has(j) ? a[at.get(j)] : fill)) : a);
+    return Object.assign({}, f, {
+      rates: full(f.rates, mu), means: full(f.means, NaN), z: full(f.z, 0), b: full(f.b, 0), c: full(f.c, 0), fitted: part.keep, weights: null,
+      warnings: (f.warnings || []).concat([`${J - part.keep.length} region(s) without an observed year: left out of the fit, rate = the portfolio level`]),
+    });
+  }
+
   /** Estimators that read the full table (gain against price, θ covariance) are not yet defined for unequal histories. */
   function requireFull(data, what) {
     if (histLen(data).ragged) throw new Error(`${what} is not defined for unequal history lengths yet`);
@@ -619,9 +658,10 @@
    * (correlationIndicator). `wNext`: the held-out year's volumes (default nextVolumes).
    */
   function levelShare(data, wNext) {
-    const f = fitVC(data), wn = wNext || nextVolumes(data), W = sum(wn), { s2 } = bestBlendWeights(f.K, f.tau2);
+    // regions without an observed year are left out (observedPart); a cell with no volume next year is not scored, so it has no noise price
+    const { keep, data: seen } = observedPart(data), f = fitVC(seen), next = wNext ? keep.map((j) => wNext[j]) : nextVolumes(seen), wn = next.map((x) => Math.max(x, 0)), W = sum(wn), { s2 } = bestBlendWeights(f.K, f.tau2);
     const M = sum(f.z.map((z, j) => wn[j] / W * blendMSE(f.K, f.tau2, f.b, s2, j, z)));
-    const N = sum(f.sigma2) / W, share = M / (M + N), kappa = correlationIndicator(data, null).ignore;
+    const N = sum(f.sigma2.filter((_, j) => wn[j] > 0)) / W, share = M / (M + N), kappa = correlationIndicator(seen, null).ignore;
     return { M, N, share, kappa, cap: Number.isFinite(kappa) ? (1 - 1 / kappa) * share : share };
   }
 
@@ -728,7 +768,7 @@
    * FINDINGS.md: σ̂² averages the J cohort estimates).
    */
   function fitBS(data) {
-    const J = data.X.length, n = histLen(data).n;
+    const J = data.X.length, n = requireYears(data);
     const { wt, m } = cohortMeans(data);
     // unobserved cells have w = 0, so they add nothing; σ̂² pools the regions by degrees of freedom Tⱼ − 1 (= the plain mean of σ̂ⱼ² for equal histories)
     const df = sum(n) - J;
@@ -776,8 +816,9 @@
    * Sᵢⱼ = Σₜ √(wᵢₜwⱼₜ). On the diagonal this is σ̂ⱼ²/wⱼ* (eq. (41)).
    */
   function sigmaHat(data) {
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), N = pairCounts(data, wt);
+    const nj = requireYears(data), J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), N = pairCounts(data, wt);
     const S = [], Sig = [];
+    let q0 = 0;   // the pooled residual sum of squares, for regions with one observed year
     for (let i = 0; i < J; i++) {
       S.push([]); Sig.push([]);
       for (let j = 0; j < J; j++) {
@@ -786,10 +827,13 @@
           const r = Math.sqrt(data.w[i][t] * data.w[j][t]);
           s += r; q += r * (data.X[i][t] - m[i]) * (data.X[j][t] - m[j]);
         }
-        // no common year (s = 0): nothing is known about the pair's covariance, the entry is 0 (as in the Lean estimator, den = 0)
-        S[i].push(s); Sig[i].push(s > 0 ? q / (s + N[i][j] * wt[i] * wt[j] / s) : 0);
+        if (i === j && nj[j] > 1) q0 += q;
+        // no common year (s = 0) or a region with one year (its residual is 0): nothing is known about the pair's covariance, the entry is 0 (as in the Lean estimator, den = 0)
+        S[i].push(s); Sig[i].push(s > 0 && nj[i] > 1 && nj[j] > 1 ? q / (s + N[i][j] * wt[i] * wt[j] / s) : 0);
       }
     }
+    const df = sum(nj) - J;
+    for (let j = 0; j < J; j++) if (nj[j] < 2) Sig[j][j] = q0 / df / wt[j];
     return { wt, m, S, Sig };
   }
 
@@ -1167,7 +1211,7 @@
       const sub = { w: data.w.map((row) => row.filter((_, t) => t !== s)), X: data.X.map((row) => row.filter((_, t) => t !== s)) };
       if (data.grp) sub.grp = data.grp;
       let rates;
-      try { rates = fitFn(sub).rates; } catch (e) { const m = cohortMeans(sub).m; rates = m.map(() => sum(m) / J); }
+      try { rates = onObserved(sub, fitFn).rates; } catch (e) { const m = cohortMeans(observedPart(sub).data).m; rates = data.w.map(() => sum(m) / m.length); }
       for (let j = 0; j < J; j++) { num += data.w[j][s] * (rates[j] - data.X[j][s]) ** 2; den += data.w[j][s]; }
     }
     return num / den;
@@ -1649,7 +1693,7 @@
    * K̂ = Σ̂ + τ̂²I ≻ 0 by Model.K_posDef (the ρ-table 1 / ρ̂ is PSD for ρ̂ ∈ [0, 1)).
    */
   function vcEstimate(data, opts) {
-    const J = data.X.length, T = data.X[0].length, { wt, m } = cohortMeans(data), nj = histLen(data).n, N = pairCounts(data, wt);
+    const J = data.X.length, T = data.X[0].length, nj = requireYears(data), { wt, m } = cohortMeans(data), N = pairCounts(data, wt);
     const S = [], Q = [];
     for (let i = 0; i < J; i++) {
       S.push([]); Q.push([]);
@@ -1659,12 +1703,15 @@
         S[i].push(s); Q[i].push(q);
       }
     }
-    const own = Q.map((row, j) => row[j] / (nj[j] - 1));   // Tⱼ − 1: each region's own history
+    // one observed year: no own variance (NaN), ζⱼ = 0 below, so σ̃ⱼ² = σ̂²; `var2` the regions that do have one
+    const own = Q.map((row, j) => (nj[j] > 1 ? row[j] / (nj[j] - 1) : NaN));   // Tⱼ − 1: each region's own history
+    const var2 = own.map((_, j) => j).filter((j) => nj[j] > 1), J2 = var2.length, of2 = (a) => (J2 === J ? a : var2.map((j) => a[j]));
     // opts.vcW: 'kappa' (default, the volume-aware Wⱼ below) or 'own' (Wⱼ from the region's own yearly terms,
     // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds, S89; ζⱼ = 1 for a loss-free region).
     const ownW = !!(opts && (opts.vcW === 'own' || opts.corrW || opts.pooled));   // pooled: ζⱼ = 0, the plain mean as before
     const W = own.map((sj, j) => {
       const k = nj[j], u = [];
+      if (k < 2) return NaN;
       for (let t = 0; t < T; t++) if (data.w[j][t] > 0) u.push(data.w[j][t] * (data.X[j][t] - m[j]) ** 2 * k / (k - 1));
       const raw = sum(u.map((x) => (x - sj) ** 2)) / (k * (k - 1));
       // opts.corrW: the corrected Wⱼ, unbiased (Finding 47); off by default: it worsens the rates (S80).
@@ -1678,8 +1725,8 @@
     const P = opts && opts.perturb;
     if (P && P.own) { own[P.own[0]] *= P.own[1]; W[P.own[0]] *= P.own[1] ** 2; }
     // the pooled σ̂²: regions weighted by their degrees of freedom Tⱼ − 1, as BS (the plain mean for equal histories)
-    let pooled = sum(own.map((x, j) => (nj[j] - 1) * x)) / (sum(nj) - J), betweenRaw, kappa = null;
-    if (ownW) betweenRaw = sum(own.map((x) => (x - pooled) ** 2)) / (J - 1) - sum(W) / J;
+    let pooled = sum(own.map((x, j) => (nj[j] > 1 ? (nj[j] - 1) * x : 0))) / (sum(nj) - J), betweenRaw, kappa = null;
+    if (ownW) betweenRaw = J2 > 1 ? sum(of2(own).map((x) => (x - pooled) ** 2)) / (J2 - 1) - sum(of2(W)) / J2 : 0;
     else {
       // Default (S89, S91 follow-up): Wⱼ = Aⱼ(σ̄⁴ + β²) + Cⱼκ̄, the exact noise of σ̂ⱼ² for cells with
       // Var = σⱼ²/w and fourth cumulant κⱼ/w³ (VcKappa.variance_sigHat_kappa), Aⱼ, Cⱼ from the volumes alone;
@@ -1691,7 +1738,7 @@
       for (let it = 0; it < 50; it++) {
         const pi = Wv.map((x) => 1 / Math.max(b + x, 1e-300));
         let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
-        for (let j = 0; j < J; j++) {
+        for (const j of var2) {
           const w2 = pi[j] * pi[j], d = (own[j] - c) ** 2 - AC[j].A * c * c, x1 = 1 + AC[j].A, x2 = AC[j].C;
           s11 += w2 * x1 * x1; s12 += w2 * x1 * x2; s22 += w2 * x2 * x2; t1 += w2 * x1 * d; t2 += w2 * x2 * d;
         }
@@ -1709,14 +1756,14 @@
     }
     const between = Math.max(0, betweenRaw);
     // opts.pooled: one noise variance for all regions (ζⱼ = 0), the Finding 35 remedy.
-    const zeta = W.map((Wj) => (between > 0 && !(opts && opts.pooled) ? between / (between + Wj) : 0));
-    const s2raw = own.map((x, j) => zeta[j] * x + (1 - zeta[j]) * pooled);
+    const zeta = W.map((Wj, j) => (nj[j] > 1 && between > 0 && !(opts && opts.pooled) ? between / (between + Wj) : 0));
+    const s2raw = own.map((x, j) => (nj[j] > 1 ? zeta[j] * x + (1 - zeta[j]) * pooled : pooled));
     // opts.sigLevel (G1c, Finding 48, S81: not a default): rescale the σ̃ⱼ² to the σ̂ⱼ²'s average (VcW.sum_shrink_le_iff: it is low).
     const lev = opts && opts.sigLevel ? pooled / (sum(s2raw) / J) : 1;
     const s2 = s2raw.map((x) => x * lev);
     const sd = s2.map(Math.sqrt);
     // opts.rhoOwn (G1c, Finding 48, S81: not a default): ρ̂'s denominator from the own σ̂ⱼ instead of the σ̃ⱼ.
-    const sdr = opts && opts.rhoOwn ? own.map(Math.sqrt) : sd;
+    const sdr = opts && opts.rhoOwn ? own.map((x, j) => (nj[j] > 1 ? Math.sqrt(x) : sd[j])) : sd;
     let qn = 0, qa = 0;
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { qn += Q[i][j]; qa += sdr[i] * sdr[j] * (N[i][j] + S[i][j] ** 2 / (wt[i] * wt[j])); }
     if (P && P.q) qn += P.q * qa;
@@ -1764,6 +1811,14 @@
     return { A, C };
   }
 
+  /** vcEstimate for a refit without some years: a region left with no observed year is out of it and gets the pooled σ̂². */
+  function vcEstimateLess(data, opts) {
+    const part = observedPart(data), p = vcEstimate(part.data, opts);
+    if (part.data === data) return p;
+    const fill = (a) => { const r = data.w.map(() => p.pooled); part.keep.forEach((j, k) => { r[j] = a[k]; }); return r; };
+    return Object.assign({}, p, { s2: fill(p.s2), s2d: fill(p.s2d) });
+  }
+
   /** K̂, the GLS blend and its known-parameter MSE g₁₂ⱼ for parameters p, on the design (wt, S) and means m. */
   function vcBlend(p, wt, S, m) {
     const J = m.length, sd = p.s2.map(Math.sqrt);
@@ -1776,7 +1831,8 @@
   }
 
   /** Spearman rank correlation of the region variances σ̂ⱼ² with the region means (average ranks for ties). */
-  function levelNoiseLink(own, m) {
+  function levelNoiseLink(ownAll, mAll) {
+    const has = ownAll.map((x) => !Number.isNaN(x)), own = ownAll.filter((_, j) => has[j]), m = mAll.filter((_, j) => has[j]);   // regions with one year have no σ̂ⱼ²
     const J = m.length;
     if (J < 8 || own.some((x) => !Number.isFinite(x))) return null;
     const rank = (a) => { const o = a.map((v, i) => [v, i]).sort((x, y) => x[0] - y[0]), r = []; for (let i = 0, k; i < o.length; i = k + 1) { k = i; while (k + 1 < o.length && o[k + 1][0] === o[i][0]) k++; for (let q = i; q <= k; q++) r[o[q][1]] = (i + k) / 2; } return r; };
@@ -1950,7 +2006,8 @@
       let level = 0; const cbar = new Array(J).fill(0), cs = [];
       for (let s = 0; s < T; s++) {
         const sub = { w: data.w.map((row) => row.filter((_, t) => t !== s)), X: data.X.map((row) => row.filter((_, t) => t !== s)) };
-        const p = vcEstimate(sub, { pooled: true }), sd = p.s2.map(Math.sqrt);
+        if (!histLen(sub).n.some((x) => x > 1)) { cfCache.set(data, null); return null; }   // no variance without year s
+        const p = vcEstimateLess(sub, { pooled: true }), sd = p.s2.map(Math.sqrt);
         const K = S.map((row, i) => row.map((x, j) => (i === j ? p.s2[i] / wt[i] + p.t2 : p.rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
         const c = new Array(J).fill(0);
         for (let j = 0; j < J; j++) blupWeight(K, p.t2, j).forEach((x, i) => { c[i] += wt[j] / wall * x; });
@@ -2092,8 +2149,7 @@
    */
   const needsBal = (id, opts) => !!(opts && opts.balance) && !MODELS[id].balanced;
   function fitWith(id, data, opts) {
-    const f = MODELS[id].fit(data);
-    return needsBal(id, opts) ? applyBal(f, data, opts) : f;
+    return onObserved(data, (d) => { const f = MODELS[id].fit(d); return needsBal(id, opts) ? applyBal(f, d, opts) : f; });
   }
 
   /**
@@ -2109,7 +2165,7 @@
     const gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
     for (let t = 0; t < T; t++) {
       const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-      const o = vcBlend(vcEstimate(d, opts), wt, S, m);
+      const o = vcBlend(vcEstimateLess(d, opts), wt, S, m);
       for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
     }
     const c = (T - 1) / T;
@@ -2131,7 +2187,7 @@
     const full = on(p), gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
     for (let t = 0; t < T; t++) {
       const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-      const o = on(vcEstimate(d));
+      const o = on(vcEstimateLess(d));
       for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
     }
     const c = (T - 1) / T;
@@ -3105,6 +3161,6 @@
     maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
-    histLen, pairCounts, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
+    histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
   };
 });

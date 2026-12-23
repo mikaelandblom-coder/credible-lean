@@ -306,3 +306,53 @@ test('BLUP as three means: regions that share one observed window (late start fo
     close(tn.ratio, tn.equi, 1e-9, 'total noise: equality');
   }
 });
+
+/** A drawn table with one more region that has `n` observed years (the last ones); n = 0: none. */
+function withShortRegion(seed, n, params) {
+  const world = E.makeWorld(Object.assign({ J: 6, T: 6, rho: 0.4, noiseSpread: 1 }, params || {})), { data } = E.draw(world, E.rng(seed)), T = 6;
+  const cut = (row) => row.map((x, t) => (t >= T - n ? x : 0));
+  return { rest: { w: data.w.slice(1), X: data.X.slice(1) }, data: { w: [cut(data.w[0]), ...data.w.slice(1)], X: [cut(data.X[0]), ...data.X.slice(1)] } };
+}
+
+test('A region with one observed year: every fit finite, its variance is the pooled one, and it adds nothing to σ̂², β², κ̄, ρ̂', () => {
+  for (let seed = 1; seed <= 20; seed++) {
+    const { rest, data } = withShortRegion(seed, 1);
+    for (const id of Object.keys(E.MODELS)) if (E.MODELS[id].ready && id !== 'vcGP') {
+      for (const balance of [false, 'auto']) {
+        const f = E.fitWith(id, data, { balance });
+        assert.ok(f.rates.every(Number.isFinite), `${id} (balance ${balance}): rates ${f.rates}`);
+      }
+    }
+    for (const opts of [{}, { vcW: 'own' }, { corrW: true }, { pooled: true }, { rhoOwn: true }, { tau: 'thesis' }]) {
+      const a = E.vcEstimate(data, opts), b = E.vcEstimate(rest, opts);
+      assert.ok(Number.isNaN(a.own[0]) && a.zeta[0] === 0);
+      close(a.s2[0], a.pooled, 1e-12, 'σ̃² of the one-year region = σ̂²');
+      close(a.pooled, b.pooled, 1e-12, 'σ̂²'); close(a.between, b.between, 1e-9, 'β²'); close(a.rhoRaw, b.rhoRaw, 1e-9, 'ρ̂');
+      if (b.kappa != null) close(a.kappa, b.kappa, 1e-9, 'κ̄');
+    }
+    const Sh = E.sigmaHat(data);
+    close(Sh.Sig[0][0] * Sh.wt[0], E.fitBS(data).sigma2, 1e-12, 'thesis table: σ̂²/w on the diagonal');
+    assert.ok(Sh.Sig[0].slice(1).every((x) => x === 0), 'no covariance estimate for its pairs');
+    assert.ok(E.jackknifeMSEP(data).msep.every(Number.isFinite) && E.jackknifeMSEPBlup(data).msep.every(Number.isFinite), 'jackknife');
+    assert.ok(Number.isFinite(E.loyoLoss(data, E.fitVC)), 'leave one year out');
+  }
+});
+
+test('A region with no observed year: the fits refuse it, fitWith fits the others and gives it their portfolio level', () => {
+  const { rest, data } = withShortRegion(4, 0);
+  for (const f of [E.fitBS, E.fitVC, E.fitBLUP, E.fitCorr]) assert.throws(() => f(data), /region 1 has no observed year/);
+  for (const id of ['bs', 'vc', 'blup', 'corr', 'own', 'pool']) for (const balance of [false, true, 'auto']) {
+    const f = E.fitWith(id, data, { balance }), g = E.fitWith(id, rest, { balance });
+    f.rates.slice(1).forEach((x, j) => assert.equal(x, g.rates[j], `${id}: the other regions as without it`));
+    if (id !== 'own') close(f.rates[0], g.mu + (g.shift || 0), 1e-12, `${id}: portfolio level`); else close(f.rates[0], E.fitPool(rest).mu, 1e-12, 'own: the pooled mean');
+  }
+  assert.throws(() => E.fitVC({ w: [[1], [2], [1]], X: [[1], [2], [3]] }), /two observed years/);
+  assert.throws(() => E.fitBS({ w: [[1], [2], [1]], X: [[1], [2], [3]] }), /two observed years/);
+});
+
+test('Held-out comparison on unequal histories: early origins with short or empty regions give finite scores', () => {
+  const H = require('./holdout.js'), world = E.makeWorld({ J: 8, T: 10, minT: 3 }), { data } = E.draw(world, E.rng(12));
+  const c = H.compare(H.ADAPTERS.regions, data, 'vc', 'bs');
+  assert.equal(c.origins.length, 7);
+  assert.ok(c.la.concat(c.lb).every(Number.isFinite), `losses ${c.la} | ${c.lb}`);
+});
