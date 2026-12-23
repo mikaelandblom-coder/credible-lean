@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-534 papers: 117 full text, 298 abstract only, 91 not read, 28 not stated; 120 in references.tex.
+534 papers: 117 full text, 298 abstract only, 91 not read, 28 not stated; 121 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -372,7 +372,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Norberg | 1980 | Empirical Bayes credibility | §10ct | abstract only | no |
 | Ohlsson & Johansson | 2003 |  | §10cu | full text | no |
-| Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | no |
+| Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | yes |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10cu, §10bf | abstract only | yes |
 | Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al, §10cu | not read | yes |
 | Ohlsson & Johansson | 2010 | Non-Life Insurance Pricing with Generalized Linear Models | §10ag | not read | no |

@@ -11,6 +11,10 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-23
+- §8 "A multiplicative tariff as a change of units": correlated noise carries over to the ratios with a smaller correlation between entities (Finding 140, corrects the earlier sentence).
+- Same section, new: a tariff fitted on the same data: why the level variance comes out too low and how to correct it, the Poisson loop as one negative binomial GLM (Findings 138, 139), what one pass costs (S214), a step-by-step recipe, and what is open.
+
 ## 2026-12-22
 - §5 "The error of a fitted model": for normal data "estimating can only cost" holds for the best rule on all the data the fit reads; for a rule on cohort means it also needs proportional volumes for correlated cohorts (Finding 126).
 - One sentence or two each: cohort means priced for one target only need not pass the test (Finding 120); the split of the error into factor and year-weight prices with the CAS evidence (Finding 121); the `w p` discount for young years assumes no year effect (Finding 123).

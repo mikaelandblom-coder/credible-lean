@@ -861,9 +861,77 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \end{result}
 \use Run the whole core on actual-to-expected ratios with volumes $w m^{2-p}$ ($p = 1$: expected claims; $p = 2$: exposure); the rate is $m$ times the credibility ratio (Ohlsson and Johansson 2006).
 \begin{caveat}
-  $m$ is known; fitted on the same data it absorbs part of each entity's level (Ohlsson 2008), and a wrong $p$ misweights the cells.
+  $m$ is known here; for a tariff fitted on the same data see below. A wrong $p$ misweights the cells.
   Reset a shrunk tariff's level in $w m^{2-p}$, not in total losses: $\hat p = 1.74$ gave ratio 0.963 (S148).
 \end{caveat}
+
+\begin{result}[Correlated noise on the ratios]\label{res:ratioCorr}
+  Two cells with known tariff values $m, m'$, levels $U, U' \ge 0$ with any joint law, $\Var(X\mid U) = \phi(mU)^p/w$ and noise correlation $\rho$ given the levels:
+  \[
+    \cov\!\Big(\frac{X}{m}, \frac{X'}{m'}\Big) = \cov(U, U') + \rho\,\phi\,\frac{\mathbb E(UU')^{p/2}}{\sqrt{\tilde w\tilde w'}}, \qquad
+    \mathbb E(UU')^{p/2} \le \sqrt{\mathbb E U^p\,\mathbb E U'^p}.
+  \]
+  \lean{Credibility.RatioUnits.covariance_ratio_powerVariance}
+  \lean{Credibility.RatioUnits.sq_integral_rpow_mul_le}
+\end{result}
+\use Fit $\hat\rho$ on the ratios. Between two entities it is smaller than $\rho$ (independent levels with mean one and $p = 2$: $\rho/(1+\tau^2)$); within one entity it is $\rho$.
+
+\begin{result}[$\tau^2$ after a tariff fitted on the same data]\label{res:tariffTau2}
+  Entity means with volumes $w_i$, means $X\beta$ ($q$ parameters, full rank), covariance $\tau^2 I + \sigma^2\operatorname{diag}(1/w_i)$; $\beta$ fitted by least squares in $w$, leverages $h_i$, residual sum of squares $SS$, any unbiased $\hat\sigma^2$, $q < n$:
+  \[
+    \widehat{\tau^2} = \frac{SS - (n - q)\hat\sigma^2}{\sum_i w_i(1 - h_i)}, \qquad \mathbb E\,\widehat{\tau^2} = \tau^2 .
+  \]
+  Bühlmann--Straub's $\widehat{\tau^2}$ on the same residuals has, with $W = \sum w_i$ and a constant in the tariff,
+  \[
+    \text{bias} = -\,\frac{\tau^2\big(\sum w_ih_i - \sum w_i^2/W\big) + (q-1)\sigma^2}{W - \sum w_i^2/W} \le 0;
+    \qquad w_i = v:\ \ \mathbb E\,\widehat{\tau^2}_{BS} = \frac{\tau^2(n-q) - (\sigma^2/v)(q-1)}{n-1}.
+  \]
+  \lean{Credibility.TariffTau2.integral_tau2Lev}
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid}
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid_equal}
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid_le}
+\end{result}
+\use After fitting a tariff, use the leverage-corrected $\widehat{\tau^2}$; with few entities per tariff cell the uncorrected one is far too low.
+\begin{caveat}
+  Without a constant the bias can be positive. Log-link ratios divide by the fitted level, so there the correction is only approximate (S214); with one or two entities per cell it is noisy.
+\end{caveat}
+
+\begin{result}[The loop between a Poisson GLM and credibility]\label{res:tariffLoop}
+  Log-link tariff $m = \exp(X\beta)$, rates $y_i$, volumes $w_i$, $\kappa = \sigma^2/\tau^2 > 0$ held fixed, $z_i = w_im_i/(w_im_i + \kappa)$. The loop ``GLM with offset $\log U$, then $U_i = z_iy_i/m_i + 1 - z_i$'' has a fixed point at $\beta$ iff $\beta$ solves the GLM without offset in the weights $w_i(1 - z_i)$; iff in every tariff class
+  \[
+    \sum_i z_i\Big(\frac{y_i}{m_i} - 1\Big)x_i = 0 .
+  \]
+  With $y \ge 0$ and $X$ of full rank there is at most one. The fixed points are the maximizers of the concave
+  \[
+    \sum_i \Big(w_iy_i\,x_i^\top\beta - (w_iy_i + \kappa)\log(w_im_i + \kappa)\Big),
+  \]
+  the negative binomial log-likelihood with shape $\kappa$ for the counts $w_iy_i$. One exists iff no $d \ne 0$ has $Xd \le 0$ with $y_i = 0$ wherever $(Xd)_i < 0$ (one parameter per class: every class has a claim).
+  \lean{Credibility.TariffLoop.loopFixed_iff_weights}
+  \lean{Credibility.TariffLoop.loopFixed_iff_cred}
+  \lean{Credibility.TariffLoop.loopFixed_unique}
+  \lean{Credibility.TariffLoop.loopFixed_iff_isMax}
+  \lean{Credibility.TariffLoop.exists_loopFixed_iff}
+\end{result}
+\use For claim counts with $\kappa$ given, do not loop: fit one negative binomial GLM with shape $\kappa$, then credibility once.
+\begin{caveat}
+  Not covered: convergence of the loop, $\kappa$ re-estimated in each round, and $p \ne 1$.
+\end{caveat}
+
+\subsection*{Credibility on a GLM tariff, step by step}\label{sec:glmRecipe}
+Inputs: per entity $i$ and period, the key ratio $X$, its volume $w$, its tariff covariates, and the power $p$.
+\begin{enumerate}
+  \item Fit the log-link tariff in volume weights: $m_i$.
+  \item Form the ratios $R = X/m$ with volumes $\tilde w = w\,m^{2-p}$ (Result~\ref{res:ratioUnits}, proved for a known tariff). Estimate $\hat\sigma^2$ from the spread of an entity's periods (Result~\ref{res:bs_tau}).
+  \item With $\tilde W_i = \sum_t \tilde w_{it}$, $\bar R_i$ the weighted mean and $h_i$ the tariff's leverages:
+  \[
+    \widehat{\tau^2} = \Big(\frac{\sum_i \tilde W_i(\bar R_i - 1)^2 - (n - q)\hat\sigma^2}{\sum_i \tilde W_i(1 - h_i)}\Big)^{\!+}
+  \]
+  (Result~\ref{res:tariffTau2}: exact for additive residuals; for log-link ratios checked by simulation only).
+  \item $z_i = \tilde W_i/(\tilde W_i + \hat\sigma^2/\widehat{\tau^2})$, and $z_i = 0$ if $\widehat{\tau^2} = 0$.
+  \item If volumes are uneven, refit the tariff with weights $w(1 - z)$ and repeat step 4, keeping $\hat\sigma^2/\widehat{\tau^2}$. For $p = 1$ the limit solves the loop's equations (Result~\ref{res:tariffLoop}), and one negative binomial GLM gives it directly; for $p \ne 1$ this is simulation only.
+  \item Price $m_i\,\big(z_i\bar R_i + (1 - z_i)\big)$. If $p \ne 1$ and you iterate, take the level from the credibility collective $\sum z_i\bar R_i/\sum z_i$ on the ratios, not from an offset GLM.
+\end{enumerate}
+What to watch, all from simulation (S214; one or two rating factors, no year effects, no correlation): the loop with offsets can take hundreds of rounds when volumes are very uneven, and stopping early misprices; with $\tau^2$ re-estimated, a cell where one entity holds almost all the volume can settle on a degenerate level; with one or two entities per cell and low $z$ the corrected $\widehat{\tau^2}$ can do worse than none, and so can the refit.
 
 \begin{result}[A common loading in the range of the design]\label{res:blupRankOne}
   Let $K$ be positive definite, $X$ of full column rank, $u = X\gamma$ and $c \ge 0$. With the
@@ -3614,6 +3682,13 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.sumMse_contrastFit_le}
   \lean{Credibility.Core.sumMse_damped_indep_le_of_half}
   \lean{Credibility.Core.lt_sumMse_damped_equicorr}
+  \item[{138. A tariff fitted on the same data makes $\widehat{\tau^2}$ too low, by an exact amount.}] Needs a constant in the tariff; the leverage correction is unbiased for least-squares residuals (Result~\ref{res:tariffTau2}). Log-link ratios: only approximately.
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid}
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid_noConst}
+  \item[{139. The loop between a Poisson GLM and credibility solves one negative binomial GLM.}] At fixed $\kappa$ (Result~\ref{res:tariffLoop}).
+  \lean{Credibility.TariffLoop.loopFixed_iff_isMax}
+  \item[{140. Correlated noise carries over to the ratios, but weaker between entities.}] By the factor $\mathbb E(UU')^{p/2}/\mathbb E U^p$ for levels of one law (Result~\ref{res:ratioCorr}).
+  \lean{Credibility.RatioUnits.covariance_ratio_powerVariance}
 \end{description}
 
 \end{document}
