@@ -278,7 +278,7 @@ tr.hl td { background: var(--grid); }
       <div><label for="m-fit">Fitted model</label><select id="m-fit"></select></div>
       <div><label for="m-ref">Reference</label><select id="m-ref"></select></div>
     </div>
-    <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case. <b>Watch out:</b> it loses mainly with equal volumes and a wide spread of region variances.</p>
+    <p class="sub note"><b>Use it:</b> the plug-in <b>BLUP</b> is the recommended fit: no fit wins in every world, but the BLUP wins with unequal volumes, the usual case. <b>Watch out:</b> with nearly equal volumes and a very wide spread of region variances it loses to “corr”, the full damped fit, unless ρ is high.</p>
     <p class="sub note" id="fit-ragged-note" hidden><b>Unequal histories:</b> the θ and taper rules use the average history in place of T (approximate).</p>
     <details class="more"><summary>More on the fits</summary>
       <p><b>BLUP</b> (recommended): corrBS’s <i>K̂</i> in the best linear unbiased predictor, which uses every other region individually, not only through the portfolio mean.</p>

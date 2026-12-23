@@ -554,7 +554,7 @@ blend floor. Two plug-in BLUPs: on corrBS's `K̂` (app fit "BLUP"), and on the t
     106 → 83; J = 20, 2 countries with σⱼ spread: 119 → 101). Under misspecification its gain
     is −1 to 18 points: it does not turn into a real loss. It costs nothing at ρ = 0 (PLAN 3c). So
     it is a safe upgrade of the blend on the same `K̂`. (Rerun 2026-12-23, today's defaults: never worse in the 18 worlds, up to 20 points better, 102 → 82.)
-  *General:* refuted in general: the price has no sign (Finding 45), and the BLUP loses with a spread of noise levels (S72). (With today's corrBS by at most 0.5 points.)
+  *General:* refuted in general: the price has no sign (Finding 45), and the BLUP loses with a spread of noise levels (S72; with today's corrBS by at most 0.5 points).
 - S31. *[exact]* **The blend form is expensive with country structure.** With true parameters the
     best blend is 6–18% above the BLUP in MSE with heterogeneous loadings or two factors, but 22–36% (J = 8) and
     61–73% (J = 20) with countries. The blend reaches the other regions only through one μ̂, so it
@@ -738,7 +738,7 @@ common) × ρ ∈ {0.3, 0.6, 0.9} × J ∈ {8, 20} × T ∈ {5, 10} × regime, 4
 - S46. *[numerical]* **The taper signal is safe: it seldom tapers when ρ is common.** With one common ρ it tapers in 0–2% of draws, so auto
     equals BLUP on corrBS's `K̂` (whose lead there is 5–38 points). Over all 48 worlds auto is never
     more than 4 points worse than BLUP on corrBS (J = 8, T = 5: 134 against 130, ±3).
-    **Updated 2026-12-23** (rerun on today's engine): still no taper with a common ρ; the choice is at most 6 points worse than the BLUP there, not 4 (J = 8, T = 5, app volume: 129 against 123).
+    **Updated 2026-12-23** (rerun on today's engine): still no taper with a common ρ; over all 48 worlds the choice is at most 6 points worse than the BLUP, not 4 (ordered cohorts, ρ = 0.6, J = 8, T = 5, app volume: 129 against 123).
   *General:* open.
 - S47. *[numerical]* **The taper signal is timid where the taper matters.** In the ordered worlds with ρ = 0.9 it
     tapers in only 13–61% of draws. The taper gains 7–29 points there with J = 20, and auto keeps 0–70% of
@@ -1216,7 +1216,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     thesis fit 117.6 / 122.4 / 151.9. REML stays the default. Saved as `crossed-fit-today.out.txt` (1000 draws, engine of its manifest row).
   *General:* partly: res:crossed_est; REML's ranking is open.
 - S72. *[numerical]* **Balanced, no recommended fit wins everywhere: the BLUP gains with equal σⱼ and high ρ,
-    loses with a wide σⱼ spread, and g/p's variance verdict adds nothing.** S52's and S57's grids merged (regime
+    loses with a wide σⱼ spread (no longer: by at most 0.5 points with today's corrBS, 2026-12-23), and g/p's variance verdict adds nothing.** S52's and S57's grids merged (regime
     app / thesis with σⱼ spread 0, 1, 2, thesisShape; ρ ∈ {0, 0.3, 0.6, 0.9}; T ∈ {5, 10}; J = 8; gamma noise;
     56 worlds, 600 draws), scored as the app prices: balance switch on (cross-fitted level). Fits: corrBS, corrBS
     g/p, the BLUP on corrBS's `K̂`, "BLUP g/p" (BLUP on the `K̂` g/p picks), and "held-out" (BLUP or corrBS by
@@ -1294,7 +1294,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     the upside kept; a pricing actuary who must not under-price cannot get that from MSE alone (the bias is
     small in MSE but not in premium). Owner decision: app default, and whether to show the bias next to it.
     **Updated 2026-12-23** (rerun on today's engine): plug-in rule 1.4 mean / 8.4 max (worse in 14), never 0.3 / 13.2 (1), held-out 10.1 / 82.9, always 23.4 / 209.4. The rule keeps a better worst case;
-    on average never balancing is 1 point better (no paired error between the two printed). It now balances in 5–22 % of draws with the thesis's shape (was 0 %).
+    on average never balancing is 1 point better (no paired error between the two printed). It now balances in 5–22 % of draws with the thesis's shape (was 0 %). The largest kept under-pricing is −213 bp (was −190).
   *General:* partly: res:balanceCost; the rule's regret is numerical.
 
 ### Groups or none (2026-11-27, `studies/runs/group-choice.js`; paper, open directions)
@@ -2787,9 +2787,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Poisson deviance, raw data, absolute rates, 5 years before** (10 years): BS 99.3 (99.0), one-ρ fit corrBS **278 ± 49** (127 ± 17), corrBS with one pooled `σ̂²` 151 ± 30 (107 ± 13), its BLUP 814 (723); **shock const/pool 100.0 ± 0.6 (98.9 ± 0.8)**, const/cty 168 ± 40 (128 ± 17), level/pool 152 ± 18 (126 ± 17), level/cty 518 ± 92 (274 ± 74); shock BLUP const/cty 170 (129), level/cty 646 (405). Relativities (rates rescaled to the held-out year's state total): shock const/pool 99.5 ± 1.4 (98.4 ± 2.2) against BS 98.2 (97.7); corrBS 315 (110). Squared error, raw absolute: shock const/pool 99.4 ± 0.5 (98.4 ± 0.5), BS 98.9 (98.7); the per-county shock fit is 100.1 ± 3.5 with 5 years but 200 ± 97 with 10, the BLUPs 108–120. With the state index divided out (adj) every fit is within 1.5 of BS on squared error and the shock fits with per-county `s_j²` lose 8–14 points of deviance with 5 years (const/pool 100.2).
   **Fitted shock (5 years, raw):** loading sd `√c` 2.4 (IA) to 9.8 (KS) loss-cost points, against `τ̂` 0.8–8.5; after the state index is removed `√c` is 0–2.6 (it books the index). Ohio's `level` fit has `τ̂² = 0` (no credibility).
   **Reading.** (1) The breakdown is not a property of raw data over short histories: a model with a shock that does not shrink and constant loading does not break down (deviance 100.0, inside BS ± 0.6), and a constant shock is the direction `11ᵀ` that the GLS portfolio mean removes, while the one-ρ fit puts it into `ρσσᵀ`, loaded by the `σ̂ⱼ` (our reading; the comparison that supports it is const/pool against corrBS with pooled `σ̂²`, 100 against 151: the loading is the only difference left). (2) The paper's "loads by the year's index" is only half right: loading in proportion to the county's level (the natural reading of a year index) does *not* repair it (152, 518); what repairs it is a constant loading together with one pooled process variance. Per-county variances from five raw years are the other half of the damage: the pooled-`σ̂²` one-ρ fit already halves it (278 → 151) and the shock fit with per-county `s_j²` is as bad (168). (3) The shock model buys nothing over BS with 5 or 10 years: within ± 1 of BS on deviance, relativities and squared error, as Finding 65 says it must (the level share bounds any gain). Leave one year out (23 years, raw, absolute rates): shock const/pool deviance 96.5 ± 0.5 against BS 97.5 (relativities 92.9 ± 0.9 against 94.0; squared error 97.2 ± 0.3 against 97.8), about two SE out of 24 comparisons: flagged, not a finding; corrBS is 107 ± 10 there (so even 23 raw years hurt it), const/cty 97.3, level/pool 113, level/cty 115, BLUPs 97.4 (shock const) to 345 (corrBS).
-    **Updated 2026-12-23** (rerun on today's engine): the one-ρ fit breaks down *worse* on raw data than this entry says. Deviance (pool = 100) of corrBS / with pooled σ̂² / BLUP: 5 years 897 ± 214 / 304 /
+    **Updated 2026-12-23** (rerun on today's engine): in absolute deviance the one-ρ fit breaks down *worse* on raw data than this entry says. Absolute deviance (pool = 100) of corrBS / with pooled σ̂² / BLUP: 5 years 897 ± 214 / 304 /
     1106 (was 278 / 151 / 814), 10 years 769 / 151 / 1033 (127 / 107 / 723), leave one year out of 24 352 ± 89 / 104 / 554 (107 / 101 / 345); 1 SE. The jump from 278 comes with S167's MINQUE τ̂² (named fits,
-    post hoc: corrBS/1 110, /2 278, /3 897; no paired error). With the year index removed first: 102, no change. The shock model with constant loading stays at 100. S167 chose MINQUE in worlds without a year effect.
+    post hoc: corrBS/1 110, /2 278, /3 897; no paired error). As relativities the raw-data deviance goes both ways: 5 years corrBS 315 → 242 and BLUP 807 → 372, 10 years corrBS 110 → 140, 24 years 94 → 112. With the year index removed first: 102, no change. The shock model with constant loading stays at 100. S167 chose MINQUE in worlds without a year effect.
   *General:* partly. The ranking is one data set, one crop, 12 states, 19 held-out years (10: 14; leave one year out: 24). The general part: if the noise table is a diagonal D plus a constant c in every entry, the GLS weights and the credibilities z equal those of D alone (Sherman-Morrison: the GLS weights stay proportional to D's, and the diagonal minus the GLS variance is unchanged), so a constant shock costs nothing; the shock table here is c times the overlap of the volume shares, so it holds only approximately (derived by hand, not in Lean; candidate Core result). Not run: the shock fit with loading by distance (S107's distance decay), a different crop, the thin set.
 
 - S145. *[numerical + algebra]* **`b ≥ 0` against damping `K̂` in short, near-singular histories** (2026-12-08; Deep Review lead 3, `paper/reviews/2026-12-07-deep-review.md`; Findings 19–20, `Damping.lean`, `OffDiagonal.lean`).

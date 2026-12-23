@@ -1065,7 +1065,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    BLUP's extra price is +32 to +38 points of the floor against a gain of 3–12; with equal σⱼ it is at most
    +4. (Rerun 2026-12-23 on today's corrBS: +15 and +30; thesis volume up to +15; equal σⱼ at most +1.) So the app's former "none extra" for the BLUP's price (since removed from `Engine.gainPrice`) understated it
    exactly where S72 saw it lose (with the corrBS of the time; at most 0.5 points today).
-   Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under gamma noise the raw BLUP loses only +6 there (S74; at most +1 with today's corrBS), so the cross term is about −25 points, and a
+   Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under gamma noise the raw BLUP lost only +6 there (S74), so the cross term was about −25 points (with today's corrBS it gains 2 and 8 there), and a
    bootstrapped gain-against-price verdict picks no better than always-BLUP (S74). S72's loss of the
    balanced BLUP is mostly the balance switch's own cost (S74).
 
@@ -1083,7 +1083,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    be on only where its target is the better estimate of `μ̄`. Data-side (S76): the closed form for fixed
    weights (`balance_cost_portLin`) on corrBS's `K̂`, τ̂², "balance iff the plug-in cost is negative", has regret
    0.5 mean, 6.9 max (never: 0.4, 12.2; always: 22.2, 205.6; held-out scores: 10.3, 99.2). (Rerun 2026-12-23 on today's corrBS: 1.4 mean, 8.4 max; never 0.3, 13.2; always 23.4, 209.4; held-out 10.1, 82.9.) It ignores the
-   portfolio bias, which the unbalanced fit keeps (down to −190 bp at app volume, σⱼ spread 2).
+   portfolio bias, which the unbalanced fit keeps (down to −190 bp at app volume, σⱼ spread 2; −213 on today's fit).
 
 47. **The app's `Wⱼ` underestimates `Var σ̂ⱼ²` by a relative `O(1/T)`, and correcting it worsens the
    rates (new; proved: `VcW.integral_vcW`, `integral_vcW_equal`, `integral_vcWCorr_equal`,
