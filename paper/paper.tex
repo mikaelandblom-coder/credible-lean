@@ -1963,9 +1963,10 @@ Fit the credibility factor $\hat z$ of a cohort on the other cohorts. If they ar
 independent of it, then for any claims law the rule is no worse than the tariff exactly
 when the root mean square error of $\hat z$ about the right factor $z^*$ is at most $z^*$:
 a factor that is right on average is safe if its standard deviation is at most its mean
-(\finding{135}, \hb{res:safeFitted}{51}; proved in Lean). Estimated weights that provably
-beat one of two unbiased estimates of a common mean are old (Shah 1964; Brown and Cohen
-1974); here one end, the tariff, is biased for the cohort. Against own experience the bound is
+(\finding{135}, \hb{res:safeFitted}{51}; proved in Lean). The criterion is known for
+normal data and two unbiased estimates of a common mean (Brown and Cohen 1974; see also
+Shah 1964); over the cohorts the tariff is such an estimate, its error being the cohort's
+level. Against own experience the bound is
 $1 - z^*$. For a truncated normal $\hat\tau^2$ and small $z$ this gives back the border
 $0.84$ of the previous paragraphs. Against an average, the volume-weighted one or the model's own, it is enough that the
 rule's total weight on the cohort's own mean is, in mean square, no further from $z^*$
