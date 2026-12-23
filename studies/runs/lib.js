@@ -5,7 +5,7 @@
 //           every fit: w = 0 means "not observed", whatever X says; a unit with no observed period gets the portfolio level
 //           (Engine.onObserved), one with a single period the pooled noise variance (Engine.requireYears).
 //   worlds  grid, regimes; Engine.makeWorld and draw
-//   real    csv(file) rows of studies/data/<file>; cas(...) the Schedule P triangles, casLinks, casLatest
+//   real    csv(file) rows of studies/data/<file>, table(rows, …) → data; cas(...) the Schedule P triangles, casLinks, casLatest
 //   fits    fit(name): a fixed name from Engine.FITS ('BS/1', 'corrBS/3', ...) → data → { rates, z, mu, ... }
 //   scores  meanSE, paired, sig, pm; LOSS.se, LOSS.pd; relative(s, ref, base); quantile, interval; tally
 //   runner  study(meta, main) prints the reference line; args; mapWorlds (parallel); holdOut (years); resample, bootstrap (units)
@@ -47,6 +47,20 @@ function csv(file) {
   const [head, ...rows] = read(file).split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => l.split(','));
   const val = (s) => (s === '' || /^0\d/.test(s) || !Number.isFinite(+s) ? s : +s);
   return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, val(r[i])])));
+}
+/**
+ * Rows → data, one row per unit and one column per period, in order: table(rows, { unit: 'fips', period: 'year', w: (r) => r.policies,
+ * x: (r) => r.paid / r.policies }). Rows of the same cell are pooled (volume-weighted); a cell without volume is not observed.
+ */
+function table(rows, { unit, period, w, x }) {
+  const key = (k) => [...new Set(rows.map((r) => r[k]))].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)), units = key(unit), periods = key(period);
+  const d = { X: units.map(() => periods.map(() => 0)), w: units.map(() => periods.map(() => 0)), units, periods };
+  const U = new Map(units.map((u, j) => [u, j])), P = new Map(periods.map((u, t) => [u, t]));
+  for (const r of rows) {
+    const v = w(r), j = U.get(r[unit]), t = P.get(r[period]);
+    if (v > 0) { d.X[j][t] = (d.w[j][t] * d.X[j][t] + v * x(r)) / (d.w[j][t] + v); d.w[j][t] += v; }
+  }
+  return d;
 }
 
 /**
@@ -196,5 +210,5 @@ async function study(meta, main) {
   console.log(`Reference: ${meta.S}, seed ${[].concat(meta.seed).join(' and ')}, engine ${engineCommit()}${a.length ? `, args ${a.join(' ')}` : ''}${[...files].map(([f, h]) => `, data ${f} ${h}`).join('')}`);
 }
 
-module.exports = { E, DataSets, sum, range, dot, matVec, wmean, grid, regimes, read, csv, cas, casLinks, casLatest, keepYears, fit, quasiPoisson,
+module.exports = { E, DataSets, sum, range, dot, matVec, wmean, grid, regimes, read, csv, table, cas, casLinks, casLatest, keepYears, fit, quasiPoisson,
   meanSE, paired, pm, sig, tally, LOSS, relative, quantile, interval, holdOut, resample, bootstrap, args, mapWorlds, study, isMainThread };

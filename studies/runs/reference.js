@@ -7,12 +7,6 @@ const L = require('./lib.js');
 const { E, range, sum } = L, num = (x) => (x == null ? '–' : Number.isFinite(x) ? x.toPrecision(10) : String(x));
 
 const sim = (p, seed) => E.draw(E.makeWorld(p), E.rng(seed)).data;
-const table = (rows, unit, year, w, x) => {   // rows → { X, w }, one row per unit, one column per year; missing cells w = 0
-  const us = [...new Set(rows.map((r) => r[unit]))], ys = [...new Set(rows.map((r) => r[year]))].sort((a, b) => a - b);
-  const d = { X: us.map(() => ys.map(() => 0)), w: us.map(() => ys.map(() => 0)) };
-  for (const r of rows) if (w(r) > 0) { const j = us.indexOf(r[unit]), t = ys.indexOf(r[year]); d.w[j][t] = w(r); d.X[j][t] = x(r); }
-  return d;
-};
 const cut = (d, lost) => ({ X: d.X.map((r, j) => r.map((x, t) => (lost(j, t) ? 0 : x))), w: d.w.map((r, j) => r.map((w, t) => (lost(j, t) ? 0 : w))) });
 const short = cut(sim({ J: 6, T: 6, rho: 0.3, noiseSpread: 1 }, 3), (j, t) => (j === 0 && t < 5) || j === 1 || (j === 2 && t === 0));
 const DATA = {
@@ -20,7 +14,7 @@ const DATA = {
   'simulated 20 × 5, ρ 0.6': sim({ J: 20, T: 5, rho: 0.6, volume: 4400 }, 2),
   'one region with 1 year, one with 0': short,
   'Hachemeister 5 × 12': L.DataSets.hachemeister(),
-  'workers’ comp. classes 1–30': table(L.csv('workerscomp.csv').filter((r) => r.CL <= 30), 'CL', 'YR', (r) => r.PR / 1e6, (r) => r.LOSS / r.PR),
+  'workers’ comp. classes 1–30': L.table(L.csv('workerscomp.csv').filter((r) => r.CL <= 30), { unit: 'CL', period: 'YR', w: (r) => r.PR / 1e6, x: (r) => r.LOSS / r.PR }),
 };
 
 L.study({ S: 'reference', seed: [1, 2, 3] }, () => {

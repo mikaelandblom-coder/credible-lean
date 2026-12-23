@@ -56,7 +56,7 @@ header, since the rules differ (of S1–S48: 43 numerical, 12 exact, 6 hypothese
   counterexample.
 - **Illustrate**: the app's pages simulate live, so they need no study script. A script is needed only
   to check that the page's message holds beyond its default world.
-Rules (helpers in `studies/runs/lib.js`):
+Rules (new studies are written with the library `studies/runs/lib.js`; guide, examples and how to cite a run: `studies/ENGINE.md`):
 1. **Three regimes** (`lib.regimes`). The app default (volume 500, z ≈ 0.2–0.9); "thesis" (volume 4400,
    z ≈ 0.7–1.0: the credibility level of the thesis simulation, §4 Table 4.1: τ = 0.6, σⱼ²
    lognormal(16, √2), wⱼ ≈ 3·10⁷); and "thesisShape" (the same, plus that table's nearly equal volumes

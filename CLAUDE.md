@@ -359,6 +359,11 @@ Simulation scripts `studies/runs/*.js`, outputs `studies/runs/*.out.txt`. Number
 S1, S2, … are logged in `studies/LOG.md` (index at its top; add a row
 for each new one). `studies/PLAN.md` is the app plan and its open Pending list;
 finished items move to `studies/PLAN-done.md`.
+- New studies use the library `studies/runs/lib.js`; guide `studies/ENGINE.md` (data shape, worlds, real data,
+  named fits, scores). Name a fit with its version (`L.fit('corrBS/3')`); a changed default gets a new name.
+- After the protocol commit is pushed, `scripts/studies.py save <script> [args]` runs the committed script and saves
+  output and manifest row; cite the output's reference line (`S230, seed 2026, engine 968798e`). `studies.py rerun S230` repeats any
+  study where it ran (`--at HEAD`: today's engine); CI repeats a few (`studies.py ci`). Saved outputs are never edited or overwritten.
 
 ## Literature and upstream
 - Look up before asking (owner, 2026-12-20): before asking the owner for a reference, or

@@ -139,6 +139,9 @@ def save_run(script, args, name, limit):
     if dirty:
         print(f'commit first (the output must belong to a commit):\n{dirty}')
         return 1
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', 'HEAD', 'origin/main'], cwd=ROOT).returncode:
+        print('push first: a rebase would change the commit the output is named after')
+        return 1
     if out.exists():
         print(f'{out.name} exists: a saved output is the record. Use --as another-name.')
         return 1

@@ -303,6 +303,13 @@ jobs:
           node --test app/*.test.js
           touch .app-tests-green
 
+      # The guard of the engine's fit names (studies/ENGINE.md, "Guard"): a few quick studies must
+      # print their saved numbers. Always run: a few seconds.
+      - name: Reference runs and the studies' manifest
+        run: |
+          python3 scripts/studies.py --check
+          python3 scripts/studies.py ci
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [lean, docs, app]
