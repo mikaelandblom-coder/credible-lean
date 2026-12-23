@@ -38,6 +38,7 @@
 {"out": "blup-pairs", "script": "blup-pairs.js", "runs": [[]], "S": ["S30", "S31", "S32"], "seed": "7", "commit": "20eb9df", "basis": "inferred", "sha": "47499c680afb"},
 {"out": "blup-price", "script": "blup-price.js", "runs": [[]], "S": ["S73"], "seed": "1; 5", "commit": "d385f22", "basis": "inferred", "sha": "950c34c4c791"},
 {"out": "blup-verdict", "script": "blup-verdict.js", "runs": [[]], "S": ["S74"], "seed": "2026", "commit": "a87c63f", "basis": "inferred", "sha": "a5118db8a7ed"},
+{"out": "blup-verdict-today", "script": "blup-verdict.js", "runs": [["400"]], "S": ["S74"], "seed": "2026", "commit": "f9e5b0a", "basis": "saved", "sha": "87bca0cb6ffd", "note": "S74's grid on today's fits (corrBS/3, BLUP/3), converted script; the paper's figure is drawn from it"},
 {"out": "bs-tau-bias", "script": "bs-tau-bias.js", "runs": [[]], "S": ["S94"], "seed": "7", "commit": "133d880", "basis": "inferred", "sha": "50bec30219fe"},
 {"out": "cas-bf", "script": "cas-bf.js", "runs": [[]], "S": ["S131"], "seed": "", "commit": "b559f03", "basis": "inferred", "sha": "386134695a9a"},
 {"out": "cas-bf-paid", "script": "cas-bf.js", "runs": [["paid"]], "S": ["S131"], "seed": "", "commit": "b559f03", "basis": "inferred", "sha": "cfff30ae98d4"},

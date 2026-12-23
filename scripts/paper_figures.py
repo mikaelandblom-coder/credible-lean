@@ -9,7 +9,7 @@ the study outputs, so a rerun of a study followed by
 updates the figure. `--check` fails if a written figure differs from what the
 outputs give (CI: the figures cannot drift from the studies).
 
-  fig-blup.tex      S72/S74 (`blup-verdict.out.txt`): fitted BLUP − fitted blend,
+  fig-blup.tex      S72/S74 (`blup-verdict-today.out.txt`): fitted BLUP − fitted blend,
                     with and without the balance shift, by ρ.
   fig-balance.tex   S75 (`balance-cost.out.txt`): the cross-fitted level's error
                     against the fit's own portfolio error, by σⱼ spread.
@@ -69,7 +69,7 @@ def coords(points):
 # --- Figure 1: BLUP − blend, balanced and not (S72, S74) ---------------------
 
 def fig_blup():
-    src = "blup-verdict.out.txt"
+    src = "blup-verdict-today.out.txt"
     table = rows(RUNS / src)
     # The file has two tables with the same world names: first balanced
     # (Δ BLUP in column 7), then raw (Δ BLUP raw in column 4).
