@@ -1,6 +1,6 @@
 # Article 8: status
 
-**Retired 2026-12-23: folded into article 10** (`../a10/article.tex`, Section 6). The files stay because article 3 cites `a8/`. Not carried over: the split with a price for wrong year weights and the lag-1 noise.
+**Retired 2026-12-23: folded into article 10** (`../a10/article.tex`, Section 6), which was retired the same day; the material is now in the paper, §8 "Size belongs in the factor, and drift moves the best factor". The files stay because article 3 cites `a8/`. Not carried over: the split with a price for wrong year weights and the lag-1 noise.
 
 | Stage | State |
 |---|---|

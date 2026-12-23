@@ -34,8 +34,8 @@ A new claim gets a row and a tag in the same commit.
 | N19 | Several level variances need only be misjudged alike (137) | not found | 2026-12-23 | abstracts | — | Counterpart for own experience: Tamaschke et al. (1997) |
 | N20 | A whole estimated or damped covariance table against the average (131, 132) | not found | 2026-12-23 | abstracts | — | Pieces classical (§10cp, §10cq) |
 | N21 | Bias of Bühlmann–Straub's `τ̂²` after a tariff fit; the GLM–credibility loop as one GLM (138, 139) | not found | 2026-12-23 | abstracts | — | Short search (§10cu) |
-| N22 | Share of the gain lost by a wrong `k`, its bounds, and a range for `k` (141; article 10) | short step | 2026-12-23b | full | — | Family: Farebrother (1984); coordinates: Reich and Hodges (2008); one cohort: Mahler (1986), Meyers (1985) |
-| N23 | Exact price of a `k` fitted on the same data, unequal volumes and correlation (142; article 10) | not found | 2026-12-23 | part | — | Balanced: Peixoto and Harville (1986). Efron and Morris (1973) unread |
+| N22 | Share of the gain lost by a wrong `k`, its bounds, and a range for `k` (141; paper §5, handbook; article 10, retired) | short step | 2026-12-23b | full | — | Family: Farebrother (1984); coordinates: Reich and Hodges (2008); one cohort: Mahler (1986), Meyers (1985) |
+| N23 | Exact price of a `k` fitted on the same data, unequal volumes and correlation (142; article 2, Theorem 6.3; paper §5, handbook; article 10, retired) | not found | 2026-12-23 | part | — | Balanced: Peixoto and Harville (1986). Efron and Morris (1973) unread |
 | N24 | One threshold for when a fitted rate beats the average, any noise covariance (129; article 2) | not found | 2026-12-23 | part | — | Advice known: Molina, Rao and Datta (2015) |
 | N25 | First-order cross term of the plug-in for any `K` linear in its parameters, and the best fit (109–111) | not found | 2026-12-23 | part | — | Call it a generalization until Rao and Kleffe (1988) is read |
 | N26 | Price of an omitted shared term as a maximum over contrasts (124) | not found | 2026-12-23 | abstracts | — | Haslett and Puntanen (2010–2013) |

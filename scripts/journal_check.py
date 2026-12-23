@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "paper/journal/series.json"
-STATUSES = {"draft", "posted"}
+STATUSES = {"draft", "posted", "retired"}  # retired: never posted, content folded elsewhere, files kept
 
 
 def load():

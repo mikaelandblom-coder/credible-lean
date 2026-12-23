@@ -4233,7 +4233,7 @@ value of a formula, not an observed loss. \emph{Range}: upper over lower end of 
     more than a quarter over one of them. In the other three more than a quarter is lost in total. For the flood counties and the motor zones one simple rate is nearly right already. The
     workers' compensation companies have no such excuse.
   \item \emph{Against us:} five of the seven fail at least one of the limits set beforehand for ``good enough'' (within a factor two in half of the draws, at most $25\%$ lost). Only
-    commercial auto and other liability pass both. Without dividing by the year's ratio the picture is similar, except that $\hat k$ is infinite for the flood counties.
+    commercial auto and other liability pass both. Without dividing by the year's ratio the picture is similar, except that $\hat k$ is infinite for the flood counties, and that on later years own experience then beats $\hat k$ in three portfolios, not one.
   \item \emph{Normal theory is too optimistic.} The jackknife variance of $1/\hat k$ was $0.6$ to $10$ times the normal one, median $4$ (thought of after the other
     results). In two portfolios one unit was behind it: without one small class it falls from $1.53$ to $0.05$, without one province from $0.37$ to $0.04$. The jackknife is rough itself, within a factor two of the
     actual error in $10$ of $12$ checks.
@@ -4241,7 +4241,7 @@ value of a formula, not an observed loss. \emph{Range}: upper over lower end of 
     The difference from the predicted loss over the average is within its interval in $10$ of $12$ comparisons, but some intervals are wider than the whole gain. Both misses are the workers' compensation
     companies, where a larger $k$ did better.
   \item \emph{The gain itself can fall short.} Over the average it was $0.08$ of the promised gain for the workers' compensation companies and $0.16$ for commercial auto (intervals $-1.26$ to
-    $0.96$ and $-0.43$ to $1.00$; only the first is beyond its error).
+    $0.96$ and $-0.43$ to $1.00$; only the first is beyond its error). Over own experience it was about half of the promised gain in other liability and flood and negative in the motor provinces, all within the error.
   \item \emph{Still, credibility held.} With half, once or twice $\hat k$ the rate beat both simple rates in five of the six. In the sixth, the motor
     provinces, own experience won against every $k$.
 \end{itemize}
@@ -5039,11 +5039,11 @@ Each term with a one-line meaning and the section that explains it.
     rest. \S\ref{sec:K}.
   \item[$s^2$.] The variance of the portfolio estimate; every cohort
     covaries with it by this amount. \S\ref{sec:weights}.
+  \item[Season.] Month-by-month means given by a design; ignoring it biases
+    the predictor even with whole years. \S\ref{sec:factor}.
   \item[Share lost.] The part of the best rate's gain over a simple rate that a
     wrong or fitted $k$ throws away: a squared relative error of a weight.
     \S\ref{sec:estimation}, \S\ref{sec:sevenk}.
-  \item[Season.] Month-by-month means given by a design; ignoring it biases
-    the predictor even with whole years. \S\ref{sec:factor}.
   \item[Shock and process noise.] A period shock that does not shrink with
     volume, plus noise that does. \S\ref{sec:factor}.
   \item[Singularity.] Where the two-cohort $z_1$ blows up and changes sign;

@@ -33,5 +33,5 @@ PDF links to on `main` (e.g. `concordance.md`) disappears. Do not move or rename
 
 ## Links
 `/latest/` lists the series from `series.json` (posted: SSRN link and the build of the posted
-version; draft: always the newest build). `/latest/?article-<n>` opens article *n*;
+version; draft: always the newest build; `"status": "retired"`: folded elsewhere, never posted, files and build kept). `/latest/?article-<n>` opens article *n*;
 `/latest/?article` stays an alias of article 1.

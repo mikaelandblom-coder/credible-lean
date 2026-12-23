@@ -29,9 +29,9 @@
     {
       "n": 8,
       "slug": "company-size",
-      "title": "Company size belongs in the factor, not in the year weights (retired: folded into article 10)",
+      "title": "Company size belongs in the factor, not in the year weights (content now in the paper, §8)",
       "tex": "paper/journal/a8/article.tex",
-      "status": "draft",
+      "status": "retired",
       "ssrn": null,
       "versions": []
     },
@@ -47,9 +47,9 @@
     {
       "n": 10,
       "slug": "how-precise-k",
-      "title": "How precisely must k be known?",
+      "title": "How precisely must k be known? (content now in the paper, §§5, 8, 9, and article 2)",
       "tex": "paper/journal/a10/article.tex",
-      "status": "draft",
+      "status": "retired",
       "ssrn": null,
       "versions": []
     }

@@ -57,7 +57,7 @@ browser or viewer can show an old copy.</p>
       var last = (a.versions || []).slice(-1)[0];
       var state = a.status === 'posted'
         ? 'posted' + (last ? ', version ' + last.v : '') + (a.ssrn ? ' · <a href="' + esc(a.ssrn) + '">SSRN</a>' : '')
-        : 'draft, not posted';
+        : a.status === 'retired' ? 'retired, will not be posted' : 'draft, not posted';
       return '<li><a href="' + pdf('article-' + a.n, q) + '">Article ' + a.n + ': ' + esc(a.title) + '</a>' +
              '<br><span class="muted">' + state + '</span></li>';
     }).join('');

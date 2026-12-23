@@ -1,5 +1,7 @@
 # Article 10: statement concordance
 
+*The article is retired (2026-12-23); this file stays as the record. Theorem 4.1 is also article 2's Theorem 6.3.*
+
 Each numbered result of `article.tex` with its Lean declaration (names in `Credibility.`) or the script that checks it. The PDF links to this file on `main`, so it must never move.
 Numbers are those LaTeX assigns (one counter per section). "By hand" means the proof is in the article and not in Lean.
 

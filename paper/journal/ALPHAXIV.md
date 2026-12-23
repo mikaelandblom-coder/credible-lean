@@ -39,7 +39,7 @@ State 2026-12-23: 19 pages, about 12,100 words in the PDF, abstract about 480 wo
 **Must (correctness and honesty)**
 - [ ] Finding 123's correction: "carried whole by the projection" and "nearly a mature year's weight" are too strong. They stand in the
   abstract, the introduction, Section 5 (the paragraph after the CAS prices) and the conclusion. Figures: `SERIES.md`, "Finding 123 corrected".
-- [ ] Article 8 is retired: repoint its citations (Andblom 2026c) to the companion paper, or to article 10 if that is out.
+- [ ] Article 8 is retired: repoint its citations (Andblom 2026c) to the companion paper, §8 (article 10 is retired too).
 - [ ] AI statement: say plainly whether the author has read the article in full. It says that the proofs were not checked line by line, which
   a reader may take to mean that the rest was.
 - [ ] Article 1's reference: its SSRN DOI, or its status on that day.
