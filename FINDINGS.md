@@ -1082,7 +1082,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `E(r̄ − μ̄)²` and is small next to its variance there. Consequence for the app: the balance switch should
    be on only where its target is the better estimate of `μ̄`. Data-side (S76): the closed form for fixed
    weights (`balance_cost_portLin`) on corrBS's `K̂`, τ̂², "balance iff the plug-in cost is negative", has regret
-   0.5 mean, 6.9 max (never: 0.4, 12.2; always: 22.2, 205.6; held-out scores: 10.3, 99.2). It ignores the
+   0.5 mean, 6.9 max (never: 0.4, 12.2; always: 22.2, 205.6; held-out scores: 10.3, 99.2). (Rerun 2026-12-23 on today's corrBS: 1.4 mean, 8.4 max; never 0.3, 13.2; always 23.4, 209.4; held-out 10.1, 82.9.) It ignores the
    portfolio bias, which the unbalanced fit keeps (down to −190 bp at app volume, σⱼ spread 2).
 
 47. **The app's `Wⱼ` underestimates `Var σ̂ⱼ²` by a relative `O(1/T)`, and correcting it worsens the

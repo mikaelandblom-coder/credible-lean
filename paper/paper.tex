@@ -1459,9 +1459,10 @@ good as the fit's own with equal noise variances ($0.82$--$1.10$ times its
 error) and clearly worse with unequal ones (up to $2.2$ times), so always
 balancing cost up to twice the floor (\study{75}). For fixed weights the formula can
 be evaluated on the fitted $\hat K$: balance iff the target's error minus the
-fit's is negative there. That rule lost at most 7 points of the floor against
-the better of always and never balancing in each world, where a held-out
-score lost up to 99 (\study{76}); the app's switch now balances only when it pays.
+fit's is negative there. That rule lost at most 9 points of the floor against
+    the better of always and never balancing in each world, where never balancing lost up to 15 and a
+    held-out score up to 83; on average it lost 1 point, slightly more than never balancing
+    (\study{76}, rerun with today's fits); the app's switch now balances only when it pays.
 Figure~\ref{fig:balance} shows the ratio of the two errors in each world.
 
 \begin{figure}[t]

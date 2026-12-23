@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- Balance: the rule "balance only when the plug-in cost is negative" loses up to 9 points, not 7, with today's fits, and on average slightly more than never balancing (study S76 rerun).
 - Workers' compensation, corrected: the small classes gain 3% from their own variances, not 9%, and the fitted correlation is 0.07, not 0.17, with today's variance step (still within chance).
 - "Common mistakes": the variance step's cost where the variances truly differ by a factor 256, as in the thesis's own example (study S229).
 - §5, corrected: choosing between a variance per cohort and a pooled one by "gain against price" no longer beats correlated Bühlmann–Straub, whose variance step already shrinks (3.4 points worse on average; study S228). It was 1.2 points better with the variance step of the time.

@@ -251,7 +251,7 @@ continue the numbering here; the full text and its trust label are below.
 | S79 | `runs/volume-noise.js` | Volumes that vary by year: the fits and their ranking stand; the balance rule had silently always balanced (no cross-fitted level), up to +110 points; now prices the exposure-weighted level |
 | S78 | `runs/psd-projection.js` | K̂ on the nearest PSD Σ̂⁺: the error moves ≤ 0.5 points; Σ̂ is PSD whenever volumes share one shape over the years, and fails at T = 3 with J > T otherwise; the gain is that K̂ ≻ 0 is a theorem in every draw |
 | S77 | `runs/group-choice.js` | Groups or none on held-out years: regret 0.9 / max 4.0 though its picks barely follow φ; the stakes are small (−10 to +7 points) |
-| S76 | `runs/balance-rule.js` | Balance iff the plug-in cost on K̂ is negative: regret 0.5 / max 6.9 (never 0.4 / 12.2, always 22.2 / 205.6, held-out 10.3 / 99.2) |
+| S76 | `runs/balance-rule.js` | Balance iff the plug-in cost on K̂ is negative: regret 0.5 / max 6.9 (never 0.4 / 12.2, always 22.2 / 205.6, held-out 10.3 / 99.2) (rerun 2026-12-23, today's corrBS: 1.4 / 8.4, never 0.3 / 13.2, always 23.4 / 209.4) |
 | S75 | `runs/balance-cost.js` | Cost of balancing = E(T − μ̄)² − E(r̄ − μ̄)², exact per draw; cross-fitted level 1.2–2.2× corrBS's own error with σⱼ spread 2 |
 | S74 | `runs/blup-verdict.js` | The bootstrapped gain-against-price verdict for the BLUP adds nothing; S72's BLUP loss is the balance switch (corrBS itself +22 mean, up to +206 points balanced) |
 | S73 | `runs/blup-price.js` | The BLUP's weight price over the blend on corrBS's `K̂`: +32 to +38 points with a σⱼ spread at app volume, ≤ +4 with equal σⱼ; (rerun 2026-12-23, today's corrBS: +15 and +30, ≤ +1); no sign in general |
@@ -1281,6 +1281,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     on −15 to +80, off down to −190 (app σⱼ×2). **Consequence.** In MSE the plug-in rule is never-balance with
     the upside kept; a pricing actuary who must not under-price cannot get that from MSE alone (the bias is
     small in MSE but not in premium). Owner decision: app default, and whether to show the bias next to it.
+    **Updated 2026-12-23** (rerun on today's engine): plug-in rule 1.4 mean / 8.4 max (worse in 14), never 0.3 / 13.2 (1), held-out 10.1 / 82.9, always 23.4 / 209.4. The rule keeps a better worst case;
+    on average never balancing is 1 point better (no paired error between the two printed). It now balances in 5–22 % of draws with the thesis's shape (was 0 %).
   *General:* partly: res:balanceCost; the rule's regret is numerical.
 
 ### Groups or none (2026-11-27, `studies/runs/group-choice.js`; paper, open directions)
@@ -1409,6 +1411,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     portLin plug-in 0.9 / 7.0 / 7; always on 20.8 / 112.9. **Consequence.** The switch is on by default in the app;
     the page quotes the varying-volume numbers. Under the new default `auto` keeps the skew under-pricing where
     removing it costs error (σⱼ spread: −60 to −202 bp kept), as S82; the balance readout shows it, D ± 2 SE.
+    **Updated 2026-12-23** (`balance-rule.js --vol` rerun on today's engine): auto 1.0 / 9.2, worse in 6 of 56; never 0.4 / 15.3; always 25.6 / 209.3. `volume-default.js` itself was not rerun to the end.
   *General:* none: a check of the app's default.
 - S85. *[numerical]* **First real data: Hachemeister (1975)** (external review 2026-11-28, "one real-data
     illustration"). `runs/hachemeister.js`: bodily-injury average claim per state, 5 US states × 12 quarters
