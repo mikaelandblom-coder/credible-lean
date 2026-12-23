@@ -94,6 +94,7 @@ continue the numbering here; the full text and its trust label are below.
 | S224 | `runs/article10-numbers.py` | The closed-form numbers of article 10: loss by `z` and `r`, exact loss of a fit on balanced normal data, ranges for `k` |
 | S225 | `runs/article10-range.py` | **How good is a bootstrap range for `k`**: from 20 cohorts it contains `k` in 87 % (normal levels) and 81 % (exponential) of cases, not 95 %, and misses with `k` below it; random halves of real portfolios often give `k` more than a factor two apart |
 | S226 | `runs/article10-gain-refit.py` | Post hoc correction of S223: with the prediction refitted, the gain of credibility on later years is short of the model's beyond the error in 1 of 12 cases (Schedule P workers' compensation against the average), borderline in commercial auto |
+| S228 | `runs/gain-price-app.js` | The app's "corrBS g/p" (region variances only when they are worth their price) is worse than today's corrBS: +3.4 ± 0.4 points of the floor on average, worse in 16 and better in 0 of 24 worlds; always pooling +28.9 |
 | S227 | `runs/vcw-corr-named.js` | S80 again with every fit named: the corrected Wⱼ still worsens the rates against the raw Wⱼ (+4.6 and +4.1 points on two seeds, 23 and 24 losses of 36), and shows no difference on average against today's default, the volume-based Wⱼ |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
@@ -151,8 +152,8 @@ continue the numbering here; the full text and its trust label are below.
 | S54 | `runs/price-formula.js` | Estimating one correlation is free; estimating J variances is not |
 | S55 | `runs/price-formula.js` | Why gaps shrink at high z |
 | S56 | `runs/price-laws.js` | The laws hold for z ≥ 0.6, and reverse below |
-| S57 | `runs/gain-price.js` | The gain-against-price verdict picks the better variances |
-| S58 | `runs/gain-price.js` | The bound decides better than the exact form |
+| S57 | `runs/gain-price.js` | The gain-against-price verdict picked the better variances with the corrBS of the time (1.2 points better on average); corrected 2026-12-23: not with today's, which already shrinks the variances (3.4 ± 0.4 points worse, S228) |
+| S58 | `runs/gain-price.js` | The bound decided better than the exact form with the corrBS of the time; corrected 2026-12-23: today the exact form has the lower regret and neither beats corrBS |
 | S59 | `runs/obp-mean.js` | With known parameters the OBP mean pays only under a trend, and fails with a σⱼ spread |
 | S60 | `runs/obp-mean.js` | Fitted, the OBP mean is a wash |
 | S61 | `runs/obp-mean.js` | Never cut the sorted estimates by SURE |
@@ -282,8 +283,7 @@ continue the numbering here; the full text and its trust label are below.
    points of the best fixed θ in 23 of 24 worlds (worst: +7, at τ = 0.03, ρ = 0.6). It needs no
    tuning and goes to 0 by itself when there is no correlation.
   *General:* partly: res:bestTheta gives the best damping of the table (it grows with the signal and falls with the noise of the pairs), and this rule is its plug-in with the average correlation; the 0–2 points are this world's.
-- S4. *[numerical]* **The common-covariance fit (G1 as stated) breaks down when volumes differ.** At θ = 0.95 it
-   is 116–193 180 % of the floor. True covariances scale like `1/√(wᵢ* wⱼ*)`, so one common `c`
+- S4. *[numerical]* **The common-covariance fit (G1 as stated) breaks down when volumes differ.** At θ = 0.95 it is 104–193 % of the floor (corrected 2026-12-23 from the table: this said 116 and had a stray number; the low end is ρ = 0, T = 20). True covariances scale like `1/√(wᵢ* wⱼ*)`, so one common `c`
    exceeds the noise variance `vⱼ` of the large regions. Then `τ̂² + vⱼ − c` in
    `zⱼ = τ̂²/(τ̂² + vⱼ − c)` is near zero: |z| > 3 in 18% of draws at ρ = 0.6 (max |z| ≈ 1600).
    Equal covariances is the wrong one-parameter model unless the volumes are equal.
@@ -294,7 +294,11 @@ continue the numbering here; the full text and its trust label are below.
    applies.
 - S6. *[numerical]* **At ρ = 0, BS is still slightly better** (111 against 114 for the full fit). That is the
    cost of estimating correlations that are not there. Under correlation, BS loses 10–80 points.
-  *General:* partly: Finding 57, with equal volumes the pooled ρ̂ costs Bühlmann–Straub's first-order price divided by JT − 1; S101: the gap here was the old variance blend, gone with the current Wⱼ.
+   **Corrected 2026-12-23:** the reason was wrong. The 114 is already in the θ = 0 column, where `K̂` has no correlations. In a post hoc check (1000
+   draws, today's engine) the damped fit loses 2.7 ± 0.8 points (1 SE) to BS at J = 8, T = 10 and 14.4 ± 1.9 at T = 5 with θ = 0, and the same when
+   the estimated covariances are left out of τ̂² too: it pays for a separate variance per region (and perhaps its τ̂² rule). Estimated
+   correlations cost extra when undamped (θ = 1: 21.6 ± 7.8 and 27.2 ± 3.1).
+  *General:* partly: Finding 57, with equal volumes the pooled ρ̂ costs Bühlmann–Straub's first-order price divided by JT − 1; S101 is about corrBS, not this full fit (corrected 2026-12-23: this line said the gap was the old variance blend and gone; the full fit has no Wⱼ, and a rerun on today's engine gives the same 111 against 114).
 
 ## Hypotheses (candidate theorems, replace G1/G2 in PLAN.md)
 
@@ -387,7 +391,7 @@ Scripts: `runs/damping-cv.js`, `runs/common-rho.js`, `runs/common-rho-mom.js`, `
 - S16. *[theory + numerical]* **Correlated BS (one σ², one ρ) is best wherever its assumptions hold** (one σ², one ρ, `ρσ²` by one moment equation over all pairs, unbiased, no
     ratio): best or within 1 point of best in all 64 worlds where its assumptions hold, and equal
     to BS at ρ = 0. Robust to a country structure in ρ. **But it fails with region-specific σⱼ**
-    (139–146 against 121 for the full fit): the pooled σ̂² is its weak point.
+    (139–146 against 121 for the full fit): the pooled σ̂² is its weak point. (Rerun 2026-12-23, today's engine: 139–146 against 118–121.)
   *General:* partly: res:pooled gives the unbiased moment equation for ρσ²; the ranking is numerical.
 - S17. *[numerical]* **Credibility for the variances fixes correlated BS's pooled σ̂².** `σ̃ⱼ² = ζⱼσ̂ⱼ² + (1 − ζⱼ)σ̂²` with
     `ζⱼ = β²/(β² + Wⱼ)`: `Wⱼ` the variance of σ̂ⱼ² estimated from the yearly terms (independent
@@ -902,11 +906,15 @@ gamma noise), 600 draws, paired.
     67–100%. Against today's default corrBS: 1.2 points better on average, from 7.5 better to 3.3 worse
     (within noise). Compared with S54: it recovers most of corrBS's cost at ρ = 0 (116 against 123 and
     113), without giving up region variances where they pay.
+    **Corrected 2026-12-23: this no longer holds.** Rerun on today's engine, same worlds and draws: auto − corrBS +8.3 on average (was −1.2), at
+    most +72.5 (was 3.3); regret 8.4 on average, within 2 SE of 0 in 8 of 24 (was 16). Cause: since S92 corrBS shrinks each σ̃ⱼ², so their
+    gain on K̂ is small, while law (b) prices unshrunk variances, and the rule pools too often. (This script also pools whenever τ̂² = 0; the
+    app's fit "corrBS g/p" does not: 3.4 ± 0.4 points worse than corrBS, up to 18.9, better in no world, S228.)
   *General:* open.
 
 **Consequence.** The first decision rule built from formulas instead of a simulated threshold. Candidate
 for the app's recommended fit: corrBS with the variance step chosen by `gainPrice`. It needs its own
-recipe, a conditional step like "BLUP auto". `PLAN.md` Pending, "Gain against price".
+recipe, a conditional step like "BLUP auto". `PLAN.md` Pending, "Gain against price". (Corrected 2026-12-23: no longer a candidate, S228.)
 
 ## The exact law (b) in the verdict (`studies/runs/gain-price.js … exact`, 2026-11-24)
 
@@ -921,6 +929,8 @@ verdict priced with the exact form.
     in the thesis regime with a σⱼ spread at T = 5 (1.2 → 0.5, 1.0 → 0.5). Against corrBS: −1.1 against
     −1.2. Why: below z ≈ 0.3 law (b) understates the true price up to 5× (S56, the bias of 1/σ̂ⱼ², not
     first order), and the bound's slack partly offsets it.
+    **Corrected 2026-12-23:** only with the corrBS of the time. On today's engine the exact form has the lower regret (mean 7.3 against 8.4, at most
+    63.9 against 72.5; no paired error computed), and neither beats corrBS.
 
 **Consequence.** `Engine.gainPrice` keeps the bound (now proved as a bound), `opts.lawB = 'exact'` for
 comparison; the app labels (b) "proved in the balanced world". A price that tracks the low-z bias would be
@@ -1771,7 +1781,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (clipped at 0) or forced to 0 (`perturb.q`). Against BS, in points of the floor: pooled with ρ̂ −0.4 to +0.4
     (the ρ̂ alone; Finding 57 says one part in JT − 1 to first order); σ̃ⱼ² with the current Wⱼ (S89) −0.7 to −1.7,
     ρ̂ or not; σ̃ⱼ² with the old own-data Wⱼ +11.3 ± 1.3 (app, equal volumes, T = 5), +8.2 with spread volumes,
-    +1 to +2 at T = 10, −0.5 to −2 at thesis volume, and forcing ρ̂ = 0 there changes it by ≤ 1.3. So S6/S50's
+    +1 to +2 at T = 10, −0.5 to −2 at thesis volume, and forcing ρ̂ = 0 there changes it by ≤ 1.3. So S50's (corrected 2026-12-23: S6 was listed here too, but its fit is the full one without Wⱼ, and its gap is still there)
     "BS is better at ρ = 0" was the variance blend of the time: today corrBS is safe without correlation.
   *General:* partly: Finding 57 prices ρ̂ to first order (equal volumes, pooled variance); why σ̃ⱼ² beats the pooled σ̂² at equal σⱼ is open (second order).
 - S102. *[derived + numerical]* **The price of a zero correlation with unequal volumes is no longer 1/(JT − 1) of
@@ -3410,3 +3420,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   PRIMARY (corrected − raw `Wⱼ`, today's `τ̂²`), points of the floor: mean +4.6 and +4.1; 5 and 3 wins, 23 and 24 losses beyond 2 SE; range −8.9 to +43.6. With eq. (39)'s `τ̂²`: +4.1 (4 wins, 19 losses: S80's saved numbers) and +3.5.
   Corrected − volume-based `Wⱼ` (today's default): mean −0.1 and −1.2, 12 and 17 wins, 11 and 10 losses, range −56 to +61: no difference on average, large ones both ways by world (the volume-based one is better at ρ = 0 and app volume, worse at ρ = 0.6 with a σⱼ spread). So S80 says "do not correct the raw `Wⱼ`"; it does not say that today's default beats the corrected one. Nothing dropped; both seeds and all six fits are in the output.
   *General:* none; a ranking in 36 worlds, `J` = 8, gamma noise.
+- S228. *[numerical; protocol committed before the run]* **Choosing the variances by gain against price no longer pays: "corrBS g/p" is worse than today's corrBS** (2026-12-23; corrects S57). `runs/gain-price-app.js`, output `gain-price-app.out.txt`; reference `S228, seed 2028, engine 99f80e2`, 1000 draws. *Why:* S57's rerun reversed, but its script is not the app's fit. S57's 24 worlds, fresh draws.
+  *Already seen before the run:* a scratch check on the same worlds with other draws (600 draws, seed 2026): mean +3.1, at most +17.7, worse in 15, better in none. So this confirms that result; it is no evidence about other worlds.
+  PRIMARY (g/p − corrBS/3): mean +3.4 ± 0.4 points of the floor (2 SE, upper bound), worse beyond 2 SE in 16 worlds, better in 0, even in 8; range −0.2 to +18.9 (app volume, σⱼ spread 2, ρ = 0.6, T = 5). Secondary, no verdict: always pooled +28.9 on average, up to +166; BLUP/3 − corrBS/3 −2.1, better in 9, worse in 5 (by at most 0.3).
+  With equal σⱼ, where pooling is right, g/p gains nothing beyond noise either. Nothing dropped; one seed, one run.
+  *General:* none; a ranking in 24 worlds, `J` = 8, gamma noise. That law (b) prices unshrunk variances is exact; a price for the shrunken ones is open.

@@ -2,7 +2,7 @@
 // The numbers come from the app's own files (L.E = app/engine.js, L.DataSets = app/data-sets.js), so a study and the page fit alike.
 //
 //   data    { X, w }: ratio X[j][t] and volume w[j][t] of unit j in period t, simulated or real. RULE for empty cells, here and in
-//           every fit: w = 0 means "not observed", whatever X says; a unit with no observed period gets the portfolio level
+//           every fit: w = 0 means "not observed", whatever number X holds (not NaN: write 0); a unit with no observed period gets the portfolio level
 //           (Engine.onObserved), one with a single period the pooled noise variance (Engine.requireYears).
 //   worlds  grid, regimes; Engine.makeWorld and draw
 //   real    csv(file) rows of studies/data/<file>, table(rows, …) → data; cas(...) the Schedule P triangles, casLinks, casLatest
@@ -42,10 +42,13 @@ function read(file) {
   files.set(file, crypto.createHash('sha256').update(text).digest('hex').slice(0, 8));
   return text;
 }
-/** Rows of a CSV with a header line as objects; `#` lines are comments. A field is a number if it reads as one and has no leading zero (codes stay text). */
+/** Rows of a CSV with a header line as objects; `#` lines are comments. A field is a number if it is written
+ *  as a plain decimal without leading zeros (codes stay text). Quoted fields with commas are refused. */
 function csv(file) {
   const [head, ...rows] = read(file).split(/\r?\n/).filter((l) => l && !l.startsWith('#')).map((l) => l.split(','));
-  const val = (s) => (s === '' || /^0\d/.test(s) || !Number.isFinite(+s) ? s : +s);
+  const val = (s) => (/^-?(0|[1-9]\d*)?(\.\d*)?(e[-+]?\d+)?$/i.test(s) && /\d/.test(s) && Number.isFinite(+s) ? +s : s);
+  const odd = rows.findIndex((r) => r.length !== head.length);
+  if (odd >= 0) throw new Error(`${file}: data row ${odd + 1} has ${rows[odd].length} fields, the header ${head.length}`);
   return rows.map((r) => Object.fromEntries(head.map((h, i) => [h, val(r[i])])));
 }
 /**
@@ -130,8 +133,8 @@ function tally(xs) {
   const s = xs.map(({ d, f }) => sig(d, 1e-9 * f)), pts = xs.map(({ d, f }) => 100 * d.m / f);
   return { worse: s.filter((x) => x > 0).length, better: s.filter((x) => x < 0).length, even: s.filter((x) => !x).length, n: xs.length, mean: sum(pts) / pts.length, min: Math.min(...pts), max: Math.max(...pts) };
 }
-/** Loss of a prediction p for an outcome y: squared error, Poisson deviance (p floored at 1e-9). */
-const LOSS = { se: (p, y) => (p - y) ** 2, pd: (p, y) => 2 * ((y > 0 ? y * Math.log(y / Math.max(p, 1e-9)) : 0) - (y - p)) };
+/** Loss of a prediction p for an outcome y: squared error, Poisson deviance (a prediction below 1e-9, negative ones too, counts as 1e-9). */
+const LOSS = { se: (p, y) => (p - y) ** 2, pd: (p, y) => { const q = Math.max(p, 1e-9); return 2 * ((y > 0 ? y * Math.log(y / q) : 0) - (y - q)); } };
 /** Total of s in % of the total of ref, and the SE of its difference to `base`, the entries (held-out years) as replicates. */
 function relative(s, ref, base) {
   const p = sum(ref) / 100;
@@ -195,8 +198,8 @@ function engineCommit() {
   if (process.env.STUDY_COMMIT) return process.env.STUDY_COMMIT;
   const git = (...a) => execFileSync('git', ['-C', __dirname, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   try {
-    const own = path.relative(__dirname, process.argv[1] || '');
-    return git('rev-parse', '--short=7', 'HEAD') + (git('status', '--porcelain', '--', '../../app', 'lib.js', own) ? '+' : '');
+    const root = path.join(__dirname, '../..'), loaded = Object.keys(require.cache).filter((f) => f.startsWith(root + path.sep));   // every file of the repo this run has loaded
+    return git('rev-parse', '--short=7', 'HEAD') + (git('status', '--porcelain', '--', ...loaded) ? '+' : '');
   } catch (e) { return 'unknown'; }
 }
 /**

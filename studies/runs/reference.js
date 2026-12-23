@@ -9,15 +9,22 @@ const { E, range, sum } = L, num = (x) => (x == null ? '–' : Number.isFinite(x
 const sim = (p, seed) => E.draw(E.makeWorld(p), E.rng(seed)).data;
 const cut = (d, lost) => ({ X: d.X.map((r, j) => r.map((x, t) => (lost(j, t) ? 0 : x))), w: d.w.map((r, j) => r.map((w, t) => (lost(j, t) ? 0 : w))) });
 const short = cut(sim({ J: 6, T: 6, rho: 0.3, noiseSpread: 1 }, 3), (j, t) => (j === 0 && t < 5) || j === 1 || (j === 2 && t === 0));
+const SMALL = 36;   // a draw whose eq. (39) τ̂² is negative while MINQUE's is not
 const DATA = {
   'simulated 8 × 10, ρ 0.3': sim({ J: 8, T: 10, rho: 0.3, noiseSpread: 1 }, 1),
   'simulated 20 × 5, ρ 0.6': sim({ J: 20, T: 5, rho: 0.6, volume: 4400 }, 2),
   'one region with 1 year, one with 0': short,
+  'small volumes, eq. (39) negative': sim({ J: 8, T: 5, rho: 0.3, noiseSpread: 1, volume: 50 }, SMALL),
+  'ρ̂ near 1': sim({ J: 6, T: 8, rho: 0.98, volume: 4400 }, 4),
   'Hachemeister 5 × 12': L.DataSets.hachemeister(),
   'workers’ comp. classes 1–30': L.table(L.csv('workerscomp.csv').filter((r) => r.CL <= 30), { unit: 'CL', period: 'YR', w: (r) => r.PR / 1e6, x: (r) => r.LOSS / r.PR }),
 };
 
-L.study({ S: 'reference', seed: [1, 2, 3] }, () => {
+L.study({ S: 'reference', seed: [1, 2, 3, SMALL, 4] }, () => {
+  // the page's corrBS and BLUP are the highest-numbered names
+  for (const [name, d] of Object.entries(DATA)) for (const [id, top] of [['vc', 'corrBS/3'], ['blup', 'BLUP/3']]) {
+    if (E.fitWith(id, d).rates.some((x, j) => !Object.is(x, L.fit(top)(d).rates[j]))) throw new Error(`the page's "${id}" is no longer ${top} (${name})`);
+  }
   for (const [name, d] of Object.entries(DATA)) {
     console.log(`\n${name}: ${d.X.length} units, ${sum(d.w.map((r) => r.filter((w) => w > 0).length))} cells, volume ${num(sum(d.w.map(sum)))}, Σ X ${num(sum(d.X.map(sum)))}`);
     console.log('fit          first rate     last rate      weighted mean  Σ rate²        z of the last  τ̂²');

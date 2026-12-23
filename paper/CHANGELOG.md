@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- §5, corrected: choosing between a variance per cohort and a pooled one by "gain against price" no longer beats correlated Bühlmann–Straub, whose variance step already shrinks (3.4 points worse on average; study S228). It was 1.2 points better with the variance step of the time.
+- §3 and "Common mistakes", corrected: what the full correlation table loses without correlation comes with a separate variance per cohort, not with the estimated correlations (study S6).
 - Three study numbers corrected after rerunning the old studies: the Hachemeister correlation is 0.33 before the trend is removed (0.50 with an older variance step), held-out years pick a truly better fit in 3–16% of draws (was 1–15%), and choosing on held-out years whether to clip `ẑ` is no longer listed as open (study S95: no difference seen).
 - §5, four new paragraphs: what a wrong `k` costs (the share of the gain lost is a squared relative error of a weight; an example in points), what to use when only a range for `k` is known, the price of a `k` fitted on the same data with the cohort included, and a routine for deciding whether a `k` is good enough (Findings 141, 142; by hand, not in Lean; known pieces credited).
 - §9, new subsection "How well is k known?": seven public portfolios. Often not to a factor two with 20 units; by the formula that costs little in four; five of seven fail the limits set beforehand, and later years neither confirm nor refute the formula.

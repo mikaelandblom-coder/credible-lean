@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUNS, MANIFEST = ROOT / 'studies/runs', ROOT / 'studies/manifest.json'
 LOCAL_DATA = ['studies/data/lgpif', 'studies/data/rma']  # not in git: downloaded (see the scripts' headers)
-TIMING = re.compile(r'^\s*\(\d+(\.\d+)? s\)\s*$|^Reference: ')  # the reference line names the commit, so it differs by design
+TIMING = re.compile(r'^\s*\(\d+(\.\d+)? s\)\s*$')
 NUM = re.compile(r'[-−+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?')
 
 
@@ -69,8 +69,17 @@ def normal(text):
     return '\n'.join(l.rstrip() for l in text.strip('\n').split('\n') if not TIMING.match(l))
 
 
+REF = re.compile(r'^Reference: .*$', re.M)
+
+
 def compare(saved, new):
-    """None if identical, else a short description of the difference."""
+    """None if identical, else a short description of the difference. The engine commit in the reference line may differ,
+    its seed, arguments and data not; outputs from before the library have no such line."""
+    ra, rb = REF.search(saved), REF.search(new)
+    bare = lambda m: re.sub(r', engine \w+\+?', '', m[0])
+    if ra and (not rb or bare(ra) != bare(rb)):
+        return f'the reference line differs: "{rb[0] if rb else "none"}"'
+    saved, new = REF.sub('', saved), REF.sub('', new)
     a, b = normal(saved).split('\n'), normal(new).split('\n')
     if a == b:
         return None
@@ -134,6 +143,9 @@ def execute(row, at, limit=600, jobs=None):
 def save_run(script, args, name, limit):
     """Run a committed script at HEAD, save what it prints, add its manifest row. Never replaces a saved output."""
     name = name or Path(script).stem
+    if not re.fullmatch(r'[\w.-]+', name):
+        print('--as takes a plain name (letters, digits, . _ -)')
+        return 1
     out, src = RUNS / f'{name}.out.txt', RUNS / Path(script).name
     dirty = git('status', '--porcelain', '--', 'app', 'studies/runs/lib.js', str(src)).strip()
     if dirty:
@@ -145,8 +157,8 @@ def save_run(script, args, name, limit):
     if out.exists():
         print(f'{out.name} exists: a saved output is the record. Use --as another-name.')
         return 1
-    row = {'out': None, 'script': src.name, 'runs': [args]}
-    st, detail, secs, text = execute(row, 'HEAD', limit)
+    row, sha = {'out': None, 'script': src.name, 'runs': [args]}, git('rev-parse', '--short=7', 'HEAD').strip()  # fixed now: HEAD may move during the run
+    st, detail, secs, text = execute(row, sha, limit)
     if st != 'no-output':
         print(f'{st}: {detail}')
         return 1
@@ -154,7 +166,7 @@ def save_run(script, args, name, limit):
     out.write_text(text, encoding='utf8')
     rows = [r for r in load() if not (r['out'] is None and r['script'] == src.name)]
     rows.append({'out': name, **{k: row[k] for k in ('script', 'runs')}, 'S': [ref[1]] if ref and ref[1][:1] == 'S' else [], 'seed': ref[2] if ref else '',
-                 'commit': git('rev-parse', '--short=7', 'HEAD').strip(), 'basis': 'saved'})
+                 'commit': sha, 'basis': 'saved'})
     save(rows)
     print(f'saved {out.relative_to(ROOT)} ({secs:.0f} s)' + (f'\n{ref[0]}' if ref else '; no reference line: S-number and seed are missing in the manifest'))
     return 0
@@ -203,7 +215,11 @@ def main():
     ap.add_argument('--limit', type=float, default=600)
     ap.add_argument('--keep')
     ap.add_argument('--record', action='store_true')
-    o = ap.parse_intermixed_args()
+    argv, extra = sys.argv[1:], []
+    if '--' in argv:  # everything after -- goes to the study, flags included
+        argv, extra = argv[:argv.index('--')], argv[argv.index('--') + 1:]
+    o = ap.parse_intermixed_args(argv)
+    o.args += extra
     if o.check:
         return check()
     if o.cmd == 'ci':

@@ -1291,7 +1291,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    *better* than BS in these worlds (second order: the clip's upward shift offsets the downward bias of `ẑ`). So
    the 2–10 points of S6/S50 are not the price of `ρ̂`. S101: they were the own-data `Wⱼ` of the variance blend
    at the time (+11 points at app volume, `T = 5`); with the current `Wⱼ` (S89) corrBS is 0.5–2 points better
-   than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4.
+   than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4. (Corrected 2026-12-23: this explains S50's corrBS. S6's full fit has no `Wⱼ`; its gap is there with no correlation in `K̂` and is still there today.)
 
 58. **Finding 57's `1/(JT − 1)` needs equal volumes: with a volume spread the price of a zero correlation can be
    9–15 times that share (counterexample, numerical with an exact first-order computation; S102,

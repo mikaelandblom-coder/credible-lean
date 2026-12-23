@@ -7,9 +7,13 @@ are the app's own (`L.E` = `app/engine.js`), so a study and the page always agre
 ## The one shape of data
 
 `{ X, w }`: `X[j][t]` is the ratio (claims per volume) of unit j in period t, `w[j][t]` its volume.
-**`w = 0` means "not observed"**, whatever `X` says; a year with volume and no claims is `w > 0, X = 0`.
-Every fit takes this and returns at least `{ rates, z, mu }`. A unit with no observed year gets the
+**`w = 0` means "not observed"**, whatever number `X` holds (write 0, not NaN); a year with volume and no claims is `w > 0, X = 0`.
+Every named fit takes this and returns at least `{ rates, z, mu }`. A unit with no observed year gets the
 portfolio level; one with a single year gets the others' pooled noise variance.
+
+**Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `thesis/1` (the thesis's full
+covariance table), `corrBS/1`, `/2`, `/3` and `BLUP/1`, `/2`, `/3`; the highest number is the app's fit today. What the numbers mean:
+the comment above `FITS` in `app/engine.js`.
 
 ## A simulated study
 
@@ -34,8 +38,24 @@ L.study({ S: 'S999', seed: SEED }, () => {
 });
 ```
 
-A fit never sees `levels` or `world.truth`; only the score does. Report the three regimes (`L.regimes`),
-not one. For many worlds use `L.mapWorlds` (all cores); model: `blup-verdict.js`.
+A fit never sees `levels` or `world.truth`; only the score does. `best` is the floor: the best blend with the
+true parameters. The options of a world and their defaults: the comments at `DEFAULTS` in `app/engine.js`
+(`rho`, `noiseSpread`, `spread`, `minT`, ...). Report the three regimes (`L.regimes`), not one; `thesisShape` sets
+`noiseSpread` and `spread` itself, so spread it last and don't cross it with those axes.
+
+Many worlds, on all cores:
+
+```js
+function runWorld(p) { /* its own E.rng(seed); returns plain data, no functions */ return { d: L.paired(a, b), f: floor }; }
+L.study({ S: 'S999', seed: SEED }, async () => {
+  const rows = await L.mapWorlds(__filename, worlds, runWorld, jobs);   // jobs from L.args; print only after this line
+  const t = L.tally(rows);   // { worse, better, even, n, mean, min, max }: beyond 2 SE, in % of each floor
+});
+```
+
+`runWorld` stands at the top level of the file. One seed for all worlds makes the worlds dependent: a ± for a
+mean over worlds then has to be computed draw by draw. Models: `gain-price-app.js` (simple, with a full protocol),
+`blup-verdict.js`. Check with `grep -l 2026 studies/runs/*.js` whether your seed has been used on the same worlds.
 
 ## A study on real data
 
@@ -74,7 +94,10 @@ Few held-out years make the SE itself uncertain: say how many there were.
   per draw or held-out year, to `L.meanSE`, `L.paired`, `L.relative`.
 
 `L.fit('corrBS')` without a number does not exist: name the version. `E.fitVC` and `E.fitBLUP` called
-directly use the default of the day, which has changed twice (`FITS` comment); don't use them in a study.
+without options use the default of the day, which has changed twice. With every option written out they are fine:
+`E.fitVC(d, { vcW: 'kappa', tau: 'minque', pooled: true })` is `corrBS/3` with one pooled variance. Other fits of the page
+(`E.fitVCGP`, `E.fitGroups`, `E.gainPrice`, the `MODELS` entries) also call the default inside: give the one you study a name in
+`FITS`, or check on every draw that it equals the named fit it builds on. Some of them need complete histories.
 
 ## Running, saving, citing
 
@@ -82,7 +105,7 @@ directly use the default of the day, which has changed twice (`FITS` comment); d
    shows results.
 2. `python3 scripts/studies.py save example.js 400` runs the committed script in a clean copy, writes
    `example.out.txt` and its row in `studies/manifest.json`. It never overwrites an output; another
-   setting gets `--as other-name`.
+   setting gets `--as other-name`, and flags for the study go after `--`: `save example.js -- 400 --only=a`.
 3. The last line of the output is the reference. Cite it like this:
    `S230, seed 2026, engine 968798e` (plus the arguments, if any). `+` after the commit means uncommitted code: not citable.
 4. The log entry goes in `studies/LOG.md` (index row and text).
@@ -95,10 +118,11 @@ engine. The manifest says per output whether its commit is **verified** (rerun, 
 ## Guard
 
 CI runs `python3 scripts/studies.py ci`: the rows marked `"ci": true` must print their saved numbers on the
-current engine. `reference.js` prints every named fit on five small data sets. If it fails, a name
+current engine. `reference.js` prints every named fit on seven small data sets, to 10 digits, and checks that the page's corrBS and BLUP are the
+highest-numbered names. If it fails, a name
 changed its meaning: undo it, or give the new behaviour a new name. A new name makes the output longer:
 save it under a new `--as` name, mark that row `ci` and unmark the old one. Never edit a saved output.
-Not guarded: worlds' options and fits outside `FITS` (the app's tests cover part of them).
+Not guarded: changes that touch none of the seven data sets, worlds' options and fits outside `FITS` (the app's tests cover part of them).
 
 ## What must stay separate
 

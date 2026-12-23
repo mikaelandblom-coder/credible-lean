@@ -648,7 +648,7 @@ what was built, studied and proved. Order as they stood in the plan.
   statistics (Prasad–Rao g₃). It decides the sign in all clear cases of S53. *2026-11-24:* closed-form
   laws (S56): fitting BS costs ≈ (2/J)·T/(T − 1)·(1 − z)/z, own variances ≈ z(1 − z)·2/(T − 1), valid for
   z ≥ 0.6. `Engine.gainPrice` (Node test) chooses region against pooled variances by exact gain against
-  law (b). Regret ≤ 3.3, 1.2 points better than corrBS on average (S57). *Built 2026-11-24:* the panel
+  law (b). Regret ≤ 3.3, 1.2 points better than corrBS on average (S57). (Corrected 2026-12-23: 3.4 worse than today's corrBS, S228.) *Built 2026-11-24:* the panel
   "Gain against price" in the card "Is correlation worth modelling?" (`renderGainPrice`), and the fit
   "corrBS g/p" (`fitVCGP`). Conditional recipes: a step may carry `branch` (labels in `RECIPES[id].branches`),
   the fit reports the `branch` it took, and `recipeSteps(id, { branch })`, the recipe test, the page

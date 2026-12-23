@@ -1,0 +1,34 @@
+J = 8, gamma noise, 1000 draws per world. MSE in % of the best blend; differences to corrBS/3 in points, paired ± 2 SE.
+world                       | corrBS |  g/p   | pooled | BLUP/3 | g/p pools | g/p − corrBS   | pooled − corrBS | BLUP − corrBS
+app spread 0 rho 0 T=5      |    110 |    111 |    111 |    110 |     80%   | 1.5 ± 0.8      | 1.7 ± 1.1       | 0.2 ± 0.2
+app spread 0 rho 0 T=10     |    107 |    109 |    110 |    108 |     84%   | 1.1 ± 0.5      | 2.9 ± 0.9       | 0.2 ± 0.1
+app spread 0 rho 0.6 T=5    |    103 |    102 |    103 |     93 |     91%   | -0.1 ± 0.3     | 0.1 ± 0.5       | -9.3 ± 2.6
+app spread 0 rho 0.6 T=10   |    104 |    104 |    104 |     97 |     97%   | -0.2 ± 0.2     | -0.0 ± 0.3      | -7.2 ± 2.9
+app spread 1 rho 0 T=5      |    128 |    134 |    146 |    128 |     55%   | 6.1 ± 2.0      | 17.9 ± 4.9      | 0.3 ± 0.2
+app spread 1 rho 0 T=10     |    116 |    117 |    132 |    116 |     23%   | 1.4 ± 0.5      | 16.7 ± 3.8      | 0.3 ± 0.2
+app spread 1 rho 0.6 T=5    |    134 |    143 |    153 |    130 |     60%   | 9.0 ± 2.0      | 19.2 ± 4.4      | -4.2 ± 1.6
+app spread 1 rho 0.6 T=10   |    114 |    115 |    132 |    110 |     18%   | 1.6 ± 0.5      | 17.9 ± 3.8      | -3.9 ± 2.1
+app spread 2 rho 0 T=5      |    199 |    213 |    308 |    200 |     18%   | 13.1 ± 3.0     | 108.4 ± 18.0    | 0.2 ± 0.4
+app spread 2 rho 0 T=10     |    144 |    144 |    222 |    145 |      0%   | 0.0 ± 0.0      | 77.9 ± 11.6     | 0.1 ± 0.2
+app spread 2 rho 0.6 T=5    |    235 |    254 |    401 |    228 |     15%   | 18.9 ± 4.5     | 166.5 ± 23.1    | -7.2 ± 2.1
+app spread 2 rho 0.6 T=10   |    152 |    152 |    258 |    145 |      0%   | 0.0 ± 0.0      | 106.6 ± 12.3    | -7.1 ± 2.0
+thesis spread 0 rho 0 T=5   |    103 |    104 |    104 |    103 |     99%   | 1.2 ± 0.6      | 1.3 ± 0.8       | 0.1 ± 0.2
+thesis spread 0 rho 0 T=10  |    102 |    102 |    103 |    102 |     97%   | 0.2 ± 0.4      | 0.4 ± 0.4       | 0.0 ± 0.1
+thesis spread 0 rho 0.6 T=5 |     99 |    100 |    100 |     94 |    100%   | 0.2 ± 0.2      | 0.2 ± 0.2       | -5.2 ± 3.4
+thesis spread 0 rho 0.6 T=10 |    100 |    100 |    100 |     98 |    100%   | -0.0 ± 0.1     | -0.0 ± 0.1      | -2.2 ± 2.6
+thesis spread 1 rho 0 T=5   |    110 |    114 |    119 |    110 |     83%   | 4.3 ± 1.1      | 9.1 ± 2.6       | 0.1 ± 0.1
+thesis spread 1 rho 0 T=10  |    104 |    104 |    111 |    104 |     30%   | 0.7 ± 0.3      | 7.5 ± 1.8       | 0.1 ± 0.1
+thesis spread 1 rho 0.6 T=5 |    110 |    115 |    117 |    110 |     91%   | 5.5 ± 1.1      | 7.4 ± 2.0       | -0.2 ± 2.3
+thesis spread 1 rho 0.6 T=10 |    102 |    103 |    108 |    101 |     27%   | 0.6 ± 0.3      | 5.6 ± 1.4       | -0.7 ± 2.0
+thesis spread 2 rho 0 T=5   |    131 |    139 |    160 |    131 |     40%   | 8.0 ± 1.5      | 29.8 ± 5.6      | 0.1 ± 0.2
+thesis spread 2 rho 0 T=10  |    112 |    112 |    142 |    112 |      0%   | 0.0 ± 0.0      | 29.4 ± 4.4      | 0.2 ± 0.2
+thesis spread 2 rho 0.6 T=5 |    135 |    145 |    174 |    132 |     36%   | 9.4 ± 1.8      | 38.5 ± 7.1      | -3.0 ± 1.4
+thesis spread 2 rho 0.6 T=10 |    111 |    111 |    139 |    108 |      0%   | 0.0 ± 0.0      | 27.6 ± 4.3      | -3.0 ± 1.7
+
+Summary (beyond 2 SE, paired):
+  g/p − corrBS/3:      worse in 16, better in 0, even in 8 of 24; mean 3.4, range -0.2 to 18.9 points
+  pooled − corrBS/3:   worse in 20, better in 0, even in 4 of 24; mean 28.9, range -0.0 to 166.5 points
+  BLUP/3 − corrBS/3:   worse in 5, better in 9, even in 10 of 24; mean -2.1, range -9.3 to 0.3 points
+
+Primary: g/p − corrBS/3, mean over the 24 worlds 3.4 ± 0.4 points (2 SE, upper bound). By the protocol's reading: g/p is worse than corrBS/3.
+Reference: S228, seed 2028, engine 99f80e2, args 1000

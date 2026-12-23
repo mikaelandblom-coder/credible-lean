@@ -364,3 +364,25 @@ test('Two years: the fits run, the jackknife has nothing to refit and says NaN i
     assert.ok(f.msep.every(Number.isNaN) && f.typical.every(Number.isNaN));
   }
 });
+
+test('Only one region with a spread of its own: no pair informs ρ̂, so ρ̂ = 0 whatever the rounding; one observed region is refused', () => {
+  const only = (d, keep) => ({ w: d.w.map((r, j) => r.map((x, t) => (keep(j, t) ? x : 0))), X: d.X.map((r, j) => r.map((x, t) => (keep(j, t) ? x : 0))) });
+  for (let seed = 1; seed <= 300; seed++) {
+    const d = E.draw(E.makeWorld({ J: 5, T: 6, rho: 0.4, noiseSpread: 1 }), E.rng(seed)).data, one = only(d, (j, t) => j === 0 || t === 5);
+    const p = E.vcEstimate(one), up = E.vcEstimate({ X: one.X, w: one.w.map((r) => r.map((x) => 1.1 * x)) });
+    assert.equal(p.rhoRaw, 0); assert.equal(up.rhoRaw, 0);
+    assert.ok(E.fitVC(one).rates.concat(E.fitBLUP(one).rates).every(Number.isFinite));
+  }
+  const d = E.draw(E.makeWorld({ J: 5, T: 6 }), E.rng(1)).data, apart = only(d, (j, t) => (j === 0 ? t < 3 : j === 1 && t >= 3));
+  const two = { X: apart.X.slice(0, 2), w: apart.w.slice(0, 2) };   // no common year
+  assert.equal(E.vcEstimate(two).rhoRaw, 0); assert.ok(E.fitVC(two).rates.every(Number.isFinite));
+  for (const id of ['vc', 'blup', 'grp', 'corr', 'bs']) assert.throws(() => E.fitWith(id, only(d, (j) => j === 0)), /only one region/);
+});
+
+test('Leave one year out on two years: a fit that needs two years has no score (NaN); premium refuses a fit with a region left out', () => {
+  const { data } = E.draw(E.makeWorld({ J: 5, T: 2 }), E.rng(3));
+  for (const f of [E.fitBS, E.fitVC, E.fitBLUP]) assert.ok(Number.isNaN(E.loyoLoss(data, f)));
+  assert.ok(Number.isFinite(E.loyoLoss(data, E.fitPool)));
+  const { data: gap } = withShortRegion(4, 0);
+  assert.throws(() => E.premium(E.fitWith('blup', gap), gap, gap.w.map(() => 500)), /fit.fitted/);
+});

@@ -436,6 +436,7 @@
   function requireYears(data) {
     const n = histLen(data).n, empty = n.reduce((a, x, j) => (x < 1 ? a.concat(j + 1) : a), []);
     if (empty.length) throw new Error(`region ${empty.join(', ')} has no observed year: leave it out of the fit (fitWith does, and gives it the portfolio level)`);
+    if (n.length < 2) throw new Error('only one region has observed years: the level variance needs at least two');
     if (!n.some((x) => x > 1)) throw new Error('no region has two observed years, so the noise variance cannot be estimated');
     return n;
   }
@@ -780,6 +781,7 @@
    */
   function premium(fit, data, wNext, levelMSE) {
     if (!fit.K) return null;
+    if (fit.K.length !== data.w.length) throw new Error('premium: a region without an observed year has no K̂; give the fit and the data of the fitted regions (fit.fitted)');
     const wt = data.w.map(sum), J = wt.length, tau2 = fit.tau2;
     const { b, s2 } = bestBlendWeights(fit.K, tau2);
     const level = levelMSE || fit.levelMSE || Array.from({ length: J }, (_, j) => blendMSE(fit.K, tau2, b, s2, j, fit.z[j]));
@@ -1130,7 +1132,8 @@
    *   the kurtosis terms;  own variances ≈ zⱼ(1 − zⱼ)·2/(T − 1) (law (b): the proved upper bound,
    *   Cumulants.ownPrice_sub_pooled_le_of_balanced; the exact balanced form is (1 − 1/J)² times it,
    *   Cumulants.ownPrice_sub_pooled_of_balanced, `opts.lawB = 'exact'`; S57 kept the bound: same mean
-   *   regret, worst case 3.3 against 4.9, the slack offsetting the law's understatement at low z).
+   *   regret, worst case 3.3 against 4.9, the slack offsetting the law's understatement at low z;
+   *   that was corrBS/1: with corrBS/3 the exact form does better and neither beats corrBS, S58 and S228).
    * Estimating one ρ is nearly free (S54). The BLUP uses the same K̂ as the blend but reads its errors
    * differently: its extra weight price has no sign (Finding 45, BlupPrice.lean, F.blupPrice) and the cross
    * term is unknown, so it gets no verdict here (S74: the BLUP wins unbalanced). The trade-off decided is the
@@ -1210,7 +1213,7 @@
   }
 
   /**
-   * corrBS with the variance step chosen by gain against price (studies S57): corrBS up to K̂, then
+   * corrBS with the variance step chosen by gain against price (study S57; no longer better than corrBS, S228): corrBS up to K̂, then
    * Engine.gainPrice on that K̂; if its verdict is 'pooled', σ̃ⱼ², ρ̂, τ̂² and K̂ are redone with one pooled
    * σ̂² (fitVC pooled). b, z and the rates come from the chosen table.
    */
@@ -1235,19 +1238,20 @@
    *   L = Σₛ Σⱼ wⱼₛ (rateⱼ⁽⁻ˢ⁾ − Xⱼₛ)² / Σₛⱼ wⱼₛ.
    * Years are independent, so E L = (MSE of the rates from T − 1 years) + (noise of the held-out
    * cell), the second term the same for every fit: the difference of two fits' L estimates the
-   * difference of their MSEs, with no tuning. A refit that throws counts as the pooled mean.
+   * difference of their MSEs, with no tuning. A refit that throws counts as the pooled mean; NaN when no year leaves
+   * a region with two observed years (T = 2): then nothing was refitted and there is no score.
    */
   function loyoLoss(data, fitFn) {
     const T = data.X[0].length, J = data.X.length;
-    let num = 0, den = 0;
+    let num = 0, den = 0, scored = false;
     for (let s = 0; s < T; s++) {
       const sub = { w: data.w.map((row) => row.filter((_, t) => t !== s)), X: data.X.map((row) => row.filter((_, t) => t !== s)) };
       if (data.grp) sub.grp = data.grp;
       let rates;
-      try { rates = onObserved(sub, fitFn).rates; } catch (e) { const m = cohortMeans(observedPart(sub).data).m; rates = data.w.map(() => sum(m) / m.length); }
+      try { rates = onObserved(sub, fitFn).rates; scored = true; } catch (e) { scored = scored || Math.max(...histLen(sub).n) > 1; const m = cohortMeans(observedPart(sub).data).m; rates = data.w.map(() => sum(m) / m.length); }
       for (let j = 0; j < J; j++) { num += data.w[j][s] * (rates[j] - data.X[j][s]) ** 2; den += data.w[j][s]; }
     }
-    return num / den;
+    return scored ? num / den : NaN;
   }
 
   /** The BLUP chosen by leave-one-year-out loss between BLUP taper and BLUP on corrBS's K̂ (S49). */
@@ -1301,7 +1305,8 @@
     const levelMSE = D.map((d, j) => linMseL(K, L, j, d)), mu = sum(b.map((x, i) => x * m[i]));
     const warnings = lam + th <= 0 ? ['λ̂ and φτ²^ ≤ 0, set to 0: every region gets the portfolio level'] : [];
     const notes = [`λ̂ = ${lamRaw.toPrecision(3)}, φτ²^ = ${thRaw.toPrecision(3)}${thRaw <= 0 ? ' (≤ 0: no shared level, set to 0)' : ''}; φ̂ = ${lam + th > 0 ? (th / (lam + th)).toFixed(2) : '—'}.`];
-    const explain = () => fitVC(data).steps.filter((x) => !['τ̂²', 'K̂', 'b', 'z', 'rates'].includes(x.name)).concat([
+    const base = fitVC(data);   // fitted now, so that the steps read later belong to these data
+    const explain = () => base.steps.filter((x) => !['τ̂²', 'K̂', 'b', 'z', 'rates'].includes(x.name)).concat([
       { name: 'pairs P̂ᵢⱼ', formula: F.grpPairs, values: [P.length], badge: 'proved', lean: 'Credibility.Model.pairHat_unbiasedG', note: `${pairs.filter((x) => !x[2]).length} pairs within groups, ${pairs.filter((x) => x[2]).length} across; the noise estimates of eq. (39), unbiased for any correlation` },
       { name: 'first pass', formula: F.grpFirst, values: [lam0, th0], badge: 'proved', lean: 'Credibility.Model.phiTauPooled_unbiasedG', note: 'unbiased for any weights summing to one on each side' },
       { name: 'λ̂, φτ²^', formula: F.grpGLS, values: [lamRaw, thRaw], badge: 'proved', lean: 'Credibility.Model.phiTauPool_blue_optimal', note: 'least variance among unbiased pools for the true V; V̂ from the first pass under normal formulas, Dₚ = μ̂ᵢ − μ̂ⱼ, N̂ₚ the pair’s noise on Σ̂. With V̂ from the same data it is not exactly unbiased: λ̂ runs 20–40% high in 12-region worlds, the first pass does not (still the slightly better blend in simulation)' },
@@ -1797,10 +1802,12 @@
     const sd = s2.map(Math.sqrt);
     // opts.rhoOwn (G1c, Finding 48, S81: not a default): ρ̂'s denominator from the own σ̂ⱼ instead of the σ̃ⱼ.
     const sdr = opts && opts.rhoOwn ? own.map((x, j) => (nj[j] > 1 ? Math.sqrt(x) : sd[j])) : sd;
+    // a pair with a one-year region has Qᵢⱼ and its denominator exactly 0: skipped, so that rounding cannot stand in for ρ̂;
+    // no informative pair at all: ρ̂ = 0
     let qn = 0, qa = 0;
-    for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) { qn += Q[i][j]; qa += sdr[i] * sdr[j] * (N[i][j] + S[i][j] ** 2 / (wt[i] * wt[j])); }
+    for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) if (nj[i] > 1 && nj[j] > 1) { qn += Q[i][j]; qa += sdr[i] * sdr[j] * (N[i][j] + S[i][j] ** 2 / (wt[i] * wt[j])); }
     if (P && P.q) qn += P.q * qa;
-    const rhoRaw = qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
+    const rhoRaw = qa === 0 && qn === 0 ? 0 : qn / qa, rho = Math.min(Math.max(rhoRaw, 0), 1 - 1e-9);
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const tt = thesisTau(m, wt, Sig);
     // τ̂² (default: one-step MINQUE, studies/LOG.md S167, Finding 111; no hand-set prior):
@@ -2251,7 +2258,7 @@
    * Fits by a fixed name, for studies: a name always means the same estimator. When a default changes, the new one gets
    * the next number and the old entry stays, so an old call keeps its numbers (guard: studies/runs/reference.js in CI).
    * Regions without an observed year: onObserved. The page uses MODELS, whose `vc` and `blup` are the highest numbers here.
-   *   corrBS/1, BLUP/1  Wⱼ from the yearly terms, τ̂² by eq. (39): fitVC's default until 2026-11-29 (S92)
+   *   corrBS/1, BLUP/1  Wⱼ from the yearly terms, τ̂² by eq. (39): fitVC's default until 2026-11-29 (S92; for complete histories, the only ones it took then)
    *   corrBS/2, BLUP/2  Wⱼ from the volumes, τ̂² by eq. (39): until 2026-12-13 (S167)
    *   corrBS/3, BLUP/3  Wⱼ from the volumes, τ̂² by one-step MINQUE
    *   thesis/1          the thesis's full K̂ with its damping (fitCorr)
@@ -2465,7 +2472,7 @@
     const upto = RECIPES.vc.steps.findIndex((x) => x.name === 'K̂') + 1;
     const pooledRedo = RECIPES.blupPool.steps.filter((x) => ['σ̃ⱼ²', 'ρ̂', 'τ̂²', 'K̂'].includes(x.name)).map((x) => Object.assign({}, x, { name: `${x.name} (pooled)`, branch: 'pooled' }));
     RECIPES.vcGP = {
-      intro: 'Correlated Bühlmann–Straub, with the variance step decided by the data: region variances σ̃ⱼ² when their exact gain on K̂ exceeds their first-order price, else one pooled σ̂² (in simulation: regret at most 3 points against the better of the two, 1.2 points better than corrBS on average). Nothing to tune.',
+      intro: 'Correlated Bühlmann–Straub, with the variance step decided by the data: region variances σ̃ⱼ² when their exact gain on K̂ exceeds their first-order price, else one pooled σ̂² (in simulation it does not beat corrBS, whose region variances are already shrunk: 3.4 points of the floor worse on average, up to 19 with a wide spread of region variances and 5 years). Nothing to tune.',
       branches: { pooled: 'the gain of region variances is below their price' },
       steps: RECIPES.vc.steps.slice(0, upto).concat(
         [{ name: 'variances: gain against price', formula: F.gainPrice, badge: 'not proved yet', gap: 'G1', note: 'the gain is exact for the fitted K̂ (CoreMoments.mse_blend_eq_blup_add); the price is a first-order law (holds for ẑ ≥ 0.6), proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced)' }],

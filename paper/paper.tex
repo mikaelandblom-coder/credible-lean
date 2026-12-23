@@ -1057,7 +1057,7 @@ negative weight on its own data.
     (\app{Regions: Fits}, ``common'').
   \item \emph{The price of ignoring correlation is for true parameters.}
     With fitted ones the comparison can turn: where there is no
-    correlation, estimating it costs a little against plain
+    correlation, the full table with a variance per cohort loses a little to plain
     Bühlmann--Straub (Section~\ref{sec:estimation}, \study{6}). Use the bound as a quick ``can I ignore it?'' test, with $\hat\rho$
     in place of $\rho$.
 \end{itemize}
@@ -1597,7 +1597,7 @@ constant (\study{36}). How much to damp? The best fixed $\theta$ grows with the 
 and with the length of the history, from 0 without correlation to nearly 1 at $\rho = 0.9$
 or 20 years, and no damping at all ($\theta = 1$) is risky with short histories: with five
 years and eight regions, $\hat K$ fails to be positive definite in nearly a quarter of the
-draws (\study{1}). Damping is not free either: with the true correlations it has a proved
+draws (\study{1}, \study{2}). Damping is not free either: with the true correlations it has a proved
 worst-case bound, between none at $\theta = 1$ and the bound for ignoring correlation at
 $\theta = 0$ (\hb{res:ignoreCorr}{18}; Section~\ref{sec:special}).
 
@@ -1728,7 +1728,7 @@ for each data situation. ``S'' numbers are study findings
   \toprule
   Situation & Start with & Evidence \\
   \midrule
-  No sign of correlation & Bühlmann--Straub, or the fit above, at negligible cost in simulation ($\hat\rho$ clipped at 0) & \study{6}, \study{101} \\
+  No sign of correlation & Bühlmann--Straub, or the fit above, at negligible cost in simulation ($\hat\rho$ clipped at 0) & \study{101} \\
   Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
   Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{34}) & \study{52}, \study{72}, \study{74} \\
   Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
@@ -1819,9 +1819,11 @@ cohorts, five periods, $z = 0.2$: 161\% of the known-parameter error to first or
 269\% untruncated, 51\% truncated). The exact formula is by hand, not in Lean
 (\finding{127}, \hb{res:fitWorth}{70}); for the balanced model it is in Peixoto and
 Harville (1986), truncated fit included. The app's ``gain against
-price'' step chooses the fit by comparing the two. It is never more than 3.3 points of error
-from the best fit in hindsight, and on average 1.2 points better than always using correlated
-Bühlmann--Straub (\study{57}).
+price'' step chooses between a variance per cohort and one pooled variance by comparing the two. With the
+variance step of the time that was on average 1.2 points better than always using correlated
+Bühlmann--Straub (\study{57}). Today's step already shrinks each cohort's variance, and the choice no
+longer pays: 3.4 points worse on average over the same 24 worlds and up to 19, because the price
+is that of unshrunk variances (\study{228}). Keep the shrunken variances.
 
 Heavy tails change both sides of this comparison, and not in the direction one
 would guess; Section~\ref{sec:beyond} explains how.
@@ -2166,8 +2168,9 @@ sets like it (\study{26}).
     construction.
   \item \emph{Don't fit more covariances than the data carry.} Without
     correlation, the full correlation table loses to Bühlmann--Straub
-    (\study{6}): that is the cost of estimating correlations that
-    are not there. Feasible GLS has the same weakness. One pooled correlation
+    (\study{6}). Undamped, part of that is the cost of estimating correlations that
+    are not there, and feasible GLS has the same weakness; damped, what remains comes with a
+    separate variance per cohort. One pooled correlation
     is cheap: with equal volumes its first-order price is that of
     Bühlmann--Straub divided by $JT - 1$ (\finding{57}); a volume spread
     raises that share (nine times at a ratio of $100$, \finding{58}), but
