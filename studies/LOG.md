@@ -531,6 +531,9 @@ and with three ways to force exposure balance Σⱼ wⱼ*μ̂ⱼᵇ = Σⱼ wⱼ
     at ρ > 0 (the biggest region, partly hedged by the others); ẑ lands above 1 by estimation noise.
     Capping ẑ at 1 (thesis eq. (34)) changes the error by less than 0.5 point in every world
     (numerical).
+    **Updated 2026-12-23** (S28, S29; rerun on today's engine): z > 1 is now in 0 % of draws at σⱼ spread, ρ = 0.6, J = 8, T = 10 (was ≈ 40 %; still 20 % with equal σⱼ), an effect of
+    the volume-based Wⱼ. A shift costs +7 to +16 points at ρ = 0.3 and +14 to +39 at ρ = 0.6 (up to a third more error; J = 20: 116 → 155), 37–58 % of the
+    gain over BS ("half or more" was loose already: 33–60 % in the saved output). The unstable example 109 → 208 is now 109 → 128. The exact parts are unchanged.
   *General:* partly: res:clipZ and Finding 36 (clipping is harmless iff z* ∈ [0, 1], and for a held-out ẑ); an in-sample ẑ is open (S83).
 
 App: corrBS moves these three flags from warnings to notes ("expected under correlation", or
@@ -1489,6 +1492,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     own spread. Candidate default: model Wⱼ (PLAN Pending); it still leaves σ̂ⱼ² = 0 a valid value, so the
     loss-free guard (S87) is separate. Under skew the normal-theory 2/(T − 1) is too small; a pooled kurtosis
     (S87's κ̂ attempt truncated at 0 on workers' comp) is the next refinement.
+    **Note 2026-12-23** (rerun): S88's rows are the variance step of the time and reproduce when it is named (corrBS/1). In its simulated world (J = 8, σⱼ spread 2, ρ = 0.3)
+    today's corrBS/3 is worse at T = 2 (505 against 432 % of the floor), equal at T = 3 and better at T = 5 and 10 (229 against 234, 144 against 180); no paired error.
+    The small lines printed NaN today ("model", workers' compensation) are the script's own helper, which sums over a class with one observed year.
   *General:* proved: Finding 51 and res:vcW.
 - S89. *[exact + numerical]* **The variance blend with a volume-aware noise** (PLAN "The variance blend's root
     issue"; owner 2026-11-29: the intuitions (i)–(iii) are hypotheses, follow what the math proves). `runs/vc-kappa.js`.
@@ -1519,6 +1525,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     1.3–3.3× BS's error in every claim world: small classes with few or no claims get ζⱼ ≈ 1 and a near-zero
     σ̃ⱼ² (S87–S88 in general). Engine fix in the same commit: `rng().gamma` for shape < 1 (it returned NaN, so
     the shrink world failed for cells below 250 units).
+    **Note 2026-12-23** (rerun): the 1.3–3.3× is the default of the time, own-data Wⱼ with eq. (39)'s τ̂²; with MINQUE's τ̂² the same Wⱼ gives 1.2–1.9×, and today's
+    default 91–102 % of BS's error in the same worlds (200 draws, no paired error).
   *General:* proved: res:vcKappa.
 - S90. *[numerical]* **Is the workers' comp gain beyond chance?** (owner, 2026-11-29). `runs/workerscomp-signif.js`
     (the S89 fits, now in `runs/vc-kappa-lib.js`). Held out as S89 (k = 2..6), paired bootstrap over the 121
@@ -1533,6 +1541,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     4% are within noise. The case for the safe variance blend rests on the simulated claim worlds (S89: own-data
     Wⱼ 1.3–3.3× BS), not on this data set. The relative target (σ² ∝ μ) is the one variant that is reliably
     worse.
+    **Updated 2026-12-23** (S86, S90, S91; rerun on today's engine): cBS over BS 96.2 [95.0, 101.0], P 0.89 for all classes (was 99.9), 98.4 [94.7, 101.2] for the small ones: closer, still
+    not distinguishable. Classes without losses no longer get the rate 0 (1.16–1.49 now, S92). S91's variance function is now worse than cBS beyond its interval, 104.8
+    [102.7, 106.7] (was 101.0 [99.6, 106.2]). "model W" prints NaN today: the scripts' own helper sums over a class with one observed year.
   *General:* none: one data set.
 - S91. *[numerical]* **A variance function for the class variances** (owner, 2026-11-29; Frees et al. 2001, literature
     §10ab; S87). `runs/workerscomp-varfn.js`. Two parameters in place of 121 variances: σⱼ² = φ·rⱼᵖ, rⱼ the BS rate

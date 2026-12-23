@@ -9,13 +9,14 @@ source, the commit whose copy of the repo gives the saved output, and what a rer
   python3 scripts/studies.py show blup-price         one row in words, with the short reference
   python3 scripts/studies.py rerun blup-price        rerun on the recorded commit, compare with the saved output
   python3 scripts/studies.py save my-study.js 400            run a committed script at HEAD, save its output and add its row
-        [--as NAME]  name of the output (default: the script's)
+        [--as NAME]  name of the output (default: the script's)   [-- --flag ...]  flags for the study itself
   python3 scripts/studies.py rerun blup-price --at HEAD      the same script and arguments on another commit
         [--at WORK]  the files as they are now (uncommitted changes included)
         [--limit S]  stop after S seconds (default 600)   [--keep FILE]  write the new output there   [--record]  store the result
 
 A rerun works in a temporary copy (git archive), so it never touches a saved output. Rows are compared character for
-character, except lines that only print the running time ("(12 s)") and the runner's "Reference: ..." line. `commit` is "verified" when a rerun gave the saved
+character, except lines that only print the running time ("(12 s)") and the engine commit in the runner's
+"Reference: ..." line. `commit` is "verified" when a rerun gave the saved
 output, "saved" when `save` made the output on that commit, "inferred" when it is only the commit that last changed the
 output (renames followed), "no saved output" when there is none.
 Statuses: identical / different / timeout (ran out of time: untested, not "fine") / failed / no-output (nothing saved).

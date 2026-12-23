@@ -1745,7 +1745,7 @@
     const own = Q.map((row, j) => (nj[j] > 1 ? row[j] / (nj[j] - 1) : NaN));   // Tⱼ − 1: each region's own history
     const var2 = own.map((_, j) => j).filter((j) => nj[j] > 1), J2 = var2.length, of2 = (a) => (J2 === J ? a : var2.map((j) => a[j]));
     // opts.vcW: 'kappa' (default, the volume-aware Wⱼ below) or 'own' (Wⱼ from the region's own yearly terms,
-    // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds, S89; ζⱼ = 1 for a loss-free region).
+    // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds with eq. (39)'s τ̂², S89, 1.2–1.9× with MINQUE; ζⱼ = 1 for a loss-free region).
     const ownW = !!(opts && (opts.vcW === 'own' || opts.corrW || opts.pooled));   // pooled: ζⱼ = 0, the plain mean as before
     const W = own.map((sj, j) => {
       const k = nj[j], u = [];
@@ -1902,7 +1902,7 @@
       bNeg: `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
         (expected.bNeg ? '; the best weights for the true K have negative entries too' : ''),
       offBalance: `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
-        (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about 30% more error' : ''),
+        (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about a third more error' : ''),
     };
     const warnings = [], notes = [];
     for (const k in flags) if (flags[k]) {

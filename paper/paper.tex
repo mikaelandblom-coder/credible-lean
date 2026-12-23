@@ -1414,8 +1414,9 @@ Three ways come to mind, and all of them cost accuracy.
     their best $z_j$, even below zero. In the app's study worlds it costs up
     to 96\% more error than the best blend.
   \item \emph{Recompute the collective} the Bühlmann--Straub way, as the
-    $(1 - z_j)$-weighted mean of the cohort estimates. It is the worst of
-    the three, and unstable when the weights $w_{j*}(1 - z_j)$ sum to little.
+    $(1 - z_j)$-weighted mean of the cohort estimates. In the
+    study worlds it is never clearly cheaper than a common shift, and it is
+    unstable when the weights $w_{j*}(1 - z_j)$ sum to little.
   \item \emph{Shift every rate by the same amount}, so that total premium
     matches total claims. This is benchmarking in small-area estimation
     (Wang, Fuller and Qu, 2008; \hb{res:commonShift}{12}). It is the
