@@ -118,7 +118,7 @@ engine. The manifest says per output whether its commit is **verified** (rerun, 
 ## Guard
 
 CI runs `python3 scripts/studies.py ci`: the rows marked `"ci": true` must print their saved numbers on the
-current engine. `reference.js` prints every named fit on eight small data sets, to 10 digits, and checks that the page's corrBS and BLUP are the
+current engine. `reference.js` prints every named fit on eight small data sets, to 10 digits (6 where ρ̂ is capped and `K̂` nearly singular), and checks that the page's corrBS and BLUP are the
 highest-numbered names. If it fails, a name
 changed its meaning: undo it, or give the new behaviour a new name. A new name makes the output longer:
 save it under a new `--as` name, mark that row `ci` and unmark the old one. Never edit a saved output.

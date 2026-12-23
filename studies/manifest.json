@@ -151,7 +151,7 @@
 {"out": "recommended-fit", "script": "recommended-fit.js", "runs": [[]], "S": ["S72"], "seed": "2026", "commit": "ba85621", "basis": "inferred", "sha": "99eddbf3e4c4"},
 {"out": "reference", "script": "reference.js", "runs": [[]], "S": [], "seed": "1 and 2 and 3", "commit": "c752318", "basis": "saved", "note": "five data sets; the guard is now reference-3 (eight data sets, the same numbers for these five)", "sha": "05cb0b6e153b"},
 {"out": "reference-2", "script": "reference.js", "runs": [[]], "S": [], "seed": "1 and 2 and 3 and 36 and 4", "commit": "341ab4b", "basis": "saved", "sha": "0ed8f28a44e4", "note": "seven data sets; the guard is now reference-3"},
-{"out": "reference-3", "script": "reference.js", "runs": [[]], "S": [], "seed": "1 and 2 and 3 and 36 and 4 and 22", "commit": "ad1fc07", "basis": "saved", "sha": "191601e5380c", "ci": true},
+{"out": "reference-3", "script": "reference.js", "runs": [[]], "S": [], "seed": "1 and 2 and 3 and 36 and 4 and 22", "commit": "ad1fc07", "basis": "saved", "sha": "191601e5380c", "note": "eight data sets, 10 digits; the capped one does not give 10 digits on another machine (K̂ nearly singular, 1e-8 apart in CI), so the guard is reference-4 (6 digits there)"},
 {"out": "regime-check", "script": "regime-check.js", "runs": [[]], "S": ["S50", "S51", "S52"], "seed": "2026", "commit": "126cbac", "basis": "inferred", "sha": "2e2d1985644b"},
 {"out": null, "script": "rho-channel.js", "runs": [[]], "S": ["S63"], "seed": "2026", "commit": "7943961", "basis": "no saved output"},
 {"out": "rho-level", "script": "rho-level.js", "runs": [[]], "S": ["S81"], "seed": "2026", "commit": "7dbf7d3", "basis": "inferred", "sha": "5681338ebba1"},
