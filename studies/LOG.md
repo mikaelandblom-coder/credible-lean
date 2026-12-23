@@ -94,6 +94,7 @@ continue the numbering here; the full text and its trust label are below.
 | S224 | `runs/article10-numbers.py` | The closed-form numbers of article 10: loss by `z` and `r`, exact loss of a fit on balanced normal data, ranges for `k` |
 | S225 | `runs/article10-range.py` | **How good is a bootstrap range for `k`**: from 20 cohorts it contains `k` in 87 % (normal levels) and 81 % (exponential) of cases, not 95 %, and misses with `k` below it; random halves of real portfolios often give `k` more than a factor two apart |
 | S226 | `runs/article10-gain-refit.py` | Post hoc correction of S223: with the prediction refitted, the gain of credibility on later years is short of the model's beyond the error in 1 of 12 cases (Schedule P workers' compensation against the average), borderline in commercial auto |
+| S229 | `runs/thesis-shape-default.js` | With the thesis's own σⱼ² spread (1/16–16) today's corrBS loses to the thesis's full damped fit in 6 of 8 worlds (mean 6.6 points): S92's variance step costs 15.2 points there, S167's MINQUE gives 5.6 back |
 | S228 | `runs/gain-price-app.js` | The app's "corrBS g/p" (region variances only when they are worth their price) is worse than today's corrBS: +3.4 ± 0.4 points of the floor on average, worse in 16 and better in 0 of 24 worlds; always pooling +28.9 |
 | S227 | `runs/vcw-corr-named.js` | S80 again with every fit named: the corrected Wⱼ still worsens the rates against the raw Wⱼ (+4.6 and +4.1 points on two seeds, 23 and 24 losses of 36), and shows no difference on average against today's default, the volume-based Wⱼ |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
@@ -145,7 +146,7 @@ continue the numbering here; the full text and its trust label are below.
 | S47 | `runs/taper-signal.js` | The taper signal is timid where the taper matters |
 | S48 | `runs/taper-signal.js` | The regime matters as much as the method |
 | S49 | `runs/taper-signal.js` | Leave-one-year-out is bolder but noisier, and not better overall |
-| S50 | `runs/regime-check.js` | corrBS's lead holds in every regime |
+| S50 | `runs/regime-check.js` | corrBS's lead holds in every regime (corrected 2026-12-23: over BS yes, in all 40 worlds; over the full damped fit not in the thesis's own shape, S229) |
 | S51 | `runs/regime-check.js` | The thesis's own shape keeps the gaps large |
 | S52 | `runs/regime-check.js` | The BLUP on corrBS's `K̂` beats corrBS wherever ρ ≥ 0.6, in every regime |
 | S53 | `runs/price-formula.js` | The oracle part decides the sign |
@@ -234,7 +235,7 @@ continue the numbering here; the full text and its trust label are below.
 | S95 | `runs/clip-heldout.js` | Clip or keep ẑ chosen on held-out years: no difference anywhere (≤ 0.12 points of the floor), because corrBS's ẑ stays in [0, 1] even where z* = 3.7: with 2–4 regions it pools the variances and shrinks ρ̂, so its K̂ cannot show σ₁ < σ₂ρ; the floor's own clip cost is ≤ 4.8 points; no app step |
 | S94 | `runs/bs-tau-bias.js`, `app/engine.js` | Finding 49 sized in the app's worlds: BS's τ̂² estimates τ² − c̄ with c̄ = 13% of τ² at ρ = 0.3, 26% at ρ = 0.6, 52% at T = 5, ≈ 100% at τ = 0.05; group levels and σⱼ spread lower it further; knowing τ² would save BS 10–17 points of the floor, about 10 of them the price of estimating τ² at all |
 | S93 | `runs/lgpif-layers.js` | Claim-size layers on real property data (Wisconsin LGPIF, 1,227 entities, 2006–2010, layers 25k/250k given): held-out MSE cannot separate any blend from the pool (top-layer noise); on MAE split beats unsplit by 2.3% of pool (± 0.8), the matrix blend is no better than split (Λ̂ has heterogeneity only in the lowest layer), freq×sev under-prices by 9%; its moment bias correction fails (L̂_FY noise), a balance rescale fixes the level but not the error; size bands: noise uncorrelated across bands despite overdispersed counts, band split = layer split |
-| S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; S19's jackknife now within 2% |
+| S92 | `runs/variance-credibility.js` (`kappa`), `app/engine.js` | The app's corrBS default variance step switched to S89's volume-aware Wⱼ (σ̄² = σ̂², κ̄ truncated): 45 worlds mean 117.4 against 121.3 (own-data Wⱼ) and 116.0 (model Wⱼ), and better than model Wⱼ in all 12 claim worlds; Finding 35's under-pricing falls to a quarter; limit found 2026-12-23 (S229): with the thesis's σⱼ² spread (1/16–16) this step costs 15 points on average in 8 worlds; S19's jackknife now within 2% |
 | S91 | `runs/workerscomp-varfn.js` | A variance function σⱼ² = φ̂·(BS rate)ᵖ̂ in place of per-class variances on workers' comp: p̂ = 1.75 (gamma estimating equations, zero classes kept); held out it is no better than BS (100.9 [99.6, 106.2]) and worse on small classes (104.7 [100.5, 109.2], P 0.03): small classes' BS rate is near the collective, so their σⱼ² is near the pooled one; the classes' variances spread 23 against noise 0.33 around it |
 | S90 | `runs/workerscomp-signif.js` | Workers' comp held-out gains over BS are not beyond chance: paired class bootstrap 90% intervals all contain BS (κ abs 96.3 [95.1, 101.3], model W 96.5 [94.8, 103.6]; small classes 98.2 [94.2, 101.3]); the gain comes from the last two years and from 5 classes; κ rel is worse on small classes (104.9 [100.9, 108.4]) |
 | S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
@@ -781,6 +782,9 @@ damped by S3's θ̂ ("corr"), the BLUP on corrBS's `K̂` and own means, on the s
     (by 4–86 points of the floor). It is better only at ρ = 0 with equal σⱼ: 10 ± 5 (T = 5) and 2 ± 1
     (T = 10) in the app regime, 2 ± 2 and 0 ± 1 in the thesis regime (S6, smaller). The full `K̂` damped
     by S3 is never better than corrBS beyond 2 SE, and worse in 28 of 40 worlds (S5, S16 hold).
+    **Corrected 2026-12-23** (rerun on today's engine): BS is now worse in all 40 worlds, but the full damped `K̂` is no longer "never better": it beats
+    corrBS in 6 worlds and loses in 22. Five of the six are the thesis's own shape, where corrBS's error rose from 115–140 to 114–165 % of the
+    floor with the variance step of S92. Confirmed on fresh draws: S229.
     *Refined by S101:* the ρ = 0 exception was the own-data Wⱼ of the time; with the current Wⱼ (S89) corrBS is
     0.5–2 points better than BS at ρ = 0 too.
   *General:* partly: res:pseudoTrue and Finding 49 (Bühlmann–Straub fitted on correlated cohorts misses); the ranking is numerical.
@@ -788,12 +792,12 @@ damped by S3's θ̂ ("corr"), the BLUP on corrBS's `K̂` and own means, on the s
     regime: BS − corrBS 0–36 against 2–69 in the app regime), but the thesis's spread in σⱼ² brings z
     down to 0.27 for the noisiest cohorts, and the gaps return (BS − corrBS 43–86). S48's "about
     threefold smaller" holds for volume only. With the thesis's own σⱼ spread, the gaps are as large as
-    at the app default, so S36–S47 are not overstated for that portfolio.
+    at the app default, so S36–S47 are not overstated for that portfolio. (Rerun 2026-12-23: BS − corrBS 29–74 there, 1–76 at the app default; same reading.)
   *General:* none: about the study grid.
 - S52. *[numerical]* **The BLUP on corrBS's `K̂` beats corrBS wherever ρ ≥ 0.6, in every regime**
     (by 3–37 points; e.g. ρ = 0.9, T = 5: 80 against 118 in the app regime, 110 against 138 with the
     thesis's shape). Elsewhere it is within 2 SE, or at most 1.1 ± 0.5 worse (ρ = 0). Better in 16,
-    worse in 7 (all by ≤ 1.1), tied in 17 of 40 worlds. *For the owner:* on these numbers the BLUP is the
+    worse in 7 (all by ≤ 1.1), tied in 17 of 40 worlds. (Rerun 2026-12-23, today's engine: better in 17, worse in 2 by ≤ 0.4; at ρ ≥ 0.6 better in 15 of 20.) *For the owner:* on these numbers the BLUP is the
     better default for the rates. corrBS keeps the blend form `zμ̂ⱼ + (1 − z)μ̂` and its recipe. The
     balance and skew-bias trade-offs (Finding 35, "BLUP pooled") are not scored here.
   *General:* partly: res:blupPrice gives the price to first order; it has no sign in general (Finding 45).
@@ -1252,6 +1256,9 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     better fit across the grid; balanced the comparison is dominated by the balance step's own cost, largest with
     unequal noise variances at low volume. Next general target: the MSE cost of balancing to the cross-fitted
     level (a common shift: its variance plus its bias, against the portfolio bias it removes).
+    **Updated 2026-12-23** (rerun on today's engine, converted script, all 400 draws): raw BLUP − raw corrBS worse in 5 of 56 (at most +1.3, was +6.2), better in
+    24, mean −5.1; balanced BLUP − corrBS worse in 2 (was 13), mean −1.7; price − corrBS mean −1.5, its regret against the better of the two 0.2 (always
+    BLUP does as well); balance costs +23.1 on average, up to +209. The conclusions hold and the BLUP's case is stronger; the "+6" and "−25 points" above are the older fit's.
   *General:* partly: res:blupPrice, Finding 45 and Finding 46.
 - S75. *[numerical + exact]* **The cost of the balance switch is the target's portfolio error minus the fit's
     (Finding 46).** corrBS on S74's grid (56 worlds, 400 draws), balanced to the cross-fitted level. The identity
@@ -3425,3 +3432,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   PRIMARY (g/p − corrBS/3): mean +3.4 ± 0.4 points of the floor (2 SE, upper bound), worse beyond 2 SE in 16 worlds, better in 0, even in 8; range −0.2 to +18.9 (app volume, σⱼ spread 2, ρ = 0.6, T = 5). Secondary, no verdict: always pooled +28.9 on average, up to +166; BLUP/3 − corrBS/3 −2.1, better in 9, worse in 5 (by at most 0.3).
   With equal σⱼ, where pooling is right, g/p gains nothing beyond noise either. Nothing dropped; one seed, one run.
   *General:* none; a ranking in 24 worlds, `J` = 8, gamma noise. That law (b) prices unshrunk variances is exact; a price for the shrunken ones is open.
+- S229. *[numerical; protocol committed before the run]* **With the noise variances of the thesis's own example, today's corrBS loses to the thesis's full damped fit; the variance step of S92 is the cause** (2026-12-23; corrects S50). `runs/thesis-shape-default.js`, output `thesis-shape-default.out.txt`; reference `S229, seed 2029, engine 341ab4b`, 2000 draws. *Why:* S50's rerun showed the full fit ahead in 5 of these 8 worlds. Regime thesisShape: J = 8, nearly equal volumes, σⱼ² × 1/16 to 16, ρ 0–0.9, T = 5, 10.
+  PRIMARY (corrBS/3 − thesis/1): worse beyond 2 SE in 6 of 8 worlds, better in 1; mean +6.6 points of the floor, −2.3 to +12.4. The rerun's result is confirmed on fresh draws in the same worlds.
+  Secondary: the S92 step (own-data `Wⱼ` → volume-based) costs +15.2 on average (+1.6 to +24.1, worse in 8 of 8); the S167 step (MINQUE) gains 5.6 (better in 8 of 8). BLUP/3 − thesis/1: worse in 4 (ρ ≤ 0.6), better in 2 (ρ = 0.9), mean +1.7.
+  *Reading.* The volume-based `Wⱼ` shrinks every variance towards the pooled one; it was chosen in claim worlds, where the own-data `Wⱼ` fails (S89, S92), and pays for it where the variances truly differ by a factor 256. Which case a portfolio is in, the data may show (the fitted between-variance); not tested. **No default changed.** Nothing dropped; one seed, one run; the worlds share the seed.
+  *General:* none; a ranking in 8 worlds. When the shrinkage pays, in terms of the spread of the variances and `T`, is an open target.

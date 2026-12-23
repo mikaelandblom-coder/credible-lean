@@ -1653,7 +1653,10 @@ gets there by giving the covariances fewer parameters:
     in every world (\finding{51}): no region, loss-free or not, gets a zero variance. In
     simulated claim worlds this removes the old default's 1.3--3.3-fold excess error over
     Bühlmann--Straub, and in the skewed world of \finding{35} it cuts the under-pricing to
-    a quarter; where the regions' noise variances differ widely it does not (\study{82}). The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
+    a quarter; where the regions' noise variances differ widely it does not (\study{82}). There the
+    step also costs accuracy: with variances spread as in the thesis's own example (over a factor 256, eight
+    regions) it adds 15 points of the floor on average, and the full damped table is then
+    the better fit in six of eight worlds (\study{229}). The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
     fails: it is low by a relative $O(1/T)$ (25\% at five years under normal noise), but
     its exact unbiased correction (\hb{res:vcW}{78}) makes the rates worse, by 4 points of
     the floor (\finding{47}), since unbiased inputs do not give the best factor for the
