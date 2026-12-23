@@ -232,7 +232,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hartung | 1981 | Nonnegative minimum biased invariant estimation in variance component models | §10h | abstract only | no |
 | Harvey, Leybourne & Newbold | 1997 | Testing the equality of prediction mean squared errors | §10i | not read | no |
 | Harville | 1976 | Extension of the Gauss–Markov theorem to include the estimation of random effects | §8, §10a | abstract only | yes |
-| Harville | 1985 | Decomposition of prediction error | §10be, §10bj | full text | yes |
+| Harville and Fenech | 1985 | Decomposition of prediction error | §10be, §10bj, §10cz | full text | yes |
 | Haslett & Puntanen | 2010 | Equality of BLUEs or BLUPs under two linear models using stochastic restrictions | §10cj | abstract only | no |
 | Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
 | Haslett, Isotalo & Markiewicz | 2025 | How data or error covariance can change and still retain BLUEs … | §10cj | abstract only | no |

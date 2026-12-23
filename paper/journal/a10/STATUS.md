@@ -13,6 +13,7 @@
 
 ## Open before posting
 - **Unread** (blocked or closed, named as such in the article): Efron and Morris (1973), Schaible (1978), Bell (2008), Eldar and Merhav (2004), Reich and Hodges (2008), Theobald (1974), Farebrother (1984). Bell, and Reich and Hodges, could lower the novelty score.
+- **Skewed claims, Section 6:** "in all 27" designs holds for even years only. Finding 39 (Lean) has worlds where heavy-tailed noise raises the error of the fitted rate, when a cohort's volume sits in one year. Say so, and better replace the simulation by the first-order theorem of Findings 38 and 39 (`SERIES.md`, "general results that could replace its simulations").
 - **Focus** (scorer; not applied, the owner's choice): cut Section 5 and conclusion items 2–5, make Proposition 3.5 a remark.
 - Article 1's SSRN DOI in the references; article 2 is cited as a draft.
 - Lean: Theorems 3.1, 3.2, 4.1, Corollary 3.4 (`SERIES.md`, "Article 10 drafted").

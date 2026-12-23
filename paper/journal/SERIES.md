@@ -178,6 +178,15 @@ Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### Running an article in one session: what article 10 cost and taught (2026-12-23)
+
+About 80 % of a five-hour window. The 28 agents whose size is known used 4.6 million tokens: prior art 1.4, first round of checks with its refuter 1.5, second 0.75, third 0.6, scoring 0.3, an early refuter 0.1.
+- **Search our own Findings first.** Nobody asked whether `FINDINGS.md` already answered a question before it was simulated; 38 and 39 did, in Lean. The overlap check compared articles only. Make "which Finding or theorem covers this?" the first step of every study.
+- **Spend on the claim, not on polishing.** The score was 18 before the draft and 18 after three rounds. Checks make a draft right, not more interesting. Stop after the gate and continue only with a claim that has a margin (20 or more).
+- **Theorem before simulation.** Write the general statement a study would illustrate; simulate only where the proof attempt stopped, or to look for a counterexample.
+- **Fewer, sharper checkers.** One round with four (proofs redone blind; numbers; hostile referee; actuary) and one recheck of the changes. The separate refuter overturned none of 20 objections in round 2; let the author check each objection against the source instead.
+- **Two sessions, not one:** claim and score in the first, draft and checks in the second. The state is in `STATUS.md` anyway.
+
 ### Our own three rounds on article 10 (2026-12-23)
 
 - An interval for realized over predicted must refit the prediction too; one that holds it fixed is too narrow (S223, corrected in S226).
@@ -357,6 +366,12 @@ Placements for the outlines, not claims; no result here is an article of its own
   - *Article 2:* may cite article 10, Theorem 4.1, where it says that its balanced price is exact: unequal volumes are exact too, for the predictor with its own average, as a one-dimensional integral per canonical direction. Its Remark on Mahler (1986) can point there.
   - *Article 9:* Finding 132's condition is Proposition 3.5's with `γ = 1`; article 10 states it with a proof, 9 can cite it.
 - **Finding 123 corrected (S217, 2026-12-23), for article 3 before it is posted; not applied there.** Article 3 says a year deviation "is carried whole by the projection" and that a large company's young year deserves "nearly a mature year's weight" (contributions, the paragraph after the CAS prices, conclusion). The completed square says: about 65 % is carried; a lag-1 year of a large company weighs about two thirds of a mature one (0.47–0.99), of a small one about a tenth (0.05–0.30); about half of the large companies' year deviation is common to all companies, which article 3's company-specific year effect does not model. Its direction (young years of large companies deserve more than `p`) stands, and its fitted range 0.5–0.95 covers the new figure. It also cites article 8, Section 4, for this: repoint if article 8 is folded or parked.
+
+- **Article 10: general results that could replace its simulations (2026-12-23; a lead, nothing proved or checked beyond what is cited).**
+  1. *Skewed claims.* S222 and S225 (D) simulate a question that Findings 38, 39 and 108–111 already answer to first order in the number of cohorts, for any distribution with fourth moments, with Lean proofs (`Cumulants.crossTerm_bs_of_cumulants` for any volumes; `Core` form for any `K` linear in its parameters). Equal volumes: the total effect of kurtosis on the error of the fitted rate is `−(1 − 1/J)z(1 − z)(γL + γN/T)/J` relative to `(1 − z)τ²`, so heavy tails *lower* it. Finding 39: with volumes concentrated in one year the noise part can turn positive, so "27 of 27 designs" (even years only) is not a general statement. Open: state it as *share lost*, compare with S222's worlds, and find a condition on the volumes for the sign.
+  2. *The range for `k`.* S225 shows that a bootstrap range is too narrow with few cohorts. For normal data and known patterns an exact confidence interval for `σ²/τ²` with unequal volumes is classical (Wald 1940; Harville and Fenech 1985, *Biometrics* 41, 137–152; both unread): the contrasts, weighted by their variances at a trial `k`, against the within sum have an F distribution. Meyers (1985, §7) inverts a test on insurance data. With Corollary 3.4 this gives a rule with a stated probability of being safe. Open: how wrong it is without normality.
+  3. *How many cohorts are needed.* Turn the sentence after Theorem 4.1 (relative variance at least `2/Σzᵢ²`) into a bound on the share lost that holds for every estimator in a stated class, in place of "20 units often fail" on seven portfolios. Prior art to check first (van Trees and minimax bounds).
+  What stays empirical: whether real portfolios follow the model at all (S220, S223, S226).
 
 ## Suggested order
 
