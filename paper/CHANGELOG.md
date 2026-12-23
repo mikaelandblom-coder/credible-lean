@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- §5 "How wrong may k be?": new figure of the safe ranges of k̂/k for each benchmark; stated more exactly what the volume-weighted average needs of the noise, and added the condition for a fitted factor against an average.
 - §5 "How wrong may k be?": the own-experience half is classical (ridge regression with prior information), and estimated weights in the common-mean problem are credited as prior art; no result changed.
 - §5 "Estimating the parameters", new: how wrong `k` may be (within a factor two is never worse than the tariff or own experience), which pattern each benchmark needs, what fitting `k` on the same portfolio costs and how a shared shock fools it, rounding `k` up, and several level variances (Findings 133–137).
 - §3 "The credibility factor": new paragraph "Any number of cohorts": the own-data weight exceeds one exactly when the noise a cohort shares with the rest exceeds its own (Finding 130).

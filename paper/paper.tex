@@ -1888,11 +1888,43 @@ themselves are too small to measure, no damping helps: there $\hat\tau^2$ is the
 
 \paragraph{How wrong may $k$ be?}
 
+\begin{figure}[t]
+  \centering
+  % x = 2.2 cm per doubling of \hat k/k; colours inside the picture for the web build.
+  \begin{tikzpicture}[font=\footnotesize]
+    \definecolor{figA}{HTML}{257DE0}%
+    \foreach \x in {-2.2,-0.913,0,2.2} \draw[gray!60, dashed] (\x,0.35) -- (\x,-2.55);
+    \draw[->] (-4.7,-2.55) -- (4.9,-2.55);
+    \foreach \x/\t in {-4.4/{$\frac14$},-2.2/{$\frac12$},-0.913/{$\frac34$},0/{$1$},2.2/{$2$},4.4/{$4$}}
+      \draw (\x,-2.55) -- (\x,-2.65) node[below] {\t};
+    \node[anchor=west] at (5,-2.55) {$\hat k/k$};
+    \draw[figA, line width=5pt, ->] (-2.2,0) -- (4.8,0);
+    \draw[figA, line width=5pt, ->] (-2.2,-0.7) -- (4.8,-0.7);
+    \draw[figA, line width=5pt, ->] (-0.913,-1.4) -- (4.8,-1.4);
+    \draw[figA, line width=5pt, <-] (-4.7,-2.1) -- (2.2,-2.1);
+    \node[anchor=east] at (-4.9,0) {tariff};
+    \node[anchor=east] at (-4.9,-0.7) {volume-weighted average};
+    \node[anchor=east] at (-4.9,-1.4) {the model's own average};
+    \node[anchor=east] at (-4.9,-2.1) {own experience};
+  \end{tikzpicture}
+  \caption{When a wrong $k$ is still no worse, in mean squared error, than using no
+    credibility rate: the safe ranges of $\hat k/k$, on a doubling scale, for a $\hat k$
+    not fitted on the same data. \emph{Tariff:} the pattern of the levels is right; the
+    noise may have any shape, not understated by more than two. \emph{Volume-weighted
+    average:} the same, and volume weights are the noise's own weights, both true and
+    working. \emph{The model's own average:} independent cohorts, one mean, one level
+    variance, noise variances in the right proportion. \emph{Own experience:} the pattern
+    of the noise is right; the levels may have any shape, none understated by more than
+    two. Outside a bar nothing is promised; for the tariff, own experience and the model's
+    own average the end is exact, in that some portfolio loses beyond it.}
+  \label{fig:safek}
+\end{figure}
+
 The fit gives a $k$, the noise variance over the level variance, and it is never exact.
 The question an actuary can act on is not what a wrong $k$ costs against the best rule
 (Mahler 1986: at most an eighth of the variance for a factor two) but when the rule stops
 beating no credibility at all, the tariff, or full credibility, the cohort's own
-experience. The answer is the same factor two. If the pattern of the noise (volumes,
+experience. The answer is the same factor two (Figure~\ref{fig:safek}). If the pattern of the noise (volumes,
 correlations) and of the levels is right, and $\hat k$ is not fitted on the same data, a
 $\hat k$ within a factor two of $k$ is never worse than either, for any cohort, any total
 and any correlations; over all portfolios this is exactly the safe range (\finding{133},
@@ -1911,9 +1943,10 @@ working weights, which can beat it at $\hat k = k/2$.
 \paragraph{Which pattern, for which benchmark.}
 
 The two benchmarks ask for different things (\finding{134}, \hb{res:safeBench}{50}; proved
-in Lean). To beat the tariff, or the \emph{volume-weighted} average, the pattern of the
+in Lean). To beat the tariff, the pattern of the
 levels must be right, and the noise may have any shape as long as it is not understated by
-more than two. To beat own experience, the pattern of the noise must be right, and the
+more than two. The \emph{volume-weighted} average asks the same, provided volume weights
+are the noise's own weights, in truth and in the working model. To beat own experience, the pattern of the noise must be right, and the
 levels may have any shape as long as none is understated by more than two. So a model with
 several level variances is forgiving against own experience, and the care goes into the
 noise model in the one case and the level model in the other. The volume-weighted average
@@ -1934,7 +1967,9 @@ a factor that is right on average is safe if its standard deviation is at most i
 beat one of two unbiased estimates of a common mean are old (Shah 1964; Brown and Cohen
 1974); here one end, the tariff, is biased for the cohort. Against own experience the bound is
 $1 - z^*$. For a truncated normal $\hat\tau^2$ and small $z$ this gives back the border
-$0.84$ of the previous paragraphs. A common shock breaks it. A shock year moves every
+$0.84$ of the previous paragraphs. Against an average, the volume-weighted one or the model's own, it is enough that the
+rule's total weight on the cohort's own mean is, in mean square, no further from $z^*$
+than the cohort's share of the average. A common shock breaks it. A shock year moves every
 cohort, so the others sit far from the tariff, which reads as a large $\tau^2$, exactly
 when the cohort's own noise is large. The formula then promises a gain where there is a
 loss, and no condition on variances and covariances rules this out. The repair is to fit
