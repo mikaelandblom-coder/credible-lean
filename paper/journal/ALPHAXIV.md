@@ -23,7 +23,7 @@ Written 2026-12-23. First candidate: article 3, around 2027-01-19. SSRN's checkl
 - No length, format or template rule is stated there.
 
 *Seen in the site and its upload tool, 2026-12-23* (not a written policy):
-- The DOI is optional, registered with DataCite, and can never be deleted. 9 of the 24 paper pages looked at had one (two
+- The DOI is optional, registered with DataCite, and can never be deleted. 8 of the 24 paper pages looked at had one (two
   of them were the same paper, whose page and version 3 page show the same DOI). OpenAlex lists alphaXiv DOIs.
 - PDF of at most 50 MB. The upload tool takes title, abstract (at most 10,000 characters), authors and an AI disclosure; it has
   no field for the DOI or the licence, so look for those on the site.
