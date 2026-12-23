@@ -23,7 +23,8 @@ The estimators, the repair of `K̂` and the one-correlation fit left the article
 | §5 standard errors for skewed claims | — | S203 `rule` |
 | Table 2 hospitals | — | S204 (`studies/runs/hospitals.py`) |
 | Theorem 6.1 exact price, normal data | — | by hand; case (I) by quadrature and simulation, S200 part 2; case (C) by quadrature and from raw data, S201 (`studies/runs/article2-worth.py`) parts 1, 2; both cases against the formulas of Peixoto and Harville (1986) and Peixoto (1988), truncated fit included, in `studies/runs/peixoto-harville-check.py` |
-| Theorem 6.2 fitted rate against the portfolio average | — | by hand; S201 parts 1, 2. Unequal volumes: simulation, S201 parts 3 (volume-weighted average) and 4 (the fit's own average) |
+| Theorem 6.2 fitted rate against the portfolio average | — | by hand; S201 parts 1, 2. Unequal volumes: simulation with a fitted correlation, S201 parts 3 (volume-weighted average) and 4 (the fit's own average) |
+| Theorem 6.3 any volumes, known noise pattern | — | Finding 142; by hand; moved here 2026-12-23 from the retired article 10 (its Theorem 4.1, `../a10/article.tex`); S222 (`studies/runs/article10-same-data.py`), 54 of 54 comparisons within three standard errors, independent cohorts only |
 | Table 3 borders | — | `studies/runs/article2-worth.py`, part 1 |
 | Table 4 test first, few cohorts | — | S206 (`studies/runs/test-first.py`) |
 | §6 own mean | — | Finding 128 (d); `studies/runs/peixoto-harville-check.py` |

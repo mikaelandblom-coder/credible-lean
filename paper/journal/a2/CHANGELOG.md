@@ -2,6 +2,7 @@
 
 Newest first; one line per change a reader would notice. Each posted version has an entry (and a record in `paper/journal/series.json`).
 
+- 2026-12-23 (draft): new Theorem 6.3, price against gain for any volumes when the pattern of the noise is known (normal data; Finding 142, S222), from the retired article 10. "For few cohorts of unequal size we have no theorem" now holds only when a correlation is fitted too. New warning: in a small portfolio the smallest cohort can lose by a fit that pays for the rest.
 - 2026-12-22 (draft): §4, damping: the reason is added (safe if no difference between cohorts has more than twice the variance the working table gives it), and both statements are now proved in Lean (Finding 132). No claim changed.
 - 2026-12-22 (draft): Katz (1961) read in full. The bound of 1 in Theorem 5.1(b) is credited to him. New after the theorem: always fitting is minimax in the limit, so no rule based on the data has a smaller largest price. §8 names his smooth rule as a candidate, with its price (S209).
 - 2026-12-22 (draft): Stern and Welsh (2000) read in full. They have the regime and the limit law of the truncated estimate, for intervals and tests, and nothing on prediction, so no theorem here changes. Moran (1971) credited for the regime, as they do.
