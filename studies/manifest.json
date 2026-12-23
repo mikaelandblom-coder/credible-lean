@@ -186,7 +186,7 @@
 {"out": "soft-vs-cut", "script": "soft-vs-cut.js", "runs": [[]], "S": ["S156"], "seed": "", "commit": "8f2c3a2", "basis": "inferred", "sha": "9c3388cb90ca"},
 {"out": "span-fitted", "script": "span-fitted.js", "runs": [[]], "S": ["S120", "S121"], "seed": "", "commit": "71624da", "basis": "inferred", "sha": "46ab530077ac"},
 {"out": "struct-k-totals", "script": "struct-k-totals.js", "runs": [[]], "S": ["S158"], "seed": "158", "commit": "dbf80b7", "basis": "inferred", "sha": "4cbf6ebd6cb3"},
-{"out": "struct-k-totals-J80", "script": "struct-k-totals.js", "runs": [["80", "60", "5"]], "S": ["S158"], "seed": "158", "commit": "dbf80b7", "basis": "inferred", "sha": "f6674832d889"},
+{"out": "struct-k-totals-J80", "script": "struct-k-totals.js", "runs": [["80", "60", "5", "1,5"]], "S": ["S158"], "seed": "158", "commit": "dbf80b7", "basis": "inferred", "sha": "f6674832d889"},
 {"out": "sure", "script": "sure.js", "runs": [[]], "S": ["S24", "S25", "S26"], "seed": "17", "commit": "ef0c82e", "basis": "inferred", "sha": "1b3bfc90f5c5"},
 {"out": "taper-blup", "script": "taper-blup.js", "runs": [[]], "S": ["S36", "S37"], "seed": "2026", "commit": "f3a4936", "basis": "inferred", "sha": "15542ee25b4d"},
 {"out": "taper-signal", "script": "taper-signal.js", "runs": [[]], "S": ["S46", "S47", "S48", "S49"], "seed": "2026", "commit": "dbbd0b7", "basis": "inferred", "sha": "505b3954fd04"},
