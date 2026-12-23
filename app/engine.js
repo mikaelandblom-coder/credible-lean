@@ -1849,6 +1849,7 @@
    */
   function vcKappaCoef(wAll) {
     // a function of the volumes alone, which most draws of a study share: the last ones are kept, found by their sum and compared in full
+    if (!Array.isArray(wAll)) return kappaCoef(wAll);   // a typed array rounds differently: never share its result with a plain one
     const key = sum(wAll), hit = KAPPA_COEF.get(key);
     if (hit && hit.w.length === wAll.length && hit.w.every((v, t) => v === wAll[t])) return hit.AC;
     const AC = Object.freeze(kappaCoef(wAll));
