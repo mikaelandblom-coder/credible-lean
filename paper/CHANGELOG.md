@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- Three study numbers corrected after rerunning the old studies: the Hachemeister correlation is 0.33 before the trend is removed (0.50 with an older variance step), held-out years pick a truly better fit in 3–16% of draws (was 1–15%), and choosing on held-out years whether to clip `ẑ` is no longer listed as open (study S95: no difference seen).
 - §5, four new paragraphs: what a wrong `k` costs (the share of the gain lost is a squared relative error of a weight; an example in points), what to use when only a range for `k` is known, the price of a `k` fitted on the same data with the cohort included, and a routine for deciding whether a `k` is good enough (Findings 141, 142; by hand, not in Lean; known pieces credited).
 - §9, new subsection "How well is k known?": seven public portfolios. Often not to a factor two with 20 units; by the formula that costs little in four; five of seven fail the limits set beforehand, and later years neither confirm nor refute the formula.
 - §8 "Size belongs in the factor": what one `k` for all company sizes costs on the CAS triangle, with its wide interval, and the right constant for later years when levels move.

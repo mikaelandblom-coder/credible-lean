@@ -1653,7 +1653,7 @@ gets there by giving the covariances fewer parameters:
     in every world (\finding{51}): no region, loss-free or not, gets a zero variance. In
     simulated claim worlds this removes the old default's 1.3--3.3-fold excess error over
     Bühlmann--Straub, and in the skewed world of \finding{35} it cuts the under-pricing to
-    a quarter. The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
+    a quarter; where the regions' noise variances differ widely it does not (\study{82}). The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
     fails: it is low by a relative $O(1/T)$ (25\% at five years under normal noise), but
     its exact unbiased correction (\hb{res:vcW}{78}) makes the rates worse, by 4 points of
     the floor (\finding{47}), since unbiased inputs do not give the best factor for the
@@ -2141,7 +2141,7 @@ simulation, cross-fitting removed only part of the 8--18\% (\study{175}). The
 level chooses those common year weights itself, so this holds
 for any volumes, also when they vary by year, and its cost is then priced on the yearly cells
 (\hb{res:balanceCost}{58}). With volumes varying by year it removed the under-pricing
-(from up to $-166$ basis points to within simulation noise). In the app's
+(from up to $-166$ basis points, $-216$ with today's fit, to within simulation noise; \study{82}). In the app's
 worlds it was unbiased, cost at most one point more than exposure balance without correlation
 and 2--46 points less under $\rho = 0.6$ (\study{63}). It is still a worse portfolio level than the
 fit's own when noise variances differ, so the app's balance switch shifts to it only when the
@@ -3821,8 +3821,8 @@ example of Hachemeister (1975). The fit reproduces the textbook
 Bühlmann--Straub rates to the dollar. Two things are learnt
 (\study{85}).
 \begin{itemize}
-  \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.50$, but a
-    common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
+  \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.33$ ($0.50$ with each
+    state's variance taken from its own data only), but a common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
     A common trend reads as correlated noise. Remove it first
     (\hb{res:trend}{116}), or $\hat\rho$ measures inflation, not shocks.
   \item \emph{There is little to shrink.} The states differ far more than
@@ -4585,7 +4585,7 @@ most $\sqrt{\bar M W/(c\sigma^2)}$ standard deviations of its noise, with $\bar 
 the two fits' mean error, $W$ the volume and $c\sigma^2$ the smallest noise
 variance per unit volume left after a year shock, for every distribution
 (\finding{60}). In the app's worlds a few held-out years pick a fit that is truly
-14--48\% better in only 1--15\% of draws (\study{103}). And a held-out score
+14--48\% better in only 3--16\% of draws (\study{103}). And a held-out score
 can only reward a better level estimate in proportion to the level error's share
 of a year's error: if one fit's level error is at most $\kappa$ times another's,
 it gains at most $(1 - 1/\kappa)$ times that share, for every distribution
@@ -4911,8 +4911,8 @@ outside the pricing cells (\hb{res:patternExact}{105}) and first order when it i
 pricing triangles themselves, where one simulated check supports it (\study{143}); how pooling
 trades this against cohorts whose true patterns differ is not known. Guarantees for the fitted crossed-level and group
 models (REML on cell means is tested, \study{69}--\study{71}, \study{77}) and the cost of
-choosing cohorts from the same data are open (Section~\ref{sec:open}). So is whether choosing to clip $\hat z_j$ on held-out
-years keeps clipping's small gain without its large loss (\study{83}).
+choosing cohorts from the same data are open (Section~\ref{sec:open}). Choosing on held-out
+years whether to clip $\hat z_j$ made no difference in the worlds tried (\study{95}).
 
 \paragraph{What comes next.}
 

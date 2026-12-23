@@ -859,6 +859,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    a quarter of what it was: corrBS −0.0053 (was −0.0214), BLUP −0.0054 (was −0.0234); the BLUP is then more
    accurate than the pooled BLUP there (MSE 5.63e-3 against 5.87e-3). The statement stands: still biased, still
    removed by balance or a pooled σ̂².
+   *2026-12-23 (S82 rerun on today's engine):* the cut is seen only with similar noise variances (volumes varying by year, `ρ = 0`, `T = 5`:
+   −94 → −22 bp). With a `σⱼ` spread of 2 there is none: −166 ± 41 → −216 ± 38 bp, at a lower MSE (209 → 158% of the floor).
 36. **Clipping `z` to `[0, 1]` is harmless exactly when the best `z` lies in `[0, 1]` (new; PLAN G3;
    Lean: `BlendMoments.errVar_clipZ_le_iff`, `errVar_clipZ_le`, `errVar_clipZ_bestZ`).** The thesis
    clips in eq. (34) without saying what it costs. The error variance is the parabola
@@ -873,7 +875,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    `σ₁ = 1`, `σ₂ = 3`, `ρ = 0.9` give `z₁* = τ²/(τ² + σ₁² − σ₁σ₂ρ) = 1.74` and an error of 0.771 against 1.000 at
    `z = 1`: clipping costs +30%. For an in-sample `ẑ` the held-out result does not carry over: in S83's extreme
    worlds (ρ 0.8–0.95, σⱼ spread 2–3) clipping hurts beyond 2 SE in 7 worlds where every `z*` is in [0, 1], by
-   at most 0.1 points of the floor. The app's worlds never put `z*` above 1.01, so they cannot show the large
+   at most 0.1 points of the floor. (That was the fit's variance step until 2026-11-29; with today's default 1 of 48 worlds, by 0.02: no effect seen.) The app's worlds never put `z*` above 1.01, so they cannot show the large
    cost either. Practice: the costs are lopsided (not clipping a noisy `ẑ > 1` costs ≤ 0.2 points in S83; clipping
    a true `z* > 1` costs `g(z* − 1)²`), so the app does not clip and only warns; to decide from data, score
    "clip" and "keep" on held-out years (`CrossFit.integral_heldOutScore`, unbiased for any rule).
@@ -1061,7 +1063,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    price is the lower one in 11.7% of directions (S73), so the sign of the difference depends on `Var θ̂`.
    Size (S73, J = 8, T = 5, weights on corrBS's `K̂`): at app volume with σⱼ spread 2 and ρ = 0.3–0.6 the
    BLUP's extra price is +32 to +38 points of the floor against a gain of 3–12; with equal σⱼ it is at most
-   +4. So the app's former "none extra" for the BLUP's price (since removed from `Engine.gainPrice`) understated it
+   +4. (Rerun 2026-12-23 on today's corrBS: +15 and +30; thesis volume up to +15; equal σⱼ at most +1.) So the app's former "none extra" for the BLUP's price (since removed from `Engine.gainPrice`) understated it
    exactly where S72 saw it lose.
    Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under
    gamma noise the raw BLUP loses only +6 there (S74), so the cross term is about −25 points, and a
@@ -1335,7 +1337,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Why: two good fits differ in MSE only at second order in their distance `D`, while the held-out year's
    noise moves the score at first order (Shao's 1993 mechanism for cross-validation). The bound is loose
    (equality needs one fit to be exact): in the app's worlds (S103) measured effect sizes are 0.06–0.43 of it,
-   the test picks a fit that is truly 14–48% better in 1–15% of draws with 3–17 held-out years, and 80% power
+   the test picks a fit that is truly 14–48% better in 3–16% of draws with 3–17 held-out years (corrected 2026-12-23, was "1–15%"), and 80% power
    would take 37 to over 2000 years. For practice: a portfolio's own history does not choose the fit; take
    the one the theory recommends and use held-out scores only for big, structural choices.
 61. **At a diagonal truth, fitting the cross-layer moments costs the matrix blend a first-order price the
@@ -1900,7 +1902,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    0-0.7: biased low (the clip `|γ̂| ≤ τ̂β̂` and `κ̄̂₃ ≥ 0` pull it down) and wide. More volume does not fix it: it is `γ`, a covariance of two small things (`τ²` and `β²` against the
    volume noise), that is estimated, and the per-cohort product `(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)` has relative noise of order one. Where `γ = 0` (the engine's Regions world, the Development world,
    which has no cohort-level heterogeneity) `γ̂ ≤ 0` in 48-86%: the fit sees nothing and says nothing. **For practice:** the joint blend with an estimated `γ` is not an app option at these
-   `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%) comes from the scalar κ form and own variances, which need no `γ`. If someone needs the joint blend, fix `ρ` by
+   `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%) comes from the scalar κ form and own variances, which need no `γ`. (Corrected 2026-12-23: S126's part held with eq. (39)'s `τ̂²`; with the default since S167 it is gone in that data, +1.4 ± 3.3%. No `γ` is involved either way.) If someone needs the joint blend, fix `ρ` by
    a prior or use the scalar fallback (S114). **Not tried:** a log or power-`p` joint blend, `J > 50`, a shrunk `ρ̂`. Blueprint remark under Finding 70 (`20-cumulants.tex`).
 
 83. **Fit each cover × layer slice of a triangle alone, per cover or jointly: the chain ladder as a Bühlmann–Straub mean, a

@@ -722,7 +722,7 @@ what was built, studied and proved. Order as they stood in the plan.
   Still open: the FH moment `τ̂²` candidate only.
   *FH moment `τ̂²` done 2026-11-30 (S100, app catch-up):* `fitVC(data, { tau: 'fh' })` (`Engine.fhTau`, Node test);
   better with few large cohorts (thesis regime, 19 of 24 worlds), worse with many small ones and spread volumes
-  (+2 to +8); eq. (39) stays the default. Item closed.
+  (+2 to +8); eq. (39) stays the default. Item closed. (2026-12-23: against today's MINQUE default FH loses in 32 of 48 worlds.)
 - [x] Balance switch cost with unequal σⱼ (2026-11-27, S74, owner decision): balancing to the cross-fitted level
   costs corrBS +21.8 points of the floor on average over S72's grid, up to +205.6 (app volume, σⱼ spread 2, T = 5),
   +49.5 even at ρ = 0. The default is "on". General target first: the MSE of the common shift to the cross-fitted

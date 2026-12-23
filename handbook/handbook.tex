@@ -1076,7 +1076,7 @@ the noise correction, and $\hat K_{ij} = \widehat{\sigma^2_{ij}\rho_{ij}} + \wid
 A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on the estimated noise table, beat it on the premium's error in 143 of 156 simulated worlds and lost in none (S167): on average $5.4$ points of the floor, $9$ with spread in $\sigma_j$, $1.8$ with equal $\sigma_j$; heavy tails keep the gain.
 \lean{Credibility.Model.minque_unbiased}
 \begin{caveat}
-  With equal $\sigma_j$ the smallest cohorts lose 3--4 points of it while the large ones gain (S167); simulation, not a theorem.
+  With equal $\sigma_j$ the smallest cohorts lose 3--4 points of it while the large ones gain (S167); simulation, not a theorem. On held-out claims data for small companies the two were mixed: MINQUE better in one line of business, worse in one, level in one (S126, S127, rerun).
   $T \ge 2$, $J \ge 2$: exactly when the estimators' denominators are positive. $\widehat{\tau^2}$ can be negative and the table indefinite: truncate and repair (Result~\ref{res:damped}).
   With volumes of different shapes over the years and $T = 3 < J$ even the noise table $\hat\Sigma$ is not positive semidefinite: build $\hat K$ on its nearest PSD table $\hat\Sigma^+$ (negative eigenvalues set to 0, never further from the true $\Sigma$; Result~\ref{res:valid_tables}) and keep $\hat\Sigma$ for $\widehat{\tau^2}$ (study S78).
 \end{caveat}

@@ -522,7 +522,7 @@ these two covariances.
   $z^*$ is unknown. When it is outside $[0, 1]$ clipping can cost a lot: two cohorts with $\tau^2 = 4$,
   $\sigma_1 = 1$, $\sigma_2 = 3$, $\rho = 0.9$ give $z_1^* = 1.74$ and clipping raises the error by $30\%$. An in-sample
   $\hat z$ depends on the same data, so the theorems above do not apply: in extreme worlds of study S83 clipping it
-  hurts slightly (at most $0.1$ points of the floor) although every $z^*$ is in $[0, 1]$. The app keeps $\hat z$; a
+  hurts slightly (at most $0.1$ points of the floor) although every $z^*$ is in $[0, 1]$; that was the fit's older variance step, with today's no effect is seen. The app keeps $\hat z$; a
   held-out score of ``clip'' against ``keep'' decides from data.
 \end{remark}
 
