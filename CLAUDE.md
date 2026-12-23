@@ -324,7 +324,8 @@ and the blueprint; the others point to it. Don't restate across them.
   (`blueprint/latest/index.html`), which adds the deployed commit to the URL so
   no cache serves an old copy; handbook, paper, companion and proposal carry a version line.
 - **Article series** (`paper/journal/`, registry `series.json`, how-to `README.md`, plan
-  `SERIES.md`; owner, 2026-12-20): short self-contained articles, each posted on SSRN. A
+  `SERIES.md`; owner, 2026-12-20): short self-contained articles, each posted on SSRN if the owner has read it
+  properly, otherwise on alphaXiv's AI Track (owner, 2026-12-23; `ALPHAXIV.md`). A
   **posted article is frozen**: don't edit `article.tex` (article 1) or any later posted
   one; `scripts/journal_check.py` (CI) fails on a changed hash. A new version is deliberate
   (`--refreeze`). The posted PDFs link to `concordance.md` on `main`: never move it. A new

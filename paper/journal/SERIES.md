@@ -7,6 +7,9 @@ entry point to one claim, on arXiv, citing the paper for the rest. Cadence: abou
 of `paper/journal/PLAN.md` ("What the article is"): self-contained, journal voice, the paper's
 notation, hand proofs plus a Lean concordance, builds alone.
 
+**Where each is posted (owner, 2026-12-23; replaces "SSRN for all"):** an article the owner has read properly goes to SSRN, the others to
+alphaXiv's AI Track, one home and one DOI each. Article 3 is the trial. Rules and checklist: `ALPHAXIV.md`.
+
 Structure (2026-12-20): the registry is `series.json`, how to add an episode and the freeze rule are in
 `README.md`; a new episode starts with `scripts/journal_new.py`.
 
@@ -156,7 +159,7 @@ The plan as it was. Steps, stop after any that fails:
 
 No more work or review rounds on article 3 until just before posting (around 2027-01-19), unless someone finds an error or article 1
 gets feedback that bears on it. No new results. The editing pass (text after Remark 5.4, concordance, repeated CAS numbers) was done 2026-12-22
-(`a3/CHANGELOG.md`). Left for posting:
+(`a3/CHANGELOG.md`). Left for posting (on alphaXiv, owner, 2026-12-23; full list of changes: `ALPHAXIV.md` §3):
 
 - [ ] Posting details: article 1's SSRN DOI (also in `a8/article.tex`), the version line, the AI statement (owner's decision on its wording).
 

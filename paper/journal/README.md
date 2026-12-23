@@ -8,7 +8,7 @@ Plan and titles: `SERIES.md`. This file is how the folder works.
 | Article 1 (posted on SSRN, **frozen**) | `article.tex`, `concordance.md`, `CHANGELOG.md` (kept in place: the posted PDF links to `concordance.md` on `main`) |
 | Article *n* ≥ 2 | `a<n>/article.tex`, `a<n>/CHANGELOG.md`, `a<n>/concordance.md` |
 | Template for a new one | `TEMPLATE.tex` (same preamble and macros, AI statement, reference style) |
-| Posting checklists | `SSRN.md`, `../ARXIV.md` |
+| Posting checklists | `SSRN.md`, `ALPHAXIV.md` (which article goes where: its §1), `../ARXIV.md` |
 | Review files | `../reviews/` (one per review, applied to the article directly) |
 
 ## Freeze rule (owner, 2026-12-20)
@@ -28,7 +28,7 @@ PDF links to on `main` (e.g. `concordance.md`) disappears. Do not move or rename
    every Finding in scope listed, printed numbers recomputed by a script in `studies/runs/`).
    Fragments already written wait in `next/` (e.g. `next/immature-years.tex` for article 3).
 3. CI builds `a<n>/article.tex` alone, as arXiv would; draft PDF at `/latest/?article-<n>`.
-4. Review, statement check, post (`SSRN.md`), put the SSRN link in `series.json` (`"ssrn"`), set
+4. Review, statement check, post (`SSRN.md` or `ALPHAXIV.md`), put the SSRN link in `series.json` (`"ssrn"`), set
    `"status": "posted"` via `--refreeze <n>`.
 
 ## Links
