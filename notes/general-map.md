@@ -1,0 +1,65 @@
+# Map: which study conclusions hold for every world (2026-12-23)
+
+Every study in [`studies/LOG.md`](../studies/LOG.md) whose *General:* line was open, partly, a candidate or missing, read against the Lean files. Five
+readers made the map and compared its statements with Lean; those marked by name only were not opened. Results found in the
+same night are Findings 144–154 and the Lean part of 141. The *General:* lines in the log are the record per study; this note is the overview.
+
+First count, 175 rows (a row is one study or a few with one conclusion): 8 settled already, 14 proved by hand only, 29 with a candidate statement, 90 partly (a general core, and a ranking or
+size that stays numerical), 34 about one data set or a design.
+
+## 1. Statements, ranked by studies closed and by how common the assumption is
+"Closes" = the part of the conclusion that can hold for every world. The sizes and rankings in these studies stay numerical.
+
+| Statement | Finding | Closes | Helps with | Assumption in real data |
+|---|---|---|---|---|
+| An extra covariance parameter that is truly zero never pays, against the best fit without it | 148 | S32 (first order) | S5, S6, S10, S16, S54, S65 | zero fourth cumulants: no, claims are skewed; first order |
+| The regret of a choice by an estimated score | 153 | – | S24, S46, S47, S49, S64, S74, S76, S77, S103 | general part: always; `√V/2`: only if the score uses other data |
+| Average or choose | 147 | – | S50, S57, S72, S84, S101 | always, but its condition must be checked |
+| BLUP on a wrong table against any rule | 152 | – | S30, S36, S50, S52, S72, S74 | common; the bounds must hold for all contrasts |
+| The best damping of the table is not that of the rates | 149 | S12 | S1, S3, S7 | counterexample |
+| The stated error is too small on average | 144 | S18 | S20, S22, S25 | common; moments not truncated |
+| A column pays iff `γ² > Var γ̂` | 146 | S62, S197 (trend) | S59, S196, S199 | common: any volumes, any correlation, known moments |
+| Share of the gain lost by a wrong `k` or covariance | 141 | S219 | S210, S220, S224 | common; `k̂` not from the same data |
+| No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
+| The offset loop underprices for `p > 1` | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
+| Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
+| Noisier cohorts want the longer memory | 154 | S44 | – | always |
+
+## 2. Settled earlier; the log had not caught up
+S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Core.totalPrice_le_sum_blupPrice`), S159 (`Core.integral_sq_blend_given_level_ratio`), S172
+(`Model.tauHatBS_unbiased_corr`), S174 (`Fin.sq_mean_div_sampleVar_le`), S179 (`Core.blup_cells_eq_cohortAgg_mulVec_iff`), S186–S188 (Finding 121), S190 (Finding 122), S194
+(`PooledPattern.blup_pooledPattern`), S210–S212 (Findings 133, 135), S144 (Finding 143, another session).
+
+## 3. The log said more than was proved (corrected there)
+- S44 cited a result that does not say it (now Finding 154). S73, S75, S88, S89 said "proved" for a conclusion of which only the formula is.
+- S14: "undervalues correlation" cannot be a bias of the score, which is unbiased for the fits on the shortened history.
+- S2 left out a condition: the estimated correlations must form a valid table.
+- S134 and Finding 81: "the best `k` is 0 or 1" is a pattern of its worlds; the formula gives an interior value.
+- S133: clipping is safe for a fixed or independent `Ẑ` only. S138, S139: an upper bound was cited as an equality. S91: "in every world" had no proof.
+
+## 4. Not settled, and why
+*Worth another try* (statement clear, assumption common):
+- **The refitted tariff loop** (S214): uniqueness for `1 ≤ p ≤ 2` (no counterexample found numerically; false outside), rows without claims, a level re-estimated in each round.
+- **Many-cohort limits** (S202, S203, S206; Finding 129) and **the same-data `k`** (S222; Finding 142): proofs by hand exist; in Lean they need limit theorems and the distribution of quadratic forms in
+  normal data. Large.
+- **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
+  a usable estimate of that mean, not the identity.
+- **How much spread of the variances makes shrinking them wrong** (S229): only "no fixed amount is safe" is proved.
+- **Crossed totals against the tariff** (S213): believed true from a search; no proof.
+
+*Clear but narrow:* exact balanced normal price `(J − 1)/(J − 3)` (S54–S56, Finding 127, by hand); excess of a data-chosen cut under normal levels (S156, Finding 100); an estimated unstructured table
+(S207, Finding 131, Wishart); an instance of S102 (Finding 58) and of S166 (no fit first under heavy tails) with exact numbers; the forecast of an AR(1) year effect is the last one times `φ^h` (S128); two market paths that
+reverse the order of any two rules (S139); clipping a `ẑ` from the same data can hurt (S29, S83, S95); the zero cross term of a year shock for non-normal shocks (S146).
+
+*Doubtful as a theorem:* the sign of the level bias when noise variances are estimated (S175; proved only for weights ordered against the levels in every draw); fitted matrix levels against the diagonal
+with nonzero correlations (S65; no sign away from zero); low-rank layers (S153, S154).
+
+## 5. Only about one data set or one design
+S8, S11, S19, S20, S23, S24, S33–S37, S41, S42, S45, S48, S51, S57, S58, S79, S91, S123–S125, S142, S148, S177, S181–S184, S192, S199, S216, S217, S220, S221, S223, S225–S228. No statement is expected for their ranking; a
+few have a general core listed in section 1.
+
+## 6. How the results were checked
+Each of 141 and 144–153 was read by an agent that had not written it (satisfiable hypotheses, trivial cases, words against the Lean statement, duplicates, small numerical checks). No Lean statement was found false. Several
+*descriptions* claimed too much and were corrected: 144 (truncation, refitted average), 145 (skewed claims), 147 (closeness is not enough), 148 (best fit, not any fit), 149 (a second world added), 150 (rewritten for random estimates), 152,
+153. Finding 154 is three lines and had no separate reader; the extension of 141 to singular level tables came after its review.
+The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

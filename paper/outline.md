@@ -128,6 +128,10 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-23, Finding 141) §5 "What a wrong `k` costs" says "by hand, not in Lean": now in Lean, except the range for `k`. `paper/journal/a10/article.tex` (retired) says "proved by hand only" as well.
+- [ ] (2026-12-23, Finding 144) §5: the stated error is too small by the price of fitting twice, for every design and law; where it fails.
+- [ ] (2026-12-23, Findings 146–153) "Keep it simple" advice, stated as what is proved: when a column pays, when to average two fits, what a choice can cost, that few parameters win only against the *best* fits, that no fixed shrinkage of variances is safe.
+- [ ] (2026-12-23, Finding 151) The tariff section: the published loop underprices with a Tweedie or gamma GLM.
 - [ ] (2026-12-23, Finding 143) §9.4 "A year effect is not a common correlation to fit": the reasons are now proved (BS gives up, one `ρ̂` with own variances breaks down, loading by the level erases differences), and the repair: BS with a year-centred `σ̂²`.
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that

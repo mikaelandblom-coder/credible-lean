@@ -123,20 +123,17 @@ changed. A ranking in simulated worlds can always do that; a statement for every
    year-centred data; Bühlmann–Straub with a year-centred `σ̂²` is one, and its `τ̂²` is eq. (39)'s; needs the same year profile of volumes for all cohorts. (c) Yes: with own variances and one `ρ̂` the weights grow without bound.
    (d) An effect loaded by the level makes the best weights ignore differences between levels. *Left:* (i) corrBS with its shrunken variances (numerically the weights level off and `τ̂²` goes to 0; no proof);
    (ii) different year profiles: the size of the damage, and whether a mean per year (Finding 124) is worth its price there; (iii) Bühlmann–Straub with the year-centred `σ̂²` on S144's crop data (a study, *Default*).
-2. **Shrinking the noise variances (S50, S57, S58, S72, S228, S229).** Proved: the volume-based credibility of a variance is at most `(T − 1)/(T + 1)`
-   (Finding 51). *Open:* when does shrinking beat the region's own variance, as a condition on the spread of the variances and `T`? *Unverified idea:* the rule is
-   best linear for squared error in `σⱼ²`, which the large variances dominate, while the weights depend on `1/σⱼ²`, where the small ones matter; shrinking on the scale the price uses
-   may remove S229's loss. A price for shrunken variances (S228) is the same question at first order.
-3. **BLUP or blend (S72, S50).** Proved: the extra price has no sign in general (Finding 45), so no ranking of the two holds everywhere. *Open:* a condition in terms of `K` and the fit's error that decides it.
-4. **Balance: always, never or by rule (S76, S84).** Proved: the price of balance (handbook res:balanceCost). *Open:* a bound on the regret of any rule that decides
-   from an estimated bias, in terms of that estimate's error.
-5. **Groups or none on held-out years (S77).** Finding 125 bounds the cost of any choice on held-out data by the noise in the directions where the rules
-   differ, for rules fixed before the scored years. *Open:* rules refitted for each held-out year, which is what the app does.
-6. **The Fay–Herriot `τ̂²` (S100).** *Open:* the sign of its bias with estimated variances (`E Q(τ²) ≥ J − 1`, Jensen; the entry's candidate).
+2. **Shrinking the noise variances (S50, S57, S58, S72, S228, S229): half done, Finding 150** (`Price/NoiseShrink.lean`). No fixed weight below one on the own variance is safe in every portfolio; a pool that is exactly right never
+   hurts. With Finding 51: the volume-based weight is such a weight. *Open:* how much spread of the variances makes shrinking wrong, as a condition a fit can check. *Unverified idea:* an unbiased estimate of the price difference, then Finding 153.
+3. **BLUP or blend (S72, S50): a sufficient condition, Finding 152** (`Price/WorkingBound.lean`): the BLUP on a wrong table beats any rule whose error exceeds the best by `(a + A)²/(4aA)`. No sign otherwise (Finding 45). Averaging the two: Finding 147.
+4. **Balance: always, never or by rule (S76, S84): done, Finding 153** (`Selection/ChooseByScore.lean`): at most half a standard deviation of the estimate when it comes from other data; on the same data only the difference of the scoring errors.
+5. **Groups or none on held-out years (S77): done, Finding 153**, refitted rules included, by the difference of the scoring errors. *Open:* a bound on that difference for refitted rules in terms of the data.
+6. **The Fay–Herriot `τ̂²` (S100): done, Finding 145** (`Fitting/PrecisionTau2.lean`), truncation included, for variances unbiased given the means; for skewed claims from the same cells the sign can reverse.
 7. **Small companies and small classes (S86, S126).** Each is one data set, so no ranking follows. Finding 135 gives the exact condition for a fitted factor to be
    safe. *Open:* the same per size of company; nothing more is to be had from these data.
 
-Order: 2 next (1 is done); both are met in ordinary pricing data. 3 to 7 wait.
+All studies are mapped in [`general-map.md`](general-map.md): what is settled, what is open and worth trying, what is only about one data set.
+Next, by the map's section 4: the open half of 2; uniqueness of the tariff loop for `1 ≤ p ≤ 2`.
 
 ## 3. Open problems (research questions)
 
