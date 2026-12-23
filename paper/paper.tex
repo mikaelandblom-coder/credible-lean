@@ -1900,7 +1900,9 @@ and any correlations; over all portfolios this is exactly the safe range (\findi
 tariff, the own-data part of the rule helps as long as no difference between cohorts has
 more than twice the variance the working $k$ gives it. The own-experience half is the same
 statement read for the noise: the rule is the cohort's own mean minus a prediction of its
-noise. It is of the kind Theobald (1974) found for ridge regression. The stated error
+noise. This half is classical: it is the condition under which ridge regression with prior
+information beats least squares (Theobald 1974; Swindel 1976; Farebrother 1984), averaged
+over the levels. The stated error
 behaves alike: if nothing has more than $\kappa$ times its working variance, the true error
 is at most $\kappa$ times the stated one (with a known mean this is Stein 1999, §3.2). The
 exception is one cohort measured against an average that was itself fitted with the
@@ -1928,7 +1930,9 @@ Fit the credibility factor $\hat z$ of a cohort on the other cohorts. If they ar
 independent of it, then for any claims law the rule is no worse than the tariff exactly
 when the root mean square error of $\hat z$ about the right factor $z^*$ is at most $z^*$:
 a factor that is right on average is safe if its standard deviation is at most its mean
-(\finding{135}, \hb{res:safeFitted}{51}; proved in Lean). Against own experience the bound is
+(\finding{135}, \hb{res:safeFitted}{51}; proved in Lean). Estimated weights that provably
+beat one of two unbiased estimates of a common mean are old (Shah 1964; Brown and Cohen
+1974); here one end, the tariff, is biased for the cohort. Against own experience the bound is
 $1 - z^*$. For a truncated normal $\hat\tau^2$ and small $z$ this gives back the border
 $0.84$ of the previous paragraphs. A common shock breaks it. A shock year moves every
 cohort, so the others sit far from the tariff, which reads as a large $\tau^2$, exactly

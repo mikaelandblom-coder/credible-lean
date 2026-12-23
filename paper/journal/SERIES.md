@@ -327,12 +327,12 @@ Placements for the outlines, not claims; no result here is an article of its own
   - *Limits to state:* an upper bound, about fifty times the actual cost in the note's worlds; rules refitted at each origin
     are not covered. Not measured: what balancing gains on realistic data (S198's worlds with and without it).
 
-- **The safety goal: when is a rate with a wrong or fitted `k` still safe?** (`notes/goal-safety.md`, chosen 2026-12-22; proofs by hand, Lean step S1 under way; prior art
-  `studies/literature.md` §10cs.) So far: with `k` within a factor two, never worse than the tariff nor than own experience. No article has a statement that this makes wrong.
+- **The safety goal: when is a rate with a wrong or fitted `k` still safe?** (`notes/goal-safety.md`, chosen 2026-12-22; in Lean, Findings 133–137; prior art
+  `studies/literature.md` §10cs, §10cv.) So far: with `k` within a factor two, never worse than the tariff nor than own experience. No article has a statement that this makes wrong.
   - *Candidate of its own, not scored:* "how precisely must `k` be known?" One question, any correlation, any law. Weak point: with a given `k` the proof is a few lines and the
-    own-experience half is known for ridge regression. Decide after step S3 (`k` fitted from the same portfolio); that is what would carry an article. Before posting: read Trenkler and Wei (1995–97).
+    own-experience half is known for ridge regression. Step S3 (Finding 135) is done and is what would carry it: the own-experience half is classical (§10cv), so lead with the tariff, the volume-weighted average and the fitted factor. Before posting: read Trenkler and Wei (1995–97) and Brown and Cohen (1974).
   - *Article 9:* its guarantee (Finding 132) rests on the same condition: the sum over cohorts against any average, where the goal has every cohort against a tariff. One of the two states the common theorem, the other cites it; settle this before 9 is drafted.
-  - *Article 2:* at most one remark after Theorem 4.1. For small `τ²` a fit with a fixed `t` in place of `τ²` beats the average iff `t < 2τ²`; 0.84 is what that becomes when `t` is estimated. Also cite Mahler (1986) in the introduction.
+  - *Article 2:* not built on this (2026-12-23, after §10cv): at most one remark after Theorem 4.1. For small `τ²` a fit with a fixed `t` in place of `τ²` beats the average iff `t < 2τ²`; 0.84 is what that becomes when `t` is estimated. Also cite Mahler (1986) in the introduction.
   - *Article 8:* one sentence after its proposition: the rule that misjudges only the noise level by a factor `a` is safe against both simple rates for `1/2 ≤ a ≤ 2`.
   - *Article 4:* a second common theorem beside Finding 124, if step S2 shows which extensions it covers. *Article 5:* possible check, how far `k̂` moves between years on the four data sets.
   - *Articles 1 (frozen) and 3:* nothing.
