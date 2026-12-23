@@ -1064,7 +1064,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Size (S73, J = 8, T = 5, weights on corrBS's `K̂`): at app volume with σⱼ spread 2 and ρ = 0.3–0.6 the
    BLUP's extra price is +32 to +38 points of the floor against a gain of 3–12; with equal σⱼ it is at most
    +4. (Rerun 2026-12-23 on today's corrBS: +15 and +30; thesis volume up to +15; equal σⱼ at most +1.) So the app's former "none extra" for the BLUP's price (since removed from `Engine.gainPrice`) understated it
-   exactly where S72 saw it lose.
+   exactly where S72 saw it lose (with the corrBS of the time; at most 0.5 points today).
    Not covered: the cross term `2E[AB]` of `PlugIn.lean`, and the second-order terms. These matter: under gamma noise the raw BLUP loses only +6 there (S74; at most +1 with today's corrBS), so the cross term is about −25 points, and a
    bootstrapped gain-against-price verdict picks no better than always-BLUP (S74). S72's loss of the
    balanced BLUP is mostly the balance switch's own cost (S74).

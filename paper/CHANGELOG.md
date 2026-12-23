@@ -12,6 +12,9 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- The best linear predictor, updated: with today's fits it loses to the blend by at most 1.3 points and gains up to 34 (it said 6 and 72), also when the rates are shifted to balance; Figure "fitted BLUP against the fitted blend" redrawn from the rerun (S72, S74).
+- Crop insurance, corrected: on raw data with a year effect one common correlation breaks down harder than said, nine times the pool's deviance with five years, not three (S144). Divide the year index out first.
+- Crossed groupings: today's numbers (S70, S71), figure redrawn.
 - Balance: the rule "balance only when the plug-in cost is negative" loses up to 9 points, not 7, with today's fits, and on average slightly more than never balancing (study S76 rerun).
 - Workers' compensation, corrected: the small classes gain 3% from their own variances, not 9%, and the fitted correlation is 0.07, not 0.17, with today's variance step (still within chance).
 - "Common mistakes": the variance step's cost where the variances truly differ by a factor 256, as in the thesis's own example (study S229).

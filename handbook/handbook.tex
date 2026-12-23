@@ -1669,7 +1669,7 @@ Known pieces: one risk, Mahler (1986) and Meyers (1985); the family, Farebrother
 \end{result}
 \use Fit on years $1..T-1$, regress year $T$'s error of the blend on $\Delta$ across cohorts; clipping to $[0,1]$ never hurts when $|M_0 - M_1| \le S$. In practice the fitted BLUP ($\theta = 1$) is as good as the best fixed $\theta$ and better than $\hat\theta$.
 \begin{caveat}
-  A shock that persists across years (a factor with autocorrelation) correlates $\varepsilon$ with $\Delta$ and biases $\hat\theta$ by $E[\Delta\varepsilon]/E\Delta^2$; a shock independent across years does not, but it does not average out over cohorts. Given the fit, $\hat\theta$ pays a price over the draw's best $\theta$ (Result~\ref{res:heldOut_price}); in simulation that is 7--14 times the gain, so keep $\theta = 1$ (S64).
+  A shock that persists across years (a factor with autocorrelation) correlates $\varepsilon$ with $\Delta$ and biases $\hat\theta$ by $E[\Delta\varepsilon]/E\Delta^2$; a shock independent across years does not, but it does not average out over cohorts. Given the fit, $\hat\theta$ pays a price over the draw's best $\theta$ (Result~\ref{res:heldOut_price}); in simulation that is 5--15 times the gain with shocks independent over the years and 2--5 times when they persist, so keep $\theta = 1$ (S64).
 \end{caveat}
 
 \begin{result}[The price of one held-out year]\label{res:heldOut_price}

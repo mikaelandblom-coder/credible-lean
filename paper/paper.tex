@@ -1104,15 +1104,15 @@ ties at $\rho = 0$. Errors below are measured against the \emph{floor}, the mean
 the best blend with fixed weights computed from the true moments (a point is
 one percent of it; Section~\ref{sec:moments} says why a fit can still go
 under it). In 56 worlds with skewed claims, unequal volumes and
-unequal noise variances it was worse in 6, by at most 6 points of the floor,
-and up to 72 points better (\study{72}, \study{74}). Its weights do pay more than the
+unequal noise variances it was worse in 5, by at most 1.3 points of the floor, and up to
+34 points better (\study{72}, \study{74}). Its weights do pay more than the
 blend's for the same estimated $\hat K$, since they read every off-diagonal
-entry: with unequal noise variances at low volume up to 38 points of the
+entry: with unequal noise variances at low volume up to 30 points of the
 floor against a gain of 3--12 (\finding{45}). But that is only the weight
 part of the plug-in error; the cross term (\hb{res:plugIn}{59}) offsets most
-of it, about $-25$ points there. Where the BLUP did lose clearly, by up to
-22 points, the rates had been shifted to balance afterwards, and that loss
-is mostly the balance step's own cost (Section~\ref{sec:balance}). On a
+of it. With the rates shifted to balance afterwards it was worse in 3 worlds, by at most half a
+point. It does lose to the full damped table, by up to 11 points, when the noise
+variances spread over a factor 256 (\study{229}). On a
 fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
 \study{30}--\study{32}).
 
@@ -1209,10 +1209,9 @@ the reading is approximate.
   \caption{The fitted BLUP against the fitted blend on the same one-correlation
     $\hat K$, in points of the floor (below zero: the BLUP is better), with
     $\pm 2$ standard errors. Eight cohorts, five years, gamma noise, 400 draws
-    per world; note the different vertical scales. Not shifted, the BLUP gains
-    as $\rho$ grows and barely loses at $\rho \le 0.3$; shifted to balance with
-    unequal noise variances at app volume it loses, and that loss is the shift's
-    (Section~\ref{sec:balance}). Data: \study{74},
+    per world; note the different vertical scales. Drawn from
+    the older fits, to be redrawn: with today's the BLUP barely loses at $\rho \le 0.3$, shifted to
+    balance or not. Data: \study{74},
     the grid of \study{72}.}
   \label{fig:blup}
 \end{figure}
@@ -1241,7 +1240,8 @@ that persists across years links the held-out year to the fitted ones
 (\hb{res:plugIn_proxy}{66}, \hb{res:heldOut_bias}{68}). But one year is too
 noisy: the choice pays a price of at least $\sigma^2(1 - \rho)$ with equal
 noise levels, whatever the fits (\hb{res:heldOut_price}{67}), which in the
-app's worlds was 7--14 times the gain available (\study{64}). So keep $\theta = 1$,
+app's worlds was 5--15 times the gain available when the shocks are independent over the years, and
+2--5 times when they persist (\study{64}). So keep $\theta = 1$,
 the fitted best predictor.
 
 \paragraph{Any target, any design.}
@@ -1736,7 +1736,7 @@ for each data situation. ``S'' numbers are study findings
   \midrule
   No sign of correlation & Bühlmann--Straub, or the fit above, at negligible cost in simulation ($\hat\rho$ clipped at 0) & \study{101} \\
   Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
-  Correlation plausible, rates not shifted afterwards & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{34}) & \study{52}, \study{72}, \study{74} \\
+  Correlation plausible, every pair used & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{34}) & \study{52}, \study{72}, \study{74} \\
   Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
   Recent years not fully developed & chain-ladder ratios with volume $w\cdot p$, never BF ultimates as independent observations (Section~\ref{sec:reserving}) & \finding{89}, \hb{res:ultCL}{147} \\
   Exposure balance required & the fit, then a common shift of all rates; its cost is exact (\hb{res:balanceCost}{58}) & \finding{16}, \finding{46} \\
@@ -1750,13 +1750,13 @@ for each data situation. ``S'' numbers are study findings
   \bottomrule
 \end{tabular}
 \end{center}
-For crossed groupings the pools alone reach 130\% of the floor on average
-against 157\% for the thesis fit, but do worse when the effects are weak: the
+For crossed groupings the pools alone reach 122\% of the floor on average
+against 152\% for the thesis fit, but do worse when the effects are weak: the
 clip at zero keeps a variance that is truly about zero positive in half the
 draws. Restricted maximum likelihood (REML) on the cell means, with the noise
-table plugged in and the pools as its start, reaches 126\%; in 96 larger-table
-worlds it was better in 48 and worse in 9, by at most 3 points of the floor
-(\study{71}), and in 128 small-table worlds worse by at most 5 (\study{70}). It is the
+table plugged in and the pools as its start, reaches 118\%; in 96 larger-table
+worlds it was better in 49 and worse in 16, by at most 3 points of the floor
+(\study{71}), and in 128 small-table worlds worse by at most 6 (\study{70}). It is the
 app's crossed default, not yet proved (Section~\ref{sec:open};
 Figure~\ref{fig:crossed}). For groups
 that share a level the fit is one GLS pass on the pair table
@@ -4077,8 +4077,8 @@ spatial credibility with the same two kinds of dependence as below
     earlier data sets says only that there is no common correlation.
   \item \emph{A year effect is not a common correlation to fit.} On the raw
     data, a fit with one common $\rho$ reads the year effect as correlated
-    noise ($\hat\rho$ up to $0.78$) and breaks down on short histories: with
-    five years its deviance is almost three times the pool's. Divide the year
+    noise ($\hat\rho$ up to $0.78$) and breaks down: with
+    five years its deviance is about nine times the pool's, and with 23 still 3.5 times. Divide the year
     index out first (\hb{res:trend}{116}). One common correlation says why: its
     $K$ is $\mathrm{diag}(\tau^2 + (1-\rho)\sigma_j^2) + \rho\sigma\sigma^\top$, so the
     fit counts only $(1 - \hat\rho)\hat\sigma_j^2$ of a county's noise against its own

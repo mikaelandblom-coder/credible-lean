@@ -341,7 +341,7 @@
 
   /**
    * The crossed fit. opts.method: 'reml' (the default: REML on the cell means from the pools below, remlTheta;
-   * S70 and crossed-fit.js: better than the pools in 48 of 96 worlds, worse in 9, by at most 3 points of the floor)
+   * S70 and crossed-fit.js: better than the pools in 49 of 96 worlds, worse in 16, by at most 3 points of the floor)
    * or 'pools' (the variances from the pools alone). opts.weights as for pairPools; opts.trunc: 'clip' (each
    * variance at 0, the Euclidean projection; the default) or 'nnls' (the projection in the pool equations' metric). The defaults are
    * provisional, from studies/runs/crossed-fit.js (1000 draws × 96 worlds: inverse variance + clip is never clearly
