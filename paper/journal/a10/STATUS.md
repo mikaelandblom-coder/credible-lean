@@ -12,10 +12,16 @@
 | Rescore | **done 2026-12-23**: 3/4/5/3/3 = **18**, at the gate, no margin (`SERIES.md`) |
 
 ## Open before posting
-- **Unread** (blocked or closed, named as such in the article): Efron and Morris (1973), Schaible (1978), Bell (2008), Eldar and Merhav (2004), Reich and Hodges (2008), Theobald (1974), Farebrother (1984). Bell, and Reich and Hodges, could lower the novelty score.
+- **Read 2026-12-23** (`studies/literature.md` §10da): Bell (2008), Eldar and Merhav (2004), Reich and Hodges (2008), Theobald (1974), Farebrother (1984). **To change in `article.tex`** (not done):
+  - Credit Farebrother (1984) at Lemma 2.1 (his (7) is the family) and at Corollary 3.3 (the safe half follows from his (12) and (18) by averaging over the levels). Table 1's row "the other simple rate, the average" is wrong for him.
+  - Credit Reich and Hodges (2008) at Theorem 3.1 for the canonical coordinates, and drop "known from abstracts or citations only" for them, Bell, and Eldar and Merhav; the table caption the same for Theobald and Farebrother.
+  - Bell (2008): the one-area case of Theorem 3.2 (c), beside Mahler (1986).
+  - Add Neuhaus (1989) to the related work and beside Corollary 3.4; Efron (2010, ch. 1) as the source read for the balanced fitted case.
+  - Rescore novelty (Opus).
+- **Still unread:** Efron and Morris (1973), Schaible (1978), Harville and Fenech (1985), Neuhaus (1988).
 - **Skewed claims, Section 6:** "in all 27" designs holds for even years only. Finding 39 (Lean) has worlds where heavy-tailed noise raises the error of the fitted rate, when a cohort's volume sits in one year. Say so, and better replace the simulation by the first-order theorem of Findings 38 and 39 (`SERIES.md`, "general results that could replace its simulations").
 - **Focus** (scorer; not applied, the owner's choice): cut Section 5 and conclusion items 2–5, make Proposition 3.5 a remark.
 - Article 1's SSRN DOI in the references; article 2 is cited as a draft.
 - Lean: Theorems 3.1, 3.2, 4.1, Corollary 3.4 (`SERIES.md`, "Article 10 drafted").
 
-**Next step.** External review of the draft.
+**Next step.** The changes from §10da above, then external review of the draft.
