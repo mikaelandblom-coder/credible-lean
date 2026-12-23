@@ -199,7 +199,7 @@ close them (agreed with the owner 2026-11-28), in the order of work below.
 *Partly closed* (what is proved):
 - **G1.** `ĉ`, `ĉⱼ`, `τ̂²` on the common `ĉ`, and `ρ̂` with the **true** `σⱼ` are unbiased
   (`Unequal.qHat_unbiasedMean`, `commonCovHat_unbiasedMean_of`, `rhoPooled_unbiasedMean`, `cHatCommon_unbiasedMean`,
-  `tauHatCommon_unbiasedMean`). `E Wⱼ` exactly and `β̂²` unbiased given the corrected `W̃` (`VcW.lean`, Finding 47; the app keeps the raw `Wⱼ`, S80). `ρ̂` with `σ̃ⱼ` plugged in: biased up through σ̃'s level (Finding 48). Open, low value: `σ̃ⱼ²` as `bestZ`, `τ̂²` on the common-ρ `Σ̂`.
+  `tauHatCommon_unbiasedMean`). `E Wⱼ` exactly and `β̂²` unbiased given the corrected `W̃` (`VcW.lean`, Finding 47; it worsens the rates against the raw `Wⱼ`, S80, S227; the default since S92 is the volume-based `Wⱼ`). `ρ̂` with `σ̃ⱼ` plugged in: biased up through σ̃'s level (Finding 48). Open, low value: `σ̃ⱼ²` as `bestZ`, `τ̂²` on the common-ρ `Σ̂`.
 - **G2.** `θ* = Σs²/(Σs² + ΣV)` optimal for the table loss, safe range `safe_iff` (`Damping.lean`);
   exact `V` and κ̂₄ tried and closed (S38–S42: S3 stays); `K̂ ≻ 0` by theorem in every draw (step 1, done).
   Open: the rates' MSE.
@@ -219,7 +219,7 @@ close them (agreed with the owner 2026-11-28), in the order of work below.
    (`wᵢₜ = aᵢgₜ`, all of the app's worlds) it is PSD by construction, a candidate lemma (S78). Not done: one
    common covariance (`corrC`, not recommended) keeps the numerical check.
 2. **G1a. `E Wⱼ` exactly** — *Done 2026-11-28* (`VcW.lean`, Finding 47, S80): low by a relative O(1/T);
-   the unbiased `W̃` (`opts.corrW`) worsens the rates, so the app keeps the raw `Wⱼ`.
+   the unbiased `W̃` (`opts.corrW`) worsens the rates, so the app kept the raw `Wⱼ` (until S92: volume-based).
 3. **G1b. `β²` and `σ̃ⱼ²`** — *`β²` done 2026-11-28* (`VcW.integral_betaHat`, `integral_betaHat_equal`):
    unbiased with the corrected `W̃` for uncorrelated regions; with `ρ ≠ 0` it needs cross terms `Ŵᵢⱼ`
    (logged in Finding 47, not chased: S80 says unbiased inputs do not help the rates). `σ̃ⱼ²` as `bestZ` stays

@@ -356,3 +356,11 @@ test('Held-out comparison on unequal histories: early origins with short or empt
   assert.equal(c.origins.length, 7);
   assert.ok(c.la.concat(c.lb).every(Number.isFinite), `losses ${c.la} | ${c.lb}`);
 });
+
+test('Two years: the fits run, the jackknife has nothing to refit and says NaN instead of throwing', () => {
+  const { data } = E.draw(E.makeWorld({ J: 4, T: 2 }), E.rng(3));
+  for (const f of [E.jackknifeMSEP(data), E.jackknifeMSEPBlup(data)]) {
+    assert.ok(f.rates.every(Number.isFinite) && f.naive.every(Number.isFinite));
+    assert.ok(f.msep.every(Number.isNaN) && f.typical.every(Number.isNaN));
+  }
+});

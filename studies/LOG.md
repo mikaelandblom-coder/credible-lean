@@ -1,4 +1,4 @@
-The log of all numbered simulation studies (S1–S219, index below); scripts and outputs are in
+The log of all numbered simulation studies (index below); scripts and outputs are in
 `runs/`. It began as the damping study (formerly `damping-theta.md`). Its first part was
 absorbed into paper §7 and §8 on 2026-11-16.
 
@@ -94,6 +94,7 @@ continue the numbering here; the full text and its trust label are below.
 | S224 | `runs/article10-numbers.py` | The closed-form numbers of article 10: loss by `z` and `r`, exact loss of a fit on balanced normal data, ranges for `k` |
 | S225 | `runs/article10-range.py` | **How good is a bootstrap range for `k`**: from 20 cohorts it contains `k` in 87 % (normal levels) and 81 % (exponential) of cases, not 95 %, and misses with `k` below it; random halves of real portfolios often give `k` more than a factor two apart |
 | S226 | `runs/article10-gain-refit.py` | Post hoc correction of S223: with the prediction refitted, the gain of credibility on later years is short of the model's beyond the error in 1 of 12 cases (Schedule P workers' compensation against the average), borderline in commercial auto |
+| S227 | `runs/vcw-corr-named.js` | S80 again with every fit named: the corrected Wⱼ still worsens the rates against the raw Wⱼ (+4.6 and +4.1 points on two seeds, 23 and 24 losses of 36), and shows no difference on average against today's default, the volume-based Wⱼ |
 | S1 | `runs/damping-theta.js` | The best fixed θ grows with the correlation and with the data |
 | S2 | `runs/damping-theta.js` | θ = 1 (no damping) is risky |
 | S3 | `runs/damping-theta.js` | A shrinkage rule from data is near the best fixed θ |
@@ -1325,7 +1326,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     of β²); at ρ = 0.6 it stays low (−0.2 to −0.5 σ⁴ with equal σⱼ: the σ̂ⱼ² are correlated, so the cross
     terms are missing, `integral_betaHat`). corrBS's MSE, corrected − raw, points of the floor: mean +4.1,
     −9.0 to +43.7; 4 wins (equal σⱼ, app volume, T ≤ 5), 19 losses (every σⱼ spread with T ≤ 5, largest at
-    T = 3). **Consequence.** The app keeps the raw `Wⱼ` (`opts.corrW` gives the corrected one). The bias in
+    T = 3). **Consequence.** The app keeps the raw `Wⱼ` (`opts.corrW` gives the corrected one)
+    (*2026-12-23:* until S92, when the default became the volume-based `Wⱼ`; S227 repeats this comparison with every fit named, and it holds). The bias in
     `Wⱼ` shrinks the σ̂ⱼ² less towards the pool, which pays when the σⱼ² differ. Hypothesis, not chased: the
     rates' loss in `ζ` is asymmetric, so the best plug-in `ζ` is not `β²/(β² + Var σ̂²)`.
   *General:* partly: res:vcW and Finding 47 (the bias); that the correction worsens the rates is open.
@@ -3378,3 +3380,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
 - S226. *[real data; post hoc correction, script committed before its run]* **The gain of credibility on later years against the gain the fitted model promises** (2026-12-23; article 10). `runs/article10-gain-refit.py`, output `article10-gain-refit.out.txt`. S223's six portfolios and split, 5000 resamples, prediction refitted in each. Short of the model by both scores set beforehand (ratio below one and difference below zero) in one of twelve cases: Schedule P workers' compensation over the average, 0.08 [−1.26, 0.96].
   Commercial auto over the average is borderline, 0.16 [−0.43, 1.00]; provinces over own experience −1.27 [−3.91, 1.62], not shown; flood over own experience 0.48, ratio [−0.41, 0.95] but difference up to 0.00 and 391 resamples with `k̂` infinite. *How the error was found:* a checker reported S223's narrower intervals as three failures; the article said so for one commit; the last checker saw that they left out the prediction's own error.
   *General:* none; the same six portfolios as S223.
+- S227. *[numerical; protocol committed before the run]* **S80 with every fit named: its conclusion holds on today's engine** (2026-12-23; Finding 47). `runs/vcw-corr-named.js`, output `vcw-corr-named.out.txt`. *Why:* `vcw-corr.js` rerun today prints −0.1 points, 12 wins and 11 losses where S80 has +4.1, 4 and 19, because its "raw" column is the engine's default, and the default changed twice since (the volume-based `Wⱼ` at S92, the one-step MINQUE `τ̂²` at S167). S80's 36 worlds, 600 paired draws, 3 `Wⱼ` × 2 `τ̂²`, seeds 2026 (S80's) and 2027 (fresh).
+  PRIMARY (corrected − raw `Wⱼ`, today's `τ̂²`), points of the floor: mean +4.6 and +4.1; 5 and 3 wins, 23 and 24 losses beyond 2 SE; range −8.9 to +43.6. With eq. (39)'s `τ̂²`: +4.1 (4 wins, 19 losses: S80's saved numbers) and +3.5.
+  Corrected − volume-based `Wⱼ` (today's default): mean −0.1 and −1.2, 12 and 17 wins, 11 and 10 losses, range −56 to +61: no difference on average, large ones both ways by world (the volume-based one is better at ρ = 0 and app volume, worse at ρ = 0.6 with a σⱼ spread). So S80 says "do not correct the raw `Wⱼ`"; it does not say that today's default beats the corrected one. Nothing dropped; both seeds and all six fits are in the output.
+  *General:* none; a ranking in 36 worlds, `J` = 8, gamma noise.

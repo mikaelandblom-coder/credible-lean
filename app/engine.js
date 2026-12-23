@@ -1714,7 +1714,7 @@
       if (k < 2) return NaN;
       for (let t = 0; t < T; t++) if (data.w[j][t] > 0) u.push(data.w[j][t] * (data.X[j][t] - m[j]) ** 2 * k / (k - 1));
       const raw = sum(u.map((x) => (x - sj) ** 2)) / (k * (k - 1));
-      // opts.corrW: the corrected Wⱼ, unbiased (Finding 47); off by default: it worsens the rates (S80).
+      // opts.corrW: the corrected Wⱼ, unbiased (Finding 47); off by default: it worsens the rates against the raw Wⱼ (S80, S227).
       if (!(opts && opts.corrW)) return raw;
       const { lam, mu } = vcWCoef(data.w[j]);
       return Math.max(lam * raw + mu * sj * sj, 0);
@@ -2153,6 +2153,23 @@
   }
 
   /**
+   * The jackknife over years: `refit(d)` gives { rates, g } on the data without one year, `full` the same on all of it.
+   * NaN when a deleted year leaves no region with two observed years (T = 2): then there is nothing to refit.
+   */
+  function jackknifeYears(data, full, refit) {
+    const T = data.X[0].length, J = data.X.length, gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
+    const years = data.w.map((r) => r.filter((x) => x > 0).length);
+    for (let t = 0; t < T; t++) {
+      const left = years.map((n, j) => n - (data.w[j][t] > 0 ? 1 : 0));
+      const o = Math.max(...left) >= 2 ? refit({ w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) }) : null;
+      for (let j = 0; j < J; j++) { gDel[j] += o ? o.g[j] - full.g[j] : NaN; rDel[j] += o ? (o.rates[j] - full.rates[j]) ** 2 : NaN; }
+    }
+    const c = (T - 1) / T;
+    const msep = full.g.map((g, j) => Math.max(g - c * gDel[j] + c * rDel[j], 0));
+    return { rates: full.rates, naive: full.g, msep, g3: rDel.map((x) => c * x), typical: msep.map(Math.sqrt) };
+  }
+
+  /**
    * Jackknife MSEP of the variance-credibility fit (Jiang, Lahiri & Wan 2002, Ann. Stat. 30;
    * studies/runs/msep.js), deleting one year at a time (independent years), region means kept:
    *   MSEPⱼ = g₁₂ⱼ(θ̂) − (T−1)/T Σₜ (g₁₂ⱼ(θ̂₋ₜ) − g₁₂ⱼ(θ̂)) + (T−1)/T Σₜ (rateⱼ(θ̂₋ₜ) − rateⱼ(θ̂))².
@@ -2160,17 +2177,8 @@
    * (studies/LOG.md, findings S19 and S26). Data only, no tuning.
    */
   function jackknifeMSEP(data, opts) {
-    const T = data.X[0].length, p = vcEstimate(data, opts), { m, wt, S } = p, J = m.length;
-    const full = vcBlend(p, wt, S, m);
-    const gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
-    for (let t = 0; t < T; t++) {
-      const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-      const o = vcBlend(vcEstimateLess(d, opts), wt, S, m);
-      for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
-    }
-    const c = (T - 1) / T;
-    const msep = full.g.map((g, j) => Math.max(g - c * gDel[j] + c * rDel[j], 0));
-    return { rates: full.rates, naive: full.g, msep, g3: rDel.map((x) => c * x), typical: msep.map(Math.sqrt) };
+    const p = vcEstimate(data, opts), { m, wt, S } = p, full = vcBlend(p, wt, S, m);
+    return jackknifeYears(data, full, (d) => vcBlend(vcEstimateLess(d, opts), wt, S, m));
   }
 
   /**
@@ -2179,20 +2187,12 @@
    * (K̂, τ̂²) and keeps the means, exactly as jackknifeMSEP does for the blend.
    */
   function jackknifeMSEPBlup(data) {
-    const T = data.X[0].length, p = vcEstimate(data), { m, wt, S } = p, J = m.length;
+    const p = vcEstimate(data), { m, wt, S } = p;
     const on = (q) => {
       const K = vcBlend(q, wt, S, m).K, D = m.map((_, j) => blupWeight(K, q.t2, j));
       return { rates: D.map((d) => sum(d.map((x, i) => x * m[i]))), g: D.map((d, j) => linMse(K, q.t2, j, d)) };
     };
-    const full = on(p), gDel = new Array(J).fill(0), rDel = new Array(J).fill(0);
-    for (let t = 0; t < T; t++) {
-      const d = { w: data.w.map((r) => r.filter((_, u) => u !== t)), X: data.X.map((r) => r.filter((_, u) => u !== t)) };
-      const o = on(vcEstimateLess(d));
-      for (let j = 0; j < J; j++) { gDel[j] += o.g[j] - full.g[j]; rDel[j] += (o.rates[j] - full.rates[j]) ** 2; }
-    }
-    const c = (T - 1) / T;
-    const msep = full.g.map((g, j) => Math.max(g - c * gDel[j] + c * rDel[j], 0));
-    return { rates: full.rates, naive: full.g, msep, g3: rDel.map((x) => c * x), typical: msep.map(Math.sqrt) };
+    return jackknifeYears(data, on(p), (d) => on(vcEstimateLess(d)));
   }
 
   /**

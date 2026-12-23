@@ -100,7 +100,7 @@ def execute(row, at, limit=600, jobs=None):
             own.unlink()  # so that a script that writes its own file is seen to have done so
         base = ['node'] if script.suffix == '.js' else ['python3']
         src, text, t0 = script.read_text(encoding='utf8'), '', time.time()
-        extra = [f'--jobs={jobs}'] if jobs and 'jobs' in src else []
+        extra = [f'--jobs={jobs}'] if jobs and script.suffix == '.js' and re.search(r'--jobs|\bL\.args\(|lib\.args\(', src) else []
         for args in row.get('runs') or [[]]:
             left = limit - (time.time() - t0)
             p = subprocess.Popen([*base, str(script), *args, *extra], cwd=box, stdout=subprocess.PIPE, stderr=subprocess.PIPE,

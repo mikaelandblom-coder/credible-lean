@@ -1107,7 +1107,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    only with equal σⱼ and short histories (−5 to −9 at app volume). Unbiased inputs to `ζⱼ = β²/(β² + Wⱼ)`
    do not give the better `ζⱼ` for the rates: the downward bias of `Wⱼ` shrinks the σⱼ² less, which pays
    when they differ. The app kept the raw `Wⱼ` (corrected one: `opts.corrW`); since S92 its default is the volume-based `Wⱼ` of
-   Finding 51. Open (hypothesis): the
+   Finding 51, against which the corrected one shows no difference on average (S227, which also confirms S80 on fresh draws). Open (hypothesis): the
    rates' loss is asymmetric in `ζ`, so the target for `ζ` is not `β²/(β² + Var σ̂²)`. *The asymmetry is
    proved (Finding 95); its direction depends on `zⱼ`.*
 
