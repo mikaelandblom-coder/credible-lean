@@ -86,6 +86,7 @@
 {"out": "freqsev-zm-bound", "script": "freqsev-zm-bound.js", "runs": [[]], "S": ["S118"], "seed": "", "commit": "4e64524", "basis": "inferred"},
 {"out": "freqsev-zm-span", "script": "freqsev-zm-span.js", "runs": [[]], "S": ["S119"], "seed": "", "commit": "aa94856", "basis": "inferred"},
 {"out": "freqsev-zm", "script": "freqsev-zm.js", "runs": [[]], "S": ["S117"], "seed": "", "commit": "d8177a4", "basis": "inferred"},
+{"out": null, "script": "gain-price-app.js", "runs": [[]], "S": ["S228"], "seed": "2028", "commit": "", "basis": "no saved output"},
 {"out": "gain-price", "script": "gain-price.js", "runs": [[]], "S": ["S57", "S58"], "seed": "2026", "commit": "0355b60", "basis": "inferred"},
 {"out": "gain-price.exact", "script": "gain-price.js", "runs": [["600", "exact"]], "S": ["S57", "S58"], "seed": "2026", "commit": "0355b60", "basis": "inferred"},
 {"out": "gamma-stability", "script": "gamma-stability.js", "runs": [["1000"]], "S": ["S135"], "seed": "1000 * J + vol + T; 3 + J + vol; 7 + J + vol + T", "commit": "425a306", "basis": "inferred"},
