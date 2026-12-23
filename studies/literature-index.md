@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-546 papers: 128 full text, 297 abstract only, 93 not read, 28 not stated; 131 in references.tex.
+546 papers: 129 full text, 298 abstract only, 91 not read, 28 not stated; 132 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -489,7 +489,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |
 | Takada | 2001 | Bayes sequential estimation of Poisson mean under a LINEX loss function | §10bu | abstract only | no |
-| Tamaschke, Trenkler & Wei | 1997 | Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification | §10cs, §10cv | not read | no |
+| Tamaschke, Trenkler & Wei | 1997 | Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification | §10cs, §10cv | full text | yes |
 | Tashman | 2000 | Out-of-sample tests of forecasting accuracy: an analysis and review | §10i | abstract only | no |
 | Taylor | 1978 | Statistical models for claims run-off | §10bm | full text | no |
 | Taylor | 1979 | Credibility analysis of a general hierarchical model | §3 | abstract only | yes |
@@ -502,7 +502,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Tibshirani | 2015 | Degrees of freedom and model search | §10x, §10bq | abstract only | no |
 | Tibshirani | 2023 | Cross-validation: what does it estimate and how well does it do it? | §10x | not read | no |
 | Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck | not read | no |
-| Trenkler & Wei | 1996 | The Bayes estimator in a misspecified linear regression model | §10cs, §10cv | not read | no |
+| Trenkler & Wei | 1996 | The Bayes estimator in a misspecified linear regression model | §10cs, §10cv | abstract only | no |
 | Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van der Vaart, Dudoit & van der Laan | 2006 | Oracle inequalities for multi-fold cross validation | §10cl | abstract only | no |

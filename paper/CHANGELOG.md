@@ -13,7 +13,7 @@ are not listed.
 
 ## 2026-12-23
 - §5 "How wrong may k be?": new figure of the safe ranges of k̂/k for each benchmark; stated more exactly what the volume-weighted average needs of the noise, and added the condition for a fitted factor against an average.
-- §5 "How wrong may k be?": the own-experience half is classical (ridge regression with prior information), and the criterion for an independent fitted factor is credited to Brown and Cohen (1974), who have it for normal data; no result changed.
+- §5 "How wrong may k be?": the own-experience half is classical (ridge regression with prior information; Tamaschke, Trenkler and Wei 1997), and the criterion for an independent fitted factor is credited to Brown and Cohen (1974), who have it for normal data; no result changed.
 - §5 "Estimating the parameters", new: how wrong `k` may be (within a factor two is never worse than the tariff or own experience), which pattern each benchmark needs, what fitting `k` on the same portfolio costs and how a shared shock fools it, rounding `k` up, and several level variances (Findings 133–137).
 - §3 "The credibility factor": new paragraph "Any number of cohorts": the own-data weight exceeds one exactly when the noise a cohort shares with the rest exceeds its own (Finding 130).
 - §5 "Estimating the parameters": the exact price of fitting on normal data against the first order (Finding 127); new paragraphs on when the fitted rate beats the portfolio average and why not to test first (Findings 128, 129), and on whole and damped covariance tables (Findings 131, 132).

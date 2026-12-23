@@ -45,7 +45,7 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
 ## Steps (each one chat)
 | | Step | Where | Done when |
 |---|---|---|---|
-| S0 | Prior art | Default | **done 2026-12-22**, `literature.md` §10cs. The own-experience half is known (Swindel 1976, read; §10cv). Unread: Tamaschke, Trenkler and Wei (1997) |
+| S0 | Prior art | Default | **done 2026-12-22**, `literature.md` §10cs. The own-experience half is known (Swindel 1976; Tamaschke, Trenkler and Wei 1997; both read, §10cv) |
 | S1 | 1, 2 and 3 at the level of `Core.blup`; Finding 132 (a) next to it, shared lemmas stated once | lean | **done 2026-12-22**, `Price/SafeFit.lean`, Finding 133 |
 | S2 | Instances: tariff, groups, crossed, Kalman, shock, matrix credibility, BF against chain ladder. Corollaries only where `ℓ̂ = λℓ` holds, else 3 | lean | **done 2026-12-22**, table below, `Price/SafeFitModels.lean`, Finding 134 |
 | S3 | 4, then correlated cohorts | lean | **done 2026-12-22**, `Price/SafeFitFitted.lean`, `Moments/IndependentWeights.lean`, Finding 135 |
@@ -117,7 +117,7 @@ By hand, normal data, one other cohort: `E[ε₁² | y₂]` grows with `y₂²`,
 - Which benchmark leads? The tariff and the volume-weighted average have the widest safe range (`k̂ ≥ k/2`), own experience `k̂ ≤ 2k`, the model's own average `k̂ ≥ ¾k` (independent cohorts only).
 - How to say "relative to each other" for group, row, column and drift variances without matrices?
 - The user does not know `k`. The rules say in which direction to err: up against a tariff or an average, down against own experience. Is that the message, with the border for a fitted factor (135) as the check?
-- Is it new enough for article 2? Partly answered (§10cv): own experience (Swindel 1976) and the criterion for an independent fitted factor (Brown and Cohen 1974) are known; the rest was not found, mostly in abstracts. Tamaschke, Trenkler and Wei (1997) is unread.
+- Is it new enough for article 2? Partly answered (§10cv): own experience (Swindel 1976; Tamaschke, Trenkler and Wei 1997) and the criterion for an independent fitted factor (Brown and Cohen 1974) are known; the rest was not found, mostly in abstracts.
 **Suggested approach** (not tried).
 1. Literature first: a proper search for 134 to 137, logged in `studies/literature.md`. It decides the wording ("new", "known in kind") everywhere else.
 2. Handbook: one subsection with one table, a row per benchmark (tariff, volume-weighted average, model's own average, own experience) and columns: safe range of `k̂/k`, what must be right (level or noise pattern), several level variances, fitted on the same data. Watch-outs are the counterexamples. This clears the Pending lines of 133 to 137 together.
