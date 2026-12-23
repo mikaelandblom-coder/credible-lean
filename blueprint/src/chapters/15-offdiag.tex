@@ -363,6 +363,186 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   held-out optimum near $0.3$).
 \end{remark}
 
+\subsection*{Tariff and credibility fitted on the same data}
+
+\begin{definition}[Fitted tariff, leverages, two estimators of $\tau^2$]\label{def:TariffTau2}
+  \lean{Credibility.TariffTau2.fit, Credibility.TariffTau2.leverage, Credibility.TariffTau2.resSS,
+        Credibility.TariffTau2.levelCov, Credibility.TariffTau2.tau2Lev, Credibility.TariffTau2.tau2BS}
+  \leanok
+  Entities $i$ with volumes $w_i > 0$, $W = \sum w_i$, design $X$ with $q$ columns. The tariff $X\hat\beta$ is the
+  least-squares fit in the volumes, $h_i = w_i(X(X^TWX)^{-1}X^T)_{ii}$ its leverages,
+  $SS = \sum w_i(y_i - (X\hat\beta)_i)^2$. The covariance is $\tau^2 I + \sigma^2\operatorname{diag}(1/w_i)$. The
+  leverage-corrected estimator is $(SS - (n - q)\hat\sigma^2)/\sum w_i(1 - h_i)$; Bühlmann--Straub's, from values
+  $r_i$, is $(\sum w_i(r_i - \bar r)^2 - (n - 1)\hat\sigma^2)/(W - \sum w_i^2/W)$.
+\end{definition}
+
+\begin{lemma}[The residuals as a quadratic form]\label{lem:TariffTau2_quad}
+  \lean{Credibility.TariffTau2.posDef_diagonal_inv, Credibility.TariffTau2.inv_diagonal_inv,
+        Credibility.TariffTau2.residK_apply, Credibility.TariffTau2.residK_diag, Credibility.TariffTau2.sub_fit,
+        Credibility.TariffTau2.isUnit_info, Credibility.TariffTau2.residK_mul_design,
+        Credibility.TariffTau2.residK_mul_mul_residK, Credibility.TariffTau2.resSS_eq_quad}
+  \leanok
+  \uses{def:TariffTau2, lem:residK_orth}
+  $SS = y^TRy$ with $R$ the residual maker at $\operatorname{diag}(1/w_i)$, $RX = 0$ and $R_{ii} = w_i(1 - h_i)$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:residK_orth}
+  $y - X\hat\beta = W^{-1}Ry$ and $RW^{-1}R = R$.
+\end{proof}
+
+\begin{lemma}[Leverages]\label{lem:TariffTau2_leverage}
+  \lean{Credibility.TariffTau2.sum_leverage, Credibility.TariffTau2.leverage_le_one,
+        Credibility.TariffTau2.sum_mul_one_sub_leverage_pos, Credibility.TariffTau2.div_le_leverage,
+        Credibility.TariffTau2.sum_sq_div_le, Credibility.TariffTau2.bsDen_pos}
+  \leanok
+  \uses{def:TariffTau2}
+  $\sum h_i = q$, $h_i \le 1$, and $\sum w_i(1 - h_i) > 0$ if $q < n$. If the tariff contains the constant,
+  $h_i \ge w_i/W$, so $\sum w_ih_i \ge \sum w_i^2/W$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffTau2_quad}
+  With $A = X(X^TWX)^{-1}X^T$: $AWA = A$ and, with the constant, $AW\mathbf 1 = \mathbf 1$. So
+  $A_{ii} = \sum_k w_kA_{ik}^2 \ge (\sum_k w_kA_{ik})^2/W = 1/W$ by Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}[The leverage correction is unbiased]\label{thm:TariffTau2_lev}
+  \lean{Credibility.TariffTau2.unbiasedMean_resSS, Credibility.TariffTau2.unbiasedMean_resSS_level,
+        Credibility.TariffTau2.integral_resSS, Credibility.TariffTau2.integrable_resSS,
+        Credibility.TariffTau2.integral_tau2Lev}
+  \leanok
+  \uses{def:TariffTau2}
+  For any data with means $X\beta$ and covariance $C$, $E\,SS = \sum_{i,k}R_{ik}C_{ik}$; for
+  $C = \tau^2I + \sigma^2\operatorname{diag}(1/w_i)$ this is $\tau^2\sum w_i(1 - h_i) + \sigma^2(n - q)$. So for $q < n$ and any
+  unbiased $\hat\sigma^2$ the leverage-corrected estimator has expectation $\tau^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffTau2_quad, lem:TariffTau2_leverage}
+  $R$ annihilates the design, so only the covariance part of the expectation is left.
+\end{proof}
+
+\begin{theorem}[Bühlmann--Straub on the residuals: exact bias and sign]\label{thm:TariffTau2_bs}
+  \lean{Credibility.TariffTau2.sum_mul_resid, Credibility.TariffTau2.tau2BS_resid,
+        Credibility.TariffTau2.integral_tau2BS_resid, Credibility.TariffTau2.integral_tau2BS_resid_le,
+        Credibility.TariffTau2.integral_tau2BS_resid_lt, Credibility.TariffTau2.integral_tau2BS_resid_equal}
+  \leanok
+  \uses{def:TariffTau2}
+  Let the tariff contain the constant and $n \ge 2$. Bühlmann--Straub's estimator on the residuals has expectation
+  \[ \tau^2 - \frac{\tau^2\bigl(\sum w_ih_i - \sum w_i^2/W\bigr) + (q - 1)\sigma^2}{W - \sum w_i^2/W} \le \tau^2, \]
+  strictly below $\tau^2$ if $q \ge 2$ and $\sigma^2 > 0$. With equal volumes $v$ it is
+  $(\tau^2(n - q) - (\sigma^2/v)(q - 1))/(n - 1)$ for every design.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffTau2_quad, lem:TariffTau2_leverage, thm:TariffTau2_lev}
+  With the constant the residuals sum to zero in the volumes, so the sum of squares is $SS$.
+\end{proof}
+
+\begin{theorem}[Without the constant the sign can change]\label{thm:TariffTau2_noConst}
+  \lean{Credibility.TariffTau2.integral_tau2BS_resid_noConst}
+  \leanok
+  \uses{def:TariffTau2}
+  Two entities, volumes $9$ and $1$, tariff $\beta\cdot(1, 3)$: the expectation is $(20\tau^2 - \sigma^2)/9$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The residuals are $(1, -3)$ times $y_1/2 - y_2/6$.
+\end{proof}
+
+\begin{remark}[Finding 138: the level variance after a fitted tariff]\label{rem:TariffTau2}
+  \uses{thm:TariffTau2_lev, thm:TariffTau2_bs, thm:TariffTau2_noConst}
+  The tariff absorbs part of the levels, so $\hat\tau^2$ read off its residuals is too low; ``too low'' needs a base level
+  in the tariff. For log-link ratios, which divide by the fitted level, this is an approximation (study S214).
+\end{remark}
+
+\begin{definition}[The loop GLM with offset, then credibility]\label{def:TariffLoop}
+  \lean{Credibility.TariffLoop.rate, Credibility.TariffLoop.PoissonFit, Credibility.TariffLoop.cred,
+        Credibility.TariffLoop.level, Credibility.TariffLoop.LoopFixed, Credibility.TariffLoop.score,
+        Credibility.TariffLoop.marginalTerm, Credibility.TariffLoop.marginal}
+  \leanok
+  $m_i = \exp((X\beta)_i)$; the Poisson GLM with weights $v$ and offset $\log U$ solves
+  $\sum_i v_i(y_i - m_iU_i)X_{ia} = 0$ for all $a$. With $z_i = w_im_i/(w_im_i + \kappa)$ the credibility step is
+  $U_i = z_iy_i/m_i + 1 - z_i$, and $\beta$ is a fixed point of the loop if it solves the GLM with the levels computed at
+  $\beta$. Let $\Lambda(\beta) = \sum_i w_iy_i(X\beta)_i - (w_iy_i + \kappa)\log(w_im_i + \kappa)$.
+\end{definition}
+
+\begin{lemma}[The factor of the ratios]\label{lem:TariffLoop_cred}
+  \lean{Credibility.TariffLoop.cred_eq_bsZ}
+  \leanok
+  \uses{def:TariffLoop, def:bsZ}
+  With $\kappa = \sigma^2/\tau^2$, $z_i$ is Bühlmann--Straub's factor for the ratios $y/m$ with volumes $wm$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  By definition.
+\end{proof}
+
+\begin{theorem}[Fixed points are the GLM in the weights $w(1-z)$]\label{thm:TariffLoop_weights}
+  \lean{Credibility.TariffLoop.rate_pos, Credibility.TariffLoop.sub_mul_level,
+        Credibility.TariffLoop.loopFixed_iff_weights, Credibility.TariffLoop.loopFixed_iff_score,
+        Credibility.TariffLoop.loopFixed_iff_cred}
+  \leanok
+  \uses{def:TariffLoop}
+  $\beta$ is a fixed point iff it solves the GLM without offset in the weights $w_i(1 - z_i)$, $z$ at $\beta$; for
+  $w, \kappa > 0$ iff $\sum_i z_i(y_i/m_i - 1)X_{ia} = 0$ for all $a$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $y - mU = (1 - z)(y - m)$ and $w(1 - z)(y - m) = \kappa z(y/m - 1)$.
+\end{proof}
+
+\begin{theorem}[At most one fixed point]\label{thm:TariffLoop_unique}
+  \lean{Credibility.TariffLoop.score_sub_mul_neg, Credibility.TariffLoop.LoopFixed.sum_mul_eq_zero,
+        Credibility.TariffLoop.loopFixed_unique}
+  \leanok
+  \uses{def:TariffLoop}
+  For $w, \kappa > 0$, $y \ge 0$ and $X$ of full column rank the loop has at most one fixed point.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:TariffLoop_weights}
+  Each entity's score $\kappa w(y - m)/(wm + \kappa)$ falls strictly in $\log m$; test the difference of two solutions
+  against the difference of the parameters.
+\end{proof}
+
+\begin{theorem}[The loop solves a negative binomial GLM]\label{thm:TariffLoop_max}
+  \lean{Credibility.TariffLoop.hasDerivAt_marginalTerm, Credibility.TariffLoop.hasDerivAt_marginalTerm_line,
+        Credibility.TariffLoop.marginalTerm_le, Credibility.TariffLoop.loopFixed_iff_isMax}
+  \leanok
+  \uses{def:TariffLoop}
+  For $w, \kappa > 0$ and $y \ge 0$, $\beta$ is a fixed point iff it maximizes $\Lambda$, up to a constant the negative
+  binomial log-likelihood of the counts $w_iy_i$ with means $w_im_i$ and shape $\kappa$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:TariffLoop_weights, thm:TariffLoop_unique}
+  The derivative of an entity's term in $\log m$ is its score, and the term lies below its tangents, by convexity of
+  $\exp$: $e^{zd} \le ze^d + 1 - z$.
+\end{proof}
+
+\begin{theorem}[When there is a fixed point]\label{thm:TariffLoop_exists}
+  \lean{Credibility.TariffLoop.marginalTerm_le_sub, Credibility.TariffLoop.exists_loopFixed_iff,
+        Credibility.TariffLoop.exists_loopFixed_oneWay_iff}
+  \leanok
+  \uses{def:TariffLoop}
+  For $w, \kappa > 0$, $y \ge 0$, $X$ of full column rank: a fixed point exists iff no $d \ne 0$ has $Xd \le 0$ with
+  $y_i = 0$ wherever $(Xd)_i < 0$. With one parameter per class: iff every class has a claim.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:TariffLoop_max, thm:TariffLoop_unique}
+  $\Lambda(\beta) \le C - \varphi(\beta)$ with $\varphi(d) = \sum_i\kappa(Xd)_i^+ + w_iy_i(Xd)_i^-$, continuous, homogeneous and
+  positive off zero, so $\Lambda \to -\infty$ and a maximum exists. Conversely test the score equations against $d$.
+\end{proof}
+
+\begin{remark}[Finding 139: no need to loop]\label{rem:TariffLoop}
+  \uses{thm:TariffLoop_weights, thm:TariffLoop_unique, thm:TariffLoop_max, thm:TariffLoop_exists}
+  With $\kappa$ given, one negative binomial GLM replaces the loop of Ohlsson and Johansson (2004). Not covered:
+  convergence, $\kappa$ re-estimated in each round, and variance powers $p \ne 1$.
+\end{remark}
+
 \section{Damping}
 
 \begin{definition}[Damped matrix]\label{def:shrinkOffDiag}

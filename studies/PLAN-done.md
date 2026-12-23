@@ -794,6 +794,8 @@ what was built, studied and proved. Order as they stood in the plan.
 
 - [x] Rerun S155–S157 with mulberry32 (2026-12-13): `cut-floor.js`, `soft-vs-cut.js`, `cut-select.js` had a float LCG that cycles; LOG S155–S157, Findings 99–101, proposal and blueprint numbers updated (changes of a few hundredths, same conclusions).
 
+- [x] (2026-12-22, gap; Lean; done 2026-12-23, Finding 140) Paper sec:ratio says correlated noise across cohorts carries over to the ratios, but `RatioUnits.lean` proved only single-cell moments. Now `RatioUnits.covariance_ratio`, `covariance_ratio_powerVariance`: it carries over, damped between entities with different levels; the sentence is qualified through `paper/outline.md`, Pending.
+
 ## Dropped at triage 2026-12-13 (done or superseded)
 
 - Finding 95 tilt (S149, 2026-12-08, done as a study): tilting `σ̃ⱼ²` by the fitted `z` (`opts.tilt`, off) gains 0.43 points on average in S80's 36 worlds (up to 4.7 at T = 3, σⱼ spread 2; +0.5 at T = 10 in the thesis regime, where `z > ½`); the reversed shift loses 0.9. No app change; the `z < ½` side alone (22 wins, 4 losses, ≤ 1.1 points) is the only candidate if the app ever needs short-history help.

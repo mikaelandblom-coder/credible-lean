@@ -72,6 +72,7 @@ import Credibility.Moments.UnequalMoments
 import Credibility.Fitting.OffDiagonal
 import Credibility.Core.Henderson
 import Credibility.Core.TariffBlend
+import Credibility.Core.TariffLoop
 import Credibility.Fitting.Damping
 import Credibility.Core.CommonCov
 import Credibility.Price.CorrPrice
@@ -87,6 +88,7 @@ import Credibility.Fitting.YearShockCrossTerm
 import Credibility.Fitting.YearShockMinque
 import Credibility.Fitting.CrossTermFit
 import Credibility.Fitting.MinqueOptimal
+import Credibility.Fitting.TariffTau2
 import Credibility.Core.KMeans
 import Credibility.Core.KMeansBridge
 import Credibility.Models.Kalman

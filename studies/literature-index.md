@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-532 papers: 117 full text, 296 abstract only, 91 not read, 28 not stated; 120 in references.tex.
+534 papers: 117 full text, 298 abstract only, 91 not read, 28 not stated; 120 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -197,6 +197,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gleser | 1986 | Minimax estimators of a normal mean vector for arbitrary quadratic loss and unknown covariance matrix | §10cp | abstract only | no |
 | Gneiting | 2011 | Making and evaluating point forecasts | §10i | not read | yes |
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
+| Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu | abstract only | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
 | Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | no |
 | Goulet | 2001 | A generalized crossed classification credibility model | §8 | abstract only | no |
@@ -343,6 +344,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Markiewicz & Puntanen | 2021 |  | §10cg | abstract only | no |
 | Mashitz & Patrik | 1990 | Credibility for treaty reinsurance excess pricing | §10af, §10ca | full text | no |
 | McGovern, Fuglstad & Wakefield | 2026 | Sampling distributions for complex design variance estimators in a Fay–Herriot model | §10cr | not stated | no |
+| McLachlan | 1997 | On the EM algorithm for overdispersed count data | §10cu | abstract only | no |
 | Mehra | 1975 | Credibility theory and the Kalman filter | §10h | abstract only | no |
 | Mei & Douglas | 2026 | Beyond LLM judge: mechanical verification for agentic autoformalization | §10bx | not read | no |
 | Merz & Wüthrich | 2007 | Prediction error of the chain ladder reserving method applied to correlated run-off triangles | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
@@ -361,7 +363,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Murphy | 1994 | Unbiased loss development factors | §10bk, §10bm | full text | yes |
 | Nahi & Weiss | 1978 | Bounding filter: a simple solution to lack of exact a priori statistics | §10cs | abstract only | no |
 | Najafabadi | 2025 | Mixture credibility formulas | §10bp | abstract only | no |
-| Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r | not read | yes |
+| Nelder & Verrall | 1997 | Credibility theory and generalized linear models | §10r, §10cu | not read | yes |
 | Neufeld, Dharamshi, Gao & Witten | 2024 | Data thinning for convolution-closed distributions | §10cc | abstract only | no |
 | Neuhaus | 2019 | One-year estimation uncertainty in some claim development models | §10ch | abstract only | no |
 | Neuhaus | 2023 | Consistent development patterns | §10ch | full text | no |

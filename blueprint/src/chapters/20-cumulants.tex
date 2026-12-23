@@ -2903,6 +2903,18 @@ the noise is uncorrelated with the level but not independent of it. The levels a
 point $a\sim\mu$; given them the noise has the law $\kappa(a)$. The joint law is $\mu\otimes\kappa$.
 This section assumes a noise family (\texttt{VarianceFunction.lean}); nothing in the core uses it.
 
+\begin{theorem}[Law of total covariance]\label{thm:covariance_compProd}
+  \lean{Credibility.VarianceFunction.memLp_integral_kernel, Credibility.VarianceFunction.covariance_compProd}
+  \leanok
+  For $f, g\in L^2(\mu\otimes\kappa)$ with every section in $L^2(\kappa(a))$,
+  $\cov(f, g) = \operatorname{E}_a\cov(f, g\mid a) + \cov_a(\operatorname{E}(f\mid a), \operatorname{E}(g\mid a))$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\cov(f, g) = \operatorname{E}fg - \operatorname{E}f\operatorname{E}g$, integrate in two steps;
+  $\operatorname{E}(f\mid a)^2 \le \operatorname{E}(f^2\mid a)$ makes the conditional means square integrable.
+\end{proof}
+
 \begin{theorem}[Law of total variance]\label{thm:variance_compProd}
   \lean{Credibility.VarianceFunction.variance_compProd}
   \leanok
@@ -2911,8 +2923,8 @@ This section assumes a noise family (\texttt{VarianceFunction.lean}); nothing in
 \end{theorem}
 \begin{proof}
   \leanok
-  $\operatorname{Var}f = \operatorname{E}f^2 - (\operatorname{E}f)^2$, integrate in two steps, and
-  $\operatorname{E}(f\mid a)^2 \le \operatorname{E}(f^2\mid a)$ makes the conditional mean square integrable.
+  \uses{thm:covariance_compProd}
+  Theorem~\ref{thm:covariance_compProd} with $g = f$.
 \end{proof}
 
 \begin{lemma}[Quadratic forms of $L^4$ cells]\label{lem:memLp_quad}
@@ -3003,3 +3015,24 @@ dispersion $\phi/w$, $\operatorname{Var}(X\mid U) = \phi(mU)^p/w$ (Ohlsson and J
   Integrate in two steps; for the variance, Theorem~\ref{thm:variance_compProd} with
   $\operatorname{E}_a\phi(mU)^p/w = \phi m^p\operatorname{E}U^p/w$ and $\Var(mU) = m^2\Var U$, then divide by $m^2$.
 \end{proof}
+
+\begin{theorem}[Two ratios with correlated noise]\label{thm:covariance_ratio}
+  \lean{Credibility.RatioUnits.covariance_ratio, Credibility.RatioUnits.covariance_ratio_powerVariance,
+        Credibility.RatioUnits.sq_integral_rpow_mul_le}
+  \leanok
+  Two cells with tariff values $m, m'$, levels $U, U' \ge 0$ (any joint law) and, given the levels, correlation $\rho$:
+  \[ \cov(X/m, X'/m') = \cov(U, U') + \frac{\rho\,\phi\operatorname{E}(UU')^{p/2}}{\sqrt{\tilde w\tilde w'}}, \qquad
+     \bigl(\operatorname{E}(UU')^{p/2}\bigr)^2 \le \operatorname{E}U^p\operatorname{E}U'^p. \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:covariance_compProd}
+  Theorem~\ref{thm:covariance_compProd}, then divide by $mm'$; the bound is Cauchy--Schwarz.
+\end{proof}
+
+\begin{remark}[Finding 140: correlated noise carries over, weaker between entities]\label{rem:covariance_ratio}
+  \uses{thm:covariance_ratio}
+  For levels of one law the ratios' noise has correlation $\rho\operatorname{E}(UU')^{p/2}/\operatorname{E}U^p$: $\rho$ for
+  two periods of one entity, less between entities with different levels ($\rho/(1 + \tau^2)$ for $p = 2$, independent
+  levels with mean one).
+\end{remark}

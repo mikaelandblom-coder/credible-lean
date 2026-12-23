@@ -9,7 +9,8 @@ does not apply as it stands. Here the levels are a random point `a ~ μ` (random
 factor: anything), and given the levels the noise has the law `κ a`: independent centred sources
 whose variances and third and fourth cumulants are functions of `a`. The joint law is `μ ⊗ₘ κ`.
 
-* `variance_compProd`: the law of total variance for `μ ⊗ₘ κ`;
+* `covariance_compProd`, `variance_compProd`: the laws of total covariance and variance for
+  `μ ⊗ₘ κ`;
 * `variance_quad_of_conditional_sources`: the unconditional variance of a quadratic estimator is
   the mean over the levels of its conditional variance (`variance_quad_of_sources` at each level)
   plus the variance over the levels of its conditional mean (law of total cumulance);
@@ -27,33 +28,60 @@ namespace Credibility.VarianceFunction
 variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {μ : Measure α}
   [IsProbabilityMeasure μ] {κ : Kernel α β} [IsMarkovKernel κ]
 
+/-- The conditional mean of an `L²` function is in `L²`. -/
+lemma memLp_integral_kernel {f : α × β → ℝ} (hf : MemLp f 2 (μ ⊗ₘ κ))
+    (hsec : ∀ a, MemLp (fun b => f (a, b)) 2 (κ a)) :
+    MemLp (fun a => ∫ b, f (a, b) ∂κ a) 2 μ := by
+  have hgm : AEStronglyMeasurable (fun a => ∫ b, f (a, b) ∂κ a) μ :=
+    (hf.integrable one_le_two).1.integral_kernel_compProd
+  refine (memLp_two_iff_integrable_sq hgm).2
+    (hf.integrable_sq.integral_compProd.mono' (hgm.pow 2) (Filter.Eventually.of_forall fun a => ?_))
+  have := variance_nonneg (fun b => f (a, b)) (κ a)
+  rw [variance_eq_sub (hsec a)] at this
+  simp only [Pi.pow_apply] at this
+  rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]
+  exact sub_nonneg.1 this
+
+/-- **Law of total covariance** for levels `a ~ μ` and, given them, `b ~ κ a`:
+`cov(f, g) = E[cov(f, g | a)] + cov(E[f | a], E[g | a])`. -/
+theorem covariance_compProd {f g : α × β → ℝ} (hf : MemLp f 2 (μ ⊗ₘ κ)) (hg : MemLp g 2 (μ ⊗ₘ κ))
+    (hsf : ∀ a, MemLp (fun b => f (a, b)) 2 (κ a))
+    (hsg : ∀ a, MemLp (fun b => g (a, b)) 2 (κ a)) :
+    cov[f, g; μ ⊗ₘ κ] = ∫ a, cov[fun b => f (a, b), fun b => g (a, b); κ a] ∂μ
+      + cov[fun a => ∫ b, f (a, b) ∂κ a, fun a => ∫ b, g (a, b) ∂κ a; μ] := by
+  have hF := memLp_integral_kernel hf hsf
+  have hG := memLp_integral_kernel hg hsg
+  have hfg : Integrable (fun x => f x * g x) (μ ⊗ₘ κ) := hf.integrable_mul hg
+  have hFG : Integrable (fun a => (∫ b, f (a, b) ∂κ a) * ∫ b, g (a, b) ∂κ a) μ :=
+    hF.integrable_mul hG
+  have h : ∀ a, cov[fun b => f (a, b), fun b => g (a, b); κ a]
+      = ∫ b, f (a, b) * g (a, b) ∂κ a - (∫ b, f (a, b) ∂κ a) * ∫ b, g (a, b) ∂κ a :=
+    fun a => covariance_eq_sub (hsf a) (hsg a)
+  have hI : ∫ a, (∫ b, f (a, b) * g (a, b) ∂κ a
+        - (∫ b, f (a, b) ∂κ a) * ∫ b, g (a, b) ∂κ a) ∂μ
+      = ∫ a, ∫ b, f (a, b) * g (a, b) ∂κ a ∂μ
+        - ∫ a, (∫ b, f (a, b) ∂κ a) * ∫ b, g (a, b) ∂κ a ∂μ :=
+    integral_sub hfg.integral_compProd hFG
+  simp only [h]
+  rw [covariance_eq_sub hf hg, covariance_eq_sub hF hG, hI]
+  simp only [Pi.mul_apply]
+  rw [Measure.integral_compProd hfg, Measure.integral_compProd (hf.integrable one_le_two),
+    Measure.integral_compProd (hg.integrable one_le_two)]
+  ring
+
 /-- **Law of total variance** for levels `a ~ μ` and, given them, `b ~ κ a`:
 `Var f = E[Var(f | a)] + Var(E[f | a])`. -/
 theorem variance_compProd {f : α × β → ℝ} (hf : MemLp f 2 (μ ⊗ₘ κ))
     (hsec : ∀ a, MemLp (fun b => f (a, b)) 2 (κ a)) :
     variance f (μ ⊗ₘ κ) = ∫ a, variance (fun b => f (a, b)) (κ a) ∂μ
       + variance (fun a => ∫ b, f (a, b) ∂κ a) μ := by
-  set g : α → ℝ := fun a => ∫ b, f (a, b) ∂κ a with hg
-  have hf2 : Integrable (fun x => f x ^ 2) (μ ⊗ₘ κ) := hf.integrable_sq
-  have hf1 : Integrable f (μ ⊗ₘ κ) := hf.integrable one_le_two
-  have hI2 : Integrable (fun a => ∫ b, f (a, b) ^ 2 ∂κ a) μ := hf2.integral_compProd
-  have hgm : AEStronglyMeasurable g μ := hf1.1.integral_kernel_compProd
-  have hle : ∀ a, g a ^ 2 ≤ ∫ b, f (a, b) ^ 2 ∂κ a := fun a => by
-    have := variance_nonneg (fun b => f (a, b)) (κ a)
-    rw [variance_eq_sub (hsec a)] at this
-    simp only [Pi.pow_apply] at this
-    linarith
-  have hg2 : Integrable (fun a => g a ^ 2) μ :=
-    hI2.mono' (hgm.pow 2) (Filter.Eventually.of_forall fun a => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]; exact hle a)
-  have hgL : MemLp g 2 μ := (memLp_two_iff_integrable_sq hgm).2 hg2
-  have hvar : ∀ a, variance (fun b => f (a, b)) (κ a) = ∫ b, f (a, b) ^ 2 ∂κ a - g a ^ 2 :=
-    fun a => by rw [variance_eq_sub (hsec a)]; rfl
-  simp_rw [hvar]
-  rw [variance_eq_sub hf, variance_eq_sub hgL, integral_sub hI2 hg2]
-  simp only [Pi.pow_apply]
-  rw [Measure.integral_compProd hf2, Measure.integral_compProd hf1]
-  ring
+  have h := covariance_compProd hf hf hsec hsec
+  rw [covariance_self hf.aestronglyMeasurable.aemeasurable,
+    covariance_self (memLp_integral_kernel hf hsec).aestronglyMeasurable.aemeasurable] at h
+  rw [h]
+  congr 1
+  exact integral_congr_ae (Filter.Eventually.of_forall fun a =>
+    covariance_self (hsec a).aestronglyMeasurable.aemeasurable)
 
 variable {ι : Type*} [Fintype ι] {S : Type*} [Fintype S] [DecidableEq S]
 
