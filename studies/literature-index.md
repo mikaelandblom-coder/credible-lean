@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-568 papers: 148 full text, 299 abstract only, 91 not read, 30 not stated; 133 in references.tex.
+570 papers: 148 full text, 300 abstract only, 92 not read, 30 not stated; 133 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -449,6 +449,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Rao & Kleffe | 1988 | Estimation of Variance Components and Applications | §10h, §10l | abstract only | no |
 | Rao & Yu | 1994 | Small area estimation by combining time series and cross-sectional data | §10d, §10h | not read | no |
 | Rao-Yu | 1994 | Small-area estimation by combining time-series and cross-sectional data | §10av | not stated | no |
+| Reich and Hodges | 2008 | Identification of the variance components in the general two-variance linear model | §10cz | abstract only | no |
 | Reinsel | 1985 | Mean squared error properties of empirical Bayes estimators in a multivariate random effects general linear model | §10cn | full text | no |
 | Reluga, Salvati, Ranjbar, Tzavidis & van der Laan | 2026 | , "Small area learning", arXiv:2610.15953 (v2, 2026-11-11). - | §10p | not stated | yes |
 | Riegel | 2015 | A quantitative study of chain ladder based pricing approaches for long-tail quota shares | §10bb | not read | no |
@@ -555,6 +556,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
+| Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | no |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |
 | Xie, Kou & Brown | 2012 | SURE estimates for a heteroscedastic hierarchical model | §5 | not stated | no |

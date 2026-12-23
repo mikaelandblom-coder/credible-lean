@@ -61,6 +61,12 @@ INTRODUCTION, Schedule P commercial auto (S220): k_hat 15280, bootstrap 95 % for
   k = 30560: right factor 0.465, used 0.635; share lost 13.3 % over the average, 10.1 % over own experience
 
 ONE COHORT IN A PORTFOLIO, exact share lost (average estimated, equation of Theorem 3.1) against the formula at the cohort's own factor. Independent cohorts, volumes 1:30 on a log scale, median cohort z = 0.5
+  J=3: canonical factors between neighbouring cohort factors: True
+    r=0.5: z=0.15: 27.2/3.1 (formula 53.7/1.8); z=0.50: 5.1/13.5 (formula 11.1/11.1); z=0.85: 5.0/14.2 (formula 0.7/21.0); largest difference over all cohorts 26.4 and 6.8 points
+    r=2: z=0.15: 14.4/1.6 (formula 21.0/0.7); z=0.50: 7.2/19.0 (formula 11.1/11.1); z=0.85: 7.2/20.2 (formula 1.8/53.7); largest difference over all cohorts 6.6 and 33.4 points
+  J=5: canonical factors between neighbouring cohort factors: True
+    r=0.5: z=0.15: 31.0/2.5 (formula 53.7/1.8); z=0.50: 6.8/12.1 (formula 11.1/11.1); z=0.85: 1.7/17.9 (formula 0.7/21.0); largest difference over all cohorts 22.7 and 3.1 points
+    r=2: z=0.15: 14.9/1.2 (formula 21.0/0.7); z=0.50: 8.2/14.4 (formula 11.1/11.1); z=0.85: 3.5/36.0 (formula 1.8/53.7); largest difference over all cohorts 6.1 and 17.7 points
   J=10: canonical factors between neighbouring cohort factors: True
     r=0.5: z=0.15: 38.8/2.1 (formula 53.7/1.8); z=0.55: 6.9/12.7 (formula 8.6/12.5); z=0.85: 1.0/19.7 (formula 0.7/21.0); largest difference over all cohorts 14.9 and 1.3 points
     r=2: z=0.15: 17.0/0.9 (formula 21.0/0.7); z=0.55: 8.3/15.4 (formula 9.7/14.2); z=0.85: 2.4/45.5 (formula 1.8/53.7); largest difference over all cohorts 4.0 and 8.1 points
@@ -78,3 +84,30 @@ ONE k FOR ALL SIZES (S218, Schedule P workers' compensation, 83 companies): medi
   share lost over the average 79 %, over own experience 141 %
 
 A MOVING LEVEL. The right constant is k/rho + w (1-rho)/rho for volume w. rho = 0.8: w=0.5k: 1.38 k, w=1k: 1.50 k, w=4k: 2.25 k
+
+CORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated, volume weights = GLS weights for D
+  canonical factors: 0.625, 0.625, 0.625, 0.625, 0.500, 0.500, 0.500, 0.500, 0.357
+  cohort 1 (storm), own factor 0.500: r=0.5: 7.5 / 10.3 (formula at the own factor 11.1 / 11.1); r=2: 8.5 / 11.5 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.579, average 1.153)
+  cohort 6 (no storm), own factor 0.500: r=0.5: 11.4 / 10.8 (formula at the own factor 11.1 / 11.1); r=2: 11.2 / 10.6 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.564, average 0.975)
+  mean of cohorts 1-5, own factor 0.278: r=0.5: 22.4 / 6.9 (formula at the own factor 31.9 / 4.7); r=2: 15.3 / 4.7 (formula at the own factor 17.6 / 2.6)   (errors: own 0.520, best 0.279, average 0.353)
+  cohort 1 minus cohort 2, own factor 0.625: r=0.5: 5.3 / 14.8 (formula at the own factor 5.3 / 14.8); r=2: 7.4 / 20.7 (formula at the own factor 7.4 / 20.7)   (errors: own 1.200, best 0.750, average 2.000)
+
+A WORKED EXAMPLE. k_hat = 10, range 4 to 30, tau = 10 points; volumes 2, 10, 60. Excess error in units of tau^2 is (zhat-z)^2/z; root mean squared errors in points
+  w=2: used 0.167, right 0.333 (k=4): share lost 25.0 / 6.2 %; error 8.16 -> 8.66 points; simple rates: average 10.00, own 14.14
+  w=2: used 0.167, right 0.062 (k=30): share lost 277.8 / 1.2 %; error 9.68 -> 10.54 points; simple rates: average 10.00, own 38.73
+    factors at the two ends differ by 0.271
+  w=10: used 0.500, right 0.714 (k=4): share lost 9.0 / 56.2 %; error 5.35 -> 5.92 points; simple rates: average 10.00, own 6.32
+  w=10: used 0.500, right 0.250 (k=30): share lost 100.0 / 11.1 %; error 8.66 -> 10.00 points; simple rates: average 10.00, own 17.32
+    factors at the two ends differ by 0.464
+  w=60: used 0.857, right 0.938 (k=4): share lost 0.7 / 165.3 %; error 2.50 -> 2.63 points; simple rates: average 10.00, own 2.58
+  w=60: used 0.857, right 0.667 (k=30): share lost 8.2 / 32.7 %; error 5.77 -> 6.23 points; simple rates: average 10.00, own 7.07
+    factors at the two ends differ by 0.271
+
+TABLE 4 FROM THE SOURCE (functions of article10-fitted-k.py, more digits, rounded once)
+  WC121: units 121, k_hat 6.65567e+07, median z 0.76480, jackknife relative variance 1.53488
+  CASwc: units 59, k_hat 68961.4, median z 0.60672, jackknife relative variance 0.68047
+  CASca: units 82, k_hat 15279.9, median z 0.63469, jackknife relative variance 0.13031
+  CASol: units 99, k_hat 5842.03, median z 0.75445, jackknife relative variance 1.04482
+  MTPLprov: units 104, k_hat 484.994, median z 0.95351, jackknife relative variance 0.37150
+  PG15: units 471, k_hat 25.7114, median z 0.86018, jackknife relative variance 0.02791
+  NFIPcty: units 67, k_hat 964573, median z 0.06051, jackknife relative variance 1.33246

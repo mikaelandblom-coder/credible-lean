@@ -5,6 +5,7 @@ import os
 import numpy as np
 from scipy import stats, integrate, optimize
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 out = []
 def P(s=''):
     out.append(s); print(s)
@@ -78,7 +79,7 @@ def rule(v, r, k=1.):
 def errs(v, r, a):
     A = a @ rule(v, r)
     return ((A - a) ** 2).sum() + (A ** 2 * v).sum()
-for J in (10, 20, 100):
+for J in (3, 5, 10, 20, 100):
     v = np.exp(np.linspace(np.log(30) / 2, -np.log(30) / 2, J))
     N = np.linalg.svd(np.ones((1, J)))[2][1:].T
     d = np.sort(np.linalg.eigvalsh(N.T @ np.diag(v) @ N)); vs = np.sort(v)
@@ -101,4 +102,35 @@ P('\nONE k FOR ALL SIZES (S218, Schedule P workers\' compensation, 83 companies)
 P(f'  share lost over the average {100*(1-.064/.572)**2:.0f} %, over own experience {100*(1-(1-.064)/(1-.572))**2:.0f} %')
 
 P('\nA MOVING LEVEL. The right constant is k/rho + w (1-rho)/rho for volume w. rho = 0.8: ' + ', '.join(f'w={x}k: {1/.8 + x*.25:.2f} k' for x in (.5, 1, 4)))
+
+P('\nCORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated, volume weights = GLS weights for D')
+def general(L, V, a, r):
+    """Error of target a under the rule with k off by the factor r (any patterns, one unknown mean)."""
+    J = len(a); N = np.linalg.svd(np.ones((1, J)))[2][1:].T
+    A = np.eye(J) if r == 0 else np.eye(J) - (V @ N @ np.linalg.inv(N.T @ V @ N) @ N.T if np.isinf(r) else r * V @ N @ np.linalg.inv(N.T @ (L + r * V) @ N) @ N.T)
+    b = A.T @ a
+    return (b - a) @ L @ (b - a) + b @ V @ b
+J = 10; g = np.r_[np.ones(5), np.zeros(5)]; V = np.eye(J) - .4 * np.diag(g) + .4 * np.outer(g, g); L = np.eye(J)
+N = np.linalg.svd(np.ones((1, J)))[2][1:].T
+P('  canonical factors: ' + ', '.join(f'{1/(1+x):.3f}' for x in np.linalg.eigvalsh(N.T @ V @ N)))
+one = np.eye(J)
+for name, a in (('cohort 1 (storm)', one[0]), ('cohort 6 (no storm)', one[5]), ('mean of cohorts 1-5', g / 5), ('cohort 1 minus cohort 2', one[0] - one[1])):
+    e = {r: general(L, V, a, r) for r in (0, .5, 1, 2, np.inf)}
+    zt = (a @ L @ a) / (a @ (L + V) @ a)
+    P(f'  {name}, own factor {zt:.3f}: ' + '; '.join(f'r={r}: {100*(e[r]-e[1])/(e[np.inf]-e[1]):.1f} / {100*(e[r]-e[1])/(e[0]-e[1]):.1f} (formula at the own factor {100*lost(zt, r)[0]:.1f} / {100*lost(zt, r)[1]:.1f})' for r in (.5, 2)) + f'   (errors: own {e[0]:.3f}, best {e[1]:.3f}, average {e[np.inf]:.3f})')
+
+P('\nA WORKED EXAMPLE. k_hat = 10, range 4 to 30, tau = 10 points; volumes 2, 10, 60. Excess error in units of tau^2 is (zhat-z)^2/z; root mean squared errors in points')
+for w in (2., 10., 60.):
+    zh = w / (w + 10)
+    for k in (4., 30.):
+        z = w / (w + k); ex = (zh - z) ** 2 / z
+        P(f'  w={w:.0f}: used {zh:.3f}, right {z:.3f} (k={k:.0f}): share lost {100*(1-zh/z)**2:.1f} / {100*(1-(1-zh)/(1-z))**2:.1f} %; error {10*np.sqrt(1-z):.2f} -> {10*np.sqrt(1-z+ex):.2f} points; simple rates: average 10.00, own {10*np.sqrt((1-z)/z):.2f}')
+    d = w / (w + 4) - w / (w + 30); P(f'    factors at the two ends differ by {d:.3f}')
+
+P('\nTABLE 4 FROM THE SOURCE (functions of article10-fitted-k.py, more digits, rounded once)')
+M = {'__file__': os.path.join(HERE, 'article10-fitted-k.py'), '__name__': 's220'}
+exec(compile(open(M['__file__']).read().rsplit('\nmain()', 1)[0], 'article10-fitted-k.py', 'exec'), M)
+for name, (X, W) in M['portfolios']().items():
+    q = M['qhat'](X, W, True); z = q * W.sum(1) / (1 + q * W.sum(1)); jk = (M['jack'](X, W, True) / q) ** 2
+    P(f'  {name}: units {len(X)}, k_hat {1/q:.6g}, median z {np.median(z):.5f}, jackknife relative variance {jk:.5f}')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'article10-numbers.out.txt'), 'w').write('\n'.join(out) + '\n')
