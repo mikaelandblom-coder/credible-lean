@@ -1,0 +1,511 @@
+% Article 10 of the series (plan: paper/journal/SERIES.md; how to add one: paper/journal/README.md).
+% Rules (paper/ARXIV.md, section 1): builds alone with pdfLaTeX (own preamble, standard
+% packages, references typed by hand), no citations into repository logs (no Finding,
+% study or handbook numbers), plain absolute URLs, a fixed version line (date, commit),
+% changed by hand for each version. It cites the living paper by its Zenodo DOI as the
+% full account and article 1 by its SSRN DOI. Not synced with paper/paper.tex.
+% Once posted, the file is frozen (scripts/journal_check.py): a new version is a new entry
+% in paper/journal/series.json and in this article's CHANGELOG.md.
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb, amsmath, amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hmu}{\hat\mu}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mse}{\operatorname{mse}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ld}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\begin{document}
+\title{B\"uhlmann--Straub credibility with correlated cohorts:\\ how precisely must \texorpdfstring{$k$}{k} be known?}
+\author{M.~Andblom\\Independent researcher\\[0.5ex]
+  {\small \url{https://github.com/mikaelandblom-coder/credible-lean}}}
+% Fixed version line (no CI-written file): change it by hand for each version.
+\date{\textbf{Working paper, comments welcome.} Not peer reviewed.\\
+  Draft, not yet posted.\\[0.5ex]
+  Comments and corrections are welcome in the Discussions or Issues of the repository above.}
+\maketitle
+
+\begin{abstract}
+A credibility rate rests on one constant, $k$, the ratio of the noise variance to the variance between the cohorts' true levels. It is always estimated, often badly. The textbook
+answer is that a factor of two is usually good enough. We ask what a wrong $k$ costs, as a share of what credibility gains over a simple rate: over the portfolio average, or over
+the cohort's own experience. (1)~If the credibility factor should be $z$ and $\hat z$ is used, the share lost is $(1-\hat z/z)^2$ against the average, and the same with $1-z$ in place of $z$ against own
+experience. This is elementary for one cohort with a known mean. We show that it carries over, as a weighted mean over such cohorts, to every cohort and every total in a portfolio with unequal volumes, correlated cohorts and
+an estimated average. A factor of two in $k$ costs $11\%$ at $z=\frac12$ and never more than the gain. (2)~If $k$ is fitted on the same normal data, the cohort itself included, the share lost has the same form, exactly. With $20$ equal cohorts, five years and $z=\frac12$ it is $12\%$. (3)~On seven
+public insurance portfolios, a $k$ fitted on $20$ units was within a factor of two of the one fitted on the rest in $31$ to $62\%$ of random draws. By the formula, that still costs little against most simple rates; it is expensive against a simple rate that is already nearly right.
+On later years the formula is roughly borne out, except where the levels move. The theorems are proved by hand and checked numerically; one corollary is also machine-checked in Lean~4.
+Written with an AI assistant under the author's direction (statement at the end).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{An example.}
+An actuary rates $82$ companies' commercial auto business from ten years of loss ratios (public Schedule P data, Section~\ref{sec:practice}). The fitted credibility constant is $\hat k = 15.3$ million dollars of premium. A
+company of median size has $26.6$ million over the ten years, so its credibility factor is $26.6/(26.6+15.3) = 0.63$. How good is $\hat k$? Drawing companies at random with replacement and fitting again gives constants from $8.5$ to $30$ million in $95\%$ of the draws.
+
+That looks bad. What does it cost? Suppose the right $k$ is at the upper end. Then the right factor is $0.47$ and not $0.63$, and the rate loses $12\%$ of what credibility at its best gains over the average of all companies, and $10\%$ of what it gains over the company's own loss ratio.
+If $k$ is at the lower end, the losses are $3\%$ and $26\%$. So this $k$, uncertain by nearly a factor of two in both directions, is known well enough to quote the rate. These numbers come from one short formula, and the article is about how far it can be trusted.
+
+\paragraph{The question.}
+The textbook answer to the title is one sentence: ``Estimating $K$ within a factor of two is usually sufficient'' (Mahler and Dean 2001, footnote~59, after Mahler 1986). It leaves three things open. Sufficient for what: a factor of two is measured there against the best rate, but the practical alternatives are to charge the average or to trust the cohort's own figures.
+For whom: the calculation is for one risk with a known overall mean, not for a portfolio with unequal volumes, an estimated average and cohorts hit by the same storm. And how often is $k$ known that well?
+
+\paragraph{Words.}
+The \emph{error} of a rate is its mean squared error against the cohort's true level. The two \emph{simple rates} are the portfolio \emph{average}, weighted by volume, and the cohort's \emph{own experience}. The \emph{gain} over a simple rate is
+its error minus the error of the best rate, the one with the right $k$. The \emph{share lost} by a rate is
+\begin{equation}\label{eq:share}
+  \text{share lost} = \frac{\text{error of the rate} - \text{error of the best rate}}{\text{error of the simple rate} - \text{error of the best rate}} .
+\end{equation}
+It is $0$ for the best rate and $1$ ($100\%$) for the simple rate. Above $100\%$ the simple rate would have been better. Efron and Morris (1973) use such a ratio, the relative savings loss, with own experience as the simple rate. It depends on which simple rate one would otherwise use, so we always give both.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \emph{One cohort is enough} (Theorem~\ref{thm:mixture}). Own experience ($\hat k=0$) and the average ($\hat k=\infty$) are the two ends of one family of rates. For every target, all errors along the family are one and the same weighted sum of errors of single cohorts with known mean, plus a constant. The volumes, the correlation between
+    cohorts, the target and the estimated average only enter the weights. So what holds for one cohort in the form of a linear inequality between errors holds for all of them.
+  \item \emph{The price of a wrong $k$} (Theorem~\ref{thm:law}). The share lost in closed form, with best possible bounds: $(k/\hat k-1)^2$ against the average and $(\hat k/k-1)^2$ against own experience. A consequence says what to use if only a range for $k$ is known (Corollary~\ref{cor:range}).
+  \item \emph{$k$ fitted on the same data} (Theorem~\ref{thm:samedata}). For normal data the same formula holds on average over the fitted $k$, exactly, for the classical, the maximum likelihood and the restricted maximum likelihood estimators, any volumes, and noise and levels correlated in a known pattern. It gives a rule of thumb from the standard error of $1/\hat k$.
+  \item \emph{How well $k$ is known} (Section~\ref{sec:practice}). Seven public insurance portfolios, with resampling and with later years held out.
+\end{enumerate}
+
+\paragraph{What is known.}
+Table~\ref{tab:novelty} sets the article against the closest work we know of. For one cohort with a known mean nothing in Theorem~\ref{thm:law} is new beyond the wording.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.25\textwidth}>{\raggedright}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
+  \toprule
+  Work & What it has & What is added here \\
+  \midrule
+  Mahler (1986); Mahler and Dean (2001) & One risk, known mean: a wrong $k$ against the \emph{best} rate, at most $(r-1)^2/(4r)$ of its error, $r = \hat k/k$ & The same bound for every cohort and total; the loss against the two simple rates \\
+  Meyers (1985); Morris and Lysy (2012) & One insured or unit, known mean: the factor two in $z$ against no credibility, and in $1-z$ against own experience & Portfolios: unequal volumes, correlation, estimated average \\
+  Theobald (1974), Swindel (1976), Farebrother (1984); Tamaschke et al.\ (1997) & Regression with wrong prior variances against least squares: when it is no worse, for every target & How much is lost, not only whether; the other simple rate, the average \\
+  Efron and Morris (1973); Peixoto and Harville (1986) & A fitted factor in the balanced case, normal data & Unequal volumes, correlation, any estimator that reads the data through certain squares (Theorem~\ref{thm:samedata}) \\
+  B\"uhlmann and B\"uhlmann (1999) & The exact error for any fixed weights, independent risks, proposed for sensitivity analysis & A formula in $\hat k/k$ alone, and its bounds \\
+  Article~2 (Andblom 2026b) & When the fitted rate beats the average, many cohorts with small differences & How much of the gain is lost, any number of cohorts, both simple rates \\
+  \bottomrule
+\end{tabular}
+\caption{The article against the closest prior work. Theobald (1974), Farebrother (1984) and Efron and Morris (1973) we know from later accounts only.}
+\label{tab:novelty}
+\end{table}
+Small-area estimation has the same question for a composite of a survey estimate and a regression. Schaible (1978), which we have seen only in an extract, gives the range of weights for which a composite beats both parts. That is Corollary~\ref{cor:two} for one area.
+The tool behind Theorem~\ref{thm:mixture}, diagonalizing two covariance matrices together, is standard in mixed models. We have not found the theorem, nor the bound against an \emph{estimated} average, stated, but our search was mostly of abstracts outside the actuarial literature.
+
+\paragraph{Formalization.}
+Corollary~\ref{cor:two}, the safe range for $k$, is proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib Community 2020). The other results are proved by hand. The concordance lists each result with its declaration, or says that it has none:
+\url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a10/concordance.md}.
+
+\paragraph{Outline.}
+Section~\ref{sec:setting} describes the family of rates. Section~\ref{sec:law} has the price of a given wrong $k$, Section~\ref{sec:samedata} that of a fitted one. Section~\ref{sec:practice} looks at data. Section~\ref{sec:limits} says where the formula stops, among other things for companies of very different size.
+
+% ===========================================================================
+\section{One family of rates}\label{sec:setting}
+
+A portfolio has $J \ge 2$ cohorts. Cohort $j$ has the total volume $w_j$ and the own estimate $\hmu_j = \mu_j + e_j$ of its true level $\mu_j$. In the classical model of B\"uhlmann and Straub (1970) the levels are uncorrelated with common mean $\mu$ and variance $\tau^2$, the noise $e_j$ is uncorrelated between cohorts and with the levels and has variance $\sigma^2/w_j$, and the best rate is
+\begin{equation}\label{eq:bs}
+  z_j\hmu_j + (1-z_j)\hmu, \qquad z_j = \frac{w_j}{w_j+k}, \qquad k = \frac{\sigma^2}{\tau^2}, \qquad \hmu = \frac{\sum_iz_i\hmu_i}{\sum_iz_i} .
+\end{equation}
+
+We allow more, since it costs nothing. In vector form, let
+\[
+  \hmu = X\beta + u + e, \qquad \Cov u = \tau^2G, \qquad \Cov e = \sigma^2D, \qquad K = \tau^2G + \sigma^2D ,
+\]
+with $u$ and $e$ uncorrelated, $G$ and $D$ known positive definite matrices, and $\tau^2, \sigma^2 > 0$. The vector $u$ holds the levels' deviations from their means $X\beta$. $G$ and $D$ are the \emph{patterns} of the levels and of the noise. The classical case is $G = I$, $D = \diag(1/w_j)$. A storm that hits several cohorts puts covariances in $D$, and related
+cohorts (a group, neighbouring regions) put them in $G$. As in article~1 (Andblom 2026a) only means and covariances are used, except in Section~\ref{sec:samedata}. The matrix $X$ has $J$ rows and full column rank $p < J$, and $\beta$ is unknown. A single unknown mean is $X = \one$. Further columns are the rating factors of a tariff that is estimated along with the rest. If the mean is known we subtract it and drop $X\beta$. The \emph{target} is $a^\top\mu$, with $\mu = X\beta+u$ the vector of true levels: one cohort if $a$ is a unit vector, the portfolio or any part of it if $a$ holds volumes.
+
+The rate with the constant $\hat k$ in place of $k$ is the best linear unbiased predictor computed as if $\Cov\hmu$ were proportional to $G + \hat kD$. Write it as $a^\top f(\hat k)$. Let $N$ be a $J \times m$ matrix, $m = J - p$, whose columns are a basis of the \emph{contrasts}, the vectors $c$ with $X^\top c = 0$; if the mean is known, $N = I$ and $m = J$.
+
+\begin{lemma}[The family]\label{lem:family}
+  For $0 < \hat k < \infty$,
+  \begin{equation}\label{eq:family}
+    f(\hat k) = \hmu - \hat kD\,N\bigl(N^\top(G+\hat kD)N\bigr)^{-1}N^\top\hmu .
+  \end{equation}
+  For $G = I$, $D = \diag(1/w_j)$ and $X = \one$ this is \eqref{eq:bs} with $\hat k$ in place of $k$, also in $\hmu$. As $\hat k\to0$, $f(\hat k) \to \hmu$, own experience. As $\hat k\to\infty$, $f(\hat k) \to f(\infty)$, the generalized least squares fit of $X\beta$ with weights $D^{-1}$: for $X = \one$ and independent
+  cohorts the volume-weighted average, and with a known mean the mean itself.
+\end{lemma}
+\begin{proof}
+  Put $H = G + \hat kD$. It is well known that
+  \[
+    P := N(N^\top HN)^{-1}N^\top = H^{-1} - H^{-1}X(X^\top H^{-1}X)^{-1}X^\top H^{-1} :
+  \]
+  both sides vanish on $X$ and map $HN$ to $N$, and the columns of $X$ and $HN$ together span $\mathbb R^J$. So $\hmu - X\hat\beta = HP\hmu$ for the generalized least squares estimate $\hat\beta$ with weights $H^{-1}$, and the best linear unbiased predictor is
+  $X\hat\beta + GH^{-1}(\hmu - X\hat\beta) = \hmu - (H - G)P\hmu = \hmu - \hat kDP\hmu$. The special case is this formula written out. The limits: $\hat kP \to 0$ as $\hat k\to0$, and $\hat kDP \to DN(N^\top DN)^{-1}N^\top$ as $\hat k\to\infty$, which by the same identity with $D$ in place of $H$ makes $f(\infty) = X\hat\beta_D$.
+\end{proof}
+
+We write $r = \hat k/k$ for the factor by which $k$ is wrong. So $r = 0$ is own experience, $r = 1$ the best rate, and $r = \infty$ the average.
+
+% ===========================================================================
+\section{The price of a wrong \texorpdfstring{$k$}{k}}\label{sec:law}
+
+Take first the simplest portfolio: one cohort, known mean, level variance $1$ and noise variance $d$. The right factor is $z = 1/(1+d)$, the constant $rk$ gives the factor $1/(1+rd)$, and the error of the rate is
+\begin{equation}\label{eq:single}
+  \varepsilon(d, r) = \frac{d + r^2d^2}{(1+rd)^2}, \qquad \varepsilon(d,0) = d, \qquad \varepsilon(d,1) = \frac d{1+d}, \qquad \varepsilon(d,\infty) = 1 .
+\end{equation}
+Every other portfolio is a mixture of these.
+
+\begin{theorem}[One cohort is enough]\label{thm:mixture}
+  There are numbers $d_1, \dots, d_m > 0$ that depend only on $\tau^2G$, $\sigma^2D$ and $X$, and for every target $a^\top\mu$ numbers $\rho \ge 0$ and $\omega_1, \dots, \omega_m \ge 0$, none of which depends on $\hat k$, such that for all $r \in [0, \infty]$
+  \begin{equation}\label{eq:mixture}
+    \mathrm E\bigl(a^\top f(rk) - a^\top\mu\bigr)^2 = \rho + \sum_{i=1}^m\omega_i\,\varepsilon(d_i, r) .
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  Write $L = \tau^2G$ and $V = \sigma^2D$. Two positive definite forms can be diagonalized together, so $N$ can be chosen with $N^\top LN = I$ and $N^\top VN = \diag(d_1, \dots, d_m)$, $d_i > 0$. Put $\eta = N^\top\hmu$ and $c = N^\top Va$. Multiplying numerator and denominator in \eqref{eq:family} by $\tau^2$ gives
+  \[
+    a^\top f(rk) - a^\top\mu = a^\top e - r\sum_i\frac{c_i\eta_i}{1+rd_i} .
+  \]
+  Since $X^\top N = 0$, $\eta = N^\top(u+e)$. So $\cov(\eta_i, \eta_l) = (1+d_i)\delta_{il}$, and $\cov(a^\top e, \eta_i) = a^\top VN_i = c_i$ with $N_i$ the $i$th column. Everything has mean zero, and the error is
+  \[
+    a^\top Va + \sum_ic_i^2\Bigl(\frac{r^2(1+d_i)}{(1+rd_i)^2} - \frac{2r}{1+rd_i}\Bigr)
+    = \Bigl(a^\top Va - \sum_i\frac{c_i^2}{d_i}\Bigr) + \sum_i\frac{c_i^2}{d_i^2}\,\varepsilon(d_i, r) ,
+  \]
+  because $d + d^2\bigl(r^2(1+d) - 2r(1+rd)\bigr)/(1+rd)^2 = \bigl(d(1+rd)^2 + r^2d^2(1+d) - 2rd^2(1+rd)\bigr)/(1+rd)^2 = (d+r^2d^2)/(1+rd)^2$. The case $r = \infty$ is the limit. Put $\omega_i = c_i^2/d_i^2$ and
+  $\rho = a^\top\bigl(V - VN(N^\top VN)^{-1}N^\top V\bigr)a$. This is the variance of what is left of $a^\top e$ after its linear regression on $N^\top e$, so $\rho \ge 0$.
+\end{proof}
+
+The numbers $z_i = 1/(1+d_i)$ are the credibility factors of $m$ \emph{canonical cohorts}: combinations of the data that are uncorrelated with one another, each with its own factor. The constant $\rho$ is the part that no $\hat k$ can change; it is the error of the average itself as a measure of the target's mean, and is zero when the mean is known. With a known mean and
+independent cohorts the canonical cohorts are the cohorts. With $X = \one$, independent cohorts and uncorrelated levels there is one canonical factor between each two neighbours in the ordered list of the cohorts' factors $z_j$: the $d_i$ are the eigenvalues of $kN^\top DN$ for an $N$ with orthonormal columns, and these interlace with the eigenvalues $k/w_j$ of $kD$ (Cauchy's
+interlacing theorem). So nothing outside the range of the cohorts' own factors can appear.
+
+Theorem~\ref{thm:mixture} transfers any inequality between errors at different $\hat k$, linear with nonnegative coefficients on the dominated side, from one cohort to all targets in all portfolios. The first such inequality is the one we want. Call a target \emph{affected} by credibility if $c \ne 0$ in the proof above, that is, if the rates $a^\top f(\hat k)$ are not all the same.
+
+\begin{theorem}[The price of a wrong $k$]\label{thm:law}
+  Let $r = \hat k/k \in (0, \infty)$, let $z_i$ be the canonical factors and $\hat z_i = 1/(1+rd_i)$ the factors that $\hat k$ gives instead. For every affected target:
+  \begin{enumerate}
+    \item[(a)] The share lost \eqref{eq:share} is a weighted mean, with weights that do not depend on $\hat k$,
+      \[
+        \text{against the average, of}\quad \Bigl(1 - \frac{\hat z_i}{z_i}\Bigr)^2, \qquad\qquad
+        \text{against own experience, of}\quad \Bigl(1 - \frac{1-\hat z_i}{1-z_i}\Bigr)^2 .
+      \]
+      The weights are proportional to $\omega_iz_i$ and to $\omega_i(1-z_i)^2/z_i$, respectively.
+    \item[(b)] For $r \ne 1$ it is less than $(k/\hat k-1)^2$ against the average and less than $(\hat k/k-1)^2$ against own experience. Neither number can be made smaller if the bound is to hold for all portfolios.
+    \item[(c)] The error exceeds that of the best rate by at most the share $(r-1)^2/(4r)$ of the latter, and this is attained.
+    \item[(d)] The error decreases in $\hat k$ up to $k$ and increases after it.
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  For one cohort the rate with factor $s$ has the error $s^2d + (1-s)^2 = \varepsilon(d,1) + (1+d)(s - z)^2$, as the left side is a quadratic in $s$ with leading coefficient $1+d$ and minimum at $z = 1/(1+d)$. The factors $s = \hat z$, $0$ and $1$ belong to $r$, $\infty$ and $0$. So
+  \begin{equation}\label{eq:excess}
+    \varepsilon(d, r) - \varepsilon(d, 1) = \frac{(\hat z-z)^2}z, \qquad \varepsilon(d,\infty) - \varepsilon(d,1) = z, \qquad \varepsilon(d,0) - \varepsilon(d,1) = \frac{(1-z)^2}z .
+  \end{equation}
+  By Theorem~\ref{thm:mixture} the numerator and denominators of \eqref{eq:share} are the sums over $i$ of these with weights $\omega_i$; $\rho$ cancels. This gives (a). For (b),
+  \begin{equation}\label{eq:rd}
+    1 - \frac{\hat z}z = \frac{d}{1+rd}\,(r-1), \qquad 1 - \frac{1-\hat z}{1-z} = \frac{1-r}{1+rd},
+  \end{equation}
+  and $d/(1+rd) < 1/r$, $1/(1+rd) < 1$. With one cohort, $d \to \infty$ and $d \to 0$ bring the two shares as close to the bounds as we like. For (c), the first excess in \eqref{eq:excess} over $\varepsilon(d,1) = d/(1+d)$ is $d(r-1)^2/(1+rd)^2 \le (r-1)^2/(4r)$, as $(1+rd)^2 \ge 4rd$. Sum with the weights $\omega_i$ and use $\rho \ge 0$. There is equality for one cohort with known mean and $d = 1/r$. For (d), $\hat z_i$ decreases in $r$ and passes
+  $z_i$ at $r = 1$, so each $(\hat z_i-z_i)^2$ first decreases and then increases.
+\end{proof}
+
+In words: against the average, what counts is the relative error in the weight given to own experience; against own experience, the relative error in the weight given to the average. The share lost is its square. In terms of $\delta = k/\hat k - 1$ the two terms in (a) are
+\[
+  \Bigl(\frac{(1-z)\delta}{1+z\delta}\Bigr)^2 \qquad\text{and}\qquad \Bigl(\frac{z\delta}{1+z\delta}\Bigr)^2 .
+\]
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}l*{6}{r@{\,/\,}l}@{}}
+    \toprule
+    & \multicolumn{12}{c}{$\hat k/k$} \\
+    $z$ & \multicolumn2c{$1/4$} & \multicolumn2c{$1/2$} & \multicolumn2c{$1/1.25$} & \multicolumn2c{$1.25$} & \multicolumn2c{$2$} & \multicolumn2c{$4$} \\
+    \midrule
+    0.1 & 431 & 5.3 & 67 & 0.8 & 4.8 & 0.1 & 3.4 & 0.0 & 22 & 0.3 & 53 & 0.7 \\
+    0.3 & 122 & 22 & 29 & 5.3 & 2.7 & 0.5 & 2.2 & 0.4 & 17 & 3.1 & 46 & 8.4 \\
+    0.5 & 36 & 36 & 11 & 11 & 1.2 & 1.2 & 1.2 & 1.2 & 11 & 11 & 36 & 36 \\
+    0.7 & 8.4 & 46 & 3.1 & 17 & 0.4 & 2.2 & 0.5 & 2.7 & 5.3 & 29 & 22 & 122 \\
+    0.9 & 0.7 & 53 & 0.3 & 22 & 0.0 & 3.4 & 0.1 & 4.8 & 0.8 & 67 & 5.3 & 431 \\
+    \midrule
+    bound & 900 & 56 & 100 & 25 & 6.3 & 4.0 & 4.0 & 6.3 & 25 & 100 & 56 & 900 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Share of the gain lost by a wrong $k$, in per cent: over the average / over own experience, for a right factor $z$. Last row: the bounds of Theorem~\ref{thm:law}(b), for all portfolios.}
+  \label{tab:law}
+\end{table}
+
+Table~\ref{tab:law} has the values. Three things can be read from it. A $k$ that is wrong by a quarter costs next to nothing. A $k$ wrong by a factor of two costs a ninth of the gain where credibility matters most, at $z = \frac12$. And the large numbers all stand against the simple rate that is
+already nearly right: at $z = 0.1$ the average is close to the best rate, there is little to gain over it, and it is easy to lose that little. The error itself is then small in any case, by (c) at most an eighth above the best for a factor of two.
+
+For a cohort in a portfolio one would like to use its own factor $z_j$ and not the canonical ones. That is an approximation. For $20$ independent cohorts with volumes spread evenly on a log scale over a factor of $30$, the median one with factor $\frac12$, we computed the exact share for each cohort for $r = \frac12$ and $r = 2$. The formula at $z_j$ was off by at most $9$ percentage points, for the smallest
+cohort against the average ($45\%$ against $54\%$ by the formula, where $z_j = 0.15$), and by at most $2$ points for $100$ cohorts.
+
+\begin{corollary}[A factor of two]\label{cor:two}
+  If $\frac12 \le \hat k/k \le 2$, the rate is no worse than the average and no worse than own experience, for every target. If $\hat k < k/2$ there are portfolios where it is worse than the average, and if $\hat k > 2k$ portfolios where it is worse than own experience.
+\end{corollary}
+\begin{proof}
+  Theorem~\ref{thm:law}(b): $(1/r-1)^2 \le 1$ if and only if $r \ge \frac12$, and $(r-1)^2 \le 1$ if and only if $r \le 2$. The bounds are best possible, so beyond these borders the share lost exceeds one somewhere.
+\end{proof}
+
+For one cohort this is in Meyers (1985) and Morris and Lysy (2012), and the half about own experience is known for regression (Table~\ref{tab:novelty}). The general form, with Lean proofs, is in the companion paper (Andblom 2026c). The two halves are different in kind. The first is lost when the rate reacts too much to own experience, the second when it reacts too little. A cautious choice of $k$ therefore depends on what one would do otherwise:
+
+\begin{corollary}[Only a range is known]\label{cor:range}
+  Let $0 < k_1 < k_2$ and suppose only that $k \in [k_1, k_2]$. For the choice $\hat k$, consider the largest value over $k \in [k_1, k_2]$ of the bound in Theorem~\ref{thm:law}(b).
+  \begin{enumerate}
+    \item[(a)] Against the average it is smallest for the arithmetic mean $\hat k = (k_1+k_2)/2$, against own experience for the harmonic mean $2/(1/k_1+1/k_2)$, and then equal to $\bigl((k_2-k_1)/(k_2+k_1)\bigr)^2 < 1$ in both cases.
+    \item[(b)] The larger of the two is smallest for the geometric mean $\sqrt{k_1k_2}$, and then equal to $\bigl(\sqrt{k_2/k_1}-1\bigr)^2$.
+    \item[(c)] Some $\hat k$ makes the rate no worse than either simple rate for every $k \in [k_1,k_2]$ and every portfolio if and only if $k_2 \le 4k_1$. For one cohort with known mean and given volume $w$ it is enough, and necessary, that its factors at the two ends of the range differ by at most $\frac12$: $\frac w{w+k_1} - \frac w{w+k_2} \le \frac12$. This holds whatever $w$ is if and only if $k_2 \le 9k_1$.
+  \end{enumerate}
+\end{corollary}
+\begin{proof}
+  The bounds $(k/\hat k-1)^2$ and $(\hat k/k-1)^2$ are squares of monotone functions of $k$ that change sign once, so they are largest at an end of the range. (a) $\max(1-k_1/\hat k,\ k_2/\hat k-1)$: the first increases in $\hat k$, the second decreases, and they are equal for $\hat k = (k_1+k_2)/2$. Likewise $\max(\hat k/k_1-1,\ 1-\hat k/k_2)$, with equality at the harmonic mean.
+  (b) The product of $k_2/\hat k$ and $\hat k/k_1$ is $q = k_2/k_1$, so the larger is at least $\sqrt q$, with equality only at the geometric mean. There the other two terms are $1 - 1/\sqrt q < \sqrt q-1$.
+  (c) By Corollary~\ref{cor:two} the first claim asks for $k_2/2 \le \hat k \le 2k_1$. For one cohort with factors $z_{(1)} > z_{(2)}$ at $k_1$ and $k_2$, Theorem~\ref{thm:law}(a) asks for $\hat z \le 2z$ and $1-\hat z \le 2(1-z)$ at both, that is, $2z_{(1)}-1 \le \hat z \le 2z_{(2)}$. Such a $\hat z \in (0,1)$ exists if and only if $z_{(1)}-z_{(2)} \le \frac12$. The difference is largest for $w = \sqrt{k_1k_2}$, where it is $(\sqrt q-1)/(\sqrt q+1)$, at most $\frac12$ if and only if $q \le 9$.
+\end{proof}
+
+So if the average is what one would charge otherwise, lean towards the larger $k$, and if one would trust the cohort's own figures, towards the smaller. The criterion, the worst share lost, is a choice. With another one, such as the worst excess error, another mean comes out.
+
+Nothing so far needed $k$ to be the only thing that is wrong, except the last step. The same square appears when the whole covariance matrix is wrong, as long as the part that the simple rate rests on is right.
+
+\begin{proposition}[Any wrong covariance]\label{prop:eps}
+  Let $K = L + V$ be the right covariance matrix of $\hmu$, $L$ of the levels and $V$ of the noise, both positive definite, and compute the best linear unbiased predictor with a symmetric positive definite $\hat K$ instead of $K$. Let $\gamma \ge 0$.
+  \begin{enumerate}
+    \item[(a)] If $\hat K = \hat L + V$, the noise being right, and $|c^\top Kc/c^\top\hat Kc - 1| \le \gamma$ for every contrast $c \neq 0$, the share lost against own experience is at most $\gamma^2$ for every affected target.
+    \item[(b)] If the mean is known, $\hat K = L + \hat V$, the levels being right, and the same holds for every $c \ne 0$, the share lost against the mean is at most $\gamma^2$ for every affected target.
+  \end{enumerate}
+  For the smallest such $\gamma$ there is a target that attains $\gamma^2$.
+\end{proposition}
+\begin{proof}
+  (a) As in Lemma~\ref{lem:family} the rate is $a^\top(\hmu - VN\hat S^{-1}\eta)$ with $\eta = N^\top\hmu$ and $\hat S = N^\top\hat KN$. The best rate has $S = N^\top KN = \Cov\eta$ in place of $\hat S$, and own experience zero in place of $\hat S^{-1}$. The error of the best rate is uncorrelated with $\eta$: $\cov(a^\top e - a^\top VNS^{-1}\eta,\ \eta) = a^\top VN - a^\top VN = 0$. So with $c = N^\top Va$ and
+  $x = S^{-1/2}c$, the excess errors over the best rate are
+  \[
+    \Var\bigl(c^\top(\hat S^{-1} - S^{-1})\eta\bigr) = \|(M - I)x\|^2 \quad\text{and}\quad \Var(c^\top S^{-1}\eta) = \|x\|^2, \qquad M = S^{1/2}\hat S^{-1}S^{1/2} .
+  \]
+  The eigenvalues of the symmetric matrix $M$ are the stationary values of $b^\top Sb/b^\top\hat Sb$, so the condition says that $\|M - I\| \le \gamma$. As $V$ is invertible, $x$ takes every value when $a$ varies, among them the eigenvector for the largest $|{\rm eigenvalue} - 1|$.
+  (b) Now the rate is $a^\top L\hat K^{-1}\hmu$, the best is $a^\top LK^{-1}\hmu$, and the mean is $0$. The best rate's error is uncorrelated with $\hmu$, and the excess errors are again $\|(M-I)x\|^2$ and $\|x\|^2$, with $M = K^{1/2}\hat K^{-1}K^{1/2}$ and $x = K^{-1/2}La$.
+\end{proof}
+
+So the factor of two is not about $k$ as such. It is that no contrast may have more than twice the variance the working model gives it, and a rate computed with $20\%$ error in all such variances loses at most $4\%$ of the gain. This holds against own experience with any error in the \emph{levels'} pattern, and against a known mean with any error in the \emph{noise}
+pattern. For an \emph{estimated} average part (b) fails: with three independent cohorts, $L = I$, noise variances $1, 2, 3$ and working ones $3, 1, 1$, and the target weighted by $1, \frac12, \frac13$, the average is itself a best rate, with error $1.83$, and the credibility rate has error $2.87$.
+
+% ===========================================================================
+\section{\texorpdfstring{$k$}{k} fitted on the same data}\label{sec:samedata}
+
+In practice $\hat k$ comes from the data that are being rated, the cohort's own included, and is large or small just when these data are special. For normal data the price can still be computed, for the usual estimators and without approximation.
+
+Keep the notation of Theorem~\ref{thm:mixture} and its proof: the canonical contrasts $\eta_i$ have variance $1 + d_i$ and are uncorrelated. Let $\zeta_i = \eta_i/\sqrt{1+d_i}$.
+
+\begin{theorem}[Fitted $k$]\label{thm:samedata}
+  Let $u$ and $e$ be normal, and let $\hat k \in [0, \infty]$ be a function of the squares $\eta_1^2, \dots, \eta_m^2$ and of random variables independent of $(u, e)$. Let $\hat z_i = 1/(1 + d_i\hat k/k)$. Then for every affected target the share lost by $a^\top f(\hat k)$ is the weighted mean, with the weights of Theorem~\ref{thm:law}(a), of
+  \begin{equation}\label{eq:samedata}
+    \mathrm E\Bigl[\zeta_i^2\Bigl(1 - \frac{\hat z_i}{z_i}\Bigr)^2\Bigr] \text{ against the average},\qquad
+    \mathrm E\Bigl[\zeta_i^2\Bigl(1 - \frac{1-\hat z_i}{1-z_i}\Bigr)^2\Bigr] \text{ against own experience.}
+  \end{equation}
+  These are at most $\max_i\mathrm E[\zeta_i^2(k/\hat k - 1)^2]$ and $\max_i\mathrm E[\zeta_i^2(\hat k/k-1)^2]$.
+\end{theorem}
+\begin{proof}
+  With $r = \hat k/k$, now random, the proof of Theorem~\ref{thm:mixture} gives
+  \[
+    a^\top f(\hat k) - a^\top f(k) = -\sum_ic_i\eta_i\Bigl(\frac r{1+rd_i} - \frac1{1+d_i}\Bigr) = \sum_i\frac{c_i}{d_i}\,\eta_i\,(\hat z_i - z_i),
+  \]
+  since $r/(1+rd) = (1-\hat z)/d$. The error of the best rate, $a^\top f(k) - a^\top\mu$, is uncorrelated with $\eta$ (proof of Proposition~\ref{prop:eps}), hence independent of $\eta$ by normality, and also of the variables that are independent of $(u,e)$, jointly. It has mean zero. So the error of the fitted rate is the error of the best rate plus the mean square of the sum above. (This step is
+  Kackar and Harville's (1984); see article~2, Theorem~3.2.) In that square the cross terms vanish: changing the sign of one $\eta_i$ changes neither the joint law nor any $\hat z_l$, and so $\mathrm E[\eta_i\eta_l(\hat z_i-z_i)(\hat z_l-z_l)] = 0$ for $i \ne l$. The excess error is
+  \[
+    \sum_i\omega_i\,\mathrm E\bigl[\eta_i^2(\hat z_i-z_i)^2\bigr] = \sum_i\omega_i\,\frac{1}{z_i}\,\mathrm E\bigl[\zeta_i^2(\hat z_i-z_i)^2\bigr] .
+  \]
+  Compare \eqref{eq:excess}: this is the excess error for a given $\hat z_i$, with $\zeta_i^2$ inserted and the mean taken. Divide by the gains. The bounds follow from \eqref{eq:rd}.
+\end{proof}
+
+The square $\zeta_i^2$ is a chi-square variable with one degree of freedom, and it is not independent of $\hat k$. Weighting an expectation by $\zeta_i^2$ gives that variable two more degrees of freedom, that is, $\mathrm E[\zeta_i^2g(\zeta_i^2)] = \mathrm E[g(\chi^2_3)]$. This is all that is left of the fact that the cohort helps to determine its own $k$.
+
+\paragraph{Which estimators.}
+Those that see the cohort means only through squares of the canonical contrasts.
+\begin{itemize}
+  \item The \emph{classical estimator} of B\"uhlmann and Straub, for independent cohorts and uncorrelated levels. The sum of squares between the cohorts, $\sum_jw_j(\hmu_j - \bar\mu)^2$ with $\bar\mu$ the volume-weighted average, is $\hmu^\top N(N^\top DN)^{-1}N^\top\hmu$, and this is $\sigma^2\sum_i\eta_i^2/d_i$. The variance $\hat\sigma^2$ from the differences within cohorts is independent of the cohort means for normal data.
+    Setting a negative $\hat\tau^2$ to zero is allowed: then $\hat k = \infty$.
+  \item More generally any function of $\hmu^\top N(N^\top(xG+yD)N)^{-1}N^\top\hmu$, for one or several $x, y \ge 0$, and an independent $\hat\sigma^2$. This covers patterns $G$ and $D$ with correlation, and iterated estimators that weight by the current $\hat k$.
+  \item \emph{Maximum likelihood} and \emph{restricted maximum likelihood}, from $\hmu$ and an independent $\hat\sigma^2$-type sum of squares: in the likelihood the data enter through the quadratic form just named, the rest is determinants. (If there are several maxima, the choice among them must also depend on the squares only.)
+  \item The \emph{unweighted} sum of squares $\sum_j(\hmu_j - \frac1J\sum_i\hmu_i)^2$ if the levels are uncorrelated, $G = I$.
+\end{itemize}
+Other weights, robust estimators and cross-validation with unweighted errors are in general not covered: then the canonical contrasts mix, and cross terms return. A covariance pattern estimated from the same few years is not covered either.
+
+\paragraph{Balanced portfolios.}
+If the canonical factors are all equal, as for $J$ independent cohorts of the same volume with estimated average, the weights do not matter and the share lost is the same for every affected target. For the classical estimator with $T$ years, $\hat z = \max(0, 1 - 1/F)$ with $F$ the usual ratio of mean squares, and \eqref{eq:samedata} is
+\[
+  \mathrm E\Bigl(1 - \frac{\hat z}z\Bigr)^2 \ \text{ and }\ \mathrm E\Bigl(1 - \frac{1-\hat z}{1-z}\Bigr)^2, \qquad F = \frac1{1-z}\cdot\frac{\chi^2_{J+1}/(J-1)}{\chi^2_{J(T-1)}/(J(T-1))},
+\]
+with independent chi-square variables, the first with $J+1$ and not $J-1$ degrees of freedom. This case is known: up to the division by the gain it is in Peixoto and Harville (1986), and article~2, Section~6, uses it to find when the fitted rate beats the average. Table~\ref{tab:balanced} gives the shares.
+
+\begin{table}[t]
+  \centering\small
+  \begin{tabular}{@{}r*{6}{r@{\,/\,}l}@{}}
+    \toprule
+    $J$ & \multicolumn2c{$z=0.1$} & \multicolumn2c{$z=0.2$} & \multicolumn2c{$z=0.3$} & \multicolumn2c{$z=0.5$} & \multicolumn2c{$z=0.7$} & \multicolumn2c{$z=0.9$} \\
+    \midrule
+    6 & 1145 & 14 & 246 & 15 & 97 & 18 & 27 & 27 & 8.2 & 45 & 0.9 & 70 \\
+    10 & 746 & 9.2 & 168 & 11 & 70 & 13 & 20 & 20 & 5.4 & 29 & 0.4 & 35 \\
+    20 & 420 & 5.2 & 103 & 6.4 & 45 & 8.3 & 12 & 12 & 2.6 & 14 & 0.2 & 15 \\
+    40 & 240 & 3.0 & 64 & 4.0 & 28 & 5.2 & 6.6 & 6.6 & 1.2 & 6.7 & 0.1 & 6.7 \\
+    100 & 118 & 1.5 & 33 & 2.1 & 13 & 2.5 & 2.6 & 2.6 & 0.5 & 2.6 & 0.0 & 2.6 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Share of the gain lost by fitting $k$ on the same data, in per cent: over the average / over own experience. Normal data, $J$ equal cohorts, five years, classical estimator with $\hat\tau^2$ set to zero when negative. Computed by numerical integration.}
+  \label{tab:balanced}
+\end{table}
+
+With $20$ cohorts and $z = \frac12$, fitting costs $12\%$ of the gain, about as much as a $k$ that is known to be wrong by a factor of two. Against own experience fitting is never a problem in the table. Against the average it is, when the factor is small: at $z = 0.2$ it takes $146$ cohorts to bring the share down to $25\%$. Unequal volumes work the same way through the canonical factors. In a simulation with $10$, $20$ and $40$ independent cohorts, volumes over a factor
+of $30$ and three levels of $z$, formula and simulation agreed within three standard errors in all $54$ comparisons.
+
+\paragraph{A rule of thumb.}
+Let $\mathcal V = \mathrm E(k/\hat k-1)^2$ be the relative mean squared error of $1/\hat k$. If it is small, \eqref{eq:rd} gives $1-\hat z/z \approx (1-z)(1-k/\hat k)$, and $1-(1-\hat z)/(1-z) \approx -z(1-k/\hat k)$. Ignoring the link between $\zeta_i^2$ and $\hat k$, which is weak when no cohort dominates,
+\begin{equation}\label{eq:thumb}
+  \text{share lost} \approx (1-z)^2\,\mathcal V \ \text{ against the average},\qquad z^2\,\mathcal V\ \text{ against own experience.}
+\end{equation}
+For equal cohorts and many years $\mathcal V$ is about $2/((J-1)z^2)$. At $J = 20$ and $z = 0.5$ the rule gives $10.5\%$ and the exact value is $12.4\%$. At $z = 0.3$, where $\mathcal V$ is above one, it gives $57\%$ against $45\%$, and is no longer of use. Then insert the ends of an interval for $k$ in Theorem~\ref{thm:law}(a) instead, as in the introduction.
+
+How small can $\mathcal V$ be? If $\sigma^2$ is known, the relative variance of an unbiased estimator of $\tau^2$ made from the contrasts is at least $2/\sum_iz_i^2$. That is the Fisher information of independent normal variables with variances $\tau^2(1+d_i)$. So the sum of the squared factors, not the number of cohorts, says how much there is to learn about $k$ from normal data: $J$ cohorts with $z = 0.1$ are worth as much as $J/100$ cohorts with $z$ near one. For real claims $\mathcal V$ must be estimated, and the next section shows that it is usually larger.
+
+% ===========================================================================
+\section{How well is \texorpdfstring{$k$}{k} known in practice?}\label{sec:practice}
+
+We looked at seven portfolios, all the public ones we had with at least $60$ units observed for at least two years. The $121$ occupation classes of workers' compensation of Klugman (1992), losses over payroll. Three lines of Schedule P (Meyers and Shi 2011), workers' compensation, commercial auto and other liability, with incurred losses over premium for
+the companies with at least \$$100\,000$ of premium in each of ten years. Motor claim frequencies: the provinces in a European portfolio and the zones in a pricing competition, both from the R package CASdatasets (Dutang and Charpentier 2024). Florida flood insurance by county, paid losses over policy years (OpenFEMA). In each, every year's ratios were divided by the
+pooled ratio of that year, and $k$ was fitted by the classical estimators. The questions, scores and limits below were written down and committed to the repository before the first run, except where stated.
+
+\begin{table}[t]
+  \centering\footnotesize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrrr@{\,/\,}lrrr@{}}
+    \toprule
+    & & & median & within a & \multicolumn2c{share lost, \%} & range & \multicolumn2c{rel.\ var.\ of $1/\hat k$} \\
+    Portfolio & units & years & factor & factor two & \multicolumn2c{average\,/\,own} & for $k$ & jackknife & normal \\
+    \midrule
+    Workers' comp., classes & 121 & 7 & 0.77 & 31\% & 12 & 3 & 6.8 & 1.54 & 0.15 \\
+    Workers' comp., companies & 59 & 10 & 0.61 & 36\% & 32 & 6 & 12.3 & 0.68 & 0.17 \\
+    Commercial auto, companies & 82 & 10 & 0.64 & 62\% & 8 & 5 & 3.6 & 0.13 & 0.20 \\
+    Other liability, companies & 99 & 10 & 0.75 & 58\% & 7 & 11 & 5.0 & 1.05 & 0.24 \\
+    Motor, provinces & 104 & 3 & 0.95 & 49\% & 0.4 & 13 & 3.4 & 0.37 & 0.05 \\
+    Motor, zones & 471 & 2 & 0.86 & 53\% & 4 & 146 & 2.0 & 0.03 & 0.01 \\
+    Flood, counties & 67 & 16 & 0.06 & 32\% & 248 & 0.2 & 23.4 & 1.33 & 0.50 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Seven public portfolios. \emph{Median factor}: the credibility factor of the median unit with all units used. \emph{Within a factor two}: the share of $2000$ random draws of $20$ units in which their $\hat k$ is within a factor two of the one fitted on all other units.
+  \emph{Share lost}: by the formula of Theorem~\ref{thm:law}(a) at each unit's own factor, summed over units and draws, with the other units' $k$ taken as right. \emph{Range for $k$}: upper over lower end of a $95\%$ bootstrap interval, all units. Last columns: relative variance of $1/\hat k$ for the full portfolio, by the jackknife and by the formula for normal data.}
+  \label{tab:data}
+\end{table}
+
+\paragraph{Usually not to a factor of two, with $20$ units.}
+Table~\ref{tab:data} has the results. In four of the seven portfolios a $k$ fitted on $20$ units was within a factor of two of the rest's in less than half of the draws. By the criterion we had set beforehand this counts against the view that a fitted $k$ is usually good enough. The comparison is somewhat unfair to the small group, since the $k$ of the rest has an error of its own, and that error is not small: the bootstrap ranges for $k$ from \emph{all} units
+span between a factor $2$ and a factor $23$. At most $4$, the limit in Corollary~\ref{cor:range}(c) for a choice that is safe everywhere, was reached in three of the seven.
+
+\paragraph{And it often costs little.}
+The formula turns these errors into shares of the gain. Most are small. In four portfolios a $k$ from $20$ units loses at most $13\%$ of the gain over either simple rate. The exceptions are of two kinds. For the flood counties the average is nearly the best rate, for the motor zones own experience is. There $100\%$ of the gain is a small amount and easily lost, as in the corners of Table~\ref{tab:law}. The workers' compensation companies
+have no such excuse: a third of the gain over the average is lost at a median factor of $0.61$. These shares are values of a formula at noisy constants, not observed losses.
+
+\paragraph{Normal theory is too optimistic.}
+The jackknife variance of $1/\hat k$ for the full portfolio was between $0.6$ and $10$ times what the formula for normal data gives, with median $4$. (This comparison was thought of after we had seen the other results.) In two portfolios a single unit was behind it. Without one small occupation class, with $0.7\%$ of the payroll, the jackknife variance for the classes falls from $1.54$ to $0.05$, and without one province from $0.37$ to $0.04$. So it is worth the trouble to leave out one unit at a time and see
+whether $\hat k$ stands. The jackknife is a rough tool itself. For groups of $20$ and $40$ units its average agreed with the actual mean squared distance to the rest's $k$ within a factor of two in $10$ of $12$ cases, and with $2.1$ and $2.3$ in the other two.
+
+\paragraph{Later years.}
+Does a wrong $k$ cost what the formula says? We fitted $k$ on the first half of the years and scored the rates on the second half, with $\hat k$ and with $\hat k/2$ and $2\hat k$, in the six portfolios that have two or more years to fit on. The $95\%$ bootstrap interval for the difference between the realised loss and the one predicted by the fitted model contained zero in $10$ of $12$ comparisons. That is weaker evidence than it sounds, since some of the intervals are as wide as the whole gain. Both misses are the workers' compensation
+companies. There $2\hat k$ did not lose $1\%$ of the predicted gain over the average but gained $5\%$, and $4\hat k$ gained $11\%$; $\hat k/2$ lost $4\%$. For these companies, and for commercial auto, the realised gain over the average was only $8\%$ and $16\%$ of the predicted one, against $95$ to $128\%$ in the other four. The next section offers an explanation. With $\hat k/2$ and with $2\hat k$ alike, the rate still beat both simple rates on the later years in five of the six portfolios. In the sixth, the motor provinces,
+own experience won against every $k$.
+
+% ===========================================================================
+\section{Where the formula stops}\label{sec:limits}
+
+The formula rests on the right patterns $G$ and $D$, on levels that do not move, and, in Section~\ref{sec:samedata}, on normal data. Each fails somewhere.
+
+\paragraph{Company size.}
+In the classical model the noise falls in proportion to volume, so one $k$ serves all. For companies it often falls more slowly (Meyers 1985; Gillam 1992). In the paid workers' compensation triangle of Schedule P, with $83$ companies between \$$0.2$ and \$$290$ million of mean yearly premium, it falls like the premium to the power $0.29$ from one company to the next. Then each company has its own right constant $k_j$, and a single $\hat k$ is wrong by a different factor for each. If the collective mean is known, Theorem~\ref{thm:law} applies company by company with $r = \hat k/k_j$.
+
+With the moments fitted to that triangle taken as true, the single $\hat k$ is right for a company with \$$48$ million of premium and within a factor of two for companies from \$$18$ to \$$128$ million. For $59$ of the $83$ it is more than twice too large, among them nearly all in the smaller two thirds. In the smallest third the median company has the factor $0.06$ where $0.57$ would be right. The formula says what that means: $79\%$ of the gain over the collective mean is lost, and more than all of the gain over own experience.
+In the same calculation no company is worse off than with the collective mean, but $38$ are worse off than with their own. That last count is not to be trusted. When the companies are resampled its $95\%$ interval goes from $0$ to $71$, and on later years the harm is only partly visible: in three overlapping splits into earlier and later years, a constant for each size lowered the error in the smallest third by $14$, $17$ and $34\%$, and only the last interval excludes zero. What is firm is the mechanism, and the remedy is known: let $k$ depend on size.
+(All of this treats each company's years as weighted by volume. The noise \emph{within} a company does fall in proportion to volume in these data, so size belongs in $k_j$ and not in the weights of the years.)
+
+\paragraph{Levels that move.}
+Suppose the rate is for later years, and a cohort's level then has the same variance $\tau^2$ as the fitted level but only the covariance $\varrho\tau^2$ with it, $0 < \varrho < 1$, and is uncorrelated with the noise. For one cohort with known mean the error of the factor $s$ is then, up to a constant, $(\tau^2+\sigma^2/w)(s-\varrho z)^2$. The best factor is $\varrho z$, as is well known from evolutionary credibility (B\"uhlmann and Gisler 2005, Chapter~9). In terms of the constant, the right one for the years to be priced is
+\[
+  k_\varrho = \frac k\varrho + \frac{1-\varrho}\varrho\,w \ > k ,
+\]
+larger for all, and most for large cohorts. At $\varrho = 0.8$ it is $1.5k$ for a cohort with $w = k$ and $2.25k$ for one with $w = 4k$. An estimate from the fitted years aims at $k$ and not at $k_\varrho$. This is a possible reason why a larger constant did better for the workers' compensation companies on later years. We have not tested it. The practical point stands without the reason: when $k$ is off, for rates for the future the error is more likely to be towards too small.
+
+\paragraph{Skewed claims.}
+Theorems~\ref{thm:mixture} and~\ref{thm:law} need only means and covariances. Theorem~\ref{thm:samedata} needs normal data. We simulated the classical estimator with skewed noise, skewed levels and both, in $27$ designs with $10$ to $40$ cohorts. For the sum over the portfolio, unweighted, the fitted rate then lost in nearly all designs less than the normal formula says, and in no design with both skewed more than twice as much. It can even beat the best linear rate, as large claims raise $\hat\sigma^2$ along with the cohort means and the fit gives
+less credibility just when a mean is too high. A single cohort is less safe. The largest cohort compared with its own experience lost $101\%$ with skewed noise where the normal formula gives $67\%$ ($10$ cohorts, median factor $0.8$). These are observations in simulated portfolios of one kind, not a theorem.
+
+\paragraph{Shared shocks of unknown shape.}
+Noise that several cohorts share is covered if its pattern is known. If a shock is left out of $D$, the working variances of large totals are too small, and by more the more cohorts the total has. Proposition~\ref{prop:eps} then gives a large $\gamma$. How to estimate shared noise is the subject of article~1, Section~8, and of the companion paper (Andblom 2026c).
+
+% ===========================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+How precisely must $k$ be known? Precisely enough that the weight it gives to own experience, if the alternative is the average, or to the average, if the alternative is own experience, is right within some tolerated relative error. The share of the gain that is lost is the square of that error. Within a factor of two in $k$ the rate never loses to either simple rate, and at $z = \frac12$ it keeps about nine tenths of the gain. In practice:
+\begin{enumerate}
+  \item \emph{Say what the alternative is.} The same $\hat k$ can be good enough against the average and useless against own experience, or the other way round.
+  \item \emph{Get a range for $k$.} Resample the units, or leave out one at a time. If one unit moves $\hat k$ a great deal, look at that unit. Do not rely on a normal-theory standard error, which in our seven portfolios was mostly much too small.
+  \item \emph{Translate the range into factors.} Compute $\hat z$ with the $\hat k$ in use and $z$ at each end of the range, for a small, a middle and a large cohort. The share lost is $(1-\hat z/z)^2$ against the average and $(1-(1-\hat z)/(1-z))^2$ against own experience. If both are small, stop refining $k$.
+  \item \emph{If the range is wide, lean towards the alternative.} A larger $k$ if the average is the natural fallback, a smaller one if own experience is. The arithmetic and the harmonic mean of the ends never lose to the respective simple rate as long as $k$ is in the range. For rates for future years, a larger $k$ has a second argument: levels move.
+  \item \emph{A single $k$ for cohorts of very different size is a wrong $k$ for most of them.} Check whether the noise falls in proportion to volume before polishing the estimate.
+\end{enumerate}
+
+\paragraph{What is not settled.}
+\begin{itemize}
+  \item \emph{A theorem for skewed claims} in place of Theorem~\ref{thm:samedata}. Our simulations suggest that the normal formula is on the safe side for the portfolio but not for the largest cohort.
+  \item \emph{A fitted pattern.} Correlations or a size exponent fitted on the same data are not covered by Theorem~\ref{thm:samedata}.
+  \item \emph{More data.} Seven portfolios, three of them from one source, are too few to say how often $k$ is known within a factor of two in general. The held-out comparison has little power.
+  \item \emph{Movement of the levels.} Whether it explains what we saw in Schedule P, and how much larger $k$ should then be, is open.
+\end{itemize}
+
+\section*{Statement on the use of AI}
+The author wrote the 2023 thesis this work starts from, and designed and
+directed what followed: which questions to ask, which results to aim for, and
+what to keep. The derivations, the Lean proofs and all of the text since the
+thesis were produced with an AI assistant (Claude, Anthropic) under the
+author's direction. The author takes full responsibility for the contents.
+Three kinds of check stand behind the article, and each covers something
+different.
+\begin{itemize}
+  \item \emph{Lean} checks that a proof is correct for its formal statement. It does not check that a definition models what the words say. In this article it covers Corollary~\ref{cor:two} only. The other results are \emph{not} in Lean.
+  \item \emph{Computation}, in scripts that were not derived from the proofs: the statements of Sections~\ref{sec:law} and~\ref{sec:samedata} were tested on random portfolios and against simulated data, and every printed number is the output of a script in the repository (the scripts \texttt{article10-*.py} in \texttt{studies/runs}, and \texttt{article8-safe.js} there for company size).
+  \item \emph{A check by the same AI.} Other sessions of the assistant that helped write the article (the same family of models) proved the statements again without seeing our proofs, and looked for counterexamples. This is neither a human check nor an independent external review: a reader from the same family shares the writer's blind spots.
+\end{itemize}
+No human has checked the proofs line by line, nor that the formal Lean statements say what the article claims. A reader who finds an error is asked to tell the author, in the Discussions or Issues of the repository named on the title page.
+
+% ===========================================================================
+\section*{References}
+\begingroup\small\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\newcommand{\bib}[1]{\par\hangindent=1.5em\hangafter=1 #1}
+\bib{Andblom, M. (2026a). B\"uhlmann--Straub credibility with correlated cohorts: factor, efficiency and balance. SSRN working paper.} % TODO: add the SSRN DOI once assigned
+\bib{Andblom, M. (2026b). B\"uhlmann--Straub credibility with correlated cohorts: what fitting costs, and why not to test first. Draft, article~2 of the series. PDF: \url{https://mikaelandblom-coder.github.io/credible-lean/latest/?article-2}.}
+\bib{Andblom, M. (2026c). Credibility for correlated data: one covariance matrix from pricing to reserving, checked in Lean. Version 4.0.0, Zenodo, concept DOI 10.5281/zenodo.24054631.}
+\bib{B\"uhlmann, H. and B\"uhlmann, P. (1999). Selection of credibility regression models. \emph{ASTIN Bull.} 29(2), 245--270.}
+\bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
+\bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
+\bib{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer.}
+\bib{Dutang, C. and Charpentier, A. (2024). \emph{CASdatasets: Insurance datasets.} R package.}
+\bib{Efron, B. and Morris, C. (1973). Stein's estimation rule and its competitors---an empirical Bayes approach. \emph{J. Am.\ Stat.\ Assoc.} 68(341), 117--130.}
+\bib{Farebrother, R. W. (1984). The restricted least squares estimator and ridge regression. \emph{Comm.\ Stat.\ Theory Methods} 13(2), 191--196.}
+\bib{Gillam, W. R. (1992). Parametrizing the workers compensation experience rating plan. \emph{Proc.\ Casualty Actuarial Society} 79, 21--56.}
+\bib{Kackar, R. N. and Harville, D. A. (1984). Approximations for standard errors of estimators of fixed and random effects in mixed linear models. \emph{J. Am.\ Stat.\ Assoc.} 79(388), 853--862.}
+\bib{Klugman, S. A. (1992). \emph{Bayesian Statistics in Actuarial Science: with Emphasis on Credibility.} Kluwer.}
+\bib{Mahler, H. C. (1986). An actuarial note on credibility parameters. \emph{Proc.\ Casualty Actuarial Society} 73, 1--26.}
+\bib{Mahler, H. C. and Dean, C. G. (2001). Credibility. In \emph{Foundations of Casualty Actuarial Science}, 4th ed., chapter~8. Casualty Actuarial Society.}
+\bib{Meyers, G. G. (1985). An analysis of experience rating. \emph{Proc.\ Casualty Actuarial Society} 72, 278--317.}
+\bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
+\bib{Morris, C. N. and Lysy, M. (2012). Shrinkage estimation in multilevel normal models. \emph{Statist.\ Sci.} 27(1), 115--134.}
+\bib{OpenFEMA. \emph{NFIP Redacted Policies} and \emph{NFIP Redacted Claims}. Federal Emergency Management Agency, \url{https://www.fema.gov/about/openfema/data-sets}, accessed 23~December 2026. This article uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA.}
+\bib{Peixoto, J. L. and Harville, D. A. (1986). Comparisons of alternative predictors under the balanced one-way random model. \emph{J. Am.\ Stat.\ Assoc.} 81(394), 431--436.}
+\bib{Schaible, W. L. (1978). Choosing weights for composite estimators for small area statistics. \emph{Proc.\ Section on Survey Research Methods, American Statistical Association}, 741--746.}
+\bib{Swindel, B. F. (1976). Good ridge estimators based on prior information. \emph{Comm.\ Stat.\ Theory Methods} 5(11), 1065--1075.}
+\bib{Tamaschke, S., Trenkler, G. and Wei, L. (1997). Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification. \emph{J. Ital.\ Statist.\ Soc.} 6(3), 273--284.}
+\bib{The mathlib Community (2020). The Lean mathematical library. In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, 367--381.}
+\bib{Theobald, C. M. (1974). Generalizations of mean square error applied to ridge regression. \emph{J. R. Statist.\ Soc.\ B} 36(1), 103--106.}
+\endgroup
+
+\end{document}

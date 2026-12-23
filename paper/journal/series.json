@@ -29,7 +29,7 @@
     {
       "n": 8,
       "slug": "company-size",
-      "title": "Company size belongs in the factor, not in the year weights",
+      "title": "Company size belongs in the factor, not in the year weights (retired: folded into article 10)",
       "tex": "paper/journal/a8/article.tex",
       "status": "draft",
       "ssrn": null,
@@ -40,6 +40,15 @@
       "slug": "fitting",
       "title": "Unbiased estimators, repair and the price of fitting",
       "tex": "paper/journal/a2/article.tex",
+      "status": "draft",
+      "ssrn": null,
+      "versions": []
+    },
+    {
+      "n": 10,
+      "slug": "how-precise-k",
+      "title": "How precisely must k be known?",
+      "tex": "paper/journal/a10/article.tex",
       "status": "draft",
       "ssrn": null,
       "versions": []

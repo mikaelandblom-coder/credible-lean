@@ -381,7 +381,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
-(Nothing open.)
+- [ ] (2026-12-23, Finding 141, article 10) Beside the fitted `k`: a range for it (leave one cohort out, or bootstrap) and what the ends of the range would cost, as a share of the gain over the average and over own experience: `(1 − ẑ/z)²`, `(1 − (1 − ẑ)/(1 − z))²`.
 
 ## Parked
 (Threads set aside by the owner or until the app has what they need; not counted as Pending. Return to one

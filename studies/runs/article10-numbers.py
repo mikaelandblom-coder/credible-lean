@@ -60,4 +60,45 @@ P(f'  fitted: {100*a[0]:.2f} % over the average, {100*a[1]:.2f} % over own exper
 P('\nA MOVING LEVEL. Scored level = correlation rho with the fitted one: best factor rho z. Share lost by the unmoved rule (known mean) over the average ((1-rho)/rho)^2, over own experience ((1-rho) z/(1-rho z))^2')
 for rho in (.9, .8, .7, .5):
     P(f'  rho={rho}: {100*((1-rho)/rho)**2:.1f} %; z=.5: {100*((1-rho)*.5/(1-rho*.5))**2:.1f} %, z=.9: {100*((1-rho)*.9/(1-rho*.9))**2:.1f} %; right k over the fitted one at z=.5: {((1/(rho*.5))-1)/1:.3f}')
+
+P('\nINTRODUCTION, Schedule P commercial auto (S220): k_hat 15280, bootstrap 95 % for k_hat 0.553 to 1.963 times that; a company of median volume 26560. If k is at the other end while k_hat is used:')
+kh, w = 15280., 26560.
+for f in (.553, 1.963, .5, 2):
+    k = f * kh; z, zh = w / (w + k), w / (w + kh)
+    P(f'  k = {k:.0f}: right factor {z:.3f}, used {zh:.3f}; share lost {100*(1-zh/z)**2:.1f} % over the average, {100*(1-(1-zh)/(1-z))**2:.1f} % over own experience')
+
+P('\nONE COHORT IN A PORTFOLIO, exact share lost (average estimated, equation of Theorem 3.1) against the formula at the cohort\'s own factor. Independent cohorts, volumes 1:30 on a log scale, median cohort z = 0.5')
+def rule(v, r, k=1.):
+    """Prediction matrix of the rule with constant r k for noise variances k v (level variance 1): credibility with its own weighted average."""
+    J = len(v)
+    if r == 0: return np.eye(J)
+    if np.isinf(r): return np.tile((1 / v) / (1 / v).sum(), (J, 1))
+    z = 1 / (1 + r * k * v)
+    return np.diag(z) + np.outer(1 - z, z / z.sum())
+def errs(v, r, a):
+    A = a @ rule(v, r)
+    return ((A - a) ** 2).sum() + (A ** 2 * v).sum()
+for J in (10, 20, 100):
+    v = np.exp(np.linspace(np.log(30) / 2, -np.log(30) / 2, J))
+    N = np.linalg.svd(np.ones((1, J)))[2][1:].T
+    d = np.sort(np.linalg.eigvalsh(N.T @ np.diag(v) @ N)); vs = np.sort(v)
+    P(f'  J={J}: canonical factors between neighbouring cohort factors: {bool(np.all(vs[:-1] <= d + 1e-12) and np.all(d <= vs[1:] + 1e-12))}')
+    for r in (.5, 2):
+        worst = [0, 0]; row = []
+        for j in range(J):
+            a = np.eye(J)[j]; e = {x: errs(v, x, a) for x in (0, r, 1, np.inf)}
+            ex = ((e[r] - e[1]) / (e[np.inf] - e[1]), (e[r] - e[1]) / (e[0] - e[1])); ap = lost(1 / (1 + v[j]), r)
+            for i in (0, 1): worst[i] = max(worst[i], abs(ex[i] - ap[i]))
+            if j in (0, J // 2, J - 1): row.append(f'z={1/(1+v[j]):.2f}: {100*ex[0]:.1f}/{100*ex[1]:.1f} (formula {100*ap[0]:.1f}/{100*ap[1]:.1f})')
+        P(f'    r={r}: ' + '; '.join(row) + f'; largest difference over all cohorts {100*worst[0]:.1f} and {100*worst[1]:.1f} points')
+
+P('\nA WRONG NOISE PATTERN. n = 3, level variances 1, noise 1, 2, 3, worked with 3, 1, 1; target with weights proportional to 1/noise: volume-weighted average against the rule')
+v, vh, a = np.array([1., 2, 3]), np.array([3., 1, 1]), 1 / np.array([1., 2, 3])
+B = lambda x: ((a @ x - a) ** 2).sum() + ((a @ x) ** 2 * v).sum()
+P(f'  average {B(rule(v, np.inf)):.4f}, best {B(rule(v, 1)):.4f}, rule with the wrong pattern {B(rule(vh, 1)):.4f}; own {B(np.eye(3)):.4f}')
+
+P('\nONE k FOR ALL SIZES (S218, Schedule P workers\' compensation, 83 companies): medians of the smallest third, factor used 0.064, right 0.572')
+P(f'  share lost over the average {100*(1-.064/.572)**2:.0f} %, over own experience {100*(1-(1-.064)/(1-.572))**2:.0f} %')
+
+P('\nA MOVING LEVEL. The right constant is k/rho + w (1-rho)/rho for volume w. rho = 0.8: ' + ', '.join(f'w={x}k: {1/.8 + x*.25:.2f} k' for x in (.5, 1, 4)))
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'article10-numbers.out.txt'), 'w').write('\n'.join(out) + '\n')

@@ -1,5 +1,7 @@
 # Article 8: status
 
+**Retired 2026-12-23: folded into article 10** (`../a10/article.tex`, Section 6). The files stay because article 3 cites `a8/`. Not carried over: the split with a price for wrong year weights and the lag-1 noise.
+
 | Stage | State |
 |---|---|
 | 1 Claim, prior art, score | **done 2026-12-23: below the gate**, 15 as it stood, 16 after the one attempt (gate 18 with N ≥ 3) |
