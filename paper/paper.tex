@@ -3447,11 +3447,19 @@ rating factors, no year effects, no correlation, $p$ known.
 \paragraph{The recipe.} Fit the tariff; form ratios with volumes $w\,m^{2-p}$;
 estimate $\tau^2$ with the leverage correction; if volumes are uneven, refit the
 tariff with weights $w(1 - z)$ (for claim counts, fit the negative binomial GLM
-directly); price $m$ times the blend. The formulas, step by step, are in the
+directly); if the tariff's effects move from year to year, shrink its
+relativities and reset its level; price $m$ times the blend. The formulas, step by step, are in the
 handbook after \hb{res:tariffLoop}{39}. What is proved: the ratio model for a
 known tariff, the corrected $\tau^2$ for additive residuals, and the loop's
 limit for $p = 1$ at fixed $\kappa$. Simulation only: the correction on log-link
-ratios, the refit for $p \ne 1$, and every size above. Three warnings from the
+ratios, the refit for $p \ne 1$, and every size above. The shrinkage step answers
+another problem than the leverage correction: relativities too spread for a new
+year, not a level variance read too low. On the property fund it cut the
+held-out deviance by 1.7--2.2 points (standard errors 0.7--1.4), against 1.4 for
+credibility on the unshrunk tariff (Section~\ref{sec:data}, ``Credibility on top
+of a tariff GLM''). On the log scale that one portfolio is the only evidence,
+and shrinkage together with the leverage correction or the refit is untested.
+Three warnings from the
 simulation: with $p \ne 1$ the loop that takes the level from the offset GLM
 underpriced by up to 5\,\%, so take it from the credibility collective; the loop
 can need hundreds of rounds, and with $\tau^2$ re-estimated it can settle on a
