@@ -259,7 +259,7 @@ Commit each closed `sorry` separately, with a short message, after:
    the result it concerns, in the same commit; its line in the handbook's
    appendix "Findings" (statement or counterexample, Lean links) goes under
    "Pending" in `handbook/outline.md`.
-4. Ask for each of app, handbook, paper and thesis proposal: does it need
+4. Ask for each of the simulation package (with `studies/ENGINE.md`), handbook, paper, thesis proposal and, last, the app: does it need
    this? In a Lean chat, add a line under "Pending" in `studies/PLAN.md`,
    `handbook/outline.md`, `paper/outline.md` or
    `studies/thesis-topics/outline.md`; a docs chat updates the document
@@ -283,6 +283,10 @@ proposal is not "the thesis" either; **companion** is "The 2023 thesis, formaliz
 (`thesis/formalized/`), the frozen record of what the formalization changed in it.
 A formula lives in the handbook, an explanation in the paper, a proof in Lean
 and the blueprint; the others point to it. Don't restate across them.
+- **Simulation package before app** (owner, 2026-12-23; for the time being): theory is implemented first in the
+  simulation package (the fits in `app/engine.js`, the study library `studies/runs/lib.js`) and documented in its guide
+  `studies/ENGINE.md`. The app page matters less for now: keep it working and correct, but don't propose
+  new page features or put app items ahead of the package.
 - **App** (`app/`, plan in `studies/PLAN.md`): an interactive app for
   practitioners showing the ideas at work, world model against fitted model
   (the fit never sees the true parameters). `engine.js`, Node tests

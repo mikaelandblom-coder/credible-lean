@@ -4,6 +4,7 @@ Written 2026-11-13, revised the same day (an interactive app instead of
 written simulation studies). Status: steps 1–3 built 2026-11-14 (`app/`,
 live at `/app/`). Tick items off as they are done.
 The shared study and app engine has its own plan: `studies/PLAN-engine.md` (2026-12-23).
+**Priority (owner, 2026-12-23, for the time being):** the simulation package and its guide `ENGINE.md` come before the app page.
 
 **Aim.** Give a practitioner clear examples of what each result buys. One
 page, usable on a phone: choose how complex the *world* is, choose how
