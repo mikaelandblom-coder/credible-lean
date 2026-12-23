@@ -7,6 +7,7 @@
 \usepackage{amssymb, amsmath, amsthm}
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
 % Links as in the paper: internal ones (contents, results, sections) in the text
 % colour, external ones (Lean, the paper, the repository) in a muted dark blue.
@@ -1312,6 +1313,50 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
   Each within two of the truth is not enough, not even summed over cohorts, nor is $\hat L \preceq L \preceq 2\hat L$: relative to each other the errors can then be four, and small cohorts beside one large one pay for an overstated group share.
   \lean{Credibility.Core.lt_sumMse_two_levels}
   \lean{Credibility.Core.lt_predMse_of_level_order}
+\end{caveat}
+
+\subsection*{The safe-$k$ rules in one table}
+
+Results~\ref{res:safeK}--\ref{res:safeLevels}, one row per benchmark; $k$ is the right ratio, $\hat k$ the one used.
+``Safe'' means a mean squared error no larger than the benchmark's. The columns on the range and on what must be right
+take working moments not fitted from the same data; the last column is a factor $\hat z$ fitted without the cohort,
+with $z^*$ the right factor.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+  \toprule
+  Benchmark & Safe $\hat k/k$ & What must be right & Several level variances & $\hat z$ fitted on the same portfolio \\
+  \midrule
+  Tariff & $\ge \tfrac12$ & The levels' pattern; noise of any shape, not understated by more than two
+    & Safe if within a factor two of each other (independent working noise): groups, crossed cells, Kalman
+    & Safe iff $\mathbb E(\hat z - z^*)^2 \le z^{*2}$ \\
+  \addlinespace
+  Volume-weighted average & $\ge \tfrac12$ & Both patterns: levels' and noise's
+    & No result
+    & Safe if the rule's total own weight is, in mean square, no further from $z^*$ than the cohort's share of the average \\
+  \addlinespace
+  The model's own average & $\ge \tfrac34$ & Independent cohorts, one mean, one level variance, noise variances in proportion
+    & No result with groups; there one cohort can lose
+    & As the row above, with the cohort's share in this average \\
+  \addlinespace
+  Own experience & $\le 2$ & The noise's pattern; levels of any shape, not understated by more than two
+    & Each may be wrong, none understated by more than two
+    & Safe iff $\mathbb E(\hat z - z^*)^2 \le (1 - z^*)^2$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+The own-experience range is classical: ridge regression towards prior information (Swindel 1976; Farebrother 1984).
+\paper{How wrong may $k$ be?}
+\use Err upwards in $k$ against a tariff or an average, downwards against own experience. With both patterns right,
+$\hat k/k \in [\tfrac12, 2]$ is never worse than either the tariff or own experience.
+\begin{caveat}
+  \begin{itemize}
+    \item \emph{Tariff:} level variances each within two of the truth can still lose (Result~\ref{res:safeLevels}), and so can a group share overstated by more than two (Result~\ref{res:safeBench}).
+    \item \emph{The model's own average:} one cohort loses with $\hat k = k/2$ ($\tau^2 = 1$, noise variances $6$ and $2$), and with correlated noise even $\hat k = 2k$ can lose (Result~\ref{res:safeOne}).
+    \item \emph{Fitted $\hat z$:} with a common shock the second-moment formula can have the wrong sign, either way (Result~\ref{res:safeFitted}). Nothing here covers a factor fitted with the cohort itself included.
+  \end{itemize}
 \end{caveat}
 
 \subsection*{What fitting costs}

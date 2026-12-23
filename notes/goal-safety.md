@@ -111,7 +111,7 @@ By hand, normal data, one other cohort: `E[ε₁² | y₂]` grows with `y₂²`,
 **Dead end:** the layer argument does not carry over to an estimated average. The weights `c` are then a contrast, some layers of `cᵀℓ̂` are negative, and S213 has losses.
 
 ### Next: S5 (Default; Sonnet)
-**Done 2026-12-23:** step 1 (`literature.md` §10cv; Findings' prior-art lines and paper §5 corrected) and step 5: article 2 does not build on this (one remark at most, as in `paper/journal/SERIES.md`). Own experience is classical (ridge with prior information); the rest was not found. Left: the handbook subsection's table (step 2), the paper picture (3), the app (4).
+**Done 2026-12-23:** step 1 (`literature.md` §10cv; Findings' prior-art lines and paper §5 corrected) and step 5: article 2 does not build on this (one remark at most, as in `paper/journal/SERIES.md`). Own experience is classical (ridge with prior information); the rest was not found. Step 2 done 2026-12-23 (handbook, “The safe-k rules in one table”). Left: the paper picture (3), the app (4).
 **Goal.** One rule an actuary can use, stated the same way in handbook, paper and app, from Findings 133 to 137; and a decision on whether article 2 builds on it.
 **Open questions.**
 - Which benchmark leads? The tariff and the volume-weighted average have the widest safe range (`k̂ ≥ k/2`), own experience `k̂ ≤ 2k`, the model's own average `k̂ ≥ ¾k` (independent cohorts only).
