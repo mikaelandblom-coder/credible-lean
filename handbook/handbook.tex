@@ -298,7 +298,7 @@ formalization, counterexamples included, with its Lean proof.
 \end{result}
 \use Keep the year weights $w_t$ inside each company and let company size enter the noise only through $z$.
 \begin{caveat}
-  The wrong-weights term grows like $z^2$: it costs most where credibility is high. Scored against a level $Y$ of other years with $\cov(Y, \mu_j) = \rho\tau^2$, the factor term becomes $(\tau^2 + N^\ast)(z - \rho z^\ast)^2$: under drift the best held-out factor is $\rho z^\ast$, so check the held-out scale of the factor before reading a held-out loss as evidence against size in $z$ (Finding 122).
+  The wrong-weights term grows like $z^2$: it costs most where credibility is high. Scored against a level $Y$ of other years with $\cov(Y, \mu_j) = \rho\tau^2$, the factor term becomes $(\tau^2 + N^\ast)(z - \rho z^\ast)^2$: under drift the best held-out factor is $\rho z^\ast$, so check the held-out scale of the factor before reading a held-out loss as evidence against size in $z$ (Finding 122). As a constant: the right one for the later years is $k_\rho = k/\rho + w(1-\rho)/\rho$, $w$ the cohort's total volume, so the factor of two is counted from $k_\rho$, not $k$ (by hand; $\rho = 0.8$, $w = k/10$: $\hat k = k/2$ loses $167\,\%$ of the gain over the mean).
   \lean{Credibility.VarianceBlend.LevelNoisePortfolio.mse_vRule_drift}
 \end{caveat}
 
@@ -1215,7 +1215,7 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
 \end{result}
 \use A rough $k$ beats both the tariff and own experience: $\hat k / k \in [\tfrac12, 2]$, if the pattern of volumes, correlations and levels is right.
 \begin{caveat}
-  One cohort can lose against an average \emph{fitted} with the working weights ($\tau^2 = 1$, noise variances $6$ and $2$, $\hat k = k/2$; Result~\ref{res:safeOne}), and $\hat k$ fitted on the same data is Result~\ref{res:safeFitted}.
+  One cohort can lose against an average \emph{fitted} with the working weights ($\tau^2 = 1$, noise variances $6$ and $2$, $\hat k = k/2$; Result~\ref{res:safeOne}), and $\hat k$ fitted on the same data is Results~\ref{res:safeFitted} and~\ref{res:sameData}. How much is lost: Result~\ref{res:shareLost}.
 \end{caveat}
 
 \begin{result}[One pattern per benchmark]\label{res:safeBench}
@@ -1250,7 +1250,7 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
 \end{result}
 \use Judge a credibility rate against the volume-weighted average; spend the care on the noise model if the alternative is own experience, on the level model if it is the tariff.
 \begin{caveat}
-  A cohort without data beside one neighbour in its group is no worse than the tariff iff $\hat\phi \le 2\phi$. Against BF the factor two is in $t$, not in $\sigma^2/\tau^2$.
+  A cohort without data beside one neighbour in its group is no worse than the tariff iff $\hat\phi \le 2\phi$. Against BF the factor two is in $t$, not in $\sigma^2/\tau^2$. With noise shared between cohorts the volume-weighted average no longer has the noise's own weights, and no wrong $k$ is safe against it for every total (Result~\ref{res:shareLost}; Finding~141, by hand).
   \lean{Credibility.Model.predMse_neighbour_le_iff}
   \lean{Credibility.Benktander.errVar_bf_lt}
 \end{caveat}
@@ -1356,8 +1356,118 @@ $\hat k/k \in [\tfrac12, 2]$ is never worse than either the tariff or own experi
   \begin{itemize}
     \item \emph{Tariff:} level variances each within two of the truth can still lose (Result~\ref{res:safeLevels}), and so can a group share overstated by more than two (Result~\ref{res:safeBench}).
     \item \emph{The model's own average:} one cohort loses with $\hat k = k/2$ ($\tau^2 = 1$, noise variances $6$ and $2$), and with correlated noise even $\hat k = 2k$ can lose (Result~\ref{res:safeOne}).
-    \item \emph{Fitted $\hat z$:} with a common shock the second-moment formula can have the wrong sign, either way (Result~\ref{res:safeFitted}). Nothing here covers a factor fitted with the cohort itself included.
+    \item \emph{Fitted $\hat z$:} with a common shock the second-moment formula can have the wrong sign, either way (Result~\ref{res:safeFitted}). A factor fitted with the cohort itself included: Result~\ref{res:sameData}, normal data.
   \end{itemize}
+\end{caveat}
+
+\subsection*{What a wrong or fitted $k$ costs}
+
+Cohort estimates $\hmu = X\beta + u + e$ with $\cov u = \tau^2G$, $\cov e = \sigma^2D$, patterns $G, D \succ 0$
+known, $k = \sigma^2/\tau^2$, $r = \hat k/k$. Classical case: $G = I$, $D = \operatorname{diag}(1/w_j)$, $X = \mathbf 1$.
+Proofs by hand, not in Lean: \texttt{paper/journal/a10/article.tex}.
+
+\begin{result}[The share of the gain lost by a wrong $k$]\label{res:shareLost}
+  With $N$ a basis of the contrasts ($X^{\mathsf T}N = 0$) the rates with $\hat k$ in place of $k$ are
+  \[
+    f(\hat k) = \hmu - \hat kDN\bigl(N^{\mathsf T}(G + \hat kD)N\bigr)^{-1}N^{\mathsf T}\hmu ,
+  \]
+  own experience at $\hat k = 0$, the best rate at $k$, and at $\hat k = \infty$ the average with weights $\propto D^{-1}\mathbf 1$
+  (volume weights if the noise is uncorrelated). For a target $a^{\mathsf T}(X\beta + u)$ that $\hat k$ affects, let
+  \[
+    \text{share lost} = \frac{\text{error of the rate} - \text{error of the best rate}}{\text{error of the simple rate} - \text{error of the best rate}} ,
+  \]
+  the simple rate being the average or own experience; above $1$ the simple rate is better. Then:
+  \begin{itemize}
+    \item \emph{One cohort is enough.} The error is $\rho + \sum_i\omega_i(d_i + r^2d_i^2)/(1 + rd_i)^2$, a constant plus errors of single cohorts with known mean and factors $z_i = 1/(1 + d_i)$; $\rho, \omega_i \ge 0$ and $d_i > 0$ do not depend on $\hat k$.
+      In the classical case one $z_i$ lies between each two neighbours among the cohorts' own factors.
+    \item \emph{Share lost.} With $\hat z_i = 1/(1 + rd_i)$ it is a weighted mean, with weights free of $\hat k$, of
+      \[
+        \Bigl(1 - \frac{\hat z_i}{z_i}\Bigr)^2 \text{ against the average,}\qquad
+        \Bigl(1 - \frac{1 - \hat z_i}{1 - z_i}\Bigr)^2 \text{ against own experience;}
+      \]
+      for $r \ne 1$ less than $(k/\hat k - 1)^2$ and $(\hat k/k - 1)^2$, best possible over all portfolios.
+    \item \emph{Against the best rate} the error is at most $(r-1)^2/(4r)$ too high, as a share of the best error; attained. The error falls in $\hat k$ up to $k$ and rises after it.
+    \item \emph{Any wrong covariance.} If the noise is right (own experience), or the levels are right and the mean is known (against the mean), and every contrast's true variance is within a relative $\gamma$ of the working one, the share lost is at most $\gamma^2$; attained for the smallest such $\gamma$.
+  \end{itemize}
+  Share lost in \%, average / own experience, all $z_i = z$:
+  \begin{center}\small
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    $z \;\backslash\; \hat k/k$ & $1/4$ & $1/2$ & $1/1.25$ & $1.25$ & $2$ & $4$ \\
+    \midrule
+    0.1 & 431 / 5.3 & 67 / 0.8 & 4.8 / 0.1 & 3.4 / 0.0 & 22 / 0.3 & 53 / 0.7 \\
+    0.3 & 122 / 22 & 29 / 5.3 & 2.7 / 0.5 & 2.2 / 0.4 & 17 / 3.1 & 46 / 8.4 \\
+    0.5 & 36 / 36 & 11 / 11 & 1.2 / 1.2 & 1.2 / 1.2 & 11 / 11 & 36 / 36 \\
+    0.7 & 8.4 / 46 & 3.1 / 17 & 0.4 / 2.2 & 0.5 / 2.7 & 5.3 / 29 & 22 / 122 \\
+    0.9 & 0.7 / 53 & 0.3 / 22 & 0.0 / 3.4 & 0.1 / 4.8 & 0.8 / 67 & 5.3 / 431 \\
+    \midrule
+    bound & 900 / 56 & 100 / 25 & 6.3 / 4.0 & 4.0 / 6.3 & 25 / 100 & 56 / 900 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{result}
+\use Square the relative error in the weight you would otherwise not have used. In points: the best rate has mean squared error $\tau^2(1-z)$, a wrong $k$ adds $\tau^2(\hat z - z)^2/z$, with $\tau^2 = \sigma^2/k$ at the right $k$ (known mean, or many cohorts).
+% novelty: N22 2026-12-23b
+Known pieces: one risk, Mahler (1986) and Meyers (1985); the family, Farebrother (1984); the coordinates, Reich and Hodges (2008).
+\paper{What a wrong $k$ costs}
+\begin{caveat}
+  \begin{itemize}
+    \item \emph{Few cohorts.} Inserting a cohort's own factor is an approximation. For $\hat k$ wrong by two (volumes over a factor $30$, median factor $\tfrac12$) it was at most $2$ points off with $100$ cohorts, $9$ with $20$, $15$ with $10$, $33$ with $3$; usually too high, not always.
+      Exactly: a rate $b^{\mathsf T}\hmu$ with $X^{\mathsf T}b = X^{\mathsf T}a$ has error $\tau^2(b-a)^{\mathsf T}G(b-a) + \sigma^2b^{\mathsf T}Db$; for cohort $j$ in the classical case $\tau^2\bigl((1-b_j)^2 + \sum_{i\ne j}b_i^2\bigr) + \sigma^2\sum_ib_i^2/w_i$,
+      with $b_i = (1-\hat z_j)\hat z_i/\sum_l\hat z_l$, plus $\hat z_j$ for $i = j$ ($\hat z$ from $\hat k$, $\tau^2 = \sigma^2/k$).
+    \item \emph{Shared noise.} The average here is not the volume-weighted one unless every cohort's noise has the same covariance with the latter's. Otherwise no $\hat k \ne k$ is safe against the plain volume-weighted average for every target; the error is at most $(r+1)^2/(4r)$ times its error.
+    \item \emph{Wrong noise pattern, estimated average.} The last item fails: noise variances $1, 2, 3$ worked with as $3, 1, 1$ ($\tau^2 = 1$) give a total for which the average is the best rate, with error $1.83$, and the credibility rate has $2.87$.
+    \item \emph{Other inequalities.} One that is linear in the errors at different $r$ and holds for single cohorts holds for every target only if its coefficients have a nonnegative sum (because of $\rho$).
+  \end{itemize}
+\end{caveat}
+
+\begin{result}[Only a range for $k$ is known]\label{res:rangeK}
+  Let $k \in [k_1, k_2]$, $0 < k_1 < k_2$, and take the largest bound of Result~\ref{res:shareLost} over the range.
+  \begin{itemize}
+    \item Against the average it is smallest for the arithmetic mean $\hat k = (k_1 + k_2)/2$, against own experience for the harmonic mean $2/(1/k_1 + 1/k_2)$; both then lose at most $\bigl((k_2 - k_1)/(k_2 + k_1)\bigr)^2 < 1$.
+    \item The larger of the two bounds is smallest for the geometric mean, $\bigl(\sqrt{k_2/k_1} - 1\bigr)^2$.
+    \item Some $\hat k$ is safe against both in every portfolio iff $k_2 \le 4k_1$: every $\hat k \in [k_2/2, 2k_1]$.
+    \item One cohort of given volume, known mean, factors $z(k_1) > z(k_2)$: $\hat z$ is safe against both iff $2z(k_1) - 1 \le \hat z \le 2z(k_2)$, possible iff $z(k_1) - z(k_2) \le \tfrac12$; for every volume iff $k_2 \le 9k_1$.
+  \end{itemize}
+  By hand, not in Lean (Finding~141).
+\end{result}
+\use Lean towards the larger $k$ if you would otherwise charge the average, towards the smaller if you would trust own experience. This protects the fallback; it is not a better estimate of $k$.
+\begin{caveat}
+  With $k_2 = \infty$ (resamples with $\hat\tau^2 \le 0$) every $\hat k \le 2k_1$ is safe against own experience, and nothing but the average itself against the average. The worst share lost is a chosen criterion: the worst excess error in points gives another mean (Eldar and Merhav 2004).
+\end{caveat}
+
+\begin{result}[$k$ fitted on the same data, the cohort included]\label{res:sameData}
+  Let levels and noise be normal and $\hat k \in [0, \infty]$ a function of the squares of the canonical contrasts $\eta_i = N_i^{\mathsf T}\hmu$ ($N_i$ the columns of the $N$ that makes $N^{\mathsf T}\cov(u)N$ and $N^{\mathsf T}\cov(e)N$ both diagonal)
+  and of variables independent of $(u, e)$. Then for every target that $\hat k$ affects the share lost is the weighted mean, weights as in Result~\ref{res:shareLost}, of
+  \[
+    \mathbb E\Bigl[\zeta_i^2\Bigl(1 - \frac{\hat z_i}{z_i}\Bigr)^2\Bigr] \text{ (average)},\qquad
+    \mathbb E\Bigl[\zeta_i^2\Bigl(1 - \frac{1 - \hat z_i}{1 - z_i}\Bigr)^2\Bigr] \text{ (own experience)},\qquad \zeta_i^2 = \frac{\eta_i^2}{\Var\eta_i},
+  \]
+  and $\mathbb E[\zeta_i^2g(\zeta_i^2)] = \mathbb E[g(\chi^2_3)]$. \emph{Covered} (patterns known, $\hat\sigma^2$ independent of the means): Bühlmann--Straub's estimators for independent cohorts, iterated weights, ML and REML; the unweighted sum of squares if the levels are uncorrelated.
+  \emph{Balanced}, $J$ cohorts, $T$ periods, $\hat z = \max(0, 1 - 1/F)$: drop $\zeta_i^2$ and take
+  \[
+    F = \frac1{1-z}\cdot\frac{\chi^2_{J+1}/(J-1)}{\chi^2_{J(T-1)}/(J(T-1))} .
+  \]
+  Share lost in \%, average / own experience, balanced, $T = 5$:
+  \begin{center}\small
+  \begin{tabular}{@{}rcccccc@{}}
+    \toprule
+    $J$ & $z = 0.1$ & $0.2$ & $0.3$ & $0.5$ & $0.7$ & $0.9$ \\
+    \midrule
+    6 & 1145 / 14 & 246 / 15 & 97 / 18 & 27 / 27 & 8.2 / 45 & 0.9 / 70 \\
+    10 & 746 / 9.2 & 168 / 11 & 70 / 13 & 20 / 20 & 5.4 / 29 & 0.4 / 35 \\
+    20 & 420 / 5.2 & 103 / 6.4 & 45 / 8.3 & 12 / 12 & 2.6 / 14 & 0.2 / 15 \\
+    40 & 240 / 3.0 & 64 / 4.0 & 28 / 5.2 & 6.6 / 6.6 & 1.2 / 6.7 & 0.1 / 6.7 \\
+    100 & 118 / 1.5 & 33 / 2.1 & 13 / 2.5 & 2.6 / 2.6 & 0.5 / 2.6 & 0.0 / 2.6 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  % novelty: N23 2026-12-23
+  By hand, not in Lean (Finding~142; proofs also in article~2, Theorem~6.3). The balanced case is Peixoto and Harville (1986).
+\end{result}
+\use Rule of thumb with $R = \mathbb E(k/\hat k - 1)^2$, if $R$ is small: share lost $(1-z)^2R$ against the average, $z^2R$ against own experience. $R$ cannot be expected much below $2/\sum_iz_i^2$, the least relative variance of an unbiased $\hat\tau^2$ made from the contrasts (normal data, $\sigma^2$ known): the squared factors count, not the number of cohorts.
+\begin{caveat}
+  Not covered: other weights, robust fits, unweighted cross-validation, a correlation or table fitted on the same data. With skewed claims a single cohort can lose more (S222: the largest $101$ against $67\,\%$, the smallest up to twice). The rule of thumb fails when $R$ is not small ($J = 20$, $z = 0.3$: $57$ against $45\,\%$). On real portfolios $R$ was, by a rough jackknife, a median four times its normal value (S221, post hoc).
 \end{caveat}
 
 \subsection*{What fitting costs}
@@ -3880,6 +3990,8 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.TariffLoop.loopFixed_iff_isMax}
   \item[{140. Correlated noise carries over to the ratios, but weaker between entities.}] By the factor $\mathbb E(UU')^{p/2}/\mathbb E U^p$ for levels of one law (Result~\ref{res:ratioCorr}).
   \lean{Credibility.RatioUnits.covariance_ratio_powerVariance}
+  \item[{141. What a wrong $k$ costs: the square of the relative error in a weight, for every portfolio.}] Bounds $(k/\hat k-1)^2$ and $(\hat k/k-1)^2$, and what to use when only a range is known (Results~\ref{res:shareLost}, \ref{res:rangeK}). Fails against the plain volume-weighted average when noise is shared. By hand, not in Lean.
+  \item[{142. $k$ fitted on the same data, the cohort itself included: exact for normal data.}] The same squares, weighted by the cohort's own chi-square (Result~\ref{res:sameData}). With skewed claims single cohorts can lose more. By hand, not in Lean.
 \end{description}
 
 \end{document}

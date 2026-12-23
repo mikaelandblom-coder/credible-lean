@@ -12,6 +12,9 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- §5, four new paragraphs: what a wrong `k` costs (the share of the gain lost is a squared relative error of a weight; an example in points), what to use when only a range for `k` is known, the price of a `k` fitted on the same data with the cohort included, and a routine for deciding whether a `k` is good enough (Findings 141, 142; by hand, not in Lean; known pieces credited).
+- §9, new subsection "How well is k known?": seven public portfolios. Often not to a factor two with 20 units; by the formula that costs little in four; five of seven fail the limits set beforehand, and later years neither confirm nor refute the formula.
+- §8 "Size belongs in the factor": what one `k` for all company sizes costs on the CAS triangle, with its wide interval, and the right constant for later years when levels move.
 - §5 "How wrong may k be?", novelty corrected: for a whole portfolio both halves of the factor two follow from formulas in Farebrother (1984); the statement is ours, the mathematics is not. No result changed.
 - §8 (ultimates as pricing data), corrected: a young year of a large company deserves about two thirds of a mature year's weight on the CAS triangle, not "nearly" all of it; the projection carries only part of the year's own deviation (Finding 123).
 - §5 "How wrong may k be?": the tariff half for one risk with a known mean is credited to Meyers (1985).

@@ -27,7 +27,6 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- [ ] (2026-12-23, Findings 141, 142; wait for the Lean proofs, by hand so far) after res:safeK: share of the gain lost `(1 − ẑ/z)²`, `(1 − (1 − ẑ)/(1 − z))²`, its bounds, the three means for a range of `k`, `k` fitted on the same data; a *watch out* at res:safeBench: with noise shared between cohorts the average is the one weighted by the noise pattern, against the plain volume-weighted one no wrong `k` is safe for every total (141 (e)); and their lines in the appendix "Findings".
 - [ ] (2026-12-20, S180) res:damped: points (a) and (b) of the S180 item under Pending in `paper/outline.md` (the estimated table is almost never PSD with ragged histories; the price estimated from data is first order).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

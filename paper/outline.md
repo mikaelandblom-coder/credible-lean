@@ -128,7 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
-- [ ] (2026-12-23, Findings 141, 142) §5 "How wrong may `k` be?": how much is lost, not only whether: the share lost as the square of the relative error of a weight, and `k` fitted on the same data (article 10). Say there that "the average" is weighted by the noise pattern when noise is shared; against the plain volume-weighted one no wrong `k` is safe for every total, but the error is at most an eighth more for a factor two (141 (e)).
+- (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
 - [ ] (2026-12-23, seen on the published page) Web version (`/paper/`): the TikZ figures (checked: Figures 1 and 4) come out as stacked labels, no drawing, and the SVGs are far too small; the PDF is fine. Likely the plasTeX imager (`paper/plastex.cfg`, dvisvgm; unverified); needs a CI run to test, TeX isn't in sessions.
