@@ -27,221 +27,144 @@
 //     scores without the two years with the largest absolute share of that gain (this rule, not a chosen year).
 //   Also: whether county factors on top of the tariff persist (correlation between odd/even years, first/last eight).
 // Run: node studies/runs/nfip-zone.js [WIN=0]
+// On the library since 2026-12-23 (same numbers); the script that wrote the saved output: git show 7c1f9d7:studies/runs/nfip-zone.js
 'use strict';
-const fs = require('fs'), path = require('path');
-const E = require('../../app/engine.js');
-const sum = (a) => a.reduce((s, x) => s + x, 0);
+const L = require('./lib.js');
+const { sum, range, dot, LOSS } = L, BS = L.fit('BS/1'), P = console.log;
 
 // ---------------------------------------------------------------- data
-const Y0 = 2010, T = 16, years = [...Array(T).keys()], ZONES = ['A', 'V', 'X'];
-const read = (f) => fs.readFileSync(path.join(__dirname, '../data/nfip', f), 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
-const cells = new Map(), counties = [];
-for (const [fips, zone, y, py, cov, , paid] of read('florida-county-zone-year.csv')) {
-  if (!counties.includes(fips)) counties.push(fips);
-  const key = fips + zone;
-  if (!cells.has(key)) cells.set(key, { c: counties.indexOf(fips), g: ZONES.indexOf(zone), w: Array(T).fill(0), cov: Array(T).fill(0), L: Array(T).fill(0) });
-  const r = cells.get(key), t = +y - Y0; r.w[t] = +py; r.cov[t] = +cov * 1e6; r.L[t] = +paid;
+const Y0 = 2010, T = 16, years = range(T), ZONES = ['A', 'V', 'X'], cells = new Map();
+for (const r of L.csv('nfip/florida-county-zone-year.csv')) {
+  const key = r.fips + r.zone;
+  if (!cells.has(key)) cells.set(key, { fips: r.fips, g: ZONES.indexOf(r.zone), w: Array(T).fill(0), cov: Array(T).fill(0), L: Array(T).fill(0) });
+  const k = cells.get(key), t = r.year - Y0; k.w[t] = r.policy_years; k.cov[t] = r.coverage_musd * 1e6; k.L[t] = r.paid_usd;
 }
-const K = [...cells.values()], J = counties.length;
-const PY = years.map((t) => sum(K.map((k) => k.w[t])));
-const M = years.map((t) => sum(K.map((k) => k.L[t])) / PY[t]);
+const K = [...cells.values()], counties = [...new Set(K.map((k) => k.fips))], J = counties.length, ix = range(K.length);
+K.forEach((k) => { k.c = counties.indexOf(k.fips); });
+const inC = range(J).map((c) => ix.filter((i) => K[i].c === c)), inZ = ZONES.map((_, g) => ix.filter((i) => K[i].g === g));
+const PY = years.map((t) => sum(K.map((k) => k.w[t]))), M = years.map((t) => sum(K.map((k) => k.L[t])) / PY[t]);
 const cov = years.map((t) => sum(K.map((k) => k.cov[t])) / PY[t]), I = cov.map((x) => x / (sum(cov) / T));
 
 // ---------------------------------------------------------------- fits
-// Bühlmann–Straub on rows {w, x} (per period), rows or periods without volume left out (E.fitBS needs none empty).
-function bs(rows) {
-  const r = rows.map((q) => {
-    let wt = 0, s = 0, n = 0; q.w.forEach((w, t) => { if (w > 0) { wt += w; s += w * q.x[t]; n++; } });
-    const m = wt > 0 ? s / wt : 0; let ss = 0; q.w.forEach((w, t) => { if (w > 0) ss += w * (q.x[t] - m) ** 2; });
-    return { wt, m, n, ss };
-  });
-  const u = r.filter((q) => q.wt > 0);
-  const sigma2 = sum(u.map((q) => q.ss)) / sum(u.map((q) => q.n - 1));
-  const { tau2, mu } = level(u.map((q) => q.m), u.map((q) => q.wt), sigma2);
-  const z = r.map((q) => (tau2 > 0 && q.wt > 0 ? q.wt / (q.wt + sigma2 / tau2) : 0));
-  return { rates: r.map((q, i) => z[i] * q.m + (1 - z[i]) * mu), z, mu, tau2, sigma2, wt: r.map((q) => q.wt), m: r.map((q) => q.m) };
-}
-// between-level variance (truncated) and collective mean, for means m with noise variance s2 / w
-function level(m, w, s2) {
-  const W = sum(w), mw = sum(m.map((x, i) => w[i] * x)) / W;
-  const tau2 = Math.max(0, (sum(m.map((x, i) => w[i] * (x - mw) ** 2)) - (m.length - 1) * s2) / (W - sum(w.map((x) => x * x)) / W));
-  const z = w.map((x) => (tau2 > 0 ? x / (x + s2 / tau2) : 0)), Z = sum(z);
-  return { tau2, mu: Z > 0 ? sum(m.map((x, i) => z[i] * x)) / Z : mw };
-}
-// two levels: cells (rows with a county c) inside counties
-function bsTwo(rows) {
-  const one = bs(rows), s2 = one.sigma2;
-  const by = [...Array(J).keys()].map((c) => rows.map((q, i) => i).filter((i) => rows[i].c === c && one.wt[i] > 0));
-  let num = 0, den = 0;
-  for (const ix of by) {
-    const W = sum(ix.map((i) => one.wt[i])), m = sum(ix.map((i) => one.wt[i] * one.m[i])) / W;
-    num += sum(ix.map((i) => one.wt[i] * (one.m[i] - m) ** 2)) - (ix.length - 1) * s2;
-    den += W - sum(ix.map((i) => one.wt[i] ** 2)) / W;
-  }
-  const t2 = Math.max(0, num / den);
-  const z = one.wt.map((w) => (t2 > 0 && w > 0 ? w / (w + s2 / t2) : 0));
-  const v = by.map((ix) => (t2 > 0 ? sum(ix.map((i) => z[i])) : sum(ix.map((i) => one.wt[i]))));
-  const B = by.map((ix, c) => sum(ix.map((i) => (t2 > 0 ? z[i] : one.wt[i]) * one.m[i])) / v[c]);
-  const noise = t2 > 0 ? t2 : s2, top = level(B, v, noise);
-  const u = B.map((x, c) => { const k = top.tau2 > 0 ? v[c] / (v[c] + noise / top.tau2) : 0; return k * x + (1 - k) * top.mu; });
-  return { rates: rows.map((q, i) => z[i] * one.m[i] + (1 - z[i]) * u[q.c]), t1: top.tau2, t2 };
+const ratios = (loss, w) => ({ w, X: w.map((r, i) => r.map((v, s) => (v > 0 ? loss[i][s] / v : 0))) });
+// two levels: cells (rows) inside counties, on the one-level fit's σ̂²
+function bsTwo(data, one) {
+  const wt = data.w.map(sum), s2 = one.sigma2, m = one.means, by = inC.map((is) => is.filter((i) => wt[i] > 0));
+  // between-level variance (truncated) of means m with noise variance s2 / w, and what each mean lacks of it: Σ w(m − m̄)² − (n − 1) s2
+  const part = (is, ms, w) => { const mw = L.wmean(is.map((i) => ms[i]), is.map((i) => w[i])), W = sum(is.map((i) => w[i])); return { q: sum(is.map((i) => w[i] * (ms[i] - mw) ** 2)), n: is.length - 1, d: W - sum(is.map((i) => w[i] ** 2)) / W, mw }; };
+  const ps = by.map((is) => part(is, m, wt)), t2 = Math.max(0, sum(ps.map((p) => p.q - p.n * s2)) / sum(ps.map((p) => p.d)));
+  const z = wt.map((w) => (t2 > 0 && w > 0 ? w / (w + s2 / t2) : 0)), a = t2 > 0 ? z : wt;   // weight of a cell in its county's mean
+  const v = by.map((is) => sum(is.map((i) => a[i]))), B = by.map((is) => L.wmean(is.map((i) => m[i]), is.map((i) => a[i])));
+  const noise = t2 > 0 ? t2 : s2, top = part(range(J), B, v), t1 = Math.max(0, (top.q - top.n * noise) / top.d);
+  const zc = v.map((x) => (t1 > 0 ? x / (x + noise / t1) : 0)), mu = sum(zc) > 0 ? L.wmean(B, zc) : top.mw;
+  return { rates: ix.map((i) => (z[i] > 0 ? z[i] * m[i] : 0) + (1 - z[i]) * (zc[K[i].c] * B[K[i].c] + (1 - zc[K[i].c]) * mu)), t1, t2 };
 }
 
-// fit-year ratios, arm applied: cell loss x[i][s] and volume w[i][s]; returns predicted rate per cell for each method
+// each method's predicted rate per cell, from the years `keep`; arm: how a year's losses are brought to a common scale
 const names = ['state', 'county', 'zone', 'z+county', 'z+county it', 'z+cell', 'z+cell/zone', 'z+both'];
 function fits(keep, arm) {
-  const mi = sum(keep.map((t) => M[t])) / keep.length;
-  const w = K.map((k) => keep.map((t) => k.w[t]));
-  const L = K.map((k) => keep.map((t) => k.L[t] * (arm === 'rel' ? mi / M[t] : 1 / I[t])));
-  const ix = K.map((_, i) => i), T2 = keep.map((_, s) => s);
-  const rate = (sel) => sum(sel.map((i) => sum(L[i]))) / sum(sel.map((i) => sum(w[i])));
-  const state = rate(ix), m = ZONES.map((_, g) => rate(ix.filter((i) => K[i].g === g)));
-  const inC = [...Array(J).keys()].map((c) => ix.filter((i) => K[i].c === c));
-  const ratio = (l, e) => (e > 0 ? l / e : 0);
-  const county = bs(inC.map((is) => {
-    const v = T2.map((s) => sum(is.map((i) => w[i][s])));
-    return { w: v, x: T2.map((s) => ratio(sum(is.map((i) => L[i][s])), v[s])) };
-  }));
-  const factor = (mz) => bs(inC.map((is) => {
-    const e = T2.map((s) => sum(is.map((i) => w[i][s] * mz[K[i].g])));
-    return { w: e, x: T2.map((s) => ratio(sum(is.map((i) => L[i][s])), e[s])) };
-  }));
-  const u = factor(m);
-  let mz = m.slice(), ui = u, rounds = 0;
+  const mi = sum(keep.map((t) => M[t])) / keep.length, w = K.map((k) => keep.map((t) => k.w[t]));
+  const loss = K.map((k) => keep.map((t) => k.L[t] * (arm === 'rel' ? mi / M[t] : 1 / I[t])));
+  const rate = (is) => sum(is.map((i) => sum(loss[i]))) / sum(is.map((i) => sum(w[i])));
+  // BS on the counties' losses over an expected loss with cell rates e[i]
+  const onCounties = (e) => BS(ratios(inC.map((is) => keep.map((_, s) => sum(is.map((i) => loss[i][s])))), inC.map((is) => keep.map((_, s) => sum(is.map((i) => w[i][s] * e(i)))))));
+  const state = rate(ix), m = inZ.map(rate), county = onCounties(() => 1), u = onCounties((i) => m[K[i].g]);
+  let mz = m, ui = u, rounds = 0;
   for (; rounds < 1000; rounds++) {
-    const next = ZONES.map((_, g) => { const is = ix.filter((i) => K[i].g === g); return sum(is.map((i) => sum(L[i]))) / sum(is.map((i) => ui.rates[K[i].c] * sum(w[i]))); });
+    const next = inZ.map((is) => sum(is.map((i) => sum(loss[i]))) / sum(is.map((i) => ui.rates[K[i].c] * sum(w[i]))));
     const gap = Math.max(...next.map((x, g) => Math.abs(x / mz[g] - 1)));
-    mz = next; ui = factor(mz);
+    mz = next; ui = onCounties((i) => mz[K[i].g]);
     if (gap < 1e-10) break;
   }
-  const rows = ix.map((i) => ({ c: K[i].c, w: w[i].map((v) => v * m[K[i].g]), x: w[i].map((v, s) => ratio(L[i][s], v * m[K[i].g])) }));
-  const cell = bs(rows), two = bsTwo(rows);
-  const byZone = ZONES.map((_, g) => { const is = ix.filter((i) => K[i].g === g); return { is, f: bs(is.map((i) => rows[i])) }; });
-  const cz = Array(K.length); byZone.forEach(({ is, f }) => is.forEach((i, n) => { cz[i] = f.rates[n]; }));
-  const R = [
-    ix.map(() => state),
-    ix.map((i) => county.rates[K[i].c]),
-    ix.map((i) => m[K[i].g]),
-    ix.map((i) => m[K[i].g] * u.rates[K[i].c]),
-    ix.map((i) => mz[K[i].g] * ui.rates[K[i].c]),
-    ix.map((i) => m[K[i].g] * cell.rates[i]),
-    ix.map((i) => m[K[i].g] * cz[i]),
-    ix.map((i) => m[K[i].g] * two.rates[i]),
-  ];
-  return { R, m: m.map((x) => x / state), mz: mz.map((x) => x / state), rounds, u, cell, two, byZone, county, inC };
-}
-
-// check against S215: this file's BS on counties is the app's
-{
-  const d = [...Array(J).keys()].map((c) => years.map((t) => [sum(K.filter((k) => k.c === c).map((k) => k.w[t])), sum(K.filter((k) => k.c === c).map((k) => k.L[t]))]));
-  const a = E.fitBS({ X: d.map((r) => r.map(([w, l]) => l / w)), w: d.map((r) => r.map(([w]) => w)) });
-  const b = bs(d.map((r) => ({ w: r.map(([w]) => w), x: r.map(([w, l]) => l / w) })));
-  if (Math.max(...a.rates.map((x, i) => Math.abs(x / b.rates[i] - 1))) > 1e-9) throw new Error('bs() differs from E.fitBS');
+  const data = ratios(loss, w.map((r, i) => r.map((v) => v * m[K[i].g]))), cell = BS(data), two = bsTwo(data, cell);
+  const byZone = inZ.map((is) => BS({ X: is.map((i) => data.X[i]), w: is.map((i) => data.w[i]) }));
+  const zone = (i) => m[K[i].g], c = (i) => K[i].c;
+  const R = [() => state, (i) => county.rates[c(i)], zone, (i) => zone(i) * u.rates[c(i)], (i) => mz[K[i].g] * ui.rates[c(i)], (i) => zone(i) * cell.rates[i],
+    (i) => zone(i) * byZone[K[i].g].rates[inZ[K[i].g].indexOf(i)], (i) => zone(i) * two.rates[i]].map((f) => ix.map(f));
+  return { R, m: m.map((x) => x / state), mz: mz.map((x) => x / state), rounds, u, cell, two, byZone };
 }
 
 // ---------------------------------------------------------------- held out
-const LOSS = { se: (p, y) => (p - y) ** 2, pd: (p, y) => 2 * ((y > 0 ? y * Math.log(y / Math.max(p, 1e-9)) : 0) - (y - p)) };
-const WIN = +(process.argv[2] || 0), held = years.slice(WIN);
-const score = {};   // score[`arm unit loss`][fit][held index]
-const info = [];
-held.forEach((h, hi) => {
-  const keep = WIN ? years.slice(h - WIN, h) : years.filter((t) => t !== h);
-  const on = K.map((_, i) => i).filter((i) => K[i].w[h] > 0), W = PY[h];
+const WIN = +(process.argv[2] || 0), folds = L.holdOut(T, WIN), all = range(folds.length), info = [];
+// score[`arm unit loss`][fit][held index], volume-weighted mean loss over the held-out year's units
+const score = {}, put = (key, n, k, us, l) => { (score[key] = score[key] || names.map(() => []))[n][k] = sum(us.map(([w, p, y]) => w * LOSS[l](p, y))) / sum(us.map(([w]) => w)); };
+folds.forEach(({ held: h, fit }, k) => {
+  const on = ix.filter((i) => K[i].w[h] > 0), total = (r) => M[h] * PY[h] / sum(on.map((i) => K[i].w[h] * r[i]));   // scale to the year's state total
   for (const arm of ['rel', 'dollar']) {
-    const f = fits(keep, arm);
-    if (arm === 'rel') info.push(f);
+    const f = fits(fit, arm), unit = arm === 'rel' ? M[h] : 1;
+    info.push({ arm, ...f });
     f.R.forEach((r, n) => {
-      const g = arm === 'rel' ? M[h] * W / sum(on.map((i) => K[i].w[h] * r[i])) : I[h], unit = arm === 'rel' ? M[h] : 1;
-      const cellU = on.map((i) => [K[i].w[h], g * r[i] / unit, K[i].L[h] / K[i].w[h] / unit]);
-      const countyU = [...Array(J).keys()].map((c) => {
-        const is = on.filter((i) => K[i].c === c), w = sum(is.map((i) => K[i].w[h]));
-        return [w, g * sum(is.map((i) => K[i].w[h] * r[i])) / w / unit, sum(is.map((i) => K[i].L[h])) / w / unit];
-      });
-      for (const [nm, us] of [['cell', cellU], ['county', countyU]]) for (const l of ['se', 'pd']) {
-        const key = `${arm} ${nm} ${l}`;
-        score[key] = score[key] || names.map(() => []);
-        score[key][n][hi] = sum(us.map(([w, p, y]) => w * LOSS[l](p, y))) / W;
+      const units = (g, div) => on.map((i) => [K[i].w[h], g * r[i] / div, K[i].L[h] / K[i].w[h] / div]), us = units(arm === 'rel' ? total(r) : I[h], unit);
+      const byCounty = inC.map((is) => { const q = us.filter((_, a) => is.includes(on[a])), w = q.map((x) => x[0]); return [sum(w), L.wmean(q.map((x) => x[1]), w), L.wmean(q.map((x) => x[2]), w)]; });
+      for (const l of ['se', 'pd']) {
+        put(`${arm} cell ${l}`, n, k, us, l); put(`${arm} county ${l}`, n, k, byCounty, l);
+        if (arm === 'dollar') put(`known ${l}`, n, k, units(total(r), 1), l);   // post hoc, last section
       }
     });
   }
 });
+const rel = info.filter((f) => f.arm === 'rel'), dol = info.filter((f) => f.arm === 'dollar');
 
 // ---------------------------------------------------------------- report
-const sd = (a) => { const m = sum(a) / a.length; return Math.sqrt(sum(a.map((x) => (x - m) ** 2)) / (a.length - 1)); };
-const all = held.map((_, k) => k), iZ = names.indexOf('zone');
-const row = (s, ix = all, base = 0) => names.map((_, i) => {
-  const p = sum(ix.map((k) => s[0][k])), d = ix.map((k) => s[i][k] - s[base][k]);
-  return `${(100 * sum(ix.map((k) => s[i][k])) / p).toFixed(1)} ±${(100 * Math.sqrt(d.length) * sd(d) / p).toFixed(1)}`.padStart(13);
-}).join('');
-const head = ''.padEnd(24) + names.map((n) => n.padStart(13)).join('');
-console.log(`Florida NFIP, ${J} counties × zone group (${K.length} cells), ${Y0}–${Y0 + T - 1}. ${WIN ? `Fit on the ${WIN} years before (held out ${Y0 + WIN}–${Y0 + T - 1})` : 'Leave one year out'}.`);
-console.log('state rate = 100;  held-out years as replicates');
-for (const [base, nm] of [[0, 'state rate'], [iZ, 'zone tariff']]) {
-  console.log(`\n± SE of the difference to the ${nm}\n${head}`);
-  for (const arm of ['rel', 'dollar']) for (const u of ['cell', 'county']) for (const l of ['se', 'pd']) console.log(`${arm === 'rel' ? 'relative' : 'dollar'} ${u} ${l}`.padEnd(24) + row(score[`${arm} ${u} ${l}`], all, base));
-}
+const line = (cols) => cols.map((x) => x.padStart(13)).join(''), head = ''.padEnd(24) + line(names), iZ = names.indexOf('zone'), year = (k) => Y0 + folds[k].held;
+const row = (label, s, base, on = all) => { const at = (a) => on.map((k) => a[k]); return label.padEnd(24) + line(names.map((_, i) => { const r = L.relative(at(s[i]), at(s[0]), at(s[base])); return `${r.v.toFixed(1)} ±${r.se.toFixed(1)}`; })); };
+const arms = [['rel', 'relative'], ['dollar', 'dollar']];
+function report() {
+  P(`Florida NFIP, ${J} counties × zone group (${K.length} cells), ${Y0}–${Y0 + T - 1}. ${WIN ? `Fit on the ${WIN} years before (held out ${Y0 + WIN}–${Y0 + T - 1})` : 'Leave one year out'}.`);
+  P('state rate = 100;  held-out years as replicates');
+  for (const [base, nm] of [[0, 'state rate'], [iZ, 'zone tariff']]) {
+    P(`\n± SE of the difference to the ${nm}\n${head}`);
+    for (const [arm, a] of arms) for (const u of ['cell', 'county']) for (const l of ['se', 'pd']) P(row(`${a} ${u} ${l}`, score[`${arm} ${u} ${l}`], base));
+  }
 
-const s = score['rel cell se'], gain = all.map((k) => s[0][k] - s[iZ][k]), G = sum(gain), P = sum(s[0]);
-console.log(`\nby held-out year (relative, cells): share of the state rate's error and the zone tariff's gain over it in % of the state rate's total error (positive = tariff better; total ${(100 * G / P).toFixed(1)}), then squared error as % of the state rate`);
-console.log('  year   $/py  error   gain'.padEnd(34) + names.map((n) => n.padStart(13)).join(''));
-all.forEach((k) => { const h = held[k]; console.log(`  ${Y0 + h} ${M[h].toFixed(0).padStart(5)} ${(100 * s[0][k] / P).toFixed(1).padStart(6)}% ${(100 * gain[k] / P).toFixed(2).padStart(7)}`.padEnd(34) + names.map((_, i) => (100 * s[i][k] / s[0][k]).toFixed(1).padStart(13)).join('')); });
-const top = all.slice().sort((a, b) => Math.abs(gain[b]) - Math.abs(gain[a])).slice(0, 2), rest = all.filter((k) => !top.includes(k));
-console.log(`\nwithout ${top.map((k) => Y0 + held[k]).sort().join(', ')} (largest absolute shares of the gain); ± against the zone tariff\n${head}`);
-for (const arm of ['rel', 'dollar']) for (const u of ['cell', 'county']) console.log(`${arm === 'rel' ? 'relative' : 'dollar'} ${u} se`.padEnd(24) + row(score[`${arm} ${u} se`], rest, iZ));
-console.log('\nheld-out years better / worse than the zone tariff by more than 0.1 % (relative, cells):', names.map((n, i) => `${n} ${all.filter((k) => s[i][k] < 0.999 * s[iZ][k]).length}/${all.filter((k) => s[i][k] > 1.001 * s[iZ][k]).length}`).join(', '));
+  const s = score['rel cell se'], gain = all.map((k) => s[0][k] - s[iZ][k]), tot = sum(s[0]);
+  P(`\nby held-out year (relative, cells): share of the state rate's error and the zone tariff's gain over it in % of the state rate's total error (positive = tariff better; total ${(100 * sum(gain) / tot).toFixed(1)}), then squared error as % of the state rate`);
+  P('  year   $/py  error   gain'.padEnd(34) + line(names));
+  const share = (t, k) => line(t.map((x) => (100 * x[k] / t[0][k]).toFixed(1)));
+  all.forEach((k) => P(`  ${year(k)} ${M[folds[k].held].toFixed(0).padStart(5)} ${(100 * s[0][k] / tot).toFixed(1).padStart(6)}% ${(100 * gain[k] / tot).toFixed(2).padStart(7)}`.padEnd(34) + share(s, k)));
+  const top = all.slice().sort((a, b) => Math.abs(gain[b]) - Math.abs(gain[a])).slice(0, 2), rest = all.filter((k) => !top.includes(k));
+  P(`\nwithout ${top.map(year).sort().join(', ')} (largest absolute shares of the gain); ± against the zone tariff\n${head}`);
+  for (const [arm, a] of arms) for (const u of ['cell', 'county']) P(row(`${a} ${u} se`, score[`${arm} ${u} se`], iZ, rest));
+  const count = (i, f) => all.filter((k) => f(s[i][k] / s[iZ][k])).length;
+  P('\nheld-out years better / worse than the zone tariff by more than 0.1 % (relative, cells):', names.map((n, i) => `${n} ${count(i, (x) => x < 0.999)}/${count(i, (x) => x > 1.001)}`).join(', '));
 
-const rg = (a, d = 2) => { const x = a.slice().sort((p, q) => p - q); return `${x[x.length >> 1].toFixed(d)} (${x[0].toFixed(d)}–${x[x.length - 1].toFixed(d)})`; };
-console.log('\nfitted, relative arm, median (range) over the fits:');
-ZONES.forEach((z, g) => console.log(`  zone ${z} relativity to state: ${rg(info.map((f) => f.m[g]))}; with county factors ${rg(info.map((f) => f.mz[g]))}`));
-console.log(`  iterations ${rg(info.map((f) => f.rounds), 0)}`);
-console.log(`  county factor τ̂² ${rg(info.map((f) => f.u.tau2), 3)}; cells τ̂² ${rg(info.map((f) => f.cell.tau2), 3)}; two-level county τ̂² ${rg(info.map((f) => f.two.t1), 3)}, cell-in-county τ̂² ${rg(info.map((f) => f.two.t2), 3)}`);
-ZONES.forEach((z, g) => console.log(`  by zone ${z}: τ̂² ${rg(info.map((f) => f.byZone[g].f.tau2), 3)}`));
+  const rg = (a, d = 2) => `${L.quantile(a, 0.5).toFixed(d)} (${Math.min(...a).toFixed(d)}–${Math.max(...a).toFixed(d)})`, over = (f, d) => rg(rel.map(f), d);
+  P('\nfitted, relative arm, median (range) over the fits:');
+  ZONES.forEach((z, g) => P(`  zone ${z} relativity to state: ${over((f) => f.m[g])}; with county factors ${over((f) => f.mz[g])}`));
+  P(`  iterations ${over((f) => f.rounds, 0)}`);
+  P(`  county factor τ̂² ${over((f) => f.u.tau2, 3)}; cells τ̂² ${over((f) => f.cell.tau2, 3)}; two-level county τ̂² ${over((f) => f.two.t1, 3)}, cell-in-county τ̂² ${over((f) => f.two.t2, 3)}`);
+  ZONES.forEach((z, g) => P(`  by zone ${z}: τ̂² ${over((f) => f.byZone[g].tau2, 3)}`));
 
-if (!WIN) {
-  console.log('\nshare of policy-years and of paid: ' + ZONES.map((z, g) => `${z} ${(100 * sum(K.filter((k) => k.g === g).map((k) => sum(k.w))) / sum(PY)).toFixed(0)}% / ${(100 * sum(K.filter((k) => k.g === g).map((k) => sum(k.L))) / sum(K.map((k) => sum(k.L)))).toFixed(0)}%`).join(', '));
-  console.log('zone rate / state rate by year:');
-  ZONES.forEach((z, g) => console.log(`  ${z} ` + years.map((t) => { const is = K.filter((k) => k.g === g); return (sum(is.map((k) => k.L[t])) / sum(is.map((k) => k.w[t])) / M[t]).toFixed(2); }).join(' ')));
-  // county loss over tariff-expected loss, mean of yearly ratios to the year's state ratio, tariff from the same years
-  const rel = (ts) => { const f = fits(ts, 'rel'); return [...Array(J).keys()].map((c) => sum(ts.map((t) => sum(f.inC[c].map((i) => K[i].L[t] / M[t])) / sum(f.inC[c].map((i) => K[i].w[t] * f.m[K[i].g])))) / ts.length); };
-  const corr = (a, b) => { const ma = sum(a) / a.length, mb = sum(b) / b.length; return sum(a.map((x, i) => (x - ma) * (b[i] - mb))) / Math.sqrt(sum(a.map((x) => (x - ma) ** 2)) * sum(b.map((x) => (x - mb) ** 2))); };
-  const rank = (a) => { const r = []; a.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]).forEach(([, i], k) => { r[i] = k; }); return r; };
-  console.log('county loss over tariff-expected loss, correlation between two sets of years:');
-  for (const [nm, p, q] of [['odd / even', years.filter((t) => t % 2), years.filter((t) => !(t % 2))], ['2010–17 / 2018–25', years.slice(0, 8), years.slice(8)]]) console.log(`  ${nm}: rank ${corr(rank(rel(p)), rank(rel(q))).toFixed(2)}, linear ${corr(rel(p), rel(q)).toFixed(2)}`);
-}
+  if (!WIN) {
+    const tot2 = (is, what) => sum(is.map((i) => sum(K[i][what])));
+    P('\nshare of policy-years and of paid: ' + ZONES.map((z, g) => `${z} ${(100 * tot2(inZ[g], 'w') / sum(PY)).toFixed(0)}% / ${(100 * tot2(inZ[g], 'L') / tot2(ix, 'L')).toFixed(0)}%`).join(', '));
+    P('zone rate / state rate by year:');
+    ZONES.forEach((z, g) => P(`  ${z} ` + years.map((t) => (sum(inZ[g].map((i) => K[i].L[t])) / sum(inZ[g].map((i) => K[i].w[t])) / M[t]).toFixed(2)).join(' ')));
+    // county loss over tariff-expected loss, mean of yearly ratios to the year's state ratio, tariff from the same years
+    const factor = (ts) => { const f = fits(ts, 'rel'); return inC.map((is) => sum(ts.map((t) => sum(is.map((i) => K[i].L[t] / M[t])) / sum(is.map((i) => K[i].w[t] * f.m[K[i].g])))) / ts.length); };
+    const corr = (a, b) => { const d = (x) => { const m = sum(x) / x.length; return x.map((v) => v - m); }, p = d(a), q = d(b); return dot(p, q) / Math.sqrt(dot(p, p) * dot(q, q)); };
+    const rank = (a) => { const r = []; a.map((x, i) => [x, i]).sort((p, q) => p[0] - q[0]).forEach(([, i], k) => { r[i] = k; }); return r; };
+    P('county loss over tariff-expected loss, correlation between two sets of years:');
+    for (const [nm, p, q] of [['odd / even', years.filter((t) => t % 2), years.filter((t) => !(t % 2))], ['2010–17 / 2018–25', years.slice(0, 8), years.slice(8)]]) P(`  ${nm}: rank ${corr(rank(factor(p)), rank(factor(q))).toFixed(2)}, linear ${corr(factor(p), factor(q)).toFixed(2)}`);
+  }
 
-// ---------------------------------------------------------------- added after the first run (not in the protocol)
-// The relative score counts every year once, and zone relativities differ between dry and storm years. This score
-// gives the split of a storm's total its dollar weight: tariffs fitted on coverage-index dollars, predictions scaled
-// to the held-out year's total (as in the relative arm), squared dollar errors summed over years.
-{
-  const se = names.map(() => []), pd = names.map(() => []), rels = [], ratio = [];
-  held.forEach((h, hi) => {
-    const keep = WIN ? years.slice(h - WIN, h) : years.filter((t) => t !== h), f = fits(keep, 'dollar');
-    const on = K.map((_, i) => i).filter((i) => K[i].w[h] > 0), W = PY[h];
-    rels.push(f.m);
-    f.R.forEach((r, n) => {
-      const g = M[h] * W / sum(on.map((i) => K[i].w[h] * r[i]));
-      se[n][hi] = sum(on.map((i) => K[i].w[h] * (g * r[i] - K[i].L[h] / K[i].w[h]) ** 2)) / W;
-      pd[n][hi] = sum(on.map((i) => K[i].w[h] * LOSS.pd(g * r[i], K[i].L[h] / K[i].w[h]))) / W;
-    });
-  });
-  const p = sum(se[0]);
-  console.log(`\nPOST HOC. year's total known, dollar errors (cells); ± against the zone tariff\n${head}`);
-  console.log('dollar-weighted se'.padEnd(24) + row(se, all, iZ));
-  console.log('dollar-weighted pd'.padEnd(24) + row(pd, all, iZ));
-  console.log('without 2022, 2024 se'.padEnd(24) + row(se, all.filter((k) => ![2022, 2024].includes(Y0 + held[k])), iZ));
-  console.log('per year: share of the state rate\'s error, then % of the state rate');
-  all.forEach((k) => console.log(`  ${Y0 + held[k]} ${(100 * se[0][k] / p).toFixed(1).padStart(5)}%`.padEnd(24) + names.map((_, i) => (100 * se[i][k] / se[0][k]).toFixed(1).padStart(13)).join('')));
-  ZONES.forEach((z, g) => console.log(`  zone ${z} relativity to state, dollar fit: ${rg(rels.map((m) => m[g]))}`));
+  // ---- added after the first run (not in the protocol)
+  // The relative score counts every year once, and zone relativities differ between dry and storm years. This score
+  // gives the split of a storm's total its dollar weight: tariffs fitted on coverage-index dollars, predictions scaled
+  // to the held-out year's total (as in the relative arm), squared dollar errors summed over years.
+  const se = score['known se'];
+  P(`\nPOST HOC. year's total known, dollar errors (cells); ± against the zone tariff\n${head}`);
+  P(row('dollar-weighted se', se, iZ));
+  P(row('dollar-weighted pd', score['known pd'], iZ));
+  P(row('without 2022, 2024 se', se, iZ, all.filter((k) => ![2022, 2024].includes(year(k)))));
+  P('per year: share of the state rate\'s error, then % of the state rate');
+  all.forEach((k) => P(`  ${year(k)} ${(100 * se[0][k] / sum(se[0])).toFixed(1).padStart(5)}%`.padEnd(24) + share(se, k)));
+  ZONES.forEach((z, g) => P(`  zone ${z} relativity to state, dollar fit: ${rg(dol.map((f) => f.m[g]))}`));
   // z+both assumes a county's zone cells have independent noise: then county totals would have the cells' variance
-  const k2 = info.map((f) => f.u.sigma2 / f.cell.sigma2);
-  console.log(`noise variance, county totals (z+county) / cells (z+cell), relative arm: ${rg(k2)}`);
-  const pairs = [];
-  years.forEach((t) => [...Array(J).keys()].forEach((c) => {
-    const get = (g) => K.find((k) => k.c === c && k.g === g), a = get(0), x = get(2);
-    const dev = (k) => k.L[t] / k.w[t] / M[t] - sum(years.map((s) => k.L[s] / M[s])) / sum(k.w);
-    if (a.w[t] > 0 && x.w[t] > 0) pairs.push([dev(a), dev(x), Math.sqrt(a.w[t] * x.w[t])]);
-  }));
-  const s = (f) => sum(pairs.map(([a, b, w]) => w * f(a, b)));
-  console.log(`correlation of the A and X cells' deviations within a county and year (weighted): ${(s((a, b) => a * b) / Math.sqrt(s((a) => a * a) * s((a, b) => b * b))).toFixed(2)}`);
+  P(`noise variance, county totals (z+county) / cells (z+cell), relative arm: ${over((f) => f.u.sigma2 / f.cell.sigma2)}`);
+  const dev = (k, t) => k.L[t] / k.w[t] / M[t] - sum(years.map((s) => k.L[s] / M[s])) / sum(k.w);
+  const pairs = years.flatMap((t) => inC.map((is) => [0, 2].map((g) => K[is.find((i) => K[i].g === g)])).filter(([a, x]) => a.w[t] > 0 && x.w[t] > 0).map(([a, x]) => [dev(a, t), dev(x, t), Math.sqrt(a.w[t] * x.w[t])]));
+  const s2 = (f) => sum(pairs.map(([a, b, w]) => w * f(a, b)));
+  P(`correlation of the A and X cells' deviations within a county and year (weighted): ${(s2((a, b) => a * b) / Math.sqrt(s2((a) => a * a) * s2((a, b) => b * b))).toFixed(2)}`);
 }
+L.study({ S: 'S216', seed: 'none' }, report);

@@ -7,13 +7,16 @@ source, the commit whose copy of the repo gives the saved output, and what a rer
   python3 scripts/studies.py --check                 every script and saved output has a row (CI)
   python3 scripts/studies.py show blup-price         one row in words, with the short reference
   python3 scripts/studies.py rerun blup-price        rerun on the recorded commit, compare with the saved output
+  python3 scripts/studies.py save my-study.js 400            run a committed script at HEAD, save its output and add its row
+        [--as NAME]  name of the output (default: the script's)
   python3 scripts/studies.py rerun blup-price --at HEAD      the same script and arguments on another commit
         [--at WORK]  the files as they are now (uncommitted changes included)
         [--limit S]  stop after S seconds (default 600)   [--keep FILE]  write the new output there   [--record]  store the result
 
 A rerun works in a temporary copy (git archive), so it never touches a saved output. Rows are compared character for
-character, except lines that only print the running time ("(12 s)"). `commit` is "verified" when a rerun gave the saved
-output, "inferred" when it is only the commit that last changed the output (renames followed).
+character, except lines that only print the running time ("(12 s)") and the runner's "Reference: ..." line. `commit` is "verified" when a rerun gave the saved
+output, "saved" when `save` made the output on that commit, "inferred" when it is only the commit that last changed the
+output (renames followed), "no saved output" when there is none.
 Statuses: identical / different / timeout (ran out of time: untested, not "fine") / failed / no-output (nothing saved).
 """
 import argparse, difflib, json, os, re, shutil, subprocess, sys, tempfile, time
@@ -22,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RUNS, MANIFEST = ROOT / 'studies/runs', ROOT / 'studies/manifest.json'
 LOCAL_DATA = ['studies/data/lgpif', 'studies/data/rma']  # not in git: downloaded (see the scripts' headers)
-TIMING = re.compile(r'^\s*\(\d+(\.\d+)? s\)\s*$')
+TIMING = re.compile(r'^\s*\(\d+(\.\d+)? s\)\s*$|^Reference: ')  # the reference line names the commit, so it differs by design
 NUM = re.compile(r'[-−+]?\d+(?:\.\d+)?(?:e[-+]?\d+)?')
 
 
@@ -99,11 +102,12 @@ def execute(row, at, limit=600, jobs=None):
         if own and own.exists():
             own.unlink()  # so that a script that writes its own file is seen to have done so
         base = ['node'] if script.suffix == '.js' else ['python3']
+        env = dict(os.environ, STUDY_COMMIT=at if at == 'WORK' else git('rev-parse', '--short=7', at).strip())
         src, text, t0 = script.read_text(encoding='utf8'), '', time.time()
         extra = [f'--jobs={jobs}'] if jobs and script.suffix == '.js' and re.search(r'--jobs|\bL\.args\(|lib\.args\(', src) else []
         for args in row.get('runs') or [[]]:
             left = limit - (time.time() - t0)
-            p = subprocess.Popen([*base, str(script), *args, *extra], cwd=box, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            p = subprocess.Popen([*base, str(script), *args, *extra], cwd=box, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                                  text=True, encoding='utf8', start_new_session=True)
             try:
                 o, e = p.communicate(timeout=max(left, 0.1))
@@ -126,6 +130,32 @@ def execute(row, at, limit=600, jobs=None):
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def save_run(script, args, name, limit):
+    """Run a committed script at HEAD, save what it prints, add its manifest row. Never replaces a saved output."""
+    name = name or Path(script).stem
+    out, src = RUNS / f'{name}.out.txt', RUNS / Path(script).name
+    dirty = git('status', '--porcelain', '--', 'app', 'studies/runs/lib.js', str(src)).strip()
+    if dirty:
+        print(f'commit first (the output must belong to a commit):\n{dirty}')
+        return 1
+    if out.exists():
+        print(f'{out.name} exists: a saved output is the record. Use --as another-name.')
+        return 1
+    row = {'out': None, 'script': src.name, 'runs': [args]}
+    st, detail, secs, text = execute(row, 'HEAD', limit)
+    if st != 'no-output':
+        print(f'{st}: {detail}')
+        return 1
+    ref = re.search(r'^Reference: (S\S+), seed (.*?), engine (\w+)', text, re.M)
+    out.write_text(text, encoding='utf8')
+    rows = [r for r in load() if not (r['out'] is None and r['script'] == src.name)]
+    rows.append({'out': name, **{k: row[k] for k in ('script', 'runs')}, 'S': [ref[1]] if ref else [], 'seed': ref[2] if ref else '',
+                 'commit': git('rev-parse', '--short=7', 'HEAD').strip(), 'basis': 'saved'})
+    save(rows)
+    print(f'saved {out.relative_to(ROOT)} ({secs:.0f} s)' + (f'\n{ref[0]}' if ref else '; no reference line: S-number and seed are missing in the manifest'))
+    return 0
+
+
 def check():
     rows, bad = load(), []
     outs, scripts = [r['out'] for r in rows if r['out']], {r['script'] for r in rows}
@@ -145,19 +175,23 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', nargs='?', choices=['show', 'rerun'])
+    ap.add_argument('cmd', nargs='?', choices=['show', 'rerun', 'save'])
     ap.add_argument('id', nargs='?')
+    ap.add_argument('args', nargs='*')
+    ap.add_argument('--as', dest='name')
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--at')
     ap.add_argument('--limit', type=float, default=600)
     ap.add_argument('--keep')
     ap.add_argument('--record', action='store_true')
-    o = ap.parse_args()
+    o = ap.parse_intermixed_args()
     if o.check:
         return check()
     if not o.cmd or not o.id:
         ap.print_help()
         return 2
+    if o.cmd == 'save':
+        return save_run(o.id, o.args, o.name, o.limit)
     rows = load()
     want = re.sub(r'(\.out\.txt|\.js|\.py)$', '', Path(o.id).name)
     hit = [r for r in rows if key(r) == want or key(r) == Path(o.id).name] or [r for r in rows if want in r.get('S', [])] \
@@ -181,7 +215,7 @@ def main():
             Path(o.keep).write_text(text, encoding='utf8')
         if o.record and at != 'WORK':
             sha = git('rev-parse', '--short=7', at).strip()
-            if at == r['commit'] and st == 'identical':
+            if sha == r['commit'] and st == 'identical':
                 r['basis'] = 'verified'
             else:
                 r['today'] = {'commit': sha, 'result': st, **({'detail': detail} if detail else {}), 'secs': round(secs)}

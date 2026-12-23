@@ -1771,7 +1771,7 @@
     const Sig = S.map((row, i) => row.map((x, j) => (i === j ? s2[i] / wt[i] : rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
     const tt = thesisTau(m, wt, Sig);
     // τ̂² (default: one-step MINQUE, studies/LOG.md S167, Finding 111; no hand-set prior):
-    // opts.tau = 'thesis': eq. (39)'s moment estimator instead (thesisTau);
+    // opts.tau = 'minque' names the default; opts.tau = 'thesis': eq. (39)'s moment estimator instead (thesisTau);
     // opts.tau = 'fh' (literature §10o, studies/LOG.md S100): the precision-weighted moment equation;
     // opts.tau = a number: that τ² (a control for studies, reads the truth).
     // The MINQUE step starts at eq. (39)'s own τ̂² truncated at 0 and takes Σ̂ as given.
@@ -2214,6 +2214,20 @@
     pool: { name: 'One tariff for all (z = 0)', short: 'pool', fit: fitPool, ready: true, balanced: true },
     grp: { name: 'BLUP with group levels, groups or none chosen on held-out years', short: 'BLUP groups', fit: (data) => fitGroups(data), ready: true },
   };
+
+  /**
+   * Fits by a fixed name, for studies: a name always means the same estimator. When a default changes, the new one gets
+   * the next number and the old entry stays, so an old call keeps its numbers (guard: studies/runs/reference.js in CI).
+   * Regions without an observed year: onObserved. The page uses MODELS, whose `vc` and `blup` are the highest numbers here.
+   *   corrBS/1, BLUP/1  Wⱼ from the yearly terms, τ̂² by eq. (39): fitVC's default until 2026-11-29 (S92)
+   *   corrBS/2, BLUP/2  Wⱼ from the volumes, τ̂² by eq. (39): until 2026-12-13 (S167)
+   *   corrBS/3, BLUP/3  Wⱼ from the volumes, τ̂² by one-step MINQUE
+   *   thesis/1          the thesis's full K̂ with its damping (fitCorr)
+   */
+  const FIT_OPTS = { 1: { vcW: 'own', tau: 'thesis' }, 2: { vcW: 'kappa', tau: 'thesis' }, 3: { vcW: 'kappa', tau: 'minque' } };
+  const FITS = { 'own/1': fitOwn, 'pool/1': fitPool, 'BS/1': fitBS, 'thesis/1': (d) => fitCorr(d) };
+  for (const v in FIT_OPTS) { FITS[`corrBS/${v}`] = (d) => fitVC(d, FIT_OPTS[v]); FITS[`BLUP/${v}`] = (d) => fitBLUP(d, FIT_OPTS[v]); }
+  for (const id in FITS) { const f = FITS[id]; FITS[id] = (d) => onObserved(d, f); }
 
   /**
    * Notation for the recipes. `match` decides whether a recipe needs the entry (it is listed
@@ -3153,7 +3167,7 @@
 
   return {
     isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, bsSE, noiseShape, noiseCumulants,
-    DEFAULTS, MODELS, F, NOTATION, RECIPES, stepMeta, recipeNotation, recipeText,
+    DEFAULTS, MODELS, FITS, F, NOTATION, RECIPES, stepMeta, recipeNotation, recipeText,
     rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,

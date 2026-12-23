@@ -1,5 +1,7 @@
 // S195: the shared-term price (Core.isGreatest_predMse_sub_blup_add_sandwich, Finding 91 (vii)) at its other instances; notes/shared-term-price.md.
-// Run: node studies/runs/shared-term-price.js (output shared-term-price.out.txt). Exploration; second moments are given numbers, no distribution.
+// Run: node studies/runs/shared-term-price.js (prints; the saved shared-term-price.out.txt is from the first version).
+// 2026-12-23: the random numbers of Parts A and C come from the engine. The first version's own generator overflowed double precision and
+// cycled after 10,466 numbers (S163's log entry); it only drew inputs for identity checks. New output: shared-term-price.rng2.out.txt. Exploration; second moments are given numbers, no distribution.
 // Part A (random matrices, every world checked to 1e-9): two extensions of the Lean identity, derived in the note:
 //   (A1) any design X (not only X = AB): price = max over alpha of 2 alpha'G a* - alpha'(G + (A'PA)^{-1}) alpha, P = K^{-1} - K^{-1}X(X'K^{-1}X)^{-1}X'K^{-1},
 //        when [A X] has full column rank (augment A by X, G by 0, and apply the Lean form);
@@ -12,7 +14,7 @@
 const E = require('../../app/engine.js');
 const fs = require('fs'), path = require('path');
 const sum = (x) => x.reduce((a, b) => a + b, 0);
-const out = []; const P = (s = '') => { out.push(s); console.log(s); };
+const P = (s = '') => console.log(s);
 const rowsAll = fs.readFileSync(path.join(__dirname, '../data/cas-wkcomp-lags.csv'), 'utf8').split('\n')
   .filter((l) => l && !l.startsWith('#') && !l.startsWith('GR')).map((l) => l.split(',').map(Number));
 const cos = [...new Set(rowsAll.map((r) => r[0]))], cidx = new Map(cos.map((g, j) => [g, j])), JJ = cos.length, TT = 10, T0 = 1988, FLOOR = 0.1;
@@ -78,7 +80,7 @@ const T_ = (A) => A[0].map((_, j) => A.map((r) => r[j]));
 const mm = (A, B) => A.map((r) => B[0].map((_, j) => r.reduce((s, x, k) => s + x * B[k][j], 0)));
 const add = (A, B) => A.map((r, i) => r.map((x, j) => x + B[i][j]));
 const sub = (a, b) => a.map((x, i) => x - b[i]);
-let seed = 20261221; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648 - 0.5; };
+const U01 = E.rng(20261221), rnd = () => U01() - 0.5;
 const randM = (r, c) => Array.from({ length: r }, () => Array.from({ length: c }, rnd));
 function gblup(K, X, l, x0) { // universal kriging weights
   const Ki = inv(K), KiX = mm(Ki, X), Kil = mv(Ki, l), S = inv(mm(T_(X), KiX)), r = sub(x0, mv(T_(X), Kil));
@@ -212,4 +214,3 @@ for (const [name, wf] of [['balanced, w = 1', () => 1], ['unbalanced, w in (0.2,
   P(`${name}: row targets price/MSE max ${Math.max(...rowP.map(([a, , c]) => a / c)).toExponential(2)} (formula gap ${gapR.toExponential(1)}); ` +
     `cell targets price/MSE min/max ${Math.min(...cellP.map(([a, , c]) => a / c)).toFixed(3)} / ${Math.max(...cellP.map(([a, , c]) => a / c)).toFixed(3)} (formula rel. gap ${gapC.toExponential(1)})`);
 }
-fs.writeFileSync(path.join(__dirname, 'shared-term-price.out.txt'), out.join('\n') + '\n');
