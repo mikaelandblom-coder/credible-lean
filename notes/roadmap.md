@@ -114,6 +114,34 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
 One theorem for every model: wrong or estimated second moments against the tariff or the average. Would take in 2g (c) and (d)
 in part. Factor two and the stated error are in Lean (Finding 133), and the factor fitted on the same portfolio (Finding 135). Open points and steps: [`goal-safety.md`](goal-safety.md).
 
+### 2i. Rankings that moved with a default: settle them by general statements (owner, 2026-12-23)
+Rerunning every study on today's engine (`studies/PLAN-engine.md` §5) changed these simulated conclusions, because two defaults of the fit had
+changed. A ranking in simulated worlds can always do that; a statement for every world cannot. Per thread: what is proved, and the statement that would end it.
+"Unverified idea" is a suggestion, not a claim.
+
+1. **A common year effect in raw data (S144; most useful in practice).** *By hand, checked numerically on 3,000 random tables to 12 digits
+   (`const_shock_identity.js`):* adding `c·11ᵀ` to the noise table changes neither `b`, `z`, the BLUP weights nor the `τ̂²` of eq. (39) or
+   one-step MINQUE, and every rule whose weights sum to 1 loses exactly the same `c`. In Lean so far, with `X` the column of ones: the BLUP and GLS weights and the `+ c` (`Core.blup_add_of_mem_range`,
+   `Core.predMse_blup_add_of_mem_range`; Finding 124); not yet `z` and the two `τ̂²`.
+   So an effect that hits every region equally cannot cause S144's breakdown through the weights when the table is right; the fit's one-ρ table `ρσ̂σ̂ᵀ`, which
+   loads the effect by `σ̂ⱼ`, is the suspect (S144's own reading). *Open:* (a) `z` and the `τ̂²` in Lean; (b) a fit whose variances and `ρ̂` are
+   computed from year-centred data does not see the effect at all: true for which estimators, and at what cost without an effect (Finding 64: centring forces the mean residual correlation to `−1/(J − 1)`)?
+   (c) for the one-ρ fit on raw data: does its excess grow without bound in the size of the effect? (d) an effect proportional to the level (S144 finds that this loading does not repair the fit).
+2. **Shrinking the noise variances (S50, S57, S58, S72, S228, S229).** Proved: the volume-based credibility of a variance is at most `(T − 1)/(T + 1)`
+   (Finding 51). *Open:* when does shrinking beat the region's own variance, as a condition on the spread of the variances and `T`? *Unverified idea:* the rule is
+   best linear for squared error in `σⱼ²`, which the large variances dominate, while the weights depend on `1/σⱼ²`, where the small ones matter; shrinking on the scale the price uses
+   may remove S229's loss. A price for shrunken variances (S228) is the same question at first order.
+3. **BLUP or blend (S72, S50).** Proved: the extra price has no sign in general (Finding 45), so no ranking of the two holds everywhere. *Open:* a condition in terms of `K` and the fit's error that decides it.
+4. **Balance: always, never or by rule (S76, S84).** Proved: the price of balance (handbook res:balanceCost). *Open:* a bound on the regret of any rule that decides
+   from an estimated bias, in terms of that estimate's error.
+5. **Groups or none on held-out years (S77).** Finding 125 bounds the cost of any choice on held-out data by the noise in the directions where the rules
+   differ, for rules fixed before the scored years. *Open:* rules refitted for each held-out year, which is what the app does.
+6. **The Fay–Herriot `τ̂²` (S100).** *Open:* the sign of its bias with estimated variances (`E Q(τ²) ≥ J − 1`, Jensen; the entry's candidate).
+7. **Small companies and small classes (S86, S126).** Each is one data set, so no ranking follows. Finding 135 gives the exact condition for a fitted factor to be
+   safe. *Open:* the same per size of company; nothing more is to be had from these data.
+
+Order: 1, then 2; both are met in ordinary pricing data. 3 to 7 wait.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
