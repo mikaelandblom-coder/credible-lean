@@ -1,0 +1,163 @@
+PRIMARY: each year on level within the group fitted
+
+WC121  units 121, years 7, k_hat 6.656e+07 (volume of a median unit 2.164e+08; z median 0.765, range 0.007-0.998)
+  (e) jackknife SE(q)/q 1.239, squared 1.535; bootstrap 95 % for k_hat/k_full [0.344, 2.329], high/low 6.77
+  n 10: k_S/k_C in [1/2,2]  32.0 %, in [2/3,3/2]  18.4 %, above 2  10.5 %, below 1/2  57.4 %, k_S infinite  0.5 %, k_C infinite  0.0 %; quartiles 0.23 0.41 0.84
+        (d) share of the gain lost: against the average 15.2 %, against own experience 4.0 %; mean (k_C/k_S - 1)^2 13.356
+  n 20: k_S/k_C in [1/2,2]  31.4 %, in [2/3,3/2]  16.2 %, above 2  16.6 %, below 1/2  52.0 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.30 0.47 0.91
+        (d) share of the gain lost: against the average 11.6 %, against own experience 3.1 %; mean (k_C/k_S - 1)^2 6.163
+        (f) jackknife squared 5.593 (median 2.247) against actual 7.059 (median 1.495), 400 draws
+  n 40: k_S/k_C in [1/2,2]  18.4 %, in [2/3,3/2]   6.6 %, above 2  31.4 %, below 1/2  50.1 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.31 0.50 3.14
+        (d) share of the gain lost: against the average 11.9 %, against own experience 3.1 %; mean (k_C/k_S - 1)^2 4.393
+        (f) jackknife squared 1.916 (median 1.163) against actual 4.007 (median 0.899), 400 draws
+  (g) held out, years 1-4 to 5-7: average 1.0885, own 0.20341, k_hat 0.19344, best grid k 0.19016 at 0.459 k_hat; beats both for k in [0.000977, 1.83] k_hat (88 of 161 grid points)
+
+CASwc  units 59, years 10, k_hat 6.896e+04 (volume of a median unit 1.064e+05; z median 0.607, range 0.031-0.977)
+  (e) jackknife SE(q)/q 0.825, squared 0.680; bootstrap 95 % for k_hat/k_full [0.311, 3.825], high/low 12.32
+  n 10: k_S/k_C in [1/2,2]  29.4 %, in [2/3,3/2]  16.7 %, above 2  24.5 %, below 1/2  46.1 %, k_S infinite  1.5 %, k_C infinite  0.0 %; quartiles 0.23 0.59 1.94
+        (d) share of the gain lost: against the average 42.2 %, against own experience 8.5 %; mean (k_C/k_S - 1)^2 34.583
+  n 20: k_S/k_C in [1/2,2]  35.9 %, in [2/3,3/2]  20.3 %, above 2  31.3 %, below 1/2  32.8 %, k_S infinite  0.1 %, k_C infinite  0.0 %; quartiles 0.34 0.93 2.60
+        (d) share of the gain lost: against the average 31.9 %, against own experience 5.9 %; mean (k_C/k_S - 1)^2 19.907
+        (f) jackknife squared 13.935 (median 2.294) against actual 18.129 (median 0.571), 400 draws
+  n 40: not run, needs 80 units
+  (g) held out, years 1-5 to 6-10: average 0.026139, own 0.026734, k_hat 0.022886, best grid k 0.020606 at 8 k_hat; beats both for k in [0.0405, 1.02e+03] k_hat (118 of 161 grid points)
+
+CASca  units 82, years 10, k_hat 1.528e+04 (volume of a median unit 2.656e+04; z median 0.635, range 0.086-0.996)
+  (e) jackknife SE(q)/q 0.361, squared 0.130; bootstrap 95 % for k_hat/k_full [0.553, 1.963], high/low 3.55
+  n 10: k_S/k_C in [1/2,2]  46.2 %, in [2/3,3/2]  28.4 %, above 2  11.5 %, below 1/2  42.4 %, k_S infinite  0.1 %, k_C infinite  0.0 %; quartiles 0.32 0.61 1.14
+        (d) share of the gain lost: against the average 17.5 %, against own experience 10.0 %; mean (k_C/k_S - 1)^2 8.947
+  n 20: k_S/k_C in [1/2,2]  62.3 %, in [2/3,3/2]  39.5 %, above 2  11.3 %, below 1/2  26.5 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.49 0.79 1.33
+        (d) share of the gain lost: against the average 8.2 %, against own experience 4.9 %; mean (k_C/k_S - 1)^2 2.019
+        (f) jackknife squared 1.849 (median 0.853) against actual 1.962 (median 0.245), 400 draws
+  n 40: k_S/k_C in [1/2,2]  69.7 %, in [2/3,3/2]  43.8 %, above 2  14.7 %, below 1/2  15.6 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.63 0.99 1.59
+        (d) share of the gain lost: against the average 5.4 %, against own experience 3.2 %; mean (k_C/k_S - 1)^2 0.774
+        (f) jackknife squared 0.483 (median 0.265) against actual 0.644 (median 0.185), 400 draws
+  (g) held out, years 1-5 to 6-10: average 0.024132, own 0.025064, k_hat 0.020288, best grid k 0.018736 at 8 k_hat; beats both for k in [0.0625, 1.02e+03] k_hat (113 of 161 grid points)
+
+CASol  units 99, years 10, k_hat 5842 (volume of a median unit 1.795e+04; z median 0.754, range 0.195-0.998)
+  (e) jackknife SE(q)/q 1.022, squared 1.045; bootstrap 95 % for k_hat/k_full [0.376, 1.876], high/low 4.99
+  n 10: k_S/k_C in [1/2,2]  47.7 %, in [2/3,3/2]  28.0 %, above 2  14.8 %, below 1/2  37.5 %, k_S infinite  0.7 %, k_C infinite  0.0 %; quartiles 0.35 0.68 1.39
+        (d) share of the gain lost: against the average 10.9 %, against own experience 16.5 %; mean (k_C/k_S - 1)^2 11.406
+  n 20: k_S/k_C in [1/2,2]  58.0 %, in [2/3,3/2]  36.5 %, above 2  13.0 %, below 1/2  29.0 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.45 0.81 1.42
+        (d) share of the gain lost: against the average 6.6 %, against own experience 10.7 %; mean (k_C/k_S - 1)^2 3.942
+        (f) jackknife squared 5.237 (median 1.024) against actual 3.825 (median 0.302), 400 draws
+  n 40: k_S/k_C in [1/2,2]  61.1 %, in [2/3,3/2]  38.6 %, above 2  16.5 %, below 1/2  22.4 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.54 0.98 1.64
+        (d) share of the gain lost: against the average 4.8 %, against own experience 8.4 %; mean (k_C/k_S - 1)^2 1.678
+        (f) jackknife squared 2.509 (median 0.686) against actual 1.526 (median 0.211), 400 draws
+  (g) held out, years 1-5 to 6-10: average 0.16685, own 0.032475, k_hat 0.029398, best grid k 0.029187 at 0.707 k_hat; beats both for k in [0.000977, 2] k_hat (89 of 161 grid points)
+
+MTPLprov  units 104, years 3, k_hat 485 (volume of a median unit 9947; z median 0.954, range 0.256-0.996)
+  (e) jackknife SE(q)/q 0.610, squared 0.372; bootstrap 95 % for k_hat/k_full [0.478, 1.642], high/low 3.44
+  n 10: k_S/k_C in [1/2,2]  48.4 %, in [2/3,3/2]  28.6 %, above 2  11.2 %, below 1/2  40.4 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.36 0.59 1.07
+        (d) share of the gain lost: against the average 0.6 %, against own experience 16.8 %; mean (k_C/k_S - 1)^2 3.722
+  n 20: k_S/k_C in [1/2,2]  49.2 %, in [2/3,3/2]  25.6 %, above 2  16.4 %, below 1/2  34.4 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.44 0.63 1.18
+        (d) share of the gain lost: against the average 0.4 %, against own experience 13.0 %; mean (k_C/k_S - 1)^2 1.564
+        (f) jackknife squared 0.982 (median 0.664) against actual 1.695 (median 0.474), 400 draws
+  n 40: k_S/k_C in [1/2,2]  48.9 %, in [2/3,3/2]  19.4 %, above 2  23.4 %, below 1/2  27.7 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.48 0.73 1.93
+        (d) share of the gain lost: against the average 0.4 %, against own experience 12.5 %; mean (k_C/k_S - 1)^2 1.112
+        (f) jackknife squared 0.470 (median 0.357) against actual 1.096 (median 0.394), 400 draws
+  (g) held out, years 1-2 to 3-3: average 0.05883, own 0.0074509, k_hat 0.0077188, best grid k 0.007451 at 0.000977 k_hat; beats both for k in no grid point
+
+PG15  units 471, years 2, k_hat 25.71 (volume of a median unit 158.2; z median 0.860, range 0.761-0.938)
+  (e) jackknife SE(q)/q 0.167, squared 0.028; bootstrap 95 % for k_hat/k_full [0.728, 1.420], high/low 1.95
+  n 10: k_S/k_C in [1/2,2]  41.0 %, in [2/3,3/2]  24.1 %, above 2  38.9 %, below 1/2  20.1 %, k_S infinite  4.1 %, k_C infinite  0.0 %; quartiles 0.61 1.42 3.56
+        (d) share of the gain lost: against the average 10.7 %, against own experience 402.4 %; mean (k_C/k_S - 1)^2 4.243
+  n 20: k_S/k_C in [1/2,2]  52.9 %, in [2/3,3/2]  33.7 %, above 2  31.2 %, below 1/2  15.9 %, k_S infinite  0.3 %, k_C infinite  0.0 %; quartiles 0.67 1.23 2.34
+        (d) share of the gain lost: against the average 3.9 %, against own experience 146.4 %; mean (k_C/k_S - 1)^2 1.202
+        (f) jackknife squared 1.658 (median 0.301) against actual 1.176 (median 0.277), 400 draws
+  n 40: k_S/k_C in [1/2,2]  69.5 %, in [2/3,3/2]  44.4 %, above 2  18.6 %, below 1/2  11.8 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.68 1.06 1.71
+        (d) share of the gain lost: against the average 1.4 %, against own experience 53.3 %; mean (k_C/k_S - 1)^2 0.533
+        (f) jackknife squared 0.503 (median 0.218) against actual 0.476 (median 0.168), 400 draws
+  (g) held out, years 1-1 to 2-2: average 0.24832, own 0.10441, k_hat 0.091678, best grid k 0.091374 at 1.3 k_hat; beats both for k in [0.000977, 3.36] k_hat (95 of 161 grid points)
+
+NFIPcty  units 67, years 16, k_hat 9.646e+05 (volume of a median unit 6.213e+04; z median 0.061, range 0.000-0.857)
+  (e) jackknife SE(q)/q 1.154, squared 1.332; bootstrap 95 % for k_hat/k_full [0.250, 5.862], high/low 23.41
+  n 10: k_S/k_C in [1/2,2]  18.4 %, in [2/3,3/2]  10.0 %, above 2   7.1 %, below 1/2  74.5 %, k_S infinite  1.5 %, k_C infinite  0.0 %; quartiles 0.07 0.18 0.51
+        (d) share of the gain lost: against the average 668.0 %, against own experience 0.6 %; mean (k_C/k_S - 1)^2 509.567
+  n 20: k_S/k_C in [1/2,2]  31.9 %, in [2/3,3/2]  17.9 %, above 2  14.2 %, below 1/2  53.9 %, k_S infinite  0.2 %, k_C infinite  0.0 %; quartiles 0.17 0.43 1.06
+        (d) share of the gain lost: against the average 248.5 %, against own experience 0.2 %; mean (k_C/k_S - 1)^2 142.989
+        (f) jackknife squared 155.930 (median 10.586) against actual 91.243 (median 1.725), 400 draws
+  n 40: not run, needs 80 units
+  (g) held out, years 1-8 to 9-16: average 4.9595, own 5.6246, k_hat 4.7997, best grid k 4.767 at 0.42 k_hat; beats both for k in [0.0743, 1.02e+03] k_hat (111 of 161 grid points)
+
+
+SECONDARY: raw ratios
+
+WC121  units 121, years 7, k_hat 9.656e+07 (volume of a median unit 2.164e+08; z median 0.691, range 0.005-0.997)
+  (e) jackknife SE(q)/q 1.797, squared 3.231; bootstrap 95 % for k_hat/k_full [0.281, 3.113], high/low 11.06
+  n 10: k_S/k_C in [1/2,2]  28.2 %, in [2/3,3/2]  16.0 %, above 2   9.4 %, below 1/2  62.4 %, k_S infinite  4.2 %, k_C infinite  0.0 %; quartiles 0.21 0.37 0.71
+        (d) share of the gain lost: against the average 25.4 %, against own experience 4.1 %; mean (k_C/k_S - 1)^2 14.590
+  n 20: k_S/k_C in [1/2,2]  20.6 %, in [2/3,3/2]   9.4 %, above 2  16.7 %, below 1/2  62.6 %, k_S infinite  1.6 %, k_C infinite  0.0 %; quartiles 0.24 0.38 0.70
+        (d) share of the gain lost: against the average 24.4 %, against own experience 4.1 %; mean (k_C/k_S - 1)^2 9.897
+        (f) jackknife squared 6.469 (median 2.989) against actual 11.379 (median 2.931), 400 draws
+  n 40: k_S/k_C in [1/2,2]   6.3 %, in [2/3,3/2]   1.9 %, above 2  33.4 %, below 1/2  60.3 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.23 0.36 5.66
+        (d) share of the gain lost: against the average 24.0 %, against own experience 3.8 %; mean (k_C/k_S - 1)^2 8.440
+        (f) jackknife squared 3.146 (median 1.701) against actual 8.346 (median 2.483), 400 draws
+  (g) held out, years 1-4 to 5-7: average 9.2204e-05, own 2.0759e-05, k_hat 2.088e-05, best grid k 2.0044e-05 at 0.229 k_hat; beats both for k in [0.000977, 0.917] k_hat (80 of 161 grid points)
+
+CASwc  units 59, years 10, k_hat 1.269e+05 (volume of a median unit 1.064e+05; z median 0.456, range 0.017-0.958)
+  (e) jackknife SE(q)/q 0.526, squared 0.277; bootstrap 95 % for k_hat/k_full [0.475, 3.333], high/low 7.02
+  n 10: k_S/k_C in [1/2,2]  39.9 %, in [2/3,3/2]  24.3 %, above 2  33.6 %, below 1/2  26.6 %, k_S infinite  4.3 %, k_C infinite  0.0 %; quartiles 0.47 1.06 3.03
+        (d) share of the gain lost: against the average 34.5 %, against own experience 2.9 %; mean (k_C/k_S - 1)^2 6.755
+  n 20: k_S/k_C in [1/2,2]  48.5 %, in [2/3,3/2]  29.9 %, above 2  28.1 %, below 1/2  23.4 %, k_S infinite  0.2 %, k_C infinite  0.0 %; quartiles 0.53 1.01 2.23
+        (d) share of the gain lost: against the average 20.0 %, against own experience 1.6 %; mean (k_C/k_S - 1)^2 2.737
+        (f) jackknife squared 3.697 (median 1.067) against actual 2.392 (median 0.308), 400 draws
+  n 40: not run, needs 80 units
+  (g) held out, years 1-5 to 6-10: average 0.051578, own 0.050554, k_hat 0.048369, best grid k 0.047832 at 3.67 k_hat; beats both for k in [0.000977, 69.8] k_hat (130 of 161 grid points)
+
+CASca  units 82, years 10, k_hat 1.585e+04 (volume of a median unit 2.656e+04; z median 0.626, range 0.083-0.996)
+  (e) jackknife SE(q)/q 0.342, squared 0.117; bootstrap 95 % for k_hat/k_full [0.548, 2.005], high/low 3.66
+  n 10: k_S/k_C in [1/2,2]  48.9 %, in [2/3,3/2]  30.6 %, above 2  20.0 %, below 1/2  31.1 %, k_S infinite  0.4 %, k_C infinite  0.0 %; quartiles 0.43 0.83 1.67
+        (d) share of the gain lost: against the average 14.7 %, against own experience 8.2 %; mean (k_C/k_S - 1)^2 5.622
+  n 20: k_S/k_C in [1/2,2]  63.8 %, in [2/3,3/2]  41.1 %, above 2  13.9 %, below 1/2  22.2 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.53 0.88 1.44
+        (d) share of the gain lost: against the average 8.1 %, against own experience 4.3 %; mean (k_C/k_S - 1)^2 1.671
+        (f) jackknife squared 1.842 (median 0.737) against actual 1.590 (median 0.239), 400 draws
+  n 40: k_S/k_C in [1/2,2]  71.5 %, in [2/3,3/2]  45.5 %, above 2  14.2 %, below 1/2  14.2 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.64 1.02 1.57
+        (d) share of the gain lost: against the average 5.4 %, against own experience 3.0 %; mean (k_C/k_S - 1)^2 0.750
+        (f) jackknife squared 0.544 (median 0.263) against actual 0.722 (median 0.188), 400 draws
+  (g) held out, years 1-5 to 6-10: average 0.011532, own 0.012028, k_hat 0.0097859, best grid k 0.0090925 at 7.34 k_hat; beats both for k in [0.0682, 1.02e+03] k_hat (112 of 161 grid points)
+
+CASol  units 99, years 10, k_hat 6908 (volume of a median unit 1.795e+04; z median 0.722, range 0.170-0.997)
+  (e) jackknife SE(q)/q 1.129, squared 1.274; bootstrap 95 % for k_hat/k_full [0.365, 1.964], high/low 5.38
+  n 10: k_S/k_C in [1/2,2]  49.5 %, in [2/3,3/2]  27.5 %, above 2  25.4 %, below 1/2  25.1 %, k_S infinite  2.1 %, k_C infinite  0.0 %; quartiles 0.50 0.94 2.03
+        (d) share of the gain lost: against the average 12.0 %, against own experience 14.6 %; mean (k_C/k_S - 1)^2 3.915
+  n 20: k_S/k_C in [1/2,2]  56.2 %, in [2/3,3/2]  32.9 %, above 2  20.6 %, below 1/2  23.2 %, k_S infinite  0.1 %, k_C infinite  0.0 %; quartiles 0.52 0.95 1.77
+        (d) share of the gain lost: against the average 6.7 %, against own experience 8.3 %; mean (k_C/k_S - 1)^2 2.086
+        (f) jackknife squared 3.496 (median 0.813) against actual 2.779 (median 0.329), 400 draws
+  n 40: k_S/k_C in [1/2,2]  55.2 %, in [2/3,3/2]  31.9 %, above 2  20.8 %, below 1/2  24.0 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.51 0.98 1.79
+        (d) share of the gain lost: against the average 5.7 %, against own experience 7.2 %; mean (k_C/k_S - 1)^2 1.310
+        (f) jackknife squared 1.765 (median 0.745) against actual 1.427 (median 0.289), 400 draws
+  (g) held out, years 1-5 to 6-10: average 0.093731, own 0.015778, k_hat 0.015952, best grid k 0.014915 at 0.354 k_hat; beats both for k in [0.000977, 0.917] k_hat (80 of 161 grid points)
+
+MTPLprov  units 104, years 3, k_hat 798.5 (volume of a median unit 9947; z median 0.926, range 0.173-0.993)
+  (e) jackknife SE(q)/q 0.556, squared 0.310; bootstrap 95 % for k_hat/k_full [0.496, 1.752], high/low 3.53
+  n 10: k_S/k_C in [1/2,2]  49.4 %, in [2/3,3/2]  30.5 %, above 2  15.2 %, below 1/2  35.5 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.40 0.67 1.23
+        (d) share of the gain lost: against the average 1.2 %, against own experience 16.9 %; mean (k_C/k_S - 1)^2 2.684
+  n 20: k_S/k_C in [1/2,2]  51.1 %, in [2/3,3/2]  29.3 %, above 2  19.0 %, below 1/2  29.8 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.47 0.68 1.23
+        (d) share of the gain lost: against the average 0.9 %, against own experience 12.3 %; mean (k_C/k_S - 1)^2 1.328
+        (f) jackknife squared 0.943 (median 0.622) against actual 1.321 (median 0.469), 400 draws
+  n 40: k_S/k_C in [1/2,2]  51.1 %, in [2/3,3/2]  20.9 %, above 2  25.1 %, below 1/2  23.8 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.51 0.76 2.00
+        (d) share of the gain lost: against the average 0.7 %, against own experience 10.9 %; mean (k_C/k_S - 1)^2 0.938
+        (f) jackknife squared 0.442 (median 0.337) against actual 0.874 (median 0.354), 400 draws
+  (g) held out, years 1-2 to 3-3: average 0.0032582, own 0.00068363, k_hat 0.00072711, best grid k 0.00068366 at 0.000977 k_hat; beats both for k in no grid point
+
+PG15  units 471, years 2, k_hat 27.27 (volume of a median unit 158.2; z median 0.853, range 0.750-0.934)
+  (e) jackknife SE(q)/q 0.164, squared 0.027; bootstrap 95 % for k_hat/k_full [0.746, 1.446], high/low 1.94
+  n 10: k_S/k_C in [1/2,2]  37.5 %, in [2/3,3/2]  23.2 %, above 2  44.2 %, below 1/2  18.3 %, k_S infinite  5.5 %, k_C infinite  0.0 %; quartiles 0.68 1.59 4.47
+        (d) share of the gain lost: against the average 13.0 %, against own experience 436.0 %; mean (k_C/k_S - 1)^2 3.666
+  n 20: k_S/k_C in [1/2,2]  52.8 %, in [2/3,3/2]  33.7 %, above 2  32.4 %, below 1/2  14.8 %, k_S infinite  0.4 %, k_C infinite  0.0 %; quartiles 0.68 1.24 2.49
+        (d) share of the gain lost: against the average 4.9 %, against own experience 162.6 %; mean (k_C/k_S - 1)^2 1.010
+        (f) jackknife squared 1.314 (median 0.246) against actual 0.993 (median 0.302), 400 draws
+  n 40: k_S/k_C in [1/2,2]  70.4 %, in [2/3,3/2]  46.7 %, above 2  19.7 %, below 1/2  10.0 %, k_S infinite  0.0 %, k_C infinite  0.0 %; quartiles 0.72 1.09 1.77
+        (d) share of the gain lost: against the average 1.6 %, against own experience 53.0 %; mean (k_C/k_S - 1)^2 0.453
+        (f) jackknife squared 0.449 (median 0.209) against actual 0.416 (median 0.171), 400 draws
+  (g) held out, years 1-1 to 2-2: average 0.012749, own 0.0051919, k_hat 0.0048655, best grid k 0.0048566 at 0.841 k_hat; beats both for k in [0.000977, 2] k_hat (89 of 161 grid points)
+
+NFIPcty  units 67, years 16, k_hat inf (volume of a median unit 6.213e+04; z median 0.000, range 0.000-0.000)
+  (e) jackknife SE(q)/q inf, squared inf; bootstrap 95 % for k_hat/k_full [0.000, inf], high/low inf
+  n 10: k_S/k_C in [1/2,2]   0.0 %, in [2/3,3/2]   0.0 %, above 2   0.4 %, below 1/2   0.0 %, k_S infinite 70.5 %, k_C infinite 99.7 %; quartiles 0.00 inf inf
+        (d) share of the gain lost: against the average 100.0 %, against own experience 0.0 %; mean (k_C/k_S - 1)^2 1.000
+  n 20: k_S/k_C in [1/2,2]   0.0 %, in [2/3,3/2]   0.0 %, above 2   2.7 %, below 1/2   0.0 %, k_S infinite 81.8 %, k_C infinite 97.3 %; quartiles inf inf inf
+        (d) share of the gain lost: against the average 100.0 %, against own experience 0.0 %; mean (k_C/k_S - 1)^2 1.000
+        (f) jackknife squared 3323.348 (median 136.532) against actual 1.000 (median 1.000), 11 draws
+  n 40: not run, needs 80 units
