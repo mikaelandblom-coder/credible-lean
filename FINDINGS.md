@@ -1901,7 +1901,7 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    0-0.7: biased low (the clip `|γ̂| ≤ τ̂β̂` and `κ̄̂₃ ≥ 0` pull it down) and wide. More volume does not fix it: it is `γ`, a covariance of two small things (`τ²` and `β²` against the
    volume noise), that is estimated, and the per-cohort product `(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)` has relative noise of order one. Where `γ = 0` (the engine's Regions world, the Development world,
    which has no cohort-level heterogeneity) `γ̂ ≤ 0` in 48-86%: the fit sees nothing and says nothing. **For practice:** the joint blend with an estimated `γ` is not an app option at these
-   `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%) comes from the scalar κ form and own variances, which need no `γ`. (Corrected 2026-12-23: S126's part held with eq. (39)'s `τ̂²`; with the default since S167 it is gone in that data, +1.4 ± 3.3%. No `γ` is involved either way.) If someone needs the joint blend, fix `ρ` by
+   `J`; the per-company variance gain on small cohorts (S86, S126, −7 ± 2%; S86's 9% is 3% with today's variance step) comes from the scalar κ form and own variances, which need no `γ`. (Corrected 2026-12-23: S126's part held with eq. (39)'s `τ̂²`; with the default since S167 it is gone in that data, +1.4 ± 3.3%. No `γ` is involved either way.) If someone needs the joint blend, fix `ρ` by
    a prior or use the scalar fallback (S114). **Not tried:** a log or power-`p` joint blend, `J > 50`, a shrunk `ρ̂`. Blueprint remark under Finding 70 (`20-cumulants.tex`).
 
 83. **Fit each cover × layer slice of a triangle alone, per cover or jointly: the chain ladder as a Bühlmann–Straub mean, a

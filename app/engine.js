@@ -1902,7 +1902,7 @@
       bNeg: `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
         (expected.bNeg ? '; the best weights for the true K have negative entries too' : ''),
       offBalance: `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
-        (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about a third more error' : ''),
+        (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about 40% more error' : ''),
     };
     const warnings = [], notes = [];
     for (const k in flags) if (flags[k]) {

@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- Workers' compensation, corrected: the small classes gain 3% from their own variances, not 9%, and the fitted correlation is 0.07, not 0.17, with today's variance step (still within chance).
 - "Common mistakes": the variance step's cost where the variances truly differ by a factor 256, as in the thesis's own example (study S229).
 - §5, corrected: choosing between a variance per cohort and a pooled one by "gain against price" no longer beats correlated Bühlmann–Straub, whose variance step already shrinks (3.4 points worse on average; study S228). It was 1.2 points better with the variance step of the time.
 - §3 and "Common mistakes", corrected: what the full correlation table loses without correlation comes with a separate variance per cohort, not with the estimated correlations (study S6).

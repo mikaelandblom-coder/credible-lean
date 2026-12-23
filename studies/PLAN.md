@@ -307,7 +307,7 @@ One chat per step; none needs Lean except step 5.
   tie (≈150). Tests: σⱼ and true `K` equal the studies'; draws have Var σⱼ²/w and corr ρ; corrBS
   beats BS and corr, and the jackknife ratio is in (0.75, 0.95), in one fixed-seed spread world.
   Expected flags (2026-11-15, `studies/runs/vc-balance.js`, findings S27–S29): the floor (true K) has
-  negative b and is off exposure balance too; forcing balance costs up to about a third more error, so no
+  negative b and is off exposure balance too; forcing balance costs up to about 40% more error, so no
   balance switch (the floor's costs are exact: `studies/runs/exact-balance.js`, pinned by a test).
   corrBS returns `notes` (shown as ℹ, not ⚠) for negative b, z > 1 and off-balance
   when ρ̂ > 0 (off-balance also when β² > 0); `simulate` reports their share as `expected`. Tests:

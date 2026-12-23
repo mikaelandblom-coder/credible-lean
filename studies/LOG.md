@@ -241,7 +241,7 @@ continue the numbering here; the full text and its trust label are below.
 | S89 | `runs/vc-kappa.js` | Variance blend with the exact noise of σ̂ⱼ² under a compound-Poisson cell, Aⱼσ⁴ + Cⱼκ (κ the fourth cumulant per unit volume, Cⱼ ∝ 1/volume): with the true κ̄ it is at or below BS (oracle 93–106); κ̄ estimated from the classes' squared deviations is 0 in 36–86% of draws and on workers' comp, so the volume term rarely acts. Own-data Wⱼ (the default) is 1.3–3.3× BS's error in claim worlds |
 | S88 | `runs/vc-few-years.js`, `runs/variance-credibility.js` | The variance blend's own-data Wⱼ is exactly 0 at T = 2 (equal volumes) and small whenever σ̂ⱼ² is small by chance, so ζⱼ ≈ 1; a model Wⱼ = σ̂⁴·2/(T − 1), the same for all, is better in 27 of 45 worlds (mean 116 vs 121, worst +6, best −82), and slightly on workers' comp |
 | S87 | `runs/workerscomp-varW.js` | Why the variance blend (S17) does not pool the small workers' comp classes: their σⱼ² really differ (relative spread 64 vs noise 0.33, even around a variance function p̂ = 1.09), so ζⱼ ≈ 0.99 for any target; pooled-model Wⱼ or a φμᵖ target: all 43.6 vs 44.9, small classes 47.6 vs 46.3 (mixed) |
-| S86 | `runs/workerscomp.js` | Real data with z across [0, 1] (Klugman's workers' comp, 121 classes × 7 years): held out, corrBS beats BS by 9% on the small classes, all of it from per-class variances (ρ = 0 the same); ρ̂ = 0.17 is year effects (−0.01 detrended); all-zero classes get σ̃ⱼ² = 0, z = 1, rate 0 |
+| S86 | `runs/workerscomp.js` | Real data with z across [0, 1] (Klugman's workers' comp, 121 classes × 7 years): held out, corrBS beats BS by 9% on the small classes (3% with today's variance step, rerun 2026-12-23; ρ̂ 0.07), all of it from per-class variances (ρ = 0 the same); ρ̂ = 0.17 is year effects (−0.01 detrended); all-zero classes get σ̃ⱼ² = 0, z = 1, rate 0 |
 | S85 | `runs/hachemeister.js` | First real data (Hachemeister 1975, 5 states × 12 quarters): BS reproduces actuar exactly; raw ρ̂ = 0.50 is the common inflation trend (0.03 after removing it); what moves the rates is per-state σ̃ⱼ² (state 4: 1443 → 1372); held out, cBS ≈ own, BS a few $ worse (corrected 2026-12-23, today's default: ρ̂ 0.33 raw, 0.03 detrended; state 4 1443 → 1394; held out cBS no better than BS) |
 | S84 | `runs/volume-default.js`, `runs/balance-rule.js --vol` | Volumes that vary by year become the app default: the page's quoted noise checks stay within simulation noise (skew bias ≤ 0.06 points, power ≤ 0.08), S76's rule keeps its regret (auto 0.6 / max 7.9) |
 | S83 | `runs/clip-insample.js` | Clipping corrBS's in-sample ẑ: hurts slightly (≤ 0.1 points) in 7 worlds with every z* in [0, 1] (2026-12-23, today's default: in 1 of 48, by 0.02 points, no more than chance); the app's worlds never reach z* > 1.01, so the large cost (+30%, Finding 36) is unseen there |
@@ -517,8 +517,7 @@ and with three ways to force exposure balance Σⱼ wⱼ*μ̂ⱼᵇ = Σⱼ wⱼ
   *General:* proved: res:balance and res:z1_range.
 - S28. *[exact + numerical]* **Forcing exposure balance is not cheap.** Best of the three (shift ≈ scale < BS-style): with σⱼ
     spread, +6 to +15 points of the floor at ρ = 0.3 and +14 to +32 at ρ = 0.6 (corrBS 112 → 126 at
-    J = 8, T = 10; 116 → 148 at J = 20; numerical), i.e. up to about 30% more error, eating half or
-    more of corrBS's gain over BS. Balancing the floor itself costs as much, and that part is exact
+    J = 8, T = 10; 116 → 148 at J = 20; numerical), i.e. up to about 30% more error, eating half or more of corrBS's gain over BS (today's corrBS: up to a third, see the update after S29). Balancing the floor itself costs as much, and that part is exact
     (`runs/exact-balance.js`, no simulation): at ρ = 0.6 with σⱼ spread 100 → 121–141 by a shift and
     124–149 BS-style (the simulation gave 122–146 and 125–152); the best balanced blend (FINDINGS
     15) 147–196 over all worlds.
@@ -532,8 +531,7 @@ and with three ways to force exposure balance Σⱼ wⱼ*μ̂ⱼᵇ = Σⱼ wⱼ
     Capping ẑ at 1 (thesis eq. (34)) changes the error by less than 0.5 point in every world
     (numerical).
     **Updated 2026-12-23** (S28, S29; rerun on today's engine): z > 1 is now in 0 % of draws at σⱼ spread, ρ = 0.6, J = 8, T = 10 (was ≈ 40 %; still 20 % with equal σⱼ), an effect of
-    the volume-based Wⱼ. A shift costs +7 to +16 points at ρ = 0.3 and +14 to +39 at ρ = 0.6 (up to a third more error; J = 20: 116 → 155), 37–58 % of the
-    gain over BS ("half or more" was loose already: 33–60 % in the saved output). The unstable example 109 → 208 is now 109 → 128. The exact parts are unchanged.
+    the volume-based Wⱼ. With σⱼ spread a shift costs +7 to +16 points at ρ = 0.3 and +14 to +39 at ρ = 0.6 (up to a third more error; J = 20: 116 → 155), 37–58 % of the gain over BS ("half or more" was loose already: 33–60 % in the saved output). The unstable example 109 → 208 is now 109 → 128. The exact parts are unchanged.
   *General:* partly: res:clipZ and Finding 36 (clipping is harmless iff z* ∈ [0, 1], and for a held-out ẑ); an in-sample ẑ is open (S83).
 
 App: corrBS moves these three flags from warnings to notes ("expected under correlation", or
@@ -1342,6 +1340,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (Finding 35) is no longer removed. General target (PLAN Pending "Realistic volumes"): the balance cost for a
     target linear in the cells, then a cross-fitted level for any volumes. The switch stays off by default until the
     page's quoted checks are rerun under it.
+    **Updated 2026-12-23** (rerun on today's engine): the best fit is the same with constant and year-varying volumes in every world, as before; which fit that is changed in 6 of 12
+    (corrBS or its BLUP now, where BS, the full fit or the pooled BLUP led).
 - S80. *[numerical; the bias is exact]* **The unbiased `Wⱼ` worsens the rates.** Finding 47: the app's `Wⱼ` is
     low by a relative O(1/T) (`VcW.integral_vcW_equal`). `runs/vcw-corr.js`: J = 8, gamma noise, regimes app /
     thesis × σⱼ spread {0, 1, 2} × ρ {0, 0.6} × T {3, 5, 10}, 36 worlds, 600 paired draws. Mean W over the
@@ -1493,7 +1493,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     loss-free guard (S87) is separate. Under skew the normal-theory 2/(T − 1) is too small; a pooled kurtosis
     (S87's κ̂ attempt truncated at 0 on workers' comp) is the next refinement.
     **Note 2026-12-23** (rerun): S88's rows are the variance step of the time and reproduce when it is named (corrBS/1). In its simulated world (J = 8, σⱼ spread 2, ρ = 0.3)
-    today's corrBS/3 is worse at T = 2 (505 against 432 % of the floor), equal at T = 3 and better at T = 5 and 10 (229 against 234, 144 against 180); no paired error.
+    today's corrBS/3 is worse at T = 2 (505 against 432 % of the floor, paired +73 ± 38), even at T = 3 and 5 (−1 ± 18, −5 ± 13) and better at T = 10 (144 against 180, −35 ± 15); a separate check
+    with named fits, seed 11, 400 draws, post hoc, 2 SE.
     The small lines printed NaN today ("model", workers' compensation) are the script's own helper, which sums over a class with one observed year.
   *General:* proved: Finding 51 and res:vcW.
 - S89. *[exact + numerical]* **The variance blend with a volume-aware noise** (PLAN "The variance blend's root
@@ -1541,8 +1542,8 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     4% are within noise. The case for the safe variance blend rests on the simulated claim worlds (S89: own-data
     Wⱼ 1.3–3.3× BS), not on this data set. The relative target (σ² ∝ μ) is the one variant that is reliably
     worse.
-    **Updated 2026-12-23** (S86, S90, S91; rerun on today's engine): cBS over BS 96.2 [95.0, 101.0], P 0.89 for all classes (was 99.9), 98.4 [94.7, 101.2] for the small ones: closer, still
-    not distinguishable. Classes without losses no longer get the rate 0 (1.16–1.49 now, S92). S91's variance function is now worse than cBS beyond its interval, 104.8
+    **Updated 2026-12-23** (S86, S90, S91; rerun on today's engine): cBS over BS 96.2 [95.0, 101.0], P 0.89 for all classes (was 99.9), 98.4 [94.7, 101.2] for the small ones: still not
+    distinguishable. S86's held-out gain on the small classes is 3 % (49.4 against 50.9), not 9 %, and ρ̂ = 0.07, not 0.17. Classes without losses no longer get the rate 0 (held out 1.16–1.49, S92). S91's variance function is now worse than cBS beyond its interval, 104.8
     [102.7, 106.7] (was 101.0 [99.6, 106.2]). "model W" prints NaN today: the scripts' own helper sums over a class with one observed year.
   *General:* none: one data set.
 - S91. *[numerical]* **A variance function for the class variances** (owner, 2026-11-29; Frees et al. 2001, literature
@@ -1801,6 +1802,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ρ̂ or not; σ̃ⱼ² with the old own-data Wⱼ +11.3 ± 1.3 (app, equal volumes, T = 5), +8.2 with spread volumes,
     +1 to +2 at T = 10, −0.5 to −2 at thesis volume, and forcing ρ̂ = 0 there changes it by ≤ 1.3. So S50's (corrected 2026-12-23: S6 was listed here too, but its fit is the full one without Wⱼ, and its gap is still there)
     "BS is better at ρ = 0" was the variance blend of the time: today corrBS is safe without correlation.
+    **Updated 2026-12-23** (rerun on today's engine): corrBS better than BS by 0.8 to 2.8 points in all 8 worlds; with ρ̂ forced to 0 within 0.6 of that. The conclusion holds.
   *General:* partly: Finding 57 prices ρ̂ to first order (equal volumes, pooled variance); why σ̃ⱼ² beats the pooled σ̂² at equal σⱼ is open (second order).
 - S102. *[derived + numerical]* **The price of a zero correlation with unequal volumes is no longer 1/(JT − 1) of
     Bühlmann–Straub's.** (Owner, 2026-11-30: does Finding 57 survive a volume spread?) Normal cells, ρ = 0, one

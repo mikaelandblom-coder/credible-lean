@@ -1518,7 +1518,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
         .map((k) => `${WHAT[k]} in ${share(res[id].flags[k] - (ex[k] || 0))}`);
       if (parts.length) msgs.push(`${who}: ${parts.join('; ')} of draws`);
       const eparts = Object.keys(WHAT).filter((k) => ex[k] > 0).map((k) => `${WHAT[k]} in ${share(ex[k])}`);
-      if (eparts.length) notes.push(`${who}: ${eparts.join('; ')} of draws, expected under correlation or region-specific σⱼ: the best blend for the true K shows them too (negative b, z close to 1, balance in the weights bⱼ/(1 − zⱼ) instead of the exposures). Forcing exposure balance costs up to about a third more error (seen in simulation).`);
+      if (eparts.length) notes.push(`${who}: ${eparts.join('; ')} of draws, expected under correlation or region-specific σⱼ: the best blend for the true K shows them too (negative b, z close to 1, balance in the weights bⱼ/(1 − zⱼ) instead of the exposures). Forcing exposure balance costs up to about 40% more error (seen in simulation).`);
     }
     warnBlock($('w-many'), msgs, notes);
     // One table for the readouts that a pricing actuary compares: rate error, next year's premium error, bias.
