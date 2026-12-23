@@ -16,6 +16,8 @@ Status marks: [Lean] proved in Lean; [hand] proved by hand, checked numerically 
 ## Our own articles (count as prior art)
 1 (posted): the best factor, error of the blend with any `z` for one cohort, the price of a wrong `z`, any `K`. 2 (draft): fitted against average, normal data, limit of many cohorts: the fit wins iff `τ²` exceeds 0.84 standard errors of `τ̂²` (share lost there tends to the relative mean squared error of the truncated `τ̂²`); do not test first. 3 (draft): aggregation. 9 (planned): an estimated noise *table*.
 
+**Corrected 2026-12-23 (round 2):** "weighted by volume" holds for uncorrelated noise only. With shared noise the average in all leads is the one with weights `∝ D⁻¹1`; against the plain volume-weighted average no wrong `k` is safe for every target (Finding 141 (e)).
+
 ---
 
 ## Lead A. The share of the gain you lose is at most the squared relative error of `k`

@@ -84,7 +84,7 @@ for J in (3, 5, 10, 20, 100):
     N = np.linalg.svd(np.ones((1, J)))[2][1:].T
     d = np.sort(np.linalg.eigvalsh(N.T @ np.diag(v) @ N)); vs = np.sort(v)
     P(f'  J={J}: canonical factors between neighbouring cohort factors: {bool(np.all(vs[:-1] <= d + 1e-12) and np.all(d <= vs[1:] + 1e-12))}')
-    for r in (.5, 2):
+    for r in (.25, .5, 2, 4):
         worst = [0, 0]; row = []
         for j in range(J):
             a = np.eye(J)[j]; e = {x: errs(v, x, a) for x in (0, r, 1, np.inf)}
@@ -93,7 +93,7 @@ for J in (3, 5, 10, 20, 100):
             if j in (0, J // 2, J - 1): row.append(f'z={1/(1+v[j]):.2f}: {100*ex[0]:.1f}/{100*ex[1]:.1f} (formula {100*ap[0]:.1f}/{100*ap[1]:.1f})')
         P(f'    r={r}: ' + '; '.join(row) + f'; largest difference over all cohorts {100*worst[0]:.1f} and {100*worst[1]:.1f} points')
 
-P('\nA WRONG NOISE PATTERN. n = 3, level variances 1, noise 1, 2, 3, worked with 3, 1, 1; target with weights proportional to 1/noise: volume-weighted average against the rule')
+P('\nA WRONG NOISE PATTERN. n = 3, level variances 1, noise 1, 2, 3, worked with 3, 1, 1; target with weights proportional to 1/noise: average with the right weights against the rule')
 v, vh, a = np.array([1., 2, 3]), np.array([3., 1, 1]), 1 / np.array([1., 2, 3])
 B = lambda x: ((a @ x - a) ** 2).sum() + ((a @ x) ** 2 * v).sum()
 P(f'  average {B(rule(v, np.inf)):.4f}, best {B(rule(v, 1)):.4f}, rule with the wrong pattern {B(rule(vh, 1)):.4f}; own {B(np.eye(3)):.4f}')
@@ -103,7 +103,7 @@ P(f'  share lost over the average {100*(1-.064/.572)**2:.0f} %, over own experie
 
 P('\nA MOVING LEVEL. The right constant is k/rho + w (1-rho)/rho for volume w. rho = 0.8: ' + ', '.join(f'w={x}k: {1/.8 + x*.25:.2f} k' for x in (.5, 1, 4)))
 
-P('\nCORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated, volume weights = GLS weights for D')
+P('\nCORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated; "average" = generalized least squares average with the noise pattern, which is NOT the volume-weighted one here')
 def general(L, V, a, r):
     """Error of target a under the rule with k off by the factor r (any patterns, one unknown mean)."""
     J = len(a); N = np.linalg.svd(np.ones((1, J)))[2][1:].T
@@ -114,18 +114,24 @@ J = 10; g = np.r_[np.ones(5), np.zeros(5)]; V = np.eye(J) - .4 * np.diag(g) + .4
 N = np.linalg.svd(np.ones((1, J)))[2][1:].T
 P('  canonical factors: ' + ', '.join(f'{1/(1+x):.3f}' for x in np.linalg.eigvalsh(N.T @ V @ N)))
 one = np.eye(J)
+plain = lambda a: (lambda b: (b - a) @ L @ (b - a) + b @ V @ b)(np.full(J, a.sum() / J))   # the plain (volume-weighted) average, equal volumes
 for name, a in (('cohort 1 (storm)', one[0]), ('cohort 6 (no storm)', one[5]), ('mean of cohorts 1-5', g / 5), ('cohort 1 minus cohort 2', one[0] - one[1])):
     e = {r: general(L, V, a, r) for r in (0, .5, 1, 2, np.inf)}
     zt = (a @ L @ a) / (a @ (L + V) @ a)
-    P(f'  {name}, own factor {zt:.3f}: ' + '; '.join(f'r={r}: {100*(e[r]-e[1])/(e[np.inf]-e[1]):.1f} / {100*(e[r]-e[1])/(e[0]-e[1]):.1f} (formula at the own factor {100*lost(zt, r)[0]:.1f} / {100*lost(zt, r)[1]:.1f})' for r in (.5, 2)) + f'   (errors: own {e[0]:.3f}, best {e[1]:.3f}, average {e[np.inf]:.3f})')
+    P(f'  {name}, own factor {zt:.3f}: ' + '; '.join(f'r={r}: {100*(e[r]-e[1])/(e[np.inf]-e[1]):.1f} / {100*(e[r]-e[1])/(e[0]-e[1]):.1f} (formula at the own factor {100*lost(zt, r)[0]:.1f} / {100*lost(zt, r)[1]:.1f})' for r in (.5, 2)) + f'   (errors: own {e[0]:.3f}, best {e[1]:.3f}, average weighted by the noise pattern {e[np.inf]:.4f}, plain average {plain(a):.4f}; r=0.5 {e[.5]:.4f}, best {e[1]:.4f}, r=2 {e[2]:.4f}; share lost against the plain average: ' + (', '.join(f'r={r}: {100*(e[r]-e[1])/(plain(a)-e[1]):.0f} %' for r in (.5, 2))) + ')')
 
-P('\nA WORKED EXAMPLE. k_hat = 10, range 4 to 30, tau = 10 points; volumes 2, 10, 60. Excess error in units of tau^2 is (zhat-z)^2/z; root mean squared errors in points')
+P('\nA WORKED EXAMPLE. k_hat = 10 with sigma^2 = 1000 held fixed (level sd 10 points at k_hat); k at one end of 4 to 30, tau^2 = sigma^2/k. Known mean. Root mean squared errors in points')
 for w in (2., 10., 60.):
     zh = w / (w + 10)
     for k in (4., 30.):
-        z = w / (w + k); ex = (zh - z) ** 2 / z
-        P(f'  w={w:.0f}: used {zh:.3f}, right {z:.3f} (k={k:.0f}): share lost {100*(1-zh/z)**2:.1f} / {100*(1-(1-zh)/(1-z))**2:.1f} %; error {10*np.sqrt(1-z):.2f} -> {10*np.sqrt(1-z+ex):.2f} points; simple rates: average 10.00, own {10*np.sqrt((1-z)/z):.2f}')
-    d = w / (w + 4) - w / (w + 30); P(f'    factors at the two ends differ by {d:.3f}')
+        t2 = 1000 / k; z = w / (w + k); ex = (zh - z) ** 2 / z
+        P(f'  w={w:.0f}: used {zh:.3f}, right {z:.3f} (k={k:.0f}): share lost {100*(1-zh/z)**2:.1f} / {100*(1-(1-zh)/(1-z))**2:.1f} %; error {np.sqrt(t2*(1-z)):.2f} -> {np.sqrt(t2*(1-z+ex)):.2f}; average {np.sqrt(t2):.2f}, own {np.sqrt(1000/w):.2f}')
+    z1, z2 = w / (w + 4), w / (w + 30); lo, hi = 2 * z1 - 1, 2 * z2
+    P(f'    factors at the two ends differ by {z1-z2:.3f}; safe factors from {max(lo,0):.3f} to {min(hi,1):.3f}, that is k_hat from {w/min(hi,1)-w:.2f} to {w/lo-w if lo > 0 else np.inf:.2f}')
+
+P('\nLEVELS THAT MOVE AND THE FACTOR TWO. phi = 0.8, known mean: share lost over the average by k_hat = k/2 is (1 - zhat/(phi z))^2')
+for w in (.1, 1.):
+    z, zh = w / (w + 1), w / (w + .5); P(f'  w={w} k: {100*(1-zh/(.8*z))**2:.0f} %')
 
 P('\nTABLE 4 FROM THE SOURCE (functions of article10-fitted-k.py, more digits, rounded once)')
 M = {'__file__': os.path.join(HERE, 'article10-fitted-k.py'), '__name__': 's220'}

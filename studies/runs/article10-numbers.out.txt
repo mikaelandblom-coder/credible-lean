@@ -62,22 +62,32 @@ INTRODUCTION, Schedule P commercial auto (S220): k_hat 15280, bootstrap 95 % for
 
 ONE COHORT IN A PORTFOLIO, exact share lost (average estimated, equation of Theorem 3.1) against the formula at the cohort's own factor. Independent cohorts, volumes 1:30 on a log scale, median cohort z = 0.5
   J=3: canonical factors between neighbouring cohort factors: True
+    r=0.25: z=0.15: 131.8/15.0 (formula 300.6/10.0); z=0.50: 14.8/39.3 (formula 36.0/36.0); z=0.85: 14.5/41.0 (formula 1.7/51.4); largest difference over all cohorts 168.8 and 10.4 points
     r=0.5: z=0.15: 27.2/3.1 (formula 53.7/1.8); z=0.50: 5.1/13.5 (formula 11.1/11.1); z=0.85: 5.0/14.2 (formula 0.7/21.0); largest difference over all cohorts 26.4 and 6.8 points
     r=2: z=0.15: 14.4/1.6 (formula 21.0/0.7); z=0.50: 7.2/19.0 (formula 11.1/11.1); z=0.85: 7.2/20.2 (formula 1.8/53.7); largest difference over all cohorts 6.6 and 33.4 points
+    r=4: z=0.15: 40.2/4.6 (formula 51.4/1.7); z=0.50: 27.4/72.5 (formula 36.0/36.0); z=0.85: 27.3/77.2 (formula 10.0/300.6); largest difference over all cohorts 17.3 and 223.4 points
   J=5: canonical factors between neighbouring cohort factors: True
+    r=0.25: z=0.15: 158.2/12.7 (formula 300.6/10.0); z=0.50: 21.1/37.3 (formula 36.0/36.0); z=0.85: 4.5/46.9 (formula 1.7/51.4); largest difference over all cohorts 142.4 and 4.6 points
     r=0.5: z=0.15: 31.0/2.5 (formula 53.7/1.8); z=0.50: 6.8/12.1 (formula 11.1/11.1); z=0.85: 1.7/17.9 (formula 0.7/21.0); largest difference over all cohorts 22.7 and 3.1 points
     r=2: z=0.15: 14.9/1.2 (formula 21.0/0.7); z=0.50: 8.2/14.4 (formula 11.1/11.1); z=0.85: 3.5/36.0 (formula 1.8/53.7); largest difference over all cohorts 6.1 and 17.7 points
+    r=4: z=0.15: 40.3/3.2 (formula 51.4/1.7); z=0.50: 29.2/51.6 (formula 36.0/36.0); z=0.85: 16.5/170.9 (formula 10.0/300.6); largest difference over all cohorts 11.2 and 129.7 points
   J=10: canonical factors between neighbouring cohort factors: True
+    r=0.25: z=0.15: 207.1/11.3 (formula 300.6/10.0); z=0.55: 20.9/38.8 (formula 26.5/38.6); z=0.85: 2.6/49.5 (formula 1.7/51.4); largest difference over all cohorts 93.6 and 1.9 points
     r=0.5: z=0.15: 38.8/2.1 (formula 53.7/1.8); z=0.55: 6.9/12.7 (formula 8.6/12.5); z=0.85: 1.0/19.7 (formula 0.7/21.0); largest difference over all cohorts 14.9 and 1.3 points
     r=2: z=0.15: 17.0/0.9 (formula 21.0/0.7); z=0.55: 8.3/15.4 (formula 9.7/14.2); z=0.85: 2.4/45.5 (formula 1.8/53.7); largest difference over all cohorts 4.0 and 8.1 points
+    r=4: z=0.15: 44.1/2.4 (formula 51.4/1.7); z=0.55: 29.7/55.1 (formula 33.2/48.4); z=0.85: 12.4/238.3 (formula 10.0/300.6); largest difference over all cohorts 7.3 and 62.3 points
   J=20: canonical factors between neighbouring cohort factors: True
+    r=0.25: z=0.15: 246.1/10.6 (formula 300.6/10.0); z=0.52: 27.8/37.4 (formula 31.2/37.3); z=0.85: 2.1/50.6 (formula 1.7/51.4); largest difference over all cohorts 54.5 and 0.9 points
     r=0.5: z=0.15: 45.0/1.9 (formula 53.7/1.8); z=0.52: 8.8/11.9 (formula 9.8/11.8); z=0.85: 0.8/20.4 (formula 0.7/21.0); largest difference over all cohorts 8.6 and 0.6 points
     r=2: z=0.15: 18.7/0.8 (formula 21.0/0.7); z=0.52: 9.7/13.1 (formula 10.4/12.5); z=0.85: 2.0/49.7 (formula 1.8/53.7); largest difference over all cohorts 2.3 and 3.9 points
+    r=4: z=0.15: 47.3/2.0 (formula 51.4/1.7); z=0.52: 32.9/44.3 (formula 34.7/41.5); z=0.85: 11.0/270.1 (formula 10.0/300.6); largest difference over all cohorts 4.2 and 30.5 points
   J=100: canonical factors between neighbouring cohort factors: True
+    r=0.25: z=0.15: 288.1/10.1 (formula 300.6/10.0); z=0.50: 34.2/36.3 (formula 35.0/36.2); z=0.85: 1.8/51.3 (formula 1.7/51.4); largest difference over all cohorts 12.5 and 0.2 points
     r=0.5: z=0.15: 51.7/1.8 (formula 53.7/1.8); z=0.50: 10.6/11.3 (formula 10.9/11.2); z=0.85: 0.7/20.9 (formula 0.7/21.0); largest difference over all cohorts 2.0 and 0.1 points
     r=2: z=0.15: 20.5/0.7 (formula 21.0/0.7); z=0.50: 10.8/11.5 (formula 11.0/11.4); z=0.85: 1.8/52.9 (formula 1.8/53.7); largest difference over all cohorts 0.5 and 0.8 points
+    r=4: z=0.15: 50.5/1.8 (formula 51.4/1.7); z=0.50: 35.4/37.5 (formula 35.8/37.0); z=0.85: 10.2/294.6 (formula 10.0/300.6); largest difference over all cohorts 0.9 and 6.0 points
 
-A WRONG NOISE PATTERN. n = 3, level variances 1, noise 1, 2, 3, worked with 3, 1, 1; target with weights proportional to 1/noise: volume-weighted average against the rule
+A WRONG NOISE PATTERN. n = 3, level variances 1, noise 1, 2, 3, worked with 3, 1, 1; target with weights proportional to 1/noise: average with the right weights against the rule
   average 1.8333, best 1.8333, rule with the wrong pattern 2.8681; own 1.8333
 
 ONE k FOR ALL SIZES (S218, Schedule P workers' compensation, 83 companies): medians of the smallest third, factor used 0.064, right 0.572
@@ -85,23 +95,27 @@ ONE k FOR ALL SIZES (S218, Schedule P workers' compensation, 83 companies): medi
 
 A MOVING LEVEL. The right constant is k/rho + w (1-rho)/rho for volume w. rho = 0.8: w=0.5k: 1.38 k, w=1k: 1.50 k, w=4k: 2.25 k
 
-CORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated, volume weights = GLS weights for D
+CORRELATED NOISE. Ten cohorts of equal volume, level variance 1, noise variance 1 each (own factor 0.5); a storm shared by cohorts 1-5 makes 0.4 of their noise common. Average estimated; "average" = generalized least squares average with the noise pattern, which is NOT the volume-weighted one here
   canonical factors: 0.625, 0.625, 0.625, 0.625, 0.500, 0.500, 0.500, 0.500, 0.357
-  cohort 1 (storm), own factor 0.500: r=0.5: 7.5 / 10.3 (formula at the own factor 11.1 / 11.1); r=2: 8.5 / 11.5 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.579, average 1.153)
-  cohort 6 (no storm), own factor 0.500: r=0.5: 11.4 / 10.8 (formula at the own factor 11.1 / 11.1); r=2: 11.2 / 10.6 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.564, average 0.975)
-  mean of cohorts 1-5, own factor 0.278: r=0.5: 22.4 / 6.9 (formula at the own factor 31.9 / 4.7); r=2: 15.3 / 4.7 (formula at the own factor 17.6 / 2.6)   (errors: own 0.520, best 0.279, average 0.353)
-  cohort 1 minus cohort 2, own factor 0.625: r=0.5: 5.3 / 14.8 (formula at the own factor 5.3 / 14.8); r=2: 7.4 / 20.7 (formula at the own factor 7.4 / 20.7)   (errors: own 1.200, best 0.750, average 2.000)
+  cohort 1 (storm), own factor 0.500: r=0.5: 7.5 / 10.3 (formula at the own factor 11.1 / 11.1); r=2: 8.5 / 11.5 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.579, average weighted by the noise pattern 1.1531, plain average 1.0800; r=0.5 0.6219, best 0.5786, r=2 0.6272; share lost against the plain average: r=0.5: 9 %, r=2: 10 %)
+  cohort 6 (no storm), own factor 0.500: r=0.5: 11.4 / 10.8 (formula at the own factor 11.1 / 11.1); r=2: 11.2 / 10.6 (formula at the own factor 11.1 / 11.1)   (errors: own 1.000, best 0.564, average weighted by the noise pattern 0.9753, plain average 1.0800; r=0.5 0.6112, best 0.5643, r=2 0.6104; share lost against the plain average: r=0.5: 9 %, r=2: 9 %)
+  mean of cohorts 1-5, own factor 0.278: r=0.5: 22.4 / 6.9 (formula at the own factor 31.9 / 4.7); r=2: 15.3 / 4.7 (formula at the own factor 17.6 / 2.6)   (errors: own 0.520, best 0.279, average weighted by the noise pattern 0.3531, plain average 0.2800; r=0.5 0.2953, best 0.2786, r=2 0.2900; share lost against the plain average: r=0.5: 1170 %, r=2: 799 %)
+  cohort 1 minus cohort 2, own factor 0.625: r=0.5: 5.3 / 14.8 (formula at the own factor 5.3 / 14.8); r=2: 7.4 / 20.7 (formula at the own factor 7.4 / 20.7)   (errors: own 1.200, best 0.750, average weighted by the noise pattern 2.0000, plain average 2.0000; r=0.5 0.8166, best 0.7500, r=2 0.8430; share lost against the plain average: r=0.5: 5 %, r=2: 7 %)
 
-A WORKED EXAMPLE. k_hat = 10, range 4 to 30, tau = 10 points; volumes 2, 10, 60. Excess error in units of tau^2 is (zhat-z)^2/z; root mean squared errors in points
-  w=2: used 0.167, right 0.333 (k=4): share lost 25.0 / 6.2 %; error 8.16 -> 8.66 points; simple rates: average 10.00, own 14.14
-  w=2: used 0.167, right 0.062 (k=30): share lost 277.8 / 1.2 %; error 9.68 -> 10.54 points; simple rates: average 10.00, own 38.73
-    factors at the two ends differ by 0.271
-  w=10: used 0.500, right 0.714 (k=4): share lost 9.0 / 56.2 %; error 5.35 -> 5.92 points; simple rates: average 10.00, own 6.32
-  w=10: used 0.500, right 0.250 (k=30): share lost 100.0 / 11.1 %; error 8.66 -> 10.00 points; simple rates: average 10.00, own 17.32
-    factors at the two ends differ by 0.464
-  w=60: used 0.857, right 0.938 (k=4): share lost 0.7 / 165.3 %; error 2.50 -> 2.63 points; simple rates: average 10.00, own 2.58
-  w=60: used 0.857, right 0.667 (k=30): share lost 8.2 / 32.7 %; error 5.77 -> 6.23 points; simple rates: average 10.00, own 7.07
-    factors at the two ends differ by 0.271
+A WORKED EXAMPLE. k_hat = 10 with sigma^2 = 1000 held fixed (level sd 10 points at k_hat); k at one end of 4 to 30, tau^2 = sigma^2/k. Known mean. Root mean squared errors in points
+  w=2: used 0.167, right 0.333 (k=4): share lost 25.0 / 6.2 %; error 12.91 -> 13.69; average 15.81, own 22.36
+  w=2: used 0.167, right 0.062 (k=30): share lost 277.8 / 1.2 %; error 5.59 -> 6.09; average 5.77, own 22.36
+    factors at the two ends differ by 0.271; safe factors from 0.000 to 0.125, that is k_hat from 14.00 to inf
+  w=10: used 0.500, right 0.714 (k=4): share lost 9.0 / 56.2 %; error 8.45 -> 9.35; average 15.81, own 10.00
+  w=10: used 0.500, right 0.250 (k=30): share lost 100.0 / 11.1 %; error 5.00 -> 5.77; average 5.77, own 10.00
+    factors at the two ends differ by 0.464; safe factors from 0.429 to 0.500, that is k_hat from 10.00 to 13.33
+  w=60: used 0.857, right 0.938 (k=4): share lost 0.7 / 165.3 %; error 3.95 -> 4.16; average 15.81, own 4.08
+  w=60: used 0.857, right 0.667 (k=30): share lost 8.2 / 32.7 %; error 3.33 -> 3.60; average 5.77, own 4.08
+    factors at the two ends differ by 0.271; safe factors from 0.875 to 1.000, that is k_hat from 0.00 to 8.57
+
+LEVELS THAT MOVE AND THE FACTOR TWO. phi = 0.8, known mean: share lost over the average by k_hat = k/2 is (1 - zhat/(phi z))^2
+  w=0.1 k: 167 %
+  w=1.0 k: 44 %
 
 TABLE 4 FROM THE SOURCE (functions of article10-fitted-k.py, more digits, rounded once)
   WC121: units 121, k_hat 6.65567e+07, median z 0.76480, jackknife relative variance 1.53488
