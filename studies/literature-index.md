@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-546 papers: 117 full text, 309 abstract only, 92 not read, 28 not stated; 131 in references.tex.
+546 papers: 119 full text, 309 abstract only, 90 not read, 28 not stated; 131 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -77,7 +77,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Butar & Lahiri | 2003 | On measures of uncertainty of empirical Bayes small-area estimators | §4 | abstract only | no |
 | Bühlmann, H. and Straub, E. | 1970 | Glaubwürdigkeit für Schadensätze | §10ab, §10bw, Bibliography | not read | yes |
 | Bühlmann | 1974 | A comparison of three credibility formulae using multidimensional techniques | §7a, §10ao | full text | yes |
-| Bühlmann | 1985 |  | §10cw | not read | no |
+| Bühlmann | 1985 |  | §10cw | full text | no |
 | Bühlmann & Gisler | 1997 | Credibility in the regression case revisited | §7, §7a, §10e | full text | no |
 | Bühlmann and Gisler | 2005 | A Course in Credibility Theory | §3, §7a, §8, §10c, §10h, §10q, §10y, §10ab, §10an, §10bf | full text | yes |
 | Bühlmann–Merz–Wüthrich et al. | 2006 | Final remark | §10bm | full text | yes |
@@ -172,7 +172,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
 | Frees | 2004 | Longitudinal and Panel Data | §10f | not stated | no |
 | Frees, Lee & Yang | 2016 | Multivariate frequency-severity regression models in insurance | §10ag | not read | no |
-| Frees & Shi | 2026 | Spatially Dependent Risk Pools | §10cw | not read | no |
+| Frees & Shi | 2026 | Spatially Dependent Risk Pools | §10cw | full text | no |
 | Fuchs | 2014 | Consistent loss prediction for a portfolio and its subportfolios | §10bd | abstract only | no |
 | Fuller and Harter | 1987 | The multivariate components of variance model for small area estimation | §10bi | full text | no |
 | Fung & Xu | 2009 | Variance | §7b, §8, §10z | full text | yes |
