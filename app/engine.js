@@ -75,28 +75,42 @@
 
   // ---------------------------------------------------------------- linear algebra (small, dense)
 
-  /** Solve A x = b by Gaussian elimination with partial pivoting. */
-  function solve(A, b) {
-    const n = b.length;
-    const M = A.map((row, i) => row.slice().concat([b[i]]));
+  /**
+   * Solve A X = B for the right-hand sides bs (a list of vectors) by one Gaussian elimination with partial pivoting; returns the
+   * list of solutions. The pivots depend on A alone, so every solution is bit for bit the one solve(A, b) gives.
+   */
+  function solveMany(A, bs) {
+    const n = A.length, w = n + bs.length, M = new Float64Array(n * w), at = new Array(n);   // one block; at[r]: where row r starts
+    for (let i = 0; i < n; i++) {
+      const o = at[i] = i * w, row = A[i];
+      for (let k = 0; k < n; k++) M[o + k] = row[k];
+      for (let k = n; k < w; k++) M[o + k] = bs[k - n][i];
+    }
     for (let c = 0; c < n; c++) {
       let p = c;
-      for (let r = c + 1; r < n; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
-      if (Math.abs(M[p][c]) < 1e-300) throw new Error('singular matrix');
-      [M[c], M[p]] = [M[p], M[c]];
+      for (let r = c + 1; r < n; r++) if (Math.abs(M[at[r] + c]) > Math.abs(M[at[p] + c])) p = r;
+      const oc = at[p]; at[p] = at[c]; at[c] = oc;
+      const piv = M[oc + c];
+      if (Math.abs(piv) < 1e-300) throw new Error('singular matrix');
       for (let r = c + 1; r < n; r++) {
-        const f = M[r][c] / M[c][c];
-        if (f !== 0) for (let k = c; k <= n; k++) M[r][k] -= f * M[c][k];
+        const o = at[r], f = M[o + c] / piv;
+        if (f !== 0) for (let k = c; k < w; k++) M[o + k] -= f * M[oc + k];
       }
     }
-    const x = new Array(n);
-    for (let r = n - 1; r >= 0; r--) {
-      let s = M[r][n];
-      for (let k = r + 1; k < n; k++) s -= M[r][k] * x[k];
-      x[r] = s / M[r][r];
+    const out = new Array(bs.length);
+    for (let q = 0; q < bs.length; q++) {
+      const x = out[q] = new Array(n).fill(0);
+      for (let r = n - 1; r >= 0; r--) {
+        const o = at[r];
+        let s = M[o + n + q];
+        for (let k = r + 1; k < n; k++) s -= M[o + k] * x[k];
+        x[r] = s / M[o + r];
+      }
     }
-    return x;
+    return out;
   }
+  /** Solve A x = b. */
+  const solve = (A, b) => solveMany(A, [b])[0];
 
   /** Cholesky factor (lower); null if A is not positive definite. */
   function cholesky(A) {
@@ -445,7 +459,7 @@
     const f = fit(part.data), at = new Map(part.keep.map((j, k) => [j, k]));
     const mu = f.mu != null ? f.mu + (f.shift || 0) : fitPool(part.data).mu;
     const full = (a, fill) => (Array.isArray(a) ? Array.from({ length: J }, (_, j) => (at.has(j) ? a[at.get(j)] : fill)) : a);
-    return Object.assign({}, f, {
+    return derive(f, {
       rates: full(f.rates, mu), means: full(f.means, NaN), z: full(f.z, 0), b: full(f.b, 0), c: full(f.c, 0), fitted: part.keep, weights: null,
       warnings: (f.warnings || []).concat([`${J - part.keep.length} region(s) without an observed year: left out of the fit, rate = the portfolio level`]),
     });
@@ -462,6 +476,7 @@
    */
   function pairCounts(data, wt) {
     const J = data.w.length, T = data.w[0].length, N = [];
+    if (data.w.every((r) => r.every((x) => x > 0))) return data.w.map(() => new Array(J).fill(T - 2));   // aᵢ = wᵢ*, aⱼ = wⱼ*
     for (let i = 0; i < J; i++) {
       N.push([]);
       for (let j = 0; j < J; j++) {
@@ -471,6 +486,21 @@
       }
     }
     return N;
+  }
+
+  /**
+   * The explanation of a fit (`steps`: names, formulas, values, notes, Lean links) is built when it is first read, not when the
+   * fit is computed: studies fit thousands of times and never read it. `build` must only use values that do not change later.
+   */
+  function withSteps(fit, build) {
+    let made;
+    return Object.defineProperty(fit, 'steps', { enumerable: true, configurable: true, get: () => made || (made = build()), set: (v) => { made = v; } });
+  }
+  /** A copy of a fit with other properties, its steps still unread; `build` gives the copy's steps (default: the fit's). */
+  function derive(f, props, build) {
+    const out = {};
+    for (const k in f) if (k !== 'steps') out[k] = f[k];
+    return withSteps(Object.assign(out, props), build || (() => f.steps));
   }
 
   /** Cohort means μ̂ⱼ = Σₜ wⱼₜXⱼₜ / wⱼ* (eq. (29): a = w/w*). */
@@ -519,16 +549,18 @@
    * Best linear unbiased predictor of μⱼ from all cohort estimates, levels L = τ²I (Finding 18,
    * Core.blupWeight): d* = K⁻¹ℓ + (1 − 1ᵀK⁻¹ℓ) b with ℓ = τ²eⱼ and the GLS weights b.
    */
-  function blupWeight(K, tau2, j) {
-    const J = K.length, u = solve(K, new Array(J).fill(1)), tot = sum(u), b = u.map((x) => x / tot);
-    const l = solve(K, K.map((_, i) => (i === j ? tau2 : 0))), s = sum(l);
-    return l.map((x, i) => x + (1 - s) * b[i]);
+  const blupWeight = (K, tau2, j) => blupRows(K, tau2, [j])[0];
+  /** blupWeight for the cohorts js (default all of them), on one elimination of K. */
+  function blupRows(K, tau2, js) {
+    const J = K.length, [u, ...ls] = solveMany(K, [new Array(J).fill(1)].concat((js || K.map((_, j) => j)).map((j) => K.map((_, i) => (i === j ? tau2 : 0)))));
+    const tot = sum(u), b = u.map((x) => x / tot);
+    return ls.map((l) => { const s = sum(l); return l.map((x, i) => x + (1 - s) * b[i]); });
   }
 
   /** True MSE of Σᵢ dᵢμ̂ᵢ for μⱼ when cov(μ̂) = K and L = τ²I (Core.linMse): dᵀKd − 2τ²dⱼ + τ². */
   function linMse(K, tau2, j, d) {
     let q = 0;
-    for (let i = 0; i < d.length; i++) for (let k = 0; k < d.length; k++) q += d[i] * K[i][k] * d[k];
+    for (let i = 0; i < d.length; i++) { const di = d[i], Ki = K[i]; for (let k = 0; k < d.length; k++) q += di * Ki[k] * d[k]; }
     return q - 2 * tau2 * d[j] + tau2;
   }
 
@@ -783,18 +815,17 @@
     const zs = sum(z);
     const b = zs > 0 ? z.map((x) => x / zs) : wt.map((x) => x / wall);
     const res = blend(m, z, b);
-    return {
+    return withSteps({
       means: m, z, b, mu: res.mu, rates: res.rates, warnings, flags: { tauNeg: tauRaw <= 0 }, theta: 0,
       sigma2, tau2, K: wt.map((x, i) => wt.map((_, j) => (i === j ? sigma2 / x + tau2 : 0))),
-      steps: [
-        { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
-        { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-        { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', hyp: 'G0', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
-        { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
-        { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.bs_b' },
-        { name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.bs_balance' },
-      ],
-    };
+    }, () => [
+      { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.bs_a' },
+      { name: 'σ̂²', formula: F.bsSigma, values: [sigma2], badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
+      { name: 'τ̂²', formula: F.bsTau, values: [tauRaw], badge: 'proved', hyp: 'G0', lean: 'Credibility.Model.tauHatBS_unbiased', note: 'classical eq. (13): unbiased when the regions are uncorrelated with a common σ (G0). Under noise correlation it estimates τ² − c̄, c̄ the volume-weighted noise covariance of the region means (Model.tauHatBS_unbiased_corr): in the app\'s simulations c̄ is 13% of τ² at ρ = 0.3, 26% at ρ = 0.6 and half at T = 5, so z comes out too low' },
+      { name: 'z', formula: F.bsZ, values: z, badge: 'proved', lean: 'Credibility.bs_z' },
+      { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.bs_b' },
+      { name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.bs_balance' },
+    ]);
   }
 
   /** Each region on its own: z = 1. */
@@ -884,12 +915,12 @@
    * cumulant) invariant unbiased quadratic fit. Not truncated (the caller truncates at 0, as eq. (40)). Distribution-free.
    */
   function minqueTau(m, Sig, tau0) {
-    const J = m.length, K = addDiag(Sig, tau0), one = m.map(() => 1), Ki1 = solve(K, one), d = sum(Ki1);
-    const Ki = Array.from({ length: J }, (_, j) => solve(K, m.map((_, i) => (i === j ? 1 : 0))));   // columns of K₀⁻¹ (symmetric)
+    const J = m.length, K = addDiag(Sig, tau0);
+    const [Ki1, ...Ki] = solveMany(K, [m.map(() => 1)].concat(m.map((_, j) => m.map((_, i) => (i === j ? 1 : 0))))), d = sum(Ki1);   // Ki: columns of K₀⁻¹ (symmetric)
     const R = Ki.map((row, i) => row.map((x, j) => x - Ki1[i] * Ki1[j] / d));
     const Rm = R.map((row) => sum(row.map((x, j) => x * m[j])));
     let trR2 = 0, trR2S = 0;
-    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) { const a = sum(R[i].map((x, k) => x * R[k][j])); trR2 += i === j ? a : 0; trR2S += a * Sig[j][i]; }
+    for (let i = 0; i < J; i++) for (let j = 0; j < J; j++) { let a = 0; for (let k = 0; k < J; k++) a += R[i][k] * R[k][j]; trR2 += i === j ? a : 0; trR2S += a * Sig[j][i]; }
     return (sum(Rm.map((x) => x * x)) - trR2S) / trR2;
   }
 
@@ -1116,7 +1147,7 @@
     const blendRows = (Kx) => { const { b, z } = bestBlendWeights(Kx, t2); return z.map((zj, j) => b.map((bi, i) => (i === j ? zj : 0) + (1 - zj) * bi)); };
     const avg = (D) => sum(D.map((d, j) => wt[j] * linMse(K, t2, j, d))) / wall;
     const floorJ = blendRows(K).map((d, j) => linMse(K, t2, j, d)), floor = sum(floorJ.map((x, j) => wt[j] * x)) / wall;
-    const blup = avg(K.map((_, j) => blupWeight(K, t2, j)));
+    const blup = avg(blupRows(K, t2));
     // BS at its limits under K̂: σ²_BS = mean σ̃ⱼ² (within-region residuals are unbiased for each σⱼ²),
     // τ²_BS = (E B − (J − 1)σ²_BS)/c₀ with E B = Σ wⱼ* Kⱼⱼ − wᵀKw/w**.
     const s2BS = sum(f.sigma2) / J, c0 = wall - sum(wt.map((x) => x * x)) / wall;
@@ -1170,11 +1201,11 @@
   function blupBlendSpread(data) {
     const f = fitVC(data), K = f.K, t2 = f.tau2, wt = data.w.map(sum), wall = sum(wt);
     if (!(t2 > 0)) return null;
-    const blupRates = K.map((_, j) => { const d = blupWeight(K, t2, j); return sum(d.map((di, i) => di * f.means[i])); });
+    const D = blupRows(K, t2), blupRates = D.map((d) => sum(d.map((di, i) => di * f.means[i])));
     const diff = blupRates.map((x, j) => x - f.rates[j]);
     const S = sum(diff.map((x, j) => wt[j] * x * x)) / wall;
     const avg = (D) => sum(D.map((d, j) => wt[j] * linMse(K, t2, j, d))) / wall;
-    const floor = avg(f.z.map((zj, j) => blendWeight(zj, f.b, j))), blup = avg(K.map((_, j) => blupWeight(K, t2, j)));
+    const floor = avg(f.z.map((zj, j) => blendWeight(zj, f.b, j))), blup = avg(D);
     return { blendRates: f.rates, blupRates, diff, S, floor, gainOnK: floor - blup, safe: (theta) => (1 - theta) * S };
   }
 
@@ -1186,14 +1217,16 @@
   function fitVCGP(data) {
     const full = fitVC(data), g = gainPrice(data), branch = g && g.verdict === 'pooled' ? 'pooled' : 'region';
     const f = branch === 'pooled' ? fitVC(data, { pooled: true }) : full;
-    const upto = full.steps.findIndex((x) => x.name === 'K̂') + 1;
     const choice = { name: 'variances: gain against price', formula: F.gainPrice, values: g ? [g.gain.regionVariances, g.price.regionVariances] : [0, 0], badge: 'not proved yet', gap: 'G1',
       note: `the gain is exact on K̂ (mse_blend_eq_blup_add form), the price a first-order law, proved in the balanced world as an upper bound (Cumulants.ownPrice_sub_pooled_le_of_balanced; holds for ẑ ≥ 0.6)${g ? `; ${branch === 'pooled' ? 'gain below price: one pooled σ̂²' : 'gain above price: region variances'}` : '; τ̂² = 0: nothing to trade, region variances kept'}` };
-    const redo = branch === 'pooled'
-      ? f.steps.filter((x) => ['σ̃ⱼ²', 'ρ̂', 'τ̂²', 'K̂'].includes(x.name)).map((x) => Object.assign({}, x, { name: `${x.name} (pooled)`, branch }))
-      : [];
-    const steps = full.steps.slice(0, upto).concat([choice], redo, f.steps.filter((x) => ['b', 'z', 'rates'].includes(x.name)));
-    return Object.assign({}, f, { steps, branch, gainPrice: g });
+    const explain = () => {
+      const upto = full.steps.findIndex((x) => x.name === 'K̂') + 1;
+      const redo = branch === 'pooled'
+        ? f.steps.filter((x) => ['σ̃ⱼ²', 'ρ̂', 'τ̂²', 'K̂'].includes(x.name)).map((x) => Object.assign({}, x, { name: `${x.name} (pooled)`, branch }))
+        : [];
+      return full.steps.slice(0, upto).concat([choice], redo, f.steps.filter((x) => ['b', 'z', 'rates'].includes(x.name)));
+    };
+    return derive(f, { branch, gainPrice: g }, explain);
   }
 
   /**
@@ -1268,8 +1301,7 @@
     const levelMSE = D.map((d, j) => linMseL(K, L, j, d)), mu = sum(b.map((x, i) => x * m[i]));
     const warnings = lam + th <= 0 ? ['λ̂ and φτ²^ ≤ 0, set to 0: every region gets the portfolio level'] : [];
     const notes = [`λ̂ = ${lamRaw.toPrecision(3)}, φτ²^ = ${thRaw.toPrecision(3)}${thRaw <= 0 ? ' (≤ 0: no shared level, set to 0)' : ''}; φ̂ = ${lam + th > 0 ? (th / (lam + th)).toFixed(2) : '—'}.`];
-    const vcSteps = fitVC(data).steps.filter((x) => !['τ̂²', 'K̂', 'b', 'z', 'rates'].includes(x.name));
-    const steps = vcSteps.concat([
+    const explain = () => fitVC(data).steps.filter((x) => !['τ̂²', 'K̂', 'b', 'z', 'rates'].includes(x.name)).concat([
       { name: 'pairs P̂ᵢⱼ', formula: F.grpPairs, values: [P.length], badge: 'proved', lean: 'Credibility.Model.pairHat_unbiasedG', note: `${pairs.filter((x) => !x[2]).length} pairs within groups, ${pairs.filter((x) => x[2]).length} across; the noise estimates of eq. (39), unbiased for any correlation` },
       { name: 'first pass', formula: F.grpFirst, values: [lam0, th0], badge: 'proved', lean: 'Credibility.Model.phiTauPooled_unbiasedG', note: 'unbiased for any weights summing to one on each side' },
       { name: 'λ̂, φτ²^', formula: F.grpGLS, values: [lamRaw, thRaw], badge: 'proved', lean: 'Credibility.Model.phiTauPool_blue_optimal', note: 'least variance among unbiased pools for the true V; V̂ from the first pass under normal formulas, Dₚ = μ̂ᵢ − μ̂ⱼ, N̂ₚ the pair’s noise on Σ̂. With V̂ from the same data it is not exactly unbiased: λ̂ runs 20–40% high in 12-region worlds, the first pass does not (still the slightly better blend in simulation)' },
@@ -1278,7 +1310,7 @@
       { name: 'BLUP weights (groups)', formula: F.grpBlupD, values: c, badge: 'proved', lean: 'Credibility.Core.blup_optimal', note: 'for each region j a weight vector over all regions, summing to 1; regions of j’s group get more weight' },
       { name: 'rates (groups)', formula: F.blupRates, values: rates, badge: 'proved', lean: 'Credibility.Core.blup_optimal', note: 'the parameters are plugged in: optimal among unbiased linear predictors for the true K and L' },
     ]);
-    return { means: m, z: null, b, c, weights: D, mu, rates, warnings, notes, flags: { tauNeg: lam + th <= 0 }, K, L, tau2: lam + th, lam, phiTau: th, groupEffects: groupEffects(K, grp, th, m), lamRaw, phiTauRaw: thRaw, rho: p.rho, theta: 1, levelMSE, steps };
+    return withSteps({ means: m, z: null, b, c, weights: D, mu, rates, warnings, notes, flags: { tauNeg: lam + th <= 0 }, K, L, tau2: lam + th, lam, phiTau: th, groupEffects: groupEffects(K, grp, th, m), lamRaw, phiTauRaw: thRaw, rho: p.rho, theta: 1, levelMSE }, explain);
   }
 
   /**
@@ -1310,10 +1342,8 @@
     const f = useG ? g : fitBLUP(data), branch = useG ? 'groups' : 'none';
     const choice = { name: 'groups or none', formula: F.grpChoice, values: g ? [lg, ln] : [], badge: 'proved', lean: 'Credibility.CrossFit.integral_heldOutScore_sub',
       note: g ? `leave-one-year-out score: groups ${lg.toPrecision(3)}, none ${ln.toPrecision(3)}: ${useG ? 'group levels' : 'no groups'}; the winner’s score is optimistic (CrossFit.integral_min_score_le)` : 'no groups in the data, or a kind of pair missing: no groups' };
-    f.steps = f.steps.concat([choice]);
-    f.branch = branch;
-    f.notes = (f.notes || []).concat([g ? `Held-out score with groups ${lg.toPrecision(3)}, without ${ln.toPrecision(3)}: ${useG ? 'group levels' : 'no groups'}.` : 'No groups in the data: BLUP on corrBS’s K̂.']);
-    return Object.assign(f, { loyoGroups: g ? { groups: lg, none: ln, useGroups: useG } : null, groupFit: g });
+    const notes = (f.notes || []).concat([g ? `Held-out score with groups ${lg.toPrecision(3)}, without ${ln.toPrecision(3)}: ${useG ? 'group levels' : 'no groups'}.` : 'No groups in the data: BLUP on corrBS’s K̂.']);
+    return derive(f, { branch, notes, loyoGroups: g ? { groups: lg, none: ln, useGroups: useG } : null, groupFit: g }, () => f.steps.concat([choice]));
   }
 
   /** The BLUP on the table the signal prefers: fitBLUPTaper or fitBLUP (studies/runs/taper-signal.js). */
@@ -1322,12 +1352,11 @@
     const choice = { name: 'taper signal', formula: F.taperSignal, values: [sig.lossTaper, sig.lossCommon], badge: 'not proved yet', gap: 'G2',
       note: `r̄_d: the average estimated correlation (thesis Σ̂) of the pairs at distance d, n_d of them, r̄ over all pairs; ${sig.preferTaper ? 'falls with distance: BLUP taper' : 'no clear fall: BLUP on corrBS’s K̂'}` };
     const tail = new Set(['b', 'BLUP weights', 'rates']);
-    f.steps = [f.steps[0], choice].concat(f.steps.slice(1).map((x) => (tail.has(x.name) ? x : Object.assign({}, x, { branch }))));
-    f.branch = branch;
-    f.notes = (f.notes || []).concat([sig.preferTaper
+    const explain = () => [f.steps[0], choice].concat(f.steps.slice(1).map((x) => (tail.has(x.name) ? x : Object.assign({}, x, { branch }))));
+    const notes = (f.notes || []).concat([sig.preferTaper
       ? `The estimated correlation falls with distance (taper loss ${sig.lossTaper.toFixed(2)} < common ${sig.lossCommon.toFixed(2)}): BLUP taper, ρ̂ = ${sig.rho.toFixed(2)}.`
       : `No clear fall of the correlation with distance (taper loss ${sig.lossTaper.toFixed(2)} ≥ common ${sig.lossCommon.toFixed(2)}): BLUP on corrBS’s K̂.`]);
-    return Object.assign(f, { signal: sig });
+    return derive(f, { branch, notes, signal: sig }, explain);
   }
 
   /**
@@ -1580,37 +1609,40 @@
     }
     const offs = [];
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) offs.push(Sig[i][j]);
-    const steps = [
-      { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
-      { name: 'Σ̂ diagonal', formula: F.sigDiag, values: v, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
-      { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; J(J−1)/2 pairs' },
-    ];
-    if (o.common) {
-      steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', hyp: 'commonCov', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', note: 'unbiased when every off-diagonal covariance is the same c' });
-    }
-    steps.push(
-      { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
-      { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
-    );
-    if (proj) steps.push(projStep(proj));
-    const dampProved = psd && diagPos && theta < 1, sigK = proj ? 'Σ̂⁺' : 'Σ̂';
-    steps.push(
-      dist ? taperStep(rhoT, lags, psd && tau2 > 0, !!proj)
-        : { name: 'damped K̂', formula: `${proj ? F.dampedP : F.damped};  θ = ${theta}`, values: [theta], badge: dampProved ? 'proved' : 'not proved yet', lean: dampProved ? 'Credibility.posDef_shrinkOffDiag' : null, gap: 'G2', note: (dampProved ? `${sigK} ⪰ 0 with a positive diagonal, so K̂ ≻ 0 for any θ < 1` : `${sigK} is not positive semidefinite with a positive diagonal: K̂ ≻ 0 checked numerically at θ = ${theta}, not by a theorem`) + `; θ̂ = ${thetaFit} by the plug-in rule S3 (${F.dampRule}): the plug-in of the table-optimal θ* = s²/(s² + V) (Damping.bestTheta_optimal); optimal for the rates not proved (G2)` },
-    );
-    if (o.common && tau2 > 0) {
+    const explain = () => {
+      const steps = [
+        { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
+        { name: 'Σ̂ diagonal', formula: F.sigDiag, values: v, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self' },
+        { name: 'Σ̂ off-diagonal', formula: F.sigOff, values: offs, summary: true, badge: 'proved', lean: 'Credibility.Unequal.sigRhoHat_unbiasedMean', note: 'unbiased; J(J−1)/2 pairs' },
+      ];
+      if (o.common) {
+        steps.push({ name: 'common covariance', formula: F.common, values: [cbar], badge: 'proved', hyp: 'commonCov', lean: 'Credibility.Unequal.commonCovHat_unbiasedMean_of', note: 'unbiased when every off-diagonal covariance is the same c' });
+      }
       steps.push(
-        { name: 'z', formula: F.zEq, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_of_equalCov' },
-        { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.Core.b_eq_of_equalCov' },
+        { name: 'ĉⱼ', formula: F.cj, values: c, badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.cHatCommon_unbiasedMean' : 'Credibility.Unequal.cHat_unbiasedMean', note: o.common ? 'with the common ĉ: unbiased under a common covariance' : null },
+        { name: 'τ̂²', formula: F.tau, values: [tauRaw], badge: 'proved', hyp: o.common ? 'commonCov' : null, lean: o.common ? 'Credibility.Unequal.tauHatCommon_unbiasedMean' : 'Credibility.Unequal.tauHat_unbiasedMean', note: tauRaw <= 0 ? 'negative: truncated to 0 (eq. (40))' : null },
       );
-    } else {
+      if (proj) steps.push(projStep(proj));
+      const dampProved = psd && diagPos && theta < 1, sigK = proj ? 'Σ̂⁺' : 'Σ̂';
       steps.push(
-        { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
-        { name: 'z', formula: F.z26, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },
+        dist ? taperStep(rhoT, lags, psd && tau2 > 0, !!proj)
+          : { name: 'damped K̂', formula: `${proj ? F.dampedP : F.damped};  θ = ${theta}`, values: [theta], badge: dampProved ? 'proved' : 'not proved yet', lean: dampProved ? 'Credibility.posDef_shrinkOffDiag' : null, gap: 'G2', note: (dampProved ? `${sigK} ⪰ 0 with a positive diagonal, so K̂ ≻ 0 for any θ < 1` : `${sigK} is not positive semidefinite with a positive diagonal: K̂ ≻ 0 checked numerically at θ = ${theta}, not by a theorem`) + `; θ̂ = ${thetaFit} by the plug-in rule S3 (${F.dampRule}): the plug-in of the table-optimal θ* = s²/(s² + V) (Damping.bestTheta_optimal); optimal for the rates not proved (G2)` },
       );
-    }
-    steps.push({ name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.BlendMoments.bestZ_optimal', note: `the parameters are plugged in: the formulas are optimal for the true K, τ²; off-balance ${(100 * offBal).toFixed(2)}%` });
-    return { means: m, z, b, mu: res.mu, rates: res.rates, warnings, flags, K, theta, thetaFit, tauRaw, tau2, cbar, steps, rhoTaper: rhoT, rhoFit, lags };
+      if (o.common && tau2 > 0) {
+        steps.push(
+          { name: 'z', formula: F.zEq, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_of_equalCov' },
+          { name: 'b', formula: F.bOfZ, values: b, badge: 'proved', lean: 'Credibility.Core.b_eq_of_equalCov' },
+        );
+      } else {
+        steps.push(
+          { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
+          { name: 'z', formula: F.z26, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },
+        );
+      }
+      steps.push({ name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.BlendMoments.bestZ_optimal', note: `the parameters are plugged in: the formulas are optimal for the true K, τ²; off-balance ${(100 * offBal).toFixed(2)}%` });
+      return steps;
+    };
+    return withSteps({ means: m, z, b, mu: res.mu, rates: res.rates, warnings, flags, K, theta, thetaFit, tauRaw, tau2, cbar, rhoTaper: rhoT, rhoFit, lags }, explain);
   }
 
   /**
@@ -1694,13 +1726,14 @@
    */
   function vcEstimate(data, opts) {
     const J = data.X.length, T = data.X[0].length, nj = requireYears(data), { wt, m } = cohortMeans(data), N = pairCounts(data, wt);
-    const S = [], Q = [];
+    const S = data.X.map(() => new Array(J)), Q = data.X.map(() => new Array(J));   // Sᵢⱼ symmetric; Qᵢⱼ only for i ≤ j
     for (let i = 0; i < J; i++) {
-      S.push([]); Q.push([]);
-      for (let j = 0; j < J; j++) {
+      const wi = data.w[i], xi = data.X[i], mi = m[i];
+      for (let j = i; j < J; j++) {
+        const wj = data.w[j], xj = data.X[j], mj = m[j];
         let s = 0, q = 0;
-        for (let t = 0; t < T; t++) { const c = Math.sqrt(data.w[i][t] * data.w[j][t]); s += c; q += c * (data.X[i][t] - m[i]) * (data.X[j][t] - m[j]); }
-        S[i].push(s); Q[i].push(q);
+        for (let t = 0; t < T; t++) { const c = Math.sqrt(wi[t] * wj[t]); s += c; q += c * (xi[t] - mi) * (xj[t] - mj); }
+        S[i][j] = S[j][i] = s; Q[i][j] = q;
       }
     }
     // one observed year: no own variance (NaN), ζⱼ = 0 below, so σ̃ⱼ² = σ̂²; `var2` the regions that do have one
@@ -1873,7 +1906,7 @@
     // (S175 worlds, J = 10), so ≥ 0.6 also shows in about 20% of the draws where the variance is flat.
     const levelNoise = !pooled ? levelNoiseLink(p.own, m) : null;
     if (levelNoise && levelNoise.flag) notes.push(`σ̂ⱼ² rises with μ̂ⱼ across the ${J} regions (rank correlation ${levelNoise.r.toFixed(2)}): region variances then give high-level regions less weight and the portfolio level μ̂ reads low (Finding 117, Core.Estimates.integral_randomLin_tilt_sub_nonpos; S175: 8–18% low when the variance grows like the level, about 2% when it is flat). One pooled σ̂² removes it (the pooled variants).`);
-    const steps = [
+    const explain = () => [
       { name: 'region means', formula: F.means, values: m, badge: 'proved', lean: 'Credibility.Model.a_special', note: 'aⱼₜ = wⱼₜ/wⱼ* (eq. (29))' },
       { name: 'σ̂ⱼ²', formula: F.vcSigma, values: p.own, badge: 'proved', lean: 'Credibility.Model.sigRhoHat_self', note: `pooled σ̂² = ${p.pooled.toPrecision(4)}` },
       ...(pooled ? [
@@ -1889,7 +1922,7 @@
       { name: 'z', formula: F.z26, values: z, badge: 'proved', lean: 'Credibility.Core.bestZ_eq' },
       { name: 'rates', formula: F.rates, values: rates, badge: 'proved', lean: 'Credibility.BlendMoments.bestZ_optimal', note: `the parameters are plugged in: the formulas are optimal for the true K, τ²; off-balance ${(100 * offBal).toFixed(2)}%` },
     ];
-    return { means: m, z, b, mu, rates, warnings, notes, flags, expected, levelNoise, K, tauRaw: p.tauRaw, tau2: p.t2, rho: p.rho, rhoRaw: p.rhoRaw, sigma2: p.s2, between: p.between, theta: 1, steps };
+    return withSteps({ means: m, z, b, mu, rates, warnings, notes, flags, expected, levelNoise, K, tauRaw: p.tauRaw, tau2: p.t2, rho: p.rho, rhoRaw: p.rhoRaw, sigma2: p.s2, between: p.between, theta: 1 }, explain);
   }
 
   /**
@@ -1914,18 +1947,18 @@
   /** The BLUP's rates, weights and plug-in level MSE on a fitted base's K̂ and τ̂² (Core.blupWeight_optimal). */
   function blupOn(base) {
     const { K, tau2, means: m, b } = base, J = m.length;
-    const D = m.map((_, j) => blupWeight(K, tau2, j));
+    const D = blupRows(K, tau2);
     const rates = D.map((d) => sum(d.map((x, i) => x * m[i])));
     const c = D.map((d, j) => d[j]);
     const levelMSE = D.map((d, j) => linMse(K, tau2, j, d));
     const negOther = D.filter((d, j) => d.some((x, i) => i !== j && x < 0)).length;
     const warnings = base.flags.tauNeg ? [base.warnings.find((w) => w.startsWith('τ̂²')) || 'τ̂² ≤ 0, set to 0: every region gets the portfolio level'] : [];
-    const steps = base.steps.filter((s) => !['b', 'z', 'rates'].includes(s.name)).concat([
+    const explain = () => base.steps.filter((s) => !['b', 'z', 'rates'].includes(s.name)).concat([
       { name: 'b', formula: F.gls, values: b, badge: 'proved', lean: 'Credibility.glsWeight_optimal' },
       { name: 'BLUP weights', formula: F.blupD, values: c, badge: 'proved', lean: 'Credibility.Core.blupWeight_optimal', note: `the weights sum to 1 and use every region individually; ${negOther} region(s) give some other region a negative weight` },
       { name: 'rates', formula: F.blupRates, values: rates, badge: 'proved', lean: 'Credibility.Core.Estimates.blup_mse_optimal', note: 'the parameters are plugged in: optimal among all unbiased linear predictors for the true K, τ²' },
     ]);
-    return { means: m, z: null, b, c, weights: D, mu: base.mu, rates, warnings, notes: [], flags: { tauNeg: base.flags.tauNeg }, K, tau2, rho: base.rho, theta: base.rhoTaper == null ? 1 : null, levelMSE, steps };
+    return withSteps({ means: m, z: null, b, c, weights: D, mu: base.mu, rates, warnings, notes: [], flags: { tauNeg: base.flags.tauNeg }, K, tau2, rho: base.rho, theta: base.rhoTaper == null ? 1 : null, levelMSE }, explain);
   }
 
   /**
@@ -1950,7 +1983,7 @@
     const z = d.map((di) => t2 / di), y = z.map((zj, j) => -zj * s[j] * g);
     const rest = z.map((zj, j) => 1 - zj - y[j]);
     const weights = z.map((zj, j) => ws.map((x, i) => (i === j ? zj : 0) + y[j] * x + rest[j] * b[i]));
-    const exact = m.map((_, j) => blupWeight(f.K, t2, j));
+    const exact = blupRows(f.K, t2);
     const gap = weights.map((w, j) => Math.max(...w.map((x, i) => Math.abs(x - exact[j][i]))));
     const dot = (w) => sum(w.map((x, i) => x * m[i]));
     const rates = weights.map(dot), rateGap = rates.map((x, j) => x - dot(exact[j]));
@@ -2010,7 +2043,7 @@
         const p = vcEstimateLess(sub, { pooled: true }), sd = p.s2.map(Math.sqrt);
         const K = S.map((row, i) => row.map((x, j) => (i === j ? p.s2[i] / wt[i] + p.t2 : p.rho * sd[i] * sd[j] * x / (wt[i] * wt[j]))));
         const c = new Array(J).fill(0);
-        for (let j = 0; j < J; j++) blupWeight(K, p.t2, j).forEach((x, i) => { c[i] += wt[j] / wall * x; });
+        blupRows(K, p.t2).forEach((d, j) => d.forEach((x, i) => { c[i] += wt[j] / wall * x; }));
         // Unequal histories: a region with no cell in year s (w = 0, X = 0) cannot carry weight, or the level reads low;
         // the weights go to the regions observed that year, renormalised to sum to 1 (they still depend only on the other years).
         if (data.w.some((row) => !(row[s] > 0))) {
@@ -2038,7 +2071,7 @@
     const { wt, m } = cohortMeans(data), wall = sum(wt);
     const cf = opts && opts.target === 'crossFit' ? crossFitLevel(data) : null;
     const D = cf ? cf.level - sum(wt.map((x, j) => x * f.rates[j])) / wall : sum(wt.map((x, j) => x * (m[j] - f.rates[j]))) / wall;
-    const out = Object.assign({}, f, { rates: f.rates.map((x) => x + D), shift: D, balanced: true, balanceTarget: cf ? 'crossFit' : 'exposure' });
+    const out = derive(f, { rates: f.rates.map((x) => x + D), shift: D, balanced: true, balanceTarget: cf ? 'crossFit' : 'exposure' });
     const W = weightsOf(f);
     if (W) {
       const g = wt.map((x, i) => ((cf ? cf.cbar[i] * wall : x) - sum(W.map((d, k) => wt[k] * d[i]))) / wall);
@@ -2057,16 +2090,16 @@
     let fb16 = '';
     if (!cf && W && f.K && !f.L && f.tau2 > 0) {
       let price = 0, mse = 0;
+      const best = blupRows(f.K, f.tau2);
       W.forEach((dj, j) => {
-        const e = blupWeight(f.K, f.tau2, j).map((x, i) => dj[i] - x);
+        const e = best[j].map((x, i) => dj[i] - x);
         price += wt[j] * sum(e.map((x, i) => x * sum(f.K[i].map((k, l) => k * e[l]))));
         mse += wt[j] * linMse(f.K, f.tau2, j, dj);
       });
       out.shiftBound = price / mse;
       fb16 = `on K̂ this shift is at most ${(100 * out.shiftBound).toFixed(1)}% of the fit's MSE behind the best balanced correction (the fit's price against the BLUP; Core.commonShift_le_add_blendPrice, Finding 16); `;
     }
-    out.steps = (f.steps || []).concat([Object.assign({}, st, { values: [D], note: `D = ${D >= 0 ? '+' : '−'}${(100 * Math.abs(D)).toFixed(2)}% of the tariff; ` + fb + fb16 + st.note })]);
-    return out;
+    return withSteps(out, () => (f.steps || []).concat([Object.assign({}, st, { values: [D], note: `D = ${D >= 0 ? '+' : '−'}${(100 * Math.abs(D)).toFixed(2)}% of the tariff; ` + fb + fb16 + st.note })]));
   }
 
   /**
@@ -2133,10 +2166,9 @@
       + (cf ? '' : 'no cross-fitted level (fewer than 3 years); ')
       + `bias readout: the unbalanced rates sit ${(100 * Math.abs(D)).toFixed(2)}% ${D > 0 ? 'below' : 'above'} the ${tgt.name}, ± ${(200 * seD).toFixed(2)}% (2 SE), `
       + `an estimate of the raw portfolio's ${D > 0 ? 'under' : 'over'}-pricing${on ? ' (removed by the shift)' : ' (kept: removing it would add more error than it saves)'}. In simulation: regret at most 6.9 points of the floor against 205.6 for always balancing (7.9 against 112.9 with volumes varying by year)`;
-    const base = on ? balanceFit(f, data, tgt.opts) : Object.assign({}, f);
+    const base = on ? balanceFit(f, data, tgt.opts) : f;
     const step = Object.assign({}, BALANCE_AUTO_STEP, { values: [rel, D], note: note + '. ' + BALANCE_AUTO_STEP.note });
-    const steps = (on ? base.steps.slice(0, -1) : (f.steps || [])).concat([step]);
-    return Object.assign(base, { steps, balanceAuto: info });
+    return derive(base, { balanceAuto: info }, () => (on ? base.steps.slice(0, -1) : (f.steps || [])).concat([step]));
   }
 
   /** opts.balance: true (exposures), 'crossFit' or 'auto' (balanceAuto). */
@@ -2189,7 +2221,7 @@
   function jackknifeMSEPBlup(data) {
     const p = vcEstimate(data), { m, wt, S } = p;
     const on = (q) => {
-      const K = vcBlend(q, wt, S, m).K, D = m.map((_, j) => blupWeight(K, q.t2, j));
+      const K = vcBlend(q, wt, S, m).K, D = blupRows(K, q.t2);
       return { rates: D.map((d) => sum(d.map((x, i) => x * m[i]))), g: D.map((d, j) => linMse(K, q.t2, j, d)) };
     };
     return jackknifeYears(data, on(p), (d) => on(vcEstimateLess(d)));
@@ -3168,9 +3200,9 @@
   return {
     isPlugIn, hypothesisCheck, thesisExample, taperSignal, fitBLUPAuto, fitVCGP, loyoLoss, fitBLUPLoyo, gainPrice, blupBlendSpread, bsPriceLaw, crossTermBS, bsSE, noiseShape, noiseCumulants,
     DEFAULTS, MODELS, FITS, F, NOTATION, RECIPES, stepMeta, recipeNotation, recipeText,
-    rng, solve, cholesky, makeWorld, noiseFactor, trueK, draw,
+    rng, solve, solveMany, cholesky, makeWorld, noiseFactor, trueK, draw,
     cohortMeans, blend, bestBlendWeights, blendMSE,
-    eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
+    eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
     maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,

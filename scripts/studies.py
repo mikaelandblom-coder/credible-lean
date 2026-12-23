@@ -5,6 +5,7 @@ One manifest row per saved output (and per script without one): the script, its 
 source, the commit whose copy of the repo gives the saved output, and what a rerun showed.
 
   python3 scripts/studies.py --check                 every script and saved output has a row (CI)
+  python3 scripts/studies.py ci                      rerun the quick reference rows ("ci": true) on the working files; they must be identical
   python3 scripts/studies.py show blup-price         one row in words, with the short reference
   python3 scripts/studies.py rerun blup-price        rerun on the recorded commit, compare with the saved output
   python3 scripts/studies.py save my-study.js 400            run a committed script at HEAD, save its output and add its row
@@ -173,9 +174,24 @@ def check():
     return 1 if bad else 0
 
 
+def ci(limit=120):
+    """The guard: the rows marked "ci" give their saved output on the code as it is now, or a fit changed its meaning."""
+    bad = 0
+    for r in (r for r in load() if r.get('ci')):
+        st, detail, secs, text = execute(r, 'WORK', limit)
+        print(f'{key(r)}: {st}{" — " + detail if detail else ""} ({secs:.1f} s)')
+        if st != 'identical':
+            bad += 1
+            a, b = [normal(t).split('\n') for t in ((RUNS / f'{r["out"]}.out.txt').read_text(encoding='utf8'), text)]
+            print('\n'.join(list(difflib.unified_diff(a, b, 'saved', 'now', lineterm='', n=0))[:40]))
+    if bad:
+        print('A changed number: if it is meant, give the fit a new name and keep the old one (studies/ENGINE.md, "Guard"). Never edit the saved output.')
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', nargs='?', choices=['show', 'rerun', 'save'])
+    ap.add_argument('cmd', nargs='?', choices=['show', 'rerun', 'save', 'ci'])
     ap.add_argument('id', nargs='?')
     ap.add_argument('args', nargs='*')
     ap.add_argument('--as', dest='name')
@@ -187,6 +203,8 @@ def main():
     o = ap.parse_intermixed_args()
     if o.check:
         return check()
+    if o.cmd == 'ci':
+        return ci()
     if not o.cmd or not o.id:
         ap.print_help()
         return 2
