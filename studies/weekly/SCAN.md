@@ -36,7 +36,16 @@ Sources, all open access only (no publisher or library PDFs):
    stores no connectors, so these tools are usually absent: then use the OpenAlex topic query
    (keep hits whose `primary_location.landing_page_url` contains arxiv.org), and the Semantic Scholar API (`api.semanticscholar.org/graph/v1/paper/search`,
    `publicationDateOrYear=<start>:`), and say "no connectors" under "Blocked or thin".
-3. Papers cited by, or citing, a paper already in `studies/literature.md` are worth one look.
+3. **SSRN working papers** (added 2026-12-23), through OpenAlex; `ssrn.com` itself refuses automated
+   fetches (403). Query: `filter=primary_location.source.id:S4210172589,from_publication_date:<60 days
+   ago>,title_and_abstract.search:"credibility theory"|"credibility premium"|"credibility model"|"experience
+   rating"|"small area estimation"|"insurance pricing"|"ratemaking"|"claims reserving"|"empirical Bayes"`.
+   The 60 days are on purpose: new SSRN papers reach OpenAlex late (tested 2026-12-23: none from
+   December, about 8 since September). Drop what earlier digests have. If `WebSearch` is available, also run one search with
+   `allowed_domains: ["papers.ssrn.com"]`: it finds papers OpenAlex lacks. These are abstract only
+   unless an open copy exists elsewhere (try arXiv by title). Published since? Cite that version
+   (CLAUDE.md, "Drafts and published versions").
+4. Papers cited by, or citing, a paper already in `studies/literature.md` are worth one look.
 
 Topic terms (the repo's own subjects): credibility, Bühlmann–Straub, hierarchical / regression /
 multivariate / evolutionary credibility, correlated or dependent cohorts, BLUP / EBLUP / small-area

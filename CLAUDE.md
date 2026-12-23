@@ -342,6 +342,13 @@ finished items move to `studies/PLAN-done.md`.
   handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.
+- Drafts and published versions (owner, 2026-12-23; SSRN, arXiv, any preprint): cite the published
+  version when there is one. If only the draft was read, the `literature.md` entry says so, and a specific claim
+  (theorem number, result) is checked against the published version before a document relies on it. With no published
+  version, cite the draft as "working paper" with its date and SSRN/arXiv number. Before an
+  article is posted, recheck whether its cited drafts have been published.
+- SSRN: search with `WebSearch` (`allowed_domains: ["papers.ssrn.com"]`) or OpenAlex (source
+  `S4210172589`); the site refuses automated fetches, so read an open copy elsewhere or ask the owner to attach the PDF.
 - Weekly scan (owner, 2026-12-06): a scheduled task follows `studies/weekly/SCAN.md`
   and commits a digest `studies/weekly/<date>.md` to `main`. A paper you use moves from the
   digest into `studies/literature.md`; tune the scan by editing `SCAN.md`.
