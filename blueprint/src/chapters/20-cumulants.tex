@@ -2733,7 +2733,9 @@ $m_2(G, v, \kappa) = (\sum_s G_{ss}v_s)^2 + 2\sum_{s,r}G_{sr}^2v_sv_r + \sum_s\k
   the accident year's own level ($A$), carried whole by the projection, and the undeveloped cells ($B/p$). Rescaled by $w\,p$ it is $w(Ap+B)$, so a young row's
   rescaled noise over a mature one's is $(Ap+B)/(A+B)\in[p,1]$, and its best weight relative to a mature row is $1/(s+(1-s)/p)$, $s=A/(A+B)$: $p$ only when $A=0$.
   A size law in $w$ alone leaves the ratio at $1$. On the CAS triangle the ratio is $0.25\approx p$ in the largest third of the companies and near $1$ in the others
-  (S191): the gap of the youngest ultimates is the year part of large companies. Not yet in Lean.
+  (S191): the gap of the youngest ultimates sits in the large companies. \emph{Corrected 2026-12-23 (S217):} it is a lag effect, not one accident year ($0.37$ over ten accident years, bootstrap
+  $0.25$--$0.51$), but the projection carries about $65\%$ of a large company's year deviation, not all of it, so the formula with $A$ carried whole overstates a young year's weight
+  there: by inverse variance it is about two thirds of a mature year's. Not yet in Lean.
 \end{remark}
 
 \begin{lemma}[Spread as a quadratic form]\label{lem:sum_sq_dev}

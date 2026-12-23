@@ -1932,7 +1932,8 @@ and any correlations; over all portfolios this is exactly the safe range (\findi
 tariff, the own-data part of the rule helps as long as no difference between cohorts has
 more than twice the variance the working $k$ gives it. The own-experience half is the same
 statement read for the noise: the rule is the cohort's own mean minus a prediction of its
-noise. This half is classical: it is the condition under which ridge regression with prior
+noise. The first half, for one risk with a known mean, is in Meyers (1985): a credibility below twice
+the best one beats no credibility. The second is classical too: it is the condition under which ridge regression with prior
 information beats least squares (Theobald 1974; Swindel 1976; Farebrother 1984), here
 averaged over the levels, as in Tamaschke, Trenkler and Wei (1997). The stated error
 behaves alike: if nothing has more than $\kappa$ times its working variance, the true error
@@ -3446,8 +3447,9 @@ ultimates is a predictor from the triangle's cells, so the right moments are tho
 not ``true loss ratios plus an independent SE$^2$'' (\hb{res:ultPricing}{143}), and the volume rule $w\cdot p$ holds for any covariance of the
 years' levels and for past and current years alike; the current year's own noise enters at full
 volume in the target covariance (\finding{89}). The discount to $p$ assumes no year effect: a
-deviation of the accident year's own level is carried whole by the projection, so for a large company
-a young year can deserve nearly a mature year's weight (\finding{123}). A chain-ladder
+deviation of the accident year's own level already shows, in part, in the projection. On CAS paid workers' compensation
+a year seen at lag~1 ($p=0.24$) deserves about two thirds of a mature year's weight in the largest third of the companies
+(bootstrap $0.47$--$0.99$) and about a tenth in the smallest ($0.05$--$0.30$) (\finding{123}, \study{217}). A chain-ladder
 ultimate then enters as an observation with volume $w\cdot p$ (\hb{res:ultCL}{144}), and Bornhuetter--Ferguson and
 Benktander are recodes of it, so feeding them with their SE as if independent shrinks twice
 (\hb{res:ultBF}{145}). A year's ultimate loss ratio is predicted best by Bornhuetter--Ferguson

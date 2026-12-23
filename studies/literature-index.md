@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-546 papers: 129 full text, 298 abstract only, 91 not read, 28 not stated; 132 in references.tex.
+550 papers: 129 full text, 298 abstract only, 91 not read, 32 not stated; 133 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -191,7 +191,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gibbs, Cherian & Candès | 2025 | Conformal prediction with conditional guarantees | §10cc | abstract only | no |
 | Gigante, Picech & Sigalotti | 2013 | Prediction error for credible claims reserves: an h-likelihood approach | §10ax | abstract only | no |
 | Giles & Giles | 1993 | Pre-test estimation and testing in econometrics: recent developments | §10x | not read | no |
-| Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af | not stated | no |
+| Gillam | 1992 | Parametrizing the Workers Compensation Experience Rating Plan | §10af, §10cy | not stated | no |
 | Gisler | 1980 | Optimum trimming of data in the credibility model | §10r, §10ag, §10an | full text | yes |
 | Gisler & Reinhard | 1993 | Robust credibility | §5, §10r, §10ag, §10an, §10l | full text | yes |
 | Gisler & Kollöffel | 2003 | Multidimensional credibility applied to estimating the frequency of big claims | §7a | not read | no |
@@ -238,6 +238,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
 | Herrendörfer, Tuchscherer & Dietl | 1999 | Die Robustheit von BLUP und EBLUP | §10cj | abstract only | no |
 | Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch | not read | no |
+| Hewitt | 1967 | Loss ratio distributions: a model | §10cy | not stated | no |
 | Hewitt | 1971 | Credibility for severity | §7 | not stated | no |
 | Hindmarsh & Steel | 2021 | Estimating the RMSE of small area estimates without the tears | §10ao | abstract only | no |
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
@@ -342,7 +343,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack & Fackler | 2003 | Exposure-rating in liability reinsurance | §10bh, §10bo | abstract only | no |
 | Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bk, §10bl | full text | yes |
 | Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
-| Mahler | 1986 | An actuarial note on credibility parameters | §10cs | full text | yes |
+| Mahler | 1986 | An actuarial note on credibility parameters | §10cs, §10cy | full text | yes |
+| Mahler | 1993 | Discussion of Gillam's paper | §10cy | not stated | no |
+| Mahler | 1998 | Credibility with shifting risk parameters, risk heterogeneity, and parameter uncertainty | §10cy | not stated | no |
 | Maiti, Ren & Sinha | 2014 | Prediction Error of Small Area Predictors Shrinking Both Means and Variances | §10an | full text | no |
 | Maples, Bell & Huang | 2009 | Small area variance modeling with application to county poverty estimates from the American Community Survey | §10az | abstract only | no |
 | Maranzano, Mattera & Sugasawa | 2026 | , "Small area estimation under spatial regimes: spatially clustered Fay–Herriot models for agricultural indicators", arXiv:2608.13638 (v1, 2026-08-13). - | §10p | not stated | no |
@@ -358,6 +361,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Merz & Wüthrich | 2007 | Prediction error of the chain ladder reserving method applied to correlated run-off triangles | §10ba, §10bd, §10bi, §10bj, §10bl, §10ax | full text | yes |
 | Merz & Wüthrich | 2008 | Modelling the claims development result for solvency purposes | §10bl | full text | yes |
 | Merz, Wüthrich & Hashorva | 2013 | Dependence modelling in multivariate claims run-off triangles | §10bn | full text | no |
+| Meyers | 1985 | An analysis of experience rating | §10cy | not stated | yes |
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |

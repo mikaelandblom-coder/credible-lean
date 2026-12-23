@@ -27,7 +27,7 @@ The numbers are the article's own. Create-before-posting rule: the posted PDF li
 | **121** size belongs in `z`, not in the within-company weights | Proposition 2.3 and Section 3 (S183–S189, `notes/size-exponent.md`); the second-order selection rule for the fitted exponent (`notes/size-exponent.md` §3) is not stated, as in the Finding |
 | **122** a drifting level moves the best factor to `ρz*` | Section 3, "A level that drifts" (S190); the estimated `ρ` and why 1988–90 persists weakly stay open |
 | 69 class noise: premium weights with `z` from the class noise are the BLUP | the model of Proposition 2.3 (uncorrelated companies, class noise `σⱼ²`); its BLUP statement is the case `v ∝ w`, `z = z*` |
-| 89 estimated ultimates as pricing data (`w·p`) | the volume rule `w p` of Section 3 is article 3's Proposition 5.1; the lag-1 rescaled noise (0.19 against 0.44) is the open question of "What is not settled" |
+| 89 estimated ultimates as pricing data (`w·p`) | the volume rule `w p` of Section 3 is article 3's Proposition 5.1; the lag-1 rescaled noise (0.19 against 0.44) is explained in "What is not settled" (S217, `article8-lag-year.js`) |
 | 116, 117 noise growing with the level biases the fitted mean | not used: estimation (article 2) |
 
-Open: the lag-1 rescaled noise `0.19` against `0.44` over all years; under `ν₀/(w^κ p)` the share `p` cancels (Google Deep Review, `paper/reviews/2026-12-20-deepreview-article3-review.md`, section B). It needs a study splitting the lag-1 and all-years fits by company tercile.
+The lag-1 rescaled noise `0.19` against `0.44`: answered 2026-12-23 by `article8-lag-year.js` (S217); intervals of the held-out comparison: `article8-safe.js` (S218). Neither is in Lean.

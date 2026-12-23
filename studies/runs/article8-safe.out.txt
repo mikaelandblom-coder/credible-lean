@@ -1,0 +1,61 @@
+S218: one noise level for all sizes against no credibility at all. CAS paid workers' compensation, 83 companies
+
+PART 1, ten years, size-in-the-factor moments taken as true: kB 0.287, nu0 0.0473, tau^2 0.00972;  one noise level: nu 0.4375, tau^2 0.00567, k 77.15 $M
+  the one k is right at mean premium 48.25 $M; within a factor two between 18.25 and 127.59 $M (factor 6.99); the companies run from 0.22 to 290.5 $M
+  counts all / smallest / middle / largest third (27 / 28 / 28):  k more than twice the right one 59 / 27 / 28 / 4;  less than half 4 / 0 / 0 / 4
+  worse than the company's own mean 38 / 19 / 19 / 0;  worse than the collective mean 0 / 0 / 0 / 0
+  third 1: median premium 0.90 $M, k/k_j 17.13, z of the one-level rule 0.064, right z 0.572, factor price over best error 98.5 % (max 123.3 %)
+  third 2: median premium 5.61 $M, k/k_j 4.77, z of the one-level rule 0.366, right z 0.717, factor price over best error 58.4 % (max 114.4 %)
+  third 3: median premium 34.71 $M, k/k_j 1.28, z of the one-level rule 0.772, right z 0.813, factor price over best error 4.6 % (max 14.4 %)
+  bootstrap (B = 1000): kB [0.21, 0.38];  worse than own [0, 71];  worse than collective [0, 0];  k > 2k_j [42, 78];  k < k_j/2 [0, 9];  tau^2 > 0 in 100.0 %
+
+PART 2, held out; per company; thirds smallest / middle / largest, then all. Change in error of the first rule against the second, % (negative: first is better), company bootstrap 95 %, share of replicates > 0
+
+  train 1988-92: 83 companies;  check R6 against R1 per company -7.0 %
+   target: ultimates (primary)
+     R1 vs own : 7.1 [-39.9, 93.5] 63%  |  -3.7 [-29.0, 31.2] 32%  |  -4.0 [-11.5, 3.5] 12%  |  1.0 [-22.8, 29.0] 57%
+     R1 vs coll: -9.2 [-18.1, -0.8] 1%  |  1.6 [-17.2, 23.4] 52%  |  0.5 [-16.8, 27.5] 51%  |  -3.9 [-11.3, 2.6] 11%
+     R6 vs own : -8.0 [-37.9, 38.5] 39%  |  -4.4 [-22.8, 13.5] 20%  |  -4.8 [-12.5, 2.2] 9%  |  -6.1 [-21.9, 9.7] 25%
+     R6 vs coll: -22.0 [-41.7, 3.9] 4%  |  0.9 [-29.1, 32.8] 50%  |  -0.3 [-16.4, 26.7] 46%  |  -10.6 [-23.4, 1.6] 5%
+     R6 vs R1  : -14.1 [-32.2, 6.1] 6%  |  -0.7 [-16.3, 11.1] 47%  |  -0.8 [-4.1, 1.7] 24%  |  -7.0 [-17.1, 2.3] 5%
+   target: actual lag-10 ratios
+     R1 vs own : 5.7 [-35.0, 53.0] 60%  |  -12.0 [-33.4, 8.6] 8%  |  -3.3 [-8.0, 4.7] 25%  |  -3.1 [-18.6, 15.7] 35%
+     R1 vs coll: -6.9 [-15.6, -0.2] 2%  |  6.5 [-7.6, 32.1] 83%  |  0.1 [-17.6, 18.0] 39%  |  -1.0 [-6.4, 4.3] 33%
+     R6 vs own : -7.2 [-34.2, 21.4] 34%  |  -8.9 [-25.1, 1.9] 4%  |  -4.0 [-9.5, 3.1] 16%  |  -7.1 [-17.5, 3.2] 10%
+     R6 vs coll: -18.3 [-35.0, 1.6] 4%  |  10.2 [-12.3, 49.3] 83%  |  -0.7 [-18.1, 15.5] 35%  |  -5.1 [-15.3, 5.1] 17%
+     R6 vs R1  : -12.2 [-26.8, 3.2] 6%  |  3.5 [-7.3, 17.1] 79%  |  -0.7 [-4.2, 1.4] 18%  |  -4.1 [-12.7, 3.4] 14%
+
+  train 1988-90: 73 companies;  check R6 against R1 per company -1.1 %
+   target: ultimates (primary)
+     R1 vs own : -14.6 [-53.1, 87.8] 37%  |  -22.3 [-43.4, -6.6] 1%  |  -5.8 [-19.0, -0.1] 2%  |  -16.4 [-32.6, 7.0] 7%
+     R1 vs coll: -14.0 [-29.8, -0.1] 2%  |  14.3 [-7.6, 40.1] 87%  |  0.3 [-18.1, 43.2] 61%  |  0.4 [-7.9, 11.6] 51%
+     R6 vs own : -28.9 [-46.7, 7.2] 5%  |  -14.3 [-27.6, -7.2] 0%  |  -7.0 [-17.5, -1.4] 1%  |  -17.3 [-26.4, -7.7] 0%
+     R6 vs coll: -28.4 [-57.2, 29.1] 13%  |  26.0 [-11.5, 71.0] 93%  |  -1.1 [-18.5, 43.0] 60%  |  -0.7 [-20.0, 23.3] 46%
+     R6 vs R1  : -16.7 [-48.3, 37.1] 21%  |  10.2 [-4.9, 32.3] 94%  |  -1.3 [-5.2, 6.0] 38%  |  -1.1 [-15.9, 14.6] 42%
+   target: actual lag-10 ratios
+     R1 vs own : -10.3 [-49.6, 89.0] 45%  |  -24.3 [-45.1, -8.6] 1%  |  -2.6 [-16.0, 2.2] 8%  |  -15.4 [-30.2, 4.8] 6%
+     R1 vs coll: -11.4 [-27.0, 0.2] 3%  |  21.1 [-3.7, 56.5] 94%  |  -5.5 [-21.7, 32.9] 49%  |  2.0 [-4.3, 12.3] 68%
+     R6 vs own : -27.2 [-44.7, 6.5] 4%  |  -15.4 [-27.9, -7.9] 0%  |  -4.9 [-15.1, -0.1] 2%  |  -16.6 [-24.4, -8.7] 0%
+     R6 vs coll: -28.1 [-57.1, 18.8] 9%  |  35.4 [-3.6, 89.7] 96%  |  -7.7 [-23.0, 31.5] 46%  |  0.5 [-17.6, 20.9] 53%
+     R6 vs R1  : -18.8 [-49.2, 21.2] 15%  |  11.8 [-2.1, 36.7] 95%  |  -2.4 [-5.9, 4.6] 24%  |  -1.5 [-16.2, 13.4] 40%
+
+  train 1988-94: 91 companies;  check R6 against R1 per company -21.5 %
+   target: ultimates (primary)
+     R1 vs own : 100.8 [8.0, 274.9] 99%  |  10.0 [-12.4, 74.3] 75%  |  -5.2 [-18.7, 8.2] 19%  |  43.5 [4.9, 98.2] 99%
+     R1 vs coll: -4.5 [-10.0, -0.9] 0%  |  -4.0 [-15.5, 2.9] 11%  |  -7.6 [-23.9, 24.0] 30%  |  -4.8 [-10.1, -0.3] 1%
+     R6 vs own : 32.8 [-5.8, 97.5] 95%  |  1.3 [-8.6, 17.5] 54%  |  -5.6 [-14.9, 1.8] 7%  |  12.6 [-3.0, 32.6] 93%
+     R6 vs coll: -36.9 [-56.2, -13.5] 0%  |  -11.6 [-44.1, 7.9] 12%  |  -8.1 [-26.3, 27.4] 33%  |  -25.3 [-41.7, -9.6] 0%
+     R6 vs R1  : -33.9 [-54.0, -11.3] 0%  |  -7.9 [-35.5, 5.5] 14%  |  -0.4 [-7.9, 7.6] 48%  |  -21.5 [-37.4, -7.5] 0%
+   target: actual lag-10 ratios
+     R1 vs own : 80.9 [-11.5, 275.6] 94%  |  -13.1 [-26.4, 17.1] 14%  |  -3.6 [-12.6, 8.7] 25%  |  15.0 [-12.1, 59.2] 85%
+     R1 vs coll: -4.5 [-10.1, 0.3] 4%  |  1.4 [-11.1, 8.5] 55%  |  -2.2 [-19.3, 14.7] 39%  |  -1.9 [-7.3, 2.1] 20%
+     R6 vs own : 17.3 [-16.6, 84.6] 79%  |  -8.1 [-16.6, -1.6] 1%  |  -5.0 [-11.7, 1.8] 6%  |  -0.4 [-10.5, 13.6] 46%
+     R6 vs coll: -38.1 [-59.2, -4.4] 1%  |  7.3 [-25.0, 24.4] 66%  |  -3.6 [-22.9, 15.2] 33%  |  -15.0 [-35.1, 1.8] 4%
+     R6 vs R1  : -35.1 [-56.7, -3.9] 1%  |  5.8 [-18.2, 17.8] 69%  |  -1.4 [-10.1, 3.9] 26%  |  -13.4 [-31.6, 1.3] 4%
+
+PART 3, ten years, one exponent k = 0.339: Nv/N* - 1 in %, premium ratio R = max/min over the years, bound; median (max) by third
+  third 1: 9.5 (29.8);  R 4.76 (13.4);  bound 29.1
+  third 2: 14.8 (117.7);  R 6.34 (72.7);  bound 42.2
+  third 3: 7.4 (64.6);  R 3.60 (89.1);  bound 19.0
+  bound violated: 0 of 83
+  the bound at k = 1/3: R = 1.5, 2, 3, 5, 10: 1.84, 5.43, 14.02, 31.65, 71.43 %

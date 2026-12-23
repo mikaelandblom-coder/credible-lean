@@ -60,8 +60,8 @@ covariances, for uncorrelated companies and a known collective mean. A rule with
 has an error that splits exactly into the best error, a price for a wrong factor and a price for wrong year weights, for every
 law with these moments. Size belongs in the factor; the year weights stay proportional to volume. The split predicts that one exponent
 on the premium helps small companies, which need the right factor, and hurts large ones, whose credibility is high and who pay the wrong year
-weights in full; on held-out years of the triangle it does, and the rule with size in the factor alone keeps the gain without the loss, except in
-one split that the same algebra explains by a drifting level.
+weights in full; on held-out years of the triangle the error moves in these directions. The rule with size in the factor alone is better than one noise level for the smallest companies, by $14$ to $34\%$ in three
+overlapping splits of which one is clear of sampling noise, and no different for the largest.
 Every result is also machine-checked in Lean~4, except those the concordance lists.
 Written with an AI assistant under the author's direction (statement at the end).
 \end{abstract}
@@ -76,8 +76,8 @@ size enters. Fitted with one exponent on the premium, the noise of a company's y
 from one company to the next, yet like one over the premium from one year to the next of the same company. A rule with one exponent on the premium
 sets both at once. Fitted on the early years and scored on the later ones, it beats the classical volume rule by $12$, $13$ and $30\%$ of the
 level error in the smallest third of the companies and loses $3.8$, $6.8$ and $7.6\%$ in the largest third. Letting size enter the credibility
-factor alone, with the year weights kept proportional to volume, keeps the gain for small companies and, in the largest third, is better than the volume
-rule by $0.8$, $1.3$ and $0.4\%$ (Section~\ref{sec:cas}).
+factor alone, with the year weights kept proportional to volume, changes the error by $-14$, $-17$ and $-34\%$ in the smallest third (only the last
+interval excludes $0$) and by $-0.8$, $-1.3$ and $-0.4\%$, no difference, in the largest (Section~\ref{sec:cas}).
 
 A pricing actuary who credibility-weights companies of different size meets the question of where size enters. A company with ten
 times the premium is less noisy, but by how much? And inside one company, should a year with twice the premium count twice? The
@@ -112,7 +112,7 @@ the question that a real triangle asks: the noise level $\sigma_j^2$ differs bet
     price. Size belongs in $\sigma_j^2$, hence in $z$; the year weights stay proportional to volume.
   \item \emph{Evidence on a public triangle} (Section~\ref{sec:cas}). Within a company the noise follows $1/w$; between companies it falls only like
     $c^{-\kappa_B}$ with $\kappa_B$ about one third. One exponent on the premium therefore wins for small companies and loses for large ones on
-    held-out years, as the split says, and the rule with size in the factor alone keeps the gain.
+    held-out years, as the split says; the gain of size in the factor alone is clear in one of three splits.
   \item \emph{A level that drifts} (end of Section~\ref{sec:cas}). If the level scored differs from the level fitted, the split keeps its form and
     the best factor moves from $z^*_j$ to $\rho z^*_j$; this explains the one split in which the size-aware rule loses.
 \end{enumerate}
@@ -134,6 +134,10 @@ Table~\ref{tab:novelty} sets each contribution against the closest work we know 
   Mack (1993); Murphy (1994) &
   The power of the current amount in the variance of the next one in chain-ladder reserving &
   The same power inside a company ($1/w$), a different one between companies (about $c^{-1/3}$), on a public triangle \\
+  Meyers (1985); Gillam (1992) &
+  Workers' compensation experience rating: variance falling slower than one over size, so one constant $k$ gives small insureds too little credibility and large ones too much; the efficiency
+  $2z-z^2/z^*$ of a wrong factor; $k$ as a fitted function of size &
+  The year-weight price beside the factor price, and the noise within a company separated from the noise between companies \\
   B\"uhlmann and Gisler (2005, Chapter~9) &
   Evolutionary credibility: a moving level shrinks the best factor by its autocorrelation &
   The place of that shrinkage in the split, and the held-out split in which it explains a loss \\
@@ -240,7 +244,9 @@ $6.8\%$): the two excess terms of the proposition.
 The rule with both parts right keeps the year weights $w_{jt}p_t$ and lets size enter only
 $\sigma_j^2\propto c_j^{1-\kappa_B}$, hence only $z$. Its change in held-out error against volume $w\,p$ (negative is better; three splits) is $-7.0$, $-1.1$ and $-21.5\%$ per company,
 $-0.2$, $+1.6$, $-0.6\%$ premium-weighted (a tie: bootstrap intervals containing $0$) and $-0.8$, $-1.3$, $-0.4\%$ in the largest third; the only
-loss is $+10\%$, in the middle third of the split with three training years.
+loss is $+10\%$, in the middle third of the split with three training years. In the smallest third the change is $-14$, $-17$ and $-34\%$, with bootstrap intervals
+$-32$ to $6$, $-48$ to $37$ and $-54$ to $-11$. Scored on the actual lag-10 loss ratios instead of the ultimates, the picture is weaker: $-12$, $-19$, $-35\%$ in the smallest third, but
+$+3.5$, $+12$ and $+5.8\%$ in the middle, a loss in every split though each interval contains $0$.
 
 \paragraph{A level that drifts.}
 In that split the companies' deviations in $1988$--$90$ hardly carry over to the later years
@@ -254,21 +260,21 @@ added is its place in the split of Proposition~\ref{prop:size}.
 \paragraph{Caveat.}
 Both rules give the largest companies too much credibility on the held-out years, the same drift, which the model does not contain.
 This is one triangle and fitted moments, an illustration and not a test. (Scripts \texttt{studies/runs/article3-bootstrap.js}, \texttt{article3-sizenoise.js}, \texttt{article3-sizeheldout.js},
-\texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}, \texttt{article3-yeareffect.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
+\texttt{article3-sizecurve.js}, \texttt{article3-midtercile.js}, \texttt{article3-yeareffect.js}, \texttt{article8-lag-year.js}, \texttt{article8-safe.js}; the proposition is checked against simulation by \texttt{sizeexp-theory.js}.)
 
 % ===========================================================================
 \section{Conclusion}\label{sec:conclusion}
 
 Where a company's noise depends on its size, the size goes into the credibility factor and the year weights stay proportional to volume; a rule
 that does otherwise pays an exact, separate price for each, and the split says who pays which: the factor price falls on small and middle companies, the
-year-weight price on the largest. On a public triangle this is what held-out years show. The practical points are three.
+year-weight price on the largest. On a public triangle the held-out errors move in these directions, with wide intervals. The practical points are three.
 \begin{enumerate}
   \item \emph{Keep the year weights proportional to volume inside each company.} Any other weights cost the year-weight price, which the largest, most credible
     companies pay in full.
   \item \emph{Let size enter through the credibility factor alone.} The noise level $\sigma_j^2$ depends on the company's size: one extra parameter, fitted across
     companies.
   \item \emph{Do not put one exponent on the premium to set both.} It helps small companies, which need the right factor, and hurts large ones; on the
-    triangle the rule with size in the factor alone keeps the gain.
+    triangle the rule with size in the factor alone helps the smallest companies, clearly so in one split of three.
 \end{enumerate}
 
 \paragraph{What is not settled.}
@@ -278,12 +284,10 @@ year-weight price on the largest. On a public triangle this is what held-out yea
     terms of order $1/J$, and with correlated companies it is not claimed.
   \item \emph{The drift.} The over-crediting of the largest companies on held-out years is named as the drift of the level, not explained: why the deviations of $1988$--$90$ persist weakly is open.
   \item \emph{The youngest ultimates.} At lag~1 the noise of an ultimate, rescaled by $w\,p$, is $0.19$ (95\% company-bootstrap interval $0.09$--$0.29$) against $0.44$ fitted over all
-    years. It is not company size in the sense of this article: under $\nu_0/(w^\kappa p)$ the rescaled noise is $\nu_0w^{1-\kappa}$, in which $p$ cancels, and the size mix of the
-    lag-1 rows is that of all rows. Split by size, the gap is in the largest third only (lag~1 over the mature lags $0.25$, interval $0.10$--$0.46$; $0.72$ and $0.95$ in the
-    other thirds, intervals containing $1$). It is the signature of a deviation of the accident year's own level, which a chain-ladder projection carries whole: if the
-    ultimate's noise is $A+B/p$, the year part $A$ and the undeveloped cells $B/p$, the ratio is $(Ap+B)/(A+B)$, between $p$ and $1$, and in the largest companies it is
-    close to $p=0.24$. Article~3's Proposition~5.1 holds (the year deviation belongs to the row's level); what is missing is a year effect in the fitted model, and with it a young
-    year of a large company deserves nearly a mature year's weight, not a quarter of it. Refitting the prices with a year effect as the true model (four fitted forms, one triangle): in the largest third, dropping the latest year costs $5$--$9\%$ of the level error instead of $2.8\%$ and the latest two $15$--$21\%$ instead of $10\%$; entering the young years as mature costs $0$--$3\%$ instead of $17\%$; the weight of a lag-1 year relative to a mature one, at the median premium of the thirds, is $0.3$--$0.6$ (smallest), $0.35$--$0.85$ (middle), $0.5$--$0.95$ (largest). How $A$ scales with the premium is only partly settled: $A\propto 1/w$ across companies fits poorly (deviance $3250$, like the constant-$\nu$ law's $3274$), while $A\propto 1/w$ within a company and $w^{-0.2}$ across them fits best of the five forms tried (deviance $2025$ against $2071$ to $2112$), and moves the prices little.
+    years. The square completed to lag~10 shows that this belongs to the lag and not to accident year $1997$: over ten accident years the rescaled noise at lag~1 is $0.37$ of that at lag~10
+    in the largest third of the companies (interval $0.25$--$0.51$), $0.56$ ($0.31$--$1.06$) in the middle and $2.2$ ($0.8$--$4.6$) in the smallest. Rescaling by $p=0.24$ presumes a young year four times as noisy as a mature
+    one; in a large company it is about $1.5$ times, because much of the noise is the accident year's own deviation, of which about $65\%$ shows already at lag~1 and about half is common to
+    all companies. With the common part removed the ratio is $0.67$ ($0.37$--$1.16$), and no gap is established. A model with a year effect, part of it shared, is not fitted here.
 \end{itemize}
 
 \section*{Statement on the use of AI}
@@ -325,7 +329,9 @@ Issues of the repository named on the title page.
   \url{https://github.com/mikaelandblom-coder/credible-lean/blob/main/paper/journal/a3/concordance.md}.} % TODO: add the SSRN DOI once assigned
 \bib{B\"uhlmann, H. and Gisler, A. (2005). \emph{A Course in Credibility Theory and its Applications.} Springer.}
 \bib{B\"uhlmann, H. and Straub, E. (1970). Glaubw\"urdigkeit f\"ur Schadens\"atze. \emph{Mitt.\ Ver.\ Schweiz.\ Vers.-Math.} 70, 111--133.}
+\bib{Gillam, W. R. (1992). Parametrizing the Workers' Compensation Experience Rating Plan. \emph{Proc.\ Casualty Actuarial Society} 79, 21--56.}
 \bib{Mack, T. (1993). Distribution-free calculation of the standard error of chain ladder reserve estimates. \emph{ASTIN Bull.} 23(2), 213--225.}
+\bib{Meyers, G. (1985). An analysis of experience rating. \emph{Proc.\ Casualty Actuarial Society} 72, 278--317.}
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \bib{Murphy, D. M. (1994). Unbiased loss development factors. \emph{Proc.\ Casualty Actuarial Society} 81, 154--222.}
 \endgroup

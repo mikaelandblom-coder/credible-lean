@@ -26,7 +26,7 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
    - *Not worse than own experience* if `r ≤ 2`: the rule is `y − V̂P̂y`, so its own-experience error is 1 with the *noise* as target.
      The average drops out, so this holds for every cohort also when the average is estimated with `K̂`'s weights.
    Both bounds are sharp over portfolios (one cohort: `z → 0`, `z → 1`). So over all portfolios, `r ∈ [1/2, 2]` is exactly the safe range.
-   Known for the second half: ridge regression's penalty below `2σ²/β'β` (Theobald 1974). Mahler (1986) has the cost against the *best* rule, at most 1/8 at a factor two (`literature.md` §10cs).
+   Known for the first half, one insured with a known mean: Meyers (1985), `Z < 2Z_m` (`literature.md` §10cy; found 2026-12-23, after S0–S5 had called it not found). For the second half: ridge regression's penalty below `2σ²/β'β` (Theobald 1974). Mahler (1986) has the cost against the *best* rule, at most 1/8 at a factor two (`literature.md` §10cs).
 3. **The stated error, any shape.** If no combination of data and target has more than `κ` times its working variance (among combinations
    free of `β`), the true MSE is at most `κ` times the stated one. Covers a wrong `ℓ̂`, an estimated average, any model.
    *Proof:* the prediction error is such a combination. ∎ Known with known means (Stein 1999, §3.2 (4); `literature.md` §10ae); ours to state: with an estimated `β`.
@@ -117,7 +117,7 @@ By hand, normal data, one other cohort: `E[ε₁² | y₂]` grows with `y₂²`,
 - Which benchmark leads? The tariff and the volume-weighted average have the widest safe range (`k̂ ≥ k/2`), own experience `k̂ ≤ 2k`, the model's own average `k̂ ≥ ¾k` (independent cohorts only).
 - How to say "relative to each other" for group, row, column and drift variances without matrices?
 - The user does not know `k`. The rules say in which direction to err: up against a tariff or an average, down against own experience. Is that the message, with the border for a fitted factor (135) as the check?
-- Is it new enough for article 2? Partly answered (§10cv): own experience (Swindel 1976; Tamaschke, Trenkler and Wei 1997) and the criterion for an independent fitted factor (Brown and Cohen 1974) are known; the rest was not found, mostly in abstracts.
+- Is it new enough for article 2? Partly answered (§10cv): own experience (Swindel 1976; Tamaschke, Trenkler and Wei 1997) and the criterion for an independent fitted factor (Brown and Cohen 1974) are known; the rest was not found, mostly in abstracts. *Corrected 2026-12-23:* the tariff half is in Meyers (1985) for one insured with a known mean (§10cy).
 **Suggested approach** (not tried).
 1. Literature first: a proper search for 134 to 137, logged in `studies/literature.md`. It decides the wording ("new", "known in kind") everywhere else.
 2. Handbook: one subsection with one table, a row per benchmark (tariff, volume-weighted average, model's own average, own experience) and columns: safe range of `k̂/k`, what must be right (level or noise pattern), several level variances, fitted on the same data. Watch-outs are the counterexamples. This clears the Pending lines of 133 to 137 together.
