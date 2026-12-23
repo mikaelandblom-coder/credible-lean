@@ -119,14 +119,10 @@ Rerunning every study on today's engine (`studies/PLAN-engine.md` §5) changed t
 changed. A ranking in simulated worlds can always do that; a statement for every world cannot. Per thread: what is proved, and the statement that would end it.
 "Unverified idea" is a suggestion, not a claim.
 
-1. **A common year effect in raw data (S144; most useful in practice).** *By hand, checked numerically on 3,000 random tables to 12 digits
-   (`const_shock_identity.js`):* adding `c·11ᵀ` to the noise table changes neither `b`, `z`, the BLUP weights nor the `τ̂²` of eq. (39) or
-   one-step MINQUE, and every rule whose weights sum to 1 loses exactly the same `c`. In Lean so far, with `X` the column of ones: the BLUP and GLS weights and the `+ c` (`Core.blup_add_of_mem_range`,
-   `Core.predMse_blup_add_of_mem_range`; Finding 124); not yet `z` and the two `τ̂²`.
-   So an effect that hits every region equally cannot cause S144's breakdown through the weights when the table is right; the fit's one-ρ table `ρσ̂σ̂ᵀ`, which
-   loads the effect by `σ̂ⱼ`, is the suspect (S144's own reading). *Open:* (a) `z` and the `τ̂²` in Lean; (b) a fit whose variances and `ρ̂` are
-   computed from year-centred data does not see the effect at all: true for which estimators, and at what cost without an effect (Finding 64: centring forces the mean residual correlation to `−1/(J − 1)`)?
-   (c) for the one-ρ fit on raw data: does its excess grow without bound in the size of the effect? (d) an effect proportional to the level (S144 finds that this loading does not repair the fit).
+1. **A common year effect in raw data (S144): done 2026-12-23, Finding 143** (`Fitting/YearShift.lean`, `Fitting/YearShiftOneRho.lean`). (a) `z` and both `τ̂²` are in Lean. (b) Immune are the fits made from
+   year-centred data; Bühlmann–Straub with a year-centred `σ̂²` is one, and its `τ̂²` is eq. (39)'s; needs the same year profile of volumes for all cohorts. (c) Yes: with own variances and one `ρ̂` the weights grow without bound.
+   (d) An effect loaded by the level makes the best weights ignore differences between levels. *Left:* (i) corrBS with its shrunken variances (numerically the weights level off and `τ̂²` goes to 0; no proof);
+   (ii) different year profiles: the size of the damage, and whether a mean per year (Finding 124) is worth its price there; (iii) Bühlmann–Straub with the year-centred `σ̂²` on S144's crop data (a study, *Default*).
 2. **Shrinking the noise variances (S50, S57, S58, S72, S228, S229).** Proved: the volume-based credibility of a variance is at most `(T − 1)/(T + 1)`
    (Finding 51). *Open:* when does shrinking beat the region's own variance, as a condition on the spread of the variances and `T`? *Unverified idea:* the rule is
    best linear for squared error in `σⱼ²`, which the large variances dominate, while the weights depend on `1/σⱼ²`, where the small ones matter; shrinking on the scale the price uses
@@ -140,7 +136,7 @@ changed. A ranking in simulated worlds can always do that; a statement for every
 7. **Small companies and small classes (S86, S126).** Each is one data set, so no ranking follows. Finding 135 gives the exact condition for a fitted factor to be
    safe. *Open:* the same per size of company; nothing more is to be had from these data.
 
-Order: 1, then 2; both are met in ordinary pricing data. 3 to 7 wait.
+Order: 2 next (1 is done); both are met in ordinary pricing data. 3 to 7 wait.
 
 ## 3. Open problems (research questions)
 

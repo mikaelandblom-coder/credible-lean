@@ -383,6 +383,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
+- [ ] (2026-12-23, Finding 143) Bühlmann–Straub with the year-centred `σ̂²` (`YearShift.contrastVar_eq_centred`; prototype in `notes/year_effect_immune.js`) as a fit in the engine: run it on S144's crop data, and show a year effect in the app as the case where plain BS gives up and the one-`ρ̂` fit breaks down.
 - [ ] (2026-12-23, Finding 141; handbook `res:shareLost`, `res:rangeK`, paper §5 "What a wrong `k` costs") Beside the fitted `k`: a range for it (leave one cohort out, or bootstrap) and what the ends of the range would cost, as a share of the gain over the average and over own experience: `(1 − ẑ/z)²`, `(1 − (1 − ẑ)/(1 − z))²`.
 
 ## Parked

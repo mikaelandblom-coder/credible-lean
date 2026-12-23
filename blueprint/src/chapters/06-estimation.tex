@@ -1072,4 +1072,232 @@ proved once for any symmetric $C$.
   correlation by structure (distance, region) against a permutation baseline, not from the pooled $\hat\rho$.
 \end{remark}
 
+\subsection*{Which fits are immune to a common year effect}
+
+A year effect adds the same $e_t$ to every cohort in year $t$; no law is assumed for it.
+
+\begin{definition}[What a year effect does to a noise table]\label{def:yearShift}
+  \lean{Credibility.YearShift.oneCol,
+        Credibility.YearShift.shiftTable,
+        Credibility.YearShift.contrastVar,
+        Credibility.YearShift.minqueTau,
+        Credibility.YearShift.pooledTable,
+        Credibility.YearShift.addYear,
+        Credibility.YearShift.yearLoad}
+  \leanok
+  \uses{def:U_estimators, def:henderson}
+  The shift of a table $S$ by $u$ is $S + u\mathbf 1^\top + \mathbf 1u^\top$; a constant covariance $c$ is
+  $u = c/2$. The noise variance from differences between cohorts is
+  $\hat\sigma_c^2 = \bigl(\sum_j W_jS_{jj} - \sum_{i,j}W_iW_jS_{ij}/\sum_jW_j\bigr)/(J-1)$. One-step MINQUE is
+  $\hat\tau^2 = (m^\top R^2m - \operatorname{tr}(R^2S))/\operatorname{tr}(R^2)$ with $R$ the projection at $S + \tau_0^2I$.
+\end{definition}
+
+\begin{lemma}[The shift, entry by entry]\label{lem:yearShift_apply}
+  \lean{Credibility.YearShift.shiftTable_apply,
+        Credibility.YearShift.add_const_eq_shiftTable,
+        Credibility.YearShift.shiftTable_eq,
+        Credibility.YearShift.oneCol_injective}
+  \leanok
+  \uses{def:yearShift}
+  The entries are $S_{ij} + u_i + u_j$, and the shift is $S + Y\mathbf 1^\top + \mathbf 1Y^\top$ with $Y$ the column $u$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Direct.
+\end{proof}
+
+\begin{theorem}[The immune linear functions of a noise table]\label{thm:yearShift_linear}
+  \lean{Credibility.YearShift.forall_shift_iff,
+        Credibility.YearShift.contrastVar_shift,
+        Credibility.YearShift.contrastVar_diag_add_const}
+  \leanok
+  \uses{def:yearShift}
+  $\sum_{i,j}C_{ij}S_{ij}$ is the same for $S$ and every shift of it iff $\sum_j(C_{ij} + C_{ji}) = 0$ for each $i$. The
+  variance $\hat\sigma_c^2$ is of this kind, and equals $s^2$ on the table $s^2/W_j$ plus any constant covariance.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:yearShift_apply}
+  The shift adds $\sum_iu_i\sum_j(C_{ij} + C_{ji})$; take $u$ a unit vector for the converse.
+\end{proof}
+
+\begin{theorem}[\eqth{39} is B\"uhlmann--Straub with that variance]\label{thm:yearShift_tau39}
+  \lean{Credibility.YearShift.tauHat_eq_contrastVar}
+  \leanok
+  \uses{def:yearShift, def:U_estimators}
+  For any observed periods and volumes, $\hat\tau^2$ of \eqth{39} is
+  $\bigl(\sum_jw_{j*}(\hmu_j - \bar\mu)^2 - (J-1)\hat\sigma_c^2\bigr)/(w_{**} - \sum_jw_{j*}^2/w_{**})$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\sum_jw_{j*}\hat c_j = \sum_jw_{j*}S_{jj} - \sum_{i,j}w_{i*}w_{j*}S_{ij}/w_{**}$.
+\end{proof}
+
+\begin{theorem}[One-step MINQUE is immune]\label{thm:yearShift_minque}
+  \lean{Credibility.YearShift.minqueR_add_design,
+        Credibility.YearShift.minqueTau_shift}
+  \leanok
+  \uses{def:yearShift, def:henderson}
+  The MINQUE projection of $W + YD^\top + DY^\top$ is that of $W$ (all inverses existing). So the one-step $\hat\tau^2$ does not
+  change when the noise table is shifted and a constant is added to the cohort estimates.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:quad_sum, thm:minque_nonsingular, lem:Blup_foc, lem:yearShift_apply}
+  With $R, R'$ the two projections, $D^\top R = 0$ and $R'D = 0$, so $R'W'R = R'WR$; the left side is $R$, the right side $R'$.
+\end{proof}
+
+\begin{theorem}[Differences are immune, levels are not]\label{thm:yearShift_blup}
+  \lean{Credibility.YearShift.blup_shift,
+        Credibility.YearShift.blup_shift_zero,
+        Credibility.YearShift.blup_shift_sub,
+        Credibility.YearShift.blup_shift_eq_iff}
+  \leanok
+  \uses{def:yearShift, def:Blup}
+  One common mean, both tables positive definite. A shift by $u$ changes the best weights for target mean $x_0$ by $-x_0$ times
+  the weights for the target covariance $u$ with mean $0$. So the predictor of a difference between cohorts does not
+  change; the weights of a rate do, unless $u$ is constant.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_rankTwo_one, lem:Blup_linear, cor:Blup_eqZero, lem:yearShift_apply}
+  Corollary~\ref{cor:Blup_rankTwo_one} and linearity in the target; the weights for $u$ vanish iff $u$ is constant.
+\end{proof}
+
+\begin{theorem}[A constant covariance]\label{thm:yearShift_const}
+  \lean{Credibility.YearShift.glsWeight_add_const,
+        Credibility.YearShift.inv_invTotal_add_const,
+        Credibility.YearShift.mulVec_glsWeight_add_const,
+        Credibility.YearShift.bestZ_add_const,
+        Credibility.YearShift.errVar_add_const,
+        Credibility.YearShift.pooledTable_shift}
+  \leanok
+  \uses{def:Core.moments, def:yearShift}
+  Adding $c$ to every entry of $K$ leaves $b$ and $z$ unchanged and raises the error of every blend by $c$. If the diagonal
+  is replaced by its mean and the off-diagonal by its mean, every shift becomes such a constant, $2\bar u$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:glsWeight_unique, thm:glsWeight_optimal, lem:mulVec_glsWeight, lem:sum_glsWeight}
+  $b^\top(K + c\mathbf 1\mathbf 1^\top)b = b^\top Kb + c$ for all weights with sum one, so the minimiser is the same.
+\end{proof}
+
+\begin{theorem}[An effect loaded by the level]\label{thm:yearShift_loading}
+  \lean{Credibility.YearShift.dotProduct_blup_self_pos_iff,
+        Credibility.YearShift.dotProduct_blup_loading,
+        Credibility.YearShift.tendsto_dotProduct_blup_loading}
+  \leanok
+  \uses{def:Blup}
+  Let $d_\kappa$ be the best weights under $K + \kappa mm^\top$, $\kappa \ge 0$, and $q$ the product of $m$ with the weights under $K$ for target
+  covariance $m$ and mean $0$. Then $m^\top d_\kappa = m^\top d_0/(1 + \kappa q)$ with $q \ge 0$, and $q > 0$ iff $m$ is not
+  constant; then $m^\top d_\kappa \to 0$ as $\kappa \to \infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal, lem:Blup_linear, lem:Blup_foc, cor:Blup_eqZero, thm:Blup_rankOne}
+  $d_\kappa$ is the predictor under $K$ for the target covariance $\ell - \kappa(m^\top d_\kappa)m$; multiply by $m$ and solve.
+\end{proof}
+
+\begin{theorem}[What centred data can know]\label{thm:yearShift_known}
+  \lean{Credibility.YearShift.removeMap_mulVec_eq_iff,
+        Credibility.YearShift.removed_cov_eq_iff}
+  \leanok
+  \uses{def:yearEffect, def:yearShift}
+  With index weights $a$ of sum one: two years' vectors have the same centred version iff they differ by a constant, and two
+  symmetric tables give the same centred covariance $P\Sigma P^\top$ iff one is a shift of the other.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:yearShift_apply}
+  Write out $(PMP^\top)_{ij}$; for the converse take $u = Da - \tfrac12(a^\top Da)\mathbf 1$, $D$ the difference.
+\end{proof}
+
+\begin{lemma}[The estimators for proportional volumes]\label{lem:yearShift_profile}
+  \lean{Credibility.YearShift.muHat_addYear,
+        Credibility.YearShift.wtot_profile,
+        Credibility.YearShift.share_profile,
+        Credibility.YearShift.sqrtSum_profile,
+        Credibility.YearShift.qHat_profile,
+        Credibility.YearShift.sigRhoHat_profile}
+  \leanok
+  \uses{def:estimators, def:yearShift}
+  If $w_{jt} = v_ju_t$ then every cohort has the share $u_t/U$ of its volume in year $t$, and the table of \eqth{39} is
+  $\sum_tu_tr_{it}r_{jt}/(U(T-1))$ with $r$ the residuals.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:sigRhoHat_eq}
+  $S_{ij} = \sqrt{v_iv_j}\,U$, so the denominator is $\sqrt{v_iv_j}\,U(T-1)$.
+\end{proof}
+
+\begin{theorem}[A common year effect on the data]\label{thm:yearShift_data}
+  \lean{Credibility.YearShift.muHat_addYear_iff,
+        Credibility.YearShift.sigRhoHat_addYear,
+        Credibility.YearShift.tauHat_addYear,
+        Credibility.YearShift.contrastVar_addYear,
+        Credibility.YearShift.contrastVar_eq_centred,
+        Credibility.YearShift.div_yearIndex_mul}
+  \leanok
+  \uses{def:estimators, def:yearShift}
+  Two cohorts' own averages keep their difference under every year effect iff they have the same share of their volume in each
+  year. If $w_{jt} = v_ju_t$, the effect shifts the table of \eqth{39} by a vector $\beta$, exactly; $\hat\tau^2$ of \eqth{39}
+  and $\hat\sigma_c^2$ do not change; and $\hat\sigma_c^2$ is the residual sum of squares after removing each year's
+  volume-weighted mean over $(J-1)(T-1)$. A factor $f_t$ common to all cohorts cancels when each year is divided by its index.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:yearShift_profile, thm:yearShift_linear, thm:yearShift_tau39}
+  The residuals become $r_{jt} + (e_t - \bar e)$; expand the product.
+\end{proof}
+
+\begin{theorem}[B\"uhlmann--Straub gives up]\label{thm:yearShift_bs}
+  \lean{Credibility.YearShift.tauHatBS_addYear_tendsto}
+  \leanok
+  \uses{def:bs_tauHat, def:yearShift}
+  $w_{jt} = v_ju_t$, $J, T \ge 2$, $e$ not constant: with the effect $s\,e_t$, $\hat\tau^2$ of \eqth{13} tends to $-\infty$ as $s \to \infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:yearShift_profile}
+  The sum of squares between cohorts does not change and $\hat\sigma^2$ grows as $s^2$.
+\end{proof}
+
+\begin{definition}[One pooled correlation, own variances]\label{def:oneRho}
+  \lean{Credibility.YearShift.oneRhoTable,
+        Credibility.YearShift.pooledCos,
+        Credibility.YearShift.oneRhoHat}
+  \leanok
+  \uses{def:estimators, def:yearEffect}
+  The fitted table with $\hat\sigma_j^2/w_{j*}$ on the diagonal and $\hat\rho\hat\sigma_i\hat\sigma_jS_{ij}/(w_{i*}w_{j*})$ off it, $\hat\rho$ pooled.
+  In geometric form: lengths $N_j$ of vectors $z_j$ and their pooled cosine.
+\end{definition}
+
+\begin{theorem}[The one-correlation fit breaks down]\label{thm:yearShift_oneRho}
+  \lean{Credibility.YearShift.oneRhoTable_add_eq,
+        Credibility.YearShift.sum_abs_glsWeight_ge,
+        Credibility.YearShift.norm_mul_norm_sub_inner,
+        Credibility.YearShift.pooledCos_bound,
+        Credibility.YearShift.tendsto_sum_abs_glsWeight,
+        Credibility.YearShift.tendsto_sum_abs_glsWeight_oneRho}
+  \leanok
+  \uses{def:oneRho, def:yearShift}
+  $w_{jt} = v_ju_t$, $T \ge 2$, effect $s\,e_t$, fitted level variance anywhere in $(0, M]$. If
+  $\sum_tu_t(e_t - \bar e)(X_{it} - X_{jt}) \ne 0$ for some $i, j$, then $\sum_k|b_k| \to \infty$ as $s \to \infty$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_rankOne, lem:mulVec_glsWeight, lem:sum_glsWeight, lem:yearShift_profile}
+  $\hat\sigma_j \propto \|y_j + s\,a\|$. The differences $\hat\sigma_i - \hat\sigma_j$ stay bounded but do not vanish, and
+  $\|x\|\|y\| - x^\top y \le \|x - y\|^2/2$ keeps $(1 - \hat\rho)\hat\sigma_j^2$ bounded. Equal entries of $Kb$ give
+  $\hat\rho(\hat\sigma^\top b)(\hat\sigma_i - \hat\sigma_j) = O(\sum_k|b_k|)$, while $\hat\sigma^\top b \ge \hat\sigma_i - O(\sum_k|b_k|)$ grows with $s$.
+\end{proof}
+
+\begin{remark}[Finding 143: which fits survive a year effect]\label{rem:yearShift}
+  \uses{thm:yearShift_data, thm:yearShift_bs, thm:yearShift_oneRho, thm:yearShift_blup, thm:yearShift_loading}
+  With the same year profile for all cohorts, B\"uhlmann--Straub with the year-centred variance $\hat\sigma_c^2$ is immune, and its $\hat\tau^2$ is
+  \eqth{39}'s. With the usual $\hat\sigma^2$ credibility goes to zero; with own variances and one $\hat\rho$ the weights blow up; a loading by the
+  level removes the differences between levels. With different year profiles the effect is in the averages themselves, and only a
+  mean per year in the model removes it (Finding 124).
+\end{remark}
+
 % ---------------------------------------------------------------------------

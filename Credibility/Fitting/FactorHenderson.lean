@@ -245,12 +245,12 @@ variable [DecidableEq J] [DecidableEq T] [DecidableEq B]
 
 /-- The MINQUE projection for a prior table `W` (Rao 1971):
 `R = W⁻¹ - W⁻¹D(DᵀW⁻¹D)⁻¹DᵀW⁻¹`. -/
-noncomputable def minqueR (W : Matrix (J × T) (J × T) ℝ) (D : Matrix (J × T) B ℝ) :
-    Matrix (J × T) (J × T) ℝ :=
+noncomputable def minqueR {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℝ)
+    (D : Matrix n B ℝ) : Matrix n n ℝ :=
   W⁻¹ - W⁻¹ * D * (Dᵀ * W⁻¹ * D)⁻¹ * Dᵀ * W⁻¹
 
 /-- `RD = 0` when `DᵀW⁻¹D` is nonsingular. -/
-lemma minqueR_mul (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) B ℝ}
+lemma minqueR_mul {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℝ) {D : Matrix n B ℝ}
     (hD : IsUnit (Dᵀ * W⁻¹ * D).det) : minqueR W D * D = 0 := by
   have h : (Dᵀ * W⁻¹ * D)⁻¹ * (Dᵀ * W⁻¹ * D) = 1 := nonsing_inv_mul _ hD
   rw [minqueR, Matrix.sub_mul, sub_eq_zero]
@@ -276,8 +276,8 @@ theorem minque_unbiased (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) 
 
 omit [Fintype L] [DecidableEq L] in
 /-- `DᵀR = 0` when `DᵀW⁻¹D` is nonsingular. -/
-lemma transpose_mul_minqueR (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J × T) B ℝ}
-    (hD : IsUnit (Dᵀ * W⁻¹ * D).det) : Dᵀ * minqueR W D = 0 := by
+lemma transpose_mul_minqueR {n : Type*} [Fintype n] [DecidableEq n] (W : Matrix n n ℝ)
+    {D : Matrix n B ℝ} (hD : IsUnit (Dᵀ * W⁻¹ * D).det) : Dᵀ * minqueR W D = 0 := by
   have h : (Dᵀ * W⁻¹ * D) * (Dᵀ * W⁻¹ * D)⁻¹ = 1 := mul_nonsing_inv _ hD
   rw [minqueR, Matrix.mul_sub, sub_eq_zero]
   calc Dᵀ * W⁻¹ = (Dᵀ * W⁻¹ * D) * (Dᵀ * W⁻¹ * D)⁻¹ * (Dᵀ * W⁻¹) := by rw [h, Matrix.one_mul]
@@ -285,8 +285,8 @@ lemma transpose_mul_minqueR (W : Matrix (J × T) (J × T) ℝ) {D : Matrix (J ×
 
 omit [Fintype L] [DecidableEq L] in
 /-- `RWR = R`. -/
-lemma minqueR_mul_mul {W : Matrix (J × T) (J × T) ℝ} (hW : IsUnit W.det) {D : Matrix (J × T) B ℝ}
-    (hD : IsUnit (Dᵀ * W⁻¹ * D).det) : minqueR W D * W * minqueR W D = minqueR W D := by
+lemma minqueR_mul_mul {n : Type*} [Fintype n] [DecidableEq n] {W : Matrix n n ℝ}
+    (hW : IsUnit W.det) {D : Matrix n B ℝ} (hD : IsUnit (Dᵀ * W⁻¹ * D).det) : minqueR W D * W * minqueR W D = minqueR W D := by
   have hWW : W⁻¹ * W = 1 := nonsing_inv_mul _ hW
   have h0 := transpose_mul_minqueR W hD
   calc minqueR W D * W * minqueR W D
@@ -297,7 +297,8 @@ lemma minqueR_mul_mul {W : Matrix (J × T) (J × T) ℝ} (hW : IsUnit W.det) {D 
 
 omit [Fintype L] [DecidableEq L] in
 /-- `R` is symmetric for a symmetric prior `W`. -/
-lemma minqueR_transpose {W : Matrix (J × T) (J × T) ℝ} (hW : Wᵀ = W) (D : Matrix (J × T) B ℝ) :
+lemma minqueR_transpose {n : Type*} [Fintype n] [DecidableEq n] {W : Matrix n n ℝ}
+    (hW : Wᵀ = W) (D : Matrix n B ℝ) :
     (minqueR W D)ᵀ = minqueR W D := by
   have hWi : (W⁻¹)ᵀ = W⁻¹ := by rw [transpose_nonsing_inv, hW]
   have hG : ((Dᵀ * W⁻¹ * D)⁻¹)ᵀ = (Dᵀ * W⁻¹ * D)⁻¹ := by

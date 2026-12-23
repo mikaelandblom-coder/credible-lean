@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-23, Finding 143) §9.4 "A year effect is not a common correlation to fit": the reasons are now proved (BS gives up, one `ρ̂` with own variances breaks down, loading by the level erases differences), and the repair: BS with a year-centred `σ̂²`.
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
