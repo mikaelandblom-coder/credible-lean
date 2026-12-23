@@ -719,7 +719,7 @@ inside it. Engine: `targetMoments`, `predMse`, `ewmaYears`, `ownYearsBest`; roll
     φ = 0.6 λ* ≈ 0.92 for every size: no decay to fit when the factor forgets within the year. So
     Morris's λ by account size is the trade of noise (more years) against drift (recent years), set
     by s²/w, γ and φ; it needs no extra parameter.
-  *General:* partly: for weights volume × λ^age the best λ does not fall when the noise rises (Finding 154; the exchange step in Lean, the monotone sensitivity by hand). This study uses plain λ^age with volumes growing 10 % a year, which is not covered: at φ = 0.6 its λ* rises slightly with volume. *Correction 2026-12-23:* this line said proved and cited res:blup, which does not say it.
+  *General:* partly: for weights equal to volume times a power of λ (the age) the best λ does not fall when the noise rises (Finding 154; the exchange step in Lean, the monotone sensitivity by hand). This study uses the plain power without the volume, with volumes growing 10 % a year, which is not covered: at φ = 0.6 its λ* rises slightly with volume. *Correction 2026-12-23:* this line said proved and cited res:blup, which does not say it.
 - S45. *[numerical]* **Fitted, the plug-in BLUP beats EWMA** (2000 draws, MSE in % of the oracle
     BLUP): BLUP 110–123, EWMA λ̂ 110–136, own years 110–131, last year 127–166; EWMA ties the BLUP
     only at φ = 0.6 and nearly at w0 = 100 (117 against 115). λ̂ keeps the order of λ* by size but is
