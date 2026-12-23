@@ -126,7 +126,7 @@
     return L;
   }
 
-  const sum = (a) => a.reduce((s, x) => s + x, 0);
+  const sum = (a) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i]; return s; };
 
   /** Eigen-decomposition of a symmetric matrix (cyclic Jacobi; the matrices here are at most 20 × 20):
    * values ascending, vectors[k] the unit eigenvector of values[k]. */
@@ -422,7 +422,7 @@
    * thresholds θ̂, ρ̂-taper, which are approximate for ragged data), and whether the histories differ.
    */
   function histLen(data) {
-    const n = data.w.map((row) => row.filter((x) => x > 0).length), T = data.w[0].length;
+    const n = data.w.map((row) => { let k = 0; for (let t = 0; t < row.length; t++) if (row[t] > 0) k++; return k; }), T = data.w[0].length;
     return { n, Teff: sum(n) / n.length, ragged: n.some((x) => x !== T) };
   }
 
@@ -477,7 +477,9 @@
    */
   function pairCounts(data, wt) {
     const J = data.w.length, T = data.w[0].length, N = [];
-    if (data.w.every((r) => r.every((x) => x > 0))) return data.w.map(() => new Array(J).fill(T - 2));   // aᵢ = wᵢ*, aⱼ = wⱼ*
+    let full = true;
+    for (let i = 0; i < J && full; i++) { const wi = data.w[i]; for (let t = 0; t < wi.length; t++) if (!(wi[t] > 0)) { full = false; break; } }
+    if (full) return data.w.map(() => new Array(J).fill(T - 2));   // aᵢ = wᵢ*, aⱼ = wⱼ*
     for (let i = 0; i < J; i++) {
       N.push([]);
       for (let j = 0; j < J; j++) {
@@ -507,7 +509,7 @@
   /** Cohort means μ̂ⱼ = Σₜ wⱼₜXⱼₜ / wⱼ* (eq. (29): a = w/w*). */
   function cohortMeans(data) {
     const wt = data.w.map(sum);
-    const m = data.X.map((row, j) => sum(row.map((x, t) => data.w[j][t] * x)) / wt[j]);
+    const m = data.X.map((row, j) => { const w = data.w[j]; let s = 0; for (let t = 0; t < row.length; t++) s += w[t] * row[t]; return s / wt[j]; });
     return { wt, m };
   }
 
@@ -1747,7 +1749,7 @@
     // opts.vcW: 'kappa' (default, the volume-aware Wⱼ below) or 'own' (Wⱼ from the region's own yearly terms,
     // the default until 2026-11-29: 1.3–3.3× BS's error in claim worlds with eq. (39)'s τ̂², S89, 1.2–1.9× with MINQUE; ζⱼ = 1 for a loss-free region).
     const ownW = !!(opts && (opts.vcW === 'own' || opts.corrW || opts.pooled));   // pooled: ζⱼ = 0, the plain mean as before
-    const W = own.map((sj, j) => {
+    const W = !ownW ? new Array(J) : own.map((sj, j) => {   // the default's Wⱼ are filled in below
       const k = nj[j], u = [];
       if (k < 2) return NaN;
       for (let t = 0; t < T; t++) if (data.w[j][t] > 0) u.push(data.w[j][t] * (data.X[j][t] - m[j]) ** 2 * k / (k - 1));
@@ -1772,9 +1774,10 @@
       // β²(1 + Aⱼ) + Aⱼσ̄⁴ + Cⱼκ̄, a weighted regression across regions (weights 1/(β² + Wⱼ)²), iterated,
       // β², κ̄ truncated at 0 (as eq. (40)).
       const AC = data.w.map(vcKappaCoef);
-      let b = 0, k = 0, c = pooled, Wv = AC.map((x) => x.A * c * c), nbRaw = 0;
+      let b = 0, k = 0, c = pooled, nbRaw = 0;
+      const Wv = AC.map((x) => x.A * c * c), pi = new Array(J);
       for (let it = 0; it < 50; it++) {
-        const pi = Wv.map((x) => 1 / Math.max(b + x, 1e-300));
+        for (let j = 0; j < J; j++) pi[j] = 1 / Math.max(b + Wv[j], 1e-300);
         let s11 = 0, s12 = 0, s22 = 0, t1 = 0, t2 = 0;
         for (const j of var2) {
           const w2 = pi[j] * pi[j], d = (own[j] - c) ** 2 - AC[j].A * c * c, x1 = 1 + AC[j].A, x2 = AC[j].C;
@@ -1786,7 +1789,8 @@
         if (nk < 0) { nk = 0; nb = t1 / s11; nbRaw = nb; }
         if (nb < 0) { nb = 0; nk = Math.max(0, t2 / s22); }
         const done = Math.abs(nb - b) <= 1e-10 * (1 + nb) && Math.abs(nk - k) <= 1e-10 * (1 + nk);
-        b = nb; k = nk; Wv = AC.map((x) => x.A * (c * c + b) + x.C * k);
+        b = nb; k = nk;
+        for (let j = 0; j < J; j++) Wv[j] = AC[j].A * (c * c + b) + AC[j].C * k;
         if (done) break;
       }
       betweenRaw = nbRaw; kappa = k;
@@ -1844,6 +1848,16 @@
    * (equal volumes: 2/(T − 1) and 1/(Tw), VcKappa.coefA_const, coefC_const).
    */
   function vcKappaCoef(wAll) {
+    // a function of the volumes alone, which most draws of a study share: the last ones are kept, found by their sum and compared in full
+    const key = sum(wAll), hit = KAPPA_COEF.get(key);
+    if (hit && hit.w.length === wAll.length && hit.w.every((v, t) => v === wAll[t])) return hit.AC;
+    const AC = Object.freeze(kappaCoef(wAll));
+    if (KAPPA_COEF.size >= 1000) KAPPA_COEF.clear();
+    KAPPA_COEF.set(key, { w: wAll.slice(), AC });
+    return AC;
+  }
+  const KAPPA_COEF = new Map();
+  function kappaCoef(wAll) {
     const w = wAll.filter((v) => v > 0), n = w.length, W = sum(w), a = w.map((v) => v / W);   // years with no volume drop out
     const G = (s, r) => (w[s] * (s === r ? 1 : 0) - w[s] * a[r] - w[r] * a[s] + W * a[s] * a[r]) / (n - 1);
     let A = 0, C = 0;
@@ -1894,19 +1908,19 @@
     // balanced for the weights bⱼ/(1 − zⱼ), not for the exposures. These go to `notes`, not `warnings`.
     const expected = { zOver1: p.rho > 0, zNeg: false, bNeg: p.rho > 0, offBalance: p.rho > 0 || (!pooled && p.between > 0) };
     const why = p.rho > 0 ? 'expected under correlation' : 'expected with region-specific σⱼ';
-    const msg = {
-      tauNeg: 'τ̂² ≤ 0, set to 0 (eq. (40)): no credibility, every region gets the portfolio level μ̂',
-      zOver1: `z > 1 for ${z.filter((x) => x > 1).length} region(s): the rate moves past the region's own mean, away from μ̂` +
+    const msg = {   // each text is built only when its flag is set
+      tauNeg: () => 'τ̂² ≤ 0, set to 0 (eq. (40)): no credibility, every region gets the portfolio level μ̂',
+      zOver1: () => `z > 1 for ${z.filter((x) => x > 1).length} region(s): the rate moves past the region's own mean, away from μ̂` +
         (expected.zOver1 ? '; the best z of a large region is close to 1 here, so the estimate can land above 1 (capping it at 1 changes nothing measurable)' : ''),
-      zNeg: `z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`,
-      bNeg: `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
+      zNeg: () => `z < 0 for ${z.filter((x) => x < 0).length} region(s): with the true parameters a negative z can be the best blend (past a singularity the gap μ̂ⱼ − μ̂ flips sign together with z, and the own-data weight cⱼ = bⱼ + zⱼ(1 − bⱼ) stays bounded), so clipping z to 0 is not the fix; in a fit it more likely means K̂ is nearly singular: look at ρ̂ and τ̂²`,
+      bNeg: () => `negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise` +
         (expected.bNeg ? '; the best weights for the true K have negative entries too' : ''),
-      offBalance: `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
+      offBalance: () => `off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume` +
         (expected.offBalance ? '; the best blend balances the weights bⱼ/(1 − zⱼ), not the exposures, and forcing exposure balance costs up to about 40% more error' : ''),
     };
     const warnings = [], notes = [];
     for (const k in flags) if (flags[k]) {
-      if (expected[k]) notes.push(`${why[0].toUpperCase()}${why.slice(1)}: ${msg[k]}`); else warnings.push(msg[k]);
+      if (expected[k]) notes.push(`${why[0].toUpperCase()}${why.slice(1)}: ${msg[k]()}`); else warnings.push(msg[k]());
     }
     // Data check (Finding 117, S175): per-cohort variances that track the level pull the portfolio level low.
     // Spearman correlation of σ̂ⱼ² with μ̂ⱼ; a note, not a warning: skewed noise alone gives a median of about 0.36
