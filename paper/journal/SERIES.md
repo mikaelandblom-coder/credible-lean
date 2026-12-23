@@ -188,8 +188,9 @@ About 80 % of a five-hour window. The 28 agents whose size is known used 4.6 mil
 - **Fewer, sharper checkers.** One round with four (proofs redone blind; numbers; hostile referee; actuary) and one recheck of the changes. The separate refuter overturned none of 20 objections in round 2; let the author check each objection against the source instead.
 - **Two sessions, not one:** claim and score in the first, draft and checks in the second. The state is in `STATUS.md` anyway.
 
-### Article 10 after the prior art (2026-12-23; proposal, owner to decide)
+### Article 10 after the prior art (2026-12-23)
 
+- **Owner's decision (2026-12-23):** fold article 10 into article 2 and the paper, *without losing good work*. The paper need not state only new results: what is useful and right goes in, with its source credited.
 - **Suggested:** move Theorem 4.1 (exact price of a `k` fitted on the same data, unequal volumes, known correlation) into article 2, whose section on
   few cohorts simulates unequal volumes; keep the share lost and the range for `k` in the paper and the handbook, where usefulness counts and
   novelty does not. Then no article 10. Open: whether article 2 keeps its focus.

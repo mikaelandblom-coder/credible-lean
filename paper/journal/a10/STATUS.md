@@ -13,11 +13,11 @@
 | Prior art read in full, rescore | **done 2026-12-23**: Lemma 2.1, Corollary 3.3 and the canonical cohorts credited; 2/4/5/3/3 = **17**, below the gate |
 
 ## Open before posting
-- **Decision (owner):** the score is 17, below the gate, since Farebrother (1984) and Reich and Hodges (2008) were read (`studies/literature.md` §10da; both now credited in the article). Options in `SERIES.md`, "Article 10 after the prior art".
+- **Decided (owner, 2026-12-23): fold into article 2 and the paper, losing no good work.** The score is 17, below the gate, since Farebrother (1984) and Reich and Hodges (2008) were read (`studies/literature.md` §10da; both now credited in the article). Details in `SERIES.md`, "Article 10 after the prior art".
 - **Still unread:** Efron and Morris (1973), Schaible (1978), Harville and Fenech (1985), Neuhaus (1988).
 - **Skewed claims, Section 6:** "in all 27" designs holds for even years only. Finding 39 (Lean) has worlds where heavy-tailed noise raises the error of the fitted rate, when a cohort's volume sits in one year. Say so, and better replace the simulation by the first-order theorem of Findings 38 and 39 (`SERIES.md`, "general results that could replace its simulations").
 - **Focus** (scorer; not applied, the owner's choice): cut Section 5 and conclusion items 2–5, make Proposition 3.5 a remark.
 - Article 1's SSRN DOI in the references; article 2 is cited as a draft.
 - Lean: Theorems 3.1, 3.2, 4.1, Corollary 3.4 (`SERIES.md`, "Article 10 drafted").
 
-**Next step.** The decision above. No external review before it.
+**Next step.** Carry out the decision above.
