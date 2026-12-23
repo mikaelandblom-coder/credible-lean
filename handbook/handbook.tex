@@ -1191,6 +1191,129 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
   A full estimated table ($n = T - 1$ degrees of freedom, normal data) makes the correction $n/(n-J)$ times too steep and its average $(J-1)/(n-J)$ dearer: never plug it in, and weight $\hat\tau^2$ by volume, never by the inverse of the estimated table (Finding~131; by hand, not in Lean).
 \end{caveat}
 
+\subsection*{When a wrong or fitted $k$ is safe}
+
+Data $y$ with $\cov y = K$ and $\mathbb Ey = X\beta$, target $\theta$ with $\cov(y, \theta) = \ell$; a rule
+built on working moments $\hat K \succ 0$, $\hat\ell$ that are not taken from $y$. A \emph{contrast} is a $c$
+with $X^{\mathsf T}c = 0$. With $K = L + V$ (levels and noise) and $\hat K = \lambda L + \nu V$, the ratio
+$\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
+
+\begin{result}[$k$ within a factor two]\label{res:safeK}
+  Let $c^{\mathsf T}y$ be the own-data part of the rule, added to a known tariff or to the average with the true GLS weights. It changes the MSE by
+  $c^{\mathsf T}Kc - 2c^{\mathsf T}\ell$, and with $\hat\ell = \lambda\ell$ it does no harm for any target iff
+  $c^{\mathsf T}Kc \le (2/\lambda)\,c^{\mathsf T}\hat Kc$ for every contrast. Hence, over all $L, V$ and every target $w^{\mathsf T}\theta$:
+  \begin{itemize}
+    \item never worse than the tariff iff $\hat k \ge k/2$;
+    \item never worse than own experience $w^{\mathsf T}y$ iff $\hat k \le 2k$, the average estimated with $\hat K$'s weights or not.
+  \end{itemize}
+  If no combination of data and target free of $\beta$ has more than $\kappa$ times its working variance, then the true MSE is at most $\kappa$ times the stated one.
+  \lean{Credibility.Core.forall_predMse_add_residK_le_iff}
+  \lean{Credibility.Core.forall_predMse_tariff_le_iff}
+  \lean{Credibility.Core.forall_predMse_blup_le_own_iff}
+  \lean{Credibility.Core.predMse_blup_le_stated}
+\end{result}
+\use A rough $k$ beats both the tariff and own experience: $\hat k / k \in [\tfrac12, 2]$, if the pattern of volumes, correlations and levels is right.
+\begin{caveat}
+  One cohort can lose against an average \emph{fitted} with the working weights ($\tau^2 = 1$, noise variances $6$ and $2$, $\hat k = k/2$; Result~\ref{res:safeOne}), and $\hat k$ fitted on the same data is Result~\ref{res:safeFitted}.
+\end{caveat}
+
+\begin{result}[One pattern per benchmark]\label{res:safeBench}
+  \begin{itemize}
+    \item \emph{Tariff}, $\hat K = \lambda L + \hat V$: only the levels' pattern must be right; safe if $\lambda\, c^{\mathsf T}Vc \le 2\,c^{\mathsf T}\hat Vc$ for every contrast (noise not understated by more than two, any shape).
+    \item \emph{Own experience}, $\hat K = \hat L + \nu V$: only the noise's pattern must be right; safe if $\nu\, c^{\mathsf T}Lc \le 2\,c^{\mathsf T}\hat Lc$, so several level variances may each be wrong, none understated by more than two.
+    \item \emph{Volume-weighted average} (weights of the noise alone): under the tariff's condition, with $\hat V = \nu V$, the rule with its own average fitted on $\hat K$ is never worse, for every cohort and total.
+  \end{itemize}
+  \lean{Credibility.Core.predMse_tariff_le}
+  \lean{Credibility.Core.predMse_blup_le_own_of_level}
+  \lean{Credibility.Core.predMse_blup_le_noise_gls}
+  \lean{Credibility.Core.predMse_blup_le_average}
+  \lean{Credibility.Core.predMse_blup_le_of_ref}
+  By model (tariff and volume average $\mid$ own experience):
+  \begin{center}
+  \begin{tabular}{@{}lll@{}}
+    Model & Tariff, volume average & Own experience \\\hline
+    Tariff, then $z_j$ & $\hat k \ge k/2$ & $\hat k \le 2k$ \\
+    Groups, crossed & variances within two of each other & each at least half \\
+    Kalman & start and drift within two of each other & each at least half \\
+    Matrix credibility & $\hat L = \lambda L$ & $\nu L \preceq 2\hat L$, any shape \\
+    BF against chain ladder & $\hat t \ge t/2$ (BF) & $\hat t \le 2t$ (CL) \\
+  \end{tabular}
+  \end{center}
+  (For groups, crossed and Kalman against a \emph{known} tariff see Result~\ref{res:safeLevels}; $t = s^2/(\tau^2 - s^2)$ is Mack's $k$.)
+  \lean{Credibility.Model.predMse_blup_groups_le_own}
+  \lean{Credibility.Crossed.predMse_blup_crossed_le_own}
+  \lean{Credibility.Kalman.predMse_le_mean}
+  \lean{Credibility.Kalman.predMse_le_last_year}
+  \lean{Credibility.CoreVector.linMse_blupW_le_own}
+  \lean{Credibility.Benktander.mack_factorTwo}
+\end{result}
+\use Judge a credibility rate against the volume-weighted average; spend the care on the noise model if the alternative is own experience, on the level model if it is the tariff.
+\begin{caveat}
+  A cohort without data beside one neighbour in its group is no worse than the tariff iff $\hat\phi \le 2\phi$. Against BF the factor two is in $t$, not in $\sigma^2/\tau^2$.
+  \lean{Credibility.Model.predMse_neighbour_le_iff}
+  \lean{Credibility.Benktander.errVar_bf_lt}
+\end{caveat}
+
+\begin{result}[A credibility factor fitted on the same portfolio]\label{res:safeFitted}
+  Rule $\hat zX + (1-\hat z)R$ for the level $T$, with $\hat z$ fitted without the cohort and independent of $(X, R, T)$,
+  $a = \mathbb E(X-R)^2$, $z^* = \mathbb E(X-R)(T-R)/a$. For any claims law it is no worse than the tariff $R$ iff
+  \[
+    \mathbb E(\hat z - z^*)^2 \le z^{*2}, \quad\text{i.e.}\quad \mathbb E\hat z + \Var\hat z/\mathbb E\hat z \le 2z^* \ (\mathbb E\hat z > 0),
+  \]
+  and no worse than own experience $X$ iff $\mathbb E(\hat z - z^*)^2 \le (1-z^*)^2$. With $R$ the average of the \emph{other}
+  cohorts and $0 \le \hat z \le 1$, the tariff's condition is enough. With noise correlated with the other cohorts' the excess gains
+  $\cov(\hat z^2, \varepsilon^2)$; fitting $\hat z$ on combinations in which the common shocks cancel restores the identity.
+  \lean{Credibility.FittedZ.mse_blend_le_ref_iff}
+  \lean{Credibility.FittedZ.mse_blend_le_ref_iff_mean}
+  \lean{Credibility.FittedZ.mse_blend_le_own_iff}
+  \lean{Credibility.FittedZ.mse_blend_le_others}
+  \lean{Credibility.FittedZ.mse_noise_seen_sub}
+  \lean{Credibility.FittedZ.indepFun_of_contrast}
+\end{result}
+\use A factor that is right on average is safe against the tariff iff its standard deviation is at most its mean. With a shared shock, fit $\tau^2$ on differences between cohorts.
+\begin{caveat}
+  Second moments cannot give this with a common shock: two cohorts and one rarely large shock make the excess positive where the formula promises a gain, and the reverse.
+  \lean{Credibility.FittedZ.exists_shock_lt}
+  \lean{Credibility.FittedZ.exists_shock_gt}
+\end{caveat}
+
+\begin{result}[One cohort against the fitted average]\label{res:safeOne}
+  Independent cohorts, one mean, noise variances $v_j$, $r = \hat k/k$. Cohort $j$ is no worse than with the average fitted
+  with the rule's own weights iff
+  \[
+    v_j\bigl(1 - 2r + 2(1-r)H\bigr) \le \tau^2 + \rho,
+  \]
+  $H = \sum p_i^2$ over the working shares $p_i$ of the other cohorts in their own average, $\rho = \sum p_i^2(\tau^2 + v_i)$.
+  So $\hat k \ge \tfrac34 k$ is enough for every cohort (exact over all portfolios), also with a shock shared equally whose size is misjudged; for $\hat k \ge \tfrac12 k$ it is enough that $v_jH \le \tau^2$.
+  \lean{Credibility.Core.predMse_blup_le_fitted_average_iff}
+  \lean{Credibility.Core.predMse_blup_le_fitted_average}
+  \lean{Credibility.Core.forall_predMse_blup_le_fitted_average_iff}
+  \lean{Credibility.Core.predMse_blup_le_fitted_average_of_conc}
+\end{result}
+\use When in doubt, round $k$ up. The volume-weighted average is the easier benchmark ($\hat k \ge k/2$).
+\begin{caveat}
+  With correlated noise there is no such border: $\hat k = 2k$ can lose.
+  \lean{Credibility.Core.lt_predMse_blup_fitted_average_of_corr}
+\end{caveat}
+
+\begin{result}[Several level variances]\label{res:safeLevels}
+  Known tariff, $\hat K = \hat L + \hat V$ with $\hat V$ independent noise and $V \preceq 2\sigma\hat V$ (true noise of any shape).
+  If every level variance, true over working, lies in $[\sigma, 2\sigma]$, the rule is never worse than the tariff: for every
+  total with weights $\ge 0$ in groups, every single cell in crossed tables, and next year's shock in the Kalman model with
+  persistence $\ge 0$. For every target at once and $\hat L \succ 0$: iff
+  $c^{\mathsf T}Vc \le c^{\mathsf T}Lc + 2c^{\mathsf T}L\hat L^{-1}\hat Vc$ for every $c$.
+  \lean{Credibility.Model.predMse_blup_groups_le_tariff}
+  \lean{Credibility.Crossed.predMse_blup_crossed_le_tariff}
+  \lean{Credibility.Kalman.predMse_le_mean_of_layers}
+  \lean{Credibility.Core.forall_predMse_level_le_iff}
+\end{result}
+\use What matters is that the level variances are misjudged alike: they may all be off by the same factor, within two of each other.
+\begin{caveat}
+  Each within two of the truth is not enough, not even summed over cohorts, nor is $\hat L \preceq L \preceq 2\hat L$: relative to each other the errors can then be four, and small cohorts beside one large one pay for an overstated group share.
+  \lean{Credibility.Core.lt_sumMse_two_levels}
+  \lean{Credibility.Core.lt_predMse_of_level_order}
+\end{caveat}
+
 \subsection*{What fitting costs}
 
 \begin{result}[Estimated weights: the bias, and what balance protects]\label{res:randomWeights}
@@ -3689,6 +3812,21 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.Core.sumMse_contrastFit_le}
   \lean{Credibility.Core.sumMse_damped_indep_le_of_half}
   \lean{Credibility.Core.lt_sumMse_damped_equicorr}
+  \item[{133. $k$ within a factor two of the right one is safe against both benchmarks.}] Never worse than the tariff nor than own experience, for every cohort, total and correlation; over all portfolios exactly $\hat k/k \in [\tfrac12, 2]$ (Result~\ref{res:safeK}). One cohort can lose against an average fitted with the working weights.
+  \lean{Credibility.Core.forall_predMse_tariff_le_iff}
+  \lean{Credibility.Core.lt_predMse_blup_fitted_average}
+  \item[{134. One pattern per benchmark, and the volume-weighted average is beaten cohort by cohort.}] Levels' pattern for the tariff, noise's for own experience (Result~\ref{res:safeBench}). Fails: a group share overstated by more than two; $\sigma^2/\tau^2$ within two against BF.
+  \lean{Credibility.Core.predMse_blup_le_noise_gls}
+  \lean{Credibility.Core.predMse_blup_le_own_of_level}
+  \item[{135. A fitted credibility factor is safe iff its error is no larger than the right factor.}] Correlated cohorts break the formula, either way, and differences between the other cohorts repair it (Result~\ref{res:safeFitted}).
+  \lean{Credibility.FittedZ.mse_blend_le_ref_iff}
+  \lean{Credibility.FittedZ.exists_shock_lt}
+  \item[{136. One cohort against the average with the model's own weights.}] Independent cohorts: $\hat k \ge \tfrac34 k$ is always enough, and below only noisy cohorts lose (Result~\ref{res:safeOne}). Correlated noise: even $\hat k = 2k$ can lose.
+  \lean{Credibility.Core.forall_predMse_blup_le_fitted_average_iff}
+  \lean{Credibility.Core.lt_predMse_blup_fitted_average_of_corr}
+  \item[{137. Several level variances count only relative to each other.}] Within a factor two of each other they are safe against the tariff; each within two of the truth is not enough (Result~\ref{res:safeLevels}).
+  \lean{Credibility.Model.predMse_blup_groups_le_tariff}
+  \lean{Credibility.Core.lt_sumMse_two_levels}
   \item[{138. A tariff fitted on the same data makes $\widehat{\tau^2}$ too low, by an exact amount.}] Needs a constant in the tariff; the leverage correction is unbiased for least-squares residuals (Result~\ref{res:tariffTau2}). Log-link ratios: only approximately.
   \lean{Credibility.TariffTau2.integral_tau2BS_resid}
   \lean{Credibility.TariffTau2.integral_tau2BS_resid_noConst}
