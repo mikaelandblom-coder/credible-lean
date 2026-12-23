@@ -22,7 +22,8 @@ Numbers are those LaTeX assigns (one counter per section). "By hand" means the p
 | Tables 5 and 6, §5 | — | S220 (`article10-fitted-k.py`), S221 (`article10-k-error.py`, Table 5's last two columns, thought of after S220), S223 (`article10-heldout-loss.py`, Table 6) |
 | §6 company size | — | S218 (`studies/runs/article8-safe.js`), Finding 121; exponents within a company: `studies/runs/article3-sizecurve.out.txt` |
 | §6 levels that move | `VarianceBlend.LevelNoisePortfolio.mse_vRule_drift` | the best factor `φz` (`ρ` in Lean); `k_φ` is that factor solved for `k`, by hand |
-| §6 skewed claims | — | S222 |
+| §6 skewed claims | — | S222; the volume-weighted sum: S225 |
+| §5 single draws; §7 random halves, how often a bootstrap range contains `k` | — | S225 (`studies/runs/article10-range.py`) |
 
 ## Findings in scope
 

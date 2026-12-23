@@ -1,0 +1,40 @@
+A. Bootstrap range for k, synthetic; % of 1000 replications
+  J  levels      contains k   k below   k above   upper end infinite   harmonic mean > 2k   arithmetic mean < k/2
+  10  normal           80.9      18.9       0.2           88.1                  18.9                   0.0
+  10  exponential      77.3      22.6       0.1           92.3                  22.6                   0.1
+  20  normal           87.1      12.4       0.5           58.3                  12.4                   0.2
+  20  exponential      80.8      18.8       0.4           70.2                  18.8                   0.2
+  40  normal           90.9       8.2       0.9           16.9                   7.6                   0.1
+  40  exponential      83.1      16.5       0.4           35.5                  16.4                   0.1
+  80  normal           92.2       6.3       1.5            0.8                   2.8                   0.0
+  80  exponential      87.9      11.7       0.4            4.1                   8.4                   0.1
+
+B. Random halves, % of 2000 splits with k more than a factor two apart
+  WC121: 88.8
+  CASwc: 63.1
+  CASca: 28.4
+  CASol: 37.4
+  MTPLprov: 51.5
+  PG15: 4.3
+  NFIPcty: 64.3
+
+C. Draws of 20 units, % of 2000 draws that lose more than 25 % / 100 % of the gain
+  WC121: over the average 13.4 / 0.1; over own experience 11.4 / 2.0; over either 20.8 / 2.1  (2000 draws)
+  CASwc: over the average 31.4 / 9.7; over own experience 6.7 / 0.9; over either 32.8 / 10.5  (2000 draws)
+  CASca: over the average 9.6 / 0.4; over own experience 2.1 / 0.1; over either 10.8 / 0.5  (2000 draws)
+  CASol: over the average 6.4 / 0.1; over own experience 14.8 / 0.4; over either 15.5 / 0.4  (2000 draws)
+  MTPLprov: over the average 0.0 / 0.0; over own experience 39.6 / 11.2; over either 39.6 / 11.2  (2000 draws)
+  PG15: over the average 3.4 / 0.0; over own experience 50.1 / 22.5; over either 50.1 / 22.5  (2000 draws)
+  NFIPcty: over the average 60.2 / 37.2; over own experience 0.0 / 0.0; over either 60.2 / 37.2  (2000 draws)
+
+D. Volume-weighted sum over the cohorts, share lost (%) against the average / own experience: laws NN, NG, GN, GG (levels, noise)
+  J=10 z=0.2: NN 53.9/9.9; NG 45.4/8.4; GN 37.1/6.9; GG 30.7/5.7
+  J=10 z=0.5: NN 8.7/17.0; NG 5.6/10.9; GN 4.2/8.4; GG 1.5/2.9
+  J=10 z=0.8: NN 1.2/24.8; NG 0.4/8.0; GN 0.7/15.2; GG -0.1/-2.4
+  J=20 z=0.2: NN 35.6/7.0; NG 32.6/6.4; GN 23.6/4.6; GG 20.5/4.0
+  J=20 z=0.5: NN 4.6/9.6; NG 3.4/7.1; GN 2.5/5.1; GG 1.2/2.5
+  J=20 z=0.8: NN 0.6/12.0; NG 0.1/2.8; GN 0.4/8.1; GG -0.0/-1.1
+  J=40 z=0.2: NN 23.9/4.7; NG 22.4/4.4; GN 16.2/3.2; GG 14.9/2.9
+  J=40 z=0.5: NN 2.2/4.6; NG 1.8/3.7; GN 1.2/2.5; GG 0.7/1.4
+  J=40 z=0.8: NN 0.3/5.8; NG 0.0/0.8; GN 0.2/4.7; GG -0.0/-0.4
+  skewed designs above normal data: 0 of 27; largest ratio 0.95
