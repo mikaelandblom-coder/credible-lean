@@ -540,7 +540,127 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
 \begin{remark}[Finding 139: no need to loop]\label{rem:TariffLoop}
   \uses{thm:TariffLoop_weights, thm:TariffLoop_unique, thm:TariffLoop_max, thm:TariffLoop_exists}
   With $\kappa$ given, one negative binomial GLM replaces the loop of Ohlsson and Johansson (2004). Not covered:
-  convergence, $\kappa$ re-estimated in each round, and variance powers $p \ne 1$.
+  convergence, and $\kappa$ re-estimated in each round. Variance powers $p \ne 1$: Finding~151 below.
+\end{remark}
+
+\begin{definition}[The loop with variance power $p$]\label{def:TariffLoopPow}
+  \lean{Credibility.TariffLoop.blend,
+        Credibility.TariffLoop.gapTerm,
+        Credibility.TariffLoop.PowerFit,
+        Credibility.TariffLoop.vol,
+        Credibility.TariffLoop.ratio,
+        Credibility.TariffLoop.credPow,
+        Credibility.TariffLoop.LoopFixedPow,
+        Credibility.TariffLoop.classDesign,
+        Credibility.TariffLoop.classPremium,
+        Credibility.TariffLoop.classClaims}
+  \leanok
+  \uses{def:TariffLoop}
+  The GLM with weights $v$, offset $\log U$ and variance power $p$ solves $\sum_i v_i(y_i - m_iU_i)(m_iU_i)^{1-p}X_{ia} = 0$. Entity $j$ has working volume $V_j = \sum_i w_im_i^{2-p}$ over its rows, ratio
+  $R_j$, the average of $y_i/m_i$ in these volumes, and level $U_j = z_jR_j + 1 - z_j$ with any $z_j \in [0,1]$. $\beta$ is a fixed point if it solves the GLM with the levels computed at $\beta$.
+\end{definition}
+
+\begin{lemma}[One entity's term]\label{lem:TariffLoop_term}
+  \lean{Credibility.TariffLoop.level_eq_blend,
+        Credibility.TariffLoop.blend_nonneg,
+        Credibility.TariffLoop.blend_pos,
+        Credibility.TariffLoop.blend_sub_one,
+        Credibility.TariffLoop.gapTerm_nonneg,
+        Credibility.TariffLoop.gapTerm_nonpos,
+        Credibility.TariffLoop.gapTerm_eq_zero_iff,
+        Credibility.TariffLoop.gapTerm_ge,
+        Credibility.TariffLoop.powerFit_one,
+        Credibility.TariffLoop.ratio_id,
+        Credibility.TariffLoop.loopFixedPow_one_iff,
+        Credibility.TariffLoop.vol_nonneg,
+        Credibility.TariffLoop.ratio_nonneg,
+        Credibility.TariffLoop.sum_entity,
+        Credibility.TariffLoop.sum_entity_blend,
+        Credibility.TariffLoop.sum_rows_eq,
+        Credibility.TariffLoop.classDesign_mulVec,
+        Credibility.TariffLoop.rate_classDesign,
+        Credibility.TariffLoop.class_gap,
+        Credibility.TariffLoop.continuousOn_credPow,
+        Credibility.TariffLoop.sub_mul_blend}
+  \leanok
+  \uses{def:TariffLoopPow, def:TariffLoop}
+  $(1 - z)(R - 1)(1 - U^{1-p})$ is $\ge 0$ for $p \ge 1$ and $\le 0$ for $p \le 1$; for $p \ne 1$ it is zero iff $z = 0$, $z = 1$ or $R = 1$; for $1 \le p \le 2$ it is at least
+  $(p-1)z(1-z)(R-1)^2/\max(U, 1)$. For $p = 1$ and one row per entity the loop is that of Definition~\ref{def:TariffLoop}.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $U - 1 = z(R - 1)$, so $R - 1$ and $1 - U^{1-p}$ have the same sign for $p \ge 1$.
+\end{proof}
+
+\begin{theorem}[The balance gap of the loop]\label{thm:TariffLoop_gap}
+  \lean{Credibility.TariffLoop.gap_eq,
+        Credibility.TariffLoop.gap_nonneg,
+        Credibility.TariffLoop.gap_nonpos,
+        Credibility.TariffLoop.gap_ge,
+        Credibility.TariffLoop.refit_balanced}
+  \leanok
+  \uses{def:TariffLoopPow}
+  At a fixed point, in any direction of the tariff constant $c_j$ within entities, claims minus premium in the GLM's weights $m^{1-p}$ is
+  $\sum_j c_jV_j(1 - z_j)(R_j - 1)(1 - U_j^{1-p})$. The GLM without offset in the weights $w(1 - z)$ balances for every $p$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffLoop_term}
+  Subtract the score equations; within an entity the residual at level $u$ is $V_j(R_j - u)$.
+\end{proof}
+
+\begin{theorem}[One parameter per class: every class is underpriced for $p > 1$]\label{thm:TariffLoop_oneWay}
+  \lean{Credibility.TariffLoop.oneWay_premium_le,
+        Credibility.TariffLoop.oneWay_le_premium,
+        Credibility.TariffLoop.oneWay_premium_eq_iff,
+        Credibility.TariffLoop.oneWay_premium_lt,
+        Credibility.TariffLoop.exists_oneWay_fixed,
+        Credibility.TariffLoop.oneWay_example}
+  \leanok
+  \uses{def:TariffLoopPow}
+  With one parameter per class and each entity in one class, at a fixed point the premium of every class is at most its claims for $p \ge 1$ and at least its claims for $p \le 1$. For $p \ne 1$ they are equal iff every
+  entity of the class with volume has $z = 0$, $z = 1$ or $R = 1$. With one row per entity, all $y > 0$ and factors continuous in the class's tariff value a fixed point exists.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:TariffLoop_gap, lem:TariffLoop_term}
+  Theorem~\ref{thm:TariffLoop_gap} in the direction of the class, where $m^{1-p}$ is constant; existence by the intermediate value theorem.
+\end{proof}
+
+\begin{theorem}[The population equation has the same gap]\label{thm:TariffLoop_population}
+  \lean{Credibility.TariffLoop.population_gap_eq,
+        Credibility.TariffLoop.population_gap_nonneg,
+        Credibility.TariffLoop.population_gap_nonpos,
+        Credibility.TariffLoop.population_gap_pos,
+        Credibility.TariffLoop.population_tariff_le}
+  \leanok
+  \uses{def:TariffLoopPow}
+  One class, any joint law of volume, rate and factor: at a solution of the expected score, expected premium is at most expected claims for $p \ge 1$, strictly less for $p > 1$ unless almost every entity has a zero term. If volume is uncorrelated with
+  the deviation from the class's true level, the tariff is at most that level.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffLoop_term}
+  The expectation of Lemma~\ref{lem:TariffLoop_term}.
+\end{proof}
+
+\begin{theorem}[Counterexamples: crossed tariffs and entities that change class]\label{thm:TariffLoop_counter}
+  \lean{Credibility.TariffLoop.crossed_overprices,
+        Credibility.TariffLoop.movingEntity_overprices}
+  \leanok
+  \uses{def:TariffLoopPow}
+  For $p = 2$ there is a two-way multiplicative tariff whose total premium exceeds its claims at a fixed point, and a one-way tariff with entities that change class in which one class is overpriced.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Explicit portfolios.
+\end{proof}
+
+\begin{remark}[Finding 151: the loop with a Tweedie or gamma GLM underprices]\label{rem:TariffLoop_power}
+  \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter}
+  The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
+% novelty: N33 2026-12-23
+  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. Not covered: a level re-estimated in each round (Ohlsson 2008), convergence.
 \end{remark}
 
 \section{Damping}

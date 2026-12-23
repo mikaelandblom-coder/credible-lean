@@ -40,3 +40,9 @@ A new claim gets a row and a tag in the same commit.
 | N25 | First-order cross term of the plug-in for any `K` linear in its parameters, and the best fit (109–111) | not found | 2026-12-23 | part | — | Call it a generalization until Rao and Kleffe (1988) is read |
 | N26 | Price of an omitted shared term as a maximum over contrasts (124) | not found | 2026-12-23 | abstracts | — | Haslett and Puntanen (2010–2013) |
 | N27 | When a compression is free for a whole family of targets (120; article 3) | short step | 2026-12-23 | part | — | From Isotalo and Puntanen (2006), as article 3 says |
+| N28 | Exact, distribution-free gap between the true and the mean stated error of a fitted BLUP (144) | short step | 2026-12-23 | abstracts | — | The inequality is Zimmerman and Cressie (1992), Basak et al. (2004); first order Prasad and Rao (1990) |
+| N29 | Fay–Herriot's `τ̂²` rises on average with estimated noise variances, truncation included (145) | not found | 2026-12-23 | abstracts | — | DerSimonian and Kacker (2007) have the monotone spread |
+| N30 | One border for a tariff column for every target, credibility included (146) | short step | 2026-12-23 | abstracts | — | Toro-Vizcarrondo and Wallace (1968), fixed effects |
+| N31 | Average or choose: the border (147) and half a standard deviation (153) | short step | 2026-12-23 | abstracts | — | 147 known: Singh (2026), Bates and Granger (1969). 153: Manski (2004), Stoye (2009) for bounded or normal outcomes |
+| N32 | Superfluous covariance parameters (148) and a fixed shrinkage of noise variances (150) for every world | not found | 2026-12-23 | abstracts | — | Short search |
+| N33 | Sign and size of the balance gap of the GLM–credibility loop for `p ≠ 1` (151) | not found | 2026-12-23 | part | — | Loop: Ohlsson and Johansson (2006), read in part; Ohlsson (2008) and the 2010 book unread |

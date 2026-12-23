@@ -1,0 +1,412 @@
+\chapter{What fitting does to the stated error, the choice of model and the choice of rule}
+
+Statements for every world that settle rankings and signs first seen in simulation studies. Second moments only, unless said otherwise;
+which studies each result closes is listed in \texttt{notes/general-map.md}. The other results on the price of fitting (\texttt{Credibility/Price/}) are in
+the chapters on moments and cumulants.
+
+\section{The error a fitted rate states about itself}
+
+\begin{lemma}[The working error is linear in the moments]\label{lem:Stated_linear}
+  \lean{Credibility.Core.integrable_predMse_working,
+        Credibility.Core.integral_predMse_working}
+  \leanok
+  \uses{def:Core_blup}
+  For fixed weights $d$ and unbiased random moments $(\hat K, \hat\ell, \hat v)$, the mean of $d^\top\hat Kd - 2d^\top\hat\ell + \hat v$ is the true error
+  $d^\top Kd - 2d^\top\ell + v$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Linearity of the integral.
+\end{proof}
+
+\begin{theorem}[The stated error is too small on average]\label{thm:Stated_le}
+  \lean{Credibility.Core.integral_stated_le,
+        Credibility.Core.integral_stated_le_floor}
+  \leanok
+  \uses{def:Blup}
+  Let the working moments overstate the error of the fixed weights $d$ not at all on average, and let the weights $\hat d$ have in every data set at most
+  $d$'s working error. Then the mean stated error of $\hat d$ is at most the true error of $d$. In particular, with unbiased moments and $\hat K \succ 0$
+  the BLUP's stated error is on average at most that of the best linear unbiased rule. Any design, target and law.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Stated_linear}
+  The minimum of functions linear in the moments is concave in them; evaluate at $d$.
+\end{proof}
+
+\begin{theorem}[The shortfall, exactly]\label{thm:Stated_exact}
+  \lean{Credibility.Core.integral_stated_add_shortfall,
+        Credibility.Core.integral_predMse_sub_stated,
+        Credibility.Core.Target.integral_sq_plugIn_sub_stated,
+        Credibility.Core.Target.integral_stated_le_sq_plugIn}
+  \leanok
+  \uses{def:Blup, thm:Blup_plugIn_mse}
+  With unbiased moments, $d^*$ the best weights and $\Delta = \hat d - d^*$: the mean stated error is the best rule's error minus
+  $\mathbb E\,\Delta^\top\hat K\Delta$. With $A$ the best rule's error and $B$ what the fit adds to it,
+  \[ \mathbb E(\text{error})^2 - \mathbb E(\text{stated}) = \mathbb E B^2 + 2\,\mathbb E[AB] + \mathbb E\,\Delta^\top\hat K\Delta , \]
+  so the stated error is too small on average unless $2\,\mathbb E[AB] < -\mathbb E B^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_optimal, lem:Stated_linear, thm:Blup_plugIn_mse}
+  The decomposition of the working error around the working optimum, then the mean over the moments.
+\end{proof}
+
+\begin{remark}[Finding 144: the price of fitting counts twice]\label{rem:Stated}
+  \uses{thm:Stated_le, thm:Stated_exact}
+  This is the $2g_3$ of Prasad and Rao (1990) without an expansion or a distribution. The inequality is known for spatial prediction with
+  normal data (Zimmerman and Cressie 1992).
+% novelty: N28 2026-12-23
+  It needs moments that are not overstated: a $\hat\tau^2$ truncated at zero is, and with no level
+  differences the claim then fails. It also needs a fixed class of rules: a blend whose average is refitted on $\hat K$ can state more than the best
+  blend's error when cohorts are correlated (three cohorts, exact fractions, in \texttt{FINDINGS.md}; not in Lean).
+\end{remark}
+
+\section{A level variance from precision weights}
+
+\begin{lemma}[The weighted spread is a maximum]\label{lem:Prec_max}
+  \lean{Credibility.Core.quad_residK_eq,
+        Credibility.Core.two_mul_sub_le_quad_residK}
+  \leanok
+  \uses{def:Blup}
+  $y^\top Ry = \max_{X^\top c = 0} 2c^\top y - c^\top Kc$ for $R = K^{-1} - K^{-1}X(X^\top K^{-1}X)^{-1}X^\top K^{-1}$: a maximum of functions linear in $K$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart}
+  The difference is $(c - Ry)^\top K(c - Ry)$.
+\end{proof}
+
+\begin{theorem}[Estimated noise raises a precision-weighted $\hat\tau^2$]\label{thm:Prec_tau2}
+  \lean{Credibility.Core.integral_quad_const,
+        Credibility.Core.integral_quad_residK_sub,
+        Credibility.Core.quad_residK_le_integral,
+        Credibility.Core.le_integral_tau2}
+  \leanok
+  \uses{def:Blup}
+  Fix the data $y$ and let $\hat N$ be unbiased for $N$ with $tL + \hat N \succ 0$. Then the mean of the weighted spread on $\hat N$ exceeds the one on $N$ by
+  $\mathbb E(\hat Ry - Ry)^\top\hat K(\hat Ry - Ry) \ge 0$, and the smallest $t \ge 0$ at which the spread is at most a given number is on average at least as large
+  with $\hat N$ as with $N$, truncation at zero included.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Prec_max}
+  Lemma~\ref{lem:Prec_max} makes the spread convex in $(t, N)$ jointly; evaluate the level set at the mean.
+\end{proof}
+
+\begin{theorem}[The mean of the weighted spread]\label{thm:Prec_mean}
+  \lean{Credibility.Core.sum_residK_mul,
+        Credibility.Core.integral_quad_residK_true,
+        Credibility.Core.card_sub_le_integral_quad_residK}
+  \leanok
+  \uses{def:Blup}
+  With $n$ rows, $q$ columns of full rank and $\operatorname{Cov}y = K$, the mean of $y^\top Ry$ is $n - q$, and with an unbiased $\hat K \succ 0$ independent of $y$
+  it is at least $n - q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Prec_max, lem:Safe_ownPart}
+  $\operatorname{tr}(RK) = n - q$, then Lemma~\ref{lem:Prec_max} at the contrast that is best for $K$.
+\end{proof}
+
+\begin{remark}[Finding 145: Fay--Herriot's $\hat\tau^2$ on estimated variances]\label{rem:Prec}
+  \uses{thm:Prec_tau2, thm:Prec_mean}
+  The estimator of Fay and Herriot (1979) and Paule and Mandel (1982).
+% novelty: N29 2026-12-23
+  The comparison is with the same estimator on the true noise, not with $\tau^2$. It needs $\hat N$ unbiased given $y$: normal noise, or variances from other data. For
+  skewed claims with variances from the same cells the sign can reverse at small $\tau^2$ (simulated).
+\end{remark}
+
+\section{Is a tariff column worth its price?}
+
+\begin{lemma}[The coefficients of extra columns]\label{lem:Column_coef}
+  \lean{Credibility.Core.posDef_transpose_mul_residK_mul,
+        Credibility.Core.coefWeight_mul,
+        Credibility.Core.coefWeight_mul_design,
+        Credibility.Core.coefWeight_mul_mul_transpose}
+  \leanok
+  \uses{def:Blup}
+  Extra columns $A$ beside $X$, $(A\ X)$ of full rank. $A^\top RA \succ 0$, and $\hat\gamma = (A^\top RA)^{-1}A^\top Ry$ is unbiased for the coefficients $\gamma$ with
+  covariance $(A^\top RA)^{-1}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_shared_price_any, lem:Safe_ownPart}
+  $RKR = R$ and $RX = 0$.
+\end{proof}
+
+\begin{theorem}[Keeping columns against leaving them out]\label{thm:Column_price}
+  \lean{Credibility.Core.predMse_blup_fromCols,
+        Credibility.Core.Target.mse_portLin_bias,
+        Credibility.Core.Target.mse_drop_sub_mse_keep}
+  \leanok
+  \uses{def:Blup, def:Blup_Target, lem:Column_coef}
+  Let $a_0$ be the target's values in the columns $A$, $d_1$ the best rule without them and $h = a_0 - A^\top d_1$. Then
+  \[ \mathrm{MSE}(\text{without}) - \mathrm{MSE}(\text{with}) = (h^\top\gamma)^2 - h^\top\operatorname{Var}(\hat\gamma)\,h . \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal, lem:Blup_pythagoras, lem:Safe_ownPart}
+  The rule with the columns is $d_1 + RA(A^\top RA)^{-1}h$; the rule without them has bias $-h^\top\gamma$.
+\end{proof}
+
+\begin{corollary}[One test for every target]\label{cor:Column_iff}
+  \lean{Credibility.Core.Target.mse_drop_le_mse_keep_iff,
+        Credibility.Core.forall_sq_dotProduct_le_iff,
+        Credibility.Core.forall_drop_le_iff,
+        Credibility.Core.integral_sq_sub_two_mul_var}
+  \leanok
+  \uses{def:Blup, def:Blup_Target, lem:Column_coef}
+  One column: leaving it out is no worse iff $\gamma^2 \le \operatorname{Var}\hat\gamma$, for every target with $h \ne 0$. Several columns: no worse for every
+  value $a_0$ iff $\gamma^\top(\operatorname{Var}\hat\gamma)^{-1}\gamma \le 1$. The number $\hat\gamma^2 - 2\operatorname{Var}\hat\gamma$ is unbiased for $\gamma^2 - \operatorname{Var}\hat\gamma$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Column_price, lem:Column_coef}
+  Theorem~\ref{thm:Column_price}; for several columns Cauchy--Schwarz in the metric $A^\top RA$.
+\end{proof}
+
+\begin{remark}[Finding 146: the same border for every cohort, volume and year]\label{rem:Column}
+  \uses{thm:Column_price, cor:Column_iff}
+  Known for estimation with fixed effects: Toro-Vizcarrondo and Wallace (1968). The moments are known and the same in both rules. Nothing is said about a rule that selects the column by
+  its estimated worth.
+% novelty: N30 2026-12-23
+\end{remark}
+
+\section{Average or choose}
+
+\begin{theorem}[When the average of two rates beats both]\label{thm:Average_iff}
+  \lean{Credibility.mixLoss_half_le_min_iff,
+        Credibility.mixLoss_half_sub_min,
+        Credibility.half_worst_excess_le,
+        Credibility.integral_sq_average_le_min_iff,
+        Credibility.sqrt_integral_sq_add_le, Credibility.integral_sq_select_le, Credibility.abs_sqrt_sub_sqrt_le}
+  \leanok
+  \uses{def:mixLoss}
+  Two rates for one target with mean squared errors $M_0$, $M_1$, and $S$ the mean square of their difference. Their average is no worse than both iff
+  $|M_0 - M_1| \le S/2$. Its excess over the better one is $|M_0 - M_1|/2 - S/4$, and no other fixed mix has a smaller worst excess over the two orders.
+  A rate that equals one of the two in every data set, however chosen, has $\sqrt M \le \sqrt{M_0} + \sqrt S$, and $|\sqrt{M_0} - \sqrt{M_1}| \le \sqrt S$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:plugIn_mix}
+  The parabola $M(\theta) = (1-\theta)M_0 + \theta M_1 - \theta(1-\theta)S$; Minkowski's inequality for the last two.
+\end{proof}
+
+\begin{theorem}[Regret of a choice by a score]\label{thm:Score_two}
+  \lean{Credibility.loss_le_of_score_le, Credibility.integral_loss_le_of_score_le,
+        Credibility.integral_loss_le_of_unbiased, Credibility.wrong_aux, Credibility.integral_two_le,
+        Credibility.integral_two_le_sd, Credibility.integral_two_le_sd_bias, Credibility.integral_predMse_choice_le_sd}
+  \leanok
+  \uses{def:Core_blup}
+  Rules with errors $m_i$ and scores $s_i$; the smallest score is used. In every data set the chosen error is at most $m_k$ plus the difference of the scoring errors
+  $s - m$ at $k$ and at the chosen rule (a common term drops out), and likewise on average. With a score unbiased for $k$ the excess is at most the
+  mean optimism of the score at the chosen rule.
+  Two rules whose mean squared errors are numbers with difference $\delta$, and $D$ with $\mathbb E D = \delta$, $\operatorname{Var}D = V$: using the rule that the sign
+  of $D$ favours costs on average at most $|\delta|V/(V + \delta^2) \le \sqrt V/2$ over the better rule; with a bias $b$ in $D$ at most $\sqrt V/2 + |b|$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $s_{\hat\imath} \le s_k$, rearranged; the one-sided Chebyshev inequality for the probability of the wrong sign, and $2|\delta|\sqrt V \le V + \delta^2$.
+\end{proof}
+
+\begin{remark}[Findings 147 and 153]\label{rem:Average}
+  \uses{thm:Average_iff, thm:Score_two}
+  Two fits being close does not make the average best: for nearby fits $M_1 - M_0$ is of first order in their distance and $S$ of second. The condition has to be
+  checked. The parabola is that of Bates and Granger (1969) and Krogh and Vedelsby (1995).
+% novelty: N31 2026-12-23
+\end{remark}
+
+\section{Too many parameters, damping and shrunken variances}
+
+\begin{theorem}[A truly zero covariance parameter]\label{thm:Superfluous}
+  \lean{Credibility.Core.g3_submodel_le}
+  \leanok
+  \uses{def:core_unbiased_mean, lem:hendersonEst}
+  Let $K$ be linear in its parameters with patterns $V_a$, and let a richer model add patterns $V_b$ whose parameters are zero. For every positive semidefinite table
+  of sensitivities (every target), every unbiased invariant quadratic fit of the richer model has, with zero fourth cumulants, at least the first-order price $g_3$ of
+  the best quadratic fit (MINQUE at the true $K$) of the smaller model.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:minque_optimal, lem:hendersonEst}
+  The small fit padded with zeros is a competitor in the richer model.
+\end{proof}
+
+\begin{theorem}[Damping for the table is not damping for the rates]\label{thm:DampTarget}
+  \lean{Credibility.Core.blup_smul_smul,
+        Credibility.Damping.bestTheta_common_error,
+        Credibility.Damping.predMse_damped_common_error,
+        Credibility.Damping.blup_two,
+        Credibility.Damping.mseTwo_eq,
+        Credibility.Damping.no_theta_from_table_loss}
+  \leanok
+  \uses{def:Blup, def:dampLoss, def:shrinkOffDiag}
+  $\mathrm{blup}(cK, c\ell) = \mathrm{blup}(K, \ell)$ for $c > 0$. If the whole table is off by one common factor of variance $\kappa$, the damping that is best for the table is
+  $1/(1 + \kappa)$, and for the rates no damping is best. Two cohorts, one covariance $1/2$ estimated as $1/4$ or $3/4$: if the error is common to the table, every
+  $\theta \ne 1$ is worse for the rate than $\theta = 1$; if only the covariance is off, $\theta = 4/5$ is better than $\theta = 1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal, thm:Blup_optimal}
+  The first-order condition is homogeneous; the two-cohort error is $\frac{11}{12} + 3\bigl(\frac1{4 - 2t} - \frac13\bigr)^2$ at working covariance $t$.
+\end{proof}
+
+\begin{theorem}[Shrinking a noise variance]\label{thm:NoiseShrink}
+  \lean{Credibility.NoiseMisstated.price_mul,
+        Credibility.NoiseMisstated.price_le,
+        Credibility.NoiseMisstated.price_le_sq,
+        Credibility.NoiseMisstated.price_mul_lt_price_mul_iff,
+        Credibility.NoiseMisstated.price_shrink_le_of_equal,
+        Credibility.NoiseMisstated.exists_integral_price_lt_shrink}
+  \leanok
+  \uses{thm:noiseMisstated}
+  One cohort, known mean and $\tau^2$; a plugged-in noise variance $s$ costs $(\tau^2 + v)(z(s) - z(v))^2$, at most $\tau^2 + v$ and at most $(s - v)^2/(\tau^2 + v)$. Shrinking to a pooled variance that
+  is exactly right never hurts. But for every weight $W < 1$ on the own estimate, every $C$ and every $\kappa$ there is a cohort and a pooled variance such that, for every law of
+  the own estimate with relative variance at most $\kappa$, shrinking costs on average more than $C$ times what the own estimate costs.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\tau^2 = 1$, $v$ small, and a pool so noisy that the shrunken variance exceeds $3$.
+\end{proof}
+
+\begin{remark}[Findings 148, 149 and 150]\label{rem:Superfluous}
+  \uses{thm:Superfluous, thm:DampTarget, thm:NoiseShrink}
+  ``Few parameters beat many'' holds for the best fits, to first order, when the few suffice; an ordinary fit of the small model can lose (one third of random unbalanced
+  designs, numerical). No rule that sees only the table's error finds the right damping for the rates in both two-cohort worlds. No weight fixed in advance is safe for a cohort's own noise variance.
+% novelty: N32 2026-12-23
+\end{remark}
+
+\section{A wrong table: how much is lost}
+
+\begin{theorem}[The BLUP on a wrong table, any design]\label{thm:Working_any}
+  \lean{Credibility.Core.joint_quad,
+        Credibility.Core.predMse_blup_working_le,
+        Credibility.Core.predMse_blup_working_le_of_gap}
+  \leanok
+  \uses{def:Blup, def:blup_joint}
+  If every combination of data and target free of $\beta$ has between $a$ and $A$ times its working variance, the BLUP on the working table has at most $(a + A)^2/(4aA)$ times
+  the error of the best rule. So it is no worse than any given rule whose error exceeds the best by at least that factor.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:wielandt, thm:Blup_optimal}
+  Wielandt's inequality, as in Theorem~\ref{thm:Core_working}.
+\end{proof}
+
+\begin{lemma}[Canonical contrasts]\label{lem:Canonical}
+  \lean{Credibility.Core.exists_transpose_mul_mul_eq_one_and_diagonal,
+        Credibility.Core.exists_isCanonical,
+        Credibility.Core.IsCanonical.transpose_mulVec,
+        Credibility.Core.IsCanonical.quad,
+        Credibility.Core.IsCanonical.quad_single,
+        Credibility.Core.IsCanonical.single_ne_zero,
+        Credibility.Core.IsCanonical.pos,
+        Credibility.Core.IsCanonical.blup_eq,
+        Credibility.Core.IsCanonical.predMse_add,
+        Credibility.Core.IsCanonical.loss_and_gain,
+        Credibility.Core.IsCanonical.forall_sq_le_iff}
+  \leanok
+  \uses{def:Blup}
+  The contrasts have a basis in which the true and the working covariance are both diagonal, $1$ and $t_i$. In it the loss of the rule against the best rule and the gain of the best rule
+  over an unbiased reference are sums over $i$, with the same squares, the loss weighted by the squared relative error of each working variance.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_ownPart}
+  Simultaneous diagonalization of two forms, one positive definite.
+\end{proof}
+
+\begin{theorem}[Share of the gain lost, any wrong covariance]\label{thm:Share_any}
+  \lean{Credibility.Core.predMse_blup_sub_le_sq_mul,
+        Credibility.Core.predMse_blup_sub_lt_sq_mul,
+        Credibility.Core.forall_predMse_blup_sub_le_iff,
+        Credibility.Core.forall_predMse_blup_sub_le_own_of_level_iff,
+        Credibility.Core.predMse_blup_sub_le_average_of_noise,
+        Credibility.Core.lt_predMse_blup_wrong_noise_pattern}
+  \leanok
+  \uses{def:Blup}
+  If the working variance of every contrast is right up to a relative error $\varepsilon$, the rule loses at most $\varepsilon^2$ of the gain of the best rule over the reference, for every target, and this is
+  sharp. Against own experience only the noise pattern must be right; against an average only the levels' pattern and the average itself, and with a noise pattern that moves the average it fails: noise $(1,2,3)$ worked
+  as $(3,1,1)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Canonical}
+  Lemma~\ref{lem:Canonical}.
+\end{proof}
+
+\begin{theorem}[Share of the gain lost by a wrong $k$]\label{thm:Share_k}
+  \lean{Credibility.Core.abs_quad_sub_add,
+        Credibility.Core.smul_sub_mulVec_noise_gls,
+        Credibility.Core.smul_level_sub_mulVec,
+        Credibility.Core.predMse_blup_sub_le_average,
+        Credibility.Core.predMse_blup_sub_lt_average,
+        Credibility.Core.predMse_blup_sub_le_own,
+        Credibility.Core.predMse_blup_sub_lt_own,
+        Credibility.Core.oneCohortMse_sub,
+        Credibility.Core.exists_mixture_of_posSemidef, Credibility.Core.mixture_term_eq, Credibility.Core.mixture_term_sub,
+        Credibility.Core.exists_mixture,
+        Credibility.Core.exists_share_eq_mean,
+        Credibility.Core.predMse_blup_sub_le_best,
+        Credibility.Core.predMse_blup_anti,
+        Credibility.Core.predMse_blup_mono}
+  \leanok
+  \uses{def:Blup}
+  $K = L + V$, $\hat K = \lambda L + \nu V$, $r = \nu/\lambda = \hat k/k$. The rule loses at most $(1/r - 1)^2$ of the best rule's gain over the average weighted by the noise, at most $(r - 1)^2$ of its gain over own
+  experience, and at most $(r-1)^2/(4r)$ of the best rule's error. For $L \succeq 0$ (cells of several years per cohort included) the four errors are, up to a common constant, one nonnegative mixture, free of $\lambda$ and $\nu$, of the errors of single
+  cohorts with known mean; for $L \succ 0$ the shares are weighted means of $(1 - \hat z_i/z_i)^2$ and $(1 - (1 - \hat z_i)/(1 - z_i))^2$, and the error does not rise in $\hat k$ up to $k$ and does not fall after it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Share_any, lem:Canonical}
+  Theorem~\ref{thm:Share_any} with the relative errors of $\lambda L + \nu V$, and Lemma~\ref{lem:Canonical} for the mixture.
+\end{proof}
+
+\begin{theorem}[The constants are best possible, and how bad it gets outside a factor two]\label{thm:Share_sharp}
+  \lean{Credibility.Core.predMse_blup_le_mul_average,
+        Credibility.Core.predMse_blup_le_mul_own,
+        Credibility.Core.blup_smul_one,
+        Credibility.Core.predMse_smul_one,
+        Credibility.Core.equal_cohorts,
+        Credibility.Core.forall_predMse_blup_sub_le_average_iff,
+        Credibility.Core.forall_predMse_blup_sub_le_own_iff,
+        Credibility.Core.forall_predMse_blup_sub_le_best_iff,
+        Credibility.Core.forall_predMse_blup_le_mul_average_iff,
+        Credibility.Core.forall_predMse_blup_le_mul_own_iff}
+  \leanok
+  \uses{def:Blup}
+  For every design that leaves a contrast none of the three constants of Theorem~\ref{thm:Share_k} can be lowered. For $r < 1$ the error is at most $1/(4r(1 - r))$ times the average's, for $r > 1$ at most $r^2/(4(r - 1))$
+  times own experience's; for $r < 1/2$, respectively $r > 2$, these are best possible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Share_k}
+  Theorem~\ref{thm:Share_k}; equal cohorts for the sharpness.
+\end{proof}
+
+\begin{remark}[Findings 141 and 152]\label{rem:Share}
+  \uses{thm:Working_any, thm:Share_k, thm:Share_sharp, thm:Share_any}
+  Finding~141 (a), (b) and (d) are proved here; its (c) (a range for $k$), (e) (the plain volume-weighted average under shared noise) and Finding~142 ($k$ fitted on the same data) are by hand.
+\end{remark}
+
+\section{More noise, more smoothing}
+
+\begin{theorem}[The best rule relies less on noisier data]\label{thm:NoiseMono}
+  \lean{Credibility.Core.le_of_isMinOn_of_lt,
+        Credibility.Core.param_le_of_isMinOn_of_lt,
+        Credibility.Core.predMse_smul_noise}
+  \leanok
+  \uses{def:Core_blup}
+  Let a rule $d$ of any class have error $f(d) + s\,g(d)$ at noise level $s$, as linear rules do. The best rule at a higher noise level is at most as sensitive to the noise ($g$). So a parameter in
+  which $g$ strictly falls, such as the memory of geometric weights, does not fall when the noise rises.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Add the two optimality inequalities.
+\end{proof}
+
+\begin{remark}[Finding 154]\label{rem:NoiseMono}
+  \uses{thm:NoiseMono}
+  For the memory parameter: smaller or noisier cohorts want the longer memory, for every correlation of the levels over time.
+\end{remark}
