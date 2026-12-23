@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-543 papers: 117 full text, 308 abstract only, 90 not read, 28 not stated; 127 in references.tex.
+543 papers: 117 full text, 308 abstract only, 90 not read, 28 not stated; 131 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
 | Braun | 2004 | The prediction error of the chain ladder method applied to correlated run-off triangles | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
 | Brehm | 2002 | Correlation and the aggregation of unpaid loss distributions | §10bm | not read | no |
-| Brown & Cohen | 1974 | Point and confidence estimation of a common mean and recovery of interblock information | §10cv | abstract only | no |
+| Brown & Cohen | 1974 | Point and confidence estimation of a common mean and recovery of interblock information | §10cv | abstract only | yes |
 | Brown | 1976 | Asymptotic behavior of MINQUE-type estimators of variance components | §10h | abstract only | no |
 | Brydon & Verrall | 2009 | Calendar year effects, claims inflation and the chain-ladder technique | §10be, §10bn | full text | no |
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | The mean square error of prediction in the chain ladder reserving method (Mack and Murphy revisited) | §10bk | full text | yes |
@@ -457,7 +457,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Seber & Lee | 2003 | Linear regression analysis | §10l | not read | no |
 | Senneret, Malevergne & Abry | 2016 | Covariance versus precision matrix estimation for efficient asset allocation | §10br | abstract only | no |
 | Seshadri | 1963 | Constructing uniformly better estimators | §10cv | abstract only | no |
-| Shah | 1964 | Use of inter-block information to obtain uniformly better estimators | §10cv | abstract only | no |
+| Shah | 1964 | Use of inter-block information to obtain uniformly better estimators | §10cv | abstract only | yes |
 | Shao | 1993 | Linear model selection by cross-validation | §10ah | not read | no |
 | Shao | 1997 | An asymptotic theory for linear model selection | §10ah | not read | no |
 | She & Wang | 2026 | KAPPA: Checking the Proofs in Statistics Papers with Lean 4 and Language Model Agents | §10ce | full text | no |
@@ -470,7 +470,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
-| Statistics, and Farebrother | 1984 | The restricted least squares estimator and ridge regression | §10cv | abstract only | no |
+| Statistics, and Farebrother | 1984 | The restricted least squares estimator and ridge regression | §10cv | abstract only | yes |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
 | Stein | 1981 | Estimation of the mean of a multivariate normal distribution | §5 | not stated | yes |
 | Stein | 1990 | Bounds on the efficiency of linear predictions using an incorrect covariance function | §10cq | abstract only | no |
@@ -483,7 +483,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sugasawa, Tamae & Kubokawa | 2017 | Bayesian Estimators for Small Area Models Shrinking Both Means and Variances | §10an, §10az, §10by | full text | no |
 | Sundt | 1981 | Recursive credibility estimation | §10c, §10h | not read | no |
 | Swamy | 1970 | Efficient inference in a random coefficient regression model | §10e, §10g, §10h, §10bs | abstract only | no |
-| Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | no |
+| Swindel | 1976 | Good ridge estimators based on prior information | §10cv | abstract only | yes |
 | Sørbye, Nicolau & Rue | 2022 | Finite-sample properties of estimators for first and second order autoregressive processes | §10h | abstract only | no |
 | Takada | 2001 | Bayes sequential estimation of Poisson mean under a LINEX loss function | §10bu | abstract only | no |
 | Tamaschke, Trenkler & Wei | 1997 | Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification | §10cs, §10cv | abstract only | no |
