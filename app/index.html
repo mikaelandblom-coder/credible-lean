@@ -310,6 +310,7 @@ tr.hl td { background: var(--grid); }
     <div class="legend" id="legend-draw"></div>
     <svg class="chart" id="chart-draw" role="img" aria-label="Rates per region for one draw"></svg>
     <div id="w-draw"></div>
+    <div id="k-check"></div>
     <div id="grp-eff"></div>
     <details><summary>Table</summary><div class="tablewrap" id="t-draw"></div></details>
     <details><summary>Noise shape (this draw, moments only)</summary><div class="tablewrap" id="t-noise"></div></details>
@@ -1091,6 +1092,85 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
   }
   $('b-csv').addEventListener('click', () => { if (lastData) download(`credibility-regions-seed${state.seed}.csv`, E.toCSV(lastData)); });
 
+  // ---------- world against fit: how wrong is the fitted k, and is the factor worth it (Findings 128–137)
+  const K_STATUS = {
+    in: '<span class="hyp ok">✓ inside</span>',
+    out: '<span class="hyp bad">✗ outside</span>',
+    'pattern-in': '<span class="sub">inside; noise pattern differs, not covered</span>',
+    'pattern-out': '<span class="hyp bad">✗ outside</span>',
+    correlated: '<span class="sub">not covered: correlated regions</span>',
+  };
+  const ratioText = (x) => (Number.isFinite(x) ? x.toFixed(x < 10 ? 2 : 0) : '∞');
+
+  function kBlock(label, q, fit) {
+    if (q.kind === 'groups') {
+      const g = q.groups;
+      const verdict = !g.within ? '<span class="hyp bad">✗ not within a factor two of each other</span>'
+        : !g.independent ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="sub">but not covered: the fitted noise is correlated</span>'
+          : !g.noiseOK ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="hyp bad">✗ the noise is understated too much for them</span>'
+            : '<span class="hyp ok">✓ within a factor two of each other, noise not understated too much</span>';
+      return `<p class="sub" style="margin:8px 0 2px"><b>${label}: level variances, true over fitted</b> (known tariff only)</p><table><thead><tr><th>Level variance</th><th>True</th><th>Fitted</th><th>True ÷ fitted</th></tr></thead><tbody>` +
+        g.parts.map((p) => `<tr><td>${p.name}</td><td>${p.truth ? p.truth.toPrecision(2) : 0}</td><td>${p.working ? p.working.toPrecision(2) : 0}</td><td>${ratioText(p.ratio)}</td></tr>`).join('') +
+        `</tbody></table><p class="sub" style="margin:2px 0 0">${verdict}. Two level variances have no single <i>k</i>, so the other benchmarks are not checked here.</p>`;
+    }
+    const row = (name, range, st) => `<tr><td>${name}</td><td>${range}</td><td style="text-align:left">${K_STATUS[st]}</td></tr>`;
+    return `<p class="sub" style="margin:8px 0 2px"><b>${label}: k̂ ÷ k</b> ${ratioText(q.min) === ratioText(q.max) ? `= ${ratioText(q.min)} in every region` : `from ${ratioText(q.min)} to ${ratioText(q.max)} across regions`}${q.worst != null && Number.isFinite(q.worst) && !q.common ? `; lowest over all combinations of regions ${ratioText(q.worst)}` : ''}.</p>` +
+      `<table><thead><tr><th>Compared with</th><th>Range for k̂ ÷ k</th><th style="text-align:left">This draw</th></tr></thead><tbody>` +
+      row('A known tariff', '≥ ½', q.tariff) + row('The volume-weighted average', '≥ ½', q.volume) + row('Own experience', '≤ 2', q.own) + row('The model’s own average', '≥ ¾, independent regions', q.model) +
+      '</tbody></table>' + (fit.balanced ? '<p class="sub" style="margin:2px 0 0">These are about the rates before the balance shift.</p>' : '');
+  }
+
+  const proportionalVolumes = () => world.w.every((row) => row.every((v, t) => Math.abs(v / sum(row) - world.w[0][t] / sum(world.w[0])) < 1e-9));
+  // Finding 130: a factor or own-data weight outside [0, 1], explained per region from the fitted K̂.
+  function weightWhy(fit) {
+    const all = E.ownWeightWhy(fit) || [], x = (v) => v.toPrecision(2);
+    const lines = all.slice(0, 3).map((r) => {
+      const c = r.c > 1 ? `the own-data weight ${r.c.toFixed(2)} is above 1 because the noise it shares with the rest of the portfolio (${x(r.shared)}) exceeds its own noise (${x(r.own)})`
+        : r.c < 0 ? `the own-data weight ${r.c.toFixed(2)} is below 0 because the noise it shares with the rest (${x(r.shared)}) exceeds the rest’s whole distance from its level (${x(r.limit)})`
+          : `the own-data weight ${r.c.toFixed(2)} stays in [0, 1]: z leaves it only because the portfolio weight b = ${r.b.toFixed(2)} is outside [0, 1]`;
+      return `R${r.j + 1}, z = ${r.z.toFixed(2)}: ${c} (fitted K̂, Finding 130).`;
+    });
+    if (all.length > 3) lines.push(`${all.length - 3} more region(s) with a factor or weight outside [0, 1].`);
+    return lines;
+  }
+
+  function renderKCheck(data, fits) {
+    const box = $('k-check'), W = E.kCheck;
+    const slots = fits.map(([label, id, f]) => ({ label, id, f, q: W(f, world) })).filter((x) => x.q);
+    if (!slots.length) { box.innerHTML = ''; return; }
+    const names = slots.map((x) => x.label).join(' and ');
+    let h = `<details class="more" id="kc-more"${box.querySelector('#kc-more[open]') ? ' open' : ''}><summary>How wrong is the fitted k? (world against fit, ${names.toLowerCase()})</summary>` +
+      '<p class="sub" style="margin:6px 0 0"><i>k</i> = a region’s noise variance over τ², the volume at which credibility is one half. Each range is where a <i>k</i> fixed beforehand never does worse than that benchmark, when the pattern of volumes, correlations and levels is right.</p>' +
+      '<p class="sub" style="margin:8px 0 0"><b>“Inside” is not a guarantee for this fit:</b> its <i>k̂</i> was fitted from the same data, each region included, which the theorems do not cover (Finding 135 covers a factor fitted without the region).</p>' +
+      slots.map((x) => kBlock(x.label, x.q, x.f)).join('') +
+      '<p class="sub" style="margin:8px 0 0"><b>Use it:</b> if in doubt, round <i>k</i> up against a tariff or an average, down against own experience. Proofs: ' +
+      `${lean('Core.forall_predMse_tariff_le_iff')}, ${lean('Core.predMse_blup_le_noise_gls')}, ${lean('Core.forall_predMse_blup_le_own_iff')}, ${lean('Core.forall_predMse_blup_le_fitted_average_iff')}, ${lean('Model.predMse_blup_groups_le_tariff')}.</p>` +
+      '<div id="kc-share" class="sub" style="margin-top:6px"><button type="button" id="kc-run">How often over 200 draws?</button></div>' + worthBlock(data, slots) + '</details>';
+    box.innerHTML = h;
+    $('kc-run').addEventListener('click', () => {
+      const out = $('kc-share'); out.textContent = 'Computing 200 draws…';
+      setTimeout(() => {
+        out.innerHTML = slots.map((x) => {
+          const n = x.id === 'grp' ? 40 : 200, c = E.kShare(world, x.id, n, (state.seed * 31 + 7) >>> 0), p = (k) => pct(k / c.n, 0);
+          if (!c.n) return `${x.label}: no check.`;
+          return c.groups === c.n ? `${x.label}, ${c.n} draws: level variances within a factor two of each other in ${p(c.within)}.`
+            : `${x.label}, ${c.n} draws: inside for a known tariff in ${p(c.tariff)}; every region’s ratio ≥ ½ in ${p(c.atLeast)}, ≥ ¾ in ${p(c.atLeast34)}, ≤ 2 in ${p(c.atMost)}.`;
+        }).join('<br>');
+      }, 20);
+    });
+  }
+
+  // Findings 128, 129: information about the factor, never a switch to the average.
+  function worthBlock(data, slots) {
+    if (slots.every((x) => x.q.kind === 'groups')) return '';
+    const corr = world.params.rho !== 0, w = E.worthCheck(data, corr);
+    if (!w) return '';
+    const K = E.trueK(world), t = world.truth, rho = corr ? Math.max(world.params.rho, 0) : 0;
+    const z = K.map((row, j) => t.tau2 / (t.tau2 + (1 - rho) * (row[j] - t.L[j][j])));
+    const above = z.filter((x) => x > w.threshold).length;
+    return `<p class="sub" style="margin:10px 0 0"><b>Is the fitted factor worth it?</b> With ${w.J} regions and ${w.T} years the fitted rate beats the portfolio average when the true <i>z</i> is above ${w.threshold.toFixed(2)} (balanced volumes, normal data, Finding 128). Here the true <i>z</i> is above it in ${above} of ${z.length} regions; a real portfolio does not tell you this. From the data alone: τ̂² is ${w.h.toFixed(1)} standard errors above 0 (in a large portfolio the fit wins when the true value is above 0.84). <b>Watch out:</b> do not switch to the average on a test of τ̂²; no cut-off beats always fitting (Finding 129). With unequal volumes the threshold is a guide, not a theorem.</p>`;
+  }
+
   // ---------- group effects (Henderson's b̂_g with its exact error, fit against world)
   function renderGroupEffects(data, trueGE, cs) {
     const box = $('grp-eff'), g = data.grp && (state.fit === 'grp' || state.ref === 'grp') ? E.fitGroupLevels(data) : null;
@@ -1197,7 +1277,10 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     for (const id of new Set([state.fit, state.ref])) if (E.MODELS[id].notRecommended) msgs.unshift(`${E.MODELS[id].short} is not recommended (${E.MODELS[id].notRecommended}).`);
     const notes = (fit.notes || []).map((m) => 'Fit: ' + m);
     if (state.ref !== state.fit) for (const m of ref.notes || []) notes.push('Reference: ' + m);
+    const slots = state.ref === state.fit ? [['Fit', state.fit, fit]] : [['Fit', state.fit, fit], ['Reference', state.ref, ref]];
+    for (const [label, , f] of slots) notes.push(...weightWhy(f).map((m) => `${label}: ${m}`));
     warnBlock($('w-draw'), msgs, notes);
+    renderKCheck(data, slots);
     const withPremium = (f, p) => (p ? Object.assign({}, f, { steps: f.steps.concat([p.step]) }) : f);
     renderSteps({ fit: withPremium(fit, pFit), ref: withPremium(ref, pRef) });
     renderRecipe();
@@ -1290,7 +1373,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
       if (s.summary) {
         const v = s.values, mean = sum(v) / v.length;
         vals = `${v.length} values, from ${fmt(Math.min(...v))} to ${fmt(Math.max(...v))}, mean ${fmt(mean)}`;
-      } else vals = s.values.length > 1 ? s.values.map((x, j) => `R${j + 1} ${fmt(x)}`).join(' · ') : fmt(s.values[0]);
+      } else vals = !s.values.length ? '' : s.values.length > 1 ? s.values.map((x, j) => `R${j + 1} ${fmt(x)}`).join(' · ') : fmt(s.values[0]);
       const badge = stepBadge(s);
       const link = s.lean ? `<a href="../find/#doc/${esc(s.lean)}" target="_blank" rel="noopener">${esc(s.lean.replace(/^Credibility\./, ''))}</a>` : '';
       return `<div class="step"><div class="step-head"><span class="step-name">${esc(s.name)}</span>${badge}</div>
@@ -1454,7 +1537,8 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     $('split-many').innerHTML = `<b>Fit against the oracle</b> (the BLUP with true K): the fit's mean squared error is the oracle's ${rel(sp.b2 + sp.cross)}, split as E B² ${rel(sp.b2)} plus the cross term 2E[AB] ${rel(sp.cross)} ± ${pct(2 * sp.crossSe / o, 1)} (2 SE), with A the oracle's error and B the fit's rate minus the oracle's <span class="badge proved">proved</span> <a href="../find/#doc/Credibility.Core.Target.integral_sq_plugIn" target="_blank" rel="noopener" style="color:var(--accent)">integral_sq_plugIn</a>. ` +
       (state.fit === 'blup'
         ? (state.normal
-          ? `Under normal noise the cross term is 0 for an even, translation-invariant fit like this one, so estimation only costs E B² <span class="badge proved">proved</span> <a href="../find/#doc/Credibility.Core.Target.plugIn_mse_of_normal" target="_blank" rel="noopener" style="color:var(--accent)">plugIn_mse_of_normal</a>.`
+          ? (proportionalVolumes() || world.params.rho === 0 ? `Under normal noise the cross term is 0 for this fit (independent regions, or volumes in the same proportions every year), so estimation only costs E B² <span class="badge proved">proved</span> <a href="../find/#doc/Credibility.Core.Target.plugIn_mse_of_normal" target="_blank" rel="noopener" style="color:var(--accent)">plugIn_mse_of_normal</a>.`
+            : `Under normal noise the cross term need not be 0 here: the fit reads every year, the best rule it is compared with only the region means, and with correlated regions and uneven volumes the two differ (Finding 126; usually small).`)
           : `With skewed noise nothing makes the cross term 0: a negative one means K̂'s errors partly cancel the oracle's, which is how a fit can beat the oracle. Tick “Normal noise” to see it vanish.`)
         : `The cross term vanishes under normal noise only for a plug-in BLUP (choose “BLUP” as the fitted model).`);
     const bi = (id) => { const b = res[id].bias; return `${b.mean >= 0 ? '+' : '−'}${pct(Math.abs(b.mean), 2)} ± ${pct(2 * b.se, 2)}`; };

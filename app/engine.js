@@ -184,7 +184,7 @@
     volSeed: 1,      // seed of the volume pattern: fixed per world, so every draw of a world sees the same volumes
     levelShape: 4,   // gamma shape of the level draws (skewness 2/√k)
     noiseShape: 2,   // gamma shape of the noise draws
-    normal: false,   // normal levels and noise instead of gamma (the plug-in cross term vanishes: plugIn_mse_of_normal)
+    normal: false,   // normal levels and noise instead of gamma (the plug-in cross term vanishes for the best rule on all the data the fit reads: plugIn_mse_of_normal)
     lomax: 0,        // 0: off; α > 2: the region part of the noise is a sum of Lomax claims with tail index α (literature §10l)
     shrink: false,   // the gamma region part of a cell's noise has shape k·w/500 (a sum of claims; SHRINK_W0): skewness ∝ 1/√w, excess kurtosis ∝ 1/w; the year shock keeps shape k
     noiseSpread: 0,  // region-specific σⱼ = σ·4^(s((j mod 4)/3 − ½)): 0 equal, 1 = ×0.5–2 (studies' spread worlds)
@@ -1525,6 +1525,15 @@
     if (flags.bNeg) warnings.push(`negative portfolio weight b for ${b.filter((x) => x < 0).length} region(s): GLS uses it as a hedge against correlated noise`);
     if (flags.thetaLow) warnings.push(dist ? `K̂ was not positive definite at the fitted ρ̂ = ${rhoFit}; taper lowered to ρ = ${rhoT}` : `K̂ was not positive definite at θ̂ = ${thetaFit}; damping lowered to θ = ${theta}`);
     if (flags.offBalance) warnings.push(`off-balance: Σ wⱼ*(μ̂ⱼ − μ̂ⱼᵇ) is ${(100 * offBal).toFixed(1)}% of the premium volume`);
+    if (!o.common && !dist) {
+      // Finding 132: dampRule averages the correlations with their sign, so mixed signs cancel and θ̂ ≈ 0.
+      const cancel = signCancel(est.Sig, T);
+      flags.signCancel = cancel.flag;
+      if (cancel.flag) warnings.push(`the pairs' correlations mostly cancel in sign (average ${cancel.mean.toFixed(2)}, root mean square net of sampling noise ${Math.sqrt(cancel.net).toFixed(2)}): the damping rule averages them with their sign and so drops nearly all of them, here θ = ${theta}. Read the fit as one with little correlation (Finding 132).`);
+      // Finding 131: the whole table, undamped, overshoots unless the periods far outnumber the cohorts.
+      flags.undamped = theta >= 0.99 && T - 1 < 3.4 * J;
+      if (flags.undamped) warnings.push(`the estimated table is used nearly undamped (θ = ${theta}) with ${J} cohorts and ${Number(T.toFixed(1))} years: below about 3.4 years per cohort the fitted rate overshoots and more cohorts do not help (Finding 131, normal data).`);
+    }
     const offs = [];
     for (let i = 0; i < J; i++) for (let j = i + 1; j < J; j++) offs.push(Sig[i][j]);
     const steps = [
@@ -1558,6 +1567,22 @@
     }
     steps.push({ name: 'rates', formula: F.rates, values: res.rates, badge: 'proved', lean: 'Credibility.BlendMoments.bestZ_optimal', note: `the parameters are plugged in: the formulas are optimal for the true K, τ²; off-balance ${(100 * offBal).toFixed(2)}%` });
     return { means: m, z, b, mu: res.mu, rates: res.rates, warnings, flags, K, theta, thetaFit, tauRaw, tau2, cbar, steps, rhoTaper: rhoT, rhoFit, lags };
+  }
+
+  /**
+   * Do a table's correlations cancel in sign (Finding 132)? `mean` = their average r̄, `net` = their mean square less its
+   * sampling noise (1 − r̄²)²/(T − 1). Flagged when net is above 2r̄² and above r̄² by two standard errors.
+   */
+  function signCancel(Sig, T) {
+    const r = [];
+    for (let i = 0; i < Sig.length; i++) for (let j = i + 1; j < Sig.length; j++) {
+      const d = Sig[i][i] * Sig[j][j];
+      if (d > 0) r.push(Math.max(-1, Math.min(1, Sig[i][j] / Math.sqrt(d))));
+    }
+    if (r.length < 2 || !(T > 1)) return { flag: false, mean: 0, net: 0 };
+    const mean = sum(r) / r.length, noise = (1 - mean * mean) ** 2 / (T - 1);
+    const net = Math.max(sum(r.map((x) => x * x)) / r.length - noise, 0);
+    return { flag: net > 2 * mean * mean && net - mean * mean > 2 * noise * Math.sqrt(2 / r.length), mean, net };
   }
 
   /** The projection step of fitCorr (this draw): Σ̂⁺, the nearest PSD table (G2a). */
@@ -2437,6 +2462,130 @@
     return { level, mse: level.map((g, j) => g + sigmaj2[j] / wNext[j]) };
   }
 
+  // ---------------------------------------------------------------- how wrong is the fitted k? (Findings 128–137)
+
+  /**
+   * max cᵀNc / cᵀHc over c ≠ 0 (H ≻ 0): the largest factor by which the true noise N exceeds the working noise H in any
+   * combination of the cohort means. null when H is not positive definite.
+   */
+  function maxRatio(N, H) {
+    const C = cholesky(H);
+    if (!C) return null;
+    const n = N.length;
+    const forward = (b) => { const x = b.slice(); for (let i = 0; i < n; i++) { for (let k = 0; k < i; k++) x[i] -= C[i][k] * x[k]; x[i] /= C[i][i]; } return x; };
+    const half = N.map((_, j) => forward(N.map((row) => row[j])));       // columns of C⁻¹N
+    const M = N.map((_, i) => forward(half.map((col) => col[i])));      // C⁻¹(C⁻¹N)ᵀ
+    return eigSym(M.map((row, i) => row.map((x, j) => (x + M[j][i]) / 2)))[n - 1];
+  }
+
+  const isDiag = (A) => A.every((row, i) => row.every((x, j) => i === j || Math.abs(x) <= 1e-9 * Math.sqrt(A[i][i] * A[j][j])));
+  const INSIDE = 1e-9;   // rounding only
+
+  /**
+   * Level variances true over working, for the tariff rule with several of them (Finding 137 (b)): safe for a factor fixed
+   * beforehand when all the ratios lie in [σ, 2σ], the working noise is independent and the true noise is at most 2σ times
+   * it in every direction. σ = the smallest ratio is the most lenient choice for the noise.
+   */
+  function levelCheck(parts, N, H) {
+    const used = parts.filter((p) => p.truth > 0 || p.working > 0).map((p) => ({ name: p.name, truth: p.truth, working: p.working, ratio: p.working > 0 ? p.truth / p.working : Infinity }));
+    const r = used.map((p) => p.ratio), lo = Math.min(...r), hi = Math.max(...r);
+    const within = lo > 0 && isFinite(hi) && hi <= 2 * lo * (1 + INSIDE);
+    const g = maxRatio(N, H), independent = isDiag(H);
+    return { parts: used, spread: lo > 0 ? hi / lo : Infinity, within, noise: g, sigma: lo, independent, noiseOK: within && g != null && g <= 2 * lo * (1 + INSIDE) };
+  }
+
+  /**
+   * World against fit: k̂ⱼ/kⱼ per cohort, k = noise variance of the cohort mean over τ² (Findings 133–136), and the ranges
+   * a factor fixed beforehand is safe in. Reads the truth. `worst` = 1/(λ·max N/N̂), λ = τ̂²/τ², is the smallest ratio over
+   * all combinations of cohorts: the tariff rule needs only the level pattern right and worst ≥ 1/2 (Finding 134 (a)).
+   * `common`: every ratio the same and the noise pattern right (N̂ = νN), which the other benchmarks assume.
+   * With group levels (in the world or in the fit) there is no single k: kind 'groups', see levelCheck.
+   * null when the fit has no K̂ (own mean, one tariff) or the world no level spread.
+   */
+  function kCheck(fit, world) {
+    const t = world.truth;
+    if (!fit.K || fit.tau2 == null || !(t.tau2 > 0)) return null;
+    const tau2 = fit.tau2, J = fit.K.length;
+    const Lh = fit.L || fit.K.map((row, i) => row.map((_, j) => (i === j ? tau2 : 0)));
+    const H = fit.K.map((row, i) => row.map((x, j) => x - Lh[i][j]));
+    const K = trueK(world), N = K.map((row, i) => row.map((x, j) => x - t.L[i][j]));
+    const shared = fit.L ? fit.phiTau : 0;
+    if ((t.grp && t.phi > 0) || shared > 0) {
+      const own = fit.L ? fit.lam : tau2;
+      return { kind: 'groups', groups: levelCheck([{ name: 'own (region)', truth: (1 - (t.grp ? t.phi : 0)) * t.tau2, working: own }, { name: 'shared (group)', truth: (t.grp ? t.phi : 0) * t.tau2, working: shared }], N, H) };
+    }
+    const lambda = tau2 / t.tau2;
+    const ratios = H.map((row, j) => (lambda > 0 ? row[j] / N[j][j] / lambda : Infinity));
+    const min = Math.min(...ratios), max = Math.max(...ratios);
+    const g = maxRatio(N, H), worst = !(lambda > 0) ? Infinity : g > 0 ? 1 / (lambda * g) : null;
+    const nu = H[0][0] / N[0][0];
+    const common = N.every((row, i) => row.every((x, j) => Math.abs(H[i][j] - nu * x) <= 1e-6 * nu * Math.sqrt(N[i][i] * N[j][j])));
+    const independent = isDiag(N) && isDiag(H);
+    const status = (ok, needsCommon, needsIndependent) => (needsIndependent && !independent ? 'correlated' : needsCommon && !common ? (ok ? 'pattern-in' : 'pattern-out') : ok ? 'in' : 'out');
+    return {
+      kind: 'one', ratios, min, max, worst, common, independent,
+      tariff: status(worst != null && worst >= 0.5 - INSIDE, false, false),
+      volume: status(min >= 0.5 - INSIDE, true, false),
+      own: status(max <= 2 + INSIDE, true, false),
+      model: status(min >= 0.75 - INSIDE, true, true),
+    };
+  }
+
+  /** How often, over n draws of the world, the fit's k̂ lands inside each range (shares of the draws with a check). */
+  function kShare(world, id, n, seed) {
+    const r = rng(seed), c = { n: 0, groups: 0, tariff: 0, atLeast: 0, atLeast34: 0, atMost: 0, within: 0 };
+    for (let k = 0; k < n; k++) {
+      const q = kCheck(MODELS[id].fit(draw(world, r).data), world);
+      if (!q) continue;
+      c.n++;
+      if (q.kind === 'groups') { c.groups++; if (q.groups.within) c.within++; continue; }
+      if (q.worst != null && q.worst >= 0.5 - INSIDE) c.tariff++;
+      if (q.min >= 0.5 - INSIDE) c.atLeast++;
+      if (q.min >= 0.75 - INSIDE) c.atLeast34++;
+      if (q.max <= 2 + INSIDE) c.atMost++;
+    }
+    return c;
+  }
+
+  /**
+   * Is the fitted factor worth it at all (Findings 128, 129)? J cohorts, T years: the threshold `z` above which the fitted
+   * rate beats the portfolio average (balanced, normal, untruncated τ̂²; sufficient for the truncated fit) and h = τ̂² in
+   * standard errors (large-portfolio threshold on the true h: 0.84). Information, never a switch. null for J ≤ 3 or
+   * unequal histories. `correlated` uses (J − 1)(T − 1) noise degrees of freedom.
+   */
+  function worthCheck(data, correlated) {
+    const J = data.X.length, T = data.w[0].length;
+    if (J <= 3 || data.w.some((row) => row.some((x) => !(x > 0)))) return null;
+    const n = (correlated ? J - 1 : J) * (T - 1), c = 1 + (J - 1) / n;
+    const bs = fitBS(data);
+    const se = bsSE(data.w, bs.sigma2, bs.tau2, 0, 0).tau2;
+    return { J, T, threshold: 1 / (1 + Math.sqrt((J - 3) / (2 * c))), h: se > 0 ? bs.tau2 / se : 0 };
+  }
+
+  /**
+   * Why a factor or own-data weight leaves [0, 1] (Finding 130): per cohort, the noise it shares with the rest of the
+   * portfolio, cov(εⱼ, R), against its own noise vⱼ, read from the fitted K̂. c = b + z(1 − b) > 1 iff shared > own;
+   * c < 0 iff shared > E(R − μⱼ)² = τ² + Var R. null for fits without a blend on a one-τ² K̂.
+   */
+  function ownWeightWhy(fit) {
+    const { K, b, z, tau2, L } = fit;
+    if (!K || !b || !z || L) return null;
+    const out = [];
+    for (let j = 0; j < K.length; j++) {
+      if (Math.abs(1 - b[j]) < 1e-9) continue;
+      const c = b[j] + z[j] * (1 - b[j]);
+      if (!(z[j] > 1 + INSIDE || z[j] < -INSIDE || c > 1 + INSIDE || c < -INSIDE)) continue;
+      let shared = 0, varR = 0;
+      for (let i = 0; i < K.length; i++) {
+        if (i === j) continue;
+        shared += b[i] * K[i][j] / (1 - b[j]);
+        for (let k = 0; k < K.length; k++) if (k !== j) varR += b[i] * b[k] * K[i][k] / (1 - b[j]) ** 2;
+      }
+      out.push({ j, z: z[j], c, b: b[j], shared, own: K[j][j] - tau2, limit: tau2 + varR });
+    }
+    return out;
+  }
+
   // ---------------------------------------------------------------- scoring
 
   /** Exposure-weighted squared error of the rates: Σⱼ wⱼ*(rateⱼ − μⱼ)² / w**. */
@@ -2458,7 +2607,8 @@
    * Core.Target.integral_sq_plugIn: with A = oracle rate − μⱼ and B = fit rate − oracle rate,
    * exposure-weighted, error = oracle error + E B² + 2E[AB] draw for draw. `b2`, `cross` (= 2E[AB])
    * and their standard errors; under normal noise and an even, translation-invariant fit (BLUP on
-   * corrBS's K̂) the cross term is 0 (Core.Target.plugIn_mse_of_normal).
+   * corrBS's K̂) the cross term is 0 when the cohorts are independent or their volumes keep the same proportions
+   * every year; otherwise the fit reads more than the rule on cohort means (Finding 126; Core.Target.plugIn_mse_of_normal).
    * `bias` (each fit and the oracle): mean error of the rates, rateⱼ − μⱼ, exposure-weighted
    * (`mean`, `se`) and per region (`region`, `regionSe`). The oracle is unbiased in every world; a
    * plug-in fit that is even and translation invariant is unbiased under symmetric noise
@@ -2952,7 +3102,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
-    fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,

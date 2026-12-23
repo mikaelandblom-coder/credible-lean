@@ -27,6 +27,8 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-22, gap; the full text is under Pending in `paper/outline.md`; paper and handbook together) There is no single step-by-step recipe for credibility on top of a GLM. Write it from S214 (`studies/LOG.md`).
+- [ ] (2026-12-20, S180) res:damped: points (a) and (b) of the S180 item under Pending in `paper/outline.md` (the estimated table is almost never PSD with ragged histories; the price estimated from data is first order).
 - [ ] (2026-12-22) Finding 133: next to the damped-table result: the condition for every target, the rule "`k̂/k` in `[1/2, 2]`: never worse than tariff or own experience", the bound on the stated error; watch out: one cohort against a *fitted* average, and `k̂` from the same data (`Price/SafeFit.lean`). Appendix "Findings" line with the counterexample.
 - [ ] (2026-12-22) Finding 134: with 133: the volume-weighted average as benchmark, one pattern per benchmark, and the short model table of `notes/goal-safety.md` (groups, crossed, Kalman, matrix, BF/chain ladder); watch out: group share against the tariff, `σ²/τ²` against BF. Appendix "Findings" line.
 - [ ] (2026-12-22) Finding 135: with 133, 134: the border for a fitted factor (`E ẑ + Var ẑ/E ẑ ≤ 2z*`, own experience `E(ẑ − z*)² ≤ (1 − z*)²`), enough also against an average of the others; watch out: a common shock (`+ cov(ẑ², ε²)`), remedy: fit on differences between the others (`Price/SafeFitFitted.lean`). Appendix "Findings" line with the counterexample.

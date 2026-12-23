@@ -67,6 +67,16 @@
     $('c-var').innerHTML = `<p class="sub" style="margin:10px 0 4px"><b>Variances</b> (×10⁻⁴) from the pools of pairs: ${f.count.r} in the same row, ${f.count.c} in the same column, ${f.count.n} in neither</p><table><thead><tr><th></th>${names.map((n) => `<th>${n}</th>`).join('')}</tr></thead><tbody>` +
       `<tr><td>From the pools</td>${f.raw.map((x) => `<td>${v4(x)}</td>`).join('')}</tr>${f.method === 'reml' ? `<tr><td>Pools, truncated (REML's start)</td>${f.pooled.map((x) => `<td>${v4(x)}</td>`).join('')}</tr>` : ''}<tr><td>Used${f.method === 'reml' ? ' (REML)' : ''}</td>${f.theta.map((x) => `<td>${v4(x)}</td>`).join('')}</tr><tr><td>True</td>${tv.map((x) => `<td>${v4(x)}</td>`).join('')}</tr></tbody></table>` +
       `<p class="sub" style="margin:4px 0 0">Thesis fit: one τ̂² = ${v4(th.tau2)} for all cells (true α² + β² + γ² = ${v4(tv[0] + tv[1] + tv[2])}); noise ρ̂ = ${f.rho.toFixed(2)}.</p>`;
+    // Finding 137 (b): against a known tariff what counts is that the level variances are misjudged alike.
+    const q = E.levelCheck([0, 1, 2].map((k) => ({ name: names[k], truth: tv[k], working: f.theta[k] })), f.idx.map((i) => f.idx.map((j) => w.truth.Sigma[i][j])), f.Sig);
+    const rt = (x) => (Number.isFinite(x) ? x.toFixed(x < 10 ? 2 : 0) : '∞');
+    if (q.parts.length) {
+      const verdict = !q.within ? '<span class="hyp bad">✗ not within a factor two of each other</span>'
+        : !q.independent ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="sub">but not covered: the fitted noise is correlated</span>'
+          : !q.noiseOK ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="hyp bad">✗ the noise is understated too much for them</span>'
+            : '<span class="hyp ok">✓ within a factor two of each other, noise not understated too much</span>';
+      $('c-var').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:6px 0 0"><b>True ÷ fitted</b>: ${q.parts.map((x) => `${x.name} ${rt(x.ratio)}`).join(', ')}. ${verdict}. Against a <i>known tariff</i>, variances fixed beforehand never do worse for a single cell when these lie within a factor two of each other, the pattern of the noise is right and independent (${lean('Crossed.predMse_blup_crossed_le_tariff')}, Finding 137). <b>Not a guarantee for this fit:</b> its variances were fitted from the same data.</p>`);
+    }
     // weights of one cell's prediction: the relativity at work
     const j0 = 0, c0 = f.cells[j0], nm = cellName(j0);
     let wt = `<p class="sub" style="margin:10px 0 4px"><b>Weights for cell ${nm}</b> on the other cells' means (crossed fit; <span class="sub" style="display:inline">fitted best blend below</span>). Same row and same column count more than the rest${w.miss.length ? '; the cell has no data of its own' : ''}; a cell in neither can get a negative weight: cell ≈ same row + same column − opposite.</p><div class="tablewrap"><table class="mtab"><thead><tr><th></th>${Array.from({ length: w.nc }, (_, c) => `<th>Col ${c + 1}</th>`).join('')}</tr></thead><tbody>`;
