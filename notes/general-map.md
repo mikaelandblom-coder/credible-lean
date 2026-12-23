@@ -62,5 +62,5 @@ few have a general core listed in section 1.
 Each of 141 and 144–153 was read by an agent that had not written it (satisfiable hypotheses, trivial cases, words against the Lean statement, duplicates, small numerical checks). No Lean statement was found false. Several
 *descriptions* claimed too much and were corrected: 144 (truncation, refitted average), 145 (skewed claims), 147 (closeness is not enough), 148 (best fit, not any fit), 149 (a second world added), 150 (rewritten for random estimates), 152,
 153. A last reader compared all entries, log lines and this note with the Lean statements. It found that 154, as first written, claimed too much for S44 (plain weights with growing volumes behave the other way), and about
-fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and checked only by Lean and a numerical search (3000 draws).
+fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and had its own reader.
 The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

@@ -666,7 +666,7 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
 \end{theorem}
 \begin{proof}
   \leanok
-  With $s = 2 - p$, $W$ an entity's weight and $C$ its claims, the score of a class at tariff value $m$ is a positive factor times $\sum (C - Wm)(C + \kappa m^{1-s})^{s-1}(Wm^s + \kappa)^{-s}$. Each term falls strictly in $m$, since
+  With $s = 2 - p$, $W$ an entity's weight and $C$ its claims, the score of a class at tariff value $m$ is a positive factor times $\sum (C - Wm)(C + \kappa m^{1-s})^{s-1}(Wm^s + \kappa)^{-s}$. Each term with $W > 0$ falls strictly in $m$, since
   $(1-s)^2 + s^2 \le 1$; the sum is positive near $0$ and negative for large $m$.
 \end{proof}
 
@@ -674,7 +674,7 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter, thm:TariffLoopPow_unique}
   The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
 % novelty: N33 2026-12-23
-  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. Not covered: a level re-estimated in each round (Ohlsson 2008), convergence.
+  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). Not covered: crossed tariffs with $p > 1$, $\kappa$ or the level re-estimated in each round (Ohlsson 2008), convergence.
 \end{remark}
 
 \section{Damping}

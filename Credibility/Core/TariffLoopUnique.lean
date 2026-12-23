@@ -10,12 +10,16 @@ class. If every class has claims there is **exactly one** fixed point, for every
 `1 ≤ p < 2` (Poisson, Tweedie), entities without claims included (`existsUnique_oneWay_fixed`).
 
 Why. With `s = 2 − p`, `W` an entity's weight and `C` its claims, the score of a class is a positive
-factor times `Σ (C − Wm)(C + κm^(1−s))^(s−1)(Wm^s + κ)^(−s)`. Each term falls strictly in the tariff value
-`m` because `s² + (1 − s)² ≤ 1`, so the sum has at most one zero; it is positive near zero as soon as
+factor times `Σ (C − Wm)(C + κm^(1−s))^(s−1)(Wm^s + κ)^(−s)`. Each term with `W > 0` falls strictly in the
+tariff value `m` because `s² + (1 − s)² ≤ 1` (an entity without weight contributes zero), so the sum has at most one zero; it is positive near zero as soon as
 one entity has claims, and negative for large `m`.
 
-Not covered: `p = 2` (with an entity without claims there can be no fixed point; for `y > 0` existence is
-`exists_oneWay_fixed`), `p` outside `[1, 2)`, crossed tariffs, a variance ratio re-estimated in each round,
+By hand, not in Lean: for `p = 2` there is at most one fixed point per class, and there is one iff `κ` times
+the number of entities with claims exceeds the total weight of those without; that every class has claims
+is also necessary. The range is needed: for `p = 1/2` and `p = 5/2` two entities can give three fixed points
+(numerical). For `p = 1` with positive weights the result follows from `Core/TariffLoop.lean`.
+
+Not covered: crossed tariffs, a variance ratio re-estimated in each round,
 and whether the loop converges to the fixed point.
 -/
 
