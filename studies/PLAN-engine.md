@@ -95,7 +95,7 @@ Step 1 came after Step 4's code. Each step was attacked by an agent that had not
 (CI fails on a script or saved output without a row). One-year regions: one rule in `app/engine.js` (no own variance, `σ̃ⱼ² = σ̂²`, never in ρ̂), with tests.
 price-formula's failure: its own copy of the fit had the old defaults; it runs with them named. S80 rechecked with every fit named: S227, holds.
 
-**Reruns on today's engine** (saved outputs, both machines; the later ones on the faster engine 4a6da76): 151 identical, 57 different. "Different" is the two changes of default, S92 and S167, unless the log says otherwise.
+**Reruns on today's engine** (saved outputs, both machines; the later ones on the faster engine 4a6da76): 152 identical, 58 different. "Different" is the two changes of default, S92 and S167, unless the log says otherwise.
 **Recorded commit:** 50 rows are verified by a rerun on it; for the rest `inferred` means the commit that last changed the output (most of them are identical today, which says the same).
 Of the studies that differ today, nearly all rerun on their recorded commit gave the saved output exactly. Exceptions: `variance-credibility` (one column, 12 of 48 lines, made from a working copy
 before its commit) and two `rma-corn-*-w10` runs (3 cells by 0.1). `blup-verdict`, `group-choice`, `taper-signal`, `volume-default` differ today and were not verified there (timeout or not tried).
@@ -117,9 +117,9 @@ Three rows had wrong arguments (`struct-k-totals`, `-J80`, `lgpif-volume`); with
 - *Numbers only:* S28 to S32, S46 to S49, S51, S52, S70, S71, S73 to S75, S79, S82, S83, S85, S88 to S91, S101, S103, S106, S127, S128, S149.
 - Two figures of the paper are redrawn from new saved runs (`blup-verdict-today`, `crossed-fit-today`); the old outputs stay.
 
-**Gate:** every script and output has a row: yes. Every conclusion that changed is corrected: yes *for the studies that were rerun*; those below are untested.
+**Gate:** every script and output has a row: yes. Every conclusion found to have changed is corrected: yes; every saved output that can be made here was rerun or checked in parts.
 
-**Not tested.** `nested-selection` and four worlds of `skew-bias` (still running when this was written).
+**Not tested.** `rho-channel.js` (no saved output) did not finish in its time limit. `skew-bias` was checked in parts, not as one run: its worlds give the same picture as before with a smaller bias (σⱼ spread −0.78 %, Lomax −0.06 %).
 Cannot run here, inputs missing: the data preparation scripts (`cas-schedulep-data.py`, `nfip-prep.py`, `eumtpl-data.py`, `pg15-data.py`) and `hospitals.py`.
 
 ### Step 2. The library
