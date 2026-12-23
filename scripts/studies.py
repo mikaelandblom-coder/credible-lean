@@ -147,10 +147,10 @@ def save_run(script, args, name, limit):
     if st != 'no-output':
         print(f'{st}: {detail}')
         return 1
-    ref = re.search(r'^Reference: (S\S+), seed (.*?), engine (\w+)', text, re.M)
+    ref = re.search(r'^Reference: (\S+), seed (.*?), engine (\w+)', text, re.M)
     out.write_text(text, encoding='utf8')
     rows = [r for r in load() if not (r['out'] is None and r['script'] == src.name)]
-    rows.append({'out': name, **{k: row[k] for k in ('script', 'runs')}, 'S': [ref[1]] if ref else [], 'seed': ref[2] if ref else '',
+    rows.append({'out': name, **{k: row[k] for k in ('script', 'runs')}, 'S': [ref[1]] if ref and ref[1][:1] == 'S' else [], 'seed': ref[2] if ref else '',
                  'commit': git('rev-parse', '--short=7', 'HEAD').strip(), 'basis': 'saved'})
     save(rows)
     print(f'saved {out.relative_to(ROOT)} ({secs:.0f} s)' + (f'\n{ref[0]}' if ref else '; no reference line: S-number and seed are missing in the manifest'))
