@@ -17,7 +17,8 @@ level. For every law and any dependence:
   mixes, the smallest worst excess over the better one: `|M₀ − M₁|/2 − S/4`
   (`mixLoss_half_sub_min`), less than half of what the wrong choice costs.
 
-So when the better of two fits is unknown, the average at most halves the regret, in every world. It beats
+So when the better of two fits is unknown, the regret of the average is at most half that of the wrong
+choice, in every world. It beats
 *both* only if `|M₀ − M₁| ≤ S/2`, which has to be checked: it does **not** follow from the two fits being
 close, since for nearby fits `M₁ − M₀` is of first order in their distance and `S` of second. `P` may be
 any measure, e.g. a volume-weighted sum over cohorts. The identity behind it is Krogh & Vedelsby's

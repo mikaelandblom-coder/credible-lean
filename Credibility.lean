@@ -131,6 +131,7 @@ import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
 import Credibility.Core.TariffLoopPower
+import Credibility.Core.TariffLoopUnique
 import Credibility.Fitting.PrecisionTau2
 import Credibility.Fitting.SuperfluousParameters
 import Credibility.Fitting.DampingTarget

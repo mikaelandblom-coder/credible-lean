@@ -31,9 +31,9 @@ Fixed point, for given data:
   ratio is not one (a `τ̂²` truncated to zero gives `z = 0`, and the class balances).
 * `gap_ge`: for `1 ≤ p ≤ 2` the gap is at least `(p − 1) Σⱼ cⱼVⱼzⱼ(1 − zⱼ)(Rⱼ − 1)²/max(Uⱼ, 1)`.
 * `exists_oneWay_fixed`: with one parameter per class, one row per entity and `y > 0` a fixed point
-  exists, for factors continuous in the class's own tariff value, e.g. a fixed `κ`. Not shown: rows
-  without claims (for `p = 2` there can then be no fixed point), re-estimated variances, uniqueness,
-  convergence, other designs.
+  exists, for factors continuous in the class's own tariff value, e.g. a fixed `κ`. Rows without
+  claims (for `p = 2` there can then be no fixed point) and uniqueness: `Core/TariffLoopUnique.lean`. Not
+  shown: re-estimated variances, convergence, other designs.
 * `refit_balanced`: the GLM without offset in the weights `w(1 − z)` balances for every `p`. For
   `p ≠ 1` it is not the loop.
 

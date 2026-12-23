@@ -21,9 +21,9 @@ size that stays numerical), 34 about one data set or a design.
 | A column pays iff `γ² > Var γ̂` | 146 | S62, S197 (trend) | S59, S196, S199 | common: any volumes, any correlation, known moments |
 | Share of the gain lost by a wrong `k` or covariance | 141 | S219 | S210, S220, S224 | common; `k̂` not from the same data |
 | No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
-| The offset loop underprices for `p > 1` | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
+| The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
 | Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
-| Noisier cohorts want the longer memory | 154 | S44 | – | always |
+| The best rule relies less on noisier data | 154 | – | S44 | for a memory: weights volume × `λ^age`, same level process; not S44's own weights |
 
 ## 2. Settled earlier; the log had not caught up
 S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Core.totalPrice_le_sum_blupPrice`), S159 (`Core.integral_sq_blend_given_level_ratio`), S172
@@ -31,7 +31,7 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
 (`PooledPattern.blup_pooledPattern`), S210–S212 (Findings 133, 135), S144 (Finding 143, another session).
 
 ## 3. The log said more than was proved (corrected there)
-- S44 cited a result that does not say it (now Finding 154). S73, S75, S88, S89 said "proved" for a conclusion of which only the formula is.
+- S44 cited a result that does not say it; Finding 154 is the general part, and it does not cover S44's own weights. S73, S75, S88, S89 said "proved" for a conclusion of which only the formula is.
 - S14: "undervalues correlation" cannot be a bias of the score, which is unbiased for the fits on the shortened history.
 - S2 left out a condition: the estimated correlations must form a valid table.
 - S134 and Finding 81: "the best `k` is 0 or 1" is a pattern of its worlds; the formula gives an interior value.
@@ -39,7 +39,7 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
 
 ## 4. Not settled, and why
 *Worth another try* (statement clear, assumption common):
-- **The refitted tariff loop** (S214): uniqueness for `1 ≤ p ≤ 2` (no counterexample found numerically; false outside), rows without claims, a level re-estimated in each round.
+- **The refitted tariff loop** (S214): one-way tariffs have exactly one fixed point for `1 ≤ p < 2` (Finding 151 (f)); open are crossed tariffs, convergence, and a level re-estimated in each round.
 - **Many-cohort limits** (S202, S203, S206; Finding 129) and **the same-data `k`** (S222; Finding 142): proofs by hand exist; in Lean they need limit theorems and the distribution of quadratic forms in
   normal data. Large.
 - **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
@@ -61,5 +61,6 @@ few have a general core listed in section 1.
 ## 6. How the results were checked
 Each of 141 and 144–153 was read by an agent that had not written it (satisfiable hypotheses, trivial cases, words against the Lean statement, duplicates, small numerical checks). No Lean statement was found false. Several
 *descriptions* claimed too much and were corrected: 144 (truncation, refitted average), 145 (skewed claims), 147 (closeness is not enough), 148 (best fit, not any fit), 149 (a second world added), 150 (rewritten for random estimates), 152,
-153. Finding 154 is three lines and had no separate reader; the extension of 141 to singular level tables came after its review.
+153. A last reader compared all entries, log lines and this note with the Lean statements. It found that 154, as first written, claimed too much for S44 (plain weights with growing volumes behave the other way), and about
+fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and checked only by Lean and a numerical search (3000 draws).
 The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

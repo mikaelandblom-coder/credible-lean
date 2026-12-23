@@ -656,8 +656,22 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   Explicit portfolios.
 \end{proof}
 
+\begin{theorem}[Exactly one fixed point for $1 \le p < 2$]\label{thm:TariffLoopPow_unique}
+  \lean{Credibility.TariffLoop.existsUnique_oneWay_fixed, Credibility.TariffLoop.existsUnique_sum_scoreTerm,
+        Credibility.TariffLoop.strictAntiOn_scoreTerm, Credibility.TariffLoop.tendsto_scoreTerm_pos,
+        Credibility.TariffLoop.tendsto_scoreTerm_zero, Credibility.TariffLoop.sum_entity_score, Credibility.TariffLoop.scoreTerm}
+  \leanok
+  \uses{def:TariffLoopPow}
+  One parameter per class, each entity (any number of rows) in one class, $z_j = V_j/(V_j + \kappa)$ with a fixed $\kappa > 0$, and $1 \le p < 2$. If every class has claims, the loop has exactly one fixed point. Entities without claims are allowed.
+\end{theorem}
+\begin{proof}
+  \leanok
+  With $s = 2 - p$, $W$ an entity's weight and $C$ its claims, the score of a class at tariff value $m$ is a positive factor times $\sum (C - Wm)(C + \kappa m^{1-s})^{s-1}(Wm^s + \kappa)^{-s}$. Each term falls strictly in $m$, since
+  $(1-s)^2 + s^2 \le 1$; the sum is positive near $0$ and negative for large $m$.
+\end{proof}
+
 \begin{remark}[Finding 151: the loop with a Tweedie or gamma GLM underprices]\label{rem:TariffLoop_power}
-  \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter}
+  \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter, thm:TariffLoopPow_unique}
   The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
 % novelty: N33 2026-12-23
   Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. Not covered: a level re-estimated in each round (Ohlsson 2008), convergence.

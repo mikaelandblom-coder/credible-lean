@@ -7,9 +7,12 @@ average, `g d` its sensitivity to the noise (`dᵀVd`). Take any class of rules 
 one-parameter memory weights) and a best rule of the class at two noise levels `s₁ < s₂`.
 
 * `le_of_isMinOn_of_lt`: the best rule at the higher noise is not more sensitive to noise.
-* `param_le_of_isMinOn_of_lt`: so a parameter in which the sensitivity strictly falls (the memory `λ` of
-  geometric weights, say) does not fall when the noise rises: **noisier data want a longer memory**, for
-  every correlation of the levels over time.
+* `param_le_of_isMinOn_of_lt`: so a parameter in which the sensitivity strictly falls does not fall
+  when the noise rises. Example, by hand and not in Lean: the memory `λ` of weights proportional to
+  *volume times* `λ^age` that sum to one; then the noisier of two cohorts with the same level process and
+  the same year profile wants at least as long a memory. It fails for plain weights `λ^age` when the noise
+  differs by year: noise `s` (recent) and `9s` (old), independent year effects of variance one, best
+  `λ = (1 + s)/(1 + 9s)`.
 * `predMse_smul_noise`: the BLUP's error has this form for `K = L + sV`.
 -/
 

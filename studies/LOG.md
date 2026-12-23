@@ -293,7 +293,7 @@ continue the numbering here; the full text and its trust label are below.
    tied best in almost every world, often better than the best fixed θ of the full `K̂` (fewer
    parameters to estimate). Its Σ̂ is positive semidefinite for ρ̄ ≥ 0, so `dampedK_posDef`
    applies.
-  *General:* partly: the table is positive definite for ρ̄ ≥ 0 (res:damped). Fewer parameters beat more, to first order, when the extra ones are truly zero and both fits are the best ones (Finding 148); "best in almost every world" is a ranking.
+  *General:* partly: the table is positive definite for ρ̄ ≥ 0 (res:damped). Fewer parameters beat more, to first order, when the extra ones are truly zero, both fits are the best ones and fourth cumulants are zero (Finding 148); "best in almost every world" is a ranking.
 - S6. *[numerical]* **At ρ = 0, BS is still slightly better** (111 against 114 for the full fit). That is the
    cost of estimating correlations that are not there. Under correlation, BS loses 10–80 points.
    **Corrected 2026-12-23:** the reason was wrong. The 114 is already in the θ = 0 column, where `K̂` has no correlations. In a post hoc check (1000
@@ -365,7 +365,7 @@ products `pₜ` (independent years, no normal-theory formula); raw and correlati
     accurate there); κ = 24, ρ = 0.9: 0.29 (V̂ rule: 0.52; V̂ underestimates heavy tails from 10
     years). But the best θ *for the rates* is 0.99 there. Heavy tails make Σ̂ a worse estimate of
     the population K, yet the rates want *less* damping.
-  *General:* open. Settled 2026-12-23: the best damping for the table is not the best for the rates, and the table's error cannot tell which (Finding 149, Lean).
+  *General:* proved by counterexample 2026-12-23: the best damping for the table need not be the best for the rates, and the table's error cannot tell which (Finding 149, Lean).
 - S13. *[hypothesis]* **Why (hypothesis H4):** Σ̂ is computed from the same years as the region means. A hard
     winter in this data set inflates Σ̂ in the same draw, and GLS then cancels that very shock.
     So Σ̂ is useful as a measurement of *this* history's common noise, not only as an estimate of
@@ -387,7 +387,7 @@ Scripts: `runs/damping-cv.js`, `runs/common-rho.js`, `runs/common-rho-mom.js`, `
     ranking methods, but noisy, and too cautious: a held-out year's common shock cannot be
     cancelled, so it undervalues correlation modelling (finding S13). At ρ = 0.9 it scores
     120–129 where the fixed rules score 110.
-  *General:* partly: res:heldout and res:heldOut_price; that it undervalues correlation is open. *Correction 2026-12-23:* res:heldout says that the score is unbiased for the error of the fits on the shortened history, for every correlation. So an undervaluation is noise or the lost year, not a bias of the score.
+  *General:* partly: res:heldout and res:heldOut_price; that it undervalues correlation is open. *Correction 2026-12-23:* res:heldout says that the score is unbiased for the error of the fits on the shortened history, for every correlation between cohorts when the years are independent. So an undervaluation is noise or the lost year, not a bias of the score.
 - S15. *[exact]* **A common correlation needs no damping.** With one ρ ∈ [0, 1) the estimated table is
     `Σ = Λ((1 − ρ)D + ρG)Λ` (G the Gram matrix `Sᵢⱼ/(wᵢ*wⱼ*)`, D its diagonal, Λ = diag σⱼ), positive
     definite by `K_posDef` for a PSD ρ-table. θ̂ and its normal-theory formula disappear.
@@ -434,7 +434,7 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
     (ratio 0.50–0.87): it misses the price of estimation. The direction is theory under normal
     noise (Kackar–Harville: MSE = g₁ + g₂ + E[d²] with E[d²] ≥ 0); without normality the cross
     term C of S21 can be negative, so the direction is only numerical there.
-  *General:* partly, with proof for the best rule: with unbiased moments the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted. The 13–50 % are this study's.
+  *General:* partly, with proof for the best rule: with unbiased moments and `K̂ ≻ 0` the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted. The 13–50 % are this study's.
 - S19. *[numerical]* **The jackknife MSEP is right on average within about ±15%.** With equal σ and T = 10 it is
     0.97–1.02 for normal and gamma noise; heavy tails (κ = 24) overstate by 11–17% (cautious);
     region-specific σⱼ understate by 10–15% (0.85–0.90), probably because the variance credibility
@@ -447,7 +447,7 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
 
 Not measured yet: how noisy one data set's MSEP estimate is (its spread across draws), and
 whether an interval `rate ± 2√MSEP` covers the true level as often as it should.
-  *General:* partly: why this part must be added twice is Finding 144; its size is numerical.
+  *General:* partly: that a second term must be added is Finding 144; that it is about as large is a heuristic; the sizes are numerical.
 
 ## The two extra terms, measured (`runs/msep-terms.js`, output `runs/msep-terms.out.txt`)
 
@@ -467,7 +467,7 @@ MSE(fit) = MSE(floor) + C + g₃ with C = 2E[e*d], g₃ = E[d²]. In % of the fl
     (up to 2.7×)**, also at ρ = 0 (1.5–2.2×), where ρ̂ sits on its truncation at 0. Upward bias is
     expected (Efron–Stein inequality: the jackknife variance estimate is biased upwards for any
     statistic of independent units) and grows near the kinks (truncation of τ̂², ρ̂, β²).
-  *General:* none for the jackknife; that a stated error from fitted moments is short by the price of fitting twice is Finding 144.
+  *General:* none for the jackknife; the exact shortfall of a stated error is Finding 144.
 - S23. *[theory + numerical]* **The jackknife MSEP has no C at all.** Jiang–Lahiri–Wan work with the best predictor, whose
     error is orthogonal to every function of the data; a linear credibility blend's error is only
     orthogonal to linear functions, so C ≠ 0 without normality. The earlier 11–17% overstatement
@@ -560,7 +560,7 @@ blend floor. Two plug-in BLUPs: on corrBS's `K̂` (app fit "BLUP"), and on the t
     106 → 83; J = 20, 2 countries with σⱼ spread: 119 → 101). Under misspecification its gain
     is −1 to 18 points: it does not turn into a real loss. It costs nothing at ρ = 0 (PLAN 3c). So
     it is a safe upgrade of the blend on the same `K̂`. (Rerun 2026-12-23, today's defaults: never worse in the 18 worlds, up to 20 points better, 102 → 82.)
-  *General:* refuted in general: the price has no sign (Finding 45), and the BLUP loses with a spread of noise levels (S72; with today's corrBS by at most 0.5 points). What holds in every world: the BLUP on a wrong table beats any rule whose error exceeds the best by the factor of Finding 152.
+  *General:* refuted in general: the price has no sign (Finding 45), and the BLUP loses with a spread of noise levels (S72; with today's corrBS by at most 0.5 points). What holds in every world: the BLUP on a wrong table, not fitted on the same data, is no worse than any rule whose error exceeds the best by the factor of Finding 152.
 - S31. *[exact]* **The blend form is expensive with country structure.** With true parameters the
     best blend is 6–18% above the BLUP in MSE with heterogeneous loadings or two factors, but 22–36% (J = 8) and
     61–73% (J = 20) with countries. The blend reaches the other regions only through one μ̂, so it
@@ -574,7 +574,7 @@ blend floor. Two plug-in BLUPs: on corrBS's `K̂` (app fit "BLUP"), and on the t
     groups (ρ within and between: the group-levels step of the PLAN, step 4), and the BLUP on it.
     (Rerun 2026-12-23: 82, 104, 88 in the J = 20 country worlds, still the best fit there but not always below the floor; at T = 5 118–137,
     still behind corrBS and the one-ρ̂ BLUP in all but one world.)
-  *General:* partly: res:plugIn (the price E B²). Settled to first order 2026-12-23: a truly zero parameter never pays against the best fit without it (Finding 148, Lean). An ordinary fit of the small model can lose to a good fit of the large one, so "fewer parameters win" is not a law.
+  *General:* partly: res:plugIn (the price E B²). Settled to first order 2026-12-23: a truly zero parameter never pays against the best fit without it when fourth cumulants are zero (Finding 148, Lean). An ordinary fit of the small model can lose to a good fit of the large one, so "fewer parameters win" is not a law.
 
 ## Distance taper against damping (`runs/taper.js`, output `runs/taper.out.txt`, 2026-11-22)
 
@@ -719,7 +719,7 @@ inside it. Engine: `targetMoments`, `predMse`, `ewmaYears`, `ownYearsBest`; roll
     φ = 0.6 λ* ≈ 0.92 for every size: no decay to fit when the factor forgets within the year. So
     Morris's λ by account size is the trade of noise (more years) against drift (recent years), set
     by s²/w, γ and φ; it needs no extra parameter.
-  *General:* proved: for every correlation over time and all rules of the form, the best λ does not fall when the noise rises, so a larger cohort has at most the same memory (Finding 154, Lean). *Correction 2026-12-23:* this line cited res:blup, which does not say it.
+  *General:* partly: for weights volume × λ^age the best λ does not fall when the noise rises (Finding 154; the exchange step in Lean, the monotone sensitivity by hand). This study uses plain λ^age with volumes growing 10 % a year, which is not covered: at φ = 0.6 its λ* rises slightly with volume. *Correction 2026-12-23:* this line said proved and cited res:blup, which does not say it.
 - S45. *[numerical]* **Fitted, the plug-in BLUP beats EWMA** (2000 draws, MSE in % of the oracle
     BLUP): BLUP 110–123, EWMA λ̂ 110–136, own years 110–131, last year 127–166; EWMA ties the BLUP
     only at φ = 0.6 and nearly at w0 = 100 (117 against 115). λ̂ keeps the order of λ* by size but is
@@ -1310,7 +1310,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     small in MSE but not in premium). Owner decision: app default, and whether to show the bias next to it.
     **Updated 2026-12-23** (rerun on today's engine): plug-in rule 1.4 mean / 8.4 max (worse in 14), never 0.3 / 13.2 (1), held-out 10.1 / 82.9, always 23.4 / 209.4. The rule keeps a better worst case;
     on average never balancing is 1 point better (no paired error between the two printed). It now balances in 5–22 % of draws with the thesis's shape (was 0 %). The largest kept under-pricing is −213 bp (was −190).
-  *General:* partly: res:balanceCost; the rule's regret is numerical. If the estimated bias comes from data the rates do not use, deciding by its sign costs at most half its standard deviation (Finding 153); on the same data only the weaker bound there.
+  *General:* partly: res:balanceCost; the rule's regret is numerical. If the difference in mean squared error is estimated without bias from data the rates do not use, deciding by its sign costs at most half its standard deviation (Finding 153); on the same data only the weaker bound there.
 
 ### Groups or none (2026-11-27, `studies/runs/group-choice.js`; paper, open directions)
 - S77. *[numerical]* **Groups or none on held-out years: low regret because little is at stake, not because the
@@ -2635,7 +2635,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     mixed: not part of any recommendation; the iteration to convergence is not tried.
     **What is proved / numerical.** Nothing new is proved. A clean statement emerges (Lean target T3, not proved here): for any Ẑ with `E(Ẑ − p)² < ∞`, the MSE of the blend over `k` is a parabola with minimum at `k_opt = (Z* − p) E(Ẑ − p) / E(Ẑ − p)²`; if Ẑ is unbiased for Z* with variance V, `k_opt = δ²/(δ² + V)`, `δ = Z* − p` (the James-Stein factor, with the true δ in place of d). Here Ẑ is a ratio of two estimated quadratic forms, biased towards 0 (median 0.13 for Z* 0.27 at N = 7) and heavy-tailed, so `E(Ẑ − p)²` is dominated by the tail and the unbiased form does not apply; that `E(Ẑ − Z*)² = ∞` for the unclipped plug-in (the density of R̂ at 0 is positive) is expected, not shown.
     **Caveats.** Six worlds, normal noise, one MINQUE prior (W = I), the pooled model with given loadings; the grid minima in the null worlds are k = 0 by a wide margin, in the interior worlds (φ = 0.9) flat within 2-5 points; the REML step is one iteration. The Z* ≥ 1 gain of k = 1 over Z = p is large but CL (Z = 1) is still better at N ≤ 7 for the newest year there (5-67% against 189-237%), so a practitioner who can tell Z* ≥ 1 would take CL.
-  *General:* the k_opt formula is for every Ẑ with second moment (T3); the best-k pattern (end points) and the sizes are a ranking in six worlds. The formula needs a Ẑ independent of the blended pair. *Correction 2026-12-23:* for an unbiased Ẑ with noise it gives `δ²/(δ² + V)`, `δ = Z* − p`, strictly between 0 and 1. So "the best k is 0 or 1" (Finding 81's title) is a pattern of these worlds, not a law.
+  *General:* the k_opt formula is for every Ẑ with second moment (T3); the best-k pattern (end points) and the sizes are a ranking in six worlds. The formula needs a Ẑ independent of the blended pair. *Correction 2026-12-23:* for an unbiased Ẑ with noise it gives `δ²/(δ² + V)`, `δ = Z* − p`, strictly between 0 and 1 unless `δ = 0`. So "the best k is 0 or 1" (Finding 81's title) is a pattern of these worlds, not a law.
 - S135. *[numerical]* **Is γ̂ stable? The gate of the joint (μⱼ, σⱼ²) blend as an app option** (2026-12-06; *exploration*, PLAN Pending "Finding 68 proved",
   notes/variance-blend.md §7; Finding 82). `runs/gamma-stability.js`, output `gamma-stability.out.txt` (1000 draws per cell). γ̂, κ̄̂₃ from `jointFit`
   (S114: the linear moment equation E[(X̄ⱼ − μ̂)(σ̂ⱼ² − σ̄²)] = γ + κ̄₃/Wⱼ, κ̄₃ ≥ 0, |γ| ≤ τ̂β̂). Rule set by the owner: unstable if sd(γ̂) > mean(γ̂) at J ≤ 20.
@@ -3385,7 +3385,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   *General:* the other never-worse rows and the counterexamples are proved in Lean.
 - S214. *[simulation; exploration with two closed forms]* **A log-link GLM tariff fitted on the same data: what does it cost the credibility step on top?** (2026-12-22; literature §10cu.)
   `runs/glm-onepass.js` (about 25 minutes of one core per `p`), output `glm-onepass.out.txt`; closed-form check `glm-onepass-eq.js`.
-  *General:* partly: the closed form and the `p = 1` identity hold for every world; the leverage correction is unbiased for additive (linearized) residuals only; all rankings and point sizes are for the worlds visited. *Settled 2026-12-23 (H3):* for variance power p > 1 the loop with offset underprices every class of a one-way tariff at its fixed point, whatever the data (Finding 151, Lean). For a multiplicative tariff the plain total has no sign.
+  *General:* partly: the closed form and the `p = 1` identity hold for every world; the leverage correction is unbiased for additive (linearized) residuals only; all rankings and point sizes are for the worlds visited. *Settled 2026-12-23 (H3):* for variance power p > 1, one parameter per class and each entity in one class, the premium of every class is at most its claims at a fixed point, strictly less once an entity's ratio is not one (Finding 151, Lean); for 1 ≤ p < 2 there is exactly one fixed point. For a multiplicative tariff the plain total has no sign.
   **World.** 20 tariff cells with a parameter each (also two additive factors, 5 × 4), 1–30 entities per cell, rate `m_c U`, `E U = 1`, `var U = τ² = 0.25` (also 0.05), gamma levels, `T` = 2, 5, 10, lognormal volumes (log-sd `s` = 0, 1, 2; also one entity × 50 in one cell), `p = 1` (scaled Poisson) and 1.5 (compound Poisson–gamma). `z` = 0.2 / 0.5 / 0.8 is the credibility of a median entity at `T = 5` in a cell of level 1. The fits see none of this.
   **Methods.** MSE of `(price − mU)/m`, the **known tariff** (variances estimated) = 100. *one*: GLM in volume weights, then Bühlmann–Straub on the ratios, blended to 1. *2004*: Ohlsson–Johansson's loop (GLM with `log Û` offset, `σ̂²`, `τ̂²` around 1, repeat). *2008*: Ohlsson's, as restated by Campo & Antonio (the level and `τ̂²` from Bühlmann–Straub on the ratios). *corr*: one pass with `τ̂² = (Σ W̃(R−1)² − (K−q)σ̂²) / Σ W̃(1−h)`, `q` tariff parameters, `h` the GLM's leverages. *cit*: corr, then the GLM refitted with weights `w(1−ẑ)`. All `±` in the output are paired standard errors (1000 replications, 500 at 30 per cell).
   **Result 1, `τ̂²`.** One pass reads `τ̂²/τ²` = 0.11 / 0.51 / 0.72 / 0.89 at 2 / 5 / 10 / 30 per cell (`z` = 0.5, `p = 1`), `ẑ − z` = −0.41 / −0.16 / −0.08 / −0.03. For additive residuals and exactly equal volumes the bias is exact: `E τ̂² = [τ²(K−C) − v(C−1)] / (K−1)` (`C` cells, `K` entities, `v` the noise variance of a ratio). With the leverage correction: 0.92 / 0.94 / 0.96 / 0.98.

@@ -52,9 +52,9 @@ the chapters on moments and cumulants.
   The decomposition of the working error around the working optimum, then the mean over the moments.
 \end{proof}
 
-\begin{remark}[Finding 144: the price of fitting counts twice]\label{rem:Stated}
+\begin{remark}[Finding 144: a second term beside the price of fitting]\label{rem:Stated}
   \uses{thm:Stated_le, thm:Stated_exact}
-  This is the $2g_3$ of Prasad and Rao (1990) without an expansion or a distribution. The inequality is known for spatial prediction with
+  The exact form behind the $2g_3$ of Prasad and Rao (1990), without an expansion or a distribution; that the last term is about as large as $\mathbb E B^2$ is a heuristic. The inequality is known for spatial prediction with
   normal data (Zimmerman and Cressie 1992).
 % novelty: N28 2026-12-23
   It needs moments that are not overstated: a $\hat\tau^2$ truncated at zero is, and with no level
@@ -326,7 +326,8 @@ the chapters on moments and cumulants.
         Credibility.Core.lt_predMse_blup_wrong_noise_pattern}
   \leanok
   \uses{def:Blup}
-  If the working variance of every contrast is right up to a relative error $\varepsilon$, the rule loses at most $\varepsilon^2$ of the gain of the best rule over the reference, for every target, and this is
+  $K, \hat K \succ 0$, $X$ of full column rank, and a reference $a$ with $\hat\ell - \hat Ka = \lambda(\ell - Ka) + X\gamma$ for some $\lambda, \gamma$. If for every contrast $\lambda$ times the true variance differs from the working one by at most the share
+  $\varepsilon$ of the latter, the rule loses at most $\varepsilon^2$ of the gain of the best rule over the reference, for every target, and this is
   sharp. Against own experience only the noise pattern must be right; against an average only the levels' pattern and the average itself, and with a noise pattern that moves the average it fails: noise $(1,2,3)$ worked
   as $(3,1,1)$.
 \end{theorem}
@@ -353,9 +354,9 @@ the chapters on moments and cumulants.
         Credibility.Core.predMse_blup_mono}
   \leanok
   \uses{def:Blup}
-  $K = L + V$, $\hat K = \lambda L + \nu V$, $r = \nu/\lambda = \hat k/k$. The rule loses at most $(1/r - 1)^2$ of the best rule's gain over the average weighted by the noise, at most $(r - 1)^2$ of its gain over own
+  $L \succeq 0$, $V \succ 0$, $X$ of full column rank, $\lambda, \nu > 0$ ($\lambda = 0$ allowed against the average); $K = L + V$, $\hat K = \lambda L + \nu V$, $r = \nu/\lambda = \hat k/k$. The rule loses at most $(1/r - 1)^2$ of the best rule's gain over the average weighted by the noise, at most $(r - 1)^2$ of its gain over own
   experience, and at most $(r-1)^2/(4r)$ of the best rule's error. For $L \succeq 0$ (cells of several years per cohort included) the four errors are, up to a common constant, one nonnegative mixture, free of $\lambda$ and $\nu$, of the errors of single
-  cohorts with known mean; for $L \succ 0$ the shares are weighted means of $(1 - \hat z_i/z_i)^2$ and $(1 - (1 - \hat z_i)/(1 - z_i))^2$, and the error does not rise in $\hat k$ up to $k$ and does not fall after it.
+  cohorts with known mean; for $L \succ 0$ the shares are weighted means of $(1 - \hat z_i/z_i)^2$ and $(1 - (1 - \hat z_i)/(1 - z_i))^2$. The error does not rise in $\hat k$ up to $k$ and does not fall after it.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -376,7 +377,7 @@ the chapters on moments and cumulants.
         Credibility.Core.forall_predMse_blup_le_mul_own_iff}
   \leanok
   \uses{def:Blup}
-  For every design that leaves a contrast none of the three constants of Theorem~\ref{thm:Share_k} can be lowered. For $r < 1$ the error is at most $1/(4r(1 - r))$ times the average's, for $r > 1$ at most $r^2/(4(r - 1))$
+  Same setting. For every design that leaves a contrast none of the three constants of Theorem~\ref{thm:Share_k} can be lowered. For $r < 1$ the error is at most $1/(4r(1 - r))$ times the average's, for $r > 1$ at most $r^2/(4(r - 1))$
   times own experience's; for $r < 1/2$, respectively $r > 2$, these are best possible.
 \end{theorem}
 \begin{proof}
@@ -399,7 +400,7 @@ the chapters on moments and cumulants.
   \leanok
   \uses{def:Core_blup}
   Let a rule $d$ of any class have error $f(d) + s\,g(d)$ at noise level $s$, as linear rules do. The best rule at a higher noise level is at most as sensitive to the noise ($g$). So a parameter in
-  which $g$ strictly falls, such as the memory of geometric weights, does not fall when the noise rises.
+  which $g$ strictly falls does not fall when the noise rises.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -408,5 +409,6 @@ the chapters on moments and cumulants.
 
 \begin{remark}[Finding 154]\label{rem:NoiseMono}
   \uses{thm:NoiseMono}
-  For the memory parameter: smaller or noisier cohorts want the longer memory, for every correlation of the levels over time.
+  By hand: $g$ strictly falls in the memory $\lambda$ of weights proportional to volume times $\lambda^{\text{age}}$ that sum to one, so the noisier of two otherwise equal cohorts wants the longer memory. It fails for plain
+  $\lambda^{\text{age}}$ when volumes differ by year (counterexample in \texttt{FINDINGS.md}).
 \end{remark}

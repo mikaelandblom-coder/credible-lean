@@ -133,7 +133,7 @@ changed. A ranking in simulated worlds can always do that; a statement for every
    safe. *Open:* the same per size of company; nothing more is to be had from these data.
 
 All studies are mapped in [`general-map.md`](general-map.md): what is settled, what is open and worth trying, what is only about one data set.
-Next, by the map's section 4: the open half of 2; uniqueness of the tariff loop for `1 ≤ p ≤ 2`.
+Next, by the map's section 4: the open half of 2; the tariff loop for crossed tariffs and its convergence.
 
 ## 3. Open problems (research questions)
 
