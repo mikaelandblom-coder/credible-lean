@@ -1213,7 +1213,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     proved yet". A general target: a statement for REML's plug-in rates, or a bound on its loss against the
     pools, neither in hand.
     **Updated 2026-12-23** (rerun on today's engine): REML against the pools better in 49 of 96, worse in 16 (was 48 and 9), mean −4.8, worst +2.9 ± 2.3 (3×2, row effects only). Means REML / pools /
-    thesis fit 117.6 / 122.4 / 151.9. REML stays the default.
+    thesis fit 117.6 / 122.4 / 151.9. REML stays the default. Saved as `crossed-fit-today.out.txt` (1000 draws, engine of its manifest row).
   *General:* partly: res:crossed_est; REML's ranking is open.
 - S72. *[numerical]* **Balanced, no recommended fit wins everywhere: the BLUP gains with equal σⱼ and high ρ,
     loses with a wide σⱼ spread, and g/p's variance verdict adds nothing.** S52's and S57's grids merged (regime
@@ -1271,7 +1271,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     level (a common shift: its variance plus its bias, against the portfolio bias it removes).
     **Updated 2026-12-23** (rerun on today's engine, converted script, all 400 draws): raw BLUP − raw corrBS worse in 5 of 56 (at most +1.3, was +6.2), better in
     24, mean −5.1; balanced BLUP − corrBS worse in 2 (was 13), mean −1.7; price − corrBS mean −1.5, its regret against the better of the two 0.2 (always
-    BLUP does as well); balance costs +23.1 on average, up to +209. The conclusions hold and the BLUP's case is stronger; the "+6" and "−25 points" above are the older fit's.
+    BLUP does as well), saved as `blup-verdict-today.out.txt` (`S74, seed 2026, engine f9e5b0a`); balance costs +23.1 on average, up to +209. The conclusions hold and the BLUP's case is stronger; the "+6" and "−25 points" above are the older fit's.
   *General:* partly: res:blupPrice, Finding 45 and Finding 46.
 - S75. *[numerical + exact]* **The cost of the balance switch is the target's portfolio error minus the fit's
     (Finding 46).** corrBS on S74's grid (56 worlds, 400 draws), balanced to the cross-fitted level. The identity

@@ -13,7 +13,7 @@ outputs give (CI: the figures cannot drift from the studies).
                     with and without the balance shift, by ρ.
   fig-balance.tex   S75 (`balance-cost.out.txt`): the cross-fitted level's error
                     against the fit's own portfolio error, by σⱼ spread.
-  fig-crossed.tex   S71 (`crossed-fit.out.txt`): REML and the thesis fit against
+  fig-crossed.tex   S71 (`crossed-fit-today.out.txt`): REML and the thesis fit against
                     the inverse-variance pools, crossed tables.
 """
 import re
@@ -163,7 +163,7 @@ def fig_balance():
 # --- Figure 3: crossed default against the pools (S71) -----------------------
 
 def fig_crossed():
-    src = "crossed-fit.out.txt"
+    src = "crossed-fit-today.out.txt"
     text = (RUNS / src).read_text(encoding="utf-8").splitlines()
     head = next(l for l in text if l.startswith("world"))
     cols = [c.strip() for c in head.split("|")][1:]

@@ -59,6 +59,7 @@
 {"out": "common-rho", "script": "common-rho.js", "runs": [[]], "S": [], "seed": "2026", "commit": "3beb74e", "basis": "inferred", "sha": "7829183a5a5d"},
 {"out": "cross-term", "script": "cross-term.js", "runs": [[]], "S": [], "seed": "", "commit": "faa63e1", "basis": "inferred", "sha": "4f167d93badf"},
 {"out": "crossed-fit", "script": "crossed-fit.js", "runs": [["1000"]], "S": ["S71"], "seed": "", "commit": "24c9a10", "basis": "inferred", "sha": "f89c64a07af8"},
+{"out": "crossed-fit-today", "script": "crossed-fit.js", "runs": [["1000"]], "S": ["S71"], "seed": "", "commit": "abf0633", "basis": "saved", "sha": "1cf985ec9968", "note": "S71 on today's engine; the paper's figure is drawn from it"},
 {"out": "crossed-small", "script": "crossed-small.js", "runs": [["1000"]], "S": ["S70"], "seed": "2026", "commit": "b5ea158", "basis": "inferred", "sha": "02bc12c57426"},
 {"out": "current-year-index-middle-Y2", "script": "current-year-index-middle.js", "runs": [["2"]], "S": ["S141"], "seed": "1", "commit": "84d6255", "basis": "inferred", "sha": "bec053fea0f0"},
 {"out": "current-year-index-middle-Y3", "script": "current-year-index-middle.js", "runs": [["3"]], "S": ["S141"], "seed": "1", "commit": "84d6255", "basis": "inferred", "sha": "8fe82bd044c1"},
