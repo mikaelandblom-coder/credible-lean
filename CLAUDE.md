@@ -371,6 +371,11 @@ finished items move to `studies/PLAN-done.md`.
   handbook, app, Findings, open questions; owner, 2026-12-22), and put the new section in the topic map at the top;
   then `lit_refs.py --index`. `--check` (CI) fails on a repeated section number or an
   unmapped section.
+- Stale novelty (owner, 2026-12-23): every claim that something is new, or was not found in print, has a row in
+  `studies/novelty.md` and a dated tag beside each place that makes it (paper, handbook, blueprint, `FINDINGS.md`, notes,
+  articles). When prior art turns up, change the row in the same commit as the `literature.md` entry;
+  `scripts/novelty_check.py` (SessionStart and CI) then lists every place left to correct. Set a tag's date only after its
+  text is corrected. Run it with `--strict <article.tex>` before posting an article.
 - Drafts and published versions (owner, 2026-12-23; SSRN, arXiv, any preprint): cite the published
   version when there is one. If only the draft was read, the `literature.md` entry says so, and a specific claim
   (theorem number, result) is checked against the published version before a document relies on it. With no published

@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- §5 "How wrong may k be?", novelty corrected: for a whole portfolio both halves of the factor two follow from formulas in Farebrother (1984); the statement is ours, the mathematics is not. No result changed.
 - §8 (ultimates as pricing data), corrected: a young year of a large company deserves about two thirds of a mature year's weight on the CAS triangle, not "nearly" all of it; the projection carries only part of the year's own deviation (Finding 123).
 - §5 "How wrong may k be?": the tariff half for one risk with a known mean is credited to Meyers (1985).
 - §5 "How wrong may k be?": new figure of the safe ranges of k̂/k for each benchmark; stated more exactly what the volume-weighted average needs of the noise, and added the condition for a fitted factor against an average.

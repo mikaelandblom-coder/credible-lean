@@ -60,6 +60,7 @@ Two fresh Opus agents, each given only this file and the criteria, net of prior 
 | D which way to err | 3/3/4/3/4 = 17 | 3/3/4/3/4 = 17 |
 
 **The draft, after three rounds (2026-12-23), fresh scorer: 3/4/5/3/3 = 18.**
+**After prior art was read in full (2026-12-23, `literature.md` §10da): 2/4/5/3/3 = 17, below the gate**; the condition for N 2 stated below is met in substance (author session, not a fresh scorer).
 
 **Picked: A**, at the gate with no margin. Both warn: N is 2 (total 17) if the reduction to one cohort, or the bound against an *estimated* average for a general design, is found in the ridge or mixed-model literature.
 Instructions from the scorers, followed in the draft: spine A.2 → A.4 → A.5; A.1 a remark; A.3 a corollary, also for the volumes at hand; A.6 one example. Lead with the formula in `z`, not the bound. Credit Kackar and Harville for the vanishing cross term.

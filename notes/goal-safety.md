@@ -26,7 +26,8 @@ So `Xᵀc = 0` and `cᵀK̂c = cᵀℓ̂`. Reference: the rule without the own-d
    - *Not worse than own experience* if `r ≤ 2`: the rule is `y − V̂P̂y`, so its own-experience error is 1 with the *noise* as target.
      The average drops out, so this holds for every cohort also when the average is estimated with `K̂`'s weights.
    Both bounds are sharp over portfolios (one cohort: `z → 0`, `z → 1`). So over all portfolios, `r ∈ [1/2, 2]` is exactly the safe range.
-   Known for the first half, one insured with a known mean: Meyers (1985), `Z < 2Z_m` (`literature.md` §10cy; found 2026-12-23, after S0–S5 had called it not found). For the second half: ridge regression's penalty below `2σ²/β'β` (Theobald 1974). Mahler (1986) has the cost against the *best* rule, at most 1/8 at a factor two (`literature.md` §10cs).
+   Known for the first half, one insured with a known mean: Meyers (1985), `Z < 2Z_m` (`literature.md` §10cy; found 2026-12-23, after S0–S5 had called it not found). For the second half: ridge regression's penalty below `2σ²/β'β` (Theobald 1974). **Both halves for a portfolio** (average with the noise weights, any correlation) are two lines from Farebrother (1984), (12) and (18), averaged over the levels (`literature.md` §10da; read 2026-12-23). Mahler (1986) has the cost against the *best* rule, at most 1/8 at a factor two (`literature.md` §10cs).
+   <!-- novelty: N16 2026-12-23b -->
 3. **The stated error, any shape.** If no combination of data and target has more than `κ` times its working variance (among combinations
    free of `β`), the true MSE is at most `κ` times the stated one. Covers a wrong `ℓ̂`, an estimated average, any model.
    *Proof:* the prediction error is such a combination. ∎ Known with known means (Stein 1999, §3.2 (4); `literature.md` §10ae); ours to state: with an estimated `β`.

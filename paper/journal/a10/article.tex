@@ -89,27 +89,31 @@ It is $0$ for the best rate and $1$ ($100\%$) for the simple rate. Above $100\%$
 \end{enumerate}
 
 \paragraph{Related work.}
-Table~\ref{tab:novelty} sets the article against the closest work we know of. For one cohort with a known mean nothing in Theorem~\ref{thm:law} is new beyond the wording.
+Table~\ref{tab:novelty} sets the article against the closest work we know of. For one cohort with a known mean nothing in Theorem~\ref{thm:law} is new beyond the wording. For a portfolio the ingredients are in print too: the family of rates in Farebrother (1984), and the coordinates in which it falls apart into single cohorts in Reich and Hodges (2008). What we add there is the share lost, its bounds, and the reading as credibility.
 \begin{table}[t]
 \centering\small
 \begin{tabular}{@{}>{\raggedright}p{0.25\textwidth}>{\raggedright}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}@{}}
   \toprule
   Work & What it has & What is added here \\
   \midrule
-  Mahler (1986); Mahler and Dean (2001) & One risk, known mean: a wrong $k$ against the \emph{best} rate, at most $(r-1)^2/(4r)$ of its error, $r = \hat k/k$ & The same bound for every cohort and total; the loss against the two simple rates \\
+  Mahler (1986); Mahler and Dean (2001); Bell (2008) & One risk, known mean: a wrong $k$ against the \emph{best} rate, at most $(r-1)^2/(4r)$ of its error, $r = \hat k/k$. Bell (2008) plots the same loss for a small area with a wrong sampling variance & The same bound for every cohort and total; the loss against the two simple rates \\
   Meyers (1985); Morris and Lysy (2012) & One insured or unit, known mean: the factor two in $z$ against no credibility, and in $1-z$ against own experience & Portfolios: unequal volumes, correlation, estimated average \\
-  Theobald (1974), Swindel (1976), Farebrother (1984); Tamaschke et al.\ (1997) & Regression with wrong prior variances against least squares: when it is no worse, for every target & How much is lost, not only whether; the other simple rate, the average \\
-  Efron and Morris (1973); Peixoto and Harville (1986) & A fitted factor in the balanced case, normal data & Unequal volumes, correlation, any estimator that reads the data through certain squares (Theorem~\ref{thm:samedata}) \\
+  Theobald (1974), Swindel (1976); Tamaschke et al.\ (1997) & Regression with wrong prior variances against least squares: when it is no worse, for every target & How much is lost, not only whether \\
+  Farebrother (1984) & The family of rates (Lemma~\ref{lem:family}), and exact error differences to \emph{both} ends, for every target and one fixed deviation from the prior value & Random levels; the share lost and its bounds. The safe range (Corollary~\ref{cor:two}) is two lines from his formulas \\
+  Reich and Hodges (2008) & The canonical coordinates of Theorem~\ref{thm:mixture}, used to see what the data say about the two variances & Errors of rates; a wrong $k$ \\
+  Neuhaus (1989) & Four companies whose $k$ cannot be estimated: the $k$ whose total error is the same however a given total variance is split & The share lost for each cohort and total; a range for $k$ in place of a given total variance \\
+  Efron and Morris (1973); Peixoto and Harville (1986); Efron (2010, Chapter~1) & A fitted factor in the balanced case, normal data & Unequal volumes, correlation, any estimator that reads the data through certain squares (Theorem~\ref{thm:samedata}) \\
   B\"uhlmann and B\"uhlmann (1999) & The exact error for any fixed weights, independent risks, proposed for sensitivity analysis & The share lost, with bounds in $\hat k/k$ alone \\
   Article~1 (Andblom 2026a), Lemma~4.1 & The excess error of any blend of two rates is a square, $(\hat z-z)^2$ times a constant & The two shares; the whole family of rates, whose average changes with $\hat k$ \\
   Article~2 (Andblom 2026b) & What fitting costs against its gain over the average: a limit for many cohorts with small differences, exact for equal cohorts & Any volumes, any target, both simple rates, exact for normal data \\
   \bottomrule
 \end{tabular}
-\caption{The article against the closest prior work. Theobald (1974), Farebrother (1984) and Efron and Morris (1973) we know from later accounts only, and Swindel (1976) from the report of 1974 behind it.}
+\caption{The article against the closest prior work. Efron and Morris (1973) we know from later accounts only, and Swindel (1976) from the report of 1974 behind it.}
 \label{tab:novelty}
 \end{table}
-Small-area estimation has the same question for a composite of a survey estimate and a regression. Schaible (1978), which we have seen only in an extract, gives the range of weights for which a composite beats both parts. That is Corollary~\ref{cor:two} for one area. Three nearby works we know from abstracts or citations only: Bell (2008) on how sensitive small-area rates are to a wrong sampling variance, Reich and Hodges (2008) on the linear model with two variances, and Eldar and Merhav (2004) on the smallest worst regret when a covariance lies in an interval, a question close to Corollary~\ref{cor:range} with another criterion.
-The tool behind Theorem~\ref{thm:mixture}, diagonalizing two covariance matrices together, is standard in mixed models. We have not found the theorem, nor the bound against an \emph{estimated} average, stated, but our search was mostly of abstracts outside the actuarial literature.
+Small-area estimation has the same question for a composite of a survey estimate and a regression. Schaible (1978), which we have seen only in an extract, gives the range of weights for which a composite beats both parts. That is Corollary~\ref{cor:two} for one area. Eldar and Merhav (2004) find the rule with the smallest worst excess error when the variance of each component of a signal lies in an interval, a question close to Corollary~\ref{cor:range} with another criterion.
+% novelty: N22 2026-12-23b; novelty: N23 2026-12-23
+We have not found Theorems~\ref{thm:mixture} and~\ref{thm:law} stated for a portfolio, but they are short steps from the works in the table, and our search was mostly of abstracts outside the actuarial literature.
 
 \paragraph{Formalization.}
 Corollary~\ref{cor:two}, the safe range for $k$, is proved in Lean~4 (de Moura and Ullrich 2021) with Mathlib (The mathlib Community 2020), with one exception: that $\hat k \ge k/2$ cannot be relaxed is proved there for a known mean only, not for an estimated average. Lemma~\ref{lem:family} and special cases of Proposition~\ref{prop:eps} also have Lean counterparts. The theorems are proved by hand only. The concordance lists each result with its declaration, or says that it has none:
@@ -153,6 +157,8 @@ The rate with the constant $\hat k$ in place of $k$ is the best linear unbiased 
   $X\hat\beta + GH^{-1}(\hmu - X\hat\beta) = \hmu - (H - G)P\hmu = \hmu - \hat kDP\hmu$. The special case is this formula written out. The limits: $\hat kP \to 0$ as $\hat k\to0$, and $\hat kDP \to DN(N^\top DN)^{-1}N^\top$ as $\hat k\to\infty$, which by the same identity with $D$ in place of $H$ makes $f(\infty) = X\hat\beta_D$.
 \end{proof}
 
+The lemma is known in other words. Choose $N$ with $N^\top GN = I$. Then \eqref{eq:family} is the generalized ridge estimator of Farebrother (1984, eq.~(7)), which shrinks least squares, here own experience, towards a least squares fit under linear restrictions, here $N^\top\mu = 0$: no deviations of the levels from their fitted means.
+
 We write $r = \hat k/k$ for the factor by which $k$ is wrong. So $r = 0$ is own experience, $r = 1$ the best rate, and $r = \infty$ what we call the average, $f(\infty)$. For $X = \one$ it has weights proportional to $D^{-1}\one$.
 
 % ===========================================================================
@@ -184,7 +190,7 @@ Every other portfolio is a mixture of these.
   $\rho = a^\top\bigl(V - VN(N^\top VN)^{-1}N^\top V\bigr)a$. This is the variance of what is left of $a^\top e$ after its linear regression on $N^\top e$, so $\rho \ge 0$.
 \end{proof}
 
-The numbers $z_i = 1/(1+d_i)$ are the credibility factors of $m$ \emph{canonical cohorts}: combinations of the data that are uncorrelated with one another, each with its own factor. (From here on $z_i$ with the index $i$ is a canonical factor and $z_j$ that of cohort $j$.) The constant $\rho$ is the part that no $\hat k$ can change: the part of the average's variance that comes from the noise. It is zero when the mean is known. With a known mean, independent cohorts and uncorrelated levels the canonical cohorts are the cohorts. With $X = \one$, independent cohorts and uncorrelated levels there is one canonical factor between each two neighbours in the ordered list of the cohorts' factors $z_j$: the $d_i$ are the eigenvalues of $kN^\top DN$ for an $N$ with orthonormal columns, and these interlace with the eigenvalues $k/w_j$ of $kD$ (Cauchy's
+The numbers $z_i = 1/(1+d_i)$ are the credibility factors of $m$ \emph{canonical cohorts}: combinations of the data that are uncorrelated with one another, each with its own factor. These coordinates are those in which Reich and Hodges (2008) write the general linear model with two variances. (From here on $z_i$ with the index $i$ is a canonical factor and $z_j$ that of cohort $j$.) The constant $\rho$ is the part that no $\hat k$ can change: the part of the average's variance that comes from the noise. It is zero when the mean is known. With a known mean, independent cohorts and uncorrelated levels the canonical cohorts are the cohorts. With $X = \one$, independent cohorts and uncorrelated levels there is one canonical factor between each two neighbours in the ordered list of the cohorts' factors $z_j$: the $d_i$ are the eigenvalues of $kN^\top DN$ for an $N$ with orthonormal columns, and these interlace with the eigenvalues $k/w_j$ of $kD$ (Cauchy's
 interlacing theorem). So nothing outside the range of the cohorts' own factors can appear.
 
 Theorem~\ref{thm:mixture} transfers inequalities from one cohort to all targets in all portfolios. If a linear combination of the errors at different $r$ is nonnegative for one cohort, for every $d$, and its coefficients have a nonnegative sum, it is nonnegative always. (The condition on the sum is needed because of $\rho$. For one cohort $4\varepsilon(d,1) \le \varepsilon(d,0) + \varepsilon(d,\infty)$, but
@@ -283,7 +289,8 @@ the mean of the five loses $15$ and $5\%$, and the difference between two of the
   Theorem~\ref{thm:law}(b): $(1/r-1)^2 \le 1$ if and only if $r \ge \frac12$, and $(r-1)^2 \le 1$ if and only if $r \le 2$. The bounds are best possible, so beyond these borders the share lost exceeds one somewhere.
 \end{proof}
 
-For one cohort the first half is in Meyers (1985) and the second in Morris and Lysy (2012), and the second is known for regression (Table~\ref{tab:novelty}).
+% novelty: N16 2026-12-23b
+For one cohort the first half is in Meyers (1985) and the second in Morris and Lysy (2012), and the second is known for regression (Table~\ref{tab:novelty}). For portfolios both halves can also be read off Farebrother (1984). He has the exact differences between the error matrix of the family and those of its two ends, for a fixed deviation from the restrictions. Take means over random levels: with $q = d_i/k$, the rate is no worse than own experience for every target if and only if $1/\hat k \ge \frac12(1/k - q)$ for all $i$, and no worse than $f(\infty)$ if and only if $\hat k \ge \frac12(k - 1/q)$ for all $i$. Both hold when $\hat k$ is within a factor of two.
 
 \paragraph{The plain volume-weighted average.}
 When noise is correlated between cohorts, $f(\infty)$ is the generalized least squares average, which is not what one usually charges. Against the plain volume-weighted average $w^\top\hmu/\sum_jw_j$ the picture is worse. The two are the same if and only if all entries of $Dw$ are equal, that is, if the noise of every cohort has the same covariance with that of the volume-weighted average. If they are not, \emph{no} $\hat k \ne k$ is safe for all targets:
@@ -308,7 +315,7 @@ The two halves of Corollary~\ref{cor:two} are different in kind. The first is lo
   (c) By Corollary~\ref{cor:two} the first claim asks for $k_2/2 \le \hat k \le 2k_1$. For one cohort with factors $z_{(1)} > z_{(2)}$ at $k_1$ and $k_2$, Theorem~\ref{thm:law}(a) asks for $\hat z \le 2z$ and $1-\hat z \le 2(1-z)$ at both, that is, $2z_{(1)}-1 \le \hat z \le 2z_{(2)}$. Such a $\hat z \in (0,1)$ exists if and only if $z_{(1)}-z_{(2)} \le \frac12$. The difference is largest for $w = \sqrt{k_1k_2}$, where it is $(\sqrt q-1)/(\sqrt q+1)$, at most $\frac12$ if and only if $q \le 9$.
 \end{proof}
 
-So if the average is what one would charge otherwise, lean towards the larger $k$, and if one would trust the cohort's own figures, towards the smaller. This protects against doing worse than the fallback. It is not a better estimate of $k$. The criterion, the worst share lost, is a choice, and minimizing the worst excess error in points gives yet another mean, which depends on the volume. If the upper end of the range is infinite, because more than a few resamples show no
+So if the average is what one would charge otherwise, lean towards the larger $k$, and if one would trust the cohort's own figures, towards the smaller. This protects against doing worse than the fallback. It is not a better estimate of $k$. The criterion, the worst share lost, is a choice, and minimizing the worst excess error in points gives yet another mean, which depends on the volume (Eldar and Merhav 2004). Neuhaus (1989) needs no range. For four insurance companies he fixes the total variance of the loss ratios and takes the $k$ whose summed error is the same however that variance is split into noise and levels. If the upper end of the range is infinite, because more than a few resamples show no
 difference between the cohorts at all, no finite $\hat k$ is safe against the average, while $2k_1$ and everything below it is still safe against own experience.
 
 So far the patterns $G$ and $D$ were right and only $k$ was wrong. The same square appears when the whole covariance matrix is wrong, as long as the part that the simple rate rests on is right. (For an uncorrelated working model, article~1, Proposition~4.9, bounds the error against the best rate.)
@@ -381,7 +388,7 @@ If the canonical factors are all equal, as for $J$ independent cohorts of the sa
 \[
   \mathrm E\Bigl(1 - \frac{\hat z}z\Bigr)^2 \ \text{ and }\ \mathrm E\Bigl(1 - \frac{1-\hat z}{1-z}\Bigr)^2, \qquad F = \frac1{1-z}\cdot\frac{\chi^2_{J+1}/(J-1)}{\chi^2_{J(T-1)}/(J(T-1))},
 \]
-with independent chi-square variables, the first with $J+1$ and not $J-1$ degrees of freedom. This case is known: up to the division by the gain it is in Peixoto and Harville (1986), and article~2, Section~6, uses it to find when the fitted rate beats the average, that is, where the shares below pass $100\%$. Table~\ref{tab:balanced} gives the shares.
+with independent chi-square variables, the first with $J+1$ and not $J-1$ degrees of freedom. This case is known: up to the division by the gain it is in Peixoto and Harville (1986) (and with a known mean, known noise variance and no truncation it is the James--Stein estimator, which loses the share $2/J$ against own experience whatever $z$ is; Efron 2010, eq.~(1.24)), and article~2, Section~6, uses it to find when the fitted rate beats the average, that is, where the shares below pass $100\%$. Table~\ref{tab:balanced} gives the shares.
 
 \begin{table}[t]
   \centering\small
@@ -562,6 +569,7 @@ No human has checked the proofs line by line, nor that the formal Lean statement
 \bib{de Moura, L. and Ullrich, S. (2021). The Lean 4 theorem prover and programming language. In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635. Springer.}
 \bib{Dutang, C. and Charpentier, A. (2024). \emph{CASdatasets: Insurance datasets.} R package, \url{https://doi.org/10.57745/P0KHAG}.}
 \bib{Efron, B. and Morris, C. (1973). Stein's estimation rule and its competitors---an empirical Bayes approach. \emph{J. Am.\ Stat.\ Assoc.} 68(341), 117--130.}
+\bib{Efron, B. (2010). \emph{Large-Scale Inference: Empirical Bayes Methods for Estimation, Testing, and Prediction.} Cambridge University Press.}
 \bib{Eldar, Y. C. and Merhav, N. (2004). A competitive minimax approach to robust estimation of random parameters. \emph{IEEE Trans.\ Signal Process.} 52(7), 1931--1946.}
 \bib{Farebrother, R. W. (1984). The restricted least squares estimator and ridge regression. \emph{Comm.\ Stat.\ Theory Methods} 13(2), 191--196.}
 \bib{Gillam, W. R. (1992). Parametrizing the workers compensation experience rating plan. \emph{Proc.\ Casualty Actuarial Society} 79, 21--56.}
@@ -572,9 +580,10 @@ No human has checked the proofs line by line, nor that the formal Lean statement
 \bib{Meyers, G. G. (1985). An analysis of experience rating. \emph{Proc.\ Casualty Actuarial Society} 72, 278--317.}
 \bib{Meyers, G. G. and Shi, P. (2011). Loss reserving data pulled from NAIC Schedule P. Casualty Actuarial Society, Loss Reserving Database, \texttt{casact.org}.}
 \bib{Morris, C. N. and Lysy, M. (2012). Shrinkage estimation in multilevel normal models. \emph{Statist.\ Sci.} 27(1), 115--134.}
+\bib{Neuhaus, W. (1989). Mutual reinsurance and homogeneous linear estimation. \emph{ASTIN Bull.} 19(2), 213--221.}
 \bib{OpenFEMA. \emph{NFIP Redacted Policies} and \emph{NFIP Redacted Claims}. Federal Emergency Management Agency, \url{https://www.fema.gov/about/openfema/data-sets}, accessed 23~December 2026. This article uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).}
 \bib{Peixoto, J. L. and Harville, D. A. (1986). Comparisons of alternative predictors under the balanced one-way random model. \emph{J. Am.\ Stat.\ Assoc.} 81(394), 431--436.}
-\bib{Reich, B. J. and Hodges, J. S. (2008). Identification of the variance components in the general two-variance linear model. \emph{J. Statist.\ Plann.\ Inference}, \url{https://doi.org/10.1016/j.jspi.2007.05.046}.}
+\bib{Reich, B. J. and Hodges, J. S. (2008). Identification of the variance components in the general two-variance linear model. \emph{J. Statist.\ Plann.\ Inference} 138(6), 1592--1604.}
 \bib{Schaible, W. L. (1978). Choosing weights for composite estimators for small area statistics. \emph{Proc.\ Section on Survey Research Methods, American Statistical Association}, 741--746.}
 \bib{Swindel, B. F. (1976). Good ridge estimators based on prior information. \emph{Comm.\ Stat.\ Theory Methods} 5(11), 1065--1075.}
 \bib{Tamaschke, S., Trenkler, G. and Wei, L. (1997). Mean square error matrix properties of Bayes estimation for incorrect prior information under misspecification. \emph{J. Ital.\ Statist.\ Soc.} 6(3), 273--284.}

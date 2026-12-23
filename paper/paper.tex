@@ -1935,7 +1935,10 @@ statement read for the noise: the rule is the cohort's own mean minus a predicti
 noise. The first half, for one risk with a known mean, is in Meyers (1985): a credibility below twice
 the best one beats no credibility. The second is classical too: it is the condition under which ridge regression with prior
 information beats least squares (Theobald 1974; Swindel 1976; Farebrother 1984), here
-averaged over the levels, as in Tamaschke, Trenkler and Wei (1997). The stated error
+averaged over the levels, as in Tamaschke, Trenkler and Wei (1997). For a whole portfolio with an
+estimated average, correlations included, both halves are two lines from Farebrother's
+% novelty: N16 2026-12-23b
+formulas, though he does not state them; so the statement is ours and the mathematics is not. The stated error
 behaves alike: if nothing has more than $\kappa$ times its working variance, the true error
 is at most $\kappa$ times the stated one (with a known mean this is Stein 1999, §3.2). The
 exception is one cohort measured against an average that was itself fitted with the
@@ -4158,6 +4161,7 @@ over time and keeps risks independent. \emph{Used:} the blend, Bühlmann--Straub
 case, hierarchical credibility as the target, and from Poon and Lu (2015)
 correlated noise within a period in the Bühlmann--Straub form and the pair
 estimators of the noise covariances, and from Poon (2013, ch.~5) the same
+% novelty: N1 2026-12-23; novelty: N2 2026-12-23
 noise in regression credibility. \emph{New here} (the table at the end of this section says what was read in full): the blend's
 factor for any positive definite $K$, when it leaves $[0,1]$ and what to
 report instead (\finding{3}, \finding{17}), and the group model with
@@ -4168,6 +4172,7 @@ correlated noise (\finding{13}).
 Credibility estimators are best
 linear unbiased predictors, and Goldberger (1962) gives the general form:
 the GLS mean plus a correction from the covariances with the target. It is
+% novelty: N3 2026-12-23
 the benchmark for the blend in Section~\ref{sec:blup}. \emph{New here:} the
 exact price of the blend form and the condition under which it is zero
 (\finding{18}). How much a wrong working covariance costs a GLS estimate is
@@ -4179,6 +4184,7 @@ bounds the efficiency of a predictor built on a wrong covariance by
 $(a+b)^2/(4ab)$, with $a$ and $b$ the extreme ratios of presumed to true
 variances, for known means, and notes that the wrong covariance misstates the
 predictor's MSE by up to the factor $a$ or $b$, a first-order error against a
+% novelty: N4 2026-12-23
 second-order loss in efficiency. \emph{New here:} the version with an
 estimated collective mean, $a$ and $b$ read off the noise correlations alone,
 free of $\tau^2$ and the noise variances, and sharpness within credibility
@@ -4203,6 +4209,7 @@ base predictor is the BLUP (Wang, Fuller and Qu 2008), and in Bayesian form
 for the posterior mean of any model (Datta et al.\ 2011), because then the
 base error is uncorrelated with the discrepancy. \emph{Used:} the
 decomposition of the fitted error, the jackknife, and the common shift as
+% novelty: N5 2026-12-23; novelty: N6 2026-12-23
 the way to balance. \emph{New here:} that for the blend the shift is best
 when the blend is the BLUP (independent cohorts, two cohorts, equal
 covariances; \finding{18}) and otherwise loses at most the blend's own price
@@ -4246,6 +4253,7 @@ That optimal one-dimensional clusters are
 intervals, and can be found by dynamic programming over the sorted values,
 is classical (Fisher 1958). In credibility, van Rijn, Weber and Merz (2026)
 cluster credibility estimates with plain $k$-means to form risk groups, and
+% novelty: N7 2026-12-23
 set aside exposure-weighted $k$-means on the raw rates. \emph{New here:} that exposure-weighted
 credibility pooling is exactly weighted $k$-means, and the interval result
 for the blend with a common noise level (\finding{14}).
@@ -4260,11 +4268,13 @@ was read in full or only from an abstract or summary.
   \toprule
   New here & Closest prior work & What differs & Read \\
   \midrule
+% novelty: N1 2026-12-23
   The factor for any positive definite $K$; when it leaves $[0,1]$, and
   the own-data weight to report (\finding{3}, \finding{17}) &
   Poon and Lu (2015), Poon (2013); Huang and Wu (2015) &
   Same noise model; they give the predictor, not the blend's factor, and
   nothing on $z_j \notin [0,1]$ & full (Poon's thesis and the article) \\
+% novelty: N2 2026-12-23
   Group levels with correlated noise and pair estimators (\finding{13}) &
   Ebrahimzadeh et al.\ (2013, \emph{Comm.\ Stat.}; three-level common effects); Jewell (1975),
   Taylor (1979); Bühlmann and Moriconi (2015, reserving) & Theirs: permanent
@@ -4272,23 +4282,29 @@ was read in full or only from an abstract or summary.
   one equal shock per period on a run-off triangle with independent levels &
   model (restated in their 2012 paper); Bühlmann and Moriconi, article except
   the appendices \\
+% novelty: N3 2026-12-23
   Exact price of the blend form, and when it is zero (\finding{18}) &
   Goldberger (1962); Huang and Wu (2015), Poon (2013) &
   They note the gap in words; the closed form is new & full \\
+% novelty: N4 2026-12-23
   Cost of ignoring correlation in credibility form (\finding{19}, \finding{20}) &
   Stein (1999, §3.2), Cleveland (1971); Bloomfield and Watson (1975), Styan (1983) &
   Their bound, two-sided, for known means; here with an estimated mean, free
   of $\tau^2$, sharp within credibility models for equal correlations & Stein §3.2 \\
+% novelty: N5 2026-12-23
   The shift is the best balance iff the blend is the BLUP; close otherwise
   (\finding{16}, \finding{18}) &
   Wang, Fuller and Qu (2008), Datta et al.\ (2011), via Pfeffermann (2013)
   and Ghosh and Steorts (2013) & Theirs: the base predictor is the BLUP or
   posterior mean; here the blend, which is not & full (the two surveys) \\
+% novelty: N6 2026-12-23
   Per-pair count for unequal histories (\finding{9}) &
   Poon (2013), Poon and Lu (2015) & Both assume all risks share the same periods & full \\
+% novelty: N7 2026-12-23
   Exposure-weighted pooling is weighted $k$-means; intervals (\finding{14}) &
   van Rijn, Weber and Merz (2026); Fisher (1958) & They cluster credibility
   estimates with plain $k$-means & full \\
+% novelty: N8 2026-12-23
   Skewed claims make fits with a variance per region under-price; a pooled variance removes it (\finding{35}) &
   Hamman et al.\ (2018); Doncaster and Spake (2018); Wang and Fuller (2003) &
   Same mechanism, an estimated weight correlated with what it weights (meta-analysis); Wang and Fuller
@@ -4296,35 +4312,42 @@ was read in full or only from an abstract or summary.
   and Spake use normal data, where a plain mean stays unbiased and only its variance is understated; their effect bias
   appears for Hedges' $d$ alone, whose variance formula contains the estimate itself (none at zero effect, about
   $10\,\%$ of $\delta = 1$ at eight replicates), so no skew is involved: the skew channel is not theirs & Doncaster and Spake, Hamman et al.\ full; Wang and Fuller abstract (§10j, §10bz) \\
+% novelty: N9 2026-12-23
   Sign of the noise-kurtosis term in the plug-in's cross term with estimated noise variances; it can be positive for
   Bühlmann--Straub; no sign for the level part on the BLUP (\finding{38}--\finding{40}) &
   Chen, Lahiri and Rao (2025); Lahiri and Rao (1995); Kackar and Harville (1984) &
   They have the cross term for known noise variances; estimating them flips the sign, with a Lean statement and
   a counterexample & Chen et al.\ full (arXiv v2); others abstracts (§10m) \\
+% novelty: N10 2026-12-23
   Tariff first, then experience, is one two-level BLUP; Copas' shrinkage is its moment estimator (\finding{55}) &
   Copas (1983); Jones and Copas (1986); van Houwelingen and le Cessie (1990); Bühlmann and Gisler (2005, ch.~8) &
   They shrink the tariff, or regress with credibility weights; the two-level $K$ and the year-to-year
   spread for cells that share shocks were not found in the abstracts; no open full text exists for these sources & abstracts only (§10ah, §10bi) \\
+% novelty: N11 2026-12-23
   Closed-form price of the fitted matrix blend against split slices (\finding{63}) &
   Prasad and Rao (1990); Fay (1987); Datta, Day and Basawa (1999); Benavent and Morales (2016) &
   They give the first-order price of fitting (multivariate Fay--Herriot); the closed form with
   fourth-cumulant terms for matrix blend against split was not found in the abstracts or classical texts consulted; no open full text of these four & abstracts and classical texts, not in full (§10af) \\
+% novelty: N12 2026-12-23
   Split frequency $\times$ severity never loses to the totals under conjugate frequency, and loses by at most a
   product of two misses otherwise (\finding{71}--\finding{73}) &
   Diaconis and Ylvisaker (1979); Consonni and Veronese (1992); Johnson (1957); Hudson (1978) &
   They say when the posterior mean is linear in the counts (the gamma prior for a Poisson rate); the comparison of split
   with totals and the bound outside that class were not found & abstracts (§10aq--§10as) \\
+% novelty: N13 2026-12-23
   BF, CL and Benktander are one blend with the exact weight $Z^*$; which moment systems on a triangle are nonsingular
   (\finding{76}--\finding{80}) &
   Mack (2000); Hürlimann (2009); Neuhaus (1992); Venter (1989) &
   Mack's weight with a known prior is the case with one noise model (recovered in Lean); with a random prior it is our wrong-prior weight, $\delta^2 \leftrightarrow \operatorname{Var}U_0$ (§10bk); Hürlimann's simple optimal weight is closest.
   Nothing found on estimating $Z^*$ from one triangle (his $f$ and $\beta$ are set, not fitted) & Mack (2000) and Hürlimann full (§10bj, §10bk); others abstracts (§10ax) \\
+% novelty: N14 2026-12-23
   A development pattern pooled over cohorts is a shock common to them, which a fitted correlation reads (\finding{91}) &
   Braun (2004); Merz and Wüthrich (2007); Avanzi, Taylor and Wong (2016) &
   They model correlation between triangles, and Merz and Wüthrich's prediction error of the total has cross-accident-year terms because the cohorts share
   the estimated factors; Avanzi et al.\ show that omitting a covariate shared by the triangles (inflation, say) leaves
   a common shock in the residuals and a spurious correlation. What a fitted cross-cohort correlation in a credibility fit reads of that shared pattern was not found
   & Avanzi et al.\ and Merz and Wüthrich full (open copies); others abstracts (§10bd, §10bi, §10bj) \\
+% novelty: N15 2026-12-23
   A better level estimate gains little on held-out years: the year's noise price is the same for every rule, so the gain is at most
   $(1-1/\kappa)$ of the level error, distribution-free (\finding{65}) &
   Harville (1985); Afshartous and de Leeuw (2005); Goldberger (1962) &

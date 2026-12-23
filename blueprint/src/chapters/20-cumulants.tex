@@ -760,7 +760,8 @@ price needs their covariances.
   every cohort, total and correlation. The reference in the first half must be a known tariff or the true GLS average: against an average with the
   working weights a single cohort can lose (Theorem~\ref{thm:Safe_counterexample}), though not the sum over the cohorts
   (Theorem~\ref{thm:Core_contrastFit}). The moments used must not come from the same data $y$. The own-experience half is of the kind of Theobald (1974) for ridge
-  regression, the stated error with known means is Stein (1999, \S3.2). See \texttt{notes/goal-safety.md}.
+% novelty: N16 2026-12-23b
+  regression; averaged over the levels, the formulas of Farebrother (1984) give both halves for the average with the noise's weights. The stated error with known means is Stein (1999, \S3.2). See \texttt{notes/goal-safety.md}.
 \end{remark}
 
 \begin{remark}[Finding 134: one pattern per benchmark, and the volume-weighted average]\label{rem:Safe_models}

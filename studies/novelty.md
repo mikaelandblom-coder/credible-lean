@@ -1,0 +1,42 @@
+# Novelty register: what we call new, and what has gone stale
+
+One row per claim of novelty, whichever document makes it (owner asked, 2026-12-23). Rules and tag format: `scripts/novelty_check.py`.
+
+**When prior art turns up:** (1) note it in `studies/literature.md`; (2) here: change *Status* and *Read*, set *Changed* to today, say what was found in *Note*;
+(3) run `python3 scripts/novelty_check.py`: it names every place left to correct; (4) correct the wording there, or leave it on the list: the SessionStart line keeps showing it; set a tag's date only after its text agrees with this row.
+A new claim gets a row and a tag in the same commit.
+
+- *Status:* `not found` (searched, not found; never "is new"), `short step` (not stated in print, but a few lines from a named source), `known` (in print).
+- *Changed:* the day the status or its reason last changed; a letter for a second change the same day (`2026-12-23b`). First registered 2026-12-23, so earlier changes are in the logs only.
+- *Read:* how the closest work was read: `full`, `part`, `abstracts`. A `not found` resting on abstracts is weak.
+- *Posted:* posted (frozen) articles that make the claim, `article@date compared`.
+
+| Id | Claim | Status | Changed | Read | Posted | Note |
+|---|---|---|---|---|---|---|
+| N1 | The blend's factor for any positive definite `K`; when it leaves [0,1] (Findings 3, 17) | not found | 2026-12-23 | full | 1@2026-12-23 | Closest: Poon and Lu (2015) |
+| N2 | Group levels with correlated noise, pair estimators (13) | not found | 2026-12-23 | part | — | Bühlmann and Moriconi (2015) |
+| N3 | Exact price of the blend form, and when it is zero (18) | not found | 2026-12-23 | full | 1@2026-12-23 | Goldberger (1962) has the identity it sits in |
+| N4 | Cost of ignoring correlation with an estimated mean, free of `τ²` (19, 20) | not found | 2026-12-23 | part | — | Stein (1999, §3.2), known means |
+| N5 | The common shift is the best balance iff the blend is the BLUP; its loss otherwise (16, 18) | not found | 2026-12-23 | part | 1@2026-12-23 | Wang, Fuller and Qu (2008), read through two surveys |
+| N6 | Per-pair count for unequal histories (9) | not found | 2026-12-23 | full | 1@2026-12-23 | Poon (2013) |
+| N7 | Exposure-weighted pooling is weighted k-means; intervals (14) | not found | 2026-12-23 | full | — | van Rijn, Weber and Merz (2026); Fisher (1958) |
+| N8 | Skewed claims make a variance per region under-price (35) | not found | 2026-12-23 | part | — | Wang and Fuller (2003), abstract |
+| N9 | Sign of the noise-kurtosis cross term with estimated noise variances (38–40) | not found | 2026-12-23 | part | — | Chen, Lahiri and Rao (2025) |
+| N10 | Tariff first, then experience, is one two-level BLUP (55) | not found | 2026-12-23 | abstracts | — | Copas (1983) and followers |
+| N11 | Closed-form price of the fitted matrix blend against split slices (63) | not found | 2026-12-23 | abstracts | — | Datta, Day and Basawa (1999) |
+| N12 | Split frequency × severity against totals; the bound outside the conjugate case (71–73) | not found | 2026-12-23 | abstracts | — | Diaconis and Ylvisaker (1979) |
+| N13 | BF, CL and Benktander as one blend with exact `Z*`; estimating it from one triangle (76–80) | not found | 2026-12-23 | part | — | Mack (2000), Hürlimann (2009) |
+| N14 | A pooled development pattern is read as a common shock by a fitted correlation (91) | not found | 2026-12-23 | part | — | Avanzi, Taylor and Wong (2016) |
+| N15 | Bound on what a better level estimate can win held out (65) | not found | 2026-12-23 | part | — | Afshartous and de Leeuw (2005) |
+| N16 | `k` within a factor two is safe against the average and own experience, whole portfolio (133, 134 (c)) | short step | 2026-12-23b | full | — | Two lines from Farebrother (1984), §10da. One cohort: Meyers (1985), Morris and Lysy (2012) |
+| N17 | A fitted factor under a common shock: no condition on second moments suffices; the repair (135 (b)–(e)) | not found | 2026-12-23 | part | — | (a) is Brown and Cohen (1974) for normal data |
+| N18 | One cohort against the average with the rule's own weights: `k̂ ≥ ¾k` (136) | not found | 2026-12-23 | abstracts | — | |
+| N19 | Several level variances need only be misjudged alike (137) | not found | 2026-12-23 | abstracts | — | Counterpart for own experience: Tamaschke et al. (1997) |
+| N20 | A whole estimated or damped covariance table against the average (131, 132) | not found | 2026-12-23 | abstracts | — | Pieces classical (§10cp, §10cq) |
+| N21 | Bias of Bühlmann–Straub's `τ̂²` after a tariff fit; the GLM–credibility loop as one GLM (138, 139) | not found | 2026-12-23 | abstracts | — | Short search (§10cu) |
+| N22 | Share of the gain lost by a wrong `k`, its bounds, and a range for `k` (141; article 10) | short step | 2026-12-23b | full | — | Family: Farebrother (1984); coordinates: Reich and Hodges (2008); one cohort: Mahler (1986), Meyers (1985) |
+| N23 | Exact price of a `k` fitted on the same data, unequal volumes and correlation (142; article 10) | not found | 2026-12-23 | part | — | Balanced: Peixoto and Harville (1986). Efron and Morris (1973) unread |
+| N24 | One threshold for when a fitted rate beats the average, any noise covariance (129; article 2) | not found | 2026-12-23 | part | — | Advice known: Molina, Rao and Datta (2015) |
+| N25 | First-order cross term of the plug-in for any `K` linear in its parameters, and the best fit (109–111) | not found | 2026-12-23 | part | — | Call it a generalization until Rao and Kleffe (1988) is read |
+| N26 | Price of an omitted shared term as a maximum over contrasts (124) | not found | 2026-12-23 | abstracts | — | Haslett and Puntanen (2010–2013) |
+| N27 | When a compression is free for a whole family of targets (120; article 3) | short step | 2026-12-23 | part | — | From Isotalo and Puntanen (2006), as article 3 says |

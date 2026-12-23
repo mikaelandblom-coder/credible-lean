@@ -82,6 +82,8 @@ def main():
     if due:
         print("Catch-up due for: " + ", ".join(due)
               + " (propose a catch-up chat in the next-chat prompt; CLAUDE.md).")
+    # Claims of novelty that prior art has overtaken (studies/novelty.md).
+    subprocess.run(["python3", str(ROOT / "scripts/novelty_check.py"), "--brief"])
 
 
 if __name__ == "__main__":
