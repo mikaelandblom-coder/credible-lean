@@ -2,7 +2,7 @@
 """The manifest of the simulation and data studies (`studies/manifest.json`), and a rerun command.
 
 One manifest row per saved output (and per script without one): the script, its arguments, the seeds seen in its
-source, the commit whose copy of the repo gives the saved output, and what a rerun showed.
+source, a hash of the output (`sha`), the commit whose copy of the repo gives the saved output, and what a rerun showed.
 
   python3 scripts/studies.py --check                 every script and saved output has a row (CI)
   python3 scripts/studies.py ci                      rerun the quick reference rows ("ci": true) on the working files; they must be identical
@@ -21,7 +21,7 @@ output, "saved" when `save` made the output on that commit, "inferred" when it i
 output (renames followed), "no saved output" when there is none.
 Statuses: identical / different / timeout (ran out of time: untested, not "fine") / failed / no-output (nothing saved).
 """
-import argparse, difflib, json, os, re, shutil, subprocess, sys, tempfile, time
+import argparse, difflib, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,10 @@ def load():
 def save(rows):
     rows.sort(key=lambda r: (r['script'], r['out'] or ''))
     MANIFEST.write_text('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]\n', encoding='utf8')
+
+
+def digest(out):
+    return hashlib.sha256((RUNS / f'{out}.out.txt').read_bytes()).hexdigest()[:12]
 
 
 def key(r):
@@ -167,7 +171,7 @@ def save_run(script, args, name, limit):
     out.write_text(text, encoding='utf8')
     rows = [r for r in load() if not (r['out'] is None and r['script'] == src.name)]
     rows.append({'out': name, **{k: row[k] for k in ('script', 'runs')}, 'S': [ref[1]] if ref and ref[1][:1] == 'S' else [], 'seed': ref[2] if ref else '',
-                 'commit': sha, 'basis': 'saved'})
+                 'commit': sha, 'basis': 'saved', 'sha': digest(name)})
     save(rows)
     print(f'saved {out.relative_to(ROOT)} ({secs:.0f} s)' + (f'\n{ref[0]}' if ref else '; no reference line: S-number and seed are missing in the manifest'))
     return 0
@@ -186,14 +190,24 @@ def check():
     for r in rows:
         if not (RUNS / r['script']).exists() or (r['out'] and not (RUNS / f'{r["out"]}.out.txt').exists()):
             bad.append(f'{key(r)}: the script or the output is gone')
+        elif r['out']:
+            if r.get('sha') != digest(r['out']):
+                bad.append(f'{key(r)}: the saved output is not the one recorded (sha); a saved output is never edited')
+            ref = re.search(r'^Reference: (.*)$', (RUNS / f'{r["out"]}.out.txt').read_text(encoding='utf8'), re.M)
+            for x in ([f'engine {r["commit"]}', *([f'seed {r["seed"]}'] if r.get('seed') else []), *r.get('S', []), *(['args ' + ' '.join(r['runs'][0])] if r['runs'][0] else [])] if ref else []):
+                if x not in ref[1]:
+                    bad.append(f'{key(r)}: "{x}" is not in the output\'s Reference line')
     print('\n'.join(bad) or f'studies.py: {len(rows)} rows cover every script and saved output')
     return 1 if bad else 0
 
 
 def ci(limit=120):
     """The guard: the rows marked "ci" give their saved output on the code as it is now, or a fit changed its meaning."""
-    bad = 0
-    for r in (r for r in load() if r.get('ci')):
+    bad, rows = 0, [r for r in load() if r.get('ci')]
+    if not rows:
+        print('no row is marked "ci": the guard would check nothing')
+        return 1
+    for r in rows:
         st, detail, secs, text = execute(r, 'WORK', limit)
         print(f'{key(r)}: {st}{" — " + detail if detail else ""} ({secs:.1f} s)')
         if st != 'identical':

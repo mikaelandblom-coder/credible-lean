@@ -62,12 +62,12 @@ automatically. Here nothing is pooled: weights `uⱼ(1 − zⱼ)²`, so the nois
 the group mean most) count most; the group means are the `(1 − z)²`-weighted means (the OBP
 collective mean, `Core.obpMean`); `Dⱼ` may differ, `τ²` must be common. At the oracle more groups
 never hurt (one group per cohort gives the constant `Σ uz²D`), so the number of groups `K` must
-come from elsewhere: gain against price (S57).
+come from elsewhere: gain against price (S57). (2026-12-23: that rule no longer beats corrBS, S228: its price is that of unshrunk variances.)
 
 ## For the app and the plan
 - A "group the cohorts" step should fit **own means with a common `τ²`**. The groups are then intervals of the sorted
   estimates, found exactly by dynamic programming (`notes/kmeans-bridge.md`, "Finding the cuts"),
-  with the number of groups from gain against price and no contiguity weight.
+  with the number of groups from gain against price and no contiguity weight. (2026-12-23: S57's version of that rule no longer pays, S228.)
 - With a `τ²` per group, the cuts are not enough, and the optimum can be a bin of outliers rather than a regime.
   If the levels look heavy-tailed, treat outliers by robust credibility (literature §10l), not by a group.
 - In data the levels are unknown and the sort is by the estimates. The theorem is about true

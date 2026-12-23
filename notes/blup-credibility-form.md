@@ -12,8 +12,8 @@ extra parameters, and so the price of estimation, sit in `K̂`, not in the predi
 `MSE = mse(d*) + E B² + 2E[AB]` (`Core.Target.integral_sq_plugIn`), and `E B²` grows with the number of
 free entries of `K̂`. The app agrees (PLAN 3c): on corrBS's one-`ρ̂` table the plug-in BLUP is never
 worse than the blend and wins under correlation; on the full damped `K̂` it wins only for `J = 20` with
-strong structure and is worst at `T = 5`. So: keep `K̂` structured. The winner's curse proper is in
-choosing BLUP or blend from the same data; that is the gain-against-price choice (S56, S57).
+strong structure and is worst at `T = 5`. (Rerun 2026-12-23, today's defaults: never worse than the blend, still behind the one-`ρ̂` BLUP at `T = 5`.) So: keep `K̂` structured. The winner's curse proper is in
+choosing BLUP or blend from the same data; that is the gain-against-price choice (S56, S57). (S57's choice of variances no longer pays, S228.)
 
 ## 2. Credibility form
 

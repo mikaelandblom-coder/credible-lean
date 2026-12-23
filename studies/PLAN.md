@@ -453,7 +453,7 @@ by moving it back above as `- [ ]`.)
 - *Parked (owner, 2026-11-25: a size trend is niche; tariffs usually carry size already).* Volume trend as a
   design column (S62): the offset `E μⱼ = α + γ log wⱼ`, a fit "BLUP with log volume" (`res:blup`,
   X = `[1, log w]`). Build only if real data show a slope: regress `μ̂ⱼ` on `log wⱼ` with weights `1/(τ̂² + D̂ⱼ)`
-  and compare `γ̂` with `τ̂`. Then switch it on by gain against price (S57), which needs the price of an extra
+  and compare `γ̂` with `τ̂`. Then switch it on by gain against price (S57; no longer pays for the variances, S228), which needs the price of an extra
   column in `Engine.gainPrice`. A known `γ` (from a tariff factor) is a plain offset: subtract it, BS, no price.
   `runs/obp-mean.js` has `fitTrendX` and the trend world.
 - *Parked (app catch-up, 2026-11-30: the app has no covariates; the GLM case is answered by S97–S99 and

@@ -1,5 +1,5 @@
-// Reference numbers of every named fit (Engine.FITS) and of the shared tools, on five small data sets. Not a study: a guard.
-// CI reruns it and compares with the saved reference.out.txt, so a fit cannot change its meaning unnoticed (studies/ENGINE.md, "Guard").
+// Reference numbers of every named fit (Engine.FITS) and of the shared tools, on eight small data sets. Not a study: a guard.
+// CI reruns it and compares with the saved output (the manifest row with "ci": true), so a fit cannot change its meaning unnoticed (studies/ENGINE.md, "Guard").
 // If a line changes: the engine must get a new fit name (corrBS/4, ...) and the old one keep its numbers; new names add lines here.
 // Run: node studies/runs/reference.js
 'use strict';
@@ -16,11 +16,12 @@ const DATA = {
   'one region with 1 year, one with 0': short,
   'small volumes, eq. (39) negative': sim({ J: 8, T: 5, rho: 0.3, noiseSpread: 1, volume: 50 }, SMALL),
   'ρ̂ near 1': sim({ J: 6, T: 8, rho: 0.98, volume: 4400 }, 4),
+  'ρ̂ above 1, capped': sim({ J: 6, T: 10, rho: 0.99, noiseSpread: 2 }, 22),
   'Hachemeister 5 × 12': L.DataSets.hachemeister(),
   'workers’ comp. classes 1–30': L.table(L.csv('workerscomp.csv').filter((r) => r.CL <= 30), { unit: 'CL', period: 'YR', w: (r) => r.PR / 1e6, x: (r) => r.LOSS / r.PR }),
 };
 
-L.study({ S: 'reference', seed: [1, 2, 3, SMALL, 4] }, () => {
+L.study({ S: 'reference', seed: [1, 2, 3, SMALL, 4, 22] }, () => {
   // the page's corrBS and BLUP are the highest-numbered names
   for (const [name, d] of Object.entries(DATA)) for (const [id, top] of [['vc', 'corrBS/3'], ['blup', 'BLUP/3']]) {
     if (E.fitWith(id, d).rates.some((x, j) => !Object.is(x, L.fit(top)(d).rates[j]))) throw new Error(`the page's "${id}" is no longer ${top} (${name})`);

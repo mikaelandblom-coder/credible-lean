@@ -8,7 +8,7 @@ are the app's own (`L.E` = `app/engine.js`), so a study and the page always agre
 
 `{ X, w }`: `X[j][t]` is the ratio (claims per volume) of unit j in period t, `w[j][t]` its volume.
 **`w = 0` means "not observed"**, whatever number `X` holds (write 0, not NaN); a year with volume and no claims is `w > 0, X = 0`.
-Every named fit takes this and returns at least `{ rates, z, mu }`. A unit with no observed year gets the
+Every named fit takes this and returns at least `{ rates, z, mu }` (`z` is null for the BLUPs, `mu` for the fit without a collective, `own/1`). A unit with no observed year gets the
 portfolio level; one with a single year gets the others' pooled noise variance.
 
 **Named fits** (`L.fit(name)`): `own/1` (own mean), `pool/1` (one level), `BS/1`, `thesis/1` (the thesis's full
@@ -118,11 +118,11 @@ engine. The manifest says per output whether its commit is **verified** (rerun, 
 ## Guard
 
 CI runs `python3 scripts/studies.py ci`: the rows marked `"ci": true` must print their saved numbers on the
-current engine. `reference.js` prints every named fit on seven small data sets, to 10 digits, and checks that the page's corrBS and BLUP are the
+current engine. `reference.js` prints every named fit on eight small data sets, to 10 digits, and checks that the page's corrBS and BLUP are the
 highest-numbered names. If it fails, a name
 changed its meaning: undo it, or give the new behaviour a new name. A new name makes the output longer:
 save it under a new `--as` name, mark that row `ci` and unmark the old one. Never edit a saved output.
-Not guarded: changes that touch none of the seven data sets, worlds' options and fits outside `FITS` (the app's tests cover part of them).
+Not guarded: changes that touch none of the eight data sets, worlds' options and fits outside `FITS` (the app's tests cover part of them).
 
 ## What must stay separate
 

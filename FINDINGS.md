@@ -860,7 +860,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    accurate than the pooled BLUP there (MSE 5.63e-3 against 5.87e-3). The statement stands: still biased, still
    removed by balance or a pooled σ̂².
    *2026-12-23 (S82 rerun on today's engine):* the cut is seen only with similar noise variances (volumes varying by year, `ρ = 0`, `T = 5`:
-   −94 → −22 bp). With a `σⱼ` spread of 2 there is none: −166 ± 41 → −216 ± 38 bp, at a lower MSE (209 → 158% of the floor).
+   −94 → −22 bp). With a `σⱼ` spread of 2 there is none: −166 ± 41 → −216 ± 38 bp, at a lower MSE (209 → 158 × 10⁻⁴).
 36. **Clipping `z` to `[0, 1]` is harmless exactly when the best `z` lies in `[0, 1]` (new; PLAN G3;
    Lean: `BlendMoments.errVar_clipZ_le_iff`, `errVar_clipZ_le`, `errVar_clipZ_bestZ`).** The thesis
    clips in eq. (34) without saying what it costs. The error variance is the parabola
@@ -1288,9 +1288,9 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    draws): the extra over BS is 2.2% of BS's price at `J = 10, T = 5, z = 0.8` (law: 2.0%), 1.0% at `J = 20`
    (1.0%), 4.0% at `J = T = 5` (4.2%). With `ρ̂` clipped at 0, as `Engine` does, corrBS is 2–10% of BS's price
    *better* than BS in these worlds (second order: the clip's upward shift offsets the downward bias of `ẑ`). So
-   the 2–10 points of S6/S50 are not the price of `ρ̂`. S101: they were the own-data `Wⱼ` of the variance blend
+   the 2–10 points of S6/S50 are not the price of `ρ̂`. S101: S50's were the own-data `Wⱼ` of the variance blend
    at the time (+11 points at app volume, `T = 5`); with the current `Wⱼ` (S89) corrBS is 0.5–2 points better
-   than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4. (Corrected 2026-12-23: this explains S50's corrBS. S6's full fit has no `Wⱼ`; its gap is there with no correlation in `K̂` and is still there today.)
+   than BS at `ρ = 0`, with equal or spread volumes, and the pooled `ρ̂` alone costs at most 0.4. (Corrected 2026-12-23: this said S6 too. S6's full fit has no `Wⱼ`; its gap comes from a separate variance per region and is still there today.)
 
 58. **Finding 57's `1/(JT − 1)` needs equal volumes: with a volume spread the price of a zero correlation can be
    9–15 times that share (counterexample, numerical with an exact first-order computation; S102,

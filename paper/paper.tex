@@ -1656,7 +1656,8 @@ gets there by giving the covariances fewer parameters:
     Bühlmann--Straub, and in the skewed world of \finding{35} it cuts the under-pricing to
     a quarter; where the regions' noise variances differ widely it does not (\study{82}). There the
     step also costs accuracy: with variances spread as in the thesis's own example (over a factor 256, eight
-    regions) it adds 15 points of the floor on average, and the full damped table is then
+    regions) it added 15 points of the floor on average, of which a better $\hat\tau^2$ gives 6
+    back, and the full damped table is then
     the better fit in six of eight worlds (\study{229}). The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
     fails: it is low by a relative $O(1/T)$ (25\% at five years under normal noise), but
     its exact unbiased correction (\hb{res:vcW}{78}) makes the rates worse, by 4 points of
@@ -3828,8 +3829,8 @@ example of Hachemeister (1975). The fit reproduces the textbook
 Bühlmann--Straub rates to the dollar. Two things are learnt
 (\study{85}).
 \begin{itemize}
-  \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.33$ ($0.50$ with each
-    state's variance taken from its own data only), but a common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
+  \item \emph{The fitted correlation is inflation.} $\hat\rho = 0.33$ ($0.50$ with the
+    app's earlier variance step), but a common trend of $2.3\%$ a quarter explains it: detrended, $\hat\rho = 0.03$.
     A common trend reads as correlated noise. Remove it first
     (\hb{res:trend}{116}), or $\hat\rho$ measures inflation, not shocks.
   \item \emph{There is little to shrink.} The states differ far more than
