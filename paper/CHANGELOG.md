@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-23
+- §3 "The credibility factor": new paragraph "Any number of cohorts": the own-data weight exceeds one exactly when the noise a cohort shares with the rest exceeds its own (Finding 130).
+- §5 "Estimating the parameters": the exact price of fitting on normal data against the first order (Finding 127); new paragraphs on when the fitted rate beats the portfolio average and why not to test first (Findings 128, 129), and on whole and damped covariance tables (Findings 131, 132).
 - §8 "A multiplicative tariff as a change of units": correlated noise carries over to the ratios with a smaller correlation between entities (Finding 140, corrects the earlier sentence).
 - Same section, new: a tariff fitted on the same data: why the level variance comes out too low and how to correct it, the Poisson loop as one negative binomial GLM (Findings 138, 139), what one pass costs (S214), a step-by-step recipe (with shrinking the tariff as an optional step), and what is open.
 

@@ -3202,7 +3202,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Idea (not proved).** Near `τ² = 0` the best predictor is linear in `τ²`, so for every cohort price/gain `≈ E(τ̂²₊ − τ²)²/τ⁴`: volumes and correlation enter only through the standard error of `τ̂²`. If `τ̂²` is asymptotically normal and one cohort's share in it vanishes, the limit is `R(h) = E(max(h + Z, 0) − h)²/h²`, `h = τ²/sd(τ̂²)`; `R = 1` at `h = 0.840`. Untruncated: `1/h²`, threshold `h = 1`, which is Theorem 7.2 with `J − 1` for `J − 3`.
   **Result.** Equal volumes, volumes up to 1:30, and a common shock plus five regional shocks; normal and gamma (skewness 2.8) laws; `J = 30, 100, 300`; `h` from 0.6 to 1.9. Averaged over cohorts, price/gain was below `R(h)` in all 54 rows and rose towards it with `J` (normal, `h = 0.6`: about 1.0, 1.3, 1.45 against 1.74). Convergence is slow; the limit errs on the safe side here. Single cohorts scatter around it, the noisiest highest, up to 1.3 times the limit; with `J = 300` these are noisy.
   **Watch out.** `sd(τ̂²)` must be the real one: with the skewed law, putting the normal-theory value in `h` gave price/gain up to 4.0 at an apparent `h = 0.84` (a first run, not kept).
-  *General:* nothing proved yet. Not tried: estimated noise covariance, `J < 30` with the actual `sd`, `τ²` replaced by its estimate (what the actuary has).
+  *General:* open: nothing proved yet. Not tried: estimated noise covariance, `J < 30` with the actual `sd`, `τ²` replaced by its estimate (what the actuary has).
 - S203. *[closed forms and simulation, evidence for Finding 129]* **The threshold of S202: proof checks, a counterexample, the rule with an estimated `h`** (2026-12-22; S202, Finding 128; proofs in `notes/worth-any-k.md`).
   `runs/worth-limit.py limit|uniform|driver|rule` (numpy, each about a minute or less), output `worth-limit.out.txt`.
   **uniform** (normal, volumes 1:30, with and without an unequal common shock and five regions; 12 cohorts from the most to the least precise): at `h = 0.84` (limit 1.00) the cohorts' ratios ran 0.47–1.03 at `J = 100`, 0.69–1.07 at 400, 0.81–1.07 at 1600; mean 0.76–0.81, 0.90–0.93, 0.96–0.98. So S202's scatter between cohorts shrinks with `κ`; convergence is slow.
@@ -3210,13 +3210,14 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **limit** (closed form): switching at `h`-estimate 0.84 / 1.645 / 2.48 beats always fitting only for `h < 0.28 / 0.51 / 0.70`; largest price 1.14 / 1.95 / 3.59 against 1.00.
   **rule** (independent, volumes 1:10, `J = 30, 100, 300`): always fitting cost at most 0.46 `sd²` units more than the average; for `h ≥ 0.5` switching at 0.84 was never better than always fitting. Skewed claims: the robust standard error is too small (median 0.3–0.6 of the sd at `J = 30`, 0.8 at 300).
   *Watch out:* skewed, `J = 30`, `h ≥ 1` means `τ²` as large as the noise, far from the limit; those rows only say the fit wins.
+  *General:* partly: the limit and the cut-offs are Finding 129 (by hand); the finite-`J` ratios are the worlds visited.
 
 - S204. *[simulation; published data]* **Test for heterogeneity first, or always fit? A published example** (2026-12-22; Finding 129, `studies/literature.md` §10co).
   `runs/hospitals.py <csv>` (numpy, about 5 s), output `hospitals.out.txt`. The table is not in the repo; the script says which columns to type in.
   **Question.** Datta, Hall and Mandal (2011) report a 325 % higher error with hospital effects than without. What is it if both rules are judged in the same world?
   **Result.** Their two error columns are reproduced (median increase 327 % from the rounded table), but one assumes `τ² = 0` and the other `τ² = 0.0177`. Mean squared error over the hospitals, normal data, 200 000 data sets per `τ²`: no effects / always fit / test at 20 % is 0.0105 / 0.0128 / 0.0124 at `τ² = 0`, 0.0256 / 0.0246 / 0.0250 at 0.0177, 0.0615 / 0.0390 / 0.0393 at 0.06.
   **Reading.** Dropping the effects gains little if there are none and costs much if there are. A mild test is nearly the same as always fitting.
-  *General:* one design (23 units, four regression parameters), `τ²` on a grid; the general statement is Finding 129 (d).
+  *General:* partly: one design (23 units, four regression parameters), `τ²` on a grid; the general statement is Finding 129 (d).
 
 - S205. *[check of hand proofs]* **Are the proofs of Finding 129 right?** (2026-12-22; `notes/worth-any-k.md`, "Independent check".)
   `runs/worth-proof-check.py` (numpy, about 15 s), output `worth-proof-check.out.txt`, code written without that of S203.
@@ -3228,7 +3229,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   `runs/test-first.py` (numpy, seconds), output `test-first.out.txt`. Balanced Bühlmann–Straub, independent cohorts, normal data, `T = 5`, `τ̂²` truncated at 0; "test first" uses the average unless the F test rejects.
   **Result.** The 5 % test is better than always fitting only for `z < 0.22, 0.19, 0.12, 0.07` (`J = 6, 10, 30, 100`); above that its error is up to 27, 22, 14, 8 % larger, near `z = 0` up to 23 % smaller. The 20 % test: better below `0.13, 0.11, 0.07, 0.04`, never more than 6 % worse.
   **Check.** The borders against the average (0.30, 0.25, 0.18, 0.11) and the price at `J = 6`, `z = 0.2` (0.41) are those of S201 and S200.
-  *General:* exact for these `J`, `T`; the general statement for many cohorts is Finding 129 (d).
+  *General:* partly: exact for these `J`, `T`; the general statement for many cohorts is Finding 129 (d).
 - S207. *[closed forms and simulation, evidence for Finding 131]* **Is the fitted rate worth it when the whole noise table is estimated?** (2026-12-22; `notes/worth-estimated-table.md`.)
   `runs/worth-table.py moments|fixed|limit|typical0|typical3|factor` (numpy, a minute at most each), output `worth-table.out.txt`. Normal data, `nΣ̂ ~ Wishart(n, Σ)`, `n = T − 1`.
   **Result.** The exact slope, bias and price of the table average hold for three random `Σ`; the many-cohorts formula agrees with simulation at `J = 400` in nine worlds. The border in `z` with infinitely many cohorts: 0 from 3.4 periods per cohort, 0.18 at 2, 1/3 at 1, 0.43 at 0.5.
@@ -3240,7 +3241,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   **Result.** The identity and the "twice the variance" condition hold in 4000 random worlds. Border in `z` by `θ` and `J/n`: 0 for `θ ≤ 1/2`, at most `1 − 1/(2θ)`. Best `θ` at `J = 30`, `T = 20`, average squared correlation 0.09: 0.22 (equal), 0.29 (mixed signs), 0.53 (blocks), 0.92 (no structure).
   Fitted portfolios (144): MSE above the best fixed `θ`, by noise world (independent, equal, factor, mixed signs): app's rule 0.0, 2.3, 1.5, 6.0 %; leave-one-period-out 0.3, 0.7, 0.7, 0.7 %; halfway 4.3, 1.9, 1.5, 1.4 %.
   **Caution.** 80 to 400 portfolios per case; the best fixed `θ` is picked on the same portfolios. The rate is the BLUP form, not the app's blend; its cells are normal with proportional volumes.
-  *General:* the identity, the condition and the bound for every world; the best `θ` from a large-portfolio formula; the comparison of rules is a ranking in the worlds visited.
+  *General:* partly: the identity, the condition and the bound for every world; the best `θ` from a large-portfolio formula; the comparison of rules is a ranking in the worlds visited.
 - S209. *[exploration; numerical evaluation of closed forms, limit problem only]* **Does a smoother fit of `τ²` than truncation do better?** (2026-12-22; follows Finding 129 and the reading of Katz 1961, `literature.md` §10co.)
   `runs/katz-rule.py` (seconds), output `katz-rule.out.txt`. `h` is `τ²` in standard errors of `τ̂²`; Katz's rule puts `ĥ + φ(ĥ)/Φ(ĥ)` in place of `h`.
   **Result.** Katz's rule is cheaper than the truncated fit for `h > 0.64`, by up to 0.27 units (at `h = 1.6`), and dearer below: 1 against 0.5 at `h = 0`. It beats the portfolio average for `h > 0.78` (truncated: 0.84). Both have the largest price 1, which no rule based on `ĥ` can lower (Katz).

@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-534 papers: 117 full text, 298 abstract only, 91 not read, 28 not stated; 121 in references.tex.
+534 papers: 117 full text, 298 abstract only, 91 not read, 28 not stated; 125 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -122,7 +122,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
 | Datta & Lahiri | 2000 | A unified measure of uncertainty of estimated best linear unbiased predictors in small area estimation problems | §10o, §10bt | full text | no |
 | Datta, Ghosh, Steorts & Maples | 2011 | Bayesian benchmarking with applications to small area estimation | §10ac, §10ak, §10co | full text | yes |
-| Datta & Mandal | 2015 | Small area estimation with uncertain random effects | §10co | abstract only | no |
+| Datta & Mandal | 2015 | Small area estimation with uncertain random effects | §10co | abstract only | yes |
 | Davidian & Carroll | 1986 | Variance function estimation | §10h | not read | no |
 | De Jong & Zehnwirth | 1983 | Credibility theory and the Kalman filter | §10c, §10h | abstract only | no |
 | De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
@@ -253,7 +253,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jiang, Lahiri & Wan | 2002 | A unified jackknife theory for empirical best prediction with M-estimation | §4 | abstract only | yes |
 | Jiang & Zhang | 2009 | General maximum likelihood empirical Bayes estimation of normal means | §10bq | abstract only | no |
 | Jiang, Nguyen & Rao | 2011 | Best predictive small area estimation | §10o, §10p | abstract only | yes |
-| Jiang, Nguyen & Rao | 2015 | Observed best prediction via nested-error regression with potentially misspecified mean and variance | §10o | abstract only | no |
+| Jiang, Nguyen & Rao | 2015 | Observed best prediction via nested-error regression with potentially misspecified mean and variance | §10o | abstract only | yes |
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
@@ -353,7 +353,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Milla | 2017 | Small Area Estimation of Poverty Incidence with Sampling Error Variances Through Generalized Variance Function | §10az | abstract only | no |
 | Miranda & Glauber | 1997 | Systemic risk, reinsurance, and the failure of crop insurance markets | §10am | abstract only | yes |
 | Mohammad & Sheikh | 2026 | The faithfulness gap: certifying semantic equivalence between natural-language and formal mathematical statements | §10bx | not read | no |
-| Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | no |
+| Molina, Rao and Datta | 2015 | Small area estimation under a Fay–Herriot model with preliminary testing for the presence of random area effects | §10co | full text | yes |
 | Moran | 1971 | Maximum-likelihood estimation in non-standard conditions | §10co | not read | no |
 | Moretti, Shlomo & Sakshaug | 2020 | Parametric bootstrap MSE of a small area multivariate EBLUP | §10ao | abstract only | no |
 | Moro | 2024 | Unification of stochastic reserving models using individual claims information | §10ay | abstract only | no |
@@ -390,7 +390,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Pazdernik, Maitra & Nychka | 2018 | Reduced basis kriging for big spatial fields | §10br | abstract only | no |
 | Pazdernik & Maitra | 2021 | Estimating basis functions in massive fields under the spatial mixed effects model | §10br | abstract only | no |
 | Pechon, Denuit & Trufin | 2021 | Home and Motor insurance joined at a household level using multivariate credibility | §10ao | abstract only | no |
-| Peixoto & Harville | 1986 | Comparisons of alternative predictors under the balanced one-way random model | §10cn | full text | no |
+| Peixoto & Harville | 1986 | Comparisons of alternative predictors under the balanced one-way random model | §10cn | full text | yes |
 | Peixoto | 1988 | Prediction in a class of mixed models with two variance components | §10cn | full text | no |
 | Pereira & Coelho | 2012 | Small area estimation using a spatio-temporal linear mixed model | §10br | abstract only | no |
 | Pesaran | 2006 | common correlated effects | §9, §10d | not read | no |

@@ -811,6 +811,23 @@ cohort~2's noise with its sign flipped, and the best blend corrects for it
 by moving \emph{past} $\hmu_1$, away from $\hmu$. Clipping throws that
 correction away.
 
+\paragraph{Any number of cohorts.}
+
+One comparison settles it. Let $R$ be the rest of the portfolio (the other
+cohorts' estimates, with their GLS weights rescaled to sum to one), and $c_j$
+the weight of cohort $j$'s own estimate in the best blend (below). Then $c_j > 1$
+exactly when the noise the cohort \emph{shares with the rest},
+$\cov(\hmu_j - \mu_j, R)$, exceeds its own noise variance $v_j$
+(\finding{130}, \hb{res:ownWeight}{15}; proved in Lean, for any positive definite $K$
+with uncorrelated levels of variance $\tau^2$, and any portfolio weights with
+$b_j \ne 1$). And $c_j < 0$ exactly when that shared noise exceeds
+$\tau^2 + \Var R$. The factor follows from $1 - c_j = (1 - b_j)(1 - z_j)$: with
+$b_j < 1$, $z_j > 1$ goes with $c_j > 1$; with $b_j > 1$ it flips. So the
+singularity belongs to $z_j$, not to the rate. The two-cohort condition above,
+and the client inside its market further down, are readings of this one. It is a
+statement about the true $K$; on a fitted $\hat K$ it describes the fitted
+optimum only.
+
 \paragraph{The singularity, and below zero.}
 
 Push the correlation further and
@@ -1795,13 +1812,79 @@ two only under conditions that the exposure table shows (\finding{37}). In the b
 this gives two laws, to first order (\hb{res:bsPrice}{61}). Without excess kurtosis,
 fitting Bühlmann--Straub costs at most
 $\frac2J\frac{T}{T-1}\frac{1-z}{z}$ of the known-parameter error, and a variance per cohort
-instead of a pooled one costs at most a further $z(1-z)\cdot 2/(T-1)$. The app's ``gain against
+instead of a pooled one costs at most a further $z(1-z)\cdot 2/(T-1)$. On normal data the price can be had exactly: without
+truncating $\hat\tau^2$ at zero it is $(J-1)/(J-3)$ times the first order, infinite for
+$J \le 3$; truncating only lowers it, far below the first order at small $z$ (six
+cohorts, five periods, $z = 0.2$: 161\% of the known-parameter error to first order,
+269\% untruncated, 51\% truncated). The exact formula is by hand, not in Lean
+(\finding{127}, \hb{res:fitWorth}{62}); for the balanced model it is in Peixoto and
+Harville (1986), truncated fit included. The app's ``gain against
 price'' step chooses the fit by comparing the two. It is never more than 3.3 points of error
 from the best fit in hindsight, and on average 1.2 points better than always using correlated
 Bühlmann--Straub (\study{57}).
 
 Heavy tails change both sides of this comparison, and not in the direction one
 would guess; Section~\ref{sec:beyond} explains how.
+
+\paragraph{Does fitting beat the portfolio average?}
+
+The other thing to compare with is no credibility at all: quote the portfolio
+average. With true parameters the blend beats it. With fitted ones it wins only if the
+differences between cohorts are large enough to be measured (\finding{128}). On balanced
+normal data with more than three cohorts, the fit without truncation beats the average
+exactly when
+\[
+  \frac{\tau^2}{v} > \sqrt{\frac{2c}{J-3}}, \qquad c = 1 + \frac{J-1}{J(T-1)},
+\]
+$v$ the noise variance of one cohort's mean; the condition also suffices for the
+truncated fit (\hb{res:fitWorth}{62}; by hand, not in Lean). With $T = 5$ that asks for
+$z > 0.47$ with six cohorts and $z > 0.23$ with thirty; numerically the truncated fit
+already wins from $0.30$ and $0.18$. Against the other simple rule, each cohort's own mean, a
+handful of cohorts is enough: from six cohorts and three periods the fit wins at every
+$z$ (Peixoto and Harville 1986).
+
+You do not know $z$, so the temptation is to test $\tau^2 = 0$ first and quote the
+average if the test does not reject. It does not pay (\finding{129}). On normal data with
+many cohorts, none of them dominating, the truncated fit beats the average exactly when
+$\tau^2$ exceeds $0.84$ standard errors of $\hat\tau^2$, whatever the volumes and the
+correlation, with the noise covariance known up to scale (\hb{res:alwaysFit}{63}). Below that
+threshold always fitting loses little: at most half a squared standard error, times the
+size of the correction. Above it the average can lose without bound. In the same units a
+test at 5\% can cost $1.95$ against at most $1.00$ for always fitting; a test at 20\% is
+nearly a tie; and no cut-off beats always fitting everywhere. So fit, truncate at zero,
+and do not test. This is by hand and numerical, not in Lean; with skewed \emph{and}
+correlated claims it need not hold for every cohort, and the limit is approached slowly
+(\study{203}, \study{206}). The advice is not new: Molina, Rao and Datta (2015) reach it by simulation,
+and Datta, Hall and Mandal (2011) advise a test at 20\%, which on their own example comes
+within 3\% of always fitting (\study{204}).
+
+\paragraph{A whole estimated covariance table.}
+
+Here the answer is different, and more cohorts do not help. The correction to the average
+uses the \emph{inverse} of the noise table, and the inverse of an estimated table is too
+large. With a table from $n = T - 1$ degrees of freedom, on normal data, the correction is
+$n/(n-J)$ times too steep on average, and the average taken with the table's weights is
+dearer by $(J-1)/(n-J)$ (\finding{131}). With many equal independent cohorts the fit
+still beats the average for any size of differences if there are at least $3.4$ periods
+per cohort; with one period per cohort it needs $z > 1/3$, with few periods per cohort
+towards $1/2$. A $\tau^2$ fitted with the estimated table as weights also finds
+differences that do not exist, so weight $\hat\tau^2$ by volume. All of this is by hand,
+not in Lean: never plug in a full estimated table.
+
+Damping repairs it, and the reason is one sentence. With a working table independent of
+the cohort means, the fitted rate, summed over the cohorts, is no worse than the average if
+no difference between cohorts has more than twice the variance the table gives it (the
+noise variances and $\tau^2$ included, with the right $\tau^2$ used; \finding{132}, \hb{res:tableWorth}{48}; proved in Lean).
+Damping keeps a floor under those variances. With $\tau^2$ and the noise variances known,
+halfway damping never loses for independent cohorts, whatever the estimated table; with
+one correlation $\rho$, damping up to $(1+\rho)/2$ never does (also proved). The rest is
+by hand or numerical. Estimated variances need periods too: for independent cohorts with
+very small differences even the diagonal table needs ten. The best amount of damping
+depends on the shape of the correlations, not only their size, so no formula in $J/T$ and
+an average correlation finds it. Leaving out one period at a time does, without a tuning
+constant; in simulation it stayed within 4\% of the best fixed $\theta$, the app's rule
+within 20\% (\study{208}). With few periods also pool the variances. When the differences
+themselves are too small to measure, no damping helps: there $\hat\tau^2$ is the price.
 
 \paragraph{Estimated weights and skewed claims.}
 
