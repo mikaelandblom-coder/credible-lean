@@ -1,0 +1,47 @@
+S223: loss from c k_hat instead of k_hat on held-out years; % of the predicted gain of k_hat over the average / over own experience
+
+WC121: 121 units, years 1-4 to 5-7, k_hat 2.789e+07; k_hat infinite in 0.0 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 0.95 [0.24, 1.92]; over own experience 1.17 [-0.72, 3.88]
+  c = 0.25: predicted     0.4 /    31.4   realised     0.4 /    35.1   realised - predicted 95 % [-1.3, 1.2] of the gain over the average; held out it beats the average and beats own experience
+  c =  0.5: predicted     0.1 /    10.9   realised     0.2 /    12.7   realised - predicted 95 % [-0.8, 0.7] of the gain over the average; held out it beats the average and beats own experience
+  c =    2: predicted     0.2 /    20.6   realised     0.2 /    16.3   realised - predicted 95 % [-1.0, 1.3] of the gain over the average; held out it beats the average and beats own experience
+  c =    4: predicted     1.3 /   107.3   realised     1.1 /    95.5   realised - predicted 95 % [-2.4, 3.0] of the gain over the average; held out it beats the average and beats own experience
+
+CASwc: 59 units, years 1-5 to 6-10, k_hat 1.919e+04; k_hat infinite in 0.0 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 0.08 [-0.89, 0.83]; over own experience 1.55 [0.45, 3.27]
+  c = 0.25: predicted     2.0 /    25.5   realised     6.8 /    89.1   realised - predicted 95 % [-0.4, 11.3] of the gain over the average; held out it beats the average and beats own experience
+  c =  0.5: predicted     0.6 /     8.2   realised     4.0 /    52.1   realised - predicted 95 % [0.1, 7.2] of the gain over the average  OUTSIDE; held out it beats the average and beats own experience
+  c =    2: predicted     1.0 /    12.7   realised    -5.2 /   -68.5   realised - predicted 95 % [-11.8, -1.1] of the gain over the average  OUTSIDE; held out it beats the average and beats own experience
+  c =    4: predicted     4.6 /    59.9   realised   -11.4 /  -148.3   realised - predicted 95 % [-29.2, -3.6] of the gain over the average  OUTSIDE; held out it beats the average and beats own experience
+
+CASca: 82 units, years 1-5 to 6-10, k_hat 9386; k_hat infinite in 0.0 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 0.16 [-0.63, 0.70]; over own experience 2.02 [0.05, 4.95]
+  c = 0.25: predicted     2.7 /    25.4   realised    11.2 /   106.9   realised - predicted 95 % [-4.8, 26.1] of the gain over the average; held out it beats the average and beats own experience
+  c =  0.5: predicted     0.8 /     7.6   realised     5.9 /    56.2   realised - predicted 95 % [-2.6, 15.4] of the gain over the average; held out it beats the average and beats own experience
+  c =    2: predicted     1.0 /     9.5   realised    -5.3 /   -50.3   realised - predicted 95 % [-19.1, 2.5] of the gain over the average; held out it beats the average and beats own experience
+  c =    4: predicted     4.3 /    40.9   realised    -9.1 /   -87.6   realised - predicted 95 % [-39.9, 4.6] of the gain over the average; held out it beats the average and beats own experience
+
+CASol: 99 units, years 1-5 to 6-10, k_hat 3572; k_hat infinite in 0.0 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 1.14 [0.14, 2.43]; over own experience 0.48 [-0.01, 2.42]
+  c = 0.25: predicted     1.8 /    32.7   realised     1.3 /    23.1   realised - predicted 95 % [-5.0, 4.2] of the gain over the average; held out it beats the average and beats own experience
+  c =  0.5: predicted     0.6 /    10.5   realised     0.6 /    10.1   realised - predicted 95 % [-2.5, 3.1] of the gain over the average; held out it beats the average and beats own experience
+  c =    2: predicted     0.9 /    15.4   realised     0.5 /     8.5   realised - predicted 95 % [-6.2, 4.2] of the gain over the average; held out it beats the average and beats own experience
+  c =    4: predicted     3.9 /    69.4   realised     3.7 /    65.6   realised - predicted 95 % [-15.2, 13.7] of the gain over the average; held out it beats the average and loses to own experience
+
+MTPLprov: 104 units, years 1-2 to 3-3, k_hat 494.5; k_hat infinite in 0.0 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 1.28 [0.80, 1.80]; over own experience -1.27 [-4.89, 0.60]
+  c = 0.25: predicted     0.3 /    47.4   realised    -0.6 /  -111.5   realised - predicted 95 % [-2.8, 0.1] of the gain over the average; held out it beats the average and loses to own experience
+  c =  0.5: predicted     0.1 /    19.1   realised    -0.4 /   -82.8   realised - predicted 95 % [-1.8, 0.1] of the gain over the average; held out it beats the average and loses to own experience
+  c =    2: predicted     0.3 /    53.3   realised     1.2 /   229.7   realised - predicted 95 % [-0.1, 2.9] of the gain over the average; held out it beats the average and loses to own experience
+  c =    4: predicted     1.9 /   343.8   realised     4.4 /   808.3   realised - predicted 95 % [-0.1, 7.2] of the gain over the average; held out it beats the average and loses to own experience
+
+PG15: not run, 1 fit year
+
+NFIPcty: 67 units, years 1-8 to 9-16, k_hat 1.286e+06; k_hat infinite in 8.2 % of the bootstrap draws
+  gain of k_hat over the average, realised/predicted 1.15 [-0.11, 3.60]; over own experience 0.48 [-0.38, 1.16]
+  c = 0.25: predicted    65.4 /     4.8   realised   -40.1 /    -2.9   realised - predicted 95 % [-291.0, 86.6] of the gain over the average; held out it beats the average and beats own experience
+  c =  0.5: predicted    14.9 /     1.1   realised   -35.1 /    -2.6   realised - predicted 95 % [-135.9, 38.7] of the gain over the average; held out it beats the average and beats own experience
+  c =    2: predicted    10.8 /     0.8   realised    40.3 /     2.9   realised - predicted 95 % [-35.8, 91.5] of the gain over the average; held out it beats the average and beats own experience
+  c =    4: predicted    34.1 /     2.5   realised    71.7 /     5.2   realised - predicted 95 % [-76.4, 137.6] of the gain over the average; held out it beats the average and beats own experience
+
+PRIMARY: 0 outside the interval in 2 of the comparisons at c = 1/2, 2

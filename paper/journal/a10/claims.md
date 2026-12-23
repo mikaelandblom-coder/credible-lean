@@ -44,3 +44,28 @@ Against a tariff or the volume-weighted average `k̂ ≥ k/2`; against own exper
 ## Lead D. Which way to err: choosing `k` when only a range is known
 Lead A.3 as the headline (arithmetic, geometric, harmonic mean; four as the largest usable range), for every portfolio by A.2, with S220's bootstrap ranges for `k` (high over low: 2.0 to 23, at most 4 in three of seven) as evidence that one safe choice against both simple rates often does not exist, and A.2's cost formula for what is then lost.
 *Against it:* the criterion (worst share lost) is a choice; with the error itself as criterion the answer is another mean (Eldar and Merhav's line).
+
+---
+
+## Scores (stage 2, 2026-12-23)
+Two fresh Opus agents, each given only this file and the criteria, net of prior art and of our own articles. N/P/G/S/F.
+
+| Lead | Scorer 1 | Scorer 2 |
+|---|---|---|
+| **A** share of the gain lost | 3/4/5/3/3 = **18** | 3/4/5/3/3 = **18** |
+| B fitted factor and common shock | 3/3/4/3/3 = 16 | 3/2/3/2/3 = 13 |
+| C safe ranges, one table | 3/3/4/3/2 = 15 | 2/3/4/3/3 = 15 |
+| D which way to err | 3/3/4/3/4 = 17 | 3/3/4/3/4 = 17 |
+
+**Picked: A**, at the gate with no margin. Both warn: N is 2 (total 17) if the reduction to one cohort, or the bound against an *estimated* average for a general design, is found in the ridge or mixed-model literature.
+Instructions from the scorers, followed in the draft: spine A.2 → A.4 → A.5; A.1 a remark; A.3 a corollary, also for the volumes at hand; A.6 one example. Lead with the formula in `z`, not the bound. Credit Kackar and Harville for the vanishing cross term.
+Say that "the rest's `k`" is itself noisy and that S220's losses are model formulas, not outcomes. No generalizing from four of seven.
+
+## Refutation of the hand results (Opus, saw only the statements, proved them anew, 2026-12-23)
+No statement false in substance; 4000 random designs, no violation. Corrections taken into the draft:
+- A.2: the strict inequalities need `0 < r < ∞`; the constants `(1/r − 1)²` and `(r − 1)²` are suprema, `(r − 1)²/(4r)` is attained (one cohort, `d = 1/r`).
+- A.1 against a known tariff: the working covariance must be symmetric and positive definite. With an *estimated* mean the statement against the average fails for a wrong noise pattern (`n = 3`, `V = diag(1,2,3)`, working `diag(3,1,1)`: the average is the best rule, the credibility rate is not).
+- A.4: the sum of squares qualifies when its weight matrix is diagonal in the canonical directions: the volume-weighted one always, the *unweighted* one only if the levels are uncorrelated (`L ∝ I`); "the unweighted one" above without that condition was wrong. Unweighted cross validation and robust fits do not qualify.
+- A.4's bound `(1 + 4s)`: normal data, unbiased quadratic estimate, truncated; the constant is best possible and not attained.
+- `2/Σz²`: for estimators *unbiased* and *made from contrasts*; one that uses all data can beat it locally (`n = 2`, 3.66 against 3.92).
+- A.3, scorer 2: "a safe choice exists iff `k₂ ≤ 4k₁`" is for all volumes at once; for one cohort of known volume it exists iff its two extreme factors differ by at most 1/2, which holds for every volume iff `k₂ ≤ 9k₁`.

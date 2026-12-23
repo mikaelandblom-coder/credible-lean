@@ -1,0 +1,55 @@
+TABLE 1. Share of the gain lost (%) by a wrong k: over the average / over own experience
+z                  r=0.25             r=0.5          r=0.6667             r=0.8            r=1.25             r=1.5               r=2               r=4
+0.05      614.18/    1.70    81.86/    0.23    21.48/    0.06     5.50/    0.02     3.68/    0.01    10.37/    0.03    23.73/    0.07    54.80/    0.15
+0.1       431.36/    5.33    66.94/    0.83    18.37/    0.23     4.82/    0.06     3.37/    0.04     9.63/    0.12    22.44/    0.28    53.25/    0.66
+0.3       122.16/   22.44    28.99/    5.33     9.26/    1.70     2.65/    0.49     2.22/    0.41     6.72/    1.23    16.96/    3.11    45.89/    8.43
+0.5        36.00/   36.00    11.11/   11.11     4.00/    4.00     1.23/    1.23     1.23/    1.23     4.00/    4.00    11.11/   11.11    36.00/   36.00
+0.7         8.43/   45.89     3.11/   16.96     1.23/    6.72     0.41/    2.22     0.49/    2.65     1.70/    9.26     5.33/   28.99    22.44/  122.16
+0.9         0.66/   53.25     0.28/   22.44     0.12/    9.63     0.04/    3.37     0.06/    4.82     0.23/   18.37     0.83/   66.94     5.33/  431.36
+0.95        0.15/   54.80     0.07/   23.73     0.03/   10.37     0.01/    3.68     0.02/    5.50     0.06/   21.48     0.23/   81.86     1.70/  614.18
+bounds    900.00/   56.25   100.00/   25.00    25.00/   11.11     6.25/    4.00     4.00/    6.25    11.11/   25.00    25.00/  100.00    56.25/  900.00
+against the best error (r-1)^2/(4r), %: r=0.25: 56.250, r=0.5: 12.500, r=0.6667: 4.167, r=0.8: 1.250, r=1.25: 1.250, r=1.5: 4.167, r=2: 12.500, r=4: 56.250
+z = 1/2: ((r-1)/(r+1))^2, %: r=0.25: 36.000, r=0.5: 11.111, r=0.6667: 4.000, r=0.8: 1.235, r=1.25: 1.235, r=1.5: 4.000, r=2: 11.111, r=4: 36.000
+
+TABLE 2. k fitted on the same balanced normal data, 5 periods: share lost (%), exact; over the average / over own experience; in brackets first order 2(1-z)^2/((J-1)z^2) / 2/(J-1)
+J                 z=0.1             z=0.2             z=0.3             z=0.5             z=0.7             z=0.9   [first order]
+6       1145.41/  14.14    246.41/  15.40     96.89/  17.80     27.19/  27.19      8.22/  44.77      0.87/  70.35   [3240.0 640.0 217.8 40.0 7.3 0.5 / 40.00]
+10       746.09/   9.21    168.17/  10.51     69.74/  12.81     20.30/  20.30      5.41/  29.48      0.43/  34.72   [1800.0 355.6 121.0 22.2 4.1 0.3 / 22.22]
+20       420.35/   5.19    102.68/   6.42     45.07/   8.28     12.36/  12.36      2.64/  14.37      0.18/  14.56   [852.6 168.4 57.3 10.5 1.9 0.1 / 10.53]
+40       239.84/   2.96     63.87/   3.99     28.26/   5.19      6.57/   6.57      1.23/   6.72      0.08/   6.72   [415.4 82.1 27.9 5.1 0.9 0.1 / 5.13]
+100      117.97/   1.46     33.43/   2.09     13.41/   2.46      2.57/   2.57      0.47/   2.57      0.03/   2.57   [163.6 32.3 11.0 2.0 0.4 0.0 / 2.02]
+
+TABLE 2. k fitted on the same balanced normal data, 3 periods: share lost (%), exact; over the average / over own experience; in brackets first order 2(1-z)^2/((J-1)z^2) / 2/(J-1)
+J                 z=0.1             z=0.2             z=0.3             z=0.5             z=0.7             z=0.9   [first order]
+6       1322.02/  16.32    281.64/  17.60    109.33/  20.08     30.14/  30.14      9.19/  50.03      1.00/  81.18   [3240.0 640.0 217.8 40.0 7.3 0.5 / 40.00]
+10       869.65/  10.74    193.12/  12.07     78.88/  14.49     22.79/  22.79      6.23/  33.89      0.51/  41.00   [1800.0 355.6 121.0 22.2 4.1 0.3 / 22.22]
+20       492.15/   6.08    117.72/   7.36     51.08/   9.38     14.23/  14.23      3.13/  17.02      0.21/  17.35   [852.6 168.4 57.3 10.5 1.9 0.1 / 10.53]
+40       280.06/   3.46     72.98/   4.56     32.34/   5.94      7.77/   7.77      1.48/   8.04      0.10/   8.04   [415.4 82.1 27.9 5.1 0.9 0.1 / 5.13]
+100      136.45/   1.68     38.46/   2.40     15.78/   2.90      3.08/   3.08      0.57/   3.08      0.04/   3.08   [163.6 32.3 11.0 2.0 0.4 0.0 / 2.02]
+
+Smallest J with at most 25 % lost over the average, five periods: z=0.2: 146, z=0.3: 48, z=0.5: 8, z=0.7: 4
+Border z above which the balanced fit beats the average (T = 5; article 2 has 0.30, 0.25 for the truncated fit at J = 6, 10): J=6: 0.2960, J=10: 0.2543, J=30: 0.1755
+
+A RANGE FOR k. k in [k1, k2] = [1, R], one cohort of volume w: is there one k_hat safe against both simple rates? needs z(k1) - z(k2) <= 1/2
+  R=4: widest range of z 0.33333 at w=2.000 (sqrt R = 2.000); (sqrt R - 1)/(sqrt R + 1) = 0.33333
+  R=8.9: widest range of z 0.49790 at w=2.983 (sqrt R = 2.983); (sqrt R - 1)/(sqrt R + 1) = 0.49790
+  R=9: widest range of z 0.50000 at w=3.000 (sqrt R = 3.000); (sqrt R - 1)/(sqrt R + 1) = 0.50000
+  R=9.1: widest range of z 0.50207 at w=3.017 (sqrt R = 3.017); (sqrt R - 1)/(sqrt R + 1) = 0.50207
+  R=16: widest range of z 0.60000 at w=4.000 (sqrt R = 4.000); (sqrt R - 1)/(sqrt R + 1) = 0.60000
+  worst share lost, all volumes: arithmetic mean against the average (or harmonic against own experience) ((R-1)/(R+1))^2, geometric mean against both (sqrt R - 1)^2
+  R=1.5: 4.0 %, 5.1 %
+  R=2: 11.1 %, 17.2 %
+  R=3: 25.0 %, 53.6 %
+  R=4: 36.0 %, 100.0 %
+  R=6: 51.0 %, 210.1 %
+  R=10: 66.9 %, 467.5 %
+  R=23: 84.0 %, 1440.8 %
+
+INTRODUCTION. Twenty cohorts, five years, z = 1/2
+  fitted: 12.36 % over the average, 12.36 % over own experience; k wrong by a factor two: 11.11 %, four: 36.00 %
+
+A MOVING LEVEL. Scored level = correlation rho with the fitted one: best factor rho z. Share lost by the unmoved rule (known mean) over the average ((1-rho)/rho)^2, over own experience ((1-rho) z/(1-rho z))^2
+  rho=0.9: 1.2 %; z=.5: 0.8 %, z=.9: 22.4 %; right k over the fitted one at z=.5: 1.222
+  rho=0.8: 6.2 %; z=.5: 2.8 %, z=.9: 41.3 %; right k over the fitted one at z=.5: 1.500
+  rho=0.7: 18.4 %; z=.5: 5.3 %, z=.9: 53.3 %; right k over the fitted one at z=.5: 1.857
+  rho=0.5: 100.0 %; z=.5: 11.1 %, z=.9: 66.9 %; right k over the fitted one at z=.5: 3.000
