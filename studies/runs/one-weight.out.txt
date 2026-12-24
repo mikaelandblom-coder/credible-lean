@@ -1,0 +1,63 @@
+1000 draws per world. MSE in % of the best blend; paired differences in points ± 2 SE.
+world                                      | corrBS/3 | one | cap | own | thesis/1 | one − corrBS/3      | one − cap           | one − own           | one − thesis/1     
+A app J=8 spread 0 rho 0.3 T=4             |      112 | 112 | 115 | 118 |      128 | -0.0 ± 0.8          | -3.6 ± 2.0          | -6.8 ± 2.4          | -16.2 ± 3.8        
+A app J=15 spread 0 rho 0.3 T=4            |      107 | 108 | 116 | 120 |      133 | 0.4 ± 0.5           | -7.8 ± 2.1          | -12.1 ± 2.4         | -25.6 ± 4.1        
+A app J=8 spread 0 rho 0.3 T=7             |      109 | 109 | 110 | 110 |      117 | -0.1 ± 0.4          | -1.5 ± 1.3          | -1.3 ± 1.4          | -8.3 ± 2.4         
+A app J=15 spread 0 rho 0.3 T=7            |      107 | 107 | 108 | 110 |      119 | 0.1 ± 0.3           | -1.7 ± 1.0          | -2.8 ± 1.1          | -12.4 ± 2.2        
+A app J=8 spread 0.7 rho 0.3 T=4           |      123 | 123 | 124 | 125 |      133 | 0.0 ± 0.8           | -0.5 ± 2.9          | -1.7 ± 3.3          | -9.8 ± 5.0         
+A app J=15 spread 0.7 rho 0.3 T=4          |      126 | 126 | 128 | 134 |      144 | -0.3 ± 0.8          | -2.5 ± 2.6          | -8.0 ± 3.1          | -18.6 ± 4.7        
+A app J=8 spread 0.7 rho 0.3 T=7           |      115 | 115 | 113 | 112 |      122 | 0.0 ± 0.4           | 2.3 ± 1.4           | 3.2 ± 2.1           | -7.1 ± 3.2         
+A app J=15 spread 0.7 rho 0.3 T=7          |      119 | 118 | 116 | 116 |      125 | -0.6 ± 0.4          | 2.6 ± 1.3           | 1.9 ± 1.9           | -7.0 ± 2.5         
+A app J=8 spread 1.5 rho 0.3 T=4           |      181 | 184 | 163 | 168 |      167 | 3.2 ± 2.4           | 20.9 ± 5.3          | 15.7 ± 6.0          | 17.2 ± 7.4         
+A app J=15 spread 1.5 rho 0.3 T=4          |      188 | 183 | 169 | 183 |      191 | -4.7 ± 2.1          | 14.2 ± 4.3          | -0.0 ± 6.2          | -8.0 ± 6.8         
+A app J=8 spread 1.5 rho 0.3 T=7           |      138 | 139 | 127 | 130 |      144 | 0.7 ± 0.8           | 11.4 ± 2.9          | 9.1 ± 3.3           | -5.3 ± 5.4         
+A app J=15 spread 1.5 rho 0.3 T=7          |      159 | 155 | 136 | 138 |      158 | -4.4 ± 1.4          | 18.8 ± 2.7          | 17.1 ± 4.0          | -3.5 ± 5.3         
+A thesis J=8 spread 0 rho 0.3 T=4          |      104 | 103 | 103 | 103 |      107 | -0.4 ± 0.3          | 0.7 ± 0.9           | 0.4 ± 1.0           | -3.1 ± 1.7         
+A thesis J=15 spread 0 rho 0.3 T=4         |      100 | 100 | 101 | 102 |      105 | -0.1 ± 0.1          | -0.6 ± 0.7          | -1.5 ± 0.8          | -4.7 ± 1.2         
+A thesis J=8 spread 0 rho 0.3 T=7          |      103 | 103 | 103 | 103 |      106 | -0.1 ± 0.2          | 0.1 ± 0.4           | -0.1 ± 0.5          | -3.0 ± 1.1         
+A thesis J=15 spread 0 rho 0.3 T=7         |      101 | 101 | 101 | 101 |      104 | -0.1 ± 0.1          | -0.1 ± 0.3          | -0.3 ± 0.3          | -3.5 ± 0.8         
+A thesis J=8 spread 0.7 rho 0.3 T=4        |      108 | 107 | 104 | 103 |      107 | -0.8 ± 0.3          | 3.3 ± 1.1           | 3.7 ± 1.4           | 0.5 ± 1.8          
+A thesis J=15 spread 0.7 rho 0.3 T=4       |      105 | 105 | 102 | 103 |      106 | -0.5 ± 0.2          | 2.3 ± 0.8           | 1.3 ± 1.1           | -1.7 ± 1.5         
+A thesis J=8 spread 0.7 rho 0.3 T=7        |      104 | 103 | 102 | 101 |      105 | -0.4 ± 0.2          | 1.5 ± 0.5           | 2.0 ± 0.9           | -1.7 ± 1.0         
+A thesis J=15 spread 0.7 rho 0.3 T=7       |      103 | 103 | 102 | 102 |      105 | -0.3 ± 0.1          | 1.1 ± 0.4           | 1.0 ± 0.7           | -1.5 ± 1.0         
+A thesis J=8 spread 1.5 rho 0.3 T=4        |      124 | 122 | 113 | 113 |      120 | -1.5 ± 0.5          | 9.1 ± 2.1           | 9.3 ± 2.4           | 2.7 ± 3.8          
+A thesis J=15 spread 1.5 rho 0.3 T=4       |      127 | 125 | 114 | 117 |      117 | -1.9 ± 0.6          | 10.3 ± 1.6          | 8.1 ± 2.3           | 7.5 ± 2.3          
+A thesis J=8 spread 1.5 rho 0.3 T=7        |      110 | 109 | 104 | 104 |      111 | -0.6 ± 0.2          | 5.3 ± 1.2           | 5.6 ± 1.8           | -1.4 ± 2.2         
+A thesis J=15 spread 1.5 rho 0.3 T=7       |      115 | 114 | 108 | 109 |      109 | -1.3 ± 0.5          | 5.5 ± 0.8           | 5.1 ± 1.5           | 5.2 ± 1.4          
+B thesisShape J=8 spread 2 rho 0.45 T=4    |      183 | 173 | 148 | 147 |      163 | -10.3 ± 1.9         | 24.8 ± 3.2          | 25.5 ± 3.9          | 10.1 ± 5.7         
+B thesisShape J=15 spread 2 rho 0.45 T=4   |      180 | 172 | 139 | 139 |      148 | -8.5 ± 1.7          | 33.1 ± 3.6          | 32.9 ± 4.6          | 23.6 ± 5.5         
+B thesisShape J=8 spread 2 rho 0.45 T=7    |      137 | 131 | 119 | 118 |      127 | -5.8 ± 1.1          | 12.1 ± 1.9          | 13.6 ± 2.9          | 4.3 ± 3.7          
+B thesisShape J=15 spread 2 rho 0.45 T=7   |      148 | 142 | 124 | 120 |      120 | -5.9 ± 1.0          | 18.9 ± 2.3          | 22.2 ± 3.0          | 22.2 ± 3.5         
+C app J=8 spread 0 rho 0.3 T=4             |      112 | 111 | 118 | 119 |      134 | -0.1 ± 0.6          | -6.2 ± 2.1          | -8.0 ± 2.4          | -22.9 ± 4.2        
+C app J=15 spread 0 rho 0.3 T=4            |      108 | 108 | 115 | 119 |      137 | -0.1 ± 0.9          | -7.1 ± 1.9          | -10.8 ± 2.3         | -28.3 ± 4.6        
+C app J=8 spread 0 rho 0.3 T=7             |      110 | 110 | 111 | 111 |      119 | 0.3 ± 0.5           | -1.1 ± 1.1          | -1.5 ± 1.3          | -9.1 ± 2.5         
+C app J=15 spread 0 rho 0.3 T=7            |      106 | 106 | 108 | 109 |      119 | -0.2 ± 0.3          | -2.9 ± 1.1          | -3.3 ± 1.1          | -13.1 ± 2.1        
+C app J=8 spread 1.5 rho 0.3 T=4           |      180 | 183 | 164 | 168 |      172 | 2.7 ± 1.7           | 18.9 ± 5.4          | 14.6 ± 6.1          | 10.9 ± 8.2         
+C app J=15 spread 1.5 rho 0.3 T=4          |      187 | 181 | 160 | 173 |      199 | -5.3 ± 2.0          | 21.7 ± 4.4          | 8.5 ± 5.9           | -18.2 ± 10.0       
+C app J=8 spread 1.5 rho 0.3 T=7           |      142 | 143 | 130 | 132 |      147 | 1.1 ± 0.6           | 12.5 ± 3.2          | 10.4 ± 3.6          | -4.5 ± 5.9         
+C app J=15 spread 1.5 rho 0.3 T=7          |      156 | 151 | 134 | 139 |      159 | -5.0 ± 2.1          | 17.6 ± 2.5          | 12.3 ± 3.7          | -7.6 ± 5.1         
+D app J=40 spread 0 rho 0.3 T=4            |      109 | 109 | 121 | 128 |      143 | 0.5 ± 0.2           | -11.4 ± 1.8         | -18.3 ± 2.3         | -33.3 ± 3.3        
+D app J=40 spread 0 rho 0.3 T=7            |      104 | 104 | 107 | 109 |      120 | 0.1 ± 0.1           | -3.3 ± 0.9          | -4.9 ± 0.9          | -16.0 ± 1.7        
+D app J=40 spread 1.5 rho 0.3 T=4          |      188 | 180 | 155 | 181 |      204 | -7.8 ± 2.0          | 24.3 ± 4.0          | -1.7 ± 5.6          | -23.8 ± 6.2        
+D app J=40 spread 1.5 rho 0.3 T=7          |      148 | 143 | 123 | 131 |      152 | -5.2 ± 1.0          | 19.5 ± 2.1          | 12.2 ± 3.0          | -8.7 ± 4.3         
+A   one − corrBS/3: worse in 1, better in 13, even in 10 of 24; mean -0.6, range -4.7 to 3.2
+A   one − cap: worse in 14, better in 4, even in 6 of 24; mean 3.8, range -7.8 to 20.9
+A   one − own: worse in 13, better in 5, even in 6 of 24; mean 2.0, range -12.1 to 17.1
+A   one − thesis/1: worse in 3, better in 16, even in 5 of 24; mean -4.6, range -25.6 to 17.2
+B   one − corrBS/3: worse in 0, better in 4, even in 0 of 4; mean -7.6, range -10.3 to -5.8
+B   one − cap: worse in 4, better in 0, even in 0 of 4; mean 22.2, range 12.1 to 33.1
+B   one − own: worse in 4, better in 0, even in 0 of 4; mean 23.6, range 13.6 to 32.9
+B   one − thesis/1: worse in 4, better in 0, even in 0 of 4; mean 15.1, range 4.3 to 23.6
+C   one − corrBS/3: worse in 2, better in 2, even in 4 of 8; mean -0.8, range -5.3 to 2.7
+C   one − cap: worse in 4, better in 3, even in 1 of 8; mean 6.7, range -7.1 to 21.7
+C   one − own: worse in 4, better in 4, even in 0 of 8; mean 2.8, range -10.8 to 14.6
+C   one − thesis/1: worse in 1, better in 6, even in 1 of 8; mean -11.6, range -28.3 to 10.9
+D   one − corrBS/3: worse in 1, better in 2, even in 1 of 4; mean -3.1, range -7.8 to 0.5
+D   one − cap: worse in 2, better in 2, even in 0 of 4; mean 7.3, range -11.4 to 24.3
+D   one − own: worse in 1, better in 2, even in 1 of 4; mean -3.2, range -18.3 to 12.2
+D   one − thesis/1: worse in 0, better in 4, even in 0 of 4; mean -20.4, range -33.3 to -8.7
+all one − corrBS/3: worse in 4, better in 21, even in 15 of 40; mean -1.6, range -10.3 to 3.2
+all one − cap: worse in 24, better in 9, even in 7 of 40; mean 6.6, range -11.4 to 33.1
+all one − own: worse in 22, better in 11, even in 7 of 40; mean 3.8, range -18.3 to 32.9
+all one − thesis/1: worse in 8, better in 26, even in 6 of 40; mean -5.6, range -33.3 to 23.6
+Reference: S232, seed 2032, engine 3d2a28c

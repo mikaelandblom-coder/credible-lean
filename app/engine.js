@@ -1803,7 +1803,7 @@
     // opts.pull (Finding 155; not a default, protocol studies/runs/pull-cap.js): σ̃ⱼ² may differ from the region's own σ̂ⱼ² by at most
     // the factor Hⱼ = 1 + the relative standard error of σ̂ⱼ² as the fit states it at the pooled variance, √(Aⱼ + Cⱼκ̄/σ̂⁴) (√(2/(T − 1))
     // without a volume term). No bound for a region without claims variation (σ̂ⱼ² = 0): its own estimate is no benchmark.
-    // opts.oneWeight = τ² (Finding 163; not a default, protocol studies/runs/one-weight.js, not run): one weight for all regions instead of the ζⱼ,
+    // opts.oneWeight = τ² (Finding 163; not a default, S232, studies/runs/one-weight.js: small gain over corrBS/3): one weight for all regions instead of the ζⱼ,
     // ω̂ = (1 − N̂/S)⁺, S = Σqⱼ(σ̂ⱼ² − σ̂²)², N̂ = Σqⱼ(1 − aⱼ)·(Aⱼσ̂ⱼ⁴ + Cⱼκ̄)/(1 + Aⱼ) the noise in S (aⱼ the region's share of the pool);
     // qⱼ ∝ τ⁴/(wⱼ*(τ² + σ̂²/wⱼ*)³): what a small error in σ̃ⱼ² costs the volume-weighted rates, at the pooled variance.
     if (opts && opts.oneWeight !== undefined && !ownW && pooled > 0) {

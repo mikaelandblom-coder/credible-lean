@@ -113,7 +113,7 @@ Few held-out years make the SE itself uncertain: say how many there were.
   What is safe is not a weight but a bound on the factor by which `σ̂ⱼ²` may be changed (Finding 155; one cohort, known mean and `τ²`).
 - *A bounded pull, experimental:* `L.E.fitVC(data, { vcW: 'kappa', tau: 'minque', pull: true })` keeps `σ̃ⱼ²` within `1 + √(relative variance of σ̂ⱼ²)` times `σ̂ⱼ²`, up or down; no bound where `σ̂ⱼ² = 0`
   (that keeps Finding 51's protection, so the theorem does not cover those cohorts). It is no default and no named fit. S231 (56 worlds): better than `corrBS/3` in 37, worse in 11, mean −9.3 points of the floor; it costs up to 21 points with equal variances and 3–5 years, and gains most where the variances differ much.
-  Whether shrinking pays for the rates cannot be read from the noise variances alone: the sign also depends on `τ²` and the volumes (Finding 163). `opts.oneWeight` (one fitted weight for the portfolio) is the candidate of a protocol that has not been run (S232).
+  Whether shrinking pays for the rates cannot be read from the noise variances alone: the sign also depends on `τ²` and the volumes (Finding 163). `opts.oneWeight` (one fitted weight for the portfolio, `oneWeight: max(τ̂², 0)` of a first `corrBS/3` fit), experimental and no named fit: S232 (40 worlds) found it better than `corrBS/3` in 21, worse in 4 (at most 3.2 points of the floor), mean −1.6 points, and behind `pull` and the own-data weight where the variances differ much.
   The default stays by the protocol's rule. If you know that the noise variances differ a lot, try it, and report it as an experimental option.
 
 ### Every stated error, and how often the price is in it
