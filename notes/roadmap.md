@@ -162,6 +162,16 @@ What 2j left open, in order of use for pricing. Goals and questions only; "unver
    *Left:* working variances fitted on the same data; the sharp loss of one cohort against an average (at most 1/8 at a factor two, 11 % found).
 6. **The loop with `κ` re-estimated each round** (160 left; what is published). Start with a counterexample: one dominant entity (S214).
 
+### 2l. More general, round four (2026-12-24)
+What 2k left open, in order of use for pricing. Goals and questions only.
+
+1. **Does the credibility formula in daily use have a guarantee with its own fitted `k̂`?** Rates `wⱼ/(wⱼ + k̂)`, unequal volumes, `k̂` and the average from the same data. Finding 162 covers one common factor only; 157 (d) covers a `k` chosen by a score, with an amount that grows like `√J`; 161 needs given variances.
+   Seen against it (157, simulated by a reviewer): with one small cohort far out, Bühlmann–Straub's own `k̂` exceeded own experience by 8 to 56 cohorts' noise. So: is there a portfolio that makes its price unbounded, which property of an estimator of `k` prevents that, and is there an estimator with a bounded price for all volumes? Findings 157, 161, 162.
+2. **A stated error that is not too small, from the portfolio itself** (2k item 3; Findings 144, 158). Does it hold for the portfolio's average error given the levels? With `τ̂²` cut at zero and the average refitted?
+3. **Crossed factors: which range is safe for `m` of them?** (2k item 4; Finding 159.) Within a factor two is enough for two factors and not for three. Is there a range `r(m) > 1` that is, and how large can the loss be at a factor two?
+
+Not now: 2k item 6 (the loop with `κ` re-estimated); the sharp constants of 161 to 163.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
