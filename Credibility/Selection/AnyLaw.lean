@@ -126,78 +126,92 @@ lemma shrink_eq {w : J → ℝ} (hw : ∀ j, 0 < w j) {w₁ : ℝ} (h1 : 0 < w�
   have e : 1 - (1 - p) / (1 - p + p * w₁) * (1 - w₁ / w j) = w₁ * (1 - p + p * w j) / ((1 - p + p * w₁) * w j) := by field_simp; ring
   rw [e, shrink]; field_simp; ring
 
-/-- **In every data set**: what choosing by the score can lose to a fixed `p`, for noise estimates `s ≥ 0` whose total is at most that of the `t`. `M` bounds the noise of the squares, `Mp` and `Mn` that of the
-fitted reference, for all credibilities at once; `F` pays for using `s` in place of `t`. The choice need only have a score no larger than that of `p` and of own experience (`1`). -/
-lemma loss_le_cross {u : q → J → ℝ} (hu1 : ∀ j, ∑ k, u k j ^ 2 ≤ 1) (hr : ∀ b : J → ℝ, ∑ j, rest u b j ^ 2 ≤ ∑ j, b j ^ 2) {w : J → ℝ} (hw : ∀ j, 0 < w j) (a e : J → ℝ) {s t : J → ℝ}
-    (hs : ∀ j, 0 ≤ s j) (ht : ∀ j, 0 ≤ t j) (hst : ∑ j, s j ≤ ∑ j, t j)
+/-- **In every data set**: what choosing by the score can lose to a fixed `p`. The table seen is `x = a + rest u e + d`, the error of own experience `e + g`; `d` and `g` are any numbers (an index that is
+estimated, a target that has moved). `M` bounds the noise of the squares, `Mp` and `Mn` that of the fitted reference, for all credibilities at once; `F` pays for `d`, `g` and for using `s` in place of `t`. -/
+lemma loss_le_cross {u : q → J → ℝ} {w : J → ℝ} (hw : ∀ j, 0 < w j) (a e d g : J → ℝ) {s t : J → ℝ} (ht : ∀ j, 0 ≤ t j)
     {M : ℝ} (hM : ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) → ∑ j, r j * (-(e j ^ 2 - t j)) ≤ M)
     {Mp Mn : q → ℝ} (hMp : ∀ k, ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) → ∑ j, r j * (u k j * e j) ≤ Mp k)
     (hMn : ∀ k, ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) → ∑ j, r j * (-(u k j * e j)) ≤ Mn k)
     {ph p : ℝ} (g0 : 0 ≤ ph) (g1 : ph ≤ 1)
-    (hbest : score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s p)
-    (hown : score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s 1)
-    {F : ℝ} (hF : 2 * ∑ j, (shrink w ph j - shrink w p j) * (1 - ∑ k, u k j ^ 2) * (s j - t j) ≤ F) :
-    loss w e (fun j => a j + rest u e j) ph ≤ loss w e (fun j => a j + rest u e j) p + 2 * ∑ j, shrink w p j * (e j * (a j + rest u e j) - t j * (1 - ∑ k, u k j ^ 2))
-        + 2 * |∑ j, shrink w ph j * a j * e j| + 2 * M + ∑ k, (4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4) + F
-      ∧ √(∑ j, (shrink w ph j * a j) ^ 2) ≤ √(2 * ∑ j, t j) + √(∑ j, e j ^ 2) := by
+    (hbest : score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j + d j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j + d j) s p)
+    {F : ℝ} (hF : 2 * ∑ j, (shrink w ph j - shrink w p j) * ((1 - ∑ k, u k j ^ 2) * (s j - t j) - e j * d j - g j * (a j + rest u e j + d j)) ≤ F) :
+    loss w (fun j => e j + g j) (fun j => a j + rest u e j + d j) ph ≤ loss w (fun j => e j + g j) (fun j => a j + rest u e j + d j) p
+        + 2 * ∑ j, shrink w p j * (e j * (a j + rest u e j) - t j * (1 - ∑ k, u k j ^ 2))
+        + 2 * |∑ j, shrink w ph j * a j * e j| + 2 * M + ∑ k, (4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4) + F := by
   set h : J → ℝ := fun j => ∑ k, u k j ^ 2 with hh
-  set x : J → ℝ := fun j => a j + rest u e j with hx
+  set x : J → ℝ := fun j => a j + rest u e j + d j with hx
   have h0 : ∀ j, 0 ≤ h j := fun j => sum_nonneg fun _ _ => sq_nonneg _
   have c0 := shrink_nonneg hw g0 g1
-  have c1 := shrink_le_one hw g0 g1
   obtain ⟨r, r1, r2, r3, r4⟩ := exists_ratio hw le_rfl g0 g1
   have z : ∀ j, r j = shrink w ph j := fun j => by rw [r1]; simp [shrink]
   simp only [z] at r2 r3 r4
-  constructor
-  · have A2 : ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j) = ∑ k, (∑ i, u k i * e i) * ∑ j, shrink w ph j * (u k j * e j) := by
-      simp only [sum_mul, mul_sum]
-      rw [sum_comm]
-      exact sum_congr rfl fun k _ => sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
-    have A3 : ∀ k, 2 * ((∑ i, u k i * e i) * ∑ j, shrink w ph j * (u k j * e j)) ≤ 4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4 := fun k => by
-      have b1 := hMp k _ r2 r3 r4
-      have b2 := hMn k _ r2 r3 r4
-      simp only [mul_neg, sum_neg_distrib] at b1 b2
-      set S := ∑ j, shrink w ph j * (u k j * e j)
-      have b3 : S ^ 2 ≤ Mp k ^ 2 + Mn k ^ 2 := by
-        rcases le_total 0 S with hS | hS
-        · nlinarith [sq_nonneg (Mn k)]
-        · nlinarith [sq_nonneg (Mp k)]
-      nlinarith [sq_nonneg (4 * (∑ i, u k i * e i) - S)]
-    have A9 := sum_le_sum fun k (_ : k ∈ univ) => A3 k
-    rw [← mul_sum, ← A2] at A9
-    have A4 : 0 ≤ ∑ j, shrink w ph j * (t j * h j) := sum_nonneg fun j _ => mul_nonneg (c0 j) (mul_nonneg (ht j) (h0 j))
-    have A5 := loss_eq_score w h x e s ph
-    have A6 := loss_eq_score w h x e s p
-    have A1 := hM _ r2 r3 r4
-    simp only [mul_neg, sum_neg_distrib] at A1
-    have A8 : ∑ j, shrink w ph j * (e j * x j - s j * (1 - h j)) - ∑ j, shrink w p j * (e j * x j - s j * (1 - h j)) = ∑ j, shrink w ph j * a j * e j
-        + ∑ j, shrink w ph j * (e j ^ 2 - t j) + ∑ j, shrink w ph j * (t j * h j) - ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j)
-        - ∑ j, shrink w p j * (e j * x j - t j * (1 - h j)) - ∑ j, (shrink w ph j - shrink w p j) * (1 - h j) * (s j - t j) := by
-      simp only [← sum_sub_distrib, ← sum_add_distrib]
-      exact sum_congr rfl fun j _ => by simp only [hx, rest]; ring
-    linarith [neg_abs_le (∑ j, shrink w ph j * a j * e j)]
-  · -- the size of what the chosen credibilities take off the levels
-    have s1 : ∑ j, (shrink w ph j * x j) ^ 2 ≤ 2 * ∑ j, t j := by
-      have : score w h x s 1 = 0 := by simp [score]
-      rw [this, score] at hown
-      have : ∑ j, shrink w ph j * (s j * (1 - h j)) ≤ ∑ j, s j := sum_le_sum fun j _ => by
-        have a1 := mul_le_of_le_one_right (hs j) (by linarith [h0 j] : 1 - h j ≤ 1)
-        have a2 : 0 ≤ s j * (1 - h j) := mul_nonneg (hs j) (by linarith [hu1 j])
-        exact (mul_le_of_le_one_left a2 (c1 j)).trans a1
-      linarith
-    have s2 : ∑ j, (shrink w ph j * rest u e j) ^ 2 ≤ ∑ j, e j ^ 2 := by
-      refine le_trans (sum_le_sum fun j _ => ?_) (hr e)
-      rw [mul_pow]; exact mul_le_of_le_one_left (sq_nonneg _) (pow_le_one₀ (c0 j) (c1 j))
-    have X0 : 0 ≤ ∑ j, (shrink w ph j * x j) ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
-    have Y0 : 0 ≤ ∑ j, (shrink w ph j * rest u e j) ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
-    refine le_trans (Real.sqrt_le_left (by positivity) |>.2 ?_) (add_le_add (Real.sqrt_le_sqrt s1) (Real.sqrt_le_sqrt s2))
-    have cs := abs_le_of_sq_le_sq (a := ∑ j, (shrink w ph j * x j) * (shrink w ph j * rest u e j)) (b := √(∑ j, (shrink w ph j * x j) ^ 2) * √(∑ j, (shrink w ph j * rest u e j) ^ 2))
-      (by rw [mul_pow, Real.sq_sqrt X0, Real.sq_sqrt Y0]; exact sum_mul_sq_le_sq_mul_sq _ _ _) (by positivity)
-    have e1 : ∑ j, (shrink w ph j * a j) ^ 2 = ∑ j, (shrink w ph j * x j) ^ 2 + ∑ j, (shrink w ph j * rest u e j) ^ 2 - 2 * ∑ j, (shrink w ph j * x j) * (shrink w ph j * rest u e j) := by
-      rw [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
-      exact sum_congr rfl fun j _ => by simp only [hx]; ring
-    rw [e1, add_sq, Real.sq_sqrt X0, Real.sq_sqrt Y0]
-    linarith [neg_abs_le (∑ j, (shrink w ph j * x j) * (shrink w ph j * rest u e j))]
+  have A2 : ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j) = ∑ k, (∑ i, u k i * e i) * ∑ j, shrink w ph j * (u k j * e j) := by
+    simp only [sum_mul, mul_sum]
+    rw [sum_comm]
+    exact sum_congr rfl fun k _ => sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
+  have A3 : ∀ k, 2 * ((∑ i, u k i * e i) * ∑ j, shrink w ph j * (u k j * e j)) ≤ 4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4 := fun k => by
+    have b1 := hMp k _ r2 r3 r4
+    have b2 := hMn k _ r2 r3 r4
+    simp only [mul_neg, sum_neg_distrib] at b1 b2
+    set S := ∑ j, shrink w ph j * (u k j * e j)
+    have b3 : S ^ 2 ≤ Mp k ^ 2 + Mn k ^ 2 := by
+      rcases le_total 0 S with hS | hS
+      · nlinarith [sq_nonneg (Mn k)]
+      · nlinarith [sq_nonneg (Mp k)]
+    nlinarith [sq_nonneg (4 * (∑ i, u k i * e i) - S)]
+  have A9 := sum_le_sum fun k (_ : k ∈ univ) => A3 k
+  rw [← mul_sum, ← A2] at A9
+  have A4 : 0 ≤ ∑ j, shrink w ph j * (t j * h j) := sum_nonneg fun j _ => mul_nonneg (c0 j) (mul_nonneg (ht j) (h0 j))
+  have A5 := loss_eq_score w h x (fun j => e j + g j) s ph
+  have A6 := loss_eq_score w h x (fun j => e j + g j) s p
+  have A1 := hM _ r2 r3 r4
+  simp only [mul_neg, sum_neg_distrib] at A1
+  have A8 : ∑ j, shrink w ph j * ((e j + g j) * x j - s j * (1 - h j)) - ∑ j, shrink w p j * ((e j + g j) * x j - s j * (1 - h j)) = ∑ j, shrink w ph j * a j * e j
+      + ∑ j, shrink w ph j * (e j ^ 2 - t j) + ∑ j, shrink w ph j * (t j * h j) - ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j)
+      - ∑ j, shrink w p j * (e j * (a j + rest u e j) - t j * (1 - h j)) - ∑ j, (shrink w ph j - shrink w p j) * ((1 - h j) * (s j - t j) - e j * d j - g j * x j) := by
+    simp only [← sum_sub_distrib, ← sum_add_distrib]
+    exact sum_congr rfl fun j _ => by simp only [hx, rest]; ring
+  linarith [neg_abs_le (∑ j, shrink w ph j * a j * e j)]
+
+/-- A credibility that scores no worse than own experience takes off at most twice the noise numbers. -/
+lemma sum_shrink_sq_le {w : J → ℝ} (hw : ∀ j, 0 < w j) {h x s : J → ℝ} (h0 : ∀ j, 0 ≤ h j) (h1 : ∀ j, h j ≤ 1) (hs : ∀ j, 0 ≤ s j) {ph : ℝ} (g0 : 0 ≤ ph) (g1 : ph ≤ 1)
+    (hown : score w h x s ph ≤ score w h x s 1) : ∑ j, (shrink w ph j * x j) ^ 2 ≤ 2 * ∑ j, s j := by
+  have : score w h x s 1 = 0 := by simp [score]
+  rw [this, score] at hown
+  have : ∑ j, shrink w ph j * (s j * (1 - h j)) ≤ ∑ j, s j := sum_le_sum fun j _ => by
+    have a1 := mul_le_of_le_one_right (hs j) (by linarith [h0 j] : 1 - h j ≤ 1)
+    have a2 : 0 ≤ s j * (1 - h j) := mul_nonneg (hs j) (by linarith [h1 j])
+    exact (mul_le_of_le_one_left a2 (shrink_le_one hw g0 g1 j)).trans a1
+  linarith
+
+/-- The triangle inequality in the form used here. -/
+lemma sqrt_sum_sub_le (f g : J → ℝ) : √(∑ j, (f j - g j) ^ 2) ≤ √(∑ j, f j ^ 2) + √(∑ j, g j ^ 2) := by
+  have X0 : 0 ≤ ∑ j, f j ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
+  have Y0 : 0 ≤ ∑ j, g j ^ 2 := sum_nonneg fun _ _ => sq_nonneg _
+  refine Real.sqrt_le_left (by positivity) |>.2 ?_
+  have cs := abs_le_of_sq_le_sq (a := ∑ j, f j * g j) (b := √(∑ j, f j ^ 2) * √(∑ j, g j ^ 2)) (by rw [mul_pow, Real.sq_sqrt X0, Real.sq_sqrt Y0]; exact sum_mul_sq_le_sq_mul_sq _ _ _) (by positivity)
+  have e1 : ∑ j, (f j - g j) ^ 2 = ∑ j, f j ^ 2 + ∑ j, g j ^ 2 - 2 * ∑ j, f j * g j := by
+    rw [mul_sum, ← sum_add_distrib, ← sum_sub_distrib]; exact sum_congr rfl fun j _ => by ring
+  rw [e1, add_sq, Real.sq_sqrt X0, Real.sq_sqrt Y0]
+  linarith [neg_abs_le (∑ j, f j * g j)]
+
+/-- What the chosen credibilities take off the levels, in the table `a + rest u e + d`. -/
+lemma sqrt_shrink_level_le {u : q → J → ℝ} (hu1 : ∀ j, ∑ k, u k j ^ 2 ≤ 1) (hr : ∀ b : J → ℝ, ∑ j, rest u b j ^ 2 ≤ ∑ j, b j ^ 2) {w : J → ℝ} (hw : ∀ j, 0 < w j) (a e d : J → ℝ) {s : J → ℝ}
+    (hs : ∀ j, 0 ≤ s j) {ph : ℝ} (g0 : 0 ≤ ph) (g1 : ph ≤ 1)
+    (hown : score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j + d j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j + d j) s 1) :
+    √(∑ j, (shrink w ph j * a j) ^ 2) ≤ √(2 * ∑ j, s j) + √(∑ j, e j ^ 2) + √(∑ j, d j ^ 2) := by
+  have c0 := shrink_nonneg hw g0 g1
+  have c1 := shrink_le_one hw g0 g1
+  have le1 : ∀ b : J → ℝ, ∑ j, (shrink w ph j * b j) ^ 2 ≤ ∑ j, b j ^ 2 := fun b =>
+    sum_le_sum fun j _ => by rw [mul_pow]; exact mul_le_of_le_one_left (sq_nonneg _) (pow_le_one₀ (c0 j) (c1 j))
+  have s1 := Real.sqrt_le_sqrt (sum_shrink_sq_le hw (fun j => sum_nonneg fun _ _ => sq_nonneg _) hu1 hs g0 g1 hown)
+  have s2 := Real.sqrt_le_sqrt ((le1 _).trans (hr e))
+  have s3 := Real.sqrt_le_sqrt (le1 d)
+  have k1 := sqrt_sum_sub_le (fun j => shrink w ph j * (a j + rest u e j + d j) - shrink w ph j * rest u e j) fun j => shrink w ph j * d j
+  have k2 := sqrt_sum_sub_le (fun j => shrink w ph j * (a j + rest u e j + d j)) fun j => shrink w ph j * rest u e j
+  have e1 : ∀ j, shrink w ph j * (a j + rest u e j + d j) - shrink w ph j * rest u e j - shrink w ph j * d j = shrink w ph j * a j := fun j => by ring
+  simp only [e1] at k1
+  linarith
 
 /-! ### On average -/
 
@@ -269,22 +283,22 @@ lemma integral_noiseAll_le {v : J → ℝ} {vm δ : ℝ} (hi : iIndepFun e P) (h
     · exact (div_le_iff₀ h).2 (Fv n)
   nlinarith [mul_le_mul_of_nonneg_left (sum_weights_le d0 d1 N) hm, mul_le_mul_of_nonneg_left k (sq_nonneg (1 + δ))]
 
-/-- **The price of choosing `k` by the score, for every claims law**, own-noise units. Independent cohorts; `e j` has mean zero and variance `v j ≤ vm`; `t j ≥ 0` is cohort `j`'s own unbiased estimate of `v j`,
-in any dependence on `e j`, with `E(e² − t)² ≤ κv²`: with separate years `κ ≤ 4` for every law with a variance (`years_sq`), so no kurtosis enters. Volumes between `w₁` and `w₁/(1 − δ)`; any levels `a`.
-The score uses `s ≥ 0`, equal to `t` or near it (`F` pays for the difference). The choice need only do no worse in the score than the fixed `p` compared with and than own experience (`1`). -/
-theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) {w : J → ℝ} (h1 : 0 < w₁) (hlo : ∀ j, w₁ ≤ w j)
+/-- **One path bound for every table.** Independent cohorts; `e j` has mean zero and variance `v j ≤ vm`; `t j ≥ 0` has mean `v j` and `E(e² − t)² ≤ κv²`: with separate years `κ ≤ 4` for every law with a
+variance (`years_sq`), so no kurtosis enters. Volumes between `w₁` and `w₁/(1 − δ)`; any levels `a`. The table seen is `a + rest u e + d`, own experience's error `e + g`, the noise numbers used `s`: `d`, `g`, `s`
+may depend on everything. The choice need only do no worse in the score than the fixed `p`. `Y` bounds what it takes off the levels; `F` pays for `d`, `g` and `s − t`. -/
+theorem integral_loss_path_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) {w : J → ℝ} (h1 : 0 < w₁) (hlo : ∀ j, w₁ ≤ w j)
     (hhi : ∀ j, (1 - δ) * w j ≤ w₁) (d0 : 0 ≤ δ) (d1 : δ < 1) (a : J → ℝ) (hv : ∀ j, 0 ≤ v j) (hvm : ∀ j, v j ≤ vm) (hm : 0 ≤ vm) (hκ : 0 ≤ κ) {t : J → Ω → ℝ}
     (hi : iIndepFun (fun j ω => (e j ω, t j ω)) P) (h2 : ∀ j, MemLp (e j) 2 P) (m0 : ∀ j, ∫ ω, e j ω ∂P = 0) (m2 : ∀ j, ∫ ω, e j ω ^ 2 ∂P = v j)
     (hq : ∀ j, MemLp (fun ω => e j ω ^ 2 - t j ω) 2 P) (t0 : ∀ j ω, 0 ≤ t j ω) (tm : ∀ j, ∫ ω, t j ω ∂P = v j) (m4 : ∀ j, ∫ ω, (e j ω ^ 2 - t j ω) ^ 2 ∂P ≤ κ * v j ^ 2)
-    {s : J → Ω → ℝ} (s0 : ∀ j ω, 0 ≤ s j ω) (st : ∀ ω, ∑ j, s j ω ≤ ∑ j, t j ω) {ph : Ω → ℝ} (hph : ∀ ω, 0 ≤ ph ω ∧ ph ω ≤ 1) {p : ℝ}
-    (hbest : ∀ ω, score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) (ph ω)
-      ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) p)
-    (hown : ∀ ω, score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) (ph ω)
-      ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) 1)
-    {F : Ω → ℝ} (iF : Integrable F P) (hF : ∀ ω, 2 * ∑ j, (shrink w (ph ω) j - shrink w p j) * (1 - ∑ k, u k j ^ 2) * (s j ω - t j ω) ≤ F ω) :
-    ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) (ph ω) ∂P
-      ≤ ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p ∂P
-        + (2 * (1 + √2) * √(spreadCost δ) + 4 * √κ) * √(vm * ∑ j, v j) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P := by
+    {s d g : J → Ω → ℝ} (d2 : ∀ j, MemLp (d j) 2 P) (g2 : ∀ j, MemLp (g j) 2 P) {ph : Ω → ℝ} (hph : ∀ ω, 0 ≤ ph ω ∧ ph ω ≤ 1) {p : ℝ}
+    (hbest : ∀ ω, score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j + d j ω) (fun j => s j ω) (ph ω)
+      ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j + d j ω) (fun j => s j ω) p)
+    {Y : Ω → ℝ} {B : ℝ} (Y2 : MemLp Y 2 P) (EY : ∫ ω, Y ω ^ 2 ∂P ≤ B) (hY : ∀ ω, √(∑ j, (shrink w (ph ω) j * a j) ^ 2) ≤ Y ω)
+    {F : Ω → ℝ} (iF : Integrable F P) (hF : ∀ ω, 2 * ∑ j, (shrink w (ph ω) j - shrink w p j) * ((1 - ∑ k, u k j ^ 2) * (s j ω - t j ω) - e j ω * d j ω
+      - g j ω * (a j + rest u (fun i => e i ω) j + d j ω)) ≤ F ω) :
+    ∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) (ph ω) ∂P
+      ≤ ∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) p ∂P
+        + 2 * √B * √(vm * spreadCost δ) + 4 * √κ * √(vm * ∑ j, v j) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P := by
   set V := ∑ j, v j with hV
   have V0 : 0 ≤ V := sum_nonneg fun j _ => hv j
   have hw : ∀ j, 0 < w j := fun j => h1.trans_le (hlo j)
@@ -344,35 +358,11 @@ theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, �
     have : ∀ j, ∫ ω, shrink w p j * (e j ω * (a j + rest u (fun i => e i ω) j) - t j ω * (1 - ∑ k, u k j ^ 2)) ∂P = 0 := fun j => by
       rw [integral_const_mul, integral_sub (i2 j) ((it j).mul_const _), k1, integral_mul_const, tm]; simp
     simp [this]
-  have lo : Integrable (fun ω => loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p) P :=
-    integrable_finsetSum _ fun j _ => MemLp.integrable_sq ((h2 j).sub (MemLp.const_mul (hR j) _))
-  -- the size of the adjustments
-  set S : Ω → ℝ := fun ω => ∑ j, t j ω with hS
-  set X : Ω → ℝ := fun ω => ∑ j, e j ω ^ 2 with hX
-  have S0 : ∀ ω, 0 ≤ S ω := fun ω => sum_nonneg fun j _ => t0 j ω
-  have X0 : ∀ ω, 0 ≤ X ω := fun ω => sum_nonneg fun j _ => sq_nonneg _
-  have iS : Integrable S P := integrable_finsetSum _ fun j _ => it j
-  have iX : Integrable X P := integrable_finsetSum _ fun j _ => (h2 j).integrable_sq
-  have ES : ∫ ω, S ω ∂P = V := by simp only [hS]; rw [integral_finsetSum _ fun j _ => it j]; simp only [tm, hV]
-  have EX : ∫ ω, X ω ∂P = V := by simp only [hX]; rw [integral_finsetSum _ fun j _ => (h2 j).integrable_sq]; simp only [m2, hV]
-  have r2 : 1 ≤ √2 := Real.one_le_sqrt.2 (by norm_num)
-  have r2' : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
-  set Y : Ω → ℝ := fun ω => √(2 * S ω) + √(X ω) with hY
+  have lo : Integrable (fun ω => loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) p) P :=
+    integrable_finsetSum _ fun j _ => MemLp.integrable_sq (((h2 j).add (g2 j)).sub (MemLp.const_mul ((hR j).add (d2 j)) _))
   have sqL : ∀ {f : Ω → ℝ}, (∀ ω, 0 ≤ f ω) → Integrable f P → MemLp (fun ω => √(f ω)) 2 P := fun {f} f0 hf => by
     refine (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable hf.aestronglyMeasurable)).2 (hf.congr (.of_forall fun ω => ?_))
     simp only [Real.sq_sqrt (f0 ω)]
-  have Y2 : MemLp Y 2 P := (sqL (fun ω => mul_nonneg zero_le_two (S0 ω)) (iS.const_mul 2)).add (sqL X0 iX)
-  have EY : ∫ ω, Y ω ^ 2 ∂P ≤ (1 + √2) ^ 2 * V := by
-    calc ∫ ω, Y ω ^ 2 ∂P ≤ ∫ ω, (1 + √2) * (√2 * S ω) + (1 + √2) * X ω ∂P := by
-          refine integral_mono Y2.integrable_sq (((iS.const_mul _).const_mul _).add (iX.const_mul _)) fun ω => ?_
-          simp only [hY, Real.sqrt_mul zero_le_two]
-          have b1 := Real.mul_self_sqrt (S0 ω)
-          have b2 := Real.mul_self_sqrt (X0 ω)
-          set x := √(S ω); set z := √(X ω)
-          rw [← b1, ← b2]
-          have : 0 ≤ √2 * (x - z) ^ 2 := by positivity
-          nlinarith
-      _ = _ := by rw [integral_add ((iS.const_mul _).const_mul _) (iX.const_mul _), integral_const_mul, integral_const_mul, integral_const_mul, ES, EX]; ring
   -- the volumes, one minus smallest over own
   set y : J → ℝ := fun j => 1 - w₁ / w j with hy
   have y0 : ∀ j, 0 ≤ y j := fun j => sub_nonneg.2 ((div_le_one (hw j)).2 (hlo j))
@@ -400,9 +390,9 @@ theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, �
     rw [show 4 * (κ * (vm * V)) = 2 ^ 2 * (κ * (vm * V)) by ring, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num), Real.sqrt_mul hκ]; ring
   have sc0 : 0 ≤ spreadCost δ := mul_nonneg (by linarith) (Real.log_nonneg ((one_le_div (by linarith)).2 (by linarith)))
   -- for every cut-off `N`
-  have each : ∀ N : ℕ, ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) (ph ω) ∂P
-      ≤ ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p ∂P
-        + (2 * (1 + √2) * √(spreadCost δ) + 4 * √κ) * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + δ ^ N * (2 * ∫ ω, A ω ∂P) := fun N => by
+  have each : ∀ N : ℕ, ∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) (ph ω) ∂P
+      ≤ ∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) p ∂P
+        + 2 * √B * √(vm * spreadCost δ) + 4 * √κ * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + δ ^ N * (2 * ∫ ω, A ω ∂P) := fun N => by
     obtain ⟨iN, EN⟩ := integral_noiseAll_le hie h2 m0 m2 hvm hm d0 d1 y a N
     have n0 : ∀ ω, 0 ≤ noiseAll δ y a (fun j => e j ω) N := fun ω =>
       sum_nonneg fun n _ => mul_nonneg (by positivity) (div_nonneg (sq_nonneg _) (sum_nonneg fun j _ => sq_nonneg _))
@@ -418,10 +408,11 @@ theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, �
     have il4 := integrable_add₂ il3 ig1
     have il5 := integrable_add₂ il4 ig2
     have main := integral_mono_of_nonneg (μ := P) (.of_forall fun ω => (sum_nonneg fun _ _ => sq_nonneg _ :
-        (0 : ℝ) ≤ loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) (ph ω)))
+        (0 : ℝ) ≤ loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) (ph ω)))
       (integrable_add₂ il5 iF) (.of_forall fun ω => by
-        obtain ⟨b1, b2⟩ := loss_le_cross (lev_le_one hu) (fun b => by rw [sum_sq_rest hu]; linarith [sum_nonneg fun k (_ : k ∈ univ) => sq_nonneg (∑ i, u k i * b i)]) hw a (fun j => e j ω)
-          (fun j => s0 j ω) (fun j => t0 j ω) (st ω) (Mb ω) (Mp := fun k => Mp k ω) (Mn := fun k => Mn k ω) (fun k => Mpb k ω) (fun k => Mnb k ω) (hph ω).1 (hph ω).2 (hbest ω) (hown ω) (hF ω)
+        have b1 := loss_le_cross hw a (fun j => e j ω) (fun j => d j ω) (fun j => g j ω) (s := fun j => s j ω)
+          (fun j => t0 j ω) (Mb ω) (Mp := fun k => Mp k ω) (Mn := fun k => Mn k ω) (fun k => Mpb k ω) (fun k => Mnb k ω) (hph ω).1 (hph ω).2 (hbest ω) (hF ω)
+        have b2 := hY ω
         obtain ⟨g0, g1, gc⟩ := shrink_eq hw h1 (hph ω).1 (hph ω).2
         have b3 := cross_le d1 y0 yd d0 a (fun j => e j ω) g0 g1 gc N
         have b4 := mul_le_mul_of_nonneg_right b2 (mul_nonneg (by linarith : 0 ≤ 1 + δ) (Real.sqrt_nonneg (noiseAll δ y a (fun j => e j ω) N)))
@@ -432,16 +423,75 @@ theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, �
     refine main.trans ?_
     rw [integral_add il5 iF, integral_add il4 ig2, integral_add il3 ig1, integral_add il2 (iA.const_mul _), integral_add il1 iYZ, integral_add lo fl.1, fl.2, integral_const_mul 2, integral_const_mul,
       integral_const_mul 2, integral_finsetSum _ fun k _ => ig2k k]
-    have c2 : √((1 + √2) ^ 2 * V) * √(vm * spreadCost δ) = (1 + √2) * √(spreadCost δ) * √(vm * V) := by
-      rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), Real.sqrt_mul hm, Real.sqrt_mul hm]; ring
-    rw [c2] at c1
     linarith
-  have lim : Filter.Tendsto (fun N : ℕ => ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p ∂P
-        + (2 * (1 + √2) * √(spreadCost δ) + 4 * √κ) * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + δ ^ N * (2 * ∫ ω, A ω ∂P)) Filter.atTop
-      (nhds (∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p ∂P
-        + (2 * (1 + √2) * √(spreadCost δ) + 4 * √κ) * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + 0 * (2 * ∫ ω, A ω ∂P))) :=
+  have lim : Filter.Tendsto (fun N : ℕ => ∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) p ∂P
+        + 2 * √B * √(vm * spreadCost δ) + 4 * √κ * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + δ ^ N * (2 * ∫ ω, A ω ∂P)) Filter.atTop
+      (nhds (∫ ω, loss w (fun j => e j ω + g j ω) (fun j => a j + rest u (fun i => e i ω) j + d j ω) p ∂P
+        + 2 * √B * √(vm * spreadCost δ) + 4 * √κ * √(vm * V) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P + 0 * (2 * ∫ ω, A ω ∂P))) :=
     ((tendsto_pow_atTop_nhds_zero_of_lt_one d0 d1).mul_const _).const_add _
   simpa using ge_of_tendsto' lim each
+
+/-- **The price of choosing `k` by the score, for every claims law**, own-noise units. Independent cohorts; `e j` has mean zero and variance `v j ≤ vm`; `t j ≥ 0` is cohort `j`'s own unbiased estimate of `v j`,
+in any dependence on `e j`, with `E(e² − t)² ≤ κv²`: with separate years `κ ≤ 4` for every law with a variance (`years_sq`), so no kurtosis enters. Volumes between `w₁` and `w₁/(1 − δ)`; any levels `a`.
+The score uses `s ≥ 0`, equal to `t` or near it (`F` pays for the difference). The choice need only do no worse in the score than the fixed `p` compared with and than own experience (`1`). -/
+theorem integral_loss_law_le {v : J → ℝ} {vm δ w₁ : ℝ} (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) {w : J → ℝ} (h1 : 0 < w₁) (hlo : ∀ j, w₁ ≤ w j)
+    (hhi : ∀ j, (1 - δ) * w j ≤ w₁) (d0 : 0 ≤ δ) (d1 : δ < 1) (a : J → ℝ) (hv : ∀ j, 0 ≤ v j) (hvm : ∀ j, v j ≤ vm) (hm : 0 ≤ vm) (hκ : 0 ≤ κ) {t : J → Ω → ℝ}
+    (hi : iIndepFun (fun j ω => (e j ω, t j ω)) P) (h2 : ∀ j, MemLp (e j) 2 P) (m0 : ∀ j, ∫ ω, e j ω ∂P = 0) (m2 : ∀ j, ∫ ω, e j ω ^ 2 ∂P = v j)
+    (hq : ∀ j, MemLp (fun ω => e j ω ^ 2 - t j ω) 2 P) (t0 : ∀ j ω, 0 ≤ t j ω) (tm : ∀ j, ∫ ω, t j ω ∂P = v j) (m4 : ∀ j, ∫ ω, (e j ω ^ 2 - t j ω) ^ 2 ∂P ≤ κ * v j ^ 2)
+    {s : J → Ω → ℝ} (s0 : ∀ j ω, 0 ≤ s j ω) (st : ∀ ω, ∑ j, s j ω ≤ ∑ j, t j ω) {ph : Ω → ℝ} (hph : ∀ ω, 0 ≤ ph ω ∧ ph ω ≤ 1) {p : ℝ}
+    (hbest : ∀ ω, score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) (ph ω)
+      ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) p)
+    (hown : ∀ ω, score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) (ph ω)
+      ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u (fun i => e i ω) j) (fun j => s j ω) 1)
+    {F : Ω → ℝ} (iF : Integrable F P) (hF : ∀ ω, 2 * ∑ j, (shrink w (ph ω) j - shrink w p j) * (1 - ∑ k, u k j ^ 2) * (s j ω - t j ω) ≤ F ω) :
+    ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) (ph ω) ∂P
+      ≤ ∫ ω, loss w (fun j => e j ω) (fun j => a j + rest u (fun i => e i ω) j) p ∂P
+        + (2 * (1 + √2) * √(spreadCost δ) + 4 * √κ) * √(vm * ∑ j, v j) + 6 * vm * Fintype.card q + ∫ ω, F ω ∂P := by
+  set V := ∑ j, v j with hV
+  have V0 : 0 ≤ V := sum_nonneg fun j _ => hv j
+  have hw : ∀ j, 0 < w j := fun j => h1.trans_le (hlo j)
+  have it : ∀ j, Integrable (t j) P := fun j => by
+    refine ((h2 j).integrable_sq.sub ((hq j).integrable one_le_two)).congr (.of_forall fun ω => ?_)
+    simp only [Pi.sub_apply]; ring
+  -- the size of the adjustments
+  set S : Ω → ℝ := fun ω => ∑ j, t j ω with hS
+  set X : Ω → ℝ := fun ω => ∑ j, e j ω ^ 2 with hX
+  have S0 : ∀ ω, 0 ≤ S ω := fun ω => sum_nonneg fun j _ => t0 j ω
+  have X0 : ∀ ω, 0 ≤ X ω := fun ω => sum_nonneg fun j _ => sq_nonneg _
+  have iS : Integrable S P := integrable_finsetSum _ fun j _ => it j
+  have iX : Integrable X P := integrable_finsetSum _ fun j _ => (h2 j).integrable_sq
+  have ES : ∫ ω, S ω ∂P = V := by simp only [hS]; rw [integral_finsetSum _ fun j _ => it j]; simp only [tm, hV]
+  have EX : ∫ ω, X ω ∂P = V := by simp only [hX]; rw [integral_finsetSum _ fun j _ => (h2 j).integrable_sq]; simp only [m2, hV]
+  have r2 : 1 ≤ √2 := Real.one_le_sqrt.2 (by norm_num)
+  have r2' : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
+  set Y : Ω → ℝ := fun ω => √(2 * S ω) + √(X ω) with hY
+  have sqL : ∀ {f : Ω → ℝ}, (∀ ω, 0 ≤ f ω) → Integrable f P → MemLp (fun ω => √(f ω)) 2 P := fun {f} f0 hf => by
+    refine (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable hf.aestronglyMeasurable)).2 (hf.congr (.of_forall fun ω => ?_))
+    simp only [Real.sq_sqrt (f0 ω)]
+  have Y2 : MemLp Y 2 P := (sqL (fun ω => mul_nonneg zero_le_two (S0 ω)) (iS.const_mul 2)).add (sqL X0 iX)
+  have EY : ∫ ω, Y ω ^ 2 ∂P ≤ (1 + √2) ^ 2 * V := by
+    calc ∫ ω, Y ω ^ 2 ∂P ≤ ∫ ω, (1 + √2) * (√2 * S ω) + (1 + √2) * X ω ∂P := by
+          refine integral_mono Y2.integrable_sq (((iS.const_mul _).const_mul _).add (iX.const_mul _)) fun ω => ?_
+          simp only [hY, Real.sqrt_mul zero_le_two]
+          have b1 := Real.mul_self_sqrt (S0 ω)
+          have b2 := Real.mul_self_sqrt (X0 ω)
+          set x := √(S ω); set z := √(X ω)
+          rw [← b1, ← b2]
+          have : 0 ≤ √2 * (x - z) ^ 2 := by positivity
+          nlinarith
+      _ = _ := by rw [integral_add ((iS.const_mul _).const_mul _) (iX.const_mul _), integral_const_mul, integral_const_mul, integral_const_mul, ES, EX]; ring
+  have key := integral_loss_path_le (u := u) (e := e) (s := s) (d := fun _ _ => 0) (g := fun _ _ => 0) (ph := ph) (p := p) hu h1 hlo hhi d0 d1 a hv hvm hm hκ hi h2 m0 m2 hq t0 tm m4
+    (fun _ => memLp_const 0) (fun _ => memLp_const 0) hph (by simpa only [add_zero] using hbest) Y2 EY (fun ω => by
+      have k := sqrt_shrink_level_le (lev_le_one hu) (fun b => by rw [sum_sq_rest hu]; linarith [sum_nonneg fun k (_ : k ∈ univ) => sq_nonneg (∑ i, u k i * b i)]) hw a (fun j => e j ω)
+        (fun _ => 0) (fun j => s0 j ω) (hph ω).1 (hph ω).2 (by simpa only [add_zero] using hown ω)
+      simp only [zero_pow two_ne_zero, sum_const_zero, Real.sqrt_zero, add_zero] at k
+      exact k.trans (add_le_add_left (Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left (st ω) zero_le_two)) _)) iF
+    fun ω => by simpa only [mul_zero, zero_mul, sub_zero, mul_assoc] using hF ω
+  simp only [add_zero] at key
+  have c2 : √((1 + √2) ^ 2 * V) * √(vm * spreadCost δ) = (1 + √2) * √(spreadCost δ) * √(vm * V) := by
+    rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), Real.sqrt_mul hm, Real.sqrt_mul hm]; ring
+  rw [mul_assoc 2 √((1 + √2) ^ 2 * V), c2] at key
+  linarith
 
 /-! ### Equal volumes -/
 

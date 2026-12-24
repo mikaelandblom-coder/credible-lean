@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-654 papers: 160 full text, 367 abstract only, 94 not read, 33 not stated; 144 in references.tex.
+660 papers: 160 full text, 375 abstract only, 93 not read, 32 not stated; 144 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -86,6 +86,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Brindley & Bradley | 1985 | Some new results on Grubbs' estimators | §10dk | abstract only | no |
 | Brown & Cohen | 1974 | Point and confidence estimation of a common mean and recovery of interblock information | §10cv | full text | yes |
 | Brown | 1976 | Asymptotic behavior of MINQUE-type estimators of variance components | §10h | abstract only | no |
+| Brown, Mukherjee & Weinstein | 2018 | Empirical Bayes estimates for a two-way cross-classified model | §10dl | abstract only | no |
 | Brydon & Verrall | 2009 | Calendar year effects, claims inflation and the chain-ladder technique | §10be, §10bn | full text | no |
 | Buchwalder, Bühlmann, Merz & Wüthrich | 2006 | The mean square error of prediction in the chain ladder reserving method (Mack and Murphy revisited) | §10bk | full text | yes |
 | Burson and Kessler | 2026 | Robust estimation of prior parameters in normal-normal empirical Bayes | §10cz | full text | no |
@@ -153,13 +154,15 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | De Vylder | 1981 | Practical credibility theory with emphasis on optimal parameter estimation | §7b | not read | no |
 | De Vylder | 1982 | Estimation of IBNR claims by credibility theory | §10bb | not read | no |
 | Degenne et al. | 2025 | Markov kernels in Mathlib's probability library | §10bf | abstract only | no |
-| Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn | not read | no |
+| Delong & Szatkowski | 2025 | One-year and ultimate correlations in dependent claims run-off triangles | §10bn, §10dl | abstract only | no |
 | Denuit, Guillén & Purcaru | 2004 | Linear credibility models based on time series for claim counts | §10ao | abstract only | no |
 | Denuit, Hainaut & Trufin | 2019 |  | §10cf | abstract only | no |
+| Denuit, Trufin & Verdebout | 2021 | Testing for more positive expectation dependence with application to model comparison | §10dl | abstract only | no |
 | DerSimonian & Laird | 1986 | Meta-analysis in clinical trials | §10ah | not read | no |
 | DerSimonian & Kacker | 2007 | Random-effects model for meta-analysis of clinical trials: an update | §10dc, §10dd | full text | no |
 | Devroye, Lerasle, Lugosi & Oliveira | 2016 | Sub-Gaussian mean estimators | §10dj | abstract only | no |
 | Dey & Berger | 1983 | On truncation of shrinkage estimators in simultaneous estimation of normal means | §10di | abstract only | no |
+| Dey, Martin & Williams | 2024 | Multiple testing in generalized universal inference | §10dl | abstract only | no |
 | Dharamshi, Neufeld, Motwani, Gao, Witten & Bien | 2025 | Generalized data thinning using sufficient statistics | §10cc | abstract only | no |
 | Diaconis & Ylvisaker | 1979 | , Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate prior on the natural parameter is characterized by `E[E(X\|θ) \| X] = aX + b`. | §10ap, §10aq, §10bi | abstract only | yes |
 | Diao, Smith & Datta | 2014 | Accurate Confidence Interval Estimation of Small Area Parameters Under the Fay–Herriot Model | §10bt | abstract only | no |
@@ -199,6 +202,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fay & Herriot | 1979 |  | §10dc | full text | no |
 | Fay | 1987 | Application of multivariate regression to small domain estimation | §10bi | full text | yes |
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2 | abstract only | yes |
+| Fissler, Lorentzen & Mayer | 2022 | Model comparison and calibration assessment | §10dl | abstract only | no |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
 | Fourdrinier & Wells | 2012 | On improved loss estimation for shrinkage estimators | §10dj | abstract only | no |
@@ -278,6 +282,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Henderson | 1975 | Best linear unbiased estimation and prediction under a selection model | §3 | abstract only | yes |
 | Henderson et al. | 2020 | Improved small area estimation via compromise regression weights | §10ao | full text | no |
 | Hennig | 2010 | Methods for merging Gaussian mixture components | §10bq | abstract only | no |
+| Henzi & Ziegel | 2021 | Valid sequential inference on probability forecast performance | §10dl | abstract only | no |
 | Heranval, Lopez & Thomas | 2024 | Bayesian credibility model with heavy tail random variables: calibration of the prior and application to natural disasters and cyber insurance | §10bu | abstract only | no |
 | Herrendörfer, Tuchscherer & Dietl | 1999 | Die Robustheit von BLUP und EBLUP | §10cj | abstract only | no |
 | Hesselager & Witting | 1988 | A credibility model with random fluctuations in delay probabilities for the prediction of IBNR claims | §10ch | not read | no |
@@ -308,7 +313,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jiang & Zhang | 2009 | General maximum likelihood empirical Bayes estimation of normal means | §10bq | abstract only | no |
 | Jiang, Nguyen & Rao | 2011 | Best predictive small area estimation | §10o, §10p, §10cv | full text | yes |
 | Jiang, Nguyen & Rao | 2015 | Observed best prediction via nested-error regression with potentially misspecified mean and variance | §10o | abstract only | yes |
-| Jing, Li & Pan | 2016 | On SURE-Type Double Shrinkage Estimation | §10dg | abstract only | no |
+| Jing, Li, Pan & Zhou | 2016 | On SURE-Type Double Shrinkage Estimation | §10dg, §10dl | abstract only | no |
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
@@ -344,6 +349,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Koenker & Mizera | 2014 | Convex Optimization, Shape Constraints, Compound Decisions, and Empirical Bayes Rules | §10bq | abstract only | no |
 | Korn | 2020 |  | §10cm | abstract only | no |
 | Kou & Yang | 2015 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10cf, §10de | abstract only | no |
+| Kou & Yang | 2017 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10dl | abstract only | no |
 | Kourtis, Dotsis & Markellos | 2011 | Parameter uncertainty in portfolio selection: shrinking the inverse covariance matrix | §10br | abstract only | no |
 | Kremer | 1982 | IBNR-claims and the two-way model of ANOVA | §10c | not stated | no |
 | Kremer | 1983 | A remark on parameter-estimation of autoregressive credibility-models | §10h | not read | no |
@@ -639,7 +645,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |
-| Xie, Kou & Brown | 2012 | SURE estimates for a heteroscedastic hierarchical model | §5, §10de | not stated | no |
+| Xie, Kou & Brown | 2012 | SURE estimates for a heteroscedastic hierarchical model | §5, §10de, §10dl | abstract only | no |
 | Xie & Gan | 2023 | Estimating Territory Risk Relativity Using Generalized Linear Mixed Models and Fuzzy C-Means Clustering | §10bp | abstract only | no |
 | Xie, Gan & Lawniczak | 2024 | Gaussian Mixture Regression Model with Sparsity for Clustering of Territory Risk in Auto Insurance | §10bp | abstract only | no |
 | Xie | 2026 | Nonparametric empirical Bayes confidence intervals | §10bt | abstract only | no |

@@ -259,6 +259,14 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
    shock, one shock for the whole history). (a) Is there one rule and one bound on the price of choosing `k` that holds with all of these at once: volumes that change
    differently between cohorts, a new multiplying shock every year, own variances, any claims law with a variance? (b) If not: which combination breaks it, by how much, and
    what is the largest family where it holds? (c) Can the data show on which side of the border a portfolio is?
+   **Answer** (Finding 184, 2026-12-25). (a) Yes: index with a fixed basket, noise numbers from separate years, `k` by the score, total kept; one bound of order `√J` for all of them at once, given the year factors.
+   It caps a loss and speaks only from about 7000 to 10,000 cohorts; the rule itself was better than raw own means at every size computed. (b) What breaks it: no index (order `J`), a shock that hits cohorts
+   differently, a year with no cohorts in common, a cohort or a claim as large as the basket. (c) The data show the volumes, the shares of the basket and the common cohorts; not whether the factor is the same for all.
+   *Left.* A sharper constant (what is seen is far below the bound in all 117 extreme cases tried). The factor `T` in `E` (by hand it should not be there: independent years, bias of one over the index is second
+   order). Against the best fixed `k` with the index together written out. Factors that differ between groups of cohorts. Choosing `Γ` from the data. An index from marginal totals (cohort
+   and year effects fitted together) was the safest of all in a hunter's runs, also with a small basket: no proof.
+   *Tried and stopped.* The average level of 178's proof for tables with uncentred errors: false, `−2d̄·Σwĉa` is of order `J` at unequal volumes (hunter); the constant that keeps the total removes it. The index
+   without the cohort itself as the only rule: right for every law with a variance, but worse than no index at 20 to 50 cohorts.
 2. **A gain shown in ordinary portfolios.** Finding 179 says yes from about 1000 cohorts at equal volumes and 10,000 at volumes 1 to 5; by 180 it is open for known noise
    variance between about 50 and 190. Can independence between cohorts and years, separate years, unequal volumes used better, or a mild and checkable assumption on the
    claims (large claims capped, say) bring a valid test down to a few hundred cohorts? The test, or the floor. Does it survive the year effect of 1?

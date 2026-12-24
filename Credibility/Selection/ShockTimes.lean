@@ -1,5 +1,6 @@
 import Credibility.Selection.GainChosen
 import Credibility.Selection.ShockPrice
+import Credibility.Selection.TablePrice
 /-!
 # A year shock that multiplies the claims, and rates that keep the total (Finding 181)
 
@@ -18,12 +19,6 @@ namespace Credibility.KPrice
 open Credibility.GainShown
 
 variable {J : Type*} [Fintype J] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
-
-/-- The rates `r` with one constant added, so that they pay for the same total as own experience `y`. -/
-noncomputable def balanced (w y r : J → ℝ) (j : J) : ℝ := r j + (∑ i, w i * (y i - r i)) / ∑ i, w i
-
-lemma sum_balanced {w : J → ℝ} (hW : ∑ j, w j ≠ 0) (y r : J → ℝ) : ∑ j, w j * balanced w y r j = ∑ j, w j * y j := by
-  simp only [balanced, mul_add, sum_add_distrib, ← sum_mul, mul_sub, sum_sub_distrib]; field_simp; ring
 
 /-- **In every data set.** `z` the shock: against the levels `μ`, the balanced rates `r` differ from own experience by what `r` and own experience differ by against the shocked levels `(1 + z)μ`, a term in the one
 number `Σwε`, and `z` times the adjustments' product with the levels' differences. The levels' average does not enter. -/
@@ -46,30 +41,6 @@ lemma balanced_loss_eq {w : J → ℝ} (hW : ∑ j, w j ≠ 0) (μ ε r : J → 
   simp only [e1, sum_add_distrib, sum_sub_distrib, ← mul_sum]
   rw [e2, hm, hDW, ← hWd]; ring
 
-lemma balanced_loss_le {w : J → ℝ} (hW : 0 < ∑ j, w j) (μ ε r : J → ℝ) (z : ℝ) :
-    ∑ j, w j * (balanced w (fun j => (1 + z) * μ j + ε j) r j - μ j) ^ 2 ≤ ∑ j, w j * ((1 + z) * μ j + ε j - μ j) ^ 2
-      + (∑ j, w j * (r j - (1 + z) * μ j) ^ 2 - ∑ j, w j * ε j ^ 2) - 2 * z * ∑ j, w j * ((μ j - wAvg w μ) * ((1 + z) * μ j + ε j - r j)) + (∑ j, w j * ε j) ^ 2 / ∑ i, w i := by
-  rw [balanced_loss_eq hW.ne']
-  set D := (∑ j, w j * ((1 + z) * μ j + ε j - r j)) / ∑ i, w i
-  set E := ∑ j, w j * ε j
-  have : 2 * D * E - (∑ i, w i) * D ^ 2 ≤ E ^ 2 / ∑ i, w i := by
-    rw [le_div_iff₀ hW]; nlinarith [sq_nonneg (E - (∑ i, w i) * D)]
-  linarith
-
-/-- What a rule that scores no worse than own experience can take off: twice the noise estimates. -/
-lemma adjust_le {w : J → ℝ} (hw : ∀ j, 0 < w j) {y s : J → ℝ} (s0 : ∀ j, 0 ≤ s j) {p : ℝ} (p0 : 0 ≤ p) (p1 : p ≤ 1) (h : ownScore w y s p ≤ ownScore w y s 1) :
-    ∑ j, w j * (y j - rateP w y (wAvg w y) p j) ^ 2 ≤ 2 * ∑ j, s j := by
-  have h1 : ∀ j, shrink w 1 j = 0 := fun j => by simp [shrink]
-  have hr : ∀ j, rateP w y (wAvg w y) 1 j = y j := fun j => by rw [rateP, h1]; ring
-  simp only [ownScore, hr, h1, sub_self, zero_mul, sum_const_zero, mul_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at h
-  have e : ∑ j, w j * (y j - rateP w y (wAvg w y) p j) ^ 2 = ∑ j, w j * (rateP w y (wAvg w y) p j - y j) ^ 2 := sum_congr rfl fun j _ => by ring
-  have k : ∑ j, shrink w p j * (s j * (1 - w j / ∑ i, w i)) ≤ ∑ j, s j := by
-    refine sum_le_sum fun j _ => ?_
-    have H0 : 0 ≤ w j / ∑ i, w i := div_nonneg (hw j).le (sum_nonneg fun i _ => (hw i).le)
-    have H1 : w j / ∑ i, w i ≤ 1 := (div_le_one (sum_pos (fun i _ => hw i) ⟨j, mem_univ j⟩)).2 (single_le_sum (fun i _ => (hw i).le) (mem_univ j))
-    refine (mul_le_of_le_one_left (mul_nonneg (s0 j) (by linarith)) (shrink_le_one hw p0 p1 j)).trans (mul_le_of_le_one_right (s0 j) (by linarith))
-  rw [e]; linarith
-
 /-- **Choose `k` by the score, then balance the total: safe under a shock that multiplies the claims.** Given the shock `z`; `t` own noise estimates as in `integral_ownScore_law_le`, `s` the ones used. The rule
 only has to score no worse than own experience. Loss against `μ`, the levels without the shock. -/
 theorem balanced_price_le [DecidableEq J] [Nonempty J] {κ : ℝ} {w μ v : J → ℝ} {vm δ w₁ : ℝ} (h1 : 0 < w₁) (hlo : ∀ j, w₁ ≤ w j) (hhi : ∀ j, (1 - δ) * w j ≤ w₁) (d0 : 0 ≤ δ) (d1 : δ < 1)
@@ -86,78 +57,21 @@ theorem balanced_price_le [DecidableEq J] [Nonempty J] {κ : ℝ} {w μ v : J �
   have W0 : 0 < ∑ j, w j := sum_pos (fun j _ => hw j) univ_nonempty
   set A := ∑ j, w j * (μ j - wAvg w μ) ^ 2 with hA
   set V := ∑ j, v j with hV
-  have A0 : 0 ≤ A := sum_nonneg fun j _ => mul_nonneg (hw j).le (sq_nonneg _)
-  have V0 : 0 ≤ V := sum_nonneg fun j _ => hv j
-  have h11 : ∀ j, shrink w 1 j = 0 := fun j => by simp [shrink]
-  set r : Ω → J → ℝ := fun ω => rateP w (fun j => (1 + z) * μ j + ε j ω) (wAvg w fun j => (1 + z) * μ j + ε j ω) (ph ω) with hr
-  have hy : ∀ j, MemLp (fun ω => (1 + z) * μ j + ε j ω) 2 P := fun j => (memLp_const _).add (h2 j)
-  have hmm : MemLp (fun ω => wAvg w fun j => (1 + z) * μ j + ε j ω) 2 P := by
-    simpa only [wAvg, div_eq_mul_inv, mul_comm _ (_ : ℝ)⁻¹] using (memLp_finsetSum univ fun j _ => (hy j).const_mul (w j)).const_mul (∑ j, w j)⁻¹
-  have rm : ∀ j, MemLp (fun ω => r ω j) 2 P := fun j => by
-    have mc : Measurable fun ω => shrink w (ph ω) j := by unfold shrink; fun_prop
-    refine (hy j).sub (((hy j).sub hmm).mono (mc.aestronglyMeasurable.mul ((hy j).sub hmm).aestronglyMeasurable) (.of_forall fun ω => ?_))
-    simp only [norm_mul, Real.norm_eq_abs, Pi.sub_apply]
-    refine mul_le_of_le_one_left (abs_nonneg _) ?_
-    rw [abs_of_nonneg (shrink_nonneg hw (hph ω).1 (hph ω).2 j)]; exact shrink_le_one hw (hph ω).1 (hph ω).2 j
   have it : ∀ j, Integrable (t j) P := fun j => by
     refine (((h2 j).integrable_sq.const_mul (w j)).sub ((hq j).integrable one_le_two)).congr (.of_forall fun ω => ?_)
     simp only [Pi.sub_apply]; ring
-  have iT : Integrable (fun ω => 2 * ∑ j, t j ω) P := (integrable_finsetSum _ fun j _ => it j).const_mul 2
-  have T0 : ∀ ω, 0 ≤ 2 * ∑ j, t j ω := fun ω => mul_nonneg zero_le_two (sum_nonneg fun j _ => t0 j ω)
-  have ET : ∫ ω, 2 * ∑ j, t j ω ∂P = 2 * V := by rw [integral_const_mul, integral_finsetSum _ fun j _ => it j]; simp only [tm, hV]
-  set Q : Ω → ℝ := fun ω => √(2 * ∑ j, t j ω) with hQ
-  have Q2 : MemLp Q 2 P := by
-    refine (memLp_two_iff_integrable_sq (Real.continuous_sqrt.comp_aestronglyMeasurable iT.aestronglyMeasurable)).2 (iT.congr (.of_forall fun ω => ?_))
-    simp only [Real.sq_sqrt (T0 ω)]
-  have EQ : ∫ ω, Q ω ∂P ≤ √(2 * V) := integral_le_sqrt Q2 (le_of_eq (by simp only [hQ, Real.sq_sqrt (T0 _), ET]))
-  -- the term in the shock
-  have shock : ∀ ω, -(2 * z * ∑ j, w j * ((μ j - wAvg w μ) * ((1 + z) * μ j + ε j ω - r ω j))) ≤ 2 * |z| * √A * Q ω := fun ω => by
-    have k1 := (adjust_le hw (fun j => s0 j ω) (hph ω).1 (hph ω).2 (hown ω)).trans (mul_le_mul_of_nonneg_left (st ω) zero_le_two)
-    have cs : |∑ j, w j * ((μ j - wAvg w μ) * ((1 + z) * μ j + ε j ω - r ω j))| ≤ √A * Q ω := by
-      rw [hQ, ← Real.sqrt_mul A0]
-      have h := sum_sq_le_sum_mul_sum_of_sq_le_mul univ (r := fun j => w j * ((μ j - wAvg w μ) * ((1 + z) * μ j + ε j ω - r ω j))) (f := fun j => w j * (μ j - wAvg w μ) ^ 2)
-        (g := fun j => w j * ((1 + z) * μ j + ε j ω - r ω j) ^ 2) (fun j _ => mul_nonneg (hw j).le (sq_nonneg _)) (fun j _ => mul_nonneg (hw j).le (sq_nonneg _)) fun j _ => le_of_eq (by ring)
-      exact Real.abs_le_sqrt (h.trans (mul_le_mul_of_nonneg_left k1 A0))
-    have k2 := neg_abs_le (z * ∑ j, w j * ((μ j - wAvg w μ) * ((1 + z) * μ j + ε j ω - r ω j)))
-    rw [abs_mul] at k2
-    have k3 := mul_le_mul_of_nonneg_left cs (abs_nonneg z)
-    linarith
-  -- the one number of the total
-  have hie : iIndepFun ε P := hi.comp (fun _ y => y.1) fun j => by fun_prop
-  have m22 : ∀ j, ∫ ω, ε j ω ^ 2 ∂P = v j / w j := m2
-  have E2 : MemLp (fun ω => ∑ i, w i * ε i ω) 2 P := memLp_finsetSum univ fun i _ => (h2 i).const_mul _
-  have Ev : ∫ ω, (∑ i, w i * ε i ω) ^ 2 ∂P = ∑ i, w i * v i := by
-    have k1 : ∀ ω, (∑ i, w i * ε i ω) ^ 2 = ∑ j, w j * ((∑ i, w i * ε i ω) * ε j ω) := fun ω => by
-      rw [sq, mul_sum]; exact sum_congr rfl fun j _ => by ring
-    simp only [k1]
-    rw [integral_finsetSum _ fun j _ => (integrable_mul₂ E2 (h2 j)).const_mul _]
-    simp only [integral_const_mul, integral_lin_mul_own hie h2 m0 m22]
-    exact sum_congr rfl fun j _ => by rw [mul_div_cancel₀ _ (hw j).ne']
-  have Eb : ∫ ω, (∑ i, w i * ε i ω) ^ 2 / ∑ i, w i ∂P ≤ vm := by
-    rw [integral_div, Ev, div_le_iff₀ W0, mul_sum]
-    exact sum_le_sum fun j _ => by rw [mul_comm]; exact mul_le_mul_of_nonneg_right (hvm j) (hw j).le
-  have base := integral_ownScore_law_le (μ := fun j => (1 + z) * μ j) (s := s) (ph := ph) (p := 1) h1 hlo hhi d0 d1 hv hvm hm hκ hi h2 m0 m2 hq t0 tm m4 s0 st hph hown hown iF
-    fun ω => by simpa only [h11, sub_zero] using hF ω
-  have own1 : ∀ ω j, rateP w (fun j => (1 + z) * μ j + ε j ω) (wAvg w fun j => (1 + z) * μ j + ε j ω) 1 j - (1 + z) * μ j = ε j ω := fun ω j => by rw [rateP, h11]; ring
-  simp only [own1] at base
-  have i1 : Integrable (fun ω => ∑ j, w j * ((1 + z) * μ j + ε j ω - μ j) ^ 2) P := integrable_finsetSum _ fun j _ => ((hy j).sub (memLp_const _)).integrable_sq.const_mul _
-  have i2 : Integrable (fun ω => ∑ j, w j * (r ω j - (1 + z) * μ j) ^ 2) P := integrable_finsetSum _ fun j _ => ((rm j).sub (memLp_const _)).integrable_sq.const_mul _
-  have i3 : Integrable (fun ω => ∑ j, w j * ε j ω ^ 2) P := integrable_finsetSum _ fun j _ => (h2 j).integrable_sq.const_mul _
-  have i4 : Integrable (fun ω => 2 * |z| * √A * Q ω) P := (Q2.integrable one_le_two).const_mul _
-  have i5 : Integrable (fun ω => (∑ i, w i * ε i ω) ^ 2 / ∑ i, w i) P := E2.integrable_sq.div_const _
-  have i12 := integrable_add₂ i1 (integrable_sub₂ i2 i3)
-  have i14 := integrable_add₂ i12 i4
-  refine (integral_mono_of_nonneg (.of_forall fun ω => sum_nonneg fun j _ => mul_nonneg (hw j).le (sq_nonneg _)) (integrable_add₂ i14 i5) (.of_forall fun ω => ?_)).trans ?_
-  · have := balanced_loss_le W0 μ (fun j => ε j ω) (r ω) z
-    have := shock ω
-    simp only
-    linarith
-  · rw [integral_add i14 i5, integral_add i12 i4, integral_add i1 (integrable_sub₂ i2 i3), integral_sub i2 i3, integral_const_mul]
-    have k := mul_le_mul_of_nonneg_left EQ (by positivity : 0 ≤ 2 * |z| * √A)
-    have e : 2 * |z| * √A * √(2 * V) = 2 * √2 * |z| * √(A * V) := by rw [Real.sqrt_mul zero_le_two, Real.sqrt_mul A0]; ring
-    rw [e] at k
-    simp only [hr] at base ⊢
-    linarith
+  have av : ∀ j, (1 + z) * μ j + 0 - μ j - wAvg w (fun j => (1 + z) * μ j + 0 - μ j) = z * (μ j - wAvg w μ) := fun j => by
+    have : wAvg w (fun j => (1 + z) * μ j + 0 - μ j) = z * wAvg w μ := by
+      simp only [wAvg, ← mul_div_assoc, mul_sum]; congr 1; exact sum_congr rfl fun j _ => by ring
+    rw [this]; ring
+  have key := balanced_table_price_le (m := fun j => (1 + z) * μ j) (η := fun _ _ => 0) (b := fun j _ => μ j) (s := s) (S := V) (H := 0) (G := z ^ 2 * A) (ph := ph) (N := F)
+    h1 hlo hhi d0 d1 hv hvm hm hκ hi h2 m0 m2 hq t0 tm m4 s0 (integrable_finsetSum _ fun j _ => it j) st (fun _ => memLp_const _) (fun _ => memLp_const _)
+    (by rw [integral_finsetSum _ fun j _ => it j]; simp only [tm, hV, le_refl]) (by simp)
+    (by simp only [av, integral_const, probReal_univ, one_smul, hA, mul_sum]; exact le_of_eq (sum_congr rfl fun j _ => by ring)) mp hph (by simpa only [add_zero] using hown) iF hF
+  simp only [add_zero, Real.sqrt_zero, mul_zero] at key
+  refine key.trans (le_of_eq ?_)
+  rw [lawCost, Real.sqrt_mul (sq_nonneg z), Real.sqrt_sq_eq_abs, Real.sqrt_mul zero_le_two, Real.sqrt_mul hm, Real.sqrt_mul hm, Real.sqrt_mul (sum_nonneg fun j _ => mul_nonneg (hw j).le (sq_nonneg _))]
+  ring
 
 /-- **Over the shock too**: `D z` the mean loss over own experience's given the shock `z`, at most `B + b|z|` as in `balanced_price_le`; `φ²` the shock's mean square. -/
 lemma mean_abs_shock_le {ν : Measure ℝ} [IsProbabilityMeasure ν] (h2 : MemLp (fun z : ℝ => z) 2 ν) {D : ℝ → ℝ} {B b : ℝ} (B0 : 0 ≤ B) (b0 : 0 ≤ b) (hD : ∀ z, D z ≤ B + b * |z|) :

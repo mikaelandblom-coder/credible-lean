@@ -602,7 +602,7 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:AnyLawCross, thm:OwnScorePrice, thm:KScorePrice}
+  \uses{thm:TablePrice, thm:OwnScorePrice}
   The score bounds the adjustments by the noise estimates, so the levels' product with the noise needs no more than one random number.
 \end{proof}
 
@@ -905,6 +905,32 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets these conditions, but the bound holds for the residual ones too (Theorem~\ref{thm:TwoWayPrice}). For equal correlation with unequal volumes the bound fails, and for shocks that multiply the levels it needs balanced rates and one more term (Theorem~\ref{thm:BalancedPrice}).
 \end{remark}
 
+\section{Tables with an error}
+
+\begin{theorem}[One bound for every table]\label{thm:TablePrice}
+  \lean{Credibility.KPrice.sum_shrink_sq_le,
+        Credibility.KPrice.sqrt_sum_sub_le,
+        Credibility.KPrice.sqrt_shrink_level_le,
+        Credibility.KPrice.integral_loss_path_le,
+        Credibility.KPrice.integral_add_sq_le,
+        Credibility.KPrice.memLp_sqrt_sum_sq,
+        Credibility.KPrice.integral_loss_table_le,
+        Credibility.KPrice.rest_add,
+        Credibility.KPrice.volCol_table,
+        Credibility.KPrice.score_table,
+        Credibility.KPrice.loss_table,
+        Credibility.KPrice.integral_table_price_le,
+        Credibility.KPrice.balanced_table_price_le}
+  \leanok
+  \uses{def:Balanced, def:OwnScore, lem:AnyLawCross}
+  Own means $m_j + \varepsilon_j + \eta_j$ with any error $\eta$ and any random target $b_j$. The price of choosing $k$ by the score is that of Theorem~\ref{thm:AnyLaw} plus terms in the mean squares of $\eta$ and of the gaps $m_j + \eta_j - b_j$; with the total kept only differences of the gaps between cohorts count.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:AnyLawCross, lem:KShrink, lem:Balanced}
+  The series of Lemma~\ref{lem:AnyLawCross} bounds the noise products for every $k$ at once; the rest is Cauchy--Schwarz and the triangle inequality.
+\end{proof}
+
 \section{A shock that multiplies the claims}
 
 \begin{definition}[Balanced rates]\label{def:Balanced}
@@ -916,15 +942,13 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 \begin{lemma}[Balanced rates against own experience]\label{lem:Balanced}
   \lean{Credibility.KPrice.sum_balanced,
         Credibility.KPrice.balanced_loss_eq,
-        Credibility.KPrice.balanced_loss_le,
-        Credibility.KPrice.adjust_le}
+        Credibility.KPrice.balanced_loss_shift_le}
   \leanok
   \uses{def:Balanced, def:OwnScore}
-  Own means $(1 + z)\mu_j + \varepsilon_j$. In every data set the balanced loss is own experience's plus what the rates differ by against the shocked levels, one cohort's noise at most, and $2z$ times the product of the adjustments with $\mu_j - \bar\mu$; the average level does not enter. A $k$ that scores no worse than own experience adjusts by at most $2\sum s_j$ in squares.
+  Own means $(1 + z)\mu_j + \varepsilon_j$. In every data set the balanced loss is own experience's plus what the rates differ by against the shocked levels, one cohort's noise at most, and $2z$ times the product of the adjustments with $\mu_j - \bar\mu$; the average level does not enter. The same for any gap to the target in place of $z\mu_j$.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:KShrink}
   Expand the squares; the constant takes out the volume-weighted mean.
 \end{proof}
 
@@ -937,8 +961,8 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:Balanced, thm:AnyLaw}
-  Theorem~\ref{thm:AnyLaw} at the shocked levels, then Cauchy--Schwarz for the last term.
+  \uses{thm:TablePrice}
+  Theorem~\ref{thm:TablePrice} with no table error and the gap $z\mu_j$.
 \end{proof}
 
 \begin{theorem}[The mean gain at fixed credibilities]\label{thm:BalancedGain}
@@ -1041,4 +1065,103 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   \uses{thm:NoOwnEstimate, thm:TwoWayPrice}
   A cap on a loss, never a gain: below own experience's noise from about $180$ cohorts at equal volumes, $350$ at volumes $1$ to $5$ (five years). The average must be the volume-weighted one. The plain spread between years contains the shock, and its price grows like $J$ (computed).
 % novelty: N57 2026-12-24
+\end{remark}
+
+\section{A realistic portfolio}
+
+\begin{definition}[Noise numbers from separate years]\label{def:CellScore}
+  \lean{Credibility.KPrice.cellNoise,
+        Credibility.KPrice.rowMean,
+        Credibility.KPrice.cellScore}
+  \leanok
+  Cohort with volume $w$, year shares $\pi_t$, claims per volume $x_t$: own mean $\sum\pi_tx_t$ and noise number $w\,|\sum_t\pi_tx_tu_t|^2$, with vectors $|u_t| \le 1$ and $\sum\pi_tu_t = 0$.
+\end{definition}
+
+\begin{lemma}[Noise numbers without a kurtosis]\label{lem:CellNoise}
+  \lean{Credibility.KPrice.offDiag_sq,
+        Credibility.KPrice.cellNoise_nonneg,
+        Credibility.KPrice.cellNoise_facts,
+        Credibility.KPrice.cellScore_nonneg,
+        Credibility.KPrice.cellScore_add,
+        Credibility.KPrice.sum_cellScore_le}
+  \leanok
+  \uses{def:CellScore}
+  Independent years with any variances. The noise number does not depend on the cohort's level, and up to a part the proof can spare, $w\varepsilon^2$ less the noise number has mean zero and second moment at most $4v^2$, $v$ the noise of the own mean.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Only products of two different years are left in $\sum_{s \ne t}(1 - u_s\cdot u_t)\,\pi_s\pi_t\xi_s\xi_t$.
+\end{proof}
+
+\begin{theorem}[When unit vectors exist]\label{thm:UnitVectors}
+  \lean{Credibility.KPrice.exists_triangle,
+        Credibility.KPrice.exists_unit_vectors,
+        Credibility.KPrice.no_unit_vectors}
+  \leanok
+  \uses{def:CellScore}
+  Shares $\pi_t \ge 0$ with sum one. There are vectors of length one with $\sum\pi_tu_t = 0$ if and only if no $\pi_t$ is above $1/2$; three blocks of years in the plane are enough.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Three sides, none longer than the other two together, close to a triangle.
+\end{proof}
+
+\begin{theorem}[The price on a table with any error]\label{thm:RobustPrice}
+  \lean{Credibility.KPrice.row_facts,
+        Credibility.KPrice.memLp_cell,
+        Credibility.KPrice.integral_cell_le,
+        Credibility.KPrice.robust_balanced_le,
+        Credibility.KPrice.robust_price_le}
+  \leanok
+  \uses{def:CellScore, def:Balanced, def:OwnScore}
+  Cells $m_j + z_{jt} + D_{jt}$, cohorts and years independent, own variances in every cell, volumes that change differently between cohorts, any error $D$. With the noise numbers of the table the price of choosing $k$ is that of Theorem~\ref{thm:AnyLaw} at $\kappa = 4$ plus terms in the size of $D$ and of the gap to the target: against own experience with the total kept, and against any fixed $k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:CellNoise, thm:TablePrice}
+  Lemma~\ref{lem:CellNoise} and Theorem~\ref{thm:TablePrice}.
+\end{proof}
+
+\begin{definition}[Year index]\label{def:YearIndex}
+  \lean{Credibility.KPrice.indexed,
+        Credibility.KPrice.basket}
+  \leanok
+  The basket of year $t$ is $\sum q_ix_{it}/Q$ with weights $q_i$ that are the same in all years; each cell is divided by its basket, which is not let below $1/\Gamma$.
+\end{definition}
+
+\begin{lemma}[What an estimated index leaves]\label{lem:YearIndex}
+  \lean{Credibility.KPrice.index_abs_le,
+        Credibility.KPrice.index_error_le,
+        Credibility.KPrice.basket_facts,
+        Credibility.KPrice.basket_indep,
+        Credibility.KPrice.cell_sq,
+        Credibility.KPrice.others_error_le,
+        Credibility.KPrice.all_error_le,
+        Credibility.KPrice.row_error_le,
+        Credibility.KPrice.centred_le}
+  \leanok
+  \uses{def:YearIndex, def:CellScore}
+  A basket of mean $r \ge 1/\Gamma$ without the cohort itself leaves in its cell a mean square of at most $\Gamma^2\,\mathrm{Var}(\text{basket})\,E x^2/r^2$, for any claims with a variance. With every cohort in the basket it is at most twice that plus $2\Gamma^2/r^2$ times the mean of (the cell's share of the reference)$^2$ times (its noise)$^2$, a fourth moment.
+\end{lemma}
+\begin{proof}
+  \leanok
+  One over the floored basket differs from $1/r$ by at most $\Gamma/r$ times the basket's error; the other cohorts' part is independent of the cell.
+\end{proof}
+
+\begin{theorem}[One rule for a realistic portfolio]\label{thm:IndexPrice}
+  \lean{Credibility.KPrice.index_price_le}
+  \leanok
+  \uses{def:YearIndex, def:CellScore, def:Balanced, def:OwnScore}
+  Cells $f_t\mu_j + \xi_{jt}$ with a new factor $f_t$ every year, own variances, volumes that change differently between cohorts, any claims law with a variance. Index, own means and noise numbers of the indexed table, $k$ by the score, total kept: the mean squared error is at most own experience's on that table plus $C\sqrt{Vv_{\max}} + 7v_{\max} + 2(1 + \sqrt2)\sqrt{v_{\max}LE} + 6\sqrt{VE} + 2E + 2\sqrt2(\sqrt V + \sqrt E)(\sqrt E + \sqrt G)$, $E$ what the index leaves by Lemma~\ref{lem:YearIndex}, $G$ the differences between the table's levels and the target.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:RobustPrice, lem:YearIndex}
+  Theorem~\ref{thm:RobustPrice} with $D$ the error of the index.
+\end{proof}
+
+\begin{remark}[Finding 184]\label{rem:YearIndex}
+  \uses{thm:IndexPrice, thm:RobustPrice, lem:YearIndex, thm:UnitVectors}
+  A cap on a loss, never a gain: at most of order $\sqrt J$ cohorts' noise if the basket grows with the portfolio, but below own experience's noise only from about 7000 to 10\,000 cohorts (computed). Leaving the cohort out of its own index needs no condition on the claims but costs more than it saves below about 50 cohorts with claims counts (computed). The overall level of next year is not covered.
+% novelty: N59 2026-12-25
 \end{remark}
