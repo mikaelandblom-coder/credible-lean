@@ -169,7 +169,7 @@ How far this goes:
 - **Showing a gain** (Findings 173, 174; not in the package). For a `k` fixed before looking at the data and one noise variance per unit of volume there is a lower limit for the mean gain over own experience that holds for any claims law (`notes/gain_shown.py` computes it): about 100 cohorts are
   needed for a quarter of the right `k`, 300 to 1000 or more for the right one, and a year effect must be removed first. That credibility gained *in this portfolio*, or beats the average, no number can show without an outside limit on how heavy the claims' tail is.
 - **Choosing `k` by a score** (Findings 167–169; no named fit does it). The unbiased score is within a constant times `√J` cohorts' noise of the best `k`, for independent cohorts with one noise variance per unit of volume; no rule that chooses one `k` has a better order in the worst portfolio. With unequal noise
-  variances and a pooled `σ̂²` it can cost `J/4`. Search the whole curve: the score can have two valleys.
+  variances and a pooled `σ̂²` it can cost `J/4`; with each cohort's own unshrunk estimate in the score the order `√J` is back (Finding 175; independent years; trial: protocol S235, `studies/runs/own-score.js`, not run). Search the whole curve: the score can have two valleys.
 - **The Fay–Herriot `τ̂²`** (`fhTau`, `fitVC(d, { tau: 'fh' })`, not a default; Finding 145). Its mean is at
   least as large on unbiased *estimated* noise variances as on the true ones, when the estimates are unbiased
   given the cohort means and positive definite (normal noise, or variances from other data). With skewed claims

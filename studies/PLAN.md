@@ -383,6 +383,7 @@ One chat per step; none needs Lean except step 5.
 (Results or findings that may need a switch, step or message in the app.)
 Finished items are in `studies/PLAN-done.md`.
 
+- [ ] (2026-12-24, Finding 175; package) The score with own noise estimates against the pooled one and the default: protocol S235 (`studies/runs/own-score.js`, committed, **not run**; the owner decides). No default changed.
 - [ ] (2026-12-24, Finding 173; package) A report line "gain the data show at this `k`" (`notes/gain_shown.py`), with its two conditions. Nothing built; the owner decides.
 - [ ] (2026-12-24, Findings 170, 171; package) Two limits with a guarantee for any fit: a budget for the total, two standard errors per cohort. Trial: protocol S234 (`studies/runs/budget-guard.js`, committed, **not run**; the owner decides whether and when). No default changed.
 - [ ] (2026-12-24, Finding 167; literature, *Default*) Read Kneip (1994) and Yilmaz & Heckel (2022) in full, then update N46, N48 in `studies/novelty.md`.

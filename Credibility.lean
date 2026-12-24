@@ -166,6 +166,8 @@ import Credibility.Selection.ClipHeldOut
 import Credibility.Selection.MonotoneMax
 import Credibility.Selection.ScorePath
 import Credibility.Selection.ScorePrice
+import Credibility.Selection.OwnYears
+import Credibility.Selection.ScoreOwn
 import Credibility.Selection.OneValley
 import Credibility.Selection.KFloor
 import Credibility.Selection.LawFree

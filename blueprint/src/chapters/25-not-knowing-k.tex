@@ -506,3 +506,60 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   A bound on the kurtosis from outside is enough for both impossible questions (Theorem~\ref{thm:GainKurt}); one common noise variance is enough for the mean gain over own experience (Theorem~\ref{thm:GainShown}).
 % novelty: N50 2026-12-24
 \end{remark}
+
+\section{Own noise variances}
+
+\begin{lemma}[A mean of independent years and its variance estimate]\label{lem:OwnYears}
+  \lean{Credibility.KPrice.yearVar,
+        Credibility.KPrice.yearVar_nonneg,
+        Credibility.KPrice.sq_sub_yearVar,
+        Credibility.KPrice.pairs_sq,
+        Credibility.KPrice.years_sq,
+        Credibility.KPrice.yearVar_add}
+  \leanok
+  $T \ge 2$ independent years, mean zero, any variances; $\varepsilon$ their mean, $v$ its variance, $s$ the usual estimate: $\mathbb E(\varepsilon^2 - s) = 0$ and $\mathbb E(\varepsilon^2 - s)^2 \le \frac{2T}{T-1}v^2$, for every law.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:KScorePrice}
+  $\varepsilon^2 - s$ is the mean product of two different years.
+\end{proof}
+
+\begin{definition}[The score with own noise estimates]\label{def:OwnScore}
+  \lean{Credibility.KPrice.ownScore}
+  \leanok
+  \uses{def:KScore}
+  $\sum w_j(\text{rate}_j - y_j)^2 - 2\sum c_j(1 - w_j/\sum w)s_j$.
+\end{definition}
+
+\begin{theorem}[Its price is at most of order $\sqrt{V v_{\max}}$]\label{thm:OwnScorePrice}
+  \lean{Credibility.KPrice.integral_sum_sq,
+        Credibility.KPrice.integral_loss_own_le,
+        Credibility.KPrice.integral_ownScore_le}
+  \leanok
+  \uses{def:OwnScore}
+  Independent cohorts, $\operatorname{Var}\varepsilon_j = v_j/w_j$, $V = \sum v_j$; $s_j \ge 0$ the cohort's own unbiased estimate of $v_j$, $\mathbb E(w_j\varepsilon_j^2 - s_j)^2 \le \kappa v_j^2$, $\operatorname{Var}(w_j\varepsilon_j^2) \le \kappa_1v_j^2$, $\operatorname{Var}s_j \le \kappa_2v_j^2$. The $k$ with the smallest score has mean loss at most that of every fixed $k$ plus $2\sqrt{72 + 8\kappa}\sqrt{Vv_{\max}} + (6 + 29(\kappa_1 + \kappa_2))v_{\max}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:KScorePrice, lem:KShrink}
+  As Theorem~\ref{thm:KScorePrice}, with the noise of the score centred cohort by cohort.
+\end{proof}
+
+\begin{corollary}[From the claims history]\label{cor:OwnScoreYears}
+  \lean{Credibility.KPrice.integral_ownScore_years_le}
+  \leanok
+  \uses{def:OwnScore}
+  Independent cohorts with $T \ge 2$ independent years of equal volume each, $s_j$ from the spread of the years: the same with $\kappa = 2T/(T - 1)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:OwnScorePrice, lem:OwnYears}
+  Lemma~\ref{lem:OwnYears} for each cohort.
+\end{proof}
+
+\begin{remark}[Finding 175]\label{rem:OwnScore}
+  \uses{cor:OwnScoreYears}
+  A cap on a loss, never a gain. With separate years of equal volume the leading constant needs no kurtosis ($\kappa \le 4$); the fixed term does, and is large for rare claims.
+% novelty: N51 2026-12-24
+\end{remark}

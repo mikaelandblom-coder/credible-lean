@@ -215,6 +215,7 @@ skewed claims, `k` and the average fitted on the same data.
    *Left:* a sharper inequality than Cantelli's; own variances that differ (by hand: no such number); one common law for all cohort-years; a `k` chosen on the same data; that the extra assumptions are the least.
 2. **The score with each cohort's own noise variance.** Finding 167 needs one noise variance per unit of volume; with unequal ones and a pooled estimate the price can be
    `J/4`. Does a repair exist that keeps a bound of order `√J`, with variances estimated from a few years, and at what price in the constant?
+   *Answer (Finding 175):* yes, the score with own estimates: order `√(V·v_max)`; with independent years of equal volume the leading constant (20.4 at two years, 19.2 at five) needs no kurtosis. *Left:* unequal year volumes; estimates shrunk towards each other; correlated years. Its use in ordinary portfolios: protocol S235 (`studies/runs/own-score.js`, not run).
 3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
    two separate years did better for one cohort (0.80 against 1; 22 laws; computed). Is that true for every law? How much can be gained as a function of the number of
    years, and does it add up over cohorts?
