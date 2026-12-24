@@ -836,7 +836,7 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 
 \begin{remark}[Finding 177]\label{rem:ShockPrice}
   \uses{thm:ShockPrice, thm:TariffShock}
-  Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets the conditions. For equal correlation with unequal volumes the bound fails, and for shocks that multiply the levels it needs balanced rates and one more term (Theorem~\ref{thm:BalancedPrice}).
+  Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets these conditions, but the bound holds for the residual ones too (Theorem~\ref{thm:TwoWayPrice}). For equal correlation with unequal volumes the bound fails, and for shocks that multiply the levels it needs balanced rates and one more term (Theorem~\ref{thm:BalancedPrice}).
 \end{remark}
 
 \section{A shock that multiplies the claims}
@@ -906,4 +906,73 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   \uses{thm:BalancedPrice, thm:BalancedGain, thm:BalancedShown}
   The price is a cap on a loss, below own experience's noise only if $\varphi\sqrt{A/V} < 0.35$; the last term is needed in order (computed), so order $\sqrt J$ does not come back. The noise estimates must be free of the shock: the usual spread between years is, if one shock hits the whole history, not if every year has its own.
 % novelty: N56 2026-12-24
+\end{remark}
+
+\section{Own noise estimates under a year shock}
+
+\begin{definition}[Residual noise estimates]\label{def:TwoWay}
+  \lean{Credibility.KPrice.twoWay,
+        Credibility.KPrice.yearCov}
+  \leanok
+  Table $x_{jt}$, cohort $j$, year $t$: each year's volume-weighted average is taken off, then each cohort's usual variance estimate is formed.
+\end{definition}
+
+\begin{theorem}[No estimate is right for one cohort]\label{thm:NoOwnEstimate}
+  \lean{Credibility.KPrice.no_own_estimate}
+  \leanok
+  \uses{def:TwoWay}
+  No nonnegative statistic of the table is on average a positive multiple of cohort $j$'s noise variance for all common year shocks, even if every noise is $\pm b$ by a fair coin.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Any table can also come from a world where cohort $j$ has no noise; there the statistic is zero.
+\end{proof}
+
+\begin{lemma}[What the residuals see]\label{lem:TwoWay}
+  \lean{Credibility.KPrice.twoWay_shock,
+        Credibility.KPrice.yearVar_sub,
+        Credibility.KPrice.yearCov_sum,
+        Credibility.KPrice.yearCov_self,
+        Credibility.KPrice.sum_twoWay}
+  \leanok
+  \uses{def:TwoWay}
+  The levels and the shocks drop out, and in every table the volume-weighted sum of the residual estimates is at most that of the estimates from the noise alone.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:OwnYears}
+  Expand the variance estimate of a difference.
+\end{proof}
+
+\begin{lemma}[Their errors cost a fixed number of cohorts' noise]\label{lem:TwoWayBound}
+  \lean{Credibility.KPrice.twoWay_diff_le,
+        Credibility.KPrice.integral_yearVar_comb,
+        Credibility.KPrice.exists_twoWay_bound}
+  \leanok
+  \uses{def:TwoWay, def:KScore}
+  What the errors add to the price, for all pairs of $k$ at once, is bounded by one random number with mean at most $18v_{\max}$; independent cohorts and years, any laws with a variance.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:TwoWay, lem:OwnYears, lem:KShrink, thm:OwnScorePrice}
+  The errors are products with the year averages' noise, the same for all cohorts; the weights fall with the volume, so each year gives one maximum of partial sums.
+\end{proof}
+
+\begin{theorem}[The price of choosing $k$ with residual estimates]\label{thm:TwoWayPrice}
+  \lean{Credibility.KPrice.twoWay_price_le,
+        Credibility.KPrice.twoWay_shock_le}
+  \leanok
+  \uses{def:TwoWay, def:OwnScore, thm:AnyLaw}
+  $T \ge 2$ equally large years a cohort: Theorem~\ref{thm:AnyLaw} holds with the residual estimates and $24v_{\max}$ in place of $6v_{\max}$, whatever the common year shocks; also with the shocks in the loss, if their mean over the years has mean zero and is independent of the noise and the chosen $k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TwoWay, lem:TwoWayBound, thm:AnyLaw, thm:ShockPrice}
+  Theorem~\ref{thm:AnyLaw} allows estimates with no larger sum, at the price of their errors.
+\end{proof}
+
+\begin{remark}[Finding 182]\label{rem:TwoWay}
+  \uses{thm:NoOwnEstimate, thm:TwoWayPrice}
+  A cap on a loss, never a gain: below own experience's noise from about $180$ cohorts at equal volumes, $350$ at volumes $1$ to $5$ (five years). The average must be the volume-weighted one. The plain spread between years contains the shock, and its price grows like $J$ (computed).
+% novelty: N57 2026-12-24
 \end{remark}

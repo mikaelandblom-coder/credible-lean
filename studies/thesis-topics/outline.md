@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-24) Finding 182: possible topic: the price of choosing `k` when year volumes change differently between cohorts and years share a shock (weighted two-way fit).
 - [ ] (2026-12-24) Finding 181: possible topic: a new multiplying shock every year, with noise estimates from the same years (a year index fitted by volume): a bound for the price of `k`.
 - [ ] (2026-12-24) Findings 178–180 answer "a `k` chosen on the same data" in the item below; left as topics: does independence of the cohorts bring the number of cohorts needed (190 to 280, `σ²` known) down towards the floor of about 50; the least condition on the volumes for the price of `k` without a fourth moment.
 - [ ] (2026-12-24) Findings 173, 174: possible topics: a sharper bound than Cantelli's for the gain the data can show; the same for a `k` chosen on the same data; whether one common claims law makes the gain in one portfolio testable.

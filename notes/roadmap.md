@@ -244,6 +244,9 @@ skewed claims, the average fitted on the same data.
    *Tried and stopped:* `φ²A` against `v√J` as the border (false).
 3. **Own noise estimates under a year effect.** By 177 neither usual own estimate meets the conditions of 175 when each year has its own shock. Is there an estimate that
    does, or a version of 175 that allows the dependence between cohorts? At what price in the constant, and what do unequal year volumes do?
+   *Answer (Finding 182):* no estimate meets 175's condition (proved), but the bound holds without it: residuals after each year's volume-weighted average raise the cap by 18 times the noisiest cohort's noise, not by anything that grows with `J`, for any claims law with a variance and any common added shocks. Unequal years without a shock: a kurtosis-free estimate exists if and only if no year has more than half of the cohort's volume (by hand). In practice: protocol S236 (`studies/runs/year-effect-score.js`, not run).
+   *Left:* unequal year volumes *with* a shock (weighted least squares did well in computations, no proof); the unequal-years estimate in Lean; the constant 18 (largest seen 1.6).
+   *Tried and stopped:* the plain instead of the volume-weighted year average (counterexample).
 4. **Stretch, only if 1 to 3 are done or stopped.** Finding 176 with the variance of the cohort's mean unknown. By hand no rule beats own experience at two years, and from
    three years on a rule did better in computations. Is that true for every claims law, and with what constant?
 
