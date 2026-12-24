@@ -49,6 +49,19 @@ lemma cell_real_ge {d p V : ℝ} (p0 : 0 < p) (p1 : p < 1) : 1 - p ≤ (cell d p
     Set.indicator_of_mem (Set.mem_singleton _), Pi.one_apply, mul_one]
   exact le_add_right le_rfl
 
+/-- The two rare values can put the mean at zero and the variance at `V` as long as `(1 − p)d²/p ≤ V`. -/
+lemma cell_moments {d p V : ℝ} (p0 : 0 < p) (p1 : p < 1) (h : (1 - p) * d ^ 2 / p ≤ V) : ∫ x, x ∂cell d p V = 0 ∧ ∫ x, x ^ 2 ∂cell d p V = V := by
+  refine ⟨by rw [integral_cell p0 p1]; field_simp; ring, ?_⟩
+  have r : 0 ≤ V / p - (1 - p) * d ^ 2 / p ^ 2 := by
+    have : V / p - (1 - p) * d ^ 2 / p ^ 2 = (V - (1 - p) * d ^ 2 / p) / p := by field_simp
+    rw [this]; exact div_nonneg (sub_nonneg.2 h) p0.le
+  have s := Real.sq_sqrt r
+  rw [integral_cell p0 p1]
+  set z := √(V / p - (1 - p) * d ^ 2 / p ^ 2)
+  have : (1 - p) * d ^ 2 + (p / 2 * (-(d * (1 - p) / p) + z) ^ 2 + p / 2 * (-(d * (1 - p) / p) - z) ^ 2)
+      = (1 - p) * d ^ 2 + p * (d * (1 - p) / p) ^ 2 + p * z ^ 2 := by ring
+  rw [this, s]; field_simp; ring
+
 /-- Independent claims noise in cells `i` of volume `w i`: finitely many values (so all moments), mean zero, variance `v/w i`. -/
 def IsNoise {I : Type*} (ν : I → Measure ℝ) (w : I → ℝ) (v : ℝ) : Prop :=
   ∀ i, IsProbabilityMeasure (ν i) ∧ (∀ f : ℝ → ℝ, Integrable f (ν i)) ∧ ∫ x, x ∂ν i = 0 ∧ ∫ x, x ^ 2 ∂ν i = v / w i
@@ -75,28 +88,18 @@ theorem exists_world {w : I → ℝ} (hw : ∀ i, 0 < w i) (y M : I → ℝ) {δ
   have vi : ∀ i, (1 - p) * d i ^ 2 / p ≤ v / w i := fun i => by
     rw [le_div_iff₀ (hw i), hv]; linarith [single_le_sum (f := fun i => w i * ((1 - p) * d i ^ 2 / p)) (fun i _ => t0 i) (mem_univ i)]
   have pr : ∀ i, IsProbabilityMeasure (cell (d i) p (v / w i)) := fun i => isProbabilityMeasure_cell p0 p1
-  refine ⟨v, v0, fun i => cell (d i) p (v / w i), fun i => ⟨pr i, integrable_cell _ _ _, ?_, ?_⟩, ?_⟩
-  · rw [integral_cell p0 p1]; field_simp; ring
-  · have r : 0 ≤ v / w i / p - (1 - p) * d i ^ 2 / p ^ 2 := by
-      have : v / w i / p - (1 - p) * d i ^ 2 / p ^ 2 = (v / w i - (1 - p) * d i ^ 2 / p) / p := by field_simp
-      rw [this]; exact div_nonneg (sub_nonneg.2 (vi i)) p0.le
-    have s := Real.sq_sqrt r
-    rw [integral_cell p0 p1]
-    set z := √(v / w i / p - (1 - p) * d i ^ 2 / p ^ 2)
-    have : (1 - p) * d i ^ 2 + (p / 2 * (-(d i * (1 - p) / p) + z) ^ 2 + p / 2 * (-(d i * (1 - p) / p) - z) ^ 2)
-        = (1 - p) * d i ^ 2 + p * (d i * (1 - p) / p) ^ 2 + p * z ^ 2 := by ring
-    rw [this, s]; have := (hw i).ne'; field_simp; ring
-  · rw [measureReal_def, Measure.pi_singleton, ENNReal.toReal_prod]
-    have b : 1 - δ ≤ (1 - p) ^ Fintype.card I := by
-      have := one_add_mul_le_pow (a := -p) (by linarith) (Fintype.card I)
-      have e : 1 + -p = 1 - p := by ring
-      rw [e] at this
-      refine le_trans ?_ this
-      change _ ≤ 1 + n * -p
-      linarith
-    refine b.trans ?_
-    rw [← card_univ, ← prod_const]
-    exact prod_le_prod₀ (fun _ _ => q0.le) fun i _ => cell_real_ge p0 p1
+  refine ⟨v, v0, fun i => cell (d i) p (v / w i), fun i => ⟨pr i, integrable_cell _ _ _, cell_moments p0 p1 (vi i)⟩, ?_⟩
+  rw [measureReal_def, Measure.pi_singleton, ENNReal.toReal_prod]
+  have b : 1 - δ ≤ (1 - p) ^ Fintype.card I := by
+    have := one_add_mul_le_pow (a := -p) (by linarith) (Fintype.card I)
+    have e : 1 + -p = 1 - p := by ring
+    rw [e] at this
+    refine le_trans ?_ this
+    change _ ≤ 1 + n * -p
+    linarith
+  refine b.trans ?_
+  rw [← card_univ, ← prod_const]
+  exact prod_le_prod₀ (fun _ _ => q0.le) fun i _ => cell_real_ge p0 p1
 
 variable {J τ : Type*} [Fintype J] [Fintype τ]
 

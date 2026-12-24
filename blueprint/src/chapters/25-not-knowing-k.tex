@@ -367,6 +367,8 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 \begin{theorem}[A stated error for any claims law]\label{thm:GainShown}
   \lean{Credibility.GainShown.cantelli,
         Credibility.GainShown.levels_le,
+        Credibility.GainShown.le_gain,
+        Credibility.GainShown.gain_shown_less,
         Credibility.GainShown.gain_shown,
         Credibility.GainShown.vol_gain_shown}
   \leanok
@@ -464,6 +466,7 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
         Credibility.GainShown.integral_cell,
         Credibility.GainShown.isProbabilityMeasure_cell,
         Credibility.GainShown.cell_real_ge,
+        Credibility.GainShown.cell_moments,
         Credibility.GainShown.IsNoise,
         Credibility.GainShown.exists_world,
         Credibility.GainShown.ownMean}
@@ -535,6 +538,8 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 \begin{theorem}[Its price is at most of order $\sqrt{V v_{\max}}$]\label{thm:OwnScorePrice}
   \lean{Credibility.KPrice.integral_sum_sq,
         Credibility.KPrice.integral_loss_own_le,
+        Credibility.KPrice.score_volCol,
+        Credibility.KPrice.loss_volCol,
         Credibility.KPrice.integral_ownScore_le}
   \leanok
   \uses{def:OwnScore}
@@ -562,6 +567,185 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   \uses{cor:OwnScoreYears}
   A cap on a loss, never a gain. With separate years of equal volume the leading constant needs no kurtosis ($\kappa \le 4$); the fixed term does, and is large for rare claims.
 % novelty: N51 2026-12-24
+\end{remark}
+
+\section{Any claims law with a variance}
+
+\begin{lemma}[The choice of $k$ against the noise, all $k$ at once]\label{lem:AnyLawCross}
+  \lean{Credibility.KPrice.sum_odd_le,
+        Credibility.KPrice.tile,
+        Credibility.KPrice.noiseAll,
+        Credibility.KPrice.cross_le,
+        Credibility.KPrice.shrink_eq,
+        Credibility.KPrice.loss_le_cross,
+        Credibility.KPrice.integral_mul_le_sqrt,
+        Credibility.KPrice.spreadCost,
+        Credibility.KPrice.sum_weights_le,
+        Credibility.KPrice.integral_noiseAll_le}
+  \leanok
+  \uses{def:KScore}
+  With volumes between $w_1$ and $w_1/(1 - \delta)$ the credibilities of every $k$ are one power series in $1 - w_1/w_j$; one random number, with mean at most $(1 + \delta)\ln\frac{3 + \delta}{1 - \delta}$ cohorts' noise up to a factor, bounds the product of the levels with the noise for every $k$. Only variances are used.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:KShrink}
+  Cauchy--Schwarz term by term in the series.
+\end{proof}
+
+\begin{theorem}[The price of choosing $k$, no kurtosis]\label{thm:AnyLaw}
+  \lean{Credibility.KPrice.integral_loss_law_le,
+        Credibility.KPrice.lawCost,
+        Credibility.KPrice.integral_ownScore_law_le}
+  \leanok
+  \uses{def:OwnScore, lem:AnyLawCross}
+  Independent cohorts, $s_j \ge 0$ unbiased for $v_j \le v_{\max}$, $\mathbb E(w_j\varepsilon_j^2 - s_j)^2 \le \kappa v_j^2$, $1/(1 - \delta)$ the largest volume over the smallest. A $k$ that scores no worse than the fixed one and than own experience has mean loss at most that of the fixed one plus $\bigl(2(1 + \sqrt2)\sqrt{(1 + \delta)\ln\tfrac{3 + \delta}{1 - \delta}} + 4\sqrt\kappa\bigr)\sqrt{Vv_{\max}} + 6v_{\max}$. Other estimates with no larger sum may be used in the score, at the price of the mean of what their errors add.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:AnyLawCross, thm:OwnScorePrice, thm:KScorePrice}
+  The score bounds the adjustments by the noise estimates, so the levels' product with the noise needs no more than one random number.
+\end{proof}
+
+\begin{theorem}[Equal volumes]\label{thm:AnyLawEqual}
+  \lean{Credibility.KPrice.exists_shrink_eq,
+        Credibility.KPrice.best_mul_le,
+        Credibility.KPrice.loss_le_equal,
+        Credibility.KPrice.integral_loss_law_equal_le,
+        Credibility.KPrice.integral_ownScore_law_equal_le}
+  \leanok
+  \uses{def:OwnScore}
+  With equal volumes and the best of all $k$: $(4 + \sqrt\kappa)\sqrt{Vv_{\max}} + 2v_{\max}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:OwnScorePrice, lem:KShrink, thm:KScorePrice, lem:AnyLawCross}
+  All credibilities are one number, whose best value is explicit.
+\end{proof}
+
+\begin{corollary}[From the claims history]\label{cor:AnyLawYears}
+  \lean{Credibility.KPrice.integral_ownScore_years_law_le}
+  \leanok
+  \uses{def:OwnScore, thm:AnyLaw}
+  With $T \ge 2$ independent years of equal volume a cohort and the usual estimates: $\kappa = 2T/(T - 1) \le 4$ for every law with a variance.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:AnyLaw, lem:OwnYears}
+  Lemma~\ref{lem:OwnYears} for each cohort.
+\end{proof}
+
+\begin{remark}[Finding 178]\label{rem:AnyLaw}
+  \uses{cor:AnyLawYears, thm:AnyLawEqual}
+  A cap on a loss, never a gain: below own experience's error from $36$ cohorts at equal volumes, about $380$ at volumes $1$ to $5$ (five years), for rare claims too. The growth with the volumes' spread cannot be dropped altogether (example by hand and computed).
+% novelty: N53 2026-12-24
+\end{remark}
+
+\section{A gain shown for the $k$ actually used}
+
+\begin{theorem}[All $k$ at once]\label{thm:GainAll}
+  \lean{Credibility.GainShown.levels_le_all,
+        Credibility.GainShown.gain_shown_all,
+        Credibility.GainShown.sq_mul_pow_le,
+        Credibility.GainShown.tileMax,
+        Credibility.GainShown.tileMax_nonneg,
+        Credibility.GainShown.le_tileMax,
+        Credibility.GainShown.sum_tileMax_le,
+        Credibility.GainShown.hasSum_shrink_sq,
+        Credibility.GainShown.total_shrink,
+        Credibility.GainShown.vol_gain_shown_all,
+        Credibility.GainShown.vol_gain_shown_five}
+  \leanok
+  \uses{def:Gain}
+  In Theorem~\ref{thm:GainShown} with $d = 0$, the probability that \emph{some} $k$ has a positive number above its mean gain is at most $D/T^2 + \beta$, $T$ in place of $t$: $D = 1$ at equal volumes, $5/2$ when no volume exceeds five times the smallest.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Gain, thm:GainShown, lem:AnyLawCross}
+  The squared credibilities are a series in $1 - w_1/w_j$; one Markov inequality for the whole series.
+\end{proof}
+
+\begin{theorem}[Stop at the first no]\label{thm:FirstStop}
+  \lean{Credibility.GainShown.first_stop}
+  \leanok
+  \uses{def:Gain}
+  Go up in $k$ from a fixed one and use only a $k$ with a yes at every smaller step: its mean gain is at most zero with probability at most $1/(1 + t^2) + \beta$, as for one fixed $k$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:GainShown}
+  The first $k$ whose gain is not positive is fixed by the levels.
+\end{proof}
+
+\begin{theorem}[The whole procedure]\label{thm:ProcedureShown}
+  \lean{Credibility.GainShown.procedure_shown,
+        Credibility.GainShown.cov_of_indep,
+        Credibility.GainShown.procedure_shown_five,
+        Credibility.GainShown.procedure_shown_equal}
+  \leanok
+  \uses{thm:AnyLaw, thm:AnyLawEqual, def:OwnScore}
+  A rule whose mean loss exceeds that of every fixed $k$ by at most $C$ cohorts' noise: the largest number of Theorem~\ref{thm:GainAll} less $C\sigma_L^2$ is a lower limit for its mean gain, with the same error. For the score with own noise estimates $C$ is that of Theorem~\ref{thm:AnyLaw} (volumes within five to one) or~\ref{thm:AnyLawEqual}.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:GainAll, thm:AnyLaw, thm:AnyLawEqual}
+  One event covers all $k$, the best fixed one included.
+\end{proof}
+
+\begin{remark}[Finding 179]\label{rem:GainChosen}
+  \uses{thm:ProcedureShown, thm:FirstStop, thm:GainAll}
+  It shows a gain, for large portfolios: about $1000$ cohorts at equal volumes, about $10\,000$ at volumes $1$ to $5$ (computed, five years, right credibility one half), more for rare claims.
+% novelty: N54 2026-12-24
+\end{remark}
+
+\begin{theorem}[No law-free test for a rule with bounded adjustments]\label{thm:ProcedureNever}
+  \lean{Credibility.GainShown.procedure_never}
+  \leanok
+  \uses{def:Coin}
+  A rule on the own means whose $\sum w_j(\text{rate}_j - y_j)^2$ stays below a fixed number: a test on the own means that says ``its mean error is below own experience's'' wrongly with probability at most $\alpha < 1$, for all laws of a rare claim, says it only where the rule changes nothing.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Levels equal to the own means, and one rare claim so large that it carries the noise variance.
+\end{proof}
+
+\begin{theorem}[How little a test for a fixed $c$ must see]\label{thm:GainFloor}
+  \lean{Credibility.GainShown.gain_pos_of_yes,
+        Credibility.GainShown.rest_shift,
+        Credibility.GainShown.seen_lt_of_gain,
+        Credibility.GainShown.shifted_lt}
+  \leanok
+  \uses{def:Gain, lem:AnyLevels}
+  Independent cohorts, own means only, $\sigma^2$ known, any law. If a test honest at $\alpha$ says yes at $y$, the gain is still positive after all differences from the average are raised by the factor $1 + l$, $l^2\sum w_j(y_j - \bar y)^2 < \sigma^2\ln(1/\alpha)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:AnyLevels}
+  Two-point laws that give $y$ from the raised levels with probability above $\alpha$.
+\end{proof}
+
+\begin{theorem}[Only uncorrelated cohorts]\label{thm:GainFloorJoint}
+  \lean{Credibility.GainShown.IsJointNoise,
+        Credibility.GainShown.mix,
+        Credibility.GainShown.integrable_mix,
+        Credibility.GainShown.integral_mix,
+        Credibility.GainShown.isProbabilityMeasure_mix,
+        Credibility.GainShown.mix_real_ge,
+        Credibility.GainShown.exists_joint,
+        Credibility.GainShown.shifted_lt_joint}
+  \leanok
+  \uses{def:Gain}
+  The same with $1/\alpha - 1$ in place of $\ln(1/\alpha)$ when the cohorts are only known to be uncorrelated. For one common credibility this is the bound of Theorem~\ref{thm:GainShown}, which is then the best possible.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:GainFloor}
+  A joint law with the right second moments that gives $y$ with probability $\alpha$.
+\end{proof}
+
+\begin{remark}[Finding 180]\label{rem:GainFloor}
+  \uses{thm:ProcedureNever, thm:GainFloor, thm:GainFloorJoint}
+  Separate years are the way out (Theorem~\ref{thm:ProcedureShown}); so is a fixed $k$.
+% novelty: N55 2026-12-24
 \end{remark}
 
 \section{Separate years guard better than the mean alone}

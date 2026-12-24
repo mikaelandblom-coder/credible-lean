@@ -204,39 +204,27 @@ theorem levels_le (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) 
   have := Real.mul_self_sqrt B0
   nlinarith [mul_lt_mul_of_pos_right hω B1]
 
-/-- **A gain the data show, for any claims law.** `d ≤ c`: more weight on the reference than today's rates give (`d = 0`: own experience). `vL` is any number the data give
-that exceeds the noise variance with probability at most `β`. Outside events of probability `1/(1 + t²) + β` in all, a positive number
-`L = vL·Σ((2c − c²) − (2d − d²))(1 − h) − (√Σ(c² − d²)x² + tγ√vL)²` is a lower bound for the mean gain at the levels at hand.
-The claims law may have any skewness and any kurtosis; the reference is fitted on the same data. -/
-theorem gain_shown (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) (hv : 0 < v) (h2 : ∀ j, MemLp (e j) 2 P) (m0 : ∀ j, ∫ ω, e j ω ∂P = 0)
-    (cov : ∀ i j, ∫ ω, e i ω * e j ω ∂P = if i = j then v else 0) {c d : J → ℝ} {γ : ℝ} (d0 : ∀ j, 0 ≤ d j) (dc : ∀ j, d j ≤ c j)
-    (hγ : 0 ≤ γ) (cγ : ∀ j, c j ^ 2 - d j ^ 2 ≤ γ ^ 2) (a : J → ℝ) {t : ℝ} (ht : 0 < t) {vL : Ω → ℝ} (vL0 : ∀ ω, 0 ≤ vL ω) {β : ℝ} (hβ : P.real {ω | v < vL ω} ≤ β)
-    {L : Ω → ℝ} (hL : ∀ ω, L ω = vL ω * ∑ j, ((2 * c j - c j ^ 2) - (2 * d j - d j ^ 2)) * (1 - ∑ l, u l j ^ 2)
-      - (√(∑ j, (c j ^ 2 - d j ^ 2) * (a j + rest u (fun i => e i ω) j) ^ 2) + t * γ * √(vL ω)) ^ 2) :
-    P.real {ω | 0 < L ω ∧ gain c d a (fun j => ∑ l, u l j ^ 2) v < L ω} ≤ 1 / (1 + t ^ 2) + β := by
-  have g0 : ∀ j, 0 ≤ c j ^ 2 - d j ^ 2 := fun j => sub_nonneg.2 (pow_le_pow_left₀ (d0 j) (dc j) 2)
-  refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add (levels_le hu hv h2 m0 cov g0 cγ hγ a ht) hβ))
-  intro ω hω
-  simp only [Set.mem_ofPred_eq, Set.mem_union, hL] at hω ⊢
-  by_contra! hc
-  obtain ⟨h1, h3⟩ := hω
-  set S := ∑ j, ((2 * c j - c j ^ 2) - (2 * d j - d j ^ 2)) * (1 - ∑ l, u l j ^ 2)
-  set X := √(∑ j, (c j ^ 2 - d j ^ 2) * (a j + rest u (fun i => e i ω) j) ^ 2) with hX
+omit [DecidableEq J] in
+/-- The arithmetic of `gain_shown`, in one data set: if the levels' distance is within `t` standard errors of the one seen and `vL` does not exceed the noise variance `v`, a positive number at `vL` is at most the one at `v`. -/
+lemma le_gain {g a x : J → ℝ} {S γ t vL : ℝ} (hv : 0 < v) (hγ : 0 ≤ γ) (ht : 0 < t) (g0 : ∀ j, 0 ≤ g j) (vL0 : 0 ≤ vL) (hvL : vL ≤ v)
+    (hB : √(∑ j, g j * a j ^ 2) ≤ √(∑ j, g j * x j ^ 2) + t * γ * √v) (h1 : 0 < vL * S - (√(∑ j, g j * x j ^ 2) + t * γ * √vL) ^ 2) :
+    vL * S - (√(∑ j, g j * x j ^ 2) + t * γ * √vL) ^ 2 ≤ v * S - ∑ j, g j * a j ^ 2 := by
+  set X := √(∑ j, g j * x j ^ 2) with hX
   have X0 : 0 ≤ X := Real.sqrt_nonneg _
   have B1 := Real.sq_sqrt (sum_nonneg fun j (_ : j ∈ univ) => mul_nonneg (g0 j) (sq_nonneg (a j)))
-  have k1 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hc.1 2
+  have k1 := pow_le_pow_left₀ (Real.sqrt_nonneg _) hB 2
   rw [B1] at k1
-  have k2 := Real.sqrt_le_sqrt hc.2
+  have k2 := Real.sqrt_le_sqrt hvL
   have p := Real.sq_sqrt hv.le
-  have p' := Real.sq_sqrt (vL0 ω)
+  have p' := Real.sq_sqrt vL0
   set y := √v
-  set y' := √(vL ω)
+  set y' := √vL
   have y0 : 0 ≤ y' := Real.sqrt_nonneg _
   have yp : 0 < y' := by
     rcases y0.eq_or_lt with h | h
     · rw [← p', ← h] at h1; nlinarith [sq_nonneg (X + t * γ * 0)]
     · exact h
-  rw [gain, ← p, ← p'] at h3
+  rw [← p, ← p']
   rw [← p'] at h1
   have T0 : 0 ≤ t * γ := by positivity
   set T := t * γ
@@ -250,6 +238,38 @@ theorem gain_shown (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0)
     by_contra! hh
     nlinarith [mul_lt_mul_of_pos_right hh yp2, mul_le_mul_of_nonneg_left yy h1.le]
   linarith
+
+/-- **A gain the data show after paying `C`, for any claims law.** `d ≤ c`: more weight on the reference than today's rates give (`d = 0`: own experience). `vL` is any number the data give
+that exceeds the noise variance with probability at most `β`. Outside events of probability `1/(1 + t²) + β` in all, a positive number
+`L = vL·(Σ((2c − c²) − (2d − d²))(1 − h) − C) − (√Σ(c² − d²)x² + tγ√vL)²` is a lower bound for the mean gain at the levels at hand less `C` cohorts' noise, `C` any fixed number (`GainChosen.lean`: the price
+of choosing `k`). The claims law may have any skewness and any kurtosis; the reference is fitted on the same data. -/
+theorem gain_shown_less (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) (hv : 0 < v) (h2 : ∀ j, MemLp (e j) 2 P) (m0 : ∀ j, ∫ ω, e j ω ∂P = 0)
+    (cov : ∀ i j, ∫ ω, e i ω * e j ω ∂P = if i = j then v else 0) {c d : J → ℝ} {γ : ℝ} (d0 : ∀ j, 0 ≤ d j) (dc : ∀ j, d j ≤ c j)
+    (hγ : 0 ≤ γ) (cγ : ∀ j, c j ^ 2 - d j ^ 2 ≤ γ ^ 2) (a : J → ℝ) {t : ℝ} (ht : 0 < t) {vL : Ω → ℝ} (vL0 : ∀ ω, 0 ≤ vL ω) {β : ℝ} (hβ : P.real {ω | v < vL ω} ≤ β) (C : ℝ)
+    {L : Ω → ℝ} (hL : ∀ ω, L ω = vL ω * (∑ j, ((2 * c j - c j ^ 2) - (2 * d j - d j ^ 2)) * (1 - ∑ l, u l j ^ 2) - C)
+      - (√(∑ j, (c j ^ 2 - d j ^ 2) * (a j + rest u (fun i => e i ω) j) ^ 2) + t * γ * √(vL ω)) ^ 2) :
+    P.real {ω | 0 < L ω ∧ gain c d a (fun j => ∑ l, u l j ^ 2) v - v * C < L ω} ≤ 1 / (1 + t ^ 2) + β := by
+  have g0 : ∀ j, 0 ≤ c j ^ 2 - d j ^ 2 := fun j => sub_nonneg.2 (pow_le_pow_left₀ (d0 j) (dc j) 2)
+  refine le_trans (measureReal_mono ?_) ((measureReal_union_le _ _).trans (add_le_add (levels_le hu hv h2 m0 cov g0 cγ hγ a ht) hβ))
+  intro ω hω
+  simp only [Set.mem_ofPred_eq, Set.mem_union, hL] at hω ⊢
+  by_contra! hc
+  have := le_gain hv hγ ht g0 (vL0 ω) hc.2 hc.1 hω.1
+  rw [gain] at hω
+  linarith [hω.2]
+
+/-- **A gain the data show, for any claims law.** `d ≤ c`: more weight on the reference than today's rates give (`d = 0`: own experience). `vL` is any number the data give
+that exceeds the noise variance with probability at most `β`. Outside events of probability `1/(1 + t²) + β` in all, a positive number
+`L = vL·Σ((2c − c²) − (2d − d²))(1 − h) − (√Σ(c² − d²)x² + tγ√vL)²` is a lower bound for the mean gain at the levels at hand.
+The claims law may have any skewness and any kurtosis; the reference is fitted on the same data. -/
+theorem gain_shown (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) (hv : 0 < v) (h2 : ∀ j, MemLp (e j) 2 P) (m0 : ∀ j, ∫ ω, e j ω ∂P = 0)
+    (cov : ∀ i j, ∫ ω, e i ω * e j ω ∂P = if i = j then v else 0) {c d : J → ℝ} {γ : ℝ} (d0 : ∀ j, 0 ≤ d j) (dc : ∀ j, d j ≤ c j)
+    (hγ : 0 ≤ γ) (cγ : ∀ j, c j ^ 2 - d j ^ 2 ≤ γ ^ 2) (a : J → ℝ) {t : ℝ} (ht : 0 < t) {vL : Ω → ℝ} (vL0 : ∀ ω, 0 ≤ vL ω) {β : ℝ} (hβ : P.real {ω | v < vL ω} ≤ β)
+    {L : Ω → ℝ} (hL : ∀ ω, L ω = vL ω * ∑ j, ((2 * c j - c j ^ 2) - (2 * d j - d j ^ 2)) * (1 - ∑ l, u l j ^ 2)
+      - (√(∑ j, (c j ^ 2 - d j ^ 2) * (a j + rest u (fun i => e i ω) j) ^ 2) + t * γ * √(vL ω)) ^ 2) :
+    P.real {ω | 0 < L ω ∧ gain c d a (fun j => ∑ l, u l j ^ 2) v < L ω} ≤ 1 / (1 + t ^ 2) + β := by
+  have := gain_shown_less hu hv h2 m0 cov d0 dc hγ cγ a ht vL0 hβ 0 (L := L) (by simpa only [sub_zero] using hL)
+  simpa only [mul_zero, sub_zero] using this
 
 omit [DecidableEq J] in
 /-- **A lower limit for the noise variance, any claims law.** Independent own estimates `S j ≥ 0` with mean `v`, bets `η ≤ 1`: with probability at least `1 − β` the product

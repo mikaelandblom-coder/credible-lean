@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-24) Findings 178–180 answer "a `k` chosen on the same data" in the item below; left as topics: does independence of the cohorts bring the number of cohorts needed (190 to 280, `σ²` known) down towards the floor of about 50; the least condition on the volumes for the price of `k` without a fourth moment.
 - [ ] (2026-12-24) Findings 173, 174: possible topics: a sharper bound than Cantelli's for the gain the data can show; the same for a `k` chosen on the same data; whether one common claims law makes the gain in one portfolio testable.
 - [ ] (2026-12-24) Findings 167–171: possible topics: the constant in the price of choosing one `k` (between 0.35 and 1.4 times `√J`), and whether it is bounded for volumes within a factor four; the best rule on separate years for every claims law (176: 0.93 proved, 9/16 is a floor at two years); the score with own noise variances when year volumes are unequal or the estimates are shrunk (175 has the plain case).
 - [ ] (2026-12-24) Findings 164, 165: possible topic: which estimators of `τ²` bound the price of credibility for all portfolios (REML, maximum likelihood, robust ones), and at what cost in ordinary portfolios; a bound sharper than `(√J + √ν)²` for any claims law (`J + ν + 2` is false: 172).

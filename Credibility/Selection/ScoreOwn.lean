@@ -115,6 +115,22 @@ theorem integral_loss_own_le {v : J → ℝ} {vm κ κ₁ κ₂ : ℝ} (hu : ∀
 noncomputable def ownScore (w y s : J → ℝ) (p : ℝ) : ℝ :=
   ∑ j, w j * (rateP w y (wAvg w y) p j - y j) ^ 2 - 2 * ∑ j, shrink w p j * (s j * (1 - w j / ∑ i, w i))
 
+/-- The score in own-noise units, with the volume-weighted average as fitted reference, is the one the actuary computes. -/
+lemma score_volCol [Nonempty J] {w : J → ℝ} (hw : ∀ j, 0 < w j) (μ ε s : J → ℝ) (p : ℝ) :
+    score w (fun j => ∑ k, volCol w k j ^ 2) (fun j => √(w j) * (μ j - wAvg w μ) + rest (volCol w) (fun i => √(w i) * ε i) j) s p = ownScore w (fun j => μ j + ε j) s p := by
+  simp only [score, ownScore, volCol_rest hw, volCol_sq hw, rateP]
+  congr 1
+  refine sum_congr rfl fun j _ => ?_
+  nth_rewrite 2 [← Real.sq_sqrt (hw j).le]; ring
+
+/-- The loss in own-noise units is the volume-weighted squared error of the rates. -/
+lemma loss_volCol [Nonempty J] {w : J → ℝ} (hw : ∀ j, 0 < w j) (μ ε : J → ℝ) (p : ℝ) :
+    loss w (fun j => √(w j) * ε j) (fun j => √(w j) * (μ j - wAvg w μ) + rest (volCol w) (fun i => √(w i) * ε i) j) p
+      = ∑ j, w j * (rateP w (fun j => μ j + ε j) (wAvg w fun j => μ j + ε j) p j - μ j) ^ 2 := by
+  simp only [loss, volCol_rest hw, rateP]
+  refine sum_congr rfl fun j _ => ?_
+  nth_rewrite 3 [← Real.sq_sqrt (hw j).le]; ring
+
 /-- **The same in volumes and levels**, with the volume-weighted average of the same data: cohort `j`'s own mean has variance `v j/w j`, its own `v j`, and `s j` estimates that `v j`. -/
 theorem integral_ownScore_le {w μ v : J → ℝ} {vm κ κ₁ κ₂ : ℝ} (hw : ∀ j, 0 < w j) (hv : ∀ j, 0 ≤ v j) (hvm : ∀ j, v j ≤ vm) (hV : 0 < ∑ j, v j)
     (hκ : 0 ≤ κ) (hκ₁ : 0 ≤ κ₁) (hκ₂ : 0 ≤ κ₂) {ε s : J → Ω → ℝ} (hi : iIndepFun (fun j ω => (ε j ω, s j ω)) P) (h4 : ∀ j, MemLp (ε j) 4 P)
@@ -131,24 +147,13 @@ theorem integral_ownScore_le {w μ v : J → ℝ} {vm κ κ₁ κ₂ : ℝ} (hw 
     rw [not_nonempty_iff] at h
     simp at hV
   have sq' : ∀ j, √(w j) ^ 2 = w j := fun j => Real.sq_sqrt (hw j).le
-  have hsc : ∀ ω p, score w (fun j => ∑ k, volCol w k j ^ 2) (fun j => √(w j) * (μ j - wAvg w μ) + rest (volCol w) (fun i => √(w i) * ε i ω) j) (fun j => s j ω) p
-      = ownScore w (fun j => μ j + ε j ω) (fun j => s j ω) p := fun ω p => by
-    simp only [score, ownScore, volCol_rest hw, volCol_sq hw, rateP]
-    congr 1
-    refine sum_congr rfl fun j _ => ?_
-    nth_rewrite 2 [← sq' j]; ring
-  have hlo : ∀ ω p, loss w (fun j => √(w j) * ε j ω) (fun j => √(w j) * (μ j - wAvg w μ) + rest (volCol w) (fun i => √(w i) * ε i ω) j) p
-      = ∑ j, w j * (rateP w (fun j => μ j + ε j ω) (wAvg w fun j => μ j + ε j ω) p j - μ j) ^ 2 := fun ω p => by
-    simp only [loss, volCol_rest hw, rateP]
-    refine sum_congr rfl fun j _ => ?_
-    nth_rewrite 3 [← sq' j]; ring
   have key := integral_loss_own_le (u := volCol w) (e := fun j ω => √(w j) * ε j ω) (s := s) (ph := ph) (p := p) (volCol_orth hw) hw
     (fun j => √(w j) * (μ j - wAvg w μ)) hv hvm hV hκ hκ₁ hκ₂ (hi.comp (fun j y => (√(w j) * y.1, y.2)) fun j => by fun_prop)
     (fun j => (h4 j).const_mul _) (fun j => by rw [integral_const_mul, m0, mul_zero])
     (fun j => by simp only [mul_pow, sq']; rw [integral_const_mul, m2, mul_div_cancel₀ _ (hw j).ne']) hs s0 sm
     (fun j => by simpa only [mul_pow, sq'] using m4 j) (fun j => by simpa only [mul_pow, sq'] using m4e j) m4s hph
-    (fun ω p h h' => by rw [hsc, hsc]; exact hbest ω p h h') hp0 hp1
-  simpa only [hlo, Fintype.card_unit, Nat.cast_one, mul_one] using key
+    (fun ω p h h' => by rw [score_volCol hw, score_volCol hw]; exact hbest ω p h h') hp0 hp1
+  simpa only [loss_volCol hw, Fintype.card_unit, Nat.cast_one, mul_one] using key
 
 /-- **From the claims history**: cohorts independent of each other, each with the same number `n ≥ 2` of independent years `x j t` of equal volume `w j/n`; own noise estimate from the spread of the years.
 The leading term's `κ` is `2n/(n − 1)` for every claims law; `κ₁` and `κ₂` still depend on it. -/
