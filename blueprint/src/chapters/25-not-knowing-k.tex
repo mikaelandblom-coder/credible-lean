@@ -1165,3 +1165,70 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   A cap on a loss, never a gain: at most of order $\sqrt J$ cohorts' noise if the basket grows with the portfolio, but below own experience's noise only from about 7000 to 10\,000 cohorts (computed). Leaving the cohort out of its own index needs no condition on the claims but costs more than it saves below about 50 cohorts with claims counts (computed). The overall level of next year is not covered.
 % novelty: N59 2026-12-25
 \end{remark}
+
+\section{A gain shown by next year's claims}
+
+\begin{definition}[The year's gain]\label{def:YearGain}
+  \lean{Credibility.GainShown.yearGain}
+  \leanok
+  \uses{def:Gain}
+  Two tables $y$, $r$ fixed before the year, volumes $w$, the year's own levels $m$: $G = \sum w_j\bigl((y_j - m_j)^2 - (r_j - m_j)^2\bigr)$.
+\end{definition}
+
+\begin{lemma}[Factors]\label{lem:YearFactors}
+  \lean{Credibility.GainShown.raised_factor,
+        Credibility.GainShown.capped_factor,
+        Credibility.GainShown.exp_neg_le,
+        Credibility.GainShown.ratio_factor,
+        Credibility.GainShown.log_factor_ge}
+  \leanok
+  \uses{def:YearGain}
+  Claims $Z \ge 0$ of one unit. For a raised rate $1 + bZ$ is on average at most $e^{b\,EZ}$; for a lowered one $1 - aZ$ is at most $e^{-a\,EZ}$ and nonnegative if $aZ \le 1$; $e^{-sZ}$ is at most $e^{-(s - \kappa s^2/2)EZ}$ if $EZ^2 \le \kappa\,EZ$. And $\log(1 - x) \ge -x - x^2$ for $|x| \le 1/2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $1 + x \le e^x$, and $e^{-x} \le 1 - x + x^2/2$ for $x \ge 0$.
+\end{proof}
+
+\begin{theorem}[A lower limit and a test for the year's gain]\label{thm:YearGain}
+  \lean{Credibility.GainShown.yearGain_eq,
+        Credibility.GainShown.evidence_le,
+        Credibility.GainShown.gain_limit,
+        Credibility.GainShown.no_gain_test}
+  \leanok
+  \uses{def:YearGain}
+  Independent units with factors $X_i \ge 0$ of mean at most $\exp(-2\eta(y - r)\,EZ_i)$: with chance at least $1 - \alpha$, $G \ge \sum w(y^2 - r^2) + (\sum\log X_i - \log\frac1\alpha)/\eta$. If $G \le 0$, the average over several $\eta$ of $\exp(\eta\sum w(y^2 - r^2))\prod X_i$ reaches $1/\alpha$ with chance at most $\alpha$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product's mean is the product of the means, at most $\exp(\eta G)$; then Markov.
+\end{proof}
+
+\begin{theorem}[Several years]\label{thm:YearsRolling}
+  \lean{Credibility.GainShown.rolling_le_one}
+  \leanok
+  \uses{def:YearGain}
+  Independent years, in each a bet that may use the years before and is on average at most one whatever they were: the product is on average at most one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Induction over the years, given the past.
+\end{proof}
+
+\begin{theorem}[No cap, no test]\label{thm:CapNeeded}
+  \lean{Credibility.GainShown.cap_needed}
+  \leanok
+  \uses{def:YearGain}
+  A test that says yes with chance at most $\alpha$ in every portfolio of independent nonnegative amounts without a gain, when one cohort's rate was lowered, says yes with chance at most $\alpha$ in every such portfolio.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:YearGain}
+  With a small chance $\varepsilon$ one unit of that cohort has an amount of order $1/\varepsilon$: no gain is left, and the claims look the same with chance $1 - \varepsilon$.
+\end{proof}
+
+\begin{remark}[Finding 185]\label{rem:YearGain}
+  \uses{lem:YearFactors, thm:YearGain, thm:YearsRolling, thm:CapNeeded, thm:GainAll}
+  A different question from Theorem~\ref{thm:GainAll}: it judges the table made from the years before, in the year that followed, shocks and drift included. Computed: from about 500 cohorts for claims counts, 1000 for capped amounts, 100 to 200 with three years in a row; claims that depend on each other within a cohort can break it.
+% novelty: N60 2026-12-25
+\end{remark}

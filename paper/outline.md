@@ -133,6 +133,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] (2026-12-24) Finding 177: §5 or §8, one sentence: a common added year shock does not change what choosing `k` costs when the average is fitted; with a given tariff it does.
 - [ ] (2026-12-24) Finding 175: §5, one sentence where the price of choosing `k` is told: it holds with own noise variances if each cohort's own estimate is used, not a pooled one.
+- [ ] (2026-12-25) Finding 185: §5, one paragraph: what a held-out year can show honestly, from how many cohorts, and why large claims must be bounded.
 - [ ] (2026-12-25) Finding 184: §5, a short paragraph that ties 175, 178, 181 and 182 together: one rule for a real table, what each step protects against, and that the bound is loose below thousands of cohorts.
 - [ ] (2026-12-24) Finding 183: with 176, one sentence: without a known noise variance a guard against rare claims needs three separate years; with two it is impossible.
 - [ ] (2026-12-24) Finding 182: §5, one sentence with 175: with year effects take each year's volume-weighted average off before estimating a cohort's own noise.

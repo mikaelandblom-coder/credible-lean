@@ -270,6 +270,10 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
 2. **A gain shown in ordinary portfolios.** Finding 179 says yes from about 1000 cohorts at equal volumes and 10,000 at volumes 1 to 5; by 180 it is open for known noise
    variance between about 50 and 190. Can independence between cohorts and years, separate years, unequal volumes used better, or a mild and checkable assumption on the
    claims (large claims capped, say) bring a valid test down to a few hundred cohorts? The test, or the floor. Does it survive the year effect of 1?
+   **Answer** (Finding 185, 2026-12-25). Yes, with a changed question: the year that follows can show that the table made before it beat own experience, from about 500 cohorts for counts and 1000 for amounts capped at 50
+   times the mean, or 100 to 200 with three years in a row, whatever the year shock. The assumption is a known largest amount in cohorts whose rate was lowered; without it no honest test exists (proved).
+   *Left.* For the table made from all years (179's question) between about 190 and 1000 cohorts it is still open. A sharper choice of `η`; units that depend on each other; the floor for how many cohorts a test with a cap needs.
+   *Tried and stopped.* Single claims as units without the Poisson assumption: the number of claims carries information and the proof fails. Keeping the total, to help the test in shock years: no effect.
 3. **What does today's default guarantee?** `corrBS/3` is what the package recommends, but the bounds are for other rules. Is its loss against own experience, or against the
    best `k`, bounded for any claims law? Finding 164: some fitted variance ratios have no guarantee; does that reach the default? If so: the smallest change with a guarantee,
    and its cost in ordinary portfolios.
