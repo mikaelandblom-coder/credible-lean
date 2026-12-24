@@ -192,7 +192,7 @@ skewed claims, `k` and the average fitted on the same data.
    variance and a common correlation are fitted on the same data, as in `corrBS/3` with either `τ̂²`? What breaks it, and what is the least change that
    restores a guarantee?
    *Answer (Finding 170):* per cohort, in the fit's own noise units, everything survives; for the total in volumes the factor 4 breaks with own noise variances (6.8 at 10 cohorts), and with a correlation for rare large claims. One factor on all adjustments restores it for any fit.
-   *Left:* the blend with correlations in Lean (by hand); what the factor costs, protocol S234 (`studies/runs/budget-guard.js`, not run).
+   *Left:* the blend with correlations in Lean (by hand); (What the factor costs: S234, at most 1.3 points in ordinary worlds.)
 3. **One cohort instead of the total.** Findings 164 and 165 say nothing about a single cohort. How badly can one cohort be treated,
    against its own experience and against the average? Is there a limit an actuary can set or read off the data that protects each cohort, and what
    does it cost the total?
@@ -215,7 +215,7 @@ skewed claims, `k` and the average fitted on the same data.
    *Left:* a sharper inequality than Cantelli's; own variances that differ (by hand: no such number); one common law for all cohort-years; a `k` chosen on the same data (→ 2o, 1); that the extra assumptions are the least.
 2. **The score with each cohort's own noise variance.** Finding 167 needs one noise variance per unit of volume; with unequal ones and a pooled estimate the price can be
    `J/4`. Does a repair exist that keeps a bound of order `√J`, with variances estimated from a few years, and at what price in the constant?
-   *Answer (Finding 175):* yes, the score with own estimates: order `√(V·v_max)`; with independent years of equal volume the leading constant (20.4 at two years, 19.2 at five) needs no kurtosis. *Left:* unequal year volumes; estimates shrunk towards each other; correlated years. Its use in ordinary portfolios: protocol S235 (`studies/runs/own-score.js`, not run).
+   *Answer (Finding 175):* yes, the score with own estimates: order `√(V·v_max)`; with independent years of equal volume the leading constant (20.4 at two years, 19.2 at five) needs no kurtosis. *Left:* unequal year volumes; estimates shrunk towards each other; correlated years. In 48 worlds (S235): 0.7 points better than the pooled one, almost only with very skewed claims, and behind the default.
 3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
    two separate years did better for one cohort (0.80 against 1; 22 laws; computed). Is that true for every law? How much can be gained as a function of the number of
    years, and does it add up over cohorts?
@@ -244,7 +244,7 @@ skewed claims, the average fitted on the same data.
    *Tried and stopped:* `φ²A` against `v√J` as the border (false).
 3. **Own noise estimates under a year effect.** By 177 neither usual own estimate meets the conditions of 175 when each year has its own shock. Is there an estimate that
    does, or a version of 175 that allows the dependence between cohorts? At what price in the constant, and what do unequal year volumes do?
-   *Answer (Finding 182):* no estimate meets 175's condition (proved), but the bound holds without it: residuals after each year's volume-weighted average raise the cap by 18 times the noisiest cohort's noise, not by anything that grows with `J`, for any claims law with a variance and any common added shocks. Unequal years without a shock: a kurtosis-free estimate exists if and only if no year has more than half of the cohort's volume (by hand). In practice: protocol S236 (`studies/runs/year-effect-score.js`, not run).
+   *Answer (Finding 182):* no estimate meets 175's condition (proved), but the bound holds without it: residuals after each year's volume-weighted average raise the cap by 18 times the noisiest cohort's noise, not by anything that grows with `J`, for any claims law with a variance and any common added shocks. Unequal years without a shock: a kurtosis-free estimate exists if and only if no year has more than half of the cohort's volume (by hand). In 40 worlds (S236): better where cohorts differ, a little worse where all are equal.
    *Left:* unequal year volumes *with* a shock (weighted least squares did well in computations, no proof); the unequal-years estimate in Lean; the constant 18 (largest seen 1.6).
    *Tried and stopped:* the plain instead of the volume-weighted year average (counterexample).
 4. **Stretch, only if 1 to 3 are done or stopped.** Finding 176 with the variance of the cohort's mean unknown. By hand no rule beats own experience at two years, and from
