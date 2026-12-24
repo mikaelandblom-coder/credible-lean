@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-24) Finding 183 in the appendix "Findings", beside 176: two years never, three or more `0.982v`.
 - [ ] (2026-12-24) Finding 182 in the appendix "Findings" and beside the score with own `sⱼ` (175): the residual estimate, `24 v_max`, and the three-year formula for unequal years (by hand, so without a Lean link).
 - [ ] (2026-12-24) Finding 181 in the appendix "Findings". Formulas to add: the balanced rate, `2√2·φ·√(AV)`, the test with `(1 − g)²` and `g < 1 − 1/√(2 − c)`.
 - [ ] (2026-12-24) Findings 178, 179, 180 in the appendix "Findings". Formulas to add: `6√(Vv) + 2v` at equal volumes and the constant with `δ` (178); `T` in place of `t`, `D/T² + β`, `D` = 1 or 5/2, and the limit for the whole procedure (179); `(√X + c√(1/α − 1)σ)² ≤ σ²S` as the border no test can cross with uncorrelated cohorts (180).

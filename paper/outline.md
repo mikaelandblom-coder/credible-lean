@@ -133,6 +133,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] (2026-12-24) Finding 177: §5 or §8, one sentence: a common added year shock does not change what choosing `k` costs when the average is fitted; with a given tariff it does.
 - [ ] (2026-12-24) Finding 175: §5, one sentence where the price of choosing `k` is told: it holds with own noise variances if each cohort's own estimate is used, not a pooled one.
+- [ ] (2026-12-24) Finding 183: with 176, one sentence: without a known noise variance a guard against rare claims needs three separate years; with two it is impossible.
 - [ ] (2026-12-24) Finding 182: §5, one sentence with 175: with year effects take each year's volume-weighted average off before estimating a cohort's own noise.
 - [ ] (2026-12-24) Finding 181: §8 (or §5), one paragraph on inflation and weather: a shock that multiplies moves the *total* of credibility rates when large and small cohorts lie at different levels; keep the total by one added constant; what is left is small if the shock is small against how well the cohorts can be told apart.
 - [ ] (2026-12-24) Findings 178, 179, 180: §5, beside 173, 174: "and for the `k` I actually fitted?": yes from separate years, but only from about 1000 cohorts at equal volumes and 10,000 at unequal ones; from the averages alone never. The price of choosing `k` (167, 175) holds for any claims law with a variance.

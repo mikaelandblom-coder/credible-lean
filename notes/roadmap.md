@@ -219,10 +219,10 @@ skewed claims, `k` and the average fitted on the same data.
 3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
    two separate years did better for one cohort (0.80 against 1; 22 laws; computed). Is that true for every law? How much can be gained as a function of the number of
    years, and does it add up over cohorts?
-   *Answer (Finding 176):* yes, for every law with a variance: price at most 0.93 of own experience's, from two years on, given tariff, known variance of the mean; it adds up. *Left:* the best constant (9/16 computed at two years, a floor there); more years than two; the variance not known (from three years on, computed only); the fitted average in Lean.
+   *Answer (Finding 176):* yes, for every law with a variance: price at most 0.93 of own experience's, from two years on, given tariff, known variance of the mean; it adds up. *Left:* the best constant (9/16 computed at two years, a floor there); more years than two; the variance not known (→ 2o, 4); the fitted average in Lean.
 4. **Stretch: years that share a common shock.** Which of Findings 167, 170 and 171 survive when all cohorts have correlated noise and the correlation is fitted on the
    same data?
-   *Answer (Finding 177):* an added common shock: all three survive with the average fitted, if the noise estimates are free of the shock (167, 175; with a shock each year a pooled two-way estimate is, the usual own ones are not) or right on average (170, 171); with a given tariff 167 fails. *Left:* own estimates under a year shock; shocks that multiply the levels, year volumes that are not proportional, equal correlation with unequal volumes: order `J` returns; a score that knows the correlation is not studied.
+   *Answer (Finding 177):* an added common shock: all three survive with the average fitted, if the noise estimates are free of the shock (167, 175; with a shock each year a pooled two-way estimate is, the usual own ones are not) or right on average (170, 171); with a given tariff 167 fails. *Left:* own estimates under a year shock (→ 2o, 3); shocks that multiply the levels (→ 2o, 2), year volumes that are not proportional, equal correlation with unequal volumes: order `J` returns; a score that knows the correlation is not studied.
 
 ### 2o. More general, round seven (2026-12-24): does the gain survive real data?
 What 2n left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, 2 to 10 years,
@@ -249,6 +249,8 @@ skewed claims, the average fitted on the same data.
    *Tried and stopped:* the plain instead of the volume-weighted year average (counterexample).
 4. **Stretch, only if 1 to 3 are done or stopped.** Finding 176 with the variance of the cohort's mean unknown. By hand no rule beats own experience at two years, and from
    three years on a rule did better in computations. Is that true for every claims law, and with what constant?
+   *Answer (Finding 183):* yes, from three years on, for every law with a variance: price at most `0.982v` for every number of years; with two years no rule can (both in Lean).
+   *Left:* the constant (computed about 0.76 to 0.82 for a stronger step, floors by hand 0.75 at three years falling to `1/e`); unequal volumes; a fitted average.
 
 ## 3. Open problems (research questions)
 
