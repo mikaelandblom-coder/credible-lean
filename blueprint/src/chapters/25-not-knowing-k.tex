@@ -1,0 +1,240 @@
+\chapter{What it costs not to know \texorpdfstring{$k$}{k}}
+
+A rate $y_j - c_j(y_j - m)$, $c_j = k/(w_j + k)$, with $k$ chosen on the same data, against the best fixed $k$ for that portfolio (``the price''), against own
+experience, and cohort by cohort. Levels $\mu_j$ are any fixed numbers, own means $y_j = \mu_j + \varepsilon_j$, loss $\sum w_j(\text{rate}_j - \mu_j)^2$, own
+experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only, except \cref{thm:KFloorNormal}.
+
+\section{From above: the unbiased score}
+
+\begin{lemma}[The largest partial sum, for all falling weights at once]\label{lem:MonotoneMax}
+  \lean{Credibility.KPrice.pmax,
+        Credibility.KPrice.pcross,
+        Credibility.KPrice.pmax_nonneg,
+        Credibility.KPrice.sum_le_pmax,
+        Credibility.KPrice.sum_mul_le_aux,
+        Credibility.KPrice.sum_mul_le_pmax,
+        Credibility.KPrice.sq_pmax_le_aux,
+        Credibility.KPrice.sq_pmax_le,
+        Credibility.KPrice.pmax_le_sum_abs,
+        Credibility.KPrice.measurable_pmax,
+        Credibility.KPrice.memLp_pmax,
+        Credibility.KPrice.pcross_mean,
+        Credibility.KPrice.integral_sq_pmax_le,
+        Credibility.KPrice.exists_uniform_bound}
+  \leanok
+  $X_j$ independent, mean zero, in $L^2$. There is $M \ge 0$ in $L^2$ with $\sum r_jX_j \le M$ for every $r_j \in [0,1]$ that does not rise with $w_j$, and $\mathbb E M^2 \le 4\sum\mathbb E X_j^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Summation by parts bounds the sum by the largest partial sum in volume order; its square is at most $4S_n^2$ minus terms of mean zero (Doob).
+\end{proof}
+
+\begin{definition}[Loss and score of a credibility constant]\label{def:KScore}
+  \lean{Credibility.KPrice.shrink,
+        Credibility.KPrice.loss,
+        Credibility.KPrice.score,
+        Credibility.KPrice.rest,
+        Credibility.KPrice.fluct,
+        Credibility.KPrice.rateP,
+        Credibility.KPrice.volScore}
+  \leanok
+  $p = 1/(1 + k)$, $c_j = (1 - p)/(1 - p + pw_j)$. Score: $\sum w_j(\text{rate}_j - y_j)^2 - 2s\sum c_j(1 - w_j/\sum w)$, $s$ an estimate of $\sigma^2$; for a fitted tariff, one minus the cohort's own weight in it.
+\end{definition}
+
+\begin{lemma}[The credibility taken away, and the smallest score]\label{lem:KShrink}
+  \lean{Credibility.KPrice.shrink_denom_pos,
+        Credibility.KPrice.shrink_one,
+        Credibility.KPrice.shrink_nonneg,
+        Credibility.KPrice.shrink_le_one,
+        Credibility.KPrice.continuousOn_shrink,
+        Credibility.KPrice.exists_ratio,
+        Credibility.KPrice.exists_least,
+        Credibility.KPrice.exists_min_score}
+  \leanok
+  \uses{def:KScore}
+  $c_j \in [0,1]$; a larger $p$ multiplies all $c_j$ by factors in $[0,1]$ that do not rise with $w_j$; a smallest score exists.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Elementary; compactness of $[0,1]$.
+\end{proof}
+
+\begin{lemma}[In every data set]\label{lem:KPathwise}
+  \lean{Credibility.KPrice.sum_sq_rest,
+        Credibility.KPrice.lev_le_one,
+        Credibility.KPrice.loss_eq_score,
+        Credibility.KPrice.loss_le_pathwise}
+  \leanok
+  \uses{def:KScore}
+  The loss of the score's choice is at most the loss at any $p$ plus noise terms that do not depend on the choice.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:KShrink}
+  Two cases: the choice shrinks no more than a fixed amount, or the noise or its estimate is far too large.
+\end{proof}
+
+\begin{theorem}[The price of the score is at most of order $\sqrt J$]\label{thm:KScorePrice}
+  \lean{Credibility.KPrice.integral_le_sqrt,
+        Credibility.KPrice.integrable_mul₂,
+        Credibility.KPrice.integrable_add₂,
+        Credibility.KPrice.integrable_sub₂,
+        Credibility.KPrice.integral_lin_mul,
+        Credibility.KPrice.sq_total,
+        Credibility.KPrice.integral_loss_le,
+        Credibility.KPrice.integral_volScore_le,
+        Credibility.KPrice.integral_tariffScore_le}
+  \leanok
+  \uses{def:KScore}
+  Independent cohorts, $\operatorname{Var}\varepsilon_j = \sigma^2/w_j$, $\operatorname{Var}(w_j\varepsilon_j^2) \le \kappa\sigma^4$; $s \ge 0$ from any data, $\mathbb E(s - \sigma^2)^2 \le \kappa'\sigma^4/J$. The $k$ with the smallest score has mean loss at most that of every fixed $k$ plus $\sigma^2\bigl[(2\sqrt{72 + 8\kappa} + 2\sqrt{\kappa'})\sqrt J + 6q + 23(\kappa + \kappa')\bigr]$, with $q = 1$ for the volume-weighted average, $q = 0$ for a given tariff.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:KPathwise, lem:MonotoneMax, lem:KShrink}
+  \cref{lem:KPathwise} with the uniform bound of \cref{lem:MonotoneMax}, once for the noise of the score and once per fitted column.
+\end{proof}
+
+\begin{remark}[Finding 167]\label{rem:KScorePrice}
+  \uses{thm:KScorePrice}
+  A cap on a loss, never a gain; with normal noise and five years a number below own experience's error only from about $530$ cohorts. It needs one noise variance per unit of volume and independent cohorts.
+% novelty: N46 2026-12-24
+\end{remark}
+
+\section{From below}
+
+\begin{definition}[Two portfolios one cannot tell apart]\label{def:KFloor}
+  \lean{Credibility.KPrice.vec,
+        Credibility.KPrice.risk}
+  \leanok
+  \uses{def:KScore}
+  $n$ cohorts of volume $N$ at the tariff, one of volume $1$ at distance $D$; mean loss of a rule for $p$.
+\end{definition}
+
+\begin{theorem}[A floor for every rule that chooses one $k$, any claims laws]\label{thm:KFloor}
+  \lean{Credibility.KPrice.measurable_vec,
+        Credibility.KPrice.le_loss_two,
+        Credibility.KPrice.le_two_mistakes,
+        Credibility.KPrice.loss_le_two,
+        Credibility.KPrice.measurable_sumsq,
+        Credibility.KPrice.le_risk,
+        Credibility.KPrice.floor_sum,
+        Credibility.KPrice.risk_average,
+        Credibility.KPrice.risk_own,
+        Credibility.KPrice.exists_floor}
+  \leanok
+  \uses{def:KFloor}
+  If the small cohort's noise confuses two of its levels, squared $n \mp g$, with total probability at least $\tau$, and $\operatorname{Var}\sum e_b^2 \le \beta n$: for $N$ large the prices of any measurable rule in the two portfolios add up to at least $\tau(g - \sqrt{\beta n}) - (1 - \tau)\beta n/(4g) - 1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:KShrink}
+  In one portfolio the average is best, in the other own experience; the noise of the large cohorts decides which is better in the data at hand, not which is right.
+\end{proof}
+
+\begin{theorem}[Normal noise: at least of order $\sqrt J$]\label{thm:KFloorNormal}
+  \lean{Credibility.KPrice.hasDerivAt_pdf,
+        Credibility.KPrice.integrable_pow_pdf,
+        Credibility.KPrice.integral_sq_pdf,
+        Credibility.KPrice.integral_four_pdf,
+        Credibility.KPrice.integral_sq_gaussian,
+        Credibility.KPrice.integral_sq_sub_one_sq,
+        Credibility.KPrice.gaussian_mills,
+        Credibility.KPrice.overlap_gaussian,
+        Credibility.KPrice.tail_bound,
+        Credibility.KPrice.exists_normal_floor}
+  \leanok
+  \uses{def:KFloor}
+  $n \ge 100$ large cohorts, normal noise with known variance, given tariff. For every measurable rule for $k$ there are a level of the small cohort and a fixed $k$ whose mean loss is lower by at least $(\sqrt n/60 - 1)\sigma^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:KFloor}
+  Two levels three standard errors apart are confused with total probability at least $0.119$.
+\end{proof}
+
+\begin{definition}[A rare large claim]\label{def:Coin}
+  \lean{Credibility.KPrice.coin,
+        Credibility.KPrice.coinRisk}
+  \leanok
+  $\pm K$ with probability $1/(2K^2)$ each, else $0$: mean $0$, variance $1$, kurtosis $K^2$. Mean loss of a rule for the rates.
+\end{definition}
+
+\begin{theorem}[Any claims law: no rule on the own means guards better than own experience]\label{thm:LawFree}
+  \lean{Credibility.KPrice.one_div_sq_le,
+        Credibility.KPrice.integral_coin,
+        Credibility.KPrice.isProbabilityMeasure_coin,
+        Credibility.KPrice.integral_id_coin,
+        Credibility.KPrice.integral_sq_coin,
+        Credibility.KPrice.integral_four_coin,
+        Credibility.KPrice.coin_real_ge,
+        Credibility.KPrice.coin_real_zero_ge,
+        Credibility.KPrice.ae_coin,
+        Credibility.KPrice.integrable_coin,
+        Credibility.KPrice.sum_le_integral,
+        Credibility.KPrice.real_pi_single_ge,
+        Credibility.KPrice.real_pi_zero_ge,
+        Credibility.KPrice.measurable_err,
+        Credibility.KPrice.sq_le_of_bounded,
+        Credibility.KPrice.exists_risk_ge,
+        Credibility.KPrice.integral_coord,
+        Credibility.KPrice.coinRisk_own,
+        Credibility.KPrice.coinRisk_average,
+        Credibility.KPrice.exists_tariff_price_ge,
+        Credibility.KPrice.exists_average_price_ge}
+  \leanok
+  \uses{def:Coin}
+  Any volumes, any measurable rule that makes the rates from the own means, $\delta > 0$: there are a law of \cref{def:Coin} and levels where the rule loses at least $(J - \delta)\sigma^2$ more than the right tariff, and ones where it loses at least $(J - 1 - \delta)\sigma^2$ more than the volume-weighted average. Own experience loses $J\sigma^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  If its loss without a level is small, the rule must nearly keep every outlying mean, since it can be a level; then it pays for every rare claim.
+\end{proof}
+
+\begin{remark}[Finding 168]\label{rem:KFloor}
+  \uses{thm:KFloorNormal, thm:LawFree, thm:KScorePrice}
+  For normal noise and rules that choose one $k$, floor and ceiling meet in order, $\sqrt J$, not in the constant. Over all claims laws together the price is all of own experience's error, so a guarantee must depend on the kurtosis, or on more than one mean per cohort. Floors: no gain is shown.
+% novelty: N47 2026-12-24
+\end{remark}
+
+\section{One valley or two}
+
+\begin{definition}[The mean error as a function of $k$]\label{def:OneValley}
+  \lean{Credibility.OneValley.err,
+        Credibility.OneValley.gain,
+        Credibility.OneValley.cost}
+  \leanok
+  \uses{def:KScore}
+  $\sum\bigl[c_j^2b_j + n_j(1 - c_j)^2\bigr]$ plus what does not depend on $k$, written out in the Lean definition.
+\end{definition}
+
+\begin{theorem}[At most four: one valley]\label{thm:OneValley}
+  \lean{Credibility.OneValley.integral_loss_eq_err,
+        Credibility.OneValley.hasDerivAt_err,
+        Credibility.OneValley.ratio_mono,
+        Credibility.OneValley.error_le_max}
+  \leanok
+  \uses{def:OneValley}
+  It is the mean loss, for a given tariff and for the volume-weighted average, any claims law. If $\max w \le 4\min w$ and $k_1 \le k_2 \le k_3$, the error at $k_2$ is at most the larger of those at $k_1$ and $k_3$, for all levels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The ratio of the two parts of the derivative is monotone, pair by pair of cohorts, exactly when their volumes are within a factor four.
+\end{proof}
+
+\begin{theorem}[Above four: two valleys]\label{thm:TwoValleys}
+  \lean{Credibility.OneValley.exists_two_valleys}
+  \leanok
+  \uses{def:OneValley}
+  For every $r > 4$ there are a number of cohorts of volume $r$, one of volume $1$ and a level for which the error at some $k$ lies above that at a smaller and at a larger one.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:OneValley}
+  At $k = 1$ for volume $r$ near the point where the pair's ratio falls.
+\end{proof}
+
+\begin{remark}[Finding 169]\label{rem:OneValley}
+  \uses{thm:OneValley, thm:TwoValleys}
+  A border read off the volumes. It is about the mean error; the score from one data set can have two valleys below four too, so search the whole curve. It shows no gain.
+% novelty: N48 2026-12-24
+\end{remark}

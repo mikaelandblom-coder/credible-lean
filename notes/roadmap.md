@@ -175,7 +175,7 @@ What 2k left open, in order of use for pricing. The questions as asked, then the
 
 Not now: 2k item 6 (the loop with `κ` re-estimated); the sharp constants of 161 to 163.
 
-### 2m. More general, round five (2026-12-24): what does it cost not to know `k`?
+### 2m. More general, round five (2026-12-24): what does it cost not to know `k`? Items 1 to 3 done, 4 in part
 What 2l left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, short histories,
 skewed claims, `k` and the average fitted on the same data.
 
@@ -184,6 +184,10 @@ skewed claims, `k` and the average fitted on the same data.
    (a) *A floor:* how much must every estimator of `k` lose in some portfolio, as a function of the number of cohorts and the volumes?
    (b) *A ceiling:* is there an estimator that stays within a constant of that floor for all volumes and levels, for which claims laws, and
    is it one we already have? (c) If the two do not meet: exactly what is open? Known so far: a guess by hand of order `√J`, not proved.
+   *Answer (Findings 167, 168, 169):* order `√J` cohorts' noise. (a) Normal noise: every rule that chooses one `k` loses `√n/60 − 1` in some portfolio. (b) The unbiased score stays within a constant times `√J`, any claims law with a bounded kurtosis; no named fit uses it.
+   (c) *Left:* the constant (computed 0.35 to 0.56 below, 0.9 to 1.4 above); the floor as a function of the volumes: guess, bounded in `J` when they lie within a factor four, where the mean error has one valley (169; needs a bound on the kurtosis); the ceiling for the average in the
+   rates' own weights (sketch: an extra `(log J)^¼`) and for unequal noise variances with each cohort's own `sⱼ` in the score (with a pooled one it is false, `J/4`); a rule on the separate years that guards better than own experience for all claims laws (computed for one cohort, 0.80 against 1).
+   Mixing several `k` avoids the `√J` under normal noise with known variance (Bellec & Yang 2019): not tried here for claims.
 2. **The fit we use.** Finding 164's guarantee has one common noise variance and no correlations. What survives when each cohort's noise
    variance and a common correlation are fitted on the same data, as in `corrBS/3` with either `τ̂²`? What breaks it, and what is the least change that
    restores a guarantee?

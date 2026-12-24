@@ -159,10 +159,17 @@ import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift
 import Credibility.Selection.ClipHeldOut
+import Credibility.Selection.MonotoneMax
+import Credibility.Selection.ScorePath
+import Credibility.Selection.ScorePrice
+import Credibility.Selection.OneValley
+import Credibility.Selection.KFloor
+import Credibility.Selection.LawFree
 import Credibility.Fitting.LineResiduals
 import Credibility.Moments.LineResidualsMoments
 import Credibility.Distribution.VarianceFunction
 import Credibility.Distribution.RatioUnits
+import Credibility.Distribution.KFloorNormal
 import Credibility.Models.Crossed
 import Credibility.Fitting.CrossedEstimation
 import Credibility.Moments.CrossedMoments

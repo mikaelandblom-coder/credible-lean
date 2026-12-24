@@ -163,6 +163,9 @@ How far this goes:
   in the fitted noise units. A cap, not a gain: in ordinary worlds Fay–Herriot was behind the default in 32 of 48 (S100), and with 50 cohorts and a small one 5 to 7 standard errors out it was also the worse one. So this is no reason to switch;
   it tells which portfolios to look at: a small cohort far out beside much larger ones. Taking the larger of the two `τ̂²` was tried and dropped (S233): it
   protected a far-out cohort as Fay–Herriot does, but cost up to 6.6 points of own experience's error against the default in ordinary worlds (the largest with no real differences between cohorts and unequal volumes; limit set beforehand: 5).
+  adjustment by `min(1, √(B/G))`; the total error is then on average at most four times own experience's, whatever the fit, if `B` is right on average or below (uncorrelated years, variance inversely proportional to volume). For each cohort: move it at most `c` of its own standard errors;
+- **Choosing `k` by a score** (Findings 167–169; no named fit does it). The unbiased score is within a constant times `√J` cohorts' noise of the best `k`, for independent cohorts with one noise variance per unit of volume; no rule that chooses one `k` has a better order in the worst portfolio. With unequal noise
+  variances and a pooled `σ̂²` it can cost `J/4`. Search the whole curve: the score can have two valleys.
 - **The Fay–Herriot `τ̂²`** (`fhTau`, `fitVC(d, { tau: 'fh' })`, not a default; Finding 145). Its mean is at
   least as large on unbiased *estimated* noise variances as on the true ones, when the estimates are unbiased
   given the cohort means and positive definite (normal noise, or variances from other data). With skewed claims
