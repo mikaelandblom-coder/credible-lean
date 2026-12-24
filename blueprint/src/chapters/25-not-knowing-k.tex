@@ -39,7 +39,7 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
         Credibility.KPrice.volScore}
   \leanok
   \uses{def:SmallCohort}
-  $p = 1/(1 + k)$, $c_j = (1 - p)/(1 - p + pw_j)$. Score: $\sum w_j(\text{rate}_j - y_j)^2 - 2s\sum c_j(1 - w_j/\sum w)$, $s$ an estimate of $\sigma^2$; for a fitted tariff, one minus the cohort's own weight in it.
+  $p = 1/(1 + k)$, $c_j = (1 - p)/(1 - p + pw_j)$. Score: $\sum w_j(\text{rate}_j - y_j)^2 - 2s\sum c_j(1 - w_j/\sum w)$, $s$ an estimate of $\sigma^2$ (in general one $s_j$ per cohort); for a fitted tariff, one minus the cohort's own weight in it.
 \end{definition}
 
 \begin{lemma}[The credibility taken away, and the smallest score]\label{lem:KShrink}
@@ -80,8 +80,10 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
         Credibility.KPrice.integrable_mul₂,
         Credibility.KPrice.integrable_add₂,
         Credibility.KPrice.integrable_sub₂,
+        Credibility.KPrice.integral_lin_mul_own,
         Credibility.KPrice.integral_lin_mul,
         Credibility.KPrice.sq_total,
+        Credibility.KPrice.integral_loss_le_gen,
         Credibility.KPrice.integral_loss_le,
         Credibility.KPrice.integral_volScore_le,
         Credibility.KPrice.integral_tariffScore_le}
@@ -319,4 +321,188 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
 \begin{remark}[Finding 172]\label{rem:GammaAverage}
   \uses{thm:GammaAverage, thm:SpreadNormal}
   By hand: with $h$ the total pull this turns Theorem~\ref{thm:SpreadNormal}'s stated error into one made of data only when $\sigma^2$ is estimated, on average $0$ to $4\sigma^2$ too large. The bound $2J + 1$ of the remark~\ref{rem:SpreadNormal} (Finding 165) is false for some skewed laws with very unequal volumes.
+\end{remark}
+
+\section{A gain the data can show}
+
+Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) against $d_j$ ($0$: own experience, $1$: the average); $h_j = w_j/\sum w$, or a cohort's own weight in a fitted tariff with orthonormal columns.
+
+\begin{definition}[Mean gain, total error, what is seen]\label{def:Gain}
+  \lean{Credibility.GainShown.proj,
+        Credibility.GainShown.gain,
+        Credibility.GainShown.err,
+        Credibility.GainShown.total,
+        Credibility.GainShown.seen,
+        Credibility.KPrice.volCol}
+  \leanok
+  \uses{def:KScore}
+  $a_j$ the levels' distances in own-noise units: mean gain $G = \sigma^2\sum(2(c_j - d_j) - (c_j^2 - d_j^2))(1 - h_j) - \sum(c_j^2 - d_j^2)a_j^2$; seen: $X = \sum(c_j^2 - d_j^2)w_j(y_j - \bar y)^2$.
+\end{definition}
+
+\begin{lemma}[The gain is the mean difference in error]\label{lem:Gain}
+  \lean{Credibility.GainShown.rest_eq,
+        Credibility.GainShown.proj_comm,
+        Credibility.GainShown.proj_mul,
+        Credibility.GainShown.proj_self,
+        Credibility.GainShown.sum_proj_sq,
+        Credibility.GainShown.sum_mul_rest,
+        Credibility.GainShown.sum_rest_sq_le,
+        Credibility.GainShown.integral_lin_sq,
+        Credibility.GainShown.integral_err,
+        Credibility.GainShown.integral_gain,
+        Credibility.GainShown.volCol_err,
+        Credibility.GainShown.volCol_adj,
+        Credibility.KPrice.volCol_sq,
+        Credibility.KPrice.volCol_orth,
+        Credibility.KPrice.volCol_rest}
+  \leanok
+  \uses{def:Gain}
+  Uncorrelated own means with mean zero noise of variance $\sigma^2/w_j$: mean error of $d$ minus that of $c$ is $G$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  The projection orthogonal to the fitted columns is symmetric and idempotent.
+\end{proof}
+
+\begin{theorem}[A stated error for any claims law]\label{thm:GainShown}
+  \lean{Credibility.GainShown.cantelli,
+        Credibility.GainShown.levels_le,
+        Credibility.GainShown.gain_shown,
+        Credibility.GainShown.vol_gain_shown}
+  \leanok
+  \uses{def:Gain}
+  $0 \le d_j \le c_j$, $c_j^2 - d_j^2 \le \gamma^2$, $S = \sum(2(c_j - d_j) - (c_j^2 - d_j^2))(1 - h_j) \ge 0$. If $\Pr(\sigma_L^2 > \sigma^2) \le \beta$, then $L = \sigma_L^2S - (\sqrt X + t\gamma\sigma_L)^2$ is both positive and above $G$ with probability at most $1/(1 + t^2) + \beta$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Gain}
+  $\sqrt X \ge$ a linear statistic with mean $\sqrt{\sum(c_j^2 - d_j^2)a_j^2}$ and standard deviation at most $\gamma\sigma$; Cantelli.
+\end{proof}
+
+\begin{theorem}[A lower limit for the noise variance, any law]\label{thm:LowerLimit}
+  \lean{Credibility.GainShown.prod_ge_le,
+        Credibility.GainShown.prod_anti,
+        Credibility.GainShown.lower_limit}
+  \leanok
+  $s_j \ge 0$ independent with mean at most $\sigma^2$, $\eta \in [0,1]$ fixed: a number $x > 0$ with $\prod(1 + \eta(s_j/x - 1)) \ge 1/\beta$ exceeds $\sigma^2$ with probability at most $\beta$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The product falls in $x$ and has mean at most $1$ at $x = \sigma^2$; Markov.
+\end{proof}
+
+\begin{corollary}[Every number from the data]\label{cor:GainShownOwn}
+  \lean{Credibility.GainShown.vol_gain_shown_own}
+  \leanok
+  \uses{def:Gain}
+  Theorem~\ref{thm:GainShown} with $\sigma_L^2$ from Theorem~\ref{thm:LowerLimit} and each cohort's own noise estimate.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:GainShown, thm:LowerLimit}
+  Put the second into the first.
+\end{proof}
+
+\begin{theorem}[A gain at $k_0$ is a gain at smaller $k$]\label{thm:GainSmaller}
+  \lean{Credibility.GainShown.antitone_ratio,
+        Credibility.GainShown.gain_smaller}
+  \leanok
+  \uses{def:Gain}
+  Against own experience, if $k_0$ is at most the smallest volume $w_1$, or all volumes are at most $5w_1$: for $k \le k_0$ the mean gain at $k$ is at least $(k(w_1 + k_0)/(k_0(w_1 + k)))^2$ times a positive one at $k_0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The net gain per cohort, divided by that at $k_0$, does not rise with the volume.
+\end{proof}
+
+\begin{definition}[Noise with a kurtosis bound]\label{def:GainNoise}
+  \lean{Credibility.GainShown.Noise}
+  \leanok
+  Independent cohorts, four moments, $\operatorname{Var}(w_j\varepsilon_j^2) \le K\sigma^4$, $K \ge 2$; $s \ge 0$ unbiased with relative standard error at most $r$, in any dependence on the claims.
+\end{definition}
+
+\begin{theorem}[With a kurtosis bound: mean gain, this portfolio, the average]\label{thm:GainKurt}
+  \lean{Credibility.GainShown.integral_add_sq_le,
+        Credibility.GainShown.quad_noise,
+        Credibility.GainShown.noise_le,
+        Credibility.GainShown.sum_proj_le,
+        Credibility.GainShown.sum_mul_sq,
+        Credibility.GainShown.sum_sq_form_le,
+        Credibility.GainShown.Noise.tail,
+        Credibility.GainShown.adj_eq,
+        Credibility.GainShown.lin_le,
+        Credibility.GainShown.never_le,
+        Credibility.GainShown.yes_le,
+        Credibility.GainShown.gain_shown_kurt,
+        Credibility.GainShown.realised_shown,
+        Credibility.GainShown.average_shown,
+        Credibility.GainShown.noise_vol,
+        Credibility.GainShown.vol_gain_shown_kurt,
+        Credibility.GainShown.vol_realised_shown,
+        Credibility.GainShown.vol_average_shown}
+  \leanok
+  \uses{def:Gain, def:GainNoise}
+  Each with probability at most $1/(1 + t^2)$ of a false yes: $(2\sum(c_j - d_j)(1 - h_j) - m)s - X$ as a bound for $G$; the same with a larger $m$ for the gain realised in this portfolio; and, for $c \le d$, the test that $c$ has the smaller mean error, in particular than the average.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Gain, thm:GainShown}
+  The noise of the quadratic form is bounded through its matrix, the independence and $K$; then Cantelli.
+\end{proof}
+
+\begin{remark}[Finding 173]\label{rem:GainShown}
+  \uses{cor:GainShownOwn, thm:GainSmaller, thm:GainKurt}
+  The first bound here that shows a gain, also for skewed claims: from about $100$ cohorts for a cautious $k$, $300$ to $1000$ or more for the right one (computed, five years). One noise variance per unit of volume; $k$ fixed beforehand; the mean over the claims' chance, except where ``this portfolio'' is said.
+% novelty: N50 2026-12-24
+\end{remark}
+
+\section{What no data can show}
+
+\begin{lemma}[Any data fit any levels]\label{lem:AnyLevels}
+  \lean{Credibility.GainShown.cell,
+        Credibility.GainShown.integrable_cell,
+        Credibility.GainShown.integral_cell,
+        Credibility.GainShown.isProbabilityMeasure_cell,
+        Credibility.GainShown.cell_real_ge,
+        Credibility.GainShown.IsNoise,
+        Credibility.GainShown.exists_world,
+        Credibility.GainShown.ownMean}
+  \leanok
+  For any table $y$, levels $M$ and $\delta > 0$ there are independent two-point laws with these levels and variances $\sigma^2/w_i$ that give exactly $y$ with probability at least $1 - \delta$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Each cell has its value but for a rare event that carries the rest of the mean and of the variance.
+\end{proof}
+
+\begin{theorem}[No test for this portfolio, none against the average]\label{thm:GainNever}
+  \lean{Credibility.GainShown.realised_never,
+        Credibility.GainShown.gain_equal,
+        Credibility.GainShown.average_never}
+  \leanok
+  \uses{lem:AnyLevels, def:Gain}
+  A test that wrongly says ``the rule beat own experience here'' with probability at most $\alpha < 1$ in all such worlds never says it, whatever it reads off the separate years. Nor does one that says ``the levels differ''; and with equal levels no credibility beats the average.
+\end{theorem}
+\begin{proof}
+  \leanok
+  In the world whose levels are the own means, own experience has no error.
+\end{proof}
+
+\begin{theorem}[A ceiling for the mean gain, and the price of kurtosis]\label{thm:GainCeiling}
+  \lean{Credibility.GainShown.ceiling,
+        Credibility.GainShown.realised_floor,
+        Credibility.GainShown.realised_floor_card}
+  \leanok
+  \uses{lem:AnyLevels, def:Gain}
+  From the own means, $\sigma^2$ known: a law-free lower bound for $G$ with error at most $\alpha < 1$ is at most $\max(0, \sigma^2S - X)$ in every data set. With one rare claim of $\pm B$ standard errors a test for this portfolio needs $(B^2 - 1)\ln(1/\alpha)$ cohorts before it can say yes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The world whose levels are the own means again; with bounded kurtosis it has probability at least $(1 - 1/B^2)^J$.
+\end{proof}
+
+\begin{remark}[Finding 174]\label{rem:GainNever}
+  \uses{thm:GainNever, thm:GainCeiling}
+  A bound on the kurtosis from outside is enough for both impossible questions (Theorem~\ref{thm:GainKurt}); one common noise variance is enough for the mean gain over own experience (Theorem~\ref{thm:GainShown}).
+% novelty: N50 2026-12-24
 \end{remark}

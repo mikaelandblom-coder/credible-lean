@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-629 papers: 160 full text, 346 abstract only, 90 not read, 33 not stated; 144 in references.tex.
+644 papers: 160 full text, 358 abstract only, 93 not read, 33 not stated; 144 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -32,11 +32,13 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Arlot & Bach | 2009 | Data-driven calibration of linear estimators with minimal penalties | §10dg | abstract only | no |
 | Arlot & Celisse | 2010 | A survey of cross-validation procedures for model selection | §10ah | not read | no |
 | Armstrong, Kolesár & Plagborg-Møller | 2022 | Robust Empirical Bayes Confidence Intervals | §10bt | abstract only | no |
+| Asimit, Chen & Lassance | 2026 | , abstract only. Shrinkage of means without normality. For us: compare (173): no stated error for the data at hand seen. - | §10dj | abstract only | no |
 | Atanasiu | 2007 | Insurance problems obtained using the software package CRAC 2.0 | §10ao | abstract only | no |
 | Atiqullah | 1962 | On the effect of non-normality on the estimation of components of variance | §10l | not read | no |
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
 | Avanzi, Taylor & Wong | 2016 | Correlations between insurance lines of business: an illusion or a real phenomenon? | §10bd, §10bi, §10au | full text | yes |
 | Avanzi–Taylor–Wong | 2018 | Common shock models for claim arrays | §10bn | full text | no |
+| Bahadur & Savage | 1956 | The nonexistence of certain statistical procedures in nonparametric problems | §10dj | not read | no |
 | Bai & Ng | 2002 | Determining the number of factors in approximate factor models | §10h | not read | no |
 | Bai | 2003 | Inferential theory for factor models of large dimensions | §10h | not read | no |
 | Bai | 2009 | Panel data models with interactive fixed effects | §9, §10d | not read | no |
@@ -53,6 +55,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Bell, Datta & Ghosh | 2013 | Benchmarking small area estimators | §4, §10ak | abstract only | yes |
 | Bellec & Yang | 2019 | The cost-free nature of optimally tuning Tikhonov regularizers and other ordered smoothers | §10de, §10di | abstract only | no |
 | Benavent & Morales | 2016 | Multivariate Fay–Herriot models for small area estimation | §10bi | abstract only | yes |
+| Beran | 1996 | . Confidence balls around shrinkage estimates through the estimated loss, normal noise. For us: compare (173 (e)): the same error order `√J`. - | §10dj | abstract only | no |
+| Beran & Dümbgen | 1998 | Modulation of estimators and confidence sets | §10dj | abstract only | no |
 | Berg & Fuller | 2018 | Benchmarked small area prediction | §10ak | not read | no |
 | Berger | 1976 |  | §10dh | abstract only | no |
 | Bergmeir, Hyndman & Koo | 2018 | A note on the validity of cross-validation for evaluating autoregressive time series prediction | §10i | abstract only | no |
@@ -75,7 +79,9 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Boulesteix, Binder & Abrahamowicz | 2018 | On the necessity and design of studies comparing statistical methods | §10cl | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | Selection of rank and basis functions in the spatial random effects model | §10br | abstract only | yes |
 | Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
+| Brandwein & Strawderman | 1990 | Stein estimation: the spherically symmetric case | §10dj | abstract only | no |
 | Braun | 2004 | The prediction error of the chain ladder method applied to correlated run-off triangles | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
+| Bravo & MacGibbon | 1988 | Improved shrinkage estimators for the mean vector of a scale mixture of normals with unknown variance | §10dj | abstract only | no |
 | Brehm | 2002 | Correlation and the aggregation of unpaid loss distributions | §10bm | not read | no |
 | Brown & Cohen | 1974 | Point and confidence estimation of a common mean and recovery of interblock information | §10cv | full text | yes |
 | Brown | 1976 | Asymptotic behavior of MINQUE-type estimators of variance components | §10h | abstract only | no |
@@ -98,6 +104,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
 | Casella | 1980 |  | §10dh | abstract only | no |
 | Casella & Strawderman | 1981 | Estimating a bounded normal mean | §10co | abstract only | no |
+| Catoni | 2012 | Challenging the empirical mean and empirical variance: a deviation study | §10dj | abstract only | no |
 | Cawley & Talbot | 2010 | On over-fitting in model selection and subsequent selection bias in performance evaluation | §10cl | abstract only | no |
 | Cerqueira, Torgo & Mozetič | 2020 | Evaluating time series forecasting models: an empirical study on performance estimation methods | §10cl | abstract only | no |
 | Chandra, Salvati & Chambers | 2007 | Small area estimation for spatially correlated populations: a comparison of direct and indirect model-based methods | §10br | abstract only | no |
@@ -107,7 +114,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
-| Chernousova, Golubev & Krymova | 2013 | Ordered smoothers with exponential weighting | §10di | abstract only | no |
+| Chernousova, Golubev & Krymova | 2013 | Ordered smoothers with exponential weighting | §10di, §10dj | abstract only | no |
 | Chernozhukov et al. | 2018 | Double/debiased machine learning for treatment and structural parameters | §10x | not read | no |
 | Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |
 | Cheung, Yam & Zhang | 2022 | Satisficing credibility for heterogeneous risks | §10ag | abstract only | yes |
@@ -150,6 +157,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Denuit, Hainaut & Trufin | 2019 |  | §10cf | abstract only | no |
 | DerSimonian & Laird | 1986 | Meta-analysis in clinical trials | §10ah | not read | no |
 | DerSimonian & Kacker | 2007 | Random-effects model for meta-analysis of clinical trials: an update | §10dc, §10dd | full text | no |
+| Devroye, Lerasle, Lugosi & Oliveira | 2016 | Sub-Gaussian mean estimators | §10dj | abstract only | no |
 | Dey & Berger | 1983 | On truncation of shrinkage estimators in simultaneous estimation of normal means | §10di | abstract only | no |
 | Dharamshi, Neufeld, Motwani, Gao, Witten & Bien | 2025 | Generalized data thinning using sufficient statistics | §10cc | abstract only | no |
 | Diaconis & Ylvisaker | 1979 | , Ann. Statist. 7: in a one-parameter (natural) exponential family, the conjugate prior on the natural parameter is characterized by `E[E(X\|θ) \| X] = aX + b`. | §10ap, §10aq, §10bi | abstract only | yes |
@@ -191,6 +199,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fisher | 1958 | On grouping for maximum homogeneity | §5, §10q2 | abstract only | yes |
 | Fonseca | 2026 | The decision geometry of covariance estimation for the global minimum-variance portfolio under heavy tails | §10br | abstract only | no |
 | Forni, Hallin, Lippi & Reichlin | 2000 | The generalized dynamic-factor model: identification and estimation | §10h | not read | no |
+| Fourdrinier & Wells | 2012 | On improved loss estimation for shrinkage estimators | §10dj | abstract only | no |
 | Frahm & Memmel | 2010 | Dominating estimators for minimum-variance portfolios | §1 | abstract only | yes |
 | Frees, Young and Luo | 1999 | A longitudinal data analysis interpretation of credibility models | §10f, §10ab, §8 | abstract only | yes |
 | Frees, Young & Luo | 2001 | Case studies using panel data models | §10f, §10ab | not read | yes |
@@ -202,6 +211,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Fung & Xu | 2009 | Variance | §7b, §8, §10z | full text | yes |
 | Furrer, Genton & Nychka | 2006 | Covariance tapering for interpolation of large spatial datasets | §6 | not stated | yes |
 | Fúquene-Patiño | 2026 | On improving the estimates of the sampling variances via Global-Local priors in Small Area Estimation | §10az | abstract only | no |
+| Galtchouk & Pergamenshchikov | 2009 | Sharp non-asymptotic oracle inequalities for non-parametric heteroscedastic regression models | §10dj | not read | no |
 | Ganji & Gharari | 2024 | Some results on Bayes estimation under Linex loss function | §10bu | abstract only | no |
 | Gao & Wakefield | 2023 | A spatial variance-smoothing area level model for small area estimation of demographic rates | §10by | abstract only | no |
 | Gao, Bien & Witten | 2024 | Selective inference for hierarchical clustering | §10x, §10bp, §10cc | abstract only | no |
@@ -229,7 +239,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gneiting | 2013 | Strictly and non-strictly positive definite functions on spheres | §10ai | not read | no |
 | Gning & Pierre-Loti-Viaud | 2013 | On the existence of maximum likelihood estimators in Poisson-gamma HGLM and negative binomial regression model | §10cu | abstract only | no |
 | Goldberger | 1962 | Best linear unbiased prediction in the generalized linear regression model | §3, §8, §10a, §10be | abstract only | yes |
-| Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di | abstract only | no |
+| Golubev | 2010 | On universal oracle inequalities related to high-dimensional linear models | §10di, §10dj | abstract only | no |
 | Goulet | 1998 | Principles and application of credibility theory | §8, §10ao | full text | no |
 | Goulet | 2001 | A generalized crossed classification credibility model | §8 | abstract only | no |
 | Goulet, Forgues & Lu | 2006 | Credibility for severity revisited | §7, §10ca | full text | no |
@@ -323,7 +333,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Klugman | 1987 | Credibility for classification ratemaking via the hierarchical normal linear model | §10cn, §10cz | full text | no |
 | Klugman | 1990 | Credibility for increased limits | §10bh | abstract only | no |
 | Klugman | 1992 | Bayesian Statistics in Actuarial Science: with Emphasis on Credibility | §10ab | not read | yes |
-| Kneip | 1994 | Ordered linear smoothers | §10de, §10di | full text | no |
+| Kneip | 1994 | Ordered linear smoothers | §10de, §10di, §10dj | full text | no |
 | Koenker & Mizera | 2014 | Convex Optimization, Shape Constraints, Compound Decisions, and Empirical Bayes Rules | §10bq | abstract only | no |
 | Korn | 2020 |  | §10cm | abstract only | no |
 | Kou & Yang | 2015 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10cf, §10de | abstract only | no |
@@ -336,7 +346,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kubokawa | 1987 | Estimation of a common mean of two normal distributions | §10cv | full text | no |
 | Kudryavtsev | 2010 | Credibility and other shrinkage estimators | §10ao | abstract only | no |
 | Künsch | 1992 | Robust methods for credibility | §5, §10l, §10r, §10ag, §10an | full text | yes |
-| Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di | full text | no |
+| Künzel, Pollard & Yang | 2014 | , arXiv 1405.1744. The smoother chosen by an unbiased score has a loss at most the best one's `R | §10di, §10dj | full text | no |
 | Lahiri & Rao | 1995 | Robust estimation of mean squared error of small area estimators | §10m, §10n | abstract only | yes |
 | Lahiri & Maiti | 2006 | Nonnegative mean squared prediction error estimation in small area estimation | §10de | abstract only | no |
 | Lahiri & Salvati | 2023 | A nested error regression model with high-dimensional parameter for small area estimation | §10p | not stated | no |
@@ -358,11 +368,13 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Lee, Barber & Willett | 2023 | Distribution-free inference with hierarchical data | §10cc | abstract only | no |
 | Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp | abstract only | no |
 | Lee, Kim & So | 2026 | Counting models with excessive zeros ensuring stochastic monotonicity | §10aq | abstract only | no |
+| Leeb & Pötscher | 2006 | Performance limits for estimators of the risk or distribution of shrinkage-type estimators, and some general lower risk-bound results | §10dj | abstract only | no |
 | Li | 1986 | Asymptotic optimality of C_L and generalized cross-validation in ridge regression with application to spline smoothing | §10de | not read | no |
 | Li, Zhang & Jiang | 2026 | Small area causal inference | §10aw, §10bx | full text | yes |
 | Lindholm, Lindskog & Wahl | 2020 | Estimation of conditional mean squared error of prediction for claims reserving | §10ba | abstract only | no |
 | Lindholm | 2023 | Local bias adjustment, duration-weighted probabilities, and automatic construction of tariff cells | §10bp | abstract only | no |
 | Lindskog & McNeil | 2003 | Common Poisson shock models | §10af, §10bm | abstract only | yes |
+| Liski | 1982 | A test of the mean square error criterion for shrinkage estimators | §10dj | abstract only | no |
 | Liu | 2014 | Portfolio selection via shrinkage by cross validation | §10br | abstract only | no |
 | Liu & Ker | 2020 | Rating Crop Insurance Contracts with Nonparametric Bayesian Model Averaging | §10by | abstract only | no |
 | Liu, Ma & Jiang | 2022 | That Prasad–Rao is robust: estimation of mean squared prediction error of observed best predictor under potential model misspecification | §10p | not stated | no |
@@ -499,6 +511,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Robbin | 2013 | The Theory of Split Credibility | §10af, Bibliography | abstract only | yes |
 | Robbins | 1956 | An empirical Bayes approach to statistics | §10ar | abstract only | no |
 | Robert & Saleh | 1991 | Point Estimation and Confidence Set Estimation in a Parallelism Model: an Empirical Bayes Approach | §10cm | abstract only | no |
+| Romano & Wolf | 2000 | Finite sample nonparametric inference and large sample efficiency | §10dj | abstract only | no |
 | Romary & Desassis | 2018 | Combining covariance tapering and lasso driven low rank decomposition for the kriging of large spatial datasets | §10br | abstract only | no |
 | Rong & Liu | 2010 | On misspecification of the dispersion matrix in mixed linear models | §10df | abstract only | no |
 | Rosset & Tibshirani | 2017 | From Fixed-X to Random-X Regression: Bias-Variance Decompositions, Covariance Penalties, and Prediction Error Estimation | §10be | abstract only | no |
@@ -541,6 +554,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Singh, Shukla & Kundu | 2005 | Spatio-temporal models in small area estimation | §10br | abstract only | no |
 | Singh | 2026 | The mean-median midpoint estimator: exact risk geometry, sharp class constants, and unexpected gains from equal weighting | §10dc, §10dd | abstract only | no |
 | Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
+| Spokoiny & Willrich | 2019 | Bootstrap tuning in Gaussian ordered model selection | §10dj | not read | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
 | Statistics, and Farebrother | 1984 | The restricted least squares estimator and ridge regression | §10cv, §10da | full text | yes |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
@@ -580,6 +594,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Toro-Vizcarrondo & Wallace | 1968 | A Test of the Mean Square Error Criterion for Restrictions in Linear Regression | §10ck, §10dc, §10dd | abstract only | no |
 | Trenkler & Wei | 1996 | The Bayes estimator in a misspecified linear regression model | §10cs, §10cv | abstract only | no |
 | Tripathi & Kumar | 2007 | Estimating a positive normal mean | §10co | abstract only | no |
+| Trippe, Deshpande & Broderick | 2022 | Confidently comparing estimates with the c-value | §10dj | abstract only | no |
 | Tsukuma & Kubokawa | 2007 | The Stein phenomenon in simultaneous estimation of normal precisions | §10dg | abstract only | no |
 | Van Den Noortgate & Onghena | 2003 | Estimating the mean effect size in meta-analysis: bias, precision, and mean squared error of different weighting methods | §10bt2 | full text | no |
 | van der Vaart, Dudoit & van der Laan | 2006 | Oracle inequalities for multi-fold cross validation | §10cl | abstract only | no |

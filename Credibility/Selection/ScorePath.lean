@@ -20,9 +20,9 @@ noncomputable def shrink (w : J → ℝ) (p : ℝ) (j : J) : ℝ := (1 - p) / (1
 /-- Total squared error in own-noise form: noise `e`, distance of own experience to the reference `x`. -/
 noncomputable def loss (w e x : J → ℝ) (p : ℝ) : ℝ := ∑ j, (e j - shrink w p j * x j) ^ 2
 
-/-- The unbiased score (Mallows, Stein), up to a constant: squared adjustments minus twice the noise estimate times what is taken away. `h j` is cohort `j`'s
-own weight in the reference. -/
-noncomputable def score (w h x : J → ℝ) (s p : ℝ) : ℝ := ∑ j, (shrink w p j * x j) ^ 2 - 2 * s * ∑ j, shrink w p j * (1 - h j)
+/-- The unbiased score (Mallows, Stein), up to a constant: squared adjustments minus twice the noise estimates `s j` times what is taken away. `h j` is cohort `j`'s
+own weight in the reference. One estimate for all cohorts is `s` constant. -/
+noncomputable def score (w h x s : J → ℝ) (p : ℝ) : ℝ := ∑ j, (shrink w p j * x j) ^ 2 - 2 * ∑ j, shrink w p j * (s j * (1 - h j))
 
 section Shrink
 variable {w : J → ℝ}
@@ -83,7 +83,7 @@ lemma exists_least (hw : ∀ j, 0 < w j) (a : J → ℝ) {K : ℝ} (hK : 0 ≤ K
   exact ⟨p₀, h.1.1, h.1.2, h.2, fun p h0 h1 hp => hl ⟨⟨h0, h1⟩, hp⟩⟩
 
 /-- A best score exists in every data set. -/
-lemma exists_min_score (hw : ∀ j, 0 < w j) (h x : J → ℝ) (s : ℝ) :
+lemma exists_min_score (hw : ∀ j, 0 < w j) (h x s : J → ℝ) :
     ∃ p, 0 ≤ p ∧ p ≤ 1 ∧ ∀ p', 0 ≤ p' → p' ≤ 1 → score w h x s p ≤ score w h x s p' := by
   have hc : ContinuousOn (score w h x s) (Set.Icc 0 1) := by
     unfold score
@@ -130,31 +130,33 @@ lemma lev_le_one (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) (
   exact h0
 
 /-- The score misses the loss, apart from `Σe²`, by twice the shrunken cross terms. -/
-lemma loss_eq_score (w h x e : J → ℝ) (s p : ℝ) :
-    loss w e x p = ∑ j, e j ^ 2 + score w h x s p - 2 * ∑ j, shrink w p j * (e j * x j - s * (1 - h j)) := by
+lemma loss_eq_score (w h x e s : J → ℝ) (p : ℝ) :
+    loss w e x p = ∑ j, e j ^ 2 + score w h x s p - 2 * ∑ j, shrink w p j * (e j * x j - s j * (1 - h j)) := by
   simp only [loss, score, mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
   exact sum_congr rfl fun j _ => by ring
 
-/-- The part of the comparison with a fixed `p` that has mean zero. -/
-noncomputable def fluct (w : J → ℝ) (u : q → J → ℝ) (a e : J → ℝ) (v p : ℝ) : ℝ :=
-  2 * ∑ j, shrink w p j * ((a j * e j + e j ^ 2 - v) - ((∑ k, u k j * ∑ i, u k i * e i) * e j - v * ∑ k, u k j ^ 2))
+/-- The part of the comparison with a fixed `p` that has mean zero, `v j` the noise variances. -/
+noncomputable def fluct (w : J → ℝ) (u : q → J → ℝ) (a e v : J → ℝ) (p : ℝ) : ℝ :=
+  2 * ∑ j, shrink w p j * ((a j * e j + e j ^ 2 - v j) - ((∑ k, u k j * ∑ i, u k i * e i) * e j - v j * ∑ k, u k j ^ 2))
 
-/-- **In every data set**: what choosing by the score can lose to any `p`, in terms of numbers that do not depend on the choice. -/
-lemma loss_le_pathwise (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) {w : J → ℝ} (hw : ∀ j, 0 < w j) (a e : J → ℝ) {v s : ℝ} (hv : 0 < v)
-    (hs : 0 ≤ s) (hJ : 0 < Fintype.card J) {p₀ : ℝ} (h0 : 0 ≤ p₀)
-    (hp₀ : ∀ p, 0 ≤ p → p ≤ 1 → ∑ j, (shrink w p j * a j) ^ 2 ≤ 9 * v * Fintype.card J → p₀ ≤ p)
+/-- **In every data set**: what choosing by the score can lose to any `p`, in terms of numbers that do not depend on the choice. The noise terms may be centred at any
+`t j`: the variance `v j` when all cohorts share one estimate, the cohort's own estimate `s j` when each has its own. `D` pays for the difference, `ρ` for the rare data sets where the
+noise or its estimates are far too large. -/
+lemma loss_le_pathwise (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 else 0) {w : J → ℝ} (hw : ∀ j, 0 < w j) (a e : J → ℝ) {v s t : J → ℝ}
+    (hv : ∀ j, 0 ≤ v j) (hs : ∀ j, 0 ≤ s j) {p₀ : ℝ} (h0 : 0 ≤ p₀)
+    (hp₀ : ∀ p, 0 ≤ p → p ≤ 1 → ∑ j, (shrink w p j * a j) ^ 2 ≤ 9 * ∑ j, v j → p₀ ≤ p)
     {M : ℝ} (hM : 0 ≤ M) (hMb : ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) →
-      ∑ j, r j * (-(shrink w p₀ j * (a j * e j + e j ^ 2 - v))) ≤ M)
+      ∑ j, r j * (-(shrink w p₀ j * (a j * e j + e j ^ 2 - t j))) ≤ M)
     {Mp Mn : q → ℝ} (hMp : ∀ k, ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) → ∑ j, r j * (u k j * e j) ≤ Mp k)
     (hMn : ∀ k, ∀ r : J → ℝ, (∀ i j, w i ≤ w j → r j ≤ r i) → (∀ j, 0 ≤ r j) → (∀ j, r j ≤ 1) → ∑ j, r j * (-(u k j * e j)) ≤ Mn k)
     {ph p : ℝ} (g0 : 0 ≤ ph) (g1 : ph ≤ 1) (hp0 : 0 ≤ p) (hp1 : p ≤ 1)
     (hbest : ∀ p', 0 ≤ p' → p' ≤ 1 →
-      score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s p') :
+      score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s ph ≤ score w (fun j => ∑ k, u k j ^ 2) (fun j => a j + rest u e j) s p')
+    {D ρ : ℝ} (hD : ∀ c : J → ℝ, (∀ j, 0 ≤ c j) → (∀ j, c j ≤ 1) →
+      2 * ∑ j, (c j * (s j - t j) - shrink w p j * (1 - ∑ k, u k j ^ 2) * (s j - v j)) ≤ D)
+    (hρ0 : 0 ≤ ρ) (hρ : 9 * ∑ j, v j < 3 * ∑ j, s j + 3 * ∑ j, e j ^ 2 → 2 * ∑ j, e j ^ 2 + 4 * ∑ j, s j + 2 * ∑ j, v j ≤ D + ρ) :
     loss w e (fun j => a j + rest u e j) ph ≤ loss w e (fun j => a j + rest u e j) p + fluct w u a e v p + 2 * M
-      + ∑ k, (4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4) + 2 * |s - v| * Fintype.card J
-      + 23 * ((s - v) ^ 2 * Fintype.card J / v + (∑ j, e j ^ 2 - v * Fintype.card J) ^ 2 / (v * Fintype.card J)) := by
-  set N : ℝ := (Fintype.card J : ℝ) with hN
-  have N0 : 0 < N := by rw [hN]; exact_mod_cast hJ
+      + ∑ k, (4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4) + D + ρ := by
   set h : J → ℝ := fun j => ∑ k, u k j ^ 2 with hh
   set x : J → ℝ := fun j => a j + rest u e j with hx
   have h01 : ∀ j, 0 ≤ h j ∧ h j ≤ 1 := fun j => ⟨sum_nonneg fun _ _ => sq_nonneg _, lev_le_one hu j⟩
@@ -162,23 +164,21 @@ lemma loss_le_pathwise (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 els
   have c1 := shrink_le_one hw g0 g1
   have d0 := shrink_nonneg hw hp0 hp1
   have d1 := shrink_le_one hw hp0 hp1
-  have card : ∑ _j : J, (1 : ℝ) = N := by simp [hN]
-  have T1 : ∀ c : J → ℝ, (∀ j, 0 ≤ c j) → (∀ j, c j ≤ 1) → 0 ≤ ∑ j, c j * (1 - h j) ∧ ∑ j, c j * (1 - h j) ≤ N := fun c c0 c1 => by
-    refine ⟨sum_nonneg fun j _ => mul_nonneg (c0 j) (by linarith [(h01 j).2]), ?_⟩
-    rw [← card]
-    exact sum_le_sum fun j _ => by nlinarith [c0 j, c1 j, (h01 j).1, (h01 j).2]
+  have T1 : ∀ c b : J → ℝ, (∀ j, 0 ≤ c j) → (∀ j, c j ≤ 1) → (∀ j, 0 ≤ b j) → 0 ≤ ∑ j, c j * (b j * (1 - h j)) ∧ ∑ j, c j * (b j * (1 - h j)) ≤ ∑ j, b j :=
+    fun c b c0 c1 b0 => by
+      have k : ∀ j, 0 ≤ b j * (1 - h j) ∧ b j * (1 - h j) ≤ b j := fun j =>
+        ⟨mul_nonneg (b0 j) (by linarith [(h01 j).2]), mul_le_of_le_one_right (b0 j) (by linarith [(h01 j).1])⟩
+      exact ⟨sum_nonneg fun j _ => mul_nonneg (c0 j) (k j).1, sum_le_sum fun j _ => (mul_le_of_le_one_left (k j).1 (c1 j)).trans (k j).2⟩
   have Pos : 0 ≤ ∑ k, (4 * (∑ i, u k i * e i) ^ 2 + (Mp k ^ 2 + Mn k ^ 2) / 4) := sum_nonneg fun k _ => by positivity
-  have Pos2 : 0 ≤ 2 * |s - v| * N := by positivity
   set X := ∑ j, e j ^ 2 with hX
-  have X0 : 0 ≤ X := sum_nonneg fun _ _ => sq_nonneg _
-  have flu : fluct w u a e v p = 2 * ∑ j, shrink w p j * (e j * x j - v * (1 - h j)) := by
+  have flu : fluct w u a e v p = 2 * ∑ j, shrink w p j * (e j * x j - v j * (1 - h j)) := by
     simp only [fluct, hx, rest]
     congr 1
     exact sum_congr rfl fun j _ => by ring
   rcases le_or_gt p₀ ph with hgood | hbad
   · -- the usual case
     obtain ⟨r, r1, r2, r3, r4⟩ := exists_ratio hw h0 hgood g1
-    have A1 : -∑ j, shrink w ph j * (a j * e j + e j ^ 2 - v) ≤ M := by
+    have A1 : -∑ j, shrink w ph j * (a j * e j + e j ^ 2 - t j) ≤ M := by
       refine le_trans (le_of_eq ?_) (hMb r r2 r3 r4)
       rw [← sum_neg_distrib]
       exact sum_congr rfl fun j _ => by rw [r1]; ring
@@ -198,33 +198,28 @@ lemma loss_le_pathwise (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 els
         · nlinarith [sq_nonneg (Mn k)]
         · nlinarith [sq_nonneg (Mp k)]
       nlinarith [sq_nonneg (4 * (∑ i, u k i * e i) - S)]
-    have A4 : 0 ≤ ∑ j, shrink w ph j * h j := sum_nonneg fun j _ => mul_nonneg (c0 j) (h01 j).1
+    have A4 : 0 ≤ ∑ j, shrink w ph j * (s j * h j) := sum_nonneg fun j _ => mul_nonneg (c0 j) (mul_nonneg (hs j) (h01 j).1)
     have A5 := loss_eq_score w h x e s ph
     have A6 := loss_eq_score w h x e s p
     have A7 := hbest p hp0 hp1
-    have B1 := T1 _ c0 c1
-    have B2 := T1 _ d0 d1
-    have sp : ∀ (c : J → ℝ) (t : ℝ), ∑ j, c j * (e j * x j - t * (1 - h j)) = ∑ j, c j * (e j * x j) - t * ∑ j, c j * (1 - h j) := fun c t => by
-      rw [mul_sum, ← sum_sub_distrib]; exact sum_congr rfl fun j _ => by ring
-    have A8 : ∑ j, shrink w ph j * (e j * x j) = ∑ j, shrink w ph j * (a j * e j + e j ^ 2 - v)
-        - ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j) + v * (∑ j, shrink w ph j * (1 - h j) + ∑ j, shrink w ph j * h j) := by
-      rw [← sum_sub_distrib, ← sum_add_distrib, mul_sum, ← sum_add_distrib]
+    have A8 : ∑ j, shrink w ph j * (e j * x j - s j * (1 - h j)) = ∑ j, shrink w ph j * (a j * e j + e j ^ 2 - t j)
+        - ∑ j, shrink w ph j * ((∑ k, u k j * ∑ i, u k i * e i) * e j) - ∑ j, shrink w ph j * (s j - t j) + ∑ j, shrink w ph j * (s j * h j) := by
+      rw [← sum_sub_distrib, ← sum_sub_distrib, ← sum_add_distrib]
       exact sum_congr rfl fun j _ => by simp only [hx, rest]; ring
     have A9 := sum_le_sum fun k (_ : k ∈ univ) => A3 k
     rw [← mul_sum, ← A2] at A9
-    rw [sp] at A5 A6
-    rw [flu, sp]
-    have C1 : (v - s) * (∑ j, shrink w p j * (1 - h j) - ∑ j, shrink w ph j * (1 - h j)) ≤ |s - v| * N := by
-      refine (le_abs_self _).trans ?_
-      rw [abs_mul, abs_sub_comm]
-      exact mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith [B1.2, B2.1], by linarith [B1.1, B2.2]⟩) (abs_nonneg _)
-    have C2 : 0 ≤ 23 * ((s - v) ^ 2 * N / v + (X - v * N) ^ 2 / (v * N)) := by positivity
-    linarith [mul_nonneg hv.le A4]
+    have A10 : ∑ j, shrink w p j * (e j * x j - s j * (1 - h j)) = ∑ j, shrink w p j * (e j * x j - v j * (1 - h j))
+        - ∑ j, shrink w p j * (1 - h j) * (s j - v j) := by
+      rw [← sum_sub_distrib]; exact sum_congr rfl fun j _ => by ring
+    have C1 := hD _ c0 c1
+    rw [sum_sub_distrib] at C1
+    rw [flu]
+    linarith
   · -- the noise itself or its estimate is far too large
-    have E1 : ∑ j, (shrink w ph j * x j) ^ 2 ≤ 2 * s * N := by
+    have E1 : ∑ j, (shrink w ph j * x j) ^ 2 ≤ 2 * ∑ j, s j := by
       have k1 := hbest 1 zero_le_one le_rfl
       simp only [score, shrink_one, zero_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sum_const_zero, mul_zero, sub_zero] at k1
-      nlinarith [(T1 _ c0 c1).2]
+      linarith [(T1 _ s c0 c1 hs).2]
     have E2 : ∑ j, rest u e j ^ 2 ≤ X := by
       rw [sum_sq_rest hu]; linarith [sum_nonneg fun k (_ : k ∈ univ) => sq_nonneg (∑ i, u k i * e i)]
     have E3 : ∑ j, (shrink w ph j * a j) ^ 2 ≤ 3 / 2 * ∑ j, (shrink w ph j * x j) ^ 2 + 3 * ∑ j, rest u e j ^ 2 := by
@@ -235,35 +230,21 @@ lemma loss_le_pathwise (hu : ∀ k l, ∑ j, u k j * u l j = if k = l then 1 els
         rw [mul_pow]; exact mul_le_of_le_one_left (sq_nonneg _) (pow_le_one₀ (c0 j) (c1 j))
       rw [k1]
       nlinarith [sq_nonneg (shrink w ph j * x j + 2 * (shrink w ph j * rest u e j))]
-    have E4 : 9 * v * N < 3 * s * N + 3 * X := by
+    have E4 : 9 * ∑ j, v j < 3 * ∑ j, s j + 3 * X := by
       by_contra hc
       push Not at hc
       exact absurd (hp₀ ph g0 g1 (by linarith)) (not_le.2 hbad)
-    have E5 : loss w e x ph ≤ 2 * X + 4 * s * N := by
+    have E5 : loss w e x ph ≤ 2 * X + 4 * ∑ j, s j := by
       have : loss w e x ph ≤ 2 * X + 2 * ∑ j, (shrink w ph j * x j) ^ 2 := by
         rw [loss, hX, mul_sum, mul_sum, ← sum_add_distrib]
         exact sum_le_sum fun j _ => by nlinarith [sq_nonneg (e j + shrink w ph j * x j)]
       linarith
-    have E6 : 0 ≤ loss w e x p + fluct w u a e v p + 2 * v * N := by
-      have k1 : loss w e x p + fluct w u a e v p = X + ∑ j, (shrink w p j * x j) ^ 2 - 2 * v * ∑ j, shrink w p j * (1 - h j) := by
+    have E6 : 0 ≤ loss w e x p + fluct w u a e v p + 2 * ∑ j, v j := by
+      have k1 : loss w e x p + fluct w u a e v p = X + ∑ j, (shrink w p j * x j) ^ 2 - 2 * ∑ j, shrink w p j * (v j * (1 - h j)) := by
         rw [flu, loss_eq_score w h x e v p, score]; ring
       rw [k1]
-      nlinarith [(T1 _ d0 d1).2, sum_nonneg fun j (_ : j ∈ univ) => sq_nonneg (shrink w p j * x j)]
-    set α := X / (v * N) - 1 with hα
-    set β := s / v - 1 with hβ
-    have eX : X = v * N * (1 + α) := by rw [hα]; field_simp; ring
-    have es : s = v * (1 + β) := by rw [hβ]; field_simp; ring
-    have E7 : 1 < α + β := by
-      rw [eX, es] at E4
-      have : v * N * 9 < v * N * (6 + 3 * α + 3 * β) := by nlinarith
-      linarith [lt_of_mul_lt_mul_left this (by positivity)]
-    have E8 : 8 + 2 * α + 4 * β ≤ 23 * (α ^ 2 + β ^ 2) := by nlinarith [sq_nonneg (α - β), sq_nonneg (23 * (β - α) - 1)]
-    have E9 : 23 * ((s - v) ^ 2 * N / v + (X - v * N) ^ 2 / (v * N)) = v * N * (23 * (α ^ 2 + β ^ 2)) := by
-      rw [eX, es]; field_simp; ring
-    rw [E9]
-    have := mul_le_mul_of_nonneg_left E8 (mul_nonneg hv.le N0.le)
-    rw [eX, es] at E5
-    linarith
+      linarith [(T1 _ v d0 d1 hv).2, sum_nonneg fun j (_ : j ∈ univ) => sq_nonneg (shrink w p j * x j), sum_nonneg fun j (_ : j ∈ univ) => sq_nonneg (e j)]
+    linarith [hρ E4]
 
 end Reference
 end Credibility.KPrice

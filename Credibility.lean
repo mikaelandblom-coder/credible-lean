@@ -21,6 +21,10 @@ import Credibility.Price.PlugIn
 import Credibility.Price.PlugInMix
 import Credibility.Selection.CrossFit
 import Credibility.Selection.CutCurse
+import Credibility.Selection.GainCertificate
+import Credibility.Selection.GainKurtosis
+import Credibility.Selection.GainLimits
+import Credibility.Selection.GainPortfolio
 import Credibility.Selection.ModelChoice
 import Credibility.Distribution.CutCurseNormal
 import Credibility.Distribution.PlugInNormal

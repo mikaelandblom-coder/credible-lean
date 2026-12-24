@@ -211,6 +211,8 @@ skewed claims, `k` and the average fitted on the same data.
    (a) Is there a number computed from the portfolio that tells an actuary credibility beats own experience, or the average, *there*? On average, or with a stated
    error probability? (b) For which claims laws, and from how many cohorts and years, does it say yes in a portfolio with real differences? (c) If no such number can
    exist for skewed claims: a proof, and the least extra assumption that saves it. (d) How large a gain can it show, compared with the true gain?
+   *Answer (Findings 173, 174):* (a) Yes for the mean gain over own experience, with a stated error for any claims law, if the noise variance per unit of volume is common and `k` is fixed beforehand. (b) About 100 cohorts for a cautious `k`, 300 to 1000 or more for the right one (computed). (c) None for the gain in this one portfolio, nor against the average; a kurtosis bound is enough. (d) At most the gain if all seen differences were real: half to all of the true one for equal volumes.
+   *Left:* a sharper inequality than Cantelli's; own variances that differ (by hand: no such number); one common law for all cohort-years; a `k` chosen on the same data; that the extra assumptions are the least.
 2. **The score with each cohort's own noise variance.** Finding 167 needs one noise variance per unit of volume; with unequal ones and a pooled estimate the price can be
    `J/4`. Does a repair exist that keeps a bound of order `√J`, with variances estimated from a few years, and at what price in the constant?
 3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
