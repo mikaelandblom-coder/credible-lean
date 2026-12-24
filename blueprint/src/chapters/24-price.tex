@@ -533,3 +533,74 @@ the chapters on moments and cumulants.
   This bounds the two exceptions of Finding 144. The correction in (c) needs moments independent of the weights: another portfolio. Other years of the same cohorts do not do, since the levels are shared. The cut and the refitted average are treated separately.
 % novelty: N37 2026-12-24
 \end{remark}
+
+\section{The whole portfolio against an average from the same data}
+
+\begin{definition}[The portfolio's error in noise units]\label{def:PortLoss}
+  \lean{Credibility.Core.portLoss, Credibility.Core.ruleMat}
+  \leanok
+  \uses{def:Core_blup}
+  $\ell(D) = \operatorname{tr}\hat V^{-1}\bigl(DSD^\top + (D - 1)L(D - 1)^\top\bigr)$ for rates $Dy$, true levels $L$, true noise $S$. The rates on working moments $\hat K = \hat L + \hat V$ are
+  $D = 1 - \hat V\hat R$, $\hat R$ the residual maker of $\hat K$; $\hat L = 0$ gives the average (or tariff) in the weights $\hat V^{-1}$.
+\end{definition}
+
+\begin{lemma}[In cohorts, and two residual makers]\label{lem:PortLoss}
+  \lean{Credibility.Core.portLoss_diagonal, Credibility.Core.ruleMat_row, Credibility.Core.mul_mul_transpose_diag, Credibility.Core.isHerm_transpose,
+        Credibility.Core.residK_mul_mul_residK_of, Credibility.Core.residK_posSemidef, Credibility.Core.trace_mul_residK_le, Credibility.Core.portLoss_one_sub,
+        Credibility.Core.residK_add_rel, Credibility.Core.residK_smul_one_add}
+  \leanok
+  \uses{def:PortLoss}
+  For $\hat V = \operatorname{diag}(v)$: $\ell(D) = \sum_j \mathrm{MSE}_j/v_j$, and row $j$ of $1 - \hat V\hat R$ is the BLUP of cohort $j$'s level. With $R_V$ the residual maker of $\hat V$: $\hat R\hat VR_V = \hat R$, $\hat R\hat LR_V = R_V - \hat R$,
+  $\hat R\hat V\hat R = \hat R - \hat R\hat L\hat R$. If $c^\top Ac \le c^\top Bc$ on contrasts, $\operatorname{tr}(A\hat RW\hat R) \le \operatorname{tr}(B\hat RW\hat R)$ for $W \succeq 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:residK_orth, cor:Blup_eq_of_normal}
+  $\hat K\hat R = 1 - X(\dots)$ and $\hat RX = 0$. Factor $W = C^\top C$; the rows of $C\hat R$ are contrasts.
+\end{proof}
+
+\begin{theorem}[Several levels, the factor two again]\label{thm:PortSafe}
+  \lean{Credibility.Core.portLoss_ruleMat_sub, Credibility.Core.portLoss_ruleMat_le, Credibility.Core.portLoss_ruleMat_le_own,
+        Credibility.Core.portLoss_average_le, Credibility.Core.sum_predMse_blup_le_volume_average, Credibility.Core.forall_portLoss_ruleMat_le_iff}
+  \leanok
+  \uses{def:PortLoss}
+  $\hat L \succeq 0$, $\hat V \succ 0$, $X$ of full column rank. The rates' excess over the average in the weights $\hat V^{-1}$ is $\operatorname{tr}(SY) - \operatorname{tr}(LY) - 2\operatorname{tr}(L\hat R\hat L\hat R)$, $Y = \hat R\hat LR_V\hat L\hat R$.
+  It is $\le 0$ if on contrasts $L \succeq m\hat L$ and $S \preceq 2m\hat V$, $m \ge 0$. The rates are no worse than own experience if $L \preceq 2s\hat L$ and $S \succeq s\hat V$. Both factors two are exact over all sizes of the working level (one level, noise right, equal volumes). If $S = \theta\hat V$, no other average or fitted
+  tariff has a smaller error than the one in the weights $\hat V^{-1}$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:PortLoss}
+  Expand the trace with the relations of the lemma. $\operatorname{tr}(\hat VY) = \operatorname{tr}(\hat L\hat R\hat L\hat R)$, so with $S = 2m\hat V$, $L = m\hat L$ the excess is $-m\operatorname{tr}(\hat LY)$.
+\end{proof}
+
+\begin{theorem}[One cohort: a margin per portfolio, none for all]\label{thm:PortSafe_one}
+  \lean{Credibility.Core.predMse_layers, Credibility.Core.forall_ratio_predMse_le_iff, Credibility.Core.exists_lt_predMse_two_levels}
+  \leanok
+  \uses{def:Core_blup}
+  Let $g_k$ be the difference between the errors of two rules in layer $k$ of the working variances. The first is no worse for all true variances $\theta_k \in [m, \rho m]$ times the working ones iff $\rho\sum g_k^+ \le \sum g_k^-$.
+  For every $\delta > 0$ there is a portfolio with two cohorts, own and group variance, all right but the own variance, truly $1 + \delta$ times the working one, in which a cohort without data is worse off than with the model's own average; and one for the volume-weighted average.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{cor:Blup_eq_of_normal}
+  The error of fixed weights is linear in the variances, so the worst case is at a corner. In the example the rule moves the average by $s$, and the excess has a term $2s\delta(a_1 - a_2)$ of first order in $s$, $a$ the average's weights.
+\end{proof}
+
+\begin{corollary}[The loss is capped]\label{cor:PortSafe_cap}
+  \lean{Credibility.Core.predMse_blup_level_working_le}
+  \leanok
+  \uses{def:Core_blup}
+  If $m\hat L \preceq L \preceq M\hat L$ on contrasts and $m\hat V \preceq S \preceq M\hat V$ everywhere, the rate for any target $w^\top\theta$ has at most $(m + M)^2/(4mM)$ times the best error.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Working_any}
+  The variance of $d^\top y + s\,w^\top\theta$ is $(d + sw)^\top L(d + sw) + d^\top Sd$.
+\end{proof}
+
+\begin{remark}[Finding 161]\label{rem:PortSafe}
+  \uses{thm:PortSafe, thm:PortSafe_one, cor:PortSafe_cap}
+  Findings 136, 137 left open several level variances against an average from the same data. For the total in volume weights the answer is the factor two again, where a level the model invents counts as overstated without limit; for one cohort there is none.
+% novelty: N40 2026-12-24
+\end{remark}

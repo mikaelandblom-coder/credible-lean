@@ -158,7 +158,8 @@ What 2j left open, in order of use for pricing. Goals and questions only; "unver
 2. **When does shrinking noise variances pay with pool and weight fitted from the same data?** (155 (c) left.) That is the case the default is in. S231 shows both signs: with equal variances and 3–5 years shrinking wins by up to 21 points, with a large spread a cap wins by up to 100. A formula, a border the data can check, or a counterexample to any such border.
 3. **A stated error that is not too small, from the portfolio itself** (158 left). Other years of the same cohorts fail for the total error, because levels are shared. Does it hold for the portfolio's average error given the levels? Then: cut `τ̂²` and refitted average at once.
 4. **Crossed factors: which range is safe for `m` of them?** (159 left.) Within a factor two is enough for two factors and not for three. Is there a range `r(m) > 1` that is, and how large can the loss be at a factor two?
-5. **Several level variances against an average fitted on the same data** (136, 137 left). A single cohort can lose (S213); no condition is known. Most portfolios have no known tariff, so this is the common case.
+5. **Several level variances against an average fitted on the same data: done, Finding 161** (`Price/PortfolioSafe.lean`). For the total in volume weights: safe if no level is overstated by more than twice as much as the noise is (left out: harmless; invented: not). For a single cohort no margin holds for all portfolios; its own can be computed.
+   *Left:* working variances fitted on the same data; the sharp loss of one cohort against an average (at most 1/8 at a factor two, 11 % found).
 6. **The loop with `κ` re-estimated each round** (160 left; what is published). Start with a counterexample: one dominant entity (S214).
 
 ## 3. Open problems (research questions)

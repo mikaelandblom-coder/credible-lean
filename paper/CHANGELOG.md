@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-24
+- §5, several level variances: what holds against an average estimated from the same data, for the portfolio and for one cohort (Finding 161).
 - §8 "Credibility on top of a tariff": at a fixed variance ratio the loop converges, also with several rating factors, whenever it has a resting point (Finding 160); the paper called this open.
 - §5, several level variances: the guarantee against the tariff now covers totals in a two-way table; with three crossed factors it fails (Finding 159).
 - §5, shrinking the noise variances: what is safe is now known, a cap on the factor by which a cohort's own variance may be changed (Finding 155); it said this was open. As a fit it wins in most simulated worlds but loses clearly with equal variances and short histories (S231), so the default stays.

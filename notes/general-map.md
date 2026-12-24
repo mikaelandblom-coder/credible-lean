@@ -28,6 +28,7 @@ size that stays numerical), 34 about one data set or a design.
 | The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
 | Totals in a two-way table against the tariff; false for three factors (2026-12-24) | 159 | S213 (totals) | – | common; moments not from the same data |
 | The refitted tariff loop at fixed `κ`: at most one fixed point, convergence (2026-12-24) | 160 | – | S214 | common: `1 ≤ p < 2`, any full-rank tariff; published loops re-estimate `κ` |
+| Volume-weighted total against an average from the same data, several levels; no margin for one cohort (2026-12-24) | 161 | S213 (last open rows) | – | the common case; working variances given, not fitted on the same data |
 | Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
 | The best rule relies less on noisier data | 154 | – | S44 | for a memory: weights volume × `λ^age`, same level process; not S44's own weights |
 

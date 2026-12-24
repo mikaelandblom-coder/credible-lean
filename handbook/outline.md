@@ -27,7 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- [ ] (2026-12-24) Findings 155–160 in the appendix "Findings". Formulas to add: the safe pull `(H + (H − 1)/σ)²` and the border `shrink_lt_iff_data` beside res:vcKappa; the portfolio factor `(1 − N̂/S)⁺` with its bound (`SafetyMultiplier.truncated_regret_le`) in the section on choosing; the bounds of 158 under res:statedError.
+- [ ] (2026-12-24) Findings 155–161 in the appendix "Findings". Formulas to add: the portfolio condition of 161 (a) and the margin (e) as a result after res:safeLevels (the table "safe-k rules" already names them); the safe pull `(H + (H − 1)/σ)²` and the border `shrink_lt_iff_data` beside res:vcKappa; the portfolio factor `(1 − N̂/S)⁺` with its bound (`SafetyMultiplier.truncated_regret_le`) in the section on choosing; the bounds of 158 under res:statedError.
 - [ ] (2026-12-20, S180) res:damped: points (a) and (b) of the S180 item under Pending in `paper/outline.md` (the estimated table is almost never PSD with ragged histories; the price estimated from data is first order).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

@@ -128,6 +128,7 @@ import Credibility.Price.SafeFitFitted
 import Credibility.Price.SafeFitAverage
 import Credibility.Price.SafeFitLayers
 import Credibility.Price.CrossedTotals
+import Credibility.Price.PortfolioSafe
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
