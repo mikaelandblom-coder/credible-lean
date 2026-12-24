@@ -14,7 +14,7 @@ are not listed.
 ## 2026-12-24
 - §8 "Credibility on top of a tariff": at a fixed variance ratio the loop converges, also with several rating factors, whenever it has a resting point (Finding 160); the paper called this open.
 - §5, several level variances: the guarantee against the tariff now covers totals in a two-way table; with three crossed factors it fails (Finding 159).
-- §5, shrinking the noise variances: what is safe is now known, a cap on the factor by which a cohort's own variance may be changed (Finding 155); it said this was open. Whether it makes better rates is untested.
+- §5, shrinking the noise variances: what is safe is now known, a cap on the factor by which a cohort's own variance may be changed (Finding 155); it said this was open. As a fit it wins in most simulated worlds but loses clearly with equal variances and short histories (S231), so the default stays.
 - §5 "The error of a fitted model": the inequality for the stated error is now credited as known (Zimmerman and Cressie 1992).
 - §8 "Credibility on top of a tariff": with a Tweedie or gamma GLM the published loop (levels as offset, then credibility) charges every class of a one-way tariff too little at its resting point; the repair is a refit in the weights `w(1 − z)`. Proved; the paper called `p ≠ 1` open (Finding 151).
 - §5 "The error of a fitted model": the error a fit states about itself is too small on average for every design and distribution, with two exceptions named (Finding 144). It was only a range from a study.

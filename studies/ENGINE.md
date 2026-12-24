@@ -112,7 +112,8 @@ Few held-out years make the SE itself uncertain: say how many there were.
   but `Wⱼ` knows the cohort's volumes and years, not its own scale.
   What is safe is not a weight but a bound on the factor by which `σ̂ⱼ²` may be changed (Finding 155; one cohort, known mean and `τ²`).
 - *A bounded pull, experimental:* `L.E.fitVC(data, { vcW: 'kappa', tau: 'minque', pull: true })` keeps `σ̃ⱼ²` within `1 + √(relative variance of σ̂ⱼ²)` times `σ̂ⱼ²`, up or down; no bound where `σ̂ⱼ² = 0`
-  (that keeps Finding 51's protection, so the theorem does not cover those cohorts). It is no default and no named fit. Whether it helps the rates is not known: protocol S231 (`runs/pull-cap.js`), not run.
+  (that keeps Finding 51's protection, so the theorem does not cover those cohorts). It is no default and no named fit. S231 (56 worlds): better than `corrBS/3` in 37, worse in 11, mean −9.3 points of the floor; it costs up to 21 points with equal variances and 3–5 years, and gains most where the variances differ much.
+  The default stays by the protocol's rule. If you know that the noise variances differ a lot, try it, and report it as an experimental option.
 
 ### Every stated error, and how often the price is in it
 
