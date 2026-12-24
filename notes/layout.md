@@ -51,7 +51,7 @@ or two are listed at the end.
 - Price of fitting, general: `StatedError` [E] (the stated error is too small on average; Finding 144), `WrongK` [E] (share of the gain lost by a wrong `k` or covariance; Finding 141),
   `WorkingBound` [E] (BLUP on a wrong table against any rule; Finding 152), `NoiseShrink` [E] (shrinking a noise variance; Finding 150), `SafeShrink` [E] (a bounded pull is safe, nothing else is; when shrinking pays; Finding 155), `WeightError` [E] (a fit's weight error by its mismatch; Finding 156), `StatedErrorCorrected` [E] (stated error with a cut `τ̂²` or a refitted average; Finding 158), `SuperfluousParameters` [E, D] (a truly zero parameter; Finding 148),
   `DampingTarget` [D] (damping for the table or for the rates; Finding 149), `PrecisionTau2` [D] (Fay–Herriot `τ̂²` on estimated variances; Finding 145).
-- Choosing between fits: `ChooseOrAverage` [F] (Finding 147), `ChooseByScore` [F] (regret of a choice by a score; Finding 153), `SafetyMultiplier` [F] (a factor with a guarantee for the portfolio; Finding 157).
+- Choosing between fits: `ChooseOrAverage` [F] (Finding 147), `ChooseByScore` [F] (regret of a choice by a score; Finding 153), `SafetyMultiplier` [F] (a factor with a guarantee for the portfolio; Finding 157), `PortfolioRegret` [F] (its price without the levels' size, reference and noise from the same data; Finding 162).
 - Hierarchical (groups): `Hierarchical` [A], `GroupWeights` [D], `HierarchicalMoments` [C], `GroupPoolWeights` [D]
   (best pool of pair estimators for `φτ²`).
 - Crossed levels: `Crossed` [A], `CrossedEstimation` [D], `CrossedMoments` [C],

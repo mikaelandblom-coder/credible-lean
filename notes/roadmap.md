@@ -153,8 +153,7 @@ The hunt of 2i settled single rankings. These targets would settle whole familie
 ### 2k. More general, next round (2026-12-24)
 What 2j left open, in order of use for pricing. Goals and questions only; "unverified idea" is a suggestion.
 
-1. **A useful bound for the portfolio safety factor** (157 left). The mean bound contains the squared level difference `wδ²`, which spoils it for few cohorts. Can it go, for any law with given second moments? And with the average of the same data as reference, and an estimated total noise?
-   *Unverified idea:* keep `max(S, N)` in the denominator; the reviewer's numbers in 157 suggest room.
+1. **A bound for the portfolio safety factor without `wδ²`: done, Finding 162** (`Selection/PortfolioRegret.lean`). A number of cohorts' noise set by the kurtosis, independent cohorts, reference and noise estimated from the same data. *Left:* the constant (16 against 1 to 2.4 found for normal data and five years); one factor per volume class instead of one for all.
 2. **When does shrinking noise variances pay with pool and weight fitted from the same data?** (155 (c) left.) That is the case the default is in. S231 shows both signs: with equal variances and 3–5 years shrinking wins by up to 21 points, with a large spread a cap wins by up to 100. A formula, a border the data can check, or a counterexample to any such border.
 3. **A stated error that is not too small, from the portfolio itself** (158 left). Other years of the same cohorts fail for the total error, because levels are shared. Does it hold for the portfolio's average error given the levels? Then: cut `τ̂²` and refitted average at once.
 4. **Crossed factors: which range is safe for `m` of them?** (159 left.) Within a factor two is enough for two factors and not for three. Is there a range `r(m) > 1` that is, and how large can the loss be at a factor two?

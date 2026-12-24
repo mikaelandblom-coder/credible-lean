@@ -18,6 +18,7 @@ Write `u = X − R`, `δ = μ − R`, noise `u − δ = X − μ`. A rate `R + �
 * `integral_truncated_regret_le`: a given reference (`δⱼ` numbers), independent cohorts, any law, `N` the true total noise:
   on average at most `Σⱼ qⱼ² Var(uⱼεⱼ)/N`. With normal noise and `q` the volumes that is two cohorts' noise plus one
   average cohort's `wδ²`; more for skewed claims. It says something against own experience only if `J` exceeds that.
+  Without the level term, and with reference and noise from the same data: `PortfolioRegret` (Finding 162).
 * `loss_le_of_monotone`: unequal volumes: `ẑ` the best factors by the unbiased score among a class of factors
   increasing in volume (Bühlmann–Straub's `w/(w + k)` for all `k ∈ [0, ∞]`, `monotone_bsZk`): the loss
   exceeds that of any member by at most `4M`, `M` the largest tail sum of the scoring errors in the
@@ -110,7 +111,7 @@ noncomputable def factor (q u : J → ℝ) (N : ℝ) : ℝ := max (1 - N / ∑ j
 /-- **One factor for the portfolio against the best common factor**, in every data set and for every `ω ∈ [0, 1]`,
 own experience (`1`) and the reference (`0`) included. `ξ = Σq u(u − δ) − N`: the error of `N` for the
 total noise. -/
-theorem truncated_regret_le (q u δ : J → ℝ) {N : ℝ} (hN : 0 < N)
+theorem truncated_regret_le (q u δ : J → ℝ) {N : ℝ} (hN : 0 ≤ N)
     (hS : 0 < ∑ j, q j * u j ^ 2) {ω : ℝ} (h0 : 0 ≤ ω) (h1 : ω ≤ 1) :
     max (∑ j, q j * u j ^ 2) N * (∑ j, q j * (factor q u N * u j - δ j) ^ 2
         - ∑ j, q j * (ω * u j - δ j) ^ 2) ≤ (∑ j, q j * (u j * (u j - δ j)) - N) ^ 2 := by
@@ -136,7 +137,7 @@ theorem truncated_regret_le (q u δ : J → ℝ) {N : ℝ} (hN : 0 < N)
     rw [max_eq_right h3, max_eq_right h]
     -- the difference is a square plus `Nω(2 − ω)(N − S)`
     have h5 : 0 ≤ N * ω * (2 - ω) * (N - S) :=
-      mul_nonneg (mul_nonneg (mul_nonneg hN.le h0) (by linarith)) (by linarith)
+      mul_nonneg (mul_nonneg (mul_nonneg hN h0) (by linarith)) (by linarith)
     nlinarith [sq_nonneg (Q - N * ω + (N - S))]
 
 /-- **On average, for independent cohorts and any laws**: with `N = Σqⱼvⱼ` the true total noise, the fitted
@@ -176,7 +177,7 @@ theorem integral_truncated_regret_le {Ω : Type*} [MeasurableSpace Ω] {P : Meas
     (hsum.sub (memLp_const N)).integrable_sq
   rw [le_div_iff₀ hN, ← hvar, mul_comm, ← integral_const_mul]
   refine integral_mono_ae (hi.const_mul N) hsq (hS.mono fun x hx => ?_)
-  have h3 := truncated_regret_le q (fun j => δ j + ε j x) δ hN hx h0 h1
+  have h3 := truncated_regret_le q (fun j => δ j + ε j x) δ hN.le hx h0 h1
   simp only [add_sub_cancel_left] at h3
   rcases le_total 0 (∑ j, q j * (factor q (fun j => δ j + ε j x) N * (δ j + ε j x) - δ j) ^ 2
       - ∑ j, q j * (ω * (δ j + ε j x) - δ j) ^ 2) with h | h

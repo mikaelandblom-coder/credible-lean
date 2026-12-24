@@ -148,6 +148,7 @@ import Credibility.Price.SafeShrink
 import Credibility.Selection.ChooseOrAverage
 import Credibility.Selection.ChooseByScore
 import Credibility.Selection.SafetyMultiplier
+import Credibility.Selection.PortfolioRegret
 import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift

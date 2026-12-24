@@ -954,3 +954,65 @@ expectation, a floor that grows with the number of cohorts.
   argument of Li (1986) and Xie, Kou and Brown (2012).
 % novelty: N36 2026-12-24
 \end{remark}
+
+\begin{definition}[A reference from the same data]\label{def:IsResidual}
+  \lean{Credibility.SafetyMultiplier.IsResidual}
+  \leanok
+  $R^2 = R$ and $q_iR_{ij} = q_jR_{ji}$: $u = Ry$ is the data minus the reference. $R = 1$ for a reference given in advance; $R = 1 - X(X^\top QX)^{-1}X^\top Q$ for an average or tariff fitted by least squares in the weights $q$.
+\end{definition}
+
+\begin{lemma}[Both references qualify]\label{lem:IsResidual_fit}
+  \lean{Credibility.SafetyMultiplier.isResidual_one, Credibility.SafetyMultiplier.isResidual_fit}
+  \leanok
+  \uses{def:IsResidual}
+  $R = 1$ and $R = 1 - X(X^\top QX)^{-1}X^\top Q$ satisfy the two conditions, if $X^\top QX$ is invertible.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Multiply out.
+\end{proof}
+
+\begin{lemma}[The inequality without the levels' size]\label{lem:PortfolioRegret}
+  \lean{Credibility.SafetyMultiplier.sq_le_max_mul, Credibility.SafetyMultiplier.sq_sub_le_of_le, Credibility.SafetyMultiplier.sq_sub_mul_le}
+  \leanok
+  Let $\Delta, E, \hat N, f \ge 0$, $A^2 \le \Delta E$ and $(E - \hat N)^2 \le \max(E, \hat N)f$. Then $(A + E - \hat N)^2 \le \max(\Delta + 2A + E, \hat N)\,(6A^2/\Delta + 2f)$. One may take $f = 2((E - N)^2 + (\hat N - N)^2)/N$ for any $N > 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With $g = A^2/\Delta \le E$: $A + E - \hat N = (A + g) + (E - g - \hat N)$, $(A + g)^2 = g(\Delta + 2A + g)$ and $\Delta + 2A + g \ge 0$. The second part is at most $\max(E - g, \hat N)(f + 2g)$.
+\end{proof}
+
+\begin{theorem}[The price of the fitted factor]\label{thm:PortfolioRegret}
+  \lean{Credibility.SafetyMultiplier.loss_factor_le, Credibility.SafetyMultiplier.integral_loss_factor_le, Credibility.SafetyMultiplier.IsResidual.sum_mul,
+        Credibility.SafetyMultiplier.memLp_mulVec, Credibility.SafetyMultiplier.memLp_noise}
+  \leanok
+  \uses{def:IsResidual, thm:SafetyMultiplier}
+  $y = \mu + \varepsilon$, $\Delta = \sum q_j(R\mu)_j^2$, $E = \sum q_j(R\varepsilon)_j^2$, $A = \sum q_j(R\mu)_j\varepsilon_j$. In every data set and for every $\omega \in [0, 1]$ the factor $\hat\omega = (1 - \hat N/S)_+$ has at most the loss of $\omega$ plus $6A^2/\Delta + 2f$.
+  If $\mathbb E(\sum x_j\varepsilon_j)^2 \le c\sum x_j^2/q_j$ for all $x$ and fourth moments exist, the mean excess is at most $6c + 4\bigl(\mathbb E(E - N)^2 + \mathbb E(\hat N - N)^2\bigr)/N$ for every $N > 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:PortfolioRegret}
+  $\sum q_ju_j\varepsilon_j = A + E$ and $S = \Delta + 2A + E$, since $R$ is a projection. $\mathbb EA^2 \le c\Delta$.
+\end{proof}
+
+\begin{theorem}[Independent cohorts, everything from the same data]\label{thm:PortfolioRegret_indep}
+  \lean{Credibility.SafetyMultiplier.integral_loss_factor_le_of_indep, Credibility.SafetyMultiplier.integral_noise_sub_sq_le,
+        Credibility.SafetyMultiplier.IsResidual.sum_sq_div, Credibility.SafetyMultiplier.IsResidual.diag_nonneg, Credibility.SafetyMultiplier.IsResidual.diag_le}
+  \leanok
+  \uses{def:IsResidual, thm:SafetyMultiplier}
+  Independent $\varepsilon_j$ with mean zero, variance $v_j$ and $\mathbb E\varepsilon_j^4 \le (K + 1)v_j^2$, $K \ge 2$; $s_j \ge 0$ unbiased for $v_j$, uncorrelated between cohorts, $\operatorname{Var}s_j \le K'v_j^2$; $\hat N = \sum q_jR_{jj}s_j$; $q_jv_j \le c$, $\sum q_jR_{jj}v_j > 0$.
+  The mean excess over every $\omega \in [0, 1]$ is at most $(6 + 4K + 4K')c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PortfolioRegret, thm:variance_quad_of_sources}
+  $N = \sum q_jR_{jj}v_j$. The variance of $E$ is at most $K\sum_{ij}(q_iR_{ij})^2v_iv_j \le KcN$, as $\sum_j(q_iR_{ij})^2/q_j = q_iR_{ii}$; that of $\hat N$ at most $K'cN$, as $q_jR_{jj} \le q_j$.
+\end{proof}
+
+\begin{remark}[Finding 162]\label{rem:PortfolioRegret}
+  \uses{thm:PortfolioRegret, thm:PortfolioRegret_indep}
+  The level term $w\delta^2$ of Finding 157 disappears, the reference may be the volume-weighted average of the same data, the noise may be estimated. With $q$ the volumes and $v_j = \sigma^2/w_j$ the price is a number of cohorts' noise set by the kurtosis; it is crude
+  ($14 + 8/(T - 1)$ for normal data).
+% novelty: N41 2026-12-24
+\end{remark}

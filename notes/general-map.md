@@ -21,7 +21,7 @@ size that stays numerical), 34 about one data set or a design.
 | A column pays iff `γ² > Var γ̂` | 146 | S62, S197 (trend) | S59, S196, S199 | common: any volumes, any correlation, known moments |
 | Share of the gain lost by a wrong `k` or covariance | 141 | S219 | S210, S220, S224 | common; `k̂` not from the same data |
 | A shrunken noise variance is safe iff the factor of the change is bounded (2026-12-24) | 155 | S229 (what is safe) | S80, S92, S227, S228 | common; known mean and `τ²`; against every law and pool, not on average over portfolios |
-| A factor for the portfolio with a stated largest loss (2026-12-24) | 157 | – | S47, S49, S76 | always per data set; useful with many cohorts |
+| A factor for the portfolio with a stated largest loss (2026-12-24) | 157, 162 | – | S47, S49, S76 | always per data set; on average a number of cohorts' noise set by the kurtosis (162), so useful with many cohorts |
 | The stated error with a cut `τ̂²` or a refitted average (2026-12-24) | 158 | – | S18, S22 | common, each alone |
 | Weight error between two multiples of the mismatch (2026-12-24) | 156 | – | S50, S72 | always, seldom decisive |
 | No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
