@@ -150,6 +150,17 @@ The hunt of 2i settled single rankings. These targets would settle whole familie
    *Left:* the size of the balance gap in a crossed tariff (its sign is open by Finding 151's counterexample); `κ` re-estimated in each round.
 6. **Crossed totals against the tariff: done, Finding 159** (`Price/CrossedTotals.lean`): true for two factors, false for three. *Left:* how much three factors can lose.
 
+### 2k. More general, next round (2026-12-24)
+What 2j left open, in order of use for pricing. Goals and questions only; "unverified idea" is a suggestion.
+
+1. **A useful bound for the portfolio safety factor** (157 left). The mean bound contains the squared level difference `wδ²`, which spoils it for few cohorts. Can it go, for any law with given second moments? And with the average of the same data as reference, and an estimated total noise?
+   *Unverified idea:* keep `max(S, N)` in the denominator; the reviewer's numbers in 157 suggest room.
+2. **When does shrinking noise variances pay with pool and weight fitted from the same data?** (155 (c) left.) That is the case the default is in. A formula, a border the data can check, or a counterexample to any such border.
+3. **A stated error that is not too small, from the portfolio itself** (158 left). Other years of the same cohorts fail for the total error, because levels are shared. Does it hold for the portfolio's average error given the levels? Then: cut `τ̂²` and refitted average at once.
+4. **Crossed factors: which range is safe for `m` of them?** (159 left.) Within a factor two is enough for two factors and not for three. Is there a range `r(m) > 1` that is, and how large can the loss be at a factor two?
+5. **Several level variances against an average fitted on the same data** (136, 137 left). A single cohort can lose (S213); no condition is known. Most portfolios have no known tariff, so this is the common case.
+6. **The loop with `κ` re-estimated each round** (160 left; what is published). Start with a counterexample: one dominant entity (S214).
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
