@@ -175,6 +175,24 @@ What 2k left open, in order of use for pricing. The questions as asked, then the
 
 Not now: 2k item 6 (the loop with `κ` re-estimated); the sharp constants of 161 to 163.
 
+### 2m. More general, round five (2026-12-24): what does it cost not to know `k`?
+What 2l left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, short histories,
+skewed claims, `k` and the average fitted on the same data.
+
+1. **The price of not knowing `k`** (main target). A fitted `k̂` against the best `k` for the same portfolio, not against own experience
+   (Findings 153, 157 (d), 162, 164, 165).
+   (a) *A floor:* how much must every estimator of `k` lose in some portfolio, as a function of the number of cohorts and the volumes?
+   (b) *A ceiling:* is there an estimator that stays within a constant of that floor for all volumes and levels, for which claims laws, and
+   is it one we already have? (c) If the two do not meet: exactly what is open? Known so far: a guess by hand of order `√J`, not proved.
+2. **The fit we use.** Finding 164's guarantee has one common noise variance and no correlations. What survives when each cohort's noise
+   variance and a common correlation are fitted on the same data, as in `corrBS/3` with either `τ̂²`? What breaks it, and what is the least change that
+   restores a guarantee?
+3. **One cohort instead of the total.** Findings 164 and 165 say nothing about a single cohort. How badly can one cohort be treated,
+   against its own experience and against the average? Is there a limit an actuary can set or read off the data that protects each cohort, and what
+   does it cost the total?
+4. **Stretch.** Finding 165's `2J + 1` for skewed claims with unequal volumes and independent cohorts; and a stated portfolio error that
+   stays safe when `σ²` is estimated.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
