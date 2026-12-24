@@ -563,3 +563,47 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   A cap on a loss, never a gain. With separate years of equal volume the leading constant needs no kurtosis ($\kappa \le 4$); the fixed term does, and is large for rare claims.
 % novelty: N51 2026-12-24
 \end{remark}
+
+\section{Separate years guard better than the mean alone}
+
+\begin{definition}[A guarded rate]\label{def:YearsGuard}
+  \lean{Credibility.KPrice.step,
+        Credibility.KPrice.guard}
+  \leanok
+  $y$ the mean of $T \ge 2$ years measured from the given tariff, $v$ its variance, $S$ the estimate of $v$ from the years, $b = 4v + S$: rate $y - \frac{9}{50}\,yb/(b + y^2)$.
+\end{definition}
+
+\begin{theorem}[Price at most $0.93v$ for every claims law]\label{thm:YearsGuard}
+  \lean{Credibility.KPrice.step_sq_le,
+        Credibility.KPrice.abs_step_sub_le,
+        Credibility.KPrice.mul_step_ge,
+        Credibility.KPrice.guard_number,
+        Credibility.KPrice.guard_le,
+        Credibility.KPrice.years_guard}
+  \leanok
+  \uses{def:YearsGuard}
+  Independent years of equal volume, any laws with a variance, any level: the mean error is at most that of any fixed credibility, chosen knowing the level, plus $\frac{93}{100}v$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:OwnYears}
+  The step is bounded by $\sqrt b/2$, has slope at most one, and near the tariff follows the noise; three bounds, one for each range of the level.
+\end{proof}
+
+\begin{corollary}[It adds up]\label{cor:YearsGuardSum}
+  \lean{Credibility.KPrice.years_guard_sum}
+  \leanok
+  \uses{def:YearsGuard}
+  For cohorts with given tariffs and any weights the bounds add, whatever the dependence between the cohorts.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:YearsGuard}
+  Term by term.
+\end{proof}
+
+\begin{remark}[Finding 176]\label{rem:YearsGuard}
+  \uses{thm:YearsGuard, cor:YearsGuardSum}
+  By Finding 168 no rule on the own means alone has a smaller guaranteed price than own experience's $v$. A cap on a loss, not a gain; $v$ must be known.
+% novelty: N52 2026-12-24
+\end{remark}

@@ -219,6 +219,7 @@ skewed claims, `k` and the average fitted on the same data.
 3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
    two separate years did better for one cohort (0.80 against 1; 22 laws; computed). Is that true for every law? How much can be gained as a function of the number of
    years, and does it add up over cohorts?
+   *Answer (Finding 176):* yes, for every law with a variance: price at most 0.93 of own experience's, from two years on, given tariff, known variance of the mean; it adds up. *Left:* the best constant (9/16 computed at two years, a floor there); more years than two; the variance not known (from three years on, computed only); the fitted average in Lean.
 4. **Stretch: years that share a common shock.** Which of Findings 167, 170 and 171 survive when all cohorts have correlated noise and the correlation is fitted on the
    same data?
 
