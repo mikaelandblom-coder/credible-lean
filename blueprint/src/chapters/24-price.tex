@@ -54,9 +54,10 @@ the chapters on moments and cumulants.
 
 \begin{remark}[Finding 144: a second term beside the price of fitting]\label{rem:Stated}
   \uses{thm:Stated_le, thm:Stated_exact}
-  The exact form behind the $2g_3$ of Prasad and Rao (1990), without an expansion or a distribution; that the last term is about as large as $\mathbb E B^2$ is a heuristic. The inequality is known for spatial prediction with
-  normal data (Zimmerman and Cressie 1992).
-% novelty: N28 2026-12-23
+  The exact form behind the $2g_3$ of Prasad and Rao (1990), without an expansion or a distribution; that the last term is about as large as $\mathbb E B^2$ is a heuristic. The inequality is known, without a distribution, for the best linear unbiased predictor
+  (Zimmerman and Cressie 1992, after Eaton 1985); for normal data, a complete sufficient unbiased fit and a linear covariance the two parts are exactly equal
+  (the same paper, after Harville and Jeske 1992).
+% novelty: N28 2026-12-24
   It needs moments that are not overstated: a $\hat\tau^2$ truncated at zero is, and with no level
   differences the claim then fails. It also needs a fixed class of rules: a blend whose average is refitted on $\hat K$ can state more than the best
   blend's error when cohorts are correlated (three cohorts, exact fractions, in \texttt{FINDINGS.md}; not in Lean).
@@ -112,7 +113,7 @@ the chapters on moments and cumulants.
 \begin{remark}[Finding 145: Fay--Herriot's $\hat\tau^2$ on estimated variances]\label{rem:Prec}
   \uses{thm:Prec_tau2, thm:Prec_mean}
   The estimator of Fay and Herriot (1979) and Paule and Mandel (1982).
-% novelty: N29 2026-12-23
+% novelty: N29 2026-12-24
   The comparison is with the same estimator on the true noise, not with $\tau^2$. It needs $\hat N$ unbiased given $y$: normal noise, or variances from other data. For
   skewed claims with variances from the same cells the sign can reverse at small $\tau^2$ (simulated).
 \end{remark}
@@ -168,9 +169,9 @@ the chapters on moments and cumulants.
 
 \begin{remark}[Finding 146: the same border for every cohort, volume and year]\label{rem:Column}
   \uses{thm:Column_price, cor:Column_iff}
-  Known for estimation with fixed effects: Toro-Vizcarrondo and Wallace (1968). The moments are known and the same in both rules. Nothing is said about a rule that selects the column by
+  Known for estimation with fixed effects: Toro-Vizcarrondo and Wallace (1968); Magnus (1999). The moments are known and the same in both rules. Nothing is said about a rule that selects the column by
   its estimated worth.
-% novelty: N30 2026-12-23
+% novelty: N30 2026-12-24
 \end{remark}
 
 \section{Average or choose}
@@ -214,7 +215,7 @@ the chapters on moments and cumulants.
   \uses{thm:Average_iff, thm:Score_two}
   Two fits being close does not make the average best: for nearby fits $M_1 - M_0$ is of first order in their distance and $S$ of second. The condition has to be
   checked. The parabola is that of Bates and Granger (1969) and Krogh and Vedelsby (1995).
-% novelty: N31 2026-12-23
+% novelty: N31 2026-12-24
 \end{remark}
 
 \section{Too many parameters, damping and shrunken variances}
@@ -274,7 +275,7 @@ the chapters on moments and cumulants.
   \uses{thm:Superfluous, thm:DampTarget, thm:NoiseShrink}
   ``Few parameters beat many'' holds for the best fits, to first order, when the few suffice; an ordinary fit of the small model can lose (one third of random unbalanced
   designs, numerical). No rule that sees only the table's error finds the right damping for the rates in both two-cohort worlds. No weight fixed in advance is safe for a cohort's own noise variance.
-% novelty: N32 2026-12-23
+% novelty: N32 2026-12-24
 \end{remark}
 
 \section{A wrong table: how much is lost}

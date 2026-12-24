@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-24
+- §5 "The error of a fitted model": the inequality for the stated error is now credited as known (Zimmerman and Cressie 1992).
 - §8 "Credibility on top of a tariff": with a Tweedie or gamma GLM the published loop (levels as offset, then credibility) charges every class of a one-way tariff too little at its resting point; the repair is a refit in the weights `w(1 − z)`. Proved; the paper called `p ≠ 1` open (Finding 151).
 - §5 "The error of a fitted model": the error a fit states about itself is too small on average for every design and distribution, with two exceptions named (Finding 144). It was only a range from a study.
 - §5, new paragraph "Keep it simple: what is proved": when a covariance parameter, a tariff column, an average of two rates or a choice by score pays (Findings 146–148, 153). The advice is narrower than "fewer parameters win".
