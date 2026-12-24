@@ -417,6 +417,14 @@ Placements for the outlines, not claims; no result here is an article of its own
   3. *How many cohorts are needed.* Turn the sentence after Theorem 4.1 (relative variance at least `2/Σzᵢ²`) into a bound on the share lost that holds for every estimator in a stated class, in place of "20 units often fail" on seven portfolios. Prior art to check first (van Trees and minimax bounds).
   What stays empirical: whether real portfolios follow the model at all (S220, S223, S226).
 
+- **Findings 143–154 (checked against the articles 2026-12-24).** No article cites a study whose conclusion moved, the saved outputs behind articles 1 to 3 are identical on today's engine (`studies/manifest.json`), and no contradiction was found; this was a search for the claims concerned, not a full reread.
+  - *Article 1 (frozen):* its sentence that the premium's own stated error is wrong to first order is about a wrong table with known parameters; Finding 144 is about a fitted one. Nothing to correct.
+  - *Article 2, before posting:* Finding 144 fits after the split of the error (`thm:split`): the error a fitted rate *states* is too small on average, any distribution, and the exact gap is the price plus one more term. At most a proposition and two sentences, for the best linear predictor on unbiased moments only: the article's own rule sets a negative `τ̂²` to zero, where the statement can fail, and that must be said. Cite Zimmerman and Cressie (1992) and Prasad and Rao (1990); read the first in full before writing (TODO in `studies/PLAN.md`).
+    Findings 148 and 150 answer "not settled" questions only in part; at most one sentence.
+  - *Article 3:* nothing.
+  - *Candidate of its own, not scored:* credibility on a GLM tariff (Findings 138, 139, 151): the level variance read too low by an exact amount, the loop's limit for claim counts, and the published loop underpricing every class for Tweedie and gamma. A pricing question on usual data. Gate: Ohlsson (2008) and Ohlsson and Johansson (2010) unread; score only after that.
+  - *Article 10 (retired):* its line "proved by hand only" is out of date, Finding 141 is in Lean except the range for `k`. Left as it is.
+
 ## Suggested order
 
 1 now. Then 3 (it closes the most visible scope gap of 1, and half of it exists). Then 2 (the

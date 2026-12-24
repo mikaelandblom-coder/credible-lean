@@ -118,7 +118,7 @@ published thesis; \psec{sec:read} says how to read the paper's citations.
     does not state (\finding{7}; \psec{sec:estimation}).
   \item[A typo in eq.~(13).] The Bühlmann--Straub $\hat\sigma^2$ averages
     the $J$ cohort estimates $\hat\sigma_j^2$, so the factor is $1/J$, not
-    $1/T$ (\finding{7}; \hb{res:bs_tau}{45}; \psec{sec:estimation}).
+    $1/T$ (\finding{7}; \hb{res:bs_tau}{47}; \psec{sec:estimation}).
   \item[The blend form (§2.5, §2.7).] The thesis optimizes $z$ within
     blends of a cohort's own estimate and the portfolio's. Against the best
     rule that uses every cohort separately, the blend loses nothing for two
@@ -153,7 +153,7 @@ paper itself carries no Lean names.
     \lean{Credibility.BlendMoments.bestZ_unique}; in true mean squared
     error \lean{Credibility.Core.Estimates.mse_blend}.
   \item[(8)--(13)] The Bühlmann--Straub model and its estimators.
-    \hb{res:bs}{8}, \hb{res:bs_tau}{45} ·
+    \hb{res:bs}{8}, \hb{res:bs_tau}{47} ·
     \lean{Credibility.bs_z},
     \lean{Credibility.Model.tauHatBS_unbiased} (eq.~(13) with $1/J$).
   \item[(14)] The Parodi--Bonche factor (client inside the market).
@@ -161,7 +161,7 @@ paper itself carries no Lean names.
     \lean{Credibility.BlendMoments.bestZ_reanchor},
     \lean{Credibility.BlendMoments.bestZ_clientMarket_neg_iff}.
   \item[(15)--(16)] The data model and the covariance of observations.
-    \hbsec{sec:setting}{1}, \hb{res:exists}{23} ·
+    \hbsec{sec:setting}{1}, \hb{res:exists}{24} ·
     \lean{Credibility.Model.exists_noise_iff},
     \lean{Credibility.Model.Noise.cov_obs}.
   \item[(17), (22)] Any linear estimates, and the factor for them.
@@ -203,7 +203,7 @@ paper itself carries no Lean names.
     \lean{Credibility.bs_z},
     \lean{Credibility.Core.bestZ_of_diag}. Beyond the thesis, $z_j$ toward a
     fitted tariff instead of the pool (\finding{55}):
-    \hb{res:tariffThenExperience}{35} ·
+    \hb{res:tariffThenExperience}{36} ·
     \lean{Credibility.Core.blup_eq_tariff_add},
     \lean{Credibility.Core.blup_eq_tariff_add_z},
     \lean{Credibility.Core.ridgeTariff_zellner},
@@ -227,21 +227,21 @@ paper itself carries no Lean names.
     \lean{Credibility.TwoCohorts.bestZ_mul_one_sub_b1}. The error curves
     (33), (35), (36) are plotted, not formalized.
   \item[(37)--(39)] The unbiased estimators of $\sigma_{ij}^2\rho_{ij}$,
-    $\tau^2$ and $K$. \hb{res:estimation}{43} ·
+    $\tau^2$ and $K$. \hb{res:estimation}{45} ·
     \lean{Credibility.Model.unbiased_dev},
     \lean{Credibility.Unequal.sigRhoHat_unbiasedMean},
     \lean{Credibility.Unequal.tauHat_unbiasedMean},
     \lean{Credibility.Unequal.KHat_unbiasedMean}.
-  \item[(40)] Truncating $\hat\tau^2$ at zero. \hb{res:damped}{46} ·
+  \item[(40)] Truncating $\hat\tau^2$ at zero. \hb{res:damped}{49} ·
     \lean{Credibility.Unequal.dampedK_posDef}.
   \item[(41)] On the diagonal, the Bühlmann--Straub $\hat\sigma_j^2$.
-    \hb{res:estimation}{43} ·
+    \hb{res:estimation}{45} ·
     \lean{Credibility.Model.sigRhoHat_self}.
   \item[§2.9] Balance (no equation number). \hb{res:bs}{8},
     \hb{res:balance}{10} ·
     \lean{Credibility.bs_balance},
     \lean{Credibility.Core.balanced_iff}. Beyond the thesis, the cost of
-    a common shift (\finding{46}): \hb{res:balanceCost}{58} ·
+    a common shift (\finding{46}): \hb{res:balanceCost}{61} ·
     \lean{Credibility.integral_sum_sq_shift},
     \lean{Credibility.Core.Estimates.balance_cost_portLin},
     \lean{Credibility.Core.Estimates.balance_blup_cost}. The best correction is unique and a
@@ -254,37 +254,37 @@ paper itself carries no Lean names.
     \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}.
   \item[Beyond the thesis: the variance blend (\psec{sec:estimation}).]
     A variance's noise from the volumes, the joint blend of mean and variance
-    (\finding{68}): \hb{res:jointBlend}{80} ·
+    (\finding{68}): \hb{res:jointBlend}{85} ·
     \lean{Credibility.VarianceBlend.covariance_sigHat_mean},
     \lean{Credibility.VarianceBlend.coefC_ge},
     \lean{Credibility.VarianceBlend.zeta_lt_bestZ}.
-    A variance that depends on the level (\finding{69}): \hb{res:levelNoise}{82} ·
+    A variance that depends on the level (\finding{69}): \hb{res:levelNoise}{87} ·
     \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise},
     \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}.
     The gain only where the total is not sufficient (\finding{70}):
-    \hb{res:countsTotals}{81} ·
+    \hb{res:countsTotals}{86} ·
     \lean{Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub},
     \lean{Credibility.VarianceBlend.bs_counts_lt_totals}.
   \item[Beyond the thesis: split pricing against the totals (\psec{sec:vector}).]
     The error of the product needs only the severity's second moments given
-    the counts (\finding{71}): \hb{res:purePremiumMse}{129} ·
+    the counts (\finding{71}): \hb{res:purePremiumMse}{135} ·
     \lean{Credibility.FreqSev.mse_purePremium},
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul}.
     The split never loses to a price $f(N) + g(N)T$ given the expected rate,
-    and conjugate frequencies: \hb{res:splitTotals}{130} ·
+    and conjugate frequencies: \hb{res:splitTotals}{136} ·
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine},
     \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}. The conjugate
     posterior means (\finding{72}, distribution layer) ·
     \lean{Credibility.FreqSev.condExp_rate_eq_poissonGamma},
     \lean{Credibility.FreqSev.condExp_eq_binomialBeta},
     \lean{Credibility.FreqSev.condExp_eq_negBinomialBeta}. The price of
-    a frequency that misses: \hb{res:splitMiss}{131} ·
+    a frequency that misses: \hb{res:splitMiss}{137} ·
     \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}.
     The most the split can lose to the totals, for every count law
-    (\finding{73}): \hb{res:splitLoss}{132} ·
+    (\finding{73}): \hb{res:splitLoss}{138} ·
     \lean{Credibility.FreqSev.split_le_totals_add},
     \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}.
-    The span pricer: \hb{res:priceSpan}{133} ·
+    The span pricer: \hb{res:priceSpan}{139} ·
     \lean{Credibility.FreqSev.span_le_split_and_totals},
     \lean{Credibility.FreqSev.span_le_blend}. Under zero-modified counts of
     fixed shape (distribution layer), $(N, Z)$ is sufficient and the split with
@@ -293,10 +293,10 @@ paper itself carries no Lean names.
     \lean{Credibility.FreqSev.postMean_ne_of_uncertain_shape},
     \lean{Credibility.FreqSev.split_le_affine_of_zeroModified}.
   \item[Beyond the thesis: loadings per cell (\psec{sec:factor}).]
-    The factor model with a loading per cell: \hb{res:factorL}{108} ·
+    The factor model with a loading per cell: \hb{res:factorL}{114} ·
     \lean{Credibility.Factor.KL_posDef},
     \lean{Credibility.Factor.blupL_optimal}. The change of units and the
-    automatic scale (\finding{74}): \hb{res:blupUnits}{31}, \hb{res:factorScale}{109} ·
+    automatic scale (\finding{74}): \hb{res:blupUnits}{32}, \hb{res:factorScale}{115} ·
     \lean{Credibility.Core.blup_congr},
     \lean{Credibility.Factor.blupL_eq_smul_add},
     \lean{Credibility.Factor.blupL_eq_rescale}. The cost of ignoring the
@@ -305,7 +305,7 @@ paper itself carries no Lean names.
     \lean{Credibility.Factor.predMseL_naive_sub_le}.
   \item[Beyond the thesis: totals and one common covariance (\psec{sec:totals}).]
     The variance of a total over correlated cohorts (\finding{67}):
-    \hb{res:totalVar}{28} ·
+    \hb{res:totalVar}{29} ·
     \lean{ProbabilityTheory.variance_sum_ge_of_correlation_ge},
     \lean{ProbabilityTheory.variance_sum_eq_of_correlation_eq},
     \lean{Credibility.Model.Noise.variance_noiseTotal}.
@@ -354,23 +354,23 @@ paper itself carries no Lean names.
     \lean{Credibility.Kalman.predMse_blup_one}.
   \item[Beyond the thesis: a multiplicative tariff (\psec{sec:ratio}).]
     The ratio of actual to expected is a cell with volume $w\,m^{2-p}$:
-    \hb{res:ratioUnits}{36} ·
+    \hb{res:ratioUnits}{37} ·
     \lean{Credibility.RatioUnits.integral_ratio},
     \lean{Credibility.RatioUnits.covariance_ratio_level},
     \lean{Credibility.RatioUnits.variance_ratio}.
   \item[Beyond the thesis: reserving (\psec{sec:reserving}).]
-    The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{139} ·
+    The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{145} ·
     \lean{Credibility.Benktander.bestZ_eq},
     \lean{Credibility.Benktander.bestZ_mack},
     \lean{Credibility.Benktander.bestZ_biased},
     \lean{Credibility.Factor.benktander_bestZ}. Its plug-in and the singular
-    per-cohort system (\finding{77}): \hb{res:bfclPlugIn}{141} ·
+    per-cohort system (\finding{77}): \hb{res:bfclPlugIn}{147} ·
     \lean{Credibility.Factor.benktander_bestZ_plugIn},
     \lean{Credibility.Factor.hendersonMat_triangle_det_eq_zero}.
-    Pooled, the triangle is enough (\finding{78}): \hb{res:bfclPooled}{142} ·
+    Pooled, the triangle is enough (\finding{78}): \hb{res:bfclPooled}{148} ·
     \lean{Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero},
     \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle};
-    MINQUE (\finding{79}): \hb{res:bfclMinque}{143} ·
+    MINQUE (\finding{79}): \hb{res:bfclMinque}{149} ·
     \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}.
     A year's ultimate is Bornhuetter--Ferguson with the credibility estimate
     of the level as prior, Mack's credible reserve (\finding{113}) ·
@@ -381,7 +381,7 @@ paper itself carries no Lean names.
     \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_mack},
     \lean{Credibility.UltimatesPricing.predMse_bf_sub_blup}; the volume rule $w\cdot p$
     for any level covariance, past and current years (\finding{89}, T8),
-    \hb{res:ultPricing}{146} ·
+    \hb{res:ultPricing}{152} ·
     \lean{Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup},
     \lean{Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}; $V_{\mathrm{BF}}$ of the blend ·
     \lean{Credibility.Benktander.var_bf_sub_level}.
@@ -390,48 +390,48 @@ paper itself carries no Lean names.
     \lean{Credibility.Model.quad_add_mulVec_of_invariant},
     \lean{Credibility.Factor.variance_quad_rk1_add_mulVec},
     \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}.
-  \item[Finding 91.] A pooled pattern's error as a common factor: exact moments for a pattern independent of the cells, \hb{res:patternExact}{105} ·
+  \item[Finding 91.] A pooled pattern's error as a common factor: exact moments for a pattern independent of the cells, \hb{res:patternExact}{111} ·
     \lean{Credibility.Factor.integral_crossHat_pooled}; fitted on the pricing triangles, exact within a year and with a third-moment remainder across years ·
     \lean{Credibility.Factor.cov_mul_mul_inSample},
     \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear},
     \lean{Credibility.Factor.integral_crossHat_inSample}.
-  \item[Finding 92.] Aggregating cells to cohort means costs exactly the quadratic form of the weights' distance from the best, \hb{res:blup}{29} ·
+  \item[Finding 92.] Aggregating cells to cohort means costs exactly the quadratic form of the weights' distance from the best, \hb{res:blup}{30} ·
     \lean{Credibility.Model.predMse_cohortMeans_eq_cells_add},
     \lean{Credibility.Model.blup_cells_eq_aggMat_mulVec_blupWeight} (file \texttt{CohortMeans.lean}).
   \item[Finding 95.] Misstating the noise variance costs asymmetrically, \hb{res:bs}{8} ·
     \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add},
     \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff},
     \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff} (file \texttt{NoiseMisstated.lean}).
-  \item[Finding 96.] Sums insured: the matrix blend is unit-free, \hb{res:layers}{120} ·
+  \item[Finding 96.] Sums insured: the matrix blend is unit-free, \hb{res:layers}{126} ·
     \lean{Credibility.VecBlendMoments.bestZ_conj},
-    \lean{Credibility.VecBlendMoments.errVar_conj}; pooling cards whose limits differ inflates $\hat\Lambda$ by the spread of their means, \hb{res:layerEstimation}{121} ·
+    \lean{Credibility.VecBlendMoments.errVar_conj}; pooling cards whose limits differ inflates $\hat\Lambda$ by the spread of their means, \hb{res:layerEstimation}{127} ·
     \lean{Credibility.LayerEstimation.Hetero.withinS_integral},
     \lean{Credibility.LayerEstimation.Hetero.lambdaHat_integral} (file \texttt{LayerLimits.lean}).
-  \item[Finding 83.] A triangle's slice estimators $\hat\sigma_k^2$ and $\hat\Lambda$ (any weights $\pi$, noise $\sigma_k^2/(w_jp_{jk})$ per development month) are unbiased, \hb{res:sliceEstimation}{122} ·
+  \item[Finding 83.] A triangle's slice estimators $\hat\sigma_k^2$ and $\hat\Lambda$ (any weights $\pi$, noise $\sigma_k^2/(w_jp_{jk})$ per development month) are unbiased, \hb{res:sliceEstimation}{128} ·
     \lean{Credibility.SliceEstimation.Slices.sigmaHat_unbiased},
     \lean{Credibility.SliceEstimation.Slices.lambdaHat_unbiased} (file \texttt{SliceEstimation.lean}).
   \item[Finding 93.] With $b \ge 0$ imposed, $z_j \ge 0$ on every cohort with $b_j > 0$, and $z_j < 0$ iff $b_j = 0$ and its multiplier exceeds $\tau^2$, \hb{res:gls}{3} ·
     \lean{Credibility.Core.bestZ_nonneg_of_nnGLS},
     \lean{Credibility.Core.bestZ_neg_iff_of_nnGLS} (file \texttt{NonnegWeights.lean}).
-  \item[Finding 97.] The delta-method covariance of ultimates is exact for affine estimators and needs $\cov(T_s, T_t)$ as its last term, \hb{res:ultSE}{145} ·
+  \item[Finding 97.] The delta-method covariance of ultimates is exact for affine estimators and needs $\cov(T_s, T_t)$ as its last term, \hb{res:ultSE}{151} ·
     \lean{Credibility.UltimateSE.cov_err_affine},
     \lean{Credibility.UltimateSE.cov_err_affine_of_uncorr} (file \texttt{UltimateSE.lean}).
-  \item[Finding 99.] The best two-group cut of the estimates gains at least $(\sum_j w_j|x_j - \bar x|)^2/W$ in every data set, and at the null at least $(2/\pi)(n-1)^2\sigma^2/n$ in mean, \hb{res:cutFloor}{101} ·
+  \item[Finding 99.] The best two-group cut of the estimates gains at least $(\sum_j w_j|x_j - \bar x|)^2/W$ in every data set, and at the null at least $(2/\pi)(n-1)^2\sigma^2/n$ in mean, \hb{res:cutFloor}{107} ·
     \lean{Credibility.CutCurse.sq_sum_abs_le_cutGain},
     \lean{Credibility.CutCurse.integral_cutGain_null_ge} (file \texttt{CutCurse.lean}).
-  \item[Finding 101.] The gain of any cut is the covariance of fit and data, $\sum_j w_jg_j(x_j - \bar x)$, so $E\,\mathrm{gain} = E\,\mathrm{signal} + \sum_j w_jE[g_j\varepsilon_j] - \sigma^2$, \hb{res:cutDf}{102} ·
+  \item[Finding 101.] The gain of any cut is the covariance of fit and data, $\sum_j w_jg_j(x_j - \bar x)$, so $E\,\mathrm{gain} = E\,\mathrm{signal} + \sum_j w_jE[g_j\varepsilon_j] - \sigma^2$, \hb{res:cutDf}{108} ·
     \lean{Credibility.CutCurse.cutGain_eq_sum_mul},
     \lean{Credibility.CutCurse.integral_cutGain_of_variance},
     \lean{Credibility.CutCurse.integral_cutGain_sub_df},
     \lean{Credibility.CutCurse.integral_adjGroupCred_le}.
-  \item[Finding 105.] A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, and under normal noise the interval from the average error covers with probability $\Phi(c/\sqrt z - b) - \Phi(-c/\sqrt z - b)$, \hb{res:givenLevelRatio}{25} ·
+  \item[Finding 105.] A cohort's error given its level is $z + (1-z)\xi^2$ times the average error, and under normal noise the interval from the average error covers with probability $\Phi(c/\sqrt z - b) - \Phi(-c/\sqrt z - b)$, \hb{res:givenLevelRatio}{26} ·
     \lean{Credibility.Core.integral_sq_blend_given_level_ratio},
     \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le} (files \texttt{ObservedBest.lean}, \texttt{ObservedBestNormal.lean}).
-  \item[Finding 106.] Under LINEX loss and normal noise the best loading given the level is the cohort's bias plus $\tfrac a2 w^2 D$, and on average over normal levels the blend plus $\tfrac a2 zD$ is the best linear premium, \hb{res:linex}{26} ·
+  \item[Finding 106.] Under LINEX loss and normal noise the best loading given the level is the cohort's bias plus $\tfrac a2 w^2 D$, and on average over normal levels the blend plus $\tfrac a2 zD$ is the best linear premium, \hb{res:linex}{27} ·
     \lean{Credibility.LinexNormal.linex_given_level_le},
     \lean{Credibility.LinexNormal.linex_average_le},
     \lean{Credibility.LinexNormal.linex_excess_average_loading} (file \texttt{LinexNormal.lean}).
-  \item[Finding 107.] Without an exponential moment of the levels every shrunk premium has infinite expected LINEX loss; gamma levels with Poisson noise give the Bayes premium $\text{blend}\cdot g(a zD/\mu)$ and risk $a\mu(g-1)$, \hb{res:linexTail}{27} ·
+  \item[Finding 107.] Without an exponential moment of the levels every shrunk premium has infinite expected LINEX loss; gamma levels with Poisson noise give the Bayes premium $\text{blend}\cdot g(a zD/\mu)$ and risk $a\mu(g-1)$, \hb{res:linexTail}{28} ·
     \lean{Credibility.LinexMgf.not_integrable_linex_of_no_exp_moment},
     \lean{Credibility.LinexGammaPoisson.linex_premium_blend},
     \lean{Credibility.LinexGammaPoisson.bayesRisk_blend} (files \texttt{LinexMgf.lean}, \texttt{LinexGammaPoisson.lean}).

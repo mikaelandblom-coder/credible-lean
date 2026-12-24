@@ -80,6 +80,14 @@ L.study({ S: 'S998', seed: 'none' }, () => {
 Models: `nfip-zone.js` (held-out years), `article3-sizecurve.js` (triangles, bootstrap over companies).
 Few held-out years make the SE itself uncertain: say how many there were.
 
+## Which error a fit reports, and what the default rests on
+
+- *Errors.* `L.E.jackknifeMSEP` (corrBS) and `jackknifeMSEPBlup` give `msep`, the error to report: it adds both parts that the plug-in error misses, the price of
+  fitting and the shortfall of the stated error itself. `naive` in the same object, `premium()` without its last argument and the portfolio errors in `balanceAuto` are plug-in figures:
+  too small on average for the best linear predictor on unbiased moments with `K̂ ≻ 0` (Finding 144). With a `τ̂²` cut at zero they can also be too large. In a study with a known truth, score against the truth, never a stated error.
+- *The default `corrBS/3`* shrinks each cohort's noise variance by a weight from the volumes. It was chosen by simulation (S92) and is not proved best: with variances up to 256 times apart it
+  lost to the own-data weight in 8 of 8 worlds (S229), and no fixed weight is safe in every portfolio (Finding 150). Compare with `thesis/1` when the variances may differ that much.
+
 ## Adding something
 
 - **A world**: new arguments of `E.makeWorld` (see its comment), or change the object it returns

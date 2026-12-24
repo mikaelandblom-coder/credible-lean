@@ -27,11 +27,6 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- [ ] (2026-12-23, Finding 151) The tariff recipe's step 6 and "What to watch, all from simulation": the sign and size of the gap for `p ≠ 1` are proved (`TariffLoop.oneWay_premium_le`, `gap_eq`, `refit_balanced`).
-- [ ] (2026-12-23, Finding 141) res:shareLost: now in Lean, add the links (`Core.predMse_blup_sub_le_average`, `_own`, `_best`, `Core.exists_share_eq_mean`, `Core.forall_predMse_blup_sub_le_iff`); outside the factor two: `Core.predMse_blup_le_mul_average`, `_own`.
-- [ ] (2026-12-23, Findings 144, 146, 152, 153) New entries: stated error (`Core.Target.integral_sq_plugIn_sub_stated`); worth of a column (`Core.Target.mse_drop_le_mse_keep_iff`, `Core.forall_drop_le_iff`); BLUP on a wrong table, any design (`Core.predMse_blup_working_le`); regret of a choice (`integral_two_le_sd`).
-- [ ] (2026-12-23, Findings 145, 147–150, 154) One line each beside the Fay–Herriot `τ̂²`, the mix of two fits, the number of parameters, damping, shrunken variances and the memory of weights.
-- [ ] (2026-12-23, Finding 143) New entry: `σ̂²` from year-centred residuals and eq. (39)'s `τ̂²` as BS with it (`YearShift.tauHat_eq_contrastVar`, `contrastVar_eq_centred`, `tauHat_addYear`); watch out: same year profile of volumes (`muHat_addYear_iff`). Appendix "Findings": 143.
 - [ ] (2026-12-20, S180) res:damped: points (a) and (b) of the S180 item under Pending in `paper/outline.md` (the estimated table is almost never PSD with ragged histories; the price estimated from data is first order).
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on

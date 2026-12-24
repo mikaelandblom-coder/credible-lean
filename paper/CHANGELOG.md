@@ -11,6 +11,14 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-24
+- §8 "Credibility on top of a tariff": with a Tweedie or gamma GLM the published loop (levels as offset, then credibility) charges every class of a one-way tariff too little at its resting point; the repair is a refit in the weights `w(1 − z)`. Proved; the paper called `p ≠ 1` open (Finding 151).
+- §5 "The error of a fitted model": the error a fit states about itself is too small on average for every design and distribution, with two exceptions named (Finding 144). It was only a range from a study.
+- §5, new paragraph "Keep it simple: what is proved": when a covariance parameter, a tariff column, an average of two rates or a choice by score pays (Findings 146–148, 153). The advice is narrower than "fewer parameters win".
+- §5, corrected emphasis: shrinking each cohort's noise variance is a default chosen by simulation, not a proved best; no fixed strength is safe in every portfolio (Finding 150).
+- §3, corrected: a large cohort wants a shorter memory than a small one when the common factor lasts for many months, not always (Finding 154).
+- §3 a bound for the best linear predictor on a wrong table (152); §5 why the table's error cannot set the damping (149); §9 the general reasons why a year effect breaks a one-correlation fit, and the repair, not yet run on the crop data (143); "what a wrong `k` costs" is now checked in Lean except the range for `k` (141).
+
 ## 2026-12-23
 - The best linear predictor, updated: with today's fits it loses to the blend by at most 1.3 points and gains up to 34 (it said 6 and 72), also when the rates are shifted to balance; Figure "fitted BLUP against the fitted blend" redrawn from the rerun (S72, S74).
 - Crop insurance, corrected: on raw data with a year effect one common correlation breaks down harder than said, nine times the pool's deviance with five years, not three (S144). Divide the year index out first.

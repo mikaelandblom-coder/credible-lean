@@ -135,6 +135,20 @@ changed. A ranking in simulated worlds can always do that; a statement for every
 All studies are mapped in [`general-map.md`](general-map.md): what is settled, what is open and worth trying, what is only about one data set.
 Next, by the map's section 4: the open half of 2; the tariff loop for crossed tariffs and its convergence.
 
+### 2j. More general: from rankings to formulas (2026-12-24)
+The hunt of 2i settled single rankings. These targets would settle whole families. Nothing here is proved unless a Finding is cited; "unverified idea" is a suggestion.
+
+1. **When does shrinking a noise variance pay?** Decides whether the package's default can be defended or must change. *Known:* a pool that is exactly right never hurts, no fixed weight is safe
+   (Finding 150); the default won in S92's claim worlds and lost in S229. *Open:* a border in the spread of the variances, the number of years and the volumes; one the data can check; or a proof that no rule from the data
+   has a bounded regret. *Output:* a theorem or counterexample and, if it suggests a rule, a written protocol for a study. The default is not changed by the theory alone.
+2. **One formula that ranks any two fits.** Findings 108–111 and 148 have the first-order price of a fit for `K` linear in its parameters. *Open:* the price for the package's own fits (one correlation, shrunken variances,
+   MINQUE) as an explicit function of volumes, years and moments, so that "A beats B" becomes an inequality in the world's parameters, with S50, S72, S92, S228, S229 as checks. How many cohorts it needs to be trusted is part of the question.
+3. **Is there a fit with a guarantee?** For given `J`, `T` and any portfolio: a fitted rate never worse than the average, own experience or Bühlmann–Straub by more than a stated amount, or a proof that none exists.
+   *Known:* a fitted factor is safe iff its error is at most the right factor (Finding 135); choosing by independent data costs at most half a standard deviation (153); on the same data nothing.
+4. **Stated errors for the fits people use.** Finding 144 excludes a `τ̂²` cut at zero and a refitted average. *Open:* how far wrong the stated error can be there, and a correction that is never too small on average.
+5. **The tariff loop beyond one factor.** Crossed tariffs with `p > 1` (existence, uniqueness, size of the gap) and convergence from any start (Findings 139, 151).
+6. **Crossed totals against the tariff** (S213): believed true from a search.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
