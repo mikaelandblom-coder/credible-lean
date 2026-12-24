@@ -604,3 +604,78 @@ the chapters on moments and cumulants.
   Findings 136, 137 left open several level variances against an average from the same data. For the total in volume weights the answer is the factor two again, where a level the model invents counts as overstated without limit; for one cohort there is none.
 % novelty: N40 2026-12-24
 \end{remark}
+
+\section{Shrinking noise variances, pool and weight from the same data}
+
+\begin{theorem}[The border with a fitted pool]\label{thm:ShrinkBorder}
+  \lean{Credibility.NoiseMisstated.shrink_pool_lt_iff_data}
+  \leanok
+  $s_j$ unbiased for $v_j$, uncorrelated, $\operatorname{Var}s_j = \kappa_jv_j^2$, $\hat p = \sum_ka_ks_k$, $\omega < 1$. Then $\sum q_j\mathbb E(\omega s_j + (1 - \omega)\hat p - v_j)^2 < \sum q_j\mathbb E(s_j - v_j)^2$ iff
+  $(1 - \omega)\sum q_j\mathbb E(s_j - \hat p)^2 < 2\sum q_j(1 - a_j)\frac{\kappa_j}{1 + \kappa_j}\mathbb Es_j^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\mathbb E(s_j - \hat p)(s_j - v_j) = (1 - a_j)\kappa_jv_j^2$ and $\mathbb Es_j^2 = (1 + \kappa_j)v_j^2$.
+\end{proof}
+
+\begin{theorem}[What a fitted weight can lose]\label{thm:ShrinkBorder_fitted}
+  \lean{Credibility.NoiseMisstated.integral_fitted_variances_le}
+  \leanok
+  \uses{def:IsResidual, thm:SafetyMultiplier}
+  $R$ as in Definition~\ref{def:IsResidual} for weights $q_j > 0$. Independent $s_j$, unbiased for $v_j$, $\operatorname{Var}s_j = \kappa v_j^2$ with common $\kappa$, $\mathbb E(s_j - v_j)^4 \le (K + 1)\kappa^2v_j^4$, $\operatorname{Var}s_j^2 \le K'(1 + \kappa)^2v_j^4$, $K \ge 2$, $q_j\kappa v_j^2 \le c$, $\sum q_jR_{jj}\kappa v_j^2 > 0$. The weight $(1 - \hat N/S)_+$, $\hat N = \frac\kappa{1 + \kappa}\sum q_jR_{jj}s_j^2$,
+  has at most the mean squared error of every weight in $[0, 1]$ plus $(6 + 4K + 4K')c$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:PortfolioRegret_indep}
+  Theorem~\ref{thm:PortfolioRegret_indep} with the variances as levels.
+\end{proof}
+
+\begin{theorem}[The sign turns twice with $\tau^2$]\label{thm:ShrinkBorder_sign}
+  \lean{Credibility.NoiseMisstated.shrink_sign_changes}
+  \leanok
+  \uses{thm:NoiseShrink}
+  Variances $1$ and $4$, estimates half too high or too low, weight $1/2$ on the own estimate and the rest on their mean: the total price of the rates falls for $\tau^2 = 1/10$, rises for $\tau^2 = 1$ and falls for $\tau^2 = 100$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Four equally likely cases, rational arithmetic.
+\end{proof}
+
+\begin{definition}[The own variance estimate lowered]\label{def:shrunkMean}
+  \lean{Credibility.ErrorEstimate.shrunkMean}
+  \leanok
+  $V h(s) = as^{1 - a}\int_0^su^{a - 1}h(u)\,du$.
+\end{definition}
+
+\begin{lemma}[Two identities]\label{lem:ErrorEstimate}
+  \lean{Credibility.ErrorEstimate.integral_shrunkMean, Credibility.ErrorEstimate.integral_sub_mul_gaussian, Credibility.ErrorEstimate.stein_half, Credibility.ErrorEstimate.triangle,
+        Credibility.ErrorEstimate.integrable_gamma_iff, Credibility.ErrorEstimate.integral_gamma_eq, Credibility.ErrorEstimate.lift, Credibility.ErrorEstimate.abs_shrunkMean_le,
+        Credibility.ErrorEstimate.measurable_shrunkMean}
+  \leanok
+  \uses{def:shrunkMean}
+  $\mathbb E\,V h(s) = v\,\mathbb Eh(s)$ for $s$ gamma with shape $a$ and mean $v$. $\mathbb E(x - \mu)g(x) = V\,\mathbb Eg'(x)$ for $x \sim N(\mu, V)$ and $g$ the integral of $g'$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:LinexGammaPoisson_mgf}
+  Both exchange the order of integration on a triangle.
+\end{proof}
+
+\begin{theorem}[An unbiased estimate of the error of any fit]\label{thm:ErrorEstimate}
+  \lean{Credibility.ErrorEstimate.integral_sq_error_eq}
+  \leanok
+  \uses{def:shrunkMean}
+  $x \sim N(\mu, V)$, $s$ gamma with shape $a$ and mean $V$, $o$ everything else, independent; $R(x, s, o)$ square integrable and the integral of an integrable $D$ in $x$. Then $\mathbb E(R - \mu)^2 = \mathbb E\bigl[(R - x)^2 + 2V_s(D) - s\bigr]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:ErrorEstimate}
+  $(R - \mu)^2 = (R - x)^2 + 2(R - x)(x - \mu) + (x - \mu)^2$; Stein's identity gives $V\,\mathbb ED$, the gamma identity removes $V$.
+\end{proof}
+
+\begin{remark}[Finding 163]\label{rem:ShrinkBorder}
+  \uses{thm:ShrinkBorder, thm:ShrinkBorder_fitted, thm:ShrinkBorder_sign, thm:ErrorEstimate}
+  Finding 155 (c) had pool and weight given. In the variances themselves the loss of a fitted weight against either extreme is bounded, by about 35 cohorts' noise for five normal years. For the rates no border in the noise variances alone exists; under normal noise the difference of two unbiased error estimates is a border made of data, far too noisy for one small portfolio.
+% novelty: N42 2026-12-24
+\end{remark}

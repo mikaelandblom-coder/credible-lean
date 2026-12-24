@@ -1803,6 +1803,19 @@
     // opts.pull (Finding 155; not a default, protocol studies/runs/pull-cap.js): σ̃ⱼ² may differ from the region's own σ̂ⱼ² by at most
     // the factor Hⱼ = 1 + the relative standard error of σ̂ⱼ² as the fit states it at the pooled variance, √(Aⱼ + Cⱼκ̄/σ̂⁴) (√(2/(T − 1))
     // without a volume term). No bound for a region without claims variation (σ̂ⱼ² = 0): its own estimate is no benchmark.
+    // opts.oneWeight = τ² (Finding 163; not a default, protocol studies/runs/one-weight.js, not run): one weight for all regions instead of the ζⱼ,
+    // ω̂ = (1 − N̂/S)⁺, S = Σqⱼ(σ̂ⱼ² − σ̂²)², N̂ = Σqⱼ(1 − aⱼ)·(Aⱼσ̂ⱼ⁴ + Cⱼκ̄)/(1 + Aⱼ) the noise in S (aⱼ the region's share of the pool);
+    // qⱼ ∝ τ⁴/(wⱼ*(τ² + σ̂²/wⱼ*)³): what a small error in σ̃ⱼ² costs the volume-weighted rates, at the pooled variance.
+    if (opts && opts.oneWeight !== undefined && !ownW && pooled > 0) {
+      const t2 = Math.max(opts.oneWeight, 0), df = sum(nj) - J;
+      let Sq = 0, Nq = 0;
+      for (const j of var2) {
+        const { A, C } = vcKappaCoef(data.w[j]), q = t2 > 0 ? t2 * t2 / (wt[j] * (t2 + pooled / wt[j]) ** 3) : wt[j] ** 2;   // the limit τ² → 0
+        Sq += q * (own[j] - pooled) ** 2; Nq += q * (1 - (nj[j] - 1) / df) * (A * own[j] ** 2 + C * kappa) / (1 + A);
+      }
+      const om = Sq > 0 ? Math.max(0, 1 - Nq / Sq) : 0;
+      for (let j = 0; j < J; j++) if (nj[j] > 1) { zeta[j] = om; s2mix[j] = om * own[j] + (1 - om) * pooled; }
+    }
     const s2raw = !(opts && opts.pull) || ownW ? s2mix : s2mix.map((x, j) => {
       if (!(nj[j] > 1) || !(own[j] > 0) || !(pooled > 0)) return x;
       const { A, C } = vcKappaCoef(data.w[j]), H = 1 + Math.sqrt(A + C * kappa / (pooled * pooled));

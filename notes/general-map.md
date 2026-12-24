@@ -28,6 +28,7 @@ size that stays numerical), 34 about one data set or a design.
 | The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
 | Totals in a two-way table against the tariff; false for three factors (2026-12-24) | 159 | S213 (totals) | – | common; moments not from the same data |
 | The refitted tariff loop at fixed `κ`: at most one fixed point, convergence (2026-12-24) | 160 | – | S214 | common: `1 ≤ p < 2`, any full-rank tariff; published loops re-estimate `κ` |
+| When shrinking noise variances pays, pool and weight from the same data (2026-12-24) | 163 | S231, S229, S92 | S232 (protocol, not run) | (a), (b) any noise law; the error estimate only normal noise, and noisy |
 | Volume-weighted total against an average from the same data, several levels; no margin for one cohort (2026-12-24) | 161 | S213 (last open rows) | – | the common case; working variances given, not fitted on the same data |
 | Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
 | The best rule relies less on noisier data | 154 | – | S44 | for a memory: weights volume × `λ^age`, same level process; not S44's own weights |
@@ -51,7 +52,7 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
   normal data. Large.
 - **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
   a usable estimate of that mean, not the identity.
-- **How much spread of the variances makes shrinking them wrong** (S229): settled for a given pool and weight (Finding 155); open with both fitted, and for the whole rate at short histories.
+- **How much spread of the variances makes shrinking them wrong** (S229, S231): no answer in the spread alone (Finding 163: `τ²` and the volumes enter); settled for the variances themselves, with pool and weight from the same data. Open: the rates under skewed claims, and how many cohorts the unbiased estimate needs.
 
 *Clear but narrow:* exact balanced normal price `(J − 1)/(J − 3)` (S54–S56, Finding 127, by hand); excess of a data-chosen cut under normal levels (S156, Finding 100); an estimated unstructured table
 (S207, Finding 131, Wishart); an instance of S102 (Finding 58) and of S166 (no fit first under heavy tails) with exact numbers; the forecast of an AR(1) year effect is the last one times `φ^h` (S128); two market paths that
@@ -70,4 +71,5 @@ Each of 141 and 144–153 was read by an agent that had not written it (satisfia
 153. A last reader compared all entries, log lines and this note with the Lean statements. It found that 154, as first written, claimed too much for S44 (plain weights with growing volumes behave the other way), and about
 fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and had its own reader.
 Findings 155–158 (2026-12-24) had two such readers: no Lean statement was false; corrected were "one number per fit" (156), "other years" as independent moments (158), "a few cohorts' noise" and "none for a single cohort" (157), and the reach of the claim about the default (155).
+Findings 161–163 (2026-12-24) had one such reader each: no Lean statement was false; corrected were "whatever the pattern" (161: a level the model invents does hurt), "a fixed number, any law" and the size of the price actually seen (162), a missing `f ≥ 0` in the blueprint (162), and the points listed in the commit of 163.
 The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

@@ -277,3 +277,16 @@ test('opts.pull (Finding 155, not a default): σ̃ⱼ² stays within the factor 
   const X = [[1, 1, 1, 1], [0.5, 1.2, 0.9, 1.6], [1.3, 0.7, 1.1, 0.8]], w = X.map((x) => x.map(() => 10));   // region 1: σ̂² = 0
   assert.equal(E.vcEstimate({ X, w }, { ...opt, pull: true }).s2[0], E.vcEstimate({ X, w }, opt).s2[0]);
 });
+
+test('opts.oneWeight (Finding 163, not a default): one weight in [0, 1] for all regions, and the fit returns numbers', () => {
+  const opt = { vcW: 'kappa', tau: 'minque' }, r = E.rng(11);
+  for (const noiseSpread of [0, 2]) {
+    const world = E.makeWorld({ J: 8, T: 5, noiseSpread });
+    for (let k = 0; k < 20; k++) {
+      const { data } = E.draw(world, r), a = E.vcEstimate(data, opt), b = E.vcEstimate(data, { ...opt, oneWeight: Math.max(a.tauRaw, 0) });
+      const pool = a.own.reduce((x, y) => x + y, 0) / a.own.length, om = b.s2.map((x, j) => (x - pool) / (b.own[j] - pool));
+      om.forEach((x) => assert.ok(x > -1e-9 && x < 1 + 1e-9 && Math.abs(x - om[0]) < 1e-6));
+      assert.ok(E.fitVC(data, { ...opt, oneWeight: Math.max(a.tauRaw, 0) }).rates.every(Number.isFinite));
+    }
+  }
+});

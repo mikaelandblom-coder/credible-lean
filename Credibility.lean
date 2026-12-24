@@ -24,6 +24,7 @@ import Credibility.Selection.CutCurse
 import Credibility.Selection.ModelChoice
 import Credibility.Distribution.CutCurseNormal
 import Credibility.Distribution.PlugInNormal
+import Credibility.Distribution.ErrorEstimateNormal
 import Credibility.Distribution.BlupNormal
 import Credibility.Models.Season
 import Credibility.Models.Factor
@@ -129,6 +130,7 @@ import Credibility.Price.SafeFitAverage
 import Credibility.Price.SafeFitLayers
 import Credibility.Price.CrossedTotals
 import Credibility.Price.PortfolioSafe
+import Credibility.Price.ShrinkBorder
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
