@@ -175,7 +175,7 @@ What 2k left open, in order of use for pricing. The questions as asked, then the
 
 Not now: 2k item 6 (the loop with `κ` re-estimated); the sharp constants of 161 to 163.
 
-### 2m. More general, round five (2026-12-24): what does it cost not to know `k`? Items 1 to 3 done, 4 in part
+### 2m. More general, round five (2026-12-24): what does it cost not to know `k`? items 1 to 4 answered, with gaps named
 What 2l left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, short histories,
 skewed claims, `k` and the average fitted on the same data.
 
@@ -199,6 +199,9 @@ skewed claims, `k` and the average fitted on the same data.
    *Answer (Finding 171):* up to `√(J − 1) − 1` of its standard errors. A limit of `c` standard errors caps its error at `(1 + c)²` times own experience's, any fit and claims law. The standard error is read off the data, `c` is chosen. *Left:* the cost with an estimated standard error for a class of claims laws (computed only).
 4. **Stretch.** Finding 165's `2J + 1` for skewed claims with unequal volumes and independent cohorts; and a stated portfolio error that
    stays safe when `σ²` is estimated.
+   *Answer (Finding 172):* the bound is false for some skewed laws and very unequal volumes, from 56 cohorts, by very little; a modified stated error is safe on average under normal noise. *Left:* the order of the excess for any law (guess `log J`; proved only `(√J + √(J − 1))²`); the last step of the stated error in Lean
+   (a joint measurability of the pull in `s` and the data); correlated years; skewed claims.
+   *Tried and stopped:* the best constant of the floor (five kinds of portfolio pairs), a bound on the price below ratio four (heuristic only), the fitted average in the rates' own weights.
 
 ## 3. Open problems (research questions)
 

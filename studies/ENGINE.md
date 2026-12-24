@@ -146,7 +146,7 @@ How far this goes:
   `σ̃ⱼ²` and `τ̂²` are clipped, shrunk or truncated, and a blend re-estimates its average `b` on `K̂`: for these
   fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large; for a cut `τ̂²` or a refitted average alone Finding 158 bounds by how much.
   With the Fay–Herriot `τ̂²`, normal noise and a known `σ²` there is a stated total error (volume weights, levels given) that is on average not too small, with cut and average together: `σ²(J + 4 − 2Σpull)` plus the
-  weighted squared adjustments `Σwⱼ(rateⱼ − yⱼ)²`, on average at most `4σ²` too large (Finding 165). No fit reports it. For one portfolio it is noisy and can be negative; for skewed claims, or `σ̂²` with few degrees of freedom, it can be too small on average.
+  weighted squared adjustments `Σwⱼ(rateⱼ − yⱼ)²`, on average at most `4σ²` too large (Finding 165). No fit reports it. For one portfolio it is noisy and can be negative; for skewed claims, or `σ̂²` with few degrees of freedom, it can be too small on average. For an estimated `σ̂²` under normal noise and independent cohorts, average the pull over smaller noise estimates (Finding 172, partly by hand): then it is safe on average again.
   Do not state an error with moments from *other years of the same cohorts* and call it safe: the levels are shared (counterexample in Finding 158).
 - The two halves of the jackknife's addition are not equal in the saved run: over the 27 worlds of
   `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on

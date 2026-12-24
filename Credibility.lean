@@ -171,6 +171,7 @@ import Credibility.Moments.LineResidualsMoments
 import Credibility.Distribution.VarianceFunction
 import Credibility.Distribution.RatioUnits
 import Credibility.Distribution.KFloorNormal
+import Credibility.Distribution.StatedErrorGamma
 import Credibility.Models.Crossed
 import Credibility.Fitting.CrossedEstimation
 import Credibility.Moments.CrossedMoments

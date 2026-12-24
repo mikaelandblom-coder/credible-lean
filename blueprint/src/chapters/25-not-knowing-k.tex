@@ -2,7 +2,7 @@
 
 A rate $y_j - c_j(y_j - m)$, $c_j = k/(w_j + k)$, with $k$ chosen on the same data, against the best fixed $k$ for that portfolio (``the price''), against own
 experience, and cohort by cohort. Levels $\mu_j$ are any fixed numbers, own means $y_j = \mu_j + \varepsilon_j$, loss $\sum w_j(\text{rate}_j - \mu_j)^2$, own
-experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only, except \cref{thm:KFloorNormal}.
+experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only, except Theorem~\ref{thm:KFloorNormal}.
 
 \section{From above: the unbiased score}
 
@@ -38,6 +38,7 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
         Credibility.KPrice.rateP,
         Credibility.KPrice.volScore}
   \leanok
+  \uses{def:SmallCohort}
   $p = 1/(1 + k)$, $c_j = (1 - p)/(1 - p + pw_j)$. Score: $\sum w_j(\text{rate}_j - y_j)^2 - 2s\sum c_j(1 - w_j/\sum w)$, $s$ an estimate of $\sigma^2$; for a fitted tariff, one minus the cohort's own weight in it.
 \end{definition}
 
@@ -91,7 +92,7 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
 \begin{proof}
   \leanok
   \uses{lem:KPathwise, lem:MonotoneMax, lem:KShrink}
-  \cref{lem:KPathwise} with the uniform bound of \cref{lem:MonotoneMax}, once for the noise of the score and once per fitted column.
+  Lemma~\ref{lem:KPathwise} with the uniform bound of Lemma~\ref{lem:MonotoneMax}, once for the noise of the score and once per fitted column.
 \end{proof}
 
 \begin{remark}[Finding 167]\label{rem:KScorePrice}
@@ -182,8 +183,8 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
         Credibility.KPrice.exists_tariff_price_ge,
         Credibility.KPrice.exists_average_price_ge}
   \leanok
-  \uses{def:Coin}
-  Any volumes, any measurable rule that makes the rates from the own means, $\delta > 0$: there are a law of \cref{def:Coin} and levels where the rule loses at least $(J - \delta)\sigma^2$ more than the right tariff, and ones where it loses at least $(J - 1 - \delta)\sigma^2$ more than the volume-weighted average. Own experience loses $J\sigma^2$.
+  \uses{def:Coin, def:KScore}
+  Any volumes, any measurable rule that makes the rates from the own means, $\delta > 0$: there are a law of Definition~\ref{def:Coin} and levels where the rule loses at least $(J - \delta)\sigma^2$ more than the right tariff, and ones where it loses at least $(J - 1 - \delta)\sigma^2$ more than the volume-weighted average. Own experience loses $J\sigma^2$.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -297,6 +298,25 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
 
 \begin{remark}[Findings 170 and 171]\label{rem:OneCohort}
   \uses{thm:OneCohortMove, thm:OneCohortFar, thm:Clamp, thm:PullBack}
-  Read with own noise variances $1/w_j$ and equal volumes, \cref{thm:OneCohortFar} breaks the factor $4$ of Finding 164 for the total, from $11$ cohorts. The two limits restore it: the budget for the total, the limit in standard errors for each cohort. Caps on a loss; no gain is shown.
+  Read with own noise variances $1/w_j$ and equal volumes, Theorem~\ref{thm:OneCohortFar} breaks the factor $4$ of Finding 164 for the total, from $11$ cohorts. The two limits restore it: the budget for the total, the limit in standard errors for each cohort. Caps on a loss; no gain is shown.
 % novelty: N49 2026-12-24
+\end{remark}
+
+\section{The stated error with an estimated noise variance}
+
+\begin{theorem}[A noise estimate times an average over smaller ones]\label{thm:GammaAverage}
+  \lean{Credibility.SpreadPrice.mul_average_eq,
+        Credibility.SpreadPrice.integral_mul_average}
+  \leanok
+  $s$ gamma distributed with shape $a$ and mean $\sigma^2$ (a pooled estimate with $2a$ degrees of freedom under normal noise), $h$ bounded and measurable: $\mathbb E\,s\int_0^1 h(su^{1/a})\,du = \sigma^2\,\mathbb E\,h(s)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:LinexGammaPoisson_mgf}
+  Substitute $t = su^{1/a}$ and exchange the integrals.
+\end{proof}
+
+\begin{remark}[Finding 172]\label{rem:GammaAverage}
+  \uses{thm:GammaAverage, thm:SpreadNormal}
+  By hand: with $h$ the total pull this turns Theorem~\ref{thm:SpreadNormal}'s stated error into one made of data only when $\sigma^2$ is estimated, on average $0$ to $4\sigma^2$ too large. The bound $2J + 1$ of the remark~\ref{rem:SpreadNormal} (Finding 165) is false for some skewed laws with very unequal volumes.
 \end{remark}
