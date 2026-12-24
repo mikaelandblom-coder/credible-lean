@@ -28,6 +28,7 @@ page target is dropped: it is a reference, not a read.
 
 (Results proved since the last handbook update that may belong here.)
 - [ ] (2026-12-24) Findings 173, 174 in the appendix "Findings". Formulas to add in the section on choosing: the unbiased gain `2sΣc(1 − H) − X`, the lower limit `σ_L²S − (√X + t·c_max·σ_L)²` with the product rule for `σ_L²` (173), the ceiling `σ²S − X` (174).
+- [ ] (2026-12-24) Finding 177 in the appendix "Findings": when a common shock changes nothing, and `Jτ²/(1 + τ)` with a given tariff.
 - [ ] (2026-12-24) Finding 176 in the appendix "Findings": the guarded rate and 0.93.
 - [ ] (2026-12-24) Finding 175 in the appendix "Findings" and beside the unbiased score (167): the score with own `sⱼ` and its bound.
 - [ ] (2026-12-24) Findings 167–172 in the appendix "Findings". Formulas to add: the unbiased score with the own-weight correction and its bound (167), the floor `√n/60 − 1` (168), the factor-four border (169), the budget `min(1, √(B/G))` with 4 and the limit per cohort with `(1 + c)²` and its cost (170, 171).

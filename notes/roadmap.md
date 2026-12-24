@@ -222,6 +222,7 @@ skewed claims, `k` and the average fitted on the same data.
    *Answer (Finding 176):* yes, for every law with a variance: price at most 0.93 of own experience's, from two years on, given tariff, known variance of the mean; it adds up. *Left:* the best constant (9/16 computed at two years, a floor there); more years than two; the variance not known (from three years on, computed only); the fitted average in Lean.
 4. **Stretch: years that share a common shock.** Which of Findings 167, 170 and 171 survive when all cohorts have correlated noise and the correlation is fitted on the
    same data?
+   *Answer (Finding 177):* an added common shock: all three survive with the average fitted, if the noise estimates are free of the shock (167, 175; with a shock each year a pooled two-way estimate is, the usual own ones are not) or right on average (170, 171); with a given tariff 167 fails. *Left:* own estimates under a year shock; shocks that multiply the levels, year volumes that are not proportional, equal correlation with unequal volumes: order `J` returns; a score that knows the correlation is not studied.
 
 ## 3. Open problems (research questions)
 

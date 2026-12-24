@@ -607,3 +607,50 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   By Finding 168 no rule on the own means alone has a smaller guaranteed price than own experience's $v$. A cap on a loss, not a gain; $v$ must be known.
 % novelty: N52 2026-12-24
 \end{remark}
+
+\section{A year shock common to all cohorts}
+
+\begin{lemma}[It adds the same to every rule's loss]\label{lem:ShockLoss}
+  \lean{Credibility.KPrice.shock_loss}
+  \leanok
+  Rates $r_j$ in $L^2$ independent of a shock $\xi$ with mean zero: $\mathbb E\sum w_j(r_j + \xi - \mu_j)^2 = \mathbb E\sum w_j(r_j - \mu_j)^2 + \operatorname{Var}\xi\sum w_j$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{thm:KScorePrice}
+  The cross terms have mean zero.
+\end{proof}
+
+\begin{theorem}[The price of choosing $k$ is unchanged]\label{thm:ShockPrice}
+  \lean{Credibility.KPrice.wAvg_add,
+        Credibility.KPrice.rateP_add,
+        Credibility.KPrice.ownScore_add,
+        Credibility.KPrice.volScore_add,
+        Credibility.KPrice.shock_rateP,
+        Credibility.KPrice.ownScore_shock_le,
+        Credibility.KPrice.volScore_shock_le}
+  \leanok
+  \uses{def:OwnScore}
+  Theorems~\ref{thm:KScorePrice} (volume-weighted average) and~\ref{thm:OwnScorePrice} hold with $\xi$ added to all own means, $\xi$ independent of the cohorts' own noise and the chosen $k$, the noise estimates free of $\xi$, the average volume-weighted from the same data.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:ShockLoss, thm:KScorePrice, thm:OwnScorePrice, lem:KShrink}
+  A shift of all own means moves every rate by the shift and leaves the score as it was.
+\end{proof}
+
+\begin{theorem}[With a given tariff it fails]\label{thm:TariffShock}
+  \lean{Credibility.KPrice.tariff_shock_ge}
+  \leanok
+  \uses{def:KScore}
+  Volumes $1$, levels on the tariff, own variance $1$ known, a shock of variance $\tau$: the score's $k$ costs at least $J\tau^2/(1 + \tau)$ more than the tariff.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The loss is convex in $\sum y_j^2$; its tangent at the mean.
+\end{proof}
+
+\begin{remark}[Finding 177]\label{rem:ShockPrice}
+  \uses{thm:ShockPrice, thm:TariffShock}
+  Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets the conditions. For shocks that multiply the levels, and for equal correlation with unequal volumes, the bound fails (by hand and computed).
+\end{remark}
