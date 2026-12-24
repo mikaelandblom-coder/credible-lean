@@ -251,6 +251,28 @@ skewed claims, the average fitted on the same data.
    three years on a rule did better in computations. Is that true for every claims law, and with what constant?
    *Answer (Finding 183):* yes, from three years on, for every law with a variance: price at most `0.982v` for every number of years; with two years no rule can (both in Lean).
    *Left:* the constant (computed about 0.76 to 0.82 for a stronger step, floors by hand 0.75 at three years falling to `1/e`); unequal volumes; a fitted average.
+### 2p. More general, round eight (2026-12-24): one guarantee for a real portfolio?
+What 2o left open, in order of use for pricing. Goals and questions only. Setting throughout: 20 to 2000 cohorts, unequal volumes that change
+from year to year, 2 to 10 years, skewed claims, own noise variances, a year effect that multiplies, the average fitted on the same data.
+
+1. **One theorem for the realistic portfolio** (main target). Findings 178, 181 and 182 each remove one idealization and keep others (equal year volumes, an added
+   shock, one shock for the whole history). (a) Is there one rule and one bound on the price of choosing `k` that holds with all of these at once: volumes that change
+   differently between cohorts, a new multiplying shock every year, own variances, any claims law with a variance? (b) If not: which combination breaks it, by how much, and
+   what is the largest family where it holds? (c) Can the data show on which side of the border a portfolio is?
+2. **A gain shown in ordinary portfolios.** Finding 179 says yes from about 1000 cohorts at equal volumes and 10,000 at volumes 1 to 5; by 180 it is open for known noise
+   variance between about 50 and 190. Can independence between cohorts and years, separate years, unequal volumes used better, or a mild and checkable assumption on the
+   claims (large claims capped, say) bring a valid test down to a few hundred cohorts? The test, or the floor. Does it survive the year effect of 1?
+3. **What does today's default guarantee?** `corrBS/3` is what the package recommends, but the bounds are for other rules. Is its loss against own experience, or against the
+   best `k`, bounded for any claims law? Finding 164: some fitted variance ratios have no guarantee; does that reach the default? If so: the smallest change with a guarantee,
+   and its cost in ordinary portfolios.
+4. **Next year, not the average level.** The bounds measure the error against a level that is the same in all years; a tariff is for next year. If levels drift, which of
+   173, 178, 179, 181 and 182 survive for next year's level, with what extra term, and can the data show a gain for next year?
+5. **The evidence.** (a) S234, S235 and S236 exactly as committed. (b) A new protocol, then a run, on real data: how far do real portfolios meet the assumptions (volume
+   changes, year effects that add or multiply, own variances, drift, skewness)? What does the gain test say on early years, and does credibility then beat own experience on the
+   held-out later years? (c) The gain report line as an opt-in in the package; the switch that keeps the total, only if S236 does not count against it.
+6. **Stretch.** Finding 183 with a constant worth having (proved 0.982; computed about 0.76 to 0.82; floor by hand 0.75 at three years), for the volume-weighted mean, and for
+   a whole portfolio with a fitted average.
+
 
 ## 3. Open problems (research questions)
 
