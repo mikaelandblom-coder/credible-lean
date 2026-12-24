@@ -33,7 +33,7 @@ Fixed point, for given data:
 * `exists_oneWay_fixed`: with one parameter per class, one row per entity and `y > 0` a fixed point
   exists, for factors continuous in the class's own tariff value, e.g. a fixed `κ`. Rows without
   claims (for `p = 2` there can then be no fixed point) and uniqueness: `Core/TariffLoopUnique.lean`. Not
-  shown: re-estimated variances, convergence, other designs.
+  shown: re-estimated variances. Convergence and other designs: `Core/TariffLoopConverges.lean`.
 * `refit_balanced`: the GLM without offset in the weights `w(1 − z)` balances for every `p`. For
   `p ≠ 1` it is not the loop.
 

@@ -26,6 +26,8 @@ size that stays numerical), 34 about one data set or a design.
 | Weight error between two multiples of the mismatch (2026-12-24) | 156 | – | S50, S72 | always, seldom decisive |
 | No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
 | The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
+| Totals in a two-way table against the tariff; false for three factors (2026-12-24) | 159 | S213 (totals) | – | common; moments not from the same data |
+| The refitted tariff loop at fixed `κ`: at most one fixed point, convergence (2026-12-24) | 160 | – | S214 | common: `1 ≤ p < 2`, any full-rank tariff; published loops re-estimate `κ` |
 | Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
 | The best rule relies less on noisier data | 154 | – | S44 | for a memory: weights volume × `λ^age`, same level process; not S44's own weights |
 
@@ -43,13 +45,12 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
 
 ## 4. Not settled, and why
 *Worth another try* (statement clear, assumption common):
-- **The refitted tariff loop** (S214): one-way tariffs have exactly one fixed point for `1 ≤ p < 2` (Finding 151 (f)); open are crossed tariffs, convergence, and a level re-estimated in each round.
+- **The refitted tariff loop** (S214): settled at fixed `κ` (Finding 160); open is `κ` or a level re-estimated in each round.
 - **Many-cohort limits** (S202, S203, S206; Finding 129) and **the same-data `k`** (S222; Finding 142): proofs by hand exist; in Lean they need limit theorems and the distribution of quadratic forms in
   normal data. Large.
 - **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
   a usable estimate of that mean, not the identity.
 - **How much spread of the variances makes shrinking them wrong** (S229): settled for a given pool and weight (Finding 155); open with both fitted, and for the whole rate at short histories.
-- **Crossed totals against the tariff** (S213): believed true from a search; no proof.
 
 *Clear but narrow:* exact balanced normal price `(J − 1)/(J − 3)` (S54–S56, Finding 127, by hand); excess of a data-chosen cut under normal levels (S156, Finding 100); an estimated unstructured table
 (S207, Finding 131, Wishart); an instance of S102 (Finding 58) and of S166 (no fit first under heavy tails) with exact numbers; the forecast of an AR(1) year effect is the last one times `φ^h` (S128); two market paths that

@@ -19,8 +19,8 @@ the number of entities with claims exceeds the total weight of those without; th
 is also necessary. The range is needed: for `p = 1/2` and `p = 5/2` two entities can give three fixed points
 (numerical). For `p = 1` with positive weights the result follows from `Core/TariffLoop.lean`.
 
-Not covered: crossed tariffs, a variance ratio re-estimated in each round,
-and whether the loop converges to the fixed point.
+Crossed tariffs and convergence: `Core/TariffLoopConverges.lean`. Not covered: a variance ratio re-estimated in
+each round.
 -/
 
 open Finset Matrix Filter Topology

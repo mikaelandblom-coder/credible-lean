@@ -11,10 +11,10 @@ when a result changes what a student should derive or check.
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
 - [ ] (2026-12-24) Finding 155 answers part of the topic from Finding 150 (what is safe: a bounded pull); left: the border with a fitted pool, and a safe rule that still protects cohorts without claims. Finding 157: possible topic: a bound without the `wδ²` term.
-- [ ] (2026-12-23) Finding 151 settles `p ≠ 1` in the topic from Findings 138, 139; left are crossed tariffs, convergence and re-estimated variances.
+- [ ] (2026-12-23) Finding 151 settles `p ≠ 1` in the topic from Findings 138, 139; Finding 160 settles crossed tariffs and convergence at a fixed variance ratio; left are re-estimated variances.
 - [ ] (2026-12-23) Finding 150: possible topic: how much spread of the noise variances makes shrinking them wrong, as a rule a fit can check.
 - [ ] (2026-12-23) Finding 143: possible topic: year effects with different year profiles of volume (size of the damage, price of a mean per year), and the immune Bühlmann–Straub on real portfolios.
 - [ ] (2026-12-22) Finding 135: a possible topic or check: how far a factor fitted without the cohort is from the border on real data, and shocks with unknown loadings.
-- [ ] (2026-12-22) Findings 136, 137: possible topic: the same question with an *estimated* average and several level variances (a single cohort can lose, S213; no condition known), and totals in crossed tables (never lost in the search, not proved).
+- [ ] (2026-12-22) Findings 136, 137: possible topic: the same question with an *estimated* average and several level variances (a single cohort can lose, S213; no condition known), (totals in two-way tables are settled, Finding 159; how much three crossed factors can lose is open).
 - [ ] (2026-12-23) Findings 138, 139: possible topic: credibility on top of a GLM fitted on the same data, `p ≠ 1` and re-estimated variances (Poisson at fixed `κ` is settled).
 - Earlier catch-ups, none open (catch-up 2026-12-21: Finding 124 (E2, checks table, open problem, result to review); Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).

@@ -146,8 +146,9 @@ The hunt of 2i settled single rankings. These targets would settle whole familie
    numbers suggest it), the average of the same data as reference on average, an estimated total noise; whether the factor is a good fit (no study yet).
 4. **Stated errors for the fits people use: half done, Finding 158** (`Price/StatedErrorCorrected.lean`): bounds for a cut `τ̂²` and, separately, a refitted average; a correction that needs moments from another portfolio. *Left:* both at once, a fitted `ρ̂`,
    shrunken variances, and a correction from the portfolio's own other years (levels shared: likely true for the portfolio's average given the levels, not proved).
-5. **The tariff loop beyond one factor.** Crossed tariffs with `p > 1` (existence, uniqueness, size of the gap) and convergence from any start (Findings 139, 151).
-6. **Crossed totals against the tariff** (S213): believed true from a search.
+5. **The tariff loop beyond one factor. Done at fixed `κ`, Finding 160** (`Core/TariffLoopConverges.lean`): at most one fixed point for any tariff, `1 ≤ p < 2`, and convergence whenever there is one. Existence iff by hand.
+   *Left:* the size of the balance gap in a crossed tariff (its sign is open by Finding 151's counterexample); `κ` re-estimated in each round.
+6. **Crossed totals against the tariff: done, Finding 159** (`Price/CrossedTotals.lean`): true for two factors, false for three. *Left:* how much three factors can lose.
 
 ## 3. Open problems (research questions)
 

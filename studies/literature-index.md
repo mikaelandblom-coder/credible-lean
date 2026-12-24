@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-597 papers: 158 full text, 312 abstract only, 92 not read, 35 not stated; 143 in references.tex.
+601 papers: 158 full text, 316 abstract only, 92 not read, 35 not stated; 143 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -244,6 +244,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Harville and Fenech | 1985 | Decomposition of prediction error | §10be, §10bj, §10cz, §10da | full text | yes |
 | Harville & Jeske | 1992 | Mean squared error of estimation or prediction under a general linear model | §10dc, §10dd | abstract only | no |
 | Haslett & Puntanen | 2010 | Equality of BLUEs or BLUPs under two linear models using stochastic restrictions | §10cj | abstract only | no |
+| Haslett & Puntanen | 2011 | On the equality of the BLUPs under two linear mixed models | §10df | abstract only | no |
 | Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
 | Haslett, Isotalo & Markiewicz | 2025 | How data or error covariance can change and still retain BLUEs … | §10cj | abstract only | no |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
@@ -338,6 +339,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ledolter, Klugman & Lee | 1991 | Credibility models with time-varying trend components | §10, §10b, §10g | full text | no |
 | Ledolter & Lee | 1993 | Analysis of many short time sequences: forecast improvements achieved by shrinkage | §10bc | not read | no |
 | Ledolter-Klugman-Lee | 1991 | Credibility Models with Time-Varying Trend Components | §10av | not stated | no |
+| Lee & Nelder | 1996 | Hierarchical Generalized Linear Models | §10df | abstract only | no |
 | Lee & Shi | 2019 | A dependent frequency–severity approach to modeling longitudinal insurance claims | §10ag | not read | no |
 | Lee, Barber & Willett | 2023 | Distribution-free inference with hierarchical data | §10cc | abstract only | no |
 | Lee & Jeong | 2024 | Nonparametric intercept regularization for insurance claim frequency regression models | §10bp | abstract only | no |
@@ -421,7 +423,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ohlsson & Johansson | 2003 | Credibility theory and GLM revisited | §10cu, §10dd | full text | no |
 | Ohlsson & Johansson | 2004 | Combining credibility and GLM for rating of multi-level factors | §10al, §10cu | full text | yes |
 | Ohlsson & Johansson | 2006 | Exact credibility and Tweedie models | §10al, §10ap, §10by, §10cf, §10cu, §10dc, §10bf | abstract only | yes |
-| Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al, §10cu, §10dc, §10dd | abstract only | yes |
+| Ohlsson | 2008 | Combining generalized linear models and credibility models in practice | §10r, §10ag, §10al, §10cu, §10dc, §10dd, §10df | abstract only | yes |
 | Ohlsson & Johansson | 2010 | Non-Life Insurance Pricing with Generalized Linear Models | §10ag, §10dc, §10dd | abstract only | no |
 | Ong | 1995 | Biometrical Journal | §10as | abstract only | no |
 | Ong & Wang | 2010 | The Bühlmann credibility models with dependent risk structure | §10ao | abstract only | no |
@@ -481,6 +483,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Robbins | 1956 | An empirical Bayes approach to statistics | §10ar | abstract only | no |
 | Robert & Saleh | 1991 | Point Estimation and Confidence Set Estimation in a Parallelism Model: an Empirical Bayes Approach | §10cm | abstract only | no |
 | Romary & Desassis | 2018 | Combining covariance tapering and lasso driven low rank decomposition for the kriging of large spatial datasets | §10br | abstract only | no |
+| Rong & Liu | 2010 | On misspecification of the dispersion matrix in mixed linear models | §10df | abstract only | no |
 | Rosset & Tibshirani | 2017 | From Fixed-X to Random-X Regression: Bias-Variance Decompositions, Covariance Penalties, and Prediction Error Estimation | §10be | abstract only | no |
 | Röhr | 2016 | Chain ladder and error propagation | §10ay, §10ba | abstract only | no |
 | Sadooghi-Alvandi | 1990 | Estimation of the parameter of a Poisson distribution using a LINEX loss function | §10bu | abstract only | no |
@@ -542,6 +545,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Taylor | 1979 | Credibility analysis of a general hierarchical model | §3 | abstract only | yes |
 | Taylor | 2003 | Chain ladder bias | §10bm | full text | no |
 | Taylor | 2007 | Credibility, hypothesis testing and regression software | §7a, §10ao | full text | no |
+| Taylor | 2015 | Existence and Uniqueness of Chain Ladder Solutions | §10df | abstract only | no |
 | Taylor & Vu | 2021 | Auto-balanced common shock claim models | §10bn | full text | no |
 | Teunissen & Amiri-Simkooei | 2008 | , "Least-squares variance component estimation", | §10h, §10l | full text | yes |
 | Theobald | 1974 | Generalizations of mean square error applied to ridge regression | §10cs, §10cv, §10cz, §10da | full text | yes |

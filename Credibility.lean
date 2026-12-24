@@ -127,11 +127,13 @@ import Credibility.Price.SafeFitModels
 import Credibility.Price.SafeFitFitted
 import Credibility.Price.SafeFitAverage
 import Credibility.Price.SafeFitLayers
+import Credibility.Price.CrossedTotals
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
 import Credibility.Core.TariffLoopPower
 import Credibility.Core.TariffLoopUnique
+import Credibility.Core.TariffLoopConverges
 import Credibility.Fitting.PrecisionTau2
 import Credibility.Fitting.SuperfluousParameters
 import Credibility.Fitting.DampingTarget

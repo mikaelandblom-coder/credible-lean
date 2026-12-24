@@ -674,7 +674,51 @@ $\theta_j = (F\beta)_j + x_j^T\delta + U_j$ has $\cov(y, \theta_j) = (X\Gamma X^
   \uses{thm:TariffLoop_gap, thm:TariffLoop_oneWay, thm:TariffLoop_population, thm:TariffLoop_counter, thm:TariffLoopPow_unique}
   The loop is stated for $1 \le p \le 2$ by Ohlsson and Johansson (2006); that models without the canonical link lose balance is known (Campo and Antonio 2022).
 % novelty: N33 2026-12-24
-  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). Not covered: crossed tariffs with $p > 1$, $\kappa$ or the level re-estimated in each round (Ohlsson 2008), convergence.
+  Cure: refit the GLM without offset in the weights $w(1 - z)$, or rescale each class. For $p = 2$ a one-way class has at most one fixed point (by hand); outside $[1, 2]$ there can be three (numerical). Not covered: $\kappa$ or the level re-estimated in each round (Ohlsson 2008). Crossed tariffs and convergence: Theorem~\ref{thm:TariffLoop_converges}.
+\end{remark}
+
+\begin{definition}[The GLM behind the loop]\label{def:TariffLoop_joint}
+  \lean{Credibility.TariffLoop.joint, Credibility.TariffLoop.rowLoss, Credibility.TariffLoop.rowScore, Credibility.TariffLoop.rowGap,
+        Credibility.TariffLoop.logLevel, Credibility.TariffLoop.LoopStep}
+  \leanok
+  \uses{def:TariffLoopPow}
+  $J(\beta, u) = \sum_i w_i\,\ell_p(y_i, (X\beta)_i + u_{j(i)}) + \kappa\sum_j \ell_p(1, u_j)$, $\ell_p(y, \eta) = y\,e^{(1-p)\eta}/(p-1) + e^{(2-p)\eta}/(2-p)$ ($-y\eta + e^\eta$ for $p = 1$): half the deviance, up to a
+  constant, of a Tweedie GLM with the entity as a factor and one extra row per entity with ratio $1$, weight $\kappa$ and no tariff part. A round takes $\beta$ to a solution of the GLM whose offset is the credibility estimate at $\beta$.
+\end{definition}
+
+\begin{lemma}[Both steps lower the same function]\label{lem:TariffLoop_joint}
+  \lean{Credibility.TariffLoop.joint_ge, Credibility.TariffLoop.rowLoss_ge, Credibility.TariffLoop.score_logLevel, Credibility.TariffLoop.loopStep_iff_score,
+        Credibility.TariffLoop.joint_logLevel_le, Credibility.TariffLoop.joint_step_le, Credibility.TariffLoop.joint_ge_of_fixed, Credibility.TariffLoop.loopFixedPow_iff_step,
+        Credibility.TariffLoop.rowGap_pos, Credibility.TariffLoop.rowGap_nonneg, Credibility.TariffLoop.abs_le_rowGap, Credibility.TariffLoop.level_pos,
+        Credibility.TariffLoop.exp_logLevel}
+  \leanok
+  \uses{def:TariffLoop_joint}
+  $1 \le p < 2$, $w, \kappa > 0$, $y \ge 0$. The credibility step minimizes $J$ in $u$, the GLM step in $\beta$, and $J$ lies above its tangent at any point by a sum that is positive unless every row's $\eta$ is unchanged.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{def:TariffLoop_joint}
+  $e^x \ge 1 + x$, strictly for $x \ne 0$, for each row. The two steps solve the score equations of $J$ in $u$ and in $\beta$.
+\end{proof}
+
+\begin{theorem}[At most one fixed point, and convergence, any design]\label{thm:TariffLoop_converges}
+  \lean{Credibility.TariffLoop.loopFixedPow_unique, Credibility.TariffLoop.tendsto_loop, Credibility.TariffLoop.tendsto_loop_oneWay,
+        Credibility.TariffLoop.exists_bound_of_joint_le, Credibility.TariffLoop.loopStep_of_tendsto, Credibility.TariffLoop.eq_of_step_of_joint_le,
+        Credibility.TariffLoop.tendsto_joint, Credibility.TariffLoop.continuous_logLevel, Credibility.TariffLoop.continuous_rowLoss}
+  \leanok
+  $1 \le p < 2$, $\kappa > 0$ fixed, $w > 0$, $y \ge 0$, $X$ of full column rank, entities with any rows. The loop has at most one fixed point, and if there is one it converges to it from any start. With one parameter
+  per class, each entity in one class and claims in every class it always converges.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffLoop_joint, thm:TariffLoopPow_unique}
+  Two fixed points both minimize $J$, so they have the same $\eta$, $u$ and $X\beta$. $J$ falls along the loop and its level sets are bounded; at a limit point a round does not lower $J$, hence does not move, so it is the fixed point.
+\end{proof}
+
+\begin{remark}[Finding 160: the loop is one GLM]\label{rem:TariffLoop_converges}
+  \uses{thm:TariffLoop_converges, rem:TariffLoop_power}
+  With $\kappa$ given the loop is a slow way to fit one GLM, and for $p > 1$ that fit has the wrong balance of Finding 151. By hand: a fixed point exists iff no $d \ne 0$ has $Xd \le 0$ with $y = 0$ wherever $Xd < 0$.
+% novelty: N39 2026-12-24
 \end{remark}
 
 \section{Damping}

@@ -2032,7 +2032,8 @@ the rule adds more. With correlated noise no such range exists. With several lev
 variances (groups, crossed tables, drift over time) what counts is their errors
 \emph{relative to each other}: they may all be off by a common factor, but should lie
 within a factor two of one another (\finding{137}, \hb{res:safeLevels}{56}; proved in Lean,
-against a known tariff with independent noise). Each within two of the truth is not
+against a known tariff with independent noise; for a single cell and for any total, but with three crossed factors
+even one cell can lose a little, \finding{159}). Each within two of the truth is not
 enough. Overstate the share of a group effect and keep the total right, and a small cohort
 beside one large neighbour borrows too much from it and pays for it. All of this concerns
 working variances not fitted on the data they are used on; skewed claims do not matter
@@ -3793,7 +3794,8 @@ condition (one parameter per class: every class has a claim). So fit that once.
 For a Tweedie or gamma GLM ($1 < p \le 2$) the loop with the levels as offset does not settle where it should. In a tariff with one
 parameter per class and each entity in one class, the premium of \emph{every} class at its resting point is at most its
 claims, and below them unless each of its entities has a ratio of one or a factor of $0$ or $1$ (\hb{res:tariffLoopPow}{41}).
-For $1 \le p < 2$ and $\kappa$ fixed there is exactly one such point if every class has claims, so no other start helps. The reason: the offset GLM
+For $1 \le p < 2$ and $\kappa$ fixed there is exactly one such point if every class has claims, and the loop converges to it, so neither more rounds
+nor another start helps. The same holds for a tariff with several factors whenever such a point exists: the loop is a slow way to fit one GLM (\finding{160}). The reason: the offset GLM
 weighs an entity's claims minus premium by its level to the power $1 - p$, so entities with high levels count for too little.
 For a two-way tariff the plain total can go either way. The repair is the refit without offset in the weights $w(1 - z)$, which balances for
 every $p$ (in the GLM's own weights; in money with one parameter per class), or taking the level from the credibility collective.
@@ -3830,14 +3832,14 @@ underpriced by up to 5\,\% (the sign is proved, the size simulated), so take it 
 can need hundreds of rounds, and with $\tau^2$ re-estimated it can settle on a
 degenerate level when one entity holds almost all of a cell; with one or two
 entities per cell and low $z$ the corrected estimate is noisy enough to do worse
-than one pass. Open: whether the loop converges, crossed tariffs with $p > 1$, $\kappa$
+than one pass. Open: $\kappa$
 re-estimated in each round, and a bound for the log-link ratios
 (Section~\ref{sec:open}).
 
 \see{\file{Credibility/Distribution/RatioUnits.lean} ·
 \file{Credibility/Fitting/TariffTau2.lean} · \file{Credibility/Core/TariffLoop.lean} ·
 \hb{res:ratioUnits}{37}, \hb{res:ratioCorr}{38}, \hb{res:tariffTau2}{39},
-\hb{res:tariffLoop}{40}, \hb{res:tariffLoopPow}{41} · \finding{138}, \finding{139}, \finding{151}.}
+\hb{res:tariffLoop}{40}, \hb{res:tariffLoopPow}{41} · \finding{138}, \finding{139}, \finding{151}, \finding{160}.}
 
 % ===========================================================================
 \section{Four public data sets}\label{sec:data}
@@ -4759,8 +4761,7 @@ the ratios of actual to expected are cells of the additive model with volumes
 $w\,m^{2-p}$ under a Tweedie variance function (Section~\ref{sec:ratio}, \hb{res:ratioUnits}{37}; Ohlsson and
 Johansson 2006), so everything here applies to them, correlated noise with a
 smaller correlation between entities. A tariff fitted on the same data is partly
-settled (Section~\ref{sec:ratio}). Open there: whether the loop converges,
-crossed tariffs with $p > 1$, $\kappa$ re-estimated in each round, and the error of the ratios to a
+settled (Section~\ref{sec:ratio}). Open there: $\kappa$ re-estimated in each round, and the error of the ratios to a
 fitted log-link level; and the log scale.
 
 \watch

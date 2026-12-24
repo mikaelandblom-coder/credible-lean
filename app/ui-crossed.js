@@ -75,7 +75,7 @@
         : !q.independent ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="sub">but not covered: the fitted noise is correlated</span>'
           : !q.noiseOK ? '<span class="hyp ok">✓ within a factor two of each other</span> <span class="hyp bad">✗ the noise is understated too much for them</span>'
             : '<span class="hyp ok">✓ within a factor two of each other, noise not understated too much</span>';
-      $('c-var').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:6px 0 0"><b>True ÷ fitted</b>: ${q.parts.map((x) => `${x.name} ${rt(x.ratio)}`).join(', ')}. ${verdict}. Against a <i>known tariff</i>, variances fixed beforehand never do worse for a single cell when these lie within a factor two of each other, the pattern of the noise is right and independent (${lean('Crossed.predMse_blup_crossed_le_tariff')}, Finding 137). <b>Not a guarantee for this fit:</b> its variances were fitted from the same data.</p>`);
+      $('c-var').insertAdjacentHTML('beforeend', `<p class="sub" style="margin:6px 0 0"><b>True ÷ fitted</b>: ${q.parts.map((x) => `${x.name} ${rt(x.ratio)}`).join(', ')}. ${verdict}. Against a <i>known tariff</i>, variances fixed beforehand never do worse for a cell or a total when these lie within a factor two of each other, the pattern of the noise is right and independent (${lean('Crossed.predMse_blup_crossed_le_tariff')}, Finding 137). <b>Not a guarantee for this fit:</b> its variances were fitted from the same data.</p>`);
     }
     // weights of one cell's prediction: the relativity at work
     const j0 = 0, c0 = f.cells[j0], nm = cellName(j0);

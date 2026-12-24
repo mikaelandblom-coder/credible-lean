@@ -11,8 +11,8 @@ what replaces that.
   one. Then the rule is no worse than the tariff.
 * **In models**: if every level variance, true over working, lies in `[σ, 2σ]` for one `σ > 0` and
   the noise is at most `2σ` times the working (independent) noise, the rule is never worse than the
-  tariff for: any total with weights `≥ 0`, groups (`Model.predMse_blup_groups_le_tariff`); any single
-  cell, crossed levels (`Crossed.predMse_blup_crossed_le_tariff`); next year, Kalman with a persistence
+  tariff for: any total with weights `≥ 0`, groups (`Model.predMse_blup_groups_le_tariff`); any total with
+  weights `≥ 0`, crossed levels (`Price/CrossedTotals`); next year, Kalman with a persistence
   `≥ 0` (`Kalman.predMse_le_mean_of_layers`). So the variances may be off by any *common* factor, and by a
   factor two against each other.
 * **Every target at once** (`Core.forall_predMse_level_le_iff`): one matrix inequality.
@@ -64,18 +64,6 @@ lemma mulVec_blup_known (hK' : K'.PosDef) (ℓ' : n → ℝ) :
     K' *ᵥ blup K' (0 : Matrix n (Fin 0) ℝ) ℓ' 0 = ℓ' := by
   have := mulVec_blup hK' (0 : Matrix n (Fin 0) ℝ) ℓ' 0
   rwa [zero_mulVec, sub_eq_zero] at this
-
-/-- Independent working noise: a cohort's own weight in its own rate is never negative, whatever the
-level covariance `L̂ ⪰ 0`. -/
-lemma own_weight_nonneg {L' : Matrix n n ℝ} (hL' : L'.PosSemidef) {v : n → ℝ} (hv : ∀ i, 0 < v i)
-    (j : n) {c : n → ℝ} (hc : (L' + diagonal v) *ᵥ c = L' *ᵥ Pi.single j 1) : 0 ≤ c j := by
-  have h1 : diagonal v *ᵥ c = L' *ᵥ (Pi.single j 1 - c) := by
-    rw [mulVec_sub, ← hc, add_mulVec, add_sub_cancel_left]
-  have h2 := hL'.dotProduct_mulVec_nonneg (Pi.single j 1 - c)
-  rw [star_trivial, ← h1, sub_dotProduct, single_dotProduct, one_mul, mulVec_diagonal] at h2
-  have h3 : 0 ≤ c ⬝ᵥ (diagonal v *ᵥ c) := by
-    simpa using (PosDef.diagonal hv).posSemidef.dotProduct_mulVec_nonneg c
-  exact nonneg_of_mul_nonneg_right (by linarith : 0 ≤ v j * c j) (hv j)
 
 /-! ### Every target at once -/
 
@@ -300,125 +288,6 @@ theorem predMse_blup_groups_le_tariff {τ2 φ τ2' φ' σ : ℝ}
       mul_le_mul_of_nonneg_right hown (dotProduct_nonneg_of_nonneg hc0 hw)]
 
 end Model
-
-/-! ### Crossed levels -/
-
-namespace Crossed
-
-variable {n A T : Type*} [Fintype n] [DecidableEq n] [DecidableEq A] [DecidableEq T]
-  (row : n → A) (col : n → T)
-
-/-- **A row never counts against its own cell** (maximum principle). The weights `c` of the rate for
-cell `j`, independent working noise: the rule's covariance with the target through the row effect,
-`α·∑ c` over the row of `j`, is `≥ 0`, though single weights may be negative. -/
-lemma row_layer_nonneg {α β γ : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hγ : 0 ≤ γ) {v : n → ℝ}
-    (hv : ∀ i, 0 < v i) (j : n) {c : n → ℝ}
-    (hc : ∀ i, (v i + γ) * c i = γ * (if i = j then 1 else 0)
-      + α * ((if row i = row j then 1 else 0) - ∑ m, if row i = row m then c m else 0)
-      + β * ((if col i = col j then 1 else 0) - ∑ m, if col i = col m then c m else 0)) :
-    0 ≤ α * ∑ m, if row j = row m then c m else 0 := by
-  set a : n → ℝ := fun i =>
-    α * ((if row i = row j then 1 else 0) - ∑ m, if row i = row m then c m else 0) with ha
-  set b : n → ℝ := fun i =>
-    β * ((if col i = col j then 1 else 0) - ∑ m, if col i = col m then c m else 0) with hb
-  have hc' : ∀ i, (v i + γ) * c i = γ * (if i = j then 1 else 0) + a i + b i := hc
-  have hd : ∀ i, 0 < v i + γ := fun i => by linarith [hv i]
-  have : Nonempty n := ⟨j⟩
-  obtain ⟨i₁, h₁⟩ := Finite.exists_max a
-  obtain ⟨i₂, h₂⟩ := Finite.exists_min b
-  by_cases h0 : a i₁ ≤ 0
-  · have := (h₁ j).trans h0
-    simp only [ha, ite_true] at this
-    nlinarith
-  push Not at h0
-  rcases le_total (-b i₂) (a i₁) with h | h
-  · -- the largest effect is a row's: that row has weights `≥ 0`
-    have hpos : 0 ≤ ∑ m, if row i₁ = row m then c m else 0 := sum_nonneg fun m _ => by
-      split_ifs with hm
-      · have e : a m = a i₁ := by simp only [ha, hm]
-        refine nonneg_of_mul_nonneg_right (?_ : 0 ≤ (v m + γ) * c m) (hd m)
-        rw [hc', e]
-        have : 0 ≤ γ * (if m = j then (1 : ℝ) else 0) := mul_nonneg hγ (by split_ifs <;> simp)
-        linarith [h₂ m]
-      · exact le_rfl
-    by_cases hr : row i₁ = row j
-    · rw [← hr]; exact mul_nonneg hα hpos
-    · exfalso
-      simp only [ha, ite_eq_right hr] at h0
-      nlinarith [mul_nonneg hα hpos]
-  · -- the largest is a column's, negative: impossible
-    exfalso
-    have hle : (∑ m, if col i₂ = col m then c m else 0) ≤ if col i₂ = col j then 1 else 0 := by
-      calc (∑ m, if col i₂ = col m then c m else 0)
-          ≤ ∑ m, if m = j then (if col i₂ = col j then (1 : ℝ) else 0) else 0 := by
-            refine sum_le_sum fun m _ => ?_
-            by_cases hm : col i₂ = col m
-            · have e : b m = b i₂ := by simp only [hb, hm]
-              have h3 : (v m + γ) * c m ≤ γ * (if m = j then 1 else 0) := by
-                rw [hc', e]; linarith [h₁ m]
-              rw [ite_eq_left hm]
-              by_cases hj : m = j
-              · subst hj
-                simp only [ite_true, hm] at h3 ⊢
-                by_contra! h4
-                nlinarith [mul_pos (hv m) (by linarith : 0 < c m)]
-              · simp only [hj, ite_false, mul_zero] at h3 ⊢
-                exact nonpos_of_mul_nonpos_right h3 (hd m)
-            · rw [ite_eq_right hm]
-              split_ifs <;> simp
-        _ = _ := by simp
-    have : 0 ≤ b i₂ := mul_nonneg hβ (sub_nonneg.2 hle)
-    linarith
-
-/-- **Crossed levels against the tariff, one cell.** Independent working noise. If the row, column and
-cell variances, true over working, all lie in `[σ, 2σ]`, and the true noise `S` (any shape) is at
-most `2σ` times the working one, the rule for any single cell is never worse than the known tariff,
-any set of cells, balanced or not. -/
-theorem predMse_blup_crossed_le_tariff [Fintype A] [Fintype T] {α β γ α' β' γ' σ : ℝ}
-    (hα' : 0 ≤ α') (hβ' : 0 ≤ β') (hγ' : 0 ≤ γ')
-    (h1 : σ * α' ≤ α) (h1' : α ≤ 2 * σ * α') (h2 : σ * β' ≤ β) (h2' : β ≤ 2 * σ * β')
-    (h3 : σ * γ' ≤ γ) (h3' : γ ≤ 2 * σ * γ') {S : Matrix n n ℝ} {v : n → ℝ} (hv : ∀ i, 0 < v i)
-    (hS : ∀ c : n → ℝ, c ⬝ᵥ (S *ᵥ c) ≤ 2 * σ * (c ⬝ᵥ (diagonal v *ᵥ c))) (j : n) (V0 : ℝ) :
-    Core.predMse (K row col α β γ S) (levelCov row col α β γ *ᵥ Pi.single j 1) V0
-        (Core.blup (K row col α' β' γ' (diagonal v)) (0 : Matrix n (Fin 0) ℝ)
-          (levelCov row col α' β' γ' *ᵥ Pi.single j 1) 0) ≤ V0 := by
-  have hc := Core.mulVec_blup_known (K_posDef row col hα' hβ' hγ' (PosDef.diagonal hv))
-    (levelCov row col α' β' γ' *ᵥ Pi.single j 1)
-  set c := Core.blup (K row col α' β' γ' (diagonal v)) (0 : Matrix n (Fin 0) ℝ)
-    (levelCov row col α' β' γ' *ᵥ Pi.single j 1) 0
-  have hown : 0 ≤ c j := Core.own_weight_nonneg (levelCov_posSemidef row col hα' hβ' hγ') hv j hc
-  have heq : ∀ i, (v i + γ') * c i = γ' * (if i = j then 1 else 0)
-      + α' * ((if row i = row j then 1 else 0) - ∑ m, if row i = row m then c m else 0)
-      + β' * ((if col i = col j then 1 else 0) - ∑ m, if col i = col m then c m else 0) :=
-    fun i => by
-      have h := congrFun hc i
-      simp only [K, levelCov, add_mulVec, smul_mulVec, one_mulVec, Pi.add_apply, Pi.smul_apply,
-        smul_eq_mul, mulVec_diagonal, Model.sameGroup_mulVec_single, Pi.single_apply] at h
-      simp only [Model.sameGroup_mulVec_apply] at h
-      linarith
-  have hr := row_layer_nonneg row col hα' hβ' hγ' hv j heq
-  have hk := row_layer_nonneg col row hβ' hα' hγ' hv j fun i => by rw [heq]; ring
-  -- `σα'x ≤ αx` when `α'x ≥ 0`, also if `α' = 0`
-  have lay : ∀ {s s' x : ℝ}, 0 ≤ s' → σ * s' ≤ s → s ≤ 2 * σ * s' → 0 ≤ s' * x →
-      σ * (s' * x) ≤ s * x := fun {s s' x} h0 ha hb hx => by
-    rcases h0.eq_or_lt with h | h
-    · subst h
-      have : s = 0 := le_antisymm (by simpa using hb) (by simpa using ha)
-      simp [this]
-    · nlinarith [mul_le_mul_of_nonneg_right ha (nonneg_of_mul_nonneg_right hx h)]
-  have hq : ∀ {Q : Matrix n n ℝ}, Q.PosSemidef → 0 ≤ c ⬝ᵥ (Q *ᵥ c) := fun h => by
-    simpa using h.dotProduct_mulVec_nonneg c
-  refine Core.predMse_le_of_cov hc (σ := σ) ?_ ?_ V0
-  · have := hS c
-    simp only [K, levelCov, add_mulVec, smul_mulVec, dotProduct_add, dotProduct_smul, smul_eq_mul]
-    nlinarith [mul_le_mul_of_nonneg_right h1' (hq (Model.sameGroup_posSemidef row)),
-      mul_le_mul_of_nonneg_right h2' (hq (Model.sameGroup_posSemidef col)),
-      mul_le_mul_of_nonneg_right h3' (hq (PosSemidef.one (n := n) (R := ℝ)))]
-  · simp only [levelCov, add_mulVec, smul_mulVec, one_mulVec, dotProduct_add, dotProduct_smul,
-      smul_eq_mul, Model.dotProduct_sameGroup_single, dotProduct_single, mul_one]
-    linarith [lay hα' h1 h1' hr, lay hβ' h2 h2' hk, lay hγ' h3 h3' (mul_nonneg hγ' hown)]
-
-end Crossed
 
 /-! ### Kalman -/
 

@@ -868,24 +868,45 @@ price needs their covariances.
 \end{proof}
 
 \begin{theorem}[Several level variances against the tariff]\label{thm:Safe_layers}
-  \lean{Credibility.Model.predMse_blup_groups_le_tariff, Credibility.Crossed.predMse_blup_crossed_le_tariff,
+  \lean{Credibility.Model.predMse_blup_groups_le_tariff,
         Credibility.Kalman.predMse_le_mean_of_layers, Credibility.Model.weight_nonneg_of_groups,
-        Credibility.Crossed.row_layer_nonneg, Credibility.Core.own_weight_nonneg,
         Credibility.Model.sameGroup_mulVec_apply, Credibility.Model.sameGroup_mulVec_single,
         Credibility.Model.dotProduct_sameGroup_single}
   \leanok
   Known tariff, independent working noise $\hat V$, true noise with $V \preceq 2\sigma\hat V$. If every level variance, true over working, lies in
-  $[\sigma, 2\sigma]$, the rule is never worse than the tariff: in groups for every total with weights $\ge 0$; in crossed tables for every
-  single cell; in the Kalman model with $\varphi_t \ge 0$ for next year's shock.
+  $[\sigma, 2\sigma]$, the rule is never worse than the tariff: in groups for every total with weights $\ge 0$; in the Kalman model with $\varphi_t \ge 0$ for next year's shock.
 \end{theorem}
 \begin{proof}
   \leanok
   \uses{thm:Safe_oneTarget}
-  $K \preceq 2\sigma\hat K$. For $\sigma\,c^\top\hat\ell \le c^\top\ell$ it is enough that each layer of $c^\top\hat\ell$ is $\ge 0$. Groups, Kalman: the
-  weights $c$ are $\ge 0$. Crossed: let $a_i = \hat\alpha(1\{i \in \text{row } j\} - \sum_{\text{row } i} c)$ and $b_i$ the same for columns, so
-  $(\hat v_i + \hat\gamma)c_i = \hat\gamma 1\{i = j\} + a_i + b_i$. Take the largest of all $a_i$ and $-b_i$. If it is some $a_i > 0$, that
-  row has weights $\ge 0$, so it is the row of $j$. If it is some $-b_i > 0$, that column has $c_m \le 1\{m = j\}$, so $b_i \ge 0$, a
-  contradiction. If none is positive, $a_j \le 0$. In each case $\hat\alpha\sum_{\text{row } j} c \ge 0$.
+  $K \preceq 2\sigma\hat K$. For $\sigma\,c^\top\hat\ell \le c^\top\ell$ it is enough that each layer of $c^\top\hat\ell$ is $\ge 0$. Here the
+  weights $c$ are $\ge 0$.
+\end{proof}
+
+\begin{lemma}[Maximum principle in a two-way table]\label{lem:Crossed_max}
+  \lean{Credibility.Crossed.layer_max}
+  \leanok
+  $R, C$ the same-row and same-column matrices, $\alpha, \beta \ge 0$, $D$ diagonal and positive. If $(\alpha R + \beta C + D)z = \beta Cx$ with $x \ge 0$, then $\alpha Rz \ge 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $a = \alpha Rz$, $b = \beta C(x - z)$, so $Dz = b - a$. Take the smallest of all $a_i, b_i$. If it is some $a_i$, then $z \ge 0$ in that row, so $a_i \ge 0$.
+  If it is some $b_i$, then $z \le 0 \le x$ in that column, so $b_i \ge 0$.
+\end{proof}
+
+\begin{theorem}[Two crossed factors: every total; three: not even one cell]\label{thm:Crossed_totals}
+  \lean{Credibility.Crossed.predMse_blup_crossed_le_tariff, Credibility.Core.predMse_two_layers_le_tariff, Credibility.Core.layer_left_le,
+        Credibility.Core.lt_predMse_three_factors, Credibility.Core.quad_comm, Credibility.Core.quad_mono, Credibility.Core.layer_share}
+  \leanok
+  Known tariff, independent working noise $\hat V$, true noise $V \preceq 2\sigma\hat V$, row, column and cell variances, true over working, in $[\sigma, 2\sigma]$. The rule is never worse than the
+  tariff for any total with weights $\ge 0$, any set of cells. With three crossed factors this fails for a single cell: tariff $104$, rule about $104.1$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Crossed_max, thm:Safe_oneTarget}
+  Target weights $c$, rule $d$. By Lemma~\ref{lem:Crossed_max} the row and the column layer of $c^\top\hat Ld$ are each $\ge 0$. The cell layer can be negative; with
+  $x = \hat vc/(\hat v + \hat\gamma)$ it equals a term $\ge 0$ plus, for each of the two factors, $c^\top Mc - c^\top Md - x^\top M(c - d)$, which the factor's own share pays for. The
+  counterexample is computed.
 \end{proof}
 
 \begin{theorem}[Every target at once]\label{thm:Safe_allTargets}
@@ -921,6 +942,12 @@ price needs their covariances.
   Against the tariff the level variances may be misjudged by any common factor, and by a factor two relative to each other
   (Theorem~\ref{thm:Safe_layers}). Each within a factor two of the truth allows four relative to each other, and that can lose even in the sum over
   the cohorts (Theorem~\ref{thm:Safe_layers_counter}).
+\end{remark}
+
+\begin{remark}[Finding 159: totals in a crossed table]\label{rem:Crossed_totals}
+  \uses{thm:Crossed_totals}
+  Finding 137 covered single cells and left totals to a search. Two factors are special: the sign argument needs that an effect is passed on by only one other factor.
+% novelty: N38 2026-12-24
 \end{remark}
 
 \begin{theorem}[A fitted factor: the border]\label{thm:FittedZ_border}

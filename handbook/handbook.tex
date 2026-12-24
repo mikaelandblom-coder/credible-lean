@@ -930,7 +930,7 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
 \end{result}
 \use For claim counts with $\kappa$ given, do not loop: fit one negative binomial GLM with shape $\kappa$, then credibility once.
 \begin{caveat}
-  Not covered: convergence of the loop and $\kappa$ re-estimated in each round. For $p \ne 1$: Result~\ref{res:tariffLoopPow}.
+  Not covered: $\kappa$ re-estimated in each round. Convergence and $p \ne 1$: Result~\ref{res:tariffLoopPow}.
 \end{caveat}
 
 \begin{result}[The loop with a Tweedie or gamma GLM]\label{res:tariffLoopPow}
@@ -941,11 +941,13 @@ $E Y = x_0^\top\beta$ for unknown $\beta$ (one mean; a season; a mean per compon
   \]
   Each term has the sign of $c_j$ for $p \ge 1$. One parameter per class, each entity in one class: the premium of every class is at most its
   claims for $p \ge 1$, at least for $p \le 1$; for $p \ne 1$ equal only if each of its entities with volume has $z_j \in \{0, 1\}$ or $R_j = 1$. With $z$ from a fixed $\kappa > 0$, $1 \le p < 2$, and claims in
-  every class there is exactly one fixed point. The GLM refitted without offset in the weights $w(1 - z)$ balances for every $p$, in the GLM's own weights (in money with one parameter per class).
+  every class there is exactly one fixed point. For any tariff of full rank there is at most one ($1 \le p < 2$, $w > 0$), and the loop converges to it from any start if it exists. The GLM refitted without offset in the weights $w(1 - z)$ balances for every $p$, in the GLM's own weights (in money with one parameter per class).
   \lean{Credibility.TariffLoop.gap_eq}
   \lean{Credibility.TariffLoop.oneWay_premium_le}
   \lean{Credibility.TariffLoop.oneWay_premium_eq_iff}
   \lean{Credibility.TariffLoop.existsUnique_oneWay_fixed}
+  \lean{Credibility.TariffLoop.loopFixedPow_unique}
+  \lean{Credibility.TariffLoop.tendsto_loop}
   \lean{Credibility.TariffLoop.refit_balanced}
 \end{result}
 \use For $p > 1$ never take the level from an offset GLM: refit in the weights $w(1 - z)$, or rescale each class.
@@ -1357,7 +1359,7 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
 \begin{result}[Several level variances]\label{res:safeLevels}
   Known tariff, $\hat K = \hat L + \hat V$ with $\hat V$ independent noise and $V \preceq 2\sigma\hat V$ (true noise of any shape).
   If every level variance, true over working, lies in $[\sigma, 2\sigma]$, the rule is never worse than the tariff: for every
-  total with weights $\ge 0$ in groups, every single cell in crossed tables, and next year's shock in the Kalman model with
+  total with weights $\ge 0$ in groups and in tables with two crossed factors (cell, row, portfolio), and next year's shock in the Kalman model with
   persistence $\ge 0$. For every target at once and $\hat L \succ 0$: iff
   $c^{\mathsf T}Vc \le c^{\mathsf T}Lc + 2c^{\mathsf T}L\hat L^{-1}\hat Vc$ for every $c$.
   \lean{Credibility.Model.predMse_blup_groups_le_tariff}
@@ -1368,8 +1370,10 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
 \use What matters is that the level variances are misjudged alike: they may all be off by the same factor, within two of each other.
 \begin{caveat}
   Each within two of the truth is not enough, not even summed over cohorts, nor is $\hat L \preceq L \preceq 2\hat L$: relative to each other the errors can then be four, and small cohorts beside one large one pay for an overstated group share.
+  With three crossed factors a single cell can lose (Finding~159; by 0.1\,\% in the example).
   \lean{Credibility.Core.lt_sumMse_two_levels}
   \lean{Credibility.Core.lt_predMse_of_level_order}
+  \lean{Credibility.Core.lt_predMse_three_factors}
 \end{caveat}
 
 \subsection*{The safe-$k$ rules in one table}
