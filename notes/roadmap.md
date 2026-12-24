@@ -224,6 +224,23 @@ skewed claims, `k` and the average fitted on the same data.
    same data?
    *Answer (Finding 177):* an added common shock: all three survive with the average fitted, if the noise estimates are free of the shock (167, 175; with a shock each year a pooled two-way estimate is, the usual own ones are not) or right on average (170, 171); with a given tariff 167 fails. *Left:* own estimates under a year shock; shocks that multiply the levels, year volumes that are not proportional, equal correlation with unequal volumes: order `J` returns; a score that knows the correlation is not studied.
 
+### 2o. More general, round seven (2026-12-24): does the gain survive real data?
+What 2n left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, 2 to 10 years,
+skewed claims, the average fitted on the same data.
+
+1. **A gain shown for the `k` actually used** (main target). Finding 173 gives a lower limit for credibility's mean gain over own experience for any claims law,
+   but only for a `k` fixed before looking at the data.
+   (a) Is there such a limit when `k` is chosen on the same data, by the score or by a fitted variance ratio? (b) What does the choice cost, in cohorts needed and in gain
+   shown? (c) If none exists for every claims law: a proof, and an extra assumption that is enough. (d) 173 rarely says yes for the right `k` below 300 cohorts: how much of
+   that is the method, and how much is unavoidable?
+2. **Year effects that multiply.** Finding 177 covers a shock added to every cohort's mean. Inflation or weather probably multiplies claims instead, and there a computed
+   example loses the `√J` order. For which volumes, levels and shock sizes does choosing `k` stay safe? Is there a check on the data, or a change of the rule, that restores
+   a bound? What happens to 173 under such a shock?
+3. **Own noise estimates under a year effect.** By 177 neither usual own estimate meets the conditions of 175 when each year has its own shock. Is there an estimate that
+   does, or a version of 175 that allows the dependence between cohorts? At what price in the constant, and what do unequal year volumes do?
+4. **Stretch, only if 1 to 3 are done or stopped.** Finding 176 with the variance of the cohort's mean unknown. By hand no rule beats own experience at two years, and from
+   three years on a rule did better in computations. Is that true for every claims law, and with what constant?
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
