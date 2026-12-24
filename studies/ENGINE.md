@@ -161,7 +161,8 @@ How far this goes:
   towards zero as the other volumes grow, and that cohort is pulled in: the total error has no ceiling beyond the levels' own weighted square `Σwⱼ(μⱼ − μ̄)²`, which holds for every `τ̂²`. The Fay–Herriot `τ̂²` has one, less than four times own
   experience's, for any volumes, levels and noise law if the noise is not overestimated on average. Proved for rates with one common `σ̂²` and no correlations; for `fitVC(d, { tau: 'fh' })` with its fitted table only the adjustments are bounded,
   in the fitted noise units. A cap, not a gain: in ordinary worlds Fay–Herriot was behind the default in 32 of 48 (S100), and with 50 cohorts and a small one 5 to 7 standard errors out it was also the worse one. So this is no reason to switch;
-  it tells which portfolios to look at: a small cohort far out beside much larger ones. Trial of the larger of the two: protocol S233, not run.
+  it tells which portfolios to look at: a small cohort far out beside much larger ones. Taking the larger of the two `τ̂²` was tried and dropped (S233): it
+  protected a far-out cohort as Fay–Herriot does, but cost up to 6.6 points of own experience's error against the default in ordinary worlds (the largest with no real differences between cohorts and unequal volumes; limit set beforehand: 5).
 - **The Fay–Herriot `τ̂²`** (`fhTau`, `fitVC(d, { tau: 'fh' })`, not a default; Finding 145). Its mean is at
   least as large on unbiased *estimated* noise variances as on the true ones, when the estimates are unbiased
   given the cohort means and positive definite (normal noise, or variances from other data). With skewed claims
