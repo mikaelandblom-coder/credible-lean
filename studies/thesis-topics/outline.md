@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-24) Findings 164, 165: possible topic: which estimators of `τ²` bound the price of credibility for all portfolios (REML, maximum likelihood, robust ones), and at what cost in ordinary portfolios; the bound `J + ν + 2` for any claims law.
 - [ ] (2026-12-24) Finding 155 answers part of the topic from Finding 150 (what is safe: a bounded pull); left: the border with a fitted pool, and a safe rule that still protects cohorts without claims. Finding 157: possible topic: a bound without the `wδ²` term.
 - [ ] (2026-12-23) Finding 151 settles `p ≠ 1` in the topic from Findings 138, 139; Finding 160 settles crossed tariffs and convergence at a fixed variance ratio; left are re-estimated variances.
 - [ ] (2026-12-23) Finding 150: possible topic: how much spread of the noise variances makes shrinking them wrong, as a rule a fit can check.

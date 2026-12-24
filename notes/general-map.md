@@ -23,6 +23,9 @@ size that stays numerical), 34 about one data set or a design.
 | A shrunken noise variance is safe iff the factor of the change is bounded (2026-12-24) | 155 | S229 (what is safe) | S80, S92, S227, S228 | common; known mean and `τ²`; against every law and pool, not on average over portfolios |
 | A factor for the portfolio with a stated largest loss (2026-12-24) | 157, 162 | – | S47, S49, S76 | always per data set; on average a number of cohorts' noise set by the kurtosis (162), so useful with many cohorts |
 | The stated error with a cut `τ̂²` or a refitted average (2026-12-24) | 158 | – | S18, S22 | common, each alone |
+| Credibility with its own fitted `k̂` against own experience: no guarantee for Bühlmann–Straub's and one-step MINQUE's, one for Fay–Herriot's (2026-12-24) | 164 | – | S100 | common: any volumes and claims law, independent cohorts; a cap, never a gain |
+| The error of Fay–Herriot credibility given the levels, and a stated one on average 0 to 4 too large (2026-12-24) | 165 | – | S18, S22, S25 | normal noise, known `σ²`; portfolio total, not one cohort |
+| Any number of crossed factors on wrong variances: no safe range, cap 1/8 when understated by at most a factor two, noise right (2026-12-24) | 166 | – | S213 | common for the cap; the 1/8 needs many factors and cells |
 | Weight error between two multiples of the mismatch (2026-12-24) | 156 | – | S50, S72 | always, seldom decisive |
 | No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
 | The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
@@ -72,4 +75,5 @@ Each of 141 and 144–153 was read by an agent that had not written it (satisfia
 fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and had its own reader.
 Findings 155–158 (2026-12-24) had two such readers: no Lean statement was false; corrected were "one number per fit" (156), "other years" as independent moments (158), "a few cohorts' noise" and "none for a single cohort" (157), and the reach of the claim about the default (155).
 Findings 161–163 (2026-12-24) had one such reader each: no Lean statement was false; corrected were "whatever the pattern" (161: a level the model invents does hurt), "a fixed number, any law" and the size of the price actually seen (162), a missing `f ≥ 0` in the blueprint (162), and the points listed in the commit of 163.
+Findings 164–166 (2026-12-24) had one such reader each, and 164 a counterexample hunter: no Lean statement was false; corrected were a bound claimed as special to Fay–Herriot that holds for every fitted `k̂` (164 (d), now proved so), the conditions `s > 0` and `E s ≤ σ²` (164), "from six cohorts" and "useful from 20 cohorts" (165), and "a factor two" without its direction (166).
 The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

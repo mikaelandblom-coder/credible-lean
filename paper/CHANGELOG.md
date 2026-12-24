@@ -12,6 +12,7 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-24
+- §5, several level variances: with three or more crossed factors no range is safe, but variances understated by at most a factor two, noise right, cost at most an eighth of the tariff's error (Finding 166); the text said "a little".
 - §5, several level variances: what holds against an average estimated from the same data, for the portfolio and for one cohort (Finding 161).
 - §8 "Credibility on top of a tariff": at a fixed variance ratio the loop converges, also with several rating factors, whenever it has a resting point (Finding 160); the paper called this open.
 - §5, several level variances: the guarantee against the tariff now covers totals in a two-way table; with three crossed factors it fails (Finding 159).

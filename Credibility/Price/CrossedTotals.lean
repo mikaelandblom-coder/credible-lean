@@ -11,7 +11,8 @@ column effects is `≥ 0` (`Core.layer_left_le`, from the maximum principle `Cro
 effects it can be negative for a total. The three together still suffice.
 
 **With three crossed factors it is false, already for a single cell** (`Core.lt_predMse_three_factors`).
-The loss there is 0.1 %; no bound is known (a search found 0.35 %).
+The loss there is 0.1 %. No range protects, however narrow (`Core.exists_lt_predMse_three_factors`, Finding 166); how much any number of
+crossed factors can cost is settled in `CrossedMany.lean` (at a factor two: at most an eighth, and an eighth is approached).
 -/
 
 open Matrix Finset
@@ -243,6 +244,87 @@ theorem lt_predMse_three_factors :
       simp [mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply] <;> norm_num
   · simp [predMse, mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply]
     norm_num
+
+/-- **Three crossed factors: no range protects, however narrow** (Finding 166). Same cells as `lt_predMse_three_factors`; true variances
+`1, 1, K`, working variances `1, r, K`, no cell effect, the noise `N, 1, 1` right. For every `r < 1` there are `K` and `N` for which one cell's rule has a
+larger error than the tariff. -/
+theorem exists_lt_predMse_three_factors {r : ℝ} (r0 : 0 < r) (r1 : r < 1) :
+    let G₁ : Matrix (Fin 3) (Fin 3) ℝ := !![1, 1, 0; 1, 1, 0; 0, 0, 1]
+    let G₂ : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 1; 0, 1, 0; 1, 0, 1]
+    let G₃ : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, 1, 1; 0, 1, 1]
+    ∃ K N : ℝ, 0 < K ∧ 0 < N ∧
+    let L := (1 : ℝ) • G₁ + (1 : ℝ) • G₂ + K • G₃
+    let L' := (1 : ℝ) • G₁ + r • G₂ + K • G₃
+    let V : Matrix (Fin 3) (Fin 3) ℝ := diagonal ![N, 1, 1]
+    ∃ d : Fin 3 → ℝ, (L' + V) *ᵥ d = L' *ᵥ Pi.single 0 1 ∧
+      (Pi.single 0 1 : Fin 3 → ℝ) ⬝ᵥ (L *ᵥ Pi.single 0 1)
+        < predMse (L + V) (L *ᵥ Pi.single 0 1)
+          ((Pi.single 0 1 : Fin 3 → ℝ) ⬝ᵥ (L *ᵥ Pi.single 0 1)) d := by
+  intro G₁ G₂ G₃
+  -- weights on the difference and on the sum of the two other cells
+  set δ := (1 - r) / (2 + r) with hδ
+  have δ0 : 0 < δ := div_pos (by linarith) (by linarith)
+  have eδ : δ * (2 + r) = 1 - r := div_mul_cancel₀ _ (by linarith)
+  set K := 4 / δ ^ 2 with hK
+  have K0 : 0 < K := by positivity
+  have eK : K * δ ^ 2 = 4 := div_mul_cancel₀ _ (by positivity)
+  set m := (1 + r) / (2 + r + 2 * K) with hm
+  have m0 : 0 < m := by positivity
+  have em : m * (2 + r + 2 * K) = 1 + r := div_mul_cancel₀ _ (by positivity)
+  have m1 : m < δ ^ 2 / 2 := by
+    rw [hm, div_lt_iff₀ (by positivity)]
+    nlinarith [mul_pos (pow_pos δ0 2) (show 0 < 2 + r by linarith)]
+  set p := (m + δ) / 2 with hp
+  set q := (m - δ) / 2 with hq
+  set Q := (3 + 2 * K) * m ^ 2 / 2 + 3 * δ ^ 2 / 2 with hQ
+  have Q0 : 0 < Q := by positivity
+  have gap : 0 < Q - 2 * m := by
+    have : 0 < (3 + 2 * K) * m ^ 2 / 2 := by positivity
+    have := pow_pos δ0 2
+    linarith
+  set B := Q + 2 + K with hB
+  have B0 : 0 < B := by positivity
+  set t := (Q - 2 * m) / (4 * B) with ht
+  have t0 : 0 < t := by positivity
+  have et : t * (4 * B) = Q - 2 * m := div_mul_cancel₀ _ (by positivity)
+  have t1 : t < 1 := by rw [ht, div_lt_one (by positivity)]; linarith
+  have δ1 : δ < 1 := by rw [hδ, div_lt_one (by linarith)]; linarith
+  have n0 : 0 < 1 + r + K - p - r * q := by
+    have h1 : m < 1 := by nlinarith
+    have h2 : p < 1 := by rw [hp]; linarith
+    have h3 : r * q ≤ r := by nlinarith [show q < 1 by rw [hq]; linarith]
+    linarith
+  set N := (1 - t) * (1 + r + K - p - r * q) / t with hN
+  have N0 : 0 < N := div_pos (mul_pos (by linarith) n0) t0
+  have eN : N * t = (1 - t) * (1 + r + K - p - r * q) := div_mul_cancel₀ _ t0.ne'
+  have e1 : (2 + r + K) * p + K * q = 1 := by rw [hp, hq]; linarith
+  have e2 : K * p + (2 + r + K) * q = r := by rw [hp, hq]; linarith
+  have eQ : (3 + K) * (p ^ 2 + q ^ 2) + 2 * K * (p * q) = Q := by rw [hp, hq, hQ]; ring
+  have pq : p + q = m := by rw [hp, hq]; ring
+  refine ⟨K, N, K0, N0, ![t, (1 - t) * p, (1 - t) * q], ?_, ?_⟩
+  · funext i
+    fin_cases i
+    · simp [G₁, G₂, G₃, mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply]; linarith
+    · simp [G₁, G₂, G₃, mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply]; linear_combination (1 - t) * e1
+    · simp [G₁, G₂, G₃, mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply]; linear_combination (1 - t) * e2
+  · have main : predMse ((1 : ℝ) • G₁ + (1 : ℝ) • G₂ + K • G₃ + diagonal ![N, 1, 1]) (((1 : ℝ) • G₁ + (1 : ℝ) • G₂ + K • G₃) *ᵥ Pi.single 0 1)
+          ((Pi.single 0 1 : Fin 3 → ℝ) ⬝ᵥ (((1 : ℝ) • G₁ + (1 : ℝ) • G₂ + K • G₃) *ᵥ Pi.single 0 1)) ![t, (1 - t) * p, (1 - t) * q]
+        = (2 + K) + t ^ 2 * (2 + K) + t * (N * t) + 2 * t * (1 - t) * (p + q)
+          + (1 - t) ^ 2 * ((3 + K) * (p ^ 2 + q ^ 2) + 2 * K * (p * q)) - 2 * t * (2 + K) - 2 * (1 - t) * (p + q) := by
+      simp [G₁, G₂, G₃, predMse, mulVec, dotProduct, Fin.sum_univ_three, Matrix.diagonal, Pi.single_apply]; ring
+    have tar : (Pi.single 0 1 : Fin 3 → ℝ) ⬝ᵥ (((1 : ℝ) • G₁ + (1 : ℝ) • G₂ + K • G₃) *ᵥ Pi.single 0 1) = 2 + K := by
+      simp [G₁, G₂, G₃, mulVec, dotProduct, Pi.single_apply]; ring
+    refine lt_of_eq_of_lt tar (lt_of_lt_of_eq ?_ main.symm)
+    rw [pq, eQ]
+    clear_value t Q m N K
+    have h1 : 0 < t * (N * t) := by positivity
+    have h2 : 0 < t ^ 2 * (2 + K) := by positivity
+    have h3 : 0 < 2 * t * (1 - t) * m := by have : 0 < 1 - t := by linarith
+                                            positivity
+    have h4 : 0 < t ^ 2 * Q := by positivity
+    have h5 : 0 < t * m := by positivity
+    have h6 : 4 * (t * Q) + 4 * (t * (2 + K)) = Q - 2 * m := by rw [← et, hB]; ring
+    linarith
 
 end Core
 

@@ -130,6 +130,10 @@ import Credibility.Price.SafeFitAverage
 import Credibility.Price.SafeFitLayers
 import Credibility.Price.CrossedTotals
 import Credibility.Price.PortfolioSafe
+import Credibility.Price.CrossedMany
+import Credibility.Selection.SpreadGuarantee
+import Credibility.Selection.SmallCohort
+import Credibility.Distribution.SpreadPriceNormal
 import Credibility.Price.ShrinkBorder
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth

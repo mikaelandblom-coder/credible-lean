@@ -436,7 +436,7 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
     (ratio 0.50–0.87): it misses the price of estimation. The direction is theory under normal
     noise (Kackar–Harville: MSE = g₁ + g₂ + E[d²] with E[d²] ≥ 0); without normality the cross
     term C of S21 can be negative, so the direction is only numerical there.
-  *General:* partly, with proof for the best rule: with unbiased moments and `K̂ ≻ 0` the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted; how far it can fail there is bounded (Finding 158). The 13–50 % are this study's.
+  *General:* partly, with proof for the best rule: with unbiased moments and `K̂ ≻ 0` the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted; how far it can fail there is bounded (Finding 158). For the portfolio's error given the levels a stated error with a proof exists for Fay–Herriot's τ̂², cut, normal noise, known σ² (Finding 165). The 13–50 % are this study's.
 - S19. *[numerical]* **The jackknife MSEP is right on average within about ±15%.** With equal σ and T = 10 it is
     0.97–1.02 for normal and gamma noise; heavy tails (κ = 24) overstate by 11–17% (cautious);
     region-specific σⱼ understate by 10–15% (0.85–0.90), probably because the variance credibility
@@ -471,7 +471,7 @@ MSE(fit) = MSE(floor) + C + g₃ with C = 2E[e*d], g₃ = E[d²]. In % of the fl
     (up to 2.7×)**, also at ρ = 0 (1.5–2.2×), where ρ̂ sits on its truncation at 0. Upward bias is
     expected (Efron–Stein inequality: the jackknife variance estimate is biased upwards for any
     statistic of independent units) and grows near the kinks (truncation of τ̂², ρ̂, β²).
-  *General:* none for the jackknife; the exact shortfall of a stated error is Finding 144; with a cut `τ̂²` or a refitted average, Finding 158.
+  *General:* none for the jackknife; the exact shortfall of a stated error is Finding 144; with a cut `τ̂²` or a refitted average, Finding 158; one that is safe on average for the portfolio total, Fay–Herriot's τ̂², normal noise, known σ²: Finding 165.
 - S23. *[theory + numerical]* **The jackknife MSEP has no C at all.** Jiang–Lahiri–Wan work with the best predictor, whose
     error is orthogonal to every function of the data; a linear credibility blend's error is only
     orthogonal to linear functions, so C ≠ 0 without normality. The earlier 11–17% overstatement
@@ -493,7 +493,7 @@ SURE (Stein 1981) with Σ̂ from the moment fit plugged in for Σ; 27 worlds, 10
     (κ = 24: 0.81–1.15 against 1.12–1.28), the jackknife under normal and gamma(2) noise. SURE is
     only exact with Σ *known*; plugging in Σ̂ (from T − 1 degrees of freedom) makes it too small,
     most with T = 5 and with region-specific σⱼ (0.70).
-  *General:* partly: res:givenLevel, SURE is unbiased with the noise variances known; with Σ̂ plugged in open. For the plain stated error the direction is Finding 144.
+  *General:* partly: res:givenLevel, SURE is unbiased with the noise variances known, and under normal noise the term it needs for a fitted Fay–Herriot τ̂² lies between 0 and 4 (Finding 165); with Σ̂ plugged in open. For the plain stated error the direction is Finding 144.
 - S26. *[numerical]* **Neither SURE nor the jackknife predicts the error of one particular data set**: the per-draw correlation of SURE
     with the actual loss is −0.13 to 0.28. The loss of one data set depends on where the unknown
     levels happen to lie; an MSEP estimate is about the average over such data sets. For the app:
@@ -1836,7 +1836,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     against today's MINQUE τ̂² (S167) FH is worse in 32 of 48 worlds and better in 10 (BLUP: mean +3.3, −1.0 to +13.6); thesis regime better by at
     most 1.0 and worse by up to 7.8, app regime never better. So the advice in the next sentence no longer holds: keep the default in both regimes. For practice: with few, large cohorts (z ≥ 0.6, the thesis regime), the
     precision-weighted τ̂² is the better choice; with many small cohorts keep the exposure-weighted one.
-  *General:* proved for unbiased variances from other data or normal noise: FH's τ̂² is on average at least the one on the true variances, truncation included (Finding 145, Lean). For skewed claims with variances from the same cells the sign can reverse at small τ² (simulated there).
+  *General:* proved for unbiased variances from other data or normal noise: FH's τ̂² is on average at least the one on the true variances, truncation included (Finding 145, Lean). For skewed claims with variances from the same cells the sign can reverse at small τ² (simulated there). The ranking of FH and MINQUE is this study's; what holds for all portfolios is a ceiling: FH's total error stays below four times own experience's, one-step MINQUE's has none (Finding 164, Lean; one common σ̂² that is not too large on average, no fitted correlations).
 - S101. *[numerical]* **At ρ = 0 corrBS no longer loses to Bühlmann–Straub; S50's gap was the old Wⱼ.** (Lean
     target follow-up of Finding 57: which part of corrBS costs at ρ = 0?) J = 8, ρ = 0, equal σⱼ, app and thesis
     volume, equal or spread volumes, T = 5, 10, 4000 draws; corrBS split into variances pooled or σ̃ⱼ², ρ̂ fitted
@@ -3386,7 +3386,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   `runs/safe-shapes.py` (seconds), output `safe-shapes.out.txt`. 15 000 random cases, 2 to 9 cells.
   **Result.** The condition of 136 (b) agrees with the sign of the excess in every case. Never worse: independent cohorts with `k̂ ≥ ¾k`; groups with each level variance and the noise right or understated by at most two, one cohort or a total with weights `≥ 0`, against the tariff; one cell of a crossed table; totals of a crossed table (proved since, Finding 159). Can lose: correlated noise against the fitted average for `k̂/k` in `[¾, 2]`; weights of both signs; groups with an estimated average, even one cohort. One large and `m` small cohorts with variances off by two in opposite directions: the summed loss appears from about 40 to 60 small cohorts.
   **Caution.** 'Never worse' for crossed totals is a search only. Working moments not fitted from the same data.
-  *General:* the other never-worse rows and the counterexamples are proved in Lean. *Settled 2026-12-24:* totals of a table with two crossed factors never lose (Finding 159, Lean); with three factors a single cell can. Groups with an estimated average (Finding 161, Lean): the total in volume weights never loses, a single cohort has no margin that holds for all portfolios.
+  *General:* the other never-worse rows and the counterexamples are proved in Lean. *Settled 2026-12-24:* totals of a table with two crossed factors never lose (Finding 159, Lean); with three factors a single cell can, within any range, but by at most 1/8 when the noise is right and no variance is understated by more than two or overstated (Finding 166, Lean). Groups with an estimated average (Finding 161, Lean): the total in volume weights never loses, a single cohort has no margin that holds for all portfolios.
 - S214. *[simulation; exploration with two closed forms]* **A log-link GLM tariff fitted on the same data: what does it cost the credibility step on top?** (2026-12-22; literature §10cu.)
   `runs/glm-onepass.js` (about 25 minutes of one core per `p`), output `glm-onepass.out.txt`; closed-form check `glm-onepass-eq.js`.
   *General:* partly: the closed form and the `p = 1` identity hold for every world; the leverage correction is unbiased for additive (linearized) residuals only; all rankings and point sizes are for the worlds visited. *Settled 2026-12-23 (H3):* for variance power p > 1, one parameter per class and each entity in one class, the premium of every class is at most its claims at a fixed point, strictly less once an entity's ratio is not one (Finding 151, Lean); for 1 ≤ p < 2 there is exactly one fixed point. *Settled 2026-12-24:* at a fixed variance ratio the loop converges for any tariff that has a fixed point, 1 ≤ p < 2 (Finding 160, Lean). For a multiplicative tariff the plain total has no sign.

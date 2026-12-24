@@ -679,3 +679,262 @@ the chapters on moments and cumulants.
   Finding 155 (c) had pool and weight given. In the variances themselves the loss of a fitted weight against either extreme is bounded, by about 35 cohorts' noise for five normal years. For the rates no border in the noise variances alone exists; under normal noise the difference of two unbiased error estimates is a border made of data, far too noisy for one small portfolio.
 % novelty: N42 2026-12-24
 \end{remark}
+
+\subsection*{Any number of crossed factors}
+
+\begin{definition}[Cells that share factors]\label{def:SharedVar}
+  \lean{Credibility.Core.sharedVar, Credibility.Core.sharedTable, Credibility.Core.designLev, Credibility.Core.workVar, Credibility.Core.trueVar}
+  \leanok
+  Two cells covary by the sum of the variances $\theta_f$ of the factors whose level they share; observed cells have independent noise too.
+\end{definition}
+
+\begin{theorem}[The cap]\label{thm:SharedVar_cap}
+  \lean{Credibility.Core.predMse_shared_le_tariff, Credibility.Core.jointCov_shared}
+  \leanok
+  \uses{def:SharedVar}
+  $\theta'_f \le \theta_f \le \rho\theta'_f$, $\rho \ge 1$, noise right, known tariff. The rule for one cell built on $\theta'$ has at most $(1 + \rho)^2/(4\rho)$ times the tariff's error.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Working_any, thm:Blup_optimal, lem:sameGroup}
+  Every combination of data and target has between $1$ and $\rho$ times its working variance.
+\end{proof}
+
+\begin{theorem}[Three factors: no safe range]\label{thm:ThreeFactors_any}
+  \lean{Credibility.Core.exists_lt_predMse_three_factors}
+  \leanok
+  \uses{def:Core_blup}
+  For $0 < r < 1$, true variances $1, 1, K$, working $1, r, K$, noise $N, 1, 1$ right: some $K$ and $N$ make the rule for one of three cells worse than the tariff.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The third factor is shared by the two other cells only. For $K$ large only their difference is usable; it carries no signal, and the rule gives it the weight $(1 - r)/(2(2 + r))$.
+\end{proof}
+
+\begin{theorem}[At a factor two the cap is approached]\label{thm:SharedVar_sharp}
+  \lean{Credibility.Core.exists_lt_predMse_many_factors, Credibility.Core.design_loss, Credibility.Core.predMse_design, Credibility.Core.sharedTable_mulVec,
+        Credibility.Core.sharedVar_target, Credibility.Core.sharedVar_cells}
+  \leanok
+  \uses{def:SharedVar}
+  For every $c < 9/8$ there are crossed factors and cells, working variances true or half of it, noise right, with an error above $c$ times the tariff's.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $3q$ groups of $5q^2$ cells, group $a$ sharing factor $a$ with the target, and one factor common to all observed cells. A third of the $3q$ variances is halved. The error is at least $27q/8 - 10$, the tariff's at most $3q + 1$.
+\end{proof}
+
+\begin{remark}[Finding 166]\label{rem:SharedVar}
+  \uses{thm:SharedVar_cap, thm:ThreeFactors_any, thm:SharedVar_sharp}
+  Finding 159 left open which range is safe for three and more factors: none. With the noise right and every true variance between the working one and twice it, the loss is at most an eighth of the tariff's error, and an eighth is the right number over all numbers of factors. Variances wrong in both directions are not covered by that number.
+% novelty: N45 2026-12-24
+\end{remark}
+
+\subsection*{Credibility with its own fitted level variance}
+
+\begin{definition}[Weighted spread and its root]\label{def:SpreadFamily}
+  \lean{Credibility.SpreadPrice.IsFamily,
+        Credibility.SpreadPrice.IsRoot,
+        Credibility.SpreadPrice.rate,
+        Credibility.SpreadPrice.pull}
+  \leanok
+  $V \succ 0$ the noise covariance, $L \succ 0$ the level pattern, $P(t)$ symmetric, continuous in $t \ge 0$, with $P(t)(V + tL)P(t) = P(t)$ and $P(s) - P(t) = (t - s)P(s)LP(t)$. A root $\hat t \ge 0$ for $\nu$: $y^\top P(\hat t)y \le \nu$, with equality or $\hat t = 0$.
+  For volumes, $V = \operatorname{diag}(1/w_j)$, $L = 1$: rate $y_j - (P(t)y)_j/w_j$, pull $P(t)_{jj}/w_j$.
+\end{definition}
+
+\begin{lemma}[The credibility model is of this kind]\label{lem:SpreadFamily_residK}
+  \lean{Credibility.SpreadPrice.isFamily_residK,
+        Credibility.SpreadPrice.blup_dotProduct_eq}
+  \leanok
+  \uses{def:SpreadFamily, lem:residK_orth}
+  $P(t)$ the residual maker of $V + tL$ for a tariff $X$ of full column rank. $y - VP(t)y$ is then the vector of best linear unbiased predictors of the levels, tariff fitted by generalized least squares.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:PortLoss}
+  Residual makers of two covariances multiply as projections do.
+\end{proof}
+
+\begin{lemma}[The root exists and is continuous in the data]\label{lem:SpreadRoot}
+  \lean{Credibility.SpreadPrice.symm_form,
+        Credibility.SpreadPrice.posDef_symm,
+        Credibility.SpreadPrice.form_nonneg,
+        Credibility.SpreadPrice.form_pos,
+        Credibility.SpreadPrice.IsFamily.form_eq,
+        Credibility.SpreadPrice.IsFamily.form_nonneg',
+        Credibility.SpreadPrice.IsFamily.abs_form_le,
+        Credibility.SpreadPrice.IsFamily.sub_mulVec,
+        Credibility.SpreadPrice.IsFamily.form_sub_ge,
+        Credibility.SpreadPrice.IsFamily.form_anti,
+        Credibility.SpreadPrice.IsFamily.form_lt,
+        Credibility.SpreadPrice.IsFamily.form_le_div,
+        Credibility.SpreadPrice.IsFamily.exists_isRoot,
+        Credibility.SpreadPrice.IsFamily.continuous_root,
+        Credibility.SpreadPrice.sq_form_le}
+  \leanok
+  \uses{def:SpreadFamily}
+  $\nu > 0$. $y^\top P(t)y$ falls in $t$, strictly where positive, and is at most $y^\top L^{-1}y/t$. So every $y$ has a root, and any choice of roots is continuous in $y$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Intermediate values; the difference at two $t$ is $(t - s)\,y^\top P(s)LP(t)y$.
+\end{proof}
+
+\begin{theorem}[A guarantee for any noise law]\label{thm:SpreadGuarantee}
+  \lean{Credibility.SpreadPrice.adjustment_le_spread,
+        Credibility.SpreadPrice.sum_sq_rate_sub_le,
+        Credibility.SpreadPrice.integral_rate_le_any,
+        Credibility.SpreadPrice.integral_quad_sub_le,
+        Credibility.SpreadPrice.integral_error_le_and_adjustment_le}
+  \leanok
+  \uses{def:SpreadFamily}
+  For any level covariance $T \succeq 0$, $R$ the residual maker of $T + V$: $(VRy)^\top V^{-1}(VRy) \le y^\top Ry$. So in volumes, with any $\hat\kappa \ge 0$ at which the weighted spread is at most $\nu s$, $\sum w_j(\text{rate}_j - y_j)^2 \le \nu s$ in every data set.
+  If $\mathbb E\sum w_j\varepsilon_j^2 \le A$ and $\nu\,\mathbb Es \le B$, then $\mathbb E\sum w_j(\text{rate}_j - \mu_j)^2 \le (\sqrt A + \sqrt B)^2$, for any joint law. For any rule at all the mean loss is at most $(\sqrt A + \sqrt B)^2$ if the mean squared adjustment is at most $B$, and conversely.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadFamily_residK, lem:SpreadRoot}
+  $y^\top Ry = (Ry)^\top(T + V)(Ry)$. The rest is the triangle inequality in $L^2$.
+\end{proof}
+
+\begin{theorem}[In every data set, for every fitted level variance]\label{thm:SpreadPathwise}
+  \lean{Credibility.SpreadPrice.IsFamily.loss_le_of_levels, Credibility.SpreadPrice.rateAt_loss_le, Credibility.SpreadPrice.rateAt_eq_rate,
+        Credibility.SpreadPrice.injective_ones, Credibility.SpreadPrice.fit_ones}
+  \leanok
+  \uses{def:SpreadFamily}
+  For every $t \ge 0$ the loss in units of $V$ is at most own experience's plus $\mu^\top P(0)\mu$. In volumes, for any $\hat\tau^2 \ge 0$ and $s > 0$: at most $\sum w_j\varepsilon_j^2 + \sum w_j(\mu_j - \bar\mu)^2$, $\bar\mu$ the volume-weighted average of the levels.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadRoot, lem:SpreadFamily_residK, lem:TariffTau2_quad}
+  With $u = P(t)y$ the difference is $u^\top Vu - 2y^\top u + 2\mu^\top u$, $u^\top Vu \le y^\top u$ and $2\mu^\top u \le \mu^\top P(t)\mu + y^\top u$.
+\end{proof}
+
+\begin{definition}[One small cohort]\label{def:SmallCohort}
+  \lean{Credibility.SpreadPrice.wAvg,
+        Credibility.SpreadPrice.bsTau,
+        Credibility.SpreadPrice.mqTau,
+        Credibility.SpreadPrice.rateAt,
+        Credibility.SpreadPrice.oneSmall,
+        Credibility.SpreadPrice.smallData,
+        Credibility.SpreadPrice.Fit,
+        Credibility.SpreadPrice.Fit.tau}
+  \leanok
+  \uses{def:TariffTau2, def:yearShift}
+  Bühlmann--Straub's $\hat\tau^2$ and one step of MINQUE from it (noise table $s\operatorname{diag}(1/w_j)$), both cut at zero; the credibility rate at a given level variance. One cohort has volume $1$ and level $D$, the others volume $M$ and level $0$.
+\end{definition}
+
+\begin{theorem}[Bühlmann--Straub's $\hat\tau^2$ and one-step MINQUE have no guarantee]\label{thm:SmallCohort}
+  \lean{Credibility.SpreadPrice.exists_rateAt_error_gt,
+        Credibility.SpreadPrice.sum_oneSmall,
+        Credibility.SpreadPrice.rateAt_error,
+        Credibility.SpreadPrice.bsTau_le,
+        Credibility.SpreadPrice.weight_bound,
+        Credibility.SpreadPrice.trace_sq_mul_diagonal,
+        Credibility.SpreadPrice.minqueR_one_apply,
+        Credibility.SpreadPrice.mqTau_le,
+        Credibility.SpreadPrice.Fit.tau_nonneg,
+        Credibility.SpreadPrice.Fit.exists_tau_le}
+  \leanok
+  \uses{def:SmallCohort}
+  At least three cohorts, any joint law of the standardized noise $e_j$ and of $s$ with $\Pr(s > 0) > 0$, either estimator, any $C$: there are volumes $w_j \ge 1$ and levels for which $\mathbb E\sum w_j(\text{rate}_j - \mu_j)^2 > C$, while own experience has $\sum e_j^2$ in every data set.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:TariffTau2_quad}
+  On an event of positive probability $|e_j| \le k$ and $s \ge 1/(k + 1)$. There both estimates are at most a constant over $M$, the constant depending on $D$. So for $M$ large the small cohort's factor is at most $1/2$ and its share of the average at most $1/3$: it is off by at least $(D - 5k)/3$.
+\end{proof}
+
+\begin{remark}[Finding 164]\label{rem:SpreadGuarantee}
+  \uses{thm:SpreadGuarantee, thm:SmallCohort, thm:SpreadPathwise}
+  A bound on the weighted spread, a number the data show, is enough to prevent an unbounded price. If the noise is not overestimated on average, the loss stays below four times own experience's; that never shows a gain. For any $\hat\tau^2$ the damage is limited by how much the levels differ.
+% novelty: N43 2026-12-24
+\end{remark}
+
+\begin{definition}[The price of the fitted root]\label{def:SpreadPrice}
+  \lean{Credibility.SpreadPrice.price,
+        Credibility.SpreadPrice.slope}
+  \leanok
+  \uses{def:SpreadFamily}
+  $u = P(\hat t)y$; $4u^\top VP(\hat t)Lu/u^\top Lu$ where $\hat t > 0$, else $0$. The slope is that of $P(\hat t(y))y$ in a direction.
+\end{definition}
+
+\begin{lemma}[Between $0$ and $4$]\label{lem:SpreadPrice_mem}
+  \lean{Credibility.SpreadPrice.IsFamily.cross_eq,
+        Credibility.SpreadPrice.IsFamily.price_mem,
+        Credibility.SpreadPrice.IsFamily.price_le_trace,
+        Credibility.SpreadPrice.trace_mul_nonneg',
+        Credibility.SpreadPrice.trace_mul_ge}
+  \leanok
+  \uses{def:SpreadPrice}
+  The price lies in $[0, 4]$. For the residual makers of a tariff it is also at most $4\operatorname{tr}(VP(\hat t))$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadRoot}
+  $u^\top VPLu = u^\top Lu - t(Lu)^\top P(Lu)$.
+\end{proof}
+
+\begin{lemma}[Stein's identity for the implicit root]\label{lem:SpreadStein}
+  \lean{Credibility.SpreadPrice.IsFamily.continuous_fitted,
+        Credibility.SpreadPrice.IsFamily.continuous_step,
+        Credibility.SpreadPrice.IsFamily.root_sub,
+        Credibility.SpreadPrice.IsFamily.hasDerivAt_step,
+        Credibility.SpreadPrice.IsFamily.mulVec_eq_zero,
+        Credibility.SpreadPrice.IsFamily.measurable_slope,
+        Credibility.SpreadPrice.IsFamily.abs_slope_le,
+        Credibility.SpreadPrice.IsFamily.step_sub_eq_integral,
+        Credibility.SpreadPrice.measurePreserving_update,
+        Credibility.SpreadPrice.integrable_coord_mul,
+        Credibility.SpreadPrice.integral_coord_mul,
+        Credibility.SpreadPrice.IsFamily.trace_mem,
+        Credibility.SpreadPrice.IsFamily.measurable_trace,
+        Credibility.SpreadPrice.IsFamily.measurable_form,
+        Credibility.SpreadPrice.IsFamily.measurable_price,
+        Credibility.SpreadPrice.IsFamily.form_mem,
+        Credibility.SpreadPrice.IsFamily.integrable_terms,
+        Credibility.SpreadPrice.IsFamily.integral_noise_step,
+        Credibility.SpreadPrice.IsFamily.loss_aux,
+        Credibility.SpreadPrice.IsFamily.integrable_loss}
+  \leanok
+  \uses{def:SpreadPrice}
+  $V = BB^\top$, $e$ independent standard normal. $\mathbb E\,(Be)^\top u(\mu + Be)$ is the mean of the trace of $B^\top$ times the slopes of $u$ in the columns of $B$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadRoot, lem:ErrorEstimate}
+  One coordinate at a time: the root is differentiable except where it leaves zero, and the slope is bounded.
+\end{proof}
+
+\begin{theorem}[The error under normal noise, and a stated one that is safe]\label{thm:SpreadNormal}
+  \lean{Credibility.SpreadPrice.IsFamily.integral_loss_eq,
+        Credibility.SpreadPrice.IsFamily.stated_error}
+  \leanok
+  \uses{def:SpreadPrice}
+  $y \sim N(\mu, V)$, $\mu$ fixed, $\nu > 0$. In units of $V$ the mean loss of $y - VP(\hat t)y$ is $n + \mathbb E[u^\top Vu - 2\operatorname{tr}(VP(\hat t)) + \text{price}]$. So $n + 4 + u^\top Vu - 2\operatorname{tr}(VP(\hat t))$ is on average at least the mean loss and at most $4$ above it.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadStein, lem:SpreadPrice_mem}
+  The loss is $\varepsilon^\top V^{-1}\varepsilon - 2\varepsilon^\top u + u^\top Vu$.
+\end{proof}
+
+\begin{theorem}[At most twice own experience, and when it is better]\label{thm:SpreadNormal_volumes}
+  \lean{Credibility.SpreadPrice.integral_rate_le,
+        Credibility.SpreadPrice.integral_rate_add_pull_le,
+        Credibility.SpreadPrice.IsFamily.integral_loss_le_scaled,
+        Credibility.SpreadPrice.integral_rate_aux}
+  \leanok
+  \uses{def:SpreadFamily}
+  Own means $N(\mu_j, \sigma^2/w_j)$, independent; $s > 0$ independent of them, $\mathbb Es \le \sigma^2$; root for $\nu s$. The mean loss in volume weights is at most $\sigma^2(J + \nu + 2)$, and with $2\sigma^2$ times the mean total pull added at most $\sigma^2(J + \nu + 4)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SpreadNormal, lem:SpreadPrice_mem, lem:SpreadFamily_residK}
+  $u^\top Vu \le \nu s$, and the price is at most $2 + 2\operatorname{tr}(VP)$.
+\end{proof}
+
+\begin{remark}[Finding 165]\label{rem:SpreadNormal}
+  \uses{thm:SpreadNormal, thm:SpreadNormal_volumes}
+  With $\nu = J - 1$: at most $(2J + 1)\sigma^2$ against $J\sigma^2$. This settles what Finding 158 left open for the portfolio's error given the levels: $\hat\tau^2$ cut at zero and the average refitted at once, for normal noise and a known $\sigma^2$.
+% novelty: N44 2026-12-24
+\end{remark}

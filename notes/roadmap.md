@@ -148,7 +148,7 @@ The hunt of 2i settled single rankings. These targets would settle whole familie
    shrunken variances, and a correction from the portfolio's own other years (levels shared: likely true for the portfolio's average given the levels, not proved).
 5. **The tariff loop beyond one factor. Done at fixed `κ`, Finding 160** (`Core/TariffLoopConverges.lean`): at most one fixed point for any tariff, `1 ≤ p < 2`, and convergence whenever there is one. Existence iff by hand.
    *Left:* the size of the balance gap in a crossed tariff (its sign is open by Finding 151's counterexample); `κ` re-estimated in each round.
-6. **Crossed totals against the tariff: done, Finding 159** (`Price/CrossedTotals.lean`): true for two factors, false for three. *Left:* how much three factors can lose.
+6. **Crossed totals against the tariff: done, Finding 159** (`Price/CrossedTotals.lean`): true for two factors, false for three. How much three and more can lose: Finding 166.
 
 ### 2k. More general, next round (2026-12-24)
 What 2j left open, in order of use for pricing. Goals and questions only; "unverified idea" is a suggestion.
@@ -162,13 +162,16 @@ What 2j left open, in order of use for pricing. Goals and questions only; "unver
    *Left:* working variances fitted on the same data; the sharp loss of one cohort against an average (at most 1/8 at a factor two, 11 % found).
 6. **The loop with `κ` re-estimated each round** (160 left; what is published). Start with a counterexample: one dominant entity (S214).
 
-### 2l. More general, round four (2026-12-24)
-What 2k left open, in order of use for pricing. Goals and questions only.
+### 2l. More general, round four (2026-12-24): items 1 to 3 done
+What 2k left open, in order of use for pricing. The questions as asked, then the answer.
 
 1. **Does the credibility formula in daily use have a guarantee with its own fitted `k̂`?** Rates `wⱼ/(wⱼ + k̂)`, unequal volumes, `k̂` and the average from the same data. Finding 162 covers one common factor only; 157 (d) covers a `k` chosen by a score, with an amount that grows like `√J`; 161 needs given variances.
    Seen against it (157, simulated by a reviewer): with one small cohort far out, Bühlmann–Straub's own `k̂` exceeded own experience by 8 to 56 cohorts' noise. So: is there a portfolio that makes its price unbounded, which property of an estimator of `k` prevents that, and is there an estimator with a bounded price for all volumes? Findings 157, 161, 162.
+   *Answer (Finding 164):* yes for Fay–Herriot's `k̂`, no for Bühlmann–Straub's and one-step MINQUE's. A bound on the weighted spread is enough. For any `k̂` the damage is at most the levels' own weighted square. *Left:* `J + ν + 2` for any noise law and unequal volumes (by hand for equal volumes and uncorrelated cohorts, false for dependent ones; 164 has `(√J + √ν)²`); the price against the *best* `k` for any `k̂` (guess: order `√J`); REML and maximum likelihood (computed: grow like `log M`); a trial, protocol S233 (`studies/runs/spread-guard.js`, not run).
 2. **A stated error that is not too small, from the portfolio itself** (2k item 3; Findings 144, 158). Does it hold for the portfolio's average error given the levels? With `τ̂²` cut at zero and the average refitted?
+   *Answer (Finding 165):* yes for the portfolio's average error given the levels, normal noise, known `σ²`, Fay–Herriot's `τ̂²`; on average at most four cohorts' noise too large; noisy for one portfolio. *Left:* an estimated `σ²` (a covariance is ignored, small only with many degrees of freedom); skewed noise, where it fails with `σ²` known; correlations fitted on the same data.
 3. **Crossed factors: which range is safe for `m` of them?** (2k item 4; Finding 159.) Within a factor two is enough for two factors and not for three. Is there a range `r(m) > 1` that is, and how large can the loss be at a factor two?
+   *Answer (Finding 166):* no range from three factors on. With the noise right and each variance understated by at most a factor two the loss is at most 1/8, approached with many factors. *Left:* the largest loss for exactly three factors (1.1 % in the best design found, not proved largest); variances wrong in both directions (cap 25/16, 6 % found with three factors).
 
 Not now: 2k item 6 (the loop with `κ` re-estimated); the sharp constants of 161 to 163.
 

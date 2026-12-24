@@ -2030,10 +2030,10 @@ $\hat k$ is well below $k$ and the cohort is noisy: with independent cohorts $\h
 $\hat k$ that is too small the average already gives a noisy cohort too much weight, and
 the rule adds more. With correlated noise no such range exists. With several level
 variances (groups, crossed tables, drift over time) what counts is their errors
-\emph{relative to each other}: they may all be off by a common factor, but should lie
+\emph{relative to each other}: they may all be off by a common factor (overstated by at most two relative to the noise), but should lie
 within a factor two of one another (\finding{137}, \hb{res:safeLevels}{56}; proved in Lean,
 against a known tariff with independent noise; for a single cell and for any total, but with three crossed factors
-even one cell can lose a little, \finding{159}). Each within two of the truth is not
+even one cell can lose, \finding{159}: no range is then safe, however narrow, but if the noise is right and every true variance lies between the working one and twice it, the loss is at most an eighth of the tariff's error, however many factors, \finding{166}). Each within two of the truth is not
 enough. Overstate the share of a group effect and keep the total right, and a small cohort
 beside one large neighbour borrows too much from it and pays for it. Against an average estimated from the same data the
 answer depends on who asks. For the whole portfolio, errors weighted by volume, the factor two

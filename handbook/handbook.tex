@@ -1370,7 +1370,9 @@ $\nu/\lambda$ is $\hat k/k$, $k$ the noise variance over the level variance.
 \use What matters is that the level variances are misjudged alike: they may all be off by the same factor, within two of each other.
 \begin{caveat}
   Each within two of the truth is not enough, not even summed over cohorts, nor is $\hat L \preceq L \preceq 2\hat L$: relative to each other the errors can then be four, and small cohorts beside one large one pay for an overstated group share.
-  With three crossed factors a single cell can lose (Finding~159; by 0.1\,\% in the example).
+  With three crossed factors a single cell can lose (Finding~159; by 0.1\,\% in the example), and no range is safe. With the noise right and $\hat\theta \le \theta \le 2\hat\theta$ for every level variance the loss is at most $1/8$ of the tariff's error, for any number of factors (Finding~166).
+  \lean{Credibility.Core.exists_lt_predMse_three_factors}
+  \lean{Credibility.Core.predMse_shared_le_tariff}
   \lean{Credibility.Core.lt_sumMse_two_levels}
   \lean{Credibility.Core.lt_predMse_of_level_order}
   \lean{Credibility.Core.lt_predMse_three_factors}

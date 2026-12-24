@@ -145,6 +145,8 @@ How far this goes:
 - Finding 144's proof of the sign needs unbiased moments, `K̂ ≻ 0` and a fixed class of rules. The app's `ρ̂`,
   `σ̃ⱼ²` and `τ̂²` are clipped, shrunk or truncated, and a blend re-estimates its average `b` on `K̂`: for these
   fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large; for a cut `τ̂²` or a refitted average alone Finding 158 bounds by how much.
+  With the Fay–Herriot `τ̂²`, normal noise and a known `σ²` there is a stated total error (volume weights, levels given) that is on average not too small, with cut and average together: `σ²(J + 4 − 2Σpull)` plus the
+  weighted squared adjustments `Σwⱼ(rateⱼ − yⱼ)²`, on average at most `4σ²` too large (Finding 165). No fit reports it. For one portfolio it is noisy and can be negative; for skewed claims, or `σ̂²` with few degrees of freedom, it can be too small on average.
   Do not state an error with moments from *other years of the same cohorts* and call it safe: the levels are shared (counterexample in Finding 158).
 - The two halves of the jackknife's addition are not equal in the saved run: over the 27 worlds of
   `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on
@@ -155,6 +157,11 @@ How far this goes:
 
 ## Cautions when fitting
 
+- **No guarantee for the default's `τ̂²`** (Finding 164). With one small cohort far out among large ones, Bühlmann–Straub's `τ̂²` and one step of MINQUE (the default's, proved without correlations and with one `σ²`) fall
+  towards zero as the other volumes grow, and that cohort is pulled in: the total error has no ceiling beyond the levels' own weighted square `Σwⱼ(μⱼ − μ̄)²`, which holds for every `τ̂²`. The Fay–Herriot `τ̂²` has one, less than four times own
+  experience's, for any volumes, levels and noise law if the noise is not overestimated on average. Proved for rates with one common `σ̂²` and no correlations; for `fitVC(d, { tau: 'fh' })` with its fitted table only the adjustments are bounded,
+  in the fitted noise units. A cap, not a gain: in ordinary worlds Fay–Herriot was behind the default in 32 of 48 (S100), and with 50 cohorts and a small one 5 to 7 standard errors out it was also the worse one. So this is no reason to switch;
+  it tells which portfolios to look at: a small cohort far out beside much larger ones. Trial of the larger of the two: protocol S233, not run.
 - **The Fay–Herriot `τ̂²`** (`fhTau`, `fitVC(d, { tau: 'fh' })`, not a default; Finding 145). Its mean is at
   least as large on unbiased *estimated* noise variances as on the true ones, when the estimates are unbiased
   given the cohort means and positive definite (normal noise, or variances from other data). With skewed claims
