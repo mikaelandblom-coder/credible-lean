@@ -31,7 +31,12 @@ functions *linear* in the moments, hence concave in them. So, for every design, 
 negative, and then `K̂ ≻ 0` can fail with unequal volumes. An estimated level variance truncated at zero
 is overstated, and then the claim can fail: with no level differences at all (`τ² = 0`, known mean) the
 best rule has error `0`, while the stated error is positive whenever `τ̂² > 0`. Second moments only.
-The inequality for spatial models with normal data: Zimmerman & Cressie (1992).
+
+**Prior art.** The inequality is known without any distribution for the best linear unbiased
+predictor in the spatial linear model with unbiased covariance estimates: Zimmerman & Cressie
+(1992), Theorem 3.2, after Eaton (1985). Their Theorem 3.4, after Harville & Jeske (1992), shows
+that the true error minus the mean stated error is exactly twice the price of fitting for normal
+data, a complete sufficient unbiased fit and a covariance linear in its parameters.
 -/
 
 open Finset Matrix MeasureTheory ProbabilityTheory
