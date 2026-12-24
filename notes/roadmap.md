@@ -191,9 +191,12 @@ skewed claims, `k` and the average fitted on the same data.
 2. **The fit we use.** Finding 164's guarantee has one common noise variance and no correlations. What survives when each cohort's noise
    variance and a common correlation are fitted on the same data, as in `corrBS/3` with either `τ̂²`? What breaks it, and what is the least change that
    restores a guarantee?
+   *Answer (Finding 170):* per cohort, in the fit's own noise units, everything survives; for the total in volumes the factor 4 breaks with own noise variances (6.8 at 10 cohorts), and with a correlation for rare large claims. One factor on all adjustments restores it for any fit.
+   *Left:* the blend with correlations in Lean (by hand); what the factor costs, protocol S234 (`studies/runs/budget-guard.js`, not run).
 3. **One cohort instead of the total.** Findings 164 and 165 say nothing about a single cohort. How badly can one cohort be treated,
    against its own experience and against the average? Is there a limit an actuary can set or read off the data that protects each cohort, and what
    does it cost the total?
+   *Answer (Finding 171):* up to `√(J − 1) − 1` of its standard errors. A limit of `c` standard errors caps its error at `(1 + c)²` times own experience's, any fit and claims law. The standard error is read off the data, `c` is chosen. *Left:* the cost with an estimated standard error for a class of claims laws (computed only).
 4. **Stretch.** Finding 165's `2J + 1` for skewed claims with unequal volumes and independent cohorts; and a stated portfolio error that
    stays safe when `σ²` is estimated.
 

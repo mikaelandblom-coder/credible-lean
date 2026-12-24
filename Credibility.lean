@@ -165,6 +165,7 @@ import Credibility.Selection.ScorePrice
 import Credibility.Selection.OneValley
 import Credibility.Selection.KFloor
 import Credibility.Selection.LawFree
+import Credibility.Selection.OneCohort
 import Credibility.Fitting.LineResiduals
 import Credibility.Moments.LineResidualsMoments
 import Credibility.Distribution.VarianceFunction

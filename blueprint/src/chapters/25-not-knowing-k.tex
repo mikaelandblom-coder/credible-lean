@@ -238,3 +238,65 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
   A border read off the volumes. It is about the mean error; the score from one data set can have two valleys below four too, so search the whole curve. It shows no gain.
 % novelty: N48 2026-12-24
 \end{remark}
+
+\section{One cohort, and two limits that protect}
+
+\begin{theorem}[How far any fitted noise table moves a cohort]\label{thm:OneCohortMove}
+  \lean{Credibility.SpreadPrice.sq_adjustment_le}
+  \leanok
+  \uses{def:Core_blup}
+  $V \succ 0$ any working noise table, $T \succeq 0$, tariff of full rank, $\hat R$ the residual maker of $T + V$: $(y_j - \text{rate}_j)^2 \le V_{jj}\,y^\top\hat Ry$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SpreadGuarantee}
+  Cauchy--Schwarz in $V$.
+\end{proof}
+
+\begin{theorem}[One cohort can be moved all the way]\label{thm:OneCohortFar}
+  \lean{Credibility.SpreadPrice.residK_quad_le_inv,
+        Credibility.SpreadPrice.rateAt_le_of_isRoot}
+  \leanok
+  \uses{def:SmallCohort}
+  $J \ge 3$, one cohort of volume $1$ and level $\sqrt{J - 1} - 1$, the others of volume $M$ and level $0$, every noise within one standard error, $\sigma^2$ known. With the Fay--Herriot root the small cohort's rate is at most $\delta$ for $M$ large.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:SpreadFamily_residK}
+  The spread at $\tau^2 = 2/\sqrt M$ is already below $J - 1$, so the root is smaller.
+\end{proof}
+
+\begin{theorem}[A limit in standard errors protects each cohort]\label{thm:Clamp}
+  \lean{Credibility.SpreadPrice.clamp,
+        Credibility.SpreadPrice.abs_clamp_sub_le,
+        Credibility.SpreadPrice.clamp_sq_le,
+        Credibility.SpreadPrice.integral_sq_le_add,
+        Credibility.SpreadPrice.integral_clamp_le}
+  \leanok
+  Move any rate at most $a$ from own experience: its squared error rises by at most $(|y - \mu| - a)_+^2$. With $a = c\sqrt{s/w}$, $s \ge 0$, $\mathbb Es \le A$, $w\,\mathbb E\varepsilon^2 \le \sigma^2$: $w\,\mathbb E(\cdot)^2 \le (\sigma + c\sqrt A)^2$, any claims law and dependence.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SpreadGuarantee}
+  Three cases; the triangle inequality in $L^2$.
+\end{proof}
+
+\begin{theorem}[A budget for the total]\label{thm:PullBack}
+  \lean{Credibility.SpreadPrice.pullBack,
+        Credibility.SpreadPrice.pullBack_le,
+        Credibility.SpreadPrice.pullBack_loss_le,
+        Credibility.SpreadPrice.integral_pullBack_le}
+  \leanok
+  Multiply all adjustments by $\min(1, \sqrt{B/G})$, $G$ their weighted squares. Where own experience's loss is at most $B$, the loss does not rise. If own experience's mean loss and $\mathbb EB$ are at most $A$, the mean loss is at most $4A$, for any rates and any claims law.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SpreadGuarantee}
+  The loss is a quadratic in the factor, and Cauchy--Schwarz puts its minimum below $\sqrt{B/G}$.
+\end{proof}
+
+\begin{remark}[Findings 170 and 171]\label{rem:OneCohort}
+  \uses{thm:OneCohortMove, thm:OneCohortFar, thm:Clamp, thm:PullBack}
+  Read with own noise variances $1/w_j$ and equal volumes, \cref{thm:OneCohortFar} breaks the factor $4$ of Finding 164 for the total, from $11$ cohorts. The two limits restore it: the budget for the total, the limit in standard errors for each cohort. Caps on a loss; no gain is shown.
+% novelty: N49 2026-12-24
+\end{remark}
