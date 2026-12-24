@@ -203,6 +203,22 @@ skewed claims, `k` and the average fitted on the same data.
    (a joint measurability of the pull in `s` and the data); correlated years; skewed claims.
    *Tried and stopped:* the best constant of the floor (five kinds of portfolio pairs), a bound on the price below ratio four (heuristic only), the fitted average in the rates' own weights.
 
+### 2n. More general, round six (2026-12-24): when can the data show that credibility gains?
+What 2m left open, in order of use for pricing. Goals and questions only. Setting throughout: unequal volumes, short histories,
+skewed claims, `k` and the average fitted on the same data.
+
+1. **A gain the data can show** (main target). Findings 164, 167, 170 and 171 only cap losses; 165 (c) has a border for a gain, under normal noise only.
+   (a) Is there a number computed from the portfolio that tells an actuary credibility beats own experience, or the average, *there*? On average, or with a stated
+   error probability? (b) For which claims laws, and from how many cohorts and years, does it say yes in a portfolio with real differences? (c) If no such number can
+   exist for skewed claims: a proof, and the least extra assumption that saves it. (d) How large a gain can it show, compared with the true gain?
+2. **The score with each cohort's own noise variance.** Finding 167 needs one noise variance per unit of volume; with unequal ones and a pooled estimate the price can be
+   `J/4`. Does a repair exist that keeps a bound of order `√J`, with variances estimated from a few years, and at what price in the constant?
+3. **The years, not only the mean.** Finding 168: over all claims laws no rule on the cohorts' own means has a smaller guaranteed price than own experience. A rule using
+   two separate years did better for one cohort (0.80 against 1; 22 laws; computed). Is that true for every law? How much can be gained as a function of the number of
+   years, and does it add up over cohorts?
+4. **Stretch: years that share a common shock.** Which of Findings 167, 170 and 171 survive when all cohorts have correlated noise and the correlation is fitted on the
+   same data?
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
