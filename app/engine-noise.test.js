@@ -257,3 +257,23 @@ test('bsSE (Finding 108): Gaussian σ̂² has variance 2σ⁴/(J(T−1)) with eq
   assert.ok(ok.length > 0.97 * N, 'τ̂² rarely truncated here');
   assert.ok(Math.abs(sd(ok) / pred.tau2 - 1) < 0.12, `τ̂²: MC ${sd(ok)} vs ${pred.tau2}`);
 });
+
+test('opts.pull (Finding 155, not a default): σ̃ⱼ² stays within the factor Hⱼ = 1 + √(Aⱼ + Cⱼκ̄/σ̂⁴) of the own σ̂ⱼ²; unchanged where the default already does; no bound at σ̂ⱼ² = 0', () => {
+  const opt = { vcW: 'kappa', tau: 'minque' };
+  for (const params of [{ T: 5, noiseSpread: 2 }, { T: 3, noiseSpread: 1, rho: 0.6 }, { T: 10, noiseSpread: 0 }, { T: 5, minT: 3, noiseSpread: 2 }]) {
+    const world = E.makeWorld(params), r = E.rng(11);
+    let bound = 0;
+    for (let i = 0; i < 40; i++) {
+      const { data } = E.draw(world, r), a = E.vcEstimate(data, opt), b = E.vcEstimate(data, { ...opt, pull: true });
+      a.own.forEach((x, j) => {
+        const { A, C } = E.vcKappaCoef(data.w[j]), H = 1 + Math.sqrt(A + C * a.kappa / a.pooled ** 2);
+        assert.ok(b.s2[j] <= H * x * (1 + 1e-12) && x <= H * b.s2[j] * (1 + 1e-12));
+        if (a.s2[j] <= H * x && x <= H * a.s2[j]) assert.equal(a.s2[j], b.s2[j]); else bound++;
+      });
+      assert.ok(E.fitVC(data, { ...opt, pull: true }).rates.every(Number.isFinite));
+    }
+    if (params.noiseSpread === 2) assert.ok(bound > 0);
+  }
+  const X = [[1, 1, 1, 1], [0.5, 1.2, 0.9, 1.6], [1.3, 0.7, 1.1, 0.8]], w = X.map((x) => x.map(() => 10));   // region 1: σ̂² = 0
+  assert.equal(E.vcEstimate({ X, w }, { ...opt, pull: true }).s2[0], E.vcEstimate({ X, w }, opt).s2[0]);
+});

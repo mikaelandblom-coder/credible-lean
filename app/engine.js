@@ -1799,7 +1799,15 @@
     const between = Math.max(0, betweenRaw);
     // opts.pooled: one noise variance for all regions (ζⱼ = 0), the Finding 35 remedy.
     const zeta = W.map((Wj, j) => (nj[j] > 1 && between > 0 && !(opts && opts.pooled) ? between / (between + Wj) : 0));
-    const s2raw = own.map((x, j) => (nj[j] > 1 ? zeta[j] * x + (1 - zeta[j]) * pooled : pooled));
+    const s2mix = own.map((x, j) => (nj[j] > 1 ? zeta[j] * x + (1 - zeta[j]) * pooled : pooled));
+    // opts.pull (Finding 155; not a default, protocol studies/runs/pull-cap.js): σ̃ⱼ² may differ from the region's own σ̂ⱼ² by at most
+    // the factor Hⱼ = 1 + the relative standard error of σ̂ⱼ² as the fit states it at the pooled variance, √(Aⱼ + Cⱼκ̄/σ̂⁴) (√(2/(T − 1))
+    // without a volume term). No bound for a region without claims variation (σ̂ⱼ² = 0): its own estimate is no benchmark.
+    const s2raw = !(opts && opts.pull) || ownW ? s2mix : s2mix.map((x, j) => {
+      if (!(nj[j] > 1) || !(own[j] > 0) || !(pooled > 0)) return x;
+      const { A, C } = vcKappaCoef(data.w[j]), H = 1 + Math.sqrt(A + C * kappa / (pooled * pooled));
+      return Math.min(Math.max(x, own[j] / H), own[j] * H);
+    });
     // opts.sigLevel (G1c, Finding 48, S81: not a default): rescale the σ̃ⱼ² to the σ̂ⱼ²'s average (VcW.sum_shrink_le_iff: it is low).
     const lev = opts && opts.sigLevel ? pooled / (sum(s2raw) / J) : 1;
     const s2 = s2raw.map((x) => x * lev);
