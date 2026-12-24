@@ -836,5 +836,74 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 
 \begin{remark}[Finding 177]\label{rem:ShockPrice}
   \uses{thm:ShockPrice, thm:TariffShock}
-  Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets the conditions. For shocks that multiply the levels, and for equal correlation with unequal volumes, the bound fails (by hand and computed).
+  Caps a loss, never a gain. The usual spread between a cohort's years contains the shock; with the year effect removed only a pooled estimate meets the conditions. For equal correlation with unequal volumes the bound fails, and for shocks that multiply the levels it needs balanced rates and one more term (Theorem~\ref{thm:BalancedPrice}).
+\end{remark}
+
+\section{A shock that multiplies the claims}
+
+\begin{definition}[Balanced rates]\label{def:Balanced}
+  \lean{Credibility.KPrice.balanced}
+  \leanok
+  One constant added to all rates $r_j$, so that $\sum w_jr_j = \sum w_jy_j$.
+\end{definition}
+
+\begin{lemma}[Balanced rates against own experience]\label{lem:Balanced}
+  \lean{Credibility.KPrice.sum_balanced,
+        Credibility.KPrice.balanced_loss_eq,
+        Credibility.KPrice.balanced_loss_le,
+        Credibility.KPrice.adjust_le}
+  \leanok
+  \uses{def:Balanced, def:OwnScore}
+  Own means $(1 + z)\mu_j + \varepsilon_j$. In every data set the balanced loss is own experience's plus what the rates differ by against the shocked levels, one cohort's noise at most, and $2z$ times the product of the adjustments with $\mu_j - \bar\mu$; the average level does not enter. A $k$ that scores no worse than own experience adjusts by at most $2\sum s_j$ in squares.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:KShrink}
+  Expand the squares; the constant takes out the volume-weighted mean.
+\end{proof}
+
+\begin{theorem}[The price of choosing $k$ under a multiplying shock]\label{thm:BalancedPrice}
+  \lean{Credibility.KPrice.balanced_price_le,
+        Credibility.KPrice.mean_abs_shock_le}
+  \leanok
+  \uses{def:Balanced, def:OwnScore, thm:AnyLaw}
+  Given a shock $z$, the $k$ that scores no worse than own experience, then balanced, has mean loss at most own experience's plus the price of Theorem~\ref{thm:AnyLaw} with $7v_{\max}$ in place of $6v_{\max}$ and $2\sqrt2\,|z|\sqrt{AV}$, $A = \sum w_j(\mu_j - \bar\mu)^2$. Averaged over the shock, $|z|$ becomes its root mean square.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Balanced, thm:AnyLaw}
+  Theorem~\ref{thm:AnyLaw} at the shocked levels, then Cauchy--Schwarz for the last term.
+\end{proof}
+
+\begin{theorem}[The mean gain at fixed credibilities]\label{thm:BalancedGain}
+  \lean{Credibility.KPrice.spreadLoss,
+        Credibility.KPrice.spreadLoss_scale,
+        Credibility.KPrice.balanced_gain_ge,
+        Credibility.KPrice.balanced_gain_mean_ge}
+  \leanok
+  \uses{def:Balanced, def:Gain}
+  $0 \le c_j \le 1$ fixed, shock of mean zero: the balanced rates' mean gain over own experience, over claims and shock, is at least $vS - B(1 - \varphi^2)$, $B = \sum w_jc_j^2(\mu_j - \bar\mu)^2$: at least the gain without a shock.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Gain, lem:Balanced}
+  $c \ge c^2$, and the total's own term only helps.
+\end{proof}
+
+\begin{theorem}[A test that survives the shock]\label{thm:BalancedShown}
+  \lean{Credibility.KPrice.balanced_gain_shown}
+  \leanok
+  \uses{def:Gain, thm:BalancedGain}
+  Given any shock $z \ge -g$, Theorem~\ref{thm:GainShown} holds with its middle term divided by $(1 - g)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:GainShown, thm:BalancedGain}
+  The shocked differences are at least $1 - g$ times the true ones.
+\end{proof}
+
+\begin{remark}[Finding 181]\label{rem:ShockTimes}
+  \uses{thm:BalancedPrice, thm:BalancedGain, thm:BalancedShown}
+  The price is a cap on a loss, below own experience's noise only if $\varphi\sqrt{A/V} < 0.35$; the last term is needed in order (computed), so order $\sqrt J$ does not come back. The noise estimates must be free of the shock: the usual spread between years is, if one shock hits the whole history, not if every year has its own.
+% novelty: N56 2026-12-24
 \end{remark}

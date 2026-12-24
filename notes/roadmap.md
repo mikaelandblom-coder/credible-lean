@@ -239,6 +239,9 @@ skewed claims, the average fitted on the same data.
 2. **Year effects that multiply.** Finding 177 covers a shock added to every cohort's mean. Inflation or weather probably multiplies claims instead, and there a computed
    example loses the `√J` order. For which volumes, levels and shock sizes does choosing `k` stay safe? Is there a check on the data, or a change of the rule, that restores
    a bound? What happens to 173 under such a shock?
+   *Answer (Finding 181):* add one constant to all rates so that the total stays own experience's. Then choosing `k` costs at most `2√2·φ·√(AV)` more than without a shock against own experience, given any shock: safe where `φ√(A/V)` is well below 0.35, for all volumes and levels. Order `√J` does not come back (counterexample). 173's test is wrong under such a shock (up to 50 % computed) and right again with its middle term over `(1 − g)²` for a drop of at most `g`; it then says yes later or never (`g` above 18 % at credibility one half).
+   *Left:* a new multiplying shock every year with estimates from the same years (computed only: residuals or a year index are nearly harmless, the plain spread between years is not); the constant `2√2`; shocks of different size for different cohorts.
+   *Tried and stopped:* `φ²A` against `v√J` as the border (false).
 3. **Own noise estimates under a year effect.** By 177 neither usual own estimate meets the conditions of 175 when each year has its own shock. Is there an estimate that
    does, or a version of 175 that allows the dependence between cohorts? At what price in the constant, and what do unequal year volumes do?
 4. **Stretch, only if 1 to 3 are done or stopped.** Finding 176 with the variance of the cohort's mean unknown. By hand no rule beats own experience at two years, and from

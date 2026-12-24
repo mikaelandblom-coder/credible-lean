@@ -384,6 +384,7 @@ One chat per step; none needs Lean except step 5.
 Finished items are in `studies/PLAN-done.md`.
 
 - [ ] (2026-12-24, Finding 175; package) The score with own noise estimates against the pooled one and the default: protocol S235 (`studies/runs/own-score.js`, committed, **not run**; the owner decides). No default changed.
+- [ ] (2026-12-24, Finding 181; package) A switch that adds one constant to all rates so that the total is own experience's. No default changed; nothing built; the owner decides. The default's own handling of a common shock (a shift) should be compared with it first.
 - [ ] (2026-12-24, Finding 179; package) The report line of Finding 173 for the `k` actually fitted (`notes/gain_chosen.py`). Silent below about 1000 cohorts, so of use only for large portfolios. Nothing built; the owner decides.
 - [ ] (2026-12-24, Finding 173; package) A report line "gain the data show at this `k`" (`notes/gain_shown.py`), with its two conditions. Nothing built; the owner decides.
 - [ ] (2026-12-24, Findings 170, 171; package) Two limits with a guarantee for any fit: a budget for the total, two standard errors per cohort. Trial: protocol S234 (`studies/runs/budget-guard.js`, committed, **not run**; the owner decides whether and when). No default changed.
