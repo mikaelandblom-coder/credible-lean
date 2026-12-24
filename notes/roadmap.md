@@ -124,7 +124,7 @@ changed. A ranking in simulated worlds can always do that; a statement for every
    (d) An effect loaded by the level makes the best weights ignore differences between levels. *Left:* (i) corrBS with its shrunken variances (numerically the weights level off and `τ̂²` goes to 0; no proof);
    (ii) different year profiles: the size of the damage, and whether a mean per year (Finding 124) is worth its price there; (iii) Bühlmann–Straub with the year-centred `σ̂²` on S144's crop data (a study, *Default*).
 2. **Shrinking the noise variances (S50, S57, S58, S72, S228, S229): half done, Finding 150** (`Price/NoiseShrink.lean`). No fixed weight below one on the own variance is safe in every portfolio; a pool that is exactly right never
-   hurts. With Finding 51: the volume-based weight is such a weight. *Open:* how much spread of the variances makes shrinking wrong, as a condition a fit can check. *Unverified idea:* an unbiased estimate of the price difference, then Finding 153.
+   hurts. With Finding 51: the volume-based weight is such a weight. How much spread makes shrinking wrong, and what is safe: Finding 155 (2j item 1).
 3. **BLUP or blend (S72, S50): a sufficient condition, Finding 152** (`Price/WorkingBound.lean`): the BLUP on a wrong table beats any rule whose error exceeds the best by `(a + A)²/(4aA)`. No sign otherwise (Finding 45). Averaging the two: Finding 147.
 4. **Balance: always, never or by rule (S76, S84): done, Finding 153** (`Selection/ChooseByScore.lean`): at most half a standard deviation of the estimate when it comes from other data; on the same data only the difference of the scoring errors.
 5. **Groups or none on held-out years (S77): done, Finding 153**, refitted rules included, by the difference of the scoring errors. *Open:* a bound on that difference for refitted rules in terms of the data.
@@ -138,14 +138,14 @@ Next, by the map's section 4: the open half of 2; the tariff loop for crossed ta
 ### 2j. More general: from rankings to formulas (2026-12-24)
 The hunt of 2i settled single rankings. These targets would settle whole families. Nothing here is proved unless a Finding is cited; "unverified idea" is a suggestion.
 
-1. **When does shrinking a noise variance pay?** Decides whether the package's default can be defended or must change. *Known:* a pool that is exactly right never hurts, no fixed weight is safe
-   (Finding 150); the default won in S92's claim worlds and lost in S229. *Open:* a border in the spread of the variances, the number of years and the volumes; one the data can check; or a proof that no rule from the data
-   has a bounded regret. *Output:* a theorem or counterexample and, if it suggests a rule, a written protocol for a study. The default is not changed by the theory alone.
-2. **One formula that ranks any two fits.** Findings 108–111 and 148 have the first-order price of a fit for `K` linear in its parameters. *Open:* the price for the package's own fits (one correlation, shrunken variances,
-   MINQUE) as an explicit function of volumes, years and moments, so that "A beats B" becomes an inequality in the world's parameters, with S50, S72, S92, S228, S229 as checks. How many cohorts it needs to be trusted is part of the question.
-3. **Is there a fit with a guarantee?** For given `J`, `T` and any portfolio: a fitted rate never worse than the average, own experience or Bühlmann–Straub by more than a stated amount, or a proof that none exists.
-   *Known:* a fitted factor is safe iff its error is at most the right factor (Finding 135); choosing by independent data costs at most half a standard deviation (153); on the same data nothing.
-4. **Stated errors for the fits people use.** Finding 144 excludes a `τ̂²` cut at zero and a refitted average. *Open:* how far wrong the stated error can be there, and a correction that is never too small on average.
+1. **When does shrinking a noise variance pay? Done, Finding 155** (`Price/SafeShrink.lean`): safe against the own estimate iff the factor of the change is bounded; a border for a given pool and weight. The default's variance step has no such bound.
+   *Left:* the border with a pool and weight fitted from the same data; a rule that is safe and still protects cohorts without claims (a bounded pull gives that up); the study S231 (protocol committed, not run; the owner decides).
+2. **One formula that ranks any two fits: only a bound, Finding 156** (`Price/WeightError.lean`). The weight error of any fit is between `a²` and `A²` times a quadratic form in its mismatch, but that form alone ranks nothing (it depends on the table's scale) and the
+   bounds seldom decide when variances differ. *Left:* the explicit price of the package's own fits. *Unverified idea:* take the scale out first, by the factor on `(K̂, ℓ̂)` that makes the form smallest.
+3. **Is there a fit with a guarantee? Done, Finding 157** (`Selection/SafetyMultiplier.lean`): yes as an amount for the portfolio's total error, no as a factor of the reference. *Left:* a bound on the mean without the squared level difference (keep `max(S, N)`; the reviewer's
+   numbers suggest it), the average of the same data as reference on average, an estimated total noise; whether the factor is a good fit (no study yet).
+4. **Stated errors for the fits people use: half done, Finding 158** (`Price/StatedErrorCorrected.lean`): bounds for a cut `τ̂²` and, separately, a refitted average; a correction that needs moments from another portfolio. *Left:* both at once, a fitted `ρ̂`,
+   shrunken variances, and a correction from the portfolio's own other years (levels shared: likely true for the portfolio's average given the levels, not proved).
 5. **The tariff loop beyond one factor.** Crossed tariffs with `p > 1` (existence, uniqueness, size of the gap) and convergence from any start (Findings 139, 151).
 6. **Crossed totals against the tariff** (S213): believed true from a search.
 

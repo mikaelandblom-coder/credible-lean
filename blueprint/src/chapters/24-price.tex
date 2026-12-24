@@ -258,6 +258,7 @@ the chapters on moments and cumulants.
         Credibility.NoiseMisstated.price_le,
         Credibility.NoiseMisstated.price_le_sq,
         Credibility.NoiseMisstated.price_mul_lt_price_mul_iff,
+        Credibility.NoiseMisstated.price_le_of_between,
         Credibility.NoiseMisstated.price_shrink_le_of_equal,
         Credibility.NoiseMisstated.exists_integral_price_lt_shrink}
   \leanok
@@ -271,6 +272,59 @@ the chapters on moments and cumulants.
   $\tau^2 = 1$, $v$ small, and a pool so noisy that the shrunken variance exceeds $3$.
 \end{proof}
 
+\begin{theorem}[Which shrinking of a noise variance is safe: a bounded pull]\label{thm:SafeShrink}
+  \lean{Credibility.NoiseMisstated.zOf_mem,
+        Credibility.NoiseMisstated.abs_zOf_sub_le_of_pull,
+        Credibility.NoiseMisstated.abs_zOf_sub_true_le_of_pull,
+        Credibility.NoiseMisstated.sqrt_price_le_of_pull,
+        Credibility.NoiseMisstated.integrable_price,
+        Credibility.NoiseMisstated.le_integral_price_own,
+        Credibility.NoiseMisstated.integral_price_le_of_pull,
+        Credibility.NoiseMisstated.fourPoint,
+        Credibility.NoiseMisstated.unif4,
+        Credibility.NoiseMisstated.integral_unif4,
+        Credibility.NoiseMisstated.pull_le_of_price_le,
+        Credibility.NoiseMisstated.bounded_pull_iff,
+        Credibility.NoiseMisstated.not_bounded_pull_mix}
+  \leanok
+  \uses{thm:NoiseShrink}
+  Setting of Theorem~\ref{thm:NoiseShrink}. A rule plugs in $\Phi(s, i)$ where the own estimate is $s$ and everything else it sees is $i$. Fix $0 < \sigma \le 1/4$. There is one constant $C$ with
+  $E\,\mathrm{price}(\Phi(s, i)) \le C\, E\,\mathrm{price}(s)$ for all $\tau^2$, $v$, $i$ and all laws of $s > 0$ with $E((v - s)_+)^2 \ge \sigma^2v^2$ \textbf{if and only if} there is an $H$ with
+  $s/H \le \Phi(s, i) \le Hs$ for all $s$, $i$. Then $C = (H + (H - 1)/\sigma)^2$ will do; conversely $H = 1 + 2\sqrt C$. Level variance and collective mean are known; $i$ is held fixed, not averaged over.
+  A weight on the own estimate that stays below a cap $W < 1$ while the pool can be arbitrarily far away has no such $H$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:NoiseShrink}
+  A pull by at most $H$ moves $z$ by at most $(H - 1)z(1 - z)$, and $z(1 - z)$ has slope at most one. Conversely take the own estimate $v/2, v, v, 3v/2$ with equal chances and the level variance $\tau^2 = \Phi(v)$.
+\end{proof}
+
+\begin{theorem}[When shrinking pays, for a quadratic loss]\label{thm:ShrinkBorder}
+  \lean{Credibility.NoiseMisstated.integral_sq_shrink,
+        Credibility.NoiseMisstated.integral_sq_shrink_lt_iff,
+        Credibility.NoiseMisstated.shrink_lt_iff_data,
+        Credibility.NoiseMisstated.volumeWeight_lt_own_iff}
+  \leanok
+  \uses{thm:NoiseShrink}
+  Estimates $Z_j$ of $\theta_j$, cohort weights $q_j$, a pool $p$ (a number), weight $\omega < 1$ on the own estimate, loss $\sum_j q_jE(\cdot - \theta_j)^2$. Shrinking beats the own estimates iff
+  $(1 - \omega)\sum q_j(p - \theta_j)^2 + 2\omega\sum q_j(p - \theta_j)(EZ_j - \theta_j) < (1 + \omega)\sum q_jE(Z_j - \theta_j)^2$. For unbiased variances with relative variance $\kappa$ this is
+  $(1 - \omega)E\sum q_j(s_j - p)^2 < \frac{2\kappa}{1 + \kappa}E\sum q_js_j^2$. The weight $\beta^2/(\beta^2 + A(c^2 + \beta^2))$ beats the own estimates iff $D < (A + 2\beta^2/(\beta^2 + c^2))S$, with
+  $D$ the weighted squared distance to the pool and $S = \sum q_jv_j^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the squares; divide by $1 - \omega$.
+\end{proof}
+
+\begin{remark}[Finding 155]\label{rem:SafeShrink}
+  \uses{thm:SafeShrink, thm:ShrinkBorder}
+  What makes shrinking a variance safe is a bound on the factor by which the own estimate may be changed, not a weight. Known ideas in other settings: limited translation (Efron and Morris 1971).
+  The quadratic border is exact for a factor $z$ shrunk itself, for a variance only to first order: at short histories it is too hard on shrinking, since overstating a variance is cheap. It takes the pool and the weight as given numbers.
+  The constant is a guarantee and not sharp. A bounded pull gives up the protection of a cohort whose own estimate is near zero (years without claims).
+  For the package's default only its variance step is covered, not the whole fit.
+% novelty: N34 2026-12-24
+\end{remark}
+
 \begin{remark}[Findings 148, 149 and 150]\label{rem:Superfluous}
   \uses{thm:Superfluous, thm:DampTarget, thm:NoiseShrink}
   ``Few parameters beat many'' holds for the best fits, to first order, when the few suffice; an ordinary fit of the small model can lose (one third of random unbalanced
@@ -279,6 +333,41 @@ the chapters on moments and cumulants.
 \end{remark}
 
 \section{A wrong table: how much is lost}
+
+\begin{theorem}[The weight error of a fit, bounded by its mismatch at the best rule]\label{thm:Mismatch}
+  \lean{Credibility.Core.mismatch,
+        Credibility.Core.quad_add_smul,
+        Credibility.Core.ofClass_excess_le,
+        Credibility.Core.ofClass_le_excess,
+        Credibility.Core.blup_sub_blup_eq_residK,
+        Credibility.Core.mismatch_steps,
+        Credibility.Core.excess_le_sq_mul_mismatch,
+        Credibility.Core.sq_mul_mismatch_le_excess,
+        Credibility.Core.excess_lt_excess_of_mismatch,
+        Credibility.Core.mismatch_linear,
+        Credibility.Core.integral_mismatch,
+        Credibility.Core.mismatch_level_noise}
+  \leanok
+  \uses{def:Blup}
+  $d$ the best weights on the true table $(K, \ell)$, $\hat d$ those of a fitted table $(\hat K, \hat\ell)$, $e = (\hat K - K)d - (\hat\ell - \ell)$, $R$ the residual maker of $K$ and $\hat R$ that of $\hat K$. Then $\hat d - d = -\hat Re$. If the
+  true variance of every contrast lies between $a$ and $A$ times its working variance,
+  \[ a^2\,e^\top Re \;\le\; (\hat d - d)^\top K(\hat d - d) \;\le\; A^2\,e^\top Re . \]
+  So fit 1 is better than fit 2 if $A_1^2e_1^\top Re_1 < a_2^2e_2^\top Re_2$. For $e = \sum_l(\hat\theta_l - \theta_l)u_l$ the mean of $e^\top Re$ is $\sum_{l,m}u_l^\top Ru_m(\mathrm{Cov}(\hat\theta_l, \hat\theta_m) + b_lb_m)$, $b$ the bias.
+  The same bounds hold in any linear class of rules.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Blup_optimal}
+  Subtract the normal equations. With $h = \hat d - d$ and $g = Re$: $h^\top\hat Kh = -h^\top Kg$, and $(h + Ag)^\top K(h + Ag) \ge 0$ gives the upper bound, $(h + ag)^\top\hat K(h + ag) \ge 0$ the lower one.
+\end{proof}
+
+\begin{remark}[Finding 156]\label{rem:Mismatch}
+  \uses{thm:Mismatch}
+  No expansion and no condition on how the table was fitted: shrunken, truncated or wrong models are covered. The comparison is sufficient, seldom decisive when variances differ much,
+  and $e^\top Re$ alone ranks nothing: the table $c(\hat K, \hat\ell)$ gives the same rates and $c^2$ times the number. It is about the distance to the best weights; for a fit from the same data the cross term is
+  missing. For totals with one mean, Finding 102 has the exact weight error and the upper bound.
+% novelty: N35 2026-12-24
+\end{remark}
 
 \begin{theorem}[The BLUP on a wrong table, any design]\label{thm:Working_any}
   \lean{Credibility.Core.joint_quad,
@@ -412,4 +501,35 @@ the chapters on moments and cumulants.
   \uses{thm:NoiseMono}
   By hand: $g$ strictly falls in the memory $\lambda$ of weights proportional to volume times $\lambda^{\text{age}}$ that sum to one, so the noisier of two otherwise equal cohorts wants the longer memory. It fails for plain
   $\lambda^{\text{age}}$ when volumes differ by year (counterexample in \texttt{FINDINGS.md}).
+\end{remark}
+
+\section{The stated error with a cut level variance and a refitted average}
+
+\begin{theorem}[The stated error with a cut level variance or, separately, a refitted average]\label{thm:StatedCorrected}
+  \lean{Credibility.Core.predMse_level,
+        Credibility.Core.integral_negPart_le,
+        Credibility.Core.max_zero_eq,
+        Credibility.Core.integral_working_truncated,
+        Credibility.Core.integral_stated_truncated_le,
+        Credibility.Core.integral_crossfitted_ge,
+        Credibility.Core.blendOn,
+        Credibility.Core.predMse_blendOn,
+        Credibility.Core.integral_stated_refitted_le}
+  \leanok
+  \uses{def:Blup, thm:Stated_le}
+  Working moments $\hat V + \hat\tau^2_+L$ etc.\ with $\hat V$, $\hat\tau^2$ unbiased; $\lambda(d) = d^\top Ld - 2d^\top l + c$.
+  (a) The mean stated error of a rule at least as good as the fixed $d$ on the working moments is at most $d$'s true error plus $E\hat\tau^2_-\,\lambda(d)$, and $E\hat\tau^2_- \le (\sqrt{\mathrm{Var}\,\hat\tau^2 + \tau^4} - \tau^2)/2$.
+  (b) A blend with refitted GLS average $\hat b$, $0 \le z \le 1$: the excess is at most $2(1 - z)(\tau^2b_j - E\hat\tau^2\hat b_j)$.
+  (c) If the weights $\hat d$ are independent of the moments, unbiased apart from the cut, with which their error is stated, the mean stated error is at least the mean true error, provided $\lambda \ge 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Stated_le}
+  The working error is linear in the level variance with slope $\lambda(d)$. For (b), $\hat K\hat b$ is constant, so the working error of the blend is $z^2\hat K_{jj} + (1 - z^2)\hat m - 2z\hat\tau^2 - 2(1 - z)\hat\tau^2\hat b_j + \hat\tau^2$.
+\end{proof}
+
+\begin{remark}[Finding 158]\label{rem:StatedCorrected}
+  \uses{thm:StatedCorrected}
+  This bounds the two exceptions of Finding 144. The correction in (c) needs moments independent of the weights: another portfolio. Other years of the same cohorts do not do, since the levels are shared. The cut and the refitted average are treated separately.
+% novelty: N37 2026-12-24
 \end{remark}

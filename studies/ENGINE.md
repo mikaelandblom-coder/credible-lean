@@ -109,7 +109,10 @@ Few held-out years make the SE itself uncertain: say how many there were.
   too small on average for the best linear predictor on unbiased moments with `K̂ ≻ 0` (Finding 144). With a `τ̂²` cut at zero they can also be too large. In a study with a known truth, score against the truth, never a stated error.
 - *The default `corrBS/3`* shrinks each cohort's noise variance by a weight from the volumes. It was chosen by simulation (S92) and is not proved best: with variances up to 256 times apart it
   lost to the own-data weight in 8 of 8 worlds (S229), and no fixed weight is safe in every portfolio (Finding 150). Compare with `thesis/1` when the variances may differ that much. Today's weight is `β̂²/(β̂² + Wⱼ)`: the fitted spread `β̂²` enters,
-  but `Wⱼ` knows the cohort's volumes and years, not its own scale. What weight would be safe is open.
+  but `Wⱼ` knows the cohort's volumes and years, not its own scale.
+  What is safe is not a weight but a bound on the factor by which `σ̂ⱼ²` may be changed (Finding 155; one cohort, known mean and `τ²`).
+- *A bounded pull, experimental:* `L.E.fitVC(data, { vcW: 'kappa', tau: 'minque', pull: true })` keeps `σ̃ⱼ²` within `1 + √(relative variance of σ̂ⱼ²)` times `σ̂ⱼ²`, up or down; no bound where `σ̂ⱼ² = 0`
+  (that keeps Finding 51's protection, so the theorem does not cover those cohorts). It is no default and no named fit. Whether it helps the rates is not known: protocol S231 (`runs/pull-cap.js`), not run.
 
 ### Every stated error, and how often the price is in it
 
@@ -139,7 +142,8 @@ How far this goes:
   the true error for `corrBS` as it was then).
 - Finding 144's proof of the sign needs unbiased moments, `K̂ ≻ 0` and a fixed class of rules. The app's `ρ̂`,
   `σ̃ⱼ²` and `τ̂²` are clipped, shrunk or truncated, and a blend re-estimates its average `b` on `K̂`: for these
-  fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large.
+  fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large; for a cut `τ̂²` or a refitted average alone Finding 158 bounds by how much.
+  Do not state an error with moments from *other years of the same cohorts* and call it safe: the levels are shared (counterexample in Finding 158).
 - The two halves of the jackknife's addition are not equal in the saved run: over the 27 worlds of
   `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on
   its rounded columns; the fits of that time). Both are estimates, so this does not measure the true second term. The jackknife was right within about ±15 % (S19), its `g₃` up to

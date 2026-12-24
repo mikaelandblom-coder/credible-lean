@@ -74,28 +74,29 @@ theorem price_mul_lt_price_mul_iff {τ2 v a b : ℝ} (hτ : 0 < τ2) (hv : 0 < v
     neg_sq, pow_lt_pow_iff_left₀ (div_nonneg (by linarith) hA.le) (div_nonneg (by linarith) hB.le)
       two_ne_zero, div_lt_div_iff₀ hA hB]
 
+/-- **If the pool is right, every move towards it helps**, in every data set. -/
+theorem price_le_of_between {τ2 v s s' : ℝ} (hτ : 0 < τ2) (hv : 0 ≤ v) (hs : 0 ≤ s) (h : s' ∈ Set.uIcc s v) :
+    price τ2 v s' ≤ price τ2 v s := by
+  have anti : ∀ {x y : ℝ}, 0 ≤ x → x ≤ y → zOf τ2 y ≤ zOf τ2 x := fun hx hxy =>
+    div_le_div_of_nonneg_left hτ.le (by linarith) (by linarith)
+  refine mul_le_mul_of_nonneg_left (sq_le_sq.2 ?_) (by linarith)
+  rcases le_total s v with hsv | hsv
+  · rw [Set.uIcc_of_le hsv] at h
+    have h1 := anti hs h.1
+    have h2 := anti (hs.trans h.1) h.2
+    rw [abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]; linarith
+  · rw [Set.uIcc_of_ge hsv] at h
+    have h1 := anti hv h.1
+    have h2 := anti (hv.trans h.1) h.2
+    rw [abs_of_nonpos (by linarith), abs_of_nonpos (by linarith)]; linarith
+
 /-- **Shrinking to a pool that is exactly right never hurts**, in any data set, at any strength
 `W ∈ [0, 1]`. -/
 theorem price_shrink_le_of_equal {τ2 v s W : ℝ} (hτ : 0 < τ2) (hv : 0 ≤ v) (hs : 0 ≤ s)
     (h0 : 0 ≤ W) (h1 : W ≤ 1) : price τ2 v (W * s + (1 - W) * v) ≤ price τ2 v s := by
-  have a0 : 0 < τ2 + v := by positivity
-  have b0 : 0 < τ2 + s := by positivity
-  have c0 : 0 < τ2 + (W * s + (1 - W) * v) := by
-    have : 0 ≤ (1 - W) * v := mul_nonneg (by linarith) hv
-    positivity
-  unfold price
-  refine mul_le_mul_of_nonneg_left ?_ a0.le
-  rw [zOf_sub_zOf c0.ne' a0.ne', zOf_sub_zOf b0.ne' a0.ne', div_pow, div_pow,
-    div_le_div_iff₀ (by positivity) (by positivity)]
-  -- `W(τ² + s) ≤ τ² + Ws + (1 − W)v`
-  have hle : (W * (τ2 + s)) ^ 2 ≤ (τ2 + (W * s + (1 - W) * v)) ^ 2 :=
-    pow_le_pow_left₀ (by positivity) (by nlinarith [mul_nonneg (sub_nonneg.2 h1) a0.le]) 2
-  have hk : 0 ≤ (τ2 * (v - s) * (τ2 + v)) ^ 2 := sq_nonneg _
-  calc (τ2 * (v - (W * s + (1 - W) * v))) ^ 2 * ((τ2 + s) * (τ2 + v)) ^ 2
-      = (τ2 * (v - s) * (τ2 + v)) ^ 2 * (W * (τ2 + s)) ^ 2 := by ring
-    _ ≤ (τ2 * (v - s) * (τ2 + v)) ^ 2 * (τ2 + (W * s + (1 - W) * v)) ^ 2 :=
-        mul_le_mul_of_nonneg_left hle hk
-    _ = _ := by ring
+  refine price_le_of_between hτ hv hs ?_
+  rw [← segment_eq_uIcc]
+  exact ⟨W, 1 - W, h0, by linarith, by ring, rfl⟩
 
 /-- **The cost of a noise variance `s` is at most quadratic in its error**: `(s − v)²/(τ² + v)`. -/
 theorem price_le_sq {τ2 v s : ℝ} (hτ : 0 < τ2) (hv : 0 ≤ v) (hs : 0 ≤ s) :

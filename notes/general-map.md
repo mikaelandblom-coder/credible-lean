@@ -20,6 +20,10 @@ size that stays numerical), 34 about one data set or a design.
 | The stated error is too small on average | 144 | S18 | S20, S22, S25 | common; moments not truncated |
 | A column pays iff `γ² > Var γ̂` | 146 | S62, S197 (trend) | S59, S196, S199 | common: any volumes, any correlation, known moments |
 | Share of the gain lost by a wrong `k` or covariance | 141 | S219 | S210, S220, S224 | common; `k̂` not from the same data |
+| A shrunken noise variance is safe iff the factor of the change is bounded (2026-12-24) | 155 | S229 (what is safe) | S80, S92, S227, S228 | common; known mean and `τ²`; against every law and pool, not on average over portfolios |
+| A factor for the portfolio with a stated largest loss (2026-12-24) | 157 | – | S47, S49, S76 | always per data set; useful with many cohorts |
+| The stated error with a cut `τ̂²` or a refitted average (2026-12-24) | 158 | – | S18, S22 | common, each alone |
+| Weight error between two multiples of the mismatch (2026-12-24) | 156 | – | S50, S72 | always, seldom decisive |
 | No fixed shrinkage of noise variances is safe | 150 | S229 (one direction) | S57, S92, S227, S228 | existence of a bad portfolio, not a typical one |
 | The offset loop underprices for `p > 1` (each entity in one class) | 151 | S214 (H3) | – | common: gamma or Tweedie tariff with company levels |
 | Fay–Herriot's `τ̂²` rises with estimated variances | 145 | S100 | – | variances from other data; can reverse for skewed claims |
@@ -44,7 +48,7 @@ S68 (`PreTest.lt_gapRisk_of_tie`), S152 (`Core.blup_add_rankTwo_one`), S158 (`Co
   normal data. Large.
 - **Estimated coefficients against a fixed rule** (S120, S138): for each realized set of coefficients the loss is the exact quadratic form of `Core.predMse_eq_blup_add`, so for coefficients from other data its mean decides; what is missing is
   a usable estimate of that mean, not the identity.
-- **How much spread of the variances makes shrinking them wrong** (S229): only "no fixed amount is safe" is proved.
+- **How much spread of the variances makes shrinking them wrong** (S229): settled for a given pool and weight (Finding 155); open with both fitted, and for the whole rate at short histories.
 - **Crossed totals against the tariff** (S213): believed true from a search; no proof.
 
 *Clear but narrow:* exact balanced normal price `(J − 1)/(J − 3)` (S54–S56, Finding 127, by hand); excess of a data-chosen cut under normal levels (S156, Finding 100); an estimated unstructured table
@@ -63,4 +67,5 @@ Each of 141 and 144–153 was read by an agent that had not written it (satisfia
 *descriptions* claimed too much and were corrected: 144 (truncation, refitted average), 145 (skewed claims), 147 (closeness is not enough), 148 (best fit, not any fit), 149 (a second world added), 150 (rewritten for random estimates), 152,
 153. A last reader compared all entries, log lines and this note with the Lean statements. It found that 154, as first written, claimed too much for S44 (plain weights with growing volumes behave the other way), and about
 fifteen missing conditions; all are corrected. Uniqueness in Finding 151 (f) was added after that and had its own reader.
+Findings 155–158 (2026-12-24) had two such readers: no Lean statement was false; corrected were "one number per fit" (156), "other years" as independent moments (158), "a few cohorts' noise" and "none for a single cohort" (157), and the reach of the claim about the default (155).
 The numerical checks were small and are not studies: they are evidence only where a Finding says "simulated by the reviewer", and their scripts are not saved in the repo.

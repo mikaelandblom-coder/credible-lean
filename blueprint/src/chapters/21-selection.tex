@@ -916,3 +916,41 @@ expectation, a floor that grows with the number of cohorts.
   5--14\% of the gaps. Choose by a held-out score (Theorem~\ref{thm:heldOutScore})
   instead.
 \end{remark}
+
+\section{A guarantee for the portfolio}
+
+\begin{theorem}[A weight chosen by an unbiased error estimate]\label{thm:SafetyMultiplier}
+  \lean{Credibility.SafetyMultiplier.loss,
+        Credibility.SafetyMultiplier.loss_sub_loss_eq,
+        Credibility.SafetyMultiplier.loss_le_add,
+        Credibility.SafetyMultiplier.factor,
+        Credibility.SafetyMultiplier.truncated_regret_le,
+        Credibility.SafetyMultiplier.integral_truncated_regret_le,
+        Credibility.SafetyMultiplier.abs_sum_mul_le_of_monotone,
+        Credibility.SafetyMultiplier.monotone_bsZk,
+        Credibility.SafetyMultiplier.loss_le_of_monotone,
+        Credibility.SafetyMultiplier.mse_eq_sq_level_of_exact_at_reference,
+        Credibility.SafetyMultiplier.mse_le_of_within}
+  \leanok
+  \uses{def:primCellsW}
+  Own means $X_j$, references $R_j$, levels $\mu_j$, weights $q_j \ge 0$, $u = X - R$, $\varepsilon = X - \mu$; loss $\sum q_j(\mathrm{rate}_j - \mu_j)^2$.
+  (a) Rates $R + \sum_k\omega_kh_k$, $\hat\omega$ from the normal equations with the unknown $\sum_jq_jh_{jk}\varepsilon_j$ replaced by $\hat c_k$: in every data set the loss exceeds that of any $\omega$ by at most $\xi^\top G^{-1}\xi$,
+  $\xi_k = \sum_jq_jh_{jk}\varepsilon_j - \hat c_k$.
+  (b) One factor $\hat\omega = (1 - \hat N/S)_+$, $S = \sum q_ju_j^2$: for every $\omega \in [0, 1]$, $\max(S, \hat N)\cdot(\mathrm{loss}(\hat\omega) - \mathrm{loss}(\omega)) \le (\sum q_ju_j\varepsilon_j - \hat N)^2$.
+  With independent cohorts and $\hat N = N = \sum q_jv_j$ the mean excess is at most $\sum q_j^2\mathrm{Var}(u_j\varepsilon_j)/N$.
+  (c) Factors increasing with the volume, chosen by the score $\sum q_j((1 - z_j)^2u_j^2 + 2z_j\hat v_j)$: the loss exceeds that of any other such factors by at most $4M$, $M$ the largest tail sum of
+  $q_j(\hat v_j - u_j\varepsilon_j)$ in the order of the volumes. Bühlmann--Straub's factors increase with the volume for every $k \ge 0$.
+  (d) A factor instead of an amount: a rule without error when the reference is exact has error $\delta^2$ when the level is $\delta$ away, if no event is possible only then. A rate within $cs$ of own experience, $Es^2 \le E\varepsilon^2$, has error at most $(1 + c)^2E\varepsilon^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  (a), (b) complete the square. (c) summation by parts. (d) The rule equals the reference almost surely in the first world, hence in the second; then the triangle inequality.
+\end{proof}
+
+\begin{remark}[Finding 157]\label{rem:SafetyMultiplier}
+  \uses{thm:SafetyMultiplier}
+  Against own experience and the reference at once a guarantee adds an amount; only the reference itself stays within a fixed factor of the reference. In (b), normal noise and $q$ the volumes, the amount is two cohorts' noise plus one average
+  cohort's $w\delta^2$, for a reference not computed from the same data. $M$ in (c) grows like $\sqrt J$, so (c) is informative for large portfolios only, and it is about the $k$ chosen by the score, not B\"uhlmann--Straub's. The method is that of Stein's unbiased risk estimate; (c) is the
+  argument of Li (1986) and Xie, Kou and Brown (2012).
+% novelty: N36 2026-12-24
+\end{remark}

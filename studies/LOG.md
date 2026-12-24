@@ -434,7 +434,7 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
     (ratio 0.50–0.87): it misses the price of estimation. The direction is theory under normal
     noise (Kackar–Harville: MSE = g₁ + g₂ + E[d²] with E[d²] ≥ 0); without normality the cross
     term C of S21 can be negative, so the direction is only numerical there.
-  *General:* partly, with proof for the best rule: with unbiased moments and `K̂ ≻ 0` the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted. The 13–50 % are this study's.
+  *General:* partly, with proof for the best rule: with unbiased moments and `K̂ ≻ 0` the stated error is on average at most the best rule's true error, for every design and law, and the gap to the fitted rate's error is exact (Finding 144, Lean; res:plugIn). It does not hold for a truncated τ̂² without level differences or for a blend whose average is refitted; how far it can fail there is bounded (Finding 158). The 13–50 % are this study's.
 - S19. *[numerical]* **The jackknife MSEP is right on average within about ±15%.** With equal σ and T = 10 it is
     0.97–1.02 for normal and gamma noise; heavy tails (κ = 24) overstate by 11–17% (cautious);
     region-specific σⱼ understate by 10–15% (0.85–0.90), probably because the variance credibility
@@ -469,7 +469,7 @@ MSE(fit) = MSE(floor) + C + g₃ with C = 2E[e*d], g₃ = E[d²]. In % of the fl
     (up to 2.7×)**, also at ρ = 0 (1.5–2.2×), where ρ̂ sits on its truncation at 0. Upward bias is
     expected (Efron–Stein inequality: the jackknife variance estimate is biased upwards for any
     statistic of independent units) and grows near the kinks (truncation of τ̂², ρ̂, β²).
-  *General:* none for the jackknife; the exact shortfall of a stated error is Finding 144.
+  *General:* none for the jackknife; the exact shortfall of a stated error is Finding 144; with a cut `τ̂²` or a refitted average, Finding 158.
 - S23. *[theory + numerical]* **The jackknife MSEP has no C at all.** Jiang–Lahiri–Wan work with the best predictor, whose
     error is orthogonal to every function of the data; a linear credibility blend's error is only
     orthogonal to linear functions, so C ≠ 0 without normality. The earlier 11–17% overstatement
@@ -1256,7 +1256,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     **Updated 2026-12-23** (rerun on today's engine; "loses with a wide σⱼ spread" no longer holds): BLUP − corrBS balanced: worse in 3 of 56 (was 16), better in 34 (24), mean −1.8,
     −14.9 to +0.5 (was up to +21.6). σⱼ spread 2: worse in 3 of 24 (was 14), better in 11. The region-variance choice g/p now costs: worse in 32, better in 0, mean +1.6, up to +9.5
     (S228 agrees). Not balanced, the BLUP is worse in 4, by at most 0.4, mean −4.9. S229's worlds (nearly equal volumes, variances over a factor 256) are where it still loses, to the full damped fit.
-  *General:* partly: Finding 45 (no sign in general). A sufficient condition for the BLUP in every world: Finding 152.
+  *General:* partly: Finding 45 (no sign in general). A sufficient condition for the BLUP in every world: Finding 152; for two BLUPs on different tables: Finding 156.
 - S73. *[numerical]* **The price of the BLUP over the blend on the same `K̂` (Finding 45).** Squared weight
     errors `(d̂ − d)ᵀK(d̂ − d)` of each family on corrBS's `K̂` against its own true-`K` weights (each fit's
     extra MSE over its oracle with the weights held fixed, `Core.predMse_eq_blupWeight_add`; no cross term),
@@ -1392,7 +1392,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     (*2026-12-23:* until S92, when the default became the volume-based `Wⱼ`; S227 repeats this comparison with every fit named, and it holds). The bias in
     `Wⱼ` shrinks the σ̂ⱼ² less towards the pool, which pays when the σⱼ² differ. Hypothesis, not chased: the
     rates' loss in `ζ` is asymmetric, so the best plug-in `ζ` is not `β²/(β² + Var σ̂²)`.
-  *General:* partly: res:vcW and Finding 47 (the bias); that the correction worsens the rates is open.
+  *General:* partly: res:vcW and Finding 47 (the bias); that the correction worsens the rates is open. A weight below a cap, corrected or not, is never safe; a bounded pull is (Finding 155).
 - S81. *[numerical; the mechanism is exact]* **ρ̂'s bias comes from σ̃'s level, and the rates ignore it** (G1c,
     Finding 48). `runs/rho-level.js`: app's world, gamma noise, J = 8; part A at ρ = 0.6, σⱼ spread {0, 1, 2},
     T {5, 10}; part B the 24 worlds regime × spread × ρ {0, 0.6} × T; 600 paired draws. E ρ̂ − ρ by the σ in ρ̂'s
@@ -1624,7 +1624,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
     ones in comments. Workers' comp: the κ abs fit of S89–S91 up to the level (weighted there): held-out gain
     within chance either way (S90). **Consequence.** The loss-free and few-year cases no longer get ζⱼ = 1 by
     construction; what is left of the root issue is estimating κ̄, which needs claim-level data (PLAN (b)).
-  *General:* partly: res:vcKappa; the default is numerical.
+  *General:* partly: res:vcKappa; the default is numerical. Its variance step has unbounded regret against the own variance in the one-cohort problem (Finding 155).
 - S93. *[numerical]* **Claim-size layers on real property data** (Finding 52, PLAN (b); owner, 2026-11-29: layers
     taken as given). Wisconsin Local Government Property Insurance Fund (Frees, *Loss Data Analytics*): 1,227
     entities (cohorts: experience rating of single risks), 2006–2010, coverage as volume (median $46M over five
@@ -3487,7 +3487,7 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
 - S227. *[numerical; protocol committed before the run]* **S80 with every fit named: its conclusion holds on today's engine** (2026-12-23; Finding 47). `runs/vcw-corr-named.js`, output `vcw-corr-named.out.txt`. *Why:* `vcw-corr.js` rerun today prints −0.1 points, 12 wins and 11 losses where S80 has +4.1, 4 and 19, because its "raw" column is the engine's default, and the default changed twice since (the volume-based `Wⱼ` at S92, the one-step MINQUE `τ̂²` at S167). S80's 36 worlds, 600 paired draws, 3 `Wⱼ` × 2 `τ̂²`, seeds 2026 (S80's) and 2027 (fresh).
   PRIMARY (corrected − raw `Wⱼ`, today's `τ̂²`), points of the floor: mean +4.6 and +4.1; 5 and 3 wins, 23 and 24 losses beyond 2 SE; range −8.9 to +43.6. With eq. (39)'s `τ̂²`: +4.1 (4 wins, 19 losses: S80's saved numbers) and +3.5.
   Corrected − volume-based `Wⱼ` (today's default): mean −0.1 and −1.2, 12 and 17 wins, 11 and 10 losses, range −56 to +61: no difference on average, large ones both ways by world (the volume-based one is better at ρ = 0 and app volume, worse at ρ = 0.6 with a σⱼ spread). So S80 says "do not correct the raw `Wⱼ`"; it does not say that today's default beats the corrected one. Nothing dropped; both seeds and all six fits are in the output.
-  *General:* none; a ranking in 36 worlds, `J` = 8, gamma noise. A fixed amount of variance shrinkage cannot be safe in every world (Finding 150).
+  *General:* none; a ranking in 36 worlds, `J` = 8, gamma noise. A fixed amount of variance shrinkage cannot be safe in every world (Finding 150); a bounded pull can (Finding 155).
 - S228. *[numerical; protocol committed before the run]* **Choosing the variances by gain against price no longer pays: "corrBS g/p" is worse than today's corrBS** (2026-12-23; corrects S57). `runs/gain-price-app.js`, output `gain-price-app.out.txt`; reference `S228, seed 2028, engine 99f80e2`, 1000 draws. *Why:* S57's rerun reversed, but its script is not the app's fit. S57's 24 worlds, fresh draws.
   *Already seen before the run:* a scratch check on the same worlds with other draws (600 draws, seed 2026): mean +3.1, at most +17.7, worse in 15, better in none. So this confirms that result; it is no evidence about other worlds.
   PRIMARY (g/p − corrBS/3): mean +3.4 ± 0.4 points of the floor (2 SE, upper bound), worse beyond 2 SE in 16 worlds, better in 0, even in 8; range −0.2 to +18.9 (app volume, σⱼ spread 2, ρ = 0.6, T = 5). Secondary, no verdict: always pooled +28.9 on average, up to +166; BLUP/3 − corrBS/3 −2.1, better in 9, worse in 5 (by at most 0.3).
@@ -3497,4 +3497,4 @@ divisor `T − 2p + tr(PᵢPⱼ)` (Zellner's SUR estimator, `unbiasedMean_cross`
   PRIMARY (corrBS/3 − thesis/1): worse beyond 2 SE in 6 of 8 worlds, better in 1; mean +6.6 points of the floor, −2.3 to +12.4. The rerun's result is confirmed on fresh draws in the same worlds.
   Secondary: the S92 step (own-data `Wⱼ` → volume-based) costs +15.2 on average (+1.6 to +24.1, worse in 8 of 8); the S167 step (MINQUE) gains 5.6 (better in 8 of 8). BLUP/3 − thesis/1: worse in 4 (ρ ≤ 0.6), better in 2 (ρ = 0.9), mean +1.7.
   *Reading.* The volume-based `Wⱼ` shrinks every variance towards the pooled one; it was chosen in claim worlds, where the own-data `Wⱼ` fails (S89, S92), and pays for it where the variances truly differ by a factor 256. Which case a portfolio is in, the data may show (the fitted between-variance); not tested. **No default changed.** Nothing dropped; one seed, one run; the worlds share the seed.
-  *General:* none; a ranking in 8 worlds. When the shrinkage pays, in terms of the spread of the variances and `T`, is an open target. Settled 2026-12-23 in one direction: no fixed weight below one on the own variance is safe (Finding 150, Lean). How much spread it takes is open.
+  *General:* none; a ranking in 8 worlds. When the shrinkage pays, in terms of the spread of the variances and `T`, is an open target. Settled 2026-12-23 in one direction: no fixed weight below one on the own variance is safe (Finding 150, Lean). How much spread it takes: Finding 155 has the border for a given pool and weight (first order for the rate), and what is safe against any spread, a bounded pull.

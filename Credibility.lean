@@ -136,11 +136,15 @@ import Credibility.Fitting.PrecisionTau2
 import Credibility.Fitting.SuperfluousParameters
 import Credibility.Fitting.DampingTarget
 import Credibility.Price.StatedError
+import Credibility.Price.StatedErrorCorrected
 import Credibility.Price.WorkingBound
 import Credibility.Price.WrongK
+import Credibility.Price.WeightError
 import Credibility.Price.NoiseShrink
+import Credibility.Price.SafeShrink
 import Credibility.Selection.ChooseOrAverage
 import Credibility.Selection.ChooseByScore
+import Credibility.Selection.SafetyMultiplier
 import Credibility.Price.CoreTotal
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift
