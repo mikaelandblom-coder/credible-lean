@@ -7,7 +7,7 @@
 //   worlds  grid, regimes; Engine.makeWorld and draw
 //   real    csv(file) rows of studies/data/<file>, table(rows, …) → data; cas(...) the Schedule P triangles, casLinks, casLatest
 //   fits    fit(name): a fixed name from Engine.FITS ('BS/1', 'corrBS/3', ...) → data → { rates, z, mu, ... }
-//   scores  meanSE, paired, sig, pm; LOSS.se, LOSS.pd; relative(s, ref, base); quantile, interval; tally
+//   scores  meanSE, paired, sig, pm; msd(a, b, w); LOSS.se, LOSS.pd; relative(s, ref, base); quantile, interval; tally
 //   runner  study(meta, main) prints the reference line; args; mapWorlds (parallel); holdOut (years); resample, bootstrap (units)
 'use strict';
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), crypto = require('node:crypto');
@@ -122,6 +122,12 @@ function meanSE(x) {
   const n = x.length, m = sum(x) / n, v = sum(x.map((y) => (y - m) ** 2)) / (n - 1);
   return { m, se: Math.sqrt(v / n), n };
 }
+/**
+ * Mean squared difference of two fits' rates, S = Σ w (a − b)² / Σ w (w: the weights of the errors it stands beside, e.g.
+ * data.w.map(sum) for E.weightedSE, or the held-out year's volumes). With M0, M1 the two squared errors in the same weights, the
+ * plain average of the rates has error (M0 + M1)/2 − S/4: no worse than both iff |M0 − M1| ≤ S/2 (Finding 147). Squared error only.
+ */
+const msd = (a, b, w) => wmean(a.map((x, i) => (x - b[i]) ** 2), w);
 /** Mean of a − b over the same draws, with its Monte Carlo SE (common random numbers). */
 const paired = (a, b) => meanSE(a.map((x, i) => x - b[i]));
 /** "m ± 2SE" scaled (e.g. to % of a floor). */
@@ -214,4 +220,4 @@ async function study(meta, main) {
 }
 
 module.exports = { E, DataSets, sum, range, dot, matVec, wmean, grid, regimes, read, csv, table, cas, casLinks, casLatest, keepYears, fit, quasiPoisson,
-  meanSE, paired, pm, sig, tally, LOSS, relative, quantile, interval, holdOut, resample, bootstrap, args, mapWorlds, study, isMainThread };
+  meanSE, paired, pm, sig, msd, tally, LOSS, relative, quantile, interval, holdOut, resample, bootstrap, args, mapWorlds, study, isMainThread };

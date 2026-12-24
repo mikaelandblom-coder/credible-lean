@@ -444,6 +444,8 @@ with g₁₂ the known-parameter MSE (`blendMSE`) and θ̂₋ₜ the parameters 
 - S20. *[numerical]* The estimation part g₃ is 6–50% of the MSEP: large with few years or heavy tails, small with
     many regions. That is the "price of estimation" the app shows as fit − floor, now estimated
     from one data set.
+  *Post hoc (2026-12-24), from `msep.out.txt`'s rounded columns (naive, jackknife, share of g₃), no new run:* jackknife − naive − g₃,
+  the bias correction of g₁₂, is 0.1–1.2 times g₃ in the 27 worlds (median 0.5), Both are estimates (g₃ too large at T = 5, S22), so it does not measure the true second term.
 
 Not measured yet: how noisy one data set's MSEP estimate is (its spread across draws), and
 whether an interval `rate ± 2√MSEP` covers the true level as often as it should.

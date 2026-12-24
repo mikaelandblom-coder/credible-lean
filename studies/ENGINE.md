@@ -27,13 +27,14 @@ const bs = L.fit('BS/1'), corr = L.fit('corrBS/3');
 L.study({ S: 'S999', seed: SEED }, () => {
   for (const p of L.grid({ regime: ['app', 'thesis'], T: [5, 10] })) {
     const world = E.makeWorld({ J: 8, T: p.T, rho: 0.6, ...L.regimes[p.regime] }), best = E.floorBlend(world), r = E.rng(SEED);
-    const s = { best: [], bs: [], corr: [] };
+    const s = { best: [], bs: [], corr: [], S: [] };
     for (let k = 0; k < N; k++) {
       const { data, levels } = E.draw(world, r), se = (f) => E.weightedSE(data, f.rates, levels);   // levels = the truth
-      s.best.push(se(best.apply(data))); s.bs.push(se(bs(data))); s.corr.push(se(corr(data)));
+      const a = bs(data).rates, b = corr(data).rates;
+      s.best.push(se(best.apply(data))); s.bs.push(se({ rates: a })); s.corr.push(se({ rates: b })); s.S.push(L.msd(a, b, data.w.map(L.sum)));
     }
     const m = L.meanSE(s.best).m;
-    console.log(`${p.regime} T=${p.T}: BS ${(100 * L.meanSE(s.bs).m / m).toFixed(0)}, corrBS ${(100 * L.meanSE(s.corr).m / m).toFixed(0)}; corrBS - BS ${L.pm(L.paired(s.corr, s.bs), 100 / m)}`);
+    console.log(`${p.regime} T=${p.T}: BS ${(100 * L.meanSE(s.bs).m / m).toFixed(0)}, corrBS ${(100 * L.meanSE(s.corr).m / m).toFixed(0)}; corrBS - BS ${L.pm(L.paired(s.corr, s.bs), 100 / m)}; apart S ${L.pm(L.meanSE(s.S), 100 / m)}`);
   }
 });
 ```
@@ -56,6 +57,27 @@ L.study({ S: 'S999', seed: SEED }, async () => {
 `runWorld` stands at the top level of the file. One seed for all worlds makes the worlds dependent: a ± for a
 mean over worlds then has to be computed draw by draw. Models: `gain-price-app.js` (simple, with a full protocol),
 `blup-verdict.js`. Check with `grep -l 2026 studies/runs/*.js` whether your seed has been used on the same worlds.
+
+## Two fits side by side
+
+Beside the errors `M0`, `M1` of two fits report `S = L.msd(ratesA, ratesB, w)`, the mean squared difference of
+their rates, in the same weights (`data.w.map(L.sum)` beside `E.weightedSE`, the held-out volumes on real data).
+It needs no truth. For squared error (Finding 147, `Selection/ChooseOrAverage.lean`; not for the Poisson deviance):
+
+- The plain average of the two rates has error `(M0 + M1)/2 − S/4`. It is no worse than both iff
+  `|M0 − M1| ≤ S/2`. Fits that are close are not for that reason worth averaging: `M1 − M0` is then usually of
+  first order in their distance and `S` of second.
+- Any data-driven choice between them has `√M ≤ √M0 + √S`.
+
+**When a fit is chosen by a score, say what the choice can cost** (Finding 153):
+
+- Always: the chosen rule loses at most the difference of the scores' errors (score minus true error) at the
+  chosen and at the compared rule.
+- If `D` is an unbiased estimate of `M1 − M0` with variance `V`, from data the two rates do not use, taking the
+  sign of `D` costs on average at most `√V/2` over the better rule. With bias `b`: `√V/2 + |b|`. A cutoff other
+  than zero gives the bound up.
+- A held-out-year score with refits, or a rule decided on the data it is applied to ("balance by rule",
+  "groups or none"), has only the first statement.
 
 ## A study on real data
 
@@ -86,7 +108,59 @@ Few held-out years make the SE itself uncertain: say how many there were.
   fitting and the shortfall of the stated error itself. `naive` in the same object, `premium()` without its last argument and the portfolio errors in `balanceAuto` are plug-in figures:
   too small on average for the best linear predictor on unbiased moments with `K̂ ≻ 0` (Finding 144). With a `τ̂²` cut at zero they can also be too large. In a study with a known truth, score against the truth, never a stated error.
 - *The default `corrBS/3`* shrinks each cohort's noise variance by a weight from the volumes. It was chosen by simulation (S92) and is not proved best: with variances up to 256 times apart it
-  lost to the own-data weight in 8 of 8 worlds (S229), and no fixed weight is safe in every portfolio (Finding 150). Compare with `thesis/1` when the variances may differ that much.
+  lost to the own-data weight in 8 of 8 worlds (S229), and no fixed weight is safe in every portfolio (Finding 150). Compare with `thesis/1` when the variances may differ that much. Today's weight is `β̂²/(β̂² + Wⱼ)`: the fitted spread `β̂²` enters,
+  but `Wⱼ` knows the cohort's volumes and years, not its own scale. What weight would be safe is open.
+
+### Every stated error, and how often the price is in it
+
+The truth-based errors of a simulation (`E.weightedSE`, `E.runMany`) are not listed: a fit cannot state them.
+"Price" is what estimating the parameters adds, `g₃ = E B²`. A stated error from fitted moments lacks it and a
+second term, about as large by a heuristic (Finding 144), so the target is the plug-in plus about `2g₃`.
+
+| Error (`app/engine.js`) | From | How often the price is in |
+|---|---|---|
+| `levelMSE` | `fitBLUP` and the fits built on it (taper, auto, loyo), `fitGroupLevels`, `fitGroups` | not at all (plug-in) |
+| `levelMSE` of balanced rates | `balanceFit`, `balanceAuto` | not at all (plug-in, on the shifted weights) |
+| `premium(fit, …).level`, `.mse`, `.typical` with no `levelMSE` passed | any fit with a `K̂`: `BS`, the thesis fits, `corrBS`, `BLUP`, groups | not at all |
+| the same with `levelMSE` = a jackknife's `msep` | the caller passes it (the page: unbalanced `corrBS` and `BLUP`) | twice, as below; the noise part `σ̂²/w_next` is added as is |
+| `msep`, `typical` | `jackknifeMSEP`, `jackknifeMSEPBlup` (`MODELS.vc.msep`, `.blup.msep`) | **twice**: `g₃` once as the jackknife spread of the rates, and the second term as the bias correction of the plug-in |
+| `naive`, `g3` | the same calls | `naive`: not at all; `g3`: the price alone |
+| group effects `mse` | `groupEffects` (in `fitGroups`) | not at all |
+| balance readout `errTarget`, `errFit` | `balanceAuto` | not at all |
+| `floor` and `gain.*` | `gainPrice`, `blupBlendSpread` | not at all. `gainPrice(…).price.*` are first-order prices, reported on their own, never added to an error |
+| `loyoLoss` | a held-out-year score, not an error of the rates | carried empirically by refitting on `T − 1` years, plus the held-out cell's noise |
+
+Not errors of rates (standard errors of parameters or diagnostics, where the price does not apply): `bsSE` and
+`gainPrice(…).se`, `noiseShape`'s `skewSE` and `kurtSE`, the size-curve SEs, `balanceAuto`'s `seD`.
+
+How far this goes:
+
+- No default was changed. The plug-ins are too small on average wherever they were measured (S18: 0.50–0.87 of
+  the true error for `corrBS` as it was then).
+- Finding 144's proof of the sign needs unbiased moments, `K̂ ≻ 0` and a fixed class of rules. The app's `ρ̂`,
+  `σ̃ⱼ²` and `τ̂²` are clipped, shrunk or truncated, and a blend re-estimates its average `b` on `K̂`: for these
+  fits it is **not proved**. With no level differences and a truncated `τ̂²` the plug-in can be too large.
+- The two halves of the jackknife's addition are not equal in the saved run: over the 27 worlds of
+  `msep.out.txt` the bias correction is 0.1 to 1.2 times `g₃`, median 0.5 (*post hoc*, 2026-12-24, arithmetic on
+  its rounded columns; the fits of that time). Both are estimates, so this does not measure the true second term. The jackknife was right within about ±15 % (S19), its `g₃` up to
+  2.7 times too large at `T = 5` (S22), and it has no cross term for a blend (S23).
+- Only `engine.js` was checked. The errors of `ultimates.js`, `lines.js`, `monthly*.js` and the other modules
+  were not.
+
+## Cautions when fitting
+
+- **The Fay–Herriot `τ̂²`** (`fhTau`, `fitVC(d, { tau: 'fh' })`, not a default; Finding 145). Its mean is at
+  least as large on unbiased *estimated* noise variances as on the true ones, when the estimates are unbiased
+  given the cohort means and positive definite (normal noise, or variances from other data). With skewed claims
+  and variances from the same cells it can be lower (simulated, small `τ²`). The comparison is with the same
+  estimator, not with `τ²`; the engine's clipped and shrunk `Σ̂` is not covered.
+- **A trend or another column** (Finding 146): report `γ̂² − 2 Var γ̂`, an unbiased estimate of what the column is
+  worth, not a test at two standard errors. Its sign changes at `√2` standard errors. It says nothing about a
+  rule that *selects* by that sign, and not about a `τ̂²` refitted without the column. No fit in the package
+  adds or tests a tariff column yet.
+- **A tariff fit** (none yet; Finding 151): never iterate a Tweedie or gamma GLM (`p ≠ 1`) with entity levels as
+  offset and then credibility; it underprices every class of a one-way tariff. Refit without offset in the
+  weights `w(1 − z)`, or rescale per class. `p = 1` balances.
 
 ## Adding something
 
