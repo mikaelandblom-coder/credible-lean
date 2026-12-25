@@ -116,7 +116,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
-| Chen, Deb & Ignatiadis | 2026 | Normal approximations in nonparametric empirical Bayes | §10do | full text | no |
+| Chen, Deb & Ignatiadis | 2026 | Normal approximations in nonparametric empirical Bayes | §10do, §10dq | full text | no |
 | Chernousova, Golubev & Krymova | 2013 | Ordered smoothers with exponential weighting | §10di, §10dj | abstract only | no |
 | Chernozhukov et al. | 2018 | Double/debiased machine learning for treatment and structural parameters | §10x | not read | no |
 | Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |

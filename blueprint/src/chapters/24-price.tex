@@ -850,6 +850,77 @@ the chapters on moments and cumulants.
 % novelty: N64 2026-12-25
 \end{remark}
 
+\begin{theorem}[A ceiling for a fixed pull]\label{thm:ShrinkLarge_ceiling}
+  \lean{Credibility.NoiseMisstated.lossShare, Credibility.NoiseMisstated.lossShare_mem, Credibility.NoiseMisstated.lossShare_sq_le, Credibility.NoiseMisstated.sqrt_pullErr_le}
+  \leanok
+  \uses{thm:ShrinkProp_slope}
+  Any joint law of the level $\theta$, the own mean's noise $\varepsilon$ and the own estimate $s \ge 0$ with second moments; $W \in (0, 1]$, $K = \tau^2 + (1 - W)p$, $t \ge 0$. With $Ws + (1 - W)p$ plugged in, the square root of the rate's error is at most
+  \[ \frac{\tau^2}{K}\sqrt{\mathbb E(\varepsilon - ts)^2} + t\tau^2\sqrt{\frac{\mathbb Es}{4KW}} + \Bigl(1 - \frac{\tau^2}{K}\Bigr)\sqrt{\mathbb E\theta^2} + \frac{\tau^2}{K}\sqrt{\mathbb E\,\theta^2\Bigl(\frac{Ws}{K + Ws}\Bigr)^2}. \]
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Average_iff}
+  Split the error into four parts and use Minkowski's inequality; where $s$ is large the credibility is small, so $ts$ costs at most $t\tau^2\sqrt{s/(4KW)}$.
+\end{proof}
+
+\begin{theorem}[The ceiling in the moments]\label{thm:ShrinkLarge_moments}
+  \lean{Credibility.NoiseMisstated.integral_ownVarMean_sq, Credibility.NoiseMisstated.integral_lossShare_sq_le, Credibility.NoiseMisstated.restVar, Credibility.NoiseMisstated.levelLoss,
+        Credibility.NoiseMisstated.sqrt_pullErr_proportional_le}
+  \leanok
+  \uses{thm:ShrinkProp_balance, thm:variance_sigHat_kappa}
+  In the setting of Theorem~\ref{thm:ShrinkProp_balance}, with $\varphi_3^2 \le \varphi_2\varphi_4$, the ceiling of Theorem~\ref{thm:ShrinkLarge_ceiling} is bounded by an expression in $m$, $\tau^2$, $\mathbb E\theta^3$, $\varphi_2, \varphi_3, \varphi_4$, the volumes and $W$ alone, for any pool.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkLarge_ceiling, thm:ShrinkProp_given, thm:ShrinkProp_balance, thm:variance_sigHat_kappa}
+  Regress $\varepsilon$ on $s$; given the level, $s$ is mostly small when its mean comes from few large values.
+\end{proof}
+
+\begin{theorem}[When a fixed pull beats the pool]\label{thm:ShrinkLarge}
+  \lean{Credibility.NoiseMisstated.pull_beats_pool_of_large, Credibility.NoiseMisstated.pull_beats_pool_of_large_const}
+  \leanok
+  \uses{thm:ShrinkProp_balance}
+  Fix $W \in (0, 1]$, $m$, $\tau^2$, $\mathbb E\theta^3$, $\varphi_2$ and equal yearly volumes, two or more years, the pool exactly right. There is a $\delta > 0$ such that $W$ has a lower error than full pooling whenever
+  $(1 - \delta)\varphi_2\varphi_4 \le \varphi_3^2 \le \varphi_2\varphi_4$ and $\varphi_2 \le \delta\varphi_3$. For unequal volumes the same holds under an inequality in the volumes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkLarge_moments, thm:coefA_const}
+  At $\delta = 0$ the ceiling is $(1 - \tau^2/K)\sqrt{\tau^2}$, below the error of full pooling; it is continuous in $\delta$.
+\end{proof}
+
+\begin{theorem}[Poisson claims that meet the condition]\label{thm:ShrinkLarge_poisson}
+  \lean{Credibility.ShrinkPoisson.exists_two_sizes, Credibility.ShrinkPoisson.exists_claims_pull_beats}
+  \leanok
+  \uses{thm:ShrinkPoisson}
+  For every $W \in (0, 1]$, every level law with three moments and $m + \theta \ge 0$ and every $\varphi_2 > 0$ there are Poisson claims of two sizes for which $W$ beats an exactly right pool; equal yearly volumes.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkLarge, thm:ShrinkPoisson}
+  Sizes $\eta$ and $1/\eta$ with $\varphi_2$ held fixed; let $\eta \to 0$.
+\end{proof}
+
+\begin{theorem}[Equal moments, opposite answers]\label{thm:ShrinkUndecided}
+  \lean{Credibility.NoiseMisstated.TwoWorlds.lvl, Credibility.NoiseMisstated.TwoWorlds.integrable_lvl, Credibility.NoiseMisstated.TwoWorlds.integral_lvl, Credibility.NoiseMisstated.TwoWorlds.ae_lvl, Credibility.NoiseMisstated.TwoWorlds.draw, Credibility.NoiseMisstated.TwoWorlds.integral_draw,
+        Credibility.NoiseMisstated.TwoWorlds.isProbabilityMeasure_draw, Credibility.NoiseMisstated.TwoWorlds.years, Credibility.NoiseMisstated.TwoWorlds.noise, Credibility.NoiseMisstated.TwoWorlds.integral_years, Credibility.NoiseMisstated.TwoWorlds.proportionalNoise_noise, Credibility.NoiseMisstated.TwoWorlds.err, Credibility.NoiseMisstated.TwoWorlds.pullErr_noise, Credibility.NoiseMisstated.TwoWorlds.same_moments_opposite_sign}
+  \leanok
+  \uses{thm:ShrinkProp_balance}
+  Two kinds of cohorts have the same level law, two years of equal volume, the same $\varphi_2, \varphi_3, \varphi_4$ and an exactly right pool. In one, $W = \tfrac12$ has more than $1.3$ and $W = 1$ more than $1.78$ times the error of full pooling; in the other
+  less than $0.69$ and $0.83$ times. So no condition in these moments decides every case for these $W$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkProp_balance}
+  Three cohorts in four have level $0$, one in four level $4$; a year's cost at level $4$ has three values. The errors are finite sums.
+\end{proof}
+
+\begin{remark}[Finding 193]\label{rem:ShrinkLarge}
+  \uses{thm:ShrinkLarge, thm:ShrinkLarge_poisson, thm:ShrinkUndecided}
+  Whether half pooling, or none, beats full pooling can be settled from these moments only in part. The condition is a limit: nearly all the noise from rare claims of about one, very large, size, with no threshold given. The example with opposite answers is not a compound Poisson law.
+% novelty: N65 2026-12-25
+\end{remark}
+
 \subsection*{Any number of crossed factors}
 
 \begin{definition}[Cells that share factors]\label{def:SharedVar}

@@ -1,4 +1,4 @@
-import Credibility.Price.ShrinkProportional
+import Credibility.Price.ShrinkLarge
 import Mathlib.Probability.Distributions.Poisson.Basic
 /-!
 # A level that multiplies Poisson claim counts (Finding 192) [F]
@@ -9,6 +9,7 @@ import Mathlib.Probability.Distributions.Poisson.Basic
 * `poisson_central`: the central moments `0, r, r, r + 3r²` of a Poisson count.
 * `proportionalNoise_countKernel`: this model meets the assumptions of `Price/ShrinkProportional`, with `φₖ = Σ νⱼxⱼᵏ` when `Σ νⱼxⱼ = 1`; so they can be met.
 * `full_pooling_not_best`: hence with a level no more skewed than a gamma law and positive claim sizes not all equal, some trust in the cohort's own variance beats full pooling, even if the pool is exactly right.
+* `exists_claims_pull_beats`: for any fixed pull `W`, any such level and any `φ₂` some claims of two sizes meet the condition of `Price/ShrinkLarge`: `W` beats an exactly right pool (Finding 193).
 -/
 
 open MeasureTheory ProbabilityTheory Finset Real
@@ -283,6 +284,69 @@ theorem full_pooling_not_best [DecidableEq ι] {μ : Measure ℝ} [IsProbability
   have := (pull_near_pool (proportionalNoise_countKernel hw hν h1 hL hpos l1 l2 l3) hw hn hτ hm (sum_nonneg fun j _ => mul_nonneg (hν j) (sq_nonneg _)) rfl).1
     (skewBalance_pos hm (sum_pos (fun t _ => hw t) univ_nonempty) hτ (lt_of_le_of_ne a hne) b hG)
   have r : ∀ q, ratios (claimNoise w x m) m q = own q := fun q => funext fun t => ratios_claimNoise w x m q t
+  simpa only [r] using this
+
+/-- Claims of two sizes, `η` and `1/η`, with `Σνx = 1` and `Σνx² = φ₂` given: as `η` falls, nearly all of `φ₂, φ₃, φ₄` comes from the large size. -/
+lemma exists_two_sizes {φ2 δ : ℝ} (hφ : 0 < φ2) (hδ : 0 < δ) :
+    ∃ ν x : Fin 2 → ℝ, (∀ j, 0 ≤ ν j) ∧ (∀ j, 0 < x j) ∧ ∑ j, ν j * x j = 1 ∧ ∑ j, ν j * x j ^ 2 = φ2 ∧ 0 < ∑ j, ν j * x j ^ 3 ∧ (∑ j, ν j * x j ^ 3) ^ 2 ≤ φ2 * ∑ j, ν j * x j ^ 4 ∧
+      (1 - δ) * (φ2 * ∑ j, ν j * x j ^ 4) ≤ (∑ j, ν j * x j ^ 3) ^ 2 ∧ φ2 ≤ δ * ∑ j, ν j * x j ^ 3 := by
+  -- `g = ab`, with `a` the share of the cost in large claims
+  set g : ℝ → ℝ := fun η => (φ2 - η) / (1 - η ^ 2) with hg
+  have cg : ContinuousAt g 0 := by
+    exact ContinuousAt.div (f := fun η : ℝ => φ2 - η) (g := fun η : ℝ => 1 - η ^ 2) (by fun_prop) (by fun_prop) (by norm_num)
+  have g0 : g 0 = φ2 := by simp [hg]
+  have e1 : ∀ᶠ η in nhds (0 : ℝ), (1 - δ) * (φ2 * ((1 - g η * η) * η ^ 5 + g η)) < ((1 - g η * η) * η ^ 3 + g η) ^ 2 := by
+    refine ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) ?_
+    simp only [g0]; nlinarith [mul_pos hδ (mul_pos hφ hφ)]
+  have e2 : ∀ᶠ η in nhds (0 : ℝ), φ2 * η < δ * ((1 - g η * η) * η ^ 3 + g η) := by
+    refine ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) ?_
+    simp only [g0]; nlinarith [mul_pos hδ hφ]
+  have e3 : ∀ᶠ η in nhds (0 : ℝ), g η * η < 1 := ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by simp)
+  have e4 : ∀ᶠ η in nhds (0 : ℝ), η < min φ2 1 := eventually_lt_nhds (by positivity)
+  obtain ⟨η, ⟨h1, h2, h3, h4⟩, h0⟩ := (((e1.and (e2.and (e3.and e4))).filter_mono nhdsWithin_le_nhds).and self_mem_nhdsWithin : ∀ᶠ η in nhdsWithin (0 : ℝ) (Set.Ioi 0), _).exists
+  have h0 : 0 < η := h0
+  obtain ⟨h5, h6⟩ := lt_min_iff.1 h4
+  have k : 0 < 1 - η ^ 2 := by nlinarith
+  have gp : 0 < g η := div_pos (by linarith) k
+  have gk : g η * (1 - η ^ 2) = φ2 - η := div_mul_cancel₀ _ k.ne'
+  generalize g η = G at *
+  have s1 : ∀ n : ℕ, ∑ j, (![(1 - G * η) / η, G * η ^ 2] : Fin 2 → ℝ) j * (![η, 1 / η] : Fin 2 → ℝ) j ^ (n + 1) = (1 - G * η) * η ^ n + G * η / η ^ n := fun n => by
+    simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, div_pow, one_pow, pow_succ]; field_simp
+  have t2 := s1 1; have t3 := s1 2; have t4 := s1 3
+  have t1 := s1 0
+  norm_num only [pow_one, pow_zero, zero_add, mul_one, div_one] at t1 t2 t3 t4
+  have u2 : (1 - G * η) * η + G * η / η = φ2 := by rw [mul_div_assoc, div_self h0.ne']; linarith
+  have u3 : (1 - G * η) * η ^ 2 + G * η / η ^ 2 = ((1 - G * η) * η ^ 3 + G) / η := by field_simp
+  have u4 : (1 - G * η) * η ^ 3 + G * η / η ^ 3 = ((1 - G * η) * η ^ 5 + G) / η ^ 2 := by field_simp
+  have l : 0 < 1 - G * η := by linarith
+  refine ⟨![(1 - G * η) / η, G * η ^ 2], ![η, 1 / η], fun j => ?_, fun j => ?_, ?_, t2.trans u2, ?_, ?_, ?_, ?_⟩
+  · fin_cases j <;> simp <;> positivity
+  · fin_cases j <;> simp <;> positivity
+  · rw [t1]; ring
+  · rw [t3]; positivity
+  · rw [t3, t4, ← u2]
+    have : ((1 - G * η) * η + G * η / η) * ((1 - G * η) * η ^ 3 + G * η / η ^ 3) - ((1 - G * η) * η ^ 2 + G * η / η ^ 2) ^ 2 = (1 - G * η) * (G * η) * (η - 1 / η) ^ 2 := by field_simp; ring
+    have : 0 ≤ (1 - G * η) * (G * η) * (η - 1 / η) ^ 2 := by positivity
+    linarith
+  · rw [t3, t4, u3, u4, div_pow, mul_div_assoc', mul_div_assoc']
+    exact div_le_div_of_nonneg_right h1.le (by positivity)
+  · rw [t3, u3, mul_div_assoc', le_div_iff₀ h0]; exact h2.le
+
+/-- **Any fixed pull can beat an exactly right pool, with Poisson claim counts**: for every `W ∈ (0, 1]` (`W = 1`: the own variance alone), every level law with three moments and every noise size `φ₂` there are
+claims of two sizes for which `W` has the lower error. Equal yearly volumes, two or more years. So the condition of `pull_beats_pool_of_large` can be met. -/
+theorem exists_claims_pull_beats [DecidableEq ι] {μ : Measure ℝ} [IsProbabilityMeasure μ] {c m τ2 φ2 W : ℝ} (hc : 0 < c) (hn : 2 ≤ Fintype.card ι) (hL : MemLp id 3 μ) (hpos : ∀ᵐ θ ∂μ, 0 ≤ m + θ)
+    (hm : 0 < m) (hτ : 0 < τ2) (hφ : 0 < φ2) (l1 : ∫ θ, θ ∂μ = 0) (l2 : ∫ θ, θ ^ 2 ∂μ = τ2) (hW0 : 0 < W) (hW1 : W ≤ 1) :
+    ∃ ν x : Fin 2 → ℝ, (∀ j, 0 ≤ ν j) ∧ (∀ j, 0 < x j) ∧ ∑ j, ν j * x j = 1 ∧ ∑ j, ν j * x j ^ 2 = φ2 ∧
+      let own := fun (q : ℝ × (ι → Fin 2 → ℕ)) t => (∑ j, x j * q.2 t j) / c
+      let e := pullErr (μ ⊗ₘ countKernel (fun _ => c) ν m) τ2 (m * φ2 / ∑ _t : ι, c) Prod.fst (fun q => volMean (fun _ => c) (own q) - m) (fun q => ownVarMean (fun _ => c) (own q))
+      e W < e 0 := by
+  obtain ⟨δ, hδ, H⟩ := pull_beats_pool_of_large_const (ι := ι) hc hn hτ hm hφ hW0 hW1 (∫ θ, θ ^ 3 ∂μ)
+  obtain ⟨ν, x, a1, a2, a3, a4, a5, a6, a7, a8⟩ := exists_two_sizes hφ hδ
+  refine ⟨ν, x, a1, a2, a3, a4, ?_⟩
+  have h := proportionalNoise_countKernel (ι := ι) (w := fun _ => c) (fun _ => hc) a1 a3 hL hpos l1 l2 rfl
+  rw [a4] at h
+  have := H h a5 a6 a7 a8
+  have r : ∀ q : ℝ × (ι → Fin 2 → ℕ), ratios (claimNoise (fun _ => c) x m) m q = fun t => (∑ j, x j * q.2 t j) / c := fun q => funext fun t => ratios_claimNoise _ x m q t
   simpa only [r] using this
 
 end Model

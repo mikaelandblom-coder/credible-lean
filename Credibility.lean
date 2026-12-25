@@ -146,6 +146,8 @@ import Credibility.Price.ShrinkBorder
 import Credibility.Price.ShrinkRates
 import Credibility.Price.ShrinkHeavyTails
 import Credibility.Price.ShrinkProportional
+import Credibility.Price.ShrinkLarge
+import Credibility.Price.ShrinkUndecided
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone

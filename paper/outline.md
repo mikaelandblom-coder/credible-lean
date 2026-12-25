@@ -129,6 +129,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 
 ## Pending
 - [ ] (2026-12-25) Finding 192: with 191 in §11, one sentence: near full pooling the skewness of the level against that of the claims decides; larger pulls stay open.
+- [ ] (2026-12-25) Finding 193: replaces "larger pulls stay open" in the line on 192: a condition exists for extreme claims only, and these moments do not decide every case (one sentence).
 - [ ] (2026-12-25) Finding 191: answers part of the first open question in §11 (when pulling a noise variance pays): the ceiling on full pooling, one pool per kind of business, and that the claims law decides.
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that

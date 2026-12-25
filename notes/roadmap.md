@@ -323,7 +323,9 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
    For every claims law, *full* pooling within a factor `H` costs at most `(H − 1)²/(4H)` of the best error (12.5 % at 2). *2.* Not always: an example with two yes/no years where any number of cohorts leaves it open; that is a corner (bounded data, extreme cohorts), and for claim counts it is not shown. *3.* Keep the default for cohorts of one kind with many or limited claims; limit or split off rare large claims first; separate pools for kinds of business whose noise per unit of volume differs by a known factor of about 2 or more; do not switch it off for all.
    **Levels that multiply claim counts** (Finding 192, 2026-12-25): near full pooling the sign is a closed form in the skewness of the level and of the claims. The claims' side wins, so a little trust in the own variance helps, for every level no more skewed than a gamma law; a more skewed level can reverse it.
    It is local: explored, the gain is at most 3 % without rare large claims and up to 33 % with them, and a positive sign does not mean that `W` = 0.5 or 1 beats full pooling.
-   *Left.* The same for a larger pull (no condition, and no proof that none exists in those moments). The whole fit with `τ̂²` and average fitted, skewed claims.
+   **A larger pull** (Finding 193, 2026-12-25): for any fixed `W`, half or the own variance alone, there is a condition in the same moments under which it beats an exactly right pool (nearly all the noise from rare claims of about one very large size), but it is a limit without a usable threshold;
+   and no condition in those moments decides every case for `W` = 1/2 or 1 (an example with equal moments and opposite answers, not of Poisson claims; for those only computed).
+   *Left.* Opposite answers for Poisson claims as a proof; a threshold that ordinary portfolios can meet, if there is one (both low value for practice). The whole fit with `τ̂²` and average fitted, skewed claims.
 
 ## 3. Open problems (research questions)
 

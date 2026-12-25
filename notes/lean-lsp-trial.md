@@ -99,3 +99,24 @@ Task: roadmap 2q, first item left (Finding 192). **No trial took place.**
   serve as a second baseline without them; it also ran simulations and one reviewer agent.
 - **For the next attempt:** first check that `.mcp.json` is in the clone and that ToolSearch finds `lean-lsp`; if not,
   stop and start another chat before spending the task.
+
+## Trial run 2 (2026-12-25, session_01XPXm16TGTZzykLeMioUMUW): the tools were there and were used
+
+Task: roadmap 2q, first item left by Finding 192 (a larger pull); outcome Finding 193. The tools turned up in ToolSearch at the start; the background `lake build` had finished before the first call, and nothing was pulled
+while it ran. Times and sizes are from the transcript.
+
+| Tool | Calls | Used for | Time per call |
+|---|---|---|---|
+| `lean_diagnostic_messages` | 9 | the write-compile-fix loop on three files, two of them new | 2 to 32 s (the first 32 s) |
+| `lean_goal` | 1 | the state after a `norm_num` step; the proof had already gone through, so it changed nothing | 19 s, sent together with a diagnostics call on the same file |
+| `lake build` (Bash) | 3 | one file after its import changed (26 s); two full builds, the last before the checks | full build 20 s in its own log; the last one is part of a 100 s call with the other checks |
+
+- Loaded but never called: `lean_multi_attempt`, `lean_local_search`, `lean_verify`, `lean_hover_info`, `lean_file_outline`, `lean_run_code`. Lemmas were found by grep or known; axioms were checked by `scripts/CheckAxioms.lean`.
+- **Failed:** no call failed or timed out (`timeout_s` was set to 55 each time, under the 60 s limit of the session).
+- **Slow:** nothing beyond the times above.
+- **Wrong or stale:** nothing seen. Files were edited on disk between calls, and each answer fitted the new text. After the import of `ShrinkPoisson` changed, that import was built with `lake` first; whether the tool alone would have coped was not tried.
+  The files reported clean also passed the full `lake build`.
+- **Output:** up to 6,800 characters a call, because an error prints the whole context; one failed `lake build` gave 4,900 after filtering, mostly replayed warnings of other files.
+- **Lean errors met** (ours, not the tools'): a changed `MemLp` projection, one declaration over the heartbeat limit (split in two), three rewrites that did not match, a tactic that ran on too many goals, one `fun_prop` goal unfolded too far.
+- **New Lean proofs were written:** yes, no `sorry`: `Price/ShrinkLarge.lean` and `Price/ShrinkUndecided.lean` (new), and two results added to `Distribution/ShrinkPoisson.lean`.
+- For the comparison: this chat also ran seven short Python calculations, two literature searches and the ledger for a finding. No subagent was used. The usage share and the verdict are left to a separate chat.

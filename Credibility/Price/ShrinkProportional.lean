@@ -17,7 +17,7 @@ The plugged-in variance is `Ws + (1 − W)p`; `W = 0` is full pooling.
   the sign does not decide: with a gamma level and claims of one size full pooling is the Bayes rate (known), so best of all.
 
 **Local only.** The sign is about small `W`. It does not say how much trust is best, nor whether the own variance alone beats full pooling: in simulated worlds with a positive balance that goes both ways, and
-the gain can be tiny (Finding 192). That Poisson claim counts meet the assumptions is in `Distribution/ShrinkPoisson`; nothing here assumes a law.
+the gain can be tiny (Finding 192; for a fixed larger `W` see `ShrinkLarge` and `ShrinkUndecided`). That Poisson claim counts meet the assumptions is in `Distribution/ShrinkPoisson`; nothing here assumes a law.
 -/
 
 open MeasureTheory ProbabilityTheory Finset Filter Topology
