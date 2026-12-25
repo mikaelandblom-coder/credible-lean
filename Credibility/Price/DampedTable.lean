@@ -238,6 +238,29 @@ theorem posDef_dampedCov (hτ : 0 < τ2) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (hS
     ((hS.smul hθ0).add ((PosSemidef.diagonal hv).smul (sub_nonneg.mpr hθ1)))
     (PosDef.one.smul hτ)
 
+/-- The factor-two condition on a damped table: it holds if
+`cᵀΣc ≤ 2(1 - θ)Σᵢvᵢcᵢ² + τ²|c|²` for every contrast `c`, whatever `Σ̂ ⪰ 0` is. -/
+lemma dampedCov_contrast_le (hτ : 0 < τ2) (hθ0 : 0 ≤ θ) (hS : S.PosSemidef)
+    (h : ∀ c : J → ℝ, ∑ i, c i = 0 →
+      c ⬝ᵥ (V *ᵥ c) ≤ 2 * (1 - θ) * ∑ i, V i i * c i ^ 2 + τ2 * ∑ i, c i ^ 2)
+    (c : J → ℝ) (hc : ∑ i, c i = 0) :
+    c ⬝ᵥ ((V + τ2 • 1) *ᵥ c) ≤ 2 * (τ2 / τ2) * (c ⬝ᵥ (dampedCov τ2 θ S V *ᵥ c)) := by
+  have h1 : c ⬝ᵥ c = ∑ i, c i ^ 2 := by simp only [dotProduct, sq]
+  have hSc : 0 ≤ c ⬝ᵥ (S *ᵥ c) := by simpa using hS.dotProduct_mulVec_nonneg c
+  rw [dotProduct_dampedCov_mulVec, div_self hτ.ne', add_mulVec, smul_mulVec, one_mulVec,
+    dotProduct_add, dotProduct_smul, smul_eq_mul, h1]
+  nlinarith [h c hc, mul_nonneg hθ0 hSc]
+
+/-- Independent cohorts and `θ ≤ 1/2` meet the condition of `dampedCov_contrast_le`. -/
+lemma damped_indep_bound_of_half {v : J → ℝ} (hτ : 0 < τ2) (hθ : θ ≤ 1 / 2) (hv : ∀ i, 0 ≤ v i)
+    (c : J → ℝ) (_ : ∑ i, c i = 0) :
+    c ⬝ᵥ (diagonal v *ᵥ c)
+      ≤ 2 * (1 - θ) * ∑ i, diagonal v i i * c i ^ 2 + τ2 * ∑ i, c i ^ 2 := by
+  simp only [mulVec_diagonal, dotProduct, diagonal_apply_eq, mul_sum, ← sum_add_distrib]
+  refine sum_le_sum fun i _ => ?_
+  nlinarith [mul_nonneg (hv i) (sq_nonneg (c i)), mul_nonneg hτ.le (sq_nonneg (c i)),
+    mul_nonneg (sub_nonneg.mpr hθ) (mul_nonneg (hv i) (sq_nonneg (c i)))]
+
 /-- **Finding 132(b), Corollary 2, any noise covariance `Σ`.** Damp any estimate `Σ̂ ⪰ 0` by
 `θ ∈ [0, 1]`, with `τ²` and the variances `vᵢ = Σᵢᵢ` known. If
 `cᵀΣc ≤ 2(1 - θ)Σᵢvᵢcᵢ² + τ²|c|²` for every contrast `c`, the fitted rate is no worse than the
@@ -248,12 +271,8 @@ theorem sumMse_damped_le (hτ : 0 < τ2) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (hS
       c ⬝ᵥ (V *ᵥ c) ≤ 2 * (1 - θ) * ∑ i, V i i * c i ^ 2 + τ2 * ∑ i, c i ^ 2) (a : J → ℝ) :
     sumMse (V + τ2 • 1) τ2 (contrastFit (dampedCov τ2 θ S V) τ2 a)
       ≤ sumMse (V + τ2 • 1) τ2 (fun _ => a) := by
-  refine sumMse_contrastFit_le (posDef_dampedCov hτ hθ0 hθ1 hS hv) hτ (fun c hc => ?_) a
-  have h1 : c ⬝ᵥ c = ∑ i, c i ^ 2 := by simp only [dotProduct, sq]
-  have hSc : 0 ≤ c ⬝ᵥ (S *ᵥ c) := by simpa using hS.dotProduct_mulVec_nonneg c
-  rw [dotProduct_dampedCov_mulVec, div_self hτ.ne', add_mulVec, smul_mulVec, one_mulVec,
-    dotProduct_add, dotProduct_smul, smul_eq_mul, h1]
-  nlinarith [h c hc, mul_nonneg hθ0 hSc]
+  exact sumMse_contrastFit_le (posDef_dampedCov hτ hθ0 hθ1 hS hv) hτ
+    (dampedCov_contrast_le hτ hθ0 hS h) a
 
 /-- `z ≥ 1 - 1/s` for `z = τ²/(τ² + v)` says `(s - 1)v ≤ τ²`. -/
 lemma one_sub_inv_le_z_iff {v s : ℝ} (hτ : 0 < τ2) (hv : 0 ≤ v) (hs : 0 < s) :
@@ -282,12 +301,8 @@ theorem sumMse_damped_indep_le_of_half {v : J → ℝ} (hτ : 0 < τ2) (hθ0 : 0
     (hθ : θ ≤ 1 / 2) (hS : S.PosSemidef) (hv : ∀ i, 0 ≤ v i) (a : J → ℝ) :
     sumMse (diagonal v + τ2 • 1) τ2 (contrastFit (dampedCov τ2 θ S (diagonal v)) τ2 a)
       ≤ sumMse (diagonal v + τ2 • 1) τ2 (fun _ => a) := by
-  refine sumMse_damped_le hτ hθ0 (by linarith) hS (fun i => by simpa using hv i)
-    (fun c _ => ?_) a
-  simp only [mulVec_diagonal, dotProduct, diagonal_apply_eq, mul_sum, ← sum_add_distrib]
-  refine sum_le_sum fun i _ => ?_
-  nlinarith [mul_nonneg (hv i) (sq_nonneg (c i)), mul_nonneg hτ.le (sq_nonneg (c i)),
-    mul_nonneg (sub_nonneg.mpr hθ) (mul_nonneg (hv i) (sq_nonneg (c i)))]
+  exact sumMse_damped_le hτ hθ0 (by linarith) hS (fun i => by simpa using hv i)
+    (damped_indep_bound_of_half hτ hθ hv) a
 
 /-! ### Equal variances and correlation `ρ` -/
 
