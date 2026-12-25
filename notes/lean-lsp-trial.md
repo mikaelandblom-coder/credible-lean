@@ -1,6 +1,6 @@
 # Trial of lean-lsp-mcp: baseline and plan (2026-12-25)
 
-Tool: <https://github.com/oOo0oOo/lean-lsp-mcp> (MIT, "beta" per its README). Set up 2026-12-25 (step 1 below); not yet tried on a task.
+Tool: <https://github.com/oOo0oOo/lean-lsp-mcp> (MIT, "beta" per its README). Set up 2026-12-25 (step 1 below), load checked the same day; not yet tried on a task.
 
 ## Baseline: one Lean chat (roadmap 2q, Finding 191; transcript session_01XPXm16KyuuMErL7XdRw2mG)
 
@@ -49,11 +49,25 @@ Threshold set before counting: builds plus lemma searches at least 25 % of usage
   for approval, only when it has a single repository and is not a project thread; a server that
   fails to start leaves the session running without its tools.
 
-Still to check in fresh chats:
-- lean: `lean-lsp` is connected (`/mcp`, or its tools turn up in ToolSearch), a call works, the
-  four search tools are absent, and whether tool calls ask for permission on the phone.
+## Check in Claude Code (2026-12-25, a fresh chat in lean; no `.lean` file changed; not the trial)
+
+One chat, two file calls, after the session's background `lake build` had finished (no errors; it
+built 78 `Credibility` modules on top of the snapshot).
+
+- The server loaded from `.mcp.json`; its tools turned up in ToolSearch. It was already running
+  while `lake build` still was.
+- The four remote search tools did not turn up, neither by name nor in a keyword search.
+- `lean_diagnostic_messages` on `Credibility/Core/BuhlmannStraub.lean`, the first call: 11.0 s by
+  the transcript's timestamps, success, no diagnostics.
+- A second call, on `Credibility/ForMathlib/Matrix/Hadamard.lean`: 6.6 s, two unused-`simp`-argument
+  warnings at lines 29 and 30, the places the build log gives. So it does report diagnostics.
+- Permission: the session was in auto mode, no stored rule allows these tools that the chat saw,
+  and both calls ran with no refusal. Whether the phone showed a prompt cannot be seen from the chat.
+
+Still to check:
+- The owner: was there a permission prompt for these calls? And do other permission modes ask?
 - Default: the chat starts and works as before, with the server only reported as failed.
-- Whether the first call right after start is slow or fails when the snapshot is behind `main`.
+- A file call made before `lake build` has finished.
 - Memory with several files open (not measured; 15 GB machine).
 
 The script runs for anyone who opens the repo in Claude Code and approves the server. Lean code
