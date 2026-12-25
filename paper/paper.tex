@@ -2307,7 +2307,7 @@ Everything in this section is about the best
 blend with \emph{fixed} weights: $z_j$ and $b_j$ computed from the true
 moments, then applied to the data. A fitted model's weights depend on the
 data, so it is a non-linear estimator and is not bound by that floor; under
-heavy-tailed noise it can do slightly better (Section~\ref{sec:estimation}).
+heavy-tailed noise it can do slightly better (a simulated example: \study{9}; Section~\ref{sec:estimation}).
 The app therefore calls the floor ``the best fixed blend''.
 
 \paragraph{Given the levels.}
@@ -2323,19 +2323,17 @@ with the smallest total error weights the levels by $u_j(1 - z_j)^2$, and the sa
 estimates minimise the estimated error: the collective mean of the observed best predictor (Jiang,
 Nguyen and Rao 2011). The small cohorts count most, the opposite
 of the weights $\propto z_j$ that are best on average over interchangeable levels. Both are right,
-for different questions, but as a fit the averaged answer wins. Even when levels trend with
-volume, the plug-in gains at most a few per cent, it breaks balance, and with per-cohort variances it
-is much worse: the theorem holds the collective mean fixed, while as an estimate it is noisiest
-exactly where those weights put it. If the data do show levels trending with volume (rare once
-the tariff carries a size factor), model the trend directly, as a column in the design
-(\hb{res:blup}{30}): it gains far more when the trend is there and has a visible price when it is
-not (\study{59}--\study{62}). With known moments the border is the same for every cohort: the slope squared against
+for different questions. As a fit the second is no free gain. The theorem holds the collective mean fixed, while as an estimate it is noisiest
+exactly where those weights put it, and the rates are no longer balanced for the volumes (\hb{res:balance}{10}). Computed exactly with known moments:
+in portfolios with a strong trend of the levels with volume it lowered the error by $2$ to $15\%$, without a trend it raised it by $0.4$ to $1.8\%$, and with noise
+variances up to $256$ times apart by $14$ to $58\%$ (\study{59}). If the data show levels trending with volume,
+model the trend directly, as a column in the design (\hb{res:blup}{30}). With known moments the border is the same for every cohort: the column pays exactly when the slope squared exceeds
 the variance of its estimate (\hb{res:columnWorth}{64}).
 
-The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{26}, \finding{105}). An interval from the average error therefore covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%, whatever the noise law (\study{159}; under normal noise the coverage is a formula, in Lean). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) repair the average coverage, not the cohort's; no distribution-free interval given the level exists in general. Report the given-level error next to each cohort.
+The average error is also not a given cohort's error. Given its level, the blend's error is $z_j + (1 - z_j)\xi_j^2$ times the average, $\xi_j = (\theta_j - \mu)/\tau$ the level in level-sds from the collective: below the average for a central cohort, above it outside one level-sd (\hb{res:givenLevelRatio}{26}, \finding{105}). An interval from the average error is therefore too wide for a central cohort and too narrow for an outlying one. Under normal noise its coverage is a formula (the same result; proved in Lean): at $z = 0.38$ a $95\%$ interval holds the level of a cohort at the collective mean more than $99\%$ of the time, and that of a cohort $2.5$ level-sds away about half of the time. A simulated example with fitted parameters and three noise laws shows the same pattern (\study{159}). Bootstrap intervals (Chatterjee, Lahiri and Li 2008) and split-conformal ones (Zhang and Tuoto 2026) are built to be right on average over the cohorts, not for each cohort; no distribution-free interval given the level exists in general (a known result, cited by Zhang and Tuoto). Report the given-level error next to each cohort.
 
 \paragraph{One-sided loss.}
-When underpricing costs more than overpricing, second moments no longer settle the premium, but the blend still carries it. Under the exponential (LINEX) loss $e^{ae} - ae - 1$ on the shortfall (Varian 1975; Zellner 1986) and normal noise, the best loading for one cohort is its own bias $(1-w)(\theta_j - \mu)$ plus $\tfrac a2 w^2 D$, an oracle that needs $\theta_j$; averaged over normal levels the best linear premium is the blend plus $\tfrac a2$ times the average error $zD$, so an outlying cohort's underpricing is the price of not knowing its level and needs no level-dependent loading (\hb{res:linex}{27}, \study{160}). A loading that grows with the distance from the collective pays only when the levels are skewed. There the upper tail of the level law decides (\hb{res:linexTail}{28}): the expected loss of a premium with weight $w < 1$ on the cohort's mean is finite iff the levels have an exponential moment at $a(1-w)$, so with lognormal or Pareto levels every shrunk premium has infinite expected loss and no loading repairs it. Check the tail before using an exponential loss. With gamma levels and count data the loading is multiplicative: the Bayes premium is $\text{blend}\cdot g(a zD/\mu)$ with $g(c) = -\log(1-c)/c$ (the gamma--Poisson LINEX rule is classical; the credibility form and the heavy-tail criterion are new here; \study{161}).
+When underpricing costs more than overpricing, second moments no longer settle the premium, but the blend still carries it. Under the exponential (LINEX) loss $e^{ae} - ae - 1$ on the shortfall (Varian 1975; Zellner 1986) and normal noise, the best loading for one cohort is its own bias $(1-w)(\theta_j - \mu)$ plus $\tfrac a2 w^2 D$, an oracle that needs $\theta_j$; averaged over normal levels the best linear premium is the blend plus $\tfrac a2$ times the average error $zD$, so an outlying cohort's underpricing is the price of not knowing its level and needs no level-dependent loading (\hb{res:linex}{27}, \study{160}). With normal levels and known parameters no other premium, linear or not, does better on average (the Bayes premium of Zellner 1986; by hand). With skewed levels the upper tail of the level law decides (\hb{res:linexTail}{28}): the expected loss of a premium with weight $w < 1$ on the cohort's mean is finite iff the levels have an exponential moment at $a(1-w)$, so with lognormal or Pareto levels every shrunk premium has infinite expected loss and no loading repairs it. Check the tail before using an exponential loss. With gamma levels and count data the loading is multiplicative: the Bayes premium is $\text{blend}\cdot g(a zD/\mu)$ with $g(c) = -\log(1-c)/c$ (the gamma--Poisson LINEX rule is classical; the credibility form and the heavy-tail criterion are new here; \study{161}).
 
 \watch
 \begin{itemize}
@@ -2348,7 +2346,7 @@ When underpricing costs more than overpricing, second moments no longer settle t
     precise the \emph{estimated} parameters are depends on fourth moments,
     which the model leaves free; that is why the best damping and the
     fitted error depend on the noise distribution
-    (\study{7}, \study{21}; Section~\ref{sec:beyond}).
+    (\hb{res:varQuad}{82}, \finding{38}; a simulated example: \study{7}; Section~\ref{sec:beyond}).
   \item \emph{An average over the collective, not a statement about one cohort.} The true mean
     squared error averages over the cohorts' levels. For a given cohort, whose level stands far
     from the collective, the blend is biased towards the collective mean, and an interval built
