@@ -4461,9 +4461,8 @@ Wolf (2017) derive shrinkage for the portfolio's own variance; Frahm and
 Memmel (2010) and Bodnar, Parolya and Schmid (2018) shrink the weights
 directly. \emph{Used:} the lesson, and the constant-correlation structure.
 \emph{Different here:} the error compares the rates with the levels of the
-\emph{same} history, so the plug-in $\hat K$ is worth more as a measurement
-of this history's shocks than as an estimate of the population $K$
-(Section~\ref{sec:estimation}). The same weights are the
+\emph{same} history, so a rule that looks only at the error of the estimated covariances
+cannot be right for the rates (\finding{149}). The same weights are the
 minimum-variance distortionless beamformer of array signal processing.
 
 \paragraph{Error of a fitted model in reserving.}
@@ -4538,7 +4537,7 @@ was read in full or only from an abstract or summary.
   van Rijn, Weber and Merz (2026); Fisher (1958) & They cluster credibility
   estimates with plain $k$-means & full \\
 % novelty: N8 2026-12-23
-  Skewed claims make fits with a variance per region under-price; a pooled variance removes it (\finding{35}) &
+  Skewed claims can make fits with a variance per region under-price; Bühlmann--Straub, which balances in every data set, has no portfolio bias (\finding{35}) &
   Hamman et al.\ (2018); Doncaster and Spake (2018); Wang and Fuller (2003) &
   Same mechanism, an estimated weight correlated with what it weights (meta-analysis); Wang and Fuller
   give the MSE with estimated area variances, and whether they treat skew was not checked; Hamman et al.\ and Doncaster
