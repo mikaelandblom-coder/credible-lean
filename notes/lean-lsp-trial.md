@@ -62,7 +62,7 @@ built 78 `Credibility` modules on top of the snapshot).
 - A second call, on `Credibility/ForMathlib/Matrix/Hadamard.lean`: 6.6 s, two unused-`simp`-argument
   warnings at lines 29 and 30, the places the build log gives. So it does report diagnostics.
 - Permission: the session was in auto mode, no stored rule allows these tools that the chat saw,
-  and both calls ran with no refusal. Whether the phone showed a prompt cannot be seen from the chat.
+  and both calls ran with no refusal. The owner: the phone did not ask for permission.
 
 ## Check in Default (2026-12-25)
 
@@ -75,7 +75,7 @@ A fresh Default chat (started by another session, one repository):
   and `uvx` are installed there but `~/.cache/uv` did not exist, so the script stopped before `uvx`.
 
 Still to check:
-- The owner: was there a permission prompt for these calls? And do other permission modes ask?
+- Whether permission modes other than auto ask.
 - A file call made before `lake build` has finished.
 - Memory with several files open (not measured; 15 GB machine).
 
