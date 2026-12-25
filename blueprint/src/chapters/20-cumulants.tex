@@ -1106,6 +1106,7 @@ price needs their covariances.
 
 \begin{theorem}[A table damped halfway never loses]\label{thm:Core_dampedCov}
   \lean{Credibility.Core.dotProduct_dampedCov_mulVec, Credibility.Core.posDef_dampedCov,
+        Credibility.Core.dampedCov_contrast_le, Credibility.Core.damped_indep_bound_of_half,
         Credibility.Core.sumMse_damped_le, Credibility.Core.one_sub_inv_le_z_iff,
         Credibility.Core.sumMse_damped_indep_le, Credibility.Core.sumMse_damped_indep_le_of_half,
         Credibility.Core.dotProduct_equicorr_mulVec, Credibility.Core.sumMse_damped_equicorr_le,
@@ -1150,6 +1151,85 @@ price needs their covariances.
   estimate $\hat\Sigma$ (Theorem~\ref{thm:Core_dampedCov_sharp}). The theorems take $\hat K$ as given, so they hold for any estimate
   independent of $y$. By hand, not in Lean: with estimated variances few periods still hurt, and the best $\theta$ is not determined by
   $J/n$, $z$ and the average squared correlation. See \texttt{notes/worth-damped-table.md}.
+\end{remark}
+
+\begin{definition}[Blend around any average]\label{def:Core_blendAround}
+  \lean{Credibility.Core.weightedMse, Credibility.Core.ownMinusAvg, Credibility.Core.blendAround, Credibility.Core.tilt}
+  \leanok
+  \uses{def:Core_contrastFit}
+  For an average $a$ and factors $z$, cohort $j$ gets $a^\top y + z_j(y_j - a^\top y)$. Its error is added over the cohorts with weights
+  $u_j$ ($u = \mathbf 1$: the sum used for the fitted rate). $w = u\circ z - (\sum_i u_iz_i)\,a$ is what $a$ lacks to be proportional to $u \circ z$.
+\end{definition}
+
+\begin{lemma}[Contrasts of the blend]\label{lem:Core_blendAround}
+  \lean{Credibility.Core.weightedMse_one, Credibility.Core.blendWeight_eq_blendAround,
+        Credibility.Core.sum_ownMinusAvg, Credibility.Core.sum_smul_ownMinusAvg, Credibility.Core.sum_tilt}
+  \leanok
+  \uses{def:Core_blendAround}
+  With GLS weights for $a$ this is the thesis's blend. The weights $e_j - a$ of $y_j - a^\top y$ and $w$ sum to zero, and
+  $\sum_j u_jz_j(e_j - a) = w$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Direct computation with $\sum_j a_j = 1$.
+\end{proof}
+
+\begin{theorem}[The blend against its average]\label{thm:Core_blendAround}
+  \lean{Credibility.Core.weightedMse_blendAround_sub, Credibility.Core.sum_contrast_part_nonpos,
+        Credibility.Core.weightedMse_blendAround_le, Credibility.Core.sum_sq_mul_le_of_le,
+        Credibility.Core.weightedMse_blendAround_damped_indep_le_of_half,
+        Credibility.Core.weightedMse_blendAround_le_add}
+  \leanok
+  \uses{def:Core_blendAround, def:Core_dampedCov}
+  $\mathrm{MSE}(\text{blend}) - \mathrm{MSE}(a^\top y)
+   = \sum_j u_j\bigl(z_j^2\operatorname{Var}(y_j - a^\top y) - 2\tau^2z_j(1-a_j)\bigr) + 2w^\top Ka$. Suppose
+  $c^\top Kc \le 2(\tau^2/\hat\tau^2)\,c^\top\hat Kc$ for every contrast $c$ and
+  $\sum_j u_jz_j^2\,\widehat{\operatorname{Var}}(y_j - a^\top y) \le \hat\tau^2\sum_j u_jz_j(1-a_j)$ (true if every $z_j \ge 0$ is at most the
+  best factor on $\hat K$). Then the blend is no worse than the average if $a \propto u\circ z$; for any $a$ it loses at most
+  $2\sqrt{2(\tau^2/\hat\tau^2)\,w^\top\hat Kw\cdot a^\top Ka}$. For independent cohorts with known variances a table damped by
+  $\theta \le 1/2$ meets the condition.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blendAround, thm:Core_dampedCov}
+  Expand; the cross terms with the average add up to $2w^\top Ka$, zero if $a \propto u\circ z$. The $e_j - a$ and $w$ are contrasts: use the
+  condition on each, and Cauchy--Schwarz for $w^\top Ka$.
+\end{proof}
+
+\begin{theorem}[No other average is protected]\label{thm:Core_blendAround_necessary}
+  \lean{Credibility.Core.exists_lt_weightedMse_blendAround}
+  \leanok
+  \uses{def:Core_blendAround}
+  Let $\sum_j a_j = 1$ and $a \not\propto u\circ z$ ($w \ne 0$). For every noise covariance $V \succ 0$ there is $V' \succ 0$ with
+  $c^\top V'c = c^\top Vc$ for every contrast $c$ under which the blend is worse than the average.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_blendAround, thm:Core_blendAround}
+  $V' = V + r\mathbf 1^\top + \mathbf 1r^\top + m\mathbf 1\mathbf 1^\top$ with $r = \ell w$ changes no contrast and adds $2\ell|w|^2$ to the
+  difference; $m = r^\top V^{-1}r + 1$ keeps it positive definite.
+\end{proof}
+
+\begin{theorem}[Two examples for the blend with GLS weights]\label{thm:Core_blend_examples}
+  \lean{Credibility.Core.glsWeight_eq_of_mulVec_const, Credibility.Core.bestZ_eq_of_glsWeight,
+        Credibility.Core.lt_sumMse_blend_exact_differences, Credibility.Core.lt_sumMse_blend_damped_half}
+  \leanok
+  \uses{def:Core_dampedCov, def:Core_contrastFit}
+  Average and factors from the same $\hat K$. (i) Three cohorts, $\hat K$ gives every difference its true variance: the fitted rate is no worse
+  than the average, the blend is worse. (ii) Three independent cohorts, true variances, table damped by $\theta = 1/2$: the blend is worse.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_contrastFit, thm:Core_dampedCov}
+  Explicit numbers.
+\end{proof}
+
+\begin{remark}[Finding 196: the blend on a wrong table]\label{rem:Core_blendAround}
+  \uses{thm:Core_blendAround, thm:Core_blendAround_necessary, thm:Core_blend_examples}
+  Finding 132's condition does not carry over to the blend with GLS weights (Theorem~\ref{thm:Core_blend_examples}). It does when the average is
+  weighted by credibility (Theorem~\ref{thm:Core_blendAround}), and for no other average (Theorem~\ref{thm:Core_blendAround_necessary}). The
+  guarantee is against the blend's own average, which may be the worse one: in both examples the blend with GLS weights has the smaller
+  error of the two (computed, not in Lean). The losses found by simulation are under one percent.
 \end{remark}
 
 \begin{definition}[First-order variance of corrBS's $\hat z$]\label{def:zHatVarCorr}

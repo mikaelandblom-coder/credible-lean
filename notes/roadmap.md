@@ -110,7 +110,7 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
   very unequal volumes (195; the good constants need normal-like claims). Open: three or more correlated cohorts of unequal volume; how skewed claims may be.
 - **(d) Is the fitted rate worth it?** (Findings 127, 128, 129, 131, 132.) Exact for balanced data (127, 128), a limit for any
   noise covariance (129, normal data). A whole estimated table: 131 (exact moments for any
-  `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). Open: 132 (a), (b) in Lean; the same for the blend; a bound for finite `J`.
+  `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). 132 (a), (b) are in Lean; the blend: 196 (the condition holds for an average weighted by credibility, and for no other). Open: a bound for finite `J`.
 
 ### 2h. Main goal: when is a fitted rate safe? (owner, 2026-12-22)
 One theorem for every model: wrong or estimated second moments against the tariff or the average. Would take in 2g (c) and (d)

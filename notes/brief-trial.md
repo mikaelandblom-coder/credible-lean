@@ -108,3 +108,7 @@ Entry:
   - *Ran `brief.py`:* no. The session's clone was 23 commits behind `main` when the Lean work was done and did not have the script or its line in the skill; seen only at the first pull. So this chat says nothing about whether the script gets used.
   - *Still read:* the usual reading by hand, before the pull.
   - *Wrong, cut or missing:* not tried.
+- **2026-12-25, session_01XPXm16CVheHSZwdi2CRWFj, Finding 196** (the blend, left open by 132).
+  - *Ran `brief.py`:* no. The skill was loaded in the same step as the first pull, so the copy shown did not have the line on the script; seen only at the end. Pull before loading the skill.
+  - *Still read:* `DampedTable.lean` whole, parts of `Core.lean`, `Blup.lean`, `Weights.lean`, `Blend.lean`, the note on 132.
+  - *Wrong, cut or missing:* not tried.

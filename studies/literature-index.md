@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-674 papers: 161 full text, 386 abstract only, 95 not read, 32 not stated; 147 in references.tex.
+675 papers: 161 full text, 386 abstract only, 96 not read, 32 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -259,6 +259,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Griffin & Krutchkoff | 1971 | Optimal linear estimators: an empirical Bayes version with application to the binomial distribution | §10do | abstract only | no |
 | Grubbs | 1948 | Rao, C.R. (1970) | §10dk | abstract only | no |
 | Gruber | 1990 | Regression Estimators: A Comparative Study | §10cv | full text | no |
+| Gupta & Kabe | 1997 | Some results for a superiority problem in misspecified restricted linear models | §10dt | not read | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | On the use of posterior regret Γ-minimax actions to obtain credibility premiums | §10bu | abstract only | no |
 | Hachemeister | 1975 | Credibility for regression models with application to trend | §7, §7a, §10e, §10ab, Bibliography | full text | yes |
 | Hall & Maiti | 2006 | On parametric bootstrap methods for small area prediction | §4, §10bt | abstract only | no |
@@ -650,7 +651,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wei & Trenkler | 1995 | Mean square error matrix superiority of empirical Bayes estimators under misspecification | §10cq, §10cv, §10dg | abstract only | no |
 | Weinstein, Ma, Brown & Zhang | 2018 | Group-linear empirical Bayes estimates for a heteroscedastic normal mean | §10di | abstract only | yes |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10dk, §10q | full text | yes |
-| Wen and Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao, §10dr | full text | yes |
+| Wen and Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao, §10dr, §10dt | full text | yes |
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs, §10dp | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
@@ -680,7 +681,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zellner | 1986 | Bayesian Estimation and Prediction Using Asymmetric Loss Functions | §10ah, §10bt | abstract only | yes |
 | Zhang & Wen | 2010 | Multidimensional credibility models with random common effects | §10ao, §10bd | abstract only | no |
 | Zhang, Rubio & Palomar | 2012 | Calibration of high-dimensional precision matrices under quadratic loss | §10cq | abstract only | no |
-| Zhang, Cui & Chen | 2017 | Multidimensional credibility estimators with random common effects and time effects | §8, §10q, §10dk | full text | yes |
+| Zhang, Cui & Chen | 2017 | Multidimensional credibility estimators with random common effects and time effects | §8, §10q, §10dk, §10dt | full text | yes |
 | Zhang & Chen | 2018 | Credibility estimators with dependence structure over risks and time under balanced loss function | §3 | abstract only | yes |
 | Zhang, Wang & Duan | 2019 | The empirical Bayes estimators of the parameter of the Poisson distribution with a conjugate gamma prior under Stein's loss function | §10bu | abstract only | no |
 | Zhang & Wen | 2020 | The Bühlmann–Straub estimation of claim means in random B-F reserve model | §10ax | abstract only | no |

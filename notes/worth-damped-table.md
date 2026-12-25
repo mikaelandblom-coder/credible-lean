@@ -12,7 +12,7 @@ formula in `J/n` and the average correlation can find it. Leaving out one period
 
 `y` the `J` cohort means, `Cov y = K = Σ + tI`, `t = τ²`. Working covariance `K̂ = V̂ + t̂I ≻ 0`, `V̂` any table independent of `y`; `P̂` its contrast matrix
 (`P̂ = K̂⁻¹ − K̂⁻¹11ᵀK̂⁻¹/(1ᵀK̂⁻¹1)`, so `P̂1 = 0`, `P̂K̂P̂ = P̂`). Average `m = aᵀy`, `Σaⱼ = 1`, `a` any weights (they may depend on `K̂`). Fit: `f = m1 + t̂P̂y`; with the GLS weights of `K̂` this is the BLUP on `K̂`.
-MSE is summed over the cohorts with equal weight. Not covered: volume-weighted MSE, and the blend with one `zⱼ` per cohort (the app's rate).
+MSE is summed over the cohorts with equal weight. Not covered here: volume-weighted MSE, and the blend with one `zⱼ` per cohort (the app's rate; see "The blend" at the end).
 
 ## Theorem 1 (any table, any noise covariance; first and second moments only)
 
@@ -96,4 +96,8 @@ These are rankings in the worlds visited, simulated with 80 to 400 portfolios pe
 
 **Rule for an actuary.** Never use the table undamped. Without computation: halfway is a good default (with five periods it still cost up to 22 % against the best), and the plain diagonal was as good when all cohorts rise and fall together. With computation: choose the damping by leaving out one period at a time. With fewer than ten periods also pool the variances.
 
-**Open.** (i) The same for the blend (one `zⱼ` per cohort), which is what the app shows. (ii) Skewed claims. (iii) Volume-weighted MSE.
+**The blend** (one `zⱼ` per cohort, what the app shows; Finding 196, `Credibility/Price/DampedBlend.lean`, S241). Theorem 1(b) does not carry over as it stands. The sum keeps a term `2wᵀKa`, `w = z − (Σzᵢ)a`: the covariance of the average with the differences.
+It is zero for every `K` exactly when the average is weighted by credibility, `a ∝ z`; then the factor-two condition, and "halfway never loses" for independent cohorts, hold for the blend too. For any other average no condition on differences is enough.
+The app's GLS average can therefore lose where the fitted rate cannot; the losses found are small (1.7 % in an example made for it, under 1 % in S241). The protected average is often the dearer one with correlated cohorts, so this is no reason to switch.
+
+**Open.** (i) Skewed claims. (ii) Volume-weighted MSE of the fitted rate (for the blend: 196 covers any weights).
