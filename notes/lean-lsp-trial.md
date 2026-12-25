@@ -186,3 +186,5 @@ useless. What was seen:
   could hardly have halved it. This was thought of after seeing the result (*post hoc*) and does not change the verdict.
 
 **If removed:** delete `.mcp.json` and `scripts/lean_mcp.sh`.
+
+**Removed 2026-12-25** (owner): both files are deleted. To try again, restore them from commit `999d06c`.
