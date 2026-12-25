@@ -707,10 +707,10 @@ simple.
 
 Three separate questions. \emph{Optimal?} Yes: for squared error and the true $K$ the
 GLS weights are the best linear unbiased ones, negative entries included, and no
-constrained weights do better. \emph{Stable?} Not guaranteed: with an estimated
-$\hat K$ negative or large weights amplify its errors, and constraining $b \ge 0$ does
-not stop $z < 0$ in fits (\study{145}): with $b \ge 0$ imposed, $z_j \ge 0$ on every cohort with $b_j > 0$, and $z_j < 0$ only on an excluded cohort ($b_j = 0$) whose multiplier exceeds $\tau^2$ (\finding{93}); what helps is a $\hat K$ with few parameters
-(one $\hat\rho$, Section~\ref{sec:estimation}) and a look at the spread of $b$ (Section~\ref{sec:conclusion}).
+constrained weights do better. \emph{Stable?} Not guaranteed: an error in an estimated
+$\hat K$ acts through the weights that are used (\hb{res:totalGate}{66}), so large weights of either sign amplify it. Constraining $b \ge 0$ does
+not rule out $z < 0$: $z_j \ge 0$ on every cohort with $b_j > 0$, and $z_j < 0$ exactly on an excluded cohort ($b_j = 0$) whose multiplier exceeds $\tau^2$ (\finding{93}).
+Section~\ref{sec:conclusion} lists what to look at before using a fitted $\hat K$.
 \emph{Acceptable in practice?} A cohort's premium can fall when another cohort's
 experience rises, which is hard to explain to an underwriter or a regulator; if that
 rules it out, restrict the weights knowingly and accept the loss, and report $c_j$
@@ -721,9 +721,9 @@ next to $z_j$ (Section~\ref{sec:z}).
 Read the cohorts as assets and $K$ as the
 covariance of their returns: $b$ is then the global minimum-variance
 portfolio, the most studied object in portfolio theory. Its main lesson
-carries over: weights computed from an \emph{estimated} $K$ are noisy, and
+is that weights computed from an \emph{estimated} $K$ are noisy, and that
 shrinking them pays when the shrinkage is chosen for the loss you actually
-care about (Section~\ref{sec:estimation}).
+care about (Ledoit and Wolf 2004, 2017). Section~\ref{sec:estimation} takes up what carries over.
 
 \watch
 \begin{itemize}
@@ -874,11 +874,12 @@ $\hmu$. Report $c_j$ next to $z_j$. And if you want to restrict anything,
 restrict the blend, not $z_j$: clipping $z_j$ to $[0, 1]$ is what loses
 accuracy here. The same holds for an estimated $\hat z_j$ taken from other data (held out
 or cross-fitted): clipping it never hurts on average, for every held-out $\hat z_j$, exactly when the best $z_j$ lies in
-$[0, 1]$ (\hb{res:clipZ}{16}). But the best $z_j$ is unknown, and the costs are lopsided:
-in the app's worlds, where the best $z_j$ never exceeds $1.02$, clipping the in-sample
-$\hat z_j$ changes the error by at most a tenth of a point either way, while clipping a
-true $z_1 = 1.74$ costs $30\%$ (\finding{36}, \study{83}). So
-don't clip by default. With three or more cohorts $z_j$ is singular only when every
+$[0, 1]$ (\hb{res:clipZ}{16}). When it lies outside, clipping can be
+expensive: moving a best $z_1 = 1.74$ to $1$ costs $30\%$ (\finding{36}). The best $z_j$ is unknown, so
+neither clipping nor keeping is safe in general. Before clipping, compare the noise the cohort shares with
+the rest with its own (\hb{res:ownWeight}{15}); on a fitted $\hat K$ this describes the fitted
+optimum only. For a factor fitted on the same data nothing is proved either way (open question,
+\S\ref{sec:open}). With three or more cohorts $z_j$ is singular only when every
 other weight is zero, so the singularity needs $b = e_j$; a negative $z_j$ needs only $b_j > 1$,
 which happens smoothly with three or more cohorts (e.g.\ $\tau^2 = 1$, noise sd $(1, 4, 10)$,
 $\rho_{12} = 0.75$, cohort~3 independent: $b \approx (1.06, -0.08, 0.02)$ and
@@ -896,7 +897,7 @@ $Z_- = s + (1-s)Z \in [0, 1)$, which needs no clipping (Parodi and Bonche's sett
 \begin{itemize}
   \item \emph{In a fitted model, look twice at extreme factors.} With the
     true parameters a large or negative $z_j$ is right. With estimated
-    ones it more often means that $\hat K$ is close to singular, typically
+    ones it can also mean that $\hat K$ is close to singular, for instance
     through $\hat\rho$ close to one or $\hat\tau^2$ close to zero
     (Section~\ref{sec:estimation}).
   \item \emph{$v_j$ is the noise of the cohort's estimate,} after averaging
@@ -996,9 +997,9 @@ error is $+4.9\%$ in the typical error, $+34\%$ is $+16\%$. In data: to first
 order the blend's error moves with the noise variance at elasticity $z$, so
 $+10\%$ is what losing about $0.1/(z + 0.1)$ of the cohort's data does
 ($11\%$ at $z = 0.8$, $33\%$ at $z = 0.2$). Two cautions: these are averages
-over cohorts (\finding{105}), and a fitted model adds errors of a few to tens of
-percent of its own (\finding{45}, \finding{57}, \finding{58}), so a difference
-under about $10\%$ between true-parameter rules may not survive estimation.
+over cohorts (\finding{105}), and a fitted model adds an error of its own, first order in
+\hb{res:bsPrice}{74}: in the twenty-cohort example of \finding{58} Bühlmann--Straub's is $10.6\%$ of the
+best blend's. A difference of that size between true-parameter rules may not survive estimation.
 
 With many cohorts the single $\delta$ is crude, and the sharp bound uses the
 smallest and largest eigenvalues of the correlation table separately
@@ -1011,8 +1012,8 @@ $56\%$ for three and $104\%$ for five; at $r = 0.2$ and three cohorts it is
 $8\%$. These are worst cases over $\tau^2$ and the noise variances, reached
 when $\tau^2$ is small and cohorts are very unequal. In the example above
 the exact costs are $14.3\%$, $9.2\%$ and $0.4\%$, against $2.8\%$, $3.1\%$
-and $0.1\%$ for the blend form (Section~\ref{sec:blup}). So with the true
-parameters, getting the correlation into $K$ matters more than going beyond
+and $0.1\%$ for the blend form (Section~\ref{sec:blup}). So in this
+example, with the true parameters, getting the correlation into $K$ matters more than going beyond
 the blend. Damping the correlations halfway instead of dropping them cuts
 the three-cohort worst case at $r = 0.5$ from $56\%$ to $12.5\%$, and the
 same bound covers every damping factor.
@@ -1051,15 +1052,16 @@ negative weight on its own data.
   \item \emph{The formulas look classical, but the inputs are not.} In the
     two-cohort and equal-covariance forms, a cohort's ``noise'' is reduced
     by what it shares with the others, so its factor depends on them.
-  \item \emph{Forcing one covariance on unequal cohorts backfires.} As a
-    fitted model, a single covariance for all pairs gives exploding factors
-    when volumes differ; the app offers it only with that warning
-    (\app{Regions: Fits}, ``common'').
+  \item \emph{Forcing one covariance on unequal cohorts can backfire.} As a
+    fitted model, a single covariance for all pairs gives unbounded factors near some $\tau^2$
+    once the average covariance exceeds the largest cohort's own noise. A volume ratio of at most $1/\rho$ rules
+    that out; a largest cohort more than $1/\rho^2$ times every other forces it (\finding{56}).
+    The app offers this fit only with that warning (\app{Regions: Fits}, ``common'').
   \item \emph{The price of ignoring correlation is for true parameters.}
     With fitted ones the comparison can turn: where there is no
-    correlation, the full table with a variance per cohort loses a little to plain
-    Bühlmann--Straub (Section~\ref{sec:estimation}, \study{6}). Use the bound as a quick ``can I ignore it?'' test, with $\hat\rho$
-    in place of $\rho$.
+    correlation, fitting one adds to Bühlmann--Straub's price, by one part in $JT - 1$ for equal volumes
+    (first order, no excess kurtosis, $\hat\rho$ not cut at zero; \finding{57}) and by more when volumes differ
+    (\finding{58}). The bound with $\hat\rho$ in place of $\rho$ is a quick look at what is at stake, not a guarantee.
 \end{itemize}
 
 \see{\hb{res:diag}{6}, \hb{res:ignoreCorr}{18}, \hb{res:bs}{8}, \hb{res:two}{13}, \hb{res:equalcov}{17}, \hb{res:blup}{30} ·
@@ -1097,26 +1099,18 @@ negative weight: for cohort~1 it puts $(0.974, 0.079, -0.052)$ on the three
 estimates where the blend puts $(0.960, 0.032, 0.008)$. In general that
 needs every entry of $K$ to be right, where the blend needs only the weights
 and the factor; under one fitted correlation it needs only $\hat\rho$ (next
-paragraph). In simulation the gain survives estimation when $\hat K$ has few
-parameters: plugged into the one-correlation fit of
-Section~\ref{sec:estimation}, the BLUP beats the fitted blend broadly, and
-ties at $\rho = 0$. Errors below are measured against the \emph{floor}, the mean squared error of
-the best blend with fixed weights computed from the true moments (a point is
-one percent of it; Section~\ref{sec:moments} says why a fit can still go
-under it). In 56 worlds with skewed claims, unequal volumes and
-unequal noise variances it was worse in 5, by at most 1.3 points of the floor, and up to
-34 points better (\study{72}, \study{74}). Its weights do pay more than the
-blend's for the same estimated $\hat K$, since they read every off-diagonal
-entry: with unequal noise variances at low volume up to 30 points of the
-floor against a gain of 3--12 (\finding{45}). But that is only the weight
-part of the plug-in error; the cross term (\hb{res:plugIn}{62}) offsets most
-of it. What holds in every world is a bound, not a ranking: if every
+paragraph). These prices are for the true $K$. On a fitted $\hat K$ both rules pay for the
+estimation, and neither always pays less (first order; \hb{res:blupPrice}{65}, \finding{45}), so no
+ranking of the two holds for every portfolio. When $\hat\rho = 0$ they are the same rule. What holds in every world is a bound: if every
 unbiased combination of data and target has between $a$ and $A$ times the variance the fitted table gives it, the
-predictor's error is at most $(a+A)^2/(4aA)$ times the best (\hb{res:workingTable}{19}), so it is
-no worse than the blend wherever the blend loses at least that much. With the rates shifted to balance afterwards the predictor was worse in 2 or 3 worlds, by at most 0.6 points. It does lose to the full damped table, by up to 11 points, when the noise
-variances spread over a factor 256 (\study{229}). On a
-fully estimated $\hat K$ the BLUP is noisy (\app{Regions: Fits}, ``BLUP'';
-\study{30}--\study{32}).
+predictor's error is at most $(a+A)^2/(4aA)$ times the best (\hb{res:workingTable}{19}; the table not fitted on the same data), so it is
+no worse than the blend wherever the blend loses at least that much. Whether the predictor on a one-correlation
+$\hat K$ beats the blend on the same $\hat K$ for portfolios like yours is not known (open question, \S\ref{sec:open});
+Figure~\ref{fig:blup} shows simulated worlds in which it mostly did. A table with few parameters is no safe choice
+in itself: in one simulated world, with noise variances spread over a factor 256, the predictor on the one-correlation $\hat K$ lost by 11
+points to the thesis's blend with every pair estimated and damped (\study{229}). Here and below, a \emph{point} is one percent of the \emph{floor}, the mean squared error of
+the best blend with fixed weights computed from the true moments (Section~\ref{sec:moments} says why a fit can still go
+under it).
 
 \paragraph{The price of a total.}
 For a total $\sum_jv_j\mu_j$ the best weights are the share-weighted sum of the cohorts'
@@ -1131,12 +1125,12 @@ the true weights do give a guarantee, the first-order price times $(1-\varepsilo
 (\hb{res:totalGateTrue}{67}); with a two-sided relative error $\varepsilon$ in $K$ the cost is
 at most $\varepsilon^2/(1-\varepsilon)^2$ of the true weights' own noise variance, $6\%$ at
 $\varepsilon=0.2$ (\hb{res:totalNorm}{68}); a level error adds to it in norm, not in square
-(\hb{res:totalNormL}{69}). All are sharp. In the simulation behind the claim that correlation
-matters more for totals (an exploration, number 158 in the study log and not yet in the ledger: 30 cohorts, very unequal volumes), a structured $\hat K$
-(one-parameter distance decay) is worth about twice as much on a total as on a cohort, and
-shows mainly as a calibrated risk: the diagonal fit states a total's risk $3$--$7$ times too low
-where shocks have the same sign, while the realized error of next year's total improves by at
-most $7\%$; random-sign factors cancel in the sum.
+(\hb{res:totalNormL}{69}). All are sharp. With non-negative shares the total's
+first-order price is at most the share-weighted average of the cohorts' own prices (\finding{102}): an error in $\hat K$ costs a total's premium
+no more than it costs the average cohort's. The total's \emph{risk} is another matter. If every two cohorts' noise has correlation at least $r$,
+independence understates the variance of their sum by at least the factor $1 + r(n_{\mathrm{eff}} - 1)$, with
+$n_{\mathrm{eff}} = (\sum\mathrm{sd})^2/\sum\Var$ (\hb{res:totalVar}{29}); for a US corn county and its neighbours the squared error of the total
+was about three times what independence predicts (Section~\ref{sec:data}).
 
 \paragraph{One example with everything, by hand.}
 
@@ -1168,11 +1162,11 @@ is the Bühlmann--Straub rule built on the diagonal of $K$, scored with the true
 and the blend form costs a third of the error for cohort~1 against the BLUP, which
 puts $(1.103, 0.024, -0.127)$ on the three estimates where the blend puts
 $(1.041, -0.045, 0.004)$. So the small price in the example of \finding{16} (moderate correlation) does not carry
-over: with strong correlation and unequal noise variances the price of the blend form is large. (Numbers computed from the formulas above; not yet an app preset.)
+over: with strong correlation and unequal noise variances the price of the blend form can be large. (Numbers computed from the formulas above; not yet an app preset.)
 
 \paragraph{How the fitted predictor reads.}
 
-The fit recommended in Section~\ref{sec:estimation} has one noise correlation
+The fit of Section~\ref{sec:estimation} has one noise correlation
 $\rho$. When each cohort's share of the volume is stable over the years, its
 $K$ is diagonal plus one term shared by all pairs,
 $K = \mathrm{diag}(\tau^2 + (1-\rho)v_j) + \rho\,\sqrt v\sqrt v^\top$, with $v_j$ the noise
@@ -1195,9 +1189,8 @@ mean is the GLS mean and the predictor is the blend. So:
     $\hat v_j$; no matrix inverse, a spreadsheet will do.
   \item \emph{Its gain comes from unequal noise in the cohort estimates.} Unequal
     volumes alone are enough, so typical data qualify; with equal noise there is
-    nothing to gain. This is why the fitted predictor ties the blend at $\rho = 0$
-    and gains as $\rho$ grows (\study{72}, \study{74}), and why its weights cost most
-    where the noise levels differ most (\finding{45}).
+    nothing to gain. When $\hat\rho = 0$ the fitted
+    predictor is the fitted blend.
   \item \emph{It shows what a wrong shape does.} A shared shock that does not load
     in proportion to $\sqrt{v_j}$, such as a year effect, is removed by the wrong mean, and
     the own data are trusted too much (Section~\ref{sec:data}).
@@ -1208,13 +1201,12 @@ the reading is approximate.
 \begin{figure}[t]
   \centering
   \input{figures/fig-blup}
-  \caption{The fitted BLUP against the fitted blend on the same one-correlation
+  \caption{Where the open question comes from: the fitted BLUP against the fitted blend on the same one-correlation
     $\hat K$, in points of the floor (below zero: the BLUP is better), with
-    $\pm 2$ standard errors. Eight cohorts, five years, gamma noise, 400 draws
-    per world; note the different vertical scales. The BLUP gains
-    as $\rho$ grows and loses nowhere by more than a point. Shifting to balance takes more than half of the gain
-    away, and nearly all of it at app volume with unequal noise variances (Section~\ref{sec:balance}). Data: \study{74},
-    the grid of \study{72}.}
+    $\pm 2$ standard errors. Eight cohorts, five years, gamma noise, 400 simulated draws
+    per world; note the different vertical scales. Solid: rates as fitted; dashed: shifted to balance
+    (Section~\ref{sec:balance}). These are the worlds shown and no others; whether the pattern holds elsewhere is open
+    (\S\ref{sec:open}). Data: \study{74}, the grid of \study{72}.}
   \label{fig:blup}
 \end{figure}
 
@@ -1239,12 +1231,13 @@ $\theta^* = \tfrac12 + \text{gain}/(2S)$ (\hb{res:plugIn_mix}{70}). $S$ can be
 estimated from the data; the gain cannot. Regressing a held-out year's error
 of the blend on the disagreement estimates $\theta^*$ exactly, unless a shock
 that persists across years links the held-out year to the fitted ones
-(\hb{res:plugIn_proxy}{71}, \hb{res:heldOut_bias}{73}). But one year is too
+(\hb{res:plugIn_proxy}{71}, \hb{res:heldOut_bias}{73}). But one year is
 noisy: the choice pays a price of at least $\sigma^2(1 - \rho)$ with equal
-noise levels, whatever the fits (\hb{res:heldOut_price}{72}), which in the
-app's worlds was 5--15 times the gain available when the shocks are independent over the years, and
-2--5 times when they persist (\study{64}). So keep $\theta = 1$,
-the fitted best predictor.
+noise levels, whatever the fits, and beats a fixed fraction only where the squared
+disagreement times the squared distance to the best fraction exceeds that price (\hb{res:heldOut_price}{72}). As a simulated
+example, in worlds of 8 or 20 cohorts the price was 5--14 times what the best fraction could gain over $\theta = 1$ with
+shocks independent over the years, and 2--5 times with shocks that persist (\study{64}). With known moments $\theta^* = 1$,
+the best predictor itself.
 
 \paragraph{Any target, any design.}
 
@@ -1283,30 +1276,29 @@ cohort's periods (\finding{92}): a test on the covariance, not a simulation. The
 force the test: with noise correlated across a cohort's periods, one cohort's level can be priced
 from the means for free while the other's cannot (\finding{120}). Two cases pass it
 under fixed correlation: uncorrelated cohorts, and volumes that grow in proportion. Otherwise
-the price is the exact quadratic form above. With a correlation of $0.6$ or less and one
-cohort growing 20\% a year against a flat one, it is under 1\% (0.16\% at $0.3$, 0.91\% at
-$0.6$); at $0.9$ the same growth costs 6.9\%, and shares that mildly cross
-($(1,1.5;\,1.5,1)$) 17\% (\study{179}). A common shock changes the test (\finding{119}): proportional volumes then
+the price is the exact quadratic form above. Some computed examples, for one of two cohorts
+with $\tau^2 = \sigma^2 = 1$ and known moments: with one
+cohort growing 20\% a year for five years against a flat one the price is 0.16\% at correlation $0.3$, 0.91\% at
+$0.6$ and 6.9\% at $0.9$; with volumes that mildly cross over two years,
+$(1,1.5;\,1.5,1)$, it is 0.4\%, 2.2\% and 17\% (\study{179}). A common shock changes the test (\finding{119}): proportional volumes then
 lose, because the shock does not shrink with volume, and the cohort means are lossless only when each cohort's weighted cell variance is flat
-over time, which with volume shares means constant volumes. For volumes $(1,2;\,2,4)$ and shock variance
-$0.3$--$0.6$ the loss is 2.0--3.9\%; uncorrelated cohorts with an own shock lose 4.0\%.
+over time, which with volume shares means constant volumes. In the same kind of example, volumes $(1,2;\,2,4)$ and shock variance
+$0.3$--$0.6$ lose 2.0--3.9\%, and uncorrelated cohorts with a shock of their own (variance $0.3$, volumes $(1,4;\,4,1)$) lose 4.0\%.
 
 One rule practitioners use is worth spelling out: weighting a cohort's own
 years by recency, $\lambda^{\text{age}}$ (exponential smoothing; Morris
 2026 lets $\lambda$ depend on account size). At a fixed $\lambda$ it is a
 predictor from the cohort's annual means, so its loss is the exact excess
-above. With a persistent monthly factor it costs 6--31\% over the full
-predictor when the factor remembers more than a year, and almost nothing
-when it forgets within one (\study{43}). The full
-predictor does not get its recency from the cohort's own last year, on
-which it puts a nearly flat weight; it reads the common factor from how the
-\emph{other} cohorts moved month by month. And the size-dependent $\lambda$
-comes out of the model for free: when the factor lasts for many months the best $\lambda$ is short for big, precise
-cohorts and long for small ones, set by the noise against the factor's
-variance and persistence (\study{44}). When it forgets within the year, size hardly matters. That the noisier of
+above. With a persistent monthly factor it can be large. In the worlds of \study{43}, computed exactly with known moments and the best $\lambda$
+(four cohorts, five years), it is 6--31\% of the full predictor's error when the factor's correlation from month to month is
+$0.9$ or $0.97$, and 0--4\% when it is $0.6$. Where the factor
+persists, the full predictor there leans less on the cohort's own last year than the best rule from annual means does; it reads the common factor from how the
+\emph{other} cohorts moved month by month. The best $\lambda$ also depends on size there, without an extra parameter:
+at correlation $0.97$ it falls from $0.50$--$0.69$ at the smallest volume to $0.06$--$0.08$ at the largest, while at $0.6$ it is about $0.9$ for every size
+(\study{44}, exact). That the noisier of
 two otherwise equal cohorts wants the longer memory is general for weights volume $\times\,\lambda^{\text{age}}$, and false
-for plain $\lambda^{\text{age}}$ when volumes change from year to year (\finding{154}, partly by hand). Fitted from data, the plug-in predictor
-stays ahead of the fitted $\lambda$ (\study{45}).
+for plain $\lambda^{\text{age}}$ when volumes change from year to year (\finding{154}, partly by hand). All of this is
+with known moments.
 
 \paragraph{A term the model leaves out has an exact price too.} Suppose the cells share
 something the working covariance lacks, through a few columns: an accident or calendar year
@@ -1337,8 +1329,9 @@ residuals in the same accident year.
 \watch
 \begin{itemize}
   \item \emph{The predictor needs every covariance right.} The blend needs
-    only $b$ and $z$; the full predictor uses each pair. Fit it on a
-    covariance table with few parameters (Section~\ref{sec:estimation}).
+    only $b$ and $z$; the full predictor uses each pair. What is
+    proved in favour of a table with few parameters, and what is not, is in
+    Section~\ref{sec:estimation} (\finding{148}).
   \item \emph{Unbiased is with respect to the design.} If the means follow a
     season or a trend that the design leaves out, the predictor is biased by
     it (Section~\ref{sec:factor}, \finding{24}).
