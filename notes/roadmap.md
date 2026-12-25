@@ -282,6 +282,9 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
 5. **The evidence.** (a) S234, S235 and S236 exactly as committed. (b) A new protocol, then a run, on real data: how far do real portfolios meet the assumptions (volume
    changes, year effects that add or multiply, own variances, drift, skewness)? What does the gain test say on early years, and does credibility then beat own experience on the
    held-out later years? (c) The gain report line as an opt-in in the package; the switch that keeps the total, only if S236 does not count against it.
+   **Answer to (a)** (2026-12-24). S234: the budget of 170 costs at most 1.3 points in ordinary worlds. S235: own noise estimates in the score pass, but the default stays ahead in most worlds. S236: residual noise estimates pass by a hair; the constant that keeps the total is not counted against.
+   **Answer to (b)** (S237, 2026-12-25; exploration, the results were seen before the protocol was committed). On ten tables from five sources credibility's held-out error is 73 to 106 % of own experience's, half of the intervals reach 100. Volumes are 686 to 77,000 to one, year effects 3 to 17 % (flood far more), two CAS lines drift. The gain test of 179 cannot say yes on any of them.
+   *Left.* A gain test for volumes spread over a factor of hundreds and under 300 cohorts; units that share a catastrophe. The motor data with claims' squares not divided by exposure, so that 185's test can be read.
 6. **Stretch.** Finding 183 with a constant worth having (proved 0.982; computed about 0.76 to 0.82; floor by hand 0.75 at three years), for the volume-weighted mean, and for
    a whole portfolio with a fitted average.
 
