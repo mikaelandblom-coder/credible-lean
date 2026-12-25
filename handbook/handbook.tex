@@ -362,7 +362,7 @@ formalization, counterexamples included, with its Lean proof.
   \lean{Credibility.Core.Estimates.commonShift_mse_le_add}
   \lean{Credibility.Core.commonShift_le_add}
 \end{result}
-\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction in 2000 random worlds; the bound says why. Any correction $\gamma$ loses exactly $V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ against the best one, and the common shift loses $\sum_j u_j(\kappa_j - \bar\kappa)^2/V$, the spread of the $\kappa_j$ about their $u$-mean. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
+\use Benchmarking (Wang, Fuller and Qu 2008). Under correlation it was never more than about 2\% worse than the best correction in 2000 random worlds (an example, not a bound). Any correction $\gamma$ loses exactly $V\sum_j\varphi_j(\gamma_j - \gamma^*_j)^2$ against the best one, and the common shift loses $\sum_j u_j(\kappa_j - \bar\kappa)^2/V$, the spread of the $\kappa_j$ about their $u$-mean. That figure is world-dependent: with one large cohort ($J = 7$, $u = (10, 0.1, \dots)$, $\rho = 0.95$, $\tau^2 = 10$) the shift is 12.8\% worse (Finding 16).
 
 \subsection*{Two cohorts}
 
@@ -494,7 +494,7 @@ $\rho = \rho_{12}$.
 \begin{caveat}
   Worst cases over $\tau^2$ and $v_j$, for true parameters; typical losses are smaller.
   The MSE this estimate states for itself is off by the factor $1 - \delta_-$ to $1 + \delta_+$,
-  first order (Finding 16 example: about $35\%$ too low).
+  first order (Finding 16 example: about $26\%$ too low, the true ones $35\%$ higher).
   \lean{Credibility.Core.linMse_ignoreCorr_stated_two_sided}
 \end{caveat}
 
@@ -530,7 +530,7 @@ $\rho = \rho_{12}$.
   \lean{Credibility.Core.linMse_shift_diagonal_le}
   \lean{Credibility.Core.blupWeight_shift_self_le}
 \end{result}
-\use The fit lowers $\tau^2$ as well as dropping the correlation; for two cohorts this costs nothing beyond Result~\ref{res:ignoreCorr}.
+\use The fit lowers $\tau^2$ as well as dropping the correlation; for two cohorts the worst case is still that of Result~\ref{res:ignoreCorr}. In a given portfolio it can cost much more: Finding 16's example, volumes $\propto 1/v_j$, goes from $14.3$, $9.2$, $0.4\%$ to $24.4$, $16.9$, $2.0\%$ (computed).
 \begin{caveat}
   The sampling error of $\hat\tau^2$ is not in these bounds; it comes on top (Result~\ref{res:bsPrice}).
   From three cohorts with unequal covariances it can cost more ($1.635$ against $1.5625$ at $r = 0.5$, numerical), and the best predictor may give a noisy cohort a negative own weight.
@@ -1602,7 +1602,7 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
 \end{result}
 \use $t = 6.25$, $\beta = 2.5\,\%$ give $5\,\%$. $\sigma_L^2$ from independent unbiased own estimates $s_j \ge 0$: the largest $x$ with $\prod_j(1 + \eta(s_j/x - 1)) \ge 1/\beta$, any $\eta \in [0, 1]$ fixed beforehand.
 \begin{caveat}
-  One $\sigma^2$ per unit of volume and no year effect. For a $k$ fitted on the same data use the cohorts' separate years (Finding~179); from their averages alone no such number exists (Finding~180). With a known bound on the kurtosis of the own means both ``never'' go away (Finding~173).
+  One $\sigma^2$ per unit of volume and no year effect. For a $k$ fitted on the same data use the cohorts' separate years (Finding~179); from their averages alone no such number exists if the rule's total adjustment stays bounded (Finding~180). With independent cohorts and known bounds on the kurtosis of the own means and on the standard error of the noise estimate both ``never'' go away (Finding~173).
 \end{caveat}
 
 \begin{result}[A gain shown by next year's claims]\label{res:nextYearGain}
@@ -1619,7 +1619,7 @@ $\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with m
 \end{result}
 \use A positive right-hand side says that last year's table beat own experience. Several years in a row, each table made from the years before it: multiply the evidence.
 \begin{caveat}
-  With a lowered rate and no largest claim no honest test says yes more often than its error. About last year's table, not today's; the claims must be fully developed; ``no'' is not evidence against credibility.
+  With a lowered rate and no known limit on large claims (a largest claim, or a bound on $\mathbb EZ^2/\mathbb EZ$) no honest test says yes more often than its error. About last year's table, not today's; the claims must be fully developed; ``no'' is not evidence against credibility.
 \end{caveat}
 
 \begin{result}[The average level, or next year's]\label{res:nextLevel}
@@ -4225,7 +4225,7 @@ which has the details. The paper explains each where it belongs.
   \item[{153. What a choice by an estimated score can cost.}] Half a standard deviation (Result~\ref{res:chooseTwo}).
   \item[{154. The best rule relies less on noisier data.}] So with weights volume $\times\,\lambda^{\text{age}}$ the noisier of two otherwise equal cohorts wants the longer memory (that step by hand); false for plain $\lambda^{\text{age}}$ when volumes differ by year.
   \lean{Credibility.Core.param_le_of_isMinOn_of_lt}
-  \item[{155. Shrinking a noise variance is safe iff the pull is bounded.}] One cohort, mean and $\tau^2$ known: a rule that changes $\hat\sigma^2$ by at most a factor $H$ costs at most $(H + (H-1)/\sigma)^2$ times the own estimate's cost, for every law of $\hat\sigma^2$ whose relative lower semivariance is at least $\sigma^2$; a rule with any such constant has a bounded factor.
+  \item[{155. Shrinking a noise variance is safe iff the pull is bounded.}] One cohort, mean and $\tau^2$ known: a rule that changes $\hat\sigma^2$ by at most a factor $H$ costs at most $(H + (H-1)/\sigma)^2$ times the own estimate's cost, for every law of $\hat\sigma^2$ whose relative lower semivariance is at least $\sigma^2$; conversely, if $\sigma \le 1/4$, a rule with one such constant for all these laws has a bounded factor.
   \lean{Credibility.NoiseMisstated.bounded_pull_iff}
   \item[{156. The weight error of a fit lies between $a^2$ and $A^2$ times one quadratic form.}] $[a, A]$ the range of true over working variances; seldom decisive between two fits.
   \lean{Credibility.Core.excess_le_sq_mul_mismatch}
@@ -4249,7 +4249,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.SpreadPrice.integral_rate_le}
   \lean{Credibility.SpreadPrice.IsFamily.stated_error}
   \item[{166. Crossed factors: no safe range from three on, but a cap of one eighth.}] With the noise right and level variances understated by at most two (Result~\ref{res:safeLevels}).
-  \item[{167. Choosing $k$ by the unbiased score costs at most order $\sqrt J$ cohorts' noise against the best $k$.}] Independent cohorts, one $\sigma^2$ per unit of volume, bounded fourth moment. Loose for ordinary portfolios: as a number it helps from about $530$ cohorts.
+  \item[{167. Choosing $k$ by the unbiased score costs at most order $\sqrt J$ cohorts' noise against the best $k$.}] Independent cohorts, one $\sigma^2$ per unit of volume, bounded fourth moment. Loose for ordinary portfolios: as a number it helps from about $530$ cohorts with normal noise and five years.
   \lean{Credibility.KPrice.integral_volScore_le}
   \item[{168. Order $\sqrt J$ cannot be beaten by a rule that chooses one $k$.}] Normal noise, some portfolio, given tariff. And no rule that sees only the own means has a smaller guaranteed price than own experience over all claims laws.
   \lean{Credibility.KPrice.exists_normal_floor}
@@ -4262,22 +4262,22 @@ which has the details. The paper explains each where it belongs.
   \item[{172. Finding 165's bound $2J + 1$ is false for some skewed laws.}] Very unequal volumes; excess at least of order $\log J$. By hand, except the identity behind the repaired stated error.
   \lean{Credibility.SpreadPrice.integral_mul_average}
   \item[{173. The data can show a mean gain over own experience, for any claims law.}] $k$ fixed beforehand (Result~\ref{res:gainShown}).
-  \item[{174. What no data can show when the claims law is free.}] That credibility won in this portfolio, or beats the average (Result~\ref{res:gainShown}). For a rare claim with kurtosis $B^2$ at least $(B^2-1)\ln(1/\alpha)$ cohorts are needed.
+  \item[{174. What no data can show when the claims law is free.}] That credibility won in this portfolio, or beats the average (Result~\ref{res:gainShown}). Even if the law is known to be one rare claim with kurtosis $B^2$, a test of the gain in this portfolio from the own means needs at least $(B^2-1)\ln(1/\alpha)$ cohorts.
   \lean{Credibility.GainShown.realised_floor_card}
   \item[{175. Finding 167 with own noise variances.}] Put each cohort's own noise estimate in the score, not a pooled one. Loose: below own experience's error only from about $500$ cohorts with normal noise.
   \lean{Credibility.KPrice.integral_ownScore_years_le}
   \item[{176. Two separate years allow a smaller guaranteed price than own experience's.}] At most $0.93$ of it, known variance of the mean, given tariff, any claims law; the worst regret falls, not every cohort's error.
   \lean{Credibility.KPrice.years_guard}
-  \item[{177. A common added year shock leaves the price of choosing $k$ unchanged when the average is fitted.}] If the noise estimates are free of the shock; with a given tariff the price is at least $J\tau^2/(1+\tau)$, noise $1$, $\tau^2$ the shock's variance.
+  \item[{177. A common added year shock leaves the price of choosing $k$ unchanged when the average is fitted.}] If the noise estimates are free of the shock; with a given tariff the price is at least $Jh^2/(1+h)$, noise $1$, $h$ the shock's variance.
   \lean{Credibility.KPrice.ownScore_shock_le}
   \lean{Credibility.KPrice.tariff_shock_ge}
   \item[{178. Finding 175 needs no kurtosis.}] Any claims law with a variance, independent years of equal volume: at equal cohort volumes at most $6\sqrt J + 2$ cohorts' noise; loose, and larger with unequal volumes.
   \lean{Credibility.KPrice.integral_ownScore_law_equal_le}
-  \item[{179. A gain shown for the $k$ actually fitted.}] From separate years, any claims law; computed: yes from about $1000$ cohorts at equal volumes and $10{,}000$ at volumes $1$ to $5$.
+  \item[{179. A gain shown for the $k$ actually fitted.}] From separate years, any claims law; computed for normal, gamma and lognormal claims at credibility $0.5$: yes from about $1000$ cohorts at equal volumes and $10{,}000$ at volumes $1$ to $5$; later or not at all with rare large claims.
   \lean{Credibility.GainShown.procedure_shown}
-  \item[{180. From the own means alone no honest law-free test can show a gain for a fitted $k$.}] So Finding~179 needs the separate years.
+  \item[{180. From the own means alone no honest law-free test can show a gain for a fitted $k$ whose total adjustment stays bounded.}] Bounded: $\sum_jw_j(r_j - y_j)^2$ below a fixed number whatever the data. So Finding~179 needs the separate years.
   \lean{Credibility.GainShown.procedure_never}
-  \item[{181. A year shock that multiplies the claims.}] With one constant added to keep the total the price of choosing $k$ rises by at most $2\sqrt2\,\varphi\sqrt{AV}$, $V$ own experience's mean loss without the shock, $A = \sum_jw_j(\mu_j - \bar\mu)^2$ the levels' spread, $\varphi$ the shock's root mean square. If the shock is large against how well the cohorts can be told apart, that is no longer of order $\sqrt J$.
+  \item[{181. A year shock that multiplies the claims.}] With one constant added to keep the total, and noise estimates free of the shock, Finding~178's bound against own experience rises by at most $2\sqrt2\,\varphi\sqrt{AV}$ and one noisiest cohort's noise, $V$ own experience's mean loss without the shock, $A = \sum_jw_j(\mu_j - \bar\mu)^2$ the levels' spread, $\varphi$ the shock's root mean square. For a fixed $\varphi$ this term is of order $J$, not $\sqrt J$; the term is below $V$ only if $\varphi\sqrt{A/V} < 0.35$.
   \lean{Credibility.KPrice.balanced_price_le}
   \item[{182. Own noise estimates under a common year shock.}] Take each year's volume-weighted average off first; the bound of Finding~178 then rises by $18$ times the noisiest cohort's noise. Equal year volumes.
   \lean{Credibility.KPrice.twoWay_shock_le}
@@ -4285,7 +4285,7 @@ which has the details. The paper explains each where it belongs.
   \lean{Credibility.KPrice.two_years_never}
   \item[{184. One rule for a realistic portfolio keeps order $\sqrt J$.}] Volumes that change by cohort and year, a new multiplying shock every year, own variances: divide by a fixed-basket year index, noise from separate years, $k$ by the score, total kept. The bound is below own experience's noise only from thousands of cohorts.
   \lean{Credibility.KPrice.index_price_le}
-  \item[{185. Next year's claims can show that last year's table beat own experience.}] A largest claim must be known where a rate was lowered (Result~\ref{res:nextYearGain}).
+  \item[{185. Next year's claims can show that last year's table beat own experience.}] Where a rate was lowered, a largest claim or a bound on $\mathbb EZ^2/\mathbb EZ$ must be known (Result~\ref{res:nextYearGain}).
   \item[{186. The app's default has no guarantee against own experience.}] Result~\ref{res:fitGuarantee}; the budget of Result~\ref{res:budget} gives one.
   \item[{187. Next year's level instead of the average one.}] Result~\ref{res:nextLevel}.
   \item[{188. The guard of Finding 183 in numbers.}] Guaranteed price against the best fixed credibility, equal year volumes: $0.896$ of own experience's error at three years, at most $0.938$ for any number; the mean error can be up to $1.6$ times own experience's for a cohort far from its tariff.

@@ -583,7 +583,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    Bühlmann–Straub states for itself is off by much more than its efficiency. For any weights the
    true MSE lies between `1 − δ₋` and `1 + δ₊` times the stated one
    (`Core.linMse_noiseWorking_stated`; `|true − stated| ≤ δ·stated`), first order, against the
-   second-order efficiency loss above. Finding 16 example: stated MSEs 34%, 36%, 35% too low,
+   second-order efficiency loss above. Finding 16 example: true MSEs 34%, 36%, 35% above the stated ones (corrected 2026-12-25: said "stated MSEs too low" by these; they are 25–26 % too low),
    efficiency loss 14.3%, 9.2%, 0.4%. For practice: on correlated cohorts the classical premiums
    are nearly as good, but their quoted precision is not.
    *The bound is contained in Finding 20* (2026-12-22): `linMse_ignoreCorr_le_two_sided` with `δ₋ = δ₊ = δ` gives `4/(4(1 − δ)(1 + δ))`. The
@@ -1202,7 +1202,8 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    applies at any `J` and gives `hᵀKh = c²/(kⱼ + (Σᵢ≠ⱼ 1/kᵢ)⁻¹)`, `kᵢ = τ² + vᵢ − c` (derivation; the bound is proved in Finding 50).
    *Correction (2026-12-25).* "Still costs at most `1/(1 − ρ²)`" and "MSE(fit)" above, and Finding 50's bound, are for the fit with `τ̂²` put at its *expected value* `τ̃²`, a constant; that is
    what the Lean theorems say. The fit with the estimate itself costs more: two cohorts of equal volume, normal data, noise variance known, `τ̂²` cut at zero, `ρ = 0` (bound 1): 1.30, 1.23, 1.15, 1.10 times
-   the best at `τ²/σ²` = 0.05, 0.25, 1, 9 (numerical integration, 2026-12-25). Long histories do not remove it: two cohorts show one squared difference however many years. The paper, handbook,
+   the best at `τ²/σ²` = 0.05, 0.25, 1, 9 (numerical integration, 2026-12-25). Nor is the second miss small in a given portfolio, though it leaves the two-cohort bound alone: Finding 16's
+   example (`τ² = 1`, `v = (0.5, 1, 3)`, correlation 0.5, volumes ∝ `1/v`) has `τ̃² = 0.532`, and the costs go from 14.3, 9.2, 0.4 % to 24.4, 16.9, 2.0 % (computed; the paper had said that it "adds little"). Long histories do not remove it: two cohorts show one squared difference however many years. The paper, handbook,
    blueprint and article 1 (Remark 4.10, posted 2026-12-19) said "the fitted rule"; the first three are corrected, article 1 is frozen and carries the note in `paper/journal/concordance.md`.
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
