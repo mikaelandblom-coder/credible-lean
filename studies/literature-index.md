@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-660 papers: 160 full text, 376 abstract only, 92 not read, 32 not stated; 144 in references.tex.
+663 papers: 160 full text, 379 abstract only, 92 not read, 32 not stated; 144 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Arlot & Bach | 2009 | Data-driven calibration of linear estimators with minimal penalties | §10dg | abstract only | no |
 | Arlot & Celisse | 2010 | A survey of cross-validation procedures for model selection | §10ah | not read | no |
 | Armstrong, Kolesár & Plagborg-Møller | 2022 | Robust Empirical Bayes Confidence Intervals | §10bt | abstract only | no |
-| Asimit, Chen & Lassance | 2026 | , abstract only. Shrinkage of means without normality. For us: compare (173): no stated error for the data at hand seen. - | §10dj | abstract only | no |
+| Asimit, Chen & Lassance | 2026 | , abstract only. Shrinkage of means without normality. For us: compare (173): no stated error for the data at hand seen. - | §10dj, §10dn | abstract only | no |
 | Atanasiu | 2007 | Insurance problems obtained using the software package CRAC 2.0 | §10ao | abstract only | no |
 | Atiqullah | 1962 | On the effect of non-normality on the estimation of components of variance | §10l | not read | no |
 | Attoui, Zeghdoudi & Saadoun | 2018 | Bayesian Premium Estimators for Mixture of Two Gamma Distributions Under Squared Error, Entropy and Linex Loss Functions: With Informative and Non Informative Priors | §10bu | abstract only | no |
@@ -175,6 +175,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dornheim & Brazauskas | 2011 | Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective | §10ag | abstract only | no |
 | Driscoll & Kraay | 1998 | Consistent covariance matrix estimation with spatially dependent panel data | §9 | not read | no |
 | Droge | 1998 | Minimax regret analysis of orthogonal series regression estimation: selection versus shrinkage | §10dg | abstract only | no |
+| Droge | 2005 | On the minimax regret estimation of a restricted normal mean, and implications | §10dn | abstract only | no |
 | Drygas | 1972 | The estimation of residual variance in regression analysis | §10h | abstract only | no |
 | Dutang et al. | 2016 | Exposure rating, destruction rate models and the mbbefd package | §10bo | abstract only | no |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2012 | Unbiased estimation of structural parameters in credibility models with dependence induced by common effects | §3, §10q | full text | yes |
@@ -299,6 +300,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hudson | 1978 | A natural identity for exponential families with applications in multiparameter estimation | §5, §10ar | abstract only | yes |
 | Hull and Kolesár | 2026 | Shrink responsibly | §10cz | full text | no |
 | Hürlimann | 2009 | Credible loss ratio claims reserves: the Benktander, Neuhaus and Mack methods revisited | §10ax, §10bi | abstract only | yes |
+| Inada | 1984 | A minimax regret estimator of a normal mean after preliminary test | §10dn | abstract only | no |
 | Isotalo & Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg | abstract only | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
@@ -409,6 +411,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Mack, Quarg & Braun | 2006 | The mean square error of prediction in the chain ladder reserving method – a comment | §10bk, §10bl | full text | yes |
 | Mack | 2008 | The prediction error of Bornhuetter/Ferguson | §10ba | abstract only | no |
 | Magnus | 1999 | The traditional pretest estimator | §10dd | not stated | no |
+| Magnus | 2002 |  | §10dn | abstract only | no |
 | Mahler | 1986 | An actuarial note on credibility parameters | §10cs, §10cy, §10cz | full text | yes |
 | Mahler | 1990 | An example of credibility and shifting risk parameters | §10cz | full text | no |
 | Mahler | 1993 | Discussion of Gillam's paper | §10cy | not stated | no |

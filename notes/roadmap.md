@@ -295,6 +295,9 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
    *Answer to (c)* (2026-12-25): built as opt-ins, no default changed. `E.gainShown` reports 173's and 179's limits and says when it is silent and why; the line for a fixed `k` works at any volumes, the one for the whole method only at equal years and volumes within 5 to 1. The switch that keeps the total existed as the exposure balance; it is now `E.keepTotal`. S236 does not count against it, nor much for it.
 6. **Stretch.** Finding 183 with a constant worth having (proved 0.982; computed about 0.76 to 0.82; floor by hand 0.75 at three years), for the volume-weighted mean, and for
    a whole portfolio with a fitted average.
+   **Answer** (Finding 188, 2026-12-25). Constant: yes, `15/16` for any number of years from three on and `43/48` when it is divisible by three, against 0.982; the largest found for this rule is 0.855, so little is left without another rule. The price: up to 56–60 % more error than own experience for a cohort far below its tariff. Fitted average: yes, if it is the average of the *other* cohorts.
+   *Left.* The volume-weighted mean. A better constant for this rule (certificates that also use the squared step). An average that contains the cohort itself.
+   *Tried and stopped.* The volume-weighted mean by a bound on the slope of `y³/(S + y²)` in one year: the slope is above one for every weight, so noise terms do not cancel. Shares above 1/2: the middle range needs several certificates at once. Computed for the weighted rule at half the step, three years: largest price 0.79 to 0.90 at volumes 1:1:2 to 1:5:5 if a year's variance is one over its volume, up to 0.95 for free variances (search, no proof).
 
 
 ## 3. Open problems (research questions)

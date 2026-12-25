@@ -811,16 +811,32 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
         Credibility.KPrice.freeGuard}
   \leanok
   \uses{def:YearsGuard, lem:OwnYears}
-  $T \ge 3$ years measured from the tariff; $m$ and $S$ the mean and its variance estimate from three equal blocks of consecutive years. Rate: the mean of the years less an eighth of $mS/(S + m^2)$, averaged over the $T$ ways to cut the years.
+  $T \ge 3$ years measured from the tariff; $m$ and $S$ the mean and its variance estimate from three equal blocks of consecutive years. Rate: the mean of the years less a share $\eta$ of $mS/(S + m^2)$, averaged over the $T$ ways to cut the years.
 \end{definition}
 
-\begin{lemma}[The step follows the noise]\label{lem:FreeStep}
-  \lean{Credibility.KPrice.pairTerm,
+\begin{lemma}[An inequality for three numbers]\label{lem:ThreeNumbers}
+  \lean{Credibility.KPrice.pairShare,
+        Credibility.KPrice.threeGap,
         Credibility.KPrice.pair_pos,
-        Credibility.KPrice.abs_pairTerm_le,
-        Credibility.KPrice.three_pointwise,
-        Credibility.KPrice.step_sq_le',
-        Credibility.KPrice.abs_step_sub_le',
+        Credibility.KPrice.pairShare_smul,
+        Credibility.KPrice.threeGap_smul,
+        Credibility.KPrice.abs_pairShare_le,
+        Credibility.KPrice.quad_nonneg,
+        Credibility.KPrice.three_poly,
+        Credibility.KPrice.threeGap_one,
+        Credibility.KPrice.threeGap_nonneg}
+  \leanok
+  Let $\rho(y, z) = yz/(y^2 + yz + z^2)$, $m$ the mean of $x, y, z$ and $S$ its variance estimate. For all real $x, y, z, \mu$
+  \[ 2(m - \mu)\frac{mS}{S + m^2} \ge \frac{(m - \mu)^2 - 2\mu^2}{3} + \frac{\mu(m - \mu)}{6} - \frac16\sum (x - \mu)\,\rho(y, z)(y + z - \mu), \]
+  the sum over the three cyclic orders.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Quadratic in $\mu$. Scaled to $x + y + z = 1$, its discriminant depends on $t = xy + yz + zx$ and $xyz$ only. With $r^2 = 1/9 - t/3$, and $xyz$ between its two extreme values for real numbers, it is a combination of nonnegative polynomials in $r$.
+\end{proof}
+
+\begin{lemma}[The step follows the noise]\label{lem:FreeStep}
+  \lean{Credibility.KPrice.step_sq_le',
         Credibility.KPrice.three_step_ge,
         Credibility.KPrice.three_facts,
         Credibility.KPrice.iIndepFun_fin_three,
@@ -828,12 +844,12 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
         Credibility.KPrice.block_facts}
   \leanok
   \uses{def:FreeGuard}
-  Three independent means, any laws with a variance, $V$ the variance of their mean: the mean of noise times step is at least $V/6 - |\mu|\sqrt V$ and at least $-V/2$; the step squared is at most $V/4$ on average.
+  Three independent means at distance $\mu$ from the tariff, any laws with a variance, $V$ the variance of their mean: the mean of noise times step is at least $(V - 2\mu^2)/6$ and at least $-V/2$; the step squared is at most $V/4$ on average.
 \end{lemma}
 \begin{proof}
   \leanok
-  \uses{lem:OwnYears}
-  At the tariff an identity for three numbers whose mixed terms have mean zero or are bounded by independent products; the step has slope at most one in the level.
+  \uses{lem:OwnYears, lem:ThreeNumbers}
+  In Lemma~\ref{lem:ThreeNumbers} each term of the sum has mean zero: one year's noise times a function of the other two.
 \end{proof}
 
 \begin{theorem}[From three years on]\label{thm:YearsUnknown}
@@ -841,10 +857,11 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
         Credibility.KPrice.card_inj,
         Credibility.KPrice.cyc_disjoint,
         Credibility.KPrice.sum_cyc,
+        Credibility.KPrice.yearsConst_le,
         Credibility.KPrice.years_unknown}
   \leanok
   \uses{def:FreeGuard}
-  $T \ge 3$ independent years, any claims laws with a variance, any level, $v$ the variance of the mean of the years: the mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $0.982v$.
+  $T \ge 3$ independent years, any claims laws with a variance, any level, $v$ the variance of the mean of the years, $0 \le \eta \le \frac12$, $d = \eta^2T/(12\lfloor T/3\rfloor)$: the mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $(1 - \eta/3 + d)v$, and at most $(1 + \eta + d)v$. At $\eta = \frac12$ the first constant is $\frac{43}{48}$ when $3 \mid T$ and at most $\frac{15}{16}$.
 \end{theorem}
 \begin{proof}
   \leanok
@@ -852,10 +869,29 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   Every year is in equally many blocks, so the blocks' bounds add to one for the mean of all years.
 \end{proof}
 
+\begin{theorem}[A fitted tariff]\label{thm:YearsFitted}
+  \lean{Credibility.KPrice.measurable_freeGuard,
+        Credibility.KPrice.years_unknown_fitted}
+  \leanok
+  \uses{def:FreeGuard}
+  The same against any fixed credibility towards a random tariff that is independent of the cohort's own years, for instance the average of the other cohorts.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:YearsUnknown}
+  Theorem~\ref{thm:YearsUnknown} for each value of the tariff, then the mean over the tariff.
+\end{proof}
+
 \begin{remark}[Finding 183]\label{rem:YearsUnknown}
   \uses{thm:TwoYearsNever, thm:YearsUnknown}
-  The answer to what Finding 176 left open. A cap, and a weak one: 1.8\,\% below own experience's. Given tariff, plain mean of the years.
+  The answer to what Finding 176 left open. First proved with 1.8\,\% below own experience's; see the next remark. Given tariff, plain mean of the years.
 % novelty: N58 2026-12-24
+\end{remark}
+
+\begin{remark}[Finding 188]\label{rem:YearsShare}
+  \uses{thm:YearsUnknown, thm:YearsFitted}
+  The guaranteed price is 10\,\% below own experience's at $\eta = \frac12$ and three years, for a loss of up to 56\,\% far from the tariff; 4\,\% against 13\,\% at $\eta = \frac18$.
+% novelty: N62 2026-12-25
 \end{remark}
 
 \section{A year shock common to all cohorts}

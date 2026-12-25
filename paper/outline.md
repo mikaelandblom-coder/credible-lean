@@ -133,6 +133,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 may need a paragraph.)
 - [ ] (2026-12-24) Finding 177: §5 or §8, one sentence: a common added year shock does not change what choosing `k` costs when the average is fitted; with a given tariff it does.
 - [ ] (2026-12-24) Finding 175: §5, one sentence where the price of choosing `k` is told: it holds with own noise variances if each cohort's own estimate is used, not a pooled one.
+- [ ] (2026-12-25) Finding 188: with 183, one sentence: 6 to 10 % instead of 1.8 %, and what it can cost far from the tariff.
 - [ ] (2026-12-25) Finding 187: §5 or where the target is defined: average level against next year's, why a drift away from the average costs credibility and one towards it pays.
 - [ ] (2026-12-25) Finding 186: §5, with 164: the default itself has no guarantee, the one-cohort example with claim numbers, and what a budget does.
 - [ ] (2026-12-25) Finding 185: §5, one paragraph: what a held-out year can show honestly, from how many cohorts, and why large claims must be bounded.
