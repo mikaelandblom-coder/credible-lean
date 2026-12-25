@@ -277,6 +277,10 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
 3. **What does today's default guarantee?** `corrBS/3` is what the package recommends, but the bounds are for other rules. Is its loss against own experience, or against the
    best `k`, bounded for any claims law? Finding 164: some fitted variance ratios have no guarantee; does that reach the default? If so: the smallest change with a guarantee,
    and its cost in ordinary portfolios.
+   **Answer** (Finding 186, 2026-12-25). Nothing: its loss against own experience, and against the best `k`, is unbounded for any claims law, with correlations and own variances (proved for the fit as coded; the formulas agree with the engine to rounding). The case: one small cohort that differs from many large ones that agree. In ordinary portfolios it was not seen.
+   A small change with a guarantee is the budget of 170: at most four times own experience's error, at most 1.3 points in ordinary worlds (S234). The case for and against is in `studies/PLAN.md`; nothing changed.
+   *Left.* A budget per cohort size, so that the small cohort itself is protected; the budget with noise estimates that are too low; how common one cohort apart is in real portfolios.
+   *Tried and stopped.* An event on which `ρ̂` and the spread of the variances are both estimated as zero: works, but has almost no probability for rare claims; the general table made it unnecessary.
 4. **Next year, not the average level.** The bounds measure the error against a level that is the same in all years; a tariff is for next year. If levels drift, which of
    173, 178, 179, 181 and 182 survive for next year's level, with what extra term, and can the data show a gain for next year?
 5. **The evidence.** (a) S234, S235 and S236 exactly as committed. (b) A new protocol, then a run, on real data: how far do real portfolios meet the assumptions (volume

@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-25) Finding 186 in the appendix "Findings"; where 164's counterexample goes: it now covers the default with correlations and own variances.
 - [ ] (2026-12-25) Finding 185 in the appendix "Findings" and as a recipe where 173 and 179 are told: evidence for last year's table from next year's claims, factors `1 + |b|Z` and `1 − bZ`, a cap only for lowered rates.
 - [ ] (2026-12-25) Finding 184 in the appendix "Findings" and as a recipe beside 175 and 181: fixed-basket year index with every cohort in it, noise from three blocks of years `s = w(A²d₁² + B²d₂² + (C² − A² − B²)d₁d₂)`, `k` by the score, total kept; order `√J`, no year above half.
 - [ ] (2026-12-24) Finding 183 in the appendix "Findings", beside 176: two years never, three or more `0.982v`.

@@ -157,11 +157,11 @@ How far this goes:
 
 ## Cautions when fitting
 
-- **No guarantee for the default's `τ̂²`** (Finding 164). With one small cohort far out among large ones, Bühlmann–Straub's `τ̂²` and one step of MINQUE (the default's, proved without correlations and with one `σ²`) fall
+- **No guarantee for the default's `τ̂²`** (Findings 164, 186; proved for the full `corrBS/3`, with its correlations and own variances). With one small cohort far out among large ones, Bühlmann–Straub's `τ̂²` and one step of MINQUE (the default's) fall
   towards zero as the other volumes grow, and that cohort is pulled in: the total error has no ceiling beyond the levels' own weighted square `Σwⱼ(μⱼ − μ̄)²`, which holds for every `τ̂²`. The Fay–Herriot `τ̂²` has one, less than four times own
   experience's, for any volumes, levels and noise law if the noise is not overestimated on average. Proved for rates with one common `σ̂²` and no correlations; for `fitVC(d, { tau: 'fh' })` with its fitted table only the adjustments are bounded,
   in the fitted noise units, and with own noise variances the total can be far above four times own experience's (Finding 170: 6.8 times at 10 cohorts, 41 times at 50, computed, normal noise, one noisy cohort far out). A cap, not a gain: in ordinary worlds Fay–Herriot was behind the default in 32 of 48 (S100), and with 50 cohorts and a small one 5 to 7 standard errors out it was also the worse one. So this is no reason to switch;
-  it tells which portfolios to look at: a small cohort far out beside much larger ones. Taking the larger of the two `τ̂²` was tried and dropped (S233): it
+  it tells which portfolios to look at: a small cohort far out beside much larger ones that agree closely (ten cohorts, 100 against 10,000 expected claims, the small one three times worse: 6.7 times own experience's error, 1.9 with the budget below; `notes/default_no_guarantee.js`). Taking the larger of the two `τ̂²` was tried and dropped (S233): it
   protected a far-out cohort as Fay–Herriot does, but cost up to 6.6 points of own experience's error against the default in ordinary worlds (the largest with no real differences between cohorts and unequal volumes; limit set beforehand: 5).
 - **Two limits with a guarantee for any fit** (Findings 170, 171; not in the package, no default changed). For the total: with `G = Σwⱼ(rateⱼ − yⱼ)²` and `B` the sum of the cohorts' own unshrunk noise estimates, multiply every
   adjustment by `min(1, √(B/G))`; the total error is then on average at most four times own experience's, whatever the fit, if `B` is right on average or below (uncorrelated years, variance inversely proportional to volume). For each cohort: move it at most `c` of its own standard errors;

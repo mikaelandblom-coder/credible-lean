@@ -809,44 +809,80 @@ the chapters on moments and cumulants.
   With $u = P(t)y$ the difference is $u^\top Vu - 2y^\top u + 2\mu^\top u$, $u^\top Vu \le y^\top u$ and $2\mu^\top u \le \mu^\top P(t)\mu + y^\top u$.
 \end{proof}
 
-\begin{definition}[One small cohort]\label{def:SmallCohort}
+\begin{definition}[Noise table, level variance and blend of a fit]\label{def:SmallCohort}
   \lean{Credibility.SpreadPrice.wAvg,
-        Credibility.SpreadPrice.bsTau,
-        Credibility.SpreadPrice.mqTau,
         Credibility.SpreadPrice.rateAt,
+        Credibility.SpreadPrice.noiseTable,
+        Credibility.SpreadPrice.startTau,
+        Credibility.SpreadPrice.stepTau,
+        Credibility.SpreadPrice.blendRate,
+        Credibility.SpreadPrice.Between,
+        Credibility.SpreadPrice.fitTable,
         Credibility.SpreadPrice.oneSmall,
         Credibility.SpreadPrice.smallData,
         Credibility.SpreadPrice.Fit,
         Credibility.SpreadPrice.Fit.tau}
   \leanok
   \uses{def:TariffTau2, def:yearShift}
-  Bühlmann--Straub's $\hat\tau^2$ and one step of MINQUE from it (noise table $s\operatorname{diag}(1/w_j)$), both cut at zero; the credibility rate at a given level variance. One cohort has volume $1$ and level $D$, the others volume $M$ and level $0$.
+  Noise table $S_{ij} = C_{ij}/\sqrt{w_iw_j}$; the moment estimate of $\tau^2$ (thesis eq.\ (39)) and one step of MINQUE from it, both cut at zero; the blend of own mean and average with the best weights on $S + \hat\tau^2 I$. The default's $C$: own variances pulled to their mean, one correlation. One cohort has volume $1$ and level $D$, the others volume $M$ and level $0$.
 \end{definition}
 
-\begin{theorem}[Bühlmann--Straub's $\hat\tau^2$ and one-step MINQUE have no guarantee]\label{thm:SmallCohort}
-  \lean{Credibility.SpreadPrice.exists_rateAt_error_gt,
-        Credibility.SpreadPrice.sum_oneSmall,
-        Credibility.SpreadPrice.rateAt_error,
-        Credibility.SpreadPrice.bsTau_le,
-        Credibility.SpreadPrice.weight_bound,
-        Credibility.SpreadPrice.trace_sq_mul_diagonal,
-        Credibility.SpreadPrice.minqueR_one_apply,
-        Credibility.SpreadPrice.mqTau_le,
-        Credibility.SpreadPrice.Fit.tau_nonneg,
-        Credibility.SpreadPrice.Fit.exists_tau_le}
+\begin{lemma}[What small volumes lose]\label{lem:SmallCohort}
+  \lean{Credibility.SpreadPrice.form_noiseTable,
+        Credibility.SpreadPrice.form_ge,
+        Credibility.SpreadPrice.form_add,
+        Credibility.SpreadPrice.posDef_table,
+        Credibility.SpreadPrice.startTau_le,
+        Credibility.SpreadPrice.stepTau_le,
+        Credibility.SpreadPrice.abs_blendRate_le,
+        Credibility.SpreadPrice.sum_oneSmall}
   \leanok
   \uses{def:SmallCohort}
-  At least three cohorts, any joint law of the standardized noise $e_j$ and of $s$ with $\Pr(s > 0) > 0$, either estimator, any $C$: there are volumes $w_j \ge 1$ and levels for which $\mathbb E\sum w_j(\text{rate}_j - \mu_j)^2 > C$, while own experience has $\sum e_j^2$ in every data set.
+  Let $a \le C \le b$ and $Q = \sum w_jy_j^2$. The moment estimate is at most $Q/G$, $G$ its denominator; if two cohorts have the largest volume $M$, one step of MINQUE from $\tau_0$ is at most $\frac Qa\bigl(\frac ba\bigr)^2\bigl(\frac aM + \tau_0\bigr)$. If $\hat\tau^2$ and $b/M$ are small against $a$, the rate of a cohort of volume $1$ is small.
+\end{lemma}
+\begin{proof}
+  \leanok
+  With $K = S + \tau_0I$ and $R$ its residual maker: $|Ry|^2 \le y^\top Ry/(a/M + \tau_0)$, $y^\top Ry \le Q/a$, and $\operatorname{tr}R^2 \ge (b/M + \tau_0)^{-2}$ from the difference of the two large cohorts. The average has variance at most $b/M + \hat\tau^2$ on the table, which bounds both the small cohort's weight in it and its value.
+\end{proof}
+
+\begin{theorem}[No guarantee]\label{thm:SmallCohort}
+  \lean{Credibility.SpreadPrice.exists_blendRate_error_gt,
+        Credibility.SpreadPrice.blendRate_diagonal,
+        Credibility.SpreadPrice.Fit.tau_nonneg,
+        Credibility.SpreadPrice.Fit.exists_abs_rate_le}
+  \leanok
+  \uses{def:SmallCohort}
+  At least three cohorts, any joint law of the standardized noise $e_j$ and of a noise estimate $s$ with $\Pr(s > 0) > 0$, any noise table within constant factors of $s$, either estimator, any $B$: there are volumes $w_j \ge 1$ and levels for which $\mathbb E\sum w_j(\text{rate}_j - \mu_j)^2 > B$, while own experience has $\sum e_j^2$ in every data set. With one variance and no correlation the blend is the usual credibility rate.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{lem:TariffTau2_quad}
-  On an event of positive probability $|e_j| \le k$ and $s \ge 1/(k + 1)$. There both estimates are at most a constant over $M$, the constant depending on $D$. So for $M$ large the small cohort's factor is at most $1/2$ and its share of the average at most $1/3$: it is off by at least $(D - 5k)/3$.
+  \uses{lem:SmallCohort}
+  On an event of positive probability noise and $s$ are bounded, and $s$ away from zero. There $\hat\tau^2$ is at most a constant over $M$, the constant depending on $D$; for $M$ large the small cohort's rate is at most $1$, and $D$ is free.
+\end{proof}
+
+\begin{theorem}[The default has no guarantee]\label{thm:DefaultNoGuarantee}
+  \lean{Credibility.SpreadPrice.default_no_guarantee,
+        Credibility.SpreadPrice.between_fitTable,
+        Credibility.SpreadPrice.ownWeight_le}
+  \leanok
+  \uses{def:SmallCohort}
+  The same for the table of the package's default: weights on the own variances at most $q < 1$ and a correlation at most $r < 1$, both depending in any way on noise and volumes. The default's weights are at most $1/(1 + A)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SmallCohort}
+  The table lies between $(1 - r)(1 - q)$ and $J^2$ times the pooled variance.
 \end{proof}
 
 \begin{remark}[Finding 164]\label{rem:SpreadGuarantee}
   \uses{thm:SpreadGuarantee, thm:SmallCohort, thm:SpreadPathwise}
   A bound on the weighted spread, a number the data show, is enough to prevent an unbounded price. If the noise is not overestimated on average, the loss stays below four times own experience's; that never shows a gain. For any $\hat\tau^2$ the damage is limited by how much the levels differ.
+% novelty: N43 2026-12-24
+\end{remark}
+
+\begin{remark}[Finding 186]\label{rem:DefaultNoGuarantee}
+  \uses{thm:DefaultNoGuarantee}
+  Computed: ten cohorts, one expecting $100$ claims at the others' level and truly three times worse, the others $10{,}000$ each: the default's error is $6.7$ times own experience's, $1.9$ times with all adjustments scaled back to a budget (Finding 170). In ordinary portfolios no such loss was seen.
 % novelty: N43 2026-12-24
 \end{remark}
 
