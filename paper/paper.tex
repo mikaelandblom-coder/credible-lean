@@ -4628,8 +4628,7 @@ Section~\ref{sec:cohorts} says which partitions are optimal for known levels.
 In practice the partition is chosen from the same estimates that are then
 blended: the winner's curse. Sorting puts the noise into the groups, so they
 look more different than they are, and a risk estimate for fixed groups does
-not see that they were chosen; cutting the sorted estimates where that estimate
-is smallest was 2--74\% worse than one group in every simulated world (\study{61}).
+not see that they were chosen. How much this costs at least is known (\hb{res:cutFloor}{107}, below).
 Two pieces are now in place. A score on a held-out year is unbiased for the
 true error of the rule as chosen, up to the year's known noise, for every
 distribution (\hb{res:heldout}{104}): in sample the same score carries an optimism
@@ -4643,63 +4642,54 @@ score difference at first order. So one year's expected score difference is at
 most $\sqrt{\bar M W/(c\sigma^2)}$ standard deviations of its noise, with $\bar M$
 the two fits' mean error, $W$ the volume and $c\sigma^2$ the smallest noise
 variance per unit volume left after a year shock, for every distribution
-(\finding{60}). In the app's worlds a few held-out years pick a fit that is truly
-14--48\% better in only 3--16\% of draws (\study{103}). And a held-out score
+(\finding{60}). An example, from one simulated world (eight cohorts, ten years, $\rho = 0.5$): the best linear predictor was truly 20\% better than
+Bühlmann--Straub, and a paired test on seven held-out years picked it in 3\% of draws (\study{103}). And a held-out score
 can only reward a better level estimate in proportion to the level error's share
 of a year's error: if one fit's level error is at most $\kappa$ times another's,
 it gains at most $(1 - 1/\kappa)$ times that share, for every distribution
 (\finding{65}); with long histories the share is small (about 3\% on the crop
-data, \study{107}). Take the fit the theory
-recommends; keep held-out scores for structural choices such as groups or none. In simulation the held-out score does not rescue
-cuts of the sorted estimates (\study{96}): choosing among all cuts and one group on
-held-out years still loses to one group almost everywhere, since the smallest of
-many noisy scores is nearly always a split; comparing one group with the whole
-procedure (cut re-chosen in each fold) halves the loss but pays only when the
-cohorts form clusters about $3\tau$ apart. Groups should come from known labels.
+data, \study{107}). So report the uncertainty of a held-out difference next to it: a few years are weak evidence between two
+good fits. Nor does a held-out score cure the search for a cut. It is unbiased for each candidate, but
+the smallest of many noisy scores is not (\hb{res:heldout}{104}); that it can lose to one group even so was seen in simulation (\study{96}). Groups from
+known labels, fixed before the data are seen, do not have this problem.
 The curse itself has a floor that holds in every data set: the best cut gains at
 least the squared mean absolute deviation of the estimates over the volume, so
 with no groups at all it costs about $(2/\pi)(n - 1)$ noise units, not the one
 of a cut fixed in advance, and the group credibility fitted on the chosen
-groups comes out near 1 (\hb{res:cutFloor}{107}, \finding{99}, \study{155}). On a
-continuous spread of levels the cut's group means then lose to plain
-Bühlmann--Straub by at least 23\% of the total variance per cohort; the cut
-wins only on tight clusters about $3\sigma$ apart (\finding{100}, \study{156}).
-The correction is to count the cut's degrees of freedom: the mean gain of any
-chosen cut is the signal plus $\sigma^2(\mathrm{df} - 1)$ (\hb{res:cutDf}{108}), so
-a group credibility with the bootstrap $\mathrm{df}$ in place of ANOVA's $2$,
-or a check of the grouping on a held-out year, comes close to the better of
-pooling and the cut (\finding{101}, \study{157}).
+groups can come out near 1 (\hb{res:cutFloor}{107}, \finding{99}; 0.98 for 100 cohorts without any groups in \study{155}). On a
+spread of normal levels, with equal volumes and many cohorts, the group means of a cut in the middle lose to plain
+Bühlmann--Straub by at least 23\% of the total variance per cohort. It can also go the other way: with two tight clusters far apart
+the cut's error falls to that of two group means, while Bühlmann--Straub keeps nearly the full noise of every cohort. Both are calculations
+by hand (\finding{100}).
+What can be counted exactly is the cut's degrees of freedom: the mean gain of any
+chosen cut is the signal plus $\sigma^2(\mathrm{df} - 1)$ (\hb{res:cutDf}{108}), where ANOVA counts $2$.
+Whether a group credibility built on that count, or a check on a held-out year, comes close to the better of pooling and the cut on real portfolios
+is an open question (listed at the end of this section).
 What is unbiased is the between sum of squares adjusted by $\sigma^2(\mathrm{df} - 1)$, for
 any noise law and a measurably chosen cut; the credibility itself is a ratio of it and is not.
 Under normal noise and a cut fixed in advance the ratio has no mean at all ($E\hat Z_G = -\infty$),
 so only its truncation at $0$ is usable; truncated, it is biased up by about $0.15$ at the null
 and down away from it (and with a known $\mathrm{df}$, down in general: $E\hat Z_G \le S/(S + \sigma^2(\mathrm{df}-1))$).
-At a large number of cohorts, normal levels and equal volumes that rule's excess over Bühlmann--Straub is
-$(2/\pi)Z^2(1-Z)\sigma^2$ per cohort, $Z$ the credibility factor. It survives an estimated $\sigma^2$ (from
-two years, within $0.004$ of the known-variance rule), but not unequal volumes: with lognormal volumes one
-within credibility for all cohorts costs up to several times more, and even one per cohort leaves up to
-$0.27\sigma^2$, three times the equal-volume value, because small cohorts, whose group label is mostly noise,
-take most of the group offset (\study{163}). Open: that rule is numerical; a uniform bound on its
-selection-adjusted risk.
+At a large number of cohorts, normal levels, equal volumes and known $\sigma^2$, a group credibility with the right $\mathrm{df}$ has an excess over Bühlmann--Straub of
+$(2/\pi)Z^2(1-Z)\sigma^2$ per cohort, $Z$ the credibility factor (\finding{101}, by hand). Unequal volumes can raise it: in one simulated world with
+lognormal volumes it was three times the largest equal-volume value, even with a within credibility per cohort (\study{163}). Open: a uniform bound on
+the rule's selection-adjusted risk.
 
 \paragraph{Fits.}
 
 \begin{itemize}
-  \item \emph{Crossed tables: REML in theory, and rows and columns or not.}
-    REML on the cell means is now the app's crossed default
-    (Section~\ref{sec:estimation}; \study{70}, \study{71}), on simulation evidence only: a
-    statement for its plug-in rates, or a bound on its loss against the pools,
-    is open. Small tables are where it matters most. A two-by-two table leaves
-    each variance one degree of freedom, so every unbiased estimate has
+  \item \emph{Crossed tables: how to fit, and rows and columns or not.}
+    The app fits crossed tables by REML on the cell means
+    (Section~\ref{sec:estimation}). No theorem says that this beats the pools of pair estimators, or bounds what it can lose to them
+    (open question, end of this section). Small tables are where it matters most. A two-by-two table leaves
+    each variance one degree of freedom, so under normal noise and levels every unbiased quadratic estimate that ignores the mean has
     standard deviation at least $\sqrt2$ times its value at any volume
     (\finding{44}); the app warns about such tables. Open too is when to fit
-    rows and columns at all, which, as for groups, belongs to a held-out score
-    (\hb{res:heldout}{104}).
+    rows and columns at all.
   \item \emph{A covariance table that knows the group structure.} The
     one-correlation $\hat K$ is wrong when correlation differs between pairs
-    (regions in countries), and there the blend form costs most.
-  \item \emph{A sharper taper signal}, one that scores the two predictors
-    directly rather than the two tables (\study{47}).
+    (regions in countries), and there the blend form can be expensive even with the true $K$: 22--73\% above the best linear
+    predictor in the worlds computed in \study{31}.
   \item \emph{The mix's gain.} The best share of the way from the fitted
     blend to the fitted predictor needs the gain of the predictor, which the
     data do not give directly; a held-out year estimates it at a known price
@@ -4778,34 +4768,35 @@ fitted log-link level; and the log scale.
     positive definiteness, its moments) needs proving.
 \end{itemize}
 
-\paragraph{Open items from the studies.}
+\paragraph{Open questions from simulation.}
 
-Appendix~\ref{app:studies} marks each study as proved, partly proved or open. The open or partly open
-ones not named above, each with the statement that is missing:
-\begin{itemize}
-  \item \emph{In-sample shock cancellation} (\study{13}, hypothesis H4, \finding{94}): that a $\hat\Sigma$
-    fitted on the same years as the means covaries with this history's common shock, so that damping towards
-    the population $K$ throws information away. With equal volumes it does not: the shock never enters the
-    plug-in cross term of \hb{res:plugIn}{62}, which is $\le 0$ for every damping $\theta$ to first order
-    (\study{146}). With unequal volumes only a non-normal shock enters, through the shock's sample variance
-    in $\hat\Sigma$; the term is negative and grows with $\theta$, a few percent of the floor, and small next
-    to the bias that damping puts into $E B^2$ (\study{147}); under normal laws it is $0$. What is missing is
-    a Lean statement (a conditional-normal version of the plug-in result).
-  \item \emph{Error estimates for the fit} (\study{19}, \study{23}, \study{25}): the jackknife error
-    is right on average within about 15\% and has no shock term, and nothing on it is in Lean; SURE is unbiased
-    with known noise variances (\hb{res:givenLevel}{25}), and with $\hat\Sigma$ plugged in it is open.
-  \item \emph{Heavy tails and corrections to the weights} (\study{42}, \study{80}, \study{101}): a rule for the
-    correlation that needs no fourth cumulant; why the unbiased $W_j$ (\finding{47}) worsens the rates; why
-    a variance per cohort beats the pooled one at equal $\sigma_j$ (\finding{57}, second order).
-  \item \emph{Two rules of thumb without a condition} (\study{59}, \study{83}): when the OBP mean beats
-    weights proportional to $z$ with known parameters; clipping an in-sample $\hat z_j$
-    (held-out is settled, \finding{36}).
-  \item \emph{Reserving} (\study{137}, \study{143}): pricing with the Core BLUP whose year persistence is
-    fitted, with its excess over the oracle as a quadratic form in the weight error, tested on CAS paid;
-    a standard error for the counts-times-severity ultimate (a delta method, not done; the app shows none);
-    pooled against per-cohort development patterns when the true patterns differ (the loading under
-    equal loadings is a sketch).
-\end{itemize}
+Each question below was suggested by simulated worlds, and none is answered by them. None is advice, and no argument in this paper uses one.
+\begin{enumerate}
+  \item \emph{When does pulling a cohort's noise variance towards the pooled one lower the error of the fitted rates?} No fixed strength
+    is safe in every portfolio (\finding{150}), the sign depends on $\tau^2$ and the volumes and not on the noise variances alone (\finding{163}), and for one cohort
+    with known mean and $\tau^2$ a bounded pull is safe (\finding{155}). In 56 simulated worlds a bounded pull beat the app's rule in 37 and
+    lost in 11, the largest losses with equal variances and three or five years (\study{231}). To settle it: a bound for the whole fit, or many real portfolios
+    scored on later years.
+  \item \emph{On the same fitted $\hat K$, is the best linear predictor better than the blend?} With the true $K$ it is never worse
+    (\hb{res:blup}{30}); with a fitted one neither price is always the smaller (\finding{45}), and a sufficient condition is known (\finding{152}). In 40 simulated worlds with eight cohorts it
+    was better in 17 and worse in 3 (\study{52}); with rates shifted to balance the order was mixed (\study{72}, \study{74}). To settle it: a
+    condition that can be checked on the data.
+  \item \emph{What can REML on the cell means lose against the pools of pair estimators in a crossed table?} In 224 simulated tables, from
+    $2\times2$ to $6\times4$, it was worse in 43 and by at most 6\% of the best error with known parameters (\study{70}, \study{71}). To settle it: a bound
+    on its loss.
+  \item \emph{Can cohorts be grouped by their own estimates without losing to no grouping at all?} In 72 simulated worlds a cut chosen on held-out years
+    lost to one group in 56 (\study{96}); in other worlds, with equal volumes and known noise, a held-out year or a count of
+    the degrees of freedom came close to the better of the two (\study{157}). To settle it: a bound on the selection-adjusted risk, for unequal volumes.
+  \item \emph{How far off is the jackknife error of a fitted rate?} The error a fit states about itself is on average too small (\hb{res:statedError}{63}); the
+    jackknife adds both missing parts. In simulated worlds with ten years it was right within about 15\%, and with five years up to 28\% off (\study{19}, \study{25}). To settle it:
+    a theorem on its bias for these fits.
+  \item \emph{Do skewed claims always make a fit with a noise variance per cohort under-price?} That an estimated weight which moves with the estimate it
+    weights gives a bias is exact; that right skew gives a negative one is a first-order argument, seen in the simulated worlds of \finding{35}. If the noise variance grows
+    with the level it is proved (\finding{117}). To settle it: a proof of the sign, or total premiums against later claims on real portfolios.
+\end{enumerate}
+Other gaps, not from simulation: a rule for damping that needs no fourth moment of the claims (with infinite kurtosis the exact rule fails, \study{42}); Stein's risk
+estimate with a fitted noise table; when the collective mean of the observed best predictor beats weights proportional to $z$; in reserving, a predictor whose year persistence is
+fitted, a standard error for the counts-times-severity ultimate, and pooled against per-cohort development patterns when the true patterns differ.
 
 \see{\hb{res:blup}{30} ·
 \app{Regions: Fits} (``BLUP'') ·
