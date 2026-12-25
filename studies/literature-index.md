@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-667 papers: 160 full text, 383 abstract only, 92 not read, 32 not stated; 146 in references.tex.
+667 papers: 161 full text, 382 abstract only, 92 not read, 32 not stated; 146 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -49,7 +49,6 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Barnhard | 2026 | Assumption-lean shrinkage and model averaging for spatial parameters | §10ao | abstract only | no |
 | Basak, Jagannathan & Ma | 2004 | Assessing the risk in sample minimum risk portfolios | §10dc, §10dd | abstract only | no |
 | Bates & Granger | 1969 | The combination of forecasts | §10u | not read | no |
-| Bayes | 2026 |  | §10do | abstract only | no |
 | Bańbura & Modugno | 2014 | Maximum likelihood estimation of factor models on datasets with arbitrary pattern of missing data | §10h | abstract only | no |
 | Beck & Katz | 1995 | What to do (and not to do) with time-series cross-section data | §9 | not read | yes |
 | Bell | 2008 | Examining Sensitivity of Small Area Inferences to Uncertainty About Sampling Error Variances | §10by, §10cz, §10da | full text | yes |
@@ -117,6 +116,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Chen, Cheung, Choi & Yam | 2020 | Evolutionary credibility risk premium | §10c | not read | no |
 | Chen, Sartore & Benecha | 2022 | Smoothing county-level sampling variances | §10by | abstract only | no |
 | Chen, Hirose & Lahiri | 2025 | Mean squared prediction error estimators of EBLUP of a small area mean under a semi-parametric Fay–Herriot model | §10bt, §10cc | abstract only | yes |
+| Chen, Deb & Ignatiadis | 2026 | Normal approximations in nonparametric empirical Bayes | §10do | full text | no |
 | Chernousova, Golubev & Krymova | 2013 | Ordered smoothers with exponential weighting | §10di, §10dj | abstract only | no |
 | Chernozhukov et al. | 2018 | Double/debiased machine learning for treatment and structural parameters | §10x | not read | no |
 | Cheung, Ni, Oh & Woo | 2021 | Bayesian credibility under a bivariate prior on the frequency and the severity of claims | §7a | abstract only | no |
