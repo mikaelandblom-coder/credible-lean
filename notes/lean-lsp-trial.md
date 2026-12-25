@@ -120,3 +120,69 @@ while it ran. Times and sizes are from the transcript.
 - **Lean errors met** (ours, not the tools'): a changed `MemLp` projection, one declaration over the heartbeat limit (split in two), three rewrites that did not match, a tactic that ran on too many goals, one `fun_prop` goal unfolded too far.
 - **New Lean proofs were written:** yes, no `sorry`: `Price/ShrinkLarge.lean` and `Price/ShrinkUndecided.lean` (new), and two results added to `Distribution/ShrinkPoisson.lean`.
 - For the comparison: this chat also ran seven short Python calculations, two literature searches and the ledger for a finding. No subagent was used. The usage share and the verdict are left to a separate chat.
+
+## Verdict (2026-12-25, a Sonnet chat in Default): **remove**, by the bar set before the trial
+
+The bar: keep if write-compile-fix calls (builds and the tool's own calls) take under **17 %** of usage. In trial run 2
+they took **46 %** (35 to 53 % by which calls are counted, 30 to 56 % with the price weights varied too). The
+baseline's figure was 33 %. No count and no weight tried comes near 17 %. The files are unchanged; the owner decides.
+
+**Counting.** Same script logic and weights as the baseline, recovered from the chat that wrote it
+(session_01XPXm18ZhDeXkYBNpHL5xii); it reproduces the baseline's 64, 52, 12 and 33.1 % exactly. Both transcripts are
+complete: their cache reads and writes add up to the session records. As in the baseline, output tokens are known only
+as a total and are spread by the length each call wrote. A "call" is one model call; all of it is counted, also the
+proof text or other work sent along with a build.
+
+**Which calls count is a judgement.** The baseline's 33 % was a hand-picked list of eight tool calls: the edit-and-compile
+bursts, among them the first writing of the files, without the end-of-chat checks and two other builds. No rule was
+written down, so here are five counts for the trial:
+
+| Calls counted in trial run 2 | Model calls | Share | Over the other weights |
+|---|---|---|---|
+| Only those issuing a `lean-lsp` call | 8 | 35.5 % | 30 to 39 % |
+| and the one build inside the fix loop | 9 | 39.4 % | 33 to 43 % |
+| and the call that first wrote `ShrinkLarge.lean` | 10 | 46.4 % | 39 to 51 % |
+| All builds and `lean-lsp` calls (the bar's words) | 11 | **45.9 %** | 41 to 49 % |
+| All of these and the first write | 12 | 52.8 % | 47 to 56 % |
+
+The same spread for the baseline: 33.1 % as counted, 39.6 % with its two other builds, 51.7 % with every `lake` run.
+Lines two and three are closest to the baseline's hand pick; line four is the bar read literally.
+Weights varied: no output, output twice, cache read 0.05 and 0.25.
+
+**Line by line** (trial counts for searches and output sizes are upper bounds: whole outputs of mixed commands).
+
+| Measure | Baseline (Finding 191) | Trial run 2 (Finding 193) |
+|---|---|---|
+| Tool calls, whole chat | 59 | 55 |
+| Model calls | 35 (5 by a subagent) | 25 |
+| Lean tool calls | 14 (26 `lake` runs) | 13 (10 `lean-lsp`; 3 Bash with 7 `lake` runs) |
+| Time in Lean calls | at most 323 s | at most about 310 s (tool 159 s, Bash about 150 s) |
+| Chat time | 1,489 s | 1,781 s (both include a wait for CI) |
+| Lean output, characters | about 21,000 (split by hand) | at most 29,700 |
+| Lemma searches (greps) | 6, none in Mathlib | 6, at least one in Mathlib (picked in this count) |
+| Search output, characters | at most 62,000 | at most 44,000 |
+| Tool output, whole chat | 373,000 | 226,000 |
+| Usage: calls issuing Lean runs | 52 % | 46 % |
+| Usage: calls issuing searches | 12 % | 32 % |
+| Usage: either | 64 % | 62 % |
+| Usage: write-compile-fix | 33 % | 39 to 46 % |
+| of which history (cache read and write) | 17 % | 23 to 28 % |
+| Lean and search output, with re-reading | about 4.5 % | about 5 % |
+
+The search shares are mostly the cost of the proof text sent in the same calls, not of searching.
+
+**What one chat against one chat shows.** The bar asked for half the share, and nothing like that happened. It does
+not show that the tool costs more: the tasks differ, the trial chat was shorter (so each proof call weighs more), it
+had no subagent, its Opus effort was medium (the baseline's is not recorded), and 17 % of its usage came after the
+work (trial record, handoff, CI wait, next session), which only lowers the shares above. Nor does it show the tool is
+useless. What was seen:
+- The tool replaced `lake` in the loop without failures, but the loop kept its shape: edit, check, fix, about as many
+  rounds as a build would take (inferred from the call list, not tested against the same task).
+- A faster or shorter check saves little here: Lean output with its re-reading was about 2 % of the trial chat. The
+  cost is the model calls themselves (history re-read and proof text written).
+- `lean_multi_attempt` and `lean_local_search` were never called and `lean_goal` once, so the trial judges the tool as
+  it was used, mostly for diagnostics. Whether trying tactics through it saves calls on a hard goal is untested.
+- The bar's measure counts the writing of proofs together with checking them, so a tool that only speeds checking
+  could hardly have halved it. This was thought of after seeing the result (*post hoc*) and does not change the verdict.
+
+**If removed:** delete `.mcp.json` and `scripts/lean_mcp.sh`.
