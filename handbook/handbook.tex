@@ -520,7 +520,7 @@ $\rho = \rho_{12}$.
     \tilde\tau^2 = \tau^2 - \bar c, \qquad
     \bar c = \frac{\sum_{i\ne k} w_iw_kC_{ik}}{\sum_{i\ne k} w_iw_k}.
   \]
-  For two cohorts $\bar c = \sigma_1\sigma_2\rho$, and the fitted blend's mean squared error is
+  Put $\tilde\tau^2$, the expected value, in place of $\hat\tau^2$. For two cohorts $\bar c = \sigma_1\sigma_2\rho$, and this blend's mean squared error is
   $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2) \le 1/(1-\rho^2)$ times the best (cohort 1).
   With equal noise covariances $c \ge 0$ and any $J$: at most $v_j/(v_j - c)$ times the best, and the
   fit's own-data weight is below the best predictor's.
@@ -532,6 +532,7 @@ $\rho = \rho_{12}$.
 \end{result}
 \use The fit lowers $\tau^2$ as well as dropping the correlation; for two cohorts this costs nothing beyond Result~\ref{res:ignoreCorr}.
 \begin{caveat}
+  The sampling error of $\hat\tau^2$ is not in these bounds; it comes on top (Result~\ref{res:bsPrice}).
   From three cohorts with unequal covariances it can cost more ($1.635$ against $1.5625$ at $r = 0.5$, numerical), and the best predictor may give a noisy cohort a negative own weight.
 \end{caveat}
 
@@ -1213,7 +1214,7 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
 \end{result}
 \use For one correlation, $\hat\theta = \bar r^2/(\bar r^2 + (1-\bar r^2)^2/(T-1))$.
 \begin{caveat}
-  The rates want less damping than the table in the worlds simulated, and the table's error cannot tell how much: in one world every damping hurts the rate, in another with the same error it helps (Finding~149).
+  The rates can want less damping than the table, and the table's error cannot tell how much: in one world every damping hurts the rate, in another with the same error it helps (Finding~149).
   \lean{Credibility.Damping.no_theta_from_table_loss} Keep $V$ on the correlation scale at its normal-theory value: the exact covariance variance damps too much.
 \end{caveat}
 
@@ -3910,7 +3911,7 @@ which has the details. The paper explains each where it belongs.
   \item[{48. corrBS's $\hat\rho$ is biased up by the low level of the $\tilde\sigma_j^2$.}] $\sum_j\tilde\sigma_j^2 \le \sum_j\hat\sigma_j^2$ iff $\sum_j(1-\zeta_j)(\hat\sigma_j^2 - \bar\sigma^2) \ge 0$ (every draw in the app's worlds); the level divides into $\hat\rho$ but not into $\hat K$'s off-diagonal. $+0.06$ to $+0.13$ at $\rho = 0.6$; fixing it does not help the rates (S81).
   \lean{Credibility.VcW.sum_shrink_le_iff}
   \lean{Credibility.VcW.rhoPooled_ge_levelMatched}
-  \item[{49. Bühlmann--Straub fitted on correlated cohorts misses twice.}] $\hat\tau^2$ estimates $\tau^2$ minus the volume-weighted average noise covariance. Two cohorts: still at most $1/(1-\rho^2)$, exactly $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2)$; three, $r = 0.5$: $1.635 > 1.5625$ (numerical).
+  \item[{49. Bühlmann--Straub fitted on correlated cohorts misses twice.}] $\hat\tau^2$ estimates $\tau^2$ minus the volume-weighted average noise covariance. Two cohorts, $\hat\tau^2$ at its expected value: still at most $1/(1-\rho^2)$, exactly $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2)$; three, $r = 0.5$: $1.635 > 1.5625$ (numerical).
   \lean{Credibility.Model.tauHatBS_unbiased_corr}
   \lean{Credibility.TwoCohorts.linMse_pseudoTrue_le}
   \lean{Credibility.Core.quad_blupWeight_shift}

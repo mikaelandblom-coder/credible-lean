@@ -16,6 +16,7 @@ are not listed.
 - Advice that is gone or weaker because only simulation supported it: which fit to use (§5 says that no theorem ranks them), the best linear predictor on a fitted table as a safe upgrade, REML for crossed tables (its figure is out), "don't clip", merging cohorts if a held-out check confirms it, "price with the product", the season mean for the current year.
 - New in §5: "Can a fitted `k` do badly?" (without limit, for the usual estimates and for the app's default; Findings 164, 186), "A budget as a repair" (at most four times own experience's error, for any fit; Finding 170), "Can your own data show that credibility pays?" (Findings 173, 174, 185) and "The average level, or next year's?" (Finding 187).
 - Corrected, abstract and §1: only the crop data show that correlation matters for a total's risk and not for a rate; the text said "four public data sets".
+- Corrected, §3: the bound `1/(1 − ρ²)` for Bühlmann–Straub fitted on two correlated cohorts holds with `τ̂²` at its expected value; the sampling error of `τ̂²` comes on top (Finding 49, corrected).
 - Corrected, §4: without correlation, forcing balance is free only with one noise level; with unequal ones it costs 3 to 14 % in the worlds computed.
 - Corrected, §3: the full predictor does not put a "nearly flat" weight on a cohort's own years.
 - Corrected, §5: the explanation that a fitted table measures this history's shock is refuted for equal volumes (Finding 94); the cross term under heavy tails is not always negative (Finding 39).

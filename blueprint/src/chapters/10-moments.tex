@@ -3298,10 +3298,10 @@ example ignoring the correlation between cohorts. How much can that cost?
   \leanok
   \uses{def:Core_blup}
   For the two-cohort $K$ with $\tau^2 > 0$, $|\rho| < 1$, let $\tilde\tau^2 = \tau^2 - \sigma_1\sigma_2\rho$
-  (what Bühlmann--Straub's $\hat\tau^2$ estimates on correlated cohorts) and assume
+  (the expected value of Bühlmann--Straub's $\hat\tau^2$ on correlated cohorts) and assume
   $\tilde\tau^2 + \sigma_i^2 > 0$. The best predictor $\tilde d^*$ of the working model
-  $\tilde K = \mathrm{diag}(\tilde\tau^2 + \sigma_i^2)$, $\tilde L = \tilde\tau^2I$ (the fitted
-  Bühlmann--Straub blend, Lemma~\ref{lem:Core_blup_diag}) satisfies
+  $\tilde K = \mathrm{diag}(\tilde\tau^2 + \sigma_i^2)$, $\tilde L = \tilde\tau^2I$ (the
+  Bühlmann--Straub blend with $\tilde\tau^2$ in place of the estimate, Lemma~\ref{lem:Core_blup_diag}) satisfies
   $(1-\rho^2)\,\mathrm{mse}_j(\tilde d^*) \le \mathrm{mse}_j(d^*)$.
 \end{theorem}
 \begin{proof}
@@ -3355,7 +3355,8 @@ example ignoring the correlation between cohorts. How much can that cost?
   $\bar c = \sum_{i\ne k} w_iw_kC_{ik}/\sum_{i\ne k}w_iw_k$, the volume-weighted average noise
   covariance (Theorem~\ref{thm:bs_tauHat_corr}). So the fit misses twice: no correlation in $K$, and a lower $\tau^2$. For two
   cohorts (one covariance) the two misses combine into $K - c\,\mathbf 1\mathbf 1^T$ and the
-  cost stays within $1/(1-\rho^2)$ (Theorem~\ref{thm:TwoCohorts_pseudoTrue}). For three or
+  cost stays within $1/(1-\rho^2)$ (Theorem~\ref{thm:TwoCohorts_pseudoTrue}). This is the cost with $\hat\tau^2$ at its expected
+  value; the sampling error of $\hat\tau^2$ comes on top. For three or
   more they do not: with equal correlations $r = 0.5$ the worst case over $\tau^2$, $v$ is
   $1.635$ against $1.5625$ for the true $\tau^2$ (Corollary~\ref{cor:Core_ignoreCorr_equicorr});
   $1.097$ against $1.080$ at $r = 0.2$ (numerical, high precision; attained as

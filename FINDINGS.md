@@ -50,7 +50,7 @@ that one. Only the struck part is contained. (Not a retraction: a wrong claim is
 |---|---|---|---|---|
 | 19 | B | ~~Ignoring correlation costs at most `1/(1 − δ²)`~~ ⊂ 20 ([`Core.linMse_ignoreCorr_le_two_sided`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_ignoreCorr_le_two_sided): lower and upper eigenvalue apart, `δ₋ = δ₊ = δ` here); the stated MSE is off at first order | proved | [`Core.linMse_blupWeight_working_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_blupWeight_working_le) |
 | 20 | B | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved | [`Core.linMse_damped_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_damped_le) |
-| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` → 50 | partly | [`Model.tauHatBS_unbiased_corr`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHatBS_unbiased_corr) · [S94](studies/runs/bs-tau-bias.js) |
+| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` at the expected `τ̂²` (corrected 2026-12-25) → 50 | partly | [`Model.tauHatBS_unbiased_corr`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHatBS_unbiased_corr) · [S94](studies/runs/bs-tau-bias.js) |
 | 50 | E | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved | [`Core.blupWeight_shift_self_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_shift_self_le) |
 | 56 | B | One common covariance needs nearly equal volumes | proved | [`CommonCov.avgCov_gt_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CommonCov.avgCov_gt_iff) |
 | 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved | [`Cumulants.corrPrice_of_balanced`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.corrPrice_of_balanced) |
@@ -1200,6 +1200,10 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    eigenvalue bound up to 40 at `r = 0.5`), so the proof uses the rank-one structure instead. Open: a
    sharp general-`J` bound for the fitted model; for equal covariances `c` (Finding 5) the shift lemma
    applies at any `J` and gives `hᵀKh = c²/(kⱼ + (Σᵢ≠ⱼ 1/kᵢ)⁻¹)`, `kᵢ = τ² + vᵢ − c` (derivation; the bound is proved in Finding 50).
+   *Correction (2026-12-25).* "Still costs at most `1/(1 − ρ²)`" and "MSE(fit)" above, and Finding 50's bound, are for the fit with `τ̂²` put at its *expected value* `τ̃²`, a constant; that is
+   what the Lean theorems say. The fit with the estimate itself costs more: two cohorts of equal volume, normal data, noise variance known, `τ̂²` cut at zero, `ρ = 0` (bound 1): 1.30, 1.23, 1.15, 1.10 times
+   the best at `τ²/σ²` = 0.05, 0.25, 1, 9 (numerical integration, 2026-12-25). Long histories do not remove it: two cohorts show one squared difference however many years. The paper, handbook,
+   blueprint and article 1 (Remark 4.10, posted 2026-12-19) said "the fitted rule"; the first three are corrected, article 1 is frozen and carries the note in `paper/journal/concordance.md`.
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:

@@ -1035,13 +1035,14 @@ standard errors not at all.
 
 The second miss, the lowered $\tau^2$, adds little. For two cohorts the two
 misses combine neatly: the fitted model is the true one with the common
-covariance subtracted from every entry, and the fitted blend's error is
+covariance subtracted from every entry, and with $\hat\tau^2$ at its expected value the blend's error is
 still at most $1/(1-\rho^2)$ times the best, exactly
 $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2)$ for cohort 1
-(\hb{res:pseudoTrue}{20}). From three cohorts it can exceed the worst case
+(\hb{res:pseudoTrue}{20}). The sampling error of $\hat\tau^2$ comes on top (Section~\ref{sec:estimation}); with two cohorts it is
+$10$ to $30\%$ of the best error even without correlation (computed for equal volumes, normal data, known noise variance and $z$ from $0.05$ to $0.9$). From three cohorts it can exceed the worst case
 above, $63.5\%$ instead of $56\%$ at $r = 0.5$, again only when $\tau^2$ is
 small and one cohort is very noisy. When all noise covariances are equal, as
-under a common shock, the two misses combine for any number of cohorts: the
+under a common shock, the two misses combine for any number of cohorts: at the expected $\hat\tau^2$ the
 fit costs at most $v_j/(v_j - c)$ and always gives a cohort's own experience
 too little weight (\finding{50}). That rule of thumb fails with unequal
 covariances, where the best predictor can even give a very noisy cohort a
