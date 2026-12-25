@@ -871,7 +871,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    with `Factor.ar1_posDef`); with entry and exit it is only
    sufficient.
 
-35. **Under skewed claims, fits with region-specific estimated variances under-price (new; app,
+35. **Under skewed claims, fits with region-specific estimated variances under-price (known in substance; app,
    `studies/PLAN.md` "Plug-in bias").** Expected: the plug-in BLUP on corrBS's `K̂` is unbiased, as
    under symmetric noise (`Core.Target.blup_plugIn_unbiased_of_symmetric`). Found (simulated,
    4000 draws, gamma noise): portfolio mean error −0.37% of the tariff in the default world
@@ -910,6 +910,13 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    removed by balance or a pooled σ̂².
    *2026-12-23 (S82 rerun on today's engine):* the cut is seen only with similar noise variances (volumes varying by year, `ρ = 0`, `T = 5`:
    −94 → −22 bp). With a `σⱼ` spread of 2 there is none: −166 ± 41 → −216 ± 38 bp, at a lower MSE (209 → 158 × 10⁻⁴).
+   *Prior art, found 2026-12-25 (`literature.md` §10do):* Wang (2000, thesis with Fuller, ch. 5) has this in small-area
+   estimation: with non-symmetric sampling errors, the predictor using each area's own variance is biased, with a
+   first-order formula in the third moment, and restricting the predictors to the direct total removes most of the bias
+   in simulation. This finding was marked "new"; that is withdrawn. Not seen there: the exact identity (a), exact
+   balance (b) in any design, the pooled variance as a remedy, the channel through `ρ̂` (chapters read in part; the
+   journal version, Wang & Fuller 2003, not read).
+   <!-- novelty: N8 2026-12-25 -->
 36. **Clipping `z` to `[0, 1]` is harmless exactly when the best `z` lies in `[0, 1]` (new; PLAN G3;
    Lean: `BlendMoments.errVar_clipZ_le_iff`, `errVar_clipZ_le`, `errVar_clipZ_bestZ`).** The thesis
    clips in eq. (34) without saying what it costs. The error variance is the parabola
@@ -4222,5 +4229,5 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Switching it off* for all is not supported either: without rare large claims the own variances were the worst choice in the grid above.
    No new default is proposed, so no protocol was written: nothing here is a rule the data can apply. A candidate for one is how much of the claims sits in few large ones.
    *Limits.* Known mean and `τ²`, one cohort at a time, `W` given: not the fitted default, whose `τ̂²`, average, `Wⱼ` and pool come from the same data (163 (d) covers those, under normal noise). (b) needs independence, which skewed claims do not have. The spread between cohorts that decides is that of the *true* variances, which few years show badly.
-   *Prior art* (`literature.md` §10do): shrinking means and variances together is a large literature under normal noise; Wang & Fuller (2003) have the error with own variance estimates. That a positive excess kurtosis correlates the own variance with the own mean's squared error, and so makes it informative for shrinking the mean, is in print as a heuristic with simulations (Chen, Deb & Ignatiadis 2026, working paper): the mechanism of (d) is theirs as much as ours. *Corrected 2026-12-25:* a first version counted it as not found. Whether Wang & Fuller treat it under nonnormal errors is not known (not obtained). That data on `T` yes/no trials fix only `T` moments is known (Robbins; Griffin & Krutchkoff 1971, Sivaganesan & Berger 1993). (a) is a short step (compare 152). (b), (c) and (e) were not found, nor the use of the same cumulant as noise for the variance (few searches, mostly abstracts).
+   *Prior art* (`literature.md` §10do): shrinking means and variances together is a large literature under normal noise; Wang & Fuller (2003) have the error with own variance estimates. That a positive excess kurtosis correlates the own variance with the own mean's squared error, and so makes it informative for shrinking the mean, is in print as a heuristic with simulations (Chen, Deb & Ignatiadis 2026, working paper): the mechanism of (d) is theirs as much as ours. *Corrected 2026-12-25:* a first version counted it as not found. Wang's thesis (2000, with Fuller; read in part) treats skewed sampling errors (the bias, Finding 35) and not this covariance, and compares no pooled with own variances; the journal version, Wang & Fuller (2003), was not read. That data on `T` yes/no trials fix only `T` moments is known (Robbins; Griffin & Krutchkoff 1971, Sivaganesan & Berger 1993). (a) is a short step (compare 152). (b), (c) and (e) were not found, nor the use of the same cumulant as noise for the variance (few searches, mostly abstracts).
    <!-- novelty: N63 2026-12-25b -->

@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-667 papers: 161 full text, 382 abstract only, 92 not read, 32 not stated; 146 in references.tex.
+668 papers: 161 full text, 383 abstract only, 92 not read, 32 not stated; 146 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -634,6 +634,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wacek | 2007 | The Path of the Ultimate Loss Ratio Estimate | §10bb | abstract only | no |
 | Wainer & Cawley | 2021 | Nested cross-validation when selecting classifiers is overzealous for most practical applications | §10cl | abstract only | no |
 | Wallace | 1972 | Weaker criteria and tests for linear restrictions in regression | §10dc, §10dd | abstract only | no |
+| Wang | 2000 | Topics in small area estimation with applications to the National Resources Inventory | §10do | abstract only | no |
 | Wang & Fuller | 2003 | The MSE of small area predictors constructed with estimated area variances | §10j, §10by, §10bt2, §10do | full text | yes |
 | Wang, Fuller & Qu | 2008 | Small area estimation under a restriction | §4, §10q2, §10ak, Bibliography, §10bg | abstract only | yes |
 | Wang, Major & Pan | 2010 | U.S. Property-Casualty: Underwriting Cycle Modeling and Risk Benchmarks | §10bc | abstract only | no |
