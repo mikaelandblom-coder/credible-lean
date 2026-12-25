@@ -13,8 +13,8 @@ environment; the allowed hosts include `arxiv.org`, `api.openalex.org`,
 ## 1. Get ready
 - The repo must be on `main`, current (`git pull --rebase origin main`). If the session has no
   checkout, attach and clone `mikaelandblom-coder/credible-lean` (push access), work on `main`.
-- Read, by grep and line ranges only (never whole): `CLAUDE.md` ("Direction", "Literature and
-  upstream"), the open "Pending" and "Parked" items in `studies/PLAN.md`, the headings of
+- Read, by grep and line ranges only (never whole): `.claude/skills/handoff/SKILL.md` ("Direction"),
+  `.claude/skills/literature/SKILL.md`, the open "Pending" and "Parked" items in `studies/PLAN.md`, the headings of
   `FINDINGS.md` and `notes/roadmap.md`, `notes/layout.md`.
 - Window: from the date of the newest `studies/weekly/*.md` (its file name) to today
   (`date +%F`). No digest yet: the last 7 days. A missed week is therefore caught up, not lost.
@@ -44,7 +44,7 @@ Sources, all open access only (no publisher or library PDFs):
    December, about 8 since September). Drop what earlier digests have. If `WebSearch` is available, also run one search with
    `allowed_domains: ["papers.ssrn.com"]`: it finds papers OpenAlex lacks. These are abstract only
    unless an open copy exists elsewhere (try arXiv by title). Published since? Cite that version
-   (CLAUDE.md, "Drafts and published versions").
+   (`literature` skill, "Drafts and published versions").
 4. Papers cited by, or citing, a paper already in `studies/literature.md` are worth one look.
 
 Topic terms (the repo's own subjects): credibility, Bühlmann–Straub, hierarchical / regression /
@@ -63,7 +63,7 @@ open-access full text via `bash scripts/fetch_paper.sh <url>` (saves under `.pap
 and look at the model, the assumptions, the data and the claim. Say honestly per paper whether
 you saw **abstract only** or **read**. Never write up a result you did not see.
 
-Rate each kept paper (CLAUDE.md "Direction"):
+Rate each kept paper (`handoff` skill, "Direction"):
 - **Who uses it?** The pricing question it answers, in one line. None: label *exploration*.
 - **Assumption**: typical data (unequal volumes, short histories, skewed claims) or a corner?
 - **Touches**: the repo file, finding, S-number or open Pending item it bears on.
@@ -77,7 +77,7 @@ it first.
 Read-only, no `lake`, no `.lean` edits (Default environment; `lean-lang.org` and
 `raw.githubusercontent.com` and anonymous `git clone` of public repos work; `github.com` pages and
 `gh api` for repos not attached to the session do not).
-1. Pin: `lean-toolchain` and the Mathlib `rev` in `lakefile.toml` (CLAUDE.md "Versions").
+1. Pin: `lean-toolchain` and the Mathlib `rev` in `lakefile.toml` (`lean` skill, "Versions").
 2. Newest toolchain: `curl -s https://raw.githubusercontent.com/leanprover-community/mathlib4/master/lean-toolchain`.
 3. Release notes of every Lean version after the pin up to the newest:
    `https://lean-lang.org/doc/reference/latest/releases/v<X.Y.Z>/` (HTML: strip tags, keep
@@ -97,7 +97,7 @@ Read-only, no `lake`, no `.lean` edits (Default environment; `lean-lang.org` and
 Report only what could make the formalization cleaner or break it: a lemma we proved ourselves
 that Mathlib now has (grep our `.lean` files for the name), a breaking change that touches our
 tactics (`simp`, `grind`, `positivity`, `omega`, docstring syntax), build-time gains. Never
-propose a bump on its own; a bump invalidates the build cache (CLAUDE.md). "Nothing relevant"
+propose a bump on its own; a bump invalidates the build cache (`lean` skill). "Nothing relevant"
 is fine. A concrete item gets verdict **ACT** with a Lean-environment prompt.
 
 ## 4. Write the digest

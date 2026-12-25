@@ -2,6 +2,17 @@
   "permissions": {
     "allow": [
       "Bash(bash scripts/fetch_paper.sh:*)"
+    ],
+    "deny": [
+      "Edit(/thesis/original/**)"
+    ],
+    "ask": [
+      "Edit(/paper/journal/article.tex)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)"
     ]
   },
   "hooks": {
