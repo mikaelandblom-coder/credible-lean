@@ -64,9 +64,18 @@ built 78 `Credibility` modules on top of the snapshot).
 - Permission: the session was in auto mode, no stored rule allows these tools that the chat saw,
   and both calls ran with no refusal. Whether the phone showed a prompt cannot be seen from the chat.
 
+## Check in Default (2026-12-25)
+
+A fresh Default chat (started by another session, one repository):
+
+- The chat started and worked as before (the SessionStart hook ran and printed "skipping Lean setup";
+  shell, git and search calls worked). `lean-lsp` was reported only as failed (`CONNECTION_CLOSED`);
+  ToolSearch found no `lean-lsp` tools.
+- No Mathlib fetched: no `.lake/`, no `~/.elan`, no `~/.cache/mathlib`, no `lake` on the PATH. `uv`
+  and `uvx` are installed there but `~/.cache/uv` did not exist, so the script stopped before `uvx`.
+
 Still to check:
 - The owner: was there a permission prompt for these calls? And do other permission modes ask?
-- Default: the chat starts and works as before, with the server only reported as failed.
 - A file call made before `lake build` has finished.
 - Memory with several files open (not measured; 15 GB machine).
 
