@@ -2218,6 +2218,39 @@
   function keepTotal(f, data) { return balanceFit(f, data); }
 
   /**
+   * Opt-in (Findings 170, 186; owner 2026-12-25: an option, not the default): the fit with all adjustments from own experience multiplied by
+   * g = min(1, √(B/G)), G = Σ wⱼ* (rateⱼ − μ̂ⱼ)², B = Σ sⱼ, sⱼ = Σₜ wⱼₜ(Xⱼₜ − μ̂ⱼ)²/(Tⱼ − 1) the cohort's own noise estimate, not shrunk (Lean: pullBack).
+   * Then, for any fit and any claims law with a variance, the mean of Σ wⱼ* (rateⱼ − μⱼ)² is at most four times own experience's if B is on average at
+   * most own experience's mean loss (integral_pullBack_le; true for uncorrelated years with variance inversely proportional to volume). A cap, not a
+   * gain; it protects the total, not each cohort (Finding 171). A cohort with one observed year adds nothing to B (on the safe side); one with none
+   * keeps its rate. The fit's stated errors are not those of the limited rates, so `levelMSE` is dropped. When it binds the fit's `notes` say so.
+   */
+  function budgetLimit(f, data) {
+    const { wt, m } = cohortMeans(data);
+    const s = data.X.map((row, j) => {
+      const w = data.w[j], n = w.filter((x) => x > 0).length;
+      return n < 2 ? 0 : sum(row.map((x, t) => (w[t] > 0 ? w[t] * (x - m[j]) ** 2 : 0))) / (n - 1);
+    });
+    const seen = wt.map((_, j) => j).filter((j) => wt[j] > 0);
+    const G = sum(seen.map((j) => wt[j] * (f.rates[j] - m[j]) ** 2)), B = sum(seen.map((j) => s[j]));
+    const binds = G > B, g = binds ? Math.sqrt(B / G) : 1, budget = { g, G, B, binds };
+    if (!binds) return derive(f, { budget });
+    const rates = f.rates.map((r, j) => (wt[j] > 0 ? m[j] + g * (r - m[j]) : r));
+    const note = `The budget binds: every adjustment from own experience is multiplied by ${g.toFixed(2)}, because their weighted squares were ${(G / B).toPrecision(2)} times the sum of the cohorts' own noise estimates. This caps the total error (Finding 170); it shows no gain and protects no single cohort.`;
+    const out = derive(f, {
+      rates, budget, notes: (f.notes || []).concat([note]),
+      // for a blend, rate = z μ̂ⱼ + (1 − z) μ̂ (+ shift), so the limited rate is the blend with z' = 1 − g(1 − z) and shift g·shift
+      z: f.z && f.z.map((z, j) => (wt[j] > 0 ? 1 - g * (1 - z) : z)), shift: f.shift && g * f.shift,
+    }, () => (f.steps || []).concat([Object.assign({}, BUDGET_STEP, { values: [g], note: note + ' ' + BUDGET_STEP.note })]));
+    delete out.levelMSE;
+    delete out.c;
+    out.weights = null;
+    out.weightsApprox = true;
+    return out;
+  }
+  const BUDGET_STEP = { name: 'budget', formula: 'rateⱼ = μ̂ⱼ + min(1, √(B/G))·(rateⱼ − μ̂ⱼ), B = Σⱼ sⱼ, G = Σⱼ wⱼ*(rateⱼ − μ̂ⱼ)²', badge: 'proved', lean: 'Credibility.SpreadPrice.integral_pullBack_le', note: 'proved: mean total error at most four times own experience’s, if B is right on average or below' };
+
+  /**
    * The balance switch by its plug-in cost (owner, 2026-11-27; Finding 46, studies S76): shift to the
    * cross-fitted level only when that level is the better estimate of the portfolio level on the fitted
    * moments. The cost of a common shift is exactly E(T − μ̄)² − E(r̄ − μ̄)² (BalanceCost.integral_sum_sq_shift);
@@ -3319,7 +3352,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, budgetLimit, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
