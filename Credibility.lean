@@ -171,6 +171,9 @@ import Credibility.Selection.ChooseByScore
 import Credibility.Selection.SafetyMultiplier
 import Credibility.Selection.PortfolioRegret
 import Credibility.Price.CoreTotal
+import Credibility.Price.FittedAgainstBest
+import Credibility.Price.FittedTwo
+import Credibility.Price.FittedEqual
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift
 import Credibility.Selection.ClipHeldOut
@@ -200,6 +203,8 @@ import Credibility.Distribution.VarianceFunction
 import Credibility.Distribution.RatioUnits
 import Credibility.Distribution.KFloorNormal
 import Credibility.Distribution.StatedErrorGamma
+import Credibility.Distribution.FittedBestNormal
+import Credibility.Distribution.FittedNoBound
 import Credibility.Models.Crossed
 import Credibility.Fitting.CrossedEstimation
 import Credibility.Moments.CrossedMoments
