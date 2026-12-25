@@ -19,7 +19,7 @@ PDF links to on `main` (e.g. `concordance.md`) disappears. Do not move or rename
   line in the `.tex`, then `python3 scripts/journal_check.py --refreeze <n>` and fix the commit in
   the version line. The old version stays on SSRN under its own number.
 - **Everything else** (typos, wording): wait until there is a reason for a version.
-- Ideas for article 1 go to `SERIES.md` "Lessons" or to the article that needs them, not to `article.tex`.
+- Changes waiting for article 1's next version are collected in `article1-next-version.md` (one update, all at once); lessons go to `SERIES.md`. Nothing goes into `article.tex` before then.
 
 ## Starting an episode
 1. `python3 scripts/journal_new.py <n> <slug> "<title after the colon>"` (title prefix is fixed:

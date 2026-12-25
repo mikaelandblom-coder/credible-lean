@@ -1,0 +1,50 @@
+# Article 1: changes waiting for the next version
+
+Article 1 (`article.tex`) is posted and frozen (`README.md`, "Freeze rule"). Collect here everything a new version should change, and apply it all at once (owner, 2026-12-25), after SSRN has approved
+version 1. Line numbers are those of version 1 (commit ff0f100). Proposed texts are drafts, not reviewed. Sources: the claims audit of 2026-12-25
+(`notes/simulation-claims.md`, last section), `SERIES.md` ("Found while drafting article 3"), Findings 49, 92 and 93.
+
+No theorem, proposition, lemma or corollary is affected; every point is in the prose around them.
+
+## A. Wrong as written (the reason for a version)
+
+- [ ] **l. 764–765, Remark 4.10.** "For two cohorts the fitted rule still costs at most 1/(1 − ρ²) times the best." The bound holds with `τ²` at the *expected value* of its estimate; the Lean theorem says that.
+  The fitted rule costs more: at `ρ = 0`, where the bound is 1, it costs 1.10 to 1.30 times the best in a balanced normal example (Finding 49, correction).
+  *Text:* "With the estimate of `τ²` at its expected value, two cohorts still cost at most 1/(1 − ρ²) times the best, and three or more can exceed the bound of part (a); the sampling error of the estimate comes on top."
+- [ ] **l. 426–427, after Lemma 3.1.** The excess of the two-stage predictor "vanishes when the volume shares are constant over time or the cohorts uncorrelated". True under (M2). Under a common shock the *volumes* must be constant, not only the shares, and
+  uncorrelated cohorts with a shock of their own lose too (Finding 92; article 3, Corollary 3.2).
+  *Text:* add "under (M2)"; "under a common shock it vanishes when the volumes themselves are constant".
+- [ ] **l. 427–428.** The excess "is small for moderate drift in the shares". Not at strong correlation: with one cohort growing 20 % a year it is 0.2, 0.9 and 6.9 % at correlation 0.3, 0.6 and 0.9.
+  *Text:* give these three numbers, or cite article 3.
+
+## B. Rests on simulation alone (breaks the rule of 2026-12-25)
+
+- [ ] **l. 983–985, end of Section 5.** "Against a nearly singular estimated K, damping is the better tool; if a sign rule is required, clipping z is." Only S145 compares the errors.
+  *Text:* "Damping (Section 8) makes the estimated K invertible, and clipping puts the factor in [0, 1]; the constraint b ≥ 0 guarantees neither. Which has the smaller error is not known in general."
+
+## C. Says more than its support
+
+- [ ] **l. 257–260 and 1477–1479.** "On four public data sets the correlation matters more for the risk of a portfolio total than for each cohort's rate." Totals were measured on the corn data only, for clusters of neighbouring counties (S113).
+  The second half (no gain for the rates shown) stands for all four. *Text:* name the corn data for totals.
+- [ ] **l. 765.** "Slightly": 1.635 against 1.5625 is the largest found, for equal correlations; no bound is known. Drop the word (done in the text under A).
+- [ ] **l. 1448–1449 and 1467.** The price of the blend form "is far larger", "large" with strong correlation and unequal covariances. In the article's own examples some cohorts pay 1 to 2 %. *Text:* "can be far larger", "can be large", as l. 170 says.
+- [ ] **l. 1475.** "With estimated parameters … the error is larger than these formulas state." True on average for the best rule, normal data and an unbiased fit (Finding 126), not for every rule. *Text:* add those conditions, or say "can be larger".
+- [ ] **l. 1388–1390.** Near a singular `K̂` "that calls for stronger damping". Proved only that damping bounds the weights. *Text:* add "to keep the weights bounded".
+- [ ] **Abstract, l. 56–65.** "For every positive definite K" does not carry the two statements after it: "never exceeds it by more than one" needs `K ≥ τ²I` (Theorem 5.5 says so), and "zero if and only if" leaves out the case `b = e_j` (l. 170 has it).
+
+## D. Without a source
+
+- [ ] Practice claims: l. 85 "how most insurers use it", l. 103–104 "what a regulator expects, and what every pricing system implements", l. 160 "as is common practice". Cite or soften.
+- [ ] l. 1368–1369: the estimate of `τ²` is "often negative". Give the exact shares: balanced normal data, `J = 3`, `T = 5`: 57, 53, 38, 18 % at `z` = 0.1, 0.2, 0.5, 0.8 (recompute with a committed script first).
+
+## E. Updates
+
+- [ ] l. 1480–1483: "Two companion articles are planned". Titles and links as they then are (article 3 is now "what the cohort mean costs, and immature years as pricing data").
+- [ ] Check that each "companion paper" pointer (l. 379, 427, 766, 1070, 1392, 1476) still finds its claim: the paper was cut under the same rule on 2026-12-25.
+- [ ] Reference list and novelty: `python3 scripts/novelty_check.py --strict paper/journal/article.tex`; drafts since published.
+- [ ] `concordance.md`: the correction note at Remark 4.10 becomes ordinary text; keep the record in `CHANGELOG.md`.
+- [ ] Feedback from readers of version 1: none logged yet.
+
+## How
+
+Owner's go-ahead first. Then edit, build, a fresh review of the changed passages, `CHANGELOG.md` entry that names section A as corrections, version line, `journal_check.py --refreeze 1`, upload (`SSRN.md` §4).
