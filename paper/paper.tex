@@ -1548,8 +1548,8 @@ thesis §2.9.}
 \oneline The thesis estimators of the noise covariances and of $\tau^2$ are
 unbiased for any distribution, given at least two periods and two cohorts;
 plugged into $K$ they need repair or a better-structured fit, and the
-fitted model's error is larger than its formula says, by a price of
-estimation that can itself be estimated from the data.
+error the best linear predictor states about itself after such a fit is, with
+unbiased moments, on average too small.
 
 \paragraph{The unbiased estimators.}
 
@@ -1579,14 +1579,14 @@ each pair that shares a period needs a positive denominator, which two shared
 periods guarantee (Section~\ref{sec:unequal}). The same holds for immature years: with a
 known development share $p$, the volume $w\cdot p$ is just another volume, so these
 estimators apply to the chain-ladder ratios unchanged (Section~\ref{sec:reserving}).
-On immature data, though, read a fitted $\hat\rho$ or $\hat C$ as partly pattern error, not
-only market correlation: a pattern pooled over cohorts is a factor they share, which makes
+On immature data, though, a fitted $\hat\rho$ or $\hat C$ may be partly pattern error, not
+only market correlation: a pattern pooled over cohorts is a factor they share, which can make
 the fitted correlation positive with no market shock (\finding{91}, Section~\ref{sec:reserving}).
 
 \paragraph{The plug-in \texorpdfstring{$\hat K$}{K-hat}, and damping.}
 
 Unbiased does not mean usable.
-$\hat\tau^2$ is often negative, and the table of estimated covariances need
+$\hat\tau^2$ can be negative, and the table of estimated covariances need
 not be positive semidefinite, so $\hat K$ may not be invertible. The first
 repair is the one of Section~\ref{sec:K}: truncate $\hat\tau^2$ at zero and
 multiply the off-diagonal correlations by a damping factor
@@ -1594,16 +1594,17 @@ $\theta < 1$; then $\hat K$ is positive definite whenever the estimated
 correlation table is semidefinite (\hb{res:damped}{49}). Damping is one case of
 \emph{tapering}: multiplying $\hat K$ entrywise by any correlation matrix keeps it
 positive definite and keeps the variances (the Schur product theorem; Furrer, Genton
-and Nychka 2006), so ordered cohorts can damp distant pairs more. For the blend plain
-damping is enough: the blend uses $\hat K$ only through its weights $b$ and $z$, and a
-taper buys it nothing even where the correlation decays with distance (\study{33}). The best
-linear predictor, which uses each pair, gains from a taper with many cohorts (about
-twenty) and loses with few; whether to taper can be decided from the data with no tuning
-constant (\study{36}). How much to damp? The best fixed $\theta$ grows with the correlation
-and with the length of the history, from 0 without correlation to nearly 1 at $\rho = 0.9$
-or 20 years, and no damping at all ($\theta = 1$) is risky with short histories: with five
-years and eight regions, $\hat K$ fails to be positive definite in nearly a quarter of the
-draws (\study{1}, \study{2}). Damping is not free either: with the true correlations it has a proved
+and Nychka 2006), so ordered cohorts can damp distant pairs more. The blend uses $\hat K$ only through its weights $b$ and $z$; the best linear predictor
+uses each pair. Whether a taper by distance lowers the error of either, once everything is
+fitted, is not known (open question, \S\ref{sec:open}). How much to damp? For the error of
+the table itself there is an exact answer (next paragraph): the best $\theta$ grows with the
+size of the correlations and falls with the noise of their estimates. For the rates, no rule
+that looks only at the table's error can be right (\finding{149}); what is proved about damping and the
+rates comes with the whole estimated table below. No damping at all ($\theta = 1$) is risky with short
+histories: with equal volumes and no more years than cohorts the estimated table is
+singular (its rank is at most $T - 1$), so $\hat K$ cannot be inverted when $\hat\tau^2$ is cut
+at zero. An example, simulated: with five years and eight regions $\hat K$ failed to be
+positive definite in up to $23\%$ of the draws (\study{2}). Damping is not free either: with the true correlations it has a proved
 worst-case bound, between none at $\theta = 1$ and the bound for ignoring correlation at
 $\theta = 0$ (\hb{res:ignoreCorr}{18}; Section~\ref{sec:special}).
 
@@ -1613,19 +1614,19 @@ Choose $\theta$ for the rates, not for how close $\hat K$ is to $K$. The
 $\theta$ that minimises the expected squared error of the damped table has an exact
 answer, $\sum s^2/(\sum s^2 + \sum V)$, signal over signal plus noise, and the app's rule is
 its plug-in; damping a valid table by it keeps it valid (\hb{res:bestTheta}{50}). But the
-rates want \emph{less} damping than that, most of all under heavy tails (\study{12}). The
-app's rule works because it measures the noise of the estimated \emph{correlation}, which
-the GLS weights depend on, not of the covariance: dividing by the estimated standard
-deviations removes the noise a pair shares with the variances (\study{40}). Plugging in
-the exact variance of the estimated covariances, kurtosis included, damps more and does
-worse. No rule that looks only at the error of the estimated covariances can be right for the rates: there are two worlds
-with the same such error where one wants no damping and the other does (\finding{149}). Why the rates want less here
-is a hypothesis so far: $\hat K$ is computed from the same years as the
-cohort means, so a hard winter in this data set shows up in $\hat K$ and the GLS weights
-cancel that very shock. $\hat K$ is worth more as a measurement of \emph{this} history's
-common noise than as an estimate of the population $K$ (\study{13}); the
-minimum-variance portfolio literature reached the same lesson in finance (Ledoit and Wolf
-2017), and leave-one-year-out cross-validation does not help for the same reason.
+rates can want less damping than that: there are two worlds with the same error of the estimated
+covariances where one wants no damping and the other does, so no rule that looks only at
+that error can be right for the rates (\finding{149}). The app's rule measures the noise
+of the estimated \emph{correlation}, not of the covariance, because dividing by the
+estimated standard deviations removes the noise a pair shares with the variances. For normal
+data with equal volumes the variances of the two, both in units of the correlation and to
+first order for the estimated correlation, are $(1-\rho^2)^2/(T-1)$ and $(1+\rho^2)/(T-1)$, fifty times apart at
+$\rho = 0.9$ (\study{40}). So the app's rule damps less. That this is better for the rates is not proved.
+A tempting reason for little damping is that $\hat K$ is computed from the same years as the
+cohort means, so that a hard winter shows up in both and the GLS weights cancel it. For equal volumes that
+reason is wrong: a common shock never enters the cross term between the fit and the error
+(\finding{94}; by hand, not in Lean). The minimum-variance portfolio literature reached the same
+general lesson, that shrinkage must be judged by the loss it is meant for (Ledoit and Wolf 2017).
 
 \paragraph{A fit with no tuning.}
 
@@ -1646,40 +1647,34 @@ gets there by giving the covariances fewer parameters:
     expected factors) is unbiased when the true $\sigma_j$ are used, and the
     average pair covariance is unbiased for a common covariance
     (\hb{res:pooled}{46}); with estimated
-    $\tilde\sigma_j$ plugged in, $\hat\rho$ is biased up, because the credibility-weighted
-    variances sit below the raw ones in level (in every simulated draw), and a lower level
-    divides into $\hat\rho$. The level cancels in $\hat K$'s off-diagonal $\hat\rho\tilde\sigma_i\tilde\sigma_j$, so the
-    covariances are not affected; at $\rho = 0.6$ the bias is $+0.06$ to $+0.13$, and removing it
-    does not improve the rates (\finding{48}, \study{81}).
+    $\tilde\sigma_j$ plugged in, $\hat\rho$ is no longer unbiased: variances that are too low in level
+    push it up. That error in level cancels in $\hat K$'s off-diagonal
+    $\hat\rho\tilde\sigma_i\tilde\sigma_j$, so the covariances are not affected by it (\finding{48}).
   \item \emph{Variances by credibility.} Each cohort's $\hat\sigma_j^2$ is
     blended with the pooled one by a credibility factor whose own parameters
     come from moment equations: Bühlmann--Straub one level up (\study{17}).
     Take the noise of $\hat\sigma_j^2$ from the volumes, not from the region's own
     years: the exact noise under a compound-Poisson cell, with the mean fourth cumulant
-    by a moment regression, usually 0 on aggregate data (\hb{res:vcKappa}{84}). Trust in
+    by a moment regression, cut at 0 (\hb{res:vcKappa}{84}). Trust in
     a region's own variance is then at most $(T_j - 1)/(T_j + 1)$, a third at two years,
-    in every world (\finding{51}): no region, loss-free or not, gets a zero variance. In
-    simulated claim worlds this removes the old default's 1.3--3.3-fold excess error over
-    Bühlmann--Straub, and in the skewed world of \finding{35} it cuts the under-pricing to
-    a quarter; where the regions' noise variances differ widely it does not (\study{82}). There the
-    step also costs accuracy: with variances spread as in the thesis's own example (over a factor 256, eight
-    regions) it added 15 points of the floor on average, of which a better $\hat\tau^2$ gives 6
-    back, and the full damped table is then
-    the better fit in six of eight worlds (\study{229}). So this step is a default chosen by simulation, not a proved best.
+    in every world (\finding{51}): no region, loss-free or not, gets a zero variance, as long as the pooled one is positive.
+    That does not say that the step lowers the error of the rates. The step is a default chosen by simulation, not a proved best.
     What is proved: shrinking towards a pooled variance that is exactly right never hurts, but no fixed
     weight below one on the cohort's own variance is safe in every portfolio (\finding{150}; one cohort, known mean and
-    $\tau^2$, an extreme example). A capped weight cannot be safe, then; what is safe is a cap on the \emph{factor} by which a cohort's own variance may be changed, and nothing else is (\finding{155}, same setting). That has a price: a cohort without claims is no longer pulled away from a zero variance. In 56 simulated worlds a cap of one standard error beat the default in 37 and lost in 11: it gained most where the variances differ much, and cost up to 21 points of the floor where they are equal and histories short (\study{231}). So the default stays, and neither rule is best everywhere. The estimate $W_j$ of how noisy a region's own variance estimate is, taken from that region's own years, is the alternative that
-    fails: it is low by a relative $O(1/T)$ (25\% at five years under normal noise), but
-    its exact unbiased correction (\hb{res:vcW}{83}) makes the rates worse, by 4 points of
-    the floor (\finding{47}), since unbiased inputs do not give the best factor for the
-    rates; and it is 0 for a loss-free region, so exactly the least informative regions
-    get full trust in their own variance (\study{88}).
+    $\tau^2$, an extreme example). A capped weight cannot be safe, then; what is safe is a cap on the \emph{factor} by which a cohort's own variance may be changed, and nothing else is (\finding{155}, same setting). That has a price: a cohort without claims is no longer pulled away from a zero variance. Nor can the noise variances alone say when shrinking pays: in a computed two-cohort example the
+    answer changes twice as $\tau^2$ grows (\finding{163}). Neither rule is best everywhere. In simulation the default's step cost accuracy where the
+    variances were spread over a factor 256 (\study{229}), and the cap did worse than the default in some worlds with equal variances and
+    short histories (\study{231}). When shrinking pays in real portfolios is an open question (\S\ref{sec:open}). The alternative, to estimate the noise $W_j$ of a region's own variance estimate from that region's own years, has
+    two exact faults. It is low by a relative $O(1/T)$ (25\% at five years under normal noise; unbiased correction:
+    \hb{res:vcW}{83}). And it is 0 for a loss-free region, so exactly the least informative regions
+    get full trust in their own variance (\finding{51}). Nor does removing the bias settle it: the rates lose
+    asymmetrically in a misstated variance, so unbiased inputs need not give the best factor (\finding{95}).
     Bühlmann and Gisler (2005, eq.~4.23) give that noise under normal
     noise and pool the $\hat\sigma_j^2$ equally, since better weights would need fourth
     moments; with skewed claims the fourth cumulant adds a part that falls with the
-    volume, but it is not estimable from aggregate data. For hierarchical credibility they
-    warn that estimating per-group variances typically costs more than it gains
-    (p.~165); credibility for the variances sits between the two.
+    volume (\hb{res:vcKappa}{84}). For hierarchical credibility they
+    warn that the error of estimating per-group variances would typically offset the gain
+    (pp.~164--165); credibility for the variances sits between the two.
     Why the volumes cannot help alone: a region's variance gains precision
     from volume only through its mean, since $\operatorname{cov}(\bar X_j,
     \hat\sigma_j^2) = \kappa_3/W$ (\finding{68}). Blending $(\mu_j, \sigma_j^2)$
@@ -1690,37 +1685,36 @@ gets there by giving the covariances fewer parameters:
     A variance that depends on the level leaves Bühlmann--Straub's weights
     the best linear ones, with $\bar\sigma^2 = E\sigma_j^2$ (\finding{69},
     \hb{res:levelNoise}{87}); weights built on a region's own $\sigma_j^2$ are not
-    linear and lost by 7--48 points. A common $\sigma^2$ fails when regions really
-    differ, and a separate $\hat\sigma_j^2$ per region is fragile with short histories
-    (\study{16}). When the variance grows with the level ($\sigma_j^2 \propto \mu_j^p$), such
+    linear in the data, so that theorem does not cover them. If instead the $\sigma_j^2$ are fixed numbers that differ, a common $\sigma^2$ gives the wrong
+    factors, and a separate $\hat\sigma_j^2$ per region is noisy with short histories: under normal noise its
+    relative variance is $2/(T-1)$, a half at five years (\hb{res:vcKappa}{84}). When the variance grows with the level ($\sigma_j^2 \propto \mu_j^p$), such
     weights also bias the portfolio level: it comes out below $E\mu$ by
     $\sum_j\operatorname{Cov}(b_j,\mu_j)$, the expected weighted pair sum of the tilt
     against the pooled weights, negative unless the tilt is flat
-    (\finding{117}). In simulation the default fit was 8--18\% low at
-    $p \ge 1$ (not shrinking with the number of cohorts), one pooled variance and
-    Bühlmann--Straub within $\pm 2\%$, and cross-fitting over years removed
-    only part of it (\study{175}, \study{176}). With zero-heavy loss costs the
-    per-cohort variance is worse still: a nonnegative series with $k$ loss years of
+    (\finding{117}). Weights that use only a pooled variance do not have this
+    bias. Taking the weights from other years does not remove it in general, since a region's variance follows its level in
+    those years too. An example, simulated (lognormal or gamma levels, six years, ten or thirty regions,
+    $p \ge 1$): the default fit was 8--18\% low, one pooled variance and
+    Bühlmann--Straub within $\pm 2\%$ (\study{175}). With zero-heavy loss costs there is a
+    second problem: a nonnegative series with $k$ loss years of
     $n$ has $n\bar x^2/s^2 \le k(n-1)/(n-k)$, so a cohort above the portfolio
-    never looks more than a few of its own standard errors above it, and
-    the per-cohort fit reads level differences as noise and sets
-    $\hat\tau^2 = 0$ (\finding{116}, \study{174}).
+    never looks more than a few of its own standard errors above it (\finding{116}), and
+    level differences can pass for noise. In the Uzbek cotton and grain data (13 regions, 15 years) a fit
+    with each region's own variance set $\hat\tau^2 = 0$ (\study{173}).
   \item \emph{Every parameter by a moment equation}, nothing chosen by hand.
 \end{itemize}
-Over 45 simulated worlds it is the most robust of the fits tried: best or
-near best almost everywhere, and equal to Bühlmann--Straub when there is no
-correlation (Appendix~\ref{app:studies}). What is proved for
+No theorem ranks this fit against the others. A correlation fitted where there is none costs little: to first
+order, with equal volumes and one pooled variance, one part in $JT - 1$ of what fitting Bühlmann--Straub costs (\finding{57}). What is proved for
 this fit: the model, $\hat K \succ 0$ for any $\hat\rho \in [0,1)$, the blend's
 weights given $\hat K$, and that the pooled $\hat\rho$ is unbiased when the true
 $\sigma_j$ are used (\hb{res:pooled}{46}). What is not: the credibility-weighted
 $\tilde\sigma_j^2$ have no unbiasedness theorem, and $\hat\rho$ with $\tilde\sigma_j$ plugged in
 is biased (above). ``No tuning'' means no hand-set shrinkage parameter, not no
 modelling choice: one common correlation for all pairs is such a choice, the fit
-clips $\hat\rho$ at $0$ while the theory allows a negative $\rho$, and the rates
-are robust to the bias of $\hat\rho$ in simulation only. Nor is the best $\tilde\sigma_j^2$ the one closest to $\sigma_j^2$: the rates lose
+clips $\hat\rho$ at $0$ while the theory allows a negative $\rho$. Nor is the best $\tilde\sigma_j^2$ the one closest to $\sigma_j^2$: the rates lose
 asymmetrically in a misstated noise variance, and on the multiplicative scale understating is the worse
-error exactly when $z < 1/2$ (\hb{res:bs}{8}, \finding{95}). The quality of the whole is numerical, as it is for
-the EBLUP in small-area estimation. (The
+error exactly when $z < 1/2$ (\hb{res:bs}{8}, \finding{95}). About the error of the whole fit there is so far only a
+negative theorem: it has no guarantee against own experience (\finding{186}). (The
 thesis's own estimators, one $\hat\sigma^2_{ij}\hat\rho_{ij}$ per pair and $\hat\tau^2$,
 are proved unbiased; \companion{} names them.)
 
@@ -1735,62 +1729,46 @@ and within chance on one portfolio (\study{86}, \study{90}).
 
 \paragraph{Which fit to use.}
 
-The studies and theorems of this section and the next give a starting point
-for each data situation. ``S'' numbers are study findings
-(Appendix~\ref{app:studies}).
+The theorems of this section and the next give a starting point
+for each data situation. Where no theorem ranks the candidates, the table says so.
 \begin{center}
 \begin{tabular}{p{0.34\textwidth}p{0.36\textwidth}p{0.2\textwidth}}
   \toprule
   Situation & Start with & Evidence \\
   \midrule
-  No sign of correlation & Bühlmann--Straub, or the fit above, at negligible cost in simulation ($\hat\rho$ clipped at 0) & \study{101} \\
-  Correlation plausible & one correlation, variances by credibility (above) & \study{15}--\study{17}, 45 worlds \\
-  Correlation plausible, every pair used & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{35}) & \study{52}, \study{72}, \study{74} \\
-  Many ordered cohorts (about 20) & the predictor with a distance taper, if the data signal it & \study{36}, \study{46}--\study{47} \\
+  No sign of correlation & Bühlmann--Straub; a correlation fitted in vain adds one part in $JT-1$ to its price (first order, equal volumes, one pooled variance) & \finding{57} \\
+  Correlation plausible & one correlation, variances by credibility (above): always a valid $\hat K$; not ranked against other fits by any theorem & \hb{res:posdef}{7}, \hb{res:pooled}{46} \\
+  Correlation plausible, every pair used & the best linear predictor on the same $\hat K$: three weighted means (\hb{res:blup_equicorr}{35}); best with the true moments, no ranking against the blend once fitted & \finding{45}, \finding{152} \\
   Recent years not fully developed & chain-ladder ratios with volume $w\cdot p$, never BF ultimates as independent observations (Section~\ref{sec:reserving}) & \finding{89}, \hb{res:ultCL}{153} \\
   Exposure balance required & the fit, then a common shift of all rates; its cost is exact (\hb{res:balanceCost}{61}) & \finding{16}, \finding{46} \\
-  Skewed claims & a pooled noise variance, or balance & \finding{35} \\
-  Noise variance grows with the level, or zero-heavy loss costs & one pooled variance, with the level carried by an a priori level in ratio units & \finding{116}, \finding{117}, \study{174}, \study{175} \\
-  Several correlated quantities & the matrix best predictor, not the matrix blend & \finding{22} \\
+  Skewed claims & balance: the portfolio total is then unbiased for any claims law, single cohorts not & \finding{35} \\
+  Noise variance grows with the level, or zero-heavy loss costs & one pooled variance; if there is an a priori level, work in ratios to it (\hb{res:ratioUnits}{37}) & \finding{69}, \finding{116}, \finding{117} \\
+  Several correlated quantities & the matrix best predictor, not the matrix blend (with true moments; fitted, it needs enough cohorts) & \finding{22}, \finding{63} \\
   Monthly data, persistent demand & the predictor on a constrained factor table, $\phi$ from a long index & Section~\ref{sec:factor} \\
-  Crossed groupings (row $\times$ column) & REML on the cell means, started from the inverse-variance pools of pair estimators clipped at $0$ & \study{70}, \study{71}, \hb{res:crossed_pool}{100} \\
-  Groups sharing a level & $\phi\tau^2$ by one GLS pass on the pairs; groups or none on held-out years & \study{69}, \hb{res:groups_pool}{94} \\
+  Crossed groupings (row $\times$ column) & pools of pair estimators, or REML on the cell means; which is better is open & \hb{res:crossed_est}{99}, \hb{res:crossed_pool}{100} \\
+  Groups sharing a level & $\phi\tau^2$ by one GLS pass on the pairs; groups or none on held-out years & \hb{res:groups_pool}{94}, \hb{res:heldout}{104} \\
   Any richer fit & only if its gain exceeds its price & \hb{res:bsPrice}{74} \\
   \bottomrule
 \end{tabular}
 \end{center}
-For crossed groupings the pools alone reach 122\% of the floor on average
-against 152\% for the thesis fit, but do worse when the effects are weak: the
-clip at zero keeps a variance that is truly about zero positive in half the
-draws. Restricted maximum likelihood (REML) on the cell means, with the noise
-table plugged in and the pools as its start, reaches 118\%; in 96 larger-table
-worlds it was better in 49 and worse in 16, by at most 3 points of the floor
-(\study{71}), and in 128 small-table worlds worse by at most 6 (\study{70}). It is the
-app's crossed default, not yet proved (Section~\ref{sec:open};
-Figure~\ref{fig:crossed}). For groups
+For crossed groupings the pools of pair estimators are unbiased for any distribution and any
+noise correlation (\hb{res:crossed_est}{99}), where the classical analysis-of-variance
+estimators are biased as soon as the noise is correlated across cells (\finding{42}). But a pool
+can be negative, and cutting it at zero gives that property up. Restricted maximum likelihood
+(REML) on the cell means, with the noise table plugged in, keeps every variance at zero or above from the start. It is the app's
+default; whether its rates are better than those of the pools is an open question
+(\S\ref{sec:open}). For groups
 that share a level the fit is one GLS pass on the pair table
-(\hb{res:groups_pool}{94}); its weights move the blend little, and whether to
-fit groups at all is decided on held-out years (Section~\ref{sec:groups}).
-
-\begin{figure}[t]
-  \centering
-  \input{figures/fig-crossed}
-  \caption{Crossed tables: each fit's error against the inverse-variance pools
-    clipped at $0$, in \% of the floor, one point per world (tables $3\times2$
-    to $6\times4$, 96 worlds, 1000 draws each). Below the diagonal the fit beats
-    the pools. REML on the cell means (left) sits on or below it, most clearly
-    where the pools are poor; the thesis fit (right, wider scale) is often far
-    above. Data: \study{71}.}
-  \label{fig:crossed}
-\end{figure}
+(\hb{res:groups_pool}{94}). Whether to fit groups at all can be judged without bias on held-out years
+(\hb{res:heldout}{104}), but a few such years seldom decide between two good fits (\finding{60}; Section~\ref{sec:groups}).
 
 \paragraph{Keep it simple: what is proved.}
 
 ``Fewer parameters'' is good advice with a narrower proof than one would guess.
 \begin{itemize}
   \item \emph{A covariance parameter that is truly zero} never pays, to first order and without excess kurtosis, against the
-    \emph{best} fit without it (\finding{148}). Against an ordinary fit it can: in random unbalanced designs with volume-weighted
-    estimators the richer model was cheaper in a third.
+    \emph{best} fit without it (\finding{148}). Against an ordinary fit it can: in 400 random unbalanced designs with volume-weighted
+    estimators, computed exactly, the richer model was cheaper in a third.
   \item \emph{A column in the tariff} (a trend, a rating factor) is worth its price iff its squared coefficient exceeds the
     variance of its estimate: one border for every cohort, volume and year it touches, credibility included
     (\hb{res:columnWorth}{64}). In the data the worth changes sign at $\sqrt2$ standard errors, not two.
@@ -1803,24 +1781,25 @@ fit groups at all is decided on held-out years (Section~\ref{sec:groups}).
 \paragraph{The error of a fitted model.}
 
 Plug estimates into the
-known-parameter error formula and you understate the error, by 13--50\% in
-the study (\study{18}). For the best linear predictor this is no accident of the study: with unbiased moments and a positive definite
-$\hat K$ the error it states is on average at most that of the best rule with the true moments, for every design and
-distribution (\hb{res:statedError}{63}; the inequality is known, Zimmerman and Cressie 1992). So two things are missing, the \emph{price of estimation} and
+known-parameter error formula and the error it states is on average too small for the best linear predictor: with unbiased moments and a positive definite
+$\hat K$ it is at most that of the best rule with the true moments, for every design and
+distribution (\hb{res:statedError}{63}; the inequality is known, Zimmerman and Cressie 1992). It can happen to a
+blend too: in one set of simulated worlds correlated Bühlmann--Straub stated 13--50\% too little (\study{18}). So two things are missing, the \emph{price of estimation} and
 a shortfall in the stated error itself; in small-area estimation with normal data they are equally large to first order (Prasad and Rao 1990).
 It is not a law for every fit: a $\hat\tau^2$ cut at zero where cohorts do not differ states too much, and so can a blend whose average
 is refitted under correlation (\finding{144}). Small-area
 estimation splits the fitted model's error into the known-parameter error,
 a part from estimating the parameters, and a cross term (Kackar and
 Harville 1984, Prasad and Rao 1990). Under
-joint normality of levels and noise the cross term vanishes; under heavy tails it is negative,
+joint normality of levels and noise the cross term vanishes; under heavy tails it need not. With equal volumes and
+positive excess kurtosis it is negative to first order for Bühlmann--Straub (\hb{res:bsPrice}{74}),
 because a large shock inflates both a cohort's deviation and the variance
 estimates, so the fitted factor shrinks hardest exactly when the raw mean
-is most off (\study{21}). For the Bühlmann--Straub fit, with one noise variance per unit of
+is most off. For the Bühlmann--Straub fit, with one noise variance per unit of
 volume, the first-order cross term is never positive when the levels are heavy-tailed and
 the noise has no excess kurtosis, for any volumes (\hb{res:bsPrice}{74}); heavy-tailed noise can flip
-the sign when a cohort's volume sits in one year (\finding{39}). That is how a fitted model can beat the best blend with
-fixed weights (\study{9}). The split itself is exact for every distribution: with $A$ the error
+the sign when a cohort's volume sits in one year (\finding{39}). Where the cross term is negative enough, a fitted model beats the best blend with
+fixed weights. That can happen: it did in simulated worlds with excess kurtosis 6 or more and correlation 0.6 or more (\study{9}). The split itself is exact for every distribution: with $A$ the error
 of the best predictor $d^{*\top}x$ and $B = \hat d^\top x - d^{*\top}x$ the fitted predictor's
 distance from it,
 \[
@@ -1830,14 +1809,14 @@ When data and target are jointly normal (levels as well as noise) and the fit is
 unbiased and translation invariant, the cross term is zero, so estimating can only cost
 (\hb{res:plugIn}{62}). This takes $d^*$ to be the best rule on all the data the fit reads. For the best rule on
 cohort means, with a fit that reads the period data, it also needs proportional volumes for correlated cohorts;
-otherwise the cross term is usually small but not zero (\finding{126}). When data and target are symmetric about their mean and the fit is
+otherwise the cross term need not be zero (\finding{126}). When data and target are symmetric about their mean and the fit is
 on residuals, the plug-in predictor is also unbiased.
 
 \paragraph{Is a richer fit worth its price?}
 
 A richer fit (correlation, a variance per cohort, the best linear predictor) is worth it
 only if what it gains with the true parameters exceeds what estimating its extra parameters
-costs. Both sides can be computed from one data set, without simulation. The gain is exact:
+costs. Both sides have formulas that one data set can fill in. The gain is exact:
 on the fitted $\hat K$, the gap between any blend and the best predictor is a closed form
 (\hb{res:blup}{30}). The price is the variance of the
 fitted factors, to first order. It follows from the moments of three statistics: the pooled
@@ -1855,11 +1834,9 @@ cohorts, five periods, $z = 0.2$: 161\% of the known-parameter error to first or
 269\% untruncated, 51\% truncated). The exact formula is by hand, not in Lean
 (\finding{127}, \hb{res:fitWorth}{75}); for the balanced model it is in Peixoto and
 Harville (1986), truncated fit included. The app's ``gain against
-price'' step chooses between a variance per cohort and one pooled variance by comparing the two. With the
-variance step of the time that was on average 1.2 points better than always using correlated
-Bühlmann--Straub (\study{57}). Today's step already shrinks each cohort's variance, and the choice no
-longer pays: 3.4 points worse on average over the same 24 worlds and up to 19, because the price
-is that of unshrunk variances (\study{228}). Keep the shrunken variances.
+price'' step chooses between a variance per cohort and one pooled variance by comparing the two. The
+second law prices unshrunk variances, so it says nothing about a fit that shrinks them, as the
+fit above does: do not use the step to choose between that fit and one pooled variance.
 
 Heavy tails change both sides of this comparison, and not in the direction one
 would guess; Section~\ref{sec:beyond} explains how.
@@ -1891,10 +1868,11 @@ size of the correction. Above it the average can lose without bound. In the same
 test at 5\% can cost $1.95$ against at most $1.00$ for always fitting; a test at 20\% is
 nearly a tie; and no cut-off beats always fitting everywhere. So fit, truncate at zero,
 and do not test. This is by hand and numerical, not in Lean; with skewed \emph{and}
-correlated claims it need not hold for every cohort, and the limit is approached slowly
-(\study{203}, \study{206}). The advice is not new: Molina, Rao and Datta (2015) reach it by simulation,
-and Datta, Hall and Mandal (2011) advise a test at 20\%, which on their own example comes
-within 3\% of always fitting (\study{204}).
+correlated claims it need not hold for every cohort (\finding{129}). It is also a limit for many cohorts.
+For few, the balanced case with five years was computed directly: always fitting loses to a 5\% test only for $z$ below
+$0.22$ with six cohorts and $0.12$ with thirty, and above that the test's error is up to 27\% and 14\% larger (\study{206}). The advice is not new: Molina, Rao and Datta (2015) reach it by simulation,
+and Datta, Hall and Mandal (2011) advise a test at 20\%, which is nearly a tie with always fitting in the limit above; in a simulation of
+their own example (23 hospitals) the two were within 3\% (\study{204}).
 
 \paragraph{A whole estimated covariance table.}
 
