@@ -81,3 +81,19 @@ quality of the proofs.
 cache once and re-read over some twenty calls, that is about 2 to 3 % of the 193 chat's usage (weights as in
 `notes/lean-lsp-trial.md`, 3.5 characters per token assumed). Meeting the bar would justify keeping 300 lines of script,
 not expecting longer weeks.
+
+## Log (owner, 2026-12-25)
+
+The next three Lean chats that the bar counts each add one entry, a few lines, committed with their work. No counting in
+the Lean chat: the numbers come afterwards from the transcript (`brief_count.py`). The log holds what a count cannot
+show. The third entry ends the logging: that chat proposes a Sonnet chat for the verdict, which counts the three,
+judges them by the bar, reads the log, and removes the logging line from the `lean` skill.
+
+Asking for a log mentions the script, so criterion 1 (used without being asked) is a weaker test than first written.
+
+Entry:
+
+- **Date, session id, task.**
+- **Ran `brief.py`?** With what arguments; before or after the first Lean write. If not, why not.
+- **Still read** whole or in large parts after the brief, and why (proof wanted, definition missing, other).
+- **Wrong, cut or missing** in the brief, or "nothing seen".

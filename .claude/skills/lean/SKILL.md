@@ -49,7 +49,8 @@ reads like the thesis; special cases are corollaries.
   compiles what changed.
 - Before reading an earlier Finding or its Lean files, run `python3 scripts/brief.py N [M …]`: index row, entry,
   statements and docstrings without proofs, and where it is mentioned (`--proof NAME` one proof, `--file PATH` one
-  file's outline). On trial: `notes/brief-trial.md`.
+  file's outline). On trial (`notes/brief-trial.md`): until its "Log" has three entries, a Lean chat whose task names a
+  Finding, or a roadmap item left by one, adds one there before it ends, also if it never ran the script.
 - Prefer existing Mathlib lemmas: `exact?`, `apply?`, or grep in
   `.lake/packages/mathlib`.
 - Versions: Lean v4.37.0-rc2, Mathlib master 7a77fffb (pinned 2026-12-12; tag v4.36.0 fc4f59e5 was the previous pin).
