@@ -3850,9 +3850,8 @@ re-estimated in each round, and a bound for the log-link ratios
 
 \oneline Four public data sets have been fitted: Hachemeister's US states,
 Klugman's workers' compensation classes, the Wisconsin Local Government
-Property Insurance Fund and US federal crop insurance by county. Real data are a third kind of evidence, next to
-the theorems and the simulations (Appendix~\ref{app:studies}): they show
-what a fit does on one portfolio, not what it does in general. They are
+Property Insurance Fund and US federal crop insurance by county. Real data are the second kind of evidence here, next to
+the theorems: they show what a fit does on one portfolio, not what it does in general. They are
 diagnostic case studies, with limits listed after the four. A last subsection asks another question, how well $k$ is known, of seven public portfolios. Their value
 here has been the questions they raised: they led to
 \finding{51}, \finding{54}, \finding{55}, \finding{64} and \finding{65}, all
@@ -3932,13 +3931,13 @@ findings, then what the fund shows and what it leaves open.
     entities is detectable only in the lowest layer; above it the noise
     swamps it. An entity at the 90th percentile of coverage gets $z = 0.59$
     in the lowest layer and $z \approx 0$ above (\study{93}).
-  \item \emph{Never blend the total alone.} Blending each layer on its own
+  \item \emph{Blending the total alone did worst here.} Blending each layer on its own
     beats blending the total, on absolute error and on deviance; held-out
     squared error cannot separate the per-layer blends (\study{93}), as
     expected for two good fits on five years (\finding{60}). An
     entity bootstrap around the fitted moments can: split, with one factor
     per layer, is biased because the layers' noise is correlated (about
-    0.5), and the matrix blend over the layers usually removes that bias
+    0.5), and the matrix blend over the layers removes that bias in most refits
     for a smaller fitting price (better than split in 92\% of refits, by
     about 11\% of the floor), though its average is a tie because of a
     tail of bad refits; blending the total alone costs about 1.8 floors
@@ -4036,8 +4035,8 @@ entity (\study{148}). The additive step on $y - m$ with volume $w$ finds
 $\hat\Lambda = 0$ and no blend, since the noise grows like $m^p$ and the volume
 ignores it; the ratio form removes that. One caution: after shrinking a tariff,
 reset its level in the credibility volume $w\,m^{2-p}$, where the GLM's own
-score balances, not in total losses; otherwise the collective ratio is off
-and the price is 2.5--8\% low for $p > 1$.
+score balances, not in total losses; otherwise the collective ratio is off,
+on this fund by 4--5\%, and with it the price (2.5--8\% low for $p > 1$).
 
 \paragraph{By coverage.}
 The same fund also writes equipment (inland marine) and comprehensive and
@@ -4064,22 +4063,22 @@ show no spread between entities at all; their experience shows only
 through claim sizes, in the low layer above.
 
 \paragraph{What the fund shows.}
-For experience rating of single risks with heavy-tailed claims:
+One fund over five years, with heavy-tailed claims:
 \begin{itemize}
-  \item \emph{Blend per layer, not the total}; where the layers' noise is
-    correlated (layers of the same claims), the matrix blend over the layer
-    vector usually beats split, and with enough cohorts surely
-    (\finding{63}); where it is not (size bands), split is as good and
-    simpler.
-  \item \emph{With a tariff, use the three steps} and the year-aware factor
-    $\gamma_Q$; expect the tariff to add little when its effects move from
-    year to year, and the steps to stop it from costing.
-  \item \emph{On a package of covers, rate each cover on its own}, with a
-    cap per cover where claims are few and large; check the level share
-    before fitting a correlation across covers.
-  \item \emph{Do not let five held-out years choose the fit}; they cannot
-    (\finding{60}). The choices above rest on the theorems and on a bootstrap
-    around the fitted moments, not on the held-out ranking.
+  \item \emph{Blending per layer beat blending the total.} With known moments the matrix blend over the layer
+    vector is never worse than one factor per layer or one factor on the total (\hb{res:layers}{126});
+    the last two have no fixed order (\finding{52}). With fitted moments the matrix blend pays for its extra parameters:
+    to first order that price falls with the number of cohorts, while the bias of one factor per layer
+    does not (\finding{63}). Where the noise of the parts is uncorrelated, as in the size bands here, the two are close.
+  \item \emph{With a tariff, use the three steps.} They are the best linear rule for the joint model. The year-aware factor
+    $\gamma_Q$ came closer to the held-out optimum here than the classical one. The tariff added little on this fund, because its
+    effects moved from year to year.
+  \item \emph{On the package of covers, rating each cover on its own lost almost nothing}, and a
+    cap per cover helped the small covers. The level share, computed before
+    fitting a correlation across covers, had said so (\finding{65}).
+  \item \emph{Five held-out years could not separate the good fits}, as \finding{60} says of
+    two fits that are close. The first two points rest on theorems and, for the sizes, on a bootstrap
+    of the fund's entities, not on the held-out ranking.
 \end{itemize}
 \emph{Where to cap} has a rule (\finding{66}), but not on these data: the
 moments it needs, the spread of the capped levels above about \$150k and
@@ -4136,8 +4135,8 @@ spatial credibility with the same two kinds of dependence as below
     loading for every county, one process variance; \hb{res:shock}{109}), the same raw
     five-year data do not break down: deviance 100 against the pool's 100, as
     Bühlmann--Straub (\study{144}). With a process variance per county, or a loading
-    proportional to the county's level, the breakdown returns (deviance 150--520), so
-    the weak point is the one-$\rho$ shape with per-county variances, and a year index
+    proportional to the county's level, the breakdown returns (deviance 150--520); and the one-$\rho$ fit stays at three times the
+    pool's deviance with one pooled variance too. So the weak points are the one-$\rho$ shape and the per-county variances, and a year index
     is not repaired by loading it on the level. These failures are general (\finding{143}): where every cohort has the same
     share of its volume in each year, a large year effect makes the weights of a one-$\rho$ fit with own, unshrunk variances grow without bound unless it is equally correlated with every cohort's data,
     drives plain Bühlmann--Straub's $\hat\tau^2$ to zero, and with a loading on the level erases the differences between
@@ -4154,9 +4153,10 @@ spatial credibility with the same two kinds of dependence as below
     years (their noise grows as fast as their level error), so the best use of
     the correlation can gain at most 1.7\%; this bound, computed before
     fitting, called the outcome in every state.
-  \item \emph{What gains is again per-county variances, and RMA's rule loses.}
-    On small counties a per-county noise variance beats one pooled
-    $\hat\sigma^2$ by 1--5 points of the pool, as on workers' compensation.
+  \item \emph{Per-county variances did slightly better, RMA's rule worse.}
+    On small counties a per-county noise variance scored better than one pooled
+    $\hat\sigma^2$ by 1 point of the pool in deviance (standard error 1.2) and 5 in squared error (2.7): not clearly
+    beyond chance, as on workers' compensation.
     RMA's neighbour rule does worst there (deviance 114 against 93): its
     factor rests on the spread of about six neighbours' means, and its
     complement shares the county's own weather (without RMA's loss cap,
@@ -4206,8 +4206,8 @@ country, and in every region the squared distance to the portfolio, in its own s
     Model it as such (a trend, a year effect, a tariff refitted per year)
     before reading $\hat\rho$ as correlated noise, and then do not read the
     pooled $\hat\rho$ at all (\finding{64}).
-  \item \emph{The correlation that paid is within a cohort}: between the
-    layers of the same claims on the property fund. Across the same
+  \item \emph{The one correlation that could pay in rates is within a cohort}: between the
+    layers of the same claims on the property fund (the matrix blend was better in 92\% of refits, though not on average). Across the same
     entities' coverages (buildings, equipment, vehicles) the noise barely
     correlates and one coverage carries most of the losses, so the level
     share check leaves under 0.1\% to gain on the package
@@ -4218,13 +4218,12 @@ country, and in every region the squared distance to the portfolio, in its own s
     (\finding{65}). The thesis's cross-cohort case is real; for rates it is
     a correlation to check, not one to fit, and for the risk of totals over
     neighbours it is the main term (\study{113}).
-  \item \emph{The gains come from where cohorts really differ}: per-cohort
-    noise variances on workers' compensation, the low layer on the property
-    fund. Pooling what does not differ (the upper layers, one $\hat\sigma^2$
-    on Hachemeister) is cheap; pooling what does is not.
+  \item \emph{What gains there were came from where cohorts differ}: per-cohort
+    noise variances on workers' compensation (within chance) and the low layer on the property
+    fund.
   \item \emph{On one portfolio the gains are small and often within chance.}
-    The case for a fit rests on the theorems and the simulated worlds; the
-    data sets show that it survives contact with a real portfolio, or where
+    The case for a method rests on the theorems; the
+    data sets show whether it survives contact with a real portfolio, or where
     it does not.
 \end{itemize}
 
