@@ -12,6 +12,8 @@ corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
 ## 2026-12-25
+- Corrected, §3: the sampling error of `τ̂²` does not simply come on top of the bounds for Bühlmann–Straub on correlated cohorts; the random estimate can cost more or less than its expected value (Finding 49, second correction).
+- New in §3: at the expected `τ̂²`, at most the eigenvalue ratio of the noise correlation table times the best, for any number of cohorts, when the average noise covariance is not negative (Finding 194).
 - **No claim rests on simulation alone any more** (all sections; list in `notes/simulation-claims.md`). A simulated number is now an example, a counterexample or an open question; the open ones are gathered at the end of §11, each with the worlds it was seen in and what would settle it. Rankings of fits moved to `studies/ENGINE.md`.
 - Advice that is gone or weaker because only simulation supported it: which fit to use (§5 says that no theorem ranks them), the best linear predictor on a fitted table as a safe upgrade, REML for crossed tables (its figure is out), "don't clip", merging cohorts if a held-out check confirms it, "price with the product", the season mean for the current year.
 - New in §5: "Can a fitted `k` do badly?" (without limit, for the usual estimates and for the app's default; Findings 164, 186), "A budget as a repair" (at most four times own experience's error, for any fit; Finding 170), "Can your own data show that credibility pays?" (Findings 173, 174, 185) and "The average level, or next year's?" (Finding 187).

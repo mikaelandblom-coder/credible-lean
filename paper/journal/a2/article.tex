@@ -681,7 +681,7 @@ All prices above compare a rule with itself. A fitted rule built on a \emph{wron
 The classical fit on correlated cohorts is the main case: it estimates
 $\tau^2 - \bar c$, not $\tau^2$, where $\bar c$ is the volume-weighted average noise covariance between cohort means (article~1, Remark~4.10). With this expected value in place of the estimate, two cohorts whose means have noise correlation $r$, and $\tau^2 - \bar c$ plus either noise variance positive,
 the error is up to $1/(1-r^2)$ times that of the best rule (article~1, Remark~4.10; in Lean, see the concordance). Longer histories remove this shortfall when the noise is independent between periods; more cohorts do not.
-Estimation error comes on top of it.
+That is a statement about the expected value: the fit with the random estimate can cost more or less.
 
 \section{Conclusion}\label{sec:conclusion}
 

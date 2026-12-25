@@ -1217,7 +1217,7 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    example (`τ² = 1`, `v = (0.5, 1, 3)`, correlation 0.5, volumes ∝ `1/v`) has `τ̃² = 0.532`, and the costs go from 14.3, 9.2, 0.4 % to 24.4, 16.9, 2.0 % (computed; the paper had said that it "adds little"). Long histories do not remove it: two cohorts show one squared difference however many years. The paper, handbook,
    blueprint and article 1 (Remark 4.10, posted 2026-12-19) said "the fitted rule"; the first three are corrected, article 1 is frozen and carries the note in `paper/journal/concordance.md`.
    *Second correction (2026-12-25b).* "The fit with the estimate itself costs more" is true of the four examples just given, not in general. With correlated cohorts it can also cost less: normal data, noise
-   variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven (S239). The random `τ̂²`, cut at
+   variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven, ten of them a tenth of the target's volume (S239, simulated). The random `τ̂²`, cut at
    zero, is often positive where its expected value is zero, and that helps. So these bounds are neither above nor below the real fit in general; no bound for it is proved.
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most

@@ -524,7 +524,11 @@ $\rho = \rho_{12}$.
   $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2) \le 1/(1-\rho^2)$ times the best (cohort 1).
   With equal noise covariances $c \ge 0$ and any $J$: at most $v_j/(v_j - c)$ times the best, and the
   fit's own-data weight is below the best predictor's.
+  With any $J$, $\bar c \ge 0$ and noise-correlation eigenvalues in $[a, A]$, $a > 0$: at most $A/a$ times the best
+  ($(1 + (J-1)r)/(1-r)$ for equal correlations $r \ge 0$; not sharp).
   \lean{Credibility.Model.tauHatBS_unbiased_corr}
+  \lean{Credibility.Model.expectedFit_le}
+  \lean{Credibility.Core.predMse_expectedFit_equicorr_le}
   \lean{Credibility.TwoCohorts.linMse_pseudoTrue_le}
   \lean{Credibility.Core.quad_blupWeight_shift}
   \lean{Credibility.Core.linMse_shift_diagonal_le}
@@ -532,7 +536,8 @@ $\rho = \rho_{12}$.
 \end{result}
 \use The fit lowers $\tau^2$ as well as dropping the correlation; for two cohorts the worst case is still that of Result~\ref{res:ignoreCorr}. In a given portfolio it can cost much more: Finding 16's example, volumes $\propto 1/v_j$, goes from $14.3$, $9.2$, $0.4\%$ to $24.4$, $16.9$, $2.0\%$ (computed).
 \begin{caveat}
-  The sampling error of $\hat\tau^2$ is not in these bounds; it comes on top (Result~\ref{res:bsPrice}).
+  These bounds are for the constant $\tilde\tau^2$ (cut at zero for $A/a$), not for the fit with the random
+  $\hat\tau^2$, which can cost more or less; no bound for it is proved. $A/a$ can fail when $\bar c < 0$.
   From three cohorts with unequal covariances it can cost more ($1.635$ against $1.5625$ at $r = 0.5$, numerical), and the best predictor may give a noisy cohort a negative own weight.
 \end{caveat}
 
@@ -4295,6 +4300,9 @@ which has the details. The paper explains each where it belongs.
   \item[{190. One guard for any volumes and three or more years.}] The guarantee is computed from the volumes alone and can be nil: a median of about $3\,\%$ at five years, $8\,\%$ at seven (computed, volumes varying by $30$ to $60\,\%$).
   \lean{Credibility.KPrice.cuts_price}
   \lean{Credibility.KPrice.fitted_tariff}
+  \item[{194. Bühlmann--Straub at the expected $\hat\tau^2$, any number of cohorts.}] With $\bar c \ge 0$: at most $A/a$ times the best (Result~\ref{res:pseudoTrue}). Not sharp, and not a bound for the fit with the random $\hat\tau^2$.
+  \lean{Credibility.Core.predMse_expectedFit_le}
+  \lean{Credibility.Model.expectedFit_le}
 \end{description}
 
 \end{document}

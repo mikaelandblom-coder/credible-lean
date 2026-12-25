@@ -1040,10 +1040,30 @@ misses combine neatly: the fitted model is the true one with the common
 covariance subtracted from every entry, and with $\hat\tau^2$ at its expected value the blend's error is
 still at most $1/(1-\rho^2)$ times the best, exactly
 $1 + \rho^2\sigma_2^2/(2\tau^2 + (1-\rho^2)\sigma_2^2)$ for cohort 1
-(\hb{res:pseudoTrue}{20}). The sampling error of $\hat\tau^2$ comes on top (Section~\ref{sec:estimation}); with two cohorts it is
-$10$ to $30\%$ of the best error even without correlation (computed for equal volumes, normal data, known noise variance, $\hat\tau^2$ cut at zero and $z$ from $0.05$ to $0.9$). From three cohorts the blend at the expected $\hat\tau^2$ can exceed the worst case
+(\hb{res:pseudoTrue}{20}). From three cohorts the blend at the expected $\hat\tau^2$ can exceed the worst case
 above, $63.5\%$ instead of $56\%$ at $r = 0.5$, again only when $\tau^2$ is
-small and one cohort is very noisy. When all noise covariances are equal, as
+small and one cohort is very noisy.
+
+A wider bound holds for any number of cohorts with a common base variance,
+provided the average noise covariance is not negative and $\hat\tau^2$ is at
+its expected value, cut at zero: at most $(1 + \delta_+)/(1 - \delta_-)$ times
+the best, the largest eigenvalue of the noise correlation table over the
+smallest, which must be positive (\finding{194}). With equal correlations
+$r \ge 0$ between $J$ cohorts that is $(1 + (J - 1)r)/(1 - r)$. It is not
+sharp: for two cohorts it gives $(1 + r)/(1 - r)$, against $1/(1 - r^2)$. With
+a negative average covariance it can fail.
+
+All of this puts the expected value in place of $\hat\tau^2$. The fit uses the
+random estimate, and that can cost more or less, so none of these numbers is a
+bound for it. Without correlation and with two cohorts, estimating $\tau^2$
+adds $10$ to $30\%$ of the best error (computed for equal volumes, normal data,
+known noise variance, $\hat\tau^2$ cut at zero and $z$ from $0.05$ to $0.9$).
+With correlated cohorts the random estimate can do better than its expected
+value: in one simulated example (normal data, noise variance known, two cohorts
+of equal volume, correlation $0.5$, $\tau^2 = \bar c$) it costs $1.06$ times the
+best against $1.14$ (\study{239}).
+
+When all noise covariances are equal, as
 under a common shock, the two misses combine for any number of cohorts: at the expected $\hat\tau^2$ the
 fit costs at most $v_j/(v_j - c)$ and always gives a cohort's own experience
 too little weight (\finding{50}). That rule of thumb fails with unequal
