@@ -304,6 +304,21 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
    *Tried and stopped.* The volume-weighted mean by a bound on the slope of `y³/(S + y²)` in one year: the slope is above one for every weight, so noise terms do not cancel. Shares above 1/2: the middle range needs several certificates at once. Computed for the weighted rule at half the step, three years: largest price 0.79 to 0.90 at volumes 1:1:2 to 1:5:5 if a year's variance is one over its volume, up to 0.95 for free variances (search, no proof).
 
 
+**2m to 2p parked** (owner, 2026-12-25; `notes/decisions.md`). What each "Left" names stays as a list; reopen only for a question from practice.
+
+### 2q. When does shrinking a cohort's noise variance pay? (2026-12-25, owner's choice)
+Goals and questions only. The package's default (`corrBS/3`) pulls each cohort's noise variance towards the pooled one, on simulation alone. It is question 1 in
+`notes/simulation-claims.md`, "Hypotheses, ranked". Setting: unequal volumes, 2 to 10 years, skewed claims, `τ²`, the average and the variances fitted on the same data.
+
+*Known.* Never hurts if the pool is exactly right, but no fixed weight is safe (150). Bounded regret iff the pull is bounded (155). No border in the noise variances alone,
+the sign turns twice with `τ²`; under normal noise an unbiased error estimate, too noisy for one small portfolio (163). Simulated: the default loses where variances
+are up to 256 apart (S229); a capped pull and one fitted weight did not replace it (S231, S232; history in `studies/PLAN.md`, item "Finding 150").
+
+1. For the error of the *rates*, not of the variances: is there a condition in `τ²`, volumes, number of years and spread of the noise variances under which pulling helps,
+   or is guaranteed not to cost more than a stated amount, for any claims law with the moments needed?
+2. Can a portfolio's own data tell which side it is on, and from how many cohorts and years? If not, prove that.
+3. What does the answer say about the default: keep it, bound it or switch it off, and for which portfolios? No default is changed here; a change needs a protocol and held-out real data.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total
