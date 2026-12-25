@@ -3356,18 +3356,125 @@ example ignoring the correlation between cohorts. How much can that cost?
   covariance (Theorem~\ref{thm:bs_tauHat_corr}). So the fit misses twice: no correlation in $K$, and a lower $\tau^2$. For two
   cohorts (one covariance) the two misses combine into $K - c\,\mathbf 1\mathbf 1^T$ and the
   cost stays within $1/(1-\rho^2)$ (Theorem~\ref{thm:TwoCohorts_pseudoTrue}). This is the cost with $\hat\tau^2$ at its expected
-  value; the sampling error of $\hat\tau^2$ comes on top. For three or
+  value; with the random $\hat\tau^2$ it can be larger or smaller. For three or
   more they do not: with equal correlations $r = 0.5$ the worst case over $\tau^2$, $v$ is
   $1.635$ against $1.5625$ for the true $\tau^2$ (Corollary~\ref{cor:Core_ignoreCorr_equicorr});
   $1.097$ against $1.080$ at $r = 0.2$ (numerical, high precision; attained as
   $\tilde\tau^2 \to 0$ with one cohort's noise very large; the same with $\hat\tau^2$
   truncated at $0$). Kantorovich's route (Theorem~\ref{thm:Core_working}) gives no useful
-  bound here: the working forms are not within constant factors of the true ones.
+  bound here: the working forms are not within constant factors of the true ones. A bound for
+  any $J$ is Theorem~\ref{thm:Core_expectedFit}.
   Finding 50: with equal noise covariances $c$ the same shift works for any $J$
   (Theorem~\ref{thm:Core_shift_diagonal}), and the fit then gives the own data less weight than
   the best predictor (Corollary~\ref{cor:Core_shift_self_le}). With equal correlations and unequal
   $v_i$ it need not: $v = (1, 1, 36)$, $r = \tfrac12$, $\tau^2 = 1$, cohort 3 gets $5/176$ from the
   fit and $-1/43$ from the best predictor.
+\end{remark}
+
+\begin{lemma}[Zero-sum vectors against the volumes]\label{lem:Core_zeroSum_volumes}
+  \lean{Credibility.Core.sum_mul_sq_le_of_sum_eq_zero, Credibility.Core.sum_mul_sum_sq_le_of_sum_eq_zero}
+  \leanok
+  Let $w_i > 0$, $W = \sum_i w_i$ and $\sum_i u_i = 0$. Then
+  $W u_i^2 \le w_i(W - w_i)\sum_k u_k^2/w_k$ for each $i$, and
+  $W\sum_i u_i^2 \le (W^2 - \sum_i w_i^2)\sum_k u_k^2/w_k$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $u_i = -\sum_{k\ne i}u_k$, so $u_i^2 \le (W - w_i)\sum_{k\ne i}u_k^2/w_k$ by Cauchy--Schwarz; add
+  $(W - w_i)u_i^2 = w_i(W - w_i)\,u_i^2/w_i$. Then sum over $i$.
+\end{proof}
+
+\begin{lemma}[The average noise covariance is dominated by the noise]\label{lem:Core_avgCov}
+  \lean{Credibility.Core.avgCov_mul_sum_sq_le}
+  \leanok
+  Let $V_{ii} = s^2/w_i$, $y^TVy \le A\sum_i V_{ii}y_i^2$ for all $y$, and
+  $0 \le \kappa \le \bar c = \sum_{i\ne k}w_iw_kV_{ik}/\sum_{i\ne k}w_iw_k$. If $\sum_i u_i = 0$ then
+  $\kappa\sum_i u_i^2 \le (A - 1)\sum_i V_{ii}u_i^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_zeroSum_volumes}
+  At $y = w$: $\sum_{i\ne k}w_iw_kV_{ik} = w^TVw - s^2W \le (A - 1)s^2W$. The denominator is
+  $W^2 - \sum_i w_i^2$; now use Lemma~\ref{lem:Core_zeroSum_volumes}.
+\end{proof}
+
+\begin{lemma}[Two steps for the bound]\label{lem:Core_expectedFit_steps}
+  \lean{Credibility.Core.expectedFit_aux, Credibility.Core.predMse_smul_one_add}
+  \leanok
+  \uses{def:Core_blup}
+  (i) If $A \ge 1$, $0 \le \kappa \le \tau$, $B, U, N \ge 0$, $m^2 \le UB$ and $\kappa U \le (A-1)N$, then
+  $0 \le (A-1)\tau B + 2A\kappa m + A(\tau U + N)$.
+  (ii) For $K = \tau^2I + V$ and $L = \tau^2I$, $\mathrm{mse}_j(d) = \tau^2|d - e_j|^2 + d^TVd$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  (i) $A\kappa^2U \le (A-1)\tau(\tau U + N)$, so $(2A\kappa m)^2 \le 4PS \le (P + S)^2$ with
+  $P = (A-1)\tau B$, $S = A(\tau U + N)$. (ii) Expand.
+\end{proof}
+
+\begin{theorem}[Bühlmann--Straub at the expected $\hat\tau^2$, any number of cohorts]\label{thm:Core_expectedFit}
+  \lean{Credibility.Core.predMse_expectedFit_le}
+  \leanok
+  \uses{def:Core_blup}
+  Let $K = \tau^2I + V$, $L = \tau^2I$, $\tau^2 > 0$, $V_{ii} = s^2/w_i$, and let the noise correlation
+  matrix have its eigenvalues in $[a, A]$, $a > 0$. Let $0 \le \kappa \le \min(\tau^2, \bar c)$, $\bar c$ as in
+  Lemma~\ref{lem:Core_avgCov}, and let $\tilde d$ be the best predictor of
+  $\tilde K = \mathrm{diag}(\tau^2 - \kappa + V_{ii})$, $\tilde L = (\tau^2 - \kappa)I$. Then
+  $a\,\mathrm{mse}_j(\tilde d) \le A\,\mathrm{mse}_j(d^*)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:Core_avgCov, lem:Core_expectedFit_steps, lem:Core_blup_foc}
+  Let $g(d) = \tau^2|d - e_j|^2 + \sum_i V_{ii}d_i^2$ and $u = d^* - \tilde d$, so $\sum_i u_i = 0$. The first-order
+  condition of $\tilde d$ gives
+  $g(d^*) = g(\tilde d) + 2\kappa\,u^T(\tilde d - e_j) + \tau^2|u|^2 + \sum_i V_{ii}u_i^2$, and
+  Lemmas~\ref{lem:Core_avgCov} and \ref{lem:Core_expectedFit_steps} give
+  $\mathrm{mse}_j(\tilde d) \le \tau^2|\tilde d - e_j|^2 + A\sum_i V_{ii}\tilde d_i^2 \le A\,g(d^*)$. Since $a \le 1$,
+  $\mathrm{mse}_j(d^*) \ge a\,g(d^*)$.
+\end{proof}
+
+\begin{corollary}[Equal correlations]\label{cor:Core_expectedFit_equicorr}
+  \lean{Credibility.Core.predMse_expectedFit_equicorr_le}
+  \leanok
+  \uses{def:Core_blup}
+  If all noise correlations of the cohort estimates equal $r \in [0, 1)$, then in Theorem~\ref{thm:Core_expectedFit}
+  $(1 - r)\,\mathrm{mse}_j(\tilde d) \le (1 + (J-1)r)\,\mathrm{mse}_j(d^*)$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_expectedFit, lem:Core_equicorr}
+  Lemma~\ref{lem:Core_equicorr} gives $a = 1 - r$ and $A = 1 + (J-1)r$.
+\end{proof}
+
+\begin{definition}[Average noise covariance]\label{def:avgNoiseCov}
+  \lean{Credibility.Model.avgNoiseCov}
+  \leanok
+  $\bar c = \sum_{i\ne k}w_{i*}w_{k*}\sigma^2_{ik}\rho_{ik}/\sum_{i\ne k}w_{i*}w_{k*}$ in the thesis model.
+\end{definition}
+
+\begin{theorem}[The thesis model at the expected $\hat\tau^2$]\label{thm:expectedFit}
+  \lean{Credibility.Model.expectedFit_le}
+  \leanok
+  \uses{def:avgNoiseCov, def:Core_blup, def:bs_tauHat, def:unbiased}
+  Let $T, J \ge 2$, $\sigma_j = s > 0$ for all $j$, $\bar c \ge 0$, and let the noise correlation matrix of the cohort
+  means have its eigenvalues in $[a, A]$, $a > 0$. Then $\hat\tau^2$ is unbiased for $\tau^2 - \bar c$, and
+  Bühlmann--Straub's rule with the constant $\max(\tau^2 - \bar c, 0)$ for $\tau^2$ has mean squared error at most
+  $A/a$ times the smallest, for every cohort.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:Core_expectedFit, thm:bs_tauHat_corr, lem:Kphi_zero}
+  Theorem~\ref{thm:bs_tauHat_corr}, and Theorem~\ref{thm:Core_expectedFit} with $\kappa = \min(\tau^2, \bar c)$.
+\end{proof}
+
+\begin{remark}[Finding 194: any number of correlated cohorts]\label{rem:expectedFit}
+  \uses{thm:Core_expectedFit, thm:expectedFit, cor:Core_expectedFit_equicorr}
+  The bound is for a constant working variance. With the random $\hat\tau^2$ the cost can be larger or smaller, and is
+  not bounded here. The bound is not sharp: for two cohorts $1/(1-r^2)$ holds (Theorem~\ref{thm:TwoCohorts_pseudoTrue}),
+  and for $J = 3$, $r = 0.5$ the largest ratio found is $1.635$ against $4$ (numerical). It must grow with $J$: with
+  target volume $1$, $m = J - 1$ others of volume $1/m$, $s^2 = 1$ and $\tau^2 = \bar c$ the ratio is at least
+  $1/2 + r(m-1)/3$ (by hand). It needs $\bar c \ge 0$: volumes $(1, 10^4, 1, 1)$, correlations $\pm 0.9$ with signs
+  $(1, -1, 1, 1)$ and $\tau^2 = 10^{-7}$ give $47.0$ against $37$ (exact arithmetic).
 \end{remark}
 
 \begin{theorem}[The price of ignoring correlation in true MSE]\label{thm:Core_ignoreCorr_mse}

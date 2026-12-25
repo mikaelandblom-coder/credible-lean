@@ -97,3 +97,10 @@ Entry:
 - **Ran `brief.py`?** With what arguments; before or after the first Lean write. If not, why not.
 - **Still read** whole or in large parts after the brief, and why (proof wanted, definition missing, other).
 - **Wrong, cut or missing** in the brief, or "nothing seen".
+
+### Entries
+
+- **2026-12-25, session_01XPXm14evPLcXtG67yMea5b, Finding 194** (a bound for the fitted Bühlmann–Straub, left open by 49, 50).
+  - *Ran `brief.py`:* yes, `49 50`, then `20`, both before the first Lean write; the `lean` skill's line was the nudge.
+  - *Still read after it:* parts of `Core.lean` (the Misspec section, for lemma names and proof style), `Estimation.lean` from line 210, the start of `Hierarchical.lean` and `Model.lean` (definitions of `errCov`, `σ2`, `K`: used in statements, in files the Findings do not name). No file whole.
+  - *Wrong, cut or missing:* nothing wrong seen; the definitions above were missing, the known limit.

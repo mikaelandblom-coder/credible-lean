@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-25) Finding 194: §3, after the three-cohort sentence: at most `A/a` for any number of cohorts. **Correct** "The sampling error of `τ̂²` comes on top" (§3, and `journal/next/article2-cuts.tex`, "Estimation error comes on top of this"): it can cost more or less (49, second correction); then a line in `CHANGELOG.md`.
 - [ ] (2026-12-25) Finding 192: with 191 in §11, one sentence: near full pooling the skewness of the level against that of the claims decides; larger pulls stay open.
 - [ ] (2026-12-25) Finding 193: replaces "larger pulls stay open" in the line on 192: a condition exists for extreme claims only, and these moments do not decide every case (one sentence).
 - [ ] (2026-12-25) Finding 191: answers part of the first open question in §11 (when pulling a noise variance pays): the ceiling on full pooling, one pool per kind of business, and that the claims law decides.

@@ -9,8 +9,9 @@ No theorem, proposition, lemma or corollary is affected; every point is in the p
 ## A. Wrong as written (the reason for a version)
 
 - [ ] **l. 764–765, Remark 4.10.** "For two cohorts the fitted rule still costs at most 1/(1 − ρ²) times the best." The bound holds with `τ²` at the *expected value* of its estimate; the Lean theorem says that.
-  The fitted rule costs more: at `ρ = 0`, where the bound is 1, it costs 1.10 to 1.30 times the best in a balanced normal example (Finding 49, correction).
-  *Text:* "With the estimate of `τ²` at its expected value, two cohorts still cost at most 1/(1 − ρ²) times the best, and three or more can exceed the bound of part (a); the sampling error of the estimate comes on top."
+  The fitted rule can cost more: at `ρ = 0`, where the bound is 1, it costs 1.10 to 1.30 times the best in a balanced normal example; with correlated cohorts it can also cost less (Finding 49, both corrections).
+  *Text:* "With the estimate of `τ²` at its expected value, two cohorts still cost at most 1/(1 − ρ²) times the best, and three or more can exceed the bound of part (a); the bound does not cover the random estimate, which can cost more or less."
+  For three or more there is now a bound, `A/a` (Finding 194, average noise covariance `≥ 0`).
 - [ ] **l. 426–427, after Lemma 3.1.** The excess of the two-stage predictor "vanishes when the volume shares are constant over time or the cohorts uncorrelated". True under (M2). Under a common shock the *volumes* must be constant, not only the shares, and
   uncorrelated cohorts with a shock of their own lose too (Finding 92; article 3, Corollary 3.2).
   *Text:* add "under (M2)"; "under a common shock it vanishes when the volumes themselves are constant".

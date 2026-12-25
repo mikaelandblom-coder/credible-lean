@@ -50,8 +50,9 @@ that one. Only the struck part is contained. (Not a retraction: a wrong claim is
 |---|---|---|---|---|
 | 19 | B | ~~Ignoring correlation costs at most `1/(1 − δ²)`~~ ⊂ 20 ([`Core.linMse_ignoreCorr_le_two_sided`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_ignoreCorr_le_two_sided): lower and upper eigenvalue apart, `δ₋ = δ₊ = δ` here); the stated MSE is off at first order | proved | [`Core.linMse_blupWeight_working_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_blupWeight_working_le) |
 | 20 | B | Sharp two-eigenvalue bound; damping halfway cuts the worst case | proved | [`Core.linMse_damped_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.linMse_damped_le) |
-| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` at the expected `τ̂²` (corrected 2026-12-25) → 50 | partly | [`Model.tauHatBS_unbiased_corr`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHatBS_unbiased_corr) · [S94](studies/runs/bs-tau-bias.js) |
+| 49 | E | Fitted BS on correlated cohorts: `τ̂²` biased; two cohorts still ≤ `1/(1 − ρ²)` at the expected `τ̂²` (corrected 2026-12-25) → 50, 194 | partly | [`Model.tauHatBS_unbiased_corr`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.tauHatBS_unbiased_corr) · [S94](studies/runs/bs-tau-bias.js) |
 | 50 | E | Equal noise covariances: fitted BS under-weights own data, ≤ `vⱼ/(vⱼ − c)`; any `J` | proved | [`Core.blupWeight_shift_self_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.blupWeight_shift_self_le) |
+| 194 | E | BS at the expected `τ̂²` (cut at 0) on correlated cohorts, any `J`: at most `A/a` times the best, the eigenvalue range of the noise correlation matrix, when the average noise covariance is `≥ 0`; false without that; must grow with `J`; not sharp → 20, 49, 50 | proved | [`Core.predMse_expectedFit_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Core.predMse_expectedFit_le) · [`Model.expectedFit_le`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Model.expectedFit_le) · [S239](studies/runs/expected-fit-check.py) |
 | 56 | B | One common covariance needs nearly equal volumes | proved | [`CommonCov.avgCov_gt_iff`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.CommonCov.avgCov_gt_iff) |
 | 57 | E | A zero correlation costs `1/(JT − 1)` of BS's price (equal volumes) → 58 | proved | [`Cumulants.corrPrice_of_balanced`](https://mikaelandblom-coder.github.io/credible-lean/find/#doc/Credibility.Cumulants.corrPrice_of_balanced) |
 | 58 | E | With a volume spread that share can be 9–15 times larger | numerical | [S102](studies/runs/zero-corr-unequal.py) |
@@ -1207,14 +1208,17 @@ cohort variances `σ̃ⱼ²` and one pooled `ρ̂`). *Floor*: the MSE of the bes
    with one cohort's noise very large, the same with `τ̂²` truncated at 0. (Double precision gives spurious
    ratios up to 3 at volume ratios beyond 1e15.) Kantorovich (`Core.linMse_blupWeight_working_le`) is no
    route here: the true and working forms are not within constant factors (ratio of the two-cohort
-   eigenvalue bound up to 40 at `r = 0.5`), so the proof uses the rank-one structure instead. Open: a
-   sharp general-`J` bound for the fitted model; for equal covariances `c` (Finding 5) the shift lemma
+   eigenvalue bound up to 40 at `r = 0.5`), so the proof uses the rank-one structure instead. A bound for
+   general `J`: Finding 194 (`A/a`; the sharp constant is open); for equal covariances `c` (Finding 5) the shift lemma
    applies at any `J` and gives `hᵀKh = c²/(kⱼ + (Σᵢ≠ⱼ 1/kᵢ)⁻¹)`, `kᵢ = τ² + vᵢ − c` (derivation; the bound is proved in Finding 50).
    *Correction (2026-12-25).* "Still costs at most `1/(1 − ρ²)`" and "MSE(fit)" above, and Finding 50's bound, are for the fit with `τ̂²` put at its *expected value* `τ̃²`, a constant; that is
    what the Lean theorems say. The fit with the estimate itself costs more: two cohorts of equal volume, normal data, noise variance known, `τ̂²` cut at zero, `ρ = 0` (bound 1): 1.30, 1.23, 1.15, 1.10 times
    the best at `τ²/σ²` = 0.05, 0.25, 1, 9 (numerical integration, 2026-12-25). Nor is the second miss small in a given portfolio, though it leaves the two-cohort bound alone: Finding 16's
    example (`τ² = 1`, `v = (0.5, 1, 3)`, correlation 0.5, volumes ∝ `1/v`) has `τ̃² = 0.532`, and the costs go from 14.3, 9.2, 0.4 % to 24.4, 16.9, 2.0 % (computed; the paper had said that it "adds little"). Long histories do not remove it: two cohorts show one squared difference however many years. The paper, handbook,
    blueprint and article 1 (Remark 4.10, posted 2026-12-19) said "the fitted rule"; the first three are corrected, article 1 is frozen and carries the note in `paper/journal/concordance.md`.
+   *Second correction (2026-12-25b).* "The fit with the estimate itself costs more" is true of the four examples just given, not in general. With correlated cohorts it can also cost less: normal data, noise
+   variance known, equal correlations 0.5, `τ² = c̄` (so the expected `τ̂²` is 0): 1.06 against 1.14 times the best for two cohorts of equal volume, 1.95 against 3.33 for eleven (S239). The random `τ̂²`, cut at
+   zero, is often positive where its expected value is zero, and that helps. So these bounds are neither above nor below the real fit in general; no bound for it is proved.
 
 50. **Under equal noise covariances the fitted Bühlmann–Straub under-weights own data and costs at most
    `vⱼ/(vⱼ − c)`, for any `J`; with unequal covariances neither holds (new; proved:
@@ -4282,3 +4286,23 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Limits.* Known mean, `τ²` and pool; one cohort. Not shown: (c) for Poisson counts or other `W`, a threshold for (a), a condition under which full pooling beats a fixed `W`. The whole fit is not covered.
    *Prior art* (`literature.md` §10dq): not found (two searches, abstracts only). That finitely many moments leave a mean of a non-polynomial function open is classical; the example uses only that.
    <!-- novelty: N65 2026-12-25 -->
+
+194. **Bühlmann–Straub at the expected `τ̂²` costs at most `A/a` times the best rule, for any number of correlated cohorts** (2026-12-25; roadmap §2g (c), left open by 49; `Core/ExpectedFit.lean`, `Fitting/ExpectedFit.lean`; → 20, 49, 50).
+   *Setting.* `K = τ²I + V`, `L = τ²I`, noise variances `Vᵢᵢ = s²/wᵢ` (one base variance), the noise correlation matrix of the cohort *estimates* with eigenvalues in `[a, A]`, `a > 0`, and average noise covariance
+   `c̄ = Σᵢ≠ₖ wᵢwₖVᵢₖ/Σᵢ≠ₖ wᵢwₖ ≥ 0`. The rule: no correlation, and the **constant** `max(τ² − c̄, 0)`, i.e. `max(E τ̂², 0)`, for `τ²`.
+   **Proved** (`Core.predMse_expectedFit_le`; for the thesis model `Model.expectedFit_le`): its MSE is at most `A/a` times the smallest, for every `J`, volumes, `τ² > 0` and target. The same for every working variance between
+   `max(τ² − c̄, 0)` and `τ²`. Equal correlations `r` between the estimates (`Core.predMse_expectedFit_equicorr_le`): `(1 + (J − 1)r)/(1 − r)`.
+   *Not the fit itself.* With the random `τ̂²` the cost can be larger or smaller (S239: 1.15 against 1.00 at `r = 0`; 1.95 against 3.33 at `r = 0.5`, `J = 11`); nothing here bounds it.
+   *Idea.* Let `f` be the smallest value of `τ²|d − eⱼ|² + Σ Vᵢᵢdᵢ²` over weights with sum one. Every rule costs at least `a·f`. The fit costs at most `A·f`, because `c̄ Σuᵢ² ≤ (A − 1) Σ Vᵢᵢuᵢ²` for every `u` with sum zero
+   (`avgCov_mul_sum_sq_le`): `c̄` is small when one cohort holds nearly all volume, by exactly the factor needed. That step is a trace bound: with shares `p`, `Σuᵢ² ≤ (1 − Σpᵢ²) Σ uᵢ²/pᵢ`, equality for two cohorts.
+   **No bound in `r` alone, for `0 < r < 1`** (by hand, checked numerically; not in Lean): target volume 1, `m = J − 1` others of volume `1/m`, `s² = 1`, `τ² = c̄`. The rule is then the volume-weighted mean, its MSE is exactly
+   `1/W + 2c̄(1 − pⱼ) = 1/2 + c̄` with `c̄ = r(m − 1 + 2√m)/(3 − 1/m) ≥ r(m − 1)/3`, and the cohort's own estimate has MSE 1. So the ratio is at least `1/2 + r(m − 1)/3`: growth with `J` is real, for the constant rule.
+   *Not sharp.* Two cohorts: `(1 + r)/(1 − r)` against the true `1/(1 − r²)`. Largest found for equal correlations (search, S239), `A/a` in brackets: `J = 3`: 1.097 (1.75), 1.635 (4), 4.03 (13) at `r` = 0.2, 0.5, 0.8; `J = 6`: 1.29 (2.5),
+   2.56 (7), 7.84 (25). For `J` up to 50 it was above Finding 20's bound for every `J ≥ 3` and about a third of `A/a` for large `J` (0.32 to 0.36 at `J = 50`; a sketch, not a proof, suggests the limit `6 − 4√2 = 0.343`).
+   For `J ≥ 3` the worst case was always at `τ² = c̄`. For small correlations the bound is `1 + O(r)` while the largest ratios found look like `1 + O(r²)`. **Open:** the sharp constant.
+   *`c̄ ≥ 0` is needed.* Volumes (1, 10⁴, 1, 1), correlations `0.9·sᵢsₖ` with signs `s` = (1, −1, 1, 1), `τ² = 10⁻⁷`, cohort 1: ratio 47.0 against `A/a` = 37 (exact fractions, S239). No bound for `c̄ < 0` is known here; an obscure case, parked.
+   *Cutting at zero is needed.* With a negative working variance the ratio has no bound from three cohorts on: volumes (1, 1, 0.134), `r = 0.8`, `τ² − c̄ → −1` gives 2.8·10⁷ and rising (computed).
+   *Tried.* Besides S239: random and hill-climbing searches over general correlation matrices with `c̄ ≥ 0`, `J` = 2 to 6, in double precision, and by the reviewer (AI) at 70 digits in some 900,000 cases, `J` = 2 to 6: no violation. Two ratios
+   above 600 for `c̄ < 0` came from numerically singular matrices and were dropped. Those scripts are not kept.
+   *Prior art* (`literature.md` §10dr): not found (two searches, abstracts only).
+   <!-- novelty: N66 2026-12-25 -->

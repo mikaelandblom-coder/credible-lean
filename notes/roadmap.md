@@ -104,8 +104,9 @@ From a pass over the `FINDINGS.md` index: older Findings now contained in a newe
   invariant quadratic forms, so on paper they are Finding 110's case with `H = 1`, and 38's balanced value is 109's
   year-shock value. In Lean `Cumulants.crossTerm_bs_of_cumulants` still has its own proof. A consolidation: no new claim.
 - **(c) The cost of a wrong covariance** (Findings 20, 45, 49, 50, 102). Finding 102 gives the exact excess
-  `ĝᵀQĝ`, `ĝ = ΔK d̂ − Δℓ`, for any working model; the others bound it for particular `ΔK`. Open: a sharp bound for the
-  *fitted* Bühlmann–Straub with three or more correlated cohorts (49: worst case found 1.635 at `r = 0.5`, above 20's 1.5625).
+  `ĝᵀQĝ`, `ĝ = ΔK d̂ − Δℓ`, for any working model; the others bound it for particular `ΔK`. The
+  *fitted* Bühlmann–Straub with three or more correlated cohorts, `τ̂²` at its expected value: at most `A/a` (194, `c̄ ≥ 0`). Open: the
+  sharp constant (about a third of `A/a` for many equally correlated cohorts, numerical); any bound for the random `τ̂²`, which can cost more or less.
 - **(d) Is the fitted rate worth it?** (Findings 127, 128, 129, 131, 132.) Exact for balanced data (127, 128), a limit for any
   noise covariance (129, normal data). A whole estimated table: 131 (exact moments for any
   `Σ`; the border for equal independent cohorts). A *damped* table: 132 (a condition for any table; `notes/worth-damped-table.md`). Open: 132 (a), (b) in Lean; the same for the blend; a bound for finite `J`.
