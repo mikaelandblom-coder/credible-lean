@@ -1919,10 +1919,14 @@ one correlation $\rho$, damping up to $(1+\rho)/2$ never does (also proved). The
 by hand or numerical. Estimated variances need periods too: for independent cohorts with
 very small differences even the diagonal table needs ten. The best amount of damping
 depends on the shape of the correlations, not only their size, so no formula in $J/T$ and
-an average correlation finds it. Leaving out one period at a time does, without a tuning
-constant; in simulation it stayed within 4\% of the best fixed $\theta$, the app's rule
-within 20\% (\study{208}). With few periods also pool the variances. When the differences
-themselves are too small to measure, no damping helps: there $\hat\tau^2$ is the price.
+an average correlation finds it: a calculation for large portfolios gives a best $\theta$ from $0.22$ to $0.92$
+at the same $J/T$, the same $z$ and the same average squared correlation (\finding{132}). Nor does any rule that looks only at the
+squared error of the covariances (\finding{149}; proved in Lean). Leaving out one period at a time needs no tuning
+constant, and on normal data its score is right on average for a table from one period less
+(\finding{132}, by hand); whether the $\theta$ it picks is close to the best is not settled
+(open question, \S\ref{sec:open}). With few periods also pool the variances. When the differences
+themselves are too small to measure, no damping helps: with many cohorts and normal data the average wins below
+$0.84$ standard errors of $\hat\tau^2$ even with the right noise table (\finding{129}).
 
 \paragraph{How wrong may $k$ be?}
 
@@ -2014,13 +2018,12 @@ $0.84$ of the previous paragraphs. Against an average, the volume-weighted one o
 rule's total weight on the cohort's own mean is, in mean square, no further from $z^*$
 than the cohort's share of the average. A common shock breaks it. A shock year moves every
 cohort, so the others sit far from the tariff, which reads as a large $\tau^2$, exactly
-when the cohort's own noise is large. The formula then promises a gain where there is a
+when the cohort's own noise is large. The formula can then promise a gain where there is a
 loss, and no condition on variances and covariances rules this out. The repair is to fit
 on differences between the other cohorts, in which a shock they share cancels: the factor
-is then independent of the cohort again. In a simulation with twenty cohorts and one
-shared shock the first cohort's excess was $0.06\,\tau^2$ with differences and
-$0.71\,\tau^2$ with distances from the tariff (\study{212}; these sizes are for the worlds
-visited).
+is then independent of the cohort again. An example, simulated with twenty cohorts, normal data and one
+shared shock: with distances from the tariff the first cohort's excess over the tariff was $0.71\,\tau^2$, where the
+formula says $0.35$; with differences it was $0.06\,\tau^2$, as the formula says (\study{212}).
 
 \paragraph{When in doubt, round $k$ up.}
 
@@ -2028,7 +2031,7 @@ Against the average fitted with the model's own weights one cohort can lose, but
 $\hat k$ is well below $k$ and the cohort is noisy: with independent cohorts $\hat k \ge
 \tfrac34 k$ is always enough (\finding{136}, \hb{res:safeOne}{55}; proved in Lean). With a
 $\hat k$ that is too small the average already gives a noisy cohort too much weight, and
-the rule adds more. With correlated noise no such range exists. With several level
+the rule adds more. With correlated noise this fails: even a $\hat k$ of twice the right $k$ can make one cohort lose. With several level
 variances (groups, crossed tables, drift over time) what counts is their errors
 \emph{relative to each other}: they may all be off by a common factor (overstated by at most two relative to the noise), but should lie
 within a factor two of one another (\finding{137}, \hb{res:safeLevels}{56}; proved in Lean,
@@ -2065,7 +2068,7 @@ and Hodges (2008). What we have not found is the share lost itself, stated for a
 \emph{An example.} A fit to $82$ companies' commercial auto business gives $\hat k = 15.3$ million dollars of premium. The
 median company has $26.6$ million over ten years, so $\hat z = 0.63$. Refitting on resampled companies gives constants from
 $8.4$ to $30$ million, which looks bad. If the right $k$ is at the upper end, the right factor is $0.47$, and the rate
-loses $12\%$ of the gain over the average and $10\%$ of that over own experience. At the lower end it loses $3$ and $26\%$ (\study{224}).
+loses $12\%$ of the gain over the average and $10\%$ of that over own experience. At the lower end it loses $3$ and $26\%$ (\study{220}, \study{224}).
 So this company keeps most of what credibility has to give, if the model is right. (On later years this
 portfolio gained much less over the average than the model says, with any $k$; Section~\ref{sec:sevenk}.)
 
@@ -2092,8 +2095,8 @@ The alarming $278\%$ is half a point. For the middle cohort a loss of only $9\%$
 the user to say. Against the best rate the error is never more than an eighth too high for a factor two, for any cohort or total
 (Mahler's bound, which holds for portfolios too).
 
-Four limits. With few cohorts the formula at a cohort's own factor is rough: with $k$ wrong by two it was up to $9$ percentage
-points off with $20$ cohorts and $33$ with three, so compute the error directly then (the handbook has the formula).
+Four limits. With few cohorts the formula at a cohort's own factor is rough: computed exactly for volumes from $1$ to $30$ and a $k$ wrong by two, it was up to $9$ percentage
+points off with $20$ cohorts and $33$ with three (\study{224}), so compute the error directly then (the handbook has the formula).
 When cohorts share noise, ``the average'' means the average with the best weights for that noise, not the volume-weighted one. If the two differ,
 no wrong $k$ is safe against the volume-weighted average for every total, because for some total that average \emph{is} the best rate. The
 damage is bounded: for a factor two the error is at most an eighth above that of the volume-weighted average.
@@ -2119,16 +2122,16 @@ In practice $\hat k$ comes from the data being priced. For normal data the price
 the same squares, averaged over the fitted $k$, each weighted by the cohort's own squared deviation. It covers the classical
 estimators, maximum likelihood and restricted maximum likelihood, for any volumes and any noise pattern that is known. At $z = \frac12$ and five
 years, fitting costs $12\%$ of the gain with $20$ equal cohorts, about as much as a $k$ known to be wrong by a factor two, and $27\%$
-with six. Small factors are harder: at $z = 0.2$ it takes $146$ cohorts to bring the loss against the average down to $25\%$. What the
+with six. Small factors are harder: at $z = 0.2$ it takes $146$ such cohorts to bring the loss against the average down to $25\%$ (computed exactly, \study{224}). What the
 data can tell about $k$ grows with the sum of the \emph{squared} factors, not with the number of cohorts: a hundred cohorts with $z = 0.1$ are worth
 about one with $z$ near one. For equal volumes this is in Peixoto and Harville (1986);
 % novelty: N23 2026-12-23
 for unequal ones we have not found it in print, but the closest older work, Efron and Morris (1973), we know from later accounts only.
 
-Claims are not normal. In $27$ simulated designs with skewed noise, skewed levels or both, the portfolio in most cases lost less than the formula
-says, but single cohorts could lose more: the largest $101\%$ of its gain over own experience where the formula says $67\%$, the
-smallest up to twice the formula's share (\study{222}). Those designs had the same volume in every year. With one region's volume concentrated in one
-year, heavy-tailed noise can raise the price of the fit instead of lowering it (\finding{39}), so ``less than the formula'' is not a rule.
+Claims are not normal, and then the formula is no ceiling. With one region's volume concentrated in one
+year, heavy-tailed noise can raise the price of the fit (\finding{39}, proved to first order). A single cohort can lose more with even volumes too: in one simulated
+portfolio of ten cohorts with skewed noise the largest lost $101\%$ of its gain over own experience where the formula says $67\%$ (\study{222}).
+Whether the portfolio as a whole loses no more than the formula says, when each cohort's volume is even over the years, is not known (open question, \S\ref{sec:open}).
 
 \paragraph{Is this $k$ good enough? A routine.}
 
@@ -2138,9 +2141,9 @@ year, heavy-tailed noise can raise the price of the fit instead of lowering it (
   \item \emph{Check size first.} If the noise falls more slowly than volume, one $k$ is wrong for most cohorts, and polishing it does not
     help (Section~\ref{sec:reserving}, ``Size belongs in the factor''). Fit $k$ on the smaller and the larger half, and compare the difference with that between \emph{random}
     halves: in five of seven public portfolios random halves were more than a factor two apart in at least $37\%$ of the splits (\study{225}).
-  \item \emph{Get a range for $k$.} Resample the cohorts and refit. With few cohorts the range is too narrow: with $20$ cohorts and a median factor
-    of one half, a $95\%$ range held $k$ in $87\%$ of the cases for normal levels and $81\%$ for exponential ones. When it missed, $k$ was nearly always
-    below it, and its upper end was infinite in more than half of the cases (\study{225}). Also leave out one cohort at a time, and look at any that moves $\hat k$ a great deal.
+  \item \emph{Get a range for $k$.} Resample the cohorts and refit. With few cohorts the range can be too narrow.
+In a simulated example with $20$ cohorts and a median factor of one half, a $95\%$ range held $k$ in $87\%$ of the cases for normal levels and $81\%$ for exponential ones,
+and when it missed, $k$ was nearly always below it (\study{225}). How to widen it is not settled (open question, \S\ref{sec:open}). Also leave out one cohort at a time, and look at any that moves $\hat k$ a great deal.
   \item \emph{Translate the range into factors and points}, as in the table above, for a small, a middle and a large cohort. If the
     root mean squared error hardly moves, stop refining $k$.
   \item \emph{If the range is wide, protect the fallback}, as in the paragraph on ranges. Cohorts may be given different $k$.
@@ -2151,53 +2154,51 @@ levels that move explain why a larger $k$ than the fitted one did better on late
 
 \paragraph{Estimated weights and skewed claims.}
 
-With skewed claims, price with a pooled variance or impose balance. That guarantee needs
-symmetry, and claims are skewed. Whatever the distribution, a
+With skewed claims, use Bühlmann--Straub's pooled variance or impose balance. An unbiased fitted rate needs
+symmetry (Section~\ref{sec:beyond}), and claims are skewed. Whatever the distribution, a
 rate built with weights estimated from the same data, summing to one in every draw, is
 biased by exactly the sum of the covariances between each weight and the estimate it weights
 (\hb{res:randomWeights}{60}). Fixed weights never are. With right-skewed claims a cohort
-with unlucky large claims gets a high mean and a high variance estimate together, so
-every rate gives it less weight exactly when it is high: fits with a separate
-estimated variance per cohort price the portfolio too low, in the app's gamma worlds by
-0.4\% of the tariff, and by 2.4\% with four years of very skewed data (\finding{35}).
+with unlucky large claims gets a high mean and a high variance estimate together. So a fit with a separate
+estimated variance per cohort gives it less weight exactly when it is high, and to first order
+prices the portfolio too low (\finding{35}). By how much depends on the claims; in one simulated portfolio,
+with four years of very skewed data, the app's fit of the time was 2.4\% of the tariff too low.
 The bias is exact but not a second moment: it depends on the third moments and on how
 the fit uses them, so it cannot be read off $\hat K$. It can still be predicted from one
 data set, to first order: refit with each cohort's residuals scaled to see how the weights
 respond to its variance estimate, and multiply by the covariance of that estimate with the
 cohort mean, a third moment
-(\hb{res:varQuad}{82}). That gets sign and size, within about
-30\% of the simulated bias, including the channel through $\hat\rho$; one data set's
-value is rough. Two remedies need no estimate of
-it. A pooled variance removes most of it. Balance removes it at portfolio level in
-every world: fitted rates that reproduce the exposure-weighted total of the cohort
-estimates are unbiased for the portfolio however they were built (Section~\ref{sec:balance}).
-A single cohort can still be priced too low. Under correlation that balance is expensive, and a
-cheaper target serves the same purpose: shift all rates to the \emph{cross-fitted} portfolio
+(\hb{res:varQuad}{82}). Two remedies need no estimate of
+it. Bühlmann--Straub's own rates, with one pooled variance and no correlation, reproduce the exposure-weighted total of the cohort
+estimates in every data set (\hb{res:bs}{8}). And any fitted rates that do so
+are unbiased for the portfolio, in every world and however they were built (\hb{res:randomWeights}{60}, Section~\ref{sec:balance}).
+A single cohort can still be priced too low. That balance has a price: with known moments a shift of the best predictor to the exposure total can only cost
+(\hb{res:balanceCost}{61}). Another target serves the same purpose: shift all rates to the \emph{cross-fitted} portfolio
 level, each year priced with weights fitted without it, so a year's noise cannot steer its own
 weight. With independent years and year weights common to all regions, its bias runs only
 through the levels, and is zero when the weights come from residuals alone
 and the noise does not depend on the level (\hb{res:randomWeights}{60}); it is not
 zero when residual size tracks the level (Tweedie noise) or when $\hat\tau^2$, which sees the
 levels, enters the weights. The hypothesis is then not independence but that the held-out noise
-is centred given what the weights see, and the bias is the tilt formula of \finding{117}; in
-simulation, cross-fitting removed only part of the 8--18\% (\study{175}). The
+is centred given what the weights see, and the bias is the tilt formula of \finding{117}. Cross-fitting
+then need not remove it: in simulated portfolios whose noise variance grew with the level it removed
+only about half of a bias of 8--18\% (\study{175}). The
 level chooses those common year weights itself, so this holds
 for any volumes, also when they vary by year, and its cost is then priced on the yearly cells
-(\hb{res:balanceCost}{61}). With volumes varying by year it removed the under-pricing
-(from up to $-166$ basis points, $-216$ with today's fit, to within simulation noise; \study{82}). In the app's
-worlds it was unbiased, cost at most one point more than exposure balance without correlation
-and 2--46 points less under $\rho = 0.6$ (\study{63}). It is still a worse portfolio level than the
-fit's own when noise variances differ, so the app's balance switch shifts to it only when the
-shift pays (Section~\ref{sec:balance}).
+(\hb{res:balanceCost}{61}). An example with volumes varying by year: in one
+simulated portfolio the fit priced $216$ basis points too low, and the cross-fitted level was right within simulation noise
+(\study{82}). It is not always the better portfolio level: its cost in accuracy is computed from the fitted $\hat K$, and
+the app's balance switch shifts to it only when that says the shift pays (Section~\ref{sec:balance}).
 
-Two data-only estimates of the fitted error were tried. A jackknife that
-re-fits the parameters with one year deleted (Jiang, Lahiri and Wan 2002) is
-right on average within about $\pm15\%$ with ten years (\study{19}): it estimates both missing parts above. It is cautious under
-heavy tails because it has no cross term (\study{23}). Stein's unbiased risk
-estimate, with the fitted covariances plugged in, is comparable, better
-under heavy tails and too small with short histories (\study{25}). Neither tells
+Two estimates of the fitted error need only the data. Stein's unbiased risk estimate is right on average for fixed
+weights and a known noise variance, for any claims law (\hb{res:givenLevel}{25}). With normal noise of known covariance and the
+$\hat\tau^2$ of Fay and Herriot it can be used after fitting: raised by the noise of four cohorts, the stated total error is on average not too
+small, and at most that much too large (\finding{165}; proved in Lean). A jackknife that
+re-fits the parameters with one year deleted (after Jiang, Lahiri and Wan 2002, who delete independent units) needs no normal
+data, but it has no cross term, so it misses what heavy tails do to the error (Section~\ref{sec:beyond}). How close either comes with
+estimated noise variances and skewed claims is not known (open question, \S\ref{sec:open}). Neither tells
 you the error of \emph{this} data set: both estimate the average over data
-sets like it (\study{26}).
+sets like it.
 
 \watch
 \begin{itemize}
@@ -2207,29 +2208,26 @@ sets like it (\study{26}).
     or an indefinite correlation table is a sample artefact; truncate and
     repair, or use a fit whose $\hat K$ is positive definite by
     construction.
-  \item \emph{Don't fit more covariances than the data carry.} Without
-    correlation, the full correlation table loses to Bühlmann--Straub
-    (\study{6}). Undamped, part of that is the cost of estimating correlations that
-    are not there, and feasible GLS has the same weakness; damped, what remains comes with a
-    separate variance per cohort. One pooled correlation
-    is cheap: with equal volumes its first-order price is that of
-    Bühlmann--Straub divided by $JT - 1$ (\finding{57}); a volume spread
-    raises that share (nine times at a ratio of $100$, \finding{58}), but
-    clipping $\hat\rho$ at $0$ removes the loss in simulation (\study{101}), and the recommended
-    fit is no worse than Bühlmann--Straub at $\rho = 0$ (\study{101}).
+  \item \emph{Don't fit more covariances than the data carry.} To first order and without excess
+kurtosis, a covariance that is truly zero never pays against the best fit without it (\finding{148}; proved in Lean;
+an ordinary fit of the smaller model can still lose). One pooled correlation
+is cheap: with equal volumes its first-order price is that of
+Bühlmann--Straub divided by $JT - 1$ (\finding{57}); a volume spread
+can raise that share (nine times at a ratio of $100$ in the portfolios computed, \finding{58}). Whether a $\hat\rho$ cut at $0$ ever
+costs much when there is no correlation is not known (open question, \S\ref{sec:open}).
   \item \emph{Report the fitted error as a typical error}, not as an
     interval around this data set's rates (\app{Regions: Data}, ``Typ.\ err.'').
-  \item \emph{Study numbers are numerical.} The \textsf{S} numbers in this
-    section come from simulated worlds (Appendix~\ref{app:studies}); each is
-    labelled there by how far it can be trusted if the world changes.
+  \item \emph{Study numbers from simulated portfolios are examples.} An \textsf{S} number in this
+section illustrates a result stated beside it, shows that something can happen, or marks an open question.
+It does not rank methods (Appendix~\ref{app:studies}).
 \end{itemize}
 
 \see{\hb{res:damped}{49}, \hb{res:safeK}{52}, \hb{res:safeBench}{53}, \hb{res:safeFitted}{54}, \hb{res:safeOne}{55}, \hb{res:safeLevels}{56}, \hb{res:estimation}{45}, \hb{res:bs_tau}{47}, \hb{res:integral_quad}{23}, \hb{res:plugIn}{62}, \hb{res:randomWeights}{60}, \hb{res:unequal}{88} ·
 \app{Regions: Fits}, \app{Regions: How it's computed} ·
 \finding{7}, \finding{35} ·
-evidence for tapering and damping: \study{2}, \study{34}--\study{35}, \study{37}, \study{46}--\study{48}, \study{51};
-for the choice of $\theta$: \study{14}, \study{38}--\study{39}, \study{41}--\study{42};
-for the variance fit: \study{80}, \study{89}, \study{92}, \study{10}, \study{115};
+simulations behind the app's choices, none of them a general result: tapering and damping: \study{2}, \study{34}--\study{35}, \study{37}, \study{46}--\study{48}, \study{51};
+the choice of $\theta$: \study{14}, \study{38}--\study{39}, \study{41}--\study{42};
+the variance fit: \study{80}, \study{89}, \study{92}, \study{10}, \study{115};
 for cross-fitted balance: \study{82} ·
 Appendix~\ref{app:studies} ·
 \file{studies/LOG.md} (``Ansatz''), \file{studies/runs/variance-credibility.js}, \file{studies/runs/skew-bias.js} ·
