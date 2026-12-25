@@ -98,6 +98,9 @@ The weekly limit is the constraint; spend Opus where it pays.
 - Lean chats stay on Lean and its ledger (blueprint, `FINDINGS.md`,
   `PROGRESS.md`); updates to handbook, paper, app and proposal go to their
   "Pending" lists and are done in catch-up chats (Sonnet).
+- Keep improving how we work (owner, 2026-12-25), with tools of our own where they fit us better. When a chat shows a cost
+  that comes back, name it at the end with its numbers and one proposed fix; the owner decides. A new tool gets a measure
+  and a bar written down before it is tried, and is removed if it misses (model: `notes/lean-lsp-trial.md`).
 
 ## Skills: load before you start (owner, 2026-12-25)
 The detailed rules live in `.claude/skills/<name>/SKILL.md`. They are as binding as this file. Load the skill **before** the

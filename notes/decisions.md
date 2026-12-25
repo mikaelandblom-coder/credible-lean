@@ -13,6 +13,8 @@ Nothing.
 - (2026-12-25) Article 3 still cites the retired article 8 (`Andblom 2026c`, three lines); `SERIES.md` says where to point instead.
 
 ## Decided
+- 2026-12-25: **The lean-lsp tools are removed** after their trial (`notes/lean-lsp-trial.md`, "Verdict"). **`scripts/brief.py` is built instead**: one page on a finding, with Lean
+  statements but no proofs. Agreed with Claude's reason: the cost is reading and re-reading, not Lean's output. `check.py` and `new_finding.py` wait until it has been judged.
 - 2026-12-25: **The theory of what it costs to choose `k` is parked** (Findings 164–190, `notes/roadmap.md` 2m–2p). Agreed with Claude's reasons: the practical gain so
   far is the warning that the default has no guarantee and the budget that gives one (170, 186); the gain test says yes on none of ten real tables (S237).
 - 2026-12-25: **The budget becomes an option in the package, not the default**, with a line in the report when it binds (`studies/PLAN.md`, item "Findings 170, 186, S234"). Agreed
