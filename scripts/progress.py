@@ -40,6 +40,10 @@ DECL = re.compile(
     r"(theorem|lemma|def|abbrev|structure|instance|example)\s+([^\s:({\[]+)",
     re.M,
 )
+# FINDINGS.md: the start of an entry, an index row (number, claim, status, evidence), a Lean link's prefix.
+ENTRY = re.compile(r"^(\d+)\. \*\*", re.M)
+ROW = re.compile(r"^\| (\d+) \| \w \| (.*) \| (\w+) \| (.*) \|$", re.M)
+FIND = "https://mikaelandblom-coder.github.io/credible-lean/find/#doc/"
 BOUNDARY = re.compile(r"^(?:/--|end\b|section\b|namespace\b|variable\b|open\b)", re.M)
 NS = re.compile(r"^(namespace|section|end)\b[ \t]*(\S*)", re.M)
 
@@ -261,7 +265,7 @@ def weight(files):
         if ns and max(lines.get(n, 0) for n in ns) < SHORT
     ]
     proved_labels = {lab for kind, lab, _, _, ok in stmts if ok}
-    numbers = {int(n) for n in re.findall(r"^(\d+)\. \*\*", (ROOT / "FINDINGS.md").read_text(), re.M)}
+    numbers = {int(n) for n in ENTRY.findall((ROOT / "FINDINGS.md").read_text())}
     backed = findings_backed(text, proved_labels) & numbers
     return dict(thms=len(thms), own=len(thms) - len(flagged), long=long_, decls=len(lines),
                 backed=backed, findings=len(numbers), flagged=flagged)

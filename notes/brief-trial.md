@@ -1,0 +1,83 @@
+# `scripts/brief.py`: measure, baseline and proposed bar (2026-12-25)
+
+Written before the script has been used in a Lean chat (CLAUDE.md, "Keep improving how we work"). The owner decided to
+build it (`notes/decisions.md`); the bar below is a proposal and the owner can change it.
+
+## Measure
+
+Characters of tool output a Lean chat reads before it first writes Lean. Count: `python3 -I notes/brief_count.py DIR`,
+with every page of `list_events` (kinds `user`, `assistant`) saved in `DIR`. It sums the text of the tool results of the
+calls before the first call that writes a `.lean` file; that call's own output is left out. Skill texts are not tool
+output and are left out (10,117 in the Finding 193 chat). An output too large for the tool counts as the preview shown.
+"First write" is found by a text rule (Write or Edit of a `.lean` file, or a shell command that writes one): check the
+call the script prints.
+
+## Baseline
+
+The chat named in the decision, session_01XPXm16TGTZzykLeMioUMUW (Finding 193): **166,619** characters in 19 calls,
+of which 31,948 from two literature searches. All transcript pages were read, back to the first event (3 pages,
+180 events). Two earlier Lean chats of the same day, counted the same way, to see the spread:
+
+| Chat | Finding | Measure | literature search | rest |
+|---|---|---|---|---|
+| session_01XPXm16KyuuMErL7XdRw2mG | 191 | 150,482 | 0 | 150,482 |
+| session_01XPXm15EL4Be8YQXjCnwFr5 | 192 | 176,964 | 35,213 | 141,751 |
+| session_01XPXm16TGTZzykLeMioUMUW | 193 | 166,619 | 31,948 | 134,671 |
+
+The last two also read the notes of the lean-lsp trial, which a chat today would not.
+
+## What the script gives
+
+Sizes on 2026-12-25 (characters):
+
+| Finding | Brief | Lean files it outlines, whole | their outline |
+|---|---|---|---|
+| 191 | 32,273 (2 parts) | 53,590 | 19,925 |
+| 192 | 31,749 (2 parts) | 61,363 | 24,095 |
+| 193 | 32,860 (2 parts) | 68,259 | 25,393 |
+| 130 | 21,545 | 21,937 | 17,443 (mostly definitions and statements already) |
+| 20 | 11,428 | 163,186 | 6,898 (only the declarations named) |
+
+The session tool cuts an output at about 30,000 characters, so a longer brief comes in parts (`--part N`).
+The 193 chat started from 191 and 192: run on the files as they then were, `brief.py 191 192` is 57,000 to 61,000
+characters (without or with the mentions), against 123,519 characters of repo reading before it wrote. That is not a
+saving of the difference: the chat also read other files, and would still read some proofs.
+
+Checked: over the whole library, every declaration the other parsers know is found (four apparent exceptions are
+docstring lines beginning with "instance of"), no docstring or code is dropped, and every theorem, lemma and instance is
+cut with brackets balanced and not after an operator. That is not a proof that no statement is cut short. By eye:
+191 to 193, 8, 20 and part of a long file (`VarianceBlend`).
+
+Known limits: a definition used in a statement but kept in a file the finding does not name is not shown
+(`--proof NAME` or `--file PATH` shows it); mentions are found only as "Finding n" or "→ n".
+
+## Proposed bar
+
+Judged on the next **three** Lean chats whose task names a Finding, or a roadmap item left by one. Keep the script if
+all of these hold:
+
+1. **Used:** in at least two of the three, `brief.py` is run before the first Lean write without the prompt asking for it
+   (the line in the `lean` skill is the only nudge).
+2. **Less read:** the median of the measure **without literature and web search** is at most **100,000**
+   (baseline median 141,751, so about 30 % less).
+3. **Not misleading:** no case where a statement in a brief was cut short, lacked a condition or sent the chat wrong.
+   One such case: fix it; if it cannot be fixed, remove the script.
+
+Also report, without a bar: characters later spent reading whole files that the brief had outlined.
+
+Why:
+- Search results are taken out because the script cannot change them and they are 0 to 35,000 characters by task, about
+  as large as the effect looked for. *This was chosen after seeing the baselines.*
+- The three baselines without search lie within 12 % of each other (135,000 to 150,000). 30 % is well outside that,
+  and below what the sizes above suggest is possible.
+- Use comes first: a script nobody runs cannot save anything.
+
+**What it can and cannot show.** Three chats against three, on different tasks, with no random assignment: it can show
+a large drop together with use of the script, not that the script caused it, and not a drop of 10 or 20 %. A small task
+passes easily and a new topic fails through no fault of the script; say so if that happens. It says nothing about the
+quality of the proofs.
+
+**What is at stake is small.** Rough estimate, not measured: 40,000 characters less is about 12,000 tokens; written to
+cache once and re-read over some twenty calls, that is about 2 to 3 % of the 193 chat's usage (weights as in
+`notes/lean-lsp-trial.md`, 3.5 characters per token assumed). Meeting the bar would justify keeping 300 lines of script,
+not expecting longer weeks.

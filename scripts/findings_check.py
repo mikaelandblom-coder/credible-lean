@@ -23,8 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from blueprint_find import declarations  # noqa: E402
-
-FIND = "https://mikaelandblom-coder.github.io/credible-lean/find/#doc/"
+from progress import ENTRY, FIND, ROW  # noqa: E402
 text = (ROOT / "FINDINGS.md").read_text()
 log = (ROOT / "studies" / "LOG.md").read_text()
 proved = set(subprocess.run(
@@ -40,7 +39,7 @@ errors = []
 warnings = []
 rows = {}
 contained = []
-for m in re.finditer(r"^\| (\d+) \| \w \| (.*) \| (\w+) \| (.*) \|$", text, re.M):
+for m in ROW.finditer(text):
     n, claim, status, cell = int(m.group(1)), m.group(2), m.group(3), m.group(4)
     contained += [(n, int(k)) for k in re.findall(r"⊂ (\d+)", claim)]
     if claim.count("~~") % 2 or claim.count("~~") // 2 != claim.count("⊂"):
@@ -79,7 +78,7 @@ for m in re.finditer(r"^\| (\d+) \| \w \| (.*) \| (\w+) \| (.*) \|$", text, re.M
 for n, k in contained:
     if k not in rows or k == n:
         errors.append(f"Finding {n}: contained in {k}, which has no row")
-entries = {int(k) for k in re.findall(r"^(\d+)\. \*\*", text, re.M)}
+entries = {int(k) for k in ENTRY.findall(text)}
 for n in sorted(entries - rows.keys()):
     errors.append(f"Finding {n}: no index row")
 for n in sorted(rows.keys() - entries):
