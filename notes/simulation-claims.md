@@ -65,9 +65,7 @@ the shock story of S13 (refuted for equal volumes, Finding 94); recency weights 
 - One commit per section for the paper; one commit each for articles 2 and 3, whose edits hang together.
 - The figure of crossed tables (S71) is out: it only ranked fits. The figures for S74 and S75 stay, one as the worlds behind an open question, one as a counterexample.
 - The paper's 2008-loop, card, slice and crossed-table sizes are out; the rankings stand in `studies/ENGINE.md`, "Rankings behind the defaults (simulation only)".
-- The handbook is not named by the rule. Its new entries follow it; its older notes with S-numbers were not gone through (a job of its own, `handbook/outline.md`).
-  Places that still give advice seen only in simulations: `res:clipZ` ("don't clip by default"), the caveat on a near-singular `K̂` after `res:z1_range`, the balance rule from S76, `θ = 1` in practice (S64), and the use lines of
-  `res:plugIn_proxy`, `res:damped`, `res:levelNoise`, `res:vcW`, `res:groups_pool`, `res:ultErr`, `res:ultCurrent`, `res:heldout`, `res:cutDf`, `res:blup`, `res:balanceCost`.
+- The handbook is not named by the rule. Its new entries follow it; its older notes were gone through afterwards (2026-12-25, last section).
 - The fresh review found 82 further problems (85 edits), all applied except one sentence whose only support was the reviewer's own unlogged run. Most were missing conditions; the ones that changed a message: the second miss of
   Bühlmann–Straub on correlated cohorts does not "add little" (Finding 49), stated errors "35 % too low" was the wrong way round (26 %), the wrong test was named for S237, the sign of pattern error (Finding 91), and results against us left out (S72, S201, S217, S234, S237, S238).
 - Real-data studies stood under "Numerical, simulated worlds only" in the paper's Appendix C (S128, S171–S174, S188, S217, S237): moved.
@@ -686,3 +684,10 @@ the shock story of S13 (refuted for equal volumes, Finding 94); recency weights 
 | 1475 | with estimated parameters the error is larger than the formulas state | S177: BS ratio 0.88 for E2 cohort 1 | for the best rule: true on average for normal data and an unbiased invariant fit (Finding 126); not for every rule | mostly. The BS formula with true parameters can be beaten by fitted BS (S177). Would say "larger than the best rule's, for normal data" |
 | 1497-1500 | simulations reproduce the predicted values; example numbers recomputed | S177; S94 | report of checks done: 144 comparisons, largest deviation 2.0 SE | yes: simulation as a check, not as support |
 
+
+## Handbook (2026-12-25, a second pass)
+
+The places listed above and the other study citations in `handbook/handbook.tex`, one author, no separate review. Advice with only simulation behind it was cut to what is proved, or to what the package does (said to be a choice); sizes that stay are
+labelled as examples from simulated or computed designs; real-data numbers name the portfolio. Rankings newly moved to `studies/ENGINE.md`: one step of MINQUE (S167), the within credibility per cohort (S163). Also changed, without a study number: the recipe's
+"best linear predictor does better when `ρ̂ ≳ 0.6`" and the note on valid factor tables. `res:heldout`'s use line needed no change (proved). One correction: the handbook said ANOVA and REML cross terms differ by up to 3×; S165 compared ANOVA with MINQUE forms.
+Left as they were: the appendix entries already marked "simulation" or "numerical", and the computed sizes that stand beside a proved result.

@@ -29,7 +29,6 @@ page target is dropped: it is a reference, not a read.
 (Results proved since the last handbook update that may belong here.)
 - (Cleared 2026-12-25: Findings 155 to 190, one line each in the appendix "Findings"; new results `res:fitGuarantee` (164, 186), `res:budget` (170, 171), `res:gainShown` (173, 174), `res:nextYearGain` (185), `res:nextLevel` (187); the S180 point (a) in `res:damped` as an algebraic condition.
   *Left out on purpose*, only in the log: the formulas of 158, 161 (e, f), 163 (a, d), 165's exact price, 167 to 169, 175 to 184 and 188 to 190. They bound a cost no ordinary portfolio reaches, or guarantee a few per cent; a pricing actuary would not compute them. S180 point (b), the size of the first-order price against the simulated one, is simulation only and stays in `studies/LOG.md`.)
-- Scope of the rule of 2026-12-25 (no claim on simulation alone): it names the paper and the articles. The handbook's older notes that quote a study are labelled with its S-number; new entries follow the rule, the old ones are not yet gone through.
 - Still open from the old list: exact Var/Cov of `P`, `Qn`, `B` and the Finding 37 watch-out, if the
   gain-against-price entry ever needs them; the noise-shape watch-out (slope of `log σ̂ⱼ²` on
   `log μ̂ⱼ` biased up under skew; cross-fit) once the app's skew step is settled.
