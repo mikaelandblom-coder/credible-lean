@@ -5121,7 +5121,7 @@ Each term with a one-line meaning and the section that explains it.
   \item[Unequal lengths.] Cohorts observed in different sets of periods.
     \S\ref{sec:unequal}.
   \item[Winner's curse.] The bias from choosing cohorts with the same data
-    you then fit; removed by a held-out score, exact for one pair under normal
+    you then fit. A held-out score is free of it for a rule fixed before that year, not for the winner of many; exact for one pair under normal
     noise. \S\ref{sec:cohorts}, \S\ref{sec:open}.
   \item[$z > 1$.] Trusting a cohort more than fully: noise cancellation,
     not an error. \S\ref{sec:z}.
@@ -5195,16 +5195,20 @@ $\sigma_{jt}$ is a standard deviation, not a variance: $\sigma_{jt}^2 = \sigma^2
 
 \section{The simulation studies}\label{app:studies}
 
-The rest of the paper rests on two kinds of evidence. A proved result
-(cited as ``Handbook ($n$)'') holds in every world that meets its
-hypotheses. A study result (cited by number in sans serif, like
-\textsf{S}$n$) holds in the worlds that were simulated, or for the one data
-set studied, and may change with them. This appendix describes those worlds
-and lists every study the paper cites, so the two never mix. A study's
-outcome is read as a hypothesis with its conditions: the next step is
-the general statement that explains it, proved in Lean or logged as a
-Finding with its counterexample (\file{studies/PLAN.md}, ``Study
-conventions'').
+No claim in this paper rests on simulation alone. A claim is supported by a proved result
+(cited as ``Handbook ($n$)'', or as a Finding with a proof in Lean or by hand), an exact calculation, a published source, or real data, and then
+it is worded for those portfolios only. A simulated study (cited by number in sans serif, like
+\textsf{S}$n$) has one of three uses:
+\begin{itemize}
+  \item \emph{an example} of a claim that is supported in one of those ways, and labelled as an example;
+  \item \emph{a counterexample} to an ``always'', which shows that something can happen and no more;
+  \item \emph{an open question}, with the worlds it was seen in and what would settle it (Section~\ref{sec:open}). It is
+    never advice and never a step in an argument.
+\end{itemize}
+Which fit did better in the simulated worlds, and by how much, is not a result of this paper. Those rankings are in
+\file{studies/LOG.md}, and what they mean for the software in \file{studies/ENGINE.md}. The numbers also cover studies that are not
+simulations: exact calculations and runs on public data. This appendix describes the simulated worlds
+and lists every study the paper cites, so the kinds never mix.
 
 \paragraph{The simulated worlds.}
 Each study is a script in \file{studies/runs/}, its output next to it,
@@ -5225,18 +5229,17 @@ conventions:
   \bottomrule
 \end{tabular}
 \end{center}
-The monthly world is not yet anchored to real data, so its numbers
-illustrate rather than prescribe. The real data sets are few and small:
-they show whether a gain survives one portfolio, not that it holds in
+Unless a study says that it resamples real data, its world was chosen and not fitted to a portfolio, so its numbers
+illustrate and do not prescribe. The real data sets are few:
+they show what happened on one portfolio, not what holds in
 general.
 
 \paragraph{The studies cited, by trust label.}
 Each entry gives the study's number, the sections citing it and its
 headline in the log, where the full text, script and numbers are, and,
 under \emph{General}, the handbook result or Finding that states it for
-every world, or what is still open. The groups follow the log's labels:
-how far a result can be trusted if the world changes. The \emph{open}
-entries are the candidates for a general statement.
+every world, or what is still open. The groups follow the log's labels. A study under \emph{Numerical} or \emph{Hypothesis} supports nothing by
+itself: where the text cites it, it is an example, a counterexample or an open question.
 
 \input{studies.tex}
 
