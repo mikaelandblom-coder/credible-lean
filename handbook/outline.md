@@ -27,7 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
-- [ ] (2026-12-25) Findings 188 and 189 (volume-weighted mean) in the appendix "Findings", with 183 (its `0.982v` is superseded): share `η` of the step, price and largest loss.
+- [ ] (2026-12-25) Findings 188 to 190 (190 is the general one) in the appendix "Findings", with 183 (its `0.982v` is superseded): share `η` of the step, price and largest loss.
 - [ ] (2026-12-25) Finding 187 in the appendix "Findings"; formula: the extra error against next year's level, with the table of what survives as one "watch out".
 - [ ] (2026-12-25) Finding 186 in the appendix "Findings"; where 164's counterexample goes: it now covers the default with correlations and own variances.
 - [ ] (2026-12-25) Finding 185 in the appendix "Findings" and as a recipe where 173 and 179 are told: evidence for last year's table from next year's claims, factors `1 + |b|Z` and `1 − bZ`, a cap only for lowered rates.

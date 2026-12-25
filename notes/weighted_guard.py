@@ -1,6 +1,6 @@
 """Finding 189: the guard for the volume-weighted mean; how even can three blocks of years be, and how close is the bound?
 
-Rule `weightedGuard` (Lean): volume-weighted mean of the years less eta times the step from three blocks of years (block means weighted by volume within the block).
+Rule (Lean: `cutsGuard` with one cut, `weighted_unknown`): volume-weighted mean of the years less eta times the step from three blocks of years (block means weighted by volume within the block).
 Part 1: the proved price 1 - eta (1/3 - eps - eta/4) / (1 + eps)^2 at the best eta <= (1 - eps)^2 / 2, and the proved largest error, for each imbalance eps = largest |3 share - 1|.
 Part 2: the best cut of T years into three blocks (all cuts tried), year volumes lognormal with the given sd around a common size, 4000 cohorts (500 for nine and ten years): median and 90 % quantile of eps, share of cohorts with a guarantee of at least 3 %.
 Part 3: the largest price and error found over three independent two-point laws with free variances, shares 1/3 (1 + eps), 1/3, 1/3 (1 - eps) (Nelder-Mead from random starts; a search, no proof).

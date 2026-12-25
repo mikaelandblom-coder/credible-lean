@@ -2,15 +2,15 @@ import Credibility.Selection.YearsGuard
 import Credibility.Selection.ScoreOwn
 import Credibility.Selection.AnyLaw
 /-!
-# A guard that does not know the noise variance (Findings 183, 188, 189)
+# A guard that does not know the noise variance (Findings 183, 188, 189, 190)
 
 Finding 176's rule needs the variance `v` of the cohort's own mean. Without it:
 * `two_years_never`: with two years no rule has a smaller guaranteed price than own experience, whatever it does with the two numbers.
 * `threeGap_nonneg`, `three_step_ge`, `block_facts`: with three independent years, or three blocks of years, the step `m·S/(S + m²)`, `S` the variance estimate from the three means and `m` their mean, follows the noise: the mean of noise times step is at least `(v − 2μ²)/6` for every claims law and level `μ`.
-* `years_unknown`: so own experience less a share `η ≤ 1/2` of that step, averaged over the ways to cut the years into three blocks, has a price of at most `(1 − η/3 + η²N/(12⌊N/3⌋))v`, at `η = 1/2` `15/16·v` or less, for every number of years from three on, every level and every claims law
-  with a variance; the years' variances may differ.
-* `years_unknown_fitted`: the same towards a random tariff independent of the cohort's own years, such as the average of the other cohorts.
-* `weighted_unknown`: the volume-weighted mean (Finding 189), if the years can be cut into three blocks of nearly equal volume.
+* `cuts_unknown`: so own experience less a weighted list of such steps, each from its own cut of some or all years into three blocks, has a guaranteed price below own experience's: any volumes, any claims laws with a variance, own variances for each year.
+* `cuts_price`: the guarantee as a number computed from the volumes alone.
+* `weighted_unknown`: one cut, blocks of nearly equal volume. `years_unknown`: the plain mean of any number of years from three on, price at most `(1 − η/3 + η²N/(12⌊N/3⌋))v`, `15/16·v` or less at `η = 1/2`.
+* `fitted_tariff`: such a bound for any rule and a given tariff holds for a random tariff independent of the cohort's own years, such as the average of the other cohorts.
 -/
 
 open Finset MeasureTheory ProbabilityTheory
@@ -249,16 +249,10 @@ lemma three_step_ge (x : Fin 3 → ℝ) (μ : ℝ) :
   simp only [Fin.sum_univ_three]
   linarith
 
-/-- `m` the level in own standard errors, `A` the mean of noise times step, `η` the share of the step that is taken: the two bounds on `A` give the same constant as long as `η ≤ 1/2`. -/
-lemma three_number {m A η : ℝ} (η0 : 0 ≤ η) (η1 : η ≤ 1 / 2) (h1 : 1 / 6 - m ^ 2 / 3 ≤ A) (h2 : -(1 / 2) ≤ A) : -(2 * η) * A ≤ 1 - η / 3 - 1 / (1 + m ^ 2) := by
-  have h : 0 < 1 + m ^ 2 := by positivity
-  have u0 := sq_nonneg m
-  have k1 := mul_le_mul_of_nonneg_left h1 η0
-  have k2 := mul_le_mul_of_nonneg_left h2 η0
-  rw [le_sub_iff_add_le, ← le_sub_iff_add_le', div_le_iff₀ h]
-  rcases le_total (m ^ 2) 2 with a | a
-  · nlinarith [mul_le_mul_of_nonneg_right k1 h.le, mul_nonneg u0 (sub_nonneg.2 a), mul_nonneg (mul_nonneg u0 h.le) (sub_nonneg.2 η1)]
-  · nlinarith [mul_le_mul_of_nonneg_right k2 h.le, mul_nonneg (sub_nonneg.2 η1) h.le]
+/-- `W` and `b` the sums of the cuts' weights with and without the blocks' variances, `u = μ²`, `R` the mean of noise times step: the two bounds on `R` give one constant for all levels if `2bv + 4W ≤ 3v`. -/
+lemma cuts_number {v u b W R : ℝ} (v0 : 0 < v) (u0 : 0 ≤ u) (h1 : W / 6 - b * u / 3 ≤ R) (h2 : -(W / 2) ≤ R) (hb : 2 * b * v + 4 * W ≤ 3 * v) : -2 * R ≤ v * u / (v + u) - W / 3 := by
+  rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_right h1 v0.le, mul_le_mul_of_nonneg_right h2 u0, mul_le_mul_of_nonneg_right hb u0]
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
 
@@ -353,91 +347,290 @@ lemma iIndepFun_fin_three [IsProbabilityMeasure P] {Z : Fin 3 → Ω → ℝ} (h
 section Blocks
 variable {T : Type*} [Fintype T] [DecidableEq T] {x : T → Ω → ℝ} {τ : T → ℝ}
 
-/-- The step from three blocks of `n` years each, `z` the block means. -/
+/-- The step from three blocks of years, `z` the block means. -/
 noncomputable def blockStep (μ : ℝ) (z : Fin 3 → ℝ) : ℝ := step (yearVar z) (μ + (∑ i, z i) / 3)
 
 lemma measurable_blockStep (μ : ℝ) : Measurable (blockStep μ) := by unfold blockStep step yearVar; fun_prop
 
-/-- Years outside the three blocks do not correlate with the step. -/
-lemma block_facts (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0) (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {a : Fin 3 → Finset T}
-    (dj : Pairwise fun i j => Disjoint (a i) (a j)) {n : ℝ} (n0 : 0 < n) {V : ℝ} (hV : V = (∑ i, ∑ t ∈ a i, τ t) / (9 * n ^ 2)) (μ : ℝ) :
-    MemLp (fun ω => blockStep μ fun i => (∑ t ∈ a i, x t ω) / n) 2 P ∧ ∫ ω, blockStep μ (fun i => (∑ t ∈ a i, x t ω) / n) ^ 2 ∂P ≤ V / 4 ∧
-      3 * n * (V / 6 - μ ^ 2 / 3) ≤ ∫ ω, (∑ t, x t ω) * blockStep μ (fun i => (∑ t ∈ a i, x t ω) / n) ∂P ∧
-      3 * n * -(V / 2) ≤ ∫ ω, (∑ t, x t ω) * blockStep μ (fun i => (∑ t ∈ a i, x t ω) / n) ∂P := by
+/-- The mean of the years in `a`, weighted by their volume shares `h`. -/
+noncomputable def blockMean (h : T → ℝ) (a : Finset T) (x : T → ℝ) : ℝ := (∑ t ∈ a, h t * x t) / ∑ t ∈ a, h t
+
+/-- The variance of the plain mean of three block means, `τ` the years' variances. -/
+noncomputable def cutVar (h τ : T → ℝ) (a : Fin 3 → Finset T) : ℝ := (∑ i, (∑ t ∈ a i, h t ^ 2 * τ t) / (∑ t ∈ a i, h t) ^ 2) / 9
+
+/-- Three blocks of years with volumes `Hᵢ`, `s` their sum, each within `εs/3` of a third of it. Own experience's noise follows the step from the three block means; years outside the blocks do not correlate with it, and unequal blocks cost a term in `ε`. -/
+lemma block_facts (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0) (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {h : T → ℝ} {a : Fin 3 → Finset T}
+    (dj : Pairwise fun i j => Disjoint (a i) (a j)) (H0 : ∀ i, 0 < ∑ t ∈ a i, h t) {s ε : ℝ} (hs : s = ∑ i, ∑ t ∈ a i, h t) (hε : ∀ i, |3 * ∑ t ∈ a i, h t - s| ≤ ε * s) (μ : ℝ) :
+    MemLp (fun ω => blockStep μ fun i => blockMean h (a i) fun t => x t ω) 2 P ∧ ∫ ω, blockStep μ (fun i => blockMean h (a i) fun t => x t ω) ^ 2 ∂P ≤ cutVar h τ a / 4 ∧
+      s * (cutVar h τ a / 6 - μ ^ 2 / 3 - ε * cutVar h τ a / 2) ≤ ∫ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => blockMean h (a i) fun t => x t ω) ∂P ∧
+      s * (-(cutVar h τ a / 2) - ε * cutVar h τ a / 2) ≤ ∫ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => blockMean h (a i) fun t => x t ω) ∂P := by
   classical
-  let Z : Fin 3 → Ω → ℝ := fun i ω => (∑ t ∈ a i, x t ω) / n
+  let H : Fin 3 → ℝ := fun i => ∑ t ∈ a i, h t
+  let Z : Fin 3 → Ω → ℝ := fun i ω => blockMean h (a i) fun t => x t ω
+  have hy2 : ∀ t, MemLp (fun ω => h t * x t ω) 2 P := fun t => (h2 t).const_mul _
   have Z2 : ∀ i, MemLp (Z i) 2 P := fun i => by
-    simpa only [Z, div_eq_mul_inv, mul_comm _ (_ : ℝ)⁻¹] using (memLp_finsetSum (a i) fun t _ => h2 t).const_mul n⁻¹
+    simpa only [Z, blockMean, div_eq_mul_inv, mul_comm _ (_ : ℝ)⁻¹] using (memLp_finsetSum (a i) fun t _ => hy2 t).const_mul (H i)⁻¹
   have mx := fun t => (h2 t).aestronglyMeasurable.aemeasurable
   -- a function of the years in `B` that are in `A`
-  let g (A B : Finset T) (y : B → ℝ) : ℝ := (∑ t : B, if (t : T) ∈ A then y t else 0) / n
+  let g (A B : Finset T) (y : B → ℝ) : ℝ := (∑ t : B, if (t : T) ∈ A then h t * y t else 0) / ∑ t ∈ A, h t
   have mg : ∀ A B, Measurable (g A B) := fun A B =>
     (Finset.measurable_fun_sum _ fun t _ => by by_cases h : (t : T) ∈ A <;> simp only [h, ite_true, ite_false] <;> fun_prop).div_const _
-  have eg : ∀ A B : Finset T, A ⊆ B → ∀ ω, g A B (fun t => x t ω) = (∑ t ∈ A, x t ω) / n := fun A B h ω => by
-    simp only [g]
-    rw [sum_coe_sort B fun t => if t ∈ A then x t ω else 0, ← sum_filter]
+  have eg : ∀ A B : Finset T, A ⊆ B → ∀ ω, g A B (fun t => x t ω) = blockMean h A fun t => x t ω := fun A B k ω => by
+    simp only [g, blockMean]
+    rw [sum_coe_sort B fun t => if t ∈ A then h t * x t ω else 0, ← sum_filter]
     congr 1
     refine sum_congr ?_ fun _ _ => rfl
-    ext t; simp only [mem_filter]; exact ⟨fun h => h.2, fun k => ⟨h k, k⟩⟩
+    ext t; simp only [mem_filter]; exact ⟨fun h => h.2, fun q => ⟨k q, q⟩⟩
   have Zi : iIndepFun Z P := by
     refine iIndepFun_fin_three (fun i => (Z2 i).aestronglyMeasurable.aemeasurable) ?_ ?_
     · have h := (hi.indepFun_finset₀ (a 0) (a 1 ∪ a 2) (disjoint_union_right.2 ⟨dj (by decide), dj (by decide)⟩) mx).comp (mg (a 0) (a 0)) ((mg (a 1) (a 1 ∪ a 2)).prodMk (mg (a 2) (a 1 ∪ a 2)))
       exact h.congr (.of_forall fun ω => eg _ _ subset_rfl ω) (.of_forall fun ω => Prod.ext (eg _ _ subset_union_left ω) (eg _ _ subset_union_right ω))
     · have h := (hi.indepFun_finset₀ (a 1) (a 2) (dj (by decide)) mx).comp (mg (a 1) (a 1)) (mg (a 2) (a 2))
       exact h.congr (.of_forall fun ω => eg _ _ subset_rfl ω) (.of_forall fun ω => eg _ _ subset_rfl ω)
+  have y0 : ∀ t, ∫ ω, h t * x t ω ∂P = 0 := fun t => by rw [integral_const_mul, m0, mul_zero]
   have Z0 : ∀ i, ∫ ω, Z i ω ∂P = 0 := fun i => by
-    simp only [Z]
-    rw [integral_div, integral_finsetSum _ fun t _ => (h2 t).integrable one_le_two]; simp [m0]
-  have Zm : ∀ i, ∫ ω, Z i ω ^ 2 ∂P = (∑ t ∈ a i, τ t) / n ^ 2 := fun i => by
-    simp only [Z, div_pow]
+    simp only [Z, blockMean]
+    rw [integral_div, integral_finsetSum _ fun t _ => (hy2 t).integrable one_le_two]; simp [y0]
+  have hyi : iIndepFun (fun t ω => h t * x t ω) P := hi.comp (fun t y => h t * y) fun t => by fun_prop
+  have Zm : ∀ i, ∫ ω, Z i ω ^ 2 ∂P = (∑ t ∈ a i, h t ^ 2 * τ t) / H i ^ 2 := fun i => by
+    simp only [Z, blockMean, div_pow]
     rw [integral_div]
     congr 1
-    have := integral_sum_sq (Y := fun t : a i => x t) (hi.precomp Subtype.val_injective) (fun t => h2 t) fun t => m0 t
-    have k : ∀ ω, ∑ t : a i, x t ω = ∑ t ∈ a i, x t ω := fun ω => sum_coe_sort (a i) fun t => x t ω
-    simp only [k, m2] at this
-    rw [this, sum_coe_sort (a i) τ]
-  have hV' : V = (∑ i, (∑ t ∈ a i, τ t) / n ^ 2) / 9 := by rw [hV, ← sum_div]; field_simp
-  obtain ⟨F, B, A1, A2⟩ := three_facts Zi Z2 Z0 Zm hV' μ
+    have := integral_sum_sq (Y := fun (t : a i) ω => h t * x t ω) (hyi.precomp Subtype.val_injective) (fun t => hy2 t) fun t => y0 t
+    have k : ∀ ω, ∑ t : a i, h t * x t ω = ∑ t ∈ a i, h t * x t ω := fun ω => sum_coe_sort (a i) fun t => h t * x t ω
+    simp only [k, mul_pow, integral_const_mul, m2] at this
+    rw [this, sum_coe_sort (a i) fun t => h t ^ 2 * τ t]
+  set V := cutVar h τ a with hV
+  obtain ⟨F, B, A1, A2⟩ := three_facts Zi Z2 Z0 Zm (hV.trans rfl) μ
   change MemLp (fun ω => blockStep μ fun i => Z i ω) 2 P at F
+  have s0 : 0 < s := by rw [hs]; exact sum_pos (fun i _ => H0 i) univ_nonempty
+  have ε0 : 0 ≤ ε := nonneg_of_mul_nonneg_left ((abs_nonneg _).trans (hε 0)) s0
+  have ζ0 : ∀ i, 0 ≤ (∑ t ∈ a i, h t ^ 2 * τ t) / H i ^ 2 := fun i => Zm i ▸ integral_nonneg fun _ => sq_nonneg _
+  have V0 : 0 ≤ V := div_nonneg (sum_nonneg fun i _ => ζ0 i) (by norm_num)
+  -- unequal blocks
+  have dl : MemLp (fun ω => ∑ i, (H i - s / 3) * Z i ω) 2 P := memLp_finsetSum _ fun i _ => (Z2 i).const_mul _
+  have dq : ∫ ω, (∑ i, (H i - s / 3) * Z i ω) ^ 2 ∂P ≤ (s * ε) ^ 2 * V := by
+    rw [integral_sum_sq (Y := fun i ω => (H i - s / 3) * Z i ω) (Zi.comp (fun i y => (H i - s / 3) * y) fun i => by fun_prop) (fun i => (Z2 i).const_mul _) fun i => by rw [integral_const_mul, Z0, mul_zero]]
+    simp only [mul_pow, integral_const_mul, Zm]
+    rw [hV, cutVar, sum_div, mul_sum]
+    refine sum_le_sum fun i _ => ?_
+    have : (H i - s / 3) ^ 2 ≤ (s * ε / 3) ^ 2 := by have := abs_le.1 (hε i); exact sq_le_sq' (by linarith) (by linarith)
+    have := mul_le_mul_of_nonneg_right this (ζ0 i)
+    linarith
+  have cross : -(s * ε * V / 2) ≤ ∫ ω, (∑ i, (H i - s / 3) * Z i ω) * blockStep μ (fun i => Z i ω) ∂P := by
+    have q : √((s * ε) ^ 2 * V) * √(V / 4) = s * ε * V / 2 := by
+      rw [← Real.sqrt_mul (by positivity), show (s * ε) ^ 2 * V * (V / 4) = (s * ε * V / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
+    have k2 := integral_mul_le_sqrt dl.neg F (by simpa only [Pi.neg_apply, neg_sq] using dq) B
+    simp only [Pi.neg_apply, neg_mul, integral_neg] at k2
+    linarith
   -- the years outside
   let U : Finset T := univ.biUnion a
   have sU : ∀ g : T → ℝ, ∑ t ∈ U, g t = ∑ i, ∑ t ∈ a i, g t := fun g => sum_biUnion fun i _ j _ h => dj h
-  have split : ∀ ω, (∑ t, x t ω) * blockStep μ (fun i => Z i ω)
-      = 3 * n * ((∑ i, Z i ω) / 3 * blockStep μ fun i => Z i ω) + (∑ t ∈ Uᶜ, x t ω) * blockStep μ (fun i => Z i ω) := fun ω => by
+  have split : ∀ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => Z i ω)
+      = (s * ((∑ i, Z i ω) / 3 * blockStep μ fun i => Z i ω) + (∑ i, (H i - s / 3) * Z i ω) * blockStep μ fun i => Z i ω) + (∑ t ∈ Uᶜ, h t * x t ω) * blockStep μ (fun i => Z i ω) := fun ω => by
     rw [← sum_add_sum_compl U, sU]
-    have : ∑ i, ∑ t ∈ a i, x t ω = 3 * n * ((∑ i, Z i ω) / 3) := by simp only [Z, ← sum_div]; field_simp
-    rw [this]; ring
-  have mU : MemLp (fun ω => ∑ t ∈ Uᶜ, x t ω) 2 P := memLp_finsetSum _ fun t _ => h2 t
-  have ind : IndepFun (fun ω => ∑ t ∈ Uᶜ, x t ω) (fun ω => blockStep μ fun i => Z i ω) P := by
-    have h := (hi.indepFun_finset₀ Uᶜ U disjoint_compl_left mx).comp (φ := fun y : (Uᶜ : Finset T) → ℝ => ∑ t, y t) (ψ := fun y : U → ℝ => blockStep μ fun i => g (a i) U y) (by fun_prop)
+    have : ∀ i, ∑ t ∈ a i, h t * x t ω = H i * Z i ω := fun i => (mul_div_cancel₀ _ (H0 i).ne').symm
+    simp only [this, sub_mul, sum_sub_distrib, ← mul_sum]; ring
+  have mU : MemLp (fun ω => ∑ t ∈ Uᶜ, h t * x t ω) 2 P := memLp_finsetSum _ fun t _ => hy2 t
+  have ind : IndepFun (fun ω => ∑ t ∈ Uᶜ, h t * x t ω) (fun ω => blockStep μ fun i => Z i ω) P := by
+    have q := (hi.indepFun_finset₀ Uᶜ U disjoint_compl_left mx).comp (φ := fun y : (Uᶜ : Finset T) → ℝ => ∑ t : (Uᶜ : Finset T), h t * y t) (ψ := fun y : U → ℝ => blockStep μ fun i => g (a i) U y) (by fun_prop)
       ((measurable_blockStep μ).comp (Measurable.of_eval fun i => mg (a i) U))
-    refine h.congr (.of_forall fun ω => ?_) (.of_forall fun ω => ?_)
-    · simp only [Function.comp]; exact sum_coe_sort Uᶜ fun t => x t ω
+    refine q.congr (.of_forall fun ω => ?_) (.of_forall fun ω => ?_)
+    · simp only [Function.comp]; exact sum_coe_sort Uᶜ fun t => h t * x t ω
     · simp only [Function.comp, Z]
       congr 1; ext i; exact eg _ _ (subset_biUnion_of_mem a (mem_univ i)) ω
-  have z : ∫ ω, (∑ t ∈ Uᶜ, x t ω) * blockStep μ (fun i => Z i ω) ∂P = 0 := by
-    rw [ind.integral_fun_mul_eq_mul_integral mU.aestronglyMeasurable F.aestronglyMeasurable, integral_finsetSum _ fun t _ => (h2 t).integrable one_le_two]
-    simp [m0]
+  have z : ∫ ω, (∑ t ∈ Uᶜ, h t * x t ω) * blockStep μ (fun i => Z i ω) ∂P = 0 := by
+    rw [ind.integral_fun_mul_eq_mul_integral mU.aestronglyMeasurable F.aestronglyMeasurable, integral_finsetSum _ fun t _ => (hy2 t).integrable one_le_two]
+    simp [y0]
   have hZ : MemLp (fun ω => (∑ i, Z i ω) / 3) 2 P := by
     simpa only [div_eq_mul_inv, mul_comm _ (_ : ℝ)⁻¹] using (memLp_finsetSum univ fun t _ => Z2 t).const_mul (3 : ℝ)⁻¹
-  have E : ∫ ω, (∑ t, x t ω) * blockStep μ (fun i => Z i ω) ∂P = 3 * n * ∫ ω, (∑ i, Z i ω) / 3 * blockStep μ (fun i => Z i ω) ∂P := by
+  have E : ∫ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => Z i ω) ∂P
+      = s * ∫ ω, (∑ i, Z i ω) / 3 * blockStep μ (fun i => Z i ω) ∂P + ∫ ω, (∑ i, (H i - s / 3) * Z i ω) * blockStep μ (fun i => Z i ω) ∂P := by
+    have i1 : Integrable (fun ω => s * ((∑ i, Z i ω) / 3 * blockStep μ fun i => Z i ω)) P := (integrable_mul₂ hZ F).const_mul _
+    have i2 := integrable_mul₂ dl F
     simp only [split]
-    rw [integral_add ((integrable_mul₂ hZ F).const_mul _) (integrable_mul₂ mU F), z, add_zero, integral_const_mul]
+    rw [integral_add (integrable_add₂ i1 i2) (integrable_mul₂ mU F), z, add_zero, integral_add i1 i2, integral_const_mul]
+  change V / 6 - μ ^ 2 / 3 ≤ ∫ ω, (∑ i, Z i ω) / 3 * blockStep μ (fun i => Z i ω) ∂P at A1
+  change -(V / 2) ≤ ∫ ω, (∑ i, Z i ω) / 3 * blockStep μ (fun i => Z i ω) ∂P at A2
   refine ⟨F, B, ?_, ?_⟩
-  · change _ ≤ ∫ ω, (∑ t, x t ω) * blockStep μ (fun i => Z i ω) ∂P
-    rw [E]; exact mul_le_mul_of_nonneg_left A1 (by positivity)
-  · change _ ≤ ∫ ω, (∑ t, x t ω) * blockStep μ (fun i => Z i ω) ∂P
-    rw [E]; exact mul_le_mul_of_nonneg_left A2 (by positivity)
+  · change _ ≤ ∫ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => Z i ω) ∂P
+    rw [E]; linarith [mul_le_mul_of_nonneg_left A1 s0.le]
+  · change _ ≤ ∫ ω, (∑ t, h t * x t ω) * blockStep μ (fun i => Z i ω) ∂P
+    rw [E]; linarith [mul_le_mul_of_nonneg_left A2 s0.le]
+
+variable {Q : Type*} [Fintype Q]
+
+/-- **The guarded rate**: own experience `Σ hₜxₜ`, the years measured from the tariff and weighted by their volume shares `h`, less the steps of a list of cuts `B q` of some or all years into three blocks, with weights `a q`. -/
+noncomputable def cutsGuard (h : T → ℝ) (B : Q → Fin 3 → Finset T) (a : Q → ℝ) (x : T → ℝ) : ℝ := ∑ t, h t * x t - ∑ q, a q * blockStep 0 fun i => blockMean h (B q i) x
+
+omit [DecidableEq T] in
+lemma cutsGuard_add {h : T → ℝ} (h1 : ∑ t, h t = 1) {B : Q → Fin 3 → Finset T} (H0 : ∀ q i, 0 < ∑ t ∈ B q i, h t) {a : Q → ℝ} (μ : ℝ) (z : T → ℝ) :
+    cutsGuard h B a (fun t => μ + z t) - μ = ∑ t, h t * z t - ∑ q, a q * blockStep μ fun i => blockMean h (B q i) z := by
+  have hT : 1 < Fintype.card (Fin 3) := by simp
+  have m : ∑ t, h t * (μ + z t) = μ + ∑ t, h t * z t := by simp only [mul_add, sum_add_distrib, ← sum_mul, h1, one_mul]
+  have k : ∀ q, (blockStep 0 fun i => blockMean h (B q i) fun t => μ + z t) = blockStep μ fun i => blockMean h (B q i) z := fun q => by
+    have : ∀ i, (blockMean h (B q i) fun t => μ + z t) = μ + blockMean h (B q i) z := fun i => by
+      simp only [blockMean, mul_add, sum_add_distrib, ← sum_mul]; rw [add_div, mul_div_cancel_left₀ _ (H0 q i).ne']
+    have y : (0 : ℝ) + (∑ i, (μ + blockMean h (B q i) z)) / 3 = μ + (∑ i, blockMean h (B q i) z) / 3 := by
+      rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
+    simp only [blockStep, this, yearVar_add _ hT, y]
+  simp only [cutsGuard, m, k]; ring
+
+omit [DecidableEq T] in
+lemma measurable_cutsGuard (h : T → ℝ) (B : Q → Fin 3 → Finset T) (a : Q → ℝ) : Measurable (cutsGuard h B a) := by
+  unfold cutsGuard
+  exact (by fun_prop : Measurable fun x : T → ℝ => ∑ t, h t * x t).sub (Finset.measurable_fun_sum _ fun q _ => ((measurable_blockStep 0).comp (Measurable.of_eval fun i => by unfold blockMean; fun_prop)).const_mul _)
+
+/-- **The guard without a known variance, for any volumes and any list of cuts.** Independent years at level `μ` from the tariff, any claims laws with a variance, `v` the variance of own experience `Σ hₜxₜ`; cut `q` has blocks within `ε q`
+of equal volume, takes the share `s q` of the volume and has the weight `a q`. If `2(Σ a s)v + 4 Σ a s V ≤ 3v`, the mean error is at most that of any fixed credibility, chosen knowing `μ` and `v`, plus `v − Σ a s (1/3 − ε)V + (Σ a)(Σ a V)/4`.
+Without that condition it is at most `v + Σ a s (1 + ε)V + (Σ a)(Σ a V)/4`, wherever the cohort is. -/
+theorem cuts_unknown (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0) (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {h : T → ℝ} (h1 : ∑ t, h t = 1)
+    {B : Q → Fin 3 → Finset T} (dj : ∀ q, Pairwise fun i j => Disjoint (B q i) (B q j)) (H0 : ∀ q i, 0 < ∑ t ∈ B q i, h t) {s ε a : Q → ℝ} (hs : ∀ q, s q = ∑ i, ∑ t ∈ B q i, h t)
+    (hε : ∀ q i, |3 * ∑ t ∈ B q i, h t - s q| ≤ ε q * s q) (a0 : ∀ q, 0 ≤ a q) {v : ℝ} (hv : v = ∑ t, h t ^ 2 * τ t) (v0 : 0 < v) (μ : ℝ) :
+    (2 * (∑ q, a q * s q) * v + 4 * ∑ q, a q * s q * cutVar h τ (B q) ≤ 3 * v → ∀ c, ∫ ω, (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤
+        (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (v - ∑ q, a q * s q * (1 / 3 - ε q) * cutVar h τ (B q) + (∑ q, a q) * (∑ q, a q * cutVar h τ (B q)) / 4)) ∧
+      ∫ ω, (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ v + ∑ q, a q * s q * (1 + ε q) * cutVar h τ (B q) + (∑ q, a q) * (∑ q, a q * cutVar h τ (B q)) / 4 ∧
+      Integrable (fun ω => (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2) P := by
+  let f : Q → Ω → ℝ := fun q ω => blockStep μ fun i => blockMean h (B q i) fun t => x t ω
+  have K := fun q => block_facts hi h2 m0 m2 (dj q) (H0 q) (hs q) (hε q) μ
+  have he : MemLp (fun ω => ∑ t, h t * x t ω) 2 P := memLp_finsetSum univ fun t _ => (h2 t).const_mul _
+  have hF : MemLp (fun ω => ∑ q, a q * f q ω) 2 P := memLp_finsetSum univ fun q _ => (K q).1.const_mul _
+  have ie : ∫ ω, (∑ t, h t * x t ω) ^ 2 ∂P = v := by
+    rw [integral_sum_sq (Y := fun t ω => h t * x t ω) (hi.comp (fun t y => h t * y) fun t => by fun_prop) (fun t => (h2 t).const_mul _) fun t => by rw [integral_const_mul, m0, mul_zero], hv]
+    simp only [mul_pow, integral_const_mul, m2]
+  have iB : ∫ ω, (∑ q, a q * f q ω) ^ 2 ∂P ≤ (∑ q, a q) * (∑ q, a q * cutVar h τ (B q)) / 4 := by
+    have : ∀ ω, (∑ q, a q * f q ω) ^ 2 ≤ (∑ q, a q) * ∑ q, a q * f q ω ^ 2 := fun ω =>
+      sum_sq_le_sum_mul_sum_of_sq_le_mul univ (fun q _ => a0 q) (fun q _ => mul_nonneg (a0 q) (sq_nonneg _)) fun q _ => (by ring : _ = _).le
+    have i := fun q => ((K q).1.integrable_sq).const_mul (a q)
+    refine (integral_mono hF.integrable_sq ((integrable_finsetSum _ fun q _ => i q).const_mul _) this).trans ?_
+    rw [integral_const_mul, integral_finsetSum _ fun q _ => i q, mul_div_assoc, sum_div]
+    refine mul_le_mul_of_nonneg_left (sum_le_sum fun q _ => ?_) (sum_nonneg fun q _ => a0 q)
+    rw [integral_const_mul, mul_div_assoc]; exact mul_le_mul_of_nonneg_left (K q).2.1 (a0 q)
+  set R := ∫ ω, (∑ t, h t * x t ω) * ∑ q, a q * f q ω ∂P with hR
+  have iA : R = ∑ q, a q * ∫ ω, (∑ t, h t * x t ω) * f q ω ∂P := by
+    have : ∀ ω, (∑ t, h t * x t ω) * ∑ q, a q * f q ω = ∑ q, a q * ((∑ t, h t * x t ω) * f q ω) := fun ω => by rw [mul_sum]; exact sum_congr rfl fun q _ => by ring
+    rw [hR]; simp only [this]
+    rw [integral_finsetSum _ fun q _ => (integrable_mul₂ he (K q).1).const_mul _]
+    simp only [integral_const_mul, f]
+  set b := ∑ q, a q * s q with hb
+  set W := ∑ q, a q * s q * cutVar h τ (B q) with hW
+  set D := ∑ q, a q * s q * ε q * cutVar h τ (B q) with hD
+  have R1 : W / 6 - b * μ ^ 2 / 3 ≤ R + D / 2 := by
+    rw [iA, hW, hb, hD, sum_div, sum_mul, sum_div, sum_div, ← sum_sub_distrib, ← sum_add_distrib]
+    exact sum_le_sum fun q _ => by linarith [mul_le_mul_of_nonneg_left (K q).2.2.1 (a0 q)]
+  have R2 : -(W / 2) ≤ R + D / 2 := by
+    rw [iA, hW, hD, sum_div, sum_div, ← sum_neg_distrib, ← sum_add_distrib]
+    exact sum_le_sum fun q _ => by linarith [mul_le_mul_of_nonneg_left (K q).2.2.2 (a0 q)]
+  have g := fun ω => cutsGuard_add (a := a) h1 H0 μ fun t => x t ω
+  have L : ∫ ω, (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ v - 2 * R + (∑ q, a q) * (∑ q, a q * cutVar h τ (B q)) / 4 := by
+    have : ∀ ω, (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2 = (∑ t, h t * x t ω) ^ 2 - 2 * ((∑ t, h t * x t ω) * ∑ q, a q * f q ω) + (∑ q, a q * f q ω) ^ 2 := fun ω => by rw [g]; ring
+    simp only [this]
+    have ief := integrable_mul₂ he hF
+    rw [integral_add (integrable_sub₂ he.integrable_sq (ief.const_mul _)) hF.integrable_sq, integral_sub he.integrable_sq (ief.const_mul _), integral_const_mul, ie]
+    linarith
+  have e1 : ∑ q, a q * s q * (1 / 3 - ε q) * cutVar h τ (B q) = W / 3 - D := by rw [hW, hD, sum_div, ← sum_sub_distrib]; exact sum_congr rfl fun q _ => by ring
+  have e2 : ∑ q, a q * s q * (1 + ε q) * cutVar h τ (B q) = W + D := by rw [hW, hD, ← sum_add_distrib]; exact sum_congr rfl fun q _ => by ring
+  rw [e1, e2]
+  refine ⟨fun hc c => ?_, by linarith, by simp only [g]; exact (he.sub hF).integrable_sq⟩
+  have n := cuts_number v0 (sq_nonneg μ) R1 R2 hc
+  have o : v * μ ^ 2 / (v + μ ^ 2) ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 := by
+    rw [div_le_iff₀ (by positivity)]; nlinarith [sq_nonneg ((1 - c) * v - c * μ ^ 2)]
+  linarith
+
+/-- **A guarantee computed from the volumes alone.** Two sums per year `t` over the cuts that contain it, `1/(9H²)` with `H` the volume share of its block: if `2 Σ a s + 4 Σ a s/(9H²) ≤ 3` and `Σ (a s (1/3 − ε) − a Σa/4)/(9H²) ≥ p`
+for every year, the mean error is at most that of any fixed credibility plus `(1 − p)v`, whatever the years' variances, the level and the claims laws. -/
+theorem cuts_price (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0) (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {h : T → ℝ} (h1 : ∑ t, h t = 1)
+    {B : Q → Fin 3 → Finset T} (dj : ∀ q, Pairwise fun i j => Disjoint (B q i) (B q j)) (H0 : ∀ q i, 0 < ∑ t ∈ B q i, h t) {s ε a : Q → ℝ} (hs : ∀ q, s q = ∑ i, ∑ t ∈ B q i, h t)
+    (hε : ∀ q i, |3 * ∑ t ∈ B q i, h t - s q| ≤ ε q * s q) (a0 : ∀ q, 0 ≤ a q) {v : ℝ} (hv : v = ∑ t, h t ^ 2 * τ t) (v0 : 0 < v) {p : ℝ}
+    (hc : ∀ t, 2 * (∑ q, a q * s q) + 4 * ∑ q, ∑ i, (if t ∈ B q i then a q * s q / (9 * (∑ r ∈ B q i, h r) ^ 2) else 0) ≤ 3)
+    (hp : ∀ t, p ≤ ∑ q, ∑ i, if t ∈ B q i then (a q * s q * (1 / 3 - ε q) - (∑ r, a r) * a q / 4) / (9 * (∑ r ∈ B q i, h r) ^ 2) else 0) (μ c : ℝ) :
+    ∫ ω, (cutsGuard h B a (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (1 - p) * v := by
+  have τ0 : ∀ t, 0 ≤ h t ^ 2 * τ t := fun t => mul_nonneg (sq_nonneg _) (m2 t ▸ integral_nonneg fun ω => sq_nonneg _)
+  -- a weighted sum of the cuts' variances, year by year
+  have S : ∀ w : Q → ℝ, ∑ q, w q * cutVar h τ (B q) = ∑ t, h t ^ 2 * τ t * ∑ q, ∑ i, if t ∈ B q i then w q / (9 * (∑ r ∈ B q i, h r) ^ 2) else 0 := fun w => by
+    simp only [mul_sum]
+    rw [sum_comm]
+    refine sum_congr rfl fun q _ => ?_
+    rw [sum_comm, cutVar, sum_div, mul_sum]
+    refine sum_congr rfl fun i _ => ?_
+    simp only [mul_ite, mul_zero]
+    rw [sum_ite_mem, univ_inter, sum_div, sum_div, mul_sum]
+    exact sum_congr rfl fun t _ => by have := (H0 q i).ne'; field_simp
+  have G := (cuts_unknown hi h2 m0 m2 h1 dj H0 hs hε a0 hv v0 μ).1 ?_ c
+  · have e : ∑ q, a q * s q * (1 / 3 - ε q) * cutVar h τ (B q) - (∑ q, a q) * (∑ q, a q * cutVar h τ (B q)) / 4 = ∑ q, (a q * s q * (1 / 3 - ε q) - (∑ r, a r) * a q / 4) * cutVar h τ (B q) := by
+      rw [mul_sum, sum_div, ← sum_sub_distrib]; exact sum_congr rfl fun q _ => by ring
+    have : p * v ≤ ∑ q, (a q * s q * (1 / 3 - ε q) - (∑ r, a r) * a q / 4) * cutVar h τ (B q) := by
+      rw [S, hv, mul_sum]; exact sum_le_sum fun t _ => by linarith [mul_le_mul_of_nonneg_left (hp t) (τ0 t)]
+    linarith
+  · rw [S fun q => a q * s q, hv, mul_sum univ _ (2 * _), mul_sum univ _ (4 : ℝ), mul_sum univ _ (3 : ℝ), ← sum_add_distrib]
+    exact sum_le_sum fun t _ => by linarith [mul_le_mul_of_nonneg_left (hc t) (τ0 t)]
+
+/-- **One cut.** The years cut into three blocks, volume shares within `ε/3` of a third, a share `η` of the step: as `cuts_unknown` with one cut that leaves nothing out; `V` the variance of the blocks' plain mean. -/
+theorem weighted_unknown (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0) (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {h : T → ℝ} (h1 : ∑ t, h t = 1)
+    {B : Fin 3 → Finset T} (dj : Pairwise fun i j => Disjoint (B i) (B j)) (cov : univ.biUnion B = univ) {ε : ℝ} (hε : ∀ i, |3 * ∑ t ∈ B i, h t - 1| ≤ ε) (e1 : ε < 1)
+    {v : ℝ} (hv : v = ∑ t, h t ^ 2 * τ t) (v0 : 0 < v) {η : ℝ} (η0 : 0 ≤ η) (η1 : 2 * η ≤ (1 - ε) ^ 2) (μ c : ℝ) :
+    ∫ ω, (cutsGuard h (fun _ : Unit => B) (fun _ => η) (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (v - η * (1 / 3 - ε - η / 4) * cutVar h τ B) := by
+  have sB : ∀ g : T → ℝ, ∑ i, ∑ t ∈ B i, g t = ∑ t, g t := fun g => by rw [← sum_biUnion fun i _ j _ h => dj h, cov]
+  have e0 : 0 ≤ ε := (abs_nonneg _).trans (hε 0)
+  have H : ∀ i, (1 - ε) / 3 ≤ ∑ t ∈ B i, h t := fun i => by linarith [(abs_le.1 (hε i)).1]
+  have H0 : ∀ i, 0 < ∑ t ∈ B i, h t := fun i => (by linarith : 0 < (1 - ε) / 3).trans_le (H i)
+  have τ0 : ∀ t, 0 ≤ h t ^ 2 * τ t := fun t => mul_nonneg (sq_nonneg _) (m2 t ▸ integral_nonneg fun ω => sq_nonneg _)
+  have vV : (1 - ε) ^ 2 * cutVar h τ B ≤ v := by
+    rw [hv, ← sB, cutVar, sum_div, mul_sum]
+    refine sum_le_sum fun i _ => ?_
+    have a := div_nonneg (sum_nonneg fun t (_ : t ∈ B i) => τ0 t) (sq_nonneg (∑ t ∈ B i, h t))
+    have b := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (H i) 2) a
+    rw [mul_div_cancel₀ _ (pow_pos (H0 i) 2).ne'] at b
+    linarith
+  have V0 : 0 ≤ cutVar h τ B := div_nonneg (sum_nonneg fun i _ => div_nonneg (sum_nonneg fun t _ => τ0 t) (sq_nonneg _)) (by norm_num)
+  have G := (cuts_unknown (Q := Unit) (s := fun _ => 1) (ε := fun _ => ε) (a := fun _ => η) hi h2 m0 m2 h1 (fun _ => dj) (fun _ => H0) (fun _ => by rw [sB, h1]) (fun _ i => by simpa using hε i) (fun _ => η0) hv v0 μ).1
+  simp only [univ_unique, sum_singleton] at G
+  have q : (1 - ε) ^ 2 ≤ 1 := pow_le_one₀ (by linarith) (by linarith)
+  have := G (by nlinarith [mul_le_mul_of_nonneg_right η1 V0, mul_le_mul_of_nonneg_right (η1.trans q) v0.le]) c
+  linarith
 
 end Blocks
+
+/-- **The tariff may be fitted on other data.** A rule `G` on the years measured from a given tariff, with mean error at most `K + c²(distance)²` for every distance. With a random tariff `a` that is independent of the cohort's own years,
+for instance the average of the other cohorts, its mean error is at most `K + c²` times the tariff's own mean error. -/
+theorem fitted_tariff {T : Type*} [Finite T] {x : T → Ω → ℝ} (h2 : ∀ t, MemLp (x t) 2 P) {G : (T → ℝ) → ℝ} (mG : Measurable G) {K c : ℝ} (hi : ∀ b, Integrable (fun ω => (G (fun t => b + x t ω) - b) ^ 2) P)
+    (hG : ∀ b, ∫ ω, (G (fun t => b + x t ω) - b) ^ 2 ∂P ≤ K + c ^ 2 * b ^ 2) (μ : ℝ) {a : Ω → ℝ} (ha : MemLp a 2 P) (hai : IndepFun a (fun ω t => x t ω) P) :
+    Integrable (fun ω => (a ω + G (fun t => μ + x t ω - a ω) - μ) ^ 2) P ∧ ∫ ω, (a ω + G (fun t => μ + x t ω - a ω) - μ) ^ 2 ∂P ≤ K + c ^ 2 * ∫ ω, (μ - a ω) ^ 2 ∂P := by
+  have ma := ha.aestronglyMeasurable.aemeasurable
+  have mx : AEMeasurable (fun ω t => x t ω) P := AEMeasurable.of_eval fun t => (h2 t).aestronglyMeasurable.aemeasurable
+  have := Measure.isProbabilityMeasure_map_iff ma |>.2 ‹_›
+  have := Measure.isProbabilityMeasure_map_iff mx |>.2 ‹_›
+  let F : ℝ × (T → ℝ) → ℝ := fun p => (G (fun t => (μ - p.1) + p.2 t) - (μ - p.1)) ^ 2
+  have mF : Measurable F := ((mG.comp (Measurable.of_eval fun t => by fun_prop)).sub (by fun_prop)).pow_const 2
+  have e : ∀ ω, (a ω + G (fun t => μ + x t ω - a ω) - μ) ^ 2 = F (a ω, fun t => x t ω) := fun ω => by
+    simp only [F]; rw [show (fun t => μ + x t ω - a ω) = fun t => μ - a ω + x t ω from funext fun t => by ring]; ring
+  have mp := (indepFun_iff_map_prod_eq_prod_map_map ma mx).1 hai
+  have mb : ∀ b, AEStronglyMeasurable (fun y => F (b, y)) (P.map fun ω t => x t ω) := fun b => (mF.comp measurable_prodMk_left).aestronglyMeasurable
+  have i3 : Integrable (fun b : ℝ => (μ - b) ^ 2) (P.map a) := (integrable_map_measure (by fun_prop) ma).2 ((memLp_const μ).sub ha).integrable_sq
+  have dom : Integrable (fun b => K + c ^ 2 * (μ - b) ^ 2) (P.map a) := (integrable_const _).add (i3.const_mul _)
+  have k : ∀ b, ∫ y, F (b, y) ∂(P.map fun ω t => x t ω) ≤ K + c ^ 2 * (μ - b) ^ 2 := fun b => by
+    rw [integral_map (f := fun y => F (b, y)) mx (mb b)]; exact hG (μ - b)
+  have F0 : ∀ p, 0 ≤ F p := fun p => sq_nonneg _
+  have hF : Integrable F ((P.map a).prod (P.map fun ω t => x t ω)) := by
+    refine (integrable_prod_iff mF.aestronglyMeasurable).2 ⟨.of_forall fun b => (integrable_map_measure (mb b) mx).2 (hi (μ - b)), ?_⟩
+    simp only [Real.norm_eq_abs, abs_of_nonneg (F0 _)]
+    refine dom.mono' mF.aestronglyMeasurable.integral_prod_right' (.of_forall fun b => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun y => F0 _)]; exact k b
+  simp only [e]
+  refine ⟨(integrable_map_measure mF.aestronglyMeasurable (ma.prodMk mx)).1 (by rw [mp]; exact hF), ?_⟩
+  have e1 : ∫ ω, F (a ω, fun t => x t ω) ∂P = ∫ b, ∫ y, F (b, y) ∂(P.map fun ω t => x t ω) ∂(P.map a) := by
+    rw [← integral_prod _ hF, ← mp, integral_map (ma.prodMk mx) mF.aestronglyMeasurable]
+  rw [e1]
+  refine (integral_mono hF.integral_prod_left dom k).trans (le_of_eq ?_)
+  rw [integral_add (integrable_const _) (i3.const_mul _), integral_const_mul, integral_map (f := fun b => (μ - b) ^ 2) ma (by fun_prop)]
+  simp
 
 /-- Block `i` of `n` consecutive years, the first block starting in year `k`; the years run in a circle. -/
 def cyc {N : ℕ} (n : ℕ) (k : ZMod N) (i : Fin 3) : Finset (ZMod N) := (range n).image fun r => k + ((i * n + r : ℕ) : ZMod N)
 
-/-- **The guarded rate without a known variance**: `y` the mean of the `N` years measured from the tariff, less a share `η` of the step `m·S/(S + m²)` averaged over the `N` ways to cut `3⌊N/3⌋` consecutive years into three equal blocks;
-`m` is the mean of the three block means and `S` its usual variance estimate. With three years it is `y − η·y·S/(S + y²)`. -/
-noncomputable def freeGuard {N : ℕ} [NeZero N] (η : ℝ) (x : ZMod N → ℝ) : ℝ :=
-  (∑ t, x t) / N - η * ((∑ k, blockStep 0 fun i => (∑ t ∈ cyc (N / 3) k i, x t) / (N / 3 : ℕ)) / N)
+/-- **The guarded rate for the plain mean of the years**: the mean of the `N` years measured from the tariff, less a share `η` of the step averaged over the `N` ways to cut `3⌊N/3⌋` consecutive years into three equal blocks.
+With three years it is `y − η·y·S/(S + y²)`. -/
+noncomputable def freeGuard {N : ℕ} [NeZero N] (η : ℝ) : (ZMod N → ℝ) → ℝ := cutsGuard (fun _ => 1 / N) (cyc (N / 3)) fun _ : ZMod N => η / N
 
 lemma card_inj {N n : ℕ} (h : 3 * n ≤ N) {i j : Fin 3} {r s : ℕ} (hr : r < n) (hs : s < n) {k : ZMod N}
     (e : k + ((i * n + r : ℕ) : ZMod N) = k + ((j * n + s : ℕ) : ZMod N)) : i = j ∧ r = s := by
@@ -471,6 +664,11 @@ lemma sum_cyc {N n : ℕ} [NeZero N] (h : 3 * n ≤ N) (i : Fin 3) (g : ZMod N �
   have e : ∀ r : ℕ, ∑ k, g (k + ((i * n + r : ℕ) : ZMod N)) = ∑ t, g t := fun r => Equiv.sum_comp (Equiv.addRight ((i * n + r : ℕ) : ZMod N)) g
   simp only [e, sum_const, card_range, nsmul_eq_mul]
 
+lemma card_cyc {N n : ℕ} (h : 3 * n ≤ N) (k : ZMod N) (i : Fin 3) : (cyc n k i).card = n := by
+  rw [cyc, card_image_of_injOn, card_range]
+  intro r hr s hs e
+  exact (card_inj h (mem_range.1 hr) (mem_range.1 hs) e).2
+
 /-- **From three years on no variance need be known.** `N ≥ 3` independent years at level `μ` from a given tariff, any claims laws with a variance, `v = Στ/N²` the variance of their mean. The guarded rate with a share
 `0 ≤ η ≤ 1/2` of the step, which sees only the years and the tariff, has mean error at most that of any fixed credibility, chosen knowing `μ` and `v`, plus `(1 − η/3 + η²N/(12⌊N/3⌋))v`; and at most
 `1 + η + η²N/(12⌊N/3⌋)` times own experience's error `v`, wherever the cohort is. -/
@@ -478,103 +676,38 @@ theorem years_unknown {N : ℕ} [NeZero N] (hN : 3 ≤ N) {x : ZMod N → Ω →
     (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {v : ℝ} (hv : v = (∑ t, τ t) / N ^ 2) (v0 : 0 < v) {η : ℝ} (η0 : 0 ≤ η) (η1 : η ≤ 1 / 2) (μ : ℝ) :
     (∀ c, ∫ ω, (freeGuard η (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (1 - η / 3 + η ^ 2 * N / (12 * (N / 3 : ℕ))) * v) ∧
       ∫ ω, (freeGuard η (fun t => μ + x t ω) - μ) ^ 2 ∂P ≤ (1 + η + η ^ 2 * N / (12 * (N / 3 : ℕ))) * v := by
+  have n3 : 3 * (N / 3) ≤ N := by omega
+  have n1 : (1 : ℝ) ≤ (N / 3 : ℕ) := by exact_mod_cast (by omega : 1 ≤ N / 3)
+  have r3 : 3 * ((N / 3 : ℕ) : ℝ) ≤ N := by exact_mod_cast n3
+  unfold freeGuard
   set n := N / 3 with hn
-  have n1 : 1 ≤ n := by omega
-  have n3 : 3 * n ≤ N := by omega
-  have r1 : (1 : ℝ) ≤ n := by exact_mod_cast n1
-  have r3 : 3 * (n : ℝ) ≤ N := by exact_mod_cast n3
   have n0 : (0 : ℝ) < n := by linarith
   have N0 : (0 : ℝ) < N := by linarith
   have cN : (Fintype.card (ZMod N) : ℝ) = N := by rw [ZMod.card]
-  let V : ZMod N → ℝ := fun k => (∑ i, ∑ t ∈ cyc n k i, τ t) / (9 * (n : ℝ) ^ 2)
-  let f : ZMod N → Ω → ℝ := fun k ω => blockStep μ fun i => (∑ t ∈ cyc n k i, x t ω) / n
-  have B := fun k => block_facts hi h2 m0 m2 (cyc_disjoint n3 k) n0 (V := V k) rfl μ
-  have τ0 : ∀ t, 0 ≤ τ t := fun t => m2 t ▸ integral_nonneg fun ω => sq_nonneg _
-  have V0 : ∀ k, 0 ≤ V k := fun k => div_nonneg (sum_nonneg fun i _ => sum_nonneg fun t _ => τ0 t) (by positivity)
-  have sτ : ∑ t, τ t = N ^ 2 * v := by rw [hv]; field_simp
-  have sV : ∑ k, V k = N ^ 2 * v / (3 * n) := by
-    simp only [V]
-    rw [← sum_div, sum_comm]
-    simp only [sum_cyc n3, sτ, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
-    field_simp; norm_num
-  have F2 : ∀ k, MemLp (f k) 2 P := fun k => (B k).1
-  have he : MemLp (fun ω => ∑ t, x t ω) 2 P := memLp_finsetSum univ fun t _ => h2 t
-  have hF : MemLp (fun ω => ∑ k, f k ω) 2 P := memLp_finsetSum univ fun k _ => F2 k
-  have ie : ∫ ω, (∑ t, x t ω) ^ 2 ∂P = N ^ 2 * v := by rw [integral_sum_sq hi h2 m0]; simp only [m2, sτ]
-  have iB : ∫ ω, (∑ k, f k ω) ^ 2 ∂P ≤ N ^ 2 * (N / (12 * n) * v) := by
-    have : ∀ ω, (∑ k, f k ω) ^ 2 ≤ N * ∑ k, f k ω ^ 2 := fun ω => by
-      have := sq_sum_le_card_mul_sum_sq (s := (univ : Finset (ZMod N))) (f := fun k => f k ω)
-      rwa [card_univ, cN] at this
-    refine (integral_mono hF.integrable_sq ((integrable_finsetSum _ fun k _ => (F2 k).integrable_sq).const_mul _) this).trans ?_
-    rw [integral_const_mul, integral_finsetSum _ fun k _ => (F2 k).integrable_sq]
-    have a : ∑ k, ∫ ω, f k ω ^ 2 ∂P ≤ N ^ 2 * v / (3 * n) / 4 := by
-      rw [← sV, sum_div]; exact sum_le_sum fun k _ => (B k).2.1
-    exact (mul_le_mul_of_nonneg_left a N0.le).trans_eq (by field_simp; norm_num)
-  have iA : ∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P = ∑ k, ∫ ω, (∑ t, x t ω) * f k ω ∂P := by
-    simp only [mul_sum]
-    rw [integral_finsetSum _ fun k _ => integrable_mul₂ he (F2 k)]
-  have A2 : -(1 / 2) * (N ^ 2 * v) ≤ ∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P := by
-    rw [iA]
-    refine le_trans (le_of_eq ?_) (sum_le_sum fun k _ => (B k).2.2.2)
-    rw [← mul_sum, sum_neg_distrib, ← sum_div, sV]; field_simp
-  have A1 : N ^ 2 * (v / 6 - μ ^ 2 / 3) ≤ ∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P := by
-    rw [iA]
-    refine le_trans ?_ (sum_le_sum fun k _ => (B k).2.2.1)
-    rw [← mul_sum, sum_sub_distrib, ← sum_div, sV, sum_const, card_univ, nsmul_eq_mul, cN]
-    have e : 3 * (n : ℝ) * (N ^ 2 * v / (3 * n) / 6 - N * (μ ^ 2 / 3)) = N ^ 2 * (v / 6) - 3 * n * (N * (μ ^ 2 / 3)) := by field_simp
-    rw [e]
-    linarith [mul_le_mul_of_nonneg_right r3 (show 0 ≤ (N : ℝ) * (μ ^ 2 / 3) by positivity)]
-  -- the loss
-  have hT : 1 < Fintype.card (Fin 3) := by simp
-  have g : ∀ ω, freeGuard η (fun t => μ + x t ω) - μ = (∑ t, x t ω) / N - η * ((∑ k, f k ω) / N) := fun ω => by
-    have m : (∑ t : ZMod N, (μ + x t ω)) / N = μ + (∑ t, x t ω) / N := by
-      rw [sum_add_distrib, sum_const, card_univ, nsmul_eq_mul, cN]; field_simp
-    have b : ∀ k, (blockStep 0 fun i => (∑ t ∈ cyc n k i, (μ + x t ω)) / (n : ℝ)) = f k ω := fun k => by
-      have : ∀ i, (∑ t ∈ cyc n k i, (μ + x t ω)) / (n : ℝ) = μ + (∑ t ∈ cyc n k i, x t ω) / n := fun i => by
-        have c : (cyc n k i).card = n := by
-          rw [cyc, card_image_of_injOn, card_range]
-          intro r hr s hs e
-          exact (card_inj n3 (mem_range.1 hr) (mem_range.1 hs) e).2
-        rw [sum_add_distrib, sum_const, c, nsmul_eq_mul]; field_simp
-      have q : (0 : ℝ) + (∑ i, (μ + (∑ t ∈ cyc n k i, x t ω) / (n : ℝ))) / 3 = μ + (∑ i, (∑ t ∈ cyc n k i, x t ω) / (n : ℝ)) / 3 := by
-        rw [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
-      rw [show (fun i => (∑ t ∈ cyc n k i, (μ + x t ω)) / (n : ℝ)) = fun i => μ + (∑ t ∈ cyc n k i, x t ω) / n from funext this]
-      simp only [f, blockStep, yearVar_add _ hT, q]
-    rw [freeGuard, m, ← hn]
-    simp only [b]; ring
-  have E : ∫ ω, (freeGuard η (fun t => μ + x t ω) - μ) ^ 2 ∂P
-      = (N ^ 2 * v - 2 * η * ∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P + η ^ 2 * ∫ ω, (∑ k, f k ω) ^ 2 ∂P) / N ^ 2 := by
-    have : ∀ ω, (freeGuard η (fun t => μ + x t ω) - μ) ^ 2
-        = ((∑ t, x t ω) ^ 2 - 2 * η * ((∑ t, x t ω) * ∑ k, f k ω) + η ^ 2 * (∑ k, f k ω) ^ 2) / N ^ 2 := fun ω => by rw [g]; field_simp; ring
-    simp only [this]
-    have ief := integrable_mul₂ he hF
-    rw [integral_div, integral_add (integrable_sub₂ he.integrable_sq (ief.const_mul _)) (hF.integrable_sq.const_mul _), integral_sub he.integrable_sq (ief.const_mul _),
-      integral_const_mul, integral_const_mul, ie]
-  set A := (∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P) / N ^ 2 with hA
-  have NN : (0 : ℝ) < N ^ 2 := by positivity
-  have r0 := Real.sqrt_pos.2 v0
-  have rr := Real.sq_sqrt v0.le
-  set m := |μ| / √v with hm
-  have em : |μ| = m * √v := by rw [hm]; field_simp
-  have em2 : μ ^ 2 = m ^ 2 * v := by rw [← sq_abs, em, mul_pow, rr]
-  have A1' : v / 6 - μ ^ 2 / 3 ≤ A := by rw [hA, le_div_iff₀ NN]; linarith
-  have A2' : -(1 / 2) * v ≤ A := by rw [hA, le_div_iff₀ NN]; linarith
-  have g := three_number (m := m) (A := A / v) η0 η1 (by rw [le_div_iff₀ v0]; rw [em2] at A1'; linarith) (by rw [le_div_iff₀ v0]; exact A2')
-  have g' := mul_le_mul_of_nonneg_right g v0.le
-  have eA : A / v * v = A := div_mul_cancel₀ _ v0.ne'
-  have L : (∫ ω, (freeGuard η (fun t => μ + x t ω) - μ) ^ 2 ∂P) ≤ v - 2 * η * A + η ^ 2 * N / (12 * n) * v := by
-    rw [E, hA, div_le_iff₀ NN]
-    have : (v - 2 * η * ((∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P) / N ^ 2) + η ^ 2 * N / (12 * n) * v) * (N : ℝ) ^ 2
-        = N ^ 2 * v - 2 * η * ∫ ω, (∑ t, x t ω) * ∑ k, f k ω ∂P + η ^ 2 * (N ^ 2 * (N / (12 * n) * v)) := by field_simp
-    rw [this]; linarith [mul_le_mul_of_nonneg_left iB (sq_nonneg η)]
-  refine ⟨fun c => ?_, by linarith [mul_le_mul_of_nonneg_left A2' η0]⟩
-  have best : v - 1 / (1 + m ^ 2) * v ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 := by
-    rw [em2, ← sub_nonneg]
-    have : (1 - c) ^ 2 * v + c ^ 2 * (m ^ 2 * v) - (v - 1 / (1 + m ^ 2) * v) = v * (c * (1 + m ^ 2) - 1) ^ 2 / (1 + m ^ 2) := by field_simp; ring
-    rw [this]; positivity
-  have e3 : -(2 * η) * (A / v) * v = -(2 * η) * A := by rw [mul_assoc, eA]
-  rw [e3] at g'
-  linarith
+  have sh : ∀ k i, ∑ _t ∈ cyc (N := N) n k i, 1 / (N : ℝ) = n / N := fun k i => by rw [sum_const, card_cyc n3, nsmul_eq_mul]; ring
+  have sV : ∑ k, cutVar (fun _ => 1 / (N : ℝ)) τ (cyc n k) = N ^ 2 * v / (3 * n) := by
+    simp only [cutVar, sh, ← mul_sum, ← sum_div]
+    rw [sum_comm]
+    simp only [sum_cyc n3, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+    rw [hv]; field_simp; ring
+  obtain ⟨G1, G2, -⟩ := cuts_unknown (h := fun _ => 1 / (N : ℝ)) (B := cyc n) (s := fun _ => 3 * n / N) (ε := fun _ => 0) (a := fun _ : ZMod N => η / N) hi h2 m0 m2 (by simp [N0.ne'])
+    (cyc_disjoint n3) (fun k i => by rw [sh]; positivity) (fun k => by simp only [sh, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring) (fun k i => by rw [sh]; simp [mul_div_assoc])
+    (fun _ => by positivity) (v := v) (by rw [hv, ← mul_sum]; ring) v0 μ
+  simp only [← mul_sum, sV, sum_const, card_univ, nsmul_eq_mul, cN] at G1 G2
+  have q1 : η / N * (3 * n / N) * (N ^ 2 * v / (3 * n)) = η * v := by field_simp
+  have q2 : N * (η / N) * (η / N * (N ^ 2 * v / (3 * n))) / 4 = η ^ 2 * N / (12 * n) * v := by field_simp; ring
+  constructor
+  · intro c
+    have := G1 (by
+      rw [q1]
+      have : (N : ℝ) * (η / N * (3 * n / N)) ≤ η := by
+        rw [show (N : ℝ) * (η / N * (3 * n / N)) = η * (3 * n / N) by field_simp]
+        exact mul_le_of_le_one_right η0 ((div_le_one N0).2 r3)
+      nlinarith [mul_le_mul_of_nonneg_right this v0.le, mul_le_mul_of_nonneg_right η1 v0.le]) c
+    rw [q2] at this
+    linarith [show η / N * (3 * n / N) * (1 / 3 - 0) * (N ^ 2 * v / (3 * n)) = η * v / 3 by rw [← q1]; ring]
+  · rw [q2] at G2
+    linarith [show η / N * (3 * n / N) * (1 + 0) * (N ^ 2 * v / (3 * n)) = η * v by rw [← q1]; ring]
 
 /-- At `η = 1/2` the constant is at most `15/16`, and `43/48` when the number of years is divisible by three. -/
 lemma yearsConst_le {N : ℕ} (hN : 3 ≤ N) : (1 - 1 / 2 / 3 + (1 / 2) ^ 2 * N / (12 * (N / 3 : ℕ)) : ℝ) ≤ 15 / 16 ∧ (3 ∣ N → (1 - 1 / 2 / 3 + (1 / 2) ^ 2 * N / (12 * (N / 3 : ℕ)) : ℝ) = 43 / 48) := by
@@ -586,138 +719,5 @@ lemma yearsConst_le {N : ℕ} (hN : 3 ≤ N) : (1 - 1 / 2 / 3 + (1 / 2) ^ 2 * N 
   · have e : (N : ℝ) = 3 * (N / 3 : ℕ) := by exact_mod_cast (Nat.mul_div_cancel' h).symm
     have : (1 / 2 : ℝ) ^ 2 * N / (12 * (N / 3 : ℕ)) = 1 / 16 := by rw [div_eq_iff (by positivity)]; linarith
     rw [this]; norm_num
-
-lemma measurable_freeGuard {N : ℕ} [NeZero N] (η : ℝ) : Measurable (freeGuard (N := N) η) := by
-  unfold freeGuard
-  refine (by fun_prop : Measurable fun x : ZMod N → ℝ => (∑ t, x t) / N).sub (((Finset.measurable_fun_sum _ fun k _ => ?_).div_const _).const_mul _)
-  exact (measurable_blockStep 0).comp (Measurable.of_eval fun i => by fun_prop)
-
-/-- **The tariff may be fitted on other data**: `a` is any random tariff that is independent of the cohort's own years, for instance the average of the other cohorts. The guarded rate has mean error at most that of any fixed
-credibility `1 − c` towards the same tariff plus the same share of own experience's error. -/
-theorem years_unknown_fitted {N : ℕ} [NeZero N] (hN : 3 ≤ N) {x : ZMod N → Ω → ℝ} {τ : ZMod N → ℝ} (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0)
-    (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) {v : ℝ} (hv : v = (∑ t, τ t) / N ^ 2) (v0 : 0 < v) {η : ℝ} (η0 : 0 ≤ η) (η1 : η ≤ 1 / 2) (μ c : ℝ) {a : Ω → ℝ} (ha : MemLp a 2 P) (hai : IndepFun a (fun ω t => x t ω) P) :
-    ∫ ω, (a ω + freeGuard η (fun t => μ + x t ω - a ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * ∫ ω, (μ - a ω) ^ 2 ∂P + (1 - η / 3 + η ^ 2 * N / (12 * (N / 3 : ℕ))) * v := by
-  have ma := ha.aestronglyMeasurable.aemeasurable
-  have mx : AEMeasurable (fun ω t => x t ω) P := AEMeasurable.of_eval fun t => (h2 t).aestronglyMeasurable.aemeasurable
-  have := Measure.isProbabilityMeasure_map_iff ma |>.2 ‹_›
-  have := Measure.isProbabilityMeasure_map_iff mx |>.2 ‹_›
-  let G : ℝ × (ZMod N → ℝ) → ℝ := fun p => (freeGuard η (fun t => (μ - p.1) + p.2 t) - (μ - p.1)) ^ 2
-  have mG : Measurable G := (((measurable_freeGuard η).comp (Measurable.of_eval fun t => by fun_prop)).sub (by fun_prop)).pow_const 2
-  have e : ∀ ω, (a ω + freeGuard η (fun t => μ + x t ω - a ω) - μ) ^ 2 = G (a ω, fun t => x t ω) := fun ω => by
-    simp only [G]; rw [show (fun t => μ + x t ω - a ω) = fun t => μ - a ω + x t ω from funext fun t => by ring]; ring
-  have i2 : Integrable (fun ω => (μ - a ω) ^ 2) P := ((memLp_const μ).sub ha).integrable_sq
-  have C0 : (0 : ℝ) ≤ 1 - η / 3 + η ^ 2 * N / (12 * (N / 3 : ℕ)) := add_nonneg (by linarith) (by positivity)
-  have R0 : 0 ≤ (1 - c) ^ 2 * v + c ^ 2 * ∫ ω, (μ - a ω) ^ 2 ∂P + (1 - η / 3 + η ^ 2 * N / (12 * (N / 3 : ℕ))) * v :=
-    add_nonneg (add_nonneg (by positivity) (mul_nonneg (sq_nonneg _) (integral_nonneg fun ω => sq_nonneg _))) (mul_nonneg C0 v0.le)
-  simp only [e]
-  by_cases hG : Integrable (fun ω => G (a ω, fun t => x t ω)) P
-  swap
-  · rwa [integral_undef hG]
-  have mp := (indepFun_iff_map_prod_eq_prod_map_map ma mx).1 hai
-  have hG' : Integrable G ((P.map a).prod (P.map fun ω t => x t ω)) := by
-    rw [← mp]; exact (integrable_map_measure mG.aestronglyMeasurable (ma.prodMk mx)).2 hG
-  have i3 : Integrable (fun b : ℝ => (μ - b) ^ 2) (P.map a) := (integrable_map_measure (by fun_prop) ma).2 i2
-  have e1 : ∫ ω, G (a ω, fun t => x t ω) ∂P = ∫ b, ∫ y, G (b, y) ∂(P.map fun ω t => x t ω) ∂(P.map a) := by
-    rw [← integral_prod _ hG', ← mp, integral_map (ma.prodMk mx) mG.aestronglyMeasurable]
-  rw [e1]
-  have k : ∀ b, ∫ y, G (b, y) ∂(P.map fun ω t => x t ω) ≤ c ^ 2 * (μ - b) ^ 2 + ((1 - c) ^ 2 * v + (1 - η / 3 + η ^ 2 * N / (12 * (N / 3 : ℕ))) * v) := fun b => by
-    rw [integral_map (f := fun y => G (b, y)) mx (mG.comp measurable_prodMk_left).aestronglyMeasurable]
-    have := (years_unknown hN hi h2 m0 m2 hv v0 η0 η1 (μ - b)).1 c
-    simp only [G]; linarith
-  refine (integral_mono hG'.integral_prod_left ((i3.const_mul _).add (integrable_const _)) k).trans (le_of_eq ?_)
-  rw [integral_add' (i3.const_mul _) (integrable_const _), integral_const_mul, integral_map ma (by fun_prop)]
-  simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
-  ring
-
-/-- The volume-weighted guard: own experience `Σ hₖzₖ` of three blocks of years with volume shares `h`, less a share `η` of the step from the three block means. -/
-noncomputable def weightedGuard (η : ℝ) (h z : Fin 3 → ℝ) : ℝ := ∑ k, h k * z k - η * step (yearVar z) ((∑ k, z k) / 3)
-
-/-- `a` the price's own part `v`, `V` the variance of the plain mean of the blocks, `u = μ²`: the two bounds on `A` give the same constant if `η ≤ (1 − ε)²/2`. -/
-lemma weighted_number {v V u A η ε : ℝ} (V0 : 0 < V) (u0 : 0 ≤ u) (e0 : 0 ≤ ε) (e1 : ε < 1) (hv : (1 - ε) ^ 2 * V ≤ v) (η0 : 0 ≤ η) (η1 : 2 * η ≤ (1 - ε) ^ 2)
-    (h1 : V / 6 - u / 3 ≤ A) (h2 : -(V / 2) ≤ A) : -(2 * η) * A ≤ v * u / (v + u) - η * V / 3 := by
-  have q0 : 0 < (1 - ε) ^ 2 := by have : 0 < 1 - ε := by linarith
-                                  positivity
-  have v0 : 0 < v := (mul_pos q0 V0).trans_le hv
-  have k1 := mul_le_mul_of_nonneg_left h1 η0
-  have k2 := mul_le_mul_of_nonneg_left h2 η0
-  have w : 2 * η * V ≤ v := (mul_le_mul_of_nonneg_right η1 V0.le).trans hv
-  have q1 : 2 * η ≤ 1 := η1.trans (by nlinarith)
-  rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
-  rcases le_total u (2 * V) with a | a
-  · have : -(2 * η) * A + η * V / 3 ≤ 2 * η * u / 3 := by linarith
-    refine (mul_le_mul_of_nonneg_right this (by positivity)).trans ?_
-    nlinarith [mul_nonneg (mul_nonneg η0 u0) (sub_nonneg.2 a), mul_nonneg u0 (sub_nonneg.2 w), mul_nonneg (mul_nonneg u0 v0.le) (sub_nonneg.2 q1)]
-  · have : -(2 * η) * A + η * V / 3 ≤ 4 * η * V / 3 := by linarith
-    refine (mul_le_mul_of_nonneg_right this (by positivity)).trans ?_
-    nlinarith [mul_nonneg (sub_nonneg.2 a) (sub_nonneg.2 w), mul_nonneg u0 (sub_nonneg.2 w), mul_nonneg v0.le (sub_nonneg.2 a), mul_nonneg (mul_nonneg u0 v0.le) (sub_nonneg.2 q1), mul_nonneg (mul_nonneg V0.le v0.le) (sub_nonneg.2 q1)]
-
-/-- **The volume-weighted mean.** Three independent blocks of years, `x k` the noise of block `k`'s volume-weighted mean, any laws with a variance, shares `h k` of the volume within `ε/3` of a third;
-`v` the variance of own experience `Σ hₖ(μ + xₖ)`. With `0 ≤ η ≤ (1 − ε)²/2` the mean error is at most that of any fixed credibility, chosen knowing `μ` and `v`, plus `v − η(1/3 − ε − η/4)V`, `V` the variance of the blocks' plain mean,
-which lies between `v/(1 + ε)²` and `v/(1 − ε)²`; and at most `v + η(1 + ε + η/4)V`. -/
-theorem weighted_unknown {x : Fin 3 → Ω → ℝ} {τ h : Fin 3 → ℝ} (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0)
-    (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) (h1 : ∑ k, h k = 1) {ε : ℝ} (hε : ∀ k, |3 * h k - 1| ≤ ε) (e1 : ε < 1) {v V : ℝ} (hv : v = ∑ k, h k ^ 2 * τ k) (hV : V = (∑ k, τ k) / 9) (V0 : 0 < V)
-    {η : ℝ} (η0 : 0 ≤ η) (η1 : 2 * η ≤ (1 - ε) ^ 2) (μ : ℝ) :
-    ((1 - ε) ^ 2 * V ≤ v ∧ v ≤ (1 + ε) ^ 2 * V) ∧
-    (∀ c, ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (v - η * (1 / 3 - ε - η / 4) * V)) ∧
-      ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ v + η * (1 + ε + η / 4) * V := by
-  have e0 : 0 ≤ ε := (abs_nonneg _).trans (hε 0)
-  have τ0 : ∀ t, 0 ≤ τ t := fun t => m2 t ▸ integral_nonneg fun _ => sq_nonneg _
-  have hh : ∀ k, (1 - ε) / 3 ≤ h k ∧ h k ≤ (1 + ε) / 3 := fun k => by have := abs_le.1 (hε k); constructor <;> linarith
-  have v1 : (1 - ε) ^ 2 * V ≤ v := by
-    rw [hv, hV, sum_div, mul_sum]
-    exact sum_le_sum fun k _ => by nlinarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (hh k).1 2) (τ0 k)]
-  have v2 : v ≤ (1 + ε) ^ 2 * V := by
-    rw [hv, hV, sum_div, mul_sum]
-    exact sum_le_sum fun k _ => by nlinarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith [(hh k).1]) (hh k).2 2) (τ0 k)]
-  obtain ⟨F, B, A1, A2⟩ := three_facts hi h2 m0 m2 hV μ
-  set g : Ω → ℝ := fun ω => step (yearVar fun t => x t ω) (μ + (∑ t, x t ω) / 3) with hg
-  -- a linear combination of the noise: its square's mean
-  have lin : ∀ a : Fin 3 → ℝ, MemLp (fun ω => ∑ k, a k * x k ω) 2 P ∧ ∫ ω, (∑ k, a k * x k ω) ^ 2 ∂P = ∑ k, a k ^ 2 * τ k := fun a => by
-    refine ⟨memLp_finsetSum _ fun k _ => (h2 k).const_mul _, ?_⟩
-    rw [integral_sum_sq (Y := fun k ω => a k * x k ω) (hi.comp (fun k y => a k * y) fun k => by fun_prop) (fun k => (h2 k).const_mul _) fun k => by rw [integral_const_mul, m0, mul_zero]]
-    exact sum_congr rfl fun k _ => by simp only [mul_pow]; rw [integral_const_mul, m2]
-  obtain ⟨le, ee⟩ := lin h
-  obtain ⟨ld, dd⟩ := lin fun k => h k - 1 / 3
-  have dV : ∑ k, (h k - 1 / 3) ^ 2 * τ k ≤ ε ^ 2 * V := by
-    rw [hV, sum_div, mul_sum]
-    refine sum_le_sum fun k _ => ?_
-    have : (h k - 1 / 3) ^ 2 ≤ (ε / 3) ^ 2 := by have := abs_le.1 (hε k); exact sq_le_sq' (by linarith) (by linarith)
-    nlinarith [mul_le_mul_of_nonneg_right this (τ0 k)]
-  -- the imbalance costs at most `εV/2`
-  have cross : |∫ ω, (∑ k, (h k - 1 / 3) * x k ω) * g ω ∂P| ≤ ε * V / 2 := by
-    have V0' := V0.le
-    have q : √(ε ^ 2 * V) * √(V / 4) = ε * V / 2 := by
-      rw [← Real.sqrt_mul (by positivity), show ε ^ 2 * V * (V / 4) = (ε * V / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
-    have k1 := integral_mul_le_sqrt ld F (dd.trans_le dV) B
-    have k2 := integral_mul_le_sqrt ld.neg F (by simpa only [Pi.neg_apply, neg_sq] using dd.trans_le dV) B
-    simp only [Pi.neg_apply, neg_mul, integral_neg] at k2
-    rw [q] at k1 k2
-    exact abs_le.2 ⟨by linarith, k1⟩
-  set A := ∫ ω, (∑ t, x t ω) / 3 * g ω ∂P with hA
-  have sp : ∫ ω, (∑ k, h k * x k ω) * g ω ∂P = A + ∫ ω, (∑ k, (h k - 1 / 3) * x k ω) * g ω ∂P := by
-    have im : MemLp (fun ω => (∑ t, x t ω) / 3) 2 P := by
-      simpa only [div_eq_inv_mul] using (memLp_finsetSum univ fun k _ => h2 k).const_mul (3 : ℝ)⁻¹
-    rw [hA, ← integral_add (integrable_mul₂ im F) (integrable_mul₂ ld F)]
-    refine integral_congr_ae (.of_forall fun ω => ?_)
-    simp only [sub_mul, sum_sub_distrib, ← mul_sum]; ring
-  have E : ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P = v - 2 * η * (∫ ω, (∑ k, h k * x k ω) * g ω ∂P) + η ^ 2 * ∫ ω, g ω ^ 2 ∂P := by
-    have e : ∀ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 = (∑ k, h k * x k ω) ^ 2 - 2 * η * ((∑ k, h k * x k ω) * g ω) + η ^ 2 * g ω ^ 2 := fun ω => by
-      have y : yearVar (fun k => μ + x k ω) = yearVar fun k => x k ω := by simp only [yearVar, Fin.sum_univ_three, Fintype.card_fin]; ring
-      have s : ∑ k, h k * (μ + x k ω) = μ + ∑ k, h k * x k ω := by simp only [mul_add, sum_add_distrib, ← sum_mul, h1, one_mul]
-      have m : (∑ k, (μ + x k ω)) / 3 = μ + (∑ k, x k ω) / 3 := by simp only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
-      rw [weightedGuard, y, s, m]; simp only [hg]; ring
-    simp_rw [e]
-    have ig : Integrable (fun ω => 2 * η * ((∑ k, h k * x k ω) * g ω)) P := (integrable_mul₂ le F).const_mul _
-    rw [integral_add (integrable_sub₂ le.integrable_sq ig) (F.integrable_sq.const_mul _), integral_sub le.integrable_sq ig, integral_const_mul, integral_const_mul, ee, ← hv]
-  have L : ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ v - 2 * η * A + η * ε * V + η ^ 2 * V / 4 := by
-    rw [E, sp]
-    nlinarith [mul_le_mul_of_nonneg_left (abs_le.1 cross).1 η0, mul_le_mul_of_nonneg_left B (sq_nonneg η)]
-  refine ⟨⟨v1, v2⟩, fun c => ?_, by nlinarith [mul_le_mul_of_nonneg_left A2 η0]⟩
-  have q : 0 < (1 - ε) ^ 2 := pow_pos (by linarith) 2
-  have v0 : 0 < v := (mul_pos q V0).trans_le v1
-  have n := weighted_number V0 (sq_nonneg μ) e0 e1 v1 η0 η1 A1 A2
-  have b : v * μ ^ 2 / (v + μ ^ 2) ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 := by
-    rw [div_le_iff₀ (by positivity)]; nlinarith [sq_nonneg ((1 - c) * v - c * μ ^ 2)]
-  linarith
 
 end Credibility.KPrice

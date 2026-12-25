@@ -807,11 +807,12 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 
 \begin{definition}[The guard without a variance]\label{def:FreeGuard}
   \lean{Credibility.KPrice.blockStep,
-        Credibility.KPrice.cyc,
-        Credibility.KPrice.freeGuard}
+        Credibility.KPrice.blockMean,
+        Credibility.KPrice.cutVar,
+        Credibility.KPrice.cutsGuard}
   \leanok
   \uses{def:YearsGuard, lem:OwnYears}
-  $T \ge 3$ years measured from the tariff; $m$ and $S$ the mean and its variance estimate from three equal blocks of consecutive years. Rate: the mean of the years less a share $\eta$ of $mS/(S + m^2)$, averaged over the $T$ ways to cut the years.
+  Years measured from the tariff, volume shares $h_t$. A list of cuts $q$ of some or all years into three blocks: $m_q$ the plain mean of the three volume-weighted block means, $S_q$ its variance estimate, $V_q$ its variance. Rate: $\sum h_tx_t - \sum_q a_q\, m_qS_q/(S_q + m_q^2)$, $a_q \ge 0$.
 \end{definition}
 
 \begin{lemma}[An inequality for three numbers]\label{lem:ThreeNumbers}
@@ -844,42 +845,81 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
         Credibility.KPrice.block_facts}
   \leanok
   \uses{def:FreeGuard}
-  Three independent means at distance $\mu$ from the tariff, any laws with a variance, $V$ the variance of their mean: the mean of noise times step is at least $(V - 2\mu^2)/6$ and at least $-V/2$; the step squared is at most $V/4$ on average.
+  Three independent means at distance $\mu$ from the tariff, any laws with a variance, $V$ the variance of their plain mean: the mean of its noise times the step is at least $(V - 2\mu^2)/6$ and at least $-V/2$; the step squared is at most $V/4$ on average. For own experience's noise in place of the mean's, and three blocks that take the share $s$ of the volume, each within $\varepsilon s/3$ of a third of it: $s$ times these bounds less $s\varepsilon V/2$.
 \end{lemma}
 \begin{proof}
   \leanok
   \uses{lem:OwnYears, lem:ThreeNumbers}
-  In Lemma~\ref{lem:ThreeNumbers} each term of the sum has mean zero: one year's noise times a function of the other two.
+  In Lemma~\ref{lem:ThreeNumbers} each term of the sum has mean zero: one block's noise times a function of the other two. Years outside the blocks are independent of the step; unequal blocks add noise with root mean square at most $s\varepsilon\sqrt V$.
 \end{proof}
 
-\begin{theorem}[From three years on]\label{thm:YearsUnknown}
-  \lean{Credibility.KPrice.three_number,
+\begin{theorem}[Any volumes, any cuts]\label{thm:CutsUnknown}
+  \lean{Credibility.KPrice.cuts_number,
+        Credibility.KPrice.cutsGuard_add,
+        Credibility.KPrice.cuts_unknown}
+  \leanok
+  \uses{def:FreeGuard}
+  Independent years with one level, any claims laws with a variance, $v$ the variance of $\sum h_tx_t$. If $2v\sum a_qs_q + 4\sum a_qs_qV_q \le 3v$, the mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $v - \sum a_qs_q(\frac13 - \varepsilon_q)V_q + \frac14\sum a_q\sum a_qV_q$. In any case it is at most $v + \sum a_qs_q(1 + \varepsilon_q)V_q + \frac14\sum a_q\sum a_qV_q$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FreeStep}
+  Add the cuts' bounds. The two bounds on the mean of noise times step, one weighted with $v$ and one with $\mu^2$, give one constant for all levels.
+\end{proof}
+
+\begin{theorem}[A guarantee from the volumes alone]\label{thm:CutsPrice}
+  \lean{Credibility.KPrice.cuts_price}
+  \leanok
+  \uses{def:FreeGuard}
+  $H$ the volume share of a year's block. If for every year, summed over the cuts that contain it, $2\sum_{\text{all}} as + 4\sum as/(9H^2) \le 3$ and $\sum\bigl(as(\frac13 - \varepsilon) - \frac a4\sum_{\text{all}} a\bigr)/(9H^2) \ge p$, the constant in Theorem~\ref{thm:CutsUnknown} is at most $(1 - p)v$, whatever the years' variances.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:CutsUnknown}
+  Both sides are linear in the years' variances.
+\end{proof}
+
+\begin{corollary}[The plain mean of the years]\label{thm:YearsUnknown}
+  \lean{Credibility.KPrice.cyc,
+        Credibility.KPrice.freeGuard,
         Credibility.KPrice.card_inj,
+        Credibility.KPrice.card_cyc,
         Credibility.KPrice.cyc_disjoint,
         Credibility.KPrice.sum_cyc,
         Credibility.KPrice.yearsConst_le,
         Credibility.KPrice.years_unknown}
   \leanok
   \uses{def:FreeGuard}
-  $T \ge 3$ independent years, any claims laws with a variance, any level, $v$ the variance of the mean of the years, $0 \le \eta \le \frac12$, $d = \eta^2T/(12\lfloor T/3\rfloor)$: the mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $(1 - \eta/3 + d)v$, and at most $(1 + \eta + d)v$. At $\eta = \frac12$ the first constant is $\frac{43}{48}$ when $3 \mid T$ and at most $\frac{15}{16}$.
-\end{theorem}
+  $T \ge 3$ years of equal volume, the $T$ ways to cut $3\lfloor T/3\rfloor$ consecutive years into three equal blocks, weights $\eta/T$, $0 \le \eta \le \frac12$, $d = \eta^2T/(12\lfloor T/3\rfloor)$: the constants are $(1 - \eta/3 + d)v$ and $(1 + \eta + d)v$. At $\eta = \frac12$ the first is $\frac{43}{48}v$ when $3 \mid T$ and at most $\frac{15}{16}v$.
+\end{corollary}
 \begin{proof}
   \leanok
-  \uses{lem:FreeStep}
-  Every year is in equally many blocks, so the blocks' bounds add to one for the mean of all years.
+  \uses{thm:CutsUnknown}
+  Every year is in equally many blocks.
+\end{proof}
+
+\begin{corollary}[One cut]\label{thm:WeightedUnknown}
+  \lean{Credibility.KPrice.weighted_unknown}
+  \leanok
+  \uses{def:FreeGuard}
+  All years in three blocks with volume shares within $\varepsilon/3$ of a third, $0 \le \eta \le (1 - \varepsilon)^2/2$: the constant is $v - \eta(\frac13 - \varepsilon - \frac\eta4)V$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:CutsUnknown}
+  $(1 - \varepsilon)^2V \le v$ gives the condition.
 \end{proof}
 
 \begin{theorem}[A fitted tariff]\label{thm:YearsFitted}
-  \lean{Credibility.KPrice.measurable_freeGuard,
-        Credibility.KPrice.years_unknown_fitted}
+  \lean{Credibility.KPrice.measurable_cutsGuard,
+        Credibility.KPrice.fitted_tariff}
   \leanok
   \uses{def:FreeGuard}
-  The same against any fixed credibility towards a random tariff that is independent of the cohort's own years, for instance the average of the other cohorts.
+  Any rule with mean error at most $K + c^2\mu^2$ at every distance $\mu$ from a given tariff has, with a random tariff independent of the cohort's own years, mean error at most $K + c^2$ times the tariff's own mean squared error.
 \end{theorem}
 \begin{proof}
   \leanok
-  \uses{thm:YearsUnknown}
-  Theorem~\ref{thm:YearsUnknown} for each value of the tariff, then the mean over the tariff.
+  The bound for each value of the tariff, then the mean over the tariff.
 \end{proof}
 
 \begin{remark}[Finding 183]\label{rem:YearsUnknown}
@@ -888,29 +928,15 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 % novelty: N58 2026-12-24
 \end{remark}
 
-\begin{definition}[The guard for the volume-weighted mean]\label{def:WeightedGuard}
-  \lean{Credibility.KPrice.weightedGuard}
-  \leanok
-  \uses{def:FreeGuard}
-  Three blocks of years with volume shares $h_k$ and volume-weighted means $x_k$, measured from the tariff; $m$ the plain mean of the three, $S$ its variance estimate. Rate: $\sum h_kx_k - \eta\, mS/(S + m^2)$.
-\end{definition}
-
-\begin{theorem}[The volume-weighted mean]\label{thm:WeightedUnknown}
-  \lean{Credibility.KPrice.weighted_number,
-        Credibility.KPrice.weighted_unknown}
-  \leanok
-  \uses{def:WeightedGuard}
-  Independent blocks, any claims laws with a variance, $|3h_k - 1| \le \varepsilon < 1$, $v$ the variance of $\sum h_kx_k$, $V$ that of $m$, $0 \le \eta \le (1 - \varepsilon)^2/2$. The mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $v - \eta(\frac13 - \varepsilon - \frac\eta4)V$, and at most $v + \eta(1 + \varepsilon + \frac\eta4)V$; and $(1 - \varepsilon)^2V \le v \le (1 + \varepsilon)^2V$.
-\end{theorem}
-\begin{proof}
-  \leanok
-  \uses{lem:FreeStep}
-  Lemma~\ref{lem:FreeStep} for the three block means; the noise of $\sum (h_k - \frac13)x_k$ has root mean square at most $\varepsilon\sqrt V$, the step at most $\sqrt V/2$.
-\end{proof}
-
 \begin{remark}[Finding 188]\label{rem:YearsShare}
   \uses{thm:YearsUnknown, thm:YearsFitted}
   The guaranteed price is 10\,\% below own experience's at $\eta = \frac12$ and three years, for a loss of up to 56\,\% far from the tariff; 4\,\% against 13\,\% at $\eta = \frac18$.
+% novelty: N62 2026-12-25
+\end{remark}
+
+\begin{remark}[Finding 190]\label{rem:CutsUnknown}
+  \uses{thm:CutsPrice, thm:YearsFitted}
+  One theorem for Findings 183, 188 and 189. The guaranteed price is, in the median, about 3\,\% below own experience's at three to five years and 8\,\% at seven, computed from the volumes of real cohorts before any claim is seen; it can be nil.
 % novelty: N62 2026-12-25
 \end{remark}
 

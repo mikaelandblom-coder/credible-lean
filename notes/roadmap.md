@@ -299,7 +299,8 @@ from year to year, 2 to 10 years, skewed claims, own noise variances, a year eff
    a whole portfolio with a fitted average.
    **Answer** (Finding 188, 2026-12-25). Constant: yes, `15/16` for any number of years from three on and `43/48` when it is divisible by three, against 0.982; the largest found for this rule is 0.855, so little is left without another rule. The price: up to 56–60 % more error than own experience for a cohort far below its tariff. Fitted average: yes, if it is the average of the *other* cohorts.
    Volume-weighted mean: yes, if the years split into three blocks of nearly equal volume (Finding 189): 10 % at equal blocks, 7 / 4 / 1 % when a share is 5 / 10 / 20 % from a third; six or nine years usually do, four and five seldom.
-   *Left.* The volume-weighted mean at four and five years. A better constant for this rule (certificates that also use the squared step). An average that contains the cohort itself.
+   **One theorem for all of it** (Finding 190): any volumes, any list of cuts, three years or more; the guarantee is a number computed from the volumes before any claim is seen: with real cohorts' volumes about 3 % at three to five years, 8 % at seven (medians; it can be nil when the volumes split badly). 188 and 189 are special cases.
+   *Left.* A better constant for this rule (certificates that also use the squared step). An average that contains the cohort itself.
    *Tried and stopped.* The volume-weighted mean by a bound on the slope of `y³/(S + y²)` in one year: the slope is above one for every weight, so noise terms do not cancel. Shares above 1/2: the middle range needs several certificates at once. Computed for the weighted rule at half the step, three years: largest price 0.79 to 0.90 at volumes 1:1:2 to 1:5:5 if a year's variance is one over its volume, up to 0.95 for free variances (search, no proof).
 
 
