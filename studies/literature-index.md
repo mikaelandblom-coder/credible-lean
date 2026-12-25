@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-670 papers: 161 full text, 385 abstract only, 92 not read, 32 not stated; 147 in references.tex.
+674 papers: 161 full text, 386 abstract only, 95 not read, 32 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Boulesteix, Binder & Abrahamowicz | 2018 | On the necessity and design of studies comparing statistical methods | §10cl | abstract only | no |
 | Bradley, Cressie & Shi | 2011 | Selection of rank and basis functions in the spatial random effects model | §10br | abstract only | yes |
 | Brand, Goldsmith-Pinkham & Lal | 2026 | Formalizing fundamentals of econometrics in Lean | §10ce | full text | no |
+| Brandwein & Strawderman | 1989 | James-Stein estimation | §10ds | not read | no |
 | Brandwein & Strawderman | 1990 | Stein estimation: the spherically symmetric case | §10dj | abstract only | no |
 | Braun | 2004 | The prediction error of the chain ladder method applied to correlated run-off triangles | §10ba, §10bb, §10bd, §10bi, §10bj, §10bm, §10bn | full text | yes |
 | Bravo & MacGibbon | 1988 | Improved shrinkage estimators for the mean vector of a scale mixture of normals with unknown variance | §10dj | abstract only | no |
@@ -106,6 +107,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Carriquiry | 1992 | Classical and Bayesian prediction as applied to an unbalanced mixed linear model | §10bg | abstract only | no |
 | Casella | 1980 |  | §10dh | abstract only | no |
 | Casella & Strawderman | 1981 | Estimating a bounded normal mean | §10co | abstract only | no |
+| Casella & Hwang | 1982 | Limit Expressions for the Risk of James-Stein Estimators | §10ds | not read | no |
 | Catoni | 2012 | Challenging the empirical mean and empirical variance: a deviation study | §10dj | abstract only | no |
 | Cawley & Talbot | 2010 | On over-fitting in model selection and subsequent selection bias in performance evaluation | §10cl | abstract only | no |
 | Cerqueira, Torgo & Mozetič | 2020 | Evaluating time series forecasting models: an empirical study on performance estimation methods | §10cl | abstract only | no |
@@ -143,7 +145,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dannenburg | 1994 | Some results on the estimation of the credibility factor in the classical Bühlmann model | §10ct, §10cz | full text | no |
 | Dannenburg | 1995 | Crossed classification credibility models | §8, §10t | abstract only | no |
 | Dannenburg, Kaas & Goovaerts | 1996 | Practical actuarial credibility models | §5, §8, §10ab | abstract only | yes |
-| Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg | abstract only | yes |
+| Das, Jiang & Rao | 2004 | Mean squared error of empirical predictor | §2, §4, §7b, §10bg, §10ds | abstract only | yes |
 | Dass, Maiti, Ren & Sinha | 2012 | Confidence interval estimation of small area parameters shrinking both means and variances | §10an, §10do | full text | no |
 | Datta, Day & Maiti | 1998 | Multivariate Bayesian small area estimation: an application to survey and satellite data | §10bi | full text | no |
 | Datta, Lahiri, Maiti & Lu | 1999 | Empirical best linear unbiased and empirical Bayes prediction in multivariate small area estimation | §10d, §10h, §10bi | full text | yes |
@@ -172,7 +174,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dobriban & Wager | 2018 | High-dimensional asymptotics of prediction: ridge regression and classification | §10cq | abstract only | no |
 | Doncaster & Spake | 2017 | Correction for bias in meta-analysis of little-replicated studies | §10bi, §10bt2 | full text | no |
 | Doncaster & Spake | 2018 | Correction for bias in meta-analysis of little-replicated studies | §10j, §10bz | full text | yes |
-| Donoho & Johnstone | 1994 | Ideal spatial adaptation by wavelet shrinkage | §10x | not read | no |
+| Donoho & Johnstone | 1994 | Ideal spatial adaptation by wavelet shrinkage | §10x, §10ds | abstract only | no |
 | Dornheim & Brazauskas | 2011 | Robust–efficient credibility models with heavy-tailed claims: a mixed linear models perspective | §10ag | abstract only | no |
 | Driscoll & Kraay | 1998 | Consistent covariance matrix estimation with spatially dependent panel data | §9 | not read | no |
 | Droge | 1998 | Minimax regret analysis of orthogonal series regression estimation: selection versus shrinkage | §10dg | abstract only | no |
@@ -183,7 +185,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2013 | Claim dependence with common effects in credibility models with error uniform dependence | §10q, §10ac, §10ao | full text | yes |
 | Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di | full text | yes |
 | Efron & Morris | 1972 | Limiting the risk of Bayes and empirical Bayes estimators, Part II: the empirical Bayes case | §10de | abstract only | yes |
-| Efron and Morris | 1973 | Stein's estimation rule and its competitors | §10cz, §10da, §10dh | abstract only | yes |
+| Efron and Morris | 1973 | Stein's estimation rule and its competitors | §10cz, §10da, §10dh, §10ds | abstract only | yes |
 | Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp | abstract only | no |
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
@@ -531,6 +533,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Robbin | 1986 | A Bayesian Credibility Formula for IBNR Counts | §10ax | not read | no |
 | Robbin | 2013 | The Theory of Split Credibility | §10af, Bibliography | abstract only | yes |
 | Robbins | 1956 | An empirical Bayes approach to statistics | §10ar | abstract only | no |
+| Robert | 1988 | An Explicit Formula for the Risk of the Positive-Part James-Stein Estimator | §10ds | not read | no |
 | Robert & Saleh | 1991 | Point Estimation and Confidence Set Estimation in a Parallelism Model: an Empirical Bayes Approach | §10cm | abstract only | no |
 | Romano & Wolf | 2000 | Finite sample nonparametric inference and large sample efficiency | §10dj | abstract only | no |
 | Romary & Desassis | 2018 | Combining covariance tapering and lasso driven low rank decomposition for the kriging of large spatial datasets | §10br | abstract only | no |
@@ -651,6 +654,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs, §10dp | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
+| Withers & Nadarajah | 2011 | Expansions for the risk of Stein type estimates for non-normal data | §10ds | not read | no |
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
 | Wu | 2018 | A hierarchical credibility approach to modelling mortality rates for multiple populations | §10ao | abstract only | no |
 | Wüthrich | 2003 | Claims reserving using Tweedie's compound Poisson model | §10bm | full text | no |

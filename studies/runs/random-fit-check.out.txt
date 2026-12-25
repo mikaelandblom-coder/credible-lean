@@ -1,0 +1,29 @@
+check: weights add to 1 within 6.772360450213455e-14
+A  largest ratio over tau^2 (34 values), by correlation
+     J       0   0.05    0.1    0.2    0.3    0.5    0.7    0.9   0.99
+     2   1.333  1.288  1.247  1.178  1.124  1.102  1.118  1.151  1.179
+     3   1.439  1.353  1.283  1.180  1.131  1.147  1.186  1.260  1.314
+     4   1.500  1.377  1.286  1.164  1.143  1.170  1.227  1.326  1.402
+     5   1.541  1.386  1.279  1.146  1.147  1.182  1.251  1.377  1.464
+    10   1.650  1.361  1.217  1.131  1.146  1.211  1.326  1.507  1.619
+    30   1.775  1.220  1.091  1.106  1.138  1.233  1.395  1.636  1.774
+   100   1.866  1.076  1.060  1.091  1.134  1.276  1.413  1.709  1.868
+   300   1.919  1.035  1.048  1.092  1.147  1.297  1.409  1.736  1.915
+   violations of max(own, 2 best) or 3 + r: 0 of 2448
+   negative correlation (outside the theorem), two cohorts: r = -0.5: 2.4, r = -0.9: 11.0, r = -0.99: 108.0
+B  [1.303, 1.229, 1.147, 1.095] at tau^2 = (0.05, 0.25, 1, 9)
+C  random worlds with c <= v1: 12165, violations 0; lower bound at correlation 0: 20000 worlds, violations 0
+D  c > v1: largest error / max(v1, 2 best) found 1.419 (v2/v1 4.05, correlation 0.9991, tau^2/v1 2.2e-05)
+E  volume ratio: error over best at tau^2/v1 = 0, 0.01, 0.1, 1
+      10: 4.33, 3.78, 2.13, 1.28
+     100: 34.33, 12.11, 2.62, 1.31
+    1000: 334.26, 16.87, 2.69, 1.31
+F  v = (1, 0.03), tau^2 = 0.27, large value with probability 0.002 and 0.02: error 1.456, best 0.363, max(own, 2 best) 1.000, cap 3.942
+   one claim law in both cohorts (skewness of the mean falls as 1/sqrt(volume)): largest error / max(own, 2 best) over a grid
+   skewness of cohort 1's mean  0.5: 0.76 (v2/v1 0.001, tau^2/v1 0.825)
+   skewness of cohort 1's mean    1: 0.79 (v2/v1 0.001, tau^2/v1 0.681)
+   skewness of cohort 1's mean    2: 0.94 (v2/v1 0.003, tau^2/v1 0.464)
+   skewness of cohort 1's mean    3: 1.12 (v2/v1 0.006, tau^2/v1 0.383)
+   skewness of cohort 1's mean    5: 1.29 (v2/v1 0.147, tau^2/v1 0.316)
+   skewness of cohort 1's mean   10: 1.42 (v2/v1 0.068, tau^2/v1 0.261)
+   skewness of cohort 1's mean   20: 1.47 (v2/v1 0.046, tau^2/v1 0.261)

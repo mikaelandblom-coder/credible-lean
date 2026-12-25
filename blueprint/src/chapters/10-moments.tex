@@ -3356,7 +3356,7 @@ example ignoring the correlation between cohorts. How much can that cost?
   covariance (Theorem~\ref{thm:bs_tauHat_corr}). So the fit misses twice: no correlation in $K$, and a lower $\tau^2$. For two
   cohorts (one covariance) the two misses combine into $K - c\,\mathbf 1\mathbf 1^T$ and the
   cost stays within $1/(1-\rho^2)$ (Theorem~\ref{thm:TwoCohorts_pseudoTrue}). This is the cost with $\hat\tau^2$ at its expected
-  value; with the random $\hat\tau^2$ it can be larger or smaller. For three or
+  value; with the random $\hat\tau^2$ it can be larger or smaller (bounds for that: Remark~\ref{rem:FittedBest}). For three or
   more they do not: with equal correlations $r = 0.5$ the worst case over $\tau^2$, $v$ is
   $1.635$ against $1.5625$ for the true $\tau^2$ (Corollary~\ref{cor:Core_ignoreCorr_equicorr});
   $1.097$ against $1.080$ at $r = 0.2$ (numerical, high precision; attained as
@@ -3470,7 +3470,7 @@ example ignoring the correlation between cohorts. How much can that cost?
 \begin{remark}[Finding 194: any number of correlated cohorts]\label{rem:expectedFit}
   \uses{thm:Core_expectedFit, thm:expectedFit, cor:Core_expectedFit_equicorr}
   The bound is for a constant working variance. With the random $\hat\tau^2$ the cost can be larger or smaller, and is
-  not bounded here. The bound is not sharp: for two cohorts $1/(1-r^2)$ holds (Theorem~\ref{thm:TwoCohorts_pseudoTrue}),
+  not bounded here (two cohorts or equal volumes: Remark~\ref{rem:FittedBest}). The bound is not sharp: for two cohorts $1/(1-r^2)$ holds (Theorem~\ref{thm:TwoCohorts_pseudoTrue}),
   and for $J = 3$, $r = 0.5$ the largest ratio found is $1.635$ against $4$ (numerical). It must grow with $J$: with
   target volume $1$, $m = J - 1$ others of volume $1/m$, $s^2 = 1$ and $\tau^2 = \bar c$ the ratio is at least
   $1/2 + r(m-1)/3$ (by hand). It needs $\bar c \ge 0$: volumes $(1, 10^4, 1, 1)$, correlations $\pm 0.9$ with signs

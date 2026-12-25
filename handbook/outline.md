@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-25) Finding 195: **correct** the caveat of `res:pseudoTrue` ("no bound for it is proved"): there is one for two cohorts and for equal volumes. A result for an actuary: under 4 times own experience for any claims law, at most `4/ρ` times the best (equal volumes); better constants for normal-like claims only; none for a small cohort beside a large one. Appendix line.
 - [ ] (2026-12-25) Finding 193: appendix line, with 192: for half pooling or the own variance alone a condition exists only for extreme claims, and equal moments can give opposite answers.
 - [ ] (2026-12-25) Finding 192: appendix line only (local result: the sign of a small trust in the own noise variance, in the skewness of level and claims); the watch-out on rare large claims goes with 191.
 - [ ] (2026-12-25) Finding 191: appendix line; perhaps a result: full pooling within a factor `H` costs at most `(H − 1)²/(4H)` (a table an actuary can use), with the warning on rare large claims (limit them first).

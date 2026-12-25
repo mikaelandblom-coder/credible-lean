@@ -31,7 +31,7 @@ or two are listed at the end.
   `K`, eqs. 21, 22, 26), `Weights` [B] (§2.5, eqs. 23–25), `Core` [B] (§2.5 at the `K`
   level, eq. 26; balance §2.9), `BlupUpdate` [B] (a known part of the target; one more datum as a credibility update; Finding 113), `BalanceShift` [B] (the common balance shift loses at most the
   blend's price against the BLUP), `BalanceCost` [B] (the cost of balancing by one common shift), `BuhlmannStraub` [B] (§2.6, eqs. 28–30),
-  `ClientMarket` [B] (a client blended with a market that contains it; the leave-one-out market; Finding 118), `TwoCohorts` [B] (§2.7, eq. 32), `Core/ExpectedFit` [B] and `Fitting/ExpectedFit` [D] (Bühlmann–Straub at the expected `τ̂²`, any number of correlated cohorts; Finding 194), `CoreHenderson` [D] (Core level: unbiased quadratic estimators
+  `ClientMarket` [B] (a client blended with a market that contains it; the leave-one-out market; Finding 118), `TwoCohorts` [B] (§2.7, eq. 32), `Core/ExpectedFit` [B] and `Fitting/ExpectedFit` [D] (Bühlmann–Straub at the expected `τ̂²`, any number of correlated cohorts; Finding 194), `Price/FittedAgainstBest`, `FittedTwo`, `FittedEqual`, `FittedAnyLaw` and `Distribution/FittedBestNormal`, `FittedNoBound` [E] (Bühlmann–Straub with its own random `τ̂²` against the best rule; Finding 195), `CoreHenderson` [D] (Core level: unbiased quadratic estimators
   and Henderson III / MINQUE for any `Cov y = Σₗ θₗVₗ`, mean `Xβ`; U1), `Expectation` [D] (§2.8, expectation of quadratic
   estimators), `Estimation` [D] (§2.8, eqs. 37–41), `Balance` [B] (§2.9).
 - One common covariance against unequal volumes: `CommonCov` [B] (Finding 56).

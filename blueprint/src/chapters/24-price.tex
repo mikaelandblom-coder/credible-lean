@@ -1215,3 +1215,192 @@ the chapters on moments and cumulants.
   With $\nu = J - 1$: at most $(2J + 1)\sigma^2$ against $J\sigma^2$. This settles what Finding 158 left open for the portfolio's error given the levels: $\hat\tau^2$ cut at zero and the average refitted at once, for normal noise and a known $\sigma^2$.
 % novelty: N44 2026-12-24
 \end{remark}
+
+\subsection*{The random level variance against the best rule, correlated cohorts}
+
+Here the fitted rate is judged against the \emph{best rule}: any fixed weights with sum one, chosen with the true moments. The own means are $y_j = L_j + e_j$.
+
+\begin{definition}[Fitted rate, levels and noise by their moments]\label{def:FittedBest}
+  \lean{Credibility.FittedBest.fitted,
+        Credibility.FittedBest.avg,
+        Credibility.FittedBest.dev,
+        Credibility.FittedBest.World,
+        Credibility.FittedBest.World.lin,
+        Credibility.FittedBest.equiNoise,
+        Credibility.FittedBest.devW,
+        Credibility.FittedBest.Regression}
+  \leanok
+  \uses{def:SmallCohort}
+  Bühlmann--Straub's rate with $\hat\tau^2$ of eq.\ (13) computed from the same claims and cut at zero, noise estimate $s$. Levels $L_j$ with one mean, variance $\tau^2$, uncorrelated; noise $e_j$ with any covariance table $N$, uncorrelated with the levels. \emph{Regression assumption} (equal volumes): given the differences $y_j - \bar y$ and $s$, the best rule's error in those differences has mean zero.
+\end{definition}
+
+\begin{lemma}[The fitted rate in closed form]\label{lem:FittedBest_closed}
+  \lean{Credibility.FittedBest.startTau_diagonal,
+        Credibility.FittedBest.fitted_two,
+        Credibility.FittedBest.fitted_equal,
+        Credibility.FittedBest.sum_dev}
+  \leanok
+  \uses{def:FittedBest}
+  With $\hat v_j = s/w_j$. Two cohorts, $D = y_1 - y_2$: the rate is $y_1 - \hat v_1D/\max(D^2, \hat v_1 + \hat v_2)$. Equal volumes, $q = \sum(y_j - \bar y)^2$: it is $y_j - \frac{(J-1)\hat v}{\max(q, (J-1)\hat v)}(y_j - \bar y)$, the positive-part James--Stein factor.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Insert $\hat\tau^2$ in $1 - \hat z_j = s/(w_j\hat\tau^2 + s)$ and distinguish $\hat\tau^2 = 0$ and $\hat\tau^2 > 0$.
+\end{proof}
+
+\begin{lemma}[What a random factor adds]\label{lem:FittedBest_loss}
+  \lean{Credibility.FittedBest.pull_le,
+        Credibility.FittedBest.phi_mem,
+        Credibility.FittedBest.integral_shrink_loss_le,
+        Credibility.FittedBest.integral_comp_mul_eq_zero,
+        Credibility.FittedBest.two_arith,
+        Credibility.FittedBest.factor_dist,
+        Credibility.FittedBest.moved_le}
+  \leanok
+  Let $\varphi = \theta A/\max(S, \theta V)$ with $\theta \ge 0$, $\mathbb E\theta \le 1$, and $\mathbb E\varphi C = \beta\,\mathbb E\varphi S$. Then $\mathbb E(O - 2\varphi C + \varphi^2S) \le \mathbb EO + (A^2/V - 2A\beta)_+$. Without any assumption $\varphi^2 S \le \theta A^2/V$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  In every data set $\varphi^2S - 2\beta\varphi S \le \theta(A^2/V - 2A\beta)_+$.
+\end{proof}
+
+\begin{lemma}[Second moments of linear forms and the best rules]\label{lem:FittedBest_best}
+  \lean{Credibility.FittedBest.World.memLp_lin,
+        Credibility.FittedBest.World.measurable_lin,
+        Credibility.FittedBest.World.integral_lin_lin,
+        Credibility.FittedBest.World.rule_eq,
+        Credibility.FittedBest.World.integral_rule,
+        Credibility.FittedBest.sum_equiNoise,
+        Credibility.FittedBest.sum_devW,
+        Credibility.FittedBest.sum_devW_mul,
+        Credibility.FittedBest.sum_devW_mul_devW,
+        Credibility.FittedBest.two_rule_ge,
+        Credibility.FittedBest.equal_rule_ge,
+        Credibility.FittedBest.equal_rules_ge}
+  \leanok
+  \uses{def:FittedBest}
+  Two cohorts with noise variances $v_1, v_2$ and covariance $c$: no weights have error below $v_1 - (v_1 - c)^2/(v_1 + v_2 - 2c + 2\tau^2)$. Equal noise variances $v$ and one correlation $\rho$: all cohorts together at least $Jv - (J-1)\,\frac{(v(1-\rho))^2}{\tau^2 + v(1-\rho)}$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Complete the square.
+\end{proof}
+
+\begin{theorem}[Two correlated cohorts, random $\hat\tau^2$]\label{thm:FittedBest_two}
+  \lean{Credibility.FittedBest.two_fitted_le}
+  \leanok
+  \uses{def:FittedBest}
+  Any volumes, $\tau^2 > 0$, $0 \le c \le v_1$, $s \ge 0$ with $\mathbb Es \le \sigma^2$. If the best rule's error has mean zero given $D$ and $s$, the fitted rate's error for cohort $1$ is at most $\max(v_1, 2\,\mathrm{best})$: own experience's error or twice the best rule's.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_closed, lem:FittedBest_loss, lem:FittedBest_best}
+  Lemma~\ref{lem:FittedBest_loss} with $A = v_1$, $V = v_1 + v_2$, $\beta = (v_1 - c)/(v_1 + v_2 - 2c + 2\tau^2)$.
+\end{proof}
+
+\begin{theorem}[Equal volumes, any number of cohorts, random $\hat\tau^2$]\label{thm:FittedBest_equal}
+  \lean{Credibility.FittedBest.equal_loss,
+        Credibility.FittedBest.equal_fitted_le,
+        Credibility.FittedBest.equal_fitted_le_inv,
+        Credibility.FittedBest.equal_fitted_le_kurtosis}
+  \leanok
+  \uses{def:FittedBest}
+  One noise variance $v$, one correlation $0 \le \rho \le 1$, $\tau^2 > 0$, the regression assumption; errors of all cohorts added. (i) At most $\max(Jv, 2\,\mathrm{best})$, so at most $\max(2, 1/\rho)$ times the best rules' for $\rho > 0$. (ii) If $\sigma^2$ is known and $\mathbb Eq^2 \le ((J-1)^2 + \kappa(J-1))(\tau^2 + (1-\rho)v)^2$: at most $1 + \kappa + \rho$ times the best rules'.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_closed, lem:FittedBest_loss, lem:FittedBest_best}
+  (i) Lemma~\ref{lem:FittedBest_loss} with $A = V = (J-1)v$. (ii) Compare the random factor with the best one, separately for the part that comes from the randomness of $q$ and the part that comes from $\rho$.
+\end{proof}
+
+\begin{lemma}[Under normal noise: linear forms]\label{lem:FittedBest_normal}
+  \lean{Credibility.FittedBest.Normal,
+        Credibility.FittedBest.indepFun_prod_right,
+        Credibility.FittedBest.integral_lin,
+        Credibility.FittedBest.cov_lin,
+        Credibility.FittedBest.gauss_lin,
+        Credibility.FittedBest.indep_lin,
+        Credibility.FittedBest.condExp_lin,
+        Credibility.FittedBest.dev_eq_lin,
+        Credibility.FittedBest.integral_gaussianReal_four,
+        Credibility.FittedBest.map_lin,
+        Credibility.FittedBest.memLp_lin_four,
+        Credibility.FittedBest.integral_lin_four,
+        Credibility.FittedBest.integrable_four,
+        Credibility.FittedBest.integral_sq_mul_sq}
+  \leanok
+  \uses{def:FittedBest}
+  Levels and noise jointly normal, $s$ independent of them: a linear form uncorrelated with others is independent of them and $s$ together, and $\mathbb Ea^2b^2 = \mathbb Ea^2\,\mathbb Eb^2 + 2(\mathbb Eab)^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_best}
+  Joint normality; the fourth moment by polarization.
+\end{proof}
+
+\begin{theorem}[Under normal noise: at most $3 + \rho$ times the best]\label{thm:FittedBest_normal}
+  \lean{Credibility.FittedBest.two_regression,
+        Credibility.FittedBest.equal_regression,
+        Credibility.FittedBest.equal_normal_le}
+  \leanok
+  \uses{def:FittedBest, lem:FittedBest_normal}
+  For normal claims the assumptions of Theorems~\ref{thm:FittedBest_two} and \ref{thm:FittedBest_equal} hold, with $\kappa = 2$. So with equal volumes, $0 \le \rho \le 1$ and known $\sigma^2$ the fitted rates' total error is at most $3 + \rho$ times the best rules', for every $J$ and $\tau^2 > 0$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:FittedBest_equal, lem:FittedBest_normal, lem:FittedBest_best}
+  The best rule's error is uncorrelated with the differences, so independent of them.
+\end{proof}
+
+\begin{theorem}[Any claims law with a variance]\label{thm:FittedBest_anyLaw}
+  \lean{Credibility.FittedBest.two_fitted_le_anyLaw,
+        Credibility.FittedBest.equal_fitted_le_anyLaw,
+        Credibility.FittedBest.equal_fitted_le_anyLaw_inv}
+  \leanok
+  \uses{def:FittedBest}
+  First and second moments only, $s \ge 0$ with $\mathbb Es \le \sigma^2$ and otherwise dependent on the claims in any way. Two cohorts, any volumes and noise covariance: at most $2(1 + w_2/(w_1 + w_2)) < 4$ times own experience's error. Equal volumes, any noise covariances: the total is at most $2(2J - 1)v < 4Jv$. With one correlation $\rho > 0$ and $\tau^2 > 0$: at most $4/\rho$ times the best rules' total.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_closed, lem:FittedBest_loss, lem:FittedBest_best}
+  $(a - b)^2 \le 2a^2 + 2b^2$ and the last statement of Lemma~\ref{lem:FittedBest_loss}; the best rules' total is at least $\rho Jv$.
+\end{proof}
+
+\begin{theorem}[No constant for unequal volumes]\label{thm:FittedBest_noBound}
+  \lean{Credibility.FittedBest.tail2,
+        Credibility.FittedBest.tail2_pos,
+        Credibility.FittedBest.two_normal_ge,
+        Credibility.FittedBest.stdWorld,
+        Credibility.FittedBest.stdWorld_spec,
+        Credibility.FittedBest.no_bound_unequal}
+  \leanok
+  \uses{def:FittedBest}
+  Two independent cohorts, normal claims, $\sigma^2$ known: some fixed weights beat the fitted rate for cohort $1$ by the factor $1 + \frac{p}{2}\,\frac{v_1}{v_2 + 2\tau^2}$ at least, $p = \Pr(Z^2 \ge 2) > 0$, $Z$ standard normal. So for all $\tau^2, \sigma^2, w_2 > 0$ and every $B$ there is a volume $w_1$ for which the factor exceeds $B$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_closed, thm:FittedBest_normal, lem:FittedBest_normal, lem:FittedBest_best}
+  When $D^2$ is at least twice its variance, the random factor is at most half the best one.
+\end{proof}
+
+\begin{theorem}[Not cut at zero: infinite error]\label{thm:FittedBest_uncut}
+  \lean{Credibility.FittedBest.rawTau,
+        Credibility.FittedBest.rate_uncut,
+        Credibility.FittedBest.not_integrable_inv_sq,
+        Credibility.FittedBest.not_integrable_sub_inv,
+        Credibility.FittedBest.uncut_not_integrable}
+  \leanok
+  \uses{def:FittedBest}
+  Two cohorts, normal claims, $\sigma^2$ known, any noise covariance: with $\hat\tau^2$ as eq.\ (13) prints it, without the cut, the fitted rate's squared error is not integrable.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FittedBest_normal}
+  The rate moves cohort $1$ by $\hat v_1/D$, and $1/D^2$ has no mean when $D$ is normal.
+\end{proof}
+
+\begin{remark}[Finding 195]\label{rem:FittedBest}
+  \uses{thm:FittedBest_two, thm:FittedBest_equal, thm:FittedBest_normal, thm:FittedBest_anyLaw, thm:FittedBest_noBound, thm:FittedBest_uncut}
+  This is the fit itself, not $\hat\tau^2$ at its expected value (Theorems~\ref{thm:TwoCohorts_pseudoTrue}, \ref{thm:Core_expectedFit}). The regression assumption is not mild: independent cohorts with right-skewed noise and equally distributed levels never meet that of Theorem~\ref{thm:FittedBest_two} (by hand), and its bound can then fail: $v = (1, 0.03)$, $\tau^2 = 0.27$, two-point claims with a rare large value give the error $1.456$ against $\max(v_1, 2\,\mathrm{best}) = 1$ (enumeration). For such claims only Theorem~\ref{thm:FittedBest_anyLaw} speaks. The constants are not sharp: with normal claims and equal volumes the largest ratio found for $0 \le \rho \le 1$ is $1.92$ ($J \le 300$, numerical). Not covered: unequal volumes with three or more cohorts, and $c > v_1$, where $\max(v_1, 2\,\mathrm{best})$ was exceeded by a factor up to $1.42$ (numerical). For $\rho \to -1$ two cohorts show no bound (numerical).
+% novelty: N67 2026-12-25
+\end{remark}

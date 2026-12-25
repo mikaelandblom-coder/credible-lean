@@ -104,3 +104,7 @@ Entry:
   - *Ran `brief.py`:* yes, `49 50`, then `20`, both before the first Lean write; the `lean` skill's line was the nudge.
   - *Still read after it:* parts of `Core.lean` (the Misspec section, for lemma names and proof style), `Estimation.lean` from line 210, the start of `Hierarchical.lean` and `Model.lean` (definitions of `errCov`, `σ2`, `K`: used in statements, in files the Findings do not name). No file whole.
   - *Wrong, cut or missing:* nothing wrong seen; the definitions above were missing, the known limit.
+- **2026-12-25, session_01XPXm15wiTVTDyfqqLpCr59, Finding 195** (the random `τ̂²`, left open by 49, 50, 194).
+  - *Ran `brief.py`:* no. The session's clone was 23 commits behind `main` when the Lean work was done and did not have the script or its line in the skill; seen only at the first pull. So this chat says nothing about whether the script gets used.
+  - *Still read:* the usual reading by hand, before the pull.
+  - *Wrong, cut or missing:* not tried.
