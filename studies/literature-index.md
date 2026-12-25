@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-668 papers: 161 full text, 383 abstract only, 92 not read, 32 not stated; 147 in references.tex.
+669 papers: 161 full text, 384 abstract only, 92 not read, 32 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -296,6 +296,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Hirose | 2016 | Second-order unbiased naive estimator of MSE for EBLUP | §10ao | abstract only | no |
 | Hirose & Lahiri | 2017 | A new model variance estimator for an area-level small area model | §10ao | abstract only | no |
 | Hirose & Lahiri | 2018 | Estimating variance of random effects to solve multiple problems simultaneously | §10bg | abstract only | no |
+| Hong & Martin | 2021 | Discussion on "q-Credibility" by Olivier Le Courtois | §10dp | abstract only | no |
 | Hore & Barber | 2025 | Conformal prediction with local weights: randomization enables robust guarantees | §10cc | abstract only | no |
 | Horn, Horn & Duncan | 1975 | Estimating heteroscedastic variances in linear models | §10dk | abstract only | no |
 | Huang & Wu | 2015 | Credibility models with dependence structure over risks and time horizon | §8, §10q, §10q2 | full text | yes |
@@ -311,7 +312,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
 | Jewell | 1974 | Credible means are exact Bayesian for exponential families | §5, §10r, §10ap, §10bf, §10bu | abstract only | yes |
 | Jewell | 1975 | The use of collateral data in credibility theory: a hierarchical model | §3, §7, §10c, §10h, §10ac, §10ao | abstract only | yes |
-| Jewell & Schnieper | 1985 | Credibility Approximations for Bayesian Prediction of Second Moments | §10ap | abstract only | no |
+| Jewell & Schnieper | 1985 | Credibility Approximations for Bayesian Prediction of Second Moments | §10ap, §10dp | abstract only | no |
 | Jewell | 1989 | A general framework for credibility prediction of multidimensional first and second moments | §10ap | abstract only | no |
 | Jiang, Lahiri & Wan | 2002 | A unified jackknife theory for empirical best prediction with M-estimation | §4 | abstract only | yes |
 | Jiang & Zhang | 2009 | General maximum likelihood empirical Bayes estimation of normal means | §10bq | abstract only | no |
@@ -373,7 +374,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Landsman & Makov | 1998 | Exponential dispersion models and credibility | §10ap, §10bu | abstract only | no |
 | Langan et al. | 2019 | A comparison of heterogeneity variance estimators in simulated random-effects meta-analyses | §10dh | abstract only | no |
 | le Cessie | 1990 | Predictive value of statistical models | §10bi | abstract only | yes |
-| Le Courtois | 2021 | q-Credibility | §10ap | abstract only | no |
+| Le Courtois | 2021 | q-Credibility | §10ap, §10dp | abstract only | no |
 | Ledoit & Wolf | 2003 | Improved estimation of the covariance matrix of stock returns with an application to portfolio selection | §10aj, §10br | abstract only | no |
 | Ledoit & Wolf | 2004 | Honey, I shrunk the sample covariance matrix | §1, §10aj | abstract only | yes |
 | Ledoit & Wolf | 2017 | Nonlinear shrinkage of the covariance matrix for portfolio selection: Markowitz meets Goldilocks | §1 | abstract only | yes |
@@ -646,7 +647,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Weinstein, Ma, Brown & Zhang | 2018 | Group-linear empirical Bayes estimates for a heteroscedastic normal mean | §10di | abstract only | yes |
 | Wen, Wu & Zhou | 2009 | The credibility premiums for models with dependence induced by common effects | §3, §8, §10h, §10aj, §10ao, §10bt, §10dk, §10q | full text | yes |
 | Wen & Deng | 2011 | The credibility estimator with general dependence structure over risks | §8, §10a, §10q, §10q2, §10aj, §10ao | full text | yes |
-| Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs | full text | no |
+| Wen & Liu | 2026 | A new credibility estimation of process variance with applications | §10l, §10an, §10be, §10bs, §10dp | full text | no |
 | White | 2000 | A reality check for data snooping | §10cl | abstract only | no |
 | Whitehouse | 2017 | Forecast evaluation tests and negative long-run variance estimates in small samples | §10i | not read | no |
 | Wolny-Dominiak and Trzesiok | 2014 | insuranceData: A Collection of Insurance Datasets Useful in Risk Classification in Non-life Insurance | §10cz | not read | yes |
@@ -680,7 +681,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Zhang & Wen | 2020 | The Bühlmann–Straub estimation of claim means in random B-F reserve model | §10ax | abstract only | no |
 | Zhang & Jiang | 2025 | , "Modified observed best prediction strategies for small area estimation with unit-level data", | §10p | not stated | no |
 | Zhang, Ham & Jasin | 2026 | Conformal confidence intervals with an application to small area estimation | §10bt, §10bx, §10cv | full text | yes |
-| Zhao & Poudyal | 2025 | Robust quadratic credibility | §10ap | abstract only | no |
+| Zhao & Poudyal | 2025 | Robust quadratic credibility | §10ap, §10dp | abstract only | no |
 | Zhao & Poudyal | 2026 | Robust quadratic credibility | §10l | abstract only | no |
 | Zhu & Timmermann | 2020 | Can two forecasts have the same conditional expected accuracy | §10cl | abstract only | no |
 | Zimmerman & Cressie | 1992 | Mean squared prediction error in the spatial linear model with estimated covariance parameters | §10dc, §10dd | full text | yes |

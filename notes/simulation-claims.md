@@ -29,7 +29,7 @@ In the paper they stand at the end of Section 11, "Open questions from simulatio
 
 | # | question | who needs the answer | what settles it | seen in | where |
 |---|---|---|---|---|---|
-| 1 | When does pulling a cohort's noise variance towards the pooled one lower the error of the fitted rates? | every actuary who fits more than one noise variance; it is the package's default (answered in part 2026-12-25, Finding 191: the claims law decides; a safe factor under independence; a ceiling on full pooling) | proof (a bound that uses `τ²` and the volumes), then data on later years | S229, S231, S232 | paper |
+| 1 | When does pulling a cohort's noise variance towards the pooled one lower the error of the fitted rates? | every actuary who fits more than one noise variance; it is the package's default (answered in part 2026-12-25, Finding 191: the claims law decides; a safe factor under independence; a ceiling on full pooling; Finding 192: noise that grows with the level, for a small trust in the own variance only) | proof (a bound that uses `τ²` and the volumes), then data on later years | S229, S231, S232 | paper |
 | 2 | Do skewed claims make a fitted `k` cost the portfolio less than the formula for normal claims, if volumes are even over the years? | whoever uses that table as a cautious figure | proof (first order from Findings 38, 39) | S222 | paper, article 2 |
 | 3 | Do right-skewed claims always make a fit with own noise variances under-price? | pricing: it is the premium level | proof of the sign; data (totals against later claims) | Finding 35's worlds, S92 | paper |
 | 4 | How wide must a range for `k` be? | anyone who quotes a range | literature first (Harville and Fenech 1985, unread); study for skewed claims | S225 | paper |

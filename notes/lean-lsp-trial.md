@@ -1,6 +1,6 @@
 # Trial of lean-lsp-mcp: baseline and plan (2026-12-25)
 
-Tool: <https://github.com/oOo0oOo/lean-lsp-mcp> (MIT, "beta" per its README). Set up 2026-12-25 (step 1 below), load checked the same day; not yet tried on a task.
+Tool: <https://github.com/oOo0oOo/lean-lsp-mcp> (MIT, "beta" per its README). Set up 2026-12-25 (step 1 below), load checked the same day; the first trial chat never had the tools ("Trial run" below).
 
 ## Baseline: one Lean chat (roadmap 2q, Finding 191; transcript session_01XPXm16KyuuMErL7XdRw2mG)
 
@@ -82,3 +82,20 @@ Still to check:
 The script runs for anyone who opens the repo in Claude Code and approves the server. Lean code
 passed to `lean_run_code` or `lean_multi_attempt` runs on the machine outside the Bash
 permission rules.
+
+## Trial run (2026-12-25, session_01XPXm15EL4Be8YQXjCnwFr5): the tools never loaded
+
+Task: roadmap 2q, first item left (Finding 192). **No trial took place.**
+
+- **lean-lsp tools used: none.** The session's clone started at `d182d93`, 13 commits behind `origin/main` and older than
+  `.mcp.json`. After `git pull` the file and `scripts/lean_mcp.sh` were there, but two ToolSearch calls (one after the
+  pull) found no Lean tool. Inferred, not tested: Claude Code reads `.mcp.json` only at the start.
+- Why the clone was old was not found out. The earlier check chat had the tools, so it does not always happen.
+- So nothing can be said here about slow, wrong or stale answers of the tools.
+- Done instead with `lake env lean <file>` (about 8 to 20 s a run) and `lake build`; Mathlib and repo lemmas by grep.
+- Failures on the way, none caused by the tools: the pull changed `Credibility.lean` during the background `lake build`,
+  which then failed (a later full build passed); a wrong rename of a deprecated lemma broke one build.
+- New Lean proofs were written (two files, no `sorry`). Still no comparison for the tools: this chat had none. It could
+  serve as a second baseline without them; it also ran simulations and one reviewer agent.
+- **For the next attempt:** first check that `.mcp.json` is in the clone and that ToolSearch finds `lean-lsp`; if not,
+  stop and start another chat before spending the task.

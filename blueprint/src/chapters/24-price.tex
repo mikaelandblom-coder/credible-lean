@@ -771,6 +771,85 @@ the chapters on moments and cumulants.
 % novelty: N63 2026-12-25b
 \end{remark}
 
+\subsection*{Noise that grows with the level}
+
+\begin{theorem}[The slope at full pooling]\label{thm:ShrinkProp_slope}
+  \lean{Credibility.NoiseMisstated.pullErr, Credibility.NoiseMisstated.pullGain, Credibility.NoiseMisstated.tendsto_pullErr_slope, Credibility.NoiseMisstated.eventually_pullErr_lt}
+  \leanok
+  \uses{thm:noiseMisstated}
+  $x$ the own mean and $\theta$ the level, both from the collective mean, $s \ge 0$ the own variance estimate, any joint law with $\theta^2$, $x^2$, $\theta^2s$, $x^2s$ integrable. The error of the rate with the variance
+  $Ws + (1 - W)p$ has at $W = 0^+$ the slope $-\frac{2z^2}{\tau^2}\left(z\,\mathbb E[x^2(s - p)] - \mathbb E[\theta x(s - p)]\right)$, $z = \tau^2/(\tau^2 + p)$. If the bracket is positive, every small enough $W > 0$ beats full pooling; if negative, every small enough $W > 0$ loses.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:SafeShrink}
+  Dominated convergence for the difference quotient, bounded by a multiple of $(s + p)(3x^2 + \theta^2)$.
+\end{proof}
+
+\begin{theorem}[Moments of a cohort given its level]\label{thm:ShrinkProp_given}
+  \lean{Credibility.NoiseMisstated.volMean, Credibility.NoiseMisstated.ownVarMean, Credibility.NoiseMisstated.volMean_level, Credibility.NoiseMisstated.ownVarMean_level, Credibility.NoiseMisstated.ownVarMean_nonneg,
+        Credibility.NoiseMisstated.moments_given}
+  \leanok
+  \uses{lem:sigForm_mul}
+  Independent centred years with variance $q_2/w_t$, third cumulant $q_3/w_t^2$, fourth $q_4/w_t^3$, $S = \sum w_t$; $\varepsilon$ the noise of the volume-weighted mean, $s = \hat\sigma^2/S$. Then $\mathbb E\varepsilon^2 = \mathbb Es = q_2/S$,
+  $\mathbb E\varepsilon s = q_3/S^2$ and $\mathbb E\varepsilon^2s = q_4/S^3 + (q_2/S)^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkHeavy_cov, lem:sigForm_mul}
+  Only equal indices survive in the third moments; the fourth is the covariance of $\varepsilon^2$ and $\hat\sigma^2$.
+\end{proof}
+
+\begin{theorem}[Which effect wins]\label{thm:ShrinkProp_balance}
+  \lean{Credibility.NoiseMisstated.ProportionalNoise, Credibility.NoiseMisstated.ratios, Credibility.NoiseMisstated.integral_compProd_of_nonneg, Credibility.NoiseMisstated.integral_level_poly,
+        Credibility.NoiseMisstated.slope_proportional, Credibility.NoiseMisstated.skewBalance, Credibility.NoiseMisstated.pull_near_pool, Credibility.NoiseMisstated.skewBalance_neg_iff}
+  \leanok
+  \uses{thm:ShrinkProp_slope, thm:ShrinkProp_given}
+  Level $m + \theta$, given which the years are independent with variance $(m + \theta)\varphi_2/w_t$, third cumulant $(m + \theta)\varphi_3/w_t^2$ and fourth $(m + \theta)\varphi_4/w_t^3$; two or more years; $G = m\,\mathbb E\theta^3/\tau^4$. With the
+  pool exactly right, $p = m\varphi_2/S$, a small trust in the own variance lowers the rate's error if
+  \[ m(\varphi_4 - \varphi_2\varphi_3) + S\tau^2\left(\varphi_3 + \varphi_2^2(1 - G)\right) \]
+  is positive and raises it if it is negative; it is negative if and only if $G > 1 + \varphi_3/\varphi_2^2 + m(\varphi_4 - \varphi_2\varphi_3)/(S\tau^2\varphi_2^2)$. For any other pool the slope is given in closed form too.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkProp_slope, thm:ShrinkProp_given}
+  Integrate the moments given the level over the level.
+\end{proof}
+
+\begin{theorem}[The claims' side]\label{thm:ShrinkProp_claims}
+  \lean{Credibility.NoiseMisstated.claims_moments, Credibility.NoiseMisstated.skewBalance_pos, Credibility.NoiseMisstated.skewBalance_one_size}
+  \leanok
+  \uses{thm:ShrinkProp_balance}
+  With $\varphi_k = \mathbb EX^k/\mathbb EX$ for a claim size $X \ge 0$: $\varphi_2^2 \le \varphi_3$ and $\varphi_2\varphi_3 \le \varphi_4$. So the balance is positive if $G \le 2$ (a gamma level has $2$) and $\varphi_2^2 < \varphi_3$. For claims of one size it is $S\tau^2(2 - G)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $\mathbb E\,X(X - \varphi_2)^2 \ge 0$ and $\mathbb E\,X(X - \varphi_2)^2(X + \varphi_2) \ge 0$.
+\end{proof}
+
+\begin{theorem}[Poisson claim counts]\label{thm:ShrinkPoisson}
+  \lean{Credibility.ShrinkPoisson.hasSum_descFactorial, Credibility.ShrinkPoisson.integrable_descFactorial, Credibility.ShrinkPoisson.integral_descFactorial, Credibility.ShrinkPoisson.integral_poisson_poly,
+        Credibility.ShrinkPoisson.cast_descFactorial, Credibility.ShrinkPoisson.poisson_central, Credibility.ShrinkPoisson.moments_sum, Credibility.ShrinkPoisson.rate, Credibility.ShrinkPoisson.countLaw,
+        Credibility.ShrinkPoisson.measurable_countLaw, Credibility.ShrinkPoisson.countKernel, Credibility.ShrinkPoisson.claimNoise, Credibility.ShrinkPoisson.ratios_claimNoise,
+        Credibility.ShrinkPoisson.proportionalNoise_countKernel, Credibility.ShrinkPoisson.sizes_moments, Credibility.ShrinkPoisson.full_pooling_not_best}
+  \leanok
+  \uses{thm:ShrinkProp_balance}
+  Claims of finitely many sizes $x_j \ge 0$, given the level independent Poisson counts with mean $(m + \theta)w_t\nu_j$, $\sum\nu_jx_j = 1$, $m + \theta \ge 0$: the assumptions of Theorem~\ref{thm:ShrinkProp_balance} hold with $\varphi_k = \sum\nu_jx_j^k$. So if
+  $G \le 2$ and the positive sizes are not all equal, some $W > 0$ has a lower error than full pooling, even with the pool exactly right.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkProp_balance, thm:ShrinkProp_claims}
+  A Poisson count has central moments $0, r, r, r + 3r^2$, and cumulants of independent counts add.
+\end{proof}
+
+\begin{remark}[Finding 192]\label{rem:ShrinkProp}
+  \uses{thm:ShrinkProp_balance, thm:ShrinkProp_claims, thm:ShrinkPoisson}
+  A large claim moves the own mean and its variance estimate together, which speaks for trusting the estimate; a high level raises the estimate just when the own mean deserves credibility, which speaks against. To first order at full pooling the
+  claims' side wins for every level no more skewed than a gamma law. This is local: it does not say how much trust is best, or whether the own variance alone beats full pooling.
+% novelty: N64 2026-12-25
+\end{remark}
+
 \subsection*{Any number of crossed factors}
 
 \begin{definition}[Cells that share factors]\label{def:SharedVar}

@@ -10,4 +10,5 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-25) Finding 192: topic A9: the local border is done; open and within reach: the same question for a larger pull, and the size of the gain.
 - Earlier catch-ups, none open (catch-up 2026-12-25: Findings 135–139, 143, 150, 151, 155, 157, 160, 161, 164, 165, 167–171, 173, 174, 178–183, 191 (new topic A9; E2, A1, open problems; the open shock topic of 181 is answered by 184; Finding 35 marked known); catch-up 2026-12-21: Finding 124 (E2, checks table, open problem, result to review); Findings 119, 120 (A5 bullet on cohort means: necessary and sharpened); Findings 121–123 (articles 3, 8, reserving/size: no proposal topic affected). Earlier, 2026-12-20: Finding 109 (U4c, cross term, Chen–Lahiri–Rao bridge); 2026-12-13: Findings 99, 101 (A3), 102 (A8), 103, 104 (E5, A4), 105 (A6), generic Henderson III (recipe), U2 restricted classes (E3, E10), T8 (E10), S162 (A4)).
