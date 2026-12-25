@@ -19,6 +19,9 @@ Moved from `CLAUDE.md` 2026-12-25, wording unchanged; `CLAUDE.md` still applies 
   (who uses it, how common, does it generalize) and the **Model** line go
   *outside* the block, after it, for the owner to decide whether to continue; they are never part of the
   text pasted into the next chat.
+- Every prompt for *lean* begins (owner, 2026-12-25): "First run `git pull --rebase origin main`, alone. When it has finished, and not
+  in the same step, load the `lean` skill; then start." A chat started by another chat can open on an old copy of the repo, and a
+  skill loaded beside the pull is the old one (`notes/brief-trial.md`, entries for Findings 195 and 196).
 - One prompt, one model, one environment (owner, 2026-12-07): every next-chat
   suggestion names, outside the block, **Environment:** *lean* (any `.lean` file,
   `lake`) or *Default* (app, docs, studies, no Lean), and one **Model** (Opus or
