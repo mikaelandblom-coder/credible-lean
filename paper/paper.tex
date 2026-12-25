@@ -89,9 +89,9 @@
   correlation table, and the best blend need not be balanceable by any positive
   volumes. The paper then shows how to fit
   the model without hand-set parameters and what fitting from the same data costs,
-  exactly and to first order, also for skewed and heavy-tailed claims. On four
-  public data sets the correlation matters more for the risk of a total than
-  for each cohort's rate. Further
+  exactly and to first order, also for skewed and heavy-tailed claims. On US crop
+  data the noise that neighbouring counties share triples the squared error of a total
+  over them, while modelling it does not improve next year's rate for a county. Further
   situations (unequal histories, shared group levels, crossed levels such as
   country and car type, monthly data with a persistent factor, several quantities
   per cohort, claims reserving by chain ladder and Bornhuetter--Ferguson) are new
@@ -175,9 +175,11 @@ the version with volumes that most insurers use. Three results carry the paper:
 the credibility factor can leave $[0, 1]$ under correlation, with a quantity to
 report instead (Section~\ref{sec:z}); the exact price of the blend form against
 the best linear predictor, nothing for two cohorts or without correlation, an exact
-amount otherwise (Section~\ref{sec:blup}); and, on the four public data sets,
-that correlation matters more for the risk of a total than for each cohort's
-rate (Section~\ref{sec:data}). The paper adds four things.
+amount otherwise (Section~\ref{sec:blup}); and, on US crop data,
+that the noise neighbouring counties share triples the squared error of a total while
+modelling it does not improve next year's rate for a county (on the other three public data
+sets no correlation between cohorts was found beyond a common time effect,
+Section~\ref{sec:data}). The paper adds four things.
 \begin{enumerate}
   \item \emph{Credibility for correlated cohorts, from second moments only}
     (Sections~\ref{sec:modelpart}--\ref{sec:balance} and~\ref{sec:moments}). Cohorts may be
@@ -322,8 +324,8 @@ something different.
     statement (Lean~4 with Mathlib; the exact versions are in the repository, and
     each release is archived at Zenodo, concept DOI 10.5281/zenodo.24054631). It
     does not check that a definition models what the words say.
-  \item \emph{Simulation} checks formulas numerically, in the worlds visited,
-    and the paper reports it as such.
+  \item \emph{Simulation} checks formulas numerically, in the worlds visited.
+    No claim in the paper rests on it alone (see below).
   \item \emph{AI review} by systems from other vendors (ChatGPT, Google)
     read the paper and found real errors, among them a wrong claim in an
     earlier abstract. They read the prose, not the Lean, share blind spots, and
@@ -349,7 +351,10 @@ tell the author.
   \item \emph{Numbers from simulations are not theorems.} A proved result
     is cited as ``Handbook ($n$)''; a study result by its number in sans
     serif, like \textsf{S}$n$, and holds only in the worlds that were
-    simulated. Appendix~\ref{app:studies} describes those worlds and lists
+    simulated. A simulated number has three uses here: an example of a claim that is
+    supported in another way, labelled as an example; a counterexample, which shows that something
+    can happen and no more; and an open question for later work (Section~\ref{sec:open}),
+    which is never used as advice. Appendix~\ref{app:studies} describes those worlds and lists
     every study the paper cites with its trust label (exact, explained by
     theory, numerical, hypothesis, real data). Statements about the best
     blend with known parameters are exact formulas and need no simulation.
@@ -605,7 +610,7 @@ it.
 
 In practice you plug estimates into $K$,
 and then positive definiteness is no longer automatic: the estimate of
-$\tau^2$ is often negative, and a correlation table estimated entry by entry
+$\tau^2$ can be negative, and a correlation table estimated entry by entry
 need not be a correlation matrix. Truncate $\hat\tau^2$ at zero and shrink
 the off-diagonal correlations a little towards zero (by a factor
 $\theta \in [0, 1)$), and the plug-in
