@@ -283,6 +283,12 @@ proposal is not "the thesis" either; **companion** is "The 2023 thesis, formaliz
 (`thesis/formalized/`), the frozen record of what the formalization changed in it.
 A formula lives in the handbook, an explanation in the paper, a proof in Lean
 and the blueprint; the others point to it. Don't restate across them.
+- **No claim on simulation alone** (owner, 2026-12-25): No claim in the paper or an article rests on simulation alone.
+  Each needs a proof, an exact calculation, a published source, or real data (then worded for those portfolios only).
+  Simulation has three uses there: an example of a claim that is supported that way, labelled as an example; a
+  counterexample to "always", claiming no more than that it can happen; and a hypothesis for future work, worded as an
+  open question, with the worlds it was seen in and what would settle it, and never used as advice or as a step in an
+  argument. Other rankings and sizes seen only in simulated worlds stay in `studies/LOG.md` and `studies/ENGINE.md`.
 - **Simulation package before app** (owner, 2026-12-23; for the time being): theory is implemented first in the
   simulation package (the fits in `app/engine.js`, the study library `studies/runs/lib.js`) and documented in its guide
   `studies/ENGINE.md`. The app page matters less for now: keep it working and correct, but don't propose
