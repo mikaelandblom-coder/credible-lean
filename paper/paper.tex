@@ -1396,18 +1396,18 @@ The same holds for vector levels with matrices for numbers
 
 \paragraph{Off-balance is a property of the optimum, not of the fit.}
 
-With the
-true parameters the best blend already has a negative weight in every
-correlated world of the app's study, and it misses exposure balance by more
-than 1\% in half or more of the draws when cohorts differ in noise level
-(\study{27}). So an off-balance of
-a few percent is expected under correlation, not a sign that something went
+The exposures balance the best blend only if $u_j(1 - z_j) \propto b_j$ for them, which correlation or unequal
+noise levels in general break, with the true parameters too. In the thirteen correlated worlds of \study{27} the best
+blend has a negative weight in every one (exact). As a simulated example, in the worlds there where cohorts differ in noise level it misses exposure balance by more
+than 1\% in half or more of the draws. So an off-balance is not in itself a sign that something went
 wrong.
 
 \paragraph{The cost of forcing it.}
 
 Suppose balance is a business requirement.
-Three ways come to mind, and all of them cost accuracy.
+Three ways come to mind. With the true parameters each of
+them is a linear rule, so its mean squared error is a formula in the second moments. The sizes below are exact, not
+simulated, but they are for the nineteen worlds of \study{28} (8 or 20 cohorts); other worlds give other sizes.
 \begin{itemize}
   \item \emph{Bend the factors.} Keep the weights $b_j$ and choose the
     factors among the balanced ones. The balanced blends form a line,
@@ -1415,31 +1415,28 @@ Three ways come to mind, and all of them cost accuracy.
     for any loss weights and any correlation (\hb{res:bestBalanced}{11},
     \finding{15}). But the line fixes the \emph{shape} of the factors:
     large cohorts are pushed to $z_j \approx 1$ and small ones far from
-    their best $z_j$, even below zero. In the app's study worlds it costs up
+    their best $z_j$, sometimes below zero. In those worlds it costs up
     to 96\% more error than the best blend.
   \item \emph{Recompute the collective} the Bühlmann--Straub way, as the
-    $(1 - z_j)$-weighted mean of the cohort estimates. In the
-    study worlds it is never clearly cheaper than a common shift, and it is
-    unstable when the weights $w_{j*}(1 - z_j)$ sum to little.
+    $(1 - z_j)$-weighted mean of the cohort estimates. It adds to
+    each rate a part of the imbalance proportional to $1 - z_j$, so it is one of the corrections compared in \hb{res:commonShift}{12}: for independent cohorts
+    it is never better than a common shift, and under correlation better by at most the bound there. It
+    blows up when the weights $w_{j*}(1 - z_j)$ sum to little.
   \item \emph{Shift every rate by the same amount}, so that total premium
     matches total claims. This is benchmarking in small-area estimation
-    (Wang, Fuller and Qu, 2008; \hb{res:commonShift}{12}). It is the
-    cheapest of the three: at most 41\% more error in the same worlds,
-    against 96\% for the best balanced factors, and nothing at all without
+    (Wang, Fuller and Qu, 2008; \hb{res:commonShift}{12}). In those
+    worlds it is never dearer than the other two: at most 41\% more error, and nothing at all without
     correlation and with a common noise level.
 \end{itemize}
-These costs are exact, not simulated: with the true parameters every one of
-these corrections is a linear rule, so its mean squared error is a formula
-in the second moments. They do depend on
-the worlds chosen.
 
 \paragraph{Why the exposure total is a poor level.}
 
 The exposure-weighted mean of the cohort
 estimates carries this period's common shock in full. The GLS weights hedge
 that shock away (Section~\ref{sec:weights}); balance puts it back into every
-rate. Without correlation there is no common shock to hedge, and the cost
-vanishes.
+rate. Without correlation and with one noise level there is nothing to hedge, and the cost
+vanishes. With unequal noise levels it does not, since the exposures are then not the precisions (3--14\% in the uncorrelated worlds
+above).
 
 \paragraph{Balancing is choosing a portfolio level.}
 
@@ -1457,17 +1454,13 @@ unbiasedness fix, and a constraint is not costly as such: the shift pays
 exactly when $T$ estimates the portfolio level better than the fit already
 does. With known moments the best predictor's own portfolio rate is the best
 unbiased linear estimate of $\bar\mu$, so shifting it to the exposure average
-can only cost. With fitted moments either side can win. In the app's study
-worlds the cross-fitted level of Section~\ref{sec:estimation} was about as
-good as the fit's own with equal noise variances ($0.82$--$1.10$ times its
-error) and clearly worse with unequal ones (up to $2.2$ times), so always
-balancing cost up to twice the floor (\study{75}). For fixed weights the formula can
-be evaluated on the fitted $\hat K$: balance iff the target's error minus the
-fit's is negative there. That rule lost at most 9 points of the floor against
-    the better of always and never balancing in each world, where never balancing lost up to 15 and a
-held-out score up to 83 (volumes that vary by year included, \study{84}); on average it lost 1 point, slightly more than never balancing
-    (\study{76}, rerun with today's fits); the app's switch now balances only when it pays.
-Figure~\ref{fig:balance} shows the ratio of the two errors in each world.
+can only cost. With fitted moments either side can win: in the simulated worlds of
+Figure~\ref{fig:balance} the cross-fitted level of Section~\ref{sec:estimation} had between $0.82$ and $2.2$ times the
+error of the fit's own level (\study{75}). For fixed weights the formula can
+be evaluated on the fitted $\hat K$, which suggests balancing where the target's error minus the
+fit's is negative. What such a rule can lose when the same data decide is not known (open question, \S\ref{sec:open}). If the
+difference is estimated without bias from data the rates do not use, deciding by its sign costs on average at
+most half the standard deviation of that estimate (\finding{153}).
 
 \begin{figure}[t]
   \centering
@@ -1476,16 +1469,14 @@ Figure~\ref{fig:balance} shows the ratio of the two errors in each world.
     cross-fitted level $T$ over that of the fit's own exposure-weighted rate
     $\bar r$, one point per world (56 worlds, 400 draws each; the three study
     regimes are offset sideways). Above one the shift costs, by exactly the
-    difference (\hb{res:balanceCost}{61}). With equal noise variances the two
-    levels are about as good; with a spread the cross-fitted level is up to
-    $2.2$ times worse. Data: \study{75}.}
+    difference (\hb{res:balanceCost}{61}). Simulated worlds that show either level can be the
+    better one; how often is not something they can say. Data: \study{75}.}
   \label{fig:balance}
 \end{figure}
-What the squared error does not show is the sign: the unbalanced fit keeps its
-portfolio bias under skewed claims (Section~\ref{sec:estimation},
-\finding{35}), down to $-2.1\%$ of the tariff at app volume with unequal
-noise variances. An actuary who must not under-price should read the
-estimated bias next to the rule.
+What the squared error does not show is the sign: with right-skewed claims a fit with a separate noise variance per cohort
+prices the portfolio too low, to first order, and without the shift it keeps that bias (Section~\ref{sec:estimation},
+\finding{35}; $2.1\%$ of the tariff in the worst simulated example). An actuary who must not under-price should read the
+estimated bias next to the difference in error.
 
 \paragraph{Is the shift the best balanced correction?}
 
@@ -1503,18 +1494,16 @@ equal covariances; Section~\ref{sec:z}, \finding{18}), and the claim as
 stated is false (\finding{16}). In a three-cohort counterexample ($\tau^2 = 1$, noise variances
 $(0.5, 1, 3)$, correlation $0.5$, volumes $u = (3, 2, 1)$) the best $c$ is
 $(1.06, 0.73, 1.36)$ instead of $1$ each (each blend's correction $c_jD$ as a share of the total imbalance
-$\sum_k u_kD$: $(0.177, 0.121, 0.227)$ instead of $1/6$ each; weighted by the volumes, these add up to one). But the difference is small,
-and provably so: the shift loses at most what the blends themselves lose
+$\sum_k u_kD$: $(0.177, 0.121, 0.227)$ instead of $1/6$ each; weighted by the volumes, these add up to one). The difference in error is $0.2\%$ there,
+and it is bounded in general: the shift loses at most what the blends themselves lose
 against the BLUP, volume-weighted, for any blend and any correlation
 (\hb{res:commonShift}{12}). The BLUP's error is uncorrelated with every
 imbalance, so only the blend's distance from the BLUP can tilt the best shares.
-In 2000 random worlds the shift was never more than 2.2\% worse than
-the best shares, which would need the fitted covariances of the errors with
-$D$; but that holds for moderate correlation and volume spread only: with one
-large cohort among seven and $\rho = 0.95$ it is 12.8\% worse. So the best correction is the one from the theorem, the
+It need not be small: with one
+large cohort among seven and $\rho = 0.95$ the shift is 12.8\% worse than the best shares (exact, \finding{16}). So the best correction is the one from the theorem, the
 shares that minimise the volume-weighted error (\hb{res:commonShift}{12},
-\finding{112}); the common shift is the simple alternative, with an excess
-that is bounded as above and small for moderate correlation and spread.
+\finding{112}), which needs the covariances of the errors with $D$; the common shift is the simple alternative, with an excess
+that is bounded as above.
 
 \watch
 \begin{itemize}
@@ -1523,12 +1512,12 @@ that is bounded as above and small for moderate correlation and spread.
     measure $b_j/(1 - z_j)$. If total premium must match total claims,
     shift, and know that the shift's cost is the target's error for the
     portfolio level minus the fit's (\hb{res:balanceCost}{61}).
-  \item \emph{Don't restore balance by bending $z$.} It is the costliest
-    way and produces factors outside $[0, 1]$ for the small cohorts.
+  \item \emph{Don't restore balance by bending $z$.} It was the costliest
+    way in every world computed above, or tied, and can give small cohorts factors below zero.
   \item \emph{Balance is not a test of the model.} It is an identity in
     Bühlmann--Straub and an expected miss under correlation; neither says
     whether the parameters are right.
-  \item \emph{The app's balance switch balances only when it pays}: it
+  \item \emph{The app's balance switch goes by an estimate}: it
     shifts to the cross-fitted level when the estimated cost on $\hat K$ is
     negative, and shows the estimated under-pricing either way
     (\app{Regions: Fits}, \app{Regions: Accuracy}).
