@@ -25,7 +25,7 @@ LOG = ROOT / "studies" / "LOG.md"
 OUT = ROOT / "paper" / "studies.tex"
 
 # Real data rather than a simulated world (by the study script's name).
-REAL = ("hachemeister", "workerscomp", "lgpif", "rma-corn", "cas-realtime", "cas-bf",
+REAL = ("hachemeister", "workerscomp", "lgpif", "rma-corn", "uzb-", "cas-schedulep", "article3-sizecurve", "article8-lag-year", "real-gain", "cas-realtime", "cas-bf",
         "article8-safe", "article10-fitted-k", "article10-k-error", "article10-heldout-loss", "article10-gain-refit")
 # Simulation with a real-data hold-out in the same study.
 MIXED = ("ultimate-se", "ultimates-pricing", "ultimates-persist", "ultimates-market", "article10-range")
