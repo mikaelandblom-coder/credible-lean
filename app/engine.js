@@ -2146,6 +2146,78 @@
   }
 
   /**
+   * Opt-in (Findings 173, 178, 179): the gain over own experience that the data show for one common k, any claims law, with a stated error.
+   * Two questions. `atK`: what a FIXED k equal to the one used gains on average at these levels; any way of choosing k, any volumes.
+   * `procedure`: what the whole method gains, the choice of k by the score included; needs equal year volumes within each cohort and cohort volumes within 5 to 1.
+   * Assumes one σ² per unit of volume and own means that are uncorrelated (no year effect): remove a year effect first. It is not about the fitted
+   * corrBS, whose rates use correlations and own variances. opts: k (default: the k of the smallest own score), error (0.05).
+   * Lower limits are in the units of Σ wⱼ(rateⱼ − levelⱼ)², `share` is the limit over own experience's noise J·σ̂². Silent = no gain shown, not "no gain".
+   */
+  function gainShown(data, opts) {
+    const o = opts || {}, err = o.error === undefined ? 0.05 : o.error, beta = err / 2;
+    if (!(err > 0 && err < 1)) throw new Error('gainShown: error must lie between 0 and 1');
+    const { wt, m } = cohortMeans(data), J = wt.length, W = sum(wt), w1 = Math.min(...wt), R = Math.max(...wt) / w1;
+    if (J < 2 || !(w1 > 0)) throw new Error('gainShown: at least two cohorts, each with some volume');
+    // own noise numbers: E tⱼ = σ² for any yearly volumes
+    const n = data.w.map((w) => w.filter((x) => x > 0).length);
+    const t = data.w.map((w, j) => (n[j] < 2 ? null : sum(w.map((x, s) => (x > 0 ? x * (data.X[j][s] - m[j]) ** 2 : 0))) / (n[j] - 1)));
+    const seen = t.filter((x) => x !== null);
+    if (!seen.length) throw new Error('gainShown: at least one cohort with two years');
+    const s2 = sum(seen) / seen.length, eta = 0.2;
+    // σ² is at least vL except with probability β (a bet on nonnegative numbers with mean σ²)
+    let lo = 0, hi = s2 / beta + 1e-300;
+    const bet = (x) => sum(seen.map((s) => Math.log1p(eta * (s / x - 1)))) - Math.log(1 / beta);
+    for (let i = 0; i < 200; i++) { const mid = (lo + hi) / 2; if (mid > 0 && bet(mid) >= 0) lo = mid; else hi = mid; }
+    const vL = lo;
+    // D ≥ Σ (n + 1) maxⱼ x²(1 − x)ⁿ, x = w₁/wⱼ ∈ [1/R, 1]: the maximum over the whole range, then the tail in closed form
+    let D = 1;
+    if (R > 1 + 1e-9) {
+      const x0 = 1 / R, q = 1 - x0, N = Math.ceil(2 * R);
+      for (let i = 1; i < N; i++) { const x = Math.max(x0, 2 / (i + 2)); D += (i + 1) * x * x * (1 - x) ** i; }
+      D += x0 * x0 * q ** N * ((N + 1) / x0 + q / (x0 * x0));
+    }
+    const T = Math.sqrt(D / (err / 2)), a = sum(wt.map((x, j) => x * m[j])) / W;
+    const at = (k) => {
+      let lin = 0, sq = 0, score = 0;
+      wt.forEach((w, j) => {
+        const c = k / (k + w), h = 1 - w / W, r = c * c * w * (m[j] - a) ** 2;
+        lin += (2 * c - c * c) * h; sq += r; score += r - 2 * c * h * (t[j] === null ? s2 : t[j]);
+      });
+      return { score, limit: (C) => vL * (lin - C) - (Math.sqrt(sq) + T * (k / (k + w1)) * Math.sqrt(vL)) ** 2 };
+    };
+    const grid = [], mean = W / J;
+    for (let i = 1; i < 400; i++) grid.push(mean * (i / (400 - i)) ** 2);
+    let k = o.k, best = 0;
+    if (k === undefined) { k = 0; for (const x of grid) { const s = at(x).score; if (s < best) { best = s; k = x; } } }
+    if (!(k >= 0 && k < Infinity)) throw new Error('gainShown: k must be a finite number, 0 or more');
+    const share = (x) => (s2 > 0 ? Math.max(0, x) / (J * s2) : 0);
+    const l1 = k > 0 ? at(k).limit(0) : 0;
+    const atK = { yes: l1 > 0, limit: Math.max(0, l1), share: share(l1), why: l1 > 0 ? '' : k === 0 ? 'the k used is 0: the rates are own experience' : 'silent: too few cohorts, or no gain at this k' };
+    const Tn = n[0], equal = data.w.every((w, j) => { const v = w.filter((x) => x > 0); return n[j] === Tn && v.every((x) => Math.abs(x - v[0]) <= 1e-9 * v[0]); });
+    const why = o.k !== undefined ? 'only for k chosen by the score' : Tn < 2 || !equal ? 'the proof needs the same number of years, of equal volume, in every cohort'
+      : R > 5 * (1 + 1e-9) ? 'the proof needs cohort volumes within five to one' : '';
+    let procedure = { available: !why, yes: false, limit: 0, share: 0, why };
+    if (!why) {
+      const root = Math.sqrt(2 * Tn / (Tn - 1)), C = R <= 1 + 1e-9 ? (4 + root) * Math.sqrt(J) + 2 : (2 * (1 + Math.SQRT2) * Math.sqrt(1.8 * Math.log(19)) + 4 * root) * Math.sqrt(J) + 6;
+      const l = Math.max(...grid.map((x) => at(x).limit(C)));
+      procedure = { available: true, yes: l > 0, limit: Math.max(0, l), share: share(l), why: l > 0 ? '' : 'silent: below about 1000 cohorts of equal volume, or 10,000 at volumes 1 to 5, this is the usual answer' };
+    }
+    const pct = (x) => `${(100 * x).toFixed(1)}% of own experience's error`;
+    const conditions = 'if the noise variance per unit of volume is the same everywhere and no year effect is left';
+    const text = [`One fixed k = ${k.toPrecision(3)}: ${atK.yes ? `a mean gain of at least ${pct(atK.share)} is shown` : `no gain shown (${atK.why})`}, error ${(100 * err).toFixed(0)}%, ${conditions}.`,
+      `The whole method, choice of k included: ${!procedure.available ? `no statement (${why})` : procedure.yes ? `a mean gain of at least ${pct(procedure.share)} is shown` : `no gain shown (${procedure.why})`}.`,
+      'It does not say which cohorts gain, nor anything about next year if levels drift away from the average.'];
+    return { k, error: err, sigma2: s2, sigma2Low: vL, D, atK, procedure, text };
+  }
+
+  /**
+   * Opt-in (Findings 178, 181, 184): the fit with one constant added to all rates, so that Σ wⱼ* rateⱼ = Σ wⱼ* μ̂ⱼ. It is the exposure balance
+   * under the name the Findings use; the default does not do it. A constant added to every observation moves the default's rates by just that
+   * constant, so the switch matters for shocks that differ in effect between cohorts, not for a common shift.
+   */
+  function keepTotal(f, data) { return balanceFit(f, data); }
+
+  /**
    * The balance switch by its plug-in cost (owner, 2026-11-27; Finding 46, studies S76): shift to the
    * cross-fitted level only when that level is the better estimate of the portfolio level on the fitted
    * moments. The cost of a common shift is exactly E(T − μ̄)² − E(r̄ − μ̄)² (BalanceCost.integral_sum_sq_shift);
@@ -3247,7 +3319,7 @@
     cohortMeans, blend, bestBlendWeights, blendMSE,
     eigSym, blendWeight, blupWeight, blupRows, blupThreeMeans, totalNoise, levelShare, linMse, noiseDeltas, dampedBound, correlationPrice, worldPrice, correlationIndicator,
     projectPSD, eigenSym, bsTauBias, fhTau, minqueTau,
-    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
+    maxRatio, levelCheck, kCheck, kShare, worthCheck, ownWeightWhy, fitBS, fitOwn, fitPool, fitCorr, fitVC, fitBLUP, fitBLUPTaper, balanceFit, keepTotal, gainShown, balanceAuto, crossFitLevel, BALANCE_CF_STEP, BALANCE_AUTO_STEP, fitWith, recipeSteps, BALANCE_STEP, vcEstimate, vcWCoef, vcKappaCoef, jackknifeMSEP, jackknifeMSEPBlup, sigmaHat, sigmaHatVar, covTheta, sigmaHatMoments, corrVar, corrTheta, thesisTau, shrinkOffDiag, isPSD, THETAS, distTaper, taperRho, orderedNoise,
     floorBlend, weightedSE, simulate, weightsOf,
     fitGroupLevels, fitGroups, groupEffects, bestBlendWeightsL, blendMSEL, blupWeightL, linMseL,
     histLen, pairCounts, observedPart, onObserved, nextVolumes, drawNext, premium, floorForecast, toCSV, noiseDiagnostics, skewLink, skewBias, crossSkew, crossThird, levelThird, lomaxMoments, lomaxTruncated, claimNoise, claimRate, SHRINK_W0,
