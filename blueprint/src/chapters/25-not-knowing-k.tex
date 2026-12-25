@@ -888,9 +888,35 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
 % novelty: N58 2026-12-24
 \end{remark}
 
+\begin{definition}[The guard for the volume-weighted mean]\label{def:WeightedGuard}
+  \lean{Credibility.KPrice.weightedGuard}
+  \leanok
+  \uses{def:FreeGuard}
+  Three blocks of years with volume shares $h_k$ and volume-weighted means $x_k$, measured from the tariff; $m$ the plain mean of the three, $S$ its variance estimate. Rate: $\sum h_kx_k - \eta\, mS/(S + m^2)$.
+\end{definition}
+
+\begin{theorem}[The volume-weighted mean]\label{thm:WeightedUnknown}
+  \lean{Credibility.KPrice.weighted_number,
+        Credibility.KPrice.weighted_unknown}
+  \leanok
+  \uses{def:WeightedGuard}
+  Independent blocks, any claims laws with a variance, $|3h_k - 1| \le \varepsilon < 1$, $v$ the variance of $\sum h_kx_k$, $V$ that of $m$, $0 \le \eta \le (1 - \varepsilon)^2/2$. The mean error is at most that of any fixed credibility, chosen knowing the level and $v$, plus $v - \eta(\frac13 - \varepsilon - \frac\eta4)V$, and at most $v + \eta(1 + \varepsilon + \frac\eta4)V$; and $(1 - \varepsilon)^2V \le v \le (1 + \varepsilon)^2V$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:FreeStep}
+  Lemma~\ref{lem:FreeStep} for the three block means; the noise of $\sum (h_k - \frac13)x_k$ has root mean square at most $\varepsilon\sqrt V$, the step at most $\sqrt V/2$.
+\end{proof}
+
 \begin{remark}[Finding 188]\label{rem:YearsShare}
   \uses{thm:YearsUnknown, thm:YearsFitted}
   The guaranteed price is 10\,\% below own experience's at $\eta = \frac12$ and three years, for a loss of up to 56\,\% far from the tariff; 4\,\% against 13\,\% at $\eta = \frac18$.
+% novelty: N62 2026-12-25
+\end{remark}
+
+\begin{remark}[Finding 189]\label{rem:WeightedUnknown}
+  \uses{thm:WeightedUnknown}
+  A cap, below own experience's price when $\varepsilon < \frac13 - \frac\eta4$: six or nine years, or three of like volume; seldom with four or five.
 % novelty: N62 2026-12-25
 \end{remark}
 

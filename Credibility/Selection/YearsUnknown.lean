@@ -1,7 +1,8 @@
 import Credibility.Selection.YearsGuard
 import Credibility.Selection.ScoreOwn
+import Credibility.Selection.AnyLaw
 /-!
-# A guard that does not know the noise variance (Finding 183)
+# A guard that does not know the noise variance (Findings 183, 188, 189)
 
 Finding 176's rule needs the variance `v` of the cohort's own mean. Without it:
 * `two_years_never`: with two years no rule has a smaller guaranteed price than own experience, whatever it does with the two numbers.
@@ -9,6 +10,7 @@ Finding 176's rule needs the variance `v` of the cohort's own mean. Without it:
 * `years_unknown`: so own experience less a share `η ≤ 1/2` of that step, averaged over the ways to cut the years into three blocks, has a price of at most `(1 − η/3 + η²N/(12⌊N/3⌋))v`, at `η = 1/2` `15/16·v` or less, for every number of years from three on, every level and every claims law
   with a variance; the years' variances may differ.
 * `years_unknown_fitted`: the same towards a random tariff independent of the cohort's own years, such as the average of the other cohorts.
+* `weighted_unknown`: the volume-weighted mean (Finding 189), if the years can be cut into three blocks of nearly equal volume.
 -/
 
 open Finset MeasureTheory ProbabilityTheory
@@ -626,5 +628,96 @@ theorem years_unknown_fitted {N : ℕ} [NeZero N] (hN : 3 ≤ N) {x : ZMod N →
   rw [integral_add' (i3.const_mul _) (integrable_const _), integral_const_mul, integral_map ma (by fun_prop)]
   simp only [integral_const, probReal_univ, smul_eq_mul, one_mul]
   ring
+
+/-- The volume-weighted guard: own experience `Σ hₖzₖ` of three blocks of years with volume shares `h`, less a share `η` of the step from the three block means. -/
+noncomputable def weightedGuard (η : ℝ) (h z : Fin 3 → ℝ) : ℝ := ∑ k, h k * z k - η * step (yearVar z) ((∑ k, z k) / 3)
+
+/-- `a` the price's own part `v`, `V` the variance of the plain mean of the blocks, `u = μ²`: the two bounds on `A` give the same constant if `η ≤ (1 − ε)²/2`. -/
+lemma weighted_number {v V u A η ε : ℝ} (V0 : 0 < V) (u0 : 0 ≤ u) (e0 : 0 ≤ ε) (e1 : ε < 1) (hv : (1 - ε) ^ 2 * V ≤ v) (η0 : 0 ≤ η) (η1 : 2 * η ≤ (1 - ε) ^ 2)
+    (h1 : V / 6 - u / 3 ≤ A) (h2 : -(V / 2) ≤ A) : -(2 * η) * A ≤ v * u / (v + u) - η * V / 3 := by
+  have q0 : 0 < (1 - ε) ^ 2 := by have : 0 < 1 - ε := by linarith
+                                  positivity
+  have v0 : 0 < v := (mul_pos q0 V0).trans_le hv
+  have k1 := mul_le_mul_of_nonneg_left h1 η0
+  have k2 := mul_le_mul_of_nonneg_left h2 η0
+  have w : 2 * η * V ≤ v := (mul_le_mul_of_nonneg_right η1 V0.le).trans hv
+  have q1 : 2 * η ≤ 1 := η1.trans (by nlinarith)
+  rw [le_sub_iff_add_le, le_div_iff₀ (by positivity)]
+  rcases le_total u (2 * V) with a | a
+  · have : -(2 * η) * A + η * V / 3 ≤ 2 * η * u / 3 := by linarith
+    refine (mul_le_mul_of_nonneg_right this (by positivity)).trans ?_
+    nlinarith [mul_nonneg (mul_nonneg η0 u0) (sub_nonneg.2 a), mul_nonneg u0 (sub_nonneg.2 w), mul_nonneg (mul_nonneg u0 v0.le) (sub_nonneg.2 q1)]
+  · have : -(2 * η) * A + η * V / 3 ≤ 4 * η * V / 3 := by linarith
+    refine (mul_le_mul_of_nonneg_right this (by positivity)).trans ?_
+    nlinarith [mul_nonneg (sub_nonneg.2 a) (sub_nonneg.2 w), mul_nonneg u0 (sub_nonneg.2 w), mul_nonneg v0.le (sub_nonneg.2 a), mul_nonneg (mul_nonneg u0 v0.le) (sub_nonneg.2 q1), mul_nonneg (mul_nonneg V0.le v0.le) (sub_nonneg.2 q1)]
+
+/-- **The volume-weighted mean.** Three independent blocks of years, `x k` the noise of block `k`'s volume-weighted mean, any laws with a variance, shares `h k` of the volume within `ε/3` of a third;
+`v` the variance of own experience `Σ hₖ(μ + xₖ)`. With `0 ≤ η ≤ (1 − ε)²/2` the mean error is at most that of any fixed credibility, chosen knowing `μ` and `v`, plus `v − η(1/3 − ε − η/4)V`, `V` the variance of the blocks' plain mean,
+which lies between `v/(1 + ε)²` and `v/(1 − ε)²`; and at most `v + η(1 + ε + η/4)V`. -/
+theorem weighted_unknown {x : Fin 3 → Ω → ℝ} {τ h : Fin 3 → ℝ} (hi : iIndepFun x P) (h2 : ∀ t, MemLp (x t) 2 P) (m0 : ∀ t, ∫ ω, x t ω ∂P = 0)
+    (m2 : ∀ t, ∫ ω, x t ω ^ 2 ∂P = τ t) (h1 : ∑ k, h k = 1) {ε : ℝ} (hε : ∀ k, |3 * h k - 1| ≤ ε) (e1 : ε < 1) {v V : ℝ} (hv : v = ∑ k, h k ^ 2 * τ k) (hV : V = (∑ k, τ k) / 9) (V0 : 0 < V)
+    {η : ℝ} (η0 : 0 ≤ η) (η1 : 2 * η ≤ (1 - ε) ^ 2) (μ : ℝ) :
+    ((1 - ε) ^ 2 * V ≤ v ∧ v ≤ (1 + ε) ^ 2 * V) ∧
+    (∀ c, ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 + (v - η * (1 / 3 - ε - η / 4) * V)) ∧
+      ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ v + η * (1 + ε + η / 4) * V := by
+  have e0 : 0 ≤ ε := (abs_nonneg _).trans (hε 0)
+  have τ0 : ∀ t, 0 ≤ τ t := fun t => m2 t ▸ integral_nonneg fun _ => sq_nonneg _
+  have hh : ∀ k, (1 - ε) / 3 ≤ h k ∧ h k ≤ (1 + ε) / 3 := fun k => by have := abs_le.1 (hε k); constructor <;> linarith
+  have v1 : (1 - ε) ^ 2 * V ≤ v := by
+    rw [hv, hV, sum_div, mul_sum]
+    exact sum_le_sum fun k _ => by nlinarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (hh k).1 2) (τ0 k)]
+  have v2 : v ≤ (1 + ε) ^ 2 * V := by
+    rw [hv, hV, sum_div, mul_sum]
+    exact sum_le_sum fun k _ => by nlinarith [mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith [(hh k).1]) (hh k).2 2) (τ0 k)]
+  obtain ⟨F, B, A1, A2⟩ := three_facts hi h2 m0 m2 hV μ
+  set g : Ω → ℝ := fun ω => step (yearVar fun t => x t ω) (μ + (∑ t, x t ω) / 3) with hg
+  -- a linear combination of the noise: its square's mean
+  have lin : ∀ a : Fin 3 → ℝ, MemLp (fun ω => ∑ k, a k * x k ω) 2 P ∧ ∫ ω, (∑ k, a k * x k ω) ^ 2 ∂P = ∑ k, a k ^ 2 * τ k := fun a => by
+    refine ⟨memLp_finsetSum _ fun k _ => (h2 k).const_mul _, ?_⟩
+    rw [integral_sum_sq (Y := fun k ω => a k * x k ω) (hi.comp (fun k y => a k * y) fun k => by fun_prop) (fun k => (h2 k).const_mul _) fun k => by rw [integral_const_mul, m0, mul_zero]]
+    exact sum_congr rfl fun k _ => by simp only [mul_pow]; rw [integral_const_mul, m2]
+  obtain ⟨le, ee⟩ := lin h
+  obtain ⟨ld, dd⟩ := lin fun k => h k - 1 / 3
+  have dV : ∑ k, (h k - 1 / 3) ^ 2 * τ k ≤ ε ^ 2 * V := by
+    rw [hV, sum_div, mul_sum]
+    refine sum_le_sum fun k _ => ?_
+    have : (h k - 1 / 3) ^ 2 ≤ (ε / 3) ^ 2 := by have := abs_le.1 (hε k); exact sq_le_sq' (by linarith) (by linarith)
+    nlinarith [mul_le_mul_of_nonneg_right this (τ0 k)]
+  -- the imbalance costs at most `εV/2`
+  have cross : |∫ ω, (∑ k, (h k - 1 / 3) * x k ω) * g ω ∂P| ≤ ε * V / 2 := by
+    have V0' := V0.le
+    have q : √(ε ^ 2 * V) * √(V / 4) = ε * V / 2 := by
+      rw [← Real.sqrt_mul (by positivity), show ε ^ 2 * V * (V / 4) = (ε * V / 2) ^ 2 by ring, Real.sqrt_sq (by positivity)]
+    have k1 := integral_mul_le_sqrt ld F (dd.trans_le dV) B
+    have k2 := integral_mul_le_sqrt ld.neg F (by simpa only [Pi.neg_apply, neg_sq] using dd.trans_le dV) B
+    simp only [Pi.neg_apply, neg_mul, integral_neg] at k2
+    rw [q] at k1 k2
+    exact abs_le.2 ⟨by linarith, k1⟩
+  set A := ∫ ω, (∑ t, x t ω) / 3 * g ω ∂P with hA
+  have sp : ∫ ω, (∑ k, h k * x k ω) * g ω ∂P = A + ∫ ω, (∑ k, (h k - 1 / 3) * x k ω) * g ω ∂P := by
+    have im : MemLp (fun ω => (∑ t, x t ω) / 3) 2 P := by
+      simpa only [div_eq_inv_mul] using (memLp_finsetSum univ fun k _ => h2 k).const_mul (3 : ℝ)⁻¹
+    rw [hA, ← integral_add (integrable_mul₂ im F) (integrable_mul₂ ld F)]
+    refine integral_congr_ae (.of_forall fun ω => ?_)
+    simp only [sub_mul, sum_sub_distrib, ← mul_sum]; ring
+  have E : ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P = v - 2 * η * (∫ ω, (∑ k, h k * x k ω) * g ω ∂P) + η ^ 2 * ∫ ω, g ω ^ 2 ∂P := by
+    have e : ∀ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 = (∑ k, h k * x k ω) ^ 2 - 2 * η * ((∑ k, h k * x k ω) * g ω) + η ^ 2 * g ω ^ 2 := fun ω => by
+      have y : yearVar (fun k => μ + x k ω) = yearVar fun k => x k ω := by simp only [yearVar, Fin.sum_univ_three, Fintype.card_fin]; ring
+      have s : ∑ k, h k * (μ + x k ω) = μ + ∑ k, h k * x k ω := by simp only [mul_add, sum_add_distrib, ← sum_mul, h1, one_mul]
+      have m : (∑ k, (μ + x k ω)) / 3 = μ + (∑ k, x k ω) / 3 := by simp only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]; push_cast; ring
+      rw [weightedGuard, y, s, m]; simp only [hg]; ring
+    simp_rw [e]
+    have ig : Integrable (fun ω => 2 * η * ((∑ k, h k * x k ω) * g ω)) P := (integrable_mul₂ le F).const_mul _
+    rw [integral_add (integrable_sub₂ le.integrable_sq ig) (F.integrable_sq.const_mul _), integral_sub le.integrable_sq ig, integral_const_mul, integral_const_mul, ee, ← hv]
+  have L : ∫ ω, (weightedGuard η h (fun k => μ + x k ω) - μ) ^ 2 ∂P ≤ v - 2 * η * A + η * ε * V + η ^ 2 * V / 4 := by
+    rw [E, sp]
+    nlinarith [mul_le_mul_of_nonneg_left (abs_le.1 cross).1 η0, mul_le_mul_of_nonneg_left B (sq_nonneg η)]
+  refine ⟨⟨v1, v2⟩, fun c => ?_, by nlinarith [mul_le_mul_of_nonneg_left A2 η0]⟩
+  have q : 0 < (1 - ε) ^ 2 := pow_pos (by linarith) 2
+  have v0 : 0 < v := (mul_pos q V0).trans_le v1
+  have n := weighted_number V0 (sq_nonneg μ) e0 e1 v1 η0 η1 A1 A2
+  have b : v * μ ^ 2 / (v + μ ^ 2) ≤ (1 - c) ^ 2 * v + c ^ 2 * μ ^ 2 := by
+    rw [div_le_iff₀ (by positivity)]; nlinarith [sq_nonneg ((1 - c) * v - c * μ ^ 2)]
+  linarith
 
 end Credibility.KPrice
