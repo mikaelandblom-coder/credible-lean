@@ -67,6 +67,7 @@ import Credibility.Reserving.UltimatesPricing
 import Credibility.Reserving.UltimateBF
 import Credibility.Reserving.PooledPattern
 import Credibility.Core.TwoCohorts
+import Credibility.Core.ExpectedFit
 import Credibility.Core.Merging
 import Credibility.Distribution.PreTestNormal
 import Credibility.Core.CoreHenderson
@@ -87,6 +88,7 @@ import Credibility.Price.CorrPrice
 import Credibility.Fitting.ConeProjection
 import Credibility.Fitting.GroupWeights
 import Credibility.Models.Hierarchical
+import Credibility.Fitting.ExpectedFit
 import Credibility.Moments.HierarchicalMoments
 import Credibility.Fitting.GroupPoolWeights
 import Credibility.Fitting.HendersonMoments
