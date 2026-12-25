@@ -4107,14 +4107,65 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    (c) `next_loss_le` (every data set), `integral_next_loss_le` (mean over the claims, levels and drift fixed): `k` with a score no worse than own experience's, total kept (181, 184; 167, 178, 182 after adding the constant). If the drift is a shift common to all cohorts plus, for each cohort, at most a share `λ` of its level's distance to the average, away from it or towards it, the extra error is at most `λ(4R + 2√(2R))` times own experience's error against `m` (if the noise numbers are not too high on average),
    `R` the largest volume over the smallest: `6.8λ` at equal volumes, `26λ` at 1 to 5. It does not grow with how far apart the cohorts are. The bound is nearly attained in single data sets (0.99 of it, noise numbers chosen freely); on average at most 0.31 of it in 4164 worlds (reviewer, computed, script not kept; two years, volumes up to 10⁴ to 1, 2 to 50 cohorts, rare and dependent claims).
    **Which results survive.**
+
+   | result | next year's level |
+   |---|---|
+   | 164, 186 (no guarantee) | yes: a drift of zero is allowed, so the counterexamples stand; their guarantees (164 (b), the budget) hold for any target if own experience's error is measured against that target (by hand) |
+   | 167, 178, 181, 182 (price of choosing `k`) | drift of (b): unchanged, also against the best `k`. Drift of (c): the extra term, against own experience only. Any other drift: `robust_balanced_le` adds `2√2(√V + √Δ)√G`, against a fixed `k` `robust_price_le` adds `2(√2(√V + √Δ) + √U)√G`; `G` the drift's volume-weighted square after its common shift |
+   | 184 | the same. Levels that move *within* the fitted years are not covered by its index bound; they belong to the table error `Δ` of `robust_balanced_le`, and they raise the noise numbers |
+   | 173, 179 (gain shown for the average level) | drift of (b): yes. Away from the average: a yes need not reach next year. Towards it: still valid for a fixed `k` (by hand), not shown for the chosen one |
+   | 185 | yes, for any drift: it is about the year that followed |
+
+   **How much** (computed, `notes/next_level.py`, claims counts, five years, volumes 1 to 5, 20 claims a year on average, level spread 22 %, 600 portfolios, 500 cohorts; 50 cohorts within 3 points). Credibility's error, own experience = 100, against the average level of the five years 81 to 86, against next year's: no drift 81; an independent jump of 10 % 90; every cohort 10 % / 30 % further from the average 97 / 120; 10 % / 30 % closer 66 / 53; random walks with yearly steps of 3 % / 8 % 87 / 100; levels that wander around a fixed one (15 %, yearly memory 0.5) 90. Jumps and steps in per cent of the average level.
+   *Reading.* With random walks the gain is gone at steps of 8 %: the last level lies further out than the average of the past, and years apart count as noise. Recent years should then weigh more; no theorem here does that. A drift towards the average can cost in special cases (two cohorts, skewed noise, `+0.03λV`; reviewer).
+   **Can the data show it?** Whether the last table beat own experience in the year that followed: yes (185), any drift. Which drift comes *next* year: no; that assumes it resembles the past. In two of ten real tables distant years differ more than neighbouring ones (S237); S238 asked in which direction: three of ten tables told, two towards and one away, and that one is a single province; most cannot tell.
+   *Which is common?* A judgement, no source: regression towards the average and slow walks are both plausible in pricing, an exactly fixed level is not.
+   *Reviewed* by an agent that had not written it: no Lean statement false; the draft put moving levels into the wrong term, 173 in the wrong row, and called the bound of (c) far from sharp.
+   *Prior art* (§10dm): credibility with levels that change is old (Gerber & Jones 1975; Frees, Young & Luo 1999); not found: which law-free bounds on choosing `k` survive a drift.
 188. **The guard without a known noise variance: 6 % for any number of years, 10 % when it is divisible by three, instead of 1.8 %; a cap on what it can cost, and a tariff that may be fitted on the other cohorts** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 176).
    It needs one cohort with three or more years and no portfolio size; the guarantee is the same for normal and rare claims. Mostly a cap: a gain over own experience is proved only for a cohort within about half a standard error of its tariff. About the mean over the claims. The rule sees the cohort's separate years and the tariff.
    Setting and rule of 183: `y` the plain mean of the `T ≥ 3` independent years measured from the tariff, `v` its unknown variance, any laws with a variance, also different ones by year. Rate: `y − η·m·S/(S + m²)`, averaged over the `T` ways to cut `3⌊T/3⌋` consecutive years into three blocks (`m`, `S` the mean of the block means and its usual variance estimate); at three years `y − η·y·S/(S + y²)`. Now for any share `0 ≤ η ≤ 1/2` instead of `η = 1/8`. *Price*: mean error minus the best fixed credibility's.
    **Claim** (Lean, `years_unknown`). With `d = η²T/(12⌊T/3⌋)` (`η²/4` when `T` is divisible by three, at most `5η²/12`): the price is at most `(1 − η/3 + d)v` for every level, and the mean error at most `(1 + η + d)v`, wherever the cohort is.
+
+   | `η` | guaranteed price, three years / any number | largest found | largest loss against own experience, proved / found |
+   |---|---|---|---|
+   | 1/8 (183's rule) | 0.962 / 0.965 (was 0.982) | 0.960 | 13 % / 13 % |
+   | 1/4 | 0.932 / 0.943 | 0.922 | 27–28 % / 27 % |
+   | 1/2 | 0.896 / 0.938 | 0.855 | 56–60 % / 56 % |
+
+   (Largest found: `notes/years_unknown.py`, the same law every year, two points, at three years also three points; `η` = 1/2 at three to six and eight years, else three and five; the reviewer also took different laws by year, three to five and seven years, and found none larger. A search, no proof.) The price is largest at the tariff (computed). The loss is largest for a cohort far *below* its tariff with a rare large claim; at three years its bound is `(1 + η/2)²`, approached in the limit (by hand). Far *above* the tariff, with rare large claims, the largest loss found was 8 % at `η` = 1/2 (reviewer, two-point laws, three years).
+   **The step behind it** (Lean, `three_facts`). For three independent years with any laws, the mean of noise times step is at least `(v − 2μ²)/6`, `μ` the distance to the tariff. 183 had `v/6 − |μ|√v`: the loss in `μ` is of second order, not of first.
+   **A fitted tariff** (Lean, `years_unknown` with `fitted_tariff`). The tariff may be random as long as it is independent of the cohort's own years, for instance the average of the *other* cohorts, with any weights not computed from the cohort's own years and any unknown variances: the price against every fixed credibility towards that same tariff is unchanged. Summed over a portfolio of independent cohorts (by hand): the total error is at most that of the best fixed credibility towards the same averages, chosen cohort by cohort with levels and variances known, plus `(1 − η/3 + d)` times own experience's total error. This caps the loss; it does not show a gain. An average that contains the cohort's own years is not covered.
+   **Who does worse than with own experience.** At `η` = 1/2 not a cohort within 0.56 standard errors of the tariff when `T` is divisible by three, 0.50 at four years, 0.43 at five (by hand, from the bounds on the step inside the proof; the theorem alone gives less). None was found up to about 0.9 (computed); at three years one is worse at 1.0. Further out it can lose, up to the last column.
+   *What it needs.* Years independent of each other, the tariff independent of the cohort's own years. Common: skewed claims, unknown and unequal noise, three or more years. Not common: the plain mean of the years with unequal volumes (the volume-weighted one: 189), no year effect.
+   *For practice.* 6 to 10 % is still small next to what credibility gains where cohorts are alike; the point is that it needs no claims law, no variance and no large portfolio. No proposal for the default.
+   *Left.* The best rule (floors by hand 0.75 / 0.5 / 0.42 at 3 / 4 / 5 years, 183).
+   *Reviewed* by an agent that had not written it: no Lean statement false, no bound broken; the draft claimed 10 % for every number of years and left out how the tariff may be weighted.
+   *Prior art* (§10dn): regret of shrinking one normal mean is old (Magnus 2002; Hansen 2015); not found: a law-free one without a known variance.
+   <!-- novelty: N62 2026-12-25 -->
 189. **The guard without a known noise variance for the volume-weighted mean: it works if the years can be cut into three blocks of nearly equal volume** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 188).
    It needs one cohort with three or more years, no portfolio, and is the same for normal and rare claims. A cap on the loss against the best fixed credibility, not a gain. About the mean over the claims. 188 is for the plain mean of the years; a tariff uses the volume-weighted one.
    *Rule.* Cut the years into three blocks, from the volumes only, as equal in volume as possible. `x₁, x₂, x₃` the blocks' volume-weighted means measured from the tariff, `h₁, h₂, h₃` their shares of the volume, `y = Σhₖxₖ` own experience, `m` the plain mean of the three, `S = Σ(xₖ − m)²/6`. Rate: tariff `+ y − η·m·S/(S + m²)`. `ε` = the largest `|3hₖ − 1|`: how far a share is from a third, relatively. The table's `η` is the smaller of `(1 − ε)²/2` and `2(1/3 − ε)`.
    **Claim** (Lean, `weighted_unknown`). Years independent with one level, any laws with a variance, also different by year; `v` the unknown variance of `y`, `V` that of `m` (between `v/(1 + ε)²` and `v/(1 − ε)²`). For `0 ≤ η ≤ (1 − ε)²/2` the mean error is at most that of any fixed credibility, chosen knowing the level and `v`, plus `v − η(1/3 − ε − η/4)V`; and at most `v + η(1 + ε + η/4)V`. So the guaranteed price is below own experience's when `ε < 1/3 − η/4`. At `ε = 0` it is 188's. Since 190 Lean states it for the years themselves, as a corollary of `cuts_unknown`, which also has the bound on the error; the range of `V` is by hand now.
+
+   | `ε` | `η` | guaranteed price (found) | largest error against own experience, proved (found) |
+   |---|---|---|---|
+   | 0 | 0.50 | 0.896 (0.855) | 1.56 (1.56) |
+   | 0.05 | 0.45 | 0.930 (0.867) | 1.58 (1.53) |
+   | 0.10 | 0.41 | 0.956 (0.880) | 1.60 (1.50) |
+   | 0.20 | 0.27 | 0.988 (0.920) | 1.53 (1.36) |
+
+   (`notes/weighted_guard.py`; found: three two-point laws with free variances, a search and no proof.)
+   *Why.* Own experience's noise is the plain mean's plus `Σ(hₖ − 1/3)·noiseₖ`, whose root mean square is at most `ε√V`; the step's is at most `√V/2`.
+   **How even can blocks be?** (simulated volumes, not real data; same script: year volumes lognormal around one size, best of all cuts.) Share of cohorts whose guaranteed price is at most 0.97, at a spread of 10 % / 30 % between years: three years 78 / 16 %; four 0 / 10; five 0 / 25; six 100 / 89; seven 8 / 95; eight 17 / 98; nine 100 / 100; ten 94 / 100. So it is for six or nine years; for ten if the volumes vary a little; for seven and eight only if they vary clearly (30 %); for three only if they are even. Four and five seldom split well.
+   *Fitted tariff:* as in 188, by the same argument for each value of the tariff: independent of the cohort's own claims, such as the average of the other cohorts (by hand; volumes given).
+   *What it needs.* Common: skewed claims, unknown and unequal noise. Not always: six years with one level, no trend and no year effect (for an effect common to all, index the years first; not proved here). Volumes are taken as given, not as informative about the claims.
+   *For practice.* Guaranteed: 10 % with equal blocks, 7 % at `ε` = 0.05, 4 % at 0.10, 1 % at 0.20. No proposal for the default.
+   *Settled by 190* for four and five years: the step averaged over cuts that leave years out.
+   *Left.* The term in `ε` is crude: found prices rise by 0.01, 0.03 and 0.07 at `ε` = 0.05, 0.10 and 0.20, proved ones by 0.03, 0.06 and 0.09.
+   *Reviewed* by an agent that had not written it: no bound broken; the draft said "six years or more", which seven and eight years of like volume contradict.
+   *Prior art:* as 188 (§10dn).
+   <!-- novelty: N62 2026-12-25 -->
 190. **One guard for any volumes and any number of years from three on, with a guarantee computed from the volumes alone (it can be nil)** (2026-12-25; roadmap §2p item 6; `Selection/YearsUnknown.lean`; → 183, 188, 189; 183 (b), 188 and 189 are now special cases, 189's error bound through `cuts_unknown`).
    It needs one cohort with three or more separate years and no portfolio; the guarantee is the same for normal and rare claims. A cap on the loss against the best fixed credibility, not a gain. About the mean over the claims. No noise variance is needed.
    *Rule.* Take any list of cuts of some or all of the years into three blocks, chosen from the volumes only. Each cut `q` gives a step `m·S/(S + m²)` from its three volume-weighted block means, measured from the tariff (`m` their plain mean, `S` its usual variance estimate). Rate: own experience (volume-weighted) less `Σ a_q·step_q`, `a_q ≥ 0`.
@@ -4139,54 +4190,3 @@ Equation numbers refer to `thesis/original/main.tex` as compiled.
    *Reviewed* by an agent that had not written it: no Lean statement false or vacuous, no bound broken in 1612 searches (three to six years, laws different by year, up to 29 cuts); the draft hid how often the guarantee is nil and called the whole programme linear.
    *Prior art:* as 188 (§10dn).
    <!-- novelty: N62 2026-12-25 -->
-
-   | `ε` | `η` | guaranteed price (found) | largest error against own experience, proved (found) |
-   |---|---|---|---|
-   | 0 | 0.50 | 0.896 (0.855) | 1.56 (1.56) |
-   | 0.05 | 0.45 | 0.930 (0.867) | 1.58 (1.53) |
-   | 0.10 | 0.41 | 0.956 (0.880) | 1.60 (1.50) |
-   | 0.20 | 0.27 | 0.988 (0.920) | 1.53 (1.36) |
-
-   (`notes/weighted_guard.py`; found: three two-point laws with free variances, a search and no proof.)
-   *Why.* Own experience's noise is the plain mean's plus `Σ(hₖ − 1/3)·noiseₖ`, whose root mean square is at most `ε√V`; the step's is at most `√V/2`.
-   **How even can blocks be?** (simulated volumes, not real data; same script: year volumes lognormal around one size, best of all cuts.) Share of cohorts whose guaranteed price is at most 0.97, at a spread of 10 % / 30 % between years: three years 78 / 16 %; four 0 / 10; five 0 / 25; six 100 / 89; seven 8 / 95; eight 17 / 98; nine 100 / 100; ten 94 / 100. So it is for six or nine years; for ten if the volumes vary a little; for seven and eight only if they vary clearly (30 %); for three only if they are even. Four and five seldom split well.
-   *Fitted tariff:* as in 188, by the same argument for each value of the tariff: independent of the cohort's own claims, such as the average of the other cohorts (by hand; volumes given).
-   *What it needs.* Common: skewed claims, unknown and unequal noise. Not always: six years with one level, no trend and no year effect (for an effect common to all, index the years first; not proved here). Volumes are taken as given, not as informative about the claims.
-   *For practice.* Guaranteed: 10 % with equal blocks, 7 % at `ε` = 0.05, 4 % at 0.10, 1 % at 0.20. No proposal for the default.
-   *Settled by 190* for four and five years: the step averaged over cuts that leave years out.
-   *Left.* The term in `ε` is crude: found prices rise by 0.01, 0.03 and 0.07 at `ε` = 0.05, 0.10 and 0.20, proved ones by 0.03, 0.06 and 0.09.
-   *Reviewed* by an agent that had not written it: no bound broken; the draft said "six years or more", which seven and eight years of like volume contradict.
-   *Prior art:* as 188 (§10dn).
-   <!-- novelty: N62 2026-12-25 -->
-
-   | `η` | guaranteed price, three years / any number | largest found | largest loss against own experience, proved / found |
-   |---|---|---|---|
-   | 1/8 (183's rule) | 0.962 / 0.965 (was 0.982) | 0.960 | 13 % / 13 % |
-   | 1/4 | 0.932 / 0.943 | 0.922 | 27–28 % / 27 % |
-   | 1/2 | 0.896 / 0.938 | 0.855 | 56–60 % / 56 % |
-
-   (Largest found: `notes/years_unknown.py`, the same law every year, two points, at three years also three points; `η` = 1/2 at three to six and eight years, else three and five; the reviewer also took different laws by year, three to five and seven years, and found none larger. A search, no proof.) The price is largest at the tariff (computed). The loss is largest for a cohort far *below* its tariff with a rare large claim; at three years its bound is `(1 + η/2)²`, approached in the limit (by hand). Far *above* the tariff, with rare large claims, the largest loss found was 8 % at `η` = 1/2 (reviewer, two-point laws, three years).
-   **The step behind it** (Lean, `three_facts`). For three independent years with any laws, the mean of noise times step is at least `(v − 2μ²)/6`, `μ` the distance to the tariff. 183 had `v/6 − |μ|√v`: the loss in `μ` is of second order, not of first.
-   **A fitted tariff** (Lean, `years_unknown` with `fitted_tariff`). The tariff may be random as long as it is independent of the cohort's own years, for instance the average of the *other* cohorts, with any weights not computed from the cohort's own years and any unknown variances: the price against every fixed credibility towards that same tariff is unchanged. Summed over a portfolio of independent cohorts (by hand): the total error is at most that of the best fixed credibility towards the same averages, chosen cohort by cohort with levels and variances known, plus `(1 − η/3 + d)` times own experience's total error. This caps the loss; it does not show a gain. An average that contains the cohort's own years is not covered.
-   **Who does worse than with own experience.** At `η` = 1/2 not a cohort within 0.56 standard errors of the tariff when `T` is divisible by three, 0.50 at four years, 0.43 at five (by hand, from the bounds on the step inside the proof; the theorem alone gives less). None was found up to about 0.9 (computed); at three years one is worse at 1.0. Further out it can lose, up to the last column.
-   *What it needs.* Years independent of each other, the tariff independent of the cohort's own years. Common: skewed claims, unknown and unequal noise, three or more years. Not common: the plain mean of the years with unequal volumes (the volume-weighted one: 189), no year effect.
-   *For practice.* 6 to 10 % is still small next to what credibility gains where cohorts are alike; the point is that it needs no claims law, no variance and no large portfolio. No proposal for the default.
-   *Left.* The best rule (floors by hand 0.75 / 0.5 / 0.42 at 3 / 4 / 5 years, 183).
-   *Reviewed* by an agent that had not written it: no Lean statement false, no bound broken; the draft claimed 10 % for every number of years and left out how the tariff may be weighted.
-   *Prior art* (§10dn): regret of shrinking one normal mean is old (Magnus 2002; Hansen 2015); not found: a law-free one without a known variance.
-   <!-- novelty: N62 2026-12-25 -->
-
-   | result | next year's level |
-   |---|---|
-   | 164, 186 (no guarantee) | yes: a drift of zero is allowed, so the counterexamples stand; their guarantees (164 (b), the budget) hold for any target if own experience's error is measured against that target (by hand) |
-   | 167, 178, 181, 182 (price of choosing `k`) | drift of (b): unchanged, also against the best `k`. Drift of (c): the extra term, against own experience only. Any other drift: `robust_balanced_le` adds `2√2(√V + √Δ)√G`, against a fixed `k` `robust_price_le` adds `2(√2(√V + √Δ) + √U)√G`; `G` the drift's volume-weighted square after its common shift |
-   | 184 | the same. Levels that move *within* the fitted years are not covered by its index bound; they belong to the table error `Δ` of `robust_balanced_le`, and they raise the noise numbers |
-   | 173, 179 (gain shown for the average level) | drift of (b): yes. Away from the average: a yes need not reach next year. Towards it: still valid for a fixed `k` (by hand), not shown for the chosen one |
-   | 185 | yes, for any drift: it is about the year that followed |
-
-   **How much** (computed, `notes/next_level.py`, claims counts, five years, volumes 1 to 5, 20 claims a year on average, level spread 22 %, 600 portfolios, 500 cohorts; 50 cohorts within 3 points). Credibility's error, own experience = 100, against the average level of the five years 81 to 86, against next year's: no drift 81; an independent jump of 10 % 90; every cohort 10 % / 30 % further from the average 97 / 120; 10 % / 30 % closer 66 / 53; random walks with yearly steps of 3 % / 8 % 87 / 100; levels that wander around a fixed one (15 %, yearly memory 0.5) 90. Jumps and steps in per cent of the average level.
-   *Reading.* With random walks the gain is gone at steps of 8 %: the last level lies further out than the average of the past, and years apart count as noise. Recent years should then weigh more; no theorem here does that. A drift towards the average can cost in special cases (two cohorts, skewed noise, `+0.03λV`; reviewer).
-   **Can the data show it?** Whether the last table beat own experience in the year that followed: yes (185), any drift. Which drift comes *next* year: no; that assumes it resembles the past. In two of ten real tables distant years differ more than neighbouring ones (S237); S238 asked in which direction: three of ten tables told, two towards and one away, and that one is a single province; most cannot tell.
-   *Which is common?* A judgement, no source: regression towards the average and slow walks are both plausible in pricing, an exactly fixed level is not.
-   *Reviewed* by an agent that had not written it: no Lean statement false; the draft put moving levels into the wrong term, 173 in the wrong row, and called the bound of (c) far from sharp.
-   *Prior art* (§10dm): credibility with levels that change is old (Gerber & Jones 1975; Frees, Young & Luo 1999); not found: which law-free bounds on choosing `k` survive a drift.
