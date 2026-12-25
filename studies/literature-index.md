@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-660 papers: 160 full text, 375 abstract only, 93 not read, 32 not stated; 144 in references.tex.
+660 papers: 160 full text, 376 abstract only, 92 not read, 32 not stated; 144 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -251,7 +251,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Goulet, Forgues & Lu | 2006 | Credibility for severity revisited | §7, §10ca | full text | no |
 | Grace | 2023 | Loss ratio dynamics | §10bc | abstract only | no |
 | Granger & Ramanathan | 1984 | Improved methods of combining forecasts | §10u | not read | no |
-| Greenshtein, Mantzura & Ritov | 2019 | Nonparametric empirical Bayes improvement of shrinkage estimators with applications to time series | §10ct | abstract only | no |
+| Greenshtein, Mantzura & Ritov | 2019 | Nonparametric empirical Bayes improvement of shrinkage estimators with applications to time series | §10ct, §10dm | abstract only | no |
 | Grubbs | 1948 | Rao, C.R. (1970) | §10dk | abstract only | no |
 | Gruber | 1990 | Regression Estimators: A Comparative Study | §10cv | full text | no |
 | Gómez-Déniz, Pérez-Sánchez & Vázquez-Polo | 2006 | On the use of posterior regret Γ-minimax actions to obtain credibility premiums | §10bu | abstract only | no |
@@ -317,7 +317,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Johnson, N. L. | 1957 | Uniqueness of a result in the theory of accident proneness | §10as | abstract only | yes |
 | Johnson | 1967 | Note on a Uniqueness Relation in Certain Accident Proneness Models | §10as | abstract only | no |
 | Jones & Copas | 1986 | On the robustness of shrinkage predictors in regression to differences between past and future data | §10bi, §10ah | abstract only | yes |
-| Jones & Copas | 1987 | Empirical assessment of the applicability of shrinkage predictors in regression when past and future data differ | §10dk | abstract only | no |
+| Jones & Copas | 1987 | Empirical assessment of the applicability of shrinkage predictors in regression when past and future data differ | §10dk, §10dm | abstract only | no |
 | Journal, and Mashayekhi | 2002 | On asymptotic optimality in empirical Bayes credibility | §10ct | abstract only | no |
 | Ju, Wahlberg & Hjalmarsson | 2025 | Excess mean squared error of empirical Bayes estimators | §10co | abstract only | no |
 | Ju, Wang, He, Wahlberg & Hjalmarsson | 2026 | Improved local performance robustness of the XMSE-matching Bayes estimator over the empirical Bayes estimator | §10cd | full text | no |
@@ -374,7 +374,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Ledoit & Wolf | 2004 | Honey, I shrunk the sample covariance matrix | §1, §10aj | abstract only | yes |
 | Ledoit & Wolf | 2017 | Nonlinear shrinkage of the covariance matrix for portfolio selection: Markowitz meets Goldilocks | §1 | abstract only | yes |
 | Ledolter, Klugman & Lee | 1991 | Credibility models with time-varying trend components | §10, §10b, §10g | full text | no |
-| Ledolter & Lee | 1993 | Analysis of many short time sequences: forecast improvements achieved by shrinkage | §10bc | not read | no |
+| Ledolter & Lee | 1993 | Analysis of many short time sequences: forecast improvements achieved by shrinkage | §10bc, §10dm | abstract only | no |
 | Ledolter-Klugman-Lee | 1991 | Credibility Models with Time-Varying Trend Components | §10av | not stated | no |
 | Lee & Nelder | 1996 | Hierarchical Generalized Linear Models | §10df | abstract only | no |
 | Lee & Shi | 2019 | A dependent frequency–severity approach to modeling longitudinal insurance claims | §10ag | not read | no |

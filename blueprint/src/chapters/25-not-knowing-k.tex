@@ -1232,3 +1232,37 @@ Weights $c_j \in [0,1]$ fixed beforehand ($c_j = k/(w_j + k)$ for one $k$) again
   A different question from Theorem~\ref{thm:GainAll}: it judges the table made from the years before, in the year that followed, shocks and drift included. Computed: from about 500 cohorts for claims counts, 1000 for capped amounts, 100 to 200 with three years in a row; claims that depend on each other within a cohort can break it.
 % novelty: N60 2026-12-25
 \end{remark}
+
+\section{When the target is next year's level}
+
+\begin{theorem}[A drift that knows nothing]\label{thm:NextIndep}
+  \lean{Credibility.KPrice.next_loss_eq,
+        Credibility.KPrice.next_loss_indep}
+  \leanok
+  Next year's level is $\mu_j + \delta_j$. New table less own experience: the difference in error is the one against $\mu$ plus $2\sum w_j(y_j - r_j)\delta_j$. If each $\delta_j$ has mean zero and is independent of $y_j - r_j$, the mean difference is unchanged.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Expand the squares; the mean of a product of independent variables is the product of the means.
+\end{proof}
+
+\begin{theorem}[A drift in proportion to the distance]\label{thm:NextLevel}
+  \lean{Credibility.KPrice.shrink_le_mul,
+        Credibility.KPrice.sum_shrink_le,
+        Credibility.KPrice.next_loss_le,
+        Credibility.KPrice.integral_next_loss_le}
+  \leanok
+  \uses{thm:NextIndep, def:OwnScore}
+  Total kept, $k$ with a score no worse than own experience's, volumes within a factor $R$, and $|\delta_j - \bar\delta| \le \lambda|\mu_j - \bar\mu|$. If noise numbers and own experience's error have means at most $S$ and $V$, the mean extra error is at most $\lambda\bigl(4RS + 2\sqrt{2RS}\sqrt V\bigr)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:NextIndep}
+  With $c_j$ the share taken away and $x_j$ the distance of $y_j$ to the average, the score gives $\sum c_jw_jx_j^2 \le 2R\sum s_j$. A shift common to all drops out. The rest is at most $2\lambda\sum c_jw_j|x_j|(|x_j| + |\varepsilon_j - \bar\varepsilon|)$; then Cauchy--Schwarz.
+\end{proof}
+
+\begin{remark}[Finding 187]\label{rem:NextLevel}
+  \uses{thm:NextLevel, rem:YearGain}
+  The bounds on the price of choosing $k$ hold for next year's tariff if the drift does not depend on the data, with an extra term otherwise. A gain shown for the average level need not reach next year. Computed (500 cohorts, five years): error $81$ against own experience's $100$ without drift, $97$ if every cohort moves $10\,\%$ further from the average, $66$ if it moves $10\,\%$ closer.
+% novelty: N61 2026-12-25
+\end{remark}

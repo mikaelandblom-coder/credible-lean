@@ -184,6 +184,7 @@ import Credibility.Selection.TablePrice
 import Credibility.Selection.CellNoise
 import Credibility.Selection.RobustTable
 import Credibility.Selection.YearIndex
+import Credibility.Selection.NextLevel
 import Credibility.Selection.NextYear
 import Credibility.Fitting.LineResiduals
 import Credibility.Moments.LineResidualsMoments
