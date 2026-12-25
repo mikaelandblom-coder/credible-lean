@@ -4833,10 +4833,9 @@ others already say, the best factor can exceed one or turn negative while the
 blend stays smooth, ignoring the correlation costs up to a factor that depends
 only on the correlation table ($33\%$ for two cohorts at $\rho = 0.5$), balance
 is no longer free, and the blend form itself can lose against the best
-linear predictor. On the four public data sets the correlation between cohorts
-mattered more for the risk of a total than for any cohort's rate: the gains in
-rates came from a common trend (Hachemeister), unequal noise variances
-(workers' compensation) and correlation between layers (Wisconsin), not from
+linear predictor. On the crop data, the one public set of the four with noise correlated between cohorts beyond a common year effect, that correlation
+mattered for the risk of a total and did not help next year's county rates. What moved the rates on the others was a noise variance per cohort
+(Hachemeister; workers' compensation, within chance) and blending by layer (Wisconsin), not
 cross-cohort correlation.
 
 \paragraph{The costs at a glance.}
@@ -4895,9 +4894,10 @@ one example by hand.
     (\hb{res:ultSE}{151}, Section~\ref{sec:reserving}). If the cohorts' loss ratios move together
     by accident year, give the fit a mean per accident year or a fitted trend
     (\hb{res:sharedFree}{44}, Section~\ref{sec:blup}).
-  \item \emph{Which cohorts?} Merge or group only if a held-out check
-    confirms it. Cohorts chosen from the same data look better in sample
-    than they are (Section~\ref{sec:cohorts}, \hb{res:heldout}{104}).
+  \item \emph{Which cohorts?} Take groups from labels known before the data are seen. Cohorts chosen from the same data look better in sample
+    than they are: with no groups at all the best cut still seems to gain at least about $(2/\pi)(J-1)$ times the noise (normal noise, equal volumes; \hb{res:cutFloor}{107}), and merging two
+    cohorts because their gap looks small can be worse than both fixed choices (\finding{43}). A held-out year gives an unbiased comparison of two
+    groupings fixed before it is seen, but a noisy one (\hb{res:heldout}{104}, Section~\ref{sec:cohorts}).
   \item \emph{Does the correlation matter?} First compute the level share
     $M/(M+N)$ from a first fit: if a held-out year's error is mostly that
     year's noise, no model of the correlation can pay on next year's rates
@@ -4918,7 +4918,7 @@ one example by hand.
     (Sections~\ref{sec:unequal}--\ref{sec:vector}). Fit the richer $K$ only
     if its gain exceeds its price (\hb{res:bsPrice}{74}).
   \item \emph{Are the claims skewed?} Large losses make the fitted variances
-    noisy. Cap or split the claims into layers (\hb{res:capCut}{133}) and
+    noisy (\hb{res:varQuad}{82}). Cap or split the claims into layers (\hb{res:layers}{126}, \hb{res:capCut}{133}) and
     estimate the fourth cumulants rather than testing for normality
     (Section~\ref{sec:beyond}).
   \item \emph{Is the fitted $\hat K$ safe to use?} Positive definite is not well
@@ -4928,49 +4928,49 @@ one example by hand.
     by a plausible amount, say its standard error across periods. If they move more
     than the decision can bear, fewer parameters or damping come before a richer $\hat K$
     (Section~\ref{sec:estimation}). These are checks, not tests with a threshold.
-  \item \emph{Fit and report.} Fit with credibility-weighted variances. With
-    strong correlation, and when rates are not shifted afterwards, use the best
-    linear predictor on the same $\hat K$ (\hb{res:blup}{30}); with one fitted correlation it is three
+  \item \emph{Fit and report.} The fit of Section~\ref{sec:estimation} is a starting point, not a proved best fit: its $\hat K$ is positive
+    definite without tuning, and its trust in a cohort's own variance is capped (\hb{res:vcKappa}{84}), but no bound on its loss against own
+    experience exists (\finding{186}). Scaling the adjustments back to a budget gives one, for any fit (\finding{170}).
+    With the true $K$ the best linear predictor is never worse than the blend (\hb{res:blup}{30}); on a fitted $\hat K$ which of the two is better is an open question
+    (\S\ref{sec:open}). With one fitted correlation it is three
     weighted means and differs from the blend only through unequal noise in
     the cohort estimates, which unequal volumes alone create
     (\hb{res:blup_equicorr}{35}). Report the own-data weight $c_j$ next to
-    $z_j$, and don't clip (\hb{res:clipZ}{16}).
+    $z_j$. A $z_j$ outside $[0, 1]$ is not an error: where the best factor lies outside, clipping it costs; where it lies
+    inside, clipping cannot hurt, for a factor that does not depend on the cohort's own data (\hb{res:clipZ}{16}).
   \item \emph{Balance.} If balance is required, shift all rates
-    (\hb{res:commonShift}{12}): against any other balanced correction it loses
+    (\hb{res:commonShift}{12}): with the true moments it loses against any other balanced correction
     at most what the blend loses against the best linear predictor. The shift
     trades the fit's portfolio level for the target's (Section~\ref{sec:balance}).
 \end{enumerate}
 
 \paragraph{How much information the correlation has.}
 
-With $T$ periods, a correlation between cohorts is estimated from $T$ cross-sections:
-the cross-products of different pairs in one period share that period's shocks, so more
-cohorts add pairs but not independent periods. A pooled $\hat\rho$ over
-$J$ cohorts is therefore still only as certain as a handful of years allows, and short
-histories (as in all four data sets, Section~\ref{sec:data}) leave it uncertain
-(\finding{64}). This is a reading of the estimator, not a proved bound on its variance.
+Correlated noise comes from shocks that the cohorts share within a period, so $T$ periods show such a shock only $T$ times,
+however many cohorts there are. A pooled $\hat\rho$ that is clearly positive is therefore still uncertain with the short
+histories of most of the data here (Section~\ref{sec:data}). Without any correlation it is different: with equal volumes and normal noise the variance
+of the pooled $\hat\rho$ is about $2/(J(J-1)(T-1))$, so many cohorts do help to see that $\rho$ is near zero (\finding{57}, \finding{58}).
 
 \paragraph{What is not settled.}
 
-The recommendations for fitted models rest on
-simulation in the worlds described in Appendix~\ref{app:studies}, not on
-theorems. The fit has no hand-set shrinkage parameter but does assume one common
+For known moments the statements above are proved; for a fitted model fewer are. Proved are the first-order
+price of fitting Bühlmann--Straub (\hb{res:bsPrice}{74}), what a wrong $k$ costs (\hb{res:shareLost}{57}), that the error a best linear predictor states about itself is on
+average too small, under unbiased moments (\hb{res:statedError}{63}), and that a budget on the adjustments bounds the loss against own experience for any fit (\finding{170}).
+Not proved is that the fit of Section~\ref{sec:estimation} is better than its rivals. It was chosen by simulation, which is no evidence about your portfolio, and it
+has no bound of its own (\finding{186}). It assumes one common
 correlation, clips $\hat\rho$ at $0$ although the theory allows a negative one,
-and has no unbiasedness theorem for its credibility-weighted variances;
-$\hat\rho$ is biased and the rates are robust to it in simulation only. The monthly world is not anchored to real data; four
+and has no unbiasedness theorem for its credibility-weighted variances. Section~\ref{sec:open} lists the questions that simulation has raised and not answered. Four
 public data sets have been fitted (Section~\ref{sec:data}). Three are fully developed and
 workers' compensation possibly is not, so
 the advice on immature years (Section~\ref{sec:reserving}) is tested only on CAS Schedule P, not on
 other real data. The error of one development pattern fitted on the whole portfolio does act
 as a factor common to all cohorts in their newest periods, so a fitted $\hat C$ or
-$\hat\rho$ is positive even with no market shock; with similar levels it leaves the weights alone
+$\hat\rho$ is positive on average even with no market shock; with equal levels it leaves the weights alone
 and adds to every cohort's error (\finding{91}). That is exact when the pattern comes from data
 outside the pricing cells (\hb{res:patternExact}{111}) and first order when it is fitted on the
-pricing triangles themselves, where one simulated check supports it (\study{143}); how pooling
+pricing triangles themselves (\study{143} is a simulated example that agrees); how pooling
 trades this against cohorts whose true patterns differ is not known. Guarantees for the fitted crossed-level and group
-models (REML on cell means is tested, \study{69}--\study{71}, \study{77}) and the cost of
-choosing cohorts from the same data are open (Section~\ref{sec:open}). Choosing on held-out
-years whether to clip $\hat z_j$ made no difference in the worlds tried (\study{95}).
+models and the cost of choosing cohorts from the same data are open (Section~\ref{sec:open}).
 
 \paragraph{What comes next.}
 
