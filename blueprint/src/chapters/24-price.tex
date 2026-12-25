@@ -680,6 +680,97 @@ the chapters on moments and cumulants.
 % novelty: N42 2026-12-24
 \end{remark}
 
+\subsection*{When pulling a noise variance lowers the error of the rate}
+
+\begin{theorem}[Full pooling: a ceiling for any claims law]\label{thm:ShrinkRates_ceiling}
+  \lean{Credibility.NoiseMisstated.price_eq, Credibility.NoiseMisstated.integral_pooled_rate_sq, Credibility.NoiseMisstated.price_le_ratio, Credibility.NoiseMisstated.price_eq_ratio,
+        Credibility.NoiseMisstated.price_le_of_within}
+  \leanok
+  \uses{thm:NoiseShrink, thm:noiseMisstated}
+  Level and noise uncorrelated with second moments $\tau^2$, $v$; collective mean known; a variance $p > 0$ given. The rate with factor $\tau^2/(\tau^2 + p)$ has the best linear rule's error $\tau^2v/(\tau^2 + v)$ times
+  at most $1 + (p - v)^2/(4pv)$, with equality at $\tau^2 = p$. If $p$ is within a factor $H$ of $v$, at most $1 + (H - 1)^2/(4H)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  $4p\tau^2 \le (\tau^2 + p)^2$.
+\end{proof}
+
+\begin{theorem}[Pulling helps when the pool is close]\label{thm:ShrinkRates_band}
+  \lean{Credibility.NoiseMisstated.price_pull_le, Credibility.NoiseMisstated.price_pull_le_up, Credibility.NoiseMisstated.integral_price_pull_le,
+        Credibility.NoiseMisstated.integral_price_pull_le_of_band, Credibility.NoiseMisstated.integral_price_own_lt_pool,
+        Credibility.NoiseMisstated.integral_rate_sq_of_indep, Credibility.NoiseMisstated.integral_rate_sq_pull_le}
+  \leanok
+  \uses{thm:NoiseShrink, thm:SafeShrink}
+  $s \ge 0$ with $\mathbb Es \le v$ and lower semivariance at least $\sigma^2v^2$, $p \le (1 + \sigma)v$, $v \le (1 + \sigma)p$. Then the mean price of $Ws + (1 - W)p$ is at most that of $s$ for every $W \in [0, 1]$ and every $\tau^2$.
+  If $\mathbb E(s - v)^2 \le \kappa v^2 < (z(p)(p - v))^2$, full pooling costs more than $s$. If $s$ is independent of level and noise, the mean price is the rate's error in excess of the best linear rule's.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkRates_ceiling, thm:NoiseShrink, thm:SafeShrink}
+  $p \le v$: the factor is convex in the variance, so below $v$ the root of the price is at most the mix of the two roots. $p \ge v$: in every data set the excess is at most a multiple of $s - v$ plus a multiple of
+  $(p - v)^2 - (v - s)_+^2$, both with means at most zero.
+\end{proof}
+
+\begin{theorem}[An example: two worlds with the same data]\label{thm:ShrinkRates_twins}
+  \lean{Credibility.NoiseMisstated.YesNo, Credibility.NoiseMisstated.YesNo.mean, Credibility.NoiseMisstated.YesNo.years, Credibility.NoiseMisstated.YesNo.data, Credibility.NoiseMisstated.YesNo.m,
+        Credibility.NoiseMisstated.YesNo.tau, Credibility.NoiseMisstated.YesNo.pool, Credibility.NoiseMisstated.YesNo.own, Credibility.NoiseMisstated.YesNo.ownVar, Credibility.NoiseMisstated.YesNo.err,
+        Credibility.NoiseMisstated.YesNo.first, Credibility.NoiseMisstated.YesNo.second, Credibility.NoiseMisstated.same_data_opposite_sign}
+  \leanok
+  \uses{thm:noiseMisstated}
+  Two yes/no years per cohort. Claim probability $1/25$ or $1$ (shares $5/6$, $1/6$), against $0$ or $21/25$ (shares $16/21$, $5/21$): the same law of the data, mean, $\tau^2$ and mean noise variance. Pooling fully or half
+  way costs more than the own estimate in the first and less in the second.
+\end{theorem}
+\begin{proof}
+  \leanok
+  Two years show two moments of the claim probability; the errors differ in the third. Rational arithmetic.
+\end{proof}
+
+\begin{theorem}[The error given the noise]\label{thm:ShrinkHeavy_rate}
+  \lean{Credibility.NoiseMisstated.integral_rate_sq}
+  \leanok
+  Level $\theta$ with mean zero, independent of the years; factor $z$ and noise $\varepsilon$ of the mean functions of the years. Then $\mathbb E(z(\theta + \varepsilon) - \theta)^2 = \mathbb E[z^2\varepsilon^2 + (1 - z)^2\tau^2]$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  The cross term has the factor $\mathbb E\theta = 0$.
+\end{proof}
+
+\begin{theorem}[The own variance knows the own mean's error]\label{thm:ShrinkHeavy_cov}
+  \lean{Credibility.NoiseMisstated.covariance_mean_sq_sigHat}
+  \leanok
+  \uses{thm:variance_quadForm_of_sources, lem:sigForm_mul}
+  Independent years with variance $\sigma^2/w_t$ and fourth cumulant $\kappa/w_t^3$, $w = \sum w_t$, $\varepsilon$ the noise of the volume-weighted mean: $\operatorname{cov}(\varepsilon^2, \hat\sigma^2) = \kappa/w^2$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:variance_quadForm_of_sources, lem:sigForm_mul, lem:Cumulants_memLp_quadForm}
+  Polarize the variance of a quadratic form; the part in $\sigma^4$ is zero since residuals do not see the mean.
+\end{proof}
+
+\begin{theorem}[An exactly right pool can cost any multiple]\label{thm:ShrinkHeavy_unbounded}
+  \lean{Credibility.NoiseMisstated.yearMean, Credibility.NoiseMisstated.measurable_yearMean, Credibility.NoiseMisstated.measurable_yearVar,
+        Credibility.NoiseMisstated.yearVar_single, Credibility.NoiseMisstated.rareLaw, Credibility.NoiseMisstated.integral_rareLaw,
+        Credibility.NoiseMisstated.isProbabilityMeasure_rareLaw, Credibility.NoiseMisstated.ae_rareLaw, Credibility.NoiseMisstated.map_neg_rareLaw, Credibility.NoiseMisstated.condErr, Credibility.NoiseMisstated.condErr_nonneg,
+        Credibility.NoiseMisstated.condErr_le, Credibility.NoiseMisstated.condErr_self_le, Credibility.NoiseMisstated.big, Credibility.NoiseMisstated.measurable_big, Credibility.NoiseMisstated.big_mem,
+        Credibility.NoiseMisstated.condErr_own_le, Credibility.NoiseMisstated.exact_pool_unbounded}
+  \leanok
+  \uses{thm:noiseMisstated, lem:OwnYears}
+  For $T \ge 2$ equal years, any $\tau^2, v > 0$, $W < 1$ and $C$ there is a bounded symmetric law with mean zero and variance $Tv$ such that, for independent years with that law and an independent level,
+  the variance $Ws + (1 - W)v$ gives more than $C$ times the error that $s$ gives.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:ShrinkHeavy_rate, thm:SafeShrink}
+  Noise is zero except with a small probability. With no large year $s = 0$ and the own mean is exact; with one, $s = \varepsilon^2$; more are too rare to matter. The pulled rate errs also when nothing happened.
+\end{proof}
+
+\begin{remark}[Finding 191]\label{rem:ShrinkRates}
+  \uses{thm:ShrinkRates_ceiling, thm:ShrinkRates_band, thm:ShrinkRates_twins, thm:ShrinkHeavy_cov, thm:ShrinkHeavy_unbounded}
+  Pulling is safe when the pool is close, if the own variance says nothing about the own mean's error. With heavy tails it does, and no condition on $\tau^2$, volumes, years and spread is enough; nor need the data settle it. What
+  holds for every claims law is the ceiling on full pooling, against the best linear rule.
+% novelty: N63 2026-12-25
+\end{remark}
+
 \subsection*{Any number of crossed factors}
 
 \begin{definition}[Cells that share factors]\label{def:SharedVar}

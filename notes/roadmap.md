@@ -319,6 +319,10 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
 2. Can a portfolio's own data tell which side it is on, and from how many cohorts and years? If not, prove that.
 3. What does the answer say about the default: keep it, bound it or switch it off, and for which portfolios? No default is changed here; a change needs a protocol and held-out real data.
 
+   **Answer** (Finding 191, 2026-12-25; one cohort, known mean and `τ²`). *1.* Not in those quantities: with heavy tails an exactly right pool can cost any multiple. If the own variance is independent of the own mean, any pull is safe when the pool is within a factor of about 1.5 (three years) to 1.3 (ten).
+   For every claims law, *full* pooling within a factor `H` costs at most `(H − 1)²/(4H)` of the best error (12.5 % at 2). *2.* Not always: an example with two yes/no years where any number of cohorts leaves it open; that is a corner (bounded data, extreme cohorts), and for claim counts it is not shown. *3.* Keep the default for cohorts of one kind with many or limited claims; limit or split off rare large claims first; separate pools for kinds of business whose noise per unit of volume differs by a known factor of about 2 or more; do not switch it off for all.
+   *Left.* Levels that multiply claim counts: explored only (full pooling within 4 % of the best weight without rare large claims, 47 % off in a world with them); a proof of which effect wins, in the level's and the claims' skewness, would say when the default does well. The whole fit with `τ̂²` and average fitted, skewed claims.
+
 ## 3. Open problems (research questions)
 
 - **Choosing cohorts from the data.** Choose the partition that minimises the total

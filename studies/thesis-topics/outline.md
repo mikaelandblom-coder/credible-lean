@@ -10,6 +10,7 @@ when a result changes what a student should derive or check.
 
 ## Pending
 (Results since the last proposal update that may change a topic, its references or its size.)
+- [ ] (2026-12-25) Finding 191: possible topic: pooling noise variances when the level multiplies the claim count (skewed claims, fitted `τ̂²` and average): explored only: near the best without rare large claims, far off with them; a condition in the two skewnesses would be the topic.
 - [ ] (2026-12-24) Finding 183: possible topic: the best constant of a guard without a known variance (between the floors by hand and 0.982).
 - [ ] (2026-12-24) Finding 182: possible topic: the price of choosing `k` when year volumes change differently between cohorts and years share a shock (weighted two-way fit).
 - [ ] (2026-12-24) Finding 181: possible topic: a new multiplying shock every year, with noise estimates from the same years (a year index fitted by volume): a bound for the price of `k`.

@@ -142,6 +142,8 @@ import Credibility.Selection.SpreadGuarantee
 import Credibility.Selection.SmallCohort
 import Credibility.Distribution.SpreadPriceNormal
 import Credibility.Price.ShrinkBorder
+import Credibility.Price.ShrinkRates
+import Credibility.Price.ShrinkHeavyTails
 import Credibility.Price.DampedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
