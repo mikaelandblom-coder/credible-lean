@@ -1,0 +1,12 @@
+lambda in per cent: + further from the average than the past was, - closer; 95 % interval over cohorts
+table    units dropped years  spread   all origins           verdict              last year only        without the largest cohort
+wc        120       1     7     101      -4 [  -10,   -0]   towards ?               -2 [  -11,    9]      -5 [  -11,    0]
+ca         92      66    10      15     -17 [  -35,    4]   not told               -31 [  -75,   20]     -21 [  -37,   -2]
+ol        156      83    10      37       6 [  -11,   27]   not told               -23 [  -50,   19]       5 [  -17,   31]
+wk         65      67    10      15     -29 [  -59,  -11]   towards                -36 [  -79,   36]     -29 [  -57,  -11]
+euP-n     104       4     3      20      15 [   -2,   37]   not told                15 [   -2,   37]      16 [   -1,   40]
+euP-l     104       4     3      19      15 [  -13,   57]   not told                15 [  -13,   57]      15 [  -13,   59]
+euC-n     829      33     3      27       9 [    1,   18]   away ?                   9 [    1,   18]       9 [    1,   17]
+euC-l     829      33     3      26      17 [   -5,   49]   not told                17 [   -5,   49]      17 [   -6,   48]
+fl-n       67       0    16      55      75 [ -530, 1526]   no spread to measure  -161 [ -345,  -96]      69 [ -662, 1100]
+fl-l       67       0    16      50     128 [-2466, 2077]   no spread to measure  -189 [ -659,  -90]     130 [-2206, 2071]
