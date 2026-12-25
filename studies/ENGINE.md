@@ -194,6 +194,32 @@ How far this goes:
   offset and then credibility; it underprices every class of a one-way tariff. Refit without offset in the
   weights `w(1 − z)`, or rescale per class. `p = 1` balances.
 
+### Rankings behind the defaults (simulation only)
+
+Moved here from the paper on 2026-12-25 (owner's rule: no claim there rests on simulation alone; list in `notes/simulation-claims.md`). Every line is a ranking in the worlds of `studies/LOG.md`, not a theorem and not advice for a portfolio.
+Points are per cent of the floor (the best blend with known moments) unless the line says otherwise. The questions still open stand in the paper, "Open questions from simulation".
+
+- **The default fit.** `corrBS`, with the variance step of the time, was best or near best in most of 45 worlds (S17). Without correlation it was 0.8 to 2.8 points better than `BS/1` in 8 of 8 worlds, and `ρ̂`, cut at zero, cost at most 0.4 (S101).
+  The thesis's full table lost to `BS` there, 114 against 111, because of its separate variances (S6).
+- **Best linear predictor or blend on the same `K̂`.** Unshifted, `BLUP/3` was better than `corrBS/3` in 24 of 56 worlds and worse in 5, by at most 1.3 points (S72, S74); shifted to balance the order was mixed. With noise variances over a factor 256 it lost to `thesis/1` by up to 11 (S229).
+- **Choosing the variances by gain against price** (`E.fitVCGP`): 3.4 ± 0.4 points worse than `corrBS/3` over 24 worlds, up to 18.9, better in none (S228); its price is that of unshrunk variances. Keep the shrunken ones.
+- **Balance.** `balanceAuto` lost at most 9 points against the better of always and never balancing (never: up to 15; a held-out choice: up to 83), but about 1 more than never on average (S76, S84). The cross-fitted level (`balanceFit` with `target: 'crossFit'`) cost at most one point more than exposure balance without
+  correlation and 2 to 46 points less at `ρ = 0.6` (S63); with noise variances far apart it is a poor level (S75), so let `balanceAuto` decide.
+- **Clipping `ẑ` to [0, 1]**: at most 0.1 points of difference (S83, S95), so the package keeps `ẑ` and warns. A true factor of 1.74 clipped to 1 costs 30 % (Finding 36, exact).
+- **A mix of blend and predictor chosen on one held-out year** cost 5 to 14 times what it could gain with independent years, 2 to 5 times with persistent shocks (S64): take the predictor as it is. `b ≥ 0` cost up to 161 points against damping `K̂` in short histories (S145).
+- **Damping a full table** (144 portfolios, normal cells, proportional volumes, predictor form; S208). Mean squared error above the best fixed `θ`: leaving out one period at a time 0.3 to 0.7 % on average, at most 4 %; `dampRule` 0 to 2 % with no or positive correlations and 6 % (at most 20 %) with mixed signs. S14 found leaving out a year no help
+  in the app's blend. The exact variance of the covariances in place of the correlation's noise did worse (S40).
+- **Tapering** (`fitBLUPAuto`, `taperSignal`): only for the predictor and about 20 ordered cohorts; where it helps most the signal tapered too seldom (S36, S46, S47). For the blend it gave nothing over damping (S33).
+- **Crossed tables** (`app/crossed.js`, `method: 'reml'`, the default there): against the pools cut at zero better in 49 of 96 worlds, worse in 16, by at most 2.9 points (S71); in 128 small tables better in 72, worse in 27, by at most 6.1 (S70).
+- **Groups or none.** `fitGroups` uses one GLS pass on the pairs; a second did not pay (S69). On 48 worlds with eight regions choosing on held-out years, always and never using groups were within 0.2 points on average; never cost up to 10, the other two 5 to 6 (S77).
+  *Grouping by the cohorts' own estimates* is not in the package: a cut chosen on held-out years lost to one group in 56 of 72 worlds (S96).
+- **Choosing between fits by a rolling origin** (S198): at 5 to 80 cards the full fit was the better default when its structure held, choosing helped when it did not; a nested score needed about 70 months.
+- **Tariff first, then credibility** (S214). One pass read 11, 51, 72 and 89 % of `τ²` at 2, 5, 10 and 30 entities per cell (`z` = 0.5), 92 to 98 % with the leverage correction; against the 2008 loop it lost 3, 9, 5 and 2 points (known tariff = 100). With one or two entities per cell and low `z` the correction itself cost up to 11.
+- **Price of a fitted `k` with skewed claims** (S222): in 27 of 27 designs with even yearly volumes the portfolio lost less than the normal formula says; single cohorts can lose more. Resampled 95 % ranges for `k` from 20 cohorts held it in 81 to 87 % of cases (S225).
+- **Fitted span pricer** (S120, S121): with coefficients from held-out years it lost to the product by 10 to 50 % in skewed zero-inflated worlds (200 cohorts, 5 years). Use the product.
+- **Slices of a triangle** (Findings 83 to 87). Fit a cover's layers jointly unless the level spread is tiny. `noise: 'auto'` switches to the across-month noise when the residuals' lag-one test exceeds 2; with `shape: 'power'` the error halved on incurred built from claims. Never force either on: where the noise does not persist the error rose several times.
+- **Current year, `k` months in** (S140, S141). With `φ̂` from two years of months the conditional predictor lost up to 44 % early in the year; price unearned months at the season mean, or use the `middle` predictor. With an index or three years, condition.
+
 ## Adding something
 
 - **A world**: new arguments of `E.makeWorld` (see its comment), or change the object it returns

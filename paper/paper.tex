@@ -1166,7 +1166,7 @@ is the Bühlmann--Straub rule built on the diagonal of $K$, scored with the true
 and the blend form costs a third of the error for cohort~1 against the BLUP, which
 puts $(1.103, 0.024, -0.127)$ on the three estimates where the blend puts
 $(1.041, -0.045, 0.004)$. So the small price in the example of \finding{16} (moderate correlation) does not carry
-over: with strong correlation and unequal noise variances the price of the blend form can be large. (Numbers computed from the formulas above; not yet an app preset.)
+over: with strong correlation and unequal noise variances the price of the blend form can be large. (Numbers computed from the formulas above; the app reproduces the table, \app{Regions: World}, ``Thesis example''.)
 
 \paragraph{How the fitted predictor reads.}
 
@@ -1577,7 +1577,8 @@ not be positive semidefinite, so $\hat K$ may not be invertible. The first
 repair is the one of Section~\ref{sec:K}: truncate $\hat\tau^2$ at zero and
 multiply the off-diagonal correlations by a damping factor
 $\theta < 1$; then $\hat K$ is positive definite whenever the estimated
-correlation table is semidefinite (\hb{res:damped}{49}). Damping is one case of
+correlation table is semidefinite (\hb{res:damped}{49}). With histories of different lengths it need not be; then the damped table is valid
+exactly when the smallest eigenvalue of the estimated correlation table is above $-(1-\theta)/\theta$ (the same result), so check it. Damping is one case of
 \emph{tapering}: multiplying $\hat K$ entrywise by any correlation matrix keeps it
 positive definite and keeps the variances (the Schur product theorem; Furrer, Genton
 and Nychka 2006), so ordered cohorts can damp distant pairs more. The blend uses $\hat K$ only through its weights $b$ and $z$; the best linear predictor
@@ -3087,8 +3088,8 @@ rises with volume (\hb{res:shock}{114}). Its parameters have unbiased estimators
 (\hb{res:shock_est}{115}), with one limit that is the point of the model: a
 squared residual mixes shock and process noise, and only volume that changes
 over time tells them apart. At a constant volume no estimator of $s_j^2$ is
-unbiased (\hb{res:shock_est}{115}); with three periods
-or more any variation in volume is enough
+unbiased (\hb{res:shock_est}{115}), but then none is needed: $\hat K$ uses only the two together, and that sum has an unbiased estimate (\finding{23}); with three periods
+or more any variation in volume is enough to separate them
 (\hb{res:shock_est}{115}). The moment layer holds as before
 (\hb{res:shock_est}{115}).
 

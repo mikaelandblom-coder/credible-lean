@@ -11,6 +11,17 @@ One line per change a reader would notice (a new or rewritten paragraph, a
 corrected claim, a new section); renumbered handbook citations and typo fixes
 are not listed.
 
+## 2026-12-25
+- **No claim rests on simulation alone any more** (all sections; list in `notes/simulation-claims.md`). A simulated number is now an example, a counterexample or an open question; the open ones are gathered at the end of §11, each with the worlds it was seen in and what would settle it. Rankings of fits moved to `studies/ENGINE.md`.
+- Advice that is gone or weaker because only simulation supported it: which fit to use (§5 says that no theorem ranks them), the best linear predictor on a fitted table as a safe upgrade, REML for crossed tables (its figure is out), "don't clip", merging cohorts if a held-out check confirms it, "price with the product", the season mean for the current year.
+- New in §5: "Can a fitted `k` do badly?" (without limit, for the usual estimates and for the app's default; Findings 164, 186), "A budget as a repair" (at most four times own experience's error, for any fit; Finding 170), "Can your own data show that credibility pays?" (Findings 173, 174, 185) and "The average level, or next year's?" (Finding 187).
+- Corrected, abstract and §1: only the crop data show that correlation matters for a total's risk and not for a rate; the text said "four public data sets".
+- Corrected, §4: without correlation, forcing balance is free only with one noise level; with unequal ones it costs 3 to 14 % in the worlds computed.
+- Corrected, §3: the full predictor does not put a "nearly flat" weight on a cohort's own years.
+- Corrected, §5: the explanation that a fitted table measures this history's shock is refuted for equal volumes (Finding 94); the cross term under heavy tails is not always negative (Finding 39).
+- Corrected, §9: on the crop data the one-correlation fit fails with a pooled variance too; no gain was shown from Hachemeister's trend.
+- Corrected, §12: with no correlation, more cohorts do sharpen the estimated correlation (Finding 58).
+
 ## 2026-12-24
 - §5, several level variances: with three or more crossed factors no range is safe, but variances understated by at most a factor two, noise right, cost at most an eighth of the tariff's error (Finding 166); the text said "a little".
 - §5, several level variances: what holds against an average estimated from the same data, for the portfolio and for one cohort (Finding 161).

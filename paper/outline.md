@@ -131,24 +131,9 @@ paper §n on <date>; kept as the working record" and is not updated again.
 - (Cleared 2026-12-23: Findings 141, 142 in §5 (four paragraphs after "When in doubt"), §8 and the new §9 subsection on seven portfolios.)
 (Results, findings or changed statements since the last paper update that
 may need a paragraph.)
-- [ ] (2026-12-24) Finding 177: §5 or §8, one sentence: a common added year shock does not change what choosing `k` costs when the average is fitted; with a given tariff it does.
-- [ ] (2026-12-24) Finding 175: §5, one sentence where the price of choosing `k` is told: it holds with own noise variances if each cohort's own estimate is used, not a pooled one.
-- [ ] (2026-12-25) Findings 188 to 190: with 183, one sentence: 6 to 10 % instead of 1.8 %, and what it can cost far from the tariff.
-- [ ] (2026-12-25) Finding 187: §5 or where the target is defined: average level against next year's, why a drift away from the average costs credibility and one towards it pays.
-- [ ] (2026-12-25) Finding 186: §5, with 164: the default itself has no guarantee, the one-cohort example with claim numbers, and what a budget does.
-- [ ] (2026-12-25) Finding 185: §5, one paragraph: what a held-out year can show honestly, from how many cohorts, and why large claims must be bounded.
-- [ ] (2026-12-25) Finding 184: §5, a short paragraph that ties 175, 178, 181 and 182 together: one rule for a real table, what each step protects against, and that the bound is loose below thousands of cohorts.
-- [ ] (2026-12-24) Finding 183: with 176, one sentence: without a known noise variance a guard against rare claims needs three separate years; with two it is impossible.
-- [ ] (2026-12-24) Finding 182: §5, one sentence with 175: with year effects take each year's volume-weighted average off before estimating a cohort's own noise.
-- [ ] (2026-12-24) Finding 181: §8 (or §5), one paragraph on inflation and weather: a shock that multiplies moves the *total* of credibility rates when large and small cohorts lie at different levels; keep the total by one added constant; what is left is small if the shock is small against how well the cohorts can be told apart.
-- [ ] (2026-12-24) Findings 178, 179, 180: §5, beside 173, 174: "and for the `k` I actually fitted?": yes from separate years, but only from about 1000 cohorts at equal volumes and 10,000 at unequal ones; from the averages alone never. The price of choosing `k` (167, 175) holds for any claims law with a variance.
-- [ ] (2026-12-24) Findings 173, 174: §5, the reader's question "can my own data show that credibility pays?": yes for the mean gain over own experience with one noise variance and about 100 cohorts or more; not for this one portfolio nor against the average, unless the tail is limited from outside.
-- [ ] (2026-12-24) Findings 167–171, with 164, 165: §5, the reader's questions "what does it cost that `k` is estimated?" (order `√J` cohorts' noise in the worst portfolio, no rule for one `k` can avoid it; in ordinary portfolios close to nothing seen) and "can one cohort be treated badly, and what protects it?" (yes; a limit of `c` standard errors caps its error at `(1 + c)²` times own experience's). Say that both are caps, no gains.
-- [ ] (2026-12-24) Findings 164, 165: §5, two paragraphs. The reader's question "can credibility with its own fitted `k` be worse than own experience, and by how much?": without limit with Bühlmann–Straub's `τ̂²` (one small cohort far out), less than four times with Fay–Herriot's, at most `2J + 1` against `J` for normal noise; a stated portfolio error that is safe on average. (166's sentence is in.)
-- [ ] (2026-12-24) Finding 163, one sentence in §5 where the default's shrinking of the noise variances is discussed: whether it pays depends also on the level variance and the volumes, so the spread of the noise variances alone cannot decide.
-- [ ] (2026-12-24) Findings 156, 157 with 162, 158: §5, one paragraph each at most. 157 is the reader's question "can a fit be guaranteed?": yes as an amount for the portfolio, no as a factor; 162: for independent cohorts that amount is a number of cohorts' noise set by the noise's kurtosis, not by the levels. (155's sentence is in.)
+- (Cleared 2026-12-25. In §5, four paragraphs after "k fitted on the same data": Findings 164, 170, 171, 186 (can a fitted `k` do badly, a budget as repair), 173, 174, 185 (what data can show), 187 (average level or next year's); 165 in §6; 163 beside the shrinking of the noise variances.
+  *Left to the handbook's appendix "Findings"* (owner's scope): 167 to 169, 175 to 184, 188 to 190. *Judged not useful to a pricing actuary*, handbook only: 156 to 158, 162. S180: (a) the condition for a valid damped table is in §5; (b) the claim that the price can be read off the data is now "formulas that one data set can fill in"; (c) the sizes are simulation only and stay in the log. Finding 23 addendum: one clause in §8.3.)
 - [ ] (2026-12-23, seen on the published page) Web version (`/paper/`): the TikZ figures (checked: Figures 1 and 4) come out as stacked labels, no drawing, and the SVGs are far too small; the PDF is fine. Likely the plasTeX imager (`paper/plastex.cfg`, dvisvgm; unverified); needs a CI run to test, TeX isn't in sessions.
-- [ ] (2026-12-20, S180, evidence for article 2; moved from `studies/PLAN.md`) §5 “Estimating the parameters”: (a) say that with ragged histories the estimated correlation table is almost never PSD, so damping's guarantee is `λ_min(R̂) > −(1−θ)/θ`, not "if the table is PSD" (S180: 0.0 % PSD, min eigenvalue −0.58, θ ≤ 0.8 PD in every draw); (b) the "price of estimation estimated from the data" is first-order and S180 finds the first-order price 0.5–50 × the simulated one for the repaired fit, so qualify it; (c) the cross term is ≈ 0 for normal laws and −11 to −60 % of the known-parameter MSE for gamma, t, Lomax at the smallest cohort (paper's heavy-tail paragraph, Findings 38, 109). Check S180's design (J = 6) before quoting a size.
 - (Cleared 2026-12-23: Findings 133–137 in §5, "How wrong may k be?" and the three paragraphs after it.)
 - (Cleared 2026-12-23: Findings 127–132 in §3 "Any number of cohorts" and §5 (exact price; fit against the portfolio average; whole and damped tables).)
 - (Cleared 2026-12-20: Findings 92 (exact test, S179 corrections) and 119 in §3 "Restricted rules have an exact price".)
@@ -190,7 +175,6 @@ may need a paragraph.)
   add it to the See line. (The BLUP fit is in: §5 and §13 cite it, 2026-11-17.)
 - Appendix A (Concept index): regenerate when sections change; the list is written by hand.
 - The companion `thesis/formalized/formalized.tex` (2026-12-19; frozen) holds the corrections list and the concordance (formerly Appendix A, "Changes from the thesis"). It is not extended: new results are linked from the handbook, and Lean renames are followed by `scripts/formalized_check.py`. The paper's old "Beyond the thesis" list was dropped (it repeated the paper's own sections and their See lines).
-- (2026-12-22) Finding 23 addendum: under the shock model `K̂` needs only `Σⱼⱼ`, identified at constant volume (`T ≥ 2`); check the shock paragraphs of §5 ("constant volume confounds shock and …") so they do not read as if `K̂` were unavailable.
 
 ## Order of work
 
@@ -251,4 +235,3 @@ may need a paragraph.)
     proofs.
   - *A unified credibility framework: concepts and practice*: matches the
     handbook's "one unified framework".
-- §3.2 "One example with everything, by hand" (2026-12-19): the closing sentence "not yet an app preset" is stale: the app's Regions World card "Thesis example: three cohorts, by hand" now reproduces the table.
