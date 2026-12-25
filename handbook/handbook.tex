@@ -631,7 +631,7 @@ and mean squared errors, for any random variables with those moments.
   \lean{Credibility.Core.integral_sq_blend_given_level_ratio}
   \lean{Credibility.ObservedBestNormal.prob_abs_blend_sub_le}
 \end{result}
-\use An interval from the average MSE ($c = 1.96$) covers central cohorts at about 96\% and cohorts above 1.5 level-sd at about 50\%; it is 95\% only on average over the levels. Report the given-level error (Result~\ref{res:givenLevel}) next to each cohort.
+\use An interval from the average MSE ($c = 1.96$) is 95\% only on average over the levels. At $z = 0.38$ under normal noise it covers a cohort at the collective mean more than 99\% of the time and one $2.5$ level-sds away 49\%. Report the given-level error (Result~\ref{res:givenLevel}) next to each cohort.
 \begin{caveat}
   Known parameters and a fixed $\mu$; with estimated ones the collective mean adds $(1-z)^2\tau^2/\sum_j z_j$ to both errors. The coverage formula is for normal noise; the ratio holds for any noise law. No distribution-free interval given the level exists in general (Finding 105).
 \end{caveat}
@@ -1195,7 +1195,7 @@ A one-step MINQUE $\widehat{\tau^2}$, started from this $\widehat{\tau^2}$ on th
 \end{result}
 \use Truncate $\hat\tau^2$ at zero and damp with $\theta$ from the data (Result~\ref{res:bestTheta}), never by hand; or fit one correlation (Section~\ref{sec:recipe}). Any correlation-matrix taper also keeps $\hat K \succ 0$; $\theta^{|t_i - t_j|}$ for ordered cohorts.
 \begin{caveat}
-  Damping does not rescue an indefinite $\hat\rho$. A taper helps only the best linear predictor with about 20 cohorts or more.
+  Damping need not rescue an indefinite $\hat\rho$: the damped table is positive definite iff $\lambda_{\min}(\hat\rho) > -(1-\theta)/\theta$. A table estimated pair by pair from unequal histories need not be semidefinite, so check this. A taper helps only the best linear predictor with about 20 cohorts or more.
 \end{caveat}
 \lean{Credibility.posDef_hadamard_of_corr}
 \lean{Credibility.distTaper_posSemidef}
@@ -1538,6 +1538,102 @@ Known pieces: one risk, Mahler (1986) and Meyers (1985); the family, Farebrother
 \use Rule of thumb with $R = \mathbb E(k/\hat k - 1)^2$, if $R$ is small: share lost $(1-z)^2R$ against the average, $z^2R$ against own experience. $R$ cannot be expected much below $2/\sum_iz_i^2$, the least relative variance of an unbiased $\hat\tau^2$ made from the contrasts (normal data, $\sigma^2$ known): the squared factors count, not the number of cohorts.
 \begin{caveat}
   Not covered: other weights, robust fits, unweighted cross-validation, a correlation or table fitted on the same data. With skewed claims a single cohort can lose more (S222: the largest $101$ against $67\,\%$, the smallest up to twice). The rule of thumb fails when $R$ is not small ($J = 20$, $z = 0.3$: $57$ against $45\,\%$). On real portfolios $R$ was, by a rough jackknife, a median four times its normal value (S221, post hoc).
+\end{caveat}
+
+\subsection*{A fitted $k$ against own experience: guarantees, and what the data can show}
+\paper{Can a fitted $k$ do badly?}
+
+$J$ cohorts, volumes $w_j$, own means $y_j = m_j + \varepsilon_j$ with fixed levels $m_j$; a rate $r_j$ made from the data; loss
+$\sum_jw_j(r_j - m_j)^2$, own experience's is $\sum_jw_j\varepsilon_j^2$, with mean $A$ ($= J\sigma^2$ for one variance $\sigma^2$ per unit of volume).
+``Any claims law'' means any law with a finite variance. The first two results cap a loss; none of them shows a gain.
+
+\begin{result}[A fitted $k$: no guarantee, or a factor four]\label{res:fitGuarantee}
+  \begin{itemize}
+    \item \emph{None for Bühlmann--Straub's $\hat\tau^2$ or one MINQUE step.} $J \ge 3$. For any law of the standardized noise whose pooled variance is not always zero, and any number $B$, there are volumes and levels with
+      mean loss above $B$, while own experience's is the same for all of them. Also for the app's default (one $\hat\rho$, shrunken own variances).
+    \item \emph{Fay--Herriot.} Independent working noise with one $s > 0$; $\hat\tau^2$ solves $\sum_j(y_j - \hat m)^2/(s/w_j + \hat\tau^2) = \nu$ ($0$ if no root), $\nu = J - 1$ for a fitted average. In every data set
+      $\sum_jw_j(r_j - y_j)^2 \le \nu s$, so the mean loss is at most $(\sqrt A + \sqrt{\nu\,\mathbb Es})^2 < 4J\sigma^2$ if $\mathbb Es \le \sigma^2$; any claims law and volumes.
+    \item \emph{Any $\hat\tau^2 \ge 0$}, one $s$: loss $\le$ own experience's $+ \sum_jw_j(m_j - \bar m)^2$, $\bar m$ the volume-weighted level, in every data set.
+  \end{itemize}
+  \lean{Credibility.SpreadPrice.default_no_guarantee}
+  \lean{Credibility.SpreadPrice.exists_blendRate_error_gt}
+  \lean{Credibility.SpreadPrice.integral_rate_le_any}
+  \lean{Credibility.SpreadPrice.rateAt_loss_le}
+\end{result}
+\use Look for the portfolio that does it: one small cohort well apart from many large ones that agree.
+\begin{caveat}
+  With own noise variances per cohort Fay--Herriot loses the factor four too (from $11$ cohorts with noise $\pm1$; Finding~170). Not a guarantee against the average.
+  \lean{Credibility.SpreadPrice.rateAt_le_of_isRoot}
+\end{caveat}
+
+\begin{result}[Two limits that give any fit a guarantee]\label{res:budget}
+  Any rates $r_j$, any claims law, any correlation between cohorts.
+  \begin{itemize}
+    \item \emph{A budget for the total.} $G = \sum_jw_j(r_j - y_j)^2$, $B \ge 0$ a budget; use $y_j + \min\bigl(1, \sqrt{B/G}\bigr)(r_j - y_j)$. If $\mathbb EB \le A$ the mean loss is at most $4A$.
+    \item \emph{A limit per cohort.} Move no cohort more than $c$ of its standard errors, $|r_j - y_j| \le c\sqrt{s_j/w_j}$. If $\mathbb Es_j \le w_j\Var y_j$ its mean squared error is at most $(1 + c)^2$ times own experience's.
+  \end{itemize}
+  \lean{Credibility.SpreadPrice.integral_pullBack_le}
+  \lean{Credibility.SpreadPrice.pullBack_loss_le}
+  \lean{Credibility.SpreadPrice.integral_clamp_le}
+  \lean{Credibility.SpreadPrice.clamp_sq_le}
+\end{result}
+\use $B = \sum_js_j$, the cohorts' own unshrunk noise estimates; right on average with one level per cohort, at least two uncorrelated years and variance inversely proportional to volume.
+\begin{caveat}
+  The budget protects the total, not a cohort. $c$ is a choice ($c = 1$: four times, $c = 2$: nine times own experience's error), not an estimate. The limit per cohort costs, in every data set, at most $\bigl(|\varepsilon_j| - c\sqrt{s_j/w_j}\bigr)_+^2$.
+\end{caveat}
+
+\begin{result}[A gain over own experience that the data can show]\label{res:gainShown}
+  Uncorrelated own means with variance $\sigma^2/w_j$, credibility with a $k$ \emph{fixed before} the data and the volume-weighted average $\bar y$; $c_j = k/(w_j + k)$, $H_j = w_j/\sum w$,
+  \[
+    X = \sum_jc_j^2w_j(y_j - \bar y)^2, \qquad S = \sum_j(2c_j - c_j^2)(1 - H_j).
+  \]
+  \begin{itemize}
+    \item \emph{On average.} $2s\sum_jc_j(1 - H_j) - X$ is unbiased for the mean gain (own experience's mean loss minus credibility's) if $\mathbb Es = \sigma^2$.
+    \item \emph{With a stated error.} If $\sigma_L^2 > \sigma^2$ with probability at most $\beta$, then except with probability $1/(1 + t^2) + \beta$ the number
+      $\sigma_L^2S - (\sqrt X + t\,c_{\max}\sigma_L)^2$ is not both positive and above the mean gain; any claims law.
+    \item \emph{Never, without a limit on the tail:} that credibility won in \emph{this} portfolio, or that it beats the average.
+  \end{itemize}
+  \lean{Credibility.GainShown.vol_gain_shown_own}
+  \lean{Credibility.GainShown.vol_gain_shown}
+  \lean{Credibility.GainShown.lower_limit}
+  \lean{Credibility.GainShown.realised_never}
+  \lean{Credibility.GainShown.average_never}
+\end{result}
+\use $t = 6.25$, $\beta = 2.5\,\%$ give $5\,\%$. $\sigma_L^2$ from independent unbiased own estimates $s_j \ge 0$: the largest $x$ with $\prod_j(1 + \eta(s_j/x - 1)) \ge 1/\beta$, any $\eta \in [0, 1]$ fixed beforehand.
+\begin{caveat}
+  One $\sigma^2$ per unit of volume and no year effect. For a $k$ fitted on the same data use the cohorts' separate years (Finding~179); from their averages alone no such number exists (Finding~180). With a known bound on the kurtosis of the own means both ``never'' go away (Finding~173).
+\end{caveat}
+
+\begin{result}[A gain shown by next year's claims]\label{res:nextYearGain}
+  Two tables fixed before the year: $y$ (own experience) and $r$; next year's volumes $w$, levels $m$ of that very year, claims $Z_i \ge 0$ of units $i$ (policies), independent given the year, with means that add up to $w_jm_j$ in cohort $j$; $b_i$ below is $b_j$ of the unit's cohort.
+  Gain $G = \sum_jw_j[(y_j - m_j)^2 - (r_j - m_j)^2]$, $\eta > 0$ fixed beforehand, $b_j = 2\eta(y_j - r_j)$. With probability at least $1 - \alpha$
+  \[
+    G \ge \sum_jw_j(y_j^2 - r_j^2) + \frac1\eta\Bigl(\sum_i\log(1 - b_iZ_i) - \log\frac1\alpha\Bigr),
+  \]
+  provided $b_iZ_i \le 1$ always in cohorts whose rate was \emph{lowered} ($b_j > 0$); any claims law, any year effect or drift.
+  \lean{Credibility.GainShown.gain_limit}
+  \lean{Credibility.GainShown.no_gain_test}
+  \lean{Credibility.GainShown.rolling_le_one}
+  \lean{Credibility.GainShown.cap_needed}
+\end{result}
+\use A positive right-hand side says that last year's table beat own experience. Several years in a row, each table made from the years before it: multiply the evidence.
+\begin{caveat}
+  With a lowered rate and no largest claim no honest test says yes more often than its error. About last year's table, not today's; the claims must be fully developed; ``no'' is not evidence against credibility.
+\end{caveat}
+
+\begin{result}[The average level, or next year's]\label{res:nextLevel}
+  Next year's levels are $m_j + \delta_j$. In every data set the new table's loss minus own experience's, measured against $m + \delta$, is the one against $m$ plus $2\sum_jw_j(y_j - r_j)\delta_j$.
+  \begin{itemize}
+    \item If each $\delta_j$ has mean zero and is independent of $y_j - r_j$, no comparison of two tables changes on average.
+    \item If $\delta_j$ is a common shift plus at most a share $\lambda$ of the cohort's distance to the average, the change is on average at most $\lambda\bigl(4R + 2\sqrt{2R}\bigr)A$, $R$ the largest volume over the smallest; for $k$ with a score no worse than own experience's, the total kept, and noise estimates not too high on average.
+  \end{itemize}
+  \lean{Credibility.KPrice.next_loss_indep}
+  \lean{Credibility.KPrice.integral_next_loss_le}
+  \lean{Credibility.KPrice.robust_balanced_le}
+\end{result}
+\use $6.8\lambda$ at equal volumes, $26\lambda$ at volumes $1$ to $5$: say which level a table is meant for.
+\begin{caveat}
+  A bound on an extra loss. A gain shown for the average level (Result~\ref{res:gainShown}) need not reach next year if cohorts move apart; Result~\ref{res:nextYearGain} allows any drift.
 \end{caveat}
 
 \subsection*{What fitting costs}
@@ -4128,6 +4224,76 @@ which has the details. The paper explains each where it belongs.
   \item[{153. What a choice by an estimated score can cost.}] Half a standard deviation (Result~\ref{res:chooseTwo}).
   \item[{154. The best rule relies less on noisier data.}] So with weights volume $\times\,\lambda^{\text{age}}$ the noisier of two otherwise equal cohorts wants the longer memory (that step by hand); false for plain $\lambda^{\text{age}}$ when volumes differ by year.
   \lean{Credibility.Core.param_le_of_isMinOn_of_lt}
+  \item[{155. Shrinking a noise variance is safe iff the pull is bounded.}] One cohort, mean and $\tau^2$ known: a rule that changes $\hat\sigma^2$ by at most a factor $H$ costs at most $(H + (H-1)/\sigma)^2$ times the own estimate's cost, for every law of $\hat\sigma^2$ whose relative lower semivariance is at least $\sigma^2$; a rule with any such constant has a bounded factor.
+  \lean{Credibility.NoiseMisstated.bounded_pull_iff}
+  \item[{156. The weight error of a fit lies between $a^2$ and $A^2$ times one quadratic form.}] $[a, A]$ the range of true over working variances; seldom decisive between two fits.
+  \lean{Credibility.Core.excess_le_sq_mul_mismatch}
+  \item[{157. One fitted factor with a guarantee for the portfolio.}] Rate $R + \hat\omega(y - R)$, $\hat\omega = (1 - \hat N/S)^+$, $S = \sum_jw_j(y_j - R_j)^2$, $\hat N$ an estimate of the total noise: a stated amount above own experience and the reference $R$ at most, in every data set; no fixed \emph{factor} of the reference is possible.
+  \lean{Credibility.SafetyMultiplier.truncated_regret_le}
+  \item[{158. How far too large the stated error can be with $\widehat{\tau^2}$ cut at zero or a refitted average.}] Bounds; stated with moments independent of the weights (another portfolio) it is never too small on average (Result~\ref{res:statedError}).
+  \lean{Credibility.Core.integral_stated_truncated_le}
+  \item[{159. Two crossed factors are safe for every total with weights $\ge 0$, three are not.}] Result~\ref{res:safeLevels}.
+  \item[{160. At a fixed variance ratio the tariff loop converges to its only resting point.}] Poisson or Tweedie GLM, $1 \le p < 2$, any full-rank tariff, whenever a resting point exists (Results~\ref{res:tariffLoop}, \ref{res:tariffLoopPow}).
+  \lean{Credibility.TariffLoop.tendsto_loop}
+  \item[{161. Average from the same data: the portfolio is safe up to a factor two, one cohort is not.}] Several level variances, error in volume weights: never above the volume-weighted average's if no level is overstated by more than twice as much as the noise. Left-out levels do no harm, invented ones do.
+  \lean{Credibility.Core.sum_predMse_blup_le_volume_average}
+  \lean{Credibility.Core.exists_lt_predMse_two_levels}
+  \item[{162. Finding 157's price does not grow with the levels.}] Independent cohorts, everything from the same data: at most a number of cohorts' noise set by the noise's kurtosis and the years ($14 + 8/(T-1)$ for normal data).
+  \lean{Credibility.SafetyMultiplier.integral_loss_factor_le_of_indep}
+  \item[{163. No border in the noise variances alone says when shrinking them pays.}] The sign of the effect on the rates can change twice as $\tau^2$ grows; with known relative variances of the estimates there is a border for the variances' own error.
+  \lean{Credibility.NoiseMisstated.shrink_sign_changes}
+  \lean{Credibility.NoiseMisstated.shrink_pool_lt_iff_data}
+  \item[{164. Bühlmann--Straub's fitted $k$ has no guarantee against own experience, Fay--Herriot's has one.}] Result~\ref{res:fitGuarantee}.
+  \item[{165. Under normal noise Fay--Herriot costs at most $2J + 1$ where own experience costs $J$.}] Average fitted; and with $\sigma^2$ known a stated portfolio error that is on average not too small and at most $4\sigma^2$ too large. Useful only when the true error is well above that.
+  \lean{Credibility.SpreadPrice.integral_rate_le}
+  \lean{Credibility.SpreadPrice.IsFamily.stated_error}
+  \item[{166. Crossed factors: no safe range from three on, but a cap of one eighth.}] With the noise right and level variances understated by at most two (Result~\ref{res:safeLevels}).
+  \item[{167. Choosing $k$ by the unbiased score costs at most order $\sqrt J$ cohorts' noise against the best $k$.}] Independent cohorts, one $\sigma^2$ per unit of volume, bounded fourth moment. Loose for ordinary portfolios: as a number it helps from about $530$ cohorts.
+  \lean{Credibility.KPrice.integral_volScore_le}
+  \item[{168. Order $\sqrt J$ cannot be beaten by a rule that chooses one $k$.}] Normal noise, some portfolio, given tariff. And no rule that sees only the own means has a smaller guaranteed price than own experience over all claims laws.
+  \lean{Credibility.KPrice.exists_normal_floor}
+  \lean{Credibility.KPrice.exists_average_price_ge}
+  \item[{169. The mean total error has one valley in $k$ when the largest volume is at most four times the smallest.}] For every larger ratio some portfolio has two (given tariff): search the whole range of $k$.
+  \lean{Credibility.OneValley.error_le_max}
+  \lean{Credibility.OneValley.exists_two_valleys}
+  \item[{170. Own noise variances break Fay--Herriot's factor four; a budget restores it for any fit.}] Result~\ref{res:budget}.
+  \item[{171. A limit of $c$ standard errors keeps every cohort within $(1+c)^2$ of its own experience's error.}] Without it Fay--Herriot can move one cohort $\sqrt{J-1} - 1$ standard errors, all the way to the average (Result~\ref{res:budget}).
+  \item[{172. Finding 165's bound $2J + 1$ is false for some skewed laws.}] Very unequal volumes; excess at least of order $\log J$. By hand, except the identity behind the repaired stated error.
+  \lean{Credibility.SpreadPrice.integral_mul_average}
+  \item[{173. The data can show a mean gain over own experience, for any claims law.}] $k$ fixed beforehand (Result~\ref{res:gainShown}).
+  \item[{174. What no data can show when the claims law is free.}] That credibility won in this portfolio, or beats the average (Result~\ref{res:gainShown}). For a rare claim with kurtosis $B^2$ at least $(B^2-1)\ln(1/\alpha)$ cohorts are needed.
+  \lean{Credibility.GainShown.realised_floor_card}
+  \item[{175. Finding 167 with own noise variances.}] Put each cohort's own noise estimate in the score, not a pooled one. Loose: below own experience's error only from about $500$ cohorts with normal noise.
+  \lean{Credibility.KPrice.integral_ownScore_years_le}
+  \item[{176. Two separate years allow a smaller guaranteed price than own experience's.}] At most $0.93$ of it, known variance of the mean, given tariff, any claims law; the worst regret falls, not every cohort's error.
+  \lean{Credibility.KPrice.years_guard}
+  \item[{177. A common added year shock leaves the price of choosing $k$ unchanged when the average is fitted.}] If the noise estimates are free of the shock; with a given tariff the price is at least $J\tau^2/(1+\tau)$, noise $1$, $\tau^2$ the shock's variance.
+  \lean{Credibility.KPrice.ownScore_shock_le}
+  \lean{Credibility.KPrice.tariff_shock_ge}
+  \item[{178. Finding 175 needs no kurtosis.}] Any claims law with a variance, independent years of equal volume: at equal cohort volumes at most $6\sqrt J + 2$ cohorts' noise; loose, and larger with unequal volumes.
+  \lean{Credibility.KPrice.integral_ownScore_law_equal_le}
+  \item[{179. A gain shown for the $k$ actually fitted.}] From separate years, any claims law; computed: yes from about $1000$ cohorts at equal volumes and $10{,}000$ at volumes $1$ to $5$.
+  \lean{Credibility.GainShown.procedure_shown}
+  \item[{180. From the own means alone no honest law-free test can show a gain for a fitted $k$.}] So Finding~179 needs the separate years.
+  \lean{Credibility.GainShown.procedure_never}
+  \item[{181. A year shock that multiplies the claims.}] With one constant added to keep the total the price of choosing $k$ rises by at most $2\sqrt2\,\varphi\sqrt{AV}$, $V$ own experience's mean loss without the shock, $A = \sum_jw_j(\mu_j - \bar\mu)^2$ the levels' spread, $\varphi$ the shock's root mean square. If the shock is large against how well the cohorts can be told apart, that is no longer of order $\sqrt J$.
+  \lean{Credibility.KPrice.balanced_price_le}
+  \item[{182. Own noise estimates under a common year shock.}] Take each year's volume-weighted average off first; the bound of Finding~178 then rises by $18$ times the noisiest cohort's noise. Equal year volumes.
+  \lean{Credibility.KPrice.twoWay_shock_le}
+  \item[{183. A guard that need not know the noise variance: impossible with two years, possible from three on.}] One cohort, given tariff, any claims law with a variance; the size is in Finding~188.
+  \lean{Credibility.KPrice.two_years_never}
+  \item[{184. One rule for a realistic portfolio keeps order $\sqrt J$.}] Volumes that change by cohort and year, a new multiplying shock every year, own variances: divide by a fixed-basket year index, noise from separate years, $k$ by the score, total kept. The bound is below own experience's noise only from thousands of cohorts.
+  \lean{Credibility.KPrice.index_price_le}
+  \item[{185. Next year's claims can show that last year's table beat own experience.}] A largest claim must be known where a rate was lowered (Result~\ref{res:nextYearGain}).
+  \item[{186. The app's default has no guarantee against own experience.}] Result~\ref{res:fitGuarantee}; the budget of Result~\ref{res:budget} gives one.
+  \item[{187. Next year's level instead of the average one.}] Result~\ref{res:nextLevel}.
+  \item[{188. The guard of Finding 183 in numbers.}] Guaranteed price against the best fixed credibility, equal year volumes: $0.896$ of own experience's error at three years, at most $0.938$ for any number; the mean error can be up to $1.6$ times own experience's for a cohort far from its tariff.
+  \lean{Credibility.KPrice.years_unknown}
+  \item[{189. The same for the volume-weighted mean, if the years split into three blocks of nearly equal volume.}] A special case of Finding~190.
+  \lean{Credibility.KPrice.weighted_unknown}
+  \item[{190. One guard for any volumes and three or more years.}] The guarantee is computed from the volumes alone and can be nil: a median of about $3\,\%$ at five years, $8\,\%$ at seven (computed, volumes varying by $30$ to $60\,\%$).
+  \lean{Credibility.KPrice.cuts_price}
+  \lean{Credibility.KPrice.fitted_tariff}
 \end{description}
 
 \end{document}

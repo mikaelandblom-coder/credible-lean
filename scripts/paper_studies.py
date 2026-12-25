@@ -138,7 +138,8 @@ GROUPS = [
      "The direction or mechanism follows from a known result; its size is numerical."),
     ("numerical", "Numerical",
      "Seen in the simulated worlds only, within Monte Carlo error. May change with the world, "
-     "the noise law or the fits."),
+     "the noise law or the fits. Such a study supports nothing by itself: the text cites it as an "
+     "example, a counterexample or an open question."),
     ("hypothesis", "Hypothesis",
      "A proposed explanation, not checked on its own."),
     ("mixed", "Simulation and real data",

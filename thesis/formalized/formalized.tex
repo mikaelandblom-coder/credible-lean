@@ -241,7 +241,7 @@ paper itself carries no Lean names.
     \hb{res:balance}{10} ·
     \lean{Credibility.bs_balance},
     \lean{Credibility.Core.balanced_iff}. Beyond the thesis, the cost of
-    a common shift (\finding{46}): \hb{res:balanceCost}{61} ·
+    a common shift (\finding{46}): \hb{res:balanceCost}{66} ·
     \lean{Credibility.integral_sum_sq_shift},
     \lean{Credibility.Core.Estimates.balance_cost_portLin},
     \lean{Credibility.Core.Estimates.balance_blup_cost}. The best correction is unique and a
@@ -254,37 +254,37 @@ paper itself carries no Lean names.
     \lean{Credibility.TwoCohorts.one_lt_bestZ_iff}.
   \item[Beyond the thesis: the variance blend (\psec{sec:estimation}).]
     A variance's noise from the volumes, the joint blend of mean and variance
-    (\finding{68}): \hb{res:jointBlend}{85} ·
+    (\finding{68}): \hb{res:jointBlend}{90} ·
     \lean{Credibility.VarianceBlend.covariance_sigHat_mean},
     \lean{Credibility.VarianceBlend.coefC_ge},
     \lean{Credibility.VarianceBlend.zeta_lt_bestZ}.
-    A variance that depends on the level (\finding{69}): \hb{res:levelNoise}{87} ·
+    A variance that depends on the level (\finding{69}): \hb{res:levelNoise}{92} ·
     \lean{Credibility.VarianceBlend.mse_affine_of_levelNoise},
     \lean{Credibility.VarianceBlend.bsZ_mse_optimal_of_levelNoise}.
     The gain only where the total is not sufficient (\finding{70}):
-    \hb{res:countsTotals}{86} ·
+    \hb{res:countsTotals}{91} ·
     \lean{Credibility.VarianceBlend.errVar_bestZ_fin_two_zero_eq_bs_sub},
     \lean{Credibility.VarianceBlend.bs_counts_lt_totals}.
   \item[Beyond the thesis: split pricing against the totals (\psec{sec:vector}).]
     The error of the product needs only the severity's second moments given
-    the counts (\finding{71}): \hb{res:purePremiumMse}{135} ·
+    the counts (\finding{71}): \hb{res:purePremiumMse}{140} ·
     \lean{Credibility.FreqSev.mse_purePremium},
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul}.
     The split never loses to a price $f(N) + g(N)T$ given the expected rate,
-    and conjugate frequencies: \hb{res:splitTotals}{136} ·
+    and conjugate frequencies: \hb{res:splitTotals}{141} ·
     \lean{Credibility.FreqSev.integral_sq_mul_sub_mul_le_affine},
     \lean{Credibility.FreqSev.split_le_affine_of_condExp_affine}. The conjugate
     posterior means (\finding{72}, distribution layer) ·
     \lean{Credibility.FreqSev.condExp_rate_eq_poissonGamma},
     \lean{Credibility.FreqSev.condExp_eq_binomialBeta},
     \lean{Credibility.FreqSev.condExp_eq_negBinomialBeta}. The price of
-    a frequency that misses: \hb{res:splitMiss}{137} ·
+    a frequency that misses: \hb{res:splitMiss}{142} ·
     \lean{Credibility.FreqSev.integral_sq_sub_eq_add_of_condMean}.
     The most the split can lose to the totals, for every count law
-    (\finding{73}): \hb{res:splitLoss}{138} ·
+    (\finding{73}): \hb{res:splitLoss}{143} ·
     \lean{Credibility.FreqSev.split_le_totals_add},
     \lean{Credibility.FreqSev.integral_sq_mul_bsSev_sub_le}.
-    The span pricer: \hb{res:priceSpan}{139} ·
+    The span pricer: \hb{res:priceSpan}{144} ·
     \lean{Credibility.FreqSev.span_le_split_and_totals},
     \lean{Credibility.FreqSev.span_le_blend}. Under zero-modified counts of
     fixed shape (distribution layer), $(N, Z)$ is sufficient and the split with
@@ -293,10 +293,10 @@ paper itself carries no Lean names.
     \lean{Credibility.FreqSev.postMean_ne_of_uncertain_shape},
     \lean{Credibility.FreqSev.split_le_affine_of_zeroModified}.
   \item[Beyond the thesis: loadings per cell (\psec{sec:factor}).]
-    The factor model with a loading per cell: \hb{res:factorL}{114} ·
+    The factor model with a loading per cell: \hb{res:factorL}{119} ·
     \lean{Credibility.Factor.KL_posDef},
     \lean{Credibility.Factor.blupL_optimal}. The change of units and the
-    automatic scale (\finding{74}): \hb{res:blupUnits}{32}, \hb{res:factorScale}{115} ·
+    automatic scale (\finding{74}): \hb{res:blupUnits}{32}, \hb{res:factorScale}{120} ·
     \lean{Credibility.Core.blup_congr},
     \lean{Credibility.Factor.blupL_eq_smul_add},
     \lean{Credibility.Factor.blupL_eq_rescale}. The cost of ignoring the
@@ -359,18 +359,18 @@ paper itself carries no Lean names.
     \lean{Credibility.RatioUnits.covariance_ratio_level},
     \lean{Credibility.RatioUnits.variance_ratio}.
   \item[Beyond the thesis: reserving (\psec{sec:reserving}).]
-    The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{145} ·
+    The best chain-ladder weight (\finding{76}): \hb{res:bfcl}{150} ·
     \lean{Credibility.Benktander.bestZ_eq},
     \lean{Credibility.Benktander.bestZ_mack},
     \lean{Credibility.Benktander.bestZ_biased},
     \lean{Credibility.Factor.benktander_bestZ}. Its plug-in and the singular
-    per-cohort system (\finding{77}): \hb{res:bfclPlugIn}{147} ·
+    per-cohort system (\finding{77}): \hb{res:bfclPlugIn}{152} ·
     \lean{Credibility.Factor.benktander_bestZ_plugIn},
     \lean{Credibility.Factor.hendersonMat_triangle_det_eq_zero}.
-    Pooled, the triangle is enough (\finding{78}): \hb{res:bfclPooled}{148} ·
+    Pooled, the triangle is enough (\finding{78}): \hb{res:bfclPooled}{153} ·
     \lean{Credibility.Factor.hendersonMat_pool_triangle_det_ne_zero},
     \lean{Credibility.Factor.benktander_bestZ_plugIn_pool_triangle};
-    MINQUE (\finding{79}): \hb{res:bfclMinque}{149} ·
+    MINQUE (\finding{79}): \hb{res:bfclMinque}{154} ·
     \lean{Credibility.Factor.minque_pool_triangle_det_ne_zero}.
     A year's ultimate is Bornhuetter--Ferguson with the credibility estimate
     of the level as prior, Mack's credible reserve (\finding{113}) ·
@@ -381,7 +381,7 @@ paper itself carries no Lean names.
     \lean{Credibility.UltimatesPricing.blup_trueRatio_eq_mack},
     \lean{Credibility.UltimatesPricing.predMse_bf_sub_blup}; the volume rule $w\cdot p$
     for any level covariance, past and current years (\finding{89}, T8),
-    \hb{res:ultPricing}{152} ·
+    \hb{res:ultPricing}{157} ·
     \lean{Credibility.UltimatesPricing.blup_cells_eq_clMat_mulVec_blup},
     \lean{Credibility.UltimatesPricing.predMse_blup_clRatios_eq_cells}; $V_{\mathrm{BF}}$ of the blend ·
     \lean{Credibility.Benktander.var_bf_sub_level}.
@@ -390,7 +390,7 @@ paper itself carries no Lean names.
     \lean{Credibility.Model.quad_add_mulVec_of_invariant},
     \lean{Credibility.Factor.variance_quad_rk1_add_mulVec},
     \lean{Credibility.Factor.tendsto_variance_quad_rk1_smul}.
-  \item[Finding 91.] A pooled pattern's error as a common factor: exact moments for a pattern independent of the cells, \hb{res:patternExact}{111} ·
+  \item[Finding 91.] A pooled pattern's error as a common factor: exact moments for a pattern independent of the cells, \hb{res:patternExact}{116} ·
     \lean{Credibility.Factor.integral_crossHat_pooled}; fitted on the pricing triangles, exact within a year and with a third-moment remainder across years ·
     \lean{Credibility.Factor.cov_mul_mul_inSample},
     \lean{Credibility.Factor.cov_mul_mul_inSample_sameYear},
@@ -402,24 +402,24 @@ paper itself carries no Lean names.
     \lean{Credibility.NoiseMisstated.sq_zOf_sub_lt_add},
     \lean{Credibility.NoiseMisstated.sq_zOf_div_lt_iff},
     \lean{Credibility.NoiseMisstated.errVar_zOf_div_lt_iff} (file \texttt{NoiseMisstated.lean}).
-  \item[Finding 96.] Sums insured: the matrix blend is unit-free, \hb{res:layers}{126} ·
+  \item[Finding 96.] Sums insured: the matrix blend is unit-free, \hb{res:layers}{131} ·
     \lean{Credibility.VecBlendMoments.bestZ_conj},
-    \lean{Credibility.VecBlendMoments.errVar_conj}; pooling cards whose limits differ inflates $\hat\Lambda$ by the spread of their means, \hb{res:layerEstimation}{127} ·
+    \lean{Credibility.VecBlendMoments.errVar_conj}; pooling cards whose limits differ inflates $\hat\Lambda$ by the spread of their means, \hb{res:layerEstimation}{132} ·
     \lean{Credibility.LayerEstimation.Hetero.withinS_integral},
     \lean{Credibility.LayerEstimation.Hetero.lambdaHat_integral} (file \texttt{LayerLimits.lean}).
-  \item[Finding 83.] A triangle's slice estimators $\hat\sigma_k^2$ and $\hat\Lambda$ (any weights $\pi$, noise $\sigma_k^2/(w_jp_{jk})$ per development month) are unbiased, \hb{res:sliceEstimation}{128} ·
+  \item[Finding 83.] A triangle's slice estimators $\hat\sigma_k^2$ and $\hat\Lambda$ (any weights $\pi$, noise $\sigma_k^2/(w_jp_{jk})$ per development month) are unbiased, \hb{res:sliceEstimation}{133} ·
     \lean{Credibility.SliceEstimation.Slices.sigmaHat_unbiased},
     \lean{Credibility.SliceEstimation.Slices.lambdaHat_unbiased} (file \texttt{SliceEstimation.lean}).
   \item[Finding 93.] With $b \ge 0$ imposed, $z_j \ge 0$ on every cohort with $b_j > 0$, and $z_j < 0$ iff $b_j = 0$ and its multiplier exceeds $\tau^2$, \hb{res:gls}{3} ·
     \lean{Credibility.Core.bestZ_nonneg_of_nnGLS},
     \lean{Credibility.Core.bestZ_neg_iff_of_nnGLS} (file \texttt{NonnegWeights.lean}).
-  \item[Finding 97.] The delta-method covariance of ultimates is exact for affine estimators and needs $\cov(T_s, T_t)$ as its last term, \hb{res:ultSE}{151} ·
+  \item[Finding 97.] The delta-method covariance of ultimates is exact for affine estimators and needs $\cov(T_s, T_t)$ as its last term, \hb{res:ultSE}{156} ·
     \lean{Credibility.UltimateSE.cov_err_affine},
     \lean{Credibility.UltimateSE.cov_err_affine_of_uncorr} (file \texttt{UltimateSE.lean}).
-  \item[Finding 99.] The best two-group cut of the estimates gains at least $(\sum_j w_j|x_j - \bar x|)^2/W$ in every data set, and at the null at least $(2/\pi)(n-1)^2\sigma^2/n$ in mean, \hb{res:cutFloor}{107} ·
+  \item[Finding 99.] The best two-group cut of the estimates gains at least $(\sum_j w_j|x_j - \bar x|)^2/W$ in every data set, and at the null at least $(2/\pi)(n-1)^2\sigma^2/n$ in mean, \hb{res:cutFloor}{112} ·
     \lean{Credibility.CutCurse.sq_sum_abs_le_cutGain},
     \lean{Credibility.CutCurse.integral_cutGain_null_ge} (file \texttt{CutCurse.lean}).
-  \item[Finding 101.] The gain of any cut is the covariance of fit and data, $\sum_j w_jg_j(x_j - \bar x)$, so $E\,\mathrm{gain} = E\,\mathrm{signal} + \sum_j w_jE[g_j\varepsilon_j] - \sigma^2$, \hb{res:cutDf}{108} ·
+  \item[Finding 101.] The gain of any cut is the covariance of fit and data, $\sum_j w_jg_j(x_j - \bar x)$, so $E\,\mathrm{gain} = E\,\mathrm{signal} + \sum_j w_jE[g_j\varepsilon_j] - \sigma^2$, \hb{res:cutDf}{113} ·
     \lean{Credibility.CutCurse.cutGain_eq_sum_mul},
     \lean{Credibility.CutCurse.integral_cutGain_of_variance},
     \lean{Credibility.CutCurse.integral_cutGain_sub_df},

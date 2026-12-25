@@ -13,8 +13,6 @@ outputs give (CI: the figures cannot drift from the studies).
                     with and without the balance shift, by ρ.
   fig-balance.tex   S75 (`balance-cost.out.txt`): the cross-fitted level's error
                     against the fit's own portfolio error, by σⱼ spread.
-  fig-crossed.tex   S71 (`crossed-fit-today.out.txt`): REML and the thesis fit against
-                    the inverse-variance pools, crossed tables.
 """
 import re
 import sys
@@ -160,44 +158,7 @@ def fig_balance():
 """
 
 
-# --- Figure 3: crossed default against the pools (S71) -----------------------
-
-def fig_crossed():
-    src = "crossed-fit-today.out.txt"
-    text = (RUNS / src).read_text(encoding="utf-8").splitlines()
-    head = next(l for l in text if l.startswith("world"))
-    cols = [c.strip() for c in head.split("|")][1:]
-    ii, ir, it = cols.index("iv-clip"), cols.index("reml"), cols.index("thesis")
-    reml, thesis = [], []
-    for name, c in rows(RUNS / src):
-        if not re.match(r"\dx\d", name):
-            continue
-        x = float(c[ii])
-        reml.append((x, float(c[ir])))
-        thesis.append((x, float(c[it])))
-    assert len(reml) == 96, len(reml)
-
-    def panel(pts, col, mark, title, top):
-        cs = " ".join(f"({x:g},{y:g})" for x, y in pts)
-        return (rf"\nextgroupplot[title={{{title}}}, xmin=100, xmax={top}, ymin=100, ymax={top}]" + "\n"
-                + rf"\addplot[gray, thin] coordinates {{(100,100) ({top},{top})}};" + "\n"
-                + rf"\addplot[only marks, mark={mark}, mark size=1.6pt, draw=white, fill={col}, line width=0.3pt]"
-                " coordinates {" + cs + "};")
-
-    return HEADER.format(src=src) + r"""\begin{tikzpicture}
-""" + COLORS + r"""\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.4cm},
-  width=0.47\textwidth, height=0.47\textwidth,
-  xlabel={pools, \% of the floor}, ylabel={fit, \% of the floor},
-  ylabel style={font=\footnotesize}, xlabel style={font=\footnotesize},
-  tick label style={font=\footnotesize}, title style={font=\small}]
-""" + panel(reml, "figA", "*", "REML on the cell means", 240) + "\n" \
-        + panel(thesis, "figB", "square*", "thesis fit", 420) + r"""
-\end{groupplot}
-\end{tikzpicture}
-"""
-
-
-FIGURES = {"fig-blup.tex": fig_blup, "fig-balance.tex": fig_balance, "fig-crossed.tex": fig_crossed}
+FIGURES = {"fig-blup.tex": fig_blup, "fig-balance.tex": fig_balance}
 
 
 def main():

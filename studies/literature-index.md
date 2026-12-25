@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-663 papers: 160 full text, 379 abstract only, 92 not read, 32 not stated; 144 in references.tex.
+663 papers: 160 full text, 379 abstract only, 92 not read, 32 not stated; 146 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -180,8 +180,8 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Dutang et al. | 2016 | Exposure rating, destruction rate models and the mbbefd package | §10bo | abstract only | no |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2012 | Unbiased estimation of structural parameters in credibility models with dependence induced by common effects | §3, §10q | full text | yes |
 | Ebrahimzadeh, Ibrahim, Jemain & Kilicman | 2013 | Claim dependence with common effects in credibility models with error uniform dependence | §10q, §10ac, §10ao | full text | yes |
-| Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di | full text | no |
-| Efron & Morris | 1972 | Limiting the risk of Bayes and empirical Bayes estimators, Part II: the empirical Bayes case | §10de | abstract only | no |
+| Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di | full text | yes |
+| Efron & Morris | 1972 | Limiting the risk of Bayes and empirical Bayes estimators, Part II: the empirical Bayes case | §10de | abstract only | yes |
 | Efron and Morris | 1973 | Stein's estimation rule and its competitors | §10cz, §10da, §10dh | abstract only | yes |
 | Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp | abstract only | no |
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
