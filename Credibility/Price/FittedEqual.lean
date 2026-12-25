@@ -8,7 +8,7 @@ Any number `J ≥ 2` of cohorts, one noise variance `v`, one correlation `0 ≤ 
 * `equal_fitted_le_kurtosis`: at most `1 + κ + ρ` times the best, when `q = Σ(yⱼ − ȳ)²` has `E q² ≤ ((J − 1)² + κ(J − 1))(τ² + (1 − ρ)v)²`,
   and `σ²` is known. Normal claims: `κ = 2` (`Distribution/FittedBestNormal`).
 
-Beyond second moments both need `Regression`. The bounds are for the total, not for each cohort, and the constants are not sharp.
+Beyond second moments both need `Regression` (for any claims law: `FittedAnyLaw`). The bounds are for the total, not for each cohort, and the constants are not sharp.
 -/
 
 open Finset Matrix MeasureTheory

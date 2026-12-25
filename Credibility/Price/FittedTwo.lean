@@ -5,8 +5,9 @@ import Credibility.Price.FittedAgainstBest
 `two_fitted_le`: error of the fitted rate `≤ max(v₁, 2·best)`, `v₁ = σ²/w₁` own experience's error; any volumes, noise covariance `0 ≤ c ≤ v₁`,
 `σ²` estimated with mean at most `σ²`. "Best" is over fixed weights with sum one, chosen with the true moments.
 
-Not covered: `c > v₁` (the larger of two strongly correlated cohorts) and `c < 0`. Second moments are not enough for the proof: it needs `hreg`, which normal
-claims give (`Distribution/FittedBestNormal`). A bound by the best rule alone does not exist (`Distribution/FittedNoBound`).
+Not covered: `c > v₁` (the larger of two strongly correlated cohorts) and `c < 0`. It needs more than second moments: `hreg`, which normal
+claims give (`Distribution/FittedBestNormal`) but independent right-skewed claims with equally distributed levels never do; for some of those the bound
+is false (computed, Finding 195). For any claims law: `FittedAnyLaw`. A bound by the best rule alone does not exist (`Distribution/FittedNoBound`).
 -/
 
 open Finset Matrix MeasureTheory

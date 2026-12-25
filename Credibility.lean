@@ -174,6 +174,7 @@ import Credibility.Price.CoreTotal
 import Credibility.Price.FittedAgainstBest
 import Credibility.Price.FittedTwo
 import Credibility.Price.FittedEqual
+import Credibility.Price.FittedAnyLaw
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift
 import Credibility.Selection.ClipHeldOut
