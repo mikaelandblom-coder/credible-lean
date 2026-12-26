@@ -6,7 +6,7 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-25, at commit c173429.
 
 ## Open: waiting for the owner
-Nothing.
+- (2026-12-26) **Second check of articles 2 and 3** (`notes/audit-articles-2-3.md`, "Second check"): 4.1 to 4.3 (S2, article 3) before it is posted, then 4.4 to 5.6. Exact wordings there; only 5.1 is applied.
 
 ## To do, no decision needed
 

@@ -326,7 +326,7 @@ What supports the advice is S247: dropping the latest year *from the `w p` rule*
 *Checked and right:* every other changed number, against S192, S247 and the outputs of the scripts the article names; Example 3.4 recomputed; Remark 3.3, Proposition 5.1 and Corollary 3.2 (b) on random cases; the pattern-error prices 0.22 and 3.4 % (S194's 2.21e-3 and 3.25e-2, put on the best rule's error); what is said of Korn, Happ, Isotalo and Taylor, against `literature.md`.
 
 ### Article 2
-**5.1 Two agreed changes are not in the article. S3.** 2.7: Section 6 still says "Condition (6.2) is Theorem 4.1 for few cohorts", which was found wrong (its limit is 1, not 0.84). Its wording stands under 2.7. And from the S4 list, "and reach the border sooner, if the fit removes the shared part": wording there.
+**5.1 Two agreed changes are not in the article. S3.** *(Applied later on 2026-12-26: the owner had already agreed to them; the first chat had missed them and wrongly reported all as applied.)* 2.7: Section 6 still says "Condition (6.2) is Theorem 4.1 for few cohorts", which was found wrong (its limit is 1, not 0.84). Its wording stands under 2.7. And from the S4 list, "and reach the border sooner, if the fit removes the shared part": wording there.
 The line "Kept as printed" under "Problems and proposed changes" does not name them, so it was incomplete.
 
 **5.2 The reason given for damping. S3 (older sentence, in the changed passage).** "Damping by θ ≤ ½ keeps at least half of every noise variance": the damped table keeps the variances in full. What is kept to at least half is the variance of every *contrast*, and only for independent cohorts; with correlated noise the guarantee can fail (179 of 20,000 random cases, sceptic's code).
