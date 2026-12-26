@@ -2,7 +2,7 @@ import Credibility.Price.DampedTable
 import Credibility.Fitting.ConeProjection
 import Credibility.Fitting.CrossedSmall
 /-!
-# What projecting an invalid table does to the rates (Finding 199) [E]
+# What projecting an invalid table does to the rates (Finding 200) [E]
 
 A fitted covariance table `Σ̂` need not be positive semidefinite. `Fitting/ConeProjection` shows that
 its projection is closer to the true table. Here: what the *rates* gain or lose.

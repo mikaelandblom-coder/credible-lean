@@ -192,6 +192,7 @@ import Credibility.Selection.ClipHeldOut
 import Credibility.Selection.MonotoneMax
 import Credibility.Selection.ScorePath
 import Credibility.Selection.ScorePrice
+import Credibility.Selection.HeldOutBest
 import Credibility.Selection.ScoreLog
 import Credibility.Selection.OwnYears
 import Credibility.Selection.ScoreOwn
