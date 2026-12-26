@@ -116,3 +116,26 @@ Entry:
   - *Ran `brief.py`:* yes, `195`, before the first Lean write.
   - *Still read after it:* `FittedTwo.lean` and `FittedAnyLaw.lean` whole (254 lines), for proofs to copy; the S240 script and output.
   - *Wrong, cut or missing:* the output is over the tool's limit in one go, so only a preview came and the first 140 lines of the saved file were read in a second call.
+
+## Result (counted 2026-12-26 with `brief_count.py`, all transcripts complete)
+
+| Chat | Finding | saw the script's line in the skill | runs before the first Lean write | measure | literature search | rest |
+|---|---|---|---|---|---|---|
+| session_01XPXm14evPLcXtG67yMea5b | 194 | yes | 2 | 155,006 | 48,585 | **106,421** |
+| session_01XPXm15wiTVTDyfqqLpCr59 | 195 | no (old clone) | 0 | 195,983 | 0 | 195,983 |
+| session_01XPXm16CVheHSZwdi2CRWFj | 196 | no (old skill text) | 0 | 153,923 | 29,938 | 123,985 |
+| session_01XPXm15XNjxL7D8RFThYBNn | 197 | yes | 1 | 72,102 | 0 | **72,102** |
+| session_01XPXm15Le541NpVsz1ji1qL | 198 | yes | 1 | 202,162 | 50,689 | **151,473** |
+
+*Which chats count.* The bar says the next three (194, 195, 196). 195 and 196 never saw the script, for a reason that has nothing to do with it (chats started by
+another chat opened on an old clone; `scripts/session_branch.sh`, fixed 2026-12-25), so 197 and 198 were run in their place. *Decided after the first three were known.*
+
+1. **Used:** met in the replaced set (3 of 3, no prompt named it); not met in the first three (1 of 3).
+2. **Less read: missed either way.** Median 106,421 with 194, 197, 198; 123,985 with the first three, and with all five. The bar was 100,000. The trial's own note was part of
+   what was read (5,670 characters in the 194 chat); without it the median is 100,751, still over.
+3. **Not misleading:** met as far as reported; the 198 chat left no log entry. One nuisance: a brief near 30,000 characters is cut by the tool (195's), although `--part` exists.
+
+Median 25 % below the baseline (141,751), but the range with the script, 72,000 to 151,000, overlaps the range without, 124,000 to 196,000 (195, 196 and the three baselines). The lowest is a
+direct follow-up on one Finding, the highest a topic new to the last chats. So: no clear effect seen, and not shown that there is none.
+
+Files outlined by a brief and then read whole or nearly so before the first write: none (194), two in one output of 16,314 characters (197), one, most of an output of 22,838 (198). After the first write: not counted.
