@@ -145,6 +145,7 @@
 {"out": "one-weight", "script": "one-weight.js", "runs": [[]], "S": ["S232"], "seed": "2032", "commit": "3d2a28c", "basis": "saved", "sha": "84dcf1aefd1d"},
 {"out": "own-score", "script": "own-score.js", "runs": [[]], "S": ["S235"], "seed": "2035", "commit": "3c6c8f5", "basis": "saved", "sha": "d46a3d8a0be3"},
 {"out": "own-variance-sign", "script": "own-variance-sign.js", "runs": [["5000"]], "S": ["S243"], "seed": "243", "commit": "4c58196", "basis": "saved", "sha": "cbee7379c2ab"},
+{"out": "own-variance-sizes", "script": "own-variance-sizes.py", "runs": [[]], "S": ["S244"], "seed": "244", "commit": "e3d0ada", "basis": "saved", "sha": "44215428a0dd"},
 {"out": "pattern-shock-mult", "script": "pattern-shock-mult.js", "runs": [["200000"]], "S": ["S151", "S152"], "seed": "", "commit": "a9d78f4", "basis": "inferred", "sha": "4a0de9ffdc8c", "today": {"commit": "fd43e48", "result": "identical", "secs": 27}},
 {"out": "pattern-shock-mult-next", "script": "pattern-shock-mult.js", "runs": [["200000", "next"]], "S": ["S151", "S152"], "seed": "", "commit": "d86468f", "basis": "inferred", "sha": "82cf237b55d8", "today": {"commit": "fd43e48", "result": "identical", "secs": 38}},
 {"out": "pattern-shock", "script": "pattern-shock.js", "runs": [["40000"]], "S": ["S143"], "seed": "", "commit": "44a0ff2", "basis": "inferred", "sha": "86e9afad152e", "today": {"commit": "fd43e48", "result": "identical", "secs": 6}},

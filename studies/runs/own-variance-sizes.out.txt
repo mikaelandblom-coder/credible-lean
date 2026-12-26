@@ -1,0 +1,2 @@
+2 cohorts: sizes move against the level +1.30 +- 0.07 %; one size, the level moves the number only -0.97 +- 0.05 %
+20 cohorts: sizes move against the level +2.67 +- 0.05 %; one size, the level moves the number only -1.67 +- 0.04 %
