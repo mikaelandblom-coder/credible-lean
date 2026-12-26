@@ -48,7 +48,7 @@ One spine, seven parts A–G (`unification.md` §2): predict a target from data 
 
 ## 2. Open threads
 
-### 2a. Ultimates for pricing (the active thread)
+### 2a. Ultimates for pricing
 Plan with chat-sized steps: [`studies/PLAN-ultimates.md`](../studies/PLAN-ultimates.md);
 background: [`ultimates-pricing.md`](ultimates-pricing.md), [`ultimate-se.md`](ultimate-se.md).
 - Done (that plan's numbering): U0, U2, U4, U6, T5–T8 (Lean), S162, the estimated-ultimates and smoothed-ultimates cards.
@@ -80,9 +80,8 @@ the gaps the app shows to matter), step 6 (handbook link and screenshots). The a
 illustrates the framework; it is not a tool (no upload).
 
 ### 2d. Practice
-- **Reference implementation** in R (the thesis code is R): data → estimators → damped `K̂` →
-  `b`, `z` → premiums, tested by the proved identities on a public dataset. Not started; the JS
-  engine (`app/engine.js`) is the working implementation so far.
+- **Reference implementation:** our own library (`app/engine.js`, `studies/runs/lib.js`, guide `studies/ENGINE.md`), developed further
+  instead of a second version in R (owner, 2026-12-26). The thesis's R code stays as it is in `thesis/original/`.
 - **Card data and the thesis proposal.** `notes/card-data.md`, `studies/thesis-topics/`.
   Left to the student: number of factors, equal loadings, pandemic, reporting delay, grain,
   new cardholders.
@@ -373,13 +372,17 @@ are up to 256 apart (S229); a capped pull and one fitted weight did not replace 
 
 ## 5. Suggested order
 
-1. Loose ends (thesis proposal catch-up; U1 leftovers, U4 parked), then the journal route (2f):
-   plan, draft, external review, fixes, release v4.0.0, citation last.
-2. The ultimates thread (2a): U1b–U1d and U8 are Sonnet-sized; U3 only if needed.
-3. **Unification U4** (Opus, Lean, parked): the cross term beyond Bühlmann–Straub; reopen if the journal paper needs it.
-4. The short Core results of 2b, each with its blueprint entry.
-5. The R reference implementation and the handbook link for the app (2d, 2c).
-6. Research questions (3) when a study or the weekly scan gives a starting point.
+Agreed with the owner 2026-12-26.
+
+1. **Article 3 ready to post** (around 2027-01-19): the study of volume `w` against `w·p` if the owner wants it (`decisions.md`), a second read of the
+   sentences changed on 2026-12-26, the checklist in `paper/journal/ALPHAXIV.md` §3, the owner's own read.
+2. **Article 1, version 2:** when SSRN has approved version 1; everything in `paper/journal/article1-next-version.md` at once.
+3. **Our own code library** (before the app page, and in place of an R version, 2d): the open package items in `studies/PLAN.md`. First the stated errors that leave
+   out the price of fitting (Findings 144, 165), then a range beside the fitted `k` and what its ends would cost (Finding 141).
+4. **Article 2:** post about a month after article 3.
+5. **Document catch-ups** when the SessionStart hook says one is due.
+6. **Later:** public data sets in the app (U1b–U1d, 2a) and its handbook link (2c), the short Core results (2b), the research questions (3) when a study or
+   the weekly scan gives a starting point.
 
 Keep this file current: when a thread closes, delete it here and let `PROGRESS.md`
 and `FINDINGS.md` carry the record.

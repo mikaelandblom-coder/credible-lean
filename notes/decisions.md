@@ -6,13 +6,15 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-25, at commit c173429.
 
 ## Open: waiting for the owner
-- 2026-12-26: **Order in `notes/roadmap.md` §5:** a new order was proposed in chat; §5 is unchanged until the owner answers.
 - 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
 - 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
 ## To do, no decision needed
 
 ## Decided
+- 2026-12-26: **New order in `notes/roadmap.md` §5** agreed: article 3, article 1 version 2, our code library, article 2, catch-ups; the rest later. The ultimates thread (2a) is no longer called the active one.
+- 2026-12-26: **No R version:** the owner would rather work on our own code library than also build something in R, unless Claude thought everything should move to R. Claude did not: the fits,
+  their tests, the app and the study scripts all run on the JS library, so a move means redoing and rechecking them for no new result.
 - 2026-12-26: **Second check of articles 2 and 3** (`notes/audit-articles-2-3.md`, "Second check"): the owner agreed to all changes, 4.1 to 5.6; applied the same day.
 - 2026-12-26: **Audit of articles 2 and 3:** the owner agreed to all proposed changes (`notes/audit-articles-2-3.md`); applied the same day. What was read of each cited work is taken from `studies/literature.md`, not asked.
 - 2026-12-26: **Three from the app catch-up.** (1) The default fit says when its total is off and names `E.keepTotal`, only without a fitted correlation (Finding 198); no rate
