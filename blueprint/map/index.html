@@ -1,21 +1,18 @@
 <!doctype html>
-<!-- The theory map: every statement of the blueprint on one canvas, and a flowchart of what any one
-     of them rests on and leads to. The data (data.json) is written by scripts/blueprint_map.py from
-     the blueprint chapters; the layout is computed here. Nothing in this file names a theorem. -->
+<!-- The theory map. Three views of the blueprint on one canvas: the tree (every statement grows out of
+     what it uses, around the covariance matrix K), the chapters (reading order) and a flowchart of what
+     any one statement rests on and leads to. The data (data.json) is written by scripts/blueprint_map.py
+     from the blueprint; the layout is computed here. Only CENTRE below names a statement. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theory map</title>
-<meta name="claude:search" content="Interactive map of a Lean blueprint: every theorem, lemma and definition on one zoomable canvas, grouped by chapter. Tap a statement to read it with its proof, and open a flowchart of what it uses and what uses it. A dependency graph explorer.">
+<meta name="claude:search" content="Interactive map of a Lean blueprint, drawn like a game skill tree: every theorem, lemma and definition is a light on a dark canvas, growing out from the covariance matrix K. Tap one to light up everything it rests on, read it with its proof and prior work, or open a flowchart. A dependency graph explorer.">
 <style>
-:root{color-scheme:light dark;
- --bg:light-dark(#e9eaec,#141517);--panel:light-dark(#fff,#1f2124);--ink:light-dark(#16181b,#eceef0);--dim:light-dark(#5a5f66,#a0a6ad);
- --line:light-dark(#c3c7cc,#3a3e44);--block:light-dark(#f6f7f8,#1b1d20);--card:light-dark(#fff,#282b2f);
- --hot:#ff4f00;--link:light-dark(#b53800,#ff8a50);--up:light-dark(#1565c8,#6db1ff);--down:light-dark(#a01f86,#ef86d6);
- --p0:light-dark(#2f6fb0,#6fa8dc);--p1:light-dark(#b0622a,#dd9a63);--p2:light-dark(#5e7f33,#a2c26d);--p3:light-dark(#8a4fa3,#c48fdb);
- --p4:light-dark(#b03a55,#e8839a);--p5:light-dark(#1d8383,#5cc4c4);--p6:light-dark(#7a6a2c,#c9b566)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0b0d14;--panel:#171a24;--ink:#edeae2;--dim:#a3a5ae;--line:#363b4a;--block:#141722;--card:#1f2430;
+ --hot:#ffc94d;--link:#ffd37a;--up:#ffc94d;--down:#7cc7ff;
+ --p0:#6aa9f0;--p1:#ef8f52;--p2:#93cf63;--p3:#c58af0;--p4:#f0708c;--p5:#4fd0c8;--p6:#dfd06a}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
@@ -24,7 +21,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0
 button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--hot);outline-offset:2px}
-#top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;pointer-events:none}
+#top{position:fixed;z-index:2;top:10px;left:10px;right:10px;display:flex;gap:8px;pointer-events:none}
 #top>*{pointer-events:auto}
 #find{position:relative;flex:1;max-width:420px}
 #q{width:100%;height:44px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px}
@@ -34,6 +31,10 @@ button:disabled{opacity:.4;cursor:default}
 small{color:var(--dim);font-size:13px}
 #hits small{display:block}
 #msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:80vw;text-align:center}
+#bar{position:fixed;top:62px;left:10px;display:flex;gap:8px;font-size:15px}#bar div{display:flex}#bar div button:first-child{border-radius:10px 0 0 10px}#bar div button:last-child{border-radius:0 10px 10px 0;border-left:0}
+[aria-pressed=true]{background:var(--ink);color:#12141c;border-color:var(--ink)}
+#cap{position:fixed;left:14px;right:14px;bottom:12px;margin:0;font-size:14px;line-height:1.4;color:var(--dim);pointer-events:none;max-width:34rem;text-shadow:0 0 6px var(--bg),0 0 6px var(--bg)}#cap b{color:var(--ink);font-weight:600}
+details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;line-height:1.35}blockquote{margin:8px 0;padding:0;color:var(--dim);font-size:15px}.chip{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:3px 9px;margin:0 6px 6px 0;font-size:15px}
 #flowbar{position:fixed;top:62px;left:10px;display:flex;gap:8px;align-items:center;font-size:14px}
 #flowbar button{min-height:44px;padding:0 12px}
 #sheet{position:fixed;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;
@@ -45,7 +46,7 @@ small{color:var(--dim);font-size:13px}
 h1{font-size:18px;line-height:1.25;margin:0;font-weight:600;overflow-wrap:anywhere}
 #body{overflow:auto;padding:0 16px 24px;overscroll-behavior:contain}
 #acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-#acts .main{background:var(--hot);border-color:var(--hot);color:#160700;font-weight:600}
+#acts .main{background:var(--hot);border-color:var(--hot);color:#1a1200;font-weight:600}
 h2{font-size:15px;margin:18px 0 6px;font-weight:600}
 h2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
 a{color:var(--link)}
@@ -66,8 +67,10 @@ code{font-size:.88em;overflow-wrap:anywhere}
 <div id="top">
  <div id="find"><input id="q" type="search" placeholder="Search theorems" aria-label="Search theorems" autocomplete="off"><div id="hits" hidden></div></div>
  <button id="back" disabled aria-label="Back to the previous statement">Back</button>
- <button id="home" aria-label="Show the whole map">Map</button>
+ <button id="home" aria-label="Show everything">All</button>
 </div>
+<div id="bar"><div role="group" aria-label="View"><button id="vtree" aria-pressed="true">Tree</button><button id="vmap" aria-pressed="false">Chapters</button></div><button id="lens" aria-pressed="false">Prior work</button></div>
+<p id="cap"></p>
 <div id="flowbar" hidden><button id="less" aria-label="Fewer steps">−</button><span id="depth"></span><button id="more" aria-label="More steps">+</button></div>
 <section id="sheet" hidden aria-live="polite">
  <div id="head"><div><h1 id="ttl"></h1><small id="sub"></small></div>
@@ -81,6 +84,8 @@ window.MathJax={loader:{load:['[tex]/mathtools']},tex:{packages:{'[+]':['mathtoo
 {
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),root=document.documentElement;
 const CW=150,CH=46,GX=10,GY=10,COLS=6,PAD=16,BW=COLS*(CW+GX)-GX+2*PAD,STEEP=170;
+const CENTRE={id:'def:K',glyph:'K'};         // the emblem in the middle of the tree
+let T=null,view='tree',lens=false,born=0,lit=0; // tree layout, view, prior-work lens, start of the two animations
 let D,N,ch,up,down,anc,des,rank;            // data, nodes, chapters, neighbours, reach
 let X,Y,home=[],vis=null,flow=null;          // positions now, on the map; what the flowchart shows
 let sel=-1,trail=[],steps=2,wide={},hi=null,W=0,H=0,cam={x:0,y:0,s:1},anim=null,col={},due=false,world;
@@ -118,8 +123,119 @@ function layoutMap(){
   c.x=x;c.y=y;y+=c.h+40;done+=c.h+40;bottom=Math.max(bottom,y-40);
   for(const i of c.n){X[i]+=c.x;Y[i]+=c.y}
  }
- world={x:0,y:0,w:x+BW,h:bottom};home=[X.slice(),Y.slice()];
+ return{w:{x:0,y:0,w:x+BW,h:bottom},p:[X.slice(),Y.slice()]};
 }
+
+/* ---------- the tree ---------- */
+/* Every statement hangs on one main link: the deepest statement it uses, in its own chapter if there is one.
+   A chapter owns a sector of the disc. Inside it, statements that build on more sit further out; the angle
+   follows the branches. A short relaxation then keeps the lights apart and pulls linked ones together. */
+function layoutTree(){
+ const n=N.length,lev=new Int16Array(n).fill(-1),L=i=>{if(lev[i]<0){lev[i]=0;for(const u of up[i])lev[i]=Math.max(lev[i],L(u)+1)}return lev[i]};
+ for(let i=0;i<n;i++)L(i);
+ // a statement that uses nothing is a tool: it sits just before its first use, unless much rests on it
+ for(let i=0;i<n;i++)if(!up[i].length&&down[i].length&&des[i].size<60)lev[i]=Math.max(0,Math.min(...down[i].map(v=>lev[v]))-1);
+ const main=new Int32Array(n).fill(-1);
+ for(let i=0;i<n;i++){let b=-1,q=-1;for(const u of up[i]){const s=lev[u]+(N[u].c===N[i].c?100:0);if(s>q){q=s;b=u}}main[i]=b}
+ const kids=N.map(()=>[]);main.forEach((m,i)=>{if(m>=0&&N[m].c===N[i].c)kids[m].push(i)});
+ const share=ch.map(c=>c.n.length**.72+3),gap=1.5,all=share.reduce((a,b)=>a+b,0)+D.parts.length*gap*3;
+ const px=new Float64Array(n),py=new Float64Array(n),R0=330,A=9000,sec=[];
+ let a=-Math.PI/2-share[0]/all*Math.PI*2,part=-1;
+ ch.forEach((c,k)=>{
+  if(c.part!==part){part=c.part;a+=gap*3/all*Math.PI*2}
+  const w=share[k]/all*Math.PI*2,mid=a+w/2,hw=w*.43;sec.push([mid,hw]);a+=w;
+  const order=[],roots=c.n.filter(i=>main[i]<0||N[main[i]].c!==k),size=new Map(),sz=i=>{let s=1;for(const j of kids[i])s+=sz(j);size.set(i,s);return s};
+  roots.forEach(sz);const at=new Map();let slot=0,total=c.n.length;
+  const put=(i,from)=>{at.set(i,from+size.get(i)/2);let f=from+.5;for(const j of kids[i]){put(j,f);f+=size.get(j)}};
+  for(const i of roots){put(i,slot);slot+=size.get(i)}
+  const by=[...c.n].sort((x,y)=>lev[x]-lev[y]||at.get(x)-at.get(y));
+  by.forEach((i,q)=>{const r=Math.sqrt(R0*R0+(q+.5)*A/w*2),t=mid+(at.get(i)/total-.5)*2*hw;px[i]=r*Math.cos(t);py[i]=r*Math.sin(t)});
+ });
+ const rad=Float64Array.from({length:n},(_,i)=>7+Math.min(26,Math.sqrt(des[i].size)*1.45)+(N[i].k==='theorem'?3:0));
+ const tx=px.slice(),ty=py.slice(),cell=120,box=new Map();
+ for(let it=0;it<90;it++){
+  const f=1-it/110;box.clear();
+  for(let i=0;i<n;i++){const k=Math.floor(px[i]/cell)*4096+Math.floor(py[i]/cell);const b=box.get(k);b?b.push(i):box.set(k,[i])}
+  for(let i=0;i<n;i++){const m=main[i];if(m<0)continue;const near=N[m].c===N[i].c,dx=px[m]-px[i],dy=py[m]-py[i],d=Math.hypot(dx,dy)||1,rest=rad[i]+rad[m]+44,p=(d-rest)/d*(near?.09:.004)*f;
+   px[i]+=dx*p;py[i]+=dy*p;px[m]-=dx*p*.35;py[m]-=dy*p*.35}
+  for(let i=0;i<n;i++){px[i]+=(tx[i]-px[i])*.035*f;py[i]+=(ty[i]-py[i])*.035*f}
+  for(let i=0;i<n;i++){const gx=Math.floor(px[i]/cell),gy=Math.floor(py[i]/cell);
+   for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const b=box.get((gx+u)*4096+gy+v);if(b)for(const j of b)if(j>i){
+    let dx=px[j]-px[i],dy=py[j]-py[i],d=Math.hypot(dx,dy);if(d<.01){dx=1;dy=.3;d=1}
+    const want=rad[i]+rad[j]+(N[i].c===N[j].c?38:62);if(d<want){const p=(want-d)/d*.42;px[i]-=dx*p;py[i]-=dy*p;px[j]+=dx*p;py[j]+=dy*p}}}
+   const r=Math.hypot(px[i],py[i]);if(r<270){px[i]*=270/r;py[i]*=270/r}}
+ }
+ let R=0;for(let i=0;i<n;i++)R=Math.max(R,Math.hypot(px[i],py[i])+rad[i]);
+ const mean=l=>{let x=0,y=0;for(const i of l){x+=px[i];y+=py[i]}return[x/l.length,y/l.length]};
+ const top=l=>[...l].sort((p,q)=>des[q].size-des[p].size)[0];
+ const C=ch.map((c,k)=>({at:mean(c.n),gate:top(c.n),r:Math.sqrt(c.n.length)*62+120}));
+ const P=D.parts.map((t,p)=>{const l=ch.flatMap(c=>c.part===p?c.n:[]);return{t:t.replace(/^[A-Z]\. /,''),at:mean(l),n:l.length}});
+ T={main,lev,rad,C,P,R,max:Math.max(...lev)};
+ let a0=0,b0=0,a1=0,b1=0;for(let i=0;i<n;i++){a0=Math.min(a0,px[i]);a1=Math.max(a1,px[i]);b0=Math.min(b0,py[i]);b1=Math.max(b1,py[i])}
+ return{w:{x:a0-60,y:b0-60,w:a1-a0+120,h:b1-b0+120},p:[Float32Array.from(px,v=>v-CW/2),Float32Array.from(py,v=>v-CH/2)]};
+}
+const glow={};
+function halo(c,x,y,r,a){let s=glow[c];if(!s){s=glow[c]=document.createElement('canvas');s.width=s.height=128;const q=s.getContext('2d'),m=q.createRadialGradient(64,64,0,64,64,64),z=c.replace('rgb(','rgba(');
+  m.addColorStop(0,z.replace(')',',.9)'));m.addColorStop(.35,z.replace(')',',.32)'));m.addColorStop(1,z.replace(')',',0)'));q.fillStyle=m;q.fillRect(0,0,128,128)}
+ g.globalAlpha=a;g.globalCompositeOperation='lighter';g.drawImage(s,x-r,y-r,2*r,2*r);g.globalCompositeOperation='source-over';g.globalAlpha=1}
+const mx=i=>X[i]+CW/2,my=i=>Y[i]+CH/2;
+function limb(u,v){ // bends along the ring, as if the branch grew outwards
+ const x0=mx(u),y0=my(u),x1=mx(v),y1=my(v),r0=Math.hypot(x0,y0),r1=Math.hypot(x1,y1);g.moveTo(x0,y0);
+ const hx=x0/r0+x1/r1,hy=y0/r0+y1/r1,h=Math.hypot(hx,hy);
+ if(h<.25)g.lineTo(x1,y1);else{const r=r0*.4+r1*.6;g.quadraticCurveTo(hx/h*r*.6+(x0+x1)*.2,hy/h*r*.6+(y0+y1)*.2,x1,y1)}}
+const origin=n=>n.cite.length?'cite':n.thesis.length?'thesis':n.r.some(r=>D.remarks[r].nov.length)?'claim':'';
+const LENS={cite:'rgb(255, 201, 77)',thesis:'rgb(124, 199, 255)',claim:'rgb(255, 128, 168)'};
+function star(i,o={}){
+ const n=N[i],x=mx(i),y=my(i),r=T.rad[i],s=cam.s,c=o.c||col['p'+ch[n.c].part%7],a=o.a??1;
+ if(o.glow!==0&&(r>17||o.glow))halo(c,x,y,r*(o.glow||2.6),a*.75);
+ g.globalAlpha=a;
+ if(r*s<2.2){const q=Math.max(r,1.05/s);g.fillStyle=c;g.beginPath();g.arc(x,y,q,0,7);g.fill();g.globalAlpha=1;return}
+ g.beginPath();
+ if(n.k==='definition'){const q=r*1.18;g.moveTo(x,y-q);g.lineTo(x+q,y);g.lineTo(x,y+q);g.lineTo(x-q,y);g.closePath()}else g.arc(x,y,r,0,7);
+ g.fillStyle=n.k==='lemma'||n.k==='corollary'?col.block:c;g.fill();g.strokeStyle=c;g.lineWidth=Math.max(2.2,1/s);g.stroke();
+ if(r>17){g.lineWidth=1.6;g.beginPath();g.arc(x,y,r*1.42,0,7);g.stroke();
+  if(n.k!=='lemma'&&n.k!=='corollary'){g.fillStyle=col.bg;g.globalAlpha=a*.55;g.beginPath();g.arc(x,y,r*.36,0,7);g.fill()}}
+ g.globalAlpha=1}
+function treeFrame(now,on,s,x0,y0,r){
+ // growth at the start, then the path that runs out to the chosen statement
+ const age=born?(now-born)/2600:1,grown=age>=1?1e9:age*age*(3-2*age)*(T.max+2);if(age<1)draw();else born=0;
+ const seen=i=>T.lev[i]<=grown;
+ const run=hi?Math.min(1,(now-lit)/900):1;if(hi&&run<1)draw();const front=hi?run*(T.lev[sel]+.001):0;
+ for(const[k,c]of T.C.entries())halo(col['p'+ch[k].part%7],c.at[0],c.at[1],c.r*1.7,(hi||lens?.05:.16)*Math.min(1,age*1.5));
+ // the emblem and the ways in
+ g.lineCap='round';g.strokeStyle=col.ink;g.lineWidth=Math.max(2,.7/s);g.globalAlpha=.16;g.setLineDash([4,14]);g.beginPath();
+ for(const c of T.C){const q=Math.hypot(...c.at),e=Math.max(200,Math.min(q*.72,430));g.moveTo(c.at[0]/q*150,c.at[1]/q*150);g.lineTo(c.at[0]/q*e,c.at[1]/q*e)}g.stroke();g.setLineDash([]);g.globalAlpha=1;
+ halo(col.hot,0,0,330,.5);g.fillStyle=col.block;g.strokeStyle=col.hot;g.lineWidth=7;g.beginPath();g.arc(0,0,128,0,7);g.fill();g.stroke();g.lineWidth=2;g.beginPath();g.arc(0,0,146,0,7);g.stroke();
+ g.fillStyle=col.hot;g.font='italic 170px "STIX Two Text",Georgia,"Times New Roman",serif';g.textAlign='center';g.textBaseline='middle';g.fillText(CENTRE.glyph,-4,8);
+ // main links, one stroke per part
+ for(let p=0;p<7;p++){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&ch[N[i].c].part%7===p&&seen(i)&&N[m].c===N[i].c)limb(m,i)}
+  g.strokeStyle=col['p'+p];g.lineWidth=Math.max(2.4,.55/s);g.globalAlpha=hi||lens?.1:.5;g.stroke()}
+ if(!hi&&!lens){g.beginPath();for(let i=0;i<N.length;i++){const m=T.main[i];if(m>=0&&seen(i)&&N[m].c!==N[i].c)limb(m,i)}g.strokeStyle=col.ink;g.lineWidth=Math.max(1.6,.4/s);g.globalAlpha=.17;g.stroke()}
+ g.globalAlpha=1;
+ if(hi){
+  g.beginPath();for(const v of hi.d)for(const u of up[v])if(u===sel||hi.d.has(u))limb(u,v);g.strokeStyle=col.down;g.lineWidth=Math.max(1.6,.5/s);g.globalAlpha=.22*run;g.stroke();
+  g.beginPath();for(const v of[...hi.a,sel])for(const u of up[v])if(T.lev[v]<=front)limb(u,v);g.strokeStyle=col.up;g.globalAlpha=.25;g.lineWidth=Math.max(11,3.4/s);g.stroke();g.globalAlpha=.95;g.lineWidth=Math.max(3.2,1.1/s);g.stroke();g.globalAlpha=1}
+ for(let i=0;i<N.length;i++){if(!seen(i)||!on(i)&&T.rad[i]<20)continue;
+  if(hi){if(i===sel)continue;if(hi.a.has(i))star(i,T.lev[i]<=front?{c:col.up,glow:2.8}:{a:.35});else if(hi.d.has(i))star(i,{c:col.down,a:.3+.6*run,glow:0});else star(i,{a:.16,glow:0})}
+  else if(lens){const o=origin(N[i]);star(i,o?{c:LENS[o],glow:3.4}:{a:.2,glow:0})}
+  else star(i)}
+ if(hi)star(sel,{c:'rgb(255, 255, 255)',glow:4.5});
+ // names, in screen size
+ g.setTransform(r,0,0,r,0,0);const taken=[],free0=free();
+ const name=(t,wx,wy,px,c,max,dy=0,al=1,must)=>{g.font=`600 ${px}px ${FONT}`;const l=wrap(t,max,3),w=Math.max(...l.map(q=>g.measureText(q).width)),h=l.length*px*1.2,x=(wx-x0)*s,y=(wy-y0)*s+dy-(dy?0:h/2);
+  if(x+w/2<0||x-w/2>W||y+h<0||y>H)return;if(!must&&taken.some(b=>x-w/2<b[0]+b[2]+6&&x+w/2+6>b[0]&&y<b[1]+b[3]+3&&y+h+3>b[1]))return;
+  taken.push([x-w/2,y,w,h]);g.globalAlpha=al;l.forEach((q,k)=>label(q,x,y+px*.95+k*px*1.2,px,c,'center'));g.globalAlpha=1;return true};
+ taken.push([(-150-x0)*s,(-150-y0)*s,300*s,300*s]);
+ if(hi){name(N[sel].t,mx(sel),my(sel),13.5,'#fff',190,T.rad[sel]*s*1.5+6,1,true);
+  let k=0;for(const i of rank)if(hi.a.has(i)&&T.lev[i]<=front&&on(i)&&name(N[i].t,mx(i),my(i),11.5,col.up,130,T.rad[i]*s*1.45+4)&&++k>(s<.25?5:40))break;
+  if(s>.45){k=0;for(const i of rank)if(hi.d.has(i)&&on(i)&&name(N[i].t,mx(i),my(i),11.5,col.down,130,T.rad[i]*s*1.45+4)&&++k>30)break}
+  return}
+ const fade=Math.min(1,Math.max(0,age*2-1));
+ if(s<.17){const wide=W<700?86:150;for(const p of T.P)name(p.t,p.at[0],p.at[1],W<700?12.5:16,col.ink,wide,0,fade,true)}
+ else for(const[k,c]of T.C.entries())if(s<1.1)name(ch[k].t.replace(/^Extension: /,'').replace(/^./,q=>q.toUpperCase()),c.at[0],c.at[1],s<.3?12.5:15,col['p'+ch[k].part%7],s<.3?120:210);
+ if(s>.22){let k=0;for(const i of rank){if(!on(i)||lens&&!origin(N[i]))continue;if(s<.6&&T.rad[i]<17&&!lens)continue;if(name(N[i].t,mx(i),my(i),T.rad[i]>17?12.5:11.5,T.rad[i]>17?col.ink:col.dim,s>.9?140:115,T.rad[i]*s*1.45+4)&&++k>70)break}}
+}
+
 
 /* ---------- flowchart ---------- */
 /* Shown: up to `steps` links up and down from the centre. Each statement sits below everything shown
@@ -160,7 +276,7 @@ function route(u,w,show){const seen=new Set([w]),t=[w];while(t.length){const v=t
 
 /* ---------- camera ---------- */
 function free(){ // the part of the screen the sheet leaves free
- const s=$('sheet');let w=W,h=H,t=flow?112:62;
+ const s=$('sheet');let w=W,h=H,t=112;
  if(!s.hidden){const r=s.getBoundingClientRect();if(W>=800){if(!s.classList.contains('low'))w=r.left}else h=r.top}
  return{x:0,y:t,w:Math.max(120,w),h:Math.max(120,h-t)}}
 function fit(b,max=1.15,min=0,at){const f=free(),s=Math.max(min,Math.min(max,(f.w-24)/b.w,(f.h-20)/b.h));
@@ -180,7 +296,7 @@ function go(target,moves){
   if(old)for(const[v,a,b,c,d]of old){X[v]=a+(c-a)*e;Y[v]=b+(d-b)*e}
   if(u===1)anim=null};
  draw()}
-function zoom(k,px,py){const lo=Math.min(W/world.w,H/world.h)*.6,s=Math.max(lo,Math.min(4,cam.s*k));cam.x+=px/cam.s-px/s;cam.y+=py/cam.s-py/s;cam.s=s;draw()}
+function zoom(k,px,py){const lo=Math.min(W/world.w,H/world.h)*.7,s=Math.max(lo,Math.min(4,cam.s*k));cam.x+=px/cam.s-px/s;cam.y+=py/cam.s-py/s;cam.s=s;draw()}
 
 /* ---------- drawing ---------- */
 function colours(){const s=getComputedStyle(root),probe=document.createElement('i');document.body.append(probe);
@@ -208,7 +324,7 @@ function curve(u,v,colr,a,w,dash){const x0=X[u]+CW/2,y0=Y[u]+CH,x1=X[v]+CW/2,y1=
  g.setLineDash([]);g.globalAlpha=1}
 function label(t,x,y,px,c,align='left'){g.font=`600 ${px}px ${FONT}`;g.textAlign=align;g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=col.block;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
 function frame(now){
- due=false;if(anim){anim(now);draw()}if(glide)glideStep();
+ due=false;if(anim){anim(now);draw()}$('cap').style.opacity=cam.s>fit(world).s*1.25?0:1;if(glide)glideStep();
  const r=devicePixelRatio||1,s=cam.s,x0=cam.x,y0=cam.y,x1=x0+W/s,y1=y0+H/s;
  g.setTransform(r,0,0,r,0,0);g.fillStyle=col.bg;g.fillRect(0,0,W,H);
  g.setTransform(r*s,0,0,r*s,-x0*s*r,-y0*s*r);
@@ -220,6 +336,7 @@ function frame(now){
   for(const m of flow.more){box(m.x+15,m.y,CW-30,32,16);g.fillStyle=col.bg;g.fill();g.strokeStyle=col.dim;g.lineWidth=1;g.setLineDash([3,3]);g.stroke();g.setLineDash([]);
    g.font='12px '+FONT;g.fillStyle=col.ink;g.textAlign='center';g.textBaseline='middle';g.fillText(`+${m.n} more`,m.x+CW/2,m.y+16.5)}
   return}
+ if(view==='tree')return treeFrame(now,on,s,x0,y0,r);
  const boxes=[];
  for(const c of ch){
   if(c.x>x1||c.x+BW<x0||c.y>y1||c.y+c.h<y0)continue;boxes.push(c);
@@ -228,10 +345,11 @@ function frame(now){
  }
  const focus=hi;
  for(const c of boxes)for(const i of c.n)if(on(i)){
-  if(!focus)card(i,{});
+  if(!focus)card(i,lens?{a:.22,c:col.dim}:{});
   else if(i===sel)continue;
   else if(focus.a.has(i))card(i,{c:col.up});else if(focus.d.has(i))card(i,{c:col.down});
   else card(i,{a:.22,c:col.dim});}
+ if(lens&&!focus)for(const c of boxes)for(const i of c.n)if(on(i)){const o=origin(N[i]);if(o){halo(LENS[o],X[i]+CW/2,Y[i]+CH/2,CW*.8,.5);card(i,{c:LENS[o],lw:3})}}
  if(focus){for(const u of up[sel])curve(u,sel,col.up,.9,Math.max(1.6,1.3/s));for(const v of down[sel])curve(sel,v,col.down,.55,Math.max(1.2,1/s));
   if(s<.3){g.fillStyle=col.hot;const k=9/s;g.beginPath();g.arc(X[sel]+CW/2,Y[sel]+CH/2,k,0,7);g.fill()}else card(sel,{c:col.hot,lw:3})}
  // names in screen size: chapters always, the most used statements when the cards are too small to read
@@ -259,46 +377,62 @@ const KIND={theorem:'Theorem',lemma:'Lemma',definition:'Definition',corollary:'C
 function list(ids,cap,key){const more=ids.length-cap;return'<div class="list">'+ids.slice(0,cap).map(v=>`<button data-n="${v}">${esc(N[v].t)} <small>${KIND[N[v].k]} ${N[v].n}</small></button>`).join('')+(more>0?`<button data-all="${key}">Show ${more} more</button>`:'')+'</div>'}
 function sheet(full={}){
  const n=N[sel],b=$('body');$('ttl').textContent=n.t;
- $('sub').textContent=`${KIND[n.k]} ${n.n} · ${ch[n.c].t}`+(n.ok?'':' · not proved yet');
+ $('sub').textContent=`${KIND[n.k]} ${n.n} · ${ch[n.c].t}`+(n.ok?'':' · not proved yet')+(anc[sel].size?` · rests on ${anc[sel].size} others`:'');
  const use=[...up[sel]].sort((a,c)=>des[c].size-des[a].size),by=[...down[sel]].sort((a,c)=>des[c].size-des[a].size);
- b.innerHTML=`<div id="acts"><button id="mode" class="main">${flow?'Show on map':'Show flowchart'}</button></div>
+ b.innerHTML=`<div id="acts"><button id="mode" class="main">${flow?(view==='tree'?'Back to the tree':'Back to the chapters'):'Show flowchart'}</button></div>
  <div class="tex">${n.st}</div>${n.pf?`<h2>Proof</h2><div class="tex">${n.pf}</div>`:''}
  ${use.length?`<h2><i style="background:var(--up)"></i>Uses ${use.length}${anc[sel].size>use.length?`, ${anc[sel].size} in all`:''}</h2>${list(use,full.up?1e4:6,'up')}`:''}
  ${by.length?`<h2><i style="background:var(--down)"></i>Used by ${by.length}${des[sel].size>by.length?`, ${des[sel].size} in all`:''}</h2>${list(by,full.down?1e4:6,'down')}`:''}
+ ${prior(n)}
  <h2>Source</h2><div class="lean">${n.lean.map(([a,u])=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.replace(/^Credibility\./,''))}</a>`:`<code>${esc(a)}</code>`).join('')}</div>
  <a href="${esc(n.url)}" target="_blank" rel="noopener">Read it in the blueprint</a>`;
  $('mode').onclick=()=>flow?toMap(true):toFlow();
  $('sheet').hidden=false;typeset(b)}
+const SAID={'not found':'Searched for, no earlier source found',known:'Known, in print','short step':'A short step from a named source'},READ={full:'closest work read in full',part:'closest work read in part',abstracts:'closest work read only as abstracts'};
+function prior(n){ // only what the repository records; silence is not a claim that something is new
+ const nov=[...new Set(n.r.flatMap(r=>D.remarks[r].nov))];let h='<h2>Prior work</h2>';
+ if(n.cite.length)h+=`<div>${n.cite.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`+n.quote.map(q=>`<blockquote>${esc(q.replace(/\*\*|`/g,''))}</blockquote>`).join('');
+ if(n.thesis.length)h+=`<p>Mentions equation ${n.thesis.map(t=>`(${esc(t)})`).join(', ')} of the 2023 thesis.</p>`;
+ for(const t of nov){const c=D.claims[t];h+=`<details open><summary><b>${SAID[c.status]||esc(c.status)}</b> <small>${READ[c.read]||''}</small></summary><blockquote>Claim: ${esc(c.claim)}.${c.note?' Note: '+esc(c.note):''}</blockquote></details>`}
+ if(!n.cite.length&&!n.thesis.length&&!nov.length)h+='<p><small>No source recorded for this statement. That does not mean it is new.</small></p>';
+ if(n.r.length)h+=`<h2>Remarks on it</h2>`+n.r.map(r=>`<details><summary class="tex">${D.remarks[r].h||'Remark'}</summary><div class="tex">${D.remarks[r].st}</div></details>`).join('');
+ return h}
 let job=Promise.resolve();
 function typeset(el){if(!window.MathJax?.typesetPromise)return;job=job.then(()=>{MathJax.typesetClear([el]);return MathJax.typesetPromise([...el.querySelectorAll('.tex')])}).catch(()=>{})}
 function pick(i,o={}){
  if(!o.back&&sel>=0&&sel!==i)trail.push(sel);
- const same=sel===i;sel=i;hi={a:anc[i],d:des[i]};wide={};$('back').disabled=!trail.length;
+ const same=sel===i;sel=i;hi={a:anc[i],d:des[i]};wide={};lit=performance.now();born=0;$('cap').hidden=true;$('back').disabled=!trail.length;
  try{history.replaceState(null,'','#'+N[i].id)}catch{}
  if(!same||$('sheet').hidden)sheet();if(!same)$('body').scrollTop=0;
- if(flow)toFlow();else if(o.move)go(spot(i));else draw()}
-function spot(i){const f=free(),s=Math.max(cam.s,.75);return{s,x:home[0][i]+CW/2-f.w/2/s,y:home[1][i]+CH/2-(f.y+f.h/2)/s}}
-function clear(){sel=-1;hi=null;$('sheet').hidden=true;if(flow)toMap(false);else draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+ if(flow)toFlow();else if(view==='tree')go(pathView(i));else if(o.move)go(spot(i));else draw()}
+function pathView(i){let a=mx(i),b=my(i),c=a,d=b;for(const v of hi.a){a=Math.min(a,mx(v));b=Math.min(b,my(v));c=Math.max(c,mx(v));d=Math.max(d,my(v))}
+ return fit({x:a-160,y:b-120,w:c-a+320,h:d-b+400},.9,.09,[mx(i),my(i)])}
+function spot(i){const f=free(),s=Math.max(cam.s,.75);if(view==='tree'&&hi)return pathView(i);return{s,x:home[0][i]+CW/2-f.w/2/s,y:home[1][i]+CH/2-(f.y+f.h/2)/s}}
+function clear(){sel=-1;hi=null;$('sheet').hidden=true;$('cap').hidden=false;if(flow)toMap(false);else draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
 function toFlow(){
  const was=!!flow;if(!was)steps=2;
  const next=layoutFlow(sel),hold=next.at.get(sel);
  // statements that were not on screen start from the centre
  if(was)for(const v of next.at.keys())if(!flow.at.has(v)){X[v]=hold[0];Y[v]=hold[1]}
- flow=next;$('flowbar').hidden=false;$('depth').textContent=steps===1?'1 step':steps+' steps';$('less').disabled=steps<2;$('more').disabled=steps>5;
+ flow=next;$('flowbar').hidden=false;$('bar').hidden=true;$('cap').hidden=true;$('depth').textContent=steps===1?'1 step':steps+' steps';$('less').disabled=steps<2;$('more').disabled=steps>5;
  let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,y]of[...next.at.values(),...next.more.map(m=>[m.x,m.y])]){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+CW);d=Math.max(d,y+CH)}
  if(!was)sheet();
  go(fit({x:a,y:b,w:c-a,h:d-b},1.15,.62,[hold[0]+CW/2,hold[1]+CH/2]),next.at)}
-function toMap(stay){flow=null;$('flowbar').hidden=true;
+function toMap(stay){flow=null;$('flowbar').hidden=true;$('bar').hidden=false;lit=0;
  // put the cards back, moving the camera with the chosen one so that nothing jumps
  if(sel>=0||stay){const i=sel,dx=home[0][i]-X[i],dy=home[1][i]-Y[i];cam.x+=dx;cam.y+=dy}
  X.set(home[0]);Y.set(home[1]);if(sel>=0){sheet();go(spot(sel))}else go(fit(world))}
-function whole(){flow=null;$('flowbar').hidden=true;X.set(home[0]);Y.set(home[1]);sel=-1;hi=null;$('sheet').hidden=true;go(fit(world))}
+function whole(){flow=null;$('flowbar').hidden=true;$('bar').hidden=false;$('cap').hidden=false;X.set(home[0]);Y.set(home[1]);sel=-1;hi=null;$('sheet').hidden=true;go(fit(world))}
 function tap(px,py){
  const x=cam.x+px/cam.s,y=cam.y+py/cam.s,inside=i=>x>=X[i]-3&&x<=X[i]+CW+3&&y>=Y[i]-4&&y<=Y[i]+CH+4;
  if(flow){
   for(const m of flow.more)if(x>m.x&&x<m.x+CW&&y>m.y-6&&y<m.y+38){wide[m.tag]=(wide[m.tag]||12)*3;return toFlow()}
   for(const v of flow.at.keys())if(inside(v))return v===sel?fold(false):pick(v);
   return}
+ if(view==='tree'){let b=-1,q=20/cam.s;if(Math.hypot(x,y)<150){b=N.findIndex(n=>n.id===CENTRE.id);if(b>=0)return pick(b)}
+  for(let i=0;i<N.length;i++){const d=Math.hypot(mx(i)-x,my(i)-y)-T.rad[i];if(d<q){q=d;b=i}}
+  if(cam.s<.2&&sel<0){const s=W<700?.42:.5,f=free();return go({s,x:x-f.w/2/s,y:y-(f.y+f.h/2)/s})}
+  if(b>=0)return pick(b);if(sel>=0)clear();return}
  const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);
  if(CH*cam.s>=20){const i=c&&c.n.find(inside);if(i!==undefined)return pick(i);if(sel>=0)return clear();return}
  if(c){if(sel>=0)clear();const f=free(),s=Math.max(.62,Math.min(1,(f.w-16)/BW));
@@ -325,6 +459,7 @@ const lift=e=>{if(!P.delete(e.pointerId)||P.size)return;
  const t=e.timeStamp,r=last.filter(a=>t-a[0]<80);if(r.length>1&&!pinch&&!calm.matches){const k=r.length;glide={x:r.reduce((a,b)=>a+b[1],0)/k,y:r.reduce((a,b)=>a+b[2],0)/k};draw()}};
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
 function over(px,py){const x=cam.x+px/cam.s,y=cam.y+py/cam.s;if(flow)return[...flow.at.keys()].some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH);
+ if(view==='tree'){for(let i=0;i<N.length;i++)if(Math.hypot(mx(i)-x,my(i)-y)<T.rad[i]+8/cam.s)return true;return Math.hypot(x,y)<150}
  const c=ch.find(c=>x>=c.x&&x<=c.x+BW&&y>=c.y&&y<=c.y+c.h);return c&&(CH*cam.s<20||c.n.some(i=>x>=X[i]&&x<=X[i]+CW&&y>=Y[i]&&y<=Y[i]+CH))}
 // a mouse wheel or a trackpad pinch zooms; two fingers on a trackpad pan
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!world)return;anim=null;cancelGlide();
@@ -350,18 +485,29 @@ $('q').addEventListener('input',()=>{const w=flat($('q').value).split(/\s+/).fil
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('hits').querySelector('button')?.click()});
 $('hits').addEventListener('click',e=>{const a=e.target.closest('[data-n]');if(!a)return;$('hits').hidden=true;$('q').value='';$('q').blur();pick(+a.dataset.n,{move:1})});
 
+function setView(v){const t=v==='tree'?Vt:Vm;view=v;world=t.w;home=t.p;$('vtree').setAttribute('aria-pressed',v==='tree');$('vmap').setAttribute('aria-pressed',v!=='tree');
+ X.set(home[0]);Y.set(home[1]);caption();cam=fit(world);if(sel>=0)cam=spot(sel);draw()}
+$('vtree').onclick=()=>setView('tree');$('vmap').onclick=()=>setView('map');
+$('lens').onclick=()=>{lens=!lens;$('lens').setAttribute('aria-pressed',lens);if(lens&&sel>=0)clear();caption();draw()};
+function caption(){const k={cite:0,thesis:0,claim:0,'':0};N.forEach(n=>k[origin(n)]++);
+ const f=x=>x.toLocaleString('en'),e=up.reduce((a,u)=>a+u.length,0),ok=N.every(n=>n.ok);
+ $('cap').innerHTML=lens?`<b style="color:${LENS.cite}">${f(k.cite)} name a source</b>, <b style="color:${LENS.thesis}">${f(k.thesis)} the 2023 thesis</b>, <b style="color:${LENS.claim}">${f(k.claim)} belong to a claim we searched for</b>. For the other ${f(k[''])} no source is recorded yet, which does not make them new.`
+ :`<b>${f(N.length)} statements, ${f(e)} logical links${ok?', every theorem proved in Lean':''}.</b> `+(view==='tree'?D.parts.length+' parts arranged around the covariance matrix K. Each branch grows outwards from what it uses. Tap to zoom in, then tap a light to see everything it rests on.':'Every statement in reading order. Tap a chapter to zoom in.')}
+let Vt,Vm;
+function layouts(){Vm=layoutMap();Vt=layoutTree();const t=view==='tree'?Vt:Vm;world=t.w;home=t.p;X.set(home[0]);Y.set(home[1])}
+
 /* ---------- start ---------- */
 function size(){const ow=W;W=innerWidth;H=innerHeight;const r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;
- if(world&&ow!==W&&!flow&&sel<0){layoutMap();cam=fit(world)}draw()}
+ if(world&&ow!==W&&!flow&&sel<0){layouts();cam=fit(world)}draw()}
 addEventListener('resize',size);
 new MutationObserver(colours).observe(root,{attributes:true,attributeFilter:['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',colours);
 W=innerWidth;H=innerHeight;
 fetch('data.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{
- prepare(d);layoutMap();cam=fit(world);$('msg').hidden=true;size();colours();
+ prepare(d);const t0=performance.now();layouts();const took=performance.now()-t0;caption();cam=fit(world);if(!calm.matches)born=performance.now();$('msg').hidden=true;size();colours();
  const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js';s.onload=()=>MathJax.startup.promise.then(()=>{if(sel>=0)typeset($('body'))});document.head.append(s);
  const h=decodeURIComponent(location.hash.slice(1)),i=N.findIndex(n=>n.id===h);if(i>=0)pick(i,{move:1});
- window.theoryMap={pick,toFlow,whole,state:()=>({sel,flow:!!flow,s:cam.s,n:N.length})}; // for the browser test
+ window.theoryMap={pick,toFlow,whole,state:()=>({sel,flow:!!flow,s:cam.s,n:N.length,took,view}),setView,at:i=>[(mx(i)-cam.x)*cam.s,(my(i)-cam.y)*cam.s]}; // for the browser test
 }).catch(e=>{$('msg').textContent='The map data did not load ('+e.message+'). Reload the page to try again.'});
 }
 </script>

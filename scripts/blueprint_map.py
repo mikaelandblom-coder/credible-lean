@@ -14,6 +14,12 @@ and does the layout in the browser; this script only writes its data.
 The small TeX-to-HTML converter knows the commands the statements use outside
 formulas (formulas go to MathJax as they are). An unknown one is shown as typed
 and printed as a warning; it never stops the build.
+
+Prior work is collected from what the repo already records, never judged here:
+sentences with an author and a year, or a thesis equation, in the statement, its
+proof or its Lean docstring; the blueprint remarks that \\uses the statement; and
+the rows of studies/novelty.md those remarks are tagged with. A statement with
+none of these has no source recorded, which says nothing about whether it is new.
 """
 import html
 import json
@@ -23,8 +29,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blueprint_check import PROOF, ROOT, read_content  # noqa: E402
+from blueprint_check import CONTENT, INPUT, PROOF, ROOT  # noqa: E402
 from blueprint_find import declarations  # noqa: E402
+from novelty_check import register  # noqa: E402
 
 PAGE = ROOT / "blueprint" / "map" / "index.html"
 MACROS = ROOT / "blueprint" / "src" / "macros" / "common.tex"
@@ -35,6 +42,52 @@ MATH = re.compile(
     r"\$((?:\\text\{[^{}]*\}|\\\$|[^$])*)\$|\\\[(.*?)\\\]|\\\((.*?)\\\)"
     r"|(\\begin\{(align\*?|equation\*?)\}.*?\\end\{\5\})", re.S)
 warnings = []
+
+
+def content(path=CONTENT):
+    """As blueprint_check.read_content, but a novelty tag (a comment) is kept as \\novelty{N7}."""
+    text = re.sub(r"%\s*novelty:\s*(N\d+)[^\n]*", r"\\novelty{\1}", path.read_text())
+    text = re.sub(r"(?<!\\)%.*", "", text)
+    return INPUT.sub(lambda m: content(CONTENT.parent / (m[1] + ".tex")), text)
+
+
+NAME = r"[A-Z][\w'’]+(?:[-–][A-Z][\w'’]+)*"
+CITE = re.compile(NAME + r"(?:(?:, | and | & |, and )" + NAME + r")*(?: et al\.?)?(?:'s|’s)?,? \(?(?:1[89]|20)\d\d[a-z]?\b")
+NOT_AUTHORS = re.compile(r"^(?:Finding|Findings|Section|January|February|March|April|May|June|July|August|September|October|"
+                         r"November|December|Table|Study|In|The|Since|From|Lean|Mathlib)\b")
+
+
+def docstrings():
+    """Docstring of the declaration at 'path#Lline', read from the Lean source."""
+    files = {}
+
+    def get(url):
+        path, line = url.split("/blob/main/")[1].split("#L")
+        if path not in files:
+            files[path] = (ROOT / path).read_text().splitlines()
+        rows, i = files[path], int(line) - 2
+        while i >= 0 and (rows[i].startswith("@[") or rows[i].startswith("set_option") or rows[i].startswith("omit")):
+            i -= 1
+        if i < 0 or not rows[i].rstrip().endswith("-/"):
+            return ""
+        j = i
+        while j >= 0 and "/--" not in rows[j]:
+            if j < i and "-/" in rows[j]:
+                return ""
+            j -= 1
+        return " ".join(x.strip() for x in rows[j:i + 1]).replace("/--", "").replace("-/", "").strip() if j >= 0 else ""
+    return get
+
+
+def sources(plain):
+    """(works named with a year, thesis equations, the sentences naming a work)."""
+    cites, thesis, quotes = [], re.findall(r"\b[Tt]hesis\b[^.;()]{0,20}\((\d+)\)", plain), []
+    for x in re.split(r"(?<!al)(?<!eqs)(?<!Eqs)(?<!eq)(?<!Eq)(?<!Thm)(?<!Prop)(?<!ch)(?<!Ch)(?<!cf)(?<!Sec)(?<=\.)\s+(?=[^a-z0-9(])", plain):
+        found = [m[0] for m in CITE.finditer(x) if not NOT_AUTHORS.match(m[0])]
+        if found:
+            quotes.append(x.strip())
+            cites += [re.sub(r",?\s*\(?(\d{4}[a-z]?)$", r" (\1)", re.sub(r"['’]s\b", "", f)).replace("&", "and") for f in found]
+    return cites, thesis, quotes
 
 
 def braced(text, i):
@@ -68,7 +121,7 @@ def unpdf(tex):
 
 def to_html(tex, labels, where):
     tex = re.sub(r"^\{(.*)\}$", r"\1", tex.strip(), flags=re.S).replace("{}", "")
-    tex = re.sub(r"\\(?:label|lean|uses|proves|discussion)\{[^}]*\}|\\(?:leanok|mathlibok|notready)\b", "", unpdf(tex))
+    tex = re.sub(r"\\(?:label|lean|uses|proves|discussion|novelty)\{[^}]*\}|\\(?:leanok|mathlibok|notready)\b", "", unpdf(tex))
     math = []
 
     def keep(m):
@@ -101,7 +154,7 @@ def to_html(tex, labels, where):
     s = re.sub(r"\\item\b", "<li>", s)
     s = s.replace("\\ldots", "…").replace("\\dots", "…").replace("\\S", "§")
     s = re.sub(r"\\(&amp;|[_%#$ \n])", r"\1", s)
-    s = s.replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”").replace("~", "&nbsp;")
+    s = s.replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”").replace("~", "&nbsp;").replace("\\,", "\u2009")
     if bad := re.findall(r"\\[A-Za-z]+|\\.|[{}]", s):
         warnings.append(f"{where}: shown as typed: {' '.join(dict.fromkeys(bad))}")
     s = re.sub(r"\n\s*\n", "<p>", s.strip())
@@ -163,11 +216,21 @@ def pages():
     return {lab: page for page, lab in re.findall(r'href="([\w-]+\.html)#([^"]+)"', f.read_text())} if f.exists() else {}
 
 
+def register_rows():
+    """Id -> claim, status, how the closest work was read, note (studies/novelty.md)."""
+    out = {}
+    for line in (ROOT / "studies" / "novelty.md").read_text().splitlines():
+        if re.match(r"\|\s*N\d+\s*\|", line):
+            c = [re.sub(r"[`*]", "", x.strip()) for x in line.strip().strip("|").split("|")]
+            out[c[0]] = {"claim": c[1], "status": c[2], "read": c[4], "note": c[6].strip("—")}
+    return out
+
+
 def build():
     built = pages()
-    text = read_content()
+    text = content()
     defs, source = macros(), declarations()
-    parts, chapters, raw, labels = [], [], [], {}
+    parts, chapters, raw, labels, remarks = [], [], [], {}, []
     num, page = 0, "index.html"
     for m in TOKEN.finditer(text):
         if m[1]:
@@ -197,11 +260,23 @@ def build():
             label = f"{label}-{num}"
         if label:
             labels[label] = {"num": str(num), "url": url}
+        if kind == "remark" and args("uses", body):
+            remarks.append((label or f"remark {num}", title, body, url))
         if kind == "remark" or not label or not chapters:
             continue
         labels[label]["node"] = len(raw)
         proof = PROOF.match(text, m.end()) if kind != "definition" else None
         raw.append((label, kind, num, title, body, proof[1] if proof else "", url, len(chapters) - 1, len(chapters[-1]["s"]) - 1))
+
+    doc, rows = docstrings(), register()[0]
+    notes, about = [], {}
+    for label, title, body, url in remarks:
+        tags = [t for t in args("novelty", body) if t in rows]
+        for u in args("uses", body):
+            if "node" in labels.get(u, {}):
+                about.setdefault(labels[u]["node"], []).append(len(notes))
+        notes.append({"h": to_html(title, labels, label), "st": to_html(body, labels, label), "url": url, "nov": tags})
+    claims = register_rows()
 
     nodes = []
     for label, kind, num, title, body, proof, url, c, s in raw:
@@ -225,7 +300,18 @@ def build():
             "c": c, "s": s, "st": to_html(body, labels, label), "pf": to_html(proof, labels, label),
             "u": st, "p": pf, "url": url, "ok": kind == "definition" or "\\leanok" in proof,
             "lean": [[n, source.get(n, "")] for n in lean]})
-    return {"macros": {k: v for k, v in defs.items() if k != "eqth"}, "parts": parts, "chapters": chapters, "nodes": nodes}
+        node = nodes[-1]
+        cites, thesis, quotes = [], [], []
+        tex = re.sub(r"\\eqth\{([^}]*)\}", r"thesis (\1)", " ".join((title + ".", body, proof)))
+        tex = to_plain(re.sub(r"\\(?:label|lean|uses)\{[^}]*\}|\\leanok", "", tex), defs)
+        for k, src in enumerate([tex] + [doc(source[n]) for n in lean if n in source]):
+            a, b, q = sources(src)
+            cites, thesis, quotes = cites + a, thesis + b, quotes + (q if k else [])  # the sheet shows the text itself
+        node["cite"], node["quote"] = sorted(set(cites)), list(dict.fromkeys(quotes))
+        node["thesis"] = sorted(set(thesis), key=int)
+        node["r"] = sorted(set(about.get(me, [])))
+    return {"macros": {k: v for k, v in defs.items() if k != "eqth"}, "parts": parts, "chapters": chapters,
+            "remarks": notes, "claims": {t: claims[t] for r in notes for t in r["nov"]}, "nodes": nodes}
 
 
 def main():
@@ -235,6 +321,12 @@ def main():
     edges = sum(len(n["u"]) + len(n["p"]) for n in data["nodes"])
     size = f"{len(data['nodes'])} statements, {edges} links, {len(data['chapters'])} chapters"
     if "--check" in sys.argv:
+        ns = data["nodes"]
+        novel = {i for i, n in enumerate(ns) if any(data["remarks"][r]["nov"] for r in n["r"])}
+        named = {i for i, n in enumerate(ns) if n["cite"]}
+        old = {i for i, n in enumerate(ns) if n["thesis"]}
+        print(f"prior work: {len(named)} name a source, {len(old)} a thesis equation, {len(novel)} belong to a claim in the "
+              f"register, {len(ns) - len(named | old | novel)} have none of these")
         print(size)
         return
     rest = [a for a in sys.argv[1:] if not a.startswith("--")]
