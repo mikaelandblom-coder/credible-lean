@@ -6,7 +6,9 @@ first. Only the owner's own answers count as decided. Standing rules go to `CLAU
 **Last catch-up:** 2026-12-25, at commit c173429.
 
 ## Open: waiting for the owner
-Nothing.
+- 2026-12-26: **Order in `notes/roadmap.md` §5:** a new order was proposed in chat; §5 is unchanged until the owner answers.
+- 2026-12-26: **Volume `w` against `w·p`:** run a study with a protocol before article 3 is posted? (asked in the chat "Articles 2 and 3: check the corrected text")
+- 2026-12-26: **Theory map:** publish it at `/map/` beside the old graph? (asked in the chat "Interactive blueprint dependency graph")
 
 ## To do, no decision needed
 

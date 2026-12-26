@@ -24,8 +24,8 @@ One spine, seven parts A–G (`unification.md` §2): predict a target from data 
   `scripts/check_distribution_layer.py`), `Reserving/`, `ForMathlib/`. Declaration names did not change.
 - **Unification U0–U6 done** (`unification.md`): parts tagged everywhere (U0), one Henderson III /
   `Core.UnbiasedMean` (U1), restricted classes priced in general (U2), one MSE primitive
-  `Core.predMse` (U3), folders (U5), blueprint under `\part` A–G (U6). Open: **unification U4** (the cross
-  term beyond Bühlmann–Straub) and two scalar-estimator corollaries under U1.
+  `Core.predMse` (U3), folders (U5), blueprint under `\part` A–G (U6). U4 (the cross term beyond Bühlmann–Straub) is done
+  but for an explicit balanced form (`unification.md`). Open: two scalar-estimator corollaries under U1.
 - **Ultimates for pricing:** CL loss ratios with volume `w·p` lose nothing against all cells,
   any level covariance, past and current year (**T8**, `Reserving/UltimatesPricing`,
   Finding 89); Gluck's Generalized Cape Cod against the BLUP is the fixed-weight price
@@ -89,7 +89,7 @@ illustrates the framework; it is not a tool (no upload).
 - **XoL, experience against exposure rating.** Not done: the worked example and the tool's
   bias estimate ([`xol-blend.md`](xol-blend.md)).
 - **Plug-in honesty.** Proved: exact MSE identity, normal and symmetric cases, damping.
-  Open: efficiency of the fitted weights in general (REML), unification U4.
+  Open: efficiency of the fitted weights in general (REML).
 
 ### 2e. Deterministic trend and further papers
 Known common trend is done (`Models/Trend`), Hachemeister in `CoreVector`; open is the
@@ -98,10 +98,17 @@ come from the weekly scan (`studies/weekly/`) and `studies/literature.md`; each 
 its part's folder and a blueprint chapter.
 
 ### 2f. Publication
-Plan: "Publication plan" in `paper/outline.md`. Order (owner, 2026-12-13): tie up loose ends →
-plan and draft the journal paper (plan and steps: `paper/journal/PLAN.md`, awaiting the owner's approval; review triage `paper/reviews/2026-12-13-chatgpt-review.md`) → external review (ChatGPT,
-Google Deep Review) → fix the feedback → release v4.0.0 (`release-v4.md`) → the journal cites that
-release, as the very last step.
+- **Release v4.0.0** (2026-12-19, [`release-v4.md`](release-v4.md)): done; article 1 cites it.
+- **Article 1** (*factor, efficiency and balance*): posted on SSRN 2026-12-19, frozen. SSRN's review was not finished on 2026-12-23
+  and no SSRN link is in `series.json`. Changes for version 2 are queued, all at once, after approval
+  (`paper/journal/article1-next-version.md`). arXiv is a later, separate option (`paper/ARXIV.md`).
+- **Article 3** (*the cohort mean, immature years*): draft, next to post, around 2027-01-19 (about one a month), on alphaXiv's AI Track
+  unless the owner reads it properly (`paper/journal/ALPHAXIV.md`, checklist in §3). Audited and corrected 2026-12-26
+  (`notes/audit-articles-2-3.md`); the last replacement sentences have had no second read. Open for the owner: a study of
+  volume `w` against `w·p` before posting (`decisions.md`).
+- **Article 2** (*fitting*): draft, after article 3; same audit.
+- **Articles 8 and 10:** retired; content in the paper and article 2.
+- Order, scores and later candidates: `paper/journal/SERIES.md`. Publication plan of the paper itself: `paper/outline.md`.
 
 ### 2g. General statements the Findings point to (2026-12-22)
 From a pass over the `FINDINGS.md` index: older Findings now contained in a newer one are struck there
