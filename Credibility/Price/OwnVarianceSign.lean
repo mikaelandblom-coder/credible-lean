@@ -1,10 +1,12 @@
 import Credibility.Moments.WeightSign
+import Credibility.Selection.TablePrice
 import Credibility.ForMathlib.Probability.ChebyshevIntegral
 /-!
 # Own noise variances: what they take off the total, and when the rates come out low (extension, distribution-free)
 
 * `total_sub_own`: in every draw, a fit's total minus own experience's is minus the covariance across cohorts of the noise variance
-  used and the observed mean (weights `z`, divided by `τ²`). An identity: any fitted variances, any fitted `τ² > 0`, no correlation. The balance step adds it back.
+  used and the observed mean (weights `z`, divided by `τ²`). An identity: any fitted variances, any fitted `τ² > 0`, no correlation. 
+* `balanced_rate_eq`: keeping the total (`KPrice.balanced`) adds exactly that covariance back, the same amount to every rate.
 * `integral_rate_own_le`: own noise variances, `τ²` known, cohorts that meet `NoisyRunsHigh`: every cohort's rate is at or below `μ` on average.
 * `integral_avg_rate_shrunk_le`: the same for the average rate when the variances are pulled towards their average, equal volumes.
 * `noisyRunsHigh_of_indep_split`: the condition holds if the split of a cohort's claims over the years is independent of their mean (gamma years).
@@ -53,6 +55,17 @@ theorem total_sub_own (w σ m : J → ℝ) {τ2 : ℝ} (c : ℝ) (hτ : 0 < τ2)
   refine sum_congr rfl fun j _ => ?_
   have : w j * rate z m j - w j * m j = -(w j * (1 - z j)) * (m j - level z m) := by rw [rate]; ring
   rw [this, h1]; ring
+
+/-- **What keeping the total gives back.** One constant added to the rates so that they pay for own experience's total: the constant is the
+covariance of `total_sub_own`, with its sign turned, per unit of volume. In every draw, for any fitted noise variances and `τ² > 0`. -/
+theorem balanced_rate_eq (w σ m : J → ℝ) {τ2 : ℝ} (c : ℝ) (hτ : 0 < τ2) (hw : ∀ j, 0 < w j) (hσ : ∀ j, 0 ≤ σ j) (j : J) :
+    let z := fun j => cred (τ2 * w j) (σ j)
+    KPrice.balanced w m (rate z m) j
+      = rate z m j + (1 / τ2) * (∑ i, z i * (σ i - c) * (m i - level z m)) / ∑ i, w i := by
+  intro z
+  have h := total_sub_own w σ m c hτ hw hσ
+  simp only [KPrice.balanced, mul_sub, sum_sub_distrib] at h ⊢
+  rw [← neg_sub, h]; ring
 
 lemma cred_pos {a x : ℝ} (ha : 0 < a) (hx : 0 ≤ x) : 0 < cred a x := by unfold cred; positivity
 

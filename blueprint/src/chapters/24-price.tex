@@ -1488,6 +1488,19 @@ records are on average the cheap ones.
   $w_j(1 - z_j) = z_j\sigma_j/\tau^2$ and $\sum_jz_j(m_j - \bar m) = 0$.
 \end{proof}
 
+\begin{corollary}[What keeping the total gives back]\label{cor:WeightSign_balanced}
+  \lean{Credibility.WeightSign.balanced_rate_eq}
+  \leanok
+  \uses{def:Balanced, thm:WeightSign_total}
+  In the setting of Theorem~\ref{thm:WeightSign_total}, balancing the rates (Definition~\ref{def:Balanced}) adds to each of them
+  \[ \frac1{\tau^2\sum_iw_i}\sum_iz_i(\sigma_i - c)(m_i - \bar m). \]
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{def:Balanced, thm:WeightSign_total}
+  The constant added is $-\sum_jw_j(\hat\theta_j - m_j)/\sum_jw_j$.
+\end{proof}
+
 \begin{definition}[Noisy records run high]\label{def:NoisyRunsHigh}
   \lean{Credibility.WeightSign.NoisyRunsHigh, Credibility.WeightSign.LaplaceMix}
   \leanok
@@ -1617,8 +1630,8 @@ records are on average the cheap ones.
 \end{proof}
 
 \begin{remark}[Finding 198]\label{rem:WeightSign}
-  \uses{thm:FreqSev_rate_own, thm:WeightSign_overprices, thm:WeightSign_total}
+  \uses{thm:FreqSev_rate_own, thm:WeightSign_overprices, thm:WeightSign_total, cor:WeightSign_balanced}
   Finding 35 argued to first order that right skew makes own noise variances under-price. What gives the sign is that claims arrive one by one, not skewness (Theorems~\ref{thm:FreqSev_rate_own}, \ref{thm:WeightSign_overprices}).
   With uneven yearly volumes it can turn, seen only for very uneven years and hardly any differences between cohorts (study S243). If claim sizes move with the level it can turn too (study S244). Not covered: $\hat\tau^2$ from the same claims. By Theorem~\ref{thm:WeightSign_total} the shortfall
-  can be read off a portfolio, and exposure balance (Theorem~\ref{thm:Core_balanced_unbiased}) returns it.
+  can be read off a portfolio, and keeping the total returns exactly it (Corollary~\ref{cor:WeightSign_balanced}; Theorem~\ref{thm:Core_balanced_unbiased}).
 \end{remark}
