@@ -32,6 +32,10 @@ the comment above `FITS` in `app/engine.js`.
 The rates are on the average level of the years fitted on, and `σ̂²` leaves out the shared yearly swings, so a stated
 error for next year from this fit's `K` lacks them.
 
+**No gain shown on data (S245).** On county corn loss costs with large common year effects it cut `τ̂²` to 0 far
+less often than `BS/1` but did not predict better (relativities 103.8 against 99.8, pool = 100, ± 2.6, 5 fit
+years; level with `BS/1` with 23 years), and did not beat the pool. Do not offer it as a remedy.
+
 ## A simulated study
 
 ```js

@@ -1,0 +1,120 @@
+corn loss cost by county, data corn-county.csv 437b5970
+states with ≥ 30 counties: IA 99, IL 93, IN 84, KS 75, MI 37, MN 66, MO 60, NE 86, OH 61, SD 48, TX 30, WI 55
+
+================ fit: 5 years before; held out 2006–2024 (19 years)  [PRIMARY window]
+
+pool = 100  (± SE of the difference to BS/1, held-out years as replicates)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities               100.0 ±2.2     134.7 ±16.4       99.8 ±0.0      103.8 ±2.6    518.5 ±329.0   1131.3 ±707.5      106.0 ±4.1
+Poisson deviance, relativities            100.0 ±2.0      125.9 ±9.8       98.2 ±0.0      100.3 ±1.8    262.2 ±107.8    406.4 ±201.4      100.4 ±3.0
+squared error, rates as they are          100.0 ±0.5      106.1 ±2.5       98.9 ±0.0       99.7 ±0.5     120.8 ±12.4     126.2 ±14.7       98.4 ±1.0
+Poisson deviance, rates as they are       100.0 ±0.6      109.2 ±3.4       99.3 ±0.0      100.1 ±0.6    905.4 ±215.6   1117.7 ±315.1       99.3 ±1.7
+
+BSy/1 minus each other fit, points of the pool (negative: BSy better), ± 1 SE
+                                              pool/1           own/1            BS/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities                 3.8 ±4.4     -30.9 ±13.8        4.0 ±2.6   -414.7 ±326.8  -1027.4 ±707.3       -2.2 ±2.3
+Poisson deviance, relativities              0.3 ±3.4      -25.6 ±8.2        2.1 ±1.8   -161.9 ±106.8   -306.0 ±200.4       -0.1 ±1.6
+squared error, rates as they are           -0.3 ±0.8       -6.3 ±2.0        0.8 ±0.5     -21.0 ±12.3     -26.5 ±14.6        1.4 ±0.9
+Poisson deviance, rates as they are         0.1 ±1.1       -9.2 ±2.9        0.8 ±0.6   -805.3 ±215.0  -1017.6 ±314.5        0.8 ±1.1
+
+primary score, BSy − BS without 2012 and 2013 (largest absolute shares): 1.1 ±1.3
+held-out years with BSy better / worse than BS on the primary score: 8 / 11
+
+primary score by state (pool of the state = 100; ± SE of the difference to BS/1)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+  IA (99)                                 100.0 ±5.1     180.9 ±33.8      105.2 ±0.0      116.3 ±7.0     144.4 ±28.0      107.3 ±7.2     145.7 ±23.6
+  IL (93)                                100.0 ±20.7      96.1 ±14.9       78.1 ±0.0       78.4 ±0.6     115.9 ±36.4    660.6 ±581.2       72.9 ±5.8
+  IN (84)                                100.0 ±16.3     125.2 ±33.7       79.2 ±0.0       86.6 ±5.7  5798.2 ±5712.9     155.0 ±71.6      89.5 ±10.7
+  KS (75)                                 100.0 ±4.1     114.4 ±16.8       91.2 ±0.0       92.9 ±2.5      102.3 ±7.4     158.5 ±37.7       86.7 ±3.2
+  MI (37)                                 100.0 ±4.8     104.2 ±11.1       97.0 ±0.0       95.0 ±4.1       98.8 ±1.3     123.5 ±28.2       93.2 ±4.2
+  MN (66)                                 100.0 ±6.6     158.3 ±26.8       99.0 ±0.0      105.8 ±4.2       99.3 ±5.0     160.3 ±51.6      107.7 ±5.0
+  MO (60)                                 100.0 ±9.3     137.2 ±24.9      108.1 ±0.0      109.4 ±4.6      100.6 ±8.2     108.1 ±13.4      105.4 ±2.7
+  NE (86)                                100.0 ±18.1     144.2 ±19.7      111.1 ±0.0      115.2 ±2.6      114.5 ±6.0  1991.0 ±1801.4      120.5 ±6.8
+  OH (61)                                 100.0 ±0.0      115.1 ±6.4      100.0 ±0.0       98.2 ±2.7       98.2 ±1.7       99.3 ±0.9       95.8 ±2.8
+  SD (48)                                100.0 ±20.8     138.6 ±16.5      117.2 ±0.0      118.3 ±2.8    656.5 ±459.0     119.8 ±18.1      114.9 ±4.8
+  TX (30)                                100.0 ±21.3     145.0 ±26.9      113.0 ±0.0      117.4 ±3.2      119.6 ±5.417242.2 ±16689.6      109.3 ±2.7
+  WI (55)                                 100.0 ±6.0     163.2 ±38.5      106.0 ±0.0     122.4 ±14.4      110.0 ±2.6     146.4 ±34.7     141.5 ±33.1
+
+fits (state × held-out year): 228; τ̂² = 0 in 116 (BS) and 36 (BSy)
+z, median (10 %–90 %): BS 0.00 (0.00–0.56), BSy 0.31 (0.00–0.72)
+σ̂² of BSy over that of BS, median (range): 0.63 (0.18–0.99)
+departure of the volumes from proportion, median (largest): 0.08 (0.32)
+
+================ fit: 10 years before; held out 2011–2024 (14 years)
+
+pool = 100  (± SE of the difference to BS/1, held-out years as replicates)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities               100.0 ±4.7     111.5 ±10.3       95.3 ±0.0       96.5 ±2.9     107.6 ±11.5    364.2 ±223.2      102.3 ±5.9
+Poisson deviance, relativities            100.0 ±1.8      109.8 ±7.2       97.7 ±0.0       98.6 ±2.6     141.0 ±33.7    449.7 ±266.2       99.1 ±4.3
+squared error, rates as they are          100.0 ±0.7      102.0 ±1.9       98.7 ±0.0       99.0 ±0.8     121.9 ±11.1     127.5 ±14.1       96.4 ±1.5
+Poisson deviance, rates as they are       100.0 ±0.7      103.3 ±2.4       99.0 ±0.0       99.4 ±0.9    775.8 ±170.6   1041.3 ±263.0       97.0 ±2.8
+
+BSy/1 minus each other fit, points of the pool (negative: BSy better), ± 1 SE
+                                              pool/1           own/1            BS/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities                -3.5 ±5.7      -15.0 ±8.0        1.2 ±2.9     -11.1 ±11.2   -267.8 ±222.7       -5.9 ±3.9
+Poisson deviance, relativities             -1.4 ±3.8      -11.2 ±4.9        0.9 ±2.6     -42.4 ±33.2   -351.1 ±265.7       -0.5 ±2.3
+squared error, rates as they are           -1.0 ±1.3       -3.0 ±1.2        0.3 ±0.8     -22.9 ±11.1     -28.5 ±14.2        2.6 ±1.1
+Poisson deviance, rates as they are        -0.6 ±1.3       -3.9 ±1.6        0.4 ±0.9   -676.4 ±170.0   -941.9 ±262.4        2.4 ±2.1
+
+primary score, BSy − BS without 2012 and 2022 (largest absolute shares): 5.4 ±2.8
+held-out years with BSy better / worse than BS on the primary score: 6 / 8
+
+primary score by state (pool of the state = 100; ± SE of the difference to BS/1)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+  IA (99)                                 100.0 ±5.5     161.8 ±29.3      104.4 ±0.0      117.8 ±7.7     156.5 ±59.3     118.4 ±20.5     139.9 ±18.9
+  IL (93)                                100.0 ±28.5       79.4 ±5.8       71.2 ±0.0       70.6 ±1.5      90.2 ±18.8  1174.0 ±1102.6       73.5 ±3.1
+  IN (84)                                100.0 ±11.5     125.9 ±29.0       87.5 ±0.0       98.8 ±7.4     100.4 ±11.2    440.7 ±349.4     103.2 ±14.2
+  KS (75)                                100.0 ±10.8      79.8 ±11.4       83.0 ±0.0       76.1 ±7.0       99.0 ±8.1    334.4 ±226.7       71.7 ±8.4
+  MI (37)                                 100.0 ±9.9       89.6 ±4.1       87.2 ±0.0       84.8 ±2.1       96.2 ±8.0       94.4 ±7.8       83.1 ±3.2
+  MN (66)                                100.0 ±11.1     149.1 ±23.0      111.2 ±0.0      119.2 ±4.8     106.6 ±10.7      104.9 ±9.6     131.4 ±11.8
+  MO (60)                                 100.0 ±1.2      109.9 ±9.3       98.6 ±0.0       98.3 ±2.3      101.6 ±2.3     121.3 ±19.4       95.0 ±1.5
+  NE (86)                                 100.0 ±1.9      98.5 ±16.6       98.1 ±0.0       93.6 ±6.8      108.0 ±9.8     129.9 ±30.2     104.9 ±15.8
+  OH (61)                                 100.0 ±0.0      110.6 ±6.3      100.0 ±0.0      100.6 ±1.2      100.0 ±0.0      100.0 ±0.0       95.3 ±5.2
+  SD (48)                                100.0 ±10.9     116.3 ±12.7      109.7 ±0.0      108.9 ±4.0      106.4 ±3.4     134.3 ±21.8     119.6 ±11.7
+  TX (30)                                100.0 ±15.1     144.9 ±21.9      114.9 ±0.0      117.2 ±3.4      106.0 ±6.4     287.3 ±91.7      109.8 ±5.2
+  WI (55)                                100.0 ±25.0     152.6 ±22.7      124.9 ±0.0      131.5 ±7.5     110.5 ±14.4     173.7 ±48.9     138.5 ±20.7
+
+fits (state × held-out year): 168; τ̂² = 0 in 77 (BS) and 15 (BSy)
+z, median (10 %–90 %): BS 0.01 (0.00–0.55), BSy 0.44 (0.03–0.76)
+σ̂² of BSy over that of BS, median (range): 0.59 (0.30–0.90)
+departure of the volumes from proportion, median (largest): 0.10 (0.33)
+
+================ fit: leave one year out; held out 2001–2024 (24 years)
+
+pool = 100  (± SE of the difference to BS/1, held-out years as replicates)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities               100.0 ±4.5       95.3 ±2.8       91.8 ±0.0       91.7 ±0.8       98.8 ±4.0    288.5 ±176.5       96.9 ±3.5
+Poisson deviance, relativities            100.0 ±2.2       94.7 ±2.5       94.0 ±0.0       92.6 ±1.0      112.7 ±6.2    418.8 ±183.3       93.4 ±3.3
+squared error, rates as they are          100.0 ±1.1       98.0 ±0.8       97.8 ±0.0       97.5 ±0.3      112.5 ±7.6      119.6 ±9.7       96.6 ±1.1
+Poisson deviance, rates as they are       100.0 ±0.9       97.7 ±1.0       97.5 ±0.0       96.9 ±0.4     352.2 ±89.4    554.5 ±144.8       95.8 ±2.4
+
+BSy/1 minus each other fit, points of the pool (negative: BSy better), ± 1 SE
+                                              pool/1           own/1            BS/1        corrBS/3          BLUP/3          BS adj
+squared error, relativities                -8.3 ±4.8       -3.6 ±2.1       -0.0 ±0.8       -7.1 ±4.1   -196.7 ±176.2       -5.2 ±3.1
+Poisson deviance, relativities             -7.4 ±2.7       -2.0 ±1.6       -1.3 ±1.0      -20.0 ±6.3   -326.2 ±183.1       -0.8 ±2.6
+squared error, rates as they are           -2.5 ±1.3       -0.5 ±0.5       -0.2 ±0.3      -14.9 ±7.7      -22.1 ±9.8        1.0 ±1.0
+Poisson deviance, rates as they are        -3.1 ±1.1       -0.8 ±0.7       -0.6 ±0.4    -255.3 ±89.1   -457.6 ±144.5        1.1 ±2.1
+
+primary score, BSy − BS without 2014 and 2022 (largest absolute shares): 0.2 ±0.6
+held-out years with BSy better / worse than BS on the primary score: 13 / 11
+
+primary score by state (pool of the state = 100; ± SE of the difference to BS/1)
+                                              pool/1           own/1            BS/1           BSy/1        corrBS/3          BLUP/3          BS adj
+  IA (99)                                 100.0 ±1.5     111.5 ±12.7      102.5 ±0.0      105.2 ±3.2      100.0 ±1.5      100.0 ±1.5     123.6 ±18.4
+  IL (93)                                100.0 ±15.0       85.7 ±1.9       84.6 ±0.0       82.9 ±1.3       93.4 ±8.4    965.5 ±880.5      73.9 ±10.5
+  IN (84)                                 100.0 ±2.1     118.6 ±21.1      102.5 ±0.0      103.4 ±6.4     133.6 ±20.2    813.1 ±528.7     107.1 ±13.5
+  KS (75)                                100.0 ±17.0       72.8 ±3.6       73.0 ±0.0       72.4 ±1.4       84.5 ±6.5     157.1 ±43.6       70.6 ±2.4
+  MI (37)                                 100.0 ±6.7       90.6 ±1.7       88.9 ±0.0       87.9 ±1.3       93.5 ±3.4       90.9 ±2.4       88.8 ±1.5
+  MN (66)                                 100.0 ±1.8      109.0 ±6.9      101.1 ±0.0      102.7 ±2.6      104.4 ±4.1      111.4 ±7.8     125.2 ±15.1
+  MO (60)                                 100.0 ±6.0       93.9 ±4.0       89.3 ±0.0       89.9 ±1.4       97.0 ±3.5       97.7 ±3.8     101.7 ±11.7
+  NE (86)                                 100.0 ±8.5       84.7 ±5.5       85.7 ±0.0       84.4 ±1.9     103.9 ±10.0     111.7 ±14.3      98.0 ±10.2
+  OH (61)                                 100.0 ±0.4      108.2 ±8.9      100.4 ±0.0      101.5 ±3.7      100.0 ±0.4      100.0 ±0.4      104.1 ±6.5
+  SD (48)                                 100.0 ±2.9       95.8 ±2.9       94.2 ±0.0       93.9 ±0.9       97.9 ±3.7       99.5 ±6.7       99.3 ±6.9
+  TX (30)                                 100.0 ±7.9      102.3 ±4.8       99.5 ±0.0       99.5 ±1.0       99.8 ±1.4      100.7 ±0.8       98.6 ±2.0
+  WI (55)                                100.0 ±22.1     126.0 ±10.7      121.7 ±0.0      121.8 ±4.6     101.2 ±19.3      118.4 ±1.1      118.9 ±7.7
+
+fits (state × held-out year): 288; τ̂² = 0 in 31 (BS) and 0 (BSy)
+z, median (10 %–90 %): BS 0.22 (0.00–0.70), BSy 0.64 (0.30–0.83)
+σ̂² of BSy over that of BS, median (range): 0.58 (0.34–0.82)
+departure of the volumes from proportion, median (largest): 0.10 (0.26)
+Reference: S245, seed none, engine e67db93

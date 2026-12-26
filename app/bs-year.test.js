@@ -60,6 +60,19 @@ test('any volumes and empty cells: σ̂² does not see a year effect; the notes 
   assert.ok(Math.abs(diff(fit(d)) - diff(fit(addYear(d, [0, 10])))) > 1);
 });
 
+test('the two-way residual is the least-squares one on any volumes: the same as alternating cohort and year means', () => {
+  for (let k = 0; k < 50; k++) {
+    const d = ragged(2 + Math.floor(r() * 6), 3 + Math.floor(r() * 4), k % 2 ? 0.3 : 0), e = d.X[0].map(() => 0), a = d.X.map(() => 0);
+    const mean = (x, w) => (sum(w) > 0 ? sum(x.map((v, i) => w[i] * v)) / sum(w) : 0);
+    for (let it = 0; it < 3000; it++) {
+      d.X.forEach((row, j) => { a[j] = mean(row.map((x, t) => x - e[t]), d.w[j]); });
+      e.forEach((_, t) => { e[t] = mean(d.X.map((row, j) => row[t] - a[j]), d.w.map((w) => w[t])); });
+    }
+    const rss = sum(d.X.map((row, j) => sum(row.map((x, t) => d.w[j][t] * (x - a[j] - e[t]) ** 2))));
+    close(E.twoWayResidual(d).rss, rss, 1e-7, 'rss');
+  }
+});
+
 test('plain BS gives up under a large year effect; BSy does not', () => {
   const { data } = proportional(8, 5), shocked = addYear(data, [0, 40, -30, 10, 5]);
   assert.equal(E.FITS['BS/1'](shocked).tau2, 0);

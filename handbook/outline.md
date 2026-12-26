@@ -27,6 +27,7 @@ page target is dropped: it is a reference, not a read.
 ## Pending
 
 (Results proved since the last handbook update that may belong here.)
+- [ ] (2026-12-26) S245, Finding 143: **correct** the advice under `res:yearCentred` ("use $\hat\sigma^2_c$"): on the raw crop data the fit did not predict better than plain Bühlmann–Straub and did not beat the pool (volumes not in proportion; one data set). Say what is proved and that it has not been shown to help on data.
 - [ ] (2026-12-26) Finding 198: beside `res:randomWeights`: "under right skew the fit under-prices" is too general; say frequency–severity claims whose sizes do not move with the level, even yearly volumes, `τ²` known. A result for an actuary: the shortfall of the total is the covariance of noise variance and mean, readable from the portfolio, and balance returns it. Appendix line.
 - [ ] (2026-12-26) Finding 197: together with 195: two cohorts, claims unbiased given the risk and `σ²` from other data: under 5/2 times own experience, any skewness. The better bound needs light tails, not symmetry. With its limits (whole own error, mean over levels, `σ̂²` from the same claims excluded). Appendix line.
 - [ ] (2026-12-25) Finding 196: appendix line, and a caveat beside `sumMse_damped_indep_le_of_half` and its neighbour: they are for the fitted rate (BLUP), not for the blend with a GLS average; there the losses found are small, and the protected average is often dearer.
