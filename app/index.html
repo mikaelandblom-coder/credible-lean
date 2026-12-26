@@ -283,7 +283,7 @@ tr.hl td { background: var(--grid); }
     <details class="more"><summary>More on the fits</summary>
       <p><b>BLUP</b> (recommended): corrBS’s <i>K̂</i> in the best linear unbiased predictor, which uses every other region individually, not only through the portfolio mean.</p>
       <p><b>corrBS</b>: Bühlmann–Straub with one correlation <i>ρ̂</i> and region variances shrunk towards the pooled one; every parameter by a moment equation, nothing to tune, <i>K̂</i> positive definite by a theorem. Fitting <i>ρ̂</i> when there is no correlation costs almost nothing.</p>
-      <p><b>BLUP pooled</b>: one noise variance for all regions; with skewed claims it avoids the under-pricing that region-specific variances cause.</p>
+      <p><b>BLUP pooled</b>: one noise variance for all regions; with frequency–severity claims it avoids the under-pricing that region-specific variances tend to cause.</p>
       <p><b>Baselines</b>: Bühlmann–Straub, own means, one tariff for all; all three balanced by construction.</p>
       <p><b>For special worlds</b>: “BLUP groups” for group levels; the tapers for many ordered regions whose correlation fades with distance; “corrBS g/p” keeps region variances only when they are worth their price (see Decide); in simulation it no longer beats corrBS, whose region variances are already shrunk.</p>
       <p><b>Thesis and not recommended</b>: “corr” uses the thesis estimators with a damped <i>K̂</i>; “common”, one covariance for all pairs, can make <i>z</i> explode when one region is much larger than the rest.</p>
@@ -984,7 +984,7 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) window.
     for (const [id, f] of fits) {
       if (f.theta == null || kept.some((k) => k.id === id)) continue;
       const th = f.theta, b = E.dampedBound(ind.dm, ind.dp, th);
-      kept.push({ id, text: th === 1 ? `${E.MODELS[id].short} models it (θ = 1, bound ×1)` : th === 0 ? `${E.MODELS[id].short} ignores it (θ = 0)` : `${E.MODELS[id].short} damps it by θ̂ = ${th}: at most ${ratio(b)}` });
+      kept.push({ id, text: f.z && th > 0 ? `${E.MODELS[id].short} keeps θ = ${th} of it in a blend; the bound is for the predictor, not for its rates` : th === 1 ? `${E.MODELS[id].short} models it (θ = 1, bound ×1)` : th === 0 ? `${E.MODELS[id].short} ignores it (θ = 0)` : `${E.MODELS[id].short} damps it by θ̂ = ${th}: at most ${ratio(b)}` });
     }
     const verdict = ind.ignore < 1.02 ? 'no: ignoring it costs at most 2% in mean squared error' : ind.ignore < 1.1 ? 'hardly: ignoring it costs at most 10%' : 'worth checking: in the worst case ignoring it costs this much (compare fit and reference under Many draws for the actual cost)';
     const fitAnyway = ind.ignore < 1.1 ? ` Fitting it anyway is nearly free: with no correlation one pooled ρ̂ adds 1/(JT − 1) of Bühlmann–Straub’s own price <span class="badge proved">proved</span> ${lean('Cumulants.corrPrice_sub_bsPrice')} (balanced world, first order), and corrBS stays 0.5–2 points better than Bühlmann–Straub at ρ = 0.` : '';

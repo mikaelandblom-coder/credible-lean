@@ -2383,7 +2383,7 @@
     bs: { name: 'Bühlmann–Straub', short: 'BS', fit: fitBS, ready: true, balanced: true },
     vc: { name: 'Correlated BS, credibility-weighted variances', short: 'corrBS', fit: (data) => fitVC(data), ready: true, msep: jackknifeMSEP },
     blup: { name: 'Best linear predictor on corrBS’s K̂ (plug-in BLUP, recommended)', short: 'BLUP', fit: (data) => fitBLUP(data), ready: true, msep: jackknifeMSEPBlup },
-    blupPool: { name: 'BLUP, one pooled noise variance (no under-pricing by skew)', short: 'BLUP pooled', fit: (data) => fitBLUP(data, { pooled: true }), ready: true },
+    blupPool: { name: 'BLUP, one pooled noise variance (no under-pricing from own variances)', short: 'BLUP pooled', fit: (data) => fitBLUP(data, { pooled: true }), ready: true },
     blupT: { name: 'BLUP on the full K̂ tapered by ρ̂^|i−j| (ordered regions, many of them)', short: 'BLUP taper', fit: (data) => fitBLUPTaper(data), ready: true },
     blupA: { name: 'BLUP, tapered only when the data show the correlation falling with distance (ordered regions)', short: 'BLUP auto', fit: (data) => fitBLUPAuto(data), ready: true },
     vcGP: { name: 'Correlated BS, variances chosen by gain against price', short: 'corrBS g/p', fit: (data) => fitVCGP(data), ready: true },
@@ -2508,12 +2508,12 @@
   const BLUP_TAIL = RECIPES.blup.tail;
   delete RECIPES.blup.tail;
   RECIPES.blupPool = {
-    intro: 'The plug-in BLUP with one pooled noise variance σ̂² for all regions instead of corrBS’s credibility-weighted σ̃ⱼ². Under skewed claims the region-specific variances make the premium too low on average; the pooled one does not.',
+    intro: 'The plug-in BLUP with one pooled noise variance σ̂² for all regions instead of corrBS’s credibility-weighted σ̃ⱼ². When claims arrive one by one, region-specific variances tend to make the premium too low on average (a quiet record gets more weight, and quiet records tend to be the cheap ones); one pooled variance takes nothing off that way.',
     steps: RECIPES.blup.steps.filter((s) => s.name !== 'Wⱼ, β²').map((s) => (s.name === 'σ̃ⱼ²'
       ? { name: 'σ̃ⱼ²', formula: F.vcPooled, badge: 'not proved yet', gap: 'G1', note: 'one noise variance: no region gets less weight for its own high σ̂ⱼ²' } : s)),
   };
   /** The balance step the switch appends (any model not already balanced). */
-  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world; with skewed claims the unbalanced rates are too low on average. The best balanced correction when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal), as for the BLUP or independent regions; otherwise it loses at most the fit’s price against the BLUP (Core.commonShift_le_add_blendPrice, Finding 16): in 2000 random worlds never more than 2.2%' };
+  const BALANCE_STEP = { name: 'balance', formula: F.balance, badge: 'proved', lean: 'Credibility.Core.Estimates.integral_portfolio_sub_of_balanced', note: 'balanced: Σⱼ wⱼ* rateⱼ = Σⱼ wⱼ* μ̂ⱼ in every draw, so the portfolio level is unbiased in every world; with frequency–severity claims the unbalanced rates tend to be too low on average. The best balanced correction when cov(rateⱼ − μⱼ, D) is equal for all regions (Core.commonShift_optimal), as for the BLUP or independent regions; otherwise it loses at most the fit’s price against the BLUP (Core.commonShift_le_add_blendPrice, Finding 16): in 2000 random worlds never more than 2.2%' };
 
   const BALANCE_AUTO_STEP = { name: 'balance (auto)', formula: F.balanceAuto, badge: 'proved', lean: 'Credibility.balance_cost_cellLin', note: 'a common shift trades the fit\'s portfolio level for the target\'s: it changes the exposure-weighted MSE by exactly E(T − μ̄)² − E(r̄ − μ̄)², any distribution (BalanceCost.integral_sum_sq_shift); for fixed weights in closed form on the yearly cells, any volumes (balance_cost_cellLin), applied on the fitted K̂ (plug-in, first order, the bias of the raw fit not counted). With unequal noise variances the cross-fitted level is usually the worse estimate' };
 
