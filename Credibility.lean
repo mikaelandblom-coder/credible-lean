@@ -157,6 +157,7 @@ import Credibility.Price.ShrinkLarge
 import Credibility.Price.ShrinkUndecided
 import Credibility.Price.DampedBlend
 import Credibility.Price.DampedTable
+import Credibility.Price.ProjectedTable
 import Credibility.Core.ColumnWorth
 import Credibility.Core.NoiseMonotone
 import Credibility.Core.TariffLoopPower
