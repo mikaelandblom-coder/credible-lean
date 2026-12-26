@@ -1,5 +1,6 @@
 import Credibility.ForMathlib.Matrix.Spectrum
 import Credibility.ForMathlib.Matrix.Hadamard
+import Credibility.ForMathlib.Probability.ChebyshevIntegral
 import Credibility.ForMathlib.Probability.CondExp
 import Credibility.ForMathlib.Probability.Covariance
 import Credibility.ForMathlib.Probability.Integrable
@@ -47,6 +48,7 @@ import Credibility.Models.Equicorr
 import Credibility.Models.EquicorrModel
 import Credibility.Moments.CoreMoments
 import Credibility.Moments.RandomWeights
+import Credibility.Moments.WeightSign
 import Credibility.Core.ObservedBest
 import Credibility.Distribution.ObservedBestNormal
 import Credibility.Distribution.LinexNormal
@@ -143,6 +145,9 @@ import Credibility.Price.CrossedMany
 import Credibility.Selection.SpreadGuarantee
 import Credibility.Selection.SmallCohort
 import Credibility.Distribution.ShrinkPoisson
+import Credibility.Distribution.CompoundPoisson
+import Credibility.Distribution.FreqSevCohort
+import Credibility.Distribution.FreqSevUnderprice
 import Credibility.Distribution.SpreadPriceNormal
 import Credibility.Price.ShrinkBorder
 import Credibility.Price.ShrinkRates
@@ -178,6 +183,8 @@ import Credibility.Price.FittedEqual
 import Credibility.Price.FittedAnyLaw
 import Credibility.Price.FittedUnbiased
 import Credibility.Price.FittedHeavyTails
+import Credibility.Price.OwnVarianceSign
+import Credibility.Price.OwnVarianceOverprices
 import Credibility.Core.BalanceCost
 import Credibility.Core.BalanceShift
 import Credibility.Selection.ClipHeldOut

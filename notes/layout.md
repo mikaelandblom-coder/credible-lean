@@ -37,7 +37,7 @@ or two are listed at the end.
 - One common covariance against unequal volumes: `CommonCov` [B] (Finding 56).
 - Unequal lengths `Tⱼ`: `Unequal` [A], `UnequalEstimation` [D], `UnequalMoments` [C].
 - Cells vs cohort means: `CohortMeans` [B] (the cell covariance `K̄` over `J × T`, `K̄ ≻ 0` from `ρ ≻ 0`; the exact price of aggregating to cohort means; lossless when `σᵢₜ/σⱼₜ` is constant in `t` for correlated pairs; Finding 92).
-- Moment layer: `CoreMoments` [C], `Moments` [C], `RandomWeights` [C], `IndependentWeights` [C] (weights independent of the data they multiply), `Cumulants` [G]
+- Moment layer: `CoreMoments` [C], `Moments` [C], `RandomWeights` [C], `WeightSign` [E] (weights that fall with a cohort's own noise estimate: when the rates come out low; Finding 198; the fits in `Price/OwnVarianceSign`, counterexamples in `Price/OwnVarianceOverprices` [E], frequency–severity claims in `Distribution/CompoundPoisson`, `FreqSevCohort`, `FreqSevUnderprice` [F]), `IndependentWeights` [C] (weights independent of the data they multiply), `Cumulants` [G]
   (variance of quadratic estimators, order four), `VcW` [D] (the app's `Wⱼ`, `β̂²`), `NoiseMisstated` [E] (plugging a wrong noise variance into `z`: the loss is asymmetric, Finding 95), `VcKappa` [G] (`Var σ̂ⱼ²` under a
   compound-Poisson cell, `ζⱼ` as Bühlmann's z), `VarianceBlend` [G] (blend `(μⱼ, σⱼ²)` jointly: `Cov(σ̂², X̄) = κ₃/W`, `ζⱼ < Zⱼ`, rank-one and large-volume results; Finding 68; a level-dependent `σⱼ²` leaves BS best linear, Finding 69).
 - BLUP of a general target: `Blup` [B], `JointCov` [B] (data and target as one vector), `BlupMoments` [C], `BlupNormal` [G], `Henderson` [B]
