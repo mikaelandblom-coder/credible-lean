@@ -103,6 +103,56 @@ experience's mean loss $J\sigma^2$. Second and, where said, fourth moments only,
 % novelty: N46 2026-12-26
 \end{remark}
 
+\begin{lemma}[The loss is at least an eighth of the rare claims]\label{lem:RareLoss}
+  \lean{Credibility.KPrice.big,
+        Credibility.KPrice.big_nonneg,
+        Credibility.KPrice.big_le,
+        Credibility.KPrice.big_le_loss,
+        Credibility.KPrice.Blocks,
+        Credibility.KPrice.geom4,
+        Credibility.KPrice.sum_blocks,
+        Credibility.KPrice.card_blocks,
+        Credibility.KPrice.blockVol,
+        Credibility.KPrice.blockVol_pos,
+        Credibility.KPrice.rareSq,
+        Credibility.KPrice.le_rareSq,
+        Credibility.KPrice.exists_cut,
+        Credibility.KPrice.exists_score_drop}
+  \leanok
+  \uses{def:KScore}
+  Blocks of $4^b$ cohorts, $b < K$, all at the tariff, each block of far smaller volume than the one before; a squared noise above one in block $b$ equals $8 \cdot 4^b$. Then for every data set the $k$ with the smallest score loses at least $1/8$ of the sum of the squares above one.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:KShrink}
+  Take the lightest block with a rare claim. A $k$ that believes this block and all heavier ones lowers the score by at least $5/8$ of that sum; a choice that loses little cannot lower it as much.
+\end{proof}
+
+\begin{theorem}[With four moments only, a term of order $\log J$ must stay]\label{thm:KScoreLog}
+  \lean{Credibility.KPrice.rareProb,
+        Credibility.KPrice.rareVal,
+        Credibility.KPrice.rare,
+        Credibility.KPrice.rareProb_nonneg,
+        Credibility.KPrice.isProbabilityMeasure_rare,
+        Credibility.KPrice.integral_rare,
+        Credibility.KPrice.rare_moments,
+        Credibility.KPrice.rareVal_sq,
+        Credibility.KPrice.exists_log_price}
+  \leanok
+  \uses{def:KScore}
+  For every $K$ there are $J = (4^K - 1)/3$ independent cohorts with $\operatorname{Var}\varepsilon_j = 1/w_j$, known, and $\operatorname{Var}(w_j\varepsilon_j^2) \le 2$, all levels at the given tariff, such that the tariff alone has loss $0$ and every $k$ with the smallest score has mean loss at least $K/32$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:RareLoss, lem:KShrink}
+  In block $b$ the rare claim has probability $2/(8 \cdot 4^b)^2$. By Lemma~\ref{lem:RareLoss} each block adds $1/32$ to the mean.
+\end{proof}
+
+\begin{remark}[Finding 199]\label{rem:KScoreLog}
+  \uses{thm:KScoreLog}
+  So the price has no bound by a constant times the root of the best rule's own error plus a constant, if only the kurtosis is bounded; Kneip (1994) has such a bound for light tails. The portfolio is built for the purpose and the amount is small.
+\end{remark}
+
 \section{From below}
 
 \begin{definition}[Two portfolios one cannot tell apart]\label{def:KFloor}

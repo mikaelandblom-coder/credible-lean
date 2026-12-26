@@ -8,7 +8,8 @@ The credibility constant is chosen by the smallest unbiased score (Mallows, Stei
 away. `integral_volScore_le`: for any volumes, any levels and independent cohorts with **any** claims law with fourth moments, its mean total error is within
 `C(κ)·√J` cohorts' noise of the best fixed `k` for that portfolio, `κ` the noise's kurtosis; the average and the noise variance are fitted on the same data.
 It caps a loss and never shows a gain; with normal noise the constant makes it a number below own experience's error only from several hundred cohorts.
-For known variance, (sub)normal noise and a given reference the order is known (Kneip 1994).
+For light-tailed noise and a given reference the order is known (Kneip 1994), also with the variance estimated from the same data if the means are smooth; his bound falls
+with the best rule's own error. With four moments only that sharper form is false (`ScoreLog.lean`).
 What it needs: one common noise variance per unit of volume, and independent cohorts.
 -/
 

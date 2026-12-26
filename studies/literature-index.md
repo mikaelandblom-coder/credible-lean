@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-695 papers: 158 full text, 397 abstract only, 106 not read, 34 not stated; 147 in references.tex.
+697 papers: 158 full text, 399 abstract only, 106 not read, 34 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -46,6 +46,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Baksalary & Kala | 1981 | Linear transformations preserving best linear unbiased estimators in a general Gauss–Markoff model | §10cg | abstract only | no |
 | Bancroft | 1944 | On biases in estimation due to the use of preliminary tests of significance | §10x | not read | no |
 | Banerjee, Liu & Mukherjee | 2019 | A general framework for empirical Bayes estimation in discrete linear exponential family | §10ar | abstract only | no |
+| Baraud | 2000 | Model selection for regression on a fixed design | §10di | abstract only | no |
 | Barnhard | 2026 | Assumption-lean shrinkage and model averaging for spatial parameters | §10ao | abstract only | no |
 | Basak, Jagannathan & Ma | 2004 | Assessing the risk in sample minimum risk portfolios | §10dc, §10dd | abstract only | no |
 | Bates & Granger | 1969 | The combination of forecasts | §10u | not read | no |
@@ -228,6 +229,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Gao & Wakefield | 2023 | A spatial variance-smoothing area level model for small area estimation of demographic rates | §10by | abstract only | no |
 | Gao, Bien & Witten | 2024 | Selective inference for hierarchical clustering | §10x, §10bp, §10cc | abstract only | no |
 | García-Escudero, Gordaliza & Matrán | 2009 | A robust maximal F-ratio statistic to detect clusters structure | §10bp | abstract only | no |
+| Gendre | 2012 | Model selection and estimation of a component in additive regression | §10di | abstract only | no |
 | George & Foster | 2000 | Calibration and empirical Bayes variable selection | §10ah | not read | no |
 | Gerber & Jones | 1975 | Credibility formulas of the updating type | §7, §10c, §10h, Bibliography | not read | yes |
 | Gerber | 1995 | A Teacher's Remark on Exact Credibility | §10bf | abstract only | no |
