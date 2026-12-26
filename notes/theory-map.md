@@ -1,8 +1,14 @@
-# Theory map: an interactive replacement for the dependency graph (prototype, 2026-12-26)
+# Theory map: an interactive view of the blueprint (first version, 2026-12-26)
 
 `scripts/blueprint_map.py` reads the blueprint chapters and writes `blueprint/web/map/` (`index.html` from
 `blueprint/map/index.html`, plus `data.json`). No list is kept by hand: a new chapter, statement or `\uses` shows up
-at the next build. Needs only Python; about half a second. Not built by CI yet (the owner decides).
+at the next build. Needs only Python; about half a second. Built by CI (`docs` job) and published at `/map/` (owner,
+2026-12-26). It is a view of the blueprint, not a replacement: the blueprint stays the source, with its pages, PDF and
+`dep_graph_document.html`.
+
+What it relies on in the chapters: the `leanblueprint` environments (definition, theorem, lemma, proposition, corollary,
+remark) each with one unique `\label`, the proof right after its statement, `\lean`, `\leanok`, `\uses`, and `\part`,
+`\chapter`, `\section`.
 
 - Tree (the first view; owner, 2026-12-26: like a game's skill tree, a cloud that shows its logic when you zoom in): every
   statement hangs on one main link, the deepest statement it uses, in its own chapter if possible; its other links appear
@@ -31,9 +37,18 @@ at the next build. Needs only Python; about half a second. Not built by CI yet (
 - 369 statements rest on none, among them nearly all of "choosing cohorts from the data" (95 %) and most of tapering and
   damping (82 %). The counts follow `\uses`; a missing link lowers them.
 
-**Bar, set before use:** keep it if, four weeks after it goes on the site, the owner opens it rather than
+**Bar, set before use:** keep it if, four weeks after it goes on the site (2027-01-23), the owner opens it rather than
 `dep_graph_document.html`, and no commit has been needed only to keep it in step with the blueprint. Otherwise remove
 the script, the page and this note. New TeX commands outside formulas give a warning, not a failure.
+
+**Are the 369 grey statements loose work?** (owner's question, 2026-12-26; exploration)
+- Every statement hangs together with the rest in the blueprint (`--components`: one component), so grey means "rests on
+  none of the three centres", not "connected to nothing".
+- 182 of them are used, directly or through others, by a statement on a centre: tools. The other 187 are not: 53 of 61 in
+  choosing cohorts, 32 of 62 in tapering and damping, all 7 in projection; the rest are spread over the other chapters.
+- Missing `\uses` explain little: a rough text search of the Lean proofs for names of other statements finds links that no
+  recorded route implies in 200 statements (some are false: a statement's own lemma, a shared short name), and adding them
+  all takes 369 to 349. An exact count needs the reverse of `CheckUses.lean`, in a Lean chat.
 
 Found while building it: `thm:ShrinkBorder` labels two theorems in `24-price.tex` ("When shrinking pays, for a quadratic
 loss" and "The border with a fitted pool"), so the dependency graph draws them as one. The second has no `\uses` and no

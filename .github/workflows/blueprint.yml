@@ -226,6 +226,11 @@ jobs:
           diff <(sort -u blueprint/lean_decls) <(python3 scripts/blueprint_check.py --decls | sort -u)
           python3 scripts/blueprint_find.py
 
+      # The interactive theory map at /map/ (notes/theory-map.md), read from the blueprint
+      # chapters; after `leanblueprint web`, whose page names its links use.
+      - name: Build the theory map
+        run: python3 scripts/blueprint_map.py
+
       # The practitioner app (studies/PLAN.md), published at /app/ next to the
       # blueprint. Its tests run in the `app` job.
       - name: Add the app
