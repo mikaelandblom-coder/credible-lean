@@ -183,6 +183,16 @@ Reviewers take a prompt with the PDF (owner, 2026-12-21). Send this, adapted per
 Every review an article receives (owner, AI, later referees) is applied to the article directly;
 what generalizes lands here, and later articles must not bring it back.
 
+### The audit of articles 2 and 3 (2026-12-26, `notes/audit-articles-2-3.md`)
+
+The theorems held; what was wrong stood in the text around them.
+- **A price printed for the other rules and not for ours.** Article 3 gave what dropping and "as mature" cost under a year effect, and left out what its own rule cost in the same output. Print our rule's row in every such comparison.
+- **One name, one rule.** "As mature" meant volume `w` in one sentence and the model's variances with `p = 1` in the next.
+- **Which average, which yardstick.** A guarantee "against the average" names the average (own weights or true ones); "test or fit" names the unit of the loss, and says if the order turns in another.
+- **An example is copied from the code that was run**, not from memory of it (Remark 4.2 had the variant that shows nothing).
+- **Search the limit problem in its own field.** 0.84 was in the model-selection literature, not in credibility or small-area estimation.
+- **What was read is in `studies/literature.md`;** look there, do not ask the owner.
+
 ### Running an article in one session: what article 10 cost and taught (2026-12-23)
 
 About 80 % of a five-hour window. The 28 agents whose size is known used 4.6 million tokens: prior art 1.4, first round of checks with its refuter 1.5, second 0.75, third 0.6, scoring 0.3, an early refuter 0.1.
@@ -426,7 +436,7 @@ Placements for the outlines, not claims; no result here is an article of its own
   - *Article 10 (retired):* its line "proved by hand only" is out of date, Finding 141 is in Lean except the range for `k`. Left as it is.
 
 - **Findings 164–198 (checked against articles 2 and 3, 2026-12-26; `notes/audit-articles-2-3.md` has the full audit and the exact wordings).** None contradicts a numbered result of either article.
-  - *Article 2, before posting:* 164 and 168: open question 4 is partly answered, "not always" (audit 2.15). 177: Theorem 6.3 covers one more case, an equal common shock with volumes proportional over time (2.16). 182 and 184: "a shock that hits all cohorts alike cancels" needs equal period weights (2.9). 196: the damping guarantee is against the fit's own average, not the article's (2.3). In support: 171, 173, 174; 194 and 195 for Section 7.4.
+  - *Article 2, before posting:* (applied the same day) 164 and 168: open question 4 is partly answered, "not always" (audit 2.15). 177: Theorem 6.3 covers one more case, an equal common shock with volumes proportional over time (2.16). 182 and 184: "a shock that hits all cohorts alike cancels" needs equal period weights (2.9). 196: the damping guarantee is against the fit's own average, not the article's (2.3). In support: 171, 173, 174; 194 and 195 for Section 7.4.
   - *Article 3:* nothing. 176 and 180 (rules that are not linear) do not touch it, since it fixes linear rules throughout.
   - *Article 1 (frozen):* not checked in this audit.
 

@@ -84,7 +84,8 @@ What is wrong is in the text around the results: seven problems of severity S2, 
 
 ## Problems and proposed changes
 
-Nothing below is applied, except where it says "Fixed". Each entry: severity; what the refuter said; the text to change.
+**Applied 2026-12-26, after the owner agreed to all of it** ("I agree with all your suggestions"); the refuted points were left out. The numbers that needed a script are saved as S246 and S247 and agreed with the audit's. Kept as printed: "by about $5\%$ and $40\%$" (S222 supports 5 %, the 7 % is from unsaved code) and Theorem 4.1's "any closed interval".
+As written before that: nothing below is applied, except where it says "Fixed". Each entry: severity; what the refuter said; the text to change.
 
 ### Article 2, severity S2
 
@@ -176,7 +177,7 @@ It also fails for ordinary tables: ten equal independent cohorts, five periods, 
 **2.20 The 1.46 in Section 6 is for a plain average over cohorts.** *Stands as an omission.* Add: ` when the errors are averaged plainly over the cohorts; weighted by volume it did so already from about $0.4$ times.`
 
 **2.21 What was read.** *Stands.* Replace "We have not read Moran's article, … excerpts only." by:
-- `We have not read Moran (1971), Efron and Morris (1973) or B\"uhlmann and Straub (1970). Kackar and Harville (1981, 1984), Prasad and Rao (1990) and Marhuenda et al.\ (2016) we know from abstracts, excerpts and later accounts, and Das, Jiang and Rao (2004) in part.` **Owner: did you read any of these yourself?**
+- `We have not read Moran (1971), Efron and Morris (1973) or B\"uhlmann and Straub (1970). Kackar and Harville (1981, 1984), Prasad and Rao (1990) and Marhuenda et al.\ (2016) we know from abstracts, excerpts and later accounts, and Das, Jiang and Rao (2004) in part.` *Answered by the repo: `studies/literature.md` records Moran and Efron–Morris (1973) as not read, Kackar–Harville and Prasad–Rao in abstract, and no open copy of Bühlmann–Straub (1970) found. I should have looked there before asking.*
 - Contribution 4 has no sentence on earlier work: `Without normality, Chen, Lahiri and Rao (2025) give the first-order cross term for independent areas with known sampling variances and a moment estimate of $\tau^2$. Theorem~\ref{thm:general} generalizes it to any quadratic unbiased fit; the moments of quadratic forms behind it are standard, and we have not read Rao and Kleffe (1988), who may have more of it.`
 
 ### Article 2, severity S4
