@@ -45,7 +45,7 @@ the script, the page and this note. New TeX commands outside formulas give a war
 - Every statement hangs together with the rest in the blueprint (`--components`: one component), so grey means "rests on
   none of the three centres", not "connected to nothing".
 - 182 of them are used, directly or through others, by a statement on a centre: tools. The other 187 are not: 53 of 61 in
-  choosing cohorts, 32 of 62 in tapering and damping, all 7 in projection; the rest are spread over the other chapters.
+  choosing cohorts, 32 of 62 in the chapter on tapering and damping (20 of these on tariffs, 7 on damping; `notes/bridges.md`), all 7 in projection; the rest are spread over the other chapters.
 - Missing `\uses` explain little: a rough text search of the Lean proofs for names of other statements finds links that no
   recorded route implies in 200 statements (some are false: a statement's own lemma, a shared short name), and adding them
   all takes 369 to 349. An exact count needs the reverse of `CheckUses.lean`, in a Lean chat.

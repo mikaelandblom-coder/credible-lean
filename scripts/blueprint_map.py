@@ -9,6 +9,7 @@ and does the layout in the browser; this script only writes its data.
     python3 scripts/blueprint_map.py            # -> blueprint/web/map/
     python3 scripts/blueprint_map.py DIR        # -> DIR
     python3 scripts/blueprint_map.py --check    # convert only, list TeX it does not know
+    python3 scripts/blueprint_map.py --loose    # statements that neither rest on a centre nor feed one, by chapter
     ... --site=FILE   # a dep_graph_document.html to take page names from (default: the built one)
 
 The small TeX-to-HTML converter knows the commands the statements use outside
@@ -333,8 +334,39 @@ def build():
             "remarks": notes, "claims": {t: claims[t] for r in notes for t in r["nov"]}, "nodes": nodes}
 
 
+def loose(data):
+    """Print the statements that neither rest on a centre nor are used, directly or not, by one that does."""
+    ns = data["nodes"]
+    users = [[] for _ in ns]
+    for i, n in enumerate(ns):
+        for u in n["u"] + n["p"]:
+            users[u].append(i)
+
+    def closure(start, step):
+        seen, todo = set(start), list(start)
+        while todo:
+            for v in step(todo.pop()):
+                if v not in seen:
+                    seen.add(v)
+                    todo.append(v)
+        return seen
+
+    on = closure([i for c in data["centres"] for i in c["ids"]], lambda i: users[i])
+    out = set(range(len(ns))) - closure(on, lambda i: ns[i]["u"] + ns[i]["p"])
+    print(f"{len(ns) - len(on)} rest on no centre; {len(out)} of them are loose (feed none either)")
+    for k, c in enumerate(data["chapters"]):
+        mine = [n for i, n in enumerate(ns) if i in out and n["c"] == k]
+        if mine:
+            print(f"\n{c['t']}: {len(mine)} of {sum(n['c'] == k for n in ns)}")
+            for n in mine:
+                print(f"  {n['id']}  {n['t']}")
+
+
 def main():
     data = build()
+    if "--loose" in sys.argv:
+        loose(data)
+        return
     for w in warnings:
         print("warning:", w)
     edges = sum(len(n["u"]) + len(n["p"]) for n in data["nodes"])
