@@ -5,7 +5,8 @@ Not in the thesis. An unbiased moment estimate $\hat\theta$ of second-moment
 parameters can be invalid (a table that is not positive semidefinite).
 Replace it by its projection onto the valid set in the metric
 $\|v\|_H^2 = v^T H v$; for MINQUE, $H$ is the Hessian of the least squares
-criterion, so the constrained fit is this projection.
+criterion, so the constrained fit is this projection. Being nearer to the truth is not yet better rates:
+see Finding 200, Remark~\ref{rem:projectedTable}.
 
 \begin{definition}[$H$-norm]\label{def:hsq}
   \lean{Credibility.ConeProjection.hsq}

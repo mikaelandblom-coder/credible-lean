@@ -600,6 +600,25 @@ theorem volLoss_le_of_equal {c : ℝ} (hc : 0 < c) (hS : S.PosSemidef)
   rw [e, e]
   exact h.smul (by positivity)
 
+/-- **Nearer to the truth and no worse rates.** The projection of `ConeProjection` (Frobenius norm), known
+tariff, uncorrelated noise with the same variance everywhere: the projected table is at least as near to the
+true one, and the rates computed on it have at most the same summed mean squared error. -/
+theorem volLoss_le_of_proj {c : ℝ} (hc : 0 < c) (hS : S.PosSemidef)
+    (hT : (T + diagonal fun _ => c).PosDef)
+    (hmem : entries T' ∈ {v : n × n → ℝ | ∀ _ : Unit, (ofEntries v).PosSemidef})
+    (hmin : ∀ y ∈ {v : n × n → ℝ | ∀ _ : Unit, (ofEntries v).PosSemidef},
+      ConeProjection.hsq 1 (entries T' - entries T) ≤ ConeProjection.hsq 1 (y - entries T)) :
+    ConeProjection.hsq 1 (entries T' - entries S) ≤ ConeProjection.hsq 1 (entries T - entries S) ∧
+      volLoss S (fun _ => c) (0 : Matrix n Empty ℝ) T'
+        ≤ volLoss S (fun _ => c) (0 : Matrix n Empty ℝ) T := by
+  have hTs : T.IsHermitian := by
+    have := hT.isHermitian.sub (isHermitian_diagonal fun _ : n => c)
+    rwa [add_sub_cancel_right] at this
+  exact ⟨ConeProjection.hsq_proj_le PosSemidef.one
+      (ConeProjection.convex_setOf_posSemidef (κ := Unit) fun _ => ofEntries (m := n))
+      (fun _ => hS) hmem hmin,
+    volLoss_le_of_equal hc hS hT ((isPosPart_iff_proj hTs).2 ⟨hmem, hmin⟩)⟩
+
 /-- **Equal noise, fitted coefficients**: the app's projection of the whole table does not hurt
 either when the part it removes respects the contrasts of the design. A table `Λ̂ ⊗ I` (the same
 coverage table for each of many cohorts, one mean per coverage) is such a case, but only if every coverage

@@ -128,6 +128,7 @@ paper §n on <date>; kept as the working record" and is not updated again.
 `FINDINGS.md` stays the dated log.
 
 ## Pending
+- [ ] (2026-12-26) Finding 200: where the projection on valid tables is mentioned, one sentence on the rates (guaranteed for the contrast table in units of the noise; the plain projection can hurt). Finding 65 is now one theorem (`CrossFit.heldOut_blup_bs`).
 - [ ] (2026-12-26) §5, "You do not know z …" (Finding 129): credit Hjort (1994) for the number 0.84 and the one-dimensional comparison (`studies/literature.md` §10dw); say that always fitting has the larger *relative* loss when the cohorts hardly differ. Also check how the damping guarantee (Finding 132) is worded here and in the handbook: it is against the fit's own average (audit, `notes/audit-articles-2-3.md`, P3).
 - [ ] (2026-12-26) §8, reserving: credit Korn (2015) and Happ, Maier and Merz (2014) for volume `w·p` in pricing and one vector per accident year (`studies/literature.md` §10dw).
 - [ ] (2026-12-26) Finding 198: **correct** "with right-skewed claims a cohort …" (Estimated weights and skewed claims) and the appendix table's row on 35: skew alone does not give the sign; state the proved case with its conditions (sizes that do not move with the level, even years, `τ²` known). §11: the open question on own noise variances becomes "with `τ̂²` from the same claims".

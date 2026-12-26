@@ -53,4 +53,4 @@ the script, the page and this note. New TeX commands outside formulas give a war
 Found while building it: `thm:ShrinkBorder` labels two theorems in `24-price.tex` ("When shrinking pays, for a quadratic
 loss" and "The border with a fitted pool"), so the dependency graph draws them as one. The second has no `\uses` and no
 other statement uses it: with a label of its own, `blueprint_check.py --components` should report it as an island.
-Open: a new label and a real edge.
+Done 2026-12-26: `thm:ShrinkBorder_pool`, joined through `lem:shrink_mix`. The counts above are from before that chat (`notes/bridges.md` has the new ones).

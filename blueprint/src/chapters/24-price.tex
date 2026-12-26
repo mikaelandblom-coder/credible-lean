@@ -299,9 +299,19 @@ the chapters on moments and cumulants.
   A pull by at most $H$ moves $z$ by at most $(H - 1)z(1 - z)$, and $z(1 - z)$ has slope at most one. Conversely take the own estimate $v/2, v, v, 3v/2$ with equal chances and the level variance $\tau^2 = \Phi(v)$.
 \end{proof}
 
+\begin{lemma}[A mix of an estimate and a pool]\label{lem:shrink_mix}
+  \lean{Credibility.NoiseMisstated.integral_sq_mix, Credibility.NoiseMisstated.integral_sq_shrink}
+  \leanok
+  For square integrable $Z$, $Y$ and numbers $\theta$, $\omega$: $\mathbb E(\omega Z + (1 - \omega)Y - \theta)^2 = \mathbb E(Z - \theta)^2 + (1 - \omega)^2\mathbb E(Z - Y)^2 - 2(1 - \omega)\mathbb E(Z - Y)(Z - \theta)$. For a number $Y = p$ this is
+  $\omega^2\mathbb E(Z - \theta)^2 + 2\omega(1 - \omega)(p - \theta)(\mathbb EZ - \theta) + (1 - \omega)^2(p - \theta)^2$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  Expand the square.
+\end{proof}
+
 \begin{theorem}[When shrinking pays, for a quadratic loss]\label{thm:ShrinkBorder}
-  \lean{Credibility.NoiseMisstated.integral_sq_shrink,
-        Credibility.NoiseMisstated.integral_sq_shrink_lt_iff,
+  \lean{Credibility.NoiseMisstated.integral_sq_shrink_lt_iff,
         Credibility.NoiseMisstated.shrink_lt_iff_data,
         Credibility.NoiseMisstated.volumeWeight_lt_own_iff}
   \leanok
@@ -313,7 +323,8 @@ the chapters on moments and cumulants.
 \end{theorem}
 \begin{proof}
   \leanok
-  Expand the squares; divide by $1 - \omega$.
+  \uses{lem:shrink_mix}
+  Expand the squares (Lemma~\ref{lem:shrink_mix}); divide by $1 - \omega$.
 \end{proof}
 
 \begin{remark}[Finding 155]\label{rem:SafeShrink}
@@ -383,6 +394,181 @@ the chapters on moments and cumulants.
   \uses{lem:wielandt, thm:Blup_optimal}
   Wielandt's inequality, as in Theorem~\ref{thm:Core_working}.
 \end{proof}
+
+\subsection*{Projecting an invalid table: what the rates gain or lose}
+
+\begin{definition}[Positive part of a table]\label{def:IsPosPart}
+  \lean{Credibility.Core.IsPosPart,
+        Credibility.Core.entries,
+        Credibility.Core.ofEntries}
+  \leanok
+  $P$ is the positive part of a symmetric table $S$ if $P \succeq 0$, $P - S \succeq 0$ and $P(P - S) = 0$: the negative eigenvalues of $S$ set to zero.
+\end{definition}
+
+\begin{theorem}[The positive part is the projection]\label{thm:IsPosPart_proj}
+  \lean{Credibility.Core.isPosPart_iff_proj,
+        Credibility.Core.exists_isPosPart,
+        Credibility.Core.IsPosPart.hsq_le,
+        Credibility.Core.hsq_entries,
+        Credibility.Core.transpose_eq_of_posSemidef,
+        Credibility.Core.IsPosPart.orth'}
+  \leanok
+  \uses{def:IsPosPart, def:hsq}
+  Every symmetric table has a positive part, and it is exactly the projection of Theorem~\ref{thm:proj_posSemidef} onto the valid tables in the Frobenius norm ($H = I$ on the entries).
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{thm:hsq_proj_exists_unique, lem:convex_setOf_posSemidef}
+  The spectral theorem gives $P$. For $Y \succeq 0$, $\|Y - S\|^2 = \|Y - P\|^2 + 2\operatorname{tr}Y(P - S) + \|P - S\|^2$. The converse is uniqueness (Theorem~\ref{thm:hsq_proj_exists_unique}).
+\end{proof}
+
+\begin{definition}[Gain in the inverse]\label{def:clipGain}
+  \lean{Credibility.Core.clipGain}
+  \leanok
+  \uses{def:IsPosPart}
+  $D = (S + t)^{-1} - (P + t)^{-1}$ for $t > 0$, $S + tI \succ 0$.
+\end{definition}
+
+\begin{lemma}[The exact gain of clipping]\label{lem:clip_quad}
+  \lean{Credibility.Core.IsPosPart.quad_sub,
+        Credibility.Core.IsPosPart.quad_le,
+        Credibility.Core.IsPosPart.clipGain_posSemidef,
+        Credibility.Core.IsPosPart.clipGain_eq,
+        Credibility.Core.IsPosPart.clipGain_mul,
+        Credibility.Core.IsPosPart.clipGain_transpose,
+        Credibility.Core.IsPosPart.inv_mul_clipGain,
+        Credibility.Core.IsPosPart.inv_mul_neg,
+        Credibility.Core.IsPosPart.posDef_add}
+  \leanok
+  \uses{def:clipGain}
+  $D \succeq 0$. For $G(T) = (T + t)^{-1}$ and $K = A + sI$, the number $t^2\operatorname{tr}G K G - 2ts\operatorname{tr}G$ falls by $2t\operatorname{tr}(DA) + t^2\operatorname{tr}(DKD)$ when $S$ is replaced by $P$; this is $\ge 0$ for $A \succeq 0$, $s \ge 0$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  $(P + t)^{-1}(P - S) = t^{-1}(P - S)$, so $(P + t)^{-1}D = t^{-1}D$, and $D = D(S + t)D + t^{-2}(P - S)$.
+\end{proof}
+
+\begin{definition}[Contrast basis and volume-weighted loss]\label{def:volLoss}
+  \lean{Credibility.Core.IsContrastBasis,
+        Credibility.Core.volLoss}
+  \leanok
+  \uses{def:Blup}
+  Levels with covariance table $\Sigma$, uncorrelated noise with variances $r_j$, design $X$. $N$ is a contrast basis if $X^\top N = 0$, $N^\top\operatorname{diag}(r)N = I$ and every $c$ with $X^\top c = 0$ is some $Na$. The loss of a table $T$ is $\sum_j r_j^{-1}\mathrm{MSE}_j$ of the BLUPs computed on $T + \operatorname{diag}(r)$; weighted by volume if $r_j = \sigma^2/w_j$.
+\end{definition}
+
+\begin{lemma}[The rates see the contrast table only]\label{lem:volLoss_eq}
+  \lean{Credibility.Core.volLoss_eq,
+        Credibility.Core.volLoss_eq_of_inv,
+        Credibility.Core.residK_eq_contrast,
+        Credibility.Core.exists_contrastBasis,
+        Credibility.Core.posDef_contrast,
+        Credibility.Core.IsPosPart.contrast,
+        Credibility.Core.IsPosPart.smul}
+  \leanok
+  \uses{def:volLoss, def:IsPosPart}
+  $X$ of full column rank, $T + \operatorname{diag}(r) \succ 0$, $G = (N^\top TN + I)^{-1}$: the loss is $J - 2\operatorname{tr}G + \operatorname{tr}G(N^\top\Sigma N + I)G$. A contrast basis exists for every design and all $r_j > 0$. If $NN^\top$ commutes with $P - S$, $N^\top PN$ is the positive part of $N^\top SN$.
+\end{lemma}
+\begin{proof}
+  \leanok
+  \uses{lem:Safe_own}
+  The rate is own experience minus its predicted noise; the residual maker is $NGN^\top$.
+\end{proof}
+
+\begin{theorem}[Projecting the contrast table never hurts]\label{thm:volLoss_le}
+  \lean{Credibility.Core.volLoss_le_of_isPosPart,
+        Credibility.Core.volLoss_sub_of_isPosPart}
+  \leanok
+  \uses{def:volLoss, def:IsPosPart, def:clipGain}
+  $\Sigma \succeq 0$, $X$ of full column rank, $\hat\Sigma + \operatorname{diag}(r) \succ 0$. If the contrast table of $\hat\Sigma'$ is the positive part of that of $\hat\Sigma$, the loss does not rise; with $A = N^\top\Sigma N$ it falls by exactly $2\operatorname{tr}(DA) + \operatorname{tr}(D(A + I)D)$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:volLoss_eq, lem:clip_quad}
+  Lemma~\ref{lem:volLoss_eq} and Lemma~\ref{lem:clip_quad} with $t = s = 1$.
+\end{proof}
+
+\begin{theorem}[A valid table bounds the loss]\label{thm:volLoss_bound}
+  \lean{Credibility.Core.volLoss_le_card_add_trace}
+  \leanok
+  \uses{def:volLoss}
+  If $N^\top\hat\Sigma N \succeq 0$, however wrong $\hat\Sigma$ is, the loss is at most $J + \operatorname{tr}(N^\top\Sigma N)$; $J$ is the loss of own experience.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:volLoss_eq}
+  $0 \preceq G \preceq I$.
+\end{proof}
+
+\begin{corollary}[When the plain projection is enough]\label{cor:volLoss_equal}
+  \lean{Credibility.Core.volLoss_le_of_equal,
+        Credibility.Core.volLoss_le_of_commute}
+  \leanok
+  \uses{def:volLoss, def:IsPosPart}
+  All $r_j = c$. Projecting the whole table in the Frobenius norm does not raise the loss (a) for a known tariff, (b) for a fitted one if $NN^\top$ commutes with $\hat\Sigma' - \hat\Sigma$.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:volLoss_le}
+  (a) $N = c^{-1/2}I$; (b) Lemma~\ref{lem:volLoss_eq}.
+\end{proof}
+
+\begin{corollary}[Nearer to the truth and no worse rates]\label{cor:volLoss_proj}
+  \lean{Credibility.Core.volLoss_le_of_proj}
+  \leanok
+  \uses{def:volLoss, def:hsq}
+  All $r_j = c$, known tariff, $\Sigma \succeq 0$, $\hat\Sigma + cI \succ 0$. The projection of $\hat\Sigma$ onto the valid tables in the Frobenius norm is at least as near to $\Sigma$, and the summed mean squared error of its rates is at most that of the raw ones.
+\end{corollary}
+\begin{proof}
+  \leanok
+  \uses{thm:hsq_proj_le, thm:IsPosPart_proj, cor:volLoss_equal, lem:convex_setOf_posSemidef}
+  Theorem~\ref{thm:hsq_proj_le}; the projection is the positive part (Theorem~\ref{thm:IsPosPart_proj}), then Corollary~\ref{cor:volLoss_equal}.
+\end{proof}
+
+\begin{theorem}[Projecting the whole table can hurt]\label{thm:volLoss_cex}
+  \lean{Credibility.Core.lt_volLoss_fitted_mean,
+        Credibility.Core.lt_volLoss_unequal,
+        Credibility.Core.lt_predMse_one_cohort}
+  \leanok
+  \uses{def:volLoss, def:IsPosPart}
+  Two cohorts, tables with $\hat\Sigma + \operatorname{diag}(r) \succ 0$. (a) Fitted mean, $r = (\frac12, \frac12)$, $\Sigma = I/8$, $\hat\Sigma = \operatorname{diag}(\frac12, -\frac14)$: loss $6/5$ raw, $11/9$ projected. (b) Known tariff, $r = (1, 9)$, $\Sigma = I/40$, $\hat\Sigma$ with $\frac18$ on and $\frac38$ off the diagonal: $3797/65610$ raw, $1401/21160$ projected. (c) Known tariff, $r = (1, 1)$: one cohort's error rises from $9/25$ to $23/50$, although the sum cannot rise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:volLoss_eq}
+  Rational arithmetic.
+\end{proof}
+
+\begin{theorem}[A table of the noise, average fixed]\label{thm:noiseTable_proj}
+  \lean{Credibility.Core.sumMse_contrastFit_le_of_isPosPart}
+  \leanok
+  \uses{def:IsPosPart, def:volLoss}
+  Levels $\tau^2I$, noise table $V \succeq 0$, rates $a^\top y + \hat t\hat Py$ on $\hat V + \hat tI \succ 0$ with a \emph{fixed} average $a$. If the contrast table of $\hat V'$ is the positive part of that of $\hat V$, the summed mean squared error does not rise.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:clip_quad, lem:volLoss_eq, thm:Core_contrastFit}
+  Lemma~\ref{lem:clip_quad} with $t = \hat t$, $s = \tau^2$.
+\end{proof}
+
+\begin{theorem}[A table fitted from the same data, balanced case]\label{thm:sameData_proj}
+  \lean{Credibility.Core.trace_sq_sub_le_of_isPosPart,
+        Credibility.Core.trace_sq_sub_of_isPosPart}
+  \leanok
+  \uses{def:clipGain}
+  $M \succ 0$ the square of the data in units of the noise, $S = M/c - I$ the fitted table, $C \succeq 0$ the best rule. For each data set the summed squared distance between the fitted rates and the best rule's does not rise when $S$ is replaced by its positive part; it falls by $c\operatorname{tr}(P - S)D + 2c\operatorname{tr}(P - S)C$.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:clip_quad}
+  $DM = c(P - S)$ and $(P - S)(P + I)^{-1} = P - S$.
+\end{proof}
+
+\begin{remark}[Finding 200]\label{rem:projectedTable}
+  \uses{thm:IsPosPart_proj, thm:volLoss_le, thm:volLoss_bound, cor:volLoss_equal, cor:volLoss_proj, thm:volLoss_cex, thm:noiseTable_proj, thm:sameData_proj}
+  That the projected table is nearer to the truth (Theorem~\ref{thm:hsq_proj_le}) does not decide what the rates gain. What decides is which table is projected and in which metric: the contrasts, in units of the noise. With the BLUP's own average, whose weights change with the table, Theorem~\ref{thm:noiseTable_proj} fails (three cohorts, numerical).
+  If $\hat\Sigma + \operatorname{diag}(r)$ is not positive definite there is no BLUP to compare with. The table is given, or fitted on other data, except in Theorem~\ref{thm:sameData_proj}.
+% novelty: N73 2026-12-26
+\end{remark}
 
 \begin{lemma}[Canonical contrasts]\label{lem:Canonical}
   \lean{Credibility.Core.exists_transpose_mul_mul_eq_one_and_diagonal,
@@ -607,15 +793,17 @@ the chapters on moments and cumulants.
 
 \section{Shrinking noise variances, pool and weight from the same data}
 
-\begin{theorem}[The border with a fitted pool]\label{thm:ShrinkBorder}
+\begin{theorem}[The border with a fitted pool]\label{thm:ShrinkBorder_pool}
   \lean{Credibility.NoiseMisstated.shrink_pool_lt_iff_data}
   \leanok
+  \uses{lem:shrink_mix}
   $s_j$ unbiased for $v_j$, uncorrelated, $\operatorname{Var}s_j = \kappa_jv_j^2$, $\hat p = \sum_ka_ks_k$, $\omega < 1$. Then $\sum q_j\mathbb E(\omega s_j + (1 - \omega)\hat p - v_j)^2 < \sum q_j\mathbb E(s_j - v_j)^2$ iff
   $(1 - \omega)\sum q_j\mathbb E(s_j - \hat p)^2 < 2\sum q_j(1 - a_j)\frac{\kappa_j}{1 + \kappa_j}\mathbb Es_j^2$.
 \end{theorem}
 \begin{proof}
   \leanok
-  $\mathbb E(s_j - \hat p)(s_j - v_j) = (1 - a_j)\kappa_jv_j^2$ and $\mathbb Es_j^2 = (1 + \kappa_j)v_j^2$.
+  \uses{lem:shrink_mix}
+  Lemma~\ref{lem:shrink_mix} with $Y = \hat p$;   $\mathbb E(s_j - \hat p)(s_j - v_j) = (1 - a_j)\kappa_jv_j^2$ and $\mathbb Es_j^2 = (1 + \kappa_j)v_j^2$.
 \end{proof}
 
 \begin{theorem}[What a fitted weight can lose]\label{thm:ShrinkBorder_fitted}
@@ -675,8 +863,8 @@ the chapters on moments and cumulants.
 \end{proof}
 
 \begin{remark}[Finding 163]\label{rem:ShrinkBorder}
-  \uses{thm:ShrinkBorder, thm:ShrinkBorder_fitted, thm:ShrinkBorder_sign, thm:ErrorEstimate}
-  Finding 155 (c) had pool and weight given. In the variances themselves the loss of a fitted weight against either extreme is bounded, by about 35 cohorts' noise for five normal years. For the rates no border in the noise variances alone exists; under normal noise the difference of two unbiased error estimates is a border made of data, far too noisy for one small portfolio.
+  \uses{thm:ShrinkBorder, thm:ShrinkBorder_pool, thm:ShrinkBorder_fitted, thm:ShrinkBorder_sign, thm:ErrorEstimate}
+  Finding 155 (c), Theorem~\ref{thm:ShrinkBorder}, had pool and weight given; Theorem~\ref{thm:ShrinkBorder_pool} has the pool fitted. In the variances themselves the loss of a fitted weight against either extreme is bounded, by about 35 cohorts' noise for five normal years. For the rates no border in the noise variances alone exists; under normal noise the difference of two unbiased error estimates is a border made of data, far too noisy for one small portfolio.
 % novelty: N42 2026-12-24
 \end{remark}
 

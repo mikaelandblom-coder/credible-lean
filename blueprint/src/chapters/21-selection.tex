@@ -182,11 +182,31 @@ the curse for merging two cohorts (Chapter~\ref{ch:merging}).
   Clear the denominators.
 \end{proof}
 
+\begin{definition}[Bühlmann--Straub weights and level error]\label{def:bsWeight}
+  \lean{Credibility.CrossFit.bsWeight, Credibility.CrossFit.levelError}
+  \leanok
+  \uses{def:Core_blup}
+  $K = \tau^2I + V$, levels uncorrelated with variance $\tau^2$. The Bühlmann--Straub weights are the best ones for $\operatorname{diag}(\tau^2 + V_{jj})$; $M(d) = \sum_j w_j\mathrm{MSE}_j(d)$ is the level error of weights $d$.
+\end{definition}
+
+\begin{theorem}[The best rule against Bühlmann--Straub on a held-out year]\label{thm:heldOut_blup_bs}
+  \lean{Credibility.CrossFit.heldOut_blup_bs, Credibility.CrossFit.heldOut_blup_bs_div, Credibility.CrossFit.integral_score_portLin}
+  \leanok
+  \uses{def:bsWeight, def:cv_score}
+  $\tau^2 > 0$, $V \succeq 0$, a common mean, and $-\delta_-\sum V_{ii}y_i^2 \le y^\top Vy - \sum V_{ii}y_i^2 \le \delta_+\sum V_{ii}y_i^2$ for all $y$, $0 \le \delta_- < 1$, $\delta_+ \ge 0$; $w \ge 0$. The held-out noise has mean zero and is uncorrelated with the estimates and the levels. The best linear unbiased rule scores on average no worse than Bühlmann--Straub with the true variances, and better by at most
+  $\bigl((\delta_- + \delta_+)/(2 + \delta_+ - \delta_-)\bigr)^2M_{BS}$; as a share of Bühlmann--Straub's score, at most that square times $M_{BS}/(M_{BS} + \sum_jw_j\operatorname{Var}\varepsilon_j)$. Any law with these second moments.
+\end{theorem}
+\begin{proof}
+  \leanok
+  \uses{lem:one_sub_inv_kantorovich, cor:Core_ignoreCorr_two_sided, thm:integral_score}
+  Both rules are linear, so the year's noise drops out of the difference; Corollary~\ref{cor:Core_ignoreCorr_two_sided} cohort by cohort, then Lemma~\ref{lem:one_sub_inv_kantorovich}.
+\end{proof}
+
 \begin{remark}[Finding 65: modelling correlation gains at most $\delta^2$ of the level share]\label{rem:heldOut_gain}
-  \uses{thm:heldOut_gain_le, lem:one_sub_inv_kantorovich, cor:Core_ignoreCorr_two_sided}
+  \uses{thm:heldOut_gain_le, thm:heldOut_blup_bs, lem:one_sub_inv_kantorovich, cor:Core_ignoreCorr_two_sided}
   A held-out year's error is its own noise plus the level error, and only the level error depends on the
   fit. So no fit gains more than its level-MSE gain times the level share of the held-out error; for the
-  BLUP against Bühlmann--Straub with the true variances (Finding 19) that is at most $\delta^2$ times the
+  BLUP against Bühlmann--Straub with the true variances (Finding 19, Theorem~\ref{thm:heldOut_blup_bs}) that is at most $\delta^2$ times the
   share. In S107 (corn counties, 23 years) the share is about 3\%, so modelling even a strong local noise
   correlation can gain at most about $0.5\%$ held out, below what 23 held-out years can see.
 \end{remark}

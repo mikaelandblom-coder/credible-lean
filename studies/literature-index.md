@@ -12,7 +12,7 @@ words can pass for authors, and a note about one paper in a bullet can colour it
 *Title* is the first italic text right after a citation (empty when the log gives none).
 To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.py --find <words>`.
 
-697 papers: 158 full text, 399 abstract only, 106 not read, 34 not stated; 147 in references.tex.
+703 papers: 158 full text, 403 abstract only, 108 not read, 34 not stated; 147 in references.tex.
 
 | Authors (as cited) | Year | Title | Sections | Read | In refs |
 |---|---|---|---|---|---|
@@ -23,6 +23,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Afshartous & de Leeuw | 2005 | Decomposition of Prediction Error in Multilevel Models | §10bi | abstract only | yes |
 | Ajne | 1994 | Additivity of chain-ladder projections | §10bd, §10bm | full text | no |
 | Alai, Merz & Wüthrich | 2009 | Mean Square Error of Prediction in the Bornhuetter–Ferguson Claims Reserving Method | §10ba | abstract only | no |
+| Amemiya | 1985 | What Should be Done When an Estimated between-Group Covariance Matrix is not Nonnegative Definite? | §10dy | abstract only | no |
 | Anderson, Henderson & Pukelsheim | 1984 | Statistics | §10h | abstract only | no |
 | Ando | 2023 | High-dimensional covariance matrix estimation: shrinkage toward a diagonal target | §10cq | abstract only | no |
 | Andrews | 1993 | Exactly median-unbiased estimation of first order autoregressive/unit root models | §10h | abstract only | no |
@@ -189,7 +190,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Efron and Morris | 1971 | Limiting the risk of Bayes and empirical Bayes estimators, Part I: the Bayes case | §10cz, §10di | full text | yes |
 | Efron & Morris | 1972 | Limiting the risk of Bayes and empirical Bayes estimators, Part II: the empirical Bayes case | §10de | abstract only | yes |
 | Efron and Morris | 1973 | Stein's estimation rule and its competitors | §10cz, §10da, §10dh, §10ds | abstract only | yes |
-| Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp | abstract only | no |
+| Efron & Morris | 1976 | Multivariate empirical Bayes and estimation of covariance matrices | §10cp, §10dy | abstract only | no |
 | Efron | 1986 | How biased is the apparent error rate of a prediction rule? | §10x | not read | no |
 | Efron | 2004 | The Estimation of Prediction Error: Covariance Penalties and Cross-Validation | §10bq | abstract only | no |
 | Efron | 2010 | Large-Scale Inference | §10da | not read | no |
@@ -288,6 +289,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Haslett & Puntanen | 2011 | On the equality of the BLUPs under two linear mixed models | §10df | abstract only | no |
 | Haslett, Isotalo & Kala | 2021 |  | §10cg | abstract only | no |
 | Haslett, Isotalo & Markiewicz | 2025 | How data or error covariance can change and still retain BLUEs … | §10cj | abstract only | no |
+| Hayes and Hill | 1981 | Modification of estimates of parameters in the construction of genetic selection indices ('Bending') | §10dy | abstract only | no |
 | Hedges | 1982 | Estimation of effect size from a series of independent experiments | §10bz | full text | no |
 | Henderson | 1953 | Estimation of variance and covariance components | §10h | full text | no |
 | Henderson | 1963 | Selection index and expected genetic advance | Bibliography | not stated | yes |
@@ -318,6 +320,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Isotalo & Puntanen | 2006 | Linear prediction sufficiency for new observations in the general Gauss–Markov model | §10cg | abstract only | no |
 | Isotalo, Markiewicz & Puntanen | 2018 | Some properties of linear prediction sufficiency in the linear model | §10cg | abstract only | no |
 | Ito & Kubokawa | 2018 | On measuring the variability of small area estimators in a multivariate Fay–Herriot model | §10ao, §10bt2 | abstract only | no |
+| Jagannathan & Ma | 2003 | Risk Reduction in Large Portfolios: Why Imposing the Wrong Constraints Helps | §10dy | abstract only | no |
 | Jana, Polyanskiy & Wu | 2022 | Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods | §10ar | abstract only | no |
 | Jang | 2026 | Credibility-Weighted Pricing of Autonomous Vehicle Liability Under Operational Design Domain Shift | §10cw | abstract only | no |
 | Jewell | 1973 | Multi-dimensional credibility | §7a, §10q, §10ac | full text | yes |
@@ -368,6 +371,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Kou & Yang | 2015 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10cf, §10de | abstract only | no |
 | Kou & Yang | 2017 | Optimal shrinkage estimation in heteroscedastic hierarchical linear models | §10dl | abstract only | no |
 | Kourtis, Dotsis & Markellos | 2011 | Parameter uncertainty in portfolio selection: shrinking the inverse covariance matrix | §10br | abstract only | no |
+| Koyano | 2006 | Minimax Empirical Bayes Estimators in Multivariate Mixed Linear Models with Unequal Replications | §10dy | not read | no |
 | Kremer | 1982 | IBNR-claims and the two-way model of ANOVA | §10c | not stated | no |
 | Kremer | 1983 | A remark on parameter-estimation of autoregressive credibility-models | §10h | not read | no |
 | Kremer | 1991 | Large claims in credibility | §10du | not read | no |
@@ -486,6 +490,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Neuhaus | 2023 | Consistent development patterns | §10ch | full text | no |
 | Neuhaus | 2026 | The Benktander Golden Stairs and other parameter-free credibility methods in loss reserving | §10ch | full text | no |
 | Nieto-Barajas and Targino | 2019 | Modelling dependence within and across run-off triangles for claims reserving | §10au | abstract only | no |
+| Nilforooshan | 2020 | mbend: an R package for bending non-positive-definite symmetric matrices to positive-definite | §10dy | abstract only | no |
 | NIPS, and Giraud | 2008 | Mixing Least-Squares Estimators when the Variance is Unknown | §10dg | abstract only | no |
 | Nishimura | 1965 | On the a priori information in sequential estimation problems | §10cs | abstract only | no |
 | Norberg | 1980 | Empirical Bayes credibility | §10ct | abstract only | no |
@@ -599,6 +604,7 @@ To look a paper up by topic or half-remembered title: `python3 scripts/lit_refs.
 | Sivaganesan & Berger | 1993 | Robust Bayesian analysis of the binomial empirical Bayes problem | §10do | abstract only | no |
 | Smyth & Jørgensen | 2002 | Fitting Tweedie's Compound Poisson Model to Insurance Claims Data: Dispersion Modelling | §10cf | abstract only | no |
 | Spokoiny & Willrich | 2019 | Bootstrap tuning in Gaussian ordered model selection | §10dj | not read | no |
+| Srivastava & Kubokawa | 1999 | Improved nonnegative estimation of multivariate components of variance | §10dy | not read | no |
 | Stanard | 1985 | A simulation test of prediction errors of loss reserve estimation techniques | §10bm | full text | no |
 | Statistics, and Farebrother | 1984 | The restricted least squares estimator and ridge regression | §10cv, §10da | full text | yes |
 | Stefan & Rao | 2026 | Design mean square error estimation for small area means under unit-level models | §10p, §10bt, §10co | abstract only | no |
